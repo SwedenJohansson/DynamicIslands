@@ -139,7 +139,7 @@ call hw_mount x=0 z=-74 b=24 h=26
 call hw_trail x=0 z=-74 b=24 h=26 a0=0 turn=300 n=30 h0=3
 brush flatten at 0 -74 r=8 s=20 frames=400 h=26
 # (11-24 REACH: the deck sunk 0.45 m under the ladder's top, as Old Mine's headframe: the climber could not step off it)
-call hw_mast x=0 z=-74 h0=26 lv=6 a=lighthousemast chest=keeperbox top=Placeable_Lantern_Metal deckdrop=0.45
+call hw_mast x=0 z=-74 h0=26 lv=6 a=lighthousemast chest=keeperbox top=Placeable_Lantern_Metal deckdrop=0.45 topx=0.35 topz=2.65 topyaw=0
 # (bugfix 11-25, REACH: the walker that came round the summit to the mast's 0.9 m door from its south-west corner
 # caught the door's frame and slid off round the west wall (11-24 and 11-25 runs alike, the keeper's box out of reach):
 # the door piece taken out, a 1.5 m gap in the bottom storey's front wall)
@@ -159,7 +159,11 @@ call ar_plane x=-48 z=46 h=3 yaw=150 al=wardenplane crate=planecrate
 call rr_containers x=42 z=-54 h=3 yaw=-20 n=3 al=yardcontainer
 # (11-24 REACH: at 34 -46 a cave hill's skin lay 0.6 m under the yard's ground and the crate was 'can't get there', the
 # nearest reached spot 3.5 m off at 30.9 -48.3 - moved there)
-place Loot_Crate yardcrate at 31.2 -48.2 ground sit yaw=10
+# (11-29 finut, REACH: on the yard's channel coast the 11-29 cliffs step stood rock in the waterline round it and it was
+#     'can't get there' from all sides (the reach report's frame is recipe - (0.4677, -2.7338)); moved inland onto the
+#     yard's land, outside that cliffs circle, beside the generator's tier 3 crate the walker reaches)
+clear at 27 -41 r=1.2
+place Loot_Crate yardcrate at 27 -41 ground sit yaw=10
 # (agent Q 10-30, REACH: sea lay between the cargo yard and the quarry cave's mouth path - the cave and the quarrymen's
 # strongbox had no way in on foot: a strip of land joins them)
 brush flatten from 52 -52.2 to 60.5 -52 r=3.5 s=20 frames=200 h=3.2
@@ -571,6 +575,16 @@ note crewjournal Crew's journal | OLOF'S CREW - THE JOURNAL\n\nThe warden had a 
 call hw_zone x=0 z=-56 al=headfootz id=headfoot r=6 msg="Lighthouse Head. A path cut round the hill to the old lighthouse mast on its top."
 call hw_zone x=0 z=-74 al=headtopz id=lighthouse r=8 h=1 msg="The top of Lighthouse Head. The mast's ladder runs up inside it - the keeper's box hangs on the deck."
 story keeperkey|Lighthouse keeper's key|quest:Utopia_KeyEntrance|The third key to the warden's gate - the old lighthouse keeper's.
+# (11-28 rg8d REACH: the Keeper's box still 'stuck at the ladder' - the climber reached the mast's top, but the lantern
+#     (the macro's top=, on the deck tile at its +x -z, behind the ladder) stood on the tile a climber steps back onto; the
+#     walker stepped off across the hatch's corner to the far tile, fell down the shaft and stuck in the corner at its
+#     foot. The lamp moved to the far corner of the -x +z tile, clear of the hatch, and the tile behind the ladder left free;
+#     fin 11-28 finmast: hw_mast's topx/topz on the call above put it there, the macro's top no longer on that tile)
+# (fin 11-28, pf3ut REACH: still out of reach - the walker at the ladder's top walked on forward over the back wall:
+#     with the deck 0.45 m down, the two wall pieces at the hatch (behind the ladder and at its +x) stand 0.33 m over the
+#     climber's feet with no rope on them, a step up. It fell outside the mast and stuck behind the back wall at the foot,
+#     trying the rungs through it (Block_Wall_Tier3 at the cast's start). Ropes on those two, as on the other six - now
+#     in hw_mast itself, for every mast)
 note keeperbox Keeper's box | The lighthouse keeper's box on the mast deck: the warden's third key, a lamp wick, his pipe.
 loot keeperbox story:keeperkey*1;Rope*2;Bolt*2
 prop keeperbox loot.refill=0
@@ -756,6 +770,27 @@ clear at 47.52 -4.77 r=0.8 all only=Bamboo
 clear at 1.21 -65.89 r=0.8 all only=Bamboo
 clear at -69.91 14.99 r=0.8 all only=Bamboo
 clear at 58.66 -24.19 r=0.8 all only=Bamboo
+# (11-29 fs3, lib 3.6 sheets l36_07: Utopia had no cliffs step - Lighthouse Head's, the warden's plane's, the crew camp's
+#     and the jump pad's coasts and the quarry-side cove stood as bare walls drawn as stretched sheets; sloped as rock
+#     talus there only, rock stood where it can't reach; the east pit (a pond 18 m deep) keeps its depth - walls= only;
+#     the sea door's bowl and the quarry bay are left alone)
+cliffs at 6.3 -71.1 r=34 rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
+cliffs at -36.6 41.2 r=30 rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
+cliffs at -69.4 4.6 r=19 rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
+cliffs at 66.9 31.9 r=15 rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
+cliffs at -30.8 -40.3 r=14 rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
+cliffs at 41 1.2 r=10 rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low walls=41,1.2,10
+# (11-29 finut, CIFloating: four of those rocks hung 1.5-7.2 m over the ground (off the channel wall east of Lighthouse
+#     Head, off the plane's coast) and a sea-floor copper the talus carried up was left 1.5 m over it - taken out; recipe
+#     frame = report + land centre 17.4769 -17.6211)
+clear at 29.21 -59.44 r=1.0 only=BigBoulder4_Low all
+clear at 23.02 -59.23 r=1.0 only=BigBoulder1_Low all
+clear at -14.68 39.39 r=1.0 only=BigBoulder1_Low all
+clear at -11.90 49.21 r=1.0 only=BigBoulder2_Low all
+clear at -44.71 29.60 r=1.0 all only=^Pickup_Landmark_Copper
+# (11-29 fs3, ground l36_07: a randomizer palm sunk 1.06 m by the quarry ridge's stair, its foot inside a placed piece
+#     so the reseat left it - taken out)
+clear at 56.05 -18.93 r=1.5 all only=^Pickup_Landmark_Tree_Palm
 reseat trees
 
 # (11-24 REACH: two of the generator's supply chests stood in the hollow under a cave hill's skin, in its rock -

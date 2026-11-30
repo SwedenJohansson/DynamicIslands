@@ -35,6 +35,8 @@ brush flatten at -6.4 16.4 r=2 s=20 frames=200 h=-0.6
 brush flatten at -5.4 18.1 r=2 s=20 frames=200 h=0.3
 brush flatten at -4.4 19.8 r=2 s=20 frames=200 h=1.2
 brush flatten at -3.4 21.5 r=2 s=20 frames=200 h=2.1
+# (11-29 finfp6 REACH: trap at -91.9 -45.6 (2x4 m pocket 1.5 m deep under the west shore, 0.5 m ledge in, 0.7 m back out) - filled with a pad at 0.3, a half step under the ledge)
+brush flatten at -91.9 -45.6 r=3.5 s=20 frames=200 h=0.3
 pop
 # --- DEEP 10-24 terrain: Pile-driver's Hump (north, summit 42 m, base r 30), its trail, the drowned pump gallery (-18 m) ------------
 call hw_mount x=12 z=56 b=30 h=42
@@ -148,7 +150,18 @@ call ar_plants_hill x=-50 z=38 r=24 seed=14011
 call hw_zone x=-50 z=38 al=rubblebank id=rubble_bank r=7 msg="The rubble bank - and it is no spoil heap. Pig iron, pump castings, stone from Lowstreet's own walls, piled up by the Council's barges at night and grown over. Ballast. The piles are down there, under all of it."
 call treasure x=-50 z=38 r=14 n=2 seed=14061
 prop treasure14061 treasure.loot=TitaniumOre*2;MetalOre*2
-call hw_wreck x=-62 z=-42 h=3 yaw=40 obj=VP_Excavator al=sunkdigger crate=diggercrate r=10
+# (11-29 finfp1/finfp2 reach - the toolbox 5 m out to the excavator's side stood inside its 9.4 m long footprint, under its
+#     arm; 8 m out it stood past the pad's edge with nowhere to stand; 4.5 m out turned 63 degrees it was still too near
+#     the digger for any stand spot; 10.5 m out its front (finfp3) the ground was still unreached - the reach grid's only
+#     reached floor within ~10 m of the pivot was up on the digger itself (h 4.9-7.1, 2-3 m past its drawn box). Now 15 m
+#     straight out its front, 5 m clear of all that, on dead flat land (2.53-2.57 within 3 m) on the strip that runs flat
+#     at 2.5-2.9 east to the Runner's stash, which reaches)
+# (11-29 finfp5 reach - the cause: the world's cave mountain over the driver's cave (BalboaCave_Bear, -78 -5) reaches 64 m
+#     back, bounds x -121.5..-37.5 z -60.2..26.8 (log: "Cave mountain ... bounds (376, 151, 439)-(460, 186, 526)"), so the
+#     digger's pad and the flat round it lie under its skin: every toolbox spot tried had its floor (h 2.5-3) shut in under
+#     the skin, which the walker stood on 4.9-7.1 m up. Now on the open flat east of that box at -34 -30 (h 2.7, flat
+#     2.6-2.8 within 6 m, nothing placed within 7 m): cd/ca put it there, 30.5 m out)
+call hw_wreck x=-62 z=-42 h=3 yaw=40 obj=VP_Excavator al=sunkdigger crate=diggercrate r=10 cd=30.46 ca=63.2
 call ar_ruin x=10 z=-66 h=4 yaw=180 al=engineershut
 call hw_note x=7.5 z=-61.5 yaw=190 al=engineersurvey
 call ar_cave x=-78 z=-5 h=4 yaw=0 al=drivercave chest=driverchest
@@ -284,7 +297,7 @@ prop returnzone zone.message=Back on the mudflat. Dobbs is there with a thermos,
 prop blast1 on.use=message||The barrel goes up under the pile - the shock rolls the stingray over.\nhit|pileray|40\nhide|\nsignal||blast
 prop blast2 on.use=message||The second barrel bursts - the stingray's hide splits along the old scar.\nhit|pileray|40\nhide|\nsignal||blast
 prop blast3 on.use=message||The last barrel blows - and the pile shudders free of the stingray.\nhit|pileray|40\nhide|\nsignal||blast
-note diggercrate Excavator's toolbox | The excavator slid off the bank in a storm. Its toolbox stayed bolted to the cab - and in the lid, the driver's work sheets.\n\nNIGHT SHIFT. DIG BALLAST PIT AT THE PILE FOOT. BARGE IRON FROM PUMPCROWN. NO LIGHTS. NO NAMES. Paid in Authority tokens, double.\n\nOn the last sheet, pressed hard: The ground under pile four is moving. I told the Councillor. He said: then dig faster. I have gone up to the Rookery to dig for them instead. Whoever finds this - the drivers kept charges in the cave in the cliff. You will want them down there. - Carver
+note diggercrate Excavator's toolbox | The excavator slid off the bank in a storm. Its toolbox was flung clear onto the flat - and in the lid, the driver's work sheets.\n\nNIGHT SHIFT. DIG BALLAST PIT AT THE PILE FOOT. BARGE IRON FROM PUMPCROWN. NO LIGHTS. NO NAMES. Paid in Authority tokens, double.\n\nOn the last sheet, pressed hard: The ground under pile four is moving. I told the Councillor. He said: then dig faster. I have gone up to the Rookery to dig for them instead. Whoever finds this - the drivers kept charges in the cave in the cliff. You will want them down there. - Carver
 loot diggercrate MetalIngot*3;Bolt*3;Scrap*3
 note engineersurvey Engineers' survey | PILE SURVEY - CROWN FOUNDATIONS\n\nFour piles carry the Crown. Inspected this year: all four sound. Jacks serviced, as funded. Signed every year for twenty-two years, in the same neat hand: A.C.\n\n(Underneath, in pencil, shaky: I was the pile engineer. The service money was voted every year and never spent. He was a junior clerk then, and it paid for his first election. When the cracks came he could not send men down to the jacks - they would have seen the rust, and the dates. So he sent iron instead. I am old and I was paid to keep quiet, and I am sorry. - R. Tolley)\n\n(And in grease pencil: He couldn't wind the jacks without a vote, so he bought weight. Lowstreet's water. The barges' iron. The Rookery's roofs next. - I.M.)
 note driverchest Pile-driver's stash | Blasting charges wrapped in oilcloth, and the drivers' pay, never collected.\n\nOn the cave wall above, a chalk hook you know by now, and under it: THE BARRELS ON THE PILES ARE THE SAME CHARGE. THE RAY'S HIDE ONLY GIVES TO A BLAST. LIGHT ONE UNDER IT, NOT UNDER YOU. - I.M.
@@ -392,5 +405,18 @@ prop fpdrift cave.rock=plain
 #     as on Caisson Yard; a pit or a dive shaft keeps its depth)
 # (keep=, lib 3.5.1 minor fixes 11-23: the talus raised the floor of the piles' pool 9 m - over its notes, the jacks' air
 #     pockets and the body - and buried the sunk house's dive site - left as built)
-cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low keep=83,31,16|10.4,0,25
+# (11-28 fs: left as built, both pools' walls stood bare - lib 3.6 sheets 13.42 -0.07 (68 faces) and 75.6 31.1 (29):
+#     walls= instead - still no talus, so the floors, notes, air pockets and the dive site stay as they are, but rock stood
+#     in the waterline along the walls, clear of every placed piece)
+cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low walls=80,32,19|13.5,0,26
+# (11-29 finfp1 CIFloating: six of that step's rocks hung high on the two pools' walls, their feet 3.8-6.3 m over the sea and
+#     8-16 m over the floor or the rock under them - two on another rock 1.0 and 1.6 m below. Lowered onto the floor they would
+#     stand in the dive pools and cover nothing; at their height they cover no face either (the sheet check's ray is at most 3 m
+#     over the sea), so they go: body= at the report's points plus the land centre, above= under each foot, the rocks below kept)
+clear at 25.02 -15.86 r=0.3 all body only=^BigBoulder1_Low above=3.2
+clear at 26.90 14.06 r=0.3 all body only=^BigBoulder1_Low above=5.2
+clear at 3.80 19.38 r=0.3 all body only=^BigBoulder1_Low above=4
+clear at 69.58 30.19 r=0.3 all body only=^BigBoulder2_Low above=5.7
+clear at 70.34 32.98 r=0.3 all body only=^BigBoulder1_Low above=3.9
+clear at 77.32 44.79 r=0.3 all body only=^BigBoulder1_Low above=4
 save The Foundation Piles

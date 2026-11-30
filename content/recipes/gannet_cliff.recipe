@@ -76,11 +76,36 @@ brush flatten from -18 -57 to -18 -96 r=9 s=20 frames=400 h=-3
 brush smooth from -18 -52 to -18 -62 r=7 s=6 frames=30
 call hw_mount x=45 z=40 b=24 h=34
 call hw_trail x=45 z=40 b=24 h=34 a0=228.37 turn=300 n=40 h0=12
+# (11-28 fm_gc: from h0 12 the trail runs a ridge over the hill's own slope, a gully 3-6 m down on its inner side; the
+# walker on its way down from the hilltop stepped off into it at 31 46 and could not climb back - "a step too high". A second
+# trail 3 m further in (b 21: the same heights at the same bearings, the gap closing to the summit) fills the gully and makes
+# the trail a bench cut into the hill)
+call hw_trail x=45 z=40 b=21 h=34 a0=228.37 turn=300 n=40 h0=12
 brush flatten at 45 40 r=9 s=20 frames=400 h=34
 call hw_basin x=72 z=-40 r=14 h=-14
 origin
 clear at 0 8 r=25
-call ar_cave x=-30 z=66 h=5 yaw=180 al=kennelrock chest=kennelchest
+# (11-29 fm_gc3: with the pit gatehouse shut, the way back from Gannet Crown comes down the hill's west flank onto the
+# plateau's north-east corner at 21 29 and runs west along z 25-28 to the camp - right on the plateau's north lip, where the
+# grid pads (set before origin, landing 2 m east and 2.2 m south) end in a soft edge at z 26-28 over the 5 m lowland. The
+# walker slid off at 15 29 onto the kennel hill's skin at the cliff's foot and could not climb the 7 m back. A shelf at
+# the plateau's 13 m, x 2-20.5 out to z 35, after origin so it lands where set: the lip 5 m off that way, the hill's skin
+# under ground there; west of x 2 the lowland and the kennel den's approach (x -3.5..4.5, z 41 on) stay as they were)
+for sx 5 17.5 2.5
+for sz 26 32 3
+brush flatten at $sx $sz r=3 s=20 frames=150 h=13
+next
+next
+clear from 5 29 to 17.5 29 r=4.5
+# (11-28 fm_gc2: at -30 66 the den's mouth (z 50) and its whole approach pad lay under Gannet Hole's hill (w10, 11-12):
+# that den, laid from -35 15.4 northwards, ends at z 45 and its dome reaches 14 m on past it, x -54..-16 - the kennel's
+# zone, box and note "can't get there" from any side, nearest reached 17 m off inside Gannet Hole's den. Moved 30 m east
+# and 4 m south onto the flat north lowland (4.7-5 m, the plateau's cliff 5 m south of the pad), clear of that hill)
+call ar_cave x=0 z=62 h=5 yaw=180 al=kennelrock chest=kennelchest
+# (11-28 fm_gc: the den's dry dome, uncapped, reached 42 m to the sides and 20 m in front and its hill stood across the
+# approach pad - kennel zone, box and note "can't get there", nearest reached 17 m south. Capped as Coral Observatory's
+# diver's den (the same ar_cave at yaw 180, the same reach; 18 still buried its way in there, 6 kept it clear))
+prop kennelrock cave.dome=6
 call ar_plane x=-62 z=25 h=6 yaw=80 al=birdplane crate=birdcrate
 clear from -18 -52 to -18 -4 r=3
 
@@ -113,9 +138,20 @@ for rz 0.75 5.25 1.5
 place Block_Floor_Tier3 - at -0.75 $rz y=4.84
 place Block_Floor_Tier3 - at 6.75 $rz y=4.84
 next
-place Block_Ladder_Tier3 pitladder at 3.75 0.2 y=0.1 yaw=0
-place Block_Ladder_Tier3 pitladder at 3.75 0.2 y=2.54 yaw=0
-place Block_Wall_Gate_Tier3 pitgate at 3.75 -0.75 y=4.84 yaw=0
+# (11-28 fm_gc: at yaw 0 against the south wall the ladder's climb trigger (0.3 m on its -z side, hw_mast's note) lay in
+# the wall and nobody could take hold. Turned 180 with its back to the wall, 0.3 m off it, the trigger stands in the pit;
+# x 3.4 centres the ladder (0.35 m to the pivot's +x at yaw 180) under the gate's rim tile)
+place Block_Ladder_Tier3 pitladder at 3.4 0.3 y=0.1 yaw=180
+place Block_Ladder_Tier3 pitladder at 3.4 0.3 y=2.54 yaw=180
+# (11-28 fm_gc2: with the gate across the rim strip, the rim either side of the ladder lay open to the plateau, and the
+# reach grid took the ladder as a 2-step bridge over the strip on its way from the camp to Gannet Crown - the walker went
+# down it into the pit and stuck there. A gatehouse on the strip (walls full height, the gate in its front at z -1.5):
+# every spot the ladder is taken from now lies inside it, so only the way down into the pit goes through the ladder)
+place Block_Wall_Tier3 - at 1.5 -0.75 y=4.84 yaw=90
+place Block_Wall_Tier3 - at 6 -0.75 y=4.84 yaw=90
+place Block_Wall_Tier3 - at 2.25 -1.5 y=4.84
+place Block_Wall_Tier3 - at 5.25 -1.5 y=4.84
+place Block_Wall_Gate_Tier3 pitgate at 3.75 -1.5 y=4.84 yaw=0
 place Zone_Trigger pit_floor at 3 3 y=1
 place Zone_Atmosphere pitdark at 3 3 y=1.5
 place Creature_Hyena choirdogs at 4.5 4.5 y=0.5
@@ -195,10 +231,21 @@ prop eggchest loot.refill=0
 note eggchest Egg store chest | The collectors' chest: climbing rope, nails, a bag of feathers and an iron ingot.
 place Creature_PufferFish eggpuffers at 66 -32 h=-9
 prop eggpuffers creature.count=2
+# (11-29 fs: lib 3.6 sheet round 63.62 -39.41 (report = recipe coordinates, land centre 0 0) - the egg store's hole stood bare
+#     from the beach's 2.5 m straight down to -13.6, 25 faces x 58-74 z -55..-27, seen from the sea. hw_basin ran before
+#     origin, so the hole lies 2 m east and 2.2 m south of its 72 -40: centred 74 -42 here. Rocked in the waterline only, no
+#     talus - the hole keeps its depth, the drowned store, its air pocket, the note and the puffers kept)
+cliffs at 74 -42 r=17 rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low walls=74,-42,17
+# (11-29 fs_gc_30546 CIFloating: three of that step's BigBoulder1_Low stood 7.6-9.4 m over the hole's ground, high on its rim -
+#     63.51 -32.77 h=3.52, 59.35 -40.82 h=1.64 (BigBoulder4_Low 0.83 m under it, kept) and 74.23 -28.53 h=2.14; they cover
+#     no face the sheet check sees, so they go: body= at each, above= just under its h, the rocks below kept)
+clear at 63.51 -32.77 r=0.3 all body only=^BigBoulder1_Low above=3.2
+clear at 59.35 -40.82 r=0.3 all body only=^BigBoulder1_Low above=1.4
+clear at 74.23 -28.53 r=0.3 all body only=^BigBoulder1_Low above=1.9
 # --- The kennel cave (north): a secret ----------------------------------------------------------------------------------
-call hw_zone x=-30 z=61 al=cavez id=kennelcave r=4 msg="The Choir's kennel cave. Chains on rings in the rock, the collars still buckled - and empty. The floor is wet with sea water."
+call hw_zone x=0 z=57 al=cavez id=kennelcave r=4 msg="The Choir's kennel cave. Chains on rings in the rock, the collars still buckled - and empty. The floor is wet with sea water."
 # (REACH 10-28: by the lantern no spot could reach the note (no clear line) - now on the floor beside the kennel chest)
-place Note_Paper magsnote at -28.7 59.5 h=5.45 drop yaw=180
+place Note_Paper magsnote at 1.3 55.5 h=5.45 drop yaw=180
 loot kennelchest Rope*2;Leather*3;Scrap*2;Battery*1
 prop kennelchest loot.refill=0
 note kennelchest Kennel box | The dog keeper's box: leather for collars, rope, scrap and a battery for her lamp.
@@ -251,6 +298,9 @@ prop pitgate on.use=hide|\nshow|pitladder\ngive||story:pitopen*1\nmessage||You h
 prop pitgate else.use=message||Only those who know the hymn may listen.
 prop pitladder obj.name=pitladder
 prop pitladder beh.hidden=1
+# (11-28 fm_gc: the hymn comes from Effigy Shoals, earlier in the plan; the reach walker opens the gate (and lets its ladder
+# down) as a player who brings it, so the way down to the pit floor and back up is walked, not skipped)
+island reach.brought=hymn
 prop pit_floor zone.id=pit_floor
 prop pit_floor zone.radius=2.5
 prop pit_floor zone.repeat=1

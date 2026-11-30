@@ -702,9 +702,11 @@ namespace DynamicIslands
 					foreach (string l in File.ReadAllLines(f))
 					{
 						string[] w = l.Trim().Split(new[] { ' ' }, 2);
-						if (w.Length == 2 && (verb != null ? w[0] == verb : (w[0] == "zone" || w[0] == "open" || w[0] == "reach" || w[0] == "read")) &&string.Equals(w[1].Trim(), target, StringComparison.OrdinalIgnoreCase)) return Path.GetFileName(f);
-						// (an air zone the play breathes in: "air <id> [here]" - Overpass Shoal's op_culvert and op_dair, islandfix 11-27)
-						if (verb == null && w.Length == 2 && w[0] == "air" && string.Equals(w[1].Trim().Split(' ')[0], target, StringComparison.OrdinalIgnoreCase)) return Path.GetFileName(f);
+						// (11-28 op4_28321: "air <zone> [here]" - the play breathes in that air pocket, so it got there: Overpass's
+						// op_culvert and op_dair, both in reach.byplay, still failed)
+						string tw = w.Length == 2 ? w[1].Trim() : "";
+						if (w.Length == 2 && w[0] == "air" && tw.EndsWith(" here", StringComparison.OrdinalIgnoreCase)) tw = tw.Substring(0, tw.Length - 5).Trim();
+						if (w.Length == 2 && (verb != null ? w[0] == verb : (w[0] == "zone" || w[0] == "open" || w[0] == "reach" || w[0] == "read" || w[0] == "air")) && string.Equals(tw, target, StringComparison.OrdinalIgnoreCase)) return Path.GetFileName(f);
 					}
 			}
 			catch (Exception) { }
@@ -850,10 +852,27 @@ namespace DynamicIslands
 				// give||story:X): the quest step that gives it comes first, so it is taken away as after that step - Overpass
 				// Shoal's capstone over the depot roof hatch kept the depot "can't get there", islandfix 11-26)
 				var given = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+				// (or a chest's loot holds it: Pumpcrown Works' hall door opens to the Authority coat off the laundry basket's loot -
+				// the walker kept the door shut and the hall's chests and notes "can't get there", fm_pc 11-28)
 				foreach (IslandObjectRef gr in e.Root.GetComponentsInChildren<IslandObjectRef>(true))
 					foreach (var kv in gr.Props)
-						foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(kv.Value ?? "", @"give\|[^|]*\|story:([A-Za-z0-9_]+)"))
+						foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(kv.Value ?? "",
+							kv.Key == ObjectProps.LootItems ? @"(?:^|;)\s*story:([A-Za-z0-9_-]+)" : @"give\|[^|]*\|story:([A-Za-z0-9_-]+)"))
 							given.Add(m.Groups[1].Value);
+				// (a Raft story item's token has a hyphen - story:raft-Vasagatan_BoltCutter, the cage pieces' gate and the cutter chest's loot:
+				// the token stopped at "raft", so a cage cut open with the island's own cutters stayed shut and its chest's middle was
+				// "inside" the cage's box, Rookery Stacks' Gull keeper's chest, fin 11-29)
+				// (a token a player brings from an earlier island of the plan: island reach.brought=X;Y - Gannet Cliff's pit gate opens
+				// for Effigy Shoals' hymn, the walker kept it shut and its ladder hidden, pit floor and strongbox "can't get there", fm_gc 11-28)
+				{
+					string bv;
+					IDictionary<string, string> ip = IslandCache.PropsOf(e);
+					if (ip != null && ip.TryGetValue("reach.brought", out bv) && !string.IsNullOrEmpty(bv))
+						foreach (string t in bv.Split(new[] { ';', ',', ' ' }, StringSplitOptions.RemoveEmptyEntries))
+							given.Add(t.Trim().StartsWith("story:", StringComparison.OrdinalIgnoreCase) ? t.Trim().Substring(6) : t.Trim());
+				}
+				int shownBy = 0;
+				var allRefs = e.Root.GetComponentsInChildren<IslandObjectRef>(true);
 				foreach (IslandObjectRef ir in e.Root.GetComponentsInChildren<IslandObjectRef>(false))
 				{
 					string onUse;
@@ -863,7 +882,7 @@ namespace DynamicIslands
 					{
 						string gate;
 						if (ir.Props.Keys.Count(k => k.StartsWith("if.")) != 1 || !ir.Props.TryGetValue("if.use", out gate)) continue;
-						var gm = System.Text.RegularExpressions.Regex.Match((gate ?? "").Trim(), @"^has\|story:([A-Za-z0-9_]+)(\|\d+)?$");
+						var gm = System.Text.RegularExpressions.Regex.Match((gate ?? "").Trim(), @"^has\|story:([A-Za-z0-9_-]+)(\|\d+)?$");
 						if (!gm.Success || !given.Contains(gm.Groups[1].Value)) continue;
 						storyGated = true;
 					}
@@ -872,10 +891,18 @@ namespace DynamicIslands
 						&& (a.Target.Length == 0 || a.Target.Equals("self", StringComparison.OrdinalIgnoreCase) || (own.Length > 0 && a.Target == own)));
 					if (!self) continue;
 					ir.gameObject.SetActive(false);
-					if (storyGated) gatedGone++; else gone++;
+					if (storyGated)
+					{
+						gatedGone++;
+						// (what that quest step shows comes with it: the pit gate's show|pitladder lets the ladder down, fm_gc 11-28)
+						foreach (ObjAction sa in ObjAction.ParseLines(onUse.Replace("\\n", "\n")).Where(a => a.Verb == "show" && a.Target.Length > 0))
+							foreach (IslandObjectRef sr in allRefs)
+								if (sr != null && sr != ir && sr.Name == sa.Target && !sr.gameObject.activeSelf) { sr.gameObject.SetActive(true); shownBy++; }
+					}
+					else gone++;
 				}
 				if (gone > 0) report.Add("REACH " + name + " | used-away | - | NOTE " + gone + " object(s) a player uses away (a hatch that hides itself) taken away as a player would");
-				if (gatedGone > 0) report.Add("REACH " + name + " | used-away | - | NOTE " + gatedGone + " object(s) gated by a story token the island gives, taken away as after that quest step");
+				if (gatedGone > 0) report.Add("REACH " + name + " | used-away | - | NOTE " + gatedGone + " object(s) gated by a story token the island gives, taken away as after that quest step" + (shownBy > 0 ? "; " + shownBy + " object(s) that step shows put out" : ""));
 			}
 			// (a plain gate an islander's answer hides (on.choiceN ... hide|gate, the islander not gated by if./else.): Thalassa
 			// Mooring's sea gate - any player asks Harbourmistress Elaine and it is gone; the grid saw it shut and the dry room
@@ -1478,6 +1505,7 @@ namespace DynamicIslands
 			GC.Collect();
 			shiftGrid = null; shiftTargets = null;
 			ReachCreaturesBack();
+			ReachRaftsBack();
 			done(problems);
 		}
 
@@ -1574,12 +1602,15 @@ namespace DynamicIslands
 		/// or a cave tunnel piece's round floor and the join plate between two pieces (bugfix 11-26, Thalassa Mooring's sea
 		/// gate: the tube's floor curves up into its walls, and where two pieces meet the 0.6 m wide body's foot touched the
 		/// curve and the plate a few cm under it - the cells across the join were no spots and the dry room behind it 'can't get
-		/// there', though the caves play swims through).</summary>
+		/// there', though the caves play swims through). And the den's (BalboaCave_Bear's) rock where the tube runs into it
+		/// (fin 11-30 th6: the tube's floor 0.3 m under the den's sloped lip at the join - the foot touched the lip and the one
+		/// cell across it was no spot, so the dry room still 'can't get there').</summary>
 		static bool StandGround(Collider c)
 		{
 			if (c == null) return false;
 			return c is TerrainCollider || c.name.StartsWith(DigTunnel.RockName, StringComparison.Ordinal) ||
-				c.name.StartsWith("TP_UnderwaterCaveTunnel", StringComparison.Ordinal) || c.name == CaveTool.JoinName;
+				c.name.StartsWith("TP_UnderwaterCaveTunnel", StringComparison.Ordinal) || c.name == CaveTool.JoinName ||
+				c.name.StartsWith(CaveTool.Room, StringComparison.Ordinal);
 		}
 
 		/// <summary>The player's body (bar the bottom 0.45 m, which steps over) swept from a to b at floor height y:
@@ -1656,7 +1687,11 @@ namespace DynamicIslands
 						// a room or join with no roof of its own under a hill - Riverfork's den join at 44.4-46.7 30 (the ground 11.6 m
 						// over its floor) cut the swim-in den off, 'can't get there', cave check 11-08. A point in the earth (Old Mine's
 						// -31.3 24.2 by a mouth's hole) has no walls round it)
-						if (overTerrain && OnPieceFloor(p) && WalledIn(p)) { solidWhy = ""; return false; }
+						// (and the cave hill's skin met over such a join's roofless gap the same: Thalassa's sea gate, the tube's end and the
+						// den's mouth leave a gap up to the skin 12 m over the floor - the cells across it were 'in the hill', fin 11-30 th6)
+						if ((overTerrain || overWhy.StartsWith("under the cave skin", StringComparison.Ordinal)) && OnPieceFloor(p) && WalledIn(p)) { solidWhy = ""; return false; }
+						if (!overTerrain && overWhy.StartsWith("under the cave skin", StringComparison.Ordinal) && OnPieceFloor(p) && CaveSidesAt(p)) { solidWhy = ""; return false; }
+						if (!overTerrain && overWhy.StartsWith("under the cave skin", StringComparison.Ordinal) && OnPieceFloor(p) && !CaveFloorUnder(p)) { solidWhy = ""; return false; }
 						solidWhy = "behind " + overWhy; return true;
 					}
 					if (TerrainHoleAt(t, p)) { if (DigTunnel.InPassage(p, -1f)) break; bool hc = CaveUnder(p, p.y + 30f); solidWhy = "hole," + caveWhy; return !hc; }
@@ -1791,6 +1826,38 @@ namespace DynamicIslands
 			}
 			finally { Physics.queriesHitBackfaces = was; }
 			return walls >= 6;
+		}
+
+		/// <summary>From 1 m over p, both ways along one of 4 lines (level, 4 m) meet the front face of a cave tube piece or a den
+		/// (CaveTool.Tunnel, CaveTool.Room): p is on the floor between a cave's walls, not on a tube's outside under its hill.</summary>
+		static bool CaveSidesAt(Vector3 p)
+		{
+			Vector3 e = p + Vector3.up * 1f;
+			for (int i = 0; i < 4; i++)
+			{
+				Vector3 d = Quaternion.Euler(0f, i * 45f, 0f) * Vector3.forward;
+				RaycastHit a, b;
+				if (Physics.Raycast(e, d, out a, 4f, reachMask, QueryTriggerInteraction.Ignore) && CavePiece(a.collider) &&
+					Physics.Raycast(e, -d, out b, 4f, reachMask, QueryTriggerInteraction.Ignore) && CavePiece(b.collider)) return true;
+			}
+			return false;
+		}
+
+		/// <summary>Under the floor p stands on (p is 0.5 m over it) a cave piece's floor facing up 1.8 to 8 m down: that floor is a cave
+		/// tube's or den's outer roof in the hill, not a floor inside one (fin 11-30 th11: Thalassa's sea gate join, the cells under the
+		/// open gap up to the cave skin have nothing under their floor and no walls both sides to tell them).</summary>
+		static bool CaveFloorUnder(Vector3 p)
+		{
+			RaycastHit f;
+			if (!Physics.Raycast(p + Vector3.up * 0.1f, Vector3.down, out f, 1.2f, reachMask, QueryTriggerInteraction.Ignore)) return false;
+			foreach (RaycastHit h in Physics.RaycastAll(f.point + Vector3.down * 0.05f, Vector3.down, 8f, reachMask, QueryTriggerInteraction.Ignore))
+				if (h.distance >= 1.75f && h.normal.y > 0.3f && CavePiece(h.collider)) return true;
+			return false;
+		}
+
+		static bool CavePiece(Collider c)
+		{
+			return c != null && (c.name.StartsWith(CaveTool.Tunnel, StringComparison.Ordinal) || c.name.StartsWith(CaveTool.Room, StringComparison.Ordinal));
 		}
 
 		static bool CaveUnder(Vector3 p, float ground)
@@ -2412,7 +2479,9 @@ namespace DynamicIslands
 						// (an item a step wants may come from a creature, a dig, or a behaviour's give - not a fault of reach)
 						// (a note a behaviour shows later - hidden at the start, so not here now - that the island's own play reads:
 						// checked by play, not a fault of reach; Rootcore, Tracker's Rise, Rootweave 11-09)
-						string readBy = st.Type == "read" ? ByPlayFile(tg, "read") : null;
+						// (a chest a behaviour shows when its machine runs, opened by the island's play, the same: the Abyss's Compressor chest
+						// (hw_machine's reward, beh.hidden), pfab 11-28)
+						string readBy = st.Type == "read" || st.Type == "open" ? ByPlayFile(tg, st.Type) : null;
 						report.Add("REACH " + e.HostName + " | step target '" + tg + "' | " + label + " | " + (st.Type == "collect" || st.Type == "blueprint" ? "NOTE not in a chest or object found now (a behaviour, creature or dig gives it)" : readBy != null ? "NOTE hidden now (a behaviour shows it): CHECKED BY PLAY (" + readBy + " reads it)" : "FAIL not found on the island now"));
 						if (st.Type != "collect" && st.Type != "blueprint" && readBy == null) problems++;
 						continue;
@@ -2773,6 +2842,83 @@ namespace DynamicIslands
 			reachAway.Clear();
 		}
 
+		// (the walker's collisions with a raft that is not the island's, turned off while a reach runs, see ReachWalkPath)
+		static readonly List<KeyValuePair<Collider, Collider>> reachRaftIgnored = new List<KeyValuePair<Collider, Collider>>();
+
+		static CharacterController ReachCC(Network_Player pl)
+		{
+			return pl.PersonController != null && pl.PersonController.controller != null ? pl.PersonController.controller : pl.GetComponent<CharacterController>();
+		}
+
+		/// <summary>A raft's block (a Block not the island's) round the walker's body or just over its head, not yet passed
+		/// through; null when none.</summary>
+		static Collider ReachForeignRaft(Network_Player pl, IslandWorldState.Entry e)
+		{
+			CharacterController cc = ReachCC(pl);
+			if (cc == null || e.Root == null) return null;
+			Vector3 f = ReachFeet(pl);
+			foreach (Collider c in Physics.OverlapCapsule(f + Vector3.up * 0.2f, f + Vector3.up * (cc.height + 0.6f), 1.0f, reachMask, QueryTriggerInteraction.Ignore))
+				if (c != null && !c.transform.IsChildOf(pl.transform) && !c.transform.IsChildOf(e.Root.transform) && ReachRaftCollider(c) && !Physics.GetIgnoreCollision(cc, c))
+					return c;
+			return null;
+		}
+
+		/// <summary>A collider of a raft, never an island's: anything on the player's raft, one under a Block, or Raft's own
+		/// pooled "block collider" at sea level - and none under any island's root (an island's walls are Blocks with a
+		/// "block collider" too: walking through them would hide real failures, Utopia's lighthouse wall pf2ut 11-28).
+		/// (Raft bakes its raft's block colliders into pooled "block collider" objects that are under no Block - "Scene Prefabs
+		/// (block collider)": the Abyss's, Vasagatan's and Spirecrest's ways out surfaced under the player's raft and stuck,
+		/// the Block-only check never saw it, pf2ab/rg8f/rg8a2 11-28)</summary>
+		static bool ReachRaftCollider(Collider c)
+		{
+			if (c == null) return false;
+			foreach (IslandWorldState.Entry i in IslandWorldState.Islands)
+				if (i != null && i.Root != null && c.transform.IsChildOf(i.Root.transform)) return false;
+			Raft r = ComponentManager<Raft>.Value;
+			if (r != null && (c.transform.IsChildOf(r.transform) || (r.body != null && c.attachedRigidbody == r.body))) return true;
+			if (c.GetComponentInParent<Block>() != null) return true;
+			// (a pooled one: under no Block, and where a raft floats - the sea's top, a raft's few floors at most)
+			float y = c.bounds.center.y;
+			return c.name == "block collider" && y > -3f && y < 8f;
+		}
+
+		/// <summary>The walker passes through the raft c belongs to (its blocks' colliders within 40 m); how many.</summary>
+		static int ReachIgnoreRaft(Network_Player pl, IslandWorldState.Entry e, Collider c)
+		{
+			CharacterController cc = ReachCC(pl);
+			Block b = c.GetComponentInParent<Block>();
+			if (cc == null || c == null) return 0;
+			// (no Block over it - Raft's pooled "block collider": the player's raft when it is on it, else the pool it sits in)
+			Raft r = ComponentManager<Raft>.Value;
+			bool onRaft = r != null && (c.transform.IsChildOf(r.transform) || (r.body != null && c.attachedRigidbody == r.body));
+			Transform holder;
+			if (b != null)
+			{
+				Transform top = b.transform;
+				for (Transform t = b.transform.parent; t != null; t = t.parent) if (t.GetComponent<Block>() != null) top = t;
+				holder = top.parent != null ? top.parent : top;
+			}
+			else holder = onRaft && c.transform.IsChildOf(r.transform) ? r.transform : c.transform.parent != null ? c.transform.parent : c.transform;
+			int n = 0;
+			IEnumerable<Collider> all = holder.GetComponentsInChildren<Collider>();
+			if (b == null && onRaft && r.body != null && !c.transform.IsChildOf(r.transform)) all = all.Concat(r.body.GetComponentsInChildren<Collider>());
+			foreach (Collider o in all)
+			{
+				if (o == null || o.isTrigger || (e.Root != null && o.transform.IsChildOf(e.Root.transform)) || !ReachRaftCollider(o)) continue;
+				if ((o.bounds.center - cc.transform.position).sqrMagnitude > 1600f || Physics.GetIgnoreCollision(cc, o)) continue;
+				Physics.IgnoreCollision(cc, o, true);
+				reachRaftIgnored.Add(new KeyValuePair<Collider, Collider>(cc, o));
+				n++;
+			}
+			return n;
+		}
+
+		static void ReachRaftsBack()
+		{
+			foreach (var p in reachRaftIgnored) if (p.Key != null && p.Value != null) Physics.IgnoreCollision(p.Key, p.Value, false);
+			reachRaftIgnored.Clear();
+		}
+
 		/// <summary>The player through a path of the grid, moved by Raft itself: the first point is the start in the sea (the
 		/// one teleport); then the walker looks at the next point and holds Walk (swimming and diving look up or down at it),
 		/// jumps at a ledge it doesn't get over, turns aside a little when stuck, and on a ladder looks up or down and holds Walk.
@@ -2856,7 +3002,7 @@ namespace DynamicIslands
 						// (a raft's block that is not the island's - the player's own raft or a trader raft drifting past the island
 						// while the walker swims out to the sea: Thalassa Mooring's walks "crossed block collider" 94 m off its middle,
 						// s6u 11-26. The island's ways are what the walk proves, a raft on the move is not part of them)
-						if (!h.collider.transform.IsChildOf(e.Root.transform) && h.collider.GetComponentInParent<Block>() != null) continue;
+						if (!h.collider.transform.IsChildOf(e.Root.transform) && ReachRaftCollider(h.collider)) continue;
 						// (a collider Raft's own CharacterController never meets - a layer the player's layer ignores, or a pair
 						// set to ignore - is passed through by a real player too, e.g. a landmark zipline's rope: not tunnelling, PQ11 10-27)
 						CharacterController gcc = pl.GetComponent<CharacterController>();
@@ -2872,7 +3018,8 @@ namespace DynamicIslands
 			bool ladderUpTop = false; Vector3 ladderFace = Vector3.zero;
 			// (the ladder last climbed - its waypoint, its top - and the tries at stepping off its top, see ReachLadderClock)
 			int ladI = -1, ladK = -1, dismountTry = 0; float ladTopY = 0f;
-			int backs = 0, bj;
+			int backs = 0, bj, rafts = 0;
+			Collider fr;
 			for (int i = 1; i < way.Count; i++)
 			{
 				wdWay = Time.realtimeSinceStartup; wdTried = false; wdMoved = 99f; hbProg++; wpAt = i;
@@ -2884,7 +3031,7 @@ namespace DynamicIslands
 				// (a teleport step: the player at the object uses it and is put where it puts them - the grid's link, see above)
 				if (g.Tele.Contains(ReachGrid.TeleKey(way[i - 1], k)))
 				{
-					PlayerMove.To(pl, W(k) + Vector3.up * 0.1f, ControllerType.Ground);
+					PlayerMove.To(pl, W(k) + Vector3.up * 0.95f, ControllerType.Ground);
 					for (int f = 0; f < 20; f++) { MmHold(pl, false); yield return null; }
 					prev = ReachFeet(pl) + Vector3.up * 0.9f;
 					continue;
@@ -3022,13 +3169,20 @@ namespace DynamicIslands
 				// a next spot too high to jump onto (ReachLadderStepFirst) sends the step off to the nearest floor within reach)
 				Vector3 hf = ReachFeet(pl);
 				bool tooHigh = afterUp && ReachLadderStepFirst(hf.y, W(k).y);
-				Vector3? edge = !afterUp ? (Vector3?)null : tooHigh ? LadderTopFloor(hf, W(k), hf.y - 0.3f, hf.y + 0.75f) : dismountTry > 0 ? LadderTopFloor(hf, W(k), W(k).y - 0.35f, W(k).y + 0.35f) : null;
+				// (and a step off not ahead goes to the floor's nearest edge on the first try too, an edge with floor on to the next
+				// spot and the least of the shaft to cross: the walker stepped straight at the grid's spot - over the hatch's corner -
+				// and fell; alone it made it on the second try with the edge (utdiag1), but in the full run it fell 2 m onto a ledge
+				// in the shaft and never took the ladder again: Utopia's Keeper's box utfix1, Rootweave's vd_tower rwfix2 11-28)
+				// (but both tries at that edge fell at the Abyss's peak mast, pfab 11-28, which the old order had made: each try steps off
+				// another way - straight at the spot, the nearest floor edge, the edge with floor on to the spot - three tries, not two)
+				int offWay = tooHigh ? -1 : !ahead ? (dismountTry == 0 ? 2 : dismountTry == 1 ? 1 : 0) : (dismountTry == 0 ? 0 : dismountTry == 1 ? 1 : 2);
+				Vector3? edge = !afterUp ? (Vector3?)null : tooHigh ? LadderTopFloor(hf, W(k), hf.y - 0.3f, hf.y + 0.75f) : offWay > 0 ? LadderTopFloor(hf, W(k), W(k).y - 0.35f, W(k).y + 0.35f, offWay == 2) : null;
 				float stepY = tooHigh && edge.HasValue ? edge.Value.y : W(k).y;
 				if (tooHigh && edge.HasValue) { offTo = edge.Value - hf; offTo.y = 0f; ahead = ladderFace.sqrMagnitude < 0.01f || offTo.sqrMagnitude < 0.01f || Vector3.Dot(offTo.normalized, ladderFace.normalized) > 0.7f; }
 				if (ReachLadderDismount(ladderUpTop, hf.y, stepY, ahead))
 				{
 					hopFrom = hf.y;
-					if (!ahead && stepY > hf.y + 0.05f) riseT = dismountTry == 1 ? 0.6f : 0.3f;
+					if (!ahead && stepY > hf.y + 0.05f) riseT = dismountTry >= 1 ? 0.6f : 0.3f;
 					jumpT = Mathf.Max(0.45f, riseT + 0.15f);
 				}
 				if (reachOnly != "" && afterUp) Log("  off the ladder's top (try " + (dismountTry + 1) + "): feet " + (ReachFeet(pl) - e.Position).ToString("F2") + ", floor " + (W(k).y - e.Position.y).ToString("F2") + ", ahead " + ahead + ", rise " + riseT.ToString("F2") + (edge.HasValue ? ", edge at " + (edge.Value - e.Position).ToString("F2") : "") + (tooHigh ? " (the next spot out of a jump's reach: onto the floor beside first)" : ""));
@@ -3044,11 +3198,11 @@ namespace DynamicIslands
 					Vector3 d = aim - p;
 					Vector3 flat = new Vector3(d.x, 0f, d.z);
 					float flatLen = flat.magnitude;
-					// (fell back down the ladder's shaft from its top: climb it again once, then the walk fails - see ReachLadderClock)
-					if (afterUp && !Climbing(pl) && p.y < ladTopY - 1.5f && aim.y > p.y + 1.5f && ladI >= 1 && dismountTry >= 1)
+					// (fell back down the ladder's shaft from its top: climb it again twice, each time stepping off another way, then the walk fails - see ReachLadderClock)
+					if (afterUp && !Climbing(pl) && p.y < ladTopY - 1.5f && aim.y > p.y + 1.5f && ladI >= 1 && dismountTry >= 2)
 					{
 						mmWalk = 0f; mmJump = false;
-						result("stuck: fell back down the ladder's shaft from its top (" + (ladTopY - e.Position.y).ToString("F1") + ") to " + (p - e.Position).ToString("F1") + " twice, stepping off to " + (aim - e.Position).ToString("F1") +
+						result("stuck: fell back down the ladder's shaft from its top (" + (ladTopY - e.Position.y).ToString("F1") + ") to " + (p - e.Position).ToString("F1") + " three times, stepping off to " + (aim - e.Position).ToString("F1") +
 							" - the floor " + (aim.y - (ladTopY - 0.33f)).ToString("F2") + " m over the feet Raft holds at the ladder's end (a player reaches ~0.3 m)");
 						yield break;
 					}
@@ -3057,7 +3211,25 @@ namespace DynamicIslands
 						dismountTry++;
 						Log("  fell back down the ladder from its top (" + (ladTopY - e.Position.y).ToString("F1") + ") to " + (p - e.Position).ToString("F1") + " stepping off to " + (aim - e.Position).ToString("F1") + " - climbing again, try " + (dismountTry + 1));
 						mmWalk = 0f; mmJump = false;
-						i = ladI - 1;
+						// (fell off the top outside the shaft, not down it: over the deck's 0.4 m parapet at hw_mast's top, onto the ground
+						// outside - the walker then walked straight at the ladder, pressed on the shaft's wall from outside and every try
+						// after was lost: Sinkmarket's signal mast pf2sm/pf3sm fell to (41.1, 39.1, 28.2) past the south wall, the Abyss's
+						// peak mast pf2ab/pf3ab 11-28. A player walks back round through the door: back along the way to the last spot on
+						// it the walker can walk straight to)
+						int reIn = ladI;
+						Vector3 reBody = p + Vector3.up * 0.9f, reFoot = W(way[ladI - 1]);
+						// (outside: a wall between the body and the ladder's foot spot at the body's own height, still falling. It lands first)
+						if (ladI >= 2 && Physics.Linecast(reBody, new Vector3(reFoot.x, reBody.y, reFoot.z), reachMask, QueryTriggerInteraction.Ignore))
+						{
+							CharacterController rcc = pl.GetComponent<CharacterController>();
+							for (int f = 0; f < 240 && rcc != null && !rcc.isGrounded && !inWaterNow(pl); f++) { MmHold(pl, false); yield return null; }
+							p = ReachFeet(pl); reBody = p + Vector3.up * 0.9f;
+							if (Physics.Linecast(reBody, reFoot + Vector3.up * 0.9f, reachMask, QueryTriggerInteraction.Ignore))
+								for (int j = ladI - 1; j >= Mathf.Max(1, ladI - 60); j--)
+									if (g.Kind[way[j]] == 0 && Mathf.Abs(W(way[j]).y - p.y) < 1.2f && !Physics.Linecast(reBody, W(way[j]) + Vector3.up * 0.9f, reachMask, QueryTriggerInteraction.Ignore))
+									{ reIn = j; Log("  (landed outside the ladder's shaft at " + (p - e.Position).ToString("F1") + ": walking back in from waypoint " + j + " at " + (W(way[j]) - e.Position).ToString("F1") + ")"); break; }
+						}
+						i = reIn - 1;
 						break;
 					}
 					// (progress counts the way down too: a drop's last metre is a fall, not a walk)
@@ -3089,8 +3261,18 @@ namespace DynamicIslands
 					if (dist < best - 0.15f) { best = dist; since2 = 0f; } else since2 += Time.deltaTime;
 					if (since2 > 2.5f)
 					{
+						// (a raft that is not the island's over the walker or in its way - a trader raft or a stray drifting by: on
+						// Spirecrest's drowned exchange the swimmer came up under a 'Scene Prefabs' block 20 m south of the pit, at a
+						// different spot each walk, the grid's way clear when it was made, rg8a2 11-28. A player swims round it; the
+						// walker passes through it, as the frame check already lets it, noted)
+						if (rafts < 3 && (fr = ReachForeignRaft(pl, e)) != null)
+						{
+							rafts++;
+							Log("  (a raft not the island's in the way at " + (p - e.Position).ToString("F1") + ": " + BlockerName(fr) + "; the walker passes through its " + ReachIgnoreRaft(pl, e, fr) + " colliders)");
+							since2 = 0f;
+						}
 						// (a jump at whatever stops it - a ledge, a rock's lip at the shore - as a player would)
-						if (hops < 3 && d.y > -0.9f) { hops++; hopFrom = p.y; jumpT = 0.4f; since2 = 1.2f; }
+						else if (hops < 3 && d.y > -0.9f) { hops++; hopFrom = p.y; jumpT = 0.4f; since2 = 1.2f; }
 						// (a swimmer at a lip: a player climbs out where the lip top is near the surface (up to 0.6 m over the sea, within
 						// 1.6 m of the feet), or stands on the bed by the lip (standing depth, 0.8 m short of it) and steps or jumps up
 						// (RJump). Raft's water controller cannot rise out of the sea, so the walker lifts the feet onto the lip - varuna and
@@ -3139,6 +3321,12 @@ namespace DynamicIslands
 					Look(pl, yaw, pitch);
 					mmWalk = 1f;
 					if (riseT > 0f) { mmWalk = 0f; riseT -= Time.deltaTime; }
+					// (off a ladder's top, in the air over the next spot: let go of walking and drop onto it - jumping back off hw_mast's
+					// ladder onto the deck tile behind it, the walker walked on through the jump 1 m past the spot and over the deck's front
+					// parapet, 26 m down outside the mast, all three tries: Hookline Stack's boom deck box, fin 11-28)
+					// (not a swimmer: one off a flooded ladder's top over the next spot is never grounded, and let go of walking it floated
+					// at the surface over the roof spot under it with the walk at 0 - Thalassa's drowned house way out, fin 11-30 th5)
+					if (afterUp && !inWater && flatLen < 0.45f && p.y > aim.y - 0.1f && !Climbing(pl)) { CharacterController airCc = pl.GetComponent<CharacterController>(); if (airCc != null && !airCc.isGrounded) mmWalk = 0f; }
 					MmHold(pl, false);
 					ReachTrace(pl, e, "walk to " + (aim - e.Position).ToString("F1") + " jump=" + mmJump);
 					yield return null;
@@ -3157,11 +3345,39 @@ namespace DynamicIslands
 
 		/// <summary>After a climb to a ladder's top: the nearest spot of a floor between lo and hi (the next spot's height within
 		/// 0.35 m, or what a jump off the ladder reaches), at most 1.8 m round the feet with nothing in the way at the floor's
-		/// height - a point 0.35 m in past it, to step off toward; of those at one distance, the one most toward the next spot.</summary>
-		static Vector3? LadderTopFloor(Vector3 feet, Vector3 aim, float lo, float hi)
+		/// height - a point 0.35 m in past it, to step off toward; of those at one distance, the one most toward the next spot.
+		/// With viaFloor: first the edge with floor on from it to the next spot whose step from the feet crosses the least open
+		/// shaft (then the nearest) - an edge across the hatch from the next spot sent the walk back over it.</summary>
+		static Vector3? LadderTopFloor(Vector3 feet, Vector3 aim, float lo, float hi, bool viaFloor = false)
 		{
 			int mask = reachMask != 0 ? reachMask : ~0;
 			Vector3 toAim = aim - feet; toAim.y = 0f;
+			if (viaFloor)
+			{
+				Vector3? pick = null; float pickGap = float.MaxValue, pickR = float.MaxValue;
+				for (float r = 0.4f; r <= 1.81f; r += 0.2f)
+					for (int a = 0; a < 16; a++)
+					{
+						Vector3 dir = Quaternion.Euler(0f, a * 22.5f, 0f) * Vector3.forward;
+						Vector3 q = feet + dir * r;
+						RaycastHit h;
+						if (!Physics.Raycast(new Vector3(q.x, hi + 0.65f, q.z), Vector3.down, out h, hi - lo + 0.8f, mask, QueryTriggerInteraction.Ignore)) continue;
+						if (h.normal.y < 0.64f || h.point.y < lo || h.point.y > hi) continue;
+						Vector3 la = new Vector3(feet.x, h.point.y + 0.5f, feet.z), lb = h.point + Vector3.up * 0.5f + dir * 0.35f;
+						if (Physics.Linecast(la, lb, mask, QueryTriggerInteraction.Ignore)) continue;
+						Vector3 c = new Vector3(q.x, h.point.y, q.z) + dir * 0.35f;
+						if (!LadderTopFloorRun(c, aim, mask)) continue;
+						float gap = 0f;
+						for (float t = 0.1f; t < r; t += 0.1f)
+						{
+							Vector3 s = feet + dir * t;
+							RaycastHit sh;
+							if (!Physics.Raycast(new Vector3(s.x, hi + 0.65f, s.z), Vector3.down, out sh, hi - lo + 0.8f, mask, QueryTriggerInteraction.Ignore) || sh.point.y < lo) gap += 0.1f;
+						}
+						if (gap < pickGap - 0.05f || (Mathf.Abs(gap - pickGap) <= 0.05f && r < pickR - 0.01f)) { pick = c; pickGap = gap; pickR = r; }
+					}
+				if (pick.HasValue) return pick;
+			}
 			for (float r = 0.4f; r <= 1.81f; r += 0.2f)
 			{
 				Vector3? best = null; float bestDot = -2f;
@@ -3180,6 +3396,24 @@ namespace DynamicIslands
 				if (best.HasValue) return best;
 			}
 			return null;
+		}
+
+		/// <summary>Floor all the way from a (an edge at a ladder's top) toward b, its first 3 m in 0.25 m steps: ground or a
+		/// floor under each point, none more than 0.45 m under the lower end - no open shaft or hatch on the way.</summary>
+		static bool LadderTopFloorRun(Vector3 a, Vector3 b, int mask)
+		{
+			Vector3 f = b - a; f.y = 0f;
+			float len = Mathf.Min(f.magnitude, 3f);
+			if (len < 0.05f) return true;
+			f.Normalize();
+			float top = Mathf.Max(a.y, b.y) + 0.65f, low = Mathf.Min(a.y, b.y) - 0.45f;
+			for (float t = 0.25f; t <= len + 0.001f; t += 0.25f)
+			{
+				Vector3 s = a + f * t;
+				RaycastHit h;
+				if (!Physics.Raycast(new Vector3(s.x, top, s.z), Vector3.down, out h, top - low, mask, QueryTriggerInteraction.Ignore)) return false;
+			}
+			return true;
 		}
 
 		/// <summary>The last spot before way[i] (at most 6 back) where the way is in the sea - a swim spot or a floor under the

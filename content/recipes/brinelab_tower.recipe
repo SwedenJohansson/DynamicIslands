@@ -75,6 +75,11 @@ call labroof s=8
 place Block_Ladder_Tier3 - at 1.35 4.2 h=0.3 sy=1.23
 place Block_Ladder_Tier3 - at 1.35 4.2 h=3.3 sy=1.23
 place Block_Ladder_Tier3 - at 1.35 4.2 h=6.3 sy=1.23
+# (fs 11-29: a climber on the line at x 1.35 hit the lobby's east floor tile (2.25 3.75, x 1.5..3.0) with the head at
+#     2.5 m, 0.15 m from its edge - lab 2 and the roof unreached. The lobby hatch opened east to x 1.8, as the greenhouse's:
+#     the tile swapped for a 1.2 m one, x 1.8..3.0)
+clear at 2.25 3.75 r=0.1 all only=Block_Floor_Tier3 above=0 below=1
+place Block_Floor_Tier3 labfloors at 2.4 3.75 h=0.3 sx=0.8
 prop labwalls tint.color=#a7b2b0
 prop labwalls tint.amount=0.3
 
@@ -225,6 +230,12 @@ call sk_cave x=-48 z=-6 h=3 yaw=0 al=blcave2 chest=blcave2chest
 prop blcave2 cave.dome=14
 brush flatten from -51 9 to -64 14 r=2.5 s=20 frames=120 h=3.4
 clear from -51 9 to -64 14 r=3 body
+# (REACH 11-28 b7 bl7: the walk in came off that path's east end and cut the corner into the den's arch at x -53.5, stuck
+#     at -54 7.7 on the den's west jamb - its front wall's skin at the feet, CaveSkin normal north - with a bamboo and bushes
+#     from sk_plants (x=-64 z=1) inside the den at -51.9 5.2, -49.9 6.9 and -50.1 2.8 narrowing the way in. Those cleared, and a
+#     rock stood in the jamb's corner, -56.3..-52.3 7.8..9.6, so the way in turns down the arch's middle, x -52..-46)
+clear at -49 2 r=9 all body only=Bamboo|Bush|Pickup_Landmark_Tree
+place BigBoulder4_Low - at -54.3 8.7 h=3.2 rot=0,0,0 sx=0.85 sy=1 sz=0.8
 call sk_plants x=24 z=66 r=26.4 seed=24210
 call sk_reef x=-20 z=-60 r=5 seed=24230
 # (REACH 11-02: a 5x5 m hollow on the hill's east flank, 35-37 77-79, h 6.4-11.3, had one way out, a 1.2 m step up: a mid-step pad)
@@ -401,4 +412,33 @@ place RT_PillarThick zipposts at 17.53 66.22 ground y=18 sy=0.1467
 # (CIFloating 11-26: a generated blue flower north of the west cave hung 0.65 m over the ground the cave hill's apron left there)
 #     (b7_lt2: CIFloating names points from the land centre, 0.98 2.17 from the origin - the flower is at -32.5 14.55 here)
 clear at -32.5 14.55 r=1.2 only=Pickup_Landmark_Flower_Blue all
+# (11-28 fs: lib 3.6 sheet round -5.04 -3.00 (report) - the drowned pit's walls round the tower, 27 bare faces 8-13 m
+#     high down to -15: rocked in the waterline only, no talus - the pit and its flooded storeys kept)
+cliffs at -2.5 -0.5 r=15 rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low walls=-2.5,-0.5,15
+# (fs 11-29: the cliffs step's rocks, shaped after they were stood, grew into the tower - a BigBoulder2_Low over its north
+#     wall at -1.5 4.5, h 1.3, in the lobby: the ladder's foot spots 7 -> 3, the safety board unusable, the walk to the flooded
+#     floors (dived before) sent down the ladder stack instead. Any rock whose body reaches within 0.5 m of the tower's walls
+#     (x -5.1..7.8 with the lean, z -4.5..4.5) taken out)
+clear from -5.1 4.5 to 7.8 4.5 r=0.5 all body only=^BigBoulder
+clear from -5.1 -4.5 to 7.8 -4.5 r=0.5 all body only=^BigBoulder
+clear from -5.1 -4.5 to -5.1 4.5 r=0.5 all body only=^BigBoulder
+clear from 7.8 -4.5 to 7.8 4.5 r=0.5 all body only=^BigBoulder
+# (fs 11-29 CIFloating: a gap rock of the cliffs step stood 4.3 m over the ground on another, 1.2 m under it, on the pit's
+#     west wall - report -10.03 -0.55, the recipe's -9.05 1.62; above= keeps the rock under it)
+clear at -9.05 1.62 r=1 all only=BigBoulder4_Low above=2.2
+# (fs 11-29 sheet: those clears took the rocks off the pit's north and west walls round the tower's NW corner - 7 faces
+#     bare in 3 cells (report -5.77 3.58). The north wall's two faces at x -3.81 and -1.86 (z 7.42..9.37) given the cliffs
+#     step's own rock from x 1.55 (it covers the faces at 0.10 and 2.05), moved two ground points west: the wall's profile
+#     is the same there and the rock stays as far off the tower's north wall as the one it copies)
+# (fs 11-29 rerun: still 3 cells, 6 faces - the copy was 1.7 times too big (place's sx= is on the piece's spawn scale, 1.7,
+#     the saved scale is not), so the face at -1.86 had its ray's start inside the rock and saw the land first. The copy at
+#     the saved scale / 1.7. The NW corner's cell (the west wall's faces at z 1.56, 3.52, 5.47 and the corner's north face
+#     at x -7.72, z 5.47..7.42) rocked too: the cliffs step's rock at -5.76 6.89 (covers the face at x -5.76, the same
+#     wall one point east) moved one point west for the corner, and turned 270 degrees onto the west wall for the other three -
+#     all 1.4 m into the wall from the face's foot like it, over 1 m off the tower's walls)
+place BigBoulder4_Low - at -2.355 8.70 h=6.09 rot=0.92,201.69,0.37 sx=1.2716 sy=2.0088 sz=1.0258
+place BigBoulder4_Low - at -7.710 6.890 h=4.47 rot=352.73,180.86,359.89 sx=0.6268 sy=1.6569 sz=0.6268
+place BigBoulder4_Low - at -9.138 5.474 h=4.47 rot=352.73,90.86,359.89 sx=0.6268 sy=1.6569 sz=0.6268
+place BigBoulder4_Low - at -9.138 3.521 h=4.47 rot=352.73,90.86,359.89 sx=0.6268 sy=1.6569 sz=0.6268
+place BigBoulder4_Low - at -9.138 1.568 h=4.47 rot=352.73,90.86,359.89 sx=0.6268 sy=1.6569 sz=0.6268
 save Brinelab Tower

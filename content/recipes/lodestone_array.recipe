@@ -82,7 +82,7 @@ place Loot_Chest westcache at -21 3 ground sit yaw=90
 place ZiplinePath_Landmark zipring at 15 -15 h=17.05
 # (c3 round 4, 11-21: the far end where the save moved it back in c3z38 - its rope was in the ground between the ends)
 zipto zipring -0.55 17.31
-prop zipring zip.slack=-0.692
+prop zipring zip.slack=-0.173
 place ZiplinePath_Landmark zipnorth at 1 19 h=17.05
 zipto zipnorth 19 1
 place ZiplinePath_Landmark zipeast at 19 -1 h=17.05
@@ -118,6 +118,9 @@ place VP_GlassBridge_Broken bridgebroken at 0 -11 h=5 scale=0.5
 place Zone_Trigger bridgezone at 0 -7.5 h=5.5
 place ZiplinePath_Landmark zipback at 3.5 -5 h=17.05
 zipto zipback 15 -15
+# (11-29: its rope crosses the east arm's line at 6.9 -9.9, both at slack -1.73 the ropes touched there 4.3 m up - tighter, it
+# runs 0.65 m over that line)
+prop zipback zip.slack=-0.173
 call zippost x=-2.22 z=-4.03 sy=1.78
 prop zipposts tint.color=#3c4046
 prop zipposts tint.amount=0.6

@@ -44,28 +44,30 @@ brush flatten from -34 -24 to -12 -24 r=26 s=20 frames=80 h=42
 # (the ladder trail down its north face: three cliff bands 6 m high, each faced with timber cribbing (at z -4.5, 1.5 and
 # 7.5) with a landing of planks behind its top; ledges at 36 and 30 m between them, the foot at 24 m - drawn in strokes
 # across the face from the top down)
-brush flatten from -30 -9 to -18 -9 r=2 s=20 frames=30 h=42
-brush flatten from -30 -8 to -18 -8 r=2 s=20 frames=30 h=42
-brush flatten from -30 -7 to -18 -7 r=2 s=20 frames=30 h=42
-brush flatten from -30 -6 to -18 -6 r=2 s=20 frames=30 h=42
-brush flatten from -30 -5 to -18 -5 r=2 s=20 frames=30 h=42
-brush flatten from -30 -4 to -18 -4 r=2 s=20 frames=30 h=36
-brush flatten from -30 -3 to -18 -3 r=2 s=20 frames=30 h=36
-brush flatten from -30 -2 to -18 -2 r=2 s=20 frames=30 h=36
-brush flatten from -30 -1 to -18 -1 r=2 s=20 frames=30 h=36
-brush flatten from -30 0 to -18 0 r=2 s=20 frames=30 h=36
-brush flatten from -30 1 to -18 1 r=2 s=20 frames=30 h=36
-brush flatten from -30 2 to -18 2 r=2 s=20 frames=30 h=30
-brush flatten from -30 3 to -18 3 r=2 s=20 frames=30 h=30
-brush flatten from -30 4 to -18 4 r=2 s=20 frames=30 h=30
-brush flatten from -30 5 to -18 5 r=2 s=20 frames=30 h=30
-brush flatten from -30 6 to -18 6 r=2 s=20 frames=30 h=30
-brush flatten from -30 7 to -18 7 r=2 s=20 frames=30 h=30
-brush flatten from -30 8 to -18 8 r=2 s=20 frames=30 h=24
-brush flatten from -30 9 to -18 9 r=2 s=20 frames=30 h=24
-brush flatten from -30 10 to -18 10 r=2 s=20 frames=30 h=24
-brush flatten from -30 11 to -18 11 r=2 s=20 frames=30 h=24
-brush flatten from -30 12 to -18 12 r=2 s=20 frames=30 h=24
+# (fsd 11-29, REACH: at frames=30 a 12 m stroke left each ledge half way up its slope - the middle band's ground 1.56 m
+# over the ledge, the ladders' holds 1.0-1.4 m off, no floor at a ladder's top, the 36 m ledge a trap; 300 as the town's)
+brush flatten from -30 -9 to -18 -9 r=2 s=20 frames=300 h=42
+brush flatten from -30 -8 to -18 -8 r=2 s=20 frames=300 h=42
+brush flatten from -30 -7 to -18 -7 r=2 s=20 frames=300 h=42
+brush flatten from -30 -6 to -18 -6 r=2 s=20 frames=300 h=42
+brush flatten from -30 -5 to -18 -5 r=2 s=20 frames=300 h=42
+brush flatten from -30 -4 to -18 -4 r=2 s=20 frames=300 h=36
+brush flatten from -30 -3 to -18 -3 r=2 s=20 frames=300 h=36
+brush flatten from -30 -2 to -18 -2 r=2 s=20 frames=300 h=36
+brush flatten from -30 -1 to -18 -1 r=2 s=20 frames=300 h=36
+brush flatten from -30 0 to -18 0 r=2 s=20 frames=300 h=36
+brush flatten from -30 1 to -18 1 r=2 s=20 frames=300 h=36
+brush flatten from -30 2 to -18 2 r=2 s=20 frames=300 h=30
+brush flatten from -30 3 to -18 3 r=2 s=20 frames=300 h=30
+brush flatten from -30 4 to -18 4 r=2 s=20 frames=300 h=30
+brush flatten from -30 5 to -18 5 r=2 s=20 frames=300 h=30
+brush flatten from -30 6 to -18 6 r=2 s=20 frames=300 h=30
+brush flatten from -30 7 to -18 7 r=2 s=20 frames=300 h=30
+brush flatten from -30 8 to -18 8 r=2 s=20 frames=300 h=24
+brush flatten from -30 9 to -18 9 r=2 s=20 frames=300 h=24
+brush flatten from -30 10 to -18 10 r=2 s=20 frames=300 h=24
+brush flatten from -30 11 to -18 11 r=2 s=20 frames=300 h=24
+brush flatten from -30 12 to -18 12 r=2 s=20 frames=300 h=24
 # (the town on the flat west shore: main street and the building plots, the wharf's head)
 brush flatten from -115 -44 to -115 12 r=20 s=20 frames=300 h=3
 brush flatten from -104 -17 to -90 -17 r=8 s=20 frames=300 h=3
@@ -103,6 +105,16 @@ brush flatten from 24 -60 to 24 -26 r=9 s=20 frames=60 h=11.5
 brush flatten from 16 -49 to 16 -28 r=5 s=20 frames=50 h=11.5
 brush flatten from 32 -49 to 32 -28 r=5 s=20 frames=50 h=11.5
 brush flatten at 30.5 -61.5 r=4 s=20 frames=30 h=11.5
+# (fsd 11-29, REACH: the ledge's stroke above stood its east edge 1.1 m over the switchbacks' top (10.5 at 32.4 -61.9),
+# the mine, its tally board, strongbox and cache out of reach: a short ramp up onto it; and the canyon's one way out east
+# past the turn was a 1.3 m step (11.8 at 41.6 -61.8, 13.1 at 43.5) - a trap: a step half way)
+call dabs 34.5 -61.8 10.3 31.5 -61.8 11.5 n=3 r=1.6
+brush flatten at 42.6 -61.8 r=1.2 s=20 frames=25 h=12.45
+# (fsd2 11-29, REACH: the canyon by the mine still a trap - its nearest way out, up onto the turn west of 40 -62.5 (its
+# frames=30 stroke left it about 10 m), a 1.4 m step (8.7 at 37.9 -65.5, 10.1 at 37.9 -63.6): a step half way, as east)
+brush flatten at 37.9 -64.55 r=1.2 s=20 frames=25 h=9.4
+# (fsd3 11-29, REACH: the canyon's other way out east, 6.8 at 30.4 -68.6 to 8.0 at 32.3 -66.8, a 1.2 m step: a step half way)
+brush flatten at 31.3 -67.7 r=1.2 s=20 frames=25 h=7.4
 # (the Double Bar ranch on the east plain; the box canyon behind it, cut into the hills)
 brush flatten at 106 2 r=22 s=20 frames=60 h=13.5
 brush flatten at 110 -13 r=8 s=20 frames=60 h=13.5
@@ -130,6 +142,8 @@ clear from -40 58 to 40 60 r=3
 clear from 40 60 to 88 32 r=3
 clear from 88 32 to 100 16 r=3
 clear from -24 12 to -40 30 r=3
+# (fsd4 11-29, play: the boulder by the trestle road stopped the walk)
+clear at -3.5 -69.4 r=0.3 all body only=^BigBoulder2_Low
 
 # ===== Chapter 1 - Sundown ===============================================================================================
 # --- The wharf: a boardwalk on posts out over its channel, crates on it, a rowing boat drawn up on the beach ------------
@@ -305,7 +319,8 @@ place CaravanBarebones1 - at -44.5 -70 ground yaw=-20 tilt=12
 # (the engine's tank thrown off beside it on the canyon floor: lying across the engine it ran into the canyon's north
 # bank, its middle buried 1 m, CIGroundIslands)
 place Placeable_FuelTank - at -43.94 -73.95 sit rot=0,340,90
-place RT_PipeDownStraight - at -46.3 -68.8 h=7.2 rot=0,0,15
+# (fsd 11-29: at h=7.2 its bottom hung 3.8 m over the canyon floor, touching nothing - set on the ground)
+place RT_PipeDownStraight - at -46.3 -68.8 sit rot=0,0,15
 # (10-30 P: the log on the canyon floor beside the engine; at h=8 it lay on the engine's top, out of reach)
 place Note_Book engineerlog at -49.0 -71.0 ground y=0.3 drop yaw=20
 place Caravan_Green_02 - at -50.5 -76.6 h=5.4 rot=0,15,88
@@ -361,7 +376,8 @@ place "Box Big" fallenbox at 2.5 -79 h=-5 drop yaw=30
 place Loot_SunkenBarrel riverbarrel at 6.5 -82 h=-5.5 drop yaw=10
 # (lib 3.5.1 minor fixes 11-23: the cliffs step below sloped the river's west wall as talus, which buried the fish at
 #     x 4 - it swims in the channel left on the east side now)
-place Creature_AnglerFish riverthing at 7.5 -86 h=-4
+# (11-28 fs: back in the middle of the river, clear of the rocks now stood along both banks, below)
+place Creature_AnglerFish riverthing at 4.5 -83 h=-4
 place Zone_Trigger trestlezone at -8 -75 h=5.5
 # (the railhead at the switchbacks' foot, three lengths: the last two ran on into the bank the switchbacks raised and
 # were buried in it, CIGroundIslands)
@@ -457,7 +473,8 @@ place Zone_Trigger watchtowerzone at -30.4 -32.4 h=49.6
 # foot, the mayor's proclamation and the zone hidden until the signal --------------------------------------------------
 # (each band: a wall of timber cribbing three planks high, a landing of planks behind its top, the ladder up its face)
 # (lo: how far under the ledge the lowest course starts; t: its thickness - see the middle band)
-macro cribband z hl lo=1 t=1
+# (lz: how far out from the wall's middle the ladder stands - see the two upper bands)
+macro cribband z hl lo=1 t=1 lz=0.25
 for cx -26.25 -21.75 1.5
 place Block_Wall_Wood - at $cx $z h={$hl-$lo} sz=$t
 place Block_Wall_Wood - at $cx $z h={$hl+1.43}
@@ -465,13 +482,36 @@ place Block_Wall_Wood - at $cx $z h={$hl+3.86}
 place Block_Floor_Wood - at $cx {$z-0.75} h={$hl+6}
 place Block_Floor_Wood - at $cx {$z-2.25} h={$hl+6}
 next
-place LandmarkLadder_6m mesaladder at -24 {$z+0.25} h=$hl yaw=180
+place LandmarkLadder_6m mesaladder at -24 {$z+$lz} h=$hl yaw=180
 end
-call cribband 7.5 24
+# (fsd2 11-29, REACH: the two upper ladders flat on their walls gave no hold - the ground a hand reaches in front of them was
+# a band under 1 m deep (the wall's foot, the band's slope behind it), narrower than the reach grid's ~0.96 m cells: nearest
+# spot 1.0 and 1.4 m off; and the middle one no floor at its top. Each now 0.5 m out onto the ledge, a plank pad at its
+# foot reaching 1.5 m in front of it, and a plank sill over the wall's top out to it, where the climb ends)
+macro ladderpads z hl
+for cx -25.5 -22.5 1.5
+place Block_Floor_Wood - at $cx {$z+1.5} h=$hl
+next
+for cx -26.25 -21.75 1.5
+place Block_Floor_Wood - at $cx $z h={$hl+6.3}
+next
+end
+# (fsd4 11-29, REACH: the lowest ladder alone still flat on its wall with no pad or sill: out 0.5 m with both, as the two above)
+call cribband 7.5 24 lz=0.75
+call ladderpads 7.5 24
 # (its face stands half way up the slope, the ground 1.56 m over the ledge: the lowest course 25 cm higher, its top over
 # the ground - a metre under, it was buried whole, CIGroundIslands; 10% thicker where it reaches into the course on it)
-call cribband 1.5 30 lo=0.75 t=1.1
-call cribband -4.5 36
+call cribband 1.5 30 lo=0.75 t=1.1 lz=0.75
+call ladderpads 1.5 30
+call cribband -4.5 36 lz=0.75
+call ladderpads -4.5 36
+# (fsd5 11-29, REACH mesatop: off the top sill toward the fort the walker left the landing's east end and slid into the pit
+# the h36 strokes leave behind the top wall's back (to about z -6.7, x -15.3), and could not climb out. The landing's two
+# floor rows go on east over it to x -15, level with the mesa top)
+for cx -20.25 -15.75 1.5
+place Block_Floor_Wood - at $cx -5.25 h=42
+place Block_Floor_Wood - at $cx -6.75 h=42
+next
 place Balboa_DirectionSign - at -21 11 ground yaw=200
 place Note_Sign proclamation at -22.6 11.4 ground yaw=180
 place Zone_Trigger homeward at -24 11 y=1.5
@@ -539,7 +579,9 @@ scatter "Pickup_Landmark_Flower_Red" 6 at 0 0 r=99.4 seed=4483 free=3
 # a jump course, a maze, five sheriff stars about the island (a set), and at the house the telegraph office set that wants the telegraph key and the wire spool
 call hw_zone x=43 z=27 al=sc_hillz id=sc_hill r=8 h=1 msg="Buzzard Butte. The whole island below you."
 brush flatten at 39.5 26 r=5 s=20 frames=300 h=27.3
-call hw_mast x=39 z=27 h0=27.3 lv=6 a=sc_mast chest=sc_topchest top=Placeable_Flag_01
+# (fsd 11-29, REACH: no floor at the pole ladder's top, the box with no spot - ladx 2.15 brings the deck tile to the ladder,
+# the flag to the corner off that tile, as Hookline Stack's mast)
+call hw_mast x=39 z=27 h0=27.3 lv=6 a=sc_mast chest=sc_topchest top=Placeable_Flag_01 topx=0.35 topz=2.65 ladx=2.15
 call ar_cave x=-63 z=-33 h=16.4 yaw=0 al=sc_caverock chest=sc_cavechest
 # (cave.foot=wet: a dry-foot den's raised sand spread 14 m round it down the hill and buried the town's bank vault walls and fences 1-7 m in game -
 # the saved ground there is the den-less town flat (3 m), IG5 11-18)
@@ -705,6 +747,9 @@ prop vultures creature.zone=derailment
 info title=Sundown Canyons
 info author=Custom Islands
 info description=A red-rock island of canyons and mesas: the town of Sundown on its shore, a ranch on the plain, a silver train derailed in the canyon, a mine with a lift through Black Mesa - and on the mesa's top, the outlaw fort where the gang took the town's silver and the bank's key. The sheriff rode after them and didn't come back. Her badge is on the desk.
+# (fsd 11-29: targets the play walks or climbs to - the mine up the switchbacks, the cabin, the watchtower, the barn, the vault
+# after its key - and the rock stacks' hop course, as caisson_yard's)
+island reach.byplay=mine;Foreman's tally board;Foreman's strongbox;Mine cache;Gang's ledger;Gang's loot chest;watchtower;Barn tack chest;Bank vault;Rock stacks;Top rock
 island on.arrive=message||A town of false fronts and boardwalks under red canyons. The saloon's doors swing in the wind. Somewhere up in the rocks, dogs howl - a lot of dogs.
 
 story sheriffkey|Sheriff's key ring|quest:Utopia_KeyPrison|Sheriff Brennan's key ring: the jail, the gun locker.
@@ -998,24 +1043,35 @@ clear at -79.4 -100.0 r=1.5 all only=^CaravanIsland_SmallRock_1
 clear at 110.5 37.4 r=1.5 all only=^BigSharpRock_2
 clear at -67.9 -74.3 r=1.5 all only=^BigSharpRock_2
 
-# (TRAP 11-01 N: the trench by the mine a player drops into, its lowest side a 1.6 m step: a ladder up it)
-place Block_Ladder - at 17.4 -30.6 h=21.0 yaw=180
-place Block_Pillar_Wood - at 17.4 -30.8 h=21.0
+# (TRAP 11-01 N's ladder up the trench by the mine, at 17.4 -30.6 h=21, is gone (fsd 11-29): since the trench was cut to the
+# mine's floor (11.5, 11-18) it hung 9 m over the gallery, its foot on nothing)
 
-# (TRAP 11-01 N: the middle ledge of the ladder trail (36 m) had no way off, its 6 m landmark ladders
-# give no hold: plain ladders up both crib walls beside them)
-place Block_Ladder - at -25.62 -0.69 h=30.0 yaw=180
-place Block_Ladder - at -25.62 -0.69 h=32.42 yaw=180
-place Block_Ladder - at -25.62 -0.69 h=34.84 yaw=180
-place Block_Pillar_Wood - at -25.62 -0.89 h=30.0
-place Block_Ladder - at -25.62 -6.69 h=36.0 yaw=180
-place Block_Ladder - at -25.62 -6.69 h=38.42 yaw=180
-place Block_Ladder - at -25.62 -6.69 h=40.84 yaw=180
-place Block_Pillar_Wood - at -25.62 -6.89 h=36.0
+# (TRAP 11-01 N's plain ladders beside the 36 m ledge's landmark ladders are gone (fsd2 11-29): they stood 2.2 m behind the
+# crib walls, buried in the band's slope and through the landings' planks - no foot, no floor at the top; the landmark
+# ladders hold now, see ladderpads)
 
 # (lib 3.5.1 minor fixes 11-23: CISheetIslands still found bare cliff walls at the waterline here, drawn as stretched
 #     sheets - sloped as rock talus to 10 m under the sea, and rock stood in the waterline at the faces still bare (rocks=),
 #     as on Caisson Yard; a pit or a dive shaft keeps its depth; the trestle's reach of the river kept as it was (keep=):
 #     the talus piled under its decks and boulders stood up against them)
-cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low keep=5,-75,13
+# (11-28 fs: that kept reach left the river's walls bare all round (lib 3.6 sheet 3.46 -75.39, 33 faces, drawn as
+#     stretched sheets): rocks stood on the riverbed along both banks and both ends, set by hand between the trestle's
+#     legs and under its decks (tops 3.2 m, the decks at 4); walls= instead of keep= - no talus, rocks at any face
+#     still bare)
+place BigBoulder4_Low - at -2 -83 h=0.65 rot=0,0,0 yaw=90 sx=0.75 sy=1.83 sz=1.4
+place BigBoulder4_Low - at -2 -79.6 h=-0.5 rot=0,0,0 yaw=90 sx=0.75 sy=1.57 sz=1.4
+place BigBoulder4_Low - at -2 -75.05 h=-0.5 rot=0,0,0 yaw=90 sx=0.65 sy=1.57 sz=1.4
+place BigBoulder4_Low - at -2 -70.4 h=-0.5 rot=0,0,0 yaw=90 sx=0.75 sy=1.57 sz=1.4
+place BigBoulder4_Low - at -2 -66.9 h=0.65 rot=0,0,0 yaw=90 sx=0.75 sy=1.83 sz=1.4
+place BigBoulder4_Low - at 10 -67.2 h=0.65 rot=0,0,0 yaw=90 sx=0.75 sy=1.83 sz=1.4
+place BigBoulder4_Low - at 11.8 -70.4 h=-0.5 rot=0,0,0 yaw=90 sx=0.75 sy=1.57 sz=1.4
+place BigBoulder4_Low - at 12 -75.05 h=-0.5 rot=0,0,0 yaw=90 sx=0.65 sy=1.57 sz=1.2
+place BigBoulder4_Low - at 11.8 -79.6 h=-0.5 rot=0,0,0 yaw=90 sx=0.75 sy=1.57 sz=1.4
+place BigBoulder4_Low - at 10 -83.9 h=0 rot=0,0,0 yaw=90 sx=0.9 sy=1.68 sz=1.4
+place BigBoulder4_Low - at 0.5 -64 h=0.65 rot=0,0,0 sx=0.75 sy=1.83 sz=1.2
+place BigBoulder4_Low - at 4.4 -62.6 h=0.65 rot=0,0,0 sx=0.75 sy=1.83 sz=1.2
+place BigBoulder4_Low - at 8 -64.6 h=0 rot=0,0,0 sx=0.6 sy=1.68 sz=1.2
+place BigBoulder4_Low - at 0.8 -86.4 h=0.65 rot=0,0,0 sx=0.8 sy=1.83 sz=1.2
+place BigBoulder4_Low - at 4.6 -88.3 h=0 rot=0,0,0 sx=0.55 sy=1.68 sz=1
+cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low walls=5,-75,15
 save Sundown Canyons

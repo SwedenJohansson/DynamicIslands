@@ -143,9 +143,9 @@ First: [Three things you can make](#three-things-you-can-make) (island, world pl
 
 ## 1. Installing
 
-> **Experimental Alpha Release:** this is the mod's first release, an early alpha. Things are likely to change, some systems might be
-> unstable, and progress is not guaranteed to be saved - back up the worlds you care about (Raft keeps them in
-> `%USERPROFILE%\AppData\LocalLow\Redbeet Interactive\Raft\User`). The main menu shows this in the **EXPERIMENTAL ALPHA
+> **Early Stable Release:** the storylines are finished, but they may still need fixes and improvements - please report
+> every issue you see in the Custom Islands Discord channel. Back up the worlds you care about (Raft keeps them in
+> `%USERPROFILE%\AppData\LocalLow\Redbeet Interactive\Raft\User`). The main menu shows this in the **EARLY STABLE
 > RELEASE** box right of the middle, with the mod's version and four buttons: **Discord** (the Custom Islands Discord
 > server; Discord blue, it pulses gently so new players find the community), **Guide (PDF)** (this guide, which comes with the mod), **Report a problem** ([section 14](#14-reporting-a-problem))
 > and **Check for updates** (it asks raftmodding.com for the newest version and tells you whether you have it, with a
@@ -157,7 +157,7 @@ First: [Three things you can make](#three-things-you-can-make) (island, world pl
 > *Tip: you may be able to update from the Raft Mod Loader's mods menu.*
 > Drag the box anywhere you like; it stays where you put it. It steps aside while another window of the main menu is
 > open (New Game, Load World, Settings, the island library...) and comes back when you close it. **Got it** folds it into a slim bar with the same buttons (its
-> **Show** opens it again); its **X** closes it altogether, and then only a small **Custom Islands: help** button is left in
+> **Show** opens it again); its **X** (top right) closes it altogether, and then only a small **Custom Islands: help** button is left in
 > the menu's bottom right corner, which opens it again. The mod remembers either for this version only (in `notice.txt`),
 > so a new version shows the whole box again.
 
@@ -224,7 +224,7 @@ picker, World settings, the island library, Defaults...) a small tip by the mous
 status bar at the bottom says it instead, and in a world the Custom Islands window has its own hint line.
 
 ![The main menu](images/main-menu.jpg)
-*The whole main menu. The EDITOR button opens the island editor ([section 4](#4-building-your-own-island-the-editor)), ISLAND LIBRARY the island library; the EXPERIMENTAL ALPHA RELEASE box (drag it anywhere), here folded with Got it, keeps its Discord, Guide and Report a problem buttons (Show opens it again). It steps aside while New World or any other window is open.*
+*The whole main menu. The EDITOR button opens the island editor ([section 4](#4-building-your-own-island-the-editor)), ISLAND LIBRARY the island library; the EARLY STABLE RELEASE box (drag it anywhere), here folded with Got it, keeps its Discord, Guide and Report a problem buttons (Show opens it again). It steps aside while New World or any other window is open.*
 
 ## 3. Sailing: custom islands in your world
 
@@ -3476,7 +3476,7 @@ reach the worlds you saved yourself ([4.7](#47-saving-and-sharing)).
 
 Joining with another version shows a warning naming both versions, and the game goes on. Every release of a version
 says the same number (3.6), so each build also carries a short stamp: another build of the same version shows a notice
-naming both stamps. Either way, everyone installs the same, newest release - check the **EXPERIMENTAL ALPHA RELEASE**
+naming both stamps. Either way, everyone installs the same, newest release - check the **EARLY STABLE RELEASE**
 box on the main menu, which shows the version - and updates **before** the next session, not in the middle of an
 adventure. A newer world hosted by an older version keeps the lines it doesn't know and warns ("saved by a newer Custom
 Islands"); versions from before 2026-10-06 drop them (the story chain, levels, the plan's copy, private storages) when
@@ -4453,6 +4453,7 @@ Other files:
 | `editor_light.txt` | The editor's time of day (the Light button) |
 | `editor_skysea.txt` | Whether the editor shows Raft's sky and sea |
 | `rulescache.txt` | The islands' own rules, kept so lists open fast (made again if you delete it) |
+| `hashcache.txt` | A short fingerprint of each island file, so saving a big world is quick (made again if you delete it) |
 | `summarycache.txt` | Each saved island's title, description and quests, so the island lists open at once (made again if you delete it) |
 | `testkit.txt` | Whether the editor's **Test** gives the starter kit (**Kit: On/Off**, [4.9](#49-trying-the-island-in-a-world-test)) |
 | `errors.txt` | The errors the mod noticed, to attach to a report ([14](#14-reporting-a-problem)) |
@@ -4760,7 +4761,7 @@ them off. Pick the level that fits: easy, hard, or getting back to where a world
 **Do I need a new world after updating?** No. A world made with an earlier version plays on. When the host loads it, the
 mod puts right what an island that went missing left behind: an island you left before its quest was done shows its
 Receiver dot again however far away it is, and a quest you finished on a copy you spawned earlier counts, so the next
-frequency comes. Back up the worlds you care about first (this is an alpha).
+frequency comes. Back up the worlds you care about first.
 
 **Raft crashed, or I loaded an older save, right after a quest's reward. Is the reward gone?** No. A reward follows
 Raft's saves: the quest goes back with the save, and when you finish it again the reward is paid again, once. A reward
@@ -4781,7 +4782,7 @@ More: the [README](../README.md) (every feature, file and command, the limitatio
 
 ## 14. Reporting a problem
 
-This is an alpha, and your reports are how it gets better. A good report lets someone who wasn't there see what
+The storylines are finished, and your reports are how they get better. A good report lets someone who wasn't there see what
 happened, and make it happen again on their own PC. Please include:
 
 1. **What happened, in detail.** What you did, step by step, from starting Raft or loading the world up to the problem:
