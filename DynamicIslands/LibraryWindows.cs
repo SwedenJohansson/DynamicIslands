@@ -20,7 +20,7 @@ namespace DynamicIslands.Editor
 
 		static RectTransform window;
 		static Text title, includes, basedOn, status;
-		static InputField titleField, authorField, summaryField, descriptionField, tagsField, playersField, lengthField;
+		static InputField titleField, authorField, summaryField, descriptionField, tagsField, playersField;
 		static Button remixButton, shareButton, openButton;
 		static RawImage preview, iconPreview;
 		static string islandName, planName, lastZip;
@@ -60,8 +60,6 @@ namespace DynamicIslands.Editor
 			RectTransform pair = UIKit.Row(left, 28f, 6f, "Pair");
 			UIKit.Size(UIKit.Label(pair, "Players", 12, UIKit.TextMuted).gameObject, 80);
 			playersField = UIKit.Field(pair, "1-8", "", 28f, "How many players it's made for");
-			UIKit.Size(UIKit.Label(pair, "Length", 12, UIKit.TextMuted).gameObject, 60);
-			lengthField = UIKit.Field(pair, "about 1 hour", "", 28f, "How long it takes to play");
 			remixButton = UIKit.Button(left, "", () => { info.remix = !info.remix; ShowRemix(); }, "Whether others may change it and share their version (they must credit you either way)", -1, 28f, 13);
 			basedOn = UIKit.Label(left, "", 11, UIKit.TextMuted, TextAnchor.MiddleLeft, FontStyle.Italic, "BasedOn");
 			UIKit.Size(basedOn.gameObject, -1, 16);
@@ -88,7 +86,7 @@ namespace DynamicIslands.Editor
 			UIKit.Size(UIKit.Label(buttons, "", 12).gameObject, -1, -1, 1);
 			UIKit.Button(buttons, "Close", Close, "Close", 110, 34f, 13);
 			WindowKeys keys = window.gameObject.AddComponent<WindowKeys>();
-			keys.Typing = () => new[] { titleField, authorField, summaryField, descriptionField, tagsField, playersField, lengthField }.Any(f => f != null && f.isFocused);
+			keys.Typing = () => new[] { titleField, authorField, summaryField, descriptionField, tagsField, playersField }.Any(f => f != null && f.isFocused);
 			keys.Close = Close;
 			window.gameObject.SetActive(false);
 		}
@@ -114,7 +112,7 @@ namespace DynamicIslands.Editor
 			if (info.author.Length == 0) info.author = SteamName();
 			title.text = plan != null ? "SHARE A PLAN: " + plan : "SHARE AN ISLAND: " + island;
 			titleField.text = info.title; authorField.text = info.author; summaryField.text = info.summary; descriptionField.text = info.description;
-			tagsField.text = string.Join(", ", info.tags ?? new string[0]); playersField.text = info.players; lengthField.text = info.length;
+			tagsField.text = string.Join(", ", info.tags ?? new string[0]); playersField.text = info.players;
 			basedOn.text = info.basedOn.Length > 0 ? "Based on " + info.basedOn : "";
 			ShowRemix();
 			includes.text = Includes();
@@ -163,7 +161,7 @@ namespace DynamicIslands.Editor
 		static void Read()
 		{
 			info.title = titleField.text.Trim(); info.author = authorField.text.Trim(); info.summary = summaryField.text.Trim();
-			info.description = descriptionField.text.Trim(); info.players = playersField.text.Trim(); info.length = lengthField.text.Trim();
+			info.description = descriptionField.text.Trim(); info.players = playersField.text.Trim(); info.length = "";
 			info.tags = tagsField.text.Split(',').Select(t => t.Trim().ToLowerInvariant()).Where(t => t.Length > 0).Distinct().ToArray();
 			// (a first export takes its id from the title; later ones keep it, so they update the same entry)
 			if (info.version <= 1) info.id = LibraryPack.IdFrom(info.title);

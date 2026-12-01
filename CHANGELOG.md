@@ -9,6 +9,10 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 
 ---
 
+## Unreleased
+
+- **No estimated play times** (players, island makers): the library entry editor no longer has a **Length** field ("about 1 hour"), so packs you export carry no play-time estimate.
+
 ## 3.6.1 - 2026-12-01
 
 - **Clearer island counts and texts** (players): World settings, the island picker and Esc > Custom Islands now count the same thing - your islands - and say **+ brand-new** when the NEW EACH TIME row is ticked (a new player no longer reads "1 left out" for the unticked brand-new row). The picker no longer points to console commands (it says the host changes the list in Esc > Custom Islands), an empty list says no islands are installed yet, and the random-islands-off note no longer blames the world plan.

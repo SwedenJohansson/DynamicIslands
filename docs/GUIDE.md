@@ -1393,8 +1393,8 @@ plan window (a plan open) click **Export...**. The **Share** window says what go
 - an island taken from someone else's entry that says no to changed versions can't be exported; the title and author must be filled in.
 
 Fill in the **title**, **author** (your Steam name to start with), a one-line **summary**, a **description** (what
-players find, how long it takes, what you had in mind, e.g. "best with Fierce monsters" - a pack never sets difficulty
-or other World settings; the player's own choices always apply), **tags**, **players** and **length**, and whether
+players find, what you had in mind, e.g. "best with Fierce monsters" - a pack never sets difficulty
+or other World settings; the player's own choices always apply), **tags** and **players**, and whether
 **others may change it and share their version** (they must credit you either way; a changed version of someone else's entry says **Based on <title> by <author>**:
 that credit goes along). The **picture** is what the
 editor's camera shows: close the window, move the view, open it again, or click **Take picture**; its middle becomes the
