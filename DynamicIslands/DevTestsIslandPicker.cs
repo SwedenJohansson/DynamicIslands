@@ -16,7 +16,7 @@ namespace DynamicIslands
 	/// </summary>
 	public static partial class DevTests
 	{
-		[ConsoleCommand(name: "CIIslandPickerRows", docs: "Dev, main menu: World settings > CHOOSE ISLANDS... - the rows show a picture, the description and the right quest badge (Rookery Cliffs: no quest; an island with a quest: QUEST), islands A to Z, the window smaller than the island library, search + a row's tick + Tick shown, Tick all / Untick all, and Done keeps the choice (reopened, it shows). Screenshots picker_top, picker_quest, picker_search, picker_alloff. Leaves every island ticked")]
+		[ConsoleCommand(name: "CIIslandPickerRows", docs: "Dev, main menu: World settings > CHOOSE ISLANDS... - the rows show a picture, the description and the right quest badge (Rookery Cliffs: no quest; an island with a quest: QUEST), islands A to Z, the window smaller than the island library, search + a row's tick, Tick all / Untick all, and Done keeps the choice (reopened, it shows). Screenshots picker_top, picker_quest, picker_search, picker_alloff. Leaves every island ticked and NEW EACH TIME unticked (the 3.6.1 default)")]
 		public static void IslandPickerRowsCommand(string[] args) { StartTest(IslandPickerRowsRoutine()); }
 
 		static IEnumerator IslandPickerRowsRoutine()
@@ -134,6 +134,7 @@ namespace DynamicIslands
 			yield return null;
 			Check(ref ok, IslandPickerWindow.IsOpen && !IslandPickerWindow.IsTicked(noQuest) && quest != null && IslandPickerWindow.IsTicked(quest), "reopened, '" + noQuest + "' is still unticked");
 			WorldIslands.Chosen.Clear();
+			WorldIslands.Chosen.Add(CustomIslandSpawner.GeneratedEntry);
 			IslandPickerWindow.Close();
 			WorldSettingsWindow.Close();
 			box.gameObject.SetActive(false);

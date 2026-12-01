@@ -4186,7 +4186,7 @@ Every player in the world gets the host's options, also when joining later. The 
 In every world except those of the plan *No custom islands*, islands turn up by chance while you sail: every
 island you have saved or downloaded, plus brand-new generated ones and the map types listed in `spawnpool.txt`
 ([section 10](#10-settings-files)). The group **Islands while sailing** in the World settings window chooses which of
-them this world may meet. Its button, **CHOOSE ISLANDS...**, says how many take part (`all 42`, `30 of 42`, or `none` when you untick them all: then only a world plan's own islands come). The counts are for islands only; **+ new** is added when a **NEW EACH TIME** row is ticked. The button
+them this world may meet. Its button, **CHOOSE ISLANDS...**, says how many take part (`all 42`, `30 of 42`, or `none` when you untick them all: then only a world plan's own islands come). The counts are for islands only (here and in Esc > Custom Islands); **+ brand-new** is added when a **NEW EACH TIME** row is ticked. The button
 opens the list:
 
 - one compact row per island or kind of island, A to Z: a **tick box**, a **picture**, the name, a badge, two lines of

@@ -114,7 +114,7 @@ namespace DynamicIslands.Editor
 			Text title = UIKit.Label(head, "ISLANDS WHILE SAILING", 22, UIKit.Accent, TextAnchor.MiddleLeft, FontStyle.Bold, "Title");
 			UIKit.UseTitleFont(title);
 			UIKit.Label(head, "for the world you create", 12, UIKit.TextMuted, TextAnchor.MiddleRight, FontStyle.Italic);
-			Text intro = UIKit.Label(panel, "These turn up by chance while you sail. Untick the ones this world shouldn't have; islands you make or download later join in. Point at a row for its whole description. (In a world the host uses the console commands WorldIslands and WorldIslandsGap.)",
+			Text intro = UIKit.Label(panel, "These turn up by chance while you sail. Untick the ones this world shouldn't have; islands you make or download later join in. Point at a row for its whole description. Later the host can change this list in the world: Esc > Custom Islands.",
 				12, UIKit.TextColor, TextAnchor.UpperLeft, FontStyle.Normal, "Intro");
 			intro.horizontalOverflow = HorizontalWrapMode.Wrap;
 			UIKit.Size(intro.gameObject, -1, 32);
@@ -172,7 +172,7 @@ namespace DynamicIslands.Editor
 			List<string> kinds = all.Where(e => !WorldIslands.IsIsland(e)).OrderBy(WorldIslands.Label, StringComparer.OrdinalIgnoreCase).ToList();
 			List<string> islands = all.Where(WorldIslands.IsIsland).OrderBy(e => e, StringComparer.OrdinalIgnoreCase).ToList();
 			fromLibrary = LibraryIslands();
-			if (all.Count == 0) Header("Nothing can turn up while sailing: every island is left out (Defaults... in World settings).");
+			if (all.Count == 0) Header("No islands installed yet: make one in the editor or download some from the library.");
 			if (islands.Count > 0) { Header("YOUR ISLANDS (" + islands.Count + ")"); foreach (string e in islands) AddRow(e); }
 			if (kinds.Count > 0) { Header("NEW EACH TIME"); foreach (string e in kinds) AddRow(e); }
 			ShowEntry();
@@ -451,13 +451,13 @@ namespace DynamicIslands.Editor
 			HashSet<string> off = WorldIslands.Chosen;
 			int taking = all.Count(e => !off.Contains(e));
 			bool newOnes = WorldIslands.Candidates().Any(e => !WorldIslands.IsIsland(e) && !off.Contains(e));
-			if (entryButton != null) UIKit.LabelOf(entryButton).text = "CHOOSE ISLANDS...   " + (taking == all.Count ? "all " + all.Count : taking == 0 ? "none" : taking + " of " + all.Count) + (newOnes ? " + new" : "");
+			if (entryButton != null) UIKit.LabelOf(entryButton).text = "CHOOSE ISLANDS...   " + (taking == all.Count ? "all " + all.Count : taking == 0 ? "none" : taking + " of " + all.Count) + (newOnes ? " + brand-new" : "");
 			WorldPlan plan = WorldPlan.Load(NewWorldOptions.Selected);
 			bool random = plan == null || plan.Random;
 			string note = random ? "" : "The plan '" + plan.Name + "' has no random islands, so this list only counts with a plan that has them (like Random islands).";
 			if (entryText != null) entryText.text = random ? (taking == all.Count ? "Every island can turn up while sailing." : taking == 0 ? "No island turns up by chance while sailing (a world plan's own islands still come)." : (all.Count - taking) + " left out of this world.") + (newOnes ? " Brand-new islands too." : "") : note;
 			if (planNote != null) planNote.text = random ? "Plan: '" + (plan != null ? plan.Name : WorldPlan.RandomName) + "' - islands from this list turn up by chance while sailing (a world plan's own islands only come in their plan)." : note;
-			if (countText != null) countText.text = taking + " of " + all.Count + " islands take part" + (taking < all.Count ? ",  " + (all.Count - taking) + " left out" : "") + (newOnes ? ",  and brand-new ones" : "");
+			if (countText != null) countText.text = taking + " of " + all.Count + " islands take part" + (taking < all.Count ? ", " + (all.Count - taking) + " left out" : "") + (newOnes ? ", and brand-new ones" : "");
 			int[] gap = WorldIslands.ChosenGap;
 			if (gapMinText != null) gapMinText.text = gap[0].ToString();
 			if (gapMaxText != null) gapMaxText.text = gap[1].ToString();

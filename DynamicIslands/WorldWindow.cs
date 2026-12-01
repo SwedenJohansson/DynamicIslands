@@ -493,9 +493,12 @@ namespace DynamicIslands.Editor
 				List<string> all = Candidates();
 				// (an island saved or removed meanwhile: the list made again - only then)
 				if (!ReferenceEquals(all, filledFrom)) FillIslands();
-				int part = all.Count(WorldIslands.TakesPart);
-				islandsText.text = (CustomIslandSpawner.Enabled ? "" : "Random islands are off in this world (its plan, or CustomIslandsAuto off) - the list counts when they are on. ") +
-					part + " of " + all.Count + " take part: untick what this world shouldn't meet by chance (islands a plan or quest brings still come).";
+				// (the count is the islands, like the island picker's; the NEW EACH TIME rows are said apart - 3.6.1)
+				List<string> real = all.Where(WorldIslands.IsIsland).ToList();
+				int part = real.Count(WorldIslands.TakesPart);
+				bool newOnes = all.Any(e => !WorldIslands.IsIsland(e) && WorldIslands.TakesPart(e));
+				islandsText.text = (CustomIslandSpawner.Enabled ? "" : "Random islands are off in this world (plan 'No custom islands', or turned off with CustomIslandsAuto off) - the list counts when they are on. ") +
+					part + " of " + real.Count + " islands take part" + (newOnes ? ", and brand-new ones" : "") + ": untick what this world shouldn't meet by chance (islands a plan or quest brings still come).";
 				foreach (string e in all)
 				{
 					Button b;

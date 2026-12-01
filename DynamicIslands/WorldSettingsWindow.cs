@@ -234,7 +234,7 @@ namespace DynamicIslands.Editor
 			if (summary != null)
 				summary.text = "Now: monsters " + MonsterDifficulty.Describe(NewWorldRulesBox.MonsterLevel) + ", build cost " + BuildCost.Describe(NewWorldRulesBox.BuildPercent) + ", rare animal looks " + AnimalLooks.Describe(NewWorldRulesBox.LooksLevel) +
 					", the world randomizer " + NewWorldOptions.Randomizer.Describe() + ", extra options: " + WorldOptions.Describe(on).ToLowerInvariant() + ", levels " + (PlayerLevels.Chosen ? "on" : "off") + ", head start raft " + HeadStart.Describe(HeadStart.Chosen) +
-					(WorldIslands.Chosen.Count > 0 ? ", islands while sailing: " + WorldIslands.Chosen.Count + " left out" : "") +
+					(WorldIslands.Chosen.Count(WorldIslands.IsIsland) > 0 ? ", islands while sailing: " + WorldIslands.Chosen.Count(WorldIslands.IsIsland) + " left out" : "") +
 					". The Custom Islands plan ('" + NewWorldOptions.Selected + "') is chosen in the New Game box.";
 		}
 	}

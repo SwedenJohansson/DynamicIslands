@@ -139,7 +139,7 @@ namespace DynamicIslands.Editor
 			+ "Unticked: only islands you made or downloaded, and the map-type rows, come.";
 
 		/// <summary>The row's hover tip (its ? shows GeneratedHelp), or the Detail of any other entry.</summary>
-		public const string GeneratedHint = "The mod makes up new random islands as you sail, each saved as gen-<style>-<seed>.island and kept in this world. Unticked: none. The ? says how often and how to keep one.";
+		public const string GeneratedHint = "Ticked: the mod also makes up brand-new random islands as you sail, kept in this world. Unticked: none come. The ? says how often and how to keep one.";
 
 		public static string Hint(string entry)
 		{

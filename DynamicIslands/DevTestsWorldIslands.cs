@@ -120,6 +120,10 @@ namespace DynamicIslands
 			List<string> held = all.Where(e => WorldIslands.TakesPart(e) && heldBy(e) != null).ToList();
 			var expectPool = new HashSet<string>(all.Where(e => WorldIslands.TakesPart(e) && heldBy(e) == null), StringComparer.OrdinalIgnoreCase);
 			List<string> missing = expectPool.Where(e => !pool.Contains(e)).ToList(), extraIn = pool.Where(e => !expectPool.Contains(e)).ToList();
+			// (a main story island left behind with a side quest open comes back by chance until it is done - AddOpenStoryIslands,
+			// the user 11-08; QA 12-02 read it as a story island in the random pool)
+			var returning = new HashSet<string>(IslandWorldState.Islands.Where(CustomIslandSpawner.StoryIslandToBringBack).Select(x => x.HostName ?? x.Name), StringComparer.OrdinalIgnoreCase);
+			extraIn.RemoveAll(returning.Contains);
 			Check(ref ok, pool.Count > 0 && missing.Count == 0 && extraIn.Count == 0, "the spawner's pool is the whole pool less those (" + pool.Count + " of " + all.Count +
 				(held.Count > 0 ? "; held back for now: " + string.Join(", ", held.Select(e => e + " - " + heldBy(e)).ToArray()) : "") + ")" +
 				(missing.Count > 0 ? " - missing: " + string.Join(", ", missing.ToArray()) : "") + (extraIn.Count > 0 ? " - in it but shouldn't be: " + string.Join(", ", extraIn.ToArray()) : ""));
@@ -225,7 +229,7 @@ namespace DynamicIslands
 			yield return null;
 			Button b = IslandPickerWindow.EntryButton;
 			string label = b != null ? UIKit.LabelOf(b).text : "(no button)";
-			Check(ref ok, b != null && (what == "none" ? label.EndsWith("none") : label.EndsWith("1 of " + all.Count)), "the World settings button: '" + label + "'");
+			Check(ref ok, b != null && (what == "none" ? label.EndsWith("none") : what == "generated" ? label.EndsWith("none + brand-new") : label.EndsWith("1 of " + all.Count(WorldIslands.IsIsland))), "the World settings button: '" + label + "'");
 			Log("CHOOSE " + what + ": " + (all.Count - WorldIslands.Chosen.Count) + " of " + all.Count + " ticked");
 			WorldSettingsWindow.Close();
 			if (box != null) { try { box.Close(); } catch { } }
