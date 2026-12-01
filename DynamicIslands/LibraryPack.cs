@@ -972,8 +972,8 @@ namespace DynamicIslands.Editor
 
 			if (types || (old != null && old.files.Any(f => f.kind == KindMapType))) MapTypeFiles.LoadAll();
 
-			// Random islands while sailing: a plan's islands never, an island entry's as the player chose (their own islands
-			// untouched). (After installed.json: an install that fails before it leaves spawnpool.txt as it was)
+			// Random islands while sailing: a plan's islands never, an island entry's always (3.6.1: a new world's World
+			// settings choose which islands come, not the install; their own islands untouched). (After installed.json: an install that fails before it leaves spawnpool.txt as it was)
 			foreach (LibraryInstalledFile f in entry.files.Where(f => f.kind == KindIsland && !f.shared))
 				SetPoolWeight(f.name, !info.IsPlan && appearWhileSailing ? 1f : 0f);
 			foreach (string c in copies) SetPoolWeight(c, 0f);
@@ -1474,6 +1474,30 @@ namespace DynamicIslands.Editor
 				CustomIslandSpawner.LoadPool(true);
 			}
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Could not change spawnpool.txt: " + e.Message); }
+		}
+
+		/// <summary>3.6.1, once: library islands installed in 3.6 with "Also turn up while sailing: no" (weight 0) take part
+		/// again - each world's own list (World settings, Esc > Custom Islands) chooses now. A plan's islands stay out.</summary>
+		public static void SailingOnce361()
+		{
+			try
+			{
+				string mark = Path.Combine(Path.Combine(DynamicIslands.assetpath, "library"), "sailing361.done");
+				if (File.Exists(mark)) return;
+				string path = Path.Combine(DynamicIslands.assetpath, CustomIslandSpawner.PoolFileName);
+				List<LibraryInstalled> all = Installed();
+				var planFiles = new HashSet<string>(all.Where(e => e.kind != KindIsland).SelectMany(e => e.files).Where(f => f.kind == KindIsland).Select(f => f.name), StringComparer.OrdinalIgnoreCase);
+				var names = new HashSet<string>(all.Where(e => e.kind == KindIsland).SelectMany(e => e.files).Where(f => f.kind == KindIsland && !planFiles.Contains(f.name)).Select(f => f.name), StringComparer.OrdinalIgnoreCase);
+				if (File.Exists(path) && names.Count > 0)
+				{
+					var lines = File.ReadAllLines(path).ToList();
+					int n = lines.RemoveAll(l => { string nm = PoolLineName(l); return nm.Length > 0 && names.Contains(nm) && l.Trim().EndsWith(" 0"); });
+					if (n > 0) { SafeFile.WriteAllLines(path, lines.ToArray()); CustomIslandSpawner.LoadPool(true); Debug.Log("[CUSTOM ISLANDS] 3.6.1: " + n + " library islands take part while sailing again"); }
+				}
+				Directory.CreateDirectory(Path.GetDirectoryName(mark));
+				File.WriteAllText(mark, "3.6.1");
+			}
+			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] 3.6.1 sailing list: " + e.Message); }
 		}
 
 		static void RemovePoolLine(string island)

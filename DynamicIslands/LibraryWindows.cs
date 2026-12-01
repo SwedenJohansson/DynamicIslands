@@ -244,10 +244,10 @@ namespace DynamicIslands.Editor
 
 		static RectTransform window, packList, installedList;
 		static Text detail, status, hostCopies;
-		static Button installButton, sailingButton, replaceButton;
+		static Button installButton, replaceButton;
 		static string picked, pendingRemove;
 		static LibraryPackContents pack;
-		static bool appearWhileSailing, replaceChanged;
+		static bool replaceChanged;
 
 		public static bool IsOpen { get { return window != null && window.gameObject.activeSelf; } }
 		public static RectTransform Window { get { return window; } }
@@ -280,7 +280,6 @@ namespace DynamicIslands.Editor
 			detail.horizontalOverflow = HorizontalWrapMode.Wrap;
 			UIKit.Size(detail.gameObject, -1, 64);
 			RectTransform installRow = UIKit.Row(packs, 30f, 6f, "InstallRow");
-			sailingButton = UIKit.Button(installRow, "", () => { appearWhileSailing = !appearWhileSailing; ShowToggles(); }, "An island (not a plan's islands) may also turn up by chance while sailing - in new worlds and in the ones you've started with random islands (you can untick it for a new world in World settings)", -1, 30f, 12);
 			replaceButton = UIKit.Button(installRow, "", () => { replaceChanged = !replaceChanged; ShowToggles(); }, "When updating: also replace files of the earlier version that you have changed in the editor (else yours are kept)", 250, 30f, 12);
 			installButton = UIKit.Button(installRow, "Install", Install, "Install the picked pack", 140, 30f, 14);
 			UIKit.Primary(installButton);
@@ -312,7 +311,7 @@ namespace DynamicIslands.Editor
 			if (LoadSceneManager.IsGameSceneLoaded) { DynamicIslands.Notify("Import from the main menu or the island editor, not inside a world.", true); return; }
 			Directory.CreateDirectory(LibraryPack.ImportFolder);
 			picked = null; pack = null; pendingRemove = null;
-			appearWhileSailing = false; replaceChanged = false;
+			replaceChanged = false;
 			window.gameObject.SetActive(true);
 			window.SetAsLastSibling();
 			SetStatus("", false);
@@ -368,10 +367,6 @@ namespace DynamicIslands.Editor
 
 		static void ShowToggles()
 		{
-			bool island = pack != null && !pack.Info.IsPlan;
-			sailingButton.gameObject.SetActive(island);
-			UIKit.LabelOf(sailingButton).text = "Also let it turn up while sailing:  " + (appearWhileSailing ? "YES" : "no");
-			UIKit.SetActive(sailingButton, appearWhileSailing);
 			bool update = pack != null && LibraryPack.Installed().Any(e => e.id.Equals(pack.Info.id, StringComparison.OrdinalIgnoreCase));
 			replaceButton.gameObject.SetActive(update);
 			UIKit.LabelOf(replaceButton).text = "Replace files I changed:  " + (replaceChanged ? "YES" : "no");
@@ -384,7 +379,7 @@ namespace DynamicIslands.Editor
 			if (pack == null) return;
 			try
 			{
-				LibraryPack.Report r = LibraryPack.Install(pack, appearWhileSailing, replaceChanged, LibraryPack.SourceImport);
+				LibraryPack.Report r = LibraryPack.Install(pack, true, replaceChanged, LibraryPack.SourceImport);
 				SetStatus(r.ToString(), false);
 				if (r.PlanName != null) SetStatus(r + "\nPick the plan '" + r.PlanName + "' in the New Game box.", false);
 			}

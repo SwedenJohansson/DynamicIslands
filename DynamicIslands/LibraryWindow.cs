@@ -22,12 +22,12 @@ namespace DynamicIslands.Editor
 		static RectTransform list, detail;
 		static Text banner, status, title, meta, quest, tags, description, warning, progress, pictureCount, empty;
 		static Button[] tabs;
-		static Button mainButton, removeButton, sailingButton, keepButton, cancelButton;
+		static Button mainButton, removeButton, keepButton, cancelButton;
 		static InputField search;
 		static RawImage picture;
 		static int tab, pictureIndex;
 		static LibraryEntry selected;
-		static bool appearWhileSailing, busy, fromNewGame, pendingRemove, pendingUpdate;
+		static bool busy, fromNewGame, pendingRemove, pendingUpdate;
 		static readonly Dictionary<string, Button> rows = new Dictionary<string, Button>();
 
 		public static bool IsOpen { get { return canvas != null && canvas.gameObject.activeSelf; } }
@@ -143,8 +143,6 @@ namespace DynamicIslands.Editor
 			keepButton.name = "Button_Keep";
 			cancelButton = UIKit.Button(actions, "Cancel", () => { pendingUpdate = false; progress.text = ""; ShowDetail(); }, "Don't update now", 90, 34f, 13);
 			cancelButton.name = "Button_Cancel";
-			sailingButton = UIKit.Button(actions, "", () => { appearWhileSailing = !appearWhileSailing; ShowDetail(); }, "An island may also turn up by chance while sailing - in new worlds and in the ones you've started with random islands (untick it for a new world in World settings)", -1, 34f, 12);
-			sailingButton.name = "Button_Sailing";
 			progress = UIKit.Label(detail, "", 12, UIKit.TextColor, TextAnchor.UpperLeft, FontStyle.Italic, "Progress");
 			progress.horizontalOverflow = HorizontalWrapMode.Wrap;
 			progress.verticalOverflow = VerticalWrapMode.Truncate;
@@ -302,9 +300,6 @@ namespace DynamicIslands.Editor
 			UIKit.LabelOf(removeButton).text = pendingRemove ? "Sure? Remove" : "Remove";
 			if (pendingRemove) UIKit.DangerButton(removeButton); else UIKit.Flat(removeButton);
 			removeButton.interactable = !busy;
-			sailingButton.gameObject.SetActive(!i.IsPlan && st != LibraryClient.State.Installed);
-			UIKit.LabelOf(sailingButton).text = "Also turn up while sailing:  " + (appearWhileSailing ? "YES" : "no");
-			UIKit.SetActive(sailingButton, appearWhileSailing);
 			ShowPicture(pictureIndex);
 		}
 
@@ -373,7 +368,7 @@ namespace DynamicIslands.Editor
 			busy = true;
 			pendingRemove = false;
 			ShowDetail();
-			DynamicIslands.instance.StartCoroutine(LibraryClient.Download(e, appearWhileSailing, replace, text => progress.text = text, (report, error) =>
+			DynamicIslands.instance.StartCoroutine(LibraryClient.Download(e, true, replace, text => progress.text = text, (report, error) =>
 			{
 				busy = false;
 				if (error != null) { progress.text = error; progress.color = UIKit.Danger; }

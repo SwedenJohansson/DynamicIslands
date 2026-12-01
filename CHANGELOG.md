@@ -9,6 +9,10 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 
 ---
 
+## 3.6.1 - 2026-12-01
+
+- **No more "Also turn up while sailing" button in the island library and the pack installer** (players): every island you install can turn up while sailing, and each world chooses which ones it meets - in World settings when you make it, and later with Esc > Custom Islands. Islands installed in 3.6 with that button on "no" take part again once (a plan's islands still never turn up at random).
+
 ## 3.6 alpha - 2026-11-28
 
 - **The main menu box is now the EARLY STABLE RELEASE box** (players): it says the storylines are finished but may still need fixes and improvements, and asks you to report every issue you see in the Custom Islands Discord channel (it was the EXPERIMENTAL ALPHA RELEASE box). Its X is now in the top right corner.

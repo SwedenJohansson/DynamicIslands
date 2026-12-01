@@ -1417,10 +1417,10 @@ holds, who made it and its version. **Install** puts it in place:
   islands use an id another installed pack uses too (two packs' `key`), Install gives the new pack's item an id of its
   own (`key-<pack id>`), changes its quests, chests and behaviours to match, and says so. In a world with both, each
   key opens only its own door. An update of the pack keeps the same new id.
-- An **island** from a pack only turns up by chance while sailing if you tick **Also let it turn up while sailing** -
-  then also in worlds you've already started with random islands (you can untick it for a new world in World
-  settings, [9.5](#95-islands-while-sailing)). A **plan's** islands never turn up at random: they come when the plan
-  brings them.
+- An **island** from a pack can turn up by chance while sailing, also in worlds you've already started with random
+  islands. Which islands a world meets is chosen per world: in World settings when you make it, and later with
+  **Esc > Custom Islands** ([9.5](#95-islands-while-sailing)). A **plan's** islands never turn up at random: they come
+  when the plan brings them.
 - A pack made with a **newer version** of the mod says so: "Install anyway" may leave out things this version doesn't
   know, and a quest that needs them may not be finishable. An island file of a newer *format* can't be read at all and
   is refused ("update the mod").
@@ -1471,7 +1471,7 @@ tested yet: please report any issues you find ([section 14](#14-reporting-a-prob
 - The picked entry shows its pictures (**<** **>**), description, author, version, date, size, how many islands, players
   and length, and for an island whether it has a quest (**Quest: yes**, or **No quest - an island to explore**, from its `quest` tag; a library maker gives every island with a quest that tag), and one button:
   - **Download** - downloads it and installs it the same way as Import (your own files are never overwritten, a plan's
-    islands never turn up at random, an island only if you tick **Also turn up while sailing**);
+    islands never turn up at random; which single islands a world meets while sailing is chosen in its World settings);
   - **Update** - the library has a newer version than the one you have, or one of its files changed there since you
     downloaded it (even without a new version number): installs it (worlds you've already started get it when its
     objects keep their order, else keep the version they started with). If you changed some of its files in the editor
@@ -4865,7 +4865,7 @@ together.
 
 A plan from the library brings its own islands, and they come only in that plan: they get weight 0 in `spawnpool.txt`
 and are never in the sailing list ([single and plan islands](#single-islands-and-plan-islands)). Islands you download
-on their own are single islands: they join the pool, unless you set **Also let it turn up while sailing** to no in the installer.
+on their own are single islands: they join the pool, and each world's World settings (or Esc > Custom Islands) leave out the ones it shouldn't meet.
 
 Every island of the library also has **things to gather**, as Raft's own islands do: on land what suits the island -
 palms, mangoes, pineapples, melons and bananas on the tropical ones, pines, berries and flowers on the snowy and forest
