@@ -155,7 +155,7 @@ namespace DynamicIslands.Editor
 			if (p == null) return "This plan isn't on this PC.";
 			var lines = new List<string>();
 			if (p.Description.Trim().Length > 0) lines.Add(p.Description.Trim());
-			lines.Add("Random islands while sailing: " + (p.Random ? "yes" : "no") + ".  Raft's story islands: " + (!p.RaftStory ? "off - the plan's own story" : p.LeaveOut.Count > 0 ? "on, without " + string.Join(", ", p.LeaveOut.ToArray()) : "on") + ".");
+			lines.Add("Random islands while sailing: " + (p.Random ? "the ones ticked in Choose islands" : "no") + ".  Raft's story islands: " + (!p.RaftStory ? "off - the plan's own story" : p.LeaveOut.Count > 0 ? "on, without " + string.Join(", ", p.LeaveOut.ToArray()) : "on") + ".");
 			if (p.Rules.Count > 0) lines.Add("");
 			foreach (IntroRule r in p.Rules.Take(24)) lines.Add("• " + r.Describe());
 			if (p.Rules.Count > 24) lines.Add("... and " + (p.Rules.Count - 24) + " more rules");
@@ -170,7 +170,7 @@ namespace DynamicIslands.Editor
 
 		static string Describe(WorldPlan p)
 		{
-			return (p.Description.Length > 0 ? p.Description : p.Rules.Count + " rule(s)") + (p.BuiltIn ? "" : " · random islands " + (p.Random ? "too" : "off"));
+			return (p.Description.Length > 0 ? p.Description : p.Rules.Count + " rule(s)");
 		}
 
 		static List<DropList.Option> LevelOptions()

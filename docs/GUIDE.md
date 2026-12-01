@@ -245,7 +245,7 @@ part, they never crowd the sea. It can be:
   water, often with a small ruin, and its animals are few: mostly one hostile animal (a warthog, a stone bird, a
   rat...) and sometimes one friendly one, which don't come back once killed. Everything about
   it comes from its seed, so every player meets the same island, and after a reload it is the same again. In World settings > Islands while sailing it is the row
-  **Brand-new generated islands**; untick it and only made or downloaded islands and map types come (see [9.5](#95-islands-while-sailing)),
+  **Brand-new generated islands**; it starts unticked, so only made or downloaded islands and map types come until you tick it (see [9.5](#95-islands-while-sailing)),
 - a **map type**: a sandbar, a wreck of raft blocks, an atoll or a sunken island (more in [4.6](#46-ready-made-islands-map-types)).
 
 Which of these a world may meet can be chosen when it is created ([9.5](#95-islands-while-sailing)). The optional world
@@ -2694,8 +2694,8 @@ at once.
 **The short version:**
 
 - **Random islands** come **by chance** while you sail. Nobody planned them: which island, where and when is rolled
-  as you go. A world gets them when its plan has **Random islands while sailing: on** (the plan called *Random islands*,
-  the default, has nothing else).
+  as you go. Every world gets them (the islands ticked for it in **Choose islands**), except worlds of the plan *No
+  custom islands*. The plan called *Random islands*, the default, has nothing else.
 - **Side trips** are islands a **plan** brings at a **set point of the voyage** - "after sailing 4 km, 450 m ahead of
   the raft" - with a message on screen. Every world of that plan gets the same island at the same point. They are
   extras: nothing else in the plan waits for them. In The Long Voyage: **The Stranded Gull** after 2 km, **Signal
@@ -2720,7 +2720,7 @@ island a *main* quest island is that a plan's story waits for its quest.
 | **The same in every world?** | No: different islands at different places every time | Yes: the same island at the same distance in every world of the plan (only the exact spot ahead depends on where you sail) | Yes: the same island at the same place in the story. Only the 4-digit frequency is made new for each world |
 | **Needed to finish the plan?** | No | No: optional extras. Skip them and nothing is missing from the story | **Yes** (in a plan with a story): its quest done unlocks the next step of the story - in The Long Voyage, the next story island's frequency |
 | **If you sail past it** | It stays where it appeared. Beyond 800 m it is unloaded and comes back when you return. If you **reached it and its quest isn't done**, it comes back ahead of the raft by itself about 12 minutes later (up to 3 times) | The same as a random island: stays where it appeared; if you reached it and left its quest unfinished, it comes back ahead of the raft about 12 minutes later (up to 3 times). One you never reached doesn't come back | It stays where it came up: its dot on the Receiver shows the way back. It doesn't come back by itself |
-| **Where you set it** | The plan's switch **Random islands while sailing** (World plan window, Settings tab); *which* islands: **World settings > Islands while sailing** ([9.5](#95-islands-while-sailing)) and `spawnpool.txt` ([10](#10-settings-files)) | A **rule** in the World plan window (Other islands tab): WHEN **After sailing a distance**, BRING **One of my saved islands**, WHERE **Ahead of the raft**, TELL a message and a Receiver name, STORY **Side quest (not in the story)** | A **rule** in the World plan window (Main story line tab): WHEN **When the world starts**, BRING **One of my saved islands**, WHERE **On the Receiver**, STORY **After** a story island, **next coordinates when** its quest is done |
+| **Where you set it** | Every world except *No custom islands*; *which* islands: **World settings > Islands while sailing** ([9.5](#95-islands-while-sailing)) and `spawnpool.txt` ([10](#10-settings-files)) | A **rule** in the World plan window (Other islands tab): WHEN **After sailing a distance**, BRING **One of my saved islands**, WHERE **Ahead of the raft**, TELL a message and a Receiver name, STORY **Side quest (not in the story)** | A **rule** in the World plan window (Main story line tab): WHEN **When the world starts**, BRING **One of my saved islands**, WHERE **On the Receiver**, STORY **After** a story island, **next coordinates when** its quest is done |
 | **In the plan file** ([7.7](#77-the-plan-file)) | `random = on` | `rule = signal \| island:Signal Rock \| km:4 \| ahead:450 \| A mast on a rock ahead - its light is dead. \| Signal Rock` | `rule = cove \| island:Wreckers' Cove \| start \| receiver:700 \| Under the Radio Tower's signal hides another... \| Wreckers' Cove \| after:RadioTower \| quest` |
 
 #### Single islands and plan islands
@@ -2752,17 +2752,19 @@ Seas ([15.4](#154-the-world-plans)).
 
 - **Random islands** (the default): *only* random islands, no story of the mod's.
 - **No custom islands**: none at all.
-- **Any other plan**: random islands only if that plan has **Random islands while sailing: on**. The Long Voyage has it
-  on, so you meet random islands *between* its side trips and quest islands; The Abyss Expedition has it off. A plan made for
-  a tight story usually has it off: then the world has only the plan's islands.
+- **Any other plan** (storylines too): the islands ticked for the world in **World settings** > **Choose islands**
+  (**Islands while sailing**) turn up by chance *between* the plan's own islands. To get only the plan's islands, untick
+  them all. You can change the ticks later in Raft's **Esc** menu > **Custom Islands**.
 
-You switch it for a plan in the **World plan** window: the switch **Random islands while sailing** on the **Settings** tab
-of the plan (step 4 of [7.2](#72-your-first-world-plan-step-by-step)); in the plan file it is the line `random = on` or
-`random = off`. In a running world the host can switch them with `CustomIslandsAuto on` / `off` (F10).
+A plan no longer switches random islands off. In the **World plan** window the button reads **Random islands while
+sailing: chosen per world** and does nothing; in the plan file a line `random = off` is read and ignored (plans are saved
+with `random = on`). Worlds made before 3.6.1 with a plan that had them off get them on once, when first loaded with
+3.6.1; *No custom islands* worlds stay off. In a running world the host can still switch them with
+`CustomIslandsAuto on` / `off` (F10).
 
 **Which islands can come.** The **spawn pool**: every island you have saved or downloaded (unless `spawnpool.txt`
 gives it weight 0), brand-new generated islands (`generated` in `spawnpool.txt`), and the map types listed there. For
-each new world you can untick islands in **World settings > Islands while sailing > CHOOSE ISLANDS...** (its row **Brand-new generated islands** is the made-up gen-... islands: untick it for none)
+each new world you can untick islands in **World settings > Islands while sailing > CHOOSE ISLANDS...** (its row **Brand-new generated islands** is the made-up gen-... islands: it starts unticked)
 ([9.5](#95-islands-while-sailing)). A **plan's own islands never come by chance**, so Signal Rock can't turn up early
 as a random island and then again at 4 km ([plan islands](#single-islands-and-plan-islands)).
 
@@ -2921,9 +2923,8 @@ by then. [15.4](#154-the-world-plans) lists every island of the plan.
 - **"A quest island drifted away before I finished it."** Main quest islands stay where they came up - follow
   their dot on the Receiver, which shows the way and the distance. Islands a plan waits for in other ways come back by themselves until you've done
   what the plan waits for ([3](#islands-appear-while-you-sail)).
-- **"Can I have only the plan's islands, no random ones?"** Yes: in your own plan, set **Random islands while sailing**
-  to off. For a plan someone else made, make a copy (**Copy...** in the World plan window) and switch it off there, or untick
-  every island in **World settings > Islands while sailing** for that world.
+- **"Can I have only the plan's islands, no random ones?"** Yes: untick every island in **World settings > Islands while sailing**
+  when you make the world (or in Esc > Custom Islands later). A plan can no longer switch them off for you.
 - **"Can a random island be one of the plan's islands?"** No: an island any saved plan names never comes by chance
   ([plan islands](#single-islands-and-plan-islands)). To use it by chance too, save a copy under another name.
 - **"Where do I change the km, the message, or which island?"** On the main menu: **EDITOR** → **A world plan**, open the plan, change
@@ -2972,7 +2973,7 @@ plan...** ([4.1](#41-the-screen)).
 - **Other islands (n):** islands that come on their own - at the start, after some km or days, when a quest is done,
   near another island... Each is a rule card with WHEN, BRING, WHERE and TELL, and **+ Add a rule** adds one. The
   STORY row of a card moves it into the Main story line tab (the window follows the card).
-- **Settings:** random islands while sailing, Raft's own story on or off (and which story islands to leave out), and
+- **Settings:** Raft's own story on or off (and which story islands to leave out), and
   the plan's description.
 
 The buttons at the bottom are in two rows: **+ Add a rule** (on the Other islands tab), **Check**, **Progression**,
@@ -3001,9 +3002,10 @@ already have.
 **3. Describe it.** On the **Settings** tab, click the description field and write one line about the plan, for example
 `Follow a castaway's trail across four islands`. Players see it when they choose the plan in the New Game box.
 
-**4. Set the two switches** (also on the **Settings** tab).
-- **Random islands while sailing: on / off.** On: islands from your spawn pool *also* turn up by chance, between your
-  plan's islands. Off: the world has only the plan's islands. For a story, **off** is usually best - click it.
+**4. Set the switch** (also on the **Settings** tab).
+- **Random islands while sailing: chosen per world.** This button does nothing. Each world decides: the islands ticked in
+  **World settings > Islands while sailing** turn up by chance between your plan's islands. A player who wants only your
+  islands unticks them all.
 - **Raft's story islands: on / off.** On (the default): Raft's own story (Radio Tower, Vasagatan, ... Utopia) is still in
   the world, next to your islands. Off: your plan is the whole adventure. Leave it **on** for now; [6.5](#65-your-islands-in-rafts-story-the-receiver)
   explains the story row.
@@ -3074,7 +3076,7 @@ The finished plan as its file (`Mods\DynamicIslands\plans\Castaway trail.plan`, 
 
 ```
 description = Follow a castaway's trail across four islands
-random = off
+random = on
 story = on
 
 rule = camp | type:camp | start | ahead:350 | Smoke rises from a small island ahead. | Old camp
@@ -3214,7 +3216,7 @@ card to change (WHEN, BRING, WHERE, STORY > done when). The ones a storyline's l
 | has no name / has the same name as rule N | Type a (different) name in the rule's Name field |
 | waits for another rule but doesn't say which / waits for itself / waits for rule 'x', which isn't in the plan | WHEN: pick the rule from the list after "rule" |
 | doesn't say which island / waits for its own island / waits for "self" / no rule of this plan and no saved island has that name | WHEN: pick the island from the list after "island" |
-| waits for the saved island 'x', but no rule of this plan brings it | Add a rule that brings it, or pick a rule's island (with random islands off it never comes) |
+| waits for the saved island 'x', but no rule of this plan brings it | Add a rule that brings it, or pick a rule's island (a plan's own island never comes by chance) |
 | waits for a distance / a day but has no number | WHEN: type the km or the day in the number box |
 | the number of steps isn't a number from 1 up / its quest has only N | WHEN (or STORY > done when): pick the steps from the list |
 | waits for quest N of ..., which has only its main quest / which has no quest | WHEN: pick the quest from the list, or wait for "players reach an island" |
@@ -3266,7 +3268,7 @@ What Check looks for:
 | **WHERE** | near an island nobody has; near "the island where it happened" when the WHEN happens at no island; near its own island | near a saved island no rule brings; near a rule it doesn't wait for (it waits until that island is there); very far away; a distance that isn't a number (the default is used) |
 | **TELL** | | no message; found by Receiver but no Receiver name |
 | **STORY** | its "next coordinates when" can't happen (as WHEN above, also a note number the island hasn't); after Utopia while Utopia ends the story (it never counts as done); a **main story island not on the Receiver** (it has no coordinates); a place in the story the game can't read (the island is left out of the story); after an island that comes after it, or after itself (none of them ever gets its turn) | after an island that isn't in the story; Raft's story order and missing blueprints; **notebook:** a main story island without notes, a note over 1100 letters, a story item without a picture, a long tab title; a **done when** the game can't read (the island's quest counts instead) |
-| **The plan** | no rules, random islands off and Raft's story off (a world gets nothing); an island's own rules using the story or the Receiver; a rule line the game can't read (kept in the file, but its island never comes), also among an island's own rules | nothing comes by itself (every rule waits for another island) |
+| **The plan** | no rules and Raft's story off, with no islands ticked for the world (a world gets nothing); an island's own rules using the story or the Receiver; a rule line the game can't read (kept in the file, but its island never comes), also among an island's own rules | nothing comes by itself (every rule waits for another island) |
 | **Raft's blueprints** | | a blueprint that lies on one of Raft's story islands (the steering wheel, the engine's parts, the machete, the electric purifier, the titanium tools... 23 in all) that the plan **never gives** - its story island left out or replaced, and none of the plan's islands giving it as a reward, in a chest or from a note: the player could never build it. A tip lists which of the plan's islands give which blueprints, in the plan's order - a world plan is an adventure where the player unlocks more and more; a blueprint given **before the ones it builds on** (the engine controls before the motor wheel and steering wheel, the fuel pipes before a fuel tank, the advanced biofuel extractor before the plain one, the water pipes before a water tank): players find it before they can use it - the fix gives Raft's own order |
 | **Quest traps** | | a later step's chest or animals there from the start (not "Hidden until shown"); story items given again (a chest that fills up, animals that come back - a zone gives them once per world); show/hide or open/close in an event that happens again (it flips back); has / uses up Raft items on the quest-done or a defeat event (they fire on the host: left out); "give items" on a note (only the first reader); a story item used (a quest step, a check, a chest, an action) that isn't in the island's Story items list (deleted, or a typo); a keycard/key door that no story item opens (it opens for anyone); an item Raft doesn't have in loot, a zone, a trade stand, a give action or a quest reward (a typo or old name such as Copper for CopperOre: players get nothing); an action line the game skips (a journal page or message typed with a real line break is cut there - write `\n`); a step whose story item lies only in a chest or crate while its text doesn't say so ("in a chest", "from the box on its deck", or the chest's name: players search the ground) - each with its fix ([6.2](#62-behaviour-and-events)) |
 | **Story items in order** | | an island with a lock (a keycard door, a locked chest...) that wants a story item - one of Raft's quest items like the Tangaroa keycard, or the island's own - which no island of the plan gives, or only an island met later in play order: players reach the lock without the key. A lock that opens in more than one way and can open by a signal another piece on its island sends (a ready radio on an island with a generator, which runs it without the battery part) doesn't count. The warning names the item and the island that gives it |
@@ -4181,10 +4183,10 @@ Every player in the world gets the host's options, also when joining later. The 
 
 ### 9.5 Islands while sailing
 
-With the plan **Random islands** (or a plan with random islands on), islands turn up by chance while you sail: every
+In every world except those of the plan *No custom islands*, islands turn up by chance while you sail: every
 island you have saved or downloaded, plus brand-new generated ones and the map types listed in `spawnpool.txt`
 ([section 10](#10-settings-files)). The group **Islands while sailing** in the World settings window chooses which of
-them this world may meet. Its button, **CHOOSE ISLANDS...**, says how many take part (`all 42`, `30 of 42`, or `none` when you untick them all: then only a world plan's own islands come) and
+them this world may meet. Its button, **CHOOSE ISLANDS...**, says how many take part (`all 42`, `30 of 42`, or `none` when you untick them all: then only a world plan's own islands come). The counts are for islands only; **+ new** is added when a **NEW EACH TIME** row is ticked. The button
 opens the list:
 
 - one compact row per island or kind of island, A to Z: a **tick box**, a **picture**, the name, a badge, two lines of
@@ -4192,9 +4194,8 @@ opens the list:
   **Difficulty** (Easy to Impossible, counted from its monsters as in the library, [4.7](#47-saving-and-sharing)),
   size and date. The map-type and generated rows have none: they are new each time.
   The badge says **QUEST** (golden) when the island has a quest - any of its quests with steps - and **no quest**
-  otherwise. Point at a row to read its whole description. First come **New ... islands** for each map type (a new
-  sandbar, wreck, atoll... each time; badge **NEW EACH TIME**, the map type's description, a picture of one of Raft's
-  islands) and **Brand-new generated islands**, then your islands;
+  otherwise. Point at a row to read its whole description. First come your islands. The **NEW EACH TIME** section is at the bottom, under **YOUR ISLANDS**: **Brand-new generated islands** and a **New ... island** row for each map type (a new
+  sandbar, wreck, atoll... each time; the map type's description, a picture of one of Raft's islands);
 - the picture of a downloaded library island is its library picture (when the library's list can be read); any other
   island gets a small map of its land, made once the first time the list shows it and kept in
   `Mods\DynamicIslands\thumbcache\` (made again when you save the island; safe to delete). Until a map is ready the
@@ -4202,16 +4203,15 @@ opens the list:
 - **Brand-new generated islands** is the mod making up a new random island now and then while you sail: random size
   and style (tropical, snowy, desert, forest or volcanic), sometimes flying. Each one is saved as a `gen-<style>-<seed>.island`
   file and stays in that world (Tidy up moves unused ones away; a world that needs one later gets it back from `deleted`). Ticked, they join the pool next to your single islands and the
-  map-type rows; unticked, only islands you made or downloaded and the map-type kinds come. How often they are picked is
+  map-type rows; unticked (how a new world starts since 3.6.1; worlds that already exist are not changed), only islands you made or downloaded and the map-type kinds come. How often they are picked is
   `generated` in `spawnpool.txt` ([section 10](#10-settings-files)): by default one comes as often as any one island of
   the list, whenever a list island is due (after every 3-6 of Raft's islands, the span under the button). The files are in
   `Mods\DynamicIslands`. **To keep one you liked:** EDITOR > An island > **Open an island...** lists them (marked "made by
   the generator"), as do the editor's **Open** and **My islands...** (Generated); open it and **Save as** a name of your
   own - then it is your island, in this list by its name. The **?** at the right end of the row says all this in the game;
 - untick the ones this world shouldn't have;
-- the **search** field narrows the list (type part of a name), and **Tick shown** / **Untick shown** do every row
-  shown, for example all your test islands at once. **Untick all** unticks every row of the list, whatever the search
-  shows; with any row unticked the same button says **Tick all** and ticks them all again.
+- the **search** field narrows the list (type part of a name). **Tick all** ticks every island in the list, whatever the
+  search shows, but not the **NEW EACH TIME** rows. **Untick all** unticks every row.
 - **Islands of world plans are never in the list**: the islands a world plan brings - each plan's own story islands,
   and the islands those bring - only come in their own plan, so you never meet another plan's island out of its story.
   The list holds the single islands: islands made or downloaded to be found while sailing
@@ -4967,7 +4967,7 @@ The **side trips** - every one 450 m ahead of the raft, with its message on scre
 
 The **main quest islands** are each on the Receiver, 700 m (Wreckers' Cove), 900 m (Thornwood, Scrapyard Haven,
 Ironreef Caverns) or 1000 m (the rest) ahead when tuned, and each is done when its quest is done. The plan also has
-**Random islands while sailing: on** and **Raft's story islands: on** (all eight).
+**Raft's story islands: on** (all eight). The islands ticked for the world come by chance while sailing.
 
 What it shows: all [three kinds of islands](#the-three-kinds-of-islands-you-meet-at-sea) in one plan - rules with a
 **story place** ("after" a story island) and a **Receiver** frequency, "done when its quest is done", and side trips
@@ -4992,7 +4992,7 @@ the ending. Its main islands are about 70% the size of Raft's own big islands.
 | Utopia | ![](images/library/utopia_remade.jpg) **Utopia Remade** | The end of the voyage: docks with Utopia's market, the warden's prison house on its stilts, and his yard on the summit behind a palisade - a gate with two keys, his hyena pack and their alpha; a Raft store by the market |
 
 Each island is on the Receiver at its story island's place (600 to 1200 m ahead when tuned), and each is done when its
-quest is done; the plan also has **Random islands while sailing: on** and **Raft's story islands: on**.
+quest is done; the plan also has **Raft's story islands: on**. The islands ticked for the world come by chance while sailing.
 
 What it shows: rules that take a story island's place (**instead of**, [7.4](#74-everything-a-rule-can-do)), islands
 made from Raft's own islands with the generator's **like**, and on each island a different way to lock the reward:
@@ -5009,7 +5009,7 @@ light puzzles and secrets round every quest.
 |---|---|---|
 | ![](images/library/the_abyss.jpg) **The Abyss** | A ring of black sea stacks around a trench 42 m deep: the expedition's raft moored over its edge, its air line running down to three air pockets (a container on a shelf, a gas tank on a ledge, a shack on the floor) and, on the floor, the lair of the Abyssal Angler and its brood | A raft of Raft's foundations, a trench cut with the brushes (a bowl, a shaft, a shelf and a ledge flattened into its walls), **air pockets** - trigger zones with Air, hidden until the valve shows them, with rising bubbles ([5.4](#54-trigger-zones-and-ambushes)); a lone bear den as a lava tube in its own rock with two rats at the back, and a vent pool beside its path: an **Acid** hazard zone with steam over it, which a protective suit keeps off ([5.4](#54-trigger-zones-and-ambushes)) |
 
-The plan has **Random islands while sailing: off** and **Raft's story islands: on**.
+The plan has **Raft's story islands: on**. The islands ticked for the world come by chance while sailing.
 
 What it shows: rules brought by **quests and visits**, main story islands **beside** Raft's story
 ([6.5](#65-your-islands-in-rafts-story-the-receiver)), and map types mixed with your own islands.
@@ -5074,8 +5074,8 @@ Labyrinth (7 km), Keeper's Light (10 km), Embers Isle (13 km), The Safe Room (16
 (24 km), Highmoor Lodge (28 km) and Crater Lair (32 km).
 
 The main quest islands are on the Receiver 700 m (Camp Blackwater), 900 m (the next three) or 1000 m (the rest) ahead
-when tuned, and each is done when its quest is done. The plan has **Random islands while sailing: on** and **Raft's
-story islands: on** (all eight).
+when tuned, and each is done when its quest is done. The plan has **Raft's
+story islands: on** (all eight). The islands ticked for the world come by chance while sailing.
 
 What it shows: a story island's place taken by **two** islands in a row - Sundown Canyons comes **after** Primeval
 Park, a rule of the plan itself ([7.4](#74-everything-a-rule-can-do)) - because nothing can come after Utopia, which

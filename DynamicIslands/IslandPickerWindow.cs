@@ -13,8 +13,8 @@ namespace DynamicIslands.Editor
 	/// generated islands of spawnpool.txt - A to Z, each a compact row: a tick box, a picture (IslandThumbs: a map of the
 	/// island, its library picture, or one of Raft's islands), a QUEST / no quest badge, two lines of its description
 	/// (IslandSummaries) and the small print. Untick what the world being created shouldn't have (WorldIslands.Chosen); a
-	/// search field narrows the list, "Tick all" / "Untick all" do every row and "Tick shown" / "Untick shown" the rows
-	/// shown. The choice is the world's when Create is pressed, and the next world starts from it.
+	/// search field narrows the list, "Tick all" ticks every island (not the NEW EACH TIME rows at the bottom, which start
+	/// unticked: 3.6.1) and "Untick all" unticks every row. The choice is the world's when Create is pressed, and the next world starts from it.
 	/// </summary>
 	public static class IslandPickerWindow
 	{
@@ -29,7 +29,7 @@ namespace DynamicIslands.Editor
 		static readonly Dictionary<string, Text> descs = new Dictionary<string, Text>(StringComparer.OrdinalIgnoreCase), badges = new Dictionary<string, Text>(StringComparer.OrdinalIgnoreCase), metas = new Dictionary<string, Text>(StringComparer.OrdinalIgnoreCase);
 		static readonly HashSet<string> libraryPictures = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 		static Dictionary<string, LibraryInstalled> fromLibrary = new Dictionary<string, LibraryInstalled>();
-		static Button allButton;
+		static Button allButton, noneButton;
 		static int loadRun;
 		static bool indexAsked;
 
@@ -41,6 +41,7 @@ namespace DynamicIslands.Editor
 		/// <summary>The row of a pool entry (tests click it as a player would), or null.</summary>
 		public static Button Row(string entry) { Button b; return rows.TryGetValue(entry, out b) ? b : null; }
 		public static Button AllButton { get { return allButton; } }
+		public static Button NoneButton { get { return noneButton; } }
 		/// <summary>True once the rows' descriptions and quest badges are filled in (the summaries read).</summary>
 		public static bool Loaded { get; private set; }
 		/// <summary>What a row shows (tests): its badge ("QUEST", "no quest", "NEW EACH TIME"), description, picture, small print.</summary>
@@ -124,10 +125,10 @@ namespace DynamicIslands.Editor
 			RectTransform tools = UIKit.Row(panel, 30f, 6f, "Tools");
 			search = UIKit.Field(tools, "Search...", "", 30f, "Show only the islands whose name holds this");
 			search.onValueChanged.AddListener(Filter);
-			allButton = UIKit.Button(tools, "Tick all", ToggleAll, "Tick every island in the list - or, when all are ticked, untick them all (whatever the search shows)", 100, 30f, 13);
+			allButton = UIKit.Button(tools, "Tick all", () => SetAll(true), "Tick every island in the list (whatever the search shows). The NEW EACH TIME rows at the bottom are ticked one by one", 100, 30f, 13);
 			allButton.name = "Button_All";
-			UIKit.Button(tools, "Tick shown", () => SetShown(true), "Tick every island shown (all of them, or the ones the search found)", 104, 30f, 13);
-			UIKit.Button(tools, "Untick shown", () => SetShown(false), "Untick every island shown (all of them, or the ones the search found)", 112, 30f, 13);
+			noneButton = UIKit.Button(tools, "Untick all", () => SetAll(false), "Untick every row in the list (whatever the search shows)", 100, 30f, 13);
+			noneButton.name = "Button_None";
 
 			RectTransform listBox = UIKit.Rect("ListBox", panel);
 			UIKit.Size(listBox.gameObject, -1, 372);
@@ -162,7 +163,7 @@ namespace DynamicIslands.Editor
 			ShowEntry();
 		}
 
-		/// <summary>One row per pool entry: first the kinds of new islands, then the saved islands - each group A to Z.</summary>
+		/// <summary>One row per pool entry: first the saved islands, then the kinds of new islands (3.6.1: at the bottom) - each group A to Z.</summary>
 		static void Refresh()
 		{
 			foreach (Transform child in list) { child.gameObject.SetActive(false); UnityEngine.Object.Destroy(child.gameObject); }
@@ -172,8 +173,8 @@ namespace DynamicIslands.Editor
 			List<string> islands = all.Where(WorldIslands.IsIsland).OrderBy(e => e, StringComparer.OrdinalIgnoreCase).ToList();
 			fromLibrary = LibraryIslands();
 			if (all.Count == 0) Header("Nothing can turn up while sailing: every island is left out (Defaults... in World settings).");
-			if (kinds.Count > 0) { Header("NEW EACH TIME"); foreach (string e in kinds) AddRow(e); }
 			if (islands.Count > 0) { Header("YOUR ISLANDS (" + islands.Count + ")"); foreach (string e in islands) AddRow(e); }
+			if (kinds.Count > 0) { Header("NEW EACH TIME"); foreach (string e in kinds) AddRow(e); }
 			ShowEntry();
 			int run = ++loadRun;
 			Loaded = false;
@@ -407,22 +408,17 @@ namespace DynamicIslands.Editor
 			ShowEntry();
 		}
 
-		static void SetShown(bool on)
+		/// <summary>"Tick all": every island of the list, not the NEW EACH TIME rows; "Untick all": every row - whatever the
+		/// search shows (tests click them as a player would).</summary>
+		public static void SetAll(bool on)
 		{
-			foreach (string entry in Shown())
+			foreach (string e in WorldIslands.Candidates())
 			{
-				if (on) WorldIslands.Chosen.Remove(entry); else WorldIslands.Chosen.Add(entry);
-				Look(entry);
+				if (!on) WorldIslands.Chosen.Add(e);
+				else if (WorldIslands.IsIsland(e)) WorldIslands.Chosen.Remove(e);
+				else continue;
+				Look(e);
 			}
-			ShowEntry();
-		}
-
-		/// <summary>"Tick all" / "Untick all": every entry of the list, whatever the search shows (tests click it as a player would).</summary>
-		public static void ToggleAll()
-		{
-			List<string> all = WorldIslands.Candidates();
-			bool allOn = all.All(e => !WorldIslands.Chosen.Contains(e));
-			foreach (string e in all) { if (allOn) WorldIslands.Chosen.Add(e); else WorldIslands.Chosen.Remove(e); Look(e); }
 			ShowEntry();
 		}
 
@@ -450,17 +446,18 @@ namespace DynamicIslands.Editor
 		/// <summary>The counts on the World settings button and in the list, and what the chosen plan means for them.</summary>
 		internal static void ShowEntry()
 		{
-			List<string> all = WorldIslands.Candidates();
+			// (the counts are the islands; the NEW EACH TIME rows are said apart - 3.6.1)
+			List<string> all = WorldIslands.Candidates().Where(WorldIslands.IsIsland).ToList();
 			HashSet<string> off = WorldIslands.Chosen;
 			int taking = all.Count(e => !off.Contains(e));
-			if (entryButton != null) UIKit.LabelOf(entryButton).text = "CHOOSE ISLANDS...   " + (taking == all.Count ? "all " + all.Count : taking == 0 ? "none" : taking + " of " + all.Count);
+			bool newOnes = WorldIslands.Candidates().Any(e => !WorldIslands.IsIsland(e) && !off.Contains(e));
+			if (entryButton != null) UIKit.LabelOf(entryButton).text = "CHOOSE ISLANDS...   " + (taking == all.Count ? "all " + all.Count : taking == 0 ? "none" : taking + " of " + all.Count) + (newOnes ? " + new" : "");
 			WorldPlan plan = WorldPlan.Load(NewWorldOptions.Selected);
 			bool random = plan == null || plan.Random;
 			string note = random ? "" : "The plan '" + plan.Name + "' has no random islands, so this list only counts with a plan that has them (like Random islands).";
-			if (entryText != null) entryText.text = random ? (taking == all.Count ? "Every island can turn up while sailing." : taking == 0 ? "No island turns up by chance while sailing (a world plan's own islands still come)." : (all.Count - taking) + " left out of this world.") + (off.Contains(CustomIslandSpawner.GeneratedEntry) ? " No made-up islands." : "") : note;
+			if (entryText != null) entryText.text = random ? (taking == all.Count ? "Every island can turn up while sailing." : taking == 0 ? "No island turns up by chance while sailing (a world plan's own islands still come)." : (all.Count - taking) + " left out of this world.") + (newOnes ? " Brand-new islands too." : "") : note;
 			if (planNote != null) planNote.text = random ? "Plan: '" + (plan != null ? plan.Name : WorldPlan.RandomName) + "' - islands from this list turn up by chance while sailing (a world plan's own islands only come in their plan)." : note;
-			if (allButton != null) UIKit.LabelOf(allButton).text = taking == all.Count && all.Count > 0 ? "Untick all" : "Tick all";
-			if (countText != null) countText.text = taking + " of " + all.Count + " take part" + (taking < all.Count ? ",  " + (all.Count - taking) + " left out" : "");
+			if (countText != null) countText.text = taking + " of " + all.Count + " islands take part" + (taking < all.Count ? ",  " + (all.Count - taking) + " left out" : "") + (newOnes ? ",  and brand-new ones" : "");
 			int[] gap = WorldIslands.ChosenGap;
 			if (gapMinText != null) gapMinText.text = gap[0].ToString();
 			if (gapMaxText != null) gapMaxText.text = gap[1].ToString();

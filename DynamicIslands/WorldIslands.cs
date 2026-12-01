@@ -31,6 +31,7 @@ namespace DynamicIslands.Editor
 
 		/// <summary>The entries left out for the world being created, as shown in the New Game box.</summary>
 		public static HashSet<string> Chosen { get { if (Pending == null) Pending = Defaults; return Pending; } }
+		const string GeneratedOffKey = "generatedoff361";
 
 		public static bool TakesPart(string entry) { return !Off.Contains(entry); }
 
@@ -163,7 +164,21 @@ namespace DynamicIslands.Editor
 
 		#region The last choice (world_rules.txt)
 
-		public static HashSet<string> Defaults { get { return Parse(WorldRules.ReadDefault(DefaultKey)); } }
+		/// <summary>The last choice. 3.6.1: "Brand-new generated islands" starts unticked - once, then the last choice is kept.</summary>
+		public static HashSet<string> Defaults
+		{
+			get
+			{
+				HashSet<string> off = Parse(WorldRules.ReadDefault(DefaultKey));
+				if (WorldRules.ReadDefault(GeneratedOffKey) == null)
+				{
+					off.Add(CustomIslandSpawner.GeneratedEntry);
+					SaveDefaults(off);
+					WorldRules.SaveDefault(GeneratedOffKey, "done");
+				}
+				return off;
+			}
+		}
 
 		public static void SaveDefaults(IEnumerable<string> off) { WorldRules.SaveDefault(DefaultKey, Join(off)); }
 
@@ -182,7 +197,7 @@ namespace DynamicIslands.Editor
 			if (isNew)
 			{
 				PlaySeconds = 0f;
-				foreach (string o in Pending ?? Defaults) Off.Add(o);
+				foreach (string o in Chosen) Off.Add(o);
 				int[] gap = ChosenGap;
 				GapMin = gap[0]; GapMax = gap[1];
 				Log("New world: " + Describe() + "; a random custom island after every " + GapText(GapMin, GapMax) + " of Raft's islands");

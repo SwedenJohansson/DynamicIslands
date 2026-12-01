@@ -49,31 +49,42 @@ namespace DynamicIslands
 			var missing = all.Where(e => IslandPickerWindow.Row(e) == null).ToList();
 			Check(ref ok, missing.Count == 0 && all.Count > 0, "a row for each of the pool's " + all.Count + " entries" + (missing.Count > 0 ? " - missing: " + string.Join(", ", missing.Take(5).ToArray()) : ""));
 			Check(ref ok, all.All(IslandPickerWindow.IsTicked), "every row ticked at first");
-			Check(ref ok, IslandPickerWindow.Count.text.StartsWith(all.Count + " of " + all.Count), "the count: '" + IslandPickerWindow.Count.text + "'");
+			List<string> isl = all.Where(WorldIslands.IsIsland).ToList();
+			Check(ref ok, IslandPickerWindow.Count.text.StartsWith(isl.Count + " of " + isl.Count), "the count (islands): '" + IslandPickerWindow.Count.text + "'");
+			// (3.6.1: the NEW EACH TIME rows come last)
+			int lastIsland = -1, firstKind = int.MaxValue;
+			foreach (Transform c in IslandPickerWindow.Row(all[0]).transform.parent)
+			{
+				string k = c.name.StartsWith(IslandPickerWindow.RowPrefix) ? c.name.Substring(IslandPickerWindow.RowPrefix.Length) : null;
+				if (k == null) continue;
+				if (WorldIslands.IsIsland(k)) lastIsland = c.GetSiblingIndex(); else firstKind = Math.Min(firstKind, c.GetSiblingIndex());
+			}
+			Check(ref ok, firstKind == int.MaxValue || firstKind > lastIsland, "the NEW EACH TIME rows are under the islands");
 			Screenshot(new[] { "islandpicker" });
 			yield return new WaitForSecondsRealtime(0.6f);
 
 			// A click unticks a row, another ticks it again
 			string first = all.FirstOrDefault(WorldIslands.IsIsland) ?? all[0];
 			IslandPickerWindow.Row(first).onClick.Invoke(); yield return null;
-			Check(ref ok, !IslandPickerWindow.IsTicked(first) && WorldIslands.Chosen.Contains(first) && IslandPickerWindow.Count.text.StartsWith((all.Count - 1) + " of " + all.Count),
+			Check(ref ok, !IslandPickerWindow.IsTicked(first) && WorldIslands.Chosen.Contains(first) && IslandPickerWindow.Count.text.StartsWith((isl.Count - (WorldIslands.IsIsland(first) ? 1 : 0)) + " of " + isl.Count),
 				"a click unticks '" + first + "' (" + IslandPickerWindow.Count.text + "; the World settings button: '" + UIKit.LabelOf(entry).text + "')");
 			IslandPickerWindow.Row(first).onClick.Invoke(); yield return null;
 			Check(ref ok, IslandPickerWindow.IsTicked(first) && WorldIslands.Chosen.Count == 0, "another click ticks it again");
 
-			// The search, and Untick shown / Tick shown on what it found
+			// The search; Untick all / Tick all do every row, not only what it found (3.6.1: Tick shown / Untick shown gone)
 			string part = first.Length > 3 ? first.Substring(0, 3) : first;
 			IslandPickerWindow.Search.text = part; yield return null;
 			List<string> shown = IslandPickerWindow.Shown();
 			List<string> expect = all.Where(e => WorldIslands.Label(e).IndexOf(part, StringComparison.OrdinalIgnoreCase) >= 0).ToList();
 			Check(ref ok, shown.Count > 0 && new HashSet<string>(shown).SetEquals(expect), "searching '" + part + "' shows the " + expect.Count + " matching rows (shown " + shown.Count + ")");
-			Check(ref ok, Click(IslandPickerWindow.Window.gameObject, "Untick shown"), "Untick shown clicked");
+			Check(ref ok, !Click(IslandPickerWindow.Window.gameObject, "Tick shown") && !Click(IslandPickerWindow.Window.gameObject, "Untick shown"), "no Tick shown / Untick shown buttons");
+			Check(ref ok, Click(IslandPickerWindow.Window.gameObject, "Untick all"), "Untick all clicked");
 			yield return null;
-			Check(ref ok, WorldIslands.Chosen.Count == shown.Count && shown.All(e => !IslandPickerWindow.IsTicked(e)) && all.Except(shown).All(IslandPickerWindow.IsTicked),
-				"Untick shown unticks exactly the rows shown (" + WorldIslands.Chosen.Count + ")");
-			Check(ref ok, Click(IslandPickerWindow.Window.gameObject, "Tick shown"), "Tick shown clicked");
+			Check(ref ok, all.All(e => !IslandPickerWindow.IsTicked(e)), "Untick all unticks every row (" + WorldIslands.Chosen.Count + ")");
+			Check(ref ok, Click(IslandPickerWindow.Window.gameObject, "Tick all"), "Tick all clicked");
 			yield return null;
-			Check(ref ok, WorldIslands.Chosen.Count == 0 && all.All(IslandPickerWindow.IsTicked), "Tick shown ticks them again");
+			Check(ref ok, isl.All(IslandPickerWindow.IsTicked) && all.Where(e => !WorldIslands.IsIsland(e)).All(e => !IslandPickerWindow.IsTicked(e)), "Tick all ticks every island, not the NEW EACH TIME rows");
+			WorldIslands.Chosen.Clear(); foreach (string e in all) IslandPickerWindow.Flip(e); foreach (string e in all) IslandPickerWindow.Flip(e);
 			IslandPickerWindow.Search.text = ""; yield return null;
 			Check(ref ok, IslandPickerWindow.Shown().Count == all.Count, "an empty search shows every row again");
 

@@ -11,7 +11,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 
 ## 3.6.1 - 2026-12-01
 
+- **Islands while sailing list: Tick all / Untick all, new-each-time rows at the bottom** (players): **Tick shown** and **Untick shown** are gone; **Tick all** ticks every island in the list (whatever the search shows, not the NEW EACH TIME rows) and **Untick all** unticks every row. The NEW EACH TIME section (**Brand-new generated islands** and the map types) is now at the bottom, under YOUR ISLANDS. **Brand-new generated islands** starts unticked in new worlds (set off once in `world_rules.txt`, key `generatedoff361`; after that your last choice is kept; existing worlds are not changed). The counts ("12 of 99") count islands only, with "+ new" when a NEW EACH TIME row is ticked.
 - **No more "Also turn up while sailing" button in the island library and the pack installer** (players): every island you install can turn up while sailing, and each world chooses which ones it meets - in World settings when you make it, and later with Esc > Custom Islands. Islands installed in 3.6 with that button on "no" take part again once (a plan's islands still never turn up at random).
+- **Storylines and other world plans no longer turn random islands off** (players): the islands ticked for a world in World settings > Islands while sailing (or Esc > Custom Islands) turn up by chance in every world, between the plan's own islands; untick them all to get only the plan's islands. "No custom islands" stays without them. The plan editor's button now reads "Random islands while sailing: chosen per world" and `random = off` in a plan file is ignored. Worlds made before 3.6.1 with such a plan get them on once, when first loaded.
 
 ## 3.6 alpha - 2026-11-28
 

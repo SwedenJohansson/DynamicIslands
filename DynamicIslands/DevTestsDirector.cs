@@ -56,7 +56,7 @@ namespace DynamicIslands
 			Check(ref ok, IntroRule.DirectionName(44f) == "north-east" && IntroRule.DirectionName(350f) == "north" && IntroRule.DirectionName(-90f) == "west", "direction names");
 
 			WorldPlan plan = WorldPlan.Parse("test", "description = A test\nrandom = off\nrule = " + lines[0] + "\nrule = " + lines[1] + "\nrule = " + lines[0] + "\nrule = | island:X | start | ahead:300 | |\nrule = broken line");
-			Check(ref ok, plan.Description == "A test" && !plan.Random && plan.Rules.Count == 4, "a plan: description, random off, 4 rules (a broken one left out)");
+			Check(ref ok, plan.Description == "A test" && plan.Random && plan.Rules.Count == 4, "a plan: description, random islands on (3.6.1: random = off is ignored), 4 rules (a broken one left out)");
 			Check(ref ok, plan.Rules.Select(r => r.Id).Distinct(StringComparer.OrdinalIgnoreCase).Count() == 4 && plan.Rules[3].Id == "rule4", "rule ids are made distinct (" + string.Join(", ", plan.Rules.Select(r => r.Id).ToArray()) + ")");
 			WorldPlan back = WorldPlan.Parse("test", plan.ToText());
 			Check(ref ok, back.ToText() == plan.ToText(), "a plan written and read back is the same");

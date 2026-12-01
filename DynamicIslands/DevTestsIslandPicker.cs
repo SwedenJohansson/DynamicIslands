@@ -88,7 +88,7 @@ namespace DynamicIslands
 			Screenshot(new[] { "picker_top" });
 			yield return new WaitForSecondsRealtime(0.5f);
 
-			// The search, a row's tick, Tick shown
+			// The search, a row's tick
 			if (quest != null)
 			{
 				IslandPickerWindow.Search.text = quest; yield return new WaitForSecondsRealtime(0.5f);
@@ -104,24 +104,25 @@ namespace DynamicIslands
 			yield return new WaitForSecondsRealtime(0.5f);
 			Screenshot(new[] { "picker_search" });
 			yield return new WaitForSecondsRealtime(0.5f);
-			Check(ref ok, Click(IslandPickerWindow.Window.gameObject, "Tick shown"), "Tick shown clicked");
-			yield return null;
-			Check(ref ok, IslandPickerWindow.IsTicked(noQuest) && WorldIslands.Chosen.Count == 0, "Tick shown ticks it again");
+			IslandPickerWindow.Row(noQuest).onClick.Invoke(); yield return null;
+			Check(ref ok, IslandPickerWindow.IsTicked(noQuest) && WorldIslands.Chosen.Count == 0, "another click ticks it again");
 			IslandPickerWindow.Search.text = ""; yield return null;
 
-			// Tick all / Untick all (one button, whatever the search shows)
-			Button allB = IslandPickerWindow.AllButton;
-			Check(ref ok, allB != null && UIKit.LabelOf(allB).text == "Untick all", "with every row ticked the button says Untick all");
+			// Tick all / Untick all (two buttons, whatever the search shows; 3.6.1: Tick all leaves the NEW EACH TIME rows)
+			Button allB = IslandPickerWindow.AllButton, noneB = IslandPickerWindow.NoneButton;
+			Check(ref ok, allB != null && noneB != null && UIKit.LabelOf(allB).text == "Tick all" && UIKit.LabelOf(noneB).text == "Untick all", "the buttons say Tick all and Untick all");
 			IslandPickerWindow.Search.text = "Rookery"; yield return null;
-			allB.onClick.Invoke(); yield return null;
+			noneB.onClick.Invoke(); yield return null;
 			IslandPickerWindow.Search.text = ""; yield return null;
-			Check(ref ok, all.All(e => !IslandPickerWindow.IsTicked(e)) && WorldIslands.Chosen.IsSupersetOf(all) && UIKit.LabelOf(allB).text == "Tick all" && UIKit.LabelOf(entry).text.Contains("none"),
+			Check(ref ok, all.All(e => !IslandPickerWindow.IsTicked(e)) && WorldIslands.Chosen.IsSupersetOf(all) && UIKit.LabelOf(entry).text.Contains("none"),
 				"Untick all unticks every row, not only those shown (button: '" + UIKit.LabelOf(entry).text + "')");
 			yield return new WaitForSecondsRealtime(0.5f);
 			Screenshot(new[] { "picker_alloff" });
 			yield return new WaitForSecondsRealtime(0.5f);
 			allB.onClick.Invoke(); yield return null;
-			Check(ref ok, all.All(IslandPickerWindow.IsTicked) && WorldIslands.Chosen.Count == 0 && UIKit.LabelOf(allB).text == "Untick all", "Tick all ticks them all again");
+			Check(ref ok, all.Where(WorldIslands.IsIsland).All(IslandPickerWindow.IsTicked) && all.Where(e => !WorldIslands.IsIsland(e)).All(e => !IslandPickerWindow.IsTicked(e)),
+				"Tick all ticks every island again, not the NEW EACH TIME rows");
+			WorldIslands.Chosen.Clear(); foreach (string e in all) IslandPickerWindow.Flip(e); foreach (string e in all) IslandPickerWindow.Flip(e);
 
 			// Done keeps the choice; reopened, the list shows it
 			IslandPickerWindow.Row(noQuest).onClick.Invoke(); yield return null;

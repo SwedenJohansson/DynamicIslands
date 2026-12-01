@@ -394,7 +394,7 @@ namespace DynamicIslands.Editor
 
 		public static WorldPlan Parse(string name, string text)
 		{
-			var plan = new WorldPlan { Name = name, Random = false };
+			var plan = new WorldPlan { Name = name, Random = true };
 			bool tooMany = false;
 			foreach (string raw in (text ?? "").Split('\n'))
 			{
@@ -406,7 +406,9 @@ namespace DynamicIslands.Editor
 				switch (key)
 				{
 					case "description": plan.Description = value; break;
-					case "random": plan.Random = value.Equals("on", StringComparison.OrdinalIgnoreCase) || value == "1" || value.Equals("yes", StringComparison.OrdinalIgnoreCase); break;
+					// (3.6.1: a plan, a storyline too, no longer turns random islands off - the islands ticked for the world in World
+					// settings come in every world; "random = off" in older plan files is read and ignored. "No custom islands" stays without)
+					case "random": plan.Random = true; break;
 					case "story": plan.RaftStory = !(value.Equals("off", StringComparison.OrdinalIgnoreCase) || value == "0" || value.Equals("no", StringComparison.OrdinalIgnoreCase)); break;
 					case "storyleaveout":
 						foreach (string s in value.Split(','))
@@ -895,6 +897,7 @@ namespace DynamicIslands.Editor
 			PlanWasEdited = false;
 			PlanOwner = 0;
 			savedBy = 0;
+			randomOn361 = false;
 			stored = null;
 			missingNoted.Clear();
 			PlanHashes.Clear();
@@ -926,7 +929,8 @@ namespace DynamicIslands.Editor
 					if (!IslandNetwork.IsHash(hashed)) return false; // (kept as it is - AU5)
 					PlanHashes[value.Substring(0, colon).Trim()] = hashed;
 					return true;
-				case "planrandom": Stored().Random = value.Trim().Equals("on", StringComparison.OrdinalIgnoreCase); return true;
+				case "planrandom": Stored().Random = true; return true; // (3.6.1: plans no longer turn random islands off - see Parse)
+				case "random361": randomOn361 = true; return true;
 				case "plandesc": Stored().Description = value.Trim(); return true;
 				case "planrule":
 					IntroRule r = IntroRule.Parse(value);
@@ -938,7 +942,7 @@ namespace DynamicIslands.Editor
 			return false;
 		}
 
-		static WorldPlan Stored() { if (stored == null) stored = new WorldPlan { Random = false }; return stored; }
+		static WorldPlan Stored() { if (stored == null) stored = new WorldPlan { Random = true }; return stored; }
 
 		/// <summary>The world file's "@savedby=" line (read by WorldCopy).</summary>
 		internal static void ReadSavedBy(string value)
@@ -950,6 +954,7 @@ namespace DynamicIslands.Editor
 		internal static IEnumerable<string> WriteLines()
 		{
 			yield return "@plan=" + PlanName;
+			yield return "@random361=on";
 			// (the plan itself goes with the world: whoever hosts it later, and whatever happens to the plan's file, the
 			// world goes on with the plan it was made with)
 			if (Plan != null && !Plan.BuiltIn)
@@ -981,6 +986,8 @@ namespace DynamicIslands.Editor
 
 		/// <summary>The world in the game scene has been set up (a saved world's list read, or a new world started).</summary>
 		static bool worldHandled;
+		/// <summary>The world was saved by 3.6.1 or later (its random islands switch no longer comes from its plan).</summary>
+		static bool randomOn361;
 		/// <summary>For tests: the world in the game scene has been set up (a new world's start resets the story book and the rest).</summary>
 		internal static bool WorldHandled { get { return worldHandled; } }
 		/// <summary>The game scene was there at the last tick.</summary>
@@ -1045,8 +1052,17 @@ namespace DynamicIslands.Editor
 				Log("New world '" + SaveAndLoad.CurrentGameFileName + "': plan '" + PlanName + "'");
 				WorldRandomizer.OnNewWorld();
 				LibSeen = DateTime.UtcNow.Ticks;
+				randomOn361 = true;
 				return;
 			}
+			// (3.6.1, once per world: a world made before it with a storyline or another plan that had random islands off gets
+			// them on - the islands ticked for it, the library islands too, turn up while sailing. "No custom islands" stays off)
+			if (!randomOn361 && !CustomIslandSpawner.Enabled && !WorldPlan.IsBuiltIn(PlanName))
+			{
+				CustomIslandSpawner.Enabled = true;
+				Log("3.6.1: random islands are on in this world now (its plan '" + PlanName + "' had them off)");
+			}
+			randomOn361 = true;
 			TellLibraryUpdates();
 			// (a world that names no owner of its plan - saved before it did: the PC that saved it is the owner. Before, a world
 			// without an owner took the plan file of whoever hosted it, another player's plan of the same name too - AU25)

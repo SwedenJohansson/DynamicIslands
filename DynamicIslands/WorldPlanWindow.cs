@@ -220,8 +220,8 @@ namespace DynamicIslands.Editor
 
 		void ShowRandom()
 		{
-			UIKit.LabelOf(randomButton).text = "Random islands while sailing: " + (plan.Random ? "on" : "off");
-			if (randomNote != null) randomNote.text = plan.Random ? "Islands from your spawn pool also turn up by chance, between the plan's islands." : "Only the islands the rules bring come - best for a story.";
+			UIKit.LabelOf(randomButton).text = "Random islands while sailing: chosen per world";
+			if (randomNote != null) randomNote.text = "The islands ticked for the world turn up by chance, between the plan's islands.";
 			UIKit.SetActive(randomButton, plan.Random);
 			UIKit.LabelOf(storyButton).text = "Raft's story islands: " + (plan.RaftStory ? "on" : "off");
 			UIKit.SetActive(storyButton, plan.RaftStory);
@@ -374,7 +374,7 @@ namespace DynamicIslands.Editor
 			Text settingsWords = UIKit.Label(settingsBox, "How the whole world goes with this plan. The islands themselves are in the other two tabs.", 13, UIKit.TextColor, TextAnchor.MiddleLeft, FontStyle.Italic, "SettingsWords");
 			UIKit.Size(settingsWords.gameObject, -1, 22);
 			settingsRow = UIKit.Row(settingsBox, 28f, 6f, "Settings");
-			randomButton = UIKit.Button(settingsRow, "", () => { plan.Random = !plan.Random; ShowRandom(); }, "Also let islands from the spawn pool (spawnpool.txt) appear by chance while sailing, as in the \"Random islands\" plan", 330, 28f, 12);
+			randomButton = UIKit.Button(settingsRow, "", () => { }, "The islands ticked for a world in World settings (or Esc > Custom Islands) turn up by chance while sailing, with every plan", 330, 28f, 12);
 			HelpMark(settingsRow, HelpRandom);
 			randomNote = UIKit.Label(settingsRow, "", 12, UIKit.TextMuted, TextAnchor.MiddleLeft, FontStyle.Italic, "RandomNote");
 			storyRow = UIKit.Row(settingsBox, 28f, 4f, "Story");
@@ -1314,8 +1314,9 @@ namespace DynamicIslands.Editor
 			"each gets a tab in Raft's notebook. It adds rule cards you can change afterwards.";
 		const string HelpTemplates = "Adds a ready-made set of rules to this plan: a story chain of your islands, flying islands, a quest reward, " +
 			"your island in Raft's story... They are added to the rules you have; change them afterwards like any rule.";
-		const string HelpRandom = "On: islands from your spawn pool (spawnpool.txt) also turn up by chance while sailing, between the plan's islands.\n\n" +
-			"Off: the world gets only the islands its rules bring. Best for a story.";
+		const string HelpRandom = "Islands turn up by chance while sailing, between the plan's islands, in every world with this plan.\n\n" +
+			"Which ones is chosen for each world: World settings > Choose islands when it is made, Esc > Custom Islands later. Untick them all for only the plan's islands. " +
+			"A plan's own islands never turn up by chance.";
 		const string HelpStory = "Raft's own story: Radio Tower, Vasagatan ... Utopia, each found by tuning the Receiver to the frequency on the island before.\n\n" +
 			"On: it stays in worlds with this plan, next to your islands. Off: only your plan's islands - a new adventure.\n\n" +
 			"Click a story island's name to leave it out: the note before it then leads to the one after. A rule's STORY part can put one of your islands into this chain.";
