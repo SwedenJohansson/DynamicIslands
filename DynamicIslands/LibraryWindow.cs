@@ -282,7 +282,7 @@ namespace DynamicIslands.Editor
 			title.text = i.title;
 			meta.text = (i.IsPlan ? "World plan" : "Island") + " by " + i.author + "  -  version " + i.version + (selected.Updated.Length > 0 ? ", " + selected.Updated : "") +
 				"  -  " + Math.Max(1, selected.Size / 1024) + " KB" + (i.IsPlan ? ", " + selected.Islands + " island(s)" : "") +
-				(i.players.Length > 0 ? "  -  players " + i.players : "") + (i.length.Length > 0 ? ", " + i.length : "") + (i.basedOn.Length > 0 ? "\nBased on " + i.basedOn : "");
+				(i.players.Length > 0 ? "  -  players " + i.players : "") +(i.basedOn.Length > 0 ? "\nBased on " + i.basedOn : "");
 			quest.text = QuestLine(i);
 			tags.text = i.tags.Length > 0 ? "Tags: " + string.Join(", ", i.tags) : "";
 			description.text = i.description.Length > 0 ? i.description : i.summary;
