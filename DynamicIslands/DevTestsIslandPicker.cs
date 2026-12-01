@@ -21,7 +21,7 @@ namespace DynamicIslands
 
 		static IEnumerator IslandPickerRowsRoutine()
 		{
-			const string noQuest = "Rookery Cliffs";
+			string noQuest = "Rookery Cliffs";
 			NewGameBox box = Resources.FindObjectsOfTypeAll<NewGameBox>().FirstOrDefault(b => b.gameObject.scene.IsValid());
 			if (box == null) { Fail("picker rows: no New Game box (main menu?)"); yield break; }
 			bool ok = true;
@@ -33,6 +33,7 @@ namespace DynamicIslands
 			Button entry = IslandPickerWindow.EntryButton;
 			if (entry == null) { Fail("picker rows: no CHOOSE ISLANDS button"); yield break; }
 			List<string> all = WorldIslands.Candidates();
+			noQuest = all.FirstOrDefault(e => e.StartsWith(noQuest, StringComparison.OrdinalIgnoreCase)) ?? noQuest; // (a library install may name it "Rookery Cliffs (title)")
 			Check(ref ok, all.Contains(noQuest, StringComparer.OrdinalIgnoreCase), "'" + noQuest + "' is in the list (library island, installed)");
 			// The quest island: the first in the list whose file has a quest (read here, not from the cache)
 			string quest = null;
@@ -120,8 +121,9 @@ namespace DynamicIslands
 			Screenshot(new[] { "picker_alloff" });
 			yield return new WaitForSecondsRealtime(0.5f);
 			allB.onClick.Invoke(); yield return null;
-			Check(ref ok, all.Where(WorldIslands.IsIsland).All(IslandPickerWindow.IsTicked) && all.Where(e => !WorldIslands.IsIsland(e)).All(e => !IslandPickerWindow.IsTicked(e)),
-				"Tick all ticks every island again, not the NEW EACH TIME rows");
+			var wrong = all.Where(e => IslandPickerWindow.IsTicked(e) != WorldIslands.IsIsland(e)).Select(e => e + (IslandPickerWindow.Row(e) == null ? " (no row)" : "")).ToList();
+			Check(ref ok, wrong.Count == 0,
+				"Tick all ticks every island again, not the NEW EACH TIME rows" + (wrong.Count > 0 ? " - wrong: " + string.Join(", ", wrong.Take(8).ToArray()) : ""));
 			WorldIslands.Chosen.Clear(); foreach (string e in all) IslandPickerWindow.Flip(e); foreach (string e in all) IslandPickerWindow.Flip(e);
 
 			// Done keeps the choice; reopened, the list shows it
