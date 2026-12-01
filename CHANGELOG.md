@@ -9,7 +9,7 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 
 ---
 
-## Unreleased
+## 3.6.2 - 2026-12-02
 
 - **No estimated play times** (players, island makers): the library entry editor no longer has a **Length** field ("about 1 hour"), so packs you export carry no play-time estimate.
 
