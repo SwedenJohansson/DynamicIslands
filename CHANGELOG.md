@@ -9,15 +9,12 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 
 ---
 
-## 3.6.2 - 2026-12-02
+## 3.6.1 - 2026-12-02
 
 - **No estimated play times** (players, island makers): the library entry editor no longer has a **Length** field ("about 1 hour"), so packs you export carry no play-time estimate.
 - **A pack's island that has the name of one of yours is installed as "Name 2"** (players, island makers): installing an island when you already have a different one of the same name used to add the pack's title ("Ashfall (Ashfall)"), which looked like two islands called the same in the island list; now it is **Ashfall 2** (then **Ashfall 3**...), and the pack's plan follows the new name. Islands installed before keep their names.
 - **The built-in plans have a picture in the plan picker** (players): "Random islands" and "No custom islands" (and plans that bring no island by name) show one of Raft's own islands instead of an empty box.
 - **Fixed: the Esc > Custom Islands note was cut off in a world without random islands** (players): its "Random islands are off" note is now shorter and fits its two lines.
-
-## 3.6.1 - 2026-12-01
-
 - **Clearer island counts and texts** (players): World settings, the island picker and Esc > Custom Islands now count the same thing - your islands - and say **+ brand-new** when the NEW EACH TIME row is ticked (a new player no longer reads "1 left out" for the unticked brand-new row). The picker no longer points to console commands (it says the host changes the list in Esc > Custom Islands), an empty list says no islands are installed yet, and the random-islands-off note no longer blames the world plan.
 - **Islands while sailing list: Tick all / Untick all, new-each-time rows at the bottom** (players): **Tick shown** and **Untick shown** are gone; **Tick all** ticks every island in the list (whatever the search shows, not the NEW EACH TIME rows) and **Untick all** unticks every row. The NEW EACH TIME section (**Brand-new generated islands** and the map types) is now at the bottom, under YOUR ISLANDS. **Brand-new generated islands** starts unticked in new worlds (set off once in `world_rules.txt`, key `generatedoff361`; after that your last choice is kept; existing worlds are not changed). The counts ("12 of 99") count islands only, with "+ new" when a NEW EACH TIME row is ticked.
 - **No more "Also turn up while sailing" button in the island library and the pack installer** (players): every island you install can turn up while sailing, and each world chooses which ones it meets - in World settings when you make it, and later with Esc > Custom Islands. Islands installed in 3.6 with that button on "no" take part again once (a plan's islands still never turn up at random).

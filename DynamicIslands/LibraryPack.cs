@@ -1062,7 +1062,7 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>"Name 2", "Name 3"...: the next free number (a name that already ends in one counts on from it:
-		/// "Ashfall 2" -> "Ashfall 3"). Was "Name (Pack title)" up to 3.6.2: two islands both called "Ashfall" in the picker.</summary>
+		/// "Ashfall 2" -> "Ashfall 3"). Was "Name (Pack title)" up to 3.6: two islands both called "Ashfall" in the picker.</summary>
 		static string FreeName(string name, List<string> originals, Dictionary<string, string> target)
 		{
 			string stem = name;
