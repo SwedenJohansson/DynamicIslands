@@ -26,6 +26,8 @@ namespace DynamicIslands.Editor
 		/// <summary>An island entry's monsters (index.json "monsters", counted by build-index.ps1 as IslandDifficulty does), -1 when the list doesn't say.</summary>
 		public int Monsters = -1;
 		public List<LibraryFileRef> Files = new List<LibraryFileRef>();
+		/// <summary>A community island: one sent in by a player (Discord), kept in the library's community/ folder (the third tab).</summary>
+		public bool IsCommunity { get { return Path.StartsWith("community/", StringComparison.Ordinal); } }
 
 		/// <summary>The files an install needs: the islands, the plan and the map types they bring (not the pictures).</summary>
 		public IEnumerable<LibraryFileRef> InstallFiles

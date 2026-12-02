@@ -9,6 +9,12 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 
 ---
 
+## 3.6.2 - not released yet
+
+- **Island library: three tabs.** The tabs are now **Storylines** (the world plans), **Custom islands** and the new
+  **Community islands**: islands made and sent in by players on our Discord, downloaded and ticked the same way as the
+  custom islands. The tab is empty until the first community islands are added.
+
 ## 3.6.1 - 2026-12-02
 
 - **Download several islands at once** (players): the ISLAND LIBRARY's Islands tab has a tick box on every island you don't have yet (or that has an update); **Tick all** / **Untick all** and **Download ticked (n)** install the ticked ones one after another. World plans (the storylines) are still downloaded one at a time.

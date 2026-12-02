@@ -88,8 +88,8 @@ namespace DynamicIslands.Editor
 			UIKit.Button(head, "Close", Close, "Close the library", 110, 32f, 13);
 
 			RectTransform tools = UIKit.Row(panel, 32f, 8f, "Tools");
-			tabs = UIKit.Tabs(tools, new[] { "World plans", "Islands" }, new[] { "Plans: a whole adventure - which islands come, when and where", "Single islands for the editor, your plans, or to turn up while sailing" }, i => { tab = i; ShowList(); }, 32f, 14);
-			foreach (Button b in tabs) UIKit.Size(b.gameObject, 150);
+			tabs = UIKit.Tabs(tools, new[] { "Storylines", "Custom islands", "Community islands" }, new[] { "World plans: a whole adventure - which islands come, when and where", "Single islands for the editor, your plans, or to turn up while sailing", "Islands made and sent in by players (our Discord) - used the same way as the custom islands" }, i => { tab = i; ShowList(); }, 32f, 14);
+			foreach (Button b in tabs) UIKit.Size(b.gameObject, 165);
 			search = UIKit.Field(tools, "Search titles, authors, tags...", "", 32f, "Show only the entries whose title, author, summary or tags hold this");
 			search.onValueChanged.AddListener(_ => ShowList());
 			allButton = UIKit.Button(tools, "Tick all", OnTickAll, "Tick every island in the list you don't have yet (whatever the search shows); when they all are, Untick all", 110, 32f, 13);
@@ -163,7 +163,7 @@ namespace DynamicIslands.Editor
 			canvas.gameObject.SetActive(false);
 		}
 
-		/// <summary>Opens the library (tab 0 = plans, 1 = islands). newGame: a downloaded plan is then chosen in the New Game box.</summary>
+		/// <summary>Opens the library (tab 0 = plans, 1 = custom islands, 2 = community islands). newGame: a downloaded plan is then chosen in the New Game box.</summary>
 		public static void Open(int onTab = 0, bool newGame = false)
 		{
 			if (LoadSceneManager.IsGameSceneLoaded) { DynamicIslands.Notify("The island library opens from the main menu or the island editor, not inside a world.", true); return; }
@@ -227,8 +227,9 @@ namespace DynamicIslands.Editor
 		{
 			if (LibraryClient.Entries == null) return new LibraryEntry[0];
 			string kind = tab == 0 ? LibraryPack.KindPlan : LibraryPack.KindIsland;
+			bool community = tab == 2;
 			string s = search != null ? search.text.Trim() : "";
-			return LibraryClient.Entries.Where(e => e.Info.kind == kind &&
+			return LibraryClient.Entries.Where(e => e.Info.kind == kind && (kind == LibraryPack.KindPlan || e.IsCommunity == community) &&
 				(s.Length == 0 || (e.Info.title + " " + e.Info.author + " " + e.Info.summary + " " + string.Join(" ", e.Info.tags)).IndexOf(s, StringComparison.OrdinalIgnoreCase) >= 0))
 				.OrderByDescending(e => e.Info.featured).ThenByDescending(e => e.Updated).ThenBy(e => e.Info.title);
 		}
@@ -240,7 +241,7 @@ namespace DynamicIslands.Editor
 			foreach (Transform c in list) { c.gameObject.SetActive(false); UnityEngine.Object.Destroy(c.gameObject); }
 			rows.Clear();
 			List<LibraryEntry> shown = ForTab().ToList();
-			empty.text = LibraryClient.Entries == null ? (LibraryClient.LastError ?? "") : shown.Count == 0 ? (tab == 0 ? "No world plans" : "No islands") + (search.text.Trim().Length > 0 ? " match the search." : " in the library yet.") : "";
+			empty.text = LibraryClient.Entries == null ? (LibraryClient.LastError ?? "") : shown.Count == 0 ? (tab == 0 ? "No storylines" : tab == 2 ? "No community islands" : "No islands") + (search.text.Trim().Length > 0 ? " match the search." : " in the library yet.") : "";
 			foreach (LibraryEntry e in shown) AddRow(e);
 			if (selected == null || !shown.Contains(selected)) selected = shown.FirstOrDefault();
 			ShowDetail();
@@ -262,7 +263,7 @@ namespace DynamicIslands.Editor
 		/// <summary>"Tick all" ticks every island the list shows that isn't installed; once they all are, "Untick all" unticks them (public for tests).</summary>
 		public static void OnTickAll()
 		{
-			if (busy || tab != 1) return;
+			if (busy || tab == 0) return;
 			List<string> shown = ForTab().Where(Tickable).Select(e => e.Info.id).ToList();
 			bool all = shown.Count > 0 && shown.All(ticked.Contains);
 			foreach (string id in shown) { if (all) ticked.Remove(id); else ticked.Add(id); }
@@ -278,7 +279,7 @@ namespace DynamicIslands.Editor
 				Transform t = kv.Value != null ? kv.Value.transform.Find("Box/Tick") : null;
 				if (t != null) t.gameObject.SetActive(ticked.Contains(kv.Key));
 			}
-			bool islands = tab == 1;
+			bool islands = tab >= 1;
 			allButton.gameObject.SetActive(islands);
 			tickedButton.gameObject.SetActive(islands);
 			List<string> shown = ForTab().Where(Tickable).Select(e => e.Info.id).ToList();
@@ -400,7 +401,7 @@ namespace DynamicIslands.Editor
 				DynamicIslands.instance.StartCoroutine(LibraryClient.Picture(e, e.Info.icon, tex => { if (icon != null) icon.texture = tex; }));
 		}
 
-		/// <summary>Shows this tab (0 = world plans, 1 = islands) as a click on it does (tests, the showcase video).</summary>
+		/// <summary>Shows this tab (0 = world plans, 1 = custom islands, 2 = community islands) as a click on it does (tests, the showcase video).</summary>
 		public static void ShowTab(int t) { if (canvas == null) return; tab = Mathf.Clamp(t, 0, tabs.Length - 1); ShowList(); }
 
 		/// <summary>Selects an entry by its id (tests).</summary>
@@ -408,7 +409,7 @@ namespace DynamicIslands.Editor
 		{
 			LibraryEntry e = LibraryClient.Entries != null ? LibraryClient.Entries.FirstOrDefault(x => x.Info.id == id) : null;
 			if (e == null) return false;
-			tab = e.Info.IsPlan ? 0 : 1;
+			tab = e.Info.IsPlan ? 0 : e.IsCommunity ? 2 : 1;
 			selected = e; pictureIndex = 0; pendingRemove = false; pendingUpdate = false;
 			ShowList();
 			return true;
@@ -422,7 +423,7 @@ namespace DynamicIslands.Editor
 			if (!any) return;
 			LibraryInfo i = selected.Info;
 			title.text = i.title;
-			meta.text = (i.IsPlan ? "World plan" : "Island") + " by " + i.author + "  -  version " + i.version + (selected.Updated.Length > 0 ? ", " + selected.Updated : "") +
+			meta.text = (i.IsPlan ? "World plan" : selected.IsCommunity ? "Community island" : "Island") + " by " + i.author + "  -  version " + i.version + (selected.Updated.Length > 0 ? ", " + selected.Updated : "") +
 				"  -  " + Math.Max(1, selected.Size / 1024) + " KB" + (i.IsPlan ? ", " + selected.Islands + " island(s)" : "") +
 				(i.players.Length > 0 ? "  -  players " + i.players : "") +(i.basedOn.Length > 0 ? "\nBased on " + i.basedOn : "");
 			quest.text = QuestLine(i);

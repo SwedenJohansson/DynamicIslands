@@ -1458,9 +1458,10 @@ Import is offered in the island editor (the Islands and World plan windows), nev
 **The island library: download plans and islands others made.** **ISLAND LIBRARY** in Raft's main menu (also **Get
 more...** in the New Game box and **Library...** in the Islands window) opens the library: a public collection on
 a shared Google Drive folder, where every
-entry is looked at before it goes in. A banner on both tabs says that not everything on these islands is fully
+entry is looked at before it goes in. A banner on every tab says that not everything on these islands is fully
 tested yet: please report any issues you find ([section 14](#14-reporting-a-problem)).
-- **World plans** and **Islands** tabs, a **search** (titles, authors, summaries, tags), featured entries first. Each
+- Three tabs: **Storylines** (the world plans), **Custom islands** and **Community islands** (islands made and sent in by
+  players on our Discord - empty until the first ones are added; they work just like the custom islands). A **search** (titles, authors, summaries, tags), featured entries first. Each
   row has the entry's icon, title, author and summary, and says **INSTALLED** or **UPDATE** when that applies (**FEATURED**: a featured entry you don't have).
   **Refresh** reads the library's list again at once; otherwise the window reads it again after 10 minutes.
 - An island's row also says how hard it is: **Difficulty: Easy**, **Medium**, **Hard**, **Extreme** or **Impossible** - only a label, from the island's monsters: Easy none, Medium 1-5, Hard 6-20, Extreme 21-49, Impossible 50 or more. Each creature spawn point counts its number of
@@ -1485,7 +1486,7 @@ tested yet: please report any issues you find ([section 14](#14-reporting-a-prob
   - **Installed** - you have the newest version. **Remove** (click twice) takes it away again, keeping what a saved
     world uses.
   - An entry made with a newer version of the mod says **Download anyway**, with the warning.
-- **Several islands at once** (Islands tab only; World plans are downloaded one at a time): each island you don't have
+- **Several islands at once** (the two island tabs; Storylines are downloaded one at a time): each island you don't have
   yet, or that has an update, has a tick box at the left of its row. Tick the ones you want - or **Tick all**, which
   ticks every such island the list shows (with a search, only those it finds) and then turns into **Untick all** - and
   click **Download ticked (n)**: they download and install one after another, the same way as **Download**, with

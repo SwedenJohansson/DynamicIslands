@@ -32,9 +32,9 @@ namespace DynamicIslands
 		}
 
 		/// <summary>Writes an entry folder into the test library and returns its index.json object.</summary>
-		static Dictionary<string, object> TestEntry(string kind, LibraryInfo info, Dictionary<string, byte[]> files)
+		static Dictionary<string, object> TestEntry(string kind, LibraryInfo info, Dictionary<string, byte[]> files, string folder = null)
 		{
-			string path = kind + "s/" + info.id;
+			string path = (folder ?? kind + "s") + "/" + info.id;
 			string dir = Path.Combine(TestLibraryFolder, path.Replace('/', Path.DirectorySeparatorChar));
 			if (Directory.Exists(dir)) Directory.Delete(dir, true);
 			Directory.CreateDirectory(dir);
@@ -221,6 +221,8 @@ namespace DynamicIslands
 		[ConsoleCommand(name: "CILibraryTicks", docs: "Dev, main menu: the ISLAND LIBRARY's tick boxes (3.6.1) against a library written to disk (file://): the World plans tab has none, the Islands tab one per island not installed; a click ticks one, Tick all ticks all and turns into Untick all, Download ticked installs them all one after another, then they are Installed with no tick box. Cleans up")]
 		public static void LibraryTicksCommand() { StartTest(LibraryTicksRoutine()); }
 
+		const string CommunityId = "ci-lib-c1", CommunityName = "cilib-c1";
+
 		static IEnumerator LibraryTicksRoutine()
 		{
 			bool ok = true;
@@ -251,11 +253,18 @@ namespace DynamicIslands
 					LibraryPackContents sp = LibraryPack.Read(zip, out error);
 					if (sp != null) entries.Add(TestEntry(LibraryPack.KindIsland, sp.Info, filesOf(sp)));
 				}
-				Check(ref ok, entries.Count == 4, "four packs exported (a plan, three islands): " + entries.Count);
-				if (entries.Count != 4) yield break;
+				// and one community island (the community/ folder: the third tab)
+				MakeLibIsland(CommunityName, 30);
+				string czip = LibraryPack.Export(new LibraryInfo { id = CommunityId, title = "CI Community", author = "CI Player", summary = "a test community island" }, CommunityName, null, TestJpg(Color.cyan), TestJpg(Color.white), out error);
+				zips.Add(czip);
+				LibraryPackContents cp = LibraryPack.Read(czip, out error);
+				if (cp != null) entries.Add(TestEntry(LibraryPack.KindIsland, cp.Info, filesOf(cp), "community"));
+				Check(ref ok, entries.Count == 5, "five packs exported (a plan, three islands, a community island): " + entries.Count);
+				if (entries.Count != 5) yield break;
 				WriteTestIndex(entries.ToArray());
 				DeleteLib(LibA, LibB, LibC);
 				DeleteLib(names);
+				DeleteLib(CommunityName);
 				File.Delete(WorldPlan.PathFor(LibPlan));
 				foreach (string z in zips) if (z != null && File.Exists(z)) File.Delete(z);
 
@@ -273,6 +282,7 @@ namespace DynamicIslands
 				Func<string, Transform> boxOf = id => { Button r = LibraryWindow.Row(id); return r != null ? r.transform.Find("Box") : null; };
 				Check(ref ok, ids.All(id => boxOf(id) != null && boxOf(id).gameObject.activeSelf) && LibraryWindow.TickAllButton.gameObject.activeSelf && UIKit.LabelOf(LibraryWindow.TickAllButton).text == "Tick all",
 					"the Islands tab: a tick box on each island, and Tick all");
+				Check(ref ok, LibraryWindow.Row(CommunityId) == null, "the community island is not on the Custom islands tab");
 				Check(ref ok, !LibraryWindow.DownloadTickedButton.interactable, "Download ticked can't be clicked while none is ticked");
 
 				// One ticked by its box
@@ -309,6 +319,27 @@ namespace DynamicIslands
 				Check(ref ok, ids.All(id => boxOf(id) != null && !boxOf(id).gameObject.activeSelf) && !LibraryWindow.TickAllButton.interactable && !LibraryWindow.DownloadTickedButton.interactable,
 					"installed islands have no tick box; Tick all and Download ticked are off");
 				Check(ref ok, WorldPlan.Load(LibPlan) == null, "the plan was not downloaded with them");
+				Check(ref ok, !File.Exists(IslandSpawner.PathFor(CommunityName)), "nor the community island");
+
+				// The Community islands tab: the same ticks and downloads, its own islands only
+				LibraryWindow.ShowTab(2);
+				yield return null;
+				Check(ref ok, LibraryWindow.Row(CommunityId) != null && ids.All(id => LibraryWindow.Row(id) == null) && boxOf(CommunityId) != null && boxOf(CommunityId).gameObject.activeSelf,
+					"the Community islands tab shows the community island (with a tick box) and none of the others");
+				Check(ref ok, LibraryWindow.TickAllButton.gameObject.activeSelf && LibraryWindow.TickAllButton.interactable && LibraryWindow.DownloadTickedButton.gameObject.activeSelf,
+					"it has Tick all and Download ticked");
+				LibraryWindow.TickAllButton.onClick.Invoke();
+				yield return null;
+				Check(ref ok, LibraryWindow.Ticked().SequenceEqual(new[] { CommunityId }) && UIKit.LabelOf(LibraryWindow.DownloadTickedButton).text == "Download ticked (1)", "Tick all there ticks it: " + string.Join(", ", LibraryWindow.Ticked().ToArray()));
+				Screenshot(new[] { "library_community" });
+				yield return new WaitForSecondsRealtime(0.6f);
+				LibraryWindow.DownloadTickedButton.onClick.Invoke();
+				yield return null;
+				yield return WaitNotBusy(60f);
+				Check(ref ok, File.Exists(IslandSpawner.PathFor(CommunityName)) && LibraryPack.Installed().Any(e => e.id == CommunityId && e.source == LibraryPack.SourceLibrary),
+					"Download ticked installs the community island: " + LibraryWindow.Progress);
+				Check(ref ok, LibraryWindow.Select(ids[0]) && LibraryWindow.Row(ids[0]) != null && LibraryWindow.Select(CommunityId) && LibraryWindow.Row(CommunityId) != null,
+					"selecting an entry shows its own tab");
 				LibraryWindow.Close();
 			}
 			finally
@@ -316,7 +347,7 @@ namespace DynamicIslands
 				LibraryClient.TestAddress = null;
 				LibraryClient.Forget();
 				if (LibraryWindow.IsOpen) LibraryWindow.Close();
-				foreach (string id in ids) try { LibraryPack.Remove(id); } catch { }
+				foreach (string id in ids.Concat(new[] { CommunityId })) try { LibraryPack.Remove(id); } catch { }
 				CleanLibTests();
 				foreach (string n in IslandSpawner.ListSavedIslands().Where(n => n.StartsWith("cilib-")).ToList()) DeleteLib(n);
 				RemovePoolTestLines();
