@@ -1061,6 +1061,7 @@ namespace DynamicIslands
 				if (PlanPickerWindow.Highlighted != n || title == null || title.text != n) wrong.Add(n);
 				if (PlanPickerWindow.Picture == null) noPicture.Add(n);
 				else if (!PlanPickerWindow.PictureIsPlaceholder) maps.Add(n);
+				else if (WorldPlan.IsBuiltIn(n)) noPicture.Add(n + " (built in: the placeholder, not a Raft island picture)");
 				yield return new WaitForSecondsRealtime(0.35f); // (no double-click)
 			}
 			Check(ref ok, wrong.Count == 0, "clicking each plan shows it" + (wrong.Count > 0 ? " - not: " + string.Join(", ", wrong.ToArray()) : ""));

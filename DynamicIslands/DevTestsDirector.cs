@@ -667,11 +667,11 @@ namespace DynamicIslands
 			Check(ref ok, offered == next && offeredGone == WorldDirector.DefaultPlan, "the last world's plan is offered for the next (" + offered + "); a removed one is not (" + offeredGone + ")");
 			WorldDirector.PendingPlan = choose;
 			if (choose == null) box.Button_Close();
-			else Log("Plan for the next new world: " + NewWorldOptions.Selected);
+			else Check(ref ok, NewWorldOptions.Selected.Equals(choose, StringComparison.OrdinalIgnoreCase), "the next new world gets the plan asked for: '" + choose + "'" + (NewWorldOptions.Selected.Equals(choose, StringComparison.OrdinalIgnoreCase) ? "" : " - it would get '" + NewWorldOptions.Selected + "' (no plan of that name?)"));
 			if (ok) Log("PASS: plan choice in the New Game box"); else Fail("plan choice in the New Game box");
 		}
 
-		[ConsoleCommand(name: "CIPlanCheck", docs: "Dev, in game: the world's plan and its islands, after creating a world with a plan: CIPlanCheck <expected plan>")]
+		[ConsoleCommand(name: "CIPlanCheck", docs: "Dev, in game: the world's plan and its islands, after creating a world with a plan: CIPlanCheck [expected plan] (none: only says which)")]
 		public static void PlanCheck(string[] args)
 		{
 			StartTest(PlanCheckRoutine(args != null ? string.Join(" ", args) : ""));
@@ -683,7 +683,9 @@ namespace DynamicIslands
 			float t0 = Time.realtimeSinceStartup;
 			while (WorldDirector.Plan != null && WorldDirector.Plan.Rules.Any(r => r.When == "start" && !r.Special && !WorldDirector.Done.Contains(r.Id)) && Time.realtimeSinceStartup - t0 < 30f) yield return new WaitForSeconds(0.5f);
 			yield return new WaitForSeconds(2f);
-			Check(ref ok, WorldDirector.PlanName.Equals(expected, StringComparison.OrdinalIgnoreCase), "the world's plan is '" + WorldDirector.PlanName + "'");
+			// (no plan named: only say which it is - it failed against an empty name, 12-02)
+			if (expected.Trim().Length == 0) Log("  the world's plan is '" + WorldDirector.PlanName + "' (no plan to compare with: CIPlanCheck <plan>)");
+			else Check(ref ok, WorldDirector.PlanName.Equals(expected.Trim(), StringComparison.OrdinalIgnoreCase), "the world's plan is '" + WorldDirector.PlanName + "' (expected '" + expected.Trim() + "')");
 			WorldPlan p = WorldDirector.Plan;
 			if (p != null)
 			{

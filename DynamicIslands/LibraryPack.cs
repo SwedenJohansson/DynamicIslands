@@ -794,7 +794,7 @@ namespace DynamicIslands.Editor
 			report.Add((old != null ? "Updating '" : "Installing '") + info.title + "' by " + info.author + " (version " + info.version + (old != null ? ", was " + old.version : "") + ")");
 
 			// Where each island goes: its own name if free or the same file is here, the name it had in the earlier version,
-			// else "Name (Title)" - and the entry's rules follow the new names (which can change files, so until it settles)
+			// else "Name 2" (or 3...) - and the entry's rules follow the new names (which can change files, so until it settles)
 			var originals = pack.IslandNames.ToList();
 			var target = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 			WorldPlan plan = info.IsPlan ? WorldPlan.Parse(Path.GetFileNameWithoutExtension(info.plan), Encoding.UTF8.GetString(pack.Files[info.plan])) : null;
@@ -823,7 +823,7 @@ namespace DynamicIslands.Editor
 					bool takenByOther = originals.Any(o => o != n && target[o].Equals(t, StringComparison.OrdinalIgnoreCase));
 					if (takenByOther || (File.Exists(path) && !ownsIt && Sha256(File.ReadAllBytes(path)) != Sha256(bytes)))
 					{
-						target[n] = FreeName(n, info.title, originals, target);
+						target[n] = FreeName(n, originals, target);
 						changed = true;
 					}
 				}
@@ -1061,13 +1061,17 @@ namespace DynamicIslands.Editor
 			if (r.WhereRef.Length > 0) r.WhereRef = refTo(r.WhereRef);
 		}
 
-		static string FreeName(string name, string title, List<string> originals, Dictionary<string, string> target)
+		/// <summary>"Name 2", "Name 3"...: the next free number (a name that already ends in one counts on from it:
+		/// "Ashfall 2" -> "Ashfall 3"). Was "Name (Pack title)" up to 3.6.2: two islands both called "Ashfall" in the picker.</summary>
+		static string FreeName(string name, List<string> originals, Dictionary<string, string> target)
 		{
-			string clean = NamePart(title, 30);
-			if (clean.Length == 0) clean = "library";
-			for (int i = 1; ; i++)
+			string stem = name;
+			int i = 2;
+			var m = System.Text.RegularExpressions.Regex.Match(name, @"^(.*\S) (\d{1,4})$");
+			if (m.Success) { stem = m.Groups[1].Value; i = int.Parse(m.Groups[2].Value, CultureInfo.InvariantCulture) + 1; }
+			for (; ; i++)
 			{
-				string candidate = Fit(name, " (" + clean + ")" + (i > 1 ? " " + i : ""));
+				string candidate = Fit(stem, " " + i);
 				bool used = File.Exists(IslandSpawner.PathFor(candidate)) || originals.Any(o => target[o].Equals(candidate, StringComparison.OrdinalIgnoreCase));
 				if (!used) return candidate;
 			}

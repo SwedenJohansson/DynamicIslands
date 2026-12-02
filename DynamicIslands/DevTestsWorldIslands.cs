@@ -22,8 +22,15 @@ namespace DynamicIslands
 			return WorldIslands.Parse(args != null ? string.Join(" ", args) : "");
 		}
 
-		[ConsoleCommand(name: "CIIslandPickerBox", docs: "Dev, main menu: the World settings' 'Choose islands' list clicked as a player does - every entry of the spawn pool has a row with a tick box, a click unticks and ticks it again, the search narrows the rows, Untick shown / Tick shown do the rows shown, the counts follow, Done closes it. Leaves the entries named unticked for the next world: CIIslandPickerBox [entry|entry...] (default none)")]
-		public static void IslandPickerBoxCommand(string[] args) { StartTest(IslandPickerBoxRoutine(EntriesArg(args))); }
+		[ConsoleCommand(name: "CIIslandPickerBox", docs: "Dev, main menu: the World settings' 'Choose islands' list clicked as a player does - every entry of the spawn pool has a row with a tick box, a click unticks and ticks it again, the search narrows the rows, Untick shown / Tick shown do the rows shown, the counts follow, Done closes it. Leaves the entries named unticked for the next world: CIIslandPickerBox [entry|entry...|none] (default: Brand-new generated islands, as a new player has it; none = every row ticked)")]
+		public static void IslandPickerBoxCommand(string[] args)
+		{
+			// (no args left the NEW EACH TIME row ticked, so the next test world got generated islands a new player has off, 12-02)
+			string a = args != null ? string.Join(" ", args).Trim() : "";
+			HashSet<string> want = a.Length == 0 ? new HashSet<string>(StringComparer.OrdinalIgnoreCase) { CustomIslandSpawner.GeneratedEntry }
+				: a.Equals("none", StringComparison.OrdinalIgnoreCase) ? new HashSet<string>(StringComparer.OrdinalIgnoreCase) : EntriesArg(args);
+			StartTest(IslandPickerBoxRoutine(want));
+		}
 
 		static IEnumerator IslandPickerBoxRoutine(HashSet<string> want)
 		{

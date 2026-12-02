@@ -12,6 +12,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ## 3.6.2 - 2026-12-02
 
 - **No estimated play times** (players, island makers): the library entry editor no longer has a **Length** field ("about 1 hour"), so packs you export carry no play-time estimate.
+- **A pack's island that has the name of one of yours is installed as "Name 2"** (players, island makers): installing an island when you already have a different one of the same name used to add the pack's title ("Ashfall (Ashfall)"), which looked like two islands called the same in the island list; now it is **Ashfall 2** (then **Ashfall 3**...), and the pack's plan follows the new name. Islands installed before keep their names.
+- **The built-in plans have a picture in the plan picker** (players): "Random islands" and "No custom islands" (and plans that bring no island by name) show one of Raft's own islands instead of an empty box.
+- **Fixed: the Esc > Custom Islands note was cut off in a world without random islands** (players): its "Random islands are off" note is now shorter and fits its two lines.
 
 ## 3.6.1 - 2026-12-01
 

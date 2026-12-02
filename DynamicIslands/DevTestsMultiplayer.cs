@@ -144,7 +144,10 @@ namespace DynamicIslands
 		{
 			// (the island's own name or its host's: "Old Mine Islet" is no host's name, 11-06)
 			string name = args != null && args.Length > 0 ? args[0] : "";
-			IslandWorldState.Entry e = IslandWorldState.Islands.FirstOrDefault(i => i.Root != null && ((i.Name ?? "").IndexOf(name, StringComparison.OrdinalIgnoreCase) >= 0
+			// (the exact name first: "Ashfall" is not "Ashfall 2")
+			IslandWorldState.Entry e = IslandWorldState.Islands.FirstOrDefault(i => i.Root != null && ((i.Name ?? "").Equals(name, StringComparison.OrdinalIgnoreCase)
+				|| (i.HostName ?? "").Equals(name, StringComparison.OrdinalIgnoreCase)))
+				?? IslandWorldState.Islands.FirstOrDefault(i => i.Root != null && ((i.Name ?? "").IndexOf(name, StringComparison.OrdinalIgnoreCase) >= 0
 				|| (i.HostName ?? "").IndexOf(name, StringComparison.OrdinalIgnoreCase) >= 0));
 			if (e == null) Fail("no loaded island called '" + name + "' here");
 			return e;

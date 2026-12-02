@@ -1078,6 +1078,11 @@ namespace DynamicIslands
 			};
 			Application.logMessageReceived += watch;
 			int n0 = IslandWorldState.Islands.Count, spawned = 0, unloaded = 0;
+			// (how many islands can come: each saved island once (NotAgain), a NEW EACH TIME row without end - with only a few
+			// ticked in Choose islands, 10 new ones can't come, and that's right, 12-02)
+			List<string> poolAtStart = CustomIslandSpawner.Pool().Select(p => p.Key).ToList();
+			bool endless = poolAtStart.Any(k => k == CustomIslandSpawner.GeneratedEntry || k.StartsWith(CustomIslandSpawner.TypePrefix, StringComparison.OrdinalIgnoreCase));
+			int expectAdded = endless ? 10 : Math.Min(10, poolAtStart.Count);
 			int objs0 = SailObjects(), debris0 = SeaDebris(), ai0 = UnityEngine.Object.FindObjectsOfType<AI_NetworkBehaviour>().Length;
 			// (the raft standing still, nothing loading: the same is measured at the end once the sail's islands are gone)
 			var still0 = new float[1]; yield return StillFrames(still0);
@@ -1132,7 +1137,7 @@ namespace DynamicIslands
 			Func<int, float> firstThird = k => samples.Take(Mathf.Max(1, samples.Count / 3)).Skip(1).DefaultIfEmpty(samples[0]).Average(s => s[k]);
 			Func<int, float> lastThird = k => samples.Skip(samples.Count - Mathf.Max(1, samples.Count / 3)).Average(s => s[k]);
 			float f0 = firstThird(1), f1 = lastThird(1), m0 = firstThird(3), m1 = lastThird(3), g0 = firstThird(2), g1 = lastThird(2);
-			Check(ref ok, added >= 10, "sailed " + (sailed / 1000f).ToString("F1") + " km: " + added + " islands appeared (" + spawned + " by the spawner), " + unloaded + " unloaded behind, " + loadedNow + " loaded now");
+			Check(ref ok, added >= expectAdded, "sailed " + (sailed / 1000f).ToString("F1") + " km: " + added + " islands appeared (" + spawned + " by the spawner; " + expectAdded + " expected: " + (endless ? "a NEW EACH TIME row is ticked" : poolAtStart.Count + " could come") + "), " + unloaded + " unloaded behind, " + loadedNow + " loaded now");
 			Check(ref ok, loadedFar == 0 && unloaded >= added - loadedNow, "only the islands near the raft or a player stay loaded (" + loadedNow + " loaded, " + loadedFar + " far from everyone)");
 			// (11-14 IX8: the samples while sailing are mostly island loading and the other Rafts on the PC - 42-463 ms, the floor
 			// the same at 3 and 23 km - so they are only reported; the check is the still raft before and after, below)

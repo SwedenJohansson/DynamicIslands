@@ -187,7 +187,7 @@ namespace DynamicIslands
 				File.WriteAllText(WorldPlan.PathFor(LibPlan), "description = the player's own\nrandom = on\n");
 				r = LibraryPack.Install(pack, false, false, LibraryPack.SourceImport);
 				Log("  " + r.ToString().Replace("\n", " / "));
-				string renamed = LibB + " (CI Lib Pack)";
+				string renamed = LibB + " 2";
 				Check(ref ok, File.Exists(IslandSpawner.PathFor(renamed)) && LibraryPack.Sha256(File.ReadAllBytes(IslandSpawner.PathFor(LibB))) == mine, "the pack's cilib-b is installed as '" + renamed + "'; the player's own is untouched");
 				List<IntroRule> aRules = WorldDirector.RulesFromProps(IslandFile.Load(IslandSpawner.PathFor(LibA)).Props);
 				Check(ref ok, aRules.Count == 1 && aRules[0].WhatArg == renamed, "a's rule now brings '" + (aRules.Count > 0 ? aRules[0].WhatArg : "?") + "'");

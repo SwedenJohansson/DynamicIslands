@@ -197,7 +197,7 @@ plain Raft.
 
 **Choose plan...** opens the **plan picker**: every plan on the left - its name, its kind (built in, library plan,
 your plan; *big plan* when it brings ten islands or more) and how many islands it brings - and the selected one on the
-right: a picture (the library's picture, or a map of its first island), whether random islands come while sailing,
+right: a picture (the library's picture, a map of its first island, or one of Raft's own islands for the built-in plans), whether random islands come while sailing,
 whether Raft's story is on, its whole description and the islands it brings. Click a plan to look at it; **Select**,
 a double-click or Enter chooses it, **Cancel** or Esc keeps the one before. **Up/Down** move through the list, and the
 search box at the top shows only the plans whose name, description or islands hold what you type. **View rules...**
@@ -1409,7 +1409,7 @@ the same entry (so whoever has it can update it).
 folder**; **Refresh** looks for new packs there), click **Import...** in the Islands window or the World plan window, and pick it: the window says what it
 holds, who made it and its version. **Install** puts it in place:
 - **Your own files are never overwritten.** If you have a different island with the same name, the pack's is installed
-  as `Name (Pack title)` and the pack's plan and islands are changed to use that name. The same island (the very same
+  as `Name 2` (`Name 3` if that is taken too) and the pack's plan and islands are changed to use that name. The same island (the very same
   file) is shared, not copied. A plan whose name you already use gets the author added: `My Voyage (Author)` - and
   your very own plan (the same file) stays yours: removing the pack later leaves it.
 - A plan may bring only new islands of map types: such a pack holds no island files at all, and that's fine.
@@ -3424,7 +3424,7 @@ them host the world later.
 | **An older save of the world is loaded** (Raft's Load Game box keeps the last 8 saves) | The custom islands, what was chopped, looted and fired, quests, journal and settings go back to that save as well | Nothing |
 | **An installed island is updated** while a world uses it | That world gets the new one when its objects keep their order; else it keeps the version it started with (new worlds get the new one). A quest whose steps changed goes on at the first new step not done yet (a finished quest stays finished) | Nothing |
 | **You remove a pack** that a saved world uses | What the world uses is kept (you're told which world) | Nothing |
-| **A pack's island has the name of one of yours** | Installed as `Name (Pack title)`; yours is untouched | Nothing |
+| **A pack's island has the name of one of yours** | Installed as `Name 2` (or `Name 3`...); yours is untouched | Nothing |
 | **A pack was made with a newer mod version** | A warning; "Install anyway" may leave out what this version doesn't know | Update the mod if something's missing |
 | **An island downloaded or imported later**, in a world with random islands | Only turns up if you allowed it (import) - also in worlds already started; a plan's islands never do | Untick it for a new world in World settings (9.5) |
 | **Different players have different islands with the same name** | The host's is used; others get the host's as a copy and keep their own | Nothing |

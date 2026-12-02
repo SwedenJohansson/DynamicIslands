@@ -9,7 +9,7 @@ namespace DynamicIslands.Editor
 	/// <summary>
 	/// ROADMAP CT5: "Choose plan..." in the New Game box opens this window - the plans on the left (name, kind, island
 	/// count; a search), the selected one on the right with a picture (the library's picture, else a map of its first
-	/// island, else a plain placeholder), its full description, random/story and the islands it brings. Select or a
+	/// island, else one of Raft's own islands' pictures), its full description, random/story and the islands it brings. Select or a
 	/// double-click chooses it (WorldDirector.PendingPlan); up/down, Enter and Esc work too.
 	/// </summary>
 	public static class PlanPickerWindow
@@ -279,8 +279,9 @@ namespace DynamicIslands.Editor
 					if (selected == plan && picture != null) SetPicture(t);
 				}));
 			}
-			// else a map of its first island
-			tex = IslandMap(isl.FirstOrDefault());
+			// else a map of its first island; a plan with none by name (the built-in ones, pools only) shows one of Raft's own
+			// islands' pictures, the same one each time (was the empty placeholder: the first thing a new player saw)
+			tex = IslandMap(isl.FirstOrDefault()) ?? IslandThumbs.Stock(plan);
 			if (tex != null) { pictures[plan] = tex; SetPicture(tex); }
 		}
 

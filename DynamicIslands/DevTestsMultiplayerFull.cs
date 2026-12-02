@@ -173,7 +173,7 @@ namespace DynamicIslands
 		[ConsoleCommand(name: "CIGotoIsland", docs: "Dev, in game (either player): puts the local player on the highest point of an island: CIGotoIsland <island>")]
 		public static void GotoIslandCommand(string[] args)
 		{
-			IslandWorldState.Entry e = LoadedIsland(args);
+			IslandWorldState.Entry e = LoadedIsland(args != null && args.Length > 1 ? new[] { string.Join(" ", args) } : args); // (the whole name: "Rookery Cliffs", not "Rookery", 12-02)
 			if (e != null) StartTest(StandRoutine(e.Root));
 		}
 

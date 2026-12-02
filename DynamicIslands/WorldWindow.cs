@@ -497,8 +497,10 @@ namespace DynamicIslands.Editor
 				List<string> real = all.Where(WorldIslands.IsIsland).ToList();
 				int part = real.Count(WorldIslands.TakesPart);
 				bool newOnes = all.Any(e => !WorldIslands.IsIsland(e) && WorldIslands.TakesPart(e));
-				islandsText.text = (CustomIslandSpawner.Enabled ? "" : "Random islands are off in this world (plan 'No custom islands', or turned off with CustomIslandsAuto off) - the list counts when they are on. ") +
-					part + " of " + real.Count + " islands take part" + (newOnes ? ", and brand-new ones" : "") + ": untick what this world shouldn't meet by chance (islands a plan or quest brings still come).";
+				// (off: a note of its own, as short as the usual one - the box is two lines high, 3.6.2)
+				islandsText.text = !CustomIslandSpawner.Enabled
+					? "Random islands are off in this world (plan 'No custom islands' or CustomIslandsAuto off). When on, " + part + " of " + real.Count + " islands take part" + (newOnes ? ", and brand-new ones" : "") + "."
+					: part + " of " + real.Count + " islands take part" + (newOnes ? ", and brand-new ones" : "") + ": untick what this world shouldn't meet by chance (islands a plan or quest brings still come).";
 				foreach (string e in all)
 				{
 					Button b;
