@@ -12,6 +12,8 @@ namespace DynamicIslands.Editor
 	/// library's plans and islands with their icons, a search, and for the picked one its pictures, description, author,
 	/// version and size, and one button - DOWNLOAD, UPDATE (the library has a newer version than the one installed) or
 	/// INSTALLED - plus REMOVE for an installed one. Downloads show their progress and install like Import (LibraryPack).
+	/// On the Islands tab each island not installed yet has a tick box: "Tick all" / "Untick all" and "Download ticked" install
+	/// the ticked ones one after another (3.6.2; never on the World plans tab - the story plans are downloaded one by one).
 	/// Never inside a running world. It goes online only while it's open (LibraryClient).
 	/// </summary>
 	public static class LibraryWindow
@@ -22,13 +24,16 @@ namespace DynamicIslands.Editor
 		static RectTransform list, detail;
 		static Text banner, status, title, meta, quest, tags, description, warning, progress, pictureCount, empty;
 		static Button[] tabs;
-		static Button mainButton, removeButton, keepButton, cancelButton;
+		static Button mainButton, removeButton, keepButton, cancelButton, allButton, tickedButton;
 		static InputField search;
 		static RawImage picture;
 		static int tab, pictureIndex;
 		static LibraryEntry selected;
 		static bool busy, fromNewGame, pendingRemove, pendingUpdate;
 		static readonly Dictionary<string, Button> rows = new Dictionary<string, Button>();
+		// (the user, 2026-12-01/02: tick several islands and install them together, with all on / all off - islands only, not the story plans)
+		static readonly HashSet<string> ticked = new HashSet<string>();
+		static bool bulk;
 
 		public static bool IsOpen { get { return canvas != null && canvas.gameObject.activeSelf; } }
 		public static RectTransform Root { get { return canvas != null ? (RectTransform)canvas.transform : null; } }
@@ -36,6 +41,10 @@ namespace DynamicIslands.Editor
 		public static Button MainButton { get { return mainButton; } }
 		public static Button RemoveButton { get { return removeButton; } }
 		public static Button KeepButton { get { return keepButton; } }
+		public static Button TickAllButton { get { return allButton; } }
+		public static Button DownloadTickedButton { get { return tickedButton; } }
+		/// <summary>The ticked islands' ids (tests).</summary>
+		public static List<string> Ticked() { return ticked.ToList(); }
 		public static string Status { get { return status != null ? status.text : ""; } }
 		public static string Progress { get { return progress != null ? progress.text : ""; } }
 		public static string QuestText { get { return quest != null ? quest.text : ""; } }
@@ -83,6 +92,10 @@ namespace DynamicIslands.Editor
 			foreach (Button b in tabs) UIKit.Size(b.gameObject, 150);
 			search = UIKit.Field(tools, "Search titles, authors, tags...", "", 32f, "Show only the entries whose title, author, summary or tags hold this");
 			search.onValueChanged.AddListener(_ => ShowList());
+			allButton = UIKit.Button(tools, "Tick all", OnTickAll, "Tick every island in the list you don't have yet (whatever the search shows); when they all are, Untick all", 110, 32f, 13);
+			allButton.name = "Button_TickAll";
+			tickedButton = UIKit.Button(tools, "Download ticked", OnDownloadTicked, "Download and install every ticked island, one after another", 190, 32f, 13);
+			tickedButton.name = "Button_DownloadTicked";
 			WindowKeys keys = canvas.gameObject.AddComponent<WindowKeys>();
 			keys.Typing = () => search != null && search.isFocused;
 			keys.Close = Close;
@@ -156,6 +169,7 @@ namespace DynamicIslands.Editor
 			if (LoadSceneManager.IsGameSceneLoaded) { DynamicIslands.Notify("The island library opens from the main menu or the island editor, not inside a world.", true); return; }
 			if (canvas == null) Build();
 			tab = onTab; fromNewGame = newGame; selected = null; pictureIndex = 0; pendingRemove = false; pendingUpdate = false;
+			if (!busy) ticked.Clear();
 			canvas.gameObject.SetActive(true);
 			if (search != null) search.text = "";
 			progress.text = "";
@@ -230,6 +244,112 @@ namespace DynamicIslands.Editor
 			foreach (LibraryEntry e in shown) AddRow(e);
 			if (selected == null || !shown.Contains(selected)) selected = shown.FirstOrDefault();
 			ShowDetail();
+			ShowTicks();
+		}
+
+		/// <summary>Whether an entry can be ticked: an island (never a plan) not installed yet, or with an update.</summary>
+		static bool Tickable(LibraryEntry e) { return e != null && !e.Info.IsPlan && LibraryClient.StateOf(e) != LibraryClient.State.Installed; }
+
+		/// <summary>Ticks or unticks an island (public for tests: clicking its tick box does this).</summary>
+		public static void SetTick(string id, bool on)
+		{
+			if (busy) return;
+			LibraryEntry e = LibraryClient.Entries != null ? LibraryClient.Entries.FirstOrDefault(x => x.Info.id == id) : null;
+			if (on && Tickable(e)) ticked.Add(id); else ticked.Remove(id);
+			ShowTicks();
+		}
+
+		/// <summary>"Tick all" ticks every island the list shows that isn't installed; once they all are, "Untick all" unticks them (public for tests).</summary>
+		public static void OnTickAll()
+		{
+			if (busy || tab != 1) return;
+			List<string> shown = ForTab().Where(Tickable).Select(e => e.Info.id).ToList();
+			bool all = shown.Count > 0 && shown.All(ticked.Contains);
+			foreach (string id in shown) { if (all) ticked.Remove(id); else ticked.Add(id); }
+			ShowTicks();
+		}
+
+		/// <summary>The rows' tick boxes and the two buttons, as the ticks are now.</summary>
+		static void ShowTicks()
+		{
+			if (canvas == null) return;
+			foreach (var kv in rows)
+			{
+				Transform t = kv.Value != null ? kv.Value.transform.Find("Box/Tick") : null;
+				if (t != null) t.gameObject.SetActive(ticked.Contains(kv.Key));
+			}
+			bool islands = tab == 1;
+			allButton.gameObject.SetActive(islands);
+			tickedButton.gameObject.SetActive(islands);
+			List<string> shown = ForTab().Where(Tickable).Select(e => e.Info.id).ToList();
+			UIKit.LabelOf(allButton).text = shown.Count > 0 && shown.All(ticked.Contains) ? "Untick all" : "Tick all";
+			allButton.interactable = !busy && shown.Count > 0;
+			UIKit.Flat(allButton);
+			int n = TickedEntries().Count;
+			UIKit.LabelOf(tickedButton).text = bulk ? "..." : n > 0 ? "Download ticked (" + n + ")" : "Download ticked";
+			tickedButton.interactable = !busy && n > 0;
+			if (n > 0 && !busy) UIKit.Primary(tickedButton); else UIKit.Flat(tickedButton);
+		}
+
+		/// <summary>The ticked islands still to install, in the list's order.</summary>
+		static List<LibraryEntry> TickedEntries()
+		{
+			if (LibraryClient.Entries == null) return new List<LibraryEntry>();
+			return LibraryClient.Entries.Where(e => ticked.Contains(e.Info.id) && Tickable(e))
+				.OrderByDescending(e => e.Info.featured).ThenByDescending(e => e.Updated).ThenBy(e => e.Info.title).ToList();
+		}
+
+		/// <summary>"Download ticked" (public for tests): installs the ticked islands one after another.</summary>
+		public static void OnDownloadTicked()
+		{
+			if (busy) return;
+			List<LibraryEntry> todo = TickedEntries();
+			if (todo.Count == 0) return;
+			DynamicIslands.instance.StartCoroutine(DownloadAll(todo));
+		}
+
+		static System.Collections.IEnumerator DownloadAll(List<LibraryEntry> todo)
+		{
+			busy = true; bulk = true;
+			pendingUpdate = false; pendingRemove = false;
+			progress.color = UIKit.TextColor;
+			ShowDetail();
+			ShowTicks();
+			int installed = 0;
+			var failed = new List<string>();
+			var skipped = new List<string>();
+			bool renamed = false;
+			for (int i = 0; i < todo.Count; i++)
+			{
+				LibraryEntry e = todo[i];
+				string head = "(" + (i + 1) + " of " + todo.Count + ") '" + e.Info.title + "': ";
+				// (an update of files the player changed asks first, one island at a time - not done in a batch)
+				if (LibraryClient.StateOf(e) == LibraryClient.State.Update && LibraryPack.ChangedFiles(e.Info.id).Count > 0)
+				{
+					skipped.Add("'" + e.Info.title + "'");
+					continue;
+				}
+				progress.text = head + "starting...";
+				string error = null;
+				LibraryPack.Report report = null;
+				yield return DynamicIslands.instance.StartCoroutine(LibraryClient.Download(e, true, true, text => progress.text = head + text, (r, err) => { report = r; error = err; }));
+				if (error != null || report == null) failed.Add("'" + e.Info.title + "' (" + (error ?? "no answer") + ")");
+				else
+				{
+					installed++;
+					ticked.Remove(e.Info.id);
+					if (report.Lines.Any(l => l.Contains(" as '"))) renamed = true;
+				}
+			}
+			busy = false; bulk = false;
+			progress.color = failed.Count > 0 ? UIKit.Danger : UIKit.TextColor;
+			progress.text = "Installed " + installed + " of " + todo.Count + " island" + (todo.Count == 1 ? "" : "s") + "." +
+				(failed.Count > 0 ? " Not installed: " + string.Join(", ", failed.ToArray()) + " - still ticked, try again." : "") +
+				(skipped.Count > 0 ? " Update on its own (you changed files): " + string.Join(", ", skipped.ToArray()) + "." : "") +
+				(renamed ? " (Some islands got a new name: you have different ones with the same name.)" : "");
+			Debug.Log("[CUSTOM ISLANDS] [library] Download ticked: " + installed + " of " + todo.Count + " installed" +
+				(failed.Count > 0 ? ", failed " + string.Join(", ", failed.ToArray()) : "") + (skipped.Count > 0 ? ", skipped " + string.Join(", ", skipped.ToArray()) : ""));
+			ShowList();
 		}
 
 		static void AddRow(LibraryEntry e)
@@ -239,15 +359,37 @@ namespace DynamicIslands.Editor
 			b.name = RowPrefix + e.Info.id;
 			UIKit.Flat(b);
 			UIKit.LabelOf(b).text = "";
+			// The tick box (islands only, not the plans): a frame with a golden square in it while ticked, a click of its own
+			int left = 0;
+			if (!e.Info.IsPlan)
+			{
+				left = 30;
+				RectTransform box = UIKit.Rect("Box", b.transform);
+				box.anchorMin = box.anchorMax = box.pivot = new Vector2(0f, 0.5f);
+				box.anchoredPosition = new Vector2(6f, 0f);
+				box.sizeDelta = new Vector2(22f, 22f);
+				Image bg = UIKit.Background(box.gameObject, UIKit.FieldBg, 3);
+				UIKit.Border(box, UIKit.Tan, 3, 1.5f);
+				RectTransform tick = UIKit.Rect("Tick", box);
+				UIKit.Stretch(tick, 5, 5, 5, 5);
+				UIKit.Background(tick.gameObject, UIKit.Accent, 2);
+				tick.gameObject.SetActive(ticked.Contains(e.Info.id));
+				Button tb = box.gameObject.AddComponent<Button>();
+				tb.targetGraphic = bg;
+				string id = e.Info.id;
+				tb.onClick.AddListener(() => SetTick(id, !ticked.Contains(id)));
+				UIKit.Hint(box.gameObject, "Tick it to download it together with the other ticked islands (Download ticked)");
+				box.gameObject.SetActive(Tickable(e));
+			}
 			RawImage icon = UIKit.Picture(b.transform, null, 56, 56, "Icon");
 			RectTransform ir = icon.rectTransform;
-			ir.anchorMin = ir.anchorMax = new Vector2(0f, 0.5f); ir.pivot = new Vector2(0f, 0.5f); ir.anchoredPosition = new Vector2(4f, 0f); ir.sizeDelta = new Vector2(56f, 56f);
+			ir.anchorMin = ir.anchorMax = new Vector2(0f, 0.5f); ir.pivot = new Vector2(0f, 0.5f); ir.anchoredPosition = new Vector2(4f + left, 0f); ir.sizeDelta = new Vector2(56f, 56f);
 			Text name = UIKit.Label(b.transform, e.Info.title, 14, UIKit.TextColor, TextAnchor.UpperLeft, FontStyle.Bold, "Name");
-			UIKit.Stretch(name.rectTransform, 70, 110, 6, 30);
+			UIKit.Stretch(name.rectTransform, 70 + left, 110, 6, 30);
 			// (its difficulty when the list says: TODO 4d)
 			string difficulty = IslandDifficulty.Label(e.Monsters);
 			Text sub = UIKit.Label(b.transform, "by " + e.Info.author + "  -  " + (difficulty.Length > 0 ? difficulty + "  -  " : "") + e.Info.summary, 11, UIKit.TextMuted, TextAnchor.UpperLeft, FontStyle.Normal, "Sub");
-			UIKit.Stretch(sub.rectTransform, 70, 110, 28, 4);
+			UIKit.Stretch(sub.rectTransform, 70 + left, 110, 28, 4);
 			sub.horizontalOverflow = HorizontalWrapMode.Wrap; sub.verticalOverflow = VerticalWrapMode.Truncate;
 			LibraryClient.State st = LibraryClient.StateOf(e);
 			string badge = st == LibraryClient.State.Update ? "UPDATE" : st == LibraryClient.State.Installed ? "INSTALLED" : e.Info.featured ? "FEATURED" : "";

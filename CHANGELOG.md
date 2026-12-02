@@ -9,6 +9,10 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 
 ---
 
+## 3.6.2 - not released yet
+
+- **Download several islands at once** (players): the ISLAND LIBRARY's Islands tab has a tick box on every island you don't have yet (or that has an update); **Tick all** / **Untick all** and **Download ticked (n)** install the ticked ones one after another. World plans (the storylines) are still downloaded one at a time.
+
 ## 3.6.1 - 2026-12-02
 
 - **No estimated play times** (players, island makers): the library entry editor no longer has a **Length** field ("about 1 hour"), so packs you export carry no play-time estimate.

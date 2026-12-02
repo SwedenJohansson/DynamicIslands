@@ -218,6 +218,113 @@ namespace DynamicIslands
 			if (ok) Log("PASS: library browse"); else Fail("library browse");
 		}
 
+		[ConsoleCommand(name: "CILibraryTicks", docs: "Dev, main menu: the ISLAND LIBRARY's tick boxes (3.6.2) against a library written to disk (file://): the World plans tab has none, the Islands tab one per island not installed; a click ticks one, Tick all ticks all and turns into Untick all, Download ticked installs them all one after another, then they are Installed with no tick box. Cleans up")]
+		public static void LibraryTicksCommand() { StartTest(LibraryTicksRoutine()); }
+
+		static IEnumerator LibraryTicksRoutine()
+		{
+			bool ok = true;
+			CleanLibTests();
+			if (Directory.Exists(TestLibraryFolder)) Directory.Delete(TestLibraryFolder, true);
+			Directory.CreateDirectory(TestLibraryFolder);
+			string[] ids = { "ci-lib-t1", "ci-lib-t2", "ci-lib-t3" }, names = { "cilib-t1", "cilib-t2", "cilib-t3" };
+			try
+			{
+				// A plan and three islands in the library, none of them on this PC
+				MakeLibIsland(LibC, 3); MakeLibIsland(LibB, 2, LibC); MakeLibIsland(LibA, 1, LibB);
+				var plan = new WorldPlan { Name = LibPlan, Description = "a test plan", Random = false };
+				plan.Rules.Add(new IntroRule { Id = "start", What = "island", WhatArg = LibA, When = "start", Where = "ahead", Distance = 300 });
+				plan.Save();
+				string error;
+				Func<LibraryPackContents, Dictionary<string, byte[]>> filesOf = p => p.Files.Where(f => f.Key != "info.json").ToDictionary(f => f.Key, f => f.Value);
+				var entries = new List<Dictionary<string, object>>();
+				var zips = new List<string>();
+				string planZip = LibraryPack.Export(new LibraryInfo { id = "ci-lib-pack", title = "CI Lib Pack", author = "CI Tester", summary = "a test plan" }, null, WorldPlan.Load(LibPlan), TestJpg(Color.green), TestJpg(Color.blue), out error);
+				zips.Add(planZip);
+				LibraryPackContents pp = LibraryPack.Read(planZip, out error);
+				if (pp != null) entries.Add(TestEntry(LibraryPack.KindPlan, pp.Info, filesOf(pp)));
+				for (int i = 0; i < ids.Length; i++)
+				{
+					MakeLibIsland(names[i], 20 + i);
+					string zip = LibraryPack.Export(new LibraryInfo { id = ids[i], title = "CI Tick " + (i + 1), author = "CI Tester", summary = "a test island" }, names[i], null, TestJpg(Color.red), TestJpg(Color.yellow), out error);
+					zips.Add(zip);
+					LibraryPackContents sp = LibraryPack.Read(zip, out error);
+					if (sp != null) entries.Add(TestEntry(LibraryPack.KindIsland, sp.Info, filesOf(sp)));
+				}
+				Check(ref ok, entries.Count == 4, "four packs exported (a plan, three islands): " + entries.Count);
+				if (entries.Count != 4) yield break;
+				WriteTestIndex(entries.ToArray());
+				DeleteLib(LibA, LibB, LibC);
+				DeleteLib(names);
+				File.Delete(WorldPlan.PathFor(LibPlan));
+				foreach (string z in zips) if (z != null && File.Exists(z)) File.Delete(z);
+
+				LibraryClient.TestAddress = "file:///" + TestLibraryFolder.Replace('\\', '/') + "/";
+				LibraryClient.Forget();
+				LibraryWindow.Open(0);
+				yield return LoadList(false);
+				yield return new WaitForSecondsRealtime(1f);
+				Button planRow = LibraryWindow.Row("ci-lib-pack");
+				Check(ref ok, planRow != null && planRow.transform.Find("Box") == null && !LibraryWindow.TickAllButton.gameObject.activeSelf && !LibraryWindow.DownloadTickedButton.gameObject.activeSelf,
+					"the World plans tab has no tick boxes and no Tick all / Download ticked");
+
+				LibraryWindow.ShowTab(1);
+				yield return null;
+				Func<string, Transform> boxOf = id => { Button r = LibraryWindow.Row(id); return r != null ? r.transform.Find("Box") : null; };
+				Check(ref ok, ids.All(id => boxOf(id) != null && boxOf(id).gameObject.activeSelf) && LibraryWindow.TickAllButton.gameObject.activeSelf && UIKit.LabelOf(LibraryWindow.TickAllButton).text == "Tick all",
+					"the Islands tab: a tick box on each island, and Tick all");
+				Check(ref ok, !LibraryWindow.DownloadTickedButton.interactable, "Download ticked can't be clicked while none is ticked");
+
+				// One ticked by its box
+				boxOf(ids[1]).GetComponent<Button>().onClick.Invoke();
+				yield return null;
+				Check(ref ok, LibraryWindow.Ticked().SequenceEqual(new[] { ids[1] }) && boxOf(ids[1]).Find("Tick").gameObject.activeSelf && !boxOf(ids[0]).Find("Tick").gameObject.activeSelf,
+					"a click on a tick box ticks that island only: " + string.Join(", ", LibraryWindow.Ticked().ToArray()));
+				Check(ref ok, UIKit.LabelOf(LibraryWindow.DownloadTickedButton).text == "Download ticked (1)" && LibraryWindow.DownloadTickedButton.interactable, "the button says Download ticked (1)");
+
+				// Tick all / Untick all
+				LibraryWindow.TickAllButton.onClick.Invoke();
+				yield return null;
+				Check(ref ok, LibraryWindow.Ticked().Count == 3 && UIKit.LabelOf(LibraryWindow.TickAllButton).text == "Untick all" && UIKit.LabelOf(LibraryWindow.DownloadTickedButton).text == "Download ticked (3)",
+					"Tick all ticks the three and turns into Untick all");
+				LibraryWindow.TickAllButton.onClick.Invoke();
+				yield return null;
+				Check(ref ok, LibraryWindow.Ticked().Count == 0 && UIKit.LabelOf(LibraryWindow.TickAllButton).text == "Tick all" && ids.All(id => !boxOf(id).Find("Tick").gameObject.activeSelf),
+					"Untick all unticks them");
+				LibraryWindow.TickAllButton.onClick.Invoke();
+				yield return null;
+				Screenshot(new[] { "library_ticks" });
+				yield return new WaitForSecondsRealtime(0.6f);
+				var off = OffScreen(LibraryWindow.Root.gameObject, Screen.width, Screen.height);
+				Check(ref ok, off.Count == 0, "the window fits the screen" + (off.Count > 0 ? " - off: " + string.Join(", ", off.Take(4).ToArray()) : ""));
+
+				// Download ticked
+				LibraryWindow.DownloadTickedButton.onClick.Invoke();
+				yield return null;
+				Check(ref ok, LibraryWindow.Busy && !LibraryWindow.TickAllButton.interactable, "while it downloads, Tick all can't be clicked");
+				yield return WaitNotBusy(90f);
+				Check(ref ok, names.All(n => File.Exists(IslandSpawner.PathFor(n))) && ids.All(id => LibraryPack.Installed().Any(e => e.id == id && e.source == LibraryPack.SourceLibrary)),
+					"Download ticked installs all three: " + LibraryWindow.Progress);
+				Check(ref ok, LibraryWindow.Progress.StartsWith("Installed 3 of 3 islands.") && LibraryWindow.Ticked().Count == 0, "it says so, and no tick is left: " + LibraryWindow.Progress);
+				Check(ref ok, ids.All(id => boxOf(id) != null && !boxOf(id).gameObject.activeSelf) && !LibraryWindow.TickAllButton.interactable && !LibraryWindow.DownloadTickedButton.interactable,
+					"installed islands have no tick box; Tick all and Download ticked are off");
+				Check(ref ok, WorldPlan.Load(LibPlan) == null, "the plan was not downloaded with them");
+				LibraryWindow.Close();
+			}
+			finally
+			{
+				LibraryClient.TestAddress = null;
+				LibraryClient.Forget();
+				if (LibraryWindow.IsOpen) LibraryWindow.Close();
+				foreach (string id in ids) try { LibraryPack.Remove(id); } catch { }
+				CleanLibTests();
+				foreach (string n in IslandSpawner.ListSavedIslands().Where(n => n.StartsWith("cilib-")).ToList()) DeleteLib(n);
+				RemovePoolTestLines();
+				try { if (Directory.Exists(TestLibraryFolder)) Directory.Delete(TestLibraryFolder, true); } catch { }
+			}
+			if (ok) Log("PASS: library ticks"); else Fail("library ticks");
+		}
+
 		[ConsoleCommand(name: "CIMakeMapIsland", docs: "Dev, in a world or the editor (the object catalog built): saves a new island of a map type from a seed under a name, with a title for its arrival banner - for the island library's entries: CIMakeMapIsland <map type>|<seed>|<name>|<title>")]
 		public static void MakeMapIslandCommand(string[] args)
 		{

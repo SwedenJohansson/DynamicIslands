@@ -1485,6 +1485,13 @@ tested yet: please report any issues you find ([section 14](#14-reporting-a-prob
   - **Installed** - you have the newest version. **Remove** (click twice) takes it away again, keeping what a saved
     world uses.
   - An entry made with a newer version of the mod says **Download anyway**, with the warning.
+- **Several islands at once** (Islands tab only; World plans are downloaded one at a time): each island you don't have
+  yet, or that has an update, has a tick box at the left of its row. Tick the ones you want - or **Tick all**, which
+  ticks every such island the list shows (with a search, only those it finds) and then turns into **Untick all** - and
+  click **Download ticked (n)**: they download and install one after another, the same way as **Download**, with
+  "(2 of 5)" in the progress line. At the end it says how many were installed; one that failed stays ticked to try
+  again, and an update of an island whose files you changed is left out, to be updated on its own (the three choices
+  above).
 
 ![The island library](images/library-window.jpg)
 *The island library: the islands tab with three installed and Palm Cove picked; its picture, description and Download.*

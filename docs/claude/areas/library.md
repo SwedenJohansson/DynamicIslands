@@ -18,6 +18,7 @@ Sharing islands and world plans. Export writes a pack (.zip), Import installs on
 3. `LibraryClient.Parse` refuses `format` > `LibraryClient.Format`. Files come from `download` only when both it and the address are http; else from the address. Entries without id or path, or with `..` in the path, are skipped.
 4. Rows show `LibraryClient.StateOf` (`NotInstalled`, `Installed`, `Update`; `NotInstalled` also when an installed file is missing) and `LibraryClient.Picture` (cached).
 5. `LibraryWindow.OnMain`: on an update with `LibraryPack.ChangedFiles`, the first click only warns. It then calls `LibraryClient.Download(e, appearWhileSailing, true, ...)`.
+   Several at once (3.6.2, Islands tab only, never plans): row "Box" ticks -> `ticked` set (`SetTick`, `OnTickAll`, `ShowTicks`), `OnDownloadTicked` -> `DownloadAll` runs `Download` per entry in list order, skips an update with `ChangedFiles`, keeps failed ones ticked. Test `CILibraryTicks`.
 6. `Download` fetches `LibraryEntry.InstallFiles` (islands, plan, map types; not pictures) via `FileUrl`, checks `IsSafeFileName`, size and `LibraryPack.Sha256`. On a mismatch it reloads the list once and retries. Then `LibraryPack.FromFiles` and `LibraryPack.Install(..., LibraryPack.SourceLibrary)`.
 7. `Install` -> `InstallFiles`: names (`FreeName` = "Name 2", "Name 3"... (was "Name (Title)" up to 3.6), `FreePlanName`), `StoryIdsFor` (T8: a story item id another installed entry uses becomes `<id>-<pack id>`; `Rewritten` -> `StoryItems.RenameIds` renames the definition, `collect` steps and every `story:<id>`), `Rewritten` rules, `KeepForWorlds` (a world that takes the new version: `GiveWorldsThisVersion` -> `RemapQuestState` -> `QuestTracker.RemapSteps` moves each changed quest to the first new step not done, finished stays finished), map type files, `SaveInstalled`, then `SetPoolWeight` (island entry with appear-while-sailing: 1, else 0). On any failure `InstallUndo.RollBack` runs and `Install` throws.
 8. `LibraryPack.Remove(id)` skips `shared` files; `RemoveFile` keeps files another entry lists or a saved world uses (`WorldsUsing`), and moves the rest to `deleted\library` (`PiecesFiles.MoveToDeleted`).
@@ -49,7 +50,7 @@ Export: `LibraryExportWindow.OpenIsland`/`OpenPlan` -> `LibraryPack.LastInfo` (f
 | Pack checks | `LibraryPack.Validate` (Import and download); `Read` (zip rules) |
 | Install naming and keep rules | `LibraryPack.InstallFiles`, `FreeName`, `KeepForWorlds` |
 | Removal | `LibraryPack.RemoveFile` |
-| Window buttons and texts | `LibraryWindow.ShowDetail`, `OnMain`, `OnRemove` |
+| Window buttons and texts | `LibraryWindow.ShowDetail`, `OnMain`, `OnRemove`; ticks: `ShowTicks`, `DownloadAll` |
 
 ## Traps
 - A `format` above `LibraryClient.Format` makes older clients refuse the whole list. Raise the script's `format` only together with `Format`.
