@@ -13,7 +13,7 @@ namespace DynamicIslands.Editor
 	/// version and size, and one button - DOWNLOAD, UPDATE (the library has a newer version than the one installed) or
 	/// INSTALLED - plus REMOVE for an installed one. Downloads show their progress and install like Import (LibraryPack).
 	/// On the Islands tab each island not installed yet has a tick box: "Tick all" / "Untick all" and "Download ticked" install
-	/// the ticked ones one after another (3.6.2; never on the World plans tab - the story plans are downloaded one by one).
+	/// the ticked ones one after another (3.6.1; never on the World plans tab - the story plans are downloaded one by one).
 	/// Never inside a running world. It goes online only while it's open (LibraryClient).
 	/// </summary>
 	public static class LibraryWindow

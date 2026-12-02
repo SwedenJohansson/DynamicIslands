@@ -218,7 +218,7 @@ namespace DynamicIslands
 			if (ok) Log("PASS: library browse"); else Fail("library browse");
 		}
 
-		[ConsoleCommand(name: "CILibraryTicks", docs: "Dev, main menu: the ISLAND LIBRARY's tick boxes (3.6.2) against a library written to disk (file://): the World plans tab has none, the Islands tab one per island not installed; a click ticks one, Tick all ticks all and turns into Untick all, Download ticked installs them all one after another, then they are Installed with no tick box. Cleans up")]
+		[ConsoleCommand(name: "CILibraryTicks", docs: "Dev, main menu: the ISLAND LIBRARY's tick boxes (3.6.1) against a library written to disk (file://): the World plans tab has none, the Islands tab one per island not installed; a click ticks one, Tick all ticks all and turns into Untick all, Download ticked installs them all one after another, then they are Installed with no tick box. Cleans up")]
 		public static void LibraryTicksCommand() { StartTest(LibraryTicksRoutine()); }
 
 		static IEnumerator LibraryTicksRoutine()

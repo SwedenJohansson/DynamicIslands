@@ -9,12 +9,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 
 ---
 
-## 3.6.2 - not released yet
-
-- **Download several islands at once** (players): the ISLAND LIBRARY's Islands tab has a tick box on every island you don't have yet (or that has an update); **Tick all** / **Untick all** and **Download ticked (n)** install the ticked ones one after another. World plans (the storylines) are still downloaded one at a time.
-
 ## 3.6.1 - 2026-12-02
 
+- **Download several islands at once** (players): the ISLAND LIBRARY's Islands tab has a tick box on every island you don't have yet (or that has an update); **Tick all** / **Untick all** and **Download ticked (n)** install the ticked ones one after another. World plans (the storylines) are still downloaded one at a time.
 - **No estimated play times** (players, island makers): the library entry editor no longer has a **Length** field ("about 1 hour"), so packs you export carry no play-time estimate.
 - **A pack's island that has the name of one of yours is installed as "Name 2"** (players, island makers): installing an island when you already have a different one of the same name used to add the pack's title ("Ashfall (Ashfall)"), which looked like two islands called the same in the island list; now it is **Ashfall 2** (then **Ashfall 3**...), and the pack's plan follows the new name. Islands installed before keep their names.
 - **The built-in plans have a picture in the plan picker** (players): "Random islands" and "No custom islands" (and plans that bring no island by name) show one of Raft's own islands instead of an empty box.
