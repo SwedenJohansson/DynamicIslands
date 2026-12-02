@@ -140,17 +140,6 @@ namespace DynamicIslands.Editor
 			}
 		}
 
-		/// <summary>Where the camera is now (tests).</summary>
-		public static Vector3 CameraNow
-		{
-			get
-			{
-				Network_Player p = RAPI.GetLocalPlayer();
-				Transform t = p != null && p.Camera != null ? p.Camera.transform : Camera.main != null ? Camera.main.transform : null;
-				return t != null ? t.position : Vector3.zero;
-			}
-		}
-
 		void Pose()
 		{
 			if (cam == null) { End(false); return; }
