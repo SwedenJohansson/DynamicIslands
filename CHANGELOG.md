@@ -27,6 +27,10 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   but none was to be had on the island or the rest of its storyline, so its locker never opened. The lamp men's chest
   in the cave under the aqueduct now holds one.
 - **Fixed: some story items had no picture** (players): 79 story items on older and storyline islands named a scene object as their picture (a paper note, a banner, a key, a pump), and Raft has no item by those names, so the journal showed an empty slot and Raft's notebook another quest item's picture. They now show a paper bundle, a flag, a key and a water pipe.
+- **Fixed: an edited or switched world plan could leave out an island** (island makers): when a rule in the plan asked
+  for a type of island and had the same id as a rule that had already brought one (a deleted rule's id used again, or
+  the same id in the plan you switched to), the old island counted as its own and the new one never came. Only an
+  island of that type counts now.
 
 ## 3.6.1 - 2026-12-02
 

@@ -1620,6 +1620,16 @@ namespace DynamicIslands.Editor
 			string name = e.HostName ?? e.Name ?? "";
 			if (r.What == "island") return r.WhatArg.Trim().Equals(name, StringComparison.OrdinalIgnoreCase) || (e.Name ?? "").Equals(r.WhatArg.Trim(), StringComparison.OrdinalIgnoreCase) || (r.Label.Length > 0 && r.Label == e.Label);
 			if (r.What == "oneof") return r.WhatArg.Split(',').Any(n => n.Trim().Equals(name, StringComparison.OrdinalIgnoreCase));
+			// (a new island of a type is named gen-<type>-<seed>: an island of another type under the same id was brought by
+			// another rule - a deleted fired "rule3" and a new "rule3", another plan's "rule1" - and the new one never came:
+			// AU24/AU71, night test 12-03. "random" names its islands by their style)
+			if (r.What == "type")
+			{
+				MapType t = MapTypes.Get(r.WhatArg.Trim());
+				if (t == null || t.Name == "random") return true;
+				string prefix = CustomIslandSpawner.GeneratedPrefix + t.Name + "-";
+				return name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) || (e.Name ?? "").StartsWith(prefix, StringComparison.OrdinalIgnoreCase);
+			}
 			return true;
 		}
 
