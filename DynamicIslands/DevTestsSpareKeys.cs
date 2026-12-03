@@ -178,5 +178,138 @@ namespace DynamicIslands
 			IslandWorldState.Remove(SkIsland);
 			if (ok) Log("PASS: spare keys"); else Fail("spare keys");
 		}
+
+		const string SkMpIsland = "cisparemp";
+
+		[ConsoleCommand(name: "CISpareKeysMp", docs: "Dev, in game: SpareKeys two-player steps (driven by _ProjectDocs/tools/mpspare.ps1): island (host: makes cisparemp, as CISpareKeys' world part) | miss (this player: a lock miss arms a spare, the next chest gives it, the door opens; no chest left: a spare by the lock; none for the island's own item) | check (this machine: the crew's spares and the open doors) | noskip (a client: Skip is the host's) | skip (host: skips the open step, the bolt handed over) | skipuse (this player opens the bolt lock with it, its signal sent) | clean (host)")]
+		public static void SpareKeysMpCommand(string[] args) { StartTest(SpareKeysMpRoutine(args != null && args.Length > 0 ? args[0] : "")); }
+
+		/// <summary>Waits up to a few seconds for a condition (a client hears the host's answer late).</summary>
+		static IEnumerator SkWait(Func<bool> done, float seconds = 8f)
+		{
+			float t0 = Time.realtimeSinceStartup;
+			while (!done() && Time.realtimeSinceStartup - t0 < seconds) yield return new WaitForSeconds(0.5f);
+		}
+
+		static IEnumerator SpareKeysMpRoutine(string step)
+		{
+			Network_Player player = RAPI.GetLocalPlayer();
+			if (player == null) { Fail("run in a world"); yield break; }
+			bool ok = true;
+			string who = Raft_Network.IsHost ? "host" : "player";
+			if (step == "island")
+			{
+				if (!Raft_Network.IsHost) { Fail("island: the host makes it"); yield break; }
+				yield return EnsureAlive();
+				foreach (string id in new[] { SkCutter, SkCard, SkOwn, SkBolt }) SkSet(id, 0);
+				int old = IslandWorldState.Remove(SkMpIsland);
+				if (old > 0) { Log("Removed " + old + " earlier '" + SkMpIsland + "'"); yield return new WaitForSeconds(2f); }
+				IslandFile fl = RfIsland(SkMpIsland, 5252,
+					RfAt(0f, 0f, new IslandObject { Name = "PlantationDoor", Props = SkDoor("skcutter", SkCutter), Scale = Vector3.one }),
+					RfAt(4f, 0f, new IslandObject { Name = "Loot_Chest", Props = SkChest("SK crate", "Plank*2"), Scale = Vector3.one }),
+					RfAt(8f, 0f, new IslandObject { Name = "PlantationDoor", Props = SkDoor("skcard", SkCard), Scale = Vector3.one }),
+					RfAt(0f, 6f, new IslandObject { Name = "PlantationDoor", Props = SkDoor("skown", SkOwn), Scale = Vector3.one }),
+					RfAt(4f, 6f, new IslandObject { Name = "Loot_Chest", Props = SkChest("SK own", StoryItems.Ref(SkOwn) + "*1", "signal|never|"), Scale = Vector3.one }),
+					RfAt(8f, 6f, new IslandObject { Name = "PlantationDoor", Props = SkDoor("skbell", SkBolt, "signal||skbell"), Scale = Vector3.one }),
+					RfAt(12f, 6f, new IslandObject { Name = "Loot_Chest", Props = SkChest("SK vault", "Plank*1", "signal|skbell|"), Scale = Vector3.one }));
+				fl.Props[IslandQuest.KeyTitle] = "CI spare mp";
+				fl.Props[IslandQuest.KeySteps] = "open|SK vault|1|Open the vault";
+				IslandWorldState.Entry made = null;
+				yield return RfSpawn(fl, SkMpIsland, x => made = x);
+				if (made == null) yield break;
+				Log("PASS: mp island");
+				yield break;
+			}
+			IslandWorldState.Entry e = LoadedIsland(new[] { SkMpIsland });
+			if (e == null) yield break;
+			switch (step)
+			{
+				case "miss":
+					{
+						yield return EnsureAlive();
+						Check(ref ok, SpareKeys.FromElsewhere(e, SkCutter) && !SpareKeys.FromElsewhere(e, SkOwn), "the cutter comes from elsewhere, the own item from this island's chest");
+						PutPlayerNear(RfObj(e, 0).transform, 1.5f);
+						yield return new WaitForSeconds(1f);
+						int inChest = SpareKeys.GivenInChest, atLock = SpareKeys.GivenAtLock;
+						Behaviours.Fire(e, 0, "use", true);
+						yield return new WaitForSeconds(1.5f);
+						Check(ref ok, RfShown(e, 0) && SpareKeys.Armed(e, SkCutter) && StoryBook.Count(SkCutter) == 0, "without the cutter the door stays shut and a spare waits in a chest ('" + SpareKeys.LastSaid + "')");
+						LootCrate crate = RfObj(e, 1) != null ? RfObj(e, 1).GetComponentInChildren<LootCrate>(true) : null;
+						if (crate != null) { PutPlayerNear(crate.transform, 1.5f); yield return new WaitForSeconds(0.5f); crate.Open(); }
+						yield return SkWait(() => StoryBook.Count(SkCutter) == 1);
+						Check(ref ok, crate != null && StoryBook.Count(SkCutter) == 1 && SpareKeys.GivenInChest == inChest + 1 && !SpareKeys.Armed(e, SkCutter), "the chest held a spare cutter ('" + SpareKeys.LastSaid + "', crew has " + StoryBook.Count(SkCutter) + ")");
+						PutPlayerNear(RfObj(e, 0).transform, 1.5f);
+						Behaviours.Fire(e, 0, "use", true);
+						yield return SkWait(() => !RfShown(e, 0));
+						Check(ref ok, !RfShown(e, 0), "with it the door opens");
+						PutPlayerNear(RfObj(e, 2).transform, 1.5f);
+						Behaviours.Fire(e, 2, "use", true);
+						yield return SkWait(() => StoryBook.Count(SkCard) == 1, 4f);
+						Check(ref ok, StoryBook.Count(SkCard) == 1 && SpareKeys.GivenAtLock == atLock + 1, "no chest left: a spare card lay by the lock ('" + SpareKeys.LastSaid + "')");
+						yield return new WaitForSeconds(1f);
+						Behaviours.Fire(e, 2, "use", true);
+						yield return SkWait(() => !RfShown(e, 2));
+						Check(ref ok, !RfShown(e, 2), "... and opens the door");
+						PutPlayerNear(RfObj(e, 3).transform, 1.5f);
+						Behaviours.Fire(e, 3, "use", true);
+						yield return new WaitForSeconds(1.5f);
+						Check(ref ok, RfShown(e, 3) && StoryBook.Count(SkOwn) == 0 && !SpareKeys.Armed(e, SkOwn), "an item this island gives itself: no spare");
+						break;
+					}
+				case "check":
+					{
+						Func<bool> synced = () => StoryBook.Count(SkCutter) == 1 && StoryBook.Count(SkCard) == 1 && StoryBook.Count(SkOwn) == 0 && !RfShown(e, 0) && !RfShown(e, 2) && RfShown(e, 3);
+						yield return SkWait(synced);
+						Check(ref ok, StoryBook.Count(SkCutter) == 1 && StoryBook.Count(SkCard) == 1 && StoryBook.Count(SkOwn) == 0, "the crew has the spare cutter and card once, no own item (" + StoryBook.Count(SkCutter) + ", " + StoryBook.Count(SkCard) + ", " + StoryBook.Count(SkOwn) + ")");
+						Check(ref ok, !RfShown(e, 0) && !RfShown(e, 2) && RfShown(e, 3), "this machine shows the cutter and card doors open, the own-item door shut");
+						break;
+					}
+				case "noskip":
+					{
+						if (Raft_Network.IsHost) { Fail("noskip: a client"); yield break; }
+						int bolts = StoryBook.Count(SkBolt);
+						Check(ref ok, !QuestSkip.Skip(e, 0), "a client can't skip (the host's)");
+						yield return new WaitForSeconds(1.5f);
+						Check(ref ok, StoryBook.Count(SkBolt) == bolts, "and nothing was handed over (" + StoryBook.Count(SkBolt) + ")");
+						break;
+					}
+				case "skip":
+					{
+						if (!Raft_Network.IsHost) { Fail("skip: the host"); yield break; }
+						Check(ref ok, QuestTracker.QuestOf(e, 0).Exists && QuestTracker.StepOf(e, 0) == 0, "the island's quest is at its open step");
+						Check(ref ok, QuestSkip.Skip(e, 0), "the open step skipped");
+						yield return new WaitForSeconds(1f);
+						Check(ref ok, StoryBook.Count(SkBolt) >= 1, "the skip handed over the bolt the lock before the vault wants (" + StoryBook.Count(SkBolt) + ")");
+						break;
+					}
+				case "skipuse":
+					{
+						yield return EnsureAlive();
+						yield return SkWait(() => StoryBook.Count(SkBolt) >= 1);
+						Check(ref ok, StoryBook.Count(SkBolt) >= 1, "this machine has the crew's bolt from the host's skip (" + StoryBook.Count(SkBolt) + ")");
+						PutPlayerNear(RfObj(e, 5).transform, 1.5f);
+						yield return new WaitForSeconds(1f);
+						Behaviours.Fire(e, 5, "use", true);
+						yield return SkWait(() => !RfShown(e, 5) && Behaviours.HasSignal(e, "skbell"));
+						Check(ref ok, !RfShown(e, 5) && Behaviours.HasSignal(e, "skbell"), "with it this player opens that lock (its signal sent)");
+						break;
+					}
+				case "signal":
+					{
+						yield return SkWait(() => !RfShown(e, 5) && Behaviours.HasSignal(e, "skbell"));
+						Check(ref ok, !RfShown(e, 5) && Behaviours.HasSignal(e, "skbell"), "this machine shows the bolt lock open and its signal");
+						break;
+					}
+				case "clean":
+					foreach (string id in new[] { SkCutter, SkCard, SkOwn, SkBolt }) SkSet(id, 0);
+					IslandWorldState.Remove(SkMpIsland);
+					Log("PASS: mp clean");
+					yield break;
+				default:
+					Fail("CISpareKeysMp island|miss|check|noskip|skip|skipuse|signal|clean");
+					yield break;
+			}
+			if (ok) Log("PASS: spare mp " + step + " (" + who + ")"); else Fail("spare mp " + step + " (" + who + ")");
+		}
 	}
 }
