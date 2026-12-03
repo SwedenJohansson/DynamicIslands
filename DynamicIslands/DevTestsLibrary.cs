@@ -502,7 +502,8 @@ namespace DynamicIslands
 			string[] lines = File.Exists(file) ? File.ReadAllLines(file) : new string[0];
 			int ruleLines = lines.Count(l => l.StartsWith("@planrule="));
 			Check(ref ok, WorldDirector.PlanName == LibPlanCopy && WorldDirector.Plan != null && WorldDirector.Plan.Rules.Count == 3, "the world's plan: " + WorldDirector.PlanName + " with " + (WorldDirector.Plan != null ? WorldDirector.Plan.Rules.Count : 0) + " rule(s)");
-			Check(ref ok, ruleLines == 3 && lines.Any(l => l == "@planrandom=off"), "the world file keeps the plan: " + ruleLines + " @planrule line(s)");
+			// (any @planrandom line: since 3.6.1 a plan no longer turns random islands off, so it is always "on" - IM43 12-03)
+			Check(ref ok, ruleLines == 3 && lines.Any(l => l.StartsWith("@planrandom=")), "the world file keeps the plan: " + ruleLines + " @planrule line(s)");
 			Check(ref ok, !fromWorld || (WorldDirector.PlanFromWorld && !File.Exists(WorldPlan.PathFor(LibPlanCopy))), "read from the world's own copy (the plan file is gone: " + !File.Exists(WorldPlan.PathFor(LibPlanCopy)) + ")");
 			Check(ref ok, !WorldDirector.Done.Contains("w"), "the wreck's rule is still to come");
 			Check(ref ok, WorldDirector.MissingIslands.Contains("cilib-nothere"), "the host was told the island 'cilib-nothere' is missing");
