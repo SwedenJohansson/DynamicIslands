@@ -3,9 +3,10 @@
 # from its veranda's west end and through its door at 20.8 -34.5; the general store x 28.5..34.5, z -36.5..-32, its door
 # at 30.75 -36.5); the creek up the valley (its floor 2 m) from x -6 at the coast to the pool at -2 6; Abbie's cabin x
 # -14..-11, z -3..0, its doorway at -11 -2.25; the trail from the town's east end (36 -30) up to the mine's ledge (9 m),
-# the gallery north from 22 -4; the trail from the cabin up beside the falls to the saddle (-8 21, 10 m)
+# the gallery north from 22 -4; the trail from the cabin up beside the falls to the saddle (-8 21, 10 m), bent
+# west round the pool through -12.5 6
 island Frostgold Creek
-offset 0.1572 0.9596
+offset 0.1091 1.009
 expect step 0
 expect title Stake the Claim
 expect animals Chicken 3
@@ -61,7 +62,7 @@ expect story assayslip 1
 expect step 8
 
 # Up beside the falls to the saddle: the strongbox is chained; the slip on the claim post; the strongbox
-walk -9 0 to -9 8 to -9 15 to -8.5 18.5 h=10
+walk -9 0 to -9 1.5 to -11 4 to -12.5 6 to -10.8 10 to -9 15 to -8.5 18.5 h=10
 zone claimpost
 expect step 9
 open Abbie's strongbox
