@@ -53,6 +53,7 @@ namespace DynamicIslands
 			yield return new WaitForSecondsRealtime(0.3f);
 			Check(ref ok, StoryItemsWindow.IsOpen && StoryItemsWindow.Editing.Count == 0, "the Story items window opens (none yet)");
 			Check(ref ok, StoryItems.QuestItems.Length > 20 && StoryItems.IconSprite(StoryItems.QuestIcon + "Vasagatan_GreenKey") != null, "Raft's quest item pictures are there (" + StoryItems.QuestItems.Length + ")");
+			Check(ref ok, new[] { "Note_Paper", "Banner_01", "Key", "Pump" }.All(n => StoryItems.IconSprite(n) != null), "story items whose picture names an object, not an item (Note_Paper, Banner_01, Key, Pump), still show one");
 			Click(new[] { "+ Add a story item" });
 			yield return new WaitForSecondsRealtime(0.2f);
 			Check(ref ok, StoryItemsWindow.Editing.Count == 1 && StoryItemsWindow.Editing[0].Id == "old-key", "adding a story item (id old-key)");

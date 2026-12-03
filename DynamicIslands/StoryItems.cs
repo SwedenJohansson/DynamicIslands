@@ -200,8 +200,19 @@ namespace DynamicIslands.Editor
 				SO_QuestItem q = QuestItems.FirstOrDefault(x => x.questItemType.ToString() == type);
 				return q != null ? q.itemImage : null;
 			}
-			return ContentCatalog.ItemSprite(icon);
+			Sprite s = ContentCatalog.ItemSprite(icon);
+			// (79 shipped story items name an object, not an item, as their picture - Note_Paper, Banner_01, Key, Pump: Raft has
+			// no such item, so the journal showed an empty slot and the notebook a Raft quest item's picture; night test 12-03)
+			string alias;
+			if (s == null && IconAliases.TryGetValue(icon, out alias)) s = IconSprite(alias);
+			return s;
 		}
+
+		static readonly Dictionary<string, string> IconAliases = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+		{
+			{ "Note_Paper", "Placeable_PaperBundle" }, { "Banner_01", "Placeable_Flag_01" }, { "Key", QuestIcon + "Vasagatan_GreenKey" },
+			{ "Pump", "Placeable_Pipe_Water" },
+		};
 
 		#endregion
 	}

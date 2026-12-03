@@ -26,6 +26,7 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Fixed: Cistern Hall's old pump engine could not be started** (players): the oldest pump's engine wants a gas tank,
   but none was to be had on the island or the rest of its storyline, so its locker never opened. The lamp men's chest
   in the cave under the aqueduct now holds one.
+- **Fixed: some story items had no picture** (players): 79 story items on older and storyline islands named a scene object as their picture (a paper note, a banner, a key, a pump), and Raft has no item by those names, so the journal showed an empty slot and Raft's notebook another quest item's picture. They now show a paper bundle, a flag, a key and a water pipe.
 
 ## 3.6.1 - 2026-12-02
 
