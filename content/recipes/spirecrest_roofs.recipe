@@ -253,6 +253,10 @@ call sk_cave x=32 z=48 h=3 yaw=180 al=sccave2 chest=sccave2chest
 #  to the four city towers at -2..-3.4: both domes capped at 18 m, as most dens are (14-18))
 prop sc_caverock cave.dome=18
 prop sccave2 cave.dome=18
+# (12-03 REACH: a hollow under the east cave's hill, west of its path (22 31.6, ground 0.5-2.1, 6 x 5 m, roofed) - a
+#  player dropped in from the pad's rim (3.7) and could not climb out: filled to the path's height)
+brush flatten at 22 31.6 r=5 s=20 frames=60 h=3.4
+clear at 22 31.6 r=6 body
 brush flatten at -15 0 r=6.5 s=20 frames=300 h=-7.03
 brush flatten at -27 26 r=6.5 s=20 frames=300 h=-7.03
 brush flatten at 0 16 r=6.5 s=20 frames=300 h=-7.03

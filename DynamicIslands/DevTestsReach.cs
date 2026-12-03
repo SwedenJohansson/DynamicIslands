@@ -752,7 +752,10 @@ namespace DynamicIslands
 		// (the island's ladders' climb colliders, for the drop rule in TryMove)
 		static List<Bounds> reachDropLadders = new List<Bounds>();
 		const float RSea = 0f, RStepUp = 0.55f, RJump = 1.1f, RDrop = 12f, RSwimFeet = -1.3f, RUse = 2.5f, RRadius = 0.3f, RHeight = 1.75f; // (RTop: the controller's top with its 0.08 m skin - a den mouth's sloping roof 1.68 m up stopped the walker where the grid stood, bugfix 11-26 bl8p Brinelab)
-		const float RTop = RHeight + 0.05f;
+		// (RTop 1.80 -> 1.85, 12-02 Brinelab: the standing controller floats 0.03 m over the ground and its 1.70 m body has a 0.08 m
+		// skin, so its top is 1.81 m up - the den mouth's CaveSkin roof at x -52.5, 1.40-1.55 m over a probe 0.3 m up, passed the
+		// grid's 1.80 m body and stopped the walker under the arch's low west side every run; the arch's middle is clear to 1.7+)
+		const float RTop = RHeight + 0.1f;
 
 		class ReachTarget
 		{
@@ -3257,7 +3260,10 @@ namespace DynamicIslands
 						nearGround = ucc != null && ucc.isGrounded && d.y < 0.35f;
 					}
 					lastFlat = flatLen;
-					if (water ? (kind == 1 ? flatLen < 0.8f && Mathf.Abs(d.y) < 1.4f : nearDive || (flatLen < 0.8f && d.y < 0f && pl.PersonController.controllerType == ControllerType.Water && pl.GetComponent<CharacterController>() != null && pl.GetComponent<CharacterController>().isGrounded && !Between(ReachFeet(pl) + Vector3.up * 0.1f, aim, reachMask) && !BodyDown(ReachFeet(pl), aim))) : nearGround) break;
+					// (a sea-surface spot (kind 1) is reached by a swimmer floating there: its feet hang 1.1-1.7 m under the sea - a 1.70 m
+					// body with the head out. Spirecrest 12-02: a swimmer under the spot at -1.6, |dy| never under the old 1.4, held its
+					// place for 47 s and the walk called it stuck)
+					if (water ? (kind == 1 ? flatLen < 0.8f && d.y > -1.4f && d.y < 1.9f : nearDive || (flatLen < 0.8f && d.y < 0f && pl.PersonController.controllerType == ControllerType.Water && pl.GetComponent<CharacterController>() != null && pl.GetComponent<CharacterController>().isGrounded && !Between(ReachFeet(pl) + Vector3.up * 0.1f, aim, reachMask) && !BodyDown(ReachFeet(pl), aim))) : nearGround) break;
 					if (dist < best - 0.15f) { best = dist; since2 = 0f; } else since2 += Time.deltaTime;
 					if (since2 > 2.5f)
 					{

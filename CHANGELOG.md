@@ -24,6 +24,11 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Fixed: two catch quests could get stuck** (players): Sundown Canyons' three llamas and Tiki Lagoon's two goats never
   came back, so one killed instead of netted left the quest one short for good. They now grow back after the world's
   regrow days, like other islands' animals (islands made from the recipes; library copies with the next library update).
+- **Fixed: Shuttlewreck Reef's cave hill spread out over the sea** (players): the cave rock's hill reached far out over
+  the water and the depot pit, so you could stand on the sea there and the dive to the depot chest and the clerk's note
+  was hard to find. The hill is now kept round the cave, as on the other Sunken Kingdom islands.
+- **Fixed: a hollow you could not climb out of on Spirecrest Roofs** (players): beside the path to the east cave, a
+  low pocket under the cave's hill let you drop in but not climb back out. It is filled level with the path.
 - **Fixed: four storyline islands played no sound, and Glacier Mouth's camera moment** (players): Sandsunk Necropolis'
   gate slab, Array Root's pylons, the Listening Mirrors and the Rootcore asked for sounds Raft doesn't have, so nothing
   was heard; they now play Raft's own. At Glacier Mouth the camera now turns to the Ringwave when you reach it.
