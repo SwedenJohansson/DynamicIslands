@@ -95,6 +95,12 @@ namespace DynamicIslands
 				// (the signals any of the island's events send - a use, a defeat, a zone...)
 				var sent = new HashSet<string>(f.Objects.Where(o => o.Props != null).SelectMany(o => o.Props.Where(kv => kv.Key.StartsWith(BehaviourProps.EventPrefix)).Select(kv => kv.Value ?? ""))
 					.SelectMany(v => v.Split(new[] { "\\n", "\n" }, StringSplitOptions.None)).Where(l => l.StartsWith("signal||")).Select(l => l.Substring(8).Trim()));
+				// (a survivor's cage sends its signal when the survivor is freed - Cirrus Silo Farm's seed box opens on Teo's)
+				foreach (IslandObject o in f.Objects.Where(o => o.Name == Survivors.CageObject))
+				{
+					string sv = ObjectProps.Get(o.Props, Survivors.SignalProp).Trim();
+					sent.Add(sv.Length > 0 ? sv : Survivors.DefaultSignal);
+				}
 				foreach (IslandObjectRef r in e.Root.GetComponentsInChildren<IslandObjectRef>(true).Where(x => ReadyPieces.Of(x.ObjectName) != null && x.Props != null))
 				{
 					ReadyPieces.Piece p = ReadyPieces.Of(r.ObjectName);
@@ -131,13 +137,17 @@ namespace DynamicIslands
 							wants.Add("the signal '" + sg + "'");
 							int self = r.Index;
 							oneThere |= f.Objects.Where((o, i) => i != self && o.Props != null).Any(o => o.Props.Any(kv => kv.Key.StartsWith(BehaviourProps.EventPrefix) && (kv.Value ?? "").Contains("signal||" + sg)));
+							oneThere |= sent.Contains(sg) && f.Objects.Any(o => o.Name == Survivors.CageObject && ObjectProps.Get(o.Props, Survivors.SignalProp).Trim() == sg);
 						}
 					}
 					if (any && wants.Count > 0 && untouched && !oneThere) Log("  " + label + ": left as placed (its ready settings) - none of what it wants is on the island");
 					else if (any && wants.Count > 0) Check(ref ok, oneThere, label + " - one of what it wants is on the island (" + string.Join(" or ", wants.ToArray()) + ")");
 					// (a piece hidden at the start - a lift's top - shows its partner back: only those shown from the start count)
+					// (a show of something the island hides somewhere - a timed gate's hide|gate, wait, show|gate; Sandsunk Necropolis'
+					// lever, The Seed Ark's valve shutting the ice gate for good - is shown at the start on purpose: not checked)
 					if (!BehaviourProps.StartsHidden(r.Props))
-					foreach (string target in ObjectProps.Get(r.Props, BehaviourProps.EventKey("use")).Split(new[] { "\\n", "\n" }, StringSplitOptions.None).Where(l => l.StartsWith("show|")).Select(l => l.Substring(5).Trim()))
+					foreach (string target in ObjectProps.Get(r.Props, BehaviourProps.EventKey("use")).Split(new[] { "\\n", "\n" }, StringSplitOptions.None).Where(l => l.StartsWith("show|")).Select(l => l.Substring(5).Trim())
+						.Where(t => !f.Objects.Any(o => o.Props != null && o.Props.Any(kv => kv.Key.StartsWith(BehaviourProps.EventPrefix) && (kv.Value ?? "").Split(new[] { "\\n", "\n" }, StringSplitOptions.None).Any(l => l.Trim() == "hide|" + t)))))
 					{
 						IslandObjectRef shown = ScObjOf(e, target);
 						Check(ref ok, shown != null && !shown.gameObject.activeInHierarchy, label + " - shows '" + target + "' (" + (shown == null ? "missing" : shown.gameObject.activeInHierarchy ? "shown already!" : "hidden till then") + ")");
