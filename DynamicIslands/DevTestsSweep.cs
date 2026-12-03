@@ -281,7 +281,7 @@ namespace DynamicIslands
 
 		// ---------------------------------------------------------------- T5: what each quest step needs
 
-		[ConsoleCommand(name: "CIQuestNeeds", docs: "Dev, anywhere (the live part: host, a test world 'CI ...'): sweep T5 - every quest step of saved islands has its target on the island (the note, the chest, the zone, the animals - placed at least the count; a catch step's kind one spare when a spot of it never grows back), every story item a step collects or a lock checks (has/take) can be got (chests and give actions, enough of them, not only from behind the same lock; a lock wanting an item the island gives none of is a SPARE line, not a problem: SpareKeys lays a spare); in a world each island is also brought and its live animals counted against its kill and catch steps (at least the need). <which> as CIGroundIslands. Results in Mods\\DynamicIslands\\quest_needs.txt. CIQuestNeeds <which> [most] [skip] [nolive]")]
+		[ConsoleCommand(name: "CIQuestNeeds", docs: "Dev, anywhere (the live part: host, a test world 'CI ...'): sweep T5 - every quest step of saved islands has its target on the island (the note, the chest, the zone, the animals - placed at least the count; a catch step's kind one spare when a spot of it never grows back), every story item a step collects or a lock checks (has/take) can be got (chests and give actions, enough of them, not only from behind the same lock; a lock wanting an item the island gives none of is a SPARE line, not a problem: SpareKeys lays a spare; one wanting more than the island gives, the rest given by other islands of a saved plan that brings it, a PLAN line; objects of one obj.name with the same check and event are one lock, their takes counted once); in a world each island is also brought and its live animals counted against its kill and catch steps (at least the need). <which> as CIGroundIslands. Results in Mods\\DynamicIslands\\quest_needs.txt. CIQuestNeeds <which> [most] [skip] [nolive]")]
 		public static void QuestNeedsCommand(string[] args)
 		{
 			string which; int most, skip;
@@ -301,7 +301,7 @@ namespace DynamicIslands
 			if (live) yield return EnsureAlive();
 			Log("quest needs of " + names.Count + " saved islands (" + which + ", from " + skip + ")" + (live ? ", live animals counted" : ", from the files only"));
 			var report = new StringBuilder();
-			int islands = 0, bad = 0, problems = 0, steps = 0, spares = 0;
+			int islands = 0, bad = 0, problems = 0, steps = 0, spares = 0, plans = 0;
 			foreach (string name in names)
 			{
 				IslandFile f;
@@ -319,22 +319,25 @@ namespace DynamicIslands
 					yield return QuestNeedsLive(name, need, f, got);
 					lines.AddRange(got);
 				}
-				int p = lines.Count(QuestNeedsProblem), sp = lines.Count(l => l.StartsWith("SPARE "));
+				int p = lines.Count(QuestNeedsProblem), sp = lines.Count(l => l.StartsWith("SPARE ")), pl = lines.Count(l => l.StartsWith("PLAN "));
+				plans += pl;
 				spares += sp;
-				report.AppendLine("NEEDS " + name + " " + n + " steps, " + p + " problems" + (sp > 0 ? ", " + sp + " spare-key locks" : ""));
+				report.AppendLine("NEEDS " + name + " " + n + " steps, " + p + " problems" + (sp > 0 ? ", " + sp + " spare-key locks" : "") + (pl > 0 ? ", " + pl + " filled up by its plan" : ""));
 				foreach (string l in lines) report.AppendLine("  " + l);
 				if (p > 0) { bad++; problems += p; Log("  " + name + ": " + p + " problem(s) in " + n + " steps"); foreach (string l in lines.Where(QuestNeedsProblem).Take(3)) Log("    " + l); }
 				yield return null;
 			}
 			if (live) OnRaftCommand();
 			SweepWrite("quest_needs.txt", report);
-			string spareNote = spares > 0 ? "; " + spares + " lock(s) want a story item only another island gives - SpareKeys lays a spare, SPARE lines" : "";
+			string spareNote = (spares > 0 ? "; " + spares + " lock(s) want a story item only another island gives - SpareKeys lays a spare, SPARE lines" : "") +
+				(plans > 0 ? "; " + plans + " lock(s) want more than the island gives, the rest from other islands of its plan, PLAN lines" : "");
 			if (bad > 0) Fail("quest needs: " + problems + " problem(s) on " + bad + " of " + islands + " islands with quests (" + steps + " steps" + spareNote + "; quest_needs.txt)");
 			else Log("PASS: quest needs - " + islands + " islands with quests, " + steps + " steps, every target there with enough animals and every key item to be had" + spareNote);
 		}
 
-		/// <summary>A quest needs line that counts as a problem: not "ok", and not a lock SpareKeys covers ("SPARE", info).</summary>
-		static bool QuestNeedsProblem(string line) { return !line.StartsWith("ok ") && !line.StartsWith("SPARE "); }
+		/// <summary>A quest needs line that counts as a problem: not "ok", not a lock SpareKeys covers ("SPARE", info), and not one
+		/// the other islands of its plan fill up ("PLAN", info).</summary>
+		static bool QuestNeedsProblem(string line) { return !line.StartsWith("ok ") && !line.StartsWith("SPARE ") && !line.StartsWith("PLAN "); }
 
 		/// <summary>One island's quest steps against its objects (from its file). need: the animals its kill/catch steps need, by kind.
 		/// facts: the saved island's (PlanChecker.Saved) - a lock wanting a story item the island gives none of is SpareKeys'
@@ -344,6 +347,35 @@ namespace DynamicIslands
 			// (as SpareKeys.FromElsewhere: the island's file gives none of it)
 			Func<string, bool> spared = id => facts != null && !facts.GivesStory.Contains(StoryItems.IdOf(id));
 			const string SpareWhy = " - from another island: SpareKeys lays a spare (next chest opened here, else by the lock)";
+			// the other islands of the saved plans that bring this one, giving the story item (the crew's journal carries it
+			// from island to island: The Stalker's Hollow's crown vault wants nine crest shards, one from each kingdom island)
+			List<string> planIslands = null;
+			Func<string, List<string>> fromPlan = id =>
+			{
+				if (facts == null || string.IsNullOrEmpty(facts.Name)) return new List<string>();
+				if (planIslands == null)
+				{
+					var all = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+					try
+					{
+						foreach (string p in IslandFilesWindow.PlansNaming(facts.Name))
+						{
+							List<string> missing;
+							all.UnionWith(LibraryPack.Collect(null, WorldPlan.Load(p), out missing));
+						}
+					}
+					catch (Exception ex) { Debug.LogWarning("[CITEST] quest needs: the plans of '" + facts.Name + "': " + ex.Message); }
+					all.Remove(facts.Name);
+					planIslands = all.OrderBy(x => x).ToList();
+				}
+				return planIslands.Where(n => { PlanChecker.Facts x = PlanChecker.Saved(n); return x != null && x.GivesStory.Contains(StoryItems.IdOf(id)); }).ToList();
+			};
+			Func<string, int, int, string> planCovers = (id, h, c) =>
+			{
+				if (h >= c) return null;
+				List<string> others = fromPlan(id);
+				return h + others.Count >= c ? h + " here, " + others.Count + " more from other islands of its plan (" + string.Join(", ", others.ToArray()) + ") - the crew's journal carries them" : null;
+			};
 			var lines = new List<string>();
 			need = new Dictionary<string, int>();
 			stepCount = 0;
@@ -375,7 +407,12 @@ namespace DynamicIslands
 						foreach (string l in v.Split('\n'))
 						{
 							Match m = LockLine.Match(l);
-							if (m.Success) locks.Add(new KeyValuePair<IslandObject, string[]>(o, new[] { m.Groups[1].Value, m.Groups[2].Value, m.Groups[3].Value.Length > 0 ? m.Groups[3].Value : "1", kv.Key.Substring(BehaviourProps.CheckPrefix.Length) }));
+							if (!m.Success) continue;
+							string lev = kv.Key.Substring(BehaviourProps.CheckPrefix.Length), oname = ObjectProps.Get(o.Props, BehaviourProps.Name).Trim();
+							// (one lock, several handles: objects of one obj.name with the same check and event - Frostgold's three
+							// scales weights, Utopia's two gate leaves; one use does it, so their takes count once)
+							string group = (oname.Length > 0 ? "n:" + oname : "u:" + o.Uid) + "|" + v + "|" + ObjectProps.Get(o.Props, BehaviourProps.EventPrefix + lev);
+							locks.Add(new KeyValuePair<IslandObject, string[]>(o, new[] { m.Groups[1].Value, m.Groups[2].Value, m.Groups[3].Value.Length > 0 ? m.Groups[3].Value : "1", lev, group }));
 						}
 				}
 			};
@@ -452,12 +489,17 @@ namespace DynamicIslands
 			{
 				string kind = lk.Value[0], id = lk.Value[1], ev = lk.Value[3];
 				int c; if (!int.TryParse(lk.Value[2], out c)) c = 1;
-				if (kind == "take") takes[id] = (takes.ContainsKey(id) ? takes[id] : 0) + c;
+				// (another handle of a lock met already: same obj.name, check and event - its take counts once)
+				KeyValuePair<IslandObject, string[]> first = locks.First(x => x.Value[4] == lk.Value[4] && x.Value[1] == id);
+				bool handle = first.Key != lk.Key;
+				if (kind == "take" && !handle) takes[id] = (takes.ContainsKey(id) ? takes[id] : 0) + c;
 				int h = have.ContainsKey(id) ? have[id] : 0;
-				string head = "lock " + (lk.Key.Name ?? "?") + " uid " + lk.Key.Uid + " (" + ev + ": " + kind + " " + c + " " + id + ")";
+				string head = "lock " + (lk.Key.Name ?? "?") + " uid " + lk.Key.Uid + " (" + ev + ": " + kind + " " + c + " " + id + ")" + (handle ? " [one lock with uid " + first.Key.Uid + ": same name, check and event]" : "");
+				string plan = planCovers(id, h, c);
 				List<IslandObject> from = haveFrom.ContainsKey(id) ? haveFrom[id] : new List<IslandObject>();
 				bool onlyBehind = from.Count > 0 && from.All(o => locks.Any(x => x.Key == o && x.Value[1] == id));
 				if (h < c && h == 0 && spared(id)) lines.Add("SPARE " + head + ": none to be had here" + SpareWhy);
+				else if (h < c && plan != null) lines.Add("PLAN " + head + ": " + plan);
 				else if (h < c) lines.Add("MISSING " + head + ": only " + h + " to be had");
 				else if (onlyBehind) lines.Add("LOCKED " + head + ": the item is only behind a lock that wants it");
 				else lines.Add("ok " + head);
@@ -466,6 +508,7 @@ namespace DynamicIslands
 			{
 				int h = have.ContainsKey(kv.Key) ? have[kv.Key] : 0;
 				if (h < kv.Value && h == 0 && spared(kv.Key)) lines.Add("SPARE locks take " + kv.Value + " " + kv.Key + " in all, none to be had here" + SpareWhy);
+				else if (h < kv.Value && planCovers(kv.Key, h, kv.Value) != null) lines.Add("PLAN locks take " + kv.Value + " " + kv.Key + " in all: " + planCovers(kv.Key, h, kv.Value));
 				else if (h < kv.Value) lines.Add("MISSING locks take " + kv.Value + " " + kv.Key + " in all, " + h + " to be had");
 			}
 			return lines;

@@ -22,6 +22,10 @@ recipe review (SL1-SL14, the 3.5.1 library) plus Raft tests through the queue (T
 - 12-03 (branch xitem1203, `SpareKeys.cs`): locks wanting a story item only another island gives (Hadal Commons
   wardencage, Hightide Harbor storescage, Triangulation Rocks surveykennel, Whiteout Reach strongdoor; CIQuestNeeds'
   SPARE lines, MISSING before 12-03) get a spare in the next chest or by the lock; QuestSkip hands over the target's lock-chain items.
+- 12-03 sl1203: CIQuestNeeds' Frostgold Creek (15 nugget, 5 given), The Stalker's Hollow (9 sk_crest, 1 given) and
+  Utopia Remade (three keys taken twice) flags were check false positives, no island change: one `obj.name` with the
+  same check and event is now one lock (its takes counted once), and a lock the rest of a saved plan fills up is a
+  `PLAN` line, not a problem (row X2).
 - Rebuild needed: Camp Blackwater, The Dead Letter Office, Wreckers' Cove (journal pages); Stillwater Terraces,
   Static Shoals, Altitude Market, Caisson Yard, Hadal Commons, Shuttlewreck Reef, The Stalker's Hollow (loot names).
 - Branch `quest-softlock` (base content-1104 250ccb39). The 3.5.1 plans were hot-fixed by main (note titles).
@@ -45,3 +49,4 @@ recipe review (SL1-SL14, the 3.5.1 library) plus Raft tests through the queue (T
 | M9 | Any | has/take of consumables | a check on an item the player can eat/use up elsewhere | Low | QSL11 inject_m9: FAIL before, PASS after; 3.5.1 library: none | Fixed in questcheck: blueprint WARN, food/drink INFO |
 | 10 | Several | collect | story items found only in chests | none (WARN) | questcheck WARN | Sound |
 | X1 | Hadal Commons, Hightide Harbor, Triangulation Rocks, Whiteout Reach (+ CIQuestNeeds SPARE lines) | optional loot locks; skip | a lock wants a story item only an earlier island gives: a crew that skipped it or used it up stays shut out; the skip never handed it over | Low (optional loot) | `CISpareKeys`, `CISpareKeysMp` (mpspare.ps1: PASS 12-03) | Fixed: SpareKeys spare in the next chest / by the lock; QuestSkip.ForSkip |
+| X2 | Frostgold Creek, The Stalker's Hollow, Utopia Remade (CIQuestNeeds 12-03 on the box copies) | assay scales; crown vault; warden's gate | flagged: scales take 15 nuggets of 5 (three scales objects, one `obj.name`); the crown vault wants 9 crest shards, 1 here; each gate key taken twice (two gate leaves, one `obj.name`) - but one use of the scales/gate does it, and the Sunken Kingdom plan gives 10 more shards before the Hollow | none (check false positives) | CIQuestNeeds on rebuilt islands: 0 problems (PLAN line for the vault); CIPlay frostgold_creek, utopia_remade, stalkers_hollow (host, 12-03): utopia_remade 83/0 and stalkers_hollow 69/0 PASS; frostgold_creek quest done 10/10 (scales take the 5 nuggets, slip given), 2 FAILs off the quest (a chicken's floor gap, a walk blocked by BigBoulder1_Low at -7.3 3.5) - the same on the old island, not from this | Fixed in the check (DevTestsSweep QuestNeeds: one lock per name+check+event, PLAN lines); islands unchanged |
