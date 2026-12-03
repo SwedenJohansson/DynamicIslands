@@ -27,6 +27,14 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   cabin floor was missing under the ground; the ground there is level with the floor now. The lowest sluice's trough
   had a gap where it ran into the creek bank; the bank is cut away under it now (islands made from the recipes;
   library copies with the next library update).
+- **Fixed: things in the air on five islands** (players): Star Fort's two stacked pillars ended 1.4 m over the hillside;
+  one taller pillar stands there now. Hollow Mountain's throne-hall floor stopped halfway under the doorway, so the
+  doorway's east half hung over the drop; the floor now reaches past it. Firedance Isle kept grass and a tree in the
+  air where its ground was flattened, Paradise Archipelago a sunbed with one end over a slope, and The Last Kingdom a
+  birch whose trunk foot floated (islands made from the recipes; library copies with the next library update).
+- **Fixed: Check's "partly in the air" for things held up by something else** (island makers): a windmill head on its
+  pole, a spinner wheel on its pillar, a stranded boat on its chocks, an open door leaf on its hinge and a flight of
+  steps (one more link of a floor's support chain) are no longer said to float.
 - **Fixed: two catch quests could get stuck** (players): Sundown Canyons' three llamas and Tiki Lagoon's two goats never
   came back, so one killed instead of netted left the quest one short for good. They now grow back after the world's
   regrow days, like other islands' animals (islands made from the recipes; library copies with the next library update).

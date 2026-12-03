@@ -98,8 +98,9 @@ line Relay_Fence_wood from 92 -28 to 102 -28 step=3
 line Relay_Fence_wood from 92 -36 to 102 -36 step=3
 line Relay_Fence_wood from 102 -36 to 102 -28 step=3
 place Creature_Llama llamas at 97 -32 ground
-place RT_GroundPillar - at 20.03 -20.97 h=31
-place RT_GroundPillar - at 20.03 -20.97 h=34
+# (one pillar 6 m tall down the slope: two 3 m ones stacked ended at one place, its foot 1.4 m over the ground on the
+# downhill side, IG5 12-03)
+place RT_GroundPillar - at 20.03 -20.97 h=34 sy=2
 place Placeable_Flag_05 - at 20.03 -20.97 h=34 drop
 place RT_GroundPillar - at 25.97 -15.03 h=33.35
 place Placeable_Flag_05 - at 25.97 -15.03 h=34 drop

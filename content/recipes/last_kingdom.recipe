@@ -257,7 +257,7 @@ place Note_Sign riddle at 12 76.5 ground sit yaw=180
 place Placeable_Utopia_Herb_2 - at 10 77 ground sit
 place Placeable_Utopia_Herb_4 - at 16.5 77 ground sit
 place Zone_Trigger hermithut at 14 78 y=1.5
-place BirchTree_Big1_LodGroup - at 26 106 ground sit
+place BirchTree_Big1_LodGroup - at 26 106 ground
 place BirchTree_Big2_LodGroup - at 34 98 ground sit
 place BirchTree_Big1_LodGroup - at 26 90 ground sit yaw=120
 place BirchTree_Big2_LodGroup - at 18 98 ground sit yaw=200

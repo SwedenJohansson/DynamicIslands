@@ -2260,10 +2260,13 @@ namespace DynamicIslands
 		/// <summary>What stands on a mount narrower than itself: a dish on a mast, an antenna on a roof - one mesh, its box wider
 		/// than its foot (Balboa Remade's and Coral Observatory's dishes on their masts read "partly in the air", 2026-10-12; Raft's
 		/// Utopia tower top room and its glass on their tower, 152 m over the ground beside it - a false alarm FLOAT2 checked
-		/// with a picture, Utopia Remade, 2026-10-20).</summary>
+		/// with a picture, Utopia Remade, 2026-10-20). Also a windmill head on its pole, a spinner wheel on its pillar and a boat's
+		/// hull on its keel - Four Seasons' RT_WindMill on an antenna pole read 6.1 m "in the air", Paradise Archipelago's UT_Spinner
+		/// 5.4 m, Keel &amp; Mast's ship on her chocks 1.4 m, IG5 12-03) - and a door leaf on its frame's hinge (Hollow Mountain's
+		/// open throne-room leaves reach 2.4 m out over the islet's edge, IG5 12-03).</summary>
 		/// <summary>Rocks and stones placed as objects (not a Placeable_, not a cave or a stalagmite): measured under their whole base.</summary>
 		static readonly Regex LooseRock = new Regex("^(?!Placeable_)(?!.*(Cave|Tunnel|Stalag|Wall|Floor|Block_)).*(Rock|Boulder|Stone)", RegexOptions.IgnoreCase);
-		static readonly Regex OnAMount =new Regex("Sattelite|Satellite|Dish|Antenna|Tower_EndRoom", RegexOptions.IgnoreCase);
+		static readonly Regex OnAMount =new Regex("Sattelite|Satellite|Dish|Antenna|Tower_EndRoom|WindMill|Spinner|BoatStranded|_DoorLarge[LR]$", RegexOptions.IgnoreCase);
 		/// <summary>What stands on one trunk: its pivot is its foot (the generator's trees and palms).</summary>
 		static readonly Regex Trunk = new Regex("^(?!Placeable_)(?!.*(Ladder|Zipline|Spine|Street)).*(Tree|Palm|Bamboo|Pine|Birch)", RegexOptions.IgnoreCase);
 		/// <summary>Named like a tree but not standing on a trunk foot at its pivot: a lying log (its pivot mid-log, half its
@@ -2509,8 +2512,10 @@ namespace DynamicIslands
 			return lines;
 		}
 
-		/// <summary>Floors, decks, roofs, stairs: links of the support chain, reported when the chain doesn't reach the ground.</summary>
-		static readonly Regex ChainLink = new Regex("Floor|Deck|Plank|Bridge|Ramp|Stair|Roof|Scaffold", RegexOptions.IgnoreCase);
+		/// <summary>Floors, decks, roofs, stairs: links of the support chain, reported when the chain doesn't reach the ground.
+		/// (Selene's TP_Moontown_Steps too: a flight from a door down a slope, its flat box 4.9 m over the dip under it - The Last
+		/// Kingdom's vault stair, IG5 12-03.)</summary>
+		static readonly Regex ChainLink = new Regex("Floor|Deck|Plank|Bridge|Ramp|Stair|Steps|Roof|Scaffold", RegexOptions.IgnoreCase);
 
 		static Bounds Grow(Bounds b, float by) { b.Expand(by * 2f); return b; }
 		static readonly Regex FixedAbove = new Regex("Floor|Deck|Roof|Beam|Wall|Ceiling", RegexOptions.IgnoreCase);

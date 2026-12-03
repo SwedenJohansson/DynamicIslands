@@ -39,7 +39,10 @@ brush sand from -42 0 to -44 20 r=6 s=20 frames=20
 clear at -12 -12 r=15
 clear at 12 12 r=10
 clear from -4 -2 to 6 6 r=3
-clear at 22 -24 r=17
+clear at 22 -24 r=20
+clear at 14.5 -7.8 r=2.5
+# (r=20 and the tree by the path: two caravan grass clumps were left 0.6-1 m over the flattened yard's rim, a bush tree
+# over the path's cut, IG5 12-03)
 clear from 21 -8 to 21 -2 r=4
 
 # ===== The village: four thatched huts round the dancing ground; the fire pit, the drum-fire, wood, a hut's goods ========

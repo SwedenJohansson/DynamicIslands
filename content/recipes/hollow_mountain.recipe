@@ -208,11 +208,13 @@ pop
 
 # --- The islet and the throne hall: a floor of slabs on it, columns, the doors (Selene's sliding leaves) with the crown
 # lock, the throne with the crown on it and Orm's plaque, the guardian, braziers, the grate and the hoard behind the throne
-place RT_Floor - at -88 4.5 h=1.05
-# (the throne-room door frame stood over a dip in the floor: floor under its whole width, 2026-10-23)
-place RT_Floor - at -88 1.5 h=1.05
-place RT_Floor - at -88 -1.5 h=1.05
-place RT_Floor - at -88 -4.5 h=1.05
+place RT_Floor - at -86.4 4.5 h=1.05 sx=1.265
+# (the throne-room door frame stood over a dip in the floor: floor under its whole width, 2026-10-23; the floors'
+# east edge ran along the frame's middle line, half its foot over the drop, and the door leaves stand 1 m east of
+# it: the floors 7.6 m wide now, from the fire baskets' corner to past the leaves, IG5 12-03)
+place RT_Floor - at -86.4 1.5 h=1.05 sx=1.265
+place RT_Floor - at -86.4 -1.5 h=1.05 sx=1.265
+place RT_Floor - at -86.4 -4.5 h=1.05 sx=1.265
 place RT_PillarThick - at -93.5 -4 h=1.1
 place RT_PillarThick - at -93.5 4 h=1.1
 place RT_PillarThick - at -91 -4 h=1.1
