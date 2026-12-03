@@ -23,6 +23,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Fixed: some island sounds never stopped** (players): a sound action or a zone's "once on entering" sound that used
   one of Raft's looping sounds (a torch, a lever's spin, a waterwheel, a generator - 18 of them in the library's
   islands) played on at that spot until Raft closed. It now fades out after 6 seconds.
+- **Fixed: Cistern Hall's old pump engine could not be started** (players): the oldest pump's engine wants a gas tank,
+  but none was to be had on the island or the rest of its storyline, so its locker never opened. The lamp men's chest
+  in the cave under the aqueduct now holds one.
 
 ## 3.6.1 - 2026-12-02
 

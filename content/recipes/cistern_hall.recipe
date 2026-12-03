@@ -374,7 +374,7 @@ note recordscrate Records van's crate | The Authority's records van, run aground
 loot recordscrate Plastic*3;Rope*2;CircuitBoard*1
 note watermandiary Waterman's diary | The waterman's diary.\n\nDay 3: Crane wants the pumps run backwards. He says it lowers the sea gates' strain.\nDay 4: It raises the water in Lowstreet instead. I told him. He paid me to stop telling him.
 note drownedlampchest Lamp men's chest | Lamp oil, wicks and the lamp men's tools, dry at the back of the cave.
-loot drownedlampchest Battery*1;Glass*2;MetalIngot*2
+loot drownedlampchest story:raft-Vasagatan_GasTank*1;Battery*1;Glass*2;MetalIngot*2
 prop drownedlampchest loot.refill=0
 note pumpvault Pump engine locker | The pump house's spare parts, behind a locker that only opened when the engine ran.
 loot pumpvault MetalIngot*3;Bolt*3;CopperIngot*2
