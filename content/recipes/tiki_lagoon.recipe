@@ -305,7 +305,7 @@ prop deeppool zone.id=deeppool
 prop deeppool zone.radius=5
 prop deeppool zone.message=The deep pool: a pedal boat on its side in the sand, and everything the guests ever dropped.
 prop goats creature.count=2
-prop goats creature.respawn=0
+# (goats: no creature.respawn=0 - a catch step needs every one, and one killed instead of caught never came back: CIQuestNeeds NOSPARE, 12-03)
 prop bees creature.count=1
 prop bees creature.respawn=0
 

@@ -14,6 +14,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Island library: three tabs.** The tabs are now **Storylines** (the world plans), **Custom islands** and the new
   **Community islands**: islands made and sent in by players on our Discord, downloaded and ticked the same way as the
   custom islands. The tab is empty until the first community islands are added.
+- **Fixed: two catch quests could get stuck** (players): Sundown Canyons' three llamas and Tiki Lagoon's two goats never
+  came back, so one killed instead of netted left the quest one short for good. They now grow back after the world's
+  regrow days, like other islands' animals (islands made from the recipes; library copies with the next library update).
 - **Fixed: four storyline islands played no sound, and Glacier Mouth's camera moment** (players): Sandsunk Necropolis'
   gate slab, Array Root's pylons, the Listening Mirrors and the Rootcore asked for sounds Raft doesn't have, so nothing
   was heard; they now play Raft's own. At Glacier Mouth the camera now turns to the Ringwave when you reach it.

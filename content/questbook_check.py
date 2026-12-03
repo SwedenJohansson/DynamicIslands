@@ -10,6 +10,7 @@
 #   C  a main story island needs a story item (has / take / collect) that only a side island of the plan gives
 #   D  a plan with islands chained by WHEN (quest:/visit:/step:...) but no main story island at all: a story line with
 #      no notebook
+# OPTIONAL_SIDE lists the side islands a main story island brings on purpose (an optional epilogue of one choice).
 # A main story island = story place first / after: / instead: / beside (IntroRule.MainStory).
 #
 #   python content/questbook_check.py [extra.plan ...]      exit code 0 = clean, 1 = findings
@@ -91,11 +92,27 @@ def refers(when, rule, rules):
     return None
 
 
+# Side islands a main story island brings on purpose (finding A is expected), by (plan, rule id) -> why.
+# A main story island counts towards the plan's ending (QuestBook.StoryOver: every main story step done), so an optional
+# island that only one of several choices brings can't be main story: the ending would never come for the other choices.
+OPTIONAL_SIDE = {
+    ("The City That Never Sank", "freehold"): "the FREE choice's epilogue, one of five Crown choices; main story would "
+        "hold back the ending for the other four (the storm bell's Foundation Piles is not the other branch: every "
+        "way rings it)",
+}
+
+
+def plan_base(name):
+    return re.sub(r"\s*\(recipe [^)]*\)$", "", re.sub(r"\.plan$", "", name)).strip()
+
+
 def check(name, rules, isl):
     found = []
     for r in rules:
         src = refers(r["when"], r, rules)
         if src is None: continue
+        if src["main"] and not r["main"] and (plan_base(name), r["id"]) in OPTIONAL_SIDE:
+            continue
         if src["main"] and not r["main"]:
             found.append("A  side island '%s' is brought by main story '%s' (%s): give it a story place (beside)" % (r["id"], src["id"], r["when"]))
         if r["main"] and not src["main"]:
@@ -122,6 +139,8 @@ def main():
         main_n = sum(1 for r in rules if r["main"])
         print("%-60s %2d main story, %2d side: %s" % (name, main_n, len(rules) - main_n, "PROBLEMS" if found else "ok"))
         for f in found: print("    " + f)
+        for (pn, rid), why in sorted(OPTIONAL_SIDE.items()):
+            if pn == plan_base(name) and any(r["id"] == rid for r in rules): print("    (side on purpose: '%s' - %s)" % (rid, why))
         if missing: print("    (no recipe for: %s - item checks skipped there)" % ", ".join(missing))
         bad += len(found)
     print("QUESTBOOK CHECK %s (%d finding(s))" % ("PASS" if bad == 0 else "FAIL", bad))

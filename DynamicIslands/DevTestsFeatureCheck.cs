@@ -60,7 +60,10 @@ namespace DynamicIslands
 				if (f == null) { Check(ref ok, false, "'" + name + "': no saved island"); continue; }
 				string found = string.Join(", ", RaftFeatures.Where(ft => f.Objects.Any(ft.Value)).Select(ft => ft.Key + " " + f.Objects.Count(ft.Value)).ToArray());
 				IslandWorldState.Remove(name);
-				Vector3? spot = CustomIslandSpawner.FindClearSpot(raft.Value, CustomIslandSpawner.LandRadius(name), 900f);
+				// (out to 900 m past the island's own land radius: the game places an island at least its radius out too -
+				// a fixed 900 m left an x20 island one ring to try, Trade Wind Archipelago 'no open sea', night run 12-02)
+				float landRadius = Mathf.Max(0f, CustomIslandSpawner.LandRadius(name));
+				Vector3? spot = CustomIslandSpawner.FindClearSpot(raft.Value, landRadius, landRadius + 900f);
 				if (!spot.HasValue) { Check(ref ok, false, "'" + name + "': no open sea"); continue; }
 				yield return DynamicIslands.instance.SpawnIslandFile(name, spot.Value, true);
 				IslandWorldState.Entry e = IslandWorldState.Islands.LastOrDefault(i => i.HostName == name);

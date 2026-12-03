@@ -281,7 +281,7 @@ namespace DynamicIslands
 
 		// ---------------------------------------------------------------- T5: what each quest step needs
 
-		[ConsoleCommand(name: "CIQuestNeeds", docs: "Dev, anywhere (the live part: host, a test world 'CI ...'): sweep T5 - every quest step of saved islands has its target on the island (the note, the chest, the zone, the animals - placed at least the count, and one spare), every story item a step collects or a lock checks (has/take) can be got (chests and give actions, enough of them, not only from behind the same lock); in a world each island is also brought and its live animals counted against its kill and catch steps (need + 1). <which> as CIGroundIslands. Results in Mods\\DynamicIslands\\quest_needs.txt. CIQuestNeeds <which> [most] [skip] [nolive]")]
+		[ConsoleCommand(name: "CIQuestNeeds", docs: "Dev, anywhere (the live part: host, a test world 'CI ...'): sweep T5 - every quest step of saved islands has its target on the island (the note, the chest, the zone, the animals - placed at least the count; a catch step's kind one spare when a spot of it never grows back), every story item a step collects or a lock checks (has/take) can be got (chests and give actions, enough of them, not only from behind the same lock); in a world each island is also brought and its live animals counted against its kill and catch steps (at least the need). <which> as CIGroundIslands. Results in Mods\\DynamicIslands\\quest_needs.txt. CIQuestNeeds <which> [most] [skip] [nolive]")]
 		public static void QuestNeedsCommand(string[] args)
 		{
 			string which; int most, skip;
@@ -328,7 +328,7 @@ namespace DynamicIslands
 			if (live) OnRaftCommand();
 			SweepWrite("quest_needs.txt", report);
 			if (bad > 0) Fail("quest needs: " + problems + " problem(s) on " + bad + " of " + islands + " islands with quests (" + steps + " steps; quest_needs.txt)");
-			else Log("PASS: quest needs - " + islands + " islands with quests, " + steps + " steps, every target there with a spare animal and every key item to be had");
+			else Log("PASS: quest needs - " + islands + " islands with quests, " + steps + " steps, every target there with enough animals and every key item to be had");
 		}
 
 		/// <summary>One island's quest steps against its objects (from its file). need: the animals its kill/catch steps need, by kind.</summary>
@@ -374,17 +374,20 @@ namespace DynamicIslands
 			// animals placed, by label (creature.count each, beh.hidden ones apart)
 			var placed = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
 			var hidden = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+			var noRegrow = new HashSet<string>(StringComparer.OrdinalIgnoreCase); // kinds with a spot that never grows back (creature.respawn=0)
 			foreach (IslandObject o in f.Objects)
 			{
 				ContentCatalog.CreatureKind ck = ContentCatalog.CreatureOf(o.Name ?? "");
 				if (ck == null) continue;
 				int c = ObjectProps.Count(o.Props ?? new Dictionary<string, string>());
 				placed[ck.Label] = (placed.ContainsKey(ck.Label) ? placed[ck.Label] : 0) + c;
+				if (!ObjectProps.Respawns(o.Props ?? new Dictionary<string, string>())) noRegrow.Add(ck.Label);
 				string hv = ObjectProps.Get(o.Props, BehaviourProps.Hidden).Trim().ToLowerInvariant();
 				if (hv == "1" || hv == "true" || hv == "yes")
 					hidden[ck.Label] = (hidden.ContainsKey(ck.Label) ? hidden[ck.Label] : 0) + c;
 			}
 			var takes = new Dictionary<string, int>();
+			var catches = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase); // what the catch steps need, by kind
 			for (int q = 0; q < IslandQuest.CountIn(f.Props); q++)
 			{
 				IslandQuest quest = IslandQuest.From(f.Props, q, true);
@@ -403,6 +406,7 @@ namespace DynamicIslands
 						case "catch":
 						{
 							need[st.Target] = (need.ContainsKey(st.Target) ? need[st.Target] : 0) + st.Count;
+							if (st.Type == "catch") catches[st.Target] = (catches.ContainsKey(st.Target) ? catches[st.Target] : 0) + st.Count;
 							break;
 						}
 						case "collect":
@@ -423,9 +427,15 @@ namespace DynamicIslands
 			{
 				int pl = placed.ContainsKey(kv.Key) ? placed[kv.Key] : 0, hd = hidden.ContainsKey(kv.Key) ? hidden[kv.Key] : 0;
 				string what = kv.Key + ": steps need " + kv.Value + ", placed " + pl + (hd > 0 ? " (" + hd + " hidden at first)" : "");
+				// Exactly as many as the steps need is fine for kill steps: every kill counts (one killed before its step too,
+				// QuestTracker remembers it) and one Raft takes away alive comes back with the island (CreatureSpawner: Strayed).
+				// Only a catch step can lose one: an animal killed instead of caught, gone for good when its spot never grows
+				// back (creature.respawn=0; else it is back after the world's regrow days). Night run 12-02: 249 NOSPARE lines,
+				// all kill counts or catch spots that grow back - two real ones (Sundown Canyons' llamas, Tiki Lagoon's goats).
+				bool catchLoses = catches.ContainsKey(kv.Key) && noRegrow.Contains(kv.Key);
 				if (pl < kv.Value) lines.Add("SHORT " + what);
-				else if (pl < kv.Value + 1) lines.Add("NOSPARE " + what + " - no spare if one despawns");
-				else lines.Add("ok " + what);
+				else if (pl < kv.Value + 1 && catchLoses) lines.Add("NOSPARE " + what + " - a catch step: one killed instead of caught never grows back (creature.respawn=0)");
+				else lines.Add("ok " + what + (pl < kv.Value + 1 ? " (exact: " + (catches.ContainsKey(kv.Key) ? "a killed one grows back" : "every kill counts, one taken away comes back") + ")" : ""));
 			}
 			// the locks: each item a lock checks can be had, and not only from behind a lock on the same item
 			foreach (KeyValuePair<IslandObject, string[]> lk in locks)
@@ -480,8 +490,8 @@ namespace DynamicIslands
 					new Vector2(a.transform.position.x - e.Position.x, a.transform.position.z - e.Position.z).magnitude < radius + 60f);
 				string what = kv.Key + ": " + alive + " alive near the island, the steps need " + kv.Value;
 				if (alive < kv.Value) into.Add("LIVE SHORT " + what);
-				else if (alive < kv.Value + 1) into.Add("LIVE NOSPARE " + what);
-				else into.Add("ok live " + what);
+				// (exactly enough alive is no problem of its own: the static line above says when a catch step could lose one)
+				else into.Add("ok live " + what + (alive < kv.Value + 1 ? " (exact)" : ""));
 			}
 			yield return RemoveIslandsAndWait(made.Select(x => x.Id).ToList());
 		}
