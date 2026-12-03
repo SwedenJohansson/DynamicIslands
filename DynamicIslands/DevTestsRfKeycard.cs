@@ -122,10 +122,15 @@ namespace DynamicIslands
 			if (e == null) yield break;
 			Check(ref ok, RfShown(e, 0) && RfShown(e, 1), "both doors stand shut at first");
 			PutPlayerNear(RfObj(e, 0).transform, 1.5f);
+			// (xitem 12-03: the card is Raft's, not this island's, and the island has no chest - a miss lays a spare by the
+			//  lock (SpareKeys). Taken back after each miss, or door 0's spare opened door 1)
+			int atLock = SpareKeys.GivenAtLock;
 			Behaviours.Fire(e, 0, "use", true);
+			RfSetCard(0);
 			Behaviours.Fire(e, 1, "use", true);
+			RfSetCard(0);
 			yield return new WaitForSeconds(1.5f);
-			Check(ref ok, RfShown(e, 0) && RfShown(e, 1), "without the keycard both stay shut");
+			Check(ref ok, RfShown(e, 0) && RfShown(e, 1), "without the keycard both stay shut (spares by the lock: " + (SpareKeys.GivenAtLock - atLock) + ", taken back)");
 			RfSetCard(1);
 			yield return new WaitForSeconds(1.5f);
 			Check(ref ok, StoryBook.Count(StoryItems.IdOf(RfCard)) == 1, "the crew has the keycard");
