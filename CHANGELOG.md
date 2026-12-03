@@ -21,10 +21,12 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Island library: three tabs.** The tabs are now **Storylines** (the world plans), **Custom islands** and the new
   **Community islands**: islands made and sent in by players on our Discord, downloaded and ticked the same way as the
   custom islands. The tab is empty until the first community islands are added.
-- **Fixed: Frostgold Creek's trail to the claim post and a hen on a tent** (players): the trail up beside the falls
-  ran along the pool's wall, where a big boulder stood in the way; it now bends west round the pool. One of the camp's
-  hens could spawn on a tent's roof; they now start just north of the tents (islands made from the recipes; library
-  copies with the next library update).
+- **Fixed: Frostgold Creek's trail to the claim post, a hen on a tent and Abbie's cabin floor** (players): the trail up
+  beside the falls ran along the pool's wall, where a big boulder stood in the way; it now bends west round the pool.
+  One of the camp's hens could spawn on a tent's roof; they now start just north of the tents. A corner of Abbie's
+  cabin floor was missing under the ground; the ground there is level with the floor now. The lowest sluice's trough
+  had a gap where it ran into the creek bank; the bank is cut away under it now (islands made from the recipes;
+  library copies with the next library update).
 - **Fixed: two catch quests could get stuck** (players): Sundown Canyons' three llamas and Tiki Lagoon's two goats never
   came back, so one killed instead of netted left the quest one short for good. They now grow back after the world's
   regrow days, like other islands' animals (islands made from the recipes; library copies with the next library update).
