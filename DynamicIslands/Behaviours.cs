@@ -494,6 +494,8 @@ namespace DynamicIslands.Editor
 		public static event Action<int, int, string> Fired;
 		/// <summary>The last message an action showed here (tests).</summary>
 		public static string LastMessage { get; private set; }
+		/// <summary>How many messages actions have shown since Raft started (tests: the same text twice is still a new message).</summary>
+		public static int MessageCount { get; private set; }
 
 		internal static int Today { get { try { return WorldManager.DayCounter; } catch { return 0; } } }
 
@@ -1719,7 +1721,7 @@ namespace DynamicIslands.Editor
 							MechFeatures.AskCarry(e, Targets(e, index, a.Target).FirstOrDefault(r => r.gameObject.activeInHierarchy));
 							break;
 						case "message":
-							LastMessage = a.Arg;
+							LastMessage = a.Arg; MessageCount++;
 							IslandInfo.ShowMessage(a.Arg);
 							StoryBook.AddMessagePage(e, a.Arg); // (PQ8: read again in the journal)
 							break;

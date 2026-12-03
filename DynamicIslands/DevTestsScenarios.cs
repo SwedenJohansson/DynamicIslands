@@ -1343,11 +1343,11 @@ namespace DynamicIslands
 			if (chickens.Count < 2) { ScRemove(made, isl); Fail("scenario catch: the two chickens didn't come (" + chickens.Count + ")"); yield break; }
 			ScKill(chickens[0]);
 			yield return new WaitForSeconds(2f);
-			string messageBefore = Behaviours.LastMessage;
+			int messagesBefore = Behaviours.MessageCount; // (not the text: a second run in the same Raft shows the same one - night test 12-03)
 			yield return ScCarryHome(chickens[1] as AI_NetworkBehaviour_Domestic, false);
 			yield return new WaitForSeconds(2.5f);
 			Check(ref ok, QuestTracker.StepOf(e) >= 1, "the netted chicken counts for the catch step (" + QuestTracker.StepOf(e) + ")");
-			Check(ref ok, Behaviours.LastMessage != messageBefore && Behaviours.LastMessage.Contains("chickens are gone"), "the spot's 'defeat' fires when its last chicken is netted, not killed ('" + Behaviours.LastMessage + "') - AU60");
+			Check(ref ok, Behaviours.MessageCount > messagesBefore && Behaviours.LastMessage.Contains("chickens are gone"), "the spot's 'defeat' fires when its last chicken is netted, not killed ('" + Behaviours.LastMessage + "') - AU60");
 			// A goat and a llama carried home to the raft
 			foreach (string kind in new[] { "Goat", "Llama" })
 			{
