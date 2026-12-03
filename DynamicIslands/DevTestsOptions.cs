@@ -2360,6 +2360,10 @@ namespace DynamicIslands
 			NewGameBox box = Resources.FindObjectsOfTypeAll<NewGameBox>().FirstOrDefault(b => b.gameObject.scene.IsValid());
 			bool boxWas = box != null && box.gameObject.activeSelf;
 			if (box != null) { box.gameObject.SetActive(true); yield return new WaitForSecondsRealtime(0.5f); }
+			// (World settings and its island list are made the first time New Game opens its box: a fresh start that went
+			// straight to a world never had them, and both "did not open" - night test 12-03. Made here as that does)
+			if (box != null && WorldSettingsWindow.Window == null)
+				typeof(WorldSettingsWindow).GetMethod("Ensure", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static).Invoke(null, new object[] { box });
 			CloseMenuWindows();
 			yield return null;
 
