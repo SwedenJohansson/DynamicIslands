@@ -107,6 +107,9 @@ namespace DynamicIslands
 			Check(ref ok, warned, "Check warns about a keycard door no card opens" + (warned ? ": " + nx.Traps.First(t => t.Text.Contains("no story item opens")).Text : ""));
 			probe.Objects[0].Props = keep;
 			Check(ref ok, !PlanChecker.FromFile(probe, RfKeyIsland, false).Traps.Any(t => t.Text.Contains("no story item opens")), "with its card: no warning");
+			// (night1202: a door with a check of its own - a signal, talked to someone - doesn't open for anyone either)
+			probe.Objects[0].Props = ObjectProps.With(none, BehaviourProps.CheckKey("use"), "signal|power|");
+			Check(ref ok, !PlanChecker.FromFile(probe, RfKeyIsland, false).Traps.Any(t => t.Text.Contains("no story item opens")), "with a signal check and no card: no warning");
 
 			// In a world: shut without the card, open with it
 			RfSetCard(0);

@@ -314,6 +314,8 @@ prop ringzone zone.id=ringwave
 prop ringzone zone.radius=4
 prop ringzone zone.message=The Ringwave. A ring, a wave through it - cut deep into the ice.
 prop ringzone on.enter=camera|ringcam|ringwave|5|35
+# (night1202: the camera looks at the zone, at the ring's centre - the rocks have no name)
+prop ringzone obj.name=ringwave
 prop ringcam obj.name=ringcam
 prop bears creature.count=2
 prop bears creature.respawn=0

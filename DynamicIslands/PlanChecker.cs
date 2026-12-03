@@ -284,8 +284,10 @@ namespace DynamicIslands.Editor
 					RaftFeatures.Tool t = ch.IsItem && !ch.Not ? RaftFeatures.ToolOf(ch.Target) : null;
 					if (t != null && t.Story == null && !tools.Contains(t.Item)) tools.Add(t.Item);
 				}
-				// (a story tool its own check wants - the cage's bolt cutters - is followed as the story item: CheckStoryOrder)
-				tools.RemoveAll(t => { RaftFeatures.Tool rt = RaftFeatures.ToolOf(t); return rt != null && rt.Story != null && checks.IndexOf(StoryItems.Ref(rt.Story), StringComparison.OrdinalIgnoreCase) >= 0; });
+				// (a story tool its own check wants - the cage's bolt cutters - is followed as the story item: CheckStoryOrder;
+				// a ready piece whose check wants something else - Ada's Round's padlock door and its key - or that has no use
+				// left - Utopia Remade's open cage - doesn't want the tool at all: night1202)
+				tools.RemoveAll(t => { RaftFeatures.Tool rt = RaftFeatures.ToolOf(t); return rt != null && rt.Story != null && (checks.IndexOf(StoryItems.Ref(rt.Story), StringComparison.OrdinalIgnoreCase) >= 0 || checks.IndexOf(rt.Item, StringComparison.OrdinalIgnoreCase) < 0); });
 				if (tools.Count == 0) continue;
 				string what = feature != null ? feature.Label : Thing(o, p);
 				bool main = feature != null && feature.Zone ? f.Objects.Any(y => y != o && stepWants(y) && (y.Position - o.Position).magnitude <= ObjectProps.Radius(p))
@@ -1385,8 +1387,10 @@ namespace DynamicIslands.Editor
 				x.Traps.Add(new Finding(-1, Level.Warning, "the story item" + (unknown.Count > 1 ? "s " : " ") + string.Join(", ", unknown.Select(id => "'" + id + "'").ToArray()) +
 					(unknown.Count > 1 ? " are" : " is") + " used (a quest step, a check, a chest or an action) but not in the island's Story items list - deleted, or a typo? Unless another island of the world has it, it shows with its id for a name and no picture.",
 					"Island tab > Story items...: add it again (Ctrl+Z if you just deleted it), or change what uses it."));
-			// A key door (RF4) whose use wants no story item: it opens for anyone, which a key door seldom means
-			List<string> open = objects.Where(o => KeycardDoor.Is(o.Key.Name) && ObjectProps.Get(o.Value, BehaviourProps.Use).Length > 0 && KeycardDoor.CardOf(o.Value) == null)
+			// A key door (RF4) whose use wants no story item: it opens for anyone, which a key door seldom means (a door with
+			// a check of its own - talked to someone, a signal - doesn't open for anyone: no finding, night1202)
+			List<string> open = objects.Where(o => KeycardDoor.Is(o.Key.Name) && ObjectProps.Get(o.Value, BehaviourProps.Use).Length > 0 && KeycardDoor.CardOf(o.Value) == null
+					&& ObjectProps.Get(o.Value, BehaviourProps.CheckKey("use")).Trim().Length == 0)
 				.Select(o => ObjectProps.Get(o.Value, BehaviourProps.Name).Trim().Length > 0 ? "'" + ObjectProps.Get(o.Value, BehaviourProps.Name).Trim() + "'" : PlaceableCatalog.DisplayName(o.Key.Name)).ToList();
 			if (open.Count > 0)
 				x.Traps.Add(new Finding(-1, Level.Warning, (open.Count > 1 ? open.Count + " keycard/key doors (" : "a keycard/key door (") + string.Join(", ", open.Distinct().Take(4).ToArray()) + ") that no story item opens: "

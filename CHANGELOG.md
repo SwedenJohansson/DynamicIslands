@@ -14,6 +14,12 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Island library: three tabs.** The tabs are now **Storylines** (the world plans), **Custom islands** and the new
   **Community islands**: islands made and sent in by players on our Discord, downloaded and ticked the same way as the
   custom islands. The tab is empty until the first community islands are added.
+- **Fixed: four storyline islands played no sound, and Glacier Mouth's camera moment** (players): Sandsunk Necropolis'
+  gate slab, Array Root's pylons, the Listening Mirrors and the Rootcore asked for sounds Raft doesn't have, so nothing
+  was heard; they now play Raft's own. At Glacier Mouth the camera now turns to the Ringwave when you reach it.
+- **Fixed: Check's false warnings on key doors and bolt cutters** (island makers): a key door with a check of its own (a
+  talk, a signal) is no longer said to "open for anyone", and a cage or padlocked door that wants something else (Ada's
+  Round's key) or has no use (Utopia Remade's open cage) no longer says the story stops for want of the bolt cutters.
 
 ## 3.6.1 - 2026-12-02
 
