@@ -396,8 +396,8 @@ namespace DynamicIslands
 					string why = null;
 					switch (st.Type)
 					{
-						case "read": if (!f.Objects.Any(o => title(o) == st.Target && !ContentCatalog.IsLootObject(o.Name ?? ""))) why = "no note or readable titled so"; break;
-						case "open": if (!f.Objects.Any(o => title(o) == st.Target && ContentCatalog.IsLootObject(o.Name ?? ""))) why = "no chest titled so"; break;
+						case "read": if (!f.Objects.Any(o => title(o) == st.Target && ObjectProps.IsNote(o.Name ?? "", o.Props))) why = "no note or readable titled so"; break;
+						case "open": if (!f.Objects.Any(o => title(o) == st.Target && ObjectProps.IsLoot(o.Name ?? "", o.Props))) why = "no chest titled so"; break;
 						case "reach": if (!f.Objects.Any(o => ContentCatalog.IsZone(o.Name ?? "") && ObjectProps.Get(o.Props, ObjectProps.ZoneId) == st.Target)) why = "no zone with that id"; break;
 						case "kill":
 						case "catch":
