@@ -356,7 +356,8 @@ namespace DynamicIslands
 				"rule = second | type:snowy | quest:start | near:start:700:east | Go east | Snow\n" +
 				"rule = third | type:desert | km:5 | ahead:1000 | Hot | Desert\n" +
 				"rule = fourth | oneof:no such island, ciplan1 | visit:second | near:second:600:south | | Again\n").Save();
-			Check(ref ok, WorldDirector.SetPlan(TestPlan, true) && !CustomIslandSpawner.Enabled, "the world gets the plan (random islands off, as the plan says)");
+			// (3.6.1, dfc9876d: a plan no longer turns random islands off - its "random = off" is read and ignored; night test 12-03)
+			Check(ref ok, WorldDirector.SetPlan(TestPlan, true) && CustomIslandSpawner.Enabled, "the world gets the plan (random islands stay on: a plan's 'random = off' is ignored since 3.6.1)");
 
 			var sent = new List<IslandNetMessage>();
 			IslandNetwork.Loopback = m => sent.Add(m);
@@ -412,7 +413,7 @@ namespace DynamicIslands
 			IslandWorldState.Save();
 			string worldFile = Path.Combine(Path.Combine(DynamicIslands.assetpath, "worlds"), SaveAndLoad.WorldGuid + ".txt");
 			string[] lines = File.Exists(worldFile) ? File.ReadAllLines(worldFile) : new string[0];
-			Check(ref ok, lines.Contains("@plan=" + TestPlan) && lines.Contains("@auto=off") && lines.Any(l => l.StartsWith("@done=") && l.Contains("fourth")), "the world file keeps the plan, random off and the done rules");
+			Check(ref ok, lines.Contains("@plan=" + TestPlan) && lines.Contains("@auto=on") && lines.Any(l => l.StartsWith("@done=") && l.Contains("fourth")), "the world file keeps the plan, random on and the done rules");
 			WorldDirector.Reset();
 			foreach (string l in lines.Where(l => l.StartsWith("@")))
 			{
