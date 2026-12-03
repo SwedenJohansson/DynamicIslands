@@ -43,7 +43,7 @@ range). Points = `Camera_Point` (Zones & triggers; props cam.path/order/look/spe
 | `QuestRewards.cs` | Each player's share of a quest's Raft-item reward |
 | `BuriedTreasure.cs`, `ZiplineEnds.cs` | Raft treasure points (extra loot `treasure.loot` given on pickup by a Pickup patch, once; story loot kept dug via ContentState key `KeepBase` 0xF0000+n; `OldKeepBase` 0xD0000+n still read for older saves); zipline far end (`zip.to`) and rope slack (`zip.slack`, set by the recipe's `zipto`; `Rope`/`RopeBetween`/`RopeLowest` for the rope's room over the ground); the tools each needs: `RaftFeatures.cs` (also the vines, dirt) |
 | `KeycardDoor.cs` | Key/keycard door settings: the story check in `if.use`, used up = a `take` check instead of `has`; inspector card list; Check warns when nothing opens one (no story item, no other check) |
-| `AmbienceZones.cs` | `AtmosphereZone`, `SoundZone`, `SoundLibrary` |
+| `AmbienceZones.cs` | `AtmosphereZone`, `SoundZone`, `SoundLibrary` (`PlayOnce`: a looping event is held and faded out after `OnceLoopSeconds` by `SoundLibrary.Tick`, night1203; test `CISoundLoops`) |
 
 ## Quests: how steps are defined
 - Settings `quest.title`, `quest.intro`, `quest.steps`, `quest.reward`, `quest.done`; further quests `quest2.*` to `quest9.*` (`IslandQuest.Key(key, n)`, `MaxQuests` = 9, n = 0 is the main quest). Read/write with `IslandQuest.From` / `To`.

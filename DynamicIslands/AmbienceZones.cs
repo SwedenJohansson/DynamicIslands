@@ -490,9 +490,33 @@ namespace DynamicIslands.Editor
 				i.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(at));
 				i.setVolume(volume);
 				i.start();
-				i.release();
+				if (IsLooping(path)) onceLoops.Add(new KeyValuePair<FMOD.Studio.EventInstance, float>(i, Time.unscaledTime + OnceLoopSeconds));
+				else i.release();
 			}
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Can't play '" + path + "': " + e.Message); }
+		}
+
+		/// <summary>A looping event (one with no end of its own: a torch, a lever's spin, a waterwheel) asked for once - the
+		/// "sound" action, a zone's enter sound - fades out after this many seconds. It used to play on at that spot until
+		/// Raft closed (night1203: 18 such events in the library's "sound" actions).</summary>
+		public const float OnceLoopSeconds = 6f;
+		static readonly List<KeyValuePair<FMOD.Studio.EventInstance, float>> onceLoops = new List<KeyValuePair<FMOD.Studio.EventInstance, float>>();
+
+		/// <summary>Tests: looping events asked for once that are still playing.</summary>
+		internal static int OnceLoopsPlaying { get { return onceLoops.Count; } }
+
+		/// <summary>Every frame: fades out the looping events asked for once when their time is up (all of them when the
+		/// world closes).</summary>
+		public static void Tick()
+		{
+			if (onceLoops.Count == 0) return;
+			bool inWorld = LoadSceneManager.IsGameSceneLoaded;
+			for (int k = onceLoops.Count - 1; k >= 0; k--)
+			{
+				if (inWorld && Time.unscaledTime < onceLoops[k].Value) continue;
+				try { onceLoops[k].Key.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT); onceLoops[k].Key.release(); } catch { }
+				onceLoops.RemoveAt(k);
+			}
 		}
 
 		static FMOD.Studio.EventInstance preview;

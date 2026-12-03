@@ -481,7 +481,7 @@ namespace DynamicIslands
 			catch (Exception e) { TickError("Island banner", e); }
 			try { Behaviours.Tick(); }
 			catch (Exception e) { TickError("Behaviours", e); }
-			try { TriggerSounds.Tick(); StoryCredits.Tick(); }
+			try { TriggerSounds.Tick(); SoundLibrary.Tick(); StoryCredits.Tick(); }
 			catch (Exception e) { TickError("Trigger sounds and credits", e); }
 			try { IslandTest.Tick(); }
 			catch (Exception e) { TickError("Island test", e); }

@@ -1806,7 +1806,7 @@ an arena, or make a cliff climbable.
 An **atmosphere zone** changes the fog colour, the light and adds particles (fireflies, mist, snow, embers, bubbles,
 steam)
 around a spot; a **sound zone** plays one of Raft's 500+ sounds while a player is inside (**While inside**, louder
-towards the middle) or once on entering (**Once on entering**). **Choose sound...** picks the sound (► listens, ■
+towards the middle) or once on entering (**Once on entering**; a looping sound fades out after 6 seconds). **Choose sound...** picks the sound (► listens, ■
 stops), the **Volume** slider sets how loud it is in the middle of the zone (5 to 100 %, 80 % to begin with), and the
 zone has a size like any zone.
 **Bubbles** rise from the zone's middle in a column, about 14 m high - under water, for an air pocket filling or a
@@ -2132,7 +2132,7 @@ Select any object → **Behaviour & events...**. No code needed:
   **loop**, **near** the object (or the objects named) or for **everyone on the island**. Every player near the island
   hears it; it stops when they leave the island or it unloads, and a loop starts again when they come back, after a
   reload and for a player who joins later (a once sound is not played again). **stop sound** stops the sound of the
-  objects named, or **all** of the island's. (The older **sound** action plays a sound for the one player only.)
+  objects named, or **all** of the island's. (The older **sound** action plays a sound for the one player only; a looping one fades out after 6 seconds.)
   **camera moment** shows the view from a **marker** object (its name; empty = the object itself) toward an object to
   **look at** (empty = the way the marker faces) for some **seconds** (1-30), then glides back to the player; the
   player can't walk or look around meanwhile, and **Esc** skips it. Only players within its **range** of the marker

@@ -2254,5 +2254,58 @@ namespace DynamicIslands
 		}
 
 		#endregion
+
+		// night1203: the library's "sound" actions that name a looping event (no end of its own)
+		static readonly string[] OnceLoopEvents = { "event:/amb/wreck_creaks", "event:/crafting/juicer", "event:/crafting/torch", "event:/exploring/obstacles/doorbomb_tick",
+			"event:/exploring/obstacles/tangaroa/generator_on", "event:/exploring/relaystation/crt", "event:/exploring/temperence/generator", "event:/exploring/temperence/selene/cryotube_engine",
+			"event:/exploring/temperence/selene/handle_spin", "event:/exploring/utopia/lift_loop", "event:/exploring/utopia/water_running", "event:/exploring/utopia/waterwheel_rotate",
+			"event:/exploring/zipline/zipline", "event:/exploring/zipline/zipline_engine", "event:/raft/engine/waterwheel", "event:/raft/radio/cassette/cassette01",
+			"event:/wildlife/beehive", "event:/wildlife/whale/whale_call" };
+
+		[ConsoleCommand(name: "CISoundLoops", docs: "Dev, in a world: a looping event played once (the 'sound' action, a zone's enter sound) fades out after a few seconds instead of playing on until Raft closes; a one-shot one isn't held")]
+		public static void SoundLoopsCommand(string[] args) { StartTest(SoundLoopsRoutine()); }
+
+		static IEnumerator SoundLoopsRoutine()
+		{
+			Network_Player player = RAPI.GetLocalPlayer();
+			if (player == null) { Fail("run in a world"); yield break; }
+			bool ok = true;
+			List<string> loops = OnceLoopEvents.Where(e => SoundLibrary.Events.Contains(e)).ToList();
+			Check(ref ok, loops.Count == OnceLoopEvents.Length, "the " + OnceLoopEvents.Length + " events are Raft's (" + loops.Count + " found)");
+			Check(ref ok, loops.All(SoundLibrary.IsLooping), "all loop: " + string.Join(", ", loops.Where(e => !SoundLibrary.IsLooping(e)).ToArray()));
+
+			// The old way (start + release): which of them are still playing after 10 s
+			List<FMOD.Studio.EventInstance> raw = new List<FMOD.Studio.EventInstance>();
+			foreach (string e in loops)
+			{
+				FMOD.Studio.EventInstance i = FMODUnity.RuntimeManager.CreateInstance(e);
+				i.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(player.transform.position));
+				i.setVolume(0.2f);
+				i.start();
+				raw.Add(i);
+			}
+			yield return new WaitForSecondsRealtime(10f);
+			List<string> on = new List<string>();
+			for (int k = 0; k < raw.Count; k++)
+			{
+				FMOD.Studio.PLAYBACK_STATE st;
+				if (raw[k].getPlaybackState(out st) == FMOD.RESULT.OK && st != FMOD.Studio.PLAYBACK_STATE.STOPPED) on.Add(loops[k]);
+				raw[k].stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+				raw[k].release();
+			}
+			Log("still playing 10 s after start (start + release never stopped them): " + on.Count + " of " + loops.Count + " - " + string.Join(", ", on.Select(e => e.Replace("event:/", "")).ToArray()));
+
+			// Now: PlayOnce holds the looping ones and fades them out after OnceLoopSeconds; a one-shot one isn't held
+			int before = SoundLibrary.OnceLoopsPlaying;
+			SoundLibrary.PlayOnce("event:/exploring/obstacles/keypad/keypad_correct", player.transform.position, 0.2f);
+			Check(ref ok, SoundLibrary.OnceLoopsPlaying == before, "a one-shot sound isn't held");
+			foreach (string e in loops) SoundLibrary.PlayOnce(e, player.transform.position, 0.2f);
+			Check(ref ok, SoundLibrary.OnceLoopsPlaying == before + loops.Count, "the looping ones are held to be stopped (" + SoundLibrary.OnceLoopsPlaying + ")");
+			yield return new WaitForSecondsRealtime(SoundLibrary.OnceLoopSeconds - 2f);
+			Check(ref ok, SoundLibrary.OnceLoopsPlaying == before + loops.Count, "still playing before their time is up");
+			yield return new WaitForSecondsRealtime(3f);
+			Check(ref ok, SoundLibrary.OnceLoopsPlaying == 0, "faded out after " + SoundLibrary.OnceLoopSeconds + " s (" + SoundLibrary.OnceLoopsPlaying + " left)");
+			if (ok) Log("PASS: sound loops"); else Fail("sound loops");
+		}
 	}
 }

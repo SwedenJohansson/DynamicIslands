@@ -20,6 +20,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Fixed: Check's false warnings on key doors and bolt cutters** (island makers): a key door with a check of its own (a
   talk, a signal) is no longer said to "open for anyone", and a cage or padlocked door that wants something else (Ada's
   Round's key) or has no use (Utopia Remade's open cage) no longer says the story stops for want of the bolt cutters.
+- **Fixed: some island sounds never stopped** (players): a sound action or a zone's "once on entering" sound that used
+  one of Raft's looping sounds (a torch, a lever's spin, a waterwheel, a generator - 18 of them in the library's
+  islands) played on at that spot until Raft closed. It now fades out after 6 seconds.
 
 ## 3.6.1 - 2026-12-02
 
