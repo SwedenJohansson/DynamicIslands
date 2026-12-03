@@ -11,6 +11,13 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 
 ## 3.6.2 - not released yet
 
+- **Fixed: locks that need a story item from another island** (players): a cage or door on a storyline island that
+  wants an item only an earlier island gives (Hadal Commons' and Hightide Harbor's cages and Triangulation Rocks'
+  kennel want the bolt cutters, Whiteout Reach's strongroom door the Corps keycard) no longer leaves a crew without it
+  stuck. A spare now turns up in the next chest you open on that island, or lies by the lock when no chest is left;
+  an item you took out of the journal and still carry goes back in. Crews that have the item get nothing extra.
+  **Skip current quest step** now also hands over the story items the step's chest, note or zone waits on (its lock,
+  or the lock that opens the way to it).
 - **Island library: three tabs.** The tabs are now **Storylines** (the world plans), **Custom islands** and the new
   **Community islands**: islands made and sent in by players on our Discord, downloaded and ticked the same way as the
   custom islands. The tab is empty until the first community islands are added.

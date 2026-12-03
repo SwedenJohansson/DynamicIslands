@@ -185,7 +185,10 @@ namespace DynamicIslands.Editor
 			int step = QuestTracker.StepOf(e, n);
 			if (!q.Exists || step >= q.Steps.Count || (expect >= 0 && step != expect)) return false;
 			IslandQuest.Step s = q.Steps[step];
+			// (xitem 12-03: the story items the step's target waits on first - its lock, the lock before it - so its replay opens it)
+			string handed = SpareKeys.ForSkip(e, s);
 			string given = Produce(e, s), replayed = Replay(e, s);
+			if (handed.Length > 0) given = handed + (given.Length > 0 ? "; " + given : "");
 			if (replayed.Length > 0) given += (given.Length > 0 ? "; " : "") + replayed;
 			Debug.Log("[CUSTOM ISLANDS] Quest step skipped by host: " + e.HostName + " quest " + (n + 1) + " step " + (step + 1) + " (" + s.Type + (s.Target.Length > 0 ? " " + s.Target : "") + (given.Length > 0 ? "; " + given : "") + ")");
 			// (the item or signal may have moved it on already - the counted check runs inside Give/Set; else as QuestTest step)
@@ -233,6 +236,27 @@ namespace DynamicIslands.Editor
 			return "";
 		}
 
+		/// <summary>The event a step's target is set off with ("read", "enter", talk, "open", a set's, a light group's), or null.</summary>
+		internal static string EventOf(IslandQuest.Step s)
+		{
+			return s.Type == "read" ? "read" : s.Type == "reach" ? "enter" : s.Type == Islanders.QuestType ? Islanders.TalkEvent
+				: s.Type == "open" ? "open" : s.Type == Collectibles.QuestType ? Collectibles.SetEvent : s.Type == Lights.QuestType ? Lights.AllLitEvent : null;
+		}
+
+		/// <summary>The object's name for a step's target (a note's title, a zone's id, a chest's title, an islander's name, a
+		/// set, a light group) when it is the step's target, else null.</summary>
+		internal static string NameFor(IslandObject o, string ev, string target)
+		{
+			Dictionary<string, string> q = o.Props ?? new Dictionary<string, string>();
+			string n = ev == "read" ? (ObjectProps.IsNote(o.Name, q) ? ObjectProps.Get(q, ObjectProps.NoteTitle) : null)
+				: ev == "enter" ? (o.Name == ContentCatalog.TriggerZone ? ObjectProps.Get(q, ObjectProps.ZoneId) : null)
+				: ev == "open" ? (ObjectProps.IsLoot(o.Name, q) ? ObjectProps.Get(q, ObjectProps.NoteTitle) : null)
+				: ev == Collectibles.SetEvent ? (Collectibles.IsPiece(q) ? Collectibles.SetOf(q) : null)
+				: ev == Lights.AllLitEvent ? (Lights.IsLight(o.Name, q) ? Lights.GroupOf(q) : null)
+				: (Islanders.Is(o.Name) ? Islanders.NameOf(q) : null);
+			return n != null && string.Equals((target ?? "").Trim(), IslandQuest.Clean(n), StringComparison.OrdinalIgnoreCase) ? n : null;
+		}
+
 		/// <summary>Host: steps replayed now (an island built here) and kept for their island's load (the CI checks read them).</summary>
 		internal static int Replayed, ReplayKept;
 
@@ -252,8 +276,7 @@ namespace DynamicIslands.Editor
 		/// </summary>
 		internal static string Replay(IslandWorldState.Entry e, IslandQuest.Step s)
 		{
-			string ev = s.Type == "read" ? "read" : s.Type == "reach" ? "enter" : s.Type == Islanders.QuestType ? Islanders.TalkEvent
-				: s.Type == "open" ? "open" : s.Type == Collectibles.QuestType ? Collectibles.SetEvent : s.Type == Lights.QuestType ? Lights.AllLitEvent : null;
+			string ev = EventOf(s);
 			string target = s.Target.Trim();
 			if (ev == null || target.Length == 0 || e == null || !Raft_Network.IsHost) return "";
 			try
@@ -261,17 +284,7 @@ namespace DynamicIslands.Editor
 				IslandFile f = IslandFile.Load(IslandSpawner.PathFor(e.Name));
 				if (f == null) return "";
 				StableIds.Layout l = null;
-				Func<IslandObject, string> nameOf = o =>
-				{
-					Dictionary<string, string> q = o.Props ?? new Dictionary<string, string>();
-					string n = ev == "read" ? (ObjectProps.IsNote(o.Name, q) ? ObjectProps.Get(q, ObjectProps.NoteTitle) : null)
-						: ev == "enter" ? (o.Name == ContentCatalog.TriggerZone ? ObjectProps.Get(q, ObjectProps.ZoneId) : null)
-						: ev == "open" ? (ObjectProps.IsLoot(o.Name, q) ? ObjectProps.Get(q, ObjectProps.NoteTitle) : null)
-						: ev == Collectibles.SetEvent ? (Collectibles.IsPiece(q) ? Collectibles.SetOf(q) : null)
-						: ev == Lights.AllLitEvent ? (Lights.IsLight(o.Name, q) ? Lights.GroupOf(q) : null)
-						: (Islanders.Is(o.Name) ? Islanders.NameOf(q) : null);
-					return n != null && string.Equals(target, IslandQuest.Clean(n), StringComparison.OrdinalIgnoreCase) ? n : null;
-				};
+				Func<IslandObject, string> nameOf = o => NameFor(o, ev, target);
 				// (a set or light group: the whole of it, once - done already: its signal; a step asking for part of it: nothing)
 				if (ev == Collectibles.SetEvent || ev == Lights.AllLitEvent)
 				{

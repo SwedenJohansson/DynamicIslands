@@ -886,6 +886,7 @@ namespace DynamicIslands.Editor
 			queuedIslands.Clear();
 			queuedFrom.Clear();
 			toldFull.Clear();
+			SpareKeys.ForgetWorld();
 		}
 
 		/// <summary>Host (questfix 11-15; quest softlock audit M5 11-23): players' events of an island not built here (its file
@@ -1094,6 +1095,8 @@ namespace DynamicIslands.Editor
 			Debug.Log("[CUSTOM ISLANDS] '" + ev + "' on '" + e.HostName + "': not yet (" + LastFailedCheck + ")");
 			Run(e, index, otherwise, ActionsOf(e, index, otherwise), localPlayer);
 			if (Fired != null) try { Fired(e.Id, index, otherwise); } catch { }
+			// (a story item only another island gives, the crew without one: a spare - SpareKeys, xitem 12-03)
+			if (localPlayer) SpareKeys.Missed(e, index, ev);
 		}
 
 		/// <summary>The personal part here (for this machine's player), the shared part on the host. A player's event whose

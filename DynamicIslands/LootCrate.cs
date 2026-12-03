@@ -228,6 +228,7 @@ namespace DynamicIslands.Editor
 			CustomNote note = GetComponent<CustomNote>();
 			QuestTracker.Event(ContentState.EntryOf(transform), "open", note != null ? note.Title : "");
 			if (r != null) Behaviours.Fire(ContentState.EntryOf(transform), r.Index, "open", true, true); // (checked above)
+			SpareKeys.ChestOpened(ContentState.EntryOf(transform), Label); // (a spare story item waiting here - xitem 12-03)
 			if (note != null) NoteReader.Open(note);
 			return given;
 		}

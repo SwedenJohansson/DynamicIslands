@@ -715,7 +715,7 @@ namespace DynamicIslands.Editor
 			IslandWorldState.Entry e = Entry;
 			int key = KeyOf();
 			if (open || ContentState.IsUsed(e, key)) return false;
-			if (!HasKey) { IslandInfo.ShowMessage(LockedText); return false; }
+			if (!HasKey) { IslandInfo.ShowMessage(LockedText); SpareKeys.CageMissed(e, Index, Key); return false; }
 			if (!Claims.May(e, key, yes => { if (this == null) return; if (yes) Use(); else Beaten(); }))
 			{
 				if (Raft_Network.IsHost) Beaten();

@@ -91,6 +91,7 @@
     <Compile Include="DevTestsGapBehaviours.cs" />
     <Compile Include="DevTestsQuestGap.cs" />
     <Compile Include="DevTestsQuestSkip.cs" />
+    <Compile Include="DevTestsSpareKeys.cs" />
     <Compile Include="DevTestsQuestFix.cs" />
     <Compile Include="DevTestsQuestSteps.cs" />
     <Compile Include="DevTestsQuestWait.cs" />
@@ -211,6 +212,7 @@
     <Compile Include="QuestWaitSteps.cs" />
     <Compile Include="QuestTestCommands.cs" />
     <Compile Include="QuestSkip.cs" />
+    <Compile Include="SpareKeys.cs" />
     <Compile Include="TriggerZone.cs" />
     <Compile Include="GapFeatures.cs" />
     <Compile Include="ObjectInspectorGaps.cs" />

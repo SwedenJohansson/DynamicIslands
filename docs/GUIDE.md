@@ -408,7 +408,9 @@ in the state it waits for, such as `Gate=open`), and a **read**, **reach** or **
 islander it names as if the host had read it, walked in or talked: what that gives or opens (items, a door, the next
 island's signal, a journal page) comes, and it counts as done, so doing it for real later gives nothing twice. On an
 island the host hasn't loaded this happens when the island loads. An open step opens its chest for the host (its loot and
-what opening it does), a set step finishes its set and a light-up step switches the group's lights on, each once. Other
+what opening it does), a set step finishes its set and a light-up step switches the group's lights on, each once. The
+story items the step's chest, note, zone or islander waits on are handed over first: its own lock's, the lock whose
+signal it waits for, the door that shows it, a survivor cage's key. Other
 steps, a read step with no note named and a set or light-up step asking for only part of the group just count as done. It works on the **current quest** - any quest: a storyline island's, a plan's or a random island's, main or
 side quest: the one on the quest panel while it shows one, else the quest that last started or moved on (in a saved
 world just loaded, the one that moved on last), else an open quest of an island near a player. Not the quest you are
@@ -3254,6 +3256,14 @@ the Progression panel lists them quietly.
 the one found on either island opens the other's locks too. Check warns: give each island its own id. Raft's own quest
 items (the Vasagatan keycard, the bolt cutters...) found on Raft's story islands open only that island and are never
 keys for your locks.
+
+**A lock that wants another island's story item.** When a lock (a has/take check or a survivor cage's key) wants a
+story item the island itself never gives - only an earlier island of the storyline does - and the crew has none,
+the player is never stuck there: an item taken out of the journal and still carried goes back in; one in a storage
+on the raft is named; otherwise "A spare may turn up in a chest here", and the next chest the player opens on that
+island holds it ("Tucked in the crate: a spare Bolt Cutter"); with no chest left to open it lies by the lock. A crew
+that has the item gets nothing extra, and an item the island gives itself (a chest, a give action, a quest reward)
+is never spared. Console: `CISpareKeys` (dev) lists such locks of the saved islands in `spare_keys.txt`.
 
 **Progression** (beside Check, world plans only) opens a panel with what the plan gives of Raft's progression, in play
 order: Raft's story islands it keeps, each in its place with the blueprints and tools it gives, and each rule whose

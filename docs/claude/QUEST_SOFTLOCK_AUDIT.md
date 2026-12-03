@@ -19,6 +19,9 @@ recipe review (SL1-SL14, the 3.5.1 library) plus Raft tests through the queue (T
   far from the host. `QuestSkip.Candidates` + "Other quest" fix all three; Spawn to raft sits beside Skip in
   Esc > Custom Islands for every player (TEST_CATALOGUE SB1-SB6). Still by design: a client can't skip (asks the host);
   kill, walk, tame, pages and counter steps replay nothing.
+- 12-03 (branch xitem1203, `SpareKeys.cs`): locks wanting a story item only another island gives (Hadal Commons
+  wardencage, Hightide Harbor storescage, Triangulation Rocks surveykennel, Whiteout Reach strongdoor; CIQuestNeeds'
+  MISSING lock lines) get a spare in the next chest or by the lock; QuestSkip hands over the target's lock-chain items.
 - Rebuild needed: Camp Blackwater, The Dead Letter Office, Wreckers' Cove (journal pages); Stillwater Terraces,
   Static Shoals, Altitude Market, Caisson Yard, Hadal Commons, Shuttlewreck Reef, The Stalker's Hollow (loot names).
 - Branch `quest-softlock` (base content-1104 250ccb39). The 3.5.1 plans were hot-fixed by main (note titles).
@@ -41,3 +44,4 @@ recipe review (SL1-SL14, the 3.5.1 library) plus Raft tests through the queue (T
 | M8 | Any | QuestSkip | skipping a step doesn't replay its object events (a door it opened stays shut) | Low | QSL10 `CISkipReplays`, QSL10b `CISkipReplaysObjects`: FAIL before (20261123102142_qslmp_21333), PASS after; two players (qslmp): read/reach/talk/open skipped while not loaded, done after the reload, PASS | Fixed: read/reach/talk (note, zone, islander), open (the chest opened: checks, used mark, loot, open event), set (signal + each piece's set) and light-up (the group's lights on: lit, alllit, signal; only when the step asks for the whole group); nothing twice; not loaded: queued |
 | M9 | Any | has/take of consumables | a check on an item the player can eat/use up elsewhere | Low | QSL11 inject_m9: FAIL before, PASS after; 3.5.1 library: none | Fixed in questcheck: blueprint WARN, food/drink INFO |
 | 10 | Several | collect | story items found only in chests | none (WARN) | questcheck WARN | Sound |
+| X1 | Hadal Commons, Hightide Harbor, Triangulation Rocks, Whiteout Reach (+ CIQuestNeeds MISSING lock lines) | optional loot locks; skip | a lock wants a story item only an earlier island gives: a crew that skipped it or used it up stays shut out; the skip never handed it over | Low (optional loot) | `CISpareKeys` (to run live) | Fixed: SpareKeys spare in the next chest / by the lock; QuestSkip.ForSkip |
