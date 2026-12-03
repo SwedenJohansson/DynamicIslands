@@ -34,7 +34,8 @@ expect story avgas 2
 expect step 4
 
 # The power bunker: in through its door, the generator runs - lights in the bunker and the tower's cab
-walk -48 57 to -45.5 58.5 to -41.5 57.5 h=4.4 below=6
+# (this test's points lie about 1.1 m east and 2 m south of the recipe's: the door's opening is z 55.6..56.8 here, f12 12-03)
+walk -49 56.2 to -46.5 56.2 to -41.5 56.2 h=4.4 below=6
 zone powerbunker
 use generator
 expect message coughs, catches
@@ -52,8 +53,10 @@ expect story crystal 1
 expect step 7
 
 # Up the tower's stairs to the deck and into the glass cab; the radio raises the flight
-walk -7.96 62 to -7.96 60.5 to -7.96 53.6 h=7.4
-walk -7.96 53.6 to -7.4 49.2 to -11.5 49.2 h=7.4 below=10
+# (up the stairs' middle: they run at x -6.8 from z 59 on the ground up to the deck; x -7.96 walked beside them, f12)
+walk -6.8 62 to -6.8 58 to -6.8 52 h=7.3
+# (the cab's east door: opening z 47.1..48.3 here, its open leaf sticks out onto the deck on its south side)
+walk -6.8 52 to -7.2 47.7 to -11.5 47.7 h=7.4 below=10
 zone tower
 expect step 8
 use radio

@@ -10,7 +10,8 @@ wait 5
 expect animals Llama 3
 expect animals Dolphin 2
 at 2 -12 h=15
-walk 2 -12 to 2 -6 h=14
+# (to the front of the middle tent: its canvas starts at z -7, the camp zone's 9 m reach takes in the spot)
+walk 2 -12 to 2 -8.6 h=14
 zone camp
 expect step 1
 read Dr. Sato's field notes

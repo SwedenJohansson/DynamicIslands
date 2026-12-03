@@ -54,7 +54,9 @@ place Zone_Trigger farmyard at 0 26 y=1.5
 # --- The goats on the hill (to catch), hens in the yard, dolphins outside; Raft's finds in the shallows (lib_sea) ----------
 place Creature_Goat goats at 2 -22 ground
 prop goats creature.count=3
-place Creature_Chicken hens at 6 26 ground
+# (the hens in the open yard west of the barn: at 6 26 they started inside the barn's walls (x 4.5..11.5, z 22.5..33) and
+# one landed on its roof 1.6 m over the floor below, f12 12-03)
+place Creature_Chicken hens at 0 24 ground
 prop hens creature.count=4
 place Creature_Dolphin dolphins at -40 -50 h=-3
 prop dolphins creature.count=2

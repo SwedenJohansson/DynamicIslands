@@ -86,7 +86,8 @@ open Flag chest
 use beaconbox
 expect message three short
 expect story beaconcell 0
-walk -2 9.5 to -0.3 9.6 h=16
+# (in this test's points the locker stands at -0.2 6.5 - about 3 m south of its recipe point)
+walk -3 9.5 to -1.8 6.6 h=16
 reach Keeper's locker
 open Keeper's locker
 wait 4

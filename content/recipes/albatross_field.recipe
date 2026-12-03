@@ -59,6 +59,10 @@ brush flatten at -10 49 r=8 s=20 frames=60 h=4.3
 brush flatten from -37 44 to -20 44 r=4 s=20 frames=40 h=4.3
 brush flatten at 7 57 r=8 s=20 frames=60 h=4.3
 brush flatten from -46 57 to -30 57 r=6 s=20 frames=60 h=4.3
+# (ground in front of the bunker's west door and behind it: the door had 1.3 m of ground before a slope into the sea
+# and a sea inlet ran along its back wall - a player walking round the bunker slid into it, f12 12-03)
+brush flatten from -48 52 to -48 61 r=4 s=20 frames=60 h=4.3
+brush flatten from -47 62 to -34 62 r=3.5 s=20 frames=60 h=4.3
 brush flatten at 56 0 r=7 s=20 frames=60 h=4.3
 brush flatten at 40 46 r=4 s=20 frames=40 h=4.3
 brush flatten at 30 -56 r=4 s=20 frames=40 h=4.3
@@ -74,6 +78,8 @@ clear at -16 -52 r=9
 clear from -48 50 to -4 52 r=9
 clear at 7 57 r=8
 clear from -46 57 to -30 57 r=6
+clear from -48 52 to -48 61 r=4
+clear from -47 62 to -34 62 r=3.5
 clear at 56 0 r=7
 clear at 40 46 r=4
 clear at 30 -56 r=4

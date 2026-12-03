@@ -33,7 +33,7 @@ open Canopy supply crate
 expect step 5
 
 # Round the lake's south shore to the lean-to in the woods: the diary, Pia's box
-walk 15 -50 to 5 -58 to -10 -60 to -25 -60 to -40 -54 to -48 -44 to -50 -35 to -50 -32 h=3
+walk 15 -50 to 5 -58 to -10 -60 to -25 -60 to -40 -54 to -48 -44 to -50 -35 to -50 -32 h=4
 read A contestant's diary
 expect step 6
 open Lean-to box

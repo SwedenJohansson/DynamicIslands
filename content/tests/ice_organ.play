@@ -10,7 +10,8 @@ expect animals Dolphin 2
 wait 5
 
 # The bay; up to Halvard's hut: his letter, the mallet in his chest; the woodpile and snowmobile boxes
-walk -3 2 to -6 0.8 h=0.4
+# (the cave's apron raises the beach in front of its mouth to ~2.2 m at load, f12 12-03)
+walk -3 2 to -6 0.8 h=2.2
 zone bay
 expect step 1
 walk 11 7.8 to 11 9.2 h=3

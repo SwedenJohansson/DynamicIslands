@@ -60,6 +60,12 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   for a type of island and had the same id as a rule that had already brought one (a deleted rule's id used again, or
   the same id in the plan you switched to), the old island counted as its own and the new one never came. Only an
   island of that type counts now.
+- **Fixed: Frontier Beacon's ramp and locker, Albatross Field's bunker, Crowfield Farm's hens** (players): the ramp of
+  fill up to the beacon terrace was a narrow strip with a step down to a shelf on its north side you could not climb
+  back from; it is wider now. The keeper's locker stood on the terrace's rim and slid down out of reach; it stands on
+  the terrace now. Albatross Field's power bunker had a strip of ground before its door, then a slope into the sea, and
+  a sea inlet along its back wall; there is solid ground round it now. Crowfield Farm's hens started inside the barn's
+  walls (one landed on its roof); they start in the open yard now.
 
 ## 3.6.1 - 2026-12-02
 

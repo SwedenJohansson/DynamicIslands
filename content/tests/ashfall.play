@@ -67,7 +67,8 @@ expect shown shelter
 wait 6
 at 18 28 h=23
 walk 18 28 to 32 42 h=12
-walk 32 42 to 16 53 h=2.2
+# (the cave's mountain, grown at load, covers the goat path's lower end: 16 53 is on its slope at ~12.5 m, f12 12-03)
+walk 32 42 to 16 53 h=12.5
 walk 16 53 to 2 51 h=2
 walk 2 51 to 1 45 h=2.05
 zone shelter

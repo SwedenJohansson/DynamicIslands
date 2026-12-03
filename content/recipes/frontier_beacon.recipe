@@ -25,10 +25,12 @@ generate
 brush flatten from -42 -2 to -22 -2 r=6 s=20 frames=60 h=3.5
 brush flatten from -28 -2 to -22 -2 r=6.5 s=20 frames=40 h=3.4
 brush flatten at -2 8 r=7.5 s=20 frames=160 h=16
+# (r=6.5: at r=4.5 the ramp was a strip with a 1.8 m step down to a shelf on its north side - a player who strayed off
+# its line dropped onto the shelf and could not climb back, f12 12-03)
 for i 0 17 1
-brush flatten at {-34+$i*1.53} {20-$i*0.588} r=4.5 s=20 frames=30 h={3.6+$i*0.729}
+brush flatten at {-34+$i*1.53} {20-$i*0.588} r=6.5 s=20 frames=30 h={3.6+$i*0.729}
 next
-brush smooth from -34 20 to -8 10 r=5 s=10 frames=20
+brush smooth from -34 20 to -8 10 r=6.5 s=10 frames=20
 origin
 # --- RAFT2 10-26 terrain: the land grows (banks first), then the pads of the new areas -------------------------------
 # the banks round the spike: north (to Cinder Knoll), east, south-east, south, south-west, north-east
@@ -125,7 +127,8 @@ place Crate_Big_02 - at -6.5 11 ground yaw=20
 # (on the terrace: at -5 12.8 it stood on its north edge, set down at the bank's foot and buried 2.75 m, CIGroundIslands)
 place "Box Small" - at -4 11.3 ground yaw=-15
 place RT_PowerBox beaconbox at -2 5.62 h=17.4 yaw=0
-place Locker keeperslocker at 1 9.5 ground yaw=-90
+# (at 1 9.5 it stood on the terrace's rim and slid down its slope, out of reach from the terrace, f12 12-03)
+place Locker keeperslocker at -0.5 9.5 ground yaw=-90
 place Zone_Trigger terrace at -2 9 h=17.2
 place Creature_StoneBird birds at 1 10 h=17
 place Creature_StoneBird sentinel at -3 10 h=17.5
