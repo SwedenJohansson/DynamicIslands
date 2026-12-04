@@ -47,9 +47,11 @@ call dabs 36 -30 3 25 -9 9 n=16 r=3.4
 # along the pool's wall, and the rock the cliffs step stood in that wall's waterline blocked it, sl1203 12-03)
 brush flatten at -8 21 r=6 s=20 frames=40 h=10
 # (north at x -9 first, past Abbie's cabin at its old height - bent at once it raised the ground over the cabin's floor)
-call dabs -9 -1 2.2 -9 1.5 2.8 n=2
-call dabs -9 1.5 2.8 -12.5 6 5.9 n=4
-call dabs -12.5 6 5.9 -9 15 10 n=6
+call dabs -9 -1 2.2 -9 1.5 2.8 n=8
+# (the bend cut deeper into the hillside: 4 and 6 dabs left the hill's slope in it, ledges 0.3-0.4 m high a step apart,
+# and the walker slid off them sideways at -10.7 3.9; dabs 0.25-0.35 m apart lay it as an even ramp, sl1204 12-04)
+call dabs -9 1.5 2.8 -12.5 6 5.9 n=24
+call dabs -12.5 6 5.9 -9 15 10 n=30
 # (Abbie's cabin's plot flattened again after the trail: the trail's foot raised the ground under the cabin's north-east
 # floor, left out under the ground since the cabin was built, sl1203 12-03)
 brush flatten at -12.5 -1.5 r=3 s=20 frames=60 h=2

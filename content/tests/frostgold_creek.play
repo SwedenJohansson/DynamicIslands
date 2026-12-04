@@ -62,7 +62,9 @@ expect story assayslip 1
 expect step 8
 
 # Up beside the falls to the saddle: the strongbox is chained; the slip on the claim post; the strongbox
-walk -9 0 to -9 1.5 to -11 4 to -12.5 6 to -10.8 10 to -9 15 to -8.5 18.5 h=10
+# (by -9.5 2.5 and -10 3: a walk point counts as reached 0.7 m short, and the bend cut straight from there ran along the
+# trail's south edge, a bank down to the cabin's plot)
+walk -9 0 to -9.5 2.5 to -10 3 to -11 4 to -12.5 6 to -10.8 10 to -9 15 to -8.5 18.5 h=10
 zone claimpost
 expect step 9
 open Abbie's strongbox
