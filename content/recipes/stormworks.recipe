@@ -148,7 +148,9 @@ call ar_plants_snowy x=48 z=8 r=14 seed=14431
 
 # --- Tools in use (10-24: a tool given earlier in the storyline is used again here, for optional finds): the
 # machete from Triangulation Rocks cuts the vines over a hidden chest, and a zipline from the ridge top is the quick way back down
-clear from 15.4 55.0 to 12 32 r=2.5
+# (IG2 12-03: the big snowy rocks lying on their sides come from ar_plants_snowy above - this recipe's own, which a plain
+# clear leaves - so 'all', by body, rocks and trees only, from the zipline's foot)
+clear from 16 59 to 12 32 r=2 body all only=(?i)rock|tree
 place ZiplinePath_Landmark ridgezip at 16 59 ground
 zipto ridgezip 12 32
 

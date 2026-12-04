@@ -97,7 +97,8 @@ call vd_mount x=-40 z=45 top=26 r=18 a0=150 turns=1.25 hb=3
 call vd_tower x=-40 z=45 h0=26 lv=8 a=tbtw box=tbbox zal=tbtopz zid=tb_top msg="The eagle eyrie at the end of the spine. Sticks as long as oars, and a hermit's rope ladder up the last of it."
 note tbbox Eyrie box | HERMIT - EYRIE. The eagles left when the boars came. I kept my boat key up here, then I lost the boat. Fair trade.
 loot tbbox Rope*3;Feather*4;Leather*1
-place ZiplinePath_Landmark tbzip at -35.03 43.28 h=47.05
+# (IG2 12-03: on the eyrie deck since its drop 0.45 m (82bcd660): its base read 0.74 m over the deck)
+place ZiplinePath_Landmark tbzip at -35.03 43.28 h=46.31
 zipto tbzip -10 -8
 # the dive: BoatStranded on the sea floor 12 m down, its crate, an air pocket
 call vd_dive x=30 z=85 h=-12 yaw=200 obj="BoatStranded" al=tbwreck crate=tbcrate zal=tbwz zid=tb_wreck msg="The hermit's boat, on the bottom off the cove. Its seat locker is still lashed shut." air=tbair bub=tbbub

@@ -171,6 +171,8 @@ place CaravanHubBridge3 eastbridge at 13.2 -40 h=1.1 yaw=90
 place UT_JumpPuzzle_LiftMechanism_Lever bridgelever at 10 -42.5 ground sit yaw=90
 # the outpost's map screen
 # (11-09 w02, REACH: on the bank 5 m over the pad a reader found no way back down - on the pad by the hut now)
+# (IG2 12-03: one side of its foot 0.84 m over the slope - the spot levelled first)
+brush flatten at 3 -12 r=2.5 s=20 frames=80
 place RT_RadarScreen mapscreen at 3 -12 ground sit yaw=200
 # the climb: a mountain (trail winding up from bearing 250), a 10-storey climbing tower on its top, the summit box
 call vd_mount x=55 z=25 top=22 r=20 a0=250 turns=1.25 hb=3

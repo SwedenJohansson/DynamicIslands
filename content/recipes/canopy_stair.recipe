@@ -130,7 +130,8 @@ call vd_mount x=-50 z=40 top=28 r=20 a0=120 turns=1.25 hb=3
 call vd_tower x=-50 z=40 h0=28 lv=10 a=cstw box=csbox zal=cstopz zid=cs_top msg="The top of the Great Cliff, the highest rope on Verdance. Marit's pitons run all the way up the gantry."
 note csbox Cliff gantry box | SEEDKEEPERS - CLIFF LINE. Marit fixed the ropes; the plane dropped the supplies. The pilot camped just off the shelf and kept her key on a string round her neck.
 loot csbox Rope*4;Bolt*2;Leather*2
-place ZiplinePath_Landmark cszip at -45.03 38.28 h=53.89
+# (IG2 12-03: on the gantry deck since its drop 0.45 m (82bcd660): its base read 0.74 m over the deck)
+place ZiplinePath_Landmark cszip at -45.03 38.28 h=53.15
 zipto cszip -14 -4
 # the dive: Airplane on the sea floor 12 m down, its crate, an air pocket
 call vd_dive x=-92 z=-40 h=-12 yaw=70 obj="Airplane" al=cswreck crate=cscrate zal=cswz zid=cs_wreck msg="The Seedkeepers' supply plane, nose-down on the sand off the shore. The cockpit locker is still shut." air=csair bub=csbub

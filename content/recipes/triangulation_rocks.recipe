@@ -46,7 +46,12 @@ place Note_Paper campmap at 0.42 -0.97 ground y=1 drop yaw=-20
 place Loot_Chest campchest at 2.42 -0.17 ground sit yaw=200
 place Antenna_pole - at -2.08 0.33 ground sy=0.5
 place Placeable_Flag_03 - at -2.08 0.33 ground y=2.6
-brush flatten at -0.08 -14.5 r=5.5 s=20 frames=200 h=3
+# (IG2 12-03: one stroke left the ring's pad 3 m higher at its north side - beams 0.5-1 m over it; the hill there comes
+# down slowly, so four strokes, two of them dragged across)
+brush flatten at -0.08 -14.5 r=5.5 s=20 frames=600 h=3
+brush flatten from -0.08 -18.5 to -0.08 -10.5 r=5 s=20 frames=600 h=3
+brush flatten from -4.08 -14.5 to 3.92 -14.5 r=5 s=20 frames=600 h=3
+brush flatten at -0.08 -14.5 r=5.5 s=20 frames=600 h=3
 brush smooth at -0.08 -14.5 r=6.5 s=6 frames=30
 clear at -0.08 -14.5 r=5
 call ringwave x=-0.08 z=-14.5 r=3.5 al=ringwave y=0.25

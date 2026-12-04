@@ -2480,7 +2480,9 @@ namespace DynamicIslands
 				// (a wall stacked on a wall, as Raft builds a tower: held by the one under it all along its foot, though the rays down
 				// slip through that one's collider - over a door wall's opening, or past the plain wall's open-topped mesh to the floor
 				// 2.4-9.7 m down: Sealkeeper Spire's walls over its door, Highmoor Lodge's, IG5 11-19)
-				if (lowest <= 0.4f && highest > 0.6f && own && (thinX < 0.5f || thinZ < 0.5f) && Structural.IsMatch(n) && OnABuiltPiece(o, lmin, lmax)) continue;
+				// (or hung under a floor, its top against the floor's underside: Colossus of the Strait's stone ribs under its chest
+				// floor, 9-11 m over the strait's shore, IG2 12-03)
+				if (lowest <= 0.4f && highest > 0.6f && own && (thinX < 0.5f || thinZ < 0.5f) && Structural.IsMatch(n) && (OnABuiltPiece(o, lmin, lmax) || OnABuiltPiece(o, lmin, lmax, true))) continue;
 				if (lowest <= 0.4f && highest > 0.6f)
 					lines.Add("partly in the air: " + n + " at " + where + ", its base up to " + (highest > 999f ? "over nothing" : Num(highest) + " m over the ground") + " (at " + Num(worst.x - mid.x) + " " + Num(worst.z - mid.z) + ")"
 						+ " [base " + (own ? Num(thinX) + " x " + Num(thinZ) + " own" : Num(b.size.x) + " x " + Num(b.size.z)) + "; under it: " + WhatIsUnder(o, worst) + "; under its middle: " + WhatIsUnder(o, new Vector3(b.center.x, b.min.y, b.center.z)) + "]");
@@ -3201,10 +3203,12 @@ namespace DynamicIslands
 		}
 
 		/// <summary>Whether a building piece (not <paramref name="self"/>) fills the space just under <paramref name="self"/>'s base
-		/// (its own-frame box <paramref name="lmin"/>..<paramref name="lmax"/>): a box 0.3 m tall under the middle 80 % of its foot.</summary>
-		static bool OnABuiltPiece(Transform self, Vector3 lmin, Vector3 lmax)
+		/// (its own-frame box <paramref name="lmin"/>..<paramref name="lmax"/>): a box 0.3 m tall under the middle 80 % of its foot.
+		/// With <paramref name="over"/>: the same just over its top (a piece hung under a floor).</summary>
+		static bool OnABuiltPiece(Transform self, Vector3 lmin, Vector3 lmax, bool over = false)
 		{
-			Vector3 c = self.TransformPoint(new Vector3((lmin.x + lmax.x) * 0.5f, lmin.y, (lmin.z + lmax.z) * 0.5f)) + Vector3.down * 0.2f;
+			Vector3 c = over ? self.TransformPoint(new Vector3((lmin.x + lmax.x) * 0.5f, lmax.y, (lmin.z + lmax.z) * 0.5f)) + Vector3.up * 0.2f
+				: self.TransformPoint(new Vector3((lmin.x + lmax.x) * 0.5f, lmin.y, (lmin.z + lmax.z) * 0.5f)) + Vector3.down * 0.2f;
 			Vector3 s = Vector3.Scale(lmax - lmin, new Vector3(Mathf.Abs(self.lossyScale.x), 0f, Mathf.Abs(self.lossyScale.z))) * 0.4f;
 			s.y = 0.15f;
 			foreach (Collider k in Physics.OverlapBox(c, s, self.rotation, ~0, QueryTriggerInteraction.Ignore))

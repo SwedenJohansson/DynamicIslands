@@ -32,6 +32,8 @@ brush grass at 0 4 r=22 s=6 frames=30
 pop
 brush flatten at -25.6 20.8 r=5 s=8 frames=40
 origin
+# (IG5 12-04: a generator bamboo on the north-west shore stood 0.41 m over the ground's dip)
+clear at -50.23 47.54 r=1.5 only=(?i)bamboo
 clear at -25.6 20.8 r=6
 push at 17.7 -7.6
 clear at 0 4 r=14

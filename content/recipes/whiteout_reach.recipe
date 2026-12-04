@@ -33,6 +33,8 @@ brush flatten at 2 -2 r=6.5 s=20 frames=60 h=21
 brush flatten from -42 5 to -20 5 r=2.6 s=20 frames=60 h=4
 brush flatten at -17 5 r=5 s=20 frames=60 h=4
 origin
+# (IG5 12-04: a generator snowy pine on the east slope had its trunk foot 0.51 m in the air)
+clear at 42.13 -5.24 r=1.5 only=(?i)pine
 # --- RAFT2 10-26 terrain: the land grows (banks first), then the pads of the new areas -------------------------------
 # the pads: the cave (Frost Cave), the ruined house, the plane
 call r2_pad x=60 z=-72 r=14 h=3
