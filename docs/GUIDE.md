@@ -3923,6 +3923,9 @@ the thing it improves (the **base**), once it is learned at the **upgrade resear
 | **Bright lamp** | A lantern that lights **twice as far** and half again as bright | 2x the lantern | Lantern |
 | **Lumber axe** | A titanium axe that **takes building pieces apart twice as fast**; it lasts twice as long | 2x the titanium axe | Titanium axe |
 | **Marine binoculars** | Titanium binoculars that **zoom in twice as far** like the telescope; with **Binoculars see through fog** on they see furthest through haze and fog and **lighten the view at dusk and at night** | 2x the binoculars + 3 titanium ingots | Binoculars |
+| **Studded leather helmet** | A leather helmet with **half again the armour** (12 instead of 8), dark brown, almost black; it lasts twice as long | 2x the leather helmet | Leather helmet |
+| **Studded leather armor** | Leather body armour with **half again the armour** (18 instead of 12), dark brown, almost black; it lasts twice as long | 2x the leather armour | Leather body armour |
+| **Studded leather greaves** | Leather greaves with **half again the armour** (12 instead of 8), dark brown, almost black; they last twice as long | 2x the leather greaves | Leather greaves |
 
 None of them needs a new model: they are Raft's own machines and tools, each in a colour of its own (worn ones are tinted
 while they are worn). Raft's purifiers, biofuel refiner and beehive have

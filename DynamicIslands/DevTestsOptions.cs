@@ -1000,6 +1000,13 @@ namespace DynamicIslands
 				stat = "lamp range " + r0 + " -> worn " + r1 + " -> off " + r2 + ", model tinted while worn " + tinted + ", plain after " + plain;
 				return r0 > 0f && Mathf.Abs(r1 - r0 * ExtraUpgrades.LightRangeFactor) < 0.001f && Mathf.Abs(r2 - r0) < 0.001f && tinted && plain;
 			}
+			if (a is Equipment_ArmorPiece && b is Equipment_ArmorPiece)
+			{
+				int va = ((Equipment_ArmorPiece)a).armorValue, vb = ((Equipment_ArmorPiece)b).armorValue;
+				int want = Mathf.Max(vb, Mathf.Min(Mathf.RoundToInt(vb * ExtraUpgrades.ArmorFactor), ExtraUpgrades.ArmorPieceMax));
+				stat = "armor " + va + " vs leather " + vb + " (want " + want + " = " + ExtraUpgrades.ArmorFactor + "x)";
+				return vb > 0 && va == want && va > vb;
+			}
 			if (field == null) { stat = "equipment of its own (no stat check)"; return true; }
 			float fa = HarmonyLib.Traverse.Create(a).Field(field).GetValue<float>(), fb = HarmonyLib.Traverse.Create(b).Field(field).GetValue<float>();
 			stat = field + " " + fa + " vs " + fb;

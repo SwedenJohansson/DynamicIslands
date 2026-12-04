@@ -49,6 +49,12 @@ namespace DynamicIslands.Editor
 			public Color Tint;
 			/// <summary>A pale metal look: the model's textures lightened (dark parts lifted) in its pale tint, not made Vivid.</summary>
 			public bool Whiten;
+			/// <summary>A darker look: the vivid tint shaded by ShadeBy for the model and icon, its glints kept bright (ShineColor).</summary>
+			public bool Dark;
+			/// <summary>How bright a Dark upgrade is against its vivid tint (DarkShade unless set).</summary>
+			public float ShadeBy = DarkShade;
+			/// <summary>The glints' colour: the vivid tint (Tint itself, unless Dark). Set by Prepare.</summary>
+			public Color ShineColor;
 			/// <summary>How many times the base item's recipe it costs.</summary>
 			public int CostFactor = 2;
 			/// <summary>An extra cost item (Raft's unique name) and amount, or null.</summary>
@@ -125,14 +131,25 @@ namespace DynamicIslands.Editor
 		public const float BowFactor = 1.5f;
 		/// <summary>Lumber axe: takes building pieces apart in this part of the time.</summary>
 		public const float AxeTimeFactor = 0.5f;
+		/// <summary>Studded leather armour: each piece's armour times this, at most ArmorPieceMax (three pieces stay under
+		/// Raft's 100 = no damage at all).</summary>
+		public const float ArmorFactor = 1.5f;
+		public const int ArmorPieceMax = 30;
 
 		static List<Upgrade> all;
 		/// <summary>The upgrades (made once; Item set for the registered ones).</summary>
-		public static List<Upgrade> All { get { if (all == null) { all = Defs(); foreach (Upgrade u in all) if (!u.Whiten) u.Tint = Vivid(u.Tint); } return all; } }
+		public static List<Upgrade> All { get { if (all == null) { all = Defs(); foreach (Upgrade u in all) Prepare(u); } return all; } }
+		/// <summary>An upgrade's final colours: Vivid (not Whiten), the glints in that colour, a Dark one's model shaded.</summary>
+		static void Prepare(Upgrade u)
+		{
+			if (!u.Whiten) u.Tint = Vivid(u.Tint);
+			u.ShineColor = u.Tint;
+			if (u.Dark) u.Tint = Shade(u.Tint, u.ShadeBy);
+		}
 		public static IEnumerable<Upgrade> Registered { get { return All.Where(u => u.Item != null); } }
 		static List<Upgrade> cosmetics;
 		/// <summary>The cosmetic rewards (Cosmetics.Defs, PF7): made like the upgrades, but kept out of All and Registered.</summary>
-		public static List<Upgrade> CosmeticItems { get { if (cosmetics == null) { cosmetics = Cosmetics.Defs(); foreach (Upgrade u in cosmetics) { u.Cosmetic = true; if (!u.Whiten) u.Tint = Vivid(u.Tint); } } return cosmetics; } }
+		public static List<Upgrade> CosmeticItems { get { if (cosmetics == null) { cosmetics = Cosmetics.Defs(); foreach (Upgrade u in cosmetics) { u.Cosmetic = true; Prepare(u); } } return cosmetics; } }
 		/// <summary>The upgrades and the cosmetic rewards.</summary>
 		static IEnumerable<Upgrade> Everything { get { return All.Concat(CosmeticItems); } }
 		static IEnumerable<Upgrade> Made { get { return Everything.Where(u => u.Item != null); } }
@@ -261,6 +278,16 @@ namespace DynamicIslands.Editor
 				new Upgrade { Index = MarineIndex, Name = MarineName, BaseName = "Binoculars", Display = "Marine binoculars", Tint = new Color(0.35f, 0.55f, 0.85f),
 					ExtraCostItem = "TitaniumIngot", ExtraCostAmount = 3, Held = Telescope,
 					Description = "Titanium binoculars: zoom in twice as far like the telescope, see furthest through haze and fog, and lighten the view at dusk and at night." },
+				// Studded leather armour (12-04): drawn near-black brown (Dark, ShadeBy 0.35), its glints kept bright
+				new Upgrade { Index = 29445, Name = "DI_StuddedHelmet", BaseName = "Equipment_LeatherHelmet", Display = "Studded leather helmet", Tint = new Color(0.45f, 0.28f, 0.15f), Dark = true, ShadeBy = 0.35f, UsesFactor = 2,
+					Worn = Armor,
+					Description = "Studded leather helmet: half again the armour of leather, and it lasts twice as long." },
+				new Upgrade { Index = 29446, Name = "DI_StuddedArmor", BaseName = "Equipment_LeatherChest", Display = "Studded leather armor", Tint = new Color(0.45f, 0.28f, 0.15f), Dark = true, ShadeBy = 0.35f, UsesFactor = 2,
+					Worn = Armor,
+					Description = "Studded leather armor: half again the armour of leather, and it lasts twice as long." },
+				new Upgrade { Index = 29447, Name = "DI_StuddedGreaves", BaseName = "Equipment_LeatherLegs", Display = "Studded leather greaves", Tint = new Color(0.45f, 0.28f, 0.15f), Dark = true, ShadeBy = 0.35f, UsesFactor = 2,
+					Worn = Armor,
+					Description = "Studded leather greaves: half again the armour of leather, and they last twice as long." },
 				new Upgrade { Index = TableIndex, Name = TableName, BaseName = "Placeable_ResearchTable", Display = "Upgrade research table", Tint = TableTint, Table = true, CostFactor = 4,
 					Description = "A research table of its own for the upgrades: research items here to learn better versions of Raft's things. What is researched at Raft's table doesn't count here." },
 			};
@@ -987,6 +1014,14 @@ namespace DynamicIslands.Editor
 			}
 		}
 
+		/// <summary>Studded leather armour: the piece's armour times ArmorFactor (at most ArmorPieceMax).</summary>
+		static void Armor(Equipment e)
+		{
+			var a = e as Equipment_ArmorPiece;
+			if (a == null) { Warn(e.name + ": not an armour piece, armour unchanged"); return; }
+			a.armorValue = Mathf.Max(a.armorValue, Mathf.Min(Mathf.RoundToInt(a.armorValue * ArmorFactor), ArmorPieceMax));
+		}
+
 		static void LumberAxe(GameObject go)
 		{
 			foreach (Axe a in go.GetComponentsInChildren<Axe>(true))
@@ -1029,7 +1064,7 @@ namespace DynamicIslands.Editor
 			{
 				Transform m = t.Field(f).GetValue<Transform>();
 				if (m == null) continue;
-					if (u != null && on) { Untint(m.gameObject); TintAll(m.gameObject, c, u.Whiten); Shine(m.gameObject, c); }
+					if (u != null && on) { Untint(m.gameObject); TintAll(m.gameObject, c, u.Whiten); Shine(m.gameObject, u.ShineColor); }
 					else Untint(m.gameObject);
 			}
 			if (u != null && u.Wearing != null) u.Wearing(e, on);
@@ -1049,7 +1084,7 @@ namespace DynamicIslands.Editor
 				if (b == null) { Warn(u + ": the player has no hand model of " + u.BaseName); continue; }
 				GameObject o = UnityEngine.Object.Instantiate(b.obj, b.obj.transform.parent, false);
 				o.name = b.obj.name + "_" + u.Name;
-				try { TintAll(o, u.Tint, u.Whiten); o.transform.localScale *= HeldGrow; Shine(o, u.Tint); u.Held(o); }
+				try { TintAll(o, u.Tint, u.Whiten); o.transform.localScale *= HeldGrow; Shine(o, u.ShineColor); u.Held(o); }
 				catch (Exception e) { Warn(u + ": " + e.Message); }
 				list.Add(new ItemConnection { name = u.Name, inventoryItem = u.Item, obj = o, objs = b.objs });
 				int n = CopyAnimationEvents(c, b.obj, o);
@@ -1173,6 +1208,12 @@ namespace DynamicIslands.Editor
 		public const float HeldGrow = 1.1f;
 		/// <summary>The glints round a placed or hand-held upgrade (a child of its model).</summary>
 		public const string ShineName = "DI_UpgradeShine";
+
+		/// <summary>How bright a Dark upgrade's tint is against its vivid one (unless the upgrade sets ShadeBy).</summary>
+		public const float DarkShade = 0.55f;
+
+		/// <summary>A tint shaded darker (hue and saturation kept): a Dark upgrade's model and icon.</summary>
+		public static Color Shade(Color c, float by) { return new Color(c.r * by, c.g * by, c.b * by, 1f); }
 
 		/// <summary>A tint made strong enough to see on Raft's textures (its hue kept): a pale one hardly showed (2026-10-14 pictures).</summary>
 		public static Color Vivid(Color c)
@@ -1396,7 +1437,7 @@ namespace DynamicIslands.Editor
 			try
 			{
 				ExtraUpgrades.TintAll(gameObject, upgrade.Tint);
-				ExtraUpgrades.Shine(gameObject, upgrade.Tint);
+				ExtraUpgrades.Shine(gameObject, upgrade.ShineColor);
 				if (upgrade.Setup != null) upgrade.Setup(gameObject);
 			}
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [upgrades] " + upgrade.Display + ": " + e.Message); }

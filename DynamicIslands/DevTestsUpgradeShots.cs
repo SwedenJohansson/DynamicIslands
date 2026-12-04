@@ -223,7 +223,18 @@ namespace DynamicIslands
 					GameObject g = ts.gameObject;
 					UnityEngine.Object.DestroyImmediate(ts);
 					g.AddComponent<MeshFilter>().sharedMesh = baked;
-					g.AddComponent<MeshRenderer>().sharedMaterials = mats;
+					MeshRenderer nr = g.AddComponent<MeshRenderer>();
+					nr.sharedMaterials = mats;
+					// (the new renderer has none of the tint blocks copied above: carried over again)
+					var bk = new MaterialPropertyBlock();
+					fs.GetPropertyBlock(bk);
+					if (!bk.isEmpty) nr.SetPropertyBlock(bk);
+					for (int j = 0; j < mats.Length && mats.Length > 1; j++)
+					{
+						bk = new MaterialPropertyBlock();
+						fs.GetPropertyBlock(bk, j);
+						if (!bk.isEmpty) nr.SetPropertyBlock(bk, j);
+					}
 					bakedAt.Add(g.transform);
 				}
 				foreach (MonoBehaviour m in cl.GetComponentsInChildren<MonoBehaviour>(true)) { try { UnityEngine.Object.DestroyImmediate(m); } catch { } }
@@ -290,6 +301,20 @@ namespace DynamicIslands
 				return eq != null ? eq.FirstOrDefault(e => e != null && e.equipableItem == item) : null;
 			}
 			catch { return null; }
+		}
+
+		/// <summary>Puts a worn item on for a picture. An armour piece is not equipped for real (Equip(null) and UnEquip
+		/// change the player's armour and leave it wrong): only the look the mod gives it while worn (CIStudded wears them for real).</summary>
+		static void UsPutOn(Equipment e)
+		{
+			if (e is Equipment_ArmorPiece) ExtraUpgrades.WornChanged(e, true);
+			else if (!e.Equipped) e.Equip(null);
+		}
+
+		static void UsTakeOff(Equipment e)
+		{
+			if (e is Equipment_ArmorPiece) ExtraUpgrades.WornChanged(e, false);
+			else if (e.Equipped) e.UnEquip();
 		}
 
 		static void UsInitEquipment(Network_Player p, Equipment e)
@@ -397,14 +422,14 @@ namespace DynamicIslands
 			if (wear != null)
 			{
 				UsInitEquipment(run.Player, wear);
-				try { if (!wear.Equipped) wear.Equip(null); } catch (Exception ex) { Log("  (putting on " + u.BaseName + ": " + (ex.InnerException ?? ex).Message + ")"); }
+				try { UsPutOn(wear); } catch (Exception ex) { Log("  (putting on " + u.BaseName + ": " + (ex.InnerException ?? ex).Message + ")"); }
 				yield return new WaitForSeconds(0.4f);
 			}
 			GameObject sa = UsModelOf(run, u, false), sb = UsModelOf(run, u, true);
 			GameObject a = sa != null ? UsClone(sa, "US_base_" + n, null) : null, b = sb != null ? UsClone(sb, "US_up_" + n, null) : null;
 			// (a held upgrade's copy keeps its own look; a worn one shares the base's model: given the look it has while worn)
-			if (b != null && u.Held == null) { ExtraUpgrades.Untint(b); ExtraUpgrades.TintAll(b, u.Tint, u.Whiten); ExtraUpgrades.Shine(b, u.Tint); }
-			if (wear != null) { try { if (wear.Equipped) wear.UnEquip(); } catch { } }
+			if (b != null && u.Held == null) { ExtraUpgrades.Untint(b); ExtraUpgrades.TintAll(b, u.Tint, u.Whiten); ExtraUpgrades.Shine(b, u.ShineColor); }
+			if (wear != null) { try { UsTakeOff(wear); } catch { } }
 			if (sa == null || sb == null) { run.Fails++; Fail("upgrade shots: " + n + ": no model to copy (" + (sa == null ? u.BaseName : u.Name) + ")"); yield break; }
 			if (a != null) run.Objs.Add(a);
 			if (b != null) run.Objs.Add(b);
@@ -436,7 +461,7 @@ namespace DynamicIslands
 			if (e == null) { run.Fails++; Fail("upgrade shots: " + n + " " + tag + ": the player has no equipment of " + item.UniqueName); yield break; }
 			UsInitEquipment(run.Player, e);
 			bool onOk = true;
-			try { if (!e.Equipped) e.Equip(null); }
+			try { UsPutOn(e); }
 			catch (Exception ex) { onOk = false; run.Fails++; Fail("upgrade shots: " + n + " " + tag + ": putting it on failed: " + (ex.InnerException ?? ex).Message); }
 			if (!onOk) yield break;
 			yield return new WaitForSeconds(0.4f);
@@ -472,7 +497,7 @@ namespace DynamicIslands
 				yield return UsShoot(run, n + "_held_" + tag, b, run.Yaw, "up_" + n + "_held_" + tag, 0.8f);
 			}
 			UsRemove(run);
-			try { if (e.Equipped) e.UnEquip(); } catch { }
+			try { UsTakeOff(e); } catch { }
 			yield return null; yield return null;
 			if (tag == "up" && UsWornGlints(e, false) > 0) { run.Fails++; Fail("upgrade shots: " + n + ": glints stay on the shared model after taking it off"); }
 		}

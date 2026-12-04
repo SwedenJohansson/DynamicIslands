@@ -16,7 +16,7 @@ namespace DynamicIslands.Editor
 	///     don't see them), whatever the world settings: only chests and rewards hand them out.
 	///   - In the editor they are in the item picker like any item, and the chest loot preset "Cosmetics" holds a hat and a
 	///     trophy.
-	///   - Item indexes 29460-29466 (29445-29459 are left for the upgrades); they must never change.
+	///   - Item indexes 29460-29466 (29445-29459 are left for the upgrades; 29445-29447 studded leather armour); they must never change.
 	/// </summary>
 	public static class Cosmetics
 	{
