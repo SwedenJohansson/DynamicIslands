@@ -4,7 +4,7 @@ A [Raft](https://raft-game.com/) mod for the [Raft Mod Loader](https://www.raftm
 
 Custom Islands version 3 by **SwedenJohansson**: rebuilt for Raft 1.1 (Unity 2021.3) and extended with the editor, generator, quests, world plans, storylines, island library and multiplayer described below. Based on DynamicIslands by FranzFischer78 (code) and MegaMatrixs (design).
 
-> **EARLY STABLE RELEASE** - this is an early stable release of Custom Islands (version 3.6.1). The storylines are finished, but they may
+> **EARLY STABLE RELEASE** - this is an early stable release of Custom Islands (version 3.6.2). The storylines are finished, but they may
 > still need fixes and improvements, and they need your feedback: please report every issue you see in the Custom Islands Discord channel.
 > The main menu shows this in a box (**Got it** folds it, **X** closes it, both until the next version). Found a problem? See
 > [Reporting a problem](#reporting-a-problem).

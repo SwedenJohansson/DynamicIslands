@@ -9,7 +9,7 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 
 ---
 
-## 3.6.2 - not released yet
+## 3.6.2 - 2026-12-04
 
 - **New: studded leather armour** (Extra upgrades): a studded leather helmet, armor and greaves, learned at the upgrade
   research table like the other upgrades. Each has half again the armour of its leather piece and lasts twice as long;
@@ -30,19 +30,19 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   roof; they now start just north of the tents. A corner of Abbie's
   cabin floor was missing under the ground; the ground there is level with the floor now. The lowest sluice's trough
   had a gap where it ran into the creek bank; the bank is cut away under it now (islands made from the recipes;
-  library copies with the next library update).
+  the library copies are already updated).
 - **Fixed: things in the air on five islands** (players): Star Fort's two stacked pillars ended 1.4 m over the hillside;
   one taller pillar stands there now. Hollow Mountain's throne-hall floor stopped halfway under the doorway, so the
   doorway's east half hung over the drop; the floor now reaches past it. Firedance Isle kept grass and a tree in the
   air where its ground was flattened, Paradise Archipelago a sunbed with one end over a slope, and The Last Kingdom a
-  birch whose trunk foot floated (islands made from the recipes; library copies with the next library update).
+  birch whose trunk foot floated (islands made from the recipes; the library copies are already updated).
 - **Fixed: ziplines, a ring and five more spots on eight islands** (players): Canopy Stair's and Thornback Ridge's
   ziplines started 0.7 m over their decks after the decks were lowered; they now start on them. Triangulation Rocks'
   ring pad was left 3 m high at its north side, Riverfork Delta's map screen stood 0.8 m over the slope, Steamvent
   Harbour's second crop plot hung 1.4 m off the hillside, and a big snowy rock on Stormworks sat in the zipline's rope;
   the ground is levelled and the rope's path cleared. A bamboo on Tracker's Rise and a snowy pine on Whiteout Reach
-  stood with their feet in the air; they are gone (islands made from the recipes; library copies with the next library
-  update).
+  stood with their feet in the air; they are gone (islands made from the recipes; the library copies are already
+  updated).
 - **Fixed: Check's "partly in the air" for pieces hung under a floor** (island makers): a thin wall or beam whose top
   is against a built floor's underside, like Colossus of the Strait's stone ribs under its chest floor, no longer
   counts as floating.
@@ -51,7 +51,7 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   steps (one more link of a floor's support chain) are no longer said to float.
 - **Fixed: two catch quests could get stuck** (players): Sundown Canyons' three llamas and Tiki Lagoon's two goats never
   came back, so one killed instead of netted left the quest one short for good. They now grow back after the world's
-  regrow days, like other islands' animals (islands made from the recipes; library copies with the next library update).
+  regrow days, like other islands' animals (islands made from the recipes; the library copies are already updated).
 - **Fixed: Shuttlewreck Reef's cave hill spread out over the sea** (players): the cave rock's hill reached far out over
   the water and the depot pit, so you could stand on the sea there and the dive to the depot chest and the clerk's note
   was hard to find. The hill is now kept round the cave, as on the other Sunken Kingdom islands.
