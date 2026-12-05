@@ -9,6 +9,12 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 
 ---
 
+## 3.6.3 - not released yet
+
+- **Level up system with other mods:** EXP stayed at 0/75 when another mod replaces Raft's hit code (Custom Weapon Damage
+  does: its copy of the hit always skips Raft's own, and with it the mod's EXP count). Hits now give EXP and get the Damage
+  stat also then, counted where the damage lands on the monster.
+
 ## 3.6.2 - 2026-12-04
 
 - **New: studded leather armour** (Extra upgrades): a studded leather helmet, armor and greaves, learned at the upgrade

@@ -19,6 +19,53 @@ namespace DynamicIslands
 	/// the editor's toughness presets and the randomizer's alphas, very high levels, and a kill of every monster kind.</summary>
 	public static partial class DevTests
 	{
+		#region 12-05 - another mod skips Raft's DamageEntity
+
+		[ConsoleCommand(name: "CILevelOtherMod", docs: "Dev, in game (host): EXP with another mod that replaces Network_Host.DamageEntity (as Custom Weapon Damage does: a prefix at the default priority that calls entity.Damage itself and returns false, which made Harmony skip LevelDamagePatch - a player's EXP stayed 0/75). CILevelWeapons runs first as it is (the fallback LevelDamageFallbackPatch unused), then again with such a prefix patched in: every weapon's hit still has the Damage stat and gives EXP, through the fallback. The prefix is taken out after")]
+		public static void LevelOtherModCommand() { StartTest(LevelOtherModRoutine()); }
+
+		const string OtherModHarmonyId = "ci.levelothermod";
+
+		static IEnumerator LevelOtherModRoutine()
+		{
+			if (!Raft_Network.IsHost || RAPI.GetLocalPlayer() == null) { Fail("level other mod: run in a world, as the host"); yield break; }
+			bool ok = true;
+			int used = LevelDamageFallbackPatch.Used;
+			Log("level other mod: 1. no other mod");
+			yield return LevelWeaponsRoutine();
+			Check(ref ok, LevelDamageFallbackPatch.Used == used, "without another mod the fallback is not used (" + (LevelDamageFallbackPatch.Used - used) + " hit(s))");
+			Harmony other = new Harmony(OtherModHarmonyId);
+			try
+			{
+				other.Patch(AccessTools.Method(typeof(Network_Host), "DamageEntity"), new HarmonyMethod(AccessTools.Method(typeof(DevTests), "OtherModDamagePrefix")));
+				Log("level other mod: 2. with a prefix that replaces DamageEntity");
+				used = LevelDamageFallbackPatch.Used;
+				otherModHits = 0;
+				yield return LevelWeaponsRoutine();
+				Check(ref ok, otherModHits > 0, "the other mod's prefix took " + otherModHits + " hit(s)");
+				Check(ref ok, LevelDamageFallbackPatch.Used > used, "the fallback counted " + (LevelDamageFallbackPatch.Used - used) + " hit(s) (LevelDamagePatch was skipped)");
+			}
+			finally { other.UnpatchAll(OtherModHarmonyId); }
+			if (ok) Log("PASS: level other mod"); else Fail("level other mod");
+		}
+
+		static int otherModHits;
+
+		// (as Custom Weapon Damage 12-05: its own copy of DamageEntity - the host damages the entity, then Raft's message - and false)
+		static bool OtherModDamagePrefix(Network_Entity entity, float damage, Vector3 hitPoint, Vector3 hitNormal, EntityType damageInflictorEntityType, SO_Buff buffAsset)
+		{
+			if (entity == null || !Raft_Network.IsHost) return true;
+			otherModHits++;
+			float num = damage;
+			SO_GameModeValue mode = GameModeValueManager.GetCurrentGameModeValue();
+			if (damageInflictorEntityType == EntityType.Player && entity.entityType == EntityType.Enemy && mode != null && mode.playerSpecificVariables != null)
+				num = mode.playerSpecificVariables.negateOutgoingPlayerDamage ? 0f : num * mode.playerSpecificVariables.outgoingDamageMultiplierPVE;
+			entity.Damage(num, hitPoint, hitNormal, damageInflictorEntityType, true, buffAsset);
+			return false;
+		}
+
+		#endregion
+
 		#region IL3 - hits that give no EXP
 
 		[ConsoleCommand(name: "CILevelNoXpHits", docs: "Dev, in game (host): no EXP from what isn't a player's hit (IL3) - on level island warthogs every other EntityType (None, Enemy, FallDamage, Environment: poison and other ticks without a hit transform, fire, falls, the world) takes health maybe but gives no EXP and no kill, also a hit that kills; a real poison buff, a poison tick, a bite, a fall and fire on the player give none; one hit with EntityType.Player is the control and does give EXP. The record is put back after")]

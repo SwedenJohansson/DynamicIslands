@@ -1039,6 +1039,16 @@ namespace DynamicIslands.Editor
 		[HarmonyPriority(Priority.Last)]
 		static void Prefix(Network_Entity entity, ref float damage, EntityType damageInflictorEntityType)
 		{
+			Seen = true;
+			Apply(entity, ref damage, damageInflictorEntityType, true);
+		}
+
+		/// <summary>This DamageEntity call's hit was looked at (here, or by LevelDamageFallbackPatch).</summary>
+		internal static bool Seen;
+
+		/// <summary>The Damage stat and the EXP of a hit; withMode: Raft's game mode is still to change the damage.</summary>
+		internal static void Apply(Network_Entity entity, ref float damage, EntityType damageInflictorEntityType, bool withMode)
+		{
 			try
 			{
 				if (!(PlayerLevels.On || DailyQuest.On) || entity == null || entity.entityType != EntityType.Enemy) return; // (Factor is 1 with levels off)
@@ -1054,7 +1064,7 @@ namespace DynamicIslands.Editor
 				damage *= PlayerLevels.Factor(LevelRules.Damage);
 				// What Raft does to it next (DamageEntity): a mode that takes players' damage away makes it 0 (none of Raft's own
 				// does; never on an island creature - IslandCreatureHitPatch), the mode's PvE multiplier scales it (Hard x0.8)
-				SO_GameModeValue mode = GameModeValueManager.GetCurrentGameModeValue();
+				SO_GameModeValue mode = withMode ? GameModeValueManager.GetCurrentGameModeValue() : null;
 				float dealt = damage;
 				if (mode != null && mode.playerSpecificVariables != null)
 				{
@@ -1064,6 +1074,50 @@ namespace DynamicIslands.Editor
 				if (!entity.IsInvurnerable) PlayerLevels.OnHit(entity, dealt);
 			}
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Levels (hit): " + e.Message); }
+		}
+	}
+
+	/// <summary>
+	/// 12-05 (a player on 3.6.1 with other mods: EXP stayed 0/75): another mod's prefix on Network_Host.DamageEntity that
+	/// returns false (Custom Weapon Damage puts its own copy of the method there and always does) makes Harmony 2 skip the
+	/// prefixes after it that have a ref argument - LevelDamagePatch (last) never ran, no hit gave EXP. This one runs first
+	/// and marks that a DamageEntity call is going on; the Finalizer always runs.
+	/// </summary>
+	[HarmonyPatch(typeof(Network_Host), "DamageEntity")]
+	static class LevelDamageGuardPatch
+	{
+		internal static int Depth;
+
+		[HarmonyPriority(Priority.First)]
+		static void Prefix(out bool __state) { __state = LevelDamagePatch.Seen; LevelDamagePatch.Seen = false; Depth++; }
+
+		static Exception Finalizer(Exception __exception, bool __state) { Depth--; LevelDamagePatch.Seen = __state; return __exception; }
+	}
+
+	/// <summary>
+	/// The hit's monster takes the damage (Network_Entity.Damage, called by Raft's DamageEntity on the host, and by a mod's
+	/// copy of it) inside a DamageEntity call whose LevelDamagePatch was skipped: the Damage stat and the EXP are done here.
+	/// The damage is the one really dealt (Raft's game mode already in it).
+	/// </summary>
+	[HarmonyPatch(typeof(Network_Entity), "Damage")]
+	static class LevelDamageFallbackPatch
+	{
+		/// <summary>Hits handled here (tests).</summary>
+		public static int Used;
+		static bool told;
+
+		static void Prefix(Network_Entity __instance, ref float __0, EntityType __3)
+		{
+			try
+			{
+				if (LevelDamageGuardPatch.Depth <= 0 || LevelDamagePatch.Seen) return;
+				LevelDamagePatch.Seen = true;
+				if (!(PlayerLevels.On || DailyQuest.On) || !Raft_Network.IsHost) return;
+				Used++;
+				if (!told) { told = true; Debug.Log("[CUSTOM ISLANDS] Levels: another mod skips the hit code (Network_Host.DamageEntity); EXP is counted where the damage lands"); }
+				LevelDamagePatch.Apply(__instance, ref __0, __3, false);
+			}
+			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Levels (hit, fallback): " + e.Message); }
 		}
 	}
 
