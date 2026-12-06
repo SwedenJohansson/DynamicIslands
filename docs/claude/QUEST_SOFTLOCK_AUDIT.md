@@ -22,6 +22,9 @@ recipe review (SL1-SL14, the 3.5.1 library) plus Raft tests through the queue (T
 - 12-03 (branch xitem1203, `SpareKeys.cs`): locks wanting a story item only another island gives (Hadal Commons
   wardencage, Hightide Harbor storescage, Triangulation Rocks surveykennel, Whiteout Reach strongdoor; CIQuestNeeds'
   SPARE lines, MISSING before 12-03) get a spare in the next chest or by the lock; QuestSkip hands over the target's lock-chain items.
+- 12-06 (3.6.3, player): a library install's T8 story id rename (`<id>-<pack id>`) left survivor cages' bare
+  `survivor.key` on the old id - the cage never opened (Hollins Cannery's Pim). `RenameRefs` now renames it;
+  `FixRenamedCageKeys` (on read) fixes installed islands. Test CICageKeyRename.
 - 12-03 sl1203: CIQuestNeeds' Frostgold Creek (15 nugget, 5 given), The Stalker's Hollow (9 sk_crest, 1 given) and
   Utopia Remade (three keys taken twice) flags were check false positives, no island change: one `obj.name` with the
   same check and event is now one lock (its takes counted once), and a lock the rest of a saved plan fills up is a

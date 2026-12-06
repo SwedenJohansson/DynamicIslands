@@ -170,6 +170,42 @@ namespace DynamicIslands.Editor
 					x => { string to; return map.TryGetValue(x.Groups[1].Value, out to) ? Prefix + to : x.Value; }, System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 				if (nv != v) { props[k] = nv; changed = true; }
 			}
+			// (a survivor cage's key may be a bare id - recipes write "survivor.key=cagekey": a library install that gave the
+			// pack's "cagekey" an id of its own left the cage asking for the old one, which no island gave - Hollins Cannery's
+			// Pim stayed locked with the key in the journal, player 12-06)
+			string key, newKey;
+			if (props.TryGetValue(Survivors.KeyProp, out key) && key != null && !IsStory(key) && map.TryGetValue(key.Trim(), out newKey))
+			{
+				props[Survivors.KeyProp] = newKey;
+				changed = true;
+			}
+			return changed;
+		}
+
+		/// <summary>
+		/// A survivor cage whose bare key id its island doesn't define, while the island defines exactly one "&lt;id&gt;-..." -
+		/// an island installed from the library before 3.6.3 that had its story ids renamed (RenameIds) but not its cages'
+		/// keys: the cage asks for the renamed one. Done when the file is read, so islands already installed open again.
+		/// True when a cage changed.
+		/// </summary>
+		public static bool FixRenamedCageKeys(IslandFile f)
+		{
+			if (f == null || f.Props == null || f.Objects == null) return false;
+			List<string> ids = null;
+			bool changed = false;
+			foreach (IslandObject o in f.Objects)
+			{
+				string key;
+				if (o.Props == null || !o.Props.TryGetValue(Survivors.KeyProp, out key) || key == null) continue;
+				string id = IdOf(key);
+				if (id.Length == 0) continue;
+				if (ids == null) ids = Of(f.Props).Select(d => d.Id).ToList();
+				if (ids.Any(x => x.Equals(id, StringComparison.OrdinalIgnoreCase))) continue;
+				List<string> renamed = ids.Where(x => x.StartsWith(id + "-", StringComparison.OrdinalIgnoreCase)).ToList();
+				if (renamed.Count != 1) continue;
+				o.Props[Survivors.KeyProp] = IsStory(key) ? Ref(renamed[0]) : renamed[0];
+				changed = true;
+			}
 			return changed;
 		}
 

@@ -346,6 +346,7 @@ namespace DynamicIslands.Editor
 						SeaGrass.Read(island);
 					}
 					StableIds.ReadTail(island);
+					StoryItems.FixRenamedCageKeys(island);
 					return island;
 				}
 			}

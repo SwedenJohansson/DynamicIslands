@@ -21,6 +21,14 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Crane Yard, "Lights On":** just outside the blasting tunnel's mouth, going left, a slot between the heap's rock and
   the mouth wall let you walk inside the heap and see out through the rock. A rock now fills it; the way in is as wide as
   before, and the quest's test walks into that cheek and must be stopped.
+- **Survivor cages from the library ("The cage is locked. It needs CAGEKEY"):** when a library pack's story item had to
+  get an id of its own (another installed pack used the same id), its survivor cages kept asking for the old id, so the
+  key in the journal did not open them - Hollins Cannery's Pim (The Lullaby Frequency) among others. Cages now follow the
+  new id, and islands installed before are fixed when they load: no reinstall needed.
+- **Bear den caves (ar_cave), gap beside the way in:** beside a lone den's arch the hill's skin hung 1-3 m over the
+  sand with no wall under it, so you could walk into a pocket under the hill and see light under it (Crane Yard, Hollins
+  Cannery and 97 more of the 109 cave islands). The skin there now comes down to the floor; fixed when an island loads,
+  no reinstall needed. A new test walks along every den's wall both ways.
 
 ## 3.6.2 - 2026-12-04
 

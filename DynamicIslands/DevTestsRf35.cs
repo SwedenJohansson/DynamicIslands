@@ -315,6 +315,84 @@ namespace DynamicIslands
 			if (ok) Log("PASS: rf survivor shot"); else Fail("rf survivor shot");
 		}
 
+		const string RfRenIsland = "cirfcagerename", RfRenOld = "cirfcagekey", RfRenNew = "cirfcagekey-the-lullaby-frequency", RfRenName = "Cage key (rusted)";
+
+		/// <summary>A cage island as a library install before 3.6.3 left it: the story item renamed, the cage's bare key not.</summary>
+		static IslandFile RfRenFile(string defId, string cageKey)
+		{
+			IslandFile f = ScIsland(RfRenIsland, "Cage key rename test");
+			f.Props[StoryItems.Key] = defId + "|" + RfRenName + "|Placeable_Lantern_Metal|A rusted key on a wire ring.";
+			Vector3 at = ScDry(f, Vector2.zero, 7);
+			f.Objects.Add(ScObj(Survivors.CageObject, at, Survivors.IdProp, RfSurvId, Survivors.NameProp, RfSurvName, Survivors.KeyProp, cageKey));
+			return f;
+		}
+
+		static string RfRenCageKey(IslandFile f)
+		{
+			IslandObject o = f.Objects.FirstOrDefault(x => x.Props != null && x.Props.ContainsKey(Survivors.KeyProp));
+			return o != null ? o.Props[Survivors.KeyProp] : null;
+		}
+
+		[ConsoleCommand(name: "CICageKeyRename", docs: "Dev, in game (host): a pack's story item renamed on install (T8) takes its survivor cages' keys along, bare ids too (recipes write survivor.key=<id>); an island installed before that (cage asks for the old id) is fixed when read: the cage names the item and opens with it by a player's E (Hollins Cannery's Pim, player 12-06)")]
+		public static void RfCageKeyRenameCommand(string[] args) { StartTest(RfCageKeyRenameRoutine()); }
+
+		static IEnumerator RfCageKeyRenameRoutine()
+		{
+			string where = GwWhere("cage key rename");
+			if (where != null) { Fail(where); yield break; }
+			bool ok = true;
+			var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { { RfRenOld, RfRenNew } };
+
+			// The install's rename: bare and "story:" cage keys follow, with the definition and the loot
+			IslandFile a = RfRenFile(RfRenOld, RfRenOld);
+			a.Objects.Add(ScObj("Loot_ChestSmall", Vector3.zero, "loot.items", "story:" + RfRenOld + "*1;Rope*2"));
+			Check(ref ok, StoryItems.RenameIds(a, map) && RfRenCageKey(a) == RfRenNew && StoryItems.Of(a.Props).Single().Id == RfRenNew
+				&& a.Objects.Any(o => o.Props != null && ObjectProps.Get(o.Props, "loot.items") == "story:" + RfRenNew + "*1;Rope*2"), "install rename: a bare cage key follows the story item (" + RfRenCageKey(a) + ")");
+			IslandFile b = RfRenFile(RfRenOld, StoryItems.Ref(RfRenOld));
+			Check(ref ok, StoryItems.RenameIds(b, map) && RfRenCageKey(b) == StoryItems.Ref(RfRenNew), "install rename: a story: cage key follows (" + RfRenCageKey(b) + ")");
+
+			// Islands installed before: fixed when read; left alone when the id is defined, or the rename isn't clear
+			IslandFile c0 = RfRenFile(RfRenNew, RfRenOld);
+			Check(ref ok, StoryItems.FixRenamedCageKeys(c0) && RfRenCageKey(c0) == RfRenNew, "an old install's cage asks for the renamed key (" + RfRenCageKey(c0) + ")");
+			IslandFile c1 = RfRenFile(RfRenOld, RfRenOld);
+			Check(ref ok, !StoryItems.FixRenamedCageKeys(c1) && RfRenCageKey(c1) == RfRenOld, "a cage whose key the island defines is left alone");
+			IslandFile c2 = RfRenFile(RfRenOld + "-a", RfRenOld);
+			c2.Props[StoryItems.Key] += "\n" + RfRenOld + "-b|Other key||";
+			Check(ref ok, !StoryItems.FixRenamedCageKeys(c2) && RfRenCageKey(c2) == RfRenOld, "two candidates: left alone");
+
+			// Live: the old install's file, saved and spawned as a world does - the player's E opens the cage with the journal's key
+			var g = new GwIsland();
+			yield return EnsureAlive();
+			yield return PlaceableCatalog.EnsureLoaded(new List<string> { Survivors.CageObject });
+			Survivors.Clear();
+			Action keys0 = () => { int h = StoryBook.Count(RfRenNew); if (h > 0) StoryBook.Take(RfRenNew, h); h = StoryBook.Count(RfRenOld); if (h > 0) StoryBook.Take(RfRenOld, h); };
+			keys0();
+			yield return GwSpawnFile(g, RfRenFile(RfRenNew, RfRenOld), RfRenIsland);
+			IslandWorldState.Entry e = g.E;
+			if (e == null) yield break;
+			try
+			{
+				SurvivorCage cage = RfCage(e);
+				if (cage == null) { Fail("cage key rename: no cage"); yield break; }
+				yield return new WaitForSeconds(1f);
+				Check(ref ok, cage.Key == RfRenNew, "the spawned cage asks for " + cage.Key);
+				Check(ref ok, StoryItems.Label(cage.Key) == RfRenName, "the locked text names the item: " + StoryItems.Label(cage.Key));
+				PutPlayerNear(cage.transform);
+				Check(ref ok, !cage.Use() && !cage.IsOpen, "without the key it stays locked");
+				StoryBook.Give(RfRenNew, 1, e);
+				yield return new WaitForSeconds(0.3f);
+				// (the locked try above may have laid a spare key too - SpareKeys: the test island gives none)
+				int held = StoryBook.Count(RfRenNew);
+				Check(ref ok, held >= 1, "the journal holds " + RfRenName + " x" + held);
+				bool used = cage.Use();
+				yield return new WaitForSeconds(1f);
+				Check(ref ok, used && cage.IsOpen && ContentState.IsUsed(e, cage.KeyOf()) && StoryBook.Count(RfRenNew) == held - 1, "with the journal's key the cage opens (one key used up)");
+				yield return EnsureAlive();
+			}
+			finally { GwDrop(g, RfRenIsland); Survivors.Clear(); keys0(); }
+			if (ok) Log("PASS: cage key rename"); else Fail("cage key rename");
+		}
+
 		#endregion
 
 		#region Boss phases (RF5)
