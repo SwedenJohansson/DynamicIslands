@@ -15,6 +15,14 @@ read Foreman's whiteboard
 expect step 1
 
 # DEEP 10-25: the crane operator's tunnel in the spoil heap, his cache under the hatch
+# 12-06 player report: left (east) from the mouth there was a slot into the heap; a rock fills it now.
+# Going left from just outside the mouth must stop at the rock, not reach the hollow under the heap.
+walk -25 -15 to -19 -15 blocked
+walk -25 -14.8 to -19 -14.8 blocked
+walk -25 -15.5 to -19 -15.5 blocked
+walk -25 -14.5 to -19 -14.5 blocked
+# the way in stays open past the rock
+walk -23 -10 to -23 -22
 zone blastcave
 expect step 2
 read Crane operator Ben Okafor's note

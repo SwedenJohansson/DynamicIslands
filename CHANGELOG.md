@@ -18,6 +18,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   the only way in, so the keycard reader and the safe could not be reached. The seabed there is now 7 m down, the vault
   has a second broken window on its east side, and the quest's test swims the whole way in and out. Also in the library's
   The Long Voyage (version 16).
+- **Crane Yard, "Lights On":** just outside the blasting tunnel's mouth, going left, a slot between the heap's rock and
+  the mouth wall let you walk inside the heap and see out through the rock. A rock now fills it; the way in is as wide as
+  before, and the quest's test walks into that cheek and must be stopped.
 
 ## 3.6.2 - 2026-12-04
 
