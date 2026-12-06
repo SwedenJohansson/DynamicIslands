@@ -22,13 +22,30 @@ climb 23.2 -4.62 h=0.6
 expect stand 24 0 h=3.55
 walk 24 2 to 24 10 h=4.5
 
-# The flooded floor below: the security locker and its keycard; the vault's reader and shutter; the safe
-openat 21.5 -3.5
+
+# The flooded floor below (12-06: swum, no teleport): in through the broken window in its left wall, the security locker
+swim 19 0 -0.5 to 19.5 0 -1.5 to 22.5 0 -1.5 to 22.5 -2.4 -1.5
+reach Security locker
+open Security locker
 expect story wharf-keycard 1
 expect step 4
-use reader
+
+# Out again and down to the vault's broken front window under the wharf (a player report 12-06, 3.6.2: the islet's sand
+# bank had buried it); in, the reader, the shutter, the safe
+swim 22.5 0 -1.5 to 19.5 0 -1.5 to 19.5 0 -4.5 to 20.5 -3 -4.5 to 21 -9.5 -4.5 to 23.7 -9.5 -4.5 to 23.7 -3 -4.5 to 26.2 -1.2 -4.5
+picture mw_reader 24.5 -3.8 -3.5 26.8 -4.1 -0.2
+use reader stay
 expect message beeps green
 expect story wharf-keycard 0
+wait 2.5
+swim 26.2 -1.2 -4.5 to 25.8 1.6 -4.5
+reach Mayor's safe
 open Mayor's safe
 expect item Placeable_Painting_Tangaroa_2 1
 expect done
+
+# Back out to the sea: through the front window, and once more in and out through the broken window on the east side
+swim 25.8 1.6 -4.5 to 26 -2 -4.5 to 23.7 -3 -4.5 to 23.7 -9.5 -4.5 to 23.7 -9.5 -0.6
+swim 31 -3 -4.5 to 25.5 -3 -4.5 to 31 -3 -4.5
+picture mw_vaultfront 23.7 -1.2 -12 23.3 -4.5 -4.4
+picture mw_vaulteast 32 -4 -3 27.3 -4.2 -2.9

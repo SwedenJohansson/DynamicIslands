@@ -14,6 +14,10 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Level up system with other mods:** EXP stayed at 0/75 when another mod replaces Raft's hit code (Custom Weapon Damage
   does: its copy of the hit always skips Raft's own, and with it the mod's EXP count). Hits now give EXP and get the Damage
   stat also then, counted where the damage lands on the monster.
+- **Mayor's Wharf, "The Mayor's Safe":** the islet's sand bank buried the vault's broken front window under the wharf,
+  the only way in, so the keycard reader and the safe could not be reached. The seabed there is now 7 m down, the vault
+  has a second broken window on its east side, and the quest's test swims the whole way in and out. Also in the library's
+  The Long Voyage (version 16).
 
 ## 3.6.2 - 2026-12-04
 

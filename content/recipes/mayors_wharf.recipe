@@ -20,12 +20,16 @@ generate
 brush lower at 26 4 r=16 s=10 frames=12
 brush lower at 22 18 r=10 s=10 frames=8
 brush smooth at 24 6 r=18 s=6 frames=10
+# (the islet's sand bank rose to 2-3 m under the sea in front of City Hall and into its vault floor: the vault's broken
+# front window, the only way in, was buried - a player report 12-06, 3.6.2. The seabed under and before it 7 m down)
+brush flatten from 24 -10 to 24 4 r=6 s=20 frames=80 h=-7
 clear at 24 6 r=14
 
 # --- City Hall: three storeys of Raft's tower pieces from the vault (5.5 m down) to the office (0.5 m up), a roof ---
 push at 27 0 h=-5.5
 call rt_legs d=6
-call rt_storey f1=RT_WallWindowBroken r2=RT_WallWindow1
+# (r1 broken too, 12-06: a second way into the vault's front room, from the open sea east of it)
+call rt_storey f1=RT_WallWindowBroken r1=RT_WallWindowBroken r2=RT_WallWindow1
 place RT_Wall1 - at -3 0
 place Block_Wall_Tier3 shutter1 at -2.2 0 yaw=0
 place Block_Wall_Tier3 shutter2 at -0.7 0 yaw=0
@@ -164,7 +168,7 @@ step reach|wharf|1|Make for City Hall standing in the sea and tie up at the mayo
 step kill|Tangaroa rat|3|Clear the rats out of the mayor's office
 step read|Mayor's memo|1|Read the memo on the mayor's desk
 step collect|story:wharf-keycard|1|Swim down to level 1 and take the spare keycard from Darnell's locker
-step open|Mayor's safe|1|Open the mayor's safe in the vault
+step open|Mayor's safe|1|Swim into the vault through a broken window under the wharf, swipe the keycard at its reader and open the mayor's safe
 quest done=The founders' charter is safe with you. The floating towns are out there somewhere.
 quest reward=Rope*4;Hinge*2
 
