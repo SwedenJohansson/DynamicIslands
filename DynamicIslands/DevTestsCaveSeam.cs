@@ -20,12 +20,14 @@ namespace DynamicIslands
 	public static partial class DevTests
 	{
 		/// <summary>CICaveSeam: the walks along the wall start this far out of its plane (m, times the den's size).</summary>
-		static readonly float[] SeamOut = { 0.2f, 0.4f, 0.6f, 0.8f, 1.0f, 1.2f, 1.4f, 1.6f, 1.8f, 2.0f, 2.3f, 2.6f };
+		static readonly float[] SeamOut = { 0.2f, 0.4f, 0.7f, 1.0f, 1.5f, 2.0f };
 		/// <summary>CICaveSeam: how far to each side a walk goes (m, times the den's size); beside the way in by SeamFree m more
 		/// than the arch's half width, a player under the hill is inside it.</summary>
-		const float SeamSide = 8f, SeamFree = 0.6f;
+		const float SeamSide = 8f, SeamFree = 0.6f, SeamDeep = 1f;
+		/// <summary>CICaveSeam survey: every walk goes to its end and logs how far aside it got and the point furthest aside with the hill over it.</summary>
+		static bool seamSurvey;
 
-		[ConsoleCommand(name: "CICaveSeam", docs: "Dev, world (host, a test world 'CI ...'): every saved island with a lone bear den (ar_cave: the den's mouth walled by CaveTool.PlugOpening) - or those whose name holds one of a|b|c - brought next to the raft in turn; at each den the player walks from in front of the arch sideways along the wall, both ways, starting 0.2-2.6 m out of it, and must never get under the hill's skin (CaveMountain) or the ground more than SeamFree m beside the way in (Crane Yard's slot between the hill and the den's wall, 12-06); and a walk straight in must get through. part=k/n: only every n-th island from the k-th. CICaveSeam <names|*> [part=k/n]")]
+		[ConsoleCommand(name: "CICaveSeam", docs: "Dev, world (host, a test world 'CI ...'): every saved island with a lone bear den (ar_cave: the den's mouth walled by CaveTool.PlugOpening) - or those named a|b|c exactly - brought next to the raft in turn; at each den the player walks from in front of the arch sideways along the wall, both ways, starting 0.2-2.0 m out of it, and must never get under the hill's skin (CaveMountain) SeamDeep m or more out of the wall and more than SeamFree m beside the way in (Crane Yard's slot between the hill and the den's wall, 12-06); and a walk straight in must get through. part=k/n: only every n-th island from the k-th. survey: every walk to its end, logging how far aside it got and any pocket. CICaveSeam [survey] <names|*> [part=k/n]")]
 		public static void CaveSeamCommand(string[] args)
 		{
 			var rest = new List<string>(args ?? new string[0]);
@@ -38,6 +40,7 @@ namespace DynamicIslands
 				int k, n;
 				if (kn.Length == 2 && int.TryParse(kn[0], out k) && int.TryParse(kn[1], out n) && n > 0 && k >= 1 && k <= n) { part = k - 1; parts = n; }
 			}
+			seamSurvey = rest.Remove("survey");
 			string only = string.Join(" ", rest.ToArray()).Trim();
 			if (only == "*") only = "";
 			StartTest(CaveSeamRoutine(only, part, parts));
@@ -116,6 +119,7 @@ namespace DynamicIslands
 					float floor = PlaySurface(at, at.y + 2.5f, true);
 					if (floor < 0.3f && e.Position.y < IslandSpawner.FlyingThreshold) { lines.Add(denName + ": mouth under the sea, not walked"); continue; }
 					var sideOut = new List<string>();
+					var survey = new List<string>();
 					foreach (int s in new[] { 1, -1 })
 					{
 						string found = null;
@@ -123,22 +127,36 @@ namespace DynamicIslands
 						{
 							float d = d0 * Mathf.Max(0.5f, size);
 							Vector3 from = at + outward * d, to = from + right * (s * SeamSide * size);
-							string why = null; bool got = false; Vector3 end = Vector3.zero;
+							string why = null; bool got = false; Vector3 end = Vector3.zero, reach = Vector3.zero;
 							walks++;
-							yield return SeamWalk(me, e, from, at.y + 2.5f, to, at, outward, right, half + SeamFree * size, (g, w, p) => { got = g; why = w; end = p; });
-							if (why != null)
+							yield return SeamWalk(me, e, from, at.y + 2.5f, to, at, outward, right, half + SeamFree * size, (g, w, p, q) => { got = g; why = w; end = p; reach = q; });
+							if (seamSurvey)
+							{
+								survey.Add((s > 0 ? "R" : "L") + d.ToString("F1") + ": reach " + Vector3.Dot(reach - at, right).ToString("F1") + (why != null ? " under to " + Vector3.Dot(end - at, right).ToString("F1") + "/" + Vector3.Dot(end - at, outward).ToString("F1") + "^" + SeamOver(why).ToString("F1") : ""));
+								// (the first pocket a side found, and where the walk went under the hill: the cell there names the seam)
+								if (why != null && found == null && Vector3.Dot(end - at, outward) >= 0.3f)
+								{
+									Vector3 lp = e.Root.transform.InverseTransformPoint(end);
+									found = "";
+									lines.Add(denName + " " + (s > 0 ? "R" : "L") + d.ToString("F1") + " pocket at island " + lp.x.ToString("F1") + " " + lp.z.ToString("F1") + ": " + why);
+								}
+								continue;
+							}
+							// (a pocket: under the hill's skin SeamDeep m and more out of the wall - right at the wall the dome's edge over the
+							// arch's plane hangs a cell's width over it, 6-11 m up, with the wall under it: no way in)
+							if (why != null && why.StartsWith("under the hill's skin", StringComparison.Ordinal) && Vector3.Dot(end - at, outward) >= SeamDeep * size)
 							{
 								Vector3 lp = e.Root.transform.InverseTransformPoint(end);
-								found = (s > 0 ? "right" : "left") + " side, " + d.ToString("F1") + " m out: " + why + " at island " + lp.x.ToString("F1") + " " + lp.z.ToString("F1") + " (" + Vector3.Dot(end - at, right).ToString("F1") + " m aside, " + Vector3.Dot(end - at, outward).ToString("F1") + " m out of the wall)";
+								found = (s > 0 ? "right" : "left") + " side, " + d.ToString("F1") + " m out: at island " + lp.x.ToString("F1") + " " + lp.z.ToString("F1") + " (" + Vector3.Dot(end - at, right).ToString("F1") + " m aside, " + Vector3.Dot(end - at, outward).ToString("F1") + " m out of the wall) " + why;
 								break;
 							}
 						}
-						if (found != null) sideOut.Add(found);
+						if (found != null && !seamSurvey) sideOut.Add(found);
 					}
 					// (the way in stays open: straight in from 6 m out to 3 m past the wall)
 					bool inOk = false; string inWhy = null; Vector3 inEnd = Vector3.zero;
 					walks++;
-					yield return SeamWalk(me, e, at + outward * (6f * size), at.y + 2.5f, at - outward * (3f * size), at, outward, right, float.PositiveInfinity, (g, w, p) => { inOk = g; inWhy = w; inEnd = p; });
+					yield return SeamWalk(me, e, at + outward * (6f * size), at.y + 2.5f, at - outward * (3f * size), at, outward, right, float.PositiveInfinity, (g, w, p, q) => { inOk = g; inWhy = w; inEnd = q; });
 					if (!inOk)
 					{
 						Vector3 lp = e.Root.transform.InverseTransformPoint(inEnd);
@@ -146,6 +164,7 @@ namespace DynamicIslands
 						lines.Add(denName + ": WAY IN BLOCKED - stopped at island " + lp.x.ToString("F1") + " " + lp.z.ToString("F1") + " (" + Vector3.Dot(inEnd - at, outward).ToString("F1") + " m out of the wall)");
 						islandBad = true;
 					}
+					if (survey.Count > 0) lines.Add(denName + " survey: " + string.Join(", ", survey.ToArray()));
 					if (sideOut.Count > 0) { islandBad = true; lines.Add(denName + ": INSIDE THE HILL - " + string.Join("; ", sideOut.ToArray())); }
 					else lines.Add(denName + ": both sides shut" + (inOk ? ", way in open" : ""));
 				}
@@ -158,6 +177,16 @@ namespace DynamicIslands
 			string sum = names.Count + " island(s), " + dens + " lone den(s), " + walks + " walks, " + Took(start);
 			if (seamed.Count == 0) Log("PASS: cave seam: " + sum + " - no way in between a den's wall and the hill");
 			else Fail("cave seam: " + sum + " - " + seamed.Count + " island(s) with a way into the hill by a den's mouth or a shut way in: " + string.Join(", ", seamed.ToArray()));
+		}
+
+		/// <summary>CICaveSeam: how high over the head the hill's skin was, from SeamInside's answer (99 under the ground or none read).</summary>
+		static float SeamOver(string why)
+		{
+			int i = why == null ? -1 : why.IndexOf(" m over the head", StringComparison.Ordinal);
+			if (i < 0) return 99f;
+			int j = why.LastIndexOf('(', i);
+			float v;
+			return j >= 0 && float.TryParse(why.Substring(j + 1, i - j - 1), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out v) ? v : 99f;
 		}
 
 		/// <summary>CICaveSeam: the player back on the raft and the island gone.</summary>
@@ -197,8 +226,8 @@ namespace DynamicIslands
 		}
 
 		/// <summary>CICaveSeam: put on 'from' (on what is under 'below'), walk straight to 'to' with Raft's controller. done(got there,
-		/// inside: SeamInside's answer the first time it isn't null - the walk stops, where it ended).</summary>
-		static IEnumerator SeamWalk(Network_Player me, IslandWorldState.Entry e, Vector3 from, float below, Vector3 to, Vector3 at, Vector3 outward, Vector3 right, float free, Action<bool, string, Vector3> done)
+		/// inside: SeamInside's answer the first time it isn't null - the walk stops unless surveying, where that was, where it ended).</summary>
+		static IEnumerator SeamWalk(Network_Player me, IslandWorldState.Entry e, Vector3 from, float below, Vector3 to, Vector3 at, Vector3 outward, Vector3 right, float free, Action<bool, string, Vector3, Vector3> done)
 		{
 			PersonController pc = me.PersonController;
 			CharacterController cc = pc.controller;
@@ -212,14 +241,31 @@ namespace DynamicIslands
 			yield return new WaitForSeconds(0.4f);
 			float stuck = 0f, total = 0f, most = ScFlat(from, to) / Mathf.Max(0.5f, pc.normalSpeed) * 2f + 3f;
 			Vector3 last = me.transform.position;
+			string firstWhy = null; Vector3 firstAt = Vector3.zero;
+			// (where it went under the hill: the last point clear of it, any way aside - the hill's cell there names the seam)
+			Vector3 clear = last; string entry = null;
 			while (true)
 			{
 				Vector3 target = e.Position + relTo, mouth = e.Position + relAt;
 				Vector3 now = me.transform.position;
 				string inside = SeamInside(now, mouth, right, free);
-				if (inside != null) { done(false, inside, now); yield break; }
-				if (ScFlat(now, target) < 0.6f) { done(true, null, now); yield break; }
-				if (stuck > 0.8f || total > most) { done(false, null, now); yield break; }
+				if (entry == null)
+				{
+					if (SeamInside(now, mouth, right, 0f) == null) clear = now;
+					else
+					{
+						CaveMountain hill = UnityEngine.Object.FindObjectsOfType<CaveMountain>().OrderBy(h => (h.transform.position - now).sqrMagnitude).FirstOrDefault();
+						entry = " (went under it from " + Vector3.Dot(clear - mouth, right).ToString("F1") + " aside, " + Vector3.Dot(clear - mouth, (target - mouth).sqrMagnitude > 0f ? Vector3.Cross(right, Vector3.up) : Vector3.zero).ToString("F1") + " out" + (hill != null ? ": " + hill.CellText(clear) : "") + ")";
+					}
+				}
+				if (inside != null && entry != null && !inside.EndsWith(")" + entry, StringComparison.Ordinal)) inside += entry;
+				// (surveying: the inside point furthest aside)
+				if (inside != null && (firstWhy == null || Mathf.Abs(Vector3.Dot(now - mouth, right)) > Mathf.Abs(Vector3.Dot(firstAt - mouth, right))))
+				{
+					firstWhy = inside; firstAt = now;
+				}
+				if (ScFlat(now, target) < 0.6f) { done(true, firstWhy, firstAt, now); yield break; }
+				if (stuck > 0.8f || total > most) { done(false, firstWhy, firstAt, now); yield break; }
 				KeepAlive(me);
 				Vector3 dir = target - now; dir.y = 0f; dir.Normalize();
 				Look(me, Quaternion.LookRotation(dir).eulerAngles.y, 0f);

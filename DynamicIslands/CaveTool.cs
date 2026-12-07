@@ -629,6 +629,22 @@ namespace DynamicIslands.Editor
 			catch (Exception x) { Debug.LogWarning("[CUSTOM ISLANDS] Walling a den's mouth failed: " + x.Message); }
 		}
 
+		/// <summary>Tests (CICaveSeam): a walled lone den's mouth in the world - the middle of its wall's plane at the arch's foot,
+		/// the way out of the den (flat), the den's right (flat), the arch's widest half width (m) and the den's size. False when
+		/// the den has no wall (PlugOpening) yet.</summary>
+		internal static bool LoneMouth(GameObject den, out Vector3 at, out Vector3 outward, out Vector3 right, out float half, out float size)
+		{
+			at = outward = right = Vector3.zero; half = size = 0f;
+			Transform plug = den != null ? den.transform.Find(PlugName) : null;
+			if (plug == null) return false;
+			size = CaveMountain.OverMeasured(den.transform, Room).x;
+			at = plug.TransformPoint(new Vector3(RoomMouth.x, RoomMouth.y - HoleBelow, RoomMax.z - 2f + PlugForward));
+			outward = Vector3.ProjectOnPlane(den.transform.forward, Vector3.up).normalized;
+			right = Vector3.Cross(Vector3.up, outward).normalized;
+			half = HoleHalf * 1.2f * 1.13f * size; // (PlugOpening's arch: ha, and archNoise's most)
+			return true;
+		}
+
 		/// <summary>
 		/// Colours a lone den's wall (PlugOpening) as the den's shell looks: Raft's big rock read as a grey-blue patch beside the
 		/// khaki shell of The Abyss's lava tube (11-05), though the two textures' mean colours are alike - the two shaders light

@@ -2082,7 +2082,10 @@ namespace DynamicIslands.Editor
 					// den's arch from the way's floor up, with no gap: no den rock stands in front of its arch to close the 2.6 m under
 					// head height, so the hill's edge hung over open air there - torn strips over the mouth, Wreckers' Cove w15U)
 					float from = lone ? wy : way + DryHead;
-					if (dry && Mathf.Min(e0.y, e.y) > from + 0.05f) Band(e0, e, from, from, e0.y, e.y, n, verts, norms, uvs, tris, origin);
+					// (a lone den's cheek beside its way in, over no roof of its own - Own unset, so not dry - had no face at all over the
+					// way's floor: the skin's edge hung 1-3 m over the sand at the arch's rim, a pocket under it beside the wall a player
+					// walked into, light showing under the hill - Crane Yard and Hollins Cannery 12-06 player reports, CICaveSeam)
+					if ((dry || (lone && CaveTry.F("lonecap", 1f) > 0f)) && Mathf.Min(e0.y, e.y) > from + 0.05f) Band(e0, e, from, from, e0.y, e.y, n, verts, norms, uvs, tris, origin);
 					// (round 4: beside a tunnel's way in, the hill's edge closed down to the way's floor with a wall facing out: the edge
 					// stood over the floor with nothing under it, and the skin's underside showed through as a dark fin beside the tunnel's
 					// mouth, seen from the sea - Utopia Remade)
