@@ -287,7 +287,10 @@ place RT_PillarThick - at 1.5 -46.5 ground
 place RT_PillarThick - at -1.5 -43.5 ground
 place RT_PillarThick - at 1.5 -43.5 ground
 place RT_Floor - at 1.6 -43.4 h=18 sx=0.53 sz=0.356
-place LandmarkLadder_6m - at 0 -46.75 ground
+# (12-08: the ladder stood 0.15 m off the deck's edge - going back down, Raft took hold of it while the climber still
+# stood on the deck, and the climb down ran into the floor (CIReach: aviary locker + notes). It now stands 0.6 m out, so
+# the climber steps off the edge onto it, facing out; its foot at the old ground height so its top stays 0.8 m over the deck)
+place LandmarkLadder_6m - at 0 -47.2 h=12 yaw=180
 place RT_Fence - at 0 -43.4 h=18.05
 place RT_Fence - at 1.5 -43.4 h=18.05
 place RT_Fence - at 1.6 -45 h=18.05 yaw=90
@@ -599,6 +602,9 @@ prop ppburrowz zone.message=The raptor burrow. Bones, a feeding trough - and a s
 info title=Primeval Park
 info author=Custom Islands
 info description=A park of giant beasts on a jungle crescent, dark since a storm blew its fuses and the staff fled: ironback boars loose from their paddock, screechers in the aviary, a leviathan in the show lagoon - and behind the great gate, the park's Queen. Bring the power back and see the whole park.
+# (the jump course's stacks: the reach grid has no hops across gaps; the play climbs them. The visitor centre's rooms: the
+# 0.95 m grid has no spot in the lobby's 1 m doorway, CIReachTrace 12-08; the play walks in through it)
+island reach.byplay=Fossil stacks;Top block;Gift shop crate;Restaurant fridge;Chief engineer's report
 island on.arrive=message||A jungle crescent round a blue bay - a dock, a welcome arch, a great grey building on a terrace, fences everywhere. Somewhere inland, something big bellows.
 
 story fuse|Park fuse|quest:Caravan_BatteryChargerPart|One of the park's three big fuses for the power house's master switch.

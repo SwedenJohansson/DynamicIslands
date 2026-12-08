@@ -36,7 +36,14 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   mouth (Primeval Park a big flat rock you climbed onto and then hit the hill over the arch, Albatross Field a boulder
   in the doorway), so the cave and the chest in it could not be reached: the tag gun (Primeval Park) and the morse key
   (Albatross Field) quest steps were stuck. The boulders are gone from the way in. Also in the library's Silver Screen
-  Seas (version 11).
+  Seas (version 12).
+- **Primeval Park's aviary:** the ladder up to the aviary deck stood with its back to the deck's edge, so going back down
+  Raft took hold of it while you still stood on the deck and you could not climb off. It now stands out past the edge,
+  facing out: you step off the deck onto it. Also in the library's Silver Screen Seas (version 12).
+- **The Floelane:** the two ladders up the wreck's hull stood out over open water, with nothing to step off onto at the
+  top - they now stand against the hull. The ice path up the big berg began half a metre out of the sea, too high to climb
+  onto from the water: it now starts under the surface. The snow van and the Frozen chest stood on the sea bed, the chest
+  under water: they now sit on a small floe of their own. Also in the library's The Frozen Horizon (version 5).
 - **Bear den caves, low doorway (The Floelane, Pendulum Isle):** in a dry den's doorway the hill's face over the arch
   came down to under 2 m over the sand, so you stuck in the doorway and could not get in: The Floelane's bear den and
   the Lookout's tally were out of reach. The face now starts a full head over the sand in every dry den's doorway;

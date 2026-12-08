@@ -77,8 +77,10 @@ place TP_SnowDrift03 - at -17 -9 ground sit yaw=60
 place Zone_Trigger hullzone at 0 9 ground y=1
 place BoatStranded sealer at 0 18 h=1.5 yaw=90 roll=-8
 # (REACH 10-29: the two ladders topped out 1 m under and 2.5 m over the tilted deck - no floor to step off: set by height)
-place LandmarkLadder_6m sealer at -2.5 12.8 h=-2.3 yaw=0
-place LandmarkLadder_6m sealer at 2.5 23.2 h=-1.5 yaw=180
+# (12-08: both stood 2-3 m out from the hull, their tops over the open gap - no floor to step off onto (CIReach). Now on the
+# raised deck's middle, up against the hull's sides; the south one 0.4 m off it, so a climber going down clears its bulge)
+place LandmarkLadder_6m sealer at -0.2 14.2 h=-2.3 yaw=0
+place LandmarkLadder_6m sealer at -0.2 21.2 h=-1.9 yaw=180
 place Loot_ChestLarge engineroom at -4.5 18 h=9 drop yaw=90
 place Placeable_SteeringWheel - at 4.5 18 h=9 drop yaw=90
 place Loot_Chest wheelhouse at 3 19 h=9 drop yaw=270
@@ -106,6 +108,10 @@ scatter VP_CoralBulb04 3 at -29.75 42.5 r=4 seed=12212 wet free=1
 scatter SeaVine3_klump 4 at 34 38.25 r=5 seed=12213 wet free=1
 scatter VP_CoralDigitate01 3 at 34 38.25 r=4 seed=12214 wet free=1
 call shallows x=0 z=0 r=81 deep=4 n=1 seed=12220
+# (12-08: the sledge wreck's floe - the snow van and the Frozen chest stood on the shallows' sloping bed at -38 -7, the chest
+# 2 m under the sea (CIReach). Now on a low floe in the deep lead, where a swimmer climbs out; made after the shallows, which
+# flatten what is made before them. CIReach now gets to the van; the chest, at the water's edge, still has no grid spot)
+brush flatten at -29 -13 r=4.5 s=20 frames=200 h=0.2
 call snowfall x=0 z=2 r=45 al=snow
 
 # --- DISCOVERIES 10-24 (optional, no quest needs them): camp + note; TP_SnowVehicle01 + chest; hatch with a chest; dirt to dig (the detector comes later); viewpoint ---
@@ -114,10 +120,10 @@ place Balboa_DecorationPrefabBase_SimpleTent - at 41.3 9.4 ground sit yaw=357
 place "Box Small" - at 36.3 9.9 ground sit
 place Note_Paper dnote at 36.3 9.9 ground y=1.6 drop yaw=20
 note dnote Sledger's note | CAMP ON THE SHELF (a note under a stone, in a round, friendly hand)\n\nTuva and Knut fed, both asleep on my feet, which is the only warm thing in the north. The ice groaned all night like an old man getting out of a chair.\nThe Kittiwake's master gave me coffee and an earful. I took their radio set "for repair" - his quotes, not mine, he did them with his fingers. They'll have it back when the Coldhold says so.\nNailed the Warden's paper up on their mast, as I was told. Halvorsen read it and spat on the deck. Good man, Halvorsen.\nThe Whale's horn sounded from the north again. No ship has a horn like that any more. Nobody says so out loud.\nOn at first light: Steamvent, then home to my goats, who have surely eaten the door.\n- O.V.
-place TP_SnowVehicle01 dvan at -38.3 -7.4 ground yaw=117
+place TP_SnowVehicle01 dvan at -28.6 -13.6 ground yaw=117
 prop dvan tint.color=#8a9aa6
 prop dvan tint.amount=0.5
-place Loot_ChestSmall dwreckchest at -42.3 -4.4 ground sit yaw=57
+place Loot_ChestSmall dwreckchest at -31 -12.2 ground sit yaw=57
 note dwreckchest Frozen chest | Frozen to an old sledge runner: wool, rope, a tin of nails.
 loot dwreckchest Wool*3;Rope*2;Nail*8
 prop dwreckchest loot.refill=0
@@ -138,7 +144,9 @@ call ar_plants_snowy x=34 z=50 r=24 seed=12231
 # (FIX-B 11-03: the berg had no way up - a spiral path from the lead by the berg's foot (26.5 19.9, at the sea) round to its
 # top (8 m from the summit, 23 m), 60 pads 0.43 m apart; cut before the ice rocks so they sit on the cut slope, the
 # NE rock (45 60, on the path) taken out: moved to 49 64 it hung 5 m over the berg's steep side (CIGroundIslands))
-call hw_trail x=34 z=50 b=30 h=23 a0=194 turn=300 n=60 h0=0.3
+# (12-08: the path's foot stood 0.4 m out of the sea at a 1.6 m step off the lead's bed - from the water nothing got onto
+# it, so the berg's foot, top and lookout chest were out of reach (CIReach). Its foot now starts under the water)
+call hw_trail x=34 z=50 b=30 h=23 a0=194 turn=300 n=60 h0=-0.6
 # (FIX-B 11-03 w2: the berg's rounded top still rose 3.5 m over the path's end - the top cut flat at 23 m (r 5), the path
 # now ends at that height, the cairn, chest and lookout zone sit on the flat top)
 brush flatten at 34 50 r=5 s=20 frames=220 h=23
@@ -183,6 +191,9 @@ call treasure x=62 z=-24 r=8 n=1 seed=12242
 info title=The Floelane
 info author=Custom Islands
 info description=Five ice floes in the white sea, black leads between them, a sealing boat crushed between the floes - and her crew locked in cages on the ice. A winch hauls loose ice into the lead. The second island of The Frozen Horizon.
+# (12-08: the sister boat's air pocket and strongbox, 7-12 m down: the reach grid's dive stops about 3 m under; the play dives
+# to them)
+island reach.byplay=sisterair;Sister boat's strongbox
 island on.arrive=message||Floes as far as the eye goes - and on them, three cages. Somebody waves from one of them.
 
 story sealkey|Cage key|Placeable_Lantern_Metal|One of the sealers' three cage keys, from the locker on the floe with the sealed crate.
