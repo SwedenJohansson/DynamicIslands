@@ -654,7 +654,8 @@ namespace DynamicIslands
 
 		/// <summary>"island reach.sealed=lid:name;name" - targets behind a lid that only a gated use (if./else.: a quest step) takes
 		/// away. While the lid is there (a fresh island) they are "SEALED" instead of a fail - the reach after the island's play checks
-		/// them; with it gone they count as any other. Nothing is excused unless the lid stands and a gated on.use hides it.</summary>
+		/// them; with it gone they count as any other. Nothing is excused unless the lid stands and a gated on.use hides, opens or
+		/// switches it. Every object named lid is part of it; a part that has moved away (beh.move/beh.turn opened) no longer counts.</summary>
 		static string ReachSealed(IslandWorldState.Entry e, out HashSet<string> names, out Bounds lidB)
 		{
 			names = new HashSet<string>(StringComparer.OrdinalIgnoreCase); lidB = new Bounds();
@@ -664,24 +665,39 @@ namespace DynamicIslands
 			int c = v.IndexOf(':');
 			if (c <= 0) return null;
 			string lid = v.Substring(0, c).Trim(), by = null;
-			GameObject lidGo = null;
+			List<IslandObjectRef> lidRefs = new List<IslandObjectRef>();
 			foreach (IslandObjectRef ir in e.Root.GetComponentsInChildren<IslandObjectRef>(true))
 			{
-				if (ir.Name == lid) { if (ir.gameObject.activeInHierarchy) lidGo = ir.gameObject; continue; }
+				if (ir.Name == lid) { if (ir.gameObject.activeInHierarchy) lidRefs.Add(ir); continue; }
 				string onUse;
 				if (!ir.Props.TryGetValue("on.use", out onUse) || !ir.Props.Keys.Any(k => k.StartsWith("if.") || k.StartsWith("else."))) continue;
-				if (ObjAction.ParseLines(onUse.Replace("\\n", "\n")).Any(a => a.Verb == "hide" && a.Target == lid)) by = ir.Name.Length > 0 ? ir.Name : ir.ObjectName;
+				if (ObjAction.ParseLines(onUse.Replace("\\n", "\n")).Any(a => (a.Verb == "hide" || a.Verb == "open" || a.Verb == "switch") && a.Target == lid))
+					by = ir.Name.Length > 0 ? ir.Name : ir.ObjectName;
 			}
-			if (lidGo == null || by == null) return null;
+			if (lidRefs.Count == 0 || by == null) return null;
+			// (12-08: a lid that moves away - open/switch of a lid with beh.move, Mayor's Wharf's vault shutter - counts only while it
+			// stands where it started; once opened (the reach after the play) it is no lid. Several objects may share the lid's name:
+			// the shutter's two halves)
 			bool any = false;
-			foreach (Collider col in lidGo.GetComponentsInChildren<Collider>(false))
+			foreach (IslandObjectRef ir in lidRefs)
 			{
-				if (col.isTrigger) continue;
-				if (!any) { lidB = col.bounds; any = true; } else lidB.Encapsulate(col.bounds);
+				if (LidMovedAway(ir)) continue;
+				foreach (Collider col in ir.GetComponentsInChildren<Collider>(false))
+				{
+					if (col.isTrigger) continue;
+					if (!any) { lidB = col.bounds; any = true; } else lidB.Encapsulate(col.bounds);
+				}
 			}
 			if (!any) return null;
 			foreach (string n in v.Substring(c + 1).Split(';')) if (n.Trim().Length > 0) names.Add(n.Trim());
 			return "SEALED behind " + lid + " until " + by + "'s gated use takes it away (a quest step) - the reach after the play checks it";
+		}
+
+		/// <summary>A moving lid (beh.move/beh.turn) that is open or on its way: it no longer shuts anything in.</summary>
+		static bool LidMovedAway(IslandObjectRef ir)
+		{
+			IslandBehaviour b = ir.GetComponent<IslandBehaviour>();
+			return b != null && !b.Loop && (b.Offset != Vector3.zero || b.TurnDegrees != 0f) && (b.Target > 0.01f || b.Current > 0.01f);
 		}
 
 		/// <summary>"CHECKED BY PLAY (file)" for a target listed as checked by play that the island's play goes to, null when none does (a plain fail)

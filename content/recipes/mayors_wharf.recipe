@@ -120,6 +120,9 @@ call shallows r=34 deep=5 n=1
 info title=Mayor's Wharf
 info author=Custom Islands
 info description=A sandy islet beside a drowned city block: City Hall's lower floors are flooded, the mayor's office stands just above the waterline at its wooden wharf, and the burger bar next door keeps a cafe on its roof. Rats, a keycard and the mayor's vault. Inspired by Raft's Tangaroa.
+# (12-08: the safe stands behind the vault's shutter, which only the keycard reader moves up (quest step 4) - on a fresh
+# island CIReach reports it SEALED; mayors_wharf.play opens the shutter and reaches and opens the safe)
+island reach.sealed=shutter:Mayor's safe
 island on.arrive=message||A city block, drowned to its third floor. A wooden wharf leads to City Hall's door.
 
 story wharf-keycard|Vault keycard|quest:Tangaroa_KeyCard|City Hall's spare vault keycard. Level 0 - authorised staff only.

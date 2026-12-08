@@ -43,7 +43,8 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **The Floelane:** the two ladders up the wreck's hull stood out over open water, with nothing to step off onto at the
   top - they now stand against the hull. The ice path up the big berg began half a metre out of the sea, too high to climb
   onto from the water: it now starts under the surface. The snow van and the Frozen chest stood on the sea bed, the chest
-  under water: they now sit on a small floe of their own. Also in the library's The Frozen Horizon (version 5).
+  under water: they now sit on a small floe of their own, clear of the bear den's hill, so the chest can be opened.
+  Also in the library's The Frozen Horizon (version 6).
 - **Bear den caves, low doorway (The Floelane, Pendulum Isle):** in a dry den's doorway the hill's face over the arch
   came down to under 2 m over the sand, so you stuck in the doorway and could not get in: The Floelane's bear den and
   the Lookout's tally were out of reach. The face now starts a full head over the sand in every dry den's doorway;
