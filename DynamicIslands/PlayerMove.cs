@@ -59,11 +59,17 @@ namespace DynamicIslands.Editor
 		public static void LetGoOfCreature(Network_Player player)
 		{
 			AttachPlayer a = HeldBy(player);
-			if (a == null) return;
+			// (fix1208: a boar that let go - its carriedPlayer cleared, or killed or sent away - can leave the player a child of its
+			// "CarryPlayerPosition": not held, but the parent undoes every move. Primeval Park's walks from the sea stood still at
+			// their first spot, 'parent CarryPlayerPosition, held False')
+			if (a == null) { if (InCreatureCarry(player.transform.parent)) player.transform.SetParent(null, true); return; }
 			try { a.StopCarryingPlayer(false, false); }
 			catch (System.Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Out of a creature's hold: " + e.Message); }
 			if (player.transform.parent != null && player.transform.parent.GetComponentInParent<AttachPlayer>() == a) player.transform.SetParent(null, true);
 		}
+
+		/// <summary>A creature's carry point (Raft's AttachPlayer, "CarryPlayerPosition") as the player's parent, held or not.</summary>
+		public static bool InCreatureCarry(Transform parent) { return parent != null && (parent.name == "CarryPlayerPosition" || parent.GetComponentInParent<AttachPlayer>() != null); }
 
 		/// <summary>Raft's scene object "FirstPersonParent" as the player's parent (see To).</summary>
 		public static bool IsFirstPersonParent(Transform parent) { return parent != null && parent.name == "FirstPersonParent"; }

@@ -5,6 +5,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using DynamicIslands.Editor;
+using HarmonyLib;
 using HMLLibrary;
 using RaftModLoader;
 using UnityEngine;
@@ -1137,6 +1138,54 @@ namespace DynamicIslands
 			if (me) KeepAlive(RAPI.GetLocalPlayer());
 			markEntity = null;
 			if (ok) Log("PASS: monster difficulty mark check"); else Fail("monster difficulty mark check");
+		}
+
+		[ConsoleCommand(name: "CIMonsterOtherMod", docs: "Dev, in game (host): the monster difficulty with another mod that replaces Network_Host.DamageEntity (as Custom Weapon Damage does: a prefix that calls entity.Damage itself and returns false, which made Harmony skip MonsterDamagePatch). At Savage a spear on Bruce and a bite on the player, first as they are (the fallback MonsterDamageFallbackPatch unused), then with such a prefix patched in: the same health is lost, through the fallback. The prefix and the level are put back after")]
+		public static void MonsterOtherModCommand() { StartTest(MonsterOtherModRoutine()); }
+
+		static IEnumerator MonsterOtherModRoutine()
+		{
+			Network_Host net = ComponentManager<Network_Host>.Value;
+			Network_Player player = RAPI.GetLocalPlayer();
+			if (!Raft_Network.IsHost || net == null || player == null || player.Stats == null) { Fail("monster other mod: run in a world, as the host"); yield break; }
+			yield return EnsureAlive();
+			Network_Entity shark = MarkTarget("shark");
+			if (shark == null) { Fail("monster other mod: no Bruce in this world"); yield break; }
+			bool ok = true;
+			int levelBefore = MonsterDifficulty.Current;
+			SO_GameModeValue gm = GameModeValueManager.GetCurrentGameModeValue();
+			bool plainBite = gm == null || gm.playerSpecificVariables == null || Mathf.Approximately(gm.playerSpecificVariables.damageTakenMultiplier, 1f);
+			Harmony other = new Harmony(OtherModHarmonyId);
+			try
+			{
+				MonsterDifficulty.Set(MonsterDifficulty.Savage);
+				KeepAlive(player);
+				int used = MonsterDamageFallbackPatch.Used;
+				float spear = HitAndHeal(net, shark, 12f, EntityType.Player), spearWant = ExpectedDrop(shark, 12f, EntityType.Player, true);
+				float bite = HitAndHeal(net, player.Stats, 10f, EntityType.Enemy), biteWant = ExpectedDrop(player.Stats, 10f, EntityType.Enemy, false);
+				Check(ref ok, Mathf.Abs(spear - spearWant) <= 0.01f && Mathf.Abs(bite - biteWant) <= 0.01f && MonsterDamageFallbackPatch.Used == used,
+					"1. no other mod, Savage: a spear of 12 on Bruce took " + spear.ToString("0.##") + " (want " + spearWant.ToString("0.##") + "), a bite of 10 on the player " + bite.ToString("0.##") + " (want " + biteWant.ToString("0.##") + "); the fallback used " + (MonsterDamageFallbackPatch.Used - used) + " time(s)");
+				other.Patch(AccessTools.Method(typeof(Network_Host), "DamageEntity"), new HarmonyMethod(AccessTools.Method(typeof(DevTests), "OtherModDamagePrefix")) { priority = Priority.High });
+				// (High: runs before MonsterDamagePatch, as a mod patched earlier or with a higher priority would - else it scales the hit first and nothing is skipped)
+				otherModHits = 0;
+				used = MonsterDamageFallbackPatch.Used;
+				KeepAlive(player);
+				float spear2 = HitAndHeal(net, shark, 12f, EntityType.Player);
+				float bite2 = HitAndHeal(net, player.Stats, 10f, EntityType.Enemy);
+				Check(ref ok, otherModHits >= 2, "the other mod's prefix took " + otherModHits + " hit(s)");
+				Check(ref ok, Mathf.Abs(spear2 - spear) <= 0.01f, "2. with the other mod: the spear on Bruce took " + spear2.ToString("0.##") + " (as without it: " + spear.ToString("0.##") + ")");
+				// (the stand-in mod skips Raft's damage-taken multiplier of the game mode: compared only where that is x1)
+				if (plainBite) Check(ref ok, Mathf.Abs(bite2 - bite) <= 0.01f, "the bite on the player took " + bite2.ToString("0.##") + " (as without it: " + bite.ToString("0.##") + ")");
+				else Check(ref ok, bite2 > 10f, "the bite on the player took " + bite2.ToString("0.##") + " (more than 10: Savage)");
+				Check(ref ok, MonsterDamageFallbackPatch.Used >= used + 2, "the fallback changed " + (MonsterDamageFallbackPatch.Used - used) + " hit(s) (MonsterDamagePatch was skipped)");
+			}
+			finally
+			{
+				other.UnpatchAll(OtherModHarmonyId);
+				MonsterDifficulty.Set(levelBefore);
+				KeepAlive(player);
+			}
+			if (ok) Log("PASS: monster other mod"); else Fail("monster other mod");
 		}
 
 		#endregion

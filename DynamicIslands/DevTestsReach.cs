@@ -1216,10 +1216,14 @@ namespace DynamicIslands
 				// Pendulum Isle's tower, islandfix 11-26. Only when the ladder is part of that zipline's own object)
 				string zipTop = grabs > 0 && tops == 0 ? ZiplineLadderTop(ch[0].transform, e.Root != null ? e.Root.transform : null, lb) : null;
 				if (zipTop != null) report.Add("REACH " + name + " | " + where + " | - | PASS " + grabs + " foot spots, its top is a zipline's start (" + zipTop + ")");
+				// (fix1208: Raft's antenna pole - a lamp post on Primeval Park's tour road - has rungs that end under its top piece;
+				// a climber goes up and back down to the foot spots it came from, nothing is lost: decor, not a way anywhere)
+				else if (grabs > 0 && tops == 0 && LadderOnPole(ch[0].transform))
+					report.Add("REACH " + name + " | " + where + " | - | PASS " + grabs + " foot spots; an antenna pole's rungs, no floor at the top by design - climbed back down (" + facing + ")");
 				else if (grabs == 0 || tops == 0)
 				{
 					problems++;
-					report.Add("REACH " + name + " | " + where + " | - | FAIL " + (grabs == 0 ? "nothing can take hold of it from below" + (why != null ? " - " + why : " - no spot within 1.6 m") + LadderNearestSwim(g, lb, e) : "") + (grabs == 0 && tops == 0 ? ", " : "") + (tops == 0 ? "no floor to step off onto at its top" : "") + " (" + facing + ")");
+					report.Add("REACH " + name + " | " + where + " | - | FAIL " + (grabs == 0 ? "nothing can take hold of it from below" + (why != null ? " - " + why : " - no spot within 1.6 m") + LadderNearestSwim(g, lb, e) : "") + (grabs == 0 && tops == 0 ? ", " : "") + (tops == 0 ? "no floor to step off onto at its top" : "") + " (" + facing + ")" + (tops == 0 ? " [on " + LadderChain(ch[0].transform) + "]" : ""));
 				}
 				else report.Add("REACH " + name + " | " + where + " | - | PASS " + grabs + " foot spots, " + tops + " top spots (" + facing + ")");
 			}
@@ -2184,6 +2188,20 @@ namespace DynamicIslands
 			return null;
 		}
 
+		/// <summary>(fix1208) A climb collider on Raft's antenna pole (decor rungs that end in the air).</summary>
+		static bool LadderOnPole(Transform t)
+		{
+			for (int i = 0; t != null && i < 5; i++, t = t.parent) if (t.name.StartsWith("Antenna_pole")) return true;
+			return false;
+		}
+
+		static string LadderChain(Transform t)
+		{
+			string s = "";
+			for (int i = 0; t != null && i < 5; i++, t = t.parent) s += (i > 0 ? " < " : "") + t.name;
+			return s;
+		}
+
 		static string LadderName(Collider c, IslandWorldState.Entry e)
 		{
 			IslandObjectRef r = c.GetComponentInParent<IslandObjectRef>();
@@ -2708,7 +2726,12 @@ namespace DynamicIslands
 			Camera cam = Camera.main;
 			Vector3 eye = cam != null && (cam.transform.position - feet).magnitude < 3f ? cam.transform.position : feet + Vector3.up * 1.6f;
 			string blocker = null;
-			foreach (Vector3 aim in new[] { tb.center, tb.ClosestPoint(eye), tb.center + Vector3.up * tb.extents.y * 0.6f })
+			// (fix1208: also each of its own colliders' middle and nearest point - Lumen Shelf's two notes, 1.4 m off, were missed by
+			// the three aims at the whole target's box and flagged behind the block quad past them; a player aims at the note itself)
+			var aims = new List<Vector3> { tb.center, tb.ClosestPoint(eye), tb.center + Vector3.up * tb.extents.y * 0.6f };
+			foreach (Collider c in t.Colliders)
+				if (c != null && c.enabled && c.gameObject.activeInHierarchy) { aims.Add(c.bounds.center); aims.Add(Vector3.Lerp(c.bounds.ClosestPoint(eye), c.bounds.center, 0.25f)); }
+			foreach (Vector3 aim in aims)
 			{
 				Vector3 d = aim - eye;
 				if (d.magnitude > RUse + 0.6f) continue;
@@ -2764,6 +2787,9 @@ namespace DynamicIslands
 						Vector3 pl0 = g.Pos[last], pn = g.Pos[path[i + 1]];
 						float hy = Mathf.Max(pl0.y, pn.y);
 						keep = Blocked(pl0, pn, hy + 1.0f) || Swept(pl0, pn, hy);
+						// (fix1208: and an edge - no ground all along the straight line on foot: The Floelane's berg path bends, the walk
+						// from 26.7 to 22.0 cut across its side, fell 2.4 m to the beach and stuck under the path, berg way-down 1/4)
+						if (!keep && g.Kind[last] == 0 && g.Kind[path[i + 1]] == 0) keep = !SlopeWalk(pl0, pn);
 					}
 					// (and a swimmer's corner: no clear line (a 0.25 m ball) from the last waypoint to the next cell - the walker swam
 					// straight from over a sea cave's mouth to a cell 6 m in and stuck on the mouth's lip, Riverfork's den, cave check 11-08)
@@ -3255,7 +3281,10 @@ namespace DynamicIslands
 					}
 					// (progress counts the way down too: a drop's last metre is a fall, not a walk)
 					float dist = water ? d.magnitude : flatLen + Mathf.Max(0f, d.y - 0.6f) + Mathf.Max(0f, -d.y - 0.9f);
-					if (d.y < -0.9f && flatLen < 1.3f && seg.sqrMagnitude > 0.01f && !inWaterNow(pl)) flat = seg.normalized * Mathf.Max(flatLen, 0.8f);
+					// (fix1208: not once the walker stands past the spot - the segment's way then leads on away from it: Mayor's Wharf's
+					// memo way out, a swimmer at the dive spot by the pier's corner rose onto the 0.5 m pier block past it, walked on along
+					// the surface-to-dive segment further onto the block and was called stuck. It walks back to the spot and drops in)
+					if (d.y < -0.9f && flatLen < 1.3f && seg.sqrMagnitude > 0.01f && !inWaterNow(pl) && (flatLen < 0.3f || Vector3.Dot(seg, flat) > 0f)) flat = seg.normalized * Mathf.Max(flatLen, 0.8f);
 					// (standing over a dive cell counts only with nothing between the feet and it: Hadal's walker stood on house 1's
 					// roof over a cell inside, took it as reached and stuck at the next one under the roof, 'block quad', bugfix 11-25)
 					// (a dive cell within 1 m counts only when the body can go on from where it is to the next spot: Hadal's walker stood on
@@ -3514,7 +3543,15 @@ namespace DynamicIslands
 		/// <summary>The player let go of Raft's "FirstPersonParent" (not the raft's pivot): as its child the walker did not move.</summary>
 		static void ReachUnparent(Network_Player pl)
 		{
-			if (pl == null || !PlayerMove.IsFirstPersonParent(pl.transform.parent)) return;
+			if (pl == null) return;
+			// (fix1208: a boar's carry point left as the parent after it let go - the player stood still, Primeval Park)
+			if (PlayerMove.InCreatureCarry(pl.transform.parent))
+			{
+				if (reachUnparented++ < 3) Log("(reach walker: the player was a child of a creature's carry point" + ReachDiag(pl) + " - let go)");
+				PlayerMove.LetGoOfCreature(pl);
+				return;
+			}
+			if (!PlayerMove.IsFirstPersonParent(pl.transform.parent)) return;
 			if (reachUnparented++ < 3) Log("(reach walker: the player was a child of FirstPersonParent" + ReachDiag(pl) + " - let go)");
 			pl.transform.SetParent(null, true);
 		}

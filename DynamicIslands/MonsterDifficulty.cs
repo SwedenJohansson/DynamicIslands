@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using HarmonyLib;
 using HMLLibrary;
 using RaftModLoader;
@@ -269,11 +270,65 @@ namespace DynamicIslands.Editor
 	static class MonsterDamagePatch
 	{
 		static bool warned;
+		/// <summary>This DamageEntity call's hit was changed here (MonsterDamageFallbackPatch then leaves it).</summary>
+		internal static bool Seen;
 
 		static void Prefix(Network_Entity entity, ref float damage, EntityType damageInflictorEntityType)
 		{
+			Seen = true;
 			try { damage = MonsterDifficulty.Scale(entity, damage, damageInflictorEntityType); }
 			catch (Exception e) { if (!warned) { warned = true; Debug.LogWarning("[CUSTOM ISLANDS] [monsters] Changing a hit failed: " + e); } }
+		}
+	}
+
+	/// <summary>
+	/// 12-08 (as LevelDamageGuardPatch, 12-05): another mod's prefix on Network_Host.DamageEntity that returns false (Custom
+	/// Weapon Damage) makes Harmony skip MonsterDamagePatch (a ref argument) - monsters had Raft's own health and bites. This
+	/// one runs first and marks that a DamageEntity call is going on; the Finalizer always runs.
+	/// </summary>
+	[HarmonyPatch(typeof(Network_Host), "DamageEntity")]
+	static class MonsterDamageGuardPatch
+	{
+		internal static int Depth;
+
+		[HarmonyPriority(Priority.First)]
+		static void Prefix(out bool __state) { __state = MonsterDamagePatch.Seen; MonsterDamagePatch.Seen = false; Depth++; }
+
+		static Exception Finalizer(Exception __exception, bool __state) { Depth--; MonsterDamagePatch.Seen = __state; return __exception; }
+	}
+
+	/// <summary>
+	/// The hit lands (Network_Entity.Damage; PlayerStats.Damage for a player, before its armour) inside a DamageEntity call
+	/// whose MonsterDamagePatch was skipped: the monster difficulty changes the damage here. Before LevelDamageFallbackPatch,
+	/// so the EXP counts the damage really dealt, as without the other mod.
+	/// </summary>
+	[HarmonyPatch]
+	static class MonsterDamageFallbackPatch
+	{
+		/// <summary>Hits handled here (tests).</summary>
+		public static int Used;
+		static bool told;
+
+		static IEnumerable<MethodBase> TargetMethods()
+		{
+			yield return AccessTools.Method(typeof(Network_Entity), "Damage");
+			yield return AccessTools.Method(typeof(PlayerStats), "Damage");
+		}
+
+		[HarmonyPriority(Priority.High)]
+		static void Prefix(Network_Entity __instance, ref float __0, EntityType __3)
+		{
+			try
+			{
+				if (MonsterDamageGuardPatch.Depth <= 0 || MonsterDamagePatch.Seen) return;
+				MonsterDamagePatch.Seen = true;
+				float d = MonsterDifficulty.Scale(__instance, __0, __3);
+				if (d == __0) return;
+				Used++;
+				if (!told) { told = true; Debug.Log("[CUSTOM ISLANDS] [monsters] another mod skips the hit code (Network_Host.DamageEntity); the monster difficulty changes the damage where it lands"); }
+				__0 = d;
+			}
+			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [monsters] Changing a hit (fallback) failed: " + e.Message); }
 		}
 	}
 
