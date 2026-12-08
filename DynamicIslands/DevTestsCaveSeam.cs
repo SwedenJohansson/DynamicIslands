@@ -27,7 +27,7 @@ namespace DynamicIslands
 		/// <summary>CICaveSeam survey: every walk goes to its end and logs how far aside it got and the point furthest aside with the hill over it.</summary>
 		static bool seamSurvey;
 
-		[ConsoleCommand(name: "CICaveSeam", docs: "Dev, world (host, a test world 'CI ...'): every saved island with a lone bear den (ar_cave: the den's mouth walled by CaveTool.PlugOpening) - or those named a|b|c exactly - brought next to the raft in turn; at each den the player walks from in front of the arch sideways along the wall, both ways, starting 0.2-2.0 m out of it, and must never get under the hill's skin (CaveMountain) SeamDeep m or more out of the wall and more than SeamFree m beside the way in (Crane Yard's slot between the hill and the den's wall, 12-06); and a walk straight in must get through. part=k/n: only every n-th island from the k-th. survey: every walk to its end, logging how far aside it got and any pocket. CICaveSeam [survey] <names|*> [part=k/n]")]
+		[ConsoleCommand(name: "CICaveSeam", docs: "Dev, world (host, a test world 'CI ...'): every saved island with a lone bear den (ar_cave: the den's mouth walled by CaveTool.PlugOpening) - or those named a|b|c exactly - brought next to the raft in turn; at each den the player walks from in front of the arch sideways along the wall, both ways, starting 0.2-2.0 m out of it, and must never get under the hill's skin (CaveMountain) SeamDeep m or more out of the wall and more than SeamFree m beside the way in with a look into the hill from there (rays toward the wall 1.5 m past its plane beside the arch, or onto the den's shell from outside; the lintel's overhang over the doorway, looking into the den, is no gap - 12-07) (Crane Yard's slot between the hill and the den's wall, 12-06); and a walk straight in must get through (blocked: what stands in front, 0.2-2.6 m up, and the ground under the feet). part=k/n: only every n-th island from the k-th. survey: every walk to its end, logging how far aside it got and any pocket. CICaveSeam [survey] <names|*> [part=k/n]")]
 		public static void CaveSeamCommand(string[] args)
 		{
 			var rest = new List<string>(args ?? new string[0]);
@@ -147,7 +147,9 @@ namespace DynamicIslands
 							if (why != null && why.StartsWith("under the hill's skin", StringComparison.Ordinal) && Vector3.Dot(end - at, outward) >= SeamDeep * size)
 							{
 								Vector3 lp = e.Root.transform.InverseTransformPoint(end);
-								found = (s > 0 ? "right" : "left") + " side, " + d.ToString("F1") + " m out: at island " + lp.x.ToString("F1") + " " + lp.z.ToString("F1") + " (" + Vector3.Dot(end - at, right).ToString("F1") + " m aside, " + Vector3.Dot(end - at, outward).ToString("F1") + " m out of the wall) " + why;
+								string look = SeamLookIn(end, at, outward, right * s, half, SeamOver(why), den.transform);
+								if (look == null) { lines.Add(denName + " " + (s > 0 ? "R" : "L") + d.ToString("F1") + " overhang shut (no look into the hill from under it, " + Vector3.Dot(end - at, outward).ToString("F1") + " m out, " + SeamOver(why).ToString("F1") + " m over the head)" + (why.IndexOf(" [", StringComparison.Ordinal) > 0 ? why.Substring(why.IndexOf(" [", StringComparison.Ordinal)) : "")); continue; }
+								found = (s > 0 ? "right" : "left") + " side, " + d.ToString("F1") + " m out: at island " + lp.x.ToString("F1") + " " + lp.z.ToString("F1") + " (" + Vector3.Dot(end - at, right).ToString("F1") + " m aside, " + Vector3.Dot(end - at, outward).ToString("F1") + " m out of the wall) " + why + (look != null ? " - LOOK IN: " + look : "");
 								break;
 							}
 						}
@@ -161,7 +163,7 @@ namespace DynamicIslands
 					{
 						Vector3 lp = e.Root.transform.InverseTransformPoint(inEnd);
 						blockedIn.Add(name + " " + denName);
-						lines.Add(denName + ": WAY IN BLOCKED - stopped at island " + lp.x.ToString("F1") + " " + lp.z.ToString("F1") + " (" + Vector3.Dot(inEnd - at, outward).ToString("F1") + " m out of the wall)");
+						lines.Add(denName + ": WAY IN BLOCKED - stopped at island " + lp.x.ToString("F1") + " " + lp.z.ToString("F1") + " (" + Vector3.Dot(inEnd - at, outward).ToString("F1") + " m out of the wall)" + SeamBlocker(inEnd, -outward, at.y) + (inWhy != null ? " " + inWhy : ""));
 						islandBad = true;
 					}
 					if (survey.Count > 0) lines.Add(denName + " survey: " + string.Join(", ", survey.ToArray()));
@@ -177,6 +179,90 @@ namespace DynamicIslands
 			string sum = names.Count + " island(s), " + dens + " lone den(s), " + walks + " walks, " + Took(start);
 			if (seamed.Count == 0) Log("PASS: cave seam: " + sum + " - no way in between a den's wall and the hill");
 			else Fail("cave seam: " + sum + " - " + seamed.Count + " island(s) with a way into the hill by a den's mouth or a shut way in: " + string.Join(", ", seamed.ToArray()));
+		}
+
+		/// <summary>CICaveSeam: what stops a walk at p going dir - the nearest thing in 2 m at knee, waist and head height, and the
+		/// ground under it.</summary>
+		static string SeamBlocker(Vector3 p, Vector3 dir, float floorY)
+		{
+			var sb = new System.Text.StringBuilder(" - in front (m up: what, m ahead):");
+			RaycastHit? skin = null;
+			for (float h = 0.2f; h < 2.7f; h += 0.3f)
+			{
+				float best = float.PositiveInfinity; string what = "-"; RaycastHit near = default(RaycastHit);
+				foreach (RaycastHit r in Physics.RaycastAll(p + Vector3.up * h, dir, 2f, ~0, QueryTriggerInteraction.Ignore))
+					if (r.distance < best && r.collider.GetComponentInParent<Network_Player>() == null) { best = r.distance; what = r.collider.name + " " + r.distance.ToString("F1"); near = r; }
+				sb.Append(" " + h.ToString("F1") + ": " + what + ";");
+				if (skin == null && near.collider != null && near.collider.GetComponentInParent<CaveMountain>() != null) skin = near;
+			}
+			// (12-07: the hill skin where it stands in the way - its height over the floor and what set its cell, as CICaveCell prints it)
+			if (skin != null)
+			{
+				string t = skin.Value.collider.GetComponentInParent<CaveMountain>().CellText(new Vector3(skin.Value.point.x, 0f, skin.Value.point.z));
+				if (t != null && t.IndexOf(" | ") > 0) t = t.Substring(0, t.IndexOf(" | "));
+				sb.Append(" skin at " + (skin.Value.point.y - floorY).ToString("F2") + " m over the floor, its cell: " + (t ?? "none") + ";");
+			}
+			float g = float.NegativeInfinity; string gw = "none";
+			foreach (RaycastHit r in Physics.RaycastAll(p + Vector3.up * 1f, Vector3.down, 6f, ~0, QueryTriggerInteraction.Ignore))
+				if (r.point.y > g && r.collider.GetComponentInParent<Network_Player>() == null) { g = r.point.y; gw = r.collider.name; }
+			sb.Append(" feet on " + gw + " " + (g - floorY).ToString("F2") + " m over the den's floor");
+			return sb.ToString();
+		}
+
+		/// <summary>CICaveSeam look: from under an overhang, rays into the hill (toward the wall, and slanted away from the arch; a ray ending within the arch's width looks down the way in, not counted) at every
+		/// half metre from the feet to the skin: the first one that gets 1.5 m and more past the wall's plane (or meets nothing in
+		/// 15 m) is a look into the hill - a real gap; null when every ray stops at the wall or the rock.</summary>
+		static string SeamLookIn(Vector3 p, Vector3 at, Vector3 outward, Vector3 aside, float half, float over, Transform den)
+		{
+			float top = Mathf.Min(over < 50f ? over + 1.6f : 6f, 12f);
+			foreach (float k in new[] { 0f, 0.5f, 1f })
+			{
+				Vector3 dir = (-outward + aside * k).normalized;
+				for (float h = 0.3f; h < top - 0.2f; h += 0.5f)
+				{
+					Vector3 o = p + Vector3.up * h;
+					float best = float.PositiveInfinity; RaycastHit hit = default(RaycastHit);
+					foreach (RaycastHit r in Physics.RaycastAll(o, dir, 15f, ~0, QueryTriggerInteraction.Ignore))
+						if (r.distance < best && r.collider.GetComponentInParent<Network_Player>() == null) { best = r.distance; hit = r; }
+					// (the den's own rock inside: the player stands in its doorway, looking into the den - not into the hill; its shell
+					// seen from outside (no clear line from the face to the den's passage, 3 m in) is a look into the hill, 12-07)
+					if (!float.IsInfinity(best) && hit.collider.transform.IsChildOf(den) && SeamDenInside(hit, at, outward)) continue;
+					// (nothing met: inside a hollow hill the ray leaves through the skin's back; with back faces on it meets that
+					// back - nothing even then is open air beside the hill (Saga Drift's beach under the berg), 12-07)
+					if (float.IsInfinity(best) && !SeamBackWithin(o, dir, 15f)) continue;
+					Vector3 stop = float.IsInfinity(best) ? o + dir * 15f : hit.point;
+					float past = -Vector3.Dot(stop - at, outward);
+					// (not through the arch: the ray's end beside it, out of the way in's width)
+					if (past >= 1.5f && Vector3.Dot(stop - at, aside) > half + 0.3f) return (float.IsInfinity(best) ? "nothing in 15 m" : (past.ToString("F1") + " m past the wall, " + hit.collider.name)) + " at " + h.ToString("F1") + " m up, slant " + k.ToString("F1");
+				}
+			}
+			return null;
+		}
+
+		/// <summary>CICaveSeam look: whether a ray meets anything within len with back faces counted (the hill's skin from inside).</summary>
+		static bool SeamBackWithin(Vector3 o, Vector3 dir, float len)
+		{
+			bool backs = Physics.queriesHitBackfaces;
+			Physics.queriesHitBackfaces = true;
+			try
+			{
+				foreach (RaycastHit r in Physics.RaycastAll(o, dir, len, ~0, QueryTriggerInteraction.Ignore))
+					if (r.collider.GetComponentInParent<Network_Player>() == null) return true;
+				return false;
+			}
+			finally { Physics.queriesHitBackfaces = backs; }
+		}
+
+		/// <summary>CICaveSeam look: whether a ray's hit on the den's own rock is a face of its inside - a clear line from just off
+		/// the face to the den's passage 3 m in from the wall, 1.5 m up; its shell seen from outside has the den's rock between.</summary>
+		static bool SeamDenInside(RaycastHit hit, Vector3 at, Vector3 outward)
+		{
+			Vector3 from = hit.point + hit.normal * 0.05f, to = at - outward * 3f + Vector3.up * 1.5f;
+			Vector3 d = to - from;
+			if (d.magnitude < 0.1f) return true;
+			foreach (RaycastHit r in Physics.RaycastAll(from, d.normalized, d.magnitude, ~0, QueryTriggerInteraction.Ignore))
+				if (r.collider.GetComponentInParent<Network_Player>() == null && r.collider.GetComponentInParent<AI_NetworkBehaviour>() == null) return false;
+			return true;
 		}
 
 		/// <summary>CICaveSeam: how high over the head the hill's skin was, from SeamInside's answer (99 under the ground or none read).</summary>
@@ -211,7 +297,15 @@ namespace DynamicIslands
 					if (h.collider.name == CaveMountain.SkinName)
 					{
 						CaveMountain hill = h.collider.GetComponentInParent<CaveMountain>();
-						return "under the hill's skin (" + h.distance.ToString("F1") + " m over the head" + (hill != null ? ", " + hill.CellText(h.point) : "") + ")";
+						// (12-07: is anything over the head drawn facing down - an overhang's underside, the den's rock - or is the skin only
+						// seen from under, its top's back: one-sided, the rock over the head is not there and the hill's inside shows)
+						Physics.queriesHitBackfaces = false;
+						string roof = null;
+						foreach (RaycastHit u in Physics.RaycastAll(head, Vector3.up, h.distance + 0.05f, ~0, QueryTriggerInteraction.Ignore))
+							if (u.collider.GetComponentInParent<Network_Player>() == null && (roof == null || u.distance < float.Parse(roof.Substring(0, roof.IndexOf(' ')), System.Globalization.CultureInfo.InvariantCulture)))
+								roof = u.distance.ToString("F1", System.Globalization.CultureInfo.InvariantCulture) + " " + u.collider.name;
+						Physics.queriesHitBackfaces = true;
+						return "under the hill's skin (" + h.distance.ToString("F1") + " m over the head" + (hill != null ? ", " + hill.CellText(h.point) : "") + ")" + (roof != null ? " [roof seen from under: " + roof + "]" : " [NO ROOF from under: the skin's back]");
 					}
 			}
 			finally { Physics.queriesHitBackfaces = backs; }

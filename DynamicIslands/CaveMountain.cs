@@ -2082,6 +2082,10 @@ namespace DynamicIslands.Editor
 					// den's arch from the way's floor up, with no gap: no den rock stands in front of its arch to close the 2.6 m under
 					// head height, so the hill's edge hung over open air there - torn strips over the mouth, Wreckers' Cove w15U)
 					float from = lone ? wy : way + DryHead;
+					// (12-07: head height over the ground walked on, where a dry den's sand was raised over the way's measured floor - a
+					// bear den's floor at its mouth stands 0.3-0.8 m over the line it was measured on, so the face came down 1.9-2.0 m over
+					// the sand in the doorway and a player stuck under it: The Floelane's and Pendulum Isle's dens; up to 1 m)
+					if (!lone && CaveTry.F("dryheadground", 1f) > 0f) from += Mathf.Clamp(Mathf.Max(g1, g2) + 0.3f - way, 0f, 1f);
 					// (a lone den's cheek beside its way in, over no roof of its own - Own unset, so not dry - had no face at all over the
 					// way's floor: the skin's edge hung 1-3 m over the sand at the arch's rim, a pocket under it beside the wall a player
 					// walked into, light showing under the hill - Crane Yard and Hollins Cannery 12-06 player reports, CICaveSeam)

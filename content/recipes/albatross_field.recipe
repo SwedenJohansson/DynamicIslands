@@ -534,4 +534,9 @@ place BigBoulder4_Low - at 22.4 -99.3 h=-2.54 rot=0,0,0 sx=0.95 sy=2.05 sz=1.3
 #     sheets - sloped as rock talus to 10 m under the sea, and rock stood in the waterline at the faces still bare (rocks=),
 #     as on Caisson Yard; a pit or a dive shaft keeps its depth)
 cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
+# (12-07 cave seam: ar_plants_tropical's boulders, scattered after the cave, put a BigBoulder1_Low in Turtle Cave's
+# mouth - the walk in and CIReach stopped at it, so af_cave and the morse key's chest could not be reached
+# (q1.16/q1.17). Boulders off the way in.)
+clear from 15 -70 to 15 -60 r=3.5 all body only=^(SmallBoulder|BigBoulder)
+
 save Albatross Field

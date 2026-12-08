@@ -818,4 +818,9 @@ clear at -36.8 -66.3 r=2 all only=^SmallBoulder2
 clear at 44.25 39.8 r=2 all only=^Pickup_Landmark_Iron
 clear at 61.35 36.55 r=2 all only=^Pickup_Landmark_Iron
 
+# (12-07 cave seam: ar_plants_tropical's boulders, scattered after the cave, put a 7 m SmallBoulder2 across Nest Cave's
+# mouth - the walk in climbed it into the hill's skin over the arch, so pp_cave and the tag gun's chest could not be
+# reached (CIReach q1.22/q1.23). Boulders off the way in.)
+clear from -86 -28 to -86 -18 r=3.5 all body only=^(SmallBoulder|BigBoulder)
+
 save Primeval Park

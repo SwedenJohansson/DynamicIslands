@@ -29,6 +29,15 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   sand with no wall under it, so you could walk into a pocket under the hill and see light under it (Crane Yard, Hollins
   Cannery and 97 more of the 109 cave islands). The skin there now comes down to the floor; fixed when an island loads,
   no reinstall needed. A new test walks along every den's wall both ways.
+- **Primeval Park's Nest Cave and Albatross Field's Turtle Cave:** a boulder from the island's plants lay in the cave's
+  mouth (Primeval Park a big flat rock you climbed onto and then hit the hill over the arch, Albatross Field a boulder
+  in the doorway), so the cave and the chest in it could not be reached: the tag gun (Primeval Park) and the morse key
+  (Albatross Field) quest steps were stuck. The boulders are gone from the way in. Also in the library's Silver Screen
+  Seas (version 11).
+- **Bear den caves, low doorway (The Floelane, Pendulum Isle):** in a dry den's doorway the hill's face over the arch
+  came down to under 2 m over the sand, so you stuck in the doorway and could not get in: The Floelane's bear den and
+  the Lookout's tally were out of reach. The face now starts a full head over the sand in every dry den's doorway;
+  fixed when an island loads, no reinstall needed.
 
 ## 3.6.2 - 2026-12-04
 
