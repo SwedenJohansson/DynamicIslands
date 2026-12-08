@@ -353,7 +353,9 @@ clear at -49.8 -22.4 r=4 only=(?i)boulder|rock|tree|bush|bamboo
 # (the face is near sheer here: no ground point fell inside the drift, so no ground was cut; a shelf half way up the drift
 # into the foot gives the cut its ground)
 brush flatten at -49.75 -21.9 r=1.2 s=20 frames=150 h=4.2
-dig -49.3,-24.4 -49.9,-20.6 r=1.75 slope=0 as=pibob
+# (12-08: the mouth's end lay 0.4 m under the face's cut ground - a look up out of it from 3 m in saw sky past the lining's
+# top (CICaveIslands): the level stroke starts 0.6 m further out on the sand)
+dig -49.2,-25.0 -49.9,-20.6 r=1.75 slope=0 as=pibob
 dig -49.9,-20.6 -52.5,-15 r=1.75 slope=22 as=pibob
 dig -52.5,-15 -53.5,-12.3 r=2.5 slope=0 as=pibob
 caveloot pibob dirt=2 mush=2 stone=0 vines=0 titanium=0

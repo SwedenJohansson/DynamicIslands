@@ -2002,7 +2002,9 @@ namespace DynamicIslands
 				}
 				// (a slope under the drop only slides the player on into the sea: Tangaroa's shore ledges, 2736 drops 'caught' by the
 				// rock face below them, no way off the island, PQ11 10-29)
-				if (!same && pa.y > RSea + 0.9f && FallCaught(pb, pa.y, RSea, true)) { dbgOutFall++; return; }
+				// (12-08: and off a low edge too, 0.4-0.9 m over the sea - Shuttlewreck Reef's depot rock: its hill's skin lay 0.8 m
+				// over the water past the next spot, the walker stood on it over that spot and stuck - the drop was never checked)
+				if (!same && pa.y > RSea + 0.4f && FallCaught(pb, pa.y, RSea, true)) { dbgOutFall++; return; }
 				dbgOutOk++;
 				g.Link(a, b);
 			}

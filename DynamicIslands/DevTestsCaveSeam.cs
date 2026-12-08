@@ -149,7 +149,7 @@ namespace DynamicIslands
 								Vector3 lp = e.Root.transform.InverseTransformPoint(end);
 								string look = SeamLookIn(end, at, outward, right * s, half, SeamOver(why), den.transform);
 								if (look == null) { lines.Add(denName + " " + (s > 0 ? "R" : "L") + d.ToString("F1") + " overhang shut (no look into the hill from under it, " + Vector3.Dot(end - at, outward).ToString("F1") + " m out, " + SeamOver(why).ToString("F1") + " m over the head)" + (why.IndexOf(" [", StringComparison.Ordinal) > 0 ? why.Substring(why.IndexOf(" [", StringComparison.Ordinal)) : "")); continue; }
-								found = (s > 0 ? "right" : "left") + " side, " + d.ToString("F1") + " m out: at island " + lp.x.ToString("F1") + " " + lp.z.ToString("F1") + " (" + Vector3.Dot(end - at, right).ToString("F1") + " m aside, " + Vector3.Dot(end - at, outward).ToString("F1") + " m out of the wall) " + why + (look != null ? " - LOOK IN: " + look : "");
+								found = (s > 0 ? "right" : "left") + " side, " + d.ToString("F1") + " m out: at island " + lp.x.ToString("F1") + " " + lp.z.ToString("F1") + " (" + Vector3.Dot(end - at, right).ToString("F1") + " m aside, " + Vector3.Dot(end - at, outward).ToString("F1") + " m out of the wall) " + why + (look != null ? " - LOOK IN: " + look : "") + SeamColumn(end, e.Position.y) + " 1.5 m behind the wall:" + SeamColumn(end - outward * (Vector3.Dot(end - at, outward) + 1.5f), e.Position.y) + " trail:" + SeamTrail;
 								break;
 							}
 						}
@@ -171,6 +171,8 @@ namespace DynamicIslands
 					else lines.Add(denName + ": both sides shut" + (inOk ? ", way in open" : ""));
 				}
 				if (islandBad && !seamed.Contains(name)) seamed.Add(name);
+				// (12-08: its hill's map, as CICaveCell writes it - what set each cell round the pocket)
+				if (islandBad) foreach (CaveMountain cm in e.Root.GetComponentsInChildren<CaveMountain>()) System.IO.File.WriteAllText(System.IO.Path.Combine(DynamicIslands.assetpath, "cavemap_" + name + ".txt"), cm.LastMap ?? "");
 				Log("  " + n + "/" + names.Count + " " + name + ": " + (islandBad ? "SEAM" : "ok"));
 				foreach (string l in lines) Log("    " + l);
 				yield return SeamLeave(e);
@@ -275,6 +277,33 @@ namespace DynamicIslands
 			return j >= 0 && float.TryParse(why.Substring(j + 1, i - j - 1), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out v) ? v : 99f;
 		}
 
+		/// <summary>CICaveSeam: what stands over and under a pocket's spot (island heights): the feet, the ground there (cut or
+		/// not), and every collider a ray down from 40 m over the feet meets - which of them the pocket's floor and roof are.</summary>
+		static string SeamColumn(Vector3 p, float iy)
+		{
+			string ground = "none";
+			foreach (Terrain t in Terrain.activeTerrains)
+			{
+				Vector3 tp = t.transform.position, sz = t.terrainData.size;
+				if (p.x < tp.x || p.z < tp.z || p.x > tp.x + sz.x || p.z > tp.z + sz.z) continue;
+				TerrainData td = t.terrainData;
+				int hx = Mathf.Clamp((int)((p.x - tp.x) / sz.x * td.holesResolution), 0, td.holesResolution - 1), hz = Mathf.Clamp((int)((p.z - tp.z) / sz.z * td.holesResolution), 0, td.holesResolution - 1);
+				ground = (t.SampleHeight(p) + tp.y - iy).ToString("F1") + (td.GetHoles(hx, hz, 1, 1)[0, 0] ? "" : " CUT");
+			}
+			// (both faces: what a one-sided floor under the feet is - '^' drawn facing up, 'v' facing down)
+			bool backs = Physics.queriesHitBackfaces;
+			Physics.queriesHitBackfaces = true;
+			string[] hits;
+			try
+			{
+				hits = Physics.RaycastAll(new Vector3(p.x, p.y + 40f, p.z), Vector3.down, 60f, ~0, QueryTriggerInteraction.Ignore)
+					.Where(h => h.collider.GetComponentInParent<Network_Player>() == null).OrderBy(h => h.distance).Take(12)
+					.Select(h => h.collider.name + (h.normal.y >= 0f ? "^" : "v") + " " + (h.point.y - iy).ToString("F1")).ToArray();
+			}
+			finally { Physics.queriesHitBackfaces = backs; }
+			return " {column: feet " + (p.y - iy).ToString("F1") + ", ground " + ground + ", down: " + string.Join(", ", hits) + "}";
+		}
+
 		/// <summary>CICaveSeam: the player back on the raft and the island gone.</summary>
 		static IEnumerator SeamLeave(IslandWorldState.Entry e)
 		{
@@ -321,6 +350,9 @@ namespace DynamicIslands
 
 		/// <summary>CICaveSeam: put on 'from' (on what is under 'below'), walk straight to 'to' with Raft's controller. done(got there,
 		/// inside: SeamInside's answer the first time it isn't null - the walk stops unless surveying, where that was, where it ended).</summary>
+		/// <summary>CICaveSeam: the last walk's track (SeamWalk): aside:feet over the mouth:what is under them.</summary>
+		static string SeamTrail = "";
+
 		static IEnumerator SeamWalk(Network_Player me, IslandWorldState.Entry e, Vector3 from, float below, Vector3 to, Vector3 at, Vector3 outward, Vector3 right, float free, Action<bool, string, Vector3, Vector3> done)
 		{
 			PersonController pc = me.PersonController;
@@ -328,6 +360,16 @@ namespace DynamicIslands
 			pc.SwitchControllerType(ControllerType.Ground);
 			Vector3 start = from;
 			start.y = PlaySurface(from, below, true) + 1.1f;
+			// (12-08: no floor within 3 m under a walk along the den's front - the ground there stands over 'below' (Saga Drift's
+			// berg rock 4 m over the den's floor 1.5 m out) and the walker was put under the island and walked the void under it:
+			// a 'pocket' 7.4 m aside. No way along the front there to look for one; the way in (free = infinity) still walks)
+			RaycastHit under;
+			if (!float.IsInfinity(free) && !DownPastPlayers(start, 3f, out under))
+			{
+				SeamTrail = " no floor under the start";
+				done(true, null, start, start);
+				yield break;
+			}
 			// (points from the island: the world may shift by 1000 m when the player is far from its middle)
 			Vector3 isl = e.Position;
 			Vector3 relTo = to - isl, relAt = at - isl;
@@ -338,11 +380,21 @@ namespace DynamicIslands
 			string firstWhy = null; Vector3 firstAt = Vector3.zero;
 			// (where it went under the hill: the last point clear of it, any way aside - the hill's cell there names the seam)
 			Vector3 clear = last; string entry = null;
+			SeamTrail = ""; float trailNext = 0f;
 			while (true)
 			{
 				Vector3 target = e.Position + relTo, mouth = e.Position + relAt;
 				Vector3 now = me.transform.position;
 				string inside = SeamInside(now, mouth, right, free);
+				// (12-08: the walk's track - how far aside, the feet over the den's floor, what is under them - every 0.5 m)
+				float asideNow = Mathf.Abs(Vector3.Dot(now - mouth, right));
+				if (asideNow >= trailNext)
+				{
+					RaycastHit[] uh = Physics.RaycastAll(now + Vector3.up * 0.3f, Vector3.down, 3f, ~0, QueryTriggerInteraction.Ignore)
+						.Where(h => h.collider.GetComponentInParent<Network_Player>() == null).OrderBy(h => h.distance).ToArray();
+					SeamTrail += " " + asideNow.ToString("F1") + ":" + (now.y - mouth.y).ToString("F1") + ":" + (uh.Length > 0 ? uh[0].collider.name : "-");
+					trailNext = asideNow + 0.5f;
+				}
 				if (entry == null)
 				{
 					if (SeamInside(now, mouth, right, 0f) == null) clear = now;

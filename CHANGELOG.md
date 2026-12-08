@@ -11,6 +11,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 
 ## 3.6.3 - not released yet
 
+- **Pendulum Isle, the bob-cutters' drift:** looking up and out from just inside the dug drift's mouth you saw the sky past
+  the top of its rock lining. The drift now starts 0.6 m further out on the sand, so the lining covers the mouth. Also in
+  the library's The Gravity Sea (version 15).
 - **Level up system with other mods:** EXP stayed at 0/75 when another mod replaces Raft's hit code (Custom Weapon Damage
   does: its copy of the hit always skips Raft's own, and with it the mod's EXP count). Hits now give EXP and get the Damage
   stat also then, counted where the damage lands on the monster.

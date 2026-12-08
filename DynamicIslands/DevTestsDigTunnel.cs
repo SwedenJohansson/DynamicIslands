@@ -145,6 +145,9 @@ namespace DynamicIslands
 							+ (all.Length > 0 ? ", hit at " + (all[0].point.y - land.SampleHeight(all[0].point) - o).ToString("0.0") + " m from the ground, normal " + all[0].normal.ToString("F1") : "") + ")";
 						int was = leaks + under;
 						if (all.Length == 0) { leaks++; seen.Add("sky " + where); }
+						// (the ground's top met while the ray is still in the passage: its floor at a mouth started on the sand - 12-08,
+						// Pendulum Isle's drift: a look down and out from 4 m in met the sand in the stroke's end 5.9 m off)
+						else if (all[0].collider is TerrainCollider && all[0].normal.y >= 0f && left < 0f && first < 60f) { }
 						else if (all[0].collider is TerrainCollider) { if (all[0].normal.y < 0f) { under++; seen.Add("the ground from below " + where); } else { leaks++; seen.Add("the ground " + all[0].distance.ToString("0.0") + " m off " + where); } }
 						// (a thing met while the ray is still in the passage stands in the cave - a sign, a chest, a plank: no leak;
 						// 11-04, Ironreef's drift sign 4 m in front of an eye failed the check though the ray never left the passage)
