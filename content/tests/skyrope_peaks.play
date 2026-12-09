@@ -8,7 +8,7 @@ wait 3
 kill Screecher
 at 0 -10
 expect height 6.7
-climb 13 -7.15 h=6.7
+climb 13 -7.65 h=6.7
 expect stand 13 -5 h=14 below=15.5
 at 15 1 h=14
 open Chest on the east peak

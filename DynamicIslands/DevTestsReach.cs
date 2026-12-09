@@ -3486,7 +3486,9 @@ namespace DynamicIslands
 			bool hides = false;
 			foreach (var a in acts)
 			{
-				if (a.Verb == "message") continue;
+				// (a signal only opens gates elsewhere (Altitude Market's station vines send "vines" for the office chest);
+				// the vine is still cut by the hide, 12-09 skyreach)
+				if (a.Verb == "message" || a.Verb == "signal") continue;
 				if (a.Verb != "hide") return false;
 				if (!(a.Target.Length == 0 || a.Target.Equals("self", StringComparison.OrdinalIgnoreCase) || (own.Length > 0 && a.Target == own))) return false;
 				hides = true;

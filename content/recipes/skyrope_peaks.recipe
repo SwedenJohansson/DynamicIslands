@@ -6,7 +6,7 @@
 # Built by the recipe player (CIRecipe skyrope_peaks). A flying island: its heights count from its own water line and
 # elevation 30 lifts it 30 m over the sea. Points: the meadow (6.7 m, r 22 round 0 0); the west peak (16 m, r 6 round -13
 # 0), its cabin x -17.5..-13, z -1.5..1.5 (door south, z -1.5); the east peak (14 m, r 6 round 13 0), its ladders at 13
-# -7.15 from the meadow (6.7 m) up its south face; the bridge from -8.5 0 (16 m) to 8.5 0 (14 m), sagging 1.6 m; the
+# -7.65 from the meadow (6.7 m) up its south face; the bridge from -8.5 0 (16 m) to 8.5 0 (14 m), sagging 1.6 m; the
 # lookout chest at 15 2.
 include lib_huts
 include lib_features
@@ -29,6 +29,9 @@ brush flatten at 13 0 r=6 s=20 frames=200 h=14
 brush flatten from 10 -5 to 16 -5 r=1.8 s=20 frames=80 h=14
 brush flatten from 9 0 to 8.5 0 r=2 s=20 frames=80 h=14
 brush rock at 13 0 r=7 s=10 frames=25
+# (SKYREACH 12-09: the ladders' foot cut back to the meadow: the peak's slope buried the lowest ladder (2.6 m of earth
+# at its foot) and nothing could take hold of it; the foot strip like Lantern Spire's ledge, its edge 0.1 m past the top's)
+brush flatten from 10 -8.5 to 16 -8.5 r=1.6 s=20 frames=80 h=6.7
 brush grass at -13 0 r=4 s=20 frames=15
 clear at -13 0 r=8
 clear at 13 0 r=8
@@ -42,7 +45,10 @@ call cabin w=3 d=2 al=peakcabin
 place Bed_Simple - at 3.2 2.0 y=0.1 sit yaw=90
 place Loot_ChestSmall cabinchest at 1 2.2 y=0.1 sit yaw=180
 pop
-call ladders x=13 z=-7.15 h=6.7 n=3 yaw=180
+# (SKYREACH 12-09: the ladders half a metre out from the face, their foot clear of its slope (at -7.15 a hand could not take
+# hold over it); the ledge's edge slopes off short of their top - no floor to step off onto: a plank landing out to them)
+call ladders x=13 z=-7.65 h=6.8 n=3 yaw=180
+place Block_Floor_Wood - at 13 -6.6 h=13.7
 place Bird_Nest - at 11 3 h=14 sit
 place Bird_Nest - at 16 -1 h=14 sit yaw=120
 place Loot_ChestSmall lookoutchest at 15 2 h=14 sit yaw=200
@@ -52,7 +58,8 @@ place Creature_StoneBird screecher at 13 2 h=22
 scatter "Pickup_Landmark_Tree_Pine" 3 at 0 8 r=18 seed=7801 free=6
 scatter "Pickup_Landmark_BerryBush" 3 at 0 0 r=18 seed=7802 free=3
 scatter "Pickup_Landmark_Flower_White" 3 at 0 0 r=18 seed=7803 free=2
-call hives x=0 z=8 r=16 n=1 seed=7804
+# (SKYREACH 12-09: r 16 put the hive on the west peak's steep side, out of a hand's reach; now on the meadow)
+call hives x=0 z=10 r=6 n=1 seed=7804
 call dirt x=0 z=-8 r=14 n=2 seed=7805
 
 info title=Skyrope Peaks

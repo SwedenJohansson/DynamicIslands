@@ -61,6 +61,9 @@ place Zone_Trigger summit at 0 0 h=6
 
 # ===== The ladder down to the ledge: the keeper's oil box, the nests ======================================================
 call ladders x=2 z=9.15 h=2.5 n=1 yaw=0
+# (SKYREACH 12-09: the top's edge slopes away down to the ledge, so at the ladder's top there was no floor to step off onto;
+# a plank landing from the top's flat out over the slope, on the ladder's pillar)
+place Block_Floor_Wood - at 2 8.5 h=5
 place "Box Small" oilbox at 3.6 10.6 h=2.5 sit yaw=10
 place Bird_Nest - at 0.4 10.7 h=2.5 sit
 place Bird_Nest - at 1.2 11 h=2.5 sit yaw=120

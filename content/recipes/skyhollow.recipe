@@ -45,7 +45,9 @@ place Bench_01 - at -1 -4.5 ground sit yaw=270
 
 # ===== The boat in the hollow, lifted with the rock; its crate ===========================================================
 place BoatStranded skyboat at 12 4 ground yaw=110 roll=8
-place Loot_Crate boatcrate at 9.8 6.6 ground sit yaw=30
+# (SKYREACH 12-09: the crate stood inside the boat's hull (1.7 m off its keel line) where no player could stand by it; now
+# on the hollow's west rim beside the hull, toward the meadow)
+place Loot_Crate boatcrate at 8.6 0.4 ground sit yaw=30
 
 # ===== The lookout rocks over the south rim ================================================================================
 place BigBoulder4_Low - at -10 -9 ground scale=0.35 yaw=40
@@ -71,7 +73,7 @@ info description=An island hanging 30 m over the sea - a hermit's cabin on its m
 note hermitchest The hermit's chest | He never said how he got up here. Or why he stayed.
 loot hermitchest Rope*3;Plank*6;Seed_Mango*2;Feather*3
 prop hermitchest loot.refill=0
-note boatcrate Crate in the boat | Still dry. The sea never got it back.
+note boatcrate Crate by the boat | Still dry. The sea never got it back.
 loot boatcrate MetalIngot*2;Nail*8;Hinge*2;Glass*2
 prop boatcrate loot.refill=0
 note nestchest Chest by the nests | Wedged in the rock among the nests, out of the wind.

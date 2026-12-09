@@ -37,6 +37,9 @@ brush rock from -28 -6 to 28 -6 r=5 s=20 frames=40
 brush flatten at -20 -6 r=6 s=20 frames=150 h=9
 brush grass at -20 20 r=11 s=10 frames=20
 call ni8cave x=10 z=16 h=9 yaw=180 al=caverock
+# (SKYREACH 12-09: the den's rock hill (a dry den's dome, as wide as it needs since 11-08) ran 30 m west over the hangar and
+# buried its crate and barrel under its skin; held to 10 m round the den)
+prop caverock cave.dome=10
 clear from -32 -6 to 32 -6 r=7
 clear at -20 20 r=12
 clear at 35.5 2 r=7.5
@@ -51,8 +54,10 @@ place Airplane standplane at -20 -6 h=8.9 sit rot=0,0,0 yaw=90
 place Airplane crashplane at 35.5 2 h=1.95 sit rot=0,0,0 yaw=165
 place WingBroken - at 30 3 drop rot=0,20,170
 place PropellerBlade - at 26 -1.5 drop rot=0,30,90
-place Loot_ChestSmall pilotchest at 31.5 -3.5 ground sit yaw=250
-place Note_Paper flightlog at 30.5 -4.5 ground sit yaw=40
+# (SKYREACH 12-09: both lay 3 m down the strip's east end, on its slope over the drop where nobody could stand by them;
+# now by the strip's east end on its south side, where the ground is gentle, off the plane's path down the middle)
+place Loot_ChestSmall pilotchest at 24.5 -10 ground sit yaw=250
+place Note_Paper flightlog at 23.4 -9.4 ground sit yaw=40
 place Note_Sign stripsign at -26 -0.6 ground yaw=180
 
 # ===== The hangar: the frame of pillars, crates and the mechanics' chest under it =====================================

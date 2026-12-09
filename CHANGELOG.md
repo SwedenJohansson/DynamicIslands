@@ -21,6 +21,14 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   in 10. Now it never is; the `generatedFlyingChance` setting is gone from the Defaults window and spawnpool.txt (an
   older file's line is ignored). A generated island already flying in a world comes down to 30 m the next
   time it loads with the raft and every player at least 60 m from it (nobody on it or under it then).
+- **Flying islands, places nobody could get to:** Lantern Spire: a plank landing at the top of the ladder down to the
+  ledge (its top stood over the slope, with no floor to step off onto). Skyrope Peaks: the east peak's ladders' foot dug
+  out of the slope and a plank landing at their top, so both peak chests can be reached; the wild hive moved off the
+  west peak's steep side onto the meadow. Stormwing Isle: the cave's rock hill no longer runs over the hangar and buries
+  its crate and barrel; the pilot's chest and the flight log now lie on the strip by its east end, not on the slope
+  below it. Skyhollow: the crate in the boat (inside its hull, out of reach) is now the "Crate by the boat", beside it.
+  In the library's The Gravity Sea (version 15): Rut Ek's note in The Lodestone Array fell under the den's floor; it
+  now lies on it.
 - **Pendulum Isle, the bob-cutters' drift:** looking up and out from just inside the dug drift's mouth you saw the sky past
   the top of its rock lining. The drift now starts 0.6 m further out on the sand, so the lining covers the mouth. Also in
   the library's The Gravity Sea (version 15).

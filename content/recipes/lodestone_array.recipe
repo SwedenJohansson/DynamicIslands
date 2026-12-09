@@ -180,7 +180,9 @@ call treasure x=-48 z=-46 r=4 n=1 seed=9696 kind=0
 prop treasure9696 treasure.loot=Scrap*4;Bolt*3;Hinge*1
 # --- The coil-winders' cave (east): a secret --------------------------------------------------------------------------
 call hw_zone x=75 z=-35 al=coilz id=coilcave r=4 msg="A cave in the rock, its walls wound with copper wire - the coil-winders' workshop."
-place Note_Paper rutnote at 73.5 -35.5 h=6.45 drop yaw=180
+# (SKYREACH 12-09: dropped from 6.45 it fell under the den's floor (6.8 there) onto the ground beneath; now dropped from
+# over the floor)
+place Note_Paper rutnote at 72.5 -35.5 h=7.4 drop yaw=180
 loot coilchest CopperIngot*3;Rope*2;Battery*1;Bolt*2
 prop coilchest loot.refill=0
 note coilchest Coil-winders' chest | The coil-winders' chest: copper ingots, spare wire and a battery.
