@@ -3,8 +3,10 @@
 # a room at the end (~51..57); the sign ppburrowsign at 30 45; two hyenas inside; zone pp_burrow at 47 50. Floor 3.52 (a guess).
 # 11-17 w14E: floor 3.3 (dig log), offset from the build; the hyenas wait for zone pp_hyenas (41.5 50).
 # 11-17 w14E: in-cave pictures at absolute heights - a '+h' height is taken over the hill's top, so the camera (and the player) stood on the hill.
+# 12-09: offset -11.1243 -2.807 (the land centre moved 2.8 m as the island grew since 11-17; the old one put the walk on the
+# mouth's south rock flank, off the floor, and ended it just outside the hyena zone).
 island Primeval Park keep
-offset -9.0526 -0.9373
+offset -11.1243 -2.807
 hour 11
 weather Calm
 
