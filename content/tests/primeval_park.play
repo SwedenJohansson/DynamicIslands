@@ -7,7 +7,8 @@
 # platform 18 m); the show lagoon at the bay's head (24 22, 12 m deep) with its feeding platform (6.5..17 21..24, 1.5 m);
 # the great gate across the north horn (-12 56), the Queen's valley behind it, the keeper lodge at 2 84.
 island Primeval Park
-offset -9.0526 -0.9373
+# 12-09: offset -11.1243 -2.807 (the land centre moved 2.8 m as the island grew since 11-17; the old one put every point 2.8 m off).
+offset -11.1243 -2.807
 expect step 0
 expect title Welcome to Primeval Park
 wait 5
