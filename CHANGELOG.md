@@ -55,6 +55,13 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Primeval Park, a shelf by the shore:** a 3x2 m shelf under the rocks by the water was easy to drop onto and had no way
   back up or out. A short ramp now runs from it east into the water, so you swim out. Also in the library's Silver
   Screen Seas.
+- **Primeval Park, three more spots you could not reach or leave:** the dock kiosk's stilt hut stood 2 m into its beach,
+  its ladder buried and a floodlight pole in the way - the hut now stands on the sand, the pole beside it. The hedge
+  maze's pad stood 3 m out of deep water on every side, so on some builds the Children's prize chest could not be
+  reached: sand spits now run down into the sea from the maze gate and from the pad's north-east corner. The pool by
+  the Nest Cave rock ran on under the rock's flank, where on about half the builds a 0.6-0.7 m lip kept you in the water
+  under the rock: the ground under the flank is filled, and a beach runs along the pool's west shore, with ramps out at
+  its south and north ends. Also in the library's Silver Screen Seas (version 12).
 
 ## 3.6.2 - 2026-12-04
 

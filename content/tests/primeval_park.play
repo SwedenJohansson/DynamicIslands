@@ -17,7 +17,7 @@ expect animals Turtle 2
 expect animals Dolphin 3
 
 # Chapter 1 - arrival: the dock, the notice under the arch, the kiosk; the visitor centre and the engineer's report
-walk 31 -33 to 31 -23 h=1.1
+walk 32.3 -33 to 32.3 -23 h=2.2
 zone dock
 expect step 1
 read Evacuation notice
@@ -47,7 +47,7 @@ open Boar keeper's locker
 expect story fuse 2
 expect step 7
 at 61 -68 h=2.5
-walk 61 -67 to 61 -61 h=2.1
+walk 61 -67 to 61 -61 h=3
 zone river
 expect step 8
 at 60.3 -52 h=-1
