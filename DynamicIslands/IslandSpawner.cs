@@ -65,7 +65,14 @@ namespace DynamicIslands.Editor
 
 		#region Elevation (flying and underwater islands)
 
-		public const float MinElevation = -100f, MaxElevation = 250f;
+		/// <summary>
+		/// MaxElevation: the highest a flying island floats - its own water line (the editor's sea level) at most 30 m over the
+		/// sea (12-09, was 250: islands 40-90 m up were too far to build up to from the raft). The editor, recipes, map types
+		/// and every new placement keep to it; an island already in a world keeps the height it was placed at.
+		/// </summary>
+		public const float MinElevation = -100f, MaxElevation = 30f;
+		/// <summary>A height for a new placement kept to MaxElevation (an older .island file saved higher comes in at 30 m).</summary>
+		public static float CapHeight(float e) { return e > MaxElevation ? MaxElevation : e; }
 		/// <summary>Islands raised more than this above the sea are built as flying islands (holes + rocky underside).</summary>
 		public const float FlyingThreshold = 3f;
 		/// <summary>Clearance kept between a flying island's underside and the sea, so a raft can pass beneath.</summary>
@@ -81,7 +88,7 @@ namespace DynamicIslands.Editor
 		/// <summary>The elevation saved in an island file (0 if it can't be read).</summary>
 		public static float ElevationOf(string islandName)
 		{
-			try { return IslandFile.Load(PathFor(islandName)).Elevation; }
+			try { return CapHeight(IslandFile.Load(PathFor(islandName)).Elevation); }
 			catch { return 0f; }
 		}
 

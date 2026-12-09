@@ -667,7 +667,7 @@ namespace DynamicIslands.Editor
 		public static bool Under(Vector3 at)
 		{
 			if (Mathf.Abs(at.y) > NearSea) return false;
-			RaycastHit[] hits = Physics.RaycastAll(at + Vector3.up * 0.5f, Vector3.up, IslandSpawner.MaxElevation + 50f, 1 << IslandSpawner.TerrainLayer, QueryTriggerInteraction.Ignore);
+			RaycastHit[] hits = Physics.RaycastAll(at + Vector3.up * 0.5f, Vector3.up, 300f, 1 << IslandSpawner.TerrainLayer, QueryTriggerInteraction.Ignore);
 			foreach (RaycastHit h in hits)
 				if (h.collider != null && h.collider.name == "Underside" && IslandSpawner.SpawnedRoots.Contains(h.collider.transform.root.gameObject)) return true;
 			return false;

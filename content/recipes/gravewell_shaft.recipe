@@ -161,7 +161,7 @@ note ollenote Diver Olle Strand's slate | (A diver's slate, scratched with a nai
 note pilotnote Supply pilot's note | Engine died at 200 m over the Gravity Sea - no warning, the compass spinning like a top. Put her down by the shaft. She went under in a minute. Swam for it. The load was for the pump hall: if anyone wants it, it is still in the crate. - E. Lind, Institute supply flight
 note pumphall Pump hall | The pump hall's chest: the shift's last pay and a spare coil of wire.
 note smelterstore Smelter store | The smelter store: Halvard's heavy plans - an electric smelter, an advanced biofuel extractor and an advanced anchor - "for the Array's foundations".
-note log7 Halvard's log 7 | HALVARD - LOG 7\n\nThe Array hangs 35 m over the sea, on the field it makes itself. Its root is on the seabed under it. To stop it, both must be shut off - the crown above and the root below.\n\nI am going up to the Stair of Hours. From there the telescope sees the crown. Band 1100.
+note log7 Halvard's log 7 | HALVARD - LOG 7\n\nThe Array hangs 30 m over the sea, on the field it makes itself. Its root is on the seabed under it. To stop it, both must be shut off - the crown above and the root below.\n\nI am going up to the Stair of Hours. From there the telescope sees the crown. Band 1100.
 note pumpkeybox Gallery crate | A crate in gallery 2, the pump hall's key on top of it.
 loot pumphall MetalIngot*2;CopperIngot*2;Bolt*2
 prop pumphall loot.refill=0

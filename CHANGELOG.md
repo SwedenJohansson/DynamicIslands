@@ -11,6 +11,16 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 
 ## 3.6.3 - not released yet
 
+- **Flying islands at most 30 m up:** flying islands floated 40-90 m over the sea, too far to build up to from the raft.
+  Now 30 m is the highest (from the island's own water line): the editor's Height and Flying preset, `SetElevation`,
+  `SpawnIsland`, recipes and the Sky island map type (now 22-30 m) keep to it, and an island file saved higher comes
+  in at 30 m (the editor opens it at 30 m and says so). Library and saved islands already in a world stay where they are. Lowered to 30 m:
+  Lantern Spire and Skyhollow (were 60 m), Skyrope Peaks (58), Driftcloud Islet (55), Stormwing Isle (45), and in the
+  library's The Gravity Sea Altitude Market and The Lodestone Array (35).
+- **Random islands never fly:** a brand-new generated island (and the Random island map type) was a flying one 1 time
+  in 10. Now it never is; the `generatedFlyingChance` setting is gone from the Defaults window and spawnpool.txt (an
+  older file's line is ignored). A generated island already flying in a world comes down to 30 m the next
+  time it loads with the raft and every player at least 60 m from it (nobody on it or under it then).
 - **Pendulum Isle, the bob-cutters' drift:** looking up and out from just inside the dug drift's mouth you saw the sky past
   the top of its rock lining. The drift now starts 0.6 m further out on the sand, so the lining covers the mouth. Also in
   the library's The Gravity Sea (version 15).

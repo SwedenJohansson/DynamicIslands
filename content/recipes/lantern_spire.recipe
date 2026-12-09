@@ -1,5 +1,5 @@
 # Lantern Spire - a new island of the library, small, a flying one
-# A small rocky island that floats 60 m over the sea, a lantern hut on its flat top and the sky keeper's beacon - gone
+# A small rocky island that floats 30 m over the sea, a lantern hut on its flat top and the sky keeper's beacon - gone
 # dark. Nothing leads up: players build stairs or pillars up from the raft. A ladder goes down the north flank to a
 # ledge where the keeper kept his lamp oil and the birds nest. The island the Lockkeeper's Isle brings when its main
 # quest is done (its "Islands it brings" rule); it also comes on its own.
@@ -7,7 +7,7 @@
 # ledge, light the beacon (it shows where his key hangs), open the sky keeper's chest.
 #
 # Built by the recipe player (CIRecipe lantern_spire) through the editor's own operations. Points (metres over the
-# island's own water line; in the world it all floats 60 m higher): the flat top (5 m, r 9 round 0 0); the lantern hut
+# island's own water line; in the world it all floats 30 m higher): the flat top (5 m, r 9 round 0 0); the lantern hut
 # x -2.25..0.75, z 1..4, open to the south; the beacon at 4 3; the ledge on the north flank x 0..4, z 10.5 (2.5 m),
 # its ladder at x 2 against the face at z 9.15.
 include lib_huts
@@ -18,7 +18,7 @@ gen Trees=0.05 Bushes=0.2 Rocks=0.4 Harvest=0.05 BeachThings=0
 gen Seed=9172 Radius=22 Height=11 Roughness=0.45 Peaks=1 Shape=0 Style=3 BeachWidth=0.1 Cliffs=0.7 PeakShape=0.5
 gen Water=0 SeaRocks=0 SeaFinds=0 Sunken=0 Hostiles=0 Friendly=0 SeaLife=0
 generate
-elevation 60
+elevation 30
 
 # ===== Terrain: the flat top at 5 m, the ledge on the north flank at 2.5 m ===============================================
 brush flatten at 0 0 r=9 s=20 frames=80 h=5
@@ -75,7 +75,7 @@ scatter "Pickup_Landmark_BerryBush" 3 at 0 0 r=8 seed=7202 free=2
 # ===== Settings, story items, notes, behaviours, quest (5 steps) ==========================================================
 info title=Lantern Spire
 info author=Custom Islands
-info description=A rock floating 60 m over the sea, a lantern hut on its top and the sky keeper's beacon - gone dark. Build your way up from the raft, find the keeper's oil and light the beacon again. The Lockkeeper's Isle brings it when its main quest is done; it also comes on its own.
+info description=A rock floating 30 m over the sea, a lantern hut on its top and the sky keeper's beacon - gone dark. Build your way up from the raft, find the keeper's oil and light the beacon again. The Lockkeeper's Isle brings it when its main quest is done; it also comes on its own.
 island on.arrive=message||High over the water, a rock hangs in the air - a little hut on its top, and a beacon that has gone dark.
 
 story lampoil|Lamp oil|BioFuel|The sky keeper's last can of lamp oil, from the ledge under the rock.

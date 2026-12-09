@@ -506,14 +506,14 @@ namespace DynamicIslands.Editor
 
 			RectTransform heightRow = UIKit.Row(island, UIKit.RowHeight, 4f);
 			UIKit.Size(UIKit.Label(heightRow, "Height", 14, UIKit.TextMuted).gameObject, 62);
-			elevationField = UIKit.Field(heightRow, "0", "0", UIKit.RowHeight, "Metres above the sea the island floats at in a world: 60 = flying, -30 = under water, 0 = normal");
+			elevationField = UIKit.Field(heightRow, "0", "0", UIKit.RowHeight, "Metres above the sea the island floats at in a world: up to 30 = flying, -30 = under water, 0 = normal");
 			elevationField.contentType = InputField.ContentType.DecimalNumber;
 			elevationField.characterLimit = 6;
 			elevationField.onEndEdit.AddListener(v => SetElevation(v));
 			UIKit.Size(UIKit.Label(heightRow, "m", 14, UIKit.TextMuted).gameObject, 18);
 			RectTransform presets = UIKit.Row(island, 26f, 4f);
 			presetSea = UIKit.Button(presets, "At sea", () => SetElevation("0"), "A normal island (height 0)", -1, 26, 12);
-			presetFlying = UIKit.Button(presets, "Flying", () => SetElevation("60"), "Floats above the sea (60 m; type another height above)", -1, 26, 12);
+			presetFlying = UIKit.Button(presets, "Flying", () => SetElevation("30"), "Floats above the sea (30 m, the highest; type a lower height above)", -1, 26, 12);
 			presetSunken = UIKit.Button(presets, "Sunken", () => SetElevation("-30"), "Lies under water (-30 m; type another depth above)", -1, 26, 12);
 			RectTransform floorRow = UIKit.Row(island, 26f, 4f, "SeaFloor");
 			UIKit.Size(UIKit.Label(floorRow, "Sea floor", 14, UIKit.TextMuted).gameObject, 62);

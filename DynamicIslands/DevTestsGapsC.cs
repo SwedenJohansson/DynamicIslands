@@ -356,7 +356,7 @@ namespace DynamicIslands
 		static Dictionary<string, float> gcOverridesBefore;
 		const string GcPresetName = "cigapspreset";
 
-		[ConsoleCommand(name: "CIGapsP2Gen", docs: "Dev, anywhere (player 2), IM24/IM31: this PC's own generator inputs made unlike the host's: spawn pool numbers (generated 80, flying 1, gather 1, shallows 1), the generator window's last settings, and a preset file 'cigapspreset': CIGapsP2Gen on | off | check. Logs P2GEN ..")]
+		[ConsoleCommand(name: "CIGapsP2Gen", docs: "Dev, anywhere (player 2), IM24/IM31: this PC's own generator inputs made unlike the host's: spawn pool numbers (generated 80, gather 1, shallows 1), the generator window's last settings, and a preset file 'cigapspreset': CIGapsP2Gen on | off | check. Logs P2GEN ..")]
 		public static void GapsP2GenCommand(string[] args)
 		{
 			string what = args != null && args.Length > 0 ? args[0] : "check";
@@ -364,7 +364,7 @@ namespace DynamicIslands
 			if (what == "on")
 			{
 				if (gcOverridesBefore == null) { gcOverridesBefore = new Dictionary<string, float>(CustomIslandSpawner.TestOverrides); gcGenLast = IslandGenerator.Last; }
-				foreach (var kv in new Dictionary<string, float> { { "generated", 80f }, { "generatedflyingchance", 1f }, { "generatedgather", 1f }, { "generatedshallows", 1f } })
+				foreach (var kv in new Dictionary<string, float> { { "generated", 80f }, { "generatedgather", 1f }, { "generatedshallows", 1f } })
 				{ CustomIslandSpawner.SetValue(kv.Key, kv.Value); CustomIslandSpawner.TestOverrides[kv.Key] = kv.Value; }
 				var odd = new IslandGenSettings { Radius = 260f, Height = 140f, Roughness = 1f, Peaks = 6, ObjectDensity = 1f };
 				IslandGenerator.Last = odd;
@@ -384,7 +384,7 @@ namespace DynamicIslands
 				try { if (System.IO.File.Exists(preset)) System.IO.File.Delete(preset); } catch { }
 				CustomIslandSpawner.LoadPool(true);
 			}
-			Log("P2GEN generated " + Gf(CustomIslandSpawner.GeneratedWeight, "F0") + " flying " + Gf(CustomIslandSpawner.GeneratedFlyingChance) + " gather " + Gf(CustomIslandSpawner.GeneratedGather) + " shallows " + Gf(CustomIslandSpawner.GeneratedShallows) +
+			Log("P2GEN generated " + Gf(CustomIslandSpawner.GeneratedWeight, "F0") + " gather " + Gf(CustomIslandSpawner.GeneratedGather) + " shallows " + Gf(CustomIslandSpawner.GeneratedShallows) +
 				", generator window radius " + Gf(IslandGenerator.Last.Radius, "F0") + ", presets [" + string.Join(" ", GeneratorWindow.PresetNames().ToArray()) + "] (" + GWho() + ")");
 			Log("PASS: p2 gen " + what);
 		}

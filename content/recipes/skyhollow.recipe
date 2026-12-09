@@ -1,11 +1,11 @@
 # Skyhollow - a new medium island of the library (ROADMAP 3d NI7b), no quest - a floating one
-# An island torn out of the sea and hung 60 m over it. Up on its meadow stand a hermit's cabin, his fire and woodpile,
+# An island torn out of the sea and hung 30 m over it. Up on its meadow stand a hermit's cabin, his fire and woodpile,
 # a mango and berry bushes, a wild hive - and in a hollow on its east side lies a whole boat, lifted from the sea with
 # the rock and stuck there ever since. On the north rim the seabirds nest. Peaceful:
 # no monsters up here, only the wind. Build your way up from the raft.
 #
 # Built by the recipe player (CIRecipe skyhollow) through the editor's own operations. Points (metres over the island's
-# own water line; in the world it all hangs 60 m higher): the meadow (7 m, r 10 round 0 0); the hermit's cabin x
+# own water line; in the world it all hangs 30 m higher): the meadow (7 m, r 10 round 0 0); the hermit's cabin x
 # -6..-1.5, z -1..2 (its door south at -3.75 -1), his chest at -5 1.4; the boat's hollow round 12 4 (5 m); the nesting
 # rim round 0 13 (7 m) with the nest chest at -0.1 11.9; the lookout rocks at -10 -9.
 include lib_huts
@@ -18,7 +18,7 @@ gen Trees=0.12 Bushes=0.3 Rocks=0.4 Harvest=0.2 BeachThings=0
 gen Seed=7715 Radius=30 Height=12 Roughness=0.4 Peaks=1 Shape=0 Style=0 BeachWidth=0.1 Cliffs=0.6 PeakShape=0.5
 gen Water=0 SeaRocks=0 SeaFinds=0 Sunken=0 Hostiles=0 Friendly=0 SeaLife=0
 generate
-elevation 60
+elevation 30
 
 # ===== Terrain: the meadow; the boat's hollow; the nesting rim to the north; grass and rock =======================
 brush flatten at 0 0 r=10 s=20 frames=100 h=7
@@ -66,7 +66,7 @@ call dirt x=0 z=0 r=9 n=2 seed=7754
 
 info title=Skyhollow
 info author=Custom Islands
-info description=An island hanging 60 m over the sea - a hermit's cabin on its meadow, a whole boat lifted with the rock and stuck in a hollow on its side, a rim where the seabirds nest. Peaceful, no monsters. Build your way up from the raft. No quest - an island to explore.
+info description=An island hanging 30 m over the sea - a hermit's cabin on its meadow, a whole boat lifted with the rock and stuck in a hollow on its side, a rim where the seabirds nest. Peaceful, no monsters. Build your way up from the raft. No quest - an island to explore.
 
 note hermitchest The hermit's chest | He never said how he got up here. Or why he stayed.
 loot hermitchest Rope*3;Plank*6;Seed_Mango*2;Feather*3

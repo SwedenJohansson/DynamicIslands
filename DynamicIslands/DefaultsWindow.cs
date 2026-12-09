@@ -51,7 +51,6 @@ namespace DynamicIslands.Editor
 		static readonly Setting[] Generated =
 		{
 			new Setting("generated", "Weight of new generated islands", "Brand-new random islands join the pool with this weight (0 = never); each is saved as gen-<style>-<seed>.island"),
-			new Setting("generatedFlyingChance", "Chance one flies (0-1)", "The chance that a generated island is a flying one (0-1)"),
 			new Setting("generatedGather", "Things to gather (0-1)", "The generator's Things to gather on them: trees to cut, fruit, berries and flowers that suit the style (0 = none, 1 = much)"),
 			new Setting("generatedShallows", "Finds in the shallows (0-1)", "The generator's Finds in the shallows on them: sand, clay, stone, ores, scrap, clams and seaweed just off the shore (0 = none, 1 = much)"),
 			new Setting("generatedShallowsDepth", "... down to (m)", "How far out the finds in the shallows go: from 0.6 m under water down to this depth (2-20 m; 6 as the generator has it)"),

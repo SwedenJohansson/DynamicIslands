@@ -83,7 +83,7 @@ namespace DynamicIslands
 
 		/// <summary>
 		/// Editor Y of the sea as the island will meet it in a world (ROADMAP E2): the sea level less the island's height -
-		/// 60 m below a flying island, 30 m above a sunken one. The blue plane is shown there.
+		/// 30 m below a flying island, 30 m above a sunken one. The blue plane is shown there.
 		/// </summary>
 		public static float EditorSeaInWorld { get { return (terraineditor.terrain != null ? terraineditor.terrain.transform.position.y : 0f) + EditorWaterLevel - currentElevation; } }
 
@@ -1125,7 +1125,11 @@ namespace DynamicIslands
 				int missing = IslandSpawner.SpawnObjects(island, holder.transform, true);
 
 				currentIslandName = name;
-				currentElevation = island.Elevation;
+				// (12-09: flying islands float at most 30 m up - an older file saved higher opens at 30 m, the file itself
+				// unchanged until it is saved again)
+				currentElevation = IslandSpawner.CapHeight(island.Elevation);
+				if (island.Elevation > IslandSpawner.MaxElevation)
+					Notify("'" + name + "' was saved " + island.Elevation.ToString("0") + " m up: flying islands float at most " + IslandSpawner.MaxElevation.ToString("0") + " m up now, so its height is " + IslandSpawner.MaxElevation.ToString("0") + " m (saved like that next time)", false, 8);
 				currentIslandTail = new Dictionary<string, byte[]>(island.Tail ?? new Dictionary<string, byte[]>());
 				currentIslandProps = new Dictionary<string, string>(island.Props);
 				// Undo steps refer to the terrain/objects that were just replaced
@@ -1607,12 +1611,12 @@ namespace DynamicIslands
 			terraineditor.modificationAction = terraineditor.TerrainModificationAction.PaintLayer;
 			Debug.Log("[CUSTOM ISLANDS] Painting " + TerrainPainter.LayerNames[layer]);
 		}
-		[ConsoleCommand(name: "SetElevation", docs: "Editor: metres above sea level this island floats at in game (e.g. 60 = a flying island, -25 = under water, 0 = normal). Saved with the island.")]
+		[ConsoleCommand(name: "SetElevation", docs: "Editor: metres above sea level this island floats at in game (e.g. 30 = a flying island, the highest one floats; -25 = under water, 0 = normal). Saved with the island.")]
 		public static void SetElevationCommand(string[] args)
 		{
 			float v;
 			if (args == null || args.Length == 0 || !float.TryParse(args[0], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out v) || float.IsNaN(v))
-			{ Notify("Elevation is " + currentElevation + " m. Usage: SetElevation <metres>  (60 = flying, -25 = under water, 0 = normal)"); return; }
+			{ Notify("Elevation is " + currentElevation + " m. Usage: SetElevation <metres>  (up to 30 = flying, -25 = under water, 0 = normal)"); return; }
 			IslandSettingsUndo.Change(() => currentElevation = Mathf.Clamp(v, IslandSpawner.MinElevation, IslandSpawner.MaxElevation)); // (an undo step, like the Island tab's)
 			EditorUI.RefreshIsland();
 			Notify("Island elevation: " + IslandSpawner.DescribeElevation(currentElevation) + " (saved with the island)");

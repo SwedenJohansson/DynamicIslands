@@ -4,7 +4,7 @@
 # to the meadow. Pines and berries on the meadow, a wild hive, flowers. A screecher nests on the peaks - a monster island.
 #
 # Built by the recipe player (CIRecipe skyrope_peaks). A flying island: its heights count from its own water line and
-# elevation 58 lifts it 58 m over the sea. Points: the meadow (6.7 m, r 22 round 0 0); the west peak (16 m, r 6 round -13
+# elevation 30 lifts it 30 m over the sea. Points: the meadow (6.7 m, r 22 round 0 0); the west peak (16 m, r 6 round -13
 # 0), its cabin x -17.5..-13, z -1.5..1.5 (door south, z -1.5); the east peak (14 m, r 6 round 13 0), its ladders at 13
 # -7.15 from the meadow (6.7 m) up its south face; the bridge from -8.5 0 (16 m) to 8.5 0 (14 m), sagging 1.6 m; the
 # lookout chest at 15 2.
@@ -17,7 +17,7 @@ gen Trees=0.19 Bushes=0.65 Rocks=0.68 Harvest=0.40 BeachThings=0.00
 gen Seed=7705 Radius=28 Height=8 Roughness=0.4 Peaks=1 Shape=0 Style=0 BeachWidth=0.1 Cliffs=0.6 PeakShape=0.5
 gen Water=0 SeaRocks=0 SeaFinds=0 Sunken=0 Hostiles=0 Friendly=0 SeaLife=0
 generate
-elevation 58
+elevation 30
 
 # ===== Terrain: the meadow, the two peaks, the ledge under the east peak's ladders ======================================
 brush flatten at 0 0 r=22 s=20 frames=80 h=6.7

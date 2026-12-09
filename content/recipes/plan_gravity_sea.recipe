@@ -1,6 +1,6 @@
 # plan_gravity_sea - the library's plan "The Gravity Sea" (storyline SL5): the Halvard Institute's Lodestone Array tore
 # islands out of the sea and left their roots on the seabed. Ten story islands in sky/seabed pairs - each sky island's
-# WHEN brings its sunken root - from Lodestone Quay to the Array's crown (35 m up) and its root (35 m down), plus a side
+# WHEN brings its sunken root - from Lodestone Quay to the Array's crown (30 m up) and its root (35 m down), plus a side
 # pair (Weatherglass Shoal at km 5, its drowned twin near it, north). No Raft story, no random islands: the sky must not
 # fill with strangers. Every one of Raft's story blueprints is a quest step on the way.
 #
@@ -12,7 +12,7 @@ plan story off
 plan rule quay | island:Lodestone Quay | start | receiver:500 | The Receiver's first signal: a harbour master's call sign, then a voice - "Lodestone Quay. The hill is gone. Anyone?" | Lodestone Quay | first | quest
 plan rule orchard | island:Upfall Orchard | quest:quay | receiver:700 | On 700, a wind-chime clatter and an old man humming - from somewhere ABOVE the sea. | Upfall Orchard | after:quay | signal:roots
 plan rule cellar | island:Rootcellar Deep | signal:orchard:roots | receiver:600 | The orchard's roots answer on 600: a bell ringing under water, slow and muffled. | Rootcellar Deep | after:orchard | quest
-plan rule market | island:Altitude Market | rule:cellar | receiver:900 | A market crier on 900, shouting prices into the wind - 35 m up. | Altitude Market | after:cellar | step:9
+plan rule market | island:Altitude Market | rule:cellar | receiver:900 | A market crier on 900, shouting prices into the wind - 30 m up. | Altitude Market | after:cellar | step:9
 plan rule sink | island:Sinkmarket Floor | signal:market:ballast | receiver:700 | Where the ballast stone fell, the Receiver picks up a diving bell's tapping on 700. | Sinkmarket Floor | after:market | quest
 plan rule pendulum | island:Pendulum Isle | quest:sink | receiver:1000 | On 1000, a slow tick - tock, tick - tock: a pendulum hall, low over the water. | Pendulum Isle | after:sink | zone:keel
 plan rule gravewell | island:Gravewell Shaft | quest:pendulum | receiver:900 | Straight down from the keel: a pump hall's alarm on 900, 45 m under the sea. | Gravewell Shaft | after:pendulum | quest

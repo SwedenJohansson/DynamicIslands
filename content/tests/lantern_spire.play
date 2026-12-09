@@ -1,4 +1,4 @@
-# Play test of Lantern Spire (CIPlay lantern_spire, in a test world 'CI ...'): a flying island (Height 60 m). Points as
+# Play test of Lantern Spire (CIPlay lantern_spire, in a test world 'CI ...'): a flying island (Height 30 m). Points as
 # in its recipe: the flat top (5 m over the island's own water line, r 9 round 0 0); the lantern hut x -2.25..0.75,
 # z 1..4, open to the south; the beacon at 4 3; the ledge at 2 10.5 (2.5 m), its ladder against the face at z 9.15.
 island Lantern Spire
@@ -6,7 +6,7 @@ offset 0 0
 expect step 0
 expect title The Light in the North
 wait 5
-# On the top (heights count from the island's own water line, 60 m up: the top is 5 m over it)
+# On the top (heights count from the island's own water line, 30 m up: the top is 5 m over it)
 at 0 -3
 expect height 5
 zone summit

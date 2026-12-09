@@ -1,4 +1,4 @@
-# Altitude Market - an island of the library's plan The Gravity Sea (a sky island, 35 m over the sea)
+# Altitude Market - an island of the library's plan The Gravity Sea (a sky island, 30 m over the sea)
 # The Lodestone Quay's market town, torn up with the hill on Lift Day: a market square of Caravan Town's caravans, tents,
 # baskets and crates on a jagged rock plate, the old cable-car station grown shut with vines, a clock tower on stilts
 # (screechers nest round it; its room behind a keypad) with a zipline from its deck down to the lower terrace, and at the
@@ -9,7 +9,7 @@
 # Floor, where the stone lands).
 #
 # Built by the recipe player (CIRecipe altitude_market) through the editor's own operations. Points (metres over the
-# island's own water line; in the world it all floats 35 m higher): the square at 5 m (r 16 round 0 0); the station
+# island's own water line; in the world it all floats 30 m higher): the square at 5 m (r 16 round 0 0); the station
 # x -15..-10.5, z -4..-1; the clock tower x 8..12.5, z 6..10.5, its deck 2.6 m up; the lower terrace at 2 m round 18 -14;
 # the ballast crane at 20.5 -17 (its hook at 23.1 -19.6).
 include lib_features
@@ -27,7 +27,7 @@ gen Trees=0.08 Bushes=0.3 Rocks=0.3 Harvest=0.25 BeachThings=0
 gen Seed=9551 Radius=85 Height=11 Roughness=0.45 Peaks=1 Shape=0 Style=0 BeachWidth=0.1 Cliffs=0.7 PeakShape=0.5
 gen Water=0 SeaRocks=0 SeaFinds=0 Sunken=0 Hostiles=0 Friendly=0 SeaLife=0
 generate
-elevation 35
+elevation 30
 
 # --- Terrain: the square at 5 m, the lower terrace at 2 m -----------------------------------------------------------
 push at 30 -38
@@ -128,7 +128,7 @@ pop
 
 # --- DEEP 10-25: Pylon Hill and the cable car's top pylon; the trail's foot and the summit as zones; the key ---------
 call hw_zone x=-6.4 z=17.8 al=pylonfootz id=pylonfoot r=5 msg="Pylon Hill. The cable car's cables run from its top out over the edge - and stop in the air."
-call hw_zone x=-25 z=40 al=pylontopz id=pylontop r=8 h=1 msg="The top of Pylon Hill. The whole town below, the sea 65 m down, and the quay's hill far off, cut flat."
+call hw_zone x=-25 z=40 al=pylontopz id=pylontop r=8 h=1 msg="The top of Pylon Hill. The whole town below, the sea 60 m down, and the quay's hill far off, cut flat."
 call hw_mast x=-25 z=40 h0=30 lv=4 a=pylon chest=keybox top=Placeable_Lantern_Metal
 place Note_Paper oskarnote at -29 36.5 h=30.1 drop yaw=10
 scatter "Pickup_Landmark_Tree_Palm 3" 3 at -25 40 r=30 seed=9581 free=3
@@ -160,11 +160,11 @@ place Note_Paper newsnote at -26 -61 ground drop yaw=60
 # --- Settings, story items, notes, behaviours, quest ----------------------------------------------------------------
 info title=Altitude Market
 info author=Custom Islands
-info description=The quay's market town, torn into the sky 35 m up and as big as Raft's own big islands: caravans and tents on a rock plate, Pylon Hill with the cable car's top pylon, a toll house in ruins, a smugglers' hole, a newspaper plane, a cable-car station grown shut with vines, a clock tower full of screechers, a zipline and a ballast crane over the drop. The fourth island of The Gravity Sea.
+info description=The quay's market town, torn into the sky 30 m up and as big as Raft's own big islands: caravans and tents on a rock plate, Pylon Hill with the cable car's top pylon, a toll house in ruins, a smugglers' hole, a newspaper plane, a cable-car station grown shut with vines, a clock tower full of screechers, a zipline and a ballast crane over the drop. The fourth island of The Gravity Sea.
 island on.arrive=message||A market in the sky: caravans, tents, a clock tower - and a crane leaning out over nothing.
 
 story clockcode|Clock tower keypad open|Note_Paper|The clock tower room's keypad, unlocked with the crier's code.
-story ballastdrop|Ballast dropped|Placeable_Lantern_Metal|You let the ballast stone go: it fell 35 m into the sea, where the market's lower town lies.
+story ballastdrop|Ballast dropped|Placeable_Lantern_Metal|You let the ballast stone go: it fell 30 m into the sea, where the market's lower town lies.
 
 note crier Market crier's board | MARKET DAY - HEAR YE\n\nThe market is OPEN, Lift Day or no Lift Day.\nStalls: fruit, rope, fireworks (in the tent by the square).\nThe cable-car is shut - vines. Bring a blade.\nClock tower room: the code is the hour the hill went up, 3:51, then 7 for luck - 3517.\nThe ballast crane holds the market level. DO NOT pull the release.
 story cranekey|Ballast release key|Bolt|The ballast release's key, which the craneman Oskar hid on the cable car's top pylon.
@@ -222,7 +222,7 @@ prop terracezone zone.radius=4
 prop terracezone zone.message=The lower terrace. The ballast crane leans out over the drop.
 prop rimzone zone.id=market_rim
 prop rimzone zone.radius=8
-prop rimzone zone.message=The market's rim. Stalls, a clock tower - and the sea 35 m below.
+prop rimzone zone.message=The market's rim. Stalls, a clock tower - and the sea 30 m below.
 
 prop ballaststone obj.name=ballaststone
 prop ballastcam obj.name=ballastcam
@@ -233,7 +233,7 @@ prop release on.use=signal||ballast\nhide|ballaststone\ngive||story:ballastdrop*
 prop release else.use=message||The release is locked - its key is gone. A chalked arrow on the crane points up at Pylon Hill. (If the stone is already gone: down there, under the splash, is the market's lower town.)
 
 quest title=Market Day in the Sky
-quest intro=A market town 35 m over the sea. Make for the clock tower and climb onto its rim.
+quest intro=A market town 30 m over the sea. Make for the clock tower and climb onto its rim.
 step reach|market_rim|1|Make for the clock tower; climb onto the market's rim
 step read|Market crier's board|1|Read the crier's board in the square
 step reach|station|1|Cut the vines and go into the cable-car station

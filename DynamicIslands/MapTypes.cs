@@ -29,7 +29,7 @@ namespace DynamicIslands.Editor
 		public List<string> Sets = new List<string>();
 		/// <summary>Chance of floating in the air, and how high then (m above sea level).</summary>
 		public float FlyingChance;
-		public float FlyingMin = 40f, FlyingMax = 90f;
+		public float FlyingMin = 22f, FlyingMax = IslandSpawner.MaxElevation;
 		/// <summary>Under water: its top this many metres below the surface (0 = not sunken).</summary>
 		public float SunkenDepth;
 		/// <summary>What is placed on the generated land (optional).</summary>
@@ -309,7 +309,7 @@ namespace DynamicIslands.Editor
 
 		public static readonly List<MapType> All = new List<MapType>
 		{
-			new MapType { Name = "random", Label = "Random island", Description = "Any style and size; now and then a flying one", FlyingChance = 0.1f,
+			new MapType { Name = "random", Label = "Random island", Description = "Any style and size (never a flying one: those are the Sky island type)",
 				Ranges = new MapTypeRanges { Random = true, Styles = AllStyles } },
 			Styled("tropical", "Tropical island", "Palms, bushes and fruit trees", TerrainPainter.Tropical),
 			Styled("snowy", "Snowy island", "Pines and snow drifts (Temperance)", TerrainPainter.Snowy),
@@ -372,7 +372,7 @@ namespace DynamicIslands.Editor
 				Ranges = Gen(Of(TerrainPainter.Tropical), IslandShapes.Round, 52f, 87f, 9f, 13f, 0.6f, 0f),
 				Content = Sunken },
 
-			new MapType { Name = "sky", Label = "Sky island", Title = "Sky island", Description = "A small island floating high in the air, with a cache", FlyingChance = 1f, FlyingMin = 45f, FlyingMax = 90f,
+			new MapType { Name = "sky", Label = "Sky island", Title = "Sky island", Description = "A small island floating high in the air, with a cache", FlyingChance = 1f, FlyingMin = 22f, FlyingMax = IslandSpawner.MaxElevation,
 				Ranges = Gen(Of(TerrainPainter.Tropical, TerrainPainter.Forest), IslandShapes.Round, 39f, 70f, 12f, 25f, 0.5f, 0.6f, 2),
 				Content = (k, s) => k.Chest("Loot_ChestSmall", k.Highest(k.Mid, s.Radius * 0.6f), "Sky cache", MapKit.Loot("Metal")) },
 
@@ -597,7 +597,7 @@ namespace DynamicIslands.Editor
 			elevation = 0f;
 			if (type.SunkenDepth > 0f) elevation = -(s.Height + type.SunkenDepth + (float)rnd.NextDouble() * 4f);
 			else if (type.FlyingChance > 0f && rnd.NextDouble() < type.FlyingChance)
-				elevation = type.FlyingMin + (float)rnd.NextDouble() * (type.FlyingMax - type.FlyingMin);
+				elevation = Mathf.Min(type.FlyingMin + (float)rnd.NextDouble() * (type.FlyingMax - type.FlyingMin), IslandSpawner.MaxElevation); // (12-09: never over 30 m)
 			return s;
 		}
 

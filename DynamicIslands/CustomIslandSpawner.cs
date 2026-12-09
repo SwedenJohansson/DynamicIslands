@@ -45,8 +45,6 @@ namespace DynamicIslands.Editor
 		public static IslandGenSettings RollGenerated(System.Random rnd, int[] styles) { return IslandGenerator.RandomSettings(rnd, styles, WorldOptions.On(WorldOptions.FullerIslands)); }
 
 		public static int[] GeneratedStyles = { TerrainPainter.Tropical, TerrainPainter.Snowy, TerrainPainter.Desert, TerrainPainter.Forest, TerrainPainter.Volcanic };
-		/// <summary>Chance that a generated island is a flying one.</summary>
-		public static float GeneratedFlyingChance = 0.1f;
 		/// <summary>The generator's things to gather on generated islands (GenGather, ROADMAP LM9): how much on the land and in
 		/// the shallows (0-1, 0 = none as before), how deep the shallows' finds go (m) and the kinds switched off ("" = all on).</summary>
 		public static float GeneratedGather = 0f, GeneratedShallows = 0f, GeneratedShallowsDepth = GenGather.DefaultDepth;
@@ -239,6 +237,9 @@ namespace DynamicIslands.Editor
 		/// <summary>Tests (mprk34 RK3, host): the players don't hold an island either - with TestRaftFarAway the host's copy unloads under player 2.</summary>
 		internal static bool TestPlayersFarAway;
 
+		/// <summary>How far (m, from its land's edge) the raft and every player must be for an old generated flying island to be lowered.</summary>
+		const float LowerClearance = 60f;
+
 		static void StreamIslands(Vector3 raftPos)
 		{
 			// (by the raft, and by the players: an island someone stands on stays, however far the raft drifts, and loads
@@ -275,6 +276,14 @@ namespace DynamicIslands.Editor
 				}
 				else if (e.Root == null && !e.Loading && !e.Failed && !e.WaitingForFile && !e.Excluded && d < reload)
 				{
+					// (12-09: a generated flying island from before 3.6.3 - 40-90 m up - comes down to 30 m the next time it
+					// loads with the raft and every player well clear of it: nobody stands on it or under it then. Islands
+					// from the library and saved ones keep their place)
+					if (e.Position.y > IslandSpawner.MaxElevation && d > LowerClearance && e.Name != null && e.Name.StartsWith(GeneratedPrefix, StringComparison.OrdinalIgnoreCase))
+					{
+						Debug.Log("[CUSTOM ISLANDS] Generated island '" + e.Name + "' was " + e.Position.y.ToString("F0") + " m up: lowered to " + IslandSpawner.MaxElevation.ToString("F0") + " m");
+						e.Position = new Vector3(e.Position.x, IslandSpawner.MaxElevation, e.Position.z);
+					}
 					e.Loading = true;
 					DynamicIslands.instance.StartCoroutine(DynamicIslands.instance.SpawnIslandFile(e.Name, e.Position, false, e));
 				}
@@ -286,30 +295,18 @@ namespace DynamicIslands.Editor
 		#region Spawning
 
 		/// <summary>
-		/// Tries to place an island from the pool ahead of the raft. Returns a message saying what happened.
-		/// force: ignore "raft is inside one of Raft's islands" and, with nothing free ahead, look all round the raft (dev/testing, Traders bring).
-		/// seed: what a new map type island is and where it goes ahead come from it instead of unseeded randoms (the world
-		/// randomizer's islands follow the world seed - CA18); retry: this try's number for the same island (another spot,
-		/// the same island).
+		/// A pool entry that is a new island (a map type's, or the generated entry): its settings, elevation and file name rolled
+		/// now (cached for placing until the file exists); any other entry comes back as it is, generate null. missing: why not.
+		/// (12-09: its own method so CIGenNoFly can roll 50 without spawning them - none of the generated ones may fly)
 		/// </summary>
-		public static string TrySpawn(Vector3 raftPos, bool force, string pick = null, int? seed = null, int retry = 0)
+		internal static string RollNew(string name, int? seed, out IslandGenSettings generate, out float elevation, out MapType mapType, out string missing)
 		{
-			System.Random placing = seed.HasValue ? new System.Random(WorldRandomizer.Hash(seed.Value, retry, 31)) : null;
-			Func<float, float, float> range = (a, b) => placing != null ? a + (float)placing.NextDouble() * (b - a) : UnityEngine.Random.Range(a, b);
-			if (!force && ChunkManager.RaftIsInsideChunkPoint) return Skip("the raft is at one of Raft's islands");
-			// (pick: this pool entry instead of one from the pool - the world randomizer's islands)
-			string name = pick ?? PickFromPool();
-			if (name == null) return Skip("the spawn pool is empty");
-
-			// A brand-new island: random settings now, the island itself is generated once a spot is found
-			IslandGenSettings generate = null;
-			float elevation = 0f;
-			MapType mapType = null;
+			generate = null; elevation = 0f; mapType = null; missing = null;
 			if (name.StartsWith(TypePrefix, StringComparison.OrdinalIgnoreCase))
 			{
 				// A new island of a map type (type:<name> in the pool)
 				mapType = MapTypes.Get(name.Substring(TypePrefix.Length));
-				if (mapType == null) return Skip("there is no map type '" + name.Substring(TypePrefix.Length) + "'");
+				if (mapType == null) { missing = "there is no map type '" + name.Substring(TypePrefix.Length) + "'"; return name; }
 				if (seed.HasValue)
 				{
 					// (rolled as RemakeOf rolls it from the name's seed: a lost file comes back as the very same settings)
@@ -329,12 +326,36 @@ namespace DynamicIslands.Editor
 				var rnd = seed.HasValue ? new System.Random(WorldRandomizer.Hash(seed.Value, 41)) : new System.Random();
 				generate = RollGenerated(rnd, GeneratedStyles);
 				GatherFor(generate);
-				if (rnd.NextDouble() < GeneratedFlyingChance) elevation = 40f + (float)rnd.NextDouble() * 50f;
+				// (12-09: a generated island is never a flying one - they were 40-90 m up, 1 in 10; the generatedFlyingChance of
+				// an older spawnpool.txt is read and left unused. Flying islands come only from the Sky map type and saved islands)
 				name = FreeName(GeneratedPrefix + TerrainPainter.StyleName(generate.Style).ToLowerInvariant() + "-" + generate.Seed);
 				// (used for placing until the real file exists)
 				radiusCache[name] = MapTypes.EstimatedRadius(generate);
 				elevationCache[name] = elevation;
 			}
+			return name;
+		}
+
+		/// <summary>
+		/// Tries to place an island from the pool ahead of the raft. Returns a message saying what happened.
+		/// force: ignore "raft is inside one of Raft's islands" and, with nothing free ahead, look all round the raft (dev/testing, Traders bring).
+		/// seed: what a new map type island is and where it goes ahead come from it instead of unseeded randoms (the world
+		/// randomizer's islands follow the world seed - CA18); retry: this try's number for the same island (another spot,
+		/// the same island).
+		/// </summary>
+		public static string TrySpawn(Vector3 raftPos, bool force, string pick = null, int? seed = null, int retry = 0)
+		{
+			System.Random placing = seed.HasValue ? new System.Random(WorldRandomizer.Hash(seed.Value, retry, 31)) : null;
+			Func<float, float, float> range = (a, b) => placing != null ? a + (float)placing.NextDouble() * (b - a) : UnityEngine.Random.Range(a, b);
+			if (!force && ChunkManager.RaftIsInsideChunkPoint) return Skip("the raft is at one of Raft's islands");
+			// (pick: this pool entry instead of one from the pool - the world randomizer's islands)
+			string name = pick ?? PickFromPool();
+			if (name == null) return Skip("the spawn pool is empty");
+
+			// A brand-new island: random settings now, the island itself is generated once a spot is found
+			IslandGenSettings generate; float elevation; MapType mapType; string missing;
+			name = RollNew(name, seed, out generate, out elevation, out mapType, out missing);
+			if (missing != null) return Skip(missing);
 			// An island this world already has (not finished - the pool leaves those out - and left behind; one that failed to load too): it comes back
 			// ahead of the raft as it was, its quest and chests kept, instead of a second, fresh copy
 			if (generate == null)
@@ -704,12 +725,13 @@ namespace DynamicIslands.Editor
 			elevationCache[name] = elevation;
 		}
 
-		/// <summary>The island's saved elevation above sea level (flying / underwater), cached with its radius.</summary>
+		/// <summary>The island's saved elevation above sea level (flying / underwater), cached with its radius - for a new
+		/// placement, so kept to IslandSpawner.MaxElevation (an older file saved 60 m up comes in at 30 m).</summary>
 		internal static float Elevation(string name)
 		{
 			float e;
 			LandRadius(name);
-			return elevationCache.TryGetValue(name, out e) ? e : 0f;
+			return elevationCache.TryGetValue(name, out e) ? IslandSpawner.CapHeight(e) : 0f;
 		}
 
 		#endregion
@@ -971,9 +993,8 @@ defaultPlan = Random islands
 
 # Brand-new random islands join the pool with this weight (0 = never). Each is saved as gen-<style>-<seed>.island.
 generated = 1
-# Styles they can have (Tropical, Snowy, Desert, Forest, Volcanic), and the chance that one is a flying island
+# Styles they can have (Tropical, Snowy, Desert, Forest, Volcanic). They are never flying islands.
 generatedStyles = Tropical, Snowy, Desert, Forest, Volcanic
-generatedFlyingChance = 0.1
 # Their things to gather (the generator's Things to gather and Finds in the shallows): how much on the land and in the
 # shallows (0-1, 0 = none), how deep the finds in the shallows go (2-20 m), and kinds switched off (palm, datepalm, mango,
 # pineapple, watermelon, banana, pine, birch, berry, flower, dirt, hive, sand, clay, stone, iron, copper, scrap, clam,
@@ -1084,6 +1105,8 @@ type:sunken 0.2
 							continue;
 						}
 						if (key == "generatedgatheroff") { GeneratedGatherOff = GenGather.Clean(value); continue; }
+						// (12-09: an older file's chance that a generated island flies - generated islands never do now; no warning)
+						if (key == "generatedflyingchance") continue;
 						if (key == "defaultplan") { WorldDirector.DefaultPlan = value.Length > 0 ? value : WorldPlan.RandomName; continue; }
 						float v;
 						if (!ParseNumber(value, out v) || float.IsNaN(v) || float.IsInfinity(v)) { BadLine(line); continue; }
@@ -1131,7 +1154,6 @@ type:sunken 0.2
 				case "showonreceiver": ShowOnReceiver = v != 0f; break;
 				case "receiverdistance": ReceiverDistance = v; break;
 				case "generated": GeneratedWeight = v; break;
-				case "generatedflyingchance": GeneratedFlyingChance = v; break;
 				case "generatedgather": GeneratedGather = v; break;
 				case "generatedshallows": GeneratedShallows = v; break;
 				case "generatedshallowsdepth": GeneratedShallowsDepth = v; break;
@@ -1155,7 +1177,6 @@ type:sunken 0.2
 				case "showonreceiver": return v != 0f ? 1f : 0f;
 				case "receiverdistance": return Mathf.Max(0f, v);
 				case "generated": return Mathf.Max(0f, v);
-				case "generatedflyingchance": return Mathf.Clamp01(v);
 				case "generatedgather": return Mathf.Clamp01(v);
 				case "generatedshallows": return Mathf.Clamp01(v);
 				case "generatedshallowsdepth": return Mathf.Clamp(v, GenGather.MinDepth, GenGather.MaxDepth);
@@ -1165,7 +1186,7 @@ type:sunken 0.2
 
 		/// <summary>The number settings of spawnpool.txt, as the file spells them (ROADMAP AU46: the Defaults window).</summary>
 		public static readonly string[] NumberKeys = { "chancePerKm", "quietMinutes", "minSpacing", "spawnDistanceMin", "spawnDistanceMax", "unloadDistance",
-			"returnMinutes", "regrowDays", "showOnReceiver", "receiverDistance", "generated", "generatedFlyingChance",
+			"returnMinutes", "regrowDays", "showOnReceiver", "receiverDistance", "generated",
 			"generatedGather", "generatedShallows", "generatedShallowsDepth" };
 
 		/// <summary>A number setting's value on this machine now (by its key, any case); NaN if there is none.</summary>
@@ -1184,7 +1205,6 @@ type:sunken 0.2
 				case "showonreceiver": return ShowOnReceiver ? 1f : 0f;
 				case "receiverdistance": return ReceiverDistance;
 				case "generated": return GeneratedWeight;
-				case "generatedflyingchance": return GeneratedFlyingChance;
 				case "generatedgather": return GeneratedGather;
 				case "generatedshallows": return GeneratedShallows;
 				case "generatedshallowsdepth": return GeneratedShallowsDepth;
@@ -1319,7 +1339,7 @@ type:sunken 0.2
 					p.Key != GeneratedEntry && InWorld(p.Key) != null ? " (in this world already: comes back as it was)" : ""));
 			if (GeneratedWeight > 0f)
 				lines.Add("Generated islands: " + string.Join(", ", GeneratedStyles.Select(TerrainPainter.StyleName).ToArray()) + ", " +
-					GeneratedFlyingChance.ToString("P0", CultureInfo.InvariantCulture) + " of them flying" +
+					"never flying" +
 					(GeneratedGather + GeneratedShallows > 0f ? string.Format(CultureInfo.InvariantCulture, ", things to gather {0:0.##} on the land and {1:0.##} in the shallows (down to {2:0} m){3}",
 						GeneratedGather, GeneratedShallows, GeneratedShallowsDepth, GeneratedGatherOff.Length > 0 ? ", off: " + GeneratedGatherOff : "") : ""));
 			lines.Add("Custom islands on the Receiver: " + (ShowOnReceiver ? "shown" : "hidden"));

@@ -1021,7 +1021,7 @@ namespace DynamicIslands
 				.OrderBy(g => (g.transform.position - from).sqrMagnitude).FirstOrDefault();
 		}
 
-		[ConsoleCommand(name: "CIFlyTest", docs: "Dev, in game (host): spawns an island flying at 60 m and one under water and checks them. CIFlyTest [island] [keep] (keep = leave them spawned)")]
+		[ConsoleCommand(name: "CIFlyTest", docs: "Dev, in game (host): spawns an island flying at 30 m (the highest) and one under water and checks them; an island file saved 60 m up comes in at 30 m. CIFlyTest [island] [keep] (keep = leave them spawned)")]
 		public static void FlyTest(string[] args)
 		{
 			// (no island named: the tests' own sample island, saved as cisample - not whichever island the player has saved)
@@ -1035,7 +1035,7 @@ namespace DynamicIslands
 			Vector3? raftPos = CustomIslandSpawner.RaftPosition;
 			if (!raftPos.HasValue) { Fail("not in a world"); yield break; }
 			bool ok = true;
-			const float Flying = 60f, Sunken = -45f;
+			const float Flying = IslandSpawner.MaxElevation, Sunken = -45f; // (12-09: 30 m, was 60)
 			int obstruction = 1 << IslandSpawner.TerrainLayer;
 
 			// Flying island 250 m ahead
@@ -1091,8 +1091,120 @@ namespace DynamicIslands
 			Func<IslandWorldState.Entry, float, bool> keeps = (e, y) => saved.Any(l => { string[] p = l.Split('|'); float v; return p.Length > 3 && p[0] == e.HostName && float.TryParse(p[2], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out v) && Mathf.Abs(v - y) < 0.01f; });
 			Check(ref ok, keeps(fly, Flying) && keeps(sunk, Sunken), "the world's saved island list keeps both heights");
 
+			// (12-09) An older island file saved 60 m up: a new placement puts it 30 m up, the file stays as it was
+			const string Old = "cifly60";
+			IslandFile old = SampleIsland(); old.Name = Old; old.Elevation = 60f;
+			old.Save(IslandSpawner.PathFor(Old));
+			IslandCache.Forget();
+			float placed = CustomIslandSpawner.Elevation(Old), console = IslandSpawner.ElevationOf(Old), inFile = IslandFile.Load(IslandSpawner.PathFor(Old)).Elevation;
+			try { File.Delete(IslandSpawner.PathFor(Old)); } catch { }
+			IslandCache.Forget();
+			Check(ref ok, IslandSpawner.MaxElevation <= 30f && placed == IslandSpawner.MaxElevation && console == IslandSpawner.MaxElevation && inFile == 60f,
+				string.Format("an island file saved 60 m up is placed {0:F0} m up (spawner) / {1:F0} m (console), file still says {2:F0} m", placed, console, inFile));
+
 			if (!keep) { IslandWorldState.RemoveIds(new[] { fly.Id, sunk.Id }, true); if (name == SampleSaved) RemoveSampleIsland(); }
 			if (ok) Log("PASS: flying and underwater islands test" + (keep ? " (islands kept)" : "")); else Fail("flying and underwater islands test");
+		}
+
+		[ConsoleCommand(name: "CIGenNoFly", docs: "Dev, anywhere (12-09): generated islands never fly - n rolls (50) of the pool's generated entry and of the Random map type all at sea level, also with an older spawnpool.txt saying generatedFlyingChance = 0.1 (read without a warning; the file put back after); n Sky islands all 22-30 m up. CIGenNoFly [n]")]
+		public static void GenNoFly(string[] args)
+		{
+			int n;
+			if (args == null || args.Length == 0 || !int.TryParse(args[0], out n) || n < 1) n = 50;
+			bool ok = true;
+			string path = Path.Combine(DynamicIslands.assetpath, CustomIslandSpawner.PoolFileName);
+			bool had = File.Exists(path);
+			string before = had ? File.ReadAllText(path) : null;
+			var warnings = new List<string>();
+			Application.LogCallback listen = (text, stack, type) => { if (type != LogType.Log && text.IndexOf("lyingChance", StringComparison.OrdinalIgnoreCase) >= 0) warnings.Add(text); };
+			try
+			{
+				foreach (bool oldFile in new[] { false, true })
+				{
+					if (oldFile)
+					{
+						// (as a 3.6 spawnpool.txt had it: the line the Defaults window wrote)
+						File.WriteAllText(path, (before ?? "") + "\ngeneratedFlyingChance = 0.1\n");
+						Application.logMessageReceived += listen;
+						try { CustomIslandSpawner.LoadPool(true); } finally { Application.logMessageReceived -= listen; }
+						Check(ref ok, warnings.Count == 0 && !CustomIslandSpawner.SetValue("generatedflyingchance", 1f),
+							"an older spawnpool.txt with generatedFlyingChance = 0.1: read, the line left unused, no warning" + (warnings.Count > 0 ? ": " + warnings[0] : ""));
+					}
+					foreach (string entry in new[] { CustomIslandSpawner.GeneratedEntry, CustomIslandSpawner.TypePrefix + "random", CustomIslandSpawner.TypePrefix + "sky" })
+					{
+						bool sky = entry.EndsWith("sky");
+						int flying = 0, wrong = 0; float lo = float.MaxValue, hi = float.MinValue;
+						for (int i = 0; i < n; i++)
+						{
+							IslandGenSettings s; float e; MapType t; string missing;
+							string name = CustomIslandSpawner.RollNew(entry, null, out s, out e, out t, out missing);
+							if (missing != null || s == null) { wrong++; continue; }
+							float placed = CustomIslandSpawner.Elevation(name); // (what TrySpawn puts its y at)
+							CustomIslandSpawner.ForgetSize(name); // (never placed: not kept for placing)
+							if (placed > IslandSpawner.FlyingThreshold || e > IslandSpawner.FlyingThreshold) flying++;
+							if (sky && (placed < 22f || placed > IslandSpawner.MaxElevation || e != placed)) wrong++;
+							lo = Mathf.Min(lo, placed); hi = Mathf.Max(hi, placed);
+						}
+						string label = (oldFile ? "old file: " : "") + entry;
+						if (sky) Check(ref ok, wrong == 0 && flying == n, string.Format("{0}: {1}/{2} flying, {3:F1}-{4:F1} m up (22-30)", label, flying, n, lo, hi));
+						else Check(ref ok, wrong == 0 && flying == 0, string.Format("{0}: {1}/{2} flying, heights {3:F1}-{4:F1} m", label, flying, n, lo, hi));
+					}
+				}
+			}
+			finally
+			{
+				if (had) File.WriteAllText(path, before); else if (File.Exists(path)) File.Delete(path);
+				CustomIslandSpawner.LoadPool(true);
+			}
+			Check(ref ok, had ? File.ReadAllText(path) == before : !File.Exists(path), "spawnpool.txt put back as it was");
+			if (ok) Log("PASS: generated islands never fly"); else Fail("generated islands never fly");
+		}
+
+		[ConsoleCommand(name: "CIGenLower", docs: "Dev, in game (12-09): a generated flying island from an older version (60 m up in this world) loading with the raft well clear of it comes down to 30 m; one loading with the raft right by it keeps its height")]
+		public static void GenLower()
+		{
+			StartTest(GenLowerRoutine());
+		}
+
+		static IEnumerator GenLowerRoutine()
+		{
+			if (!CustomIslandSpawner.RaftPosition.HasValue) { Fail("not in a world with a raft"); yield break; }
+			Vector3 raft = CustomIslandSpawner.RaftPosition.Value;
+			IslandGenSettings s; float e0; MapType t; string missing;
+			CustomIslandSpawner.RollNew(CustomIslandSpawner.GeneratedEntry, null, out s, out e0, out t, out missing);
+			if (s == null) { Fail("no generated island rolled"); yield break; }
+			var names = new List<string>(); var entries = new List<IslandWorldState.Entry>();
+			bool ok = true;
+			try
+			{
+				foreach (bool far in new[] { true, false })
+				{
+					string name = CustomIslandSpawner.FreeName(CustomIslandSpawner.GeneratedPrefix + "citest-lower-" + (far ? "far" : "near"));
+					IslandFile f = IslandGenerator.CreateFile(s, name);
+					f.Elevation = 60f; // (as 3.6.2 made them: 40-90 m up)
+					f.Save(IslandSpawner.PathFor(name));
+					names.Add(name);
+					CustomIslandSpawner.ForgetSize(name);
+					float edge = Mathf.Max(0f, CustomIslandSpawner.LandRadius(name));
+					Vector3 at = raft + new Vector3(1f, 0f, 0.3f).normalized * (edge + (far ? 150f : 20f));
+					at.y = 60f;
+					entries.Add(IslandWorldState.Add(name, at, null, false));
+				}
+			}
+			catch (Exception x) { Fail("setting up the islands: " + x.Message); yield break; }
+			float until = Time.realtimeSinceStartup + 90f;
+			while (Time.realtimeSinceStartup < until && entries.Any(x => x.Root == null)) yield return new WaitForSeconds(1f);
+			// (the root sits at the terrain's corner, under the water line: the two roots 30 m apart is the island 30 m lower)
+			bool loaded = entries[0].Root != null && entries[1].Root != null;
+			float apart = loaded ? entries[1].Root.transform.position.y - entries[0].Root.transform.position.y : 0f;
+			Check(ref ok, loaded, "both loaded");
+			Check(ref ok, Mathf.Abs(entries[0].Position.y - IslandSpawner.MaxElevation) < 0.01f, "60 m up, loaded with the raft 150 m from its edge: now " + entries[0].Position.y.ToString("F1") + " m up (30)");
+			Check(ref ok, Mathf.Abs(entries[1].Position.y - 60f) < 0.01f, "60 m up, loaded with the raft 20 m from its edge: " + entries[1].Position.y.ToString("F1") + " m up (kept at 60)");
+			Check(ref ok, !loaded || Mathf.Abs(apart - 30f) < 0.5f, "the lowered one stands " + apart.ToString("F1") + " m lower in the world (30)");
+			foreach (IslandWorldState.Entry x in entries) if (x.Root != null) { IslandSpawner.Despawn(x.Root); x.Root = null; }
+			IslandWorldState.RemoveIds(entries.Select(x => x.Id).ToList(), false);
+			foreach (string n in names) { CustomIslandSpawner.ForgetSize(n); try { File.Delete(IslandSpawner.PathFor(n)); } catch { } }
+			if (ok) Log("PASS: old generated flying islands come down to 30 m"); else Fail("old generated flying islands come down to 30 m");
 		}
 
 		[ConsoleCommand(name: "CIStand", docs: "Dev, in game: puts the local player on the highest point of the nearest custom island and logs whether they stay standing")]

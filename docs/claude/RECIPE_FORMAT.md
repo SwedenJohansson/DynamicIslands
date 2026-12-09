@@ -163,7 +163,7 @@ plan save
 | `origin` | `[x z]` or `shift dx dz` | See above. `shift` moves the current origin (a patch recipe: the save's "land centre is dx dz from the recipe's origin" -> `origin shift -dx -dz`). Clears the frames. |
 | `push` / `pop` | see above | A frame for a building. |
 | `style` | `Tropical`, `Snowy`, `Desert`, `Forest`, `Volcanic` or a number | The island's style (`StyleOf`). |
-| `elevation` | `<m>` | Height above the sea, clamped to `IslandSpawner.MinElevation`..`MaxElevation`. |
+| `elevation` | `<m>` | Height above the sea, clamped to `IslandSpawner.MinElevation`..`MaxElevation` (-100..30 since 3.6.3: flying islands float at most 30 m up). |
 | `island` | `key=value` | An island setting in `DynamicIslands.currentIslandProps`. Empty value removes it. |
 | `info` | `key=value` | Same, with `info.` before the key: `info title=`, `info author=`, `info description=`. |
 | `brush` | `<tool> at x z` or `<tool> from x1 z1 to x2 z2`, `[r=15] [s=4] [frames=30] [rot=] [h=] [line]` | A terrain stroke (`Brush`). Tools: `raise lower flatten smooth sample sand grass rock seabed auto stamp:<i>`. r 2-80, s 0.5-20, frames 1-600. `h=`: flatten to that height above the sea. `rot=`: the stamp's turn (plus the frame's yaw). `line`: the brush's own reach (pre-10-25), so a 2 m stroke along a row of ground points (every 1.953 m) moves that row only; without it a brush under 3.9 m reaches up to 1.4 points and pulls the next row too. |

@@ -40,7 +40,7 @@ namespace DynamicIslands
 			yield break;
 		}
 
-		[ConsoleCommand(name: "CIFlyHint", docs: "Dev, in game (host): the flying-island tip - spawns the sample island flying at 60 m, puts the player in the sea under it: the tip shows once, not again while there nor after the world's state is read again; not away from it or high above the sea. CIFlyHint [keep|after] (keep: leave the island and the tip's file for a save and load, then CIFlyHint after checks it stays silent and cleans up)")]
+		[ConsoleCommand(name: "CIFlyHint", docs: "Dev, in game (host): the flying-island tip - spawns the sample island flying at 30 m (the highest), puts the player in the sea under it: the tip shows once, not again while there nor after the world's state is read again; not away from it or high above the sea. CIFlyHint [keep|after] (keep: leave the island and the tip's file for a save and load, then CIFlyHint after checks it stays silent and cleans up)")]
 		public static void FlyHintCommand(string[] args)
 		{
 			string mode = args != null && args.Length > 0 ? args[0] : "";
@@ -102,7 +102,7 @@ namespace DynamicIslands
 				FlyingIslandHint.Restore(null);
 				Check(ref ok, !FlyingIslandHint.Shown, "a PC that never had it: still to show");
 				string name = SaveSampleIsland();
-				Vector3 pos = raftPos.Value + Vector3.forward * 250f; pos.y = 60f;
+				Vector3 pos = raftPos.Value + Vector3.forward * 250f; pos.y = IslandSpawner.MaxElevation; // (12-09: 30 m, was 60)
 				int n = IslandWorldState.Islands.Count;
 				yield return DynamicIslands.instance.SpawnIslandFile(name, pos, true);
 				fly = IslandWorldState.Islands.Skip(n).FirstOrDefault();

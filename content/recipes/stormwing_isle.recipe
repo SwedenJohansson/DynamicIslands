@@ -1,5 +1,5 @@
 # Stormwing Isle - a new island of the library (ROADMAP 3d NI8), large, with no quest - a flying one
-# A big green island that floats 45 m over the sea - and somebody built an airfield on it. A strip of bare rock runs
+# A big green island that floats 30 m over the sea - and somebody built an airfield on it. A strip of bare rock runs
 # east to west across its middle, red beacons turning at both ends; one small plane still stands at the west end, ready to
 # roll, and another overshot the east end and lies broken where the ground falls away, a wing and a propeller blade
 # thrown off. A big frame of pillars in the north-west was the hangar. North of the strip a cave in a hump of rock, its
@@ -7,7 +7,7 @@
 # pillars from the raft. Nothing hostile.
 #
 # Built by the recipe player (CIRecipe stormwing_isle) through the editor's own operations. Points (metres over the
-# island's own water line; in the world it all floats 45 m higher): the strip from -28 -6 to 28 -6 (9 m, 12 m wide); the
+# island's own water line; in the world it all floats 30 m higher): the strip from -28 -6 to 28 -6 (9 m, 12 m wide); the
 # beacons at -31 -6 and 31 -6; the standing plane at -20 -6; the crashed plane at 35.5 2; the hangar at -20 20 (pad 9 m,
 # r 11); the cave rock at 10 16 (pad 9 m, floor 9.45 m, the mouth south at z 0, the passage to -5).
 include lib_huts
@@ -19,7 +19,7 @@ gen Trees=0.18 Bushes=0.28 Rocks=0.4 Harvest=0.2 BeachThings=0
 gen Seed=7804 Radius=46 Height=12 Roughness=0.4 Peaks=1 Shape=0 Style=0 BeachWidth=0.1 Cliffs=0.7 PeakShape=0.4
 gen Water=0 SeaRocks=0 SeaFinds=0 Sunken=0 Hostiles=0 Friendly=0 SeaLife=0
 generate
-elevation 45
+elevation 30
 
 # ===== The ground: the strip, the hangar's pad, the cave ==================================================================
 brush flatten from -28 -6 to 28 -6 r=6 s=20 frames=220 h=9
@@ -82,7 +82,7 @@ call treasure x=-5 z=-25 r=10 n=1 seed=7866
 # ===== Settings, notes, loot (no quest) ===================================================================================
 info title=Stormwing Isle
 info author=Custom Islands
-info description=A big green island floating 45 m over the sea with an old airfield on it - a rock strip with turning beacons, one plane ready to roll and one crashed off the end, a hangar frame and the pilots' stores in a cave. Build your way up from the raft. No quest - nothing hostile.
+info description=A big green island floating 30 m over the sea with an old airfield on it - a rock strip with turning beacons, one plane ready to roll and one crashed off the end, a hangar frame and the pilots' stores in a cave. Build your way up from the raft. No quest - nothing hostile.
 
 note stripsign Sign at the strip | STORMWING FIELD\nLand into the wind. The strip ends where the island does.
 note flightlog The flight log | STORMWING FIELD\n\nNobody believes there's a field up here until they see it from the water.\nMac came in too fast in the gale and went off the east end. The wing went over the edge.\nThe other plane runs. Fuel for one flight, maybe two.\nStores are in the cave north of the strip.

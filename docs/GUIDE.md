@@ -239,8 +239,8 @@ With the **Random islands** plan, now and then an island appears **250-350 m ahe
 part, they never crowd the sea. It can be:
 
 - one of **your own islands** (every saved island takes part unless `spawnpool.txt` says otherwise; islands your world plan brings, and islands generated while sailing, don't come by chance),
-- a **brand-new generated island**: a random size and style (tropical, snowy, desert, forest or volcanic), sometimes
-  flying; it is saved as `gen-<style>-<seed>.island`, so it stays in that world. With the world option **Fuller random
+- a **brand-new generated island**: a random size and style (tropical, snowy, desert, forest or volcanic), never
+  flying (one already flying in a world from before 3.6.3 comes down to 30 m the next time it loads with nobody near it); it is saved as `gen-<style>-<seed>.island`, so it stays in that world. With the world option **Fuller random
   islands** ([9.4](#94-extra-options), off by default) it is about as full as Raft's own islands, on land and under
   water, often with a small ruin, and its animals are few: mostly one hostile animal (a warthog, a stone bird, a
   rat...) and sometimes one friendly one, which don't come back once killed. Everything about
@@ -942,12 +942,12 @@ behaviours (see [section 5](#5-making-islands-come-alive)).
 ![The editor: Island tab](images/editor-island.jpg)
 *The Island tab: style, height in the world, the generator, the name players see, the island's rules and its quest.*
 
-- **Style** and **Height** in the world: **At sea** (0), **Flying** (60 m up) or **Sunken** (30 m under water), or any
-  number from -100 to 250. The island stays where it is in the editor; the **blue plane moves to where the sea will be** in a world -
-  60 m below a flying island's water line, 30 m above a sunken one's (it can be seen from below too), and back at the
+- **Style** and **Height** in the world: **At sea** (0), **Flying** (30 m up, the highest a flying island floats) or **Sunken** (30 m under water), or any
+  number from -100 to 30. An island saved higher in an older version opens at 30 m. The island stays where it is in the editor; the **blue plane moves to where the sea will be** in a world -
+  30 m below a flying island's water line, 30 m above a sunken one's (it can be seen from below too), and back at the
   water line at 0.
 
-| Sunken (-30 m) | Flying (60 m) |
+| Sunken (-30 m) | Flying (60 m - an older picture: 30 m is the highest now) |
 |---|---|
 | ![The sea 30 m above the island](images/editor-elevation-sunken.jpg) | ![The sea 60 m below the island](images/editor-elevation-flying.jpg) |
 
@@ -968,7 +968,7 @@ behaviours (see [section 5](#5-making-islands-come-alive)).
   stand on, you go to the low flat land (a beach) nearest it. It is only for Test: players reach the island by raft, wherever
   they like.
 - **About this island** (the last group of the tab): how many objects the island has, what the height means **in a
-  world** ("normal (at sea level)", "flying 60 m above the sea" or "under water, top of the land 30 m deeper than
+  world** ("normal (at sea level)", "flying 30 m above the sea" or "under water, top of the land 30 m deeper than
   normal"), and how many objects the object list has loaded (and how many more can be loaded from Raft's islands).
 
 ### 4.5 The island generator
@@ -1243,7 +1243,7 @@ an old camp, and a treasure island in a world, its quest panel saying "Find the 
 
 | Map type | What it is |
 |---|---|
-| Random island; Tropical, Snowy, Desert, Forest, Volcanic island | Any style and size (now and then a flying one); a plain island of that style |
+| Random island; Tropical, Snowy, Desert, Forest, Volcanic island | Any style and size (never flying - flying ones come from the Sky island type); a plain island of that style |
 | Sandbar | A tiny island with a few palms and a small chest: a rest stop |
 | Atoll | A ring of land around a shallow lagoon |
 | Archipelago | Several islets; a castaway's note and three caches |
@@ -1252,7 +1252,7 @@ an old camp, and a treasure island in a world, its quest panel saying "Find the 
 | Volcano, swamp, frozen spire | A tall volcano with embers; low land with pools and mist; a snowy peak with a cache on top |
 | Treasure island | A map in a bottle on the beach leads to the X and a treasure chest |
 | Old camp | An abandoned camp with a notice board and supplies: a good first island of a story |
-| Sunken island, sky island | Under water, with corals, sunken barrels and puffer fish; floating 45-90 m up with a cache |
+| Sunken island, sky island | Under water, with corals, sunken barrels and puffer fish; floating 22-30 m up with a cache |
 | Wreck, ghost raft | No land: an abandoned raft of Raft's own blocks, floating like a real raft (the deck just above the water). A wreck has barrels to loot; a ghost raft is small, medium or large with a note, and the large ones are guarded by rats and screechers ([9.4](#94-extra-options)) |
 | Trader raft | No land: a trader's raft with a hut and three or four stalls that swap basic resources for seeds, a tree seed or a blueprint ([9.4](#trader-raft)) |
 | Ghost ship | No land: a glowing wreck of Raft's blocks (a deck with railings, a cabin, a mast and a torn sail) with four chests of good loot and a crew of ghost rats and screechers ([9.4](#ghost-ship)) |
@@ -1296,7 +1296,7 @@ step = open | Lookout cache | 1 |
 | Line | What it says |
 |---|---|
 | `label`, `description`, `title` | The name in lists, one line about it, and the banner players see on arrival (empty: none; an island without a quest shows no banner) |
-| `flying = <chance> \| <min> - <max>`, `sunken = <m>` | How often it floats and how high; or under water, its top that many metres down |
+| `flying = <chance> \| <min> - <max>`, `sunken = <m>` | How often it floats and how high (at most 30 m); or under water, its top that many metres down |
 | `settings = ranges` | The land is rolled from the lines below (`random`: as a random island; a built-in type's name: that type's land) |
 | `styles`, `shape`, `radius`, `height`, `roughness`, `density`, `peaks`, `likeraft` | The land: one style is picked (name one twice to make it twice as likely); `shape` is round, atoll, archipelago, seastacks, plateau, marsh, crescent, twinpeaks, raftsmallisland or raftlargeisland; `60 - 70` is rolled, one number is fixed; `likeraft = large/small` makes trees and pickups as dense as on Raft's own islands |
 | `set = <setting> <value>` | Any generator setting by name after the roll, as in a generator preset (`Hostiles`, `Cliffs`, `SeaFloor`, `Trees`...) |
@@ -4403,7 +4403,6 @@ get the settings they share at once.
 | `defaultPlan` | Random islands | The plan new worlds get when none is chosen |
 | `generated` | 1 | How often a brand-new generated island is picked (0 = never) |
 | `generatedStyles` | all five | The styles generated islands can have |
-| `generatedFlyingChance` | 0.1 | The chance a generated island flies |
 | `generatedGather`, `generatedShallows` | 0, 0 | How much to gather on generated islands, on land and in the shallows (0-1, 0 = none) |
 | `generatedShallowsDepth` | 6 | How deep the finds in the shallows go (2-20 m) |
 | `generatedGatherOff` | (empty) | Kinds of things to gather switched off, separated by commas (empty = all on). On the land: `palm`, `datepalm`, `mango`, `pineapple`, `watermelon`, `banana`, `pine`, `birch`, `berry`, `flower`, `dirt`, `hive`. In the shallows: `sand`, `clay`, `stone`, `iron`, `copper`, `scrap`, `clam`, `seaweed`. Any other word is dropped. The Defaults... window has a button for each |
@@ -4496,7 +4495,7 @@ Press **F10** for RML's console.
 
 | Command | Where | What it does |
 |---|---|---|
-| `SpawnIsland <name> [distance] [height]` | World, host | An island ahead of the raft (default 250 m, 20-390 m), at its own height unless you give one (-100 to 250 m above the sea). It says **Careful** when the island would overlap one of Raft's own islands (players can fall through the ground there), or reach over the raft or within 10 m of it (it suggests a larger distance); the island is spawned anyway. If the world already has this island as a story or plan island that isn't finished, that one comes back instead (its quest as you left it, still the story's; it says so if it is already here). An island the world already has without a rule isn't doubled either: it comes back, or it says it is already here or on its way |
+| `SpawnIsland <name> [distance] [height]` | World, host | An island ahead of the raft (default 250 m, 20-390 m), at its own height unless you give one (-100 to 30 m above the sea; an island saved higher comes in at 30 m). It says **Careful** when the island would overlap one of Raft's own islands (players can fall through the ground there), or reach over the raft or within 10 m of it (it suggests a larger distance); the island is spawned anyway. If the world already has this island as a story or plan island that isn't finished, that one comes back instead (its quest as you left it, still the story's; it says so if it is already here). An island the world already has without a rule isn't doubled either: it comes back, or it says it is already here or on its way |
 | `RemoveIsland <name>` / `RemoveIsland all` | World, host | Removes custom islands |
 | `ListIslands` / `ListSpawned` | Anywhere / world | Your saved islands / the world's custom islands with their distance |
 | `SpawnPool` | Anywhere | Which islands appear on their own, and how often. A player who joined is told that the host's `spawnpool.txt` decides, and which islands the host left out (until the host's copy of the world has come: that it comes with the host's next save) |
@@ -4542,7 +4541,7 @@ Press **F10** for RML's console.
 | `GenerateIsland [seed] [size m] [height m] [roughness 0-1] [peaks] [objects 0-1] [style]` | A random island in place of the one being edited (no seed: a random one; Ctrl+Z undoes it) - the Generate window in short ([4.5](#45-the-island-generator)). Example: `GenerateIsland 1234 120 30 0.5 2 0.6 Snowy` |
 | `ReRollMapType <type> [seed]` | Puts a map type's content (chests, notes, creatures, zones, quest - not its land) on the island being edited; one Ctrl+Z takes it off |
 | `SetStyle <Tropical/Snowy/Desert/Forest/Volcanic>` | The island's style (its ground textures) |
-| `SetElevation <m>` | How high above the sea the island floats in a world, -100 to 250 m (60 = a flying island, -25 = under water, 0 = normal) - the Island tab's Height presets in short ([4.4](#44-the-island-tab)) |
+| `SetElevation <m>` | How high above the sea the island floats in a world, -100 to 30 m (30 = a flying island, the highest; -25 = under water, 0 = normal) - the Island tab's Height presets in short ([4.4](#44-the-island-tab)) |
 | `SetToRaise`, `SetToLower`, `SetToFlatten`, `SetToSmooth`, `PaintTexture <sand/grass/rock/seabed>`, `SetToAutoPaint` | The terrain brush's tool, as the Terrain tab's buttons ([4.2](#42-shaping-the-land-terrain-tab)) |
 | `ChangeWidth <m>` / `ChangeStrength <m/s>` | The brush's width (1-160 m) / strength (0.5-20 m a second) |
 
@@ -4694,7 +4693,9 @@ and it takes you back to your raft. If that doesn't help, **Esc > Custom Islands
 "Only use this if you have gotten stuck in a place you cannot get out of", and **Yes** puts you on your raft.
 
 **A huge island is hanging in the sky over the sea. Is that a bug?** No, it is a flying island: some islands are made
-to float 30-90 m up (the dark rock under it is its underside). Sail under it, or build up to it as below.
+to float up to 30 m over the sea (the dark rock under it is its underside). Sail under it, or build up to it as below.
+Since 3.6.3 random generated islands never fly; one that was already flying higher in your world (they were 40-90 m
+up) comes down to 30 m the next time it loads with the raft and every player at least 60 m away from it.
 
 **I can't get onto a flying island (or a cliff island).** Build stairs or pillars up from the raft. The generator's
 reach line tells a builder beforehand.
@@ -5241,7 +5242,7 @@ vans, caravans, excavators, forklifts, cranes, ore wagons, snow vehicles, planes
 | ![](images/library/clockwork_city.jpg) **The Clockwork City** (seven times the size) | A city of clockmakers on stacks above the sea: a harbour stack, the Hall of Hours on the plaza stack, gearworks on a pier, an observatory and a clock tower - joined by shuttles and rope bridges, each stack with a ladder up from the sea | **Shuttles** between levels (a lever, `wait`, a `teleport` to a zone), rooms in an undercroft, a clock tower whose hands are set in order |
 | ![](images/library/starfall_crater.jpg) **Starfall Crater** (four times the size) | A crater lake round a grey-blue fallen star on its islet, closed like a clam; an observer's cradle on the rim and a sunk probe in the lake | A lake dug as a **ring** of strokes round an islet (cut down, never raised past 8 m), a **dive** for the probe's parts, a star that **shows** its glow when the cradle is fed |
 | ![](images/library/lockkeepers_isle.jpg) **The Lockkeeper's Isle** | A low green island and its absent keeper: a tidy hut, a strongbox shed, a goat pen and a lookout | Featured, three quests: find the keeper's **keypad code** from his mother's letter, catch his two goats, read his log. Its main quest **brings** Lantern Spire ([16.3](#163-two-small-islands-with-many-features)) |
-| ![](images/library/lantern_spire.jpg) **Lantern Spire** | A rock floating 60 m over the sea, a lantern hut and a dark beacon on top | Featured, a **flying island** reached by building up from the raft: fetch the sky keeper's oil from the ledge, light the beacon, open his chest ([16.3](#163-two-small-islands-with-many-features)) |
+| ![](images/library/lantern_spire.jpg) **Lantern Spire** | A rock floating 30 m over the sea, a lantern hut and a dark beacon on top | Featured, a **flying island** reached by building up from the raft: fetch the sky keeper's oil from the ledge, light the beacon, open his chest ([16.3](#163-two-small-islands-with-many-features)) |
 | ![](images/library/gannet_rock.jpg) **Gannet Rock** | A small rocky islet where the sea-birds nest, a plank jetty off its east shore; turtles and dolphins round it - no quest | A jetty on posts out into deeper water |
 | ![](images/library/driftwood_key.jpg) **Driftwood Key** | A low sandy key with a few palms and a fisherman's driftwood cabin; stingrays in the shallows - no quest | A small cabin of Raft's blocks with a roof on its walls and posts |
 | ![](images/library/bearback_isle.jpg) **Bearback Isle** | One great hump of rock with a cave on the north beach and a bear asleep on a hoard inside - no quest | A cave with a proper entrance and a monster guarding loot |
@@ -5255,7 +5256,7 @@ vans, caravans, excavators, forklifts, cranes, ore wagons, snow vehicles, planes
 | ![](images/library/bramblewood_isle.jpg) **Bramblewood Isle** (medium) | A wooded isle: a woodcutter's cabin, a jetty, a bear's den in a hollow rock, boars in the woods - no quest | A **hut**, a jetty and a monster den on one island |
 | ![](images/library/gullwing_bay.jpg) **Gullwing Bay** (medium) | A green island round a deep bay with a fishing boat wrecked on the bottom, a jetty, a headland cave, boars - no quest | An underwater wreck, a jetty and a cave |
 | ![](images/library/coyote_mesa.jpg) **Coyote Mesa** (medium) | Two desert mesas joined by a rope bridge, a hermit's cabin, hyenas on the flats - no quest | A **hanging bridge** between mesas, ladders, a cabin |
-| ![](images/library/driftcloud_islet.jpg) **Driftcloud Islet** | A little green islet floating 55 m over the sea: a lean-to with a chest, a mango tree, a wild hive - no quest | A small **flying island**, reached by building up from the raft |
+| ![](images/library/driftcloud_islet.jpg) **Driftcloud Islet** | A little green islet floating 30 m over the sea: a lean-to with a chest, a mango tree, a wild hive - no quest | A small **flying island**, reached by building up from the raft |
 | ![](images/library/crowncrag_ruin.jpg) **Crowncrag Ruin** (medium) | A castle crumbled on a green crag - a stone ring, two broken towers, a plank lookout, a cellar hatch - a village of three cottages round a well below, a cave on the north shore; rats and a screecher - no quest | A ruin of Raft's stone pieces, a village and a cave on one island |
 | ![](images/library/firedance_isle.jpg) **Firedance Isle** (medium) | A dark volcanic island: four thatched huts round a dancing ground and its fire pit, three tall idols and an offering stone on the hill, a cave in the rock; boars - no quest | A volcanic village and a holy place with fire baskets |
 | ![](images/library/deepwatch_station.jpg) **Deepwatch Station** (medium) | An island under the sea: a sunken listening station with a pocket of air, a hatch in the sand, a wrecked submarine, a rock tunnel; puffer fish - no quest | A **sunken** island with an air pocket to breathe in |
@@ -5265,7 +5266,7 @@ vans, caravans, excavators, forklifts, cranes, ore wagons, snow vehicles, planes
 | ![](images/library/ringstone_hill.jpg) **Ringstone Hill** (medium) | A ring of standing stones on a green hill, a cave under the hill, a jetty and a sunken wreck offshore - no quest | Standing stones from Raft's own rocks; a cave entrance below a hill |
 | ![](images/library/geiger_isle.jpg) **Geiger Isle** (medium) | A black volcanic isle: a fenced yard of leaking barrels with a decontamination tent, a guard's hut and a radio mast, a bunker in the rock hill with rats and roaches, hyenas, a jetty - no quest | A fence of Raft's own panels round a yard; a cave bunker behind posts |
 | ![](images/library/charbone_cove.jpg) **Charbone Cove** (medium) | A jungle isle with a camp behind a palisade of stakes: tiki poles with shark jaws, spits over the fires, cages and bones, the camp's hoard in a hollow rock where hyenas den, boars, a wreck off the south shore - no quest | A camp set out of Raft's own tribal props; a hoard inside a rock |
-| ![](images/library/skyhollow.jpg) **Skyhollow** (medium) | An island **flying 60 m** over the sea: a hermit's cabin on its meadow, a whole boat lifted with the rock and stuck in a hollow on its side, a rim where seabirds nest - peaceful, no quest | A closed rock cone underneath; build your way up from the raft |
+| ![](images/library/skyhollow.jpg) **Skyhollow** (medium) | An island **flying 30 m** over the sea: a hermit's cabin on its meadow, a whole boat lifted with the rock and stuck in a hollow on its side, a rim where seabirds nest - peaceful, no quest | A closed rock cone underneath; build your way up from the raft |
 | ![](images/library/glowfall_isle.jpg) **Glowfall Isle** (large) | Something fell from the sky: a scorched crater with a strange craft tipped over in it, its plates strewn along the furrow and a pool glowing green in the crater floor; thick jungle with a castaway's lean-to in the west, a cave on the south shore; warthogs, a bear in the cave, a screecher - no quest | A crash site and a glowing pool on a large jungle island |
 | ![](images/library/dunecrown_isle.jpg) **Dunecrown Isle** (large) | A desert island: a great stepped pyramid with a stair up to a shrine on top, a smaller pyramid, a tomb dug into a rock hump with rats inside, an oasis with a caravan's tents, a smoking black ridge, a boat wrecked offshore; hyenas, rats, a screecher - no quest | Pyramids of stepped ground, a tomb to search, an oasis |
 | ![](images/library/tidefall_reach.jpg) **Tidefall Reach** (large) | A volcanic island whose south half has sunk: a tribe's camp and hot springs by the smoking cone above the sea, and 8 m down a drowned town - house walls, a temple of columns round a statue, two wrecked boats; screechers, warthogs, stingrays - no quest | Half an island **under the sea**, with a drowned town to dive to |
@@ -5452,7 +5453,7 @@ To learn from it: open the plan with **EDITOR** > **A world plan** and compare i
 the chain on the Receiver, 500 to 1300). The Halvard Institute's Lodestone Array tore islands out of the rising sea
 and left their roots on the seabed. Each sky island brings its sunken half: you climb to an orchard 30 m up and dive
 to its cellar 25 m down, cross a market on a rock plate and dig through the stalls it dropped on the sea floor. The
-end is the Array's crown, 35 m up, and its root, 35 m under it. The islands show flying and sunken islands side by
+end is the Array's crown, 30 m up, and its root, 35 m under it. The islands show flying and sunken islands side by
 side (`elevation`), air pockets under water, and every kind of "when": a quest (`quest:quay`), a signal from a winch
 (`signal:orchard:roots`), a quest step (`step:9`), a zone (`zone:keel`, `zone:array:core`), a landing
 (`visit:gravewell`), a distance (`km:5`) and a twin found near another island (`near:shoal:600:north`). Raft's story
@@ -5464,12 +5465,12 @@ machine; Pendulum Isle, The Stair of Hours and The Lodestone Array have a **Raft
 | ![](images/library/lodestone_quay.jpg) **Lodestone Quay** (first, 500) | A stone quay, its crane and compass needles; the hill behind it cut flat | A short quest; the Receiver and antenna plans |
 | ![](images/library/upfall_orchard.jpg) **Upfall Orchard** (700, 30 m up) | An apple orchard and a farmhouse on a flying island | A well winch whose `signal` brings the island under it |
 | ![](images/library/rootcellar_deep.jpg) **Rootcellar Deep** (600, 25 m down) | The orchard's drowned half: the farmhouse, the well's bottom, the roots | Air pockets (`zone.air`) to breathe in; a hatch into the cellar |
-| ![](images/library/altitude_market.jpg) **Altitude Market** (900, 35 m up) | A market town on a rock plate, a clock tower on stilts | Choppable vines, a keypad, a zipline down, Raft's vending machine |
+| ![](images/library/altitude_market.jpg) **Altitude Market** (900, 30 m up) | A market town on a rock plate, a clock tower on stilts | Choppable vines, a keypad, a zipline down, Raft's vending machine |
 | ![](images/library/sinkmarket_floor.jpg) **Sinkmarket Floor** (700, 30 m down) | The market's lower town, a diving bell, a flooded cistern | 19 steps under water, air pockets in a bell and a cistern |
 | ![](images/library/pendulum_isle.jpg) **Pendulum Isle** (1000, 12 m up) | A long island low over the sea, a pendulum hall | Sail under it; a shaft to its keel (`zone:keel`), a Raft store |
 | ![](images/library/gravewell_shaft.jpg) **Gravewell Shaft** (900, 45 m down) | A well shaft cut into the seabed, a pump hall at its bottom | A spiral stair down the shaft, galleries with air, anglers in the dark |
 | ![](images/library/the_stair_of_hours.jpg) **The Stair of Hours** (1100, 30 m up) | Terraces that make a giant sundial, an observatory | Hour stones walked in turn, a telescope aimed at the Array, a Raft store |
-| ![](images/library/the_lodestone_array.jpg) **The Lodestone Array** (1300, 35 m up, finale part 1) | Four magnet arms round a core platform | A 27-step quest: ziplines between the arms, a glass bridge that breaks, a beam through two mirrors, a Raft store |
+| ![](images/library/the_lodestone_array.jpg) **The Lodestone Array** (1300, 30 m up, finale part 1) | Four magnet arms round a core platform | A 27-step quest: ziplines between the arms, a glass bridge that breaks, a beam through two mirrors, a Raft store |
 | ![](images/library/the_array_root.jpg) **The Array Root** (800, 35 m down, finale part 2) | The Array's foundation: four pylons round a pit | Comes when the crown is dark (`zone:array:core`); 18 steps: the root's guardian and its cutoff |
 | ![](images/library/weatherglass_shoal.jpg) **Weatherglass Shoal** (side, km 5) | A weather station on a sandbank | Turns up ahead of the raft (`km:5`, `ahead:450`) |
 | ![](images/library/weatherglass_deep.jpg) **Weatherglass Deep** (side) | Its drowned twin, north of it | Placed near another island (`near:shoal:600:north`) |
@@ -5686,7 +5687,7 @@ and **Lantern Spire** ([16.3](#163-two-small-islands-with-many-features)).
 | Island | What it shows |
 |---|---|
 | ![](images/library/lockkeepers_isle.jpg) **The Lockkeeper's Isle** (small) | A keeper's hut, a strongbox shed, a goat pen and a lookout on a low green island. A **keypad code lock** (the shed's power box; its use shows the hidden strongbox, which holds a story item that opens the sea chest at the lookout), **three quests on one island** (the main quest, a catch quest, a read quest), three **island rules** (regrow 3 days, comes after 8 km, levels up) and an **island the quest brings**: Lantern Spire, 400 m north, when the main quest is done |
-| ![](images/library/lantern_spire.jpg) **Lantern Spire** (small) | A **flying island**: a rock 60 m over the sea with a lantern hut and a beacon on top (Island tab → Height → Flying). Nothing leads up: players build stairs or pillars from the raft. A ladder down to a ledge, a **story item** from a box (the oil), a **use** behaviour that takes it and gives another (the beacon gives the key), and a chest that only opens with that key |
+| ![](images/library/lantern_spire.jpg) **Lantern Spire** (small) | A **flying island**: a rock 30 m over the sea with a lantern hut and a beacon on top (Island tab → Height → Flying). Nothing leads up: players build stairs or pillars from the raft. A ladder down to a ledge, a **story item** from a box (the oil), a **use** behaviour that takes it and gives another (the beacon gives the key), and a chest that only opens with that key |
 
 ![The Lockkeeper's Isle: the strongbox shed, its power box locked with a keypad code](images/learn-lockkeeper-shed.jpg)
 *The Lockkeeper's Isle: the strongbox shed. Select the power box inside and open Behaviour & events: the Keypad code
@@ -5700,7 +5701,7 @@ One island each is enough to learn from; [15.5](#155-where-to-look-for) lists mo
 |---|---|---|
 | Shaping the land with the brushes | Thornwood, The Frontier | Thornwood's gorge; The Frontier's terraces and ramps up a mesa |
 | An island from the generator, as thick with things as Raft's own | Any library island | Its plants, rocks and pickups; [4.5](#45-the-island-generator) |
-| **Height:** a flying island | Lantern Spire | Island tab → Height: Flying (60 m). Sunken works the same way (the blue plane shows the sea over the island); no library island is sunken |
+| **Height:** a flying island | Lantern Spire | Island tab → Height: Flying (30 m, the highest). Sunken works the same way (the blue plane shows the sea over the island); no library island is sunken |
 | Things to gather (trees, bushes, flowers) and Raft's finds in the shallows | The Bell Stack, Crowfield Farm | The pines, berries and flowers on the stacks; sand, clay and scrap on the sea floor round the island |
 | Buildings of Raft's pieces | The Bell Stack, Hightide Harbor | The huts' floors, walls and roofs; select one piece and **Same kind** |
 | Notes and signs | The Lockkeeper's Isle | Any sign: the object panel's note title and text |

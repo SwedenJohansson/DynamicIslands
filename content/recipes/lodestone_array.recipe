@@ -1,5 +1,5 @@
-# The Lodestone Array - an island of the library's plan The Gravity Sea (finale part 1, a sky island 35 m over the sea)
-# The Halvard Institute's crown: a rock plate 35 m up, four giant magnet arms round a moat, and in the middle, on its
+# The Lodestone Array - an island of the library's plan The Gravity Sea (finale part 1, a sky island 30 m over the sea)
+# The Halvard Institute's crown: a rock plate 30 m up, four giant magnet arms round a moat, and in the middle, on its
 # own round platform, the core (Temperance's reactor stack). Each arm is a harpoon tower's platform with its gun on top
 # and two iron poles beside it - the coils. Ziplines run from the landing ring round the four arms; a glass bridge
 # crosses the moat to the core and breaks behind you. A storm hangs over it all, sparks in the air. A Raft store on the
@@ -10,7 +10,7 @@
 # plan's done-when, zone core - it brings the Array Root).
 #
 # Built by the recipe player (CIRecipe lodestone_array) through the editor's own operations. Points (metres over the
-# island's own water line; in the world it all floats 35 m higher): the plate at 5 m (r 30 round 0 0); the moat r 9..13
+# island's own water line; in the world it all floats 30 m higher): the plate at 5 m (r 30 round 0 0); the moat r 9..13
 # at 1 m; the core platform r 9 at 5 m; the arms north 0 24, east 24 0, south 0 -24, west -24 0; the landing ring
 # round 18 -18. Beam: emitter -6.8 -6, mirrors -6 -2 / 6 -2, the door panel 6 4.5 (the_tide_engine's tested layout).
 # (The design's UT_Set_TowerHarpoon is 380 m and Dome_Glass 100 m: the arms are built of a tower's platform and gun,
@@ -31,7 +31,7 @@ gen Trees=0 Bushes=0.15 Rocks=0.3 Harvest=0.15 BeachThings=0
 gen Seed=9681 Radius=104 Height=10 Roughness=0.4 Peaks=1 Shape=0 Style=0 BeachWidth=0.1 Cliffs=0.7 PeakShape=0.4
 gen Water=0 SeaRocks=0 SeaFinds=0 Sunken=0 Hostiles=0 Friendly=0 SeaLife=0
 generate
-elevation 35
+elevation 30
 
 # --- Terrain: the plate at 5 m, the moat at 1 m, the core platform at 5 m ------------------------------------------
 brush flatten at 0 0 r=30 s=20 frames=200 h=5
@@ -159,7 +159,7 @@ place Zone_Atmosphere storm at 0 0 h=10
 
 # --- DEEP 10-25: Storm Peak - its foot and top as zones, the lightning mast with the cutoff key, Sigrid's log ----------
 call hw_zone x=-38 z=23 al=peakfootz id=peakfoot r=5 msg="Storm Peak. Iron spikes hammered into the rock mark a path up round it."
-call hw_zone x=-60 z=45 al=peaktopz id=peaktop r=8 h=1 msg="The top of Storm Peak, 75 m over the sea. The lightning mast hums; below, the four arms spark round the core."
+call hw_zone x=-60 z=45 al=peaktopz id=peaktop r=8 h=1 msg="The top of Storm Peak, 70 m over the sea. The lightning mast hums; below, the four arms spark round the core."
 call hw_mast x=-60 z=45 h0=40 lv=4 a=lightningmast chest=stormbox top=Placeable_Lantern_Metal
 place Note_Paper sigridlog at -63.5 41.5 h=40.1 drop yaw=135
 loot stormbox story:cutoffkey*1;OxygenBottle*1;Battery*1;Rope*2
@@ -195,8 +195,8 @@ place Note_Paper halvardplanenote at 49 55 ground drop yaw=210
 # --- Settings, story items, notes, behaviours, quest ----------------------------------------------------------------
 info title=The Lodestone Array
 info author=Custom Islands
-info description=The Halvard Institute's crown, 35 m over the sea and the size of a finale: Storm Peak and its lightning mast, the builders' camp, the coil-winders' cave, Halvard's plane, four giant magnet arms round a moat, a glass bridge, and the core that tore the islands into the sky. A storm and sparks over it all. The finale's first half of The Gravity Sea.
-island on.arrive=message||Four iron arms round a core, sparking in a storm, 35 m over the sea. Every compass on the raft spins.
+info description=The Halvard Institute's crown, 30 m over the sea and the size of a finale: Storm Peak and its lightning mast, the builders' camp, the coil-winders' cave, Halvard's plane, four giant magnet arms round a moat, a glass bridge, and the core that tore the islands into the sky. A storm and sparks over it all. The finale's first half of The Gravity Sea.
+island on.arrive=message||Four iron arms round a core, sparking in a storm, 30 m over the sea. Every compass on the raft spins.
 
 story arraypower|Array generator on|Battery|You started the Array's generator: the coils can be worked.
 story coilnorth|First coil off|Bolt|You pulled the first coil's lever.
@@ -211,7 +211,7 @@ note manual Array operating manual | LODESTONE ARRAY - OPERATING MANUAL\n\n1. St
 note ringlocker Ring locker | The landing ring's locker: the crew's spare lights, wire and a little food.
 note coilstatus Coil status | COIL STATUS\n\nARM 1 - ON\nARM 2 - ON\nARM 3 - ON\nARM 4 - ON\n\nField: rising. Do NOT approach the core with the coils on line.
 note coilsoff Coils offline | COIL STATUS\n\nARM 1 - OFF\nARM 2 - OFF\nARM 3 - OFF\nARM 4 - OFF\n\nField: falling. The core may be approached.
-note arnenote Foreman Arne Dahl's note | BUILDERS' CAMP - A. DAHL, FOREMAN\n\nWe built the arms in eleven weeks. Halvard paid in titanium, which tells you something about Halvard.\n\nWe were told: the Array lifts nothing, it only measures. On Lift Day it lifted our camp, the huts, the cook and me, 35 m into the air, and set us down again as if nothing had happened. The huts did not survive the setting down. The cook has not spoken since.\n\nSigrid has the cutoff key. She took it up Storm Peak to the lightning mast, so nobody could pull the cutoff by mistake - or on purpose. If you mean to shut the crown, you need her key. Go up the peak. Watch the iron spikes in a storm.
+note arnenote Foreman Arne Dahl's note | BUILDERS' CAMP - A. DAHL, FOREMAN\n\nWe built the arms in eleven weeks. Halvard paid in titanium, which tells you something about Halvard.\n\nWe were told: the Array lifts nothing, it only measures. On Lift Day it lifted our camp, the huts, the cook and me, 30 m into the air, and set us down again as if nothing had happened. The huts did not survive the setting down. The cook has not spoken since.\n\nSigrid has the cutoff key. She took it up Storm Peak to the lightning mast, so nobody could pull the cutoff by mistake - or on purpose. If you mean to shut the crown, you need her key. Go up the peak. Watch the iron spikes in a storm.
 note sigridlog Chief engineer Sigrid Ahl's log | CHIEF ENGINEER - S. AHL\n\nThe key stays up here, by the mast, where only someone who means it will climb for it.\n\nHalvard asked me for it on his way to the Stair of Hours. I said: Ernst, if you pull the crown and leave the root running, the islands stay up and the crown has nothing holding it back. The root would pull alone - down. The islands would come down hard.\n\nHe said he knew. He said that is why he wanted someone else to do it - someone who would also dive to the root after. I am not that person. I build things; I do not dive.\n\nIf you are: take the key. Throw the crown's cutoff. Then the root's. Both.
 note rutnote Coil-winder Rut Ek's note | We wound every coil by hand - eleven thousand turns each, copper from the quay's seams. The arms hum when the coils are on, you can feel it in your teeth.\n\nSince Lift Day the spare wire in this cave winds itself tighter every night. I come in, it is tighter. Nobody touches it.\n\nI keep my spare ingots here. If you are going to the core: the coils must be OFF, all four, the first arm first. Do not go in with them on. - R. Ek
 note halvardplanenote Halvard's note in his plane | (Tucked into the plane's logbook, in Halvard's hand)\n\nFlew the whole Gravity Sea today. From the air it is beautiful: islands hanging over their own shadows, a market in the sky, a quay cut in half.\n\nI did this. I meant to weigh the field and I lifted the sea's bed into the air.\n\nI will not fly again; the compass will not settle. If someone finds the plane: there is a titanium ingot in the crate. Use it to fix what I broke.\n\n- E. H.
@@ -332,7 +332,7 @@ prop storm atmo.particles=embers
 prop storm zone.radius=34
 
 quest title=Shutting the Crown
-quest intro=The Lodestone Array, 35 m over the sea. Make for the tall lightning mast and land on its ring.
+quest intro=The Lodestone Array, 30 m over the sea. Make for the tall lightning mast and land on its ring.
 step reach|ring|1|Make for the Array; land on its landing ring by the generator
 step read|Array operating manual|1|Read the Array's operating manual
 step kill|Screecher|4|Drive the screechers off the landing ring
