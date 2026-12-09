@@ -40,6 +40,107 @@ namespace DynamicIslands
 			yield break;
 		}
 
+		[ConsoleCommand(name: "CIFlyHint", docs: "Dev, in game (host): the flying-island tip - spawns the sample island flying at 60 m, puts the player in the sea under it: the tip shows once, not again while there nor after the world's state is read again; not away from it or high above the sea. CIFlyHint [keep|after] (keep: leave the island and the tip's file for a save and load, then CIFlyHint after checks it stays silent and cleans up)")]
+		public static void FlyHintCommand(string[] args)
+		{
+			string mode = args != null && args.Length > 0 ? args[0] : "";
+			StartTest(FlyHintRoutine(mode == "keep", mode == "after"));
+		}
+
+		static string FlyHintBackup { get { return System.IO.Path.Combine(DynamicIslands.assetpath, "flyhint_cikept.txt"); } }
+
+		/// <summary>A point in the sea under the flying island's underside, or null.</summary>
+		static Vector3? UnderFlying(GameObject root)
+		{
+			MeshFilter underside = root != null ? root.GetComponentsInChildren<MeshFilter>().FirstOrDefault(m => m.name == "Underside") : null;
+			if (underside == null) return null;
+			Bounds b = underside.GetComponent<Renderer>().bounds;
+			for (float r = 0f; r < Mathf.Max(b.extents.x, b.extents.z); r += 6f)
+				for (int a = 0; a < (r == 0f ? 1 : 12); a++)
+				{
+					Vector3 p = new Vector3(b.center.x + r * Mathf.Cos(a * Mathf.PI / 6f), 0.5f, b.center.z + r * Mathf.Sin(a * Mathf.PI / 6f));
+					if (FlyingIslandHint.Under(p)) return p;
+				}
+			return null;
+		}
+
+		static IEnumerator FlyHintRoutine(bool keep, bool after)
+		{
+			Vector3? raftPos = CustomIslandSpawner.RaftPosition;
+			Network_Player player = RAPI.GetLocalPlayer();
+			if (!raftPos.HasValue || player == null) { Fail("not in a world"); yield break; }
+			bool ok = true;
+			string what = after ? "flying-island tip after a save and load" : "flying-island tip";
+
+			if (after)
+			{
+				// A save and a load later: the tip stays silent under the same island
+				IslandWorldState.Entry kept = IslandWorldState.Islands.LastOrDefault(e => e.Root != null && UnderFlying(e.Root).HasValue);
+				if (kept == null) { Fail(what + ": no flying island in this world (run CIFlyHint keep, CISave, then load the world)"); yield break; }
+				Check(ref ok, FlyingIslandHint.Shown, "the tip's file says it was shown");
+				int count = FlyingIslandHint.ShownCount;
+				yield return EnsureAlive();
+				PlayerMove.To(player, UnderFlying(kept.Root).Value + Vector3.up * 0.5f);
+				yield return new WaitForSeconds(4f);
+				Check(ref ok, FlyingIslandHint.Under(player.transform.position), "the player is in the sea under the island at " + player.transform.position);
+				Check(ref ok, FlyingIslandHint.ShownCount == count, "not shown again (" + (FlyingIslandHint.ShownCount - count) + " times)");
+				PlayerMove.To(player, CustomIslandSpawner.RaftPosition.Value + Vector3.up * 3f);
+				IslandWorldState.RemoveIds(new[] { kept.Id }, true);
+				RemoveSampleIsland();
+				string back = System.IO.File.Exists(FlyHintBackup) ? System.IO.File.ReadAllText(FlyHintBackup) : "<none>";
+				FlyingIslandHint.Restore(back == "<none>" ? null : back);
+				try { System.IO.File.Delete(FlyHintBackup); } catch { }
+				if (ok) Log("PASS: " + what); else Fail(what);
+				yield break;
+			}
+
+			string before = FlyingIslandHint.Kept;
+			if (keep) SafeFile.WriteAllText(FlyHintBackup, before ?? "<none>");
+			IslandWorldState.Entry fly = null;
+			try
+			{
+				FlyingIslandHint.Restore(null);
+				Check(ref ok, !FlyingIslandHint.Shown, "a PC that never had it: still to show");
+				string name = SaveSampleIsland();
+				Vector3 pos = raftPos.Value + Vector3.forward * 250f; pos.y = 60f;
+				int n = IslandWorldState.Islands.Count;
+				yield return DynamicIslands.instance.SpawnIslandFile(name, pos, true);
+				fly = IslandWorldState.Islands.Skip(n).FirstOrDefault();
+				if (fly == null || fly.Root == null) { Fail(what + ": the flying island did not spawn"); yield break; }
+				yield return new WaitForSeconds(0.5f);
+				Vector3? under = UnderFlying(fly.Root);
+				if (!under.HasValue) { Fail(what + ": no point under the island's underside"); yield break; }
+				Check(ref ok, !FlyingIslandHint.Under(new Vector3(raftPos.Value.x, 1f, raftPos.Value.z)), "on the raft, 250 m away: not under it");
+				Check(ref ok, !FlyingIslandHint.Under(under.Value + Vector3.up * 20f), "20 m up (on a tower under it): not near the sea, no tip");
+
+				int count = FlyingIslandHint.ShownCount;
+				yield return new WaitForSeconds(2f);
+				Check(ref ok, FlyingIslandHint.ShownCount == count, "not shown while the player is away from it");
+				yield return EnsureAlive();
+				PlayerMove.To(player, under.Value + Vector3.up * 0.5f);
+				for (float t = 0f; t < 5f && FlyingIslandHint.ShownCount == count; t += 0.25f) yield return new WaitForSeconds(0.25f);
+				Check(ref ok, FlyingIslandHint.ShownCount == count + 1 && FlyingIslandHint.Shown, "in the sea under it (" + player.transform.position + "): shown (" + (FlyingIslandHint.ShownCount - count) + " times)");
+				Check(ref ok, (FlyingIslandHint.Kept ?? "").Contains("shown"), "kept in " + FlyingIslandHint.FileName);
+				yield return new WaitForSeconds(3f);
+				Check(ref ok, FlyingIslandHint.ShownCount == count + 1, "staying under it: not again");
+				FlyingIslandHint.OnWorldLoaded(); // (as a world loading: the file is read again)
+				yield return new WaitForSeconds(3f);
+				Check(ref ok, FlyingIslandHint.ShownCount == count + 1 && FlyingIslandHint.Shown, "the file read again (as a world load): not again");
+				PlayerMove.To(player, CustomIslandSpawner.RaftPosition.Value + Vector3.up * 3f);
+			}
+			finally
+			{
+				if (!keep)
+				{
+					if (fly != null) IslandWorldState.RemoveIds(new[] { fly.Id }, true);
+					RemoveSampleIsland();
+					FlyingIslandHint.Restore(before);
+				}
+			}
+			if (keep) IslandWorldState.Save();
+			if (ok) Log("PASS: " + what + (keep ? " (island and tip kept: CISave, load the world, CIFlyHint after)" : "")); else Fail(what);
+		}
+
 		[ConsoleCommand(name: "CIGenFuller", docs: "Dev, editor or menu (ROADMAP PF-D1): the world option Fuller random islands - off, islands made while sailing roll as before; on, over 400 rolls about 70 % get one hostile animal and 50 % one friendly, each alone and never coming back; the same seed rolls the same settings; a generated island has more on land and under water than the old roll of the same island")]
 		public static void GenFullerCommand() { StartTest(GenFullerRoutine()); }
 

@@ -291,6 +291,7 @@ namespace DynamicIslands.Editor
 			ResetStep("WorldOptions.Reset", () => WorldOptions.Reset());
 			ResetStep("WorldIslands.Reset", () => WorldIslands.Reset());
 			ResetStep("WorldWindowHint.OnWorldLoaded", () => WorldWindowHint.OnWorldLoaded());
+			ResetStep("FlyingIslandHint.OnWorldLoaded", () => FlyingIslandHint.OnWorldLoaded());
 			ResetStep("StoryChain.Reset", () => StoryChain.Reset());
 			ResetStep("TriggerZone.ForgetStoryLootLine", () => TriggerZone.ForgetStoryLootLine());
 			ResetStep("MissingIslandsCheck.Forget", () => MissingIslandsCheck.Forget()); // (before the early return below: the last world's "Main menu" held the story; review 10-30 A)

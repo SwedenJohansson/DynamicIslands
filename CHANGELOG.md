@@ -62,6 +62,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   the Nest Cave rock ran on under the rock's flank, where on about half the builds a 0.6-0.7 m lip kept you in the water
   under the rock: the ground under the flank is filled, and a beach runs along the pool's west shore, with ramps out at
   its south and north ends. Also in the library's Silver Screen Seas (version 12).
+- **Flying islands, a tip:** a player saw a big landmass hanging high over the sea and took it for a bug. The first time
+  you are under a flying island, on the raft or in the water, a tip now says what it is: "A flying island is overhead -
+  build up from your raft (stairs or pillars) to reach it." It shows once on each PC (kept in `flyhint.txt`).
 
 ## 3.6.2 - 2026-12-04
 

@@ -339,7 +339,8 @@ picked up.
 *Under water around a generated island: the shelf, the reef, the drop-off and the slope further down.*
 
 **Flying and sunken islands:** some islands float high in the sky (build stairs or pillars up from the raft), others
-lie under the surface for divers.
+lie under the surface for divers. The first time you are under a flying island, on the raft or in the water, a tip
+says so (once on each PC).
 
 ### Notes, chests, zones and creatures
 
@@ -4471,6 +4472,7 @@ Other files:
 | `editor_start.txt` | The last island and plan you worked on, for **Continue** in the EDITOR start window |
 | `library\updated.txt` | The islands a pack update replaced, so a world that has one says so once when it loads |
 | `rml_cache_noted.txt` | That the "first start compiles" note has been shown for this build of the mod |
+| `flyhint.txt` | That the "a flying island is overhead" tip has been shown on this PC |
 | `editor_light.txt` | The editor's time of day (the Light button) |
 | `editor_skysea.txt` | Whether the editor shows Raft's sky and sea |
 | `rulescache.txt` | The islands' own rules, kept so lists open fast (made again if you delete it) |
@@ -4690,6 +4692,9 @@ before you stop.
 is there at once when you are under the sea or haven't got anywhere for 20 seconds (Raft itself waits 30 seconds),
 and it takes you back to your raft. If that doesn't help, **Esc > Custom Islands > Spawn to raft** is the last way out: it asks
 "Only use this if you have gotten stuck in a place you cannot get out of", and **Yes** puts you on your raft.
+
+**A huge island is hanging in the sky over the sea. Is that a bug?** No, it is a flying island: some islands are made
+to float 30-90 m up (the dark rock under it is its underside). Sail under it, or build up to it as below.
 
 **I can't get onto a flying island (or a cliff island).** Build stairs or pillars up from the raft. The generator's
 reach line tells a builder beforehand.

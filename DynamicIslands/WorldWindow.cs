@@ -616,6 +616,83 @@ namespace DynamicIslands.Editor
 		}
 	}
 
+	/// <summary>
+	/// Player report 12-09 (a landmass hanging 40-150 m over the sea, "is this a bug?"): the first time this PC's player is
+	/// under a flying island near the sea (on the raft, swimming), a tip says what it is and how to get up. Once per PC, in
+	/// every world: kept in flyhint.txt ("shown"). Each machine looks at its own player only; nothing is sent.
+	/// </summary>
+	public static class FlyingIslandHint
+	{
+		public const string FileName = "flyhint.txt";
+		public const string Text = "A flying island is overhead - build up from your raft (stairs or pillars) to reach it.";
+		/// <summary>How far above or below the sea the player may be: on the raft or in the water, not up on a tower.</summary>
+		public const float NearSea = 6f;
+		const float Every = 1f;
+		static float next;
+		static int shown = -1; // -1: not read yet, 0: still to show, 1: shown
+
+		static string Path { get { return System.IO.Path.Combine(DynamicIslands.assetpath, FileName); } }
+
+		/// <summary>Whether this PC has had the tip.</summary>
+		public static bool Shown
+		{
+			get
+			{
+				if (shown < 0)
+				{
+					try { shown = System.IO.File.Exists(Path) && System.IO.File.ReadAllLines(Path).Any(l => l.Trim() == "shown") ? 1 : 0; }
+					catch { shown = 0; }
+				}
+				return shown == 1;
+			}
+		}
+
+		/// <summary>Times it was shown since the game started (tests).</summary>
+		public static int ShownCount { get; private set; }
+
+		/// <summary>A world was loaded or made: the file is read again (it may have been changed by hand).</summary>
+		public static void OnWorldLoaded() { shown = -1; next = 0f; }
+
+		public static void Tick()
+		{
+			if (Time.realtimeSinceStartup < next) return;
+			next = Time.realtimeSinceStartup + Every;
+			if (Shown || !LoadSceneManager.IsGameSceneLoaded || DynamicIslands.InEditor()) return;
+			Network_Player player = RAPI.GetLocalPlayer();
+			if (player == null || !Under(player.transform.position)) return;
+			Show();
+		}
+
+		/// <summary>True when a flying island's underside is straight above a point near the sea.</summary>
+		public static bool Under(Vector3 at)
+		{
+			if (Mathf.Abs(at.y) > NearSea) return false;
+			RaycastHit[] hits = Physics.RaycastAll(at + Vector3.up * 0.5f, Vector3.up, IslandSpawner.MaxElevation + 50f, 1 << IslandSpawner.TerrainLayer, QueryTriggerInteraction.Ignore);
+			foreach (RaycastHit h in hits)
+				if (h.collider != null && h.collider.name == "Underside" && IslandSpawner.SpawnedRoots.Contains(h.collider.transform.root.gameObject)) return true;
+			return false;
+		}
+
+		/// <summary>Shows the tip and keeps that it was.</summary>
+		public static void Show()
+		{
+			shown = 1;
+			ShownCount++;
+			try { SafeFile.WriteAllText(Path, "# The tip shown the first time you are under a flying island: shown once on this PC\nshown\n"); }
+			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Could not write " + Path + ": " + e.Message); }
+			DynamicIslands.Notify(Text, false, 12);
+		}
+
+		/// <summary>Tests: the kept state as text (null: no file), and putting it back.</summary>
+		public static string Kept { get { try { return System.IO.File.Exists(Path) ? System.IO.File.ReadAllText(Path) : null; } catch { return null; } } }
+		public static void Restore(string kept)
+		{
+			try { if (kept == null) { if (System.IO.File.Exists(Path)) System.IO.File.Delete(Path); } else SafeFile.WriteAllText(Path, kept); }
+			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] " + e.Message); }
+			shown = -1;
+		}
+	}
+
 	[HarmonyPatch(typeof(PauseMenu), "Update")]
 	public static class EscGuard
 	{
