@@ -279,10 +279,13 @@ namespace DynamicIslands.Editor
 					// (12-09: a generated flying island from before 3.6.3 - 40-90 m up - comes down to 30 m the next time it
 					// loads with the raft and every player well clear of it: nobody stands on it or under it then. Islands
 					// from the library and saved ones keep their place)
-					if (e.Position.y > IslandSpawner.MaxElevation && d > LowerClearance && e.Name != null && e.Name.StartsWith(GeneratedPrefix, StringComparison.OrdinalIgnoreCase))
+					// (12-10: the host alone decides, by every player, and tells the players the new height - a player's machine
+					// went by its own player only and lowered its copy under the host standing on it: 35 m apart for the session)
+					if (Raft_Network.IsHost && e.Position.y > IslandSpawner.MaxElevation && d > LowerClearance && e.Name != null && e.Name.StartsWith(GeneratedPrefix, StringComparison.OrdinalIgnoreCase))
 					{
 						Debug.Log("[CUSTOM ISLANDS] Generated island '" + e.Name + "' was " + e.Position.y.ToString("F0") + " m up: lowered to " + IslandSpawner.MaxElevation.ToString("F0") + " m");
 						e.Position = new Vector3(e.Position.x, IslandSpawner.MaxElevation, e.Position.z);
+						try { IslandNetwork.BroadcastAdded(e); } catch (Exception x) { Debug.LogWarning("[CUSTOM ISLANDS] Telling the players the island's new height failed: " + x.Message); }
 					}
 					e.Loading = true;
 					DynamicIslands.instance.StartCoroutine(DynamicIslands.instance.SpawnIslandFile(e.Name, e.Position, false, e));

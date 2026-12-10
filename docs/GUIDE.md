@@ -4695,7 +4695,8 @@ and it takes you back to your raft. If that doesn't help, **Esc > Custom Islands
 **A huge island is hanging in the sky over the sea. Is that a bug?** No, it is a flying island: some islands are made
 to float up to 30 m over the sea (the dark rock under it is its underside). Sail under it, or build up to it as below.
 Since 3.6.3 random generated islands never fly; one that was already flying higher in your world (they were 40-90 m
-up) comes down to 30 m the next time it loads with the raft and every player at least 60 m away from it.
+up) comes down to 30 m the next time it loads with the raft and every player at least 60 m away from it (when you
+load the world, or sail back to it after it was out of range). In multiplayer the host's game decides, for everyone.
 
 **I can't get onto a flying island (or a cliff island).** Build stairs or pillars up from the raft. The generator's
 reach line tells a builder beforehand.

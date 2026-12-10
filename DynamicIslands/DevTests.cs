@@ -1192,8 +1192,16 @@ namespace DynamicIslands
 				}
 			}
 			catch (Exception x) { Fail("setting up the islands: " + x.Message); yield break; }
+			// (12-10: the host tells the players the new height - the messages caught here instead of sent)
+			var sent = new List<IslandNetMessage>();
+			IslandNetwork.Loopback = sent.Add;
 			float until = Time.realtimeSinceStartup + 90f;
-			while (Time.realtimeSinceStartup < until && entries.Any(x => x.Root == null)) yield return new WaitForSeconds(1f);
+			try { while (Time.realtimeSinceStartup < until && entries.Any(x => x.Root == null)) yield return new WaitForSeconds(1f); }
+			finally { IslandNetwork.Loopback = null; }
+			int farId = entries[0].Id, nearId = entries[1].Id;
+			bool told = sent.Any(m => m != null && m.Kind == IslandNetMessage.Islands && m.Ids != null && m.Offsets != null &&
+				Enumerable.Range(0, m.Ids.Length).Any(i => m.Ids[i] == farId && i * 3 + 1 < m.Offsets.Length && Mathf.Abs(m.Offsets[i * 3 + 1] - IslandSpawner.MaxElevation) < 0.01f));
+			bool toldNear = sent.Any(m => m != null && m.Kind == IslandNetMessage.Islands && m.Ids != null && m.Ids.Contains(nearId));
 			// (the root sits at the terrain's corner, under the water line: the two roots 30 m apart is the island 30 m lower)
 			bool loaded = entries[0].Root != null && entries[1].Root != null;
 			float apart = loaded ? entries[1].Root.transform.position.y - entries[0].Root.transform.position.y : 0f;
@@ -1201,6 +1209,8 @@ namespace DynamicIslands
 			Check(ref ok, Mathf.Abs(entries[0].Position.y - IslandSpawner.MaxElevation) < 0.01f, "60 m up, loaded with the raft 150 m from its edge: now " + entries[0].Position.y.ToString("F1") + " m up (30)");
 			Check(ref ok, Mathf.Abs(entries[1].Position.y - 60f) < 0.01f, "60 m up, loaded with the raft 20 m from its edge: " + entries[1].Position.y.ToString("F1") + " m up (kept at 60)");
 			Check(ref ok, !loaded || Mathf.Abs(apart - 30f) < 0.5f, "the lowered one stands " + apart.ToString("F1") + " m lower in the world (30)");
+			Check(ref ok, told, "the players are told the lowered one's new height (30)");
+			Check(ref ok, !toldNear, "nothing sent for the one that kept its height");
 			foreach (IslandWorldState.Entry x in entries) if (x.Root != null) { IslandSpawner.Despawn(x.Root); x.Root = null; }
 			IslandWorldState.RemoveIds(entries.Select(x => x.Id).ToList(), false);
 			foreach (string n in names) { CustomIslandSpawner.ForgetSize(n); try { File.Delete(IslandSpawner.PathFor(n)); } catch { } }

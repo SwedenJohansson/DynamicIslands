@@ -20,7 +20,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Random islands never fly:** a brand-new generated island (and the Random island map type) was a flying one 1 time
   in 10. Now it never is; the `generatedFlyingChance` setting is gone from the Defaults window and spawnpool.txt (an
   older file's line is ignored). A generated island already flying in a world comes down to 30 m the next
-  time it loads with the raft and every player at least 60 m from it (nobody on it or under it then).
+  time it loads (opening the world, or sailing back after it was left out of range) with the raft and every player at
+  least 60 m from it (nobody on it or under it then). In multiplayer the host's game decides and tells every player the
+  new height (a player's game went by its own player only and could lower its copy under the host standing on it).
 - **Flying islands, places nobody could get to:** Lantern Spire: a plank landing at the top of the ladder down to the
   ledge (its top stood over the slope, with no floor to step off onto). Skyrope Peaks: the east peak's ladders' foot dug
   out of the slope and a plank landing at their top, so both peak chests can be reached; the wild hive moved off the

@@ -1083,11 +1083,12 @@ namespace DynamicIslands.Editor
 				}
 				if (known != null)
 				{
-					// (moved by the host: an island the players still need came back ahead of the raft - ReturningIslands)
+					// (moved by the host: an island the players still need came back ahead of the raft - ReturningIslands; or
+					// lowered by the host - an old generated flying island, 12-10)
 					if (msg.Offsets != null && i * 3 + 2 < msg.Offsets.Length)
 					{
 						Vector3 at = FromHost(raft, msg.Offsets, i);
-						if (new Vector2(at.x - known.Position.x, at.z - known.Position.z).magnitude > 5f)
+						if (new Vector2(at.x - known.Position.x, at.z - known.Position.z).magnitude > 5f || Mathf.Abs(at.y - known.Position.y) > 0.5f)
 						{
 							if (known.Root != null) { IslandObjectState.Capture(known); IslandSpawner.Despawn(known.Root); known.Root = null; }
 							known.Position = at;
