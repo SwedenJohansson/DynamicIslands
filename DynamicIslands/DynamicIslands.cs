@@ -268,22 +268,6 @@ namespace DynamicIslands
 			}
 		}
 
-		/// <summary>3.6 only: a small green "Update?" tag on the right edge of the main menu's ISLAND LIBRARY button, centred on its
-		/// height (updated islands and storylines are in the library). Remove in the next release.</summary>
-		static void LibraryNewBadge(Transform button)
-		{
-			RectTransform badge = UIKit.Rect("NewBadge", button);
-			badge.anchorMin = badge.anchorMax = new Vector2(1f, 0.5f);
-			badge.pivot = new Vector2(0.5f, 0.5f);
-			badge.anchoredPosition = new Vector2(-6f, 0f);
-			badge.sizeDelta = new Vector2(66f, 20f);
-			Image bg = UIKit.Background(badge.gameObject, new Color(0.16f, 0.62f, 0.24f, 1f), 9);
-			bg.raycastTarget = false;
-			Text t = UIKit.Label(badge, "Update?", 12, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold, "Text");
-			UIKit.Stretch(t.rectTransform);
-			t.raycastTarget = false;
-		}
-
 		private void HookUI()
 		{
 			GameObject MainMenuParent = GameObject.Find("MainMenuCanvas");
@@ -330,9 +314,6 @@ namespace DynamicIslands
 				libraryText.resizeTextMinSize = 10;
 				library.GetComponent<Button>().onClick = new Button.ButtonClickedEvent();
 				library.GetComponent<Button>().onClick.AddListener(() => LibraryWindow.Open());
-				// 3.6: a green "Update?" tag on the button, so players open the library and update their islands and storylines.
-				// The next release takes it out again.
-				LibraryNewBadge(library.transform);
 
 			}
 			catch (Exception e)

@@ -9,8 +9,10 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 
 ---
 
-## 3.6.3 - not released yet
+## 3.6.3 - 2026-12-10
 
+- **The green "Update?" tag on the ISLAND LIBRARY button is gone** (players): 3.6 put it there so players would open the
+  library and update their islands and storylines; as said then, this release takes it out again.
 - **Flying islands at most 30 m up:** flying islands floated 40-90 m over the sea, too far to build up to from the raft.
   Now 30 m is the highest (from the island's own water line): the editor's Height and Flying preset, `SetElevation`,
   `SpawnIsland`, recipes and the Sky island map type (now 22-30 m) keep to it, and an island file saved higher comes
