@@ -830,7 +830,7 @@ namespace DynamicIslands.Editor
 
 		static void HandleAnimals()
 		{
-			AI_NetworkBehaviour[] all = UnityEngine.Object.FindObjectsOfType<AI_NetworkBehaviour>();
+			AI_NetworkBehaviour[] all = Animals.All;
 			foreach (AI_NetworkBehaviour ai in all)
 			{
 				if (ai == null) continue;

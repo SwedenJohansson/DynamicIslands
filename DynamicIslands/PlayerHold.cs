@@ -313,13 +313,53 @@ namespace DynamicIslands.Editor
 		static Network_Player[] all = new Network_Player[0];
 		static float until = -1f;
 
+		/// <summary>The players in the game: from Raft's own list of them (a scene-wide search, as before, took 25-180 ms with
+		/// big islands loaded - every quest tick, twice a second: the host's stutter, 3.6.4). The same players: those Raft
+		/// knows, the local one too, whose objects are active - as the search found.</summary>
+		static Network_Player[] Find()
+		{
+			Raft_Network net = ComponentManager<Raft_Network>.Value;
+			if (net == null || net.remoteUsers == null) return Object.FindObjectsOfType<Network_Player>();
+			var list = new List<Network_Player>(net.remoteUsers.Count + 1);
+			foreach (Network_Player p in net.remoteUsers.Values) if (p != null && p.gameObject.activeInHierarchy && !list.Contains(p)) list.Add(p);
+			Network_Player me = null;
+			try { me = net.GetLocalPlayer(); } catch { }
+			if (me != null && me.gameObject.activeInHierarchy && !list.Contains(me)) list.Add(me);
+			return list.ToArray();
+		}
+
+		/// <summary>Tests: the players as the old scene-wide search finds them.</summary>
+		internal static Network_Player[] FindInScene() { return Object.FindObjectsOfType<Network_Player>(); }
+
 		public static Network_Player[] All
 		{
 			get
 			{
 				if (Time.unscaledTime >= until)
 				{
-					all = Object.FindObjectsOfType<Network_Player>();
+					all = Find();
+					until = Time.unscaledTime + 0.5f;
+				}
+				return all;
+			}
+		}
+	}
+
+	/// <summary>The animals in the scene, looked up at most every 0.5 s and shared (3.6.4): the randomizer's colours, zap spots,
+	/// tinted spawns, the ghost ship, taming and the rogue shark each searched the whole scene on their own timers - 20-180 ms
+	/// each with big islands loaded. An animal gone since is a destroyed object: every user skips null ones.</summary>
+	public static class Animals
+	{
+		static AI_NetworkBehaviour[] all = new AI_NetworkBehaviour[0];
+		static float until = -1f;
+
+		public static AI_NetworkBehaviour[] All
+		{
+			get
+			{
+				if (Time.unscaledTime >= until || Time.unscaledTime < until - 1f)
+				{
+					all = Object.FindObjectsOfType<AI_NetworkBehaviour>();
 					until = Time.unscaledTime + 0.5f;
 				}
 				return all;

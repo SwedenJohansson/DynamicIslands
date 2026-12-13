@@ -1010,7 +1010,7 @@ namespace DynamicIslands.Editor
 		/// <summary>Host: counted steps (story items, pages) move on when the crew has enough; everyone is told.</summary>
 		static void CheckCounted()
 		{
-			Network_Player[] players = UnityEngine.Object.FindObjectsOfType<Network_Player>();
+			Network_Player[] players = Players.All; // (cached 0.5 s - a scene-wide search every 0.5 s before)
 			foreach (IslandWorldState.Entry e in IslandWorldState.Islands.ToList())
 			{
 				// (only while someone is there: a quest whose items the crew already held finished the moment its island
@@ -1053,7 +1053,7 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>Host: whether any player is at the island (its land and the same reach as the rewards).</summary>
-		internal static bool AnyPlayerNear(IslandWorldState.Entry e) { return AnyPlayerNear(e, UnityEngine.Object.FindObjectsOfType<Network_Player>()); }
+		internal static bool AnyPlayerNear(IslandWorldState.Entry e) { return AnyPlayerNear(e, Players.All); }
 
 		static bool AnyPlayerNear(IslandWorldState.Entry e, Network_Player[] players)
 		{

@@ -3246,7 +3246,8 @@ metal detector on Caravan Town...) when the story reaches them, not at the start
 ziplines (all of Raft's zipline lines) the zipline tool, and Raft's dog cage, shark cage and padlocked door the **bolt
 cutters** (Vasagatan's quest item). A check on a tool (`has|Binoculars|1`, `has|Axe|1`...) counts too, and so do the
 headlight, binoculars, oxygen bottle, flippers, axe and metal hook. The electric zipline tool, the advanced headlight
-and the stone or titanium axe count as the tool. Some needs are only **advice** (a warning starting with "Advice"):
+and the stone or titanium axe count as the tool. In play, a `has|` check also accepts the upgrade table's version of
+the item (the Titanium machete for `has|Machete|1`, 3.6.4); `take|` still wants the item itself. Some needs are only **advice** (a warning starting with "Advice"):
 an underwater air zone or a quest target 15 m or more under the sea (the oxygen bottle or flippers), a dark
 atmosphere zone round a quest target (the headlight), and a step whose text names binoculars or a headlight. If a step of an island's main quest can't be done because no island before it gives the tool (or its
 blueprint), Check warns - in the story chain, the story would stop there. Optional finds that need a tool given later

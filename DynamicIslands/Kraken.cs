@@ -861,7 +861,7 @@ namespace DynamicIslands.Editor
 
 			static Network_Player[] Players()
 			{
-				if (players == null || Time.time - playersAt > 1f || Time.time < playersAt) { players = UnityEngine.Object.FindObjectsOfType<Network_Player>(); playersAt = Time.time; }
+				if (players == null || Time.time - playersAt > 1f || Time.time < playersAt) { players = global::DynamicIslands.Editor.Players.All; playersAt = Time.time; }
 				return players;
 			}
 

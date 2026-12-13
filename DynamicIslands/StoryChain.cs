@@ -399,6 +399,15 @@ namespace DynamicIslands.Editor
 			Changed();
 		}
 
+		/// <summary>A notebook tab's number: its own island's, once the chain has unlocked it ("#----" before), or null when the
+		/// island isn't a step of this chain.</summary>
+		public static string OwnFrequencyText(ChunkPointType t)
+		{
+			string s = Steps.FirstOrDefault(x => x.Equals(RaftKey(t), StringComparison.OrdinalIgnoreCase));
+			if (s == null) return null;
+			return Unlocked.Contains(s) || Done.Contains(s) ? FrequencyTextForRaft(t) ?? "#----" : "#----";
+		}
+
 		static string FrequencyTextForRaft(ChunkPointType t)
 		{
 			RecieverFrequency f = RecieverFrequency.AllFrequencies != null ? RecieverFrequency.AllFrequencies.FirstOrDefault(x => x != null && x.chunkPointType == t) : null;

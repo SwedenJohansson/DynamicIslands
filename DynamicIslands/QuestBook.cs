@@ -323,7 +323,7 @@ namespace DynamicIslands.Editor
 		public static void Tick()
 		{
 			if (Time.unscaledTime < nextCheck) return;
-			nextCheck = Time.unscaledTime + 0.5f;
+			nextCheck = Time.unscaledTime + 1f; // (0.5 s before: the signature walks every open island's checklist - 3.6.4)
 			NoteBookUI now = null;
 			try { Network_Player p = RAPI.GetLocalPlayer(); now = p != null ? p.NoteBookUI : null; } catch { }
 			if (now != ui) { ui = now; captured = false; made.Clear(); lastSig = null; endingKnown = false; raftIndex.Clear(); raftTabOrder.Clear(); raftTabs.Clear(); }

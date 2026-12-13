@@ -329,8 +329,8 @@ namespace DynamicIslands.Editor
 			foreach (IslandWorldState.Entry e in IslandWorldState.Islands)
 			{
 				if (e == null || e.Root == null) continue;
-				foreach (CreatureSpawnPoint p in e.Root.GetComponentsInChildren<CreatureSpawnPoint>(true)) spots.Add(new KeyValuePair<IslandWorldState.Entry, CreatureSpawnPoint>(e, p));
-				foreach (IslandObjectRef r in e.Root.GetComponentsInChildren<IslandObjectRef>(true)) if (RepelOf(r.Props) > 0f) lights.Add(r);
+				foreach (CreatureSpawnPoint p in Behaviours.ChildCache<CreatureSpawnPoint>.Of(e.Root)) if (p != null) spots.Add(new KeyValuePair<IslandWorldState.Entry, CreatureSpawnPoint>(e, p));
+				foreach (IslandObjectRef r in Behaviours.RefsOf(e)) if (RepelOf(r.Props) > 0f) lights.Add(r);
 			}
 		}
 
@@ -347,7 +347,7 @@ namespace DynamicIslands.Editor
 		static void ZapTick(Network_Player pl)
 		{
 			Vector3 at = pl.transform.position;
-			foreach (AI_NetworkBehaviour ai in UnityEngine.Object.FindObjectsOfType<AI_NetworkBehaviour>())
+			foreach (AI_NetworkBehaviour ai in Animals.All)
 			{
 				if (ai == null || ai.networkEntity == null || ai.networkEntity.IsDead) continue;
 				if ((ai.transform.position - at).sqrMagnitude > ZapRange * ZapRange) continue;

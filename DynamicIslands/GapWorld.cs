@@ -81,7 +81,7 @@ namespace DynamicIslands.Editor
 		/// <summary>The players in the world who are alive (a downed player neither stands on a plate nor counts as online).</summary>
 		public static List<Network_Player> LivingPlayers()
 		{
-			return UnityEngine.Object.FindObjectsOfType<Network_Player>().Where(p => p != null && p.transform != null && !Dead(p)).ToList();
+			return Players.All.Where(p => p != null && p.transform != null && !Dead(p)).ToList();
 		}
 
 		static bool Dead(Network_Player p)
@@ -121,7 +121,7 @@ namespace DynamicIslands.Editor
 			{
 				nextCache = Time.time + 3f;
 				zones = IslandWorldState.Islands.Where(e => e.Root != null)
-					.SelectMany(e => e.Root.GetComponentsInChildren<TriggerZone>(true).Where(z => IsCoop(z.Props)).Select(z => new KeyValuePair<IslandWorldState.Entry, TriggerZone>(e, z))).ToList();
+					.SelectMany(e => Behaviours.ChildCache<TriggerZone>.Of(e.Root).Where(z => z != null && IsCoop(z.Props)).Select(z => new KeyValuePair<IslandWorldState.Entry, TriggerZone>(e, z))).ToList();
 				foreach (TriggerZone gone in lastCount.Keys.Where(z => z == null).ToList()) lastCount.Remove(gone);
 			}
 			if (zones.Count == 0 || Time.time < nextTick) return;

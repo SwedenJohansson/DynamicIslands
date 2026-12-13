@@ -1,0 +1,16 @@
+# Pneumatic Heights, the chute first (CIPlay pneumatic_heights_early; 3.6.4 player report: the chute took the letter at
+# once): the dead letter in the bag, the chute used before quest step 18 - it says so, keeps the letter, no reply; then
+# the whole island as usual
+island The Dead Letter Office
+offset 0 42
+read Dead letter: Telegraphist
+expect story dl_telegraph 1
+island Pneumatic Heights
+offset 0 24
+expect step 0
+use chute
+expect message OUTGOING - TELEGRAPHIST
+expect story dl_telegraph 1
+expect story telegraphdelivered 0
+expect hidden reply
+include pneumatic_heights.play

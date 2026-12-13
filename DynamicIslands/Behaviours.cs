@@ -268,6 +268,7 @@ namespace DynamicIslands.Editor
 		public string ObjectName = "";
 		public Dictionary<string, string> Props = new Dictionary<string, string>();
 		public string Name { get { return ObjectProps.Get(Props, BehaviourProps.Name); } }
+		void Awake() { Behaviours.RefsMade++; }
 	}
 
 	/// <summary>
@@ -542,6 +543,7 @@ namespace DynamicIslands.Editor
 			r.Index = index;
 			r.ObjectName = objectName;
 			r.Props = new Dictionary<string, string>(props);
+			RefsMade++; // (an inactive object's Awake waits for it to show)
 			PlayerFeatures.Attach(go, r);
 			if (!BehaviourProps.Any(props)) return;
 			if (ObjectProps.GetFloat(props, BehaviourProps.Spin, 0f) != 0f || ObjectProps.GetFloat(props, BehaviourProps.Bob, 0f) != 0f || BehaviourProps.Moves(props))
@@ -590,7 +592,7 @@ namespace DynamicIslands.Editor
 		public static void OnIslandReady(IslandWorldState.Entry e)
 		{
 			if (e == null || e.Root == null) return;
-			foreach (IslandObjectRef r in e.Root.GetComponentsInChildren<IslandObjectRef>(true))
+			foreach (IslandObjectRef r in RefsOf(e))
 			{
 				bool visible, open;
 				StateOf(e, r, out visible, out open);
@@ -661,9 +663,48 @@ namespace DynamicIslands.Editor
 			if (e != null) Apply(e, index, (bits & 1) != 0, (bits & 2) != 0);
 		}
 
+		/// <summary>An island's objects (by its root), with its hierarchy size and the refs made so far then: looked up
+		/// again only when an object was added under it, taken away, or given its settings - RefsOf walked the island's
+		/// whole hierarchy on every call, many times a second (the lures, the minimap, the gap features; 3.6.4 stutters).</summary>
+		static readonly Dictionary<GameObject, KeyValuePair<long, IslandObjectRef[]>> refsOf = new Dictionary<GameObject, KeyValuePair<long, IslandObjectRef[]>>();
+		/// <summary>Bumped each time an object gets its ref (Attach, or any AddComponent: IslandObjectRef.Awake).</summary>
+		internal static int RefsMade;
+
+		internal static IslandObjectRef[] RefArray(IslandWorldState.Entry e)
+		{
+			if (e == null || e.Root == null) return new IslandObjectRef[0];
+			GameObject root = e.Root;
+			long shape = ((long)RefsMade << 32) | (uint)root.transform.hierarchyCount;
+			KeyValuePair<long, IslandObjectRef[]> c;
+			if (refsOf.TryGetValue(root, out c) && c.Key == shape) return c.Value;
+			if (c.Value == null) foreach (GameObject gone in refsOf.Keys.Where(k => k == null).ToList()) refsOf.Remove(gone);
+			IslandObjectRef[] refs = root.GetComponentsInChildren<IslandObjectRef>(true);
+			refsOf[root] = new KeyValuePair<long, IslandObjectRef[]>(shape, refs);
+			return refs;
+		}
+
+		/// <summary>An island's components of one kind (zones, spawn points), cached like RefArray: the 3 s looks walked
+		/// every loaded island's whole hierarchy each time.</summary>
+		internal static class ChildCache<T> where T : Component
+		{
+			static readonly Dictionary<GameObject, KeyValuePair<long, T[]>> of = new Dictionary<GameObject, KeyValuePair<long, T[]>>();
+			internal static T[] Of(GameObject root)
+			{
+				if (root == null) return new T[0];
+				long shape = ((long)RefsMade << 32) | (uint)root.transform.hierarchyCount;
+				KeyValuePair<long, T[]> c;
+				if (of.TryGetValue(root, out c) && c.Key == shape) return c.Value;
+				if (c.Value == null) foreach (GameObject gone in of.Keys.Where(k => k == null).ToList()) of.Remove(gone);
+				T[] all = root.GetComponentsInChildren<T>(true);
+				of[root] = new KeyValuePair<long, T[]>(shape, all);
+				return all;
+			}
+		}
+
 		internal static IEnumerable<IslandObjectRef> RefsOf(IslandWorldState.Entry e)
 		{
-			return e != null && e.Root != null ? e.Root.GetComponentsInChildren<IslandObjectRef>(true) : Enumerable.Empty<IslandObjectRef>();
+			// (a ref destroyed this frame is still counted until the frame ends - skipped here as before)
+			foreach (IslandObjectRef r in RefArray(e)) if (r != null) yield return r;
 		}
 
 		#endregion
@@ -799,7 +840,14 @@ namespace DynamicIslands.Editor
 						if (c.Kind == "has") have += Survivors.KeysSpent(e, sid);
 						return have >= c.Count;
 					}
-					return inv != null && c.Target.Length > 0 && inv.GetItemCount(c.Target) >= c.Count;
+					if (inv == null || c.Target.Length == 0) return false;
+					int held = inv.GetItemCount(c.Target);
+					// (3.6.4, player: the upgrade table's Titanium machete did not cut the vines - a "has" check counts the
+					// upgraded item too; "take" still wants the item itself, it is what gets taken)
+					if (c.Kind == "has" && held < c.Count)
+						foreach (ExtraUpgrades.Upgrade u in ExtraUpgrades.All)
+							if (u.BaseName == c.Target && !string.IsNullOrEmpty(u.Name)) held += inv.GetItemCount(u.Name);
+					return held >= c.Count;
 				case "state":
 					List<IslandObjectRef> refs = Targets(e, index, c.Target);
 					if (refs.Count == 0) return false;
@@ -1379,7 +1427,7 @@ namespace DynamicIslands.Editor
 			if (e == null || index < 0 || index == IslandIndex || (ev != "enter" && ev != "open" && ev != "use")) return -1;
 			if (e.Root != null)
 			{
-				IslandObjectRef r = e.Root.GetComponentsInChildren<IslandObjectRef>(true).FirstOrDefault(x => x.Index == index);
+				IslandObjectRef r = RefsOf(e).FirstOrDefault(x => x.Index == index);
 				if (r == null) return -1;
 				if (ev == "use") return QuestItemPickups.IsModel(r.ObjectName) ? QuestItemPickups.KeyBase + index : Collectibles.ClaimKey(r);
 				TriggerZone z = ev == "enter" ? r.GetComponent<TriggerZone>() : null;

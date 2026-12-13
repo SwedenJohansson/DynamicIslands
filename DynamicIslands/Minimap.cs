@@ -35,7 +35,7 @@ namespace DynamicIslands.Editor
 		public const float ShallowDepth = 3f;
 		public static readonly Color SeaColor = new Color(0.11f, 0.42f, 0.62f, 1f), ShallowColor = new Color(0.22f, 0.70f, 0.78f, 0.65f);
 
-		public struct Mark { public Vector3 Pos; public string Label; public int Kind; public float Yaw; }
+		public struct Mark { public Vector3 Pos; public string Label; public int Kind; public float Yaw; public Transform Follow; }
 
 		public class Ping
 		{
@@ -100,7 +100,7 @@ namespace DynamicIslands.Editor
 		static RectTransform panel, dots;
 		static RawImage image;
 		static Text title;
-		static readonly List<RectTransform> dotPool = new List<RectTransform>();
+		static readonly List<DotParts> dotPool = new List<DotParts>();
 		static float nextFind, nextMarks, nextRender, lastPing = -10f;
 		static int lastMode = -1;
 		static string islandTitle = "";
@@ -245,9 +245,12 @@ namespace DynamicIslands.Editor
 			cam.targetTexture = tex;
 			bool fog = RenderSettings.fog;
 			RenderSettings.fog = false;
+			// (3.6.4: no shadows - the picture from 400 m up drew every shadow of the island again, a hitch every 30 s)
+			ShadowQuality shadows = QualitySettings.shadows;
+			QualitySettings.shadows = ShadowQuality.Disable;
 			SeaPlanes(sea, true);
 			try { cam.Render(); }
-			finally { SeaPlanes(sea, false); RenderSettings.fog = fog; cam.targetTexture = null; }
+			finally { SeaPlanes(sea, false); RenderSettings.fog = fog; QualitySettings.shadows = shadows; cam.targetTexture = null; }
 			if (image != null) image.texture = tex;
 			RenderCount++;
 			return true;
@@ -319,8 +322,8 @@ namespace DynamicIslands.Editor
 		{
 			Marks.Clear();
 			Marks.Add(new Mark { Pos = me.transform.position, Kind = MarkMe, Yaw = YawOf(me) });
-			foreach (Network_Player p in UnityEngine.Object.FindObjectsOfType<Network_Player>())
-				if (p != null && p != me) Marks.Add(new Mark { Pos = p.transform.position, Kind = MarkPlayer, Label = PrivateStorage.NameOf(p.steamID.Id) });
+			foreach (Network_Player p in Players.All)
+				if (p != null && p != me) Marks.Add(new Mark { Pos = p.transform.position, Kind = MarkPlayer, Follow = p.transform }); // (3.6.4: drawn where they are each frame - their dots jumped every 0.5 s in multiplayer; no name: player dots have no label, and the name search looked through the whole scene per player)
 			Marks.AddRange(QuestMarks(Island));
 			if (Island != null)
 				foreach (IslandObjectRef r in Behaviours.RefsOf(Island))
@@ -390,14 +393,20 @@ namespace DynamicIslands.Editor
 		static void Draw(Network_Player me)
 		{
 			Rect view = View(me.transform.position);
-			image.uvRect = view;
+			if (image.uvRect != view) image.uvRect = view;
 			float size = CornerSize - 8f;
 			int used = 0;
 			if (Marks.Count > 0) Marks[0] = new Mark { Pos = me.transform.position, Kind = MarkMe, Yaw = YawOf(me) };
-			foreach (Mark m in Marks) Place(ref used, m, view, size);
+			foreach (Mark m in Marks)
+			{
+				Mark at = m;
+				if (at.Follow != null) at.Pos = at.Follow.position;
+				Place(ref used, at, view, size);
+			}
 			foreach (Ping p in Pings) Place(ref used, new Mark { Pos = p.WorldPos, Kind = MarkPing, Label = p.Who }, view, size);
-			for (int i = used; i < dotPool.Count; i++) dotPool[i].gameObject.SetActive(false);
-			title.text = islandTitle + (Zoom > 1 ? "  " + Zoom + "x" : "");
+			for (int i = used; i < dotPool.Count; i++) if (dotPool[i].Rect.gameObject.activeSelf) dotPool[i].Rect.gameObject.SetActive(false);
+			string head = Zoom > 1 ? islandTitle + "  " + Zoom + "x" : islandTitle;
+			if (title.text != head) title.text = head;
 		}
 
 		static void Place(ref int used, Mark m, Rect view, float size)
@@ -407,25 +416,28 @@ namespace DynamicIslands.Editor
 			bool edge = local.x < 0f || local.x > 1f || local.y < 0f || local.y > 1f;
 			if (edge && m.Kind != MarkQuest && m.Kind != MarkPing) return; // only what the player looks for stays, at the edge
 			local = new Vector2(Mathf.Clamp01(local.x), Mathf.Clamp01(local.y));
-			RectTransform d = Dot(used++);
+			DotParts d = Dot(used++);
 			Color c = m.Kind == MarkMe ? Color.white : m.Kind == MarkPlayer ? new Color(0.4f, 0.8f, 1f) : m.Kind == MarkQuest ? UIKit.Accent : m.Kind == MarkMarker ? new Color(0.5f, 1f, 0.5f) : new Color(1f, 0.35f, 0.3f);
 			float s = m.Kind == MarkMe ? 12f : m.Kind == MarkPing ? 12f : 9f;
-			d.anchorMin = d.anchorMax = local;
-			d.anchoredPosition = Vector2.zero;
-			d.sizeDelta = new Vector2(s, s);
-			d.localRotation = m.Kind == MarkMe ? Quaternion.Euler(0f, 0f, -m.Yaw) : Quaternion.identity;
-			d.GetComponent<Image>().color = c;
-			Transform nose = d.Find("Nose");
-			nose.gameObject.SetActive(m.Kind == MarkMe);
-			Text t = d.Find("Name").GetComponent<Text>();
-			bool named = m.Kind == MarkPing;
-			t.text = named && !string.IsNullOrEmpty(m.Label) ? m.Label : "";
-			t.color = c;
-			t.transform.localRotation = Quaternion.Inverse(d.localRotation);
-			d.gameObject.SetActive(true);
+			// (3.6.4: each value set only when it changed - every dot set them all every frame, its parts looked up by name,
+			// and the map's canvas was laid out again each frame; with more players and quest marks it cost frame rate)
+			if (d.Rect.anchorMin != local) d.Rect.anchorMin = d.Rect.anchorMax = local;
+			if (d.Rect.anchoredPosition != Vector2.zero) d.Rect.anchoredPosition = Vector2.zero;
+			Vector2 sz = new Vector2(s, s);
+			if (d.Rect.sizeDelta != sz) d.Rect.sizeDelta = sz;
+			Quaternion rot = m.Kind == MarkMe ? Quaternion.Euler(0f, 0f, -m.Yaw) : Quaternion.identity;
+			if (d.Rect.localRotation != rot) { d.Rect.localRotation = rot; d.Name.transform.localRotation = Quaternion.Inverse(rot); }
+			if (d.Image.color != c) { d.Image.color = c; d.Name.color = c; }
+			bool me = m.Kind == MarkMe;
+			if (d.Nose.activeSelf != me) d.Nose.SetActive(me);
+			string text = m.Kind == MarkPing && !string.IsNullOrEmpty(m.Label) ? m.Label : "";
+			if (d.Name.text != text) d.Name.text = text;
+			if (!d.Rect.gameObject.activeSelf) d.Rect.gameObject.SetActive(true);
 		}
 
-		static RectTransform Dot(int i)
+		class DotParts { public RectTransform Rect; public Image Image; public GameObject Nose; public Text Name; }
+
+		static DotParts Dot(int i)
 		{
 			while (dotPool.Count <= i)
 			{
@@ -442,7 +454,7 @@ namespace DynamicIslands.Editor
 				UIKit.Anchor(t.rectTransform, new Vector2(0f, 0.5f), new Vector2(12f, 0f), new Vector2(200f, 18f));
 				t.rectTransform.pivot = new Vector2(0f, 0.5f);
 				t.raycastTarget = false;
-				dotPool.Add(d);
+				dotPool.Add(new DotParts { Rect = d, Image = img, Nose = nose.gameObject, Name = t });
 			}
 			return dotPool[i];
 		}

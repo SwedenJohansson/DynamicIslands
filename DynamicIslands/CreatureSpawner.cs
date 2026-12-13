@@ -1176,7 +1176,7 @@ namespace DynamicIslands.Editor
 			List<CreatureSpawnPoint> spots = IslandSpawner.SpawnedRoots.Where(r => r != null)
 				.SelectMany(r => SpotsOf(r)).Where(p => p != null && p.Kind != null).ToList();
 			if (!spots.Any(p => ObjectProps.HasTint(p.Props) || !Mathf.Approximately(ObjectProps.Health(p.Props), 1f))) return;
-			AI_NetworkBehaviour[] all = UnityEngine.Object.FindObjectsOfType<AI_NetworkBehaviour>();
+			AI_NetworkBehaviour[] all = Animals.All;
 			Network_Host_Entities host = HostEntities;
 			foreach (AI_NetworkBehaviour ai in all)
 			{

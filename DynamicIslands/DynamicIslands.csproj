@@ -142,6 +142,7 @@
     <Compile Include="DevTestsSkySea.cs" />
     <Compile Include="DevTestsRename.cs" />
     <Compile Include="DevTestsReadyPieces.cs" />
+    <Compile Include="DevTests364.cs" />
     <Compile Include="DevTestsT8cb.cs" />
     <Compile Include="DevTestsMp34.cs" />
     <Compile Include="DevTestsMp34b.cs" />

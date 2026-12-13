@@ -295,7 +295,7 @@ namespace DynamicIslands.Editor
 		{
 			CreatureSpawnPoint[] spots = root.GetComponentsInChildren<CreatureSpawnPoint>(true);
 			if (spots.Length == 0) return;
-			foreach (AI_NetworkBehaviour ai in UnityEngine.Object.FindObjectsOfType<AI_NetworkBehaviour>())
+			foreach (AI_NetworkBehaviour ai in Animals.All)
 			{
 				if (ai == null || dressed.Contains(ai.GetInstanceID()) || Flat(ai.transform.position - centre).sqrMagnitude > 150f * 150f) continue;
 				if (!OfShip(ai, spots)) continue;

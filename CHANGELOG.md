@@ -9,6 +9,33 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 
 ---
 
+## 3.6.4 - 2026-12-12
+
+- **Fewer micro stutters in worlds with many islands:** the mod's per-frame work spiked every half second or so (a
+  profile showed it taking most of the frame time in a 12 s window). It no longer searches every loaded island's
+  objects, every player and every island file on disk on each of those ticks: what it found is kept until an island's
+  objects change, island files are looked at again every 15 s in a world (still 2 s in the editor; a library install
+  or Tidy up is seen at once) and the players list is shared. The largest spike - 25 to 180 ms twice a second on the
+  host with big islands loaded - was a scene-wide search for the players: they now come from Raft's own list. The
+  animal lookups (randomizer colours, zap spots, tinted spawns, ghost ship, taming, rogue shark), the escort walk and
+  the raft collider check no longer search the scene on their own timers either. Measured on the same world with two
+  big islands: 5.7 ms of the mod's time per frame (peaks near 300 ms) before, 0.4 ms after. Nothing plays differently.
+- **Minimap in multiplayer:** other players' dots jumped every half second ("skittering") and the map cost frame
+  rate with several players. Their dots now follow them every frame, the map only changes what moved, no longer
+  searches the scene for each player, and its picture is taken without shadows.
+- **Upgraded tools count:** a "you need a ..." check (like the machete for vines) now also accepts the upgrade
+  table's version of the item (Titanium machete, ...). Before, the upgraded machete could not cut the vines.
+- **Journal tab numbers in a story plan:** Raft's island tabs in the journal showed the number of the island the old
+  note now leads to (The Long Voyage's Vasagatan tab read "#0498 - Wreckers' Cove", so the Receiver kept bringing the
+  cove back). A tab now shows its own island's number once the story has unlocked it. Worlds already in this state
+  show the right number at once.
+- **The Last Post - Pneumatic Heights, "By tube" step:** the telegraphist's reply came back onto the exchange chute's
+  lamp, inside the chute's use prompt, so it could not be picked up and the quest looked stuck. It now lands on the
+  deck in front of the chute. The chute only takes the letter once the quest asks for it (before that it says so), and
+  after the letter is sent it points at the reply instead of taking it again.
+
+---
+
 ## 3.6.3 - 2026-12-10
 
 - **The green "Update?" tag on the ISLAND LIBRARY button is gone** (players): 3.6 put it there so players would open the

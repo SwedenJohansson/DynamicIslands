@@ -1,0 +1,16 @@
+# Wreckers' Cove's cellar vines (CIPlay wreckers_cove_vinemsg; 3.6.4 player reports): no machete - the vines say the
+# cove's story doesn't need the cellar; the titanium machete (Extra upgrades) cuts them as the plain one does
+island Wreckers' Cove
+offset -6.4468 -8.611
+hour 11
+weather Calm
+takeall Machete
+takeall DI_TitaniumMachete
+expect shown wcvine_vines
+use wcvine_vines
+expect message story doesn't need
+expect shown wcvine_vines
+give DI_TitaniumMachete 1
+use wcvine_vines
+expect hidden wcvine_vines
+takeall DI_TitaniumMachete

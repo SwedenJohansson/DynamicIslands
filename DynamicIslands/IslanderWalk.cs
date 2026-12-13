@@ -330,7 +330,7 @@ namespace DynamicIslands.Editor
 				State = "arrived";
 				return;
 			}
-			Network_Player p = UnityEngine.Object.FindObjectsOfType<Network_Player>().Where(x => x != null)
+			Network_Player p = Players.All.Where(x => x != null)
 				.OrderBy(x => (x.transform.position - transform.position).sqrMagnitude).FirstOrDefault();
 			if (p == null) { State = "wait"; return; }
 			Vector3 to = Flat(p.transform.position - transform.position);

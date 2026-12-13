@@ -112,7 +112,9 @@ place TP_Selene_DoorCrankWheel tubeb at 0 -0.09 ground y=1.2 rot=0,0,0
 pop
 place TP_IcePillar04_Snow chute at -6.5 1.5 ground sit scale=0.42
 place Lamp - at -6.5 1.5 h=19.5 sit drop scale=0.9
-place Note_Paper reply at -6.5 1.5 h=19.6 sit drop yaw=0
+# (3.6.4: the reply lay on the chute's lamp, inside its use prompt - it could not be read; now on the deck in front
+#  of it. No new object: a library update only reaches worlds already playing this island if the object list stays the same)
+place Note_Paper reply at -5.2 -0.2 ground drop yaw=10
 
 # --- The linesman's signal hut on the top's west edge (tower_roof: its deck) -----------------------------------------
 push at -14 6 h=16
@@ -331,9 +333,9 @@ prop linesman if.open=signal|vault
 prop linesman else.open=message||Bolted from the same keypad as the vault.
 prop chute obj.name=chute
 prop chute beh.use=Send the letter down the chute
-prop chute if.use=take|story:dl_telegraph|1
-prop chute on.use=message||The capsule shoots away down the tube with a whoomp. A minute later another comes back up.\ngive||story:telegraphdelivered*1\nshow|reply
-prop chute else.use=message||The exchange chute. "OUTGOING - TELEGRAPHIST". You have nothing for it.
+prop chute if.use=quest|18\n!signal|telegraphsent\ntake|story:dl_telegraph|1
+prop chute on.use=message||The capsule shoots away down the tube with a whoomp. A minute later another comes back up and drops onto the deck in front of the chute.\nsignal||telegraphsent\ngive||story:telegraphdelivered*1\nshow|reply
+prop chute else.use=message||The exchange chute. "OUTGOING - TELEGRAPHIST". It takes the telegraphist's letter from the Dead Letter Office - once the exchange is running again and the quest asks for it. Sent already? The reply is on the deck in front of it.
 note reply Telegraphist's reply | You sent my letter up from the Dead Letter Office? Then the route works again.\n\nI'm not at the exchange any more - I went down to the Narrows with Holger, to keep the telegraph wires up. If you come by the stacks, he'll want a hand.\n\n- M., telegraphist
 prop reply obj.name=reply
 prop reply beh.hidden=1

@@ -64,7 +64,7 @@ namespace DynamicIslands.Editor
 			if (lastIsland >= 0) add(IslandWorldState.Islands.FirstOrDefault(x => x.Id == lastIsland), lastQuest);
 			List<KeyValuePair<int, KeyValuePair<IslandWorldState.Entry, int>>> begun = new List<KeyValuePair<int, KeyValuePair<IslandWorldState.Entry, int>>>();
 			List<KeyValuePair<float, KeyValuePair<IslandWorldState.Entry, int>>> near = new List<KeyValuePair<float, KeyValuePair<IslandWorldState.Entry, int>>>();
-			List<Vector3> players = UnityEngine.Object.FindObjectsOfType<Network_Player>().Where(p => p != null && p.transform != null).Select(p => p.transform.position).ToList();
+			List<Vector3> players = Players.All.Where(p => p != null && p.transform != null).Select(p => p.transform.position).ToList();
 			Network_Player me = RAPI.GetLocalPlayer();
 			foreach (IslandWorldState.Entry x in IslandWorldState.Islands)
 			{

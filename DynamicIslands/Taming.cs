@@ -232,7 +232,7 @@ namespace DynamicIslands.Editor
 			if (Raft_Network.IsHost) pool = s.Spawned.Where(a => a != null && !tamed.ContainsKey(a));
 			else
 			{
-				if (Time.time - nearbyAt > 1f) { nearbyAt = Time.time; nearby = UnityEngine.Object.FindObjectsOfType<AI_NetworkBehaviour>(); }
+				if (Time.time - nearbyAt > 1f) { nearbyAt = Time.time; nearby = Animals.All; }
 				pool = nearby.Where(a => a != null && a.behaviourType == s.Kind.Type);
 			}
 			AI_NetworkBehaviour best = null;

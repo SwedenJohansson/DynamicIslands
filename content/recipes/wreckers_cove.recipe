@@ -237,6 +237,8 @@ brush flatten from -55 19 to -55 27 r=3 s=20 frames=150 h=12.5
 brush smooth at -56 23 r=6 s=5 frames=20
 call kit_dig x=-52 z=9.5 yaw=0 len=18 flat=0 r=2 slope=0 room=0 roomr=3.5 roomlen=5 dirt=2 mush=0 stone=0 vines=2 titanium=0 gate=1 as=wcvine
 prop wcvine cave.rock=plain
+# (3.6.4, player: in The Long Voyage the cove comes before the machete - say the cellar is for later, nothing the cove's story needs)
+prop wcvine_vines else.use=message||The vines are too thick to tear. A machete would cut through them - come back with one; the cove's story doesn't need what lies behind them.
 place Note_Sign wcvinesign at -57 3 ground yaw=30
 prop wcvinesign obj.name=wcvinesign
 prop wcvinesign beh.hidden=1

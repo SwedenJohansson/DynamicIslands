@@ -268,8 +268,10 @@ namespace DynamicIslands.Editor
 			}
 			foreach (IslandWorldState.Entry e in IslandWorldState.Islands)
 			{
+				// (a loaded island nearby first: the old keys of every island in the world were looked through every 0.5 s - 3.6.4)
+				if (e.Root == null || !Behaviours.Near(e)) continue;
 				MoveOld(e);
-				if (e.Root == null || !e.State.Any(IsSound) || !Behaviours.Near(e)) continue;
+				if (!e.State.Any(IsSound)) continue;
 				foreach (KeyValuePair<int, ObjectState> kv in e.State.Where(IsSound).ToList())
 				{
 					int index = IndexOfKey(kv.Key);

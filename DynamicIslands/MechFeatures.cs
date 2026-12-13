@@ -321,7 +321,7 @@ namespace DynamicIslands.Editor
 				c.LookedAt = Time.time;
 				Network_Player local = RAPI.GetLocalPlayer();
 				if (local != null && local.steamID.Id == c.Who) c.Holder = local;
-				else foreach (Network_Player p in UnityEngine.Object.FindObjectsOfType<Network_Player>()) if (p != null && p.steamID.Id == c.Who) { c.Holder = p; break; }
+				else foreach (Network_Player p in Players.All) if (p != null && p.steamID.Id == c.Who) { c.Holder = p; break; }
 			}
 		}
 
@@ -668,16 +668,31 @@ namespace DynamicIslands.Editor
 
 		static readonly Dictionary<AI_State_CirculateSpawn, LureOrig> lured = new Dictionary<AI_State_CirculateSpawn, LureOrig>();
 
+		/// <summary>An island's lures, worked out again only when its objects change (every 0.5 s, LureTick read every
+		/// object's settings on every loaded island).</summary>
+		static readonly Dictionary<GameObject, KeyValuePair<IslandObjectRef[], List<IslandObjectRef>>> luresOf = new Dictionary<GameObject, KeyValuePair<IslandObjectRef[], List<IslandObjectRef>>>();
+
+		static List<IslandObjectRef> LuresOf(IslandWorldState.Entry e)
+		{
+			IslandObjectRef[] all = Behaviours.RefArray(e);
+			KeyValuePair<IslandObjectRef[], List<IslandObjectRef>> c;
+			if (luresOf.TryGetValue(e.Root, out c) && c.Key == all) return c.Value;
+			if (c.Key == null) foreach (GameObject gone in luresOf.Keys.Where(k => k == null).ToList()) luresOf.Remove(gone);
+			List<IslandObjectRef> lures = all.Where(r => r != null && ObjectProps.Get(r.Props, LureProp).Trim().Length > 0).ToList();
+			luresOf[e.Root] = new KeyValuePair<IslandObjectRef[], List<IslandObjectRef>>(all, lures);
+			return lures;
+		}
+
 		static void LureTick()
 		{
 			var keep = new HashSet<AI_State_CirculateSpawn>();
 			foreach (IslandWorldState.Entry e in IslandWorldState.Islands)
 			{
 				if (e.Root == null) continue;
-				foreach (IslandObjectRef r in Behaviours.RefsOf(e))
+				foreach (IslandObjectRef r in LuresOf(e))
 				{
 					string v = ObjectProps.Get(r.Props, LureProp).Trim();
-					if (v.Length == 0) continue;
+					if (r == null || v.Length == 0) continue;
 					bool visible, open;
 					Behaviours.StateNow(e, r, out visible, out open);
 					if (!open || !r.gameObject.activeInHierarchy) continue;
@@ -800,7 +815,7 @@ namespace DynamicIslands.Editor
 			{
 				nextCache = Time.time + 3f;
 				stackZones = IslandWorldState.Islands.Where(e => e.Root != null)
-					.SelectMany(e => e.Root.GetComponentsInChildren<TriggerZone>(true).Where(z => IsStack(z.Props)).Select(z => new KeyValuePair<IslandWorldState.Entry, TriggerZone>(e, z))).ToList();
+					.SelectMany(e => Behaviours.ChildCache<TriggerZone>.Of(e.Root).Where(z => z != null && IsStack(z.Props)).Select(z => new KeyValuePair<IslandWorldState.Entry, TriggerZone>(e, z))).ToList();
 				foreach (TriggerZone gone in stackCounts.Keys.Where(z => z == null).ToList()) stackCounts.Remove(gone);
 			}
 			if (Time.time < nextSlow) return;

@@ -537,6 +537,11 @@ namespace DynamicIslands.Editor
 		/// <summary>Islands whose file was missing or broken when last looked at, and when (looked at again after 2 s, as cached ones).</summary>
 		static readonly Dictionary<string, float> none = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase);
 
+		/// <summary>How old a look at an island file on disk may be: 2 s in the editor (a file just saved), 15 s in a world -
+		/// the director, quests and behaviours asked for every island of the world list every tick, two file looks each
+		/// (3.6.4 stutters). Library installs and Tidy up call Forget, so their files are seen at once.</summary>
+		static float Recheck { get { return DynamicIslands.InEditor() ? 2f : 15f; } }
+
 		static Info Get(string name)
 		{
 			if (string.IsNullOrEmpty(name)) return null;
@@ -545,11 +550,11 @@ namespace DynamicIslands.Editor
 			{
 				Info info;
 				// (looked at again on disk at most every 2 s: a file saved meanwhile is read within that)
-				if (cache.TryGetValue(name, out info) && Time.unscaledTime - info.CheckedAt < 2f && Time.unscaledTime >= info.CheckedAt) return info;
+				if (cache.TryGetValue(name, out info) && Time.unscaledTime - info.CheckedAt < Recheck && Time.unscaledTime >= info.CheckedAt) return info;
 				// (a file that is missing or broken is looked for again at most every 2 s too - AU41: the director, the
 				// behaviours and the quest book ask for unloaded islands every tick, and only a file that was there was cached)
 				float noneAt;
-				if (none.TryGetValue(name, out noneAt) && Time.unscaledTime - noneAt < 2f && Time.unscaledTime >= noneAt) return null;
+				if (none.TryGetValue(name, out noneAt) && Time.unscaledTime - noneAt < Recheck && Time.unscaledTime >= noneAt) return null;
 				none.Remove(name);
 				if (!File.Exists(path)) { none[name] = Time.unscaledTime; return null; }
 				DateTime t = File.GetLastWriteTimeUtc(path);
@@ -613,7 +618,7 @@ namespace DynamicIslands.Editor
 				bool known = rules.TryGetValue(name, out had);
 				float at;
 				// (the file's time looked at again at most every 2 s, as Get does: the director asks it of every island each tick)
-				if (known && rulesAt.TryGetValue(name, out at) && Time.unscaledTime - at < 2f && Time.unscaledTime >= at)
+				if (known && rulesAt.TryGetValue(name, out at) && Time.unscaledTime - at < Recheck && Time.unscaledTime >= at)
 					return WorldDirector.RulesFromProps(new Dictionary<string, string> { { WorldDirector.IslandRulesKey, had.Value } });
 				if (fileTicks <= 0 && !File.Exists(path)) return new List<IntroRule>();
 				long t = fileTicks > 0 ? fileTicks : File.GetLastWriteTimeUtc(path).Ticks;
@@ -717,7 +722,7 @@ namespace DynamicIslands.Editor
 			bool known = kept.TryGetValue(name, out had);
 			float at;
 			// (the file's time looked at again at most every 2 s, as Get does)
-			if (known && keptAt.TryGetValue(name, out at) && Time.unscaledTime - at < 2f && Time.unscaledTime >= at) return had.Value;
+			if (known && keptAt.TryGetValue(name, out at) && Time.unscaledTime - at < Recheck && Time.unscaledTime >= at) return had.Value;
 			try
 			{
 				string path = IslandSpawner.PathFor(name);

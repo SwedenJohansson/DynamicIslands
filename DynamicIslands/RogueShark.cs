@@ -88,7 +88,9 @@ namespace DynamicIslands.Editor
 		public static AI_NetworkBehavior_Shark Find()
 		{
 			if (Index == 0) return null;
-			return UnityEngine.Object.FindObjectsOfType<AI_NetworkBehavior_Shark>().FirstOrDefault(s => s != null && s.ObjectIndex == Index);
+			// (from the shared animal list; one just spawned may not be in it yet: then the scene, as before)
+			return Animals.All.OfType<AI_NetworkBehavior_Shark>().FirstOrDefault(s => s != null && s.ObjectIndex == Index)
+				?? UnityEngine.Object.FindObjectsOfType<AI_NetworkBehavior_Shark>().FirstOrDefault(s => s != null && s.ObjectIndex == Index);
 		}
 
 		public static bool Alive { get { AI_NetworkBehavior_Shark s = Find(); return s != null && !Dead(s); } }

@@ -26,6 +26,8 @@ namespace DynamicIslands.Editor
 		/// <summary>Tests: how often the colliders were given back this session.</summary>
 		public static int Healed { get; private set; }
 
+		static RaftCollisionManager found;
+
 		public static void Tick()
 		{
 			if (Time.unscaledTime < nextLook) return;
@@ -40,7 +42,10 @@ namespace DynamicIslands.Editor
 		{
 			try
 			{
-				var rcm = UnityEngine.Object.FindObjectOfType<RaftCollisionManager>();
+				// (the one found kept: a scene-wide search every 10 s was a ~30 ms hitch with big islands loaded - 3.6.4;
+				// searched again when it's gone, a world loaded)
+				if (found == null) found = UnityEngine.Object.FindObjectOfType<RaftCollisionManager>();
+				var rcm = found;
 				if (rcm == null) return false;
 				try { if (!GameModeValueManager.GetCurrentGameModeValue().raftSpecificVariables.handleRaftCollision) return false; } catch { }
 				var t = Traverse.Create(rcm);

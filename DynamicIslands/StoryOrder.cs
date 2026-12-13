@@ -209,6 +209,18 @@ namespace DynamicIslands.Editor
 
 		static void Relabel(Component c, ChunkPointType original)
 		{
+			// (3.6.4, player: The Long Voyage's Vasagatan tab read "#0498 - Wreckers' Cove" - the paper note's rule (LM1), but
+			// the quest book puts Raft's tab at the island's own place in the chain: a tab shows its island's own number)
+			if (StoryChain.Active && QuestBook.InNotebook && c is FrequencyTextMeshProUI)
+			{
+				string own = StoryChain.OwnFrequencyText(original);
+				if (own != null)
+				{
+					object ui = Traverse.Create(c).Field("frequencyText").GetValue();
+					if (ui != null) Traverse.Create(ui).Property("text").SetValue(own);
+					return;
+				}
+			}
 			string text = FrequencyText(original);
 			string target = TargetName(original);
 			if (text != null && target != null && target != Name(original)) text += " - " + target;

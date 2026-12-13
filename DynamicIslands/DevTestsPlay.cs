@@ -922,6 +922,17 @@ namespace DynamicIslands
 						// would drop to the floor - Sundown's bank, SL6 2026-10-19); only in a CI world, its blueprints noted first
 						if (IsTestWorld() && me != null && me.Inventory != null) { NotePlayBlueprints(me); me.Inventory.Clear(); Log("  inventory emptied"); }
 						break;
+					case "give":
+					case "takeall":
+						// give <item> [n] / takeall <item>: the player's bag gets an item or loses every one of it (3.6.4: the vines
+						// with no machete, the titanium one, the plain one)
+						if (me != null && me.Inventory != null && t.Length > 1)
+						{
+							if (verb == "give") me.Inventory.AddItem(t[1], t.Length > 2 ? (int)F(t[2]) : 1);
+							else { int had = me.Inventory.GetItemCount(t[1]); if (had > 0) me.Inventory.RemoveItem(t[1], had); }
+							Log("  " + verb + " " + t[1] + ": now " + me.Inventory.GetItemCount(t[1]));
+						}
+						break;
 					case "picture":
 					{
 						// (a height "+h": that far above what is below the camera - the sand, a roof, the reef)
