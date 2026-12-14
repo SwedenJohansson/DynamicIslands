@@ -199,22 +199,38 @@ namespace DynamicIslands.Editor
 		/// <summary>Tests (CICaveIslands, 12-14): the island's zones, animal spots and chests out past the caves (KeepPoints) that the
 		/// built hill stands over by more than 1.5 m - under no cave piece's rock and no ground of their own: "zone pit at -10 -42,
 		/// hill 9.8 m over it". Empty: none buried.</summary>
+		/// <summary>Tests: where BuriedThings found each (world), for a picture of it.</summary>
+		public readonly List<Vector3> LastBuried = new List<Vector3>();
+		public Vector3 HillMiddle { get { Renderer r = skin != null ? skin.GetComponent<Renderer>() : null; return r != null ? r.bounds.center : transform.position; } }
+
 		public List<string> BuriedThings()
 		{
 			var list = new List<string>();
+			LastBuried.Clear();
 			if (skin == null) return list;
+			// (in a cave's own shell - its den's chest, its bear: the den's roof is the hill itself, so DryDomes leaves those out by
+			// the shell's cells and this by the cave piece's bounds, 12-14 - the first all-islands run counted 33 of 36 islands)
+			var shells = new List<Bounds>();
+			foreach (Transform c in caves)
+				if (c != null)
+					foreach (Renderer r in c.GetComponentsInChildren<Renderer>())
+						shells.Add(r.bounds);
+			int under0 = (int)LayerMasks.MASK_GroundMask_NonRaft | (1 << IslandSpawner.TerrainLayer);
 			foreach (Keep kp in KeepPoints())
 			{
+				if (shells.Any(b => b.Contains(kp.Pos))) continue;
+				if (kp.Pos.y < SeaLevel + 0.5f) continue; // (in the water: as KeepHollows)
 				float hill = float.NegativeInfinity; bool inCave = false, under = false;
 				foreach (RaycastHit h in Physics.RaycastAll(kp.Pos + Vector3.up * 80f, Vector3.down, 80f, ~0, QueryTriggerInteraction.Ignore))
 				{
 					if (h.collider.transform.IsChildOf(skin.transform)) { hill = Mathf.Max(hill, h.point.y); continue; }
 					if (caves.Any(c => c != null && h.collider.transform.IsChildOf(c))) { if (h.point.y > kp.Pos.y + 0.5f) inCave = true; continue; }
-					if (h.collider.gameObject.layer == IslandSpawner.TerrainLayer && h.point.y > kp.Pos.y + KeepUnder) under = true;
+					if ((under0 & (1 << h.collider.gameObject.layer)) != 0 && !TreeCollider(h.collider) && h.point.y > kp.Pos.y + KeepUnder) under = true; // (as Build's ground: a ledge, a cliff)
 				}
 				if (inCave || under || !(hill > kp.Pos.y + 1.5f)) continue;
 				Vector3 at = kp.Pos - transform.position;
-				list.Add(kp.What + " at " + at.x.ToString("0") + " " + at.z.ToString("0") + ", hill " + (hill - kp.Pos.y).ToString("0.0") + " m over it");
+				LastBuried.Add(kp.Pos);
+				list.Add(kp.What + " at " + at.x.ToString("0") + " " + at.z.ToString("0") + " (y " + kp.Pos.y.ToString("0.0") + "), hill " + (hill - kp.Pos.y).ToString("0.0") + " m over it");
 			}
 			return list;
 		}
@@ -733,6 +749,12 @@ namespace DynamicIslands.Editor
 					height = soft;
 				}
 			}
+			// (12-14: nor any other hill over the island's own things out past the shells - a chest, an animal's spot, a zone: a hollow
+			// round each, its floor the ground there, its sides KeepSlope up to the hill. Current Locks' and Thalassa's vine caches,
+			// Slipway's hive, Saga Drift's puffers sat 2-11 m inside cave hills that are not dry domes; a thing under something else
+			// already - a roof, a ledge, the cliff over Frostgold's pool - is left alone)
+			keepCap = null;
+			KeepHollows(KeepPoints(), cover, corridor, own, ground, height, x0, z0, nx, nz);
 			// (out past an open end with no rock of its own and no other hill there: none - the rounding had spread the hill
 			// on over it again; a face down to the ground stands at the cut)
 			var cut = new bool[nx, nz];
@@ -1019,6 +1041,10 @@ namespace DynamicIslands.Editor
 			// front wall, though - CaveTool.PlugOpening)
 			// (11-21 cv43: a lone corner standing more than LoneCorner over every corner round it let down to LoneCornerOver over the
 			// highest: it stood as a pale pyramid out of the hill's foot right of Gravewell Shaft's den arch, CaveSkin face 6280)
+			if (keepCap != null)
+				for (int i = 0; i < nx; i++)
+					for (int k = 0; k < nz; k++)
+						if (keepCap[i, k] < height[i, k] && float.IsNaN(cover[i, k]) && float.IsNaN(corridor[i, k])) height[i, k] = keepCap[i, k];
 			LonePeaks = 0;
 			for (int i = 0; i < nx; i++)
 				for (int k = 0; k < nz; k++)
@@ -1569,6 +1595,80 @@ namespace DynamicIslands.Editor
 			foreach (IslandObjectRef r in GetComponentsInChildren<IslandObjectRef>(true))
 				if (ObjectProps.IsLoot(r.ObjectName, r.Props)) list.Add(new Keep { Pos = r.transform.position, What = "chest " + (string.IsNullOrEmpty(r.Name) ? r.ObjectName : r.Name), Clear = KeepClear });
 			return list;
+		}
+
+		/// <summary>Tests: how many hollows KeepHollows opened round the island's own things since the game started.</summary>
+		public static int KeepHollowsMade;
+		// (each hollow's caps, held to the end of Build: the shoulder ramps by a den's mouth, the rim and the foot's smoothing
+		// lifted Current Locks' vine chest's hollow back 2.2 m over it, 12-14)
+		float[,] keepCap;
+
+		/// <summary>KeepSlope: the rise of a hollow's sides per m (a walkable slope, ~35 deg).</summary>
+		internal const float KeepSlope = 0.7f, KeepRoof = 5f;
+
+		/// <summary>Opens a hollow in <height> round each of <keep> buried KeepBury m or more under it (out past every shell and way
+		/// in, not under the ground already): within its Clear the hill comes down to the ground under it, past that it rises at
+		/// KeepSlope - a roof's or a way in's own cells are never lowered.</summary>
+		void KeepHollows(List<Keep> keep, float[,] cover, float[,] corridor, int[,] own, float[,] ground, float[,] height, float x0, float z0, int nx, int nz)
+		{
+			// (never within KeepRoof m of a cave piece itself: lowered beside a den's back the hill bared the shell's own gaps -
+			// Sealkeeper's bear den seen through to the hollow's side, 12-14)
+			keepCap = new float[nx, nz];
+			for (int i = 0; i < nx; i++)
+				for (int k = 0; k < nz; k++) keepCap[i, k] = float.NaN;
+			var nearRoof = new bool[nx, nz];
+			int rr = Mathf.CeilToInt(KeepRoof / Cell);
+			for (int i = 0; i < nx; i++)
+				for (int k = 0; k < nz; k++)
+				{
+					if (own[i, k] < 0) continue;
+					for (int a = Mathf.Max(i - rr, 0); a <= Mathf.Min(i + rr, nx - 1); a++)
+						for (int c = Mathf.Max(k - rr, 0); c <= Mathf.Min(k + rr, nz - 1); c++) nearRoof[a, c] = true;
+				}
+			foreach (Keep kp in keep)
+			{
+				int i = Mathf.RoundToInt((kp.Pos.x - x0) / Cell), k = Mathf.RoundToInt((kp.Pos.z - z0) / Cell);
+				if (i < 0 || k < 0 || i >= nx || k >= nz) continue;
+				if (!float.IsNaN(cover[i, k]) || !float.IsNaN(corridor[i, k]) || own[i, k] >= 0) { Debug.Log("[CUSTOM ISLANDS] Cave mountain: no hollow round " + kp.What + ": in a cave"); continue; } // (in a cave: its own)
+				if (!float.IsInfinity(ground[i, k]) && ground[i, k] > kp.Pos.y + KeepUnder) { Debug.Log("[CUSTOM ISLANDS] Cave mountain: no hollow round " + kp.What + " (y " + kp.Pos.y.ToString("0.0") + "): ground " + ground[i, k].ToString("0.0")); continue; } // (under something else already)
+				// (nor in the water: a pool under falls, a fish's spot under a ledge - the rock over them is meant)
+				if (kp.Pos.y < SeaLevel + 0.5f) continue;
+				// (the highest hill within 2 cells: the skin's triangles lean on its neighbours - Current Locks' vine chest's own cell
+				// stood 0.7 m over it, the hill over the chest 2.3 m)
+				float hill = float.NegativeInfinity;
+				for (int a = Mathf.Max(i - 2, 0); a <= Mathf.Min(i + 2, nx - 1); a++)
+					for (int c = Mathf.Max(k - 2, 0); c <= Mathf.Min(k + 2, nz - 1); c++) hill = Mathf.Max(hill, height[a, c]);
+				if (!(hill > kp.Pos.y + KeepBury)) { Debug.Log("[CUSTOM ISLANDS] Cave mountain: no hollow round " + kp.What + " (y " + kp.Pos.y.ToString("0.0") + "): hill " + hill.ToString("0.0") + " there"); continue; }
+				// (nor under a roof of its own: an air pocket in a kit's room, a shed - a hollow over it opened the room to the sky)
+				if (!OpenAbove(kp.Pos)) { Debug.Log("[CUSTOM ISLANDS] Cave mountain: no hollow round " + kp.What + ": a roof over it"); continue; }
+				float floor = Mathf.Min(kp.Pos.y, float.IsInfinity(ground[i, k]) ? kp.Pos.y : ground[i, k]) - 0.3f;
+				int r = Mathf.CeilToInt((kp.Clear + (hill - floor) / KeepSlope) / Cell) + 1;
+				int low = 0, kept = 0;
+				for (int a = Mathf.Max(i - r, 0); a <= Mathf.Min(i + r, nx - 1); a++)
+					for (int c = Mathf.Max(k - r, 0); c <= Mathf.Min(k + r, nz - 1); c++)
+					{
+						if (!float.IsNaN(cover[a, c]) || !float.IsNaN(corridor[a, c])) continue;
+						if (nearRoof[a, c]) { kept++; continue; }
+						float dist = Cell * Mathf.Sqrt((a - i) * (a - i) + (c - k) * (c - k));
+						float cap = floor + KeepSlope * Mathf.Max(0f, dist - kp.Clear);
+						if (!(keepCap[a, c] <= cap)) keepCap[a, c] = cap;
+						if (height[a, c] > cap) { height[a, c] = cap; low++; }
+					}
+				KeepHollowsMade++;
+				Debug.Log("[CUSTOM ISLANDS] Cave mountain: hollow opened round " + kp.What + " at " + kp.Pos.x.ToString("0") + " " + kp.Pos.z.ToString("0") + " r " + (r * Cell).ToString("0") + " (y " + kp.Pos.y.ToString("0.0") + ", hill " + hill.ToString("0.0") + "): " + low + " cells lowered, " + kept + " kept by a cave piece");
+			}
+		}
+
+		/// <summary>Nothing over <p> but this mountain's own skin and trees (KeepHollows).</summary>
+		bool OpenAbove(Vector3 p)
+		{
+			foreach (RaycastHit h in Physics.RaycastAll(p + Vector3.up * 0.3f, Vector3.up, 60f, ~0, QueryTriggerInteraction.Ignore))
+			{
+				if (skin != null && h.collider.transform.IsChildOf(skin.transform)) continue;
+				if (TreeCollider(h.collider) || h.collider.GetComponentInParent<Network_Player>() != null) continue;
+				return false;
+			}
+			return true;
 		}
 
 		/// <summary>Is a dome cut off at the grid's edge (an edge cell under it, over the ground)?</summary>

@@ -43,17 +43,18 @@ clear at 23 -21 r=7
 clear at -18.5 -16.5 r=5
 
 # ===== The sled shed, its winch lever and the locker, three sleds in the yard =============================================
-place SnowmobileShedMesh sledshed at -8 6 ground sit yaw=180
-place "VG_DecorationPrefabBase_Engine Variant" - at -2 4 ground sit yaw=90
-place RT_Pillar - at -1 9 ground sy=0.4
-place TP_LaserControlPanel_lever shedlever at -1 9 ground y=1.25 scale=3 yaw=180
-place Loot_ChestLarge shedlocker at -3 8.5 ground sit yaw=180
+# (12-14: the shed group 4 m south - at z 6 the shed's back stood in the cave's hill, 3.7 m of it over the locker)
+place SnowmobileShedMesh sledshed at -8 2 ground sit yaw=180
+place "VG_DecorationPrefabBase_Engine Variant" - at -2 0 ground sit yaw=90
+place RT_Pillar - at -1 5 ground sy=0.4
+place TP_LaserControlPanel_lever shedlever at -1 5 ground y=1.25 scale=3 yaw=180
+place Loot_ChestLarge shedlocker at -3 4.5 ground sit yaw=180
 place TP_SnowVehicle01 - at 5 1 ground sit yaw=30
 place TP_SnowVehicle01 - at 9 -3 ground sit yaw=40
 place TP_SnowVehicle02 - at 4 -8 ground sit yaw=200
-place TP_SnowShovel02 - at -4.5 0.5 ground sit yaw=70
-place TP_Moontown_Barrel01 - at -1.5 7 ground sit
-place TP_Moontown_Barrel03 - at -0.5 8 ground sit yaw=40
+place TP_SnowShovel02 - at -5.5 -3.5 ground sit yaw=70
+place TP_Moontown_Barrel01 - at -1.5 3 ground sit
+place TP_Moontown_Barrel03 - at -0.5 4 ground sit yaw=40
 
 # ===== The rest of the depot: the snowed-in van, the bunk caravan, the power hut, the log board ============================
 place Van3 - at 13 6 ground y=-0.4 sit yaw=100

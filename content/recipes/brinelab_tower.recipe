@@ -196,7 +196,8 @@ prop viewzone zone.message=From here the lean is plain: the lab tower tilts out 
 # the sample keeper's ruin in the east, the lab's van and its dropped crane in the south-east (the bolt cutters)
 call sk_ridge x1=-66 z1=-8 x2=-62 z2=10 h=5 top=4 r=8
 call sk_plants x=-64 z=1 r=16 seed=10361
-call sk_zone x=-64 z=1 al=bl_ridge id=bl_ridge r=7 msg="The old seawall, now a ridge of rubble and grass. From here the lab tower leans like a tired man."
+# (12-14: h=8 - the second den's hill grew over the ridge; the zone sat 8.3 m inside it, out of reach: on its top now)
+call sk_zone x=-64 z=1 h=8 al=bl_ridge id=bl_ridge r=7 msg="The old seawall, now a ridge of rubble and grass. From here the lab tower leans like a tired man."
 call sk_cave x=-20 z=54 h=3 yaw=180 al=bl_caverock chest=bl_cavechest
 # (11-26 REACH: the sample cave's dry dome, uncapped, ran 64 m back out over the north shore - its skin lay 1.4-2.2 m
 # over the sea there, a 55 m roofed pocket a swimmer got under and not out of: capped at 30 m)

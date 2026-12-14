@@ -511,6 +511,16 @@ namespace DynamicIslands
 				List<string> buried = m != null ? m.BuriedThings() : new List<string>();
 				Log("    buried under the hill: " + (buried.Count == 0 ? "nothing" : buried.Count + ": " + string.Join("; ", buried.Take(8).ToArray())));
 				if (buried.Count > 0) { bad++; buriedIslands++; }
+				// (and a picture of each from 5 m out, away from the hill's middle: a pool under falls, a cache under a ledge or a thing
+				// really in the rock, 12-14)
+				if (m != null)
+					for (int bi = 0; bi < Math.Min(3, m.LastBuried.Count); bi++)
+					{
+						Vector3 sp = m.LastBuried[bi], outw = sp - m.HillMiddle;
+						outw.y = 0f;
+						outw = outw.sqrMagnitude > 0.01f ? outw.normalized : Vector3.forward;
+						yield return CameraShot(sp + outw * 5f + Vector3.up * 1.5f, sp + Vector3.up * 0.5f, CaveShotPre + n + "_buried_" + bi);
+					}
 				if (digs.Count > 0) Log("    dug tunnels: " + digs.Count + " (" + string.Join(", ", digs.Select(x => x.Strokes.Count + " stroke(s), " + x.PointCount + " points, " + x.Triangles + " triangles").ToArray()) + ")");
 				if (looks.Count > 0 || digs.Count > 0)
 				{

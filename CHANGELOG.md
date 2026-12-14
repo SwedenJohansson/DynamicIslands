@@ -22,7 +22,11 @@ the same fault are fixed with it.
   40-80 m and cover a quest zone, an animal spawn or a chest. On Scrapyard Haven it buried the scrap pit 11-13 m deep,
   so its hyenas spawned inside the rock and "King of the Scrapyard" could not be done (the only way in was a glitch
   behind the cave). The hill now stops short of the island's zones, spawns and chests. This is worked out when an
-  island loads, so islands already in your world are fixed too.
+  island loads, so islands already in your world are fixed too. The same goes for the lower hill round other cave pieces: where it
+  covered something of the island's own out in the open, it now dips round it. Checked on all 113 cave islands; this
+  uncovered a vine cache on Current Locks and on Thalassa Mooring, a beehive on Slipway Meadow and Sealkeeper
+  Spire's dock. Library 3.6.5: Brinelab Tower's seawall message now plays on top of the hill
+  that grew over the ridge, and Whitecap Depot's sled shed stands 4 m further from the cave, out of its hill.
 - **Chests placed at random only on level ground:** a randomly placed chest was set down at the lowest ground under it,
   so on a slope its uphill half was in the earth (Thornwood's "Vine cache by the temple"). Such chests now pick a level
   spot (the least sloping one found if none is level). Library 3.6.5 moves the chest on 17 islands: Thornwood,
