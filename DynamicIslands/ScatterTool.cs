@@ -62,6 +62,13 @@ namespace DynamicIslands.Editor
 				go.transform.position = ground;
 				float y = Mathf.Min(ground.y, PlacementOptions.LowestGroundUnder(go));
 				go.transform.position = new Vector3(ground.x, y + PlacementOptions.PivotAboveBottom(go), ground.z);
+				// (a chest only on ground about level under its whole base: set down at the lowest ground under it, on a slope
+				// its uphill half was in the earth - Thornwood's vine cache by the temple, 12-14 Long Voyage playtest)
+				if (!underWater && name.StartsWith("Loot_Chest", StringComparison.OrdinalIgnoreCase) && GroundSpreadUnder(go) > ChestLevel)
+				{
+					Debug.Log("[CUSTOM ISLANDS] Scatter " + name + ": spot " + ground.x.ToString("0.0") + " " + ground.z.ToString("0.0") + " not level (ground spread " + GroundSpreadUnder(go).ToString("0.00") + " m), tried another");
+					UnityEngine.Object.DestroyImmediate(go); continue;
+				}
 				Collider own = go.GetComponent<Collider>();
 				if (own != null) own.enabled = true;
 				EditorGameObject.Attach(go, name);
@@ -70,6 +77,28 @@ namespace DynamicIslands.Editor
 			}
 			if (made.Count > 0) UndoRedoManager.Insert(new ObjectVisibilityCommand(made, true));
 			return made;
+		}
+
+		/// <summary>Scatter: the most the ground may rise under a chest's base above its lowest point there (m).</summary>
+		public const float ChestLevel = 0.35f;
+
+		/// <summary>How far the ground under an object's base rises above its lowest point there (m): 0 on level ground.</summary>
+		public static float GroundSpreadUnder(GameObject go)
+		{
+			Renderer[] rs = PlacementOptions.ShapeRenderers(go);
+			if (rs.Length == 0) return 0f;
+			Bounds foot = rs[0].bounds;
+			foreach (Renderer r in rs) foot.Encapsulate(r.bounds);
+			float low = float.MaxValue, high = float.MinValue;
+			for (int i = 0; i <= 3; i++)
+				for (int j = 0; j <= 3; j++)
+				{
+					var p = new Vector3(Mathf.Lerp(foot.min.x, foot.max.x, i / 3f), foot.max.y + 50f, Mathf.Lerp(foot.min.z, foot.max.z, j / 3f));
+					Vector3 point, normal;
+					if (!PlacementOptions.GroundAt(p, out point, out normal)) continue;
+					low = Mathf.Min(low, point.y); high = Mathf.Max(high, point.y);
+				}
+			return high < low ? 0f : high - low;
 		}
 
 		/// <summary>The point the editor's camera looks at (on the ground or the sea floor), or null.</summary>

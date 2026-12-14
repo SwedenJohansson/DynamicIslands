@@ -2379,21 +2379,10 @@ namespace DynamicIslands
 							var rnd = new System.Random(opt.ContainsKey("seed") ? (int)F(opt["seed"]) : recipeRandom.Next());
 							float s0 = 1f, s1 = 1f;
 							if (opt.ContainsKey("scale")) { string[] sc = opt["scale"].Split('-'); s0 = F(sc[0]); s1 = sc.Length > 1 ? F(sc[1]) : s0; }
-							int want = (int)F(t[2]), made = 0;
-							for (int k = 0; k < want * 25 && made < want; k++)
+							int want = (int)F(t[2]), made = 0, notLevel = 0;
+							// (one scattered object at px pz, false on an error - also the fallback below)
+							Func<float, float, bool> scatterPut = (px, pz) =>
 							{
-								double ang = rnd.NextDouble() * Math.PI * 2, dist = Math.Sqrt(rnd.NextDouble()) * r;
-								float px = cx + (float)(Math.Cos(ang) * dist), pz = cz + (float)(Math.Sin(ang) * dist);
-								Vector2 w = WorldXZ(px, pz);
-								float ground = GroundY(w.x, w.y), sea = DynamicIslands.EditorWaterLevel;
-								if (!opt.ContainsKey("any") && (opt.ContainsKey("wet") ? ground > sea - 0.6f : ground < sea + 0.3f)) continue;
-								// (deep=: no deeper than this under the sea - Raft's finds in the shallows round an island, lib_sea's
-								// shallows: the user, 2026-10-04)
-								if (opt.ContainsKey("deep") && ground < sea - F(opt["deep"])) continue;
-								// (free=: not within that many metres of anything the recipe placed - things to gather kept off the
-								// buildings, the paths' props and the quest's objects: the user, 2026-10-05)
-								if (opt.ContainsKey("free") && Physics.OverlapSphere(new Vector3(w.x, ground + 1f, w.y), F(opt["free"]), ~0, QueryTriggerInteraction.Ignore)
-									.Any(c => c.GetComponentInParent<EditorGameObject>() != null)) continue;
 								var o = new Dictionary<string, string>(opt, StringComparer.OrdinalIgnoreCase);
 								o.Remove("deep"); o.Remove("free"); o.Remove("as");
 								o["yaw"] = opt.ContainsKey("yaw") ? opt["yaw"] : Num(rnd.NextDouble() * 360);
@@ -2404,7 +2393,7 @@ namespace DynamicIslands
 								if (!o.ContainsKey("y") && !o.ContainsKey("h")) o["ground"] = "1";
 								EditorGameObject e;
 								error = Place(t[1], px, pz, o, out e);
-								if (error != null) break;
+								if (error != null) return false;
 								made++; placed++;
 								// (a scattered one with no alias is the recipe's dressing: zipto clears it from a rider's way like the
 								// generator's - 11-21, Caisson Yard's ridge line ran 7.4 m under an sk_plants boulder)
@@ -2418,7 +2407,34 @@ namespace DynamicIslands
 									if (!recipeGroups.TryGetValue(opt["as"], out sg)) recipeGroups[opt["as"]] = sg = new List<EditorGameObject>();
 									sg.Add(e);
 								}
+								return true;
+							};
+							var uneven = new List<Vector3>();
+							for (int k = 0; k < want * (t[1].StartsWith("Loot_Chest", StringComparison.OrdinalIgnoreCase) ? 100 : 25) && made < want; k++)
+							{
+								double ang = rnd.NextDouble() * Math.PI * 2, dist = Math.Sqrt(rnd.NextDouble()) * r;
+								float px = cx + (float)(Math.Cos(ang) * dist), pz = cz + (float)(Math.Sin(ang) * dist);
+								Vector2 w = WorldXZ(px, pz);
+								float ground = GroundY(w.x, w.y), sea = DynamicIslands.EditorWaterLevel;
+								if (!opt.ContainsKey("any") && (opt.ContainsKey("wet") ? ground > sea - 0.6f : ground < sea + 0.3f)) continue;
+								// (deep=: no deeper than this under the sea - Raft's finds in the shallows round an island, lib_sea's
+								// shallows: the user, 2026-10-04)
+								if (opt.ContainsKey("deep") && ground < sea - F(opt["deep"])) continue;
+								// (free=: not within that many metres of anything the recipe placed - things to gather kept off the
+								// buildings, the paths' props and the quest's objects: the user, 2026-10-05)
+								if (opt.ContainsKey("free") && Physics.OverlapSphere(new Vector3(w.x, ground + 1f, w.y), F(opt["free"]), ~0, QueryTriggerInteraction.Ignore)
+									.Any(c => c.GetComponentInParent<EditorGameObject>() != null)) continue;
+								// (a chest only on level ground: set down at the lowest ground under it, on a slope its uphill half was in the
+								// earth - Thornwood's vine cache, 12-14 Long Voyage playtest; the editor's Scatter row checks the same)
+								if (!opt.ContainsKey("wet") && t[1].StartsWith("Loot_Chest", StringComparison.OrdinalIgnoreCase) && GroundSpreadAround(w.x, w.y, 0.7f) > ScatterTool.ChestLevel)
+								{ notLevel++; uneven.Add(new Vector3(px, GroundSpreadAround(w.x, w.y, 0.7f), pz)); continue; }
+								if (!scatterPut(px, pz)) break;
 							}
+							// (no level spot: the least sloping one found - a quest's chest is never left out)
+							int fellBack = 0;
+							if (error == null && made < want)
+								foreach (Vector3 u in uneven.OrderBy(u => u.y).Take(want - made).ToList()) { if (!scatterPut(u.x, u.z)) break; fellBack++; }
+							if (notLevel > 0) Log("  scatter " + t[1] + ": " + notLevel + " spot(s) not level (over " + ScatterTool.ChestLevel + " m), tried others" + (fellBack > 0 ? " - WARNING: " + fellBack + " on the least sloping spot found" : "") + (made < want ? " - WARNING: only " + made + " of " + want + " placed" : ""));
 							break;
 						}
 						case "line":
@@ -2493,6 +2509,11 @@ namespace DynamicIslands
 							if (eq <= 0) { error = "prop: key=value"; break; }
 							string key = rest.Substring(0, eq).Trim(), value = Unescape(rest.Substring(eq + 1));
 							foreach (EditorGameObject e in group) PropsCommand.Change(e, ObjectProps.With(e.Props, key, value.Length == 0 ? null : value));
+							// (a moving gate of a piece drawn only from inside shows as nothing from outside: a shut gate looks open and
+							// rises unseen - Scrapyard Haven's caravan-frame gate, 12-14 Long Voyage playtest)
+							if (key.Equals("beh.move", StringComparison.OrdinalIgnoreCase) && value.Length > 0)
+								foreach (string seen in group.Select(e => e.GameObjectName).Where(n => PlacementOptions.InsideOnly.Contains(n)).Distinct())
+									Log("  WARNING: '" + t[1] + "' moves (beh.move) but " + seen + " is drawn only from inside: from outside the shut gate looks open - use a solid piece");
 							break;
 						}
 						case "beside":
@@ -3711,6 +3732,19 @@ namespace DynamicIslands
 			if (gone.Count > 0) CommandUndoRedo.UndoRedoManager.Execute(new ObjectVisibilityCommand(gone, false));
 			if (kept.Count > 0) Log("  WARNING: zipto: the recipe's own " + string.Join(", ", kept.ToArray()) + " on a deck ladder's climbing side - kept: move it");
 			return gone.Count > 0 ? " (" + gone.Count + " of the generator's objects off their climbing side removed: " + string.Join("; ", names.ToArray()) + ")" : "";
+		}
+
+		/// <summary>How far the terrain within r of x z rises above its lowest point there (m), 4x4 samples: 0 on level ground.</summary>
+		static float GroundSpreadAround(float x, float z, float r)
+		{
+			float low = float.MaxValue, high = float.MinValue;
+			for (int i = 0; i <= 3; i++)
+				for (int j = 0; j <= 3; j++)
+				{
+					float y = GroundY(x - r + 2f * r * i / 3f, z - r + 2f * r * j / 3f);
+					low = Mathf.Min(low, y); high = Mathf.Max(high, y);
+				}
+			return high - low;
 		}
 
 		static float GroundY(float x, float z)

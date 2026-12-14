@@ -9,6 +9,33 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 
 ---
 
+## 3.6.5 - 2026-12-14
+
+Fixes from a The Long Voyage playtest (two players, mod 3.6.3). Each one is fixed where it starts, so other islands with
+the same fault are fixed with it.
+
+- **Animals no longer spawn inside rocks:** a group of walking animals placed in a ring (the Boar King's guards on
+  Thornwood) could each land on the nearest walkable spot, which could be on top of or inside a standing stone, where
+  they could not reach the player. Each walking animal now spawns on ground joined by a walkable path to its spawn
+  point and clear of anything solid; if there is none near, it spawns at the spawn point itself.
+- **A cave's hill no longer buries quest places:** the rock hill built over a bear den (the "dry dome") could reach
+  40-80 m and cover a quest zone, an animal spawn or a chest. On Scrapyard Haven it buried the scrap pit 11-13 m deep,
+  so its hyenas spawned inside the rock and "King of the Scrapyard" could not be done (the only way in was a glitch
+  behind the cave). The hill now stops short of the island's zones, spawns and chests. This is worked out when an
+  island loads, so islands already in your world are fixed too.
+- **Chests placed at random only on level ground:** a randomly placed chest was set down at the lowest ground under it,
+  so on a slope its uphill half was in the earth (Thornwood's "Vine cache by the temple"). Such chests now pick a level
+  spot (the least sloping one found if none is level). Library 3.6.5 moves the chest on 17 islands: Thornwood,
+  Scrapyard Haven, The Stranded Gull, Big Top Atoll, Bramblewood Isle, Mango Dell, Whalebone Bay, Biome Seven,
+  Sealkeeper Spire, Canopy Stair, Fleetbreak Moorings, Gilded Skull Cove, Primeval Park, Tiki Lagoon, The Iron Whale -
+  Bow, The Seed Ark and Static Shoals (islands you have already visited keep their old chest).
+- **Scrapyard Haven's gate shows:** the gate trailer was a caravan frame Raft draws only from inside, so from the town
+  the shut gate looked like an open gap you could not walk through, and the winch lifted nothing you could see. The gate
+  is now two solid caravans like the rest of the wall. Island makers: the recipe player warns when a moving gate is
+  made of such a piece.
+- **The Long Voyage, no signal for Balboa or Vasagatan** (reported on 3.6.3): fixed in 3.6.4 (the journal tab's island
+  number).
+
 ## 3.6.4 - 2026-12-12
 
 - **Fewer micro stutters in worlds with many islands:** the mod's per-frame work spiked every half second or so (a

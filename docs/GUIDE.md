@@ -1086,6 +1086,8 @@ Raft's own small island, large island and Balboa), peaks, hills and the coast.*
     The setting `cave.foot=dry` on a cave piece sets the hill's foot firmly on dry land: no pits or pools dug beside a
     room's leaning outer walls, no loose bits of skin, the sunken rim kept on raised shore ground, and a cave's way in kept
     clear for only 12 m past its roof, and the hill's foot smoothed so it meets the sand without a dark band, flaring out gently into it, with the rock beside the cave's opening sloping up from it rather than standing as a sheer face (Shelter Atoll's ammo cave has it). A bear den has it unless it is given `cave.foot=wet`, and the sand in front of its way in rounds down to its floor instead of ending as a square slab. Round a den set high over the ground beside it, that sand rises toward the den's floor up to 14 m out, over anything set low there; `cave.foot=wet` keeps that den's ground from being raised (Frostgold Creek's and Sundown Canyons' hillside dens have it). The editor rounds that sand as you work too, so what you put on the ground there sits as it will in the world. A bear den's rounded hill can reach 40 m or more round the den; the setting `cave.dome=20` (any number of metres) keeps it within that distance, as tall but steeper, so camps and huts nearby stay clear. The hill flares out over the terrain and the rocks on it, not over a deck, roof or beam held up off the ground: a watchtower or a hut on stilts near a den keeps open ground under it. The setting `cave.rock=plain` gives the hill and the den's wall Raft's plain mountain rock, one rock for both.
+    A den's hill stops short of the island's trigger zones, creature spots and chests (3.6.5): it no longer buries a quest
+    place, and the log says how far it was cut back. This happens when the island loads, so older islands get it too.
     Every cave piece's rock is drawn from outside as well as from inside (Raft draws it from inside only), and the
     island's ground where it runs through a cave's rooms is let down under the room's floor, or cut away where it lies
     wholly inside or runs steeply through (a hole dug down to a tunnel's end): from inside a cave you see only rock - no ground across a room, no sea or sky through a wall. The
@@ -1637,6 +1639,8 @@ turtle, stingray, dolphin, whale.
   with it, its health doesn't - give a big boss more **health** too. Players in multiplayer see the same size.
 - **Comes back after** the regrow days, or **Never**.
 - **Appears** at once, or **when a zone fires** (an ambush, see [5.4](#54-trigger-zones-and-ambushes)).
+- **Where they stand:** each walking animal of a herd lands on ground it can walk to the spot from, never on or inside a
+  rock or a building; with no such ground near, it stands on the spot itself (3.6.5).
 - **Quest animals stay:** a turtle, stingray, dolphin or whale that the island's quest asks players to kill or catch
   stays at the island until it is beaten (if Raft still takes one away, a new one comes back at its spot). Other harmless sea animals leave when Raft's own sea event for them ends, as in Raft.
 - **Colour** (every object): **None** keeps its own colours; the nine swatches tint it (a creature spot: every animal of
@@ -1686,6 +1690,9 @@ starting Raft:
 "Loot & chests" has chests, a crate, a wooden box, barrels and a wild beehive (honeycomb), and **any object can hold loot** (**A chest...**).
 **Fills up again** sets whether a looted chest is full again after the island's regrow days or never. A chest holds up to 12 kinds of items, up to 999 of each. **Empty** takes everything out; **Not a chest** makes the object plain again. A chest that
 holds a **story item** never fills up again, whatever is chosen (the story's key or log comes once - the panel says so).
+
+**Chests on level ground** (3.6.5): a recipe's `scatter` of chests (and the ready caches the library islands use) only
+picks spots where the ground under the chest is within 0.35 m of level (the least sloping spot found when there is none), so no chest stands half in a slope.
 
 **Random chests** (3.4): **Gives: Random** makes the chest give a random part of its list. Each item gets a **%** (its chance; 100 = always). With **Pick** at 0 every item rolls its own chance, so a fill can now and then be empty (the panel says how often); with **Pick** 2 the chest gives exactly 2 different items, the higher chances picked more often. Hover a % to see each item's real odds. The roll is new for every fill (again after a refill) and the same for every player in multiplayer. Older versions of the mod give the whole list. In a recipe: `loot chest Plank*4@25;Nail*2;Rope@50 pick=1`.
 

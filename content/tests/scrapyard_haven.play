@@ -56,6 +56,8 @@ expect step 14
 zone pit
 expect step 15
 expect message collar of bolts
+# (12-14 playtest: the den's hill had buried the pit and its hyenas spawned in the rock - 4 must stand in the pit)
+expect animals Hyena 4
 kill Hyena
 expect step 16
 expect animals Hyena 0

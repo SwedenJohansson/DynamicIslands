@@ -407,6 +407,46 @@ namespace DynamicIslands.Editor
 			return Spawn(host, p, p.Kind, p.transform.position, i, n, p.Props, false);
 		}
 
+		/// <summary>
+		/// Where a walking animal goes for a wanted spot: the walkable ground nearest to it that is joined by walkable ground
+		/// to its spawn point's and not inside anything - else nearer the spawn point, step by step, else at it. False: no
+		/// walkable ground near. (12-14 Long Voyage playtest: Thornwood's Boar King's guards, set round him in a ring, took
+		/// the nearest walkable ground - the top of a standing stone or inside the rocks - and couldn't reach the player.)
+		/// </summary>
+		static bool Walkable(Vector3 want, Vector3 centre, Vector3 point, out Vector3 at)
+		{
+			NavMeshHit home, hit;
+			at = want;
+			bool haveHome = NavMesh.SamplePosition(centre, out home, 8f, NavMesh.AllAreas) || NavMesh.SamplePosition(point, out home, 8f, NavMesh.AllAreas);
+			if (!haveHome)
+			{
+				if (!NavMesh.SamplePosition(want, out hit, 8f, NavMesh.AllAreas)) return false;
+				at = hit.position; return true;
+			}
+			var path = new NavMeshPath();
+			for (int k = 0; k < 8; k++)
+			{
+				if (!NavMesh.SamplePosition(Vector3.Lerp(want, home.position, k / 8f), out hit, k == 0 ? 8f : 3f, NavMesh.AllAreas)) continue;
+				if (InsideSomething(hit.position)) continue;
+				if (!NavMesh.CalculatePath(hit.position, home.position, NavMesh.AllAreas, path) || path.status != NavMeshPathStatus.PathComplete) continue;
+				at = hit.position; return true;
+			}
+			at = home.position; return true;
+		}
+
+		/// <summary>A spot whose air at an animal's height is in a solid thing that doesn't move (a rock, a wall; not the
+		/// ground, a player or another animal).</summary>
+		static bool InsideSomething(Vector3 at)
+		{
+			foreach (Collider c in Physics.OverlapSphere(at + Vector3.up * 0.9f, 0.45f, ~0, QueryTriggerInteraction.Ignore))
+			{
+				if (c.attachedRigidbody != null || c.gameObject.layer == IslandSpawner.TerrainLayer) continue;
+				if (c.GetComponentInParent<AI_NetworkBehaviour>() != null || c.GetComponentInParent<Network_Player>() != null) continue;
+				return true;
+			}
+			return false;
+		}
+
 		/// <summary>Spawn, of a kind around a centre with these settings; summon: one a boss phase called (p.Summoned).</summary>
 		static AI_NetworkBehaviour Spawn(Network_Host_Entities host, CreatureSpawnPoint p, ContentCatalog.CreatureKind kind, Vector3 centre, int i, int n, IDictionary<string, string> props, bool summon)
 		{
@@ -423,10 +463,8 @@ namespace DynamicIslands.Editor
 				}
 				if (prefab.GetComponentInChildren<NavMeshAgent>(true) != null)
 				{
-					NavMeshHit hit;
-					if (NavMesh.SamplePosition(pos, out hit, 8f, NavMesh.AllAreas)) pos = hit.position;
-					else if (NavMesh.SamplePosition(centre, out hit, 8f, NavMesh.AllAreas)) pos = hit.position;
-					else if (NavMesh.SamplePosition(p.transform.position, out hit, 8f, NavMesh.AllAreas)) pos = hit.position;
+					Vector3 got;
+					if (Walkable(pos, centre, p.transform.position, out got)) pos = got;
 					else Debug.LogWarning("[CUSTOM ISLANDS] No walkable ground near the " + kind.Label + " spawn point at " + p.transform.position);
 				}
 

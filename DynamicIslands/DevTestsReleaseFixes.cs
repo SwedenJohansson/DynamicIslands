@@ -454,7 +454,7 @@ namespace DynamicIslands
 				if (f != null && f.Objects.Any(o => only.Length > 0 ? RaftProps.Get(o.Name) != null && RaftProps.Get(o.Name).IsCave : CaveMountain.Wants(o.Name)) || f.Objects.Any(o => o.Name == DigTunnel.ObjectName)) names.Add(name); // (named ones: the Vines cave too, to look at)
 			}
 			Log("Saved islands with cave pieces: " + names.Count + " (" + string.Join(", ", names.ToArray()) + ")");
-			int n = 0, bad = 0, blockedIslands = 0, insideIslands = 0, framedIslands = 0;
+			int n = 0, bad = 0, blockedIslands = 0, insideIslands = 0, framedIslands = 0, buriedIslands = 0;
 			foreach (string name in names.Take(most))
 			{
 				n++;
@@ -506,6 +506,11 @@ namespace DynamicIslands
 					Log("    hill over the open dug passages: " + (roofed.Count == 0 ? "none" : roofed.Count + " point(s): " + string.Join("; ", roofed.Take(6).ToArray())));
 					if (roofed.Count > 0) bad++;
 				}
+				// (and nothing of the island's own buried under it: Scrapyard Haven's scrap pit - its zone, its hyenas - lay under the
+				// King's den dome, 12-14 Long Voyage playtest; CaveMountain.DryDomes keeps the domes off them)
+				List<string> buried = m != null ? m.BuriedThings() : new List<string>();
+				Log("    buried under the hill: " + (buried.Count == 0 ? "nothing" : buried.Count + ": " + string.Join("; ", buried.Take(8).ToArray())));
+				if (buried.Count > 0) { bad++; buriedIslands++; }
 				if (digs.Count > 0) Log("    dug tunnels: " + digs.Count + " (" + string.Join(", ", digs.Select(x => x.Strokes.Count + " stroke(s), " + x.PointCount + " points, " + x.Triangles + " triangles").ToArray()) + ")");
 				if (looks.Count > 0 || digs.Count > 0)
 				{
@@ -659,7 +664,7 @@ namespace DynamicIslands
 				yield return new WaitForSeconds(2f);
 			}
 			if (names.Count == 0) Fail("no saved island with cave pieces");
-			else if (bad > 0) Fail(bad + " of " + Math.Min(most, names.Count) + " islands without their mountain, with a way in blocked (" + blockedIslands + "), seen through from inside (" + insideIslands + ") or a side picture without the island in view (" + framedIslands + ", above)");
+			else if (bad > 0) Fail(bad + " of " + Math.Min(most, names.Count) + " islands without their mountain, with a way in blocked (" + blockedIslands + "), seen through from inside (" + insideIslands + ") or a side picture without the island in view (" + framedIslands + ", above) or with a thing of its own buried under the hill (" + buriedIslands + ")");
 			else Log("PASS: " + Math.Min(most, names.Count) + " islands with caves, each with its mountain, its ways in clear, nothing seen through from inside, each side picture with the island in view");
 		}
 

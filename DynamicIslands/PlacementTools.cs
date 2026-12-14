@@ -169,6 +169,10 @@ namespace DynamicIslands.Editor
 			"TP_SnowVehicle01", "TP_SnowVehicle02", "UT_ElectricityIsland_Crane01", "UT_ElectricityIsland_Crane02", "RT_PlasticBoat",
 			"Airplane", "BoatStranded" };
 
+		/// <summary>Pieces Raft draws only from inside (a walk-in shell): from outside their near walls don't show, though they
+		/// are solid. Fine as a wreck to walk into, not as a gate or wall (CIRecipe warns when one moves; 12-14).</summary>
+		public static readonly HashSet<string> InsideOnly = new HashSet<string> { "CaravanBarebones1" };
+
 		/// <summary>A vehicle without a solid collider of its own (Caravan Town's mini boat and rocket: Raft's copies stand out
 		/// of reach) gets a box on each of its meshes, so players stand on it and bump into it.</summary>
 		public static void MakeSolid(GameObject go)

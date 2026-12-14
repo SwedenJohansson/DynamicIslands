@@ -78,6 +78,9 @@ zone hilltrail
 expect step 21
 zone temple
 expect message Boar King
+# (12-14 playtest: his guards spawned inside the ring's stones - all 3 out in the open)
+expect animals Warthog 3
+expect animalsinside Warthog 0
 kill Warthog
 expect step 22
 expect animals Warthog 0

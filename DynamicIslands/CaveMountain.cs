@@ -196,6 +196,29 @@ namespace DynamicIslands.Editor
 			return views;
 		}
 
+		/// <summary>Tests (CICaveIslands, 12-14): the island's zones, animal spots and chests out past the caves (KeepPoints) that the
+		/// built hill stands over by more than 1.5 m - under no cave piece's rock and no ground of their own: "zone pit at -10 -42,
+		/// hill 9.8 m over it". Empty: none buried.</summary>
+		public List<string> BuriedThings()
+		{
+			var list = new List<string>();
+			if (skin == null) return list;
+			foreach (Keep kp in KeepPoints())
+			{
+				float hill = float.NegativeInfinity; bool inCave = false, under = false;
+				foreach (RaycastHit h in Physics.RaycastAll(kp.Pos + Vector3.up * 80f, Vector3.down, 80f, ~0, QueryTriggerInteraction.Ignore))
+				{
+					if (h.collider.transform.IsChildOf(skin.transform)) { hill = Mathf.Max(hill, h.point.y); continue; }
+					if (caves.Any(c => c != null && h.collider.transform.IsChildOf(c))) { if (h.point.y > kp.Pos.y + 0.5f) inCave = true; continue; }
+					if (h.collider.gameObject.layer == IslandSpawner.TerrainLayer && h.point.y > kp.Pos.y + KeepUnder) under = true;
+				}
+				if (inCave || under || !(hill > kp.Pos.y + 1.5f)) continue;
+				Vector3 at = kp.Pos - transform.position;
+				list.Add(kp.What + " at " + at.x.ToString("0") + " " + at.z.ToString("0") + ", hill " + (hill - kp.Pos.y).ToString("0.0") + " m over it");
+			}
+			return list;
+		}
+
 		/// <summary>
 		/// Tests: every open end's way in, looked along from 5 m out to past where its roof ends at knee, chest and head height over
 		/// its floor - where the mountain is in the way (a play walking in stuck on it - AU83). Empty: all clear.
@@ -598,7 +621,7 @@ namespace DynamicIslands.Editor
 					cover[i, k] = c0;
 					coverBy[i, k] = by;
 				}
-			float[,] dome = dryFootOn ? DryDomes(mouths, startPlus, startMinus, cover, own, ground, x0, z0, nx, nz) : null;
+			float[,] dome = dryFootOn ? DryDomes(mouths, startPlus, startMinus, cover, own, ground, x0, z0, nx, nz, KeepPoints()) : null;
 			// (a den's dome reaches 40-60 m out, the grid only Reach past the shells: the dome was cut off at the grid's edge, a flat
 			// tan wall metres over the sand, and sunk there a steep straight ramp, the hill a spire - Shelter Atoll 11-09 r62. Once:
 			// a grid wide enough for the whole dome, so its bell runs out into the ground on its own)
@@ -1525,6 +1548,29 @@ namespace DynamicIslands.Editor
 		static float LastDomeReach;
 		const float DomePad = 4f;
 
+		/// <summary>A thing of the island's own a dry dome must not bury (KeepPoints): where, what (log) and how far off its foot.</summary>
+		internal struct Keep { public Vector3 Pos; public string What; public float Clear; }
+		/// <summary>KeepClear: m a dome's foot stays off a chest or an animal's spot (a zone: its radius, KeepClear to KeepZone);
+		/// KeepBury: m of dome over a thing that counts as burying it; KeepUnder: a thing this far under the ground there is under
+		/// something else (a tunnel, a roof) and not the dome's; KeepLeast: the smallest reach a dome is shrunk to (m).</summary>
+		internal const float KeepClear = 4f, KeepZone = 8f, KeepBury = 1f, KeepUnder = 2f, KeepLeast = 6f;
+		/// <summary>Tests: how many times a dome was shrunk off the island's own things since the game started.</summary>
+		public static int DomesShrunk;
+
+		/// <summary>The island's trigger zones, animal spots and chests (12-14): a dry dome shrinks off each that is out past the
+		/// caves' shells (DryDomes).</summary>
+		List<Keep> KeepPoints()
+		{
+			var list = new List<Keep>();
+			foreach (TriggerZone z in GetComponentsInChildren<TriggerZone>(true))
+				list.Add(new Keep { Pos = z.transform.position, What = "zone " + (string.IsNullOrEmpty(z.Id) ? z.name : z.Id), Clear = Mathf.Clamp(z.Radius, KeepClear, KeepZone) });
+			foreach (CreatureSpawnPoint c in GetComponentsInChildren<CreatureSpawnPoint>(true))
+				list.Add(new Keep { Pos = c.transform.position, What = "animals " + c.name, Clear = KeepClear });
+			foreach (IslandObjectRef r in GetComponentsInChildren<IslandObjectRef>(true))
+				if (ObjectProps.IsLoot(r.ObjectName, r.Props)) list.Add(new Keep { Pos = r.transform.position, What = "chest " + (string.IsNullOrEmpty(r.Name) ? r.ObjectName : r.Name), Clear = KeepClear });
+			return list;
+		}
+
 		/// <summary>Is a dome cut off at the grid's edge (an edge cell under it, over the ground)?</summary>
 		static bool DomeAtEdge(float[,] dome, float[,] ground, int nx, int nz)
 		{
@@ -1556,7 +1602,7 @@ namespace DynamicIslands.Editor
 			return Mathf.Max(lo, 0.02f);
 		}
 
-		static float[,] DryDomes(List<Mouth> mouths, float[] startPlus, float[] startMinus, float[,] cover, int[,] own, float[,] ground, float x0, float z0, int nx, int nz)
+		static float[,] DryDomes(List<Mouth> mouths, float[] startPlus, float[] startMinus, float[,] cover, int[,] own, float[,] ground, float x0, float z0, int nx, int nz, List<Keep> keep)
 		{
 			float[,] dome = null;
 			LastDome = ""; LastDomeReach = 0f;
@@ -1608,15 +1654,73 @@ namespace DynamicIslands.Editor
 				// sheds, 11-10; the roof cells keep the hill's own slopes under it so none shows)
 				float most = Mathf.Max(rs, Mathf.Max(rb, rf));
 				if (DomeCapped(m) && most > m.DomeMax) { float sh = m.DomeMax / most; rs *= sh; rb *= sh; rf *= sh; }
-				var u = new float[nx, nz];
-				for (int i = 0; i < nx; i++)
-					for (int k = 0; k < nz; k++)
+				// (the dome of the den over each cell, NaN off it)
+				System.Func<float[,]> fill = () =>
+				{
+					var mine = new float[nx, nz];
+					for (int i = 0; i < nx; i++)
+						for (int k = 0; k < nz; k++)
+						{
+							mine[i, k] = float.NaN;
+							Vector3 d = new Vector3(x0 + i * Cell, 0f, z0 + k * Cell) - m.Pos;
+							float s = (Vector3.Dot(d, m.Side) - m.InsideSide - cs) / rs, a = f * (Vector3.Dot(d, m.Along) - m.InsideAlong) - ca;
+							a /= a > 0f ? rf : rb;
+							float u = DomeU(s, a);
+							if (u >= 1f) continue;
+							float p = Bell(u);
+							// (its foot on the ground where that is lower than the shell's pad: the shore round it)
+							float g = Mathf.Lerp(Mathf.Min(baseY, ground[i, k]), baseY, p);
+							float h = g - DomeSink + (tall + DomeSink) * p;
+							// (a lone den's: out past its mouth's plane no higher than the funnel ShoulderRamps makes round the arch - the
+							// dome ran on out over the way in and its corridor cut a deep sheer trench up the dome's face, the dome hanging
+							// over it, Shelter Atoll 11-10 r63s30; now the arch sits in the dome's face)
+							if (!float.IsNaN(m.Front))
+							{
+								float past = f * (Vector3.Dot(d, m.Along) - m.InsideAlong) - (m.Plus ? startPlus[j] : startMinus[j]);
+								if (past > 0f)
+								{
+									float sl = Mathf.Max(0f, Mathf.Abs(Vector3.Dot(d, m.Side) - m.InsideSide) - (m.ArchHalf + LoneSlot));
+									float cap = m.FloorY + m.ArchUp * Mathf.Clamp01(1f - past / LoneEdge) + LoneCheek(sl) - LoneFall * past;
+									h = Mathf.Min(h, Mathf.Max(cap, g - DomeSink));
+								}
+							}
+							mine[i, k] = h;
+						}
+					return mine;
+				};
+				float[,] own1 = fill();
+				// (12-14: never over the island's own things out past the shell - a trigger zone, an animal's spot, a chest: the dome
+				// shrunk, height kept, until each is KeepClear m off its foot. Scrapyard Haven's King's den, its dome 68 m back and 24 m
+				// tall, buried the scrap pit 29 m behind it - its zone, its hyenas and the way in under rock, the pit reached only by
+				// slipping into the cave (Long Voyage playtest). 68 recipes had capped theirs with cave.dome by hand)
+				string kept = "";
+				for (int round = 0; round < 6 && keep != null; round++)
+				{
+					float sh = 1f; string what = null;
+					foreach (Keep kp in keep)
 					{
-						Vector3 d = new Vector3(x0 + i * Cell, 0f, z0 + k * Cell) - m.Pos;
+						int i = Mathf.RoundToInt((kp.Pos.x - x0) / Cell), k = Mathf.RoundToInt((kp.Pos.z - z0) / Cell);
+						if (i < 0 || k < 0 || i >= nx || k >= nz || float.IsNaN(own1[i, k])) continue;
+						if (!float.IsNaN(cover[i, k]) || own[i, k] >= 0) continue; // (in a cave: its own)
+						if (!float.IsInfinity(ground[i, k]) && ground[i, k] > kp.Pos.y + KeepUnder) continue; // (under something else already: a tunnel, a roof)
+						if (!(own1[i, k] > kp.Pos.y + KeepBury)) continue;
+						Vector3 d = kp.Pos - m.Pos; d.y = 0f;
 						float s = (Vector3.Dot(d, m.Side) - m.InsideSide - cs) / rs, a = f * (Vector3.Dot(d, m.Along) - m.InsideAlong) - ca;
 						a /= a > 0f ? rf : rb;
-						u[i, k] = DomeU(s, a);
+						float now = Mathf.Max(rs, Mathf.Max(rb, rf));
+						float want = DomeU(s, a) * now / (now + kp.Clear);
+						if (want < sh) { sh = want; what = kp.What; }
 					}
+					if (what == null) break;
+					float least = Mathf.Max(rs, Mathf.Max(rb, rf));
+					sh = Mathf.Max(sh, KeepLeast / Mathf.Max(least, KeepLeast));
+					if (sh >= 0.999f) break;
+					rs *= sh; rb *= sh; rf *= sh;
+					kept += (kept.Length > 0 ? ", " : "") + what;
+					DomesShrunk++;
+					own1 = fill();
+				}
+				if (kept.Length > 0) Debug.Log("[CUSTOM ISLANDS] Cave mountain " + m.Name + ": dome shrunk off " + kept + " to reach side " + rs.ToString("0.0") + " back " + rb.ToString("0.0") + " front " + rf.ToString("0.0"));
 				if (dome == null)
 				{
 					dome = new float[nx, nz];
@@ -1625,28 +1729,7 @@ namespace DynamicIslands.Editor
 				}
 				for (int i = 0; i < nx; i++)
 					for (int k = 0; k < nz; k++)
-					{
-						if (u[i, k] >= 1f) continue;
-						float p = Bell(u[i, k]);
-						// (its foot on the ground where that is lower than the shell's pad: the shore round it)
-						float g = Mathf.Lerp(Mathf.Min(baseY, ground[i, k]), baseY, p);
-						float h = g - DomeSink + (tall + DomeSink) * p;
-						// (a lone den's: out past its mouth's plane no higher than the funnel ShoulderRamps makes round the arch - the
-						// dome ran on out over the way in and its corridor cut a deep sheer trench up the dome's face, the dome hanging
-						// over it, Shelter Atoll 11-10 r63s30; now the arch sits in the dome's face)
-						if (!float.IsNaN(m.Front))
-						{
-							Vector3 d = new Vector3(x0 + i * Cell, 0f, z0 + k * Cell) - m.Pos;
-							float past = f * (Vector3.Dot(d, m.Along) - m.InsideAlong) - (m.Plus ? startPlus[j] : startMinus[j]);
-							if (past > 0f)
-							{
-								float sl = Mathf.Max(0f, Mathf.Abs(Vector3.Dot(d, m.Side) - m.InsideSide) - (m.ArchHalf + LoneSlot));
-								float cap = m.FloorY + m.ArchUp * Mathf.Clamp01(1f - past / LoneEdge) + LoneCheek(sl) - LoneFall * past;
-								h = Mathf.Min(h, Mathf.Max(cap, g - DomeSink));
-							}
-						}
-						if (float.IsNaN(dome[i, k]) || h > dome[i, k]) dome[i, k] = h;
-					}
+						if (!float.IsNaN(own1[i, k]) && (float.IsNaN(dome[i, k]) || own1[i, k] > dome[i, k])) dome[i, k] = own1[i, k];
 				LastDomeReach = Mathf.Max(LastDomeReach, Mathf.Max(rs, Mathf.Max(rb, rf)) + Mathf.Abs(cs) + Mathf.Abs(ca));
 				LastDome += m.Name + ": dome " + tall.ToString("0.0") + " m over " + baseY.ToString("0.0") + ", reach side " + rs.ToString("0.0") + " back " + rb.ToString("0.0") + " front " + rf.ToString("0.0") + "; ";
 			}
