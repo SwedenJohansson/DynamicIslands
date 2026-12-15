@@ -765,6 +765,7 @@ namespace DynamicIslands.Editor
 				}
 				Material[] mats = mr.sharedMaterials;
 				mr.sharedMaterials = new[] { mats[0], mats[1], ground };
+				if (world) LayTop(mr, ground);
 				RimTop = world ? "the ground's baked (" + ground.shader.name + ", " + bakedTop.mainTexture.width + "x" + bakedTop.mainTexture.height + ", " + BakedLook(bakedTop) + ")" : "the ground's own (" + ground.shader.name + ")";
 				Dressed(land);
 			}
@@ -1219,6 +1220,36 @@ namespace DynamicIslands.Editor
 			}
 			if (ntex != null) { m.EnableKeyword("_NORMALMAP"); terrainNormals[m] = ntex; }
 			else { m.DisableKeyword("_NORMALMAP"); terrainNormals.Remove(m); }
+			terrainMetal[m] = metallic;
+		}
+		static readonly Dictionary<Material, float> terrainMetal = new Dictionary<Material, float>();
+
+		/// <summary>A terrain-lit top's textures in the renderer's own block for the part too (12-15). The terrain shaders don't
+		/// declare them, and a top just baked was drawn without them: a flat grey-blue patch round a dug mouth
+		/// (Gannet Cliff), until something had it baked a second time (the look test's graphics switch did, so it never saw it). A
+		/// block keeps what it is given; LightLining reads the part's block and adds to it.</summary>
+		internal static void LayTop(MeshRenderer mr, Material m)
+		{
+			if (CaveTry.F("rimblock", 1f) <= 0f) return; // (0: as before 12-15, grey - to see CIDigMouthLook asis fail)
+			float metallic;
+			if (mr == null || m == null || m.name != TerrainLitName || !terrainMetal.TryGetValue(m, out metallic)) return;
+			var b = new MaterialPropertyBlock();
+			mr.GetPropertyBlock(b, 2);
+			Vector2 scale = m.mainTextureScale, offset = m.mainTextureOffset;
+			Texture normal;
+			terrainNormals.TryGetValue(m, out normal);
+			b.SetTexture("_Control", OneLayerControl());
+			b.SetVector("_Control_ST", new Vector4(1f, 1f, 0f, 0f));
+			for (int i = 0; i < 4; i++)
+			{
+				b.SetTexture("_Splat" + i, i == 0 && m.mainTexture != null ? m.mainTexture : Texture2D.blackTexture);
+				b.SetVector("_Splat" + i + "_ST", new Vector4(scale.x, scale.y, offset.x, offset.y));
+				if (normal != null) b.SetTexture("_Normal" + i, normal);
+				b.SetFloat("_NormalScale" + i, 1f);
+				b.SetFloat("_Smoothness" + i, 1f);
+				b.SetFloat("_Metallic" + i, metallic);
+			}
+			mr.SetPropertyBlock(b, 2);
 		}
 
 		/// <summary>The baked normal map of each terrain-lit top (DropTextures; the terrain shaders don't declare _Normal0).</summary>
@@ -1356,6 +1387,7 @@ namespace DynamicIslands.Editor
 			if (m.HasProperty("_BumpMap") && m.GetTexture("_BumpMap") != null) Destroy(m.GetTexture("_BumpMap"));
 			Texture n;
 			if (terrainNormals.TryGetValue(m, out n)) { if (n != null) Destroy(n); terrainNormals.Remove(m); }
+			terrainMetal.Remove(m);
 		}
 
 		static readonly Dictionary<KeyValuePair<Texture, int>, Texture2D> readable = new Dictionary<KeyValuePair<Texture, int>, Texture2D>();
@@ -1481,6 +1513,7 @@ namespace DynamicIslands.Editor
 				if (ground == null) return;
 				mats[2] = ground;
 				mr.sharedMaterials = mats;
+				if (!editor) LayTop(mr, ground);
 				Dressed(skinLand);
 				if (sharper) { if (!toldSharper) Debug.Log("[CUSTOM ISLANDS] Dug tunnel's rim: the texture limit came down - its top baked again from the sharper textures"); toldSharper = true; }
 				else { if (!toldLookBack) Debug.Log("[CUSTOM ISLANDS] Dug tunnel's rim: the ground's paint changed after the rim was made - its top takes it again"); toldLookBack = true; }
@@ -2096,7 +2129,17 @@ namespace DynamicIslands.Editor
 			// by column switch the passage's sides at the mouth kept the lining's dark look in columns under the hill's face while
 			// those in front took the ground's - two dark flaps standing out beside Pendulum Isle's mouth, rays met DigRock faces
 			// 28 and 254, the passage's side walls)
-			if (groundAt != null)
+			bool byLine = groundAt != null && CaveTry.F("mouthline", 1f) > 0f;
+			if (byLine)
+			{
+				// (joined tunnels run wall on wall in one mouth: one reach and the ground itself, not this grid's points of it,
+				// or each is cut along a line of its own and the two looks show through each other)
+				float reach = rMax * Mathf.Abs(scale.x);
+				foreach (DigTunnel t in joined)
+					foreach (List<Point> s in t.Strokes) foreach (Point p in s) reach = Mathf.Max(reach, p.R * Mathf.Abs(t.transform.lossyScale.x));
+				groundAt = LowGround(land, passage, nx, ny, nz, o, h, Mathf.Min(reach, 3.6f), sY);
+			}
+			else if (groundAt != null)
 			{
 				int rc = Mathf.Clamp(Mathf.CeilToInt(rMax / h), 1, 6);
 				var groundLow = new float[nx * nz];
@@ -2120,7 +2163,9 @@ namespace DynamicIslands.Editor
 					}
 				groundAt = groundLow;
 			}
-			if (groundAt != null)
+			// (12-15: and cut along one line, not face by face - whole faces on either side of it left a sawtooth of pale ground
+			// and dark lining over every mouth's roof and walls, Old Mine Islet's and Vaporhold's)
+			if (groundAt != null && !byLine)
 				for (int z = 0; z < nz; z++)
 					for (int x = 0; x < nx; x++)
 					{
@@ -2138,7 +2183,126 @@ namespace DynamicIslands.Editor
 			Mesh mesh = RockNets.Build("DigTunnelRock", field, nx, ny, nz, o, h, (air, rock) => outer[air] ? -1 : passage[air] ? 0 : 1, 2, 2, null, 1f / 6f, out tri);
 			Triangles = tri;
 			RimTextureScale(mesh, 1, 6f / 14f);
+			if (byLine) { CutLining(mesh, Smoothed(Smoothed(groundAt, nx, nz), nx, nz), nx, nz, o, h, 6f / 14f); Triangles = (int)((mesh.GetIndexCount(0) + mesh.GetIndexCount(1)) / 3); }
 			return mesh;
+		}
+
+		/// <summary>The lowest ground (object space y) within reach metres of each column the passage is in or near; NaN elsewhere.</summary>
+		float[] LowGround(Terrain land, bool[] passage, int nx, int ny, int nz, Vector3 o, float h, float reach, float sY)
+		{
+			const int Near = 3;
+			var want = new bool[nx * nz];
+			for (int z = 0; z < nz; z++)
+				for (int x = 0; x < nx; x++)
+				{
+					bool any = false;
+					for (int y = 0; y < ny && !any; y++) any = passage[x + y * nx + z * nx * ny];
+					if (!any) continue;
+					for (int zz = Mathf.Max(0, z - Near); zz <= Mathf.Min(nz - 1, z + Near); zz++)
+						for (int xx = Mathf.Max(0, x - Near); xx <= Mathf.Min(nx - 1, x + Near); xx++) want[xx + zz * nx] = true;
+				}
+			var low = new float[nx * nz];
+			for (int z = 0; z < nz; z++)
+				for (int x = 0; x < nx; x++)
+				{
+					int i = x + z * nx;
+					if (!want[i]) { low[i] = float.NaN; continue; }
+					Vector3 w = transform.TransformPoint(new Vector3(o.x + x * h, 0f, o.z + z * h));
+					float lo = GroundY(land, w);
+					for (int k = 0; k < 16; k++)
+					{
+						float a = k * Mathf.PI / 8f, d = (k & 1) == 0 ? reach : 0.5f * reach;
+						lo = Mathf.Min(lo, GroundY(land, w + new Vector3(Mathf.Cos(a) * d, 0f, Mathf.Sin(a) * d)));
+					}
+					low[i] = (lo - transform.position.y) / sY;
+				}
+			return low;
+		}
+
+		/// <summary>A height per column, each the middle of the known ones round it.</summary>
+		static float[] Smoothed(float[] a, int nx, int nz)
+		{
+			var b = new float[a.Length];
+			for (int z = 0; z < nz; z++)
+				for (int x = 0; x < nx; x++)
+				{
+					float sum = 0f; int n = 0;
+					for (int zz = Mathf.Max(0, z - 1); zz <= Mathf.Min(nz - 1, z + 1); zz++)
+						for (int xx = Mathf.Max(0, x - 1); xx <= Mathf.Min(nx - 1, x + 1); xx++)
+						{
+							float g = a[xx + zz * nx];
+							if (!float.IsNaN(g)) { sum += g; n++; }
+						}
+					b[x + z * nx] = n > 0 ? sum / n : float.NaN;
+				}
+			return b;
+		}
+
+		/// <summary>The lining (part 0) over the line (object space y, per column) goes to the rim (part 1), the faces the line
+		/// crosses cut in two along it; the moved pieces get corners of their own, at the rim's texture scale.</summary>
+		static void CutLining(Mesh mesh, float[] line, int nx, int nz, Vector3 o, float h, float uvScale)
+		{
+			var v = new List<Vector3>(); var n = new List<Vector3>(); var u = new List<Vector2>();
+			mesh.GetVertices(v); mesh.GetNormals(n); mesh.GetUVs(0, u);
+			if (n.Count != v.Count || u.Count != v.Count) return;
+			// (how far over the line each corner is; on it counts as under)
+			int had = v.Count;
+			var over = new List<float>(had);
+			for (int i = 0; i < had; i++)
+			{
+				float fx = Mathf.Clamp((v[i].x - o.x) / h, 0f, nx - 1.001f), fz = Mathf.Clamp((v[i].z - o.z) / h, 0f, nz - 1.001f);
+				int x = (int)fx, z = (int)fz;
+				float g = Mathf.Lerp(Mathf.Lerp(line[x + z * nx], line[x + 1 + z * nx], fx - x), Mathf.Lerp(line[x + (z + 1) * nx], line[x + 1 + (z + 1) * nx], fx - x), fz - z);
+				float d = v[i].y - g;
+				over.Add(float.IsNaN(d) ? -1f : Mathf.Abs(d) < 0.03f * h ? 0f : d);
+			}
+			var cuts = new Dictionary<long, int>();
+			Func<int, int, int> cut = (a, b) =>
+			{
+				if (a > b) { int t = a; a = b; b = t; }
+				long key = ((long)a << 32) | (uint)b;
+				int c;
+				if (cuts.TryGetValue(key, out c)) return c;
+				float k = over[a] / (over[a] - over[b]);
+				c = v.Count;
+				Vector3 nn = Vector3.Lerp(n[a], n[b], k);
+				v.Add(Vector3.Lerp(v[a], v[b], k)); n.Add(nn.sqrMagnitude > 1e-12f ? nn.normalized : n[a]); u.Add(Vector2.Lerp(u[a], u[b], k)); over.Add(0f);
+				cuts[key] = c;
+				return c;
+			};
+			var lining = new List<int>(); var rim = new List<int>();
+			mesh.GetTriangles(lining, 0); mesh.GetTriangles(rim, 1);
+			var keep = new List<int>(lining.Count);
+			var moved = new List<int>();
+			var hi = new List<int>(4); var lo = new List<int>(4);
+			for (int t = 0; t + 2 < lining.Count; t += 3)
+			{
+				hi.Clear(); lo.Clear();
+				bool anyHi = false, anyLo = false;
+				for (int e = 0; e < 3; e++)
+				{
+					int a = lining[t + e], b = lining[t + (e + 1) % 3];
+					if (over[a] > 0f) { hi.Add(a); anyHi = true; }
+					else if (over[a] < 0f) { lo.Add(a); anyLo = true; }
+					else { hi.Add(a); lo.Add(a); }
+					if ((over[a] > 0f && over[b] < 0f) || (over[a] < 0f && over[b] > 0f)) { int c = cut(a, b); hi.Add(c); lo.Add(c); }
+				}
+				if (!anyHi) { keep.Add(lining[t]); keep.Add(lining[t + 1]); keep.Add(lining[t + 2]); continue; }
+				for (int e = 1; e + 1 < hi.Count; e++) { moved.Add(hi[0]); moved.Add(hi[e]); moved.Add(hi[e + 1]); }
+				if (anyLo) for (int e = 1; e + 1 < lo.Count; e++) { keep.Add(lo[0]); keep.Add(lo[e]); keep.Add(lo[e + 1]); }
+			}
+			if (moved.Count == 0) return;
+			var own = new Dictionary<int, int>();
+			foreach (int i in moved)
+			{
+				int c;
+				if (!own.TryGetValue(i, out c)) { own[i] = c = v.Count; v.Add(v[i]); n.Add(n[i]); u.Add(u[i] * uvScale); }
+				rim.Add(c);
+			}
+			if (v.Count > 65000) mesh.indexFormat = IndexFormat.UInt32;
+			mesh.SetVertices(v); mesh.SetNormals(n); mesh.SetUVs(0, u);
+			mesh.SetTriangles(keep, 0); mesh.SetTriangles(rim, 1);
+			try { mesh.RecalculateTangents(); } catch { } // (a corner without one is drawn black)
 		}
 
 		/// <summary>The rim walls (part 1) take the cave hill skin's texture scale (1/14 per metre, CaveMountain's Quad) instead of the

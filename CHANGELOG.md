@@ -41,6 +41,14 @@ the same fault are fixed with it.
   the hill's rock (meant to close the gap beside the tunnel) could close the tunnel's own opening from the floor up, so
   you could not swim through. Across the opening it now starts at the tunnel's roof. Fixed on Colossus of the Strait,
   Riverfork Delta and The Drowned Gate (and any island with the same fault); islands already in your world are fixed too.
+- **A dug tunnel's mouth matches the ground:** the ground round a tunnel's mouth could show as a flat grey-blue collar
+  instead of the sand, grass or earth beside it (seen on Gannet Cliff). It now has the ground's own texture from the start.
+- **No rock hanging in a den's way in:** on Colossus of the Strait and Wreckers' Cove the hill's rock came down to head
+  height over part of a bear den's opening, as a square notch or thin strips. It now stops at the den's roof.
+- **No jagged edge inside a dug tunnel's mouth:** where the pale rock outside meets the dark rock inside, the border ran in
+  steps and teeth over the roof and walls (seen on Old Mine Islet and Vaporhold). It is now one smooth line.
+- **No rock spike beside a vine-covered mouth:** the hidden box that makes a vine curtain solid was taken for ground, and the
+  hill's rock rose over it (seen on Gannet Cliff).
 - **The Long Voyage, no signal for Balboa or Vasagatan** (reported on 3.6.3): fixed in 3.6.4 (the journal tab's island
   number).
 

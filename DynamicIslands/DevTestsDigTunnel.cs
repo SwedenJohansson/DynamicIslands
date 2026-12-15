@@ -1310,15 +1310,15 @@ namespace DynamicIslands
 			else Log("PASS: dug tunnels " + tuns.Count + ", " + seen + " points over the cut ground, the rock within " + max.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + " m of the ground (" + opening + " in the opening left out)");
 		}
 
-		[ConsoleCommand(name: "CIDigMouthLook", docs: "Dev, in a world: every dug tunnel's mouths within 2000 m look as the ground round them (11-13 mouth fix) - the rim's top on a shader without shine (not Standard: a grey veil), the lining not out in the open in front of a face (a pale slab with a sawtooth edge: under 3% of its area), and each mouth's rim top, pictured, within 14 of the ground beside it in mean colour and at least 0.6 of its sharpness, on its faces no steeper than the ground beside and against the ground beside of its own colour (dig_mouthlook_<n>_<a|f|l>). 'standard': the same baked textures on Standard for the run instead, to compare; 'stdnormal': baked again on Standard with the mixed normal map; 'stdabs': baked again on Standard, the relief shaded in against flat ground; 'relief': baked again in the look before MF1 (11-24), the relief shaded in on legacy diffuse; 'flatlit': the game's look without the normal map. Add 'fastest' to check at Raft's lowest quality level, no shadows")]
+		[ConsoleCommand(name: "CIDigMouthLook", docs: "Dev, in a world: every dug tunnel's mouths within 2000 m look as the ground round them (11-13 mouth fix) - the rim's top on a shader without shine (not Standard: a grey veil), the lining not out in the open in front of a face (a pale slab with a sawtooth edge: under 3% of its area), and each mouth's rim top, pictured, within 14 of the ground beside it in mean colour and at least 0.6 of its sharpness, on its faces no steeper than the ground beside and against the ground beside of its own colour (dig_mouthlook_<n>_<a|f|l>). 'asis': no graphics switch first, the rim tops as first baked, what a player sees (12-15); 'standard': the same baked textures on Standard for the run instead, to compare; 'stdnormal': baked again on Standard with the mixed normal map; 'stdabs': baked again on Standard, the relief shaded in against flat ground; 'relief': baked again in the look before MF1 (11-24), the relief shaded in on legacy diffuse; 'flatlit': the game's look without the normal map. Add 'fastest' to check at Raft's lowest quality level, no shadows")]
 		public static void DigMouthLookCommand(string[] args)
 		{
-			mouthLookFastest = args.Contains("fastest");
-			string a = args.FirstOrDefault(x => x != "fastest") ?? "";
+			mouthLookFastest = args.Contains("fastest"); mouthLookAsIs = args.Contains("asis");
+			string a = args.FirstOrDefault(x => x != "fastest" && x != "asis") ?? "";
 			StartTest(DigMouthLookRoutine(a == "standard" || a == "stdnormal" || a == "stdabs" || a == "relief" || a == "flatlit", a == "stdnormal" ? 1 : a == "stdabs" ? 2 : a == "relief" ? 3 : a == "flatlit" ? 5 : 0));
 		}
 
-		static bool mouthLookFastest;
+		static bool mouthLookFastest, mouthLookAsIs;
 
 		static IEnumerator DigMouthLookRoutine(bool standard, int cmpLook = 0)
 		{
@@ -1330,13 +1330,16 @@ namespace DynamicIslands
 			// player plays at one quality; a top baked under the test run's limit is soft until then)
 			// ('fastest': at Raft's lowest quality level instead, no shadows - after CIGfx low its whole low look, water, effects;
 			// MF1 11-24: a look that drew at Good was gone under CIGfx low)
-			bool gfx = !mouthLookFastest && GfxShotBegin();
+			// ('asis': nothing switched - the tops as they were first baked, the way a player meets them. 12-15: the switch had every
+			// top baked a second time, and the second one drew right where the first was a flat grey patch: the check passed
+			// with the mouth grey as first baked)
+			bool gfx = !mouthLookFastest && !mouthLookAsIs && GfxShotBegin();
 			bool setLow = mouthLookFastest && !gfxLow;
 			int wasLevel = QualitySettings.GetQualityLevel(); ShadowQuality wasShadows = QualitySettings.shadows;
 			if (setLow) { QualitySettings.SetQualityLevel(0, false); QualitySettings.shadows = ShadowQuality.Disable; }
 			yield return new WaitForSecondsRealtime(2.5f);
 			bool ok = true;
-			int n = 0;
+			int n = 0, measured = 0;
 			Shader unlit = Shader.Find("Unlit/Color") ?? Shader.Find("Hidden/Internal-Colored");
 			foreach (DigTunnel t in tuns)
 			{
@@ -1522,6 +1525,7 @@ namespace DynamicIslands
 					float sharp = likeG.Count > 0 ? (float)(sharpT / likeG.Count) : 0f, sharpBy = refG.Count > 0 ? (float)(sharpG / refG.Count) : 0f;
 					bool blurred = sharp < 0.6f * sharpBy;
 					if (worst > 14f || blurred) ok = false;
+					measured++;
 					Log("  " + (worst > 14f || blurred ? "BAD" : "ok") + ": mouth " + n + " at " + at.ToString("F0") + ": rim top " + (inT[0] / cT).ToString("0") + "," + (inT[1] / cT).ToString("0") + "," + (inT[2] / cT).ToString("0")
 						+ " against the ground beside it " + (inG[0] / cG).ToString("0") + "," + (inG[1] / cG).ToString("0") + "," + (inG[2] / cG).ToString("0") + " (" + cT + "/" + cG + " samples): off by " + worst.ToString("0") + "; sharpness " + sharp.ToString("0.0") + " against " + sharpBy.ToString("0.0") + " (" + likeG.Count + "/" + stepT.Count + " top samples as level as the ground, " + slopeG.ToString("0.00") + "; against " + refG.Count + "/" + groundS.Count + " ground samples, " + refBy + ")" + (blurred ? " (blurred)" : ""));
 					n++;
@@ -1531,7 +1535,9 @@ namespace DynamicIslands
 			if (standard) Log("(standard: the rim tops were on Standard for comparison only)");
 			if (setLow) { QualitySettings.SetQualityLevel(wasLevel, false); QualitySettings.shadows = wasShadows; }
 			GfxShotEnd(gfx);
-			if (ok) Log("PASS: dig mouth look - " + n + " mouths of " + tuns.Count + " tunnels");
+			// (12-15: an island sunk away or not drawn gave no samples at any mouth, and that was a PASS)
+			if (measured == 0) Fail("dig mouth look: none of " + n + " mouths could be measured");
+			else if (ok) Log("PASS: dig mouth look - " + measured + " of " + n + " mouths measured, of " + tuns.Count + " tunnels");
 			else Fail("dig mouth look: a mouth's rim or lining stands out (BAD lines)");
 		}
 

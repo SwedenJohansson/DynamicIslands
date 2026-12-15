@@ -1091,7 +1091,8 @@ Raft's own small island, large island and Balboa), peaks, hills and the coast.*
     down to its ground; not under a roof, in the water or beside the cave piece itself). This happens when the island
     loads, so older islands get it too.
     The rock that closes the gap beside an underwater tunnel's end starts at the tunnel's roof across its own opening, so
-    it never shuts the way through (3.6.5).
+    it never shuts the way through (3.6.5). The same goes for a bear den's way in: the hill's rock over it stops at the
+    den's roof, also where the den starts a few metres in from the hill's edge.
     Every cave piece's rock is drawn from outside as well as from inside (Raft draws it from inside only), and the
     island's ground where it runs through a cave's rooms is let down under the room's floor, or cut away where it lies
     wholly inside or runs steeply through (a hole dug down to a tunnel's end): from inside a cave you see only rock - no ground across a room, no sea or sky through a wall. The

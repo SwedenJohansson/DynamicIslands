@@ -515,6 +515,10 @@ namespace DynamicIslands.Editor
 							// (nor a tree: a palm's collider 2.6 m over the terrain was taken for the ground under a lone den's cheek, which
 							// rose with it and stood 2 m over the real ground in front of Ranger's Rest's den, c3z46/c3z53)
 							if (TreeCollider(h.collider)) continue;
+							// (12-15: nor an object's collision box, its whole bounds as one block: a vine curtain's stood 5 m over the slope
+							// beside its tunnel's way in, the hill's corner there went up to it and stuck out of the ground as a dark spike,
+							// Gannet Cliff)
+							if (CollisionBox(h.collider) && CaveTry.F("boxground", 0f) <= 0f) continue;
 							if (h.point.y > gr) { gr = h.point.y; groundBy[i, k] = h.collider.name; }
 						}
 						top[i, k] = roof;
@@ -760,7 +764,7 @@ namespace DynamicIslands.Editor
 			var cut = new bool[nx, nz];
 			Why = new char[nx, nz]; // (tests: what last set each cell, in LastMap)
 			var cutAhead = new bool[nx, nz]; // (cut only for lying out past a mouth over lower hill: a lone den's funnel may still ramp there)
-			OverDug = 0; SkirtsCut = 0; TunnelCaps = 0; CapsOpened = 0; SlitsShut = 0; LoneRoofGap = 0f; LoneSteps = ""; LoneBrows = 0;
+			OverDug = 0; SkirtsCut = 0; TunnelCaps = 0; CapsOpened = 0; DenRoofs = 0; SlitsShut = 0; LoneRoofGap = 0f; LoneSteps = ""; LoneBrows = 0;
 			var sea = new bool[nx, nz];
 			string seaOpt;
 			bool seaCutOn = props.Any(p => p != null && p.TryGetValue(ObjectProps.CaveSeaCut, out seaOpt) && seaOpt == "1");
@@ -1161,7 +1165,7 @@ namespace DynamicIslands.Editor
 				if (asDen >= 0 && caves[asDen] != null) RockAsDen(mr, caves[asDen].gameObject);
 			}
 			DressTunnels();
-			Debug.Log("[CUSTOM ISLANDS] Cave mountain over " + caves.Count + " cave piece(s): " + verts.Count + " points, " + mr.sharedMaterial.name + ", bounds " + mr.bounds.min.ToString("0") + "-" + mr.bounds.max.ToString("0") + (OverDug > 0 ? ", " + OverDug + " cell(s) left open over dug passages" : "") + (SeaCutCells > 0 ? ", " + SeaCutCells + " sea cell(s) cut (cave.seacut)" : "") + (SkirtsCut > 0 ? ", " + SkirtsCut + " skirt strip(s) let down to the edge" : "") + (TunnelCaps > 0 ? ", " + TunnelCaps + " edge strip(s) closed beside a tunnel's way in" : "") + (CapsOpened > 0 ? ", " + CapsOpened + " across a tunnel's own opening kept open to its roof" : "") + (SlitsShut > 0 ? ", " + SlitsShut + " edge strip(s) over a passage sliver drawn whole" : "") + (LonePeaks > 0 ? ", " + LonePeaks + " lone peak(s) let down" : "")
+			Debug.Log("[CUSTOM ISLANDS] Cave mountain over " + caves.Count + " cave piece(s): " + verts.Count + " points, " + mr.sharedMaterial.name + ", bounds " + mr.bounds.min.ToString("0") + "-" + mr.bounds.max.ToString("0") + (OverDug > 0 ? ", " + OverDug + " cell(s) left open over dug passages" : "") + (SeaCutCells > 0 ? ", " + SeaCutCells + " sea cell(s) cut (cave.seacut)" : "") + (SkirtsCut > 0 ? ", " + SkirtsCut + " skirt strip(s) let down to the edge" : "") + (TunnelCaps > 0 ? ", " + TunnelCaps + " edge strip(s) closed beside a tunnel's way in" : "") + (CapsOpened > 0 ? ", " + CapsOpened + " across a tunnel's own opening kept open to its roof" : "") + (DenRoofs > 0 ? ", " + DenRoofs + " face(s) over a den's way in kept up at its roof" : "") + (SlitsShut > 0 ? ", " + SlitsShut + " edge strip(s) over a passage sliver drawn whole" : "") + (LonePeaks > 0 ? ", " + LonePeaks + " lone peak(s) let down" : "")
 				+ (LoneRoofGap > 0f ? ", lone den roof " + LoneRoofGap.ToString("0.0") + " m over its arch's cap" : "") + (LoneSteps != "" ? ", lone den step" + LoneSteps : "") + (LoneBrows > 0 ? ", lone den brow " + LoneBrows + " cell(s)" : "") + (CaveTry.All() != "none" ? ", try " + CaveTry.All() : ""));
 			// (lone dens walled before the hill was built: their walls' outsides drawn as the hill now)
 			foreach (Transform t in caves)
@@ -1532,6 +1536,12 @@ namespace DynamicIslands.Editor
 		/// LoneRun m; right beside the way in it is the arch's height at the mouth and down to the floor LoneEdge m out (a funnel
 		/// opening out to the sand: at the arch's height all along, the way in ran between two straight cut walls, 11-09 r47).</summary>
 		static readonly System.Text.RegularExpressions.Regex TreeName = new System.Text.RegularExpressions.Regex("tree|palm|pine|birch|bush", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+		/// <summary>The one block an object's collision mode gives it (Behaviours.ApplyCollision's CI_Solid); a helper's slab, with nothing to see, is not one.</summary>
+		static bool CollisionBox(Collider c)
+		{
+			Transform t = c.transform.parent;
+			return c.name == "CI_Solid" && c is BoxCollider && t != null && t.GetComponentInChildren<Renderer>(true) != null;
+		}
 		/// <summary>A tree's or bush's collider (its own name or its object's): not ground under the cave hill.</summary>
 		static bool TreeCollider(Collider c)
 		{
@@ -2269,6 +2279,19 @@ namespace DynamicIslands.Editor
 					// bear den's floor at its mouth stands 0.3-0.8 m over the line it was measured on, so the face came down 1.9-2.0 m over
 					// the sand in the doorway and a player stuck under it: The Floelane's and Pendulum Isle's dens; up to 1 m)
 					if (!lone && CaveTry.F("dryheadground", 1f) > 0f) from += Mathf.Clamp(Mathf.Max(g1, g2) + 0.3f - way, 0f, 1f);
+					// (12-15: where the den's passage starts a little further in than half a square - a mouth turned against the grid - not
+					// under its roof there either: the face came down to head height over one half of the way in and to the roof over the
+					// other, a square notch of rock hanging in the arch, Colossus of the Strait's den)
+					if (dry && !lone && CaveTry.F("denroof", 1f) > 0f)
+					{
+						// (DenRoofBack squares in: at 2.5 the first strip of two steps of Wreckers' Cove's mouth, its den 3 squares in, still
+						// hung 16 cm wide from the roof to head height)
+						float inLo, inHi, roof = from;
+						Vector3 mid = (e0 + e) * 0.5f;
+						for (float back = 1f; back <= DenRoofBack; back += 0.5f)
+							if (arch.Passage(mid - n * (Cell * back), floorY, out inLo, out inHi) && inHi > from + 0.05f) { roof = inHi; break; }
+						if (roof > from + 0.05f) { from = roof; DenRoofs++; }
+					}
 					// (a lone den's cheek beside its way in, over no roof of its own - Own unset, so not dry - had no face at all over the
 					// way's floor: the skin's edge hung 1-3 m over the sand at the arch's rim, a pocket under it beside the wall a player
 					// walked into, light showing under the hill - Crane Yard and Hollins Cannery 12-06 player reports, CICaveSeam)
@@ -2332,6 +2355,9 @@ namespace DynamicIslands.Editor
 		[System.ThreadStatic] static int SlitsShut; // (Edge: strips whose passage was only a sliver, drawn whole - log)
 		/// <summary>A passage met in an edge strip with less than this (m) from its floor to its roof is no opening (Edge).</summary>
 		const float SlitShut = 0.6f;
+		/// <summary>How far in from the skin's edge, in squares, a dry den's passage is looked for over its way in (Edge).</summary>
+		const float DenRoofBack = 3.5f;
+		[System.ThreadStatic] static int DenRoofs;// (Edge: faces over a dry den's way in kept up at its roof further in - log)
 		[System.ThreadStatic] static int CapsOpened;// (Edge: cap strips across a tunnel's own opening started at its roof - log)
 		[System.ThreadStatic] static int TunnelCaps;// (Edge: strips closed down to a tunnel's way floor beside it, TunnelBeside - log)
 		[System.ThreadStatic] static Vector3 BandLit; // (Edge: the hill's surface normal at the edge its Bands are under)
