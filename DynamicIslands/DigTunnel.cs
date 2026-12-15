@@ -799,6 +799,7 @@ namespace DynamicIslands.Editor
 				// (11-13: the lining's floor at the foot of each mouth lay out under the open sky, in full sun - a pale grey lip
 				// and ring of Raft's rock round the opening, brightest at its foot, on Cinderfall's dark ash: those faces wear the
 				// ground's look too, as the ground running in)
+				if (CaveTry.F("lipcut", 1f) > 0f) lining = CutLip(verts, norms, uvs, tans, lining, at, land, cut);
 				bool[] lip = OpenLining(verts, lining, rim, at, land, cut, norms);
 				var linCopy = new Dictionary<int, int>();
 				var keep = new List<int>(lining.Count);
@@ -889,6 +890,70 @@ namespace DynamicIslands.Editor
 		/// <summary>How far under the ground (m) the lining's floor at a mouth still takes the ground's look (OpenLining).</summary>
 		const float LipDepth = 2f;
 
+		/// <summary>The lining's faces cut in two along the border of what OpenLining gives the ground's look (LipDepth, turned
+		/// up, beside the cut cells): taken whole, the border ran in teeth as large as the faces down a ramp's side (12-15).</summary>
+		static List<int> CutLip(List<Vector3> verts, List<Vector3> norms, List<Vector2> uvs, List<Vector4> tans, List<int> lining, Transform at, Terrain land, List<Vector2> cut)
+		{
+			if (land == null || land.terrainData == null || cut == null || cut.Count == 0 || at == null || norms.Count != verts.Count || uvs.Count != verts.Count) return lining;
+			float cell = 0.5f * land.terrainData.size.x / Mathf.Max(1, land.terrainData.holesResolution);
+			var inside = new Dictionary<int, float>();
+			// (over 0: inside the border; metres, near enough)
+			Func<int, float> at0 = i =>
+			{
+				float f;
+				if (inside.TryGetValue(i, out f)) return f;
+				Vector3 w = at.TransformPoint(verts[i]);
+				f = Mathf.Min(w.y - GroundY(land, w) + LipDepth, at.TransformDirection(norms[i]).normalized.y - 0.2f);
+				if (f > -LipDepth)
+				{
+					float near = float.MaxValue;
+					foreach (Vector2 q in cut)
+					{
+						float dx = Mathf.Max(0f, Mathf.Abs(w.x - q.x) - cell), dz = Mathf.Max(0f, Mathf.Abs(w.z - q.y) - cell);
+						near = Mathf.Min(near, dx * dx + dz * dz);
+					}
+					f = Mathf.Min(f, 0.75f - Mathf.Sqrt(near));
+				}
+				if (Mathf.Abs(f) < 0.01f) f = 0f;
+				return inside[i] = f;
+			};
+			var cuts = new Dictionary<long, int>();
+			Func<int, int, int> split = (a, b) =>
+			{
+				if (a > b) { int t = a; a = b; b = t; }
+				long key = ((long)a << 32) | (uint)b;
+				int c;
+				if (cuts.TryGetValue(key, out c)) return c;
+				float k = at0(a) / (at0(a) - at0(b));
+				c = verts.Count;
+				Vector3 nn = Vector3.Lerp(norms[a], norms[b], k);
+				verts.Add(Vector3.Lerp(verts[a], verts[b], k)); norms.Add(nn.sqrMagnitude > 1e-12f ? nn.normalized : norms[a]); uvs.Add(Vector2.Lerp(uvs[a], uvs[b], k));
+				if (tans.Count > 0) { Vector4 tt = Vector4.Lerp(tans[a], tans[b], k); tt.w = tans[a].w; tans.Add(tt); }
+				inside[c] = 0f;
+				return cuts[key] = c;
+			};
+			var all = new List<int>(lining.Count);
+			var hi = new List<int>(4); var lo = new List<int>(4);
+			for (int t = 0; t + 2 < lining.Count; t += 3)
+			{
+				hi.Clear(); lo.Clear();
+				bool anyHi = false, anyLo = false;
+				for (int e = 0; e < 3; e++)
+				{
+					int a = lining[t + e], b = lining[t + (e + 1) % 3];
+					float fa = at0(a), fb = at0(b);
+					if (fa >= 0f) hi.Add(a);
+					if (fa <= 0f) lo.Add(a);
+					if (fa > 0f) anyHi = true; else if (fa < 0f) anyLo = true;
+					if ((fa > 0f && fb < 0f) || (fa < 0f && fb > 0f)) { int c = split(a, b); hi.Add(c); lo.Add(c); }
+				}
+				if (!anyHi || !anyLo) { all.Add(lining[t]); all.Add(lining[t + 1]); all.Add(lining[t + 2]); continue; }
+				for (int e = 1; e + 1 < hi.Count; e++) { all.Add(hi[0]); all.Add(hi[e]); all.Add(hi[e + 1]); }
+				for (int e = 1; e + 1 < lo.Count; e++) { all.Add(lo[0]); all.Add(lo[e]); all.Add(lo[e + 1]); }
+			}
+			return all;
+		}
+
 		/// <summary>Which of the lining's faces (part 0, by face) lie at the foot of a mouth under the open sky: over or round
 		/// the ground's cut cells (cut: their centres, world x and z), turned up, at most LipDepth under the ground there, and
 		/// with nothing of the tunnel's own (lining or rim) over them - the floor running out of the opening, in full sun.</summary>
@@ -925,7 +990,11 @@ namespace DynamicIslands.Editor
 				Vector3 n = norms.Count == verts.Count ? at.TransformDirection(norms[lining[i]] + norms[lining[i + 1]] + norms[lining[i + 2]]).normalized : Vector3.up;
 				if (n.y < 0.2f || mid.y < GroundY(land, mid) - LipDepth) continue;
 				bool inCut = false;
-				foreach (Vector2 q in cut) if (Mathf.Abs(mid.x - q.x) <= half && Mathf.Abs(mid.z - q.y) <= half) { inCut = true; break; }
+				foreach (Vector2 q in cut)
+				{
+					float dx = Mathf.Max(0f, Mathf.Abs(mid.x - q.x) - half + 0.75f), dz = Mathf.Max(0f, Mathf.Abs(mid.z - q.y) - half + 0.75f);
+					if (dx * dx + dz * dz <= 0.75f * 0.75f) { inCut = true; break; }
+				}
 				if (!inCut) continue;
 				// (nothing of the tunnel over it: the look straight up meets none of its faces)
 				bool covered = false;
@@ -2183,7 +2252,14 @@ namespace DynamicIslands.Editor
 			Mesh mesh = RockNets.Build("DigTunnelRock", field, nx, ny, nz, o, h, (air, rock) => outer[air] ? -1 : passage[air] ? 0 : 1, 2, 2, null, 1f / 6f, out tri);
 			Triangles = tri;
 			RimTextureScale(mesh, 1, 6f / 14f);
-			if (byLine) { CutLining(mesh, Smoothed(Smoothed(groundAt, nx, nz), nx, nz), nx, nz, o, h, 6f / 14f); Triangles = (int)((mesh.GetIndexCount(0) + mesh.GetIndexCount(1)) / 3); }
+			if (byLine)
+			{
+				float[] line = Smoothed(Smoothed(groundAt, nx, nz), nx, nz);
+				float drop = CaveTry.F("linedrop", 0.7f) / sY;
+				for (int i = 0; i < line.Length; i++) line[i] -= drop;
+				CutLining(mesh, line, nx, nz, o, h, 6f / 14f);
+				Triangles = (int)((mesh.GetIndexCount(0) + mesh.GetIndexCount(1)) / 3);
+			}
 			return mesh;
 		}
 
@@ -2254,7 +2330,7 @@ namespace DynamicIslands.Editor
 				int x = (int)fx, z = (int)fz;
 				float g = Mathf.Lerp(Mathf.Lerp(line[x + z * nx], line[x + 1 + z * nx], fx - x), Mathf.Lerp(line[x + (z + 1) * nx], line[x + 1 + (z + 1) * nx], fx - x), fz - z);
 				float d = v[i].y - g;
-				over.Add(float.IsNaN(d) ? -1f : Mathf.Abs(d) < 0.03f * h ? 0f : d);
+				over.Add(float.IsNaN(d) ? float.NaN : Mathf.Abs(d) < 0.03f * h ? 0f : d);
 			}
 			var cuts = new Dictionary<long, int>();
 			Func<int, int, int> cut = (a, b) =>
@@ -2272,36 +2348,50 @@ namespace DynamicIslands.Editor
 			};
 			var lining = new List<int>(); var rim = new List<int>();
 			mesh.GetTriangles(lining, 0); mesh.GetTriangles(rim, 1);
-			var keep = new List<int>(lining.Count);
-			var moved = new List<int>();
+			var keep = new List<int>(lining.Count); var keepRim = new List<int>(rim.Count);
+			var moved = new List<int>(); var sunk = new List<int>();
 			var hi = new List<int>(4); var lo = new List<int>(4);
-			for (int t = 0; t + 2 < lining.Count; t += 3)
+			// (and the rim under the line to the lining: the ground's look ran down into the passage in teeth beside a ramp's
+			// mouth, where the faces' air was the open air's and not the passage's)
+			bool both = CaveTry.F("rimline", 1f) > 0f;
+			if (!both) keepRim.AddRange(rim);
+			for (int part = 0; part < (both ? 2 : 1); part++)
+			{
+			List<int> from = part == 0 ? lining : rim, above = part == 0 ? moved : keepRim, below = part == 0 ? keep : sunk;
+			for (int t = 0; t + 2 < from.Count; t += 3)
 			{
 				hi.Clear(); lo.Clear();
 				bool anyHi = false, anyLo = false;
+				// (no line there, away from the passage: as it was)
+				if (float.IsNaN(over[from[t]] + over[from[t + 1]] + over[from[t + 2]])) { List<int> was = part == 0 ? keep : keepRim; was.Add(from[t]); was.Add(from[t + 1]); was.Add(from[t + 2]); continue; }
 				for (int e = 0; e < 3; e++)
 				{
-					int a = lining[t + e], b = lining[t + (e + 1) % 3];
+					int a = from[t + e], b = from[t + (e + 1) % 3];
 					if (over[a] > 0f) { hi.Add(a); anyHi = true; }
 					else if (over[a] < 0f) { lo.Add(a); anyLo = true; }
 					else { hi.Add(a); lo.Add(a); }
 					if ((over[a] > 0f && over[b] < 0f) || (over[a] < 0f && over[b] > 0f)) { int c = cut(a, b); hi.Add(c); lo.Add(c); }
 				}
-				if (!anyHi) { keep.Add(lining[t]); keep.Add(lining[t + 1]); keep.Add(lining[t + 2]); continue; }
-				for (int e = 1; e + 1 < hi.Count; e++) { moved.Add(hi[0]); moved.Add(hi[e]); moved.Add(hi[e + 1]); }
-				if (anyLo) for (int e = 1; e + 1 < lo.Count; e++) { keep.Add(lo[0]); keep.Add(lo[e]); keep.Add(lo[e + 1]); }
+				if (!anyHi && !anyLo) { List<int> to = part == 0 ? below : above; to.Add(from[t]); to.Add(from[t + 1]); to.Add(from[t + 2]); continue; }
+				if (anyHi) for (int e = 1; e + 1 < hi.Count; e++) { above.Add(hi[0]); above.Add(hi[e]); above.Add(hi[e + 1]); }
+				if (anyLo) for (int e = 1; e + 1 < lo.Count; e++) { below.Add(lo[0]); below.Add(lo[e]); below.Add(lo[e + 1]); }
 			}
-			if (moved.Count == 0) return;
-			var own = new Dictionary<int, int>();
-			foreach (int i in moved)
+			}
+			if (moved.Count == 0 && sunk.Count == 0) return;
+			for (int part = 0; part < 2; part++)
 			{
-				int c;
-				if (!own.TryGetValue(i, out c)) { own[i] = c = v.Count; v.Add(v[i]); n.Add(n[i]); u.Add(u[i] * uvScale); }
-				rim.Add(c);
+				var own = new Dictionary<int, int>();
+				float to = part == 0 ? uvScale : 1f / uvScale;
+				foreach (int i in part == 0 ? moved : sunk)
+				{
+					int c;
+					if (!own.TryGetValue(i, out c)) { own[i] = c = v.Count; v.Add(v[i]); n.Add(n[i]); u.Add(u[i] * to); }
+					(part == 0 ? keepRim : keep).Add(c);
+				}
 			}
 			if (v.Count > 65000) mesh.indexFormat = IndexFormat.UInt32;
 			mesh.SetVertices(v); mesh.SetNormals(n); mesh.SetUVs(0, u);
-			mesh.SetTriangles(keep, 0); mesh.SetTriangles(rim, 1);
+			mesh.SetTriangles(keep, 0); mesh.SetTriangles(keepRim, 1);
 			try { mesh.RecalculateTangents(); } catch { } // (a corner without one is drawn black)
 		}
 

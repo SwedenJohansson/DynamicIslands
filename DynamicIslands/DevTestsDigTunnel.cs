@@ -239,6 +239,37 @@ namespace DynamicIslands
 			return through;
 		}
 
+		/// <summary>Part of a CameraShot's picture (u, v from its top left) as letters: T the ground, L the tunnel's lining, R its
+		/// rim (the ground's look), o another thing, . nothing; then the same spots' height over the ground in decimetres.</summary>
+		static void LookMap(DigTunnel dt, Terrain land, Vector3 from, Vector3 at, float u0, float v0, float u1, float v1)
+		{
+			Quaternion q = Quaternion.LookRotation(at - from);
+			float tan = Mathf.Tan(30f * Mathf.Deg2Rad);
+			for (int j = 0; j < 16; j++)
+			{
+				string line = "", hs = "";
+				for (int i = 0; i < 24; i++)
+				{
+					float u = Mathf.Lerp(u0, u1, i / 23f), v = Mathf.Lerp(v0, v1, j / 15f);
+					Vector3 d = q * new Vector3((u * 2f - 1f) * tan * 16f / 9f, (1f - v * 2f) * tan, 1f);
+					RaycastHit hit;
+					if (!Physics.Raycast(from, d, out hit, 200f, ~0, QueryTriggerInteraction.Ignore)) { line += "."; hs += "  ."; continue; }
+					MeshCollider mc = hit.collider as MeshCollider;
+					if (hit.collider is TerrainCollider) line += "T";
+					else if (IsDigRock(hit.collider) && mc != null && mc.sharedMesh != null && hit.triangleIndex >= 0)
+					{
+						Mesh m = mc.sharedMesh;
+						int part = 0;
+						while (part + 1 < m.subMeshCount && hit.triangleIndex * 3 >= m.GetSubMesh(part).indexStart + m.GetSubMesh(part).indexCount) part++;
+						line += part == 0 ? "L" : "R";
+					}
+					else line += "o";
+					hs += " " + Mathf.Clamp(Mathf.RoundToInt((hit.point.y - land.SampleHeight(hit.point) - land.transform.position.y) * 10f), -99, 99).ToString().PadLeft(2);
+				}
+				Log("  look " + line + " " + hs);
+			}
+		}
+
 		/// <summary>The rim's look: its columns, the ground texture on its top, the rock's shader and what it takes.</summary>
 		static string RimLook(DigTunnel t)
 		{
@@ -689,6 +720,7 @@ namespace DynamicIslands
 						int leaks = DigLeaks(dt, t, deyes, seen, out under);
 						Check(ref ok, leaks == 0 && under == 0, "the ramp from inside (" + deyes.Count + " places): " + leaks + " looks out through the rock, " + under + " to the ground from below" + (seen.Count > 0 ? ": " + string.Join("; ", seen.Take(6).ToArray()) : ""));
 						yield return CameraShot(top + Vector3.left * 9f + Vector3.forward * 4f + Vector3.up * 5f, top + Vector3.right * 4f, "digtunnel_down_top");
+						LookMap(dt, t, top + Vector3.left * 9f + Vector3.forward * 4f + Vector3.up * 5f, top + Vector3.right * 4f, 0.46f, 0.42f, 0.58f, 0.60f);
 						yield return CameraShot(dl[dl.Count - 1] + Vector3.down * 0.3f, dl[0], "digtunnel_down_inside");
 					}
 					if (dt != null) { CommandUndoRedo.UndoRedoManager.Undo(); yield return null; }

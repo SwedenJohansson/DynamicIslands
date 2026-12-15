@@ -46,7 +46,8 @@ the same fault are fixed with it.
 - **No rock hanging in a den's way in:** on Colossus of the Strait and Wreckers' Cove the hill's rock came down to head
   height over part of a bear den's opening, as a square notch or thin strips. It now stops at the den's roof.
 - **No jagged edge inside a dug tunnel's mouth:** where the pale rock outside meets the dark rock inside, the border ran in
-  steps and teeth over the roof and walls (seen on Old Mine Islet and Vaporhold). It is now one smooth line.
+  steps and teeth over the roof and walls (seen on Old Mine Islet and Vaporhold). It is now one smooth line. Beside a ramp
+  going down, the grass ran into the passage in the same kind of teeth; that border is cut smooth too.
 - **No rock spike beside a vine-covered mouth:** the hidden box that makes a vine curtain solid was taken for ground, and the
   hill's rock rose over it (seen on Gannet Cliff).
 - **The Long Voyage, no signal for Balboa or Vasagatan** (reported on 3.6.3): fixed in 3.6.4 (the journal tab's island
