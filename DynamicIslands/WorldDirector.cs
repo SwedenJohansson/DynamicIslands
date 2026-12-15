@@ -31,7 +31,7 @@ namespace DynamicIslands.Editor
 	{
 		public const string Self = "self";
 		public static readonly string[] WhatKinds = { "island", "type", "pool", "oneof" };
-		public static readonly string[] WhenKinds = { "start", "km", "day", "quest", "step", "zone", "visit", "rule", "signal" };
+		public static readonly string[] WhenKinds = { "start", "km", "day", "quest", "step", "zone", "visit", "rule", "signal", "later" };
 		public static readonly string[] WhereKinds = { "ahead", "near", "receiver", "sailing" };
 		public static readonly string[] DoneKinds = { "", "quest", "visit", "step", "zone", "signal", "note" };
 		/// <summary>Raft's notebook has ten tab colours (sprites NoteBook_Thumbnail_1..10); 0 = one chosen by the island's place.</summary>
@@ -134,6 +134,7 @@ namespace DynamicIslands.Editor
 			{
 				case "start": when = "start"; break;
 				case "km": case "day": when = When + ":" + Part(WhenArg) + (Again ? ":again" : ""); break;
+				case "later": when = "later:" + Part(WhenArg); break;
 				case "step": case "zone": case "signal": when = When + ":" + Part(WhenRef.Length > 0 ? WhenRef : Self) + ":" + Text(WhenArg); break;
 				// ("quest:<island>:2" - the island's second quest, ROADMAP LM4; the main quest without a number, as before)
 				case "quest": when = "quest:" + Part(WhenRef.Length > 0 ? WhenRef : Self) + (WhenArg.Trim().Length > 0 ? ":" + Text(WhenArg) : ""); break; // (a zone may be called "cave:1": the reading joins what comes after the island again)
@@ -174,6 +175,7 @@ namespace DynamicIslands.Editor
 				r.WhenArg = when.Length > 1 ? when[1] : "0";
 				r.Again = when.Length > 2 && when[2].Equals("again", StringComparison.OrdinalIgnoreCase);
 			}
+			else if (r.When == "later") r.WhenArg = when.Length > 1 ? when[1] : "1";
 			else if (r.When != "start")
 			{
 				r.WhenRef = when.Length > 1 ? when[1] : "";
@@ -261,6 +263,7 @@ namespace DynamicIslands.Editor
 				case "start": return "When the world starts";
 				case "km": return "After sailing " + WhenArg + " km" + (Again ? " (and again every " + WhenArg + " km until players are done with it)" : "");
 				case "day": return "On day " + WhenArg + (Again ? " (and again every " + WhenArg + " days until players are done with it)" : "");
+				case "later": return WhenArg + " day(s) after the story island before it is done";
 				case "quest": return "When " + (WhenArg.Trim().Length > 0 && WhenArg.Trim() != "1" ? "quest " + WhenArg.Trim() : "the quest") + " of " + RefName(WhenRef) + " is done";
 				case "step": return "When " + WhenArg + " step(s) of the quest of " + RefName(WhenRef) + " are done";
 				case "zone": return "When zone '" + WhenArg + "' of " + RefName(WhenRef) + " fires";
@@ -459,6 +462,7 @@ namespace DynamicIslands.Editor
 #   what:  island:<saved island>   type:<map type>   pool   oneof:<island>, <island>, ...
 #   when:  start   km:<km sailed>   day:<day>   quest:<ref>   step:<ref>:<steps done>
 #          zone:<ref>:<zone name>   signal:<ref>:<signal name>   visit:<ref>   rule:<rule id>
+#          later:<days>   later:<from>-<to>   (main story: so many days after the story island before it is done)
 #          km:<n>:again   day:<n>:again   (again until done: back every <n> km / days until reached and its quest done)
 #   where: ahead:<metres>   near:<ref>:<metres>:<direction>   (any, north, north-east, east, ... or degrees)
 #          receiver:<metres>   (its own frequency on Raft's Receiver: it comes when a player tunes to it)
@@ -1381,6 +1385,8 @@ namespace DynamicIslands.Editor
 				case "start": return true;
 				case "km": return Sailed >= Number(r.WhenArg) * 1000f;
 				case "day": return Today >= Number(r.WhenArg);
+				// (main story only: the checks of the rest never come here with an unlocked step)
+				case "later": return r.InStory && StoryChain.LaterIsHere(r);
 				case "rule":
 					// (a Receiver, sailing or story rule is StoryChain's: done once its island came - it never enters Done)
 					if (Done.Contains(r.WhenRef) || StoryChain.Brought.Contains(r.WhenRef)) return true;

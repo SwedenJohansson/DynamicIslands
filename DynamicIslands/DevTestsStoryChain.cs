@@ -118,6 +118,69 @@ namespace DynamicIslands
 		[ConsoleCommand(name: "CIStoryChainWorld", docs: "Dev, world (host): a plan's story chain in a world, through Raft's own calls - Balboa left out and a sandbar on its own Receiver frequency after Vasagatan: the Receiver's note unlocks the Radio Tower, its note Vasagatan, Vasagatan's the sandbar (not Balboa: its frequency leads nowhere) with a banner, a journal page and the number on the note; Raft's frequency list keeps the mod's through a save's restore; the Receiver tuned to it (ChunkManager.AddChunkPointForcibly) brings the island once; players reaching it unlock Caravan Town with a banner; Caravan's note Tangaroa; the world file's lines give the same chain back. What the world had is put back after")]
 		public static void StoryChainWorldCommand() { StartTest(StoryChainWorldRoutine()); }
 
+		[ConsoleCommand(name: "CIStoryLater", docs: "Dev, world (host, 'CI ...'): WHEN later:N - a main story island that comes so many days after the one before is done: not before, no notebook tab or number until then, the day kept in the world file, a range the same in a world, the plan Check's words")]
+		public static void StoryLaterCommand()
+		{
+			if (!LoadSceneManager.IsGameSceneLoaded || !Raft_Network.IsHost) { Fail("story later: host, in a world"); return; }
+			bool ok = true;
+			int f, t;
+			Check(ref ok, StoryChain.LaterDays("10", out f, out t) && f == 10 && t == 10 && StoryChain.LaterDays("10-20", out f, out t) && f == 10 && t == 20, "10 and 10-20 days read");
+			Check(ref ok, new[] { "", "x", "-3", "20-10", "1-2-3", "2.5" }.All(x => !StoryChain.LaterDays(x, out f, out t)), "other texts aren't days");
+			const string line = "b | type:sandbar | later:2 | receiver:400 | Two days on. | Later isle | after:a | visit";
+			IntroRule r = IntroRule.Parse(line);
+			Check(ref ok, r != null && r.When == "later" && r.WhenArg == "2" && r.ToLine() == line, "the rule line read and written: " + (r != null ? r.ToLine() : "null"));
+			string head = "story = off\nrule = a | type:sandbar | start | receiver:400 | One. | First isle | first | visit\nrule = ";
+			Check(ref ok, !PlanChecker.Check(WorldPlan.Parse("CI later", head + line), false, false).Any(x => x.Field == "whenarg" || x.Field == "when"), "the Check has nothing on a good one");
+			Check(ref ok, PlanChecker.Check(WorldPlan.Parse("CI later", head + line.Replace("later:2", "later:soon")), false, false).Any(x => x.Level == PlanChecker.Level.Problem && x.Field == "whenarg"), "no number: a problem");
+			Check(ref ok, PlanChecker.Check(WorldPlan.Parse("CI later", head + "b | type:sandbar | later:2 | ahead:400 | | "), false, false).Any(x => x.Level == PlanChecker.Level.Problem && x.Field == "when"), "not in the main story: a problem");
+
+			List<string> before = StoryChain.WriteLines().ToList();
+			var types = NoteBook.unlockedChunkPointType.ToList();
+			RecieverFrequency[] freqs = RecieverFrequency.AllFrequencies != null ? RecieverFrequency.AllFrequencies.ToArray() : null;
+			var pages = StoryBook.Pages.ToList();
+			int day = WorldManager.DayCounter;
+			Action<List<string>> read = lines => { StoryChain.Reset(); foreach (string l in lines) { int eq = l.IndexOf('='); StoryChain.ReadLine(l.Substring(1, eq - 1), l.Substring(eq + 1)); } StoryChain.OnWorldRead(); };
+			try
+			{
+				StoryChain.Reset();
+				StoryChain.FromPlan(WorldPlan.Parse("CI later", head + line));
+				StoryChain.Tick();
+				WorldManager.DayCounter = day + 5;
+				StoryChain.Tick();
+				Check(ref ok, StoryChain.Fired.Contains("a") && !StoryChain.Fired.Contains("b"), "five days on with the first island not done: the second waits");
+				StoryChain.MarkDone("rule:a");
+				StoryChain.Tick();
+				Check(ref ok, StoryChain.Unlocked.Contains("rule:b") && !StoryChain.Fired.Contains("b") && StoryChain.OwnFrequencyText((ChunkPointType)StoryChain.TypeOfRule("b")) != StoryChain.FrequencyOf("b"), "the first done: the second's turn, but it isn't here yet");
+				List<string> saved = StoryChain.WriteLines().ToList();
+				Check(ref ok, saved.Contains("@storylater=b:" + (day + 7)), "its day is in the world file: " + saved.FirstOrDefault(x => x.StartsWith("@storylater")));
+				WorldManager.DayCounter = day + 6;
+				read(saved);
+				StoryChain.Tick();
+				Check(ref ok, !StoryChain.Fired.Contains("b") && StoryChain.WriteLines().Contains("@storylater=b:" + (day + 7)), "loaded the day after: the same day kept, still waiting");
+				WorldManager.DayCounter = day + 7;
+				StoryChain.Tick();
+				Check(ref ok, StoryChain.Fired.Contains("b") && StoryChain.LastBanner != null && StoryChain.LastBanner.Contains(StoryChain.FrequencyOf("b")), "two days after: its number in a banner: " + StoryChain.LastBanner);
+
+				StoryChain.Reset();
+				StoryChain.FromPlan(WorldPlan.Parse("CI later", head + line.Replace("later:2", "later:10-20")));
+				StoryChain.Tick(); StoryChain.MarkDone("rule:a"); StoryChain.Tick();
+				string l1 = StoryChain.WriteLines().FirstOrDefault(x => x.StartsWith("@storylater="));
+				int at = l1 != null ? int.Parse(l1.Substring(l1.LastIndexOf(':') + 1)) - WorldManager.DayCounter : -1;
+				Check(ref ok, at >= 10 && at <= 20, "10-20: in " + at + " days");
+			}
+			finally
+			{
+				WorldManager.DayCounter = day;
+				read(before);
+				NoteBook.unlockedChunkPointType.Clear(); NoteBook.unlockedChunkPointType.AddRange(types);
+				if (freqs != null) RecieverFrequency.AllFrequencies = freqs;
+				StoryChain.OnWorldRead();
+				StoryBook.Pages.Clear(); foreach (StoryBook.Page pg in pages) StoryBook.Pages.Add(pg);
+				IslandWorldState.Save();
+			}
+			if (ok) Log("PASS: story islands that come days later"); else Fail("story islands that come days later");
+		}
+
 		static List<ChunkPointType> ChainTypes() { return NoteBook.unlockedChunkPointType.Where(t => Chain.Contains(t) || (int)t >= StoryChain.ModTypeBase).ToList(); }
 
 		static string Names(IEnumerable<ChunkPointType> types) { return string.Join(",", types.Select(t => (int)t >= StoryChain.ModTypeBase ? "#" + (int)t : StoryOrder.Name(t)).ToArray()); }

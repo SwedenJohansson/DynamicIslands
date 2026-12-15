@@ -969,6 +969,12 @@ namespace DynamicIslands.Editor
 				else if (r.Again && float.TryParse(r.WhenArg, NumberStyles.Float, CultureInfo.InvariantCulture, out num) && num < 1f)
 					c.Add(i, Level.Tip, R(c, i) + " comes again until done every " + (r.When == "km" ? "km" : "day") + " (its number is below 1).", "WHEN: type a number of 1 or more for a longer wait between returns.", "whenarg");
 			}
+			if (r.When == "later")
+			{
+				int from, to;
+				if (!r.InStory) c.Add(i, Level.Problem, R(c, i) + " waits for days after the story island before it, but isn't in the main story: it never comes.", "STORY: put it in the main story after an island; or in WHEN pick \"On a day\".", "when");
+				if (!StoryChain.LaterDays(r.WhenArg, out from, out to)) c.Add(i, Level.Problem, R(c, i) + " waits for a number of days but has none (\"" + r.WhenArg + "\").", "WHEN: type the days, e.g. 10 or 10-20.", "whenarg");
+			}
 			if (r.When == "step" && (!int.TryParse(r.WhenArg, out int n) || n < 1))
 				c.Add(i, Level.Problem, R(c, i) + " waits for quest steps (of " + (r.WhenRef.Length > 0 ? "island '" + r.WhenRef + "'" : "an island") + ") but the number of steps (\"" + r.WhenArg + "\") isn't a number from 1 up.", "WHEN: type how many quest steps players must finish, e.g. 2, in the step box.", "whenarg");
 			if (r.When == "rule")

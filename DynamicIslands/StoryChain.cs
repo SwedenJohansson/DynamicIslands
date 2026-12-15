@@ -474,6 +474,49 @@ namespace DynamicIslands.Editor
 			Changed();
 		}
 
+		/// <summary>The day a "later:N" rule's island comes, by rule id (saved: @storylater), set when its step is first waited for.</summary>
+		static readonly Dictionary<string, int> later = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+
+		/// <summary>
+		/// Host: a "later:10" / "later:10-20" rule's day has come - counted from the day the story island before it was done
+		/// (Tick asks only once the rule's step is unlocked). A range is the same number of days for the rule in this world.
+		/// </summary>
+		internal static bool LaterIsHere(IntroRule r)
+		{
+			int day;
+			if (!later.TryGetValue(r.Id, out day))
+			{
+				int from, to;
+				if (!LaterDays(r.WhenArg, out from, out to)) from = to = 0;
+				day = WorldDirector.Today + from + (to > from ? new System.Random(StableHash(r.Id + IslandWorldState.WorldKey)).Next(to - from + 1) : 0);
+				later[r.Id] = day;
+				dirty = true;
+				Log("Rule '" + r.Id + "' comes on day " + day + " (today is " + WorldDirector.Today + ")");
+			}
+			return WorldDirector.Today >= day;
+		}
+
+		/// <summary>" (now)", or for a "later:N" island still waiting for its day " (in N days)".</summary>
+		internal static string NowText(string step)
+		{
+			IntroRule r = IsRaft(step) ? null : RuleOf(RuleIdOf(step));
+			if (r == null || r.When != "later" || Fired.Contains(r.Id)) return " (now)";
+			int day;
+			if (!later.TryGetValue(r.Id, out day)) return " (in some days)"; // (a joining player isn't told the day)
+			int left = Math.Max(1, day - WorldDirector.Today);
+			return " (in " + left + (left == 1 ? " day)" : " days)");
+		}
+
+		/// <summary>"10" or "10-20" days.</summary>
+		internal static bool LaterDays(string text, out int from, out int to)
+		{
+			string[] p = (text ?? "").Split('-');
+			to = 0;
+			if (!int.TryParse(p[0].Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out from) || p.Length > 2) return false;
+			to = from;
+			return p.Length == 1 || int.TryParse(p[1].Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out to) && to >= from;
+		}
+
 		/// <summary>A rule by chance comes up 0.3 to 1.8 km of sailing from now (the same distance for the rule in this world).</summary>
 		static void DueFromNow(IntroRule r)
 		{
@@ -842,6 +885,7 @@ namespace DynamicIslands.Editor
 			Rules.Clear();
 			Frequencies.Clear();
 			Unlocked.Clear(); Done.Clear(); Fired.Clear(); Brought.Clear();
+			later.Clear();
 			due.Clear(); retryAt.Clear(); warned.Clear(); noRoom.Clear(); PlayingWithoutMissing = false; PlayingWithoutSince = 0f;
 			// (the last world's: a rule of the same id in the next world gave up after one failure; bughunt 10-30)
 			failedMaking.Clear(); Moved.Clear(); tunedAt.Clear(); tuneSeen.Clear(); answerFirst.Clear();
@@ -892,6 +936,14 @@ namespace DynamicIslands.Editor
 				case "storydone": ReadSet(Done, value); return true;
 				case "storyfired": ReadSet(Fired, value); return true;
 				case "storybrought": ReadSet(Brought, value); return true;
+				case "storylater":
+					foreach (string p in value.Split(','))
+					{
+						int c = p.LastIndexOf(':');
+						int d;
+						if (c > 0 && int.TryParse(p.Substring(c + 1), NumberStyles.Integer, CultureInfo.InvariantCulture, out d)) later[p.Substring(0, c)] = d;
+					}
+					return true;
 				case "storydue":
 					foreach (string p in value.Split(','))
 					{
@@ -921,6 +973,7 @@ namespace DynamicIslands.Editor
 			if (Done.Count > 0) yield return "@storydone=" + string.Join(",", Done.ToArray());
 			if (Fired.Count > 0) yield return "@storyfired=" + string.Join(",", Fired.ToArray());
 			if (Brought.Count > 0) yield return "@storybrought=" + string.Join(",", Brought.ToArray());
+			if (later.Count > 0) yield return "@storylater=" + string.Join(",", later.Select(kv => kv.Key + ":" + kv.Value.ToString(CultureInfo.InvariantCulture)).ToArray());
 			if (due.Count > 0) yield return "@storydue=" + string.Join(",", due.Select(kv => kv.Key + ":" + kv.Value.ToString("F0", CultureInfo.InvariantCulture)).ToArray());
 		}
 

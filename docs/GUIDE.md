@@ -3167,6 +3167,7 @@ before: old plans load and play as they did.
 | **When the world starts** | - | as soon as the world starts |
 | **After sailing a distance** | km | when the raft has sailed that far in this world |
 | **On a day** | a day | on that in-game day |
+| **Days after the island before** | days (`10`, or `10-20`) | that many in-game days after the story island before it is done; with two numbers the world picks a day between them. Only for islands in the main story ([Story](#73-a-rule-card-part-by-part)). Until that day the questbook shows no tab for it, so let the island before tell the players that more is coming |
 
 **Again until done.** **After sailing a distance** and **On a day** have a tick box after the number. Ticked, the island
 comes back ahead of the raft every N days (or N km sailed) after the players were last near it, N being the rule's
@@ -3367,7 +3368,7 @@ rule = id | what | when | where | message | Receiver name
 | Part | Written as |
 |---|---|
 | what | `island:<saved island>`, `type:<map type>`, `pool`, `oneof:<island>, <island>, ...` |
-| when | `start`, `km:<km>`, `day:<day>` (`km:<km>:again`, `day:<day>:again` = again until done, [7.4](#74-everything-a-rule-can-do)), `quest:<island>` (`quest:<island>:2` for its quest 2), `step:<island>:<steps>`, `zone:<island>:<zone>`, `visit:<island>`, `rule:<rule id>`, `signal:<island>:<signal>` |
+| when | `start`, `km:<km>`, `day:<day>` (`km:<km>:again`, `day:<day>:again` = again until done, [7.4](#74-everything-a-rule-can-do)), `later:<days>` or `later:<from>-<to>` (days after the story island before it), `quest:<island>` (`quest:<island>:2` for its quest 2), `step:<island>:<steps>`, `zone:<island>:<zone>`, `visit:<island>`, `rule:<rule id>`, `signal:<island>:<signal>` |
 | where | `ahead:<m>`, `near:<island>:<m>:<direction>`, `receiver:<m>`, `sailing:<m>`. In `near`, `self` = the island where the WHEN happened (the window writes it when **of** is empty); the direction can also be degrees. End with `:needs=<blueprint>` (`engine`, `steering`, `controls` or a Raft item name, e.g. `near:self:700:east:needs=engine`) to hold the Receiver dot and the side placing until the player has that blueprint (the DOT choice) |
 
 Two more parts put an island into the main story: `| first` / `after:<story island or rule id>` / `instead:<story island>` / `beside`

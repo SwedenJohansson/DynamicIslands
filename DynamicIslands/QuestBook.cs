@@ -121,6 +121,8 @@ namespace DynamicIslands.Editor
 			if (Preview) return QuestBookPreview.Opened(step);
 			// (beside Raft's story: on the Receiver its tab opens with its frequency; an older plan's, when it comes)
 			if (r.Beside && r.Where != "receiver") return WorldDirector.Done.Contains(r.Id) || IslandWorldState.Islands.Any(e => e.Rule.Equals(r.Id, StringComparison.OrdinalIgnoreCase));
+			// (an island that comes days later: no tab before its day)
+			if (r.When == "later") return StoryChain.Fired.Contains(r.Id) || StoryChain.Done.Contains(step);
 			return StoryChain.Fired.Contains(r.Id) || StoryChain.Unlocked.Contains(step) || StoryChain.Done.Contains(step);
 		}
 		static bool DoneNow(string step)

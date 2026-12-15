@@ -9,6 +9,12 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 
 ---
 
+## Next version
+
+- **World plans: story islands that come days later.** A rule's WHEN has a new choice, **Days after the island before**
+  (`later:10`, or `later:10-20` for a day nobody knows): the next island of the main story comes that many in-game days
+  after the one before it is done. The world window says how many days are left.
+
 ## 3.6.5 - 2026-12-14
 
 Fixes from a The Long Voyage playtest (two players, mod 3.6.3). Each one is fixed where it starts, so other islands with

@@ -452,6 +452,7 @@ namespace DynamicIslands.Editor
 			new DropList.Option("start", "When the world starts", "At once, as soon as a new world begins"),
 			new DropList.Option("km", "After sailing a distance", "When the raft has sailed this many km in the world"),
 			new DropList.Option("day", "On a day", "On this day of the world (day 1 is the first)"),
+			new DropList.Option("later", "Days after the island before", "Main story only: so many days after the story island before it is done (10, or 10-20 for a day nobody knows)"),
 			new DropList.Option("quest", "When a quest is done", "When the quest of an island is finished (the island needs a quest)"),
 			new DropList.Option("step", "When quest steps are done", "When this many steps of an island's quest are done"),
 			new DropList.Option("zone", "When a trigger zone fires", "When a player walks into a trigger zone on an island"),
@@ -599,6 +600,7 @@ namespace DynamicIslands.Editor
 				Keep();
 				r.When = v;
 				if ((v == "km" || v == "day") && !float.TryParse(r.WhenArg, NumberStyles.Float, CultureInfo.InvariantCulture, out float _)) r.WhenArg = v == "km" ? "1" : "2";
+				if (v == "later" && !StoryChain.LaterDays(r.WhenArg, out int _, out int _)) r.WhenArg = "10";
 				if (v == "step" && !int.TryParse(r.WhenArg, out int _)) r.WhenArg = "1";
 				if (v == "zone" || v == "signal") r.WhenArg = "";
 				if (v == "quest" && !int.TryParse(r.WhenArg, out int _)) r.WhenArg = "";
@@ -606,8 +608,9 @@ namespace DynamicIslands.Editor
 				ShowRules();
 			}, 230, "What the rule waits for: choose from the list");
 			bool needsRef = r.When == "quest" || r.When == "step" || r.When == "zone" || r.When == "visit" || r.When == "rule" || r.When == "signal";
-			bool needsArg = r.When == "km" || r.When == "day" || r.When == "step" || r.When == "zone" || r.When == "signal";
+			bool needsArg = r.When == "km" || r.When == "day" || r.When == "later" || r.When == "step" || r.When == "zone" || r.When == "signal";
 			if (r.When == "day") Tag(when, "day");
+			if (r.When == "later") Tag(when, "days");
 			if (needsRef)
 			{
 				Tag(when, r.When == "rule" ? "rule" : "island");
@@ -631,7 +634,7 @@ namespace DynamicIslands.Editor
 					"Choose from the " + ThingsOf(r.When) + " of " + RefLabel(r.WhenRef)))
 				{
 					SmallField(when, r.When == "signal" ? "signal name" : r.When == "zone" ? "zone name" : r.When == "step" ? "steps" : r.When, r.WhenArg, r.When == "zone" || r.When == "signal" ? 120 : 56,
-						r.When == "zone" ? "The trigger zone's name on that island" : r.When == "signal" ? "The signal's name, as the island's object sends it" : r.When == "step" ? "How many steps of the quest are done" : r.When == "km" ? "Km sailed in this world" : "In-game day", v => r.WhenArg = v.Trim()).name = "Field_WhenArg";
+						r.When == "zone" ? "The trigger zone's name on that island" : r.When == "signal" ? "The signal's name, as the island's object sends it" : r.When == "step" ? "How many steps of the quest are done" : r.When == "km" ? "Km sailed in this world" : r.When == "later" ? "In-game days after the story island before it is done: 10, or 10-20 for a day nobody knows" : "In-game day", v => r.WhenArg = v.Trim()).name = "Field_WhenArg";
 					if (thing)
 					{
 						Pick(when, "Pick_WhenArg", "Choose from the " + ThingsOf(r.When) + " of that island", () => ThingChoices(IslandOf(r.WhenRef), r.When),

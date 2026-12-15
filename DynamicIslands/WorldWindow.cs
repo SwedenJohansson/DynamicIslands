@@ -530,7 +530,7 @@ namespace DynamicIslands.Editor
 
 		static string StorySummary()
 		{
-			return "<b>Story:</b> " + string.Join(" > ", StoryChain.Steps.Select(s => StoryChain.StepName(s) + (StoryChain.Done.Contains(s) ? " ✓" : StoryChain.Unlocked.Contains(s) ? " (now)" : "")).ToArray());
+			return "<b>Story:</b> " + string.Join(" > ", StoryChain.Steps.Select(s => StoryChain.StepName(s) + (StoryChain.Done.Contains(s) ? " ✓" : StoryChain.Unlocked.Contains(s) ? StoryChain.NowText(s) : "")).ToArray());
 		}
 	}
 

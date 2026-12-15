@@ -445,7 +445,7 @@ A **world plan** says which custom islands a world gets, **when** and **where**.
 | Part | Choices |
 |---|---|
 | **What** | a saved island · a new island of a **map type** (generated, e.g. a treasure island) · one from the spawn pool · one of a list of islands |
-| **When** | the world starts · after sailing N km · on day N (both with **again until done**: the island comes back every N km / days until players reached it and finished its quest; `day:5:again` in the file) · the quest of an island is done · N steps of its quest are done · a trigger zone of an island fires · players first reach an island · an object sends a signal (Behaviour & events) · after another rule |
+| **When** | the world starts · after sailing N km · on day N (both with **again until done**: the island comes back every N km / days until players reached it and finished its quest; `day:5:again` in the file) · N days after the story island before it is done (`later:10`, or `later:10-20` for a surprise) · the quest of an island is done · N steps of its quest are done · a trigger zone of an island fires · players first reach an island · an object sends a signal (Behaviour & events) · after another rule |
 | **Where** | N m ahead of the raft · N m from an island, in a direction (north, north-east... or any) · on its own Receiver frequency · by chance while sailing |
 | **Tell** | a message every player sees (with how far and which way the island is), and a name for its dot on the Receiver |
 
