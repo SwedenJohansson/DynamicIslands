@@ -12,8 +12,8 @@ where Zone_Trigger
 picture cl_cave_out 1.5 -0.5 4.6 -3 -1.5 3
 walk -0.5 3.9 to -3 3 to -9.6 0.6 to -16.2 -1.8 to -23.1 -4.3 to -30.5 -7 below=-1
 air cl_culvert here
-picture cl_cave_in -26 4 -5.2 -33.8 3 -5.5
-picture cl_cave_back -31 4 -7 -16 1 -1.8 light=20
+picture cl_cave_in -26 6 -5.2 -33.8 5 -5.5
+picture cl_cave_back -31 6 -7 -16 3 -1.8 light=20
 open Bypass keeper's chest
 wait 3
 expect item Rope 2

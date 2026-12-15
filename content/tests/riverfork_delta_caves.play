@@ -20,7 +20,7 @@ air rd_den here
 # The den: dry, air, the seed tin
 picture rd_den_in 47 5 30 38 4 31
 picture rd_den_out 36 5 30 52 3 30
-picture rd_tunnel 76 -1 30 62 1 30
+picture rd_tunnel 82 -1.6 30 70 0.6 30
 open Seed tin
 wait 2
 expect item Seed_Mango 2

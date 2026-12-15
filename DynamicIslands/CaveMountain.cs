@@ -760,7 +760,7 @@ namespace DynamicIslands.Editor
 			var cut = new bool[nx, nz];
 			Why = new char[nx, nz]; // (tests: what last set each cell, in LastMap)
 			var cutAhead = new bool[nx, nz]; // (cut only for lying out past a mouth over lower hill: a lone den's funnel may still ramp there)
-			OverDug = 0; SkirtsCut = 0; TunnelCaps = 0; SlitsShut = 0; LoneRoofGap = 0f; LoneSteps = ""; LoneBrows = 0;
+			OverDug = 0; SkirtsCut = 0; TunnelCaps = 0; CapsOpened = 0; SlitsShut = 0; LoneRoofGap = 0f; LoneSteps = ""; LoneBrows = 0;
 			var sea = new bool[nx, nz];
 			string seaOpt;
 			bool seaCutOn = props.Any(p => p != null && p.TryGetValue(ObjectProps.CaveSeaCut, out seaOpt) && seaOpt == "1");
@@ -1161,7 +1161,7 @@ namespace DynamicIslands.Editor
 				if (asDen >= 0 && caves[asDen] != null) RockAsDen(mr, caves[asDen].gameObject);
 			}
 			DressTunnels();
-			Debug.Log("[CUSTOM ISLANDS] Cave mountain over " + caves.Count + " cave piece(s): " + verts.Count + " points, " + mr.sharedMaterial.name + ", bounds " + mr.bounds.min.ToString("0") + "-" + mr.bounds.max.ToString("0") + (OverDug > 0 ? ", " + OverDug + " cell(s) left open over dug passages" : "") + (SeaCutCells > 0 ? ", " + SeaCutCells + " sea cell(s) cut (cave.seacut)" : "") + (SkirtsCut > 0 ? ", " + SkirtsCut + " skirt strip(s) let down to the edge" : "") + (TunnelCaps > 0 ? ", " + TunnelCaps + " edge strip(s) closed beside a tunnel's way in" : "") + (SlitsShut > 0 ? ", " + SlitsShut + " edge strip(s) over a passage sliver drawn whole" : "") + (LonePeaks > 0 ? ", " + LonePeaks + " lone peak(s) let down" : "")
+			Debug.Log("[CUSTOM ISLANDS] Cave mountain over " + caves.Count + " cave piece(s): " + verts.Count + " points, " + mr.sharedMaterial.name + ", bounds " + mr.bounds.min.ToString("0") + "-" + mr.bounds.max.ToString("0") + (OverDug > 0 ? ", " + OverDug + " cell(s) left open over dug passages" : "") + (SeaCutCells > 0 ? ", " + SeaCutCells + " sea cell(s) cut (cave.seacut)" : "") + (SkirtsCut > 0 ? ", " + SkirtsCut + " skirt strip(s) let down to the edge" : "") + (TunnelCaps > 0 ? ", " + TunnelCaps + " edge strip(s) closed beside a tunnel's way in" : "") + (CapsOpened > 0 ? ", " + CapsOpened + " across a tunnel's own opening kept open to its roof" : "") + (SlitsShut > 0 ? ", " + SlitsShut + " edge strip(s) over a passage sliver drawn whole" : "") + (LonePeaks > 0 ? ", " + LonePeaks + " lone peak(s) let down" : "")
 				+ (LoneRoofGap > 0f ? ", lone den roof " + LoneRoofGap.ToString("0.0") + " m over its arch's cap" : "") + (LoneSteps != "" ? ", lone den step" + LoneSteps : "") + (LoneBrows > 0 ? ", lone den brow " + LoneBrows + " cell(s)" : "") + (CaveTry.All() != "none" ? ", try " + CaveTry.All() : ""));
 			// (lone dens walled before the hill was built: their walls' outsides drawn as the hill now)
 			foreach (Transform t in caves)
@@ -2277,7 +2277,21 @@ namespace DynamicIslands.Editor
 					// stood over the floor with nothing under it, and the skin's underside showed through as a dark fin beside the tunnel's
 					// mouth, seen from the sea - Utopia Remade)
 					else if (!dry && !lone && Mathf.Max(e0.y, e.y) > wy + 0.05f && CaveTry.F("tunnelcap", 1f) > 0f && arch.TunnelBeside(e, way0))
-					{ Band(e0, e, wy, wy, e0.y, e.y, n, verts, norms, uvs, tris, origin); TunnelCaps++; }
+					{
+						// (12-15: across the tunnel's own opening - its end plane on a grid column, where Passage missed its lip - the cap
+						// stood from the floor up to the skin over the whole doorway and a player swimming in was stopped by it: Colossus
+						// of the Strait, Static Shoals, Riverfork Delta, The Drowned Gate. There it starts at the roof, at least head
+						// height over the floor)
+						float capFrom = wy;
+						if (CaveTry.F("capopen", 1f) > 0f && arch.AcrossOpening(e, way0))
+						{
+							float r1 = top[i1, k1], r2 = top[i2, k2];
+							float roofY = float.IsNaN(r1) ? r2 : float.IsNaN(r2) ? r1 : Mathf.Lerp(r1, r2, t);
+							capFrom = float.IsNaN(roofY) ? float.PositiveInfinity : Mathf.Max(wy + DryHead, roofY);
+							CapsOpened++;
+						}
+						if (Mathf.Max(e0.y, e.y) > capFrom + 0.05f) { Band(e0, e, capFrom, capFrom, e0.y, e.y, n, verts, norms, uvs, tris, origin); TunnelCaps++; }
+					}
 				}
 				else Band(e0, e, Mathf.Min(ga, e0.y), Mathf.Min(gb, e.y), e0.y, e.y, n, verts, norms, uvs, tris, origin);
 				open0 = open; lo0 = lo; hi0 = hi;
@@ -2318,6 +2332,7 @@ namespace DynamicIslands.Editor
 		[System.ThreadStatic] static int SlitsShut; // (Edge: strips whose passage was only a sliver, drawn whole - log)
 		/// <summary>A passage met in an edge strip with less than this (m) from its floor to its roof is no opening (Edge).</summary>
 		const float SlitShut = 0.6f;
+		[System.ThreadStatic] static int CapsOpened;// (Edge: cap strips across a tunnel's own opening started at its roof - log)
 		[System.ThreadStatic] static int TunnelCaps;// (Edge: strips closed down to a tunnel's way floor beside it, TunnelBeside - log)
 		[System.ThreadStatic] static Vector3 BandLit; // (Edge: the hill's surface normal at the edge its Bands are under)
 		const float WallLift = 0.3f; // (more turns it to sand: the rock shader blends by the normal)
@@ -2371,6 +2386,17 @@ namespace DynamicIslands.Editor
 				{
 					if (m.Name == null || !m.Name.StartsWith("TP_") || Mathf.Abs(m.FloorY - floorY) > 0.05f) continue;
 					if (Mathf.Abs(Vector3.Dot(new Vector3(at.x - m.Pos.x, 0f, at.z - m.Pos.z), m.Side)) < m.HalfWidth + TunnelCapReach) return true;
+				}
+				return false;
+			}
+
+			/// <summary>Whether the spot (x, z) is in front of a tunnel piece's own opening (TP_), within its half width, at that floor.</summary>
+			public bool AcrossOpening(Vector3 at, float floorY)
+			{
+				foreach (Mouth m in Mouths)
+				{
+					if (m.Name == null || !m.Name.StartsWith("TP_") || Mathf.Abs(m.FloorY - floorY) > 0.05f) continue;
+					if (Mathf.Abs(Vector3.Dot(new Vector3(at.x - m.Pos.x, 0f, at.z - m.Pos.z), m.Side) - m.InsideSide) < m.HalfWidth) return true;
 				}
 				return false;
 			}

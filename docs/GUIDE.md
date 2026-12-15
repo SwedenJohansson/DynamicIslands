@@ -1090,6 +1090,8 @@ Raft's own small island, large island and Balboa), peaks, hills and the coast.*
     place, and the log says how far it was cut back. Any other cave hill dips round such a thing out in the open (a hollow
     down to its ground; not under a roof, in the water or beside the cave piece itself). This happens when the island
     loads, so older islands get it too.
+    The rock that closes the gap beside an underwater tunnel's end starts at the tunnel's roof across its own opening, so
+    it never shuts the way through (3.6.5).
     Every cave piece's rock is drawn from outside as well as from inside (Raft draws it from inside only), and the
     island's ground where it runs through a cave's rooms is let down under the room's floor, or cut away where it lies
     wholly inside or runs steeply through (a hole dug down to a tunnel's end): from inside a cave you see only rock - no ground across a room, no sea or sky through a wall. The

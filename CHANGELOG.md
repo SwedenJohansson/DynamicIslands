@@ -37,6 +37,10 @@ the same fault are fixed with it.
   the shut gate looked like an open gap you could not walk through, and the winch lifted nothing you could see. The gate
   is now two solid caravans like the rest of the wall. Island makers: the recipe player warns when a moving gate is
   made of such a piece.
+- **Underwater tunnels open into their cave again:** where an underwater tunnel ends inside a cave's hill, a band of
+  the hill's rock (meant to close the gap beside the tunnel) could close the tunnel's own opening from the floor up, so
+  you could not swim through. Across the opening it now starts at the tunnel's roof. Fixed on Colossus of the Strait,
+  Riverfork Delta and The Drowned Gate (and any island with the same fault); islands already in your world are fixed too.
 - **The Long Voyage, no signal for Balboa or Vasagatan** (reported on 3.6.3): fixed in 3.6.4 (the journal tab's island
   number).
 

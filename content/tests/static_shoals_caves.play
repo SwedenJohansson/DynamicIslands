@@ -10,6 +10,8 @@ wait 3
 expect item Machete 1
 
 island Static Shoals
+# (in a 'CI ' world the island line above empties the bag: the machete from the camp comes back)
+give Machete 1
 offset 0.8464 -0.6905
 hour 11
 weather Calm
