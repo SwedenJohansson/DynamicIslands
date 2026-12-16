@@ -356,7 +356,8 @@ namespace DynamicIslands.Editor
 			float bottom = BottomOffset(c.Ref.gameObject);
 			Vector3 pos = at;
 			RaycastHit hit;
-			if (Physics.Raycast(at + Vector3.up * 2.5f, Vector3.down, out hit, 8f, ~0, QueryTriggerInteraction.Ignore)) pos = hit.point + Vector3.up * bottom;
+			// (not from over a low ceiling: in a cabin the piece would land on the deck above)
+			if (Physics.Raycast(at + Vector3.up * HeadRoom(p, 2.5f), Vector3.down, out hit, 8f, ~0, QueryTriggerInteraction.Ignore)) pos = hit.point + Vector3.up * bottom;
 			else pos = new Vector3(at.x, p.transform.position.y + bottom, at.z);
 			float yaw = p.transform.eulerAngles.y;
 			if (snap > 0.05f) yaw = Mathf.Round(yaw / 90f) * 90f;
@@ -364,6 +365,15 @@ namespace DynamicIslands.Editor
 			float localYaw = parent != null ? Mathf.Repeat(yaw - parent.eulerAngles.y, 360f) : yaw;
 			Place(c.Ref, local, localYaw);
 			AskDrop(c, local, localYaw, true);
+		}
+
+		/// <summary>How far up it is free over the player, up to a height (a little under the ceiling there).</summary>
+		static float HeadRoom(Network_Player p, float most)
+		{
+			float free = most;
+			foreach (RaycastHit h in Physics.RaycastAll(p.transform.position, Vector3.up, most + 0.1f, ~0, QueryTriggerInteraction.Ignore))
+				if (!h.transform.IsChildOf(p.transform)) free = Mathf.Min(free, h.distance - 0.1f);
+			return Mathf.Max(0.5f, free);
 		}
 
 		/// <summary>How far the object's lowest point is below its pivot (to stand it on the ground).</summary>
@@ -553,11 +563,19 @@ namespace DynamicIslands.Editor
 			}
 		}
 
+		/// <summary>A marker's name with "#counter" in it: the counter's value stands there ("Look #found" = "Look 3" once
+		/// the island's counter "found" is 3) - one action, another place each time.</summary>
+		public static string WithCounters(string marker, Func<string, int> counter)
+		{
+			return (marker ?? "").IndexOf('#') < 0 ? marker : System.Text.RegularExpressions.Regex.Replace(marker, @"#(\w+)", m => counter(m.Groups[1].Value).ToString(CultureInfo.InvariantCulture));
+		}
+
 		/// <summary>Host: the moveto action - the objects travel to the marker's place (saved), every machine animates it.</summary>
 		public static void HostMoveTo(IslandWorldState.Entry e, int index, List<IslandObjectRef> targets, string arg)
 		{
 			string markerName; float s;
 			MoveArg(arg, out markerName, out s);
+			markerName = WithCounters(markerName, name => GapBehaviours.Counter(e, name));
 			IslandObjectRef marker = Behaviours.TargetsOf(e, index, markerName).FirstOrDefault();
 			if (marker == null || markerName.Length == 0) { Debug.LogWarning("[CUSTOM ISLANDS] moveto on '" + e.HostName + "': no marker named '" + markerName + "'"); return; }
 			foreach (IslandObjectRef r in targets)
@@ -824,6 +842,7 @@ namespace DynamicIslands.Editor
 			if (Raft_Network.IsHost)
 			{
 				LureTick();
+				Stalkers.Tick();
 				if (carried.Count > 0) HostWatchHolders();
 			}
 		}
@@ -871,6 +890,9 @@ namespace DynamicIslands.Editor
 				case "refused":
 					if (ulong.TryParse(msg.Data, NumberStyles.Integer, CultureInfo.InvariantCulture, out who) && who == LocalId) Tell(msg.Count == 1 ? "The host sees you too far from that island to carry it - try again" : "Someone else is carrying that"); // Count 1 = too far (review 10-30)
 					break;
+				case "caught": // (Stalkers: the host saw a player caught)
+					if (ulong.TryParse(msg.Data, NumberStyles.Integer, CultureInfo.InvariantCulture, out who) && who == LocalId) Stalkers.OnCaught(EntryById(island), index);
+					break;
 				case "at":
 					OnAt(EntryById(island), island, index, msg.Offsets);
 					break;
@@ -906,6 +928,7 @@ namespace DynamicIslands.Editor
 			anims.Clear();
 			lured.Clear();
 			stackCounts.Clear();
+			Stalkers.Reset();
 			IslanderWalks.Reset();
 			Taming.Reset();
 		}

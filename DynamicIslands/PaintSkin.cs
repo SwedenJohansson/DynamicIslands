@@ -1,0 +1,97 @@
+using System.Collections.Generic;
+using DynamicIslands.Editor;
+using UnityEngine;
+
+namespace DynamicIslands
+{
+	/// <summary>
+	/// The "painted" and "glowing" skins (ObjectProps.Skin = "paint" / "glow"): every part of the object takes one plain
+	/// matte material in the object's tint colour, or one that shines in it. For builders' own shapes - signs, boards, stage
+	/// sets - out of Raft pieces whose shader has no colour to tint (Apartment_Ext_Cube and other Tangaroa parts).
+	/// One material per colour and look, shared by every object that uses it, so hundreds of painted boxes still batch.
+	/// </summary>
+	public static class PaintSkin
+	{
+		/// <summary>Remembers what the object looked like, so the editor can take the paint off again.</summary>
+		class Kept : MonoBehaviour { public readonly List<KeyValuePair<Renderer, Material[]>> Was = new List<KeyValuePair<Renderer, Material[]>>(); }
+
+		static readonly Dictionary<string, Material> made = new Dictionary<string, Material>();
+		static Texture2D brushed;
+
+		/// <summary>The painted material of a colour (glow: it shines), made once.</summary>
+		public static Material Of(Color c, bool glow)
+		{
+			string key = ColorUtility.ToHtmlStringRGB(c) + (glow ? "*" : "");
+			Material m;
+			if (made.TryGetValue(key, out m) && m != null) return m;
+			Shader shader = Shader.Find("Standard") ?? Shader.Find("Legacy Shaders/Diffuse");
+			if (shader == null) return null;
+			m = new Material(shader) { name = "CI paint " + key, color = c, mainTexture = Brushed(), hideFlags = HideFlags.DontUnloadUnusedAsset, enableInstancing = true };
+			if (m.HasProperty("_Glossiness")) m.SetFloat("_Glossiness", 0.08f);
+			if (m.HasProperty("_Metallic")) m.SetFloat("_Metallic", 0f);
+			if (m.HasProperty("_SpecularHighlights")) { m.SetFloat("_SpecularHighlights", 0f); m.EnableKeyword("_SPECULARHIGHLIGHTS_OFF"); }
+			if (m.HasProperty("_GlossyReflections")) { m.SetFloat("_GlossyReflections", 0f); m.EnableKeyword("_GLOSSYREFLECTIONS_OFF"); }
+			if (glow && m.HasProperty("_EmissionColor"))
+			{
+				m.EnableKeyword("_EMISSION");
+				m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
+				m.SetColor("_EmissionColor", c * 1.15f);
+			}
+			made[key] = m;
+			return m;
+		}
+
+		/// <summary>A nearly white texture with soft brush strokes: hand paint, not plastic.</summary>
+		static Texture2D Brushed()
+		{
+			if (brushed != null) return brushed;
+			const int n = 128;
+			brushed = new Texture2D(n, n, TextureFormat.RGB24, true) { name = "CI paint", wrapMode = TextureWrapMode.Repeat, hideFlags = HideFlags.DontUnloadUnusedAsset };
+			var px = new Color[n * n];
+			for (int y = 0; y < n; y++)
+				for (int x = 0; x < n; x++)
+				{
+					float stroke = Mathf.PerlinNoise(x * 0.035f + 3.1f, y * 0.42f + 7.7f), patch = Mathf.PerlinNoise(x * 0.05f + 40f, y * 0.05f + 12f);
+					float v = Mathf.Clamp01(0.9f + (stroke - 0.5f) * 0.16f + (patch - 0.5f) * 0.1f);
+					px[y * n + x] = new Color(v, v, v);
+				}
+			brushed.SetPixels(px);
+			brushed.Apply(true, true);
+			return brushed;
+		}
+
+		/// <summary>Paints every solid part of root. Returns how many renderers took it.</summary>
+		public static int Apply(GameObject root, Color c, bool glow)
+		{
+			Material m = root != null ? Of(c, glow) : null;
+			if (m == null) return 0;
+			Kept kept = root.GetComponent<Kept>() ?? root.AddComponent<Kept>();
+			bool first = kept.Was.Count == 0;
+			int done = 0;
+			foreach (Renderer r in root.GetComponentsInChildren<Renderer>(true))
+			{
+				if (!(r is MeshRenderer || r is SkinnedMeshRenderer) || r.GetComponent<TextMesh>() != null || r.name == ContentCatalog.MarkerOnly) continue;
+				Material[] mats = r.sharedMaterials;
+				if (mats.Length == 0) continue;
+				if (first) kept.Was.Add(new KeyValuePair<Renderer, Material[]>(r, mats));
+				var painted = new Material[mats.Length];
+				for (int i = 0; i < painted.Length; i++) painted[i] = m;
+				// (the tint's property blocks would multiply the colour a second time, and keep the parts from batching)
+				r.SetPropertyBlock(null);
+				for (int i = 0; i < mats.Length; i++) r.SetPropertyBlock(null, i);
+				r.sharedMaterials = painted;
+				done++;
+			}
+			return done;
+		}
+
+		/// <summary>Takes the paint off: the object's own materials back. Nothing when it is not painted.</summary>
+		public static void Clear(GameObject root)
+		{
+			Kept kept = root != null ? root.GetComponent<Kept>() : null;
+			if (kept == null) return;
+			foreach (KeyValuePair<Renderer, Material[]> w in kept.Was) if (w.Key != null) w.Key.sharedMaterials = w.Value;
+			kept.Was.Clear();
+		}
+	}
+}

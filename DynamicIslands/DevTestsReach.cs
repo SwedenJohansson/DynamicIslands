@@ -984,8 +984,8 @@ namespace DynamicIslands
 			// (never the island's own layers)
 			var islandLayers = new HashSet<int>(e.Root.GetComponentsInChildren<Collider>(false).Where(c => !c.isTrigger && c.GetComponentInParent<AI_NetworkBehaviour>() == null).Select(c => c.gameObject.layer));
 			foreach (int l in skipLayers) if (!islandLayers.Contains(l)) mask &= ~(1 << l);
-			// (nor a layer Raft's physics never lets touch the player: it can't stand in a player's way - an air pocket's bubble
-			// blocked the door of every drowned house in the grid, PQ11 10-27)
+			// (nor a layer Raft's physics never lets touch the player: it can't stand in a player's way; an air pocket's bubble
+			// did stand in the way, of players too, until IslandSpawner took its shell away - 12-16)
 			{
 				Network_Player me = ComponentManager<Network_Player>.Value;
 				CharacterController pcc = me != null ? me.GetComponentInChildren<CharacterController>() : null;

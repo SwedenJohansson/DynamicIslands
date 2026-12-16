@@ -1,0 +1,177 @@
+# The Long Game 5, The Green Room: every quest step, the wrong answers, the climbs, both ziplines, the trap and the star lift.
+island The Green Room
+offset 1.6756 0.0198
+expect step 0
+expect title The Green Room
+expect shown trapdoor
+expect hidden flaps
+expect hidden letter
+expect hidden party
+expect hidden Florian Bows
+read Tonight!
+expect step 1
+walk 0 -54 to 0 -50 to 0 -47 to 0 -42 to 0 -36 to 0 -30
+zone The Stalls
+expect step 2
+walk 0 -30 to 0 -18 to 0 -8 to 0 -2
+walk -9.5 -3 to -9.5 0 to -9.5 4 h=5.2
+walk 9.5 -3 to 9.5 0 to 9.5 4 h=5.2
+use Florian pick 1
+wait 1
+expect step 3
+read Act One: The Sea
+expect step 4
+# no hat, no rope; spare hats only for those who have lost theirs
+use rope1
+expect message Rope 1 is the Captain's
+use peg1
+expect message spare pirate hat
+expect step 4
+# the jetty, the ship's side, the crow's nest
+walk -27 2 to -29.5 2 to -37 2 h=1
+climb -59.95 5
+climb -62 3.1
+at -61.95 4
+reach Costume Trunk: The Sea
+open Costume Trunk: The Sea
+expect item Hat_Pirate 1
+expect step 5
+# rope 2 is not the Captain's
+wear Hat_Pirate
+use rope2
+expect message Rope 2 is the Cook's
+use rope1
+wait 9
+use set1 at 0 14
+wait 1
+expect step 5
+use set1 at -5 14
+wait 1
+expect step 5
+use set1 at 5 14
+wait 9
+expect step 6
+# up in the Gods
+climb -34 -33.25
+read Act Two: The Kitchen
+expect step 7
+zipride -31.4 -27.4 25
+# the calls: a wrong one starts them again
+expect shown calldoor
+use bell0
+wait 2
+expect step 7
+use bell1
+wait 1
+use bell3
+wait 1
+use bell0
+wait 1
+use bell2
+wait 4
+expect step 8
+open Costume Trunk: The Kitchen
+expect item Hat_Chef 1
+expect step 9
+use rope2
+expect message Rope 2 is the Cook's
+unwear Hat_Pirate
+wear Hat_Chef
+use rope2
+wait 9
+# the soup: boot first is wrong
+use set2 at -3.5 9
+wait 2
+expect step 9
+use set2 at -6 11
+wait 1
+use set2 at -3.5 9
+wait 1
+use set2 at 3.5 9
+wait 1
+use set2 at 6 11
+wait 10
+expect step 10
+read Act Three: The Town Hall
+expect step 11
+# up the knife
+walk 48 -20.5 to 48 -18 to 48 -12 to 48 -6.5
+at 45 -1
+reach Costume Trunk: The Town Hall
+open Costume Trunk: The Town Hall
+expect item Hat_Mayor 1
+expect step 12
+unwear Hat_Chef
+wear Hat_Mayor
+use rope3
+wait 9
+use set3 at -7 9.5
+wait 1
+expect step 12
+use set3 at -5.2 8.6
+wait 1
+expect step 12
+use set3 at 5.2 8.6
+wait 8
+expect step 13
+# the cross, the trap
+expect shown trapdoor
+zone drop
+wait 1
+expect hidden trapdoor
+expect shown flaps
+at 0 14.5 h=1.2
+zone Under the Stage
+expect step 14
+walk 0 14.5 to 0 17 to 0 19 to 0 21 to 0 24 to 0 28 to 0 33 to 0 38 below=4
+open The Props Master's Chest
+expect item Blueprint_Machete 1
+expect item Blueprint_BiofuelExtractor 1
+expect item Blueprint_Fueltank 1
+expect item Blueprint_Pipe_Fuel 1
+expect story lgpiece05 1
+expect step 15
+read From the Props Master
+# the star lift down, and up for the bow
+walk 0 33 to 0 24 to 0 19 to 0 16.4 to 4.5 15 below=4
+use callpost
+wait 6
+at 8 15.5 h=2.4
+wait 1
+expect height 2.0
+use starlift at 8.8 16.7 stay
+wait 6
+expect height 6.1
+expect step 16
+wait 6
+expect shown Florian Bows
+expect hidden Florian
+expect shown party
+expect shown letter
+expect hidden flaps
+expect shown trapdoor
+read The Last Line
+wait 1
+expect done
+# what is not on the way
+read The Programme
+read A Review
+read Row F, Seat 1
+read Calls, for Those Who Are New
+read About the Boars
+read Swan Rota
+read On Miss Vane's Mirror
+read The Broom Cupboard
+read The Giant's Breakfast
+read Things Said in the Green Room
+read Mind the Cross
+read Spare Hats
+read Mind Your Head
+read The Royal Box
+read The Prompt Book
+open Tonight's Takings
+open At the Bottom of the Cup
+open Royal Refreshments
+open What the Boars Kept
+zipride 11 37 25
+expect animals Warthog 3

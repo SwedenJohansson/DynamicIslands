@@ -1,0 +1,1584 @@
+# Hush (12-16): The Long Game, island 4 of 19. HORROR: hide and seek in the fog. Six dolls hide in an empty village on posts, a
+# drowned house, a black mangrove and the root cellars; five straw men walk whenever nobody looks at them (beh.stalk), and the giant
+# one on the hill, the Counter, turns a little more towards you for every doll you find. Landmark: the Counter on his hill.
+# Safe and always lit: the Counting Porch (0,-50), the square (0,-8), and a lamp before the mangrove, the cellar and the hill.
+# Village mud h 1.2 round (0,-5), board walks at h 1.45, mangrove west, drowned house east, hill (0,48) top 15.
+include lib_highwater
+include lib_areas
+include lib_features
+include lib_raft2
+include lib_lg
+include lib_sunken
+include lib_huts
+new
+gen Trees=0.4 Bushes=0.9 Rocks=0.6 Harvest=0.35 BeachThings=0.45
+gen Seed=4404 Radius=94 Height=4 Roughness=0.3 Peaks=0 Shape=0 Style=3 PeakShape=0.2 Cliffs=0.2 BeachWidth=0.4
+gen Water=0.4 SeaRocks=0.6 SeaFinds=0.7 Sunken=0.6 Hostiles=0 Friendly=0 SeaLife=0.2
+generate
+# --- the low middle, the mud the village stands in, its ponds ----------------------------------------------------------------
+brush flatten at 0 0 r=72 s=20 frames=600 h=2.3
+brush flatten at 0 46 r=42 s=20 frames=600 h=2.7
+brush flatten at 0 -6 r=37 s=20 frames=600 h=1.2
+brush flatten from 30 -8 to 52 -8 r=6 s=20 frames=500 h=1.2
+brush flatten from -28 -6 to -40 -5 r=7 s=20 frames=400 h=1.2
+brush flatten at -27 2 r=5 s=20 frames=300 h=-0.7
+brush flatten at 5 -27 r=4.5 s=20 frames=300 h=-0.7
+brush flatten at 22 -3.5 r=4.5 s=20 frames=300 h=-0.7
+brush flatten at -6.5 12 r=5 s=20 frames=300 h=-0.7
+# --- home, and the way up from the beach ----------------------------------------------------------------------------------------
+brush flatten from 0 -84 to 0 -60 r=6 s=20 frames=400 h=1.6
+brush flatten at 0 -50 r=11 s=20 frames=500 h=2.8
+brush smooth at 0 -61 r=6 s=4 frames=40
+brush flatten from 0 -42 to 0 -35 r=5 s=20 frames=300 h=1.5
+brush smooth at 0 -38 r=5 s=4 frames=40
+brush flatten at 0 -50 r=8 s=20 frames=400 h=2.8
+# --- the mangrove in the west -------------------------------------------------------------------------------------------------------
+brush flatten at -50 -4 r=22 s=20 frames=600 h=0.35
+brush flatten at -43 -15 r=6 s=20 frames=300 h=-0.8
+brush flatten at -60 -10 r=6 s=20 frames=300 h=-0.8
+brush flatten at -45 9 r=5 s=20 frames=300 h=-0.8
+brush flatten at -56 4 r=5.5 s=20 frames=300 h=0.6
+# --- the drowned house's pool, its way to the sea, and the ramp out of it ---------------------------------------------------------------
+brush flatten at 66 -8 r=15 s=20 frames=700 h=-9
+brush flatten from 72 -8 to 98 -8 r=9 s=20 frames=600 h=-9.3
+# --- the ramp out of the pool, the Counter's hill, its path, the pads before the cellars -----------------------------------
+brush flatten at 58.5 -19.5 r=4 s=20 frames=250 h=-6.50
+brush flatten at 57.2 -21.1 r=4 s=20 frames=250 h=-5.65
+brush flatten at 56.0 -22.6 r=4 s=20 frames=250 h=-4.80
+brush flatten at 54.8 -24.1 r=4 s=20 frames=250 h=-3.95
+brush flatten at 53.5 -25.7 r=4 s=20 frames=250 h=-3.10
+brush flatten at 52.2 -27.2 r=4 s=20 frames=250 h=-2.25
+brush flatten at 51.0 -28.8 r=4 s=20 frames=250 h=-1.40
+brush flatten at 49.8 -30.4 r=4 s=20 frames=250 h=-0.55
+brush flatten at 48.5 -31.9 r=4 s=20 frames=250 h=0.30
+brush flatten at 47.2 -33.5 r=4 s=20 frames=250 h=1.15
+brush flatten at 46.0 -35.0 r=4 s=20 frames=250 h=2.00
+brush flatten at 0 48 r=24 s=20 frames=600 h=6.5
+brush flatten from -23 40 to -14 44 r=6 s=20 frames=500 h=9.5
+brush flatten from 0 62 to 0 70 r=5.5 s=20 frames=500 h=9.5
+brush flatten at 0 48 r=18.5 s=20 frames=600 h=10.5
+brush flatten at 0 48 r=12.5 s=20 frames=700 h=15
+brush flatten at 0.0 25.0 r=2.5 s=20 frames=240 h=2.80
+brush flatten at 1.9 25.3 r=2.5 s=20 frames=240 h=2.87
+brush flatten at 3.8 25.7 r=2.5 s=20 frames=240 h=3.08
+brush flatten at 5.6 26.3 r=2.5 s=20 frames=240 h=3.30
+brush flatten at 7.3 27.0 r=2.5 s=20 frames=240 h=3.51
+brush flatten at 9.0 27.9 r=2.5 s=20 frames=240 h=3.73
+brush flatten at 10.6 28.9 r=2.5 s=20 frames=240 h=3.95
+brush flatten at 12.0 30.0 r=2.5 s=20 frames=240 h=4.16
+brush flatten at 13.4 31.2 r=2.5 s=20 frames=240 h=4.38
+brush flatten at 14.6 32.5 r=2.5 s=20 frames=240 h=4.59
+brush flatten at 15.8 33.9 r=2.5 s=20 frames=240 h=4.81
+brush flatten at 16.7 35.4 r=2.5 s=20 frames=240 h=5.03
+brush flatten at 17.6 37.0 r=2.5 s=20 frames=240 h=5.24
+brush flatten at 18.3 38.6 r=2.5 s=20 frames=240 h=5.46
+brush flatten at 18.8 40.2 r=2.5 s=20 frames=240 h=5.67
+brush flatten at 19.2 41.9 r=2.5 s=20 frames=240 h=5.89
+brush flatten at 19.5 43.5 r=2.5 s=20 frames=240 h=6.11
+brush flatten at 19.6 45.2 r=2.5 s=20 frames=240 h=6.32
+brush flatten at 19.6 46.9 r=2.5 s=20 frames=240 h=6.54
+brush flatten at 19.4 48.5 r=2.5 s=20 frames=240 h=6.76
+brush flatten at 19.1 50.2 r=2.5 s=20 frames=240 h=6.97
+brush flatten at 18.7 51.7 r=2.5 s=20 frames=240 h=7.19
+brush flatten at 18.1 53.2 r=2.5 s=20 frames=240 h=7.40
+brush flatten at 17.5 54.7 r=2.5 s=20 frames=240 h=7.62
+brush flatten at 16.7 56.0 r=2.5 s=20 frames=240 h=7.84
+brush flatten at 15.8 57.3 r=2.5 s=20 frames=240 h=8.05
+brush flatten at 14.8 58.5 r=2.5 s=20 frames=240 h=8.27
+brush flatten at 13.7 59.6 r=2.5 s=20 frames=240 h=8.48
+brush flatten at 12.6 60.6 r=2.5 s=20 frames=240 h=8.70
+brush flatten at 11.3 61.4 r=2.5 s=20 frames=240 h=8.92
+brush flatten at 10.1 62.2 r=2.5 s=20 frames=240 h=9.13
+brush flatten at 8.7 62.8 r=2.5 s=20 frames=240 h=9.35
+brush flatten at 7.4 63.3 r=2.5 s=20 frames=240 h=9.56
+brush flatten at 6.0 63.7 r=2.5 s=20 frames=240 h=9.78
+brush flatten at 4.6 64.0 r=2.5 s=20 frames=240 h=10.00
+brush flatten at 3.2 64.1 r=2.5 s=20 frames=240 h=10.21
+brush flatten at 1.8 64.1 r=2.5 s=20 frames=240 h=10.43
+brush flatten at 0.5 64.1 r=2.5 s=20 frames=240 h=10.64
+brush flatten at -0.9 63.9 r=2.5 s=20 frames=240 h=10.86
+brush flatten at -2.2 63.5 r=2.5 s=20 frames=240 h=11.08
+brush flatten at -3.4 63.1 r=2.5 s=20 frames=240 h=11.29
+brush flatten at -4.7 62.6 r=2.5 s=20 frames=240 h=11.51
+brush flatten at -5.8 62.0 r=2.5 s=20 frames=240 h=11.72
+brush flatten at -6.9 61.3 r=2.5 s=20 frames=240 h=11.94
+brush flatten at -7.8 60.5 r=2.5 s=20 frames=240 h=12.16
+brush flatten at -8.8 59.6 r=2.5 s=20 frames=240 h=12.37
+brush flatten at -9.6 58.7 r=2.5 s=20 frames=240 h=12.59
+brush flatten at -10.3 57.7 r=2.5 s=20 frames=240 h=12.81
+brush flatten at -10.9 56.7 r=2.5 s=20 frames=240 h=13.02
+brush flatten at -11.5 55.7 r=2.5 s=20 frames=240 h=13.24
+brush flatten at -11.9 54.6 r=2.5 s=20 frames=240 h=13.45
+brush flatten at -12.3 53.5 r=2.5 s=20 frames=240 h=13.67
+brush flatten at -12.5 52.4 r=2.5 s=20 frames=240 h=13.89
+brush flatten at -12.6 51.3 r=2.5 s=20 frames=240 h=14.10
+brush flatten at -12.7 50.2 r=2.5 s=20 frames=240 h=14.32
+brush flatten at -12.6 49.1 r=2.5 s=20 frames=240 h=14.53
+brush flatten at -12.5 48.0 r=2.5 s=20 frames=240 h=14.75
+brush flatten at 0 48 r=10 s=20 frames=500 h=15
+brush flatten at -32 35.5 r=4.6 s=20 frames=400 h=3
+brush flatten at 0 80 r=5 s=20 frames=400 h=3
+brush flatten at -22 68 r=5 s=20 frames=400 h=3
+# --- room for the village and the paths ------------------------------------------------------------------------------------
+clear at 0 -6 r=37 all
+clear at 0 -50 r=12 all
+clear at 0 48 r=14 all
+clear at 66 -8 r=12 all
+clear at -50 -4 r=23 only=(?i)tree|pine|birch|boulder|rock
+clear at 0.0 20.0 r=2.8
+clear at -3.0 21.3 r=2.8
+clear at -6.0 22.7 r=2.8
+clear at -9.0 24.0 r=2.8
+clear at -11.8 25.5 r=2.8
+clear at -14.5 27.0 r=2.8
+clear at -17.2 28.5 r=2.8
+clear at -20.0 30.0 r=2.8
+clear at -22.5 31.5 r=2.8
+clear at -25.0 33.0 r=2.8
+clear at -27.5 34.5 r=2.8
+clear at -30.0 36.0 r=2.8
+clear at 0.0 78.0 r=2.8
+clear at -3.0 77.5 r=2.8
+clear at -6.0 77.0 r=2.8
+clear at -9.0 76.5 r=2.8
+clear at -12.0 76.0 r=2.8
+clear at -14.5 74.2 r=2.8
+clear at -17.0 72.5 r=2.8
+clear at -19.5 70.8 r=2.8
+clear at -22.0 69.0 r=2.8
+clear at -23.8 66.8 r=2.8
+clear at -25.7 64.7 r=2.8
+clear at -27.5 62.5 r=2.8
+clear at -29.3 60.3 r=2.8
+clear at -31.2 58.2 r=2.8
+clear at -33.0 56.0 r=2.8
+clear at -33.8 53.0 r=2.8
+clear at -34.5 50.0 r=2.8
+clear at -35.2 47.0 r=2.8
+clear at -36.0 44.0 r=2.8
+clear at -34.3 41.3 r=2.8
+clear at -32.7 38.7 r=2.8
+clear at -31.0 36.0 r=2.8
+clear at 36.0 -5.0 r=2.8
+clear at 37.0 -2.2 r=2.8
+clear at 38.0 0.5 r=2.8
+clear at 39.0 3.2 r=2.8
+clear at 40.0 6.0 r=2.8
+clear at 39.6 8.8 r=2.8
+clear at 39.2 11.6 r=2.8
+clear at 38.8 14.4 r=2.8
+clear at 38.4 17.2 r=2.8
+clear at 38.0 20.0 r=2.8
+clear at 38.8 22.8 r=2.8
+clear at 39.6 25.6 r=2.8
+clear at 40.4 28.4 r=2.8
+clear at 41.2 31.2 r=2.8
+clear at 42.0 34.0 r=2.8
+clear at 41.0 37.0 r=2.8
+clear at 40.0 40.0 r=2.8
+clear at 39.0 43.0 r=2.8
+clear at 38.0 46.0 r=2.8
+clear at 0.0 -82.0 r=2.8
+clear at 0.0 -79.0 r=2.8
+clear at 0.0 -76.0 r=2.8
+clear at 0.0 -73.0 r=2.8
+clear at 0.0 -70.0 r=2.8
+clear at 0.0 -66.7 r=2.8
+clear at 0.0 -63.3 r=2.8
+clear at 0.0 -60.0 r=2.8
+clear at 0.0 -56.7 r=2.8
+clear at 0.0 -53.3 r=2.8
+clear at 0.0 -50.0 r=2.8
+clear at 0.0 -46.7 r=2.8
+clear at 0.0 -43.3 r=2.8
+clear at 0.0 -40.0 r=2.8
+clear at 0.0 -37.0 r=2.8
+clear at 0.0 -34.0 r=2.8
+clear at 48.0 -34.0 r=2.8
+clear at 45.2 -34.4 r=2.8
+clear at 42.4 -34.8 r=2.8
+clear at 39.6 -35.2 r=2.8
+clear at 36.8 -35.6 r=2.8
+clear at 34.0 -36.0 r=2.8
+clear at 31.0 -36.7 r=2.8
+clear at 28.0 -37.3 r=2.8
+clear at 25.0 -38.0 r=2.8
+clear at 22.0 -38.7 r=2.8
+clear at 19.0 -39.3 r=2.8
+clear at 16.0 -40.0 r=2.8
+clear at 13.0 -40.5 r=2.8
+clear at 10.0 -41.0 r=2.8
+clear at 7.0 -41.5 r=2.8
+clear at 4.0 -42.0 r=2.8
+clear at -35.0 -6.0 r=2.8
+clear at -38.5 -5.0 r=2.8
+clear at -42.0 -4.0 r=2.8
+clear at -45.0 -2.5 r=2.8
+clear at -48.0 -1.0 r=2.8
+clear at -51.0 1.0 r=2.8
+clear at -54.0 3.0 r=2.8
+clear at 0.0 25.0 r=2.8
+clear at 2.7 25.4 r=2.8
+clear at 5.2 26.1 r=2.8
+clear at 7.7 27.2 r=2.8
+clear at 10.0 28.4 r=2.8
+clear at 12.0 30.0 r=2.8
+clear at 13.9 31.7 r=2.8
+clear at 15.5 33.6 r=2.8
+clear at 16.9 35.7 r=2.8
+clear at 18.0 37.9 r=2.8
+clear at 18.8 40.2 r=2.8
+clear at 19.4 42.5 r=2.8
+clear at 19.6 44.9 r=2.8
+clear at 19.6 47.2 r=2.8
+clear at 19.3 49.5 r=2.8
+clear at 18.7 51.7 r=2.8
+clear at 17.9 53.8 r=2.8
+clear at 16.8 55.8 r=2.8
+clear at 15.6 57.5 r=2.8
+clear at 14.1 59.2 r=2.8
+clear at 12.6 60.6 r=2.8
+clear at 10.8 61.7 r=2.8
+clear at 9.0 62.7 r=2.8
+clear at 7.1 63.4 r=2.8
+clear at 5.2 63.9 r=2.8
+clear at 3.2 64.1 r=2.8
+clear at 1.3 64.1 r=2.8
+clear at -0.6 63.9 r=2.8
+clear at -2.4 63.5 r=2.8
+clear at -4.2 62.8 r=2.8
+clear at -5.8 62.0 r=2.8
+clear at -7.3 61.0 r=2.8
+clear at -8.6 59.8 r=2.8
+clear at -9.7 58.5 r=2.8
+clear at -10.7 57.1 r=2.8
+clear at -11.5 55.7 r=2.8
+clear at -12.1 54.2 r=2.8
+clear at -12.5 52.6 r=2.8
+clear at -12.7 51.0 r=2.8
+clear at -12.7 49.5 r=2.8
+clear at -12.5 48.0 r=2.8
+clear at -31 36 r=6 all
+clear at 0 79 r=6 all
+clear at -22 68 r=6 all
+clear at 40 22 r=9 all
+clear at 38 46 r=6 all
+clear at 52 -8 r=6 all
+brush seabed at 0 -6 r=35 s=10 frames=30
+brush seabed at -50 -4 r=23 s=10 frames=30
+brush sand at 0.0 20.0 r=2 s=10 frames=18
+brush sand at -3.0 21.3 r=2 s=10 frames=18
+brush sand at -6.0 22.7 r=2 s=10 frames=18
+brush sand at -9.0 24.0 r=2 s=10 frames=18
+brush sand at -11.8 25.5 r=2 s=10 frames=18
+brush sand at -14.5 27.0 r=2 s=10 frames=18
+brush sand at -17.2 28.5 r=2 s=10 frames=18
+brush sand at -20.0 30.0 r=2 s=10 frames=18
+brush sand at -22.5 31.5 r=2 s=10 frames=18
+brush sand at -25.0 33.0 r=2 s=10 frames=18
+brush sand at -27.5 34.5 r=2 s=10 frames=18
+brush sand at -30.0 36.0 r=2 s=10 frames=18
+brush sand at 0.0 78.0 r=2 s=10 frames=18
+brush sand at -3.0 77.5 r=2 s=10 frames=18
+brush sand at -6.0 77.0 r=2 s=10 frames=18
+brush sand at -9.0 76.5 r=2 s=10 frames=18
+brush sand at -12.0 76.0 r=2 s=10 frames=18
+brush sand at -14.5 74.2 r=2 s=10 frames=18
+brush sand at -17.0 72.5 r=2 s=10 frames=18
+brush sand at -19.5 70.8 r=2 s=10 frames=18
+brush sand at -22.0 69.0 r=2 s=10 frames=18
+brush sand at -23.8 66.8 r=2 s=10 frames=18
+brush sand at -25.7 64.7 r=2 s=10 frames=18
+brush sand at -27.5 62.5 r=2 s=10 frames=18
+brush sand at -29.3 60.3 r=2 s=10 frames=18
+brush sand at -31.2 58.2 r=2 s=10 frames=18
+brush sand at -33.0 56.0 r=2 s=10 frames=18
+brush sand at -33.8 53.0 r=2 s=10 frames=18
+brush sand at -34.5 50.0 r=2 s=10 frames=18
+brush sand at -35.2 47.0 r=2 s=10 frames=18
+brush sand at -36.0 44.0 r=2 s=10 frames=18
+brush sand at -34.3 41.3 r=2 s=10 frames=18
+brush sand at -32.7 38.7 r=2 s=10 frames=18
+brush sand at -31.0 36.0 r=2 s=10 frames=18
+brush sand at 36.0 -5.0 r=2 s=10 frames=18
+brush sand at 37.0 -2.2 r=2 s=10 frames=18
+brush sand at 38.0 0.5 r=2 s=10 frames=18
+brush sand at 39.0 3.2 r=2 s=10 frames=18
+brush sand at 40.0 6.0 r=2 s=10 frames=18
+brush sand at 39.6 8.8 r=2 s=10 frames=18
+brush sand at 39.2 11.6 r=2 s=10 frames=18
+brush sand at 38.8 14.4 r=2 s=10 frames=18
+brush sand at 38.4 17.2 r=2 s=10 frames=18
+brush sand at 38.0 20.0 r=2 s=10 frames=18
+brush sand at 38.8 22.8 r=2 s=10 frames=18
+brush sand at 39.6 25.6 r=2 s=10 frames=18
+brush sand at 40.4 28.4 r=2 s=10 frames=18
+brush sand at 41.2 31.2 r=2 s=10 frames=18
+brush sand at 42.0 34.0 r=2 s=10 frames=18
+brush sand at 41.0 37.0 r=2 s=10 frames=18
+brush sand at 40.0 40.0 r=2 s=10 frames=18
+brush sand at 39.0 43.0 r=2 s=10 frames=18
+brush sand at 38.0 46.0 r=2 s=10 frames=18
+brush sand at 0.0 -82.0 r=2 s=10 frames=18
+brush sand at 0.0 -79.0 r=2 s=10 frames=18
+brush sand at 0.0 -76.0 r=2 s=10 frames=18
+brush sand at 0.0 -73.0 r=2 s=10 frames=18
+brush sand at 0.0 -70.0 r=2 s=10 frames=18
+brush sand at 0.0 -66.7 r=2 s=10 frames=18
+brush sand at 0.0 -63.3 r=2 s=10 frames=18
+brush sand at 0.0 -60.0 r=2 s=10 frames=18
+brush sand at 0.0 -56.7 r=2 s=10 frames=18
+brush sand at 0.0 -53.3 r=2 s=10 frames=18
+brush sand at 0.0 -50.0 r=2 s=10 frames=18
+brush sand at 0.0 -46.7 r=2 s=10 frames=18
+brush sand at 0.0 -43.3 r=2 s=10 frames=18
+brush sand at 0.0 -40.0 r=2 s=10 frames=18
+brush sand at 0.0 -37.0 r=2 s=10 frames=18
+brush sand at 0.0 -34.0 r=2 s=10 frames=18
+brush sand at 48.0 -34.0 r=2 s=10 frames=18
+brush sand at 45.2 -34.4 r=2 s=10 frames=18
+brush sand at 42.4 -34.8 r=2 s=10 frames=18
+brush sand at 39.6 -35.2 r=2 s=10 frames=18
+brush sand at 36.8 -35.6 r=2 s=10 frames=18
+brush sand at 34.0 -36.0 r=2 s=10 frames=18
+brush sand at 31.0 -36.7 r=2 s=10 frames=18
+brush sand at 28.0 -37.3 r=2 s=10 frames=18
+brush sand at 25.0 -38.0 r=2 s=10 frames=18
+brush sand at 22.0 -38.7 r=2 s=10 frames=18
+brush sand at 19.0 -39.3 r=2 s=10 frames=18
+brush sand at 16.0 -40.0 r=2 s=10 frames=18
+brush sand at 13.0 -40.5 r=2 s=10 frames=18
+brush sand at 10.0 -41.0 r=2 s=10 frames=18
+brush sand at 7.0 -41.5 r=2 s=10 frames=18
+brush sand at 4.0 -42.0 r=2 s=10 frames=18
+brush sand at -35.0 -6.0 r=2 s=10 frames=18
+brush sand at -38.5 -5.0 r=2 s=10 frames=18
+brush sand at -42.0 -4.0 r=2 s=10 frames=18
+brush sand at -45.0 -2.5 r=2 s=10 frames=18
+brush sand at -48.0 -1.0 r=2 s=10 frames=18
+brush sand at -51.0 1.0 r=2 s=10 frames=18
+brush sand at -54.0 3.0 r=2 s=10 frames=18
+brush sand at 0.0 25.0 r=2 s=10 frames=18
+brush sand at 2.7 25.4 r=2 s=10 frames=18
+brush sand at 5.2 26.1 r=2 s=10 frames=18
+brush sand at 7.7 27.2 r=2 s=10 frames=18
+brush sand at 10.0 28.4 r=2 s=10 frames=18
+brush sand at 12.0 30.0 r=2 s=10 frames=18
+brush sand at 13.9 31.7 r=2 s=10 frames=18
+brush sand at 15.5 33.6 r=2 s=10 frames=18
+brush sand at 16.9 35.7 r=2 s=10 frames=18
+brush sand at 18.0 37.9 r=2 s=10 frames=18
+brush sand at 18.8 40.2 r=2 s=10 frames=18
+brush sand at 19.4 42.5 r=2 s=10 frames=18
+brush sand at 19.6 44.9 r=2 s=10 frames=18
+brush sand at 19.6 47.2 r=2 s=10 frames=18
+brush sand at 19.3 49.5 r=2 s=10 frames=18
+brush sand at 18.7 51.7 r=2 s=10 frames=18
+brush sand at 17.9 53.8 r=2 s=10 frames=18
+brush sand at 16.8 55.8 r=2 s=10 frames=18
+brush sand at 15.6 57.5 r=2 s=10 frames=18
+brush sand at 14.1 59.2 r=2 s=10 frames=18
+brush sand at 12.6 60.6 r=2 s=10 frames=18
+brush sand at 10.8 61.7 r=2 s=10 frames=18
+brush sand at 9.0 62.7 r=2 s=10 frames=18
+brush sand at 7.1 63.4 r=2 s=10 frames=18
+brush sand at 5.2 63.9 r=2 s=10 frames=18
+brush sand at 3.2 64.1 r=2 s=10 frames=18
+brush sand at 1.3 64.1 r=2 s=10 frames=18
+brush sand at -0.6 63.9 r=2 s=10 frames=18
+brush sand at -2.4 63.5 r=2 s=10 frames=18
+brush sand at -4.2 62.8 r=2 s=10 frames=18
+brush sand at -5.8 62.0 r=2 s=10 frames=18
+brush sand at -7.3 61.0 r=2 s=10 frames=18
+brush sand at -8.6 59.8 r=2 s=10 frames=18
+brush sand at -9.7 58.5 r=2 s=10 frames=18
+brush sand at -10.7 57.1 r=2 s=10 frames=18
+brush sand at -11.5 55.7 r=2 s=10 frames=18
+brush sand at -12.1 54.2 r=2 s=10 frames=18
+brush sand at -12.5 52.6 r=2 s=10 frames=18
+brush sand at -12.7 51.0 r=2 s=10 frames=18
+brush sand at -12.7 49.5 r=2 s=10 frames=18
+brush sand at -12.5 48.0 r=2 s=10 frames=18
+brush rock at 0.0 63.5 r=2.2 s=10 frames=18
+brush rock at 6.3 62.2 r=2.2 s=10 frames=18
+brush rock at 11.5 58.4 r=2.2 s=10 frames=18
+brush rock at 14.7 52.8 r=2.2 s=10 frames=18
+brush rock at 15.4 46.4 r=2.2 s=10 frames=18
+brush rock at 13.4 40.2 r=2.2 s=10 frames=18
+brush rock at 9.1 35.5 r=2.2 s=10 frames=18
+brush rock at 3.2 32.8 r=2.2 s=10 frames=18
+brush rock at -3.2 32.8 r=2.2 s=10 frames=18
+brush rock at -9.1 35.5 r=2.2 s=10 frames=18
+brush rock at -13.4 40.2 r=2.2 s=10 frames=18
+brush rock at -15.4 46.4 r=2.2 s=10 frames=18
+brush rock at -14.7 52.8 r=2.2 s=10 frames=18
+brush rock at -11.5 58.4 r=2.2 s=10 frames=18
+brush rock at -6.3 62.2 r=2.2 s=10 frames=18
+brush grass at 0 48 r=9 s=10 frames=30
+# --- the root cellars: in from the west, Wick's hole in the middle, out at the north beach; the rats' cellar ---------------
+dig -30.5,36.2 -24,39.5 -14,44 -4,47 0,48 r=2 slope=0 as=cellar
+dig 0,48 7,50.5 r=1.8 slope=0 as=cellarden
+dig 0,48 0,60 0,70 0,78 r=2 slope=0 as=cellar
+dig -22,68 -16,62.5 -10.5,59 r=1.8 slope=0 as=ratcellar
+# --- the board walks: the square, and one walk each way --------------------------------------------------------------------
+push at -6 -14 h=-0.8 yaw=0
+call boardwalk n=8 wide=8 y=2.25 rs=none rn=none
+pop
+push at 1.5 -35 h=-0.8 yaw=270
+call boardwalk n=14 wide=2 y=2.25 rs=none rn=none
+pop
+push at -6 -4.5 h=-0.8 yaw=180
+call boardwalk n=19 wide=2 y=2.25 rs=none rn=none
+pop
+push at 6 -9.5 h=-0.8 yaw=0
+call boardwalk n=29 wide=2 y=2.25 rs=none rn=none
+pop
+push at 49.5 -9.5 h=-9 yaw=0
+call boardwalk n=4 wide=2 y=10.45 rs=none rn=none
+pop
+push at 1.5 -2 h=-0.8 yaw=270
+call boardwalk n=14 wide=2 y=2.25 rs=none rn=none
+pop
+push at 10.25 -6.5 h=-0.8 yaw=270
+call boardwalk n=3 wide=2 y=2.25 rs=none rn=none
+pop
+push at 55.65 -8 h=-3.4 yaw=270
+place Block_Ladder_Tier3 - at 0 0 y=-0.05
+place Block_Ladder_Tier3 - at 0 0 y=2.37
+pop
+# --- lamps -----------------------------------------------------------------------------------------------------------------
+place Story_Light safelamphome at -2.6 -46.9 ground sit
+prop safelamphome obj.name=safe lamp home
+prop safelamphome light.group=safe
+prop safelamphome light.on=1
+place Story_Light safelamphome2 at 2.6 -46.9 ground sit
+prop safelamphome2 obj.name=safe lamp home2
+prop safelamphome2 light.group=safe
+prop safelamphome2 light.on=1
+place Story_Light safelampsquare at 0 -8 h=1.45
+prop safelampsquare obj.name=safe lamp square
+prop safelampsquare light.group=safe
+prop safelampsquare light.on=1
+place Story_Light safelampmangrove at -37.6 -2.2 ground sit
+prop safelampmangrove obj.name=safe lamp mangrove
+prop safelampmangrove light.group=safe
+prop safelampmangrove light.on=1
+place Story_Light safelampcellar at -33.6 32.6 ground sit
+prop safelampcellar obj.name=safe lamp cellar
+prop safelampcellar light.group=safe
+prop safelampcellar light.on=1
+place Story_Light safelamphill at 3.6 22.6 ground sit
+prop safelamphill obj.name=safe lamp hill
+prop safelamphill light.group=safe
+prop safelamphill light.on=1
+place Zone_Trigger safehome at 0 -49.5 h=3.1
+prop safehome obj.name=safehome
+prop safehome zone.radius=1
+place Zone_Trigger safesquare at 0 -6.4 h=1.5
+prop safesquare obj.name=safesquare
+prop safesquare zone.radius=1
+place Zone_Trigger safemangrove at -36.5 -3.6 h=1.2
+prop safemangrove obj.name=safemangrove
+prop safemangrove zone.radius=1
+place Zone_Trigger safecellar at -32.6 34 h=3
+prop safecellar obj.name=safecellar
+prop safecellar zone.radius=1
+place Zone_Trigger safehill at 2.4 21.6 h=2.3
+prop safehill obj.name=safehill
+prop safehill zone.radius=1
+place Story_Light vlampnell at 6.6 -2.4 ground sit
+prop vlampnell obj.name=lamp nell
+prop vlampnell light.group=village
+prop vlampnell light.on=1
+place Story_Light vlamptam at 20.4 -13.4 ground sit
+prop vlamptam obj.name=lamp tam
+prop vlamptam light.group=village
+prop vlamptam light.on=1
+place Story_Light vlampmoss at -47.5 -5 ground sit
+prop vlampmoss obj.name=lamp moss
+prop vlampmoss light.group=village
+prop vlampmoss light.on=1
+place Story_Light vlamppearl at 50 -4.9 ground sit
+prop vlamppearl obj.name=lamp pearl
+prop vlamppearl light.group=village
+prop vlamppearl light.on=1
+place Story_Light vlampwick at -9 21.2 ground sit
+prop vlampwick obj.name=lamp wick
+prop vlampwick light.group=village
+prop vlampwick light.on=1
+place Story_Light vlampv1 at -5.2 -2.8 h=1.45
+prop vlampv1 obj.name=lamp v1
+prop vlampv1 light.group=village
+prop vlampv1 light.on=1
+place Story_Light vlampv2 at 5.2 -13.2 h=1.45
+prop vlampv2 obj.name=lamp v2
+prop vlampv2 light.group=village
+prop vlampv2 light.on=1
+place Story_Light vlampv3 at -2.4 -25 ground sit
+prop vlampv3 obj.name=lamp v3
+prop vlampv3 light.group=village
+prop vlampv3 light.on=1
+place Story_Light vlampv4 at -20 -3.2 ground sit
+prop vlampv4 obj.name=lamp v4
+prop vlampv4 light.group=village
+prop vlampv4 light.on=1
+place Story_Light vlampv5 at 34 -11 ground sit
+prop vlampv5 obj.name=lamp v5
+prop vlampv5 light.group=village
+prop vlampv5 light.on=1
+place Story_Light vlampv6 at 2.5 10 ground sit
+prop vlampv6 obj.name=lamp v6
+prop vlampv6 light.group=village
+prop vlampv6 light.on=1
+# --- the Counting Porch: floor, two walls, roof, the bench for whoever is found, the post ----------------------------------
+push at 0 -50 h=2.8
+place Block_Floor_Wood - at -2.25 -1.5 y=0.1
+place Block_Floor_Wood - at -2.25 0 y=0.1
+place Block_Floor_Wood - at -2.25 1.5 y=0.1
+place Block_Floor_Wood - at -0.75 -1.5 y=0.1
+place Block_Floor_Wood - at -0.75 0 y=0.1
+place Block_Floor_Wood - at -0.75 1.5 y=0.1
+place Block_Floor_Wood - at 0.75 -1.5 y=0.1
+place Block_Floor_Wood - at 0.75 0 y=0.1
+place Block_Floor_Wood - at 0.75 1.5 y=0.1
+place Block_Floor_Wood - at 2.25 -1.5 y=0.1
+place Block_Floor_Wood - at 2.25 0 y=0.1
+place Block_Floor_Wood - at 2.25 1.5 y=0.1
+place Block_Wall_Wood - at -3 -1.5 y=0.1 yaw=90
+place Block_Wall_Wood - at -3 0 y=0.1 yaw=90
+place Block_Wall_Wood - at -3 1.5 y=0.1 yaw=90
+place Block_Pillar_Wood - at -3 -2.25 y=0.1
+place Block_Pillar_Wood - at -3 2.25 y=0.1
+place Block_Wall_Wood - at 3 -1.5 y=0.1 yaw=90
+place Block_Wall_Wood - at 3 0 y=0.1 yaw=90
+place Block_Wall_Wood - at 3 1.5 y=0.1 yaw=90
+place Block_Pillar_Wood - at 3 -2.25 y=0.1
+place Block_Pillar_Wood - at 3 2.25 y=0.1
+roof 4 3 at -3 -2.25 y=0.1 wood
+call lg_box x=-2.45 y=0.35 z=0 w=0.6 h=0.5 d=4.3 al=homewood
+call lg_box x=0 y=1.45 z=3 w=0.55 h=2.9 d=0.55 al=homewood
+call lg_box x=0 y=2.96 z=3 w=0.8 h=0.16 d=0.8 al=homewood
+call lg_box x=-0.18 y=0.95 z=2.71 w=0.03 h=0.16 d=0.03 al=chalk
+call lg_box x=-0.09 y=0.95 z=2.71 w=0.03 h=0.16 d=0.03 al=chalk
+call lg_box x=0.00 y=0.95 z=2.71 w=0.03 h=0.16 d=0.03 al=chalk
+call lg_box x=0.09 y=0.95 z=2.71 w=0.03 h=0.16 d=0.03 al=chalk
+call lg_box x=0.18 y=0.95 z=2.71 w=0.03 h=0.16 d=0.03 al=chalk
+call lg_box x=-0.14 y=0.72 z=2.71 w=0.03 h=0.16 d=0.03 al=chalk
+call lg_box x=-0.04 y=0.72 z=2.71 w=0.03 h=0.16 d=0.03 al=chalk
+call lg_box x=0.04 y=0.72 z=2.71 w=0.03 h=0.16 d=0.03 al=chalk
+call lg_box x=0.14 y=0.72 z=2.71 w=0.03 h=0.16 d=0.03 al=chalk
+call lg_box x=0 y=1.5 z=2.7 w=0.42 h=0.42 d=0.05 al=countmark
+call lg_box x=0 y=1.5 z=2.7 w=0.42 h=0.42 d=0.05 al=homemark
+place Camera_Point countcam at 0 2 y=1.5
+place Bench_01 - at 1.9 -1.7 y=0.1 yaw=180
+place Loot_Chest prize at 1.9 0.9 y=0.12 yaw=270
+place Note_Paper lastnote at 2.3 0 y=0.6 drop
+pop
+place Note_Sign rules at -1.7 -53.6 ground sit yaw=180
+place Placeable_Lantern_Metal - at -2.45 -52.9 ground sit
+prop countcam obj.name=countcam
+prop prize obj.name=prize
+prop prize beh.hidden=1
+prop prize note.title=The Prize Box
+prop prize loot.refill=0
+loot prize story:lgpiece04*1;TitaniumOre*2;ExplosiveGoo*4;MetalIngot*6;CopperIngot*4;Cooked_GenericMeat*2
+place Note_Board - at 5.6 -44.6 ground sit yaw=200
+# --- the straw men: their row before the porch, their homes, the places they may stand -------------------------------------
+place Placeable_Scarecrow_Advanced straw1 at -5.0 -41.5 ground sit yaw=270
+place Zone_Trigger row1 at -5.00 -41.50 ground y=0
+prop row1 obj.name=row1
+prop row1 zone.radius=1
+place Zone_Trigger straw1home at -2.50 -21.00 ground y=0
+prop straw1home obj.name=straw1home
+prop straw1home zone.radius=1
+place Zone_Trigger spot1 at -2.50 -36.00 ground y=0
+prop spot1 obj.name=spot1
+prop spot1 zone.radius=1
+place Zone_Trigger spot1 at 2.50 -32.00 ground y=0
+prop spot1 obj.name=spot1
+prop spot1 zone.radius=1
+place Zone_Trigger spot1 at -2.50 -28.00 ground y=0
+prop spot1 obj.name=spot1
+prop spot1 zone.radius=1
+place Zone_Trigger spot1 at 2.50 -24.00 ground y=0
+prop spot1 obj.name=spot1
+prop spot1 zone.radius=1
+place Zone_Trigger spot1 at -2.50 -20.00 ground y=0
+prop spot1 obj.name=spot1
+prop spot1 zone.radius=1
+place Zone_Trigger spot1 at 2.50 -16.00 ground y=0
+prop spot1 obj.name=spot1
+prop spot1 zone.radius=1
+place Zone_Trigger spot1 at -9.50 -22.00 ground y=0
+prop spot1 obj.name=spot1
+prop spot1 zone.radius=1
+place Zone_Trigger spot1 at -9.50 -26.50 ground y=0
+prop spot1 obj.name=spot1
+prop spot1 zone.radius=1
+place Zone_Trigger spot1 at 9.50 -24.00 ground y=0
+prop spot1 obj.name=spot1
+prop spot1 zone.radius=1
+prop straw1 obj.name=straw1
+prop straw1 beh.stalk=spot1|15|2.5|10|90
+prop straw1 beh.stalkIf=signal|counted\n!signal|homefree
+prop straw1 beh.stalkSound=event:/exploring/utopia/wood_putdown|0.7
+prop straw1 on.use=sound||event:/exploring/obstacles/mannequin_destroy\nmessage||Found you. (Back to the last lamp. Nothing is lost.)\nteleport|safehome\nmoveto|straw1|straw1home,0
+place Placeable_Scarecrow_Advanced straw2 at -2.5 -41.5 ground sit yaw=270
+place Zone_Trigger row2 at -2.50 -41.50 ground y=0
+prop row2 obj.name=row2
+prop row2 zone.radius=1
+place Zone_Trigger straw2home at 47.00 -5.50 ground y=0
+prop straw2home obj.name=straw2home
+prop straw2home zone.radius=1
+place Zone_Trigger spot2 at 9.00 -5.50 ground y=0
+prop spot2 obj.name=spot2
+prop spot2 zone.radius=1
+place Zone_Trigger spot2 at 12.90 -10.50 ground y=0
+prop spot2 obj.name=spot2
+prop spot2 zone.radius=1
+place Zone_Trigger spot2 at 16.80 -5.50 ground y=0
+prop spot2 obj.name=spot2
+prop spot2 zone.radius=1
+place Zone_Trigger spot2 at 20.70 -10.50 ground y=0
+prop spot2 obj.name=spot2
+prop spot2 zone.radius=1
+place Zone_Trigger spot2 at 24.60 -5.50 ground y=0
+prop spot2 obj.name=spot2
+prop spot2 zone.radius=1
+place Zone_Trigger spot2 at 28.50 -10.50 ground y=0
+prop spot2 obj.name=spot2
+prop spot2 zone.radius=1
+place Zone_Trigger spot2 at 32.40 -5.50 ground y=0
+prop spot2 obj.name=spot2
+prop spot2 zone.radius=1
+place Zone_Trigger spot2 at 36.30 -10.50 ground y=0
+prop spot2 obj.name=spot2
+prop spot2 zone.radius=1
+place Zone_Trigger spot2 at 40.20 -5.50 ground y=0
+prop spot2 obj.name=spot2
+prop spot2 zone.radius=1
+place Zone_Trigger spot2 at 44.10 -10.50 ground y=0
+prop spot2 obj.name=spot2
+prop spot2 zone.radius=1
+place Zone_Trigger spot2 at 48.00 -5.50 ground y=0
+prop spot2 obj.name=spot2
+prop spot2 zone.radius=1
+place Zone_Trigger spot2 at 21.00 -15.00 ground y=0
+prop spot2 obj.name=spot2
+prop spot2 zone.radius=1
+place Zone_Trigger spot2 at 28.00 -15.50 ground y=0
+prop spot2 obj.name=spot2
+prop spot2 zone.radius=1
+place Zone_Trigger spot2 at 20.60 -21.00 ground y=0
+prop spot2 obj.name=spot2
+prop spot2 zone.radius=1
+place Zone_Trigger spot2 at 28.40 -21.50 ground y=0
+prop spot2 obj.name=spot2
+prop spot2 zone.radius=1
+place Zone_Trigger spot2 at 16.00 2.50 ground y=0
+prop spot2 obj.name=spot2
+prop spot2 zone.radius=1
+place Zone_Trigger spot2 at 34.00 3.00 ground y=0
+prop spot2 obj.name=spot2
+prop spot2 zone.radius=1
+prop straw2 obj.name=straw2
+prop straw2 beh.stalk=spot2|15|2.5|10|90
+prop straw2 beh.stalkIf=signal|counted\n!signal|homefree
+prop straw2 beh.stalkSound=event:/exploring/utopia/wood_putdown|0.7
+prop straw2 on.use=sound||event:/exploring/obstacles/mannequin_destroy\nmessage||Found you. You should not have looked away. (Back to the last lamp. Nothing is lost.)\nteleport|safesquare\nmoveto|straw2|straw2home,0
+place Placeable_Scarecrow_Advanced straw3 at 0.0 -41.5 ground sit yaw=270
+place Zone_Trigger row3 at 0.00 -41.50 ground y=0
+prop row3 obj.name=row3
+prop row3 zone.radius=1
+place Zone_Trigger straw3home at -60.00 0.40 ground y=0
+prop straw3home obj.name=straw3home
+prop straw3home zone.radius=1
+place Zone_Trigger spot3 at -44.33 -1.16 ground y=0
+prop spot3 obj.name=spot3
+prop spot3 zone.radius=1
+place Zone_Trigger spot3 at -48.76 -2.30 ground y=0
+prop spot3 obj.name=spot3
+prop spot3 zone.radius=1
+place Zone_Trigger spot3 at -50.17 2.25 ground y=0
+prop spot3 obj.name=spot3
+prop spot3 zone.radius=1
+place Zone_Trigger spot3 at -54.36 1.54 ground y=0
+prop spot3 obj.name=spot3
+prop spot3 zone.radius=1
+place Zone_Trigger spot3 at -57.25 3.98 ground y=0
+prop spot3 obj.name=spot3
+prop spot3 zone.radius=1
+place Zone_Trigger spot3 at -59.01 0.87 ground y=0
+prop spot3 obj.name=spot3
+prop spot3 zone.radius=1
+place Zone_Trigger spot3 at -62.42 -0.53 ground y=0
+prop spot3 obj.name=spot3
+prop spot3 zone.radius=1
+place Zone_Trigger spot3 at -60.58 -4.47 ground y=0
+prop spot3 obj.name=spot3
+prop spot3 zone.radius=1
+place Zone_Trigger spot3 at -50.00 -9.00 ground y=0
+prop spot3 obj.name=spot3
+prop spot3 zone.radius=1
+place Zone_Trigger spot3 at -52.00 9.50 ground y=0
+prop spot3 obj.name=spot3
+prop spot3 zone.radius=1
+place Zone_Trigger spot3 at -44.00 3.50 ground y=0
+prop spot3 obj.name=spot3
+prop spot3 zone.radius=1
+prop straw3 obj.name=straw3
+prop straw3 beh.stalk=spot3|15|2.5|10|90
+prop straw3 beh.stalkIf=signal|counted\n!signal|homefree
+prop straw3 beh.stalkSound=event:/exploring/utopia/wood_putdown|0.7
+prop straw3 on.use=sound||event:/exploring/obstacles/mannequin_destroy\nmessage||Found you. It had been standing there for some time. (Back to the last lamp. Nothing is lost.)\nteleport|safemangrove\nmoveto|straw3|straw3home,0
+place Placeable_Scarecrow_Advanced straw4 at 2.5 -41.5 ground sit yaw=270
+place Zone_Trigger row4 at 2.50 -41.50 ground y=0
+prop row4 obj.name=row4
+prop row4 zone.radius=1
+place Zone_Trigger straw4home at 0.90 57.50 h=3.0
+prop straw4home obj.name=straw4home
+prop straw4home zone.radius=1
+place Zone_Trigger spot4 at -24.43 40.46 h=3.0
+prop spot4 obj.name=spot4
+prop spot4 zone.radius=1
+place Zone_Trigger spot4 at -20.24 40.04 h=3.0
+prop spot4 obj.name=spot4
+prop spot4 zone.radius=1
+place Zone_Trigger spot4 at -17.76 43.46 h=3.0
+prop spot4 obj.name=spot4
+prop spot4 zone.radius=1
+place Zone_Trigger spot4 at -13.63 43.02 h=3.0
+prop spot4 obj.name=spot4
+prop spot4 zone.radius=1
+place Zone_Trigger spot4 at -10.97 46.01 h=3.0
+prop spot4 obj.name=spot4
+prop spot4 zone.radius=1
+place Zone_Trigger spot4 at -7.03 44.99 h=3.0
+prop spot4 obj.name=spot4
+prop spot4 zone.radius=1
+place Zone_Trigger spot4 at -4.28 48.01 h=3.0
+prop spot4 obj.name=spot4
+prop spot4 zone.radius=1
+place Zone_Trigger spot4 at 0.82 47.34 h=3.0
+prop spot4 obj.name=spot4
+prop spot4 zone.radius=1
+place Zone_Trigger spot4 at -1.05 52.00 h=3.0
+prop spot4 obj.name=spot4
+prop spot4 zone.radius=1
+place Zone_Trigger spot4 at 1.05 56.00 h=3.0
+prop spot4 obj.name=spot4
+prop spot4 zone.radius=1
+place Zone_Trigger spot4 at -1.05 60.00 h=3.0
+prop spot4 obj.name=spot4
+prop spot4 zone.radius=1
+place Zone_Trigger spot4 at 1.05 63.50 h=3.0
+prop spot4 obj.name=spot4
+prop spot4 zone.radius=1
+place Zone_Trigger spot4 at -1.05 67.00 h=3.0
+prop spot4 obj.name=spot4
+prop spot4 zone.radius=1
+place Zone_Trigger spot4 at 1.05 70.50 h=3.0
+prop spot4 obj.name=spot4
+prop spot4 zone.radius=1
+place Zone_Trigger spot4 at -1.05 74.00 h=3.0
+prop spot4 obj.name=spot4
+prop spot4 zone.radius=1
+prop straw4 obj.name=straw4
+prop straw4 beh.stalk=spot4|15|2.5|10|90
+prop straw4 beh.stalkIf=signal|counted\n!signal|homefree
+prop straw4 beh.stalkSound=event:/exploring/utopia/wood_putdown|0.7
+prop straw4 on.use=sound||event:/exploring/obstacles/mannequin_destroy\nmessage||Found you. In the dark you never heard it move. (Back to the last lamp. Nothing is lost.)\nteleport|safecellar\nmoveto|straw4|straw4home,0
+place Placeable_Scarecrow_Advanced straw5 at 5.0 -41.5 ground sit yaw=270
+place Zone_Trigger row5 at 5.00 -41.50 ground y=0
+prop row5 obj.name=row5
+prop row5 zone.radius=1
+place Zone_Trigger straw5home at 7.00 43.00 ground y=0
+prop straw5home obj.name=straw5home
+prop straw5home zone.radius=1
+place Zone_Trigger spot5 at 9.26 29.54 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at 12.88 28.97 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at 12.97 32.60 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at 16.58 32.86 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at 15.78 36.36 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at 19.20 37.41 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at 17.58 40.57 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at 20.64 42.33 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at 18.31 44.95 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at 20.87 47.33 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at 17.99 49.27 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at 19.93 52.12 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at 16.70 53.27 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at 17.94 56.44 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at 14.56 56.74 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at 15.06 60.07 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at 11.75 59.53 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at 11.50 62.85 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at 8.47 61.50 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at 7.49 64.65 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at 4.93 62.60 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at 3.29 65.42 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at 1.34 62.83 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at -0.85 65.18 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at -2.07 62.21 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at -4.70 64.00 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at -5.12 60.86 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at -8.06 62.00 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at -7.67 58.89 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at -10.75 59.34 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at -9.59 56.46 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at -12.67 56.22 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at -10.83 53.76 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at -13.74 52.84 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at -11.37 50.95 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at -13.97 49.43 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at -11.21 48.15 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at -7.00 44.00 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at 7.00 43.00 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at 6.00 53.50 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+place Zone_Trigger spot5 at -7.00 53.00 ground y=0
+prop spot5 obj.name=spot5
+prop spot5 zone.radius=1
+prop straw5 obj.name=straw5
+prop straw5 beh.stalk=spot5|15|2.5|10|90
+prop straw5 beh.stalkIf=signal|counted\n!signal|homefree
+prop straw5 beh.stalkSound=event:/exploring/utopia/wood_putdown|0.7
+prop straw5 on.use=sound||event:/exploring/obstacles/mannequin_destroy\nmessage||Found you. Up here it only has to wait. (Back to the last lamp. Nothing is lost.)\nteleport|safehill\nmoveto|straw5|straw5home,0
+place Zone_Trigger runspot at -14.69 47.79 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at -10.49 50.04 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at -14.73 52.40 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at -9.98 53.48 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at -13.21 57.17 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at -8.30 56.78 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at -10.13 61.38 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at -5.51 59.53 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at -5.70 64.52 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at -1.80 61.35 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at -0.30 66.18 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at 2.51 61.95 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at 5.56 66.05 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at 7.00 61.12 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at 11.29 64.01 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at 11.20 58.82 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at 16.25 60.14 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at 14.61 55.15 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at 19.88 54.73 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at 16.80 50.40 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at 21.69 48.25 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at 17.41 45.00 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at 21.37 41.31 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at 16.25 39.45 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at 18.81 34.62 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at 13.32 34.36 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at 14.16 28.89 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at 8.77 30.29 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at -2.20 11.00 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at 2.20 5.50 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at 2.50 -15.00 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at -2.50 -19.33 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at 2.50 -23.67 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at -2.50 -28.00 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at 2.50 -32.33 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at -2.50 -36.67 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Zone_Trigger runspot at 2.50 -41.00 ground y=0
+prop runspot obj.name=runspot
+prop runspot zone.radius=1
+place Placeable_Scarecrow_Advanced run1 at -2.5 13 ground sit yaw=90
+place Zone_Trigger run1home at -2.50 13.00 ground y=0
+prop run1home obj.name=run1home
+prop run1home zone.radius=1
+prop run1 obj.name=run1
+prop run1 beh.hidden=1
+prop run1 beh.stalk=runspot|6|2.2|9|90
+prop run1 beh.stalkIf=signal|hob\n!signal|homefree
+prop run1 beh.stalkSound=event:/exploring/utopia/wood_putdown|0.8
+prop run1 on.use=sound||event:/exploring/obstacles/mannequin_destroy\nmessage||Found you! (Back to the lamp in the square. Run again.)\nteleport|safesquare\nmoveto|run1|run1home,0
+place Placeable_Scarecrow_Advanced run2 at 2.5 3 ground sit yaw=90
+place Zone_Trigger run2home at 2.50 3.00 ground y=0
+prop run2home obj.name=run2home
+prop run2home zone.radius=1
+prop run2 obj.name=run2
+prop run2 beh.hidden=1
+prop run2 beh.stalk=runspot|6|2.2|9|90
+prop run2 beh.stalkIf=signal|hob\n!signal|homefree
+prop run2 beh.stalkSound=event:/exploring/utopia/wood_putdown|0.8
+prop run2 on.use=sound||event:/exploring/obstacles/mannequin_destroy\nmessage||Found you! (Back to the lamp in the square. Run again.)\nteleport|safesquare\nmoveto|run2|run2home,0
+place Placeable_Scarecrow_Advanced run3 at -2.5 -17 ground sit yaw=90
+place Zone_Trigger run3home at -2.50 -17.00 ground y=0
+prop run3home obj.name=run3home
+prop run3home zone.radius=1
+prop run3 obj.name=run3
+prop run3 beh.hidden=1
+prop run3 beh.stalk=runspot|6|2.2|9|90
+prop run3 beh.stalkIf=signal|hob\n!signal|homefree
+prop run3 beh.stalkSound=event:/exploring/utopia/wood_putdown|0.8
+prop run3 on.use=sound||event:/exploring/obstacles/mannequin_destroy\nmessage||Found you! (Back to the lamp in the square. Run again.)\nteleport|safesquare\nmoveto|run3|run3home,0
+place Placeable_Scarecrow_Advanced run4 at 2.5 -29 ground sit yaw=90
+place Zone_Trigger run4home at 2.50 -29.00 ground y=0
+prop run4home obj.name=run4home
+prop run4home zone.radius=1
+prop run4 obj.name=run4
+prop run4 beh.hidden=1
+prop run4 beh.stalk=runspot|6|2.2|9|90
+prop run4 beh.stalkIf=signal|hob\n!signal|homefree
+prop run4 beh.stalkSound=event:/exploring/utopia/wood_putdown|0.8
+prop run4 on.use=sound||event:/exploring/obstacles/mannequin_destroy\nmessage||Found you! (Back to the lamp in the square. Run again.)\nteleport|safesquare\nmoveto|run4|run4home,0
+# --- the Counter: twelve metres of straw with his face against a post, and the post is hollow ------------------------------
+place Placeable_Scarecrow_Advanced counter at 0 47.6 h=15 yaw=90 scale=6
+prop counter obj.name=The Counter
+place Zone_Trigger turn1 at 0 47.6 h=15 yaw=126
+prop turn1 obj.name=turn1
+prop turn1 zone.radius=1
+place Zone_Trigger turn2 at 0 47.6 h=15 yaw=162
+prop turn2 obj.name=turn2
+prop turn2 zone.radius=1
+place Zone_Trigger turn3 at 0 47.6 h=15 yaw=198
+prop turn3 obj.name=turn3
+prop turn3 zone.radius=1
+place Zone_Trigger turn4 at 0 47.6 h=15 yaw=234
+prop turn4 obj.name=turn4
+prop turn4 zone.radius=1
+place Zone_Trigger turn5 at 0 45.4 h=15 yaw=270
+prop turn5 obj.name=turn5
+prop turn5 zone.radius=1
+place Zone_Trigger turn6 at 0 45.2 h=15 yaw=90
+prop turn6 obj.name=turn6
+prop turn6 zone.radius=1
+place Zone_Trigger turn7 at 0 47.6 h=15 yaw=90
+prop turn7 obj.name=turn7
+prop turn7 zone.radius=1
+push at 0 53.6 h=14.9
+call lg_box x=0 y=6.4 z=0.85 w=2.6 h=12.8 d=0.4 al=post
+call lg_box x=-1.0 y=6.4 z=0.05 w=0.6 h=12.8 d=1.3 al=post
+call lg_box x=1.0 y=6.4 z=0.05 w=0.6 h=12.8 d=1.3 al=post
+call lg_box x=0 y=7.55 z=-0.6 w=2.6 h=10.5 d=0.3 al=post
+call lg_box x=0 y=2.35 z=0.1 w=1.4 h=0.2 d=1.3 al=post
+call lg_box x=0 y=12.95 z=0.1 w=3.2 h=0.4 d=2.4 al=post
+call lg_box x=0 y=1.15 z=-0.62 w=1.36 h=2.2 d=0.12 al=hobdoor
+call lg_box x=0.5 y=1.1 z=-0.72 w=0.1 h=0.3 d=0.08 al=chalk
+pop
+prop hobdoor obj.name=hobdoor
+prop hobdoor beh.use=Open the little door in the post
+prop hobdoor if.use=count|Hiders|>=5
+prop hobdoor on.use=sound||event:/raft/door/door_squeal\nhide|hobdoor\nmessage||Inside the post, knees drawn up, sits the last one. He has been in here the whole time, a hand's width from that enormous face.
+prop hobdoor else.use=message||The little door will not move. Something very big is leaning on the post. (Find the other five first.)
+# --- six who hid, and the bench at home ------------------------------------------------------------------------------------
+place VP_Doll_Miranda nell at 13.1 4.1 h=1.62 yaw=20 scale=0.55
+place VP_Doll_Miranda nellhome at -2.5 -51.75 h=3.41 yaw=90 scale=0.47
+prop nellhome obj.name=Nell Home
+prop nellhome beh.hidden=1
+prop nell obj.name=Nell
+prop nell beh.use=Found you, Nell
+prop nell if.use=signal|counted
+prop nell else.use=message||Eyes shut, knees up. You have not counted yet, and those are the rules. (The post at the Counting Porch.)
+prop nell on.use=sound||event:/raft/door/door_squeal\nsignal||nell\nhide|Nell\nshow|Nell Home\ncount|Hiders|+1\nmoveto|The Counter|turn#Hiders,0\nlight|lamp nell|off\nmessage||NELL, FOUND. She was the only one at the table who would not look at you. (She has gone home to the bench.) Outside, a lamp goes out.
+place TP_Doll_Henry tam at 23.4 -17.4 h=10.98 yaw=200 scale=0.55
+place TP_Doll_Henry tamhome at -2.5 -51.13 h=3.41 yaw=90 scale=0.47
+prop tamhome obj.name=Tam Home
+prop tamhome beh.hidden=1
+prop tam obj.name=Tam
+prop tam beh.use=Found you, Tam
+prop tam if.use=signal|counted
+prop tam else.use=message||Eyes shut, knees up. You have not counted yet, and those are the rules. (The post at the Counting Porch.)
+prop tam on.use=sound||event:/raft/door/door_squeal\nsignal||tam\nhide|Tam\nshow|Tam Home\ncount|Hiders|+1\nmoveto|The Counter|turn#Hiders,0\nlight|lamp tam|off\nmessage||TAM, FOUND. He went as far up as up goes, and then he did not dare to come down. A lamp goes out below you.
+place TP_Doll_Henry moss at -55.4 5.6 h=3.2 yaw=140 scale=0.55
+place TP_Doll_Henry mosshome at -2.5 -50.51 h=3.41 yaw=90 scale=0.47
+prop mosshome obj.name=Moss Home
+prop mosshome beh.hidden=1
+prop moss obj.name=Moss
+prop moss beh.use=Found you, Moss
+prop moss if.use=signal|counted
+prop moss else.use=message||Eyes shut, knees up. You have not counted yet, and those are the rules. (The post at the Counting Porch.)
+prop moss on.use=sound||event:/raft/door/door_squeal\nsignal||moss\nhide|Moss\nshow|Moss Home\ncount|Hiders|+1\nmoveto|The Counter|turn#Hiders,0\nlight|lamp moss|off\nmessage||MOSS, FOUND. Dry as a biscuit, under a boat, in a tree. Behind you, in the black trees, a lamp goes out.
+place VP_Doll_Miranda pearl at 66.7 -7.2 h=-8.9 yaw=250 scale=0.55
+place VP_Doll_Miranda pearlhome at -2.5 -49.89 h=3.41 yaw=90 scale=0.47
+prop pearlhome obj.name=Pearl Home
+prop pearlhome beh.hidden=1
+prop pearl obj.name=Pearl
+prop pearl beh.use=Found you, Pearl
+prop pearl if.use=signal|counted
+prop pearl else.use=message||Eyes shut, knees up. You have not counted yet, and those are the rules. (The post at the Counting Porch.)
+prop pearl on.use=sound||event:/raft/door/door_squeal\nsignal||pearl\nhide|Pearl\nshow|Pearl Home\ncount|Hiders|+1\nmoveto|The Counter|turn#Hiders,0\nlight|lamp pearl|off\nmessage||PEARL, FOUND. How long can a doll hold her breath? Up at the pier, the lamp goes out. Something is knocking on wood.
+place TP_Doll_Henry wick at 6.4 50.2 h=3.05 yaw=250 scale=0.55
+place TP_Doll_Henry wickhome at -2.5 -49.27 h=3.41 yaw=90 scale=0.47
+prop wickhome obj.name=Wick Home
+prop wickhome beh.hidden=1
+prop wick obj.name=Wick
+prop wick beh.use=Found you, Wick
+prop wick if.use=signal|counted
+prop wick else.use=message||Eyes shut, knees up. You have not counted yet, and those are the rules. (The post at the Counting Porch.)
+prop wick on.use=sound||event:/raft/door/door_squeal\nsignal||wick\nhide|Wick\nshow|Wick Home\ncount|Hiders|+1\nmoveto|The Counter|turn#Hiders,0\nlight|lamp wick|off\nmessage||WICK, FOUND. He had a candle down here, but he blew it out when he heard you. Or when he heard something.
+place TP_Doll_Henry hob at 0 53.75 h=15.05 yaw=180 scale=0.55
+place TP_Doll_Henry hobhome at -2.5 -48.65 h=3.41 yaw=90 scale=0.47
+prop hobhome obj.name=Hob Home
+prop hobhome beh.hidden=1
+prop hob obj.name=Hob
+prop hob beh.use=Found you, Hob
+prop hob if.use=count|Hiders|>=5
+prop hob else.use=message||Eyes shut, knees up. You have not counted yet, and those are the rules. (The post at the Counting Porch.)
+prop hob on.use=sound||event:/raft/door/door_squeal\nsignal||hob\nhide|Hob\nshow|Hob Home\ncount|Hiders|+1\nmoveto|The Counter|turn6,0\nlight|group:village|off\nshow|run1\nshow|run2\nshow|run3\nshow|run4\nshow|seventh\nsignal||dash\nplaysound||event:/wildlife/boss/boss_rumble|0.8|once\nmessage||HOB, FOUND. ALL SIX! Now turn round, slowly, and RUN HOME. Touch the post before the straw men touch you!
+place VP_Doll_Miranda seventh at -2.5 -48.05 h=3.41 yaw=90 scale=0.4
+prop seventh obj.name=seventh
+prop seventh beh.hidden=1
+prop seventh beh.use=Count the bench
+prop seventh on.use=message||Nell. Tam. Moss. Pearl. Wick. Hob.\nwait|2\nmessage||That is six. There are seven on the bench.
+prop seventh tint.color=#1c1c1c
+prop seventh tint.amount=0.8
+prop countmark obj.name=countmark
+prop countmark beh.use=Put your face to the post and count to ten
+prop countmark if.use=quest|2
+prop countmark else.use=message||There is a sign by the porch with the rules on it. Better read them before you start something.
+prop countmark on.use=camera|countcam|countmark|9|30\nmessage||Ten. Nine. Eight.\nwait|3\nmoveto|straw1|straw1home,0\nmoveto|straw2|straw2home,0\nmoveto|straw3|straw3home,0\nmoveto|straw4|straw4home,0\nmoveto|straw5|straw5home,0\nmessage||Seven. Six. Five. Four. (Was that a foot on the boards?)\nwait|3\nmessage||Three. Two. One.\nwait|3\nhide|countmark\nshow|homemark\nsignal||counted\nmessage||COMING, READY OR NOT! You turn round. The five straw men are gone.
+prop homemark obj.name=homemark
+prop homemark beh.hidden=1
+prop homemark beh.use=Touch home
+prop homemark if.use=signal|hob\n!signal|homefree
+prop homemark else.use=message||Home. Nothing can touch you while you stand under the lamps. But there are still some of them out there. (Or, if you have found them all: you have won already.)
+prop homemark on.use=camera|countcam|homemark|5|30\nsignal||homefree\nhide|run1\nhide|run2\nhide|run3\nhide|run4\nmoveto|straw1|row1,0\nmoveto|straw2|row2,0\nmoveto|straw3|row3,0\nmoveto|straw4|row4,0\nmoveto|straw5|row5,0\nmoveto|The Counter|turn7,0\nhide|hushfog\nhide|creaks\nlight|group:village|on\nshow|prize\nshow|lastnote\nwait|5\nmessage||HOME FREE! The fog is going. The straw men stand in their row again, as if they had never moved, and one of them has lost his hat.
+prop lastnote obj.name=lastnote
+prop lastnote beh.hidden=1
+# --- the meeting hut: a table laid for six ---------------------------------------------------------------------------------
+push at 11 2 h=1.5
+place Block_Floor_Wood - at -2.25 -2.25 y=0.1
+place Block_Floor_Wood - at -2.25 -0.75 y=0.1
+place Block_Floor_Wood - at -2.25 0.75 y=0.1
+place Block_Floor_Wood - at -2.25 2.25 y=0.1
+place Block_Floor_Wood - at -0.75 -2.25 y=0.1
+place Block_Floor_Wood - at -0.75 -0.75 y=0.1
+place Block_Floor_Wood - at -0.75 0.75 y=0.1
+place Block_Floor_Wood - at -0.75 2.25 y=0.1
+place Block_Floor_Wood - at 0.75 -2.25 y=0.1
+place Block_Floor_Wood - at 0.75 -0.75 y=0.1
+place Block_Floor_Wood - at 0.75 0.75 y=0.1
+place Block_Floor_Wood - at 0.75 2.25 y=0.1
+place Block_Floor_Wood - at 2.25 -2.25 y=0.1
+place Block_Floor_Wood - at 2.25 -0.75 y=0.1
+place Block_Floor_Wood - at 2.25 0.75 y=0.1
+place Block_Floor_Wood - at 2.25 2.25 y=0.1
+place Block_Wall_Thatch - at -2.25 3 y=0.1
+place Block_Wall_Thatch - at 3 -2.25 y=0.1 yaw=90
+place Block_Wall_Thatch - at -3 -2.25 y=0.1 yaw=90
+place Block_Wall_Thatch - at -0.75 3 y=0.1
+place Block_Wall_Thatch - at 3 -0.75 y=0.1 yaw=90
+place Block_Wall_Thatch - at -3 -0.75 y=0.1 yaw=90
+place Block_Wall_Thatch - at -0.75 -3 y=0.1
+place Block_Wall_Thatch - at 0.75 3 y=0.1
+place Block_Wall_Window_Thatch - at 3 0.75 y=0.1 yaw=90
+place Block_Wall_Thatch - at -3 0.75 y=0.1 yaw=90
+place Block_Wall_Window_Thatch - at 0.75 -3 y=0.1
+place Block_Wall_Thatch - at 2.25 3 y=0.1
+place Block_Wall_Thatch - at 3 2.25 y=0.1 yaw=90
+place Block_Wall_Thatch - at -3 2.25 y=0.1 yaw=90
+place Block_Wall_Thatch - at 2.25 -3 y=0.1
+place Block_Pillar_Wood - at -3 -3 y=-0.4
+place Block_Pillar_Wood - at -3 3 y=-0.4
+place Block_Pillar_Wood - at 3 -3 y=-0.4
+place Block_Pillar_Wood - at 3 3 y=-0.4
+call lg_box x=-2.25 z=-3.55 y=-0.42 w=1.5 h=0.7 d=0.8 al=meetstep
+roof 4 4 at -3 -3 y=0.1
+place Placeable_Table_Round - at -0.3 0.3 y=0.1
+place TP_FoldingStool - at -1.5 0.9 y=0.1
+place VP_Doll_Miranda dollA at -1.5 0.9 y=0.5 yaw=100 scale=0.5
+place Zone_Trigger dollAturn at -1.5 0.9 y=0.5 yaw=145
+prop dollAturn obj.name=dollAturn
+prop dollAturn zone.radius=1
+prop dollA obj.name=dollA
+prop dollA beh.use=Look closer
+prop dollA on.use=message||Cloth and buttons. Not this one. She is facing the table like the rest.
+place TP_FoldingStool - at -1.5 -0.3 y=0.1
+place VP_Doll_Miranda dollB at -1.5 -0.3 y=0.5 yaw=80 scale=0.5
+place Zone_Trigger dollBturn at -1.5 -0.3 y=0.5 yaw=125
+prop dollBturn obj.name=dollBturn
+prop dollBturn zone.radius=1
+prop dollB obj.name=dollB
+prop dollB beh.use=Look closer
+prop dollB on.use=message||Cloth and buttons. Not this one. She is facing the table like the rest.
+place TP_FoldingStool - at 0.9 0.9 y=0.1
+place VP_Doll_Miranda dollC at 0.9 0.9 y=0.5 yaw=260 scale=0.5
+place Zone_Trigger dollCturn at 0.9 0.9 y=0.5 yaw=220
+prop dollCturn obj.name=dollCturn
+prop dollCturn zone.radius=1
+prop dollC obj.name=dollC
+prop dollC beh.use=Look closer
+prop dollC on.use=message||Cloth and buttons. Not this one. She is facing the table like the rest.
+place TP_FoldingStool - at 0.9 -0.3 y=0.1
+place VP_Doll_Miranda dollD at 0.9 -0.3 y=0.5 yaw=280 scale=0.5
+place Zone_Trigger dollDturn at 0.9 -0.3 y=0.5 yaw=235
+prop dollDturn obj.name=dollDturn
+prop dollDturn zone.radius=1
+prop dollD obj.name=dollD
+prop dollD beh.use=Look closer
+prop dollD on.use=message||Cloth and buttons. Not this one. She is facing the table like the rest.
+place TP_FoldingStool - at -0.3 -1.2 y=0.1
+place VP_Doll_Miranda dollE at -0.3 -1.2 y=0.5 yaw=0 scale=0.5
+place Zone_Trigger dollEturn at -0.3 -1.2 y=0.5 yaw=180
+prop dollEturn obj.name=dollEturn
+prop dollEturn zone.radius=1
+prop dollE obj.name=dollE
+prop dollE beh.use=Look closer
+prop dollE on.use=message||Cloth and buttons. Not this one. She is facing the table like the rest.
+place TP_FoldingStool - at -0.3 1.9 y=0.1
+place Candle_01 - at -0.3 0.3 y=0.83
+place Note_Paper laid at -0.5 0.85 y=1.1 drop
+place Loot_ChestSmall - at -2.4 2.3 y=0.1 yaw=135
+pop
+place Zone_Trigger dollturn at 10 -5 h=1.6
+prop dollturn obj.name=dollturn
+prop dollturn zone.id=dollturn
+prop dollturn zone.radius=1.6
+prop dollturn zone.repeat=never
+prop dollturn if.enter=signal|nell
+prop dollturn on.enter=moveto|dollA|dollAturn,0\nmoveto|dollB|dollBturn,0\nmoveto|dollC|dollCturn,0\nmoveto|dollD|dollDturn,0\nmoveto|dollE|dollEturn,0\nplaysound||event:/exploring/utopia/wood_putdown|0.8|once\nmessage||Behind you, in the hut, five stools scrape on the floor.
+# --- five empty huts on posts ----------------------------------------------------------------------------------------------
+push at -12 -26 h=1.2 yaw=270
+call stilt_hut y=2.6 w2=none foot=1.6
+place Placeable_Table_Round - at 3.2 2.6 y=2.6 yaw=0
+place Note_Paper whyleft at 3.2 2.6 y=3.6 drop
+place Loot_Crate - at 0.9 3.7 y=2.6
+place Doll_B_Stand - at 0.8 0.9 y=2.95
+pop
+push at 12 -20 h=1.2 yaw=90
+call stilt_hut y=2.6 w5=none foot=1.6
+place Rug_01 - at 2.2 2.4 y=2.62
+place Note_Paper strawcare at 3.6 3.6 y=3.5 drop
+place "Box Small" - at 3.6 3.6 y=2.6
+place Loot_Barrel - at 0.9 3.6 y=2.6
+place Placeable_Scarecrow - at 2 2.8 y=2.6 yaw=90
+pop
+push at -12 4 h=1.2 yaw=270
+call stilt_hut y=2.6 w1=none foot=1.6
+place Placeable_Piano hushpiano at 3.5 3.5 y=2.6 yaw=180
+place Note_Paper pianonote at 1 2.4 y=3.5 drop
+place "Box Small" - at 1 2.4 y=2.6
+place Loot_ChestSmall - at 0.8 3.8 y=2.6
+pop
+prop hushpiano beh.use=Press one key
+prop hushpiano on.use=sound||event:/exploring/obstacles/bicyclebell\nwait|3\nplaysound||event:/exploring/utopia/wood_putdown|0.9|once\nwait|1\nplaysound||event:/exploring/utopia/wood_putdown|0.9|once\nmessage||You play one note. Under the floor, something knocks twice. It is keeping time.
+push at -20 -12 h=1.2 yaw=180
+call stilt_hut y=2.6 w4=none foot=1.6
+place Bench_01 - at 2.2 3.7 y=2.6
+place Note_Paper record at 1.1 3.6 y=3.5 drop
+place "Box Small" - at 1.1 3.6 y=2.6
+place Loot_Crate - at 3.7 2.4 y=2.6
+pop
+push at 28 -2 h=1.2 yaw=0
+call stilt_hut y=2.6 w6=none foot=1.6
+place Placeable_Table_Round - at 2.8 3 y=2.6
+place Note_Paper fogtable at 2.8 3 y=3.6 drop
+place Loot_Barrel - at 0.8 3.6 y=2.6
+place Candle_01 - at 2.5 2.5 y=3.33
+pop
+# --- the net tower ---------------------------------------------------------------------------------------------------------
+call ladtowerout x=24 z=-18 h0=1.2 lv=4 a=nettower dz=3 sf=1
+push at 24 -18 h=1.2
+place ReefHuts_Cloths - at -1.66 -0.6 y=5 yaw=90 tilt=90
+pop
+place Note_Sign towersign at 27.6 -20.6 ground sit yaw=160
+place Loot_Crate - at 21.2 -20.6 ground sit yaw=15
+# --- the black mangrove: dead trees, the boat that hangs dry ---------------------------------------------------------------
+place DeadTree1 - at -40.8 -18.2 ground y=-0.25 yaw=61 scale=0.78
+place DeadTree2 - at -36.3 5.1 ground y=-0.25 yaw=211 scale=0.89
+place DeadTree3 - at -51.3 15.1 ground y=-0.25 yaw=312 scale=0.82
+place DeadTree1 - at -62.3 -8.7 ground y=-0.25 yaw=109 scale=1.08
+place DeadTree2 - at -40.6 14.9 ground y=-0.25 yaw=343 scale=0.93
+place DeadTree3 - at -55.2 -9.7 ground y=-0.25 yaw=349 scale=0.95
+place DeadTree1 - at -66.0 -20.0 ground y=-0.25 yaw=119 scale=0.87
+place DeadTree2 - at -46.9 9.9 ground y=-0.25 yaw=259 scale=1.07
+place DeadTree3 - at -46.9 -25.8 ground y=-0.25 yaw=36 scale=1.05
+place DeadTree1 - at -39.2 0.4 ground y=-0.25 yaw=253 scale=0.82
+place DeadTree2 - at -68.4 -13.6 ground y=-0.25 yaw=333 scale=1.10
+place DeadTree3 - at -66.0 4.8 ground y=-0.25 yaw=296 scale=0.99
+place DeadTree1 - at -59.1 -18.3 ground y=-0.25 yaw=44 scale=1.06
+place DeadTree2 - at -49.0 -16.2 ground y=-0.25 yaw=275 scale=1.06
+place DeadTree3 - at -56.5 -25.4 ground y=-0.25 yaw=319 scale=0.77
+place DeadTree1 - at -56.5 13.5 ground y=-0.25 yaw=0 scale=1.07
+place DeadTree2 - at -38.1 -9.5 ground y=-0.25 yaw=166 scale=1.09
+place DeadTree3 - at -51.6 -4.1 ground y=-0.25 yaw=293 scale=0.99
+place DeadTree1 - at -33.1 -11.8 ground y=-0.25 yaw=264 scale=0.82
+place DeadTree2 - at -40.4 -24.1 ground y=-0.25 yaw=11 scale=1.08
+place DeadTree3 - at -63.6 11.9 ground y=-0.25 yaw=243 scale=0.92
+place DeadTree1 - at -43.8 -10.9 ground y=-0.25 yaw=184 scale=0.90
+place DeadTree2 - at -35.8 -21.0 ground y=-0.25 yaw=119 scale=1.02
+place DeadTree3 - at -69.4 -2.5 ground y=-0.25 yaw=149 scale=1.07
+place DeadTree1 - at -35.0 12.3 ground y=-0.25 yaw=317 scale=0.89
+place DeadTree2 - at -71.9 2.3 ground y=-0.25 yaw=63 scale=0.79
+place DeadTree3 - at -71.5 -8.5 ground y=-0.25 yaw=41 scale=1.05
+place DeadTree1 - at -60.9 7.0 ground y=-0.25 yaw=206 scale=1.07
+place DeadTree2 - at -41.4 6.3 ground y=-0.25 yaw=270 scale=1.08
+place DeadTree3 - at -63.4 -14.9 ground y=-0.25 yaw=90 scale=0.76
+place DeadTree1 - at -53.6 -20.2 ground y=-0.25 yaw=253 scale=0.93
+place DeadTree2 - at -56.9 -2.0 ground y=-0.25 yaw=347 scale=1.09
+place DeadTree_TreeStumps_1 - at -41.3 -8.6 ground y=-0.1 yaw=329
+place DeadTree_TreeStumps_2 - at -64.4 10.7 ground y=-0.1 yaw=125
+place DeadTree_TreeStumps_3 - at -45.1 9.5 ground y=-0.1 yaw=158
+place DeadTree_TreeStumps_1 - at -54.6 -1.6 ground y=-0.1 yaw=15
+place DeadTree_TreeStumps_2 - at -55.8 -2.4 ground y=-0.1 yaw=97
+place DeadTree_TreeStumps_3 - at -31.2 1.8 ground y=-0.1 yaw=126
+place DeadTree_TreeStumps_1 - at -37.4 3.3 ground y=-0.1 yaw=160
+place DeadTree_TreeStumps_3 - at -42.2 -6.6 ground y=-0.1 yaw=43
+place DeadTree_TreeStumps_1 - at -68.0 -4.4 ground y=-0.1 yaw=234
+place DeadTree_TreeStumps_2 - at -44.9 -5.7 ground y=-0.1 yaw=281
+place DeadTree_TreeStumps_3 - at -66.4 -14.4 ground y=-0.1 yaw=168
+place DeadTree_TreeStumps_1 - at -46.4 15.9 ground y=-0.1 yaw=64
+place DeadTree_TreeStumps_2 - at -40.9 -7.4 ground y=-0.1 yaw=137
+push at -55.4 5.6 h=0.6 yaw=0
+place Block_Floor_Wood - at -0.75 -0.75 y=2.42
+call lg_box x=-1.35 z=-1.35 y=1.0 w=0.2 h=2.7 d=0.2 al=darkwood
+place Block_Floor_Wood - at -0.75 0.75 y=2.42
+call lg_box x=-1.35 z=1.35 y=1.0 w=0.2 h=2.7 d=0.2 al=darkwood
+place Block_Floor_Wood - at 0.75 -0.75 y=2.42
+call lg_box x=1.35 z=-1.35 y=1.0 w=0.2 h=2.7 d=0.2 al=darkwood
+place Block_Floor_Wood - at 0.75 0.75 y=2.42
+call lg_box x=1.35 z=1.35 y=1.0 w=0.2 h=2.7 d=0.2 al=darkwood
+place Block_Ladder - at 0 -1.62 y=0
+place RT_PlasticBoat hangboat at 0.2 0.5 y=3.75 yaw=90 roll=12
+place ReefHuts_Pillar1 - at -1.2 1.2 y=2.4 sy=0.6
+place ReefHuts_Pillar1 - at 1.3 1.2 y=2.4 sy=0.6
+pop
+prop hangboat tint.color=#2c3a38
+prop hangboat tint.amount=0.9
+call hw_note x=-40.5 z=-8.4 yaw=30 al=mangnote
+place Loot_Barrel - at -62.5 -1.5 ground sit
+place Loot_Crate - at -46 -13 ground sit yaw=50
+# --- the drowned house -----------------------------------------------------------------------------------------------------
+call hw_sunkhouse x=66 z=-8 h=-9 rn=2
+prop sunkdoor beh.use=Pull the door
+prop sunkdoor beh.move=0,-2.6,0
+prop sunkdoor beh.moveTime=2
+prop sunkdoor beh.moveMode=switch
+prop sunkdoor if.use=state|sunkdoor|closed
+prop sunkdoor on.use=sound||event:/raft/door/door_squeal\nopen|sunkdoor
+loot sunkchest Scrap*4;Glass*3;TitaniumOre*1;CopperOre*3
+place SeaVine3_klump - at 61 -13 ground yaw=20 scale=0.8
+place SeaVine3_klump - at 71 -3 ground yaw=110 scale=0.7
+place SeaVine3_klump - at 70.5 -14 ground yaw=200 scale=0.9
+place Note_Sign piersign at 47.6 -11.4 ground sit yaw=0
+place Loot_SunkenBarrel - at 60 -3 ground sit
+# --- what is down in the cellars -------------------------------------------------------------------------------------------
+place Candle_01 - at 7.2 51.3 h=3.05
+place Note_Paper cellarnote at -0.9 46.9 h=3.3 drop
+place Loot_Crate - at 1.2 49.2 h=3.02 yaw=40
+place Loot_Barrel - at -8 46.9 h=3.02
+place Zone_Sound breath at 4.5 49.5 h=4.0
+place Zone_Trigger knockz at -12 44.6 h=3.8
+prop breath obj.name=breath
+prop breath sound.event=event:/char/lowbreath
+prop breath sound.volume=0.7
+prop breath zone.radius=9
+prop knockz obj.name=knockz
+prop knockz zone.id=knockz
+prop knockz zone.radius=2
+prop knockz zone.repeat=never
+prop knockz on.enter=playsound||event:/exploring/utopia/wood_putdown|1|once\nwait|1\nplaysound||event:/exploring/utopia/wood_putdown|1|once\nwait|1\nplaysound||event:/exploring/utopia/wood_putdown|1|once\nmessage||Knock. Knock. Knock. It came from the wall beside you, and the wall is four metres of earth.
+call hw_note x=-28.6 z=33.4 yaw=20 al=cellarsign
+place Creature_Rat ratsA at -11.5 59.6 h=3.1
+place Loot_Chest ratchest at -10.4 58.6 h=3.02 yaw=300
+prop ratsA creature.count=2
+prop ratchest note.title=The Rats' Share
+prop ratchest loot.refill=0
+loot ratchest TitaniumOre*2;ExplosiveGoo*3;Leather*3;Hat_Pirate*1
+place Note_Sign ratsign at -25.4 66 ground sit yaw=140
+# --- up on the hill and off the paths: the line home, the straw field, a camp that is still warm ---------------------------
+place ZiplinePath_Landmark hushline at -5 37.6 h=15
+zipfrom hushline -5 37.6 ground
+zipto hushline -7.6 3
+prop hushline obj.name=hushline
+place Note_Sign linenote at -7.2 39.4 ground sit yaw=30
+call hw_note x=6.2 z=50.6 yaw=250 al=counternote
+place Loot_Crate - at -5.4 55.4 ground sit
+place Placeable_Scarecrow fieldstraw at 36 18 ground sit yaw=90
+place Placeable_Scarecrow fieldstraw at 39 17 ground sit yaw=90
+place Scarecrow fieldstraw at 42 18.5 ground sit yaw=90
+place Placeable_Scarecrow fieldstraw at 36.5 22 ground sit yaw=90
+place Placeable_Scarecrow fieldstraw at 43 22.6 ground sit yaw=300
+place Scarecrow fieldstraw at 36 26 ground sit yaw=90
+place Placeable_Scarecrow fieldstraw at 39.5 26.5 ground sit yaw=90
+place Placeable_Scarecrow fieldstraw at 43 26 ground sit yaw=90
+prop fieldstraw beh.use=Poke it
+prop fieldstraw on.use=message||Only straw. It smells of summer. Nobody has told these ones about the game.
+call hw_note x=40 z=22 yaw=200 al=fieldnote
+place Loot_Crate - at 45 20 ground sit yaw=70
+place Balboa_DecorationPrefabBase_SimpleTent - at 40 48.4 ground sit yaw=200
+place campfire_1 warmfire at 36.6 46.4 ground sit
+place Note_Paper campnote at 38.6 45 ground y=1.4 drop
+place "Box Small" - at 38.6 45 ground sit
+place Loot_ChestSmall campchest at 42 45.6 ground sit yaw=220
+prop warmfire beh.use=Feel the ashes
+prop warmfire on.use=message||Warm. Not an hour old. There is one cup beside it, rinsed.
+prop campchest note.title=Left for You
+prop campchest loot.refill=0
+loot campchest HealingSalve*2;Cooked_Salmon*2;Rope*3;Wool*2
+push at 34.4 48.2 ground yaw=40
+call lg_box y=0.3 w=1 h=0.6 d=0.5 al=birdseat
+call lg_box y=0.62 x=-0.14 w=0.42 h=0.05 d=0.07 yaw=28 al=chalk
+call lg_box y=0.62 x=0.17 w=0.42 h=0.05 d=0.07 yaw=-28 al=chalk
+call lg_box y=0.62 z=-0.1 w=0.07 h=0.05 d=0.2 al=chalk
+pop
+clear at -42 42 r=5
+call treasure x=-42 z=42 r=7 n=1 seed=44 kind=1
+prop treasure44 treasure.loot=TitaniumOre*3;Glass*2;MetalOre*3
+place Loot_Crate - at 14 -62 ground sit yaw=20
+place Loot_Barrel - at -20 -58 ground sit yaw=0
+place Loot_Crate - at -40 -44 ground sit yaw=70
+place Loot_Barrel - at 56 20 ground sit yaw=10
+place Loot_Crate - at 20 74 ground sit yaw=40
+place Loot_Barrel - at -58 30 ground sit yaw=0
+place Loot_Crate - at 50 -52 ground sit yaw=35
+scatter DeadTree_TreeStumps_1 5 at 0 -6 r=33 seed=4400 free=3.2
+scatter Tree_Stump 4 at 0 -6 r=33 seed=4409 free=3.2
+scatter SmallBoulder4 8 at 0 -6 r=34 seed=4418 free=3.2
+scatter Bush2 14 at 0 -6 r=34 seed=4427 free=3.2
+scatter Bush 10 at -50 -4 r=23 seed=4436 free=3.2
+scatter DeadTree2 5 at 45 30 r=22 seed=4445 free=3.2
+scatter DeadTree1 4 at -40 52 r=16 seed=4454 free=3.2
+scatter Pickup_Landmark_BerryBush 5 at 0 0 r=75 seed=4463 free=3.2
+scatter Pickup_Landmark_Flower_White 5 at 0 0 r=70 seed=4472 free=3.2
+scatter Pickup_Landmark_Flower_Black 5 at 0 0 r=70 seed=4481 free=3.2
+# --- the fog (it goes when you win), and what is heard in it ---------------------------------------------------------------
+place Zone_Atmosphere fog at 0 -2 h=3
+place Zone_Atmosphere fog at -46 0 h=3
+place Zone_Atmosphere fog at 46 -2 h=3
+place Zone_Atmosphere fog at 0 46 h=3
+prop fog obj.name=hushfog
+prop fog zone.radius=50
+prop fog atmo.fog=#3c4644
+prop fog atmo.fogAmount=0.55
+prop fog atmo.light=#56655f
+prop fog atmo.lightAmount=0.55
+prop fog atmo.particles=mist
+place Zone_Sound creaks06 at 0 -6 h=4
+prop creaks06 obj.name=creaks
+prop creaks06 sound.event=event:/amb/caravan_creaks
+prop creaks06 sound.volume=0.5
+prop creaks06 zone.radius=34
+place Zone_Sound creaks504 at -50 -4 h=4
+prop creaks504 obj.name=creaks
+prop creaks504 sound.event=event:/amb/wreck_creaks
+prop creaks504 sound.volume=0.6
+prop creaks504 zone.radius=22
+place Zone_Sound creaks048 at 0 48 h=4
+prop creaks048 obj.name=creaks
+prop creaks048 sound.event=event:/amb/crane_creaks
+prop creaks048 sound.volume=0.6
+prop creaks048 zone.radius=20
+place Zone_Trigger zhome at 0 -50 h=4
+prop zhome obj.name=zhome
+prop zhome zone.id=The Counting Porch
+prop zhome zone.radius=5
+place Zone_Trigger ztop at -9 48 h=16
+prop ztop obj.name=ztop
+prop ztop zone.id=The Hilltop
+prop ztop zone.radius=5
+place Zone_Trigger dashhalf at 0 -8 h=2.5
+prop dashhalf obj.name=dashhalf
+prop dashhalf zone.id=dashhalf
+prop dashhalf zone.radius=5
+prop dashhalf zone.repeat=never
+prop dashhalf if.enter=signal|hob\n!signal|homefree
+prop dashhalf on.enter=message||The lamp in the square! Catch your breath. Then down the last walk to the porch, and do not stop to look at what is standing beside it.
+# --- the words -------------------------------------------------------------------------------------------------------------
+place Note_Board - at -4.4 -12.8 h=1.46 yaw=45
+place Note_Sign rhyme at -3.6 -11.4 h=1.46 sit yaw=45
+note rules House Rules | HIDE AND SEEK, as played in this village whenever the autumn fog came in\n\n1. Put your face to the post and count to ten. No peeking.\n2. Six are hiding. Find them all.\n3. The straw men play too. They only walk when NOBODY IS LOOKING AT THEM. You will hear them coming: knock, knock, knock.\n4. No straw man may come near a lit lamp on the porch, in the square, or where a path begins.\n5. If one catches you, you go back to a lamp. No hard feelings.\n6. When you have all six, run home and touch the post.
+note rhyme Where They Hid | (Painted by a child, with great care.)\n\nOne went up and One went down,\nOne sat still in the middle of town.\nOne lay wet and One lay dry,\nAnd One hid where the Counter hides his eye.
+note laid Laid for Six | Nell will not face the table. She says if she cannot see you, then you cannot see her.\n\nWe have explained it to her many times. She has never once been found first.
+note whyleft Why We Left | Nobody was lost. Please write that down, because people always ask, and then they look at the straw men and stop asking.\n\nThe herring left, and so did we. We took the beds, the pots and the good door. The straw men would not fit in the boat.\n\nWhen we rowed out, my youngest waved at them. I told her not to be silly.\n\nI did not tell her that they were standing closer to the water than where we put them.
+note strawcare Care of Straw Men | Dry them in June. New gloves in August. Turn them to the sea in September, so the fog finds somebody at home and goes round.\n\nNever set one facing a bed.\n\nNever count them aloud. If you do, and you get one too many, say GOOD EVENING and go on with your work.
+note pianonote Musical Statues | We tried Musical Statues first. It was a lovely game. Then one night old Ansel stopped playing, and we all stood still, and outside on the boards it went on for three more steps.\n\nSo now we play Hide and Seek. At least then you know who is supposed to be moving.
+note record The Record | LONGEST TIME HIDDEN\n\nAda, 40 minutes (asleep)\nJory, 1 hour 15 (stuck)\nT. QUILL, visitor, 3 HOURS 10 MINUTES\n\nHe was up the net tower with my sandwiches. His father called and called. When he came down he said: I could hear you the whole time, Pa. I just wanted to see how long you would look.
+note fogtable Fog Table | Thin fog: you can see the hill.\nMiddling fog: you can see the next hut.\nThick fog: you can see your hand.\nGame fog: you can see the lamps, and you can see THEM, and that is all that is fair to ask.
+note towersign Net Tower | MIND THE LADDER. DRY YOUR FEET.\n\nYou can see the whole village from up there.\n\nThe whole village can see you, too.
+note mangnote The Black Trees | The boat blew up into the boughs in the great storm, and Moss moved in the same evening. It is the only dry bed in the marsh, he says.\n\nThe trees have been dead since before my grandmother. They still creak when there is no wind. We think they are just being polite, and answering.
+note piersign The House That Went First | The water took the Pearls' house in one night, furniture and all, standing up straight like a lady getting into a bath.\n\nIt is in front of the pier, nine metres down. The door still opens if you pull it. There is air left under the roof by the door.
+note cellarsign Root Cellars | TURNIPS, POTATOES, WICK.\n\nThe way in is the hole in the hillside here. In the middle the tunnel parts: a short hole to the right, where we keep the candles, and the long way out to the beach behind the hill.\n\nIf somebody down there asks you what number you are on, do not answer. It only makes them start again.
+note cellarnote Do Not Answer | ...thirty-eight, thirty-nine, forty...\n\nI wrote down the numbers for a whole evening. It is not one of ours. It comes from a long way under the cellar, and it counts very slowly, and it has never yet got to a hundred.\n\nMother says it is the sea. The sea cannot count.
+note ratsign Not This One | This cellar belongs to the rats now. We held a meeting about it. The rats won.
+note linenote One Way Down | I hung this line for the last part. The path is prettier, but nobody has ever stopped to admire it. - B. Quill
+note counternote About the Counter | He is the oldest. Each family gave a coat when he was made, and he has his face to the post because HE IS COUNTING, and he has been counting since before there was a village.\n\nFor each one you find he turns a little, to see who is winning.\n\nGrandmother says that the sixth always hides in the post, every single year, because it is the one place no one has the nerve to look.
+note fieldnote Spares | Straw men, second class. Cheerful. Not allowed to play.\n\nWe made one too jolly once. It frightened people much more.
+note campnote A Page, Not Signed | I finally played it.\n\nHe told me once there was a board I was not to open until I was older than he was when he made it. I counted on my fingers last week, and I am.\n\nI hated it. I loved it. I ran so fast that I left a shoe on the hill.\n\nWhoever you are, one island behind me: the fire should still be warm. Do not let him win by being sad.
+note lastnote For Whoever Dared | You ran. Good. Everybody does. The brave ones are the ones who went back for Hob.\n\nI bought this game from the village for a barrel of nails, and put it away again the same week. Wren was seven. She asked me what the straw men were counting TO.\n\nIt is too frightening for a child, and I will tell you why. It is not the straw men. It is that you call and call, and somebody does not come out.\n\nPlay it when you are older than I was. - B. Quill\n\n(Below, in new chalk:) There were SIX in the game. Count the bench.
+story lgpiece04|Straw Man|Placeable_Scarecrow_Advanced|The game piece of Hush, the fourth of Barnaby Quill's fifteen boards. Keep it where you can see it.
+info title=Hush
+info author=Custom Islands
+info description=An empty village on posts, a fog that keeps its distance, and a game of hide and seek that was never finished. Look at the straw men. Keep looking.
+island on.arrive=message||On the hill over the fog stands a man as tall as a house, with his face against a post. He is not moving. He is counting.
+quest title=Hush
+quest intro=A small porch with a lit lamp stands above the beach. Behind it the fog begins, and it begins all at once.
+step reach|The Counting Porch|1|Walk up from the long sand beach to the lit porch at the edge of the fog
+step read|House Rules|1|Read the rules on the sign beside the porch
+step signal|counted|1|Put your face to the tall post in front of the porch and count to ten
+step read|Where They Hid|1|Follow the board walk into the village and read the sign in the lit square. Straw men only walk while nobody looks at them
+step signal|nell|1|One sat still in the middle of town: look in the thatched meeting hut beside the square
+step signal|tam|1|One went up: climb the ladder of the net tower, the tallest thing in the village
+step signal|moss|1|One lay dry: follow the board walk that ends among the black trees and climb to the boat that hangs there
+step signal|pearl|1|One lay wet: take the longest board walk out to the pier with the wooden ladders, dive down to the drowned house, and pull its door
+step signal|wick|1|One went down: walk into the root cellar in the side of the hill, past the lamp behind the village, and take the short hole in the middle
+step reach|The Hilltop|1|Five found, and the giant on the hill has turned round. Climb the path round the hill, from the lamp at its foot
+step signal|hob|1|The last one hid where the Counter hides his eye: open the little door in the giant's post
+step signal|homefree|1|RUN HOME! Take the line or the path down, through the village, and touch the post at the Counting Porch
+step open|The Prize Box|1|Open the box that has appeared on the porch
+step read|For Whoever Dared|1|Read the note beside the box
+quest done=You won, and the fog has gone home. That night you count the crew twice before you sleep.
+quest reward=Nail*10;Rope*6;Leather*2;Cooked_Salmon*2
+call lg_paint al=homewood c=#5a4632
+call lg_paint al=darkwood c=#2b241d
+call lg_paint al=chalk c=#f4f4ee
+call lg_paint al=countmark c=#e8e2cc
+call lg_paint al=homemark c=#f0c020
+call lg_paint al=post c=#3a2f25
+call lg_paint al=hobdoor c=#6b5136
+call lg_paint al=birdseat c=#6b4a2c
+call lg_paint al=meetstep c=#5a4632
+save Hush

@@ -1,0 +1,111 @@
+# The Long Game 4, Hush: every quest step, every hider's way, the dash home, and what the straw men may do.
+island Hush
+offset -2.0467 0.4453
+expect step 0
+expect title Hush
+expect shown straw1
+expect hidden run1
+expect hidden prize
+walk 0 -78 to 0 -68 to 0 -60 to 0 -52 to 0 -49
+zone The Counting Porch
+expect step 1
+use countmark
+expect step 1
+read House Rules
+expect step 2
+# the count: the straw men leave their row
+use countmark
+wait 12
+expect step 3
+expect hidden countmark
+expect shown homemark
+# down the walk to the square
+walk 0 -44 to 0 -36 to 0 -33 to 0 -15 to 0 -10
+read Where They Hid
+expect step 4
+# Nell: in at the meeting hut's door, round the table
+walk 9 -7 to 8.8 -3 to 8.8 0 to 12.9 -0.2 to 13.1 2.4
+use Nell
+wait 1
+expect step 5
+expect hidden Nell
+expect shown Nell Home
+zone dollturn
+read Laid for Six
+# Tam: up the net tower
+walk 12 -8 to 24 -8 to 24 -13
+climb 25.1 -19.8 h=1.2
+climb 25.1 -19.8 h=7
+use Tam
+wait 1
+expect step 6
+# Moss: the west walk, the marsh, the ladder under the hung boat
+walk -8 -6 to -33 -6 to -37 -5.5 to -42 -4 to -48 -1 to -54 2.6
+climb -55.4 3.9 h=0.6
+use Moss
+wait 1
+expect step 7
+# Pearl: off the pier, down, the door, the air under the roof
+walk 10 -8 to 30 -8 to 48 -8 to 54.5 -8
+swim 58 -8 -2.5 to 61 -14 -5.5 to 65.25 -14 -8
+use sunkdoor
+wait 3
+swim 65.25 -14 -8 to 65.25 -9.6 -7.9
+air sunkair here
+swim 65.25 -9.6 -7.9 to 66.75 -9.2 -7.9 to 66.75 -7.6 -7.9
+use Pearl
+wait 1
+expect step 8
+# the hidden post door stays shut until five are found
+use hobdoor
+expect shown hobdoor
+# Wick: the cellar, the short hole, and the long way out
+walk 0 17 to 0 20 to -9 24 to -20 30 to -30 36
+walk -30.5 36.2 to -24 39.5 to -14 44 to -4 47 to 0 48 to 4.6 49.6 h=3
+use Wick
+wait 1
+expect step 9
+walk 0 48 to 0 60 to 0 70 to 0 78 h=3
+walk 0 78 to -12 76 to -22 69 to -33 56 to -36 44 to -31 36
+walk -22 67.5 to -16 62.5 to -11.6 60 h=3
+# up the giant's hill
+walk 0.0 25.0 to 5.8 26.3 to 10.9 29.1 to 15.0 33.0 to 17.9 37.7 to 19.4 42.8 to 19.5 48.0 to 18.3 52.9 to 15.9 57.2 to 12.6 60.6 to 8.6 62.9 to 4.3 64.0 to 0.0 64.0 to -4.0 62.9 to -7.4 60.8 to -10.1 58.1 to -11.8 54.8 to -12.6 51.4 to -12.5 48.0
+zone The Hilltop
+expect step 10
+use hobdoor
+wait 1
+expect hidden hobdoor
+use Hob
+wait 1
+expect step 11
+expect shown run1
+expect shown run4
+expect shown seventh
+# home: by the line, and by the path
+zipride -5 37.6 30
+walk 0 17 to 0 10 to 0 -2 to 0 -7
+zone dashhalf
+walk 0 -14 to 0 -33 to 0 -37 to 0 -44 to 1.5 -45.5 to 1.5 -48
+use homemark
+wait 7
+expect step 12
+expect hidden run1
+expect hidden hushfog
+expect shown prize
+open The Prize Box
+expect step 13
+expect story lgpiece04 1
+read For Whoever Dared
+expect step 14
+expect done
+# the other things to find
+walk 36 -5 to 40 6 to 38 20 to 42 34 to 38 45
+open Left for You
+open The Rats' Share
+read A Page, Not Signed
+read Spares
+read The Record
+read Do Not Answer
+# a caught player goes to the lamp, unhurt
+use straw1
+expect unhurt

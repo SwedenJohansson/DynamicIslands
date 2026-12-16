@@ -77,6 +77,23 @@ namespace DynamicIslands.Editor
 				"The item put in (food for a food lure, story:name for a story item); its use lines are made for you unless it has its own");
 			bait.onEndEdit.AddListener(v => Set(target, MechFeatures.LureItem, v.Trim().Length > 0 ? v.Trim() : null));
 			amountFields.Add(bait);
+			UIKit.Label(g, "Comes closer while nobody looks (spots' name|seconds|catch m|hop m)", 11, UIKit.TextMuted);
+			InputField stalk = UIKit.Field(g, "Stand here|15|2.5|12", ObjectProps.Get(p, Stalkers.Prop), UIKit.RowHeight,
+				"Each time the count ends it stands at the next spot with this name nearer to a player - never while a player can see it or the spot. A player it reaches who isn't looking gets its 'use' event. Place the spots yourself (empty trigger zones do): it goes nowhere else");
+			stalk.onEndEdit.AddListener(v => { Set(target, Stalkers.Prop, v.Trim().Length > 0 ? v.Trim() : null); Refresh(); });
+			amountFields.Add(stalk);
+			if (ObjectProps.Get(p, Stalkers.Prop).Trim().Length > 0)
+			{
+				InputField stalkSound = UIKit.Field(g, "event:/ui/click|0.6", ObjectProps.Get(p, Stalkers.Sound), UIKit.RowHeight,
+					"Sound|volume: played once a second in the count's last five seconds, at the nearest one");
+				stalkSound.onEndEdit.AddListener(v => Set(target, Stalkers.Sound, v.Trim().Length > 0 ? v.Trim() : null));
+				amountFields.Add(stalkSound);
+				InputField stalkIf = UIKit.TextArea(g, "signal|lights out", 40f,
+					"Only while all these checks hold (one per line, like the behaviour window's checks). Empty = always");
+				stalkIf.text = ObjectProps.Get(p, Stalkers.If);
+				stalkIf.onEndEdit.AddListener(v => Set(target, Stalkers.If, v.Trim().Length > 0 ? v.Trim() : null));
+				amountFields.Add(stalkIf);
+			}
 			string onUse = ObjectProps.Get(p, "on.use");
 			bool carry = onUse.Trim() == "carry|";
 			RectTransform row = UIKit.Row(g, 26f, 4f, "Carry");

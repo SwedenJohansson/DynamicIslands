@@ -694,6 +694,8 @@ namespace DynamicIslands.Editor
 					else if (RaftVending.Is(o.Name)) RaftVending.Attach(go, index);
 					// Names, movement, "players can use it", collision, events (Behaviours)
 					Behaviours.Attach(go, o.Name, o.Props, index);
+					// (an air pocket's bubble is a solid shell in Raft: the player was held inside or outside of it - 12-16)
+					if (o.Name == ScatterTool.AirPocketObject && ObjectProps.Get(o.Props, BehaviourProps.Collision).Length == 0) Behaviours.ApplyCollision(go, "none");
 				}
 			}
 		}

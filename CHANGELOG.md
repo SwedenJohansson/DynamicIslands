@@ -14,6 +14,16 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **World plans: story islands that come days later.** A rule's WHEN has a new choice, **Days after the island before**
   (`later:10`, or `later:10-20` for a day nobody knows): the next island of the main story comes that many in-game days
   after the one before it is done. The world window says how many days are left.
+- **Painted and glowing objects.** A tinted object has a new choice of surface: its own, a plain painted one, or one that
+  glows in the dark. It also colours pieces that take no tint, such as Tangaroa's walls.
+- **Objects that come closer while nobody looks** (`beh.stalk`, the object panel's **Lure and carry** group): a doll or a
+  scarecrow that stands somewhere else each time a count ends, nearer, and never while a player can see it. What happens
+  to a player it reaches is up to the island.
+- **move to marker** can pick its marker by a counter: `moveto|Statue|Look #found,0` goes to `Look 3` once the counter
+  `found` is 3 - a statue that turns one step further with each thing found, in any order.
+- **Air pockets no longer hold you.** The bubble had a solid shell you could not swim out of or into; you now pass through
+  it on every island that has one.
+- **Something you carry is put down on the floor you stand on**, not on the deck or roof above your head.
 
 ## 3.6.5 - 2026-12-14
 

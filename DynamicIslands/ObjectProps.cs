@@ -22,8 +22,8 @@ namespace DynamicIslands.Editor
 		public const string NoteTitle = "note.title", NoteText = "note.text";
 		public const string TintColor = "tint.color", TintAmount = "tint.amount";
 		/// <summary>"rock": the object's rock textures swapped for Raft's brown island rock (the cave tool's tunnels, whose
-		/// icy rock shader has no colour to tint).</summary>
-		public const string Skin = "skin", SkinRock = "rock";
+		/// icy rock shader has no colour to tint). "paint" / "glow": one plain painted / shining surface in the tint colour (PaintSkin).</summary>
+		public const string Skin = "skin", SkinRock = "rock", SkinPaint = "paint", SkinGlow = "glow";
 		/// <summary>"1" (or the cave's size, e.g. "0.7"): a bear den laid at a cave tool tunnel's end - a rock wall across its wide mouth around the tunnel (CaveTool.Plug), at that size.</summary>
 		public const string CavePlug = "cave.plug";
 		/// <summary>The cave's size (e.g. "1"): a cave tool tunnel's rock frame at its mouth (CaveMouth: its first piece) or
@@ -288,8 +288,11 @@ namespace DynamicIslands.Editor
 			if (hasEnd) CaveTool.Mouth(root, end, true);
 			if (hasJoin) CaveTool.Join(root, join);
 			if (props != null && props.ContainsKey(DigTunnel.PathKey)) DigTunnel.Apply(root, props); // (a dug tunnel's rock, from its path - first, so it is tinted too)
+			PaintSkin.Clear(root);
 			if (HasTint(props)) ApplyTint(root, Tint(props), TintStrength(props));
 			else ApplyTint(root, Color.white, 0f);
+			string skin = Get(props, Skin, "");
+			if (skin == SkinPaint || skin == SkinGlow) PaintSkin.Apply(root, Color.Lerp(Color.white, Tint(props), TintStrength(props)), skin == SkinGlow);
 			if (Get(props, Skin, "") == SkinRock) ApplyRockSkin(root);
 			float plug;
 			bool hasPlug = float.TryParse(Get(props, CavePlug, ""), NumberStyles.Float, CultureInfo.InvariantCulture, out plug) && plug > 0f;

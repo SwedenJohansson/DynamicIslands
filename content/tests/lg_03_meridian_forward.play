@@ -1,0 +1,124 @@
+# The Long Game 3, The Meridian, Forward: the plank, eight trunks to eight cabins, the flooded hold, the bridge, the horn and who answered it.
+island The Meridian Forward
+offset 6.3741 2.6392
+expect step 0
+expect title The Meridian, Forward
+expect hidden ok1
+expect hidden whorocket
+walk 38 -41 to 15 -42 to -10 -42 to -24 -40 to -27.2 -38
+read Mind the Plank
+expect step 1
+walk -27.2 -38 to -27.2 -33 to -27.2 -27 to -27.2 -22 to -26.5 -15
+zone The Broken End
+expect step 2
+walk -26.5 -14 to -20 -14 to -18 -19 below=4
+read Passenger List
+expect step 3
+# the bell does nothing before every trunk is home
+use bell
+expect step 3
+walk -12 -14 to -8 -14 to 0 -14 to 8 -14 to 12 -14 to 18 -14 below=4
+# in at every cabin door
+walk -5.5 -14 to -5.5 -17.5 below=4
+walk -0.5 -14 to -0.5 -17.5 below=4
+walk 4.5 -14 to 4.5 -17.5 below=4
+walk 9.5 -14 to 9.5 -17.5 below=4
+walk -5.5 -14 to -5.5 -10.5 below=4
+walk -0.5 -14 to -0.5 -10.5 below=4
+walk 4.5 -14 to 4.5 -10.5 below=4
+walk 9.5 -14 to 9.5 -10.5 below=4
+# a trunk in the wrong cabin does not count
+carry Trunk1 to 4.5 -17.9 below=4
+wait 1
+expect hidden ok3
+expect hidden ok1
+carry Trunk1 to -5.5 -17.9 below=4
+wait 1
+expect shown ok1
+carry Trunk2 to -0.5 -17.9 below=4
+carry Trunk3 to 4.5 -17.9 below=4
+carry Trunk4 to 9.5 -17.9 below=4
+wait 1
+expect shown ok4
+expect step 3
+carry Trunk5 to -5.5 -10.1 below=4
+carry Trunk6 to -0.5 -10.1 below=4
+carry Trunk7 to 4.5 -10.1 below=4
+carry Trunk8 to 9.5 -10.1 below=4
+wait 1
+expect shown ok8
+expect step 4
+use bell
+wait 9
+expect step 5
+# the hold: down the hatch, the mail room's air, the strong room, the red lever, out through the keel
+climb -15 -7.98 h=-4.5
+swim -15 -10 -3 to -11 -14 -3.4 to -7.5 -18 -3.8 to -4.5 -18 -3.8 to 0.5 -14.5 -3.6
+air mailbreath here
+zone The Mail Room
+expect step 6
+read Undelivered
+swim 1 -14 -3.6 to 6.5 -10 -3.8 to 9.5 -10 -3.8 to 18.5 -10.5 -3.8
+open The Strongbox
+expect step 7
+expect story lg3key 1
+swim 18.5 -12 -3.8 to 16.5 -18.5 -3.8
+use lever
+wait 5
+expect step 8
+swim 16 -17 -3.4 to 14 -14 -3.4 to 14 -14 -7.2 to 14 -25 -7.2
+climb 23 -22.32 h=-3
+climb 23 -22.32 h=1.8
+climb 23 -22.32 h=5.2
+# the decks
+walk 20 -20 to 10 -21.5 to 10.4 -14 h=7.7
+zone The Bridge Door
+expect step 9
+use bridgedoor
+wait 3
+expect step 10
+walk 10.4 -14 to 13.5 -14 to 17 -14 to 17 -11.5 h=7.7
+read Captain's Last Page
+expect step 11
+open The Captain's Locker
+expect step 12
+expect story lgpiece03 1
+expect item Blueprint_MotorWheel 1
+expect item Blueprint_SteeringWheel 1
+read What I Have Not Said
+use horncord
+wait 16
+expect step 13
+expect shown whorocket
+expect hidden fx2
+# the stairs, both ways
+walk -10 -21.6 to -10 -19 to -10 -15.5 to -10 -14 h=4.6 below=4
+walk -10 -14 to -10 -15.5 to -10 -19 to -10 -21.4 h=1.5 below=7
+walk -10 -6.4 to -10 -9 to -10 -12.5 to -10 -14 h=7.7 below=7
+# over the rail to the beach, and up the hill
+zipride -16 -6.6 25
+walk -9 19 to -15 32 to -13 46 to -6 58 to 4 62 to 8 55
+walk 8 55 to 8 44 to 7 39
+read Who Set Off the Rocket
+expect step 14
+expect done
+# the rest of the island
+walk 38 -41 to 52 -33 to 60 -16 to 58 0 to 48 12 to 30 17 to 10 17 to -9 19
+walk -9 19 to -22 23 to -34 32 to -42 40
+walk 58 0 to 62 7
+read Deck Plan
+read Steward's Round
+read Tonight in the Saloon
+read Captain's Table
+read Postcard, Not Sent
+read First Night
+read We Counted Again
+read Nine Days
+read The Stones
+read Hedda's Casebook
+# the loot on the way: cabin 1, the baggage room, the saloon, the bow, the beach boat
+openat -7.3 -19.2
+openat 13 -6.9
+openat 21.5 -19
+openat 29.6 -17.6
+openat -59 24

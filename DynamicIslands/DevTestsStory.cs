@@ -228,6 +228,11 @@ namespace DynamicIslands
 				ueg.Props[BehaviourProps.EventPrefix + "use"] = "order|Bells|2\nopen|Bells|";
 				string u2 = UnnamedTargets(new[] { ueg });
 				Check(ref ok, u1 == null && u2 != null && u2.Contains("'Bells'"), "CIRecipe's unnamed-target check: order|Bells|2 passes, open|Bells| is caught (" + (u2 ?? "null") + ")");
+				ueg.Props[BehaviourProps.EventPrefix + "use"] = "take|Rope|2\nsignal||paid";
+				string u3 = UnnamedTargets(new[] { ueg });
+				ueg.Props[BehaviourProps.EventPrefix + "use"] = "signal||paid"; ueg.Props[BehaviourProps.CheckPrefix + "use"] = "!signal|paid\ntake|Rope|2";
+				string u4 = UnnamedTargets(new[] { ueg });
+				Check(ref ok, u3 != null && u3.Contains("take|Rope|2") && u4 == null, "CIRecipe's unnamed-target check: a check written as an action is caught (" + (u3 ?? "null") + "), in if.use it passes (" + (u4 ?? "null") + ")");
 			}
 			finally { UnityEngine.Object.Destroy(ugo); }
 			var t = new Dictionary<string, string> { { k0, "talk|Mira|1|\nread|Mira|1|" } };

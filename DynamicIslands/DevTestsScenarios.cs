@@ -145,6 +145,15 @@ namespace DynamicIslands
 			return e != null && e.Root != null ? e.Root.GetComponentsInChildren<IslandObjectRef>(true).FirstOrDefault(o => string.Equals(o.Name, name, StringComparison.OrdinalIgnoreCase)) : null;
 		}
 
+		/// <summary>The shown object of this name with a use of its own nearest to p (3 m at most, height not counted).</summary>
+		static IslandObjectRef ScObjNear(IslandWorldState.Entry e, string name, Vector3 p)
+		{
+			if (e == null || e.Root == null) return null;
+			return e.Root.GetComponentsInChildren<IslandObjectRef>(false)
+				.Where(o => string.Equals(o.Name, name, StringComparison.OrdinalIgnoreCase) && ObjectProps.Get(o.Props, "on.use").Length > 0 && ScFlat(o.transform.position, p) <= 3f)
+				.OrderBy(o => ScFlat(o.transform.position, p)).FirstOrDefault();
+		}
+
 		static void ScReadNote(IslandWorldState.Entry e, string title)
 		{
 			CustomNote note = e.Root.GetComponentsInChildren<CustomNote>(true).FirstOrDefault(c => c.GetComponent<LootCrate>() == null && (c.Title ?? "").IndexOf(title, StringComparison.OrdinalIgnoreCase) >= 0);
@@ -180,6 +189,11 @@ namespace DynamicIslands
 		{
 			IslandObjectRef r = ScObjOf(e, name);
 			if (r == null) { Log("  (no object '" + name + "' on '" + e.HostName + "')"); return; }
+			ScUse(e, r, name);
+		}
+
+		static void ScUse(IslandWorldState.Entry e, IslandObjectRef r, string name)
+		{
 			PutPlayerNear(r.transform);
 			// (a survivor cage opens as a player's E on it does: SurvivorCage.Use, not the behaviours' use)
 			SurvivorCage cage = r.GetComponentInChildren<SurvivorCage>(true) ?? r.GetComponentInParent<SurvivorCage>();

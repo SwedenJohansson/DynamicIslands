@@ -1,0 +1,95 @@
+# The Long Game 2, Wirewalker: every quest step, every line ridden twice, the bird's nest, the wind, the cannon and the show.
+island Wirewalker
+offset 1.9814 1.6453
+expect step 0
+expect title Wirewalker
+expect hidden line1
+expect hidden line2
+expect hidden line3
+expect hidden netbox
+zone The Ring
+expect step 1
+read Show Cancelled
+expect step 2
+use Old Bim
+wait 1
+expect step 3
+open The Wirewalker's Kit
+expect step 4
+expect story lg2hook 1
+# the long ladder
+climb -40 0.9 h=3.9
+climb -40 0.9 h=24
+zone Top of the Long Ladder
+expect step 5
+carry Sandbag to -35.6 10.4
+carry Sandbag to -35.6 10.4
+carry Sandbag to -35.6 10.4
+wait 2
+expect step 6
+use winch1
+wait 3
+expect step 7
+expect shown line1
+zipride -34 17.6 30
+where
+zone The Bird Stack
+expect step 8
+# down the hole to the nest, and up again on the wind
+open What the Bird Took
+expect step 9
+expect hidden nestlid
+expect story lg2hook 1
+at 6 48 h=6.5
+wait 8
+expect height 23.8
+use winch2
+wait 3
+expect step 10
+zipride 15.4 39.4 30
+where
+zone The Cannon Stack
+expect step 11
+use fuse
+wait 8
+at 39.6 4 h=19
+wait 6
+expect step 12
+where
+open The Net Box
+expect step 13
+expect story lg2hook 1
+walk 49.5 -27.5 to 49.5 -24 to 49.5 -14 to 49.5 -4 to 48.5 0 h=17.8
+use winch3
+wait 3
+expect step 14
+zipride 42.2 -0.6 30
+where
+zone The Ring Side
+expect step 15
+# the show
+use showbell
+wait 2
+expect step 16
+zipride -34 17.6 30
+where
+wait 2
+expect step 17
+zipride 15.4 39.4 30
+where
+wait 2
+expect step 18
+zipride 42.2 -0.6 30
+where
+use bowmark
+wait 12
+expect step 19
+open The Top Hat
+expect step 20
+expect story lgpiece02 1
+read Gone Baking
+expect done
+# extras
+open The Bird's Other Nest
+open Bread Bin
+open Boot of the Clown Car

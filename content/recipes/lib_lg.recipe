@@ -1,0 +1,343 @@
+# lib_lg: pieces of The Long Game (the grand chapter, 12-15): painted boxes, letters and numbers built of them, dice,
+# numbered squares, plank ladders up a slope. Letters and pips were written by a script (3 x 5 cells, joined runs).
+#
+# lg_box: a smooth box w x h x d m, its MIDDLE at x y z of the frame (Apartment_Ext_Cube stretched), alias al, colour c
+macro lg_box x=0 z=0 y=0.5 w=1 h=1 d=1 al=lgbox yaw=0 tilt=0 roll=0
+place Apartment_Ext_Cube $al at $x $z y=$y yaw=$yaw tilt=$tilt roll=$roll sx={$w/3.114} sy={$h/0.644} sz={$d/0.945}
+end
+# lg_paint: a colour on every piece of an alias
+macro lg_paint al=lgbox c=#c8322b a=1 s=paint
+prop $al tint.color=$c
+prop $al tint.amount=$a
+prop $al skin=$s
+end
+# lg_disc: a round flat disc d m across, t thick, its middle at x y z; tilt=90 stands it up facing -z
+# (rot=0,0,0: the barrel spawns leaning too far for the builder to straighten - 12-16)
+macro lg_disc x=0 z=0 y=0.5 d=1 t=0.1 al=lgdisc tilt=0 yaw=0
+place Carriable_Barrel_Model $al at $x $z y=$y yaw=$yaw tilt=$tilt rot=0,0,0 sx={$d/1.116} sy={$t/1.823} sz={$d/1.124}
+end
+#
+# lg_pv<n>: the pips of a die face that stands (facing -z), middle x y z, s = spacing, d = a pip; lg_ph<n>: of one that lies
+macro lg_pv1 x=0 z=0 y=0.5 s=0.15 d=0.1 t=0.03 al=lgpip
+call lg_disc x={$x+0*$s} y={$y+0*$s} z=$z d=$d t=$t al=$al tilt=90
+end
+macro lg_ph1 x=0 z=0 y=0.5 s=0.15 d=0.1 t=0.03 al=lgpip
+call lg_disc x={$x+0*$s} z={$z+0*$s} y=$y d=$d t=$t al=$al
+end
+macro lg_pv2 x=0 z=0 y=0.5 s=0.15 d=0.1 t=0.03 al=lgpip
+call lg_disc x={$x+-1*$s} y={$y+1*$s} z=$z d=$d t=$t al=$al tilt=90
+call lg_disc x={$x+1*$s} y={$y+-1*$s} z=$z d=$d t=$t al=$al tilt=90
+end
+macro lg_ph2 x=0 z=0 y=0.5 s=0.15 d=0.1 t=0.03 al=lgpip
+call lg_disc x={$x+-1*$s} z={$z+1*$s} y=$y d=$d t=$t al=$al
+call lg_disc x={$x+1*$s} z={$z+-1*$s} y=$y d=$d t=$t al=$al
+end
+macro lg_pv3 x=0 z=0 y=0.5 s=0.15 d=0.1 t=0.03 al=lgpip
+call lg_disc x={$x+-1*$s} y={$y+1*$s} z=$z d=$d t=$t al=$al tilt=90
+call lg_disc x={$x+0*$s} y={$y+0*$s} z=$z d=$d t=$t al=$al tilt=90
+call lg_disc x={$x+1*$s} y={$y+-1*$s} z=$z d=$d t=$t al=$al tilt=90
+end
+macro lg_ph3 x=0 z=0 y=0.5 s=0.15 d=0.1 t=0.03 al=lgpip
+call lg_disc x={$x+-1*$s} z={$z+1*$s} y=$y d=$d t=$t al=$al
+call lg_disc x={$x+0*$s} z={$z+0*$s} y=$y d=$d t=$t al=$al
+call lg_disc x={$x+1*$s} z={$z+-1*$s} y=$y d=$d t=$t al=$al
+end
+macro lg_pv4 x=0 z=0 y=0.5 s=0.15 d=0.1 t=0.03 al=lgpip
+call lg_disc x={$x+-1*$s} y={$y+1*$s} z=$z d=$d t=$t al=$al tilt=90
+call lg_disc x={$x+1*$s} y={$y+1*$s} z=$z d=$d t=$t al=$al tilt=90
+call lg_disc x={$x+-1*$s} y={$y+-1*$s} z=$z d=$d t=$t al=$al tilt=90
+call lg_disc x={$x+1*$s} y={$y+-1*$s} z=$z d=$d t=$t al=$al tilt=90
+end
+macro lg_ph4 x=0 z=0 y=0.5 s=0.15 d=0.1 t=0.03 al=lgpip
+call lg_disc x={$x+-1*$s} z={$z+1*$s} y=$y d=$d t=$t al=$al
+call lg_disc x={$x+1*$s} z={$z+1*$s} y=$y d=$d t=$t al=$al
+call lg_disc x={$x+-1*$s} z={$z+-1*$s} y=$y d=$d t=$t al=$al
+call lg_disc x={$x+1*$s} z={$z+-1*$s} y=$y d=$d t=$t al=$al
+end
+macro lg_pv5 x=0 z=0 y=0.5 s=0.15 d=0.1 t=0.03 al=lgpip
+call lg_disc x={$x+-1*$s} y={$y+1*$s} z=$z d=$d t=$t al=$al tilt=90
+call lg_disc x={$x+1*$s} y={$y+1*$s} z=$z d=$d t=$t al=$al tilt=90
+call lg_disc x={$x+-1*$s} y={$y+-1*$s} z=$z d=$d t=$t al=$al tilt=90
+call lg_disc x={$x+1*$s} y={$y+-1*$s} z=$z d=$d t=$t al=$al tilt=90
+call lg_disc x={$x+0*$s} y={$y+0*$s} z=$z d=$d t=$t al=$al tilt=90
+end
+macro lg_ph5 x=0 z=0 y=0.5 s=0.15 d=0.1 t=0.03 al=lgpip
+call lg_disc x={$x+-1*$s} z={$z+1*$s} y=$y d=$d t=$t al=$al
+call lg_disc x={$x+1*$s} z={$z+1*$s} y=$y d=$d t=$t al=$al
+call lg_disc x={$x+-1*$s} z={$z+-1*$s} y=$y d=$d t=$t al=$al
+call lg_disc x={$x+1*$s} z={$z+-1*$s} y=$y d=$d t=$t al=$al
+call lg_disc x={$x+0*$s} z={$z+0*$s} y=$y d=$d t=$t al=$al
+end
+macro lg_pv6 x=0 z=0 y=0.5 s=0.15 d=0.1 t=0.03 al=lgpip
+call lg_disc x={$x+-1*$s} y={$y+1*$s} z=$z d=$d t=$t al=$al tilt=90
+call lg_disc x={$x+-1*$s} y={$y+0*$s} z=$z d=$d t=$t al=$al tilt=90
+call lg_disc x={$x+-1*$s} y={$y+-1*$s} z=$z d=$d t=$t al=$al tilt=90
+call lg_disc x={$x+1*$s} y={$y+1*$s} z=$z d=$d t=$t al=$al tilt=90
+call lg_disc x={$x+1*$s} y={$y+0*$s} z=$z d=$d t=$t al=$al tilt=90
+call lg_disc x={$x+1*$s} y={$y+-1*$s} z=$z d=$d t=$t al=$al tilt=90
+end
+macro lg_ph6 x=0 z=0 y=0.5 s=0.15 d=0.1 t=0.03 al=lgpip
+call lg_disc x={$x+-1*$s} z={$z+1*$s} y=$y d=$d t=$t al=$al
+call lg_disc x={$x+-1*$s} z={$z+0*$s} y=$y d=$d t=$t al=$al
+call lg_disc x={$x+-1*$s} z={$z+-1*$s} y=$y d=$d t=$t al=$al
+call lg_disc x={$x+1*$s} z={$z+1*$s} y=$y d=$d t=$t al=$al
+call lg_disc x={$x+1*$s} z={$z+0*$s} y=$y d=$d t=$t al=$al
+call lg_disc x={$x+1*$s} z={$z+-1*$s} y=$y d=$d t=$t al=$al
+end
+#
+# lg_ch_<A-Z 0-9>: a letter or number 3 x 5 cells of c m, read from -z, its lower left corner at x y, its middle at z, d deep
+macro lg_ch_A x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+0.5*$c} y={$y+2*$c} z=$z w={1*$c} h={4*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+2*$c} z=$z w={1*$c} h={4*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+4.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_B x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+0.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+0.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+4.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+1.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+3.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_C x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+0.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={3*$c} d=$d al=$al
+call lg_box x={$x+2*$c} y={$y+0.5*$c} z=$z w={2*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+2*$c} y={$y+4.5*$c} z=$z w={2*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_D x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+0.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={3*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+0.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+4.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_E x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+0.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+2*$c} y={$y+0.5*$c} z=$z w={2*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+2*$c} y={$y+4.5*$c} z=$z w={2*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_F x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+0.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+2*$c} y={$y+4.5*$c} z=$z w={2*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_G x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+0.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={3*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+1.5*$c} z=$z w={1*$c} h={3*$c} d=$d al=$al
+call lg_box x={$x+2*$c} y={$y+4.5*$c} z=$z w={2*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+0.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_H x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+0.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_I x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+1.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+0.5*$c} y={$y+0.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+0.5*$c} y={$y+4.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+0.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+4.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_J x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+2.5*$c} y={$y+3*$c} z=$z w={1*$c} h={4*$c} d=$d al=$al
+call lg_box x={$x+0.5*$c} y={$y+1.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+0.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_K x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+0.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+1*$c} z=$z w={1*$c} h={2*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+4*$c} z=$z w={1*$c} h={2*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_L x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+0.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+2*$c} y={$y+0.5*$c} z=$z w={2*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_M x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+0.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+3*$c} z=$z w={1*$c} h={2*$c} d=$d al=$al
+end
+macro lg_ch_N x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+0.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+4.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_O x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+0.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+0.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+4.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_P x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+0.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+4.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+3.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_Q x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+2.5*$c} y={$y+2*$c} z=$z w={1*$c} h={4*$c} d=$d al=$al
+call lg_box x={$x+0.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={3*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+1*$c} z=$z w={1*$c} h={2*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+4.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_R x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+0.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+1*$c} z=$z w={1*$c} h={2*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+4.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+3.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_S x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+1.5*$c} y={$y+0.5*$c} z=$z w={3*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+0.5*$c} y={$y+3.5*$c} z=$z w={1*$c} h={3*$c} d=$d al=$al
+call lg_box x={$x+2*$c} y={$y+2.5*$c} z=$z w={2*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+2*$c} y={$y+4.5*$c} z=$z w={2*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+1.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_T x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+1.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+0.5*$c} y={$y+4.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+4.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_U x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+0.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+0.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_V x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+0.5*$c} y={$y+3*$c} z=$z w={1*$c} h={4*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+3*$c} z=$z w={1*$c} h={4*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+0.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_W x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+0.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+2*$c} z=$z w={1*$c} h={2*$c} d=$d al=$al
+end
+macro lg_ch_X x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+0.5*$c} y={$y+1*$c} z=$z w={1*$c} h={2*$c} d=$d al=$al
+call lg_box x={$x+0.5*$c} y={$y+4*$c} z=$z w={1*$c} h={2*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+1*$c} z=$z w={1*$c} h={2*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+4*$c} z=$z w={1*$c} h={2*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_Y x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+1.5*$c} y={$y+1.5*$c} z=$z w={1*$c} h={3*$c} d=$d al=$al
+call lg_box x={$x+0.5*$c} y={$y+4*$c} z=$z w={1*$c} h={2*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+4*$c} z=$z w={1*$c} h={2*$c} d=$d al=$al
+end
+macro lg_ch_Z x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+1.5*$c} y={$y+0.5*$c} z=$z w={3*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+4.5*$c} z=$z w={3*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+0.5*$c} y={$y+1.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+3.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_0 x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+0.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+0.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+4.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_1 x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+1.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+0.5*$c} y={$y+0.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+0.5*$c} y={$y+3.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+0.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_2 x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+0.5*$c} y={$y+1.5*$c} z=$z w={1*$c} h={3*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+4.5*$c} z=$z w={3*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+2*$c} y={$y+0.5*$c} z=$z w={2*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+2*$c} y={$y+2.5*$c} z=$z w={2*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+3.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_3 x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+2.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+1*$c} y={$y+0.5*$c} z=$z w={2*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+1*$c} y={$y+2.5*$c} z=$z w={2*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+1*$c} y={$y+4.5*$c} z=$z w={2*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_4 x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+2.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+0.5*$c} y={$y+3.5*$c} z=$z w={1*$c} h={3*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_5 x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+1.5*$c} y={$y+0.5*$c} z=$z w={3*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+0.5*$c} y={$y+3.5*$c} z=$z w={1*$c} h={3*$c} d=$d al=$al
+call lg_box x={$x+2*$c} y={$y+2.5*$c} z=$z w={2*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+2*$c} y={$y+4.5*$c} z=$z w={2*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+1.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_6 x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+0.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+1.5*$c} z=$z w={1*$c} h={3*$c} d=$d al=$al
+call lg_box x={$x+2*$c} y={$y+4.5*$c} z=$z w={2*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+0.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_7 x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+1.5*$c} y={$y+4.5*$c} z=$z w={3*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+1*$c} z=$z w={1*$c} h={2*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+3*$c} z=$z w={1*$c} h={2*$c} d=$d al=$al
+end
+macro lg_ch_8 x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+0.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+2.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+0.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+4.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+end
+macro lg_ch_9 x=0 y=0 z=0 c=0.12 d=0.06 al=lgtext
+call lg_box x={$x+2.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={5*$c} d=$d al=$al
+call lg_box x={$x+0.5*$c} y={$y+3.5*$c} z=$z w={1*$c} h={3*$c} d=$d al=$al
+call lg_box x={$x+1*$c} y={$y+0.5*$c} z=$z w={2*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+2.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+call lg_box x={$x+1.5*$c} y={$y+4.5*$c} z=$z w={1*$c} h={1*$c} d=$d al=$al
+end
+#
+# lg_numsign: a square's number board: a white board on two posts, two numbers (a b) on both sides, at x z of the frame
+macro lg_numsign x=0 z=0 a=0 b=1 al=lgnumboard
+push at $x $z
+call lg_box x=-0.45 y=-0.35 w=0.1 h=3.7 d=0.1 al=lgnumpost
+call lg_box x=0.45 y=-0.35 w=0.1 h=3.7 d=0.1 al=lgnumpost
+call lg_box y=1.75 w=1.2 h=1 d=0.12 al=$al
+call lg_ch_$a x=-0.46 y=1.37 z=-0.07 c=0.14 al=lgnum
+call lg_ch_$b x=0.06 y=1.37 z=-0.07 c=0.14 al=lgnum
+pop
+push at $x $z yaw=180
+call lg_ch_$a x=-0.46 y=1.37 z=-0.07 c=0.14 al=lgnum
+call lg_ch_$b x=0.06 y=1.37 z=-0.07 c=0.14 al=lgnum
+pop
+end
+# lg_diepost: a die to roll (alias and name al) on a white post at x z of the frame, n = what it will show on top once
+# rolled (pips <al>top, hidden until then), f = the number on its front
+macro lg_diepost x=0 z=0 al=die n=3 f=1
+call lg_box x=$x z=$z y=0.45 w=0.5 h=0.9 d=0.5 al=lgdiepost
+call lg_box x=$x z=$z y=1.18 w=0.56 h=0.56 d=0.56 al=$al
+call lg_pv$f x=$x z={$z-0.285} y=1.18 s=0.15 d=0.11 al=lgpip
+call lg_ph$n x=$x z=$z y=1.465 s=0.15 d=0.11 al=$al-top
+end
+# lg_planks: a giant ladder lying up a slope, walked as steps: n planks w wide from x1 z1 h1 to x2 z2 h2 (the ground cut
+# to the same line first), and its two rails
+macro lg_planks x1=0 z1=0 h1=0 x2=0 z2=10 h2=8 n=30 w=2.6 yaw=0 al=lgrung
+# (a smooth board in three lengths carries the player: sx/sy/sz stop at 20, a longer board comes out short; the round rungs on it have no colliders. For a ladder along z)
+set _len {sqrt(($z2-$z1)*($z2-$z1)+($h2-$h1)*($h2-$h1))}
+set _ang {atan2(($h1-$h2)*($z2-$z1),($z2-$z1)*($z2-$z1))}
+for _k 0 2
+push at {$x1+($x2-$x1)*(2*$_k+1)/6} {$z1+($z2-$z1)*(2*$_k+1)/6} h={$h1+($h2-$h1)*(2*$_k+1)/6} yaw=$yaw
+call lg_box y={0.1-0.08/cos($_ang)} w=$w h=0.16 d={$_len/3+0.02} tilt=$_ang al=$al
+call lg_box x={0-$w/2} y=0.24 w=0.2 h=0.5 d={$_len/3+0.02} tilt=$_ang al=$al-rail
+call lg_box x={$w/2} y=0.24 w=0.2 h=0.5 d={$_len/3+0.02} tilt=$_ang al=$al-rail
+pop
+next
+for _k 0 $n
+push at {$x1+($x2-$x1)*$_k/$n} {$z1+($z2-$z1)*$_k/$n} h={$h1+($h2-$h1)*$_k/$n} yaw=$yaw
+call lg_disc y=0.12 d=0.2 t={$w-0.1} tilt=90 yaw=90 al=$al
+pop
+next
+end

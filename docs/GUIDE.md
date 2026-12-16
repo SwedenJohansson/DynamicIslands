@@ -1651,7 +1651,9 @@ turtle, stingray, dolphin, whale.
 - **Colour** (every object): **None** keeps its own colours; the nine swatches tint it (a creature spot: every animal of
   it), and once it is tinted the **Strength** slider (0 to 100 %) says how strongly the colour shows. **Custom colour...**
   adds **Red**, **Green** and **Blue** sliders (0 to 255) for your own mix: the object's own colours are multiplied by
-  the tint.
+  the tint. A tinted object also has a **surface**: **Own** (its own look, coloured), **Painted** (one plain painted
+  surface in the tint colour - also for pieces that take no tint, such as Tangaroa's walls) or **Glowing** (painted, and
+  it shines in the dark; it lights nothing around it). In a recipe: `prop <name> skin=paint` or `skin=glow`.
 - **Danger** (every creature spot): **Zap** makes its animals shock a player who comes within 2 m - that much damage,
   at most every 2 s (Tangaroa's **butler bots** placed from the list zap 8). **In its phase: Only blasts hurt it**
   turns a boss's weapons-proof once its **Boss phase** starts: the players' blows glance off, and only a **hurt
@@ -2082,10 +2084,22 @@ Select any object → **Behaviour & events...**. No code needed:
   fall away and vanish for good, over some seconds (3 at first): a bridge, a floor, a cave mouth. **move to marker**
   (shared, `moveto|Cart|Ledge,6`) sends the objects with that name to the place and facing of a marker object (any
   small named piece) over some seconds, carrying the players standing on them - a cart up to a ledge; moved creature
-  spots take their animals along (an antagonist off to the next arena). The new place is kept. Don't use it on an
+  spots take their animals along (an antagonist off to the next arena). `#` and a counter's name in the marker's name
+  stands for that counter's value: with markers `Look 1`, `Look 2`, `Look 3`, the action `moveto|Statue|Look #found,0`
+  after `count|found|+1` turns the statue one step further each time. The new place is kept. Don't use it on an
   object that spins, bobs or moves by itself. A creature spot's **Guarded while** lines (`boss.shieldIf=state|Feeder|open`,
   the behaviour window's checks) keep players' weapons glancing off its animals while all of them hold: a boss
   guarded while its feeder runs - close the feeder (or blast it, **hurt creatures**) to fight it.
+- **Comes closer while nobody looks** (the object panel's **Lure and carry** group, `beh.stalk=Stand here|15|2.5|12`): a
+  doll, a scarecrow, a statue that moves when your back is turned. Place some spots where it may stand and give them all
+  one name (trigger zones without a message do: players don't see them). Every 15 seconds the count ends, and the object
+  stands at the next spot nearer to the closest player, at most 12 m on, facing them - but never while a player can see
+  it or the spot, so nobody sees it move. A player it has reached (2.5 m) who isn't looking at it is **caught**: the
+  object's **use** event runs for that player (a sound, a message, a teleport back to a lit porch), then it lets go for
+  two counts. It only goes where you placed a spot, so leave the safe places empty. Objects with the same number of
+  seconds move together. A fifth number turns a model that faces the wrong way (`|180`). `beh.stalkSound` plays a sound
+  once a second in the count's last five seconds, at the nearest one; `beh.stalkIf` (the behaviour window's checks, one
+  per line) says when it is awake (`signal|dark`). Give it no use label unless players may also use it by hand.
 - **Islanders** (2026-10-25, 6.3): an islander has the events **talk** (its dialogue closed) and **choice1** to
   **choice3** (an answer picked); the check **talked to** (`talked|Old Finn`; empty = this islander) passes once
   anyone of the crew talked to it; the action **show dialogue** (`dialogue|Old Finn|text`) opens a dialogue for the

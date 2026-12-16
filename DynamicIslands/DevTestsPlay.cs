@@ -388,6 +388,42 @@ namespace DynamicIslands
 						checks++;
 						break;
 					}
+					case "carry":
+					{
+						// carry <name> to <x> <z> [below=]: a piece of that name not yet within 3 m of x z is picked up as a player's use key does
+						// (its on.use must hold carry|), and put down in front of the player, who stands 1.3 m short of x z
+						int to = Array.LastIndexOf(t, "to");
+						Check(ref ok, to > 1 && t.Length > to + 2, "carry <name> to <x> <z>");
+						if (to < 2 || t.Length < to + 3) break;
+						string cName = string.Join(" ", t.Skip(1).Take(to - 1).ToArray());
+						Vector3 cTo = PlayPoint(F(t[to + 1]), F(t[to + 2]));
+						IslandObjectRef piece = playEntry.Root.GetComponentsInChildren<IslandObjectRef>().FirstOrDefault(o => string.Equals(o.Name, cName, StringComparison.OrdinalIgnoreCase)
+							&& new Vector2(o.transform.position.x - cTo.x, o.transform.position.z - cTo.z).magnitude > 3f);
+						Check(ref ok, piece != null, "a piece '" + cName + "' still to carry");
+						if (piece == null) break;
+						Network_Player cMe = RAPI.GetLocalPlayer();
+						PutPlayerNear(piece.transform);
+						yield return new WaitForSeconds(0.5f);
+						Behaviours.Fire(playEntry, piece.Index, "use", true);
+						yield return new WaitForSeconds(0.5f);
+						Check(ref ok, MechFeatures.CarryingLocal, "the player carries '" + cName + "'");
+						if (!MechFeatures.CarryingLocal) break;
+						// the player's own turn is kept (Raft's mouse look sets it again each frame): the place to stand follows from it
+						Vector3 cFwd = new Vector3(cMe.transform.forward.x, 0f, cMe.transform.forward.z).normalized;
+						Vector3 cStand = cTo - cFwd * 1.3f;
+						// (below=: what is there under that height - a cabin under the decks over it)
+						var cOpt = Options(t.Where(x => x.Contains("=")));
+						cStand.y = PlaySurface(cStand, cOpt.ContainsKey("below") ? playEntry.Position.y + F(cOpt["below"]) : 400f) + 1.1f;
+						PlayerMove.To(cMe, cStand);
+						yield return new WaitForSeconds(0.7f);
+						MechFeatures.DropMine();
+						yield return new WaitForSeconds(0.7f);
+						Vector3 cd = piece.transform.position - cTo;
+						Check(ref ok, !MechFeatures.CarryingLocal && new Vector2(cd.x, cd.z).magnitude < 2f, "'" + cName + "' put down by " + t[to + 1] + " " + t[to + 2] + " ("
+							+ new Vector2(cd.x, cd.z).magnitude.ToString("F1", CultureInfo.InvariantCulture) + " m off)");
+						owed += 1.2f;
+						break;
+					}
 					case "zipride":
 					{
 						// zipride <x> <z> [seconds]: the zipline line whose near end is nearest x z, ridden with Raft's zipline tool from
@@ -601,11 +637,24 @@ namespace DynamicIslands
 						}
 						bool stay = what.EndsWith(" stay");
 						if (stay) what = what.Substring(0, what.Length - 5).Trim();
-						IslandObjectRef used = ScObjOf(playEntry, what);
-						Check(ref ok, used != null, "object '" + what + "' there");
+						// (use <name> at <x> <z>, 12-16: the piece of that name nearest to x z that has a use of its own - pieces shown and
+						// hidden together share one name)
+						System.Text.RegularExpressions.Match am = System.Text.RegularExpressions.Regex.Match(what, @"^(.+?)\s+at\s+(-?[\d.]+)\s+(-?[\d.]+)$", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+						IslandObjectRef used;
+						if (am.Success)
+						{
+							what = am.Groups[1].Value.Trim();
+							used = ScObjNear(playEntry, what, PlayPoint(F(am.Groups[2].Value), F(am.Groups[3].Value)));
+							Check(ref ok, used != null, "object '" + what + "' with a use, shown, within 3 m of " + am.Groups[2].Value + " " + am.Groups[3].Value);
+						}
+						else
+						{
+							used = ScObjOf(playEntry, what);
+							Check(ref ok, used != null, "object '" + what + "' there");
+						}
 						// (standing on a lift: its ride takes the full time, as before)
 						if (stay) { if (used != null) Behaviours.Fire(playEntry, used.Index, "use", true); yield return new WaitForSeconds(1.2f); }
-						else { ScUse(playEntry, what); owed += 1.2f; }
+						else { if (used != null) ScUse(playEntry, used, what); owed += 1.2f; }
 						break;
 					}
 					case "code":
@@ -658,6 +707,67 @@ namespace DynamicIslands
 							.Where(an => an.connectedSpawner != null && an.connectedSpawner.transform.IsChildOf(playEntry.Root.transform)).Take(want).ToList();
 						Check(ref ok, animals.Count >= want, "animals '" + label + "' to catch (" + animals.Count + " of " + want + ")");
 						foreach (AI_NetworkBehaviour_Domestic a in animals) yield return ScCarryHome(a, false);
+						owed += 1f;
+						break;
+					}
+					case "craft":
+					case "fish":
+					{
+						// craft <Item> [n] / fish <Item> [n]: the player made it (crafted or cooked) / caught it with the rod: the item in
+						// the bag and the quest told, as Raft's own machines and rod do
+						string item = t[1];
+						int n = t.Length > 2 ? (int)F(t[2]) : 1;
+						Check(ref ok, ItemManager.GetItemByName(item) != null, "Raft has an item '" + item + "' to " + t[0]);
+						if (ItemManager.GetItemByName(item) == null) break;
+						me.Inventory.AddItem(item, n);
+						if (t[0] == "craft") QuestSteps.Made(item, n); else QuestSteps.Caught(item, n);
+						owed += 1.2f;
+						break;
+					}
+					case "tame":
+					{
+						// tame <spot or animal> to <x> <z>: feeds one of the island's animals by hand (the food held within 3 m, as a
+						// player does) and walks to x z a few steps at a time with it following, until it is in its pen
+						int to = Array.IndexOf(t, "to");
+						if (to < 2 || t.Length < to + 3) { Fail("play " + name + ": tame <spot or animal> to <x> <z>"); ok = false; break; }
+						string who = string.Join(" ", t.Skip(1).Take(to - 1).ToArray());
+						Vector3 pen = PlayPoint(F(t[to + 1]), F(t[to + 2]));
+						var spots = Taming.Spots(playEntry, who);
+						Check(ref ok, spots.Count > 0, "a spot of '" + who + "' to tame");
+						if (spots.Count == 0) break;
+						for (float w = 0f; w < 20f && !spots.Any(q => q.Value.Spawned.Any(a => a != null)); w += 0.5f) yield return new WaitForSeconds(0.5f);
+						int fed = Taming.Fed, penned = Taming.Penned;
+						AI_NetworkBehaviour beast = null;
+						float t0 = Time.realtimeSinceStartup;
+						while (Taming.Fed == fed && Time.realtimeSinceStartup - t0 < 15f)
+						{
+							var near = spots.SelectMany(q => q.Value.Spawned.Where(a => a != null).Select(a => new KeyValuePair<AI_NetworkBehaviour, string>(a, Taming.FoodOf(q.Key.Props, q.Value.Kind.Type))))
+								.OrderBy(q => Vector3.Distance(q.Key.transform.position, me.transform.position)).ToList();
+							if (near.Count == 0) break;
+							if (beast == null)
+							{
+								Gw4Take(me, near[0].Value);
+								me.Inventory.AddItem(near[0].Value, 2);
+								Check(ref ok, GrHold(me, near[0].Value), "the player holds " + near[0].Value);
+							}
+							beast = near[0].Key;
+							if (Vector3.Distance(beast.transform.position, me.transform.position) > 2f) PlayerMove.To(me, beast.transform.position + Vector3.up * 1.2f + Vector3.right * 1.2f);
+							KeepAlive(me);
+							yield return new WaitForSeconds(0.25f);
+						}
+						Check(ref ok, Taming.Fed > fed, "'" + who + "' eats from the hand (" + Taming.Why + ")");
+						if (Taming.Fed == fed || beast == null) break;
+						for (int i = 0; i < 40 && Taming.Penned == penned && Vector3.Distance(Flat(me.transform.position), Flat(pen)) > 0.6f; i++)
+						{
+							Vector3 dir = pen - me.transform.position; dir.y = 0f;
+							Vector3 next = dir.magnitude < 4.5f ? new Vector3(pen.x, 0f, pen.z) : me.transform.position + dir.normalized * 3.5f;
+							MovePlayerTo(next);
+							KeepAlive(me);
+							yield return new WaitForSeconds(1.2f);
+							for (float w = 0f; w < 6f && beast != null && Vector3.Distance(Flat(beast.transform.position), Flat(me.transform.position)) > 6f; w += 0.25f) yield return new WaitForSeconds(0.25f);
+						}
+						for (float w = 0f; w < 25f && Taming.Penned == penned; w += 0.25f) { KeepAlive(me); yield return new WaitForSeconds(0.25f); }
+						Check(ref ok, Taming.Penned > penned, "'" + who + "' is in its pen (" + (beast == null ? "gone" : Vector3.Distance(Flat(beast.transform.position), Flat(pen)).ToString("F1") + " m from it") + "; " + Taming.Why + ")");
 						owed += 1f;
 						break;
 					}
@@ -933,6 +1043,11 @@ namespace DynamicIslands
 							Log("  " + verb + " " + t[1] + ": now " + me.Inventory.GetItemCount(t[1]));
 						}
 						break;
+					case "wear":
+					case "unwear":
+						// wear <item> / unwear <item>: put on as play does, in an equip slot (a hat - wears|Hat_Pirate)
+						if (me != null && t.Length > 1) Check(ref ok, GrWear(me, t[1], verb == "wear"), verb + " " + t[1]);
+						break;
 					case "picture":
 					{
 						// (a height "+h": that far above what is below the camera - the sand, a roof, the reef)
@@ -1138,9 +1253,10 @@ namespace DynamicIslands
 				case "shown":
 				case "hidden":
 				{
-					IslandObjectRef r = ScObjOf(playEntry, t[2]);
+					// (a name may hold spaces: the whole rest of the line first)
+					IslandObjectRef r = ScObjOf(playEntry, Rest(line, 2).Trim()) ?? ScObjOf(playEntry, t[2]);
 					bool shown = r != null && r.gameObject.activeInHierarchy;
-					Check(ref ok, r != null && shown == (what == "shown"), "'" + t[2] + "' " + what + (r == null ? " (not there)" : ""));
+					Check(ref ok, r != null && shown == (what == "shown"), "'" + Rest(line, 2).Trim() + "' " + what + (r == null ? " (not there)" : ""));
 					break;
 				}
 				case "message":
@@ -1433,7 +1549,7 @@ namespace DynamicIslands
 						RaycastHit h;
 						Vector3 eye = now + Vector3.up * 0.5f;
 						string what = Physics.SphereCast(eye, 0.3f, dir, out h, 1.5f, ~0, QueryTriggerInteraction.Ignore) && h.collider.GetComponentInParent<Network_Player>() == null
-							? BlockerName(h.collider) : "nothing found ahead";
+							? BlockerName(h.collider) : "nothing found ahead; touching " + Touching(player, 0.15f);
 						result(false, "stuck at " + (now - playEntry.Position).ToString("F1") + " on the way to " + rel.ToString("F1") + " (in the way: " + what + ", " + pc.controllerType + ")");
 						yield break;
 					}
@@ -1441,6 +1557,17 @@ namespace DynamicIslands
 				}
 			}
 			result(true, "got there, " + (player.transform.position.y - playEntry.Position.y).ToString("F2") + " m above the sea");
+		}
+
+		/// <summary>The colliders within this far of the player's own capsule, by name - what holds a swimmer a cast ahead misses.</summary>
+		static string Touching(Network_Player player, float within)
+		{
+			CharacterController cc = player.PersonController.controller;
+			Vector3 mid = cc.bounds.center, half = Vector3.up * Mathf.Max(0f, cc.height / 2f - cc.radius);
+			List<string> names = Physics.OverlapCapsule(mid - half, mid + half, cc.radius + within, ~0, QueryTriggerInteraction.Ignore)
+				.Where(c => c.GetComponentInParent<Network_Player>() == null)
+				.Select(c => BlockerName(c) + " [" + c.GetType().Name + ", layer " + LayerMask.LayerToName(c.gameObject.layer) + (Physics.GetIgnoreLayerCollision(cc.gameObject.layer, c.gameObject.layer) ? ", which the player passes" : "") + "]").Distinct().Take(6).ToList();
+			return (names.Count == 0 ? "nothing" : string.Join(", ", names.ToArray())) + " (capsule " + cc.radius.ToString("F2") + " x " + cc.height.ToString("F2") + " m)";
 		}
 
 		/// <summary>What stops a walking player: the nearest collider within a metre ahead at waist height, not the player's own.</summary>

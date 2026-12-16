@@ -1,0 +1,995 @@
+# Opening Move (12-16): The Long Game, island 1 of 19. A whole hill is a game of snakes and ladders: a spiral trail of 24
+# squares up to a giant red die on the top, a giant red pawn that moves as you roll, the snake's inside as a slide through
+# the hill, and Barnaby Quill's workshop at its tail. Twist: his dice are loaded - every roll was always going to be that.
+# Landmark: the red die on the hilltop. Gives Headlight, Recycler and Canteen.
+# The board: square n (1-24) is t = n/24 along the spiral: angle 180+540t, radius 44-32t, height 4.5+23.5t. START is at the
+# south foot; 3 + 6 + 2 + 5 = the bench (3), the flags (9), the banker (11), the snake (16, right over START).
+include lib_highwater
+include lib_areas
+include lib_features
+include lib_raft2
+include lib_lg
+new
+gen Trees=0.28 Bushes=0.3 Rocks=0.35 Harvest=0.5 BeachThings=0.5
+gen Seed=7311 Radius=88 Height=7 Roughness=0.35 Peaks=1 Shape=0 Style=0 PeakShape=0.3 Cliffs=0.1 BeachWidth=0.6
+gen Water=0.5 SeaRocks=0.35 SeaFinds=0.7 Sunken=0.6 Hostiles=0 Friendly=0 SeaLife=0.3
+generate
+# --- the hill ------------------------------------------------------------------------------------------------------------
+brush flatten at 0 0 r=52 s=20 frames=600 h=4
+for k 0 14
+brush flatten at 0 0 r={47-36*$k/14} s=20 frames=600 h={4+24*$k/14}
+next
+brush smooth at 0 0 r=54 s=5 frames=60
+brush flatten at 0 0 r=11 s=20 frames=400 h=28
+brush auto at 0 0 r=56 s=10 frames=25
+clear at 0 0 r=50
+# --- the trail: the board -------------------------------------------------------------------------------------------------
+for k 0 96
+set t {$k/96}
+set a {180+540*$t}
+set r {44-32*$t}
+brush flatten at {$r*sin($a)} {$r*cos($a)} r=3.6 s=20 frames=220 h={4.5+23.5*$t}
+next
+for k 0 96
+set t {$k/96}
+set a {180+540*$t}
+set r {44-32*$t}
+brush sand at {$r*sin($a)} {$r*cos($a)} r=2.4 s=12 frames=40
+next
+# --- Start Beach (south), the workshop's pad at Tail Bay (north), the domino beach (east) ----------------------------------
+brush flatten at 0 -52 r=9 s=20 frames=400 h=3.6
+brush flatten at 0 52 r=8 s=20 frames=400 h=4.5
+brush flatten at 0 62 r=10 s=20 frames=400 h=4
+clear at 0 -52 r=9
+clear at 0 52 r=7
+clear at 0 62 r=10
+# --- side hills: the Lost Property knoll (west), the lookout (north-east), both grassy; grass round the hill ------------
+brush flatten at -64 14 r=19 s=20 frames=500 h=6
+brush flatten at -65 14 r=14 s=20 frames=500 h=11
+brush flatten at -66 14 r=8 s=20 frames=500 h=15
+brush smooth at -65 14 r=22 s=5 frames=90
+brush flatten at 48 44 r=15 s=20 frames=500 h=6
+brush flatten at 49 45 r=10 s=20 frames=500 h=10
+brush flatten at 50 46 r=5 s=20 frames=500 h=13
+brush smooth at 49 45 r=18 s=5 frames=90
+brush flatten at 50 46 r=4 s=20 frames=300 h=12.5
+for k 0 31
+brush grass at {60*sin($k*11.6)} {60*cos($k*11.6)} r=11 s=8 frames=25
+next
+brush auto at -65 14 r=20 s=10 frames=25
+brush auto at 49 45 r=16 s=10 frames=25
+clear at -65 14 r=18
+clear at 49 45 r=14
+# --- the ladders lie in their own grooves: from Tail Bay to the trail, from the trail to the top
+for k 0 20
+brush flatten at -8 {50.6-14.4*$k/20} r=2.2 s=20 frames=220 h={4+7.75*$k/20}
+next
+for k 0 30
+brush flatten at 5 {30.6-22.1*$k/30} r=2.2 s=20 frames=220 h={max(12.45,12.15+15.75*$k/30-1.8)}
+next
+# --- plants on the slopes, then off the trail, the ladders and the building spots ------------------------------------------
+call ar_plants_hill x=-30 z=-30 r=12 seed=40
+call ar_plants_hill x=30 z=-30 r=12 seed=50
+call ar_plants_hill x=34 z=20 r=11 seed=60
+call ar_plants_hill x=-32 z=24 r=11 seed=70
+call ar_plants_hill x=-18 z=0 r=9 seed=80
+call ar_plants_hill x=18 z=-6 r=9 seed=90
+call ar_plants_tropical x=-62 z=-22 r=15 seed=200
+call ar_plants_tropical x=-58 z=38 r=14 seed=210
+call ar_plants_tropical x=58 z=-18 r=13 seed=220
+call ar_plants_tropical x=56 z=16 r=13 seed=230
+call ar_plants_tropical x=-40 z=58 r=13 seed=240
+call ar_plants_tropical x=34 z=66 r=11 seed=250
+call ar_plants_tropical x=-30 z=-64 r=11 seed=260
+call ar_plants_tropical x=36 z=-58 r=11 seed=270
+call ar_plants_tropical x=-66 z=12 r=14 seed=280
+call ar_plants_tropical x=48 z=46 r=10 seed=290
+for k 0 96
+set t {$k/96}
+set a {180+540*$t}
+set r {44-32*$t}
+clear at {$r*sin($a)} {$r*cos($a)} r=3.4
+clear at {$r*sin($a)} {$r*cos($a)} r=5.2 all only=(?i)palm
+next
+for k 0 20
+clear at -8 {52-20*$k/20} r=2.6
+next
+for k 0 20
+clear at 5 {35-27*$k/20} r=2.6
+next
+clear at 0 0 r=11
+clear at 0 -54 r=12
+clear at 0 46 r=6
+clear at 0 60 r=10
+clear at -44 -44 r=6
+clear at 50 46 r=4
+clear at -48 14 r=5
+clear at 66 -4 r=4
+clear at 64 -14 r=4
+clear at 60 -24 r=4
+for k 0 5
+clear at 62 {-31+6*$k} r=8 all only=(?i)boulder
+next
+# --- the snake: straight down through the hill from square 16, a den off its belly, out level to Tail Bay ------------------
+dig 0,-18 0,-10 0,0 0,10 0,20 r=2.2 slope=-24 as=snake
+dig 0,18 0,30 0,48 r=2.2 slope=0 as=snake
+dig 0,2 8,4 15,6 r=1.8 slope=0 as=snakeden
+# the Lost Property Office: a cave with a room in the west knoll
+dig -47,14 -56,14 -64,14 -70,20 r=2.1 slope=0 as=lostcave
+dig -60,14 -64,8 -67,4 r=1.8 slope=0 as=lostcave
+# --- the board: a white line across the trail at every square, number boards, START ---------------------------------------
+push at -8.45 -42.5 h=4.99 yaw=11.2
+call lg_box x=0 y=0.0 w=0.28 h=0.12 d=5 al=lgline
+pop
+push at -23.33 -34.92 h=5.97 yaw=33.8
+call lg_box x=0 y=0.0 w=0.28 h=0.12 d=5 al=lgline
+pop
+push at -33.81 -22.59 h=6.95 yaw=56.2
+call lg_box x=0 y=0.0 w=0.28 h=0.12 d=5 al=lgline
+pop
+push at -38.58 -7.67 h=7.93 yaw=78.8
+call lg_box x=0 y=0.0 w=0.28 h=0.12 d=5 al=lgline
+pop
+push at -37.27 7.41 h=8.91 yaw=101.2
+call lg_box x=0 y=0.0 w=0.28 h=0.12 d=5 al=lgline
+pop
+push at -30.49 20.37 h=9.89 yaw=123.8
+call lg_box x=0 y=0.0 w=0.28 h=0.12 d=5 al=lgline
+pop
+push at -19.63 29.38 h=10.86 yaw=146.2
+call lg_box x=0 y=0.0 w=0.28 h=0.12 d=5 al=lgline
+pop
+push at -6.63 33.35 h=11.84 yaw=168.8
+call lg_box x=0 y=0.0 w=0.28 h=0.12 d=5 al=lgline
+pop
+push at 6.37 32.04 h=12.82 yaw=191.2
+call lg_box x=0 y=0.0 w=0.28 h=0.12 d=5 al=lgline
+pop
+push at 17.41 26.05 h=13.8 yaw=213.8
+call lg_box x=0 y=0.0 w=0.28 h=0.12 d=5 al=lgline
+pop
+push at 24.94 16.67 h=14.78 yaw=236.2
+call lg_box x=0 y=0.0 w=0.28 h=0.12 d=5 al=lgline
+pop
+push at 28.12 5.59 h=15.76 yaw=258.8
+call lg_box x=0 y=0.0 w=0.28 h=0.12 d=5 al=lgline
+pop
+push at 26.81 -5.33 h=16.74 yaw=281.2
+call lg_box x=0 y=0.0 w=0.28 h=0.12 d=5 al=lgline
+pop
+push at 21.62 -14.44 h=17.72 yaw=303.8
+call lg_box x=0 y=0.0 w=0.28 h=0.12 d=5 al=lgline
+pop
+push at 13.7 -20.51 h=18.7 yaw=326.2
+call lg_box x=0 y=0.0 w=0.28 h=0.12 d=5 al=lgline
+pop
+push at 4.55 -22.88 h=19.68 yaw=348.8
+call lg_box x=0 y=0.0 w=0.28 h=0.12 d=5 al=lgline
+pop
+push at -4.29 -21.58 h=20.66 yaw=11.2
+call lg_box x=0 y=0.0 w=0.28 h=0.12 d=5 al=lgline
+pop
+push at -11.48 -17.18 h=21.64 yaw=33.8
+call lg_box x=0 y=0.0 w=0.28 h=0.12 d=5 al=lgline
+pop
+push at -16.08 -10.74 h=22.61 yaw=56.2
+call lg_box x=0 y=0.0 w=0.28 h=0.12 d=5 al=lgline
+pop
+push at -17.65 -3.51 h=23.59 yaw=78.8
+call lg_box x=0 y=0.0 w=0.28 h=0.12 d=5 al=lgline
+pop
+push at -16.35 3.25 h=24.57 yaw=101.2
+call lg_box x=0 y=0.0 w=0.28 h=0.12 d=5 al=lgline
+pop
+push at -12.75 8.52 h=25.55 yaw=123.8
+call lg_box x=0 y=0.0 w=0.28 h=0.12 d=5 al=lgline
+pop
+push at -7.78 11.64 h=26.53 yaw=146.2
+call lg_box x=0 y=0.0 w=0.28 h=0.12 d=5 al=lgline
+pop
+push at -35.84 -10.41 h=7.71 yaw=73.8
+call lg_numsign a=0 b=3
+pop
+push at -20.84 26.01 h=10.65 yaw=141.3
+call lg_numsign a=0 b=6
+pop
+push at 14.13 25.7 h=13.59 yaw=208.8
+call lg_numsign a=0 b=9
+pop
+push at 25.6 7.44 h=15.54 yaw=253.8
+call lg_numsign a=1 b=1
+pop
+push at 14.17 -17.68 h=18.48 yaw=321.3
+call lg_numsign a=1 b=4
+pop
+push at -2.19 -19.87 h=20.44 yaw=6.3
+call lg_numsign a=1 b=6
+pop
+push at -14.57 1.61 h=24.36 yaw=96.3
+call lg_numsign a=2 b=0
+pop
+push at -1.19 10.03 h=27.71 yaw=173.2
+call lg_numsign a=2 b=4
+pop
+# START: an arch of two striped posts and a board with letters (seen from the beach: the front faces the sea)
+push at 0 -48.5 h=4.2
+call lg_box x=-2.6 y=0.35 w=0.6 h=0.7 d=0.6 al=lgred
+call lg_box x=-2.6 y=1.0499999999999998 w=0.6 h=0.7 d=0.6 al=lgwhite
+call lg_box x=-2.6 y=1.75 w=0.6 h=0.7 d=0.6 al=lgred
+call lg_box x=-2.6 y=2.4499999999999997 w=0.6 h=0.7 d=0.6 al=lgwhite
+call lg_box x=-2.6 y=3.15 w=0.6 h=0.7 d=0.6 al=lgred
+call lg_box x=-2.6 y=3.85 w=0.6 h=0.7 d=0.6 al=lgwhite
+call lg_box x=2.6 y=0.35 w=0.6 h=0.7 d=0.6 al=lgred
+call lg_box x=2.6 y=1.0499999999999998 w=0.6 h=0.7 d=0.6 al=lgwhite
+call lg_box x=2.6 y=1.75 w=0.6 h=0.7 d=0.6 al=lgred
+call lg_box x=2.6 y=2.4499999999999997 w=0.6 h=0.7 d=0.6 al=lgwhite
+call lg_box x=2.6 y=3.15 w=0.6 h=0.7 d=0.6 al=lgred
+call lg_box x=2.6 y=3.85 w=0.6 h=0.7 d=0.6 al=lgwhite
+call lg_box y=4.9 w=6.4 h=1.5 d=0.4 al=lgred
+call lg_ch_S x=-2.30 y=4.4 z=-0.23 c=0.2 al=lgwhite
+call lg_ch_T x=-1.34 y=4.4 z=-0.23 c=0.2 al=lgwhite
+call lg_ch_A x=-0.38 y=4.4 z=-0.23 c=0.2 al=lgwhite
+call lg_ch_R x=0.58 y=4.4 z=-0.23 c=0.2 al=lgwhite
+call lg_ch_T x=1.54 y=4.4 z=-0.23 c=0.2 al=lgwhite
+pop
+# the pawn: one buoy, so it can be moved; its stops pw1..pw16 are the squares
+place Reef_Buoy pawn at 3.4 -44.5 h=5.35 scale=1.15
+prop pawn obj.name=pawn
+prop pawn tint.color=#c8221e
+prop pawn tint.amount=1
+prop pawn skin=paint
+place Zone_Trigger pw1 at -17.32 -41.82 h=6.43
+prop pw1 obj.name=pw1
+prop pw1 zone.radius=0.3
+place Zone_Trigger pw2 at -31.07 -31.07 h=7.41
+prop pw2 obj.name=pw2
+prop pw2 zone.radius=0.3
+place Zone_Trigger pw3 at -39.36 -16.3 h=8.39
+prop pw3 obj.name=pw3
+prop pw3 zone.radius=0.3
+place Zone_Trigger pw4 at -41.27 -0.0 h=9.37
+prop pw4 obj.name=pw4
+prop pw4 zone.radius=0.3
+place Zone_Trigger pw5 at -36.89 15.28 h=10.35
+prop pw5 obj.name=pw5
+prop pw5 zone.radius=0.3
+place Zone_Trigger pw6 at -27.29 27.29 h=11.33
+prop pw6 obj.name=pw6
+prop pw6 zone.radius=0.3
+place Zone_Trigger pw7 at -14.26 34.43 h=12.30
+prop pw7 obj.name=pw7
+prop pw7 zone.radius=0.3
+place Zone_Trigger pw8 at -0.0 35.93 h=13.28
+prop pw8 obj.name=pw8
+prop pw8 zone.radius=0.3
+place Zone_Trigger pw9 at 13.24 31.97 h=14.26
+prop pw9 obj.name=pw9
+prop pw9 zone.radius=0.3
+place Zone_Trigger pw10 at 23.52 23.52 h=15.24
+prop pw10 obj.name=pw10
+prop pw10 zone.radius=0.3
+place Zone_Trigger pw11 at 29.5 12.22 h=16.22
+prop pw11 obj.name=pw11
+prop pw11 zone.radius=0.3
+place Zone_Trigger pw12 at 30.6 0.0 h=17.20
+prop pw12 obj.name=pw12
+prop pw12 zone.radius=0.3
+place Zone_Trigger pw13 at 27.04 -11.2 h=18.18
+prop pw13 obj.name=pw13
+prop pw13 zone.radius=0.3
+place Zone_Trigger pw14 at 19.75 -19.75 h=19.16
+prop pw14 obj.name=pw14
+prop pw14 zone.radius=0.3
+place Zone_Trigger pw15 at 10.18 -24.58 h=20.14
+prop pw15 obj.name=pw15
+prop pw15 zone.radius=0.3
+place Zone_Trigger pw16 at 0.0 -25.27 h=21.12
+prop pw16 obj.name=pw16
+prop pw16 zone.radius=0.3
+push at -3.6 -46.2 h=4.3 yaw=0
+call lg_diepost al=dieone n=3 f=1
+pop
+prop dieone obj.name=dieone
+prop dieone beh.use=Roll the die
+prop dieone-top obj.name=dieonetop
+prop dieone-top beh.hidden=1
+push at -33.74 -17.19 h=7.24 yaw=63.0
+call lg_diepost al=dietwo n=6 f=4
+pop
+prop dietwo obj.name=dietwo
+prop dietwo beh.use=Roll the die
+prop dietwo-top obj.name=dietwotop
+prop dietwo-top beh.hidden=1
+push at 9.23 28.4 h=13.12 yaw=198.0
+call lg_diepost al=diethree n=2 f=3
+pop
+prop diethree obj.name=diethree
+prop diethree beh.use=Roll the die
+prop diethree-top obj.name=diethreetop
+prop diethree-top beh.hidden=1
+push at 24.24 12.35 h=15.08 yaw=243.0
+call lg_diepost al=diefour n=5 f=6
+pop
+prop diefour obj.name=diefour
+prop diefour beh.use=Roll the die
+prop diefour-top obj.name=diefourtop
+prop diefour-top beh.hidden=1
+# --- the rolls (quest steps done before each: 2, 4, 6, 8) ------------------------------------------------------------------
+prop dieone if.use=quest|2\n!signal|rollone
+prop dieone else.use=message||One roll each, and the rules come first. They are pinned up on the board beside the arch.
+prop dieone on.use=sound||event:/exploring/obstacles/bicyclebell\nshow|dieonetop\nsignal||rollone\nmessage||The die hops, spins and lands on THREE. Behind you something very big starts to move.\ncamera|boardcam|pawn|7|55\nmoveto|pawn|pw1,2\nwait|2\nmoveto|pawn|pw2,2\nwait|2\nmoveto|pawn|pw3,2\nwait|2\nmessage||Clonk. The red pawn has stopped on square 3.
+prop dietwo if.use=quest|4\n!signal|rolltwo
+prop dietwo else.use=message||A plate on the post reads: ONE ROLL EACH. BENCH FIRST.
+prop dietwo on.use=sound||event:/exploring/obstacles/bicyclebell\nshow|dietwotop\nsignal||rolltwo\nmessage||SIX! The red pawn sets off up the hill like it has a train to catch.\nmoveto|pawn|pw4,2\nwait|2\nmoveto|pawn|pw5,2\nwait|2\nmoveto|pawn|pw6,2\nwait|2\nmoveto|pawn|pw7,2\nwait|2\nmoveto|pawn|pw8,2\nwait|2\nmoveto|pawn|pw9,2\nwait|2\nmessage||Clonk. The red pawn has stopped on square 9.
+prop diethree if.use=quest|6\n!signal|rollthree
+prop diethree else.use=message||A plate on the post reads: ONE ROLL EACH. FLAGS FIRST.
+prop diethree on.use=sound||event:/exploring/obstacles/bicyclebell\nshow|diethreetop\nsignal||rollthree\nmessage||TWO. Not every roll is a SIX, says a small brass plate under the die.\nmoveto|pawn|pw10,2\nwait|2\nmoveto|pawn|pw11,2\nwait|2\nmessage||Clonk. The red pawn has stopped on square 11.
+prop diefour if.use=quest|8\n!signal|rollfour
+prop diefour else.use=message||A plate on the post reads: ONE ROLL EACH. OPEN THE BANK FIRST.
+prop diefour on.use=sound||event:/exploring/obstacles/bicyclebell\nshow|diefourtop\nsignal||rollfour\nmessage||FIVE. Up past the corner, a long yellow tongue unrolls across the trail.\nhide|snakegate\nmoveto|pawn|pw12,2\nwait|2\nmoveto|pawn|pw13,2\nwait|2\nmoveto|pawn|pw14,2\nwait|2\nmoveto|pawn|pw15,2\nwait|2\nmoveto|pawn|pw16,2\nwait|2\nmessage||Clonk. The red pawn has stopped on square 16.
+place Camera_Point boardcam at -58 -38 h=17
+prop boardcam obj.name=boardcam
+# --- square 3: miss a turn ---------------------------------------------------------------------------------------------
+place Bench_01 bench at -36.54 -5.79 h=8.03 sit yaw=261.0 scale=1.25
+prop bench obj.name=bench
+prop bench beh.use=Sit down and miss a turn
+prop bench if.use=quest|3\n!signal|rested
+prop bench else.use=message||A bench with the best view on the island. A plate says: MISS A TURN. Roll first, rest after.
+prop bench on.use=message||You sit. You miss a turn. The sea goes in and out.\nwait|4\nmessage||Somewhere below a hen loses an argument.\nwait|4\nsound||event:/exploring/obstacles/bicyclebell\nmessage||Ding! Turn missed. Under the seat a little drawer slides open.\nshow|benchbox\nsignal||rested
+place Loot_ChestSmall benchbox at -36.53 -0.72 h=8.37 sit yaw=268.9
+prop benchbox obj.name=benchbox
+prop benchbox beh.hidden=1
+prop benchbox loot.refill=0
+prop benchbox note.title=Bench drawer
+loot benchbox Cooked_Potato*3;Raw_Beet*2;Rope*2
+# --- square 9: the four flags passed on the way (red, white, blue, yellow) pressed in that order ---------------------------
+push at -40.48 4.79 h=8.71 yaw=96.8
+call lg_box y=1.15 w=0.14 h=6.7 d=0.14 al=lgpole
+call lg_box x=0.95 y=3.9 w=1.8 h=1.1 d=0.08 al=lgflagred
+pop
+push at -31.58 22.94 h=9.98 yaw=126.0
+call lg_box y=1.15 w=0.14 h=6.7 d=0.14 al=lgpole
+call lg_box x=0.95 y=3.9 w=1.8 h=1.1 d=0.08 al=lgflagwhite
+pop
+push at -18.36 32.78 h=11.06 yaw=150.8
+call lg_box y=1.15 w=0.14 h=6.7 d=0.14 al=lgpole
+call lg_box x=0.95 y=3.9 w=1.8 h=1.1 d=0.08 al=lgflagblue
+pop
+push at -1.41 35.94 h=12.24 yaw=177.8
+call lg_box y=1.15 w=0.14 h=6.7 d=0.14 al=lgpole
+call lg_box x=0.95 y=3.9 w=1.8 h=1.1 d=0.08 al=lgflagyellow
+pop
+push at 15.77 24.52 h=13.66 yaw=210.4
+call lg_box y=0.4 w=0.3 h=1 d=0.3 al=lgdiepost
+call lg_disc y=0.96 d=0.5 t=0.16 al=pressyellow
+pop
+prop pressyellow obj.name=pressyellow
+prop pressyellow beh.use=Press the yellow button
+prop pressyellow if.use=quest|5
+prop pressyellow else.use=message||The button is stiff. It wakes up when the pawn gets here.
+prop pressyellow on.use=sound||event:/ui/click\norder|Flags|4
+prop pressyellow on.wrong=message||A wooden buzzer goes BRRRT. Think of the flags beside the trail, from the bench to here.
+push at 15.08 24.93 h=13.66 yaw=210.4
+call lg_box y=0.4 w=0.3 h=1 d=0.3 al=lgdiepost
+call lg_disc y=0.96 d=0.5 t=0.16 al=pressred
+pop
+prop pressred obj.name=pressred
+prop pressred beh.use=Press the red button
+prop pressred if.use=quest|5
+prop pressred else.use=message||The button is stiff. It wakes up when the pawn gets here.
+prop pressred on.use=sound||event:/ui/click\norder|Flags|1
+prop pressred on.wrong=message||A wooden buzzer goes BRRRT. Think of the flags beside the trail, from the bench to here.
+push at 14.38 25.33 h=13.66 yaw=210.4
+call lg_box y=0.4 w=0.3 h=1 d=0.3 al=lgdiepost
+call lg_disc y=0.96 d=0.5 t=0.16 al=pressblue
+pop
+prop pressblue obj.name=pressblue
+prop pressblue beh.use=Press the blue button
+prop pressblue if.use=quest|5
+prop pressblue else.use=message||The button is stiff. It wakes up when the pawn gets here.
+prop pressblue on.use=sound||event:/ui/click\norder|Flags|3
+prop pressblue on.wrong=message||A wooden buzzer goes BRRRT. Think of the flags beside the trail, from the bench to here.
+push at 13.69 25.74 h=13.66 yaw=210.4
+call lg_box y=0.4 w=0.3 h=1 d=0.3 al=lgdiepost
+call lg_disc y=0.96 d=0.5 t=0.16 al=presswhite
+pop
+prop presswhite obj.name=presswhite
+prop presswhite beh.use=Press the white button
+prop presswhite if.use=quest|5
+prop presswhite else.use=message||The button is stiff. It wakes up when the pawn gets here.
+prop presswhite on.use=sound||event:/ui/click\norder|Flags|2
+prop presswhite on.wrong=message||A wooden buzzer goes BRRRT. Think of the flags beside the trail, from the bench to here.
+prop pressyellow on.solved=sound||event:/exploring/obstacles/bicyclebell\nsignal||flagsdone\nmessage||Red, white, blue, yellow. Something under the die lets go.
+# --- square 11: pay the banker, open the bank (the Headlight) --------------------------------------------------------------
+push at 25.71 6.71 h=15.61 yaw=255.4
+call lg_box y=0.55 w=1.5 h=1.1 d=0.8 al=lggreen
+call lg_box y=1.16 w=1.7 h=0.12 d=1 al=lgwhite
+call lg_box y=1.68 w=0.6 h=1.04 d=0.4 al=banker
+call lg_disc y=2.4 d=0.55 t=0.5 al=bankerhead
+call lg_box y=2.45 w=0.12 h=0.6 d=0.12 al=bankerhat
+call lg_disc y=2.62 d=0.75 t=0.08 al=bankerhat
+call lg_disc y=2.8 d=0.5 t=0.4 al=bankerhat
+pop
+prop banker obj.name=banker
+prop banker beh.use=Pay the banker (2 ropes)
+prop banker if.use=quest|7\n!signal|paid\ntake|Rope|2
+prop banker else.use=message||A wooden banker with a slot for a mouth. His sign says: TWO ROPES, PLEASE. I DO NOT GIVE CHANGE.
+prop banker on.use=sound||event:/ui/click\nsignal||paid\nmessage||The ropes go down the slot. The wooden banker nods, and the lid beside him clicks.
+place Loot_Chest bank at 25.95 1.53 h=16.1 sit yaw=86.60000000000002
+prop bank obj.name=bank
+prop bank note.title=The Banker's Box
+prop bank loot.refill=0
+prop bank if.open=signal|paid
+prop bank else.open=message||Locked. The wooden banker holds the only key, and he wants two ropes.
+loot bank Blueprint_HeadLight*1;Plank*8;Nail*6;Scrap*4
+# --- square 16: the snake: gate, eyes, tongue; the slide, lamps, the belly, the den ----------------------------------------
+push at 0 -19.6 h=20.2
+call lg_box y=1.8 w=3.4 h=3.6 d=0.25 al=snakegate
+call lg_disc y=2 z=-0.1 d=5.4 t=0.5 tilt=90 al=snakegate
+pop
+push at 0 -18.9 h=19.2
+call lg_box x=-2.95 y=2 w=1 h=4.6 d=1.1 al=snakehead
+call lg_box x=2.95 y=2 w=1 h=4.6 d=1.1 al=snakehead
+call lg_box y=4.75 w=6.9 h=1.1 d=1.3 al=snakehead
+call lg_disc x=-1.8 y=5.7 z=-0.2 d=1.5 t=0.5 tilt=90 al=lgyellow
+call lg_box x=-1.8 y=5.7 z=-0.48 w=0.28 h=1.1 d=0.1 al=lgblack
+call lg_disc x=1.8 y=5.7 z=-0.2 d=1.5 t=0.5 tilt=90 al=lgyellow
+call lg_box x=1.8 y=5.7 z=-0.48 w=0.28 h=1.1 d=0.1 al=lgblack
+pop
+push at 0 -21.6 h=20.15
+call lg_box y=0.02 w=1.1 h=0.1 d=4.2 al=tongue
+call lg_box x=-0.45 z=-2.5 y=0.02 w=0.4 h=0.1 d=1.3 yaw=20 al=tongue
+call lg_box x=0.45 z=-2.5 y=0.02 w=0.4 h=0.1 d=1.3 yaw=-20 al=tongue
+pop
+prop snakegate obj.name=snakegate
+prop snakegate beh.use=Knock on the green gate
+prop snakegate on.use=message||Hollow. Very hollow. It opens when the pawn lands here.
+prop tongue tint.color=#d8322b
+prop tongue tint.amount=1
+prop tongue skin=paint
+# --- the ladders: giant yellow, leaned up the slope, walked as steps -------------------------------------------------------
+call lg_planks x1=-8 z1=50.6 h1=4.05 x2=-8 z2=36.2 h2=11.75 n=30 w=2.6 al=lgrung
+call lg_planks x1=5 z1=30.6 h1=12.2 x2=5 z2=8.5 h2=27.95 n=48 w=2.6 al=lgrung
+# --- Tail Bay: the workshop (6 x 4.5 m, its door to the snake's tail) -----------------------------------------------------------
+push at -3 58 h=4
+place Block_Floor_Wood - at 0.75 0.75 y=0.05
+place Block_Floor_Wood - at 0.75 2.25 y=0.05
+place Block_Floor_Wood - at 0.75 3.75 y=0.05
+place Block_Floor_Wood - at 2.25 0.75 y=0.05
+place Block_Floor_Wood - at 2.25 2.25 y=0.05
+place Block_Floor_Wood - at 2.25 3.75 y=0.05
+place Block_Floor_Wood - at 3.75 0.75 y=0.05
+place Block_Floor_Wood - at 3.75 2.25 y=0.05
+place Block_Floor_Wood - at 3.75 3.75 y=0.05
+place Block_Floor_Wood - at 5.25 0.75 y=0.05
+place Block_Floor_Wood - at 5.25 2.25 y=0.05
+place Block_Floor_Wood - at 5.25 3.75 y=0.05
+place Block_Wall_Wood - at 0.75 0 y=0.2
+place Block_Wall_Wood - at 0.75 4.5 y=0.2
+place Block_Wall_Wood - at 2.25 0 y=0.2
+place Block_Wall_Wood - at 2.25 4.5 y=0.2
+place Block_Wall_Wood - at 3.75 4.5 y=0.2
+place Block_Wall_Wood - at 5.25 0 y=0.2
+place Block_Wall_Wood - at 5.25 4.5 y=0.2
+place Block_Wall_Wood - at 0 0.75 y=0.2 yaw=90
+place Block_Wall_Wood - at 6 0.75 y=0.2 yaw=90
+place Block_Wall_Wood - at 0 2.25 y=0.2 yaw=90
+place Block_Wall_Wood - at 6 2.25 y=0.2 yaw=90
+place Block_Wall_Wood - at 0 3.75 y=0.2 yaw=90
+place Block_Wall_Wood - at 6 3.75 y=0.2 yaw=90
+place Block_Pillar_Wood - at 0 0 y=0.2
+place Block_Pillar_Wood - at 0 4.5 y=0.2
+place Block_Pillar_Wood - at 6 0 y=0.2
+place Block_Pillar_Wood - at 6 4.5 y=0.2
+roof 4 3 at 0 0 y=0.2 wood
+place CaravanWorkbench - at 1.1 3.9 y=0.25 drop
+place "VG_DecorationPrefabBase_BoardWithToolOutline Variant" - at 1.3 4.36 y=1.3
+place Placeable_Table_Square - at 5 3.4 y=0.25 drop
+place Placeable_Chair_Wood - at 5 2.3 y=0.25 yaw=0 drop
+place Placeable_Lantern_Metal - at 5.2 3.6 y=1.4 drop
+place "VG_DecorationPrefabBase_Bookshelf Filled 2 Variant" - at 0.5 2 y=0.25 drop
+place Loot_Chest pipbox at 3.1 3.85 y=0.25 yaw=180
+place RT_PowerBox pippad at 4.05 4.3 y=1.35 yaw=180
+place Note_Paper dicenote at 5 3.2 y=1.6 drop
+place Note_Paper plannote at 1.1 3.8 y=1.9 drop
+call lg_box x=2 z=1 y=0.5 w=0.5 h=0.5 d=0.5 yaw=25 al=smalldie
+call lg_box x=0.9 z=0.6 y=0.4 w=0.3 h=0.3 d=0.3 yaw=-15 al=smallblue
+call lg_box x=1.4 z=0.55 y=0.4 w=0.3 h=0.3 d=0.3 yaw=40 al=smalldie
+pop
+push at 4.6 55 h=4.05
+call lg_box y=0.5 w=1 h=1 d=1 yaw=20 al=smalldie
+pop
+prop pippad obj.name=pippad
+prop pippad beh.use=Set the four numbers
+prop pippad lock.code=4152
+prop pippad else.use=message||Four wheels, four numbers. The plate says: THE LID ONLY LIKES WHAT LAY FACE DOWN.
+prop pippad on.use=sound||event:/exploring/obstacles/keypad/keypad_correct\nsignal||sevens\nmessage||Four, one, five, two. The box on the floor sighs open.
+prop pipbox obj.name=pipbox
+prop pipbox note.title=The Maker's Chest
+prop pipbox loot.refill=0
+prop pipbox if.open=signal|sevens
+prop pipbox else.open=message||Shut tight. The number box on the wall beside it wants four numbers.
+loot pipbox story:lgpip*1;Nail*8;Bolt*2;Hinge*2
+# --- the top: a red die 5 m across; the spot of its ONE is missing, and that face is the door ------------------------------
+push at 0 -1.5 h=28.0
+call lg_box y=5.05 w=5.2 h=0.25 d=5.2 al=bigdie
+call lg_box y=0.02 w=5.2 h=0.25 d=5.2 al=bigdie
+call lg_box z=-2.5 y=2.5 w=5.2 h=5.2 d=0.25 al=bigdie
+call lg_box x=-2.5 y=2.5 w=0.25 h=5.2 d=4.8 al=bigdie
+call lg_box x=2.5 y=2.5 w=0.25 h=5.2 d=4.8 al=bigdie
+call lg_box x=-1.75 z=2.5 y=2.5 w=1.7 h=5.2 d=0.25 al=bigdie
+call lg_box x=1.75 z=2.5 y=2.5 w=1.7 h=5.2 d=0.25 al=bigdie
+call lg_box z=2.5 y=4.25 w=1.8 h=1.7 d=0.25 al=bigdie
+call lg_box z=2.48 y=1.75 w=1.78 h=3.3 d=0.2 al=bigdoor
+call lg_disc z=2.6 y=2.5 d=1.1 t=0.06 tilt=90 al=bigdoor-hole
+call lg_pv6 z=-2.65 y=2.5 s=1.35 d=0.95 t=0.08 al=lgpip
+push at 0 0 yaw=90
+call lg_pv4 z=-2.65 y=2.5 s=1.35 d=0.95 t=0.08 al=lgpip
+pop
+push at 0 0 yaw=-90
+call lg_pv3 z=-2.65 y=2.5 s=1.35 d=0.95 t=0.08 al=lgpip
+pop
+call lg_ph5 y=5.2 s=1.35 d=0.95 t=0.08 al=lgpip
+place Placeable_Rug_Round_Large - at 0 0 y=0.17
+place Placeable_Table_Round_Small - at 1.5 -1.5 y=0.2 drop
+place Placeable_Lantern_Metal - at 1.6 -1.7 y=1.3 drop
+place Note_Paper letter at 1.4 -1.35 y=1.5 drop
+place Loot_ChestLarge quillbox at -0.2 -1.7 y=0.2
+place Placeable_Chair_Wood - at 1.6 -0.4 y=0.2 yaw=180 drop
+place Placeable_Lantern_Metal - at -1.9 1.8 y=0.3 drop
+# (the map on the wall: fifteen squares, the first one red)
+push at -2.35 0 yaw=-90
+call lg_box y=2 w=2.6 h=1.8 d=0.06 al=lgsea
+call lg_box x=-1.00 y=2.50 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgred
+call lg_box x=-0.50 y=2.50 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
+call lg_box x=0.00 y=2.50 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
+call lg_box x=0.50 y=2.50 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
+call lg_box x=1.00 y=2.50 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
+call lg_box x=-1.00 y=2.00 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
+call lg_box x=-0.50 y=2.00 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
+call lg_box x=0.00 y=2.00 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
+call lg_box x=0.50 y=2.00 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
+call lg_box x=1.00 y=2.00 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
+call lg_box x=-1.00 y=1.50 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
+call lg_box x=-0.50 y=1.50 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
+call lg_box x=0.00 y=1.50 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
+call lg_box x=0.50 y=1.50 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
+call lg_box x=1.00 y=1.50 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
+pop
+pop
+prop bigdoor-hole obj.name=bigdoor
+prop bigdoor obj.name=bigdoor
+prop bigdoor beh.use=Press the missing spot into the hole
+prop bigdoor if.use=take|story:lgpip|1
+prop bigdoor else.use=message||A round hole where the spot of the ONE should be. The edges are smooth. Something is meant to go in there.
+prop bigdoor on.use=sound||event:/exploring/obstacles/tangaroa/baydoor_slide\nsignal||topopen\nmessage||The spot clicks home and the whole face of the die swings away.\nhide|bigdoor
+prop quillbox obj.name=quillbox
+prop quillbox note.title=Quill's Box
+prop quillbox loot.refill=0
+loot quillbox Blueprint_Recycler*1;Blueprint_Canteen*1;story:lgpiece01*1;Scrap*6;Rope*4
+# the look over the whole board once the letter is read
+call r2_cam x=-46 z=-50 h=24 al=boardfly0 path=board order=0 look=pawn speed=14 hold=0
+call r2_cam x=-58 z=6 h=30 al=boardfly1 path=board order=1 look=pawn speed=14 hold=0
+call r2_cam x=-20 z=54 h=30 al=boardfly2 path=board order=2 look=pawn speed=14 hold=0
+call r2_cam x=44 z=40 h=32 al=boardfly3 path=board order=3 look=pawn speed=14 hold=0
+call r2_cam x=40 z=-30 h=36 al=boardfly4 path=board order=4 look=pawn speed=14 hold=0
+call r2_cam x=0 z=-70 h=20 al=boardfly5 path=board order=5 look=pawn speed=14 hold=0
+prop letter on.read=flythrough|board|600|once
+# --- the snake's belly and its den --------------------------------------------------------------------------------------
+call hw_zone x=0 z=24 al=bellyz id="The snake's belly" r=4 h=0 msg=""
+place Placeable_Lantern_Metal - at 13.9 6.7 h=11.65 
+place Loot_Chest denchest at 14.9 5.6 h=11.65 yaw=270
+place Note_Paper dennote at 13.4 5.2 h=12.25 drop
+prop denchest note.title=What the Snake Swallowed
+prop denchest loot.refill=0
+loot denchest Scrap*6;MetalOre*3;CopperOre*3;Glass*2;Cooked_Salmon*1
+# --- the Lost Property Office (west knoll) --------------------------------------------------------------------------------
+place Placeable_WorldGlobe - at -71.2 21 h=4.65 yaw=0 scale=1.6 drop
+place Placeable_Chair_Stool - at -69.2 21.6 h=4.65 yaw=30 drop
+place Tire_01 - at -70.8 19 h=4.65 yaw=0 drop
+place Placeable_Lantern_Metal - at -69.6 19.4 h=4.8500000000000005 yaw=0 drop
+place Placeable_Lantern_Metal - at -58 15.1 h=4.8500000000000005 yaw=0 drop
+place Placeable_Lantern_Metal - at -66.6 4.6 h=4.8500000000000005 yaw=0 drop
+place Loot_Chest lostchest at -71.4 20 h=4.65 yaw=90
+place Note_Paper lostnote at -69 20.6 h=5.15 drop
+place Loot_ChestSmall lostsmall at -67.4 3.8 h=4.65 yaw=20
+prop lostchest note.title=Lost Property
+prop lostchest loot.refill=0
+prop lostsmall note.title=Lost Socks and Others
+prop lostsmall loot.refill=0
+loot lostchest Scrap*6;Plastic*8;Bolt*2;VineGoo*2
+loot lostsmall Thatch*8;Rope*3;Seed_Flower_Red*2;Feather*4
+# --- the domino walk (east beach): push the first one --------------------------------------------------------------------
+push at 62.00 -30.00 yaw=27.7
+call lg_box y=1.05 w=1.1 h=2.2 d=0.28 al=domA0
+call lg_pv2 y=1.6 z=-0.15 s=0.27 d=0.2 al=domP0
+call lg_pv3 y=0.6 z=-0.15 s=0.27 d=0.2 al=domP0
+call lg_box y=0.75 z=0.95 w=1.1 h=2.2 d=0.28 tilt=62 al=domB0
+pop
+prop domA0 obj.name=domA0
+prop domA0 tint.color=#1c1c1c
+prop domA0 tint.amount=1
+prop domA0 skin=paint
+prop domP0 obj.name=domA0
+prop domP0 tint.color=#ffffff
+prop domP0 tint.amount=1
+prop domP0 skin=paint
+prop domB0 obj.name=domB0
+prop domB0 beh.hidden=1
+prop domB0 tint.color=#1c1c1c
+prop domB0 tint.amount=1
+prop domB0 skin=paint
+push at 63.05 -28.00 yaw=27.1
+call lg_box y=1.05 w=1.1 h=2.2 d=0.28 al=domA1
+call lg_pv1 y=1.6 z=-0.15 s=0.27 d=0.2 al=domP1
+call lg_pv6 y=0.6 z=-0.15 s=0.27 d=0.2 al=domP1
+call lg_box y=0.75 z=0.95 w=1.1 h=2.2 d=0.28 tilt=62 al=domB1
+pop
+prop domA1 obj.name=domA1
+prop domA1 tint.color=#1c1c1c
+prop domA1 tint.amount=1
+prop domA1 skin=paint
+prop domP1 obj.name=domA1
+prop domP1 tint.color=#ffffff
+prop domP1 tint.amount=1
+prop domP1 skin=paint
+prop domB1 obj.name=domB1
+prop domB1 beh.hidden=1
+prop domB1 tint.color=#1c1c1c
+prop domB1 tint.amount=1
+prop domB1 skin=paint
+push at 64.05 -26.00 yaw=25.2
+call lg_box y=1.05 w=1.1 h=2.2 d=0.28 al=domA2
+call lg_pv6 y=1.6 z=-0.15 s=0.27 d=0.2 al=domP2
+call lg_pv3 y=0.6 z=-0.15 s=0.27 d=0.2 al=domP2
+call lg_box y=0.75 z=0.95 w=1.1 h=2.2 d=0.28 tilt=62 al=domB2
+pop
+prop domA2 obj.name=domA2
+prop domA2 tint.color=#1c1c1c
+prop domA2 tint.amount=1
+prop domA2 skin=paint
+prop domP2 obj.name=domA2
+prop domP2 tint.color=#ffffff
+prop domP2 tint.amount=1
+prop domP2 skin=paint
+prop domB2 obj.name=domB2
+prop domB2 beh.hidden=1
+prop domB2 tint.color=#1c1c1c
+prop domB2 tint.amount=1
+prop domB2 skin=paint
+push at 64.94 -24.00 yaw=22.0
+call lg_box y=1.05 w=1.1 h=2.2 d=0.28 al=domA3
+call lg_pv5 y=1.6 z=-0.15 s=0.27 d=0.2 al=domP3
+call lg_pv6 y=0.6 z=-0.15 s=0.27 d=0.2 al=domP3
+call lg_box y=0.75 z=0.95 w=1.1 h=2.2 d=0.28 tilt=62 al=domB3
+pop
+prop domA3 obj.name=domA3
+prop domA3 tint.color=#1c1c1c
+prop domA3 tint.amount=1
+prop domA3 skin=paint
+prop domP3 obj.name=domA3
+prop domP3 tint.color=#ffffff
+prop domP3 tint.amount=1
+prop domP3 skin=paint
+prop domB3 obj.name=domB3
+prop domB3 beh.hidden=1
+prop domB3 tint.color=#1c1c1c
+prop domB3 tint.amount=1
+prop domB3 skin=paint
+push at 65.67 -22.00 yaw=17.6
+call lg_box y=1.05 w=1.1 h=2.2 d=0.28 al=domA4
+call lg_pv4 y=1.6 z=-0.15 s=0.27 d=0.2 al=domP4
+call lg_pv3 y=0.6 z=-0.15 s=0.27 d=0.2 al=domP4
+call lg_box y=0.75 z=0.95 w=1.1 h=2.2 d=0.28 tilt=62 al=domB4
+pop
+prop domA4 obj.name=domA4
+prop domA4 tint.color=#1c1c1c
+prop domA4 tint.amount=1
+prop domA4 skin=paint
+prop domP4 obj.name=domA4
+prop domP4 tint.color=#ffffff
+prop domP4 tint.amount=1
+prop domP4 skin=paint
+prop domB4 obj.name=domB4
+prop domB4 beh.hidden=1
+prop domB4 tint.color=#1c1c1c
+prop domB4 tint.amount=1
+prop domB4 skin=paint
+push at 66.21 -20.00 yaw=12.0
+call lg_box y=1.05 w=1.1 h=2.2 d=0.28 al=domA5
+call lg_pv3 y=1.6 z=-0.15 s=0.27 d=0.2 al=domP5
+call lg_pv6 y=0.6 z=-0.15 s=0.27 d=0.2 al=domP5
+call lg_box y=0.75 z=0.95 w=1.1 h=2.2 d=0.28 tilt=62 al=domB5
+pop
+prop domA5 obj.name=domA5
+prop domA5 tint.color=#1c1c1c
+prop domA5 tint.amount=1
+prop domA5 skin=paint
+prop domP5 obj.name=domA5
+prop domP5 tint.color=#ffffff
+prop domP5 tint.amount=1
+prop domP5 skin=paint
+prop domB5 obj.name=domB5
+prop domB5 beh.hidden=1
+prop domB5 tint.color=#1c1c1c
+prop domB5 tint.amount=1
+prop domB5 skin=paint
+push at 66.52 -18.00 yaw=5.6
+call lg_box y=1.05 w=1.1 h=2.2 d=0.28 al=domA6
+call lg_pv2 y=1.6 z=-0.15 s=0.27 d=0.2 al=domP6
+call lg_pv3 y=0.6 z=-0.15 s=0.27 d=0.2 al=domP6
+call lg_box y=0.75 z=0.95 w=1.1 h=2.2 d=0.28 tilt=62 al=domB6
+pop
+prop domA6 obj.name=domA6
+prop domA6 tint.color=#1c1c1c
+prop domA6 tint.amount=1
+prop domA6 skin=paint
+prop domP6 obj.name=domA6
+prop domP6 tint.color=#ffffff
+prop domP6 tint.amount=1
+prop domP6 skin=paint
+prop domB6 obj.name=domB6
+prop domB6 beh.hidden=1
+prop domB6 tint.color=#1c1c1c
+prop domB6 tint.amount=1
+prop domB6 skin=paint
+push at 66.60 -16.00 yaw=-1.3
+call lg_box y=1.05 w=1.1 h=2.2 d=0.28 al=domA7
+call lg_pv1 y=1.6 z=-0.15 s=0.27 d=0.2 al=domP7
+call lg_pv6 y=0.6 z=-0.15 s=0.27 d=0.2 al=domP7
+call lg_box y=0.75 z=0.95 w=1.1 h=2.2 d=0.28 tilt=62 al=domB7
+pop
+prop domA7 obj.name=domA7
+prop domA7 tint.color=#1c1c1c
+prop domA7 tint.amount=1
+prop domA7 skin=paint
+prop domP7 obj.name=domA7
+prop domP7 tint.color=#ffffff
+prop domP7 tint.amount=1
+prop domP7 skin=paint
+prop domB7 obj.name=domB7
+prop domB7 beh.hidden=1
+prop domB7 tint.color=#1c1c1c
+prop domB7 tint.amount=1
+prop domB7 skin=paint
+push at 66.43 -14.00 yaw=-8.1
+call lg_box y=1.05 w=1.1 h=2.2 d=0.28 al=domA8
+call lg_pv6 y=1.6 z=-0.15 s=0.27 d=0.2 al=domP8
+call lg_pv3 y=0.6 z=-0.15 s=0.27 d=0.2 al=domP8
+call lg_box y=0.75 z=0.95 w=1.1 h=2.2 d=0.28 tilt=62 al=domB8
+pop
+prop domA8 obj.name=domA8
+prop domA8 tint.color=#1c1c1c
+prop domA8 tint.amount=1
+prop domA8 skin=paint
+prop domP8 obj.name=domA8
+prop domP8 tint.color=#ffffff
+prop domP8 tint.amount=1
+prop domP8 skin=paint
+prop domB8 obj.name=domB8
+prop domB8 beh.hidden=1
+prop domB8 tint.color=#1c1c1c
+prop domB8 tint.amount=1
+prop domB8 skin=paint
+push at 66.02 -12.00 yaw=-14.3
+call lg_box y=1.05 w=1.1 h=2.2 d=0.28 al=domA9
+call lg_pv5 y=1.6 z=-0.15 s=0.27 d=0.2 al=domP9
+call lg_pv6 y=0.6 z=-0.15 s=0.27 d=0.2 al=domP9
+call lg_box y=0.75 z=0.95 w=1.1 h=2.2 d=0.28 tilt=62 al=domB9
+pop
+prop domA9 obj.name=domA9
+prop domA9 tint.color=#1c1c1c
+prop domA9 tint.amount=1
+prop domA9 skin=paint
+prop domP9 obj.name=domA9
+prop domP9 tint.color=#ffffff
+prop domP9 tint.amount=1
+prop domP9 skin=paint
+prop domB9 obj.name=domB9
+prop domB9 beh.hidden=1
+prop domB9 tint.color=#1c1c1c
+prop domB9 tint.amount=1
+prop domB9 skin=paint
+push at 65.41 -10.00 yaw=-19.5
+call lg_box y=1.05 w=1.1 h=2.2 d=0.28 al=domA10
+call lg_pv4 y=1.6 z=-0.15 s=0.27 d=0.2 al=domP10
+call lg_pv3 y=0.6 z=-0.15 s=0.27 d=0.2 al=domP10
+call lg_box y=0.75 z=0.95 w=1.1 h=2.2 d=0.28 tilt=62 al=domB10
+pop
+prop domA10 obj.name=domA10
+prop domA10 tint.color=#1c1c1c
+prop domA10 tint.amount=1
+prop domA10 skin=paint
+prop domP10 obj.name=domA10
+prop domP10 tint.color=#ffffff
+prop domP10 tint.amount=1
+prop domP10 skin=paint
+prop domB10 obj.name=domB10
+prop domB10 beh.hidden=1
+prop domB10 tint.color=#1c1c1c
+prop domB10 tint.amount=1
+prop domB10 skin=paint
+push at 64.61 -8.00 yaw=-23.4
+call lg_box y=1.05 w=1.1 h=2.2 d=0.28 al=domA11
+call lg_pv3 y=1.6 z=-0.15 s=0.27 d=0.2 al=domP11
+call lg_pv6 y=0.6 z=-0.15 s=0.27 d=0.2 al=domP11
+call lg_box y=0.75 z=0.95 w=1.1 h=2.2 d=0.28 tilt=62 al=domB11
+pop
+prop domA11 obj.name=domA11
+prop domA11 tint.color=#1c1c1c
+prop domA11 tint.amount=1
+prop domA11 skin=paint
+prop domP11 obj.name=domA11
+prop domP11 tint.color=#ffffff
+prop domP11 tint.amount=1
+prop domP11 skin=paint
+prop domB11 obj.name=domB11
+prop domB11 beh.hidden=1
+prop domB11 tint.color=#1c1c1c
+prop domB11 tint.amount=1
+prop domB11 skin=paint
+push at 63.67 -6.00 yaw=-26.1
+call lg_box y=1.05 w=1.1 h=2.2 d=0.28 al=domA12
+call lg_pv2 y=1.6 z=-0.15 s=0.27 d=0.2 al=domP12
+call lg_pv3 y=0.6 z=-0.15 s=0.27 d=0.2 al=domP12
+call lg_box y=0.75 z=0.95 w=1.1 h=2.2 d=0.28 tilt=62 al=domB12
+pop
+prop domA12 obj.name=domA12
+prop domA12 tint.color=#1c1c1c
+prop domA12 tint.amount=1
+prop domA12 skin=paint
+prop domP12 obj.name=domA12
+prop domP12 tint.color=#ffffff
+prop domP12 tint.amount=1
+prop domP12 skin=paint
+prop domB12 obj.name=domB12
+prop domB12 beh.hidden=1
+prop domB12 tint.color=#1c1c1c
+prop domB12 tint.amount=1
+prop domB12 skin=paint
+push at 62.65 -4.00 yaw=-27.1
+call lg_box y=1.05 w=1.1 h=2.2 d=0.28 al=domA13
+call lg_pv1 y=1.6 z=-0.15 s=0.27 d=0.2 al=domP13
+call lg_pv6 y=0.6 z=-0.15 s=0.27 d=0.2 al=domP13
+call lg_box y=0.2 z=0.95 w=1.1 h=2.2 d=0.28 tilt=88 al=domB13
+pop
+prop domA13 obj.name=domA13
+prop domA13 tint.color=#1c1c1c
+prop domA13 tint.amount=1
+prop domA13 skin=paint
+prop domP13 obj.name=domA13
+prop domP13 tint.color=#ffffff
+prop domP13 tint.amount=1
+prop domP13 skin=paint
+prop domB13 obj.name=domB13
+prop domB13 beh.hidden=1
+prop domB13 tint.color=#1c1c1c
+prop domB13 tint.amount=1
+prop domB13 skin=paint
+prop domA0 beh.use=Give it a tiny push
+prop domA0 on.use=hide|domA0\nshow|domB0\nsound||event:/ui/click\nwait|0.35\nhide|domA1\nshow|domB1\nsound||event:/ui/click\nwait|0.35\nhide|domA2\nshow|domB2\nsound||event:/ui/click\nwait|0.35\nhide|domA3\nshow|domB3\nsound||event:/ui/click\nwait|0.35\nhide|domA4\nshow|domB4\nsound||event:/ui/click\nwait|0.35\nhide|domA5\nshow|domB5\nsound||event:/ui/click\nwait|0.35\nhide|domA6\nshow|domB6\nsound||event:/ui/click\nwait|0.35\nhide|domA7\nshow|domB7\nsound||event:/ui/click\nwait|0.35\nhide|domA8\nshow|domB8\nsound||event:/ui/click\nwait|0.35\nhide|domA9\nshow|domB9\nsound||event:/ui/click\nwait|0.35\nhide|domA10\nshow|domB10\nsound||event:/ui/click\nwait|0.35\nhide|domA11\nshow|domB11\nsound||event:/ui/click\nwait|0.35\nhide|domA12\nshow|domB12\nsound||event:/ui/click\nwait|0.35\nhide|domA13\nshow|domB13\nsound||event:/ui/click\nwait|0.35\nshow|domchest\nsound||event:/exploring/obstacles/bicyclebell\nmessage||The last domino lands on a hidden plate, and a chest pops up out of the sand.
+place Loot_Chest domchest at 63.1 0.2 ground sit yaw=180
+prop domchest obj.name=domchest
+prop domchest beh.hidden=1
+prop domchest loot.refill=0
+prop domchest note.title=Domino Prize
+loot domchest Scrap*5;Nail*8;Cooked_Salmon*2;Glass*2
+call hw_note x=59.8 z=-31.5 yaw=40 al=domnote
+# --- the chess table by the shore, half a game on it (finished on the Final Square, island 15) -------------------------------
+place Placeable_Table_Square_Tall chesst at -44 -44 ground sit
+place Placeable_Chair_Wood - at -44 -45.3 ground sit yaw=0
+place Placeable_Chair_Wood - at -44 -42.7 ground sit yaw=180
+call hw_note x=-45.8 z=-44.6 yaw=20 al=chessnote
+prop chesst beh.use=Look at the game
+prop chesst on.use=message||White to move, one move from winning. Dust on every piece but one: the white knight.
+# --- the lookout -----------------------------------------------------------------------------------------------------------
+call r2_scope x=50.6 z=46.6 yaw=230 al=scope path=board
+place Bench_01 - at 48.6 46.4 ground sit yaw=40 scale=1.25
+call hw_note x=51.6 z=44.6 yaw=200 al=viewnote
+# --- hens round the foot, START beach --------------------------------------------------------------------------------------
+place Creature_Chicken hens at 24 -54 ground
+place Creature_Chicken hens at -24 -56 ground
+place Creature_Chicken hens at -52 -20 ground
+place Note_Board rules at 4.6 -49.6 ground sit yaw=180
+place Loot_Crate - at 8 -56 ground sit yaw=25
+place Loot_Barrel - at -9 -57 ground sit
+place Loot_Crate - at -30 -70 ground sit yaw=70
+place Loot_Barrel - at 60 34 ground sit
+place Loot_Crate - at -44 56 ground sit yaw=10
+place Loot_Crate - at 20 66 ground sit yaw=50
+place Note_Sign bendnote at -31.51 14.53 h=9.49 sit yaw=114.8
+place Note_Sign flagnote at 7.01 29.2 h=12.92 sit yaw=193.5
+place Note_Sign halfnote at 20.15 -12.35 h=17.62 sit yaw=301.5
+place Note_Sign cheatnote at -15.2 -3.02 h=23.59 sit yaw=78.8
+place Note_Sign snakenote at 6.56 -20.19 h=19.38 sit yaw=342.0
+# --- the notes -----------------------------------------------------------------------------------------------------------------
+note rules The Rules | THE RULES OF OPENING MOVE\n\n1. Roll the red die on the white post.\n2. The red pawn goes as far as the die says. Follow it up the trail.\n3. The square it stops on will want something. Give it that, and the next die wakes up.\n4. Snakes go down. Ladders go up. Neither of them is sorry.\n5. No cheating.\n\n(I have cheated. That is different. I made the game.)\n\n- Barnaby Quill, Maker of Games
+note bendnote The Corner | Wren always ran from here to the next corner with her arms out. She said it was the only square where you could hear your own feet.\n\nShe was five. The pawn was as tall as a house to her. I have made it again at the size she remembers, not the size it was. - B.Q.
+note flagnote Square Nine | MEMORY.\n\nFour flags stand beside the trail, from the bench to here. Four buttons wait under this sign. Press the colours in the order you passed them.\n\nNo, you may not go back and look.\n\n(You may go back and look.)
+note halfnote Halfway, Roughly | People ask what I do for a living. I say: I build places where losing is allowed.\n\nMost of the world is not like that. You lose out there and it stays lost. In here you slide to the bottom, you swear, you laugh, and you climb again. - B.Q.
+note snakenote Square Sixteen | I am sorry about square sixteen.\n\nNobody is ever pleased to see the snake. But I have watched forty years of people land on it, and here is the odd thing: ask them a year later, and the snake is the only part they remember.\n\nMind the tongue. - B.Q.
+note cheatnote For Those Who Came the Long Way | So you walked past the snake. I thought somebody would.\n\nThe die on top will not open for you all the same. Its door is missing one spot, and the spot is in my workshop, down by the snake's tail. Go and be swallowed. It does not hurt. - B.Q.
+note dicenote About Dice | For the apprentice I never had.\n\nA proper die keeps a promise: the two sides that face away from each other always make SEVEN. If you can see a ONE, a SIX is lying on its face in the dark under it.\n\nPeople only ever look at the side that is up. I hide things underneath. My chest, for one, opens to the four rolls of this game, first to last, but it wants the side that lay FACE DOWN each time.\n\n(If you have forgotten the rolls: the dice still lie on their posts up the hill, just as they fell.)
+note plannote Fifteen Boards | WORK LIST, in pencil, much rubbed out:\n\n1. Opening Move. DONE. Needs paint.\n2. Wirewalker. Ottoline says the wire holds. Ottoline said that about the last one.\n3. The Meridian, Forward. I have put this one off again.\n4. to 14. Ask the Players. Ask Hedda for the dinner one.\n15. The Final Square. Put the kettle on.\n\nUnder it, pressed hard into the paper: ALL OF IT BEFORE WREN IS TOO OLD FOR GAMES.
+note dennote Inside the Snake | You found the side door in a snake. Very good. Most people are too busy shouting.\n\nEverything in this chest was swallowed by somebody's turn: one glove, two watches, a set of teeth. I returned the teeth. - B.Q.
+note lostnote Lost Property Office | LEDGER\n\nOne globe, the wrong size for a world.\nOne tyre. Nobody has ever said how.\nOne stool, third leg shorter. Not lost. Abandoned.\nOne small yellow raincoat, name inside the collar: WREN. Not to be given out. I am keeping it on the hook until she comes and asks.
+note domnote Dominoes | It took me eleven days to stand these up, and two of those were wind.\n\nThe first one is yours. One finger. Then step back and do nothing at all, which is the hard part. - B.Q.
+note chessnote A Game Against Nobody | Wren and I played one move a visit. This is as far as we got.\n\nIt is her move. It has been her move for nineteen years. I dust the pieces, but I do not touch the knight. - B.Q.
+note viewnote The Cheap Seats | From here you can see the whole board at once, and who is winning.\n\nI used to sit here with her father and bet biscuits on it. Tobias always bet on whoever was last. He said somebody should. - B.Q.
+note letter To Whoever Rolled | Three, six, two, five. I knew that before you landed.\n\nMy dice are loaded, I am afraid. Every one. You were always going to sit on my bench, and you were always going to meet the snake. I could not bear to leave it to luck whether you got here.\n\nThis is the first of fifteen boards. I built them across the sea for my granddaughter Wren, because there is something I have to tell her, and I never found the way to say it straight. A game I can do.\n\nThe invitations went out. The kettle was on. She did not come.\n\nSo now it is your turn. Take the red pawn: each board has a piece like it, and the last board wants them all. The next one is run by a lady who walks on wires, and she will tell you it is perfectly safe.\n\nYour move.\n\n- Barnaby Quill
+story lgpip|The Missing Spot|Placeable_Rug_Round_Small|A round white spot, as wide as a dinner plate. It belongs on the red die on top of the hill.
+story lgpiece01|Red Pawn|Placeable_WorldGlobe|The game piece of Opening Move, the first of Barnaby Quill's fifteen boards. The last board wants them all.
+info title=Opening Move
+info author=Custom Islands
+info description=A hill that is a game of snakes and ladders, with a red pawn the size of a house. The maker of it left the first die for you.
+island on.arrive=message||A hill with a trail wound round it like a spring, and on its top a red die as big as a house.
+quest title=Opening Move
+quest intro=Somebody has turned a whole hill into a game of snakes and ladders. A striped arch at its foot says START.
+step reach|START|1|Walk to the red and white START arch at the foot of the hill
+step read|The Rules|1|Read the rules on the board beside the arch
+step signal|rollone|1|Roll the red die on the white post by the arch, and follow the pawn
+step signal|rested|1|Square 3, Miss a Turn: sit on the bench beside the trail
+step signal|rolltwo|1|Roll the second die, on the post by the bench
+step signal|flagsdone|1|Square 9, Memory: press the four coloured buttons in the order you passed the flags on the trail
+step signal|rollthree|1|Roll the third die, on the post by the buttons
+step open|The Banker's Box|1|Square 11: pay the wooden banker two ropes, then open the box beside him
+step signal|rollfour|1|Roll the fourth die, on the post by the banker
+step reach|The snake's belly|1|Square 16, the Snake: walk in through the green mouth and go all the way down
+step read|About Dice|1|Come out at the snake's tail and read the note in the workshop there
+step open|The Maker's Chest|1|Set the four numbers beside the workshop chest: the sides that lay face down, first roll to last (opposite sides make seven)
+step signal|topopen|1|Climb the two yellow ladders behind the workshop and press the missing spot into the red die on the hilltop
+step open|Quill's Box|1|Step inside the die and open Quill's box
+step read|To Whoever Rolled|1|Read the letter on the table
+quest done=One board played, fourteen to go. The next is run by a lady who walks on wires.
+quest reward=Plank*10;Nail*10;Scrap*5;Cooked_Salmon*2
+place Zone_Trigger startz at 0 -48.5 ground
+prop startz zone.id=START
+prop startz zone.radius=5
+call lg_paint al=lgrung c=#f0c020
+call lg_paint al=lgrung-rail c=#f0c020
+call lg_paint al=bigdie c=#c8221e
+call lg_paint al=bigdoor c=#c8221e
+call lg_paint al=bigdoor-hole c=#1c1c1c
+call lg_paint al=lgsea c=#2a6f8f
+call lg_paint al=smalldie c=#c8221e
+call lg_paint al=smallblue c=#2255b8
+call lg_paint al=lgline c=#f2efe6
+call lg_paint al=lgred c=#c8221e
+call lg_paint al=lgwhite c=#fff3d6
+call lg_paint al=lgnumboard c=#f2efe6
+call lg_paint al=lgnumpost c=#6b4a2c
+call lg_paint al=lgnum c=#1c1c1c
+call lg_paint al=lgdiepost c=#f2efe6
+call lg_paint al=dieone c=#c8221e
+call lg_paint al=dietwo c=#c8221e
+call lg_paint al=diethree c=#c8221e
+call lg_paint al=diefour c=#c8221e
+call lg_paint al=dieone-top c=#ffffff
+call lg_paint al=dietwo-top c=#ffffff
+call lg_paint al=diethree-top c=#ffffff
+call lg_paint al=diefour-top c=#ffffff
+call lg_paint al=lgpip c=#ffffff
+call lg_paint al=lgpole c=#6b4a2c
+call lg_paint al=lgflagred c=#c8221e
+call lg_paint al=lgflagwhite c=#f2efe6
+call lg_paint al=lgflagblue c=#2255b8
+call lg_paint al=lgflagyellow c=#f0c020
+call lg_paint al=pressred c=#c8221e
+call lg_paint al=presswhite c=#f2efe6
+call lg_paint al=pressblue c=#2255b8
+call lg_paint al=pressyellow c=#f0c020
+call lg_paint al=lggreen c=#2f7a3a
+call lg_paint al=banker c=#2b2b33
+call lg_paint al=bankerhead c=#e0b080
+call lg_paint al=bankerhat c=#1c1c1c
+call lg_paint al=snakegate c=#2f7a3a
+call lg_paint al=snakehead c=#2f7d32
+call lg_paint al=lgyellow c=#f0c020
+call lg_paint al=lgblack c=#1c1c1c
+scatter "Pickup_Landmark_Flower_Red" 3 at 0 0 r=68 seed=900 free=3
+scatter "Pickup_Landmark_Flower_Yellow" 3 at 0 0 r=68 seed=907 free=3
+scatter "Pickup_Landmark_Flower_Blue" 2 at 0 0 r=68 seed=914 free=3
+scatter "Pickup_Landmark_Flower_White" 2 at 0 0 r=68 seed=921 free=3
+scatter "Pickup_Landmark_PineappleLandmark" 4 at 0 0 r=68 seed=928 free=3
+scatter "Pickup_Landmark_WatermelonLandmark" 2 at 0 0 r=68 seed=935 free=3
+save Opening Move

@@ -59,6 +59,11 @@ namespace DynamicIslands
 			Check(ref ok, MechFeatures.PlaceBase + 4 * 0xFFFF + 3 < MechFeatures.StackDoneBase && MechFeatures.PlaceBase > Behaviours.SignalKey("zzz") && MechFeatures.PlaceBase >= 0x10000,
 				"the saved places' keys don't meet signals or the regrow keys");
 			Check(ref ok, PatchHealth.Feature("CarryJumpPatch").Contains("carrying"), "PatchHealth names the carry patches (" + PatchHealth.Feature("CarryJumpPatch") + ")");
+			Stalkers.Spec st = Stalkers.Spec.Parse(P(Stalkers.Prop, "Stand|20|3|8|180", Stalkers.If, "signal|dark\n!signal|lit", Stalkers.Sound, "event:/ui/click|0.4"));
+			Check(ref ok, st != null && st.Spots == "Stand" && st.Seconds == 20f && st.Catch == 3f && st.Hop == 8f && st.Turn == 180f && st.Checks.Count == 2 && st.SoundPath == "event:/ui/click" && Mathf.Approximately(st.Volume, 0.4f), "beh.stalk=Stand|20|3|8|180 with two checks and a sound");
+			st = Stalkers.Spec.Parse(P(Stalkers.Prop, "Stand"));
+			Check(ref ok, st != null && st.Seconds == 15f && st.Catch == 2.5f && st.Hop == 12f && Stalkers.Spec.Parse(P(Stalkers.Prop, "|20")) == null && Stalkers.Spec.Parse(P()) == null, "a stalker's defaults; no spots = none");
+			Check(ref ok, MechFeatures.WithCounters("Look #found", cn => cn == "found" ? 3 : 0) == "Look 3" && MechFeatures.WithCounters("Ledge", cn => 9) == "Ledge", "a moveto marker's #counter");
 			if (ok) Log("PASS: quest mechanics' settings"); else Fail("quest mechanics' settings");
 		}
 
@@ -91,6 +96,10 @@ namespace DynamicIslands
 			int cart = add("Log", ground(c.x - 6f, c.y - 9f), P(BehaviourProps.Name, "Cart"));
 			add("Log", ground(c.x - 6f, c.y - 15f) + Vector3.up * 2f, P(BehaviourProps.Name, "Ledge", BehaviourProps.Collision, "none"));
 			int lever2 = add("Log", ground(c.x - 3f, c.y - 6f), P(BehaviourProps.Use, "Send", "on.use", "moveto|Cart|Ledge,1"));
+			// (a stalker: three spots in a row towards +x, far from the rest; its count never ends on its own in the test)
+			var sc = new Vector2(c.x - 20f, c.y + 4f);
+			int stalker = add("Placeable_Scarecrow", ground(sc.x, sc.y), P(BehaviourProps.Name, "Watcher", Stalkers.Prop, "Stand|120|3|7", Stalkers.If, "!signal|stalk-off", "on.use", "signal||stalk-caught"));
+			foreach (float sx in new[] { 4f, 8f, 12f }) add(ContentCatalog.TriggerZone, ground(sc.x + sx, sc.y), P(BehaviourProps.Name, "Stand"));
 			f.Save(IslandSpawner.PathFor(MechIsland));
 			IslandWorldState.Entry old = IslandWorldState.Islands.FirstOrDefault(x => x.HostName == MechIsland);
 			if (old != null) IslandWorldState.RemoveIds(new[] { old.Id }, true);
@@ -181,6 +190,44 @@ namespace DynamicIslands
 				Vector3 ledge = Behaviours.TargetsOf(e, lever2, "Ledge").First().transform.position;
 				Vector3 cl; float cy;
 				Check(ref ok, (obj(cart).transform.position - ledge).magnitude < 0.2f && MechFeatures.Saved(e, cart, out cl, out cy), "moveto|Cart|Ledge,1: the cart is at the ledge (moved " + (obj(cart).transform.position - c0).magnitude.ToString("F1", CultureInfo.InvariantCulture) + " m), saved");
+				// A stalker comes closer only while nobody looks, and catches who it reaches
+				IslandObjectRef w = obj(stalker);
+				Vector3 w0 = w.transform.position, stand = e.Root.transform.TransformPoint(ground(sc.x + 14f, sc.y));
+				Action<float> look = dir => { PlayerMove.To(me, stand + Vector3.up * 1.2f); me.transform.rotation = Quaternion.LookRotation(new Vector3(dir, 0f, 0f)); };
+				look(-1f);
+				yield return new WaitForSeconds(0.6f);
+				look(-1f);
+				Check(ref ok, Stalkers.Sees(me, w0, 1.7f, w), "the player sees the watcher " + (me.transform.position - w0).magnitude.ToString("F1", CultureInfo.InvariantCulture) + " m away");
+				Stalkers.CountEndsNow(e);
+				Check(ref ok, (w.transform.position - w0).magnitude < 0.05f, "watched, it stays");
+				float[] steps = { 4f, 8f, 12f };
+				for (int i = 0; i < steps.Length; i++)
+				{
+					look(1f);
+					Vector3 from = w.transform.position;
+					Stalkers.CountEndsNow(e);
+					float gone = (w.transform.position - from).magnitude;
+					Check(ref ok, gone > 0.5f && gone <= 8.5f, "unwatched, it came closer (" + gone.ToString("F1", CultureInfo.InvariantCulture) + " m, now " + (w.transform.position - me.transform.position).magnitude.ToString("F1", CultureInfo.InvariantCulture) + " m away)");
+					if ((w.transform.position - me.transform.position).magnitude <= 3f) break;
+				}
+				Vector3 wl; float wy;
+				Check(ref ok, MechFeatures.Saved(e, stalker, out wl, out wy), "its place is saved");
+				look(1f);
+				Behaviours.SendSignal(e, "stalk-off");
+				int caught = Stalkers.Catches;
+				Stalkers.CountEndsNow(e);
+				Check(ref ok, Stalkers.Catches == caught, "beh.stalkIf: not while its check fails");
+				e.State.Remove(Behaviours.SignalKey("stalk-off"));
+				look(-1f);
+				Stalkers.CountEndsNow(e);
+				Check(ref ok, Stalkers.Catches == caught, "looked at from close by, it doesn't catch");
+				look(1f);
+				Stalkers.CountEndsNow(e);
+				yield return new WaitForSeconds(0.2f);
+				Check(ref ok, Stalkers.Catches == caught + 1 && e.State.ContainsKey(Behaviours.SignalKey("stalk-caught")), "not looked at, it catches the player: its use event ran");
+				look(1f);
+				Stalkers.CountEndsNow(e);
+				Check(ref ok, Stalkers.Catches == caught + 1, "then it lets go for two counts");
 				Screenshot(new[] { "mech_run" });
 			}
 			finally

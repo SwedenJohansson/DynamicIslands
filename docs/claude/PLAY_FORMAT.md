@@ -61,13 +61,17 @@ expect message isn't whole
 | `open` | `<title>` | Opens the chest whose note title is the text (`ScOpenChest`). |
 | `reach` | `<title>` | That chest is within 2.5 m of the player's eye with nothing solid between (`ScReach`; a slain creature's loose body does not count). The player is not moved. |
 | `openat` | `<x> <z>` | Opens the nearest chest; it must be within 4 m of the point. |
-| `use` | `<name> [stay]` | Fires `use` on the object (`Behaviours.Fire`). The player is put next to it (`ScUse`); with `stay`, used from where they stand (a lift carries them). A survivor cage is opened as a player's E opens it (`SurvivorCage.Use`); an islander is talked to and a collectible (`collect.set`) is claimed as E does. |
+| `use` | `<name> [at <x> <z>] [stay]` | Fires `use` on the object (`Behaviours.Fire`). `at x z`: the shown piece of that name with a use of its own nearest to x z, 3 m at most (several pieces can share a name; `ScObjNear`). The player is put next to it (`ScUse`); with `stay`, used from where they stand (a lift carries them). A survivor cage is opened as a player's E opens it (`SurvivorCage.Use`); an islander is talked to and a collectible (`collect.set`) is claimed as E does. |
 | `use ... pick` | `<islander> pick <n>` | Talks to the islander (the player put next to it) and picks answer n (1-3) of its dialogue as a click does: passes when the dialogue opened, closed with that answer and `Islanders.Talked` ran, so its `on.choice<n>` effects (`show`, `message`...) are checked in the same play (a `CITalk` after the play cannot be: the next play spawns the island again). |
 | `code` | `<name> <digits> [wrong]` | Opens the object's keypad code lock (`lock.code`) as a player does, types the digits and OK; passes when the keypad closed and the lock is open (`CodeLock`). With `wrong`: passes when the digits did not open it. |
+| `carry` | `<name> to <x> <z> [below=]` | Picks up a piece of that `obj.name` (one not yet within 3 m of x z; its `on.use` runs the `carry` action) as the use key does, and puts it down at x z (`below=`: on what is under that height - a cabin under the decks over it). One line per piece: three bags on a scale (`zone.stack`) are three `carry` lines. |
+| `wear` / `unwear` | `<Item>` | Puts an item on (or takes it off) in an equip slot, as play does: a hat for a `wears\|Hat_Pirate` check. It comes from nowhere and goes nowhere: the bag is not touched. |
 | `zipride` | `<x> <z> [seconds=15]` | Rides the zipline line whose near end is nearest x z (11-20): gives the zipline tool, puts the player on the near floor and hooks on as Raft's zipline does (`ZiplinePlayer.AttachToZipline`). Logs the line's length, how far its rope sags, how far the player hangs under the rope at the most, the lowest height over the ground on the way, where the player let go (`IsAttachedToZipline` false) and `ZiplinePlayer`'s ground settings; checks that the line carries the player to its far end and that the player stays over the ground. Two checks. |
 | `dig` | `[n]` | Digs up the island's buried treasure n (0, the first: `treasure` / `Treasure_Buried`) as a player's shovel does, three digs, and picks up its chest (`BuriedTreasure`, `TreasurePoint`); its `treasure.loot` is given then. |
 | `kill` | `<label>` | Waits up to 15 s for the island's animals of that label, then defeats all of them (`ScKill`), the player moved to each, and puts the player back where it stood. |
 | `catch` | `<label> [n]` | Catches n (default 1) of the island's own spawner animals (`ScCarryHome`). |
+| `craft` / `fish` | `<Item> [n]` | The player made it (crafted or cooked) / caught it with the rod: the item in the bag and the quest told (`QuestSteps.Made` / `Caught`). It counts only while that step is the current one, as in play. No machine or rod is used: check by hand that the island has a grill in reach or tells the player to bring one. |
+| `tame` | `<spot or animal> to <x> <z>` | Feeds one of the island's animals by hand (the food held within 3 m) and walks to x z a few steps at a time with it following, until it is in its pen. The `tame` quest step must be the current one. |
 | `plan` | `<plan name>` or `end` | Clean story slate (`PlanCleanSlate`), then the world gets the plan (`ScSetPlan`); `end` puts the world's story back to Raft's. |
 | `note` | `<Raft story island>` | Reads Raft's note that gives that island's frequency (`PlayNote`). |
 | `tune` | `<rule>` | The Receiver tuned to a plan island's frequency (`TuneTo`); the island it brings is played next. |
@@ -131,8 +135,8 @@ expect message isn't whole
 - `use`, `expect shown`, `expect hidden` and `expect spinsown` match the object's `obj.name` setting
   (`BehaviourProps.Name`, read by `IslandObjectRef.Name`) whole, any case; set it in the recipe with
   `prop <alias> obj.name=<name>`. `where` matches object names.
-- `expect shown`, `hidden`, `spinsown`, `story` and `chain` take one word; `use`, `read`, `open`, `zone` and
-  `expect title`/`message` take the rest of the line. `chain` and `spinsown` must be written in lower case.
+- `expect spinsown`, `story` and `chain` take one word; `use`, `read`, `open`, `zone` and
+  `expect title`/`message`/`shown`/`hidden` take the rest of the line (names with spaces work). `chain` and `spinsown` must be written in lower case.
 - Animal labels may have spaces; the last word of `catch` and `expect animals` is the count. A label like
   `Warthog 1.4` also asks for that size (`AnimalsOf`).
 - `kill` defeats every animal of the label. `catch` takes only animals of the island's own spawners.

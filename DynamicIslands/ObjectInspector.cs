@@ -864,6 +864,14 @@ namespace DynamicIslands.Editor
 			UIKit.Slider(g, "Strength", 0f, 1f, ObjectProps.HasTint(p) ? ObjectProps.TintStrength(p) : 1f, v => (v * 100f).ToString("F0") + " %",
 				v => { if (ObjectProps.HasTint(target.Props)) Set(target, ObjectProps.TintAmount, ObjectProps.Format(Mathf.Round(v * 100f) / 100f), "1", false); },
 				"How strongly the colour shows");
+			if (!creature && ObjectProps.HasTint(p) && ObjectProps.Get(p, ObjectProps.Skin, "") != ObjectProps.SkinRock)
+			{
+				string skin = ObjectProps.Get(p, ObjectProps.Skin, "");
+				RectTransform look = UIKit.Row(g, 24f, 3f, "Surface");
+				UIKit.SetActive(UIKit.Button(look, "Own", () => SetSkin(target, null), "The object's own surface, coloured by the tint", 60, 24f, 12), skin == "");
+				UIKit.SetActive(UIKit.Button(look, "Painted", () => SetSkin(target, ObjectProps.SkinPaint), "A plain painted surface in the tint colour - also for pieces that take no tint", 80, 24f, 12), skin == ObjectProps.SkinPaint);
+				UIKit.SetActive(UIKit.Button(look, "Glowing", () => SetSkin(target, ObjectProps.SkinGlow), "Painted, and it shines in the dark (it lights nothing around it)", 80, 24f, 12), skin == ObjectProps.SkinGlow);
+			}
 			if (showRgb)
 			{
 				Color cur = ObjectProps.HasTint(p) ? ObjectProps.Tint(p) : Color.white;
@@ -886,7 +894,15 @@ namespace DynamicIslands.Editor
 		{
 			Dictionary<string, string> np = ObjectProps.With(target.Props, ObjectProps.TintColor, c.HasValue ? ObjectProps.ColorText(c.Value) : null);
 			if (!c.HasValue) np = ObjectProps.With(np, ObjectProps.TintAmount, null);
+			string skin = ObjectProps.Get(np, ObjectProps.Skin, "");
+			if (!c.HasValue && (skin == ObjectProps.SkinPaint || skin == ObjectProps.SkinGlow)) np = ObjectProps.With(np, ObjectProps.Skin, null);
 			PropsCommand.Change(target, np);
+			Refresh();
+		}
+
+		static void SetSkin(EditorGameObject target, string skin)
+		{
+			PropsCommand.Change(target, ObjectProps.With(target.Props, ObjectProps.Skin, skin));
 			Refresh();
 		}
 

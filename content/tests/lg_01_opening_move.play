@@ -1,0 +1,88 @@
+# The Long Game 1, Opening Move: every quest step, every required walk, each die's one roll, the side caves and extras.
+island Opening Move
+offset 0 0
+expect step 0
+expect title Opening Move
+expect hidden benchbox
+# the arch, then the rules
+walk 0 -56 to 0 -50 to 0 -46
+zone START
+expect step 1
+use dieone
+expect message rules
+read The Rules
+expect step 2
+use dieone
+expect message three
+expect step 3
+use dieone
+expect message ONE ROLL
+# up the trail to the bench
+walk 0 -42 to -8.45 -42 to -16.9 -40 to -23.6 -34.8 to -30 -30 to -34 -22.6 to -37.6 -15.9 to -38.6 -7.7
+use bench
+wait 11
+expect shown benchbox
+expect step 4
+open Bench drawer
+use dietwo
+expect step 5
+walk -38.6 -7.7 to -39.6 0 to -37.3 7.4 to -35.4 14.8 to -30.5 20.4 to -26 26.2 to -19.6 29.4 to -13.6 33 to -6.6 33.4 to 0 34 to 6.4 32 to 11 29.5
+# the flags in order: red, white, blue, yellow. A wrong one first
+use pressblue
+wait 2
+expect step 5
+use pressred
+use presswhite
+use pressblue
+use pressyellow
+wait 2
+expect step 6
+use diethree
+expect step 7
+walk 11 29.5 to 17.4 26 to 22.4 22.4 to 25 16.7 to 28 11.6 to 27.8 5.6
+expect item Rope 2
+use banker
+expect item Rope 0
+open The Banker's Box
+expect step 8
+use diefour
+expect step 9
+walk 27.8 5.6 to 29 0 to 26.8 -5.3 to 25.6 -10.7 to 21.6 -14.4 to 18.6 -18.6 to 13.7 -20.5 to 9.6 -23 to 4.6 -22.9 to 0 -23.8
+wait 3
+expect hidden snakegate
+# down the snake's throat and out of its tail
+walk 0 -24 to 0 -18 to 0 -10 to 0 0 to 0 10 to 0 20 to 0 26 h=4.1
+zone The snake's belly
+expect step 10
+walk 0 24 to 0 34 to 0 46 to 0 52 h=4.1 below=8
+read About Dice
+expect step 11
+code pippad 1111 wrong
+code pippad 4152
+open The Maker's Chest
+expect step 12
+expect story lgpip 1
+# the two ladders
+walk -8 53 to -8 50 to -8 42 to -8 36.5 to -8 33.3
+walk -8 33.3 to 0 33.8 to 5 33 to 5 30 to 5 22 to 5 9.5 to 5 7
+use bigdoor
+wait 2
+expect step 13
+expect story lgpip 0
+walk 0 8 to 0 4 to 0 0
+open Quill's Box
+expect step 14
+expect story lgpiece01 1
+read To Whoever Rolled
+expect done
+# extras: the snake's den, lost property, the dominoes
+walk 0 2 to 8 4 to 13.5 5.6 h=11.65 below=13
+open What the Snake Swallowed
+walk -46 14 to -50 14 to -56 14 to -64 14 to -69 19 h=4.65
+open Lost Property
+walk -60 14 to -64 8 to -66.5 5 h=4.65 below=7
+open Lost Socks and Others
+use domA0
+wait 12
+expect shown domchest
+open Domino Prize

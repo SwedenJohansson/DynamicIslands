@@ -919,9 +919,11 @@ namespace DynamicIslands
 				string n = e.GameObjectName ?? "";
 				if (only.Length > 0 && n.IndexOf(only, StringComparison.OrdinalIgnoreCase) < 0) continue;
 				if (ContentCatalog.IsCreature(n) || n.StartsWith("Zone_") || n.StartsWith("Note_") || n.StartsWith("Loot_") || n.IndexOf("Ladder", StringComparison.OrdinalIgnoreCase) >= 0 || NotABase.IsMatch(n) || Hangs.IsMatch(n)) continue;
+				// (a glowing piece hidden at first is a light shown in the air on purpose - Wirewalker's fireworks, 12-16)
+				if (BehaviourProps.StartsHidden(e.Props) && ObjectProps.Get(e.Props, ObjectProps.Skin) == ObjectProps.SkinGlow) continue;
 				foreach (Renderer r in e.GetComponentsInChildren<Renderer>(false))
 				{
-					if (!(r is MeshRenderer) || !r.enabled) continue;
+					if (!(r is MeshRenderer) || !r.enabled || r.name == ContentCatalog.MarkerOnly) continue;   // (the editor's name tag is no leg)
 					Bounds b = r.bounds;
 					// (a leg, post or pillar: upright and slim - a brace or a beam lying down is wider than it is tall)
 					if (b.size.y < 1.2f || b.size.y < 2.5f * Mathf.Max(b.size.x, b.size.z)) continue;
@@ -1042,8 +1044,8 @@ namespace DynamicIslands
 						// floor tile and misses it - Brinelab's lobby vines, 0.4 m of leaves under a tile, w03 11-09)
 						if (Physics.Raycast(new Vector3(p.x, p.y + 0.3f, p.z), Vector3.down, out on, 1.1f, ~0, QueryTriggerInteraction.Ignore) && on.collider.GetComponent<Terrain>() == null &&
 							on.collider.GetComponentInParent<EditorGameObject>() != null && on.collider.GetComponentInParent<EditorGameObject>() != e) continue;
-						// (an icicle hangs from what is over it - a cave's roof, an overhang: its top against it is set right)
-					if (n.IndexOf("Icicle", StringComparison.OrdinalIgnoreCase) >= 0 && Physics.Raycast(new Vector3(whole.center.x, whole.max.y - 0.3f, whole.center.z), Vector3.up, out on, 1.1f, ~0, QueryTriggerInteraction.Ignore) &&
+						// (an icicle or a hanging plant hangs from what is over it - a cave's roof, an overhang, a ceiling: its top against it is set right)
+					if ((n.IndexOf("Icicle", StringComparison.OrdinalIgnoreCase) >= 0 || n.IndexOf("HangingPlant", StringComparison.OrdinalIgnoreCase) >= 0) && Physics.Raycast(new Vector3(whole.center.x, whole.max.y - 0.3f, whole.center.z), Vector3.up, out on, 1.1f, ~0, QueryTriggerInteraction.Ignore) &&
 						on.collider.GetComponentInParent<EditorGameObject>() != e) continue;
 				}
 				lifted++;
@@ -1066,6 +1068,8 @@ namespace DynamicIslands
 				if (only.Length > 0 && n.IndexOf(only, StringComparison.OrdinalIgnoreCase) < 0) continue;
 				// (a fly-through's camera points hang in the air on purpose: unseen in play, never set down - w11, The Rain Engine)
 				if (ContentCatalog.IsCreature(n) || n.StartsWith("Zone_") || n == ContentCatalog.MarkerOnly || CameraPath.IsPoint(n) || ground == null) continue;
+				// (a glowing piece hidden at first is a light shown in the air on purpose - Wirewalker's fireworks, 12-16)
+				if (BehaviourProps.StartsHidden(e.Props) && ObjectProps.Get(e.Props, ObjectProps.Skin) == ObjectProps.SkinGlow) continue;
 				Renderer[] parts = e.GetComponentsInChildren<Renderer>(false).Where(r => r is MeshRenderer && r.enabled && r.name != ContentCatalog.MarkerOnly).ToArray();
 				if (parts.Length == 0) continue;
 				Bounds whole = parts[0].bounds;
@@ -1076,7 +1080,9 @@ namespace DynamicIslands
 				bool onWater = whole.min.y < sea && whole.max.y > sea - 0.3f;
 				// (a string of lights hangs the same way: each light's collider is a trigger, so the middle of a laundry line touched
 				// nothing - held when it meets a held light or a post, cn4 11-19, Raft Row Bazaar and Rookery Stacks)
-				bool ladder = n.IndexOf("Ladder", StringComparison.OrdinalIgnoreCase) >= 0 || n.IndexOf("StringLight", StringComparison.OrdinalIgnoreCase) >= 0;
+				bool ladder = n.IndexOf("Ladder", StringComparison.OrdinalIgnoreCase) >= 0 || n.IndexOf("StringLight", StringComparison.OrdinalIgnoreCase) >= 0
+					// (painted pieces without colliders stacked on each other - The Green Room's giant onion, 12-16)
+					|| (ObjectProps.Get(e.Props, ObjectProps.Skin).Length > 0 && !e.GetComponentsInChildren<Collider>(false).Any(c => !c.isTrigger));
 				bool inAir = false;
 				if (!onWater && whole.min.y - land > 0.5f)
 				{
@@ -1167,6 +1173,9 @@ namespace DynamicIslands
 				if (only.Length > 0 && n.IndexOf(only, StringComparison.OrdinalIgnoreCase) < 0) continue;
 				if (!Container.IsMatch(n) || Hangs.IsMatch(n) || ground == null) continue;
 				if (n.IndexOf("PowerBox", StringComparison.OrdinalIgnoreCase) >= 0 || n.IndexOf("Ventilation", StringComparison.OrdinalIgnoreCase) >= 0) continue;   // a wall-mounted box (a reader, a fuse box, a vent)
+				if (ObjectProps.Get(e.Props, ObjectProps.Skin).Length > 0) continue;   // painted: a barrel used as a wheel or a drum, no container
+				Vector3 size3 = e.transform.lossyScale;
+				if (Mathf.Min(size3.x, size3.y, size3.z) < 0.3f) continue;   // a barrel scaled to a disc or a rod (a counter, a ladder's rung): no container
 				Renderer[] parts = e.GetComponentsInChildren<Renderer>(false).Where(r => r is MeshRenderer && r.enabled && r.name != ContentCatalog.MarkerOnly).ToArray();
 				if (parts.Length == 0) continue;
 				Bounds whole = parts[0].bounds;
@@ -1918,6 +1927,16 @@ namespace DynamicIslands
 			// (a prop line takes one key=value: "prop a obj.name=a col.mode=box" names the object "a col.mode=box")
 			string joined = names.FirstOrDefault(n => Regex.IsMatch(n, @"\s[\w.]+="));
 			if (joined != null) return "obj.name '" + joined + "' holds a second setting: one key=value per prop line";
+			// (a line that starts with no known action or check is dropped without a word: "take|Rope|2" in on.use took nothing,
+			// 12-16 - 'take' is a check and belongs in if.use. Lines without a "|" are left out: "any" and empty ones)
+			foreach (EditorGameObject o in objs.Where(x => x.Props != null))
+				foreach (KeyValuePair<string, string> kv in o.Props)
+				{
+					bool check = kv.Key.StartsWith(BehaviourProps.CheckPrefix);
+					if (!check && !kv.Key.StartsWith(BehaviourProps.EventPrefix) && !kv.Key.StartsWith(BehaviourProps.ElsePrefix)) continue;
+					string lost = (kv.Value ?? "").Split('\n').FirstOrDefault(l => l.IndexOf('|') > 0 && (check ? ObjCheck.Parse(l) == null : ObjAction.Parse(l) == null));
+					if (lost != null) return "'" + lost.Trim() + "' (" + kv.Key + " of " + o.GameObjectName + ") is no " + (check ? "check" : "action") + " the mod knows: it would be skipped";
+				}
 			var missing = new List<string>();
 			foreach (EditorGameObject o in objs.Where(x => x.Props != null))
 				foreach (KeyValuePair<string, string> kv in o.Props)
@@ -1925,7 +1944,7 @@ namespace DynamicIslands
 					IEnumerable<string> targets = kv.Key.StartsWith(BehaviourProps.CheckPrefix) ? ObjCheck.ParseLines(kv.Value).Where(c => c.Kind == "state").Select(c => c.Target)
 						: kv.Key.StartsWith(BehaviourProps.EventPrefix) || kv.Key.StartsWith(BehaviourProps.ElsePrefix) ? ObjAction.ParseLines(kv.Value).Where(a => ObjAction.HasTarget(a.Verb) && a.Verb != OrderPuzzle.Verb).Select(a => a.Target)
 						: Enumerable.Empty<string>();
-					foreach (string t in targets.Where(x => x.Length > 0 && !x.Equals("self", StringComparison.OrdinalIgnoreCase) && !names.Contains(x)))
+					foreach (string t in targets.Where(x => x.Length > 0 && !x.Equals("self", StringComparison.OrdinalIgnoreCase) && !names.Contains(x) && !x.StartsWith("group:", StringComparison.OrdinalIgnoreCase)))
 						missing.Add("'" + t + "' (" + kv.Key + " of " + o.GameObjectName + ")");
 				}
 			return missing.Count == 0 ? null : "no object is named " + string.Join(", ", missing.Distinct().Take(6).ToArray()) + (missing.Distinct().Count() > 6 ? " and more" : "") + ": give it obj.name";
