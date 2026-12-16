@@ -14,6 +14,8 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **World plans: story islands that come days later.** A rule's WHEN has a new choice, **Days after the island before**
   (`later:10`, or `later:10-20` for a day nobody knows): the next island of the main story comes that many in-game days
   after the one before it is done. The world window says how many days are left.
+- **Timed quest steps.** A step can have a time limit (`quest timers=13=70<1`): a countdown shows while a player is on the
+  island, and when it runs out the step starts again, or the quest goes back the steps after `<`.
 - **Painted and glowing objects.** A tinted object has a new choice of surface: its own, a plain painted one, or one that
   glows in the dark. It also colours pieces that take no tint, such as Tangaroa's walls.
 - **Objects that come closer while nobody looks** (`beh.stalk`, the object panel's **Lure and carry** group): a doll or a
