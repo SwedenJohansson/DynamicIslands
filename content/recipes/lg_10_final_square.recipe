@@ -603,7 +603,7 @@ call lg_box x=3.9 y=1.177 z=-11.4 w=0.28 h=0.025 d=0.28 al=p_red
 prop hole1_1 obj.name=Set 1
 prop hole1_1 beh.use=Set the Red Pawn
 prop hole1_1 if.use=take|story:lgpiece01|1
-prop hole1_1 on.use=hide|Set 1\nshow|done1\ncount|pieces|+1\nsignal||piece1\nswitch|Garden gate 1\nshow|garden 1\nlight|group:g1|on\nsound||event:/exploring/boxes/safe_unlock\nmessage||The gate sinks into the ground. Behind it the grass humps up, and a red pawn the size of a shed puts its shoulders through.
+prop hole1_1 on.use=hide|Set 1\nshow|done1\nshow|nine1\ncount|pieces|+1\nsignal||piece1\nswitch|Garden gate 1\nshow|garden 1\nlight|group:g1|on\nsound||event:/exploring/boxes/safe_unlock\nmessage||The gate sinks into the ground. Behind it the grass humps up, and a red pawn the size of a shed puts its shoulders through.
 prop hole1_1 else.use=message||You don't have the Red Pawn. Pieces that people have lost are put in the tin under the arch at GO.
 call lg_box x=3.9 y=1.275 z=-11.4 w=0.26 h=0.17 d=0.26 al=done1
 call lg_box x=3.9 y=1.48 z=-11.4 w=0.14 h=0.24 d=0.14 al=done1
@@ -757,7 +757,7 @@ call lg_box x=4.72 y=1.177 z=-11.4 w=0.28 h=0.025 d=0.28 al=p_black
 prop hole2_0 obj.name=Set 2
 prop hole2_0 beh.use=Set the Top Hat
 prop hole2_0 if.use=take|story:lgpiece02|1
-prop hole2_0 on.use=hide|Set 2\nshow|done2\ncount|pieces|+1\nsignal||piece2\nswitch|Garden gate 2\nshow|garden 2\nlight|group:g2|on\nsound||event:/exploring/boxes/safe_unlock\nmessage||The gate sinks. Two striped posts shoot up, and a wire goes tight between them with a sound like a violin.
+prop hole2_0 on.use=hide|Set 2\nshow|done2\nshow|nine2\ncount|pieces|+1\nsignal||piece2\nswitch|Garden gate 2\nshow|garden 2\nlight|group:g2|on\nsound||event:/exploring/boxes/safe_unlock\nmessage||The gate sinks. Two striped posts shoot up, and a wire goes tight between them with a sound like a violin.
 prop hole2_0 else.use=message||You don't have the Top Hat. Pieces that people have lost are put in the tin under the arch at GO.
 call lg_box x=4.72 y=1.275 z=-11.4 w=0.26 h=0.17 d=0.26 al=done2
 call lg_box x=4.72 y=1.48 z=-11.4 w=0.14 h=0.24 d=0.14 al=done2
@@ -926,7 +926,7 @@ call lg_box x=3.08 y=1.177 z=-11.4 w=0.28 h=0.025 d=0.28 al=p_brass
 prop hole3_2 obj.name=Set 3
 prop hole3_2 beh.use=Set the Brass Candlestick
 prop hole3_2 if.use=take|story:lgpiece03|1
-prop hole3_2 on.use=hide|Set 3\nshow|done3\ncount|pieces|+1\nsignal||piece3\nswitch|Garden gate 3\nshow|garden 3\nlight|group:g3|on\nsound||event:/exploring/boxes/safe_unlock\nmessage||The gate sinks, and a ship comes up through the lawn, bow first, dripping with earth. It is the front half.
+prop hole3_2 on.use=hide|Set 3\nshow|done3\nshow|nine3\ncount|pieces|+1\nsignal||piece3\nswitch|Garden gate 3\nshow|garden 3\nlight|group:g3|on\nsound||event:/exploring/boxes/safe_unlock\nmessage||The gate sinks, and a ship comes up through the lawn, bow first, dripping with earth. It is the front half.
 prop hole3_2 else.use=message||You don't have the Brass Candlestick. Pieces that people have lost are put in the tin under the arch at GO.
 call lg_box x=3.08 y=1.275 z=-11.4 w=0.26 h=0.17 d=0.26 al=done3
 call lg_box x=3.08 y=1.48 z=-11.4 w=0.14 h=0.24 d=0.14 al=done3
@@ -1080,7 +1080,7 @@ call lg_box x=3.9 y=1.177 z=-11.4 w=0.28 h=0.025 d=0.28 al=p_straw
 prop hole4_1 obj.name=Set 4
 prop hole4_1 beh.use=Set the Straw Man
 prop hole4_1 if.use=take|story:lgpiece04|1
-prop hole4_1 on.use=hide|Set 4\nshow|done4\ncount|pieces|+1\nsignal||piece4\nswitch|Garden gate 4\nshow|garden 4\nlight|group:g4|on\nsound||event:/exploring/boxes/safe_unlock\nmessage||The gate sinks without a sound. There are four straw men in the garden. Were there four?
+prop hole4_1 on.use=hide|Set 4\nshow|done4\nshow|nine4\ncount|pieces|+1\nsignal||piece4\nswitch|Garden gate 4\nshow|garden 4\nlight|group:g4|on\nsound||event:/exploring/boxes/safe_unlock\nmessage||The gate sinks without a sound. There are four straw men in the garden. Were there four?
 prop hole4_1 else.use=message||You don't have the Straw Man. Pieces that people have lost are put in the tin under the arch at GO.
 call lg_box x=3.9 y=1.275 z=-11.4 w=0.26 h=0.17 d=0.26 al=done4
 call lg_box x=3.9 y=1.48 z=-11.4 w=0.14 h=0.24 d=0.14 al=done4
@@ -1244,7 +1244,7 @@ call lg_box x=3.08 y=1.177 z=-11.4 w=0.28 h=0.025 d=0.28 al=p_copper
 prop hole5_2 obj.name=Set 5
 prop hole5_2 beh.use=Set the Little Soup Pot
 prop hole5_2 if.use=take|story:lgpiece05|1
-prop hole5_2 on.use=hide|Set 5\nshow|done5\ncount|pieces|+1\nsignal||piece5\nswitch|Garden gate 5\nshow|garden 5\nshow|Florian\nlight|group:g5|on\nsound||event:/exploring/boxes/safe_unlock\nmessage||The gate sinks, two curtains come up, and somebody behind them says: "Is it time? Is it TIME?"
+prop hole5_2 on.use=hide|Set 5\nshow|done5\nshow|nine5\ncount|pieces|+1\nsignal||piece5\nswitch|Garden gate 5\nshow|garden 5\nshow|Florian\nlight|group:g5|on\nsound||event:/exploring/boxes/safe_unlock\nmessage||The gate sinks, two curtains come up, and somebody behind them says: "Is it time? Is it TIME?"
 prop hole5_2 else.use=message||You don't have the Little Soup Pot. Pieces that people have lost are put in the tin under the arch at GO.
 call lg_box x=3.08 y=1.275 z=-11.4 w=0.26 h=0.17 d=0.26 al=done5
 call lg_box x=3.08 y=1.48 z=-11.4 w=0.14 h=0.24 d=0.14 al=done5
@@ -1398,7 +1398,7 @@ call lg_box x=3.9 y=1.177 z=-11.4 w=0.28 h=0.025 d=0.28 al=p_silver
 prop hole6_1 obj.name=Set 6
 prop hole6_1 beh.use=Set the Little Silver Spoon
 prop hole6_1 if.use=take|story:lgpiece06|1
-prop hole6_1 on.use=hide|Set 6\nshow|done6\ncount|pieces|+1\nsignal||piece6\nswitch|Garden gate 6\nshow|garden 6\nshow|Mrs. Hedda Marsh\nlight|group:g6|on\nsound||event:/exploring/boxes/safe_unlock\nmessage||The gate sinks. A table comes up with the candles already lit. Eight chairs, eight plates, one pudding.
+prop hole6_1 on.use=hide|Set 6\nshow|done6\nshow|nine6\ncount|pieces|+1\nsignal||piece6\nswitch|Garden gate 6\nshow|garden 6\nshow|Mrs. Hedda Marsh\nlight|group:g6|on\nsound||event:/exploring/boxes/safe_unlock\nmessage||The gate sinks. A table comes up with the candles already lit. Eight chairs, eight plates, one pudding.
 prop hole6_1 else.use=message||You don't have the Little Silver Spoon. Pieces that people have lost are put in the tin under the arch at GO.
 call lg_box x=3.9 y=1.275 z=-11.4 w=0.26 h=0.17 d=0.26 al=done6
 call lg_box x=3.9 y=1.48 z=-11.4 w=0.14 h=0.24 d=0.14 al=done6
@@ -1557,7 +1557,7 @@ call lg_box x=3.9 y=1.177 z=-11.4 w=0.28 h=0.025 d=0.28 al=p_tin
 prop hole7_1 obj.name=Set 7
 prop hole7_1 beh.use=Set the Little Tin Rocket
 prop hole7_1 if.use=take|story:lgpiece07|1
-prop hole7_1 on.use=hide|Set 7\nshow|done7\ncount|pieces|+1\nsignal||piece7\nswitch|Garden gate 7\nshow|garden 7\nshow|Pim Dray\nlight|group:g7|on\nsound||event:/exploring/boxes/safe_unlock\nmessage||The gate sinks, and the rocket pushes its nose up through the daisies. The music starts by itself. Of course it does.
+prop hole7_1 on.use=hide|Set 7\nshow|done7\nshow|nine7\ncount|pieces|+1\nsignal||piece7\nswitch|Garden gate 7\nshow|garden 7\nshow|Pim Dray\nlight|group:g7|on\nsound||event:/exploring/boxes/safe_unlock\nmessage||The gate sinks, and the rocket pushes its nose up through the daisies. The music starts by itself. Of course it does.
 prop hole7_1 else.use=message||You don't have the Little Tin Rocket. Pieces that people have lost are put in the tin under the arch at GO.
 call lg_box x=3.9 y=1.275 z=-11.4 w=0.26 h=0.17 d=0.26 al=done7
 call lg_box x=3.9 y=1.48 z=-11.4 w=0.14 h=0.24 d=0.14 al=done7
@@ -1721,7 +1721,7 @@ call lg_box x=3.08 y=1.177 z=-11.4 w=0.28 h=0.025 d=0.28 al=p_glass
 prop hole8_2 obj.name=Set 8
 prop hole8_2 beh.use=Set the Little Snow Globe
 prop hole8_2 if.use=take|story:lgpiece08|1
-prop hole8_2 on.use=hide|Set 8\nshow|done8\ncount|pieces|+1\nsignal||piece8\nswitch|Garden gate 8\nshow|garden 8\nshow|Sanna\nlight|group:g8|on\nsound||event:/exploring/boxes/safe_unlock\nmessage||The gate sinks, and it begins to snow. Only in there. The clock on the tower says the fifteenth.
+prop hole8_2 on.use=hide|Set 8\nshow|done8\nshow|nine8\ncount|pieces|+1\nsignal||piece8\nswitch|Garden gate 8\nshow|garden 8\nshow|Sanna\nlight|group:g8|on\nsound||event:/exploring/boxes/safe_unlock\nmessage||The gate sinks, and it begins to snow. Only in there. The clock on the tower says the fifteenth.
 prop hole8_2 else.use=message||You don't have the Little Snow Globe. Pieces that people have lost are put in the tin under the arch at GO.
 call lg_box x=3.08 y=1.275 z=-11.4 w=0.26 h=0.17 d=0.26 al=done8
 call lg_box x=3.08 y=1.48 z=-11.4 w=0.14 h=0.24 d=0.14 al=done8
@@ -1870,7 +1870,7 @@ call lg_box x=4.72 y=1.177 z=-11.4 w=0.28 h=0.025 d=0.28 al=p_lamp
 prop hole9_0 obj.name=Set 9
 prop hole9_0 beh.use=Set the Little Brass Lantern
 prop hole9_0 if.use=take|story:lgpiece09|1
-prop hole9_0 on.use=hide|Set 9\nshow|done9\ncount|pieces|+1\nsignal||piece9\nswitch|Garden gate 9\nshow|garden 9\nshow|Gus Harrow\nshow|Dr. Ione Fairweather\nlight|group:g9|on\nsound||event:/exploring/boxes/safe_unlock\nmessage||The gate sinks. Eight stones come up in a ring, and there is a pebble on every one of them.
+prop hole9_0 on.use=hide|Set 9\nshow|done9\nshow|nine9\ncount|pieces|+1\nsignal||piece9\nswitch|Garden gate 9\nshow|garden 9\nshow|Gus Harrow\nshow|Dr. Ione Fairweather\nlight|group:g9|on\nsound||event:/exploring/boxes/safe_unlock\nmessage||The gate sinks. Eight stones come up in a ring, and there is a pebble on every one of them.
 prop hole9_0 else.use=message||You don't have the Little Brass Lantern. Pieces that people have lost are put in the tin under the arch at GO.
 call lg_box x=4.72 y=1.275 z=-11.4 w=0.26 h=0.17 d=0.26 al=done9
 call lg_box x=4.72 y=1.48 z=-11.4 w=0.14 h=0.24 d=0.14 al=done9

@@ -180,6 +180,9 @@ namespace DynamicIslands
 				var bad = new List<IslandQuest.Step> { new IslandQuest.Step(), new IslandQuest.Step() };
 				QuestTimers.Read("x=3;2=abc;9=5;2=99999;", bad);
 				Check(ref ok, bad[0].Seconds == 0 && bad[1].Seconds == QuestTimers.MaxSeconds, "bad entries skipped, too long clamped");
+				var race = new List<IslandQuest.Step> { new IslandQuest.Step(), new IslandQuest.Step(), new IslandQuest.Step() };
+				QuestTimers.Read("1=9<4;3=75<1", race);
+				Check(ref ok, race[0].Back == 0 && race[2].Seconds == 75 && race[2].Back == 1 && QuestTimers.Write(race) == "1=9;3=75<1", "steps back read and written, never before step 1 (" + QuestTimers.Write(race) + ")");
 				Check(ref ok, QuestTimers.Clock(83) == "1:23" && QuestTimers.Unsafe("kill") && !QuestTimers.Unsafe("reach"), "clock text, unsafe kinds");
 
 				Func<float, float, Vector3> at;

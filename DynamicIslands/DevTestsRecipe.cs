@@ -2659,7 +2659,8 @@ namespace DynamicIslands
 							// (as the quest window: its fields are kept until the quest has a step - one without steps is no quest)
 							IslandQuest q = PendingQuest(questNo);
 							if (field == "title") q.Title = value; else if (field == "intro") q.Intro = value; else if (field == "done") q.Done = value; else if (field == "reward") q.Reward = value;
-							else { error = "quest: title, intro, done or reward"; break; }
+							else if (field == "timers" && q.Exists) QuestTimers.Read(value, q.Steps);
+							else { error = "quest: title, intro, done, reward or timers (after its steps)"; break; }
 							int qn = questNo;
 							if (q.Exists) IslandSettingsUndo.Change(() => { q.To(DynamicIslands.currentIslandProps, qn); EditorUI.RefreshIsland(); });
 							break;

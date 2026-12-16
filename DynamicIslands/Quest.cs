@@ -35,6 +35,8 @@ namespace DynamicIslands.Editor
 			public int Count = 1;
 			/// <summary>A time limit in seconds (0 = none): run out, the step starts again (QuestTimers, QE9).</summary>
 			public int Seconds;
+			/// <summary>How many steps back a timed step that ran out sends the players (0 = it starts again itself).</summary>
+			public int Back;
 
 			/// <summary>What the player is told to do: the builder's text, or one made from the step.</summary>
 			public string Describe()
@@ -612,7 +614,7 @@ namespace DynamicIslands.Editor
 			if (step > before) return Set(e, n, step, 0, true);
 			e.State[StepKeyOf(n)] = new ObjectState { Active = true, Yield = step, Day = Today };
 			e.State.Remove(ProgressKeyOf(n));
-			for (int s = step; s <= (keepLater ? step : q.Steps.Count); s++) e.State.Remove(EarlyKeyOf(n, s));
+			for (int s = step; s <= (keepLater ? before : q.Steps.Count); s++) e.State.Remove(EarlyKeyOf(n, s));
 			IslandNetwork.SendQuestSet(e.Id, n);
 			Debug.Log("[CUSTOM ISLANDS] Quest " + (n + 1) + " of '" + e.HostName + "': set back to step " + (step + 1) + " (QuestTest)");
 			if (step < q.Steps.Count) Show(q.ShownTitle, "Next: " + q.Steps[step].Describe());

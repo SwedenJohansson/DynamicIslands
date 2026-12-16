@@ -24,16 +24,22 @@ namespace DynamicIslands.Editor
 
 		#region The setting
 
-		/// <summary>quest.timers onto the steps read (bad or out-of-range entries are skipped).</summary>
+		/// <summary>quest.timers onto the steps read (bad or out-of-range entries are skipped): "step=seconds", or
+		/// "step=seconds&lt;back" - run out, the quest goes that many steps back (a race: to its start line).</summary>
 		public static void Read(string text, List<IslandQuest.Step> steps)
 		{
 			foreach (string part in (text ?? "").Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries))
 			{
 				int eq = part.IndexOf('=');
-				int step, secs;
+				int step, secs, back = 0;
+				string time = part.Substring(eq + 1);
+				int lt = time.IndexOf('<');
+				if (lt >= 0) { int.TryParse(time.Substring(lt + 1).Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out back); time = time.Substring(0, lt); }
 				if (eq <= 0 || !int.TryParse(part.Substring(0, eq).Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out step)
-					|| !int.TryParse(part.Substring(eq + 1).Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out secs)) continue;
-				if (step >= 1 && step <= steps.Count) steps[step - 1].Seconds = Mathf.Clamp(secs, 0, MaxSeconds);
+					|| !int.TryParse(time.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out secs)) continue;
+				if (step < 1 || step > steps.Count) continue;
+				steps[step - 1].Seconds = Mathf.Clamp(secs, 0, MaxSeconds);
+				steps[step - 1].Back = Mathf.Clamp(back, 0, step - 1);
 			}
 		}
 
@@ -41,7 +47,8 @@ namespace DynamicIslands.Editor
 		{
 			var parts = new List<string>();
 			for (int i = 0; i < steps.Count; i++)
-				if (steps[i].Seconds > 0) parts.Add((i + 1).ToString(CultureInfo.InvariantCulture) + "=" + Mathf.Min(steps[i].Seconds, MaxSeconds).ToString(CultureInfo.InvariantCulture));
+				if (steps[i].Seconds > 0) parts.Add((i + 1).ToString(CultureInfo.InvariantCulture) + "=" + Mathf.Min(steps[i].Seconds, MaxSeconds).ToString(CultureInfo.InvariantCulture)
+					+ (steps[i].Back > 0 ? "<" + Mathf.Min(steps[i].Back, i).ToString(CultureInfo.InvariantCulture) : ""));
 			return string.Join(";", parts.ToArray());
 		}
 
@@ -136,8 +143,9 @@ namespace DynamicIslands.Editor
 						Fails++;
 						Debug.Log("[CUSTOM ISLANDS] Quest " + (n + 1) + " of '" + e.HostName + "': step " + (step + 1) + " ran out of time");
 						Send(t, Fail);
-						QuestTracker.JumpTo(e, n, step, true);
-						if (QuestTracker.Near(e, 150f)) Announce(q.Steps[step]);
+						int again = Mathf.Max(0, step - q.Steps[step].Back);
+						QuestTracker.JumpTo(e, n, again, true);
+						if (QuestTracker.Near(e, 150f)) Announce(q.Steps[again]);
 						t.Left = full; t.At = Time.time;
 						changed = true;
 					}
@@ -184,7 +192,7 @@ namespace DynamicIslands.Editor
 				Fails++;
 				IslandWorldState.Entry e = IslandWorldState.Islands.FirstOrDefault(x => x.Id == msg.Ids[1]);
 				IslandQuest q = e != null ? QuestTracker.QuestOf(e, msg.Ids[2]) : null;
-				if (q != null && msg.Index >= 0 && msg.Index < q.Steps.Count && QuestTracker.Near(e, 150f)) Announce(q.Steps[msg.Index]);
+				if (q != null && msg.Index >= 0 && msg.Index < q.Steps.Count && QuestTracker.Near(e, 150f)) Announce(q.Steps[Mathf.Max(0, msg.Index - q.Steps[msg.Index].Back)]);
 				mode = Run;
 				msg.Count = Mathf.RoundToInt(full);
 			}
