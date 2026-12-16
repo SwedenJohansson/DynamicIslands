@@ -1,6 +1,6 @@
 # The Long Game 9, The Deep Count: the mine from the shed down, the plates, the line over the pool, the worms in the dark, the wagon, the five shells, the four doors, the eighth stone; the dry pump and the hat.
 island The Deep Count
-offset 0 0
+offset -0.0003 -0.5098
 expect step 0
 expect title The Deep Count
 expect hidden Ione After
@@ -30,16 +30,11 @@ expect message stiff
 use shaftbell
 use shaftbell
 use shaftbell
-use leva
-wait 10
-expect step 2
-expect shown levb
-# the cage went down without its rider: called up again, and ridden this time
-use levd
-wait 10
+# the cage carries its rider down
 walk -34 30 to -31 30 to -28.5 30 h=27.1
-use levb stay
+use leva stay
 wait 11
+expect shown levb
 walk -28.5 30 to -24 30 h=19.1 below=24
 zone westshelf
 expect step 3

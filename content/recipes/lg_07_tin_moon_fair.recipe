@@ -1259,6 +1259,7 @@ place ZiplinePath_Landmark pennyline at 62 -57 h=14
 zipfrom pennyline 62.2 -57.5 ground
 zipto pennyline 31 -73
 prop pennyline obj.name=pennyline
+prop pennyline zip.slack=-0.692
 push at 67 -59 ground
 call lg_box x=0 y=0.85 z=0 w=0.14 h=2.3 d=0.14 al=pole
 call lg_disc x=0 y=1.75 z=-0.3 d=0.6 t=0.5 al=pennybell tilt=0 yaw=0
@@ -2149,9 +2150,9 @@ quest title=The Tin Moon Fair
 quest intro=Somebody has left a fair running in the desert. The gate stands open, down by the landing beach.
 step read|Tin Moon Fair|1|Read the board at the gate
 step talk|Pim Dray|1|Talk to the man just inside the gate. Somewhere at this fair is the next piece for Barnaby Quill's board
-step counter|tickets|6|Win a ticket at each of the six stalls: three along the lamps, the plank to the west, the maze and the coaster tower to the east. Every stall has a sign with its rules
+step counter|tickets|6|Win a ticket at each of the six stalls: three along the lamps, the plank over the water, the maze and the coaster tower. Every stall has a sign with its rules
 step signal|lastwins|1|Put all six tickets on one runner at the booth by the race track. The board beside it lists the runners, and the betting book next to that is worth reading
-step talk|Posy Dray|1|You have won a rocket. Go up the ramp on the east side of the hill and talk to Posy
+step talk|Posy Dray|1|You have won a rocket. Go up the ramp that winds round the hill and talk to Posy
 step open|The Twins' Strongbox|1|Find the way in under the hill, and the keg of lemonade in the Strongbox. One way in is behind the big striped canvas at the race track
 step signal|fuelled|1|Pour the lemonade into the barrel with the hose, next to the rocket
 step time|night|1|Wait until it is dark, or sleep. You cannot put up a moon in the daytime
@@ -2184,14 +2185,14 @@ prop treasure765 treasure.kind=0
 prop treasure765 treasure.loot=Glass*2;Scrap*1
 place Creature_Llama bramble at 28 -4 ground
 quest2 title=The Lucky Dip
-quest2 intro=Gus Harrow dug in the sand west of the race track for a month. The twins have buried something for him to find.
-step2 read|Lucky Dip|1|Read the sign at the digging ground, west of the race track
+quest2 intro=Gus Harrow dug in the sand beyond the race track for a month. The twins have buried something for him to find.
+step2 read|Lucky Dip|1|Read the Lucky Dip sign in the open sand beyond the race track
 step2 collect|lgmedal|1|Find the medal with a metal detector and dig it up with a shovel. Four of the five things down there are rubbish
 quest2 done=First prize, for digging. He really must be told.
 quest2 reward=TradeToken*2;Leather*3
 quest3 title=Bramble Has Gone Again
 quest3 intro=The twins have a llama. At the moment the desert has it.
-step3 read|Bramble Has Gone Again|1|Read the poster at the twins' camp, east of the race track
+step3 read|Bramble Has Gone Again|1|Read the poster at the twins' camp, by the yellow caravan and the fire
 step3 catch|Llama|1|Net Bramble. The net gun is in the twins' spare box at the camp
 quest3 done=She looks pleased with herself. She will do it again next week.
 quest3 reward=Wool*4;TradeToken*1

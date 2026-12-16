@@ -16,7 +16,7 @@ expect step 2
 use ropem1
 expect message Not yet
 use cardstack
-expect story lgcard
+expect story lgcard 1
 walk 0 -93 to 0 -88 to 0 -79 to 0 -70 to 0 -60 to 0 -46 to 0 -39
 use fount
 expect step 3
@@ -36,7 +36,7 @@ use ropet1
 expect message stiff with frost
 use frozencard
 expect step 5
-expect story lgcard2
+expect story lgcard2 1
 use Marvello at Night pick 2
 wait 1
 expect step 6
@@ -65,20 +65,20 @@ expect shown dp
 use bucket
 walk 0 -26 to -10 -24 to -15 -25 to -24 -24 to -33 -29 to -37 -42 to -33 -47 to -30 -49 to -30 -52
 use letter
-expect story lgletter
-hand Lending chest
-zipride -25.6 -54 30
+expect story lgletter 1
+open Lending chest
+zipride -25.6 -51.7 30
 wait 1
 use slotbrass
 expect shown dl
-walk 12 -55 to 15.6 -54.6 h=2.6 below=2
+walk 8 -55 to 12 -55 h=8.9
 use ropem2
 wait 4
 use trough
 expect shown dw
 use ropen2
 wait 4
-climb 6 -30.5 h=8.6
+climb 6 -30.5 h=4.2
 use lampwick
 expect step 7
 expect shown Sanna Dancing
@@ -95,7 +95,7 @@ use Marvello at Dawn pick 1
 wait 1
 expect step 9
 expect shown wall
-walk 2 -34 to -6 -34 to -10.8 -34
+walk 2 -39 to -6 -38 to -10.8 -34
 look The Card 10
 wait 2
 expect step 10
@@ -118,14 +118,15 @@ walk 30 9 to 26 12 to 22.5 13 to 20.3 13
 wait 23
 expect done quest=3
 walk 20.3 13 to 22.5 13 to 26 12 to 30 14 to 30 20.2
-climb 30 21.1 h=23.2
+climb 30 21.1 h=20
 expect step 12
 expect shown Marvello in the Dome
 use dayleaf
 expect message WATCHING YOUR HANDS
 read On Being Watched
 expect step 13
-hand Fruit from the dome
+open Fruit from the dome
+empty
 use domebar
 walk 28.4 15 to 26.4 14.6 to 24.6 12.4 to 23.6 10.6
 use rocket
@@ -135,7 +136,7 @@ use dayleaf
 expect step 14
 expect shown Marvello in the Dome
 expect hidden Marvello Looking Up
-hand Lending chest, upper branch
+open Lending chest, upper branch
 walk 23.6 10.6 to 22.2 7.2 to 20 7 to 18 7 h=23.2
 zipride 17.6 7 30
 wait 1
@@ -152,7 +153,7 @@ use Marvello Himself pick 1
 wait 1
 expect step 17
 use Snow globe
-expect story lgpiece08
+expect story lgpiece08 1
 expect done
 # room service at the hotel
 read Room Service
@@ -162,12 +163,12 @@ wait 1
 use glasss
 wait 1
 expect message paper umbrella
-hand From the Management
+open From the Management
 expect done quest=2
 use Sanna Tomorrow pick 1
 use Piet Tomorrow pick 1
 use Oddny Tomorrow pick 1
 # round the island
 walk -15 -2 to -14 14 to -4 32 to 8 46 to 24 49 to 30 38
-walk -60 -50 to -66 -56 to -60 -62 to -50 -62
+walk -66 -56 to -61 -56 to -56 -57 to -50 -59 h=5.1 below=8
 walk 60 0 to 72 6 to 77 12

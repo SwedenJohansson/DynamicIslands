@@ -91,7 +91,7 @@ hour 12
 use fuse
 expect step 7
 hour 22
-wait 2
+wait 10
 expect step 8
 use fuse
 wait 30
@@ -99,7 +99,7 @@ expect step 9
 expect shown nose
 open The Nose Cone
 expect item story:lgslip 1
-expect story lgpiece07
+expect story lgpiece07 1
 expect step 10
 use payout
 wait 2

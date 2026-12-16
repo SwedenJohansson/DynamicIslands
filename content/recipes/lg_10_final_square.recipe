@@ -4549,10 +4549,10 @@ scatter Pickup_Landmark_Flower_Black 5 at -30 0 r=8 seed=1504 free=1
 scatter Bush2 2 at -30 0 r=8 seed=1524 free=1.2
 scatter Pickup_Landmark_Flower_Red 5 at 31 4 r=8 seed=1505 free=1
 scatter Bush2 2 at 31 4 r=8 seed=1525 free=1.2
-call shallows x=0 z=0 r=156 deep=11 n=4 seed=1600
-scatter "Pickup_Landmark_SilverAlgae" 6 at 0 0 r=152 seed=1690 wet deep=11 free=1.5
-scatter Pickup_Landmark_GiantClam 5 at 0 0 r=152 seed=1695 wet deep=11 free=1.5
-scatter Loot_SunkenBarrel 5 at 0 0 r=150 seed=1698 wet deep=12 free=1 as=seabarrel
+call shallows x=0 z=0 r=205 deep=11 n=4 seed=1600
+scatter "Pickup_Landmark_SilverAlgae" 6 at 0 0 r=200 seed=1690 wet deep=11 free=1.5
+scatter Pickup_Landmark_GiantClam 5 at 0 0 r=200 seed=1695 wet deep=11 free=1.5
+scatter Loot_SunkenBarrel 5 at 0 0 r=200 seed=1698 wet deep=12 free=1 as=seabarrel
 loot seabarrel TitaniumOre*1;Scrap*4
 prop seabarrel note.title=Sunken barrel
 prop seabarrel loot.refill=0

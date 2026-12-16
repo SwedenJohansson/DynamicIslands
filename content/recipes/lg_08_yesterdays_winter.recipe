@@ -476,9 +476,9 @@ prop slotbrass beh.use=Push the letter through the slot
 prop slotbrass if.use=take|story:lgletter|1
 prop slotbrass on.use=show|dl\nsound||event:/raft/door/drawer_close\nmessage||It falls a long way down the chimney. Then, under your feet, an old man says: "Oh."
 prop slotbrass else.use=message||LETTERS HERE, PLEASE. THE DOOR IS FROZEN SHUT. You have no letter for this house.
-place ZiplinePath_Landmark dawnline at -25.6 -54 h=15.7
-zipfrom dawnline -25.6 -54 h=15.7
-zipto dawnline 12.6 -54
+place ZiplinePath_Landmark dawnline at -25.6 -51.7 h=15.7
+zipfrom dawnline -25.6 -51.7 h=15.7
+zipto dawnline 12.6 -52
 prop dawnline obj.name=dawnline
 prop dawnline zip.slack=-0.692
 # --- the post office on the upper street -----------------------------------------------------------------------------------
@@ -1576,6 +1576,8 @@ call lg_box x=20.43 y=21.94 z=7 w=0.3 h=1.88 d=2 al=woodd
 call lg_box x=20.71 y=21.83 z=7 w=0.3 h=1.66 d=2 al=woodd
 call lg_box x=20.99 y=21.72 z=7 w=0.3 h=1.44 d=2 al=woodd
 call lg_box x=21.27 y=21.61 z=7 w=0.3 h=1.22 d=2 al=woodd
+call lg_box x=21.56 y=21.31 z=7 w=0.32 h=1.42 d=2 al=woodd
+call lg_box x=21.9 y=21.2 z=7 w=0.4 h=1.2 d=2 al=woodd
 call lg_box x=17.75 y=22.2 z=7 w=2.3 h=4 d=2.2 al=woodl
 call lg_box x=17.75 y=24.7 z=8 w=2.18 h=0.08 d=0.08 al=white
 call lg_box x=17.75 y=25.2 z=8 w=2.18 h=0.08 d=0.08 al=white
