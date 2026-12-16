@@ -590,6 +590,10 @@ namespace DynamicIslands
 						Check(ref ok, ScOpenChest(playEntry, Rest(line, 1).Trim()) != null, "chest '" + Rest(line, 1).Trim() + "' opened");
 						owed += 1.2f;
 						break;
+					case "hand": // (a "Bring items" step whose receiver is a chest: what the player carries goes in)
+						Check(ref ok, QuestSteps.HandIn(playEntry, Rest(line, 1).Trim()), "'" + Rest(line, 1).Trim() + "' took what the player brought");
+						owed += 1.2f;
+						break;
 					case "reach":
 					{
 						string why = ScReach(playEntry, Rest(line, 1).Trim());
@@ -722,6 +726,33 @@ namespace DynamicIslands
 						me.Inventory.AddItem(item, n);
 						if (t[0] == "craft") QuestSteps.Made(item, n); else QuestSteps.Caught(item, n);
 						owed += 1.2f;
+						break;
+					}
+					case "gather":
+					{
+						// gather <Item> [n]: picks up the island's own pickups that give it, the nearest first, the player at each and
+						// Raft's own hand pickup, until n of it came into the bag (a "Gather" step counts as in play)
+						string item = t[1];
+						int n = t.Length > 2 ? (int)F(t[2]) : 1, had = me.Inventory.GetItemCount(item), tries = 0;
+						Pickup hands = me.GetComponentInChildren<Pickup>();
+						var tried = new HashSet<PickupItem>();
+						while (hands != null && me.Inventory.GetItemCount(item) - had < n && tries < n * 2 + 6)
+						{
+							PickupItem next = playEntry.Root.GetComponentsInChildren<PickupItem>().Where(q => q != null && !tried.Contains(q) && q.canBePickedUp && GatherGives(q, item))
+								.OrderBy(q => Vector3.Distance(q.transform.position, me.transform.position)).FirstOrDefault();
+							if (next == null) break;
+							tried.Add(next);
+							tries++;
+							PlayerMove.To(me, next.transform.position + Vector3.up * 1.2f);
+							KeepAlive(me);
+							yield return new WaitForSeconds(0.3f);
+							try { hands.PickupItem(next, true, false); }
+							catch (Exception e) { Log("  gather: " + next.name + ": " + e.Message); }
+							yield return new WaitForSeconds(0.4f);
+						}
+						int got = me.Inventory.GetItemCount(item) - had;
+						Check(ref ok, got >= n, "gathered " + got + " of " + n + " " + item + " (" + tries + " picked up)");
+						owed += 1f;
 						break;
 					}
 					case "tame":
@@ -1171,6 +1202,15 @@ namespace DynamicIslands
 		}
 
 		// (steps whose wait after the action is settle time, owed to the expects after them)
+		/// <summary>Whether a pickup on the island gives this item (its own item or its loot table).</summary>
+		static bool GatherGives(PickupItem p, string item)
+		{
+			var items = new SortedSet<string>(StringComparer.Ordinal);
+			CollectItems(p.itemInstance, 4, items);
+			foreach (MonoBehaviour m in p.GetComponents<MonoBehaviour>()) if (m != null) CollectItems(m, 5, items);
+			return items.Any(i => i == item || i.StartsWith(item + "*") || i.StartsWith(item + " "));
+		}
+
 		static readonly HashSet<string> PlayDeferVerbs = new HashSet<string> { "zone", "read", "open", "openat", "use", "kill", "catch", "dig", "wait" };
 		// (steps that may follow an early group at once: they act on what the expects saw, they don't move or look)
 		static readonly HashSet<string> PlayNoSettleVerbs = new HashSet<string> { "zone", "read", "open", "openat", "use", "code", "dig", "reach", "expect", "note" };

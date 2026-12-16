@@ -122,3 +122,15 @@ openat 13 -6.9
 openat 21.5 -19
 openat 29.6 -17.6
 openat -59 24
+# the side quests (1 and 3 light the ring)
+read The Deck Lamps
+use Deck Lamp 1
+wait 1
+expect step 1 quest=2
+use Deck Lamp 3
+wait 1
+expect done quest=2
+give Placeable_GiantClam 2
+hand Cabin Six's Pearl Box
+wait 1
+expect done quest=3

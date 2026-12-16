@@ -86,3 +86,20 @@ use domA0
 wait 12
 expect shown domchest
 open Domino Prize
+# the side quests
+read The Six Pips
+use Loose Pip 1
+use Loose Pip 2
+use Loose Pip 3
+use Loose Pip 4
+use Loose Pip 5
+use Loose Pip 6
+wait 2
+expect done quest=2
+give Pineapple 3
+hand The Stakes
+wait 1
+give Watermelon 2
+hand The Stakes
+wait 1
+expect done quest=3

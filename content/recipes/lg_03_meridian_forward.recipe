@@ -8,6 +8,7 @@ include lib_areas
 include lib_features
 include lib_raft2
 include lib_lg
+include lib_sea
 include lib_sunken
 new
 gen Trees=0.45 Bushes=0.5 Rocks=0.45 Harvest=0.5 BeachThings=0.3
@@ -1548,7 +1549,7 @@ place "Box Small" - at -6.2 47.9 h=4.2 yaw=30
 place Note_Paper firstnight at -6.2 47.9 h=5.5 drop yaw=20
 place Placeable_Lantern_Metal - at -5.2 49.2 h=4.2
 place Loot_ChestSmall cavechest at -5.4 46.9 h=4.2 yaw=60
-caveloot bedcave dirt=3 mush=3 stone=3 vines=0 titanium=1
+caveloot bedcave dirt=3 mush=3 stone=3 vines=0 titanium=0
 caveloot bedden mush=2 stone=1 dirt=0 vines=0
 # --- the camp on the east cove ---------------------------------------------------------------------------------------------
 place Balboa_DecorationPrefabBase_SimpleTent - at 58.5 13.5 ground sit yaw=200 scale=0.85
@@ -1664,7 +1665,7 @@ prop bell else.use=sound||event:/exploring/obstacles/bicyclebell\nmessage||Ding.
 # --- words -----------------------------------------------------------------------------------------------------------------
 place Note_Sign mindplank at -24.6 -36.6 ground sit yaw=180
 note mindplank Mind the Plank | THE FIFTEEN BOARDS. NUMBER THREE.\n\nThis is the only board I did not build. The sea put it here.\n\nShe was called the Meridian. She broke in two, and this is the half that stayed up. Everyone who sailed in her had a trunk, and not one trunk was ever brought to its cabin. The steward was busy. Everybody was busy.\n\nTake eight trunks to eight cabins, my bird. Then ring the bell on the purser's desk. I have wired a few things so that the old ship says thank you.\n\nMind the plank. It is only a plank.\n\nB. Quill
-note paxlist Passenger List | S.S. MERIDIAN. FIRST CLASS, C DECK.\n\nMR. G. HARROW, prospector. Has not slept in a bed since he was nineteen.\n\nMISS O. VANE, actress. Will not be looked at by a mirror on the day of a performance.\n\nM. A. BISQUE, cook. Flowers make him sneeze. Do not put flowers.\n\nMR. T. QUILL, travelling alone. One child at home.\n\nP. AND P. DRAY, of Dray's Travelling Fair. Whatever the one gets, the other gets.\n\nDR. I. FAIRWEATHER, botanist. Has asked for a cabin that gets the morning sun, and not for herself.\n\nMRS. H. MARSH, author of forty murders.\n\nTHE GREAT MARVELLO. Occupation: "Watch closely."\n\nThere was a column with the cabin numbers. The sea has had it.
+note paxlist Passenger List | S.S. MERIDIAN. FIRST CLASS, C DECK.\n\nMR. G. HARROW, prospector. Has not slept in a bed since he was nineteen.\n\nMISS O. VANE, actress. Will not be looked at by a mirror on the day of a performance.\n\nM. A. BISQUE, cook. Flowers make him sneeze. Do not put flowers.\n\nMR. T. QUILL, travelling alone. One child at home.\n\nP. AND P. DRAY, of Dray's Travelling Fair. Whatever the one gets, the other gets.\n\nDR. I. FAIRWEATHER, botanist. Has asked for a cabin that gets the morning sun, and not for herself.\n\nMRS. H. MARSH, author of forty murders.\n\nTHE GREAT MARVELLO. Occupation: "Watch closely."\n\nThere was a column with the cabin numbers. The sea has had it. At the foot, in the same hand: The Drays have ONE ticket. They insist on being counted as one.
 note deckplan Deck Plan | YOU ARE HERE: C DECK\n\nA DECK, open air: lifeboats, the bridge, the bow.\nB DECK: the saloon and the bar.\nC DECK: purser, cabins 1 to 4 on one side of the corridor and 5 to 8 on the other, baggage room at the far end.\nTHE HOLD: baggage, mail, strong room. Ladder under the hatch by the purser's desk.\n\nBoth stairs are in the foyer, beside cabins 1 and 5.
 note steward Steward's Round | Things I have been asked for today.\n\nMr. Harrow: "Two more nails, and take that mattress away."\nMiss Vane: somebody to turn things round to face the wall. Also to take away nobody's roses.\nM. Bisque: coal.\nMr. Quill: a bigger cabin. It is the shopping. I told him that a child has only two hands.\nThe Drays: a second one. Of everything. I have stopped asking of what.\nDr. Fairweather: water. Eleven jugs.\nMrs. Marsh: red string.\nMr. Marvello: his own watch back, which he says I have. I have it. I do not know how.\n\nThe trunks will have to wait until tomorrow.
 note tonight Tonight in the Saloon | TONIGHT, AFTER THE SOUP\n\nMISS OTTOLINE VANE in all the good parts of eleven plays.\n\nTHE GREAT MARVELLO will make the first officer's hat vanish. (The first officer has asked that it be brought back this time.)\n\nAt the piano: whoever is nearest.\n\nDancing until the weather gets worse.
@@ -1686,7 +1687,7 @@ prop warmmug on.use=message||Tea. Still warm.
 loot strongbox story:lg3key*1;MetalIngot*4;CopperIngot*3
 prop strongbox note.title=The Strongbox
 prop strongbox loot.refill=0
-loot locker Blueprint_MotorWheel*1;Blueprint_SteeringWheel*1;story:lgpiece03*1;Hat_Captain*1;CircuitBoard*2
+loot locker Blueprint_MotorWheel*1;Blueprint_SteeringWheel*1;story:lgpiece03*1;Hat_Captain*1;CircuitBoard*1
 prop locker note.title=The Captain's Locker
 prop locker loot.refill=0
 loot c1crate Scrap*4;Nail*6;Cooked_Potato*2
@@ -1698,11 +1699,11 @@ loot tornbarrel Plastic*5;VineGoo*2
 loot torncrate Scrap*5;Rope*3
 loot salooncase Glass*3;HealingSalve*1;Feather*4
 loot bowbarrel Rope*4;Plastic*4
-loot huttin Battery*1;HoneyComb*1;Cooked_Salmon*1
-loot cavechest ExplosiveGoo*3;MetalIngot*2;Leather*1
+loot huttin Battery*1;Rope*2;Cooked_Salmon*1
+loot cavechest CopperIngot*3;MetalIngot*2;Leather*1
 loot campcrate Plank*8;Nail*8;Cooked_Herring*2
 loot sunkb Plastic*4;Scrap*3
-loot boatchest Hat_Sailor*1;TitaniumOre*1;Bolt*2
+loot boatchest Hat_Sailor*1;Glass*2;Bolt*2
 story lg3key|Captain's Key|quest:Vasagatan_GreenKey|The key to the bridge of the Meridian. It hung in the strongbox, under water, for nineteen years.
 story lgpiece03|Brass Candlestick|Placeable_Candlestick|The game piece of The Meridian, Forward. It stood on the captain's table. Somebody has polished it since.
 prop lm_deckA obj.name=Ship Lamp
@@ -1809,4 +1810,46 @@ call lg_paint al=ok5 c=#3fe06a s=glow
 call lg_paint al=ok6 c=#3fe06a s=glow
 call lg_paint al=ok7 c=#3fe06a s=glow
 call lg_paint al=ok8 c=#3fe06a s=glow
+call shallows x=0 z=0 r=110 deep=9 n=2 seed=3100
+# --- side quests: the deck lamps; pearls for cabin six ---
+push at 0 -14 h=0
+place Story_Light decklamp1 at -18 -4.4 y=7.7 yaw=0
+prop decklamp1 obj.name=Deck Lamp 1
+prop decklamp1 light.group=Deck
+prop decklamp1 light.on=0
+prop decklamp1 on.use=light|Deck Lamp 2|toggle
+place Story_Light decklamp2 at -6.4 -4.4 y=7.7 yaw=0
+prop decklamp2 obj.name=Deck Lamp 2
+prop decklamp2 light.group=Deck
+prop decklamp2 light.on=0
+prop decklamp2 on.use=light|Deck Lamp 3|toggle
+place Story_Light decklamp3 at 2 -4.6 y=7.7 yaw=0
+prop decklamp3 obj.name=Deck Lamp 3
+prop decklamp3 light.group=Deck
+prop decklamp3 light.on=0
+prop decklamp3 on.use=light|Deck Lamp 4|toggle
+place Story_Light decklamp4 at 23.6 -2.6 y=7.7 yaw=0
+prop decklamp4 obj.name=Deck Lamp 4
+prop decklamp4 light.group=Deck
+prop decklamp4 light.on=0
+prop decklamp4 on.use=light|Deck Lamp 1|toggle
+prop decklamp1 on.alllit=message||All four. From the sea she must look like a ship again.
+place Note_Sign lampnote at -20.4 -3.2 y=7.7 yaw=90
+place Loot_ChestSmall pearlbox at -1.4 3.8 y=1.53 yaw=270
+prop pearlbox note.title=Cabin Six's Pearl Box
+prop pearlbox loot.refill=0
+pop
+note lampnote The Deck Lamps | FOR THE NIGHT STEWARD\n\nFour lamps stand along the port rail, one behind the other. The electrician was seasick when he wired them.\n\nTouch one, and the next one along changes too. Touch the last, and the first one changes.\n\nMiss Vane says two touches are enough. I have been at it since Tuesday.
+scatter "Pickup_Landmark_GiantClam" 4 at 46 -22 r=18 wet seed=3301 free=2
+quest2 title=Deck Lamps
+quest2 intro=The four lamps along the deck rail were wired by a seasick man.
+step2 read|The Deck Lamps|1|Read the sign at the back end of the top deck
+step2 lights|Deck|4|Get all four deck lamps to burn at the same time
+quest2 done=For a moment there is music on the water. Or wind. It is hard to tell, on a ship.
+quest2 reward=Hat_Sailor*1;Battery*1
+quest3 title=Pearls for Cabin Six
+quest3 intro=Dr. Fairweather paid for two pearls in advance. The box is still waiting in the cabin with all the plants.
+step3 bring|Placeable_GiantClam@Cabin Six's Pearl Box|2|Put two giant clams in the small chest in the cabin full of plants. They lie on the sea floor round the bow
+quest3 done=She wanted to see if anything would grow in them. Leave the box open a little.
+quest3 reward=Glass*3;Rope*4
 save The Meridian Forward

@@ -9,6 +9,7 @@ include lib_raft2
 include lib_lg
 include lib_sunken
 include lib_huts
+include lib_sea
 new
 gen Trees=0.25 Bushes=0.28 Rocks=0.3 Harvest=0.5 BeachThings=0.5
 gen Seed=2207 Radius=90 Height=6 Roughness=0.35 Peaks=1 Shape=0 Style=0 PeakShape=0.2 Cliffs=0.15 BeachWidth=0.5
@@ -1422,4 +1423,82 @@ call lg_paint al=tophat c=#17171c
 call lg_paint al=hatband c=#c8221e
 prop longlad tint.color=#b52a22
 prop longlad tint.amount=0.85
+call shallows x=0 z=0 r=105 deep=9 n=2 seed=2100
+scatter Pickup_Landmark_BerryBush 6 at 0 0 r=60 seed=2201
+scatter Pickup_Landmark_Flower_White 5 at 0 0 r=60 seed=2202
+scatter Pickup_Landmark_Flower_Blue 5 at 0 0 r=60 seed=2203
+scatter Pickup_Landmark_WatermelonLandmark 4 at 0 0 r=60 seed=2204
+# --- side quests: feathers for the costume; the hen did it ---
+clear at 28.5 62 r=1
+call nest x=28.5 z=62 al=gullnest1 items=Feather*2 msg="Two long white feathers. Nobody is at home to mind."
+clear at -57.5 12.5 r=1
+call nest x=-57.5 z=12.5 al=gullnest2 items=Feather*2 msg="Two long white feathers. Nobody is at home to mind."
+clear at 63.5 21.5 r=1
+call nest x=63.5 z=21.5 al=gullnest3 items=Feather*2 msg="Two long white feathers. Nobody is at home to mind."
+clear at -16.6 -60 r=1
+call nest x=-16.6 z=-60 al=gullnest4 items=Feather*2 msg="Two long white feathers. Nobody is at home to mind."
+place Note_Sign hennote at -10.4 -36.4 ground sit yaw=120
+note hennote Missing Takings | WHO TOOK THE OPENING NIGHT MONEY?\n\nIt was in my coat. The coat is here. The pocket is here. The pocket is EMPTY.\n\nI suspect:\n1. The bird. (Was busy with my spoons.)\n2. The clowns. (Were stuck in the car.)\n3. The hen.\n\nMy coat has also lost five brass buttons, one by one, in a line, going away from the tent. I am too upset to follow them. - Bim
+clear at 1.5 -45 r=1.6
+push at 1.5 -45 ground yaw=50
+call lg_disc y=0.09 d=0.46 t=0.07 al=button1
+pop
+call lg_paint al=button1 c=#d8a431 s=glow
+prop button1 obj.name=Brass Button 1
+prop button1 col.mode=box
+prop button1 beh.use=Pick up the brass button
+prop button1 on.use=count|Buttons|+1\nmessage||A brass button, pecked all round the edge.\nhide|
+clear at 5 -48.6 r=1.6
+push at 5 -48.6 ground yaw=100
+call lg_disc y=0.09 d=0.46 t=0.07 al=button2
+pop
+call lg_paint al=button2 c=#d8a431 s=glow
+prop button2 obj.name=Brass Button 2
+prop button2 col.mode=box
+prop button2 beh.use=Pick up the brass button
+prop button2 on.use=count|Buttons|+1\nmessage||A brass button, pecked all round the edge.\nhide|
+clear at 8 -52 r=1.6
+push at 8 -52 ground yaw=150
+call lg_disc y=0.09 d=0.46 t=0.07 al=button3
+pop
+call lg_paint al=button3 c=#d8a431 s=glow
+prop button3 obj.name=Brass Button 3
+prop button3 col.mode=box
+prop button3 beh.use=Pick up the brass button
+prop button3 on.use=count|Buttons|+1\nmessage||A brass button, pecked all round the edge.\nhide|
+clear at 11.4 -54.4 r=1.6
+push at 11.4 -54.4 ground yaw=200
+call lg_disc y=0.09 d=0.46 t=0.07 al=button4
+pop
+call lg_paint al=button4 c=#d8a431 s=glow
+prop button4 obj.name=Brass Button 4
+prop button4 col.mode=box
+prop button4 beh.use=Pick up the brass button
+prop button4 on.use=count|Buttons|+1\nmessage||A brass button, pecked all round the edge.\nhide|
+clear at 13.6 -59 r=1.6
+push at 13.6 -59 ground yaw=250
+call lg_disc y=0.09 d=0.46 t=0.07 al=button5
+pop
+call lg_paint al=button5 c=#d8a431 s=glow
+prop button5 obj.name=Brass Button 5
+prop button5 col.mode=box
+prop button5 beh.use=Pick up the brass button
+prop button5 on.use=count|Buttons|+1\nmessage||A brass button, pecked all round the edge.\nhide|
+clear at 17 -59.4 r=2
+place Loot_ChestSmall hensavings at 17 -59.4 ground sit yaw=330
+loot hensavings Placeable_TikiPole_Mid_1*1;Egg*2;Scrap*4
+prop hensavings note.title=The Hen's Savings
+prop hensavings loot.refill=0
+quest2 title=Feathers for the Costume
+quest2 intro=Bim is sewing the next wirewalker a costume, in case there is one. It wants feathers.
+step2 bring|Feather@Old Bim|6|Bring Old Bim six feathers. Gulls nest near the shore all round the island, and the big bird on her rock has plenty
+quest2 done=Bim holds the costume up against you, squints, and says it will do very nicely for somebody.
+quest2 reward=Cooked_Mackerel*2;Rope*4;Nail*8
+quest3 title=The Hen Did It
+quest3 intro=The takings of the opening night are gone, and so are the buttons of a coat.
+step3 read|Missing Takings|1|Read the notice beside the tent
+step3 counter|Buttons|5|Follow the trail of brass buttons from the tent down to the shore
+step3 open|The Hen's Savings|1|Open what the trail leads to
+quest3 done=It was the hen. It was always the hen. Bim has decided not to press charges.
+quest3 reward=Bolt*2;Thatch*10
 save Wirewalker

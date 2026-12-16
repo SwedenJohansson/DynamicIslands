@@ -93,3 +93,21 @@ expect done
 open The Bird's Other Nest
 open Bread Bin
 open Boot of the Clown Car
+# the side quests (four nests, two feathers each)
+use gullnest1
+use gullnest2
+use gullnest3
+use gullnest4
+expect item Feather 8
+use Old Bim
+wait 1
+expect done quest=2
+read Missing Takings
+use Brass Button 1
+use Brass Button 2
+use Brass Button 3
+use Brass Button 4
+use Brass Button 5
+wait 1
+open The Hen's Savings
+expect done quest=3

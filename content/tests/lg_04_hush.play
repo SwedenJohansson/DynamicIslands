@@ -109,3 +109,13 @@ read Do Not Answer
 # a caught player goes to the lamp, unhurt
 use straw1
 expect unhurt
+# the side quests
+use Torn Rule 1
+use Torn Rule 2
+use Torn Rule 3
+use Torn Rule 4
+wait 2
+expect done quest=2
+kill Rat
+wait 2
+expect done quest=3

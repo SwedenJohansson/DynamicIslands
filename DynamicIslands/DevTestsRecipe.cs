@@ -1088,7 +1088,7 @@ namespace DynamicIslands
 				{
 					Collider[] touching = Physics.OverlapBox(whole.center, whole.extents + Vector3.one * 0.15f, Quaternion.identity, ~0, QueryTriggerInteraction.Ignore);
 					// (the terrain counts where the box meets its surface: a beam laid across a gap rests on the rock at its ends)
-					if (!touching.Any(c => !c.transform.IsChildOf(e.transform)))
+					if (!touching.Any(c => !c.transform.IsChildOf(e.transform)) && !RestsOnBare(e, n, whole, placed))
 					{
 						inAir = true;
 						if (ladder) laddersAir.Add(new KeyValuePair<EditorGameObject, Bounds>(e, whole));
@@ -4641,6 +4641,30 @@ namespace DynamicIslands
 				return false;
 			}
 			finally { Physics.queriesHitBackfaces = was; }
+		}
+
+		// Something without a collider of its own can hold a piece all the same: a pillow on Raft's bed, a wild hive on a tree
+		// trunk (The Long Game, 12-16). It counts only when it stands on something itself; a tree's wide crown holds only hives.
+		static bool RestsOnBare(EditorGameObject e, string name, Bounds whole, List<EditorGameObject> placed)
+		{
+			bool hive = name.IndexOf("Beehive", StringComparison.OrdinalIgnoreCase) >= 0;
+			foreach (EditorGameObject o in placed)
+			{
+				if (o == e) continue;
+				string n = o.GameObjectName ?? "";
+				bool tree = n.IndexOf("Tree", StringComparison.OrdinalIgnoreCase) >= 0 || n.IndexOf("Palm", StringComparison.OrdinalIgnoreCase) >= 0;
+				if (tree != hive || ContentCatalog.IsCreature(n) || n.StartsWith("Zone_")) continue;
+				if ((o.transform.position - whole.center).sqrMagnitude > 900f) continue;
+				Renderer[] parts = o.GetComponentsInChildren<Renderer>(false).Where(r => r is MeshRenderer && r.enabled && r.name != ContentCatalog.MarkerOnly).ToArray();
+				if (parts.Length == 0 || (!tree && o.GetComponentsInChildren<Collider>(false).Any(c => !c.isTrigger))) continue;
+				Bounds b = parts[0].bounds;
+				foreach (Renderer r in parts) b.Encapsulate(r.bounds);
+				b.Expand(0.1f);
+				if (!b.Intersects(whole)) continue;
+				if (tree) return true;
+				if (Physics.OverlapBox(b.center, b.extents + Vector3.one * 0.15f, Quaternion.identity, ~0, QueryTriggerInteraction.Ignore).Any(c => !c.transform.IsChildOf(o.transform) && !c.transform.IsChildOf(e.transform))) return true;
+			}
+			return false;
 		}
 
 		static bool ShowsAboveGround(Bounds b, Terrain ground)

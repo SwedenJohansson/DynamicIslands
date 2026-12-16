@@ -8,6 +8,7 @@ include lib_areas
 include lib_features
 include lib_raft2
 include lib_lg
+include lib_sea
 include lib_huts
 new
 gen Trees=0.8 Bushes=1 Rocks=0.5 Harvest=0.6 BeachThings=0.6
@@ -1952,9 +1953,11 @@ place Story_Light lm_east at 41.2 -9 ground yaw=0
 place Story_Light lm_east at 41 8 ground yaw=0
 # --- secrets and small finds -----------------------------------------------------------------------------------------------
 clear at -14 -52 r=5
-call vinecache x=-13 z=62 r=8 seed=5 chest=vinechest vines=vinechestvines items=Rope*4;Bolt*2;Glass*3;Hat_Fishing*1
-call hives x=26 z=-14 r=9 n=2 seed=5
-call hives x=-30 z=-58 r=9 n=1 seed=6
+call vinecache x=-13 z=62 r=8 seed=5 chest=vinechest vines=vinechestvines items=Rope*4;Bolt*2;Glass*3;Cassette_Classical*1
+clear at 30 -19 r=3
+call wildhive x=30 z=-19 yaw=200
+clear at -30 -58 r=3
+call wildhive x=-30 z=-58 yaw=40 tree=BirchTree_Big1_LodGroup
 call dirt x=-30 z=-20 r=8 n=3 seed=5
 scatter "Pickup_Landmark_Clay 1" 3 at -40 -10 r=8 seed=551 any free=1
 scatter "Pickup_Landmark_Clay 2" 3 at -38 13 r=8 seed=552 any free=1
@@ -2007,11 +2010,11 @@ loot trunk3 Hat_Mayor*1;CopperIngot*3;MetalIngot*3;Wool*3
 prop trunk3 note.title=Costume Trunk: The Town Hall
 prop trunk3 loot.refill=0
 prop trunk3 on.open=signal||trunk3\nmessage||The Mayor's hat. There is a name inked inside the band, and a line through it, and no other name. Put it ON, and pull rope 3 beside the stage.
-loot propchest Blueprint_Machete*1;Blueprint_BiofuelExtractor*1;Blueprint_Fueltank*1;Blueprint_Pipe_Fuel*1;story:lgpiece05*1;CircuitBoard*2;Hinge*2
+loot propchest Blueprint_Machete*1;Blueprint_BiofuelExtractor*1;Blueprint_Fueltank*1;Blueprint_Pipe_Fuel*1;story:lgpiece05*1;CircuitBoard*1;Hinge*2
 prop propchest note.title=The Props Master's Chest
 prop propchest loot.refill=0
 prop propchest on.open=signal||boxopen\nmessage||A very small pot of soup, made of brass: the fifth game piece. And four plans in Mr. Tack's square hand. Now for your entrance: the star lift is back under the stage.
-loot cupchest ExplosiveGoo*3;CircuitBoard*1;Bolt*3;Jar_Honey*1
+loot cupchest Leather*2;Glass*3;Bolt*3;Jar_Honey*1
 prop cupchest note.title=At the Bottom of the Cup
 prop cupchest loot.refill=0
 loot royalchest Placeable_Recipe_HeadBroth*1;Cooked_Salmon*1;Jar_Honey*1
@@ -2189,4 +2192,23 @@ step signal|curtaincall|1|Back under the stage, call the star lift down at its p
 step read|The Last Line|1|Read the letter that stands at the front of the stage, beside Florian
 quest done=The soup is finished, and so is the play. One of your fifteen pieces is a very small pot.
 quest reward=Plank*10;Nail*10;VineGoo*4;Cooked_Salmon*2
+call shallows x=0 z=0 r=112 deep=9 n=2 seed=5100
+# --- side quests: paint for the sea; noises off ---
+push at 0 0 h=0
+place Loot_ChestSmall paintbox at -7.1 4 y=5.2 yaw=180
+pop
+prop paintbox note.title=Florian's Paint Box
+prop paintbox loot.refill=0
+quest2 title=Paint for the Sea
+quest2 intro=The painted sea at the back of the stage is peeling, and the paint box at the prompter's corner is empty.
+step2 bring|Flower_Red@Florian's Paint Box|2|Put two red flowers in the small paint box beside the prompter's stool, for the sunset
+step2 bring|Flower_White@Florian's Paint Box|2|Two white flowers for the foam
+step2 bring|Flower_Blue@Florian's Paint Box|1|And one blue flower for the whole of the sea
+quest2 done=One flower for a whole sea. Florian says that is what is called scenery.
+quest2 reward=Placeable_Painting_Crafted_4*1;Rope*4
+quest3 title=Noises Off
+quest3 intro=Every night in act two, something grunts behind the theatre. It is not in the script.
+step3 kill|Warthog|3|Deal with the three boars behind the theatre
+quest3 done=The second act has never been so quiet. Florian finds he rather misses it.
+quest3 reward=Leather*3;Wool*3
 save The Green Room

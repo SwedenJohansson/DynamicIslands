@@ -127,6 +127,7 @@
     <Compile Include="DevTestsPlay.cs" />
     <Compile Include="DevTestsRelease.cs" />
     <Compile Include="DevTestsOptions.cs" />
+    <Compile Include="DevTestsResources.cs" />
     <Compile Include="DevTestsHeadStart.cs" />
     <Compile Include="DevTestsNewWorld.cs" />
     <Compile Include="DevTestsWorldIslands.cs" />

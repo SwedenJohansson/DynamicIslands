@@ -9,6 +9,7 @@ include lib_areas
 include lib_features
 include lib_raft2
 include lib_lg
+include lib_sea
 new
 gen Trees=0.28 Bushes=0.3 Rocks=0.35 Harvest=0.5 BeachThings=0.5
 gen Seed=7311 Radius=88 Height=7 Roughness=0.35 Peaks=1 Shape=0 Style=0 PeakShape=0.3 Cliffs=0.1 BeachWidth=0.6
@@ -991,5 +992,103 @@ scatter "Pickup_Landmark_Flower_Yellow" 3 at 0 0 r=68 seed=907 free=3
 scatter "Pickup_Landmark_Flower_Blue" 2 at 0 0 r=68 seed=914 free=3
 scatter "Pickup_Landmark_Flower_White" 2 at 0 0 r=68 seed=921 free=3
 scatter "Pickup_Landmark_PineappleLandmark" 4 at 0 0 r=68 seed=928 free=3
-scatter "Pickup_Landmark_WatermelonLandmark" 2 at 0 0 r=68 seed=935 free=3
+scatter "Pickup_Landmark_WatermelonLandmark" 4 at 0 0 r=68 seed=935 free=3
+call shallows x=0 z=0 r=110 deep=9 n=3 seed=1100
+# --- side quests: six loose pips; the stakes ---
+place Note_Sign pipsnote at -7.4 -51.2 ground sit yaw=180
+note pipsnote The Six Pips | SIX LITTLE DICE ARE LOOSE ON THIS ISLAND\n\nThey rolled off while I was painting the big one.\n\nOne went to ask about Lost Property. One wanted the view. One is watching a game of chess. One hid at the end of the dominoes. One is behind the workshop, sulking. One has joined the hens.\n\nThey are red, and they do not run fast. - B.Q.
+clear at -61.5 14 r=1.6
+push at -61.5 14 ground yaw=37
+call lg_box y=0.21 w=0.44 h=0.44 d=0.44 al=pip1
+call lg_pv1 y=0.21 z=-0.23 s=0.11 d=0.09 t=0.03 al=pip1w
+pop
+call lg_paint al=pip1 c=#b3372f
+call lg_paint al=pip1w c=#f4f1e6
+prop pip1 obj.name=Loose Pip 1
+prop pip1 col.mode=box
+prop pip1 collect.set=Pips
+prop pip1 on.use=hide|Loose Pip 1w
+prop pip1w obj.name=Loose Pip 1w
+prop pip1 on.set=message||Six of six. Somewhere a painter puts down his brush, satisfied.
+clear at 52.6 43.6 r=1.6
+push at 52.6 43.6 ground yaw=74
+call lg_box y=0.21 w=0.44 h=0.44 d=0.44 al=pip2
+call lg_pv2 y=0.21 z=-0.23 s=0.11 d=0.09 t=0.03 al=pip2w
+pop
+call lg_paint al=pip2 c=#b3372f
+call lg_paint al=pip2w c=#f4f1e6
+prop pip2 obj.name=Loose Pip 2
+prop pip2 col.mode=box
+prop pip2 collect.set=Pips
+prop pip2 on.use=hide|Loose Pip 2w
+prop pip2w obj.name=Loose Pip 2w
+prop pip2 on.set=message||Six of six. Somewhere a painter puts down his brush, satisfied.
+clear at -42 -45.4 r=1.6
+push at -42 -45.4 ground yaw=111
+call lg_box y=0.21 w=0.44 h=0.44 d=0.44 al=pip3
+call lg_pv3 y=0.21 z=-0.23 s=0.11 d=0.09 t=0.03 al=pip3w
+pop
+call lg_paint al=pip3 c=#b3372f
+call lg_paint al=pip3w c=#f4f1e6
+prop pip3 obj.name=Loose Pip 3
+prop pip3 col.mode=box
+prop pip3 collect.set=Pips
+prop pip3 on.use=hide|Loose Pip 3w
+prop pip3w obj.name=Loose Pip 3w
+prop pip3 on.set=message||Six of six. Somewhere a painter puts down his brush, satisfied.
+clear at 59.6 -1.6 r=1.6
+push at 59.6 -1.6 ground yaw=148
+call lg_box y=0.21 w=0.44 h=0.44 d=0.44 al=pip4
+call lg_pv4 y=0.21 z=-0.23 s=0.11 d=0.09 t=0.03 al=pip4w
+pop
+call lg_paint al=pip4 c=#b3372f
+call lg_paint al=pip4w c=#f4f1e6
+prop pip4 obj.name=Loose Pip 4
+prop pip4 col.mode=box
+prop pip4 collect.set=Pips
+prop pip4 on.use=hide|Loose Pip 4w
+prop pip4w obj.name=Loose Pip 4w
+prop pip4 on.set=message||Six of six. Somewhere a painter puts down his brush, satisfied.
+clear at -6.5 61 r=1.6
+push at -6.5 61 ground yaw=185
+call lg_box y=0.21 w=0.44 h=0.44 d=0.44 al=pip5
+call lg_pv5 y=0.21 z=-0.23 s=0.11 d=0.09 t=0.03 al=pip5w
+pop
+call lg_paint al=pip5 c=#b3372f
+call lg_paint al=pip5w c=#f4f1e6
+prop pip5 obj.name=Loose Pip 5
+prop pip5 col.mode=box
+prop pip5 collect.set=Pips
+prop pip5 on.use=hide|Loose Pip 5w
+prop pip5w obj.name=Loose Pip 5w
+prop pip5 on.set=message||Six of six. Somewhere a painter puts down his brush, satisfied.
+clear at 27 -51.6 r=1.6
+push at 27 -51.6 ground yaw=222
+call lg_box y=0.21 w=0.44 h=0.44 d=0.44 al=pip6
+call lg_pv6 y=0.21 z=-0.23 s=0.11 d=0.09 t=0.03 al=pip6w
+pop
+call lg_paint al=pip6 c=#b3372f
+call lg_paint al=pip6w c=#f4f1e6
+prop pip6 obj.name=Loose Pip 6
+prop pip6 col.mode=box
+prop pip6 collect.set=Pips
+prop pip6 on.use=hide|Loose Pip 6w
+prop pip6w obj.name=Loose Pip 6w
+prop pip6 on.set=message||Six of six. Somewhere a painter puts down his brush, satisfied.
+clear at -9.6 -47.4 r=1.6
+place Loot_ChestSmall stakes at -9.6 -47.4 ground sit yaw=160
+prop stakes note.title=The Stakes
+prop stakes loot.refill=0
+quest2 title=Six Loose Pips
+quest2 intro=Six small red dice rolled away while the big one was being painted. The sign by the arch knows where they like to hide.
+step2 read|The Six Pips|1|Read the sign about the loose pips, beside the arch on the beach
+step2 set|Pips|6|Pick up the six small red dice: at Lost Property, the lookout, the chess table, the last domino, the workshop and the hens
+quest2 done=All six are home. Roll again some time.
+quest2 reward=Placeable_TikiPole_Feet*1;Scrap*6
+quest3 title=The Stakes
+quest3 intro=No game without a stake. The little chest by the arch is empty, and it looks as if it minds.
+step3 bring|Pineapple@The Stakes|3|Put three pineapples in the little chest by the arch
+step3 bring|Watermelon@The Stakes|2|Then two watermelons, for the winner
+quest3 done=The stakes are on the table. The chest keeps its side of the bargain: the house pays before you have even won.
+quest3 reward=Rope*6;Plastic*10;Cooked_Mackerel*2
 save Opening Move

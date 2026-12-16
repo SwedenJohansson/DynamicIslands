@@ -8,6 +8,7 @@ include lib_areas
 include lib_features
 include lib_raft2
 include lib_lg
+include lib_sea
 include lib_sunken
 include lib_huts
 new
@@ -581,7 +582,7 @@ prop prize obj.name=prize
 prop prize beh.hidden=1
 prop prize note.title=The Prize Box
 prop prize loot.refill=0
-loot prize story:lgpiece04*1;TitaniumOre*2;ExplosiveGoo*4;MetalIngot*6;CopperIngot*4;Cooked_GenericMeat*2
+loot prize story:lgpiece04*1;Glass*6;Hinge*3;MetalIngot*6;CopperIngot*4;Cooked_GenericMeat*2
 place Note_Board - at 5.6 -44.6 ground sit yaw=200
 # --- the straw men: their row before the porch, their homes, the places they may stand -------------------------------------
 place Placeable_Scarecrow_Advanced straw1 at -5.0 -41.5 ground sit yaw=270
@@ -1399,7 +1400,7 @@ prop sunkdoor beh.moveTime=2
 prop sunkdoor beh.moveMode=switch
 prop sunkdoor if.use=state|sunkdoor|closed
 prop sunkdoor on.use=sound||event:/raft/door/door_squeal\nopen|sunkdoor
-loot sunkchest Scrap*4;Glass*3;TitaniumOre*1;CopperOre*3
+loot sunkchest Scrap*4;Glass*3;Bolt*2;CopperOre*3
 place SeaVine3_klump - at 61 -13 ground yaw=20 scale=0.8
 place SeaVine3_klump - at 71 -3 ground yaw=110 scale=0.7
 place SeaVine3_klump - at 70.5 -14 ground yaw=200 scale=0.9
@@ -1427,7 +1428,7 @@ place Loot_Chest ratchest at -10.4 58.6 h=3.02 yaw=300
 prop ratsA creature.count=2
 prop ratchest note.title=The Rats' Share
 prop ratchest loot.refill=0
-loot ratchest TitaniumOre*2;ExplosiveGoo*3;Leather*3;Hat_Pirate*1
+loot ratchest MetalIngot*4;Bolt*3;Leather*3;Rope*4
 place Note_Sign ratsign at -25.4 66 ground sit yaw=140
 # --- up on the hill and off the paths: the line home, the straw field, a camp that is still warm ---------------------------
 place ZiplinePath_Landmark hushline at -5 37.6 h=15
@@ -1581,4 +1582,53 @@ call lg_paint al=post c=#3a2f25
 call lg_paint al=hobdoor c=#6b5136
 call lg_paint al=birdseat c=#6b4a2c
 call lg_paint al=meetstep c=#5a4632
+call shallows x=0 z=0 r=110 deep=9 n=2 seed=4100
+# --- side quests: the torn rules; rats in the cellar ---
+clear at 4.6 -46 r=1.4
+place "Box Small" - at 4.6 -46 ground sit yaw=28
+push at 4.6 -46 ground yaw=41
+call lg_box y=0.96 w=0.36 h=0.04 d=0.46 al=torn1
+pop
+call lg_paint al=torn1 c=#f2ecd8
+prop torn1 obj.name=Torn Rule 1
+prop torn1 col.mode=box
+prop torn1 collect.set=Rules
+clear at -37.6 -6.4 r=1.4
+place "Box Small" - at -37.6 -6.4 ground sit yaw=56
+push at -37.6 -6.4 ground yaw=82
+call lg_box y=0.96 w=0.36 h=0.04 d=0.46 al=torn2
+pop
+call lg_paint al=torn2 c=#f2ecd8
+prop torn2 obj.name=Torn Rule 2
+prop torn2 col.mode=box
+prop torn2 collect.set=Rules
+clear at 41.2 24.2 r=1.4
+place "Box Small" - at 41.2 24.2 ground sit yaw=84
+push at 41.2 24.2 ground yaw=123
+call lg_box y=0.96 w=0.36 h=0.04 d=0.46 al=torn3
+pop
+call lg_paint al=torn3 c=#f2ecd8
+prop torn3 obj.name=Torn Rule 3
+prop torn3 col.mode=box
+prop torn3 collect.set=Rules
+clear at -8.6 53 r=1.4
+place "Box Small" - at -8.6 53 ground sit yaw=112
+push at -8.6 53 ground yaw=164
+call lg_box y=0.86 w=0.36 h=0.04 d=0.46 al=torn4
+pop
+call lg_paint al=torn4 c=#f2ecd8
+prop torn4 obj.name=Torn Rule 4
+prop torn4 col.mode=box
+prop torn4 collect.set=Rules
+prop torn1 on.set=journal|The Last Rules|7. Whoever is found last becomes the Counter next time.\\n8. If nobody finds you, you must come out by yourself before dark. This is the most important rule. T. Quill has broken it once and will not say where he was.\nmessage||The four pieces fit together. Two more rules. They are in your questbook.
+quest2 title=The Torn Rules
+quest2 intro=The rules on the porch stop at six. The bottom of the sheet has been torn off, in four pieces.
+step2 set|Rules|4|Find the four torn pieces, each on a small box: by the porch, among the mangroves, in the straw field and up on the hill
+quest2 done=Eight rules. The last one is in a different hand, and underlined twice.
+quest2 reward=Cooked_Salmon*2;Rope*4
+quest3 title=Not Playing
+quest3 intro=Something in the cellar under the village scratches when nobody is hiding there.
+step3 kill|Rat|2|Drive the two rats out of the rat cellar
+quest3 done=Quiet. Now the only things that move in the dark are the ones that are supposed to.
+quest3 reward=Leather*2;Bolt*2
 save Hush

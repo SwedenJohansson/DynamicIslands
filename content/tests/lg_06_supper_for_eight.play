@@ -1,0 +1,202 @@
+# The Long Game 6, Supper for Eight: every quest step, each lie and its answer, the wrong answers, the way under the house, both side quests.
+island Supper for Eight
+offset -0.1416 -1.6398
+expect step 0
+expect title Supper for Eight
+expect hidden The Great Marvello
+expect hidden Hedda Thinking
+expect hidden Hedda Smiling
+expect hidden feast
+expect hidden bird8
+expect hidden pagedesk2
+read Supper at Eight
+expect step 1
+# the avenue, the front door, the hall
+walk 0 -84 to 0 -72 to 0 -66 to 0 -60 to 0 -50 to 0 -40 to 0 -30 to 0 -22
+walk 0 -22 to 0 -14 to 0 -9 to 0 -6 to 0 -2 h=10
+# the big stairs, the cellar stairs, the attic ladder
+walk 2.4 4.2 to 3.4 4.2 to 3.4 6.5 to 2.9 6.5 to -2.35 6.5 h=13.8 below=11
+# the lake tunnel is barred until the bottle opens it
+walk -19 42.5 to -16 35.5 blocked
+walk -5.5 4.2 to -6.3 4.2 to -9 4.2 to -12.6 4.2 h=5.7 below=11
+climb -12.6 3.42
+# nobody owns up before their lie is found out
+use sideboard
+expect message The sideboard
+use clock
+expect message It is wound and ready
+use envelope
+expect message makes the first of them confess
+use Hedda Marsh pick 1
+wait 1
+expect step 2
+read The Captain's Log
+expect step 3
+use pagedesk
+expect message A sheet of glass
+use Gus Harrow pick 1
+use Gus Harrow pick 2
+expect message Slept like a stone
+expect hidden scrapharrow
+# the bed nobody slept in
+use choc
+use Gus Harrow pick 2
+wait 1
+expect shown scrapharrow
+use envelope
+wait 1
+expect shown scrapottoline
+# the rose garden nobody walked into
+use Alphonse Bisque pick 1
+use Alphonse Bisque pick 2
+expect hidden scrapbisque
+use rosegate
+expect hidden web
+expect hidden rosegate
+use Alphonse Bisque pick 2
+wait 1
+expect shown scrapbisque
+# the full jugs
+use Ione Fairweather pick 1
+use Ione Fairweather pick 2
+expect hidden scrapfairweather
+use jugs
+use Ione Fairweather pick 2
+wait 1
+expect shown scrapfairweather
+# the twins, who cannot both be right
+use Pim Dray pick 1
+use Pim Dray pick 2
+expect message What do THEY say
+expect hidden scrapdrays
+use Posy Dray pick 1
+use Posy Dray pick 2
+wait 1
+expect shown scrapdrays
+# the cupboard: two knocks, then the door
+use cabdoor
+use cabdoor
+expect hidden The Great Marvello
+use cabdoor
+wait 1
+expect shown The Great Marvello
+use The Great Marvello pick 1
+use The Great Marvello pick 2
+expect hidden scrapmarvello
+use watch
+use The Great Marvello pick 2
+wait 1
+expect shown scrapmarvello
+expect step 3
+# the writer's own alibi
+use Hedda Marsh pick 2
+expect hidden scraphedda
+use hatbox
+use Hedda Marsh pick 2
+wait 1
+expect shown scraphedda
+expect step 4
+use pagedesk
+wait 1
+expect step 5
+expect shown Hedda Thinking
+expect hidden Hedda Marsh
+use Hedda Thinking pick 1
+expect step 5
+use Hedda Thinking pick 2
+expect step 5
+use Hedda Thinking pick 3
+wait 1
+expect step 6
+# supper: a goat home, two fish, two potatoes
+expect animals Goat 4
+walk 34 -9 to 37 -9 to 39 -9 to 43 -9
+give Raw_Potato 2
+tame Goat to 43 -9
+expect step 7
+fish Raw_Pomfret 2
+expect step 8
+craft Cooked_Potato 2
+expect step 9
+use sideboard
+wait 1
+expect shown feast
+expect step 10
+use clock
+wait 22
+expect step 11
+expect shown bird8
+expect hidden Gus Harrow
+expect shown Gus at Supper
+# the cellar: the rack is shut until the clean bottle is tipped
+walk -10.4 9 to -10.2 11.5 to -10.2 14.5 below=8 blocked
+zone The Wine Cellar
+expect step 12
+use bottle1
+expect message The label says: 1st
+expect step 12
+use cleanbottle
+wait 5
+expect step 13
+walk -10.4 9 to -10.2 11.5 to -10.2 14.5 to -10.6 20 to -11 25 h=5.7 below=8
+walk -11 25 to -13 29 to -15 33 to -16.5 37 to -18 41 below=8
+open The Eighth Guest's Box
+wait 1
+expect step 14
+expect shown pagedesk2
+use pagedesk2
+wait 1
+expect step 15
+use Hedda Smiling
+wait 1
+expect done
+expect shown corner8
+# the side quest of the five spoons
+expect step 0 quest=2
+expect title The Spoon Count quest=2
+read The Spoon Count
+expect step 1 quest=2
+use Spoon 1
+use Spoon 2
+use Spoon 3
+use Spoon 4
+use Spoon 5
+wait 1
+expect done quest=2
+# the side quest of the blanket
+expect step 0 quest=3
+expect title A Blanket for Number Eight quest=3
+give Wool 4
+hand The Blanket Box
+wait 1
+expect done quest=3
+# the rest of the island: every chest, every note
+open The Pantry Box
+open Mrs. Marsh's Preserves
+open Book Forty-One
+open Under the Roses
+open The Root Cellar
+open In the barn
+open The Beekeeper's Tin
+open Mr. Harrow's Strongbox
+open Both Rods
+open The First Boat
+open Sunken barrel
+open The Caravan That Went Out For Fish
+read Plan of the House
+read Bisque's Menu
+read To the Maid
+read The Treaty
+read The Room at the End
+read Book Forty, Last Chapter
+read The Cellar Book
+read The Watering Book
+read The Rose Garden
+read Dray and Dray
+read Goats
+read For the Victims
+read The Bees
+read Harrow's Claim
+read Who Has the Boat
+read Field Notes
+read I Ate the Soup

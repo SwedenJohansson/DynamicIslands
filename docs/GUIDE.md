@@ -813,9 +813,10 @@ planks, plastic) and Raft's **dirt spots** (the mounds its big islands have; pla
 They work for the player as on Raft's own islands: picked, or cut with the axe, they give Raft's items and come back
 after the island's regrow days, the same for every player and after a reload. Raft has no date palm: desert islands
 get Raft's palms and acacias. Those from Raft's story islands (banana and Tangaroa trees, acacias, strawberries,
-mushrooms, the finds on land) load with their island's scene the first time they are wanted. **Honey**: Raft has no wild hives
-(its honey comes from the beehives players build), so "Loot & chests" has a **Wild beehive** - Raft's beehive holding
-three honeycombs, refilling after the island's regrow days like any chest.
+mushrooms, the finds on land) load with their island's scene the first time they are wanted. **Honey**: Raft's own
+wild hive, as it sits on Balboa, Caravan Town and the small evergreen and desert islands (nowhere else in Raft), is among the
+things to gather. "Loot & chests" also has a **Wild beehive** in the look of the one players build: a container with three
+honeycombs, refilling after the island's regrow days like any chest.
 
 **Raft's story pieces that use the player's quest tools.** Balboa's **ChoppableVines** come ready to cut: a player
 with Raft's **machete** cuts them away (without one they are told they need it), and keeps the machete for the next

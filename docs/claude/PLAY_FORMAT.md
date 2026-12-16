@@ -60,6 +60,7 @@ expect message isn't whole
 | `read` | `<title>` | Reads the note whose title contains the text, any case (or the note of a chest). |
 | `open` | `<title>` | Opens the chest whose note title is the text (`ScOpenChest`). |
 | `reach` | `<title>` | That chest is within 2.5 m of the player's eye with nothing solid between (`ScReach`; a slain creature's loose body does not count). The player is not moved. |
+| `hand` | `<receiver>` | Hands what the player carries to the receiver of a `bring` step (a chest title; `give` the items first). An islander takes them at `use <name>` instead. |
 | `openat` | `<x> <z>` | Opens the nearest chest; it must be within 4 m of the point. |
 | `use` | `<name> [at <x> <z>] [stay]` | Fires `use` on the object (`Behaviours.Fire`). `at x z`: the shown piece of that name with a use of its own nearest to x z, 3 m at most (several pieces can share a name; `ScObjNear`). The player is put next to it (`ScUse`); with `stay`, used from where they stand (a lift carries them). A survivor cage is opened as a player's E opens it (`SurvivorCage.Use`); an islander is talked to and a collectible (`collect.set`) is claimed as E does. |
 | `use ... pick` | `<islander> pick <n>` | Talks to the islander (the player put next to it) and picks answer n (1-3) of its dialogue as a click does: passes when the dialogue opened, closed with that answer and `Islanders.Talked` ran, so its `on.choice<n>` effects (`show`, `message`...) are checked in the same play (a `CITalk` after the play cannot be: the next play spawns the island again). |
@@ -71,6 +72,7 @@ expect message isn't whole
 | `kill` | `<label>` | Waits up to 15 s for the island's animals of that label, then defeats all of them (`ScKill`), the player moved to each, and puts the player back where it stood. |
 | `catch` | `<label> [n]` | Catches n (default 1) of the island's own spawner animals (`ScCarryHome`). |
 | `craft` / `fish` | `<Item> [n]` | The player made it (crafted or cooked) / caught it with the rod: the item in the bag and the quest told (`QuestSteps.Made` / `Caught`). It counts only while that step is the current one, as in play. No machine or rod is used: check by hand that the island has a grill in reach or tells the player to bring one. |
+| `gather` | `<Item> [n]` | Picks up the island's own pickups that give the item, nearest first, the player moved to each, with Raft's own hand pickup until n came into the bag (a `gather` step counts as in play). Passes when n came. |
 | `tame` | `<spot or animal> to <x> <z>` | Feeds one of the island's animals by hand (the food held within 3 m) and walks to x z a few steps at a time with it following, until it is in its pen. The `tame` quest step must be the current one. |
 | `plan` | `<plan name>` or `end` | Clean story slate (`PlanCleanSlate`), then the world gets the plan (`ScSetPlan`); `end` puts the world's story back to Raft's. |
 | `note` | `<Raft story island>` | Reads Raft's note that gives that island's frequency (`PlayNote`). |

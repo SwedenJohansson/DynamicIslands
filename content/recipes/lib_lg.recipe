@@ -341,3 +341,24 @@ call lg_disc y=0.12 d=0.2 t={$w-0.1} tilt=90 yaw=90 al=$al
 pop
 next
 end
+#
+# wildhive: Raft's own wild beehive (gives honeycomb) up the trunk of a big tree of its own at x z, with its bees round it.
+# d: how far from the tree's middle it hangs; h: its height over the ground; yaw: the side of the trunk it hangs on
+macro wildhive x=0 z=0 yaw=0 tree=PineTree_Big1_LodGroup d=0.45 h=2.2 bees=1
+place $tree - at $x $z ground sit yaw=$yaw
+push at $x $z yaw=$yaw ground
+place Pickup_Landmark_Beehive - at 0 $d y=$h
+pop
+for hivebee 1 $bees
+place Creature_BugSwarm_Bee hivebees at $x $z ground y=1
+next
+end
+#
+# nest: a bird's nest at x z (al; y over the ground) that can be robbed once: items, message
+macro nest x=0 z=0 y=0.05 al=nest items=Feather*2;Egg*1 msg="Two feathers and an egg that nobody is sitting on."
+place Bird_Nest $al at $x $z ground y=$y
+prop $al obj.name=$al
+prop $al col.mode=box
+prop $al beh.use=Search the nest
+prop $al on.use=give||$items\nmessage||$msg\nhide|
+end

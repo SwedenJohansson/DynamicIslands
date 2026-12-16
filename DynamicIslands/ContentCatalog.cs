@@ -113,8 +113,8 @@ namespace DynamicIslands.Editor
 			new[] { LootPrefix + "Box", "VG_DecorationPrefabBase_WoodenBoxes_ShortSquare Variant", "Wooden box" },
 			new[] { LootPrefix + "Barrel", "TP_Moontown_Barrel01", "Barrel" },
 			new[] { LootPrefix + "SunkenBarrel", "Reef_Barrel1", "Sunken barrel" },
-			// (honey on islands, the user 2026-10-05: Raft has no wild hive - its honey comes from the player's own beehives -
-			// so a wild one is a container of honeycomb in Raft's beehive, refilling after the island's regrow days)
+			// (honey on islands, the user 2026-10-05: a container of honeycomb in the look of the beehive players build,
+			// refilling after the island's regrow days. Raft's own wild hive is Pickup_Landmark_Beehive, Balboa and Caravan Town)
 			new[] { WildHive, "Placeable_BeeHive", "Wild beehive" },
 		};
 
