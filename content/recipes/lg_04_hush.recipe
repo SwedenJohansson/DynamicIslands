@@ -1,4 +1,4 @@
-# Hush (12-16): The Long Game, island 4 of 19. HORROR: hide and seek in the fog. Six dolls hide in an empty village on posts, a
+# Hush (12-16): The Long Game, island 4 of 14. HORROR: hide and seek in the fog. Six dolls hide in an empty village on posts, a
 # drowned house, a black mangrove and the root cellars; five straw men walk whenever nobody looks at them (beh.stalk), and the giant
 # one on the hill, the Counter, turns a little more towards you for every doll you find. Landmark: the Counter on his hill.
 # Safe and always lit: the Counting Porch (0,-50), the square (0,-8), and a lamp before the mangrove, the cellar and the hill.
@@ -1435,6 +1435,10 @@ place ZiplinePath_Landmark hushline at -5 37.6 h=15
 zipfrom hushline -5 37.6 ground
 zipto hushline -7.6 3
 prop hushline obj.name=hushline
+place Loot_ChestSmall lend4 at -7.6 38.6 ground sit yaw=200
+loot lend4 ZiplineTool*1
+prop lend4 note.title=Hooks for a Line
+prop lend4 loot.refill=1
 place Note_Sign linenote at -7.2 39.4 ground sit yaw=30
 call hw_note x=6.2 z=50.6 yaw=250 al=counternote
 place Loot_Crate - at -5.4 55.4 ground sit
@@ -1550,7 +1554,7 @@ note counternote About the Counter | He is the oldest. Each family gave a coat w
 note fieldnote Spares | Straw men, second class. Cheerful. Not allowed to play.\n\nWe made one too jolly once. It frightened people much more.
 note campnote A Page, Not Signed | I finally played it.\n\nHe told me once there was a board I was not to open until I was older than he was when he made it. I counted on my fingers last week, and I am.\n\nI hated it. I loved it. I ran so fast that I left a shoe on the hill.\n\nWhoever you are, one island behind me: the fire should still be warm. Do not let him win by being sad.
 note lastnote For Whoever Dared | You ran. Good. Everybody does. The brave ones are the ones who went back for Hob.\n\nI bought this game from the village for a barrel of nails, and put it away again the same week. Wren was seven. She asked me what the straw men were counting TO.\n\nIt is too frightening for a child, and I will tell you why. It is not the straw men. It is that you call and call, and somebody does not come out.\n\nPlay it when you are older than I was. - B. Quill\n\n(Below, in new chalk:) There were SIX in the game. Count the bench.
-story lgpiece04|Straw Man|Placeable_Scarecrow_Advanced|The game piece of Hush, the fourth of Barnaby Quill's fifteen boards. Keep it where you can see it.
+story lgpiece04|Straw Man|Placeable_Scarecrow_Advanced|The game piece of Hush, the fourth of Barnaby Quill's ten boards. Keep it where you can see it.
 info title=Hush
 info author=Custom Islands
 info description=An empty village on posts, a fog that keeps its distance, and a game of hide and seek that was never finished. Look at the straw men. Keep looking.
@@ -1585,6 +1589,7 @@ call lg_paint al=meetstep c=#5a4632
 call shallows x=0 z=0 r=110 deep=9 n=2 seed=4100
 # --- side quests: the torn rules; rats in the cellar ---
 clear at 4.6 -46 r=1.4
+brush smooth at 4.6 -46 r=3 s=20 frames=300
 place "Box Small" - at 4.6 -46 ground sit yaw=28
 push at 4.6 -46 ground yaw=41
 call lg_box y=0.96 w=0.36 h=0.04 d=0.46 al=torn1
@@ -1594,6 +1599,7 @@ prop torn1 obj.name=Torn Rule 1
 prop torn1 col.mode=box
 prop torn1 collect.set=Rules
 clear at -37.6 -6.4 r=1.4
+brush smooth at -37.6 -6.4 r=3 s=20 frames=300
 place "Box Small" - at -37.6 -6.4 ground sit yaw=56
 push at -37.6 -6.4 ground yaw=82
 call lg_box y=0.96 w=0.36 h=0.04 d=0.46 al=torn2
@@ -1603,6 +1609,7 @@ prop torn2 obj.name=Torn Rule 2
 prop torn2 col.mode=box
 prop torn2 collect.set=Rules
 clear at 41.2 24.2 r=1.4
+brush smooth at 41.2 24.2 r=3 s=20 frames=300
 place "Box Small" - at 41.2 24.2 ground sit yaw=84
 push at 41.2 24.2 ground yaw=123
 call lg_box y=0.96 w=0.36 h=0.04 d=0.46 al=torn3
@@ -1612,6 +1619,7 @@ prop torn3 obj.name=Torn Rule 3
 prop torn3 col.mode=box
 prop torn3 collect.set=Rules
 clear at -8.6 53 r=1.4
+brush smooth at -8.6 53 r=3 s=20 frames=300
 place "Box Small" - at -8.6 53 ground sit yaw=112
 push at -8.6 53 ground yaw=164
 call lg_box y=0.86 w=0.36 h=0.04 d=0.46 al=torn4

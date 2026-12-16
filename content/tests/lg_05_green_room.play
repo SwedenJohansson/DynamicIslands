@@ -56,11 +56,13 @@ climb -34 -33.25
 read Act Two: The Kitchen
 expect step 7
 zipride -31.4 -27.4 25
+wait 1
+expect step 8
 # the calls: a wrong one starts them again
 expect shown calldoor
 use bell0
 wait 2
-expect step 7
+expect step 8
 use bell1
 wait 1
 use bell3
@@ -69,10 +71,10 @@ use bell0
 wait 1
 use bell2
 wait 4
-expect step 8
+expect step 9
 open Costume Trunk: The Kitchen
 expect item Hat_Chef 1
-expect step 9
+expect step 10
 use rope2
 expect message Rope 2 is the Cook's
 unwear Hat_Pirate
@@ -82,7 +84,7 @@ wait 9
 # the soup: boot first is wrong
 use set2 at -3.5 9
 wait 2
-expect step 9
+expect step 10
 use set2 at -6 11
 wait 1
 use set2 at -3.5 9
@@ -91,29 +93,29 @@ use set2 at 3.5 9
 wait 1
 use set2 at 6 11
 wait 10
-expect step 10
-read Act Three: The Town Hall
 expect step 11
+read Act Three: The Town Hall
+expect step 12
 # up the knife
 walk 48 -20.5 to 48 -18 to 48 -12 to 48 -6.5
 at 45 -1
 reach Costume Trunk: The Town Hall
 open Costume Trunk: The Town Hall
 expect item Hat_Mayor 1
-expect step 12
+expect step 13
 unwear Hat_Chef
 wear Hat_Mayor
 use rope3
 wait 9
 use set3 at -7 9.5
 wait 1
-expect step 12
+expect step 13
 use set3 at -5.2 8.6
 wait 1
-expect step 12
+expect step 13
 use set3 at 5.2 8.6
 wait 8
-expect step 13
+expect step 14
 # the cross, the trap
 expect shown trapdoor
 zone drop
@@ -122,7 +124,7 @@ expect hidden trapdoor
 expect shown flaps
 at 0 14.5 h=1.2
 zone Under the Stage
-expect step 14
+expect step 15
 walk 0 14.5 to 0 17 to 0 19 to 0 21 to 0 24 to 0 28 to 0 33 to 0 38 below=4
 open The Props Master's Chest
 expect item Blueprint_Machete 1
@@ -130,7 +132,7 @@ expect item Blueprint_BiofuelExtractor 1
 expect item Blueprint_Fueltank 1
 expect item Blueprint_Pipe_Fuel 1
 expect story lgpiece05 1
-expect step 15
+expect step 16
 read From the Props Master
 # the star lift down, and up for the bow
 walk 0 33 to 0 24 to 0 19 to 0 16.4 to 4.5 15 below=4
@@ -142,7 +144,7 @@ expect height 2.0
 use starlift at 8.8 16.7 stay
 wait 6
 expect height 6.1
-expect step 16
+expect step 17
 wait 6
 expect shown Florian Bows
 expect hidden Florian

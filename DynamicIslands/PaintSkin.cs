@@ -41,6 +41,29 @@ namespace DynamicIslands
 			return m;
 		}
 
+		/// <summary>See-through glass, ice or water in a colour: strength 0.05 (a hint) to 0.95 (nearly solid). Sprites/Default is
+		/// the one see-through shader every build of the game carries; it takes no light, so keep it faint in dark places.</summary>
+		static Material GlassOf(Color c, float strength)
+		{
+			c.a = Mathf.Clamp(strength, 0.05f, 0.95f);
+			string key = ColorUtility.ToHtmlStringRGBA(c) + "~";
+			Material m;
+			if (made.TryGetValue(key, out m) && m != null) return m;
+			Shader shader = Shader.Find("Sprites/Default") ?? Shader.Find("UI/Default");
+			if (shader == null) return null;
+			m = new Material(shader) { name = "CI glass " + key, color = c, mainTexture = Texture2D.whiteTexture, hideFlags = HideFlags.DontUnloadUnusedAsset, renderQueue = 3000 };
+			made[key] = m;
+			return m;
+		}
+
+		/// <summary>Turns every solid part of root into glass of a colour; the tint's strength is how much it hides.</summary>
+		public static int Glaze(GameObject root, Color c, float strength)
+		{
+			int done = root != null ? Put(root, GlassOf(c, strength)) : 0;
+			if (done > 0) foreach (Renderer r in root.GetComponentsInChildren<MeshRenderer>(true)) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+			return done;
+		}
+
 		/// <summary>A nearly white texture with soft brush strokes: hand paint, not plastic.</summary>
 		static Texture2D Brushed()
 		{
@@ -63,7 +86,11 @@ namespace DynamicIslands
 		/// <summary>Paints every solid part of root. Returns how many renderers took it.</summary>
 		public static int Apply(GameObject root, Color c, bool glow)
 		{
-			Material m = root != null ? Of(c, glow) : null;
+			return root != null ? Put(root, Of(c, glow)) : 0;
+		}
+
+		static int Put(GameObject root, Material m)
+		{
 			if (m == null) return 0;
 			Kept kept = root.GetComponent<Kept>() ?? root.AddComponent<Kept>();
 			bool first = kept.Was.Count == 0;

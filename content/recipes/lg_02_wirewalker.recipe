@@ -1,4 +1,4 @@
-# Wirewalker (12-16): The Long Game, island 2 of 19. Three striped sea stacks round a lagoon that serves as circus ring and
+# Wirewalker (12-16): The Long Game, island 2 of 14. Three striped sea stacks round a lagoon that serves as circus ring and
 # net; the wirewalker has run off to bake bread, so you rig the three lines and do the act, for an audience of straw dolls.
 # Landmark: the three stacks with their banded tents. Gives the Zipline Tool and Base early, to use on every later island.
 # Stacks: Ladder Stack (-40,14) top 28, Bird Stack (6,48) top 23, Cannon Stack (46,6) top 17; the ring tent at (0,-40) h 4.
@@ -587,7 +587,7 @@ prop kit note.title=The Wirewalker's Kit
 prop kit loot.refill=0
 prop kit if.open=quest|3
 prop kit else.open=message||Old Bim clears his throat. That is the wirewalker's kit, and nobody opens it without a word to him first.
-loot kit ZiplineTool*2;story:lg2hook*1;Cooked_Potato*2;Rope*2
+loot kit ZiplineTool*1;story:lg2hook*1;Cooked_Potato*2;Rope*2
 place Note_Board cancelled at 4.6 -28.6 ground sit yaw=180
 place Note_Sign dollnote at -8.2 -40 h=4 sit yaw=90
 # --- Old Bim's swaps: three stands, the caravans, crates -------------------------------------------------------------------
@@ -1172,7 +1172,7 @@ prop hatchest obj.name=hatchest
 prop hatchest beh.hidden=1
 prop hatchest note.title=The Top Hat
 prop hatchest loot.refill=0
-loot hatchest story:lgpiece02*1;Blueprint_ZiplineTool*1;Blueprint_ZiplineBase*1
+loot hatchest story:lgpiece02*1;Blueprint_Recycler*1;CircuitBoard*1
 place Note_Paper bread at 1.5 -41.5 h=4.5 drop
 place Camera_Point sf0 at -70 -10 h=30
 prop sf0 cam.path=showfly
@@ -1365,7 +1365,7 @@ note fleanote Flea Circus | PLEASE KEEP QUIET DURING THE TRAPEZE.\n\nThe managem
 note wirenote Practice Wire | HEIGHT: one knee.\nFALLS: 1 204.\nINJURIES: one, to my pride.\n\nEverything I can do up there I did down here first, badly, with my shoes on. - F. Loop
 note bread Gone Baking | To whoever did my act:\n\nThank you. I watched from the boat. You kept your feet together on the second line, which is more than I ever did.\n\nPeople think I was brave up there. I was not. I was brave the morning I climbed down.\n\nThe hat is yours, and so is the craft of the line. It hangs anywhere there is a high place and a low one. Take the tool with you. You will want it again.\n\nBREAD: flour, water, salt, and more time than you think.\n\n- Fenna Loop, baker
 story lg2hook|Snap Hook|ZiplineTool|A steel hook with a spring lip. Every line of the Wirewalker's act hangs from one.
-story lgpiece02|Top Hat|Placeable_WorldGlobe|The game piece of Wirewalker, the second of Barnaby Quill's fifteen boards. The last board wants them all.
+story lgpiece02|Top Hat|Placeable_WorldGlobe|The game piece of Wirewalker, the second of Barnaby Quill's ten boards. The last board wants them all.
 info title=Wirewalker
 info author=Custom Islands
 info description=Three striped rocks round a lagoon, a circus tent, and an audience that has waited nineteen years for the wirewalker. She is not coming. You are.
@@ -1375,7 +1375,7 @@ quest intro=A striped circus tent stands beside the lagoon, and all the seats ar
 step reach|The Ring|1|Walk into the big red and white circus tent by the lagoon
 step read|Show Cancelled|1|Read the poster on the board in front of the tent
 step talk|Old Bim|1|Talk to Old Bim in the tent
-step open|The Wirewalker's Kit|1|Open the wirewalker's chest in the ring: the zipline tool and the first snap hook are in it
+step open|The Wirewalker's Kit|1|Open the wirewalker's chest in the ring: the first snap hook is in it, and a spare zipline tool
 step reach|Top of the Long Ladder|1|Cross the plank bridge and climb the red tower's ladder to the top of the Ladder Stack
 step signal|balanced|1|Carry the three bags of sand on the stack's top to the scales (the white bag is only feathers)
 step signal|rigged1|1|Hook the line on the winch behind the tent up here, and wind it up

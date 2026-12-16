@@ -43,7 +43,7 @@ namespace DynamicIslands.Editor
 			public readonly Dictionary<int, List<string>> SkippedSteps = new Dictionary<int, List<string>>();
 			public readonly HashSet<string> Zones = new HashSet<string>(StringComparer.OrdinalIgnoreCase), Signals = new HashSet<string>(StringComparer.OrdinalIgnoreCase),
 				Notes = new HashSet<string>(StringComparer.OrdinalIgnoreCase), Chests = new HashSet<string>(StringComparer.OrdinalIgnoreCase),
-				Counters = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+				Counters = new HashSet<string>(StringComparer.OrdinalIgnoreCase), Names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 			public readonly Dictionary<string, int> Creatures = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
 			public readonly HashSet<string> CreaturesComeBack = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 			public int NoteCount, ChestCount, RaftCrates, Objects;
@@ -111,6 +111,7 @@ namespace DynamicIslands.Editor
 				IDictionary<string, string> p = o.Props ?? new Dictionary<string, string>();
 				// (names as a step compares them: cleaned and trimmed - QuestTracker.Matches; "Gate " was a false Problem)
 				if (o.Name == ContentCatalog.TriggerZone) { string z = IslandQuest.Clean(ObjectProps.Get(p, ObjectProps.ZoneId)); if (z.Length > 0) x.Zones.Add(z); }
+				string named = IslandQuest.Clean(ObjectProps.Get(p, BehaviourProps.Name)); if (named.Length > 0) x.Names.Add(named);
 				PlayerFeatures.AddFacts(x.Player, o.Name, p);
 				QuestSteps.AddFacts(x.Steps, o.Name, p);
 				if (ObjectProps.IsNote(o.Name, p))
@@ -1179,7 +1180,7 @@ namespace DynamicIslands.Editor
 						bool stepWarn;
 						string step = QuestSteps.StepProblem(f.Steps, st.Type, st.Target, st.Count, out stepWarn);
 						if (step != null) c.Add(i, stepWarn ? Level.Warning : Level.Problem, head + ": " + step + tail, fix);
-						string world = QuestWaitSteps.StepProblem(f.Zones, f.Counters, st.Type, st.Target, st.Count);
+						string world = QuestWaitSteps.StepProblem(f.Zones, f.Counters, st.Type, st.Target, st.Count) ?? QuestSenseSteps.StepProblem(f.Zones, f.Names, st.Type, st.Target, st.Count);
 						if (world != null) c.Add(i, Level.Problem, head + ": " + world + tail, fix);
 						break;
 				}

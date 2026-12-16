@@ -2502,6 +2502,15 @@ namespace DynamicIslands
 					switch (st.Type)
 					{
 						case "reach": hit = targets.Where(t => t.Zone && string.Equals(t.Name, tg, StringComparison.OrdinalIgnoreCase)).ToList(); break;
+						case QuestSenseSteps.Look:
+						case QuestSenseSteps.Still:
+						case QuestSenseSteps.Dark:
+						{
+							string thing, spot;
+							QuestSenseSteps.Split(st.Type, tg, out thing, out spot);
+							hit = targets.Where(t => t.Zone && string.Equals(t.Name, spot, StringComparison.OrdinalIgnoreCase)).ToList();
+							break;
+						}
 						// (a note on a chest is listed as the chest, under the note's title - Canopy Stair's pilot's locker, PQ11 10-28)
 						case "read": hit = targets.Where(t => (t.Kind == "note" || t.Kind == "chest") && t.Name.IndexOf(tg, StringComparison.OrdinalIgnoreCase) >= 0).ToList(); break;
 						case "open": hit = targets.Where(t => t.Kind == "chest" && (tg.Length == 0 || string.Equals(t.Name, tg, StringComparison.OrdinalIgnoreCase))).ToList(); break;

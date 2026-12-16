@@ -123,30 +123,37 @@ wait 1
 expect shown feast
 expect step 10
 use clock
-wait 22
+use supperbell
+wait 4
 expect step 11
+zipride -44.4 37 30
+wait 2
+expect step 12
+use clock
+wait 22
+expect step 13
 expect shown bird8
 expect hidden Gus Harrow
 expect shown Gus at Supper
 # the cellar: the rack is shut until the clean bottle is tipped
 walk -10.4 9 to -10.2 11.5 to -10.2 14.5 below=8 blocked
 zone The Wine Cellar
-expect step 12
+expect step 14
 use bottle1
 expect message The label says: 1st
-expect step 12
+expect step 14
 use cleanbottle
 wait 5
-expect step 13
+expect step 15
 walk -10.4 9 to -10.2 11.5 to -10.2 14.5 to -10.6 20 to -11 25 h=5.7 below=8
 walk -11 25 to -13 29 to -15 33 to -16.5 37 to -18 41 below=8
 open The Eighth Guest's Box
 wait 1
-expect step 14
+expect step 16
 expect shown pagedesk2
 use pagedesk2
 wait 1
-expect step 15
+expect step 17
 use Hedda Smiling
 wait 1
 expect done

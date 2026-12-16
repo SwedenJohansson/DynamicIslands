@@ -1654,7 +1654,8 @@ turtle, stingray, dolphin, whale.
   adds **Red**, **Green** and **Blue** sliders (0 to 255) for your own mix: the object's own colours are multiplied by
   the tint. A tinted object also has a **surface**: **Own** (its own look, coloured), **Painted** (one plain painted
   surface in the tint colour - also for pieces that take no tint, such as Tangaroa's walls) or **Glowing** (painted, and
-  it shines in the dark; it lights nothing around it). In a recipe: `prop <name> skin=paint` or `skin=glow`.
+  it shines in the dark; it lights nothing around it). In a recipe: `prop <name> skin=paint` or `skin=glow`. **Glass** makes it see-through in
+  the tint colour (windows, ice, water); the tint's strength is how much it hides (`skin=glass`, `tint.amount=0.25`).
 - **Danger** (every creature spot): **Zap** makes its animals shock a player who comes within 2 m - that much damage,
   at most every 2 s (Tangaroa's **butler bots** placed from the list zap 8). **In its phase: Only blasts hurt it**
   turns a boss's weapons-proof once its **Boss phase** starts: the players' blows glance off, and only a **hurt
@@ -1891,7 +1892,7 @@ Steps: **go to** a trigger zone, **read** a note, **open** a chest (one of the m
 **collect** a number of a story item, **find** journal pages, find a **Blueprint** of Raft's, **talk to** an islander
 (6.3; by its name, the **▾** lists the island's islanders), **find** a number of a collectible **set** (6.3), **light up** a number of a light group's puzzle lights (6.3),
 **escort** an islander to a zone (3.4), **tame** animals and lead them to a pen (3.4),
-**Signal / object is**, **Bring items**, **Craft or cook**, **Catch fish**, **Gather / harvest**, **Be there at a time**, **Weather is**, **Counter reaches** and **Players in a zone** (below). Each step's kind is a **▼ list** (each kind says what it
+**Signal / object is**, **Bring items**, **Craft or cook**, **Catch fish**, **Gather / harvest**, **Be there at a time**, **Weather is**, **Counter reaches**, **Players in a zone**, **Look at**, **Stand still** and **Stay in the dark** (below). Each step's kind is a **▼ list** (each kind says what it
 asks). Steps point at things on the island by name: the small **▾** beside the name lists the names this island has
 for that kind - its trigger zones, note titles, chest titles or creatures - so you can pick one instead of typing it
 (place the zones, notes, chests and creatures first). A **collect** step picks its story item with **…**. **When the quest is done, bring a new island** (main quest only) chooses from a
@@ -1947,6 +1948,13 @@ Never more than are online: alone, one player is enough, as for a co-op zone. Ra
 The host decides all four (while a player is near the island) and every player sees the step move on. Check and the plan
 checker say when a time or weather is not one they know, when no count action changes the counter, and when the zone
 is missing. **QuestTest show** adds a line with the time, the weather, the counter's value or the players in the zone.
+
+**Look at** waits until a player keeps an object in the middle of the view for the step's number of seconds. The target is
+the object's name from **Behaviour & events...** (`Lighthouse`); `Lighthouse@Bench` also asks the player to stand in the
+trigger zone `Bench`, for pictures that only line up from one spot. Hidden objects don't count. **Stand still** waits until a
+player stands in a trigger zone without walking for that many seconds (looking around is fine). **Stay in the dark** waits
+until a player has been in a trigger zone with no headlight on for that many seconds. Any one player can do it for everyone;
+the quest panel counts the seconds, and they start again when the player stops. 60 seconds is the most.
 **Steps done in another order count too:** a chest opened or animals defeated before their step has come are
 remembered, and count the moment their step comes - the guide's camp quest done backwards (warthogs, supplies, then
 the diary) finishes when the diary is read. If more than one later step could take the same work, the step that names
@@ -2113,6 +2121,9 @@ Select any object → **Behaviour & events...**. No code needed:
   action **switch light** (`light|Lamp 2|on`, `light|group:Lamps|off`, empty = toggle; empty name = this light;
   shared, saved) and the checks **light is** (`light|Lamp 2|on`; empty name = this one) and **all lights**
   (`lights|Lamps|on`, or `off`).
+- **Looked at** (2026-12-16): an object has the event **look**: it runs when a "Look at" quest step with that object (or a "Stand still" / "in the dark" step with that trigger zone)
+  as its target is done (a wall that is gone once you have stared at the picture). Keep waits short here: actions
+  after a **wait** are lost if the island unloads meanwhile.
 - **In this order** (2026-11-03): levers, lights or buttons - any objects - pressed in a set order. Select a piece →
   **Make order piece (in this order)** in the object panel: it becomes the next step of the puzzle "Order" (the
   action **press in order**, `order|Order|2`, last on its **use**; change the puzzle's name and the step there or in

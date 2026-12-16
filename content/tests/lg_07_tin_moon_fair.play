@@ -1,0 +1,122 @@
+# The Long Game 7, The Tin Moon Fair: all six games (with a wrong try each), the race, the rocket, the moon; digging ground and the llama.
+island The Tin Moon Fair
+offset 0 0
+expect step 0
+expect title The Tin Moon Fair
+expect shown Pim Dray
+expect hidden Posy Dray
+expect hidden Pim and Posy
+expect hidden nose
+read Tin Moon Fair
+expect step 1
+walk 0 -84 to 0 -78 to 0 -72 to 0 -62 to 0 -50 to 0 -38 to 0 -26
+use Pim Dray pick 1
+wait 1
+expect step 2
+# no bet without tickets
+use bet6
+expect message SIX TICKETS
+# which cup: lifting one before the bell, then the right one
+use Cup B
+expect message Ring the little bell
+use cupbell
+wait 16
+use Cup B
+wait 2
+expect message WHICH CUP
+# the strong arm: no needle, then a blow in the gold
+use strike
+expect message Thud
+wait 2
+use crank
+wait 2.3
+use strike
+wait 1
+expect message THE STRONG ARM
+# the band: a wrong order starts again
+use idrum
+wait 1
+use ibell
+wait 1
+use iair
+wait 1
+use iviking
+wait 1
+use ibugle
+wait 1
+use idrum
+wait 2
+expect message ONE-MAN BAND
+expect step 2
+# the plank, the maze on foot, the coaster
+use plankbell
+wait 1
+expect message WALK THE PLANK
+walk 31.4 -36 to 34.4 -36 to 34.4 -33.2 to 37.2 -33.2 to 37.2 -36 to 37.2 -38.8 to 34.4 -38.8 to 34.4 -41.6 to 37.2 -41.6 to 40 -41.6 to 42.8 -41.6 to 45.6 -41.6 to 45.6 -38.8 to 45.6 -36 to 42.8 -36 to 40.75 -36
+use mazebell
+wait 1
+expect message CANVAS MAZE
+climb 52.6 -7.15
+climb 55.4 -5.45
+zipride 53 -5.1 30
+use pennybell
+wait 2
+expect step 3
+zipride 62.2 -57.5 30
+# the race: Gerald does not win it, Mrs. Buttons does
+use bet5
+wait 20
+expect step 3
+use whistle
+wait 2
+use bet6
+wait 22
+expect step 4
+expect shown Posy Dray
+walk 34 24 to 34 30 to 36.5 44 to 33.5 58 to 25 71 to 14 71 to 8 62
+use Posy Dray pick 1
+wait 1
+expect step 5
+# the caves: in behind the canvas, and the two other mouths
+walk 0 18 to 0 24 to 0 36 to 0 48 to 0 53 h=3
+open The Twins' Strongbox
+expect item MetalDetector 1
+expect step 6
+walk -33 57 to -26 57 to -14 56.5 to -5 56 h=3
+walk 0 91 to 0 84 to 0 72 to 0 61 h=3
+use funnel
+wait 2
+expect step 7
+hour 12
+use fuse
+expect step 7
+hour 22
+wait 2
+expect step 8
+use fuse
+wait 30
+expect step 9
+expect shown nose
+open The Nose Cone
+expect item story:lgslip 1
+expect story lgpiece07
+expect step 10
+use payout
+wait 2
+expect step 11
+expect hidden Pim Dray
+expect shown Pim and Posy
+use Pim and Posy pick 1
+expect done
+# the rope bridge, the digging ground, the llama
+walk -15 55 to -24 55 to -34 55 to -44 55 h=16
+read Lucky Dip
+expect step 1 quest=2
+dig 2
+wait 1
+expect done quest=2
+read Bramble Has Gone Again
+expect step 1 quest=3
+catch Llama 1
+wait 2
+expect done quest=3

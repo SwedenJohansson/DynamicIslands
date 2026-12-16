@@ -1,0 +1,2198 @@
+# The Tin Moon Fair (12-16): The Long Game, island 7 of 14. LOUD DESERT FUNFAIR: Pim and Posy Dray's six games, six different ways to win a
+# ticket, then one bet with all six on a race where the right horse is the last one (a tin hen). Landmark: a rocket of old caravans on the
+# mesa with a tin moon on a wire over it. Surprise: the rocket really goes, and takes the moon with it.
+# Midway z -70..-24 (cups, band, strongman, claw crane), plank (-38,-30), maze (40,-36), coaster tower (54,-4) -> Penny Rock (66,-58) ->
+# back to the gate, race track (0,-8), painted canvas z 4, launch mesa (0,55) top 16 with the ramp up its east side, second mesa (-50,55),
+# canyon x -32 between them, caves under the mesa with three mouths, camp (66,26), acacia grove (-58,-18), Harrow's patch (-62,8).
+include lib_highwater
+include lib_areas
+include lib_features
+include lib_raft2
+include lib_lg
+include lib_huts
+include lib_sea
+new
+gen Trees=0.34 Bushes=0.5 Rocks=0.5 Harvest=0.25 BeachThings=0.4
+gen Seed=7707 Radius=115 Height=5 Roughness=0.3 Peaks=0 Shape=0 Style=2 PeakShape=0.2 Cliffs=0.3 BeachWidth=0.5
+gen Water=0.3 SeaRocks=0.6 SeaFinds=0.7 Sunken=0.6 Hostiles=0 Friendly=0 SeaLife=0.2
+generate
+# --- the plain
+brush flatten at 0 0 r=80 s=20 frames=600 h=3
+brush flatten from -45 0 to 45 0 r=60 s=20 frames=600 h=3
+brush flatten from 0 -55 to 0 55 r=56 s=20 frames=600 h=3
+# --- the landing
+brush flatten from 0 -106 to 0 -92 r=8 s=20 frames=400 h=1.5
+brush flatten at 0 -86 r=7 s=20 frames=300 h=2.2
+brush flatten at 0 -76 r=9 s=20 frames=400 h=3
+# --- dunes
+brush flatten at -78 -56 r=13 s=20 frames=300 h=6
+brush flatten at -90 20 r=14 s=20 frames=300 h=7
+brush flatten at -86 22 r=9 s=20 frames=300 h=9
+brush flatten at 94 -26 r=14 s=20 frames=300 h=7
+brush flatten at 92 -22 r=8 s=20 frames=300 h=9
+brush flatten at 72 66 r=14 s=20 frames=300 h=6.5
+# --- the two mesas, feet first
+brush flatten at 0 55 r=30 s=20 frames=600 h=9
+brush flatten at -50 55 r=16 s=20 frames=600 h=9
+brush flatten at 0 55 r=25 s=20 frames=600 h=16
+brush flatten at -50 55 r=13.5 s=20 frames=600 h=16
+# --- Penny Rock
+brush flatten at 66 -58 r=9 s=20 frames=500 h=6
+brush flatten at 66 -58 r=7 s=20 frames=600 h=11
+# --- the ramp up the east side
+brush flatten at 34 24 r=4.4 s=20 frames=260 h=3
+brush flatten at 34 26 r=4.4 s=20 frames=260 h=3
+brush flatten at 34 28 r=4.4 s=20 frames=260 h=3
+brush flatten at 34 30 r=4.4 s=20 frames=260 h=3
+brush flatten at 34.42 32.33 r=4.4 s=20 frames=260 h=3.07
+brush flatten at 34.83 34.67 r=4.4 s=20 frames=260 h=3.63
+brush flatten at 35.25 37 r=4.4 s=20 frames=260 h=4.2
+brush flatten at 35.67 39.33 r=4.4 s=20 frames=260 h=4.77
+brush flatten at 36.08 41.67 r=4.4 s=20 frames=260 h=5.33
+brush flatten at 36.5 44 r=4.4 s=20 frames=260 h=5.9
+brush flatten at 36.07 46 r=4.4 s=20 frames=260 h=6.39
+brush flatten at 35.64 48 r=4.4 s=20 frames=260 h=6.87
+brush flatten at 35.21 50 r=4.4 s=20 frames=260 h=7.36
+brush flatten at 34.79 52 r=4.4 s=20 frames=260 h=7.84
+brush flatten at 34.36 54 r=4.4 s=20 frames=260 h=8.33
+brush flatten at 33.93 56 r=4.4 s=20 frames=260 h=8.81
+brush flatten at 33.5 58 r=4.4 s=20 frames=260 h=9.3
+brush flatten at 32.29 59.86 r=4.4 s=20 frames=260 h=9.81
+brush flatten at 31.07 61.71 r=4.4 s=20 frames=260 h=10.33
+brush flatten at 29.86 63.57 r=4.4 s=20 frames=260 h=10.84
+brush flatten at 28.64 65.43 r=4.4 s=20 frames=260 h=11.36
+brush flatten at 27.43 67.29 r=4.4 s=20 frames=260 h=11.87
+brush flatten at 26.21 69.14 r=4.4 s=20 frames=260 h=12.39
+brush flatten at 25 71 r=4.4 s=20 frames=260 h=12.9
+brush flatten at 22.8 71 r=4.4 s=20 frames=260 h=13.4
+brush flatten at 20.6 71 r=4.4 s=20 frames=260 h=13.9
+brush flatten at 18.4 71 r=4.4 s=20 frames=260 h=14.4
+brush flatten at 16.2 71 r=4.4 s=20 frames=260 h=14.9
+brush flatten at 14 71 r=4.4 s=20 frames=260 h=15.9
+brush flatten at 12.67 69.33 r=4.4 s=20 frames=260 h=15.93
+brush flatten at 11.33 67.67 r=4.4 s=20 frames=260 h=15.97
+brush flatten at 10 66 r=4.4 s=20 frames=260 h=16
+brush smooth at 36.5 44 r=4 s=4 frames=30
+brush smooth at 35.75 47.5 r=4 s=4 frames=30
+brush smooth at 35 51 r=4 s=4 frames=30
+brush smooth at 34.25 54.5 r=4 s=4 frames=30
+brush smooth at 33.5 58 r=4 s=4 frames=30
+brush smooth at 31.38 61.25 r=4 s=4 frames=30
+brush smooth at 29.25 64.5 r=4 s=4 frames=30
+brush smooth at 27.12 67.75 r=4 s=4 frames=30
+brush smooth at 25 71 r=4 s=4 frames=30
+brush smooth at 21.33 71 r=4 s=4 frames=30
+brush smooth at 17.67 71 r=4 s=4 frames=30
+brush smooth at 14 71 r=4 s=4 frames=30
+brush smooth at 12 68.5 r=4 s=4 frames=30
+brush smooth at 10 66 r=4 s=4 frames=30
+# --- the canyon floor and the paint
+brush flatten from -32.5 22 to -32.5 92 r=3.2 s=20 frames=500 h=3
+brush flatten from 0 89 to 0 97 r=9 s=20 frames=500 h=3
+brush flatten at 0 92 r=10 s=20 frames=900 h=3.2
+brush flatten at 0 86 r=7 s=20 frames=600 h=3.2
+brush rock from 0 55 to 0 55.5 r=31 s=10 frames=60
+brush rock at -50 55 r=18 s=10 frames=60
+brush rock at 66 -58 r=10 s=10 frames=60
+brush sand at 0 55 r=20 s=10 frames=60
+brush sand at -50 55 r=9 s=10 frames=60
+brush sand at 66 -58 r=4.5 s=10 frames=60
+brush sand at 34 24 r=3 s=10 frames=30
+brush sand at 34 27 r=3 s=10 frames=30
+brush sand at 34 30 r=3 s=10 frames=30
+brush sand at 34.5 32.8 r=3 s=10 frames=30
+brush sand at 35 35.6 r=3 s=10 frames=30
+brush sand at 35.5 38.4 r=3 s=10 frames=30
+brush sand at 36 41.2 r=3 s=10 frames=30
+brush sand at 36.5 44 r=3 s=10 frames=30
+brush sand at 35.9 46.8 r=3 s=10 frames=30
+brush sand at 35.3 49.6 r=3 s=10 frames=30
+brush sand at 34.7 52.4 r=3 s=10 frames=30
+brush sand at 34.1 55.2 r=3 s=10 frames=30
+brush sand at 33.5 58 r=3 s=10 frames=30
+brush sand at 31.8 60.6 r=3 s=10 frames=30
+brush sand at 30.1 63.2 r=3 s=10 frames=30
+brush sand at 28.4 65.8 r=3 s=10 frames=30
+brush sand at 26.7 68.4 r=3 s=10 frames=30
+brush sand at 25 71 r=3 s=10 frames=30
+brush sand at 22.25 71 r=3 s=10 frames=30
+brush sand at 19.5 71 r=3 s=10 frames=30
+brush sand at 16.75 71 r=3 s=10 frames=30
+brush sand at 14 71 r=3 s=10 frames=30
+brush sand at 12 68.5 r=3 s=10 frames=30
+brush sand at 10 66 r=3 s=10 frames=30
+posts off
+# --- the caves under the mesa (before anything stands on it) ---------------------------------------------------------------
+dig 0,20 0,30 0,42 0,53 r=1.8 slope=0 as=southway
+dig 0,51.5 0,54 2,56 r=3.4 slope=0 as=stillroom
+dig -32,57 -26,57 -14,56.5 -3,56 r=1.8 slope=0 as=westway
+dig 0,53 0,60 0,72 0,84 0,92 r=1.8 slope=0 as=northway
+caveloot southway dirt=2 mush=2 stone=2 vines=0
+caveloot westway dirt=1 mush=3 stone=2 vines=2
+caveloot northway dirt=2 mush=2 stone=3 vines=0
+# --- clear the fair --------------------------------------------------------------------------------------------------------
+clear at 0 -98 r=8 all
+clear at 0 -92 r=9 all
+clear at 0 -84 r=9 all
+clear at 0 -76 r=9 all
+clear at 0 -68 r=17 all
+clear at 0 -60 r=17 all
+clear at 0 -52 r=17 all
+clear at 0 -44 r=17 all
+clear at 0 -36 r=17 all
+clear at 0 -28 r=17 all
+clear at 0 -10 r=22 all
+clear at -18 -8 r=12 all
+clear at 18 -8 r=12 all
+clear at 0 6 r=14 all
+clear at -30 -30 r=15 all
+clear at 40 -36 r=13 all
+clear at 54 -4 r=10 all
+clear at 66 -30 r=9 all
+clear at 68 6 r=11 all
+clear at 66 26 r=12 all
+clear at 62 -58 r=12 all
+clear at 0 16 r=8 all
+clear at 0 55 r=24 all
+clear at 34 34 r=7 all
+clear at 36 46 r=7 all
+clear at 33 58 r=7 all
+clear at 26 70 r=8 all
+clear at 13 70 r=9 all
+clear at -32.5 57 r=5 all
+clear at -50 55 r=10 all
+clear at -58 -18 r=10 all
+# --- plants of the desert --------------------------------------------------------------------------------------------------
+call ar_plants_desert x=-72 z=-30 r=18 seed=7100
+call ar_plants_desert x=-62 z=30 r=15 seed=7110
+call ar_plants_desert x=70 z=-84 r=12 seed=7120
+call ar_plants_desert x=84 z=-6 r=14 seed=7130
+call ar_plants_desert x=40 z=-80 r=16 seed=7140
+call ar_plants_desert x=-40 z=-76 r=16 seed=7150
+call ar_plants_desert x=60 z=60 r=18 seed=7160
+call ar_plants_desert x=20 z=102 r=12 seed=7170
+call ar_plants_desert x=-70 z=64 r=14 seed=7180
+call ar_plants_desert x=-30 z=30 r=14 seed=7190
+call ar_plants_desert x=24 z=14 r=9 seed=7200
+call ar_plants_desert x=-92 z=10 r=12 seed=7210
+call ar_plants_desert x=92 z=30 r=14 seed=7220
+call ar_plants_desert x=-24 z=102 r=12 seed=7230
+scatter Cactus1A 3 at -50 -62 r=24 seed=7300 free=2.2
+scatter Cactus2A 3 at -50 -62 r=24 seed=7301 free=2.2
+scatter Cactus3A 3 at -50 -62 r=24 seed=7302 free=2.2
+scatter Cactus4A 3 at -50 -62 r=24 seed=7303 free=2.2
+scatter Cactus1A 2 at 60 -70 r=22 seed=7310 free=2.2
+scatter Cactus2A 2 at 60 -70 r=22 seed=7311 free=2.2
+scatter Cactus3A 2 at 60 -70 r=22 seed=7312 free=2.2
+scatter Cactus4A 2 at 60 -70 r=22 seed=7313 free=2.2
+scatter Cactus1A 2 at 74 36 r=20 seed=7320 free=2.2
+scatter Cactus2A 2 at 74 36 r=20 seed=7321 free=2.2
+scatter Cactus3A 2 at 74 36 r=20 seed=7322 free=2.2
+scatter Cactus4A 2 at 74 36 r=20 seed=7323 free=2.2
+scatter Cactus1A 3 at -70 30 r=22 seed=7330 free=2.2
+scatter Cactus2A 3 at -70 30 r=22 seed=7331 free=2.2
+scatter Cactus3A 3 at -70 30 r=22 seed=7332 free=2.2
+scatter Cactus4A 3 at -70 30 r=22 seed=7333 free=2.2
+scatter Cactus1A 1 at -24 92 r=16 seed=7340 free=2.2
+scatter Cactus2A 1 at -24 92 r=16 seed=7341 free=2.2
+scatter Cactus3A 1 at -24 92 r=16 seed=7342 free=2.2
+scatter Cactus4A 1 at -24 92 r=16 seed=7343 free=2.2
+scatter Cactus1A 1 at 30 96 r=16 seed=7350 free=2.2
+scatter Cactus2A 1 at 30 96 r=16 seed=7351 free=2.2
+scatter Cactus3A 1 at 30 96 r=16 seed=7352 free=2.2
+scatter Cactus4A 1 at 30 96 r=16 seed=7353 free=2.2
+scatter Cactus1A 1 at 24 -14 r=9 seed=7360 free=2.2
+scatter Cactus2A 1 at 24 -14 r=9 seed=7361 free=2.2
+scatter Cactus3A 1 at 24 -14 r=9 seed=7362 free=2.2
+scatter Cactus4A 1 at 24 -14 r=9 seed=7363 free=2.2
+clear at -76 -8 r=4
+place AcaciaTree_Big3 - at -76 -8 ground sit yaw=0
+clear at -44 20 r=4
+place AcaciaTree_Big1 - at -44 20 ground sit yaw=47
+clear at 80 52 r=4
+place AcaciaTree_Big3 - at 80 52 ground sit yaw=94
+clear at 48 -72 r=4
+place AcaciaTree_Big1 - at 48 -72 ground sit yaw=141
+clear at -26 -78 r=4
+place AcaciaTree_Big3 - at -26 -78 ground sit yaw=188
+clear at 86 8 r=4
+place AcaciaTree_Big1 - at 86 8 ground sit yaw=235
+clear at 18 24 r=4
+place AcaciaTree_Big3 - at 18 24 ground sit yaw=282
+clear at -66 48 r=4
+place AcaciaTree_Big1 - at -66 48 ground sit yaw=329
+place CaravanIsland_BigRoundRock_1 - at -84 -38 ground yaw=0 scale=0.8
+place CaravanIsland_BigRoundRock_1 - at 56 -82 ground yaw=71 scale=0.92
+place CaravanIsland_BigRoundRock_1 - at 90 -40 ground yaw=142 scale=1.04
+place CaravanIsland_BigRoundRock_1 - at -84 44 ground yaw=213 scale=1.16
+place CaravanIsland_BigRoundRock_1 - at 44 92 ground yaw=284 scale=0.8
+place CaravanIsland_BigRoundRock_1 - at 26 40.5 ground yaw=355 scale=0.92
+place CaravanIsland_BigRoundRock_1 - at -22 80 ground yaw=426 scale=1.04
+scatter Pickup_Landmark_PineappleLandmark 3 at -70 -40 r=20 seed=7500 free=1.2
+scatter Pickup_Landmark_WatermelonLandmark 4 at 70 44 r=18 seed=7507 free=1.2
+scatter Pickup_Landmark_Flower_Red 4 at -60 20 r=20 seed=7514 free=1.2
+scatter Pickup_Landmark_Flower_Yellow 4 at 60 66 r=16 seed=7521 free=1.2
+scatter Pickup_Landmark_Sand_Caravan 6 at 0 -86 r=26 seed=7528 free=1.2
+scatter Pickup_Landmark_Sand_Caravan 6 at -60 -60 r=24 seed=7535 free=1.2
+scatter Pickup_Landmark_Sand_Caravan 6 at 76 16 r=20 seed=7542 free=1.2
+scatter Pickup_Landmark_Flower_White 3 at 30 -78 r=18 seed=7549 free=1.2
+# --- the landing and the gate ----------------------------------------------------------------------------------------------
+push at 0 -78 ground
+call lg_box x=-4.2 y=2.55 z=0 w=0.5 h=5.7 d=0.5 al=gatepost
+call lg_box x=-4.2 y=0.75 z=0 w=0.54 h=0.5 d=0.54 al=white
+call lg_box x=-4.2 y=1.75 z=0 w=0.54 h=0.5 d=0.54 al=white
+call lg_box x=-4.2 y=2.75 z=0 w=0.54 h=0.5 d=0.54 al=white
+call lg_box x=-4.2 y=3.75 z=0 w=0.54 h=0.5 d=0.54 al=white
+call lg_box x=-4.2 y=4.75 z=0 w=0.54 h=0.5 d=0.54 al=white
+call lg_box x=4.2 y=2.55 z=0 w=0.5 h=5.7 d=0.5 al=gatepost
+call lg_box x=4.2 y=0.75 z=0 w=0.54 h=0.5 d=0.54 al=white
+call lg_box x=4.2 y=1.75 z=0 w=0.54 h=0.5 d=0.54 al=white
+call lg_box x=4.2 y=2.75 z=0 w=0.54 h=0.5 d=0.54 al=white
+call lg_box x=4.2 y=3.75 z=0 w=0.54 h=0.5 d=0.54 al=white
+call lg_box x=4.2 y=4.75 z=0 w=0.54 h=0.5 d=0.54 al=white
+call lg_box x=0 y=5.1 z=0 w=9.6 h=1.6 d=0.3 al=gateboard
+call lg_box x=0 y=5.975 z=0 w=9.8 h=0.15 d=0.4 al=gold
+call lg_box x=0 y=4.225 z=0 w=9.8 h=0.15 d=0.4 al=gold
+push at 0 -0.17 y=4.85 yaw=0
+call lg_ch_T x=-3.333 y=0 z=0 c=0.11 d=0.06 al=gold
+call lg_ch_I x=-2.805 y=0 z=0 c=0.11 d=0.06 al=gold
+call lg_ch_N x=-2.277 y=0 z=0 c=0.11 d=0.06 al=gold
+call lg_ch_M x=-1.221 y=0 z=0 c=0.11 d=0.06 al=gold
+call lg_ch_O x=-0.693 y=0 z=0 c=0.11 d=0.06 al=gold
+call lg_ch_O x=-0.165 y=0 z=0 c=0.11 d=0.06 al=gold
+call lg_ch_N x=0.363 y=0 z=0 c=0.11 d=0.06 al=gold
+call lg_ch_F x=1.419 y=0 z=0 c=0.11 d=0.06 al=gold
+call lg_ch_A x=1.947 y=0 z=0 c=0.11 d=0.06 al=gold
+call lg_ch_I x=2.475 y=0 z=0 c=0.11 d=0.06 al=gold
+call lg_ch_R x=3.003 y=0 z=0 c=0.11 d=0.06 al=gold
+pop
+call lg_disc x=0 y=7.2 z=0 d=2.2 t=0.2 al=gatemoon tilt=90 yaw=0
+call lg_box x=0 y=6.2 z=0 w=0.12 h=0.4 d=0.12 al=gatepost
+pop
+place Note_Board board at 3 -81.4 ground yaw=180 sit
+place Story_Light lm_fair at -3 -80 ground yaw=0
+place Placeable_Flag_01 - at -6.5 -88 ground yaw=0 sit
+place Placeable_Flag_02 - at 6.5 -88 ground yaw=90 sit
+place Placeable_Flag_03 - at -6 -96 ground yaw=180 sit
+place Placeable_Flag_04 - at 6 -96 ground yaw=270 sit
+place Crate_Big_01 - at -5 -92.5 ground yaw=20 sit
+place Loot_Crate rc1 at -4.2 -90.8 ground yaw=40 sit
+# --- midway: lamps on strings ----------------------------------------------------------------------------------------------
+push at 0 0 h=3
+call lg_box x=-7.4 y=2.05 z=-70 w=0.14 h=4.7 d=0.14 al=pole
+call lg_box x=7.4 y=2.05 z=-70 w=0.14 h=4.7 d=0.14 al=pole
+call lg_box x=-6.475 y=4.081 z=-70 w=1.901 h=0.035 d=0.05 al=wire yaw=0 roll=-13.305
+call lg_disc x=-5.55 y=3.722 z=-70 d=0.22 t=0.22 al=bulby tilt=0 yaw=0
+call lg_box x=-4.625 y=3.706 z=-70 w=1.876 h=0.035 d=0.05 al=wire yaw=0 roll=-9.588
+call lg_disc x=-3.7 y=3.41 z=-70 d=0.22 t=0.22 al=bulbg tilt=0 yaw=0
+call lg_box x=-2.775 y=3.456 z=-70 w=1.859 h=0.035 d=0.05 al=wire yaw=0 roll=-5.787
+call lg_disc x=-1.85 y=3.222 z=-70 d=0.22 t=0.22 al=bulbb tilt=0 yaw=0
+call lg_box x=-0.925 y=3.331 z=-70 w=1.851 h=0.035 d=0.05 al=wire yaw=0 roll=-1.935
+call lg_disc x=0 y=3.16 z=-70 d=0.22 t=0.22 al=bulbr tilt=0 yaw=0
+call lg_box x=0.925 y=3.331 z=-70 w=1.851 h=0.035 d=0.05 al=wire yaw=0 roll=1.935
+call lg_disc x=1.85 y=3.222 z=-70 d=0.22 t=0.22 al=bulby tilt=0 yaw=0
+call lg_box x=2.775 y=3.456 z=-70 w=1.859 h=0.035 d=0.05 al=wire yaw=0 roll=5.787
+call lg_disc x=3.7 y=3.41 z=-70 d=0.22 t=0.22 al=bulbg tilt=0 yaw=0
+call lg_box x=4.625 y=3.706 z=-70 w=1.876 h=0.035 d=0.05 al=wire yaw=0 roll=9.588
+call lg_disc x=5.55 y=3.722 z=-70 d=0.22 t=0.22 al=bulbb tilt=0 yaw=0
+call lg_box x=6.475 y=4.081 z=-70 w=1.901 h=0.035 d=0.05 al=wire yaw=0 roll=13.305
+call lg_box x=-7.4 y=2.05 z=-61 w=0.14 h=4.7 d=0.14 al=pole
+call lg_box x=7.4 y=2.05 z=-61 w=0.14 h=4.7 d=0.14 al=pole
+call lg_box x=-6.475 y=4.081 z=-61 w=1.901 h=0.035 d=0.05 al=wire yaw=0 roll=-13.305
+call lg_disc x=-5.55 y=3.722 z=-61 d=0.22 t=0.22 al=bulbg tilt=0 yaw=0
+call lg_box x=-4.625 y=3.706 z=-61 w=1.876 h=0.035 d=0.05 al=wire yaw=0 roll=-9.588
+call lg_disc x=-3.7 y=3.41 z=-61 d=0.22 t=0.22 al=bulbb tilt=0 yaw=0
+call lg_box x=-2.775 y=3.456 z=-61 w=1.859 h=0.035 d=0.05 al=wire yaw=0 roll=-5.787
+call lg_disc x=-1.85 y=3.222 z=-61 d=0.22 t=0.22 al=bulbr tilt=0 yaw=0
+call lg_box x=-0.925 y=3.331 z=-61 w=1.851 h=0.035 d=0.05 al=wire yaw=0 roll=-1.935
+call lg_disc x=0 y=3.16 z=-61 d=0.22 t=0.22 al=bulby tilt=0 yaw=0
+call lg_box x=0.925 y=3.331 z=-61 w=1.851 h=0.035 d=0.05 al=wire yaw=0 roll=1.935
+call lg_disc x=1.85 y=3.222 z=-61 d=0.22 t=0.22 al=bulbg tilt=0 yaw=0
+call lg_box x=2.775 y=3.456 z=-61 w=1.859 h=0.035 d=0.05 al=wire yaw=0 roll=5.787
+call lg_disc x=3.7 y=3.41 z=-61 d=0.22 t=0.22 al=bulbb tilt=0 yaw=0
+call lg_box x=4.625 y=3.706 z=-61 w=1.876 h=0.035 d=0.05 al=wire yaw=0 roll=9.588
+call lg_disc x=5.55 y=3.722 z=-61 d=0.22 t=0.22 al=bulbr tilt=0 yaw=0
+call lg_box x=6.475 y=4.081 z=-61 w=1.901 h=0.035 d=0.05 al=wire yaw=0 roll=13.305
+call lg_box x=-7.4 y=2.05 z=-52 w=0.14 h=4.7 d=0.14 al=pole
+call lg_box x=7.4 y=2.05 z=-52 w=0.14 h=4.7 d=0.14 al=pole
+call lg_box x=-6.475 y=4.081 z=-52 w=1.901 h=0.035 d=0.05 al=wire yaw=0 roll=-13.305
+call lg_disc x=-5.55 y=3.722 z=-52 d=0.22 t=0.22 al=bulbb tilt=0 yaw=0
+call lg_box x=-4.625 y=3.706 z=-52 w=1.876 h=0.035 d=0.05 al=wire yaw=0 roll=-9.588
+call lg_disc x=-3.7 y=3.41 z=-52 d=0.22 t=0.22 al=bulbr tilt=0 yaw=0
+call lg_box x=-2.775 y=3.456 z=-52 w=1.859 h=0.035 d=0.05 al=wire yaw=0 roll=-5.787
+call lg_disc x=-1.85 y=3.222 z=-52 d=0.22 t=0.22 al=bulby tilt=0 yaw=0
+call lg_box x=-0.925 y=3.331 z=-52 w=1.851 h=0.035 d=0.05 al=wire yaw=0 roll=-1.935
+call lg_disc x=0 y=3.16 z=-52 d=0.22 t=0.22 al=bulbg tilt=0 yaw=0
+call lg_box x=0.925 y=3.331 z=-52 w=1.851 h=0.035 d=0.05 al=wire yaw=0 roll=1.935
+call lg_disc x=1.85 y=3.222 z=-52 d=0.22 t=0.22 al=bulbb tilt=0 yaw=0
+call lg_box x=2.775 y=3.456 z=-52 w=1.859 h=0.035 d=0.05 al=wire yaw=0 roll=5.787
+call lg_disc x=3.7 y=3.41 z=-52 d=0.22 t=0.22 al=bulbr tilt=0 yaw=0
+call lg_box x=4.625 y=3.706 z=-52 w=1.876 h=0.035 d=0.05 al=wire yaw=0 roll=9.588
+call lg_disc x=5.55 y=3.722 z=-52 d=0.22 t=0.22 al=bulby tilt=0 yaw=0
+call lg_box x=6.475 y=4.081 z=-52 w=1.901 h=0.035 d=0.05 al=wire yaw=0 roll=13.305
+call lg_box x=-7.4 y=2.05 z=-43 w=0.14 h=4.7 d=0.14 al=pole
+call lg_box x=7.4 y=2.05 z=-43 w=0.14 h=4.7 d=0.14 al=pole
+call lg_box x=-6.475 y=4.081 z=-43 w=1.901 h=0.035 d=0.05 al=wire yaw=0 roll=-13.305
+call lg_disc x=-5.55 y=3.722 z=-43 d=0.22 t=0.22 al=bulbr tilt=0 yaw=0
+call lg_box x=-4.625 y=3.706 z=-43 w=1.876 h=0.035 d=0.05 al=wire yaw=0 roll=-9.588
+call lg_disc x=-3.7 y=3.41 z=-43 d=0.22 t=0.22 al=bulby tilt=0 yaw=0
+call lg_box x=-2.775 y=3.456 z=-43 w=1.859 h=0.035 d=0.05 al=wire yaw=0 roll=-5.787
+call lg_disc x=-1.85 y=3.222 z=-43 d=0.22 t=0.22 al=bulbg tilt=0 yaw=0
+call lg_box x=-0.925 y=3.331 z=-43 w=1.851 h=0.035 d=0.05 al=wire yaw=0 roll=-1.935
+call lg_disc x=0 y=3.16 z=-43 d=0.22 t=0.22 al=bulbb tilt=0 yaw=0
+call lg_box x=0.925 y=3.331 z=-43 w=1.851 h=0.035 d=0.05 al=wire yaw=0 roll=1.935
+call lg_disc x=1.85 y=3.222 z=-43 d=0.22 t=0.22 al=bulbr tilt=0 yaw=0
+call lg_box x=2.775 y=3.456 z=-43 w=1.859 h=0.035 d=0.05 al=wire yaw=0 roll=5.787
+call lg_disc x=3.7 y=3.41 z=-43 d=0.22 t=0.22 al=bulby tilt=0 yaw=0
+call lg_box x=4.625 y=3.706 z=-43 w=1.876 h=0.035 d=0.05 al=wire yaw=0 roll=9.588
+call lg_disc x=5.55 y=3.722 z=-43 d=0.22 t=0.22 al=bulbg tilt=0 yaw=0
+call lg_box x=6.475 y=4.081 z=-43 w=1.901 h=0.035 d=0.05 al=wire yaw=0 roll=13.305
+call lg_box x=-7.4 y=2.05 z=-34 w=0.14 h=4.7 d=0.14 al=pole
+call lg_box x=7.4 y=2.05 z=-34 w=0.14 h=4.7 d=0.14 al=pole
+call lg_box x=-6.475 y=4.081 z=-34 w=1.901 h=0.035 d=0.05 al=wire yaw=0 roll=-13.305
+call lg_disc x=-5.55 y=3.722 z=-34 d=0.22 t=0.22 al=bulby tilt=0 yaw=0
+call lg_box x=-4.625 y=3.706 z=-34 w=1.876 h=0.035 d=0.05 al=wire yaw=0 roll=-9.588
+call lg_disc x=-3.7 y=3.41 z=-34 d=0.22 t=0.22 al=bulbg tilt=0 yaw=0
+call lg_box x=-2.775 y=3.456 z=-34 w=1.859 h=0.035 d=0.05 al=wire yaw=0 roll=-5.787
+call lg_disc x=-1.85 y=3.222 z=-34 d=0.22 t=0.22 al=bulbb tilt=0 yaw=0
+call lg_box x=-0.925 y=3.331 z=-34 w=1.851 h=0.035 d=0.05 al=wire yaw=0 roll=-1.935
+call lg_disc x=0 y=3.16 z=-34 d=0.22 t=0.22 al=bulbr tilt=0 yaw=0
+call lg_box x=0.925 y=3.331 z=-34 w=1.851 h=0.035 d=0.05 al=wire yaw=0 roll=1.935
+call lg_disc x=1.85 y=3.222 z=-34 d=0.22 t=0.22 al=bulby tilt=0 yaw=0
+call lg_box x=2.775 y=3.456 z=-34 w=1.859 h=0.035 d=0.05 al=wire yaw=0 roll=5.787
+call lg_disc x=3.7 y=3.41 z=-34 d=0.22 t=0.22 al=bulbg tilt=0 yaw=0
+call lg_box x=4.625 y=3.706 z=-34 w=1.876 h=0.035 d=0.05 al=wire yaw=0 roll=9.588
+call lg_disc x=5.55 y=3.722 z=-34 d=0.22 t=0.22 al=bulbb tilt=0 yaw=0
+call lg_box x=6.475 y=4.081 z=-34 w=1.901 h=0.035 d=0.05 al=wire yaw=0 roll=13.305
+call lg_box x=-7.4 y=2.05 z=-26 w=0.14 h=4.7 d=0.14 al=pole
+call lg_box x=7.4 y=2.05 z=-26 w=0.14 h=4.7 d=0.14 al=pole
+call lg_box x=-6.475 y=4.081 z=-26 w=1.901 h=0.035 d=0.05 al=wire yaw=0 roll=-13.305
+call lg_disc x=-5.55 y=3.722 z=-26 d=0.22 t=0.22 al=bulbg tilt=0 yaw=0
+call lg_box x=-4.625 y=3.706 z=-26 w=1.876 h=0.035 d=0.05 al=wire yaw=0 roll=-9.588
+call lg_disc x=-3.7 y=3.41 z=-26 d=0.22 t=0.22 al=bulbb tilt=0 yaw=0
+call lg_box x=-2.775 y=3.456 z=-26 w=1.859 h=0.035 d=0.05 al=wire yaw=0 roll=-5.787
+call lg_disc x=-1.85 y=3.222 z=-26 d=0.22 t=0.22 al=bulbr tilt=0 yaw=0
+call lg_box x=-0.925 y=3.331 z=-26 w=1.851 h=0.035 d=0.05 al=wire yaw=0 roll=-1.935
+call lg_disc x=0 y=3.16 z=-26 d=0.22 t=0.22 al=bulby tilt=0 yaw=0
+call lg_box x=0.925 y=3.331 z=-26 w=1.851 h=0.035 d=0.05 al=wire yaw=0 roll=1.935
+call lg_disc x=1.85 y=3.222 z=-26 d=0.22 t=0.22 al=bulbg tilt=0 yaw=0
+call lg_box x=2.775 y=3.456 z=-26 w=1.859 h=0.035 d=0.05 al=wire yaw=0 roll=5.787
+call lg_disc x=3.7 y=3.41 z=-26 d=0.22 t=0.22 al=bulbb tilt=0 yaw=0
+call lg_box x=4.625 y=3.706 z=-26 w=1.876 h=0.035 d=0.05 al=wire yaw=0 roll=9.588
+call lg_disc x=5.55 y=3.722 z=-26 d=0.22 t=0.22 al=bulbr tilt=0 yaw=0
+call lg_box x=6.475 y=4.081 z=-26 w=1.901 h=0.035 d=0.05 al=wire yaw=0 roll=13.305
+pop
+place Story_Light lm_fair at -7.4 -57 ground yaw=0
+place Story_Light lm_fair at 7.4 -57 ground yaw=0
+place Story_Light lm_fair at -7.4 -47 ground yaw=0
+place Story_Light lm_fair at 7.4 -39 ground yaw=0
+place Story_Light lm_fair at -7.4 -30 ground yaw=0
+place Story_Light lm_fair at 7.4 -28 ground yaw=0
+place Story_Light lm_fair at -16 -18 ground yaw=0
+place Story_Light lm_fair at 16 -18 ground yaw=0
+place Story_Light lm_fair at -17 1 ground yaw=0
+place Story_Light lm_fair at 17 1 ground yaw=0
+place Story_Light lm_fair at -34 -34 ground yaw=0
+place Story_Light lm_fair at 31 -36 ground yaw=0
+place Story_Light lm_fair at 50 -9 ground yaw=0
+place Story_Light lm_fair at 66 20 ground yaw=0
+place Story_Light lm_fair at 34 27 ground yaw=0
+place Story_Light lm_fair at 34 56 ground yaw=0
+place Story_Light lm_fair at 14 66 ground yaw=0
+place Story_Light lm_fair at -9 48 ground yaw=0
+place Story_Light lm_fair at 9 48 ground yaw=0
+# --- 1. Which Cup: a pea, three cups, and a shuffle that is different every time -------------------------------------------
+push at -12 -60 ground yaw=270
+call lg_box x=-2.6 y=1.475 z=-1.9 w=0.14 h=3.55 d=0.14 al=pole
+call lg_box x=-2.6 y=1.3 z=1.8 w=0.14 h=3.2 d=0.14 al=pole
+call lg_box x=2.6 y=1.475 z=-1.9 w=0.14 h=3.55 d=0.14 al=pole
+call lg_box x=2.6 y=1.3 z=1.8 w=0.14 h=3.2 d=0.14 al=pole
+call lg_box x=-2.5 y=3.12 z=-.15 w=.5 h=.06 d=4.5 al=red tilt=5
+call lg_box x=-2.5 y=2.91 z=-2.37 w=0.5 h=0.58 d=0.06 al=red
+call lg_box x=-2.5 y=1.425 z=1.81 w=0.5 h=2.85 d=0.06 al=white
+call lg_box x=-2 y=3.12 z=-.15 w=.5 h=.06 d=4.5 al=white tilt=5
+call lg_box x=-2 y=2.91 z=-2.37 w=0.5 h=0.58 d=0.06 al=white
+call lg_box x=-2 y=1.425 z=1.81 w=0.5 h=2.85 d=0.06 al=red
+call lg_box x=-1.5 y=3.12 z=-.15 w=.5 h=.06 d=4.5 al=red tilt=5
+call lg_box x=-1.5 y=2.91 z=-2.37 w=0.5 h=0.58 d=0.06 al=red
+call lg_box x=-1.5 y=1.425 z=1.81 w=0.5 h=2.85 d=0.06 al=white
+call lg_box x=-1 y=3.12 z=-.15 w=.5 h=.06 d=4.5 al=white tilt=5
+call lg_box x=-1 y=2.91 z=-2.37 w=0.5 h=0.58 d=0.06 al=white
+call lg_box x=-1 y=1.425 z=1.81 w=0.5 h=2.85 d=0.06 al=red
+call lg_box x=-0.5 y=3.12 z=-.15 w=.5 h=.06 d=4.5 al=red tilt=5
+call lg_box x=-0.5 y=2.91 z=-2.37 w=0.5 h=0.58 d=0.06 al=red
+call lg_box x=-0.5 y=1.425 z=1.81 w=0.5 h=2.85 d=0.06 al=white
+call lg_box x=0 y=3.12 z=-.15 w=.5 h=.06 d=4.5 al=white tilt=5
+call lg_box x=0 y=2.91 z=-2.37 w=0.5 h=0.58 d=0.06 al=white
+call lg_box x=0 y=1.425 z=1.81 w=0.5 h=2.85 d=0.06 al=red
+call lg_box x=0.5 y=3.12 z=-.15 w=.5 h=.06 d=4.5 al=red tilt=5
+call lg_box x=0.5 y=2.91 z=-2.37 w=0.5 h=0.58 d=0.06 al=red
+call lg_box x=0.5 y=1.425 z=1.81 w=0.5 h=2.85 d=0.06 al=white
+call lg_box x=1 y=3.12 z=-.15 w=.5 h=.06 d=4.5 al=white tilt=5
+call lg_box x=1 y=2.91 z=-2.37 w=0.5 h=0.58 d=0.06 al=white
+call lg_box x=1 y=1.425 z=1.81 w=0.5 h=2.85 d=0.06 al=red
+call lg_box x=1.5 y=3.12 z=-.15 w=.5 h=.06 d=4.5 al=red tilt=5
+call lg_box x=1.5 y=2.91 z=-2.37 w=0.5 h=0.58 d=0.06 al=red
+call lg_box x=1.5 y=1.425 z=1.81 w=0.5 h=2.85 d=0.06 al=white
+call lg_box x=2 y=3.12 z=-.15 w=.5 h=.06 d=4.5 al=white tilt=5
+call lg_box x=2 y=2.91 z=-2.37 w=0.5 h=0.58 d=0.06 al=white
+call lg_box x=2 y=1.425 z=1.81 w=0.5 h=2.85 d=0.06 al=red
+call lg_box x=2.5 y=3.12 z=-.15 w=.5 h=.06 d=4.5 al=red tilt=5
+call lg_box x=2.5 y=2.91 z=-2.37 w=0.5 h=0.58 d=0.06 al=red
+call lg_box x=2.5 y=1.425 z=1.81 w=0.5 h=2.85 d=0.06 al=white
+call lg_box x=0 y=0.48 z=-1.52 w=5 h=0.96 d=0.06 al=red
+call lg_box x=0 y=0.99 z=-1.575 w=5.2 h=0.06 d=0.95 al=counter
+call lg_box x=-2.4 y=0.48 z=-1.95 w=0.12 h=0.96 d=0.1 al=pole
+call lg_box x=2.4 y=0.48 z=-1.95 w=0.12 h=0.96 d=0.1 al=pole
+call lg_box x=0 y=3.75 z=-2.25 w=5.5 h=0.8 d=0.1 al=signback
+push at 0 -2.31 y=3.5 yaw=0
+call lg_ch_W x=-1.863 y=0 z=0 c=0.09 d=0.06 al=gold
+call lg_ch_H x=-1.431 y=0 z=0 c=0.09 d=0.06 al=gold
+call lg_ch_I x=-0.999 y=0 z=0 c=0.09 d=0.06 al=gold
+call lg_ch_C x=-0.567 y=0 z=0 c=0.09 d=0.06 al=gold
+call lg_ch_H x=-0.135 y=0 z=0 c=0.09 d=0.06 al=gold
+call lg_ch_C x=0.729 y=0 z=0 c=0.09 d=0.06 al=gold
+call lg_ch_U x=1.161 y=0 z=0 c=0.09 d=0.06 al=gold
+call lg_ch_P x=1.593 y=0 z=0 c=0.09 d=0.06 al=gold
+pop
+place Tangaroa_BirthdayKit_WallBalloons1 - at -2.5 -2.5 y=3.2 yaw=0
+place Tangaroa_BirthdayKit_WallBalloons1 - at 2.5 -2.5 y=3.2 yaw=0
+place TP_Moontown_Barrel01_Clean cupA at -0.9 -1.5 y=1.02 yaw=0 scale=.42
+prop cupA obj.name=Cup A
+prop cupA beh.use=Lift this cup
+place TP_Moontown_Barrel01_Clean cupB at 0 -1.5 y=1.02 yaw=0 scale=.42
+prop cupB obj.name=Cup B
+prop cupB beh.use=Lift this cup
+place TP_Moontown_Barrel01_Clean cupC at 0.9 -1.5 y=1.02 yaw=0 scale=.42
+prop cupC obj.name=Cup C
+prop cupC beh.use=Lift this cup
+place TP_Moontown_Barrel01_Clean cm1 at -0.9 -1.5 y=1.02 yaw=0 scale=.42
+prop cm1 obj.name=A 0
+prop cm1 beh.hidden=1
+prop cm1 col.mode=none
+place TP_Moontown_Barrel01_Clean cm2 at -0.9 -1.88 y=1.02 yaw=0 scale=.42
+prop cm2 obj.name=AL 0
+prop cm2 beh.hidden=1
+prop cm2 col.mode=none
+place TP_Moontown_Barrel01_Clean cm3 at -0.9 -1.4 y=1.57 yaw=0 scale=.42
+prop cm3 obj.name=AU 0
+prop cm3 beh.hidden=1
+prop cm3 col.mode=none
+place TP_Moontown_Barrel01_Clean cm4 at 0 -1.5 y=1.02 yaw=0 scale=.42
+prop cm4 obj.name=B 0
+prop cm4 beh.hidden=1
+prop cm4 col.mode=none
+place TP_Moontown_Barrel01_Clean cm5 at 0 -1.5 y=1.02 yaw=0 scale=.42
+prop cm5 obj.name=BL 0
+prop cm5 beh.hidden=1
+prop cm5 col.mode=none
+place TP_Moontown_Barrel01_Clean cm6 at 0 -1.4 y=1.57 yaw=0 scale=.42
+prop cm6 obj.name=BU 0
+prop cm6 beh.hidden=1
+prop cm6 col.mode=none
+place TP_Moontown_Barrel01_Clean cm7 at 0.9 -1.5 y=1.02 yaw=0 scale=.42
+prop cm7 obj.name=C 0
+prop cm7 beh.hidden=1
+prop cm7 col.mode=none
+place TP_Moontown_Barrel01_Clean cm8 at 0.9 -1.12 y=1.02 yaw=0 scale=.42
+prop cm8 obj.name=CL 0
+prop cm8 beh.hidden=1
+prop cm8 col.mode=none
+place TP_Moontown_Barrel01_Clean cm9 at 0.9 -1.4 y=1.57 yaw=0 scale=.42
+prop cm9 obj.name=CU 0
+prop cm9 beh.hidden=1
+prop cm9 col.mode=none
+call lg_disc x=0 y=1.11 z=-1.5 d=0.18 t=0.18 al=pm0 tilt=0 yaw=0
+prop pm0 obj.name=P 0
+prop pm0 beh.hidden=1
+place TP_Moontown_Barrel01_Clean cm10 at -0.9 -1.5 y=1.02 yaw=0 scale=.42
+prop cm10 obj.name=A 1
+prop cm10 beh.hidden=1
+prop cm10 col.mode=none
+place TP_Moontown_Barrel01_Clean cm11 at -0.9 -1.88 y=1.02 yaw=0 scale=.42
+prop cm11 obj.name=AL 1
+prop cm11 beh.hidden=1
+prop cm11 col.mode=none
+place TP_Moontown_Barrel01_Clean cm12 at -0.9 -1.4 y=1.57 yaw=0 scale=.42
+prop cm12 obj.name=AU 1
+prop cm12 beh.hidden=1
+prop cm12 col.mode=none
+place TP_Moontown_Barrel01_Clean cm13 at 0.9 -1.5 y=1.02 yaw=0 scale=.42
+prop cm13 obj.name=B 1
+prop cm13 beh.hidden=1
+prop cm13 col.mode=none
+place TP_Moontown_Barrel01_Clean cm14 at 0.9 -1.5 y=1.02 yaw=0 scale=.42
+prop cm14 obj.name=BL 1
+prop cm14 beh.hidden=1
+prop cm14 col.mode=none
+place TP_Moontown_Barrel01_Clean cm15 at 0.9 -1.4 y=1.57 yaw=0 scale=.42
+prop cm15 obj.name=BU 1
+prop cm15 beh.hidden=1
+prop cm15 col.mode=none
+place TP_Moontown_Barrel01_Clean cm16 at 0 -1.5 y=1.02 yaw=0 scale=.42
+prop cm16 obj.name=C 1
+prop cm16 beh.hidden=1
+prop cm16 col.mode=none
+place TP_Moontown_Barrel01_Clean cm17 at 0 -1.12 y=1.02 yaw=0 scale=.42
+prop cm17 obj.name=CL 1
+prop cm17 beh.hidden=1
+prop cm17 col.mode=none
+place TP_Moontown_Barrel01_Clean cm18 at 0 -1.4 y=1.57 yaw=0 scale=.42
+prop cm18 obj.name=CU 1
+prop cm18 beh.hidden=1
+prop cm18 col.mode=none
+call lg_disc x=0.9 y=1.11 z=-1.5 d=0.18 t=0.18 al=pm1 tilt=0 yaw=0
+prop pm1 obj.name=P 1
+prop pm1 beh.hidden=1
+place TP_Moontown_Barrel01_Clean cm19 at 0 -1.5 y=1.02 yaw=0 scale=.42
+prop cm19 obj.name=A 2
+prop cm19 beh.hidden=1
+prop cm19 col.mode=none
+place TP_Moontown_Barrel01_Clean cm20 at 0 -1.88 y=1.02 yaw=0 scale=.42
+prop cm20 obj.name=AL 2
+prop cm20 beh.hidden=1
+prop cm20 col.mode=none
+place TP_Moontown_Barrel01_Clean cm21 at 0 -1.4 y=1.57 yaw=0 scale=.42
+prop cm21 obj.name=AU 2
+prop cm21 beh.hidden=1
+prop cm21 col.mode=none
+place TP_Moontown_Barrel01_Clean cm22 at -0.9 -1.5 y=1.02 yaw=0 scale=.42
+prop cm22 obj.name=B 2
+prop cm22 beh.hidden=1
+prop cm22 col.mode=none
+place TP_Moontown_Barrel01_Clean cm23 at -0.9 -1.5 y=1.02 yaw=0 scale=.42
+prop cm23 obj.name=BL 2
+prop cm23 beh.hidden=1
+prop cm23 col.mode=none
+place TP_Moontown_Barrel01_Clean cm24 at -0.9 -1.4 y=1.57 yaw=0 scale=.42
+prop cm24 obj.name=BU 2
+prop cm24 beh.hidden=1
+prop cm24 col.mode=none
+place TP_Moontown_Barrel01_Clean cm25 at 0.9 -1.5 y=1.02 yaw=0 scale=.42
+prop cm25 obj.name=C 2
+prop cm25 beh.hidden=1
+prop cm25 col.mode=none
+place TP_Moontown_Barrel01_Clean cm26 at 0.9 -1.12 y=1.02 yaw=0 scale=.42
+prop cm26 obj.name=CL 2
+prop cm26 beh.hidden=1
+prop cm26 col.mode=none
+place TP_Moontown_Barrel01_Clean cm27 at 0.9 -1.4 y=1.57 yaw=0 scale=.42
+prop cm27 obj.name=CU 2
+prop cm27 beh.hidden=1
+prop cm27 col.mode=none
+call lg_disc x=-0.9 y=1.11 z=-1.5 d=0.18 t=0.18 al=pm2 tilt=0 yaw=0
+prop pm2 obj.name=P 2
+prop pm2 beh.hidden=1
+place TP_Moontown_Barrel01_Clean cm28 at 0 -1.5 y=1.02 yaw=0 scale=.42
+prop cm28 obj.name=A 3
+prop cm28 beh.hidden=1
+prop cm28 col.mode=none
+place TP_Moontown_Barrel01_Clean cm29 at 0 -1.88 y=1.02 yaw=0 scale=.42
+prop cm29 obj.name=AL 3
+prop cm29 beh.hidden=1
+prop cm29 col.mode=none
+place TP_Moontown_Barrel01_Clean cm30 at 0 -1.4 y=1.57 yaw=0 scale=.42
+prop cm30 obj.name=AU 3
+prop cm30 beh.hidden=1
+prop cm30 col.mode=none
+place TP_Moontown_Barrel01_Clean cm31 at 0.9 -1.5 y=1.02 yaw=0 scale=.42
+prop cm31 obj.name=B 3
+prop cm31 beh.hidden=1
+prop cm31 col.mode=none
+place TP_Moontown_Barrel01_Clean cm32 at 0.9 -1.5 y=1.02 yaw=0 scale=.42
+prop cm32 obj.name=BL 3
+prop cm32 beh.hidden=1
+prop cm32 col.mode=none
+place TP_Moontown_Barrel01_Clean cm33 at 0.9 -1.4 y=1.57 yaw=0 scale=.42
+prop cm33 obj.name=BU 3
+prop cm33 beh.hidden=1
+prop cm33 col.mode=none
+place TP_Moontown_Barrel01_Clean cm34 at -0.9 -1.5 y=1.02 yaw=0 scale=.42
+prop cm34 obj.name=C 3
+prop cm34 beh.hidden=1
+prop cm34 col.mode=none
+place TP_Moontown_Barrel01_Clean cm35 at -0.9 -1.12 y=1.02 yaw=0 scale=.42
+prop cm35 obj.name=CL 3
+prop cm35 beh.hidden=1
+prop cm35 col.mode=none
+place TP_Moontown_Barrel01_Clean cm36 at -0.9 -1.4 y=1.57 yaw=0 scale=.42
+prop cm36 obj.name=CU 3
+prop cm36 beh.hidden=1
+prop cm36 col.mode=none
+call lg_disc x=0.9 y=1.11 z=-1.5 d=0.18 t=0.18 al=pm3 tilt=0 yaw=0
+prop pm3 obj.name=P 3
+prop pm3 beh.hidden=1
+place TP_Moontown_Barrel01_Clean cm37 at 0.9 -1.5 y=1.02 yaw=0 scale=.42
+prop cm37 obj.name=A 4
+prop cm37 beh.hidden=1
+prop cm37 col.mode=none
+place TP_Moontown_Barrel01_Clean cm38 at 0.9 -1.88 y=1.02 yaw=0 scale=.42
+prop cm38 obj.name=AL 4
+prop cm38 beh.hidden=1
+prop cm38 col.mode=none
+place TP_Moontown_Barrel01_Clean cm39 at 0.9 -1.4 y=1.57 yaw=0 scale=.42
+prop cm39 obj.name=AU 4
+prop cm39 beh.hidden=1
+prop cm39 col.mode=none
+place TP_Moontown_Barrel01_Clean cm40 at -0.9 -1.5 y=1.02 yaw=0 scale=.42
+prop cm40 obj.name=B 4
+prop cm40 beh.hidden=1
+prop cm40 col.mode=none
+place TP_Moontown_Barrel01_Clean cm41 at -0.9 -1.5 y=1.02 yaw=0 scale=.42
+prop cm41 obj.name=BL 4
+prop cm41 beh.hidden=1
+prop cm41 col.mode=none
+place TP_Moontown_Barrel01_Clean cm42 at -0.9 -1.4 y=1.57 yaw=0 scale=.42
+prop cm42 obj.name=BU 4
+prop cm42 beh.hidden=1
+prop cm42 col.mode=none
+place TP_Moontown_Barrel01_Clean cm43 at 0 -1.5 y=1.02 yaw=0 scale=.42
+prop cm43 obj.name=C 4
+prop cm43 beh.hidden=1
+prop cm43 col.mode=none
+place TP_Moontown_Barrel01_Clean cm44 at 0 -1.12 y=1.02 yaw=0 scale=.42
+prop cm44 obj.name=CL 4
+prop cm44 beh.hidden=1
+prop cm44 col.mode=none
+place TP_Moontown_Barrel01_Clean cm45 at 0 -1.4 y=1.57 yaw=0 scale=.42
+prop cm45 obj.name=CU 4
+prop cm45 beh.hidden=1
+prop cm45 col.mode=none
+call lg_disc x=-0.9 y=1.11 z=-1.5 d=0.18 t=0.18 al=pm4 tilt=0 yaw=0
+prop pm4 obj.name=P 4
+prop pm4 beh.hidden=1
+place TP_Moontown_Barrel01_Clean cm46 at 0.9 -1.5 y=1.02 yaw=0 scale=.42
+prop cm46 obj.name=A 5
+prop cm46 beh.hidden=1
+prop cm46 col.mode=none
+place TP_Moontown_Barrel01_Clean cm47 at 0.9 -1.88 y=1.02 yaw=0 scale=.42
+prop cm47 obj.name=AL 5
+prop cm47 beh.hidden=1
+prop cm47 col.mode=none
+place TP_Moontown_Barrel01_Clean cm48 at 0.9 -1.4 y=1.57 yaw=0 scale=.42
+prop cm48 obj.name=AU 5
+prop cm48 beh.hidden=1
+prop cm48 col.mode=none
+place TP_Moontown_Barrel01_Clean cm49 at 0 -1.5 y=1.02 yaw=0 scale=.42
+prop cm49 obj.name=B 5
+prop cm49 beh.hidden=1
+prop cm49 col.mode=none
+place TP_Moontown_Barrel01_Clean cm50 at 0 -1.5 y=1.02 yaw=0 scale=.42
+prop cm50 obj.name=BL 5
+prop cm50 beh.hidden=1
+prop cm50 col.mode=none
+place TP_Moontown_Barrel01_Clean cm51 at 0 -1.4 y=1.57 yaw=0 scale=.42
+prop cm51 obj.name=BU 5
+prop cm51 beh.hidden=1
+prop cm51 col.mode=none
+place TP_Moontown_Barrel01_Clean cm52 at -0.9 -1.5 y=1.02 yaw=0 scale=.42
+prop cm52 obj.name=C 5
+prop cm52 beh.hidden=1
+prop cm52 col.mode=none
+place TP_Moontown_Barrel01_Clean cm53 at -0.9 -1.12 y=1.02 yaw=0 scale=.42
+prop cm53 obj.name=CL 5
+prop cm53 beh.hidden=1
+prop cm53 col.mode=none
+place TP_Moontown_Barrel01_Clean cm54 at -0.9 -1.4 y=1.57 yaw=0 scale=.42
+prop cm54 obj.name=CU 5
+prop cm54 beh.hidden=1
+prop cm54 col.mode=none
+call lg_disc x=0 y=1.11 z=-1.5 d=0.18 t=0.18 al=pm5 tilt=0 yaw=0
+prop pm5 obj.name=P 5
+prop pm5 beh.hidden=1
+call lg_disc x=0 y=1.11 z=-1.5 d=0.18 t=0.18 al=pea tilt=0 yaw=0
+prop pea obj.name=Pea
+prop pea beh.hidden=1
+call lg_box x=2.1 y=1.05 z=-1.6 w=0.3 h=0.06 d=0.3 al=gold
+call lg_box x=2.1 y=1.15 z=-1.6 w=0.2 h=0.14 d=0.2 al=cupbell
+place Note_Sign rcups at -3.5 -2.6 ground yaw=180 sit
+call lg_box x=-2.05 y=1.04 z=-1.6 w=0.5 h=0.04 d=0.3 al=cupcard
+prop cupbell obj.name=cupbell
+prop cupbell beh.use=Ring for a game of Which Cup
+prop cupbell if.use=!signal|g_cups\ncount|cupg|=0
+prop cupbell on.use=count|cupg|=1\nmessage||Round and round and round they go. Watch the pea.\nmoveto|Cup A|A #shuf,.2\nmoveto|Cup B|B #shuf,.2\nmoveto|Cup C|C #shuf,.2\nwait|.4\nmoveto|Pea|P #shuf,0\nmoveto|Cup B|BU #shuf,.4\nshow|Pea\nsound||event:/exploring/obstacles/bicyclebell\nwait|1.6\nmoveto|Cup B|B #shuf,.4\nwait|.5\nhide|Pea\nmoveto|Cup A|AL #shuf,.25\nmoveto|Cup B|BL #shuf,.25\nmoveto|Cup C|CL #shuf,.25\nwait|.3\nrandom||6\ncount|shuf|=0\ncount|shuf|=1\ncount|shuf|=2\ncount|shuf|=3\ncount|shuf|=4\ncount|shuf|=5\nmoveto|Cup A|AL #shuf,.7\nmoveto|Cup B|BL #shuf,.7\nmoveto|Cup C|CL #shuf,.7\nwait|.8\nmoveto|Cup A|A #shuf,.25\nmoveto|Cup B|B #shuf,.25\nmoveto|Cup C|C #shuf,.25\nwait|.3\nmoveto|Cup A|AL #shuf,.25\nmoveto|Cup B|BL #shuf,.25\nmoveto|Cup C|CL #shuf,.25\nwait|.3\nrandom||6\ncount|shuf|=0\ncount|shuf|=1\ncount|shuf|=2\ncount|shuf|=3\ncount|shuf|=4\ncount|shuf|=5\nmoveto|Cup A|AL #shuf,.7\nmoveto|Cup B|BL #shuf,.7\nmoveto|Cup C|CL #shuf,.7\nwait|.8\nmoveto|Cup A|A #shuf,.25\nmoveto|Cup B|B #shuf,.25\nmoveto|Cup C|C #shuf,.25\nwait|.3\nmoveto|Cup A|AL #shuf,.25\nmoveto|Cup B|BL #shuf,.25\nmoveto|Cup C|CL #shuf,.25\nwait|.3\nrandom||6\ncount|shuf|=0\ncount|shuf|=1\ncount|shuf|=2\ncount|shuf|=3\ncount|shuf|=4\ncount|shuf|=5\nmoveto|Cup A|AL #shuf,.7\nmoveto|Cup B|BL #shuf,.7\nmoveto|Cup C|CL #shuf,.7\nwait|.8\nmoveto|Cup A|A #shuf,.25\nmoveto|Cup B|B #shuf,.25\nmoveto|Cup C|C #shuf,.25\nwait|.3\nmoveto|Cup A|AL #shuf,.25\nmoveto|Cup B|BL #shuf,.25\nmoveto|Cup C|CL #shuf,.25\nwait|.3\nrandom||6\ncount|shuf|=0\ncount|shuf|=1\ncount|shuf|=2\ncount|shuf|=3\ncount|shuf|=4\ncount|shuf|=5\nmoveto|Cup A|AL #shuf,.7\nmoveto|Cup B|BL #shuf,.7\nmoveto|Cup C|CL #shuf,.7\nwait|.8\nmoveto|Cup A|A #shuf,.25\nmoveto|Cup B|B #shuf,.25\nmoveto|Cup C|C #shuf,.25\nwait|.3\nmoveto|Cup A|AL #shuf,.25\nmoveto|Cup B|BL #shuf,.25\nmoveto|Cup C|CL #shuf,.25\nwait|.3\nrandom||6\ncount|shuf|=0\ncount|shuf|=1\ncount|shuf|=2\ncount|shuf|=3\ncount|shuf|=4\ncount|shuf|=5\nmoveto|Cup A|AL #shuf,.7\nmoveto|Cup B|BL #shuf,.7\nmoveto|Cup C|CL #shuf,.7\nwait|.8\nmoveto|Cup A|A #shuf,.25\nmoveto|Cup B|B #shuf,.25\nmoveto|Cup C|C #shuf,.25\nwait|.3\ncount|cupg|=2\nmessage||And stop. Which cup is the pea under?
+prop cupbell else.use=message||Not now: either the cups are still moving, they are waiting for you to lift one, or this game is already won. The white card at the other end puts the cups back.
+prop cupcard obj.name=cupcard
+prop cupcard beh.use=Turn the card: start the cups again
+prop cupcard if.use=!signal|g_cups
+prop cupcard on.use=count|cupg|=0\nhide|Pea\nmoveto|Cup A|A #shuf,.2\nmoveto|Cup B|B #shuf,.2\nmoveto|Cup C|C #shuf,.2\nmessage||The cups go back in their row. Ring the bell for a new game.
+prop cupcard else.use=message||The card says: WON. NO SECOND HELPINGS.
+prop cupB if.use=count|cupg|=2\n!signal|g_cups
+prop cupB on.use=count|cupg|=3\nmoveto|Pea|P #shuf,0\nshow|Pea\nmoveto|Cup B|BU #shuf,.4\nsignal||g_cups\ncount|tickets|+1\nsound||event:/exploring/obstacles/bicyclebell\nmessage||The pea! A ticket drops out of the counter: ONE TICKET, WHICH CUP.
+prop cupB else.use=message||Ring the little bell on the counter first, and wait until the cups lie still.
+prop cupA if.use=count|cupg|=2\n!signal|g_cups
+prop cupA on.use=count|cupg|=3\nmessage||Empty. The pea was next door all along. Ring the bell and it goes again, as often as you like.\nmoveto|Cup A|AU #shuf,.4\nmoveto|Pea|P #shuf,0\nshow|Pea\nmoveto|Cup B|BU #shuf,.4\nwait|2.2\nmoveto|Cup A|A #shuf,.4\nmoveto|Cup B|B #shuf,.4\nwait|.5\nhide|Pea\ncount|cupg|=0
+prop cupA else.use=message||Ring the little bell on the counter first, and wait until the cups lie still.
+prop cupC if.use=count|cupg|=2\n!signal|g_cups
+prop cupC on.use=count|cupg|=3\nmessage||Empty. The pea was next door all along. Ring the bell and it goes again, as often as you like.\nmoveto|Cup C|CU #shuf,.4\nmoveto|Pea|P #shuf,0\nshow|Pea\nmoveto|Cup B|BU #shuf,.4\nwait|2.2\nmoveto|Cup C|C #shuf,.4\nmoveto|Cup B|B #shuf,.4\nwait|.5\nhide|Pea\ncount|cupg|=0
+prop cupC else.use=message||Ring the little bell on the counter first, and wait until the cups lie still.
+pop
+# --- 2. The Strong Arm: strike while the needle is in the gold -------------------------------------------------------------
+push at -12 -44 ground yaw=270
+call lg_box x=0 y=0.15 z=0.1 w=2.2 h=0.3 d=1.8 al=red
+call lg_box x=0 y=4.25 z=0.45 w=0.7 h=7.9 d=0.3 al=white
+call lg_box x=-0.425 y=4.25 z=0.45 w=0.15 h=7.9 d=0.4 al=red
+call lg_box x=0.425 y=4.25 z=0.45 w=0.15 h=7.9 d=0.4 al=red
+call lg_box x=0 y=1.03 z=0.28 w=0.6 h=0.06 d=0.04 al=gold
+call lg_box x=0 y=1.88 z=0.28 w=0.6 h=0.06 d=0.04 al=gold
+call lg_box x=0 y=2.73 z=0.28 w=0.6 h=0.06 d=0.04 al=gold
+call lg_box x=0 y=3.58 z=0.28 w=0.6 h=0.06 d=0.04 al=gold
+call lg_box x=0 y=4.43 z=0.28 w=0.6 h=0.06 d=0.04 al=gold
+call lg_box x=0 y=5.28 z=0.28 w=0.6 h=0.06 d=0.04 al=gold
+call lg_box x=0 y=6.13 z=0.28 w=0.6 h=0.06 d=0.04 al=gold
+call lg_box x=0 y=6.98 z=0.28 w=0.6 h=0.06 d=0.04 al=gold
+call lg_disc x=0 y=8.8 z=0.45 d=1.3 t=0.25 al=gong tilt=90 yaw=0
+call lg_box x=0 y=0.625 z=0.165 w=0.5 h=0.25 d=0.23 al=puck
+prop puck obj.name=Puck
+call lg_box x=0 y=8 z=0.165 w=0.5 h=0.25 d=0.23 al=puckup
+prop puckup obj.name=Puck up
+prop puckup beh.hidden=1
+prop puckup col.mode=none
+call lg_box x=0 y=0.625 z=0.165 w=0.5 h=0.25 d=0.23 al=puckdn
+prop puckdn obj.name=Puck home
+prop puckdn beh.hidden=1
+prop puckdn col.mode=none
+call lg_box x=0 y=3.2 z=0.165 w=0.5 h=0.25 d=0.23 al=puckmid
+prop puckmid obj.name=Puck mid
+prop puckmid beh.hidden=1
+prop puckmid col.mode=none
+call lg_disc x=0 y=0.42 z=-0.45 d=0.6 t=0.24 al=strike tilt=0 yaw=0
+place Crate_Big_01 - at 2.4 0.6 y=0 yaw=20 sit
+call lg_box x=1.2 y=0.55 z=-1.05 w=0.1 h=1.1 d=0.1 al=pole
+call lg_box x=2.8 y=0.55 z=-1.05 w=0.1 h=1.1 d=0.1 al=pole
+call lg_box x=2 y=1.5 z=-1.05 w=2.1 h=0.8 d=0.06 al=white
+call lg_box x=1.125 y=1.325 z=-1.09 w=0.15 h=0.25 d=0.04 al=red
+call lg_box x=1.325 y=1.325 z=-1.09 w=0.15 h=0.25 d=0.04 al=grey
+call lg_box x=1.525 y=1.325 z=-1.09 w=0.15 h=0.25 d=0.04 al=red
+call lg_box x=1.725 y=1.325 z=-1.09 w=0.15 h=0.25 d=0.04 al=grey
+call lg_box x=1.925 y=1.325 z=-1.09 w=0.15 h=0.25 d=0.04 al=red
+call lg_box x=2.125 y=1.325 z=-1.09 w=0.15 h=0.25 d=0.04 al=grey
+call lg_box x=2.325 y=1.325 z=-1.09 w=0.15 h=0.25 d=0.04 al=gold
+call lg_box x=2.525 y=1.325 z=-1.09 w=0.15 h=0.25 d=0.04 al=gold
+call lg_box x=2.725 y=1.325 z=-1.09 w=0.15 h=0.25 d=0.04 al=gold
+call lg_box x=1.125 y=1.475 z=-1.15 w=0.05 h=0.65 d=0.06 al=needle
+prop needle obj.name=Needle
+prop needle col.mode=none
+call lg_box x=1.125 y=1.475 z=-1.15 w=.16 h=.65 d=.06 al=ndm0
+prop ndm0 obj.name=N 0
+prop ndm0 beh.hidden=1
+prop ndm0 col.mode=none
+call lg_box x=1.325 y=1.475 z=-1.15 w=.16 h=.65 d=.06 al=ndm1
+prop ndm1 obj.name=N 1
+prop ndm1 beh.hidden=1
+prop ndm1 col.mode=none
+call lg_box x=1.525 y=1.475 z=-1.15 w=.16 h=.65 d=.06 al=ndm2
+prop ndm2 obj.name=N 2
+prop ndm2 beh.hidden=1
+prop ndm2 col.mode=none
+call lg_box x=1.725 y=1.475 z=-1.15 w=.16 h=.65 d=.06 al=ndm3
+prop ndm3 obj.name=N 3
+prop ndm3 beh.hidden=1
+prop ndm3 col.mode=none
+call lg_box x=1.925 y=1.475 z=-1.15 w=.16 h=.65 d=.06 al=ndm4
+prop ndm4 obj.name=N 4
+prop ndm4 beh.hidden=1
+prop ndm4 col.mode=none
+call lg_box x=2.125 y=1.475 z=-1.15 w=.16 h=.65 d=.06 al=ndm5
+prop ndm5 obj.name=N 5
+prop ndm5 beh.hidden=1
+prop ndm5 col.mode=none
+call lg_box x=2.325 y=1.475 z=-1.15 w=.16 h=.65 d=.06 al=ndm6
+prop ndm6 obj.name=N 6
+prop ndm6 beh.hidden=1
+prop ndm6 col.mode=none
+call lg_box x=2.525 y=1.475 z=-1.15 w=.16 h=.65 d=.06 al=ndm7
+prop ndm7 obj.name=N 7
+prop ndm7 beh.hidden=1
+prop ndm7 col.mode=none
+call lg_box x=2.725 y=1.475 z=-1.15 w=.16 h=.65 d=.06 al=ndm8
+prop ndm8 obj.name=N 8
+prop ndm8 beh.hidden=1
+prop ndm8 col.mode=none
+call lg_box x=2 y=0.85 z=-1.1 w=0.2 h=0.2 d=0.2 al=crank
+call lg_box x=2 y=1.025 z=-1.07 w=0.06 h=0.15 d=0.06 al=pole
+call lg_box x=2.5 y=0.95 z=-1.095 w=0.3 h=0.3 d=0.05 al=armcard
+prop armcard obj.name=armcard
+prop armcard col.mode=box
+prop armcard beh.use=Turn the card: stop the needle and start again
+prop armcard if.use=!signal|g_arm
+prop armcard on.use=count|arm|=0\ncount|pow|=0\nmoveto|Needle|N 0,.3\nmessage||The needle drops back to nothing. Turn the crank to set it swinging.
+prop armcard else.use=message||The card says: WON. MIND THE BELL.
+prop crank obj.name=crank
+prop crank beh.use=Set the needle swinging
+prop crank if.use=count|arm|=0\n!signal|g_arm
+prop crank on.use=count|arm|=1\nsound||event:/ui/click\ncount|pow|=1\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=2\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=3\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=4\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=5\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=6\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=7\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=8\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=8\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=7\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=6\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=5\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=4\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=3\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=2\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=1\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=1\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=2\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=3\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=4\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=5\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=6\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=7\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=8\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=8\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=7\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=6\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=5\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=4\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=3\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=2\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=1\nmoveto|Needle|N #pow,.3\nwait|.35\ncount|pow|=0\nmoveto|Needle|N 0,.3\ncount|arm|=0
+prop crank else.use=message||The needle is already swinging, or you have already won here.
+prop strike obj.name=strike
+prop strike col.mode=box
+prop strike beh.use=Bring down your fist
+prop strike if.use=count|pow|>=6\n!signal|g_arm
+prop strike on.use=signal||g_arm\ncount|tickets|+1\nsound||event:/exploring/utopia/scale/6_oildrum\nmoveto|Puck|Puck up,.5\nwait|.5\nsound||event:/exploring/obstacles/bicyclebell\nmessage||BONG! It was never about strength. ONE TICKET, THE STRONG ARM.
+prop strike else.use=sound||event:/exploring/utopia/scale/6_oildrum\nmoveto|Puck|Puck mid,.4\nwait|.5\nmoveto|Puck|Puck home,.5\nmessage||Thud. Set the needle swinging, and strike while it stands in the gold.
+place Note_Sign rarm at -2.6 -1.6 ground yaw=180 sit
+call lg_box x=0 y=0 z=-1.75 w=3 h=0.04 d=1.7 al=mat
+call lg_box x=-3 y=2.1 z=1.45 w=0.12 h=4.2 d=0.1 al=pole
+call lg_box x=3 y=2.1 z=1.45 w=0.12 h=4.2 d=0.1 al=pole
+call lg_box x=0 y=3.7 z=1.41 w=6.2 h=0.8 d=0.06 al=signback
+push at 0 1.37 y=3.45 yaw=0
+call lg_ch_S x=-2.079 y=0 z=0 c=0.09 d=0.06 al=gold
+call lg_ch_T x=-1.647 y=0 z=0 c=0.09 d=0.06 al=gold
+call lg_ch_R x=-1.215 y=0 z=0 c=0.09 d=0.06 al=gold
+call lg_ch_O x=-0.783 y=0 z=0 c=0.09 d=0.06 al=gold
+call lg_ch_N x=-0.351 y=0 z=0 c=0.09 d=0.06 al=gold
+call lg_ch_G x=0.081 y=0 z=0 c=0.09 d=0.06 al=gold
+call lg_ch_A x=0.945 y=0 z=0 c=0.09 d=0.06 al=gold
+call lg_ch_R x=1.377 y=0 z=0 c=0.09 d=0.06 al=gold
+call lg_ch_M x=1.809 y=0 z=0 c=0.09 d=0.06 al=gold
+pop
+pop
+# --- 3. The One-Man Band: five sounds in a row, shown as well as heard -----------------------------------------------------
+push at 12 -60 ground yaw=90
+call lg_box x=-2.6 y=1.475 z=-1.9 w=0.14 h=3.55 d=0.14 al=pole
+call lg_box x=-2.6 y=1.3 z=1.8 w=0.14 h=3.2 d=0.14 al=pole
+call lg_box x=2.6 y=1.475 z=-1.9 w=0.14 h=3.55 d=0.14 al=pole
+call lg_box x=2.6 y=1.3 z=1.8 w=0.14 h=3.2 d=0.14 al=pole
+call lg_box x=-2.5 y=3.12 z=-.15 w=.5 h=.06 d=4.5 al=blue tilt=5
+call lg_box x=-2.5 y=2.91 z=-2.37 w=0.5 h=0.58 d=0.06 al=blue
+call lg_box x=-2.5 y=1.425 z=1.81 w=0.5 h=2.85 d=0.06 al=white
+call lg_box x=-2 y=3.12 z=-.15 w=.5 h=.06 d=4.5 al=white tilt=5
+call lg_box x=-2 y=2.91 z=-2.37 w=0.5 h=0.58 d=0.06 al=white
+call lg_box x=-2 y=1.425 z=1.81 w=0.5 h=2.85 d=0.06 al=blue
+call lg_box x=-1.5 y=3.12 z=-.15 w=.5 h=.06 d=4.5 al=blue tilt=5
+call lg_box x=-1.5 y=2.91 z=-2.37 w=0.5 h=0.58 d=0.06 al=blue
+call lg_box x=-1.5 y=1.425 z=1.81 w=0.5 h=2.85 d=0.06 al=white
+call lg_box x=-1 y=3.12 z=-.15 w=.5 h=.06 d=4.5 al=white tilt=5
+call lg_box x=-1 y=2.91 z=-2.37 w=0.5 h=0.58 d=0.06 al=white
+call lg_box x=-1 y=1.425 z=1.81 w=0.5 h=2.85 d=0.06 al=blue
+call lg_box x=-0.5 y=3.12 z=-.15 w=.5 h=.06 d=4.5 al=blue tilt=5
+call lg_box x=-0.5 y=2.91 z=-2.37 w=0.5 h=0.58 d=0.06 al=blue
+call lg_box x=-0.5 y=1.425 z=1.81 w=0.5 h=2.85 d=0.06 al=white
+call lg_box x=0 y=3.12 z=-.15 w=.5 h=.06 d=4.5 al=white tilt=5
+call lg_box x=0 y=2.91 z=-2.37 w=0.5 h=0.58 d=0.06 al=white
+call lg_box x=0 y=1.425 z=1.81 w=0.5 h=2.85 d=0.06 al=blue
+call lg_box x=0.5 y=3.12 z=-.15 w=.5 h=.06 d=4.5 al=blue tilt=5
+call lg_box x=0.5 y=2.91 z=-2.37 w=0.5 h=0.58 d=0.06 al=blue
+call lg_box x=0.5 y=1.425 z=1.81 w=0.5 h=2.85 d=0.06 al=white
+call lg_box x=1 y=3.12 z=-.15 w=.5 h=.06 d=4.5 al=white tilt=5
+call lg_box x=1 y=2.91 z=-2.37 w=0.5 h=0.58 d=0.06 al=white
+call lg_box x=1 y=1.425 z=1.81 w=0.5 h=2.85 d=0.06 al=blue
+call lg_box x=1.5 y=3.12 z=-.15 w=.5 h=.06 d=4.5 al=blue tilt=5
+call lg_box x=1.5 y=2.91 z=-2.37 w=0.5 h=0.58 d=0.06 al=blue
+call lg_box x=1.5 y=1.425 z=1.81 w=0.5 h=2.85 d=0.06 al=white
+call lg_box x=2 y=3.12 z=-.15 w=.5 h=.06 d=4.5 al=white tilt=5
+call lg_box x=2 y=2.91 z=-2.37 w=0.5 h=0.58 d=0.06 al=white
+call lg_box x=2 y=1.425 z=1.81 w=0.5 h=2.85 d=0.06 al=blue
+call lg_box x=2.5 y=3.12 z=-.15 w=.5 h=.06 d=4.5 al=blue tilt=5
+call lg_box x=2.5 y=2.91 z=-2.37 w=0.5 h=0.58 d=0.06 al=blue
+call lg_box x=2.5 y=1.425 z=1.81 w=0.5 h=2.85 d=0.06 al=white
+call lg_box x=0 y=0.48 z=-1.52 w=5 h=0.96 d=0.06 al=blue
+call lg_box x=0 y=0.99 z=-1.575 w=5.2 h=0.06 d=0.95 al=counter
+call lg_box x=-2.4 y=0.48 z=-1.95 w=0.12 h=0.96 d=0.1 al=pole
+call lg_box x=2.4 y=0.48 z=-1.95 w=0.12 h=0.96 d=0.1 al=pole
+call lg_box x=0 y=3.75 z=-2.25 w=5.5 h=0.8 d=0.1 al=signback
+push at 0 -2.31 y=3.5 yaw=0
+call lg_ch_O x=-2.511 y=0 z=0 c=0.09 d=0.06 al=gold
+call lg_ch_N x=-2.079 y=0 z=0 c=0.09 d=0.06 al=gold
+call lg_ch_E x=-1.647 y=0 z=0 c=0.09 d=0.06 al=gold
+call lg_ch_M x=-0.783 y=0 z=0 c=0.09 d=0.06 al=gold
+call lg_ch_A x=-0.351 y=0 z=0 c=0.09 d=0.06 al=gold
+call lg_ch_N x=0.081 y=0 z=0 c=0.09 d=0.06 al=gold
+call lg_ch_B x=0.945 y=0 z=0 c=0.09 d=0.06 al=gold
+call lg_ch_A x=1.377 y=0 z=0 c=0.09 d=0.06 al=gold
+call lg_ch_N x=1.809 y=0 z=0 c=0.09 d=0.06 al=gold
+call lg_ch_D x=2.241 y=0 z=0 c=0.09 d=0.06 al=gold
+pop
+place Tangaroa_BirthdayKit_WallBalloons1 - at -2.5 -2.5 y=3.2 yaw=0
+place Tangaroa_BirthdayKit_WallBalloons1 - at 2.5 -2.5 y=3.2 yaw=0
+place Placeable_HonkHorn_3 iviking at -1.9 -1.55 y=1.04 yaw=0 sit
+prop iviking obj.name=iviking
+prop iviking beh.use=Blow the cow horn
+prop iviking col.mode=box
+prop iviking on.use=sound||event:/crafting/horns/viking\norder|Band|3
+prop iviking on.wrong=message||PARP. That was not how it went. From the beginning: five sounds, and you may hear them as often as you like.
+call lg_disc x=-1.9 y=2.05 z=-1.7 d=0.3 t=0.08 al=stviking tilt=90 yaw=0
+prop stviking obj.name=stviking
+prop stviking beh.hidden=1
+call lg_disc x=-0.95 y=1.17 z=-1.55 d=0.34 t=0.3 al=ibell tilt=0 yaw=0
+prop ibell obj.name=ibell
+prop ibell beh.use=Ring the bell
+prop ibell col.mode=box
+prop ibell on.use=sound||event:/exploring/obstacles/bicyclebell\norder|Band|1
+prop ibell on.wrong=message||PARP. That was not how it went. From the beginning: five sounds, and you may hear them as often as you like.
+call lg_disc x=-0.95 y=2.05 z=-1.7 d=0.3 t=0.08 al=stbell tilt=90 yaw=0
+prop stbell obj.name=stbell
+prop stbell beh.hidden=1
+place UT_Harpoon_Barrel idrum at 0 -1.55 y=1.02 yaw=0 scale=.45 sit
+prop idrum obj.name=idrum
+prop idrum beh.use=Thump the drum
+prop idrum col.mode=box
+prop idrum on.use=sound||event:/exploring/utopia/scale/6_oildrum\norder|Band|5
+prop idrum on.wrong=message||PARP. That was not how it went. From the beginning: five sounds, and you may hear them as often as you like.
+call lg_disc x=0 y=2.05 z=-1.7 d=0.3 t=0.08 al=stdrum tilt=90 yaw=0
+prop stdrum obj.name=stdrum
+prop stdrum beh.hidden=1
+place Placeable_HonkHorn_1 iair at 0.95 -1.55 y=1.04 yaw=0 sit
+prop iair obj.name=iair
+prop iair beh.use=Squeeze the air horn
+prop iair col.mode=box
+prop iair on.use=sound||event:/crafting/horns/air\norder|Band|2
+prop iair on.wrong=message||PARP. That was not how it went. From the beginning: five sounds, and you may hear them as often as you like.
+call lg_disc x=0.95 y=2.05 z=-1.7 d=0.3 t=0.08 al=stair tilt=90 yaw=0
+prop stair obj.name=stair
+prop stair beh.hidden=1
+place Placeable_HonkHorn_2 ibugle at 1.9 -1.55 y=1.04 yaw=0 sit
+prop ibugle obj.name=ibugle
+prop ibugle beh.use=Blow the bugle
+prop ibugle col.mode=box
+prop ibugle on.use=sound||event:/crafting/horns/bugle\norder|Band|4
+prop ibugle on.wrong=message||PARP. That was not how it went. From the beginning: five sounds, and you may hear them as often as you like.
+call lg_disc x=1.9 y=2.05 z=-1.7 d=0.3 t=0.08 al=stbugle tilt=90 yaw=0
+prop stbugle obj.name=stbugle
+prop stbugle beh.hidden=1
+prop iviking on.solved=signal||g_band\ncount|tickets|+1\nmessage||The whole band at once, and then applause from nobody at all. ONE TICKET, ONE-MAN BAND.
+call lg_box x=2.3 y=1.195 z=-1.7 w=0.3 h=0.35 d=0.4 al=score
+prop score obj.name=score
+prop score beh.use=Wind up the music box and listen
+prop score on.use=message||Five sounds. A star lights over each one as it plays.\nshow|stbell\nsound||event:/exploring/obstacles/bicyclebell\nwait|1.3\nhide|stbell\nwait|.25\nshow|stair\nsound||event:/crafting/horns/air\nwait|1.3\nhide|stair\nwait|.25\nshow|stviking\nsound||event:/crafting/horns/viking\nwait|1.3\nhide|stviking\nwait|.25\nshow|stbugle\nsound||event:/crafting/horns/bugle\nwait|1.3\nhide|stbugle\nwait|.25\nshow|stdrum\nsound||event:/exploring/utopia/scale/6_oildrum\nwait|1.3\nhide|stdrum\nwait|.25
+place Note_Sign rband at -3.5 -2.6 ground yaw=180 sit
+pop
+# --- the claw crane and the prize counter ----------------------------------------------------------------------------------
+push at 12 -44 ground yaw=90
+place Claw_ControlBoard claw at 0 0 y=0 yaw=180 sit
+prop claw obj.name=claw
+prop claw if.use=take|TradeToken|1
+prop claw on.use=count|claw|+1\nsound||event:/exploring/obstacles/tangaroa/clawmachine/cm_move\nmessage||The coin clinks. The claw trembles, dips, and for once does not let go.\nwait|2\nsound||event:/exploring/obstacles/tangaroa/clawmachine/cm_drop\nrandom||5\ngive||Leather*2\ngive||Glass*3\ngive||Battery*1\ngive||Wool*2\ngive||Rope*4
+prop claw else.use=message||ONE TRADE COIN A GO. Everything the claw drops is yours. There are trade coins in the tins and boxes around the fair.
+place Crate_Big_01 pz0 at -3.4 0 y=0 yaw=0 sit scale=1.1
+prop pz0 obj.name=pz0
+prop pz0 trade.give=TradeToken*1
+prop pz0 trade.get=Placeable_Recipe_RedMelon*1
+prop pz0 trade.stock=1
+place Crate_Big_01 pz1 at -2 0 y=0 yaw=0 sit scale=1.1
+prop pz1 obj.name=pz1
+prop pz1 trade.give=TradeToken*1
+prop pz1 trade.get=Placeable_Recipe_Mangonana*1
+prop pz1 trade.stock=1
+place Crate_Big_01 pz2 at 2 0 y=0 yaw=0 sit scale=1.1
+prop pz2 obj.name=pz2
+prop pz2 trade.give=TradeToken*2
+prop pz2 trade.get=Placeable_HonkHorn_2*1
+prop pz2 trade.stock=2
+place Crate_Big_01 pz3 at 3.4 0 y=0 yaw=0 sit scale=1.1
+prop pz3 obj.name=pz3
+prop pz3 trade.give=TradeToken*2
+prop pz3 trade.get=Placeable_LuckyCat*1
+prop pz3 trade.stock=2
+place Crate_Big_01 pz4 at 4.8 0 y=0 yaw=0 sit scale=1.1
+prop pz4 obj.name=pz4
+prop pz4 trade.give=TradeToken*1
+prop pz4 trade.get=HealingSalve*2
+prop pz4 trade.stock=3
+call lg_box x=0.6 y=3.1 z=0.73 w=10.4 h=0.8 d=0.06 al=signback
+call lg_box x=-4.4 y=1.8 z=0.83 w=0.12 h=3.6 d=0.1 al=pole
+call lg_box x=5.6 y=1.8 z=0.83 w=0.12 h=3.6 d=0.1 al=pole
+push at 0.6 0.69 y=2.86 yaw=0
+call lg_ch_E x=-4.23 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_V x=-3.75 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_E x=-3.27 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_R x=-2.79 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_Y x=-2.31 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_O x=-1.35 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_N x=-0.87 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_E x=-0.39 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_A x=0.57 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_W x=1.53 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_I x=2.01 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_N x=2.49 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_N x=2.97 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_E x=3.45 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_R x=3.93 y=0 z=0 c=0.1 d=0.06 al=gold
+pop
+place Placeable_LuckyCat - at 2.75 0.2 y=0 yaw=180
+pop
+place Tangaroa_BirthdayKit_PresentPile1 - at 8.4 -50 ground yaw=90 sit
+place Tangaroa_BirthdayKit_PresentPile2 - at 8.6 -38.6 ground yaw=270 sit
+place TP_Moontown_TarpCrate01_Clean - at -14 -52 ground yaw=15 sit
+place TP_Moontown_TarpCrate02_Clean - at 15.5 -52 ground yaw=40 sit
+place TP_Moontown_Barrel01_Clean - at -9.2 -52.2 ground yaw=0 sit
+place TP_Moontown_Barrel01_Clean - at -9.9 -51.4 ground yaw=0 sit
+place TangaroaBench - at -8.4 -36.5 ground yaw=90 sit
+place TangaroaBench - at 8.4 -33.5 ground yaw=270 sit
+place Placeable_Firework - at -15 -37.5 ground yaw=0 sit
+place Placeable_Firework - at -15.5 -38.1 ground yaw=0 sit
+place Placeable_Flag_01 - at -9.4 -68 ground yaw=0 sit
+place Placeable_Flag_02 - at 9.4 -68 ground yaw=90 sit
+place Placeable_Flag_03 - at -9.4 -36 ground yaw=180 sit
+place Placeable_Flag_04 - at 9.4 -26 ground yaw=270 sit
+place Placeable_Flag_05 - at -9.4 -24 ground yaw=0 sit
+place Placeable_Flag_06 - at -20 -24 ground yaw=90 sit
+place Placeable_Flag_07 - at 22 -24 ground yaw=180 sit
+# --- 4. Walk the Plank: a beam, three wind machines and a bell -------------------------------------------------------------
+push at -38 -30 h=3
+call lg_box x=12.42 y=-0.027 z=0 w=0.48 h=0.546 d=1.6 al=wood2
+call lg_box x=12 y=0.096 z=0 w=0.48 h=0.792 d=1.6 al=wood
+call lg_box x=11.58 y=0.219 z=0 w=0.48 h=1.038 d=1.6 al=wood2
+call lg_box x=11.16 y=0.342 z=0 w=0.48 h=1.284 d=1.6 al=wood
+call lg_box x=10.74 y=0.465 z=0 w=0.48 h=1.53 d=1.6 al=wood2
+call lg_box x=10.32 y=0.588 z=0 w=0.48 h=1.776 d=1.6 al=wood
+call lg_box x=9.9 y=0.711 z=0 w=0.48 h=2.022 d=1.6 al=wood2
+call lg_box x=9.48 y=0.834 z=0 w=0.48 h=2.268 d=1.6 al=wood
+call lg_box x=9.06 y=0.957 z=0 w=0.48 h=2.514 d=1.6 al=wood2
+call lg_box x=8.64 y=1.08 z=0 w=0.48 h=2.76 d=1.6 al=wood
+call lg_box x=8.22 y=1.203 z=0 w=0.48 h=3.006 d=1.6 al=wood2
+call lg_box x=7.8 y=1.326 z=0 w=0.48 h=3.252 d=1.6 al=wood
+call lg_box x=7.38 y=1.449 z=0 w=0.48 h=3.498 d=1.6 al=wood2
+call lg_box x=6 y=3.1 z=0 w=2.4 h=0.2 d=2 al=wood
+call lg_box x=-2.1 y=3.125 z=0 w=14.2 h=0.15 d=0.6 al=plank
+call lg_box x=-10.3 y=3.1 z=0 w=2.6 h=0.2 d=2.4 al=wood
+call lg_box x=-12.6 y=1.6 z=0 w=2 h=0.2 d=2.4 al=wood2
+call lg_box x=5 y=1.3 z=-0.9 w=0.18 h=3.4 d=0.18 al=pole
+call lg_box x=5 y=1.3 z=0.9 w=0.18 h=3.4 d=0.18 al=pole
+call lg_box x=7 y=1.3 z=-0.9 w=0.18 h=3.4 d=0.18 al=pole
+call lg_box x=7 y=1.3 z=0.9 w=0.18 h=3.4 d=0.18 al=pole
+call lg_box x=-9.2 y=1.3 z=-1 w=0.18 h=3.4 d=0.18 al=pole
+call lg_box x=-9.2 y=1.3 z=1 w=0.18 h=3.4 d=0.18 al=pole
+call lg_box x=-11.4 y=1.3 z=-1 w=0.18 h=3.4 d=0.18 al=pole
+call lg_box x=-11.4 y=1.3 z=1 w=0.18 h=3.4 d=0.18 al=pole
+call lg_box x=-13.4 y=0.55 z=-1 w=0.2 h=1.9 d=0.2 al=pole
+call lg_box x=-13.4 y=0.55 z=1 w=0.2 h=1.9 d=0.2 al=pole
+call lg_box x=-4.4 y=1.325 z=0 w=0.18 h=3.45 d=0.18 al=pole
+call lg_box x=0.4 y=1.325 z=0 w=0.18 h=3.45 d=0.18 al=pole
+place Zone_Trigger gust0 at 2.9 0 y=4.1 yaw=0
+prop gust0 obj.name=gust0
+prop gust0 zone.id=Wind machine 1
+prop gust0 zone.radius=1.5
+prop gust0 zone.push=0,0,1,7
+prop gust0 zone.pulse=1.4,2.6,0.0
+call lg_box x=2.9 y=1.9 z=-3.4 w=0.24 h=4.4 d=0.24 al=pole
+call lg_disc x=2.9 y=4.1 z=-3.4 d=0.5 t=0.5 al=red tilt=90 yaw=0
+call lg_box x=2.9 y=4.1 z=-3.2 w=2.6 h=.34 d=.06 al=red roll=0
+call lg_box x=2.9 y=4.1 z=-3.2 w=2.6 h=.34 d=.06 al=white roll=60
+call lg_box x=2.9 y=4.1 z=-3.2 w=2.6 h=.34 d=.06 al=white roll=120
+place Zone_Trigger gust1 at -2 0 y=4.1 yaw=0
+prop gust1 obj.name=gust1
+prop gust1 zone.id=Wind machine 2
+prop gust1 zone.radius=1.5
+prop gust1 zone.push=0,0,-1,7
+prop gust1 zone.pulse=1.4,2.6,1.3
+call lg_box x=-2 y=1.9 z=3.4 w=0.24 h=4.4 d=0.24 al=pole
+call lg_disc x=-2 y=4.1 z=3.4 d=0.5 t=0.5 al=red tilt=90 yaw=0
+call lg_box x=-2 y=4.1 z=3.2 w=2.6 h=.34 d=.06 al=red roll=0
+call lg_box x=-2 y=4.1 z=3.2 w=2.6 h=.34 d=.06 al=white roll=60
+call lg_box x=-2 y=4.1 z=3.2 w=2.6 h=.34 d=.06 al=white roll=120
+place Zone_Trigger gust2 at -6.8 0 y=4.1 yaw=0
+prop gust2 obj.name=gust2
+prop gust2 zone.id=Wind machine 3
+prop gust2 zone.radius=1.5
+prop gust2 zone.push=0,0,1,7
+prop gust2 zone.pulse=1.4,2.6,2.6
+call lg_box x=-6.8 y=1.9 z=-3.4 w=0.24 h=4.4 d=0.24 al=pole
+call lg_disc x=-6.8 y=4.1 z=-3.4 d=0.5 t=0.5 al=red tilt=90 yaw=0
+call lg_box x=-6.8 y=4.1 z=-3.2 w=2.6 h=.34 d=.06 al=red roll=0
+call lg_box x=-6.8 y=4.1 z=-3.2 w=2.6 h=.34 d=.06 al=white roll=60
+call lg_box x=-6.8 y=4.1 z=-3.2 w=2.6 h=.34 d=.06 al=white roll=120
+call lg_box x=-11.4 y=4.05 z=0 w=0.2 h=1.7 d=0.12 al=pole
+call lg_box x=-11.075 y=4.85 z=0 w=0.75 h=0.1 d=0.1 al=pole
+call lg_disc x=-10.75 y=4.5 z=0 d=0.5 t=0.45 al=plankbell tilt=0 yaw=0
+prop plankbell col.mode=box
+prop plankbell obj.name=plankbell
+prop plankbell beh.use=Ring the bell
+prop plankbell if.use=!signal|g_plank
+prop plankbell on.use=signal||g_plank\ncount|tickets|+1\nsound||event:/exploring/obstacles/bicyclebell\nmessage||You walked the plank and nothing bit you. ONE TICKET, WALK THE PLANK.
+prop plankbell else.use=sound||event:/exploring/obstacles/bicyclebell
+pop
+place Note_Sign rplank at -24.2 -32.2 ground yaw=180 sit
+# --- 5. The Canvas Maze ----------------------------------------------------------------------------------------------------
+push at 40 -36 h=3
+call lg_box x=-7 y=1.25 z=-5.6 w=0.1 h=2.9 d=2.8 al=mz2
+call lg_box x=-5.6 y=1.25 z=-7 w=2.8 h=2.9 d=0.1 al=mz2
+call lg_box x=-7 y=1.25 z=-2.8 w=0.1 h=2.9 d=2.8 al=mz1
+call lg_box x=-5.6 y=1.25 z=-1.4 w=2.8 h=2.9 d=0.1 al=mz1
+call lg_box x=-4.2 y=1.25 z=0 w=0.1 h=2.9 d=2.8 al=mz2
+call lg_box x=-7 y=1.25 z=2.8 w=0.1 h=2.9 d=2.8 al=mz1
+call lg_box x=-7 y=1.25 z=5.6 w=0.1 h=2.9 d=2.8 al=mz2
+call lg_box x=-5.6 y=1.25 z=7 w=2.8 h=2.9 d=0.1 al=mz2
+call lg_box x=-2.8 y=1.25 z=-7 w=2.8 h=2.9 d=0.1 al=mz1
+call lg_box x=-2.8 y=1.25 z=-4.2 w=2.8 h=2.9 d=0.1 al=mz1
+call lg_box x=-1.4 y=1.25 z=0 w=0.1 h=2.9 d=2.8 al=mz1
+call lg_box x=-1.4 y=1.25 z=2.8 w=0.1 h=2.9 d=2.8 al=mz2
+call lg_box x=-2.8 y=1.25 z=4.2 w=2.8 h=2.9 d=0.1 al=mz2
+call lg_box x=-2.8 y=1.25 z=7 w=2.8 h=2.9 d=0.1 al=mz1
+call lg_box x=0 y=1.25 z=-7 w=2.8 h=2.9 d=0.1 al=mz2
+call lg_box x=0 y=1.25 z=-4.2 w=2.8 h=2.9 d=0.1 al=mz2
+call lg_box x=0 y=1.25 z=-1.4 w=2.8 h=2.9 d=0.1 al=mz1
+call lg_box x=0 y=1.25 z=1.4 w=2.8 h=2.9 d=0.1 al=mz2
+call lg_box x=0 y=1.25 z=7 w=2.8 h=2.9 d=0.1 al=mz2
+call lg_box x=1.4 y=1.25 z=5.6 w=0.1 h=2.9 d=2.8 al=mz2
+call lg_box x=2.8 y=1.25 z=-7 w=2.8 h=2.9 d=0.1 al=mz1
+call lg_box x=2.8 y=1.25 z=-4.2 w=2.8 h=2.9 d=0.1 al=mz1
+call lg_box x=4.2 y=1.25 z=-2.8 w=0.1 h=2.9 d=2.8 al=mz2
+call lg_box x=2.8 y=1.25 z=-1.4 w=2.8 h=2.9 d=0.1 al=mz2
+call lg_box x=2.8 y=1.25 z=1.4 w=2.8 h=2.9 d=0.1 al=mz1
+call lg_box x=2.8 y=1.25 z=4.2 w=2.8 h=2.9 d=0.1 al=mz2
+call lg_box x=2.8 y=1.25 z=7 w=2.8 h=2.9 d=0.1 al=mz1
+call lg_box x=7 y=1.25 z=-5.6 w=0.1 h=2.9 d=2.8 al=mz2
+call lg_box x=5.6 y=1.25 z=-7 w=2.8 h=2.9 d=0.1 al=mz2
+call lg_box x=7 y=1.25 z=-2.8 w=0.1 h=2.9 d=2.8 al=mz1
+call lg_box x=7 y=1.25 z=0 w=0.1 h=2.9 d=2.8 al=mz2
+call lg_box x=5.6 y=1.25 z=1.4 w=2.8 h=2.9 d=0.1 al=mz2
+call lg_box x=7 y=1.25 z=2.8 w=0.1 h=2.9 d=2.8 al=mz1
+call lg_box x=7 y=1.25 z=5.6 w=0.1 h=2.9 d=2.8 al=mz2
+call lg_box x=5.6 y=1.25 z=7 w=2.8 h=2.9 d=0.1 al=mz2
+call lg_box x=-7 y=1.325 z=-7 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=-7 y=1.325 z=-4.2 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=-7 y=1.325 z=-1.4 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=-7 y=1.325 z=1.4 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=-7 y=1.325 z=4.2 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=-7 y=1.325 z=7 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=-4.2 y=1.325 z=-7 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=-4.2 y=1.325 z=-4.2 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=-4.2 y=1.325 z=-1.4 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=-4.2 y=1.325 z=1.4 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=-4.2 y=1.325 z=4.2 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=-4.2 y=1.325 z=7 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=-1.4 y=1.325 z=-7 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=-1.4 y=1.325 z=-4.2 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=-1.4 y=1.325 z=-1.4 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=-1.4 y=1.325 z=1.4 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=-1.4 y=1.325 z=4.2 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=-1.4 y=1.325 z=7 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=1.4 y=1.325 z=-7 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=1.4 y=1.325 z=-4.2 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=1.4 y=1.325 z=-1.4 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=1.4 y=1.325 z=1.4 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=1.4 y=1.325 z=4.2 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=1.4 y=1.325 z=7 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=4.2 y=1.325 z=-7 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=4.2 y=1.325 z=-4.2 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=4.2 y=1.325 z=-1.4 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=4.2 y=1.325 z=1.4 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=4.2 y=1.325 z=4.2 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=4.2 y=1.325 z=7 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=7 y=1.325 z=-7 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=7 y=1.325 z=-4.2 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=7 y=1.325 z=-1.4 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=7 y=1.325 z=1.4 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=7 y=1.325 z=4.2 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=7 y=1.325 z=7 w=0.14 h=3.05 d=0.14 al=pole
+call lg_box x=0 y=0.55 z=0 w=0.14 h=1.1 d=0.14 al=pole
+call lg_disc x=0 y=1.25 z=0 d=0.5 t=0.4 al=mazebell tilt=0 yaw=0
+prop mazebell col.mode=box
+prop mazebell obj.name=mazebell
+prop mazebell beh.use=Ring the bell
+prop mazebell if.use=!signal|g_maze
+prop mazebell on.use=signal||g_maze\ncount|tickets|+1\nsound||event:/exploring/obstacles/bicyclebell\nmessage||The middle! A ticket is pinned under the bell. ONE TICKET, THE CANVAS MAZE.
+prop mazebell else.use=sound||event:/exploring/obstacles/bicyclebell
+place Loot_ChestSmall mazechest at 2.8 5.6 y=0 yaw=30 sit
+pop
+place Note_Sign rmaze at 32 -39.4 ground yaw=90 sit
+# --- 6. The Coaster: two ladders up, one line down to the bell on Penny Rock -----------------------------------------------
+push at 54 -4 h=3
+call lg_box x=-2.2 y=2.95 z=-2.2 w=0.28 h=6.9 d=0.28 al=red
+call lg_box x=-2.2 y=9.7 z=-2.2 w=0.24 h=6.6 d=0.24 al=white
+call lg_box x=-2.2 y=2.95 z=2.2 w=0.28 h=6.9 d=0.28 al=red
+call lg_box x=-2.2 y=9.7 z=2.2 w=0.24 h=6.6 d=0.24 al=white
+call lg_box x=2.2 y=2.95 z=-2.2 w=0.28 h=6.9 d=0.28 al=red
+call lg_box x=2.2 y=9.7 z=-2.2 w=0.24 h=6.6 d=0.24 al=white
+call lg_box x=2.2 y=2.95 z=2.2 w=0.28 h=6.9 d=0.28 al=red
+call lg_box x=2.2 y=9.7 z=2.2 w=0.24 h=6.6 d=0.24 al=white
+call lg_box x=0 y=6.4 z=-0.2 w=5 h=0.2 d=5.4 al=wood
+call lg_box x=0 y=12.9 z=0.65 w=5 h=0.2 d=3.7 al=wood2
+call lg_box x=-2.2 y=2.4 z=0 w=.1 h=.12 d=5 al=gold tilt=-28
+call lg_box x=0 y=2.4 z=2.2 w=5 h=.12 d=.1 al=gold roll=-28
+call lg_box x=-2.2 y=4.8 z=0 w=.1 h=.12 d=5 al=gold tilt=-28
+call lg_box x=0 y=4.8 z=2.2 w=5 h=.12 d=.1 al=gold roll=-28
+call lg_box x=2.2 y=2.4 z=0 w=.1 h=.12 d=5 al=gold tilt=28
+call lg_box x=0 y=2.4 z=2.2 w=5 h=.12 d=.1 al=gold roll=28
+call lg_box x=2.2 y=4.8 z=0 w=.1 h=.12 d=5 al=gold tilt=28
+call lg_box x=0 y=4.8 z=2.2 w=5 h=.12 d=.1 al=gold roll=28
+place LandmarkLadder_6m - at -1.4 -3.15 y=0 yaw=0
+place LandmarkLadder_6m - at 1.4 -1.45 y=6.5 yaw=0
+call lg_box x=-2.45 y=7 z=-0.2 w=0.08 h=0.08 d=5.48 al=brass
+call lg_box x=-2.45 y=7.5 z=-0.2 w=0.08 h=0.08 d=5.48 al=brass
+call lg_box x=-2.45 y=7.01 z=-2.9 w=0.1 h=1.06 d=0.1 al=brass
+call lg_box x=-2.45 y=7.01 z=-0.2 w=0.1 h=1.06 d=0.1 al=brass
+call lg_box x=-2.45 y=7.01 z=2.5 w=0.1 h=1.06 d=0.1 al=brass
+call lg_box x=-2.45 y=13.5 z=0.65 w=0.08 h=0.08 d=3.78 al=brass
+call lg_box x=-2.45 y=14 z=0.65 w=0.08 h=0.08 d=3.78 al=brass
+call lg_box x=-2.45 y=13.51 z=-1.2 w=0.1 h=1.06 d=0.1 al=brass
+call lg_box x=-2.45 y=13.51 z=0.65 w=0.1 h=1.06 d=0.1 al=brass
+call lg_box x=-2.45 y=13.51 z=2.5 w=0.1 h=1.06 d=0.1 al=brass
+call lg_box x=2.45 y=7 z=-0.2 w=0.08 h=0.08 d=5.48 al=brass
+call lg_box x=2.45 y=7.5 z=-0.2 w=0.08 h=0.08 d=5.48 al=brass
+call lg_box x=2.45 y=7.01 z=-2.9 w=0.1 h=1.06 d=0.1 al=brass
+call lg_box x=2.45 y=7.01 z=-0.2 w=0.1 h=1.06 d=0.1 al=brass
+call lg_box x=2.45 y=7.01 z=2.5 w=0.1 h=1.06 d=0.1 al=brass
+call lg_box x=2.45 y=13.5 z=0.65 w=0.08 h=0.08 d=3.78 al=brass
+call lg_box x=2.45 y=14 z=0.65 w=0.08 h=0.08 d=3.78 al=brass
+call lg_box x=2.45 y=13.51 z=-1.2 w=0.1 h=1.06 d=0.1 al=brass
+call lg_box x=2.45 y=13.51 z=0.65 w=0.1 h=1.06 d=0.1 al=brass
+call lg_box x=2.45 y=13.51 z=2.5 w=0.1 h=1.06 d=0.1 al=brass
+call lg_box x=0 y=7 z=2.45 w=4.98 h=0.08 d=0.08 al=brass
+call lg_box x=0 y=7.5 z=2.45 w=4.98 h=0.08 d=0.08 al=brass
+call lg_box x=-2.45 y=7.01 z=2.45 w=0.1 h=1.06 d=0.1 al=brass
+call lg_box x=0 y=7.01 z=2.45 w=0.1 h=1.06 d=0.1 al=brass
+call lg_box x=2.45 y=7.01 z=2.45 w=0.1 h=1.06 d=0.1 al=brass
+call lg_box x=0 y=13.5 z=2.45 w=4.98 h=0.08 d=0.08 al=brass
+call lg_box x=0 y=14 z=2.45 w=4.98 h=0.08 d=0.08 al=brass
+call lg_box x=-2.45 y=13.51 z=2.45 w=0.1 h=1.06 d=0.1 al=brass
+call lg_box x=0 y=13.51 z=2.45 w=0.1 h=1.06 d=0.1 al=brass
+call lg_box x=2.45 y=13.51 z=2.45 w=0.1 h=1.06 d=0.1 al=brass
+call lg_box x=-2.2 y=14.5 z=2.175 w=0.16 h=3 d=0.15 al=pole
+call lg_box x=2.2 y=14.5 z=2.175 w=0.16 h=3 d=0.15 al=pole
+call lg_box x=0 y=15.5 z=2.1 w=4.8 h=1 d=0.1 al=signback
+push at 0 2.03 y=15.15 yaw=0
+call lg_ch_C x=-1.749 y=0 z=0 c=0.11 d=0.06 al=gold
+call lg_ch_O x=-1.221 y=0 z=0 c=0.11 d=0.06 al=gold
+call lg_ch_A x=-0.693 y=0 z=0 c=0.11 d=0.06 al=gold
+call lg_ch_S x=-0.165 y=0 z=0 c=0.11 d=0.06 al=gold
+call lg_ch_T x=0.363 y=0 z=0 c=0.11 d=0.06 al=gold
+call lg_ch_E x=0.891 y=0 z=0 c=0.11 d=0.06 al=gold
+call lg_ch_R x=1.419 y=0 z=0 c=0.11 d=0.06 al=gold
+pop
+pop
+place ZiplinePath_Landmark coast at 54 -5.2 h=16
+zipfrom coast 53 -5.1 h=16
+zipto coast 65 -54.5
+prop coast obj.name=coast
+place ZiplinePath_Landmark pennyline at 62 -57 h=14
+zipfrom pennyline 62.2 -57.5 ground
+zipto pennyline 31 -73
+prop pennyline obj.name=pennyline
+push at 67 -59 ground
+call lg_box x=0 y=0.85 z=0 w=0.14 h=2.3 d=0.14 al=pole
+call lg_disc x=0 y=1.75 z=-0.3 d=0.6 t=0.5 al=pennybell tilt=0 yaw=0
+call lg_box x=0 y=2 z=-0.15 w=0.1 h=0.1 d=0.5 al=pole
+pop
+prop pennybell col.mode=box
+prop pennybell obj.name=pennybell
+prop pennybell beh.use=Ring the bell
+prop pennybell if.use=!signal|g_coast
+prop pennybell on.use=signal||g_coast\ncount|tickets|+1\nsound||event:/exploring/obstacles/bicyclebell\nmessage||The bell on Penny Rock rings out over the whole fair. ONE TICKET, THE COASTER. The short line goes back down to the gate.
+prop pennybell else.use=sound||event:/exploring/obstacles/bicyclebell
+place Loot_Chest loan at 50 -7.6 ground yaw=180 sit
+place Note_Sign rcoast at 51.6 -8.2 ground yaw=180 sit
+place Loot_ChestSmall pennybox at 64.6 -60.6 ground yaw=130 sit
+place CaravanRocketDebris_Top1 - at 69 -57 ground yaw=30 sit
+# --- the race track and the betting booth ----------------------------------------------------------------------------------
+push at 0 0 h=3
+call lg_box x=0 y=-0.035 z=-8.1 w=34 h=0.13 d=9.8 al=track
+call lg_box x=0 y=0.04 z=-13 w=34 h=0.02 d=0.08 al=white
+call lg_box x=0 y=0.04 z=-11.4 w=34 h=0.02 d=0.08 al=white
+call lg_box x=0 y=0.04 z=-9.8 w=34 h=0.02 d=0.08 al=white
+call lg_box x=0 y=0.04 z=-8.2 w=34 h=0.02 d=0.08 al=white
+call lg_box x=0 y=0.04 z=-6.6 w=34 h=0.02 d=0.08 al=white
+call lg_box x=0 y=0.04 z=-5 w=34 h=0.02 d=0.08 al=white
+call lg_box x=0 y=0.04 z=-3.4 w=34 h=0.02 d=0.08 al=white
+call lg_box x=14.2 y=0.045 z=-12.6 w=0.4 h=0.03 d=0.8 al=black
+call lg_box x=14.6 y=0.045 z=-12.6 w=0.4 h=0.03 d=0.8 al=white
+call lg_box x=14.2 y=0.045 z=-11.8 w=0.4 h=0.03 d=0.8 al=white
+call lg_box x=14.6 y=0.045 z=-11.8 w=0.4 h=0.03 d=0.8 al=black
+call lg_box x=14.2 y=0.045 z=-11 w=0.4 h=0.03 d=0.8 al=black
+call lg_box x=14.6 y=0.045 z=-11 w=0.4 h=0.03 d=0.8 al=white
+call lg_box x=14.2 y=0.045 z=-10.2 w=0.4 h=0.03 d=0.8 al=white
+call lg_box x=14.6 y=0.045 z=-10.2 w=0.4 h=0.03 d=0.8 al=black
+call lg_box x=14.2 y=0.045 z=-9.4 w=0.4 h=0.03 d=0.8 al=black
+call lg_box x=14.6 y=0.045 z=-9.4 w=0.4 h=0.03 d=0.8 al=white
+call lg_box x=14.2 y=0.045 z=-8.6 w=0.4 h=0.03 d=0.8 al=white
+call lg_box x=14.6 y=0.045 z=-8.6 w=0.4 h=0.03 d=0.8 al=black
+call lg_box x=14.2 y=0.045 z=-7.8 w=0.4 h=0.03 d=0.8 al=black
+call lg_box x=14.6 y=0.045 z=-7.8 w=0.4 h=0.03 d=0.8 al=white
+call lg_box x=14.2 y=0.045 z=-7 w=0.4 h=0.03 d=0.8 al=white
+call lg_box x=14.6 y=0.045 z=-7 w=0.4 h=0.03 d=0.8 al=black
+call lg_box x=14.2 y=0.045 z=-6.2 w=0.4 h=0.03 d=0.8 al=black
+call lg_box x=14.6 y=0.045 z=-6.2 w=0.4 h=0.03 d=0.8 al=white
+call lg_box x=14.2 y=0.045 z=-5.4 w=0.4 h=0.03 d=0.8 al=white
+call lg_box x=14.6 y=0.045 z=-5.4 w=0.4 h=0.03 d=0.8 al=black
+call lg_box x=14.2 y=0.045 z=-4.6 w=0.4 h=0.03 d=0.8 al=black
+call lg_box x=14.6 y=0.045 z=-4.6 w=0.4 h=0.03 d=0.8 al=white
+call lg_box x=14.2 y=0.045 z=-3.8 w=0.4 h=0.03 d=0.8 al=white
+call lg_box x=14.6 y=0.045 z=-3.8 w=0.4 h=0.03 d=0.8 al=black
+call lg_box x=-17 y=2.35 z=-3 w=0.2 h=5.3 d=0.2 al=pole
+call lg_box x=17 y=2.35 z=-3 w=0.2 h=5.3 d=0.2 al=pole
+call lg_box x=-11.5 y=3.1 z=4 w=1 h=6.2 d=0.1 al=white
+call lg_box x=-10.5 y=3.1 z=4 w=1 h=6.2 d=0.1 al=red
+call lg_box x=-9.5 y=3.1 z=4 w=1 h=6.2 d=0.1 al=white
+call lg_box x=-8.5 y=3.1 z=4 w=1 h=6.2 d=0.1 al=red
+call lg_box x=-7.5 y=3.1 z=4 w=1 h=6.2 d=0.1 al=white
+call lg_box x=-6.5 y=3.1 z=4 w=1 h=6.2 d=0.1 al=red
+call lg_box x=-5.5 y=3.1 z=4 w=1 h=6.2 d=0.1 al=white
+call lg_box x=-4.5 y=3.1 z=4 w=1 h=6.2 d=0.1 al=red
+call lg_box x=-3.5 y=3.1 z=4 w=1 h=6.2 d=0.1 al=white
+call lg_box x=-2.5 y=3.1 z=4 w=1 h=6.2 d=0.1 al=red
+call lg_box x=-1.5 y=3.1 z=4 w=1 h=6.2 d=0.1 al=white
+call lg_box x=-0.5 y=3.1 z=4 w=1 h=6.2 d=0.1 al=red
+call lg_box x=0.5 y=3.1 z=4 w=1 h=6.2 d=0.1 al=white
+call lg_box x=1.5 y=3.1 z=4 w=1 h=6.2 d=0.1 al=red
+call lg_box x=2.5 y=3.1 z=4 w=1 h=6.2 d=0.1 al=white
+call lg_box x=3.5 y=3.1 z=4 w=1 h=6.2 d=0.1 al=red
+call lg_box x=4.5 y=3.1 z=4 w=1 h=6.2 d=0.1 al=white
+call lg_box x=5.5 y=3.1 z=4 w=1 h=6.2 d=0.1 al=red
+call lg_box x=6.5 y=3.1 z=4 w=1 h=6.2 d=0.1 al=white
+call lg_box x=7.5 y=3.1 z=4 w=1 h=6.2 d=0.1 al=red
+call lg_box x=8.5 y=3.1 z=4 w=1 h=6.2 d=0.1 al=white
+call lg_box x=9.5 y=3.1 z=4 w=1 h=6.2 d=0.1 al=red
+call lg_box x=10.5 y=3.1 z=4 w=1 h=6.2 d=0.1 al=white
+call lg_box x=11.5 y=3.1 z=4 w=1 h=6.2 d=0.1 al=red
+call lg_box x=-12 y=3.05 z=4.18 w=0.24 h=6.9 d=0.24 al=pole
+call lg_box x=-4 y=3.05 z=4.18 w=0.24 h=6.9 d=0.24 al=pole
+call lg_box x=4 y=3.05 z=4.18 w=0.24 h=6.9 d=0.24 al=pole
+call lg_box x=12 y=3.05 z=4.18 w=0.24 h=6.9 d=0.24 al=pole
+call lg_disc x=-8 y=4.6 z=3.9 d=0.5 t=0.06 al=gold tilt=90 yaw=0
+call lg_disc x=-3 y=5.2 z=3.9 d=0.5 t=0.06 al=gold tilt=90 yaw=0
+call lg_disc x=5 y=4.9 z=3.9 d=0.5 t=0.06 al=gold tilt=90 yaw=0
+call lg_disc x=9.5 y=5.3 z=3.9 d=0.5 t=0.06 al=gold tilt=90 yaw=0
+call lg_disc x=0 y=4.4 z=3.88 d=2.4 t=0.08 al=gold tilt=90 yaw=0
+push at 0 3.86 y=1.6 yaw=0
+call lg_ch_T x=-6.54 y=0 z=0 c=0.2 d=0.06 al=black
+call lg_ch_H x=-5.58 y=0 z=0 c=0.2 d=0.06 al=black
+call lg_ch_E x=-4.62 y=0 z=0 c=0.2 d=0.06 al=black
+call lg_ch_G x=-2.7 y=0 z=0 c=0.2 d=0.06 al=black
+call lg_ch_R x=-1.74 y=0 z=0 c=0.2 d=0.06 al=black
+call lg_ch_E x=-0.78 y=0 z=0 c=0.2 d=0.06 al=black
+call lg_ch_A x=0.18 y=0 z=0 c=0.2 d=0.06 al=black
+call lg_ch_T x=1.14 y=0 z=0 c=0.2 d=0.06 al=black
+call lg_ch_R x=3.06 y=0 z=0 c=0.2 d=0.06 al=black
+call lg_ch_A x=4.02 y=0 z=0 c=0.2 d=0.06 al=black
+call lg_ch_C x=4.98 y=0 z=0 c=0.2 d=0.06 al=black
+call lg_ch_E x=5.94 y=0 z=0 c=0.2 d=0.06 al=black
+pop
+place Placeable_Figurine_Goat run1 at -14.5 -12.2 y=0.03 yaw=90
+prop run1 obj.name=Runner 1
+prop run1 col.mode=none
+place Placeable_Figurine_Goat wm55 at -14.5 -12.2 y=0.03 yaw=90
+prop wm55 obj.name=R1 0
+prop wm55 beh.hidden=1
+prop wm55 col.mode=none
+place Placeable_Figurine_Goat wm56 at -8 -12.2 y=0.03 yaw=90
+prop wm56 obj.name=R1 1
+prop wm56 beh.hidden=1
+prop wm56 col.mode=none
+place Placeable_Figurine_Goat wm57 at -1 -12.2 y=0.03 yaw=90
+prop wm57 obj.name=R1 2
+prop wm57 beh.hidden=1
+prop wm57 col.mode=none
+place Placeable_Figurine_Goat wm58 at 5.5 -12.2 y=0.03 yaw=90
+prop wm58 obj.name=R1 3
+prop wm58 beh.hidden=1
+prop wm58 col.mode=none
+place Placeable_Figurine_Goat wm59 at 12.2 -12.2 y=0.03 yaw=90
+prop wm59 obj.name=R1 4
+prop wm59 beh.hidden=1
+prop wm59 col.mode=none
+place Placeable_Figurine_Goat wm60 at 14.8 -12.2 y=0.03 yaw=90
+prop wm60 obj.name=R1 5
+prop wm60 beh.hidden=1
+prop wm60 col.mode=none
+call lg_numsign x=-16.4 z=-12.2 a=0 b=1 al=num
+place Placeable_Figurine_Goat run2 at -14.5 -10.6 y=0.03 yaw=90
+prop run2 obj.name=Runner 2
+prop run2 col.mode=none
+place Placeable_Figurine_Goat wm61 at -14.5 -10.6 y=0.03 yaw=90
+prop wm61 obj.name=R2 0
+prop wm61 beh.hidden=1
+prop wm61 col.mode=none
+place Placeable_Figurine_Goat wm62 at -8 -10.6 y=0.03 yaw=90
+prop wm62 obj.name=R2 1
+prop wm62 beh.hidden=1
+prop wm62 col.mode=none
+place Placeable_Figurine_Goat wm63 at -1 -10.6 y=0.03 yaw=90
+prop wm63 obj.name=R2 2
+prop wm63 beh.hidden=1
+prop wm63 col.mode=none
+place Placeable_Figurine_Goat wm64 at 5.5 -10.6 y=0.03 yaw=90
+prop wm64 obj.name=R2 3
+prop wm64 beh.hidden=1
+prop wm64 col.mode=none
+place Placeable_Figurine_Goat wm65 at 12.2 -10.6 y=0.03 yaw=90
+prop wm65 obj.name=R2 4
+prop wm65 beh.hidden=1
+prop wm65 col.mode=none
+place Placeable_Figurine_Goat wm66 at 14.8 -10.6 y=0.03 yaw=90
+prop wm66 obj.name=R2 5
+prop wm66 beh.hidden=1
+prop wm66 col.mode=none
+call lg_numsign x=-16.4 z=-10.6 a=0 b=2 al=num
+place Placeable_Figurine_Goat run3 at -14.5 -9 y=0.03 yaw=90
+prop run3 obj.name=Runner 3
+prop run3 col.mode=none
+place Placeable_Figurine_Goat wm67 at -14.5 -9 y=0.03 yaw=90
+prop wm67 obj.name=R3 0
+prop wm67 beh.hidden=1
+prop wm67 col.mode=none
+place Placeable_Figurine_Goat wm68 at -8 -9 y=0.03 yaw=90
+prop wm68 obj.name=R3 1
+prop wm68 beh.hidden=1
+prop wm68 col.mode=none
+place Placeable_Figurine_Goat wm69 at -1 -9 y=0.03 yaw=90
+prop wm69 obj.name=R3 2
+prop wm69 beh.hidden=1
+prop wm69 col.mode=none
+place Placeable_Figurine_Goat wm70 at 5.5 -9 y=0.03 yaw=90
+prop wm70 obj.name=R3 3
+prop wm70 beh.hidden=1
+prop wm70 col.mode=none
+place Placeable_Figurine_Goat wm71 at 12.2 -9 y=0.03 yaw=90
+prop wm71 obj.name=R3 4
+prop wm71 beh.hidden=1
+prop wm71 col.mode=none
+place Placeable_Figurine_Goat wm72 at 14.8 -9 y=0.03 yaw=90
+prop wm72 obj.name=R3 5
+prop wm72 beh.hidden=1
+prop wm72 col.mode=none
+call lg_numsign x=-16.4 z=-9 a=0 b=3 al=num
+place Placeable_Figurine_Goat run4 at -14.5 -7.4 y=0.03 yaw=90
+prop run4 obj.name=Runner 4
+prop run4 col.mode=none
+place Placeable_Figurine_Goat wm73 at -14.5 -7.4 y=0.03 yaw=90
+prop wm73 obj.name=R4 0
+prop wm73 beh.hidden=1
+prop wm73 col.mode=none
+place Placeable_Figurine_Goat wm74 at -8 -7.4 y=0.03 yaw=90
+prop wm74 obj.name=R4 1
+prop wm74 beh.hidden=1
+prop wm74 col.mode=none
+place Placeable_Figurine_Goat wm75 at -1 -7.4 y=0.03 yaw=90
+prop wm75 obj.name=R4 2
+prop wm75 beh.hidden=1
+prop wm75 col.mode=none
+place Placeable_Figurine_Goat wm76 at 5.5 -7.4 y=0.03 yaw=90
+prop wm76 obj.name=R4 3
+prop wm76 beh.hidden=1
+prop wm76 col.mode=none
+place Placeable_Figurine_Goat wm77 at 12.2 -7.4 y=0.03 yaw=90
+prop wm77 obj.name=R4 4
+prop wm77 beh.hidden=1
+prop wm77 col.mode=none
+place Placeable_Figurine_Goat wm78 at 14.8 -7.4 y=0.03 yaw=90
+prop wm78 obj.name=R4 5
+prop wm78 beh.hidden=1
+prop wm78 col.mode=none
+call lg_numsign x=-16.4 z=-7.4 a=0 b=4 al=num
+place Placeable_Figurine_Goat run5 at -14.5 -5.8 y=0.03 yaw=90
+prop run5 obj.name=Runner 5
+prop run5 col.mode=none
+place Placeable_Figurine_Goat wm79 at -14.5 -5.8 y=0.03 yaw=90
+prop wm79 obj.name=R5 0
+prop wm79 beh.hidden=1
+prop wm79 col.mode=none
+place Placeable_Figurine_Goat wm80 at -8 -5.8 y=0.03 yaw=90
+prop wm80 obj.name=R5 1
+prop wm80 beh.hidden=1
+prop wm80 col.mode=none
+place Placeable_Figurine_Goat wm81 at -1 -5.8 y=0.03 yaw=90
+prop wm81 obj.name=R5 2
+prop wm81 beh.hidden=1
+prop wm81 col.mode=none
+place Placeable_Figurine_Goat wm82 at 5.5 -5.8 y=0.03 yaw=90
+prop wm82 obj.name=R5 3
+prop wm82 beh.hidden=1
+prop wm82 col.mode=none
+place Placeable_Figurine_Goat wm83 at 12.2 -5.8 y=0.03 yaw=90
+prop wm83 obj.name=R5 4
+prop wm83 beh.hidden=1
+prop wm83 col.mode=none
+place Placeable_Figurine_Goat wm84 at 14.8 -5.8 y=0.03 yaw=90
+prop wm84 obj.name=R5 5
+prop wm84 beh.hidden=1
+prop wm84 col.mode=none
+call lg_numsign x=-16.4 z=-5.8 a=0 b=5 al=num
+place Placeable_Figurine_Chicken run6 at -14.5 -4.2 y=0.03 yaw=90
+prop run6 obj.name=Runner 6
+prop run6 col.mode=none
+place Placeable_Figurine_Chicken wm85 at -14.5 -4.2 y=0.03 yaw=90
+prop wm85 obj.name=R6 0
+prop wm85 beh.hidden=1
+prop wm85 col.mode=none
+place Placeable_Figurine_Chicken wm86 at -8 -4.2 y=0.03 yaw=90
+prop wm86 obj.name=R6 1
+prop wm86 beh.hidden=1
+prop wm86 col.mode=none
+place Placeable_Figurine_Chicken wm87 at -1 -4.2 y=0.03 yaw=90
+prop wm87 obj.name=R6 2
+prop wm87 beh.hidden=1
+prop wm87 col.mode=none
+place Placeable_Figurine_Chicken wm88 at 5.5 -4.2 y=0.03 yaw=90
+prop wm88 obj.name=R6 3
+prop wm88 beh.hidden=1
+prop wm88 col.mode=none
+place Placeable_Figurine_Chicken wm89 at 12.2 -4.2 y=0.03 yaw=90
+prop wm89 obj.name=R6 4
+prop wm89 beh.hidden=1
+prop wm89 col.mode=none
+place Placeable_Figurine_Chicken wm90 at 14.8 -4.2 y=0.03 yaw=90
+prop wm90 obj.name=R6 5
+prop wm90 beh.hidden=1
+prop wm90 col.mode=none
+call lg_numsign x=-16.4 z=-4.2 a=0 b=6 al=num
+pop
+push at 9.5 -18 ground
+call lg_box x=-3.4 y=1.35 z=-1.4 w=0.16 h=3.3 d=0.16 al=pole
+call lg_box x=-3.4 y=1.35 z=1.2 w=0.16 h=3.3 d=0.16 al=pole
+call lg_box x=3.4 y=1.35 z=-1.4 w=0.16 h=3.3 d=0.16 al=pole
+call lg_box x=3.4 y=1.35 z=1.2 w=0.16 h=3.3 d=0.16 al=pole
+call lg_box x=-3.25 y=3.1 z=-.1 w=.5 h=.06 d=3.4 al=red tilt=6
+call lg_box x=-2.75 y=3.1 z=-.1 w=.5 h=.06 d=3.4 al=gold tilt=6
+call lg_box x=-2.25 y=3.1 z=-.1 w=.5 h=.06 d=3.4 al=red tilt=6
+call lg_box x=-1.75 y=3.1 z=-.1 w=.5 h=.06 d=3.4 al=gold tilt=6
+call lg_box x=-1.25 y=3.1 z=-.1 w=.5 h=.06 d=3.4 al=red tilt=6
+call lg_box x=-0.75 y=3.1 z=-.1 w=.5 h=.06 d=3.4 al=gold tilt=6
+call lg_box x=-0.25 y=3.1 z=-.1 w=.5 h=.06 d=3.4 al=red tilt=6
+call lg_box x=0.25 y=3.1 z=-.1 w=.5 h=.06 d=3.4 al=gold tilt=6
+call lg_box x=0.75 y=3.1 z=-.1 w=.5 h=.06 d=3.4 al=red tilt=6
+call lg_box x=1.25 y=3.1 z=-.1 w=.5 h=.06 d=3.4 al=gold tilt=6
+call lg_box x=1.75 y=3.1 z=-.1 w=.5 h=.06 d=3.4 al=red tilt=6
+call lg_box x=2.25 y=3.1 z=-.1 w=.5 h=.06 d=3.4 al=gold tilt=6
+call lg_box x=2.75 y=3.1 z=-.1 w=.5 h=.06 d=3.4 al=red tilt=6
+call lg_box x=3.25 y=3.1 z=-.1 w=.5 h=.06 d=3.4 al=gold tilt=6
+call lg_box x=0 y=0.5 z=-1.06 w=6.8 h=1 d=0.08 al=red
+call lg_box x=0 y=1.03 z=-1.1 w=7 h=0.06 d=0.8 al=counter
+call lg_box x=0 y=2.7 z=-1.58 w=6.8 h=0.5 d=0.08 al=signback
+push at 0 -1.64 y=2.5 yaw=0
+call lg_ch_P x=-2.808 y=0 z=0 c=0.08 d=0.06 al=gold
+call lg_ch_L x=-2.424 y=0 z=0 c=0.08 d=0.06 al=gold
+call lg_ch_A x=-2.04 y=0 z=0 c=0.08 d=0.06 al=gold
+call lg_ch_C x=-1.656 y=0 z=0 c=0.08 d=0.06 al=gold
+call lg_ch_E x=-1.272 y=0 z=0 c=0.08 d=0.06 al=gold
+call lg_ch_Y x=-0.504 y=0 z=0 c=0.08 d=0.06 al=gold
+call lg_ch_O x=-0.12 y=0 z=0 c=0.08 d=0.06 al=gold
+call lg_ch_U x=0.264 y=0 z=0 c=0.08 d=0.06 al=gold
+call lg_ch_R x=0.648 y=0 z=0 c=0.08 d=0.06 al=gold
+call lg_ch_B x=1.416 y=0 z=0 c=0.08 d=0.06 al=gold
+call lg_ch_E x=1.8 y=0 z=0 c=0.08 d=0.06 al=gold
+call lg_ch_T x=2.184 y=0 z=0 c=0.08 d=0.06 al=gold
+call lg_ch_S x=2.568 y=0 z=0 c=0.08 d=0.06 al=gold
+pop
+call lg_box x=-2.75 y=1.28 z=-0.915 w=0.8 h=0.44 d=0.07 al=bet1
+call lg_box x=-2.75 y=1.28 z=-.97 w=.5 h=.05 d=.04 al=gold
+place Placeable_Figurine_Goat - at -2.75 -1.2 y=1.06 yaw=180 scale=.22
+call lg_box x=-1.75 y=1.28 z=-0.915 w=0.8 h=0.44 d=0.07 al=bet2
+call lg_box x=-1.75 y=1.28 z=-.97 w=.5 h=.05 d=.04 al=gold
+place Placeable_Figurine_Goat - at -1.75 -1.2 y=1.06 yaw=180 scale=.22
+call lg_box x=-0.75 y=1.28 z=-0.915 w=0.8 h=0.44 d=0.07 al=bet3
+call lg_box x=-0.75 y=1.28 z=-.97 w=.5 h=.05 d=.04 al=gold
+place Placeable_Figurine_Goat - at -0.75 -1.2 y=1.06 yaw=180 scale=.22
+call lg_box x=0.25 y=1.28 z=-0.915 w=0.8 h=0.44 d=0.07 al=bet4
+call lg_box x=0.25 y=1.28 z=-.97 w=.5 h=.05 d=.04 al=gold
+place Placeable_Figurine_Goat - at 0.25 -1.2 y=1.06 yaw=180 scale=.22
+call lg_box x=1.25 y=1.28 z=-0.915 w=0.8 h=0.44 d=0.07 al=bet5
+call lg_box x=1.25 y=1.28 z=-.97 w=.5 h=.05 d=.04 al=gold
+place Placeable_Figurine_Goat - at 1.25 -1.2 y=1.06 yaw=180 scale=.22
+call lg_box x=2.25 y=1.28 z=-0.915 w=0.8 h=0.44 d=0.07 al=bet6
+call lg_box x=2.25 y=1.28 z=-.97 w=.5 h=.05 d=.04 al=gold
+place Placeable_Figurine_Chicken - at 2.25 -1.2 y=1.06 yaw=180 scale=.22
+call lg_disc x=3.15 y=1.2 z=-1.15 d=0.2 t=0.2 al=whistle tilt=0 yaw=0
+pop
+prop whistle col.mode=box
+prop whistle obj.name=whistle
+prop whistle beh.use=Blow the whistle: everybody back to the start
+prop whistle if.use=!signal|lastwins
+prop whistle on.use=sound||event:/crafting/horns/air\nmoveto|Runner 1|R1 0,1\nmoveto|Runner 2|R2 0,1\nmoveto|Runner 3|R3 0,1\nmoveto|Runner 4|R4 0,1\nmoveto|Runner 5|R5 0,1\nmoveto|Runner 6|R6 0,1\nwait|1\ncount|race|=0\nmessage||Everybody trots back to the start.
+prop bet1 obj.name=bet1
+prop bet1 beh.use=All six tickets on number 1, Thunder
+prop bet1 if.use=count|tickets|>=6\ncount|race|=0\n!signal|lastwins
+prop bet1 on.use=count|race|=1\nmessage||Six tickets on number 1, Thunder. They are under starter's orders …\nwait|2\nsound||event:/crafting/horns/bugle\nmessage||And they are OFF!\nmoveto|Runner 1|R1 1,2.1\nmoveto|Runner 2|R2 1,2.4\nmoveto|Runner 3|R3 1,2.2\nmoveto|Runner 4|R4 1,2.5\nmoveto|Runner 5|R5 1,2.5\nwait|3\nmoveto|Runner 1|R1 2,1.9\nmoveto|Runner 2|R2 2,1.8\nmoveto|Runner 3|R3 2,2.7\nmoveto|Runner 4|R4 2,2.1\nmoveto|Runner 5|R5 2,2.1\nmoveto|Runner 6|R6 1,5.6\nwait|3\nmoveto|Runner 1|R1 3,2.9\nmoveto|Runner 2|R2 3,2.3\nmoveto|Runner 3|R3 3,2.7\nmoveto|Runner 4|R4 3,2.3\nmoveto|Runner 5|R5 3,2.5\nwait|3\nmoveto|Runner 1|R1 4,2.0\nmoveto|Runner 2|R2 4,2.5\nmoveto|Runner 3|R3 4,2.8\nmoveto|Runner 4|R4 4,2.4\nmoveto|Runner 5|R5 4,2.6\nmoveto|Runner 6|R6 2,5.6\nwait|3\nmoveto|Runner 1|R1 5,2.7\nmoveto|Runner 2|R2 5,1.0\nmoveto|Runner 3|R3 5,2.1\nmoveto|Runner 4|R4 5,2.8\nmoveto|Runner 5|R5 5,2.7\nwait|3\nsound||event:/exploring/obstacles/bicyclebell\nmessage||Lightning wins by a beard! Thunder was looking at a butterfly. The six tickets slide back over the counter: RULE ONE, NOBODY PAYS FOR LOSING.\nwait|2.5\nmoveto|Runner 1|R1 0,2\nmoveto|Runner 2|R2 0,2\nmoveto|Runner 3|R3 0,2\nmoveto|Runner 4|R4 0,2\nmoveto|Runner 5|R5 0,2\nmoveto|Runner 6|R6 0,2\nwait|2\ncount|race|=0
+prop bet1 else.use=message||The booth only takes bets of SIX TICKETS, one race at a time. If the field has lost its way, blow the whistle at the end of the counter.
+prop bet2 obj.name=bet2
+prop bet2 beh.use=All six tickets on number 2, Lightning
+prop bet2 if.use=count|tickets|>=6\ncount|race|=0\n!signal|lastwins
+prop bet2 on.use=count|race|=1\nmessage||Six tickets on number 2, Lightning. They are under starter's orders …\nwait|2\nsound||event:/crafting/horns/bugle\nmessage||And they are OFF!\nmoveto|Runner 1|R1 1,2.1\nmoveto|Runner 2|R2 1,1.8\nmoveto|Runner 3|R3 1,2.8\nmoveto|Runner 4|R4 1,2.3\nmoveto|Runner 5|R5 1,2.6\nwait|3\nmoveto|Runner 1|R1 2,2.8\nmoveto|Runner 2|R2 2,2.6\nmoveto|Runner 3|R3 2,2.8\nmoveto|Runner 4|R4 2,2.2\nmoveto|Runner 5|R5 2,2.7\nmoveto|Runner 6|R6 1,5.6\nwait|3\nmoveto|Runner 1|R1 3,2.3\nmoveto|Runner 2|R2 3,2.8\nmoveto|Runner 3|R3 3,2.8\nmoveto|Runner 4|R4 3,1.9\nmoveto|Runner 5|R5 3,1.9\nwait|3\nmoveto|Runner 1|R1 4,2.0\nmoveto|Runner 2|R2 4,2.9\nmoveto|Runner 3|R3 4,2.3\nmoveto|Runner 4|R4 4,2.5\nmoveto|Runner 5|R5 4,2.1\nmoveto|Runner 6|R6 2,5.6\nwait|3\nmoveto|Runner 1|R1 5,2.6\nmoveto|Runner 2|R2 5,2.4\nmoveto|Runner 3|R3 5,1.0\nmoveto|Runner 4|R4 5,2.4\nmoveto|Runner 5|R5 5,2.6\nwait|3\nsound||event:/exploring/obstacles/bicyclebell\nmessage||Greased Lightning wins by a beard! Lightning was looking at a butterfly. The six tickets slide back over the counter: RULE ONE, NOBODY PAYS FOR LOSING.\nwait|2.5\nmoveto|Runner 1|R1 0,2\nmoveto|Runner 2|R2 0,2\nmoveto|Runner 3|R3 0,2\nmoveto|Runner 4|R4 0,2\nmoveto|Runner 5|R5 0,2\nmoveto|Runner 6|R6 0,2\nwait|2\ncount|race|=0
+prop bet2 else.use=message||The booth only takes bets of SIX TICKETS, one race at a time. If the field has lost its way, blow the whistle at the end of the counter.
+prop bet3 obj.name=bet3
+prop bet3 beh.use=All six tickets on number 3, Greased Lightning
+prop bet3 if.use=count|tickets|>=6\ncount|race|=0\n!signal|lastwins
+prop bet3 on.use=count|race|=1\nmessage||Six tickets on number 3, Greased Lightning. They are under starter's orders …\nwait|2\nsound||event:/crafting/horns/bugle\nmessage||And they are OFF!\nmoveto|Runner 1|R1 1,2.4\nmoveto|Runner 2|R2 1,2.8\nmoveto|Runner 3|R3 1,2.6\nmoveto|Runner 4|R4 1,2.8\nmoveto|Runner 5|R5 1,2.7\nwait|3\nmoveto|Runner 1|R1 2,2.9\nmoveto|Runner 2|R2 2,2.5\nmoveto|Runner 3|R3 2,2.0\nmoveto|Runner 4|R4 2,2.7\nmoveto|Runner 5|R5 2,2.9\nmoveto|Runner 6|R6 1,5.6\nwait|3\nmoveto|Runner 1|R1 3,2.8\nmoveto|Runner 2|R2 3,2.4\nmoveto|Runner 3|R3 3,2.6\nmoveto|Runner 4|R4 3,2.0\nmoveto|Runner 5|R5 3,2.7\nwait|3\nmoveto|Runner 1|R1 4,2.4\nmoveto|Runner 2|R2 4,2.1\nmoveto|Runner 3|R3 4,1.9\nmoveto|Runner 4|R4 4,2.7\nmoveto|Runner 5|R5 4,2.9\nmoveto|Runner 6|R6 2,5.6\nwait|3\nmoveto|Runner 1|R1 5,2.1\nmoveto|Runner 2|R2 5,2.9\nmoveto|Runner 3|R3 5,2.5\nmoveto|Runner 4|R4 5,1.0\nmoveto|Runner 5|R5 5,2.2\nwait|3\nsound||event:/exploring/obstacles/bicyclebell\nmessage||Slightly Slower Lightning wins by a beard! Greased Lightning was looking at a butterfly. The six tickets slide back over the counter: RULE ONE, NOBODY PAYS FOR LOSING.\nwait|2.5\nmoveto|Runner 1|R1 0,2\nmoveto|Runner 2|R2 0,2\nmoveto|Runner 3|R3 0,2\nmoveto|Runner 4|R4 0,2\nmoveto|Runner 5|R5 0,2\nmoveto|Runner 6|R6 0,2\nwait|2\ncount|race|=0
+prop bet3 else.use=message||The booth only takes bets of SIX TICKETS, one race at a time. If the field has lost its way, blow the whistle at the end of the counter.
+prop bet4 obj.name=bet4
+prop bet4 beh.use=All six tickets on number 4, Slightly Slower Lightning
+prop bet4 if.use=count|tickets|>=6\ncount|race|=0\n!signal|lastwins
+prop bet4 on.use=count|race|=1\nmessage||Six tickets on number 4, Slightly Slower Lightning. They are under starter's orders …\nwait|2\nsound||event:/crafting/horns/bugle\nmessage||And they are OFF!\nmoveto|Runner 1|R1 1,2.1\nmoveto|Runner 2|R2 1,2.6\nmoveto|Runner 3|R3 1,2.8\nmoveto|Runner 4|R4 1,1.8\nmoveto|Runner 5|R5 1,2.5\nwait|3\nmoveto|Runner 1|R1 2,1.8\nmoveto|Runner 2|R2 2,2.6\nmoveto|Runner 3|R3 2,2.2\nmoveto|Runner 4|R4 2,2.8\nmoveto|Runner 5|R5 2,2.9\nmoveto|Runner 6|R6 1,5.6\nwait|3\nmoveto|Runner 1|R1 3,2.4\nmoveto|Runner 2|R2 3,2.9\nmoveto|Runner 3|R3 3,2.1\nmoveto|Runner 4|R4 3,1.9\nmoveto|Runner 5|R5 3,2.5\nwait|3\nmoveto|Runner 1|R1 4,1.8\nmoveto|Runner 2|R2 4,2.0\nmoveto|Runner 3|R3 4,2.2\nmoveto|Runner 4|R4 4,2.5\nmoveto|Runner 5|R5 4,2.0\nmoveto|Runner 6|R6 2,5.6\nwait|3\nmoveto|Runner 1|R1 5,2.0\nmoveto|Runner 2|R2 5,3.0\nmoveto|Runner 3|R3 5,2.3\nmoveto|Runner 4|R4 5,3.1\nmoveto|Runner 5|R5 5,1.0\nwait|3\nsound||event:/exploring/obstacles/bicyclebell\nmessage||Gerald wins by a beard! Slightly Slower Lightning was looking at a butterfly. The six tickets slide back over the counter: RULE ONE, NOBODY PAYS FOR LOSING.\nwait|2.5\nmoveto|Runner 1|R1 0,2\nmoveto|Runner 2|R2 0,2\nmoveto|Runner 3|R3 0,2\nmoveto|Runner 4|R4 0,2\nmoveto|Runner 5|R5 0,2\nmoveto|Runner 6|R6 0,2\nwait|2\ncount|race|=0
+prop bet4 else.use=message||The booth only takes bets of SIX TICKETS, one race at a time. If the field has lost its way, blow the whistle at the end of the counter.
+prop bet5 obj.name=bet5
+prop bet5 beh.use=All six tickets on number 5, Gerald
+prop bet5 if.use=count|tickets|>=6\ncount|race|=0\n!signal|lastwins
+prop bet5 on.use=count|race|=1\nmessage||Six tickets on number 5, Gerald. They are under starter's orders …\nwait|2\nsound||event:/crafting/horns/bugle\nmessage||And they are OFF!\nmoveto|Runner 1|R1 1,2.8\nmoveto|Runner 2|R2 1,2.2\nmoveto|Runner 3|R3 1,2.3\nmoveto|Runner 4|R4 1,2.4\nmoveto|Runner 5|R5 1,2.5\nwait|3\nmoveto|Runner 1|R1 2,2.5\nmoveto|Runner 2|R2 2,2.4\nmoveto|Runner 3|R3 2,2.5\nmoveto|Runner 4|R4 2,2.8\nmoveto|Runner 5|R5 2,2.4\nmoveto|Runner 6|R6 1,5.6\nwait|3\nmoveto|Runner 1|R1 3,2.3\nmoveto|Runner 2|R2 3,2.6\nmoveto|Runner 3|R3 3,2.1\nmoveto|Runner 4|R4 3,2.1\nmoveto|Runner 5|R5 3,2.9\nwait|3\nmoveto|Runner 1|R1 4,2.4\nmoveto|Runner 2|R2 4,2.4\nmoveto|Runner 3|R3 4,1.8\nmoveto|Runner 4|R4 4,2.3\nmoveto|Runner 5|R5 4,2.4\nmoveto|Runner 6|R6 2,5.6\nwait|3\nmoveto|Runner 1|R1 5,1.0\nmoveto|Runner 2|R2 5,2.0\nmoveto|Runner 3|R3 5,2.7\nmoveto|Runner 4|R4 5,2.7\nmoveto|Runner 5|R5 5,2.1\nwait|3\nsound||event:/exploring/obstacles/bicyclebell\nmessage||Thunder wins by a beard! Gerald was looking at a butterfly. The six tickets slide back over the counter: RULE ONE, NOBODY PAYS FOR LOSING.\nwait|2.5\nmoveto|Runner 1|R1 0,2\nmoveto|Runner 2|R2 0,2\nmoveto|Runner 3|R3 0,2\nmoveto|Runner 4|R4 0,2\nmoveto|Runner 5|R5 0,2\nmoveto|Runner 6|R6 0,2\nwait|2\ncount|race|=0
+prop bet5 else.use=message||The booth only takes bets of SIX TICKETS, one race at a time. If the field has lost its way, blow the whistle at the end of the counter.
+prop bet6 obj.name=bet6
+prop bet6 beh.use=All six tickets on number 6, Mrs. Buttons
+prop bet6 if.use=count|tickets|>=6\ncount|race|=0\n!signal|lastwins
+prop bet6 on.use=count|race|=1\nmessage||Six tickets on number 6, Mrs. Buttons. They are under starter's orders …\nwait|2\nsound||event:/crafting/horns/bugle\nmessage||And they are OFF!\nmoveto|Runner 1|R1 1,2.5\nmoveto|Runner 2|R2 1,2.3\nmoveto|Runner 3|R3 1,2.5\nmoveto|Runner 4|R4 1,2.2\nmoveto|Runner 5|R5 1,2.6\nmoveto|Runner 6|R6 1,5.6\nwait|3\nmoveto|Runner 1|R1 2,2.6\nmoveto|Runner 2|R2 2,1.8\nmoveto|Runner 3|R3 2,1.9\nmoveto|Runner 4|R4 2,2.5\nmoveto|Runner 5|R5 2,2.9\nwait|3\nmoveto|Runner 1|R1 3,2.1\nmoveto|Runner 2|R2 3,2.3\nmoveto|Runner 3|R3 3,2.5\nmoveto|Runner 4|R4 3,2.2\nmoveto|Runner 5|R5 3,2.2\nmoveto|Runner 6|R6 2,5.6\nwait|3\nmoveto|Runner 1|R1 4,2.1\nmoveto|Runner 2|R2 4,2.2\nmoveto|Runner 3|R3 4,2.5\nmoveto|Runner 4|R4 4,2.1\nmoveto|Runner 5|R5 4,2.2\nwait|3\nmessage||One step from the line, all five goats stop. They turn their heads. They are waiting for somebody.\nmoveto|Runner 6|R6 3,3\nwait|3\nmoveto|Runner 6|R6 4,3\nwait|3\nmoveto|Runner 6|R6 5,1.6\nwait|1.6\nsound||event:/wildlife/clucker/clucker_layegg\nmessage||MRS. BUTTONS WINS! Not one goat has ever crossed that line before her. The booth pays out: the fair itself, and whatever stands on the hill behind it.\njournal|Mrs. Buttons wins|Five goats stopped one step before the line and let the hen go first. The booth paid out in writing: GOOD FOR ONE ROCKET, USED, AND EVERYTHING IT CAN CARRY. Posy Dray is up on the hill with it.\nhide|Posy on the Hill\nshow|Posy Dray\nsignal||lastwins
+prop bet6 else.use=message||The booth only takes bets of SIX TICKETS, one race at a time. If the field has lost its way, blow the whistle at the end of the counter.
+place Note_Board runners at 3.4 -18.6 ground yaw=180 sit
+push at 16.5 -18 ground
+call lg_box x=0 y=1.3 z=0.45 w=1.8 h=2.6 d=0.9 al=signback
+call lg_box x=0 y=1.45 z=-0.005 w=1.2 h=0.9 d=0.05 al=black
+call lg_box x=0 y=0.97 z=-0.175 w=1.6 h=0.06 d=0.35 al=counter
+call lg_box x=0 y=1.35 z=-0.07 w=1 h=0.3 d=0.06 al=payout
+push at 0 -0.04 y=2.1 yaw=0
+call lg_ch_P x=-0.696 y=0 z=0 c=0.08 d=0.06 al=gold
+call lg_ch_A x=-0.312 y=0 z=0 c=0.08 d=0.06 al=gold
+call lg_ch_Y x=0.072 y=0 z=0 c=0.08 d=0.06 al=gold
+call lg_ch_S x=0.456 y=0 z=0 c=0.08 d=0.06 al=gold
+pop
+pop
+prop payout obj.name=payout
+prop payout beh.use=Push the slip through the payout window
+prop payout if.use=quest|10\ntake|story:lgslip|1
+prop payout on.use=sound||event:/raft/door/drawer_close\nmessage||The little shutter snaps open, stamps your slip PAID IN FULL, ONE MOON, and snaps shut again.\nhide|Pim Dray\nhide|Posy Dray\nshow|Pim and Posy\nsignal||paid
+prop payout else.use=message||A small brass shutter: WINNINGS PAID ON PRESENTATION OF THE SLIP. You have no slip to present.
+place RopeFence_Medium - at -15 -16 ground yaw=0 sit
+place RopeFence_Medium - at -10 -16 ground yaw=0 sit
+place RopeFence_Medium - at 17.6 -13 ground yaw=270 sit
+place RopeFence_Medium - at 17.6 -8 ground yaw=270 sit
+place TangaroaBench - at -9 -17.4 ground yaw=0 sit
+place TangaroaBench - at -13 -17.4 ground yaw=0 sit
+# --- the twins' camp -------------------------------------------------------------------------------------------------------
+store fairpost at 66 33 ground yaw=0
+place Caravan_Yellow_01 - at 60 29 ground yaw=60 sit
+place Caravan_Green_02 - at 73 24 ground yaw=290 sit
+place campfire_1 - at 67 24.5 ground yaw=0 sit
+place CaravanWorkbench - at 61.5 21.5 ground yaw=30 sit
+place CaravanWorkbench_Tools - at 61.5 21.5 ground yaw=30 sit
+place Placeable_CookingPot - at 70 18.5 ground yaw=40 sit
+place Loot_Chest campbox at 58.6 24.5 ground yaw=80 sit
+place Note_Board campboard at 66 19 ground yaw=180 sit
+place Placeable_MajorTom - at 62.6 25.6 ground yaw=200 sit
+place Dinnerchair_01 - at 65 22.4 ground yaw=30 sit
+place Dinnerchair_01 - at 69 23 ground yaw=300 sit
+place Dinnerchair_01 - at 68.6 26.6 ground yaw=220 sit
+place CaravanRocketDebris_Body1 - at 58 19 ground yaw=30 sit
+place CaravanRocketDebris_Leg2 - at 57.4 20.6 ground yaw=70 sit
+place CaravanRocketDebris_SidePlate - at 73 30 ground yaw=10 sit
+place Placeable_Cropplot_Large - at 74.5 29.5 ground yaw=20 sit
+# --- the launch hill: a rocket made of caravans, and a tin moon on a wire --------------------------------------------------
+push at 0 55 h=16
+call lg_disc x=0 y=0.1 z=0 d=8.5 t=0.2 al=pad tilt=0 yaw=0
+call lg_disc x=0 y=0.16 z=0 d=6.4 t=0.2 al=black tilt=0 yaw=0
+call lg_box x=2.192 y=0.9 z=2.192 w=0.4 h=2.8 d=0.4 al=red
+call lg_box x=-2.192 y=0.9 z=2.192 w=0.4 h=2.8 d=0.4 al=red
+call lg_box x=-2.192 y=0.9 z=-2.192 w=0.4 h=2.8 d=0.4 al=red
+call lg_box x=2.192 y=0.9 z=-2.192 w=0.4 h=2.8 d=0.4 al=red
+call lg_box x=0 y=0.11 z=-3.45 w=6.8 h=0.22 d=0.3 al=gold
+place Caravan_Blue_01 rk at 0 0 y=3.4 yaw=0 roll=90 centred
+place Caravan_Yellow_01 rk at 0 0 y=7.5 yaw=0 roll=90 centred
+place Caravan_Green_01 rk at 0 0 y=11.6 yaw=0 roll=90 centred
+call lg_disc x=0 y=13.95 z=0 d=2.9 t=0.5 al=rkr tilt=0 yaw=0
+call lg_disc x=0 y=14.45 z=0 d=2.4 t=0.5 al=rkw tilt=0 yaw=0
+call lg_disc x=0 y=14.95 z=0 d=1.9 t=0.5 al=rkr tilt=0 yaw=0
+call lg_disc x=0 y=15.45 z=0 d=1.3 t=0.5 al=rkw tilt=0 yaw=0
+call lg_disc x=0 y=15.95 z=0 d=0.7 t=0.5 al=rkr tilt=0 yaw=0
+call lg_box x=1.9 y=2.4 z=0 w=1.6 h=3 d=0.14 al=rkr
+call lg_box x=0 y=2.4 z=1.9 w=0.14 h=3 d=1.6 al=rkr
+call lg_box x=-1.9 y=2.4 z=0 w=1.6 h=3 d=0.14 al=rkr
+call lg_box x=0 y=2.4 z=-1.9 w=0.14 h=3 d=1.6 al=rkr
+call lg_disc x=0 y=0.95 z=0 d=1.5 t=0.8 al=rkw tilt=0 yaw=0
+call lg_disc x=-1.55 y=5 z=1 d=0.9 t=5 al=rkw tilt=0 yaw=0
+call lg_disc x=-1.55 y=7.8 z=1 d=0.6 t=0.6 al=rkr tilt=0 yaw=0
+call lg_disc x=1.55 y=5 z=1 d=0.9 t=5 al=rkw tilt=0 yaw=0
+call lg_disc x=1.55 y=7.8 z=1 d=0.6 t=0.6 al=rkr tilt=0 yaw=0
+prop rk obj.name=rocket
+prop rk col.mode=none
+prop rk beh.move=0,78,0
+prop rk beh.moveTime=12
+prop rk beh.moveMode=switch
+prop rkr obj.name=rocket
+prop rkr col.mode=none
+prop rkr beh.move=0,78,0
+prop rkr beh.moveTime=12
+prop rkr beh.moveMode=switch
+prop rkw obj.name=rocket
+prop rkw col.mode=none
+prop rkw beh.move=0,78,0
+prop rkw beh.moveTime=12
+prop rkw beh.moveMode=switch
+call lg_box x=-11 y=5.7 z=0 w=0.32 h=12.6 d=0.32 al=mast
+call lg_box x=-11 y=18.2 z=0 w=0.26 h=12.4 d=0.26 al=mast
+call lg_box x=-7.05 y=23.4 z=0 w=8.06 h=0.035 d=0.05 al=wire yaw=0 roll=-11.449
+call lg_box x=11 y=5.7 z=0 w=0.32 h=12.6 d=0.32 al=mast
+call lg_box x=11 y=18.2 z=0 w=0.26 h=12.4 d=0.26 al=mast
+call lg_box x=7.05 y=23.4 z=0 w=8.06 h=0.035 d=0.05 al=wire yaw=180 roll=-11.449
+call lg_disc x=0 y=22.4 z=0 d=6.2 t=0.5 al=moonface tilt=90 yaw=0
+call lg_disc x=-1.3 y=23.6 z=-0.3 d=1.2 t=0.1 al=mooncr tilt=90 yaw=0
+call lg_disc x=1.3 y=23.6 z=0.3 d=1.2 t=0.1 al=mooncr tilt=90 yaw=0
+call lg_disc x=1.2 y=21.6 z=-0.3 d=1.6 t=0.1 al=mooncr tilt=90 yaw=0
+call lg_disc x=-1.2 y=21.6 z=0.3 d=1.6 t=0.1 al=mooncr tilt=90 yaw=0
+call lg_disc x=-0.6 y=20.9 z=-0.3 d=0.8 t=0.1 al=mooncr tilt=90 yaw=0
+call lg_disc x=0.6 y=20.9 z=0.3 d=0.8 t=0.1 al=mooncr tilt=90 yaw=0
+call lg_disc x=1.5 y=23.9 z=-0.3 d=0.6 t=0.1 al=mooncr tilt=90 yaw=0
+call lg_disc x=-1.5 y=23.9 z=0.3 d=0.6 t=0.1 al=mooncr tilt=90 yaw=0
+prop moonface obj.name=moon
+prop moonface col.mode=none
+prop moonface beh.move=0,70,60
+prop moonface beh.moveTime=12
+prop moonface beh.moveMode=switch
+prop mooncr obj.name=moon
+prop mooncr col.mode=none
+prop mooncr beh.move=0,70,60
+prop mooncr beh.moveTime=12
+prop mooncr beh.moveMode=switch
+place UT_Harpoon_Barrel funnel at 4.2 2.6 y=0 yaw=0 sit scale=.5
+prop funnel obj.name=funnel
+prop funnel beh.use=Pour in the lemonade
+prop funnel col.mode=box
+prop funnel if.use=quest|6\ntake|story:lgkeg|1
+prop funnel on.use=sound||event:/exploring/utopia/scale/6_oildrum\nmessage||Glug. Glug. Something inside the rocket says "ooh". Posy writes FULL on the side in chalk. Now it has to be dark.\nsignal||fuelled
+prop funnel else.use=message||A barrel with a hose and a label: LEMONADE ONLY. The twins keep theirs under the hill.
+call lg_box x=9.4 y=0.55 z=9.5 w=0.2 h=1.1 d=0.2 al=pole
+call lg_box x=9.4 y=1.175 z=9.5 w=0.6 h=0.15 d=0.6 al=fuse
+call lg_box x=10.65 y=0.8 z=9.25 w=0.1 h=1.6 d=0.1 al=pole
+call lg_disc x=10.65 y=1.5 z=9.1 d=0.2 t=0.2 al=fusecord tilt=0 yaw=0
+prop fusecord col.mode=box
+prop fusecord obj.name=fusecord
+prop fusecord beh.use=Pull the cord: start the countdown over
+prop fusecord if.use=!signal|launch
+prop fusecord on.use=count|fuse|=0\nmessage||The countdown board drops back to TEN. Light the fuse again.
+call lg_box x=7.55 y=0.225 z=7.8 w=0.7 h=0.65 d=0.4 al=sack
+call lg_box x=7.8 y=0.75 z=7.8 w=0.6 h=0.4 d=0.3 al=sack
+call lg_box x=8.3 y=0.225 z=7.8 w=0.7 h=0.65 d=0.4 al=sack
+call lg_box x=8.5 y=0.75 z=7.8 w=0.6 h=0.4 d=0.3 al=sack
+call lg_box x=9.05 y=0.225 z=7.8 w=0.7 h=0.65 d=0.4 al=sack
+call lg_box x=9.2 y=0.75 z=7.8 w=0.6 h=0.4 d=0.3 al=sack
+call lg_box x=9.8 y=0.225 z=7.8 w=0.7 h=0.65 d=0.4 al=sack
+call lg_box x=9.9 y=0.75 z=7.8 w=0.6 h=0.4 d=0.3 al=sack
+call lg_box x=10.55 y=0.225 z=7.8 w=0.7 h=0.65 d=0.4 al=sack
+call lg_box x=10.6 y=0.75 z=7.8 w=0.6 h=0.4 d=0.3 al=sack
+place Zone_Atmosphere sparks at 0 0 y=2
+prop sparks obj.name=sparks
+prop sparks zone.radius=14
+prop sparks atmo.particles=embers
+prop sparks beh.hidden=1
+prop sparks atmo.fogAmount=0
+prop sparks atmo.lightAmount=0
+pop
+prop fuse obj.name=fuse
+prop fuse beh.use=Light the fuse
+prop fuse if.use=quest|8\n!signal|launch\ncount|fuse|=0
+prop fuse on.use=count|fuse|=1\nsound||event:/weapons/firework/launch\nmessage||The fuse fizzes along the sand. Posy: "TEN." Pim: "Nine." Posy: "We always skip to the good part."\nwait|3\nmessage||Three.\nsound||event:/ui/click\nwait|1\nmessage||Two.\nsound||event:/ui/click\nwait|1\nmessage||One.\nsound||event:/ui/click\nwait|1\nshow|sparks\nsound||event:/exploring/obstacles/rocketlaunch\nopen|rocket\nwait|1.6\nopen|moon\nmessage||It goes up. All three caravans of it. And it takes the moon along.\nwait|3\nsound||event:/weapons/firework/explode\nwait|3\nsound||event:/weapons/firework/explode\nwait|5\nhide|rocket\nhide|sparks\nmessage||The rocket is gone. The tin moon is not. It hangs up there next to the real one, as if somebody had promised it to somebody.\njournal|The moon is up|The rocket let go of the tin moon at the very top, and there it stays. Something small with a striped parachute is coming down on the launch hill.\nmoveto|nose|nose up,0\nmoveto|chute|chute up,0\nshow|nose\nshow|chute\nwait|.5\nmoveto|nose|nose dn,8\nmoveto|chute|chute dn,8\nwait|8.2\nhide|chute\nsignal||launch
+prop fuse else.use=message||Not yet: the barrel must be full, the sky must be dark, and nobody lights a fuse twice. If the fuse has gone out half way, pull the cord next to it and light it again.
+place Loot_Chest nose at 7.5 45.5 ground yaw=200 sit
+prop nose obj.name=nose
+prop nose beh.hidden=1
+place Loot_Chest nmk at 7.5 45.5 ground yaw=200 sit
+prop nmk obj.name=nose dn
+prop nmk beh.hidden=1
+prop nmk col.mode=none
+place Loot_Chest nmk2 at 7.5 45.5 y=30 yaw=200
+prop nmk2 obj.name=nose up
+prop nmk2 beh.hidden=1
+prop nmk2 col.mode=none
+push at 7.5 45.5 h=16
+call lg_disc x=0 y=3.2 z=0 d=3.4 t=0.25 al=chute tilt=0 yaw=0
+call lg_disc x=0 y=3.2 z=0 d=0.3 t=0.1 al=chmk tilt=0 yaw=0
+call lg_disc x=0 y=33.2 z=0 d=0.3 t=0.1 al=chmk2 tilt=0 yaw=0
+pop
+prop chute obj.name=chute
+prop chute beh.hidden=1
+prop chute col.mode=none
+prop chmk obj.name=chute dn
+prop chmk beh.hidden=1
+prop chmk2 obj.name=chute up
+prop chmk2 beh.hidden=1
+place Note_Board launchboard at -6 47 ground yaw=200 sit
+place TP_Moontown_Barrel01 - at -8 62 ground yaw=20 sit
+place TP_Moontown_Barrel02 - at -10 56 ground yaw=70 sit
+place TP_Moontown_Barrel03 - at 12 58 ground yaw=300 sit
+place CaravanRocketDebris_Canister - at 9 51 ground yaw=20 sit
+place CaravanRocketDebris_Door - at -9 50 ground yaw=120 sit
+place Placeable_Firework - at -12 60 ground yaw=0 sit
+place Placeable_Firework - at -12.6 60.8 ground yaw=0 sit
+# --- the rope bridge over the canyon and the bird rock ---------------------------------------------------------------------
+push at 0 0 h=16
+call lg_box x=-29.5 y=-0.03 z=55 w=26 h=0.18 d=1.4 al=plank
+call lg_box x=-42 y=0.275 z=54.3 w=0.14 h=1.75 d=0.14 al=pole
+call lg_box x=-42 y=0.275 z=55.7 w=0.14 h=1.75 d=0.14 al=pole
+call lg_box x=-35.5 y=0.275 z=54.3 w=0.14 h=1.75 d=0.14 al=pole
+call lg_box x=-35.5 y=0.275 z=55.7 w=0.14 h=1.75 d=0.14 al=pole
+call lg_box x=-29.2 y=0.275 z=54.3 w=0.14 h=1.75 d=0.14 al=pole
+call lg_box x=-29.2 y=0.275 z=55.7 w=0.14 h=1.75 d=0.14 al=pole
+call lg_box x=-23 y=0.275 z=54.3 w=0.14 h=1.75 d=0.14 al=pole
+call lg_box x=-23 y=0.275 z=55.7 w=0.14 h=1.75 d=0.14 al=pole
+call lg_box x=-17 y=0.275 z=54.3 w=0.14 h=1.75 d=0.14 al=pole
+call lg_box x=-17 y=0.275 z=55.7 w=0.14 h=1.75 d=0.14 al=pole
+call lg_box x=-38.75 y=1.1 z=54.3 w=6.5 h=0.035 d=0.05 al=wire yaw=0 roll=0
+call lg_box x=-38.75 y=0.6 z=54.3 w=6.5 h=0.035 d=0.05 al=wire yaw=0 roll=0
+call lg_box x=-32.35 y=1.1 z=54.3 w=6.3 h=0.035 d=0.05 al=wire yaw=0 roll=0
+call lg_box x=-32.35 y=0.6 z=54.3 w=6.3 h=0.035 d=0.05 al=wire yaw=0 roll=0
+call lg_box x=-26.1 y=1.1 z=54.3 w=6.2 h=0.035 d=0.05 al=wire yaw=0 roll=0
+call lg_box x=-26.1 y=0.6 z=54.3 w=6.2 h=0.035 d=0.05 al=wire yaw=0 roll=0
+call lg_box x=-20 y=1.1 z=54.3 w=6 h=0.035 d=0.05 al=wire yaw=0 roll=0
+call lg_box x=-20 y=0.6 z=54.3 w=6 h=0.035 d=0.05 al=wire yaw=0 roll=0
+call lg_box x=-38.75 y=1.1 z=55.7 w=6.5 h=0.035 d=0.05 al=wire yaw=0 roll=0
+call lg_box x=-38.75 y=0.6 z=55.7 w=6.5 h=0.035 d=0.05 al=wire yaw=0 roll=0
+call lg_box x=-32.35 y=1.1 z=55.7 w=6.3 h=0.035 d=0.05 al=wire yaw=0 roll=0
+call lg_box x=-32.35 y=0.6 z=55.7 w=6.3 h=0.035 d=0.05 al=wire yaw=0 roll=0
+call lg_box x=-26.1 y=1.1 z=55.7 w=6.2 h=0.035 d=0.05 al=wire yaw=0 roll=0
+call lg_box x=-26.1 y=0.6 z=55.7 w=6.2 h=0.035 d=0.05 al=wire yaw=0 roll=0
+call lg_box x=-20 y=1.1 z=55.7 w=6 h=0.035 d=0.05 al=wire yaw=0 roll=0
+call lg_box x=-20 y=0.6 z=55.7 w=6 h=0.035 d=0.05 al=wire yaw=0 roll=0
+pop
+place Creature_StoneBird_Caravan whitebird at -50 55 y=9 ground
+place Loot_Chest birdchest at -54 58 ground yaw=120 sit
+place DeadTree2 - at -55 52 ground yaw=0 sit
+place CaravanIsland_SmallRock_1 - at -52 60 ground yaw=40 sit
+place CaravanIsland_SmallRock_1 - at -46 51 ground yaw=140 sit
+# --- under the hill: the lemonade still ------------------------------------------------------------------------------------
+push at 0 55.5 h=3.0
+place UT_Harpoon_Barrel - at -2.2 1.6 y=0 yaw=0 sit scale=.8
+place TP_Moontown_Barrel02 - at -1.1 2.2 y=0 yaw=20 sit
+place Placeable_CookingPot - at 2.6 1.6 y=0.5 yaw=200 scale=.7
+place Loot_Chest strong at 0.6 2 y=0 yaw=180 sit
+place Crate_Big_01 - at 4 0.2 y=0 yaw=30 sit scale=.8
+place Note_Paper still at 4 0.2 y=0.72 yaw=40
+place Story_Light lm_still at -2.6 -1.6 y=0 yaw=0
+place Story_Light lm_still at 3.6 -1.4 y=0 yaw=0
+place Story_Light lm_still at -1.2 -18 y=0 yaw=0
+place Story_Light lm_still at -1.1 17 y=0 yaw=0
+place Story_Light lm_still at -17 1.6 y=0 yaw=0
+pop
+place Note_Sign dont at 2.6 23.2 ground yaw=180 sit
+place Note_Sign dont2 at -31.8 60.2 ground yaw=270 sit
+# --- the people ------------------------------------------------------------------------------------------------------------
+place Story_Islander pim at 3.6 -72 ground yaw=200
+prop pim obj.name=Pim Dray
+prop pim islander.character=Johnny
+prop pim islander.pose=stand
+prop pim talk.text=Hello. Hello. One each. I am Pim, and that was me both times. Posy is on the hill, so I am doing both of us today.\n---\nYou will be after the piece with your game on it. It is not for sale. Nothing here is for sale. It is all for WINNING.\n---\nSix stalls, six tickets. Nobody has to be strong and nobody has to be quick, and every stall lets you try again for ever. Then you take all six tickets to the booth at the race track and put them on the right one.\n> Which one is the right one?\n> Who built the rocket?\n> Hello. Hello.
+prop pim on.choice1=message||Tobias Quill stood at that booth every night for a week, and he never once lost. Always put his money on whoever was last, did Tobias.
+prop pim on.choice2=message||We did. She did the top half and I did the bottom half. We met in the middle and it hardly leaks.
+prop pim on.choice3=message||Oh, that is nice. Nobody ever does hers.
+place Story_Islander posy at 5.6 60.5 ground yaw=200
+prop posy obj.name=Posy Dray
+prop posy islander.character=Maya
+prop posy islander.pose=stand
+prop posy talk.text=Mrs. Buttons! You went with Mrs. Buttons! We have been waiting years for somebody to do that again.\n---\nSo the rocket is yours. It has never flown. It wants three things: our lemonade, the dark, and somebody to light it, because we both want to and neither will let the other.\n---\nThe lemonade is under this hill, in The Twins' Strongbox. There are three ways in and we hid all of them. One is behind something stripy.\n> Is it really lemonade?\n> Why a rocket?\n> What about the moon on the wire?
+prop posy on.choice1=message||It was lemonade when it went in.
+prop posy on.choice2=message||A man promised his little girl the moon. Somebody had to look into how.
+prop posy on.choice3=message||Tin. Four metres of washtub each side. From down on the beach you cannot tell it from the other one. That was the whole idea.
+prop posy beh.hidden=1
+place Story_Islander posy0 at 5.6 60.5 ground yaw=200
+prop posy0 obj.name=Posy on the Hill
+prop posy0 islander.character=Maya
+prop posy0 islander.pose=stand
+prop posy0 talk.text=Shh. I am counting rivets. If I stop I have to start again, and I have started again since May.\n---\nIt is a rocket. It is not finished being won. Go and see my brother at the gate, he does the talking this year.\n---\nSix tickets on the right runner, and then come back up here, and then I shall be VERY interesting.\n> How many rivets?\n> Who is the right runner?
+prop posy0 on.choice1=message||Four hundred and eleven. Four hundred and twelve. Oh, now look.
+prop posy0 on.choice2=message||I am not allowed to say. I AM allowed to say that it is not Thunder.
+place Story_Islander both at 15.4 -20.4 ground yaw=160
+prop both obj.name=Pim and Posy
+prop both islander.character=Maya
+prop both islander.pose=stand
+prop both beh.hidden=1
+prop both talk.text=Paid in full. We never thought we would get to stamp that. - We never did. - She means we never did.\n---\nHe had it all worked out, Tobias. Win the fair, light the rocket, and there would be two moons over the harbour the night he came home. - He went to sea to fetch her a surprise. - He had already bought it.\n---\nSo we kept it wound up. Nineteen years. Somebody came by in a yellow coat last spring, and looked at the rocket a long time, and would not light it. - Said it was not their turn.\n> Who was it?\n> What will you do now?
+prop both on.choice1=message||Would not say. Laughed at the same goat Tobias did, though.
+prop both on.choice2=message||Build another. - Bigger. - We have eleven caravans left. - Ten. I live in one of them.
+place Story_Islander both2 at 16.9 -20.9 ground yaw=200
+prop both2 obj.name=Pim Dray and hat
+prop both2 islander.character=Johnny
+prop both2 islander.pose=stand
+prop both2 beh.hidden=1
+prop both2 talk.text=What she said. - What I said. - One each.
+prop both2 obj.name=Pim and Posy
+# --- boxes, crates and treasure --------------------------------------------------------------------------------------------
+place Loot_Crate rc2 at -15.4 -57 ground yaw=0 sit
+loot rc2 Berries_Red*3;Banana*2;Raw_Potato*3;Raw_Beet*3;Watermelon*1;Pineapple*1;CaveMushroom*2 pick=3
+prop rc2 note.title=Crate of food
+place Loot_Crate rc3 at 15.4 -63.5 ground yaw=37 sit
+loot rc3 Plank*6;Rope*4;Nail*6;Scrap*4;Plastic*6;Clay*3;Glass*2;Feather*3 pick=3
+prop rc3 note.title=Crate of odds and ends
+place Loot_Crate rc4 at -15.6 -46.5 ground yaw=74 sit
+loot rc4 Battery*1;Hinge*2;Bolt*2;HealingSalve*2;Arrow_Stone*8;FishingBait_Simple*2;TradeToken*1 pick=3
+prop rc4 note.title=Crate of tools
+place Loot_Crate rc5 at 46.8 -30 ground yaw=111 sit
+loot rc5 Berries_Red*3;Banana*2;Raw_Potato*3;Raw_Beet*3;Watermelon*1;Pineapple*1;CaveMushroom*2 pick=3
+prop rc5 note.title=Crate of food
+place Loot_Crate rc6 at 57.6 -1.2 ground yaw=148 sit
+loot rc6 Plank*6;Rope*4;Nail*6;Scrap*4;Plastic*6;Clay*3;Glass*2;Feather*3 pick=3
+prop rc6 note.title=Crate of odds and ends
+place Loot_Crate rc7 at -47.6 -26.4 ground yaw=185 sit
+loot rc7 Battery*1;Hinge*2;Bolt*2;HealingSalve*2;Arrow_Stone*8;FishingBait_Simple*2;TradeToken*1 pick=3
+prop rc7 note.title=Crate of tools
+place Loot_Crate rc8 at 73.4 19.6 ground yaw=222 sit
+loot rc8 Berries_Red*3;Banana*2;Raw_Potato*3;Raw_Beet*3;Watermelon*1;Pineapple*1;CaveMushroom*2 pick=3
+prop rc8 note.title=Crate of food
+place Loot_Crate rc9 at -13.5 48.5 ground yaw=259 sit
+loot rc9 Plank*6;Rope*4;Nail*6;Scrap*4;Plastic*6;Clay*3;Glass*2;Feather*3 pick=3
+prop rc9 note.title=Crate of odds and ends
+place Loot_Crate rc10 at -30.6 40 ground yaw=296 sit
+loot rc10 Battery*1;Hinge*2;Bolt*2;HealingSalve*2;Arrow_Stone*8;FishingBait_Simple*2;TradeToken*1 pick=3
+prop rc10 note.title=Crate of tools
+place Loot_Crate rc11 at 20 -20.5 ground yaw=333 sit
+loot rc11 Berries_Red*3;Banana*2;Raw_Potato*3;Raw_Beet*3;Watermelon*1;Pineapple*1;CaveMushroom*2 pick=3
+prop rc11 note.title=Crate of food
+place Loot_Crate rc12 at -62 -24 ground yaw=370 sit
+loot rc12 Plank*6;Rope*4;Nail*6;Scrap*4;Plastic*6;Clay*3;Glass*2;Feather*3 pick=3
+prop rc12 note.title=Crate of odds and ends
+place Loot_Crate rc13 at -32 74 ground yaw=407 sit
+loot rc13 Berries_Red*3;Banana*2;Raw_Potato*3;Raw_Beet*3;Watermelon*1;Pineapple*1;CaveMushroom*2 pick=3
+prop rc13 note.title=Crate of food
+loot rc1 Berries_Red*3;Banana*2;Raw_Potato*3;Raw_Beet*3;Watermelon*1;Pineapple*1;CaveMushroom*2 pick=3
+prop rc1 note.title=Crate of food
+loot mazechest TradeToken*2;Cassette_Pop*1
+prop mazechest note.title=Dead End Prize
+prop mazechest loot.refill=0
+loot loan ZiplineTool*1;Rope*2
+prop loan note.title=Riders' loan box
+prop loan loot.refill=0
+loot pennybox TradeToken*2;TitaniumOre*1;Feather*4
+prop pennybox note.title=Penny Rock tin
+prop pennybox loot.refill=0
+loot campbox TradeToken*1;HealingSalve*2;NetGun*1;NetCanister*4;Rope*4
+prop campbox note.title=The twins' spare box
+prop campbox loot.refill=0
+loot birdchest Hat_Tiki*1;TradeToken*2;Feather*6
+prop birdchest note.title=The bird's savings
+prop birdchest loot.refill=0
+loot strong story:lgkeg*1;Blueprint_MetalDetector*1;Blueprint_EngineControls*1;MetalDetector*1;Shovel*1;TradeToken*1
+prop strong note.title=The Twins' Strongbox
+prop strong loot.refill=0
+loot nose story:lgpiece07*1;story:lgslip*1;Blueprint_Firework*1;ExplosivePowder*2
+prop nose note.title=The Nose Cone
+prop nose loot.refill=0
+clear at -70 0 r=9 all
+call treasure x=-70 z=0 r=7 n=1 seed=72 kind=0
+prop treasure72 treasure.loot=TitaniumOre*3
+clear at 44 -64 r=9 all
+call treasure x=44 z=-64 r=7 n=1 seed=73 kind=0
+prop treasure73 treasure.loot=TitaniumOre*3
+clear at 34 84 r=9 all
+call treasure x=34 z=84 r=7 n=1 seed=74 kind=0
+prop treasure74 treasure.loot=TitaniumOre*3
+clear at -34 -74 r=9 all
+call treasure x=-34 z=-74 r=7 n=1 seed=75 kind=0
+prop treasure75 treasure.loot=TitaniumOre*3
+call dirt x=-58 z=-18 r=10 n=5 seed=77
+call dirt x=70 z=36 r=8 n=3 seed=78
+call wildhive x=-54 z=-13 yaw=40 tree=AcaciaTree_Big1 d=0.6 h=2.2 bees=1
+call wildhive x=-64 z=-21 yaw=160 tree=AcaciaTree_Big1 d=0.6 h=2.2 bees=1
+call wildhive x=-55 z=-25 yaw=280 tree=AcaciaTree_Big1 d=0.6 h=2.2 bees=1
+place Creature_Pig hogs at -56 -48 ground
+place Creature_Pig hogs at -62 -42 ground
+place Creature_PufferFish puffers at 96 -66 h=-3
+place Creature_PufferFish puffers at 88 -82 h=-3
+place Creature_PufferFish puffers at -104 -52 h=-3
+call cagecache x=48 z=62 yaw=200 alias=oldcage sig=faircage chest=oldcagechest items=Leather*3;TradeToken*2;Battery*1 title="Chest in the lion cage" kx=-70 kz=-50 kr=10 seed=782 keychest=faircutters keytitle="Lion tamer's tool chest" keyitems=Rope*2
+call shallows x=0 z=0 r=122 deep=9 n=3 seed=7700
+scatter "Pickup_Landmark_SilverAlgae" 4 at 0 0 r=118 seed=7790 wet deep=8 free=1.5
+scatter Loot_SunkenBarrel 5 at 0 0 r=116 seed=7800 wet deep=9 free=2 as=seabarrel
+loot seabarrel Scrap*4;Plastic*4;ExplosiveGoo*1
+prop seabarrel note.title=Sunken barrel
+place Zone_Sound music0 at 0 -50 h=8
+prop music0 obj.name=music0
+prop music0 sound.event=event:/raft/radio/cassette/cassette01
+prop music0 sound.volume=0.6
+place Zone_Sound music1 at 0 -8 h=8
+prop music1 obj.name=music1
+prop music1 sound.event=event:/raft/radio/cassette/cassette03
+prop music1 sound.volume=0.5
+place Zone_Sound music2 at 66 26 h=8
+prop music2 obj.name=music2
+prop music2 sound.event=event:/raft/radio/cassette/cassette04
+prop music2 sound.volume=0.35
+# --- for two: the see-saw scale (only with a friend; nothing needs it) -----------------------------------------------------
+push at 25 -50 ground yaw=90
+call lg_disc x=-1.5 y=0.08 z=0 d=1.7 t=0.16 al=scalepan tilt=0 yaw=0
+call lg_box x=-1.5 y=0.17 z=0 w=0.1 h=0.02 d=1 al=gold
+call lg_disc x=1.5 y=0.08 z=0 d=1.7 t=0.16 al=scalepan tilt=0 yaw=0
+call lg_box x=1.5 y=0.17 z=0 w=0.1 h=0.02 d=1 al=gold
+call lg_box x=0 y=1.15 z=1 w=0.24 h=2.3 d=0.2 al=pole
+call lg_box x=0 y=2.45 z=0.87 w=2.8 h=0.7 d=0.06 al=signback
+push at 0 0.83 y=2.3 yaw=0
+call lg_ch_F x=-1.431 y=0 z=0 c=0.09 d=0.06 al=gold
+call lg_ch_O x=-0.999 y=0 z=0 c=0.09 d=0.06 al=gold
+call lg_ch_R x=-0.567 y=0 z=0 c=0.09 d=0.06 al=gold
+call lg_ch_T x=0.297 y=0 z=0 c=0.09 d=0.06 al=gold
+call lg_ch_W x=0.729 y=0 z=0 c=0.09 d=0.06 al=gold
+call lg_ch_O x=1.161 y=0 z=0 c=0.09 d=0.06 al=gold
+pop
+call lg_box x=0 y=1.05 z=0.84 w=0.32 h=0.3 d=0.12 al=twobell
+place Zone_Trigger twozone at 0 0 y=0.6 yaw=0
+prop twozone obj.name=twozone
+prop twozone zone.id=twozone
+prop twozone zone.radius=2.6
+place Loot_ChestSmall twobox at 0 0.1 y=0 yaw=180 sit
+prop twobox obj.name=twobox
+prop twobox beh.hidden=1
+pop
+place Note_Sign rtwo at 23.6 -53 ground yaw=90 sit
+prop twobell obj.name=twobell
+prop twobell col.mode=box
+prop twobell beh.use=Ring the bell together
+prop twobell if.use=players|twozone|2\n!signal|g_two
+prop twobell on.use=signal||g_two\nshow|twobox\nsound||event:/exploring/obstacles/bicyclebell\nmessage||The pointer swings to the middle and stays there. SAME WEIGHT, says the scale, which is polite of it. Something drops down between the pans.
+prop twobell else.use=message||The bell only sounds with two people on the scale. The twins made this one for themselves. It holds nothing that you need.
+# --- notes -----------------------------------------------------------------------------------------------------------------
+place Note_Sign dip at -54.6 4.6 ground yaw=90 sit
+place Note_Sign birdnote at -47 57.5 ground yaw=60 sit
+place Note_Sign pennynote at 66 -61.8 ground yaw=20 sit
+place Note_Board ledger at 5.2 -17.9 ground yaw=180 sit
+place Note_Sign llamanote at 61 15.6 ground yaw=200 sit
+note board Tin Moon Fair | WELCOME! WELCOME!\n(It says it twice because there are two of us.)\n\nSix stalls. One ticket each:\n\nWHICH CUP. THE STRONG ARM. THE ONE-MAN BAND.\nWALK THE PLANK. THE CANVAS MAZE. THE COASTER.\n\nRULE ONE: nobody pays for losing. Try again until you win.\n\nRULE TWO: all six tickets go on ONE runner, at the booth by the race track.\n\nRULE THREE: the big rocket is not a ride.\n\n(Under that, in another hand: YET.)\n\nPim and Posy Dray, owners
+note rcups Which Cup | Ring the little bell. We show you the pea. The cups go round.\n\nWatch ONE cup and nothing else, not the hands. There are no hands. That is the best part of it.\n\nLift the cup that has the pea.\n\nWrong cup? Ring again.\n\nThe white card puts the cups back if they stop half way.
+note rarm The Strong Arm | Turn the crank and the needle starts to swing.\n\nHit the round plate while the needle stands in the GOLD.\n\nA sailor once hit it forty times, as hard as he could. Then his friend leaned on it with an elbow, in the gold, and rang the bell.\n\nThe card stops the needle if you want to begin again.
+note rband The One-Man Band | Wind up the music box at the end of the counter. Five sounds. A star lights over each one as it plays.\n\nPlay the same five, in the same order.\n\nListen as often as you like. The band has nowhere to be.\n\n(It used to be a two-man band. Posy says that Pim was flat.)
+note rplank Walk the Plank | Up the steps, over the beam, ring the bell.\n\nThree wind machines. They BREATHE IN, and then they BLOW. Walk while they breathe in.\n\nIf you fall, you fall on sand, and the steps are still there.
+note rmaze The Canvas Maze | The bell is in the exact middle.\n\nKeep one hand on the canvas and you will always get there. It may take you past a few places that you did not need to see.\n\nThere is a prize for being properly lost.
+note rcoast The Coaster | It had wheels in the drawing.\n\nTwo ladders up, one line down, all the way to the bell on PENNY ROCK.\n\nYou need a zipline tool. If you have none, take the one in the riders' loan box. We say loan. Nobody has ever brought one back.\n\nThe short line on the rock takes you down again to the gate.
+note runners Today's Runners | 1. THUNDER. Has won four times. Will tell you.\n\n2. LIGHTNING. Thunder's brother. They do not speak.\n\n3. GREASED LIGHTNING. We are sorry about the smell.\n\n4. SLIGHTLY SLOWER LIGHTNING. Honest.\n\n5. GERALD.\n\n6. MRS. BUTTONS. A hen. Has come last in every race since the fair opened. Waves to people.\n\nOne bet, six tickets. Lose, and you get them back.
+note ledger The Betting Book | The last week of that summer:\n\nMonday. T. Quill, six tickets, on the LAST one. Won.\nTuesday. T. Quill, six, the LAST one. Won.\nWednesday. The same. Won.\nThursday. The same. Won.\nFriday. The same. Won.\n\nPosy asked him how he knew. He said: "I don't. But somebody ought to be on her side."\n\nSaturday. T. Quill. Says he will have the rocket next time, he has a ship to catch.
+note campboard Two Lists | PIM'S LIST\n1. Grease the rocket.\n2. Feed the goats.\n3. Find Bramble.\n4. Tell Posy that it is her turn to cook.\n\nPOSY'S LIST\n1. Grease the rocket.\n2. Feed the goats.\n3. Tell Pim that Bramble has gone again.\n4. It is NOT.\n\n(We have greased the rocket twice. It is very shiny.)
+note llamanote Bramble Has Gone Again | LOST: one llama. Answers to Bramble, and to anything else, and to nothing.\n\nLast seen on the plain behind the race track, eating a poster about herself.\n\nShe is too quick to catch by hand. There is a net gun in the twins' spare box, by the tents.\n\nWhoever nets her may KEEP her. She does this every week.
+note launchboard Launch Plan | 1. FUEL. Lemonade, one keg. Pour it into the barrel with the hose.\n\n2. DARK. You cannot put up a moon in the daytime. People would see how it is done.\n\n3. SOMEBODY TO LIGHT IT. Not Pim. Not Posy.\n\nThe countdown is ten. We have never done all of it.\n\n(Small, at the bottom: Ordered by T.Q., paid in full. One moon, for a little girl. Keep it wound until somebody calls for it.)
+note still The Recipe | LEMONADE\n\nForty lemons. Sugar until it feels wrong. Water.\nLeave it for a week.\n\nWe left it for nineteen years.\n\nIt took the paint off the spoon. It took the spoon off the spoon. On no account to be drunk by anybody. The rocket likes it.
+note dont Nothing Here | There is NOTHING behind the big striped canvas and there is NO TUNNEL in the hill.\n\nWe would have put up a sign.
+note dont2 Nothing Here Either | You have come a long way down for nothing.\n\nGo back up. It is nicer up there.\n\n(Mind your head about four steps in.)
+note dip Lucky Dip | GUS HARROW dug here for a whole month. He was sure that there was gold.\n\nWe did not like to see him go home with nothing. So every night, when he was asleep, we buried something.\n\nFIVE things are still down there. Four are rubbish, and one is a MEDAL.\n\nYou want a metal detector and a shovel. Ours are in the Strongbox, under the hill.
+note birdnote Do Not Argue With the Bird | The white bird lives up here. She drops rocks on people. It is not personal.\n\nShe has been saving up as well: the chest at the back is hers. We have decided to let her think that nobody knows.
+note pennynote Penny Rock | Ring it loudly. He liked to hear it from the gate.\n\nOn a clear night you can see the whole fair from here, and the moon on the wire, and behind that the other moon.\n\nTobias sat here on his last evening. He said that from this place you could not tell which was which. Then he said: "Can you keep it for me till I'm back?"\n\nP. and P.
+note rtwo For Two | One on each pan, and then ring the bell together.\n\nFor everybody who is one person: this is the only thing at the fair that you cannot win. It has nothing in it that you need, we checked.\n\nWe go on it on our birthday. It has always said the same.
+prop lm_fair obj.name=Lamp
+prop lm_fair light.group=fair
+prop lm_fair light.on=1
+prop lm_still obj.name=Lamp
+prop lm_still light.group=still
+prop lm_still light.on=1
+# --- colours ---------------------------------------------------------------------------------------------------------------
+call lg_paint al=gatepost c=#c8322b
+call lg_paint al=white c=#f4f1e6
+call lg_paint al=gateboard c=#22305e
+call lg_paint al=gold c=#e0ab2c
+call lg_paint al=pole c=#8a5a32
+call lg_paint al=wire c=#2c2620
+call lg_paint al=red c=#c8322b
+call lg_paint al=blue c=#2c5ea8
+call lg_paint al=grey c=#9a9a9a
+call lg_paint al=counter c=#7c4e2b
+call lg_paint al=signback c=#22305e
+call lg_paint al=cupbell c=#e0ab2c
+call lg_paint al=cupcard c=#f6f6f2
+call lg_paint al=armcard c=#f6f6f2
+call lg_paint al=pea c=#4fae3a
+call lg_paint al=gong c=#e0ab2c
+call lg_paint al=puck c=#2a2a2a
+call lg_paint al=puckup c=#2a2a2a
+call lg_paint al=puckdn c=#2a2a2a
+call lg_paint al=puckmid c=#2a2a2a
+call lg_paint al=strike c=#e0ab2c
+call lg_paint al=needle c=#141414
+call lg_paint al=crank c=#b8862c
+call lg_paint al=mat c=#8e1526
+call lg_paint al=ibell c=#e0ab2c
+call lg_paint al=score c=#8e4a68
+call lg_paint al=wood c=#a87845
+call lg_paint al=wood2 c=#8d6236
+call lg_paint al=plank c=#c49a5c
+call lg_paint al=plankbell c=#e0ab2c
+call lg_paint al=mz1 c=#c8322b
+call lg_paint al=mz2 c=#f1e6c8
+call lg_paint al=mazebell c=#e0ab2c
+call lg_paint al=pennybell c=#e0ab2c
+call lg_paint al=track c=#b5824e
+call lg_paint al=black c=#1a1a1a
+call lg_paint al=num c=#ffffff
+call lg_paint al=whistle c=#d8d8d8
+call lg_paint al=payout c=#e0ab2c
+call lg_paint al=pad c=#6b6660
+call lg_paint al=rkr c=#c8322b
+call lg_paint al=rkw c=#f4f1e6
+call lg_paint al=mast c=#5a4632
+call lg_paint al=mooncr c=#b9b08a
+call lg_paint al=fuse c=#c8322b
+call lg_paint al=fusecord c=#e0ab2c
+call lg_paint al=sack c=#b79a68
+call lg_paint al=chute c=#e86a2c
+call lg_paint al=chmk c=#ffffff
+call lg_paint al=chmk2 c=#ffffff
+call lg_paint al=brass c=#b8862c
+call lg_paint al=scalepan c=#b8862c
+call lg_paint al=twobell c=#e0ab2c
+call lg_paint al=bet1 c=#4a4f5c
+call lg_paint al=bet2 c=#e8c832
+call lg_paint al=bet3 c=#6d8c3a
+call lg_paint al=bet4 c=#b9a34a
+call lg_paint al=bet5 c=#8a5a32
+call lg_paint al=bet6 c=#c8322b
+call lg_paint al=pm0 c=#4fae3a
+call lg_paint al=pm1 c=#4fae3a
+call lg_paint al=pm2 c=#4fae3a
+call lg_paint al=pm3 c=#4fae3a
+call lg_paint al=pm4 c=#4fae3a
+call lg_paint al=pm5 c=#4fae3a
+call lg_paint al=ndm0 c=#141414
+call lg_paint al=ndm1 c=#141414
+call lg_paint al=ndm2 c=#141414
+call lg_paint al=ndm3 c=#141414
+call lg_paint al=ndm4 c=#141414
+call lg_paint al=ndm5 c=#141414
+call lg_paint al=ndm6 c=#141414
+call lg_paint al=ndm7 c=#141414
+call lg_paint al=ndm8 c=#141414
+call lg_paint al=gatemoon c=#fff0b0 s=glow
+call lg_paint al=moonface c=#fff0b0 s=glow
+call lg_paint al=bulbr c=#ff5a40 s=glow
+call lg_paint al=bulby c=#ffd24a s=glow
+call lg_paint al=bulbg c=#6ee06a s=glow
+call lg_paint al=bulbb c=#5aa8ff s=glow
+call lg_paint al=stviking c=#ffe27a s=glow
+call lg_paint al=stbell c=#ffe27a s=glow
+call lg_paint al=stdrum c=#ffe27a s=glow
+call lg_paint al=stair c=#ffe27a s=glow
+call lg_paint al=stbugle c=#ffe27a s=glow
+# --- story and quest -------------------------------------------------------------------------------------------------------
+story lgpiece07|Little Tin Rocket|item:Placeable_MajorTom|A toy rocket, no longer than a finger. "W" is scratched under one fin. It belongs on Barnaby Quill's board.
+story lgkeg|Keg of Lemonade|item:UT_Harpoon_Barrel|Nineteen years old. It hums a little. Do not drink it, do not shake it.
+story lgslip|Betting Slip|item:Note_Paper|"T. QUILL. Six tickets, on the last one. To be paid: ONE MOON." It was never stamped.
+story lgmedal|Harrow's Medal|item:TradeToken|Cut out of a tin lid. FOR DIGGING, it says. FIRST PRIZE, GUS HARROW. The twins never found the right moment to let him find it.
+info title=The Tin Moon Fair
+info author=Custom Islands
+info description=Six stalls, six tickets and one race. The fair has been wound up and waiting for nineteen years, and the big rocket on the hill is not a ride. Yet.
+island on.arrive=message||Music over the water, a string of coloured lamps, and a moon. Then you see that there are two moons, and that one of them hangs on a wire.
+quest title=The Tin Moon Fair
+quest intro=Somebody has left a fair running in the desert. The gate stands open, down by the landing beach.
+step read|Tin Moon Fair|1|Read the board at the gate
+step talk|Pim Dray|1|Talk to the man just inside the gate. Somewhere at this fair is the next piece for Barnaby Quill's board
+step counter|tickets|6|Win a ticket at each of the six stalls: three along the lamps, the plank to the west, the maze and the coaster tower to the east. Every stall has a sign with its rules
+step signal|lastwins|1|Put all six tickets on one runner at the booth by the race track. The board beside it lists the runners, and the betting book next to that is worth reading
+step talk|Posy Dray|1|You have won a rocket. Go up the ramp on the east side of the hill and talk to Posy
+step open|The Twins' Strongbox|1|Find the way in under the hill, and the keg of lemonade in the Strongbox. One way in is behind the big striped canvas at the race track
+step signal|fuelled|1|Pour the lemonade into the barrel with the hose, next to the rocket
+step time|night|1|Wait until it is dark, or sleep. You cannot put up a moon in the daytime
+step signal|launch|1|Light the fuse, at the sandbags on the launch hill
+step open|The Nose Cone|1|Something has come down on the launch hill by parachute. Open it
+step signal|paid|1|Take the old betting slip back to the race track, and push it through the payout window
+step talk|Pim and Posy|1|The twins are standing at the payout window. Hear what they have to say
+quest done=There are two moons over the harbour tonight. He had paid for it and all. It only took somebody to come and collect.
+quest reward=Blueprint_BatteryCharger*1;Battery*2;TitaniumOre*2
+# --- side quests: the lucky dip; Bramble ---
+clear at -66 4 r=2.5 all
+scatter Treasure_Buried 1 at -66 4 r=1.2 seed=761 free=1 as=treasure761
+prop treasure761 treasure.kind=0
+prop treasure761 treasure.loot=Scrap*2;Plastic*2
+clear at -58 4 r=2.5 all
+scatter Treasure_Buried 1 at -58 4 r=1.2 seed=762 free=1 as=treasure762
+prop treasure762 treasure.kind=0
+prop treasure762 treasure.loot=Feather*2;Rope*1
+clear at -62 9 r=2.5 all
+scatter Treasure_Buried 1 at -62 9 r=1.2 seed=763 free=1 as=treasure763
+prop treasure763 treasure.kind=0
+prop treasure763 treasure.loot=story:lgmedal*1;TitaniumOre*2
+clear at -67 13 r=2.5 all
+scatter Treasure_Buried 1 at -67 13 r=1.2 seed=764 free=1 as=treasure764
+prop treasure764 treasure.kind=0
+prop treasure764 treasure.loot=Nail*3;VineGoo*1
+clear at -57 13 r=2.5 all
+scatter Treasure_Buried 1 at -57 13 r=1.2 seed=765 free=1 as=treasure765
+prop treasure765 treasure.kind=0
+prop treasure765 treasure.loot=Glass*2;Scrap*1
+place Creature_Llama bramble at 28 -4 ground
+quest2 title=The Lucky Dip
+quest2 intro=Gus Harrow dug in the sand west of the race track for a month. The twins have buried something for him to find.
+step2 read|Lucky Dip|1|Read the sign at the digging ground, west of the race track
+step2 collect|lgmedal|1|Find the medal with a metal detector and dig it up with a shovel. Four of the five things down there are rubbish
+quest2 done=First prize, for digging. He really must be told.
+quest2 reward=TradeToken*2;Leather*3
+quest3 title=Bramble Has Gone Again
+quest3 intro=The twins have a llama. At the moment the desert has it.
+step3 read|Bramble Has Gone Again|1|Read the poster at the twins' camp, east of the race track
+step3 catch|Llama|1|Net Bramble. The net gun is in the twins' spare box at the camp
+quest3 done=She looks pleased with herself. She will do it again next week.
+quest3 reward=Wool*4;TradeToken*1
+save The Tin Moon Fair

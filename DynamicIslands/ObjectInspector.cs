@@ -871,6 +871,7 @@ namespace DynamicIslands.Editor
 				UIKit.SetActive(UIKit.Button(look, "Own", () => SetSkin(target, null), "The object's own surface, coloured by the tint", 60, 24f, 12), skin == "");
 				UIKit.SetActive(UIKit.Button(look, "Painted", () => SetSkin(target, ObjectProps.SkinPaint), "A plain painted surface in the tint colour - also for pieces that take no tint", 80, 24f, 12), skin == ObjectProps.SkinPaint);
 				UIKit.SetActive(UIKit.Button(look, "Glowing", () => SetSkin(target, ObjectProps.SkinGlow), "Painted, and it shines in the dark (it lights nothing around it)", 80, 24f, 12), skin == ObjectProps.SkinGlow);
+				UIKit.SetActive(UIKit.Button(look, "Glass", () => SetSkin(target, ObjectProps.SkinGlass), "See-through in the tint colour, for windows, ice and water. The tint's strength is how much it hides", 60, 24f, 12), skin == ObjectProps.SkinGlass);
 			}
 			if (showRgb)
 			{
@@ -895,7 +896,7 @@ namespace DynamicIslands.Editor
 			Dictionary<string, string> np = ObjectProps.With(target.Props, ObjectProps.TintColor, c.HasValue ? ObjectProps.ColorText(c.Value) : null);
 			if (!c.HasValue) np = ObjectProps.With(np, ObjectProps.TintAmount, null);
 			string skin = ObjectProps.Get(np, ObjectProps.Skin, "");
-			if (!c.HasValue && (skin == ObjectProps.SkinPaint || skin == ObjectProps.SkinGlow)) np = ObjectProps.With(np, ObjectProps.Skin, null);
+			if (!c.HasValue && (skin == ObjectProps.SkinPaint || skin == ObjectProps.SkinGlow || skin == ObjectProps.SkinGlass)) np = ObjectProps.With(np, ObjectProps.Skin, null);
 			PropsCommand.Change(target, np);
 			Refresh();
 		}

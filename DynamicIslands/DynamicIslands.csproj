@@ -211,6 +211,7 @@
     <Compile Include="DevTestsDayKeep.cs" />
     <Compile Include="QuestEditorWindow.cs" />
     <Compile Include="QuestSteps.cs" />
+    <Compile Include="QuestSenseSteps.cs" />
     <Compile Include="QuestWaitSteps.cs" />
     <Compile Include="QuestTestCommands.cs" />
     <Compile Include="QuestSkip.cs" />

@@ -33,7 +33,18 @@ namespace DynamicIslands.Editor
 				for (int i = 0; i < lines.Length; i++)
 				{
 					string[] p = lines[i].Split('|');
-					if (p.Length < 2 || Array.IndexOf(types, p[0]) < 0 || !p[1].Trim().Equals(from, StringComparison.OrdinalIgnoreCase)) continue;
+					if (p.Length < 2 || Array.IndexOf(types, p[0]) < 0) continue;
+					if (QuestSenseSteps.Is(p[0]))
+					{
+						// (a look step names an object and a zone: object@zone; a zone's new id comes with the "reach" steps)
+						string renamed = QuestSenseSteps.Renamed(p[0], p[1], Array.IndexOf(types, "reach") >= 0, from, to);
+						if (renamed == null) continue;
+						p[1] = renamed;
+						lines[i] = string.Join("|", p);
+						any = true; count++;
+						continue;
+					}
+					if (!p[1].Trim().Equals(from, StringComparison.OrdinalIgnoreCase)) continue;
 					p[1] = to;
 					lines[i] = string.Join("|", p);
 					any = true; count++;
@@ -91,7 +102,7 @@ namespace DynamicIslands.Editor
 			if (others.Any(e => ObjectProps.Get(e.Props, ObjectProps.ZoneId, "").Trim().Equals(oldId, StringComparison.OrdinalIgnoreCase))) return;
 			List<IDictionary<string, string>> zones = others.Where(e => e.GameObjectName == ContentCatalog.TriggerZone).Select(e => (IDictionary<string, string>)e.Props).ToList();
 			if (Taken(zones, ObjectProps.ZoneId, newId)) { TellTaken("zone id", newId); return; }
-			Island(new[] { "reach" }, oldId, newId, "zone");
+			Island(new[] { "reach", QuestSenseSteps.Look, QuestSenseSteps.Still, QuestSenseSteps.Dark }, oldId, newId, "zone");
 			// (GW8: "players|zone|N" checks on any object follow too)
 			int count = 0;
 			GameObject placed = GameObject.Find("PlacedObjects");
@@ -184,7 +195,7 @@ namespace DynamicIslands.Editor
 			if (others.Any(e => ObjectProps.Get(e.Props, BehaviourProps.Name).Trim().Equals(oldName, StringComparison.OrdinalIgnoreCase))) return;
 			if (Taken(others.Select(e => (IDictionary<string, string>)e.Props), BehaviourProps.Name, newName)) { TellTaken("name", newName); return; }
 			int count = 0;
-			string[] talk = Islanders.Is(target.GameObjectName) ? new[] { Islanders.QuestType } : new string[0];
+			string[] talk = Islanders.Is(target.GameObjectName) ? new[] { Islanders.QuestType, QuestSenseSteps.Look } : new[] { QuestSenseSteps.Look };
 			if (DynamicIslands.currentIslandProps != null)
 			{
 				ICommand step = IslandSettingsUndo.Record(() => count += NameRefs(DynamicIslands.currentIslandProps, oldName, newName)

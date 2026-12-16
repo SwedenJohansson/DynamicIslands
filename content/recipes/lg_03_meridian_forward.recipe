@@ -1404,6 +1404,16 @@ zipfrom beachline -16 -6.6 h=8.3
 zipto beachline -13 20.5
 prop beachline obj.name=beachline
 prop beachline zip.slack=-0.692
+place Loot_ChestSmall lend3 at -13.2 -7.6 h=7.7 yaw=0
+loot lend3 ZiplineTool*1
+prop lend3 note.title=Hooks for a Line
+prop lend3 loot.refill=1
+place Zone_Trigger sandland at -13 20.5 ground
+prop sandland obj.name=sandland
+prop sandland zone.id=The Sand Under Her Bow
+prop sandland zone.radius=9
+prop sandland if.enter=signal|horn\n!signal|ashore
+prop sandland on.enter=signal||ashore\nsound||event:/crafting/horns/air\nmessage||Sand. Behind you the whole white side of her goes up like a wall. Nobody has left the Meridian that fast since the night itself.
 # --- the lookout on the pine hill ------------------------------------------------------------------------------------------
 push at 6 37 ground yaw=0
 place "Box Small" whoseat at 0 0 ground sit yaw=20
@@ -1733,6 +1743,7 @@ step signal|bridge|1|Use the captain's key on the blue door of the bridge.
 step read|Captain's Last Page|1|It lies in front of the big windows, beside the steering wheel.
 step open|The Captain's Locker|1|The chest by the side wall of the bridge.
 step signal|horn|1|Pull the ship's horn, on the same bench as the captain's page.
+step signal|ashore|1|Somebody answered from the pine hill. Ride the line from the rail of the top deck, beside the funnels, down to the sand
 step read|Who Set Off the Rocket|1|Somebody answered from the pine hill. From the shore under her bow a path goes along the water and up behind the hill. Look on the edge of the hilltop, where you can see the whole ship.
 quest done=Eight cups and seven names. Someone who was never on the passenger list has been sleeping in cabin four.
 quest reward=Plank*10;Nail*10;Bolt*3;Cooked_Mackerel*2

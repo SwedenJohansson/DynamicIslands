@@ -24,7 +24,7 @@ namespace DynamicIslands.Editor
 		/// <summary>Timed steps: "step=seconds;..." (1-based steps; QE9). Its own key, so older versions just ignore it.</summary>
 		public const string KeyTimers = "quest.timers";
 		public const string KeyTitle = "quest.title", KeyIntro = "quest.intro", KeySteps = "quest.steps", KeyReward = "quest.reward", KeyDone = "quest.done";
-		public static readonly string[] Types = { "reach", "read", "open", "kill", "catch", "collect", "pages", "blueprint", Islanders.QuestType, Collectibles.QuestType, Lights.QuestType, IslanderWalks.QuestType, Taming.QuestType, QuestSteps.Signal, QuestSteps.Bring, QuestSteps.Craft, QuestSteps.Fish, QuestSteps.Gather, QuestWaitSteps.Time, QuestWaitSteps.Weather, QuestWaitSteps.Counter, QuestWaitSteps.Players };
+		public static readonly string[] Types = { "reach", "read", "open", "kill", "catch", "collect", "pages", "blueprint", Islanders.QuestType, Collectibles.QuestType, Lights.QuestType, IslanderWalks.QuestType, Taming.QuestType, QuestSteps.Signal, QuestSteps.Bring, QuestSteps.Craft, QuestSteps.Fish, QuestSteps.Gather, QuestWaitSteps.Time, QuestWaitSteps.Weather, QuestWaitSteps.Counter, QuestWaitSteps.Players, QuestSenseSteps.Look, QuestSenseSteps.Still, QuestSenseSteps.Dark };
 
 		/// <summary>Steps the crew's story book counts (the host checks them), not events.</summary>
 		public static bool Counted(string type) { return type == "collect" || type == "pages" || PlayerFeatures.Counted(type) || QuestSteps.Counted(type) || QuestWaitSteps.Counted(type); }
@@ -51,7 +51,7 @@ namespace DynamicIslands.Editor
 					case "pages": return "Find " + (Count > 1 ? Count + " pages" : "a page") + (Target == "all" ? " (on any island)" : " on this island");
 					case "blueprint": return Target.Length > 0 ? "Find the " + PlanChecker.Pretty(Target.Trim()) + " blueprint" : "Find one of Raft's blueprints";
 				}
-				return PlayerFeatures.DescribeStep(Type, Target, Count) ?? QuestSteps.Describe(Type, Target, Count) ?? QuestWaitSteps.Describe(Type, Target, Count) ?? Type;
+				return PlayerFeatures.DescribeStep(Type, Target, Count) ?? QuestSteps.Describe(Type, Target, Count) ?? QuestWaitSteps.Describe(Type, Target, Count) ?? QuestSenseSteps.Describe(Type, Target, Count) ?? Type;
 			}
 		}
 
@@ -926,7 +926,7 @@ namespace DynamicIslands.Editor
 				if (i < step) lines.Add("<color=#8fdc8f>\u221A</color> <color=#b89e70>" + d + "</color>");
 				else if (i == step)
 				{
-					int progress = IslandQuest.Counted(q.Steps[i].Type) ? Mathf.Min(Found(at, q.Steps[i]), q.Steps[i].Count) : ProgressOf(at, shown);
+					int progress = IslandQuest.Counted(q.Steps[i].Type) ? Mathf.Min(Found(at, q.Steps[i]), q.Steps[i].Count) : QuestSenseSteps.Is(q.Steps[i].Type) ? QuestSenseSteps.Progress(at, shown, i, q.Steps[i].Count) : ProgressOf(at, shown);
 					lines.Add("<color=#ffc766>\u25BA</color> " + d + (q.Steps[i].Count > 1 ? " (" + progress + "/" + q.Steps[i].Count + ")" : ""));
 				}
 				else lines.Add("<color=#b39a6c>\u2022 ?</color>");

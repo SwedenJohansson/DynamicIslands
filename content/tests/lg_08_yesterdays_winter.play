@@ -1,0 +1,173 @@
+# The Long Game 8, Yesterday's Winter: the day that repeats (a happy night missed once, then got), the drain, the dome, the rocket, the line to the tower; room service and the hot pool.
+island Yesterday's Winter
+offset -0.0187 0.0226
+expect step 0
+expect title Yesterday's Winter
+expect shown The Great Marvello
+expect hidden Marvello at Night
+expect hidden Marvello Himself
+read This Evening's Programme
+expect step 1
+walk 0 -104 to 0 -97 to 2 -95.6
+use The Great Marvello pick 1
+wait 1
+expect step 2
+# the rope does not give before the card lies in the water
+use ropem1
+expect message Not yet
+use cardstack
+expect story lgcard
+walk 0 -93 to 0 -88 to 0 -79 to 0 -70 to 0 -60 to 0 -46 to 0 -39
+use fount
+expect step 3
+walk 0 -39 to 5 -36 to 5 -26 to 2 -21
+use ropem1
+wait 4
+expect shown nohand
+expect hidden The Great Marvello
+use bucket
+expect message frozen over
+use ropen1
+wait 4
+expect step 4
+expect shown nihand
+# the night does not end before the card is out of the ice
+use ropet1
+expect message stiff with frost
+use frozencard
+expect step 5
+expect story lgcard2
+use Marvello at Night pick 2
+wait 1
+expect step 6
+# a round where nothing was done: the same morning again
+use lampwick
+expect message goes out again
+use ropet1
+wait 4
+expect shown mohand
+expect shown letter
+use ropem2
+wait 4
+use ladlie
+expect message Frozen fast
+use letter
+expect message Too late
+use ropen2
+wait 4
+use ropet2
+wait 4
+expect step 6
+expect shown ropem2
+# the morning of the good round: the ladder, the letter over the roof line, the water
+use ladlie
+expect shown dp
+use bucket
+walk 0 -26 to -10 -24 to -15 -25 to -24 -24 to -33 -29 to -37 -42 to -33 -47 to -30 -49 to -30 -52
+use letter
+expect story lgletter
+hand Lending chest
+zipride -25.6 -54 30
+wait 1
+use slotbrass
+expect shown dl
+walk 12 -55 to 15.6 -54.6 h=2.6 below=2
+use ropem2
+wait 4
+use trough
+expect shown dw
+use ropen2
+wait 4
+climb 6 -30.5 h=8.6
+use lampwick
+expect step 7
+expect shown Sanna Dancing
+expect shown happylight
+use ropet2
+wait 4
+# somebody else has put the ladder up
+expect shown dp
+expect shown wrenstuff
+expect hidden The Great Marvello
+read Small Handwriting
+expect step 8
+use Marvello at Dawn pick 1
+wait 1
+expect step 9
+expect shown wall
+walk 2 -34 to -6 -34 to -10.8 -34
+look The Card 10
+wait 2
+expect step 10
+expect hidden wall
+# the pipe is plugged in the morning, and open at night
+expect shown icemo
+use ropem3
+wait 4
+expect hidden icemo
+expect shown nopush
+use ropen3
+wait 4
+expect hidden nopush
+walk 12 -34 to 17 -34 to 20 -34 to 24 -34 to 30 -33.5 to 35 -27 to 37 -16 to 35 -4 to 30 6
+expect step 11
+read Rehearsal Notes
+# the hot pool
+read Nineteen Winters of Cold Feet
+walk 30 9 to 26 12 to 22.5 13 to 20.3 13
+wait 23
+expect done quest=3
+walk 20.3 13 to 22.5 13 to 26 12 to 30 14 to 30 20.2
+climb 30 21.1 h=23.2
+expect step 12
+expect shown Marvello in the Dome
+use dayleaf
+expect message WATCHING YOUR HANDS
+read On Being Watched
+expect step 13
+hand Fruit from the dome
+use domebar
+walk 28.4 15 to 26.4 14.6 to 24.6 12.4 to 23.6 10.6
+use rocket
+wait 1
+expect shown Marvello Looking Up
+use dayleaf
+expect step 14
+expect shown Marvello in the Dome
+expect hidden Marvello Looking Up
+hand Lending chest, upper branch
+walk 23.6 10.6 to 22.2 7.2 to 20 7 to 18 7 h=23.2
+zipride 17.6 7 30
+wait 1
+use topbell
+expect message calendar
+use calgap
+expect step 15
+use topbell
+wait 4
+expect step 16
+expect shown tmhand
+expect shown towerladder
+use Marvello Himself pick 1
+wait 1
+expect step 17
+use Snow globe
+expect story lgpiece08
+expect done
+# room service at the hotel
+read Room Service
+use glasss
+use glassb
+wait 1
+use glasss
+wait 1
+expect message paper umbrella
+hand From the Management
+expect done quest=2
+use Sanna Tomorrow pick 1
+use Piet Tomorrow pick 1
+use Oddny Tomorrow pick 1
+# round the island
+walk -15 -2 to -14 14 to -4 32 to 8 46 to 24 49 to 30 38
+walk -60 -50 to -66 -56 to -60 -62 to -50 -62
+walk 60 0 to 72 6 to 77 12

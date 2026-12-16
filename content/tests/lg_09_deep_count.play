@@ -1,0 +1,207 @@
+# The Long Game 9, The Deep Count: the mine from the shed down, the plates, the line over the pool, the worms in the dark, the wagon, the five shells, the four doors, the eighth stone; the dry pump and the hat.
+island The Deep Count
+offset 0 0
+expect step 0
+expect title The Deep Count
+expect hidden Ione After
+expect hidden Gus at the End
+expect hidden eastline
+walk 0 -128 to 0 -118 to 0 -106 to 2 -90 to 3 -76 to 5 -70
+use Gus Harrow pick 1
+wait 1
+expect step 1
+# the dry pump, with one wrong valve first
+walk -50 -20 to -66 -14 to -74 -10
+read Harrow's Dry Pump
+use vred
+expect message Bang
+wait 2
+use vblue
+use vred
+use vyel
+wait 8
+open What Gus put under the stone
+expect done quest=2
+# the road round the hill up to the shed
+walk 36 -48 to 60 -46 to 74 -42 to 70 -40 to 60 -34 to 46 -28 to 32 -25 to 18 -23 to 4 -20 to -4 -14 to -8 -6 h=27.1
+walk -8 -6 to -2 -2 to -2 4 to -10 6.2 to -22 5.5 to -34 8.5 to -35.6 20 to -35.6 29 to -33 30 to -29 30 h=27.1
+use leva
+expect message stiff
+use shaftbell
+use shaftbell
+use shaftbell
+use leva
+wait 10
+expect step 2
+expect shown levb
+# the cage went down without its rider: called up again, and ridden this time
+use levd
+wait 10
+walk -34 30 to -31 30 to -28.5 30 h=27.1
+use levb stay
+wait 11
+walk -28.5 30 to -24 30 h=19.1 below=24
+zone westshelf
+expect step 3
+walk -24 30 to -25 38 to -28 41 to -36 41 to -42 42 h=19.1 below=24
+use brake
+expect message locked with a wire
+read The Wages Book
+expect step 4
+read Passengers
+use plate 4
+use hook1
+expect message not the number
+use plate 1
+use hook1
+use plate 3
+use hook2
+use plate 6
+use hook3
+use plate 8
+use hook4
+wait 1
+expect step 5
+open Harrow's wages
+walk -28 41 to -25 38 to -22 28 to -20 22 to -18.5 18 below=24
+use brake
+wait 2
+expect shown eastline
+zipride -17.4 17 30
+zone eastshelf
+expect step 6
+walk 33 21 to 35 22.5 to 37.5 23 h=11.1 below=14
+# with the headlight on the worms go out; without it they stay
+wear HeadLight
+zone glowroom
+wait 2
+zone wz3
+expect message folds itself up
+expect hidden worms3
+unwear HeadLight
+zone glowroom
+wait 9
+expect step 7
+expect shown worms1
+expect shown worms2
+walk 37.5 23 to 43 23.2 to 48.5 23.8 to 53 25.5 to 57.5 28 to 61.5 31.5 h=11.1 below=14
+open The miner's chest
+wait 1
+expect step 8
+walk 61.5 31.5 to 62.2 36 to 58.5 40.5 to 53 43.4 to 47 43.4 to 41 43 to 36 43 to 31 43 h=11.1 below=14
+walk 31 43 to 30.6 48 to 27 48.2 to 24.2 48.1 below=14
+use wlevtop stay
+wait 11
+walk 12.2 56.1 to 14.6 56 to 14.4 58 to 8 58 to 2 56 h=4.1
+zone northshelf
+expect step 9
+use Dr. Ione Fairweather pick 1
+wait 1
+expect step 10
+open LABEL: FOR WHOEVER GOES DOWN
+# the hat
+read One Hat, Missing
+kill Angler fish
+expect done quest=3
+# the five shells
+use shelldark1
+expect message you have none
+use the lantern
+expect shown trail0
+use shelldark3
+expect message has not come as far
+swim -11.8 49 -1 to -12.2 47.4 -6.5
+use shelldark1
+expect shown shelllit1
+air bell1
+swim -13.5 43.5 -6 to -15.4 38 -5.5 to -14 32.4 -6.5
+use shelldark2
+swim -14 27.5 -6 to -14 20 -5.5 to -10.4 13.6 -5.5 to -7.6 12.6 -6.5
+use shelldark3
+swim -4.5 11 -6 to 1 10.8 -5.5 to 7.2 11.4 -6.5
+use shelldark4
+swim 10 13 -6 to 13.4 18 -5 to 13.6 24.6 -6.5
+use shelldark5
+wait 1
+expect step 11
+swim 13.4 23 -5.5 to 11.4 15 -5 to 5 11.5 -5 to 0 14.6 -5
+zone torn
+expect step 12
+# an echo opens nothing
+read In Case of Water
+swim 0 14.6 -5 to 0 17.5 -5
+use ear1
+wait 4
+expect message ONE knock
+use knock1
+use wheel1
+expect message does not move
+use knock1
+use knock1
+use wheel1
+wait 6
+swim 0 17 -5 to 0 19 -5 to 0 23 -5
+air wair1
+use ear2
+wait 6
+use knock2
+use knock2
+use knock2
+use knock2
+use wheel2
+wait 6
+swim 0 23 -5 to 0 25 -5 to 0 29 -5
+use ear3
+wait 5
+use knock3
+use knock3
+use knock3
+use wheel3
+wait 6
+expect step 13
+swim 0 29 -5 to 0 31 -5 to 0 34.4 -5
+use The Little Lantern
+expect message whose it is
+use ear4
+wait 7
+use knock4
+use knock4
+use knock4
+use knock4
+use knock4
+use wheel4
+wait 11
+expect step 14
+swim 0 34.4 -5 to 0 36 -5 to 0 38 -5
+zone room
+read Day Nine
+expect step 15
+look Tide Hammer 8
+wait 1
+expect step 16
+use The Little Lantern
+wait 1
+expect step 17
+expect story lgpiece09 1
+expect hidden Gus Harrow
+expect shown Ione After
+# the way back out, and up the slipway
+swim 0 38 -5 to 0 34 -5 to 0 26 -5 to 0 14 -5 to 5 11 -4 to 12 12 -2 to 15.4 25 -1.2 to 13 38 -1 to 9 42 -1
+walk 9 44 to 9 47 to 9 51 h=4
+use Ione After pick 2
+wait 1
+expect step 18
+use oldlever
+wait 5
+walk 1 60.5 to 1 64 to 1 68 to 1.4 74 to 1.4 80 to 1 89 to 1 94 below=6
+zone oldout
+expect step 19
+use stone8hit
+expect message bare stone
+use Gus at the End pick 1
+wait 1
+expect step 20
+use stone8hit
+wait 1
+expect done
+expect shown pebble8

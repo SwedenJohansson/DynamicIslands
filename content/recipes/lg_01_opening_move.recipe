@@ -1,4 +1,4 @@
-# Opening Move (12-16): The Long Game, island 1 of 19. A whole hill is a game of snakes and ladders: a spiral trail of 24
+# Opening Move (12-16): The Long Game, island 1 of 14. A whole hill is a game of snakes and ladders: a spiral trail of 24
 # squares up to a giant red die on the top, a giant red pawn that moves as you roll, the snake's inside as a slide through
 # the hill, and Barnaby Quill's workshop at its tail. Twist: his dice are loaded - every roll was always going to be that.
 # Landmark: the red die on the hilltop. Gives Headlight, Recycler and Canteen.
@@ -39,6 +39,10 @@ brush sand at {$r*sin($a)} {$r*cos($a)} r=2.4 s=12 frames=40
 next
 # --- Start Beach (south), the workshop's pad at Tail Bay (north), the domino beach (east) ----------------------------------
 brush flatten at 0 -52 r=9 s=20 frames=400 h=3.6
+brush flatten at 22 -54 r=8 s=20 frames=400 h=5
+brush flatten at 22 -54 r=4.5 s=20 frames=400 h=8.2
+brush smooth at 22 -54 r=9 s=3 frames=30
+brush flatten at 22 -54 r=3 s=20 frames=300 h=8.2
 brush flatten at 0 52 r=8 s=20 frames=400 h=4.5
 brush flatten at 0 62 r=10 s=20 frames=400 h=4
 clear at 0 -52 r=9
@@ -538,24 +542,19 @@ place Note_Paper letter at 1.4 -1.35 y=1.5 drop
 place Loot_ChestLarge quillbox at -0.2 -1.7 y=0.2
 place Placeable_Chair_Wood - at 1.6 -0.4 y=0.2 yaw=180 drop
 place Placeable_Lantern_Metal - at -1.9 1.8 y=0.3 drop
-# (the map on the wall: fifteen squares, the first one red)
+# (the map on the wall: ten squares, the first one red)
 push at -2.35 0 yaw=-90
 call lg_box y=2 w=2.6 h=1.8 d=0.06 al=lgsea
-call lg_box x=-1.00 y=2.50 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgred
-call lg_box x=-0.50 y=2.50 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
-call lg_box x=0.00 y=2.50 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
-call lg_box x=0.50 y=2.50 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
-call lg_box x=1.00 y=2.50 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
-call lg_box x=-1.00 y=2.00 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
-call lg_box x=-0.50 y=2.00 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
-call lg_box x=0.00 y=2.00 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
-call lg_box x=0.50 y=2.00 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
-call lg_box x=1.00 y=2.00 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
-call lg_box x=-1.00 y=1.50 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
-call lg_box x=-0.50 y=1.50 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
-call lg_box x=0.00 y=1.50 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
-call lg_box x=0.50 y=1.50 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
-call lg_box x=1.00 y=1.50 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
+call lg_box x=-1.00 y=2.25 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgred
+call lg_box x=-0.50 y=2.25 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
+call lg_box x=0.00 y=2.25 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
+call lg_box x=0.50 y=2.25 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
+call lg_box x=1.00 y=2.25 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
+call lg_box x=-1.00 y=1.75 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
+call lg_box x=-0.50 y=1.75 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
+call lg_box x=0.00 y=1.75 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
+call lg_box x=0.50 y=1.75 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
+call lg_box x=1.00 y=1.75 z=-0.06 w=0.3 h=0.3 d=0.06 al=lgwhite
 pop
 pop
 prop bigdoor-hole obj.name=bigdoor
@@ -567,7 +566,7 @@ prop bigdoor on.use=sound||event:/exploring/obstacles/tangaroa/baydoor_slide\nsi
 prop quillbox obj.name=quillbox
 prop quillbox note.title=Quill's Box
 prop quillbox loot.refill=0
-loot quillbox Blueprint_Recycler*1;Blueprint_Canteen*1;story:lgpiece01*1;Scrap*6;Rope*4
+loot quillbox ZiplineTool*1;Blueprint_ZiplineTool*1;Blueprint_ZiplineBase*1;Blueprint_Canteen*1;story:lgpiece01*1;Scrap*6;Rope*4
 # the look over the whole board once the letter is read
 call r2_cam x=-46 z=-50 h=24 al=boardfly0 path=board order=0 look=pawn speed=14 hold=0
 call r2_cam x=-58 z=6 h=30 al=boardfly1 path=board order=1 look=pawn speed=14 hold=0
@@ -575,7 +574,25 @@ call r2_cam x=-20 z=54 h=30 al=boardfly2 path=board order=2 look=pawn speed=14 h
 call r2_cam x=44 z=40 h=32 al=boardfly3 path=board order=3 look=pawn speed=14 hold=0
 call r2_cam x=40 z=-30 h=36 al=boardfly4 path=board order=4 look=pawn speed=14 hold=0
 call r2_cam x=0 z=-70 h=20 al=boardfly5 path=board order=5 look=pawn speed=14 hold=0
-prop letter on.read=flythrough|board|600|once
+prop letter on.read=flythrough|board|600|once\nshow|skyline\nshow|dieladder\nsound||event:/crafting/zipline_place\nsignal||letterread
+# --- the sky line: from the hilltop back to START, up once the letter is read; every later island has a line of its own -----
+clear at 22 -54 r=4
+place ZiplinePath_Landmark skyline at -1 -3.85 h=33.18
+zipfrom skyline -1 -3.85 h=33.18
+zipto skyline 22 -54
+prop skyline obj.name=skyline
+prop skyline beh.hidden=1
+prop skyline zip.slack=-0.692
+place Block_Ladder_Tier3 dieladder at 1.5 -4.25 h=30.76
+place Block_Ladder_Tier3 dieladder at 1.5 -4.25 h=28.34
+prop dieladder obj.name=dieladder
+prop dieladder beh.hidden=1
+place Zone_Trigger skyland at 22 -54 ground
+prop skyland obj.name=skyland
+prop skyland zone.id=Back at START
+prop skyland zone.radius=5
+prop skyland if.enter=signal|letterread\n!signal|flown
+prop skyland on.enter=signal||flown\nsound||event:/crafting/horns/bugle\nmessage||Twenty-four squares in six seconds. Somewhere a very old man is laughing. Keep the tool: there is a line on every board from here on.
 # --- the snake's belly and its den --------------------------------------------------------------------------------------
 call hw_zone x=0 z=24 al=bellyz id="The snake's belly" r=4 h=0 msg=""
 place Placeable_Lantern_Metal - at 13.9 6.7 h=11.65 
@@ -876,7 +893,7 @@ prop domchest loot.refill=0
 prop domchest note.title=Domino Prize
 loot domchest Scrap*5;Nail*8;Cooked_Salmon*2;Glass*2
 call hw_note x=59.8 z=-31.5 yaw=40 al=domnote
-# --- the chess table by the shore, half a game on it (finished on the Final Square, island 15) -------------------------------
+# --- the chess table by the shore, half a game on it (finished on the Final Square, island 10) -------------------------------
 place Placeable_Table_Square_Tall chesst at -44 -44 ground sit
 place Placeable_Chair_Wood - at -44 -45.3 ground sit yaw=0
 place Placeable_Chair_Wood - at -44 -42.7 ground sit yaw=180
@@ -888,7 +905,7 @@ call r2_scope x=50.6 z=46.6 yaw=230 al=scope path=board
 place Bench_01 - at 48.6 46.4 ground sit yaw=40 scale=1.25
 call hw_note x=51.6 z=44.6 yaw=200 al=viewnote
 # --- hens round the foot, START beach --------------------------------------------------------------------------------------
-place Creature_Chicken hens at 24 -54 ground
+place Creature_Chicken hens at 10 -57 ground
 place Creature_Chicken hens at -24 -56 ground
 place Creature_Chicken hens at -52 -20 ground
 place Note_Board rules at 4.6 -49.6 ground sit yaw=180
@@ -917,9 +934,9 @@ note lostnote Lost Property Office | LEDGER\n\nOne globe, the wrong size for a w
 note domnote Dominoes | It took me eleven days to stand these up, and two of those were wind.\n\nThe first one is yours. One finger. Then step back and do nothing at all, which is the hard part. - B.Q.
 note chessnote A Game Against Nobody | Wren and I played one move a visit. This is as far as we got.\n\nIt is her move. It has been her move for nineteen years. I dust the pieces, but I do not touch the knight. - B.Q.
 note viewnote The Cheap Seats | From here you can see the whole board at once, and who is winning.\n\nI used to sit here with her father and bet biscuits on it. Tobias always bet on whoever was last. He said somebody should. - B.Q.
-note letter To Whoever Rolled | Three, six, two, five. I knew that before you landed.\n\nMy dice are loaded, I am afraid. Every one. You were always going to sit on my bench, and you were always going to meet the snake. I could not bear to leave it to luck whether you got here.\n\nThis is the first of fifteen boards. I built them across the sea for my granddaughter Wren, because there is something I have to tell her, and I never found the way to say it straight. A game I can do.\n\nThe invitations went out. The kettle was on. She did not come.\n\nSo now it is your turn. Take the red pawn: each board has a piece like it, and the last board wants them all. The next one is run by a lady who walks on wires, and she will tell you it is perfectly safe.\n\nYour move.\n\n- Barnaby Quill
+note letter To Whoever Rolled | Three, six, two, five. I knew that before you landed.\n\nMy dice are loaded, I am afraid. Every one. You were always going to sit on my bench, and you were always going to meet the snake. I could not bear to leave it to luck whether you got here.\n\nThis is the first of ten boards. I built them across the sea for my granddaughter Wren, because there is something I have to tell her, and I never found the way to say it straight. A game I can do.\n\nThe invitations went out. The kettle was on. She did not come.\n\nSo now it is your turn. Take the red pawn: each board has a piece like it, and the last board wants them all. The next one is run by a lady who walks on wires, and she will tell you it is perfectly safe.\n\nThe thing with the wheel in my box is for lines. There is one outside this door now, from the top of the world back to START. Every board after this one has a line somewhere. Use them. Nobody ever got old on a zipline.\n\nYour move.\n\n- Barnaby Quill
 story lgpip|The Missing Spot|Placeable_Rug_Round_Small|A round white spot, as wide as a dinner plate. It belongs on the red die on top of the hill.
-story lgpiece01|Red Pawn|Placeable_WorldGlobe|The game piece of Opening Move, the first of Barnaby Quill's fifteen boards. The last board wants them all.
+story lgpiece01|Red Pawn|Placeable_WorldGlobe|The game piece of Opening Move, the first of Barnaby Quill's ten boards. The last board wants them all.
 info title=Opening Move
 info author=Custom Islands
 info description=A hill that is a game of snakes and ladders, with a red pawn the size of a house. The maker of it left the first die for you.
@@ -941,7 +958,8 @@ step open|The Maker's Chest|1|Set the four numbers beside the workshop chest: th
 step signal|topopen|1|Climb the two yellow ladders behind the workshop and press the missing spot into the red die on the hilltop
 step open|Quill's Box|1|Step inside the die and open Quill's box
 step read|To Whoever Rolled|1|Read the letter on the table
-quest done=One board played, fourteen to go. The next is run by a lady who walks on wires.
+step signal|flown|1|Something has come down outside. Take the zipline tool from Quill's box, climb the new ladder at the back of the die, hook on at the top and ride back to START
+quest done=One board played, nine to go. The next is run by a lady who walks on wires.
 quest reward=Plank*10;Nail*10;Scrap*5;Cooked_Salmon*2
 place Zone_Trigger startz at 0 -48.5 ground
 prop startz zone.id=START

@@ -473,9 +473,18 @@ namespace DynamicIslands
 							System.Reflection.FieldInfo fi = typeof(ZiplinePlayer).GetField(fn, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
 							if (fi != null) try { zParams += " " + fn + "=" + Convert.ToString(fi.GetValue(fi.IsStatic ? null : zp), CultureInfo.InvariantCulture); } catch { }
 						}
+						Vector3 zIslAt = playEntry.Position;
 						for (float s = 0f; s < zSecs; s += 0.25f)
 						{
 							yield return new WaitForSeconds(0.25f);
+							// (a world shift in the middle of the ride, 12-16 Opening Move: Raft moves everything a kilometre, so the points taken before it go along)
+							Vector3 zShift = playEntry.Position - zIslAt;
+							if (zShift.sqrMagnitude > 1f)
+							{
+								zIslAt = playEntry.Position; z0 += zShift; zLast += zShift; zNear += zShift; zFar += zShift; zLowAt += zShift;
+								for (int ri = 0; ri < zRope.Count; ri++) zRope[ri] += zShift;
+								Log("  zipride: a world shift by " + zShift.ToString("F0") + " during the ride");
+							}
 							Vector3 p = me.transform.position;
 							zLast = p;
 							float left = new Vector2(zFar.x - p.x, zFar.z - p.z).magnitude;
@@ -983,6 +992,19 @@ namespace DynamicIslands
 					case "wait":
 						owed += t.Length > 1 ? F(t[1]) : 1f;
 						break;
+					case "look": // look <object's name> [seconds]: the player's view turned on it and kept there ("Look at" steps)
+					{
+						float lookFor;
+						string thing = Rest(line, 1).Trim();
+						if (t.Length > 2 && float.TryParse(t[t.Length - 1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out lookFor)) thing = thing.Substring(0, thing.LastIndexOf(' ')).Trim();
+						else lookFor = 2f;
+						IslandObjectRef seen = ScObjOf(playEntry, thing);
+						Check(ref ok, seen != null, "something named '" + thing + "' to look at");
+						checks++;
+						if (seen == null) break;
+						for (float until = Time.time + lookFor; Time.time < until;) { LookAt(RAPI.GetLocalPlayer(), seen.transform.position); yield return null; }
+						break;
+					}
 					case "hour":
 						AzureSkyHour(F(t[1]));
 						yield return new WaitForSeconds(1f);
@@ -1067,7 +1089,13 @@ namespace DynamicIslands
 					case "takeall":
 						// give <item> [n] / takeall <item>: the player's bag gets an item or loses every one of it (3.6.4: the vines
 						// with no machete, the titanium one, the plain one)
-						if (me != null && me.Inventory != null && t.Length > 1)
+						if (verb == "give" && t.Length > 1 && StoryItems.IsStory(t[1]))
+						{
+							// give story:<id> [n]: a story item from an earlier island (The Final Square asks for nine)
+							StoryBook.Give(t[1], t.Length > 2 ? (int)F(t[2]) : 1);
+							Log("  give " + t[1] + ": now " + StoryBook.Count(StoryItems.IdOf(t[1])));
+						}
+						else if (me != null && me.Inventory != null && t.Length > 1)
 						{
 							if (verb == "give") me.Inventory.AddItem(t[1], t.Length > 2 ? (int)F(t[2]) : 1);
 							else { int had = me.Inventory.GetItemCount(t[1]); if (had > 0) me.Inventory.RemoveItem(t[1], had); }

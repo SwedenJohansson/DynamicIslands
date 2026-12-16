@@ -1,4 +1,4 @@
-# Supper for Eight (12-16): The Long Game, island 6 of 19. COSY WHODUNIT with living suspects: Hedda Marsh's supper table in her
+# Supper for Eight (12-16): The Long Game, island 6 of 14. COSY WHODUNIT with living suspects: Hedda Marsh's supper table in her
 # manor, a page missing from a ship's log, and seven guests who all lie about eight o'clock. All of them tore it. Landmark: the manor
 # with its lit windows and two tall chimneys on the terrace. Surprise: the clock strikes eight, the lights go out, somebody eats the
 # eighth guest's soup. Then down into the wine cellar, through the hill and out at the lake.
@@ -1503,7 +1503,7 @@ prop sideboard obj.name=sideboard
 prop sideboard col.mode=box
 prop sideboard beh.use=Serve the supper
 prop sideboard if.use=!signal|table\nquest|9\ntake|Cooked_Potato|2
-prop sideboard on.use=signal||table\nshow|feast\nshow|soup8\nsound||event:/exploring/utopia/wood_putdown\nmessage||Alphonse Bisque tastes the potatoes, closes his eyes, and nods once. In one minute there is soup at eight places. Everybody is ready. NOW WIND THE CLOCK IN THE HALL.
+prop sideboard on.use=signal||table\nshow|feast\nshow|soup8\nsound||event:/exploring/utopia/wood_putdown\nmessage||Alphonse Bisque tastes the potatoes, closes his eyes, and nods once. In one minute there is soup at eight places. Everybody is ready. Only Mr. Harrow is late, as always: he is up on his claim. RING THE BELL THERE.
 prop sideboard else.use=message||The sideboard. When the goats are in and the fish are caught, bring TWO COOKED POTATOES here.
 place Placeable_Painting_Crafted_3 - at 13.3 -5 y=2 yaw=270
 place Placeable_Painting_Crafted_1 - at 9 1.4 y=2.2 yaw=180
@@ -1518,7 +1518,7 @@ prop supperdark atmo.fog=#020304
 prop supperdark atmo.fogAmount=0.96
 prop supperdark atmo.light=#101420
 prop supperdark atmo.lightAmount=0.9
-prop clock if.use=signal|table\n!signal|eight\n!signal|striking
+prop clock if.use=signal|down\n!signal|eight\n!signal|striking
 prop clock on.use=signal||striking\nmessage||The clock takes a breath, and strikes.\nsound||event:/exploring/obstacles/bicyclebell\nwait|1.2\nsound||event:/exploring/obstacles/bicyclebell\nhide|Hedda Marsh\nhide|Hedda Thinking\nhide|Gus Harrow\nhide|Alphonse Bisque\nhide|Ione Fairweather\nhide|Pim Dray\nhide|Posy Dray\nhide|The Great Marvello\nshow|Posy at Supper\nshow|Hedda at Supper\nshow|Gus at Supper\nshow|Ione at Supper\nshow|Alphonse at Supper\nshow|Marvello at Supper\nshow|Pim at Supper\nwait|1.2\nsound||event:/exploring/obstacles/bicyclebell\nmessage||Three. Four. Chairs scrape in the dining room. They have all sat down.\nwait|1.2\nsound||event:/exploring/obstacles/bicyclebell\nwait|1.2\nsound||event:/exploring/obstacles/bicyclebell\nwait|1.2\nsound||event:/exploring/obstacles/bicyclebell\nwait|1.2\nsound||event:/exploring/obstacles/bicyclebell\nwait|1.2\nsound||event:/exploring/obstacles/bicyclebell\nwait|1.2\nlight|group:manor|off\nhide|winlit\nshow|supperdark\nsound||event:/raft/door/door_squeal|0.8|once|near\nmessage||EIGHT. Every light in the house goes out.\nwait|3\nsound||event:/char/lowbreath|0.7|once|near\nwait|2.5\nhide|soup8\nshow|bird8\nopen|bookdoor\nsound||event:/exploring/utopia/wood_putdown|0.8|once|near\nshow|guestbox\nshow|soupnote\nwait|2.5\nlight|group:manor|on\nshow|winlit\nhide|supperdark\nsignal||eight\nmessage||The lights come back. THE EIGHTH CHAIR IS EMPTY, AND SO IS ITS BOWL. On the table beside it somebody has drawn a bird in chalk. In the library, something has swung open.
 prop clock else.use=message||It is wound and ready, and it will strike when supper is on the table. After that it has nothing more to say.
 # --- the kitchen, and the shelves by the cellar stair ----------------------------------------------------------------------
@@ -2173,6 +2173,30 @@ zipfrom harrowline -44.4 37 ground
 zipto harrowline -30 -12
 prop harrowline obj.name=harrowline
 prop harrowline zip.slack=-0.692
+place Loot_ChestSmall lend6 at -46.8 36.4 ground yaw=200 sit
+loot lend6 ZiplineTool*1
+prop lend6 note.title=Hooks for a Line
+prop lend6 loot.refill=1
+push at -42.6 39.6 ground yaw=120
+call lg_box x=-0.82 y=1 z=0 w=0.16 h=2.6 d=0.16 al=plankpost
+call lg_box x=0.82 y=1 z=0 w=0.16 h=2.6 d=0.16 al=plankpost
+call lg_box x=0 y=2.38 z=0 w=2 h=0.16 d=0.2 al=plankpost
+call lg_box x=0 y=2.1 z=0 w=0.06 h=0.4 d=0.06 al=plankpost
+call lg_disc x=0 y=1.6 z=0 d=0.62 t=0.5 al=supperbell tilt=0 yaw=0
+call lg_disc x=0 y=1.36 z=0 d=0.78 t=0.1 al=supperbell tilt=0 yaw=0
+pop
+prop supperbell obj.name=supperbell
+prop supperbell col.mode=box
+prop supperbell beh.use=Ring the supper bell
+prop supperbell if.use=signal|table\n!signal|rung
+prop supperbell on.use=signal||rung\nplaysound||event:/exploring/obstacles/bicyclebell|1|once|near\nwait|1\nplaysound||event:/exploring/obstacles/bicyclebell|1|once|near\nwait|1\nplaysound||event:/exploring/obstacles/bicyclebell|1|once|near\nmessage||The bell goes out over the lake. Far below, a chair scrapes. "COMING!" shouts Gus Harrow, who was sitting in the hall the whole time. Now ride his line down before the soup is cold.
+prop supperbell else.use=message||SUPPER, says the bell. Not yet, it is not.
+place Zone_Trigger gardenland at -30 -12 ground
+prop gardenland obj.name=gardenland
+prop gardenland zone.id=Harrow's Landing
+prop gardenland zone.radius=5
+prop gardenland if.enter=signal|rung\n!signal|down
+prop gardenland on.enter=signal||down\nmessage||The soup is still steaming. NOW WIND THE CLOCK IN THE HALL.
 clear at -60 4 r=5
 call treasure x=-60 z=4 r=8 n=1 seed=61 kind=1
 prop treasure61 treasure.loot=TitaniumOre*3;Placeable_Recipe_SteakWithJam*1;MetalIngot*2
@@ -2397,6 +2421,8 @@ call lg_paint al=bird8 c=#ffffff
 call lg_paint al=birdchalk c=#ffffff
 call lg_paint al=typew c=#1c1c1c
 call lg_paint al=keys c=#c8ccd2
+call lg_paint al=plankpost c=#6b4a2c
+call lg_paint al=supperbell c=#d9a62e
 call lg_paint al=paper c=#f6f6f2
 call lg_paint al=hatbox c=#b98aa0
 call lg_paint al=hatlid c=#8e4a68
@@ -2446,6 +2472,8 @@ step tame|Goat@goatpen|1|The cook wants the goats out of his herbs. Hold a raw p
 step fish||2|Catch two fish for the cook, in the lake or in the sea round the island. There are rods in the Pantry Box and at the boathouse
 step craft|Cooked_Potato|2|Cook two potatoes on a grill on your raft. If you have none, there is one in the Pantry Box
 step signal|table|1|Serve the cooked potatoes at the sideboard in the dining room, through the right door of the hall
+step signal|rung|1|Call them to supper: ring the bell up on Mr. Harrow's claim, on the hill with the flag
+step signal|down|1|Ride Mr. Harrow's line from the claim down to the garden, before the soup is cold
 step signal|eight|1|Everything is on the table. Wind the tall clock in the hall, and let it strike eight
 step reach|The Wine Cellar|1|Something opened in the library when the lights were out. See what the bookcase was hiding, and follow the stairs down
 step signal|bottle|1|Mrs. Marsh never dusts. Find the one bottle in the wine cellar that has no dust on it

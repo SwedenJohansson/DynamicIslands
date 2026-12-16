@@ -1,4 +1,4 @@
-# The Green Room (12-16): The Long Game, island 5 of 19. COMEDY: an overgrown open-air theatre whose company never came. The player
+# The Green Room (12-16): The Long Game, island 5 of 14. COMEDY: an overgrown open-air theatre whose company never came. The player
 # plays every part of a three-act farce: the right hat worn, the right business done, the curtain hauled up for each act. The last
 # line of the play has never been spoken. Landmark: the giant lantern on the hill behind the stage.
 # Front of house (0,-55) h 5, over the rim (0,-40) h 7.6, the stalls slope down to h 3.4, stage deck 5.2 at z 3..20.5, hill (0,48) top 15,
@@ -1677,6 +1677,16 @@ zipfrom godsline -31.4 -27.4 h=11.7
 zipto godsline -14 -4
 prop godsline obj.name=godsline
 prop godsline zip.slack=-0.692
+place Loot_ChestSmall lend5 at -32.2 -29.2 y=11.1 yaw=0
+loot lend5 ZiplineTool*1
+prop lend5 note.title=Hooks for a Line
+prop lend5 loot.refill=1
+place Zone_Trigger godfly at -27 -21.5 y=10 yaw=0
+prop godfly obj.name=godfly
+prop godfly zone.id=The God's Flight
+prop godfly zone.radius=3.5
+prop godfly if.enter=!signal|flown
+prop godfly on.enter=signal||flown\nplaysound||event:/crafting/horns/viking|0.8|once|near\nsound||event:/weapons/firework/explode\nmessage||FLORIAN, from far below: "AND LO! A GOD COMES DOWN!" A pause. "The god has no lines. The god just lands. Thank you, god."
 # --- the dressing rooms and the four call bells ----------------------------------------------------------------------------
 push at 42 32 h=5
 place Block_Floor_Wood - at -6 -1.5 y=0.1 yaw=0
@@ -1976,7 +1986,7 @@ scatter Pickup_Landmark_Flower_Yellow 4 at 0 0 r=72 seed=981 free=2.6
 scatter Pickup_Landmark_Flower_Blue 3 at 0 0 r=72 seed=988 free=2.6
 scatter Pickup_Landmark_WatermelonLandmark 3 at 0 0 r=72 seed=995 free=2.6
 # --- the words -------------------------------------------------------------------------------------------------------------
-note poster Tonight! | TONIGHT! TONIGHT! TONIGHT!\n(and every night until somebody comes)\n\nTHE LANTERN PLAYERS\nin\nTHE SOUP OF CAPTAIN SALT\na comedy in three acts by Miss Ottoline Vane\n\nCaptain Salt ........ (gone ahead)\nThe Cook ............ (gone ahead)\nThe Mayor ........... (gone ahead)\nPrompter ............ Mr. F. Pip\n\nBoard number FIVE of fifteen. Play it through to the end and the game piece is yours. Nobody has ever played it through to the end. - B. Quill\n\nDown the aisle, please. Mind the straw.
+note poster Tonight! | TONIGHT! TONIGHT! TONIGHT!\n(and every night until somebody comes)\n\nTHE LANTERN PLAYERS\nin\nTHE SOUP OF CAPTAIN SALT\na comedy in three acts by Miss Ottoline Vane\n\nCaptain Salt ........ (gone ahead)\nThe Cook ............ (gone ahead)\nThe Mayor ........... (gone ahead)\nPrompter ............ Mr. F. Pip\n\nBoard number FIVE of ten. Play it through to the end and the game piece is yours. Nobody has ever played it through to the end. - B. Quill\n\nDown the aisle, please. Mind the straw.
 note programme The Programme | A NOTE ON THE COMPANY\n\nMiss Vane has died eleven times on this stage and once, she says, in Wexley, where the heating failed.\n\nMr. Tack makes the things that fall, open, squeak and explode. He asks us to say that most of it is on purpose.\n\nMr. Pip knows every word of every part. Kindly do not look directly at him.\n\nTHERE WILL BE ONE INTERVAL. Refreshments at the Interval Bar on the east path, where Miss Vane's cousin will sell you anything that is not nailed down.
 note promptbook The Prompt Book | (Nineteen years of small neat pencil.)\n\nAct One, page 3: Salt forgets 'onion'. Whisper ONION.\nAct Two, page 9: Cook sings the song in the wrong order, soup objects. Whisper ONION again.\nAct Three, page 14: Mayor puts on the hat. Mayor turns head. Mayor\n\n(Here the pencil stops, every time. Page after page, town after town, the same half a sentence. On the last one somebody has added:)\n\nMiss V. says 'Thank you, that will do for tonight.' Audience thinks it is the joke. Laughs. I do not think that it is the joke.
 note act1 Act One: The Sea | THE SOUP OF CAPTAIN SALT. ACT ONE.\n\n(The sea. Waves, as many as we can afford. Three chests, all alike. Enter CAPTAIN SALT, in his hat.)\n\nSALT: Two of these hold nothing but disappointment. But the one that stands STAGE LEFT holds the greatest treasure of the seven seas!\n\n(He opens the chest that stands stage left.)\n\n(Pencil, F.P.: Stage left is the ACTOR'S left when he looks at the audience. The audience always thinks that he has gone wrong. The audience is always wrong.)\n\n(Pencil, another hand: Salt's hat is in his trunk, and his trunk is in the crow's nest of the painted ship on the lake. Take the swan.)
@@ -2029,7 +2039,7 @@ prop denchest loot.refill=0
 loot propbarrel VineGoo*3;Nail*8
 loot sunk1 MetalOre*4;Glass*2;CopperOre*3
 loot sunk2 Scrap*5;Rope*3;Hinge*1
-story lgpiece05|Little Soup Pot|Placeable_CookingPot|The game piece of The Green Room, the fifth of Barnaby Quill's fifteen boards. The last board wants them all.
+story lgpiece05|Little Soup Pot|Placeable_CookingPot|The game piece of The Green Room, the fifth of Barnaby Quill's ten boards. The last board wants them all.
 prop lm_bar obj.name=Stage Lamp
 prop lm_bar light.group=bar
 prop lm_bar light.on=1
@@ -2180,6 +2190,7 @@ step read|Act One: The Sea|1|Read the first act's page on Florian's desk
 step open|Costume Trunk: The Sea|1|Find the Captain's hat. Ride the white swan from the jetty to the painted ship on the lake, and climb to the crow's nest
 step signal|act1|1|Put the pirate hat on, pull rope 1 at the left front of the stage, and open the chest that the page tells you to
 step read|Act Two: The Kitchen|1|The next page is up in the Gods, the tall wooden platform behind the benches on the lake side. Climb its ladder
+step signal|flown|1|Every old play has a god who comes down on a rope. Florian has no god. Ride the line from the Gods down to the stalls
 step signal|calls|1|Give the four calls on the bells outside the dressing rooms, the long wooden house on the far side of the stage from the lake. Longest time first, beginners last
 step open|Costume Trunk: The Kitchen|1|The wardrobe door stands open. Take the Cook's hat from the trunk inside
 step signal|act2|1|Put the chef's hat on, pull rope 2, and cook the soup in the order of the song
@@ -2190,7 +2201,7 @@ step reach|Under the Stage|1|Take your bow on the white cross in the middle of t
 step open|The Props Master's Chest|1|Follow the passage from under the stage to the green room, and open the big chest there
 step signal|curtaincall|1|Back under the stage, call the star lift down at its post, step on the star and work the lever. They are waiting for you
 step read|The Last Line|1|Read the letter that stands at the front of the stage, beside Florian
-quest done=The soup is finished, and so is the play. One of your fifteen pieces is a very small pot.
+quest done=The soup is finished, and so is the play. One of your ten pieces is a very small pot.
 quest reward=Plank*10;Nail*10;VineGoo*4;Cooked_Salmon*2
 call shallows x=0 z=0 r=112 deep=9 n=2 seed=5100
 # --- side quests: paint for the sea; noises off ---

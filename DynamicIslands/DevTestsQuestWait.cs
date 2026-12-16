@@ -182,5 +182,95 @@ namespace DynamicIslands
 			}
 			if (ok) Log("PASS: quest wait steps in a world"); else Fail("quest wait steps in a world");
 		}
+
+		[ConsoleCommand(name: "CIQuestSense", docs: "Dev, in a world (host): the quest steps look, still and dark (12-16): each waits while the player does something else and is done after its seconds")]
+		public static void QuestSense() { StartTest(QuestSenseRoutine()); }
+
+		static IEnumerator QuestSenseRoutine()
+		{
+			if (!CustomIslandSpawner.RaftPosition.HasValue || !Raft_Network.IsHost) { Fail("run in a world, as the host"); yield break; }
+			yield return EnsureAlive();
+			bool ok = true;
+			const string steps = "look|Lamp post@ciwatch|2|\nstill|ciwatch|3|\ndark|ciwatch|2|";
+			// the words, the plan check and a rename
+			IslandQuest.Step w = new IslandQuest.Step { Type = QuestSenseSteps.Look, Target = "Lamp post@ciwatch", Count = 2 };
+			Check(ref ok, w.Describe() == "Look at Lamp post from ciwatch", "look's words: " + w.Describe());
+			w = new IslandQuest.Step { Type = QuestSenseSteps.Dark, Target = "ciwatch", Count = 5 };
+			Check(ref ok, w.Describe() == "Stay in the dark in ciwatch, headlight off for 5 seconds", "dark's words: " + w.Describe());
+			var props = P(IslandQuest.KeySteps, steps);
+			Check(ref ok, EditorRenames.QuestTargets(props, new[] { "reach", "look", "still", "dark" }, "ciwatch", "tower") == 3 && props[IslandQuest.KeySteps].Contains("Lamp post@tower"), "a zone's new id: the 3 steps follow");
+			Check(ref ok, EditorRenames.QuestTargets(props, new[] { "look" }, "lamp post", "Lantern") == 1 && props[IslandQuest.KeySteps].Contains("look|Lantern@tower|2"), "an object's new name: the look step follows");
+			int lamp = -1, spot = -1;
+			IslandFile f = PlayerTestIsland((file, add) =>
+			{
+				lamp = add("Note_Sign", -12f, 0f, P(BehaviourProps.Name, "Lamp post", BehaviourProps.EventKey(QuestSenseSteps.Event), "signal||cisaw"));
+				spot = add(ContentCatalog.TriggerZone, 4f, 0f, P(BehaviourProps.Name, "Watch", ObjectProps.ZoneId, "ciwatch", ObjectProps.ZoneRadius, "3"));
+				file.Props[IslandQuest.KeyTitle] = "CI sense";
+				file.Props[IslandQuest.KeySteps] = steps;
+			});
+			List<string> bad = PlanChecker.QuestFindings(f).Where(x => x.Level == PlanChecker.Level.Problem).Select(x => x.Text).ToList();
+			Check(ref ok, bad.Count == 0, "the plan check finds no problem" + (bad.Count > 0 ? ": " + string.Join(" / ", bad.ToArray()) : ""));
+			string good = f.Props[IslandQuest.KeySteps];
+			f.Props[IslandQuest.KeySteps] = "look|Gong|1|\nlook|Lamp post@nozone|1|\nstill||5|\ndark|ciwatch|90|";
+			bad = PlanChecker.QuestFindings(f).Where(x => x.Level == PlanChecker.Level.Problem).Select(x => x.Text).ToList();
+			Check(ref ok, bad.Count == 4, "four bad steps are problems (" + bad.Count + "): " + string.Join(" / ", bad.ToArray()));
+			f.Props[IslandQuest.KeySteps] = good;
+
+			IslandWorldState.Entry e = null;
+			yield return SpawnPlayerIsland(f, x => e = x);
+			if (e == null || e.Root == null) { Fail("the island did not spawn"); RemovePlayerIsland(e); yield break; }
+			Network_Player me = RAPI.GetLocalPlayer();
+			try
+			{
+				yield return StandRoutine(e.Root);
+				Transform post = FindRef(e, lamp), zone = FindRef(e, spot);
+				Check(ref ok, post != null && zone != null, "the sign and the zone are there");
+				if (post == null || zone == null) yield break;
+				Func<Vector3, float, IEnumerator> view = (at, s) => ViewRoutine(me, at, s);
+
+				PutPlayerNear(post);
+				yield return view(post.position, 3f);
+				Check(ref ok, QuestTracker.StepOf(e) == 0, "looking at it from outside the zone: step 1 waits");
+				PutPlayerNear(zone, 0.5f);
+				yield return new WaitForSeconds(1f);
+				Vector3 eye = me.CameraTransform.position;
+				yield return view(eye + (eye - post.position), 3f);
+				Check(ref ok, QuestTracker.StepOf(e) == 0, "in the zone with the back to it: step 1 waits");
+				yield return view(post.position, 1f);
+				Check(ref ok, QuestTracker.StepOf(e) == 0, "one second of looking: step 1 (two seconds) waits");
+				yield return view(post.position, 2f);
+				Check(ref ok, QuestTracker.StepOf(e) == 1, "two seconds of looking: step 1 done");
+				Check(ref ok, Behaviours.HasSignal(e, "cisaw"), "... and the sign's look event ran");
+
+				QuestSenseSteps.TestLight = true;
+				Vector3 stand = me.transform.position;
+				for (int i = 0; i < 10; i++) { me.transform.position = stand + new Vector3(i % 2 == 0 ? 1f : -1f, 0.1f, 0f); yield return new WaitForSeconds(0.5f); }
+				Check(ref ok, QuestTracker.StepOf(e) == 1, "moving about in the zone for five seconds: step 2 waits");
+				yield return WaitStep(e, 2, 6f);
+				Check(ref ok, QuestTracker.StepOf(e) == 2, "three seconds still: step 2 done");
+				yield return new WaitForSeconds(3.5f);
+				Check(ref ok, QuestTracker.StepOf(e) == 2, "a headlight on: step 3 waits");
+				QuestSenseSteps.TestLight = false;
+				yield return WaitStep(e, 3, 5f);
+				Check(ref ok, QuestTracker.StepOf(e) == 3, "the headlight off: step 3 done, the quest done");
+			}
+			finally
+			{
+				QuestSenseSteps.TestLight = null;
+				RemovePlayerIsland(e);
+			}
+			if (ok) Log("PASS: quest look, still and dark steps"); else Fail("quest look, still and dark steps");
+		}
+
+		static Transform FindRef(IslandWorldState.Entry e, int index)
+		{
+			IslandObjectRef r = e.Root.GetComponentsInChildren<IslandObjectRef>(true).FirstOrDefault(x => x.Index == index);
+			return r != null ? r.transform : null;
+		}
+
+		static IEnumerator ViewRoutine(Network_Player me, Vector3 at, float seconds)
+		{
+			for (float until = Time.time + seconds; Time.time < until;) { LookAt(me, at); yield return null; }
+		}
 	}
 }

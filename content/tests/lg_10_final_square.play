@@ -1,0 +1,210 @@
+# The Long Game 10, The Final Square: the road, nine gardens, the house, the four things, the lights, the play, the moon, the two cups and the last square
+island The Final Square
+offset 0 0
+expect step 0
+expect title The Final Square
+expect hidden Barnaby Quill
+expect hidden skyline
+expect hidden The Last Square
+expect hidden A Letter
+walk 0 -134 to 0 -118 to 0 -100 to 0 -84 to 0 -66 to 0 -57 to 0 -50 h=7.2
+read House Rules
+use The Man with the Broom pick 1
+wait 1
+expect step 1
+# without a piece the stone says no; the tin under the arch has them all
+use Set 1
+expect message don't have
+open Lost Property
+expect story lgpiece01 1
+expect story lgpiece09 1
+walk 0 -50 to -30 -48 to -38 -52 to -37.9 -56.8 h=7.1
+use Try 1 4
+expect message straw man
+use Set 1
+wait 4
+expect step 2
+expect story lgpiece01 0
+walk -34 -57 to -34 -64 h=7.1
+# the house stays shut until nobody is missing
+use house door at 0 -5.8
+expect message nine small holes
+walk -48 -48 to -52 -38 to -58 -34
+use Set 2
+wait 4
+walk -57 -34 to -64 -34 h=7.1
+walk -48 -10 to -57 0
+use Set 3
+wait 4
+walk -57 0 to -62.5 0 h=7.1
+walk -48 26 to -57 34
+use Set 4
+wait 4
+walk -57 34 to -64 34 h=7.1
+walk -38 48 to -34 57
+use Set 5
+wait 4
+walk -34 57 to -34 63 h=7.1
+use Set 6
+wait 4
+walk 0 48 to 0 57 to 0 63 h=7.1
+use Set 7
+wait 4
+walk 34 48 to 34 57 to 34 63 h=7.1
+use Set 8
+wait 4
+walk 48 34 to 57 34 to 64 34 h=7.1
+expect step 2
+use Set 9
+wait 4
+walk 34 -48 to 34 -57 to 34 -64 h=7.1
+expect step 3
+# up the long stairs and through the house, all five floors
+walk 0 -44 to 0 -28 to 0 -14 to 0 -8.5 h=19.3
+use house door at 0 -5.8
+wait 4
+walk 0 -8.5 to 0 -5 to -2.5 -3 to -2.8 2.5 to -4.8 3.9 to -4.8 5.15 to 0 5.15 to 4.7 5.15 h=23.2
+walk 4.7 5.15 to 4.8 0 to 4.8 -5.15 to 0 -5.15 to -4.7 -5.15 h=27.1
+walk -4.7 -5.15 to -2.6 -3 to -2.6 2.5 to -4.8 3.6 to -4.8 5.15 to 0 5.15 to 4.7 5.15 h=31
+walk 4.7 5.15 to 4.8 0 to 4.8 -5.15 to 0 -5.15 to -4.7 -5.15 h=34.9
+walk -4.7 -5.15 to -1.5 -3 to 3 0 to 7.2 0 h=34.9
+open The Lamplighter's Chest
+expect message ONLY AFTER
+use moon upstairs at 0 0
+read The Ledger
+read For W.
+read Running Order
+open The Workshop Cupboard
+expect item Blueprint_TitaniumTools 1
+wait 1
+expect step 4
+# the four things
+use little door
+walk 0 36 to 0 30 to 0 20 to 0 9 to 0 3 h=7.1 below=12
+read First Versions
+use rain box
+walk 0 4 to -4 4 to -12 3 to -22 2 to -33 2 h=7.1 below=12
+walk 0 50 to 0 60 h=7.1
+walk 12 84 to 2 88 to 0 98 to -4 104 h=5.6
+read The Boneyard
+use thunder sheet
+expect step 4
+walk -84 2 to -92 8 to -102 10 h=5.3
+use sea cloth
+wait 1
+expect step 5
+# dominoes
+read Dominoes, Large
+use standing 0
+expect message One is missing
+use lost domino
+use domino gap
+wait 1
+expect shown standing 3
+use standing 0
+wait 4
+expect hidden standing 6
+expect shown fallen 6
+open The Boneyard Chest
+wait 1
+expect done quest=2
+# hyenas
+read Stage Animals
+kill Hyena
+wait 1
+expect done quest=3
+# the lights
+walk 50 0 to 60 0 to 70 0 to 84 0 to 104 0 h=4.2
+walk 104 4 to 106 16.5 to 111 16.4 to 115 16.4 h=4.2
+use FOOTLIGHTS off
+use KETTLE off
+use SPOTLIGHT off
+use LANTERNS off
+use CURTAIN off
+use mainlev
+expect message ONE HUNDRED
+use PROMPTER off
+use KETTLE on
+use mainlev
+wait 1
+expect step 6
+use fbell
+expect message Miss Vane
+use Ottoline Vane pick 2
+wait 1
+expect step 7
+use fbell
+wait 3
+expect step 8
+expect shown Ottoline on the Stage
+expect shown Gus in a Hat
+expect hidden The Man with the Broom
+# the play
+walk 108 -18 to 121 -17 to 121 -13 to 121 -11.6 to 117 -11 h=5.5
+zone prompt
+read Prompt Book, page 1
+use rope RAIN
+expect message Four peas
+use rope CURTAIN
+expect message From the first row
+wait 6
+walk 117 -11 to 115 -6 to 112.5 0 to 110 2 h=5.5
+read Prompt Book, page 2
+use rope THUNDER
+wait 5
+read Prompt Book, page 3
+use rope WATER
+wait 2
+read Prompt Book, page 4
+use rope DOOR
+wait 2
+read Prompt Book, page 5
+use rope RAIN
+wait 2
+read Prompt Book, page 6
+use rope KNOCKER
+wait 4
+expect step 9
+read Prompt Book, the last page
+walk 121 -11.6 to 117 -11 h=5.5
+zone prompt
+wait 13
+expect step 10
+expect shown The Man at the Back
+use The Man at the Back
+# the moon and the line
+open The Lamplighter's Chest
+expect item Blueprint_BackpackAdvanced 1
+wait 1
+expect step 11
+use moonhook
+expect message empty hook
+use moon upstairs at 0 0
+wait 1
+expect shown skyline
+zipride 7.5 0 30
+walk 113 0 to 118.5 2 to 120.6 0 h=5.5
+use moonhook
+wait 2
+expect step 12
+expect shown moon on stage
+expect shown Barnaby Quill
+expect hidden raincoat
+walk 111 9.4 to 108.6 9.4 to 106 9 to 104 1 h=4.4
+use Barnaby Quill pick 1
+wait 1
+expect step 13
+read A Letter for the Table
+wait 1
+expect step 14
+at 1.5 -3.2 h=19.3
+zone kitchen
+look chess table 6
+wait 1
+expect step 15
+expect shown mannew
+expect hidden manold
+open The Last Square
+expect item Blueprint_ZiplineToolElectric 1
+wait 2
+expect done

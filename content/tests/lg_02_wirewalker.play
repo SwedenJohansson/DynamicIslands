@@ -1,6 +1,6 @@
 # The Long Game 2, Wirewalker: every quest step, every line ridden twice, the bird's nest, the wind, the cannon and the show.
 island Wirewalker
-offset 1.9814 1.6453
+offset 1.9882 1.6382
 expect step 0
 expect title Wirewalker
 expect hidden line1

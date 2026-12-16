@@ -2310,7 +2310,12 @@ namespace DynamicIslands
 								return td.GetAlphamaps(ax, az, 1, 1)[0, 0, onLayer] >= 0.5f;
 							};
 							Transform root = GameObject.Find("PlacedObjects").transform;
+							// A dug tunnel, and what lies in it, stays when the hill over it is cleared (The Long Game 7 lost all its caves to the
+							// clearing of its hilltop, 2026-12-16); only= still reaches them.
+							Func<EditorGameObject, bool> underHill = e => only == null && (e.GetComponentInChildren<DigTunnel>(true) != null
+								|| (land != null && land.SampleHeight(e.transform.position) + land.transform.position.y - e.transform.position.y > 2f));
 							var gone = root.GetComponentsInChildren<EditorGameObject>()
+								.Where(e => !underHill(e))
 								.Where(e => (only == null || only.IsMatch(e.GameObjectName ?? "")) && e.transform.position.y - seaY < below && e.transform.position.y - seaY >= above && painted(e.transform.position))
 								.Select(e => e.gameObject)
 								.Where(g => (opt.ContainsKey("all") || !recipePlaced.Contains(g)) && (t.Contains("body") ? BodyReach(g, w, w2) : DistanceToSegment(new Vector2(g.transform.position.x, g.transform.position.z), w, w2)) <= r).ToList();
@@ -2582,15 +2587,18 @@ namespace DynamicIslands
 						}
 						case "zipto":
 						{
-							// zipto <alias> <x> <z> - a zipline line's far end (its lower floor) on the ground at x z (ZiplineEnds)
+							// zipto <alias> <x> <z> [h=|y=] - a zipline line's far end (its lower floor) on the ground at x z (ZiplineEnds); with a
+							// height, exactly there (a tower's deck, a roof of pieces), and the save's ground checks leave the line alone
 							List<EditorGameObject> group = Group(t[1]);
 							if (group.Count == 0 || t.Length < 4) { error = "zipto <alias> <x> <z> (a zipline placed by this recipe)"; break; }
 							Vector2 w = WorldXZ(F(t[2]), F(t[3]));
-							Vector3 end = new Vector3(w.x, GroundY(w.x, w.y), w.y) - terraineditor.terrain.transform.position;
+							bool zipAt = t.Skip(4).Any(q => q.StartsWith("h=") || q.StartsWith("y="));
+							Vector3 end = new Vector3(w.x, zipAt ? HeightAt(w, Options(t.Skip(4))) : GroundY(w.x, w.y), w.y) - terraineditor.terrain.transform.position;
 							foreach (EditorGameObject e in group)
 							{
 								PropsCommand.Change(e, ObjectProps.With(e.Props, ZiplineEnds.ZipTo, ZiplineEnds.Text(end)));
-								if (!zipPending.Contains(e)) zipPending.Add(e);
+								if (zipAt) zipPending.Remove(e);
+								else if (!zipPending.Contains(e)) zipPending.Add(e);
 							}
 							break;
 						}

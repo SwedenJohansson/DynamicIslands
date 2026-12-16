@@ -1,0 +1,2310 @@
+# Yesterday's Winter (12-16): The Long Game, island 8. A SNOWBOUND HARBOUR TOWN that has lived the 14th of January for nineteen years, because
+# The Great Marvello made one day vanish. Landmark: the clock tower over the square; behind it, on the hill, the magician's glass dome, green inside.
+# Ring the bell and the town is at another hour (morning, noon, night: groups of things shown and hidden). Make the whole street happy in ONE day,
+# then learn how he hides things, and do it to him. Surprises: the wall you walked past ten times is not there; on the third morning somebody
+# has already done your errands; and when the leaf is back on the calendar, the town has a tomorrow.
+# Quay z -104..-72, street up to the square (0,-34), stage W, tower N (0,-14), retaining wall E x 18 with the drain behind it, upper street W
+# (-32,-54) h 11 with the post office, dome hill (28,20) h 22, its drain caves at h 4, the bear's cave under the upper street, ice lake NW.
+include lib_highwater
+include lib_areas
+include lib_features
+include lib_raft2
+include lib_lg
+include lib_huts
+include lib_sea
+include lib_frozen
+new
+gen Trees=0.2 Bushes=0.2 Rocks=0.4 Harvest=0.15 BeachThings=0.3
+gen Seed=8808 Radius=125 Height=6 Roughness=0.3 Peaks=0 Shape=0 Style=1 PeakShape=0.2 Cliffs=0.3 BeachWidth=0.4
+gen Water=0.3 SeaRocks=0.6 SeaFinds=0.7 Sunken=0.6 Hostiles=0 Friendly=0 SeaLife=0.2
+generate
+# --- the plain, the lake, the quay
+brush flatten at 0 0 r=85 s=20 frames=600 h=4
+brush flatten from -45 10 to 45 10 r=62 s=20 frames=600 h=4
+brush flatten from 0 -50 to 0 60 r=60 s=20 frames=600 h=4
+brush flatten from 0 -114 to 0 -96 r=9 s=20 frames=500 h=1.6
+brush flatten at 0 -88 r=9 s=20 frames=400 h=2.4
+brush flatten at 0 -79 r=10 s=20 frames=400 h=3.2
+brush flatten from 0 -72 to 0 -20 r=20 s=20 frames=600 h=4
+# --- far hills
+brush flatten at -92 -30 r=15 s=20 frames=300 h=8
+brush flatten at -96 -26 r=9 s=20 frames=300 h=11
+brush flatten at -70 82 r=17 s=20 frames=300 h=8
+brush flatten at -66 86 r=10 s=20 frames=300 h=12
+brush flatten at 92 -40 r=15 s=20 frames=300 h=8
+brush flatten at 95 -36 r=9 s=20 frames=300 h=11
+brush flatten at 96 44 r=15 s=20 frames=300 h=7
+brush flatten at 40 96 r=16 s=20 frames=300 h=8
+brush flatten at 44 98 r=9 s=20 frames=300 h=11
+# --- the upper street (the bear's cave goes under it)
+brush flatten at -38 -56 r=18 s=20 frames=600 h=8
+brush flatten at -37 -55 r=14.5 s=20 frames=600 h=11.5
+# --- the dome hill: feet, shoulder along the drain, top
+brush flatten at 30 20 r=33 s=20 frames=700 h=11
+brush flatten from 37 -30 to 37 2 r=15 s=20 frames=700 h=12
+brush flatten at 29 20 r=18.5 s=20 frames=800 h=22
+brush flatten at 29 20 r=17 s=20 frames=400 h=22
+# --- the square levelled again at the foot of the shoulder
+brush flatten from 12 -44 to 12 -24 r=8 s=20 frames=500 h=4
+brush flatten at 17.5 -34 r=4.5 s=20 frames=400 h=4
+# --- the road up round the hill, and the way up to the post office
+brush flatten at -16 -2 r=4.4 s=20 frames=260 h=4
+brush flatten at -15.75 0 r=4.4 s=20 frames=260 h=4.45
+brush flatten at -15.5 2 r=4.4 s=20 frames=260 h=4.9
+brush flatten at -15.25 4 r=4.4 s=20 frames=260 h=5.35
+brush flatten at -15 6 r=4.4 s=20 frames=260 h=5.8
+brush flatten at -14.75 8 r=4.4 s=20 frames=260 h=6.25
+brush flatten at -14.5 10 r=4.4 s=20 frames=260 h=6.7
+brush flatten at -14.25 12 r=4.4 s=20 frames=260 h=7.15
+brush flatten at -14 14 r=4.4 s=20 frames=260 h=7.6
+brush flatten at -13 15.8 r=4.4 s=20 frames=260 h=8.06
+brush flatten at -12 17.6 r=4.4 s=20 frames=260 h=8.52
+brush flatten at -11 19.4 r=4.4 s=20 frames=260 h=8.98
+brush flatten at -10 21.2 r=4.4 s=20 frames=260 h=9.44
+brush flatten at -9 23 r=4.4 s=20 frames=260 h=9.9
+brush flatten at -8 24.8 r=4.4 s=20 frames=260 h=10.36
+brush flatten at -7 26.6 r=4.4 s=20 frames=260 h=10.82
+brush flatten at -6 28.4 r=4.4 s=20 frames=260 h=11.28
+brush flatten at -5 30.2 r=4.4 s=20 frames=260 h=11.74
+brush flatten at -4 32 r=4.4 s=20 frames=260 h=12.2
+brush flatten at -2.67 33.56 r=4.4 s=20 frames=260 h=12.64
+brush flatten at -1.33 35.11 r=4.4 s=20 frames=260 h=13.09
+brush flatten at 0 36.67 r=4.4 s=20 frames=260 h=13.53
+brush flatten at 1.33 38.22 r=4.4 s=20 frames=260 h=13.98
+brush flatten at 2.67 39.78 r=4.4 s=20 frames=260 h=14.42
+brush flatten at 4 41.33 r=4.4 s=20 frames=260 h=14.87
+brush flatten at 5.33 42.89 r=4.4 s=20 frames=260 h=15.31
+brush flatten at 6.67 44.44 r=4.4 s=20 frames=260 h=15.76
+brush flatten at 8 46 r=4.4 s=20 frames=260 h=16.2
+brush flatten at 10 46.38 r=4.4 s=20 frames=260 h=16.62
+brush flatten at 12 46.75 r=4.4 s=20 frames=260 h=17.05
+brush flatten at 14 47.12 r=4.4 s=20 frames=260 h=17.48
+brush flatten at 16 47.5 r=4.4 s=20 frames=260 h=17.9
+brush flatten at 18 47.88 r=4.4 s=20 frames=260 h=18.32
+brush flatten at 20 48.25 r=4.4 s=20 frames=260 h=18.75
+brush flatten at 22 48.62 r=4.4 s=20 frames=260 h=19.18
+brush flatten at 24 49 r=4.4 s=20 frames=260 h=19.6
+brush flatten at 25 47.17 r=4.4 s=20 frames=260 h=20
+brush flatten at 26 45.33 r=4.4 s=20 frames=260 h=20.4
+brush flatten at 27 43.5 r=4.4 s=20 frames=260 h=20.8
+brush flatten at 28 41.67 r=4.4 s=20 frames=260 h=21.2
+brush flatten at 29 39.83 r=4.4 s=20 frames=260 h=21.6
+brush flatten at 30 38 r=4.4 s=20 frames=260 h=22
+brush flatten at -15 -25 r=4.4 s=20 frames=260 h=4
+brush flatten at -16.8 -24.8 r=4.4 s=20 frames=260 h=4.16
+brush flatten at -18.6 -24.6 r=4.4 s=20 frames=260 h=4.32
+brush flatten at -20.4 -24.4 r=4.4 s=20 frames=260 h=4.48
+brush flatten at -22.2 -24.2 r=4.4 s=20 frames=260 h=4.64
+brush flatten at -24 -24 r=4.4 s=20 frames=260 h=4.8
+brush flatten at -25.8 -25 r=4.4 s=20 frames=260 h=5.24
+brush flatten at -27.6 -26 r=4.4 s=20 frames=260 h=5.68
+brush flatten at -29.4 -27 r=4.4 s=20 frames=260 h=6.12
+brush flatten at -31.2 -28 r=4.4 s=20 frames=260 h=6.56
+brush flatten at -33 -29 r=4.4 s=20 frames=260 h=7
+brush flatten at -33.57 -30.86 r=4.4 s=20 frames=260 h=7.64
+brush flatten at -34.14 -32.71 r=4.4 s=20 frames=260 h=8.29
+brush flatten at -34.71 -34.57 r=4.4 s=20 frames=260 h=8.93
+brush flatten at -35.29 -36.43 r=4.4 s=20 frames=260 h=9.57
+brush flatten at -35.86 -38.29 r=4.4 s=20 frames=260 h=10.21
+brush flatten at -36.43 -40.14 r=4.4 s=20 frames=260 h=10.86
+brush flatten at -37 -42 r=4.4 s=20 frames=260 h=11.5
+brush flatten at -37 -50 r=8 s=20 frames=300 h=11.5
+brush flatten at -52.5 -57.5 r=5 s=20 frames=500 h=9.5
+brush flatten at -42 -69.5 r=5 s=20 frames=500 h=9.5
+brush flatten at 27.5 -34 r=5 s=20 frames=500 h=12
+# --- flat ground before the two mouths of the bear's cave
+brush flatten at -66 -56 r=7 s=20 frames=400 h=4
+brush flatten at -40 -86 r=7 s=20 frames=400 h=4
+# --- the ice lake
+brush flatten at -66 24 r=17 s=20 frames=500 h=3.2
+brush rock at 30 20 r=33 s=10 frames=40
+brush rock at 37 -20 r=16 s=10 frames=40
+brush rock at -38 -56 r=19 s=10 frames=30
+posts off
+# --- the drain, the ice cave and the shaft up into the dome; the bear's cave under the upper street ------------------------
+dig 19.5,-34 24,-34 30,-33 37,-24 36,-6 31,8 r=1.9 slope=0 as=drain
+dig 31,6 30,12 30,20 r=3.4 slope=0 as=icecave
+dig 30,14 24,13.5 20.5,13 r=2.6 slope=0 as=poolroom
+dig 30,20 30,0.3,20 shaft r=1.6 as=shaft
+dig -61,-56 -56,-57 -46,-60 -42,-69 -41.4,-74.5 r=2.1 slope=0 as=bearcave
+dig -46,-60 -44,-62 r=3 slope=0 as=bearden
+caveloot drain dirt=2 mush=2 stone=3 vines=0 titanium=2
+caveloot icecave dirt=1 mush=1 stone=2 vines=0 titanium=2
+caveloot bearcave dirt=3 mush=3 stone=3 vines=0 titanium=2
+# --- clear the town --------------------------------------------------------------------------------------------------------
+clear at 0 -104 r=10 all
+clear at 0 -92 r=14 all
+clear at 0 -78 r=16 all
+clear at 0 -62 r=16 all
+clear at 0 -48 r=16 all
+clear at 0 -34 r=22 all
+clear at 0 -14 r=14 all
+clear at -14 -18 r=11 all
+clear at 12 -17 r=9 all
+clear at -16 -34 r=9 all
+clear at 20 -34 r=8 all
+clear at -32 -54 r=15 all
+clear at -37 -44 r=9 all
+clear at 29 20 r=19 all
+clear at 37 -20 r=10 all
+clear at 37 -4 r=9 all
+clear at -66 -56 r=7 all
+clear at -40 -86 r=7 all
+clear at -66 24 r=15 all
+clear at -16 -2 r=6 all
+clear at -15 6 r=6 all
+clear at -14 14 r=6 all
+clear at -9 23 r=6 all
+clear at -4 32 r=6 all
+clear at 2 39 r=6 all
+clear at 8 46 r=6 all
+clear at 16 48 r=6 all
+clear at 24 49 r=6 all
+clear at 28 43 r=6 all
+clear at -15 -25 r=6 all
+clear at -24 -24 r=6 all
+clear at -33 -29 r=6 all
+clear at -36 -36 r=6 all
+# --- the woods -------------------------------------------------------------------------------------------------------------
+call ar_plants_snowy x=-58 z=-84 r=12 seed=8100
+call ar_plants_snowy x=52 z=-74 r=14 seed=8110
+call ar_plants_snowy x=74 z=-30 r=13 seed=8120
+call ar_plants_snowy x=62 z=30 r=14 seed=8130
+call ar_plants_snowy x=58 z=66 r=16 seed=8140
+call ar_plants_snowy x=8 z=78 r=15 seed=8150
+call ar_plants_snowy x=-34 z=60 r=14 seed=8160
+call ar_plants_snowy x=-84 z=56 r=13 seed=8170
+call ar_plants_snowy x=-84 z=-4 r=12 seed=8180
+call ar_plants_snowy x=-36 z=8 r=10 seed=8190
+call ar_plants_snowy x=34 z=-64 r=10 seed=8200
+call ar_plants_snowy x=-26 z=-98 r=8 seed=8210
+call ar_plants_snowy x=84 z=16 r=12 seed=8220
+call ar_plants_snowy x=-60 z=-24 r=9 seed=8230
+clear at 46 -52 r=4
+place TP_PineTreeSnowy - at 46 -52 ground sit yaw=0 scale=0.62
+clear at -62 -80 r=4
+place TP_PineTreeSnowy - at -62 -80 ground sit yaw=47 scale=0.69
+clear at 66 -58 r=4
+place TP_PineTreeSnowy - at 66 -58 ground sit yaw=94 scale=0.76
+clear at 54 44 r=4
+place TP_PineTreeSnowy - at 54 44 ground sit yaw=141 scale=0.83
+clear at 22 72 r=4
+place TP_PineTreeSnowy - at 22 72 ground sit yaw=188 scale=0.9
+clear at -24 74 r=4
+place TP_PineTreeSnowy - at -24 74 ground sit yaw=235 scale=0.62
+clear at -52 50 r=4
+place TP_PineTreeSnowy - at -52 50 ground sit yaw=282 scale=0.69
+clear at -88 36 r=4
+place TP_PineTreeSnowy - at -88 36 ground sit yaw=329 scale=0.76
+clear at -44 14 r=4
+place TP_PineTreeSnowy - at -44 14 ground sit yaw=376 scale=0.83
+clear at 80 -58 r=4
+place TP_PineTreeSnowy - at 80 -58 ground sit yaw=423 scale=0.9
+clear at 90 0 r=4
+place TP_PineTreeSnowy - at 90 0 ground sit yaw=470 scale=0.62
+clear at -12 66 r=4
+place TP_PineTreeSnowy - at -12 66 ground sit yaw=517 scale=0.69
+clear at 44 -76 r=4
+place TP_PineTreeSnowy - at 44 -76 ground sit yaw=564 scale=0.76
+clear at -78 -76 r=4
+place TP_PineTreeSnowy - at -78 -76 ground sit yaw=611 scale=0.83
+clear at 72 50 r=4
+place TP_PineTreeSnowy - at 72 50 ground sit yaw=658 scale=0.9
+clear at 38 62 r=4
+place TP_PineTreeSnowy - at 38 62 ground sit yaw=705 scale=0.62
+place TP_SnowDrift01 - at -8 -70 ground yaw=0 sit
+place TP_SnowDrift02 - at 16 -60 ground yaw=63 sit
+place TP_SnowDrift03 - at -22 -12 ground yaw=126 sit
+place TP_SnowDrift02 - at 16 -6 ground yaw=189 sit
+place TP_SnowDrift01 - at -18 -66 ground yaw=252 sit
+place TP_SnowDrift04 - at 8 -74 ground yaw=315 sit
+place TP_SnowDrift01 - at 22 -72 ground yaw=378 sit
+place TP_SnowDrift04 - at -10 -4 ground yaw=441 sit
+place TP_SnowDrift01 - at -46 -30 ground yaw=504 sit
+scatter Pickup_Landmark_Flower_White 5 at -30 44 r=18 seed=8300 free=1.4
+scatter Pickup_Landmark_Flower_Blue 4 at 62 40 r=18 seed=8301 free=1.4
+scatter Pickup_Landmark_Titanium_Land 4 at 72 56 r=18 seed=8302 free=1.4
+scatter Pickup_Landmark_Titanium_Land 4 at -70 -70 r=16 seed=8303 free=1.4
+scatter Pickup_Landmark_Titanium_Land 3 at 80 -28 r=14 seed=8304 free=1.4
+# --- the quay --------------------------------------------------------------------------------------------------------------
+push at 0 -100 h=1.6
+call lg_box x=0 y=-0.66 z=-0.5 w=12 h=1.68 d=17 al=quayw
+call lg_disc x=-5.6 y=0.55 z=-8.4 d=0.4 t=0.9 al=bollard tilt=0 yaw=0
+call lg_disc x=-5.6 y=0.55 z=-3 d=0.4 t=0.9 al=bollard tilt=0 yaw=0
+call lg_disc x=-5.6 y=0.55 z=2.4 d=0.4 t=0.9 al=bollard tilt=0 yaw=0
+call lg_disc x=5.6 y=0.55 z=-8.4 d=0.4 t=0.9 al=bollard tilt=0 yaw=0
+call lg_disc x=5.6 y=0.55 z=-3 d=0.4 t=0.9 al=bollard tilt=0 yaw=0
+call lg_disc x=5.6 y=0.55 z=2.4 d=0.4 t=0.9 al=bollard tilt=0 yaw=0
+pop
+place BoatStranded - at -19 -101 ground yaw=40
+push at 0 0 h=0
+place RT_PlasticBoat - at 8.4 -101 y=-0.1 yaw=10
+pop
+push at 0 -88.5 ground
+call lg_box x=-3.6 y=2.1 z=0 w=0.4 h=5 d=0.4 al=beam
+call lg_box x=3.6 y=2.1 z=0 w=0.4 h=5 d=0.4 al=beam
+call lg_box x=0 y=4.85 z=0 w=8.4 h=1.3 d=0.28 al=gateboard
+push at 0 -0.17 y=4.95 yaw=0
+call lg_ch_H x=-3.532 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_A x=-3.172 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_R x=-2.812 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_B x=-2.452 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_O x=-2.092 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_U x=-1.732 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_R x=-1.372 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_O x=-0.652 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_F x=-0.292 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_Y x=0.428 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_E x=0.788 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_S x=1.147 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_T x=1.508 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_E x=1.867 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_R x=2.228 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_D x=2.588 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_A x=2.947 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_Y x=3.308 y=0 z=0 c=0.075 d=0.06 al=gold
+pop
+push at 0 -0.17 y=4.45 yaw=0
+call lg_ch_P x=-1.534 y=0 z=0 c=0.055 d=0.06 al=white
+call lg_ch_O x=-1.27 y=0 z=0 c=0.055 d=0.06 al=white
+call lg_ch_P x=-1.006 y=0 z=0 c=0.055 d=0.06 al=white
+call lg_ch_U x=-0.742 y=0 z=0 c=0.055 d=0.06 al=white
+call lg_ch_L x=-0.478 y=0 z=0 c=0.055 d=0.06 al=white
+call lg_ch_A x=-0.214 y=0 z=0 c=0.055 d=0.06 al=white
+call lg_ch_T x=0.05 y=0 z=0 c=0.055 d=0.06 al=white
+call lg_ch_I x=0.314 y=0 z=0 c=0.055 d=0.06 al=white
+call lg_ch_O x=0.578 y=0 z=0 c=0.055 d=0.06 al=white
+call lg_ch_N x=0.842 y=0 z=0 c=0.055 d=0.06 al=white
+call lg_ch_5 x=1.369 y=0 z=0 c=0.055 d=0.06 al=white
+pop
+call lg_box x=0 y=5.625 z=0 w=8.6 h=0.25 d=0.6 al=snowcap
+pop
+place Note_Board programme at -3.6 -92.6 ground yaw=180 sit
+place Note_Sign dontmove at 4.6 -87 ground yaw=0 sit
+place TP_Moontown_Barrel01_Clean - at 6.2 -90 ground yaw=0 sit
+place TP_Moontown_SealedCrate02_Clean - at -7.2 -88.6 ground yaw=30 sit
+place TP_Moontown_TarpCrate01_Clean - at -8.8 -86.6 ground yaw=80 sit
+place TP_SnowShovel02 - at 5.2 -83.8 ground yaw=200 sit
+push at 2.7 -94.4 h=1.78
+call lg_box x=0 y=0.74 z=0 w=1.1 h=0.08 d=0.7 al=clothred
+call lg_box x=0 y=0.35 z=0 w=0.12 h=0.7 d=0.12 al=beam
+call lg_box x=-0.09 y=0.82 z=0 w=0.22 h=0.08 d=0.28 al=cardstack
+call lg_box x=-0.09 y=0.79 z=-0.18 w=0.22 h=0.02 d=0.04 al=gold
+pop
+prop cardstack obj.name=cardstack
+prop cardstack col.mode=box
+prop cardstack beh.use=Take the top card
+prop cardstack if.use=quest|2\n!signal|cardin\n!signal|cardgot
+prop cardstack on.use=signal||cardgot\ngive||story:lgcard*1\nsound||event:/raft/door/drawer_close\nmessage||The card is blank on both sides. "It always is," says Marvello. "That is why it is such a good card."
+prop cardstack else.use=message||A pack of white cards, all of them blank. One is enough for any trick, and the man beside the table would like to be spoken to first.
+# --- warehouses, and the magician's lodging --------------------------------------------------------------------------------
+push at 11 -80 h=4 yaw=0
+call lg_box x=0 y=-0.14 z=0 w=9.3 h=0.52 d=7.3 al=stonebase
+call lg_box x=0 y=1.86 z=-3.5 w=9 h=3.48 d=0.25 al=wallblue
+call lg_box x=0 y=1.86 z=3.5 w=9 h=3.48 d=0.25 al=wallblue
+call lg_box x=-4.5 y=1.86 z=0 w=0.25 h=3.48 d=7 al=wallblue
+call lg_box x=4.5 y=1.86 z=0 w=0.25 h=3.48 d=7 al=wallblue
+call lg_box x=-4.5 y=1.8 z=-3.5 w=0.4 h=3.6 d=0.4 al=beam
+call lg_box x=-4.5 y=1.8 z=3.5 w=0.4 h=3.6 d=0.4 al=beam
+call lg_box x=4.5 y=1.8 z=-3.5 w=0.4 h=3.6 d=0.4 al=beam
+call lg_box x=4.5 y=1.8 z=3.5 w=0.4 h=3.6 d=0.4 al=beam
+call lg_box x=0 y=1.21 z=-3.65 w=1.4 h=2.18 d=0.1 al=doorpaint
+call lg_box x=0.5 y=1.125 z=-3.73 w=0.1 h=0.15 d=0.1 al=brass
+call lg_box x=0 y=3.66 z=0 w=9 h=0.12 d=7 al=ceil
+call lg_box x=0 y=4.892 z=2 w=10 h=0.22 d=5.076 al=roof tilt=38
+call lg_box x=0 y=5.132 z=2.06 w=9.75 h=.26 d=4.776 al=snowcap tilt=38
+call lg_box x=0 y=4.892 z=-2 w=10 h=0.22 d=5.076 al=roof tilt=-38
+call lg_box x=0 y=5.132 z=-2.06 w=9.75 h=.26 d=4.776 al=snowcap tilt=-38
+call lg_box x=-4.5 y=3.993 z=0 w=0.24 h=0.547 d=6.23 al=gable
+call lg_box x=-4.5 y=4.54 z=0 w=0.24 h=0.547 d=4.83 al=gable
+call lg_box x=-4.5 y=5.087 z=0 w=0.24 h=0.547 d=3.43 al=gable
+call lg_box x=-4.5 y=5.634 z=0 w=0.24 h=0.547 d=2.03 al=gable
+call lg_box x=-4.5 y=6.181 z=0 w=0.24 h=0.547 d=0.63 al=gable
+call lg_box x=4.5 y=3.993 z=0 w=0.24 h=0.547 d=6.23 al=gable
+call lg_box x=4.5 y=4.54 z=0 w=0.24 h=0.547 d=4.83 al=gable
+call lg_box x=4.5 y=5.087 z=0 w=0.24 h=0.547 d=3.43 al=gable
+call lg_box x=4.5 y=5.634 z=0 w=0.24 h=0.547 d=2.03 al=gable
+call lg_box x=4.5 y=6.181 z=0 w=0.24 h=0.547 d=0.63 al=gable
+call lg_box x=-2.8 y=1.7 z=-3.62 w=1.14 h=1.34 d=0.06 al=frame
+call lg_box x=-2.8 y=1.7 z=-3.65 w=0.9 h=1.1 d=0.06 al=pane
+call lg_box x=-2.8 y=1.7 z=-3.68 w=0.88 h=1.08 d=0.06 al=nilit
+call lg_box x=2.8 y=1.7 z=-3.62 w=1.14 h=1.34 d=0.06 al=frame
+call lg_box x=2.8 y=1.7 z=-3.65 w=0.9 h=1.1 d=0.06 al=pane
+call lg_box x=2.8 y=1.7 z=-3.68 w=0.88 h=1.08 d=0.06 al=nilit
+push at 0 -3.66 y=3.05 yaw=0
+call lg_ch_N x=-0.87 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_E x=-0.39 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_T x=0.09 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_S x=0.57 y=0 z=0 c=0.1 d=0.06 al=gold
+pop
+pop
+push at -12 -78 h=4 yaw=0
+call lg_box x=0 y=-0.14 z=0 w=8.3 h=0.52 d=7.3 al=stonebase
+call lg_box x=0 y=1.76 z=-3.5 w=8 h=3.28 d=0.25 al=wallred
+call lg_box x=0 y=1.76 z=3.5 w=8 h=3.28 d=0.25 al=wallred
+call lg_box x=-4 y=1.76 z=0 w=0.25 h=3.28 d=7 al=wallred
+call lg_box x=4 y=1.76 z=0 w=0.25 h=3.28 d=7 al=wallred
+call lg_box x=-4 y=1.7 z=-3.5 w=0.4 h=3.4 d=0.4 al=beam
+call lg_box x=-4 y=1.7 z=3.5 w=0.4 h=3.4 d=0.4 al=beam
+call lg_box x=4 y=1.7 z=-3.5 w=0.4 h=3.4 d=0.4 al=beam
+call lg_box x=4 y=1.7 z=3.5 w=0.4 h=3.4 d=0.4 al=beam
+call lg_box x=0 y=1.21 z=-3.65 w=1.4 h=2.18 d=0.1 al=doorpaint
+call lg_box x=0.5 y=1.125 z=-3.73 w=0.1 h=0.15 d=0.1 al=brass
+call lg_box x=0 y=3.46 z=0 w=8 h=0.12 d=7 al=ceil
+call lg_box x=0 y=4.692 z=2 w=9 h=0.22 d=5.076 al=roof tilt=38
+call lg_box x=0 y=4.932 z=2.06 w=8.75 h=.26 d=4.776 al=snowcap tilt=38
+call lg_box x=0 y=4.692 z=-2 w=9 h=0.22 d=5.076 al=roof tilt=-38
+call lg_box x=0 y=4.932 z=-2.06 w=8.75 h=.26 d=4.776 al=snowcap tilt=-38
+call lg_box x=-4 y=3.793 z=0 w=0.24 h=0.547 d=6.23 al=gable
+call lg_box x=-4 y=4.34 z=0 w=0.24 h=0.547 d=4.83 al=gable
+call lg_box x=-4 y=4.887 z=0 w=0.24 h=0.547 d=3.43 al=gable
+call lg_box x=-4 y=5.434 z=0 w=0.24 h=0.547 d=2.03 al=gable
+call lg_box x=-4 y=5.981 z=0 w=0.24 h=0.547 d=0.63 al=gable
+call lg_box x=4 y=3.793 z=0 w=0.24 h=0.547 d=6.23 al=gable
+call lg_box x=4 y=4.34 z=0 w=0.24 h=0.547 d=4.83 al=gable
+call lg_box x=4 y=4.887 z=0 w=0.24 h=0.547 d=3.43 al=gable
+call lg_box x=4 y=5.434 z=0 w=0.24 h=0.547 d=2.03 al=gable
+call lg_box x=4 y=5.981 z=0 w=0.24 h=0.547 d=0.63 al=gable
+call lg_box x=-2.6 y=1.7 z=-3.62 w=1.14 h=1.34 d=0.06 al=frame
+call lg_box x=-2.6 y=1.7 z=-3.65 w=0.9 h=1.1 d=0.06 al=pane
+call lg_box x=-2.6 y=1.7 z=-3.68 w=0.88 h=1.08 d=0.06 al=nilit
+call lg_box x=2.6 y=1.7 z=-3.62 w=1.14 h=1.34 d=0.06 al=frame
+call lg_box x=2.6 y=1.7 z=-3.65 w=0.9 h=1.1 d=0.06 al=pane
+call lg_box x=2.6 y=1.7 z=-3.68 w=0.88 h=1.08 d=0.06 al=nilit
+push at 0 -3.66 y=2.95 yaw=0
+call lg_ch_S x=-0.87 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_A x=-0.39 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_L x=0.09 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_T x=0.57 y=0 z=0 c=0.1 d=0.06 al=gold
+pop
+pop
+push at -10 -57 h=4 yaw=270
+call lg_box x=0 y=-0.14 z=0 w=7.3 h=0.52 d=6.7 al=stonebase
+call lg_box x=-2.1 y=1.66 z=-3.2 w=2.8 h=3.08 d=0.25 al=wallplum
+call lg_box x=0 y=2.775 z=-3.2 w=1.4 h=0.85 d=0.25 al=wallplum
+call lg_box x=2.1 y=1.66 z=-3.2 w=2.8 h=3.08 d=0.25 al=wallplum
+call lg_box x=0 y=1.66 z=3.2 w=7 h=3.08 d=0.25 al=wallplum
+call lg_box x=-3.5 y=1.66 z=0 w=0.25 h=3.08 d=6.4 al=wallplum
+call lg_box x=3.5 y=1.66 z=0 w=0.25 h=3.08 d=6.4 al=wallplum
+call lg_box x=-3.5 y=1.6 z=-3.2 w=0.4 h=3.2 d=0.4 al=beam
+call lg_box x=-3.5 y=1.6 z=3.2 w=0.4 h=3.2 d=0.4 al=beam
+call lg_box x=3.5 y=1.6 z=-3.2 w=0.4 h=3.2 d=0.4 al=beam
+call lg_box x=3.5 y=1.6 z=3.2 w=0.4 h=3.2 d=0.4 al=beam
+call lg_box x=0 y=3.26 z=0 w=7 h=0.12 d=6.4 al=ceil
+call lg_box x=0 y=4.375 z=1.85 w=8 h=0.22 d=4.695 al=roof tilt=38
+call lg_box x=0 y=4.615 z=1.91 w=7.75 h=.26 d=4.395 al=snowcap tilt=38
+call lg_box x=0 y=4.375 z=-1.85 w=8 h=0.22 d=4.695 al=roof tilt=-38
+call lg_box x=0 y=4.615 z=-1.91 w=7.75 h=.26 d=4.395 al=snowcap tilt=-38
+call lg_box x=-3.5 y=3.57 z=0 w=0.24 h=0.5 d=5.696 al=gable
+call lg_box x=-3.5 y=4.07 z=0 w=0.24 h=0.5 d=4.416 al=gable
+call lg_box x=-3.5 y=4.57 z=0 w=0.24 h=0.5 d=3.136 al=gable
+call lg_box x=-3.5 y=5.07 z=0 w=0.24 h=0.5 d=1.856 al=gable
+call lg_box x=-3.5 y=5.57 z=0 w=0.24 h=0.5 d=0.576 al=gable
+call lg_box x=3.5 y=3.57 z=0 w=0.24 h=0.5 d=5.696 al=gable
+call lg_box x=3.5 y=4.07 z=0 w=0.24 h=0.5 d=4.416 al=gable
+call lg_box x=3.5 y=4.57 z=0 w=0.24 h=0.5 d=3.136 al=gable
+call lg_box x=3.5 y=5.07 z=0 w=0.24 h=0.5 d=1.856 al=gable
+call lg_box x=3.5 y=5.57 z=0 w=0.24 h=0.5 d=0.576 al=gable
+call lg_box x=-2.3 y=1.6 z=-3.32 w=1.14 h=1.34 d=0.06 al=frame
+call lg_box x=-2.3 y=1.6 z=-3.35 w=0.9 h=1.1 d=0.06 al=pane
+call lg_box x=-2.3 y=1.6 z=-3.38 w=0.88 h=1.08 d=0.06 al=nilit
+call lg_box x=2.3 y=1.6 z=-3.32 w=1.14 h=1.34 d=0.06 al=frame
+call lg_box x=2.3 y=1.6 z=-3.35 w=0.9 h=1.1 d=0.06 al=pane
+call lg_box x=2.3 y=1.6 z=-3.38 w=0.88 h=1.08 d=0.06 al=nilit
+place Bed_Simple - at -2.2 1.9 y=0.12 yaw=90
+place Placeable_Wardrobe - at 2.6 2.3 y=0.12 yaw=180
+place Loot_ChestSmall marvbox at 2.6 -1.8 y=0.12 yaw=270
+place TP_DeskLamp - at 0.2 2.5 y=0.92 yaw=180
+call lg_box x=0.15 y=0.51 z=2.55 w=1.9 h=0.78 d=0.7 al=woodd
+place Note_Paper landlady at -0.4 2.45 y=0.93 yaw=0
+place Story_Light lm_lodge at 0 0 y=2.8 yaw=0
+call lg_box x=-3.33 y=0.6 z=-1.45 w=0.06 h=0.2 d=0.3 al=cardw
+call lg_box x=-3.33 y=0.6 z=-0.95 w=0.06 h=0.2 d=0.3 al=cardw
+call lg_box x=-3.33 y=0.6 z=-0.45 w=0.06 h=0.2 d=0.3 al=cardw
+call lg_box x=-3.33 y=0.88 z=-1.45 w=0.06 h=0.2 d=0.3 al=cardw
+call lg_box x=-3.33 y=0.88 z=-0.95 w=0.06 h=0.2 d=0.3 al=cardw
+call lg_box x=-3.33 y=0.88 z=-0.45 w=0.06 h=0.2 d=0.3 al=cardw
+call lg_box x=-3.33 y=1.16 z=-1.45 w=0.06 h=0.2 d=0.3 al=cardw
+call lg_box x=-3.33 y=1.16 z=-0.95 w=0.06 h=0.2 d=0.3 al=cardw
+call lg_box x=-3.33 y=1.16 z=-0.45 w=0.06 h=0.2 d=0.3 al=cardw
+pop
+# --- Piet's house: a flat roof, the end of the morning line; down again over the shed --------------------------------------
+push at 8.5 -54 h=4
+call lg_box x=0.1 y=-0.14 z=0 w=10.2 h=0.52 d=6.4 al=stonebase
+call lg_box x=0 y=1.86 z=-3 w=9.6 h=3.48 d=0.25 al=wallyel
+call lg_box x=0 y=1.86 z=3 w=9.6 h=3.48 d=0.25 al=wallyel
+call lg_box x=-4.8 y=1.86 z=0 w=0.25 h=3.48 d=6 al=wallyel
+call lg_box x=4.8 y=1.86 z=0 w=0.25 h=3.48 d=6 al=wallyel
+call lg_box x=0 y=3.7 z=0 w=10.4 h=0.2 d=6.8 al=snowcap
+call lg_box x=-4.95 y=1.21 z=0 w=0.1 h=2.18 d=1.2 al=doorpaint
+call lg_box x=-5.03 y=1.125 z=0.36 w=0.1 h=0.15 d=0.12 al=brass
+call lg_box x=-4.92 y=1.7 z=-1.9 w=0.06 h=1.34 d=1.14 al=frame
+call lg_box x=-4.95 y=1.7 z=-1.9 w=0.06 h=1.1 d=0.9 al=pane
+call lg_box x=-4.98 y=1.7 z=-1.9 w=0.06 h=1.08 d=0.88 al=nilit
+call lg_box x=-4.92 y=1.7 z=1.9 w=0.06 h=1.34 d=1.14 al=frame
+call lg_box x=-4.95 y=1.7 z=1.9 w=0.06 h=1.1 d=0.9 al=pane
+call lg_box x=-4.98 y=1.7 z=1.9 w=0.06 h=1.08 d=0.88 al=nilit
+call lg_box x=3.4 y=4.5 z=2.1 w=1.6 h=1.4 d=1.4 al=chimney
+call lg_box x=3.4 y=5.3 z=2.1 w=2 h=0.2 d=1.8 al=snowcap
+call lg_box x=3.4 y=4.61 z=1.36 w=0.8 h=0.22 d=0.08 al=slotbrass
+call lg_box x=3.4 y=4.61 z=1.32 w=0.6 h=0.06 d=0.08 al=black
+call lg_box x=3.4 y=4.61 z=1.15 w=0.4 h=0.04 d=0.3 al=dl
+call lg_box x=0 y=4.3 z=-3.3 w=10.28 h=0.08 d=0.08 al=beam
+call lg_box x=0 y=4.8 z=-3.3 w=10.28 h=0.08 d=0.08 al=beam
+call lg_box x=-5.1 y=4.31 z=-3.3 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=-3.06 y=4.31 z=-3.3 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=-1.02 y=4.31 z=-3.3 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=1.02 y=4.31 z=-3.3 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=3.06 y=4.31 z=-3.3 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=5.1 y=4.31 z=-3.3 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=-2.05 y=4.3 z=3.3 w=6.18 h=0.08 d=0.08 al=beam
+call lg_box x=-2.05 y=4.8 z=3.3 w=6.18 h=0.08 d=0.08 al=beam
+call lg_box x=-5.1 y=4.31 z=3.3 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=-3.067 y=4.31 z=3.3 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=-1.033 y=4.31 z=3.3 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=1 y=4.31 z=3.3 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=6.8 y=0.975 z=0 w=3.2 h=1.95 d=4.4 al=wallbrn
+call lg_box x=6.85 y=2.025 z=0 w=3.5 h=0.15 d=4.8 al=snowcap
+pop
+place Note_Sign pietdoor at 2.4 -51.6 ground yaw=90 sit
+prop dl obj.name=dl
+prop dl beh.hidden=1
+prop dl col.mode=none
+prop slotbrass obj.name=slotbrass
+prop slotbrass col.mode=box
+prop slotbrass beh.use=Push the letter through the slot
+prop slotbrass if.use=take|story:lgletter|1
+prop slotbrass on.use=show|dl\nsound||event:/raft/door/drawer_close\nmessage||It falls a long way down the chimney. Then, under your feet, an old man says: "Oh."
+prop slotbrass else.use=message||LETTERS HERE, PLEASE. THE DOOR IS FROZEN SHUT. You have no letter for this house.
+place ZiplinePath_Landmark dawnline at -25.6 -54 h=15.7
+zipfrom dawnline -25.6 -54 h=15.7
+zipto dawnline 12.6 -54
+prop dawnline obj.name=dawnline
+prop dawnline zip.slack=-0.692
+# --- the post office on the upper street -----------------------------------------------------------------------------------
+push at -30 -54 h=11.5
+call lg_box x=0 y=-0.19 z=0 w=10.2 h=0.62 d=7.2 al=stonebase
+call lg_box x=0 y=2.06 z=-3.4 w=9.6 h=3.88 d=0.25 al=wallgrn
+call lg_box x=-2.8 y=2.06 z=3.4 w=4 h=3.88 d=0.25 al=wallgrn
+call lg_box x=0 y=3.2 z=3.4 w=1.6 h=1.6 d=0.25 al=wallgrn
+call lg_box x=2.8 y=2.06 z=3.4 w=4 h=3.88 d=0.25 al=wallgrn
+call lg_box x=-4.8 y=2.06 z=0 w=0.25 h=3.88 d=6.8 al=wallgrn
+call lg_box x=4.8 y=2.06 z=0 w=0.25 h=3.88 d=6.8 al=wallgrn
+call lg_box x=-4.85 y=4.1 z=0 w=0.5 h=0.2 d=7.2 al=snowcap
+call lg_box x=0.9 y=4.1 z=0 w=8.4 h=0.2 d=7.2 al=snowcap
+call lg_box x=-3.95 y=4.1 z=-3.3 w=1.3 h=0.2 d=0.6 al=snowcap
+call lg_box x=-3.95 y=4.1 z=1 w=1.3 h=0.2 d=5.2 al=snowcap
+place Block_Ladder_Tier3 poladder at -3.95 -1.75 y=0.12 yaw=180
+place Block_Ladder_Tier3 poladder at -3.95 -1.75 y=2.12 yaw=180
+call lg_box x=0 y=4.7 z=-3.5 w=10.08 h=0.08 d=0.08 al=beam
+call lg_box x=0 y=5.2 z=-3.5 w=10.08 h=0.08 d=0.08 al=beam
+call lg_box x=-5 y=4.71 z=-3.5 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=-3 y=4.71 z=-3.5 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=-1 y=4.71 z=-3.5 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=1 y=4.71 z=-3.5 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=3 y=4.71 z=-3.5 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=5 y=4.71 z=-3.5 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=0 y=4.7 z=3.5 w=10.08 h=0.08 d=0.08 al=beam
+call lg_box x=0 y=5.2 z=3.5 w=10.08 h=0.08 d=0.08 al=beam
+call lg_box x=-5 y=4.71 z=3.5 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=-3 y=4.71 z=3.5 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=-1 y=4.71 z=3.5 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=1 y=4.71 z=3.5 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=3 y=4.71 z=3.5 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=5 y=4.71 z=3.5 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=-5 y=4.7 z=0 w=0.08 h=0.08 d=7.08 al=beam
+call lg_box x=-5 y=5.2 z=0 w=0.08 h=0.08 d=7.08 al=beam
+call lg_box x=-5 y=4.71 z=-3.5 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=-5 y=4.71 z=-1.167 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=-5 y=4.71 z=1.167 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=-5 y=4.71 z=3.5 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=0 y=0.59 z=0.45 w=4.8 h=0.94 d=0.5 al=woodd
+call lg_box x=0 y=1.09 z=0.45 w=5 h=0.06 d=0.7 al=counter
+place Note_Paper undel at -1.5 0.45 y=1.13 yaw=180
+call lg_box x=0.8 y=1.135 z=0.45 w=0.4 h=0.03 d=0.3 al=letter
+call lg_box x=0.8 y=1.155 z=0.46 w=0.1 h=0.01 d=0.08 al=seal
+call lg_box x=4.58 y=0.7 z=-1.3 w=0.16 h=0.4 d=0.6 al=woodl
+call lg_box x=4.58 y=0.7 z=-0.5 w=0.16 h=0.4 d=0.6 al=woodl
+call lg_box x=4.58 y=0.7 z=0.3 w=0.16 h=0.4 d=0.6 al=woodl
+call lg_box x=4.58 y=0.7 z=1.1 w=0.16 h=0.4 d=0.6 al=woodl
+call lg_box x=4.58 y=1.2 z=-1.3 w=0.16 h=0.4 d=0.6 al=woodl
+call lg_box x=4.58 y=1.2 z=-0.5 w=0.16 h=0.4 d=0.6 al=woodl
+call lg_box x=4.58 y=1.2 z=0.3 w=0.16 h=0.4 d=0.6 al=woodl
+call lg_box x=4.58 y=1.2 z=1.1 w=0.16 h=0.4 d=0.6 al=woodl
+call lg_box x=4.58 y=1.7 z=-1.3 w=0.16 h=0.4 d=0.6 al=woodl
+call lg_box x=4.58 y=1.7 z=-0.5 w=0.16 h=0.4 d=0.6 al=woodl
+call lg_box x=4.58 y=1.7 z=0.3 w=0.16 h=0.4 d=0.6 al=woodl
+call lg_box x=4.58 y=1.7 z=1.1 w=0.16 h=0.4 d=0.6 al=woodl
+place Loot_Crate pocrate at 3.6 -2.6 y=0.12 yaw=0
+place Note_Sign linesign at 2.6 -2.9 y=4.2 yaw=0
+place Loot_Chest linebox at 0.6 -2.9 y=4.2 yaw=0 sit
+place Story_Light lm_post at 0 0 y=3.4 yaw=0
+push at 0 3.58 y=3 yaw=180
+call lg_ch_P x=-2.55 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_O x=-2.07 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_S x=-1.59 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_T x=-1.11 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_O x=-0.15 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_F x=0.33 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_F x=0.81 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_I x=1.29 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_C x=1.77 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_E x=2.25 y=0 z=0 c=0.1 d=0.06 al=gold
+pop
+call lg_box x=-2.9 y=1.6 z=3.52 w=1.14 h=1.34 d=0.06 al=frame
+call lg_box x=-2.9 y=1.6 z=3.55 w=0.9 h=1.1 d=0.06 al=pane
+call lg_box x=-2.9 y=1.6 z=3.58 w=0.88 h=1.08 d=0.06 al=nilit
+call lg_box x=2.9 y=1.6 z=3.52 w=1.14 h=1.34 d=0.06 al=frame
+call lg_box x=2.9 y=1.6 z=3.55 w=0.9 h=1.1 d=0.06 al=pane
+call lg_box x=2.9 y=1.6 z=3.58 w=0.88 h=1.08 d=0.06 al=nilit
+pop
+prop seal obj.name=letter
+prop letter obj.name=letter
+prop letter col.mode=box
+prop letter beh.use=Take the letter
+prop letter if.use=state|mohand|shown
+prop letter on.use=hide|letter\ngive||story:lgletter*1\nmessage||"To Piet, the lamplighter. Through the chimney if his door is frozen." It has been written again today, in the same words.
+prop letter else.use=message||Too late for today. A card says: THE ROOF LINE ONLY HANGS IN THE MORNING. AFTER THAT IT IS ICE.
+place Note_Sign posign at -33.4 -45.4 ground yaw=200 sit
+# --- the square: the fountain ----------------------------------------------------------------------------------------------
+push at 0 -34 ground
+call lg_disc x=0 y=0.25 z=0 d=5.2 t=0.5 al=fstone tilt=0 yaw=0
+call lg_disc x=0 y=0.53 z=0 d=4.5 t=0.1 al=fwater tilt=0 yaw=0
+call lg_disc x=0 y=1.1 z=0 d=0.6 t=1.6 al=fstone tilt=0 yaw=0
+call lg_disc x=0 y=1.75 z=0 d=1.9 t=0.2 al=fstone tilt=0 yaw=0
+call lg_disc x=0 y=1.9 z=0 d=1.6 t=0.1 al=fwater tilt=0 yaw=0
+call lg_box x=0 y=0.59 z=-1.6 w=0.8 h=0.06 d=0.6 al=fount
+call lg_box x=0 y=0.75 z=-1.6 w=0.9 h=0.5 d=0.8 al=frozencard
+call lg_box x=0 y=0.8 z=-1.62 w=0.24 h=0.3 d=0.04 al=fcard
+pop
+place Note_Sign fountnote at 3.6 -38 ground yaw=200 sit
+prop fwater col.mode=box
+prop fount obj.name=fount
+prop fount col.mode=box
+prop fount beh.use=Lay the blank card in the water
+prop fount if.use=take|story:lgcard|1
+prop fount on.use=signal||cardin\nhide|fount\nsound||event:/exploring/obstacles/watersplash_small\nmessage||The card floats, then sinks to the bottom and lies there, white and empty. Now it only needs one very cold night.
+prop fount else.use=message||Clear water, not frozen yet. You can see every coin on the bottom, and they have been there for a while.
+prop fcard obj.name=fcard
+prop fcard beh.hidden=1
+prop fcard col.mode=none
+prop frozencard obj.name=frozencard
+prop frozencard beh.hidden=1
+prop frozencard col.mode=box
+prop frozencard beh.use=Knock the card out of the ice
+prop frozencard on.use=hide|frozencard\nhide|fcard\nsignal||cardout\ngive||story:lgcard2*1\nsound||event:/exploring/obstacles/watersplash_small\nmessage||The ice lets go. The card is not blank any more: the frost has drawn on it. A tower. A wall. And BEHIND the wall, a line that goes up the hill to the dome.
+# --- the clock tower -------------------------------------------------------------------------------------------------------
+push at 0 -14 h=4
+call lg_box x=0 y=0.1 z=0 w=7.8 h=1 d=7.8 al=stonebase
+call lg_box x=0 y=4.45 z=0 w=6.2 h=7.7 d=6.2 al=towerw
+call lg_box x=-3.1 y=6.45 z=-3.1 w=0.6 h=11.7 d=0.6 al=towert
+call lg_box x=-3.1 y=6.45 z=3.1 w=0.6 h=11.7 d=0.6 al=towert
+call lg_box x=3.1 y=6.45 z=-3.1 w=0.6 h=11.7 d=0.6 al=towert
+call lg_box x=3.1 y=6.45 z=3.1 w=0.6 h=11.7 d=0.6 al=towert
+call lg_box x=0 y=10.25 z=0 w=6.4 h=4.1 d=6.4 al=towerw
+call lg_box x=0 y=8.05 z=0 w=7 h=0.3 d=7 al=towert
+call lg_box x=0 y=12.4 z=0 w=7.4 h=0.2 d=7.4 al=woodl
+call lg_disc x=0 y=10.25 z=-3.24 d=3.95 t=0.1 al=gold tilt=90 yaw=0
+call lg_disc x=0 y=10.25 z=-3.3 d=3.6 t=0.1 al=cface tilt=90 yaw=0
+call lg_box x=0 y=11.8 z=-3.37 w=0.12 h=0.24 d=0.06 al=black
+call lg_box x=0.775 y=11.592 z=-3.37 w=0.12 h=0.24 d=0.06 al=black
+call lg_box x=1.342 y=11.025 z=-3.37 w=0.12 h=0.24 d=0.06 al=black
+call lg_box x=1.55 y=10.25 z=-3.37 w=0.12 h=0.24 d=0.06 al=black
+call lg_box x=1.342 y=9.475 z=-3.37 w=0.12 h=0.24 d=0.06 al=black
+call lg_box x=0.775 y=8.908 z=-3.37 w=0.12 h=0.24 d=0.06 al=black
+call lg_box x=0 y=8.7 z=-3.37 w=0.12 h=0.24 d=0.06 al=black
+call lg_box x=-0.775 y=8.908 z=-3.37 w=0.12 h=0.24 d=0.06 al=black
+call lg_box x=-1.342 y=9.475 z=-3.37 w=0.12 h=0.24 d=0.06 al=black
+call lg_box x=-1.55 y=10.25 z=-3.37 w=0.12 h=0.24 d=0.06 al=black
+call lg_box x=-1.342 y=11.025 z=-3.37 w=0.12 h=0.24 d=0.06 al=black
+call lg_box x=-0.775 y=11.592 z=-3.37 w=0.12 h=0.24 d=0.06 al=black
+call lg_box x=0.52 y=10.55 z=-3.42 w=.1 h=1.3 d=.05 al=black roll=-60
+call lg_box x=-0.381 y=10.073 z=-3.49 w=.17 h=.95 d=.05 al=mohand roll=-245
+call lg_box x=0.015 y=10.67 z=-3.49 w=.17 h=.95 d=.05 al=nohand roll=-2
+call lg_box x=-0.177 y=10.631 z=-3.49 w=.17 h=.95 d=.05 al=nihand roll=-335
+call lg_box x=-0.42 y=10.25 z=-3.49 w=.17 h=.95 d=.05 al=tmhand roll=-270
+call lg_disc x=0 y=10.25 z=-3.46 d=0.24 t=0.16 al=gold tilt=90 yaw=0
+call lg_box x=-3.4 y=15.7 z=-3.4 w=0.28 h=6.4 d=0.28 al=beam
+call lg_box x=3.4 y=15.7 z=-3.4 w=0.28 h=6.4 d=0.28 al=beam
+call lg_box x=-3.4 y=15.7 z=3.4 w=0.28 h=6.4 d=0.28 al=beam
+call lg_box x=3.4 y=15.7 z=3.4 w=0.28 h=6.4 d=0.28 al=beam
+call lg_box x=0 y=19.05 z=0 w=8 h=0.3 d=8 al=towert
+call lg_box x=0 y=19.51 z=0 w=7.8 h=0.62 d=7.8 al=roof
+call lg_box x=0 y=19.82 z=0 w=7.9 h=0.12 d=7.9 al=snowcap
+call lg_box x=0 y=20.13 z=0 w=6.48 h=0.62 d=6.48 al=roof
+call lg_box x=0 y=20.44 z=0 w=6.58 h=0.12 d=6.58 al=snowcap
+call lg_box x=0 y=20.75 z=0 w=5.16 h=0.62 d=5.16 al=roof
+call lg_box x=0 y=21.06 z=0 w=5.26 h=0.12 d=5.26 al=snowcap
+call lg_box x=0 y=21.37 z=0 w=3.84 h=0.62 d=3.84 al=roof
+call lg_box x=0 y=21.68 z=0 w=3.94 h=0.12 d=3.94 al=snowcap
+call lg_box x=0 y=21.99 z=0 w=2.52 h=0.62 d=2.52 al=roof
+call lg_box x=0 y=22.3 z=0 w=2.62 h=0.12 d=2.62 al=snowcap
+call lg_box x=0 y=22.61 z=0 w=1.2 h=0.62 d=1.2 al=gold
+call lg_box x=0 y=18.025 z=-2.45 w=6.8 h=0.25 d=0.3 al=beam
+call lg_disc x=0 y=17.7 z=-2.45 d=0.5 t=0.36 al=bellb tilt=0 yaw=0
+call lg_disc x=0 y=17.45 z=-2.45 d=0.9 t=0.36 al=bellb tilt=0 yaw=0
+call lg_disc x=0 y=17.1 z=-2.45 d=1.1 t=0.36 al=bellb tilt=0 yaw=0
+call lg_disc x=0 y=16.75 z=-2.45 d=1.25 t=0.36 al=bellb tilt=0 yaw=0
+call lg_disc x=0 y=16.45 z=-2.45 d=1.5 t=0.36 al=bellb tilt=0 yaw=0
+call lg_box x=0 y=15 z=-2.45 w=0.1 h=2.8 d=0.06 al=topbell
+call lg_box x=0 y=13.5 z=-2.45 w=0.24 h=0.3 d=0.18 al=topbell
+call lg_box x=-3.1 y=13.7 z=1.1 w=0.2 h=2.4 d=1.8 al=woodd
+call lg_box x=-2.98 y=13.85 z=1.1 w=0.04 h=1.7 d=1.5 al=cardw
+call lg_box x=-2.945 y=14.475 z=1.1 w=0.03 h=0.35 d=1.4 al=clothred
+call lg_box x=-2.94 y=13.675 z=1.1 w=0.04 h=1.05 d=1.2 al=calgap
+call lg_box x=-2.9 y=13.675 z=1.1 w=0.04 h=1.05 d=1.2 al=calleaf
+call lg_box x=-2.875 y=13.65 z=0.985 w=0.05 h=0.5 d=0.07 al=calone
+call lg_box x=-2.875 y=13.65 z=1.235 w=0.05 h=0.5 d=0.07 al=calone
+call lg_box x=0 y=13 z=-3.6 w=7.28 h=0.08 d=0.08 al=beam
+call lg_box x=0 y=13.5 z=-3.6 w=7.28 h=0.08 d=0.08 al=beam
+call lg_box x=-3.6 y=13.01 z=-3.6 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=-1.2 y=13.01 z=-3.6 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=1.2 y=13.01 z=-3.6 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=3.6 y=13.01 z=-3.6 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=-3.6 y=13 z=0 w=0.08 h=0.08 d=7.28 al=beam
+call lg_box x=-3.6 y=13.5 z=0 w=0.08 h=0.08 d=7.28 al=beam
+call lg_box x=-3.6 y=13.01 z=-3.6 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=-3.6 y=13.01 z=-1.2 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=-3.6 y=13.01 z=1.2 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=-3.6 y=13.01 z=3.6 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=-2.8 y=13 z=3.6 w=1.68 h=0.08 d=0.08 al=beam
+call lg_box x=-2.8 y=13.5 z=3.6 w=1.68 h=0.08 d=0.08 al=beam
+call lg_box x=-3.6 y=13.01 z=3.6 w=0.1 h=1.06 d=0.1 al=beam
+call lg_box x=-2 y=13.01 z=3.6 w=0.1 h=1.06 d=0.1 al=beam
+place Block_Ladder_Tier3 towerladder at -1.2 3.95 y=10.08 yaw=180
+place Block_Ladder_Tier3 towerladder at -1.2 3.95 y=7.66 yaw=180
+place Block_Ladder_Tier3 towerladder at -1.2 3.95 y=5.24 yaw=180
+place Block_Ladder_Tier3 towerladder at -1.2 3.95 y=2.82 yaw=180
+place Block_Ladder_Tier3 towerladder at -1.2 3.95 y=0.4 yaw=180
+place Block_Ladder_Tier3 towerladder at -1.2 3.95 y=0 yaw=180
+place Loot_ChestSmall towerbox at 2.7 -2.8 y=12.5 yaw=0 sit
+place Note_Paper towernote at 2.7 -1.5 y=12.52 yaw=30
+place Story_Light lm_tower at 0 0 y=17.5 yaw=0
+pop
+prop towerladder obj.name=towerladder
+prop towerladder beh.hidden=1
+prop tmhand obj.name=tmhand
+prop tmhand beh.hidden=1
+prop tmhand col.mode=none
+push at 0 0 h=0
+place Zone_Trigger toptower at 0 -14 y=17.2 yaw=0
+prop toptower obj.name=toptower
+prop toptower zone.id=The top of the clock tower
+prop toptower zone.radius=2.8
+prop toptower if.enter=state|towerladder|hidden
+prop toptower on.enter=show|towerladder\nmessage||On the back of the tower a ladder drops all the way down with a rattle.
+prop calgap obj.name=calgap
+prop calgap col.mode=box
+prop calgap beh.use=Hang the missing day back on the calendar
+prop calgap if.use=take|story:lgday|1
+prop calgap on.use=hide|calgap\nshow|calleaf\nshow|calone\nsignal||dayback\nsound||event:/crafting/zipline_place\nmessage||JANUARY 14. It fits on its nail, between the thirteenth and the fifteenth, as if it had only been out for a minute. Now the big bell.
+prop calgap else.use=message||A calendar. The thirteenth, then a bare nail, then the fifteenth. Somebody has taken the fourteenth of January clean out.
+prop calleaf obj.name=calleaf
+prop calleaf beh.hidden=1
+prop calleaf col.mode=none
+prop calone obj.name=calone
+prop calone beh.hidden=1
+prop calone col.mode=none
+pop
+push at 1.8 -19.2 ground
+call lg_box x=-0.8 y=1.5 z=0 w=0.2 h=3 d=0.2 al=beam
+call lg_box x=-0.375 y=2.925 z=0 w=1.05 h=0.15 d=0.2 al=beam
+call lg_disc x=0 y=2.75 z=0 d=0.16 t=0.16 al=bellb tilt=0 yaw=0
+call lg_disc x=0 y=2.62 z=0 d=0.26 t=0.16 al=bellb tilt=0 yaw=0
+call lg_disc x=0 y=2.46 z=0 d=0.34 t=0.16 al=bellb tilt=0 yaw=0
+call lg_disc x=0 y=2.3 z=0 d=0.44 t=0.16 al=bellb tilt=0 yaw=0
+call lg_box x=0 y=1.625 z=0 w=0.1 h=1.25 d=0.1 al=ropem1
+call lg_box x=0 y=0.925 z=0 w=0.2 h=0.15 d=0.2 al=ropem1
+prop ropem1 obj.name=ropem1
+prop ropem1 col.mode=box
+prop ropem1 beh.use=Ring the bell
+prop ropem1 on.use=hide|ropem1\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.8\nsound||event:/exploring/obstacles/bicyclebell\nhide|mohand\nhide|skym\nhide|icemo\nhide|The Great Marvello\nhide|Sanna\nhide|Piet\nhide|dawnline\nhide|letter\nhide|ladlie\nhide|Marvello at Dawn\nhide|wrenstuff\nshow|nohand\nshow|skyn\nshow|nowater\nshow|nopush\nshow|Oddny\nshow|Piet Asleep\nshow|lunch\nmessage||The bell sounds once, far too deep for its size. The hand of the clock swings round. NOON: snow comes down, and somebody lights an oven.\nwait|2\nshow|ropen1
+prop ropem1 if.use=signal|cardin
+prop ropem1 else.use=message||The rope does not give. "Not yet!" somebody calls from the quay. "The card first. In the water. Then the bell."
+call lg_box x=0 y=1.625 z=0 w=0.1 h=1.25 d=0.1 al=ropen1
+call lg_box x=0 y=0.925 z=0 w=0.2 h=0.15 d=0.2 al=ropen1
+prop ropen1 obj.name=ropen1
+prop ropen1 beh.hidden=1
+prop ropen1 col.mode=box
+prop ropen1 beh.use=Ring the bell
+prop ropen1 on.use=hide|ropen1\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.8\nsound||event:/exploring/obstacles/bicyclebell\nhide|nohand\nhide|skyn\nhide|nowater\nhide|nopush\nhide|Oddny\nhide|Piet Asleep\nhide|lunch\nshow|nihand\nshow|skyt\nshow|nilit\nshow|Oddny at Night\nshow|Sanna at Night\nshow|Piet at Night\nshow|Marvello at Night\nshow|frozencard\nshow|fcard\nsignal||night1\nmessage||The bell sounds. The light goes out of the sky as if somebody had turned a knob. NIGHT: the windows come on one by one, and everything that was wet is ice.\nwait|2\nshow|ropet1
+call lg_box x=0 y=1.625 z=0 w=0.1 h=1.25 d=0.1 al=ropet1
+call lg_box x=0 y=0.925 z=0 w=0.2 h=0.15 d=0.2 al=ropet1
+prop ropet1 obj.name=ropet1
+prop ropet1 beh.hidden=1
+prop ropet1 col.mode=box
+prop ropet1 beh.use=Ring the bell
+prop ropet1 on.use=hide|ropet1\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.8\nsound||event:/exploring/obstacles/bicyclebell\nhide|nihand\nhide|skyt\nhide|nilit\nhide|Oddny at Night\nhide|Sanna at Night\nhide|Piet at Night\nhide|happylight\nhide|happymusic\nhide|Sanna Dancing\nhide|Piet Dancing\nhide|Oddny Singing\nhide|dl\nhide|dw\nhide|dp\nhide|dlamp\nhide|Marvello at Night\nshow|mohand\nshow|skym\nshow|icemo\nshow|The Great Marvello\nshow|Sanna\nshow|Piet\nshow|dawnline\nshow|letter\nshow|ladlie\nshow|lampwick\nmessage||The bell sounds, and it is morning. THE SAME morning. The ladder lies where it lay. The oven is cold. Nobody in this town remembers you.\nwait|2\nshow|ropem2
+prop ropet1 if.use=signal|cardout
+prop ropet1 else.use=message||The rope is stiff with frost. Something white shines in the ice of the fountain. Better look at that before the night is over.
+call lg_box x=0 y=1.625 z=0 w=0.1 h=1.25 d=0.1 al=ropem2
+call lg_box x=0 y=0.925 z=0 w=0.2 h=0.15 d=0.2 al=ropem2
+prop ropem2 obj.name=ropem2
+prop ropem2 beh.hidden=1
+prop ropem2 col.mode=box
+prop ropem2 beh.use=Ring the bell
+prop ropem2 on.use=hide|ropem2\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.8\nsound||event:/exploring/obstacles/bicyclebell\nhide|mohand\nhide|skym\nhide|icemo\nhide|The Great Marvello\nhide|Sanna\nhide|Piet\nhide|dawnline\nhide|letter\nhide|ladlie\nhide|Marvello at Dawn\nhide|wrenstuff\nshow|nohand\nshow|skyn\nshow|nowater\nshow|nopush\nshow|Oddny\nshow|Piet Asleep\nshow|lunch\nmessage||The bell sounds once, far too deep for its size. The hand of the clock swings round. NOON: snow comes down, and somebody lights an oven.\nwait|2\nshow|ropen2
+call lg_box x=0 y=1.625 z=0 w=0.1 h=1.25 d=0.1 al=ropen2
+call lg_box x=0 y=0.925 z=0 w=0.2 h=0.15 d=0.2 al=ropen2
+prop ropen2 obj.name=ropen2
+prop ropen2 beh.hidden=1
+prop ropen2 col.mode=box
+prop ropen2 beh.use=Ring the bell
+prop ropen2 on.use=hide|ropen2\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.8\nsound||event:/exploring/obstacles/bicyclebell\nhide|nohand\nhide|skyn\nhide|nowater\nhide|nopush\nhide|Oddny\nhide|Piet Asleep\nhide|lunch\nshow|nihand\nshow|skyt\nshow|nilit\nshow|Oddny at Night\nshow|Sanna at Night\nshow|Piet at Night\nshow|Marvello at Night\nmessage||The bell sounds. The light goes out of the sky as if somebody had turned a knob. NIGHT: the windows come on one by one, and everything that was wet is ice.\nwait|2\nshow|ropet2
+call lg_box x=0 y=1.625 z=0 w=0.1 h=1.25 d=0.1 al=ropet2
+call lg_box x=0 y=0.925 z=0 w=0.2 h=0.15 d=0.2 al=ropet2
+prop ropet2 obj.name=ropet2
+prop ropet2 beh.hidden=1
+prop ropet2 col.mode=box
+prop ropet2 beh.use=Ring the bell
+prop ropet2 on.use=hide|ropet2\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.8\nsound||event:/exploring/obstacles/bicyclebell\nhide|nihand\nhide|skyt\nhide|nilit\nhide|Oddny at Night\nhide|Sanna at Night\nhide|Piet at Night\nhide|happylight\nhide|happymusic\nhide|Sanna Dancing\nhide|Piet Dancing\nhide|Oddny Singing\nhide|dl\nhide|dw\nhide|dp\nhide|dlamp\nhide|Marvello at Night\nshow|mohand\nshow|skym\nshow|icemo\nshow|The Great Marvello\nshow|Sanna\nshow|Piet\nshow|dawnline\nshow|letter\nshow|ladlie\nshow|lampwick\nhide|The Great Marvello\nhide|ladlie\nhide|letter\nshow|Marvello at Dawn\nshow|dp\nshow|dl\nshow|wrenstuff\nmessage||The bell sounds, and it is morning. The same morning. But the lamplighter's ladder is ALREADY STANDING. And it was not you.\nwait|2\nshow|ropem3
+prop ropet2 if.use=signal|happy
+prop ropet2 else.use=hide|ropet2\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.8\nsound||event:/exploring/obstacles/bicyclebell\nhide|nihand\nhide|skyt\nhide|nilit\nhide|Oddny at Night\nhide|Sanna at Night\nhide|Piet at Night\nhide|happylight\nhide|happymusic\nhide|Sanna Dancing\nhide|Piet Dancing\nhide|Oddny Singing\nhide|dl\nhide|dw\nhide|dp\nhide|dlamp\nhide|Marvello at Night\nshow|mohand\nshow|skym\nshow|icemo\nshow|The Great Marvello\nshow|Sanna\nshow|Piet\nshow|dawnline\nshow|letter\nshow|ladlie\nshow|lampwick\nmessage||The bell sounds, and it is morning. THE SAME morning. The ladder lies where it lay. The oven is cold. Nobody in this town remembers you.\nwait|2\nshow|ropem2
+call lg_box x=0 y=1.625 z=0 w=0.1 h=1.25 d=0.1 al=ropem3
+call lg_box x=0 y=0.925 z=0 w=0.2 h=0.15 d=0.2 al=ropem3
+prop ropem3 obj.name=ropem3
+prop ropem3 beh.hidden=1
+prop ropem3 col.mode=box
+prop ropem3 beh.use=Ring the bell
+prop ropem3 on.use=hide|ropem3\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.8\nsound||event:/exploring/obstacles/bicyclebell\nhide|mohand\nhide|skym\nhide|icemo\nhide|The Great Marvello\nhide|Sanna\nhide|Piet\nhide|dawnline\nhide|letter\nhide|ladlie\nhide|Marvello at Dawn\nhide|wrenstuff\nshow|nohand\nshow|skyn\nshow|nowater\nshow|nopush\nshow|Oddny\nshow|Piet Asleep\nshow|lunch\nmessage||The bell sounds once, far too deep for its size. The hand of the clock swings round. NOON: snow comes down, and somebody lights an oven.\nwait|2\nshow|ropen3
+call lg_box x=0 y=1.625 z=0 w=0.1 h=1.25 d=0.1 al=ropen3
+call lg_box x=0 y=0.925 z=0 w=0.2 h=0.15 d=0.2 al=ropen3
+prop ropen3 obj.name=ropen3
+prop ropen3 beh.hidden=1
+prop ropen3 col.mode=box
+prop ropen3 beh.use=Ring the bell
+prop ropen3 on.use=hide|ropen3\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.8\nsound||event:/exploring/obstacles/bicyclebell\nhide|nohand\nhide|skyn\nhide|nowater\nhide|nopush\nhide|Oddny\nhide|Piet Asleep\nhide|lunch\nshow|nihand\nshow|skyt\nshow|nilit\nshow|Oddny at Night\nshow|Sanna at Night\nshow|Piet at Night\nhide|lampwick\nshow|dlamp\nshow|Marvello in the Dome\nmessage||The bell sounds. The light goes out of the sky as if somebody had turned a knob. NIGHT: the windows come on one by one, and everything that was wet is ice.\nwait|2\nshow|ropet3
+call lg_box x=0 y=1.625 z=0 w=0.1 h=1.25 d=0.1 al=ropet3
+call lg_box x=0 y=0.925 z=0 w=0.2 h=0.15 d=0.2 al=ropet3
+prop ropet3 obj.name=ropet3
+prop ropet3 beh.hidden=1
+prop ropet3 col.mode=box
+prop ropet3 beh.use=Ring the bell
+prop ropet3 on.use=hide|ropet3\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.8\nsound||event:/exploring/obstacles/bicyclebell\nhide|nihand\nhide|skyt\nhide|nilit\nhide|Oddny at Night\nhide|Sanna at Night\nhide|Piet at Night\nhide|happylight\nhide|happymusic\nhide|Sanna Dancing\nhide|Piet Dancing\nhide|Oddny Singing\nhide|dl\nhide|dw\nhide|dp\nhide|dlamp\nhide|Marvello at Night\nshow|mohand\nshow|skym\nshow|icemo\nshow|The Great Marvello\nshow|Sanna\nshow|Piet\nshow|dawnline\nshow|letter\nshow|ladlie\nshow|lampwick\nhide|Marvello in the Dome\nhide|Marvello Looking Up\nhide|The Great Marvello\nhide|ladlie\nhide|letter\nshow|Marvello at Dawn\nshow|dp\nshow|dl\nshow|wrenstuff\nmessage||The bell sounds, and it is morning. The same morning. But the lamplighter's ladder is ALREADY STANDING. And it was not you.\nwait|2\nshow|ropem3
+pop
+place Note_Sign bellnote at 3.8 -19.6 ground yaw=0 sit
+prop topbell obj.name=topbell
+prop topbell col.mode=box
+prop topbell beh.use=Ring the big bell
+prop topbell if.use=signal|dayback\n!signal|tomorrow
+prop topbell on.use=signal||tomorrow\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.8\nsound||event:/exploring/obstacles/bicyclebell\nhide|ropem1\nhide|ropen1\nhide|ropet1\nhide|ropem2\nhide|ropen2\nhide|ropet2\nhide|ropem3\nhide|ropen3\nhide|ropet3\nhide|mohand\nhide|skym\nhide|icemo\nhide|The Great Marvello\nhide|Sanna\nhide|Piet\nhide|dawnline\nhide|letter\nhide|ladlie\nhide|nohand\nhide|skyn\nhide|nowater\nhide|nopush\nhide|Oddny\nhide|Piet Asleep\nhide|lunch\nhide|nihand\nhide|skyt\nhide|nilit\nhide|Oddny at Night\nhide|Sanna at Night\nhide|Piet at Night\nhide|happylight\nhide|happymusic\nhide|Sanna Dancing\nhide|Piet Dancing\nhide|Oddny Singing\nhide|Marvello at Dawn\nhide|Marvello at Night\nhide|Marvello in the Dome\nhide|Marvello Looking Up\nhide|wrenstuff\nhide|lampwick\nhide|cglass\nshow|Marvello Himself\nshow|Sanna Tomorrow\nshow|Piet Tomorrow\nshow|Oddny Tomorrow\nshow|skytm\nshow|tmgold\nshow|tmhand\nshow|dp\nshow|dlamp\nwait|0.8\nsound||event:/exploring/obstacles/bicyclebell\nmessage||THREE strokes. The light that comes up over the harbour is not the same light. Water runs from every roof. Down in the street a door opens, and somebody says, slowly, as if trying it on: "Good morning. It is the FIFTEENTH."
+prop topbell else.use=message||You could ring it, and it would be yesterday again. First the calendar beside it has to be whole.
+prop mohand obj.name=mohand
+prop mohand col.mode=none
+prop nohand obj.name=nohand
+prop nohand beh.hidden=1
+prop nohand col.mode=none
+prop nihand obj.name=nihand
+prop nihand beh.hidden=1
+prop nihand col.mode=none
+prop nilit obj.name=nilit
+prop nilit beh.hidden=1
+prop nilit col.mode=none
+push at 0 0 h=0
+place Zone_Atmosphere skym at 0 -60 y=8 yaw=0
+place Zone_Atmosphere skym at 24 14 y=8 yaw=0
+place Zone_Atmosphere skyn at 0 -60 y=8 yaw=0
+place Zone_Atmosphere skyn at 24 14 y=8 yaw=0
+place Zone_Atmosphere skyt at 0 -60 y=8 yaw=0
+place Zone_Atmosphere skyt at 24 14 y=8 yaw=0
+place Zone_Atmosphere skytm at 0 -60 y=8 yaw=0
+place Zone_Atmosphere skytm at 24 14 y=8 yaw=0
+prop skym obj.name=skym
+prop skym zone.radius=50
+prop skym atmo.fog=#d8dfe8
+prop skym atmo.fogAmount=0.28
+prop skym atmo.light=#ffd9c0
+prop skym atmo.lightAmount=0.45
+prop skym atmo.particles=none
+prop skyn obj.name=skyn
+prop skyn beh.hidden=1
+prop skyn zone.radius=50
+prop skyn atmo.fog=#e8eef2
+prop skyn atmo.fogAmount=0.45
+prop skyn atmo.light=#f2f6ff
+prop skyn atmo.lightAmount=0.5
+prop skyn atmo.particles=snow
+prop skyt obj.name=skyt
+prop skyt beh.hidden=1
+prop skyt zone.radius=50
+prop skyt atmo.fog=#0c1526
+prop skyt atmo.fogAmount=0.5
+prop skyt atmo.light=#2c4270
+prop skyt atmo.lightAmount=0.8
+prop skyt atmo.particles=none
+prop skytm obj.name=skytm
+prop skytm beh.hidden=1
+prop skytm zone.radius=50
+prop skytm atmo.fog=#f6dfb4
+prop skytm atmo.fogAmount=0.2
+prop skytm atmo.light=#ffdf9c
+prop skytm atmo.lightAmount=0.6
+prop skytm atmo.particles=fireflies
+pop
+# --- the lamp on its post, the ladder, the well ----------------------------------------------------------------------------
+push at 6 -29 ground
+call lg_box x=0 y=2.75 z=0 w=0.3 h=5.5 d=0.3 al=iron
+call lg_box x=0 y=4.46 z=-0.225 w=2 h=0.12 d=2.35 al=woodl
+call lg_box x=0 y=5.02 z=0.95 w=2.08 h=0.08 d=0.08 al=iron
+call lg_box x=0 y=5.52 z=0.95 w=2.08 h=0.08 d=0.08 al=iron
+call lg_box x=-1 y=5.03 z=0.95 w=0.1 h=1.06 d=0.1 al=iron
+call lg_box x=1 y=5.03 z=0.95 w=0.1 h=1.06 d=0.1 al=iron
+call lg_box x=-1 y=5.02 z=-0.225 w=0.08 h=0.08 d=2.43 al=iron
+call lg_box x=-1 y=5.52 z=-0.225 w=0.08 h=0.08 d=2.43 al=iron
+call lg_box x=-1 y=5.03 z=-1.4 w=0.1 h=1.06 d=0.1 al=iron
+call lg_box x=-1 y=5.03 z=0.95 w=0.1 h=1.06 d=0.1 al=iron
+call lg_box x=1 y=5.02 z=-0.225 w=0.08 h=0.08 d=2.43 al=iron
+call lg_box x=1 y=5.52 z=-0.225 w=0.08 h=0.08 d=2.43 al=iron
+call lg_box x=1 y=5.03 z=-1.4 w=0.1 h=1.06 d=0.1 al=iron
+call lg_box x=1 y=5.03 z=0.95 w=0.1 h=1.06 d=0.1 al=iron
+call lg_box x=0 y=5.45 z=0 w=0.7 h=0.1 d=0.7 al=iron
+call lg_box x=0 y=5.8 z=0 w=0.56 h=0.6 d=0.56 al=lampwick
+call lg_box x=0 y=5.8 z=0 w=0.6 h=0.64 d=0.6 al=dlamp
+call lg_box x=0 y=6.175 z=0 w=0.9 h=0.15 d=0.9 al=iron
+call lg_box x=0 y=6.325 z=0 w=0.8 h=0.15 d=0.8 al=snowcap
+place Block_Ladder_Tier3 dp at 0 -1.52 y=0 yaw=0
+place Block_Ladder_Tier3 dp at 0 -1.52 y=2.2 yaw=0
+place Block_Ladder_Tier3 ladlie at -2.2 -1.4 y=0.14 yaw=0 rot=84,20,0
+call lg_box x=-1.725 y=0.14 z=-0.85 w=1.45 h=0.24 d=0.5 al=ladlie
+pop
+prop dp obj.name=dp
+prop dp beh.hidden=1
+prop dlamp obj.name=dlamp
+prop dlamp beh.hidden=1
+prop dlamp col.mode=none
+prop ladlie obj.name=ladlie
+prop ladlie beh.use=Stand the ladder up against the lamp
+prop ladlie if.use=state|mohand|shown
+prop ladlie on.use=hide|ladlie\nshow|dp\nsound||event:/crafting/zipline_place\nmessage||The snow is still soft, and the ladder comes up. "Forty years I do that alone," says the lamplighter. "Today my back says no."
+prop ladlie else.use=message||Frozen fast to the ground. Nothing will move it before tomorrow, and tomorrow is this morning.
+prop lampwick obj.name=lampwick
+prop lampwick col.mode=box
+prop lampwick beh.use=Light the lamp
+prop lampwick if.use=state|nihand|shown\nstate|dl|shown\nstate|dw|shown
+prop lampwick on.use=hide|lampwick\nhide|Sanna at Night\nhide|Piet at Night\nhide|Oddny at Night\nshow|dlamp\nshow|happylight\nshow|happymusic\nshow|Sanna Dancing\nshow|Piet Dancing\nshow|Oddny Singing\nsignal||happy\nsound||event:/crafting/zipline_place\nmessage||The lamp catches. Doors open all round the square. The letter has come, there is bread, and there is light to eat it by. For one night in nineteen years, EVERYBODY in this street is happy.
+prop lampwick else.use=message||It burns for a moment and goes out again. Either it is not night yet, or somebody in this street is still missing something today: a letter for the lamplighter, or water for the baker.
+place Well - at -7 -44 ground yaw=20 sit
+push at -7 -47.2 ground
+call lg_box x=0 y=0.25 z=0 w=0.6 h=0.5 d=0.6 al=woodl
+place TangaroaBucket bucket at 0 0 y=0.5 yaw=0
+pop
+prop bucket obj.name=bucket
+prop bucket col.mode=box
+prop bucket beh.use=Fill a jug at the well
+prop bucket if.use=state|mohand|shown
+prop bucket on.use=give||story:lgwater*1\nsound||event:/exploring/obstacles/watersplash_small\nmessage||Cold, clear water, filled to the brim. Walk slowly.
+prop bucket else.use=message||The well has frozen over. It only gives water in the morning.
+# --- the bakery ------------------------------------------------------------------------------------------------------------
+push at 12.5 -19 h=4 yaw=90
+call lg_box x=0 y=-0.14 z=0 w=8.3 h=0.52 d=6.7 al=stonebase
+call lg_box x=-3.45 y=1.76 z=-3.2 w=1.1 h=3.28 d=0.25 al=wallpink
+call lg_box x=-2.2 y=2.875 z=-3.2 w=1.4 h=1.05 d=0.25 al=wallpink
+call lg_box x=1.25 y=1.76 z=-3.2 w=5.5 h=3.28 d=0.25 al=wallpink
+call lg_box x=0 y=1.76 z=3.2 w=8 h=3.28 d=0.25 al=wallpink
+call lg_box x=-4 y=1.76 z=0 w=0.25 h=3.28 d=6.4 al=wallpink
+call lg_box x=4 y=1.76 z=0 w=0.25 h=3.28 d=6.4 al=wallpink
+call lg_box x=-4 y=1.7 z=-3.2 w=0.4 h=3.4 d=0.4 al=beam
+call lg_box x=-4 y=1.7 z=3.2 w=0.4 h=3.4 d=0.4 al=beam
+call lg_box x=4 y=1.7 z=-3.2 w=0.4 h=3.4 d=0.4 al=beam
+call lg_box x=4 y=1.7 z=3.2 w=0.4 h=3.4 d=0.4 al=beam
+call lg_box x=0 y=3.46 z=0 w=8 h=0.12 d=6.4 al=ceil
+call lg_box x=0 y=4.575 z=1.85 w=9 h=0.22 d=4.695 al=roof tilt=38
+call lg_box x=0 y=4.815 z=1.91 w=8.75 h=.26 d=4.395 al=snowcap tilt=38
+call lg_box x=0 y=4.575 z=-1.85 w=9 h=0.22 d=4.695 al=roof tilt=-38
+call lg_box x=0 y=4.815 z=-1.91 w=8.75 h=.26 d=4.395 al=snowcap tilt=-38
+call lg_box x=-4 y=3.77 z=0 w=0.24 h=0.5 d=5.696 al=gable
+call lg_box x=-4 y=4.27 z=0 w=0.24 h=0.5 d=4.416 al=gable
+call lg_box x=-4 y=4.77 z=0 w=0.24 h=0.5 d=3.136 al=gable
+call lg_box x=-4 y=5.27 z=0 w=0.24 h=0.5 d=1.856 al=gable
+call lg_box x=-4 y=5.77 z=0 w=0.24 h=0.5 d=0.576 al=gable
+call lg_box x=4 y=3.77 z=0 w=0.24 h=0.5 d=5.696 al=gable
+call lg_box x=4 y=4.27 z=0 w=0.24 h=0.5 d=4.416 al=gable
+call lg_box x=4 y=4.77 z=0 w=0.24 h=0.5 d=3.136 al=gable
+call lg_box x=4 y=5.27 z=0 w=0.24 h=0.5 d=1.856 al=gable
+call lg_box x=4 y=5.77 z=0 w=0.24 h=0.5 d=0.576 al=gable
+call lg_box x=1.6 y=1.6 z=-3.32 w=2.04 h=1.44 d=0.06 al=frame
+call lg_box x=1.6 y=1.6 z=-3.35 w=1.8 h=1.2 d=0.06 al=pane
+call lg_box x=1.6 y=1.6 z=-3.38 w=1.78 h=1.18 d=0.06 al=nilit
+push at 0.6 -3.4 y=2.75 yaw=0
+call lg_ch_O x=-2.167 y=0 z=0 c=0.085 d=0.06 al=gold
+call lg_ch_D x=-1.76 y=0 z=0 c=0.085 d=0.06 al=gold
+call lg_ch_D x=-1.351 y=0 z=0 c=0.085 d=0.06 al=gold
+call lg_ch_N x=-0.943 y=0 z=0 c=0.085 d=0.06 al=gold
+call lg_ch_Y x=-0.535 y=0 z=0 c=0.085 d=0.06 al=gold
+call lg_ch_B x=0.281 y=0 z=0 c=0.085 d=0.06 al=gold
+call lg_ch_A x=0.689 y=0 z=0 c=0.085 d=0.06 al=gold
+call lg_ch_K x=1.097 y=0 z=0 c=0.085 d=0.06 al=gold
+call lg_ch_E x=1.505 y=0 z=0 c=0.085 d=0.06 al=gold
+call lg_ch_S x=1.913 y=0 z=0 c=0.085 d=0.06 al=gold
+pop
+call lg_box x=1.3 y=0.56 z=-0.75 w=3.8 h=0.88 d=0.5 al=woodd
+call lg_box x=1.3 y=1.04 z=-0.75 w=4 h=0.08 d=0.7 al=counter
+call lg_box x=0.05 y=1.215 z=-0.75 w=0.9 h=0.27 d=0.5 al=trough
+call lg_box x=1.3 y=1.19 z=-0.775 w=0.4 h=0.22 d=0.35 al=dw
+call lg_box x=1.9 y=1.19 z=-0.775 w=0.4 h=0.22 d=0.35 al=dw
+call lg_box x=2.5 y=1.19 z=-0.775 w=0.4 h=0.22 d=0.35 al=dw
+place "VG_DecorationPrefabBase_Oven_Tall Variant" - at 2.6 2.4 y=0.12 yaw=180 sit
+place TP_Moontown_SealedCrate01_Clean - at -2.9 2.2 y=0.12 yaw=10
+place Note_Paper orders at 0.75 -0.75 y=1.09 yaw=0
+place Loot_Crate bakecrate at -1.4 2.3 y=0.12 yaw=0
+place Story_Light lm_bake at 0 0 y=3 yaw=0
+pop
+prop dw obj.name=dw
+prop dw beh.hidden=1
+prop dw col.mode=none
+prop trough obj.name=trough
+prop trough col.mode=box
+prop trough beh.use=Pour the water into the trough
+prop trough if.use=state|nohand|shown\ntake|story:lgwater|1
+prop trough on.use=show|dw\nsound||event:/exploring/obstacles/watersplash_small\nmessage||Flour, salt and your water. Nobody can say how Oddny does it so fast: a minute later there are three loaves on the counter, and the window steams up.
+prop trough else.use=message||An empty dough trough. The oven is only hot at NOON, and the dough needs water from the well, which freezes over before that.
+# --- the hotel -------------------------------------------------------------------------------------------------------------
+push at -14 -17 h=4 yaw=0
+call lg_box x=0 y=-0.14 z=0 w=9.3 h=0.52 d=7.7 al=stonebase
+call lg_box x=-2.7 y=2.26 z=-3.7 w=3.6 h=4.28 d=0.25 al=wallteal
+call lg_box x=0 y=3.375 z=-3.7 w=1.8 h=2.05 d=0.25 al=wallteal
+call lg_box x=2.7 y=2.26 z=-3.7 w=3.6 h=4.28 d=0.25 al=wallteal
+call lg_box x=0 y=2.26 z=3.7 w=9 h=4.28 d=0.25 al=wallteal
+call lg_box x=-4.5 y=2.26 z=0 w=0.25 h=4.28 d=7.4 al=wallteal
+call lg_box x=4.5 y=2.26 z=0 w=0.25 h=4.28 d=7.4 al=wallteal
+call lg_box x=-4.5 y=2.2 z=-3.7 w=0.4 h=4.4 d=0.4 al=beam
+call lg_box x=-4.5 y=2.2 z=3.7 w=0.4 h=4.4 d=0.4 al=beam
+call lg_box x=4.5 y=2.2 z=-3.7 w=0.4 h=4.4 d=0.4 al=beam
+call lg_box x=4.5 y=2.2 z=3.7 w=0.4 h=4.4 d=0.4 al=beam
+call lg_box x=0 y=4.46 z=0 w=9 h=0.12 d=7.4 al=ceil
+call lg_box x=0 y=5.77 z=2.1 w=10 h=0.22 d=5.33 al=roof tilt=38
+call lg_box x=0 y=6.01 z=2.16 w=9.75 h=.26 d=5.03 al=snowcap tilt=38
+call lg_box x=0 y=5.77 z=-2.1 w=10 h=0.22 d=5.33 al=roof tilt=-38
+call lg_box x=0 y=6.01 z=-2.16 w=9.75 h=.26 d=5.03 al=snowcap tilt=-38
+call lg_box x=-4.5 y=4.809 z=0 w=0.24 h=0.578 d=6.586 al=gable
+call lg_box x=-4.5 y=5.387 z=0 w=0.24 h=0.578 d=5.106 al=gable
+call lg_box x=-4.5 y=5.965 z=0 w=0.24 h=0.578 d=3.626 al=gable
+call lg_box x=-4.5 y=6.544 z=0 w=0.24 h=0.578 d=2.146 al=gable
+call lg_box x=-4.5 y=7.122 z=0 w=0.24 h=0.578 d=0.666 al=gable
+call lg_box x=4.5 y=4.809 z=0 w=0.24 h=0.578 d=6.586 al=gable
+call lg_box x=4.5 y=5.387 z=0 w=0.24 h=0.578 d=5.106 al=gable
+call lg_box x=4.5 y=5.965 z=0 w=0.24 h=0.578 d=3.626 al=gable
+call lg_box x=4.5 y=6.544 z=0 w=0.24 h=0.578 d=2.146 al=gable
+call lg_box x=4.5 y=7.122 z=0 w=0.24 h=0.578 d=0.666 al=gable
+call lg_box x=-2.9 y=1.7 z=-3.82 w=1.14 h=1.34 d=0.06 al=frame
+call lg_box x=-2.9 y=1.7 z=-3.85 w=0.9 h=1.1 d=0.06 al=pane
+call lg_box x=-2.9 y=1.7 z=-3.88 w=0.88 h=1.08 d=0.06 al=nilit
+call lg_box x=2.9 y=1.7 z=-3.82 w=1.14 h=1.34 d=0.06 al=frame
+call lg_box x=2.9 y=1.7 z=-3.85 w=0.9 h=1.1 d=0.06 al=pane
+call lg_box x=2.9 y=1.7 z=-3.88 w=0.88 h=1.08 d=0.06 al=nilit
+push at 0 -3.95 y=3.85 yaw=0
+call lg_ch_H x=-1.332 y=0 z=0 c=0.12 d=0.06 al=gold
+call lg_ch_O x=-0.756 y=0 z=0 c=0.12 d=0.06 al=gold
+call lg_ch_T x=-0.18 y=0 z=0 c=0.12 d=0.06 al=gold
+call lg_ch_E x=0.396 y=0 z=0 c=0.12 d=0.06 al=gold
+call lg_ch_L x=0.972 y=0 z=0 c=0.12 d=0.06 al=gold
+pop
+push at 0 -3.95 y=3.1 yaw=0
+call lg_ch_O x=-1.962 y=0 z=0 c=0.06 d=0.06 al=white
+call lg_ch_P x=-1.674 y=0 z=0 c=0.06 d=0.06 al=white
+call lg_ch_E x=-1.386 y=0 z=0 c=0.06 d=0.06 al=white
+call lg_ch_N x=-1.098 y=0 z=0 c=0.06 d=0.06 al=white
+call lg_ch_Y x=-0.522 y=0 z=0 c=0.06 d=0.06 al=white
+call lg_ch_E x=-0.234 y=0 z=0 c=0.06 d=0.06 al=white
+call lg_ch_S x=0.054 y=0 z=0 c=0.06 d=0.06 al=white
+call lg_ch_T x=0.342 y=0 z=0 c=0.06 d=0.06 al=white
+call lg_ch_E x=0.63 y=0 z=0 c=0.06 d=0.06 al=white
+call lg_ch_R x=0.918 y=0 z=0 c=0.06 d=0.06 al=white
+call lg_ch_D x=1.206 y=0 z=0 c=0.06 d=0.06 al=white
+call lg_ch_A x=1.494 y=0 z=0 c=0.06 d=0.06 al=white
+call lg_ch_Y x=1.782 y=0 z=0 c=0.06 d=0.06 al=white
+pop
+call lg_box x=-2.1 y=0.58 z=1.75 w=3 h=0.92 d=0.5 al=woodd
+call lg_box x=-2.1 y=1.08 z=1.75 w=3.2 h=0.08 d=0.7 al=counter
+place Note_Paper roomservice at -2.9 1.7 y=1.13 yaw=0
+call lg_box x=-2.1 y=1.26 z=1.7 w=0.2 h=0.28 d=0.2 al=glassb
+call lg_box x=-1.4 y=1.26 z=1.7 w=0.2 h=0.28 d=0.2 al=glasss
+place Placeable_Juicer - at -1 2.9 y=0.12 yaw=180 sit
+place Loot_ChestSmall colbox at -3.2 2.8 y=0.12 yaw=180 sit
+place Loot_Chest hotelbox at 3.6 2.7 y=0.12 yaw=180 sit
+place TangaroaBench - at 2.6 -2.6 y=0.12 yaw=0
+place TP_CabinetCharts01 - at 1.6 3.1 y=0.12 yaw=180 sit
+place Placeable_Lantern_Metal - at -0.8 1.8 y=1.12 yaw=0
+place Story_Light lm_hotel at 0 0 y=3.8 yaw=0
+place Placeable_Curtain_Vertical - at 3.4 -3.4 y=2.4 yaw=0
+place Creature_ButlerBot butler at 1.2 0.6 y=0.3 yaw=180
+pop
+prop colbox obj.name=colbox
+prop colbox beh.hidden=1
+prop glassb obj.name=glassb
+prop glassb col.mode=box
+prop glassb beh.use=Put in 1 banana
+prop glassb if.use=take|Banana|1
+prop glassb on.use=hide|glassb\nshow|glasss\nsound||event:/crafting/juicer\nmessage||In it goes, and the doorman shakes it with his whole upper half. Now he holds out the second glass.
+prop glassb else.use=message||You have no banana. It is winter out here. Perhaps it is not winter everywhere.
+prop glasss obj.name=glasss
+prop glasss col.mode=box
+prop glasss beh.use=Put in 1 strawberry
+prop glasss if.use=take|Strawberry|1
+prop glasss on.use=hide|glasss\nshow|colbox\nsignal||g_colada\nsound||event:/crafting/juicer\nmessage||Pink, cold and quite ridiculous. The doorman puts a paper umbrella in it, and then he unlocks the little chest behind the desk.
+prop glasss else.use=message||You have no strawberry. It is winter out here. Perhaps it is not winter everywhere.
+prop glasss beh.hidden=1
+vending - at -20.8 -19.4 ground yaw=180
+# --- the stage -------------------------------------------------------------------------------------------------------------
+push at -15.5 -34 ground yaw=270
+call lg_box x=0 y=0.1 z=0 w=7.2 h=0.6 d=5.2 al=woodl
+call lg_box x=0 y=0 z=-2.8 w=7.2 h=0.4 d=0.4 al=woodl
+call lg_box x=0 y=2.3 z=2.5 w=7.6 h=4.6 d=0.2 al=stageback
+call lg_box x=-3.6 y=2.4 z=-2.35 w=0.3 h=4.8 d=0.3 al=beam
+call lg_box x=-3.3 y=2.45 z=-2.225 w=0.34 h=4.1 d=0.15 al=curt
+call lg_box x=-2.95 y=2.45 z=-2.105 w=0.34 h=4.1 d=0.15 al=curt
+call lg_box x=-2.6 y=2.45 z=-2.225 w=0.34 h=4.1 d=0.15 al=curt
+call lg_box x=-2.25 y=2.45 z=-2.105 w=0.34 h=4.1 d=0.15 al=curt
+call lg_box x=3.6 y=2.4 z=-2.35 w=0.3 h=4.8 d=0.3 al=beam
+call lg_box x=3.3 y=2.45 z=-2.225 w=0.34 h=4.1 d=0.15 al=curt
+call lg_box x=2.95 y=2.45 z=-2.105 w=0.34 h=4.1 d=0.15 al=curt
+call lg_box x=2.6 y=2.45 z=-2.225 w=0.34 h=4.1 d=0.15 al=curt
+call lg_box x=2.25 y=2.45 z=-2.105 w=0.34 h=4.1 d=0.15 al=curt
+call lg_box x=0 y=4.95 z=-2.525 w=7.8 h=0.9 d=0.25 al=gateboard
+push at 0 -2.7 y=4.95 yaw=0
+call lg_ch_T x=-3.172 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_H x=-2.812 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_E x=-2.452 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_G x=-1.732 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_R x=-1.373 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_E x=-1.012 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_A x=-0.652 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_T x=-0.292 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_M x=0.427 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_A x=0.788 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_R x=1.148 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_V x=1.507 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_E x=1.868 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_L x=2.227 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_L x=2.587 y=0 z=0 c=0.075 d=0.06 al=gold
+call lg_ch_O x=2.948 y=0 z=0 c=0.075 d=0.06 al=gold
+pop
+call lg_box x=0 y=5.6 z=-0.05 w=8 h=0.2 d=5.7 al=snowcap
+call lg_box x=0 y=5.4 z=0 w=7.6 h=0.2 d=5.2 al=roof
+call lg_box x=-0.5 y=0.8 z=-0.05 w=0.08 h=0.8 d=0.1 al=woodd
+call lg_box x=0.5 y=0.8 z=-0.05 w=0.08 h=0.8 d=0.1 al=woodd
+call lg_box x=0 y=1.7 z=-0.11 w=1.2 h=1.2 d=0.06 al=thecard
+call lg_box x=0 y=1.7 z=-0.14 w=1 h=1 d=0.02 al=cardw
+call lg_box x=2.2 y=0.8 z=0.6 w=1 h=0.8 d=0.8 al=clothred
+place Placeable_WorldGlobe globe at 2.2 0.6 y=1.2 yaw=160 sit scale=.8
+call lg_box x=2.2 y=1.65 z=0.17 w=0.9 h=0.9 d=0.04 al=cglass
+place Note_Paper notyet at 1.9 0.28 y=1.21 yaw=20
+place Note_Board lunch at -2.2 -1.9 y=0.4 yaw=180
+place Loot_Crate stagecrate at -2.8 1.6 y=0.4 yaw=0
+place Story_Light lm_stage at 0 0 y=4.2 yaw=0
+pop
+push at 0 0 h=0
+place Zone_Trigger stage at -11 -34 y=4.8 yaw=0
+prop stage obj.name=stage
+prop stage zone.id=In front of the card
+prop stage zone.radius=2.8
+prop thecard obj.name=The Card
+prop thecard col.mode=box
+prop thecard on.look=hide|wall\nsignal||wallgone\nsound||event:/crafting/zipline_place\nwait|1\nmessage||"And? What did you see on the card?" says Marvello. "Nothing. It IS nothing. Now turn round. You have walked past that wall ten times today."
+prop lunch obj.name=lunch
+prop lunch beh.hidden=1
+prop cglass obj.name=cglass
+prop cglass col.mode=none
+prop globe obj.name=Snow globe
+prop globe beh.use=Take the little snow globe
+prop globe if.use=signal|tomorrow\n!signal|gotpiece
+prop globe on.use=hide|Snow globe\nsignal||gotpiece\ngive||story:lgpiece08*1\nmessage||A toy town under glass, with a tower no bigger than a match. It has stood in front of you the whole time.
+prop globe else.use=message||A small snow globe under glass, on the conjurer's table. A card leans against it: NOT YET, PLEASE.
+pop
+# --- the wall that is not there: the front of the old waterworks -----------------------------------------------------------
+push at 0 0 h=0
+call lg_box x=18 y=6.7 z=-42.3 w=0.5 h=5.4 d=11.4 al=brickw
+call lg_box x=18 y=6.7 z=-25.7 w=0.5 h=5.4 d=11.4 al=brickw
+call lg_box x=18 y=6.65 z=-34 w=0.48 h=5.5 d=5.2 al=wall
+call lg_box x=18 y=9.525 z=-42.3 w=0.8 h=0.25 d=11.4 al=snowcap
+call lg_box x=18 y=9.525 z=-25.7 w=0.8 h=0.25 d=11.4 al=snowcap
+call lg_box x=18 y=9.525 z=-34 w=0.8 h=0.25 d=5.2 al=wall2
+call lg_box x=17.7 y=6.9 z=-34 w=0.08 h=3 d=4.4 al=wall3
+pop
+push at 17.6 -34 h=7.6 yaw=90
+call lg_ch_L x=-1.875 y=0 z=0 c=0.05 d=0.06 al=walltxt
+call lg_ch_O x=-1.635 y=0 z=0 c=0.05 d=0.06 al=walltxt
+call lg_ch_O x=-1.395 y=0 z=0 c=0.05 d=0.06 al=walltxt
+call lg_ch_K x=-1.155 y=0 z=0 c=0.05 d=0.06 al=walltxt
+call lg_ch_A x=-0.675 y=0 z=0 c=0.05 d=0.06 al=walltxt
+call lg_ch_T x=-0.435 y=0 z=0 c=0.05 d=0.06 al=walltxt
+call lg_ch_T x=0.045 y=0 z=0 c=0.05 d=0.06 al=walltxt
+call lg_ch_H x=0.285 y=0 z=0 c=0.05 d=0.06 al=walltxt
+call lg_ch_E x=0.525 y=0 z=0 c=0.05 d=0.06 al=walltxt
+call lg_ch_C x=1.005 y=0 z=0 c=0.05 d=0.06 al=walltxt
+call lg_ch_A x=1.245 y=0 z=0 c=0.05 d=0.06 al=walltxt
+call lg_ch_R x=1.485 y=0 z=0 c=0.05 d=0.06 al=walltxt
+call lg_ch_D x=1.725 y=0 z=0 c=0.05 d=0.06 al=walltxt
+pop
+push at 17.6 -34 h=6.5 yaw=90
+call lg_ch_M x=-1.647 y=0 z=0 c=0.09 d=0.06 al=walltxt
+call lg_ch_A x=-1.215 y=0 z=0 c=0.09 d=0.06 al=walltxt
+call lg_ch_R x=-0.783 y=0 z=0 c=0.09 d=0.06 al=walltxt
+call lg_ch_V x=-0.351 y=0 z=0 c=0.09 d=0.06 al=walltxt
+call lg_ch_E x=0.081 y=0 z=0 c=0.09 d=0.06 al=walltxt
+call lg_ch_L x=0.513 y=0 z=0 c=0.09 d=0.06 al=walltxt
+call lg_ch_L x=0.945 y=0 z=0 c=0.09 d=0.06 al=walltxt
+call lg_ch_O x=1.377 y=0 z=0 c=0.09 d=0.06 al=walltxt
+pop
+push at 0 0 h=0
+call lg_box x=22.6 y=6.55 z=-37.15 w=8.8 h=5.3 d=0.5 al=brickw
+call lg_box x=22.6 y=6.55 z=-30.85 w=8.8 h=5.3 d=0.5 al=brickw
+call lg_box x=22.6 y=9.1 z=-34 w=8.8 h=0.2 d=7 al=ceil
+call lg_box x=22.6 y=9.325 z=-34 w=8.8 h=0.25 d=7.2 al=snowcap
+prop wall obj.name=wall
+prop wall2 obj.name=wall
+prop wall3 obj.name=wall
+prop walltxt obj.name=wall
+pop
+# --- the drain under the dome hill: ice at dawn, water at noon, open at night ----------------------------------------------
+push at 0 0 h=0
+place TP_IcePillar01 icemo at 26 -33.4 y=1.2 yaw=20
+place TP_IcePillar02 icemo at 23.6 -34.2 y=1.6 yaw=140
+prop icemo obj.name=icemo
+call lg_box x=20.55 y=4.5 z=-33.6 w=2.1 h=1 d=3.2 al=nowater
+call lg_box x=22.55 y=4.56 z=-33.49 w=2.1 h=1.12 d=3.18 al=nowater
+call lg_box x=24.55 y=4.5 z=-33.38 w=2.1 h=1 d=3.16 al=nowater
+call lg_box x=26.55 y=4.56 z=-33.27 w=2.1 h=1.12 d=3.14 al=nowater
+call lg_box x=28.55 y=4.5 z=-33.16 w=2.1 h=1 d=3.12 al=nowater
+call lg_box x=30.55 y=4.56 z=-33.05 w=2.1 h=1.12 d=3.1 al=nowater
+call lg_box x=32.55 y=4.5 z=-32.94 w=2.1 h=1 d=3.08 al=nowater
+prop nowater obj.name=nowater
+prop nowater beh.hidden=1
+prop nowater col.mode=none
+place Zone_Trigger push0 at 21.5 -33.7 y=5 yaw=0
+prop push0 obj.name=push0
+prop push0 zone.id=Meltwater
+prop push0 zone.radius=2.4
+prop push0 zone.push=-1,0,0,9
+prop push0 obj.name=nopush
+prop push0 beh.hidden=1
+place Zone_Trigger push1 at 25.5 -33.7 y=5 yaw=0
+prop push1 obj.name=push1
+prop push1 zone.id=Meltwater
+prop push1 zone.radius=2.4
+prop push1 zone.push=-1,0,0,9
+prop push1 obj.name=nopush
+prop push1 beh.hidden=1
+place Zone_Trigger drainsay at 19.6 -34 y=5 yaw=0
+prop drainsay obj.name=drainsay
+prop drainsay zone.id=drainsay
+prop drainsay zone.radius=2.0
+prop drainsay if.enter=state|nihand|shown
+prop drainsay on.enter=message||A stone pipe, tall enough to stand in, smooth with ice. Somewhere far inside, water drips on to something hollow.
+pop
+place Note_Sign drainnote at 19 -31.9 ground yaw=300 sit
+push at 0 0 h=0
+place TP_Icicles03 - at 22 -35.2 y=7.3 yaw=286
+place TP_Icicles03 - at 31 -31.6 y=7.3 yaw=403
+place TP_Icicles03 - at 37.6 -19 y=7.3 yaw=488.8
+place TP_Icicles03 - at 35.2 -8 y=7.3 yaw=457.6
+place Story_Light lm_drain at 24 -35.1 y=6.3 yaw=0
+place Story_Light lm_drain at 34.4 -28 y=6.3 yaw=0
+place Story_Light lm_drain at 38.2 -17 y=6.3 yaw=0
+place Story_Light lm_drain at 36.9 -7 y=6.3 yaw=0
+place Story_Light lm_drain at 32 4 y=6.3 yaw=0
+pop
+# --- the ice cave, the hot pool, the ladder up -----------------------------------------------------------------------------
+push at 0 0 h=0
+place TP_StalagmiteCluster02_Snow - at 32.6 10 y=3.95 yaw=1010.6 scale=1.5
+place TP_StalagmiteCluster02_Snow - at 27.3 16.6 y=3.95 yaw=846.3 scale=2.0
+place TP_IcePillar04_Snow - at 33 18.6 y=3.95 yaw=1023 scale=0.8
+place TP_IcePillar04_Snow - at 27.1 20.4 y=3.95 yaw=840.1 scale=0.9
+place TP_StalagmiteCluster02_Snow - at 32.4 14.2 y=3.95 yaw=1004.4 scale=1.2
+place Placeable_Cropplot_Medium - at 32.6 16.2 y=4.05 yaw=90
+place Note_Paper rehearsal at 32.3 16.2 y=4.85 yaw=60
+place Loot_Chest cavebox at 27.6 11 y=4.05 yaw=120 sit
+place Block_Ladder_Tier3 shaftladder at 30 21.15 y=4.05 yaw=0
+place Block_Ladder_Tier3 shaftladder at 30 21.15 y=6.41 yaw=0
+place Block_Ladder_Tier3 shaftladder at 30 21.15 y=8.77 yaw=0
+place Block_Ladder_Tier3 shaftladder at 30 21.15 y=11.13 yaw=0
+place Block_Ladder_Tier3 shaftladder at 30 21.15 y=13.49 yaw=0
+place Block_Ladder_Tier3 shaftladder at 30 21.15 y=15.85 yaw=0
+place Block_Ladder_Tier3 shaftladder at 30 21.15 y=18.21 yaw=0
+place Block_Ladder_Tier3 shaftladder at 30 21.15 y=20.57 yaw=0
+call lg_box x=29.3 y=13.6 z=21.26 w=0.12 h=19.2 d=0.12 al=beam
+call lg_box x=30.7 y=13.6 z=21.26 w=0.12 h=19.2 d=0.12 al=beam
+place Zone_Trigger cavesay at 30 9 y=5 yaw=0
+prop cavesay obj.name=cavesay
+prop cavesay zone.id=icecave
+prop cavesay zone.radius=2.6
+prop cavesay on.enter=message||The pipe opens into a cave of blue ice. It is WARM in here. High above you, at the top of a long ladder, there is light, and something very like a palm leaf.
+call lg_disc x=20.3 y=4.17 z=13 d=3.9 t=0.3 al=stonebase tilt=0 yaw=0
+call lg_disc x=20.3 y=4.3 z=13 d=3.3 t=0.1 al=poolw tilt=0 yaw=0
+place TP_StalagmiteCluster02_Snow - at 21.985 11.714 y=4 yaw=40 scale=.7
+place TP_StalagmiteCluster02_Snow - at 20.682 11.03 y=4 yaw=80 scale=.7
+place TP_StalagmiteCluster02_Snow - at 19.2 11.268 y=4 yaw=120 scale=.7
+place TP_StalagmiteCluster02_Snow - at 18.233 12.316 y=4 yaw=160 scale=.7
+place TP_StalagmiteCluster02_Snow - at 18.233 13.684 y=4 yaw=200 scale=.7
+place TP_StalagmiteCluster02_Snow - at 19.2 14.732 y=4 yaw=240 scale=.7
+place TP_StalagmiteCluster02_Snow - at 20.682 14.97 y=4 yaw=280 scale=.7
+place TP_StalagmiteCluster02_Snow - at 21.985 14.286 y=4 yaw=320 scale=.7
+place Note_Sign poolnote at 23.6 15 y=4.05 yaw=250
+place Story_Light lm_pool at 21 13 y=6.6 yaw=0
+place Story_Light lm_cave at 30 13 y=7.4 yaw=0
+place Story_Light lm_cave at 30 19 y=14 yaw=0
+place Zone_Trigger poolzone at 20.3 13 y=4.6 yaw=0
+prop poolzone obj.name=poolzone
+prop poolzone zone.id=poolzone
+prop poolzone zone.radius=1.9
+place Zone_Atmosphere poolair at 20.3 13 y=5 yaw=0
+prop poolair zone.radius=4
+prop poolair atmo.fog=#dff0f2
+prop poolair atmo.fogAmount=0.35
+prop poolair atmo.light=#ffcf9a
+prop poolair atmo.lightAmount=0.5
+prop poolair atmo.particles=steam
+place Zone_Atmosphere iceair at 30 10 y=5 yaw=0
+prop iceair zone.radius=9
+prop iceair atmo.fog=#9fd0e8
+prop iceair atmo.fogAmount=0.25
+prop iceair atmo.light=#a8dcff
+prop iceair atmo.lightAmount=0.7
+prop iceair atmo.particles=none
+place Zone_Sound icesound at 30 8 y=6 yaw=0
+prop icesound obj.name=icesound
+prop icesound sound.event=event:/amb/cave_ice
+prop icesound sound.volume=0.6
+pop
+# --- the glass dome --------------------------------------------------------------------------------------------------------
+push at 30 22 h=22
+call lg_box x=-4.35 y=-0.14 z=0 w=5.3 h=0.52 d=14 al=woodl
+call lg_box x=4.35 y=-0.14 z=0 w=5.3 h=0.52 d=14 al=woodl
+call lg_box x=0 y=-0.14 z=-5.35 w=3.4 h=0.52 d=3.3 al=woodl
+call lg_box x=0 y=-0.14 z=3.325 w=3.4 h=0.52 d=7.35 al=woodl
+call lg_box x=-1.75 y=0.21 z=-2.025 w=0.1 h=0.18 d=3.55 al=beam
+call lg_box x=1.75 y=0.21 z=-2.025 w=0.1 h=0.18 d=3.55 al=beam
+call lg_box x=0 y=0.21 z=-3.75 w=3.6 h=0.18 d=0.1 al=beam
+call lg_box x=0 y=0.62 z=-3.8 w=3.68 h=0.08 d=0.08 al=white
+call lg_box x=0 y=1.12 z=-3.8 w=3.68 h=0.08 d=0.08 al=white
+call lg_box x=-1.8 y=0.63 z=-3.8 w=0.1 h=1.06 d=0.1 al=white
+call lg_box x=0 y=0.63 z=-3.8 w=0.1 h=1.06 d=0.1 al=white
+call lg_box x=1.8 y=0.63 z=-3.8 w=0.1 h=1.06 d=0.1 al=white
+call lg_box x=-1.8 y=0.62 z=-2.05 w=0.08 h=0.08 d=3.58 al=white
+call lg_box x=-1.8 y=1.12 z=-2.05 w=0.08 h=0.08 d=3.58 al=white
+call lg_box x=-1.8 y=0.63 z=-3.8 w=0.1 h=1.06 d=0.1 al=white
+call lg_box x=-1.8 y=0.63 z=-2.05 w=0.1 h=1.06 d=0.1 al=white
+call lg_box x=-1.8 y=0.63 z=-0.3 w=0.1 h=1.06 d=0.1 al=white
+call lg_box x=1.8 y=0.62 z=-2.05 w=0.08 h=0.08 d=3.58 al=white
+call lg_box x=1.8 y=1.12 z=-2.05 w=0.08 h=0.08 d=3.58 al=white
+call lg_box x=1.8 y=0.63 z=-3.8 w=0.1 h=1.06 d=0.1 al=white
+call lg_box x=1.8 y=0.63 z=-2.05 w=0.1 h=1.06 d=0.1 al=white
+call lg_box x=1.8 y=0.63 z=-0.3 w=0.1 h=1.06 d=0.1 al=white
+call lg_box x=0 y=1.5 z=10.1 w=5.413 h=3 d=.08 al=glass yaw=0
+call lg_box x=0 y=0 z=10.1 w=5.613 h=.5 d=.4 al=stonebase yaw=0
+call lg_box x=2.71 y=1.5 z=10.1 w=.2 h=.2 d=3.107 al=white yaw=15 tilt=86.052
+call lg_box x=0 y=3 z=10 w=5.459 h=.14 d=.16 al=white yaw=0
+call lg_box x=0 y=4 z=9.45 w=5.064 h=.07 d=2.283 al=glass yaw=0 tilt=61.189
+call lg_box x=2.53 y=4 z=9.45 w=.2 h=.2 d=2.401 al=white yaw=15 tilt=60.343
+call lg_box x=0 y=5 z=8.9 w=4.869 h=.14 d=.16 al=white yaw=0
+call lg_box x=0 y=5.95 z=7.95 w=4.26 h=.07 d=2.687 al=glass yaw=0 tilt=45
+call lg_box x=2.13 y=5.95 z=7.95 w=.2 h=.2 d=2.835 al=white yaw=15 tilt=44.007
+call lg_box x=0 y=6.9 z=7 w=3.851 h=.14 d=.16 al=white yaw=0
+call lg_box x=0 y=7.55 z=5.8 w=3.108 h=.07 d=2.729 al=glass yaw=0 tilt=28.443
+call lg_box x=1.55 y=7.55 z=5.8 w=.2 h=.2 d=2.904 al=white yaw=15 tilt=27.619
+call lg_box x=0 y=8.2 z=4.6 w=2.565 h=.14 d=.16 al=white yaw=0
+call lg_box x=0 y=8.6 z=3.4 w=1.822 h=.07 d=2.53 al=glass yaw=0 tilt=18.435
+call lg_box x=0.91 y=8.6 z=3.4 w=.2 h=.2 d=2.71 al=white yaw=15 tilt=17.847
+call lg_box x=0 y=9 z=2.2 w=1.279 h=.14 d=.16 al=white yaw=0
+call lg_box x=5.05 y=1.5 z=8.75 w=5.413 h=3 d=.08 al=glass yaw=30
+call lg_box x=5.05 y=0 z=8.75 w=5.613 h=.5 d=.4 al=stonebase yaw=30
+call lg_box x=7.39 y=1.5 z=7.39 w=.2 h=.2 d=3.107 al=white yaw=45 tilt=86.052
+call lg_box x=5 y=3 z=8.66 w=5.459 h=.14 d=.16 al=white yaw=30
+call lg_box x=4.72 y=4 z=8.18 w=5.064 h=.07 d=2.283 al=glass yaw=30 tilt=61.189
+call lg_box x=6.92 y=4 z=6.92 w=.2 h=.2 d=2.401 al=white yaw=45 tilt=60.343
+call lg_box x=4.45 y=5 z=7.71 w=4.869 h=.14 d=.16 al=white yaw=30
+call lg_box x=3.97 y=5.95 z=6.88 w=4.26 h=.07 d=2.687 al=glass yaw=30 tilt=45
+call lg_box x=5.82 y=5.95 z=5.82 w=.2 h=.2 d=2.835 al=white yaw=45 tilt=44.007
+call lg_box x=3.5 y=6.9 z=6.06 w=3.851 h=.14 d=.16 al=white yaw=30
+call lg_box x=2.9 y=7.55 z=5.02 w=3.108 h=.07 d=2.729 al=glass yaw=30 tilt=28.443
+call lg_box x=4.25 y=7.55 z=4.25 w=.2 h=.2 d=2.904 al=white yaw=45 tilt=27.619
+call lg_box x=2.3 y=8.2 z=3.98 w=2.565 h=.14 d=.16 al=white yaw=30
+call lg_box x=1.7 y=8.6 z=2.94 w=1.822 h=.07 d=2.53 al=glass yaw=30 tilt=18.435
+call lg_box x=2.49 y=8.6 z=2.49 w=.2 h=.2 d=2.71 al=white yaw=45 tilt=17.847
+call lg_box x=1.1 y=9 z=1.91 w=1.279 h=.14 d=.16 al=white yaw=30
+call lg_box x=8.75 y=1.5 z=5.05 w=5.413 h=3 d=.08 al=glass yaw=60
+call lg_box x=8.75 y=0 z=5.05 w=5.613 h=.5 d=.4 al=stonebase yaw=60
+call lg_box x=10.1 y=1.5 z=2.71 w=.2 h=.2 d=3.107 al=white yaw=75 tilt=86.052
+call lg_box x=8.66 y=3 z=5 w=5.459 h=.14 d=.16 al=white yaw=60
+call lg_box x=8.18 y=4 z=4.73 w=5.064 h=.07 d=2.283 al=glass yaw=60 tilt=61.189
+call lg_box x=9.45 y=4 z=2.53 w=.2 h=.2 d=2.401 al=white yaw=75 tilt=60.343
+call lg_box x=7.71 y=5 z=4.45 w=4.869 h=.14 d=.16 al=white yaw=60
+call lg_box x=6.88 y=5.95 z=3.98 w=4.26 h=.07 d=2.687 al=glass yaw=60 tilt=45
+call lg_box x=7.95 y=5.95 z=2.13 w=.2 h=.2 d=2.835 al=white yaw=75 tilt=44.007
+call lg_box x=6.06 y=6.9 z=3.5 w=3.851 h=.14 d=.16 al=white yaw=60
+call lg_box x=5.02 y=7.55 z=2.9 w=3.108 h=.07 d=2.729 al=glass yaw=60 tilt=28.443
+call lg_box x=5.8 y=7.55 z=1.55 w=.2 h=.2 d=2.904 al=white yaw=75 tilt=27.619
+call lg_box x=3.98 y=8.2 z=2.3 w=2.565 h=.14 d=.16 al=white yaw=60
+call lg_box x=2.94 y=8.6 z=1.7 w=1.822 h=.07 d=2.53 al=glass yaw=60 tilt=18.435
+call lg_box x=3.4 y=8.6 z=0.91 w=.2 h=.2 d=2.71 al=white yaw=75 tilt=17.847
+call lg_box x=1.91 y=9 z=1.1 w=1.279 h=.14 d=.16 al=white yaw=60
+call lg_box x=10.1 y=1.5 z=0 w=5.413 h=3 d=.08 al=glass yaw=90
+call lg_box x=10.1 y=0 z=0 w=5.613 h=.5 d=.4 al=stonebase yaw=90
+call lg_box x=10.1 y=1.5 z=-2.71 w=.2 h=.2 d=3.107 al=white yaw=105 tilt=86.052
+call lg_box x=10 y=3 z=0 w=5.459 h=.14 d=.16 al=white yaw=90
+call lg_box x=9.45 y=4 z=0 w=5.064 h=.07 d=2.283 al=glass yaw=90 tilt=61.189
+call lg_box x=9.45 y=4 z=-2.53 w=.2 h=.2 d=2.401 al=white yaw=105 tilt=60.343
+call lg_box x=8.9 y=5 z=0 w=4.869 h=.14 d=.16 al=white yaw=90
+call lg_box x=7.95 y=5.95 z=0 w=4.26 h=.07 d=2.687 al=glass yaw=90 tilt=45
+call lg_box x=7.95 y=5.95 z=-2.13 w=.2 h=.2 d=2.835 al=white yaw=105 tilt=44.007
+call lg_box x=7 y=6.9 z=0 w=3.851 h=.14 d=.16 al=white yaw=90
+call lg_box x=5.8 y=7.55 z=0 w=3.108 h=.07 d=2.729 al=glass yaw=90 tilt=28.443
+call lg_box x=5.8 y=7.55 z=-1.55 w=.2 h=.2 d=2.904 al=white yaw=105 tilt=27.619
+call lg_box x=4.6 y=8.2 z=0 w=2.565 h=.14 d=.16 al=white yaw=90
+call lg_box x=3.4 y=8.6 z=0 w=1.822 h=.07 d=2.53 al=glass yaw=90 tilt=18.435
+call lg_box x=3.4 y=8.6 z=-0.91 w=.2 h=.2 d=2.71 al=white yaw=105 tilt=17.847
+call lg_box x=2.2 y=9 z=0 w=1.279 h=.14 d=.16 al=white yaw=90
+call lg_box x=8.75 y=1.5 z=-5.05 w=5.413 h=3 d=.08 al=glass yaw=120
+call lg_box x=8.75 y=0 z=-5.05 w=5.613 h=.5 d=.4 al=stonebase yaw=120
+call lg_box x=7.39 y=1.5 z=-7.39 w=.2 h=.2 d=3.107 al=white yaw=135 tilt=86.052
+call lg_box x=8.66 y=3 z=-5 w=5.459 h=.14 d=.16 al=white yaw=120
+call lg_box x=8.18 y=4 z=-4.72 w=5.064 h=.07 d=2.283 al=glass yaw=120 tilt=61.189
+call lg_box x=6.92 y=4 z=-6.92 w=.2 h=.2 d=2.401 al=white yaw=135 tilt=60.343
+call lg_box x=7.71 y=5 z=-4.45 w=4.869 h=.14 d=.16 al=white yaw=120
+call lg_box x=6.88 y=5.95 z=-3.97 w=4.26 h=.07 d=2.687 al=glass yaw=120 tilt=45
+call lg_box x=5.82 y=5.95 z=-5.82 w=.2 h=.2 d=2.835 al=white yaw=135 tilt=44.007
+call lg_box x=6.06 y=6.9 z=-3.5 w=3.851 h=.14 d=.16 al=white yaw=120
+call lg_box x=5.02 y=7.55 z=-2.9 w=3.108 h=.07 d=2.729 al=glass yaw=120 tilt=28.443
+call lg_box x=4.25 y=7.55 z=-4.25 w=.2 h=.2 d=2.904 al=white yaw=135 tilt=27.619
+call lg_box x=3.98 y=8.2 z=-2.3 w=2.565 h=.14 d=.16 al=white yaw=120
+call lg_box x=2.94 y=8.6 z=-1.7 w=1.822 h=.07 d=2.53 al=glass yaw=120 tilt=18.435
+call lg_box x=2.49 y=8.6 z=-2.49 w=.2 h=.2 d=2.71 al=white yaw=135 tilt=17.847
+call lg_box x=1.91 y=9 z=-1.1 w=1.279 h=.14 d=.16 al=white yaw=120
+call lg_box x=5.05 y=1.5 z=-8.75 w=5.413 h=3 d=.08 al=glass yaw=150
+call lg_box x=5.05 y=0 z=-8.75 w=5.613 h=.5 d=.4 al=stonebase yaw=150
+call lg_box x=2.71 y=1.5 z=-10.1 w=.2 h=.2 d=3.107 al=white yaw=165 tilt=86.052
+call lg_box x=5 y=3 z=-8.66 w=5.459 h=.14 d=.16 al=white yaw=150
+call lg_box x=4.72 y=4 z=-8.18 w=5.064 h=.07 d=2.283 al=glass yaw=150 tilt=61.189
+call lg_box x=2.53 y=4 z=-9.45 w=.2 h=.2 d=2.401 al=white yaw=165 tilt=60.343
+call lg_box x=4.45 y=5 z=-7.71 w=4.869 h=.14 d=.16 al=white yaw=150
+call lg_box x=3.97 y=5.95 z=-6.88 w=4.26 h=.07 d=2.687 al=glass yaw=150 tilt=45
+call lg_box x=2.13 y=5.95 z=-7.95 w=.2 h=.2 d=2.835 al=white yaw=165 tilt=44.007
+call lg_box x=3.5 y=6.9 z=-6.06 w=3.851 h=.14 d=.16 al=white yaw=150
+call lg_box x=2.9 y=7.55 z=-5.02 w=3.108 h=.07 d=2.729 al=glass yaw=150 tilt=28.443
+call lg_box x=1.55 y=7.55 z=-5.8 w=.2 h=.2 d=2.904 al=white yaw=165 tilt=27.619
+call lg_box x=2.3 y=8.2 z=-3.98 w=2.565 h=.14 d=.16 al=white yaw=150
+call lg_box x=1.7 y=8.6 z=-2.94 w=1.822 h=.07 d=2.53 al=glass yaw=150 tilt=18.435
+call lg_box x=0.91 y=8.6 z=-3.4 w=.2 h=.2 d=2.71 al=white yaw=165 tilt=17.847
+call lg_box x=1.1 y=9 z=-1.91 w=1.279 h=.14 d=.16 al=white yaw=150
+call lg_box x=0 y=1.5 z=-10.1 w=5.413 h=3 d=.08 al=glass yaw=180
+call lg_box x=0 y=0 z=-10.1 w=5.613 h=.5 d=.4 al=stonebase yaw=180
+call lg_box x=-2.71 y=1.5 z=-10.1 w=.2 h=.2 d=3.107 al=white yaw=195 tilt=86.052
+call lg_box x=0 y=3 z=-10 w=5.459 h=.14 d=.16 al=white yaw=180
+call lg_box x=0 y=4 z=-9.45 w=5.064 h=.07 d=2.283 al=glass yaw=180 tilt=61.189
+call lg_box x=-2.53 y=4 z=-9.45 w=.2 h=.2 d=2.401 al=white yaw=195 tilt=60.343
+call lg_box x=0 y=5 z=-8.9 w=4.869 h=.14 d=.16 al=white yaw=180
+call lg_box x=0 y=5.95 z=-7.95 w=4.26 h=.07 d=2.687 al=glass yaw=180 tilt=45
+call lg_box x=-2.13 y=5.95 z=-7.95 w=.2 h=.2 d=2.835 al=white yaw=195 tilt=44.007
+call lg_box x=0 y=6.9 z=-7 w=3.851 h=.14 d=.16 al=white yaw=180
+call lg_box x=0 y=7.55 z=-5.8 w=3.108 h=.07 d=2.729 al=glass yaw=180 tilt=28.443
+call lg_box x=-1.55 y=7.55 z=-5.8 w=.2 h=.2 d=2.904 al=white yaw=195 tilt=27.619
+call lg_box x=0 y=8.2 z=-4.6 w=2.565 h=.14 d=.16 al=white yaw=180
+call lg_box x=0 y=8.6 z=-3.4 w=1.822 h=.07 d=2.53 al=glass yaw=180 tilt=18.435
+call lg_box x=-0.91 y=8.6 z=-3.4 w=.2 h=.2 d=2.71 al=white yaw=195 tilt=17.847
+call lg_box x=0 y=9 z=-2.2 w=1.279 h=.14 d=.16 al=white yaw=180
+call lg_box x=-3.44 y=1.5 z=-9.67 w=1.7 h=3 d=.08 al=glass yaw=210
+call lg_box x=-6.66 y=1.5 z=-7.82 w=1.7 h=3 d=.08 al=glass yaw=210
+call lg_box x=-5.05 y=2.75 z=-8.75 w=2.013 h=.5 d=.1 al=white yaw=210
+call lg_box x=-4.18 y=1.35 z=-9.25 w=.14 h=2.7 d=.16 al=white yaw=210
+call lg_box x=-5.92 y=1.35 z=-8.24 w=.14 h=2.7 d=.16 al=white yaw=210
+call lg_box x=-5.05 y=1.3 z=-8.75 w=1.913 h=2.4 d=.1 al=domedoor yaw=210
+call lg_box x=-5.05 y=1.2 z=-8.75 w=1.813 h=.12 d=.24 al=domebar yaw=210
+call lg_box x=-5.05 y=0 z=-8.75 w=5.613 h=.5 d=.4 al=stonebase yaw=210
+call lg_box x=-7.39 y=1.5 z=-7.39 w=.2 h=.2 d=3.107 al=white yaw=225 tilt=86.052
+call lg_box x=-5 y=3 z=-8.66 w=5.459 h=.14 d=.16 al=white yaw=210
+call lg_box x=-4.73 y=4 z=-8.18 w=5.064 h=.07 d=2.283 al=glass yaw=210 tilt=61.189
+call lg_box x=-6.92 y=4 z=-6.92 w=.2 h=.2 d=2.401 al=white yaw=225 tilt=60.343
+call lg_box x=-4.45 y=5 z=-7.71 w=4.869 h=.14 d=.16 al=white yaw=210
+call lg_box x=-3.98 y=5.95 z=-6.88 w=4.26 h=.07 d=2.687 al=glass yaw=210 tilt=45
+call lg_box x=-5.82 y=5.95 z=-5.82 w=.2 h=.2 d=2.835 al=white yaw=225 tilt=44.007
+call lg_box x=-3.5 y=6.9 z=-6.06 w=3.851 h=.14 d=.16 al=white yaw=210
+call lg_box x=-2.9 y=7.55 z=-5.02 w=3.108 h=.07 d=2.729 al=glass yaw=210 tilt=28.443
+call lg_box x=-4.25 y=7.55 z=-4.25 w=.2 h=.2 d=2.904 al=white yaw=225 tilt=27.619
+call lg_box x=-2.3 y=8.2 z=-3.98 w=2.565 h=.14 d=.16 al=white yaw=210
+call lg_box x=-1.7 y=8.6 z=-2.94 w=1.822 h=.07 d=2.53 al=glass yaw=210 tilt=18.435
+call lg_box x=-2.49 y=8.6 z=-2.49 w=.2 h=.2 d=2.71 al=white yaw=225 tilt=17.847
+call lg_box x=-1.1 y=9 z=-1.91 w=1.279 h=.14 d=.16 al=white yaw=210
+call lg_box x=-8.75 y=1.5 z=-5.05 w=5.413 h=3 d=.08 al=glass yaw=240
+call lg_box x=-8.75 y=0 z=-5.05 w=5.613 h=.5 d=.4 al=stonebase yaw=240
+call lg_box x=-10.1 y=1.5 z=-2.71 w=.2 h=.2 d=3.107 al=white yaw=255 tilt=86.052
+call lg_box x=-8.66 y=3 z=-5 w=5.459 h=.14 d=.16 al=white yaw=240
+call lg_box x=-8.18 y=4 z=-4.73 w=5.064 h=.07 d=2.283 al=glass yaw=240 tilt=61.189
+call lg_box x=-9.45 y=4 z=-2.53 w=.2 h=.2 d=2.401 al=white yaw=255 tilt=60.343
+call lg_box x=-7.71 y=5 z=-4.45 w=4.869 h=.14 d=.16 al=white yaw=240
+call lg_box x=-6.88 y=5.95 z=-3.98 w=4.26 h=.07 d=2.687 al=glass yaw=240 tilt=45
+call lg_box x=-7.95 y=5.95 z=-2.13 w=.2 h=.2 d=2.835 al=white yaw=255 tilt=44.007
+call lg_box x=-6.06 y=6.9 z=-3.5 w=3.851 h=.14 d=.16 al=white yaw=240
+call lg_box x=-5.02 y=7.55 z=-2.9 w=3.108 h=.07 d=2.729 al=glass yaw=240 tilt=28.443
+call lg_box x=-5.8 y=7.55 z=-1.55 w=.2 h=.2 d=2.904 al=white yaw=255 tilt=27.619
+call lg_box x=-3.98 y=8.2 z=-2.3 w=2.565 h=.14 d=.16 al=white yaw=240
+call lg_box x=-2.94 y=8.6 z=-1.7 w=1.822 h=.07 d=2.53 al=glass yaw=240 tilt=18.435
+call lg_box x=-3.4 y=8.6 z=-0.91 w=.2 h=.2 d=2.71 al=white yaw=255 tilt=17.847
+call lg_box x=-1.91 y=9 z=-1.1 w=1.279 h=.14 d=.16 al=white yaw=240
+call lg_box x=-10.1 y=1.5 z=0 w=5.413 h=3 d=.08 al=glass yaw=270
+call lg_box x=-10.1 y=0 z=0 w=5.613 h=.5 d=.4 al=stonebase yaw=270
+call lg_box x=-10.1 y=1.5 z=2.71 w=.2 h=.2 d=3.107 al=white yaw=285 tilt=86.052
+call lg_box x=-10 y=3 z=0 w=5.459 h=.14 d=.16 al=white yaw=270
+call lg_box x=-9.45 y=4 z=0 w=5.064 h=.07 d=2.283 al=glass yaw=270 tilt=61.189
+call lg_box x=-9.45 y=4 z=2.53 w=.2 h=.2 d=2.401 al=white yaw=285 tilt=60.343
+call lg_box x=-8.9 y=5 z=0 w=4.869 h=.14 d=.16 al=white yaw=270
+call lg_box x=-7.95 y=5.95 z=0 w=4.26 h=.07 d=2.687 al=glass yaw=270 tilt=45
+call lg_box x=-7.95 y=5.95 z=2.13 w=.2 h=.2 d=2.835 al=white yaw=285 tilt=44.007
+call lg_box x=-7 y=6.9 z=0 w=3.851 h=.14 d=.16 al=white yaw=270
+call lg_box x=-5.8 y=7.55 z=0 w=3.108 h=.07 d=2.729 al=glass yaw=270 tilt=28.443
+call lg_box x=-5.8 y=7.55 z=1.55 w=.2 h=.2 d=2.904 al=white yaw=285 tilt=27.619
+call lg_box x=-4.6 y=8.2 z=0 w=2.565 h=.14 d=.16 al=white yaw=270
+call lg_box x=-3.4 y=8.6 z=0 w=1.822 h=.07 d=2.53 al=glass yaw=270 tilt=18.435
+call lg_box x=-3.4 y=8.6 z=0.91 w=.2 h=.2 d=2.71 al=white yaw=285 tilt=17.847
+call lg_box x=-2.2 y=9 z=0 w=1.279 h=.14 d=.16 al=white yaw=270
+call lg_box x=-8.75 y=1.5 z=5.05 w=5.413 h=3 d=.08 al=glass yaw=300
+call lg_box x=-8.75 y=0 z=5.05 w=5.613 h=.5 d=.4 al=stonebase yaw=300
+call lg_box x=-7.39 y=1.5 z=7.39 w=.2 h=.2 d=3.107 al=white yaw=315 tilt=86.052
+call lg_box x=-8.66 y=3 z=5 w=5.459 h=.14 d=.16 al=white yaw=300
+call lg_box x=-8.18 y=4 z=4.73 w=5.064 h=.07 d=2.283 al=glass yaw=300 tilt=61.189
+call lg_box x=-6.92 y=4 z=6.92 w=.2 h=.2 d=2.401 al=white yaw=315 tilt=60.343
+call lg_box x=-7.71 y=5 z=4.45 w=4.869 h=.14 d=.16 al=white yaw=300
+call lg_box x=-6.88 y=5.95 z=3.98 w=4.26 h=.07 d=2.687 al=glass yaw=300 tilt=45
+call lg_box x=-5.82 y=5.95 z=5.82 w=.2 h=.2 d=2.835 al=white yaw=315 tilt=44.007
+call lg_box x=-6.06 y=6.9 z=3.5 w=3.851 h=.14 d=.16 al=white yaw=300
+call lg_box x=-5.02 y=7.55 z=2.9 w=3.108 h=.07 d=2.729 al=glass yaw=300 tilt=28.443
+call lg_box x=-4.25 y=7.55 z=4.25 w=.2 h=.2 d=2.904 al=white yaw=315 tilt=27.619
+call lg_box x=-3.98 y=8.2 z=2.3 w=2.565 h=.14 d=.16 al=white yaw=300
+call lg_box x=-2.94 y=8.6 z=1.7 w=1.822 h=.07 d=2.53 al=glass yaw=300 tilt=18.435
+call lg_box x=-2.49 y=8.6 z=2.49 w=.2 h=.2 d=2.71 al=white yaw=315 tilt=17.847
+call lg_box x=-1.91 y=9 z=1.1 w=1.279 h=.14 d=.16 al=white yaw=300
+call lg_box x=-5.05 y=1.5 z=8.75 w=5.413 h=3 d=.08 al=glass yaw=330
+call lg_box x=-5.05 y=0 z=8.75 w=5.613 h=.5 d=.4 al=stonebase yaw=330
+call lg_box x=-2.71 y=1.5 z=10.1 w=.2 h=.2 d=3.107 al=white yaw=345 tilt=86.052
+call lg_box x=-5 y=3 z=8.66 w=5.459 h=.14 d=.16 al=white yaw=330
+call lg_box x=-4.73 y=4 z=8.18 w=5.064 h=.07 d=2.283 al=glass yaw=330 tilt=61.189
+call lg_box x=-2.53 y=4 z=9.45 w=.2 h=.2 d=2.401 al=white yaw=345 tilt=60.343
+call lg_box x=-4.45 y=5 z=7.71 w=4.869 h=.14 d=.16 al=white yaw=330
+call lg_box x=-3.98 y=5.95 z=6.88 w=4.26 h=.07 d=2.687 al=glass yaw=330 tilt=45
+call lg_box x=-2.13 y=5.95 z=7.95 w=.2 h=.2 d=2.835 al=white yaw=345 tilt=44.007
+call lg_box x=-3.5 y=6.9 z=6.06 w=3.851 h=.14 d=.16 al=white yaw=330
+call lg_box x=-2.9 y=7.55 z=5.02 w=3.108 h=.07 d=2.729 al=glass yaw=330 tilt=28.443
+call lg_box x=-1.55 y=7.55 z=5.8 w=.2 h=.2 d=2.904 al=white yaw=345 tilt=27.619
+call lg_box x=-2.3 y=8.2 z=3.98 w=2.565 h=.14 d=.16 al=white yaw=330
+call lg_box x=-1.7 y=8.6 z=2.94 w=1.822 h=.07 d=2.53 al=glass yaw=330 tilt=18.435
+call lg_box x=-0.91 y=8.6 z=3.4 w=.2 h=.2 d=2.71 al=white yaw=345 tilt=17.847
+call lg_box x=-1.1 y=9 z=1.91 w=1.279 h=.14 d=.16 al=white yaw=330
+call lg_disc x=0 y=9.05 z=0 d=4.7 t=0.14 al=white tilt=0 yaw=0
+call lg_disc x=0 y=9.3 z=0 d=1.4 t=0.5 al=gold tilt=0 yaw=0
+place Banana_Bush_1 - at -6.2 3 y=0.12 yaw=0 scale=.9
+place Banana_Bush_2 - at -4.2 5.6 y=0.12 yaw=51 scale=.9
+place Banana_Bush_3 - at -1 6.8 y=0.12 yaw=102 scale=.9
+place Banana_Bush_1 - at 2.4 6.4 y=0.12 yaw=153 scale=.9
+place Banana_Bush_2 - at 5.2 4.6 y=0.12 yaw=204 scale=.9
+place Banana_Bush_3 - at 6.6 1.4 y=0.12 yaw=255 scale=.9
+place Banana_Bush_1 - at 5.8 -4 y=0.12 yaw=306 scale=.9
+place Placeable_Cropplot_Medium - at -3.6 2.6 y=0.12 yaw=0
+place Pickup_Landmark_BerryBush - at -3.6 2.6 y=0.62 yaw=0 scale=.45
+place Placeable_Cropplot_Medium - at -1.4 3.6 y=0.12 yaw=0
+place Pickup_Landmark_BerryBush - at -1.4 3.6 y=0.62 yaw=90 scale=.45
+place Placeable_Cropplot_Medium - at 1.2 3.6 y=0.12 yaw=0
+place Pickup_Landmark_BerryBush - at 1.2 3.6 y=0.62 yaw=180 scale=.45
+place Placeable_Cropplot_Medium - at 3.6 2.4 y=0.12 yaw=0
+place Pickup_Landmark_BerryBush - at 3.6 2.4 y=0.62 yaw=270 scale=.45
+place Flowerpot_01 - at -7.4 -1.4 y=0.12 yaw=0 scale=1.5
+place Flowerpot_02 - at -7.2 -3.4 y=0.12 yaw=80 scale=1.5
+place Flowerpot_03 - at 7.4 -1.2 y=0.12 yaw=160 scale=1.5
+place Flowerpot_01 - at 3.2 -7.6 y=0.12 yaw=240 scale=1.5
+place TangaroaBench - at 4.6 -1.6 y=0.12 yaw=250
+place Loot_Chest domebox at 3.2 -5.4 y=0.12 yaw=200 sit
+place Loot_Crate fruitbox at 6.2 -1 y=0.12 yaw=60
+place Note_Board watched at -2.8 -4.6 y=0.12 yaw=30
+push at -4.6 0.6 y=.12 yaw=240
+call lg_box x=0 y=1.05 z=0 w=1.5 h=2.1 d=0.6 al=woodd
+call lg_box x=0 y=1.45 z=-0.32 w=1.36 h=1.1 d=0.04 al=cardw
+call lg_box x=0 y=1.475 z=-0.355 w=0.4 h=0.55 d=0.03 al=dayleaf
+call lg_box x=0 y=1.46 z=-0.38 w=0.06 h=0.32 d=0.02 al=dayone
+call lg_box x=0 y=2.15 z=-0.01 w=1.6 h=0.1 d=0.7 al=gold
+pop
+place Story_Light lm_dome at 0 0 y=6 yaw=0
+place Story_Light lm_dome at -4 -4 y=3 yaw=0
+pop
+prop domebar obj.name=domebar
+prop domebar col.mode=box
+prop domebar beh.use=Lift the bar and open the door
+prop domebar on.use=hide|domebar\nhide|domedoor\nsignal||domeopen\nsound||event:/crafting/zipline_place\nmessage||The bar is on the INSIDE. Cold air comes in, and the whole harbour lies below you with its windows lit.
+prop domedoor obj.name=domedoor
+prop dayone obj.name=dayleaf
+prop dayone col.mode=none
+prop dayleaf obj.name=dayleaf
+prop dayleaf col.mode=box
+prop dayleaf beh.use=Take the leaf out of the cabinet
+prop dayleaf if.use=state|Marvello Looking Up|shown\n!signal|gotday
+prop dayleaf on.use=hide|dayleaf\nsignal||gotday\ngive||story:lgday*1\nhide|Marvello Looking Up\nshow|Marvello in the Dome\nsound||event:/raft/door/drawer_close\nmessage||JANUARY 14. One leaf of a calendar, worn soft as cloth. Behind you the magician is still looking at the sky.
+prop dayleaf else.use=message||JANUARY 14, behind a glass no thicker than a breath. Your hand is not half way there when you feel it: HE IS WATCHING YOUR HANDS.
+push at 0 0 h=0
+place Zone_Trigger domesay at 30 18 y=23 yaw=0
+prop domesay obj.name=domesay
+prop domesay zone.id=dome
+prop domesay zone.radius=2.2
+prop domesay on.enter=message||Banana leaves. Strawberries. Glass overhead, and snow on the far side of it. So this is where one man in Yesterday keeps his summer.
+place Zone_Atmosphere domeair at 30 22 y=24 yaw=0
+prop domeair zone.radius=9
+prop domeair atmo.fog=#f2ffe0
+prop domeair atmo.fogAmount=0.1
+prop domeair atmo.light=#ffe9a8
+prop domeair atmo.lightAmount=0.6
+prop domeair atmo.particles=fireflies
+pop
+# --- the terrace: the rockets, the lending box, the line to the clock tower ------------------------------------------------
+push at 23 11.4 h=22 yaw=30
+call lg_box x=0 y=-0.23 z=-0.8 w=6.8 h=0.74 d=4.8 al=stonebase
+call lg_box x=-1.6 y=0.64 z=-3.2 w=3.68 h=0.08 d=0.08 al=white
+call lg_box x=-1.6 y=1.14 z=-3.2 w=3.68 h=0.08 d=0.08 al=white
+call lg_box x=-3.4 y=0.65 z=-3.2 w=0.1 h=1.06 d=0.1 al=white
+call lg_box x=-1.6 y=0.65 z=-3.2 w=0.1 h=1.06 d=0.1 al=white
+call lg_box x=0.2 y=0.65 z=-3.2 w=0.1 h=1.06 d=0.1 al=white
+call lg_box x=2.2 y=0.32 z=-2.25 w=1.2 h=0.36 d=0.7 al=woodd
+place Placeable_Firework rocket at 1.85 -2.25 y=0.5 yaw=0
+place Placeable_Firework rocket at 2.2 -2.25 y=0.5 yaw=40
+place Placeable_Firework rocket at 2.55 -2.25 y=0.5 yaw=80
+pop
+place Note_Sign rocketnote at 23.8 7.8 ground yaw=20 sit
+push at 0 0 h=0
+place Loot_Chest lendbox at 19.4 12.2 y=22.2 yaw=60 sit
+call lg_box x=18.75 y=22.6 z=7 w=0.3 h=3.2 d=2 al=woodd
+call lg_box x=19.03 y=22.49 z=7 w=0.3 h=2.98 d=2 al=woodd
+call lg_box x=19.31 y=22.38 z=7 w=0.3 h=2.76 d=2 al=woodd
+call lg_box x=19.59 y=22.27 z=7 w=0.3 h=2.54 d=2 al=woodd
+call lg_box x=19.87 y=22.16 z=7 w=0.3 h=2.32 d=2 al=woodd
+call lg_box x=20.15 y=22.05 z=7 w=0.3 h=2.1 d=2 al=woodd
+call lg_box x=20.43 y=21.94 z=7 w=0.3 h=1.88 d=2 al=woodd
+call lg_box x=20.71 y=21.83 z=7 w=0.3 h=1.66 d=2 al=woodd
+call lg_box x=20.99 y=21.72 z=7 w=0.3 h=1.44 d=2 al=woodd
+call lg_box x=21.27 y=21.61 z=7 w=0.3 h=1.22 d=2 al=woodd
+call lg_box x=17.75 y=22.2 z=7 w=2.3 h=4 d=2.2 al=woodl
+call lg_box x=17.75 y=24.7 z=8 w=2.18 h=0.08 d=0.08 al=white
+call lg_box x=17.75 y=25.2 z=8 w=2.18 h=0.08 d=0.08 al=white
+call lg_box x=16.7 y=24.71 z=8 w=0.1 h=1.06 d=0.1 al=white
+call lg_box x=18.8 y=24.71 z=8 w=0.1 h=1.06 d=0.1 al=white
+pop
+place ZiplinePath_Landmark towerline at 17.6 7 h=24.2
+zipfrom towerline 17.6 7 h=24.2
+zipto towerline -2.6 -15.5 h=16.5
+prop towerline obj.name=towerline
+prop towerline zip.slack=-0.692
+push at 14 0 h=44 yaw=-50
+call lg_box x=0 y=2.6 z=0 w=.2 h=2.8 d=.2 roll=0 al=fx0
+call lg_box x=1.76 y=4.25 z=0 w=.36 h=.36 d=.36 roll=45 al=fx0
+call lg_box x=1.838 y=1.838 z=0 w=.2 h=2.8 d=.2 roll=-45 al=fx0
+call lg_box x=4.25 y=1.76 z=0 w=.36 h=.36 d=.36 roll=45 al=fx0
+call lg_box x=2.6 y=0 z=0 w=.2 h=2.8 d=.2 roll=-90 al=fx0
+call lg_box x=4.25 y=-1.76 z=0 w=.36 h=.36 d=.36 roll=45 al=fx0
+call lg_box x=1.838 y=-1.838 z=0 w=.2 h=2.8 d=.2 roll=-135 al=fx0
+call lg_box x=1.76 y=-4.25 z=0 w=.36 h=.36 d=.36 roll=45 al=fx0
+call lg_box x=0 y=-2.6 z=0 w=.2 h=2.8 d=.2 roll=-180 al=fx0
+call lg_box x=-1.76 y=-4.25 z=0 w=.36 h=.36 d=.36 roll=45 al=fx0
+call lg_box x=-1.838 y=-1.838 z=0 w=.2 h=2.8 d=.2 roll=-225 al=fx0
+call lg_box x=-4.25 y=-1.76 z=0 w=.36 h=.36 d=.36 roll=45 al=fx0
+call lg_box x=-2.6 y=0 z=0 w=.2 h=2.8 d=.2 roll=-270 al=fx0
+call lg_box x=-4.25 y=1.76 z=0 w=.36 h=.36 d=.36 roll=45 al=fx0
+call lg_box x=-1.838 y=1.838 z=0 w=.2 h=2.8 d=.2 roll=-315 al=fx0
+call lg_box x=-1.76 y=4.25 z=0 w=.36 h=.36 d=.36 roll=45 al=fx0
+pop
+prop fx0 obj.name=fx0
+prop fx0 beh.hidden=1
+prop fx0 col.mode=none
+prop fx0 tint.color=#ff5a40
+prop fx0 tint.amount=1
+prop fx0 skin=glow
+push at 24 -4 h=48 yaw=-25
+call lg_box x=0 y=2.6 z=0 w=.2 h=2.8 d=.2 roll=0 al=fx1
+call lg_box x=1.76 y=4.25 z=0 w=.36 h=.36 d=.36 roll=45 al=fx1
+call lg_box x=1.838 y=1.838 z=0 w=.2 h=2.8 d=.2 roll=-45 al=fx1
+call lg_box x=4.25 y=1.76 z=0 w=.36 h=.36 d=.36 roll=45 al=fx1
+call lg_box x=2.6 y=0 z=0 w=.2 h=2.8 d=.2 roll=-90 al=fx1
+call lg_box x=4.25 y=-1.76 z=0 w=.36 h=.36 d=.36 roll=45 al=fx1
+call lg_box x=1.838 y=-1.838 z=0 w=.2 h=2.8 d=.2 roll=-135 al=fx1
+call lg_box x=1.76 y=-4.25 z=0 w=.36 h=.36 d=.36 roll=45 al=fx1
+call lg_box x=0 y=-2.6 z=0 w=.2 h=2.8 d=.2 roll=-180 al=fx1
+call lg_box x=-1.76 y=-4.25 z=0 w=.36 h=.36 d=.36 roll=45 al=fx1
+call lg_box x=-1.838 y=-1.838 z=0 w=.2 h=2.8 d=.2 roll=-225 al=fx1
+call lg_box x=-4.25 y=-1.76 z=0 w=.36 h=.36 d=.36 roll=45 al=fx1
+call lg_box x=-2.6 y=0 z=0 w=.2 h=2.8 d=.2 roll=-270 al=fx1
+call lg_box x=-4.25 y=1.76 z=0 w=.36 h=.36 d=.36 roll=45 al=fx1
+call lg_box x=-1.838 y=1.838 z=0 w=.2 h=2.8 d=.2 roll=-315 al=fx1
+call lg_box x=-1.76 y=4.25 z=0 w=.36 h=.36 d=.36 roll=45 al=fx1
+pop
+prop fx1 obj.name=fx1
+prop fx1 beh.hidden=1
+prop fx1 col.mode=none
+prop fx1 tint.color=#ffd24a
+prop fx1 tint.amount=1
+prop fx1 skin=glow
+push at 8 8 h=50 yaw=0
+call lg_box x=0 y=2.6 z=0 w=.2 h=2.8 d=.2 roll=0 al=fx2
+call lg_box x=1.76 y=4.25 z=0 w=.36 h=.36 d=.36 roll=45 al=fx2
+call lg_box x=1.838 y=1.838 z=0 w=.2 h=2.8 d=.2 roll=-45 al=fx2
+call lg_box x=4.25 y=1.76 z=0 w=.36 h=.36 d=.36 roll=45 al=fx2
+call lg_box x=2.6 y=0 z=0 w=.2 h=2.8 d=.2 roll=-90 al=fx2
+call lg_box x=4.25 y=-1.76 z=0 w=.36 h=.36 d=.36 roll=45 al=fx2
+call lg_box x=1.838 y=-1.838 z=0 w=.2 h=2.8 d=.2 roll=-135 al=fx2
+call lg_box x=1.76 y=-4.25 z=0 w=.36 h=.36 d=.36 roll=45 al=fx2
+call lg_box x=0 y=-2.6 z=0 w=.2 h=2.8 d=.2 roll=-180 al=fx2
+call lg_box x=-1.76 y=-4.25 z=0 w=.36 h=.36 d=.36 roll=45 al=fx2
+call lg_box x=-1.838 y=-1.838 z=0 w=.2 h=2.8 d=.2 roll=-225 al=fx2
+call lg_box x=-4.25 y=-1.76 z=0 w=.36 h=.36 d=.36 roll=45 al=fx2
+call lg_box x=-2.6 y=0 z=0 w=.2 h=2.8 d=.2 roll=-270 al=fx2
+call lg_box x=-4.25 y=1.76 z=0 w=.36 h=.36 d=.36 roll=45 al=fx2
+call lg_box x=-1.838 y=1.838 z=0 w=.2 h=2.8 d=.2 roll=-315 al=fx2
+call lg_box x=-1.76 y=4.25 z=0 w=.36 h=.36 d=.36 roll=45 al=fx2
+pop
+prop fx2 obj.name=fx2
+prop fx2 beh.hidden=1
+prop fx2 col.mode=none
+prop fx2 tint.color=#8ee06a
+prop fx2 tint.amount=1
+prop fx2 skin=glow
+push at 20 -12 h=43 yaw=25
+call lg_box x=0 y=2.6 z=0 w=.2 h=2.8 d=.2 roll=0 al=fx3
+call lg_box x=1.76 y=4.25 z=0 w=.36 h=.36 d=.36 roll=45 al=fx3
+call lg_box x=1.838 y=1.838 z=0 w=.2 h=2.8 d=.2 roll=-45 al=fx3
+call lg_box x=4.25 y=1.76 z=0 w=.36 h=.36 d=.36 roll=45 al=fx3
+call lg_box x=2.6 y=0 z=0 w=.2 h=2.8 d=.2 roll=-90 al=fx3
+call lg_box x=4.25 y=-1.76 z=0 w=.36 h=.36 d=.36 roll=45 al=fx3
+call lg_box x=1.838 y=-1.838 z=0 w=.2 h=2.8 d=.2 roll=-135 al=fx3
+call lg_box x=1.76 y=-4.25 z=0 w=.36 h=.36 d=.36 roll=45 al=fx3
+call lg_box x=0 y=-2.6 z=0 w=.2 h=2.8 d=.2 roll=-180 al=fx3
+call lg_box x=-1.76 y=-4.25 z=0 w=.36 h=.36 d=.36 roll=45 al=fx3
+call lg_box x=-1.838 y=-1.838 z=0 w=.2 h=2.8 d=.2 roll=-225 al=fx3
+call lg_box x=-4.25 y=-1.76 z=0 w=.36 h=.36 d=.36 roll=45 al=fx3
+call lg_box x=-2.6 y=0 z=0 w=.2 h=2.8 d=.2 roll=-270 al=fx3
+call lg_box x=-4.25 y=1.76 z=0 w=.36 h=.36 d=.36 roll=45 al=fx3
+call lg_box x=-1.838 y=1.838 z=0 w=.2 h=2.8 d=.2 roll=-315 al=fx3
+call lg_box x=-1.76 y=4.25 z=0 w=.36 h=.36 d=.36 roll=45 al=fx3
+pop
+prop fx3 obj.name=fx3
+prop fx3 beh.hidden=1
+prop fx3 col.mode=none
+prop fx3 tint.color=#7ab8ff
+prop fx3 tint.amount=1
+prop fx3 skin=glow
+push at 16 0 h=52 yaw=50
+call lg_box x=0 y=2.6 z=0 w=.2 h=2.8 d=.2 roll=0 al=fx4
+call lg_box x=1.76 y=4.25 z=0 w=.36 h=.36 d=.36 roll=45 al=fx4
+call lg_box x=1.838 y=1.838 z=0 w=.2 h=2.8 d=.2 roll=-45 al=fx4
+call lg_box x=4.25 y=1.76 z=0 w=.36 h=.36 d=.36 roll=45 al=fx4
+call lg_box x=2.6 y=0 z=0 w=.2 h=2.8 d=.2 roll=-90 al=fx4
+call lg_box x=4.25 y=-1.76 z=0 w=.36 h=.36 d=.36 roll=45 al=fx4
+call lg_box x=1.838 y=-1.838 z=0 w=.2 h=2.8 d=.2 roll=-135 al=fx4
+call lg_box x=1.76 y=-4.25 z=0 w=.36 h=.36 d=.36 roll=45 al=fx4
+call lg_box x=0 y=-2.6 z=0 w=.2 h=2.8 d=.2 roll=-180 al=fx4
+call lg_box x=-1.76 y=-4.25 z=0 w=.36 h=.36 d=.36 roll=45 al=fx4
+call lg_box x=-1.838 y=-1.838 z=0 w=.2 h=2.8 d=.2 roll=-225 al=fx4
+call lg_box x=-4.25 y=-1.76 z=0 w=.36 h=.36 d=.36 roll=45 al=fx4
+call lg_box x=-2.6 y=0 z=0 w=.2 h=2.8 d=.2 roll=-270 al=fx4
+call lg_box x=-4.25 y=1.76 z=0 w=.36 h=.36 d=.36 roll=45 al=fx4
+call lg_box x=-1.838 y=1.838 z=0 w=.2 h=2.8 d=.2 roll=-315 al=fx4
+call lg_box x=-1.76 y=4.25 z=0 w=.36 h=.36 d=.36 roll=45 al=fx4
+pop
+prop fx4 obj.name=fx4
+prop fx4 beh.hidden=1
+prop fx4 col.mode=none
+prop fx4 tint.color=#ffffff
+prop fx4 tint.amount=1
+prop fx4 skin=glow
+prop rocket obj.name=rocket
+prop rocket col.mode=box
+prop rocket beh.use=Light a rocket
+prop rocket if.use=state|Marvello in the Dome|shown\n!signal|gotday
+prop rocket on.use=hide|Marvello in the Dome\nshow|Marvello Looking Up\nsignal||rocketup\nmessage||Behind the glass, for the first time, the man at the cabinet is not looking at your hands. He is looking UP. Quick!\nsound||event:/weapons/firework/launch\nwait|0.7\nshow|fx0\nsound||event:/weapons/firework/explode\nwait|0.7\nsound||event:/weapons/firework/launch\nwait|0.7\nshow|fx1\nsound||event:/weapons/firework/explode\nhide|fx0\nwait|0.7\nsound||event:/weapons/firework/launch\nwait|0.7\nshow|fx2\nsound||event:/weapons/firework/explode\nhide|fx1\nwait|0.7\nsound||event:/weapons/firework/launch\nwait|0.7\nshow|fx3\nsound||event:/weapons/firework/explode\nhide|fx2\nwait|0.7\nsound||event:/weapons/firework/launch\nwait|0.7\nshow|fx4\nsound||event:/weapons/firework/explode\nhide|fx3\nwait|0.7\nwait|1.5\nhide|fx4
+prop rocket else.use=message||A rocket is a thing to look at. At the moment there is nobody in the dome who needs something else to look at.
+# --- the third morning: what Wren left behind ------------------------------------------------------------------------------
+place Note_Sign smallhand at 4.2 -31.4 ground yaw=150
+prop smallhand obj.name=wrenstuff
+prop smallhand beh.hidden=1
+push at 0 0 h=0
+call lg_box x=5 y=4.035 z=-32.34 w=0.2 h=0.11 d=0.28 al=foot
+call lg_box x=4.81 y=4.035 z=-33.44 w=0.2 h=0.11 d=0.28 al=foot
+call lg_box x=4.86 y=4.035 z=-34.54 w=0.2 h=0.11 d=0.28 al=foot
+call lg_box x=4.67 y=4.035 z=-35.64 w=0.2 h=0.11 d=0.28 al=foot
+call lg_box x=4.72 y=4.035 z=-36.74 w=0.2 h=0.11 d=0.28 al=foot
+call lg_box x=4.53 y=4.035 z=-37.84 w=0.2 h=0.11 d=0.28 al=foot
+call lg_box x=4.58 y=4.035 z=-38.94 w=0.2 h=0.11 d=0.28 al=foot
+call lg_box x=4.39 y=4.035 z=-40.04 w=0.2 h=0.11 d=0.28 al=foot
+call lg_box x=4.44 y=4.035 z=-41.14 w=0.2 h=0.11 d=0.28 al=foot
+prop foot obj.name=wrenstuff
+prop foot beh.hidden=1
+prop foot col.mode=none
+pop
+# --- the happy night -------------------------------------------------------------------------------------------------------
+push at 0 0 h=0
+call lg_box x=0 y=7.02 z=-26.8 w=0.24 h=0.24 d=0.24 al=hapr
+call lg_box x=1.8 y=7.2 z=-27.282 w=3.727 h=0.05 d=0.05 al=hapcord yaw=15 roll=0
+call lg_box x=3.6 y=7.02 z=-27.765 w=0.24 h=0.24 d=0.24 al=hapy
+call lg_box x=4.918 y=7.2 z=-29.082 w=3.727 h=0.05 d=0.05 al=hapcord yaw=45 roll=0
+call lg_box x=7.2 y=7.02 z=-34 w=0.24 h=0.24 d=0.24 al=hapr
+call lg_box x=6.718 y=7.2 z=-35.8 w=3.727 h=0.05 d=0.05 al=hapcord yaw=105 roll=0
+call lg_box x=6.235 y=7.02 z=-37.6 w=0.24 h=0.24 d=0.24 al=hapy
+call lg_box x=4.918 y=7.2 z=-38.918 w=3.727 h=0.05 d=0.05 al=hapcord yaw=135 roll=0
+call lg_box x=3.6 y=7.02 z=-40.235 w=0.24 h=0.24 d=0.24 al=hapg
+call lg_box x=1.8 y=7.2 z=-40.718 w=3.727 h=0.05 d=0.05 al=hapcord yaw=165 roll=0
+call lg_box x=0 y=7.02 z=-41.2 w=0.24 h=0.24 d=0.24 al=hapr
+call lg_box x=-1.8 y=7.2 z=-40.718 w=3.727 h=0.05 d=0.05 al=hapcord yaw=-165 roll=0
+call lg_box x=-3.6 y=7.02 z=-40.235 w=0.24 h=0.24 d=0.24 al=hapy
+call lg_box x=-4.918 y=7.2 z=-38.918 w=3.727 h=0.05 d=0.05 al=hapcord yaw=-135 roll=0
+call lg_box x=-6.235 y=7.02 z=-37.6 w=0.24 h=0.24 d=0.24 al=hapg
+call lg_box x=-6.718 y=7.2 z=-35.8 w=3.727 h=0.05 d=0.05 al=hapcord yaw=-105 roll=0
+call lg_box x=-7.2 y=7.02 z=-34 w=0.24 h=0.24 d=0.24 al=hapr
+call lg_box x=-6.718 y=7.2 z=-32.2 w=3.727 h=0.05 d=0.05 al=hapcord yaw=-75 roll=0
+call lg_box x=-6.235 y=7.02 z=-30.4 w=0.24 h=0.24 d=0.24 al=hapy
+call lg_box x=-4.918 y=7.2 z=-29.082 w=3.727 h=0.05 d=0.05 al=hapcord yaw=-45 roll=0
+call lg_box x=-3.6 y=7.02 z=-27.765 w=0.24 h=0.24 d=0.24 al=hapg
+call lg_box x=-1.8 y=7.2 z=-27.282 w=3.727 h=0.05 d=0.05 al=hapcord yaw=-15 roll=0
+prop hapr obj.name=happylight
+prop hapr beh.hidden=1
+prop hapr col.mode=none
+prop hapy obj.name=happylight
+prop hapy beh.hidden=1
+prop hapy col.mode=none
+prop hapg obj.name=happylight
+prop hapg beh.hidden=1
+prop hapg col.mode=none
+prop hapcord obj.name=happylight
+prop hapcord beh.hidden=1
+prop hapcord col.mode=none
+place Story_Light haplamp at -5 -38 y=7.2 yaw=0
+place Story_Light haplamp at 5 -38 y=7.2 yaw=0
+place Story_Light haplamp at -5 -30 y=7.2 yaw=0
+place Story_Light haplamp at 1.5 -27.5 y=7.2 yaw=0
+prop haplamp obj.name=happylight
+prop haplamp beh.hidden=1
+prop haplamp light.group=happy
+prop haplamp light.on=1
+place Zone_Sound hapmusic at 0 -34 y=7 yaw=0
+prop hapmusic obj.name=happymusic
+prop hapmusic beh.hidden=1
+prop hapmusic sound.event=event:/raft/radio/cassette/cassette03
+prop hapmusic sound.volume=0.8
+pop
+# --- the fifteenth ---------------------------------------------------------------------------------------------------------
+push at -6 -27 ground
+call lg_box x=0 y=0.78 z=0 w=2.6 h=0.08 d=1 al=tmcloth
+call lg_box x=-1.1 y=0.37 z=0 w=0.12 h=0.74 d=0.8 al=tmwood
+call lg_box x=1.1 y=0.37 z=0 w=0.12 h=0.74 d=0.8 al=tmwood
+call lg_box x=-0.825 y=0.92 z=0.01 w=0.35 h=0.2 d=0.26 al=tmbread
+call lg_box x=-0.275 y=0.92 z=0.01 w=0.35 h=0.2 d=0.26 al=tmbread
+call lg_box x=0.275 y=0.92 z=0.01 w=0.35 h=0.2 d=0.26 al=tmbread
+call lg_box x=0.825 y=0.92 z=0.01 w=0.35 h=0.2 d=0.26 al=tmbread
+pop
+push at 0 0 h=0
+call lg_disc x=-3 y=4.03 z=-44 d=2.6 t=0.05 al=tmpud tilt=0 yaw=0
+call lg_disc x=6 y=4.03 z=-41 d=3.2 t=0.05 al=tmpud tilt=0 yaw=0
+call lg_disc x=-9 y=4.03 z=-25 d=2.2 t=0.05 al=tmpud tilt=0 yaw=0
+call lg_disc x=4 y=4.03 z=-60 d=3 t=0.05 al=tmpud tilt=0 yaw=0
+call lg_disc x=-2 y=4.03 z=-70 d=2.4 t=0.05 al=tmpud tilt=0 yaw=0
+prop tmcloth obj.name=tmgold
+prop tmcloth beh.hidden=1
+prop tmcloth col.mode=none
+prop tmwood obj.name=tmgold
+prop tmwood beh.hidden=1
+prop tmwood col.mode=none
+prop tmbread obj.name=tmgold
+prop tmbread beh.hidden=1
+prop tmbread col.mode=none
+prop tmpud obj.name=tmgold
+prop tmpud beh.hidden=1
+prop tmpud col.mode=none
+pop
+# --- the people of Yesterday -----------------------------------------------------------------------------------------------
+place Story_Islander mv1 at 2.7 -93.2 ground yaw=180
+prop mv1 obj.name=The Great Marvello
+prop mv1 islander.character=Johnny
+prop mv1 islander.pose=stand
+prop mv1 talk.text="Good morning! You are new. I like that. Do you know how long it is since I had somebody NEW?" He counts on his fingers, gets to nineteen and puts his hand in his pocket.\n---\n"The Great Marvello. A man of doors, cards and small surprises. This is the Harbour of Yesterday, and today is the fourteenth of January. It usually is."\n---\n"Something to warm up on. Take the TOP CARD there, it is blank. Lay it in the fountain on the square. Then pull the BELL ROPE by the clock tower, and go on pulling until it is night. What comes out of the ice is your card. It has not failed once."\n> How does it work?\n> What is the bell?
+place Story_Islander mv2 at -9.6 -30.2 ground yaw=60
+prop mv2 obj.name=Marvello at Night
+prop mv2 islander.character=Johnny
+prop mv2 islander.pose=stand
+prop mv2 talk.text="Your card? Show me. Ah." He looks at the frost drawing a little too long. A tower, a wall, and a line behind the wall. "That is not what it usually draws."\n---\n"Never mind that. Look at them. My audience! One night, the very same night, and still there are THREE COMPLAINTS. The lamplighter never gets his letter. The baker never gets her water. And nobody ever lights the lamp, because the ladder freezes to the ground."\n---\n"Every morning it begins again, so it must all be done in ONE round of the bell. In the MORNING: the ladder, the letter, the water. At NOON: the dough. At NIGHT: the lamp. I have never managed it. I have only got two hands, and people look at them."\n> Why don't they remember?\n> I will try
+place Story_Islander mv3 at -12.4 -37.4 ground yaw=60
+prop mv3 obj.name=Marvello at Dawn
+prop mv3 islander.character=Johnny
+prop mv3 islander.pose=stand
+prop mv3 talk.text=He is sitting quite still on the edge of his own stage. "Last night they were happy. All of them. I saw it. And this morning the ladder was up, and I did not do it, and neither did you."\n---\n"Somebody has been here who does not live in Yesterday. Do you know what that means? It means that it CAN be another day." He does not sound glad.\n---\n"I ought to send you home. I will show you a trick instead, which is how I say the things that I cannot say. LOOK AT THE CARD on the stage. Not at me. Eight seconds, and do not look away."\n> What is behind the wall?\n> Who are you hiding from?
+push at 0 0 h=0
+place Story_Islander mv4 at 27.2 20.6 y=22.2 yaw=130
+prop mv4 obj.name=Marvello in the Dome
+prop mv4 islander.character=Johnny
+prop mv4 islander.pose=stand
+prop mv4 talk.text="You came up the DRAIN. At night. Nobody comes up the drain." He stands in front of a small glass cabinet, and he does not look at your face. He looks at your hands.\n---\n"It is only one day. One leaf of one calendar. I took it very neatly, nobody felt a thing. And as long as I have it, nothing that comes after it has happened."\n---\n"I know every trick there is, and so I always watch the hands. You may go and read the board. It is all there. It will not help you."\n> Let them have tomorrow\n> I will go and read
+place Story_Islander mv5 at 27.2 20.6 y=22.2 yaw=210
+prop mv5 obj.name=Marvello Looking Up
+prop mv5 islander.character=Johnny
+prop mv5 islander.pose=stand
+prop mv5 beh.hidden=1
+prop mv5 talk.text="Oh," says the Great Marvello, to nobody. "Oh, that is GOOD."
+pop
+place Story_Islander mv6 at -11.6 -30.6 ground yaw=90
+prop mv6 obj.name=Marvello Himself
+prop mv6 islander.character=Johnny
+prop mv6 islander.pose=stand
+prop mv6 beh.hidden=1
+prop mv6 talk.text="A rocket," he says. "I have shown people my left hand for forty years so that they would not see my right one, and you did it to me with a ROCKET." And he laughs until he has to sit down.\n---\n"There was a door once that I could not open. I, who can open anything. I stood there with these two hands until somebody led me away. I have opened every other door in the world since then. It does not help, you know. It is always that one."\n---\n"So I thought: if it is never the fifteenth... But they were so tired, weren't they? Nobody ever said so. They only said good morning."\n---\n"There is something for you on my table. It has been there the whole time, right in front of you. That is the only trick there is. Take it to Barnaby. Tell him... No. I will tell him myself. I have got a whole day."\n> Which door?\n> Good morning, Marvello
+prop mv2 beh.hidden=1
+prop mv3 beh.hidden=1
+prop mv4 beh.hidden=1
+push at 0 0 h=0
+place Story_Islander sa1 at -30.2 -54.5 y=11.64 yaw=0
+prop sa1 obj.name=Sanna
+prop sa1 islander.character=Tala
+prop sa1 islander.pose=stand
+prop sa1 talk.text="Good morning! Post? Nothing for you, I'm afraid. I don't know you. DO I know you?"\n---\n"There is one on the counter for Piet. He can't come up here with his back, and I can't come down, the road is all ice. It would be such a short trip on the ROOF LINE, for somebody with a zipline tool and no sense. The lending chest is up there too."\n---\n"His door is frozen shut, so it has to go through the CHIMNEY. And quickly, please. By noon the line is nothing but ice."\n> What is in the letter?\n> I will take it
+pop
+place Story_Islander sa2 at -3.6 -41.4 ground yaw=30
+prop sa2 obj.name=Sanna at Night
+prop sa2 islander.character=Tala
+prop sa2 islander.pose=stand
+prop sa2 beh.hidden=1
+prop sa2 talk.text="I wrote him a letter this morning," Sanna says to the dark lamp. "I have a feeling that I often do. And that he has never said a word about it."\n---\n"Perhaps he did not like it. Perhaps it never came. It is so strange, I can't remember which."\n> Tomorrow, perhaps
+place Story_Islander sa3 at -1.6 -38.6 ground yaw=90
+prop sa3 obj.name=Sanna Dancing
+prop sa3 islander.character=Tala
+prop sa3 islander.pose=stand
+prop sa3 beh.hidden=1
+prop sa3 talk.text="He says YES!" says Sanna. "He says he would have said yes yesterday! Isn't that a funny thing to say?"
+place Story_Islander sa4 at 4 -40.2 ground yaw=200
+prop sa4 obj.name=Sanna Tomorrow
+prop sa4 islander.character=Tala
+prop sa4 islander.pose=stand
+prop sa4 beh.hidden=1
+prop sa4 talk.text="I have got a letter here that I have never written before," says Sanna. "It isn't finished. I don't know how it ENDS. Isn't that wonderful?"\n---\n"A girl came by for her post once. Yellow coat, grown up now I should think. She asked whether there was anything for her from her father. I look every day, I said. I had to say the same the next time, and I did not even know it was the next time."\n> Was there anything?
+place Story_Islander pi1 at 3.2 -27 ground yaw=120
+prop pi1 obj.name=Piet
+prop pi1 islander.character=Shogo
+prop pi1 islander.pose=stand
+prop pi1 talk.text="Morning. That's my ladder there. It fell down in the night, and I can't lift it, on account of my back." He looks at it as one looks at an old enemy.\n---\n"Stand it up against the lamp for me, would you? Now, while the snow is soft. After that it FREEZES to the ground. And then there is no light tonight either."\n> Either?\n> I will do it
+place Story_Islander pi2 at -8.9 -39.4 ground yaw=60
+prop pi2 obj.name=Piet Asleep
+prop pi2 islander.character=Shogo
+prop pi2 islander.pose=sit
+prop pi2 beh.hidden=1
+prop pi2 talk.text=He is asleep on the edge of the bench with his cap over his eyes. "...just the same," he mumbles. "...just exactly the same..."
+place Story_Islander pi3 at 8 -31.4 ground yaw=250
+prop pi3 obj.name=Piet at Night
+prop pi3 islander.character=Shogo
+prop pi3 islander.pose=stand
+prop pi3 beh.hidden=1
+prop pi3 talk.text="Dark," says Piet. "It was dark yesterday as well. I think. Forty years a lamplighter, and I stand here in the dark."\n---\n"LETTERS? No. I never get any. There is somebody I had hoped would write, but you can't go and say such a thing."\n> You could
+place Story_Islander pi4 at 1.4 -38.8 ground yaw=270
+prop pi4 obj.name=Piet Dancing
+prop pi4 islander.character=Shogo
+prop pi4 islander.pose=stand
+prop pi4 beh.hidden=1
+prop pi4 talk.text="My back?" says Piet. "WHAT back?" He has a letter in his breast pocket, and he keeps a hand on it while he dances.
+place Story_Islander pi5 at 6.6 -26.6 ground yaw=180
+prop pi5 obj.name=Piet Tomorrow
+prop pi5 islander.character=Shogo
+prop pi5 islander.pose=stand
+prop pi5 beh.hidden=1
+prop pi5 talk.text="I let the lamp burn," says Piet. "It is broad daylight, I know. I only wanted to see the two of them together."\n---\n"That ladder, by the way. The one morning it was already up when I came. Small footprints, all the way down to the water. I put it down to my age."\n> It was not your age
+push at 0 0 h=0
+place Story_Islander od1 at 13.1 -20.2 y=4.12 yaw=270
+prop od1 obj.name=Oddny
+prop od1 islander.character=Elaine
+prop od1 islander.pose=stand
+prop od1 beh.hidden=1
+prop od1 talk.text="You can smell that the oven is hot, can't you? It is NOON. And what have I got in the trough? FLOUR." She claps her hands, and it snows indoors.\n---\n"I have no water. The well has frozen over, it always has by noon, and in the morning I am asleep, because I get up at three, and so it goes round. If somebody had a jug of WATER from this morning, I would show them a loaf."\n> I have water\n> I will think of something
+pop
+place Story_Islander od2 at 4.6 -36.6 ground yaw=250
+prop od2 obj.name=Oddny at Night
+prop od2 islander.character=Elaine
+prop od2 islander.pose=stand
+prop od2 beh.hidden=1
+prop od2 talk.text="We are having SOUP again," says Oddny. "Without bread. I can hardly bear to look at them."
+place Story_Islander od3 at 0 -29.4 ground yaw=180
+prop od3 obj.name=Oddny Singing
+prop od3 islander.character=Elaine
+prop od3 islander.pose=stand
+prop od3 beh.hidden=1
+prop od3 talk.text=Oddny sings. It is a song with a great many verses, and nobody here has ever got to the last one. Tonight they do.
+place Story_Islander od4 at -6.2 -25.9 ground yaw=180
+prop od4 obj.name=Oddny Tomorrow
+prop od4 islander.character=Elaine
+prop od4 islander.pose=stand
+prop od4 beh.hidden=1
+prop od4 talk.text="This loaf is FROM YESTERDAY," says Oddny, and holds it up like a prize. "Feel it! It is a little hard! I have never had a loaf from yesterday before!"\n---\n"Take one with you. And there is a machine beside the hotel that takes those tokens, if you want something that is not bread."\n> Good morning, Oddny
+# --- round the island: the lookout, the lake, the llamas, the bear, the nest -----------------------------------------------
+place TP_Telescope - at 78 8 ground yaw=60 sit
+place Note_Sign looknote at 74.6 4.4 ground yaw=250 sit
+push at 0 0 h=0
+place Zone_Trigger lookout at 75.5 8 y=10 yaw=0
+prop lookout obj.name=lookout
+prop lookout zone.id=lookout
+prop lookout zone.radius=4
+prop lookout on.enter=message||From here you can see the sea that the harbour faces. Far out there the snow simply stops, in a straight line, like the edge of a carpet. On the other side of it, it is today.
+call lg_disc x=-66 y=3.3 z=24 d=19 t=0.14 al=lakeice tilt=0 yaw=0
+place RT_PlasticBoat - at -67 25 y=3.35 yaw=40 scale=1.5
+place Loot_ChestSmall boatbox at -64.4 26.6 y=3.4 yaw=130 sit
+pop
+place Note_Sign lakenote at -54 16 ground yaw=60 sit
+push at 0 0 h=0
+place TP_IcePillar04_Snow - at -73 19 y=3.3 yaw=-511 scale=1.1
+place TP_IcePillar04_Snow - at -60 31 y=3.3 yaw=-420 scale=0.9
+place TP_IcePillar04_Snow - at -71 31 y=3.3 yaw=-497 scale=1.3
+place TP_IcePillar04_Snow - at -58 17 y=3.3 yaw=-406 scale=0.7
+pop
+place Creature_Llama llama0 at -40 66 ground
+place Creature_Llama llama1 at -46 72 ground
+place Creature_PolarBear bear0 at -70 -50 ground
+place Creature_PolarBear bear1 at -78 36 ground
+push at 0 0 h=0
+place Loot_Chest denbox at -43.8 -62.4 y=4.1 yaw=40 sit
+pop
+place Note_Sign bearnote at -59 -50 ground yaw=220 sit
+push at 0 0 h=0
+place Story_Light lm_den at -46 -61 y=6.4 yaw=0
+place Story_Light lm_den at -57 -56 y=6.4 yaw=0
+pop
+push at 38 -60 ground
+call lg_box x=0 y=0.5 z=0 w=1.25 h=1.025 d=1.25 al=snowman yaw=0
+call lg_box x=0 y=0.5 z=0 w=1.25 h=1.025 d=1.25 al=snowman yaw=45
+call lg_box x=0 y=1.35 z=0 w=0.95 h=0.779 d=0.95 al=snowman yaw=0
+call lg_box x=0 y=1.35 z=0 w=0.95 h=0.779 d=0.95 al=snowman yaw=45
+call lg_box x=0 y=2.05 z=0 w=0.66 h=0.541 d=0.66 al=snowman yaw=0
+call lg_box x=0 y=2.05 z=0 w=0.66 h=0.541 d=0.66 al=snowman yaw=45
+call lg_box x=0 y=1.73 z=0 w=0.8 h=0.14 d=0.8 al=scarf
+call lg_box x=0.21 y=1.35 z=-0.46 w=0.18 h=0.7 d=0.08 al=scarf
+call lg_box x=0 y=2.06 z=-0.55 w=0.1 h=0.08 d=0.4 al=carrot
+call lg_box x=-0.16 y=2.24 z=-0.34 w=0.08 h=0.08 d=0.04 al=black
+call lg_box x=0.16 y=2.24 z=-0.34 w=0.08 h=0.08 d=0.04 al=black
+pop
+place Note_Paper snownote at 39.4 -61.2 ground yaw=30 sit
+place Loot_ChestSmall snowbox at 36.6 -59 ground yaw=80 sit
+place Crate_Big_01 swap0 at -21.6 -25.5 ground yaw=90 sit scale=1.2
+prop swap0 obj.name=swap0
+prop swap0 trade.give=TradeToken*1
+prop swap0 trade.get=TitaniumOre*2
+prop swap0 trade.stock=3
+place Crate_Big_01 swap1 at -21.6 -28.2 ground yaw=90 sit scale=1.2
+prop swap1 obj.name=swap1
+prop swap1 trade.give=Wool*3
+prop swap1 trade.get=TradeToken*2
+prop swap1 trade.stock=3
+# --- music -----------------------------------------------------------------------------------------------------------------
+place Zone_Sound music0 at 0 -90 h=8
+prop music0 obj.name=music0
+prop music0 sound.event=event:/raft/radio/cassette/cassette01
+prop music0 sound.volume=0.35
+place Zone_Sound music1 at 30 22 h=25
+prop music1 obj.name=music1
+prop music1 sound.event=event:/raft/radio/cassette/cassette04
+prop music1 sound.volume=0.4
+# --- loot ------------------------------------------------------------------------------------------------------------------
+place Loot_Crate rc0 at 8.2 -86.6 ground yaw=0 sit
+loot rc0 Plank*6;Rope*4;Nail*6;Scrap*4;Plastic*6;Glass*2;Wool*2 pick=3
+prop rc0 note.title=Crate of odds and ends
+place Loot_Crate rc1 at -5.6 -74 ground yaw=37 sit
+loot rc1 Raw_Potato*3;Raw_Beet*3;Berries_Red*4;CaveMushroom*3;Cooked_Potato*2 pick=3
+prop rc1 note.title=Crate of food
+place Loot_Crate rc2 at 17 -68 ground yaw=74 sit
+loot rc2 Battery*1;Hinge*2;Bolt*2;HealingSalve*2;Arrow_Metal*8;CircuitBoard*1 pick=3
+prop rc2 note.title=Crate of tools
+place Loot_Crate rc3 at -16 -47 ground yaw=111 sit
+loot rc3 Raw_Potato*3;Raw_Beet*3;Berries_Red*4;CaveMushroom*3;Cooked_Potato*2 pick=3
+prop rc3 note.title=Crate of food
+place Loot_Crate rc4 at -41 -51 ground yaw=148 sit
+loot rc4 Plank*6;Rope*4;Nail*6;Scrap*4;Plastic*6;Glass*2;Wool*2 pick=3
+prop rc4 note.title=Crate of odds and ends
+place Loot_Crate rc5 at 27 -64 ground yaw=185 sit
+loot rc5 Plank*6;Rope*4;Nail*6;Scrap*4;Plastic*6;Glass*2;Wool*2 pick=3
+prop rc5 note.title=Crate of odds and ends
+place Loot_Crate rc6 at 56 -30 ground yaw=222 sit
+loot rc6 Raw_Potato*3;Raw_Beet*3;Berries_Red*4;CaveMushroom*3;Cooked_Potato*2 pick=3
+prop rc6 note.title=Crate of food
+place Loot_Crate rc7 at 63 28 ground yaw=259 sit
+loot rc7 Battery*1;Hinge*2;Bolt*2;HealingSalve*2;Arrow_Metal*8;CircuitBoard*1 pick=3
+prop rc7 note.title=Crate of tools
+place Loot_Crate rc8 at 16 60 ground yaw=296 sit
+loot rc8 Plank*6;Rope*4;Nail*6;Scrap*4;Plastic*6;Glass*2;Wool*2 pick=3
+prop rc8 note.title=Crate of odds and ends
+place Loot_Crate rc9 at -36 40 ground yaw=333 sit
+loot rc9 Raw_Potato*3;Raw_Beet*3;Berries_Red*4;CaveMushroom*3;Cooked_Potato*2 pick=3
+prop rc9 note.title=Crate of food
+place Loot_Crate rc10 at -70 4 ground yaw=370 sit
+loot rc10 Plank*6;Rope*4;Nail*6;Scrap*4;Plastic*6;Glass*2;Wool*2 pick=3
+prop rc10 note.title=Crate of odds and ends
+place Loot_Crate rc11 at 34 39 ground yaw=407 sit
+loot rc11 Battery*1;Hinge*2;Bolt*2;HealingSalve*2;Arrow_Metal*8;CircuitBoard*1 pick=3
+prop rc11 note.title=Crate of tools
+place Loot_Crate rc12 at 47 56 ground yaw=444 sit
+loot rc12 Raw_Potato*3;Raw_Beet*3;Berries_Red*4;CaveMushroom*3;Cooked_Potato*2 pick=3
+prop rc12 note.title=Crate of food
+place Loot_Crate rc13 at -28 -84 ground yaw=481 sit
+loot rc13 Plank*6;Rope*4;Nail*6;Scrap*4;Plastic*6;Glass*2;Wool*2 pick=3
+prop rc13 note.title=Crate of odds and ends
+loot pocrate Plank*6;Rope*4;Nail*6;Scrap*4;Plastic*6;Glass*2;Wool*2 pick=3
+prop pocrate note.title=Lost parcels
+loot bakecrate Raw_Potato*3;Raw_Beet*3;Berries_Red*4;CaveMushroom*3;Cooked_Potato*2 pick=3
+prop bakecrate note.title=Crate of food
+loot stagecrate Battery*1;Hinge*2;Bolt*2;HealingSalve*2;Arrow_Metal*8;CircuitBoard*1 pick=3
+prop stagecrate note.title=Crate of tools
+loot marvbox TradeToken*2;Blueprint_Storage_Large*1;Feather*4
+prop marvbox note.title=Marvello's hat box
+prop marvbox loot.refill=0
+loot linebox ZiplineTool*1;Rope*2
+prop linebox note.title=Lending chest
+prop linebox loot.refill=0
+loot lendbox ZiplineTool*1;Rope*2
+prop lendbox note.title=Lending chest, upper branch
+prop lendbox loot.refill=0
+loot towerbox TradeToken*2;TitaniumOre*2;CopperIngot*3
+prop towerbox note.title=The clockmaker's box
+prop towerbox loot.refill=0
+loot colbox Placeable_Recipe_StrawberryColada*1;TradeToken*2
+prop colbox note.title=From the Management
+prop colbox loot.refill=0
+loot hotelbox Blueprint_WaterTank*1;Wool*4;Leather*2
+prop hotelbox note.title=Lost property, Hotel
+prop hotelbox loot.refill=0
+loot cavebox TitaniumOre*2;Battery*1;HealingSalve*2
+prop cavebox note.title=Rehearsal trunk
+prop cavebox loot.refill=0
+loot domebox Blueprint_Pipe_Water*1;Blueprint_ElectricPurifier*1;CircuitBoard*2
+prop domebox note.title=Gardener's chest
+prop domebox loot.refill=0
+loot fruitbox Banana*3;Strawberry*3
+prop fruitbox note.title=Fruit from the dome
+prop fruitbox loot.refill=0
+loot boatbox TitaniumOre*2;TradeToken*2;MetalIngot*3
+prop boatbox note.title=Frozen sea chest
+prop boatbox loot.refill=0
+loot denbox TitaniumOre*4;Leather*3;TradeToken*1
+prop denbox note.title=What the bear keeps
+prop denbox loot.refill=0
+loot snowbox TradeToken*3;Wool*2
+prop snowbox note.title=Under the snowman
+prop snowbox loot.refill=0
+clear at 54 -52 r=10 all
+scatter Treasure_Buried 1 at 54 -52 r=8 seed=82 free=1 as=treasure82
+prop treasure82 treasure.kind=0
+prop treasure82 treasure.loot=TitaniumOre*2
+clear at -26 58 r=10 all
+scatter Treasure_Buried 1 at -26 58 r=8 seed=83 free=1 as=treasure83
+prop treasure83 treasure.kind=0
+prop treasure83 treasure.loot=TitaniumOre*2
+clear at 36 66 r=10 all
+scatter Treasure_Buried 1 at 36 66 r=8 seed=84 free=1 as=treasure84
+prop treasure84 treasure.kind=0
+prop treasure84 treasure.loot=TitaniumOre*2
+call dirt x=-28 z=-90 r=5 n=3 seed=8500
+call dirt x=66 z=-10 r=5 n=3 seed=8520
+call dirt x=-30 z=52 r=5 n=3 seed=8540
+call cagecache x=-84 z=-36 yaw=120 alias=icecage sig=icecage8 chest=icecagechest items=TitaniumOre*2;TradeToken*2;Battery*1 title="Chest in the ice house" kx=62 kz=14 kr=16 seed=8820 free=1 keychest=icecutters keytitle="Ice cutter's tool chest" keyitems=Rope*2
+call shallows x=0 z=0 r=150 deep=11 n=4 seed=8700
+scatter "Pickup_Landmark_SilverAlgae" 5 at 0 0 r=148 seed=8790 wet deep=11 free=1.5
+scatter Loot_SunkenBarrel 5 at 0 0 r=148 seed=8800 wet deep=12 free=1 as=seabarrel
+loot seabarrel Scrap*4;Plastic*4;ExplosiveGoo*1
+prop seabarrel note.title=Sunken barrel
+# --- notes -----------------------------------------------------------------------------------------------------------------
+note programme This Evening's Programme | THE GREAT MARVELLO\npresents\nTHE SAME EVENING AS YESTERDAY\n\n1. A card that nobody has written on.\n2. A lamp that is never lit.\n3. A letter that never comes.\n4. Soup.\n\nDoors open at nightfall. Nightfall is when somebody pulls the bell rope.\n\nTOMORROW: the same.\n\n(Ask the gentleman with the card table, here on the quay.)
+note dontmove Please | PLEASE DO NOT MOVE THE DAY.\n\nIt has been put exactly where we want it.\n\nHarbour Office, January 14.\n\n(Under it, in pencil, in a child's round hand: It's getting DUSTY.)
+note landlady The Lodger's Rent | Mr. Marvello,\n\nYour rent is due on the FIFTEENTH.\n\nI look forward to it very much.\n\nYour landlady
+note undel Undelivered | DELIVERED TODAY: none.\nNOT DELIVERED: 1.\n\nTo Piet, the lamplighter. The road is ice. The roof line runs straight to his house and nobody dares.\n\nI have written the same letter today as well. I don't know why I say as well.\n\nDear Piet. Would you like to come to the dance on the square? You need not be able to dance. I can't either. Sanna.
+note linesign Roof Line to Piet | POST OFFICE ROOF LINE\n\nStraight to Piet's house. MORNINGS ONLY. At noon it snows, and the line turns to ice.\n\nYou need a zipline tool. There is one in the lending chest. Bring the tool back, or bring yourself back, we are not particular.\n\nThe chimney has a SLOT.
+note pietdoor The Door Is Frozen | LETTERS: through the chimney. There is a slot in it, up on the roof.\n\nThe only dry way to the roof is the post office line.\n\nCALLERS: shout.\n\nPiet
+note posign Post Office | Letters, parcels, and the ROOF LINE.\n\nOpen in the morning. Inside, a ladder goes up to the roof.
+note fountnote The Fountain | It is water in the morning and at noon.\nAt NIGHT it is ice.\n\nThings that are put in on one side of the day come out on the other.\n\nNo coins, please. We have all the coins that we need, they come back every morning.
+note bellnote The Bell Rope | ONE PULL: the next hour.\n\nMORNING. Snow is soft, water runs, the roof line is dry.\nNOON. It snows. The oven is hot. Meltwater in every pipe.\nNIGHT. All that was wet is ice. The windows are lit.\n\nAnd then it is morning, and nobody has done anything yet.\n\nThe hand on the clock shows which one you are in. (Only the short hand. The long one has stood at ten past since we got it.)
+note towernote From the Clockmaker | The big bell up here is not the same bell.\n\nThe rope down there turns the hours round. THIS one turns the day over.\n\nIt will not do it while a leaf is missing from the calendar. I have told him so. He said: "What leaf?" and pulled an egg out of my ear.\n\nThere is a ladder on the back, if you come down in a hurry.
+note drainnote Old Waterworks | The pipe goes through the hill to the hothouse.\n\nMORNING: plugged with ice.\nNOON: the plug melts, and everything comes out at once. DO NOT.\nNIGHT: frozen dry. You can walk.\n\nWhoever built this in front of it painted it very well.
+note rehearsal Rehearsal Notes | THE VANISHING DAY\n\n1. Show them the calendar. Let them count the leaves.\n2. LOOK AT THE CARD. (The right hand is free.)\n3. The leaf is gone. Applause.\n4. Give the leaf BACK.\n\nNumber four is crossed out. It has been crossed out many times, and written in again almost as often.
+note watched On Being Watched | A magician looks at the HANDS. Always. He can't help it, it is how he was brought up.\n\nYou may be as quick as you like. If he sees your hands, he has you.\n\nThere is only one thing that can beat it, and that is something so fine that he forgets that he is a magician, and is eight years old, and looks UP.\n\nIt has not happened for nineteen years.\n\n(In the corner: The rockets out on the terrace are for New Year. Whenever that is.)
+note rocketnote The Terrace | ROCKETS: for New Year. One is enough.\n\nLINE: to the top of the clock tower. Mind the bell.\n\nWhoever wants to borrow a zipline tool finds one in the lending chest.
+note poolnote Nineteen Winters of Cold Feet | The only warm water in Yesterday.\n\nHOUSE RULES\nGet in.\nStand still.\nThink of nothing until it stops being difficult.\n\nThe bear has been told that it is full.
+note orders Orders for Today | The square, 4 loaves.\nThe hotel, 1 loaf (the doorman does not eat, but he likes to be asked).\nPiet, 1, with seeds.\n\nNEEDED: a hot oven (noon), a jug of water (the well by the square, BEFORE noon).\n\nBaked so far: none. So far is a long time.
+note roomservice Room Service | Room 1 has rung.\n\nOne STRAWBERRY COLADA, please. I know what month it is.\n\nThe doorman has the glasses ready here on the counter. He needs 1 BANANA and 1 STRAWBERRY, in that order. He is very firm about the order.\n\nThey say that there is fruit somewhere on this island. They say it in a whisper.\n\n(Room 1 is the doorman. He has rung for himself, every day, for nineteen years.)
+note notyet Not Yet, Please | NOT YET, PLEASE.\n\nIt is yours. It was yours when you stepped ashore. But if you take it now you will only look at that, and you would miss the show.\n\nM.
+note lunch Today at Noon | SOUP.\n\nThere was going to be bread.
+note smallhand Small Handwriting | I did the ladder.\nI did the letter too, I have done it before, I know the line.\n\nYou looked tired.\n\nAsk him about the wall. He can't SAY it, but he can do it as a trick. I have never had the heart to look at the card for long enough.\n\nW.
+note looknote The Edge of the Snow | On a clear day you can see tomorrow from here.\n\nIt looks much the same, but further away.
+note lakenote The Lake | Frozen since yesterday.\n\nThe boat went out for an hour's fishing. It will be back when the hour is over.
+note bearnote Regarding the Bear | The bear also thinks that it is yesterday.\n\nYesterday it was HUNGRY.\n\nIt sleeps under the upper street, and it keeps everything that it finds.
+note snownote To Whoever Finds Him | He is called Mr. Fifteenth.\n\nI made him here where the street can't see him, so that nobody puts him back.\n\nHe is the only one of them who melts a little. I think that's nice.\n\nW.\n\n(You can have what's in the box. I'm too old for tokens.)
+prop lm_bake obj.name=Lamp
+prop lm_bake light.group=bake
+prop lm_bake light.on=1
+prop lm_cave obj.name=Lamp
+prop lm_cave light.group=cave
+prop lm_cave light.on=1
+prop lm_den obj.name=Lamp
+prop lm_den light.group=den
+prop lm_den light.on=1
+prop lm_dome obj.name=Lamp
+prop lm_dome light.group=dome
+prop lm_dome light.on=1
+prop lm_drain obj.name=Lamp
+prop lm_drain light.group=drain
+prop lm_drain light.on=1
+prop lm_hotel obj.name=Lamp
+prop lm_hotel light.group=hotel
+prop lm_hotel light.on=1
+prop lm_lodge obj.name=Lamp
+prop lm_lodge light.group=lodge
+prop lm_lodge light.on=1
+prop lm_pool obj.name=Lamp
+prop lm_pool light.group=pool
+prop lm_pool light.on=1
+prop lm_post obj.name=Lamp
+prop lm_post light.group=post
+prop lm_post light.on=1
+prop lm_stage obj.name=Lamp
+prop lm_stage light.group=stage
+prop lm_stage light.on=1
+prop lm_tower obj.name=Lamp
+prop lm_tower light.group=tower
+prop lm_tower light.on=1
+# --- colours ---------------------------------------------------------------------------------------------------------------
+call lg_paint al=stonebase c=#7d8790
+call lg_paint al=quayw c=#8a6f55
+call lg_paint al=bollard c=#3b3f45
+call lg_paint al=beam c=#5d4330
+call lg_paint al=gateboard c=#22305e
+call lg_paint al=gold c=#e0ab2c
+call lg_paint al=white c=#f4f4ef
+call lg_paint al=snowcap c=#f2f6fa
+call lg_paint al=clothred c=#a8232b
+call lg_paint al=cardstack c=#fbfbf8
+call lg_paint al=roof c=#7c3b34
+call lg_paint al=gable c=#8f7355
+call lg_paint al=frame c=#f4f1e6
+call lg_paint al=pane c=#26323f
+call lg_paint al=ceil c=#6f543c
+call lg_paint al=doorpaint c=#3c5a48
+call lg_paint al=brass c=#b8862c
+call lg_paint al=wallblue c=#5b86a8
+call lg_paint al=wallred c=#a8483c
+call lg_paint al=wallplum c=#7a4d6e
+call lg_paint al=wallyel c=#d8ab4a
+call lg_paint al=wallgrn c=#5f8f6b
+call lg_paint al=wallpink c=#d99a94
+call lg_paint al=wallteal c=#3f7f84
+call lg_paint al=wallbrn c=#7a5a3e
+call lg_paint al=woodd c=#6b4a30
+call lg_paint al=woodl c=#b08a5c
+call lg_paint al=counter c=#8d6236
+call lg_paint al=cardw c=#f6f3e8
+call lg_paint al=chimney c=#8e5a48
+call lg_paint al=slotbrass c=#d0a040
+call lg_paint al=black c=#1a1a1a
+call lg_paint al=dl c=#f8f4e4
+call lg_paint al=letter c=#f8f4e4
+call lg_paint al=seal c=#b8232b
+call lg_paint al=fstone c=#8d959c
+call lg_paint al=fount c=#fbfbf8
+call lg_paint al=fcard c=#fbfbf8
+call lg_paint al=towerw c=#c8b79a
+call lg_paint al=towert c=#6a5240
+call lg_paint al=cface c=#fbf8ec
+call lg_paint al=mohand c=#1a1a1a
+call lg_paint al=nohand c=#1a1a1a
+call lg_paint al=nihand c=#1a1a1a
+call lg_paint al=tmhand c=#c8232b
+call lg_paint al=bellb c=#b8862c
+call lg_paint al=topbell c=#a8232b
+call lg_paint al=calgap c=#c9c2b0
+call lg_paint al=calleaf c=#fbfbf8
+call lg_paint al=calone c=#c8232b
+call lg_paint al=iron c=#30353b
+call lg_paint al=lampwick c=#4c4a40
+call lg_paint al=trough c=#c9a878
+call lg_paint al=dw c=#c98a45
+call lg_paint al=ladlie c=#e8eef2
+call lg_paint al=glassb c=#e8d27a
+call lg_paint al=glasss c=#e88a90
+call lg_paint al=stageback c=#3a2040
+call lg_paint al=curt c=#a8232b
+call lg_paint al=thecard c=#e0ab2c
+call lg_paint al=brickw c=#8e6a5a
+call lg_paint al=wall c=#8e6a5a
+call lg_paint al=wall2 c=#f2f6fa
+call lg_paint al=wall3 c=#c9b48a
+call lg_paint al=walltxt c=#22305e
+call lg_paint al=foot c=#b8c4d2
+call lg_paint al=hapcord c=#30353b
+call lg_paint al=tmcloth c=#f4f1e6
+call lg_paint al=tmwood c=#6b4a30
+call lg_paint al=tmbread c=#c98a45
+call lg_paint al=snowman c=#f6f9fc
+call lg_paint al=scarf c=#f0c62c
+call lg_paint al=carrot c=#e87a2c
+call lg_paint al=dayleaf c=#fbfbf8
+call lg_paint al=dayone c=#c8232b
+call lg_paint al=domebar c=#b8862c
+call lg_paint al=ropem1 c=#c9a878
+call lg_paint al=ropen1 c=#c9a878
+call lg_paint al=ropet1 c=#c9a878
+call lg_paint al=ropem2 c=#c9a878
+call lg_paint al=ropen2 c=#c9a878
+call lg_paint al=ropet2 c=#c9a878
+call lg_paint al=ropem3 c=#c9a878
+call lg_paint al=ropen3 c=#c9a878
+call lg_paint al=ropet3 c=#c9a878
+call lg_paint al=nilit c=#ffd27a s=glow
+call lg_paint al=dlamp c=#ffd88a s=glow
+call lg_paint al=hapr c=#ff7a5a s=glow
+call lg_paint al=hapy c=#ffd24a s=glow
+call lg_paint al=hapg c=#8ee06a s=glow
+call lg_paint al=glass c=#cfe8f2 a=0.18 s=glass
+call lg_paint al=domedoor c=#cfe8f2 a=0.35 s=glass
+call lg_paint al=cglass c=#e8f4fa a=0.15 s=glass
+call lg_paint al=frozencard c=#bfe2f4 a=0.5 s=glass
+call lg_paint al=fwater c=#6fb4d8 a=0.6 s=glass
+call lg_paint al=nowater c=#5aa6d8 a=0.5 s=glass
+call lg_paint al=poolw c=#58c8c0 a=0.6 s=glass
+call lg_paint al=lakeice c=#c8e4f2 a=0.75 s=glass
+call lg_paint al=tmpud c=#9cc8e4 a=0.5 s=glass
+# --- story and quest -------------------------------------------------------------------------------------------------------
+story lgpiece08|Little Snow Globe|item:Placeable_WorldGlobe|A toy town under glass, with a tower no bigger than a match. "W" is scratched on the bottom. It belongs on Barnaby Quill's board.
+story lgcard|Blank Card|item:Note_Paper|White on both sides. Marvello says to lay it in the fountain on the square.
+story lgcard2|Your Card|item:Note_Paper|The frost has drawn on it: a tower, a wall, and behind the wall a line that goes up the hill to the dome.
+story lgletter|Sanna's Letter|item:Note_Paper|"To Piet, the lamplighter. Through the chimney if his door is frozen."
+story lgwater|Jug of Well Water|item:DrinkingGlass_Water|Filled this morning, which in this town is saying a lot.
+story lgday|The Fourteenth of January|item:Note_Paper|One leaf of a calendar, worn soft. It belongs on the nail at the top of the clock tower.
+info title=Yesterday's Winter
+info author=Custom Islands
+info description=A harbour town in the snow where it is always the fourteenth of January. Pull the bell rope, and it is noon, and night, and then the same morning again. Somebody has taken tomorrow away, very neatly.
+island on.arrive=message||Snow on every roof, a clock tower, a glass dome up on the hill. Somebody on the quay lifts his hat, as if you came here every day.
+quest title=Yesterday's Winter
+quest intro=A town in the snow, and a man with a card table on the quay. There is a programme on the board beside him.
+step read|This Evening's Programme|1|Read the programme on the board at the quay
+step talk|The Great Marvello|1|Talk to the man with the card table. He likes to show people things, and one of them may be the next piece for Barnaby's board
+step signal|cardin|1|Take the top card from the table on the quay, and lay it in the fountain on the square
+step signal|night1|1|Pull the bell rope beside the clock tower until it is night
+step signal|cardout|1|It is night, and the fountain is frozen. Knock your card out of the ice
+step talk|Marvello at Night|1|Show the card to Marvello. He is standing by his stage on the square
+step signal|happy|1|Make the whole street happy in ONE round of the bell. MORNING: stand the ladder up at the lamp, take Sanna's letter over the roof line to Piet's chimney, fill a jug at the well. NOON: pour the water into Oddny's trough. NIGHT: climb up and light the lamp
+step read|Small Handwriting|1|Pull the rope until a morning comes that is not like the others, and read what somebody has left at the foot of the lamp
+step talk|Marvello at Dawn|1|It is morning, and the ladder was already up. Ask Marvello about it, beside the stage
+step look|The Card@stage|8|Stand in front of the stage in the morning and look straight at the big card, for eight seconds, without looking away
+step reach|icecave|1|The painted wall on the square is gone. Go in through the old water pipe behind it. Only at NIGHT can you walk there
+step reach|dome|1|Climb the long ladder in the ice cave, up to the light
+step read|On Being Watched|1|Marvello is guarding a glass cabinet, and he sees your hands. Read the board in the dome
+step signal|gotday|1|He has to look at something else. Lift the bar off the door, light one of the rockets on the terrace, and take the leaf out of the cabinet while he looks up
+step signal|dayback|1|Ride the line from the terrace to the top of the clock tower, and hang the leaf on the calendar
+step signal|tomorrow|1|Ring the BIG bell, up here beside the calendar
+step talk|Marvello Himself|1|It is the fifteenth. Go down the ladder at the back of the tower and talk to Marvello beside his stage
+step collect|lgpiece08|1|Take what has been standing on the conjurer's table the whole time
+quest done=It is the fifteenth of January. It is a perfectly ordinary day, and five people are walking round in it as if they had been given it.
+quest reward=Blueprint_SmelterElectric*1;TitaniumOre*3;TradeToken*2
+# --- side quests: room service; the hot pool ---
+quest2 title=Room Service
+quest2 intro=The doorman at the hotel has rung for himself every day for nineteen years. Nobody has ever come.
+step2 read|Room Service|1|Read the note on the counter in the hotel
+step2 signal|g_colada|1|Put a banana into the glass on the counter, and then a strawberry. They grow under the glass dome on the hill
+step2 open|From the Management|1|The doorman has unlocked a little chest behind the desk. Open it
+quest2 done=He drinks it very slowly. It goes straight through him and out on to the floor, and he says that it was excellent.
+quest2 reward=TradeToken*1;Banana*2
+quest3 title=Nineteen Winters of Cold Feet
+quest3 intro=There is one warm place in Yesterday, and it has house rules.
+step3 read|Nineteen Winters of Cold Feet|1|Read the sign at the hot pool, beside the ice cave
+step3 still|poolzone|20|Get in, and stand quite still for twenty seconds
+quest3 done=For twenty seconds you thought of nothing at all. Then you thought of soup.
+quest3 reward=HealingSalve*3;TitaniumOre*1
+clear at 46 66 r=1
+call nest x=46 z=66 al=wnest items=Feather*4;TradeToken*1 msg="A nest on the bare rock, lined with ticket stubs: THE GREAT MARVELLO, ADMIT ONE, JANUARY 14. There are hundreds of them."
+save Yesterday's Winter

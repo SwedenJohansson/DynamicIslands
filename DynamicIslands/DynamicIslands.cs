@@ -423,6 +423,7 @@ namespace DynamicIslands
 			catch (Exception e) { TickError("Gap features", e); }
 			try { MechFeatures.Tick(); }
 			catch (Exception e) { TickError("Quest mechanics", e); }
+			try { QuestSenseSteps.Tick(); } catch (Exception ex) { TickError("Quest look and still steps", ex); }
 			try { GapWorld.Tick(); }
 			catch (Exception e) { TickError("Co-op zones", e); }
 			try { PlayerFeatures.Tick(); }

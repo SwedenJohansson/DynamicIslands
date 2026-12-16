@@ -375,6 +375,7 @@ namespace DynamicIslands.Editor
 			{ "reach", "Go to" }, { "read", "Read" }, { "open", "Open" }, { "kill", "Defeat" }, { "catch", "Catch" }, { "collect", "Collect" }, { "pages", "Find pages" }, { "blueprint", "Blueprint" }, { Islanders.QuestType, "Talk to" }, { Collectibles.QuestType, "Find set" }, { Lights.QuestType, "Light up" }, { IslanderWalks.QuestType, "Escort" }, { Taming.QuestType, "Tame" },
 			{ QuestSteps.Signal, "Signal / object is" }, { QuestSteps.Bring, "Bring items" }, { QuestSteps.Craft, "Craft or cook" }, { QuestSteps.Fish, "Catch fish" }, { QuestSteps.Gather, "Gather / harvest" },
 			{ QuestWaitSteps.Time, "Be there at a time" }, { QuestWaitSteps.Weather, "Weather is" }, { QuestWaitSteps.Counter, "Counter reaches" }, { QuestWaitSteps.Players, "Players in a zone" },
+			{ QuestSenseSteps.Look, "Look at" }, { QuestSenseSteps.Still, "Stand still" }, { QuestSenseSteps.Dark, "Stay in the dark" },
 		};
 
 		/// <summary>What each kind of step asks (the step list's lines).</summary>
@@ -399,6 +400,9 @@ namespace DynamicIslands.Editor
 			{ QuestWaitSteps.Weather, "Be at the island in a weather: clear, calm, fog, waves, rain, storm or snow (commas = any); a weather action can bring it" },
 			{ QuestWaitSteps.Counter, "Wait until a counter (changed by count actions) reaches a number; a value reached before counts" },
 			{ QuestWaitSteps.Players, "A number of players stand in a trigger zone at once (never more than are online: one player alone is enough)" },
+			{ QuestSenseSteps.Look, "Look at an object (by its Behaviour name) for a number of seconds, from a trigger zone when one is named: object@zone" },
+			{ QuestSenseSteps.Still, "Stand in a trigger zone without moving for a number of seconds (looking around is fine)" },
+			{ QuestSenseSteps.Dark, "Stay in a trigger zone with no headlight on for a number of seconds" },
 		};
 
 		static readonly Dictionary<string, string> TargetHints = new Dictionary<string, string>
@@ -421,6 +425,9 @@ namespace DynamicIslands.Editor
 			{ QuestWaitSteps.Weather, "rain, storm, fog... (\u25be; commas = any)" },
 			{ QuestWaitSteps.Counter, "counter name (\u25be lists this island's)" },
 			{ QuestWaitSteps.Players, "trigger zone name (\u25be)" },
+			{ QuestSenseSteps.Look, "object, or object@zone to stand in (\u25be)" },
+			{ QuestSenseSteps.Still, "trigger zone name (\u25be)" },
+			{ QuestSenseSteps.Dark, "trigger zone name (\u25be)" },
 		};
 
 		/// <summary>Takes what was typed into the step rows before they are rebuilt.</summary>
@@ -453,7 +460,7 @@ namespace DynamicIslands.Editor
 			UIKit.Size(target.gameObject, 196, 28);
 			target.onEndEdit.AddListener(v => s.Target = v.Trim());
 			fields.Add(target);
-			List<DropList.Option> names = QuestSteps.NamesFor(s.Type, s.Target, placedNow) ?? QuestWaitSteps.NamesFor(s.Type, placedNow) ?? NamesFor(s.Type, placedNow);
+			List<DropList.Option> names = QuestSteps.NamesFor(s.Type, s.Target, placedNow) ?? QuestWaitSteps.NamesFor(s.Type, placedNow) ?? QuestSenseSteps.NamesFor(s.Type, placedNow) ?? NamesFor(s.Type, placedNow);
 			if (names.Count > 0)
 			{
 				// (a small \u25BE: the island's zones, notes, chests or creatures that this kind of step can point at)
@@ -473,7 +480,7 @@ namespace DynamicIslands.Editor
 						RedoRow(s);
 					});
 				}, "Choose one of Raft's items", 28, 28f, 12);
-			if ((s.Type == "kill" || s.Type == "catch" || IslandQuest.Counted(s.Type) || QuestSteps.HasCount(s.Type)) && s.Type != QuestSteps.Signal && !QuestWaitSteps.NoCount(s.Type) && s.Type != IslanderWalks.QuestType)
+			if ((s.Type == "kill" || s.Type == "catch" || IslandQuest.Counted(s.Type) || QuestSteps.HasCount(s.Type) || QuestSenseSteps.Is(s.Type)) && s.Type != QuestSteps.Signal && !QuestWaitSteps.NoCount(s.Type) && s.Type != IslanderWalks.QuestType)
 			{
 				InputField count = UIKit.Field(row, "1", s.Count.ToString(), 28f, "How many");
 				UIKit.Size(count.gameObject, 44, 28);

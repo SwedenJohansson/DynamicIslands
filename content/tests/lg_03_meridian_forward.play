@@ -97,10 +97,12 @@ walk -10 -14 to -10 -15.5 to -10 -19 to -10 -21.4 h=1.5 below=7
 walk -10 -6.4 to -10 -9 to -10 -12.5 to -10 -14 h=7.7 below=7
 # over the rail to the beach, and up the hill
 zipride -16 -6.6 25
+wait 2
+expect step 14
 walk -9 19 to -15 32 to -13 46 to -6 58 to 4 62 to 8 55
 walk 8 55 to 8 44 to 7 39
 read Who Set Off the Rocket
-expect step 14
+expect step 15
 expect done
 # the rest of the island
 walk 38 -41 to 52 -33 to 60 -16 to 58 0 to 48 12 to 30 17 to 10 17 to -9 19
