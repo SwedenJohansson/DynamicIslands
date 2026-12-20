@@ -55,7 +55,7 @@ namespace DynamicIslands.Editor
 			get
 			{
 				if (TestHour.HasValue) return TestHour.Value;
-				if (sky == null) sky = RaftSkySea.Sky ?? UnityEngine.Object.FindObjectOfType<AzureSkyController>();
+				if (sky == null) sky = RaftSkySea.SkyNow;
 				return sky != null && sky.timeOfDay != null ? sky.timeOfDay.hour : -1f;
 			}
 		}
@@ -66,7 +66,7 @@ namespace DynamicIslands.Editor
 			get
 			{
 				if (TestHour.HasValue) return TestHour.Value >= 6f && TestHour.Value < 19f;
-				if (sky == null) sky = RaftSkySea.Sky ?? UnityEngine.Object.FindObjectOfType<AzureSkyController>();
+				if (sky == null) sky = RaftSkySea.SkyNow;
 				return sky == null || sky.IsDaytime;
 			}
 		}

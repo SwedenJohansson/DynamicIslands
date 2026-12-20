@@ -71,6 +71,10 @@ namespace DynamicIslands.Editor
 		internal static GameObject SeaObject { get { return seaRoot; } }
 		internal static GameObject CameraObject { get { return cameraRoot; } }
 		internal static AzureSkyController Sky { get { return sky; } }
+
+		/// <summary>The sky there is now: the editor's, else the world's. (Not "Sky ?? Find...": after the editor is left its
+		/// sky is destroyed but not null to ??, and the world then had no clock: always day, no night steps or night danger.)</summary>
+		internal static AzureSkyController SkyNow { get { return sky != null ? sky : UnityEngine.Object.FindObjectOfType<AzureSkyController>(); } }
 		internal static UltimateWater.Water Sea { get { return sea; } }
 
 		static T FindInScene<T>(Scene scene) where T : Component

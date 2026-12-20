@@ -181,6 +181,10 @@ namespace DynamicIslands
 			TriggerZone z = e.Root.GetComponentsInChildren<TriggerZone>(true).FirstOrDefault(x => string.Equals(x.Id, id, StringComparison.OrdinalIgnoreCase));
 			if (z == null) { Log("  (no zone '" + id + "' on '" + e.HostName + "')"); return false; }
 			PutPlayerNear(z.transform, 0.3f);
+			// (a zone in a cellar or a sunken room: the terrain's ground is another place than its floor - the player stood on the hall
+			// over the cellar, or under the room, and a "look from the zone" step never counted)
+			Network_Player into = RAPI.GetLocalPlayer();
+			if (into != null && (into.transform.position - z.transform.position).sqrMagnitude > z.Radius * z.Radius * 0.8f) PlayerMove.To(into, z.transform.position);
 			z.Enter();
 			return true;
 		}

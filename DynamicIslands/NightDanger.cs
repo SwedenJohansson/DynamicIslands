@@ -29,7 +29,7 @@ namespace DynamicIslands.Editor
 			get
 			{
 				if (TestNight.HasValue) return TestNight.Value;
-				if (sky == null) sky = RaftSkySea.Sky ?? UnityEngine.Object.FindObjectOfType<AzureSkyController>();
+				if (sky == null) sky = RaftSkySea.SkyNow;
 				return sky != null && !sky.IsDaytime;
 			}
 		}

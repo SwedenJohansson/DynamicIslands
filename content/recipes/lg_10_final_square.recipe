@@ -77,21 +77,48 @@ brush flatten at 0 0 r=26 s=20 frames=600 h=9.5
 brush flatten at 0 0 r=23 s=20 frames=600 h=13.5
 brush flatten at 0 0 r=19 s=20 frames=600 h=17
 brush flatten at 0 0 r=15 s=20 frames=600 h=18
-brush flatten at 0 -42 r=4.5 s=20 frames=260 h=5.7
-brush flatten at 0 -40 r=4.5 s=20 frames=260 h=6.56
-brush flatten at 0 -38 r=4.5 s=20 frames=260 h=7.41
-brush flatten at 0 -36 r=4.5 s=20 frames=260 h=8.27
-brush flatten at 0 -34 r=4.5 s=20 frames=260 h=9.13
-brush flatten at 0 -32 r=4.5 s=20 frames=260 h=9.99
-brush flatten at 0 -30 r=4.5 s=20 frames=260 h=10.84
-brush flatten at 0 -28 r=4.5 s=20 frames=260 h=11.7
-brush flatten at 0 -26 r=4.5 s=20 frames=260 h=12.56
-brush flatten at 0 -24 r=4.5 s=20 frames=260 h=13.41
-brush flatten at 0 -22 r=4.5 s=20 frames=260 h=14.27
-brush flatten at 0 -20 r=4.5 s=20 frames=260 h=15.13
-brush flatten at 0 -18 r=4.5 s=20 frames=260 h=15.99
-brush flatten at 0 -16 r=4.5 s=20 frames=260 h=16.84
-brush flatten at 0 -14 r=4.5 s=20 frames=260 h=17.7
+brush flatten at 0 -14 r=7 s=20 frames=260 h=17.4
+brush flatten at 0 -16 r=7 s=20 frames=260 h=16.54
+brush flatten at 0 -18 r=7 s=20 frames=260 h=15.69
+brush flatten at 0 -20 r=7 s=20 frames=260 h=14.83
+brush flatten at 0 -22 r=7 s=20 frames=260 h=13.97
+brush flatten at 0 -24 r=7 s=20 frames=260 h=13.11
+brush flatten at 0 -26 r=7 s=20 frames=260 h=12.26
+brush flatten at 0 -28 r=7 s=20 frames=260 h=11.4
+brush flatten at 0 -30 r=7 s=20 frames=260 h=10.54
+brush flatten at 0 -32 r=7 s=20 frames=260 h=9.69
+brush flatten at 0 -34 r=7 s=20 frames=260 h=8.83
+brush flatten at 0 -36 r=7 s=20 frames=260 h=7.97
+brush flatten at 0 -38 r=7 s=20 frames=260 h=7.11
+brush flatten at 0 -14 r=3.2 s=20 frames=260 h=18.35
+brush flatten at 0 -15 r=3.2 s=20 frames=260 h=17.92
+brush flatten at 0 -16 r=3.2 s=20 frames=260 h=17.49
+brush flatten at 0 -17 r=3.2 s=20 frames=260 h=17.06
+brush flatten at 0 -18 r=3.2 s=20 frames=260 h=16.64
+brush flatten at 0 -19 r=3.2 s=20 frames=260 h=16.21
+brush flatten at 0 -20 r=3.2 s=20 frames=260 h=15.78
+brush flatten at 0 -21 r=3.2 s=20 frames=260 h=15.35
+brush flatten at 0 -22 r=3.2 s=20 frames=260 h=14.92
+brush flatten at 0 -23 r=3.2 s=20 frames=260 h=14.49
+brush flatten at 0 -24 r=3.2 s=20 frames=260 h=14.06
+brush flatten at 0 -25 r=3.2 s=20 frames=260 h=13.64
+brush flatten at 0 -26 r=3.2 s=20 frames=260 h=13.21
+brush flatten at 0 -27 r=3.2 s=20 frames=260 h=12.78
+brush flatten at 0 -28 r=3.2 s=20 frames=260 h=12.35
+brush flatten at 0 -29 r=3.2 s=20 frames=260 h=11.92
+brush flatten at 0 -30 r=3.2 s=20 frames=260 h=11.49
+brush flatten at 0 -31 r=3.2 s=20 frames=260 h=11.06
+brush flatten at 0 -32 r=3.2 s=20 frames=260 h=10.64
+brush flatten at 0 -33 r=3.2 s=20 frames=260 h=10.21
+brush flatten at 0 -34 r=3.2 s=20 frames=260 h=9.78
+brush flatten at 0 -35 r=3.2 s=20 frames=260 h=9.35
+brush flatten at 0 -36 r=3.2 s=20 frames=260 h=8.92
+brush flatten at 0 -37 r=3.2 s=20 frames=260 h=8.49
+brush flatten at 0 -38 r=3.2 s=20 frames=260 h=8.06
+brush flatten at 0 -39 r=3.2 s=20 frames=260 h=7.54
+brush flatten at 0 -40 r=3.2 s=20 frames=260 h=6.91
+brush flatten at 0 -41 r=3.2 s=20 frames=260 h=6.28
+brush flatten at 0 -42 r=3.2 s=20 frames=260 h=6.1
 brush flatten at 0 0 r=12 s=20 frames=500 h=18
 # --- the paint
 brush rock from -8 118 to 12 118 r=27 s=10 frames=60
@@ -357,58 +384,60 @@ call lg_box x=0 y=1.9 z=0 w=1 h=0.6 d=2.1 al=hred
 pop
 # --- the way up from the beach, and the stairs up the hill -----------------------------------------------------------------
 push at 0 0 h=0
-call lg_box x=0 y=5.95 z=-41.625 w=5 h=0.7 d=0.75 al=step1
-call lg_box x=0 y=6.2 z=-41.042 w=5 h=0.7 d=0.75 al=step2
-call lg_box x=0 y=6.45 z=-40.459 w=5 h=0.7 d=0.75 al=step1
-call lg_box x=0 y=6.7 z=-39.876 w=5 h=0.7 d=0.75 al=step2
-call lg_box x=0 y=6.95 z=-39.293 w=5 h=0.7 d=0.75 al=step1
-call lg_box x=0 y=7.2 z=-38.71 w=5 h=0.7 d=0.75 al=step2
-call lg_box x=0 y=7.45 z=-38.127 w=5 h=0.7 d=0.75 al=step1
-call lg_box x=0 y=7.7 z=-37.544 w=5 h=0.7 d=0.75 al=step2
-call lg_box x=0 y=7.95 z=-36.961 w=5 h=0.7 d=0.75 al=step1
-call lg_box x=0 y=8.2 z=-36.378 w=5 h=0.7 d=0.75 al=step2
-call lg_box x=0 y=8.45 z=-35.795 w=5 h=0.7 d=0.75 al=step1
-call lg_box x=0 y=8.7 z=-35.212 w=5 h=0.7 d=0.75 al=step2
-call lg_box x=0 y=8.95 z=-34.629 w=5 h=0.7 d=0.75 al=step1
-call lg_box x=0 y=9.2 z=-34.046 w=5 h=0.7 d=0.75 al=step2
-call lg_box x=0 y=9.45 z=-33.463 w=5 h=0.7 d=0.75 al=step1
-call lg_box x=0 y=9.7 z=-32.88 w=5 h=0.7 d=0.75 al=step2
-call lg_box x=0 y=9.95 z=-32.297 w=5 h=0.7 d=0.75 al=step1
-call lg_box x=0 y=10.2 z=-31.714 w=5 h=0.7 d=0.75 al=step2
-call lg_box x=0 y=10.45 z=-31.131 w=5 h=0.7 d=0.75 al=step1
-call lg_box x=0 y=10.7 z=-30.548 w=5 h=0.7 d=0.75 al=step2
-call lg_box x=0 y=10.95 z=-29.965 w=5 h=0.7 d=0.75 al=step1
-call lg_box x=0 y=11.2 z=-29.382 w=5 h=0.7 d=0.75 al=step2
-call lg_box x=0 y=11.45 z=-28.799 w=5 h=0.7 d=0.75 al=step1
-call lg_box x=0 y=11.7 z=-28.216 w=5 h=0.7 d=0.75 al=step2
-call lg_box x=0 y=11.95 z=-27.633 w=5 h=0.7 d=0.75 al=step1
-call lg_box x=0 y=12.2 z=-27.05 w=5 h=0.7 d=0.75 al=step2
-call lg_box x=0 y=12.45 z=-26.467 w=5 h=0.7 d=0.75 al=step1
-call lg_box x=0 y=12.7 z=-25.884 w=5 h=0.7 d=0.75 al=step2
-call lg_box x=0 y=12.95 z=-25.301 w=5 h=0.7 d=0.75 al=step1
-call lg_box x=0 y=13.2 z=-24.718 w=5 h=0.7 d=0.75 al=step2
-call lg_box x=0 y=13.45 z=-24.135 w=5 h=0.7 d=0.75 al=step1
-call lg_box x=0 y=13.7 z=-23.552 w=5 h=0.7 d=0.75 al=step2
-call lg_box x=0 y=13.95 z=-22.969 w=5 h=0.7 d=0.75 al=step1
-call lg_box x=0 y=14.2 z=-22.386 w=5 h=0.7 d=0.75 al=step2
-call lg_box x=0 y=14.45 z=-21.803 w=5 h=0.7 d=0.75 al=step1
-call lg_box x=0 y=14.7 z=-21.22 w=5 h=0.7 d=0.75 al=step2
-call lg_box x=0 y=14.95 z=-20.637 w=5 h=0.7 d=0.75 al=step1
-call lg_box x=0 y=15.2 z=-20.054 w=5 h=0.7 d=0.75 al=step2
-call lg_box x=0 y=15.45 z=-19.471 w=5 h=0.7 d=0.75 al=step1
-call lg_box x=0 y=15.7 z=-18.888 w=5 h=0.7 d=0.75 al=step2
-call lg_box x=0 y=15.95 z=-18.305 w=5 h=0.7 d=0.75 al=step1
-call lg_box x=0 y=16.2 z=-17.722 w=5 h=0.7 d=0.75 al=step2
-call lg_box x=0 y=16.45 z=-17.139 w=5 h=0.7 d=0.75 al=step1
-call lg_box x=0 y=16.7 z=-16.556 w=5 h=0.7 d=0.75 al=step2
-call lg_box x=0 y=16.95 z=-15.973 w=5 h=0.7 d=0.75 al=step1
-call lg_box x=0 y=17.2 z=-15.39 w=5 h=0.7 d=0.75 al=step2
-call lg_box x=0 y=17.45 z=-14.807 w=5 h=0.7 d=0.75 al=step1
-call lg_box x=0 y=17.7 z=-14.224 w=5 h=0.7 d=0.75 al=step2
+call lg_box x=0 y=5.45 z=-41.625 w=5 h=1.7 d=0.75 al=step1
+call lg_box x=0 y=5.7 z=-41.042 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=5.95 z=-40.459 w=5 h=1.7 d=0.75 al=step1
+call lg_box x=0 y=6.2 z=-39.876 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=6.45 z=-39.293 w=5 h=1.7 d=0.75 al=step1
+call lg_box x=0 y=6.7 z=-38.71 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=6.95 z=-38.127 w=5 h=1.7 d=0.75 al=step1
+call lg_box x=0 y=7.2 z=-37.544 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=7.45 z=-36.961 w=5 h=1.7 d=0.75 al=step1
+call lg_box x=0 y=7.7 z=-36.378 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=7.95 z=-35.795 w=5 h=1.7 d=0.75 al=step1
+call lg_box x=0 y=8.2 z=-35.212 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=8.45 z=-34.629 w=5 h=1.7 d=0.75 al=step1
+call lg_box x=0 y=8.7 z=-34.046 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=8.95 z=-33.463 w=5 h=1.7 d=0.75 al=step1
+call lg_box x=0 y=9.2 z=-32.88 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=9.45 z=-32.297 w=5 h=1.7 d=0.75 al=step1
+call lg_box x=0 y=9.7 z=-31.714 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=9.95 z=-31.131 w=5 h=1.7 d=0.75 al=step1
+call lg_box x=0 y=10.2 z=-30.548 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=10.45 z=-29.965 w=5 h=1.7 d=0.75 al=step1
+call lg_box x=0 y=10.7 z=-29.382 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=10.95 z=-28.799 w=5 h=1.7 d=0.75 al=step1
+call lg_box x=0 y=11.2 z=-28.216 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=11.45 z=-27.633 w=5 h=1.7 d=0.75 al=step1
+call lg_box x=0 y=11.7 z=-27.05 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=11.95 z=-26.467 w=5 h=1.7 d=0.75 al=step1
+call lg_box x=0 y=12.2 z=-25.884 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=12.45 z=-25.301 w=5 h=1.7 d=0.75 al=step1
+call lg_box x=0 y=12.7 z=-24.718 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=12.95 z=-24.135 w=5 h=1.7 d=0.75 al=step1
+call lg_box x=0 y=13.2 z=-23.552 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=13.45 z=-22.969 w=5 h=1.7 d=0.75 al=step1
+call lg_box x=0 y=13.7 z=-22.386 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=13.95 z=-21.803 w=5 h=1.7 d=0.75 al=step1
+call lg_box x=0 y=14.2 z=-21.22 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=14.45 z=-20.637 w=5 h=1.7 d=0.75 al=step1
+call lg_box x=0 y=14.7 z=-20.054 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=14.95 z=-19.471 w=5 h=1.7 d=0.75 al=step1
+call lg_box x=0 y=15.2 z=-18.888 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=15.45 z=-18.305 w=5 h=1.7 d=0.75 al=step1
+call lg_box x=0 y=15.7 z=-17.722 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=15.95 z=-17.139 w=5 h=1.7 d=0.75 al=step1
+call lg_box x=0 y=16.2 z=-16.556 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=16.45 z=-15.973 w=5 h=1.7 d=0.75 al=step1
+call lg_box x=0 y=16.7 z=-15.39 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=16.95 z=-14.807 w=5 h=1.7 d=0.75 al=step1
+call lg_box x=0 y=17.2 z=-14.224 w=5 h=1.7 d=0.75 al=step2
 pop
 push at -2.75 -28 h=12.05 yaw=0
-call lg_box x=0 y=1.05 z=0 w=.12 h=.12 d=30.4 al=railw tilt=-23.2
-call lg_box x=0 y=.45 z=0 w=.1 h=.5 d=30.4 al=railw tilt=-23.2
+call lg_box x=0.000 y=-1.944 z=-6.985 w=.12 h=.12 d=15.200 al=railw tilt=-23.2
+call lg_box x=0.000 y=4.044 z=6.985 w=.12 h=.12 d=15.200 al=railw tilt=-23.2
+call lg_box x=0.000 y=-2.544 z=-6.985 w=.1 h=.5 d=15.200 al=railw tilt=-23.2
+call lg_box x=0.000 y=3.444 z=6.985 w=.1 h=.5 d=15.200 al=railw tilt=-23.2
 call lg_box x=0 y=-5.655 z=-13.75 w=0.24 h=2.25 d=0.24 al=post
 call lg_box x=0 y=-4.479 z=-11 w=0.24 h=2.25 d=0.24 al=post
 call lg_box x=0 y=-3.303 z=-8.25 w=0.24 h=2.25 d=0.24 al=post
@@ -422,8 +451,10 @@ call lg_box x=0 y=4.929 z=11 w=0.24 h=2.25 d=0.24 al=post
 call lg_box x=0 y=6.105 z=13.75 w=0.24 h=2.25 d=0.24 al=post
 pop
 push at 2.75 -28 h=12.05 yaw=0
-call lg_box x=0 y=1.05 z=0 w=.12 h=.12 d=30.4 al=railw tilt=-23.2
-call lg_box x=0 y=.45 z=0 w=.1 h=.5 d=30.4 al=railw tilt=-23.2
+call lg_box x=0.000 y=-1.944 z=-6.985 w=.12 h=.12 d=15.200 al=railw tilt=-23.2
+call lg_box x=0.000 y=4.044 z=6.985 w=.12 h=.12 d=15.200 al=railw tilt=-23.2
+call lg_box x=0.000 y=-2.544 z=-6.985 w=.1 h=.5 d=15.200 al=railw tilt=-23.2
+call lg_box x=0.000 y=3.444 z=6.985 w=.1 h=.5 d=15.200 al=railw tilt=-23.2
 call lg_box x=0 y=-5.655 z=-13.75 w=0.24 h=2.25 d=0.24 al=post
 call lg_box x=0 y=-4.479 z=-11 w=0.24 h=2.25 d=0.24 al=post
 call lg_box x=0 y=-3.303 z=-8.25 w=0.24 h=2.25 d=0.24 al=post
@@ -3348,18 +3379,30 @@ call lg_box x=100 y=3.565 z=6.65 w=0.4 h=0.73 d=0.2 al=bench2
 call lg_box x=100 y=3.565 z=9.75 w=0.4 h=0.73 d=0.2 al=bench2
 call lg_box x=118.5 y=3.4 z=-12.85 w=19 h=2 d=0.3 al=apron
 call lg_box x=118.5 y=3.4 z=12.85 w=19 h=2 d=0.3 al=apron
-call lg_box x=109.15 y=3.4 z=0 w=0.3 h=2 d=26 al=apron
-call lg_box x=127.85 y=3.4 z=0 w=0.3 h=2 d=26 al=apron
-call lg_box x=118.5 y=4.31 z=0 w=19 h=0.18 d=26 al=stagef
-call lg_box x=110 y=4.404 z=0 w=0.06 h=0.017 d=25.8 al=stagel
-call lg_box x=112 y=4.404 z=0 w=0.06 h=0.017 d=25.8 al=stagel
-call lg_box x=114 y=4.404 z=0 w=0.06 h=0.017 d=25.8 al=stagel
-call lg_box x=116 y=4.404 z=0 w=0.06 h=0.017 d=25.8 al=stagel
-call lg_box x=118 y=4.404 z=0 w=0.06 h=0.017 d=25.8 al=stagel
-call lg_box x=120 y=4.404 z=0 w=0.06 h=0.017 d=25.8 al=stagel
-call lg_box x=122 y=4.404 z=0 w=0.06 h=0.017 d=25.8 al=stagel
-call lg_box x=124 y=4.404 z=0 w=0.06 h=0.017 d=25.8 al=stagel
-call lg_box x=126 y=4.404 z=0 w=0.06 h=0.017 d=25.8 al=stagel
+call lg_box x=109.150 y=3.400 z=-6.500 w=0.3 h=2 d=13.000 al=apron
+call lg_box x=109.150 y=3.400 z=6.500 w=0.3 h=2 d=13.000 al=apron
+call lg_box x=127.850 y=3.400 z=-6.500 w=0.3 h=2 d=13.000 al=apron
+call lg_box x=127.850 y=3.400 z=6.500 w=0.3 h=2 d=13.000 al=apron
+call lg_box x=118.500 y=4.310 z=-6.500 w=19 h=0.18 d=13.000 al=stagef
+call lg_box x=118.500 y=4.310 z=6.500 w=19 h=0.18 d=13.000 al=stagef
+call lg_box x=110.000 y=4.404 z=-6.450 w=0.06 h=0.017 d=12.900 al=stagel
+call lg_box x=110.000 y=4.404 z=6.450 w=0.06 h=0.017 d=12.900 al=stagel
+call lg_box x=112.000 y=4.404 z=-6.450 w=0.06 h=0.017 d=12.900 al=stagel
+call lg_box x=112.000 y=4.404 z=6.450 w=0.06 h=0.017 d=12.900 al=stagel
+call lg_box x=114.000 y=4.404 z=-6.450 w=0.06 h=0.017 d=12.900 al=stagel
+call lg_box x=114.000 y=4.404 z=6.450 w=0.06 h=0.017 d=12.900 al=stagel
+call lg_box x=116.000 y=4.404 z=-6.450 w=0.06 h=0.017 d=12.900 al=stagel
+call lg_box x=116.000 y=4.404 z=6.450 w=0.06 h=0.017 d=12.900 al=stagel
+call lg_box x=118.000 y=4.404 z=-6.450 w=0.06 h=0.017 d=12.900 al=stagel
+call lg_box x=118.000 y=4.404 z=6.450 w=0.06 h=0.017 d=12.900 al=stagel
+call lg_box x=120.000 y=4.404 z=-6.450 w=0.06 h=0.017 d=12.900 al=stagel
+call lg_box x=120.000 y=4.404 z=6.450 w=0.06 h=0.017 d=12.900 al=stagel
+call lg_box x=122.000 y=4.404 z=-6.450 w=0.06 h=0.017 d=12.900 al=stagel
+call lg_box x=122.000 y=4.404 z=6.450 w=0.06 h=0.017 d=12.900 al=stagel
+call lg_box x=124.000 y=4.404 z=-6.450 w=0.06 h=0.017 d=12.900 al=stagel
+call lg_box x=124.000 y=4.404 z=6.450 w=0.06 h=0.017 d=12.900 al=stagel
+call lg_box x=126.000 y=4.404 z=-6.450 w=0.06 h=0.017 d=12.900 al=stagel
+call lg_box x=126.000 y=4.404 z=6.450 w=0.06 h=0.017 d=12.900 al=stagel
 call lg_box x=107.17 y=2.867 z=-9.4 w=0.34 h=0.733 d=2 al=stagef
 call lg_box x=121 y=2.867 z=-14.83 w=2 h=0.733 d=0.34 al=stagef
 call lg_box x=107.17 y=2.867 z=9.4 w=0.34 h=0.733 d=2 al=stagef
@@ -3396,7 +3439,8 @@ call lg_box x=119.15 y=12.9 z=-12.1 w=17.5 h=0.4 d=0.4 al=proz
 call lg_box x=111 y=7.75 z=12.15 w=1.2 h=10.5 d=1.5 al=proz
 call lg_box x=127.65 y=7.75 z=12.15 w=0.5 h=10.5 d=1.1 al=proz
 call lg_box x=119.15 y=12.9 z=12.1 w=17.5 h=0.4 d=0.4 al=proz
-call lg_box x=111 y=13.75 z=0 w=1.4 h=1.5 d=26.4 al=proz
+call lg_box x=111.000 y=13.750 z=-6.600 w=1.4 h=1.5 d=13.200 al=proz
+call lg_box x=111.000 y=13.750 z=6.600 w=1.4 h=1.5 d=13.200 al=proz
 call lg_box x=110.25 y=13.75 z=0 w=0.1 h=1.2 d=18 al=prozg
 call lg_box x=111 y=8.715 z=-0.35 w=0.24 h=8.57 d=0.74 al=curL0
 call lg_box x=110.9 y=8.715 z=-1.05 w=0.24 h=8.57 d=0.74 al=curL0
@@ -3729,7 +3773,8 @@ call lg_box x=125.8 y=10.6 z=0 w=.16 h=4.6 d=2.66 al=moonout tilt=30
 call lg_box x=125.8 y=10.6 z=0 w=.16 h=4.6 d=2.66 al=moonout tilt=-120
 call lg_box x=125.8 y=10.6 z=0 w=.16 h=4.6 d=2.66 al=moonout tilt=60
 call lg_box x=125.8 y=10.6 z=0 w=.16 h=4.6 d=2.66 al=moonout tilt=-150
-call lg_box x=125.8 y=12.95 z=0 w=0.1 h=0.3 d=23.8 al=beamw
+call lg_box x=125.800 y=12.950 z=-5.950 w=0.1 h=0.3 d=11.900 al=beamw
+call lg_box x=125.800 y=12.950 z=5.950 w=0.1 h=0.3 d=11.900 al=beamw
 prop moonout obj.name=moon on stage
 prop moonout beh.hidden=1
 call lg_box x=121.675 y=9.3 z=0 w=0.15 h=7.4 d=0.12 al=mrope

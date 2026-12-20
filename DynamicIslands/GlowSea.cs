@@ -52,7 +52,7 @@ namespace DynamicIslands.Editor
 			return WorldOptions.Unit(seed, night, Salt) < Chance;
 		}
 
-		static AzureSkyController Sky { get { if (sky == null) sky = RaftSkySea.Sky ?? UnityEngine.Object.FindObjectOfType<AzureSkyController>(); return sky; } }
+		static AzureSkyController Sky { get { if (sky == null) sky = RaftSkySea.SkyNow; return sky; } }
 
 		/// <summary>This night's number: the day it began on (after midnight Raft's counter is one ahead).</summary>
 		public static int Night
@@ -262,7 +262,7 @@ namespace DynamicIslands.Editor
 		internal void Refresh()
 		{
 			centre = Centre();
-			if (water == null) water = RaftSkySea.Sea ?? FindObjectOfType<UltimateWater.Water>();
+			if (water == null) water = RaftSkySea.Sea != null ? RaftSkySea.Sea : FindObjectOfType<UltimateWater.Water>();
 			SampleHeights();
 			ScanFish();
 		}

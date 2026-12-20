@@ -64,10 +64,10 @@ walk 0 -44 to 0 -28 to 0 -14 to 0 -8.5 h=19.3
 use house door at 0 -5.8
 wait 4
 walk 0 -8.5 to 0 -5 to -2.5 -3 to -2.8 2.5 to -4.8 3.9 to -4.8 5.15 to 0 5.15 to 4.7 5.15 h=23.2
-walk 4.7 5.15 to 4.8 0 to 4.8 -5.15 to 0 -5.15 to -4.7 -5.15 h=27.1
-walk -4.7 -5.15 to -2.6 -3 to -2.6 2.5 to -4.8 3.6 to -4.8 5.15 to 0 5.15 to 4.7 5.15 h=31
-walk 4.7 5.15 to 4.8 0 to 4.8 -5.15 to 0 -5.15 to -4.7 -5.15 h=34.9
-walk -4.7 -5.15 to -1.5 -3 to 3 0 to 7.2 0 h=34.9
+walk 4.7 5.15 to 4.8 0 to 4.8 -5.15 to 0 -5.15 to -4.7 -5.15 h=27.1 below=24.8
+walk -4.7 -5.15 to -4.8 -3.5 to -2.6 -3 to -2.6 2.5 to -4.8 3.6 to -4.8 5.15 to 0 5.15 to 4.7 5.15 h=31 below=28.7
+walk 4.7 5.15 to 4.8 0 to 4.8 -5.15 to 0 -5.15 to -4.7 -5.15 h=34.9 below=32.6
+walk -4.7 -5.15 to -4.8 -3.5 to -1.5 -3 to 3 0 to 7.2 0 h=34.9 below=36.5
 open The Lamplighter's Chest
 expect message ONLY AFTER
 use moon upstairs at 0 0
@@ -140,7 +140,12 @@ expect shown Ottoline on the Stage
 expect shown Gus in a Hat
 expect hidden The Man with the Broom
 # the play
-walk 108 -18 to 121 -17 to 121 -13 to 121 -11.6 to 117 -11 h=5.5
+expect stand 121 -14.16 h=3.7 below=7
+expect stand 121 -12 h=4.4 below=7
+expect stand 117 -11 h=4.4 below=7
+walk 108 -18 to 121 -17 to 121 -15.5
+walk 121 -16 to 121 -12 h=5.3
+walk 121 -11.6 to 117 -11 h=5.3 below=7
 zone prompt
 read Prompt Book, page 1
 use rope RAIN
@@ -148,7 +153,7 @@ expect message Four peas
 use rope CURTAIN
 expect message From the first row
 wait 6
-walk 117 -11 to 115 -6 to 112.5 0 to 110 2 h=5.5
+walk 117 -11 to 115 -6 to 112.5 0 to 110 2 h=5.3 below=7
 read Prompt Book, page 2
 use rope THUNDER
 wait 5

@@ -445,6 +445,9 @@ namespace DynamicIslands
 						yield return new WaitForSeconds(1f);
 						Vector3 z0 = me.transform.position;
 						Func<Vector3, float> zGround = p => { RaycastHit h; return Physics.Raycast(new Vector3(p.x, p.y + 40f, p.z), Vector3.down, out h, 120f, 1 << IslandSpawner.TerrainLayer) ? h.point.y : float.MinValue; };
+						// (a roof over the rider is no ground: when the highest thing is above him, what is under him counts. In a hill there is
+						// nothing under him - terrain isn't hit from inside - and the hill's height stays)
+						Func<Vector3, float> zUnder = p => { float top = zGround(p); RaycastHit h; return top > p.y && Physics.Raycast(p, Vector3.down, out h, 80f, 1 << IslandSpawner.TerrainLayer) ? h.point.y : top; };
 						try { zp.DetachFromCurrentZipline(); } catch { }
 						zp.AttachToZipline(zl, 0);
 						float zLen = new Vector2(zFar.x - zNear.x, zFar.z - zNear.z).magnitude, zLow = 999f, zHang = -999f, zSag = 0f;
@@ -491,7 +494,7 @@ namespace DynamicIslands
 							if (left < ZiplineEnds.FarSkip + 2f) break;
 							// (not the first NearSkip m, as the save's zipto: the rider sets off hanging under the rope's start, under his own deck's
 							// floor and posts - 11-21, Engine Court's tower lines read -3 m there, their riders carried on)
-							float g = new Vector2(p.x - zNear.x, p.z - zNear.z).magnitude < ZiplineEnds.NearSkip ? float.MinValue : zGround(p);
+							float g = new Vector2(p.x - zNear.x, p.z - zNear.z).magnitude < ZiplineEnds.NearSkip ? float.MinValue : zUnder(p);
 							if (g > float.MinValue && p.y - g < zLow) { zLow = p.y - g; zLowAt = p; }
 							if (zRope.Count > 1)
 							{
@@ -505,8 +508,10 @@ namespace DynamicIslands
 						Vector3 zIsl = playEntry.Position - new Vector3(playOffset.x, 0f, playOffset.y);
 						Log("  zipride: line " + zLen.ToString("F1", CultureInfo.InvariantCulture) + " m, its rope " + zRope.Count + " points sagging " + zSag.ToString("F2", CultureInfo.InvariantCulture) + " m, the player hangs " + zHang.ToString("F2", CultureInfo.InvariantCulture) + " m under the rope at the most; lowest over the ground " +
 							zLow.ToString("F2", CultureInfo.InvariantCulture) + " m at " + (zLowAt.x - zIsl.x).ToString("F1", CultureInfo.InvariantCulture) + " " + (zLowAt.z - zIsl.z).ToString("F1", CultureInfo.InvariantCulture) +
-							(zOffAt != Vector3.zero ? "; let go of the line at " + (zOffAt.x - zIsl.x).ToString("F1", CultureInfo.InvariantCulture) + " " + (zOffAt.z - zIsl.z).ToString("F1", CultureInfo.InvariantCulture) + " " + (zOffAt.y - zGround(zOffAt)).ToString("F2", CultureInfo.InvariantCulture) + " m over the ground" : "") + ";" + zParams);
-						Check(ref ok, zLeft < ZiplineEnds.FarSkip + 2.5f, "zipride " + t[1] + " " + t[2] + ": carried " + Vector3.Distance(z0, zLast).ToString("F1", CultureInfo.InvariantCulture) + " m, " + zLeft.ToString("F1", CultureInfo.InvariantCulture) + " m short of the far end");
+							(zOffAt != Vector3.zero ? "; let go of the line at " + (zOffAt.x - zIsl.x).ToString("F1", CultureInfo.InvariantCulture) + " " + (zOffAt.z - zIsl.z).ToString("F1", CultureInfo.InvariantCulture) + " " + (zOffAt.y - zUnder(zOffAt)).ToString("F2", CultureInfo.InvariantCulture) + " m over the ground" : "") + ";" + zParams);
+						// (a gentle line lets go further from its end, ~1.4 m / slope: right when there is a floor close under him)
+						bool zDown = zOffAt != Vector3.zero && zLeft < ZiplineEnds.FarSkip + 5f && zOffAt.y - zUnder(zOffAt) < 3f && zOffAt.y - zUnder(zOffAt) > -0.2f;
+						Check(ref ok, zLeft < ZiplineEnds.FarSkip + 2.5f || zDown, "zipride " + t[1] + " " + t[2] + ": carried " + Vector3.Distance(z0, zLast).ToString("F1", CultureInfo.InvariantCulture) + " m, " + zLeft.ToString("F1", CultureInfo.InvariantCulture) + " m short of the far end");
 						Check(ref ok, zLow > -0.2f, "zipride " + t[1] + " " + t[2] + ": the rider stays over the ground (lowest " + zLow.ToString("F2", CultureInfo.InvariantCulture) + " m)");
 						checks += 2;
 						yield return new WaitForSeconds(1f);
@@ -579,8 +584,10 @@ namespace DynamicIslands
 					{
 						// (dig [n]: the island's buried treasure n (0 = the first) dug up as a player's shovel does - three digs -
 						// and its chest picked up)
-						int dn = t.Length > 1 ? int.Parse(t[1], CultureInfo.InvariantCulture) : 0;
-						BuriedTreasure bt = playEntry.Root.GetComponentsInChildren<BuriedTreasure>(true).FirstOrDefault(b => b.Number == dn);
+						bool digAt = t.Length > 3 && t[1] == "at";
+						int dn = t.Length > 1 && !digAt ? int.Parse(t[1], CultureInfo.InvariantCulture) : 0;
+						BuriedTreasure bt = digAt ? playEntry.Root.GetComponentsInChildren<BuriedTreasure>(true).OrderBy(b => ScFlat(b.transform.position, PlayPoint(F(t[2]), F(t[3])))).FirstOrDefault(b => ScFlat(b.transform.position, PlayPoint(F(t[2]), F(t[3]))) < 4f)
+							: playEntry.Root.GetComponentsInChildren<BuriedTreasure>(true).FirstOrDefault(b => b.Number == dn);
 						Check(ref ok, bt != null && bt.Point != null, "buried treasure " + dn + " there");
 						if (bt == null || bt.Point == null) break;
 						MethodInfo digOnce = typeof(TreasurePoint).GetMethod("ProgressExcevation", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
@@ -1009,6 +1016,16 @@ namespace DynamicIslands
 						AzureSkyHour(F(t[1]));
 						yield return new WaitForSeconds(1f);
 						break;
+					case "day":
+					{
+						// day <n> | day +<n>: Raft's day counter set (or moved on), for a plan's later islands
+						int want = t[1].StartsWith("+") ? WorldManager.DayCounter + int.Parse(t[1].Substring(1)) : int.Parse(t[1]);
+						SetDay(want);
+						Check(ref ok, WorldManager.DayCounter == want, "day " + want + " (" + WorldManager.DayCounter + ")");
+						StoryChain.Tick();
+						yield return new WaitForSeconds(1f);
+						break;
+					}
 					case "offset":
 						// offset <x> <z>: the island's land centre from its recipe's origin (the recipe says so when it saves)
 						playOffset = new Vector2(F(t[1]), F(t[2]));

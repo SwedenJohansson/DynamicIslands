@@ -70,7 +70,7 @@ expect message isn't whole
 | `wear` / `unwear` | `<Item>` | Puts an item on (or takes it off) in an equip slot, as play does: a hat for a `wears\|Hat_Pirate` check. It comes from nowhere and goes nowhere: the bag is not touched. |
 | `zipride` | `<x> <z> [seconds=15]` | Rides the zipline line whose near end is nearest x z (11-20): gives the zipline tool, puts the player on the near floor and hooks on as Raft's zipline does (`ZiplinePlayer.AttachToZipline`). Logs the line's length, how far its rope sags, how far the player hangs under the rope at the most, the lowest height over the ground on the way, where the player let go (`IsAttachedToZipline` false) and `ZiplinePlayer`'s ground settings; checks that the line carries the player to its far end and that the player stays over the ground. Two checks. |
 | `look` | `<object name> [seconds=2]` | Turns the player's view on the named object and keeps it there ("Look at" steps and `on.look`; stand in the zone first). `still` and `dark` steps need only `zone` + `wait` |
-| `dig` | `[n]` | Digs up the island's buried treasure n (0, the first: `treasure` / `Treasure_Buried`) as a player's shovel does, three digs, and picks up its chest (`BuriedTreasure`, `TreasurePoint`); its `treasure.loot` is given then. |
+| `dig` | `[n]` or `at x z` | Digs up the island's buried treasure n (or the one nearest x z, within 4 m; 0, the first: `treasure` / `Treasure_Buried`) as a player's shovel does, three digs, and picks up its chest (`BuriedTreasure`, `TreasurePoint`); its `treasure.loot` is given then. |
 | `kill` | `<label>` | Waits up to 15 s for the island's animals of that label, then defeats all of them (`ScKill`), the player moved to each, and puts the player back where it stood. |
 | `catch` | `<label> [n]` | Catches n (default 1) of the island's own spawner animals (`ScCarryHome`). |
 | `craft` / `fish` | `<Item> [n]` | The player made it (crafted or cooked) / caught it with the rod: the item in the bag and the quest told (`QuestSteps.Made` / `Caught`). It counts only while that step is the current one, as in play. No machine or rod is used: check by hand that the island has a grill in reach or tells the player to bring one. |
@@ -84,6 +84,7 @@ expect message isn't whole
 | `expect` | see below | A check. |
 | `wait` | `[s]` | Waits s seconds (default 1). |
 | `hour` | `<h>` | Time of day (`AzureSkyHour`). |
+| `day` | `<n>` or `+<n>` | Raft's day counter set, or moved on by n days (a plan's `later:10` islands). |
 | `weather` | `[name]` | Raft's weather whose name contains the text, set at once (`PlayWeather`); with no name or no match, logs the weathers. |
 | `log` | `<text>` | Writes the text to the log. |
 | `empty` | | In a `CI ` world or one `CINewWorld` made this session: the player's inventory emptied (its blueprints noted first), as a player makes room before a chest whose loot would drop for a full bag. |

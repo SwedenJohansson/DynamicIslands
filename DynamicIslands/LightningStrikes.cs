@@ -255,7 +255,7 @@ namespace DynamicIslands.Editor
 			float distance = Vector3.Distance(eye, at);
 			try
 			{
-				AzureSkyController sky = RaftSkySea.Sky ?? ComponentManager<AzureSkyController>.Value ?? UnityEngine.Object.FindObjectOfType<AzureSkyController>();
+				AzureSkyController sky = RaftSkySea.SkyNow;
 				var list = sky != null ? Traverse.Create(sky).Field("thunderList").GetValue() as System.Collections.IList : null;
 				if (list != null && list.Count > 0)
 				{
