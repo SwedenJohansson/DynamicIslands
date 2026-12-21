@@ -1205,8 +1205,6 @@ place Note_Sign drainnote at 19 -31.9 ground yaw=300 sit
 push at 0 0 h=0
 place TP_Icicles03 icedeco at 22 -35.2 y=7.3 yaw=286
 place TP_Icicles03 icedeco at 31 -31.6 y=7.3 yaw=403
-place TP_Icicles03 icedeco at 37.6 -19 y=7.3 yaw=488.8
-place TP_Icicles03 icedeco at 35.2 -8 y=7.3 yaw=457.6
 place Story_Light lm_drain at 24 -35.1 y=6.3 yaw=0
 place Story_Light lm_drain at 34.4 -28 y=6.3 yaw=0
 place Story_Light lm_drain at 38.2 -17 y=6.3 yaw=0
@@ -1514,7 +1512,7 @@ place Pickup_Landmark_BerryBush - at 3.6 2.4 y=0.62 yaw=270 scale=.45
 place Flowerpot_01 - at -7.4 -1.4 y=0.12 yaw=0 scale=1.5
 place Flowerpot_02 - at -7.2 -3.4 y=0.12 yaw=80 scale=1.5
 place Flowerpot_03 - at 7.4 -1.2 y=0.12 yaw=160 scale=1.5
-place Flowerpot_01 - at 3.2 -7.6 y=0.12 yaw=240 scale=1.5
+place Flowerpot_01 - at 2.2 -6.8 y=0.12 yaw=240 scale=1.5
 place TangaroaBench - at 4.6 -1.6 y=0.12 yaw=250
 place Loot_Chest domebox at 3.2 -5.4 y=0.12 yaw=200 sit
 place Loot_Crate fruitbox at 6.2 -1 y=0.12 yaw=60
@@ -1572,7 +1570,7 @@ place Placeable_Firework rocket at 2.55 -2.25 y=0.5 yaw=80
 pop
 place Note_Sign rocketnote at 23.8 7.8 ground yaw=20 sit
 push at 0 0 h=0
-place Loot_Chest lendbox at 19.4 12.2 y=22.2 yaw=60 sit
+place Loot_Chest lendbox at 19.9 11.7 y=22.2 yaw=60 sit
 call lg_box x=18.75 y=22.6 z=7 w=0.3 h=3.2 d=2 al=woodd
 call lg_box x=19.03 y=22.49 z=7 w=0.3 h=2.98 d=2 al=woodd
 call lg_box x=19.31 y=22.38 z=7 w=0.3 h=2.76 d=2 al=woodd

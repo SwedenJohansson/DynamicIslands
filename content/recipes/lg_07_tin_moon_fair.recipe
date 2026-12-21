@@ -2014,6 +2014,46 @@ place Zone_Sound music2 at 66 26 h=8
 prop music2 obj.name=music2
 prop music2 sound.event=event:/raft/radio/cassette/cassette04
 prop music2 sound.volume=0.35
+# --- the Wintering Cage: optional hard cave (a hyena boss, the strongbox) under the second mesa ----------------------------
+dig -47,38 -47.4,44 -48.6,49.4 r=2 slope=0 as=cageway
+dig -48.6,49.4 -49.6,55 -50.6,61 r=4.2 slope=0 as=cagehall
+dig -49.6,55.6 -54.6,56.4 r=4.2 slope=0 as=cagehall
+caveloot cageway dirt=1 mush=0 stone=2 vines=0 titanium=1
+caveloot cagehall dirt=0 mush=0 stone=2 vines=0 titanium=2 chest=cagebox
+place Note_Sign cagesign at -44.6 36.4 ground yaw=200 sit
+push at 0 0 h=0
+place Story_Light lm_cage at -47.2 42.6 y=4.6 yaw=0
+place Story_Light lm_cage at -48.4 49 y=4.8 yaw=0
+place Story_Light lm_cage at -52 57 y=5.4 yaw=0
+place Story_Light lm_cage at -50.4 61.4 y=5.4 yaw=0
+prop lm_cage light.bare=1
+place RT_Fence cagebars0 at -53.4 60.2 y=3 yaw=30
+place RT_Fence cagebars1 at -46.6 59.4 y=3 yaw=330
+place TangaroaBucket cagetub at -46.4 56.2 y=3 yaw=20
+place Zone_Trigger cagezone at -49.6 54.6 y=4 yaw=0
+prop cagezone obj.name=cagezone
+prop cagezone zone.id=cage07
+prop cagezone zone.radius=5.5
+prop cagezone zone.message=It smells of old straw and wet dog. Something in the dark at the back starts to laugh.
+place Creature_Hyena cagelou at -51 60 y=3.3 yaw=160
+prop cagelou obj.name=Big Laughing Lou
+prop cagelou creature.count=1
+prop cagelou creature.size=2
+prop cagelou creature.health=12
+prop cagelou creature.damage=3
+prop cagelou creature.respawn=0
+prop cagelou creature.zone=cage07
+prop cagelou boss.phase=0.5
+prop cagelou boss.summon=3
+prop cagelou boss.speed=1.35
+prop cagelou on.defeat=message||Big Laughing Lou stops laughing. In the quiet you can hear the fair up above, very far away. The strongbox is at the back.
+loot cagebox TitaniumIngot*3;Bolt*6;Hinge*4;CircuitBoard*2;HealingSalve_Good*2;Arrow_Metal*12;Hat_Chef*1
+prop cagebox note.title=The Lean Year Takings
+prop cagebox loot.refill=0
+place Note_Paper cagepaper at -47.4 58.4 y=3.05 yaw=200
+note cagesign WINTERING CAGE - KEEP OUT | Property of P. & P. Dray.\n\nBIG LAUGHING LOU, the hyena who knows your name, is having her winter rest. She is very old, VERY big and VERY cross. She has friends.\n\nThe takings from the lean year are down there with her, in a tin box. They can stay there.\n\nIf you must: not alone. Two of you, and a long spear each.
+note cagepaper The Last Feed | Pim - I fed her through the bars and the bars aren't there any more. She laughs when she is hurt and then the others come, out of the holes in the back wall. I am NOT going down there again on my own and neither are you. The takings can wait for spring. - Posy
+pop
 # --- for two: the see-saw scale (only with a friend; nothing needs it) -----------------------------------------------------
 push at 25 -50 ground yaw=90
 call lg_disc x=-1.5 y=0.08 z=0 d=1.7 t=0.16 al=scalepan tilt=0 yaw=0
@@ -2071,6 +2111,9 @@ note dip Lucky Dip | GUS HARROW dug here for a whole month. He was sure that the
 note birdnote Do Not Argue With the Bird | The white bird lives up here. She drops rocks on people. It is not personal.\n\nShe has been saving up as well: the chest at the back is hers. We have decided to let her think that nobody knows.
 note pennynote Penny Rock | Ring it loudly. He liked to hear it from the gate.\n\nOn a clear night you can see the whole fair from here, and the moon on the wire, and behind that the other moon.\n\nTobias sat here on his last evening. He said that from this place you could not tell which was which. Then he said: "Can you keep it for me till I'm back?"\n\nP. and P.
 note rtwo For Two | One on each pan, and then ring the bell together.\n\nFor everybody who is one person: this is the only thing at the fair that you cannot win. It has nothing in it that you need, we checked.\n\nWe go on it on our birthday. It has always said the same.
+prop lm_cage obj.name=Lamp
+prop lm_cage light.group=cage
+prop lm_cage light.on=1
 prop lm_fair obj.name=Lamp
 prop lm_fair light.group=fair
 prop lm_fair light.on=1

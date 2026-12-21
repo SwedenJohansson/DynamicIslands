@@ -1114,7 +1114,7 @@ call lg_box x=0 y=1.17 z=47.125 w=0.16 h=0.22 d=0.15 al=jamjar
 prop jamjar obj.name=the good jam
 prop jamjar beh.use=Take the jar in the middle
 prop jamjar on.use=signal||jam\nhide|the good jam\nsound||event:/ui/click\nmessage||Strawberry, and something else, that nobody will tell you. The label says: FOR WHEN THERE ARE PEOPLE.
-place Note_Sign jamsign at 0 47.5 y=1.75 yaw=180 scale=.6
+place Note_Sign jamsign at 0 47.42 y=1.06 yaw=180 scale=.6 sit
 place Loot_ChestSmall devbox at 1 47 y=1.06 yaw=180
 loot devbox Hat_Dev*1;Cassette_TradingPost*1
 prop devbox note.title=For the one who draws the next island

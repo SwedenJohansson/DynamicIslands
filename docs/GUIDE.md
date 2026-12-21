@@ -5706,7 +5706,9 @@ make the main story; after the tenth, two more come ten in-game days later each 
 twenty days (`later:10-20`) and the last, a home to stay on, ten days after that. The **zipline** is given on the first
 island and every later island has a line to ride. Caves hold small loot chests, the Tin Moon Fair has an arcade
 computer of five small tests (any three open the way: one player can do them all, or each player one), and a giant
-polar bear roams Yesterday's Winter - keep away from her. All of Raft's story blueprints are in the islands' chests
+polar bear roams Yesterday's Winter - keep away from her. Two optional hard caves are best done by two players: the Wintering Cage
+under the Tin Moon Fair's second mesa (a huge hyena who calls her pack at half health) and the Kiln in the foot of
+Wren's Move's volcano (a huge boar); each guards a chest of titanium, parts and a hat. All of Raft's story blueprints are in the islands' chests
 and rewards. The last note of the story comes from Wren herself. The library shows it first, as **RECOMMENDED**.
 
 | Island | Receiver | What it is |

@@ -19,7 +19,8 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   **solved** event, so a quest can ask for "any three of five": one player does them all, or each player one.
 - **New storyline: The Long Game** (in the library, recommended): fourteen islands, one treasure hunt by a maker of
   board games for his granddaughter - every island a game of its own, ten main ones and four that come days later. The
-  zipline comes on the first island; caves have loot chests; there is an arcade computer and a giant polar bear.
+  zipline comes on the first island; caves have loot chests; there is an arcade computer, a giant polar bear and two
+  hard optional caves with a boss each (best with two players).
 - **Recommended storyline.** The library's Storylines tab shows its featured storyline at the top, under
   **RECOMMENDED - START HERE**, in a larger row with a **Recommended** tag; the others follow under **MORE STORYLINES**.
 

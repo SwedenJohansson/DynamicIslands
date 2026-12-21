@@ -898,7 +898,7 @@ prop peg3 beh.use=Take a spare mayor's hat
 prop peg3 if.use=signal|trunk3\n!has|Hat_Mayor|1
 prop peg3 on.use=give||Hat_Mayor*1\nmessage||One spare mayor's hat. The Lantern Players lose a hat a week.
 prop peg3 else.use=message||The spare mayor's hat is for a company that has lost its first one. Find the Costume Trunk first; if the hat is already yours, it is on your head or in your bag.
-place Note_Sign pegsign at 12.75 5.3 y=8.3 yaw=180
+place Note_Sign pegsign at 12.75 4.3 y=5.2 yaw=180 scale=.7 sit
 # --- Act One: the sea ------------------------------------------------------------------------------------------------------
 call lg_box x=0 y=7.8 z=19.3 w=18.4 h=5.2 d=0.1 al=s1sky
 call lg_disc x=5.5 y=9 z=19.2 d=1.8 t=0.12 al=s1sun tilt=90 yaw=0
