@@ -602,7 +602,7 @@ prop denchest note.title=What the Snake Swallowed
 prop denchest loot.refill=0
 loot denchest Scrap*6;MetalOre*3;CopperOre*3;Glass*2;Cooked_Salmon*1
 # --- the Lost Property Office (west knoll) --------------------------------------------------------------------------------
-place Placeable_WorldGlobe - at -71.2 21 h=4.65 yaw=0 scale=1.6 drop
+place Placeable_WorldGlobe lostglobe at -70.1 20.6 h=4.65 yaw=0 scale=1.6 drop
 place Placeable_Chair_Stool - at -69.2 21.6 h=4.65 yaw=30 drop
 place Tire_01 - at -70.8 19 h=4.65 yaw=0 drop
 place Placeable_Lantern_Metal - at -69.6 19.4 h=4.8500000000000005 yaw=0 drop

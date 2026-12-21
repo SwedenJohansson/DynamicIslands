@@ -778,10 +778,10 @@ pop
 prop nestlid obj.name=nestlid
 prop nestlid beh.use=Lift the lid
 prop nestlid on.use=message||Nailed down. Something under it hums, and the boards are warm with moving air.
-place Loot_Chest nestchest at 3.3 50.6 h=4.7 yaw=140
-place Bird_Nest - at 8.6 50.4 h=4.7 scale=2.2
-place Bird_Nest - at 8.4 45.4 h=4.7 scale=1.6
-place Placeable_Lantern_Metal - at 3.4 45.4 h=4.9 drop
+place Loot_Chest nestchest at 3.3 49.0 h=4.7 yaw=140 drop
+place Bird_Nest - at 0.6 49.1 h=4.7 scale=1.5 drop
+place Bird_Nest - at -1.4 46.9 h=4.7 scale=1.2 drop
+place Placeable_Lantern_Metal nestlamp at 3.6 46.9 h=4.9 drop
 place Note_Paper nestnote at 2.9 48.4 h=5.2 drop
 prop nestchest obj.name=nestchest
 prop nestchest note.title=What the Bird Took

@@ -1203,10 +1203,10 @@ prop drainsay on.enter=message||A stone pipe, tall enough to stand in, smooth wi
 pop
 place Note_Sign drainnote at 19 -31.9 ground yaw=300 sit
 push at 0 0 h=0
-place TP_Icicles03 - at 22 -35.2 y=7.3 yaw=286
-place TP_Icicles03 - at 31 -31.6 y=7.3 yaw=403
-place TP_Icicles03 - at 37.6 -19 y=7.3 yaw=488.8
-place TP_Icicles03 - at 35.2 -8 y=7.3 yaw=457.6
+place TP_Icicles03 icedeco at 22 -35.2 y=7.3 yaw=286
+place TP_Icicles03 icedeco at 31 -31.6 y=7.3 yaw=403
+place TP_Icicles03 icedeco at 37.6 -19 y=7.3 yaw=488.8
+place TP_Icicles03 icedeco at 35.2 -8 y=7.3 yaw=457.6
 place Story_Light lm_drain at 24 -35.1 y=6.3 yaw=0
 place Story_Light lm_drain at 34.4 -28 y=6.3 yaw=0
 place Story_Light lm_drain at 38.2 -17 y=6.3 yaw=0
@@ -1216,11 +1216,11 @@ prop lm_drain light.bare=1
 pop
 # --- the ice cave, the hot pool, the ladder up -----------------------------------------------------------------------------
 push at 0 0 h=0
-place TP_StalagmiteCluster02_Snow - at 32.6 10 y=3.95 yaw=1010.6 scale=1.5
-place TP_StalagmiteCluster02_Snow - at 27.3 16.6 y=3.95 yaw=846.3 scale=2.0
-place TP_IcePillar04_Snow - at 33 18.6 y=3.95 yaw=1023 scale=0.8
-place TP_IcePillar04_Snow - at 27.1 20.4 y=3.95 yaw=840.1 scale=0.9
-place TP_StalagmiteCluster02_Snow - at 32.4 14.2 y=3.95 yaw=1004.4 scale=1.2
+place TP_IcePillar01 icedeco at 32.6 10 y=3.95 yaw=1010.6 scale=1.0
+place TP_IcePillar02 icedeco at 27.3 16.6 y=3.95 yaw=846.3 scale=1.1
+place TP_IcePillar01 icedeco at 33 18.6 y=3.95 yaw=1023 scale=0.8
+place TP_IcePillar02 icedeco at 27.1 20.4 y=3.95 yaw=840.1 scale=0.9
+place TP_IcePillar02 icedeco at 32.4 14.2 y=3.95 yaw=1004.4 scale=0.8
 place Placeable_Cropplot_Medium - at 32.6 16.2 y=4.05 yaw=90
 place Note_Paper rehearsal at 32.3 16.2 y=4.85 yaw=60
 place Loot_Chest cavebox at 27.6 11 y=4.05 yaw=120 sit
@@ -1241,16 +1241,8 @@ prop cavesay obj.name=cavesay
 prop cavesay zone.id=icecave
 prop cavesay zone.radius=2.6
 prop cavesay on.enter=message||The pipe opens into a cave of blue ice. It is WARM in here. High above you, at the top of a long ladder, there is light, and something very like a palm leaf.
-call lg_disc x=20.3 y=4.17 z=13 d=3.9 t=0.3 al=stonebase tilt=0 yaw=0
-call lg_disc x=20.3 y=4.3 z=13 d=3.3 t=0.1 al=poolw tilt=0 yaw=0
-place TP_StalagmiteCluster02_Snow - at 21.985 11.714 y=4 yaw=40 scale=.7
-place TP_StalagmiteCluster02_Snow - at 20.682 11.03 y=4 yaw=80 scale=.7
-place TP_StalagmiteCluster02_Snow - at 19.2 11.268 y=4 yaw=120 scale=.7
-place TP_StalagmiteCluster02_Snow - at 18.233 12.316 y=4 yaw=160 scale=.7
-place TP_StalagmiteCluster02_Snow - at 18.233 13.684 y=4 yaw=200 scale=.7
-place TP_StalagmiteCluster02_Snow - at 19.2 14.732 y=4 yaw=240 scale=.7
-place TP_StalagmiteCluster02_Snow - at 20.682 14.97 y=4 yaw=280 scale=.7
-place TP_StalagmiteCluster02_Snow - at 21.985 14.286 y=4 yaw=320 scale=.7
+call lg_disc x=20.3 y=3.56 z=13 d=3.6 t=1 al=stonebase tilt=0 yaw=0
+call lg_disc x=20.3 y=4.075 z=13 d=3 t=0.03 al=poolw tilt=0 yaw=0
 place Note_Sign poolnote at 23.6 15 y=4.05 yaw=250
 place Story_Light lm_pool at 21 13 y=6.6 yaw=0
 prop lm_pool light.bare=1
