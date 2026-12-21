@@ -620,7 +620,7 @@ namespace DynamicIslands.Editor
 				tm.alignment = TextAlignment.Center;
 				tm.color = new Color(0.16f, 0.1f, 0.05f);
 				MeshRenderer mr = go2.GetComponent<MeshRenderer>();
-				mr.sharedMaterial = UIKit.Font.material;
+				mr.sharedMaterial = UIKit.WritingMaterial;
 				mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
 			}
 			tm.text = Wrap(title, 14);
@@ -666,7 +666,7 @@ namespace DynamicIslands.Editor
 				tm.color = new Color(0.12f, 0.1f, 0.08f, 0.85f);
 				tm.text = text;
 				MeshRenderer mr = t.GetComponent<MeshRenderer>();
-				mr.sharedMaterial = UIKit.Font.material;
+				mr.sharedMaterial = UIKit.WritingMaterial;
 				mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
 				// Measured flat, then turned to face out of this side (a text mesh is read looking along its +z)
 				t.transform.rotation = Quaternion.identity;
@@ -677,7 +677,7 @@ namespace DynamicIslands.Editor
 				float fit = Mathf.Min(faceW * 0.8f / Mathf.Max(0.001f, w), faceH * 0.75f / Mathf.Max(0.001f, h));
 				t.transform.localRotation = Quaternion.LookRotation(-normal * side, up);
 				t.transform.localScale = Vector3.one * fit;
-				t.transform.localPosition = b.center + normal * side * (Vector3.Dot(b.extents, normal) + 0.004f / Mathf.Max(0.01f, Mathf.Abs(Vector3.Dot(ws, normal))));
+				t.transform.localPosition = b.center + normal * side * (Vector3.Dot(b.extents, normal) + 0.008f / Mathf.Max(0.01f, Mathf.Abs(Vector3.Dot(ws, normal))));
 			}
 		}
 

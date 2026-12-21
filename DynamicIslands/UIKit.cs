@@ -52,6 +52,29 @@ namespace DynamicIslands.Editor
 		/// <summary>Headings and buttons: Raft's ChineseRocks (capitals only), or the body font.</summary>
 		public static Font TitleFont { get { CaptureRaftLook(); return titleFont != null ? titleFont : Font; } }
 
+		static Material writing;
+
+		/// <summary>
+		/// The font for writing ON things in the world (boards, signs). A font's own material is drawn over everything,
+		/// so a board's words showed through walls and hills; this one hides behind what stands in front of it.
+		/// </summary>
+		public static Material WritingMaterial
+		{
+			get
+			{
+				Material own = Font.material;
+				if (writing != null && writing.mainTexture == own.mainTexture) return writing;
+				Shader shader = Shader.Find("UI/Default Font");
+				if (shader == null) shader = Shader.Find("UI/Default");
+				if (shader == null) return own;
+				writing = new Material(shader) { name = "CI_Writing", mainTexture = own.mainTexture };
+				writing.SetInt("unity_GUIZTestMode", (int)UnityEngine.Rendering.CompareFunction.LessEqual);
+				writing.SetVector("_TextureSampleAdd", new Vector4(1f, 1f, 1f, 0f)); // UI/Default: a font's picture only holds alpha
+				Debug.Log("[CUSTOM ISLANDS] Writing on boards and signs uses " + shader.name);
+				return writing;
+			}
+		}
+
 		static Font Arial { get { if (arial == null) arial = Resources.GetBuiltinResource<Font>("Arial.ttf"); return arial; } }
 
 		#region Raft's own look (sprites and fonts from memory)

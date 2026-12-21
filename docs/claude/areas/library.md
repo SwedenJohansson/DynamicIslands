@@ -7,7 +7,7 @@ Sharing islands and world plans. Export writes a pack (.zip), Import installs on
 |---|---|
 | `LibraryOnline.cs` | `LibraryClient` (`library.txt`, `Address`, `LoadIndex`, `Parse`, `StateOf`, `Picture`, `Download`), `LibraryEntry`, `LibraryFileRef` |
 | `LibraryDrive.cs` | `LibraryDrive`: a Google Drive folder library (`IsDrive`, `List`, `Find` path -> file id, `DownloadUrl`) |
-| `LibraryWindow.cs` | `LibraryWindow`: the ISLAND LIBRARY window (tabs 0 Storylines = plans, 1 Custom islands, 2 Community islands = island entries whose index `path` is under `community/` (`LibraryEntry.IsCommunity`, 3.6.2); search, `ShowDetail`, `OnMain`, `OnRemove`, `OpenSubmit` = Discord steps) |
+| `LibraryWindow.cs` | `LibraryWindow`: the ISLAND LIBRARY window (tabs 0 Storylines = plans, 1 Custom islands, 2 Community islands = island entries whose index `path` is under `community/` (`LibraryEntry.IsCommunity`, 3.6.2); tab 0 with a featured plan: headings RECOMMENDED / MORE STORYLINES (`AddHeading`), the featured rows 84 px with a Recommended pill, `CILibraryRecommended` checks it, 12-20; search, `ShowDetail`, `OnMain`, `OnRemove`, `OpenSubmit` = Discord steps) |
 | `LibraryPack.cs` | `LibraryInfo` (info.json), `LibraryInstalled`/`LibraryInstalledFile` (installed.json), `LibraryPackContents`, `LibraryPack` (`Export`, `ExportWith`, `Read`, `FromFiles`, `Validate`, `Install`, `Remove`, `ChangedFiles`, `WorldsUsing`), `LibrarySource` |
 | `LibraryJson.cs` | `LibraryJson`: `Parse`, `Write`, readers `Str`, `Int`, `Bool`, `Strings`, `Objects` |
 | `LibraryWindows.cs` | `LibraryExportWindow` (Export, Share -> `SubmitUrl`), `LibraryImportWindow` (Import, installed list, Tidy up), `WindowKeys` |

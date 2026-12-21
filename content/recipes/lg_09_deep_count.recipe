@@ -131,6 +131,20 @@ brush flatten at -24 19 r=6 s=20 frames=500 h=18
 brush flatten at -24 41 r=6 s=20 frames=500 h=18
 brush flatten at 27 19 r=8 s=20 frames=500 h=10
 brush flatten at 27 43 r=8 s=20 frames=500 h=10
+brush flatten from 19.5 13 to 19.5 48 r=3.2 s=20 frames=600 h=10
+brush flatten from 33.2 18 to 33.2 46 r=3 s=20 frames=600 h=10
+brush flatten from -17.8 15 to -17.8 45 r=2.2 s=20 frames=600 h=18
+brush flatten from -11 50.2 to 11 50.2 r=2.2 s=20 frames=600 h=3
+brush flatten at 8 50 r=2 s=20 frames=500 h=1.4
+brush flatten at 9 50 r=2 s=20 frames=500 h=1.4
+brush flatten at 10 50 r=2 s=20 frames=500 h=1.4
+brush flatten at 8 52.9 r=2 s=20 frames=500 h=3
+brush flatten at 9 52.9 r=2 s=20 frames=500 h=3
+brush flatten at 10 52.9 r=2 s=20 frames=500 h=3
+brush flatten from 37.2 21.8 to 37.2 24.2 r=2.4 s=20 frames=300 h=14.6
+brush flatten from 37.2 41.8 to 37.2 44.2 r=2.4 s=20 frames=300 h=14.6
+brush flatten from 32.3 21.5 to 32.3 24.5 r=2.4 s=20 frames=300 h=10
+brush flatten from 32.3 41.5 to 32.3 44.5 r=2.4 s=20 frames=300 h=10
 # --- the paint
 brush rock from -28 22 to 54 22 r=34 s=10 frames=60
 brush rock from 54 22 to 54 48 r=34 s=10 frames=60
@@ -143,10 +157,10 @@ brush sand from 0 -12 to 20 -12 r=6 s=10 frames=60
 brush sand from -12 56 to 14 56 r=4 s=10 frames=60
 posts off
 # --- the glow hall: in and out on the east shelf ---------------------------------------------------------------------------
-dig 33,23 40,23 52,24 62,30 63,38 54,44 42,43 33,43 r=2.2 slope=0 as=glowhall
+dig 32.6,23 40,23 52,24 62,30 63,38 54,44 42,43 32.6,43 r=2.2 slope=0 as=glowhall
 dig 52,24 55,27 r=4.2 slope=0 as=glowroom
 dig 62,33 59,36 r=4.2 slope=0 as=glowroom2
-dig -28,41 -36,41 -42,42 r=3 slope=0 as=wages
+dig -28.6,41 -36,41 -42,42 r=3 slope=0 as=wages
 dig -42,42 -45,42.5 r=4.2 slope=0 as=wagesroom
 dig 62,30 70,27 r=2 slope=0 as=deadend1
 dig 63,38 72,42 r=2 slope=0 as=deadend2
@@ -232,43 +246,74 @@ call lg_box x=39.9 y=38.323 z=27.383 w=8.35 h=.14 d=11.98 al=rust3 tilt=-15
 call lg_box x=39.9 y=32.303 z=61.083 w=8.35 h=.14 d=11.98 al=rust2 tilt=15
 call lg_box x=39.9 y=35.193 z=49.85 w=8.35 h=.14 d=11.98 al=rust3 tilt=15
 call lg_box x=39.9 y=38.323 z=38.617 w=8.35 h=.14 d=11.98 al=rust tilt=15
-call lg_box x=-38 y=34.904 z=16.75 w=.4 h=.5 d=34.682 al=beam tilt=-15
-call lg_box x=-38 y=34.904 z=49.25 w=.4 h=.5 d=34.682 al=beam tilt=15
+call lg_box x=-38.000 y=32.660 z=8.375 w=.4 h=.5 d=17.341 al=beam tilt=-15
+call lg_box x=-38.000 y=37.148 z=25.125 w=.4 h=.5 d=17.341 al=beam tilt=-15
+call lg_box x=-38.000 y=37.148 z=40.875 w=.4 h=.5 d=17.341 al=beam tilt=15
+call lg_box x=-38.000 y=32.660 z=57.625 w=.4 h=.5 d=17.341 al=beam tilt=15
 call lg_box x=-38 y=27.8 z=1.1 w=0.6 h=6.6 d=0.6 al=beam
 call lg_box x=-38 y=27.8 z=64.9 w=0.6 h=6.6 d=0.6 al=beam
-call lg_box x=-38 y=30.725 z=33 w=0.4 h=0.45 d=65 al=beam
+call lg_box x=-38.000 y=30.725 z=8.625 w=0.4 h=0.45 d=16.250 al=beam
+call lg_box x=-38.000 y=30.725 z=24.875 w=0.4 h=0.45 d=16.250 al=beam
+call lg_box x=-38.000 y=30.725 z=41.125 w=0.4 h=0.45 d=16.250 al=beam
+call lg_box x=-38.000 y=30.725 z=57.375 w=0.4 h=0.45 d=16.250 al=beam
 call lg_box x=-38 y=35.104 z=33 w=0.4 h=8.208 d=0.4 al=beam
-call lg_box x=-21.6 y=34.904 z=16.75 w=.4 h=.5 d=34.682 al=beam tilt=-15
-call lg_box x=-21.6 y=34.904 z=49.25 w=.4 h=.5 d=34.682 al=beam tilt=15
+call lg_box x=-21.600 y=32.660 z=8.375 w=.4 h=.5 d=17.341 al=beam tilt=-15
+call lg_box x=-21.600 y=37.148 z=25.125 w=.4 h=.5 d=17.341 al=beam tilt=-15
+call lg_box x=-21.600 y=37.148 z=40.875 w=.4 h=.5 d=17.341 al=beam tilt=15
+call lg_box x=-21.600 y=32.660 z=57.625 w=.4 h=.5 d=17.341 al=beam tilt=15
 call lg_box x=-21.6 y=27.8 z=1.1 w=0.6 h=6.6 d=0.6 al=beam
 call lg_box x=-21.6 y=27.8 z=64.9 w=0.6 h=6.6 d=0.6 al=beam
-call lg_box x=-21.6 y=30.725 z=33 w=0.4 h=0.45 d=65 al=beam
+call lg_box x=-21.600 y=30.725 z=8.625 w=0.4 h=0.45 d=16.250 al=beam
+call lg_box x=-21.600 y=30.725 z=24.875 w=0.4 h=0.45 d=16.250 al=beam
+call lg_box x=-21.600 y=30.725 z=41.125 w=0.4 h=0.45 d=16.250 al=beam
+call lg_box x=-21.600 y=30.725 z=57.375 w=0.4 h=0.45 d=16.250 al=beam
 call lg_box x=-21.6 y=35.104 z=33 w=0.4 h=8.208 d=0.4 al=beam
-call lg_box x=-5.2 y=34.904 z=16.75 w=.4 h=.5 d=34.682 al=beam tilt=-15
-call lg_box x=-5.2 y=34.904 z=49.25 w=.4 h=.5 d=34.682 al=beam tilt=15
+call lg_box x=-5.200 y=32.660 z=8.375 w=.4 h=.5 d=17.341 al=beam tilt=-15
+call lg_box x=-5.200 y=37.148 z=25.125 w=.4 h=.5 d=17.341 al=beam tilt=-15
+call lg_box x=-5.200 y=37.148 z=40.875 w=.4 h=.5 d=17.341 al=beam tilt=15
+call lg_box x=-5.200 y=32.660 z=57.625 w=.4 h=.5 d=17.341 al=beam tilt=15
 call lg_box x=-5.2 y=27.8 z=1.1 w=0.6 h=6.6 d=0.6 al=beam
 call lg_box x=-5.2 y=27.8 z=64.9 w=0.6 h=6.6 d=0.6 al=beam
-call lg_box x=-5.2 y=30.725 z=33 w=0.4 h=0.45 d=65 al=beam
+call lg_box x=-5.200 y=30.725 z=8.625 w=0.4 h=0.45 d=16.250 al=beam
+call lg_box x=-5.200 y=30.725 z=24.875 w=0.4 h=0.45 d=16.250 al=beam
+call lg_box x=-5.200 y=30.725 z=41.125 w=0.4 h=0.45 d=16.250 al=beam
+call lg_box x=-5.200 y=30.725 z=57.375 w=0.4 h=0.45 d=16.250 al=beam
 call lg_box x=-5.2 y=35.104 z=33 w=0.4 h=8.208 d=0.4 al=beam
-call lg_box x=11.2 y=34.904 z=16.75 w=.4 h=.5 d=34.682 al=beam tilt=-15
-call lg_box x=11.2 y=34.904 z=49.25 w=.4 h=.5 d=34.682 al=beam tilt=15
+call lg_box x=11.200 y=32.660 z=8.375 w=.4 h=.5 d=17.341 al=beam tilt=-15
+call lg_box x=11.200 y=37.148 z=25.125 w=.4 h=.5 d=17.341 al=beam tilt=-15
+call lg_box x=11.200 y=37.148 z=40.875 w=.4 h=.5 d=17.341 al=beam tilt=15
+call lg_box x=11.200 y=32.660 z=57.625 w=.4 h=.5 d=17.341 al=beam tilt=15
 call lg_box x=11.2 y=27.8 z=1.1 w=0.6 h=6.6 d=0.6 al=beam
 call lg_box x=11.2 y=27.8 z=64.9 w=0.6 h=6.6 d=0.6 al=beam
-call lg_box x=11.2 y=30.725 z=33 w=0.4 h=0.45 d=65 al=beam
+call lg_box x=11.200 y=30.725 z=8.625 w=0.4 h=0.45 d=16.250 al=beam
+call lg_box x=11.200 y=30.725 z=24.875 w=0.4 h=0.45 d=16.250 al=beam
+call lg_box x=11.200 y=30.725 z=41.125 w=0.4 h=0.45 d=16.250 al=beam
+call lg_box x=11.200 y=30.725 z=57.375 w=0.4 h=0.45 d=16.250 al=beam
 call lg_box x=11.2 y=35.104 z=33 w=0.4 h=8.208 d=0.4 al=beam
-call lg_box x=27.6 y=34.904 z=16.75 w=.4 h=.5 d=34.682 al=beam tilt=-15
-call lg_box x=27.6 y=34.904 z=49.25 w=.4 h=.5 d=34.682 al=beam tilt=15
+call lg_box x=27.600 y=32.660 z=8.375 w=.4 h=.5 d=17.341 al=beam tilt=-15
+call lg_box x=27.600 y=37.148 z=25.125 w=.4 h=.5 d=17.341 al=beam tilt=-15
+call lg_box x=27.600 y=37.148 z=40.875 w=.4 h=.5 d=17.341 al=beam tilt=15
+call lg_box x=27.600 y=32.660 z=57.625 w=.4 h=.5 d=17.341 al=beam tilt=15
 call lg_box x=27.6 y=27.8 z=1.1 w=0.6 h=6.6 d=0.6 al=beam
 call lg_box x=27.6 y=27.8 z=64.9 w=0.6 h=6.6 d=0.6 al=beam
-call lg_box x=27.6 y=30.725 z=33 w=0.4 h=0.45 d=65 al=beam
+call lg_box x=27.600 y=30.725 z=8.625 w=0.4 h=0.45 d=16.250 al=beam
+call lg_box x=27.600 y=30.725 z=24.875 w=0.4 h=0.45 d=16.250 al=beam
+call lg_box x=27.600 y=30.725 z=41.125 w=0.4 h=0.45 d=16.250 al=beam
+call lg_box x=27.600 y=30.725 z=57.375 w=0.4 h=0.45 d=16.250 al=beam
 call lg_box x=27.6 y=35.104 z=33 w=0.4 h=8.208 d=0.4 al=beam
-call lg_box x=44 y=34.904 z=16.75 w=.4 h=.5 d=34.682 al=beam tilt=-15
-call lg_box x=44 y=34.904 z=49.25 w=.4 h=.5 d=34.682 al=beam tilt=15
+call lg_box x=44.000 y=32.660 z=8.375 w=.4 h=.5 d=17.341 al=beam tilt=-15
+call lg_box x=44.000 y=37.148 z=25.125 w=.4 h=.5 d=17.341 al=beam tilt=-15
+call lg_box x=44.000 y=37.148 z=40.875 w=.4 h=.5 d=17.341 al=beam tilt=15
+call lg_box x=44.000 y=32.660 z=57.625 w=.4 h=.5 d=17.341 al=beam tilt=15
 call lg_box x=44 y=27.8 z=1.1 w=0.6 h=6.6 d=0.6 al=beam
 call lg_box x=44 y=27.8 z=64.9 w=0.6 h=6.6 d=0.6 al=beam
-call lg_box x=44 y=30.725 z=33 w=0.4 h=0.45 d=65 al=beam
+call lg_box x=44.000 y=30.725 z=8.625 w=0.4 h=0.45 d=16.250 al=beam
+call lg_box x=44.000 y=30.725 z=24.875 w=0.4 h=0.45 d=16.250 al=beam
+call lg_box x=44.000 y=30.725 z=41.125 w=0.4 h=0.45 d=16.250 al=beam
+call lg_box x=44.000 y=30.725 z=57.375 w=0.4 h=0.45 d=16.250 al=beam
 call lg_box x=44 y=35.104 z=33 w=0.4 h=8.208 d=0.4 al=beam
-call lg_box x=3 y=39.158 z=33 w=82 h=0.4 d=0.5 al=beam
+call lg_box x=-17.500 y=39.158 z=33.000 w=41.000 h=0.4 d=0.5 al=beam
+call lg_box x=23.500 y=39.158 z=33.000 w=41.000 h=0.4 d=0.5 al=beam
 call lg_box x=-36.949 y=27.95 z=0.5 w=2.023 h=5.9 d=0.14 al=plank1
 call lg_box x=-34.846 y=27.7 z=0.5 w=2.023 h=5.4 d=0.14 al=plank2
 call lg_box x=-32.744 y=27.9 z=0.5 w=2.023 h=5.8 d=0.14 al=plank3
@@ -352,9 +397,12 @@ call lg_box x=-38 y=30.481 z=20.419 w=0.14 h=10.962 d=2.017 al=plank1
 call lg_box x=-38 y=30.825 z=22.516 w=0.14 h=11.649 d=2.017 al=plank2
 call lg_box x=-38 y=30.981 z=24.613 w=0.14 h=11.961 d=2.017 al=plank3
 call lg_box x=-38 y=31.361 z=26.71 w=0.14 h=12.723 d=2.017 al=plank1
-call lg_box x=-38 y=32.229 z=33 w=0.14 h=14.458 d=2.017 al=plank1
-call lg_box x=-38 y=31.823 z=35.097 w=0.14 h=13.647 d=2.017 al=plank2
-call lg_box x=-38 y=31.642 z=37.194 w=0.14 h=13.285 d=2.017 al=plank3
+call lg_box x=-38.000 y=28.614 z=33.000 w=0.14 h=7.229 d=2.017 al=plank1
+call lg_box x=-38.000 y=35.843 z=33.000 w=0.14 h=7.229 d=2.017 al=plank1
+call lg_box x=-38.000 y=28.411 z=35.097 w=0.14 h=6.824 d=2.017 al=plank2
+call lg_box x=-38.000 y=35.235 z=35.097 w=0.14 h=6.824 d=2.017 al=plank2
+call lg_box x=-38.000 y=28.321 z=37.194 w=0.14 h=6.643 d=2.017 al=plank3
+call lg_box x=-38.000 y=34.963 z=37.194 w=0.14 h=6.643 d=2.017 al=plank3
 call lg_box x=-38 y=31.186 z=39.29 w=0.14 h=12.373 d=2.017 al=plank1
 call lg_box x=-38 y=31.043 z=41.387 w=0.14 h=12.086 d=2.017 al=plank2
 call lg_box x=-38 y=30.825 z=43.484 w=0.14 h=11.649 d=2.017 al=plank3
@@ -379,11 +427,16 @@ call lg_box x=44 y=30.481 z=20.419 w=0.14 h=10.962 d=2.017 al=plank1
 call lg_box x=44 y=30.825 z=22.516 w=0.14 h=11.649 d=2.017 al=plank2
 call lg_box x=44 y=30.981 z=24.613 w=0.14 h=11.961 d=2.017 al=plank3
 call lg_box x=44 y=31.361 z=26.71 w=0.14 h=12.723 d=2.017 al=plank1
-call lg_box x=44 y=31.467 z=28.806 w=0.14 h=12.935 d=2.017 al=plank2
-call lg_box x=44 y=31.886 z=30.903 w=0.14 h=13.772 d=2.017 al=plank3
-call lg_box x=44 y=32.229 z=33 w=0.14 h=14.458 d=2.017 al=plank1
-call lg_box x=44 y=31.823 z=35.097 w=0.14 h=13.647 d=2.017 al=plank2
-call lg_box x=44 y=31.642 z=37.194 w=0.14 h=13.285 d=2.017 al=plank3
+call lg_box x=44.000 y=28.233 z=28.806 w=0.14 h=6.468 d=2.017 al=plank2
+call lg_box x=44.000 y=34.701 z=28.806 w=0.14 h=6.468 d=2.017 al=plank2
+call lg_box x=44.000 y=28.443 z=30.903 w=0.14 h=6.886 d=2.017 al=plank3
+call lg_box x=44.000 y=35.329 z=30.903 w=0.14 h=6.886 d=2.017 al=plank3
+call lg_box x=44.000 y=28.614 z=33.000 w=0.14 h=7.229 d=2.017 al=plank1
+call lg_box x=44.000 y=35.843 z=33.000 w=0.14 h=7.229 d=2.017 al=plank1
+call lg_box x=44.000 y=28.411 z=35.097 w=0.14 h=6.824 d=2.017 al=plank2
+call lg_box x=44.000 y=35.235 z=35.097 w=0.14 h=6.824 d=2.017 al=plank2
+call lg_box x=44.000 y=28.321 z=37.194 w=0.14 h=6.643 d=2.017 al=plank3
+call lg_box x=44.000 y=34.963 z=37.194 w=0.14 h=6.643 d=2.017 al=plank3
 call lg_box x=44 y=31.186 z=39.29 w=0.14 h=12.373 d=2.017 al=plank1
 call lg_box x=44 y=31.043 z=41.387 w=0.14 h=12.086 d=2.017 al=plank2
 call lg_box x=44 y=30.825 z=43.484 w=0.14 h=11.649 d=2.017 al=plank3
@@ -484,26 +537,58 @@ call lg_box x=30 y=26.3 z=8.5 w=0.16 h=1.8 d=0.16 al=beam
 call lg_box x=32.5 y=26.3 z=8.5 w=0.16 h=1.8 d=0.16 al=beam
 call lg_box x=35 y=26.3 z=8.5 w=0.16 h=1.8 d=0.16 al=beam
 call lg_box x=37.5 y=26.3 z=8.5 w=0.16 h=1.8 d=0.16 al=beam
-call lg_box x=37.5 y=26.55 z=31.25 w=45.5 h=.12 d=.1 al=beam yaw=-90
-call lg_box x=37.5 y=27.1 z=31.25 w=45.5 h=.12 d=.1 al=beam yaw=-90
+call lg_box x=37.5 y=26.55 z=13.05 w=9.1 h=.12 d=.1 al=beam yaw=-90
+call lg_box x=37.5 y=27.1 z=13.05 w=9.1 h=.12 d=.1 al=beam yaw=-90
 call lg_box x=37.5 y=26.3 z=8.5 w=0.16 h=1.8 d=0.16 al=beam
-call lg_box x=37.5 y=26.3 z=11.028 w=0.16 h=1.8 d=0.16 al=beam
-call lg_box x=37.5 y=26.3 z=13.556 w=0.16 h=1.8 d=0.16 al=beam
-call lg_box x=37.5 y=26.3 z=16.083 w=0.16 h=1.8 d=0.16 al=beam
-call lg_box x=37.5 y=26.3 z=18.611 w=0.16 h=1.8 d=0.16 al=beam
-call lg_box x=37.5 y=26.3 z=21.139 w=0.16 h=1.8 d=0.16 al=beam
-call lg_box x=37.5 y=26.3 z=23.667 w=0.16 h=1.8 d=0.16 al=beam
-call lg_box x=37.5 y=26.3 z=26.194 w=0.16 h=1.8 d=0.16 al=beam
-call lg_box x=37.5 y=26.3 z=28.722 w=0.16 h=1.8 d=0.16 al=beam
-call lg_box x=37.5 y=26.3 z=31.25 w=0.16 h=1.8 d=0.16 al=beam
-call lg_box x=37.5 y=26.3 z=33.778 w=0.16 h=1.8 d=0.16 al=beam
-call lg_box x=37.5 y=26.3 z=36.306 w=0.16 h=1.8 d=0.16 al=beam
-call lg_box x=37.5 y=26.3 z=38.833 w=0.16 h=1.8 d=0.16 al=beam
-call lg_box x=37.5 y=26.3 z=41.361 w=0.16 h=1.8 d=0.16 al=beam
-call lg_box x=37.5 y=26.3 z=43.889 w=0.16 h=1.8 d=0.16 al=beam
-call lg_box x=37.5 y=26.3 z=46.417 w=0.16 h=1.8 d=0.16 al=beam
-call lg_box x=37.5 y=26.3 z=48.944 w=0.16 h=1.8 d=0.16 al=beam
-call lg_box x=37.5 y=26.3 z=51.472 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=37.5 y=26.3 z=10.775 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=37.5 y=26.3 z=13.05 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=37.5 y=26.3 z=15.325 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=37.5 y=26.3 z=17.6 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=39.45 y=26.55 z=18.1 w=4.026 h=.12 d=.1 al=beam yaw=-14.381
+call lg_box x=39.45 y=27.1 z=18.1 w=4.026 h=.12 d=.1 al=beam yaw=-14.381
+call lg_box x=37.5 y=26.3 z=17.6 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=39.45 y=26.3 z=18.1 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=41.4 y=26.3 z=18.6 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=41.4 y=26.55 z=23 w=8.8 h=.12 d=.1 al=beam yaw=-90
+call lg_box x=41.4 y=27.1 z=23 w=8.8 h=.12 d=.1 al=beam yaw=-90
+call lg_box x=41.4 y=26.3 z=18.6 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=41.4 y=26.3 z=20.8 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=41.4 y=26.3 z=23 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=41.4 y=26.3 z=25.2 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=41.4 y=26.3 z=27.4 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=39.45 y=26.55 z=27.9 w=4.026 h=.12 d=.1 al=beam yaw=-165.619
+call lg_box x=39.45 y=27.1 z=27.9 w=4.026 h=.12 d=.1 al=beam yaw=-165.619
+call lg_box x=41.4 y=26.3 z=27.4 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=39.45 y=26.3 z=27.9 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=37.5 y=26.3 z=28.4 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=37.5 y=26.55 z=33 w=9.2 h=.12 d=.1 al=beam yaw=-90
+call lg_box x=37.5 y=27.1 z=33 w=9.2 h=.12 d=.1 al=beam yaw=-90
+call lg_box x=37.5 y=26.3 z=28.4 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=37.5 y=26.3 z=30.7 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=37.5 y=26.3 z=33 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=37.5 y=26.3 z=35.3 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=37.5 y=26.3 z=37.6 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=39.45 y=26.55 z=38.1 w=4.026 h=.12 d=.1 al=beam yaw=-14.381
+call lg_box x=39.45 y=27.1 z=38.1 w=4.026 h=.12 d=.1 al=beam yaw=-14.381
+call lg_box x=37.5 y=26.3 z=37.6 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=39.45 y=26.3 z=38.1 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=41.4 y=26.3 z=38.6 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=41.4 y=26.55 z=43 w=8.8 h=.12 d=.1 al=beam yaw=-90
+call lg_box x=41.4 y=27.1 z=43 w=8.8 h=.12 d=.1 al=beam yaw=-90
+call lg_box x=41.4 y=26.3 z=38.6 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=41.4 y=26.3 z=40.8 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=41.4 y=26.3 z=43 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=41.4 y=26.3 z=45.2 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=41.4 y=26.3 z=47.4 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=39.45 y=26.55 z=47.9 w=4.026 h=.12 d=.1 al=beam yaw=-165.619
+call lg_box x=39.45 y=27.1 z=47.9 w=4.026 h=.12 d=.1 al=beam yaw=-165.619
+call lg_box x=41.4 y=26.3 z=47.4 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=39.45 y=26.3 z=47.9 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=37.5 y=26.3 z=48.4 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=37.5 y=26.55 z=51.2 w=5.6 h=.12 d=.1 al=beam yaw=-90
+call lg_box x=37.5 y=27.1 z=51.2 w=5.6 h=.12 d=.1 al=beam yaw=-90
+call lg_box x=37.5 y=26.3 z=48.4 w=0.16 h=1.8 d=0.16 al=beam
+call lg_box x=37.5 y=26.3 z=51.2 w=0.16 h=1.8 d=0.16 al=beam
 call lg_box x=37.5 y=26.3 z=54 w=0.16 h=1.8 d=0.16 al=beam
 call lg_box x=30.25 y=26.55 z=54.25 w=14.509 h=.12 d=.1 al=beam yaw=-178.025
 call lg_box x=30.25 y=27.1 z=54.25 w=14.509 h=.12 d=.1 al=beam yaw=-178.025
@@ -524,10 +609,14 @@ call lg_box x=23 y=26.3 z=64 w=0.16 h=1.8 d=0.16 al=beam
 pop
 # --- the lift: from the rim down to the west shelf -------------------------------------------------------------------------
 push at 0 0 h=0
-call lg_box x=-30.4 y=24.15 z=28.1 w=0.28 h=14.7 d=0.28 al=iron
-call lg_box x=-30.4 y=24.15 z=31.9 w=0.28 h=14.7 d=0.28 al=iron
-call lg_box x=-26.6 y=24.15 z=28.1 w=0.28 h=14.7 d=0.28 al=iron
-call lg_box x=-26.6 y=24.15 z=31.9 w=0.28 h=14.7 d=0.28 al=iron
+call lg_box x=-30.400 y=20.475 z=28.100 w=0.28 h=7.350 d=0.28 al=iron
+call lg_box x=-30.400 y=27.825 z=28.100 w=0.28 h=7.350 d=0.28 al=iron
+call lg_box x=-30.400 y=20.475 z=31.900 w=0.28 h=7.350 d=0.28 al=iron
+call lg_box x=-30.400 y=27.825 z=31.900 w=0.28 h=7.350 d=0.28 al=iron
+call lg_box x=-26.600 y=20.475 z=28.100 w=0.28 h=7.350 d=0.28 al=iron
+call lg_box x=-26.600 y=27.825 z=28.100 w=0.28 h=7.350 d=0.28 al=iron
+call lg_box x=-26.600 y=20.475 z=31.900 w=0.28 h=7.350 d=0.28 al=iron
+call lg_box x=-26.600 y=27.825 z=31.900 w=0.28 h=7.350 d=0.28 al=iron
 call lg_box x=-28.5 y=21.07 z=28.1 w=3.8 h=0.14 d=0.12 al=iron
 call lg_box x=-28.5 y=21.07 z=31.9 w=3.8 h=0.14 d=0.12 al=iron
 call lg_box x=-28.5 y=24.27 z=28.1 w=3.8 h=0.14 d=0.12 al=iron
@@ -576,8 +665,10 @@ call lg_box x=15 y=4.72 z=53.5 w=1.7 h=.14 d=.3 al=beam yaw=-56.31 tilt=25.89
 call lg_box x=14 y=4.137 z=54.167 w=1.7 h=.14 d=.3 al=beam yaw=-56.31 tilt=25.89
 call lg_box x=13 y=3.553 z=54.833 w=1.7 h=.14 d=.3 al=beam yaw=-56.31 tilt=25.89
 call lg_box x=12 y=2.97 z=55.5 w=1.7 h=.14 d=.3 al=beam yaw=-56.31 tilt=25.89
-call lg_box x=20.012 y=-1.34 z=49.318 w=0.24 h=18.32 d=0.24 al=beam
-call lg_box x=20.788 y=-1.34 z=50.482 w=0.24 h=18.32 d=0.24 al=beam
+call lg_box x=20.012 y=-5.920 z=49.318 w=0.24 h=9.160 d=0.24 al=beam
+call lg_box x=20.012 y=3.240 z=49.318 w=0.24 h=9.160 d=0.24 al=beam
+call lg_box x=20.788 y=-5.920 z=50.482 w=0.24 h=9.160 d=0.24 al=beam
+call lg_box x=20.788 y=3.240 z=50.482 w=0.24 h=9.160 d=0.24 al=beam
 call lg_box x=17.012 y=4.035 z=51.318 w=0.24 h=4.07 d=0.24 al=beam
 call lg_box x=17.788 y=4.035 z=52.482 w=0.24 h=4.07 d=0.24 al=beam
 call lg_box x=14.012 y=3.16 z=53.318 w=0.24 h=2.32 d=0.24 al=beam
@@ -585,9 +676,12 @@ call lg_box x=14.788 y=3.16 z=54.482 w=0.24 h=2.32 d=0.24 al=beam
 pop
 # --- the aft half of the Meridian, keel on the floor of the pool -----------------------------------------------------------
 push at 0 0 h=0
-call lg_box x=-7 y=-7.3 z=25.5 w=0.3 h=5.8 d=21 al=red
-call lg_box x=-7 y=-2.4 z=24.75 w=0.3 h=4 d=22.5 al=white
-call lg_box x=-7 y=0.1 z=24.15 w=0.3 h=1 d=23.7 al=blue
+call lg_box x=-7.000 y=-7.300 z=20.250 w=0.3 h=5.8 d=10.500 al=red
+call lg_box x=-7.000 y=-7.300 z=30.750 w=0.3 h=5.8 d=10.500 al=red
+call lg_box x=-7.000 y=-2.400 z=19.125 w=0.3 h=4 d=11.250 al=white
+call lg_box x=-7.000 y=-2.400 z=30.375 w=0.3 h=4 d=11.250 al=white
+call lg_box x=-7.000 y=0.100 z=18.225 w=0.3 h=1 d=11.850 al=blue
+call lg_box x=-7.000 y=0.100 z=30.075 w=0.3 h=1 d=11.850 al=blue
 call lg_box x=-6.2 y=-7.3 z=37.1 w=0.3 h=5.8 d=2.2 al=red
 call lg_box x=-6.2 y=-2.4 z=37.1 w=0.3 h=4 d=2.2 al=white
 call lg_box x=-6.2 y=0.1 z=37.1 w=0.3 h=1 d=2.2 al=blue
@@ -597,9 +691,12 @@ call lg_box x=-5.2 y=0.1 z=39 w=0.3 h=1 d=1.6 al=blue
 call lg_box x=-3.6 y=-6 z=40.5 w=0.3 h=3.2 d=1.4 al=red
 call lg_box x=-3.6 y=-2.4 z=40.5 w=0.3 h=4 d=1.4 al=white
 call lg_box x=-3.6 y=0.1 z=40.5 w=0.3 h=1 d=1.4 al=blue
-call lg_box x=7 y=-7.3 z=25.5 w=0.3 h=5.8 d=21 al=red
-call lg_box x=7 y=-2.4 z=24.75 w=0.3 h=4 d=22.5 al=white
-call lg_box x=7 y=0.1 z=24.15 w=0.3 h=1 d=23.7 al=blue
+call lg_box x=7.000 y=-7.300 z=20.250 w=0.3 h=5.8 d=10.500 al=red
+call lg_box x=7.000 y=-7.300 z=30.750 w=0.3 h=5.8 d=10.500 al=red
+call lg_box x=7.000 y=-2.400 z=19.125 w=0.3 h=4 d=11.250 al=white
+call lg_box x=7.000 y=-2.400 z=30.375 w=0.3 h=4 d=11.250 al=white
+call lg_box x=7.000 y=0.100 z=18.225 w=0.3 h=1 d=11.850 al=blue
+call lg_box x=7.000 y=0.100 z=30.075 w=0.3 h=1 d=11.850 al=blue
 call lg_box x=6.2 y=-7.3 z=37.1 w=0.3 h=5.8 d=2.2 al=red
 call lg_box x=6.2 y=-2.4 z=37.1 w=0.3 h=4 d=2.2 al=white
 call lg_box x=6.2 y=0.1 z=37.1 w=0.3 h=1 d=2.2 al=blue
@@ -624,8 +721,10 @@ call lg_ch_A x=1.785 y=0 z=0 c=0.17 d=0.06 al=name
 call lg_ch_N x=2.601 y=0 z=0 c=0.17 d=0.06 al=name
 pop
 push at 0 0 h=0
-call lg_box x=-4.425 y=-0.5 z=24.45 w=4.85 h=0.2 d=23.1 al=oak
-call lg_box x=4.425 y=-0.5 z=24.45 w=4.85 h=0.2 d=23.1 al=oak
+call lg_box x=-4.425 y=-0.500 z=18.675 w=4.85 h=0.2 d=11.550 al=oak
+call lg_box x=-4.425 y=-0.500 z=30.225 w=4.85 h=0.2 d=11.550 al=oak
+call lg_box x=4.425 y=-0.500 z=18.675 w=4.85 h=0.2 d=11.550 al=oak
+call lg_box x=4.425 y=-0.500 z=30.225 w=4.85 h=0.2 d=11.550 al=oak
 call lg_box x=0 y=-0.5 z=14.45 w=4 h=0.2 d=3.1 al=oak
 call lg_box x=0 y=-0.5 z=27.5 w=4 h=0.2 d=17 al=oak
 call lg_box x=0 y=-0.5 z=37.1 w=12 h=0.2 d=2.2 al=oak
@@ -727,6 +826,7 @@ prop wagwheel beh.move=-12,-7,8
 prop wagwheel beh.moveTime=8
 prop wagwheel beh.moveMode=switch
 prop wagwheel beh.carry=1
+call lg_box x=25.475 y=10.02 z=48.1 w=0.65 h=0.44 d=1 al=plank2
 call lg_box x=26 y=10.4 z=47.4 w=0.2 h=1.6 d=0.2 al=beam
 call lg_box x=26 y=11.45 z=47.4 w=0.4 h=0.5 d=0.4 al=wlevtop
 call lg_box x=10 y=3.4 z=56.5 w=0.2 h=1.6 d=0.2 al=beam
@@ -750,7 +850,8 @@ call lg_box x=2.4 y=4.45 z=62.7 w=0.4 h=0.5 d=0.4 al=oldlever
 pop
 # --- inside the wreck: floor, ceiling, bulkheads, doors --------------------------------------------------------------------
 push at 0 0 h=0
-call lg_box x=0 y=-7.1 z=25.8 w=13.5 h=0.2 d=20.4 al=wfloor
+call lg_box x=0.000 y=-7.100 z=20.700 w=13.5 h=0.2 d=10.200 al=wfloor
+call lg_box x=0.000 y=-7.100 z=30.900 w=13.5 h=0.2 d=10.200 al=wfloor
 call lg_box x=0 y=-7.1 z=37.1 w=12 h=0.2 d=2.2 al=wfloor
 call lg_box x=0 y=-7.1 z=39 w=10.1 h=0.2 d=1.6 al=wfloor
 call lg_box x=0 y=-7.1 z=40.4 w=7 h=0.2 d=1.2 al=wfloor
@@ -891,6 +992,7 @@ place Placeable_Bed_Hammock hammock at 6.2 -65.2 ground yaw=25 sit
 place Placeable_Lantern_FireBasket - at 12 -73.4 ground yaw=0 sit
 push at 0 0 h=0
 place Story_Light lm_camp at 12 -73.4 y=4.6 yaw=0
+prop lm_camp light.bare=1
 pop
 place Placeable_CookingPot - at 14.6 -74.6 ground yaw=200 sit
 place Note_Paper campnote at 16.4 -68.4 ground yaw=200 sit
@@ -967,8 +1069,8 @@ place Story_Light lm_road at 64 -31 ground yaw=0
 place Story_Light lm_road at 38 -21 ground yaw=0
 place Story_Light lm_road at 14 -17 ground yaw=0
 place Story_Light lm_road at -12 -12 ground yaw=0
-place Note_Board shednote at -11.5 -3.2 ground yaw=180 sit
-place Loot_Crate rcshed at 7.8 -3.2 ground yaw=20 sit
+place Note_Board shednote at -11.5 0.8 ground yaw=180 sit
+place Loot_Crate rcshed at 7.8 -1.2 ground yaw=20 sit
 # --- in the shed: the machine floor on the rim -----------------------------------------------------------------------------
 place RT_CommRadio - at 12 3.6 ground yaw=20 sit
 place TP_Moontown_Barrel01 - at 20 4.2 ground yaw=0 sit
@@ -976,32 +1078,35 @@ place TP_Moontown_Barrel02 - at 21.4 3.4 ground yaw=0 sit
 place TP_Moontown_Barrel03 - at 30 4 ground yaw=0 sit
 place Crate_Big_01 - at 34.6 4.4 ground yaw=15 sit
 place VP_Wagon02 - at -16 3.6 ground yaw=80 sit
-place Placeable_FuelTank - at 40.4 22 ground yaw=90 sit
+place Placeable_FuelTank - at 40.4 14.6 ground yaw=90 sit
 place Loot_Crate rcrim1 at 41.4 30 ground yaw=80 sit
 place Loot_Chest rimbox at 40.8 50 ground yaw=260 sit
-place Note_Paper rimnote at 39.6 47.6 ground yaw=260 sit
-place Shelf_Empty_01 - at 41.8 26 ground yaw=270 sit
+place Note_Paper rimnote at 40.2 49.2 ground yaw=260 sit
+place Shelf_Empty_01 - at 43 26 ground yaw=270 sit
 place TP_Moontown_Barrel04 - at 40.6 38 ground yaw=0 sit
 place Loot_Crate rcrim2 at 26 61 ground yaw=20 sit
 place Note_Sign cranenote at 24.8 52.2 ground yaw=200 sit
 push at 0 0 h=0
-place Story_Light lm_rim at -1 3.8 y=28.6 yaw=0
-place Story_Light lm_rim at 24 4 y=28.6 yaw=0
-place Story_Light lm_rim at 40.6 12 y=28.6 yaw=0
-place Story_Light lm_rim at 40.6 34 y=28.6 yaw=0
-place Story_Light lm_rim at -35.6 20 y=28.6 yaw=0
-place Story_Light lm_rim at -35.6 40 y=28.6 yaw=0
+place Story_Light lm_rim at -1 3.8 ground yaw=0
+place Story_Light lm_rim at 24 4 ground yaw=0
+place Story_Light lm_rim at 40.6 12 ground yaw=0
+place Story_Light lm_rim at 40.6 34 ground yaw=0
+place Story_Light lm_rim at -35.6 20 ground yaw=0
+place Story_Light lm_rim at -35.6 40 ground yaw=0
 pop
 place Note_Board liftboard at -36.6 25.4 ground yaw=60 sit
 push at 0 0 h=0
 place Note_Paper liftnote at -32.2 31.4 y=26.04 yaw=180
-call lg_box x=1 y=26.75 z=33 w=0.2 h=24.5 d=0.2 al=iron
+call lg_box x=1.000 y=20.625 z=33.000 w=0.2 h=12.250 d=0.2 al=iron
+call lg_box x=1.000 y=32.875 z=33.000 w=0.2 h=12.250 d=0.2 al=iron
 call lg_box x=1 y=13.9 z=33 w=0.9 h=1.2 d=0.6 al=hookb
 call lg_box x=0.35 y=12.6 z=33 w=0.3 h=1.6 d=0.4 al=hookb
 call lg_box x=0.9 y=11.65 z=33 w=1.4 h=0.5 d=0.4 al=hookb
 call lg_box x=1.5 y=12.25 z=33 w=0.3 h=0.9 d=0.4 al=hookb
-call lg_box x=-3 y=27.25 z=33 w=0.12 h=23.5 d=0.12 al=iron
-call lg_box x=5 y=27.25 z=33 w=0.12 h=23.5 d=0.12 al=iron
+call lg_box x=-3.000 y=21.375 z=33.000 w=0.12 h=11.750 d=0.12 al=iron
+call lg_box x=-3.000 y=33.125 z=33.000 w=0.12 h=11.750 d=0.12 al=iron
+call lg_box x=5.000 y=21.375 z=33.000 w=0.12 h=11.750 d=0.12 al=iron
+call lg_box x=5.000 y=33.125 z=33.000 w=0.12 h=11.750 d=0.12 al=iron
 pop
 # --- the lift: three strokes for men riding --------------------------------------------------------------------------------
 prop shaftbell obj.name=shaftbell
@@ -1049,6 +1154,7 @@ call lg_box x=-39.5 y=19.45 z=39.3 w=0.2 h=3.7 d=0.2 al=beam
 place Story_Light lm_wages at -31 38.7 y=20.6 yaw=0
 place Story_Light lm_wages at -45 44.6 y=20.6 yaw=0
 place Story_Light lm_wages at -48 42 y=20.6 yaw=0
+prop lm_wages light.bare=1
 call lg_box x=-44.35 y=18.925 z=39.65 w=3.9 h=0.15 d=0.9 al=desk
 call lg_box x=-46.1 y=18.375 z=39.65 w=0.2 h=0.95 d=0.7 al=desk
 call lg_box x=-42.6 y=18.375 z=39.65 w=0.2 h=0.95 d=0.7 al=desk
@@ -1215,10 +1321,12 @@ call lg_ch_U x=1.105 y=0 z=0 c=0.055 d=0.06 al=chalk
 call lg_ch_N x=1.369 y=0 z=0 c=0.055 d=0.06 al=chalk
 call lg_ch_D x=1.634 y=0 z=0 c=0.055 d=0.06 al=chalk
 pop
-place Loot_Chest wagesbox at -47.6 40.6 ground yaw=60 sit
-place Loot_Crate rcwages at -36 43.4 ground yaw=30 sit
+push at 0 0 h=0
+place Loot_Chest wagesbox at -46.2 42.6 y=18.7 yaw=60 drop
+place Loot_Crate rcwages at -36 42.8 y=18.7 yaw=30 drop
 prop wagesbox if.open=count|plates|=4
 prop wagesbox else.open=message||A wire runs from the lock of this chest into the wall behind the four hooks. Every hook wants its number first.
+pop
 # --- the line over the pool to the east shelf ------------------------------------------------------------------------------
 push at 0 0 h=0
 call lg_box x=-18.8 y=18.3 z=17 w=5.2 h=0.8 d=3.6 al=plank2
@@ -1227,6 +1335,9 @@ place Loot_Chest linebox at -22.6 14.6 ground yaw=60 sit
 place Note_Sign linesign at -22.4 20.4 ground yaw=250 sit
 push at 0 0 h=0
 place Story_Light lm_west at -21 15.6 y=21 yaw=0
+prop lm_west light.bare=1
+call lg_box x=-17.8 y=17.835 z=19.05 w=2.4 h=1.27 d=0.5 al=plank2
+call lg_box x=-17.8 y=17.72 z=19.55 w=2.4 h=1.04 d=0.5 al=plank2
 call lg_box x=-20.1 y=19.25 z=18.6 w=0.2 h=1.3 d=0.2 al=beam
 call lg_box x=-20.1 y=20.125 z=18.6 w=0.4 h=0.45 d=0.3 al=brake
 pop
@@ -1241,7 +1352,7 @@ call lg_box x=33 y=10.4 z=19 w=1.2 h=1.2 d=1.2 al=plank2
 prop brake obj.name=brake
 prop brake beh.use=Let go the brake of the cable drum
 prop brake if.use=quest|5
-prop brake on.use=sound||event:/crafting/zipline_place\nshow|eastline\nhide|brake\nmessage||The drum screams, and a cable comes up out of the dark and goes tight, all the way over to the east shelf.
+prop brake on.use=sound||event:/crafting/zipline_place\nshow|eastline\nhide|brake\nmessage||The drum screams, and a cable comes up out of the dark and goes tight, all the way over to the shelf on the other side.
 prop brake else.use=message||The brake is locked with a wire that goes into the wages cave. Nobody goes over before everybody has been counted.
 pop
 place Note_Paper dontnote at -24 23.2 ground yaw=60 sit
@@ -1257,13 +1368,14 @@ prop eastshelf zone.repeat=never
 pop
 place Note_Board barnote at 26.5 30.6 ground yaw=180 sit
 push at 0 0 h=0
-place Story_Light lm_east at 21 30.4 y=13.6 yaw=0
-place Story_Light lm_east at 34.6 30.4 y=13.6 yaw=0
+place Story_Light lm_east_b at 21 30.4 y=13.6 yaw=0
+place Story_Light lm_east_b at 34.6 30.4 y=13.6 yaw=0
+prop lm_east_b light.bare=1
 pop
 place Loot_Crate rceast at 20.6 12.8 ground yaw=10 sit
-place VP_Wagon01 - at 30 13.4 ground yaw=30 sit
+place VP_Wagon01 - at 28.5 15.5 ground yaw=30 sit
 push at 0 0 h=0
-place Note_Paper loopnote at 34.4 21.2 y=10.06 yaw=250
+place Note_Paper loopnote at 32.6 20.2 y=10.06 yaw=250
 pop
 place Loot_Chest lendbox2 at 21 27.4 ground yaw=150 sit
 push at 0 0 h=0
@@ -1294,6 +1406,7 @@ call lg_box x=37.043 y=11.796 z=22.711 w=0.074 h=0.074 d=0.074 al=wb1
 call lg_box x=36.966 y=12.215 z=23.25 w=0.016 h=1.369 d=0.016 al=wt1
 call lg_box x=36.966 y=11.504 z=23.25 w=0.054 h=0.054 d=0.054 al=wb1
 place Story_Light wl1 at 37.5 23 y=12.0
+prop wl1 light.bare=1
 prop wl1 obj.name=Lamp
 prop wl1 light.group=worms1
 prop wl1 light.on=0
@@ -1330,6 +1443,7 @@ call lg_box x=41.96 y=11.274 z=24.302 w=0.07 h=0.07 d=0.07 al=wb2
 call lg_box x=43.291 y=12.13 z=22.409 w=0.016 h=1.541 d=0.016 al=wt2
 call lg_box x=43.291 y=11.318 z=22.409 w=0.083 h=0.083 d=0.083 al=wb2
 place Story_Light wl2 at 43 23.2 y=12.0
+prop wl2 light.bare=1
 prop wl2 obj.name=Lamp
 prop wl2 light.group=worms2
 prop wl2 light.on=0
@@ -1374,6 +1488,7 @@ call lg_box x=47.824 y=11.522 z=24.363 w=0.056 h=0.056 d=0.056 al=wb3
 call lg_box x=48.401 y=12.259 z=23.309 w=0.016 h=1.283 d=0.016 al=wt3
 call lg_box x=48.401 y=11.575 z=23.309 w=0.084 h=0.084 d=0.084 al=wb3
 place Story_Light wl3 at 48.5 23.8 y=12.0
+prop wl3 light.bare=1
 prop wl3 obj.name=Lamp
 prop wl3 light.group=worms3
 prop wl3 light.on=0
@@ -1418,6 +1533,7 @@ call lg_box x=51.644 y=11.443 z=26.209 w=0.095 h=0.095 d=0.095 al=wb4
 call lg_box x=52.344 y=12.311 z=26.286 w=0.016 h=1.177 d=0.016 al=wt4
 call lg_box x=52.344 y=11.696 z=26.286 w=0.054 h=0.054 d=0.054 al=wb4
 place Story_Light wl4 at 53 25.5 y=12.0
+prop wl4 light.bare=1
 prop wl4 obj.name=Lamp
 prop wl4 light.group=worms4
 prop wl4 light.on=0
@@ -1462,6 +1578,7 @@ call lg_box x=56.349 y=11.239 z=27.757 w=0.081 h=0.081 d=0.081 al=wb5
 call lg_box x=57.971 y=12.247 z=27.701 w=0.016 h=1.307 d=0.016 al=wt5
 call lg_box x=57.971 y=11.553 z=27.701 w=0.081 h=0.081 d=0.081 al=wb5
 place Story_Light wl5 at 57.5 28 y=12.0
+prop wl5 light.bare=1
 prop wl5 obj.name=Lamp
 prop wl5 light.group=worms5
 prop wl5 light.on=0
@@ -1506,6 +1623,7 @@ call lg_box x=61.668 y=11.598 z=32.94 w=0.07 h=0.07 d=0.07 al=wb6
 call lg_box x=61.385 y=12.29 z=30.013 w=0.016 h=1.221 d=0.016 al=wt6
 call lg_box x=61.385 y=11.641 z=30.013 w=0.076 h=0.076 d=0.076 al=wb6
 place Story_Light wl6 at 61.5 31.5 y=12.0
+prop wl6 light.bare=1
 prop wl6 obj.name=Lamp
 prop wl6 light.group=worms6
 prop wl6 light.on=0
@@ -1550,6 +1668,7 @@ call lg_box x=62.197 y=11.414 z=35.27 w=0.084 h=0.084 d=0.084 al=wb7
 call lg_box x=62.913 y=12.348 z=35.053 w=0.016 h=1.104 d=0.016 al=wt7
 call lg_box x=62.913 y=11.764 z=35.053 w=0.063 h=0.063 d=0.063 al=wb7
 place Story_Light wl7 at 62.4 36 y=12.0
+prop wl7 light.bare=1
 prop wl7 obj.name=Lamp
 prop wl7 light.group=worms7
 prop wl7 light.on=0
@@ -1594,6 +1713,7 @@ call lg_box x=59.205 y=11.149 z=39.84 w=0.088 h=0.088 d=0.088 al=wb8
 call lg_box x=58.054 y=12.108 z=41.151 w=0.016 h=1.584 d=0.016 al=wt8
 call lg_box x=58.054 y=11.271 z=41.151 w=0.09 h=0.09 d=0.09 al=wb8
 place Story_Light wl8 at 58.5 40.5 y=12.0
+prop wl8 light.bare=1
 prop wl8 obj.name=Lamp
 prop wl8 light.group=worms8
 prop wl8 light.on=0
@@ -1638,6 +1758,7 @@ call lg_box x=53.169 y=11.645 z=44.769 w=0.083 h=0.083 d=0.083 al=wb9
 call lg_box x=52.978 y=12.214 z=43.914 w=0.016 h=1.372 d=0.016 al=wt9
 call lg_box x=52.978 y=11.479 z=43.914 w=0.097 h=0.097 d=0.097 al=wb9
 place Story_Light wl9 at 53 43.4 y=12.0
+prop wl9 light.bare=1
 prop wl9 obj.name=Lamp
 prop wl9 light.group=worms9
 prop wl9 light.on=0
@@ -1682,6 +1803,7 @@ call lg_box x=47.81 y=11.815 z=42.292 w=0.054 h=0.054 d=0.054 al=wb10
 call lg_box x=47.155 y=12.302 z=42.829 w=0.016 h=1.196 d=0.016 al=wt10
 call lg_box x=47.155 y=11.655 z=42.829 w=0.097 h=0.097 d=0.097 al=wb10
 place Story_Light wl10 at 47 43.4 y=12.0
+prop wl10 light.bare=1
 prop wl10 obj.name=Lamp
 prop wl10 light.group=worms10
 prop wl10 light.on=0
@@ -1726,6 +1848,7 @@ call lg_box x=40.404 y=11.554 z=43.348 w=0.098 h=0.098 d=0.098 al=wb11
 call lg_box x=39.796 y=12.264 z=42.512 w=0.016 h=1.272 d=0.016 al=wt11
 call lg_box x=39.796 y=11.587 z=42.512 w=0.083 h=0.083 d=0.083 al=wb11
 place Story_Light wl11 at 41 43 y=12.0
+prop wl11 light.bare=1
 prop wl11 obj.name=Lamp
 prop wl11 light.group=worms11
 prop wl11 light.on=0
@@ -1770,6 +1893,7 @@ call lg_box x=35.544 y=11.324 z=43.597 w=0.075 h=0.075 d=0.075 al=wb12
 call lg_box x=37.287 y=12.004 z=42.568 w=0.016 h=1.792 d=0.016 al=wt12
 call lg_box x=37.287 y=11.08 z=42.568 w=0.056 h=0.056 d=0.056 al=wb12
 place Story_Light wl12 at 36 43 y=12.0
+prop wl12 light.bare=1
 prop wl12 obj.name=Lamp
 prop wl12 light.group=worms12
 prop wl12 light.on=0
@@ -1793,9 +1917,9 @@ prop glowroom obj.name=glowroom
 prop glowroom zone.id=glowroom
 prop glowroom zone.radius=4
 prop glowroom on.look=show|worms1\nlight|group:worms1|on\nshow|worms2\nlight|group:worms2|on\nsound||event:/ui/click\nmessage||You can see nothing. Then there is one green star, and then there are a hundred, and they make a road.
-place Note_Paper glownote at 35 25.2 ground yaw=300 sit
-place Loot_Chest headbox at 58.2 36.4 ground yaw=200 sit
+place Note_Paper glownote at 32.8 25.8 ground yaw=300 sit
 push at 0 0 h=0
+place Loot_Chest headbox at 58.2 36.4 y=10.14 yaw=200
 place Note_Paper minernote at 60.6 33.4 y=10.16 yaw=100
 pop
 place Creature_Roach roach1 at 69 27.6 h=10.4
@@ -1882,9 +2006,9 @@ pop
 # --- the east shelf, north half, and the ore wagon -------------------------------------------------------------------------
 place Note_Sign wagnote at 28.4 46.2 ground yaw=210 sit
 push at 0 0 h=0
-place Story_Light lm_east at 27.6 48.6 y=13.2 yaw=0
+place Story_Light lm_east at 27.6 48.6 ground yaw=0
 pop
-place Loot_Crate rcwag at 32.8 48.6 ground yaw=60 sit
+place Loot_Crate rcwag at 31.5 46 ground yaw=60 sit
 place Loot_Chest turbbox at 34 39.4 ground yaw=270 sit
 push at 0 0 h=0
 place Note_Paper turbnote at 33.2 37.4 y=10.06 yaw=270
@@ -1907,15 +2031,16 @@ pop
 place Balboa_DecorationPrefabBase_SimpleTent itent at -9.5 59.4 ground yaw=150 sit
 place Placeable_Lantern_Metal - at -5.8 57.6 ground yaw=0 sit
 push at 0 0 h=0
-place Story_Light lm_ione at -6 57 y=5.4 yaw=0
-place Story_Light lm_ione at 12.5 58.5 y=5.6 yaw=0
-place Story_Light lm_ione at 0 61.2 y=6 yaw=0
+place Story_Light lm_ione_b at -6 57 y=5.4 yaw=0
+prop lm_ione_b light.bare=1
+place Story_Light lm_ione at 12.5 58.5 ground yaw=0
+place Story_Light lm_ione at 0 61.2 ground yaw=0
 pop
 place Balboa_DecorationPrefabBase_Desk idesk at -4.4 60.2 ground yaw=180 sit
 place Loot_Chest extrbox at -1.6 60.6 ground yaw=180 sit
 place Loot_Crate rcione at -12.6 56.8 ground yaw=70 sit
 place Note_Paper ionenote at -6.4 60.8 ground yaw=180 sit
-place Placeable_CookingPot - at -12.2 60.6 ground yaw=30 sit
+place Placeable_CookingPot - at -10.8 58.2 ground yaw=30 sit
 push at -4.0 57.2 ground yaw=0
 call lg_box x=0 y=.35 z=0 w=.06 h=.7 d=.06 al=woodt
 call lg_box x=0 y=.82 z=0 w=1.04 h=.26 d=.05 al=label
@@ -1950,7 +2075,7 @@ prop ione obj.name=Dr. Ione Fairweather
 prop ione islander.character=Tala
 prop ione islander.pose=stand
 prop ione talk.text=Don't sit there. That is the sea. I have put a label on it, look.\n---\nDr. Ione Fairweather, botany. I write down what things are. It is a habit that you get, when one thing turned out not to be what you called it. I called it an engine noise, you see.\n---\nI was two decks up with my seedlings. Everybody in the front half said: what a strange noise the engine makes. It knocked for nine days. And then I came here to look at algae, nineteen years later, and the engine noise was still going.\n---\nThere is a garden down there. Five shells, as large as washtubs, and they all went dark. They take the light from each other, I think. I don't swim. That is, I did.\n---\nCarry the light from the lantern to the first shell, and it will show you to the next. There is a bell of air at each of them. And the last one shines on the thing that I have not written a label for.\n> What lives in there?\n> What is the thing?\n> Can I have a label?
-prop ione on.choice1=message||"One angler fish. It does not like being looked at with a lamp, and it likes the east side. It has Gus's hat."
+prop ione on.choice1=message||"One angler fish. It does not like being looked at with a lamp, and it likes the far side. It has Gus's hat."
 prop ione on.choice2=message||"Half a ship. The other half of ours. The doors were already shut."
 prop ione on.choice3=message||She writes for a while, and gives you a strip of paper. It says: STILL HERE.
 place Story_Islander ione2 at 8.6 53.2 ground yaw=200
@@ -1962,14 +2087,15 @@ prop ione2 talk.text=You were away for so long. I had started to write one for y
 prop ione2 on.choice1=message||"The hammer, in the swell." She looks at her label maker. "That is what I shall write. You saw its rope, didn't you? Don't tell me about the rope."
 prop ione2 on.choice2=message||"He got to ninety-nine. He always lost his place there. I think that it was on purpose."
 prop ione2 on.choice3=message||She shows you the strip. It says: TOBIAS. HE WAS NEAREST.
-place Note_Sign doorsign at 4.8 62.2 ground yaw=180 sit
+place Note_Sign doorsign at 4.8 60.4 ground yaw=180 sit
 prop oldlever obj.name=oldlever
 prop oldlever beh.use=Pull the lever of the old way out
 prop oldlever on.use=sound||event:/exploring/obstacles/tangaroa/baydoor_gate\nopen|olddoor\nhide|oldlever\nmessage||The door goes up, and air comes in that has been out in the sun.
 push at 0 0 h=0
-place Story_Light lm_oldway at 1.2 69 y=5 yaw=0
-place Story_Light lm_oldway at 1.6 78 y=5 yaw=0
-place Story_Light lm_oldway at 1 86 y=5 yaw=0
+place Story_Light lm_oldway_b at 1.2 69 y=5 yaw=0
+place Story_Light lm_oldway_b at 1.6 78 y=5 yaw=0
+prop lm_oldway_b light.bare=1
+place Story_Light lm_oldway at 1 86 ground yaw=0
 place Loot_Crate rcold at 3.5 79.8 y=3.1 yaw=20
 place Zone_Trigger oldout at 1 94 y=4 yaw=0
 prop oldout obj.name=oldout
@@ -1993,6 +2119,7 @@ prop motherf beh.use=Take some of the light in your hands
 prop motherf on.use=signal||haslight\nshow|trail0\nsound||event:/ui/click\nmessage||It is not warm, and it is not wet. It lies quite still in your hands and waits to be carried. There is a dark shell under the water, straight out from the lantern.
 push at 0 0 h=0
 place Story_Light motherlamp at -11.4 52.6 ground y=1.9
+prop motherlamp light.bare=1
 prop motherlamp obj.name=Lamp
 prop motherlamp light.group=mother
 prop motherlamp light.on=1
@@ -2025,6 +2152,7 @@ prop pearldark1 on.use=hide|shelldark1\nshow|shelllit1\nlight|group:shell1|on\ns
 prop pearldark1 else.use=message||A shell as large as a washtub, and dark. It needs light, and you have none. There is a lantern on the shore.
 push at 0 0 h=0
 place Story_Light shl1 at -13 45.6 ground y=2.2
+prop shl1 light.bare=1
 prop shl1 obj.name=Lamp
 prop shl1 light.group=shell1
 prop shl1 light.on=0
@@ -2039,7 +2167,7 @@ prop bell1 zone.message=A bell of air under the shell. Breathe.
 prop bellb1 atmo.particles=bubbles
 prop bellb1 zone.radius=3
 pop
-push at -14 30 ground yaw=134
+push at -12.2 30 ground yaw=134
 call lg_disc x=0 y=.35 z=0 d=2.1 t=.34 al=shdark2 tilt=0 yaw=0
 call lg_disc x=0 y=1.15 z=.95 d=2.1 t=.28 al=shdark2 tilt=62 yaw=0
 call lg_box x=0 y=.8 z=-.1 w=.55 h=.55 d=.55 al=pearldark2 yaw=45
@@ -2047,7 +2175,7 @@ call lg_box x=0 y=.8 z=-.1 w=.55 h=.55 d=.55 al=pearldark2 tilt=45
 pop
 prop shdark2 obj.name=shelldark2
 prop pearldark2 obj.name=shelldark2
-push at -14 30 ground yaw=134
+push at -12.2 30 ground yaw=134
 call lg_disc x=0 y=.35 z=0 d=2.1 t=.34 al=shlit2 tilt=0 yaw=0
 call lg_disc x=0 y=1.15 z=.95 d=2.1 t=.28 al=shlit2 tilt=62 yaw=0
 call lg_box x=0 y=.8 z=-.1 w=.55 h=.55 d=.55 al=pearllit2 yaw=45
@@ -2066,12 +2194,13 @@ prop pearldark2 if.use=count|shells|=1
 prop pearldark2 on.use=hide|shelldark2\nshow|shelllit2\nlight|group:shell2|on\nshow|trail2\ncount|shells|+1\nsound||event:/exploring/boxes/safe_unlock\nmessage||The second one. There are windows beside you, in the dark, in a row. None of them is lit.
 prop pearldark2 else.use=message||The shell is dark. The light has not come as far as this yet. Follow the sparks from the last shell that shines.
 push at 0 0 h=0
-place Story_Light shl2 at -14 30 ground y=2.2
+place Story_Light shl2 at -12.2 30 ground y=2.2
+prop shl2 light.bare=1
 prop shl2 obj.name=Lamp
 prop shl2 light.group=shell2
 prop shl2 light.on=0
-place Zone_Trigger bell2 at -14 30 ground y=1.6
-place Zone_Atmosphere bellb2 at -14 30 ground y=1.4
+place Zone_Trigger bell2 at -12.2 30 ground y=1.6
+place Zone_Atmosphere bellb2 at -12.2 30 ground y=1.4
 prop bell2 obj.name=bell2
 prop bell2 zone.id=bell2
 prop bell2 zone.radius=3
@@ -2081,7 +2210,7 @@ prop bell2 zone.message=A bell of air under the shell. Breathe.
 prop bellb2 atmo.particles=bubbles
 prop bellb2 zone.radius=3
 pop
-push at -6.5 11.4 ground yaw=201
+push at -6.5 13.7 ground yaw=201
 call lg_disc x=0 y=.35 z=0 d=2.1 t=.34 al=shdark3 tilt=0 yaw=0
 call lg_disc x=0 y=1.15 z=.95 d=2.1 t=.28 al=shdark3 tilt=62 yaw=0
 call lg_box x=0 y=.8 z=-.1 w=.55 h=.55 d=.55 al=pearldark3 yaw=45
@@ -2089,7 +2218,7 @@ call lg_box x=0 y=.8 z=-.1 w=.55 h=.55 d=.55 al=pearldark3 tilt=45
 pop
 prop shdark3 obj.name=shelldark3
 prop pearldark3 obj.name=shelldark3
-push at -6.5 11.4 ground yaw=201
+push at -6.5 13.7 ground yaw=201
 call lg_disc x=0 y=.35 z=0 d=2.1 t=.34 al=shlit3 tilt=0 yaw=0
 call lg_disc x=0 y=1.15 z=.95 d=2.1 t=.28 al=shlit3 tilt=62 yaw=0
 call lg_box x=0 y=.8 z=-.1 w=.55 h=.55 d=.55 al=pearllit3 yaw=45
@@ -2108,12 +2237,13 @@ prop pearldark3 if.use=count|shells|=2
 prop pearldark3 on.use=hide|shelldark3\nshow|shelllit3\nlight|group:shell3|on\nshow|trail3\ncount|shells|+1\nsound||event:/exploring/boxes/safe_unlock\nmessage||The third. Something large turned round in the water on the other side of the ship. It saw that, too.
 prop pearldark3 else.use=message||The shell is dark. The light has not come as far as this yet. Follow the sparks from the last shell that shines.
 push at 0 0 h=0
-place Story_Light shl3 at -6.5 11.4 ground y=2.2
+place Story_Light shl3 at -6.5 13.7 ground y=2.2
+prop shl3 light.bare=1
 prop shl3 obj.name=Lamp
 prop shl3 light.group=shell3
 prop shl3 light.on=0
-place Zone_Trigger bell3 at -6.5 11.4 ground y=1.6
-place Zone_Atmosphere bellb3 at -6.5 11.4 ground y=1.4
+place Zone_Trigger bell3 at -6.5 13.7 ground y=1.6
+place Zone_Atmosphere bellb3 at -6.5 13.7 ground y=1.4
 prop bell3 obj.name=bell3
 prop bell3 zone.id=bell3
 prop bell3 zone.radius=3
@@ -2123,7 +2253,7 @@ prop bell3 zone.message=A bell of air under the shell. Breathe.
 prop bellb3 atmo.particles=bubbles
 prop bellb3 zone.radius=3
 pop
-push at 8.5 11.6 ground yaw=268
+push at 8.5 13.7 ground yaw=268
 call lg_disc x=0 y=.35 z=0 d=2.1 t=.34 al=shdark4 tilt=0 yaw=0
 call lg_disc x=0 y=1.15 z=.95 d=2.1 t=.28 al=shdark4 tilt=62 yaw=0
 call lg_box x=0 y=.8 z=-.1 w=.55 h=.55 d=.55 al=pearldark4 yaw=45
@@ -2131,7 +2261,7 @@ call lg_box x=0 y=.8 z=-.1 w=.55 h=.55 d=.55 al=pearldark4 tilt=45
 pop
 prop shdark4 obj.name=shelldark4
 prop pearldark4 obj.name=shelldark4
-push at 8.5 11.6 ground yaw=268
+push at 8.5 13.7 ground yaw=268
 call lg_disc x=0 y=.35 z=0 d=2.1 t=.34 al=shlit4 tilt=0 yaw=0
 call lg_disc x=0 y=1.15 z=.95 d=2.1 t=.28 al=shlit4 tilt=62 yaw=0
 call lg_box x=0 y=.8 z=-.1 w=.55 h=.55 d=.55 al=pearllit4 yaw=45
@@ -2150,12 +2280,13 @@ prop pearldark4 if.use=count|shells|=3
 prop pearldark4 on.use=hide|shelldark4\nshow|shelllit4\nlight|group:shell4|on\nshow|trail4\ncount|shells|+1\nsound||event:/exploring/boxes/safe_unlock\nmessage||The fourth. From here you can look straight into the ship. It ends as if somebody had torn off a page.
 prop pearldark4 else.use=message||The shell is dark. The light has not come as far as this yet. Follow the sparks from the last shell that shines.
 push at 0 0 h=0
-place Story_Light shl4 at 8.5 11.6 ground y=2.2
+place Story_Light shl4 at 8.5 13.7 ground y=2.2
+prop shl4 light.bare=1
 prop shl4 obj.name=Lamp
 prop shl4 light.group=shell4
 prop shl4 light.on=0
-place Zone_Trigger bell4 at 8.5 11.6 ground y=1.6
-place Zone_Atmosphere bellb4 at 8.5 11.6 ground y=1.4
+place Zone_Trigger bell4 at 8.5 13.7 ground y=1.6
+place Zone_Atmosphere bellb4 at 8.5 13.7 ground y=1.4
 prop bell4 obj.name=bell4
 prop bell4 zone.id=bell4
 prop bell4 zone.radius=3
@@ -2193,6 +2324,7 @@ prop pearldark5 on.use=hide|shelldark5\nshow|shelllit5\nlight|group:shell5|on\ns
 prop pearldark5 else.use=message||The shell is dark. The light has not come as far as this yet. Follow the sparks from the last shell that shines.
 push at 0 0 h=0
 place Story_Light shl5 at 13.6 27 ground y=2.2
+prop shl5 light.bare=1
 prop shl5 obj.name=Lamp
 prop shl5 light.group=shell5
 prop shl5 light.on=0
@@ -2240,25 +2372,24 @@ call lg_box x=-13.3 z=18.75 y=-8.261 w=.09 h=.09 d=.09 al=trail2
 call lg_box x=-13.067 z=18 y=-8.249 w=.09 h=.09 d=.09 al=trail2
 call lg_box x=-12.833 z=17.25 y=-8.236 w=.09 h=.09 d=.09 al=trail2
 call lg_box x=-12.6 z=16.5 y=-8.223 w=.09 h=.09 d=.09 al=trail2
-call lg_box x=-12.1 z=15.95 y=-8.349 w=.09 h=.09 d=.09 al=trail2
-call lg_box x=-11.6 z=15.4 y=-8.183 w=.09 h=.09 d=.09 al=trail2
-call lg_box x=-11.1 z=14.85 y=-7.864 w=.09 h=.09 d=.09 al=trail2
-call lg_box x=-10.6 z=14.3 y=-7.659 w=.09 h=.09 d=.09 al=trail2
-call lg_box x=-10.1 z=13.75 y=-7.739 w=.09 h=.09 d=.09 al=trail2
-call lg_box x=-9.6 z=13.2 y=-8.038 w=.09 h=.09 d=.09 al=trail2
+call lg_box x=-12 z=16.04 y=-8.314 w=.09 h=.09 d=.09 al=trail2
+call lg_box x=-11.4 z=15.58 y=-7.92 w=.09 h=.09 d=.09 al=trail2
+call lg_box x=-10.8 z=15.12 y=-7.65 w=.09 h=.09 d=.09 al=trail2
+call lg_box x=-10.2 z=14.66 y=-7.92 w=.09 h=.09 d=.09 al=trail2
+call lg_box x=-9.6 z=14.2 y=-8.313 w=.09 h=.09 d=.09 al=trail2
 prop trail2 obj.name=trail2
 prop trail2 beh.hidden=1
 prop trail2 col.mode=none
-call lg_box x=-3 z=11 y=-7.682 w=.09 h=.09 d=.09 al=trail3
-call lg_box x=-2.125 z=10.95 y=-8.347 w=.09 h=.09 d=.09 al=trail3
-call lg_box x=-1.25 z=10.9 y=-7.733 w=.09 h=.09 d=.09 al=trail3
-call lg_box x=-0.375 z=10.85 y=-8.104 w=.09 h=.09 d=.09 al=trail3
-call lg_box x=0.5 z=10.8 y=-8.092 w=.09 h=.09 d=.09 al=trail3
-call lg_box x=1.3 z=10.84 y=-7.712 w=.09 h=.09 d=.09 al=trail3
-call lg_box x=2.1 z=10.88 y=-8.348 w=.09 h=.09 d=.09 al=trail3
-call lg_box x=2.9 z=10.92 y=-7.756 w=.09 h=.09 d=.09 al=trail3
-call lg_box x=3.7 z=10.96 y=-8.024 w=.09 h=.09 d=.09 al=trail3
-call lg_box x=4.5 z=11 y=-8.207 w=.09 h=.09 d=.09 al=trail3
+call lg_box x=-3 z=13.4 y=-8.333 w=.09 h=.09 d=.09 al=trail3
+call lg_box x=-2.125 z=13.35 y=-7.777 w=.09 h=.09 d=.09 al=trail3
+call lg_box x=-1.25 z=13.3 y=-8.044 w=.09 h=.09 d=.09 al=trail3
+call lg_box x=-0.375 z=13.25 y=-8.15 w=.09 h=.09 d=.09 al=trail3
+call lg_box x=0.5 z=13.2 y=-7.704 w=.09 h=.09 d=.09 al=trail3
+call lg_box x=1.3 z=13.24 y=-8.347 w=.09 h=.09 d=.09 al=trail3
+call lg_box x=2.1 z=13.28 y=-7.766 w=.09 h=.09 d=.09 al=trail3
+call lg_box x=2.9 z=13.32 y=-8.01 w=.09 h=.09 d=.09 al=trail3
+call lg_box x=3.7 z=13.36 y=-8.218 w=.09 h=.09 d=.09 al=trail3
+call lg_box x=4.5 z=13.4 y=-7.657 w=.09 h=.09 d=.09 al=trail3
 prop trail3 obj.name=trail3
 prop trail3 beh.hidden=1
 prop trail3 col.mode=none
@@ -2287,20 +2418,19 @@ call lg_box x=11.9 z=17.5 y=-7.928 w=.09 h=.09 d=.09 al=trail5
 call lg_box x=11.6 z=16.8 y=-7.66 w=.09 h=.09 d=.09 al=trail5
 call lg_box x=11.3 z=16.1 y=-8.092 w=.09 h=.09 d=.09 al=trail5
 call lg_box x=11 z=15.4 y=-8.335 w=.09 h=.09 d=.09 al=trail5
-call lg_box x=10.375 z=14.925 y=-7.692 w=.09 h=.09 d=.09 al=trail5
-call lg_box x=9.75 z=14.45 y=-8.097 w=.09 h=.09 d=.09 al=trail5
-call lg_box x=9.125 z=13.975 y=-8.171 w=.09 h=.09 d=.09 al=trail5
-call lg_box x=8.5 z=13.5 y=-7.663 w=.09 h=.09 d=.09 al=trail5
-call lg_box x=7.875 z=13.025 y=-8.303 w=.09 h=.09 d=.09 al=trail5
-call lg_box x=7.25 z=12.55 y=-7.911 w=.09 h=.09 d=.09 al=trail5
-call lg_box x=6.625 z=12.075 y=-7.822 w=.09 h=.09 d=.09 al=trail5
-call lg_box x=6 z=11.6 y=-8.34 w=.09 h=.09 d=.09 al=trail5
-call lg_box x=5.267 z=11.667 y=-7.747 w=.09 h=.09 d=.09 al=trail5
-call lg_box x=4.533 z=11.733 y=-7.93 w=.09 h=.09 d=.09 al=trail5
-call lg_box x=3.8 z=11.8 y=-8.327 w=.09 h=.09 d=.09 al=trail5
-call lg_box x=3.067 z=11.867 y=-7.721 w=.09 h=.09 d=.09 al=trail5
-call lg_box x=2.333 z=11.933 y=-7.971 w=.09 h=.09 d=.09 al=trail5
-call lg_box x=1.6 z=12 y=-8.311 w=.09 h=.09 d=.09 al=trail5
+call lg_box x=10.286 z=15.114 y=-7.68 w=.09 h=.09 d=.09 al=trail5
+call lg_box x=9.571 z=14.829 y=-8.149 w=.09 h=.09 d=.09 al=trail5
+call lg_box x=8.857 z=14.543 y=-8.095 w=.09 h=.09 d=.09 al=trail5
+call lg_box x=8.143 z=14.257 y=-7.708 w=.09 h=.09 d=.09 al=trail5
+call lg_box x=7.429 z=13.971 y=-8.347 w=.09 h=.09 d=.09 al=trail5
+call lg_box x=6.714 z=13.686 y=-7.767 w=.09 h=.09 d=.09 al=trail5
+call lg_box x=6 z=13.4 y=-8.006 w=.09 h=.09 d=.09 al=trail5
+call lg_box x=5.267 z=13.4 y=-8.28 w=.09 h=.09 d=.09 al=trail5
+call lg_box x=4.533 z=13.4 y=-7.665 w=.09 h=.09 d=.09 al=trail5
+call lg_box x=3.8 z=13.4 y=-8.114 w=.09 h=.09 d=.09 al=trail5
+call lg_box x=3.067 z=13.4 y=-8.2 w=.09 h=.09 d=.09 al=trail5
+call lg_box x=2.333 z=13.4 y=-7.65 w=.09 h=.09 d=.09 al=trail5
+call lg_box x=1.6 z=13.4 y=-8.212 w=.09 h=.09 d=.09 al=trail5
 prop trail5 obj.name=trail5
 prop trail5 beh.hidden=1
 prop trail5 col.mode=none
@@ -2308,7 +2438,7 @@ pop
 call sk_reef x=-13 z=40 r=3.4 seed=9300
 call sk_reef x=-14.5 z=24 r=3.2 seed=9320
 call sk_reef x=-10 z=14 r=2.6 seed=9340
-call sk_reef x=3 z=11 r=2.6 seed=9360
+call sk_reef x=3 z=13.6 r=2.6 seed=9360
 call sk_reef x=13.4 z=17 r=3 seed=9380
 call sk_reef x=13.8 z=32 r=3.2 seed=9400
 call sk_reef x=13 z=42 r=3 seed=9420
@@ -2332,7 +2462,7 @@ push at 0 0 h=0
 place Zone_Trigger torn at 0 14.6 y=-6 yaw=0
 prop torn obj.name=torn
 prop torn zone.id=torn
-prop torn zone.radius=4
+prop torn zone.radius=3
 prop torn zone.repeat=never
 prop torn on.enter=message||The ship is open in front, like a doll's house. The floor goes in, and then comes a wall with a door, and on the door a number. Ninety-nine.
 pop
@@ -2345,6 +2475,7 @@ place Story_Light lm_ship at 0 17 h=-3.3
 place Story_Light lm_ship at 0 22 h=-3.3
 place Story_Light lm_ship at 0 28 h=-3.3
 place Story_Light lm_ship at 0 33.5 h=-3.3
+prop lm_ship light.bare=1
 prop ear1 obj.name=ear1
 prop ear1 beh.use=Put your ear to the plate, and wait
 prop ear1 on.use=count|kk|=0\nwait|1\nsound||event:/exploring/utopia/wood_putdown\nwait|1\nmessage||ONE knock. Then nothing. Somebody is waiting.
@@ -2392,7 +2523,7 @@ prop wheel4 else.use=count|kk|=0\nmessage||The wheel does not move. Put your ear
 push at 0 0 h=0
 place Note_Sign echonote at 3.4 17.2 y=-6.98 yaw=200
 place Loot_Chest grillbox at -5.6 21.2 y=-6.98 yaw=90
-place Placeable_CookingPot - at -5.4 23.6 y=-6.98 yaw=120
+place Placeable_CookingPot - at -6.2 23.6 y=-6.98 yaw=180
 place Note_Paper bisquenote at -4.2 20 y=-6.96 yaw=20
 place Loot_Chest battbox at 5.6 21.4 y=-6.98 yaw=270
 place Note_Paper cabinote at 4.2 23.6 y=-6.96 yaw=200
@@ -2424,6 +2555,7 @@ prop room zone.radius=2.6
 prop room zone.repeat=never
 prop room on.enter=message||One bed. Toys for one. A coat on a hook. There is nobody here, and there has not been for a long time. The water is so still that nothing in it has moved.
 place Story_Light lm_room at 0 38.2 y=-3.4 yaw=0
+prop lm_room light.bare=1
 place Bed_Simple - at -3.6 38.2 y=-6.98 yaw=0
 place Placeable_ToyRobot - at 3 39.2 y=-6.98 yaw=200
 call lg_box x=3.4 y=-6.59 z=39.4 w=2.4 h=0.78 d=0.6 al=desk
@@ -2589,7 +2721,7 @@ loot wagesbox TradeToken*3;TitaniumOre*2;CopperIngot*4;HealingSalve_Good*1
 prop wagesbox note.title=Harrow's wages
 prop wagesbox loot.refill=0
 loot linebox ZiplineTool*1;Rope*2;MetalIngot*2
-prop linebox note.title=Lending chest, west shelf
+prop linebox note.title=Lending chest by the wagon shelf
 prop linebox loot.refill=0
 loot headbox Blueprint_HeadLight_Advanced*1;Battery*1;HealingSalve_Good*2;TitaniumOre*1
 prop headbox note.title=The miner's chest
@@ -2728,14 +2860,23 @@ prop lm_camp obj.name=Lamp
 prop lm_camp light.group=camp
 prop lm_camp light.on=1
 prop lm_east obj.name=Lamp
+prop lm_east_b obj.name=Lamp
 prop lm_east light.group=east
+prop lm_east_b light.group=east
 prop lm_east light.on=1
+prop lm_east_b light.on=1
 prop lm_ione obj.name=Lamp
+prop lm_ione_b obj.name=Lamp
 prop lm_ione light.group=ione
+prop lm_ione_b light.group=ione
 prop lm_ione light.on=1
+prop lm_ione_b light.on=1
 prop lm_oldway obj.name=Lamp
+prop lm_oldway_b obj.name=Lamp
 prop lm_oldway light.group=oldway
+prop lm_oldway_b light.group=oldway
 prop lm_oldway light.on=1
+prop lm_oldway_b light.on=1
 prop lm_rim obj.name=Lamp
 prop lm_rim light.group=rim
 prop lm_rim light.on=1
@@ -2958,4 +3099,25 @@ call lg_paint al=name c=#2c455c
 call lg_paint al=oak c=#5c4a38
 call lg_paint al=cabin c=#c4c0ac
 call lg_paint al=funnel c=#b08a3a
+# hanging rocks
+clear at -74.4 -74.7 r=1.2 all only=^CaravanIsland_SmallRock_2\b
+clear at 61.3 74.7 r=1.2 all only=^CaravanIsland_SmallRock_1\b
+clear at 34.8 77.5 r=1.2 all only=^CaravanIsland_SmallRock_2\b
+clear at 67.2 -3.0 r=1.2 all only=^CaravanIsland_SmallRock_1\b
+clear at -70.3 -75.3 r=1.2 all only=^CaravanIsland_SmallRock_3\b
+clear at 70.5 -0.9 r=1.2 all only=^CaravanIsland_SmallRock_1\b
+clear at 41.1 80.3 r=1.2 all only=^CaravanIsland_SmallRock_2\b
+clear at 103.2 -64.6 r=1.2 all only=^CaravanIsland_SmallRock_1\b
+clear at -59.5 -80.1 r=1.2 all only=^CaravanIsland_YellowGrass\b
+clear at 60.9 72.9 r=1.2 all only=^CaravanIsland_GreenGrass\b
+clear at 127.9 -65.6 r=1.2 all only=^CaravanIsland_SmallRock_2\b
+clear at -54.4 -73.5 r=1.2 all only=^CaravanIsland_YellowGrass\b
+clear at 87.0 14.5 r=1.2 all only=^CaravanIsland_YellowGrass\b
+clear at 88.3 22.5 r=1.2 all only=^CaravanIsland_YellowGrass\b
+clear at 88.7 22.0 r=1.2 all only=^CaravanIsland_BrownGrass\b
+clear at -5.9 46.7 r=1.2 all only=^Pickup_Landmark_Rock\b
+clear at 12.7 12.6 r=1.2 all only=^Pickup_Landmark_Rock\b
+clear at -58.3 62.4 r=1.2 all only=^Log\b
+clear at 103.0 -60.4 r=1.2 all only=^Log\b
+clear at 40.1 73.3 r=1.2 all only=^Log\b
 save The Deep Count

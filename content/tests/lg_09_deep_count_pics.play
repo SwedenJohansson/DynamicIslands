@@ -1,0 +1,10 @@
+# Guide pictures of The Deep Count (CIPlay lg_09_deep_count_pics): Raft's camera, from the sea and from above
+island The Deep Count
+offset -0.0121 -0.4796
+hour 17
+weather Calm
+at 0 -76
+wait 3
+picture lg09_arrive 0 4 -220 0 16 0
+picture lg09_above 136 98 -182 0 8 0
+picture lg09_behind -121 76 182 0 8 0

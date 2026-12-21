@@ -357,7 +357,7 @@ namespace DynamicIslands.Editor
 			Vector3 pos = at;
 			RaycastHit hit;
 			// (not from over a low ceiling: in a cabin the piece would land on the deck above)
-			if (Physics.Raycast(at + Vector3.up * HeadRoom(p, 2.5f), Vector3.down, out hit, 8f, ~0, QueryTriggerInteraction.Ignore)) pos = hit.point + Vector3.up * bottom;
+			if (Physics.Raycast(at + Vector3.up * Mathf.Min(HeadRoom(p, p.transform.position, 2.5f), HeadRoom(p, at, 2.5f)), Vector3.down, out hit, 8f, ~0, QueryTriggerInteraction.Ignore)) pos = hit.point + Vector3.up * bottom;
 			else pos = new Vector3(at.x, p.transform.position.y + bottom, at.z);
 			float yaw = p.transform.eulerAngles.y;
 			if (snap > 0.05f) yaw = Mathf.Round(yaw / 90f) * 90f;
@@ -367,11 +367,12 @@ namespace DynamicIslands.Editor
 			AskDrop(c, local, localYaw, true);
 		}
 
-		/// <summary>How far up it is free over the player, up to a height (a little under the ceiling there).</summary>
-		static float HeadRoom(Network_Player p, float most)
+		/// <summary>How far up it is free over a point, up to a height (a little under the ceiling there): over the player, and over the
+		/// spot in front of them - a lamp or a lintel hanging there would catch the piece (12-20, the candlestick of The Quiet Table).</summary>
+		static float HeadRoom(Network_Player p, Vector3 from, float most)
 		{
 			float free = most;
-			foreach (RaycastHit h in Physics.RaycastAll(p.transform.position, Vector3.up, most + 0.1f, ~0, QueryTriggerInteraction.Ignore))
+			foreach (RaycastHit h in Physics.RaycastAll(from, Vector3.up, most + 0.1f, ~0, QueryTriggerInteraction.Ignore))
 				if (!h.transform.IsChildOf(p.transform)) free = Mathf.Min(free, h.distance - 0.1f);
 			return Mathf.Max(0.5f, free);
 		}
@@ -379,7 +380,11 @@ namespace DynamicIslands.Editor
 		/// <summary>How far the object's lowest point is below its pivot (to stand it on the ground).</summary>
 		static float BottomOffset(GameObject go)
 		{
-			Renderer[] rs = go.GetComponentsInChildren<Renderer>(true);
+			// (only what has a body and is there: an unlit candle's flame has its bounds at the world's zero point, and the candlestick
+			// of The Quiet Table was put down 7 m up in the air, 12-20)
+			Renderer[] rs = go.GetComponentsInChildren<Renderer>(true).Where(r => r is MeshRenderer || r is SkinnedMeshRenderer).ToArray();
+			Renderer[] shown = rs.Where(r => r.gameObject.activeInHierarchy && r.bounds.size.sqrMagnitude > 1e-6f).ToArray();
+			if (shown.Length > 0) rs = shown;
 			if (rs.Length == 0) return 0f;
 			Bounds b = rs[0].bounds;
 			foreach (Renderer r in rs) b.Encapsulate(r.bounds);

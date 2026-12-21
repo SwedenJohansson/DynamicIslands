@@ -1,0 +1,8 @@
+# Somewhere to Stay: its caves walked in from outside on foot, their floor at the height the things in them stand on
+island Somewhere to Stay
+offset 0.1494 -3.4516
+hour 10
+# the store cave behind the house
+walk 0 27 to 0 31 to 0 34 to 0 38 to 0 41.5 to 0 45.8 h=9.9 below=11.5
+expect stand 0 36 h=9 below=10.9
+expect stand 0 45.8 h=9.1 below=10.9

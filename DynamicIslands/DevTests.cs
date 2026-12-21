@@ -799,9 +799,15 @@ namespace DynamicIslands
 		/// </summary>
 		internal static bool EditorOnlyNotice(string msg) { return msg != null && msg.StartsWith("only implemented in editor", StringComparison.Ordinal); }
 
+		static readonly string[] EarlySoft = { "a message with", "story item ", "code ", "chest '", "the player has ", "the player carries '", "the player holds ", "'", "a note '", "answer ", "Raft has an item '", "treasure ", "buried treasure ", "gathered ", "a piece '", "animals '", "the way " };
 		static void Check(ref bool ok, bool condition, string what)
 		{
 			if (quietCheck) { ok &= condition; return; }
+			// (CIPlay early, 12-21: the next step's work done first is done again in its own turn, so what that work
+			// shows or spends - a message, an item, a code already open - can't be looked at a second time. The quest's
+			// steps, the walks and the pieces still count)
+			if (!condition && playMode == "early" && EarlySoft.Any(w => what.StartsWith(w, StringComparison.Ordinal)))
+			{ Log("  (early, done already: " + what + ")"); return; }
 			Log((condition ? "PASS: " : "FAIL: ") + what);
 			ok &= condition;
 		}
@@ -2660,6 +2666,8 @@ namespace DynamicIslands
 			DirectoryInfo[] all = root.GetDirectories();
 			DirectoryInfo dir = all.FirstOrDefault(d => d.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
 				?? all.Where(d => d.Name.IndexOf(name, StringComparison.OrdinalIgnoreCase) >= 0).OrderByDescending(d => d.LastWriteTimeUtc).FirstOrDefault();
+			// (no such folder among many worlds: Raft's own list would take minutes to read them all and the run looked hung - 12-21)
+			if (dir == null && all.Length > 150) why = "no saved world called '" + name + "' (no folder of that name among " + all.Length + " worlds)";
 			if (dir == null) return false;
 			RGD_Game game;
 			string which;

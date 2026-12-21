@@ -1,0 +1,8 @@
+# The Quiet Table: its caves walked in from outside on foot, their floor at the height the things in them stand on
+island The Quiet Table
+offset 1.1363 -2.5539
+hour 10
+# the cave in the foot of the hill
+walk 29.5 -29.5 to 31.5 -31.5 to 36 -36 to 38 -38 to 42 -42 to 46 -46 to 49.5 -51.2 h=6.9
+expect stand 42 -42 h=6 below=7.9
+expect stand 49.5 -51.2 h=6 below=7.9

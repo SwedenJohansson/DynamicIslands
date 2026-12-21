@@ -1,0 +1,10 @@
+# Guide pictures of Opening Move (CIPlay lg_01_opening_move_pics): Raft's camera, from the sea and from above
+island Opening Move
+offset 0 0
+hour 9
+weather Calm
+at 0 -45
+wait 3
+picture lg01_arrive 0 4 -130 0 14 0
+picture lg01_above 81 58 -108 0 7 0
+picture lg01_behind -72 45 108 0 7 0

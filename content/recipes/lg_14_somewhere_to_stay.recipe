@@ -1,0 +1,2049 @@
+# Somewhere to Stay (12-20): The Long Game, island 14 of 14. Home. A small warm island with a house, a garden, hens, hives, goats, a trading post, a
+# workshop and a store cave. No notes (Wren has promised). When the lamp in the window is lit, everybody from the hunt comes to supper.
+# Landing at the jetty (0,-56), house (0,16) ground h 9, store cave in the hill behind it (0,43), supper lawn (18,-10), hen yard (-17,-10).
+include lib_highwater
+include lib_areas
+include lib_features
+include lib_raft2
+include lib_lg
+include lib_huts
+include lib_sea
+include lib_caves
+include lib_sunken
+new
+gen Trees=0.5 Bushes=0.7 Rocks=0.2 Harvest=0.5 BeachThings=0.8
+gen Seed=1414 Radius=55 Height=9 Roughness=0.2 Peaks=0 Shape=0 Style=0 PeakShape=0.3 Cliffs=0 BeachWidth=0.9
+gen Water=0.3 SeaRocks=0.5 SeaFinds=0.6 Sunken=0.5 Hostiles=0 Friendly=0 SeaLife=0.6
+generate
+# --- the plateau with the house, the hill with the store cave
+brush flatten from -40 -38 to 40 -38 r=18 s=20 frames=1600 h=3
+brush flatten from -34 -26 to 34 -26 r=15 s=20 frames=1500 h=5
+brush flatten from -30 -15 to 30 -15 r=14 s=20 frames=1400 h=6.8
+brush flatten at 0 14 r=24 s=20 frames=900 h=9
+brush flatten at 0 45 r=19 s=20 frames=600 h=11
+brush flatten at 0 45 r=16 s=20 frames=600 h=14
+brush flatten at 0 45 r=13 s=20 frames=600 h=17
+brush flatten at 0 45 r=9 s=20 frames=600 h=18.5
+brush flatten at 0 15 r=16 s=20 frames=900 h=9
+brush flatten at 0 26 r=6 s=20 frames=500 h=9
+# --- the lawns
+brush flatten at -27 10 r=13 s=20 frames=700 h=8.4
+brush flatten at 26 14 r=13 s=20 frames=700 h=8.6
+brush flatten at 37 -8 r=11 s=20 frames=700 h=6.2
+brush flatten at -17 -11 r=11 s=20 frames=700 h=6.8
+brush flatten at 19 -11 r=13 s=20 frames=700 h=6.8
+brush flatten at -36 -10 r=9 s=20 frames=700 h=6
+brush flatten at 16 -39 r=10 s=20 frames=700 h=2.6
+# --- the way up, the beach
+brush flatten from -22 -49 to 22 -49 r=7 s=20 frames=500 h=1.5
+brush flatten from 0 -50 to 0 -62 r=7 s=20 frames=300 h=1.2
+brush flatten at 0 -50 r=4.5 s=20 frames=300 h=1.7
+brush flatten at 0 -47.6 r=4.5 s=20 frames=300 h=1.94
+brush flatten at 0 -45.2 r=4.5 s=20 frames=300 h=2.18
+brush flatten at 0 -42.8 r=4.5 s=20 frames=300 h=2.42
+brush flatten at 0 -40.4 r=4.5 s=20 frames=300 h=2.66
+brush flatten at 0 -38 r=4.5 s=20 frames=300 h=2.9
+brush flatten at 0 -38 r=4.5 s=20 frames=300 h=2.9
+brush flatten at 0 -35.6 r=4.5 s=20 frames=300 h=3.28
+brush flatten at 0 -33.2 r=4.5 s=20 frames=300 h=3.66
+brush flatten at 0 -30.8 r=4.5 s=20 frames=300 h=4.04
+brush flatten at 0 -28.4 r=4.5 s=20 frames=300 h=4.42
+brush flatten at 0 -26 r=4.5 s=20 frames=300 h=4.8
+brush flatten at 0 -26 r=4.5 s=20 frames=300 h=4.8
+brush flatten at 0 -23.67 r=4.5 s=20 frames=300 h=5.17
+brush flatten at 0 -21.33 r=4.5 s=20 frames=300 h=5.53
+brush flatten at 0 -19 r=4.5 s=20 frames=300 h=5.9
+brush flatten at 0 -16.67 r=4.5 s=20 frames=300 h=6.27
+brush flatten at 0 -14.33 r=4.5 s=20 frames=300 h=6.63
+brush flatten at 0 -12 r=4.5 s=20 frames=300 h=7
+brush flatten at 0 -12 r=4.5 s=20 frames=300 h=7
+brush flatten at 0 -9.5 r=4.5 s=20 frames=300 h=7.45
+brush flatten at 0 -7 r=4.5 s=20 frames=300 h=7.9
+brush flatten at 0 -4.5 r=4.5 s=20 frames=300 h=8.35
+brush flatten at 0 -2 r=4.5 s=20 frames=300 h=8.8
+brush flatten at 0 -2 r=4.5 s=20 frames=300 h=8.8
+brush flatten at 0 0.67 r=4.5 s=20 frames=300 h=8.87
+brush flatten at 0 3.33 r=4.5 s=20 frames=300 h=8.93
+brush flatten at 0 6 r=4.5 s=20 frames=300 h=9
+brush flatten at 0 -38 r=4 s=20 frames=200 h=2.9
+brush flatten at 2.67 -38.17 r=4 s=20 frames=200 h=2.85
+brush flatten at 5.33 -38.33 r=4 s=20 frames=200 h=2.8
+brush flatten at 8 -38.5 r=4 s=20 frames=200 h=2.75
+brush flatten at 10.67 -38.67 r=4 s=20 frames=200 h=2.7
+brush flatten at 13.33 -38.83 r=4 s=20 frames=200 h=2.65
+brush flatten at 16 -39 r=4 s=20 frames=200 h=2.6
+brush flatten at 0 -10 r=4 s=20 frames=200 h=7.2
+brush flatten at -2.43 -10.14 r=4 s=20 frames=200 h=7.14
+brush flatten at -4.86 -10.29 r=4 s=20 frames=200 h=7.09
+brush flatten at -7.29 -10.43 r=4 s=20 frames=200 h=7.03
+brush flatten at -9.71 -10.57 r=4 s=20 frames=200 h=6.97
+brush flatten at -12.14 -10.71 r=4 s=20 frames=200 h=6.91
+brush flatten at -14.57 -10.86 r=4 s=20 frames=200 h=6.86
+brush flatten at -17 -11 r=4 s=20 frames=200 h=6.8
+brush flatten at 0 -10 r=4 s=20 frames=200 h=7.2
+brush flatten at 2.38 -10.12 r=4 s=20 frames=200 h=7.15
+brush flatten at 4.75 -10.25 r=4 s=20 frames=200 h=7.1
+brush flatten at 7.12 -10.38 r=4 s=20 frames=200 h=7.05
+brush flatten at 9.5 -10.5 r=4 s=20 frames=200 h=7
+brush flatten at 11.88 -10.62 r=4 s=20 frames=200 h=6.95
+brush flatten at 14.25 -10.75 r=4 s=20 frames=200 h=6.9
+brush flatten at 16.62 -10.88 r=4 s=20 frames=200 h=6.85
+brush flatten at 19 -11 r=4 s=20 frames=200 h=6.8
+brush flatten at 19 -11 r=4 s=20 frames=200 h=6.8
+brush flatten at 21.57 -10.57 r=4 s=20 frames=200 h=6.71
+brush flatten at 24.14 -10.14 r=4 s=20 frames=200 h=6.63
+brush flatten at 26.71 -9.71 r=4 s=20 frames=200 h=6.54
+brush flatten at 29.29 -9.29 r=4 s=20 frames=200 h=6.46
+brush flatten at 31.86 -8.86 r=4 s=20 frames=200 h=6.37
+brush flatten at 34.43 -8.43 r=4 s=20 frames=200 h=6.29
+brush flatten at 37 -8 r=4 s=20 frames=200 h=6.2
+brush flatten at 8 8 r=4 s=20 frames=200 h=9
+brush flatten at 10.25 8.75 r=4 s=20 frames=200 h=8.95
+brush flatten at 12.5 9.5 r=4 s=20 frames=200 h=8.9
+brush flatten at 14.75 10.25 r=4 s=20 frames=200 h=8.85
+brush flatten at 17 11 r=4 s=20 frames=200 h=8.8
+brush flatten at 19.25 11.75 r=4 s=20 frames=200 h=8.75
+brush flatten at 21.5 12.5 r=4 s=20 frames=200 h=8.7
+brush flatten at 23.75 13.25 r=4 s=20 frames=200 h=8.65
+brush flatten at 26 14 r=4 s=20 frames=200 h=8.6
+brush flatten at -8 8 r=4 s=20 frames=200 h=9
+brush flatten at -10.38 8.25 r=4 s=20 frames=200 h=8.93
+brush flatten at -12.75 8.5 r=4 s=20 frames=200 h=8.85
+brush flatten at -15.12 8.75 r=4 s=20 frames=200 h=8.78
+brush flatten at -17.5 9 r=4 s=20 frames=200 h=8.7
+brush flatten at -19.88 9.25 r=4 s=20 frames=200 h=8.62
+brush flatten at -22.25 9.5 r=4 s=20 frames=200 h=8.55
+brush flatten at -24.62 9.75 r=4 s=20 frames=200 h=8.47
+brush flatten at -27 10 r=4 s=20 frames=200 h=8.4
+brush flatten at -17 -11 r=4 s=20 frames=200 h=6.8
+brush flatten at -19.38 -10.88 r=4 s=20 frames=200 h=6.7
+brush flatten at -21.75 -10.75 r=4 s=20 frames=200 h=6.6
+brush flatten at -24.12 -10.62 r=4 s=20 frames=200 h=6.5
+brush flatten at -26.5 -10.5 r=4 s=20 frames=200 h=6.4
+brush flatten at -28.88 -10.38 r=4 s=20 frames=200 h=6.3
+brush flatten at -31.25 -10.25 r=4 s=20 frames=200 h=6.2
+brush flatten at -33.62 -10.12 r=4 s=20 frames=200 h=6.1
+brush flatten at -36 -10 r=4 s=20 frames=200 h=6
+brush flatten at 0 15 r=13 s=20 frames=500 h=9
+brush flatten at 19 -11 r=9 s=20 frames=500 h=6.8
+brush flatten at -17 -11 r=7 s=20 frames=400 h=6.8
+# --- the path up the hill behind the house
+brush flatten at 13 29 r=3.2 s=20 frames=300 h=9
+brush flatten at 14.12 31.25 r=3.2 s=20 frames=300 h=9.65
+brush flatten at 15.25 33.5 r=3.2 s=20 frames=300 h=10.3
+brush flatten at 16.38 35.75 r=3.2 s=20 frames=300 h=10.95
+brush flatten at 17.5 38 r=3.2 s=20 frames=300 h=11.6
+brush flatten at 17.5 38 r=3.2 s=20 frames=300 h=11.6
+brush flatten at 17.25 40.25 r=3.2 s=20 frames=300 h=12.2
+brush flatten at 17 42.5 r=3.2 s=20 frames=300 h=12.8
+brush flatten at 16.75 44.75 r=3.2 s=20 frames=300 h=13.4
+brush flatten at 16.5 47 r=3.2 s=20 frames=300 h=14
+brush flatten at 16.5 47 r=3.2 s=20 frames=300 h=14
+brush flatten at 14.75 48.5 r=3.2 s=20 frames=300 h=14.65
+brush flatten at 13 50 r=3.2 s=20 frames=300 h=15.3
+brush flatten at 11.25 51.5 r=3.2 s=20 frames=300 h=15.95
+brush flatten at 9.5 53 r=3.2 s=20 frames=300 h=16.6
+brush flatten at 9.5 53 r=3.2 s=20 frames=300 h=16.6
+brush flatten at 6.67 52.33 r=3.2 s=20 frames=300 h=17.23
+brush flatten at 3.83 51.67 r=3.2 s=20 frames=300 h=17.87
+brush flatten at 1 51 r=3.2 s=20 frames=300 h=18.5
+brush flatten at 1 51 r=3.2 s=20 frames=300 h=18.5
+brush flatten at -1.5 50 r=3.2 s=20 frames=300 h=18.5
+brush flatten at -4 49 r=3.2 s=20 frames=300 h=18.5
+brush flatten at -6.5 48 r=3.2 s=20 frames=300 h=18.5
+brush flatten at -9 47 r=3.2 s=20 frames=300 h=18.5
+brush flatten at 11.5 -7.5 r=2.4 s=20 frames=300 h=6.8
+brush flatten at 11.3 -4 r=2.4 s=20 frames=300 h=7.4
+brush flatten at 11.3 -4 r=2.4 s=20 frames=300 h=7.4
+brush flatten at 10.75 -1.5 r=2.4 s=20 frames=300 h=8.1
+brush flatten at 10.2 1 r=2.4 s=20 frames=300 h=8.8
+brush flatten at 10.2 1 r=2.4 s=20 frames=300 h=8.8
+brush flatten at 9.5 4 r=2.4 s=20 frames=300 h=9
+brush flatten at -4.5 1.5 r=2.2 s=20 frames=300 h=9
+brush flatten at -6.75 -0.5 r=2.2 s=20 frames=300 h=8.45
+brush flatten at -9 -2.5 r=2.2 s=20 frames=300 h=7.9
+brush flatten at -9 -2.5 r=2.2 s=20 frames=300 h=7.9
+brush flatten at -10.8 -4.45 r=2.2 s=20 frames=300 h=7.35
+brush flatten at -12.6 -6.4 r=2.2 s=20 frames=300 h=6.8
+# --- soft edges between the terraces
+brush smooth from -46 -29 to -26 -29 r=8 s=8 frames=120
+brush smooth from -46 -45 to -26 -45 r=8 s=8 frames=120
+brush smooth from 26 -29 to 46 -29 r=8 s=8 frames=120
+brush smooth from 26 -45 to 46 -45 r=8 s=8 frames=120
+# --- the paint
+brush sand from -24 -50 to 24 -50 r=8 s=10 frames=60
+brush sand from 0 -50 to 0 6 r=2 s=10 frames=60
+brush sand from 0 -38 to 16 -39 r=2 s=10 frames=60
+brush sand from 0 -10 to -17 -11 r=1.6 s=10 frames=60
+brush sand from 0 -10 to 19 -11 r=1.6 s=10 frames=60
+brush sand from 8 8 to 26 14 r=1.6 s=10 frames=60
+brush sand from -8 8 to -27 10 r=1.6 s=10 frames=60
+brush sand from -8 8 to 8 8 r=1.6 s=10 frames=60
+brush sand from -17 -11 to -36 -10 r=1.5 s=10 frames=60
+brush sand from 19 -11 to 37 -8 r=1.5 s=10 frames=60
+brush sand from 11.5 -7.5 to 9.5 4 r=1.3 s=10 frames=60
+brush sand from -4.5 1.5 to -12.6 -6.4 r=1.2 s=10 frames=60
+brush sand from 13 29 to 17.5 38 r=1.3 s=10 frames=60
+brush sand from 17.5 38 to 16.5 47 r=1.3 s=10 frames=60
+brush sand from 16.5 47 to 9.5 53 r=1.3 s=10 frames=60
+brush sand from 9.5 53 to -8 48 r=1.3 s=10 frames=60
+brush rock from 0 33 to 0 36 r=5 s=10 frames=60
+brush grass from -4 46 to 4 46 r=8 s=10 frames=60
+brush sand from 0 22 to 0 31 r=2 s=10 frames=60
+# --- the generator's own plants and rocks off the house, the lawns, the yards and the paths
+clear at 0 15 r=14
+clear at 0 31 r=6
+clear at -27 10 r=10
+clear at 26 14 r=9
+clear at 37 -8 r=8
+clear at -17 -11 r=9.5
+clear at 19 -11 r=12
+clear at -36 -10 r=8.5
+clear at 16 -38 r=10
+clear at 30 -33 r=5
+clear at -12 50 r=2
+clear at -27 -30 r=3
+clear at 0 -40 r=6
+clear from 0 -50 to 0 -36 r=7
+clear from 0 -36 to 0 -24 r=7
+clear from 0 -24 to 0 -10 r=7
+clear from 0 -10 to 0 6 r=7
+clear from 0 -38 to 16 -39 r=3.5
+clear from 0 -10 to -17 -11 r=3.5
+clear from -17 -11 to -36 -10 r=3.5
+clear from 0 -10 to 19 -11 r=3.5
+clear from 19 -11 to 37 -8 r=3.5
+clear from 8 8 to 26 14 r=3.5
+clear from -8 8 to -27 10 r=3.5
+clear from 9 25 to 13 29 r=3
+clear from 13 29 to 17.5 38 r=3
+clear from 17.5 38 to 16.5 47 r=3
+clear from 16.5 47 to 9.5 53 r=3
+clear from 9.5 53 to 1 51 r=3
+clear from 1 51 to -9 47 r=3
+clear from 9 25 to 10 12 r=3
+clear from 10 12 to 9 2 r=3
+clear from 9 2 to 12 -6 r=3
+clear from 19 -6 to 30 -6 r=3
+clear from 0 4 to -11 -4 r=3
+posts off
+# --- the house: a white wooden house with a yellow door, two floors and a porch --------------------------------------------
+push at 0 15 h=9 yaw=0
+call lg_box x=0 y=-0.45 z=0 w=14.3 h=0.9 d=12.3 al=stone
+call lg_box x=0 y=0.15 z=0 w=14.2 h=0.3 d=12.2 al=floor
+call lg_box x=-6.05 y=1.775 z=-6 w=2.1 h=2.95 d=0.2 al=wallw
+call lg_box x=-4.3 y=2.925 z=-6 w=1.4 h=0.65 d=0.2 al=wallw
+call lg_box x=-4.3 y=0.8 z=-6 w=1.4 h=1 d=0.2 al=wallw
+call lg_box x=-4.3 y=1.29 z=-6 w=1.6 h=0.1 d=0.32 al=frame
+call lg_box x=-4.3 y=2.61 z=-6 w=1.6 h=0.1 d=0.32 al=frame
+call lg_box x=-4.3 y=1.95 z=-6 w=0.08 h=1.3 d=0.1 al=frame
+call lg_box x=-4.3 y=1.955 z=-6 w=1.4 h=0.07 d=0.1 al=frame
+call lg_box x=-5 y=1.95 z=-6 w=0.12 h=1.3 d=0.32 al=frame
+call lg_box x=-3.6 y=1.95 z=-6 w=0.12 h=1.3 d=0.32 al=frame
+call lg_box x=-2.15 y=1.775 z=-6 w=2.9 h=2.95 d=0.2 al=wallw
+call lg_box x=0 y=2.925 z=-6 w=1.4 h=0.65 d=0.2 al=wallw
+call lg_box x=-0.7 y=1.45 z=-6 w=0.12 h=2.3 d=0.32 al=frame
+call lg_box x=0.7 y=1.45 z=-6 w=0.12 h=2.3 d=0.32 al=frame
+call lg_box x=1.65 y=1.775 z=-6 w=1.9 h=2.95 d=0.2 al=wallw
+call lg_box x=3.6 y=2.925 z=-6 w=2 h=0.65 d=0.2 al=wallw
+call lg_box x=3.6 y=0.8 z=-6 w=2 h=1 d=0.2 al=wallw
+call lg_box x=3.6 y=1.29 z=-6 w=2.2 h=0.1 d=0.32 al=frame
+call lg_box x=3.6 y=2.61 z=-6 w=2.2 h=0.1 d=0.32 al=frame
+call lg_box x=3.6 y=1.95 z=-6 w=0.08 h=1.3 d=0.1 al=frame
+call lg_box x=3.6 y=1.955 z=-6 w=2 h=0.07 d=0.1 al=frame
+call lg_box x=2.6 y=1.95 z=-6 w=0.12 h=1.3 d=0.32 al=frame
+call lg_box x=4.6 y=1.95 z=-6 w=0.12 h=1.3 d=0.32 al=frame
+call lg_box x=5.85 y=1.775 z=-6 w=2.5 h=2.95 d=0.2 al=wallw
+call lg_box x=-6.85 y=1.775 z=6 w=0.5 h=2.95 d=0.2 al=wallw
+call lg_box x=-6 y=2.925 z=6 w=1.2 h=0.65 d=0.2 al=wallw
+call lg_box x=-6 y=0.8 z=6 w=1.2 h=1 d=0.2 al=wallw
+call lg_box x=-6 y=1.29 z=6 w=1.4 h=0.1 d=0.32 al=frame
+call lg_box x=-6 y=2.61 z=6 w=1.4 h=0.1 d=0.32 al=frame
+call lg_box x=-6 y=1.95 z=6 w=0.08 h=1.3 d=0.1 al=frame
+call lg_box x=-6 y=1.955 z=6 w=1.2 h=0.07 d=0.1 al=frame
+call lg_box x=-6.6 y=1.95 z=6 w=0.12 h=1.3 d=0.32 al=frame
+call lg_box x=-5.4 y=1.95 z=6 w=0.12 h=1.3 d=0.32 al=frame
+call lg_box x=-5.1 y=1.775 z=6 w=0.6 h=2.95 d=0.2 al=wallw
+call lg_box x=-4.2 y=2.925 z=6 w=1.2 h=0.65 d=0.2 al=wallw
+call lg_box x=-4.8 y=1.45 z=6 w=0.12 h=2.3 d=0.32 al=frame
+call lg_box x=-3.6 y=1.45 z=6 w=0.12 h=2.3 d=0.32 al=frame
+call lg_box x=1.75 y=1.775 z=6 w=10.7 h=2.95 d=0.2 al=wallw
+call lg_box x=-7 y=1.775 z=-4.75 w=0.2 h=2.95 d=2.3 al=wallw
+call lg_box x=-7 y=2.925 z=-2.8 w=0.2 h=0.65 d=1.6 al=wallw
+call lg_box x=-7 y=0.8 z=-2.8 w=0.2 h=1 d=1.6 al=wallw
+call lg_box x=-7 y=1.29 z=-2.8 w=0.32 h=0.1 d=1.8 al=frame
+call lg_box x=-7 y=2.61 z=-2.8 w=0.32 h=0.1 d=1.8 al=frame
+call lg_box x=-7 y=1.95 z=-2.8 w=0.1 h=1.3 d=0.08 al=frame
+call lg_box x=-7 y=1.955 z=-2.8 w=0.1 h=0.07 d=1.6 al=frame
+call lg_box x=-7 y=1.95 z=-3.6 w=0.32 h=1.3 d=0.12 al=frame
+call lg_box x=-7 y=1.95 z=-2 w=0.32 h=1.3 d=0.12 al=frame
+call lg_box x=-7 y=1.775 z=-0.3 w=0.2 h=2.95 d=3.4 al=wallw
+call lg_box x=-7 y=2.925 z=2.2 w=0.2 h=0.65 d=1.6 al=wallw
+call lg_box x=-7 y=0.8 z=2.2 w=0.2 h=1 d=1.6 al=wallw
+call lg_box x=-7 y=1.29 z=2.2 w=0.32 h=0.1 d=1.8 al=frame
+call lg_box x=-7 y=2.61 z=2.2 w=0.32 h=0.1 d=1.8 al=frame
+call lg_box x=-7 y=1.95 z=2.2 w=0.1 h=1.3 d=0.08 al=frame
+call lg_box x=-7 y=1.955 z=2.2 w=0.1 h=0.07 d=1.6 al=frame
+call lg_box x=-7 y=1.95 z=1.4 w=0.32 h=1.3 d=0.12 al=frame
+call lg_box x=-7 y=1.95 z=3 w=0.32 h=1.3 d=0.12 al=frame
+call lg_box x=-7 y=1.775 z=4.45 w=0.2 h=2.95 d=2.9 al=wallw
+call lg_box x=7 y=1.775 z=0 w=0.2 h=2.95 d=11.8 al=wallw
+call lg_box x=-6.05 y=4.95 z=-6 w=2.1 h=2.9 d=0.2 al=wallw
+call lg_box x=-4.3 y=6.1 z=-6 w=1.4 h=0.6 d=0.2 al=wallw
+call lg_box x=-4.3 y=4 z=-6 w=1.4 h=1 d=0.2 al=wallw
+call lg_box x=-4.3 y=4.49 z=-6 w=1.6 h=0.1 d=0.32 al=frame
+call lg_box x=-4.3 y=5.81 z=-6 w=1.6 h=0.1 d=0.32 al=frame
+call lg_box x=-4.3 y=5.15 z=-6 w=0.08 h=1.3 d=0.1 al=frame
+call lg_box x=-4.3 y=5.155 z=-6 w=1.4 h=0.07 d=0.1 al=frame
+call lg_box x=-5 y=5.15 z=-6 w=0.12 h=1.3 d=0.32 al=frame
+call lg_box x=-3.6 y=5.15 z=-6 w=0.12 h=1.3 d=0.32 al=frame
+call lg_box x=-2.15 y=4.95 z=-6 w=2.9 h=2.9 d=0.2 al=wallw
+call lg_box x=0 y=6.1 z=-6 w=1.4 h=0.6 d=0.2 al=wallw
+call lg_box x=-0.7 y=4.65 z=-6 w=0.12 h=2.3 d=0.32 al=frame
+call lg_box x=0.7 y=4.65 z=-6 w=0.12 h=2.3 d=0.32 al=frame
+call lg_box x=1.85 y=4.95 z=-6 w=2.3 h=2.9 d=0.2 al=wallw
+call lg_box x=3.8 y=6.1 z=-6 w=1.6 h=0.6 d=0.2 al=wallw
+call lg_box x=3.8 y=4 z=-6 w=1.6 h=1 d=0.2 al=wallw
+call lg_box x=3.8 y=4.49 z=-6 w=1.8 h=0.1 d=0.32 al=frame
+call lg_box x=3.8 y=5.81 z=-6 w=1.8 h=0.1 d=0.32 al=frame
+call lg_box x=3.8 y=5.15 z=-6 w=0.08 h=1.3 d=0.1 al=frame
+call lg_box x=3.8 y=5.155 z=-6 w=1.6 h=0.07 d=0.1 al=frame
+call lg_box x=3 y=5.15 z=-6 w=0.12 h=1.3 d=0.32 al=frame
+call lg_box x=4.6 y=5.15 z=-6 w=0.12 h=1.3 d=0.32 al=frame
+call lg_box x=5.85 y=4.95 z=-6 w=2.5 h=2.9 d=0.2 al=wallw
+call lg_box x=-6.05 y=4.95 z=6 w=2.1 h=2.9 d=0.2 al=wallw
+call lg_box x=-4.3 y=6.1 z=6 w=1.4 h=0.6 d=0.2 al=wallw
+call lg_box x=-4.3 y=4 z=6 w=1.4 h=1 d=0.2 al=wallw
+call lg_box x=-4.3 y=4.49 z=6 w=1.6 h=0.1 d=0.32 al=frame
+call lg_box x=-4.3 y=5.81 z=6 w=1.6 h=0.1 d=0.32 al=frame
+call lg_box x=-4.3 y=5.15 z=6 w=0.08 h=1.3 d=0.1 al=frame
+call lg_box x=-4.3 y=5.155 z=6 w=1.4 h=0.07 d=0.1 al=frame
+call lg_box x=-5 y=5.15 z=6 w=0.12 h=1.3 d=0.32 al=frame
+call lg_box x=-3.6 y=5.15 z=6 w=0.12 h=1.3 d=0.32 al=frame
+call lg_box x=-1 y=4.95 z=6 w=5.2 h=2.9 d=0.2 al=wallw
+call lg_box x=2.3 y=6.1 z=6 w=1.4 h=0.6 d=0.2 al=wallw
+call lg_box x=2.3 y=4 z=6 w=1.4 h=1 d=0.2 al=wallw
+call lg_box x=2.3 y=4.49 z=6 w=1.6 h=0.1 d=0.32 al=frame
+call lg_box x=2.3 y=5.81 z=6 w=1.6 h=0.1 d=0.32 al=frame
+call lg_box x=2.3 y=5.15 z=6 w=0.08 h=1.3 d=0.1 al=frame
+call lg_box x=2.3 y=5.155 z=6 w=1.4 h=0.07 d=0.1 al=frame
+call lg_box x=1.6 y=5.15 z=6 w=0.12 h=1.3 d=0.32 al=frame
+call lg_box x=3 y=5.15 z=6 w=0.12 h=1.3 d=0.32 al=frame
+call lg_box x=5.05 y=4.95 z=6 w=4.1 h=2.9 d=0.2 al=wallw
+call lg_box x=-7 y=4.95 z=-4.75 w=0.2 h=2.9 d=2.3 al=wallw
+call lg_box x=-7 y=6.1 z=-2.8 w=0.2 h=0.6 d=1.6 al=wallw
+call lg_box x=-7 y=4 z=-2.8 w=0.2 h=1 d=1.6 al=wallw
+call lg_box x=-7 y=4.49 z=-2.8 w=0.32 h=0.1 d=1.8 al=frame
+call lg_box x=-7 y=5.81 z=-2.8 w=0.32 h=0.1 d=1.8 al=frame
+call lg_box x=-7 y=5.15 z=-2.8 w=0.1 h=1.3 d=0.08 al=frame
+call lg_box x=-7 y=5.155 z=-2.8 w=0.1 h=0.07 d=1.6 al=frame
+call lg_box x=-7 y=5.15 z=-3.6 w=0.32 h=1.3 d=0.12 al=frame
+call lg_box x=-7 y=5.15 z=-2 w=0.32 h=1.3 d=0.12 al=frame
+call lg_box x=-7 y=4.95 z=0.2 w=0.2 h=2.9 d=4.4 al=wallw
+call lg_box x=-7 y=6.1 z=3.2 w=0.2 h=0.6 d=1.6 al=wallw
+call lg_box x=-7 y=4 z=3.2 w=0.2 h=1 d=1.6 al=wallw
+call lg_box x=-7 y=4.49 z=3.2 w=0.32 h=0.1 d=1.8 al=frame
+call lg_box x=-7 y=5.81 z=3.2 w=0.32 h=0.1 d=1.8 al=frame
+call lg_box x=-7 y=5.15 z=3.2 w=0.1 h=1.3 d=0.08 al=frame
+call lg_box x=-7 y=5.155 z=3.2 w=0.1 h=0.07 d=1.6 al=frame
+call lg_box x=-7 y=5.15 z=2.4 w=0.32 h=1.3 d=0.12 al=frame
+call lg_box x=-7 y=5.15 z=4 w=0.32 h=1.3 d=0.12 al=frame
+call lg_box x=-7 y=4.95 z=4.95 w=0.2 h=2.9 d=1.9 al=wallw
+call lg_box x=7 y=4.95 z=-4.25 w=0.2 h=2.9 d=3.3 al=wallw
+call lg_box x=7 y=6.1 z=-1.8 w=0.2 h=0.6 d=1.6 al=wallw
+call lg_box x=7 y=4 z=-1.8 w=0.2 h=1 d=1.6 al=wallw
+call lg_box x=7 y=4.49 z=-1.8 w=0.32 h=0.1 d=1.8 al=frame
+call lg_box x=7 y=5.81 z=-1.8 w=0.32 h=0.1 d=1.8 al=frame
+call lg_box x=7 y=5.15 z=-1.8 w=0.1 h=1.3 d=0.08 al=frame
+call lg_box x=7 y=5.155 z=-1.8 w=0.1 h=0.07 d=1.6 al=frame
+call lg_box x=7 y=5.15 z=-2.6 w=0.32 h=1.3 d=0.12 al=frame
+call lg_box x=7 y=5.15 z=-1 w=0.32 h=1.3 d=0.12 al=frame
+call lg_box x=7 y=4.95 z=2.45 w=0.2 h=2.9 d=6.9 al=wallw
+call lg_box x=-3.55 y=3.375 z=0 w=7.1 h=0.25 d=12.2 al=floor
+call lg_box x=5.85 y=3.375 z=0 w=2.5 h=0.25 d=12.2 al=floor
+call lg_box x=2.3 y=3.375 z=-0.85 w=4.6 h=0.25 d=10.5 al=floor
+call lg_box x=2.3 y=3.375 z=6 w=4.6 h=0.25 d=0.2 al=floor
+call lg_box x=0 y=6.45 z=0 w=14.2 h=0.1 d=12.2 al=ceil
+call lg_box x=0 y=8.088 z=3.35 w=15.4 h=0.22 d=7.736 al=roof tilt=30
+call lg_box x=0 y=8.088 z=-3.35 w=15.4 h=0.22 d=7.736 al=roof tilt=-30
+call lg_box x=-7.1 y=6.852 z=0 w=0.24 h=0.704 d=10.858 al=gable
+call lg_box x=-7.1 y=7.557 z=0 w=0.24 h=0.704 d=8.418 al=gable
+call lg_box x=-7.1 y=8.261 z=0 w=0.24 h=0.704 d=5.978 al=gable
+call lg_box x=-7.1 y=8.965 z=0 w=0.24 h=0.704 d=3.538 al=gable
+call lg_box x=-7.1 y=9.67 z=0 w=0.24 h=0.704 d=1.098 al=gable
+call lg_box x=7.1 y=6.852 z=0 w=0.24 h=0.704 d=10.858 al=gable
+call lg_box x=7.1 y=7.557 z=0 w=0.24 h=0.704 d=8.418 al=gable
+call lg_box x=7.1 y=8.261 z=0 w=0.24 h=0.704 d=5.978 al=gable
+call lg_box x=7.1 y=8.965 z=0 w=0.24 h=0.704 d=3.538 al=gable
+call lg_box x=7.1 y=9.67 z=0 w=0.24 h=0.704 d=1.098 al=gable
+call lg_box x=-7.1 y=3.225 z=-6.1 w=0.28 h=6.45 d=0.28 al=frame
+call lg_box x=-7.1 y=3.225 z=6.1 w=0.28 h=6.45 d=0.28 al=frame
+call lg_box x=7.1 y=3.225 z=-6.1 w=0.28 h=6.45 d=0.28 al=frame
+call lg_box x=7.1 y=3.225 z=6.1 w=0.28 h=6.45 d=0.28 al=frame
+call lg_box x=-3.8 y=9.45 z=2.1 w=1 h=2.7 d=1 al=stone
+call lg_box x=-3.8 y=10.8 z=2.1 w=1.3 h=0.2 d=1.3 al=stone2
+push at -.72 -5.88 y=.3 yaw=-100
+call lg_box x=0.65 y=1.135 z=0 w=1.3 h=2.21 d=0.1 al=ydoor
+call lg_box x=1.13 y=1.06 z=0 w=0.1 h=0.12 d=0.24 al=brass
+pop
+push at -3.6 5.88 y=.3 yaw=100
+call lg_box x=0.55 y=1.135 z=0 w=1.1 h=2.21 d=0.1 al=ydoor
+pop
+call lg_box x=-4.2 y=0.075 z=6.4 w=1.6 h=0.15 d=0.6 al=plank
+call lg_box x=0 y=0 z=-7.35 w=10.4 h=0.6 d=2.5 al=plank
+call lg_box x=0 y=-0.025 z=-8.825 w=2.8 h=0.35 d=0.45 al=plank
+call lg_box x=-5.2 y=3.375 z=-7.35 w=0 h=0.25 d=2.5 al=plank
+call lg_box x=0 y=3.375 z=-7.35 w=10.4 h=0.25 d=2.5 al=plank
+call lg_box x=-5.2 y=3.375 z=-7.8 w=0 h=0.25 d=1.6 al=plank
+call lg_box x=-5.2 y=3.375 z=-6.55 w=0 h=0.25 d=0.9 al=plank
+call lg_box x=-5.05 y=1.775 z=-8.45 w=0.2 h=2.95 d=0.2 al=frame
+call lg_box x=-1.7 y=1.775 z=-8.45 w=0.2 h=2.95 d=0.2 al=frame
+call lg_box x=1.7 y=1.775 z=-8.45 w=0.2 h=2.95 d=0.2 al=frame
+call lg_box x=5.05 y=1.775 z=-8.45 w=0.2 h=2.95 d=0.2 al=frame
+call lg_box x=-3.375 y=0.8 z=-8.45 w=3.43 h=0.08 d=0.08 al=frame
+call lg_box x=-3.375 y=1.3 z=-8.45 w=3.43 h=0.08 d=0.08 al=frame
+call lg_box x=-5.05 y=0.81 z=-8.45 w=0.1 h=1.06 d=0.1 al=frame
+call lg_box x=-3.375 y=0.81 z=-8.45 w=0.1 h=1.06 d=0.1 al=frame
+call lg_box x=-1.7 y=0.81 z=-8.45 w=0.1 h=1.06 d=0.1 al=frame
+call lg_box x=3.375 y=0.8 z=-8.45 w=3.43 h=0.08 d=0.08 al=frame
+call lg_box x=3.375 y=1.3 z=-8.45 w=3.43 h=0.08 d=0.08 al=frame
+call lg_box x=1.7 y=0.81 z=-8.45 w=0.1 h=1.06 d=0.1 al=frame
+call lg_box x=3.375 y=0.81 z=-8.45 w=0.1 h=1.06 d=0.1 al=frame
+call lg_box x=5.05 y=0.81 z=-8.45 w=0.1 h=1.06 d=0.1 al=frame
+call lg_box x=-5.05 y=0.8 z=-7.325 w=0.08 h=0.08 d=2.33 al=frame
+call lg_box x=-5.05 y=1.3 z=-7.325 w=0.08 h=0.08 d=2.33 al=frame
+call lg_box x=-5.05 y=0.81 z=-8.45 w=0.1 h=1.06 d=0.1 al=frame
+call lg_box x=-5.05 y=0.81 z=-6.2 w=0.1 h=1.06 d=0.1 al=frame
+call lg_box x=-5.05 y=4 z=-7.325 w=0.08 h=0.08 d=2.33 al=frame
+call lg_box x=-5.05 y=4.5 z=-7.325 w=0.08 h=0.08 d=2.33 al=frame
+call lg_box x=-5.05 y=4.01 z=-8.45 w=0.1 h=1.06 d=0.1 al=frame
+call lg_box x=-5.05 y=4.01 z=-6.2 w=0.1 h=1.06 d=0.1 al=frame
+call lg_box x=5.05 y=0.8 z=-7.325 w=0.08 h=0.08 d=2.33 al=frame
+call lg_box x=5.05 y=1.3 z=-7.325 w=0.08 h=0.08 d=2.33 al=frame
+call lg_box x=5.05 y=0.81 z=-8.45 w=0.1 h=1.06 d=0.1 al=frame
+call lg_box x=5.05 y=0.81 z=-6.2 w=0.1 h=1.06 d=0.1 al=frame
+call lg_box x=5.05 y=4 z=-7.325 w=0.08 h=0.08 d=2.33 al=frame
+call lg_box x=5.05 y=4.5 z=-7.325 w=0.08 h=0.08 d=2.33 al=frame
+call lg_box x=5.05 y=4.01 z=-8.45 w=0.1 h=1.06 d=0.1 al=frame
+call lg_box x=5.05 y=4.01 z=-6.2 w=0.1 h=1.06 d=0.1 al=frame
+call lg_box x=-3.175 y=4 z=-8.45 w=3.83 h=0.08 d=0.08 al=frame
+call lg_box x=-3.175 y=4.5 z=-8.45 w=3.83 h=0.08 d=0.08 al=frame
+call lg_box x=-5.05 y=4.01 z=-8.45 w=0.1 h=1.06 d=0.1 al=frame
+call lg_box x=-3.175 y=4.01 z=-8.45 w=0.1 h=1.06 d=0.1 al=frame
+call lg_box x=-1.3 y=4.01 z=-8.45 w=0.1 h=1.06 d=0.1 al=frame
+call lg_box x=3.175 y=4 z=-8.45 w=3.83 h=0.08 d=0.08 al=frame
+call lg_box x=3.175 y=4.5 z=-8.45 w=3.83 h=0.08 d=0.08 al=frame
+call lg_box x=1.3 y=4.01 z=-8.45 w=0.1 h=1.06 d=0.1 al=frame
+call lg_box x=3.175 y=4.01 z=-8.45 w=0.1 h=1.06 d=0.1 al=frame
+call lg_box x=5.05 y=4.01 z=-8.45 w=0.1 h=1.06 d=0.1 al=frame
+place Bench_01 porchb at -3.2 -6.7 y=0.3 yaw=180
+prop porchb beh.use=Sit down
+prop porchb on.use=message||It is a good bench. From here you can see the whole way down to the jetty, and everybody who comes.
+place Placeable_Table_Round_Small - at -1.9 -6.75 y=0.3 yaw=0
+place Placeable_Mug - at -1.9 -6.75 y=0.825 yaw=40
+place Flowerpot_01 - at 4.6 -6.6 y=0.3 yaw=0
+place Flowerpot_02 - at 3.9 -6.6 y=0.3 yaw=0
+place Placeable_Rug_Door - at 0 -7 y=0.31 yaw=90
+place HangingPlant1 - at 4.2 -7.6 y=2.2 yaw=0
+place Zone_Trigger porch at -3.2 -7.3 y=1.3 yaw=0
+prop porch obj.name=porch
+prop porch zone.id=porch
+prop porch zone.radius=2.2
+place Zone_Trigger myhouse at 0 -7.2 y=1.3 yaw=0
+prop myhouse obj.name=myhouse
+prop myhouse zone.id=myhouse
+prop myhouse zone.radius=2.6
+prop myhouse zone.message=A yellow door. It has no lock, and no hole where a lock could have been.
+push at 0.35 -6.14 y=2.95 yaw=180
+call lg_box x=-0.153 y=0.072 z=0 w=0.306 h=0.045 d=0.03 al=chalkb roll=-28
+call lg_box x=0.153 y=0.072 z=0 w=0.306 h=0.045 d=0.03 al=chalkb roll=28
+call lg_box x=0 y=-0.045 z=0 w=0.045 h=0.18 d=0.03 al=chalkb roll=0
+call lg_box x=0.045 y=-0.135 z=0 w=0.126 h=0.036 d=0.03 al=chalkb roll=0
+pop
+call lg_box x=5.703 y=0.4 z=5.175 w=0.393 h=0.2 d=1.45 al=stairw
+call lg_box x=5.31 y=0.5 z=5.175 w=0.393 h=0.4 d=1.45 al=stairw2
+call lg_box x=4.917 y=0.6 z=5.175 w=0.393 h=0.6 d=1.45 al=stairw
+call lg_box x=4.523 y=0.8 z=5.175 w=0.393 h=0.6 d=1.45 al=stairw2
+call lg_box x=4.13 y=1 z=5.175 w=0.393 h=0.6 d=1.45 al=stairw
+call lg_box x=3.737 y=1.2 z=5.175 w=0.393 h=0.6 d=1.45 al=stairw2
+call lg_box x=3.344 y=1.4 z=5.175 w=0.393 h=0.6 d=1.45 al=stairw
+call lg_box x=2.95 y=1.6 z=5.175 w=0.393 h=0.6 d=1.45 al=stairw2
+call lg_box x=2.557 y=1.8 z=5.175 w=0.393 h=0.6 d=1.45 al=stairw
+call lg_box x=2.164 y=2 z=5.175 w=0.393 h=0.6 d=1.45 al=stairw2
+call lg_box x=1.77 y=2.2 z=5.175 w=0.393 h=0.6 d=1.45 al=stairw
+call lg_box x=1.377 y=2.4 z=5.175 w=0.393 h=0.6 d=1.45 al=stairw2
+call lg_box x=0.984 y=2.6 z=5.175 w=0.393 h=0.6 d=1.45 al=stairw
+call lg_box x=0.59 y=2.8 z=5.175 w=0.393 h=0.6 d=1.45 al=stairw2
+call lg_box x=0.197 y=3 z=5.175 w=0.393 h=0.6 d=1.45 al=stairw
+call lg_box x=2.95 y=2.85 z=4.42 w=7.065 h=0.07 d=0.07 al=frame yaw=-180 roll=27.719
+call lg_box x=5.7 y=0.85 z=4.42 w=0.08 h=1.1 d=0.08 al=frame
+call lg_box x=4.127 y=1.65 z=4.42 w=0.08 h=1.1 d=0.08 al=frame
+call lg_box x=2.554 y=2.45 z=4.42 w=0.08 h=1.1 d=0.08 al=frame
+call lg_box x=0.98 y=3.25 z=4.42 w=0.08 h=1.1 d=0.08 al=frame
+call lg_box x=0.785 y=4 z=4.34 w=1.61 h=0.08 d=0.08 al=frame
+call lg_box x=0.785 y=4.5 z=4.34 w=1.61 h=0.08 d=0.08 al=frame
+call lg_box x=0.02 y=4.01 z=4.34 w=0.1 h=1.06 d=0.1 al=frame
+call lg_box x=1.55 y=4.01 z=4.34 w=0.1 h=1.06 d=0.1 al=frame
+call lg_box x=-1.2 y=1.775 z=-4.75 w=0.16 h=2.95 d=2.3 al=wallp
+call lg_box x=-1.2 y=2.925 z=-2.1 w=0.16 h=0.65 d=3 al=wallp
+call lg_box x=-1.2 y=1.775 z=2.65 w=0.16 h=2.95 d=6.5 al=wallp
+call lg_box x=-1.2 y=1.5 z=-3.6 w=0.24 h=2.4 d=0.16 al=frame
+call lg_box x=-1.2 y=1.5 z=-0.6 w=0.24 h=2.4 d=0.16 al=frame
+call lg_box x=-1.2 y=2.66 z=-2.1 w=0.24 h=0.12 d=3.2 al=frame
+place "VG_DecorationPrefabBase_Stove Variant" stove14 at -2 5.3 y=0.3 yaw=0
+call lg_box x=-3 y=0.725 z=5.55 w=0.8 h=0.85 d=0.7 al=cupb
+call lg_box x=-3 y=1.175 z=5.525 w=0.9 h=0.05 d=0.75 al=plank
+place Balboa_DecorationPrefabBase_Pot - at -3 5.55 y=1.2 yaw=0
+call lg_box x=-6.55 y=0.725 z=-0.25 w=0.7 h=0.85 d=2.7 al=cupb
+call lg_box x=-6.525 y=1.175 z=-0.25 w=0.75 h=0.05 d=2.9 al=plank
+place Placeable_Cupboard_Large - at -6.6 -4.4 y=0.3 yaw=90
+place TangaroaBucket - at -5.2 5.4 y=0.3 yaw=0
+place "VG_DecorationPrefabBase_DinnerTable_Oval Variant" - at -3.9 0.6 y=0.3 yaw=90
+place Regular_Chair - at -5.2 0.2 y=0.3 yaw=0
+place Regular_Chair - at -2.6 0.2 y=0.3 yaw=180
+place Regular_Chair - at -5.2 1.3 y=0.3 yaw=0
+place Regular_Chair - at -2.6 1.3 y=0.3 yaw=180
+place Placeable_Mug - at -6.5 -0.9 y=1.2 yaw=30
+place Placeable_Mug - at -6.5 -0.6 y=1.2 yaw=120
+place Plate_01 - at -6.5 0.2 y=1.2 yaw=0
+place Plate_01 - at -6.5 0.2 y=1.22 yaw=0
+place Bowl_02 - at -6.5 0.7 y=1.2 yaw=0
+place Vases_02 - at -3.9 0.6 y=1.08 yaw=0
+place Loot_ChestSmall pantry at -6.5 -2.6 y=0.3 yaw=90
+place Placeable_Painting_Crafted_4 - at -1.3 2.5 y=1.9 yaw=270
+place UT_MarketBasket01 - at -6.3 5.2 y=0.3 yaw=0
+place Placeable_Table_Round_Small - at -2 -5.2 y=0.3 yaw=0
+place Loot_ChestSmall corntin at -2 -5.2 y=0.825 yaw=0
+prop corntin obj.name=corn tin
+prop corntin beh.use=Take a handful of corn
+prop corntin on.use=signal||corn\nsound||event:/ui/click\nmessage||A handful of corn. The moment the lid squeaks, somebody in the yard says: BOOK?
+place "VG_DecorationPrefabBase_Bookshelf Filled 2 Variant" - at -1.08 2.6 y=0.3 yaw=180
+place "VG_DecorationPrefabBase_Bookshelf Filled 3 Variant" - at -1.08 1 y=0.3 yaw=180
+place Placeable_Rug_Round_Large - at 2.3 -1 y=0.31 yaw=0
+place Armchair_01 - at 0.85 -0.75 y=0.3 yaw=255
+place Armchair_01 - at 4.1 -0.6 y=0.3 yaw=100
+place Placeable_Clock_Fine - at -0.75 -4.8 y=1.9 yaw=90
+place Placeable_Radio radio14 at 1.3 -5.45 y=0.825 yaw=0
+place Placeable_Table_Round_Small - at 1.3 -5.45 y=0.3 yaw=0
+place Floorlamp_01 - at 4.6 0.8 y=0.3 yaw=0
+place Vases_01 - at 0.8 5.4 y=0.3 yaw=0
+prop radio14 beh.use=Turn the radio on or off
+prop radio14 on.use=switch|parlour music\nmessage||Click.
+place Zone_Sound music14 at 1.3 -5 y=1.3 yaw=0
+prop music14 obj.name=parlour music
+prop music14 beh.hidden=1
+prop music14 sound.event=event:/raft/radio/cassette/cassette02
+prop music14 sound.volume=0.5
+prop music14 zone.radius=9
+call lg_box x=3.65 y=1.19 z=-5.575 w=1.1 h=0.06 d=0.55 al=plank
+call lg_box x=3.2 y=0.73 z=-5.36 w=0.08 h=0.86 d=0.08 al=plank
+call lg_box x=4.1 y=0.73 z=-5.36 w=0.08 h=0.86 d=0.08 al=plank
+place Placeable_Lantern_Metal winlamp at 3.65 -5.55 y=1.22 yaw=0
+place Story_Light lm_window at 3.65 -5.3 y=2.60 yaw=0
+place Story_Light lm_window at 3.65 -6.5 y=1.9 yaw=0
+prop lm_window light.bare=1
+place VG_LoungeTable - at 2.3 -1.1 y=0.3 yaw=0
+push at 2.3 -1.1 y=1.09 yaw=-6
+call lg_box x=0 y=0.015 z=0 w=1 h=0.03 d=0.84 al=board
+call lg_box x=-0.4 y=0.033 z=-0.33 w=0.13 h=0.006 d=0.13 al=sqa
+call lg_box x=-0.25 y=0.033 z=-0.33 w=0.13 h=0.006 d=0.13 al=sqb
+call lg_box x=-0.1 y=0.033 z=-0.33 w=0.13 h=0.006 d=0.13 al=sqa
+call lg_box x=0.05 y=0.033 z=-0.33 w=0.13 h=0.006 d=0.13 al=sqb
+call lg_box x=0.2 y=0.033 z=-0.33 w=0.13 h=0.006 d=0.13 al=sqa
+call lg_box x=0.35 y=0.033 z=-0.33 w=0.13 h=0.006 d=0.13 al=sqb
+call lg_box x=0.35 y=0.033 z=-0.18 w=0.13 h=0.006 d=0.13 al=sqa
+call lg_box x=0.35 y=0.033 z=-0.03 w=0.13 h=0.006 d=0.13 al=sqb
+call lg_box x=0.2 y=0.033 z=-0.03 w=0.13 h=0.006 d=0.13 al=sqa
+call lg_box x=0.05 y=0.033 z=-0.03 w=0.13 h=0.006 d=0.13 al=sqb
+call lg_box x=-0.1 y=0.033 z=-0.03 w=0.13 h=0.006 d=0.13 al=sqa
+call lg_box x=-0.25 y=0.033 z=-0.03 w=0.13 h=0.006 d=0.13 al=sqb
+call lg_box x=-0.4 y=0.033 z=-0.03 w=0.13 h=0.006 d=0.13 al=sqa
+call lg_box x=-0.4 y=0.033 z=0.12 w=0.13 h=0.006 d=0.13 al=sqb
+call lg_box x=-0.4 y=0.033 z=0.27 w=0.13 h=0.006 d=0.13 al=sqa
+call lg_box x=-0.4 y=0.033 z=0.42 w=0.13 h=0.006 d=0.13 al=sqn
+call lg_disc x=-0.4 y=0.048 z=-0.03 d=0.085 t=0.025 al=mvp tilt=0 yaw=0
+call lg_disc x=-0.4 y=0.076 z=-0.03 d=0.06 t=0.03 al=mvp tilt=0 yaw=0
+call lg_disc x=-0.4 y=0.126 z=-0.03 d=0.038 t=0.08 al=mvp tilt=0 yaw=0
+call lg_disc x=-0.4 y=0.186 z=-0.03 d=0.066 t=0.06 al=mvp tilt=0 yaw=0
+call lg_disc x=-0.4 y=0.048 z=-0.33 d=0.085 t=0.025 al=mv1p tilt=0 yaw=0
+call lg_disc x=-0.4 y=0.076 z=-0.33 d=0.06 t=0.03 al=mv1p tilt=0 yaw=0
+call lg_disc x=-0.4 y=0.126 z=-0.33 d=0.038 t=0.08 al=mv1p tilt=0 yaw=0
+call lg_disc x=-0.4 y=0.186 z=-0.33 d=0.066 t=0.06 al=mv1p tilt=0 yaw=0
+prop mv1p obj.name=pawn mv1
+prop mv1p beh.hidden=1
+call lg_box x=-0.4 y=0.043 z=-0.33 w=0.14 h=0.014 d=0.14 al=mv1
+prop mv1 obj.name=square mv1
+prop mv1 beh.use=Move back to the start
+prop mv1 if.use=!signal|lastmove
+prop mv1 on.use=hide|pawn waiting\nshow|pawn mv1\nsignal||lastmove\nsound||event:/exploring/utopia/wood_putdown\nmessage||You put the pawn back on the very first square. It looks pleased. One step, nine islands and a great deal of sea: it would do it all again, and it starts with you.
+prop mv1 else.use=message||The move has been made. The next one can wait till Sunday.
+call lg_disc x=-0.4 y=0.048 z=0.12 d=0.085 t=0.025 al=mv2p tilt=0 yaw=0
+call lg_disc x=-0.4 y=0.076 z=0.12 d=0.06 t=0.03 al=mv2p tilt=0 yaw=0
+call lg_disc x=-0.4 y=0.126 z=0.12 d=0.038 t=0.08 al=mv2p tilt=0 yaw=0
+call lg_disc x=-0.4 y=0.186 z=0.12 d=0.066 t=0.06 al=mv2p tilt=0 yaw=0
+prop mv2p obj.name=pawn mv2
+prop mv2p beh.hidden=1
+call lg_box x=-0.4 y=0.043 z=0.12 w=0.14 h=0.014 d=0.14 al=mv2
+prop mv2 obj.name=square mv2
+prop mv2 beh.use=Move home
+prop mv2 if.use=!signal|lastmove
+prop mv2 on.use=hide|pawn waiting\nshow|pawn mv2\nsignal||lastmove\nsound||event:/exploring/utopia/wood_putdown\nmessage||One square. That was all that was left. The pawn stands on the little house, and there it stays till somebody wants to play.
+prop mv2 else.use=message||The move has been made. The next one can wait till Sunday.
+call lg_disc x=-0.4 y=0.048 z=0.42 d=0.085 t=0.025 al=mv3p tilt=0 yaw=0
+call lg_disc x=-0.4 y=0.076 z=0.42 d=0.06 t=0.03 al=mv3p tilt=0 yaw=0
+call lg_disc x=-0.4 y=0.126 z=0.42 d=0.038 t=0.08 al=mv3p tilt=0 yaw=0
+call lg_disc x=-0.4 y=0.186 z=0.42 d=0.066 t=0.06 al=mv3p tilt=0 yaw=0
+prop mv3p obj.name=pawn mv3
+prop mv3p beh.hidden=1
+call lg_box x=-0.4 y=0.043 z=0.42 w=0.14 h=0.014 d=0.14 al=mv3
+prop mv3 obj.name=square mv3
+prop mv3 beh.use=Move one square past the end
+prop mv3 if.use=!signal|lastmove
+prop mv3 on.use=hide|pawn waiting\nshow|pawn mv3\nsignal||lastmove\nsound||event:/exploring/utopia/wood_putdown\nmessage||There is no square there. There is only table. You put the pawn on it all the same, and it stands just as well there as anywhere else. Somebody will have to draw the next one.
+prop mv3 else.use=message||The move has been made. The next one can wait till Sunday.
+prop mvp obj.name=pawn waiting
+prop mvp col.mode=none
+call lg_box x=-0.4 y=0.07 z=0.12 w=0.09 h=0.04 d=0.09 al=mv2
+pop
+prop mv1p col.mode=none
+prop mv2p col.mode=none
+prop mv3p col.mode=none
+call lg_box x=-1.6 y=4.95 z=-4.8 w=0.14 h=2.9 d=2.2 al=wallp
+call lg_box x=-1.6 y=6.1 z=-3.1 w=0.14 h=0.6 d=1.2 al=wallp
+call lg_box x=-1.6 y=4.95 z=-0.15 w=0.14 h=2.9 d=4.7 al=wallp
+call lg_box x=-1.6 y=6.1 z=2.8 w=0.14 h=0.6 d=1.2 al=wallp
+call lg_box x=-1.6 y=4.95 z=4.65 w=0.14 h=2.9 d=2.5 al=wallp
+call lg_box x=1.6 y=4.95 z=-3.5 w=0.14 h=2.9 d=4.8 al=wallp
+call lg_box x=1.6 y=6.1 z=-0.5 w=0.14 h=0.6 d=1.2 al=wallp
+call lg_box x=1.6 y=4.95 z=2.15 w=0.14 h=2.9 d=4.1 al=wallp
+call lg_box x=4.25 y=4.95 z=4.2 w=5.3 h=2.9 d=0.14 al=wallp
+call lg_box x=-4.25 y=4.95 z=-0.4 w=5.3 h=2.9 d=0.14 al=wallp
+place BedDouble mybed at 6.8 2 y=3.5 yaw=90
+place Placeable_Rug_Rectangle - at 3.1 -1.6 y=3.51 yaw=0
+place Placeable_Cupboard_Medium mycup at 2.6 3.75 y=3.5 yaw=180
+place Bedsidetable_01 - at 6.5 -0.2 y=3.5 yaw=270
+place Candle_02 - at 6.5 -0.2 y=4.1 yaw=0
+place Armchair_01 - at 5.9 -4.7 y=3.5 yaw=140
+place Loot_Chest mychest at 2.5 -5.3 y=3.5 yaw=0
+prop mybed obj.name=your bed
+prop mybed beh.use=Sit on the bed
+prop mybed on.use=heal\nmessage||It is just hard enough. Under the pillow lies a twig of pine, so that it will smell of somewhere you have been.
+push at 1.5 -0.5 y=5.95 yaw=270
+call lg_ch_Y x=-0.389 y=0 z=0 c=0.035 d=0.03 al=chalkb
+call lg_ch_O x=-0.221 y=0 z=0 c=0.035 d=0.03 al=chalkb
+call lg_ch_U x=-0.052 y=0 z=0 c=0.035 d=0.03 al=chalkb
+call lg_ch_R x=0.115 y=0 z=0 c=0.035 d=0.03 al=chalkb
+call lg_ch_S x=0.284 y=0 z=0 c=0.035 d=0.03 al=chalkb
+pop
+place BedSmall - at -5.6 -4.1 y=3.5 yaw=180
+place "VG_DecorationPrefabBase_Bookshelf Filled 1 Variant" - at -1.72 -1.3 y=3.5 yaw=0
+place Placeable_Rug_Round_Small - at -3.4 -3.8 y=3.51 yaw=0
+place Placeable_WorldGlobe - at -6.4 -1 y=3.5 yaw=0
+place Note_Paper drawing at -4 -5.2 y=4 yaw=10
+call lg_box x=-4 y=3.97 z=-5.3 w=1.2 h=0.06 d=0.8 al=plank
+call lg_box x=-4.5 y=3.72 z=-5.3 w=0.08 h=0.44 d=0.6 al=plank
+call lg_box x=-3.5 y=3.72 z=-5.3 w=0.08 h=0.44 d=0.6 al=plank
+prop drawing note.text=
+prop drawing beh.use=Look at the drawing
+prop drawing on.use=message||Fourteen islands in yellow chalk, and a raft. There are two people on the raft. One of them has a very big nose. It is signed, at the bottom: not finished. W.
+push at -1.5 -3.1 y=5.95 yaw=90
+call lg_ch_T x=-0.389 y=0 z=0 c=0.035 d=0.03 al=chalkb
+call lg_ch_A x=-0.221 y=0 z=0 c=0.035 d=0.03 al=chalkb
+call lg_ch_K x=-0.052 y=0 z=0 c=0.035 d=0.03 al=chalkb
+call lg_ch_E x=0.115 y=0 z=0 c=0.035 d=0.03 al=chalkb
+call lg_ch_N x=0.284 y=0 z=0 c=0.035 d=0.03 al=chalkb
+pop
+place BedSmall - at -5.6 1.2 y=3.5 yaw=180
+place Bed_Simple - at -3 4.6 y=3.5 yaw=270
+place Drawer_01 - at -6.82 5.4 y=3.5 yaw=270
+place Placeable_Rug_Round_Small - at -3.6 1.8 y=3.51 yaw=0
+place Candle_03 - at -6.6 5.4 y=4.3 yaw=0
+push at -1.5 2.8 y=5.95 yaw=90
+call lg_ch_A x=-0.556 y=0 z=0 c=0.035 d=0.03 al=chalkb
+call lg_ch_N x=-0.388 y=0 z=0 c=0.035 d=0.03 al=chalkb
+call lg_ch_Y x=-0.22 y=0 z=0 c=0.035 d=0.03 al=chalkb
+call lg_ch_B x=-0.052 y=0 z=0 c=0.035 d=0.03 al=chalkb
+call lg_ch_O x=0.116 y=0 z=0 c=0.035 d=0.03 al=chalkb
+call lg_ch_D x=0.284 y=0 z=0 c=0.035 d=0.03 al=chalkb
+call lg_ch_Y x=0.452 y=0 z=0 c=0.035 d=0.03 al=chalkb
+pop
+place Placeable_Cupboard_Small - at -1.3 -4.9 y=3.5 yaw=90
+place Flowerpot_03 - at 1.2 -5.4 y=3.5 yaw=0
+place Story_Light lm_house_b at 2.6 1 y=2.9 yaw=0
+place Story_Light lm_house_b at -4 0 y=2.9 yaw=0
+place Story_Light lm_house_b at 0 -5 y=2.9 yaw=0
+place Story_Light lm_porch_b at -3.2 -7.2 y=2.9 yaw=0
+place Story_Light lm_porch_b at 3.2 -7.2 y=2.9 yaw=0
+prop lm_porch_b light.bare=1
+place Story_Light lm_house_b at 4.4 -1 y=6 yaw=0
+place Story_Light lm_house_b at -4.4 -3 y=6 yaw=0
+place Story_Light lm_house_b at -4.4 3 y=6 yaw=0
+place Story_Light lm_house_b at 0 1 y=6 yaw=0
+pop
+# --- the rope home: from the balcony down to the jetty ---------------------------------------------------------------------
+place ZiplinePath_Landmark homerope at 0 7.6 h=12.52
+zipfrom homerope 0 7.6 h=12.52
+zipto homerope 2 -67 h=3.02
+prop homerope obj.name=homerope
+prop homerope zip.slack=-0.692
+push at 0 0 h=0
+place Note_Sign ropesign at 1.75 6.75 y=12.5 yaw=180 scale=.6
+pop
+# --- the shelf for the things you carried home: fourteen places along the parlour wall -------------------------------------
+push at 0 15 h=9 yaw=0
+call lg_box x=6.7 y=1.225 z=-1.05 w=0.4 h=0.05 d=9 al=plank
+call lg_box x=6.7 y=2.025 z=-1.05 w=0.4 h=0.05 d=9 al=plank
+call lg_box x=6.7 y=1.175 z=-5.55 w=0.4 h=1.75 d=0.08 al=plank
+call lg_box x=6.7 y=1.175 z=-1.05 w=0.4 h=1.75 d=0.08 al=plank
+call lg_box x=6.7 y=1.175 z=3.45 w=0.4 h=1.75 d=0.08 al=plank
+push at 6.86 -1.05 y=2.85 yaw=270
+call lg_ch_T x=-2.119 y=0 z=0 c=0.045 d=0.03 al=chalkb
+call lg_ch_H x=-1.903 y=0 z=0 c=0.045 d=0.03 al=chalkb
+call lg_ch_I x=-1.688 y=0 z=0 c=0.045 d=0.03 al=chalkb
+call lg_ch_N x=-1.471 y=0 z=0 c=0.045 d=0.03 al=chalkb
+call lg_ch_G x=-1.256 y=0 z=0 c=0.045 d=0.03 al=chalkb
+call lg_ch_S x=-1.039 y=0 z=0 c=0.045 d=0.03 al=chalkb
+call lg_ch_W x=-0.607 y=0 z=0 c=0.045 d=0.03 al=chalkb
+call lg_ch_O x=-0.391 y=0 z=0 c=0.045 d=0.03 al=chalkb
+call lg_ch_R x=-0.175 y=0 z=0 c=0.045 d=0.03 al=chalkb
+call lg_ch_T x=0.041 y=0 z=0 c=0.045 d=0.03 al=chalkb
+call lg_ch_H x=0.256 y=0 z=0 c=0.045 d=0.03 al=chalkb
+call lg_ch_K x=0.688 y=0 z=0 c=0.045 d=0.03 al=chalkb
+call lg_ch_E x=0.905 y=0 z=0 c=0.045 d=0.03 al=chalkb
+call lg_ch_E x=1.12 y=0 z=0 c=0.045 d=0.03 al=chalkb
+call lg_ch_P x=1.337 y=0 z=0 c=0.045 d=0.03 al=chalkb
+call lg_ch_I x=1.553 y=0 z=0 c=0.045 d=0.03 al=chalkb
+call lg_ch_N x=1.768 y=0 z=0 c=0.045 d=0.03 al=chalkb
+call lg_ch_G x=1.985 y=0 z=0 c=0.045 d=0.03 al=chalkb
+pop
+push at 6.49 2.9 y=2.02 yaw=270
+call lg_ch_1 x=-0.045 y=0 z=0 c=0.03 d=0.02 al=shnum
+pop
+call lg_disc x=6.7 y=2.077 z=2.9 d=0.15 t=0.03 al=l1a tilt=0 yaw=0
+call lg_disc x=6.7 y=2.112 z=2.9 d=0.1 t=0.04 al=l1a tilt=0 yaw=0
+call lg_disc x=6.7 y=2.182 z=2.9 d=0.06 t=0.12 al=l1a tilt=0 yaw=0
+call lg_disc x=6.7 y=2.272 z=2.9 d=0.1 t=0.09 al=l1a tilt=0 yaw=0
+call lg_box x=6.7 y=2.056 z=2.9 w=0.32 h=0.012 d=0.4 al=sq1
+call lg_box x=6.7 y=2.15 z=2.9 w=0.24 h=0.2 d=0.28 al=sp1
+prop l1a obj.name=shelf piece 1
+prop l1a beh.hidden=1
+prop l1a col.mode=none
+prop sp1 obj.name=shelf place 1
+prop sp1 beh.use=Put the red pawn here
+prop sp1 if.use=take|story:lgpiece01|1
+prop sp1 on.use=show|shelf piece 1\nhide|shelf place 1\ncount|shelf|+1\nsound||event:/exploring/utopia/wood_putdown\nmessage||The red pawn. It is the one that went up the ladder and down the snake. It stands with its face to the window.
+prop sp1 else.use=message||This place is for the red pawn, and you don't have it with you. Look in the parcel on the floor beside the shelf: it has everything that you left standing on the old man's board.
+prop sq1 obj.name=shelf mark 1
+prop sq1 beh.use=Look
+prop sq1 on.use=message||The red pawn. It is the one that went up the ladder and down the snake. It stands with its face to the window.
+push at 6.49 1.58 y=2.02 yaw=270
+call lg_ch_2 x=-0.045 y=0 z=0 c=0.03 d=0.02 al=shnum
+pop
+call lg_disc x=6.7 y=2.074 z=1.58 d=0.27 t=0.024 al=l2a tilt=0 yaw=0
+call lg_disc x=6.7 y=2.182 z=1.58 d=0.17 t=0.2 al=l2a tilt=0 yaw=0
+call lg_disc x=6.7 y=2.112 z=1.58 d=0.178 t=0.04 al=l2b tilt=0 yaw=0
+call lg_box x=6.7 y=2.056 z=1.58 w=0.32 h=0.012 d=0.4 al=sq2
+call lg_box x=6.7 y=2.15 z=1.58 w=0.24 h=0.2 d=0.28 al=sp2
+prop l2a obj.name=shelf piece 2
+prop l2a beh.hidden=1
+prop l2a col.mode=none
+prop l2b obj.name=shelf piece 2
+prop l2b beh.hidden=1
+prop l2b col.mode=none
+prop sp2 obj.name=shelf place 2
+prop sp2 beh.use=Put the top hat here
+prop sp2 if.use=take|story:lgpiece02|1
+prop sp2 on.use=show|shelf piece 2\nhide|shelf place 2\ncount|shelf|+1\nsound||event:/exploring/utopia/wood_putdown\nmessage||The top hat. Nobody is in it. You looked, all the same.
+prop sp2 else.use=message||This place is for the top hat, and you don't have it with you. Look in the parcel on the floor beside the shelf: it has everything that you left standing on the old man's board.
+prop sq2 obj.name=shelf mark 2
+prop sq2 beh.use=Look
+prop sq2 on.use=message||The top hat. Nobody is in it. You looked, all the same.
+push at 6.49 0.26 y=2.02 yaw=270
+call lg_ch_3 x=-0.045 y=0 z=0 c=0.03 d=0.02 al=shnum
+pop
+call lg_disc x=6.7 y=2.077 z=0.26 d=0.16 t=0.03 al=l3a tilt=0 yaw=0
+call lg_disc x=6.7 y=2.182 z=0.26 d=0.04 t=0.2 al=l3a tilt=0 yaw=0
+call lg_disc x=6.7 y=2.282 z=0.26 d=0.1 t=0.02 al=l3a tilt=0 yaw=0
+call lg_disc x=6.7 y=2.342 z=0.26 d=0.045 t=0.11 al=l3b tilt=0 yaw=0
+call lg_box x=6.7 y=2.056 z=0.26 w=0.32 h=0.012 d=0.4 al=sq3
+call lg_box x=6.7 y=2.15 z=0.26 w=0.24 h=0.2 d=0.28 al=sp3
+prop l3a obj.name=shelf piece 3
+prop l3a beh.hidden=1
+prop l3a col.mode=none
+prop l3b obj.name=shelf piece 3
+prop l3b beh.hidden=1
+prop l3b col.mode=none
+prop sp3 obj.name=shelf place 3
+prop sp3 beh.use=Put the brass candlestick here
+prop sp3 if.use=take|story:lgpiece03|1
+prop sp3 on.use=show|shelf piece 3\nhide|shelf place 3\ncount|shelf|+1\nsound||event:/exploring/utopia/wood_putdown\nmessage||The captain's candlestick. It has stood straight through one shipwreck, and can manage a shelf.
+prop sp3 else.use=message||This place is for the brass candlestick, and you don't have it with you. Look in the parcel on the floor beside the shelf: it has everything that you left standing on the old man's board.
+prop sq3 obj.name=shelf mark 3
+prop sq3 beh.use=Look
+prop sq3 on.use=message||The captain's candlestick. It has stood straight through one shipwreck, and can manage a shelf.
+push at 6.49 -1.06 y=2.02 yaw=270
+call lg_ch_4 x=-0.045 y=0 z=0 c=0.03 d=0.02 al=shnum
+pop
+call lg_box x=6.7 y=2.162 z=-1.06 w=0.07 h=0.2 d=0.07 al=l4a
+call lg_box x=6.7 y=2.207 z=-1.06 w=0.04 h=0.03 d=0.26 al=l4a
+call lg_disc x=6.7 y=2.302 z=-1.06 d=0.08 t=0.08 al=l4a tilt=0 yaw=0
+call lg_disc x=6.7 y=2.347 z=-1.06 d=0.17 t=0.015 al=l4b tilt=0 yaw=0
+call lg_disc x=6.7 y=2.372 z=-1.06 d=0.08 t=0.05 al=l4b tilt=0 yaw=0
+call lg_box x=6.7 y=2.056 z=-1.06 w=0.32 h=0.012 d=0.4 al=sq4
+call lg_box x=6.7 y=2.15 z=-1.06 w=0.24 h=0.2 d=0.28 al=sp4
+prop l4a obj.name=shelf piece 4
+prop l4a beh.hidden=1
+prop l4a col.mode=none
+prop l4b obj.name=shelf piece 4
+prop l4b beh.hidden=1
+prop l4b col.mode=none
+prop sp4 obj.name=shelf place 4
+prop sp4 beh.use=Put the straw man here
+prop sp4 if.use=take|story:lgpiece04|1
+prop sp4 on.use=show|shelf piece 4\nhide|shelf place 4\ncount|shelf|+1\nsound||event:/exploring/utopia/wood_putdown\nmessage||The straw man. He has been told that nobody needs counting in this house.
+prop sp4 else.use=message||This place is for the straw man, and you don't have it with you. Look in the parcel on the floor beside the shelf: it has everything that you left standing on the old man's board.
+prop sq4 obj.name=shelf mark 4
+prop sq4 beh.use=Look
+prop sq4 on.use=message||The straw man. He has been told that nobody needs counting in this house.
+push at 6.49 -2.38 y=2.02 yaw=270
+call lg_ch_5 x=-0.045 y=0 z=0 c=0.03 d=0.02 al=shnum
+pop
+call lg_disc x=6.7 y=2.132 z=-2.38 d=0.2 t=0.14 al=l5a tilt=0 yaw=0
+call lg_disc x=6.7 y=2.212 z=-2.38 d=0.21 t=0.02 al=l5b tilt=0 yaw=0
+call lg_disc x=6.7 y=2.237 z=-2.38 d=0.03 t=0.03 al=l5b tilt=0 yaw=0
+call lg_box x=6.7 y=2.172 z=-2.38 w=0.04 h=0.02 d=0.28 al=l5a
+call lg_box x=6.7 y=2.056 z=-2.38 w=0.32 h=0.012 d=0.4 al=sq5
+call lg_box x=6.7 y=2.15 z=-2.38 w=0.24 h=0.2 d=0.28 al=sp5
+prop l5a obj.name=shelf piece 5
+prop l5a beh.hidden=1
+prop l5a col.mode=none
+prop l5b obj.name=shelf piece 5
+prop l5b beh.hidden=1
+prop l5b col.mode=none
+prop sp5 obj.name=shelf place 5
+prop sp5 beh.use=Put the little soup pot here
+prop sp5 if.use=take|story:lgpiece05|1
+prop sp5 on.use=show|shelf piece 5\nhide|shelf place 5\ncount|shelf|+1\nsound||event:/exploring/utopia/wood_putdown\nmessage||The little soup pot. If you lift the lid it smells of Thursday.
+prop sp5 else.use=message||This place is for the little soup pot, and you don't have it with you. Look in the parcel on the floor beside the shelf: it has everything that you left standing on the old man's board.
+prop sq5 obj.name=shelf mark 5
+prop sq5 beh.use=Look
+prop sq5 on.use=message||The little soup pot. If you lift the lid it smells of Thursday.
+push at 6.49 -3.7 y=2.02 yaw=270
+call lg_ch_6 x=-0.045 y=0 z=0 c=0.03 d=0.02 al=shnum
+pop
+call lg_box x=6.7 y=2.077 z=-3.7 w=0.1 h=0.03 d=0.1 al=l6b
+call lg_box x=6.7 y=2.177 z=-3.7 w=0.016 h=0.17 d=0.024 al=l6a
+call lg_disc x=6.7 y=2.282 z=-3.7 d=0.07 t=0.015 al=l6a tilt=90 yaw=90
+call lg_box x=6.7 y=2.056 z=-3.7 w=0.32 h=0.012 d=0.4 al=sq6
+call lg_box x=6.7 y=2.15 z=-3.7 w=0.24 h=0.2 d=0.28 al=sp6
+prop l6a obj.name=shelf piece 6
+prop l6a beh.hidden=1
+prop l6a col.mode=none
+prop l6b obj.name=shelf piece 6
+prop l6b beh.hidden=1
+prop l6b col.mode=none
+prop sp6 obj.name=shelf place 6
+prop sp6 beh.use=Put the little silver spoon here
+prop sp6 if.use=take|story:lgpiece06|1
+prop sp6 on.use=show|shelf piece 6\nhide|shelf place 6\ncount|shelf|+1\nsound||event:/exploring/utopia/wood_putdown\nmessage||The little silver spoon, for the smallest guest at the table.
+prop sp6 else.use=message||This place is for the little silver spoon, and you don't have it with you. Look in the parcel on the floor beside the shelf: it has everything that you left standing on the old man's board.
+prop sq6 obj.name=shelf mark 6
+prop sq6 beh.use=Look
+prop sq6 on.use=message||The little silver spoon, for the smallest guest at the table.
+push at 6.49 -5.02 y=2.02 yaw=270
+call lg_ch_7 x=-0.045 y=0 z=0 c=0.03 d=0.02 al=shnum
+pop
+call lg_disc x=6.7 y=2.192 z=-5.02 d=0.09 t=0.18 al=l7a tilt=0 yaw=0
+call lg_disc x=6.7 y=2.302 z=-5.02 d=0.06 t=0.05 al=l7b tilt=0 yaw=0
+call lg_disc x=6.7 y=2.342 z=-5.02 d=0.03 t=0.04 al=l7b tilt=0 yaw=0
+call lg_box x=6.7 y=2.112 z=-5.02 w=0.02 h=0.1 d=0.18 al=l7b
+call lg_box x=6.7 y=2.112 z=-5.02 w=0.18 h=0.1 d=0.02 al=l7b
+call lg_box x=6.7 y=2.056 z=-5.02 w=0.32 h=0.012 d=0.4 al=sq7
+call lg_box x=6.7 y=2.15 z=-5.02 w=0.24 h=0.2 d=0.28 al=sp7
+prop l7a obj.name=shelf piece 7
+prop l7a beh.hidden=1
+prop l7a col.mode=none
+prop l7b obj.name=shelf piece 7
+prop l7b beh.hidden=1
+prop l7b col.mode=none
+prop sp7 obj.name=shelf place 7
+prop sp7 beh.use=Put the little tin rocket here
+prop sp7 if.use=take|story:lgpiece07|1
+prop sp7 on.use=show|shelf piece 7\nhide|shelf place 7\ncount|shelf|+1\nsound||event:/exploring/utopia/wood_putdown\nmessage||The little tin rocket. Two moons over the harbour, and both of them paid for.
+prop sp7 else.use=message||This place is for the little tin rocket, and you don't have it with you. Look in the parcel on the floor beside the shelf: it has everything that you left standing on the old man's board.
+prop sq7 obj.name=shelf mark 7
+prop sq7 beh.use=Look
+prop sq7 on.use=message||The little tin rocket. Two moons over the harbour, and both of them paid for.
+push at 6.49 2.9 y=1.22 yaw=270
+call lg_ch_8 x=-0.045 y=0 z=0 c=0.03 d=0.02 al=shnum
+pop
+call lg_disc x=6.7 y=1.292 z=2.9 d=0.16 t=0.06 al=l8a tilt=0 yaw=0
+call lg_disc x=6.7 y=1.392 z=2.9 d=0.13 t=0.14 al=l8b tilt=0 yaw=0
+call lg_box x=6.7 y=1.256 z=2.9 w=0.32 h=0.012 d=0.4 al=sq8
+call lg_box x=6.7 y=1.35 z=2.9 w=0.24 h=0.2 d=0.28 al=sp8
+prop l8a obj.name=shelf piece 8
+prop l8a beh.hidden=1
+prop l8a col.mode=none
+prop l8b obj.name=shelf piece 8
+prop l8b beh.hidden=1
+prop l8b col.mode=none
+prop sp8 obj.name=shelf place 8
+prop sp8 beh.use=Put the little snow globe here
+prop sp8 if.use=take|story:lgpiece08|1
+prop sp8 on.use=show|shelf piece 8\nhide|shelf place 8\ncount|shelf|+1\nsound||event:/exploring/utopia/wood_putdown\nmessage||The little snow globe. If you shake it, it snows, and after that it stops. That is the best thing about it.
+prop sp8 else.use=message||This place is for the little snow globe, and you don't have it with you. Look in the parcel on the floor beside the shelf: it has everything that you left standing on the old man's board.
+prop sq8 obj.name=shelf mark 8
+prop sq8 beh.use=Look
+prop sq8 on.use=message||The little snow globe. If you shake it, it snows, and after that it stops. That is the best thing about it.
+push at 6.49 1.58 y=1.22 yaw=270
+call lg_ch_9 x=-0.045 y=0 z=0 c=0.03 d=0.02 al=shnum
+pop
+call lg_disc x=6.7 y=1.274 z=1.58 d=0.12 t=0.024 al=l9a tilt=0 yaw=0
+call lg_disc x=6.7 y=1.352 z=1.58 d=0.085 t=0.12 al=l9b tilt=0 yaw=0
+call lg_disc x=6.7 y=1.422 z=1.58 d=0.12 t=0.024 al=l9a tilt=0 yaw=0
+call lg_disc x=6.7 y=1.462 z=1.58 d=0.03 t=0.05 al=l9a tilt=0 yaw=0
+call lg_box x=6.7 y=1.256 z=1.58 w=0.32 h=0.012 d=0.4 al=sq9
+call lg_box x=6.7 y=1.35 z=1.58 w=0.24 h=0.2 d=0.28 al=sp9
+prop l9a obj.name=shelf piece 9
+prop l9a beh.hidden=1
+prop l9a col.mode=none
+prop l9b obj.name=shelf piece 9
+prop l9b beh.hidden=1
+prop l9b col.mode=none
+prop sp9 obj.name=shelf place 9
+prop sp9 beh.use=Put the little brass lantern here
+prop sp9 if.use=take|story:lgpiece09|1
+prop sp9 on.use=show|shelf piece 9\nhide|shelf place 9\ncount|shelf|+1\nsound||event:/exploring/utopia/wood_putdown\nmessage||The little brass lantern. It is warm on one side. The other side is toward the wall, where number four is.
+prop sp9 else.use=message||This place is for the little brass lantern, and you don't have it with you. Look in the parcel on the floor beside the shelf: it has everything that you left standing on the old man's board.
+prop sq9 obj.name=shelf mark 9
+prop sq9 beh.use=Look
+prop sq9 on.use=message||The little brass lantern. It is warm on one side. The other side is toward the wall, where number four is.
+push at 6.49 0.26 y=1.22 yaw=270
+call lg_ch_1 x=-0.117 y=0 z=0 c=0.03 d=0.02 al=shnum
+call lg_ch_0 x=0.027 y=0 z=0 c=0.03 d=0.02 al=shnum
+pop
+call lg_box x=6.735 y=1.382 z=0.26 w=0.03 h=0.24 d=0.14 al=l10b
+call lg_disc x=6.68 y=1.392 z=0.26 d=0.09 t=0.05 al=l10a tilt=90 yaw=90
+call lg_box x=6.695 y=1.392 z=0.26 w=0.05 h=0.03 d=0.03 al=l10a
+call lg_box x=6.7 y=1.256 z=0.26 w=0.32 h=0.012 d=0.4 al=sq10
+prop sq10 obj.name=shelf place 10
+prop sq10 beh.use=Look
+prop sq10 on.use=message||The knob of door number four. Somebody has taken it off the door and screwed it on to a piece of wood. It turns now. It turns both ways.
+push at 6.49 -1.06 y=1.22 yaw=270
+call lg_ch_1 x=-0.117 y=0 z=0 c=0.03 d=0.02 al=shnum
+call lg_ch_1 x=0.027 y=0 z=0 c=0.03 d=0.02 al=shnum
+pop
+call lg_disc x=6.7 y=1.277 z=-1.06 d=0.16 t=0.03 al=l11a tilt=0 yaw=0
+call lg_disc x=6.7 y=1.307 z=-1.06 d=0.12 t=0.03 al=l11a tilt=0 yaw=0
+call lg_disc x=6.7 y=1.392 z=-1.06 d=0.06 t=0.14 al=l11a tilt=0 yaw=0
+call lg_disc x=6.7 y=1.472 z=-1.06 d=0.1 t=0.02 al=l11a tilt=0 yaw=0
+call lg_disc x=6.7 y=1.507 z=-1.06 d=0.08 t=0.045 al=l11a tilt=0 yaw=0
+call lg_box x=6.7 y=1.256 z=-1.06 w=0.32 h=0.012 d=0.4 al=sq11
+call lg_box x=6.7 y=1.35 z=-1.06 w=0.24 h=0.2 d=0.28 al=sp11
+prop l11a obj.name=shelf piece 11
+prop l11a beh.hidden=1
+prop l11a col.mode=none
+prop sp11 obj.name=shelf place 11
+prop sp11 beh.use=Put the white queen here
+prop sp11 if.use=take|story:lgpiece11|1
+prop sp11 on.use=show|shelf piece 11\nhide|shelf place 11\ncount|shelf|+1\nsound||event:/exploring/utopia/wood_putdown\nmessage||The white queen. She got here a move before you did, and says nothing about it.
+prop sp11 else.use=message||This place is for the white queen, and you don't have it with you.
+prop sq11 obj.name=shelf mark 11
+prop sq11 beh.use=Look
+prop sq11 on.use=message||The white queen. She got here a move before you did, and says nothing about it.
+push at 6.49 -2.38 y=1.22 yaw=270
+call lg_ch_1 x=-0.117 y=0 z=0 c=0.03 d=0.02 al=shnum
+call lg_ch_2 x=0.027 y=0 z=0 c=0.03 d=0.02 al=shnum
+pop
+call lg_box x=6.7 y=1.332 z=-2.4 w=0.07 h=0.08 d=0.2 al=l12a
+call lg_box x=6.7 y=1.335 z=-2.235 w=0.14 h=0.025 d=0.05 al=l12a
+call lg_box x=6.7 y=1.327 z=-2.275 w=0.03 h=0.03 d=0.07 al=l12a
+call lg_box x=6.7 y=1.277 z=-2.39 w=0.06 h=0.03 d=0.04 al=l12b
+call lg_box x=6.7 y=1.256 z=-2.38 w=0.32 h=0.012 d=0.4 al=sq12
+call lg_box x=6.7 y=1.35 z=-2.38 w=0.24 h=0.2 d=0.28 al=sp12
+prop l12a obj.name=shelf piece 12
+prop l12a beh.hidden=1
+prop l12a col.mode=none
+prop l12b obj.name=shelf piece 12
+prop l12b beh.hidden=1
+prop l12b col.mode=none
+prop sp12 obj.name=shelf place 12
+prop sp12 beh.use=Put the little bone whale here
+prop sp12 if.use=take|story:lgpiece12|1
+prop sp12 on.use=show|shelf piece 12\nhide|shelf place 12\ncount|shelf|+1\nsound||event:/exploring/utopia/wood_putdown\nmessage||The little bone whale. It points its nose at the sea. You have not turned it.
+prop sp12 else.use=message||This place is for the little bone whale, and you don't have it with you.
+prop sq12 obj.name=shelf mark 12
+prop sq12 beh.use=Look
+prop sq12 on.use=message||The little bone whale. It points its nose at the sea. You have not turned it.
+push at 6.49 -3.7 y=1.22 yaw=270
+call lg_ch_1 x=-0.117 y=0 z=0 c=0.03 d=0.02 al=shnum
+call lg_ch_3 x=0.027 y=0 z=0 c=0.03 d=0.02 al=shnum
+pop
+call lg_disc x=6.7 y=1.312 z=-3.7 d=0.1 t=0.1 al=l13a tilt=0 yaw=0
+call lg_box x=6.7 y=1.312 z=-3.765 w=0.02 h=0.06 d=0.04 al=l13a
+call lg_disc x=6.7 y=1.268 z=-3.7 d=0.16 t=0.012 al=l13b tilt=0 yaw=0
+call lg_box x=6.7 y=1.256 z=-3.7 w=0.32 h=0.012 d=0.4 al=sq13
+call lg_box x=6.7 y=1.35 z=-3.7 w=0.24 h=0.2 d=0.28 al=sp13
+prop l13a obj.name=shelf piece 13
+prop l13a beh.hidden=1
+prop l13a col.mode=none
+prop l13b obj.name=shelf piece 13
+prop l13b beh.hidden=1
+prop l13b col.mode=none
+prop sp13 obj.name=shelf place 13
+prop sp13 beh.use=Put the little blue cup here
+prop sp13 if.use=take|story:lgpiece13|1
+prop sp13 on.use=show|shelf piece 13\nhide|shelf place 13\ncount|shelf|+1\nsound||event:/exploring/utopia/wood_putdown\nmessage||The little blue cup. The name on it is yours, and the paint is older than one would think.
+prop sp13 else.use=message||This place is for the little blue cup, and you don't have it with you.
+prop sq13 obj.name=shelf mark 13
+prop sq13 beh.use=Look
+prop sq13 on.use=message||The little blue cup. The name on it is yours, and the paint is older than one would think.
+push at 6.49 -5.02 y=1.22 yaw=270
+call lg_ch_1 x=-0.117 y=0 z=0 c=0.03 d=0.02 al=shnum
+call lg_ch_4 x=0.027 y=0 z=0 c=0.03 d=0.02 al=shnum
+pop
+call lg_box x=6.7 y=1.256 z=-5.02 w=0.32 h=0.012 d=0.4 al=sp14
+prop sp14 obj.name=place fourteen
+prop sp14 beh.use=Look
+prop sp14 on.use=message||Nothing stands here yet. There is a ring in the dust, all the same, as if somebody had measured how large the next thing is going to be.
+place Loot_Chest parcel14 at 5.35 -5.3 y=0.3 yaw=0
+loot parcel14 story:lgpiece01*1;story:lgpiece02*1;story:lgpiece03*1;story:lgpiece04*1;story:lgpiece05*1;story:lgpiece06*1;story:lgpiece07*1;story:lgpiece08*1;story:lgpiece09*1
+prop parcel14 note.title=Parcel from B. Quill
+prop parcel14 loot.refill=0
+place Note_Paper pcard at 3.95 -5.5 y=1.225 yaw=160
+pop
+# --- the store cave in the hill behind the house ---------------------------------------------------------------------------
+brush smooth at 0 31 r=3 s=6 frames=40
+brush flatten from 0 26.5 to 0 29.4 r=2.4 s=20 frames=400 h=9
+dig 0,29.4 0,34 0,38 0,41 r=2 slope=0 as=storeway
+dig 0,41 0,47 r=3.6 slope=0 as=storeroom
+caveloot storeway stone=1 vines=1 mush=1
+push at 0 0 h=9 yaw=0
+call lg_box x=-1.35 y=1.075 z=29.675 w=0.28 h=3.35 d=0.35 al=beamw
+call lg_box x=1.35 y=1.075 z=29.675 w=0.28 h=3.35 d=0.35 al=beamw
+call lg_box x=0 y=2.75 z=29.675 w=3.4 h=0.3 d=0.45 al=beamw
+push at 0 29.43 y=2.95 yaw=0
+call lg_ch_S x=-0.555 y=0 z=0 c=0.05 d=0.05 al=chalkb
+call lg_ch_T x=-0.315 y=0 z=0 c=0.05 d=0.05 al=chalkb
+call lg_ch_O x=-0.075 y=0 z=0 c=0.05 d=0.05 al=chalkb
+call lg_ch_R x=0.165 y=0 z=0 c=0.05 d=0.05 al=chalkb
+call lg_ch_E x=0.405 y=0 z=0 c=0.05 d=0.05 al=chalkb
+pop
+push at 1.2 29.6 y=0 yaw=-105
+call lg_box x=0.7 y=1.25 z=0 w=1.4 h=2.4 d=0.1 al=ydoor
+pop
+call lg_box x=0 y=-0.2 z=43.8 w=5 h=0.6 d=7.6 al=plank
+place Loot_Chest st0 at -2.35 41.4 y=0.1 yaw=90
+loot st0 Plank*12;Rope*8;Thatch*8
+prop st0 note.title=Wood and rope
+call lg_box x=-2.6 y=1.28 z=41.4 w=0.6 h=0.06 d=1.7 al=plank
+place Bowl_02 - at -2.55 40.8 y=1.31 yaw=90
+place Bowl_02 - at -2.55 41.2 y=1.31 yaw=90
+place Bowl_02 - at -2.55 41.6 y=1.31 yaw=90
+place Bowl_02 - at -2.55 42 y=1.31 yaw=90
+place Loot_Chest st1 at -2.35 43.4 y=0.1 yaw=90
+loot st1 MetalIngot*3;CopperIngot*3;Scrap*8;Nail*10
+prop st1 note.title=Everything that clinks
+call lg_box x=-2.6 y=1.28 z=43.4 w=0.6 h=0.06 d=1.7 al=plank
+place Bowl_01 - at -2.55 42.8 y=1.31 yaw=90
+place Balboa_DecorationPrefabBase_Pot - at -2.55 43.2 y=1.31 yaw=90
+place UT_MarketBasket02 - at -2.55 43.6 y=1.31 yaw=90
+place Vases_01 - at -2.55 44 y=1.31 yaw=90
+place Loot_Chest st2 at -2.35 45.4 y=0.1 yaw=90
+loot st2 CircuitBoard*2;Battery*1;Hinge*3;Bolt*3
+prop st2 note.title=Things with wires
+call lg_box x=-2.6 y=1.28 z=45.4 w=0.6 h=0.06 d=1.7 al=plank
+place Balboa_DecorationPrefabBase_Pot - at -2.55 44.8 y=1.31 yaw=90
+place UT_MarketBasket02 - at -2.55 45.2 y=1.31 yaw=90
+place Vases_01 - at -2.55 45.6 y=1.31 yaw=90
+place Bowl_01 - at -2.55 46 y=1.31 yaw=90
+place Loot_Chest st3 at 2.35 41.4 y=0.1 yaw=270
+loot st3 Plastic*12;Rope*6;Glass*3;TradeToken*1
+prop st3 note.title=For the long way
+call lg_box x=2.6 y=1.28 z=41.4 w=0.6 h=0.06 d=1.7 al=plank
+place Bowl_02 - at 2.55 40.8 y=1.31 yaw=90
+place Bowl_02 - at 2.55 41.2 y=1.31 yaw=90
+place Bowl_02 - at 2.55 41.6 y=1.31 yaw=90
+place Bowl_02 - at 2.55 42 y=1.31 yaw=90
+place Loot_Chest st4 at 2.35 43.4 y=0.1 yaw=270
+loot st4 Seed_Strawberry*2;Seed_Mango*1;Seed_Pine*1;Seed_Watermelon*1;Seed_Pineapple*1
+prop st4 note.title=For the beds and the fields
+call lg_box x=2.6 y=1.28 z=43.4 w=0.6 h=0.06 d=1.7 al=plank
+place Vases_01 - at 2.55 42.8 y=1.31 yaw=90
+place Bowl_01 - at 2.55 43.2 y=1.31 yaw=90
+place Balboa_DecorationPrefabBase_Pot - at 2.55 43.6 y=1.31 yaw=90
+place UT_MarketBasket02 - at 2.55 44 y=1.31 yaw=90
+place Loot_Chest st5 at 2.35 45.4 y=0.1 yaw=270
+loot st5 Leather*3;Wool*3;Feather*6
+prop st5 note.title=Soft things
+call lg_box x=2.6 y=1.28 z=45.4 w=0.6 h=0.06 d=1.7 al=plank
+place Bowl_01 - at 2.55 44.8 y=1.31 yaw=90
+place Balboa_DecorationPrefabBase_Pot - at 2.55 45.2 y=1.31 yaw=90
+place UT_MarketBasket02 - at 2.55 45.6 y=1.31 yaw=90
+place Vases_01 - at 2.55 46 y=1.31 yaw=90
+call lg_box x=0 y=0.55 z=47.2 w=3 h=0.9 d=0.6 al=cupb
+call lg_box x=0 y=1.03 z=47.175 w=3.1 h=0.06 d=0.75 al=plank
+call lg_disc x=-1.2 y=1.16 z=47.15 d=0.16 t=0.2 al=jam0 tilt=0 yaw=0
+call lg_disc x=-1.2 y=1.275 z=47.15 d=0.17 t=0.03 al=jamlid tilt=0 yaw=0
+call lg_box x=-1.2 y=1.16 z=47.065 w=0.1 h=0.08 d=0.01 al=label
+call lg_disc x=-0.9 y=1.16 z=47.15 d=0.16 t=0.2 al=jam1 tilt=0 yaw=0
+call lg_disc x=-0.9 y=1.275 z=47.15 d=0.17 t=0.03 al=jamlid tilt=0 yaw=0
+call lg_box x=-0.9 y=1.16 z=47.065 w=0.1 h=0.08 d=0.01 al=label
+call lg_disc x=-0.6 y=1.16 z=47.15 d=0.16 t=0.2 al=jam2 tilt=0 yaw=0
+call lg_disc x=-0.6 y=1.275 z=47.15 d=0.17 t=0.03 al=jamlid tilt=0 yaw=0
+call lg_box x=-0.6 y=1.16 z=47.065 w=0.1 h=0.08 d=0.01 al=label
+call lg_disc x=-0.3 y=1.16 z=47.15 d=0.16 t=0.2 al=jam0 tilt=0 yaw=0
+call lg_disc x=-0.3 y=1.275 z=47.15 d=0.17 t=0.03 al=jamlid tilt=0 yaw=0
+call lg_box x=-0.3 y=1.16 z=47.065 w=0.1 h=0.08 d=0.01 al=label
+call lg_disc x=0 y=1.16 z=47.15 d=0.16 t=0.2 al=jamjar tilt=0 yaw=0
+call lg_disc x=0 y=1.275 z=47.15 d=0.17 t=0.03 al=jamlid tilt=0 yaw=0
+call lg_box x=0 y=1.16 z=47.065 w=0.1 h=0.08 d=0.01 al=label
+call lg_disc x=0.3 y=1.16 z=47.15 d=0.16 t=0.2 al=jam2 tilt=0 yaw=0
+call lg_disc x=0.3 y=1.275 z=47.15 d=0.17 t=0.03 al=jamlid tilt=0 yaw=0
+call lg_box x=0.3 y=1.16 z=47.065 w=0.1 h=0.08 d=0.01 al=label
+call lg_disc x=0.6 y=1.16 z=47.15 d=0.16 t=0.2 al=jam0 tilt=0 yaw=0
+call lg_disc x=0.6 y=1.275 z=47.15 d=0.17 t=0.03 al=jamlid tilt=0 yaw=0
+call lg_box x=0.6 y=1.16 z=47.065 w=0.1 h=0.08 d=0.01 al=label
+call lg_disc x=0.9 y=1.16 z=47.15 d=0.16 t=0.2 al=jam1 tilt=0 yaw=0
+call lg_disc x=0.9 y=1.275 z=47.15 d=0.17 t=0.03 al=jamlid tilt=0 yaw=0
+call lg_box x=0.9 y=1.16 z=47.065 w=0.1 h=0.08 d=0.01 al=label
+call lg_disc x=1.2 y=1.16 z=47.15 d=0.16 t=0.2 al=jam2 tilt=0 yaw=0
+call lg_disc x=1.2 y=1.275 z=47.15 d=0.17 t=0.03 al=jamlid tilt=0 yaw=0
+call lg_box x=1.2 y=1.16 z=47.065 w=0.1 h=0.08 d=0.01 al=label
+call lg_box x=0 y=1.17 z=47.125 w=0.16 h=0.22 d=0.15 al=jamjar
+prop jamjar obj.name=the good jam
+prop jamjar beh.use=Take the jar in the middle
+prop jamjar on.use=signal||jam\nhide|the good jam\nsound||event:/ui/click\nmessage||Strawberry, and something else, that nobody will tell you. The label says: FOR WHEN THERE ARE PEOPLE.
+place Note_Sign jamsign at 0 47.5 y=1.75 yaw=180 scale=.6
+place Loot_ChestSmall devbox at 1 47 y=1.06 yaw=180
+loot devbox Hat_Dev*1;Cassette_TradingPost*1
+prop devbox note.title=For the one who draws the next island
+prop devbox loot.refill=0
+place Loot_Barrel - at -1.9 39.2 y=0.1 yaw=30
+place Loot_Barrel - at 1.9 39.4 y=0.1 yaw=30
+place Loot_Barrel - at 2.1 47 y=0.1 yaw=30
+place Story_Light lm_store at 0 33.5 y=2.7 yaw=0
+place Story_Light lm_store at 0 37.5 y=2.7 yaw=0
+place Story_Light lm_store at 0 42 y=2.7 yaw=0
+place Story_Light lm_store at 0 45.8 y=2.7 yaw=0
+prop lm_store light.bare=1
+pop
+# --- the jetty, the landing stage, the boats, and the third plank ----------------------------------------------------------
+push at 0 0 h=0
+call lg_box x=0.000 y=1.750 z=-64.650 w=5 h=0.3 d=10.700 al=plank
+call lg_box x=0.000 y=1.750 z=-53.950 w=5 h=0.3 d=10.700 al=plank
+call lg_box x=-2.45 y=-3.175 z=-51 w=0.28 h=10.65 d=0.28 al=beamw
+call lg_box x=2.45 y=-3.175 z=-51 w=0.28 h=10.65 d=0.28 al=beamw
+call lg_box x=-2.45 y=-3.175 z=-57 w=0.28 h=10.65 d=0.28 al=beamw
+call lg_box x=2.45 y=-3.175 z=-57 w=0.28 h=10.65 d=0.28 al=beamw
+call lg_box x=-2.45 y=-3.175 z=-63 w=0.28 h=10.65 d=0.28 al=beamw
+call lg_box x=2.45 y=-3.175 z=-63 w=0.28 h=10.65 d=0.28 al=beamw
+call lg_box x=-2.45 y=-3.175 z=-69.6 w=0.28 h=10.65 d=0.28 al=beamw
+call lg_box x=2.45 y=-3.175 z=-69.6 w=0.28 h=10.65 d=0.28 al=beamw
+call lg_box x=0 y=0.575 z=-73.75 w=5 h=0.25 d=4.5 al=plank
+call lg_box x=0 y=0.695 z=-71.6 w=2.6 h=0.49 d=0.4 al=plank
+call lg_box x=0 y=0.815 z=-71.24 w=2.6 h=0.73 d=0.4 al=plank
+call lg_box x=0 y=0.935 z=-70.88 w=2.6 h=0.97 d=0.4 al=plank
+call lg_box x=0 y=1.055 z=-70.52 w=2.6 h=1.21 d=0.4 al=plank
+call lg_box x=0 y=1.175 z=-70.16 w=2.6 h=1.45 d=0.4 al=plank
+call lg_box x=-2.45 y=-4.2 z=-75.75 w=0.24 h=10.6 d=0.3 al=beamw
+call lg_box x=2.45 y=-4.2 z=-75.75 w=0.24 h=10.6 d=0.3 al=beamw
+call lg_box x=0 y=1.915 z=-56.375 w=3 h=0.03 d=0.45 al=plank2
+call lg_box x=0 y=1.915 z=-55.875 w=3 h=0.03 d=0.45 al=plank2
+call lg_box x=0 y=1.915 z=-55.375 w=3 h=0.03 d=0.45 al=third
+prop third obj.name=the third plank
+prop third beh.use=Mind the third plank
+prop third if.use=!signal|plank3
+prop third on.use=signal||plank3\ngive||TradeToken*3\ngive||Hat_Sailor*1\nsound||event:/raft/door/door_squeal\nmessage||It creaks, and it is loose, and there is a hat under it with three tokens in it. He HAS told you to mind it.
+prop third else.use=message||It creaks. It is what it is there for.
+call lg_box x=2 y=2.45 z=-67 w=0.6 h=1.1 d=0.6 al=beamw
+place Note_Sign landsign14 at -2 -69.4 y=1.9 yaw=200
+place Reef_Buoy - at 9 -70 y=-1.2 yaw=0
+call lg_box x=-2.5 y=2.925 z=-52 w=0.24 h=2.05 d=0.24 al=beamw
+place Story_Light lm_jetty at -2.5 -52 y=3.95 yaw=0
+call lg_box x=-2.5 y=2.925 z=-60 w=0.24 h=2.05 d=0.24 al=beamw
+place Story_Light lm_jetty at -2.5 -60 y=3.95 yaw=0
+call lg_box x=-2.5 y=2.925 z=-68 w=0.24 h=2.05 d=0.24 al=beamw
+place Story_Light lm_jetty at -2.5 -68 y=3.95 yaw=0
+place RT_PlasticBoat boats at -4.6 -71 y=0.4 yaw=219.4 tilt=325.7 roll=230.7
+place RT_PlasticBoat boats at -4.7 -76.5 y=0.4 yaw=209.4 tilt=325.7 roll=230.7
+place RT_PlasticBoat boats at -9.5 -74 y=0.4 yaw=227.4 tilt=325.7 roll=230.7
+place RT_PlasticBoat boats at 4.7 -71.5 y=0.4 yaw=33.4 tilt=325.7 roll=230.7
+place RT_PlasticBoat boats at 4.8 -77 y=0.4 yaw=41.4 tilt=325.7 roll=230.7
+prop boats obj.name=the boats
+prop boats beh.hidden=1
+place Bench_01 - at -1.4 -74.6 y=0.7 yaw=0
+place TangaroaBucket - at 1.6 -75 y=0.7 yaw=0
+place Loot_Crate rcjet at 1.7 -50 y=1.9 yaw=12
+pop
+# --- the gate, the post box and the path up --------------------------------------------------------------------------------
+push at 0 0 h=0
+call lg_box x=-2.4 y=3.6 z=-36.95 w=0.28 h=2.8 d=0.3 al=frame
+place Story_Light lm_porch at -2.4 -36.95 y=5 yaw=0
+call lg_box x=2.4 y=3.6 z=-36.95 w=0.28 h=2.8 d=0.3 al=frame
+place Story_Light lm_porch at 2.4 -36.95 y=5 yaw=0
+pop
+push at 3.1 -36 ground yaw=180
+call lg_box x=0 y=0.3 z=0 w=0.12 h=1.4 d=0.12 al=frame
+call lg_box x=0 y=1.2 z=0 w=0.56 h=0.4 d=0.4 al=ydoor
+call lg_box x=0 y=1.425 z=0 w=0.6 h=0.05 d=0.44 al=plank
+place Note_Paper pc1 at -0.75 0 y=0.05 yaw=0
+pop
+place Note_Paper pc2 at 4.4 -36.3 ground yaw=20 sit
+place Note_Paper pc3 at 4.5 -35.4 ground yaw=-30 sit
+# --- the workshop ----------------------------------------------------------------------------------------------------------
+push at 26 14 h=8.7 yaw=90
+call lg_box x=0 y=-0.34 z=0 w=8.4 h=0.92 d=6.4 al=plank
+call lg_box x=-4 y=1.7 z=-3 w=0.24 h=3.2 d=0.24 al=beamw
+call lg_box x=-4 y=1.7 z=3 w=0.24 h=3.2 d=0.24 al=beamw
+call lg_box x=0 y=1.7 z=3 w=0.24 h=3.2 d=0.24 al=beamw
+call lg_box x=4 y=1.7 z=-3 w=0.24 h=3.2 d=0.24 al=beamw
+call lg_box x=4 y=1.7 z=3 w=0.24 h=3.2 d=0.24 al=beamw
+call lg_box x=0 y=3.3 z=-3 w=8.4 h=0.2 d=0.2 al=beamw
+call lg_box x=0 y=3.3 z=3 w=8.4 h=0.2 d=0.2 al=beamw
+call lg_box x=0 y=3.925 z=1.8 w=9.4 h=0.22 d=3.883 al=roof2 tilt=22
+call lg_box x=0 y=3.925 z=-1.8 w=9.4 h=0.22 d=3.883 al=roof2 tilt=-22
+call lg_box x=-4.2 y=3.525 z=0 w=0.24 h=0.25 d=5.518 al=gable
+call lg_box x=-4.2 y=3.776 z=0 w=0.24 h=0.25 d=4.278 al=gable
+call lg_box x=-4.2 y=4.026 z=0 w=0.24 h=0.25 d=3.038 al=gable
+call lg_box x=-4.2 y=4.277 z=0 w=0.24 h=0.25 d=1.798 al=gable
+call lg_box x=-4.2 y=4.527 z=0 w=0.24 h=0.25 d=0.558 al=gable
+call lg_box x=4.2 y=3.525 z=0 w=0.24 h=0.25 d=5.518 al=gable
+call lg_box x=4.2 y=3.776 z=0 w=0.24 h=0.25 d=4.278 al=gable
+call lg_box x=4.2 y=4.026 z=0 w=0.24 h=0.25 d=3.038 al=gable
+call lg_box x=4.2 y=4.277 z=0 w=0.24 h=0.25 d=1.798 al=gable
+call lg_box x=4.2 y=4.527 z=0 w=0.24 h=0.25 d=0.558 al=gable
+call lg_box x=0 y=1.66 z=3 w=8.2 h=3.08 d=0.1 al=wallw
+place Placeable_ResearchTable - at -3 1.9 y=0.12 yaw=180 sit
+place Placeable_CookingStand_Smelter - at -0.7 1.7 y=0.12 yaw=180 sit
+place Placeable_PaintMill - at 2.6 1.9 y=0.12 yaw=180 sit
+place Placeable_Electric_Purifier - at 3.2 -1.4 y=0.12 yaw=270 sit
+call lg_box x=-3 y=0.95 z=-2.2 w=1.8 h=0.1 d=0.8 al=plank
+call lg_box x=-3.8 y=0.51 z=-2.2 w=0.1 h=0.78 d=0.6 al=beamw
+call lg_box x=-2.2 y=0.51 z=-2.2 w=0.1 h=0.78 d=0.6 al=beamw
+place Loot_ChestSmall toolbox at -2.6 -2.2 y=1 yaw=0
+loot toolbox Axe*1;Hammer*1;ZiplineTool*1;Rope*4
+prop toolbox note.title=Tools, with your name on the lid
+prop toolbox loot.refill=0
+place Loot_Crate rcwork at 1.4 -2.2 y=0.12 yaw=20
+place Story_Light lm_house_b at 0 0 y=3 yaw=0
+prop lm_house_b light.bare=1
+push at 0 2.94 y=2.9 yaw=0
+call lg_ch_Y x=-1.035 y=0 z=0 c=0.05 d=0.05 al=chalkb
+call lg_ch_O x=-0.795 y=0 z=0 c=0.05 d=0.05 al=chalkb
+call lg_ch_U x=-0.555 y=0 z=0 c=0.05 d=0.05 al=chalkb
+call lg_ch_R x=-0.315 y=0 z=0 c=0.05 d=0.05 al=chalkb
+call lg_ch_T x=0.165 y=0 z=0 c=0.05 d=0.05 al=chalkb
+call lg_ch_U x=0.405 y=0 z=0 c=0.05 d=0.05 al=chalkb
+call lg_ch_R x=0.645 y=0 z=0 c=0.05 d=0.05 al=chalkb
+call lg_ch_N x=0.885 y=0 z=0 c=0.05 d=0.05 al=chalkb
+pop
+pop
+# --- the garden: one of every tree, and a bed for everything that grew on the way ------------------------------------------
+push at 0 0 h=0
+call lg_box x=-31 y=8.31 z=6 w=2.8 h=0.62 d=2.4 al=soilb
+call lg_box x=-31 y=8.63 z=6 w=2.5 h=0.06 d=2.1 al=soil
+place Pickup_Landmark_PineappleLandmark - at -31 6 y=8.66 yaw=0
+call lg_box x=-27.5 y=8.31 z=6 w=2.8 h=0.62 d=2.4 al=soilb
+call lg_box x=-27.5 y=8.63 z=6 w=2.5 h=0.06 d=2.1 al=soil
+place Pickup_Landmark_WatermelonLandmark - at -27.5 6 y=8.66 yaw=50
+call lg_box x=-24 y=8.363 z=6 w=2.8 h=0.62 d=2.4 al=soilb
+call lg_box x=-24 y=8.683 z=6 w=2.5 h=0.06 d=2.1 al=soil
+place Pickup_Landmark_BerryBush - at -24 6 y=8.713 yaw=100
+call lg_box x=-31 y=8.31 z=9.6 w=2.8 h=0.62 d=2.4 al=soilb
+call lg_box x=-31 y=8.63 z=9.6 w=2.5 h=0.06 d=2.1 al=soil
+place Pickup_Landmark_Flower_Yellow - at -31 9.6 y=8.66 yaw=150
+call lg_box x=-27.5 y=8.31 z=9.6 w=2.8 h=0.62 d=2.4 al=soilb
+call lg_box x=-27.5 y=8.63 z=9.6 w=2.5 h=0.06 d=2.1 al=soil
+place Pickup_Landmark_Flower_Blue - at -27.5 9.6 y=8.66 yaw=200
+call lg_box x=-24 y=8.31 z=9.6 w=2.8 h=0.62 d=2.4 al=soilb
+call lg_box x=-24 y=8.63 z=9.6 w=2.5 h=0.06 d=2.1 al=soil
+place Pickup_Landmark_Flower_Red - at -24 9.6 y=8.66 yaw=250
+pop
+place Placeable_Cropplot_Medium - at -33 13.5 ground yaw=0 sit
+push at 0 0 h=0
+call lg_box x=-33 y=8.96 z=13.5 w=1.6 h=0.12 d=0.7 al=soil
+pop
+place Placeable_Cropplot_Medium - at -30 13.5 ground yaw=0 sit
+push at 0 0 h=0
+call lg_box x=-30 y=8.96 z=13.5 w=1.6 h=0.12 d=0.7 al=soil
+place Placeable_Flower_Rose - at -33.2 13.5 y=9.02 yaw=0
+place Placeable_Flower_Sunflower - at -33.04 13.5 y=9.02 yaw=40
+place Placeable_Flower_Rose - at -32.88 13.5 y=9.02 yaw=80
+place Placeable_Flower_Sunflower - at -30.12 13.5 y=9.02 yaw=120
+place Placeable_Flower_Rose - at -29.96 13.5 y=9.02 yaw=160
+place Placeable_Flower_Sunflower - at -29.8 13.5 y=9.02 yaw=200
+pop
+place BirchTree_Big1_LodGroup - at -38 16 ground yaw=34
+place PineTree_Big1_LodGroup - at -37 22 ground yaw=71
+place Pickup_Landmark_Tree_Mango - at -35 2 ground yaw=145
+place Pickup_Landmark_MangoTree - at -20 17 ground yaw=340
+place "Pickup_Landmark_Tree_Palm 1" - at -22 -24 ground yaw=266
+place "Pickup_Landmark_Tree_Palm 2" - at 24 -24 ground yaw=168
+place Banana_Bush_1 - at -25 19 ground yaw=155
+place Banana_Bush_2 - at -28.5 19.5 ground yaw=25.5
+place AcaciaTree_Big1 - at 36 20 ground yaw=252
+place Pickup_Landmark_Tree_Birch - at 33 27 ground yaw=141
+place Pickup_Landmark_Tree_Pine - at 26 27 ground yaw=242
+place Well - at -19 7 ground yaw=0 sit
+place Placeable_Scarecrow scare at -29.3 11.7 ground yaw=200 sit
+place Loot_ChestSmall gardbox at -21.6 12.2 ground yaw=250 sit
+loot gardbox Seed_Flower_Red*2;Seed_Flower_Yellow*2;Seed_Banana*1;Seed_Birch*1;Seed_Palm*2
+prop gardbox note.title=Seeds for the beds
+prop scare beh.use=Good day
+prop scare on.use=message||This one is only a scarecrow. You say good day to it all the same. One never knows, any more.
+place Story_Light lm_house at -27.5 11.7 ground yaw=0
+# --- the yards: hens, goats, a llama, two hives ----------------------------------------------------------------------------
+push at 0 0 h=0
+call lg_box x=-14 y=7.15 z=-6 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-15 y=7.25 z=-6 w=2.12 h=0.1 d=0.05 al=frame yaw=-180 roll=0
+call lg_box x=-15 y=7.7 z=-6 w=2.12 h=0.1 d=0.05 al=frame yaw=-180 roll=0
+call lg_box x=-16 y=7.15 z=-6 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-17 y=7.25 z=-6 w=2.12 h=0.1 d=0.05 al=frame yaw=-180 roll=0
+call lg_box x=-17 y=7.7 z=-6 w=2.12 h=0.1 d=0.05 al=frame yaw=-180 roll=0
+call lg_box x=-18 y=7.15 z=-6 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-19 y=7.25 z=-6 w=2.12 h=0.1 d=0.05 al=frame yaw=-180 roll=0
+call lg_box x=-19 y=7.7 z=-6 w=2.12 h=0.1 d=0.05 al=frame yaw=-180 roll=0
+call lg_box x=-20 y=7.15 z=-6 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-21 y=7.25 z=-6 w=2.12 h=0.1 d=0.05 al=frame yaw=-180 roll=0
+call lg_box x=-21 y=7.7 z=-6 w=2.12 h=0.1 d=0.05 al=frame yaw=-180 roll=0
+call lg_box x=-22 y=7.15 z=-6 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-22 y=7.15 z=-6 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-22 y=7.25 z=-7 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
+call lg_box x=-22 y=7.7 z=-7 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
+call lg_box x=-22 y=7.15 z=-8 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-22 y=7.25 z=-9 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
+call lg_box x=-22 y=7.7 z=-9 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
+call lg_box x=-22 y=7.15 z=-10 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-22 y=7.25 z=-11 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
+call lg_box x=-22 y=7.7 z=-11 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
+call lg_box x=-22 y=7.15 z=-12 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-22 y=7.25 z=-13 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
+call lg_box x=-22 y=7.7 z=-13 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
+call lg_box x=-22 y=7.15 z=-14 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-22 y=7.25 z=-15 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
+call lg_box x=-22 y=7.7 z=-15 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
+call lg_box x=-22 y=7.15 z=-16 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-22 y=7.15 z=-16 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-20.95 y=7.25 z=-16 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
+call lg_box x=-20.95 y=7.7 z=-16 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
+call lg_box x=-19.9 y=7.15 z=-16 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-18.85 y=7.25 z=-16 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
+call lg_box x=-18.85 y=7.7 z=-16 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
+call lg_box x=-17.8 y=7.15 z=-16 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-16.75 y=7.25 z=-16 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
+call lg_box x=-16.75 y=7.7 z=-16 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
+call lg_box x=-15.7 y=7.15 z=-16 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-14.65 y=7.25 z=-16 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
+call lg_box x=-14.65 y=7.7 z=-16 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
+call lg_box x=-13.6 y=7.15 z=-16 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-12.55 y=7.25 z=-16 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
+call lg_box x=-12.55 y=7.7 z=-16 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
+call lg_box x=-11.5 y=7.15 z=-16 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-11.5 y=7.15 z=-16 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-11.5 y=7.25 z=-15.06 w=1.993 h=0.1 d=0.05 al=frame yaw=-90 roll=0.001
+call lg_box x=-11.5 y=7.7 z=-15.06 w=1.993 h=0.1 d=0.05 al=frame yaw=-90 roll=0.001
+call lg_box x=-11.5 y=7.15 z=-14.12 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-11.5 y=7.25 z=-13.18 w=1.993 h=0.1 d=0.05 al=frame yaw=-90 roll=-0.001
+call lg_box x=-11.5 y=7.7 z=-13.18 w=1.993 h=0.1 d=0.05 al=frame yaw=-90 roll=-0.001
+call lg_box x=-11.5 y=7.15 z=-12.24 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-11.5 y=7.25 z=-11.3 w=1.993 h=0.1 d=0.05 al=frame yaw=-90 roll=0
+call lg_box x=-11.5 y=7.7 z=-11.3 w=1.993 h=0.1 d=0.05 al=frame yaw=-90 roll=0
+call lg_box x=-11.5 y=7.15 z=-10.36 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-11.5 y=7.25 z=-9.42 w=1.993 h=0.1 d=0.05 al=frame yaw=-90 roll=0
+call lg_box x=-11.5 y=7.7 z=-9.42 w=1.993 h=0.1 d=0.05 al=frame yaw=-90 roll=0
+call lg_box x=-11.5 y=7.15 z=-8.48 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-11.5 y=7.25 z=-7.54 w=1.993 h=0.1 d=0.05 al=frame yaw=-90 roll=0
+call lg_box x=-11.5 y=7.7 z=-7.54 w=1.993 h=0.1 d=0.05 al=frame yaw=-90 roll=0
+call lg_box x=-11.5 y=7.15 z=-6.6 w=0.14 h=1.5 d=0.14 al=frame
+pop
+push at -19.6 -13.6 h=6.8 yaw=0
+call lg_box x=-1.2 y=0.15 z=-1 w=0.14 h=1.1 d=0.14 al=beamw
+call lg_box x=-1.2 y=0.15 z=1 w=0.14 h=1.1 d=0.14 al=beamw
+call lg_box x=1.2 y=0.15 z=-1 w=0.14 h=1.1 d=0.14 al=beamw
+call lg_box x=1.2 y=0.15 z=1 w=0.14 h=1.1 d=0.14 al=beamw
+call lg_box x=0 y=0.65 z=0 w=3 h=0.1 d=2.6 al=plank
+call lg_box x=0 y=1.3 z=1.15 w=2.8 h=1.2 d=0.1 al=ydoor
+call lg_box x=-1.35 y=1.3 z=0 w=0.1 h=1.2 d=2.4 al=ydoor
+call lg_box x=1.35 y=1.3 z=0 w=0.1 h=1.2 d=2.4 al=ydoor
+call lg_box x=-0.9 y=1.3 z=-1.15 w=1 h=1.2 d=0.1 al=ydoor
+call lg_box x=0.9 y=1.3 z=-1.15 w=1 h=1.2 d=0.1 al=ydoor
+call lg_box x=0 y=2.16 z=0.75 w=3.4 h=0.22 d=1.732 al=roof2 tilt=30
+call lg_box x=0 y=2.16 z=-0.75 w=3.4 h=0.22 d=1.732 al=roof2 tilt=-30
+call lg_box x=-1.4 y=1.969 z=0 w=0.24 h=0.139 d=2.136 al=gable
+call lg_box x=-1.4 y=2.108 z=0 w=0.24 h=0.139 d=1.656 al=gable
+call lg_box x=-1.4 y=2.246 z=0 w=0.24 h=0.139 d=1.176 al=gable
+call lg_box x=-1.4 y=2.385 z=0 w=0.24 h=0.139 d=0.696 al=gable
+call lg_box x=-1.4 y=2.524 z=0 w=0.24 h=0.139 d=0.216 al=gable
+call lg_box x=1.4 y=1.969 z=0 w=0.24 h=0.139 d=2.136 al=gable
+call lg_box x=1.4 y=2.108 z=0 w=0.24 h=0.139 d=1.656 al=gable
+call lg_box x=1.4 y=2.246 z=0 w=0.24 h=0.139 d=1.176 al=gable
+call lg_box x=1.4 y=2.385 z=0 w=0.24 h=0.139 d=0.696 al=gable
+call lg_box x=1.4 y=2.524 z=0 w=0.24 h=0.139 d=0.216 al=gable
+place Placeable_BirdsNest eggs at -0.8 0.4 y=0.7 yaw=0
+place Loot_ChestSmall eggbox at 1.1 -1.75 y=0 yaw=20
+pop
+loot eggbox Egg*4;Feather*3
+prop eggbox note.title=Today's eggs
+prop eggbox loot.refill=1
+place Creature_Chicken hens at -16 -10 ground yaw=0
+place Creature_Chicken hens at -18 -9 ground yaw=90
+place Creature_Chicken hens at -14.5 -12 ground yaw=200
+place Creature_Chicken hens at -17 -13 ground yaw=300
+push at 0 0 h=0
+call lg_disc x=-16.4 y=6.85 z=-8.6 d=1 t=0.12 al=trough tilt=0 yaw=0
+call lg_box x=-16.4 y=6.85 z=-8.6 w=0.8 h=0.1 d=0.8 al=trough
+prop trough obj.name=hen dish
+prop trough beh.use=Throw the corn
+prop trough if.use=signal|corn
+prop trough on.use=signal||henfed\nsound||event:/exploring/utopia/wood_putdown\nmessage||BOOK! Book book BOOK! They come from three sides at once, and the smallest one is first, because she never looks round. They have decided that you may stay.
+prop trough else.use=message||An empty dish, and four hens who look first at the dish and then at you. The corn is in the tin in the kitchen of the house.
+pop
+place Note_Sign hensign at -14.8 -5.2 ground yaw=180 sit
+push at 0 0 h=0
+call lg_box x=-30.5 y=6.35 z=-5 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-31.55 y=6.45 z=-5 w=2.226 h=0.1 d=0.05 al=frame yaw=-180 roll=0
+call lg_box x=-31.55 y=6.9 z=-5 w=2.226 h=0.1 d=0.05 al=frame yaw=-180 roll=0
+call lg_box x=-32.6 y=6.35 z=-5 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-33.65 y=6.45 z=-5 w=2.226 h=0.1 d=0.05 al=frame yaw=-180 roll=0
+call lg_box x=-33.65 y=6.9 z=-5 w=2.226 h=0.1 d=0.05 al=frame yaw=-180 roll=0
+call lg_box x=-34.7 y=6.35 z=-5 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-35.75 y=6.45 z=-5 w=2.226 h=0.1 d=0.05 al=frame yaw=-180 roll=0
+call lg_box x=-35.75 y=6.9 z=-5 w=2.226 h=0.1 d=0.05 al=frame yaw=-180 roll=0
+call lg_box x=-36.8 y=6.35 z=-5 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-37.85 y=6.45 z=-5 w=2.226 h=0.1 d=0.05 al=frame yaw=-180 roll=0
+call lg_box x=-37.85 y=6.9 z=-5 w=2.226 h=0.1 d=0.05 al=frame yaw=-180 roll=0
+call lg_box x=-38.9 y=6.35 z=-5 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-39.95 y=6.45 z=-5 w=2.226 h=0.1 d=0.05 al=frame yaw=-180 roll=0
+call lg_box x=-39.95 y=6.9 z=-5 w=2.226 h=0.1 d=0.05 al=frame yaw=-180 roll=0
+call lg_box x=-41 y=6.35 z=-5 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-41 y=6.35 z=-5 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-41 y=6.45 z=-6 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
+call lg_box x=-41 y=6.9 z=-6 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
+call lg_box x=-41 y=6.35 z=-7 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-41 y=6.45 z=-8 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
+call lg_box x=-41 y=6.9 z=-8 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
+call lg_box x=-41 y=6.35 z=-9 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-41 y=6.45 z=-10 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
+call lg_box x=-41 y=6.9 z=-10 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
+call lg_box x=-41 y=6.35 z=-11 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-41 y=6.45 z=-12 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
+call lg_box x=-41 y=6.9 z=-12 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
+call lg_box x=-41 y=6.35 z=-13 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-41 y=6.45 z=-14 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
+call lg_box x=-41 y=6.9 z=-14 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
+call lg_box x=-41 y=6.35 z=-15 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-41 y=6.35 z=-15 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-39.95 y=6.45 z=-15 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
+call lg_box x=-39.95 y=6.9 z=-15 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
+call lg_box x=-38.9 y=6.35 z=-15 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-37.85 y=6.45 z=-15 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
+call lg_box x=-37.85 y=6.9 z=-15 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
+call lg_box x=-36.8 y=6.35 z=-15 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-35.75 y=6.45 z=-15 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
+call lg_box x=-35.75 y=6.9 z=-15 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
+call lg_box x=-34.7 y=6.35 z=-15 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-33.65 y=6.45 z=-15 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
+call lg_box x=-33.65 y=6.9 z=-15 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
+call lg_box x=-32.6 y=6.35 z=-15 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-31.55 y=6.45 z=-15 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
+call lg_box x=-31.55 y=6.9 z=-15 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
+call lg_box x=-30.5 y=6.35 z=-15 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-30.5 y=6.35 z=-15 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-30.5 y=6.55 z=-14.125 w=1.867 h=0.1 d=0.05 al=frame yaw=-90 roll=6.52
+call lg_box x=-30.5 y=7 z=-14.125 w=1.867 h=0.1 d=0.05 al=frame yaw=-90 roll=6.52
+call lg_box x=-30.5 y=6.55 z=-13.25 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-30.5 y=6.6 z=-12.375 w=1.858 h=0.1 d=0.05 al=frame yaw=-90 roll=-3.269
+call lg_box x=-30.5 y=7.05 z=-12.375 w=1.858 h=0.1 d=0.05 al=frame yaw=-90 roll=-3.269
+call lg_box x=-30.5 y=6.45 z=-11.5 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-30.5 y=6.55 z=-10.625 w=1.855 h=0.1 d=0.05 al=frame yaw=-90 roll=-0.002
+call lg_box x=-30.5 y=7 z=-10.625 w=1.855 h=0.1 d=0.05 al=frame yaw=-90 roll=-0.002
+call lg_box x=-30.5 y=6.45 z=-9.75 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-30.5 y=6.565 z=-8.875 w=1.855 h=0.1 d=0.05 al=frame yaw=-90 roll=0.958
+call lg_box x=-30.5 y=7.015 z=-8.875 w=1.855 h=0.1 d=0.05 al=frame yaw=-90 roll=0.958
+call lg_box x=-30.5 y=6.479 z=-8 w=0.14 h=1.5 d=0.14 al=frame
+pop
+place Creature_Goat goats at -35 -9 ground yaw=0
+place Creature_Goat goats at -38 -12 ground yaw=90
+place Creature_Llama llama at -33 -13 ground yaw=0
+place Loot_Barrel - at -39.6 -6.4 ground yaw=0 sit
+place Loot_Chest goatbox at -32.5 -6.2 ground yaw=200 sit
+loot goatbox Wool*3;Leather*2;Placeable_Figurine_Goat*1
+prop goatbox note.title=Shears, and what they are for
+prop goatbox loot.refill=3
+place Placeable_BeeHive hive at 36 -7 ground yaw=200 sit
+place Placeable_BeeHive hive at 39 -9.5 ground yaw=240 sit
+prop hive obj.name=hive
+prop hive beh.use=Listen
+prop hive on.use=message||A whole house full of somebody. They are humming the song about Mrs. Buttons, or it is a coincidence.
+place Loot_ChestSmall honeybox at 34.2 -9.6 ground yaw=60 sit
+loot honeybox HoneyComb*2
+prop honeybox note.title=Two combs a day, and no more
+prop honeybox loot.refill=1
+scatter "Pickup_Landmark_Flower_Yellow" 6 at 37 -8 r=9 seed=14 free=1
+scatter "Pickup_Landmark_Flower_White" 5 at 30 -2 r=9 seed=15 free=1
+# --- the trading post under the awning -------------------------------------------------------------------------------------
+store - at 18 -36 ground yaw=215
+vending - at 11.5 -35.5 ground yaw=180
+push at 0 0 h=0
+call lg_box x=10 y=3.85 z=-41 w=0.24 h=4.1 d=0.24 al=beamw
+call lg_box x=10 y=3.85 z=-33.6 w=0.24 h=4.1 d=0.24 al=beamw
+call lg_box x=20 y=3.85 z=-41 w=0.24 h=4.1 d=0.24 al=beamw
+call lg_box x=20 y=3.85 z=-33.6 w=0.24 h=4.1 d=0.24 al=beamw
+call lg_box x=10.52 y=5.95 z=-37.3 w=2.24 h=0.1 d=8.8 al=awn1
+call lg_box x=12.76 y=5.95 z=-37.3 w=2.24 h=0.1 d=8.8 al=awn2
+call lg_box x=15 y=5.95 z=-37.3 w=2.24 h=0.1 d=8.8 al=awn1
+call lg_box x=17.24 y=5.95 z=-37.3 w=2.24 h=0.1 d=8.8 al=awn2
+call lg_box x=19.48 y=5.95 z=-37.3 w=2.24 h=0.1 d=8.8 al=awn1
+place Story_Light lm_jetty at 15 -37.5 ground yaw=0
+pop
+place Note_Board postboard at 13.6 -35 ground yaw=180 sit
+place Loot_Crate rcpost at 9.8 -35 ground yaw=30 sit
+place Loot_Barrel - at 21 -38 ground yaw=0 sit
+place Loot_Barrel - at 21.6 -36.8 ground yaw=40 sit
+# --- small things to find --------------------------------------------------------------------------------------------------
+place Placeable_Bed_Hammock hammock at -27 -30 ground yaw=60 sit
+prop hammock beh.use=Lie down for a moment
+prop hammock on.use=heal\nmessage||You look at the sky for a while. Nothing is written on it.
+place Bench_01 topbench at -9 47 ground yaw=215 sit
+prop topbench obj.name=top bench
+prop topbench beh.use=Sit down
+prop topbench on.use=message||From here you can see the house from behind, and the jetty, and the sea, and far out a small green hill with one tree. If you listen well: a sheep bell. No. A ship's bell.
+push at 0 0 h=0
+place Zone_Trigger hilltop at -9 46 y=19.5 yaw=0
+prop hilltop obj.name=hilltop
+prop hilltop zone.id=hilltop
+prop hilltop zone.radius=3
+call lg_box x=0 y=18.55 z=51.65 w=1.2 h=0.7 d=0.5 al=stone
+pop
+push at 0 51.38 h=18.8 yaw=0
+call lg_ch_9 x=-0.234 y=0 z=0 c=0.06 d=0.05 al=chalkb
+call lg_ch_9 x=0.054 y=0 z=0 c=0.06 d=0.05 al=chalkb
+pop
+push at 0 51.92 h=18.8 yaw=180
+call lg_ch_1 x=-0.378 y=0 z=0 c=0.06 d=0.05 al=chalkb
+call lg_ch_0 x=-0.09 y=0 z=0 c=0.06 d=0.05 al=chalkb
+call lg_ch_0 x=0.198 y=0 z=0 c=0.06 d=0.05 al=chalkb
+pop
+# --- the long table on the lawn --------------------------------------------------------------------------------------------
+push at 19 -11 h=6.8 yaw=0
+call lg_box x=0 y=0.74 z=0 w=11.9 h=0.08 d=1.24 al=plank
+call lg_box x=0 y=0.788 z=0 w=11.6 h=0.015 d=1 al=cloth
+call lg_box x=-5.4 y=0.1 z=-0.45 w=0.14 h=1.2 d=0.14 al=beamw
+call lg_box x=-5.4 y=0.1 z=0.45 w=0.14 h=1.2 d=0.14 al=beamw
+call lg_box x=0 y=0.1 z=-0.45 w=0.14 h=1.2 d=0.14 al=beamw
+call lg_box x=0 y=0.1 z=0.45 w=0.14 h=1.2 d=0.14 al=beamw
+call lg_box x=5.4 y=0.1 z=-0.45 w=0.14 h=1.2 d=0.14 al=beamw
+call lg_box x=5.4 y=0.1 z=0.45 w=0.14 h=1.2 d=0.14 al=beamw
+place Regular_Chair - at -5.1 -1.15 y=0 yaw=270
+place Plate_01 - at -5.1 -0.414 y=0.795 yaw=0
+place Placeable_Mug - at -4.8 -0.345 y=0.795 yaw=0
+place Dinnerchair_01 - at -5.1 1.15 y=0 yaw=0
+place Plate_01 - at -5.1 0.414 y=0.795 yaw=0
+place Bowl_02 - at -4.8 0.345 y=0.795 yaw=0
+place Dinnerchair_01 - at -3.4 -1.15 y=0 yaw=180
+place Plate_01 - at -3.4 -0.414 y=0.795 yaw=0
+place Bowl_02 - at -3.1 -0.345 y=0.795 yaw=40
+place Chair_01 - at -3.4 1.15 y=0 yaw=0
+place Plate_01 - at -3.4 0.414 y=0.795 yaw=0
+place Placeable_Mug - at -3.1 0.345 y=0.795 yaw=40
+place Chair_01 - at -1.7 -1.15 y=0 yaw=180
+place Plate_01 - at -1.7 -0.414 y=0.795 yaw=0
+place Placeable_Mug - at -1.4 -0.345 y=0.795 yaw=80
+place Regular_Chair - at -1.7 1.15 y=0 yaw=90
+place Plate_01 - at -1.7 0.414 y=0.795 yaw=0
+place Bowl_02 - at -1.4 0.345 y=0.795 yaw=80
+place Regular_Chair mychair at 0 -1.15 y=0 yaw=270
+place Plate_01 - at 0 -0.414 y=0.795 yaw=0
+place Bowl_02 - at 0.3 -0.345 y=0.795 yaw=120
+place Dinnerchair_01 - at 0 1.15 y=0 yaw=0
+place Plate_01 - at 0 0.414 y=0.795 yaw=0
+place Placeable_Mug - at 0.3 0.345 y=0.795 yaw=120
+place Dinnerchair_01 - at 1.7 -1.15 y=0 yaw=180
+place Plate_01 - at 1.7 -0.414 y=0.795 yaw=0
+place Placeable_Mug - at 2 -0.345 y=0.795 yaw=160
+place Chair_01 - at 1.7 1.15 y=0 yaw=0
+place Plate_01 - at 1.7 0.414 y=0.795 yaw=0
+place Bowl_02 - at 2 0.345 y=0.795 yaw=160
+place Chair_01 - at 3.4 -1.15 y=0 yaw=180
+place Plate_01 - at 3.4 -0.414 y=0.795 yaw=0
+place Bowl_02 - at 3.7 -0.345 y=0.795 yaw=200
+place Regular_Chair - at 3.4 1.15 y=0 yaw=90
+place Plate_01 - at 3.4 0.414 y=0.795 yaw=0
+place Placeable_Mug - at 3.7 0.345 y=0.795 yaw=200
+place Regular_Chair - at 5.1 -1.15 y=0 yaw=270
+place Plate_01 - at 5.1 -0.414 y=0.795 yaw=0
+place Placeable_Mug - at 5.4 -0.345 y=0.795 yaw=240
+place Dinnerchair_01 - at 5.1 1.15 y=0 yaw=0
+place Plate_01 - at 5.1 0.414 y=0.795 yaw=0
+place Bowl_02 - at 5.4 0.345 y=0.795 yaw=240
+place Armchair_01 - at -6.95 0 y=0 yaw=270
+place "VG_DecorationPrefabBase_Stool Variant" - at 6.75 0 y=0 yaw=270
+prop mychair obj.name=the empty chair
+prop mychair beh.use=Sit down
+prop mychair on.use=message||It fits. There is a little blue cup painted on the back of it, and it has been painted for a long time.
+place Candle_02 - at -3.4 0 y=0.795 yaw=0
+place Candle_02 - at 0.5 0 y=0.795 yaw=0
+place Candle_02 - at 4.2 0 y=0.795 yaw=0
+call lg_disc x=-1.2 y=0.805 z=0 d=0.3 t=0.02 al=saucer14 tilt=0 yaw=0
+prop saucer14 obj.name=the saucer
+prop saucer14 beh.use=Put the jam here
+prop saucer14 if.use=signal|jam
+prop saucer14 on.use=signal||jamdown\nshow|the jam on the table\nhide|the saucer\nsound||event:/exploring/utopia/wood_putdown\nmessage||There. One jar, on a table with fourteen chairs. It looks a little silly. It looks as if somebody were going to come.
+prop saucer14 else.use=message||A saucer with a ring on it, as large as the bottom of a jar. In the hill behind the house there is a store room, and the good jam stands right at the back.
+call lg_box x=-1.2 y=0.815 z=0 w=0.32 h=0.03 d=0.32 al=saucer14
+call lg_disc x=-1.2 y=0.91 z=0 d=0.16 t=0.2 al=jamtab tilt=0 yaw=0
+call lg_disc x=-1.2 y=1.025 z=0 d=0.17 t=0.03 al=jamtab2 tilt=0 yaw=0
+prop jamtab obj.name=the jam on the table
+prop jamtab beh.hidden=1
+prop jamtab2 obj.name=the jam on the table
+prop jamtab2 beh.hidden=1
+call lg_disc x=1.9 y=0.86 z=0 d=0.5 t=0.13 al=cake tilt=0 yaw=0
+call lg_disc x=1.9 y=0.95 z=0 d=0.5 t=0.05 al=icing tilt=0 yaw=0
+call lg_disc x=1.9 y=1 z=0 d=0.28 t=0.06 al=cake tilt=0 yaw=0
+call lg_box x=1.9 y=1.08 z=0 w=0.03 h=0.1 d=0.03 al=icing
+call lg_box x=-4.4 y=0.86 z=0.05 w=0.4 h=0.12 d=0.2 al=bread
+call lg_box x=3.1 y=0.86 z=-0.05 w=0.4 h=0.12 d=0.2 al=bread
+call lg_disc x=-2.5 y=0.87 z=0 d=0.34 t=0.16 al=soup14 tilt=0 yaw=0
+call lg_box x=-2.5 y=0.915 z=0 w=0.5 h=0.03 d=0.04 al=soup14
+prop cake obj.name=the food
+prop cake beh.hidden=1
+prop icing obj.name=the food
+prop icing beh.hidden=1
+prop bread obj.name=the food
+prop bread beh.hidden=1
+prop soup14 obj.name=the food
+prop soup14 beh.hidden=1
+call lg_box x=-7.8 y=1.6 z=-3.1 w=0.16 h=4.2 d=0.16 al=frame
+call lg_box x=-7.8 y=1.6 z=3.1 w=0.16 h=4.2 d=0.16 al=frame
+call lg_box x=7.8 y=1.6 z=-3.1 w=0.16 h=4.2 d=0.16 al=frame
+call lg_box x=7.8 y=1.6 z=3.1 w=0.16 h=4.2 d=0.16 al=frame
+call lg_box x=-3.9 y=3.375 z=-3.1 w=7.813 h=0.035 d=0.05 al=mrope2 yaw=0 roll=-3.302
+call lg_box x=3.9 y=3.375 z=-3.1 w=7.813 h=0.035 d=0.05 al=mrope2 yaw=0 roll=3.302
+call lg_disc x=-5.2 y=3.25 z=-3.1 d=0.24 t=0.28 al=plamp2 tilt=0 yaw=0
+place Story_Light lm_feast at -5.2 -3.1 y=3 yaw=0
+call lg_disc x=-2.6 y=3.1 z=-3.1 d=0.24 t=0.28 al=plamp1 tilt=0 yaw=0
+place Story_Light lm_feast at -2.6 -3.1 y=2.85 yaw=0
+call lg_disc x=0 y=2.95 z=-3.1 d=0.24 t=0.28 al=plamp0 tilt=0 yaw=0
+place Story_Light lm_feast at 0 -3.1 y=2.7 yaw=0
+call lg_disc x=2.6 y=3.1 z=-3.1 d=0.24 t=0.28 al=plamp2 tilt=0 yaw=0
+place Story_Light lm_feast at 2.6 -3.1 y=2.85 yaw=0
+call lg_disc x=5.2 y=3.25 z=-3.1 d=0.24 t=0.28 al=plamp1 tilt=0 yaw=0
+place Story_Light lm_feast at 5.2 -3.1 y=3 yaw=0
+call lg_box x=-3.9 y=3.375 z=3.1 w=7.813 h=0.035 d=0.05 al=mrope2 yaw=0 roll=-3.302
+call lg_box x=3.9 y=3.375 z=3.1 w=7.813 h=0.035 d=0.05 al=mrope2 yaw=0 roll=3.302
+call lg_disc x=-5.2 y=3.25 z=3.1 d=0.24 t=0.28 al=plamp2 tilt=0 yaw=0
+place Story_Light lm_feast at -5.2 3.1 y=3 yaw=0
+call lg_disc x=-2.6 y=3.1 z=3.1 d=0.24 t=0.28 al=plamp1 tilt=0 yaw=0
+place Story_Light lm_feast at -2.6 3.1 y=2.85 yaw=0
+call lg_disc x=0 y=2.95 z=3.1 d=0.24 t=0.28 al=plamp0 tilt=0 yaw=0
+place Story_Light lm_feast at 0 3.1 y=2.7 yaw=0
+call lg_disc x=2.6 y=3.1 z=3.1 d=0.24 t=0.28 al=plamp2 tilt=0 yaw=0
+place Story_Light lm_feast at 2.6 3.1 y=2.85 yaw=0
+call lg_disc x=5.2 y=3.25 z=3.1 d=0.24 t=0.28 al=plamp1 tilt=0 yaw=0
+place Story_Light lm_feast at 5.2 3.1 y=3 yaw=0
+prop lm_feast light.bare=1
+place Placeable_CookingPot - at 8.9 -2.4 y=0 yaw=180
+place Zone_Trigger supper at 0 -1.9 y=1 yaw=0
+prop supper obj.name=supper
+prop supper zone.id=supper
+prop supper zone.radius=2.6
+prop supper if.enter=signal|lamplit
+prop supper on.enter=message||One chair is empty, and nobody has put a coat on it.
+place Zone_Atmosphere dusk at 0 0 y=1 yaw=0
+prop dusk obj.name=evening
+prop dusk beh.hidden=1
+prop dusk atmo.particles=fireflies
+prop dusk zone.radius=24
+prop dusk atmo.fog=#ffcf8a
+prop dusk atmo.fogAmount=0.12
+place Story_Islander g_quill at -6.95 0 y=0 yaw=90
+prop g_quill obj.name=Barnaby Quill
+prop g_quill islander.character=Rouhi
+prop g_quill islander.pose=sit
+prop g_quill beh.hidden=1
+prop g_quill talk.text="Sit, sit. No, not THERE, that one is yours." He has a paper crown on, and it has slipped down over one ear.\n---\n"I have counted the chairs three times. It is a stupid habit. There are sixteen, and I got to sixteen, and then I had nothing more to do, so I sat down."\n> Is the game over?\n> Did you bake the cake?
+prop g_quill on.choice1=message||"GAME?" says Quill. "This is supper." He looks at the board through the window all the same, to see where you have put the pawn. Then he laughs so much that the crown falls into the soup.
+prop g_quill on.choice2=message||"A LITTLE cake," says Quill. "Hedda measured it."
+place Story_Islander g_wren at 1.7 -1.15 y=0 yaw=0
+prop g_wren obj.name=Wren
+prop g_wren islander.character=Maya
+prop g_wren islander.pose=sit
+prop g_wren beh.hidden=1
+prop g_wren talk.text=Wren has moved her chair a little, so that there is room for your elbow. "You found the jam," she says.\n---\n"I had thought of something clever for this one. Doors, and a light that went out. I had drawn it all. And then I thought: they have only ever seen us when we wanted something from them."\n---\n"So I rubbed it out. There is nothing to find here. You can stay as long as you like, and you can go when you like, and nobody knocks."\n> And if I come back?\n> Will there be a fifteenth?
+prop g_wren on.choice1=message||"Then the door is open," says Wren. "It hasn't got a lock. Did you see? I left it out."
+prop g_wren on.choice2=message||She takes a piece of yellow chalk from her pocket, looks at it, and puts it back. She says nothing at all. But on the edge of the tablecloth, where your plate was, sits a small bird. Wings up.
+place Story_Islander g_gus at 0 1.15 y=0 yaw=180
+prop g_gus obj.name=Gus Harrow
+prop g_gus islander.character=Shogo
+prop g_gus islander.pose=sit
+prop g_gus beh.hidden=1
+prop g_gus talk.text="I sit in the middle," says Gus. "I have always sat at the end, so I could leave. Ione moved my plate while I was looking at the goats."\n---\n"It is not so bad. You get the bread from both sides."\n> Can you hear anything?
+prop g_gus on.choice1=message||Gus listens. One hears cups, and Florian, and the hens. "No," he says after a while. "Isn't that something. No."
+place Story_Islander g_ione at -1.7 1.15 y=0 yaw=180
+prop g_ione obj.name=Ione Fairweather
+prop g_ione islander.character=Tala
+prop g_ione islander.pose=sit
+prop g_ione beh.hidden=1
+prop g_ione talk.text=She has put a small label at every plate. Yours says: GUEST. The word is crossed out, and under it is written: NOT A GUEST.\n---\n"I was in doubt," says Ione. "I have asked the others, and it was unanimous."\n> What does Quill's say?
+prop g_ione on.choice1=message||"CAPTAIN," says Ione. "It was the only thing he wanted."
+place Story_Islander g_hedda at 3.4 1.15 y=0 yaw=180
+prop g_hedda obj.name=Hedda Marsh
+prop g_hedda islander.character=Elaine
+prop g_hedda islander.pose=sit
+prop g_hedda beh.hidden=1
+prop g_hedda talk.text="The upper hinge on the pantry," says Hedda. "I heard it all the way from the jetty. It is done now."\n---\n"I haven't come to work. I have only brought the oil can."\n> Sit down, Hedda
+prop g_hedda on.choice1=message||"I AM sitting," says Hedda, rather surprised. She looks down to make sure.
+place Story_Islander g_posy at -5.1 -1.15 y=0 yaw=0
+prop g_posy obj.name=Posy Dray
+prop g_posy islander.character=Maya
+prop g_posy islander.pose=sit
+prop g_posy beh.hidden=1
+prop g_posy talk.text="Hello. Hello. The second one is from Pim, he is fishing. He says that one doesn't come to supper with only two arms as long."\n---\n"We have brought the lemonade. It is under the table. Do NOT shake it."\n> Was this always two-for-one?
+prop g_posy on.choice1=message||"Everything is," says Posy. "Look round the table. You came by yourself, didn't you?"
+place Story_Islander g_florian at -3.4 -1.15 y=0 yaw=0
+prop g_florian obj.name=Florian Pip
+prop g_florian islander.character=Johnny
+prop g_florian islander.pose=sit
+prop g_florian beh.hidden=1
+prop g_florian talk.text="I am to say a few words," whispers Florian. "Ottoline says so. I have learned them. I have learned everybody else's as well, in case somebody gets ill."\n---\nHe stands up. He sits down. "Thank you," he says. "That was it. Was it too long?"\n> It was perfect
+prop g_florian on.choice1=message||He goes as red as the curtain. "Somebody clapped on Thursday, too," he says.
+place Story_Islander g_sanna at -5.1 1.15 y=0 yaw=180
+prop g_sanna obj.name=Sanna
+prop g_sanna islander.character=Tala
+prop g_sanna islander.pose=sit
+prop g_sanna beh.hidden=1
+prop g_sanna talk.text="It is the SECOND OF FEBRUARY," says Sanna, "or the third, I have lost count. I have LOST COUNT! Piet, I have lost count!"\n---\n"There is post for you. It says only YOURS on it, and it is a house."\n> Did the letter get an ending?
+prop g_sanna on.choice1=message||"No," says Sanna happily. "He keeps on answering."
+place Story_Islander g_piet at -3.4 1.15 y=0 yaw=180
+prop g_piet obj.name=Piet
+prop g_piet islander.character=Shogo
+prop g_piet islander.pose=sit
+prop g_piet beh.hidden=1
+prop g_piet talk.text="Nice lamps," says Piet, and looks up at the string. "Who lit them?" He looks at you. "One at a time, or all at once?"\n---\n"All at once. Well, well. You can do that when you are young."\n> And the light in the tower?
+prop g_piet on.choice1=message||"It burns by itself tonight," says Piet. "I told it where I was going."
+place Story_Islander g_oddny at 5.1 1.15 y=0 yaw=180
+prop g_oddny obj.name=Oddny
+prop g_oddny islander.character=Elaine
+prop g_oddny islander.pose=sit
+prop g_oddny beh.hidden=1
+prop g_oddny talk.text="Flour from Monday, water from Tuesday," says Oddny, "and it has been standing in the cold till Wednesday. You can't MAKE a bread like that in one day. I have tried. Goodness, how I have tried."\n> May I have a piece?
+prop g_oddny on.choice1=message||She gives you the end piece. "The end is the best," says Oddny. "I never used to get to it."
+place Story_Islander g_ottoline at 5.1 -1.15 y=0 yaw=0
+prop g_ottoline obj.name=Ottoline Vane
+prop g_ottoline islander.character=Elaine
+prop g_ottoline islander.pose=sit
+prop g_ottoline beh.hidden=1
+prop g_ottoline talk.text="I have played queens in front of fewer people," says Ottoline. "And with a worse orchestra." She means the hens.\n---\n"It is a small part, yours, this evening. One sits, one eats, one is pleased. You would be amazed how few can do it."\n> How am I doing?
+prop g_ottoline on.choice1=message||"Believable," says Ottoline. From her it is a great deal.
+place Story_Islander g_agnes at 3.4 -1.15 y=0 yaw=0
+prop g_agnes obj.name=Agnes Fairlie
+prop g_agnes islander.character=Elaine
+prop g_agnes islander.pose=sit
+prop g_agnes beh.hidden=1
+prop g_agnes talk.text=She sits very straight, and has got a hat on, and nobody has said anything about it. "Fairlie," she says. "I am the aunt."\n---\n"I sent them back. Twenty letters. I thought that if a child has been in the sea, then one should keep the sea away from her. It seemed so simple." She moves her spoon a little. "She wrote to ask if I would come. I read that one."\n> I am glad that you came\n> Wren looks well
+prop g_agnes on.choice1=message||"The soup is too hot," says Agnes Fairlie, and blows her nose for rather a long time.
+prop g_agnes on.choice2=message||"She TALKS," says Agnes Fairlie, quite low. "Did you know that she can talk like that? I had no idea."
+pop
+place Story_Islander g_alph at 26.6 -15.2 ground yaw=315
+prop g_alph obj.name=Alphonse Bisque
+prop g_alph islander.character=Rouhi
+prop g_alph islander.pose=stand
+prop g_alph beh.hidden=1
+prop g_alph talk.text="Soup for sixteen!" says Alphonse. "I have cooked for four hundred and for eight, and I tell you: sixteen is the RIGHT number. It is as many as can hear each other."\n---\n"It has got everything in it. Their lemonade, too. Don't say it to anybody. It is the lemonade that does it."\n> Nobody has stolen any of it?
+prop g_alph on.choice1=message||He counts the bowls. He counts them again. "There is one too few," says Alphonse Bisque, and looks, very slowly, at Quill.
+place Story_Islander g_marv at 12.2 -15.4 ground yaw=30
+prop g_marv obj.name=The Great Marvello
+prop g_marv islander.character=Johnny
+prop g_marv islander.pose=stand
+prop g_marv beh.hidden=1
+prop g_marv talk.text="Behold!" says the Great Marvello, and pulls the cloth over an empty plate. He takes it away. The plate is empty.\n---\n"It is a new trick," he says. "Nothing disappears. I have worked on it since the fourteenth of January."\n> Do it again
+prop g_marv on.choice1=message||He does it again. Nothing disappears. After a while you notice that everybody at the table has gone quiet, and is watching, and that this is the best trick you have ever seen.
+push at 0 0 h=0
+place Story_Islander g_marit at -1.4 -74.6 y=0.7 yaw=180
+prop g_marit obj.name=Marit
+prop g_marit islander.character=Elaine
+prop g_marit islander.pose=sit
+prop g_marit beh.hidden=1
+prop g_marit talk.text="I'll come up in a bit," says Marit. "I only want to see that she settles down." She nods out over the water. Something large lets out its breath, out there in the dark.\n---\n"Forty years I have said Again to that child. Do you know what she said when she sent for me? She said: you don't have to bring anything."\n> What did you bring?
+prop g_marit on.choice1=message||"A fish," says Marit. "One isn't a savage."
+place Story_Islander g_pim at 1.5 -73.2 y=0.7 yaw=90
+prop g_pim obj.name=Pim Dray
+prop g_pim islander.character=Johnny
+prop g_pim islander.pose=fish
+prop g_pim beh.hidden=1
+prop g_pim talk.text="Hello. The other one is sitting up at the table." He has no bait on. He has not got a hook on either.\n---\n"If I catch something I have to come up and eat it. So I just hold the line. It is a nice evening to hold something."\n> The soup is getting cold
+prop g_pim on.choice1=message||"Two minutes," says Pim. "That's one each."
+pop
+# --- the lamp in the window, and what comes of it --------------------------------------------------------------------------
+push at 0 15 h=9 yaw=0
+pop
+prop winlamp obj.name=the lamp in the window
+prop winlamp beh.use=Light the lamp
+prop winlamp if.use=quest|6
+prop winlamp on.use=signal||lamplit\nlight|group:window|on\nlight|group:feast|on\nshow|evening\nshow|the boats\nshow|the food\nshow|Barnaby Quill\nshow|Wren\nshow|Gus Harrow\nshow|Ione Fairweather\nshow|Hedda Marsh\nshow|Posy Dray\nshow|Florian Pip\nshow|Sanna\nshow|Piet\nshow|Oddny\nshow|Ottoline Vane\nshow|Agnes Fairlie\nshow|Alphonse Bisque\nshow|The Great Marvello\nshow|Marit\nshow|Pim Dray\nweather|calm|30\nsound||event:/crafting/horns/viking\nflythrough|comehome|500|once\nmessage||It takes a moment before it burns steadily. Then there is an answer from the sea: one light. And one more. And then it is as if somebody had shaken them out of a box.
+prop winlamp else.use=message||It is filled, and the wick is trimmed. But one does not put a light in the window before the table is laid and one has sat down for a moment.
+place Camera_Point ch0 at 14 -96 h=7
+prop ch0 cam.path=comehome
+prop ch0 cam.order=0
+prop ch0 cam.speed=7
+prop ch0 cam.look=the empty chair
+place Camera_Point ch1 at 9 -78 h=6.5
+prop ch1 cam.path=comehome
+prop ch1 cam.order=1
+prop ch1 cam.speed=7
+prop ch1 cam.look=the empty chair
+place Camera_Point ch2 at 5 -58 h=7
+prop ch2 cam.path=comehome
+prop ch2 cam.order=2
+prop ch2 cam.speed=7
+prop ch2 cam.look=the empty chair
+place Camera_Point ch3 at 7 -40 h=9
+prop ch3 cam.path=comehome
+prop ch3 cam.order=3
+prop ch3 cam.speed=7
+prop ch3 cam.look=the empty chair
+place Camera_Point ch4 at 11 -27 h=11
+prop ch4 cam.path=comehome
+prop ch4 cam.order=4
+prop ch4 cam.speed=7
+prop ch4 cam.look=the empty chair
+place Camera_Point ch5 at 16 -21 h=10.6
+prop ch5 cam.path=comehome
+prop ch5 cam.order=5
+prop ch5 cam.speed=7
+prop ch5 cam.look=the empty chair
+# --- loot and plants -------------------------------------------------------------------------------------------------------
+loot pantry Raw_Potato*4;Raw_Beet*4;Egg*2;Strawberry*3
+prop pantry note.title=The Pantry
+loot mychest HealingSalve_Good*2;Placeable_Rug_Door*1
+prop mychest note.title=At the Foot of the Bed
+prop mychest loot.refill=0
+loot rcjet SharkBait*2;FishingBait_Simple*4;Rope*4;Plastic*6 pick=3
+prop rcjet note.title=Crate on the Jetty
+loot rcwork Plank*8;Nail*8;Scrap*4;Bolt*2;Hinge*2 pick=3
+prop rcwork note.title=Crate in the Workshop
+loot rcpost TradeToken*1;Glass*3;Plastic*6;Rope*4 pick=3
+prop rcpost note.title=Crate by the Awning
+call ar_plants_hill x=-30 z=-30 r=10 seed=1401
+call ar_plants_hill x=30 z=-28 r=10 seed=1402
+call ar_plants_hill x=40 z=6 r=8 seed=1403
+call ar_plants_hill x=-42 z=4 r=8 seed=1404
+call ar_plants_hill x=9 z=44 r=4 seed=1405
+call ar_plants_hill x=-13 z=38 r=4.5 seed=1406
+scatter Pickup_Landmark_Flower_Red 6 at 8 -1 r=5 seed=1420 free=1
+scatter Pickup_Landmark_Flower_White 6 at -8 -1 r=5 seed=1421 free=1
+scatter Pickup_Landmark_Flower_Yellow 8 at 0 50 r=6 seed=1422 free=1
+scatter Pickup_Landmark_Flower_Blue 8 at 14 30 r=8 seed=1423 free=1
+scatter Pickup_Landmark_Flower_Red 8 at -14 32 r=8 seed=1424 free=1
+scatter Pickup_Landmark_Flower_White 6 at -6 -30 r=6 seed=1425 free=1
+scatter Pickup_Landmark_Flower_Yellow 6 at 7 -27 r=6 seed=1426 free=1
+place BirchTree_Big2_LodGroup - at 12 36 ground yaw=0
+place PineTree_Big2_LodGroup - at -13 38 ground yaw=60
+place PineTree_Big2_LodGroup - at -34 30 ground yaw=120
+place BirchTree_Big2_LodGroup - at 40 16 ground yaw=200
+place PineTree_Big2_LodGroup - at -44 -4 ground yaw=20
+clear at 30 -33 r=6 all
+scatter Treasure_Buried 1 at 30 -33 r=3 seed=1440 free=1 as=treasureQ
+prop treasureQ treasure.kind=0
+prop treasureQ treasure.loot=TitaniumOre*3;TradeToken*2;Placeable_Figurine_Chicken*1
+scatter Loot_SunkenBarrel 5 at 0 0 r=120 seed=1441 wet deep=10 free=1 as=seabarrel
+loot seabarrel TitaniumOre*1;Scrap*4
+prop seabarrel note.title=Sunken barrel
+prop seabarrel loot.refill=3
+call sk_reef x=-30 z=-78 r=14 seed=1442
+call sk_reef x=34 z=-76 r=14 seed=1443
+call shallows x=0 z=0 r=70 deep=11 n=4 seed=1444
+place Creature_Dolphin - at 60 -70 h=-2.5
+place Creature_Turtle - at -34 -82 h=-2.5
+place Creature_Turtle - at 38 -80 h=-2.5
+place Creature_Stingray - at -70 -30 h=-2.5
+clear at -12 50 r=1
+call nest x=-12 z=50 al=wnest14 items=Feather*5;TradeToken*1 msg="A nest beside the bench, and it is not afraid of the bench. Nobody who sits there ever shouts."
+# --- notes, and not one of them from Wren ----------------------------------------------------------------------------------
+note ropesign To the Jetty | For when you can't be bothered with the path.\n\nHook on, and let go over the planks. I am seventy-eight and I do it twice a day.\nB. Q.
+note pcard A Card from B. Quill | There is a parcel on the floor. It is everything that I left lying about on nine islands, and you picked it up.\n\nI don't need it on the big board any more. One only needs a thing like that until one has said it.\n\nThere are fourteen places on the shelf. I made them fourteen. The last one is empty, and that is not a mistake.\nB. Q.
+note jamsign The Store | Take what you need. It fills up again. Don't ask how, it is Hedda.\n\nThe GOOD jam is the jar in the middle, at the back. It is for when there are people.\nB. Q.
+note landsign14 Welcome | MIND THE THIRD PLANK.\n\nOtherwise there is nothing here that you have to mind.\nB. Q.
+note pc1 Postcard with a Clock on It | STILL THE SIXTEENTH when I started on this card, and now it is the SEVENTEENTH! I have had to bake again.\n\nShall we bring anything? I will bring bread.\nOddny
+note pc2 Postcard with a Moon on It | We are coming. We are coming.\n\nOne each. Is there room for two moons?\nPosy and Pim
+note pc3 Postcard with Nothing on It | I have been told that one writes something on these.\n\nI have been digging. Found nothing. Never been so pleased.\n\nPut a light in the window when there is food, then I'll see it.\nG. Harrow
+note hensign The Hens | They are called Monday, Tuesday, Wednesday and Mrs. Buttons.\n\nThey get CORN, from the tin in the kitchen, in the dish. They will say that they haven't had any. They say it every time.\nB. Q.
+note postboard The Awning | Goods to the right, tokens to the left. Both of them work, I have oiled them.\n\nThe goats are not for sale. Somebody has written that on the goats as well.\nHedda Marsh
+# --- colours ---------------------------------------------------------------------------------------------------------------
+call lg_paint al=wallw c=#f1ead8
+call lg_paint al=wallp c=#cfdcd2
+call lg_paint al=frame c=#f7f3e8
+call lg_paint al=floor c=#a67c4e
+call lg_paint al=ceil c=#f4efe2
+call lg_paint al=roof c=#8f3f34
+call lg_paint al=roof2 c=#8f3f34
+call lg_paint al=gable c=#f1ead8
+call lg_paint al=stone c=#8b8c86
+call lg_paint al=stone2 c=#777b76
+call lg_paint al=ydoor c=#f0b820
+call lg_paint al=brass c=#c79a3c
+call lg_paint al=plank c=#b08d5c
+call lg_paint al=plank2 c=#b08d5c
+call lg_paint al=third c=#a07a4a
+call lg_paint al=stairw c=#a67c4e
+call lg_paint al=stairw2 c=#f4efe2
+call lg_paint al=cupb c=#6f9486
+call lg_paint al=board c=#5a3b24
+call lg_paint al=sqa c=#f1ead6
+call lg_paint al=sqb c=#8fb3a4
+call lg_paint al=sqn c=#2b2a28
+call lg_paint al=chalkb c=#f3f1ea
+call lg_paint al=beamw c=#6f563d
+call lg_paint al=mvp c=#c23127
+call lg_paint al=mv1p c=#c23127
+call lg_paint al=mv2p c=#c23127
+call lg_paint al=mv3p c=#c23127
+call lg_paint al=mv1 c=#e2b23a
+call lg_paint al=mv2 c=#e2b23a
+call lg_paint al=mv3 c=#e2b23a
+call lg_paint al=shnum c=#5a3b24
+call lg_paint al=cloth c=#f2efe6
+call lg_paint al=saucer14 c=#e9e4d6
+call lg_paint al=jamjar c=#b3262b
+call lg_paint al=jamtab c=#b3262b
+call lg_paint al=jamtab2 c=#f3e6bd
+call lg_paint al=jamlid c=#f3e6bd
+call lg_paint al=label c=#f7f3e8
+call lg_paint al=jam0 c=#8f1f2b
+call lg_paint al=jam1 c=#d88a2c
+call lg_paint al=jam2 c=#5c2a4a
+call lg_paint al=cake c=#c98f4e
+call lg_paint al=icing c=#f9f2ea
+call lg_paint al=bread c=#b5793a
+call lg_paint al=soup14 c=#4c6a5f
+call lg_paint al=soilb c=#6f563d
+call lg_paint al=soil c=#4a3424
+call lg_paint al=trough c=#8b8c86
+call lg_paint al=awn1 c=#c43a33
+call lg_paint al=awn2 c=#f1e8d2
+call lg_paint al=mrope2 c=#c9b27c
+call lg_paint al=l1a c=#c23127
+call lg_paint al=l2a c=#1c1b1f
+call lg_paint al=l2b c=#b3262b
+call lg_paint al=l3a c=#c79a3c
+call lg_paint al=l3b c=#f4efe0
+call lg_paint al=l4a c=#d9b760
+call lg_paint al=l4b c=#8c6d33
+call lg_paint al=l5a c=#4c6a5f
+call lg_paint al=l5b c=#394f47
+call lg_paint al=l6a c=#d7dade
+call lg_paint al=l6b c=#6b2530
+call lg_paint al=l7a c=#b9bdc0
+call lg_paint al=l7b c=#c43a33
+call lg_paint al=l8a c=#6b4327
+call lg_paint al=l8b c=#cfe6ee
+call lg_paint al=l9a c=#c79a3c
+call lg_paint al=l10a c=#c79a3c
+call lg_paint al=l10b c=#37536b
+call lg_paint al=l11a c=#f4efe0
+call lg_paint al=l12a c=#ece4cf
+call lg_paint al=l12b c=#6f563d
+call lg_paint al=l13a c=#3f74c9
+call lg_paint al=l13b c=#e9e4d6
+call lg_paint al=sp14 c=#c9a97a
+call lg_paint al=sq1 c=#c9a97a
+call lg_paint al=sq2 c=#c9a97a
+call lg_paint al=sq3 c=#c9a97a
+call lg_paint al=sq4 c=#c9a97a
+call lg_paint al=sq5 c=#c9a97a
+call lg_paint al=sq6 c=#c9a97a
+call lg_paint al=sq7 c=#c9a97a
+call lg_paint al=sq8 c=#c9a97a
+call lg_paint al=sq9 c=#c9a97a
+call lg_paint al=sq10 c=#c9a97a
+call lg_paint al=sq11 c=#c9a97a
+call lg_paint al=sq12 c=#c9a97a
+call lg_paint al=sq13 c=#c9a97a
+call lg_paint al=sp1 c=#d9c7a2
+call lg_paint al=sp2 c=#d9c7a2
+call lg_paint al=sp3 c=#d9c7a2
+call lg_paint al=sp4 c=#d9c7a2
+call lg_paint al=sp5 c=#d9c7a2
+call lg_paint al=sp6 c=#d9c7a2
+call lg_paint al=sp7 c=#d9c7a2
+call lg_paint al=sp8 c=#d9c7a2
+call lg_paint al=sp9 c=#d9c7a2
+call lg_paint al=sp11 c=#d9c7a2
+call lg_paint al=sp12 c=#d9c7a2
+call lg_paint al=sp13 c=#d9c7a2
+call lg_paint al=plamp0 c=#ffd27a s=glow
+call lg_paint al=plamp1 c=#ff9d6a s=glow
+call lg_paint al=plamp2 c=#fff0c0 s=glow
+call lg_paint al=l9b c=#ffc46a s=glow
+prop lm_feast obj.name=Lamp
+prop lm_feast light.group=feast
+prop lm_feast light.on=0
+prop lm_house obj.name=Lamp
+prop lm_house_b obj.name=Lamp
+prop lm_house light.group=house
+prop lm_house_b light.group=house
+prop lm_house light.on=1
+prop lm_house_b light.on=1
+prop lm_jetty obj.name=Lamp
+prop lm_jetty light.group=jetty
+prop lm_jetty light.on=1
+prop lm_porch obj.name=Lamp
+prop lm_porch_b obj.name=Lamp
+prop lm_porch light.group=porch
+prop lm_porch_b light.group=porch
+prop lm_porch light.on=1
+prop lm_porch_b light.on=1
+prop lm_store obj.name=Lamp
+prop lm_store light.group=store
+prop lm_store light.on=1
+prop lm_window obj.name=Lamp
+prop lm_window light.group=window
+prop lm_window light.on=0
+# --- story and quest -------------------------------------------------------------------------------------------------------
+story lgpiece01|Red Pawn|Placeable_WorldGlobe|The game piece of Opening Move, the first of Barnaby Quill's ten boards. The last board wants them all.
+story lgpiece02|Top Hat|Placeable_WorldGlobe|The game piece of Wirewalker, the second of Barnaby Quill's ten boards. The last board wants them all.
+story lgpiece03|Brass Candlestick|Placeable_Candlestick|The game piece of The Meridian, Forward. It stood on the captain's table. Somebody has polished it since.
+story lgpiece04|Straw Man|Placeable_Scarecrow_Advanced|The game piece of Hush, the fourth of Barnaby Quill's ten boards. Keep it where you can see it.
+story lgpiece05|Little Soup Pot|Placeable_CookingPot|The game piece of The Green Room, the fifth of Barnaby Quill's ten boards. The last board wants them all.
+story lgpiece06|Little Silver Spoon|item:Placeable_Mug|A pudding spoon, child size. Somebody has kept it polished. It belongs on Barnaby Quill's board.
+story lgpiece07|Little Tin Rocket|item:Placeable_MajorTom|A toy rocket, no longer than a finger. "W" is scratched under one fin. It belongs on Barnaby Quill's board.
+story lgpiece08|Little Snow Globe|item:Placeable_WorldGlobe|A toy town under glass, with a tower no bigger than a match. "W" is scratched on the bottom. It belongs on Barnaby Quill's board.
+story lgpiece09|Little Brass Lantern|item:Placeable_Lantern_Basic|No bigger than a thumb, and it is lit. Made out of a lamp screw. "W" is scratched on the bottom. It belongs on Barnaby Quill's board.
+story lgpiece11|White Queen|item:Placeable_Figurine_Goat|A chess queen of white bone, warm from somebody's hand. "W" is scratched on the bottom. It belongs on Barnaby Quill's board, three squares from where he left her.
+story lgpiece12|Little Bone Whale|item:Placeable_Figurine_Goat|A whale no longer than a finger, cut from bone with a fish knife. Wren made it the summer she ran away. It has a smile, which whales do not need.
+story lgpiece13|Little Blue Cup|item:Placeable_Mug|A small blue cup with a name painted on it in white. The name is yours, and the paint is older than one would think. Somebody knew that you would come before you did.
+info title=Somewhere to Stay
+info author=Custom Islands
+info description=A small warm island with a white house on it, and a yellow door that has no lock. There is a bed, a garden, a workshop, a store room that fills itself, and four hens who have been here longer than you. There is nothing to do. Start wherever you like.
+island on.arrive=weather|calm|30\nmessage||A jetty, a path, a white house with a yellow door. Somebody has left the light on.
+quest title=Somewhere to Stay
+quest intro=There is nothing to do here. Start wherever you like.
+step reach|myhouse|1|Follow the path from the jetty up to the white house, and go in. The yellow door has no lock
+step signal|lastmove|1|The old man's game is standing on the small round table in the sitting room. One move is left. Nobody has written down which: choose one of the three squares that shine
+step signal|henfed|1|Somebody is complaining outside. Take the corn from the tin in the kitchen, and throw it in the dish in the hen yard
+step signal|jam|1|Behind the house a door stands open in the hill. Take the good jam from the very back of the store room: the jar in the middle
+step signal|jamdown|1|Put the jam on its saucer on the long table, on the lawn below the house
+step still|porch|15|Sit down on the porch for a moment, by the yellow door. Nothing is going to happen. Keep still and listen
+step signal|lamplit|1|It is a good evening. Light the lamp in the window of the sitting room
+step reach|supper|1|They saw it. Go down to the long table
+step talk|Wren|1|One chair is empty. Wren has kept it for you
+quest done=A long table full of people, and nobody is counting them. The lamp is burning in the window. Out on the jetty somebody is fishing without a hook. Tomorrow you can sail on, if you like. The bed is made, the hens have eaten, and the door is yellow, so that you can see it from far away.
+quest reward=TitaniumOre*6;Battery*2;TradeToken*10
+quest2 title=Things Worth Keeping
+quest2 intro=There is a shelf in the sitting room with fourteen places on it.
+step2 open|Parcel from B. Quill|1|Open the parcel on the floor of the sitting room, below the shelf
+step2 counter|shelf|12|Put the twelve things from the islands on the shelf, each in its own place. The last three are with you already: the queen, the whale and the cup
+quest2 done=It is only a shelf. But if you stand in front of it for a moment you can hear the whole way here.
+quest2 reward=TradeToken*5;Placeable_Figurine_Llama*1
+# hanging rocks
+clear at -17.5 45.0 r=1.2 all only=^SmallBoulder2\b
+clear at -7.0 33.9 r=1.2 all only=^SmallBoulder2\b
+clear at -50.8 -27.2 r=1.2 all only=^SmallBoulder2\b
+clear at -39.3 13.6 r=1.2 all only=^SmallBoulder1\b
+clear at 10.4 41.2 r=1.2 all only=^SmallBoulder4\b
+clear at -9.0 50.7 r=1.2 all only=^Log\b
+clear at 15.9 51.7 r=1.2 all only=^Log\b
+clear at -41.5 -17.9 r=1.2 all only=^Log\b
+clear at 30.4 -1.1 r=1.2 all only=^Log\b
+save Somewhere to Stay

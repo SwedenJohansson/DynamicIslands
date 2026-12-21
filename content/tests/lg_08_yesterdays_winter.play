@@ -110,15 +110,16 @@ use ropen3
 wait 4
 expect hidden nopush
 walk 12 -34 to 17 -34 to 20 -34 to 24 -34 to 30 -33.5 to 35 -27 to 37 -16 to 35 -4 to 30 6
-expect step 11
 read Rehearsal Notes
 # the hot pool
 read Nineteen Winters of Cold Feet
 walk 30 9 to 26 12 to 22.5 13 to 20.3 13
+expect step 11
 wait 23
 expect done quest=3
 walk 20.3 13 to 22.5 13 to 26 12 to 30 14 to 30 20.2
 climb 30 21.1 h=20
+wait 2
 expect step 12
 expect shown Marvello in the Dome
 use dayleaf
@@ -128,7 +129,7 @@ expect step 13
 empty
 open Fruit from the dome
 use domebar
-walk 28.4 15 to 26.4 14.6 to 24.6 12.4 to 23.6 10.6
+walk 28.4 15 to 26.4 14.6 to 24.6 12.4 to 23.6 10.6 below=24.5
 use rocket
 wait 1
 expect shown Marvello Looking Up
@@ -137,7 +138,7 @@ expect step 14
 expect shown Marvello in the Dome
 expect hidden Marvello Looking Up
 open Lending chest, upper branch
-walk 23.6 10.6 to 22.2 7.2 to 20 7 to 18 7 h=23.2
+walk 23.6 10.6 to 22.2 7.2 to 20 7 to 18 7 h=25
 zipride 17.6 7 30
 wait 1
 use topbell

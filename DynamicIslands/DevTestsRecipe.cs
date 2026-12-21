@@ -4521,6 +4521,14 @@ namespace DynamicIslands
 				if (!ShowsAboveGround(b, ground)) KeptByMiddle.Add(go.name + " at " + Num(b.center.x) + " " + Num(b.center.y) + " " + Num(b.center.z));
 				return false;
 			}
+			// (or any part of it: a stalagmite or a stool against a dug cave's wall, half of it in the rock - Yesterday's Winter's ice
+			// cave lost all its stalagmites, Opening Move its globe and stool, 12-20)
+			for (int k = 0; k < 45; k++)
+			{
+				Vector3 p = new Vector3(Mathf.Lerp(b.min.x, b.max.x, 0.15f + 0.175f * (k % 5)), Mathf.Lerp(b.min.y, b.max.y, 0.45f + 0.2f * (k / 5 % 3)),
+					Mathf.Lerp(b.min.z, b.max.z, 0.15f + 0.35f * (k / 15)));
+				if (DigTunnel.InsideAny(p, -0.05f, k == 0)) return false;
+			}
 			// (or in a placed cave's room: a cave piece's roof over its middle and its floor under it - Sinkmarket's bonded cellar,
 			// kit_st under the raised mound, lost both its caveloot stones at the save as buried, cv43 11-21)
 			if (!ShowsAboveGround(b, ground) && InPlacedCave(b.center))
@@ -4781,8 +4789,8 @@ namespace DynamicIslands
 			if (opt.ContainsKey("scale")) go.transform.localScale = go.transform.localScale * Mathf.Clamp(F(opt["scale"]), 0.05f, 20f);
 			// (sx/sy/sz: stretched along one of its own axes, as the editor's scale tool's handles do)
 			if (opt.ContainsKey("sx") || opt.ContainsKey("sy") || opt.ContainsKey("sz"))
-				go.transform.localScale = Vector3.Scale(go.transform.localScale, new Vector3(opt.ContainsKey("sx") ? Mathf.Clamp(F(opt["sx"]), 0.05f, 20f) : 1f,
-					opt.ContainsKey("sy") ? Mathf.Clamp(F(opt["sy"]), 0.05f, 20f) : 1f, opt.ContainsKey("sz") ? Mathf.Clamp(F(opt["sz"]), 0.05f, 20f) : 1f));
+				go.transform.localScale = Vector3.Scale(go.transform.localScale, new Vector3(opt.ContainsKey("sx") ? Mathf.Clamp(F(opt["sx"]), 0.004f, 20f) : 1f,
+					opt.ContainsKey("sy") ? Mathf.Clamp(F(opt["sy"]), 0.004f, 20f) : 1f, opt.ContainsKey("sz") ? Mathf.Clamp(F(opt["sz"]), 0.004f, 20f) : 1f));
 			if (opt.ContainsKey("centred"))
 			{
 				// (its visible middle at the point, not its pivot - some of Raft's scene objects have their pivot tens of metres away)

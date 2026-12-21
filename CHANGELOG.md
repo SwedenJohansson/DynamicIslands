@@ -10,6 +10,18 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **Fixed: pieces missing from islands after going back to the main menu** (players): the mod borrows some of
+  Raft's pieces (the Tangaroa ones, as its outer walls) by opening that story island's scene for a moment. If the
+  player left the world while it was open, the scene counted as done though nothing was taken, and every island
+  using those pieces came without them until Raft was restarted. A load cut short is now tried again.
+- **Computers with small tests.** An object with `term.tests` opens a screen of minigames (repeat the lights, sums,
+  stop the marker, a digit code, card pairs). Each test passed stays passed for everyone and runs the object's
+  **solved** event, so a quest can ask for "any three of five": one player does them all, or each player one.
+- **New storyline: The Long Game** (in the library, recommended): fourteen islands, one treasure hunt by a maker of
+  board games for his granddaughter - every island a game of its own, ten main ones and four that come days later. The
+  zipline comes on the first island; caves have loot chests; there is an arcade computer and a giant polar bear.
+- **Recommended storyline.** The library's Storylines tab shows its featured storyline at the top, under
+  **RECOMMENDED - START HERE**, in a larger row with a **Recommended** tag; the others follow under **MORE STORYLINES**.
 
 - **World plans: story islands that come days later.** A rule's WHEN has a new choice, **Days after the island before**
   (`later:10`, or `later:10-20` for a day nobody knows): the next island of the main story comes that many in-game days
@@ -25,7 +37,19 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   `found` is 3 - a statue that turns one step further with each thing found, in any order.
 - **Air pockets no longer hold you.** The bubble had a solid shell you could not swim out of or into; you now pass through
   it on every island that has one.
-- **Something you carry is put down on the floor you stand on**, not on the deck or roof above your head.
+- **Writing on boards and signs no longer shows through hills and walls**, and it stays on the board seen from far away.
+- **Things against a cave wall are saved.** An object that stood half in the rock beside a dug tunnel was left out when the
+  island was saved, although you could see it in the editor. It now stays when any part of it shows in the tunnel.
+- **Something you carry is put down on the floor you stand on**, not on the deck or roof above your head. A candlestick or
+  another piece with an unlit flame is no longer put down up in the air.
+- **A puzzle light can be only light** (the inspector's **Looks like: only light**, `light.bare=1`): no post in the world,
+  just the light, for a ceiling lamp or a fire made of other things.
+- **A dug cave can have a colour**: the Colour of a dug tunnel now tints the rock inside, so a cave in a black lava hill
+  need not have pale brown walls.
+- **The weather action's fog works.** Raft has no fog weather of its own, so `weather|fog` did nothing. The mod now brings
+  one: a grey sky over a calm sea, without rain.
+- **Things built of several pieces can move as one** (`beh.phase`): a boat or swing of several objects that bobs, turns or
+  moves back and forth keeps together when its pieces are given the same number.
 
 ## 3.6.5 - 2026-12-14
 

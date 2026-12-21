@@ -942,6 +942,9 @@ namespace DynamicIslands.Editor
 				// Object positions in the file are relative to the full terrain's corner, which the root still represents
 				terrainGO.transform.localPosition = new Vector3(cropX * spacing, 0, cropZ * spacing);
 				Terrain spawnedTerrain = terrainGO.GetComponent<Terrain>();
+				// (12-20: at Unity's 5 px the far blocks of a sheer hill were simplified so differently that the sky showed through
+				// cracks between them; an island's ground is small, so it can keep its shape much further away)
+				spawnedTerrain.heightmapPixelError = 1f;
 				// (a second style mixed in: its textures are layers 5-8 of the saved paint)
 				TerrainPainter.SetStyle(spawnedTerrain, TerrainPainter.StyleIndex(island.Style), island.HasMix ? TerrainPainter.StyleIndex(island.MixStyle) : -1);
 				// Saved paint covers the full terrain; take the block matching the heightmap crop

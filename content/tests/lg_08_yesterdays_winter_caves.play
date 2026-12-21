@@ -1,0 +1,8 @@
+# Yesterday's Winter: every cave mouth that the quest play does not walk through, walked in from outside on foot
+island Yesterday's Winter
+offset -0.0187 0.0226
+hour 10
+# bear cave front
+walk -63.5 -55.5 to -61 -56 to -56 -57 to -46 -60 to -44.5 -61.5
+# bear cave back
+walk -41.1 -77 to -41.4 -74.5 to -42 -69 to -46 -60

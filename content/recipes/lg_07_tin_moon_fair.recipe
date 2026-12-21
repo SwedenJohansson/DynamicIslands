@@ -127,9 +127,15 @@ dig 0,20 0,30 0,42 0,53 r=1.8 slope=0 as=southway
 dig 0,51.5 0,54 2,56 r=3.4 slope=0 as=stillroom
 dig -32,57 -26,57 -14,56.5 -3,56 r=1.8 slope=0 as=westway
 dig 0,53 0,60 0,72 0,84 0,92 r=1.8 slope=0 as=northway
-caveloot southway dirt=2 mush=2 stone=2 vines=0
+caveloot southway dirt=2 mush=2 stone=2 vines=0 chest=lostfound
+loot lostfound ExplosiveGoo*1;Bolt*3;Mango*2
+prop lostfound note.title=Lost and Found
+prop lostfound loot.refill=0
 caveloot westway dirt=1 mush=3 stone=2 vines=2
-caveloot northway dirt=2 mush=2 stone=3 vines=0
+caveloot northway dirt=2 mush=2 stone=3 vines=0 chest=strongman
+loot strongman Cooked_GenericMeat*2;HealingSalve*1;Scrap*4
+prop strongman note.title=The Strongman's Lunch
+prop strongman loot.refill=0
 # --- clear the fair --------------------------------------------------------------------------------------------------------
 clear at 0 -98 r=8 all
 clear at 0 -92 r=9 all
@@ -922,7 +928,7 @@ prop ibell on.wrong=message||PARP. That was not how it went. From the beginning:
 call lg_disc x=-0.95 y=2.05 z=-1.7 d=0.3 t=0.08 al=stbell tilt=90 yaw=0
 prop stbell obj.name=stbell
 prop stbell beh.hidden=1
-place UT_Harpoon_Barrel idrum at 0 -1.55 y=1.02 yaw=0 scale=.45 sit
+place TP_Moontown_Barrel03_Clean idrum at 0 -1.55 y=1.02 yaw=0 scale=.62 sit
 prop idrum obj.name=idrum
 prop idrum beh.use=Thump the drum
 prop idrum col.mode=box
@@ -1637,10 +1643,10 @@ prop payout beh.use=Push the slip through the payout window
 prop payout if.use=quest|10\ntake|story:lgslip|1
 prop payout on.use=sound||event:/raft/door/drawer_close\nmessage||The little shutter snaps open, stamps your slip PAID IN FULL, ONE MOON, and snaps shut again.\nhide|Pim Dray\nhide|Posy Dray\nshow|Pim and Posy\nsignal||paid
 prop payout else.use=message||A small brass shutter: WINNINGS PAID ON PRESENTATION OF THE SLIP. You have no slip to present.
-place RopeFence_Medium - at -15 -16 ground yaw=0 sit
-place RopeFence_Medium - at -10 -16 ground yaw=0 sit
-place RopeFence_Medium - at 17.6 -13 ground yaw=270 sit
-place RopeFence_Medium - at 17.6 -8 ground yaw=270 sit
+place RopeFence_Medium - at -15 -16 ground sit tilt=350.2 yaw=314.0 roll=336.9
+place RopeFence_Medium - at -10 -16 ground sit tilt=350.2 yaw=314.0 roll=336.9
+place RopeFence_Medium - at 17.6 -13 ground sit tilt=350.2 yaw=224.0 roll=336.9
+place RopeFence_Medium - at 17.6 -8 ground sit tilt=350.2 yaw=224.0 roll=336.9
 place TangaroaBench - at -9 -17.4 ground yaw=0 sit
 place TangaroaBench - at -13 -17.4 ground yaw=0 sit
 # --- the twins' camp -------------------------------------------------------------------------------------------------------
@@ -1727,7 +1733,26 @@ prop mooncr col.mode=none
 prop mooncr beh.move=0,70,60
 prop mooncr beh.moveTime=12
 prop mooncr beh.moveMode=switch
-place UT_Harpoon_Barrel funnel at 4.2 2.6 y=0 yaw=0 sit scale=.5
+call lg_box x=4.2 y=0.62 z=2.22 w=0.64 h=0.4 d=0.03 al=funnellabel
+push at 4.2 2.2 y=0.64 yaw=0
+call lg_ch_L x=-0.275 y=0 z=0 c=0.015 d=0.02 al=funneltext
+call lg_ch_E x=-0.203 y=0 z=0 c=0.015 d=0.02 al=funneltext
+call lg_ch_M x=-0.131 y=0 z=0 c=0.015 d=0.02 al=funneltext
+call lg_ch_O x=-0.059 y=0 z=0 c=0.015 d=0.02 al=funneltext
+call lg_ch_N x=0.013 y=0 z=0 c=0.015 d=0.02 al=funneltext
+call lg_ch_A x=0.085 y=0 z=0 c=0.015 d=0.02 al=funneltext
+call lg_ch_D x=0.157 y=0 z=0 c=0.015 d=0.02 al=funneltext
+call lg_ch_E x=0.229 y=0 z=0 c=0.015 d=0.02 al=funneltext
+pop
+push at 4.2 2.2 y=0.5 yaw=0
+call lg_ch_O x=-0.13 y=0 z=0 c=0.015 d=0.02 al=funneltext
+call lg_ch_N x=-0.058 y=0 z=0 c=0.015 d=0.02 al=funneltext
+call lg_ch_L x=0.014 y=0 z=0 c=0.015 d=0.02 al=funneltext
+call lg_ch_Y x=0.085 y=0 z=0 c=0.015 d=0.02 al=funneltext
+pop
+call lg_box x=3.55 y=1 z=2.35 w=1.407 h=0.07 d=0.07 al=hose yaw=158.962 roll=-8.171
+call lg_box x=2.45 y=0.47 z=1.85 w=1.341 h=0.07 d=0.07 al=hose yaw=150.945 roll=-39.872
+place TP_Moontown_Barrel01_Clean funnel at 4.2 2.6 y=0 yaw=0 sit
 prop funnel obj.name=funnel
 prop funnel beh.use=Pour in the lemonade
 prop funnel col.mode=box
@@ -1834,17 +1859,18 @@ place CaravanIsland_SmallRock_1 - at -52 60 ground yaw=40 sit
 place CaravanIsland_SmallRock_1 - at -46 51 ground yaw=140 sit
 # --- under the hill: the lemonade still ------------------------------------------------------------------------------------
 push at 0 55.5 h=3.0
-place UT_Harpoon_Barrel - at -2.2 1.6 y=0 yaw=0 sit scale=.8
+place TP_Moontown_Barrel04_Clean - at -1.7 0.9 y=0 yaw=40 sit
 place TP_Moontown_Barrel02 - at -1.1 2.2 y=0 yaw=20 sit
 place Placeable_CookingPot - at 2.6 1.6 y=0.5 yaw=200 scale=.7
 place Loot_Chest strong at 0.6 2 y=0 yaw=180 sit
-place Crate_Big_01 - at 4 0.2 y=0 yaw=30 sit scale=.8
-place Note_Paper still at 4 0.2 y=0.72 yaw=40
+place Crate_Big_01 - at 3.3 0.3 y=0 yaw=30 scale=.8
+place Note_Paper still at 3.3 0.3 y=0.72 yaw=40
 place Story_Light lm_still at -2.6 -1.6 y=0 yaw=0
 place Story_Light lm_still at 3.6 -1.4 y=0 yaw=0
 place Story_Light lm_still at -1.2 -18 y=0 yaw=0
 place Story_Light lm_still at -1.1 17 y=0 yaw=0
 place Story_Light lm_still at -17 1.6 y=0 yaw=0
+prop lm_still light.bare=1
 pop
 place Note_Sign dont at 2.6 23.2 ground yaw=180 sit
 place Note_Sign dont2 at -31.8 60.2 ground yaw=270 sit
@@ -2126,6 +2152,9 @@ call lg_paint al=ndm5 c=#141414
 call lg_paint al=ndm6 c=#141414
 call lg_paint al=ndm7 c=#141414
 call lg_paint al=ndm8 c=#141414
+call lg_paint al=hose c=#8a2f22
+call lg_paint al=funnellabel c=#e8dcc0
+call lg_paint al=funneltext c=#2c2620
 call lg_paint al=gatemoon c=#fff0b0 s=glow
 call lg_paint al=moonface c=#fff0b0 s=glow
 call lg_paint al=bulbr c=#ff5a40 s=glow
@@ -2139,7 +2168,7 @@ call lg_paint al=stair c=#ffe27a s=glow
 call lg_paint al=stbugle c=#ffe27a s=glow
 # --- story and quest -------------------------------------------------------------------------------------------------------
 story lgpiece07|Little Tin Rocket|item:Placeable_MajorTom|A toy rocket, no longer than a finger. "W" is scratched under one fin. It belongs on Barnaby Quill's board.
-story lgkeg|Keg of Lemonade|item:UT_Harpoon_Barrel|Nineteen years old. It hums a little. Do not drink it, do not shake it.
+story lgkeg|Keg of Lemonade|quest:Vasagatan_GasTank|Nineteen years old. It hums a little. Do not drink it, do not shake it.
 story lgslip|Betting Slip|item:Note_Paper|"T. QUILL. Six tickets, on the last one. To be paid: ONE MOON." It was never stamped.
 story lgmedal|Harrow's Medal|item:TradeToken|Cut out of a tin lid. FOR DIGGING, it says. FIRST PRIZE, GUS HARROW. The twins never found the right moment to let him find it.
 info title=The Tin Moon Fair
@@ -2196,4 +2225,32 @@ step3 read|Bramble Has Gone Again|1|Read the poster at the twins' camp, by the y
 step3 catch|Llama|1|Net Bramble. The net gun is in the twins' spare box at the camp
 quest3 done=She looks pleased with herself. She will do it again next week.
 quest3 reward=Wool*4;TradeToken*1
+# --- side quest: the MOONSHOT cabinet (a computer: pass 3 of its 5 games) ---
+clear at -12.5 -31.5 r=1.6
+place TP_SeleneComputerChallenge_Comp arcade at -12.5 -31.5 ground sit yaw=270
+prop arcade obj.name=MOONSHOT
+prop arcade beh.use=Play
+prop arcade term.title=MOONSHOT  -  THE TIN MOON FAIR
+prop arcade term.tests=repeat,sums,stop,code,pairs
+prop arcade on.solved=count|arcade|+1
+place Note_Sign arcadenote at -10.6 -33.6 ground sit yaw=240
+note arcadenote High Score | MOONSHOT\n\nFive games. Beat any three and the fair owes you a prize.\n\nThe high score is held by my brother, who says it was the machine's fault he lost the other two.\n\nOne coin? No coin. The coin slot was in the crate that sank.\n\n- G. Harrow
+quest4 title=High Score
+quest4 intro=The fair has one arcade cabinet. It has five games and nobody has beaten three of them.
+step4 read|High Score|1|Read the High Score sign by the MOONSHOT cabinet
+step4 counter|arcade|3|Beat any three of the five games on the MOONSHOT cabinet (friends can each play some)
+quest4 done=Three out of five. Gus Harrow writes your name above his brother's on the side of the cabinet, in chalk, very large.
+quest4 reward=CircuitBoard*1;Bolt*2
+# hanging rocks
+clear at -84.0 31.5 r=1.2 all only=^CaravanIsland_SmallRock_2\b
+clear at -28.1 44.9 r=1.2 all only=^CaravanIsland_SmallRock_3\b
+clear at -50.0 70.1 r=1.2 all only=^CaravanIsland_BrownGrass\b
+clear at -56.4 69.2 r=1.2 all only=^CaravanIsland_GreenGrass\b
+clear at -101.8 26.1 r=1.2 all only=^Pickup_Landmark_Rock\b
+clear at -56.1 41.3 r=1.2 all only=^CaravanIsland_YellowGrass\b
+clear at -51.7 40.2 r=1.2 all only=^CaravanIsland_BrownGrass\b
+clear at -56.1 65.5 r=1.2 all only=^SmallBushyTree_1\b
+clear at -61.7 61.6 r=1.2 all only=^CaravanIsland_BrownGrass\b
+clear at -60.1 63.4 r=1.2 all only=^CaravanIsland_BrownGrass\b
+clear at 89.2 -14.7 r=1.2 all only=^Log\b
 save The Tin Moon Fair

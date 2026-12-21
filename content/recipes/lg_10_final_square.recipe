@@ -299,28 +299,28 @@ pop
 push at 0 0 h=0
 call lg_box x=-16.8 y=7.15 z=-45 w=0.16 h=3.1 d=0.16 al=post
 call lg_box x=-16.8 y=8.925 z=-45 w=0.44 h=0.45 d=0.44 al=lampg
-place Story_Light lm_board at -16.8 -45 y=8.4 yaw=0
+place Story_Light lm_board_b at -16.8 -45 y=8.4 yaw=0
 call lg_box x=-45 y=7.15 z=-16.8 w=0.16 h=3.1 d=0.16 al=post
 call lg_box x=-45 y=8.925 z=-16.8 w=0.44 h=0.45 d=0.44 al=lampg
-place Story_Light lm_board at -45 -16.8 y=8.4 yaw=0
+place Story_Light lm_board_b at -45 -16.8 y=8.4 yaw=0
 call lg_box x=-45 y=7.15 z=12 w=0.16 h=3.1 d=0.16 al=post
 call lg_box x=-45 y=8.925 z=12 w=0.44 h=0.45 d=0.44 al=lampg
-place Story_Light lm_board at -45 12 y=8.4 yaw=0
+place Story_Light lm_board_b at -45 12 y=8.4 yaw=0
 call lg_box x=-16.8 y=7.15 z=45 w=0.16 h=3.1 d=0.16 al=post
 call lg_box x=-16.8 y=8.925 z=45 w=0.44 h=0.45 d=0.44 al=lampg
-place Story_Light lm_board at -16.8 45 y=8.4 yaw=0
+place Story_Light lm_board_b at -16.8 45 y=8.4 yaw=0
 call lg_box x=21.6 y=7.15 z=45 w=0.16 h=3.1 d=0.16 al=post
 call lg_box x=21.6 y=8.925 z=45 w=0.44 h=0.45 d=0.44 al=lampg
-place Story_Light lm_board at 21.6 45 y=8.4 yaw=0
+place Story_Light lm_board_b at 21.6 45 y=8.4 yaw=0
 call lg_box x=45 y=7.15 z=21.6 w=0.16 h=3.1 d=0.16 al=post
 call lg_box x=45 y=8.925 z=21.6 w=0.44 h=0.45 d=0.44 al=lampg
-place Story_Light lm_board at 45 21.6 y=8.4 yaw=0
+place Story_Light lm_board_b at 45 21.6 y=8.4 yaw=0
 call lg_box x=45 y=7.15 z=-16.8 w=0.16 h=3.1 d=0.16 al=post
 call lg_box x=45 y=8.925 z=-16.8 w=0.44 h=0.45 d=0.44 al=lampg
-place Story_Light lm_board at 45 -16.8 y=8.4 yaw=0
+place Story_Light lm_board_b at 45 -16.8 y=8.4 yaw=0
 call lg_box x=21.6 y=7.15 z=-45 w=0.16 h=3.1 d=0.16 al=post
 call lg_box x=21.6 y=8.925 z=-45 w=0.44 h=0.45 d=0.44 al=lampg
-place Story_Light lm_board at 21.6 -45 y=8.4 yaw=0
+place Story_Light lm_board_b at 21.6 -45 y=8.4 yaw=0
 pop
 push at -19 -42.5 h=6 yaw=20
 call lg_box x=0 y=0.8 z=0 w=1.6 h=1.6 d=1.6 al=dice
@@ -601,10 +601,10 @@ call lg_box x=-1.201 y=.42 z=9.121 w=.2 h=1.44 d=.1 al=fwhite yaw=352.5
 call lg_box x=-0.344 y=.42 z=9.234 w=.2 h=1.44 d=.1 al=fwhite yaw=352.5
 call lg_box x=-1.5 y=0.95 z=-9.125 w=0.36 h=2.7 d=0.35 al=gpost
 call lg_box x=-1.5 y=2.5 z=-9.125 w=0.48 h=0.4 d=0.47 al=cap1
-place Story_Light lm_g1 at -1.5 -9.1 y=2.9 yaw=0
+place Story_Light lm_g1 at -1.5 -9.1 y=2.70 yaw=0
 call lg_box x=1.5 y=0.95 z=-9.125 w=0.36 h=2.7 d=0.35 al=gpost
 call lg_box x=1.5 y=2.5 z=-9.125 w=0.48 h=0.4 d=0.47 al=cap1
-place Story_Light lm_g1 at 1.5 -9.1 y=2.9 yaw=0
+place Story_Light lm_g1 at 1.5 -9.1 y=2.70 yaw=0
 call lg_box x=-1.13 y=0.935 z=-9.13 w=0.34 h=1.63 d=0.14 al=gate1
 call lg_box x=-0.68 y=0.995 z=-9.13 w=0.34 h=1.75 d=0.14 al=gate1
 call lg_box x=-0.23 y=0.935 z=-9.13 w=0.34 h=1.63 d=0.14 al=gate1
@@ -760,10 +760,10 @@ call lg_box x=-1.201 y=.42 z=9.121 w=.2 h=1.44 d=.1 al=fstripe yaw=352.5
 call lg_box x=-0.344 y=.42 z=9.234 w=.2 h=1.44 d=.1 al=fstripe yaw=352.5
 call lg_box x=-1.5 y=0.95 z=-9.125 w=0.36 h=2.7 d=0.35 al=gpost
 call lg_box x=-1.5 y=2.5 z=-9.125 w=0.48 h=0.4 d=0.47 al=cap2
-place Story_Light lm_g2 at -1.5 -9.1 y=2.9 yaw=0
+place Story_Light lm_g2 at -1.5 -9.1 y=2.70 yaw=0
 call lg_box x=1.5 y=0.95 z=-9.125 w=0.36 h=2.7 d=0.35 al=gpost
 call lg_box x=1.5 y=2.5 z=-9.125 w=0.48 h=0.4 d=0.47 al=cap2
-place Story_Light lm_g2 at 1.5 -9.1 y=2.9 yaw=0
+place Story_Light lm_g2 at 1.5 -9.1 y=2.70 yaw=0
 call lg_box x=-1.13 y=0.935 z=-9.13 w=0.34 h=1.63 d=0.14 al=gate2
 call lg_box x=-0.68 y=0.995 z=-9.13 w=0.34 h=1.75 d=0.14 al=gate2
 call lg_box x=-0.23 y=0.935 z=-9.13 w=0.34 h=1.63 d=0.14 al=gate2
@@ -919,10 +919,10 @@ call lg_box x=-1.201 y=.42 z=9.121 w=.2 h=1.44 d=.1 al=fnavy yaw=352.5
 call lg_box x=-0.344 y=.42 z=9.234 w=.2 h=1.44 d=.1 al=fnavy yaw=352.5
 call lg_box x=-1.5 y=0.95 z=-9.125 w=0.36 h=2.7 d=0.35 al=gpost
 call lg_box x=-1.5 y=2.5 z=-9.125 w=0.48 h=0.4 d=0.47 al=cap3
-place Story_Light lm_g3 at -1.5 -9.1 y=2.9 yaw=0
+place Story_Light lm_g3 at -1.5 -9.1 y=2.70 yaw=0
 call lg_box x=1.5 y=0.95 z=-9.125 w=0.36 h=2.7 d=0.35 al=gpost
 call lg_box x=1.5 y=2.5 z=-9.125 w=0.48 h=0.4 d=0.47 al=cap3
-place Story_Light lm_g3 at 1.5 -9.1 y=2.9 yaw=0
+place Story_Light lm_g3 at 1.5 -9.1 y=2.70 yaw=0
 call lg_box x=-1.13 y=0.935 z=-9.13 w=0.34 h=1.63 d=0.14 al=gate3
 call lg_box x=-0.68 y=0.995 z=-9.13 w=0.34 h=1.75 d=0.14 al=gate3
 call lg_box x=-0.23 y=0.935 z=-9.13 w=0.34 h=1.63 d=0.14 al=gate3
@@ -1078,10 +1078,10 @@ call lg_box x=-1.201 y=.42 z=9.121 w=.2 h=1.44 d=.1 al=fgrey yaw=352.5
 call lg_box x=-0.344 y=.42 z=9.234 w=.2 h=1.44 d=.1 al=fgrey yaw=352.5
 call lg_box x=-1.5 y=0.95 z=-9.125 w=0.36 h=2.7 d=0.35 al=gpost
 call lg_box x=-1.5 y=2.5 z=-9.125 w=0.48 h=0.4 d=0.47 al=cap4
-place Story_Light lm_g4 at -1.5 -9.1 y=2.9 yaw=0
+place Story_Light lm_g4 at -1.5 -9.1 y=2.70 yaw=0
 call lg_box x=1.5 y=0.95 z=-9.125 w=0.36 h=2.7 d=0.35 al=gpost
 call lg_box x=1.5 y=2.5 z=-9.125 w=0.48 h=0.4 d=0.47 al=cap4
-place Story_Light lm_g4 at 1.5 -9.1 y=2.9 yaw=0
+place Story_Light lm_g4 at 1.5 -9.1 y=2.70 yaw=0
 call lg_box x=-1.13 y=0.935 z=-9.13 w=0.34 h=1.63 d=0.14 al=gate4
 call lg_box x=-0.68 y=0.995 z=-9.13 w=0.34 h=1.75 d=0.14 al=gate4
 call lg_box x=-0.23 y=0.935 z=-9.13 w=0.34 h=1.63 d=0.14 al=gate4
@@ -1237,10 +1237,10 @@ call lg_box x=-1.201 y=.42 z=9.121 w=.2 h=1.44 d=.1 al=fgreen yaw=352.5
 call lg_box x=-0.344 y=.42 z=9.234 w=.2 h=1.44 d=.1 al=fgreen yaw=352.5
 call lg_box x=-1.5 y=0.95 z=-9.125 w=0.36 h=2.7 d=0.35 al=gpost
 call lg_box x=-1.5 y=2.5 z=-9.125 w=0.48 h=0.4 d=0.47 al=cap5
-place Story_Light lm_g5 at -1.5 -9.1 y=2.9 yaw=0
+place Story_Light lm_g5 at -1.5 -9.1 y=2.70 yaw=0
 call lg_box x=1.5 y=0.95 z=-9.125 w=0.36 h=2.7 d=0.35 al=gpost
 call lg_box x=1.5 y=2.5 z=-9.125 w=0.48 h=0.4 d=0.47 al=cap5
-place Story_Light lm_g5 at 1.5 -9.1 y=2.9 yaw=0
+place Story_Light lm_g5 at 1.5 -9.1 y=2.70 yaw=0
 call lg_box x=-1.13 y=0.935 z=-9.13 w=0.34 h=1.63 d=0.14 al=gate5
 call lg_box x=-0.68 y=0.995 z=-9.13 w=0.34 h=1.75 d=0.14 al=gate5
 call lg_box x=-0.23 y=0.935 z=-9.13 w=0.34 h=1.63 d=0.14 al=gate5
@@ -1396,10 +1396,10 @@ call lg_box x=-1.201 y=.42 z=9.121 w=.2 h=1.44 d=.1 al=fplum yaw=352.5
 call lg_box x=-0.344 y=.42 z=9.234 w=.2 h=1.44 d=.1 al=fplum yaw=352.5
 call lg_box x=-1.5 y=0.95 z=-9.125 w=0.36 h=2.7 d=0.35 al=gpost
 call lg_box x=-1.5 y=2.5 z=-9.125 w=0.48 h=0.4 d=0.47 al=cap6
-place Story_Light lm_g6 at -1.5 -9.1 y=2.9 yaw=0
+place Story_Light lm_g6 at -1.5 -9.1 y=2.70 yaw=0
 call lg_box x=1.5 y=0.95 z=-9.125 w=0.36 h=2.7 d=0.35 al=gpost
 call lg_box x=1.5 y=2.5 z=-9.125 w=0.48 h=0.4 d=0.47 al=cap6
-place Story_Light lm_g6 at 1.5 -9.1 y=2.9 yaw=0
+place Story_Light lm_g6 at 1.5 -9.1 y=2.70 yaw=0
 call lg_box x=-1.13 y=0.935 z=-9.13 w=0.34 h=1.63 d=0.14 al=gate6
 call lg_box x=-0.68 y=0.995 z=-9.13 w=0.34 h=1.75 d=0.14 al=gate6
 call lg_box x=-0.23 y=0.935 z=-9.13 w=0.34 h=1.63 d=0.14 al=gate6
@@ -1555,10 +1555,10 @@ call lg_box x=-1.201 y=.42 z=9.121 w=.2 h=1.44 d=.1 al=ftin yaw=352.5
 call lg_box x=-0.344 y=.42 z=9.234 w=.2 h=1.44 d=.1 al=ftin yaw=352.5
 call lg_box x=-1.5 y=0.95 z=-9.125 w=0.36 h=2.7 d=0.35 al=gpost
 call lg_box x=-1.5 y=2.5 z=-9.125 w=0.48 h=0.4 d=0.47 al=cap7
-place Story_Light lm_g7 at -1.5 -9.1 y=2.9 yaw=0
+place Story_Light lm_g7 at -1.5 -9.1 y=2.70 yaw=0
 call lg_box x=1.5 y=0.95 z=-9.125 w=0.36 h=2.7 d=0.35 al=gpost
 call lg_box x=1.5 y=2.5 z=-9.125 w=0.48 h=0.4 d=0.47 al=cap7
-place Story_Light lm_g7 at 1.5 -9.1 y=2.9 yaw=0
+place Story_Light lm_g7 at 1.5 -9.1 y=2.70 yaw=0
 call lg_box x=-1.13 y=0.935 z=-9.13 w=0.34 h=1.63 d=0.14 al=gate7
 call lg_box x=-0.68 y=0.995 z=-9.13 w=0.34 h=1.75 d=0.14 al=gate7
 call lg_box x=-0.23 y=0.935 z=-9.13 w=0.34 h=1.63 d=0.14 al=gate7
@@ -1714,10 +1714,10 @@ call lg_box x=-1.201 y=.42 z=9.121 w=.2 h=1.44 d=.1 al=fsnow yaw=352.5
 call lg_box x=-0.344 y=.42 z=9.234 w=.2 h=1.44 d=.1 al=fsnow yaw=352.5
 call lg_box x=-1.5 y=0.95 z=-9.125 w=0.36 h=2.7 d=0.35 al=gpost
 call lg_box x=-1.5 y=2.5 z=-9.125 w=0.48 h=0.4 d=0.47 al=cap8
-place Story_Light lm_g8 at -1.5 -9.1 y=2.9 yaw=0
+place Story_Light lm_g8 at -1.5 -9.1 y=2.70 yaw=0
 call lg_box x=1.5 y=0.95 z=-9.125 w=0.36 h=2.7 d=0.35 al=gpost
 call lg_box x=1.5 y=2.5 z=-9.125 w=0.48 h=0.4 d=0.47 al=cap8
-place Story_Light lm_g8 at 1.5 -9.1 y=2.9 yaw=0
+place Story_Light lm_g8 at 1.5 -9.1 y=2.70 yaw=0
 call lg_box x=-1.13 y=0.935 z=-9.13 w=0.34 h=1.63 d=0.14 al=gate8
 call lg_box x=-0.68 y=0.995 z=-9.13 w=0.34 h=1.75 d=0.14 al=gate8
 call lg_box x=-0.23 y=0.935 z=-9.13 w=0.34 h=1.63 d=0.14 al=gate8
@@ -1873,10 +1873,10 @@ call lg_box x=-1.201 y=.42 z=9.121 w=.2 h=1.44 d=.1 al=frock yaw=352.5
 call lg_box x=-0.344 y=.42 z=9.234 w=.2 h=1.44 d=.1 al=frock yaw=352.5
 call lg_box x=-1.5 y=0.95 z=-9.125 w=0.36 h=2.7 d=0.35 al=gpost
 call lg_box x=-1.5 y=2.5 z=-9.125 w=0.48 h=0.4 d=0.47 al=cap9
-place Story_Light lm_g9 at -1.5 -9.1 y=2.9 yaw=0
+place Story_Light lm_g9 at -1.5 -9.1 y=2.70 yaw=0
 call lg_box x=1.5 y=0.95 z=-9.125 w=0.36 h=2.7 d=0.35 al=gpost
 call lg_box x=1.5 y=2.5 z=-9.125 w=0.48 h=0.4 d=0.47 al=cap9
-place Story_Light lm_g9 at 1.5 -9.1 y=2.9 yaw=0
+place Story_Light lm_g9 at 1.5 -9.1 y=2.70 yaw=0
 call lg_box x=-1.13 y=0.935 z=-9.13 w=0.34 h=1.63 d=0.14 al=gate9
 call lg_box x=-0.68 y=0.995 z=-9.13 w=0.34 h=1.75 d=0.14 al=gate9
 call lg_box x=-0.23 y=0.935 z=-9.13 w=0.34 h=1.63 d=0.14 al=gate9
@@ -2271,21 +2271,21 @@ call lg_box x=-3 y=0.29 z=2.3 w=0.16 h=0.98 d=0.16 al=c6tab
 call lg_box x=-3 y=0.29 z=3.7 w=0.16 h=0.98 d=0.16 al=c6tab
 call lg_box x=3 y=0.29 z=2.3 w=0.16 h=0.98 d=0.16 al=c6tab
 call lg_box x=3 y=0.29 z=3.7 w=0.16 h=0.98 d=0.16 al=c6tab
-place Dinnerchair_01 c6ch at -2.6 1.35 y=0 yaw=0
+place Dinnerchair_01 c6ch at -2.6 1.35 y=0 yaw=180
 call lg_disc x=-2.6 y=0.93 z=2.55 d=0.5 t=0.03 al=c6plate tilt=90 yaw=0
-place Dinnerchair_01 c6ch at -2.6 4.65 y=0 yaw=180
+place Dinnerchair_01 c6ch at -2.6 4.65 y=0 yaw=0
 call lg_disc x=-2.6 y=0.93 z=3.45 d=0.5 t=0.03 al=c6plate tilt=90 yaw=0
-place Dinnerchair_01 c6ch at -0.87 1.35 y=0 yaw=0
+place Dinnerchair_01 c6ch at -0.87 1.35 y=0 yaw=180
 call lg_disc x=-0.87 y=0.93 z=2.55 d=0.5 t=0.03 al=c6plate tilt=90 yaw=0
-place Dinnerchair_01 c6ch at -0.87 4.65 y=0 yaw=180
+place Dinnerchair_01 c6ch at -0.87 4.65 y=0 yaw=0
 call lg_disc x=-0.87 y=0.93 z=3.45 d=0.5 t=0.03 al=c6plate tilt=90 yaw=0
-place Dinnerchair_01 c6ch at 0.86 1.35 y=0 yaw=0
+place Dinnerchair_01 c6ch at 0.86 1.35 y=0 yaw=180
 call lg_disc x=0.86 y=0.93 z=2.55 d=0.5 t=0.03 al=c6plate tilt=90 yaw=0
-place Dinnerchair_01 c6ch at 0.86 4.65 y=0 yaw=180
+place Dinnerchair_01 c6ch at 0.86 4.65 y=0 yaw=0
 call lg_disc x=0.86 y=0.93 z=3.45 d=0.5 t=0.03 al=c6plate tilt=90 yaw=0
-place Dinnerchair_01 c6ch at 2.59 1.35 y=0 yaw=0
+place Dinnerchair_01 c6ch at 2.59 1.35 y=0 yaw=180
 call lg_disc x=2.59 y=0.93 z=2.55 d=0.5 t=0.03 al=c6plate tilt=90 yaw=0
-place Dinnerchair_01 c6ch at 2.59 4.65 y=0 yaw=180
+place Dinnerchair_01 c6ch at 2.59 4.65 y=0 yaw=0
 call lg_disc x=2.59 y=0.93 z=3.45 d=0.5 t=0.03 al=c6plate tilt=90 yaw=0
 call lg_box x=-1.7 y=1.2 z=3 w=0.1 h=0.6 d=0.1 al=c6silver
 call lg_box x=-1.7 y=1.625 z=3 w=0.08 h=0.25 d=0.08 al=c6cand
@@ -3032,14 +3032,14 @@ call lg_box x=0.8 y=20.87 z=-6.11 w=0.14 h=0.14 d=0.06 al=nine7
 call lg_box x=1.2 y=20.87 z=-6.11 w=0.14 h=0.14 d=0.06 al=nine8
 call lg_box x=1.6 y=20.87 z=-6.11 w=0.14 h=0.14 d=0.06 al=nine9
 call lg_box x=-1.5 y=20.3 z=-6.25 w=0.28 h=0.4 d=0.3 al=lampg
-place Story_Light lm_board at -1.5 -6.6 y=20 yaw=0
+place Story_Light lm_board_b at -1.5 -6.6 y=20 yaw=0
 call lg_box x=1.5 y=20.3 z=-6.25 w=0.28 h=0.4 d=0.3 al=lampg
-place Story_Light lm_board at 1.5 -6.6 y=20 yaw=0
+place Story_Light lm_board_b at 1.5 -6.6 y=20 yaw=0
 place TangaroaKitchen_StoveOven stove at -5.4 1.2 y=18.2 yaw=90
 place Table_Dining_01 ktable at 0 1.6 y=18.2 yaw=0
-place Dinnerchair_01 - at -0.6 0.2 y=18.2 yaw=0
-place Dinnerchair_01 - at -0.6 3 y=18.2 yaw=180
-place "VG_DecorationPrefabBase_Bookshelf Filled 1 Variant" - at 5.55 3.4 y=18.2 yaw=270
+place Dinnerchair_01 - at -0.6 0.2 y=18.2 yaw=180
+place Dinnerchair_01 - at -0.6 3 y=18.2 yaw=0
+place "VG_DecorationPrefabBase_Bookshelf Filled 1 Variant" - at 5.87 3.4 y=18.2 yaw=0
 place Placeable_Rug_Round_Large - at 1 -2.2 y=18.2 yaw=0
 place Placeable_Mug cup1 at -0.9 1.2 y=19.12 yaw=30
 place Placeable_Mug cup2 at -0.3 2.1 y=19.12 yaw=200
@@ -3183,11 +3183,11 @@ prop letters beh.use=Count the letters
 prop letters on.use=message||Fourteen letters, one a year, WREN on every one. None of them has been opened. They have been dusted, though. Two of them have been held up to the light.
 prop boots beh.use=Look at the boots
 prop boots on.use=message||Yellow, and size seven years. Next to them stands an empty place, the size of a grown-up pair. The floor is still wet there.
-place Balboa_DecorationPrefabBase_Desk - at 0 1.2 y=29.9 yaw=0
-place Armchair_01 - at 0 -0.6 y=29.9 yaw=0
+place Balboa_DecorationPrefabBase_Desk - at 0 1.2 y=29.9 yaw=180
+place Armchair_01 - at 0 -0.6 y=29.9 yaw=180
 place Placeable_WorldGlobe - at -3.8 -1.8 y=29.9 yaw=30
-place "VG_DecorationPrefabBase_Bookshelf Filled 1 Variant" - at -5.5 1 y=29.9 yaw=90
-place "VG_DecorationPrefabBase_Bookshelf Filled 1 Variant" - at -5.5 3 y=29.9 yaw=90
+place "VG_DecorationPrefabBase_Bookshelf Filled 1 Variant" - at -5.87 1 y=29.9 yaw=180
+place "VG_DecorationPrefabBase_Bookshelf Filled 1 Variant" - at -5.87 3 y=29.9 yaw=180
 place Note_Paper ledger at 0.3 1.2 y=30.87 yaw=180
 place Placeable_Candlestick - at -0.9 1.3 y=30.85 yaw=0
 place Story_Light lm_house at 0 0 y=32.9 yaw=0
@@ -3199,6 +3199,7 @@ call lg_box x=0 y=35.5 z=0 w=1.48 h=1.48 d=0.14 al=moonin
 place Loot_ChestLarge lampbox at -3.6 1.6 y=33.8 yaw=90
 place Note_Paper moonnote at -3.4 -0.6 y=33.8 yaw=90
 place Story_Light lm_house at 0 2 y=36 yaw=0
+prop lm_house light.bare=1
 prop moonin obj.name=moon upstairs
 prop moonrim obj.name=moon upstairs
 prop moonin beh.use=Take the moon down
@@ -3215,6 +3216,7 @@ prop skyline zip.slack=-0.692
 push at 0 0 h=0
 call lg_box x=5.9 y=36.35 z=0 w=0.3 h=0.3 d=2.2 al=lampg
 place Story_Light lm_moonaway at 5.6 0 y=36 yaw=0
+prop lm_moonaway light.bare=1
 pop
 push at -5.9 0 h=36.4 yaw=270
 call lg_ch_M x=-2.121 y=0 z=0 c=0.07 d=0.05 al=archt
@@ -3264,6 +3266,7 @@ place Story_Light lm_cave at 0 5 y=8.05 yaw=0
 place Story_Light lm_cave at 0 16 y=8.05 yaw=0
 place Story_Light lm_cave at -14 3 y=8.05 yaw=0
 place Story_Light lm_cave at -25 2.4 y=8.05 yaw=0
+prop lm_cave light.bare=1
 place Placeable_Lantern_Basic - at -1.2 27 y=6 yaw=0
 place Placeable_Lantern_Basic - at -29 3.4 y=6 yaw=0
 pop
@@ -3294,9 +3297,9 @@ call lg_ch_S x=3.545 y=0 z=0 c=0.085 d=0.06 al=archt
 pop
 push at 0 0 h=0
 call lg_box x=59.4 y=7.65 z=-3.2 w=0.4 h=0.5 d=0.4 al=lampg
-place Story_Light lm_board at 59.2 -3.2 y=7.2 yaw=0
+place Story_Light lm_board_b at 59.2 -3.2 y=7.2 yaw=0
 call lg_box x=59.4 y=7.65 z=3.2 w=0.4 h=0.5 d=0.4 al=lampg
-place Story_Light lm_board at 59.2 3.2 y=7.2 yaw=0
+place Story_Light lm_board_b at 59.2 3.2 y=7.2 yaw=0
 call lg_box x=84 y=5.59 z=-3.8 w=0.52 h=0.12 d=3.6 al=bench
 call lg_box x=83.69 y=5.915 z=-3.8 w=0.1 h=0.77 d=3.6 al=bench2
 call lg_box x=84 y=5.165 z=-5.35 w=0.4 h=0.73 d=0.2 al=bench2
@@ -3520,7 +3523,7 @@ call lg_box x=109.3 y=4.51 z=-6.2 w=0.4 h=0.22 d=0.32 al=foot
 call lg_box x=109.3 y=4.51 z=-7.45 w=0.4 h=0.22 d=0.32 al=foot
 call lg_box x=109.3 y=4.51 z=-8.7 w=0.4 h=0.22 d=0.32 al=foot
 call lg_box x=109.3 y=4.51 z=-9.95 w=0.4 h=0.22 d=0.32 al=foot
-place Story_Light lm_stage at 110 -4 y=5 yaw=0
+place Story_Light lm_stage at 110 -4 y=5.80 yaw=0
 call lg_box x=109.3 y=4.51 z=1.2 w=0.4 h=0.22 d=0.32 al=foot
 call lg_box x=109.3 y=4.51 z=2.45 w=0.4 h=0.22 d=0.32 al=foot
 call lg_box x=109.3 y=4.51 z=3.7 w=0.4 h=0.22 d=0.32 al=foot
@@ -3529,7 +3532,8 @@ call lg_box x=109.3 y=4.51 z=6.2 w=0.4 h=0.22 d=0.32 al=foot
 call lg_box x=109.3 y=4.51 z=7.45 w=0.4 h=0.22 d=0.32 al=foot
 call lg_box x=109.3 y=4.51 z=8.7 w=0.4 h=0.22 d=0.32 al=foot
 call lg_box x=109.3 y=4.51 z=9.95 w=0.4 h=0.22 d=0.32 al=foot
-place Story_Light lm_stage at 110 4 y=5 yaw=0
+place Story_Light lm_stage at 110 4 y=5.80 yaw=0
+prop lm_stage light.bare=1
 call lg_box x=115.5 y=8.9 z=-12.5 w=7 h=0.2 d=0.2 al=beamw
 call lg_box x=112.1 y=6.65 z=-12.5 w=0.2 h=4.5 d=0.2 al=beamw
 call lg_box x=118.9 y=6.65 z=-12.5 w=0.2 h=4.5 d=0.2 al=beamw
@@ -3639,6 +3643,9 @@ place Note_Paper cue8 at 119.6 -10.4 y=5.4 yaw=0
 prop cue8 obj.name=cue8
 prop cue8 beh.hidden=1
 place Story_Light lm_prompt at 116 -11 y=7.8 yaw=0
+prop lm_prompt light.bare=1
+call lg_box x=116 y=6.26 z=-11 w=0.08 h=3.72 d=0.08 al=beamw
+call lg_box x=116 y=4.43 z=-11 w=0.4 h=0.06 d=0.4 al=beamw
 call lg_box x=116 y=8.2 z=-11 w=0.4 h=0.2 d=0.4 al=lampg
 call lg_box x=122.85 y=6.6 z=3.5 w=0.5 h=2.6 d=6.6 al=shipA
 call lg_box x=122.835 y=8.55 z=3.5 w=0.43 h=1.3 d=5.4 al=shipAw
@@ -3761,12 +3768,15 @@ call lg_box x=119.3 y=6.3 z=1.5 w=.2 h=.22 d=.2 al=bph yaw=20
 prop boat obj.name=boat
 prop boat beh.hidden=1
 prop boat beh.bob=0.15
+prop boat beh.phase=0
 prop bp obj.name=boat
 prop bp beh.hidden=1
 prop bp beh.bob=0.15
+prop bp beh.phase=0
 prop bph obj.name=boat
 prop bph beh.hidden=1
 prop bph beh.bob=0.15
+prop bph beh.phase=0
 call lg_box x=125.8 y=10.6 z=0 w=.16 h=4.6 d=2.66 al=moonout tilt=0
 call lg_box x=125.8 y=10.6 z=0 w=.16 h=4.6 d=2.66 al=moonout tilt=90
 call lg_box x=125.8 y=10.6 z=0 w=.16 h=4.6 d=2.66 al=moonout tilt=30
@@ -3787,6 +3797,7 @@ prop mhook else.use=message||An empty hook, on a rope, in the middle of the stag
 place Story_Light lm_moon at 123 0 y=9 yaw=0
 place Story_Light lm_moon at 121 -5 y=8 yaw=0
 place Story_Light lm_moon at 121 5 y=8 yaw=0
+prop lm_moon light.bare=1
 place Zone_Atmosphere airstage at 104 0 y=5 yaw=0
 prop airstage obj.name=air stage
 prop airstage zone.radius=34
@@ -3999,7 +4010,8 @@ call lg_box x=113.15 y=5.325 z=17.525 w=0.3 h=0.25 d=0.15 al=plamp
 prop plamp obj.name=power lamp
 prop plamp beh.hidden=1
 place Note_Paper powernote at 113.6 15.5 y=3.06 yaw=0
-place Story_Light lm_board at 114.8 15.4 y=5.4 yaw=0
+place Story_Light lm_board_b at 114.8 15.4 y=5.4 yaw=0
+prop lm_board_b light.bare=1
 pop
 # --- the quarry of games that did not work ---------------------------------------------------------------------------------
 push at 0 0 h=0
@@ -4130,7 +4142,7 @@ call lg_box x=-9.5 y=7.7 z=100 w=4.2 h=0.2 d=0.3 al=beamw
 call lg_box x=-9.5 y=6.25 z=100 w=2.5 h=2.5 d=.05 al=pthund
 call lg_box x=8 y=4.95 z=106 w=2.4 h=.9 d=1.6 al=card yaw=20
 call lg_box x=10 y=4.8 z=103.4 w=1.4 h=.6 d=1.4 al=card2 yaw=50
-call lg_box x=-11 y=4.85 z=106 w=1.9 h=.7 d=1.9 al=card yaw=15
+call lg_box x=-9.9 y=4.85 z=105.6 w=1.9 h=.7 d=1.9 al=card yaw=15
 pop
 push at -6 94.5 h=4.5 yaw=30
 call lg_box x=0 y=0.6 z=0 w=1.2 h=1.2 d=1.2 al=dice
@@ -4171,9 +4183,9 @@ pop
 push at 0 0 h=0
 place Note_Board bonesign at 3.2 90.5 y=4.7 yaw=180
 place Note_Paper dominote at -8.8 109 y=4.5 yaw=60
-place Loot_Crate rcq1 at 11 108.5 y=4.5 yaw=40
-place Loot_Crate rcq2 at -12 103 y=4.5 yaw=120
-place Story_Light lm_board at 0 100 y=8 yaw=0
+place Loot_Crate rcq1 at 9.6 108.5 y=4.5 yaw=40
+place Loot_Crate rcq2 at -10.2 102.9 y=4.5 yaw=120
+place Story_Light lm_board at 0 100 ground yaw=0
 pop
 # --- the orchard, the washing line with the sea on it, the trading post ----------------------------------------------------
 push at 0 0 h=0
@@ -4223,7 +4235,7 @@ call lg_box x=41.76 y=5.95 z=-104 w=2.24 h=0.1 d=9.4 al=awn2
 call lg_box x=44 y=5.95 z=-104 w=2.24 h=0.1 d=9.4 al=awn1
 call lg_box x=46.24 y=5.95 z=-104 w=2.24 h=0.1 d=9.4 al=awn2
 call lg_box x=48.48 y=5.95 z=-104 w=2.24 h=0.1 d=9.4 al=awn1
-place Story_Light lm_board at 44 -104.5 y=5.3 yaw=0
+place Story_Light lm_board at 44 -104.5 ground yaw=0
 pop
 place Loot_Barrel - at 35 -109 ground yaw=20 sit
 place Loot_Barrel - at 37 -111 ground yaw=70 sit
@@ -4658,8 +4670,11 @@ note cue6 Prompt Book, page 6 | OTTOLINE:\nBut he was still there, you see. Ever
 note cue7 Prompt Book, the last page | OTTOLINE:\nAnd he counted. Ninety-seven. Ninety-eight. Ninety-nine.\n\n(Here there is nothing written. Pull NO rope. Stand still, by the book, for ten seconds. Let it be quiet.)
 note letter A Letter for the Table | Dear player,\n\nthe tea is for you. The other cup isn't mine. It was here when I came in, and it is still warm.\n\nYou have walked over ten islands to find out something that I could have said in one sentence. Here it is. I had a son, and he was brave, and I miss him.\n\nIt took me nineteen years and a whole sea to get it down on paper, and now that it stands there it isn't even long.\n\nThe game is yours now. You have passed every square, so there's nothing left but to begin. Take what is in the chest. And look at the chess table before you go. I looked at it this morning, and it was still her move.\n\nI don't think that it is any longer.\n\nBarnaby Quill\n\nP. S. Wren says that two more boards are being laid. I have not been told where. I think that it is my turn to be it.
 prop lm_board obj.name=Lamp
+prop lm_board_b obj.name=Lamp
 prop lm_board light.group=board
+prop lm_board_b light.group=board
 prop lm_board light.on=1
+prop lm_board_b light.on=1
 prop lm_cave obj.name=Lamp
 prop lm_cave light.group=cave
 prop lm_cave light.on=1
@@ -5059,4 +5074,15 @@ quest3 done=Ottoline says that they were always better in the second half.
 quest3 reward=Leather*4;TradeToken*1
 clear at -60 -104 r=1
 call nest x=-60 z=-104 al=fnest items=Feather*4;TradeToken*1 msg="A nest of old tickets and one yellow thread. All of the tickets say: ADMIT ONE. Somebody has written MORE on one of them."
+# hanging rocks
+clear at 34.6 138.6 r=1.2 all only=^CaravanIsland_SmallRock_2\b
+clear at 29.4 142.0 r=1.2 all only=^CaravanIsland_SmallRock_2\b
+clear at -6.3 149.8 r=1.2 all only=^CaravanIsland_SmallRock_1\b
+clear at 31.1 113.4 r=1.2 all only=^CaravanIsland_SmallRock_2\b
+clear at -1.4 124.7 r=1.2 all only=^CaravanIsland_BrownGrass\b
+clear at 1.1 143.6 r=1.2 all only=^Log\b
+clear at 36.5 116.6 r=1.2 all only=^Log\b
+clear at 40.2 120.1 r=1.2 all only=^Log\b
+clear at 64.1 -40.3 r=1.2 all only=^Log\b
+clear at -25.8 120.6 r=1.2 all only=^Log\b
 save The Final Square

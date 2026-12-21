@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -216,6 +216,54 @@ namespace DynamicIslands
 				try { if (Directory.Exists(TestLibraryFolder)) Directory.Delete(TestLibraryFolder, true); } catch { }
 			}
 			if (ok) Log("PASS: library browse"); else Fail("library browse");
+		}
+
+		[ConsoleCommand(name: "CILibraryRecommended", docs: "Dev, main menu: the ISLAND LIBRARY's Storylines tab with a recommended (featured) plan among others, from a library written to disk (file://): it comes first under the heading RECOMMENDED - START HERE, then MORE STORYLINES; its row is taller with a golden RECOMMENDED tag and frame, the others have none; the detail says RECOMMENDED; the window fits the screen (picture library_recommended). Cleans up")]
+		public static void LibraryRecommendedCommand() { StartTest(LibraryRecommendedRoutine()); }
+
+		static IEnumerator LibraryRecommendedRoutine()
+		{
+			bool ok = true;
+			if (Directory.Exists(TestLibraryFolder)) Directory.Delete(TestLibraryFolder, true);
+			Directory.CreateDirectory(TestLibraryFolder);
+			try
+			{
+				// three plans; the recommended one would come last by title
+				Func<string, string, bool, Color, Dictionary<string, object>> plan = (id, t, feat, c) => TestEntry(LibraryPack.KindPlan,
+					new LibraryInfo { id = id, title = t, author = "CI Tester", summary = feat ? "Fourteen islands, one long story: the newest storyline, made to be played first." : "an older test storyline", icon = "icon.jpg", pictures = new[] { "picture1.jpg" }, featured = feat, kind = LibraryPack.KindPlan },
+					new Dictionary<string, byte[]> { { "icon.jpg", TestJpg(c) }, { "picture1.jpg", TestJpg(c) } });
+				WriteTestIndex(plan("ci-rec-a", "Abbey Trail", false, Color.blue), plan("ci-rec-z", "Zenith Long Story", true, Color.yellow), plan("ci-rec-m", "Middle Waters", false, Color.green));
+				LibraryClient.TestAddress = "file:///" + TestLibraryFolder.Replace('\\', '/') + "/";
+				LibraryClient.Forget();
+				LibraryWindow.Open(0);
+				yield return LoadList(false);
+				yield return new WaitForSecondsRealtime(1.2f);
+				List<string> shown = LibraryWindow.Shown().ToList();
+				Check(ref ok, shown.SequenceEqual(new[] { "ci-rec-z", "ci-rec-a", "ci-rec-m" }), "the recommended storyline comes first, then the others by title: " + string.Join(", ", shown.ToArray()));
+				Button z = LibraryWindow.Row("ci-rec-z"), a = LibraryWindow.Row("ci-rec-a");
+				Transform list = z != null ? z.transform.parent : null;
+				List<string> heads = list != null ? list.Cast<Transform>().Where(t => t.name == "Heading" && t.gameObject.activeSelf).Select(t => t.GetComponent<Text>().text).ToList() : new List<string>();
+				Check(ref ok, heads.Count == 2 && heads[0].StartsWith("RECOMMENDED") && heads[1] == "MORE STORYLINES", "the list has the headings RECOMMENDED and MORE STORYLINES: " + string.Join(" | ", heads.ToArray()));
+				Check(ref ok, list != null && z.transform.GetSiblingIndex() == 1 && a.transform.GetSiblingIndex() == 3, "the recommended row sits under the first heading, the others under the second");
+				Transform tag = z != null ? z.transform.Find("Recommended") : null;
+				Check(ref ok, tag != null && tag.GetComponentInChildren<Text>().text == "RECOMMENDED" && a != null && a.transform.Find("Recommended") == null, "the recommended row has the RECOMMENDED tag, the others don't");
+				Check(ref ok, z != null && a != null && z.GetComponent<RectTransform>().rect.height > a.GetComponent<RectTransform>().rect.height + 10f, "the recommended row is taller");
+				LibraryWindow.Select("ci-rec-z");
+				yield return new WaitForSecondsRealtime(0.8f);
+				Check(ref ok, LibraryWindow.Root.GetComponentsInChildren<Text>().Any(t => t.text.StartsWith("RECOMMENDED  -  World plan")), "the detail says RECOMMENDED");
+				var off = OffScreen(LibraryWindow.Root.gameObject, Screen.width, Screen.height);
+				Check(ref ok, off.Count == 0, "the window fits the screen" + (off.Count > 0 ? " - off: " + string.Join(", ", off.Take(4).ToArray()) : ""));
+				Screenshot(new[] { "library_recommended" });
+				yield return new WaitForSecondsRealtime(0.6f);
+			}
+			finally
+			{
+				LibraryClient.TestAddress = null;
+				LibraryClient.Forget();
+				if (LibraryWindow.IsOpen) LibraryWindow.Close();
+				try { if (Directory.Exists(TestLibraryFolder)) Directory.Delete(TestLibraryFolder, true); } catch { }
+			}
+			if (ok) Log("PASS: library recommended"); else Fail("library recommended");
 		}
 
 		[ConsoleCommand(name: "CILibraryTicks", docs: "Dev, main menu: the ISLAND LIBRARY's tick boxes (3.6.1) against a library written to disk (file://): the World plans tab has none, the Islands tab one per island not installed; a click ticks one, Tick all ticks all and turns into Untick all, Download ticked installs them all one after another, then they are Installed with no tick box. Cleans up")]

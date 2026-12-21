@@ -1,0 +1,8 @@
+# The Meridian Forward: every cave mouth that the quest play does not walk through, walked in from outside on foot
+island The Meridian Forward
+offset 6.3741 2.6392
+hour 10
+# bedcave front
+walk 34.9 26.3 to 33 28 to 24 36 to 14 42 to 8 50 to 1 50 to -5 48.2
+# bedcave back
+walk 21 75.3 to 20 73 to 14 60 to 8 50

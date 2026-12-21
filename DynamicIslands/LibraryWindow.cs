@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -242,7 +242,15 @@ namespace DynamicIslands.Editor
 			rows.Clear();
 			List<LibraryEntry> shown = ForTab().ToList();
 			empty.text = LibraryClient.Entries == null ? (LibraryClient.LastError ?? "") : shown.Count == 0 ? (tab == 0 ? "No storylines" : tab == 2 ? "No community islands" : "No islands") + (search.text.Trim().Length > 0 ? " match the search." : " in the library yet.") : "";
-			foreach (LibraryEntry e in shown) AddRow(e);
+			// The Storylines tab puts the recommended ones (featured) under a heading of their own, the rest under "More storylines"
+			bool split = tab == 0 && shown.Any(x => x.Info.featured) && shown.Any(x => !x.Info.featured);
+			bool headed = false;
+			foreach (LibraryEntry e in shown)
+			{
+				if (split && e.Info.featured && !headed) { AddHeading("RECOMMENDED  -  START HERE"); headed = true; }
+				if (split && !e.Info.featured && headed) { AddHeading("MORE STORYLINES"); headed = false; split = false; }
+				AddRow(e);
+			}
 			if (selected == null || !shown.Contains(selected)) selected = shown.FirstOrDefault();
 			ShowDetail();
 			ShowTicks();
@@ -353,10 +361,19 @@ namespace DynamicIslands.Editor
 			ShowList();
 		}
 
+		/// <summary>A small heading line in the list (the Storylines tab: recommended, then the others).</summary>
+		static void AddHeading(string text)
+		{
+			Text h = UIKit.Label(list, text, 12, UIKit.Accent, TextAnchor.LowerLeft, FontStyle.Bold, "Heading");
+			UIKit.Size(h.gameObject, -1, 22f);
+		}
+
 		static void AddRow(LibraryEntry e)
 		{
 			LibraryEntry entry = e;
-			Button b = UIKit.Button(list, "", () => { selected = entry; pictureIndex = 0; pendingRemove = false; pendingUpdate = false; ShowDetail(); }, null, -1, 64f, 13);
+			// A recommended storyline (featured plan) gets a taller row, a golden frame and a RECOMMENDED tag
+			bool star = e.Info.IsPlan && e.Info.featured;
+			Button b = UIKit.Button(list, "", () => { selected = entry; pictureIndex = 0; pendingRemove = false; pendingUpdate = false; ShowDetail(); }, null, -1, star ? 84f : 64f, 13);
 			b.name = RowPrefix + e.Info.id;
 			UIKit.Flat(b);
 			UIKit.LabelOf(b).text = "";
@@ -382,20 +399,35 @@ namespace DynamicIslands.Editor
 				UIKit.Hint(box.gameObject, "Tick it to download it together with the other ticked islands (Download ticked)");
 				box.gameObject.SetActive(Tickable(e));
 			}
-			RawImage icon = UIKit.Picture(b.transform, null, 56, 56, "Icon");
+			float pic = star ? 74f : 56f;
+			RawImage icon = UIKit.Picture(b.transform, null, pic, pic, "Icon");
 			RectTransform ir = icon.rectTransform;
-			ir.anchorMin = ir.anchorMax = new Vector2(0f, 0.5f); ir.pivot = new Vector2(0f, 0.5f); ir.anchoredPosition = new Vector2(4f + left, 0f); ir.sizeDelta = new Vector2(56f, 56f);
-			Text name = UIKit.Label(b.transform, e.Info.title, 14, UIKit.TextColor, TextAnchor.UpperLeft, FontStyle.Bold, "Name");
-			UIKit.Stretch(name.rectTransform, 70 + left, 110, 6, 30);
+			ir.anchorMin = ir.anchorMax = new Vector2(0f, 0.5f); ir.pivot = new Vector2(0f, 0.5f); ir.anchoredPosition = new Vector2(4f + left, 0f); ir.sizeDelta = new Vector2(pic, pic);
+			left += (int)pic - 56;
+			Text name = UIKit.Label(b.transform, e.Info.title, star ? 16 : 14, star ? UIKit.Accent : UIKit.TextColor, TextAnchor.UpperLeft, FontStyle.Bold, "Name");
+			UIKit.Stretch(name.rectTransform, 70 + left, 120, 6, star ? 50 : 30);
 			// (its difficulty when the list says: TODO 4d)
 			string difficulty = IslandDifficulty.Label(e.Monsters);
 			Text sub = UIKit.Label(b.transform, "by " + e.Info.author + "  -  " + (difficulty.Length > 0 ? difficulty + "  -  " : "") + e.Info.summary, 11, UIKit.TextMuted, TextAnchor.UpperLeft, FontStyle.Normal, "Sub");
-			UIKit.Stretch(sub.rectTransform, 70 + left, 110, 28, 4);
+			UIKit.Stretch(sub.rectTransform, 70 + left, star ? 120 : 110, star ? 30 : 28, 4);
 			sub.horizontalOverflow = HorizontalWrapMode.Wrap; sub.verticalOverflow = VerticalWrapMode.Truncate;
 			LibraryClient.State st = LibraryClient.StateOf(e);
-			string badge = st == LibraryClient.State.Update ? "UPDATE" : st == LibraryClient.State.Installed ? "INSTALLED" : e.Info.featured ? "FEATURED" : "";
-			Text bd = UIKit.Label(b.transform, badge, 11, st == LibraryClient.State.NotInstalled ? UIKit.Accent : UIKit.Good, TextAnchor.MiddleRight, FontStyle.Bold, "Badge");
-			UIKit.Stretch(bd.rectTransform, 10, 10, 0, 0);
+			string badge = st == LibraryClient.State.Update ? "UPDATE" : st == LibraryClient.State.Installed ? "INSTALLED" : e.Info.featured && !star ? "FEATURED" : "";
+			Text bd = UIKit.Label(b.transform, badge, 11, st == LibraryClient.State.NotInstalled ? UIKit.Accent : UIKit.Good, star ? TextAnchor.LowerRight : TextAnchor.MiddleRight, FontStyle.Bold, "Badge");
+			UIKit.Stretch(bd.rectTransform, 10, 10, 0, star ? 8 : 0);
+			if (star)
+			{
+				// the golden tag top right, and a golden frame round the row
+				RectTransform tag = UIKit.Rect("Recommended", b.transform);
+				tag.anchorMin = tag.anchorMax = tag.pivot = new Vector2(1f, 1f);
+				tag.anchoredPosition = new Vector2(-8f, -8f);
+				tag.sizeDelta = new Vector2(108f, 20f);
+				UIKit.Background(tag.gameObject, UIKit.Accent, 4).raycastTarget = false;
+				Text tt = UIKit.Label(tag, "RECOMMENDED", 11, UIKit.AccentText, TextAnchor.MiddleCenter, FontStyle.Bold, "Text");
+				UIKit.Stretch(tt.rectTransform);
+				UIKit.Border(b.transform, UIKit.Accent, 8, 2f);
+				UIKit.Hint(b.gameObject, "Recommended: the storyline we suggest you play first");
+			}
 			rows[e.Info.id] = b;
 			if (!string.IsNullOrEmpty(e.Info.icon))
 				DynamicIslands.instance.StartCoroutine(LibraryClient.Picture(e, e.Info.icon, tex => { if (icon != null) icon.texture = tex; }));
@@ -423,7 +455,7 @@ namespace DynamicIslands.Editor
 			if (!any) return;
 			LibraryInfo i = selected.Info;
 			title.text = i.title;
-			meta.text = (i.IsPlan ? "World plan" : selected.IsCommunity ? "Community island" : "Island") + " by " + i.author + "  -  version " + i.version + (selected.Updated.Length > 0 ? ", " + selected.Updated : "") +
+			meta.text = (i.IsPlan && i.featured ? "RECOMMENDED  -  " : "") + (i.IsPlan ? "World plan" : selected.IsCommunity ? "Community island" : "Island") + " by " + i.author + "  -  version " + i.version + (selected.Updated.Length > 0 ? ", " + selected.Updated : "") +
 				"  -  " + Math.Max(1, selected.Size / 1024) + " KB" + (i.IsPlan ? ", " + selected.Islands + " island(s)" : "") +
 				(i.players.Length > 0 ? "  -  players " + i.players : "") +(i.basedOn.Length > 0 ? "\nBased on " + i.basedOn : "");
 			quest.text = QuestLine(i);

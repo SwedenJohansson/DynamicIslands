@@ -402,6 +402,13 @@ namespace DynamicIslands.Editor
 			Raise();
 		}
 
+		/// <summary>Dev tests (12-21): a story item as never found on this machine - a play's clean start in a test world
+		/// where an earlier run found it (a collect step counts finds, also those used up, so it was done at once).</summary>
+		public static void ForgetForTest(string id)
+		{
+			if (held.Remove(StoryItems.IdOf(id))) Raise();
+		}
+
 		static void Raise() { if (Changed != null) try { Changed(); } catch { } }
 
 		#region Changes

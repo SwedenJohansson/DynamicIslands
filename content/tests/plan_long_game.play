@@ -1,0 +1,39 @@
+# Play test of the plan 'The Long Game' (CIPlay plan_long_game, in a test world 'CI ...'): a main story in place of
+# Raft's - each island's frequency comes when the quest before it is done, it is tuned to on the Receiver and played to
+# its end with its own test. The four later ones come 10, 10, 10-20 and 10 days after the one before.
+plan The Long Game
+tune opening
+include lg_01_opening_move.play
+tune wirewalker
+include lg_02_wirewalker.play
+tune meridian
+include lg_03_meridian_forward.play
+tune hush
+include lg_04_hush.play
+tune greenroom
+include lg_05_green_room.play
+tune supper
+include lg_06_supper_for_eight.play
+tune fair
+include lg_07_tin_moon_fair.play
+tune winter
+include lg_08_yesterdays_winter.play
+tune deepcount
+include lg_09_deep_count.play
+tune finalsquare
+include lg_10_final_square.play
+expect blueprints
+day +10
+tune wrensmove
+include lg_11_wrens_move.play
+day +10
+tune whaleroad
+include lg_12_the_whale_road.play
+day +20
+tune quiettable
+include lg_13_the_quiet_table.play
+day +10
+tune home
+include lg_14_somewhere_to_stay.play
+sail 6
+plan end

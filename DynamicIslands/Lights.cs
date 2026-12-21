@@ -15,7 +15,7 @@ namespace DynamicIslands.Editor
 	/// </summary>
 	public static class Lights
 	{
-		public const string ObjectName = "Story_Light", GroupProp = "light.group", OnProp = "light.on";
+		public const string ObjectName = "Story_Light", GroupProp = "light.group", OnProp = "light.on", BareProp = "light.bare";
 		public const string Verb = "light", LightCheck = "light", GroupCheck = "lights", QuestType = "lights";
 		public const string LitEvent = "lit", UnlitEvent = "unlit", AllLitEvent = "alllit", GroupPrefix = "group:";
 		public const string Hint = "a light players switch on and off (use key): its group, \"lit\"/\"unlit\"/\"alllit\" events, the light action and checks make light puzzles";
@@ -24,6 +24,10 @@ namespace DynamicIslands.Editor
 		public static string GroupOf(IDictionary<string, string> p) { return ObjectProps.Get(p, GroupProp).Trim(); }
 		public static bool StartsOn(IDictionary<string, string> p) { string v = ObjectProps.Get(p, OnProp).Trim().ToLowerInvariant(); return v == "1" || v == "true" || v == "on"; }
 		public static bool IsLight(string name, IDictionary<string, string> p) { return Is(name) || (p != null && GroupOf(p).Length > 0); }
+		/// <summary>A puzzle light that is only its light (light.bare=1): no post or bulb in the world, the light where the
+		/// object stands - for a lamp the builder made of other things (a ceiling lamp, a fire). Players can't switch it
+		/// unless it has use lines of its own; actions still do.</summary>
+		public static bool IsBare(string name, IDictionary<string, string> p) { return Is(name) && p != null && ObjectProps.Get(p, BareProp).Trim() == "1"; }
 		static bool IsLight(IslandObjectRef r) { return r != null && IsLight(r.ObjectName, r.Props); }
 
 		/// <summary>The signal a group sends when all its lights are on.</summary>
@@ -41,6 +45,13 @@ namespace DynamicIslands.Editor
 		public static IDictionary<string, string> Expand(string objectName, IDictionary<string, string> props)
 		{
 			if (props == null || !IsLight(objectName, props)) return props;
+			if (IsBare(objectName, props) && ObjectProps.Get(props, "on.use").Trim().Length == 0)
+			{
+				if (ObjectProps.Get(props, BehaviourProps.Use).Length == 0) return props;
+				var bare = new Dictionary<string, string>(props);
+				bare.Remove(BehaviourProps.Use);
+				return bare;
+			}
 			List<ObjAction> use = ObjAction.ParseLines(ObjectProps.Get(props, "on.use"));
 			bool self = use.Any(a => (a.Verb == "switch" || a.Verb == "open" || a.Verb == "close" || a.Verb == Verb) && (a.Target.Trim().Length == 0 || a.Target.Trim().Equals("self", StringComparison.OrdinalIgnoreCase)));
 			bool label = ObjectProps.Get(props, BehaviourProps.Use).Length > 0;
@@ -73,6 +84,11 @@ namespace DynamicIslands.Editor
 		{
 			foreach (Transform t in go.GetComponentsInChildren<Transform>(true))
 				if (t.name == ContentCatalog.MarkerOnly && t.GetComponent<TextMesh>() != null) t.gameObject.SetActive(false);
+			if (r != null && IsBare(r.ObjectName, r.Props))
+			{
+				Transform marker = go.transform.Find("Marker");
+				if (marker != null) marker.gameObject.SetActive(false);
+			}
 			go.AddComponent<PuzzleLight>().Ref = r;
 		}
 
@@ -156,7 +172,7 @@ namespace DynamicIslands.Editor
 				var go = new GameObject("CI_PuzzleLight");
 				go.transform.SetParent(transform, false);
 				Transform b = transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == Lights.BulbName);
-				go.transform.localPosition = b != null ? transform.InverseTransformPoint(b.position) : Vector3.up * 1.5f;
+				go.transform.localPosition = Ref != null && Lights.IsBare(Ref.ObjectName, Ref.Props) ? Vector3.zero : b != null ? transform.InverseTransformPoint(b.position) : Vector3.up * 1.5f;
 				Light l = go.AddComponent<Light>();
 				l.type = LightType.Point;
 				l.range = 9f;

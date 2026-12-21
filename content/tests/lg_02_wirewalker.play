@@ -69,7 +69,8 @@ zone The Ring Side
 expect step 15
 # the show
 use showbell
-wait 2
+# (the camera flies 15 s first, the player stands still till it is over)
+wait 17
 expect step 16
 zipride -34 17.6 30
 where

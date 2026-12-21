@@ -1,0 +1,8 @@
+# The Whale Road: its caves walked in from outside on foot, their floor at the height the things in them stand on
+island The Whale Road
+offset 1.4193 -10.8446
+hour 10
+# bone cave
+walk 43 -11.4 to 46 -10 to 52 -7 to 59 -3.6 to 62 -2.4 h=24.9
+expect stand 52 -7 h=24 below=25.9
+expect stand 62 -2.4 h=24 below=25.9

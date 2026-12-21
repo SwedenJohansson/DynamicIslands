@@ -1,0 +1,10 @@
+# Guide pictures of Wren's Move (CIPlay lg_11_wrens_move_pics): Raft's camera, from the sea and from above
+island Wren's Move
+offset 0.0067 -0.1964
+hour 20
+weather Calm
+at 0 -58
+wait 3
+picture lg11_arrive 0 4 -168 0 18 0
+picture lg11_above 104 75 -139 0 9 0
+picture lg11_behind -92 58 139 0 9 0

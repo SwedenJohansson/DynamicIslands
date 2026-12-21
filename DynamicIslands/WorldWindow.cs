@@ -701,7 +701,7 @@ namespace DynamicIslands.Editor
 		/// <summary>Our windows a player sees in a world (each closes itself on Esc).</summary>
 		public static bool AnyOpen()
 		{
-			return JournalWindow.IsOpen || NoteReader.IsOpen || CodeLock.IsOpen || ChoiceWindow.IsOpen || InfoWindow.IsOpen
+			return JournalWindow.IsOpen || NoteReader.IsOpen || CodeLock.IsOpen || Terminal.IsOpen || ChoiceWindow.IsOpen || InfoWindow.IsOpen
 				|| LevelWindow.IsOpen || BehaviourWindow.IsOpen
 				// (audit 11-09: Esc on these closed them and opened the pause menu too; cutscenes skip on Esc the same way - sweep 11-14)
 				|| CameraMoment.Active || CameraFlight.Active

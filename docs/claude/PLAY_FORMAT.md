@@ -9,6 +9,12 @@ fights and checks the quest. A plan's test plays a world plan's story the same w
 - `CIPlay <name>` reads `Mods\DynamicIslands\recipes\<name>.play`: the same folder as recipes
   (`DevTests.RecipeFolder`), not a tests folder. Sources are in the repo at `content\tests\`; nothing copies them.
 - Host only, in a world (`LoadSceneManager.IsGameSceneLoaded`, `Raft_Network.IsHost`).
+- Modes (12-20, `CIPlay <name> reloads` / `CIPlay <name> early`, `DevTests.PlayModeLines`): `reloads` adds a
+  `reload` after the step marks at a third and two thirds of the quest and a `reload island` half way. `early` does,
+  after the first `expect step n` of each step, the next step's work first (its lines but checks, pictures, waits and
+  story lines - `PlayNotEarly`), quietly (`quietCheck`: what can't be done yet doesn't fail), puts the player back
+  and checks the quest is at step n or beyond; `expect step n` then reads "n or beyond". The PASS line names the play
+  without the mode.
 - A flying island (`island` line, elevation over 3 m) is checked from below on arrival (`DevTests.FlyingOpenFromBelow`:
   the underside meets the ground at every coast point; rays from below into the rock pass the underside). `CIFlyTest`
   and `CIDeepWorld` (the flying generated `cideep`) run the same check.
@@ -52,7 +58,7 @@ expect message isn't whole
 | `offset` | `<x> <z>` | See Coordinates. |
 | `stand` | | The player on the highest gentle spot near the island terrain's top (`StandRoutine`). |
 | `at` | `<x> <z> [y=\|h=]` | The player put at the point, on what is there. |
-| `walk` | `<x> <z> to <x> <z> [to <x> <z> ...] [h=] [below=] [blocked]` | The player is put on the first point, then walks the rest with Raft's controller (`PlayWalk`). Each point must be reached within 0.7 m before 2 s stuck. `h=`: must end within 1.6 m of that height. `below=`: start on what is under that height. In a cave (a cave piece or a dug tunnel over the point) a walk starts on the cave floor, not the hill above. `blocked`: passes when the walk does not get there. |
+| `walk` | `<x> <z> to <x> <z> [to <x> <z> ...] [h=] [below=] [blocked]` | The player is put on the first point, then walks the rest with Raft's controller (`PlayWalk`). Each point must be reached within 0.7 m before 2 s stuck. `h=`: must end within 1.6 m of that height. `below=`: start on what is under that height. In a cave (a cave piece or a dug tunnel over the point) a walk starts on the cave floor, not the hill above. `blocked`: passes when the walk does not get there. `below=` within 3 m over a floor means that floor, also when a dug tunnel runs under it. |
 | `swim` | `<x> <z> <h> to <x> <z> <h> [to ...]` | Under the sea (11-09): the player put at the first point (h m over the sea) with the water controller, then swims straight at the rest, up and down too (`PlaySwim`). Each within 0.7 m before 2 s without headway. For flooded caves with a drop or climb a `walk` cannot take. |
 | `climb` | `<x> <z> [h=]` | The nearest collider whose name contains `climb`, within 3 m; the player 1 m above its foot. Passes when Raft's controller is climbing within 3 s. |
 | `zone` | `<id>` | The trigger zone with that id (any case) is entered (`ScEnterZone`). |
@@ -72,10 +78,11 @@ expect message isn't whole
 | `look` | `<object name> [seconds=2]` | Turns the player's view on the named object and keeps it there ("Look at" steps and `on.look`; stand in the zone first). `still` and `dark` steps need only `zone` + `wait` |
 | `dig` | `[n]` or `at x z` | Digs up the island's buried treasure n (or the one nearest x z, within 4 m; 0, the first: `treasure` / `Treasure_Buried`) as a player's shovel does, three digs, and picks up its chest (`BuriedTreasure`, `TreasurePoint`); its `treasure.loot` is given then. |
 | `kill` | `<label>` | Waits up to 15 s for the island's animals of that label, then defeats all of them (`ScKill`), the player moved to each, and puts the player back where it stood. |
+| `term` | `<label> <n>[,<n>...]` | Uses the computer (`term.tests`) and plays its tests n (1 = first) right on its screen (`Terminal.PlayRight`); each must end passed. |
 | `catch` | `<label> [n]` | Catches n (default 1) of the island's own spawner animals (`ScCarryHome`). |
 | `craft` / `fish` | `<Item> [n]` | The player made it (crafted or cooked) / caught it with the rod: the item in the bag and the quest told (`QuestSteps.Made` / `Caught`). It counts only while that step is the current one, as in play. No machine or rod is used: check by hand that the island has a grill in reach or tells the player to bring one. |
 | `gather` | `<Item> [n]` | Picks up the island's own pickups that give the item, nearest first, the player moved to each, with Raft's own hand pickup until n came into the bag (a `gather` step counts as in play). Passes when n came. |
-| `tame` | `<spot or animal> to <x> <z>` | Feeds one of the island's animals by hand (the food held within 3 m) and walks to x z a few steps at a time with it following, until it is in its pen. The `tame` quest step must be the current one. |
+| `tame` | `<spot or animal> to <x> <z> [to <x> <z> …]` | Feeds one of the island's animals by hand (the food held within 3 m) and walks to x z a few steps at a time with it following, until it is in its pen. More than one point = a way round things; the last is the pen. The `tame` quest step must be the current one. |
 | `plan` | `<plan name>` or `end` | Clean story slate (`PlanCleanSlate`), then the world gets the plan (`ScSetPlan`); `end` puts the world's story back to Raft's. |
 | `note` | `<Raft story island>` | Reads Raft's note that gives that island's frequency (`PlayNote`). |
 | `tune` | `<rule>` | The Receiver tuned to a plan island's frequency (`TuneTo`); the island it brings is played next. |
@@ -87,6 +94,7 @@ expect message isn't whole
 | `day` | `<n>` or `+<n>` | Raft's day counter set, or moved on by n days (a plan's `later:10` islands). |
 | `weather` | `[name]` | Raft's weather whose name contains the text, set at once (`PlayWeather`); with no name or no match, logs the weathers. |
 | `log` | `<text>` | Writes the text to the log. |
+| `reload` | `[island]` | Only in a test world: the world saved, left for the main menu and loaded again (`LeaveGame`, `LoadWorldRoutine`), the play's island found again by its id and waited for; with `island` only the island unloaded and loaded again (`GwReload`). Checks the quest is at the same step after it. |
 | `empty` | | In a `CI ` world or one `CINewWorld` made this session: the player's inventory emptied (its blueprints noted first), as a player makes room before a chest whose loot would drop for a full bag. |
 | `storespot` | `[x z] [count] [size]` | Logs up to `count` (6) clear squares of `size` m (8) on the island's own ground for a Raft store, nearest to x z first, as ready `store - at X Z ground` lines: level within 0.6 m, at least 1 m above the sea, nothing of the island in the square up to 5 m high (`DevTests.StoreSpots` in `DevTestsStore.cs`). |
 | `where` | `<name>` | Logs where the island's objects whose name starts with it are, in test coordinates, and their solid colliders' x and z extent. |

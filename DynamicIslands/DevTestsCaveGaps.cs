@@ -1906,8 +1906,51 @@ namespace DynamicIslands
 				AddToGroup(group + "_loot", e);
 				made++;
 			}
+			// chest=<alias>: one small chest deep in the cave (chestat= share of the way, 0.8 by default), against a wall on a
+			// level floor, out of the way; the recipe fills it with loot <alias> ... (a find for the one who goes all the way in)
+			string chestNote = "";
+			if (opt.ContainsKey("chest") && opt["chest"] != "-")
+			{
+				string alias = opt["chest"];
+				float share = opt.ContainsKey("chestat") ? Mathf.Clamp01(F(opt["chestat"])) : 0.8f;
+				int want = Mathf.Min(spots.Count - 1, (int)(share * spots.Count));
+				EditorGameObject chest = null;
+				for (int d = 0; d < spots.Count && chest == null; d++)
+					foreach (int i in new[] { want + d, want - d })
+					{
+						if (i < 0 || i >= spots.Count || chest != null) continue;
+						var s = spots[i];
+						foreach (int sgn in new[] { 1, -1 })
+						{
+							if (chest != null) break;
+							Vector3 side = Vector3.Cross(Vector3.up, s.Value).normalized * sgn;
+							RaycastHit? wall = FirstSolid(s.Key + Vector3.down * 0.4f, side, 4f);
+							if (!wall.HasValue || wall.Value.distance < 1.2f) continue;
+							Vector3 at = s.Key + side * (wall.Value.distance - 0.75f);
+							RaycastHit? fl = FirstSolid(at + Vector3.up * 0.5f, Vector3.down, 4f), roof = FirstSolid(at, Vector3.up, 8f);
+							if (!fl.HasValue || !roof.HasValue || Vector3.Angle(fl.Value.normal, Vector3.up) > 20f) continue;
+							if (roof.Value.point.y - fl.Value.point.y < 1.2f || (fl.Value.point.y < wet + 0.3f && !wetOk)) continue;
+							Vector2 f = FrameXZ(fl.Value.point);
+							float yaw = Mathf.Atan2(-side.x, -side.z) * Mathf.Rad2Deg;
+							var o = new Dictionary<string, string> { { "h", (fl.Value.point.y - sea).ToString("0.###", Inv) }, { "sit", "1" }, { "yaw", ((yaw + 360f) % 360f).ToString("0", Inv) } };
+							string err = Place("Loot_ChestSmall", f.x, f.y, o, out chest);
+							if (err != null) return "caveloot: " + err;
+						}
+					}
+				if (chest == null) chestNote = ", no level spot by a wall for the chest " + alias;
+				else
+				{
+					RecipeObjects[alias] = chest;
+					ReadyDefaults(chest);
+					AddToGroup(alias, chest);
+					AddToGroup(group + "_loot", chest);
+					made++;
+					chestNote = ", chest " + alias + " at " + Num(FrameXZ(chest.transform.position).x) + " " + Num(FrameXZ(chest.transform.position).y);
+				}
+			}
 			placed += made;
-			Log("  caveloot " + group + ": " + made + " placed on " + spots.Count + " dry spots inside" + (grounded > 0 ? ", " + grounded + " set down onto a sloping floor" : "") + (skipped > 0 ? ", " + skipped + " left out (no floor or roof)" : ""));
+			Log("  caveloot " + group + ": " + made + " placed on " + spots.Count + " dry spots inside" + (grounded > 0 ? ", " + grounded + " set down onto a sloping floor" : "") + (skipped > 0 ? ", " + skipped + " left out (no floor or roof)" : "") + chestNote);
+			if (chestNote.StartsWith(", no level")) return "caveloot: no level spot by a wall in the cave " + group + " for the chest " + opt["chest"];
 			return null;
 		}
 

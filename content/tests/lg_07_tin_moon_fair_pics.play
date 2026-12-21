@@ -1,0 +1,10 @@
+# Guide pictures of The Tin Moon Fair (CIPlay lg_07_tin_moon_fair_pics): Raft's camera, from the sea and from above
+island The Tin Moon Fair
+offset 0 0
+hour 9
+weather Calm
+at 0 -60
+wait 3
+picture lg07_arrive 0 4 -174 0 12 0
+picture lg07_above 108 78 -144 0 6 0
+picture lg07_behind -96 60 144 0 6 0

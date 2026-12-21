@@ -128,7 +128,10 @@ dig 30,14 24,13.5 20.5,13 r=2.6 slope=0 as=poolroom
 dig 30,20 30,0.3,20 shaft r=1.6 as=shaft
 dig -61,-56 -56,-57 -46,-60 -42,-69 -41.4,-74.5 r=2.1 slope=0 as=bearcave
 dig -46,-60 -44,-62 r=3 slope=0 as=bearden
-caveloot drain dirt=2 mush=2 stone=3 vines=0 titanium=2
+caveloot drain dirt=2 mush=2 stone=3 vines=0 titanium=2 chest=pipebox
+loot pipebox Bolt*3;Hinge*2;CopperIngot*2
+prop pipebox note.title=The Pipe Fitter's Box
+prop pipebox loot.refill=0
 caveloot icecave dirt=1 mush=1 stone=2 vines=0 titanium=2
 caveloot bearcave dirt=3 mush=3 stone=3 vines=0 titanium=2
 # --- clear the town --------------------------------------------------------------------------------------------------------
@@ -237,9 +240,7 @@ call lg_disc x=5.6 y=0.55 z=-3 d=0.4 t=0.9 al=bollard tilt=0 yaw=0
 call lg_disc x=5.6 y=0.55 z=2.4 d=0.4 t=0.9 al=bollard tilt=0 yaw=0
 pop
 place BoatStranded - at -19 -101 ground yaw=40
-push at 0 0 h=0
-place RT_PlasticBoat - at 8.4 -101 y=-0.1 yaw=10
-pop
+place RT_PlasticBoat - at 9 -124.5 ground yaw=225.4 tilt=325.7 roll=230.7 sit
 push at 0 -88.5 ground
 call lg_box x=-3.6 y=2.1 z=0 w=0.4 h=5 d=0.4 al=beam
 call lg_box x=3.6 y=2.1 z=0 w=0.4 h=5 d=0.4 al=beam
@@ -412,12 +413,13 @@ call lg_box x=2.3 y=1.6 z=-3.32 w=1.14 h=1.34 d=0.06 al=frame
 call lg_box x=2.3 y=1.6 z=-3.35 w=0.9 h=1.1 d=0.06 al=pane
 call lg_box x=2.3 y=1.6 z=-3.38 w=0.88 h=1.08 d=0.06 al=nilit
 place Bed_Simple - at -2.2 1.9 y=0.12 yaw=90
-place Placeable_Wardrobe - at 2.6 2.3 y=0.12 yaw=180
+place Placeable_Wardrobe - at 2.9 2.3 y=0.12 yaw=0
 place Loot_ChestSmall marvbox at 2.6 -1.8 y=0.12 yaw=270
 place TP_DeskLamp - at 0.2 2.5 y=0.92 yaw=180
 call lg_box x=0.15 y=0.51 z=2.55 w=1.9 h=0.78 d=0.7 al=woodd
 place Note_Paper landlady at -0.4 2.45 y=0.93 yaw=0
 place Story_Light lm_lodge at 0 0 y=2.8 yaw=0
+prop lm_lodge light.bare=1
 call lg_box x=-3.33 y=0.6 z=-1.45 w=0.06 h=0.2 d=0.3 al=cardw
 call lg_box x=-3.33 y=0.6 z=-0.95 w=0.06 h=0.2 d=0.3 al=cardw
 call lg_box x=-3.33 y=0.6 z=-0.45 w=0.06 h=0.2 d=0.3 al=cardw
@@ -539,6 +541,7 @@ place Loot_Crate pocrate at 3.6 -2.6 y=0.12 yaw=0
 place Note_Sign linesign at 2.6 -2.9 y=4.2 yaw=0
 place Loot_Chest linebox at 0.6 -2.9 y=4.2 yaw=0 sit
 place Story_Light lm_post at 0 0 y=3.4 yaw=0
+prop lm_post light.bare=1
 push at 0 3.58 y=3 yaw=180
 call lg_ch_P x=-2.55 y=0 z=0 c=0.1 d=0.06 al=gold
 call lg_ch_O x=-2.07 y=0 z=0 c=0.1 d=0.06 al=gold
@@ -641,6 +644,8 @@ call lg_box x=0 y=21.99 z=0 w=2.52 h=0.62 d=2.52 al=roof
 call lg_box x=0 y=22.3 z=0 w=2.62 h=0.12 d=2.62 al=snowcap
 call lg_box x=0 y=22.61 z=0 w=1.2 h=0.62 d=1.2 al=gold
 call lg_box x=0 y=18.025 z=-2.45 w=6.8 h=0.25 d=0.3 al=beam
+call lg_box x=-3.4 y=18.025 z=0 w=0.2 h=0.25 d=6.8 al=beam
+call lg_box x=3.4 y=18.025 z=0 w=0.2 h=0.25 d=6.8 al=beam
 call lg_disc x=0 y=17.7 z=-2.45 d=0.5 t=0.36 al=bellb tilt=0 yaw=0
 call lg_disc x=0 y=17.45 z=-2.45 d=0.9 t=0.36 al=bellb tilt=0 yaw=0
 call lg_disc x=0 y=17.1 z=-2.45 d=1.1 t=0.36 al=bellb tilt=0 yaw=0
@@ -680,6 +685,7 @@ place Block_Ladder_Tier3 towerladder at -1.2 3.95 y=0 yaw=180
 place Loot_ChestSmall towerbox at 2.7 -2.8 y=12.5 yaw=0 sit
 place Note_Paper towernote at 2.7 -1.5 y=12.52 yaw=30
 place Story_Light lm_tower at 0 0 y=17.5 yaw=0
+prop lm_tower light.bare=1
 pop
 prop towerladder obj.name=towerladder
 prop towerladder beh.hidden=1
@@ -943,11 +949,12 @@ call lg_box x=0.05 y=1.215 z=-0.75 w=0.9 h=0.27 d=0.5 al=trough
 call lg_box x=1.3 y=1.19 z=-0.775 w=0.4 h=0.22 d=0.35 al=dw
 call lg_box x=1.9 y=1.19 z=-0.775 w=0.4 h=0.22 d=0.35 al=dw
 call lg_box x=2.5 y=1.19 z=-0.775 w=0.4 h=0.22 d=0.35 al=dw
-place "VG_DecorationPrefabBase_Oven_Tall Variant" - at 2.6 2.4 y=0.12 yaw=180 sit
+place "VG_DecorationPrefabBase_Oven_Tall Variant" - at 2.6 2.4 y=0.12 yaw=0 sit
 place TP_Moontown_SealedCrate01_Clean - at -2.9 2.2 y=0.12 yaw=10
 place Note_Paper orders at 0.75 -0.75 y=1.09 yaw=0
 place Loot_Crate bakecrate at -1.4 2.3 y=0.12 yaw=0
 place Story_Light lm_bake at 0 0 y=3 yaw=0
+prop lm_bake light.bare=1
 pop
 prop dw obj.name=dw
 prop dw beh.hidden=1
@@ -1019,14 +1026,15 @@ call lg_box x=-2.1 y=1.08 z=1.75 w=3.2 h=0.08 d=0.7 al=counter
 place Note_Paper roomservice at -2.9 1.7 y=1.13 yaw=0
 call lg_box x=-2.1 y=1.26 z=1.7 w=0.2 h=0.28 d=0.2 al=glassb
 call lg_box x=-1.4 y=1.26 z=1.7 w=0.2 h=0.28 d=0.2 al=glasss
-place Placeable_Juicer - at -1 2.9 y=0.12 yaw=180 sit
+place Placeable_Juicer - at -1 2.8 y=0.12 yaw=270 sit
 place Loot_ChestSmall colbox at -3.2 2.8 y=0.12 yaw=180 sit
 place Loot_Chest hotelbox at 3.6 2.7 y=0.12 yaw=180 sit
 place TangaroaBench - at 2.6 -2.6 y=0.12 yaw=0
 place TP_CabinetCharts01 - at 1.6 3.1 y=0.12 yaw=180 sit
 place Placeable_Lantern_Metal - at -0.8 1.8 y=1.12 yaw=0
 place Story_Light lm_hotel at 0 0 y=3.8 yaw=0
-place Placeable_Curtain_Vertical - at 3.4 -3.4 y=2.4 yaw=0
+prop lm_hotel light.bare=1
+place Placeable_Curtain_Vertical - at 2.9 -3.57 y=2.4 yaw=0
 place Creature_ButlerBot butler at 1.2 0.6 y=0.3 yaw=180
 pop
 prop colbox obj.name=colbox
@@ -1092,6 +1100,7 @@ place Note_Paper notyet at 1.9 0.28 y=1.21 yaw=20
 place Note_Board lunch at -2.2 -1.9 y=0.4 yaw=180
 place Loot_Crate stagecrate at -2.8 1.6 y=0.4 yaw=0
 place Story_Light lm_stage at 0 0 y=4.2 yaw=0
+prop lm_stage light.bare=1
 pop
 push at 0 0 h=0
 place Zone_Trigger stage at -11 -34 y=4.8 yaw=0
@@ -1203,6 +1212,7 @@ place Story_Light lm_drain at 34.4 -28 y=6.3 yaw=0
 place Story_Light lm_drain at 38.2 -17 y=6.3 yaw=0
 place Story_Light lm_drain at 36.9 -7 y=6.3 yaw=0
 place Story_Light lm_drain at 32 4 y=6.3 yaw=0
+prop lm_drain light.bare=1
 pop
 # --- the ice cave, the hot pool, the ladder up -----------------------------------------------------------------------------
 push at 0 0 h=0
@@ -1222,8 +1232,10 @@ place Block_Ladder_Tier3 shaftladder at 30 21.15 y=13.49 yaw=0
 place Block_Ladder_Tier3 shaftladder at 30 21.15 y=15.85 yaw=0
 place Block_Ladder_Tier3 shaftladder at 30 21.15 y=18.21 yaw=0
 place Block_Ladder_Tier3 shaftladder at 30 21.15 y=20.57 yaw=0
-call lg_box x=29.3 y=13.6 z=21.26 w=0.12 h=19.2 d=0.12 al=beam
-call lg_box x=30.7 y=13.6 z=21.26 w=0.12 h=19.2 d=0.12 al=beam
+call lg_box x=29.300 y=8.800 z=21.260 w=0.12 h=9.600 d=0.12 al=beam
+call lg_box x=29.300 y=18.400 z=21.260 w=0.12 h=9.600 d=0.12 al=beam
+call lg_box x=30.700 y=8.800 z=21.260 w=0.12 h=9.600 d=0.12 al=beam
+call lg_box x=30.700 y=18.400 z=21.260 w=0.12 h=9.600 d=0.12 al=beam
 place Zone_Trigger cavesay at 30 9 y=5 yaw=0
 prop cavesay obj.name=cavesay
 prop cavesay zone.id=icecave
@@ -1241,8 +1253,10 @@ place TP_StalagmiteCluster02_Snow - at 20.682 14.97 y=4 yaw=280 scale=.7
 place TP_StalagmiteCluster02_Snow - at 21.985 14.286 y=4 yaw=320 scale=.7
 place Note_Sign poolnote at 23.6 15 y=4.05 yaw=250
 place Story_Light lm_pool at 21 13 y=6.6 yaw=0
+prop lm_pool light.bare=1
 place Story_Light lm_cave at 30 13 y=7.4 yaw=0
 place Story_Light lm_cave at 30 19 y=14 yaw=0
+prop lm_cave light.bare=1
 place Zone_Trigger poolzone at 20.3 13 y=4.6 yaw=0
 prop poolzone obj.name=poolzone
 prop poolzone zone.id=poolzone
@@ -1522,6 +1536,7 @@ call lg_box x=0 y=2.15 z=-0.01 w=1.6 h=0.1 d=0.7 al=gold
 pop
 place Story_Light lm_dome at 0 0 y=6 yaw=0
 place Story_Light lm_dome at -4 -4 y=3 yaw=0
+prop lm_dome light.bare=1
 pop
 prop domebar obj.name=domebar
 prop domebar col.mode=box
@@ -1540,7 +1555,7 @@ push at 0 0 h=0
 place Zone_Trigger domesay at 30 18 y=23 yaw=0
 prop domesay obj.name=domesay
 prop domesay zone.id=dome
-prop domesay zone.radius=2.2
+prop domesay zone.radius=3.9
 prop domesay on.enter=message||Banana leaves. Strawberries. Glass overhead, and snow on the far side of it. So this is where one man in Yesterday keeps his summer.
 place Zone_Atmosphere domeair at 30 22 y=24 yaw=0
 prop domeair zone.radius=9
@@ -1773,6 +1788,7 @@ place Story_Light haplamp at -5 -38 y=7.2 yaw=0
 place Story_Light haplamp at 5 -38 y=7.2 yaw=0
 place Story_Light haplamp at -5 -30 y=7.2 yaw=0
 place Story_Light haplamp at 1.5 -27.5 y=7.2 yaw=0
+prop haplamp light.bare=1
 prop haplamp obj.name=happylight
 prop haplamp beh.hidden=1
 prop haplamp light.group=happy
@@ -1940,7 +1956,7 @@ prop lookout zone.id=lookout
 prop lookout zone.radius=4
 prop lookout on.enter=message||From here you can see the sea that the harbour faces. Far out there the snow simply stops, in a straight line, like the edge of a carpet. On the other side of it, it is today.
 call lg_disc x=-66 y=3.3 z=24 d=19 t=0.14 al=lakeice tilt=0 yaw=0
-place RT_PlasticBoat - at -67 25 y=3.35 yaw=40 scale=1.5
+place RT_PlasticBoat - at -67 25 y=3.95 yaw=259.8 scale=1.5 tilt=331.2 roll=222.3
 place Loot_ChestSmall boatbox at -64.4 26.6 y=3.4 yaw=130 sit
 pop
 place Note_Sign lakenote at -54 16 ground yaw=60 sit
@@ -1954,13 +1970,19 @@ place Creature_Llama llama0 at -40 66 ground
 place Creature_Llama llama1 at -46 72 ground
 place Creature_PolarBear bear0 at -70 -50 ground
 place Creature_PolarBear bear1 at -78 36 ground
+prop bear1 creature.size=2.6
+prop bear1 creature.health=7
+prop bear1 creature.damage=1.6
+prop bear1 creature.speed=0.85
+place Note_Sign bignote at -48 8 ground yaw=50 sit
 push at 0 0 h=0
-place Loot_Chest denbox at -43.8 -62.4 y=4.1 yaw=40 sit
+place Loot_Chest denbox at -43.8 -62.4 y=3.92 yaw=40 sit
 pop
 place Note_Sign bearnote at -59 -50 ground yaw=220 sit
 push at 0 0 h=0
 place Story_Light lm_den at -46 -61 y=6.4 yaw=0
 place Story_Light lm_den at -57 -56 y=6.4 yaw=0
+prop lm_den light.bare=1
 pop
 push at 38 -60 ground
 call lg_box x=0 y=0.5 z=0 w=1.25 h=1.025 d=1.25 al=snowman yaw=0
@@ -2030,7 +2052,7 @@ prop rc9 note.title=Crate of food
 place Loot_Crate rc10 at -70 4 ground yaw=370 sit
 loot rc10 Plank*6;Rope*4;Nail*6;Scrap*4;Plastic*6;Glass*2;Wool*2 pick=3
 prop rc10 note.title=Crate of odds and ends
-place Loot_Crate rc11 at 34 39 ground yaw=407 sit
+place Loot_Crate rc11 at 36.8 41 ground yaw=407 sit
 loot rc11 Battery*1;Hinge*2;Bolt*2;HealingSalve*2;Arrow_Metal*8;CircuitBoard*1 pick=3
 prop rc11 note.title=Crate of tools
 place Loot_Crate rc12 at 47 56 ground yaw=444 sit
@@ -2125,6 +2147,7 @@ note lunch Today at Noon | SOUP.\n\nThere was going to be bread.
 note smallhand Small Handwriting | I did the ladder.\nI did the letter too, I have done it before, I know the line.\n\nYou looked tired.\n\nAsk him about the wall. He can't SAY it, but he can do it as a trick. I have never had the heart to look at the card for long enough.\n\nW.
 note looknote The Edge of the Snow | On a clear day you can see tomorrow from here.\n\nIt looks much the same, but further away.
 note lakenote The Lake | Frozen since yesterday.\n\nThe boat went out for an hour's fishing. It will be back when the hour is over.
+note bignote Regarding the OTHER Bear | The bear by the lake has eaten yesterday's dinner every day for nineteen years.\n\nIt is the same dinner, but she does not know that, and it has gone to her size.\n\nDo not go out to the boat. If you go out to the boat, do not run on the ice. If you must run, run away from the lake. She does not like to leave it for long.\n\n- The Harbour Committee
 note bearnote Regarding the Bear | The bear also thinks that it is yesterday.\n\nYesterday it was HUNGRY.\n\nIt sleeps under the upper street, and it keeps everything that it finds.
 note snownote To Whoever Finds Him | He is called Mr. Fifteenth.\n\nI made him here where the street can't see him, so that nobody puts him back.\n\nHe is the only one of them who melts a little. I think that's nice.\n\nW.\n\n(You can have what's in the box. I'm too old for tokens.)
 prop lm_bake obj.name=Lamp
@@ -2265,7 +2288,7 @@ story lgpiece08|Little Snow Globe|item:Placeable_WorldGlobe|A toy town under gla
 story lgcard|Blank Card|item:Note_Paper|White on both sides. Marvello says to lay it in the fountain on the square.
 story lgcard2|Your Card|item:Note_Paper|The frost has drawn on it: a tower, a wall, and behind the wall a line that goes up the hill to the dome.
 story lgletter|Sanna's Letter|item:Note_Paper|"To Piet, the lamplighter. Through the chimney if his door is frozen."
-story lgwater|Jug of Well Water|item:DrinkingGlass_Water|Filled this morning, which in this town is saying a lot.
+story lgwater|Jug of Well Water|item:Canteen_Water|Filled this morning, which in this town is saying a lot.
 story lgday|The Fourteenth of January|item:Note_Paper|One leaf of a calendar, worn soft. It belongs on the nail at the top of the clock tower.
 info title=Yesterday's Winter
 info author=Custom Islands
@@ -2282,7 +2305,7 @@ step talk|Marvello at Night|1|Show the card to Marvello. He is standing by his s
 step signal|happy|1|Make the whole street happy in ONE round of the bell. MORNING: stand the ladder up at the lamp, take Sanna's letter over the roof line to Piet's chimney, fill a jug at the well. NOON: pour the water into Oddny's trough. NIGHT: climb up and light the lamp
 step read|Small Handwriting|1|Pull the rope until a morning comes that is not like the others, and read what somebody has left at the foot of the lamp
 step talk|Marvello at Dawn|1|It is morning, and the ladder was already up. Ask Marvello about it, beside the stage
-step look|The Card@stage|8|Stand in front of the stage in the morning and look straight at the big card, for eight seconds, without looking away
+step look|The Card@In front of the card|8|Stand in front of the stage in the morning and look straight at the big card, for eight seconds, without looking away
 step reach|icecave|1|The painted wall on the square is gone. Go in through the old water pipe behind it. Only at NIGHT can you walk there
 step reach|dome|1|Climb the long ladder in the ice cave, up to the light
 step read|On Being Watched|1|Marvello is guarding a glass cabinet, and he sees your hands. Read the board in the dome
@@ -2309,4 +2332,15 @@ quest3 done=For twenty seconds you thought of nothing at all. Then you thought o
 quest3 reward=HealingSalve*3;TitaniumOre*1
 clear at 46 66 r=1
 call nest x=46 z=66 al=wnest items=Feather*4;TradeToken*1 msg="A nest on the bare rock, lined with ticket stubs: THE GREAT MARVELLO, ADMIT ONE, JANUARY 14. There are hundreds of them."
+# hanging rocks
+clear at -73.4 95.7 r=1.2 all only=^TP_SmallRock03\b
+clear at 92.1 -51.5 r=1.2 all only=^TP_SmallRock03\b
+clear at 35.8 106.3 r=1.2 all only=^TP_SmallRock03\b
+clear at 50.8 -28.3 r=1.2 all only=^TP_BigRock03\b
+clear at -1.2 21.2 r=1.2 all only=^TP_BigRock03\b
+clear at 94.7 -27.7 r=1.2 all only=^TP_BigRock03\b
+clear at -54.1 85.3 r=1.2 all only=^TP_BigRock03\b
+clear at -46.2 -70.8 r=1.2 all only=^TP_BigRock03\b
+clear at -94.2 79.4 r=1.2 all only=^TP_BigRock02\b
+clear at 49.0 45.7 r=1.2 all only=^Pickup_Landmark_Flower_Blue\b
 save Yesterday's Winter

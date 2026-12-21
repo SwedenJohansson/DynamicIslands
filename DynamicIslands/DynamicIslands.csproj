@@ -388,6 +388,7 @@
     <Compile Include="QuestRewards.cs" />
     <Compile Include="DevTestsCodeLock.cs" />
     <Compile Include="CodeLock.cs" />
+    <Compile Include="Terminal.cs" />
     <Compile Include="DevTestsQuestItems.cs" />
     <Compile Include="QuestItemPickups.cs" />
     <Compile Include="DevTestsStoryAudit.cs" />

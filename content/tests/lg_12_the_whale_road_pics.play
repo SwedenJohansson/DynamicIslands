@@ -1,0 +1,10 @@
+# Guide pictures of The Whale Road (CIPlay lg_12_the_whale_road_pics): Raft's camera, from the sea and from above
+island The Whale Road
+offset 1.4193 -10.8446
+hour 9
+weather Calm
+at 0 -56
+wait 3
+picture lg12_arrive 0 4 -162 0 12 0
+picture lg12_above 100 72 -134 0 6 0
+picture lg12_behind -89 56 134 0 6 0

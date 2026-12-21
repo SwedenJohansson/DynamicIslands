@@ -1,0 +1,10 @@
+# Guide pictures of The Green Room (CIPlay lg_05_green_room_pics): Raft's camera, from the sea and from above
+island The Green Room
+offset 1.6756 0.0198
+hour 9
+weather Calm
+at 0 -45
+wait 3
+picture lg05_arrive 0 4 -130 0 10 0
+picture lg05_above 81 58 -108 0 5 0
+picture lg05_behind -72 45 108 0 5 0

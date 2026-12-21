@@ -34,6 +34,49 @@ brush flatten at 0 0 r=34 s=20 frames=600 h=6
 brush flatten at 0 0 r=26 s=20 frames=600 h=9
 brush flatten at -48 40 r=11 s=20 frames=500 h=13
 brush flatten at -48 41 r=8 s=20 frames=500 h=18
+# (12-20: the claim hill's edges stood in sharp spikes)
+brush smooth at -40.0 40.5 r=4 s=5 frames=40
+brush smooth at -41.5 45.2 r=4 s=5 frames=40
+brush smooth at -45.5 48.1 r=4 s=5 frames=40
+brush smooth at -50.5 48.1 r=4 s=5 frames=40
+brush smooth at -54.5 45.2 r=4 s=5 frames=40
+brush smooth at -56.0 40.5 r=4 s=5 frames=40
+brush smooth at -54.5 35.8 r=4 s=5 frames=40
+brush smooth at -50.5 32.9 r=4 s=5 frames=40
+brush smooth at -45.5 32.9 r=4 s=5 frames=40
+brush smooth at -41.5 35.8 r=4 s=5 frames=40
+brush smooth at -36.0 40.5 r=4 s=5 frames=40
+brush smooth at -37.2 45.7 r=4 s=5 frames=40
+brush smooth at -40.5 49.9 r=4 s=5 frames=40
+brush smooth at -45.3 52.2 r=4 s=5 frames=40
+brush smooth at -50.7 52.2 r=4 s=5 frames=40
+brush smooth at -55.5 49.9 r=4 s=5 frames=40
+brush smooth at -58.8 45.7 r=4 s=5 frames=40
+brush smooth at -60.0 40.5 r=4 s=5 frames=40
+brush smooth at -58.8 35.3 r=4 s=5 frames=40
+brush smooth at -55.5 31.1 r=4 s=5 frames=40
+brush smooth at -50.7 28.8 r=4 s=5 frames=40
+brush smooth at -45.3 28.8 r=4 s=5 frames=40
+brush smooth at -40.5 31.1 r=4 s=5 frames=40
+brush smooth at -37.2 35.3 r=4 s=5 frames=40
+brush smooth at -32.0 40.5 r=4 s=5 frames=40
+brush smooth at -33.0 46.0 r=4 s=5 frames=40
+brush smooth at -35.7 50.8 r=4 s=5 frames=40
+brush smooth at -40.0 54.4 r=4 s=5 frames=40
+brush smooth at -45.2 56.3 r=4 s=5 frames=40
+brush smooth at -50.8 56.3 r=4 s=5 frames=40
+brush smooth at -56.0 54.4 r=4 s=5 frames=40
+brush smooth at -60.3 50.8 r=4 s=5 frames=40
+brush smooth at -63.0 46.0 r=4 s=5 frames=40
+brush smooth at -64.0 40.5 r=4 s=5 frames=40
+brush smooth at -63.0 35.0 r=4 s=5 frames=40
+brush smooth at -60.3 30.2 r=4 s=5 frames=40
+brush smooth at -56.0 26.6 r=4 s=5 frames=40
+brush smooth at -50.8 24.7 r=4 s=5 frames=40
+brush smooth at -45.2 24.7 r=4 s=5 frames=40
+brush smooth at -40.0 26.6 r=4 s=5 frames=40
+brush smooth at -35.7 30.2 r=4 s=5 frames=40
+brush smooth at -33.0 35.0 r=4 s=5 frames=40
 # --- the hill of roses behind it, a shoulder over the lake mouth, the pit the cellar stands in ----------------------------------
 brush flatten at -15 34.5 r=5.5 s=20 frames=400 h=9
 brush flatten from -12 25.5 to 10 25.5 r=12 s=20 frames=600 h=13
@@ -1211,9 +1254,9 @@ prop cleanbottle on.use=sound||event:/exploring/obstacles/tangaroa/baydoor_gate\
 prop cleanbottle else.use=message||It has done what it does. It will not do it twice.
 place Reef_Barrel1 - at -13.2 11.6 y=-3.62 yaw=0
 place Reef_Barrel1 - at -12.2 11.8 y=-3.62 yaw=0
-place Reef_Barrel2 - at -13.3 10.5 y=-3.69 yaw=0
+place Reef_Barrel2 - at -13.3 10.5 y=-3.69 tilt=308.5 yaw=188.5 roll=188.5
 place Reef_Barrel1 - at -7.6 11.6 y=-3.62 yaw=0
-place Reef_Barrel2 - at -7.6 6 y=-3.69 yaw=0
+place Reef_Barrel2 - at -7.6 6 y=-3.69 tilt=308.5 yaw=188.5 roll=188.5
 call lg_box x=-13.4 y=-3.46 z=7.4 w=0.6 h=0.08 d=1.6 al=oak
 call lg_box x=-13.64 y=-3.9 z=7.4 w=0.08 h=0.8 d=1.6 al=oak
 call lg_box x=-13.16 y=-3.9 z=6.65 w=0.08 h=0.8 d=0.1 al=oak
@@ -1328,7 +1371,7 @@ place "VP_DecorationPrefabBase_Bookshelf Filled 2" - at -10.95 2.9 y=0.1 yaw=270
 place "VP_DecorationPrefabBase_Bookshelf Filled 2" - at -9.4 2.9 y=0.1 yaw=270
 place Rug_02 - at -8.6 -2 y=0.1 yaw=0
 place VP_DecorationPrefabBase_Desk pagedesk at -8.6 -2 y=0.1 yaw=0
-place Dinnerchair_01 - at -8.6 -1.2 y=0.1 yaw=180
+place Dinnerchair_01 - at -8.6 -1.2 y=0.1 yaw=0
 place Tablelamp_01 - at -7.95 -1.95 y=0.92 yaw=0
 prop pagedesk obj.name=pagedesk
 prop pagedesk col.mode=box
@@ -1380,8 +1423,8 @@ prop watch col.mode=box
 prop watch beh.use=Pick up the pocket watch
 call lg_disc x=-11.6 y=0.16 z=0.85 d=0.18 t=0.05 al=gold tilt=0
 prop watch on.use=signal||watch\njournal|A pocket watch under the lectern|Gold, with M for Marvello on the lid. It has stopped at one minute past eight. It was lying where somebody would drop it who was bending over the Captain's log.\nmessage||A gold pocket watch, with an M on the lid. It stopped at one minute past eight. Somebody dropped it here, bending over the log.
-place Armchair_01 - at -5.4 -6.2 y=0.1 yaw=330
-place Armchair_01 - at -12.2 -6.6 y=0.1 yaw=30
+place Armchair_01 - at -5.4 -6.2 y=0.1 yaw=150
+place Armchair_01 - at -12.2 -6.6 y=0.1 yaw=210
 place Placeable_WorldGlobe - at -6.6 -6.7 y=0.1 yaw=0
 place Story_Light lm_manor at -4.6 -6.9 y=0.1 yaw=0
 place Story_Light lm_manor at -12.6 1.2 y=0.1 yaw=0
@@ -1401,15 +1444,15 @@ call lg_box x=6.02 y=0.46 z=-2.52 w=0.14 h=0.72 d=0.14 al=oak
 call lg_box x=11.48 y=0.46 z=-3.48 w=0.14 h=0.72 d=0.14 al=oak
 call lg_box x=11.48 y=0.46 z=-2.52 w=0.14 h=0.72 d=0.14 al=oak
 call lg_box x=8.75 y=0.938 z=-3 w=6.3 h=0.035 d=0.6 al=runner
-place Dinnerchair_01 - at 6.6 -1.75 y=0.1 yaw=180
-place Dinnerchair_01 - at 8 -1.75 y=0.1 yaw=180
-place Dinnerchair_01 - at 9.4 -1.75 y=0.1 yaw=180
-place Dinnerchair_01 - at 10.8 -1.75 y=0.1 yaw=180
-place Dinnerchair_01 - at 6.6 -4.25 y=0.1 yaw=0
-place Dinnerchair_01 - at 8 -4.25 y=0.1 yaw=0
-place Dinnerchair_01 - at 9.4 -4.25 y=0.1 yaw=0
-place Dinnerchair_01 - at 12.3 -3 y=0.1 yaw=270
-place Dinnerchair_01 - at 5.15 -3 y=0.1 yaw=90
+place Dinnerchair_01 - at 6.6 -1.75 y=0.1 yaw=0
+place Dinnerchair_01 - at 8 -1.75 y=0.1 yaw=0
+place Dinnerchair_01 - at 9.4 -1.75 y=0.1 yaw=0
+place Dinnerchair_01 - at 10.8 -1.75 y=0.1 yaw=0
+place Dinnerchair_01 - at 6.6 -4.25 y=0.1 yaw=180
+place Dinnerchair_01 - at 8 -4.25 y=0.1 yaw=180
+place Dinnerchair_01 - at 9.4 -4.25 y=0.1 yaw=180
+place Dinnerchair_01 - at 12.3 -3 y=0.1 yaw=90
+place Dinnerchair_01 - at 5.15 -3 y=0.1 yaw=270
 place Story_Islander sposy at 6.6 -1.75 y=0.1 yaw=180
 prop sposy obj.name=Posy at Supper
 prop sposy islander.character=Maya
@@ -1524,7 +1567,7 @@ prop clock else.use=message||It is wound and ready, and it will strike when supp
 # --- the kitchen, and the shelves by the cellar stair ----------------------------------------------------------------------
 place TangaroaKitchen_StoveOven - at 9.4 6.7 y=0.1 yaw=180
 place TangaroaKitchen_StoveOven - at 8.6 6.7 y=0.1 yaw=180
-place Placeable_CookingPot - at 12.2 2.5 y=0.1 yaw=0 scale=0.85
+place Placeable_CookingPot - at 12.72 2.5 y=0.1 yaw=0 scale=0.85
 place TangaroaKitchen_Fridge - at 12.8 6.95 y=0.1 yaw=180
 call lg_box x=7.3 y=0.9 z=4.15 w=1.8 h=0.1 d=1.1 al=oak
 call lg_box x=6.495 y=0.475 z=3.695 w=0.09 h=0.75 d=0.09 al=oak
@@ -1576,10 +1619,10 @@ place Story_Light lm_manor at -4.6 6.9 y=0.1 yaw=0
 place VP_DecorationPrefabBase_BedKingsize - at -8.4 -5.6 y=3.8 yaw=0
 place Bedsidetable_01 - at -10.1 -6.9 y=3.8 yaw=0
 place Tablelamp_01 - at -10.1 -6.9 y=4.62 yaw=0
-place Placeable_Wardrobe - at -7.75 0.6 y=3.8 yaw=270
+place Placeable_Wardrobe - at -7.55 0.6 y=3.8 yaw=0
 place Rug_03 - at -10.6 -2.2 y=3.8 yaw=90
 place VP_DecorationPrefabBase_Desk - at -12.9 -3.2 y=3.8 yaw=90
-place Dinnerchair_01 - at -12.1 -3.2 y=3.8 yaw=270
+place Dinnerchair_01 - at -12.1 -3.2 y=3.8 yaw=90
 call lg_box x=-12.9 y=4.7 z=-3.2 w=0.4 h=0.16 d=0.5 al=typew
 call lg_box x=-13.04 y=4.85 z=-3.2 w=0.12 h=0.14 d=0.5 al=typew
 call lg_box x=-13.1 y=5.05 z=-3.2 w=0.08 h=0.3 d=0.3 al=paper
@@ -1596,21 +1639,21 @@ prop hatbox beh.use=Open the hatbox
 prop hatbox on.use=signal||ribbon\njournal|Mrs. Marsh's hatbox|At the end of all that red string there is no hat. There is a new ribbon for the typewriter, still in its paper. And there is no ribbon in the typewriter at all. Nobody has typed a word on that machine today.\nmessage||No hat. A typewriter ribbon, still wrapped, with yesterday's date on the bill. So the machine on the desk has had no ribbon in it. NOBODY TYPED ANYTHING AT EIGHT O'CLOCK.
 place Story_Light lm_manor at -7.6 2.5 y=3.8 yaw=0
 # --- upstairs: Mr. Harrow's room, with the bed -----------------------------------------------------------------------------
-place BedSmall - at -5.8 -5.8 y=3.8 yaw=0
+place BedSmall - at -5.8 -5.8 y=3.8 yaw=180
 call lg_box x=-5.8 y=4.72 z=-6.7 w=1 h=0.12 d=0.6 al=paper
 call lg_box x=-5.8 y=4.805 z=-6.7 w=0.16 h=0.05 d=0.16 al=choc
 prop choc obj.name=choc
 prop choc beh.use=Look at the chocolate on the pillow
 prop choc on.use=signal||bed\njournal|Gus Harrow's bed|The sheets are folded so sharply that you could cut bread with them. The good-night chocolate is still on the pillow. The card under it says: Welcome, Mr. Harrow! It is dated nineteen years ago.\nmessage||The bed is as flat as a table, and the good-night chocolate is still on the pillow. It has gone white with age. NOBODY HAS EVER SLEPT IN THIS BED.
-place Placeable_Wardrobe - at -1.25 -4.5 y=3.8 yaw=270
+place Placeable_Wardrobe - at -1.05 -4.5 y=3.8 yaw=0
 place Bedsidetable_01 - at -3.9 -6.9 y=3.8 yaw=0
 place Note_Paper harrownote at -3.9 -6.9 y=4.7 yaw=0
 place Rug_04 - at -3.4 -2.5 y=3.8 yaw=0
 place Crate_Big_01 - at -6.3 0.8 y=3.8 yaw=90
 place Story_Light lm_manor at -1.1 2.4 y=3.8 yaw=0
 # --- upstairs: the cook and the botanist, with a line down the middle ------------------------------------------------------
-place BedSmall - at 1 -5.8 y=3.8 yaw=0
-place BedSmall - at 5.05 -5.8 y=3.8 yaw=0
+place BedSmall - at 1 -5.8 y=3.8 yaw=180
+place BedSmall - at 5.05 -5.8 y=3.8 yaw=180
 call lg_box x=2.77 y=3.82 z=-3.05 w=0.1 h=0.03 d=8.5 al=chalk
 place Bedsidetable_01 - at 2.2 -6.9 y=3.8 yaw=0
 place Bedsidetable_01 - at 3.4 -6.9 y=3.8 yaw=0
@@ -1632,7 +1675,7 @@ place Placeable_WorldGlobe - at 13 -6.9 y=3.8 yaw=0
 place VP_DecorationPrefabBase_Desk - at 6.5 -3.5 y=3.8 yaw=270
 place Note_Paper eighth at 6.5 -3.5 y=4.7 yaw=270
 place Tablelamp_01 - at 6.5 -4.1 y=4.62 yaw=0
-place Dinnerchair_01 - at 7.3 -3.5 y=3.8 yaw=270
+place Dinnerchair_01 - at 7.3 -3.5 y=3.8 yaw=90
 place Rug_03 - at 9.6 -3 y=3.8 yaw=0
 place Placeable_Flower_Rose - at 6.5 -2.9 y=4.62 yaw=0
 call lg_box x=13 y=3.86 z=-3.7 w=0.6 h=0.08 d=0.4 al=slippers
@@ -1700,7 +1743,11 @@ pop
 place Story_Light lm_vault at -12.6 22.6 h=4.6 yaw=0
 place Story_Light lm_vault at -8.6 25.4 h=4.6 yaw=0
 place Story_Light lm_vault at 1.2 28.3 h=4.6 yaw=0
-caveloot lakeway dirt=2 mush=4 stone=2 vines=2
+prop lm_vault light.bare=1
+caveloot lakeway dirt=2 mush=4 stone=2 vines=2 chest=lakebox
+loot lakebox Cooked_Beet*2;Egg*2;Glass*2;Bolt*2
+prop lakebox note.title=The Under-Butler's Tin
+prop lakebox loot.refill=0
 caveloot roots dirt=2 mush=4 stone=2 vines=1 titanium=0
 place Loot_ChestSmall rootchest at 6.6 26.6 h=4.6 yaw=270
 loot rootchest Placeable_Recipe_MushroomOmelette*1;Raw_Potato*6;Raw_Beet*6;CaveMushroom*4
@@ -1720,33 +1767,33 @@ call lg_box x=0 y=4.525 z=0 w=1.5 h=0.25 d=1.5 al=ridge
 pop
 push at 0 -58 ground
 call lg_box x=0 y=3.85 z=0 w=7.2 h=0.7 d=0.5 al=oak
-push at 0 -0.3 y=3.62 yaw=0
-call lg_ch_S x=-2.984 y=0 z=0 c=0.085 d=0.06 al=gatetext
-call lg_ch_U x=-2.576 y=0 z=0 c=0.085 d=0.06 al=gatetext
-call lg_ch_P x=-2.168 y=0 z=0 c=0.085 d=0.06 al=gatetext
-call lg_ch_P x=-1.76 y=0 z=0 c=0.085 d=0.06 al=gatetext
-call lg_ch_E x=-1.352 y=0 z=0 c=0.085 d=0.06 al=gatetext
-call lg_ch_R x=-0.944 y=0 z=0 c=0.085 d=0.06 al=gatetext
-call lg_ch_A x=-0.127 y=0 z=0 c=0.085 d=0.06 al=gatetext
-call lg_ch_T x=0.28 y=0 z=0 c=0.085 d=0.06 al=gatetext
-call lg_ch_E x=1.096 y=0 z=0 c=0.085 d=0.06 al=gatetext
-call lg_ch_I x=1.505 y=0 z=0 c=0.085 d=0.06 al=gatetext
-call lg_ch_G x=1.913 y=0 z=0 c=0.085 d=0.06 al=gatetext
-call lg_ch_H x=2.321 y=0 z=0 c=0.085 d=0.06 al=gatetext
-call lg_ch_T x=2.729 y=0 z=0 c=0.085 d=0.06 al=gatetext
+push at 0 -0.3 y=3.67 yaw=0
+call lg_ch_S x=-2.457 y=0 z=0 c=0.07 d=0.06 al=gatetext
+call lg_ch_U x=-2.121 y=0 z=0 c=0.07 d=0.06 al=gatetext
+call lg_ch_P x=-1.785 y=0 z=0 c=0.07 d=0.06 al=gatetext
+call lg_ch_P x=-1.449 y=0 z=0 c=0.07 d=0.06 al=gatetext
+call lg_ch_E x=-1.113 y=0 z=0 c=0.07 d=0.06 al=gatetext
+call lg_ch_R x=-0.777 y=0 z=0 c=0.07 d=0.06 al=gatetext
+call lg_ch_A x=-0.105 y=0 z=0 c=0.07 d=0.06 al=gatetext
+call lg_ch_T x=0.231 y=0 z=0 c=0.07 d=0.06 al=gatetext
+call lg_ch_E x=0.903 y=0 z=0 c=0.07 d=0.06 al=gatetext
+call lg_ch_I x=1.239 y=0 z=0 c=0.07 d=0.06 al=gatetext
+call lg_ch_G x=1.575 y=0 z=0 c=0.07 d=0.06 al=gatetext
+call lg_ch_H x=1.911 y=0 z=0 c=0.07 d=0.06 al=gatetext
+call lg_ch_T x=2.247 y=0 z=0 c=0.07 d=0.06 al=gatetext
 pop
 pop
 place Story_Light lm_gate at -3.2 -60 ground yaw=0
 place Story_Light lm_gate at 3.2 -60 ground yaw=0
-place Note_Board invitation at 4.8 -63 ground yaw=180 sit
+place Note_Board invitation at 8.2 -63 ground yaw=180 sit
 place Story_Light lm_avenue at -3 -46 ground yaw=0
 place Story_Light lm_avenue at 3 -46 ground yaw=0
 place Story_Light lm_avenue at -3 -36 ground yaw=0
 place Story_Light lm_avenue at 3 -36 ground yaw=0
 place Story_Light lm_avenue at -3 -27 ground yaw=0
 place Story_Light lm_avenue at 3 -27 ground yaw=0
-place TangaroaBench - at -3.6 -41 ground yaw=90 sit
-place TangaroaBench - at 3.6 -31 ground yaw=270 sit
+place TangaroaBench - at -5 -41 ground yaw=90 sit
+place TangaroaBench - at 5.6 -31 ground yaw=270 sit
 call hw_note x=5.5 z=-14 yaw=200 al=plan
 # --- the glasshouse --------------------------------------------------------------------------------------------------------
 push at -42 -6 ground
@@ -2162,7 +2209,7 @@ place Balboa_DecorationPrefabBase_SimpleTent - at -50.4 43 ground yaw=60 sit
 place Placeable_Flag_01 - at -45.6 44.4 ground yaw=0 sit
 place campfire_1 - at -47.6 40.6 ground yaw=0 sit
 place TreeLog_01 - at -49.6 39.4 ground yaw=30 sit
-place Loot_Chest strongbox at -51.6 40.2 ground yaw=60 sit
+place Loot_Chest strongbox at -49.6 38.6 ground yaw=60 sit
 loot strongbox MetalOre*8;CopperOre*6;Scrap*8;Placeable_Figurine_Llama*1
 prop strongbox note.title=Mr. Harrow's Strongbox
 prop strongbox loot.refill=0
@@ -2173,7 +2220,7 @@ zipfrom harrowline -44.4 37 ground
 zipto harrowline -30 -12
 prop harrowline obj.name=harrowline
 prop harrowline zip.slack=-0.692
-place Loot_ChestSmall lend6 at -46.8 36.4 ground yaw=200 sit
+place Loot_ChestSmall lend6 at -46.8 37.8 ground yaw=200 sit
 loot lend6 ZiplineTool*1
 prop lend6 note.title=Hooks for a Line
 prop lend6 loot.refill=1
@@ -2211,7 +2258,7 @@ call lg_box x=-0.2 y=1.3 z=2.375 w=6.2 h=2.6 d=0.15 al=plaster
 call lg_box x=2.825 y=1.3 z=0 w=0.15 h=2.6 d=4.8 al=plaster
 call lg_box x=-0.2 y=3.25 z=-1.45 w=7 h=0.12 d=3.2 al=slate tilt=-25
 call lg_box x=-0.2 y=3.25 z=1.45 w=7 h=0.12 d=3.2 al=slate tilt=25
-place RT_PlasticBoat - at 0.9 -0.3 y=0.54 yaw=10
+place RT_PlasticBoat - at 0.9 -0.3 y=0.54 yaw=225.4 tilt=325.7 roll=230.7
 place Shelf_Empty_03 - at 2.5 1.4 y=0 yaw=270
 place Note_Paper rota at -2.2 2.2 y=1.5 yaw=0 tilt=-90
 place Loot_ChestSmall rods at -1 1.9 y=0 yaw=180
@@ -2254,7 +2301,7 @@ call lg_disc x=0 y=0.04 z=47 d=1.2 t=0.04 al=lily tilt=0
 call lg_disc x=15 y=0.04 z=56 d=0.9 t=0.04 al=lily tilt=0
 call lg_disc x=-6 y=0.04 z=60 d=1.05 t=0.04 al=lily tilt=0
 call lg_disc x=6 y=0.04 z=45.4 d=1.2 t=0.04 al=lily tilt=0
-place RT_PlasticBoat - at 8 58 ground sit yaw=40 roll=18
+place RT_PlasticBoat - at 8 58 ground sit y=-0.1 yaw=261.7 tilt=334.5 roll=218.0
 place Loot_Chest lakechest at 10.6 59.4 ground sit yaw=110
 loot lakechest Placeable_Figurine_Chicken*1;CopperIngot*3;Nail*8;Rope*4
 prop lakechest note.title=The First Boat
@@ -2534,4 +2581,19 @@ quest3 intro=The room at the end of the upstairs corridor is made up every year.
 step3 bring|Wool@The Blanket Box|4|Put four wool in the empty box beside the bed in the last room upstairs. The caravans swap wool for feathers, and the llamas have plenty
 quest3 done=The bed looks slept in already.
 quest3 reward=Leather*3;Feather*4
+# hanging rocks
+clear at -61.9 41.9 r=1.2 all only=^SmallRock_01\b
+clear at -41.8 47.5 r=1.2 all only=^SmallRock_01\b
+clear at 13.2 34.2 r=1.2 all only=^SmallRock_01\b
+clear at 29.9 18.4 r=1.2 all only=^SmallRock_02\b
+clear at -11.6 52.9 r=1.2 all only=^SmallRock_02\b
+clear at -40.2 50.1 r=1.2 all only=^SmallRock_02\b
+clear at -10.6 36.8 r=1.2 all only=^Pickup_Landmark_Rock\b
+clear at 21.1 53.6 r=1.2 all only=^Log\b
+clear at 20.0 56.3 r=1.2 all only=^TreeLog_01\b
+clear at -33.2 32.9 r=1.2 all only=^Log\b
+clear at -26.0 15.0 r=1.2 all only=^TreeLog_02\b
+clear at 9.5 34.7 r=1.2 all only=^TreeLog_02\b
+clear at -63.6 34.2 r=1.2 all only=^Log\b
+clear at 23.2 8.8 r=1.2 all only=^Log\b
 save Supper for Eight

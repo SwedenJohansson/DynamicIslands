@@ -13,7 +13,7 @@ namespace DynamicIslands.Editor
 	///   time|night            check: the time of day - day, night, dawn, dusk or an hour range "20-6" (Raft's clock, the
 	///                         same on every machine: Raft keeps it in step). A list "dawn,dusk" = any of them.
 	///   weather|rain|10       shared action (host): Raft's weather becomes rain (clear, calm, fog, waves, rain, storm,
-	///                         snow; raft = Raft chooses again; Raft's seas have no fog weather) and is held for 10 minutes (empty = 10), then Raft chooses
+	///                         snow; raft = Raft chooses again; fog is the mod's own, see FogWeather) and is held for 10 minutes (empty = 10), then Raft chooses
 	///                         again. Raft sends its weather to every player.
 	///   weather|rain,storm    check: the weather now is one of these.
 	///   random||3             the next 3 actions (empty = 2; stops at a wait): only one of them runs, picked at random. The
@@ -232,6 +232,26 @@ namespace DynamicIslands.Editor
 				Log("Weather on '" + (e != null ? e.HostName : "?") + "': " + want + " (" + type + ") for " + Minutes(a.Arg) + " min" + (has ? "" : " - Raft has no such weather (it has " + Available() + "), it stays " + wm.GetCurrentWeatherType()));
 			}
 			catch (Exception ex) { Debug.LogWarning("[CUSTOM ISLANDS] Weather '" + want + "' failed: " + ex.Message); }
+		}
+
+		/// <summary>The fog weather: Raft has a name for one (UniqueWeatherType.Fog) but none in its seas, so the mod makes
+		/// it on each machine - the rain's grey sky over the calm sea, without rain. It is in no sea's list: Raft never picks
+		/// it by itself. null = a world without a rain weather.</summary>
+		internal static Weather FogWeather(WeatherManager wm)
+		{
+			Weather fog = StormSeas.FindWeather(UniqueWeatherType.Fog);
+			if (fog != null || wm == null) return fog;
+			Weather rain = StormSeas.FindWeather(UniqueWeatherType.Rain), calm = StormSeas.FindWeather(UniqueWeatherType.Calm);
+			if (rain == null) return null;
+			SO_Weather so = UnityEngine.Object.Instantiate(Traverse.Create(rain).Field("so_weather").GetValue<SO_Weather>());
+			so.name = "Weather_Fog";
+			so.uniqueWeatherType = UniqueWeatherType.Fog;
+			if (calm != null) so.waterProfile = Traverse.Create(calm).Field("so_weather").GetValue<SO_Weather>().waterProfile;
+			var go = new GameObject("Weather_Fog");
+			go.transform.SetParent(wm.transform, false);
+			fog = go.AddComponent<Weather>();
+			Traverse.Create(fog).Field("so_weather").SetValue(so);
+			return fog;
 		}
 
 		/// <summary>The weathers Raft has in this world ("clear, calm, rain, ..."), for the log.</summary>
@@ -597,7 +617,7 @@ namespace DynamicIslands.Editor
 			switch (kind)
 			{
 				case TimeCheck: return "The time of day: day, night, dawn (5-8), dusk (18-21), or hours like 20-6 (past midnight) or 12 (12:00-13:00). Several with commas: any of them. Raft's clock, the same for every player";
-				case WeatherCheck: return "Raft's weather now: clear, calm, fog, waves, rain, storm (Raft's rain storm or rough snow), snow (Raft's seas have no fog weather). Several with commas: any of them";
+				case WeatherCheck: return "Raft's weather now: clear, calm, fog, waves, rain, storm (Raft's rain storm or rough snow), snow. Several with commas: any of them";
 				case CountCheck: return "The name of one of the island's counters (the \"count\" action sets it)";
 			}
 			return null;
@@ -608,5 +628,24 @@ namespace DynamicIslands.Editor
 		internal static string CheckArgHint(string kind) { return kind == CountCheck ? "The counter's value: >= 3 (at least 3), > , <=, <, = 0, != 0; a bare number = at least that (empty = at least 1)" : null; }
 
 		#endregion
+	}
+
+	/// <summary>Raft looks for a weather by its type in its seas' lists (the host's weather action; a client told of the
+	/// host's weather): fog is in none of them, the mod's is used.</summary>
+	[HarmonyPatch(typeof(WeatherManager), "SetWeather", new Type[] { typeof(UniqueWeatherType), typeof(bool) })]
+	static class FogWeatherByType
+	{
+		static bool Prefix(WeatherManager __instance, UniqueWeatherType uniqueWeatherType, bool __1)
+		{
+			if (uniqueWeatherType != UniqueWeatherType.Fog) return true;
+			try
+			{
+				Weather fog = GapBehaviours.FogWeather(__instance);
+				if (fog == null) return true;
+				__instance.SetWeather(fog, __1);
+				return false;
+			}
+			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Fog weather: " + e.Message); return true; }
+		}
 	}
 }

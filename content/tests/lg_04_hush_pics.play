@@ -1,0 +1,10 @@
+# Guide pictures of Hush (CIPlay lg_04_hush_pics): Raft's camera, from the sea and from above
+island Hush
+offset -2.0467 0.4453
+hour 18
+weather Calm
+at 0 -45
+wait 3
+picture lg04_arrive 0 4 -130 0 8 0
+picture lg04_above 81 58 -108 0 4 0
+picture lg04_behind -72 45 108 0 4 0

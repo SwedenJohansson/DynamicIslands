@@ -117,6 +117,39 @@ brush flatten at -12.7 50.2 r=2.5 s=20 frames=240 h=14.32
 brush flatten at -12.6 49.1 r=2.5 s=20 frames=240 h=14.53
 brush flatten at -12.5 48.0 r=2.5 s=20 frames=240 h=14.75
 brush flatten at 0 48 r=10 s=20 frames=500 h=15
+brush smooth at 0.0 75.0 r=4.5 s=5 frames=40
+brush smooth at 5.6 74.4 r=4.5 s=5 frames=40
+brush smooth at 11.0 72.7 r=4.5 s=5 frames=40
+brush smooth at 15.9 69.8 r=4.5 s=5 frames=40
+brush smooth at 20.1 66.1 r=4.5 s=5 frames=40
+brush smooth at 23.4 61.5 r=4.5 s=5 frames=40
+brush smooth at 25.7 56.3 r=4.5 s=5 frames=40
+brush smooth at 26.9 50.8 r=4.5 s=5 frames=40
+brush smooth at 26.9 45.2 r=4.5 s=5 frames=40
+brush smooth at 25.7 39.7 r=4.5 s=5 frames=40
+brush smooth at 23.4 34.5 r=4.5 s=5 frames=40
+brush smooth at 20.1 29.9 r=4.5 s=5 frames=40
+brush smooth at 15.9 26.2 r=4.5 s=5 frames=40
+brush smooth at 11.0 23.3 r=4.5 s=5 frames=40
+brush smooth at 5.6 21.6 r=4.5 s=5 frames=40
+brush smooth at 0.0 21.0 r=4.5 s=5 frames=40
+brush smooth at -5.6 21.6 r=4.5 s=5 frames=40
+brush smooth at -11.0 23.3 r=4.5 s=5 frames=40
+brush smooth at -15.9 26.2 r=4.5 s=5 frames=40
+brush smooth at -20.1 29.9 r=4.5 s=5 frames=40
+brush smooth at -23.4 34.5 r=4.5 s=5 frames=40
+brush smooth at -25.7 39.7 r=4.5 s=5 frames=40
+brush smooth at -26.9 45.2 r=4.5 s=5 frames=40
+brush smooth at -26.9 50.8 r=4.5 s=5 frames=40
+brush smooth at -25.7 56.3 r=4.5 s=5 frames=40
+brush smooth at -23.4 61.5 r=4.5 s=5 frames=40
+brush smooth at -20.1 66.1 r=4.5 s=5 frames=40
+brush smooth at -15.9 69.8 r=4.5 s=5 frames=40
+brush smooth at -11.0 72.7 r=4.5 s=5 frames=40
+brush smooth at -5.6 74.4 r=4.5 s=5 frames=40
+brush smooth at -26 42 r=4 s=5 frames=40
+brush smooth at -20 36 r=4 s=5 frames=40
+brush smooth at -28 40 r=4 s=5 frames=40
 brush flatten at -32 35.5 r=4.6 s=20 frames=400 h=3
 brush flatten at 0 80 r=5 s=20 frames=400 h=3
 brush flatten at -22 68 r=5 s=20 frames=400 h=3
@@ -265,6 +298,126 @@ clear at -22 68 r=6 all
 clear at 40 22 r=9 all
 clear at 38 46 r=6 all
 clear at 52 -8 r=6 all
+brush seabed at -84 -14 r=13 s=10 frames=40
+brush seabed at -84 0 r=13 s=10 frames=40
+brush seabed at -84 14 r=13 s=10 frames=40
+brush seabed at -70 -42 r=13 s=10 frames=40
+brush seabed at -70 -28 r=13 s=10 frames=40
+brush seabed at -70 -14 r=13 s=10 frames=40
+brush seabed at -70 0 r=13 s=10 frames=40
+brush seabed at -70 14 r=13 s=10 frames=40
+brush seabed at -70 28 r=13 s=10 frames=40
+brush seabed at -70 42 r=13 s=10 frames=40
+brush seabed at -56 -56 r=13 s=10 frames=40
+brush seabed at -56 -42 r=13 s=10 frames=40
+brush seabed at -56 -28 r=13 s=10 frames=40
+brush seabed at -56 -14 r=13 s=10 frames=40
+brush seabed at -56 0 r=13 s=10 frames=40
+brush seabed at -56 14 r=13 s=10 frames=40
+brush seabed at -56 28 r=13 s=10 frames=40
+brush seabed at -56 42 r=13 s=10 frames=40
+brush seabed at -56 56 r=13 s=10 frames=40
+brush seabed at -42 -56 r=13 s=10 frames=40
+brush seabed at -42 -42 r=13 s=10 frames=40
+brush seabed at -42 -28 r=13 s=10 frames=40
+brush seabed at -42 -14 r=13 s=10 frames=40
+brush seabed at -42 0 r=13 s=10 frames=40
+brush seabed at -42 14 r=13 s=10 frames=40
+brush seabed at -42 28 r=13 s=10 frames=40
+brush seabed at -42 42 r=13 s=10 frames=40
+brush seabed at -42 56 r=13 s=10 frames=40
+brush seabed at -42 70 r=13 s=10 frames=40
+brush seabed at -28 -56 r=13 s=10 frames=40
+brush seabed at -28 -42 r=13 s=10 frames=40
+brush seabed at -28 -28 r=13 s=10 frames=40
+brush seabed at -28 -14 r=13 s=10 frames=40
+brush seabed at -28 0 r=13 s=10 frames=40
+brush seabed at -28 14 r=13 s=10 frames=40
+brush seabed at -28 28 r=13 s=10 frames=40
+brush seabed at -28 42 r=13 s=10 frames=40
+brush seabed at -28 56 r=13 s=10 frames=40
+brush seabed at -28 70 r=13 s=10 frames=40
+brush seabed at -14 -56 r=13 s=10 frames=40
+brush seabed at -14 -42 r=13 s=10 frames=40
+brush seabed at -14 -28 r=13 s=10 frames=40
+brush seabed at -14 -14 r=13 s=10 frames=40
+brush seabed at -14 0 r=13 s=10 frames=40
+brush seabed at -14 14 r=13 s=10 frames=40
+brush seabed at -14 28 r=13 s=10 frames=40
+brush seabed at -14 70 r=13 s=10 frames=40
+brush seabed at -14 84 r=13 s=10 frames=40
+brush seabed at 0 -56 r=13 s=10 frames=40
+brush seabed at 0 -42 r=13 s=10 frames=40
+brush seabed at 0 -28 r=13 s=10 frames=40
+brush seabed at 0 -14 r=13 s=10 frames=40
+brush seabed at 0 0 r=13 s=10 frames=40
+brush seabed at 0 14 r=13 s=10 frames=40
+brush seabed at 0 70 r=13 s=10 frames=40
+brush seabed at 0 84 r=13 s=10 frames=40
+brush seabed at 14 -56 r=13 s=10 frames=40
+brush seabed at 14 -42 r=13 s=10 frames=40
+brush seabed at 14 -28 r=13 s=10 frames=40
+brush seabed at 14 -14 r=13 s=10 frames=40
+brush seabed at 14 0 r=13 s=10 frames=40
+brush seabed at 14 14 r=13 s=10 frames=40
+brush seabed at 14 28 r=13 s=10 frames=40
+brush seabed at 14 70 r=13 s=10 frames=40
+brush seabed at 14 84 r=13 s=10 frames=40
+brush seabed at 28 -56 r=13 s=10 frames=40
+brush seabed at 28 -42 r=13 s=10 frames=40
+brush seabed at 28 -28 r=13 s=10 frames=40
+brush seabed at 28 -14 r=13 s=10 frames=40
+brush seabed at 28 0 r=13 s=10 frames=40
+brush seabed at 28 14 r=13 s=10 frames=40
+brush seabed at 28 28 r=13 s=10 frames=40
+brush seabed at 28 42 r=13 s=10 frames=40
+brush seabed at 28 56 r=13 s=10 frames=40
+brush seabed at 28 70 r=13 s=10 frames=40
+brush seabed at 42 -56 r=13 s=10 frames=40
+brush seabed at 42 -42 r=13 s=10 frames=40
+brush seabed at 42 -28 r=13 s=10 frames=40
+brush seabed at 42 -14 r=13 s=10 frames=40
+brush seabed at 42 0 r=13 s=10 frames=40
+brush seabed at 42 14 r=13 s=10 frames=40
+brush seabed at 42 28 r=13 s=10 frames=40
+brush seabed at 42 42 r=13 s=10 frames=40
+brush seabed at 42 56 r=13 s=10 frames=40
+brush seabed at 42 70 r=13 s=10 frames=40
+brush seabed at 56 -56 r=13 s=10 frames=40
+brush seabed at 56 -42 r=13 s=10 frames=40
+brush seabed at 56 -28 r=13 s=10 frames=40
+brush seabed at 56 -14 r=13 s=10 frames=40
+brush seabed at 56 0 r=13 s=10 frames=40
+brush seabed at 56 14 r=13 s=10 frames=40
+brush seabed at 56 28 r=13 s=10 frames=40
+brush seabed at 56 42 r=13 s=10 frames=40
+brush seabed at 56 56 r=13 s=10 frames=40
+brush seabed at 70 -42 r=13 s=10 frames=40
+brush seabed at 70 -28 r=13 s=10 frames=40
+brush seabed at 70 -14 r=13 s=10 frames=40
+brush seabed at 70 0 r=13 s=10 frames=40
+brush seabed at 70 14 r=13 s=10 frames=40
+brush seabed at 70 28 r=13 s=10 frames=40
+brush seabed at 70 42 r=13 s=10 frames=40
+brush seabed at 84 -14 r=13 s=10 frames=40
+brush seabed at 84 0 r=13 s=10 frames=40
+brush seabed at 84 14 r=13 s=10 frames=40
+brush grass at 0.0 72.0 r=9 s=10 frames=24
+brush grass at 15.4 66.4 r=9 s=10 frames=24
+brush grass at 23.6 52.2 r=9 s=10 frames=24
+brush grass at 20.8 36.0 r=9 s=10 frames=24
+brush grass at 8.2 25.4 r=9 s=10 frames=24
+brush grass at -8.2 25.4 r=9 s=10 frames=24
+brush grass at -20.8 36.0 r=9 s=10 frames=24
+brush grass at -23.6 52.2 r=9 s=10 frames=24
+brush grass at -15.4 66.4 r=9 s=10 frames=24
+brush grass at -60 30 r=10 s=8 frames=16
+brush grass at 58 34 r=11 s=8 frames=16
+brush grass at 62 -34 r=10 s=8 frames=16
+brush grass at -52 -34 r=9 s=8 frames=16
+brush grass at 20 74 r=9 s=8 frames=16
+brush grass at -30 66 r=9 s=8 frames=16
+brush grass at 30 -46 r=8 s=8 frames=16
 brush seabed at 0 -6 r=35 s=10 frames=30
 brush seabed at -50 -4 r=23 s=10 frames=30
 brush sand at 0.0 20.0 r=2 s=10 frames=18
@@ -456,7 +609,7 @@ place Story_Light safelamphome2 at 2.6 -46.9 ground sit
 prop safelamphome2 obj.name=safe lamp home2
 prop safelamphome2 light.group=safe
 prop safelamphome2 light.on=1
-place Story_Light safelampsquare at 0 -8 h=1.45
+place Story_Light safelampsquare at 0 -8 ground
 prop safelampsquare obj.name=safe lamp square
 prop safelampsquare light.group=safe
 prop safelampsquare light.on=1
@@ -507,11 +660,11 @@ place Story_Light vlampwick at -9 21.2 ground sit
 prop vlampwick obj.name=lamp wick
 prop vlampwick light.group=village
 prop vlampwick light.on=1
-place Story_Light vlampv1 at -5.2 -2.8 h=1.45
+place Story_Light vlampv1 at -5.2 -2.8 ground
 prop vlampv1 obj.name=lamp v1
 prop vlampv1 light.group=village
 prop vlampv1 light.on=1
-place Story_Light vlampv2 at 5.2 -13.2 h=1.45
+place Story_Light vlampv2 at 5.2 -13.2 ground
 prop vlampv2 obj.name=lamp v2
 prop vlampv2 light.group=village
 prop vlampv2 light.on=1
@@ -1133,7 +1286,7 @@ prop tam beh.use=Found you, Tam
 prop tam if.use=signal|counted
 prop tam else.use=message||Eyes shut, knees up. You have not counted yet, and those are the rules. (The post at the Counting Porch.)
 prop tam on.use=sound||event:/raft/door/door_squeal\nsignal||tam\nhide|Tam\nshow|Tam Home\ncount|Hiders|+1\nmoveto|The Counter|turn#Hiders,0\nlight|lamp tam|off\nmessage||TAM, FOUND. He went as far up as up goes, and then he did not dare to come down. A lamp goes out below you.
-place TP_Doll_Henry moss at -55.4 5.6 h=3.2 yaw=140 scale=0.55
+place TP_Doll_Henry moss at -55.4 5.6 h=3.03 yaw=140 scale=0.55
 place TP_Doll_Henry mosshome at -2.5 -50.51 h=3.41 yaw=90 scale=0.47
 prop mosshome obj.name=Moss Home
 prop mosshome beh.hidden=1
@@ -1180,13 +1333,13 @@ prop countmark obj.name=countmark
 prop countmark beh.use=Put your face to the post and count to ten
 prop countmark if.use=quest|2
 prop countmark else.use=message||There is a sign by the porch with the rules on it. Better read them before you start something.
-prop countmark on.use=camera|countcam|countmark|9|30\nmessage||Ten. Nine. Eight.\nwait|3\nmoveto|straw1|straw1home,0\nmoveto|straw2|straw2home,0\nmoveto|straw3|straw3home,0\nmoveto|straw4|straw4home,0\nmoveto|straw5|straw5home,0\nmessage||Seven. Six. Five. Four. (Was that a foot on the boards?)\nwait|3\nmessage||Three. Two. One.\nwait|3\nhide|countmark\nshow|homemark\nsignal||counted\nmessage||COMING, READY OR NOT! You turn round. The five straw men are gone.
+prop countmark on.use=camera|countcam|countmark|9|30\nmessage||Ten. Nine. Eight.\nwait|3\nmoveto|straw1|straw1home,0\nmoveto|straw2|straw2home,0\nmoveto|straw3|straw3home,0\nmoveto|straw4|straw4home,0\nmoveto|straw5|straw5home,0\nmessage||Seven. Six. Five. Four. (Was that a foot on the boards?)\nwait|3\nmessage||Three. Two. One.\nwait|3\nhide|countmark\nshow|homemark\nsignal||counted\nweather|fog|60\nmessage||COMING, READY OR NOT! You turn round. The five straw men are gone.
 prop homemark obj.name=homemark
 prop homemark beh.hidden=1
 prop homemark beh.use=Touch home
 prop homemark if.use=signal|hob\n!signal|homefree
 prop homemark else.use=message||Home. Nothing can touch you while you stand under the lamps. But there are still some of them out there. (Or, if you have found them all: you have won already.)
-prop homemark on.use=camera|countcam|homemark|5|30\nsignal||homefree\nhide|run1\nhide|run2\nhide|run3\nhide|run4\nmoveto|straw1|row1,0\nmoveto|straw2|row2,0\nmoveto|straw3|row3,0\nmoveto|straw4|row4,0\nmoveto|straw5|row5,0\nmoveto|The Counter|turn7,0\nhide|hushfog\nhide|creaks\nlight|group:village|on\nshow|prize\nshow|lastnote\nwait|5\nmessage||HOME FREE! The fog is going. The straw men stand in their row again, as if they had never moved, and one of them has lost his hat.
+prop homemark on.use=camera|countcam|homemark|5|30\nsignal||homefree\nhide|run1\nhide|run2\nhide|run3\nhide|run4\nmoveto|straw1|row1,0\nmoveto|straw2|row2,0\nmoveto|straw3|row3,0\nmoveto|straw4|row4,0\nmoveto|straw5|row5,0\nmoveto|The Counter|turn7,0\nhide|hushfog\nweather|clear|30\nhide|creaks\nlight|group:village|on\nshow|prize\nshow|lastnote\nwait|5\nmessage||HOME FREE! The fog is going. The straw men stand in their row again, as if they had never moved, and one of them has lost his hat.
 prop lastnote obj.name=lastnote
 prop lastnote beh.hidden=1
 # --- the meeting hut: a table laid for six ---------------------------------------------------------------------------------
@@ -1383,9 +1536,11 @@ call lg_box x=1.35 z=-1.35 y=1.0 w=0.2 h=2.7 d=0.2 al=darkwood
 place Block_Floor_Wood - at 0.75 0.75 y=2.42
 call lg_box x=1.35 z=1.35 y=1.0 w=0.2 h=2.7 d=0.2 al=darkwood
 place Block_Ladder - at 0 -1.62 y=0
-place RT_PlasticBoat hangboat at 0.2 0.5 y=3.75 yaw=90 roll=12
-place ReefHuts_Pillar1 - at -1.2 1.2 y=2.4 sy=0.6
-place ReefHuts_Pillar1 - at 1.3 1.2 y=2.4 sy=0.6
+place RT_PlasticBoat hangboat at 0 0.15 y=4.75 yaw=242.5 scale=1.3 tilt=40.6 roll=63.6
+place ReefHuts_Pillar1 - at -1.25 1.05 y=2.5 sy=0.6
+place ReefHuts_Pillar1 - at 1.25 1.05 y=2.5 sy=0.6
+place ReefHuts_Pillar1 - at -1.25 -0.8 y=2.55 sy=0.72
+place ReefHuts_Pillar1 - at 1.25 -0.8 y=2.55 sy=0.72
 pop
 prop hangboat tint.color=#2c3a38
 prop hangboat tint.amount=0.9
@@ -1407,7 +1562,7 @@ place SeaVine3_klump - at 70.5 -14 ground yaw=200 scale=0.9
 place Note_Sign piersign at 47.6 -11.4 ground sit yaw=0
 place Loot_SunkenBarrel - at 60 -3 ground sit
 # --- what is down in the cellars -------------------------------------------------------------------------------------------
-place Candle_01 - at 7.2 51.3 h=3.05
+place Candle_01 - at 5.9 51.0 h=3.08
 place Note_Paper cellarnote at -0.9 46.9 h=3.3 drop
 place Loot_Crate - at 1.2 49.2 h=3.02 yaw=40
 place Loot_Barrel - at -8 46.9 h=3.02
@@ -1435,12 +1590,13 @@ place ZiplinePath_Landmark hushline at -5 37.6 h=15
 zipfrom hushline -5 37.6 ground
 zipto hushline -7.6 3
 prop hushline obj.name=hushline
-place Loot_ChestSmall lend4 at -7.6 38.6 ground sit yaw=200
+place Loot_ChestSmall lend4 at -7.6 37.0 ground sit yaw=200
 loot lend4 ZiplineTool*1
 prop lend4 note.title=Hooks for a Line
 prop lend4 loot.refill=1
-place Note_Sign linenote at -7.2 39.4 ground sit yaw=30
-call hw_note x=6.2 z=50.6 yaw=250 al=counternote
+place Note_Sign linenote at -9.2 38.6 ground sit yaw=30
+place "Box Small" - at 5.6 49.0 h=3.0 sit yaw=250
+place Note_Paper counternote at 5.6 49.0 h=3.9 drop yaw=265
 place Loot_Crate - at -5.4 55.4 ground sit
 place Placeable_Scarecrow fieldstraw at 36 18 ground sit yaw=90
 place Placeable_Scarecrow fieldstraw at 39 17 ground sit yaw=90
@@ -1490,17 +1646,175 @@ scatter DeadTree1 4 at -40 52 r=16 seed=4454 free=3.2
 scatter Pickup_Landmark_BerryBush 5 at 0 0 r=75 seed=4463 free=3.2
 scatter Pickup_Landmark_Flower_White 5 at 0 0 r=70 seed=4472 free=3.2
 scatter Pickup_Landmark_Flower_Black 5 at 0 0 r=70 seed=4481 free=3.2
+scatter DeadTree1 16 at 0 4 r=80 seed=4600 free=5
+scatter DeadTree2 18 at 0 4 r=80 seed=4609 free=5
+scatter DeadTree3 16 at 0 4 r=80 seed=4618 free=5
+scatter DeadTree_TreeStumps_2 10 at 0 4 r=78 seed=4627 free=3
+scatter DeadTree_TreeStumps_3 10 at 0 4 r=78 seed=4636 free=3
+scatter Bush2 26 at 0 4 r=80 seed=4645 free=3
+scatter DesertFern_02 34 at 0 4 r=80 seed=4654 free=2.5
+clear at 0 -6 r=33 all only=^DeadTree[123]
+clear at 0 48 r=17 all only=^DeadTree[123]
+clear at 0 -50 r=12 all only=^(DeadTree|Bush2|DesertFern)
+clear at 0 -78 r=16 all only=^(DeadTree|Bush2|DesertFern)
+clear at 0.0 20.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -3.0 21.3 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -6.0 22.7 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -9.0 24.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -11.8 25.5 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -14.5 27.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -17.2 28.5 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -20.0 30.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -22.5 31.5 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -25.0 33.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -27.5 34.5 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -30.0 36.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 0.0 78.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -3.0 77.5 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -6.0 77.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -9.0 76.5 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -12.0 76.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -14.5 74.2 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -17.0 72.5 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -19.5 70.8 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -22.0 69.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -23.8 66.8 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -25.7 64.7 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -27.5 62.5 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -29.3 60.3 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -31.2 58.2 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -33.0 56.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -33.8 53.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -34.5 50.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -35.2 47.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -36.0 44.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -34.3 41.3 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -32.7 38.7 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -31.0 36.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 36.0 -5.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 37.0 -2.2 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 38.0 0.5 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 39.0 3.2 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 40.0 6.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 39.6 8.8 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 39.2 11.6 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 38.8 14.4 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 38.4 17.2 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 38.0 20.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 38.8 22.8 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 39.6 25.6 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 40.4 28.4 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 41.2 31.2 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 42.0 34.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 41.0 37.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 40.0 40.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 39.0 43.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 38.0 46.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 0.0 -82.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 0.0 -79.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 0.0 -76.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 0.0 -73.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 0.0 -70.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 0.0 -66.7 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 0.0 -63.3 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 0.0 -60.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 0.0 -56.7 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 0.0 -53.3 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 0.0 -50.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 0.0 -46.7 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 0.0 -43.3 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 0.0 -40.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 0.0 -37.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 0.0 -34.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 48.0 -34.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 45.2 -34.4 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 42.4 -34.8 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 39.6 -35.2 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 36.8 -35.6 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 34.0 -36.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 31.0 -36.7 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 28.0 -37.3 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 25.0 -38.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 22.0 -38.7 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 19.0 -39.3 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 16.0 -40.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 13.0 -40.5 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 10.0 -41.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 7.0 -41.5 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 4.0 -42.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -35.0 -6.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -38.5 -5.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -42.0 -4.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -45.0 -2.5 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -48.0 -1.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -51.0 1.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -54.0 3.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 0.0 25.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 2.7 25.4 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 5.2 26.1 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 7.7 27.2 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 10.0 28.4 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 12.0 30.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 13.9 31.7 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 15.5 33.6 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 16.9 35.7 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 18.0 37.9 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 18.8 40.2 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 19.4 42.5 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 19.6 44.9 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 19.6 47.2 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 19.3 49.5 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 18.7 51.7 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 17.9 53.8 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 16.8 55.8 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 15.6 57.5 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 14.1 59.2 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 12.6 60.6 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 10.8 61.7 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 9.0 62.7 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 7.1 63.4 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 5.2 63.9 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 3.2 64.1 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at 1.3 64.1 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -0.6 63.9 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -2.4 63.5 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -4.2 62.8 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -5.8 62.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -7.3 61.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -8.6 59.8 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -9.7 58.5 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -10.7 57.1 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -11.5 55.7 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -12.1 54.2 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -12.5 52.6 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -12.7 51.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -12.7 49.5 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -12.5 48.0 r=3.6 all only=^(DeadTree|Bush2|DesertFern)
+clear at -31 36 r=7 all only=^(DeadTree|Bush2|DesertFern)
+clear at 0 79 r=7 all only=^(DeadTree|Bush2|DesertFern)
+clear at -22 68 r=7 all only=^(DeadTree|Bush2|DesertFern)
+clear at 40 22 r=9 all only=^(DeadTree|Bush2|DesertFern)
+clear at 38 46 r=9 all only=^(DeadTree|Bush2|DesertFern)
+clear at 52 -8 r=8 all only=^(DeadTree|Bush2|DesertFern)
+clear at 66 -8 r=12 all only=^(DeadTree|Bush2|DesertFern)
+clear at 34.4 48.2 r=4 all only=^(DeadTree|Bush2|DesertFern)
+clear at -42 42 r=4 all only=^(DeadTree|Bush2|DesertFern)
 # --- the fog (it goes when you win), and what is heard in it ---------------------------------------------------------------
 place Zone_Atmosphere fog at 0 -2 h=3
 place Zone_Atmosphere fog at -46 0 h=3
 place Zone_Atmosphere fog at 46 -2 h=3
 place Zone_Atmosphere fog at 0 46 h=3
+place Zone_Atmosphere fog at -34 40 h=3
+place Zone_Atmosphere fog at 36 40 h=3
+place Zone_Atmosphere fog at -36 -44 h=3
+place Zone_Atmosphere fog at 36 -44 h=3
+place Zone_Atmosphere fog at 0 -62 h=3
 prop fog obj.name=hushfog
 prop fog zone.radius=50
 prop fog atmo.fog=#3c4644
-prop fog atmo.fogAmount=0.55
+prop fog atmo.fogAmount=0.8
 prop fog atmo.light=#56655f
-prop fog atmo.lightAmount=0.55
+prop fog atmo.lightAmount=0.85
 prop fog atmo.particles=mist
 place Zone_Sound creaks06 at 0 -6 h=4
 prop creaks06 obj.name=creaks
@@ -1558,7 +1872,7 @@ story lgpiece04|Straw Man|Placeable_Scarecrow_Advanced|The game piece of Hush, t
 info title=Hush
 info author=Custom Islands
 info description=An empty village on posts, a fog that keeps its distance, and a game of hide and seek that was never finished. Look at the straw men. Keep looking.
-island on.arrive=message||On the hill over the fog stands a man as tall as a house, with his face against a post. He is not moving. He is counting.
+island on.arrive=message||On the hill over the fog stands a man as tall as a house, with his face against a post. He is not moving. He is counting.\nweather|fog|40
 quest title=Hush
 quest intro=A small porch with a lit lamp stands above the beach. Behind it the fog begins, and it begins all at once.
 step reach|The Counting Porch|1|Walk up from the long sand beach to the lit porch at the edge of the fog
@@ -1639,4 +1953,14 @@ quest3 intro=Something in the cellar under the village scratches when nobody is 
 step3 kill|Rat|2|Drive the two rats out of the rat cellar
 quest3 done=Quiet. Now the only things that move in the dark are the ones that are supposed to.
 quest3 reward=Leather*2;Bolt*2
+# hanging rocks
+clear at 74.1 -20.8 r=1.2 all only=^SmallRock_01\b
+clear at -25.7 43.0 r=1.2 all only=^SmallRock_01\b
+clear at -22.7 47.0 r=1.2 all only=^SmallRock_01\b
+clear at 75.3 5.5 r=1.2 all only=^SmallRock_01\b
+clear at 4.9 71.9 r=1.2 all only=^SmallRock_01\b
+clear at 7.5 69.7 r=1.2 all only=^SmallRock_01\b
+clear at 69.5 6.1 r=1.2 all only=^Pickup_Landmark_Flower_White\b
+clear at 51.6 -2.0 r=1.2 all only=^TreeLog_01\b
+clear at 13.5 63.6 r=1.2 all only=^Log\b
 save Hush

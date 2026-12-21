@@ -916,7 +916,7 @@ place Loot_Barrel - at 60 34 ground sit
 place Loot_Crate - at -44 56 ground sit yaw=10
 place Loot_Crate - at 20 66 ground sit yaw=50
 place Note_Sign bendnote at -31.51 14.53 h=9.49 sit yaw=114.8
-place Note_Sign flagnote at 7.01 29.2 h=12.92 sit yaw=193.5
+place Note_Sign flagnote at 7.01 29.2 ground sit yaw=193.5
 place Note_Sign halfnote at 20.15 -12.35 h=17.62 sit yaw=301.5
 place Note_Sign cheatnote at -15.2 -3.02 h=23.59 sit yaw=78.8
 place Note_Sign snakenote at 6.56 -20.19 h=19.38 sit yaw=342.0

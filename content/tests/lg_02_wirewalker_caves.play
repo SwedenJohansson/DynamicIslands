@@ -1,0 +1,6 @@
+# Wirewalker: every cave mouth that the quest play does not walk through, walked in from outside on foot
+island Wirewalker
+offset 1.9882 1.6382
+hour 10
+# birdcave
+walk -19.5 48 to -17 48 to -10 48 to -3.5 48 to 3 48

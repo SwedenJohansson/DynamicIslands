@@ -164,6 +164,8 @@ namespace DynamicIslands
 				}
 				// (a dug tunnel under the spot - 11-05: the first surface down with the passage over it, its floor - not the hill
 				// over the tunnel; Ironreef's plays worked round it with below=)
+				// (below= just over a floor means that floor: a dome's floor over an ice cave - Yesterday's Winter, 12-20)
+				if (below < 399f && hits.Count > 0 && hits[0].point.y > below - 3f && hits[0].collider.name != CaveMountain.SkinName) return hits[0].point.y;
 				if (DigTunnel.AnyLive)
 					foreach (RaycastHit dh in hits)
 						if (DigTunnel.InPassage(dh.point + Vector3.up * 0.6f)) return dh.point.y;
@@ -213,16 +215,29 @@ namespace DynamicIslands
 			else Fail("play suit reset: on before " + before + ", on after " + after);
 		}
 
+		/// <summary>CIPlay's modes (12-20, quests played as players do, not only straight): "reloads" - the world saved,
+		/// left and loaded again at a third and two thirds of the quest, the island alone reloaded half way (a player who
+		/// logs out and comes back later); "early" - at each step the next step's work is done first (quietly: what can't
+		/// be done yet is fine), the player put back, and the quest must not break: still at that step or beyond, and the
+		/// play then ends done (its "expect step n" read as "n or beyond": work done early may count later).</summary>
+		static string playMode = "";
+
 		static IEnumerator PlayRoutine(string name)
 		{
+			playMode = "";
+			foreach (string m in new[] { " early", " reloads" })
+				if (name.EndsWith(m)) { playMode = m.Trim(); name = name.Substring(0, name.Length - m.Length).Trim(); }
 			string path = Path.Combine(RecipeFolder, name.EndsWith(".play") ? name : name + ".play");
 			if (!File.Exists(path)) { Fail("play: no file " + path); yield break; }
 			if (!LoadSceneManager.IsGameSceneLoaded || !Raft_Network.IsHost) { Fail("play " + name + ": host, in a world"); yield break; }
 			List<RLine> lines;
 			try { lines = ExpandRecipe(path); }
 			catch (Exception e) { Fail("play " + name + ": " + e.Message); yield break; }
+			if (playMode != "") { lines = PlayModeLines(lines, playMode); Log("  play " + name + ", mode " + playMode + ": " + lines.Count + " lines"); }
 			yield return EnsureAlive();
 			Network_Player me = RAPI.GetLocalPlayer();
+			bool earlyOk = true;
+			Vector3 earlyAt = Vector3.zero, earlyShift = Vector3.zero;
 			// (each play starts without a suit: sulphur_vent_acidsuit's 180 s suit carried into the next play in the world,
 			// vi_wingfall_mire_acid's bog pools hurt nobody - w16F; fix-open 11-19)
 			TakeOffSuit(me);
@@ -312,7 +327,10 @@ namespace DynamicIslands
 						yield return WaitIslandSettled(playEntry, 0.5f, 3f); // (until it is all there and still: 3 s at most, as before)
 						// (a clean start: the crew holds none of the island's story items - an earlier run in this world left them)
 						foreach (StoryItemDef d in StoryItems.Of(IslandCache.PropsOf(playEntry)))
+						{
 							if (StoryBook.Count(d.Id) > 0) StoryBook.Take(d.Id, StoryBook.Count(d.Id));
+							if (IsTestWorld() && StoryBook.FoundCount(d.Id) > 0) StoryBook.ForgetForTest(d.Id); // (and its finds: a collect step counts them)
+						}
 						// (and empty hands in a test world: after many runs a full inventory took no more loot - 'expect item' failed)
 						if ((SaveAndLoad.CurrentGameFileName ?? "").StartsWith("CI ") && me.Inventory != null) { NotePlayBlueprints(me); me.Inventory.Clear(); }
 						Log("  '" + island + "' is in the world at " + playEntry.Position.ToString("F0"));
@@ -390,15 +408,21 @@ namespace DynamicIslands
 					}
 					case "carry":
 					{
-						// carry <name> to <x> <z> [below=]: a piece of that name not yet within 3 m of x z is picked up as a player's use key does
+						// carry <name> to <x> <z> [below=]: a piece of that name not yet in its stack zone (none: within 1.2 m of x z) is picked up as a player's use key does
 						// (its on.use must hold carry|), and put down in front of the player, who stands 1.3 m short of x z
 						int to = Array.LastIndexOf(t, "to");
 						Check(ref ok, to > 1 && t.Length > to + 2, "carry <name> to <x> <z>");
 						if (to < 2 || t.Length < to + 3) break;
 						string cName = string.Join(" ", t.Skip(1).Take(to - 1).ToArray());
 						Vector3 cTo = PlayPoint(F(t[to + 1]), F(t[to + 2]));
-						IslandObjectRef piece = playEntry.Root.GetComponentsInChildren<IslandObjectRef>().FirstOrDefault(o => string.Equals(o.Name, cName, StringComparison.OrdinalIgnoreCase)
-							&& new Vector2(o.transform.position.x - cTo.x, o.transform.position.z - cTo.z).magnitude > 3f);
+						// (12-21: a piece with a stack zone of its name counts as placed only inside one, as StackCount counts - one put down
+						// short of its place or up on a shelf by it is carried again; with no such zone, within 1.2 m of x z. Wren's Move early)
+						string cStackName; int cNeed;
+						var cZones = playEntry.Root.GetComponentsInChildren<TriggerZone>(true).Where(z => MechFeatures.StackOf(z.Props, out cStackName, out cNeed)
+							&& string.Equals(cStackName, cName, StringComparison.OrdinalIgnoreCase)).ToList();
+						Func<IslandObjectRef, bool> cPlaced = o => cZones.Count > 0 ? cZones.Any(z => (o.transform.position - z.transform.position).sqrMagnitude <= z.Radius * z.Radius)
+							: new Vector2(o.transform.position.x - cTo.x, o.transform.position.z - cTo.z).magnitude <= 1.2f;
+						IslandObjectRef piece = playEntry.Root.GetComponentsInChildren<IslandObjectRef>().FirstOrDefault(o => string.Equals(o.Name, cName, StringComparison.OrdinalIgnoreCase) && !cPlaced(o));
 						Check(ref ok, piece != null, "a piece '" + cName + "' still to carry");
 						if (piece == null) break;
 						Network_Player cMe = RAPI.GetLocalPlayer();
@@ -420,7 +444,7 @@ namespace DynamicIslands
 						yield return new WaitForSeconds(0.7f);
 						Vector3 cd = piece.transform.position - cTo;
 						Check(ref ok, !MechFeatures.CarryingLocal && new Vector2(cd.x, cd.z).magnitude < 2f, "'" + cName + "' put down by " + t[to + 1] + " " + t[to + 2] + " ("
-							+ new Vector2(cd.x, cd.z).magnitude.ToString("F1", CultureInfo.InvariantCulture) + " m off)");
+							+ new Vector2(cd.x, cd.z).magnitude.ToString("F1", CultureInfo.InvariantCulture) + " m off, " + (piece.transform.position.y - playEntry.Position.y).ToString("F2", CultureInfo.InvariantCulture) + " m above the sea)");
 						owed += 1.2f;
 						break;
 					}
@@ -671,6 +695,8 @@ namespace DynamicIslands
 						{
 							used = ScObjOf(playEntry, what);
 							Check(ref ok, used != null, "object '" + what + "' there");
+							if (used == null) // (why: the island gone, or only this piece)
+								Log("  (island root " + (playEntry == null ? "no entry" : playEntry.Root == null ? "gone" : playEntry.Root.GetComponentsInChildren<IslandObjectRef>(true).Length + " named pieces, entry " + playEntry.Name) + ")");
 						}
 						// (standing on a lift: its ride takes the full time, as before)
 						if (stay) { if (used != null) Behaviours.Fire(playEntry, used.Index, "use", true); yield return new WaitForSeconds(1.2f); }
@@ -698,6 +724,29 @@ namespace DynamicIslands
 						if (wrong) Check(ref ok, !CodeLock.Unlocked(playEntry, pad.Index), "code " + digits + " doesn't open '" + what + "'");
 						else Check(ref ok, !CodeLock.IsOpen && CodeLock.Unlocked(playEntry, pad.Index), "code " + digits + " opens '" + what + "'");
 						CodeLock.Close();
+						break;
+					}
+					case "term":
+					{
+						// (term <name> <test>[,<test>...]: the computer's tests (1 = its first) played right on its screen
+						// as a player does it - Terminal; each must end passed)
+						string what = string.Join(" ", t.Skip(1).Take(t.Length - 2).ToArray());
+						IslandObjectRef pc = ScObjOf(playEntry, what);
+						Check(ref ok, pc != null && Terminal.Has(pc.Props), "object '" + what + "' with tests (term.tests)");
+						if (pc == null || !Terminal.Has(pc.Props)) break;
+						PutPlayerNear(pc.transform);
+						PutPlayerByHighPad(pc.transform);
+						foreach (string n in t[t.Length - 1].Split(','))
+						{
+							int k = (int)F(n) - 1;
+							Terminal.Use(playEntry, pc.Index, pc.Props, pc.transform);
+							yield return new WaitForSeconds(0.4f);
+							bool passed = false;
+							yield return Terminal.PlayRight(k, v => passed = v);
+							Check(ref ok, passed, "test " + n + " (" + (k >= 0 && k < Terminal.TestsOf(pc.Props).Length ? Terminal.TestsOf(pc.Props)[k] : "none") + ") of '" + what + "' passed");
+							yield return new WaitForSeconds(1.6f);
+						}
+						Terminal.Close();
 						break;
 					}
 					case "kill":
@@ -773,12 +822,14 @@ namespace DynamicIslands
 					}
 					case "tame":
 					{
-						// tame <spot or animal> to <x> <z>: feeds one of the island's animals by hand (the food held within 3 m, as a
+						// tame <spot or animal> to <x> <z> [to <x> <z> …] (the last is the pen, the ones before are the way round things): feeds one of the island's animals by hand (the food held within 3 m, as a
 						// player does) and walks to x z a few steps at a time with it following, until it is in its pen
 						int to = Array.IndexOf(t, "to");
 						if (to < 2 || t.Length < to + 3) { Fail("play " + name + ": tame <spot or animal> to <x> <z>"); ok = false; break; }
 						string who = string.Join(" ", t.Skip(1).Take(to - 1).ToArray());
-						Vector3 pen = PlayPoint(F(t[to + 1]), F(t[to + 2]));
+						var way = new List<Vector3>();
+						for (int w = to; w + 2 < t.Length && t[w] == "to"; w += 3) way.Add(PlayPoint(F(t[w + 1]), F(t[w + 2])));
+						Vector3 pen = way[way.Count - 1];
 						var spots = Taming.Spots(playEntry, who);
 						Check(ref ok, spots.Count > 0, "a spot of '" + who + "' to tame");
 						if (spots.Count == 0) break;
@@ -804,17 +855,21 @@ namespace DynamicIslands
 						}
 						Check(ref ok, Taming.Fed > fed, "'" + who + "' eats from the hand (" + Taming.Why + ")");
 						if (Taming.Fed == fed || beast == null) break;
-						for (int i = 0; i < 40 && Taming.Penned == penned && Vector3.Distance(Flat(me.transform.position), Flat(pen)) > 0.6f; i++)
+						int leg = 0;
+						for (int i = 0; i < 60 && Taming.Penned == penned; i++)
 						{
-							Vector3 dir = pen - me.transform.position; dir.y = 0f;
-							Vector3 next = dir.magnitude < 4.5f ? new Vector3(pen.x, 0f, pen.z) : me.transform.position + dir.normalized * 3.5f;
+							while (leg < way.Count && Vector3.Distance(Flat(me.transform.position), Flat(way[leg])) <= 0.6f) leg++;
+							if (leg >= way.Count) break;
+							Vector3 goal = way[leg];
+							Vector3 dir = goal - me.transform.position; dir.y = 0f;
+							Vector3 next = dir.magnitude < 4.5f ? new Vector3(goal.x, 0f, goal.z) : me.transform.position + dir.normalized * 3.5f;
 							MovePlayerTo(next);
 							KeepAlive(me);
 							yield return new WaitForSeconds(1.2f);
 							for (float w = 0f; w < 6f && beast != null && Vector3.Distance(Flat(beast.transform.position), Flat(me.transform.position)) > 6f; w += 0.25f) yield return new WaitForSeconds(0.25f);
 						}
 						for (float w = 0f; w < 25f && Taming.Penned == penned; w += 0.25f) { KeepAlive(me); yield return new WaitForSeconds(0.25f); }
-						Check(ref ok, Taming.Penned > penned, "'" + who + "' is in its pen (" + (beast == null ? "gone" : Vector3.Distance(Flat(beast.transform.position), Flat(pen)).ToString("F1") + " m from it") + "; " + Taming.Why + ")");
+						Check(ref ok, Taming.Penned > penned, "'" + who + "' is in its pen (" + (beast == null ? "gone" : Vector3.Distance(Flat(beast.transform.position), Flat(pen)).ToString("F1") + " m from it, at " + beast.transform.position.ToString("F1")) + "; " + Taming.Why + ")");
 						owed += 1f;
 						break;
 					}
@@ -1097,6 +1152,64 @@ namespace DynamicIslands
 						Log("  " + verb + " " + what + ": " + count + " renderer(s)");
 						break;
 					}
+					case "earlybegin":
+						// (mode early: the next step's work done first, quietly)
+						earlyOk = ok; quietCheck = true; earlySeen.Clear(); earlyFrom = IslandInfo.Recent.Count; earlyAt = me.transform.position; earlyShift = IslandWorldState.ShiftedBy;
+						Log("  early: at step " + QuestTracker.StepOf(playEntry) + ", the next step's work done first");
+						break;
+					case "earlyend":
+					{
+						quietCheck = false; ok = earlyOk;
+						earlySeen.AddRange(IslandInfo.Recent.Skip(Math.Max(0, Math.Min(earlyFrom, IslandInfo.Recent.Count - 1)))); earlySeen.Add(Behaviours.LastMessage); earlySeen.Add(IslandInfo.LastMessage); earlySeen.Add(QuestTracker.LastMessage);
+						yield return new WaitForSeconds(1f);
+						PlayerMove.To(me, earlyAt - (IslandWorldState.ShiftedBy - earlyShift)); // (where it was on the island: the world may have shifted during the early work)
+						yield return new WaitForSeconds(0.5f);
+						int at = (int)F(t[1]), now = QuestTracker.StepOf(playEntry);
+						Check(ref ok, now >= at, "the next step's work done early didn't break the quest: at step " + now + (now > at ? " (it went on)" : "") + ", was " + at);
+						break;
+					}
+					case "reload":
+					{
+						// reload [island] (12-20, quests across a log out): the world saved, left for the main menu and loaded
+						// again (a player who stops and comes back later), then the play goes on where it was. With "island":
+						// only the island unloaded and loaded again (out of reach and back). Only in a test world.
+						if (!IsTestWorld()) { Fail("play " + name + ", " + rl.Where + ": reload only in a test world 'CI ...'"); yield break; }
+						int stepBefore = QuestTracker.StepOf(playEntry);
+						if (t.Length > 1 && t[1].ToLowerInvariant() == "island")
+						{
+							yield return GwReload(playEntry);
+							if (playEntry.Root == null) { Fail("play " + name + ", " + rl.Where + ": the island didn't load again"); yield break; }
+						}
+						else
+						{
+							string world = SaveAndLoad.CurrentGameFileName;
+							// (12-21: an island's Id is new each time a world is read - found again by its name and place)
+							var playKey = KeyOf(playEntry); var nameKey = nameEntry != null ? KeyOf(nameEntry) : (KeyValuePair<string, Vector3>?)null;
+							var madeKeys = made.Select(KeyOf).ToList();
+							float t0 = Time.realtimeSinceStartup;
+							Log("  reload: saving and leaving '" + world + "' at quest step " + stepBefore);
+							ComponentManager<Raft_Network>.Value.LeaveGame((DisconnectReason)2, (SceneName)1, true, false);
+							yield return WaitForMainMenu();
+							if (MenuNewGameBox() == null) { Fail("play " + name + ", " + rl.Where + ": reload - the main menu didn't come"); yield break; }
+							yield return LoadWorldRoutine(world);
+							me = RAPI.GetLocalPlayer();
+							if (me == null || !LoadSceneManager.IsGameSceneLoaded) { Fail("play " + name + ", " + rl.Where + ": reload - '" + world + "' didn't load again"); yield break; }
+							for (float w = 0f; w < 60f && !WorldDirector.WorldHandled; w += 0.1f) yield return new WaitForSeconds(0.1f);
+							playEntry = FindKey(playKey);
+							if (playEntry == null) { Fail("play " + name + ", " + rl.Where + ": reload - the island isn't in the world any more"); yield break; }
+							for (float w = 0f; w < 60f && playEntry.Root == null; w += 0.1f) yield return new WaitForSeconds(0.1f);
+							if (playEntry.Root == null) { Fail("play " + name + ", " + rl.Where + ": reload - the island didn't load near the player"); yield break; }
+							nameEntry = nameKey.HasValue ? FindKey(nameKey.Value) : null;
+							made.Clear();
+							made.AddRange(madeKeys.Select(FindKey).Where(x => x != null));
+							Log("  reload: back in '" + world + "' after " + Took(t0));
+						}
+						yield return WaitIslandSettled(playEntry, 0.5f, 4f);
+						KeepAlive(me);
+						int stepAfter = QuestTracker.StepOf(playEntry);
+						Check(ref ok, stepAfter == stepBefore, "after the reload the quest is still at step " + stepBefore + " (now " + stepAfter + ")");
+						break;
+					}
 					case "empty":
 						// the player's inventory emptied, as a player makes room (a long play carries a full bag by a vault whose plans
 						// would drop to the floor - Sundown's bank, SL6 2026-10-19); only in a CI world, its blueprints noted first
@@ -1258,13 +1371,63 @@ namespace DynamicIslands
 
 		static readonly HashSet<string> PlayDeferVerbs = new HashSet<string> { "zone", "read", "open", "openat", "use", "kill", "catch", "dig", "wait" };
 		// (steps that may follow an early group at once: they act on what the expects saw, they don't move or look)
-		static readonly HashSet<string> PlayNoSettleVerbs = new HashSet<string> { "zone", "read", "open", "openat", "use", "code", "dig", "reach", "expect", "note" };
+		static readonly HashSet<string> PlayNoSettleVerbs = new HashSet<string> { "zone", "read", "open", "openat", "use", "code", "term", "dig", "reach", "expect", "note" };
 		// (expects that read where things are: they wait out a step's whole settle time, also after an early group)
 		// (hurt/unhurt measure what the time did: after an early "expect message" group they were checked at once and saw one
 		// hit of a 16-20 s wait - Blightmire and Engine Court hurt plays, 11-05)
 		static readonly HashSet<string> PlayMotionExpects = new HashSet<string> { "height", "stand", "hurt", "unhurt", "animalsmoved" };
 		// (expects that only read the state - no wait of their own, no side effect)
 		static readonly HashSet<string> PlayQuietKinds = new HashSet<string> { "step", "title", "done", "story", "survivor", "shown", "hidden", "message", "item", "animals", "animalsinside" };
+
+		// (what the next step's work leaves out when done early: checks, pictures, the story and what only a test does)
+		static readonly HashSet<string> PlayNotEarly = new HashSet<string> { "expect", "picture", "snap", "surface", "where", "storespot", "beam", "hide", "show", "log", "reload", "island", "plan", "note", "tune", "arrive", "sail", "empty", "hour", "day", "weather", "wait", "air", "reach", "offset", "craft", "fish" };
+
+		static bool PlayStepMark(RLine r, out int n)
+		{
+			n = -1;
+			string[] t = Tokens(r.Text.Trim());
+			if (t.Length != 3 || t[0].ToLowerInvariant() != "expect" || t[1].ToLowerInvariant() != "step") return false;
+			n = (int)F(t[2]);
+			return true;
+		}
+
+		/// <summary>The lines of a play in mode early or reloads (see playMode).</summary>
+		static List<RLine> PlayModeLines(List<RLine> lines, string mode)
+		{
+			var marks = new List<int>();
+			int n;
+			int last = -1;
+			for (int i = 0; i < lines.Count; i++) if (PlayStepMark(lines[i], out n) && n != last) { marks.Add(i); last = n; } // (the first mark of each step)
+			var add = new Dictionary<int, List<RLine>>();
+			if (mode == "reloads" && marks.Count > 0)
+			{
+				int a = marks[marks.Count / 3], b = marks[marks.Count / 2], c = marks[Math.Min(marks.Count - 1, marks.Count * 2 / 3)];
+				add[a] = new List<RLine> { new RLine { Text = "reload", Where = lines[a].Where + " (reload)" } };
+				if (b != a) add[b] = new List<RLine> { new RLine { Text = "reload island", Where = lines[b].Where + " (reload island)" } };
+				if (c != a && c != b) add[c] = new List<RLine> { new RLine { Text = "reload", Where = lines[c].Where + " (reload)" } };
+			}
+			if (mode == "early")
+				for (int k = 0; k + 1 < marks.Count; k++)
+				{
+					int from = marks[k + 1] + 1, to = k + 2 < marks.Count ? marks[k + 2] : lines.Count;
+					var work = new List<RLine>();
+					for (int i = from; i < to; i++)
+					{
+						string[] t = Tokens(lines[i].Text.Trim());
+						if (t.Length == 0) continue;
+						if (t[0].ToLowerInvariant() == "island") { work.Clear(); break; } // (the next island's: not this one's)
+						if (!PlayNotEarly.Contains(t[0].ToLowerInvariant())) work.Add(new RLine { Text = lines[i].Text, Where = lines[i].Where + " (early)" });
+					}
+					if (work.Count == 0) continue;
+					PlayStepMark(lines[marks[k]], out n);
+					work.Insert(0, new RLine { Text = "earlybegin", Where = lines[marks[k]].Where + " (early)" });
+					work.Add(new RLine { Text = "earlyend " + n, Where = lines[marks[k]].Where + " (early)" });
+					add[marks[k]] = work;
+				}
+			var all = new List<RLine>();
+			for (int i = 0; i < lines.Count; i++) { all.Add(lines[i]); List<RLine> more; if (add.TryGetValue(i, out more)) all.AddRange(more); }
+			return all;
+		}
 
 		static bool PlayPlainExpect(RLine r)
 		{
@@ -1293,6 +1456,13 @@ namespace DynamicIslands
 			return ok;
 		}
 
+		static KeyValuePair<string, Vector3> KeyOf(IslandWorldState.Entry e) { return new KeyValuePair<string, Vector3>(e.HostName, e.Position); }
+		static IslandWorldState.Entry FindKey(KeyValuePair<string, Vector3> k)
+		{
+			return IslandWorldState.Islands.Where(x => string.Equals(x.HostName, k.Key, StringComparison.OrdinalIgnoreCase))
+				.OrderBy(x => (x.Position - k.Value).sqrMagnitude).FirstOrDefault();
+		}
+		static int earlyFrom; static readonly List<string> earlySeen = new List<string>(); // (mode early: the messages of the last early work)
 		static void PlayExpect(string[] t, string line, ref bool ok)
 		{
 			// (a last word quest=<k>: the island's further quest k, 2..9, as the recipe's quest2..quest9; else the main quest)
@@ -1309,7 +1479,7 @@ namespace DynamicIslands
 			switch (what)
 			{
 				case "step":
-					Check(ref ok, step == (int)F(t[2]), "the quest at step " + t[2] + " of " + q.Steps.Count + " (" + step + (step < q.Steps.Count ? ": " + q.Steps[step].Describe() : ": done") + ")");
+					Check(ref ok, playMode == "early" ? step >= (int)F(t[2]) : step == (int)F(t[2]), "the quest at step " + t[2] + " of " + q.Steps.Count + " (" + step + (step < q.Steps.Count ? ": " + q.Steps[step].Describe() : ": done") + ")");
 					break;
 				case "title":
 					Check(ref ok, q.Title == Rest(line, 2).Trim(), "the quest's title '" + q.Title + "' (expected '" + Rest(line, 2).Trim() + "')");
@@ -1348,6 +1518,9 @@ namespace DynamicIslands
 				{
 					string want = Rest(line, 2).Trim();
 					string[] got = new[] { Behaviours.LastMessage, IslandInfo.LastMessage, QuestTracker.LastMessage }.Concat(IslandInfo.Recent.Skip(Math.Max(0, IslandInfo.Recent.Count - 6))).ToArray();
+					// (mode early: when the next step's work did this step's too - the same die used twice - its message came then)
+					if (!got.Any(m => (m ?? "").IndexOf(want, StringComparison.OrdinalIgnoreCase) >= 0) && earlySeen.Any(m => (m ?? "").IndexOf(want, StringComparison.OrdinalIgnoreCase) >= 0))
+					{ Log("  (message '" + want + "' came during the early work)"); break; }
 					Check(ref ok, got.Any(m => (m ?? "").IndexOf(want, StringComparison.OrdinalIgnoreCase) >= 0), "a message with '" + want + "' (last: '" + string.Join("' / '", got.Take(3).Select(m => m ?? "").ToArray()) + "')");
 					break;
 				}
@@ -1494,6 +1667,8 @@ namespace DynamicIslands
 				float stuck = 0f, total = 0f;
 				int animalWaits = 0, sidesteps = 0, hops = 0;
 				Vector3 last = player.transform.position;
+				Vector3 floorAt = last;
+				float floorY = last.y;
 				Vector3 target = playEntry.Position + rel;
 				Vector3 shifted = IslandWorldState.ShiftedBy;
 				while (ScFlat(player.transform.position, target = playEntry.Position + rel) > 0.7f)
@@ -1520,6 +1695,13 @@ namespace DynamicIslands
 					stuck = ScFlat(now, last) < pc.normalSpeed * Time.deltaTime * 0.3f ? stuck + Time.deltaTime : 0f;
 					last = now;
 					total += Time.deltaTime;
+					// (walked off something: say where, or a fail names only the place at the bottom where it got stuck)
+					if (cc.isGrounded)
+					{
+						if (floorY - now.y > 1.5f) Log("  (the walk dropped " + (floorY - now.y).ToString("0.0") + " m: left the floor at " + (floorAt - playEntry.Position).ToString("0.0") + ", landed at " + (now - playEntry.Position).ToString("0.0") + ")");
+						floorY = now.y;
+						floorAt = now;
+					}
 					if (stuck > 2f || total > 40f)
 					{
 						Collider blocker = WhatBlocks(player, dir);

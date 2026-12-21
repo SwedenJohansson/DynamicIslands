@@ -1,4 +1,4 @@
-# The Long Game 7, The Tin Moon Fair: all six games (with a wrong try each), the race, the rocket, the moon; digging ground and the llama.
+# The Long Game 7, The Tin Moon Fair: all six games (with a wrong try each), the race, the rocket, the moon; digging ground, the llama and the MOONSHOT cabinet.
 island The Tin Moon Fair
 offset 0 0
 expect step 0
@@ -98,7 +98,7 @@ wait 30
 expect step 9
 expect shown nose
 open The Nose Cone
-expect item story:lgslip 1
+expect story lgslip 1
 expect story lgpiece07 1
 expect step 10
 use payout
@@ -109,10 +109,15 @@ expect shown Pim and Posy
 use Pim and Posy pick 1
 expect done
 # the rope bridge, the digging ground, the llama
-walk -15 55 to -24 55 to -34 55 to -44 55 h=16
+expect stand -20 55 h=16
+expect stand -27 55 h=16
+expect stand -34 55 h=16
+expect stand -41 55 h=16
+# (from the far side: a tunnel runs under the near end, and a walk starts in the cave under its first point)
+walk -44 55 to -34 55 to -24 55 to -15 55 h=16
 read Lucky Dip
 expect step 1 quest=2
-dig 2
+dig at -62 9
 wait 1
 expect done quest=2
 read Bramble Has Gone Again
@@ -120,3 +125,10 @@ expect step 1 quest=3
 catch Llama 1
 wait 2
 expect done quest=3
+# the MOONSHOT cabinet: three of its five games (each player could play one)
+read High Score
+expect step 1 quest=4
+term MOONSHOT 1,3
+expect step 1 quest=4
+term MOONSHOT 5
+expect done quest=4

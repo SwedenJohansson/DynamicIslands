@@ -134,7 +134,8 @@ First: [Three things you can make](#three-things-you-can-make) (island, world pl
      [15.15 A whole storyline: The Frozen Horizon](#1515-a-whole-storyline-the-frozen-horizon) ·
      [15.16 A whole storyline: The City That Never Sank](#1516-a-whole-storyline-the-city-that-never-sank) ·
      [15.17 A whole storyline: The Sunken Kingdom](#1517-a-whole-storyline-the-sunken-kingdom) ·
-     [15.18 A whole storyline: The End of the Ocean](#1518-a-whole-storyline-the-end-of-the-ocean)
+     [15.18 A whole storyline: The End of the Ocean](#1518-a-whole-storyline-the-end-of-the-ocean) ·
+     [15.19 A whole storyline: The Long Game](#1519-a-whole-storyline-the-long-game)
 16. [Learn from the islands](#16-learn-from-the-islands)
    - [16.1 Opening any island in the editor](#161-opening-any-island-in-the-editor) · [16.2 Looking around](#162-looking-around) ·
      [16.3 Two small islands with many features](#163-two-small-islands-with-many-features) · [16.4 Every feature, and an island to look at](#164-every-feature-and-an-island-to-look-at)
@@ -1474,6 +1475,8 @@ tested yet: please report any issues you find ([section 14](#14-reporting-a-prob
 - Three tabs: **Storylines** (the world plans), **Custom islands** and **Community islands** (islands made and sent in by
   players on our Discord - empty until the first ones are added; they work just like the custom islands). A **search** (titles, authors, summaries, tags), featured entries first. Each
   row has the entry's icon, title, author and summary, and says **INSTALLED** or **UPDATE** when that applies (**FEATURED**: a featured entry you don't have).
+  On **Storylines**, featured storylines stand at the top under **RECOMMENDED - START HERE**, in larger rows with a
+  **Recommended** tag and a hint to start there; the others follow under **MORE STORYLINES**.
   **Refresh** reads the library's list again at once; otherwise the window reads it again after 10 minutes.
 - An island's row also says how hard it is: **Difficulty: Easy**, **Medium**, **Hard**, **Extreme** or **Impossible** - only a label, from the island's monsters: Easy none, Medium 1-5, Hard 6-20, Extreme 21-49, Impossible 50 or more. Each creature spawn point counts its number of
   creatures (a range such as 2..3 its highest number) plus the animals a boss calls; the animals to catch and the
@@ -1652,7 +1655,7 @@ turtle, stingray, dolphin, whale.
 - **Colour** (every object): **None** keeps its own colours; the nine swatches tint it (a creature spot: every animal of
   it), and once it is tinted the **Strength** slider (0 to 100 %) says how strongly the colour shows. **Custom colour...**
   adds **Red**, **Green** and **Blue** sliders (0 to 255) for your own mix: the object's own colours are multiplied by
-  the tint. A tinted object also has a **surface**: **Own** (its own look, coloured), **Painted** (one plain painted
+  the tint (a dug cave: the rock inside it). A tinted object also has a **surface**: **Own** (its own look, coloured), **Painted** (one plain painted
   surface in the tint colour - also for pieces that take no tint, such as Tangaroa's walls) or **Glowing** (painted, and
   it shines in the dark; it lights nothing around it). In a recipe: `prop <name> skin=paint` or `skin=glow`. **Glass** makes it see-through in
   the tint colour (windows, ice, water); the tint's strength is how much it hides (`skin=glass`, `tint.amount=0.25`).
@@ -2140,7 +2143,7 @@ Select any object → **Behaviour & events...**. No code needed:
   or rough snow) and the action **change weather** (shared, `weather|rain|10`: the weather for every player for some
   minutes, 10 at first, up to 600; then Raft chooses again; `weather|raft` hands it back at once). Raft has some
   weathers only in some seas (snow in the cold ones): a weather it hasn't there is left as it is, and the log says
-  so (Raft's own seas have no fog weather, so `fog` changes nothing: for fog use an atmosphere zone). Raft fades
+  so (`fog` is the mod's own, a grey sky over a calm sea: Raft has none; for thick fog close by use an atmosphere zone). Raft fades
   from one weather to the next; the check **weather is** sees the new one at once. **one at random** (`random||3`) does ONE of the next 3 actions (2-20; 2 at first), picked at random each time,
   the same one for every player; the group stops at a **wait**, and the actions after the group run as usual - a
   chest that gives one of three things, a parrot with three sayings. **count** (shared, saved, `count|Fish|` adds 1;
@@ -2337,12 +2340,24 @@ Raft lantern or torch can be one too - its own light and flames go on and off, a
 **Starts** off or on; it counts the group's lights. A player looks at a light and presses **E** to switch it (one
 that switches itself in its own **use** lines is left to them). The state is the object's open state: saved with
 the world and the same for every player. Each light runs **lit** or **unlit** when it changes; when every light of
-its group is on, each runs **alllit** and the island sends the signal `lights:lamps`. Build the puzzle from these:
+its group is on, each runs **alllit** and the island sends the signal `lights:lamps`. **Looks like: only light** (`light.bare=1`)
+leaves the post out in the world, for a ceiling lamp or a fire you made of other things: the light is where the object stands,
+and only actions switch it. Build the puzzle from these:
 `light|Lamp 3|toggle` on lamp 1's **use** makes lamps that switch their neighbours too, `light|group:Lamps|off` on a
 lever resets the puzzle, `open|Gate` on **alllit** is the reward, and the checks **light is** / **all lights** gate
 any event. A quest's **Light up** step (6.1; the **▾** lists the island's groups) waits until that many lights of
 the group are on at once. Check warns when a **Light up** step names a group the island hasn't got or wants more
 lights than it has. Events run on the host while the island is loaded there.
+
+**Computers with small tests** (12-20). Any object can be a computer: give it the setting `term.tests` in a recipe
+(`prop pc term.tests=repeat,sums,stop,code,pairs`; up to 8, a kind may come twice) and a player who presses **E** on
+it gets a screen with its tests. **repeat**: watch the lights, then press them back in order. **sums**: three sums
+right in a row. **stop**: stop a moving marker between the brackets, three times. **code**: find three digits (1-6)
+in eight tries, each try saying how many are in the right place and how many elsewhere. **pairs**: turn cards two at
+a time and find six pairs. A test passed stays passed for every player and is saved with the world; each one runs the
+object's **solved** event once. So `on.solved=count|arcade|+1` with a quest step **Counter** `arcade` 3 asks for any
+three: one player can pass them all, or each player one. `term.title` is the line at the top of the screen. A failed
+try can be tried again at once, and **Esc** closes the screen.
 
 ### 6.4 Islands that bring islands
 
@@ -5680,6 +5695,36 @@ llamas wool, and chickens on Beacon Saddle and the Current Locks eggs. Its quest
 
 To learn from it: open Engine Court and look at its three choice levers - each gives a story item, and the Command Well
 checks them with `if.use=has|story:...` on its three consoles: only the one for your choice works.
+
+### 15.19 A whole storyline: The Long Game
+
+**The Long Game** is a plan of fourteen islands in place of Raft's own story (Raft's story off, random islands on, the
+chain on the Receiver, 500 to 1400). Barnaby Quill, who made board games, built a treasure hunt across the sea for his
+granddaughter Wren: every island is one game, with its own look and its own tone - a board-game hill, a circus, a
+horror fog, a farce, a whodunit, a funfair, a frozen town, a mine that ends under water and the board itself. Ten islands
+make the main story; after the tenth, two more come ten in-game days later each (`later:10`), a third after ten to
+twenty days (`later:10-20`) and the last, a home to stay on, ten days after that. The **zipline** is given on the first
+island and every later island has a line to ride. Caves hold small loot chests, the Tin Moon Fair has an arcade
+computer of five small tests (any three open the way: one player can do them all, or each player one), and a giant
+polar bear roams Yesterday's Winter - keep away from her. All of Raft's story blueprints are in the islands' chests
+and rewards. The last note of the story comes from Wren herself. The library shows it first, as **RECOMMENDED**.
+
+| Island | Receiver | What it is |
+|---|---|---|
+| **Opening Move** | 500 | A hill as snakes and ladders: a spiral of squares up to a giant die, a pawn that moves as you roll |
+| **Wirewalker** | 700 | Three striped sea stacks round a lagoon ring: rig the three lines and do the act |
+| **The Meridian, Forward** | 800 | Quill stops playing for a while: a ship's course to follow |
+| **Hush** | 900 | Horror: hide and seek in the fog - six dolls to find, straw men who walk when nobody looks |
+| **The Green Room** | 1000 | Comedy: an overgrown theatre where you play every part of a three-act farce |
+| **Supper for Eight** | 1000 | A cosy whodunit: Hedda Marsh's supper, a torn log page and seven guests who all lie |
+| **The Tin Moon Fair** | 1100 | A desert funfair: six games for six tickets, the MOONSHOT arcade and a bet on a race |
+| **Yesterday's Winter** | 1200 | A snowbound harbour town stuck on the 14th of January, and the giant bear by the ice lake |
+| **The Deep Count** | 1300 | Horror, then under water: four levels down a mesa's pit to what counts at the bottom |
+| **The Final Square** | 1400 | The end of the main story: the whole island is the board, a garden for each island before |
+| **Wren's Move** | 1200 (10 days later) | A house too tall for its rock: cellar under cellar, rooms that change while you are below |
+| **The Whale Road** | 1300 (10 days later) | A folk tale: the path goes through the skeleton of a giant whale |
+| **The Quiet Table** | 1200 (10-20 days later) | Goodbye: a laid table in a meadow with one place for each island; the last note |
+| **Somewhere to Stay** | 900 (10 days later) | Home: a house, a garden, animals, a trading post and a workshop to keep |
 
 ## 16. Learn from the islands
 

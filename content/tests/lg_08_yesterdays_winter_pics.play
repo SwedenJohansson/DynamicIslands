@@ -1,0 +1,10 @@
+# Guide pictures of Yesterday's Winter (CIPlay lg_08_yesterdays_winter_pics): Raft's camera, from the sea and from above
+island Yesterday's Winter
+offset -0.0187 0.0226
+hour 9
+weather Calm
+at 0 -55
+wait 3
+picture lg08_arrive 0 4 -159 0 14 0
+picture lg08_above 99 71 -132 0 7 0
+picture lg08_behind -88 55 132 0 7 0

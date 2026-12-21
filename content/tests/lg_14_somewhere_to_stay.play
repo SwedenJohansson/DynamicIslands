@@ -1,0 +1,173 @@
+# The Long Game 14, Somewhere to Stay: the house, the last move, the hens, the store cave, the table, the lamp, the guests, the shelf and the rope
+island Somewhere to Stay
+offset 0.1494 -3.4516
+expect step 0
+expect title Somewhere to Stay
+expect hidden Wren
+expect hidden Barnaby Quill
+expect hidden the food
+expect hidden the boats
+expect hidden shelf piece 1
+walk 0 -75.2 to 0 -72.4 to 0 -69 to 0 -54 to 0 -47 to 0 -37 to 0 -18 to 0 -5 to 0 5 to 0 7.6 to 0.2 10.2 h=9.3
+zone myhouse
+wait 1
+expect step 1
+# the lamp, the dish, the saucer and the shelf all wait for their turn
+use the lamp in the window
+expect message before the table is laid
+expect hidden Wren
+use hen dish
+expect message empty dish
+use the saucer
+expect message ring on it
+use shelf place 1
+expect message parcel on the floor
+# the last move
+walk 0.2 10.2 to 0.2 11.6 to 1.0 12.4 h=9.3 below=11.5
+use square mv2
+wait 1
+expect message One square
+expect hidden pawn waiting
+expect shown pawn mv2
+expect step 2
+use square mv1
+expect message move has been made
+# kitchen
+walk 0.2 10.2 to -0.2 12.9 to -1.8 12.9 to -1.8 17.6 to -4.2 18.8 to -4.2 20 to -4.2 22.4 h=9.05 below=11.4
+open The Pantry
+use corn tin
+wait 1
+# upstairs: up the stairs, every room, the balcony
+walk 0.2 10.2 to -0.3 12.5 to -0.3 14.8 to 0.2 15.8 to 0.2 17.6 to 3 17.9 to 6.4 18.6 to 6.4 20.2 to 5.5 20.2 to 0.4 20.2 to -0.7 20.2 to -0.7 17 to 0 14.5 to 2.6 14.5 to 4 12.5 h=12.5 below=11.5
+walk 4 12.5 to 2.6 14.5 to 0 14.5 to 0 11.9 to -2.6 11.9 to -3.4 12.6 h=12.5 below=14.6
+walk -3.4 12.6 to -2.6 11.9 to 0 11.9 to 0 17.8 to -2.6 17.8 to -3.4 17 h=12.5 below=14.6
+walk -3.4 17 to -2.6 17.8 to 0 17.8 to 0 10 to 0 7.8 h=12.5 below=14.6
+open At the Foot of the Bed
+use your bed
+# the hens
+walk 0 4 to -4.5 1.5 to -9 -2.5 to -12.6 -6.2 to -14.6 -8.4 h=6.8
+read The Hens
+use hen dish
+wait 1
+expect message BOOK
+expect step 3
+open Today's eggs
+walk -14.6 -8.4 to -12.6 -6.2 to -9 -2.5 to -4.5 1.5 to 0 4 h=9
+# the store cave
+walk -4.2 22.5 to -4.2 25.5 to 0 28 to 0 31 to 0 34 to 0 38 to 0 41.5 to 0 45.8 h=9.1 below=11.5
+open Wood and rope
+open Everything that clinks
+open Things with wires
+open For the long way
+open For the beds and the fields
+open Soft things
+open For the one who draws the next island
+read The Store
+use the good jam
+wait 1
+expect hidden the good jam
+expect step 4
+walk 0 45.8 to 0 41.5 to 0 38 to 0 34 to 0 31 to 0 28 to 9 25 to 10 12 to 9.5 4 to 10.2 1 to 11.3 -4 to 11.4 -7.5 to 11.4 -13.2 to 17 -13.2 h=6.8 below=11.2
+expect hidden the jam on the table
+use the saucer
+wait 1
+expect shown the jam on the table
+expect step 5
+walk 11.5 -7.5 to 11.3 -4 to 10.2 1 to 9.5 4 h=9
+# the porch
+walk 0 5 to 0 7.2 to -2.2 7.8 h=9.3
+zone porch
+wait 17
+expect step 6
+# the lamp
+use the lamp in the window
+wait 4
+expect step 7
+expect shown Wren
+expect shown Barnaby Quill
+expect shown Gus Harrow
+expect shown Agnes Fairlie
+expect shown Marit
+expect shown Pim Dray
+expect shown the food
+expect shown the boats
+wait 20
+walk 0 7 to 0 5 to 0 -5 to 9 -9 to 14 -13.6 to 18 -13.6 h=6.8
+zone supper
+wait 1
+expect step 8
+use Barnaby Quill pick 1
+use Gus Harrow pick 1
+use Ione Fairweather pick 1
+use Hedda Marsh pick 1
+use Posy Dray pick 1
+use Florian Pip pick 1
+use Sanna pick 1
+use Piet pick 1
+use Oddny pick 1
+use Ottoline Vane pick 1
+use Agnes Fairlie pick 2
+use Alphonse Bisque pick 1
+use The Great Marvello pick 1
+use Marit pick 1
+use Pim Dray pick 1
+use the empty chair
+use Wren pick 1
+wait 2
+expect done
+# the shelf
+open Parcel from B. Quill
+wait 1
+expect step 1 quest=2
+read A Card from B. Quill
+give story:lgpiece11
+give story:lgpiece12
+give story:lgpiece13
+use shelf place 1
+expect shown shelf piece 1
+expect message red pawn
+use shelf place 2
+use shelf place 3
+use shelf place 4
+use shelf place 5
+use shelf place 6
+use shelf place 7
+use shelf place 8
+use shelf place 9
+use shelf place 10
+expect message turns both ways
+use shelf place 11
+use shelf place 12
+expect shown shelf piece 12
+use shelf place 13
+expect shown shelf piece 13
+expect story lgpiece13 0
+wait 1
+expect done quest=2
+use place fourteen
+# the rest of the island
+walk 10 12 to 14 14 to 21 14 to 24.5 14 to 26 14 h=8.8
+open Tools, with your name on the lid
+walk -9 14 to -21 11 to -25.7 12.2 h=8.4
+open Seeds for the beds
+walk -14 -5 to -24 -4 to -30 -6.5 to -34 -9 h=6
+open Shears, and what they are for
+walk 19 -6 to 30 -6 to 35 -7 h=6.2
+open Two combs a day, and no more
+use hive
+walk 0 -34 to 7 -37 to 12 -39 to 15.5 -39 h=3.4
+read The Awning
+read Postcard with a Clock on It
+read Postcard with a Moon on It
+read Postcard with Nothing on It
+read Welcome
+use the third plank
+expect message three tokens
+use the third plank
+expect message what it is there for
+walk 9 25 to 13 29 to 15.3 33.5 to 17.5 38 to 17 42.5 to 16.5 47 to 13 50 to 9.5 53 to 1 51 to -7 48 h=18.5
+use top bench
+dig at 30 -33
+read To the Jetty
+zipride 0 7.6 25
+walk 2 -67 to 0 -69 h=1.9

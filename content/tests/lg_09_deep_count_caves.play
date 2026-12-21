@@ -1,0 +1,10 @@
+# The Deep Count: every cave mouth that the quest play does not walk through, walked in from outside on foot
+island The Deep Count
+offset -0.0121 -0.4796
+hour 10
+# glowing hall one
+walk 31.7 23 to 34.2 23 to 40 23 to 52 24
+# glowing hall two
+walk 32.3 43 to 34.8 43 to 42 43 to 54 44 to 63 38 to 60.5 34.5
+# dead end
+walk 31.7 23 to 34.2 23 to 40 23 to 52 24 to 62 30 to 68.5 27.6

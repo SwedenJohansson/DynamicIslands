@@ -1,0 +1,202 @@
+# The Long Game 13, The Quiet Table: the table, nine small places in a ring, the cave of the boards, the last square, the rope home, the cups, the straw man and the last note
+island The Quiet Table
+offset 1.1363 -2.5539
+expect step 0
+expect title The Quiet Table
+expect hidden Wren
+expect hidden Barnaby Quill
+expect hidden walking pawn
+expect hidden the last note
+expect hidden paper 1
+walk 0 -88 to 0 -72 to 0 -60 to 0 -44 to 0 -28 to 0 -14 to 0 -5 to 0 -3.4 h=9.5
+zone quiettable
+wait 1
+expect step 1
+read First Sheet
+read Don't Mind Him
+read Not Yet
+# nothing at the table moves before its time
+use third cup
+expect message standing on its head
+use ring where a cup stood
+expect message brown ring
+use small red pawn
+expect hidden small red pawn
+walk 0 -5 to 0 -12 to -7.0 -12.1 to -15.0 -26.0 to -23.5 -40.7 h=5.5
+# one: the board
+read One: the Board
+use square number one
+wait 14
+expect step 2
+expect shown top hat
+expect shown bird 1
+walk -23.5 -40.7 to -23.52 -42.54 to -24.28 -42.45 h=5.5
+use top hat
+walk -26.67 -41.18 to -37.6 -33.0 to -44.62 -20.83 h=6
+# two: the wire
+read Two: the Wire
+use Brass Candlestick
+expect message will not move
+walk -44.62 -20.83 to -45.83 -18.95 to -48.05 -19.86 to -49.53 -20.48 h=6 below=8.2
+use hat stand
+wait 1
+expect step 3
+walk -46.04 -16.87 to -47.42 -9.87 to -45.46 -8.84 to -44.62 -10.87 to -43.86 -12.72 to -42.71 -15.49 to -41.83 -17.62 h=7
+zone wireend
+wait 1
+expect step 4
+# three: the ship and the door
+use door number four
+carry Brass Candlestick to -52.49 13.09
+wait 5
+expect step 5
+expect shown flame
+expect shown paper 1
+read Three: the Ship
+walk -47.77 11 to -49.7 11.52 to -50.57 11.75 to -51.83 12.08 h=4.4
+use door number four
+wait 1
+expect shown open door
+walk -48.26 11.13 to -48.37 8.78 to -46.24 8.21 to -45.08 7.9 h=3.5 below=5.7
+read Nearest
+carry Straw Man to -31.69 44.53
+wait 1
+expect step 6
+read Four: the Fog
+walk -36.57 36.24 to -33.58 37.27 to -30.4 39.7 h=4
+wait 14
+expect step 7
+expect hidden fog
+expect shown Soup Pot
+# five: the stage
+carry Soup Pot to -1.9 53.02
+wait 4
+expect step 8
+read Five: the Stage
+read For People Who Look Behind Things
+walk 0 49.5 to -0 51.2 to -0 52.2 to -0 53.4 to -0 54.2 h=6.6 below=8.2
+use small silver spoon
+# six: the supper
+read Six: the Supper
+use small place 3
+expect message without any help
+use small place 7
+wait 1
+expect step 9
+expect shown paper 2
+use tin moon
+# seven: the fair
+read Seven: the Fair
+use crank 1
+wait 1.5
+use crank 2
+wait 1.5
+use crank 3
+wait 1.5
+use crank 4
+wait 1.5
+wait 3
+expect step 10
+walk 48.3 12.9 to 50.95 10.71 to 53.9 11.29 to 55.58 12.77 to 55.26 14.76 h=6.5
+use snow globe
+expect hidden snow globe
+# eight: the winter
+read Eight: the Winter
+use the fourteenth of January
+expect step 10
+use round mark in the snow
+wait 1
+expect step 11
+expect shown snowfall
+use the fourteenth of January
+wait 1
+expect step 12
+use small lantern
+walk 44.35 -18.34 to 37.6 -33.0 to 23.5 -40.7 h=6
+# nine: the cave of the boards
+read Nine: the Dark
+walk 31.5 -31.5 to 33.8 -33.8 to 36 -36 to 38 -38 to 42 -42 to 46 -46 to 49.52 -51.22 to 50.51 -50.51 h=6 below=8.3
+use lantern hook
+wait 1
+expect step 13
+expect shown paper 3
+walk 50.51 -50.51 to 52.42 -50.58 to 50.25 -51.02 h=6 below=8.3
+look thirteenth board 6
+wait 1
+expect step 14
+use forgotten cup
+walk 50.51 -50.51 to 49.52 -51.22 to 46 -46 to 42 -42 to 38 -38 to 33.8 -33.8 to 31 -31 h=6 below=8.3
+# the hill, the last square and the rope home
+walk 32 -50 to 32 -58 to 34 -57 to 41 -69 to 54 -74 to 67 -69 to 72 -61 to 62 -56 to 56 -54.5 h=24
+zone lastsquare
+wait 1
+expect step 15
+read Home
+open On loan, for the way home
+zipride 49 -49 20
+zone home
+wait 1
+expect step 16
+# the third cup
+zone quiettable
+use ring where a cup stood
+wait 1
+expect step 17
+zone quiettable
+look straw man at the table 7
+wait 7
+expect step 18
+expect shown Wren
+expect hidden straw man at the table
+use third cup
+expect step 18
+use Wren pick 1
+wait 1
+use Wren pick 2
+wait 1
+use Wren pick 3
+wait 1
+expect step 19
+use third cup
+wait 2
+expect story lgpiece13 1
+expect step 20
+expect shown little blue cup
+use Barnaby Quill pick 1
+wait 1
+use Barnaby Quill pick 2
+wait 1
+use Barnaby Quill pick 3
+wait 1
+expect step 21
+read The Last Note
+wait 2
+expect done
+# the four sheets
+read Second Sheet
+read Third Sheet
+read Fourth Sheet
+wait 1
+expect done quest=2
+# fruit for sunday
+read Something for Sunday
+give Watermelon 1
+hand The Fruit Bowl
+wait 2
+give Pineapple 1
+hand The Fruit Bowl
+wait 2
+give Mango 1
+hand The Fruit Bowl
+wait 2
+expect done quest=3
+# what else there is to find
+use old radio
+expect shown bench music
+open What the fog was sitting on
+open Put by for the winter
+open Crate of food
+open Crate of tools
+open Crate of materials
+dig at 69 -4.6
+picture lg13_end 14 15 14 0 10 0

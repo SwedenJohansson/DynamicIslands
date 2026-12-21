@@ -1582,21 +1582,31 @@ namespace DynamicIslands.Editor
 			while (loadingScenes.Contains(sceneName)) yield return null;
 			if (loadedScenes.Contains(sceneName)) yield break;
 			loadingScenes.Add(sceneName);
-			try { yield return Guarded(LoadSceneObjects(sceneName, ResolveScene(sceneName)), "Loading objects from " + sceneName); }
+			var result = new SceneLoad();
+			try { yield return Guarded(LoadSceneObjects(sceneName, ResolveScene(sceneName), result), "Loading objects from " + sceneName); }
 			finally
 			{
 				loadingScenes.Remove(sceneName);
-				loadedScenes.Add(sceneName);
+				// (a load cut short - the scene didn't open, as when the player leaves the world while it opens - is tried
+				// again next time, up to 3 times: marked loaded, its objects would be missing until Raft restarts. 12-21)
+				int tries;
+				sceneTries.TryGetValue(sceneName, out tries);
+				sceneTries[sceneName] = ++tries;
+				if (result.Ok || tries >= 3) loadedScenes.Add(sceneName);
+				else Debug.Log("[CUSTOM ISLANDS] " + sceneName + ": its objects weren't taken (the load was cut short): tried again when an island needs them");
 				BuildDerived();
 				RaiseChanged();
 			}
 		}
 
 		/// <summary>The objects the index has under indexScene, taken from Raft's scene openScene (renamed by a Raft update - R11).</summary>
-		static IEnumerator LoadSceneObjects(string indexScene, string sceneName)
+		class SceneLoad { public bool Ok; }
+		static readonly Dictionary<string, int> sceneTries = new Dictionary<string, int>();
+
+		static IEnumerator LoadSceneObjects(string indexScene, string sceneName, SceneLoad result)
 		{
 			var wanted = new HashSet<string>(index.Values.Where(e => e.Scene == indexScene && !prototypes.ContainsKey(e.Name)).Select(e => e.Name));
-			if (wanted.Count == 0) yield break;
+			if (wanted.Count == 0) { result.Ok = true; yield break; }
 			if (LoadSceneManager.IsGameSceneLoaded)
 				Debug.Log("[CUSTOM ISLANDS] Loading Raft's " + sceneName + " scene for a moment to take " + wanted.Count + " objects an island uses");
 			var opened = new OpenedScene();
@@ -1619,6 +1629,7 @@ namespace DynamicIslands.Editor
 				harvestables[hn].SetActive(true);
 			}
 			Debug.Log("[CUSTOM ISLANDS] " + sceneName + ": loaded " + (prototypes.Count - before) + " of " + wanted.Count + " objects");
+			result.Ok = prototypes.Count > before; // (none taken: the scene emptied under us - tried again)
 			yield return CloseScene(opened);
 		}
 

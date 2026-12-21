@@ -14,6 +14,7 @@ namespace DynamicIslands.Editor
 	///   beh.spin                        turns around the vertical (degrees per second); beh.spinOwn = 1: around its own
 	///                                   up axis instead (tilted first: a water wheel, a windmill's blades, a fan)
 	///   beh.bob / beh.bobTime           floats up and down (metres, seconds per cycle)
+	///   beh.phase                       where in its cycle it starts (seconds): the same number on the pieces of one thing = they move as one
 	///   beh.move (x,y,z) / beh.turn / beh.moveTime / beh.moveMode
 	///                                   moves by an offset and turns (degrees) over a time: "loop" = back and forth for
 	///                                   ever, "switch" = a door, gate or lift that actions (or using it) open and close
@@ -42,6 +43,9 @@ namespace DynamicIslands.Editor
 	public static class BehaviourProps
 	{
 		public const string SpinOwn = "beh.spinOwn";
+		/// <summary>Where in its cycle a looping, bobbing or spinning object starts (seconds): pieces of one thing (a swan boat built of boxes)
+		/// get the same number and move as one. Without it every object starts somewhere else.</summary>
+		public const string Phase = "beh.phase";
 		/// <summary>A mover that carries the player standing on it along (a lift, a moving platform - ROADMAP LM12).</summary>
 		public const string Carry = "beh.carry";
 		public const string Name = "obj.name", Spin = "beh.spin", Bob = "beh.bob", BobTime = "beh.bobTime", Move = "beh.move", Turn = "beh.turn",
@@ -309,7 +313,7 @@ namespace DynamicIslands.Editor
 			startPos = transform.localPosition;
 			startRot = transform.localRotation;
 			// Objects start at different points of their cycles, the same on every machine (from their place in the island file)
-			phase = Mathf.Repeat(index * 0.618034f, 1f) * 10f;
+			phase = string.IsNullOrEmpty(ObjectProps.Get(p, BehaviourProps.Phase)) ? Mathf.Repeat(index * 0.618034f, 1f) * 10f : ObjectProps.GetFloat(p, BehaviourProps.Phase, 0f);
 		}
 
 		/// <summary>Jumps to the open or closed pose (an island loading with its saved state).</summary>
@@ -418,7 +422,7 @@ namespace DynamicIslands.Editor
 
 		void IRaycastable.OnIsRayed()
 		{
-			if (NoteReader.IsOpen || DialoguePanel.IsOpen) return;
+			if (NoteReader.IsOpen || DialoguePanel.IsOpen || Terminal.IsOpen) return;
 			DisplayTextManager hints = CustomNote.Hints;
 			if (hints != null) hints.ShowText(Hint, CustomNote.InteractKey, 0, 0, true);
 			if (CustomNote.InteractPressed() && Time.time > cooldown)
@@ -427,6 +431,8 @@ namespace DynamicIslands.Editor
 				if (hints != null) hints.HideDisplayTexts();
 				// (a keypad code lock: the keypad first - CodeLock)
 				if (Ref != null && CodeLock.HasCode(Ref.Props)) CodeLock.Use(ContentState.EntryOf(transform), Ref.Index, ObjectProps.Get(Ref.Props, CodeLock.Code), transform);
+				// (a computer with tests: its screen - Terminal)
+				else if (Ref != null && Terminal.Has(Ref.Props)) Terminal.Use(ContentState.EntryOf(transform), Ref.Index, Ref.Props, transform);
 				else Use();
 			}
 		}

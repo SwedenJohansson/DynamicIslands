@@ -1,0 +1,10 @@
+# Guide pictures of The Meridian Forward (CIPlay lg_03_meridian_forward_pics): Raft's camera, from the sea and from above
+island The Meridian Forward
+offset 6.3741 2.6392
+hour 9
+weather Calm
+at 0 -47
+wait 3
+picture lg03_arrive 0 4 -137 0 12 0
+picture lg03_above 85 61 -114 0 6 0
+picture lg03_behind -76 47 114 0 6 0

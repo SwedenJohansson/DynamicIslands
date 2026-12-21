@@ -185,6 +185,15 @@ namespace DynamicIslands.Editor
 			Button offB = UIKit.Button(row, "off", () => { Set(target, Lights.OnProp, null); Refresh(); }, "The light starts switched off", -1, 26f, 12);
 			Button onB = UIKit.Button(row, "on", () => { Set(target, Lights.OnProp, "1"); Refresh(); }, "The light starts switched on (players switch it off)", -1, 26f, 12);
 			UIKit.Primary(on ? onB : offB);
+			if (Lights.Is(target.GameObjectName))
+			{
+				bool bare = Lights.IsBare(target.GameObjectName, target.Props);
+				RectTransform look = UIKit.Row(g, 26f, 4f, "LightLook");
+				UIKit.Size(UIKit.Label(look, "Looks like", 13, UIKit.TextMuted).gameObject, 80);
+				Button postB = UIKit.Button(look, "a post", () => { Set(target, Lights.BareProp, null); Refresh(); }, "A post with a bulb, which players switch", -1, 26f, 12);
+				Button bareB = UIKit.Button(look, "only light", () => { Set(target, Lights.BareProp, "1"); Refresh(); }, "In the world there is no post, only the light, where this object stands: for a lamp or a fire you made of other things. Players can't switch it; actions can", -1, 26f, 12);
+				UIKit.Primary(bare ? bareB : postB);
+			}
 			GameObject placed = GameObject.Find("PlacedObjects");
 			int lights = placed == null || group.Length == 0 ? 0 : placed.GetComponentsInChildren<EditorGameObject>().Count(o => Lights.IsLight(o.GameObjectName, o.Props) && string.Equals(Lights.GroupOf(o.Props), group, System.StringComparison.OrdinalIgnoreCase));
 			UIKit.Size(UIKit.Label(g, (group.Length == 0 ? "No group." : lights + " light" + (lights == 1 ? "" : "s") + " in \"" + group + "\" on this island.") + " Events: \"lit\", \"unlit\", \"alllit\"; action \"switch light\"; checks \"light is\", \"all lights\"; step \"Light up\"", 11, UIKit.TextMuted, TextAnchor.MiddleLeft, FontStyle.Italic).gameObject, -1, 30);

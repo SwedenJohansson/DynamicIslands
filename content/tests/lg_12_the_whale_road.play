@@ -1,0 +1,127 @@
+# The Long Game 12, The Whale Road: the old woman, the bones, the five bells, the rope through the ribs, the skull, the reef, the bell, the tunnel, the whale and the way out
+island The Whale Road
+offset 1.4193 -10.8446
+expect step 0
+expect title The Whale Road
+expect hidden aurora
+expect hidden coral bird
+expect hidden breath
+expect hidden little bone whale
+walk 0 -100 to -14 -92 to -25 -91 to -26 -85 h=2.2
+read Marit's Board
+use Marit pick 2
+wait 1
+expect step 1
+walk 0 -96 to 10 -74 to 22 -62 to 25 -48 to 14 -36 to 4 -27 to 3 -18 to 0 -13 h=24.2
+zone hips
+wait 9
+expect step 2
+# bare knuckles do nothing
+use shortest bone
+expect message as hard as
+walk 6 -14 to 24 -15 to 36 -14 to 44 -11 to 52 -7 to 60 -3 h=24.2
+read The Oldest Wall
+use bone mallet
+wait 1
+expect step 3
+zone bonecave
+look whale painting 7
+wait 1
+expect step 4
+read Second Page
+open A box at the back of the bone cave
+# a wrong note, then the song
+use short bone
+use shortest bone
+wait 1
+use short bone
+wait 1
+use longest bone
+wait 1
+use middle bone
+wait 1
+use shortest bone
+wait 1
+use long bone
+wait 3
+expect step 5
+expect shown aurora
+walk 0 -15 to 0 -11 to 0 -8 h=24.2 below=28
+zipride 0 -7.5
+wait 1
+zone neck
+wait 1
+expect step 6
+read Third Page
+# whoever falls off gets up by the stairs, or out by the stream bed
+walk 5 19.5 to 5 26 to 5 31.6 to 3 36 h=15
+walk 4 17 to -10 25 to -30 25 to -47 24 to -58 12 to -60 -2 to -50 -14 to -32 -14 to -12 -14 h=24.2
+walk 0 42 to 0 47 to 0 53 to 0 60 to 0 66 to -1 69 h=2 below=19
+read Where She Drank
+open For Going Down
+wait 1
+expect step 7
+wear Flipper
+wear OxygenBottle
+air bell
+read Chalk on the Bell
+use old net 1
+expect shown bright reef 1
+expect hidden grey reef 1
+use old net 2
+use old net 3
+expect shown coral bird
+use old net 4
+use old net 5
+wait 2
+expect step 8
+zone bell
+look coral bird 6
+wait 5
+expect step 9
+swim -26 86 -8 to -36 86 -8 to -44 85 -8 to -51 80 -8 to -54 77.5 -8
+air tunnelair
+zone tunnelair
+wait 1
+expect step 10
+read Half-way
+swim -55 76.5 -8 to -60 68 -8 to -62.5 60 -8 to -62 53 -7.5 to -58 49.5 -7
+air whaleair
+use giant clam
+expect message asleep
+zone whale
+wait 15
+expect step 11
+wait 6
+use giant clam
+wait 1
+expect step 12
+expect shown little bone whale
+use little bone whale
+wait 1
+expect step 13
+expect shown breath
+read Fifth Page
+# the ladder, always there
+climb -48.9 44.6 h=1
+walk -47.5 44.5 to -44 44.5 to -42 42 to -42 32 to -47 25 h=10
+zone rim
+wait 2
+expect done
+# one pan, two fish
+open Marit's tackle box
+# what the gulls took
+read The Slow Road
+wait 1
+use mouth organ
+use brass thimble
+use reading glasses
+wait 1
+expect step 2 quest=3
+use bowl of small things
+wait 1
+expect done quest=3
+open Help yourself, says the lid
+open Where she kept her thoughts
+open Behind the last hill
+open A dry box in a wet cave

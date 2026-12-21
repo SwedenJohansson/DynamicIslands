@@ -112,7 +112,7 @@ expect step 6
 expect animals Goat 4
 walk 34 -9 to 37 -9 to 39 -9 to 43 -9
 give Raw_Potato 2
-tame Goat to 43 -9
+tame Goat to 35.5 -19 to 35.5 -9 to 43 -9
 expect step 7
 fish Raw_Pomfret 2
 expect step 8

@@ -341,7 +341,13 @@ namespace DynamicIslands.Editor
 				if (had != null) had.SetPath("");
 				return;
 			}
-			try { UIKit.Ensure<DigTunnel>(root).SetPath(text); }
+			try
+			{
+				DigTunnel t = UIKit.Ensure<DigTunnel>(root);
+				bool coloured = t.SetTint(props);
+				t.SetPath(text);
+				if (coloured) t.Reskin();
+			}
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Dug tunnel: " + e.Message); }
 		}
 
@@ -509,6 +515,49 @@ namespace DynamicIslands.Editor
 		/// <summary>Tests: what the rim walls (part 1) wear - the cave hill skin's material (CaveMountain.DressRimWalls); "" when left as the rock.</summary>
 		[NonSerialized] public string RimWalls = "";
 
+		/// <summary>The colour of its object's tint (white = none): Raft's rock shader has no colour to tint, so the rock's own
+		/// textures are copied in that colour (12-20: a cave in a black lava hill had pale sand-brown walls, whatever its Colour).</summary>
+		[NonSerialized] Color rockTint = Color.white;
+
+		/// <summary>Takes the tint of its object's settings. Returns whether it changed.</summary>
+		bool SetTint(IDictionary<string, string> props)
+		{
+			Color c = ObjectProps.HasTint(props) ? Color.Lerp(Color.white, ObjectProps.Tint(props), ObjectProps.TintStrength(props)) : Color.white;
+			if (c == rockTint) return false;
+			rockTint = c;
+			return true;
+		}
+
+		void Reskin()
+		{
+			Transform r = transform.Find(RockName);
+			MeshRenderer mr = r != null ? r.GetComponent<MeshRenderer>() : null;
+			if (mr != null) Skin(mr, skinLand);
+		}
+
+		void TintRock(MeshRenderer mr)
+		{
+			liningSrc.Clear(); madeDark = false;
+			if (rockTint == Color.white) return;
+			Material[] mats = mr.sharedMaterials;
+			for (int i = 0; i < mats.Length; i++)
+			{
+				if (mats[i] == null) continue;
+				var b = new MaterialPropertyBlock();
+				mr.GetPropertyBlock(b, i);
+				bool any = false;
+				foreach (string tp in LiningTextures)
+				{
+					if (!mats[i].HasProperty(tp)) continue;
+					Texture src = b.isEmpty ? null : b.GetTexture(tp);
+					if (src == null) src = mats[i].GetTexture(tp);
+					Texture2D own = Scaled(src, rockTint, " (tinted)");
+					if (own != null) { b.SetTexture(tp, own); any = true; }
+				}
+				if (any) mr.SetPropertyBlock(b, i);
+			}
+		}
+
 		void Skin(MeshRenderer mr, Terrain land)
 		{
 			Material m = RockMaterial();
@@ -518,6 +567,7 @@ namespace DynamicIslands.Editor
 			mr.sharedMaterials = parts == 3 ? new[] { m, m, m } : new[] { m, m };
 			mr.SetPropertyBlock(null); for (int i = 0; i < parts; i++) mr.SetPropertyBlock(null, i);
 			ObjectProps.ApplyRockSkin(mr.gameObject); // (Raft's brown island rock, as the cave pieces' "skin=rock")
+			TintRock(mr);
 			// (the rim walls out in the open as the cave hill's skin: its rock and tint - 11-05, Raft's island rock went blue-grey
 			// in the shade beside the hill)
 			RimWalls = CaveMountain.DressRimWalls(mr) ?? "";

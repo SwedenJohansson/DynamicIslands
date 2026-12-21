@@ -1,0 +1,10 @@
+# Guide pictures of The Final Square (CIPlay lg_10_final_square_pics): Raft's camera, from the sea and from above
+island The Final Square
+offset 0 0
+hour 9
+weather Calm
+at 0 -82
+wait 3
+picture lg10_arrive 0 4 -239 0 12 0
+picture lg10_above 148 107 -198 0 6 0
+picture lg10_behind -132 82 198 0 6 0

@@ -1,0 +1,8 @@
+# Wren's Move: every cave mouth that the quest play does not walk through, walked in from outside on foot
+island Wren's Move
+offset 0.0067 -0.1964
+hour 10
+# bear cave
+walk -42.5 14.4 to -40 14.6 to -34 15 to -26 18 to -23 19.5 h=12.9
+expect stand -34 15 h=12 below=13.9
+expect stand -23 19.5 h=12 below=13.9

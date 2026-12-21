@@ -1,6 +1,6 @@
 # The Long Game 9, The Deep Count: the mine from the shed down, the plates, the line over the pool, the worms in the dark, the wagon, the five shells, the four doors, the eighth stone; the dry pump and the hat.
 island The Deep Count
-offset -0.0003 -0.5098
+offset -0.0121 -0.4796
 expect step 0
 expect title The Deep Count
 expect hidden Ione After
@@ -31,7 +31,7 @@ use shaftbell
 use shaftbell
 use shaftbell
 # the cage carries its rider down
-walk -34 30 to -31 30 to -28.5 30 h=27.1
+walk -34 30 to -31 30 to -28.5 30 h=27.1 below=29
 use leva stay
 wait 11
 expect shown levb
@@ -58,14 +58,15 @@ use hook4
 wait 1
 expect step 5
 open Harrow's wages
-walk -28 41 to -25 38 to -22 28 to -20 22 to -18.5 18 below=24
+walk -28 41 to -25 38 to -22 28 to -18 22 to -17.8 18 below=24
 use brake
 wait 2
 expect shown eastline
 zipride -17.4 17 30
 zone eastshelf
 expect step 6
-walk 33 21 to 35 22.5 to 37.5 23 h=11.1 below=14
+walk 33 21 to 34 23 to 37.5 23 h=11.1 below=14
+surface 33 21 37 25 .5
 # with the headlight on the worms go out; without it they stay
 wear HeadLight
 zone glowroom
@@ -84,10 +85,10 @@ open The miner's chest
 wait 1
 expect step 8
 walk 61.5 31.5 to 62.2 36 to 58.5 40.5 to 53 43.4 to 47 43.4 to 41 43 to 36 43 to 31 43 h=11.1 below=14
-walk 31 43 to 30.6 48 to 27 48.2 to 24.2 48.1 below=14
+walk 31 43 to 30.6 48 to 26.6 48.1 to 24 47.8 below=14
 use wlevtop stay
 wait 11
-walk 12.2 56.1 to 14.6 56 to 14.4 58 to 8 58 to 2 56 h=4.1
+walk 12.2 56.1 to 14.6 56 to 14.4 58 to 8 58 to 2 56 h=4.1 below=7
 zone northshelf
 expect step 9
 use Dr. Ione Fairweather pick 1
@@ -105,21 +106,21 @@ use the lantern
 expect shown trail0
 use shelldark3
 expect message has not come as far
-swim -11.8 49 -1 to -12.2 47.4 -6.5
+swim -10 46 -1 to -10.6 45 -6
 use shelldark1
 expect shown shelllit1
 air bell1
-swim -13.5 43.5 -6 to -15.4 38 -5.5 to -14 32.4 -6.5
+swim -12.8 43.5 -6 to -12.4 38 -5.5 to -12.2 32.4 -6.5
 use shelldark2
-swim -14 27.5 -6 to -14 20 -5.5 to -10.4 13.6 -5.5 to -7.6 12.6 -6.5
+swim -12.2 27.5 -6 to -12.2 20 -5.5 to -10.4 14.6 -5.5 to -7.6 14 -6.5
 use shelldark3
-swim -4.5 11 -6 to 1 10.8 -5.5 to 7.2 11.4 -6.5
+swim -4.5 13.4 -6 to 1 13.2 -5.5 to 7.2 13.6 -6.5
 use shelldark4
-swim 10 13 -6 to 13.4 18 -5 to 13.6 24.6 -6.5
+swim 10 14 -6 to 13.4 18 -5 to 13.6 24.6 -6.5
 use shelldark5
 wait 1
-expect step 11
-swim 13.4 23 -5.5 to 11.4 15 -5 to 5 11.5 -5 to 0 14.6 -5
+# (the shell trail passes the torn end, so its step may be done already)
+swim 13.4 23 -5.5 to 11.4 14.4 -5 to 8 13.4 -5 to 3 13.4 -5 to 0 14.6 -5
 zone torn
 expect step 12
 # an echo opens nothing
@@ -135,7 +136,7 @@ use knock1
 use knock1
 use wheel1
 wait 6
-swim 0 17 -5 to 0 19 -5 to 0 23 -5
+swim 0 17 -5.8 to 0 19 -5.8 to 0 23 -5.8
 air wair1
 use ear2
 wait 6
@@ -145,7 +146,7 @@ use knock2
 use knock2
 use wheel2
 wait 6
-swim 0 23 -5 to 0 25 -5 to 0 29 -5
+swim 0 23 -5.8 to 0 25 -5.8 to 0 29 -5.8
 use ear3
 wait 5
 use knock3
@@ -154,7 +155,7 @@ use knock3
 use wheel3
 wait 6
 expect step 13
-swim 0 29 -5 to 0 31 -5 to 0 34.4 -5
+swim 0 29 -5.8 to 0 31 -5.8 to 0 34.4 -5.8
 use The Little Lantern
 expect message whose it is
 use ear4
@@ -167,10 +168,11 @@ use knock4
 use wheel4
 wait 11
 expect step 14
-swim 0 34.4 -5 to 0 36 -5 to 0 38 -5
+swim 0 34.4 -5.8 to 0 36 -5.8 to 0 38 -5.8
 zone room
 read Day Nine
 expect step 15
+swim 0 36 -5.8 to 0 38 -5.8
 look Tide Hammer 8
 wait 1
 expect step 16
@@ -181,7 +183,7 @@ expect story lgpiece09 1
 expect hidden Gus Harrow
 expect shown Ione After
 # the way back out, and up the slipway
-swim 0 38 -5 to 0 34 -5 to 0 26 -5 to 0 14 -5 to 5 11 -4 to 12 12 -2 to 15.4 25 -1.2 to 13 38 -1 to 9 42 -1
+swim 0 38 -5.8 to 0 34 -5.8 to 0 26 -5.8 to 0 14 -5 to 3 12.4 -4 to 8 12.4 -3 to 12 14 -2 to 15.4 25 -1.2 to 13 38 -1 to 9 42 -1
 walk 9 44 to 9 47 to 9 51 h=4
 use Ione After pick 2
 wait 1

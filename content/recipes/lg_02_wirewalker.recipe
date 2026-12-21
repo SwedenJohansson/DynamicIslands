@@ -459,6 +459,10 @@ brush grass at 46 6 r=6.5 s=10 frames=30
 # --- Bird Stack: the way in from the west, the nest chamber, the spiral down from the top, the blowhole --------------------
 dig -17,48 -10,48 -3.5,48 6,48 r=1.9 slope=0 as=birdcave
 dig -2.81,44.44 -3.45,47.07 -3.33,49.77 -2.46,52.33 -0.90,54.53 1.22,56.21 3.73,57.23 6.42,57.49 9.08,56.99 11.49,55.76 13.45,53.90 14.81,51.56 15.45,48.93 15.33,46.23 14.46,43.67 12.90,41.47 10.78,39.79 8.27,38.77 5.58,38.51 2.92,39.01 0.51,40.24 -1.45,42.10 -2.81,44.44 r=1.8 slope=-18 as=birdspiral
+caveloot birdcave dirt=0 mush=0 stone=0 vines=0 chest=birdtin chestat=0.6
+loot birdtin Feather*4;Rope*3;Berries_Red*3;Seed_Flower_Red*1
+prop birdtin note.title=The Nesting Tin
+prop birdtin loot.refill=0
 dig 6,48 6,0.3,48 shaft r=1.7 as=blowhole
 # --- the ring tent: striped roof, kerb, benches, the straw audience --------------------------------------------------------
 push at 0 -40 h=4
@@ -1393,7 +1397,7 @@ step signal|landed3|1|The show: ride the second line to the Cannon Stack
 step signal|bowed|1|The show: ride the last line down and take your bow on the striped podium by the lagoon
 step open|The Top Hat|1|Open the chest that has appeared in the ring
 step read|Gone Baking|1|Read the note beside the top hat
-quest done=The show went on. The line tool is yours now, and the next board is the one Barnaby Quill kept putting off.
+quest done=The show went on. Somebody has already coiled up the good rope, and the next board is the one Barnaby Quill kept putting off.
 quest reward=Rope*10;Scrap*6;Bolt*2;Cooked_Salmon*2
 call lg_paint al=tred c=#c8221e
 call lg_paint al=twhite c=#fff3d6
@@ -1501,4 +1505,11 @@ step3 counter|Buttons|5|Follow the trail of brass buttons from the tent down to 
 step3 open|The Hen's Savings|1|Open what the trail leads to
 quest3 done=It was the hen. It was always the hen. Bim has decided not to press charges.
 quest3 reward=Bolt*2;Thatch*10
+# hanging rocks
+clear at 7.0 29.2 r=1.2 all only=^SmallBoulder2\b
+clear at -21.4 -30.0 r=1.2 all only=^Bush2\b
+clear at -37.1 -47.1 r=1.2 all only=^Pickup_Landmark_Tree_Palm\b
+clear at -17.4 -25.6 r=1.2 all only=^Pickup_Landmark_PineappleLandmark\b
+clear at -12.2 25.8 r=1.2 all only=^Pickup_Landmark_Flower_White\b
+clear at -24.3 -35.1 r=1.2 all only=^Log\b
 save Wirewalker

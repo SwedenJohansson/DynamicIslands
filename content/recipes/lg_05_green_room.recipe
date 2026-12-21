@@ -55,6 +55,8 @@ brush flatten at 0 48 r=26 s=20 frames=600 h=8
 brush flatten at -20 37.6 r=5 s=20 frames=400 h=8
 brush flatten at 0 48 r=22 s=20 frames=600 h=11.5
 brush flatten at 0 48 r=18 s=20 frames=600 h=15
+# (the way out behind the vines: level ground right up to the rock)
+brush flatten at -28.6 37 r=3.8 s=20 frames=300 h=2.6
 # --- under the stage: the pit below the trap, the shelf beside it, the wall its passage goes into ----------------------------------
 brush flatten at 0 26 r=5 s=20 frames=400 h=8
 brush flatten at 0 11.2 r=4.5 s=20 frames=500 h=-2.6
@@ -551,7 +553,7 @@ clear from -53 -8 to -53 12 r=14 all only=(?i)tree|pine|birch|bush|boulder
 # --- under the stage: the passage, the green room, the way out behind the vines; and the boars' den ------------------------
 dig 0,20.5 0,28 0,34 r=1.75 slope=0 as=under
 dig 0,34 0,41 r=3.4 slope=0 as=greenroom
-dig -25,37 -16,38 -8,38 0,38 r=1.8 slope=-5 as=vineway
+dig -28,36.8 -16,38 -8,38 0,38 r=1.8 slope=0 as=vineway
 dig -41,46.5 -48,52 -54,58 r=2 slope=0 as=den
 push at 0 0 h=0
 # --- the stage: the deck with its trap and its star lift, the posts, the skirts, the steps ---------------------------------
@@ -668,7 +670,7 @@ call lg_box x=4 y=5.325 z=3.2 w=0.4 h=0.25 d=0.3 al=footlight
 call lg_box x=6 y=5.325 z=3.2 w=0.4 h=0.25 d=0.3 al=footlight
 call lg_box x=8 y=5.325 z=3.2 w=0.4 h=0.25 d=0.3 al=footlight
 # --- the curtain: twenty folds, half of them to each side ------------------------------------------------------------------
-call lg_disc x=-9.03 y=8.1 z=6.6 d=1.08 t=5.75 al=cf0 tilt=0 yaw=0
+call lg_disc x=-9.03 y=8.1 z=6.6 d=1.2 t=5.75 al=cf0 tilt=0 yaw=0
 prop cf0 obj.name=curtain
 prop cf0 beh.move=-0.27,0,0
 prop cf0 beh.moveTime=3
@@ -676,7 +678,7 @@ prop cf0 beh.moveMode=switch
 prop cf0 tint.color=#a51c2f
 prop cf0 tint.amount=1
 prop cf0 skin=paint
-call lg_disc x=-8.08 y=8.1 z=6.6 d=1.08 t=5.75 al=cf1 tilt=0 yaw=0
+call lg_disc x=-8.08 y=8.1 z=6.6 d=1.2 t=5.75 al=cf1 tilt=0 yaw=0
 prop cf1 obj.name=curtain
 prop cf1 beh.move=-1.1,0,0
 prop cf1 beh.moveTime=3
@@ -684,7 +686,7 @@ prop cf1 beh.moveMode=switch
 prop cf1 tint.color=#8e1526
 prop cf1 tint.amount=1
 prop cf1 skin=paint
-call lg_disc x=-7.13 y=8.1 z=6.6 d=1.08 t=5.75 al=cf2 tilt=0 yaw=0
+call lg_disc x=-7.13 y=8.1 z=6.6 d=1.2 t=5.75 al=cf2 tilt=0 yaw=0
 prop cf2 obj.name=curtain
 prop cf2 beh.move=-1.93,0,0
 prop cf2 beh.moveTime=3
@@ -692,7 +694,7 @@ prop cf2 beh.moveMode=switch
 prop cf2 tint.color=#a51c2f
 prop cf2 tint.amount=1
 prop cf2 skin=paint
-call lg_disc x=-6.18 y=8.1 z=6.6 d=1.08 t=5.75 al=cf3 tilt=0 yaw=0
+call lg_disc x=-6.18 y=8.1 z=6.6 d=1.2 t=5.75 al=cf3 tilt=0 yaw=0
 prop cf3 obj.name=curtain
 prop cf3 beh.move=-2.76,0,0
 prop cf3 beh.moveTime=3
@@ -700,7 +702,7 @@ prop cf3 beh.moveMode=switch
 prop cf3 tint.color=#8e1526
 prop cf3 tint.amount=1
 prop cf3 skin=paint
-call lg_disc x=-5.23 y=8.1 z=6.6 d=1.08 t=5.75 al=cf4 tilt=0 yaw=0
+call lg_disc x=-5.23 y=8.1 z=6.6 d=1.2 t=5.75 al=cf4 tilt=0 yaw=0
 prop cf4 obj.name=curtain
 prop cf4 beh.move=-3.59,0,0
 prop cf4 beh.moveTime=3
@@ -708,7 +710,7 @@ prop cf4 beh.moveMode=switch
 prop cf4 tint.color=#a51c2f
 prop cf4 tint.amount=1
 prop cf4 skin=paint
-call lg_disc x=-4.28 y=8.1 z=6.6 d=1.08 t=5.75 al=cf5 tilt=0 yaw=0
+call lg_disc x=-4.28 y=8.1 z=6.6 d=1.2 t=5.75 al=cf5 tilt=0 yaw=0
 prop cf5 obj.name=curtain
 prop cf5 beh.move=-4.42,0,0
 prop cf5 beh.moveTime=3
@@ -716,7 +718,7 @@ prop cf5 beh.moveMode=switch
 prop cf5 tint.color=#8e1526
 prop cf5 tint.amount=1
 prop cf5 skin=paint
-call lg_disc x=-3.33 y=8.1 z=6.6 d=1.08 t=5.75 al=cf6 tilt=0 yaw=0
+call lg_disc x=-3.33 y=8.1 z=6.6 d=1.2 t=5.75 al=cf6 tilt=0 yaw=0
 prop cf6 obj.name=curtain
 prop cf6 beh.move=-5.25,0,0
 prop cf6 beh.moveTime=3
@@ -724,7 +726,7 @@ prop cf6 beh.moveMode=switch
 prop cf6 tint.color=#a51c2f
 prop cf6 tint.amount=1
 prop cf6 skin=paint
-call lg_disc x=-2.38 y=8.1 z=6.6 d=1.08 t=5.75 al=cf7 tilt=0 yaw=0
+call lg_disc x=-2.38 y=8.1 z=6.6 d=1.2 t=5.75 al=cf7 tilt=0 yaw=0
 prop cf7 obj.name=curtain
 prop cf7 beh.move=-6.08,0,0
 prop cf7 beh.moveTime=3
@@ -732,7 +734,7 @@ prop cf7 beh.moveMode=switch
 prop cf7 tint.color=#8e1526
 prop cf7 tint.amount=1
 prop cf7 skin=paint
-call lg_disc x=-1.43 y=8.1 z=6.6 d=1.08 t=5.75 al=cf8 tilt=0 yaw=0
+call lg_disc x=-1.43 y=8.1 z=6.6 d=1.2 t=5.75 al=cf8 tilt=0 yaw=0
 prop cf8 obj.name=curtain
 prop cf8 beh.move=-6.91,0,0
 prop cf8 beh.moveTime=3
@@ -740,7 +742,7 @@ prop cf8 beh.moveMode=switch
 prop cf8 tint.color=#a51c2f
 prop cf8 tint.amount=1
 prop cf8 skin=paint
-call lg_disc x=-0.48 y=8.1 z=6.6 d=1.08 t=5.75 al=cf9 tilt=0 yaw=0
+call lg_disc x=-0.48 y=8.1 z=6.6 d=1.2 t=5.75 al=cf9 tilt=0 yaw=0
 prop cf9 obj.name=curtain
 prop cf9 beh.move=-7.74,0,0
 prop cf9 beh.moveTime=3
@@ -748,7 +750,7 @@ prop cf9 beh.moveMode=switch
 prop cf9 tint.color=#8e1526
 prop cf9 tint.amount=1
 prop cf9 skin=paint
-call lg_disc x=0.47 y=8.1 z=6.6 d=1.08 t=5.75 al=cf10 tilt=0 yaw=0
+call lg_disc x=0.47 y=8.1 z=6.6 d=1.2 t=5.75 al=cf10 tilt=0 yaw=0
 prop cf10 obj.name=curtain
 prop cf10 beh.move=7.75,0,0
 prop cf10 beh.moveTime=3
@@ -756,7 +758,7 @@ prop cf10 beh.moveMode=switch
 prop cf10 tint.color=#a51c2f
 prop cf10 tint.amount=1
 prop cf10 skin=paint
-call lg_disc x=1.42 y=8.1 z=6.6 d=1.08 t=5.75 al=cf11 tilt=0 yaw=0
+call lg_disc x=1.42 y=8.1 z=6.6 d=1.2 t=5.75 al=cf11 tilt=0 yaw=0
 prop cf11 obj.name=curtain
 prop cf11 beh.move=6.92,0,0
 prop cf11 beh.moveTime=3
@@ -764,7 +766,7 @@ prop cf11 beh.moveMode=switch
 prop cf11 tint.color=#8e1526
 prop cf11 tint.amount=1
 prop cf11 skin=paint
-call lg_disc x=2.37 y=8.1 z=6.6 d=1.08 t=5.75 al=cf12 tilt=0 yaw=0
+call lg_disc x=2.37 y=8.1 z=6.6 d=1.2 t=5.75 al=cf12 tilt=0 yaw=0
 prop cf12 obj.name=curtain
 prop cf12 beh.move=6.09,0,0
 prop cf12 beh.moveTime=3
@@ -772,7 +774,7 @@ prop cf12 beh.moveMode=switch
 prop cf12 tint.color=#a51c2f
 prop cf12 tint.amount=1
 prop cf12 skin=paint
-call lg_disc x=3.32 y=8.1 z=6.6 d=1.08 t=5.75 al=cf13 tilt=0 yaw=0
+call lg_disc x=3.32 y=8.1 z=6.6 d=1.2 t=5.75 al=cf13 tilt=0 yaw=0
 prop cf13 obj.name=curtain
 prop cf13 beh.move=5.26,0,0
 prop cf13 beh.moveTime=3
@@ -780,7 +782,7 @@ prop cf13 beh.moveMode=switch
 prop cf13 tint.color=#8e1526
 prop cf13 tint.amount=1
 prop cf13 skin=paint
-call lg_disc x=4.27 y=8.1 z=6.6 d=1.08 t=5.75 al=cf14 tilt=0 yaw=0
+call lg_disc x=4.27 y=8.1 z=6.6 d=1.2 t=5.75 al=cf14 tilt=0 yaw=0
 prop cf14 obj.name=curtain
 prop cf14 beh.move=4.43,0,0
 prop cf14 beh.moveTime=3
@@ -788,7 +790,7 @@ prop cf14 beh.moveMode=switch
 prop cf14 tint.color=#a51c2f
 prop cf14 tint.amount=1
 prop cf14 skin=paint
-call lg_disc x=5.22 y=8.1 z=6.6 d=1.08 t=5.75 al=cf15 tilt=0 yaw=0
+call lg_disc x=5.22 y=8.1 z=6.6 d=1.2 t=5.75 al=cf15 tilt=0 yaw=0
 prop cf15 obj.name=curtain
 prop cf15 beh.move=3.6,0,0
 prop cf15 beh.moveTime=3
@@ -796,7 +798,7 @@ prop cf15 beh.moveMode=switch
 prop cf15 tint.color=#8e1526
 prop cf15 tint.amount=1
 prop cf15 skin=paint
-call lg_disc x=6.17 y=8.1 z=6.6 d=1.08 t=5.75 al=cf16 tilt=0 yaw=0
+call lg_disc x=6.17 y=8.1 z=6.6 d=1.2 t=5.75 al=cf16 tilt=0 yaw=0
 prop cf16 obj.name=curtain
 prop cf16 beh.move=2.77,0,0
 prop cf16 beh.moveTime=3
@@ -804,7 +806,7 @@ prop cf16 beh.moveMode=switch
 prop cf16 tint.color=#a51c2f
 prop cf16 tint.amount=1
 prop cf16 skin=paint
-call lg_disc x=7.12 y=8.1 z=6.6 d=1.08 t=5.75 al=cf17 tilt=0 yaw=0
+call lg_disc x=7.12 y=8.1 z=6.6 d=1.2 t=5.75 al=cf17 tilt=0 yaw=0
 prop cf17 obj.name=curtain
 prop cf17 beh.move=1.94,0,0
 prop cf17 beh.moveTime=3
@@ -812,7 +814,7 @@ prop cf17 beh.moveMode=switch
 prop cf17 tint.color=#8e1526
 prop cf17 tint.amount=1
 prop cf17 skin=paint
-call lg_disc x=8.07 y=8.1 z=6.6 d=1.08 t=5.75 al=cf18 tilt=0 yaw=0
+call lg_disc x=8.07 y=8.1 z=6.6 d=1.2 t=5.75 al=cf18 tilt=0 yaw=0
 prop cf18 obj.name=curtain
 prop cf18 beh.move=1.11,0,0
 prop cf18 beh.moveTime=3
@@ -820,7 +822,7 @@ prop cf18 beh.moveMode=switch
 prop cf18 tint.color=#a51c2f
 prop cf18 tint.amount=1
 prop cf18 skin=paint
-call lg_disc x=9.02 y=8.1 z=6.6 d=1.08 t=5.75 al=cf19 tilt=0 yaw=0
+call lg_disc x=9.02 y=8.1 z=6.6 d=1.2 t=5.75 al=cf19 tilt=0 yaw=0
 prop cf19 obj.name=curtain
 prop cf19 beh.move=0.28,0,0
 prop cf19 beh.moveTime=3
@@ -1183,7 +1185,7 @@ prop zunder zone.id=Under the Stage
 prop zunder zone.radius=3.2
 place Story_Light lm_under at -3 17.8 y=1.08 yaw=0
 place Story_Light lm_under at 5.9 17.8 y=1.08 yaw=0
-place Loot_Barrel propbarrel at -3 15.9 y=1.08 yaw=0
+place Loot_Barrel propbarrel at -1.5 15.9 y=1.08 yaw=0
 place Crate_Big_01 - at 4.4 18 y=1.08 yaw=0
 place Note_Sign mindheads at 2.2 18.35 y=2.3 yaw=180
 call lg_box x=2.2 y=1.74 z=18.35 w=0.1 h=1.32 d=0.1 al=posts
@@ -1343,7 +1345,7 @@ prop liftlever else.use=switch|starlift\nsound||event:/exploring/zipline/zipline
 # --- the green room --------------------------------------------------------------------------------------------------------
 pop
 push at 0 37.5 h=2.5
-place Rug_01 - at 0 0 y=0.03 yaw=90
+place Rug_01 - at 0 0 y=0.07 yaw=90
 place Placeable_Sofa3Seat - at 2.2 1.2 y=0.02 yaw=270
 place Armchair_01 - at -2.2 -0.9 y=0.02 yaw=60
 place Sofa_01 - at -0.6 3.2 y=0.02 yaw=180
@@ -1369,9 +1371,12 @@ prop greenradio sound.event=event:/raft/radio/cassette/cassette03
 prop greenradio sound.volume=0.5
 prop greenradio zone.radius=9
 place Story_Light lm_greenroom at -1.6 2.6 y=0.02 yaw=0
+prop lm_greenroom light.bare=1
 pop
-place Story_Light lm_under at 0.9 27 h=2.5
-place ChoppableVines vineway at -23 37.2 ground yaw=90 scale=0.62
+place Story_Light lm_under_b at 0.9 27 h=2.5
+prop lm_under_b light.bare=1
+cavegate vineway scale=0.8 as=vinegate
+prop vinegate obj.name=the vines
 caveloot vineway dirt=1 mush=3 stone=2 vines=0
 push at 0 0 h=0
 # --- the prompt corner, Florian, the letter --------------------------------------------------------------------------------
@@ -1574,14 +1579,17 @@ prop swaw obj.name=theswan
 prop swaw beh.move=-19.2,0,0
 prop swaw beh.moveMode=loop
 prop swaw beh.moveTime=14
+prop swaw beh.phase=0
 prop swao obj.name=theswan
 prop swao beh.move=-19.2,0,0
 prop swao beh.moveMode=loop
 prop swao beh.moveTime=14
+prop swao beh.phase=0
 prop swak obj.name=theswan
 prop swak beh.move=-19.2,0,0
 prop swak beh.moveMode=loop
 prop swak beh.moveTime=14
+prop swak beh.phase=0
 prop swaw beh.carry=1
 call lg_box x=-48 y=0.5 z=-8 w=2.2 h=0.8 d=2 al=swbw
 call lg_box x=-46.88 y=1.5 z=-8 w=0.3 h=2.4 d=0.3 al=swbw
@@ -1639,7 +1647,7 @@ place Note_Paper swanrota at -62.2 -3.4 y=1.14 yaw=30
 place Loot_SunkenBarrel sunk1 at -50 9 ground yaw=0 sit
 place Loot_SunkenBarrel sunk2 at -57 -9 ground yaw=40 sit
 # --- the Gods: the cheapest seats there are --------------------------------------------------------------------------------
-call lg_box x=-34 y=11 z=-30 w=6 h=0.2 d=6 al=gods
+call lg_box x=-34 y=10.86 z=-30 w=6 h=0.48 d=6 al=gods
 call lg_box x=-36.8 y=7.15 z=-32.8 w=0.3 h=7.5 d=0.3 al=posts
 call lg_box x=-36.8 y=7.15 z=-27.2 w=0.3 h=7.5 d=0.3 al=posts
 call lg_box x=-31.2 y=7.15 z=-32.8 w=0.3 h=7.5 d=0.3 al=posts
@@ -1767,7 +1775,7 @@ place Rug_02 - at -4.5 0.2 y=0.13 yaw=90 scale=0.6
 place Bed_Simple - at 0.9 0.7 y=0.12 yaw=0
 place Note_Paper floriandoor at -0.6 1.7 y=0.87 yaw=-15
 call lg_box x=-0.65 y=0.475 z=1.7 w=0.9 h=0.75 d=0.6 al=desk
-place Reef_Wheelbarrow - at -1.3 -0.6 y=0.12 yaw=0 scale=0.6
+place Reef_Wheelbarrow - at -1.3 -0.6 y=0.12 scale=0.6 tilt=43.8 yaw=40.2 roll=301.4
 call lg_box x=-2.12 y=1.325 z=-0.88 w=0.04 h=0.25 d=0.04 al=tally
 call lg_box x=-2.12 y=1.325 z=-0.74 w=0.04 h=0.25 d=0.04 al=tally
 call lg_box x=-2.12 y=1.325 z=-0.6 w=0.04 h=0.25 d=0.04 al=tally
@@ -1787,73 +1795,73 @@ call lg_box x=-2.12 y=0.975 z=-0.18 w=0.04 h=0.25 d=0.04 al=tally
 call lg_box x=-2.12 y=0.975 z=-0.04 w=0.04 h=0.25 d=0.04 al=tally
 call lg_box x=-2.12 y=0.975 z=0.1 w=0.04 h=0.25 d=0.04 al=tally
 call lg_box x=-2.12 y=0.975 z=0.24 w=0.04 h=0.25 d=0.04 al=tally
-call lg_box x=-6 y=0.6 z=-5.2 w=0.12 h=1.8 d=0.12 al=posts
-call lg_box x=-6 y=1.275 z=-5.31 w=1.9 h=0.45 d=0.06 al=cream
-push at -6 -5.36 y=1.16 yaw=0
-call lg_ch_F x=-0.392 y=0 z=0 c=0.045 d=0.03 al=dark
-call lg_ch_I x=-0.176 y=0 z=0 c=0.045 d=0.03 al=dark
-call lg_ch_V x=0.04 y=0 z=0 c=0.045 d=0.03 al=dark
-call lg_ch_E x=0.257 y=0 z=0 c=0.045 d=0.03 al=dark
+call lg_box x=-6 y=0.675 z=-5.2 w=0.12 h=1.95 d=0.12 al=posts
+call lg_box x=-6 y=1.325 z=-5.31 w=2.8 h=0.65 d=0.06 al=cream
+push at -6 -5.36 y=1.13 yaw=0
+call lg_ch_F x=-0.679 y=0 z=0 c=0.078 d=0.03 al=dark
+call lg_ch_I x=-0.304 y=0 z=0 c=0.078 d=0.03 al=dark
+call lg_ch_V x=0.07 y=0 z=0 c=0.078 d=0.03 al=dark
+call lg_ch_E x=0.445 y=0 z=0 c=0.078 d=0.03 al=dark
 pop
-call lg_box x=-6 y=1.55 z=-5.2 w=0.56 h=0.1 d=0.4 al=bell0
-call lg_box x=-6 y=1.775 z=-5.2 w=0.28 h=0.35 d=0.28 al=bell0
-place Placeable_HonkHorn_1 - at -6 -5.2 y=1.95 yaw=90
+call lg_box x=-6 y=1.7 z=-5.2 w=0.56 h=0.1 d=0.4 al=bell0
+call lg_box x=-6 y=1.925 z=-5.2 w=0.28 h=0.35 d=0.28 al=bell0
+place Placeable_HonkHorn_1 - at -6 -5.2 y=2.1 yaw=90
 prop bell0 obj.name=bell0
 prop bell0 beh.use=Ring and call: "Five minutes, please!"
 prop bell0 on.use=sound||event:/exploring/obstacles/bicyclebell\nmessage||Five minutes, please!\norder|Calls|3
 prop bell0 on.wrong=message||Running feet behind the walls, and then a crash. Somebody has come down in half a costume. Wrong call! They all go back to the start.
-call lg_box x=-2.2 y=0.6 z=-5.2 w=0.12 h=1.8 d=0.12 al=posts
-call lg_box x=-2.2 y=1.275 z=-5.31 w=1.9 h=0.45 d=0.06 al=cream
-push at -2.2 -5.36 y=1.16 yaw=0
-call lg_ch_H x=-0.392 y=0 z=0 c=0.045 d=0.03 al=dark
-call lg_ch_A x=-0.176 y=0 z=0 c=0.045 d=0.03 al=dark
-call lg_ch_L x=0.04 y=0 z=0 c=0.045 d=0.03 al=dark
-call lg_ch_F x=0.257 y=0 z=0 c=0.045 d=0.03 al=dark
+call lg_box x=-2.2 y=0.675 z=-5.2 w=0.12 h=1.95 d=0.12 al=posts
+call lg_box x=-2.2 y=1.325 z=-5.31 w=2.8 h=0.65 d=0.06 al=cream
+push at -2.2 -5.36 y=1.13 yaw=0
+call lg_ch_H x=-0.679 y=0 z=0 c=0.078 d=0.03 al=dark
+call lg_ch_A x=-0.304 y=0 z=0 c=0.078 d=0.03 al=dark
+call lg_ch_L x=0.07 y=0 z=0 c=0.078 d=0.03 al=dark
+call lg_ch_F x=0.445 y=0 z=0 c=0.078 d=0.03 al=dark
 pop
-call lg_box x=-2.2 y=1.55 z=-5.2 w=0.56 h=0.1 d=0.4 al=bell1
-call lg_box x=-2.2 y=1.775 z=-5.2 w=0.28 h=0.35 d=0.28 al=bell1
-place Placeable_HonkHorn_1 - at -2.2 -5.2 y=1.95 yaw=90
+call lg_box x=-2.2 y=1.7 z=-5.2 w=0.56 h=0.1 d=0.4 al=bell1
+call lg_box x=-2.2 y=1.925 z=-5.2 w=0.28 h=0.35 d=0.28 al=bell1
+place Placeable_HonkHorn_1 - at -2.2 -5.2 y=2.1 yaw=90
 prop bell1 obj.name=bell1
 prop bell1 beh.use=Ring and call: "Half an hour, please!"
 prop bell1 on.use=sound||event:/exploring/obstacles/bicyclebell\nmessage||Half an hour, please!\norder|Calls|1
 prop bell1 on.wrong=message||Running feet behind the walls, and then a crash. Somebody has come down in half a costume. Wrong call! They all go back to the start.
-call lg_box x=2.2 y=0.6 z=-5.2 w=0.12 h=1.8 d=0.12 al=posts
-call lg_box x=2.2 y=1.275 z=-5.31 w=1.9 h=0.45 d=0.06 al=cream
-push at 2.2 -5.36 y=1.16 yaw=0
-call lg_ch_B x=-0.499 y=0 z=0 c=0.045 d=0.03 al=dark
-call lg_ch_E x=-0.283 y=0 z=0 c=0.045 d=0.03 al=dark
-call lg_ch_G x=-0.068 y=0 z=0 c=0.045 d=0.03 al=dark
-call lg_ch_I x=0.149 y=0 z=0 c=0.045 d=0.03 al=dark
-call lg_ch_N x=0.364 y=0 z=0 c=0.045 d=0.03 al=dark
+call lg_box x=2.2 y=0.675 z=-5.2 w=0.12 h=1.95 d=0.12 al=posts
+call lg_box x=2.2 y=1.325 z=-5.31 w=2.8 h=0.65 d=0.06 al=cream
+push at 2.2 -5.36 y=1.13 yaw=0
+call lg_ch_B x=-0.866 y=0 z=0 c=0.078 d=0.03 al=dark
+call lg_ch_E x=-0.491 y=0 z=0 c=0.078 d=0.03 al=dark
+call lg_ch_G x=-0.117 y=0 z=0 c=0.078 d=0.03 al=dark
+call lg_ch_I x=0.257 y=0 z=0 c=0.078 d=0.03 al=dark
+call lg_ch_N x=0.632 y=0 z=0 c=0.078 d=0.03 al=dark
 pop
-call lg_box x=2.2 y=1.55 z=-5.2 w=0.56 h=0.1 d=0.4 al=bell2
-call lg_box x=2.2 y=1.775 z=-5.2 w=0.28 h=0.35 d=0.28 al=bell2
-place Placeable_HonkHorn_1 - at 2.2 -5.2 y=1.95 yaw=90
+call lg_box x=2.2 y=1.7 z=-5.2 w=0.56 h=0.1 d=0.4 al=bell2
+call lg_box x=2.2 y=1.925 z=-5.2 w=0.28 h=0.35 d=0.28 al=bell2
+place Placeable_HonkHorn_1 - at 2.2 -5.2 y=2.1 yaw=90
 prop bell2 obj.name=bell2
 prop bell2 beh.use=Ring and call: "Beginners to the stage!"
 prop bell2 on.use=sound||event:/exploring/obstacles/bicyclebell\nmessage||Beginners to the stage!\norder|Calls|4
 prop bell2 on.wrong=message||Running feet behind the walls, and then a crash. Somebody has come down in half a costume. Wrong call! They all go back to the start.
-call lg_box x=6 y=0.6 z=-5.2 w=0.12 h=1.8 d=0.12 al=posts
-call lg_box x=6 y=1.275 z=-5.31 w=1.9 h=0.45 d=0.06 al=cream
-push at 6 -5.36 y=1.16 yaw=0
-call lg_ch_Q x=-0.716 y=0 z=0 c=0.045 d=0.03 al=dark
-call lg_ch_U x=-0.5 y=0 z=0 c=0.045 d=0.03 al=dark
-call lg_ch_A x=-0.284 y=0 z=0 c=0.045 d=0.03 al=dark
-call lg_ch_R x=-0.068 y=0 z=0 c=0.045 d=0.03 al=dark
-call lg_ch_T x=0.148 y=0 z=0 c=0.045 d=0.03 al=dark
-call lg_ch_E x=0.365 y=0 z=0 c=0.045 d=0.03 al=dark
-call lg_ch_R x=0.581 y=0 z=0 c=0.045 d=0.03 al=dark
+call lg_box x=6 y=0.675 z=-5.2 w=0.12 h=1.95 d=0.12 al=posts
+call lg_box x=6 y=1.325 z=-5.31 w=2.8 h=0.65 d=0.06 al=cream
+push at 6 -5.36 y=1.13 yaw=0
+call lg_ch_Q x=-1.24 y=0 z=0 c=0.078 d=0.03 al=dark
+call lg_ch_U x=-0.866 y=0 z=0 c=0.078 d=0.03 al=dark
+call lg_ch_A x=-0.491 y=0 z=0 c=0.078 d=0.03 al=dark
+call lg_ch_R x=-0.117 y=0 z=0 c=0.078 d=0.03 al=dark
+call lg_ch_T x=0.257 y=0 z=0 c=0.078 d=0.03 al=dark
+call lg_ch_E x=0.632 y=0 z=0 c=0.078 d=0.03 al=dark
+call lg_ch_R x=1.006 y=0 z=0 c=0.078 d=0.03 al=dark
 pop
-call lg_box x=6 y=1.55 z=-5.2 w=0.56 h=0.1 d=0.4 al=bell3
-call lg_box x=6 y=1.775 z=-5.2 w=0.28 h=0.35 d=0.28 al=bell3
-place Placeable_HonkHorn_1 - at 6 -5.2 y=1.95 yaw=90
+call lg_box x=6 y=1.7 z=-5.2 w=0.56 h=0.1 d=0.4 al=bell3
+call lg_box x=6 y=1.925 z=-5.2 w=0.28 h=0.35 d=0.28 al=bell3
+place Placeable_HonkHorn_1 - at 6 -5.2 y=2.1 yaw=90
 prop bell3 obj.name=bell3
 prop bell3 beh.use=Ring and call: "Quarter of an hour, please!"
 prop bell3 on.use=sound||event:/exploring/obstacles/bicyclebell\nmessage||Quarter of an hour, please!\norder|Calls|2
 prop bell3 on.wrong=message||Running feet behind the walls, and then a crash. Somebody has come down in half a costume. Wrong call! They all go back to the start.
 prop bell2 on.solved=open|calldoor\nsound||event:/raft/door/door_squeal\nsignal||calls\nmessage||Nobody comes, because there is nobody. But the wardrobe door believes you, and slides open.
 pop
-call hw_note x=36.4 z=24.2 yaw=200 al=callnote
+call hw_note x=37.4 z=25.4 yaw=200 al=callnote
 place Story_Light lm_dress at 34 27 ground yaw=0
 place Story_Light lm_dress at 49.6 27.5 ground yaw=0
 # --- the giant's breakfast -------------------------------------------------------------------------------------------------
@@ -1904,9 +1912,13 @@ push at -53.3 57.2 h=4
 call lg_box x=0 y=0.3 z=0 w=0.8 h=0.6 d=0.6 al=desk
 place Note_Paper act3 at 0 0 y=0.62 yaw=20
 place Story_Light lm_den at 1.1 0.2 y=0.02 yaw=0
+prop lm_den light.bare=1
 place Loot_Chest denchest at -0.9 1 y=0.02 yaw=150
 pop
-caveloot den dirt=3 mush=2 stone=2 vines=0
+caveloot den dirt=3 mush=2 stone=2 vines=0 chest=boarstash
+loot boarstash HoneyComb*1;Seed_Pine*1;Seed_Birch*1;Rope*2
+prop boarstash note.title=The Forager's Pouch
+prop boarstash loot.refill=0
 call hw_note x=-36.6 z=41 yaw=150 al=boarsign
 # --- the Interval Bar ------------------------------------------------------------------------------------------------------
 store intervalbar at 41 -27 ground yaw=0
@@ -1987,10 +1999,10 @@ scatter Pickup_Landmark_Flower_Blue 3 at 0 0 r=72 seed=988 free=2.6
 scatter Pickup_Landmark_WatermelonLandmark 3 at 0 0 r=72 seed=995 free=2.6
 # --- the words -------------------------------------------------------------------------------------------------------------
 note poster Tonight! | TONIGHT! TONIGHT! TONIGHT!\n(and every night until somebody comes)\n\nTHE LANTERN PLAYERS\nin\nTHE SOUP OF CAPTAIN SALT\na comedy in three acts by Miss Ottoline Vane\n\nCaptain Salt ........ (gone ahead)\nThe Cook ............ (gone ahead)\nThe Mayor ........... (gone ahead)\nPrompter ............ Mr. F. Pip\n\nBoard number FIVE of ten. Play it through to the end and the game piece is yours. Nobody has ever played it through to the end. - B. Quill\n\nDown the aisle, please. Mind the straw.
-note programme The Programme | A NOTE ON THE COMPANY\n\nMiss Vane has died eleven times on this stage and once, she says, in Wexley, where the heating failed.\n\nMr. Tack makes the things that fall, open, squeak and explode. He asks us to say that most of it is on purpose.\n\nMr. Pip knows every word of every part. Kindly do not look directly at him.\n\nTHERE WILL BE ONE INTERVAL. Refreshments at the Interval Bar on the east path, where Miss Vane's cousin will sell you anything that is not nailed down.
+note programme The Programme | A NOTE ON THE COMPANY\n\nMiss Vane has died eleven times on this stage and once, she says, in Wexley, where the heating failed.\n\nMr. Tack makes the things that fall, open, squeak and explode. He asks us to say that most of it is on purpose.\n\nMr. Pip knows every word of every part. Kindly do not look directly at him.\n\nTHERE WILL BE ONE INTERVAL. Refreshments at the Interval Bar on the garden path, where Miss Vane's cousin will sell you anything that is not nailed down.
 note promptbook The Prompt Book | (Nineteen years of small neat pencil.)\n\nAct One, page 3: Salt forgets 'onion'. Whisper ONION.\nAct Two, page 9: Cook sings the song in the wrong order, soup objects. Whisper ONION again.\nAct Three, page 14: Mayor puts on the hat. Mayor turns head. Mayor\n\n(Here the pencil stops, every time. Page after page, town after town, the same half a sentence. On the last one somebody has added:)\n\nMiss V. says 'Thank you, that will do for tonight.' Audience thinks it is the joke. Laughs. I do not think that it is the joke.
 note act1 Act One: The Sea | THE SOUP OF CAPTAIN SALT. ACT ONE.\n\n(The sea. Waves, as many as we can afford. Three chests, all alike. Enter CAPTAIN SALT, in his hat.)\n\nSALT: Two of these hold nothing but disappointment. But the one that stands STAGE LEFT holds the greatest treasure of the seven seas!\n\n(He opens the chest that stands stage left.)\n\n(Pencil, F.P.: Stage left is the ACTOR'S left when he looks at the audience. The audience always thinks that he has gone wrong. The audience is always wrong.)\n\n(Pencil, another hand: Salt's hat is in his trunk, and his trunk is in the crow's nest of the painted ship on the lake. Take the swan.)
-note act2 Act Two: The Kitchen | ACT TWO.\n\n(A kitchen. A pot. Enter the COOK, in a hat as tall as her opinions. She sings.)\n\nCOOK: Before the boot, the onion!\nAfter the clock, the book!\nNothing comes between the onion and the clock\nBut the boot, the boot, says the cook!\n\n(She throws them in, in that order. If it is another order the soup will let her know.)\n\n(Pencil: The Cook's hat is locked in the wardrobe behind the dressing rooms' third door. East path. Somebody has to give the calls first.)
+note act2 Act Two: The Kitchen | ACT TWO.\n\n(A kitchen. A pot. Enter the COOK, in a hat as tall as her opinions. She sings.)\n\nCOOK: Before the boot, the onion!\nAfter the clock, the book!\nNothing comes between the onion and the clock\nBut the boot, the boot, says the cook!\n\n(She throws them in, in that order. If it is another order the soup will let her know.)\n\n(Pencil: The Cook's hat is locked in the wardrobe behind the dressing rooms' third door. Garden path. Somebody has to give the calls first.)
 note act3 Act Three: The Town Hall | (This page has been eaten by a boar, from the bottom up, with pauses.)\n\nACT THREE.\n\n(The town hall, which is in the soup. Enter the MAYOR, in his hat, which is in the butter dish on the giant's table. He tastes. He turns his head. A silence.)\n\nMAYOR: It ne           S\n\n(Tooth marks.)\n\n(Then he takes his bow ON THE CROSS, and Mr. Tack does the re
 note callnote Calls, for Those Who Are New | The company is called to the stage four times. Ring, and say it loudly.\n\nThe calls get SHORTER and shorter until there is no time left to call at all, and then you call the BEGINNERS, who are the ones who go on first.\n\nGive them in the wrong order and somebody comes down the stairs in half a horse.\n\nThe wardrobe will not open until all four have been given properly. This is because of the horse.
 note mirrornote On Miss Vane's Mirror | (Stuck in the corner of the frame, gone yellow.)\n\nFIRST READING, in the saloon, after the soup, because nobody can sleep for the weather.\nSalt: me.\nCook: Mr. Bisque from cabin three, the only one of us who knows what an onion is FOR.\nMayor: that nice young man in cabin four. He says he will get all the way to his last line without laughing. Mr. Bisque has bet him a breakfast that he won't.\n\n(Under it, in lipstick, much later:)\nI owe somebody a breakfast.
@@ -2068,8 +2080,11 @@ prop lm_house obj.name=Stage Lamp
 prop lm_house light.group=house
 prop lm_house light.on=1
 prop lm_under obj.name=Stage Lamp
+prop lm_under_b obj.name=Stage Lamp
 prop lm_under light.group=under
+prop lm_under_b light.group=under
 prop lm_under light.on=1
+prop lm_under_b light.on=1
 prop lm_west obj.name=Stage Lamp
 prop lm_west light.group=west
 prop lm_west light.on=1
@@ -2222,4 +2237,22 @@ quest3 intro=Every night in act two, something grunts behind the theatre. It is 
 step3 kill|Warthog|3|Deal with the three boars behind the theatre
 quest3 done=The second act has never been so quiet. Florian finds he rather misses it.
 quest3 reward=Leather*3;Wool*3
+# hanging rocks
+clear at -1.6 64.2 r=1.2 all only=^SmallRock_02\b
+clear at -16.9 64.4 r=1.2 all only=^SmallRock_01\b
+clear at -6.6 65.6 r=1.2 all only=^SmallRock_02\b
+clear at -18.0 -42.5 r=1.2 all only=^SmallRock_01\b
+clear at 14.8 40.1 r=1.2 all only=^SmallRock_01\b
+clear at -55.6 22.5 r=1.2 all only=^SmallRock_02\b
+clear at -63.3 47.4 r=1.2 all only=^Pickup_Landmark_Tree_Birch\b
+clear at 21.6 62.6 r=1.2 all only=^Log\b
+clear at -49.2 49.7 r=1.2 all only=^TreeLog_02\b
+clear at -17.0 -36.5 r=1.2 all only=^TreeLog_02\b
+clear at -17.1 50.1 r=1.2 all only=^TreeLog_01\b
+clear at 2.8 24.3 r=1.2 all only=^Log\b
+clear at -17.8 40.9 r=1.2 all only=^TreeLog_01\b
+clear at -55.5 48.6 r=1.2 all only=^TreeLog_01\b
+clear at -18.2 -34.0 r=1.2 all only=^Log\b
+clear at 11.8 -44.1 r=1.2 all only=^Log\b
+clear at -11.0 69.7 r=1.2 all only=^Loot_Chest\b
 save The Green Room

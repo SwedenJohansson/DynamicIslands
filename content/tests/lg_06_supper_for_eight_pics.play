@@ -1,0 +1,10 @@
+# Guide pictures of Supper for Eight (CIPlay lg_06_supper_for_eight_pics): Raft's camera, from the sea and from above
+island Supper for Eight
+offset -0.1416 -1.6398
+hour 9
+weather Calm
+at 0 -45
+wait 3
+picture lg06_arrive 0 4 -130 0 10 0
+picture lg06_above 81 58 -108 0 5 0
+picture lg06_behind -72 45 108 0 5 0
