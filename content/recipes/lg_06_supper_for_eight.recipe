@@ -1252,11 +1252,11 @@ prop bottle3 on.use=message||Vinegar. Labelled Poison, in Mrs. Marsh's hand. Bel
 prop cleanbottle if.use=!signal|bottle
 prop cleanbottle on.use=sound||event:/exploring/obstacles/tangaroa/baydoor_gate\nopen|rack\nopen|lakegate\nsignal||bottle\nmessage||Not a speck of dust on it, and it does not come down: it tips, like a handle. Behind you the big rack sinks into the floor, bottles and all. Not one of them breaks.
 prop cleanbottle else.use=message||It has done what it does. It will not do it twice.
-place Reef_Barrel1 - at -13.2 11.6 y=-3.62 yaw=0
-place Reef_Barrel1 - at -12.2 11.8 y=-3.62 yaw=0
-place Reef_Barrel2 - at -13.3 10.5 y=-3.69 tilt=308.5 yaw=188.5 roll=188.5
-place Reef_Barrel1 - at -7.6 11.6 y=-3.62 yaw=0
-place Reef_Barrel2 - at -7.6 6 y=-3.69 tilt=308.5 yaw=188.5 roll=188.5
+place Reef_Barrel1 - at -13.2 11.6 y=-4.3 yaw=0 sit
+place Reef_Barrel1 - at -12.2 11.8 y=-4.3 yaw=0 sit
+place Reef_Barrel2 - at -13.3 10.5 y=-4.3 sit tilt=308.5 yaw=188.5 roll=188.5
+place Reef_Barrel1 - at -7.6 11.6 y=-4.3 yaw=0 sit
+place Reef_Barrel2 - at -7.6 6 y=-4.3 sit tilt=308.5 yaw=188.5 roll=188.5
 call lg_box x=-13.4 y=-3.46 z=7.4 w=0.6 h=0.08 d=1.6 al=oak
 call lg_box x=-13.64 y=-3.9 z=7.4 w=0.08 h=0.8 d=1.6 al=oak
 call lg_box x=-13.16 y=-3.9 z=6.65 w=0.08 h=0.8 d=0.1 al=oak
@@ -1567,7 +1567,7 @@ prop clock else.use=message||It is wound and ready, and it will strike when supp
 # --- the kitchen, and the shelves by the cellar stair ----------------------------------------------------------------------
 place TangaroaKitchen_StoveOven - at 9.4 6.7 y=0.1 yaw=180
 place TangaroaKitchen_StoveOven - at 8.6 6.7 y=0.1 yaw=180
-place Placeable_CookingPot - at 12.72 2.5 y=0.1 yaw=0 scale=0.85
+place Placeable_CookingPot - at 12.72 2.5 y=0.1 yaw=0 scale=0.85 sit
 place TangaroaKitchen_Fridge - at 12.8 6.95 y=0.1 yaw=180
 call lg_box x=7.3 y=0.9 z=4.15 w=1.8 h=0.1 d=1.1 al=oak
 call lg_box x=6.495 y=0.475 z=3.695 w=0.09 h=0.75 d=0.09 al=oak
@@ -1663,7 +1663,7 @@ place SmallPlant1 - at 5.4 -2.6 y=3.8 yaw=0
 place SmallPlant1 - at 5.3 -1.5 y=3.8 yaw=0
 place MediumPlant1 - at 4.4 -3.4 y=3.8 yaw=0
 place SmallPlant1 - at 3.6 -1.2 y=3.8 yaw=0
-place Placeable_CookingPot - at 0.6 -1.2 y=3.8 yaw=0 scale=0.6
+place Placeable_CookingPot - at 0.6 -1.2 y=3.8 yaw=0 scale=0.6 sit
 place Shelf_Empty_03 - at 0 -2.6 y=3.8 yaw=90
 place Story_Light lm_manor at 0.1 2.5 y=3.8 yaw=0
 # --- upstairs: the room that is made up every year -------------------------------------------------------------------------

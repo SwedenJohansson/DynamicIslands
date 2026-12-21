@@ -753,13 +753,13 @@ call lg_box x=0.5 y=5.30 w=0.9 h=0.5 d=0.06 al=tblue
 pop
 place Note_Sign birdnote at -2.6 40 h=23 sit yaw=40
 push at 6 48 h=23
-call lg_box x=-2.10 y=0.08 w=0.66 h=0.14 d=4.6 al=nestlid
-call lg_box x=-1.40 y=0.08 w=0.66 h=0.14 d=4.6 al=nestlid
-call lg_box x=-0.70 y=0.08 w=0.66 h=0.14 d=4.6 al=nestlid
-call lg_box x=-0.00 y=0.08 w=0.66 h=0.14 d=4.6 al=nestlid
-call lg_box x=0.70 y=0.08 w=0.66 h=0.14 d=4.6 al=nestlid
-call lg_box x=1.40 y=0.08 w=0.66 h=0.14 d=4.6 al=nestlid
-call lg_box x=2.10 y=0.08 w=0.66 h=0.14 d=4.6 al=nestlid
+call lg_box x=-2.10 y=0.2 w=0.66 h=0.14 d=1.96 al=nestlid
+call lg_box x=-1.40 y=0.2 w=0.66 h=0.14 d=3.94 al=nestlid
+call lg_box x=-0.70 y=0.2 w=0.66 h=0.14 d=4.82 al=nestlid
+call lg_box x=-0.00 y=0.2 w=0.66 h=0.14 d=5.20 al=nestlid
+call lg_box x=0.70 y=0.2 w=0.66 h=0.14 d=4.82 al=nestlid
+call lg_box x=1.40 y=0.2 w=0.66 h=0.14 d=3.94 al=nestlid
+call lg_box x=2.10 y=0.2 w=0.66 h=0.14 d=1.96 al=nestlid
 call lg_box x=0.00 z=2.70 y=0.5 w=2.1 h=0.12 d=0.12 yaw=0 al=lgpole
 call lg_box x=0.00 z=2.70 y=0.25 w=0.14 h=0.7 d=0.14 yaw=0 al=lgpole
 call lg_box x=1.91 z=1.91 y=0.5 w=2.1 h=0.12 d=0.12 yaw=45 al=lgpole

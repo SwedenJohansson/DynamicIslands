@@ -2523,7 +2523,7 @@ prop wheel4 else.use=count|kk|=0\nmessage||The wheel does not move. Put your ear
 push at 0 0 h=0
 place Note_Sign echonote at 3.4 17.2 y=-6.98 yaw=200
 place Loot_Chest grillbox at -5.6 21.2 y=-6.98 yaw=90
-place Placeable_CookingPot - at -6.2 23.6 y=-6.98 yaw=180
+place Placeable_CookingPot - at -6.2 23.6 y=-6.98 yaw=180 sit
 place Note_Paper bisquenote at -4.2 20 y=-6.96 yaw=20
 place Loot_Chest battbox at 5.6 21.4 y=-6.98 yaw=270
 place Note_Paper cabinote at 4.2 23.6 y=-6.96 yaw=200
