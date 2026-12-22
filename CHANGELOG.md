@@ -27,6 +27,8 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   Road and Somewhere to Stay; judges, piano and tower pieces set where they can be reached. On Yesterday's Winter
   every chest, note and trigger can now be reached: the dome shaft's ladder climbs to the deck (its hole railed), the
   rocks round the snowman are gone, and the ice cutter's chest is by the lookout, not on the walled mesa.
+  On Wirewalker the rope fence on the long ladder's top no longer shuts the walk to the bird stack and the cannon,
+  and the north beach barrel and crate are out of the boulders.
 - **Recommended storyline.** The library's Storylines tab shows its featured storyline at the top, under
   **RECOMMENDED - START HERE**, in a larger row with a **Recommended** tag; the others follow under **MORE STORYLINES**.
 

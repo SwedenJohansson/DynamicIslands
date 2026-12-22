@@ -640,6 +640,7 @@ pop
 call hw_note x=-22.5 z=-41.6 yaw=60 al=bridgenote
 # --- Ladder Stack: the longest ladder in show business, the scales, the winch, the bell ------------------------------------
 call ladtowerout x=-40 z=2.6 h0=3.9 lv=10 a=longlad dz=0 sf=1
+clear at -40 4.1 r=0.9 all above=20 only=^Block_Wall_Fence_Rope
 place Block_Floor_Wood - at -39.25 4.85 h=28.02
 place Block_Floor_Wood - at -40.75 4.85 h=28.02
 place Block_Floor_Wood - at -39.25 6.35 h=28.02
@@ -1432,6 +1433,9 @@ scatter Pickup_Landmark_BerryBush 6 at 0 0 r=60 seed=2201
 scatter Pickup_Landmark_Flower_White 5 at 0 0 r=60 seed=2202
 scatter Pickup_Landmark_Flower_Blue 5 at 0 0 r=60 seed=2203
 scatter Pickup_Landmark_WatermelonLandmark 4 at 0 0 r=60 seed=2204
+# (12-22: the north beach barrel stood inside a shallows boulder, the crate east of it boxed in by them)
+clear at -20 62 r=2.2 all body only=Boulder
+clear at 26 64 r=2.6 all body only=(?i)boulder|rock
 # --- side quests: feathers for the costume; the hen did it ---
 clear at 28.5 62 r=1
 call nest x=28.5 z=62 al=gullnest1 items=Feather*2 msg="Two long white feathers. Nobody is at home to mind."

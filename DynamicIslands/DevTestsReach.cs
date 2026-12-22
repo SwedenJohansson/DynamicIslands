@@ -1305,6 +1305,32 @@ namespace DynamicIslands
 				}
 				if (objs > 0) report.Add("REACH " + name + " | teleports | - | NOTE " + objs + " used object(s) that teleport the player (a lift, a hatch) linked: " + links + " use spots");
 			}
+			// (a zipline line the island shows: a player with the tool hooks on at its near end and rides to the far end, as a
+			// play's zipride does - Wirewalker's stacks are reached only by line, and 12 targets on them came out "can't get
+			// there", 12-22 sweep. Every standing spot within 3 m of the near end's floor links to the standing spot nearest the
+			// far end, at most 6 m under it - the walker is put there, as at a teleport)
+			{
+				int zl = 0, zs = 0;
+				foreach (MeshPath_Zipline_Landmark line in e.Root.GetComponentsInChildren<MeshPath_Zipline_Landmark>(false))
+				{
+					Vector3 zn, zf;
+					if (!ZiplineEnds.Ends(line.gameObject, null, Vector3.zero, out zn, out zf)) continue;
+					Vector3 start = ZiplineEnds.NearFloor(line.gameObject) ?? zn;
+					int dst = -1; float best = 99f;
+					foreach (int k in NearNodes(g, new Bounds(zf + Vector3.down * 3f, new Vector3(1f, 6f, 1f)), 3f))
+					{
+						if (g.Kind[k] != 0 || g.Pos[k].y > zf.y + 1f || g.Pos[k].y < zf.y - 6f) continue;
+						float zd = new Vector2(g.Pos[k].x - zf.x, g.Pos[k].z - zf.z).sqrMagnitude;
+						if (zd < best) { best = zd; dst = k; }
+					}
+					if (dst < 0) { report.Add("REACH " + name + " | zipline at " + Rel(e, start, offset).x.ToString("F1") + " " + Rel(e, start, offset).z.ToString("F1") + " | - | NOTE no standing spot within 3 m under its far end"); continue; }
+					int n0 = zs;
+					foreach (int k in NearNodes(g, new Bounds(start, new Vector3(1f, 3f, 1f)), 3f))
+						if (k != dst && g.Kind[k] == 0 && Mathf.Abs(g.Pos[k].y - start.y) < 2f) { g.Link(k, dst); g.Tele.Add(ReachGrid.TeleKey(k, dst)); zs++; }
+					if (zs > n0) zl++;
+				}
+				if (zl > 0) report.Add("REACH " + name + " | ziplines | - | NOTE " + zl + " line(s) ridden near end to far end: " + zs + " hook-on spots");
+			}
 			// where the open sea is: the grid's edge
 			var sea = new List<int>();
 			for (int k = 0; k < g.Pos.Count; k++)
@@ -2472,6 +2498,9 @@ namespace DynamicIslands
 				// (a hazard zone - spikes, acid, a dark den - is a place to keep out of, not one to get to: the Stalker's Hollow's
 				// bone pit stakes sit inside their spike models and came out "no spot to use it from", 11-09 w03. Its play walks it)
 				if (!string.IsNullOrEmpty(z.Hazard)) continue;
+				// (a zone with the editor's own name, no message and no loot is a marker - Opening Move's pawn stops pw1..pw16, r0.3,
+				// a pawn's moveto points - not a place the player goes; all 16 came out "no spot to use it from", 12-22)
+				if (System.Text.RegularExpressions.Regex.IsMatch(z.Id, "^zone-\\d+$") && z.Message.Length == 0 && z.Items.Count == 0) continue;
 				list.Add(new ReachTarget { Kind = "zone", Name = z.Id, Root = z.transform, B = new Bounds(z.transform.position, Vector3.one * 2f * z.Radius), Zone = true });
 			}
 			var done = new HashSet<Transform>();
