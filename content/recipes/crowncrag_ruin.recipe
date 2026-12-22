@@ -21,7 +21,7 @@ new
 gen Trees=0.57 Bushes=0.78 Rocks=0.71 Harvest=0.85 BeachThings=1.00
 gen Seed=7701 Radius=52 Height=12 Roughness=0.35 Peaks=1 Shape=0 Style=0 BeachWidth=0.5 Cliffs=0.4 PeakShape=0.5
 gen SeaFloor=0 Shelf=0.5 Seabed=2
-gen Water=0.5 SeaRocks=0.4 SeaFinds=0.3 Sunken=0.4 Hostiles=0 Friendly=0.2 SeaLife=0.2
+gen Water=0.5 SeaRocks=0.4 SeaFinds=0.3 Sunken=0.4 Hostiles=0 Friendly=0.2 SeaLife=2
 generate
 
 # ===== Terrain: the crag and its court; the path to the village; the village; the cave rock and its passage north ========

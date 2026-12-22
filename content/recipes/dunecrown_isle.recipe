@@ -20,7 +20,7 @@ new
 # (nature: a desert island - fewer trees, more rocks, less to harvest; palms at the oasis)
 gen Trees=0.12 Bushes=0.2 Rocks=0.45 Harvest=0.15 BeachThings=0.3
 gen Seed=7802 Radius=88 Height=7 Roughness=0.35 Peaks=1 Shape=0 Style=2 BeachWidth=0.6 Cliffs=0.35 PeakShape=0.3
-gen Water=0.5 SeaRocks=0.4 SeaFinds=0.3 Sunken=0.4 Hostiles=0 Friendly=0 SeaLife=0.2
+gen Water=0.5 SeaRocks=0.4 SeaFinds=0.3 Sunken=0.4 Hostiles=0 Friendly=0 SeaLife=2
 generate
 
 # ===== The ground: the plaza, the two pyramids tier by tier, the stair, the tomb, the oasis, the ridge, the wreck's bed ==

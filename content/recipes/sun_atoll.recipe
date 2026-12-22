@@ -20,7 +20,7 @@ new
 gen Trees=0.38 Bushes=0.5 Rocks=0.55 Harvest=0.25 BeachThings=0.3
 gen Seed=9004 Radius=45 Height=4 Roughness=0.3 Peaks=1 Shape=1 Style=2 BeachWidth=0.8 Cliffs=0 PeakShape=0.2
 gen SeaFloor=0 Shelf=0.5 Seabed=2
-gen Water=0.5 SeaRocks=0.5 SeaFinds=0.5 Sunken=0.4 Hostiles=0 Friendly=0.2 SeaLife=0.3
+gen Water=0.5 SeaRocks=0.5 SeaFinds=0.5 Sunken=0.4 Hostiles=0 Friendly=0.2 SeaLife=3
 generate
 
 # --- Terrain: the west islet's dune raised to 3.85 m over the blockhouse and, where the islet bends north-east and widens,

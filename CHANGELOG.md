@@ -10,6 +10,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **Fixed: no sea creatures around most story islands** (players): 164 islands outside The Long Game asked for
+  their fish, turtles and rays with a fraction (`SeaLife=0.3`), which the generator reads as a whole number and so
+  dropped. They now ask for 2 to 4 spots each, as The Long Game does.
 - **Fixed: pieces missing from islands after going back to the main menu** (players): the mod borrows some of
   Raft's pieces (the Tangaroa ones, as its outer walls) by opening that story island's scene for a moment. If the
   player left the world while it was open, the scene counted as done though nothing was taken, and every island

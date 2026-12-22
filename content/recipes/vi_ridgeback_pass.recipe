@@ -20,7 +20,7 @@ new
 gen Trees=0.25 Bushes=0.2 Rocks=0 Harvest=0.3 BeachThings=0.4
 gen Seed=8633 Radius=85 Height=22 Roughness=0.45 Peaks=2 Shape=0 Style=1 BeachWidth=0.3 Cliffs=0.5 PeakShape=0.6
 gen SeaFloor=0 Shelf=0.5 Seabed=1
-gen Water=0.5 SeaRocks=0.6 SeaFinds=0.3 Sunken=0.3 Hostiles=0 Friendly=0.1 SeaLife=0.2
+gen Water=0.5 SeaRocks=0.6 SeaFinds=0.3 Sunken=0.3 Hostiles=0 Friendly=0.1 SeaLife=2
 generate
 
 # ===== Terrain: the south depot, the road up to the saddle and down to the north camp ====================================

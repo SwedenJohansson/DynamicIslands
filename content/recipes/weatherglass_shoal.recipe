@@ -19,7 +19,7 @@ include lib_highwater
 new
 gen Trees=0.05 Bushes=0.25 Rocks=0.2 Harvest=0.3 BeachThings=0.4
 gen Seed=9721 Radius=58 Height=4 Roughness=0.25 Peaks=1 Shape=0 Style=0 PeakShape=0.3 Cliffs=0.2 BeachWidth=0.8
-gen Water=0.5 SeaRocks=0.3 SeaFinds=0.3 Sunken=0.2 Hostiles=0 Friendly=0.2 SeaLife=0.3
+gen Water=0.5 SeaRocks=0.3 SeaFinds=0.3 Sunken=0.2 Hostiles=0 Friendly=0.2 SeaLife=3
 generate
 
 # --- Terrain: the station's flat, the beach shelf under the boardwalk -----------------------------------------------

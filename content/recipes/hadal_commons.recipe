@@ -18,7 +18,7 @@ include lib_sunken
 new
 gen Trees=0 Bushes=0 Rocks=0.4 Harvest=0 BeachThings=0
 gen Seed=10801 Radius=95 Height=8 Roughness=0.4 Peaks=2 Shape=0 Style=0 BeachWidth=0.1 Cliffs=0.5 PeakShape=0.4
-gen Water=0.5 SeaRocks=0.5 SeaFinds=0.4 Sunken=0.5 Hostiles=0 Friendly=0 SeaLife=0.3
+gen Water=0.5 SeaRocks=0.5 SeaFinds=0.4 Sunken=0.5 Hostiles=0 Friendly=0 SeaLife=3
 generate
 elevation -45
 push at 24.8 0

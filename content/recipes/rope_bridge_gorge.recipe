@@ -18,7 +18,7 @@ new
 # (nature: a forest island at Raft's density - trees on both halves, the gorge bare)
 gen Trees=0.35 Bushes=0.6 Rocks=0.65 Harvest=0.3 BeachThings=0.2
 gen Seed=9901 Radius=60 Height=8 Roughness=0.35 Peaks=2 Shape=0 Style=3 PeakShape=0.4 Cliffs=0.5 BeachWidth=0.5
-gen Water=0.5 SeaRocks=0.7 SeaFinds=0.4 Sunken=0.6 Hostiles=0 Friendly=0.2 SeaLife=0.3
+gen Water=0.5 SeaRocks=0.7 SeaFinds=0.4 Sunken=0.6 Hostiles=0 Friendly=0.2 SeaLife=3
 generate
 
 # --- Terrain: two flat halves at 4 m, the gorge between them (x -6..6, 7 m deep), a path up from the west beach ------

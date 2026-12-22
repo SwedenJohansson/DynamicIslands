@@ -20,7 +20,7 @@ new
 # (nature: a tropical key at Raft's density - palms, bushes, a few rocks; a reef ring round it)
 gen Trees=0.3 Bushes=0.4 Rocks=0.35 Harvest=0.3 BeachThings=0.3
 gen Seed=9201 Radius=82 Height=7 Roughness=0.3 Peaks=1 Shape=0 Style=0 PeakShape=0.2 Cliffs=0.2 BeachWidth=0.7
-gen Water=0.5 SeaRocks=0.4 SeaFinds=0.2 Sunken=0.3 Hostiles=0 Friendly=0.2 SeaLife=0.3
+gen Water=0.5 SeaRocks=0.4 SeaFinds=0.2 Sunken=0.3 Hostiles=0 Friendly=0.2 SeaLife=3
 generate
 
 # --- Terrain: the museum terrace at 3 m, the path up from the landing in the south ---------------------------------

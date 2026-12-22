@@ -22,7 +22,7 @@ new
 # (nature: two bare rock islets round a lagoon - few trees, Rocks Like Raft)
 gen Trees=0.15 Bushes=0.2 Rocks=0.43 Harvest=0.15 BeachThings=0.35
 gen Seed=1206 Radius=85 Height=4 Roughness=0.25 Peaks=1 Shape=0 Style=0 PeakShape=0.3 Cliffs=0.05 BeachWidth=0.7
-gen Water=0.5 SeaRocks=0.4 SeaFinds=0.4 Sunken=0.3 Hostiles=0 Friendly=0.1 SeaLife=0.3
+gen Water=0.5 SeaRocks=0.4 SeaFinds=0.4 Sunken=0.3 Hostiles=0 Friendly=0.1 SeaLife=3
 generate
 
 # --- Terrain: the lagoon (1.5 m deep) across the middle, the two islets (0.9 m) at its ends -------------------------

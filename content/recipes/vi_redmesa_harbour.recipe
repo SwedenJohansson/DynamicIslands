@@ -20,7 +20,7 @@ new
 gen Trees=0.2 Bushes=0.3 Rocks=0.7 Harvest=0.4 BeachThings=0.7
 gen Seed=8634 Radius=86 Height=8 Roughness=0.3 Peaks=1 Shape=0 Style=2 BeachWidth=0.6 Cliffs=0.4 PeakShape=0.3
 gen SeaFloor=0 Shelf=0.5 Seabed=2
-gen Water=0.5 SeaRocks=0.5 SeaFinds=0.4 Sunken=0.5 Hostiles=0 Friendly=0.2 SeaLife=0.3
+gen Water=0.5 SeaRocks=0.5 SeaFinds=0.4 Sunken=0.5 Hostiles=0 Friendly=0.2 SeaLife=3
 generate
 
 # ===== Terrain: the two mesas, the quay, the wagon track, the mesa road, the ladder notch =================================

@@ -19,7 +19,7 @@ include lib_areas
 include lib_raft_remade
 new
 # (nature and the life under water as on Raft's island itself - Randomize existing measures them)
-randomize CaravanIsland Seed=7104 Hostiles=0 Friendly=0 SeaLife=0.3 Trees=0.35 Rocks=0.6
+randomize CaravanIsland Seed=7104 Hostiles=0 Friendly=0 SeaLife=3 Trees=0.35 Rocks=0.6
 
 # --- Terrain: the market's floor in the inlet (1.6 m), the upper town on the west mesa and the mayor's pillar's top
 # levelled at the lift's top deck (21.9 m), the gap between them 8 m - the bridge's length --------------------------------

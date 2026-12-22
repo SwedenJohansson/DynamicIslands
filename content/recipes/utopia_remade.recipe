@@ -22,7 +22,7 @@ include lib_raft_remade
 include lib_caves
 new
 # (nature and the life under water: as on Raft's island itself - Randomize existing measures them)
-randomize Utopia like Seed=7108 Radius=55 Height=22 Cliffs=0.25 BeachWidth=0.5 Hostiles=0 Friendly=0 SeaLife=0.3 Trees=0.4 Bushes=0.5 Rocks=0.75 Harvest=0.7 Water=0.5
+randomize Utopia like Seed=7108 Radius=55 Height=22 Cliffs=0.25 BeachWidth=0.5 Hostiles=0 Friendly=0 SeaLife=3 Trees=0.4 Bushes=0.5 Rocks=0.75 Harvest=0.7 Water=0.5
 # (U 11-01: REACH - Randomize's drowned tower east of the island had a roofed ledge 1.8 m under the water: a swimmer got
 # onto it and not off - taken out)
 clear at 115 53 r=8 all only=UT_Set_Tower

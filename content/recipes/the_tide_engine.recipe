@@ -26,7 +26,7 @@ new
 # (nature: desert rock at Raft's density - cacti and dry grass, a few rocks; three reefs round the ring)
 gen Trees=0.5 Bushes=0.8 Rocks=0.6 Harvest=0.25 BeachThings=0.3
 gen Seed=9701 Radius=110 Height=6 Roughness=0.3 Peaks=1 Shape=0 Style=2 PeakShape=0.3 Cliffs=0.4 BeachWidth=0.6
-gen Water=0.5 SeaRocks=0.4 SeaFinds=0.2 Sunken=0.3 Hostiles=0 Friendly=0.1 SeaLife=0.3
+gen Water=0.5 SeaRocks=0.4 SeaFinds=0.2 Sunken=0.3 Hostiles=0 Friendly=0.1 SeaLife=3
 generate
 
 # --- Terrain: the ring at 5 m, the well (the heart) at 2 m with a ramp down from the south rim, the ring's top in the

@@ -26,7 +26,7 @@ include lib_caves
 new
 gen Trees=0 Bushes=0 Rocks=0.35 Harvest=0 BeachThings=0
 gen Seed=9531 Radius=82 Height=8 Roughness=0.4 Peaks=1 Shape=0 Style=0 BeachWidth=0.1 Cliffs=0.6 PeakShape=0.5
-gen Water=0.5 SeaRocks=0.4 SeaFinds=0.3 Sunken=0.3 Hostiles=0 Friendly=0 SeaLife=0.3
+gen Water=0.5 SeaRocks=0.4 SeaFinds=0.3 Sunken=0.3 Hostiles=0 Friendly=0 SeaLife=3
 generate
 elevation -25
 

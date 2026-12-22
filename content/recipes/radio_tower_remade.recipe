@@ -19,7 +19,7 @@ include lib_areas
 include lib_raft_remade
 new
 # (nature and the life under water: as on Raft's island itself - Randomize existing measures them)
-gen Friendly=0 SeaLife=0.3
+gen Friendly=0 SeaLife=3
 # (harvestables at Like Raft: "like" Raft's Radar island scaled its handful of plants on its tiny land up to the slider's
 # top - 62 pineapples, 19 sand piles and 16 berry bushes on 3500 m2, twelve times Raft's - the review, 2026-10-03)
 randomize Radar like Seed=7101 Radius=34 Height=28 Cliffs=0.6 Peaks=1 PeakShape=0.7 Hostiles=0 Harvest=0.24

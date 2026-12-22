@@ -20,7 +20,7 @@ include lib_areas
 include lib_raft_remade
 new
 # (nature and the life under water: as on Raft's island itself - Randomize existing measures them)
-randomize Tangaroa like Seed=7105 Radius=52 Height=16 Cliffs=0.1 BeachWidth=0.6 Hostiles=0 Friendly=0 SeaLife=0.3 Trees=0.35 Bushes=0.35 Rocks=0.55 SeaRocks=0.6 SeaFinds=0.8
+randomize Tangaroa like Seed=7105 Radius=52 Height=16 Cliffs=0.1 BeachWidth=0.6 Hostiles=0 Friendly=0 SeaLife=3 Trees=0.35 Bushes=0.35 Rocks=0.55 SeaRocks=0.6 SeaFinds=0.8
 # --- Terrain: the square on the hilltop (12.5 m), the harbour front along the east shore (2.2 m), the road between them
 brush flatten from -6 2 to -6 12 r=13 s=20 frames=60 h=12.5
 brush flatten from -5 20 to -5 24.5 r=6.5 s=20 frames=50 h=12.4

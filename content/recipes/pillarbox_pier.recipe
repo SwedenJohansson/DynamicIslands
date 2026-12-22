@@ -19,7 +19,7 @@ new
 # (nature: a low sand island with palms, Like Raft's tropical islets)
 gen Trees=0.22 Bushes=0.3 Rocks=0.15 Harvest=0.25 BeachThings=0.4
 gen Seed=4201 Radius=85 Height=5 Roughness=0.3 Peaks=1 Shape=0 Style=0 PeakShape=0.6 Cliffs=0 BeachWidth=0.7
-gen Water=0.6 SeaRocks=0.25 SeaFinds=0.15 Sunken=0.15 Hostiles=0 Friendly=0 SeaLife=0.4
+gen Water=0.6 SeaRocks=0.25 SeaFinds=0.15 Sunken=0.15 Hostiles=0 Friendly=0 SeaLife=3
 generate
 push at 0 -39
 

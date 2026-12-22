@@ -24,7 +24,7 @@ include lib_frozen
 new
 gen Trees=0 Bushes=0.05 Rocks=0.3 Harvest=0.05 BeachThings=0.15
 gen Seed=12901 Radius=100 Height=12 Roughness=0.4 Peaks=2 Shape=0 Style=1 BeachWidth=0.25 Cliffs=0.6 PeakShape=0.5
-gen Water=0.5 SeaRocks=0.3 SeaFinds=0.3 Sunken=0.2 Hostiles=0 Friendly=0 SeaLife=0.3
+gen Water=0.5 SeaRocks=0.3 SeaFinds=0.3 Sunken=0.2 Hostiles=0 Friendly=0 SeaLife=3
 generate
 push at 0 -22
 

@@ -22,7 +22,7 @@ new
 # (nature and the life under water as on Raft's island itself: its counts - 81 trees, 23 bushes, 53 rocks and 42
 # harvestables on its 5744 m2 of land; Randomize existing's own sliders gave 17, 13, 16 and 2 on this steeper ridge,
 # the review 2026-10-03. The sliders go with randomize - a gen line before it doesn't count)
-randomize Vasagatan Seed=7102 Hostiles=0 Friendly=0 SeaLife=0.3 Trees=0.3 Bushes=0.12 Rocks=0.4 Harvest=0.47
+randomize Vasagatan Seed=7102 Hostiles=0 Friendly=0 SeaLife=3 Trees=0.3 Bushes=0.12 Rocks=0.4 Harvest=0.47
 
 # --- Terrain: a sandbar raised at the lagoon's reef edge (1.1 m), a ledge on the bay's floor below it (13 m down), the
 # camp's ground levelled on the west arm's dune shoulder (4 m) ---------------------------------------------------------

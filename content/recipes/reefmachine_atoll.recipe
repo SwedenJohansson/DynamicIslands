@@ -21,7 +21,7 @@ new
 # (nature 10-24: hills and Raft-like trees over the whole island - the coordinator's check after the resize)
 gen Trees=0.4 Bushes=0.38 Rocks=0.55 Harvest=0.25 BeachThings=0.45
 gen Seed=14021 Radius=85 Height=12 Roughness=0.25 Peaks=3 Shape=0 Style=0 PeakShape=0.3 Cliffs=0.2 BeachWidth=0.9
-gen Water=0.6 SeaRocks=0.5 SeaFinds=0.4 Sunken=0.4 Hostiles=0 Friendly=0.1 SeaLife=0.5
+gen Water=0.6 SeaRocks=0.5 SeaFinds=0.4 Sunken=0.4 Hostiles=0 Friendly=0.1 SeaLife=4
 generate
 
 # --- Terrain: the lagoon cut into the middle; the north landing, the valve bank, the cage islet --------------------------

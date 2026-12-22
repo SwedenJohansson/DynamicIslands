@@ -19,7 +19,7 @@ new
 # (nature: volcanic - few trees, scrub on the ash, black beaches; as Raft 2's volcanic islands have it)
 gen Trees=0.2 Bushes=0.3 Rocks=0.5 Harvest=0.25 BeachThings=0.3
 gen Seed=9007 Radius=45 Height=30 Roughness=0.4 Peaks=1 Shape=0 Style=4 BeachWidth=0.4 Cliffs=0.5 PeakShape=0.55
-gen Water=0.5 SeaRocks=0.5 SeaFinds=0.25 Sunken=0.4 Hostiles=0 Friendly=0.2 SeaLife=0.3
+gen Water=0.5 SeaRocks=0.5 SeaFinds=0.25 Sunken=0.4 Hostiles=0 Friendly=0.2 SeaLife=3
 generate
 
 # --- Terrain: the hangar dug into the west plateau (7.5 m) from its bluff over the sea; the crater on the cone's top -----

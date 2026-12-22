@@ -12,7 +12,7 @@ include lib_verdance
 new
 gen Trees=0.12 Bushes=0.2 Rocks=0.45 Harvest=0.15 BeachThings=0.35
 gen Seed=15104 Radius=30 Height=5 Roughness=0.35 Peaks=1 Shape=0.35 Style=2 PeakShape=0.4 Cliffs=0.15 BeachWidth=0.6
-gen Water=0.5 SeaRocks=0.3 SeaFinds=0.3 Sunken=0.2 Hostiles=0 Friendly=0 SeaLife=0.3
+gen Water=0.5 SeaRocks=0.3 SeaFinds=0.3 Sunken=0.2 Hostiles=0 Friendly=0 SeaLife=3
 generate
 
 # --- Terrain: the skid, the shelter pad, the den rocks, the beach ------------------------------------------------

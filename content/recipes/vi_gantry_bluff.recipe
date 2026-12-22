@@ -9,7 +9,7 @@ include lib_sea
 new
 gen Trees=0.1 Bushes=0.18 Rocks=0.55 Harvest=0.08 BeachThings=0.25
 gen Seed=15108 Radius=28 Height=12 Roughness=0.5 Peaks=1 Shape=0.4 Style=0 PeakShape=0.7 Cliffs=0.6 BeachWidth=0.35
-gen Water=0.5 SeaRocks=0.5 SeaFinds=0.3 Sunken=0.3 Hostiles=0 Friendly=0 SeaLife=0.3
+gen Water=0.5 SeaRocks=0.5 SeaFinds=0.3 Sunken=0.3 Hostiles=0 Friendly=0 SeaLife=3
 generate
 
 # --- Terrain: the top, the ramp, the beach -------------------------------------------------------------------------

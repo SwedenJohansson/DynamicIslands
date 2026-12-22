@@ -16,7 +16,7 @@ include lib_deep14
 new
 gen Trees=0 Bushes=0.1 Rocks=0.1 Harvest=0.1 BeachThings=0.5
 gen Seed=14221 Radius=48 Height=3 Roughness=0.25 Peaks=2 Shape=1 Style=0 PeakShape=0.3 Cliffs=0 BeachWidth=2
-gen Water=0.5 SeaRocks=0.2 SeaFinds=0.3 Sunken=0.2 Hostiles=0 Friendly=0 SeaLife=0.3
+gen Water=0.5 SeaRocks=0.2 SeaFinds=0.3 Sunken=0.2 Hostiles=0 Friendly=0 SeaLife=3
 generate
 
 # --- Terrain: the sand bar ----------------------------------------------------------------------------------------------

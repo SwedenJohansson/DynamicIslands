@@ -19,7 +19,7 @@ new
 # (nature 10-24: hills and Raft-like trees over the whole island - the coordinator's check after the resize)
 gen Trees=0.4 Bushes=0.4 Rocks=0.55 Harvest=0.35 BeachThings=0.3
 gen Seed=14061 Radius=90 Height=18 Roughness=0.4 Peaks=3 Shape=0 Style=0 PeakShape=0.6 Cliffs=0.7 BeachWidth=0.5
-gen Water=0.5 SeaRocks=0.4 SeaFinds=0.3 Sunken=0.3 Hostiles=0 Friendly=0.2 SeaLife=0.35
+gen Water=0.5 SeaRocks=0.4 SeaFinds=0.3 Sunken=0.3 Hostiles=0 Friendly=0.2 SeaLife=3
 generate
 
 # --- Terrain: the hollow with the camp, three rock tops with the masts, the paths between -------------------------------

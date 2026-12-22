@@ -18,7 +18,7 @@ include lib_features
 new
 gen Trees=0 Bushes=0.1 Rocks=0.45 Harvest=0.1 BeachThings=0.15
 gen Seed=12101 Radius=80 Height=8 Roughness=0.5 Peaks=1 Shape=0 Style=1 BeachWidth=0.15 Cliffs=0.75 PeakShape=0.6
-gen Water=0.5 SeaRocks=0.4 SeaFinds=0.3 Sunken=0.2 Hostiles=0 Friendly=0 SeaLife=0.3
+gen Water=0.5 SeaRocks=0.4 SeaFinds=0.3 Sunken=0.2 Hostiles=0 Friendly=0 SeaLife=3
 generate
 
 # --- Terrain: the shelf at 2.5 m, a path up the stack's east side, its top at 9 m -----------------------------------

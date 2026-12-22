@@ -15,7 +15,7 @@ new
 # that in the wild west and south of the mesa, where the town and the terraces were cleared out of it - CIIslandDensity)
 gen Trees=0.28 Bushes=0.6 Rocks=0.5 Harvest=0.05 BeachThings=0.3
 gen Seed=8110 Radius=110 Height=35 Roughness=0.35 Shape=4 Style=3 Cliffs=0.6
-gen Water=0.5 SeaRocks=0.5 SeaFinds=0.5 Sunken=0.4 Hostiles=0 Friendly=0.2 SeaLife=0.3
+gen Water=0.5 SeaRocks=0.5 SeaFinds=0.5 Sunken=0.4 Hostiles=0 Friendly=0.2 SeaLife=3
 generate
 
 # --- Terrain: the harbour basin dredged in front of the lower town (2.5 m down, where the quay's posts stand); the farm

@@ -19,7 +19,7 @@ new
 # (nature: tropical, Like Raft - palms and jungle on the peaks as on Raft's own tropical islands, CIGenLikeRaft)
 gen Trees=0.28 Bushes=0.28 Rocks=0.43 Harvest=0.24 BeachThings=0.3
 gen Seed=9001 Radius=45 Height=24 Roughness=0.45 Peaks=2 Shape=7 Style=0 BeachWidth=0.5 Cliffs=0.35 PeakShape=0.45 Bays=0.4
-gen Water=0.5 SeaRocks=0.5 SeaFinds=0.5 Sunken=0.4 Hostiles=0 Friendly=0.2 SeaLife=0.3
+gen Water=0.5 SeaRocks=0.5 SeaFinds=0.5 Sunken=0.4 Hostiles=0 Friendly=0.2 SeaLife=3
 generate
 
 # --- Terrain: the camp's pad on the cove's beach (1.8 m), the cook's glade west of it (4 m), the stones' pad on the saddle

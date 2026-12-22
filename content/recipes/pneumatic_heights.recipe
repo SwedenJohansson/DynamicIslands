@@ -22,7 +22,7 @@ new
 # (nature: a steep green hill, Like Raft's hill islands)
 gen Trees=0.28 Bushes=0.3 Rocks=0.35 Harvest=0.25 BeachThings=0.12
 gen Seed=4401 Radius=88 Height=20 Roughness=0.5 Peaks=1 Shape=0 Style=0 PeakShape=0.5 Cliffs=0.3 BeachWidth=0.35
-gen Water=0.5 SeaRocks=0.35 SeaFinds=0.15 Sunken=0.2 Hostiles=0 Friendly=0 SeaLife=0.3
+gen Water=0.5 SeaRocks=0.35 SeaFinds=0.15 Sunken=0.2 Hostiles=0 Friendly=0 SeaLife=3
 generate
 push at 0 -24
 

@@ -19,7 +19,7 @@ new
 gen Trees=0.2 Bushes=0.3 Rocks=0.95 Harvest=0.4 BeachThings=0.5
 gen Seed=8622 Radius=50 Height=14 Roughness=0.5 Peaks=2 Shape=0 Style=0 BeachWidth=0.3 Cliffs=0.7 PeakShape=0.6
 gen SeaFloor=0 Shelf=0.4 Seabed=1
-gen Water=0.4 SeaRocks=0.6 SeaFinds=0.3 Sunken=0.3 Hostiles=0 Friendly=0.2 SeaLife=0.2
+gen Water=0.4 SeaRocks=0.6 SeaFinds=0.3 Sunken=0.3 Hostiles=0 Friendly=0.2 SeaLife=2
 generate
 
 # ===== Terrain: the island to bare rock, the pit, the track and the yard, the office and powder benches, the rim pad ====

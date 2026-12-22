@@ -24,7 +24,7 @@ new
 # (nature: a bare concrete shelf - Raft-like, bushes low: Trees 0.06, Bushes 0.15, Rocks 0.35)
 gen Trees=0.06 Bushes=0.15 Rocks=0.35 Harvest=0.12 BeachThings=0.35
 gen Seed=1201 Radius=85 Height=7 Roughness=0.25 Peaks=1 Shape=0 Style=0 PeakShape=0.3 Cliffs=0.05 BeachWidth=0.6
-gen Water=0.5 SeaRocks=0.45 SeaFinds=0.5 Sunken=0.3 Hostiles=0 Friendly=0.1 SeaLife=0.3
+gen Water=0.5 SeaRocks=0.45 SeaFinds=0.5 Sunken=0.3 Hostiles=0 Friendly=0.1 SeaLife=3
 generate
 
 # --- Terrain: the yard levelled at 3 m, the slipway smoothed down to the south beach --------------------------------

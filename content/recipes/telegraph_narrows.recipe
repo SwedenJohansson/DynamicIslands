@@ -22,7 +22,7 @@ new
 # (nature: rocky headlands, Like Raft's rock islands)
 gen Trees=0.15 Bushes=0.25 Rocks=0.5 Harvest=0.15 BeachThings=0.25
 gen Seed=4601 Radius=90 Height=12 Roughness=0.55 Peaks=1 Shape=0 Style=4 PeakShape=0.4 Cliffs=0.5 BeachWidth=0.25
-gen Water=0.5 SeaRocks=0.4 SeaFinds=0.15 Sunken=0.2 Hostiles=0 Friendly=0 SeaLife=0.3
+gen Water=0.5 SeaRocks=0.4 SeaFinds=0.15 Sunken=0.2 Hostiles=0 Friendly=0 SeaLife=3
 generate
 
 # --- Terrain: the strait cut north-south through the middle, the headlands, the six stacks in it ---------------------

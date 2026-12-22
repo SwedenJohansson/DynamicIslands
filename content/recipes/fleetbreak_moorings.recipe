@@ -22,7 +22,7 @@ include lib_features
 new
 gen Trees=0.3 Bushes=0.3 Rocks=0.43 Harvest=0.3 BeachThings=0.25
 gen Seed=13301 Radius=85 Height=8 Roughness=0.3 Peaks=1 Shape=0 Style=0 PeakShape=0.2 Cliffs=0.6 BeachWidth=0.3
-gen Water=0.5 SeaRocks=0.2 SeaFinds=0.4 Sunken=0.3 Hostiles=0 Friendly=0.2 SeaLife=0.4
+gen Water=0.5 SeaRocks=0.2 SeaFinds=0.4 Sunken=0.3 Hostiles=0 Friendly=0.2 SeaLife=3
 generate
 push at 0 -49
 

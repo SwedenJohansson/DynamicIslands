@@ -24,7 +24,7 @@ new
 gen Trees=0 Bushes=0 Rocks=0.35 Harvest=0 BeachThings=0
 gen Seed=1208 Radius=85 Height=8 Roughness=0.35 Peaks=1 Shape=0 Style=0 BeachWidth=0.1 Cliffs=0.2 PeakShape=0.3
 gen SeaFloor=0 Shelf=0.5 Seabed=2
-gen Water=0.5 SeaRocks=0.4 SeaFinds=0.5 Sunken=0.6 Hostiles=0 Friendly=0 SeaLife=0.4
+gen Water=0.5 SeaRocks=0.4 SeaFinds=0.5 Sunken=0.6 Hostiles=0 Friendly=0 SeaLife=3
 generate
 elevation -34
 

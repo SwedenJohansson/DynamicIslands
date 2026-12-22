@@ -25,7 +25,7 @@ include lib_areas
 new
 gen Trees=0.2 Bushes=0.15 Rocks=0.25 Harvest=0.15 BeachThings=0.2
 gen Seed=12401 Radius=85 Height=5 Roughness=0.35 Peaks=2 Shape=0 Style=1 BeachWidth=0.35 Cliffs=0.2 PeakShape=0.4
-gen Water=0.5 SeaRocks=0.3 SeaFinds=0.3 Sunken=0.2 Hostiles=0 Friendly=0 SeaLife=0.3
+gen Water=0.5 SeaRocks=0.3 SeaFinds=0.3 Sunken=0.2 Hostiles=0 Friendly=0 SeaLife=3
 generate
 push at -9.2 -23
 

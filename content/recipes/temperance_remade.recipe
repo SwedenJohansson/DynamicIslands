@@ -21,7 +21,7 @@ include lib_raft_remade
 include lib_caves
 new
 # (nature and the life under water: as on Raft's island itself - Randomize existing measures them)
-randomize Temperance like Seed=7107 Radius=62 Height=32 Cliffs=0.2 BeachWidth=0.5 Hostiles=0 Friendly=0 SeaLife=0.3
+randomize Temperance like Seed=7107 Radius=62 Height=32 Cliffs=0.2 BeachWidth=0.5 Hostiles=0 Friendly=0 SeaLife=3
 
 # --- Terrain: the village's flats (4 m), the station's terrace (9 m), the road between them, the telescope's terrace
 # (18 m) cut into the peak and the path up to it -------------------------------------------------------------------

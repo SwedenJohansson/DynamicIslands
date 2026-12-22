@@ -18,7 +18,7 @@ new
 gen Trees=0.35 Bushes=0.3 Rocks=0.4 Harvest=0.28 BeachThings=0.3
 gen Seed=7411 Radius=48 Height=10 Roughness=0.35 Peaks=1 Shape=0 Style=3 BeachWidth=0.5 Cliffs=0.3 PeakShape=0.4
 gen SeaFloor=0 Shelf=0.5 Seabed=2
-gen Water=0.5 SeaRocks=0.4 SeaFinds=0.3 Sunken=0.4 Hostiles=0 Friendly=0.2 SeaLife=0.2
+gen Water=0.5 SeaRocks=0.4 SeaFinds=0.3 Sunken=0.4 Hostiles=0 Friendly=0.2 SeaLife=2
 generate
 
 # ===== Terrain: the clearing; the path down to the jetty's root; the cave rock's ground and its passage to the north beach =
