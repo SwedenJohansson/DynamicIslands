@@ -870,6 +870,7 @@ call lg_box x=0 y=6.175 z=0 w=0.9 h=0.15 d=0.9 al=iron
 call lg_box x=0 y=6.325 z=0 w=0.8 h=0.15 d=0.8 al=snowcap
 place Block_Ladder_Tier3 dp at 0 -1.52 y=0 yaw=0
 place Block_Ladder_Tier3 dp at 0 -1.52 y=2.2 yaw=0
+call lg_box x=0 y=2.2 z=-1.31 w=1.4 h=4.4 d=0.1 al=woodl
 place Block_Ladder_Tier3 ladlie at -2.2 -1.4 y=0.14 yaw=0 rot=84,20,0
 call lg_box x=-1.725 y=0.14 z=-0.85 w=1.45 h=0.24 d=0.5 al=ladlie
 pop
@@ -1021,9 +1022,9 @@ call lg_ch_D x=1.206 y=0 z=0 c=0.06 d=0.06 al=white
 call lg_ch_A x=1.494 y=0 z=0 c=0.06 d=0.06 al=white
 call lg_ch_Y x=1.782 y=0 z=0 c=0.06 d=0.06 al=white
 pop
-call lg_box x=-2.1 y=0.58 z=1.75 w=3 h=0.92 d=0.5 al=woodd
-call lg_box x=-2.1 y=1.08 z=1.75 w=3.2 h=0.08 d=0.7 al=counter
-place Note_Paper roomservice at -2.9 1.7 y=1.13 yaw=0
+call lg_box x=-1.8 y=0.58 z=1.75 w=2.4 h=0.92 d=0.5 al=woodd
+call lg_box x=-1.8 y=1.08 z=1.75 w=2.6 h=0.08 d=0.7 al=counter
+place Note_Paper roomservice at -2.75 1.7 y=1.13 yaw=0
 call lg_box x=-2.1 y=1.26 z=1.7 w=0.2 h=0.28 d=0.2 al=glassb
 call lg_box x=-1.4 y=1.26 z=1.7 w=0.2 h=0.28 d=0.2 al=glasss
 place Placeable_Juicer - at -1 2.8 y=0.12 yaw=270 sit
@@ -1194,10 +1195,10 @@ prop push1 zone.radius=2.4
 prop push1 zone.push=-1,0,0,9
 prop push1 obj.name=nopush
 prop push1 beh.hidden=1
-place Zone_Trigger drainsay at 19.6 -34 y=5 yaw=0
+place Zone_Trigger drainsay at 21.5 -33.8 y=5 yaw=0
 prop drainsay obj.name=drainsay
 prop drainsay zone.id=drainsay
-prop drainsay zone.radius=2.0
+prop drainsay zone.radius=2.4
 prop drainsay if.enter=state|nihand|shown
 prop drainsay on.enter=message||A stone pipe, tall enough to stand in, smooth with ice. Somewhere far inside, water drips on to something hollow.
 pop
@@ -1227,10 +1228,8 @@ place Block_Ladder_Tier3 shaftladder at 30 21.15 y=13.73 yaw=0
 place Block_Ladder_Tier3 shaftladder at 30 21.15 y=16.15 yaw=0
 place Block_Ladder_Tier3 shaftladder at 30 21.15 y=18.57 yaw=0
 place Block_Ladder_Tier3 shaftladder at 30 21.15 y=20.99 yaw=0
-call lg_box x=29.300 y=8.800 z=21.260 w=0.12 h=9.600 d=0.12 al=beam
-call lg_box x=29.300 y=18.400 z=21.260 w=0.12 h=9.600 d=0.12 al=beam
-call lg_box x=30.700 y=8.800 z=21.260 w=0.12 h=9.600 d=0.12 al=beam
-call lg_box x=30.700 y=18.400 z=21.260 w=0.12 h=9.600 d=0.12 al=beam
+call lg_box x=30.000 y=8.500 z=21.260 w=1.6 h=9.000 d=0.12 al=beam
+call lg_box x=30.000 y=17.500 z=21.260 w=1.6 h=9.000 d=0.12 al=beam
 place Zone_Trigger cavesay at 30 9 y=5 yaw=0
 prop cavesay obj.name=cavesay
 prop cavesay zone.id=icecave
@@ -1269,28 +1268,25 @@ prop icesound sound.volume=0.6
 pop
 # --- the glass dome --------------------------------------------------------------------------------------------------------
 push at 30 22 h=22
-call lg_box x=-4.35 y=-0.14 z=0 w=5.3 h=0.52 d=14 al=woodl
-call lg_box x=4.35 y=-0.14 z=0 w=5.3 h=0.52 d=14 al=woodl
-call lg_box x=0 y=-0.14 z=-5.35 w=3.4 h=0.52 d=3.3 al=woodl
-call lg_box x=0 y=-0.14 z=3.325 w=3.4 h=0.52 d=7.35 al=woodl
-call lg_box x=-1.75 y=0.21 z=-2.025 w=0.1 h=0.18 d=3.55 al=beam
-call lg_box x=1.75 y=0.21 z=-2.025 w=0.1 h=0.18 d=3.55 al=beam
-call lg_box x=0 y=0.21 z=-3.75 w=3.6 h=0.18 d=0.1 al=beam
-call lg_box x=0 y=0.62 z=-3.8 w=3.68 h=0.08 d=0.08 al=white
-call lg_box x=0 y=1.12 z=-3.8 w=3.68 h=0.08 d=0.08 al=white
-call lg_box x=-1.8 y=0.63 z=-3.8 w=0.1 h=1.06 d=0.1 al=white
-call lg_box x=0 y=0.63 z=-3.8 w=0.1 h=1.06 d=0.1 al=white
-call lg_box x=1.8 y=0.63 z=-3.8 w=0.1 h=1.06 d=0.1 al=white
-call lg_box x=-1.8 y=0.62 z=-2.05 w=0.08 h=0.08 d=3.58 al=white
-call lg_box x=-1.8 y=1.12 z=-2.05 w=0.08 h=0.08 d=3.58 al=white
-call lg_box x=-1.8 y=0.63 z=-3.8 w=0.1 h=1.06 d=0.1 al=white
-call lg_box x=-1.8 y=0.63 z=-2.05 w=0.1 h=1.06 d=0.1 al=white
-call lg_box x=-1.8 y=0.63 z=-0.3 w=0.1 h=1.06 d=0.1 al=white
-call lg_box x=1.8 y=0.62 z=-2.05 w=0.08 h=0.08 d=3.58 al=white
-call lg_box x=1.8 y=1.12 z=-2.05 w=0.08 h=0.08 d=3.58 al=white
-call lg_box x=1.8 y=0.63 z=-3.8 w=0.1 h=1.06 d=0.1 al=white
-call lg_box x=1.8 y=0.63 z=-2.05 w=0.1 h=1.06 d=0.1 al=white
-call lg_box x=1.8 y=0.63 z=-0.3 w=0.1 h=1.06 d=0.1 al=white
+call lg_box x=-4 y=-0.14 z=0 w=6 h=0.52 d=14 al=woodl
+call lg_box x=4 y=-0.14 z=0 w=6 h=0.52 d=14 al=woodl
+call lg_box x=0 y=-0.14 z=-4.65 w=2 h=0.52 d=4.7 al=woodl
+call lg_box x=0 y=-0.14 z=3.325 w=2 h=0.52 d=7.35 al=woodl
+call lg_box x=-1.05 y=0.21 z=-1.325 w=0.1 h=0.18 d=2.15 al=beam
+call lg_box x=1.05 y=0.21 z=-1.325 w=0.1 h=0.18 d=2.15 al=beam
+call lg_box x=0 y=0.21 z=-2.35 w=2.2 h=0.18 d=0.1 al=beam
+call lg_box x=0 y=0.62 z=-2.4 w=2.28 h=0.08 d=0.08 al=white
+call lg_box x=0 y=1.12 z=-2.4 w=2.28 h=0.08 d=0.08 al=white
+call lg_box x=-1.1 y=0.63 z=-2.4 w=0.1 h=1.06 d=0.1 al=white
+call lg_box x=1.1 y=0.63 z=-2.4 w=0.1 h=1.06 d=0.1 al=white
+call lg_box x=-1.1 y=0.62 z=-1.35 w=0.08 h=0.08 d=2.18 al=white
+call lg_box x=-1.1 y=1.12 z=-1.35 w=0.08 h=0.08 d=2.18 al=white
+call lg_box x=-1.1 y=0.63 z=-2.4 w=0.1 h=1.06 d=0.1 al=white
+call lg_box x=-1.1 y=0.63 z=-0.3 w=0.1 h=1.06 d=0.1 al=white
+call lg_box x=1.1 y=0.62 z=-1.35 w=0.08 h=0.08 d=2.18 al=white
+call lg_box x=1.1 y=1.12 z=-1.35 w=0.08 h=0.08 d=2.18 al=white
+call lg_box x=1.1 y=0.63 z=-2.4 w=0.1 h=1.06 d=0.1 al=white
+call lg_box x=1.1 y=0.63 z=-0.3 w=0.1 h=1.06 d=0.1 al=white
 call lg_box x=0 y=1.5 z=10.1 w=5.413 h=3 d=.08 al=glass yaw=0
 call lg_box x=0 y=0 z=10.1 w=5.613 h=.5 d=.4 al=stonebase yaw=0
 call lg_box x=2.71 y=1.5 z=10.1 w=.2 h=.2 d=3.107 al=white yaw=15 tilt=86.052
@@ -1934,12 +1930,13 @@ prop od4 islander.pose=stand
 prop od4 beh.hidden=1
 prop od4 talk.text="This loaf is FROM YESTERDAY," says Oddny, and holds it up like a prize. "Feel it! It is a little hard! I have never had a loaf from yesterday before!"\n---\n"Take one with you. And there is a machine beside the hotel that takes those tokens, if you want something that is not bread."\n> Good morning, Oddny
 # item rocks
-clear at 27 -64 r=3.5 all only=^TP_(BigRock|SmallRock|PineTree)
-clear at 63 28 r=3.5 all only=^TP_(BigRock|SmallRock|PineTree)
-clear at 47 56 r=3.5 all only=^TP_(BigRock|SmallRock|PineTree)
-clear at -48 8 r=3.5 all only=^TP_(BigRock|SmallRock|PineTree)
-clear at 38 -60 r=4.5 all only=^TP_(BigRock|SmallRock|PineTree)
-clear at 78 8 r=4 all only=^TP_(BigRock|SmallRock|PineTree)
+clear at 27 -64 r=3.5 all body only=^TP_(BigRock|SmallRock|PineTree)
+clear at 66 24.5 r=3.5 all body only=^TP_(BigRock|SmallRock|PineTree)
+clear at 37 52.2 r=3.5 all body only=^TP_(BigRock|SmallRock|PineTree)
+clear at 47 56 r=3.5 all body only=^TP_(BigRock|SmallRock|PineTree)
+clear at -48 8 r=3.5 all body only=^TP_(BigRock|SmallRock|PineTree)
+clear at 38 -60 r=4.5 all body only=^TP_(BigRock|SmallRock|PineTree)
+clear at 78 8 r=4 all body only=^TP_(BigRock|SmallRock|PineTree)
 # --- round the island: the lookout, the lake, the llamas, the bear, the nest -----------------------------------------------
 place TP_Telescope - at 78 8 ground yaw=60 sit
 place Note_Sign looknote at 74.6 4.4 ground yaw=250 sit
@@ -2034,7 +2031,7 @@ prop rc5 note.title=Crate of odds and ends
 place Loot_Crate rc6 at 56 -30 ground yaw=222 sit
 loot rc6 Raw_Potato*3;Raw_Beet*3;Berries_Red*4;CaveMushroom*3;Cooked_Potato*2 pick=3
 prop rc6 note.title=Crate of food
-place Loot_Crate rc7 at 63 28 ground yaw=259 sit
+place Loot_Crate rc7 at 66 24.5 ground yaw=259 sit
 loot rc7 Battery*1;Hinge*2;Bolt*2;HealingSalve*2;Arrow_Metal*8;CircuitBoard*1 pick=3
 prop rc7 note.title=Crate of tools
 place Loot_Crate rc8 at 16 60 ground yaw=296 sit
@@ -2046,7 +2043,7 @@ prop rc9 note.title=Crate of food
 place Loot_Crate rc10 at -70 4 ground yaw=370 sit
 loot rc10 Plank*6;Rope*4;Nail*6;Scrap*4;Plastic*6;Glass*2;Wool*2 pick=3
 prop rc10 note.title=Crate of odds and ends
-place Loot_Crate rc11 at 31 45 ground yaw=407 sit
+place Loot_Crate rc11 at 37 52.2 ground yaw=407 sit
 loot rc11 Battery*1;Hinge*2;Bolt*2;HealingSalve*2;Arrow_Metal*8;CircuitBoard*1 pick=3
 prop rc11 note.title=Crate of tools
 place Loot_Crate rc12 at 47 56 ground yaw=444 sit
@@ -2114,7 +2111,7 @@ prop treasure84 treasure.loot=TitaniumOre*2
 call dirt x=-28 z=-90 r=5 n=3 seed=8500
 call dirt x=66 z=-10 r=5 n=3 seed=8520
 call dirt x=-30 z=52 r=5 n=3 seed=8540
-call cagecache x=-84 z=-36 yaw=120 alias=icecage sig=icecage8 chest=icecagechest items=TitaniumOre*2;TradeToken*2;Battery*1 title="Chest in the ice house" kx=62 kz=14 kr=16 seed=8820 free=1 keychest=icecutters keytitle="Ice cutter's tool chest" keyitems=Rope*2
+call cagecache x=-84 z=-36 yaw=120 alias=icecage sig=icecage8 chest=icecagechest items=TitaniumOre*2;TradeToken*2;Battery*1 title="Chest in the ice house" kx=74 kz=10 kr=2 seed=8820 free=1 keychest=icecutters keytitle="Ice cutter's tool chest" keyitems=Rope*2
 call shallows x=0 z=0 r=150 deep=11 n=4 seed=8700
 scatter "Pickup_Landmark_SilverAlgae" 5 at 0 0 r=148 seed=8790 wet deep=11 free=1.5
 scatter Loot_SunkenBarrel 5 at 0 0 r=148 seed=8800 wet deep=12 free=1 as=seabarrel
