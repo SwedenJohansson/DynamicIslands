@@ -123,9 +123,9 @@ brush rock at -38 -56 r=19 s=10 frames=30
 posts off
 # --- the drain, the ice cave and the shaft up into the dome; the bear's cave under the upper street ------------------------
 dig 19.5,-34 24,-34 30,-33 37,-24 36,-6 31,8 r=1.9 slope=0 as=drain
-dig 31,6 30,12 30,20 r=3.4 slope=0 as=icecave
+dig 31,6 30,12 30,23 r=3.4 slope=0 as=icecave
 dig 30,14 24,13.5 20.5,13 r=2.6 slope=0 as=poolroom
-dig 30,20 30,0.3,20 shaft r=1.6 as=shaft
+dig 30,20 30,0.3,20 shaft r=2.1 as=shaft
 dig -61,-56 -56,-57 -46,-60 -42,-69 -41.4,-74.5 r=2.1 slope=0 as=bearcave
 dig -46,-60 -44,-62 r=3 slope=0 as=bearden
 caveloot drain dirt=2 mush=2 stone=3 vines=0 titanium=2 chest=pipebox
@@ -381,9 +381,9 @@ pop
 pop
 push at -10 -57 h=4 yaw=270
 call lg_box x=0 y=-0.14 z=0 w=7.3 h=0.52 d=6.7 al=stonebase
-call lg_box x=-2.1 y=1.66 z=-3.2 w=2.8 h=3.08 d=0.25 al=wallplum
-call lg_box x=0 y=2.775 z=-3.2 w=1.4 h=0.85 d=0.25 al=wallplum
-call lg_box x=2.1 y=1.66 z=-3.2 w=2.8 h=3.08 d=0.25 al=wallplum
+call lg_box x=-2.25 y=1.66 z=-3.2 w=2.5 h=3.08 d=0.25 al=wallplum
+call lg_box x=0 y=2.775 z=-3.2 w=2 h=0.85 d=0.25 al=wallplum
+call lg_box x=2.25 y=1.66 z=-3.2 w=2.5 h=3.08 d=0.25 al=wallplum
 call lg_box x=0 y=1.66 z=3.2 w=7 h=3.08 d=0.25 al=wallplum
 call lg_box x=-3.5 y=1.66 z=0 w=0.25 h=3.08 d=6.4 al=wallplum
 call lg_box x=3.5 y=1.66 z=0 w=0.25 h=3.08 d=6.4 al=wallplum
@@ -493,9 +493,9 @@ call lg_box x=2.8 y=2.06 z=3.4 w=4 h=3.88 d=0.25 al=wallgrn
 call lg_box x=-4.8 y=2.06 z=0 w=0.25 h=3.88 d=6.8 al=wallgrn
 call lg_box x=4.8 y=2.06 z=0 w=0.25 h=3.88 d=6.8 al=wallgrn
 call lg_box x=-4.85 y=4.1 z=0 w=0.5 h=0.2 d=7.2 al=snowcap
-call lg_box x=0.9 y=4.1 z=0 w=8.4 h=0.2 d=7.2 al=snowcap
-call lg_box x=-3.95 y=4.1 z=-3.3 w=1.3 h=0.2 d=0.6 al=snowcap
-call lg_box x=-3.95 y=4.1 z=1 w=1.3 h=0.2 d=5.2 al=snowcap
+call lg_box x=1.05 y=4.1 z=0 w=8.1 h=0.2 d=7.2 al=snowcap
+call lg_box x=-3.8 y=4.1 z=-3.3 w=1.6 h=0.2 d=0.6 al=snowcap
+call lg_box x=-3.8 y=4.1 z=1.95 w=1.6 h=0.2 d=3.3 al=snowcap
 place Block_Ladder_Tier3 poladder at -3.95 -1.75 y=0.12 yaw=180
 place Block_Ladder_Tier3 poladder at -3.95 -1.75 y=2.12 yaw=180
 call lg_box x=0 y=4.7 z=-3.5 w=10.08 h=0.08 d=0.08 al=beam
@@ -1215,21 +1215,18 @@ pop
 # --- the ice cave, the hot pool, the ladder up -----------------------------------------------------------------------------
 push at 0 0 h=0
 place TP_IcePillar01 icedeco at 32.6 10 y=3.95 yaw=1010.6 scale=1.0
-place TP_IcePillar02 icedeco at 27.3 16.6 y=3.95 yaw=846.3 scale=1.1
-place TP_IcePillar01 icedeco at 33 18.6 y=3.95 yaw=1023 scale=0.8
-place TP_IcePillar02 icedeco at 27.1 20.4 y=3.95 yaw=840.1 scale=0.9
 place TP_IcePillar02 icedeco at 32.4 14.2 y=3.95 yaw=1004.4 scale=0.8
 place Placeable_Cropplot_Medium - at 32.6 16.2 y=4.05 yaw=90
 place Note_Paper rehearsal at 32.3 16.2 y=4.85 yaw=60
 place Loot_Chest cavebox at 27.6 11 y=4.05 yaw=120 sit
 place Block_Ladder_Tier3 shaftladder at 30 21.15 y=4.05 yaw=0
-place Block_Ladder_Tier3 shaftladder at 30 21.15 y=6.41 yaw=0
-place Block_Ladder_Tier3 shaftladder at 30 21.15 y=8.77 yaw=0
-place Block_Ladder_Tier3 shaftladder at 30 21.15 y=11.13 yaw=0
-place Block_Ladder_Tier3 shaftladder at 30 21.15 y=13.49 yaw=0
-place Block_Ladder_Tier3 shaftladder at 30 21.15 y=15.85 yaw=0
-place Block_Ladder_Tier3 shaftladder at 30 21.15 y=18.21 yaw=0
-place Block_Ladder_Tier3 shaftladder at 30 21.15 y=20.57 yaw=0
+place Block_Ladder_Tier3 shaftladder at 30 21.15 y=6.47 yaw=0
+place Block_Ladder_Tier3 shaftladder at 30 21.15 y=8.89 yaw=0
+place Block_Ladder_Tier3 shaftladder at 30 21.15 y=11.31 yaw=0
+place Block_Ladder_Tier3 shaftladder at 30 21.15 y=13.73 yaw=0
+place Block_Ladder_Tier3 shaftladder at 30 21.15 y=16.15 yaw=0
+place Block_Ladder_Tier3 shaftladder at 30 21.15 y=18.57 yaw=0
+place Block_Ladder_Tier3 shaftladder at 30 21.15 y=20.99 yaw=0
 call lg_box x=29.300 y=8.800 z=21.260 w=0.12 h=9.600 d=0.12 al=beam
 call lg_box x=29.300 y=18.400 z=21.260 w=0.12 h=9.600 d=0.12 al=beam
 call lg_box x=30.700 y=8.800 z=21.260 w=0.12 h=9.600 d=0.12 al=beam
@@ -1936,11 +1933,18 @@ prop od4 islander.character=Elaine
 prop od4 islander.pose=stand
 prop od4 beh.hidden=1
 prop od4 talk.text="This loaf is FROM YESTERDAY," says Oddny, and holds it up like a prize. "Feel it! It is a little hard! I have never had a loaf from yesterday before!"\n---\n"Take one with you. And there is a machine beside the hotel that takes those tokens, if you want something that is not bread."\n> Good morning, Oddny
+# item rocks
+clear at 27 -64 r=3.5 all only=^TP_(BigRock|SmallRock|PineTree)
+clear at 63 28 r=3.5 all only=^TP_(BigRock|SmallRock|PineTree)
+clear at 47 56 r=3.5 all only=^TP_(BigRock|SmallRock|PineTree)
+clear at -48 8 r=3.5 all only=^TP_(BigRock|SmallRock|PineTree)
+clear at 38 -60 r=4.5 all only=^TP_(BigRock|SmallRock|PineTree)
+clear at 78 8 r=4 all only=^TP_(BigRock|SmallRock|PineTree)
 # --- round the island: the lookout, the lake, the llamas, the bear, the nest -----------------------------------------------
 place TP_Telescope - at 78 8 ground yaw=60 sit
 place Note_Sign looknote at 74.6 4.4 ground yaw=250 sit
 push at 0 0 h=0
-place Zone_Trigger lookout at 75.5 8 y=10 yaw=0
+place Zone_Trigger lookout at 75.5 8 y=5.6 yaw=0
 prop lookout obj.name=lookout
 prop lookout zone.id=lookout
 prop lookout zone.radius=4
@@ -2042,7 +2046,7 @@ prop rc9 note.title=Crate of food
 place Loot_Crate rc10 at -70 4 ground yaw=370 sit
 loot rc10 Plank*6;Rope*4;Nail*6;Scrap*4;Plastic*6;Glass*2;Wool*2 pick=3
 prop rc10 note.title=Crate of odds and ends
-place Loot_Crate rc11 at 36.8 41 ground yaw=407 sit
+place Loot_Crate rc11 at 31 45 ground yaw=407 sit
 loot rc11 Battery*1;Hinge*2;Bolt*2;HealingSalve*2;Arrow_Metal*8;CircuitBoard*1 pick=3
 prop rc11 note.title=Crate of tools
 place Loot_Crate rc12 at 47 56 ground yaw=444 sit

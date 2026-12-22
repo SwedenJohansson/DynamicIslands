@@ -757,9 +757,40 @@ namespace DynamicIslands
 			foreach (Collider c in root.GetComponentsInChildren<Collider>(false))
 			{
 				if (c.isTrigger || !c.enabled) continue;
-				if (!any) { b = c.bounds; any = true; } else b.Encapsulate(c.bounds);
+				Bounds cb = c.bounds;
+				// (a terrain: only where it comes up near the sea - Yesterday's Winter's 1000 m terrain made the grid 548x548 cells
+				// of 1.86 m, and every ladder whose nearest cell fell 1.1 m off was "nothing can take hold of it", lg08 12-22)
+				TerrainCollider tc = c as TerrainCollider;
+				if (tc != null && !TerrainLandBounds(tc, out cb)) continue;
+				if (!any) { b = cb; any = true; } else b.Encapsulate(cb);
 			}
 			return any;
+		}
+
+		/// <summary>The part of a terrain that rises above 6 m under the sea, with one sample's margin.</summary>
+		static bool TerrainLandBounds(TerrainCollider tc, out Bounds b)
+		{
+			b = tc.bounds;
+			TerrainData td = tc.terrainData;
+			if (td == null) return true;
+			int r = td.heightmapResolution, st = Mathf.Max(1, r / 512);
+			float[,] h = td.GetHeights(0, 0, r, r);
+			Vector3 sz = td.size, o = tc.transform.position;
+			float dx = sz.x / (r - 1), dz = sz.z / (r - 1);
+			float x0 = float.MaxValue, x1 = float.MinValue, z0 = float.MaxValue, z1 = float.MinValue, y1 = float.MinValue;
+			for (int iz = 0; iz < r; iz += st)
+				for (int ix = 0; ix < r; ix += st)
+				{
+					float y = o.y + h[iz, ix] * sz.y;
+					if (y < RSea - 6f) continue;
+					float x = o.x + ix * dx, z = o.z + iz * dz;
+					if (x < x0) x0 = x; if (x > x1) x1 = x; if (z < z0) z0 = z; if (z > z1) z1 = z; if (y > y1) y1 = y;
+				}
+			if (x1 < x0) return false;
+			float m = st * Mathf.Max(dx, dz);
+			b = new Bounds();
+			b.SetMinMax(new Vector3(x0 - m, tc.bounds.min.y, z0 - m), new Vector3(x1 + m, y1, z1 + m));
+			return true;
 		}
 
 		// ---------------------------------------------------------------- the grid
