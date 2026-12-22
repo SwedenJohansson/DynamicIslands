@@ -5085,4 +5085,6 @@ clear at 36.5 116.6 r=1.2 all only=^Log\b
 clear at 40.2 120.1 r=1.2 all only=^Log\b
 clear at 64.1 -40.3 r=1.2 all only=^Log\b
 clear at -25.8 120.6 r=1.2 all only=^Log\b
+# zipline paths
+clear from 11.0 0.0 to 114.5 0.0 r=0.6 all body only=Tree(?!Log|_Stump)
 save The Final Square

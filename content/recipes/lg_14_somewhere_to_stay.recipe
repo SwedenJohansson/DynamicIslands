@@ -2036,6 +2036,8 @@ step2 open|Parcel from B. Quill|1|Open the parcel on the floor of the sitting ro
 step2 counter|shelf|12|Put the twelve things from the islands on the shelf, each in its own place. The last three are with you already: the queen, the whale and the cup
 quest2 done=It is only a shelf. But if you stand in front of it for a moment you can hear the whole way here.
 quest2 reward=TradeToken*5;Placeable_Figurine_Llama*1
+# 12-22: a half step out of each hollow a player could drop into (CIReachTraps: 1.1-1.5 m steps)
+brush flatten from -2.65 58.35 to -2.65 56.95 r=1.2 s=20 frames=300 h=15.25
 # hanging rocks
 clear at -17.5 45.0 r=1.2 all only=^SmallBoulder2\b
 clear at -7.0 33.9 r=1.2 all only=^SmallBoulder2\b
@@ -2046,4 +2048,8 @@ clear at -9.0 50.7 r=1.2 all only=^Log\b
 clear at 15.9 51.7 r=1.2 all only=^Log\b
 clear at -41.5 -17.9 r=1.2 all only=^Log\b
 clear at 30.4 -1.1 r=1.2 all only=^Log\b
+# zipline paths
+clear from 0.1 4.1 to 1.9 -63.5 r=0.6 all body only=Tree(?!Log|_Stump)
+# edge trees
+clear at -14.9 38.25 r=1.5 all only=Bamboo
 save Somewhere to Stay

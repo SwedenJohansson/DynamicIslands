@@ -1344,14 +1344,14 @@ place VP_CoralDigitate02 lv0 at -17.666 99.629 ground yaw=671 scale=1.85
 place LeafCoral_2 gr0 at -17.784 101.842 ground yaw=732 scale=1.15
 place LeafCoral_2 lv0 at -17.784 101.842 ground yaw=732 scale=1.15
 push at 0 0 h=0
-place CauliCoral gr0 at -19.577 103.154 y=-6 yaw=0 scale=1.1
-place CauliCoral lv0 at -19.577 103.154 y=-6 yaw=0 scale=1.1
-place LeafCoral_1 gr0 at -20.154 103.423 y=-6.35 yaw=80 scale=1.1
-place LeafCoral_1 lv0 at -20.154 103.423 y=-6.35 yaw=80 scale=1.1
-place LeafCoral_2 gr0 at -20.423 102.846 y=-6 yaw=160 scale=1.1
-place LeafCoral_2 lv0 at -20.423 102.846 y=-6 yaw=160 scale=1.1
-place CylinderCoral_1 gr0 at -19.846 102.577 y=-6.35 yaw=240 scale=1.1
-place CylinderCoral_1 lv0 at -19.846 102.577 y=-6.35 yaw=240 scale=1.1
+place CauliCoral gr0 at -19.793 103.075 y=-6.2 yaw=0 scale=1.1
+place CauliCoral lv0 at -19.793 103.075 y=-6.2 yaw=0 scale=1.1
+place LeafCoral_1 gr0 at -20.075 103.207 y=-6.55 yaw=80 scale=1.1
+place LeafCoral_1 lv0 at -20.075 103.207 y=-6.55 yaw=80 scale=1.1
+place LeafCoral_2 gr0 at -20.207 102.925 y=-6.2 yaw=160 scale=1.1
+place LeafCoral_2 lv0 at -20.207 102.925 y=-6.2 yaw=160 scale=1.1
+place CylinderCoral_1 gr0 at -19.925 102.793 y=-6.55 yaw=240 scale=1.1
+place CylinderCoral_1 lv0 at -19.925 102.793 y=-6.55 yaw=240 scale=1.1
 prop gr0 obj.name=grey reef 1
 prop lv0 obj.name=bright reef 1
 prop lv0 beh.hidden=1
@@ -1453,14 +1453,14 @@ place LeafCoral_2 lv1 at -6.263 80.313 ground yaw=671 scale=1.85
 place VP_CoralBulb04 gr1 at -7.504 82.148 ground yaw=732 scale=1.15
 place VP_CoralBulb04 lv1 at -7.504 82.148 ground yaw=732 scale=1.15
 push at 0 0 h=0
-place CylinderCoral_2 gr1 at -9.577 82.154 y=-6 yaw=0 scale=1.1
-place CylinderCoral_2 lv1 at -9.577 82.154 y=-6 yaw=0 scale=1.1
-place VP_CoralDigitate02 gr1 at -10.154 82.423 y=-6.35 yaw=80 scale=1.1
-place VP_CoralDigitate02 lv1 at -10.154 82.423 y=-6.35 yaw=80 scale=1.1
-place VP_CoralBulb04 gr1 at -10.423 81.846 y=-6 yaw=160 scale=1.1
-place VP_CoralBulb04 lv1 at -10.423 81.846 y=-6 yaw=160 scale=1.1
-place LeafCoral_3 gr1 at -9.846 81.577 y=-6.35 yaw=240 scale=1.1
-place LeafCoral_3 lv1 at -9.846 81.577 y=-6.35 yaw=240 scale=1.1
+place CylinderCoral_2 gr1 at -9.793 82.075 y=-6.2 yaw=0 scale=1.1
+place CylinderCoral_2 lv1 at -9.793 82.075 y=-6.2 yaw=0 scale=1.1
+place VP_CoralDigitate02 gr1 at -10.075 82.207 y=-6.55 yaw=80 scale=1.1
+place VP_CoralDigitate02 lv1 at -10.075 82.207 y=-6.55 yaw=80 scale=1.1
+place VP_CoralBulb04 gr1 at -10.207 81.925 y=-6.2 yaw=160 scale=1.1
+place VP_CoralBulb04 lv1 at -10.207 81.925 y=-6.2 yaw=160 scale=1.1
+place LeafCoral_3 gr1 at -9.925 81.793 y=-6.55 yaw=240 scale=1.1
+place LeafCoral_3 lv1 at -9.925 81.793 y=-6.55 yaw=240 scale=1.1
 prop gr1 obj.name=grey reef 2
 prop lv1 obj.name=bright reef 2
 prop lv1 beh.hidden=1
@@ -1562,14 +1562,14 @@ place VP_CoralBulb04 lv2 at 18.072 85.478 ground yaw=671 scale=1.85
 place CylinderCoral_1 gr2 at 16.063 86.412 ground yaw=732 scale=1.15
 place CylinderCoral_1 lv2 at 16.063 86.412 ground yaw=732 scale=1.15
 push at 0 0 h=0
-place LeafCoral_1 gr2 at 14.423 85.154 y=-6 yaw=0 scale=1.1
-place LeafCoral_1 lv2 at 14.423 85.154 y=-6 yaw=0 scale=1.1
-place LeafCoral_2 gr2 at 13.846 85.423 y=-6.35 yaw=80 scale=1.1
-place LeafCoral_2 lv2 at 13.846 85.423 y=-6.35 yaw=80 scale=1.1
-place CylinderCoral_1 gr2 at 13.577 84.846 y=-6 yaw=160 scale=1.1
-place CylinderCoral_1 lv2 at 13.577 84.846 y=-6 yaw=160 scale=1.1
-place CauliCoral gr2 at 14.154 84.577 y=-6.35 yaw=240 scale=1.1
-place CauliCoral lv2 at 14.154 84.577 y=-6.35 yaw=240 scale=1.1
+place LeafCoral_1 gr2 at 14.207 85.075 y=-6.2 yaw=0 scale=1.1
+place LeafCoral_1 lv2 at 14.207 85.075 y=-6.2 yaw=0 scale=1.1
+place LeafCoral_2 gr2 at 13.925 85.207 y=-6.55 yaw=80 scale=1.1
+place LeafCoral_2 lv2 at 13.925 85.207 y=-6.55 yaw=80 scale=1.1
+place CylinderCoral_1 gr2 at 13.793 84.925 y=-6.2 yaw=160 scale=1.1
+place CylinderCoral_1 lv2 at 13.793 84.925 y=-6.2 yaw=160 scale=1.1
+place CauliCoral gr2 at 14.075 84.793 y=-6.55 yaw=240 scale=1.1
+place CauliCoral lv2 at 14.075 84.793 y=-6.55 yaw=240 scale=1.1
 prop gr2 obj.name=grey reef 3
 prop lv2 obj.name=bright reef 3
 prop lv2 beh.hidden=1
@@ -1671,14 +1671,14 @@ place CylinderCoral_1 lv3 at 30.244 100.507 ground yaw=671 scale=1.85
 place LeafCoral_3 gr3 at 28.041 100.273 ground yaw=732 scale=1.15
 place LeafCoral_3 lv3 at 28.041 100.273 ground yaw=732 scale=1.15
 push at 0 0 h=0
-place VP_CoralDigitate02 gr3 at 27.423 98.154 y=-6 yaw=0 scale=1.1
-place VP_CoralDigitate02 lv3 at 27.423 98.154 y=-6 yaw=0 scale=1.1
-place VP_CoralBulb04 gr3 at 26.846 98.423 y=-6.35 yaw=80 scale=1.1
-place VP_CoralBulb04 lv3 at 26.846 98.423 y=-6.35 yaw=80 scale=1.1
-place LeafCoral_3 gr3 at 26.577 97.846 y=-6 yaw=160 scale=1.1
-place LeafCoral_3 lv3 at 26.577 97.846 y=-6 yaw=160 scale=1.1
-place CylinderCoral_2 gr3 at 27.154 97.577 y=-6.35 yaw=240 scale=1.1
-place CylinderCoral_2 lv3 at 27.154 97.577 y=-6.35 yaw=240 scale=1.1
+place VP_CoralDigitate02 gr3 at 27.207 98.075 y=-6.2 yaw=0 scale=1.1
+place VP_CoralDigitate02 lv3 at 27.207 98.075 y=-6.2 yaw=0 scale=1.1
+place VP_CoralBulb04 gr3 at 26.925 98.207 y=-6.55 yaw=80 scale=1.1
+place VP_CoralBulb04 lv3 at 26.925 98.207 y=-6.55 yaw=80 scale=1.1
+place LeafCoral_3 gr3 at 26.793 97.925 y=-6.2 yaw=160 scale=1.1
+place LeafCoral_3 lv3 at 26.793 97.925 y=-6.2 yaw=160 scale=1.1
+place CylinderCoral_2 gr3 at 27.075 97.793 y=-6.55 yaw=240 scale=1.1
+place CylinderCoral_2 lv3 at 27.075 97.793 y=-6.55 yaw=240 scale=1.1
 prop gr3 obj.name=grey reef 4
 prop lv3 obj.name=bright reef 4
 prop lv3 beh.hidden=1
@@ -1780,14 +1780,14 @@ place LeafCoral_3 lv4 at 9.489 111.82 ground yaw=671 scale=1.85
 place CauliCoral gr4 at 7.721 110.484 ground yaw=732 scale=1.15
 place CauliCoral lv4 at 7.721 110.484 ground yaw=732 scale=1.15
 push at 0 0 h=0
-place LeafCoral_2 gr4 at 8.423 108.154 y=-6 yaw=0 scale=1.1
-place LeafCoral_2 lv4 at 8.423 108.154 y=-6 yaw=0 scale=1.1
-place CylinderCoral_1 gr4 at 7.846 108.423 y=-6.35 yaw=80 scale=1.1
-place CylinderCoral_1 lv4 at 7.846 108.423 y=-6.35 yaw=80 scale=1.1
-place CauliCoral gr4 at 7.577 107.846 y=-6 yaw=160 scale=1.1
-place CauliCoral lv4 at 7.577 107.846 y=-6 yaw=160 scale=1.1
-place LeafCoral_1 gr4 at 8.154 107.577 y=-6.35 yaw=240 scale=1.1
-place LeafCoral_1 lv4 at 8.154 107.577 y=-6.35 yaw=240 scale=1.1
+place LeafCoral_2 gr4 at 8.207 108.075 y=-6.2 yaw=0 scale=1.1
+place LeafCoral_2 lv4 at 8.207 108.075 y=-6.2 yaw=0 scale=1.1
+place CylinderCoral_1 gr4 at 7.925 108.207 y=-6.55 yaw=80 scale=1.1
+place CylinderCoral_1 lv4 at 7.925 108.207 y=-6.55 yaw=80 scale=1.1
+place CauliCoral gr4 at 7.793 107.925 y=-6.2 yaw=160 scale=1.1
+place CauliCoral lv4 at 7.793 107.925 y=-6.2 yaw=160 scale=1.1
+place LeafCoral_1 gr4 at 8.075 107.793 y=-6.55 yaw=240 scale=1.1
+place LeafCoral_1 lv4 at 8.075 107.793 y=-6.55 yaw=240 scale=1.1
 prop gr4 obj.name=grey reef 5
 prop lv4 obj.name=bright reef 5
 prop lv4 beh.hidden=1
@@ -2700,6 +2700,10 @@ quest3 done=That evening somebody plays the mouth organ on the beach, badly. Far
 quest3 reward=TradeToken*3;HealingSalve_Good*1;Feather*8
 clear at 57 80 r=1
 call nest x=57 z=80 al=wnest12 items=Feather*4;TradeToken*1 msg="A nest with a view over the lagoon, lined with red wool and one page of a school book. It says AGAIN."
+# 12-22: a half step out of each hollow a player could drop into (CIReachTraps: 1.1-1.5 m steps)
+brush flatten from -15.18 7.36 to -12.88 7.36 r=1.2 s=20 frames=300 h=6.65
+brush flatten from -47.48 -9.44 to -49.78 -9.44 r=1.2 s=20 frames=300 h=17.80
+brush flatten from -32.58 31.56 to -34.88 31.56 r=1.2 s=20 frames=300 h=7.85
 # hanging rocks
 clear at -64.7 29.1 r=1.2 all only=^SmallRock_02\b
 clear at -49.9 52.4 r=1.2 all only=^SmallRock_01\b
@@ -2749,4 +2753,6 @@ clear at 55.2 31.2 r=1.2 all only=^TreeLog_02\b
 clear at -26.6 78.0 r=1.2 all only=^Log\b
 clear at -67.1 82.7 r=1.2 all only=^Log\b
 clear at 86.3 3.1 r=1.2 all only=^TreeLog_02\b
+# zipline paths
+clear from 0.0 -3.2 to 0.0 37.5 r=0.6 all body only=Tree(?!Log|_Stump)
 save The Whale Road

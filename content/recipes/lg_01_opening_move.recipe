@@ -594,7 +594,10 @@ prop skyland zone.radius=5
 prop skyland if.enter=signal|letterread\n!signal|flown
 prop skyland on.enter=signal||flown\nsound||event:/crafting/horns/bugle\nmessage||Twenty-four squares in six seconds. Somewhere a very old man is laughing. Keep the tool: there is a line on every board from here on.
 # --- the snake's belly and its den --------------------------------------------------------------------------------------
-call hw_zone x=0 z=24 al=bellyz id="The snake's belly" r=4 h=0 msg=""
+place Zone_Trigger bellyz at 0 24 h=5.0
+prop bellyz obj.name=bellyz
+prop bellyz zone.id=The snake's belly
+prop bellyz zone.radius=3.2
 place Placeable_Lantern_Metal - at 13.9 6.7 h=11.65 
 place Loot_Chest denchest at 14.9 5.6 h=11.65 yaw=270
 place Note_Paper dennote at 13.4 5.2 h=12.25 drop
@@ -1109,4 +1112,6 @@ step3 bring|Pineapple@The Stakes|3|Put three pineapples in the little chest by t
 step3 bring|Watermelon@The Stakes|2|Then two watermelons, for the winner
 quest3 done=The stakes are on the table. The chest keeps its side of the bargain: the house pays before you have even won.
 quest3 reward=Rope*6;Plastic*10;Cooked_Mackerel*2
+# zipline paths
+clear from 0.5 -7.0 to 20.5 -50.8 r=0.6 all body only=Tree(?!Log|_Stump)
 save Opening Move

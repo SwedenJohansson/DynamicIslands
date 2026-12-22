@@ -860,17 +860,17 @@ call lg_box y=0 z=0 w=0.9 h=0.14 d=11 al=tblue
 call lg_box y=0.35 x=-0.6 z=4.4 w=0.08 h=0.9 d=2 al=lgpole
 call lg_box y=0.35 x=0.6 z=4.4 w=0.08 h=0.9 d=2 al=lgpole
 pop
-push at 10 34.2 h=23 yaw=30
+push at 8.4 35.7 h=23 yaw=30
 place Placeable_Scarecrow - at 0 0.5 y=0 yaw=180
 call lg_box y=1.1 z=-0.15 w=0.7 h=0.8 d=0.06 al=twhite
 call lg_ch_9 x=0 y=0.8 z=-0.2 c=0.14 al=lgblack
 pop
-push at 12.2 35.0 h=23 yaw=30
+push at 10.4 36.3 h=23 yaw=30
 place Placeable_Scarecrow - at 0 0.5 y=0 yaw=180
 call lg_box y=1.1 z=-0.15 w=0.7 h=0.8 d=0.06 al=twhite
 call lg_ch_9 x=0 y=0.8 z=-0.2 c=0.14 al=lgblack
 pop
-push at 14.4 36.2 h=23 yaw=30
+push at 12.4 37.3 h=23 yaw=30
 place Placeable_Scarecrow - at 0 0.5 y=0 yaw=180
 call lg_box y=1.1 z=-0.15 w=0.7 h=0.8 d=0.06 al=twhite
 call lg_ch_2 x=0 y=0.8 z=-0.2 c=0.14 al=lgblack
@@ -1512,4 +1512,8 @@ clear at -37.1 -47.1 r=1.2 all only=^Pickup_Landmark_Tree_Palm\b
 clear at -17.4 -25.6 r=1.2 all only=^Pickup_Landmark_PineappleLandmark\b
 clear at -12.2 25.8 r=1.2 all only=^Pickup_Landmark_Flower_White\b
 clear at -24.3 -35.1 r=1.2 all only=^Log\b
+# zipline paths
+clear from -31.0 19.4 to -4.6 35.4 r=0.6 all body only=Tree(?!Log|_Stump)
+clear from 17.8 36.8 to 39.0 13.6 r=0.6 all body only=Tree(?!Log|_Stump)
+clear from 39.6 -3.0 to 11.6 -28.6 r=0.6 all body only=Tree(?!Log|_Stump)
 save Wirewalker

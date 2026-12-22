@@ -21,6 +21,10 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   board games for his granddaughter - every island a game of its own, ten main ones and four that come days later. The
   zipline comes on the first island; caves have loot chests; there is an arcade computer, a giant polar bear and two
   hard optional caves with a boss each (best with two players).
+- **The Long Game polished** (players): every island walked and pictured again. No more floating trees, rocks or
+  hives; Wren's Move's stair to the first tower has no step standing proud of the ground, and its lava tube no longer
+  breaks out of the cliff under the zipline (it was a trench with open sides); exit ramps out of the pits on The Whale
+  Road and Somewhere to Stay; judges, piano and tower pieces set where they can be reached.
 - **Recommended storyline.** The library's Storylines tab shows its featured storyline at the top, under
   **RECOMMENDED - START HERE**, in a larger row with a **Recommended** tag; the others follow under **MORE STORYLINES**.
 

@@ -1738,9 +1738,9 @@ prop snow8 col.mode=none
 place TP_SnowDrift01 - at -5.4 -4 ground yaw=20 sit
 place TP_SnowDrift02 - at 5.2 -5 ground yaw=110 sit
 place TP_SnowDrift03 - at -6 2.6 ground yaw=70 sit
-place TP_PineTreeSnowy - at -4.4 -6.6 ground yaw=0 sit
-place TP_PineTreeSnowy - at 4.8 -7.4 ground yaw=90 sit
-place TP_PineTreeSnowy - at 0 -9 ground yaw=200 sit
+place TP_PineTreeSnowy - at -4.4 -6.6 ground yaw=0
+place TP_PineTreeSnowy - at 4.8 -7.4 ground yaw=90
+place TP_PineTreeSnowy - at 0 -9 ground yaw=200
 call lg_box x=0 y=2.2 z=-4.7 w=1 h=4.4 d=1 al=tower8
 call lg_box x=0 y=4.475 z=-4.7 w=1.24 h=0.15 d=1.24 al=snow9
 call lg_disc x=0 y=3.6 z=-4.18 d=0.8 t=0.05 al=clock8 tilt=90 yaw=0
@@ -2050,8 +2050,23 @@ prop lastsquare zone.radius=2.0
 prop lastsquare on.enter=sound||event:/crafting/horns/viking\nmessage||The last square. From here you can see all of it: nine small lights in a ring, and in the middle a tree, a table, and a straw man in a yellow coat. Wasn't he sitting the OTHER way round?
 place Note_Sign lastsign at -2.6 0.6 y=0 yaw=120
 pop
-place ZiplinePath_Landmark homeline at 49 -49 h=24.02
-zipfrom homeline 49 -49 h=24.02
+push at 49 -49 h=24
+call lg_box x=0.35 y=1.05 z=-0.35 w=2.4 h=3.7 d=2.4 al=plank
+call lg_box x=0.35 y=2.95 z=-0.35 w=2.6 h=0.1 d=2.6 al=plank
+call lg_box x=-0.9 y=1.075 z=-1.6 w=0.2 h=3.75 d=0.2 al=woodd
+call lg_box x=-0.9 y=1.075 z=0.9 w=0.2 h=3.75 d=0.2 al=woodd
+call lg_box x=1.6 y=1.075 z=-1.6 w=0.2 h=3.75 d=0.2 al=woodd
+call lg_box x=1.6 y=1.075 z=0.9 w=0.2 h=3.75 d=0.2 al=woodd
+call lg_box x=0.35 y=0.67 z=-0.35 w=2.5 h=0.14 d=2.5 al=woodd
+call lg_box x=0.35 y=1.82 z=-0.35 w=2.5 h=0.14 d=2.5 al=woodd
+call lg_box x=1.9 y=0.85 z=0 w=0.6 h=3.3 d=1.6 al=plank
+call lg_box x=2.5 y=0.6 z=0 w=0.6 h=2.8 d=1.6 al=plank
+call lg_box x=3.1 y=0.35 z=0 w=0.6 h=2.3 d=1.6 al=plank
+call lg_box x=3.7 y=0.1 z=0 w=0.6 h=1.8 d=1.6 al=plank
+call lg_box x=4.3 y=-0.15 z=0 w=0.6 h=1.3 d=1.6 al=plank
+pop
+place ZiplinePath_Landmark homeline at 49 -49 h=27.02
+zipfrom homeline 49 -49 h=27.02
 zipto homeline 5 -5 h=9.52
 prop homeline obj.name=homeline
 prop homeline zip.slack=-0.692
@@ -2460,4 +2475,6 @@ clear at -35.1 16.6 r=1.2 all only=^Log\b
 clear at 15.9 -93.4 r=1.2 all only=^TreeLog_02\b
 clear at 15.2 -72.8 r=1.2 all only=^TreeLog_02\b
 clear at -43.7 42.2 r=1.2 all only=^Log\b
+# zipline paths
+clear from 46.5 -46.5 to 7.5 -7.5 r=0.6 all body only=Tree(?!Log|_Stump)
 save The Quiet Table

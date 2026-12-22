@@ -47,12 +47,16 @@ open The Banker's Box
 expect step 8
 use diefour
 expect step 9
+# (12-21) the hill top right over the belly is not the belly
+at 0 22
+wait 2
+expect step 9
 walk 27.8 5.6 to 29 0 to 26.8 -5.3 to 25.6 -10.7 to 21.6 -14.4 to 18.6 -18.6 to 13.7 -20.5 to 9.6 -23 to 4.6 -22.9 to 0 -23.8
 wait 3
 expect hidden snakegate
 # down the snake's throat and out of its tail
 walk 0 -24 to 0 -18 to 0 -10 to 0 0 to 0 10 to 0 20 to 0 26 h=4.1
-zone The snake's belly
+wait 1
 expect step 10
 walk 0 24 to 0 34 to 0 46 to 0 52 h=4.1 below=8
 read About Dice

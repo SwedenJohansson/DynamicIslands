@@ -1174,7 +1174,8 @@ prop dropzone zone.radius=1.0
 prop dropzone if.enter=signal|line
 prop dropzone on.enter=sound||event:/exploring/obstacles/door_breakopen\nmessage||The Mayor bows. The cross goes CLACK.\nhide|trapdoor\nshow|flaps\nwait|5\nsound||event:/raft/furniture/curtain_close\nclose|curtain\nmessage||Far above you, the curtain falls. Act Three is over. Nobody told you about this part.
 # --- under the stage -------------------------------------------------------------------------------------------------------
-call lg_box x=0 y=-0.06 z=13.85 w=3 h=0.15 d=4.08 tilt=-34 al=underwood
+call lg_box x=0 y=-0.55 z=11 w=3 h=2.1 d=3.2 al=underwood
+call lg_box x=0 y=0.72 z=14.05 w=3 h=0.15 d=3.0 tilt=-11 al=underwood
 call lg_box x=0 y=1.9 z=19.1 w=2.4 h=0.15 d=4.2 tilt=-25.2 al=underwood
 call lg_box x=1.7 y=1.015 z=17 w=10.4 h=0.13 d=3 al=underwood
 call lg_box x=9.55 y=1.015 z=17 w=0.9 h=0.13 d=3 al=underwood
@@ -1680,6 +1681,8 @@ call lg_box x=-35.1 y=11.5 z=-27.9 w=1 h=0.8 d=0.6 al=desk
 place Note_Paper act2 at -35.1 -27.9 y=11.92 yaw=200
 place TangaroaBench - at -34.5 -30 y=11.1 yaw=45
 place Placeable_Scarecrow - at -34.9 -29.9 y=10.7 yaw=135
+call lg_box x=-31.8 y=11.4 z=-27.8 w=1.6 h=0.6 d=1.6 al=gods
+call lg_box x=-33 y=11.25 z=-27.8 w=0.8 h=0.3 d=1.6 al=gods
 place ZiplinePath_Landmark godsline at -31.4 -27.4 h=11.7
 zipfrom godsline -31.4 -27.4 h=11.7
 zipto godsline -14 -4
@@ -1977,7 +1980,7 @@ place Story_Light lm_east at 41 8 ground yaw=0
 clear at -14 -52 r=5
 call vinecache x=-13 z=62 r=8 seed=5 chest=vinechest vines=vinechestvines items=Rope*4;Bolt*2;Glass*3;Cassette_Classical*1
 clear at 30 -19 r=3
-call wildhive x=30 z=-19 yaw=200
+call wildhive x=30 z=-19 yaw=200 ty=-0.8
 clear at -30 -58 r=3
 call wildhive x=-30 z=-58 yaw=40 tree=BirchTree_Big1_LodGroup
 call dirt x=-30 z=-20 r=8 n=3 seed=5
@@ -1989,6 +1992,8 @@ place Loot_Crate - at 62 -14 ground sit yaw=50
 place Loot_Barrel - at 60 34 ground sit
 place Loot_Crate - at -50 -44 ground sit yaw=15
 place Loot_Barrel - at 22 66 ground sit
+# a beach rock had swallowed the crate
+clear at 8 -74 r=6 all only=^BigRock_2\b
 call hw_reef x=-18 z=-92 r=5 seed=5
 call hw_reef x=78 z=-52 r=5 seed=6
 scatter Pickup_Landmark_BerryBush 6 at 0 0 r=72 seed=960 free=2.6
@@ -2255,4 +2260,7 @@ clear at -55.5 48.6 r=1.2 all only=^TreeLog_01\b
 clear at -18.2 -34.0 r=1.2 all only=^Log\b
 clear at 11.8 -44.1 r=1.2 all only=^Log\b
 clear at -11.0 69.7 r=1.2 all only=^Loot_Chest\b
+# zipline paths
+clear from -29.3 -24.6 to -16.1 -6.8 r=0.6 all body only=Tree(?!Log|_Stump)
+clear from 11.9 33.6 to 19.1 7.4 r=0.6 all body only=Tree(?!Log|_Stump)
 save The Green Room

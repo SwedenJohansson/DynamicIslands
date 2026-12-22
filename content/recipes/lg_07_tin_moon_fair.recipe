@@ -2296,4 +2296,9 @@ clear at -56.1 65.5 r=1.2 all only=^SmallBushyTree_1\b
 clear at -61.7 61.6 r=1.2 all only=^CaravanIsland_BrownGrass\b
 clear at -60.1 63.4 r=1.2 all only=^CaravanIsland_BrownGrass\b
 clear at 89.2 -14.7 r=1.2 all only=^Log\b
+# zipline paths
+clear from 53.8 -8.5 to 64.2 -51.1 r=0.6 all body only=Tree(?!Log|_Stump)
+clear from 59.1 -59.1 to 34.1 -71.4 r=0.6 all body only=Tree(?!Log|_Stump)
+# edge trees
+clear at -103.55 18.01 r=1.5 all only=SmallBushyTree
 save The Tin Moon Fair

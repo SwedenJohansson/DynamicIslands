@@ -1754,24 +1754,29 @@ place Note_Sign startsign at -1.4 -1.8 y=30 yaw=170 sit
 pop
 # --- line A: wings up at x 2; the cut one, wings down, at x -12 ------------------------------------------------------------
 push at 0 0 h=0
-call lg_box x=2 y=30.33 z=-11.9 w=3.2 h=0.18 d=3 al=woodd
-call lg_box x=0.55 y=31.42 z=-10.6 w=0.18 h=4 d=0.2 al=frame
-call lg_box x=0.55 y=30.87 z=-13.25 w=0.12 h=1.1 d=0.1 al=iron
-call lg_box x=0.55 y=31.41 z=-11.9 w=0.08 h=0.08 d=2.8 al=iron
-call lg_box x=3.45 y=31.42 z=-10.6 w=0.18 h=4 d=0.2 al=frame
-call lg_box x=3.45 y=30.87 z=-13.25 w=0.12 h=1.1 d=0.1 al=iron
-call lg_box x=3.45 y=31.41 z=-11.9 w=0.08 h=0.08 d=2.8 al=iron
-call lg_box x=2 y=33.22 z=-10.6 w=3.1 h=0.6 d=0.1 al=banner
+call lg_box x=2 y=31.13 z=-11.9 w=3.2 h=0.18 d=3 al=woodd
+call lg_box x=0.55 y=32.22 z=-10.6 w=0.18 h=4 d=0.2 al=frame
+call lg_box x=0.55 y=31.67 z=-13.25 w=0.12 h=1.1 d=0.1 al=iron
+call lg_box x=0.55 y=32.21 z=-11.9 w=0.08 h=0.08 d=2.8 al=iron
+call lg_box x=3.45 y=32.22 z=-10.6 w=0.18 h=4 d=0.2 al=frame
+call lg_box x=3.45 y=31.67 z=-13.25 w=0.12 h=1.1 d=0.1 al=iron
+call lg_box x=3.45 y=32.21 z=-11.9 w=0.08 h=0.08 d=2.8 al=iron
+call lg_box x=2 y=34.02 z=-10.6 w=3.1 h=0.6 d=0.1 al=banner
 pop
-push at 2 -10.5 h=33.17 yaw=180
+push at 2 -10.5 h=33.97 yaw=180
 call lg_box x=-0.306 y=0.144 z=0 w=0.612 h=0.09 d=0.03 al=chalkb roll=-28
 call lg_box x=0.306 y=0.144 z=0 w=0.612 h=0.09 d=0.03 al=chalkb roll=28
 call lg_box x=0 y=-0.09 z=0 w=0.09 h=0.36 d=0.03 al=chalkb roll=0
 call lg_box x=0.09 y=-0.27 z=0 w=0.252 h=0.072 d=0.03 al=chalkb roll=0
 pop
 push at 0 0 h=0
-call lg_box x=2 y=30.15 z=-10.225 w=1.8 h=0.18 d=0.55 al=woodd
-call lg_box x=2 y=29.795 z=-9.75 w=1.8 h=0.55 d=0.5 al=woodd
+call lg_box x=2 y=30.95 z=-10.225 w=1.8 h=0.18 d=0.55 al=woodd
+call lg_box x=0.55 y=29.82 z=-10.6 w=0.18 h=0.8 d=0.2 al=frame
+call lg_box x=3.45 y=29.82 z=-10.6 w=0.18 h=0.8 d=0.2 al=frame
+call lg_box x=2 y=29.98 z=-9.775 w=1.8 h=1.72 d=0.45 al=woodd
+call lg_box x=2 y=29.88 z=-9.375 w=1.8 h=1.52 d=0.45 al=woodd
+call lg_box x=2 y=29.78 z=-8.975 w=1.8 h=1.32 d=0.45 al=woodd
+call lg_box x=2 y=29.68 z=-8.575 w=1.8 h=1.12 d=0.45 al=woodd
 call lg_box x=-12 y=30.33 z=-11.9 w=3.2 h=0.18 d=3 al=woodd
 call lg_box x=-13.45 y=31.42 z=-10.6 w=0.18 h=4 d=0.2 al=frame
 call lg_box x=-13.45 y=30.87 z=-13.25 w=0.12 h=1.1 d=0.1 al=iron
@@ -1791,8 +1796,8 @@ push at 0 0 h=0
 call lg_box x=-12 y=30.15 z=-10.225 w=1.8 h=0.18 d=0.55 al=woodd
 call lg_box x=-12 y=29.795 z=-9.75 w=1.8 h=0.55 d=0.5 al=woodd
 pop
-place ZiplinePath_Landmark linea at 2 -12.9 h=30.42
-zipfrom linea 2 -12.9 h=30.42
+place ZiplinePath_Landmark linea at 2 -12.9 h=31.22
+zipfrom linea 2 -12.9 h=31.22
 zipto linea 22 -33.5 h=18
 prop linea obj.name=linea
 prop linea zip.slack=-0.692
@@ -1863,7 +1868,9 @@ prop zcutB zone.repeat=1
 prop zcutB on.enter=message||Another cut rope, and wings down over it. She has put this one where somebody in a hurry comes first.
 pop
 # --- the lava tube ---------------------------------------------------------------------------------------------------------
-dig 16,-15.8 17,-14,-6 10,-16.6,0 4,-18,-8 6,-7.1,-24 8,-7.8,-37 8,0,-42.4 r=2.2 slope=0 as=tube
+brush smooth at 15 -13.5 r=5 s=4 frames=30
+dig 16,-15.8 17,-6 10,0 4,-8 r=2.2 slope=-15 as=tube
+dig 4,-8 6,-24 8,-37 8,-42.4 r=2.2 slope=-2.5 as=tube
 caveloot tube dirt=0 mush=2 stone=2 vines=0 titanium=0 chest=tubebox
 loot tubebox Arrow_Metal*6;HealingSalve*1;CopperIngot*3
 prop tubebox note.title=Spare Pieces
@@ -1878,8 +1885,8 @@ call lg_box x=8 y=9.825 z=-45.35 w=3.2 h=0.85 d=0.5 al=bstone
 call lg_box x=8 y=10.42 z=-41.75 w=3.2 h=2.04 d=1.7 al=bstone
 place Story_Light lm_tube at 16.6 -9 y=18.6 yaw=0
 place Story_Light lm_tube at 11 -1 y=15.6 yaw=0
-place Story_Light lm_tube at 4.4 -9 y=14.2 yaw=0
-place Story_Light lm_tube at 5.6 -21 y=13 yaw=0
+place Story_Light lm_tube at 4.4 -9 y=12.8 yaw=0
+place Story_Light lm_tube at 5.6 -21 y=12.8 yaw=0
 place Story_Light lm_tube at 7.6 -34 y=12.2 yaw=0
 prop lm_tube light.bare=1
 call lg_box x=13.1 y=19.3 z=-17.8 w=0.24 h=3 d=0.2 al=frame
@@ -2916,4 +2923,7 @@ clear at -65.6 -27.1 r=1.2 all only=^Pickup_Landmark_Tree_Mango\b
 clear at -65.1 -8.6 r=1.2 all only=^SmallBush_4\b
 clear at -64.4 -10.0 r=1.2 all only=^CaravanIsland_YellowGrass\b
 clear at 111.1 -28.5 r=1.2 all only=^Pickup_Landmark_Rock\b
+# zipline paths
+clear from 4.4 -15.4 to 19.6 -31.0 r=0.6 all body only=Tree(?!Log|_Stump)
+clear from -11.1 -78.4 to -27.9 -87.3 r=0.6 all body only=Tree(?!Log|_Stump)
 save Wren's Move

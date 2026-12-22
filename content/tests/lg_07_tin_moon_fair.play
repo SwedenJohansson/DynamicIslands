@@ -84,6 +84,8 @@ expect item MetalDetector 1
 expect step 6
 walk -33 57 to -26 57 to -14 56.5 to -5 56 h=3
 walk 0 91 to 0 84 to 0 72 to 0 61 h=3
+# (12-22) daytime first: after a reload the clock can stand at night, and the "wait for dark" step is then done at once
+hour 12
 use funnel
 wait 2
 expect step 7

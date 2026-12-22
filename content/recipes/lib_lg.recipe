@@ -343,9 +343,10 @@ next
 end
 #
 # wildhive: Raft's own wild beehive (gives honeycomb) up the trunk of a big tree of its own at x z, with its bees round it.
-# d: how far from the tree's middle it hangs; h: its height over the ground; yaw: the side of the trunk it hangs on
-macro wildhive x=0 z=0 yaw=0 tree=PineTree_Big1_LodGroup d=0.45 h=2.2 bees=1
-place $tree - at $x $z ground sit yaw=$yaw
+# d: how far from the tree's middle it hangs; h: its height over the ground; yaw: the side of the trunk it hangs on;
+# ty: the tree set down (negative) on a slope, where its trunk's foot would stand over the low side (12-22, Green Room 0.71 m)
+macro wildhive x=0 z=0 yaw=0 tree=PineTree_Big1_LodGroup d=0.45 h=2.2 bees=1 ty=0
+place $tree - at $x $z ground sit yaw=$yaw y=$ty
 push at $x $z yaw=$yaw ground
 place Pickup_Landmark_Beehive - at 0 $d y=$h
 pop

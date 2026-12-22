@@ -1637,6 +1637,8 @@ call treasure x=40 z=-42 r=8 n=1 seed=33 kind=1
 prop treasure33 treasure.loot=TitaniumOre*3;MetalIngot*2;Glass*2
 place RT_PlasticBoat lostboat at -62 22 ground sit y=-0.08 yaw=289.8 scale=1.35 tilt=331.2 roll=222.3
 place Loot_ChestSmall boatchest at -59 24 ground sit yaw=200
+# the boat chest stood inside a beach rock
+clear at -59 24 r=4 all only=^SmallRock_01\b
 scatter Pickup_Landmark_BerryBush 5 at 0 30 r=50 seed=3300 free=3
 scatter Pickup_Landmark_Flower_Red 4 at 0 30 r=50 seed=3309 free=3
 scatter Pickup_Landmark_Flower_Yellow 4 at 0 30 r=50 seed=3318 free=3
@@ -1879,4 +1881,6 @@ clear at -46.9 4.2 r=1.2 all only=^SmallRock_01\b
 clear at 6.4 -32.5 r=1.2 all only=^SmallRock_03\b
 clear at 23.0 0.6 r=1.2 all only=^TreeLog_01\b
 clear at 12.0 59.8 r=1.2 all only=^TreeLog_01\b
+# zipline paths
+clear from -15.6 -3.1 to -13.4 17.0 r=0.6 all body only=Tree(?!Log|_Stump)
 save The Meridian Forward

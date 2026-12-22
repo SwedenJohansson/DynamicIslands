@@ -184,37 +184,37 @@ call ar_plants_snowy x=-26 z=-98 r=8 seed=8210
 call ar_plants_snowy x=84 z=16 r=12 seed=8220
 call ar_plants_snowy x=-60 z=-24 r=9 seed=8230
 clear at 46 -52 r=4
-place TP_PineTreeSnowy - at 46 -52 ground sit yaw=0 scale=0.62
+place TP_PineTreeSnowy - at 46 -52 ground yaw=0 scale=0.62
 clear at -62 -80 r=4
-place TP_PineTreeSnowy - at -62 -80 ground sit yaw=47 scale=0.69
+place TP_PineTreeSnowy - at -62 -80 ground yaw=47 scale=0.69
 clear at 66 -58 r=4
-place TP_PineTreeSnowy - at 66 -58 ground sit yaw=94 scale=0.76
+place TP_PineTreeSnowy - at 66 -58 ground yaw=94 scale=0.76
 clear at 54 44 r=4
-place TP_PineTreeSnowy - at 54 44 ground sit yaw=141 scale=0.83
+place TP_PineTreeSnowy - at 54 44 ground yaw=141 scale=0.83
 clear at 22 72 r=4
-place TP_PineTreeSnowy - at 22 72 ground sit yaw=188 scale=0.9
+place TP_PineTreeSnowy - at 22 72 ground yaw=188 scale=0.9
 clear at -24 74 r=4
-place TP_PineTreeSnowy - at -24 74 ground sit yaw=235 scale=0.62
+place TP_PineTreeSnowy - at -24 74 ground yaw=235 scale=0.62
 clear at -52 50 r=4
-place TP_PineTreeSnowy - at -52 50 ground sit yaw=282 scale=0.69
+place TP_PineTreeSnowy - at -52 50 ground yaw=282 scale=0.69
 clear at -88 36 r=4
-place TP_PineTreeSnowy - at -88 36 ground sit yaw=329 scale=0.76
+place TP_PineTreeSnowy - at -88 36 ground yaw=329 scale=0.76
 clear at -44 14 r=4
-place TP_PineTreeSnowy - at -44 14 ground sit yaw=376 scale=0.83
+place TP_PineTreeSnowy - at -44 14 ground yaw=376 scale=0.83
 clear at 80 -58 r=4
-place TP_PineTreeSnowy - at 80 -58 ground sit yaw=423 scale=0.9
+place TP_PineTreeSnowy - at 80 -58 ground yaw=423 scale=0.9
 clear at 90 0 r=4
-place TP_PineTreeSnowy - at 90 0 ground sit yaw=470 scale=0.62
+place TP_PineTreeSnowy - at 90 0 ground yaw=470 scale=0.62
 clear at -12 66 r=4
-place TP_PineTreeSnowy - at -12 66 ground sit yaw=517 scale=0.69
+place TP_PineTreeSnowy - at -12 66 ground yaw=517 scale=0.69
 clear at 44 -76 r=4
-place TP_PineTreeSnowy - at 44 -76 ground sit yaw=564 scale=0.76
+place TP_PineTreeSnowy - at 44 -76 ground yaw=564 scale=0.76
 clear at -78 -76 r=4
-place TP_PineTreeSnowy - at -78 -76 ground sit yaw=611 scale=0.83
+place TP_PineTreeSnowy - at -78 -76 ground yaw=611 scale=0.83
 clear at 72 50 r=4
-place TP_PineTreeSnowy - at 72 50 ground sit yaw=658 scale=0.9
+place TP_PineTreeSnowy - at 72 50 ground yaw=658 scale=0.9
 clear at 38 62 r=4
-place TP_PineTreeSnowy - at 38 62 ground sit yaw=705 scale=0.62
+place TP_PineTreeSnowy - at 38 62 ground yaw=705 scale=0.62
 place TP_SnowDrift01 - at -8 -70 ground yaw=0 sit
 place TP_SnowDrift02 - at 16 -60 ground yaw=63 sit
 place TP_SnowDrift03 - at -22 -12 ground yaw=126 sit
@@ -2051,6 +2051,8 @@ prop rc12 note.title=Crate of food
 place Loot_Crate rc13 at -28 -84 ground yaw=481 sit
 loot rc13 Plank*6;Rope*4;Nail*6;Scrap*4;Plastic*6;Glass*2;Wool*2 pick=3
 prop rc13 note.title=Crate of odds and ends
+# a snow rock had swallowed crate rc9
+clear at -36 40 r=6 all only=^TP_BigRock03\b
 loot pocrate Plank*6;Rope*4;Nail*6;Scrap*4;Plastic*6;Glass*2;Wool*2 pick=3
 prop pocrate note.title=Lost parcels
 loot bakecrate Raw_Potato*3;Raw_Beet*3;Berries_Red*4;CaveMushroom*3;Cooked_Potato*2 pick=3
@@ -2333,4 +2335,9 @@ clear at -54.1 85.3 r=1.2 all only=^TP_BigRock03\b
 clear at -46.2 -70.8 r=1.2 all only=^TP_BigRock03\b
 clear at -94.2 79.4 r=1.2 all only=^TP_BigRock02\b
 clear at 49.0 45.7 r=1.2 all only=^Pickup_Landmark_Flower_Blue\b
+# zipline paths
+clear from -22.1 -51.7 to 9.1 -52.0 r=0.6 all body only=Tree(?!Log|_Stump)
+clear from 15.3 4.4 to -0.3 -12.9 r=0.6 all body only=Tree(?!Log|_Stump)
+# edge trees
+clear at 22.07 -16.99 r=1.5 all only=TP_PineTreeSnowy
 save Yesterday's Winter

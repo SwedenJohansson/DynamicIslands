@@ -454,6 +454,7 @@
     <Compile Include="DevTestsNoteCarry.cs" />
     <Compile Include="DevTestsIssueSweep.cs" />
     <Compile Include="DevTestsSweep.cs" />
+    <Compile Include="DevTestsZoneFloor.cs" />
     <Compile Include="ScatterTool.cs" />
     <Compile Include="StableIds.cs" />
     <Compile Include="ObjectThumbnails.cs" />

@@ -1452,7 +1452,7 @@ place Placeable_Scarecrow - at 2 2.8 y=2.6 yaw=90
 pop
 push at -12 4 h=1.2 yaw=270
 call stilt_hut y=2.6 w1=none foot=1.6
-place Placeable_Piano hushpiano at 3.5 3.5 y=2.6 yaw=180
+place Placeable_Piano hushpiano at 2.9 2.45 y=2.6 yaw=180
 place Note_Paper pianonote at 1 2.4 y=3.5 drop
 place "Box Small" - at 1 2.4 y=2.6
 place Loot_ChestSmall - at 0.8 3.8 y=2.6
@@ -1963,4 +1963,8 @@ clear at 7.5 69.7 r=1.2 all only=^SmallRock_01\b
 clear at 69.5 6.1 r=1.2 all only=^Pickup_Landmark_Flower_White\b
 clear at 51.6 -2.0 r=1.2 all only=^TreeLog_01\b
 clear at 13.5 63.6 r=1.2 all only=^Log\b
+# zipline paths
+clear from -5.3 34.1 to -7.3 6.5 r=0.6 all body only=Tree(?!Log|_Stump)
+# edge trees
+clear at -0.3 30.2 r=1.5 all only=DeadTree3
 save Hush
