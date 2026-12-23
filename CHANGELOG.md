@@ -37,6 +37,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   shaft, out of reach from the top landing, so a cage sent down empty (by skipping "ring the shaft bell", or by a
   friend riding it) left the player at the top with no way to call it. A **Call the lift** lever now stands on the
   landing once the engine man has answered the bell.
+- **Fixed: the rats' cellar in Hush was dug down to the sea** (players): the tunnel from the sign behind the village
+  dived to the waterline, so its floor was 3 m under the rats and the Rats' Share chest, which hung in the air. It
+  now runs level into the hill, as the other cellars do.
 - **Two white towers in The Long Game** (players): the Moonshot Tower in Tomorrow Town (The Tin Moon Fair) and
   the Quill Games building on The Final Square. Each has a working lift, eight floors of rooms with loot to
   search, and a quest step inside: the course card for the rocket, and the telescope on the roof that shows the
