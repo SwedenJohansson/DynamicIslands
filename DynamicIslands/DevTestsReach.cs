@@ -2181,8 +2181,19 @@ namespace DynamicIslands
 			while (q.Count > 0)
 			{
 				int a = q.Dequeue();
-				foreach (int b in edges[a]) if (!seen[b]) { seen[b] = true; parent[b] = a; q.Enqueue(b); }
+				// (a ladder come to from a spot at its top goes down, not on to another top spot: the Meridian Forward's hatch had
+				// top spots on both sides of its 2.2 m hole, and every way out of the cabins crossed the hole by its ladder - the
+				// walker dropped in and swam under the deck, 13 targets, 12-23. Walking round the hole is the way)
+				bool fromTop = g.Kind[a] == 3 && parent[a] >= 0 && LadderTopSpot(g, a, parent[a]);
+				foreach (int b in edges[a]) if (!seen[b] && !(fromTop && LadderTopSpot(g, a, b))) { seen[b] = true; parent[b] = a; q.Enqueue(b); }
 			}
+		}
+
+		/// <summary>Spot k a floor at ladder node l's top (where the climb ends).</summary>
+		static bool LadderTopSpot(ReachGrid g, int l, int k)
+		{
+			Bounds lb;
+			return g.Kind[k] == 0 && g.LadderB.TryGetValue(l, out lb) && g.Pos[k].y >= lb.max.y - 1.0f;
 		}
 
 		/// <summary>A floor under every step from a ladder's top to a top spot past the first 0.8 m (a step off a ladder, not a jump

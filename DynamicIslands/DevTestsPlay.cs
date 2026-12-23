@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
@@ -1177,7 +1177,14 @@ namespace DynamicIslands
 						// again (a player who stops and comes back later), then the play goes on where it was. With "island":
 						// only the island unloaded and loaded again (out of reach and back). Only in a test world.
 						if (!IsTestWorld()) { Fail("play " + name + ", " + rl.Where + ": reload only in a test world 'CI ...'"); yield break; }
-						int stepBefore = QuestTracker.StepOf(playEntry);
+						// (12-23: a last word quest=<k> names the quest that must stay at its step - the main quest of Hush moved on by
+						// itself when the player came back near its porch; every quest of the island is also checked not to lose a step)
+						int rq = 0;
+						if (t.Length > 1 && t[t.Length - 1].StartsWith("quest=", StringComparison.OrdinalIgnoreCase))
+						{ rq = Mathf.Clamp((int)F(t[t.Length - 1].Substring(6)) - 1, 0, 8); t = t.Take(t.Length - 1).ToArray(); }
+						int stepBefore = QuestTracker.StepOf(playEntry, rq);
+						int[] allBefore = new int[QuestTracker.QuestsOf(playEntry)];
+						for (int k = 0; k < allBefore.Length; k++) allBefore[k] = QuestTracker.StepOf(playEntry, k);
 						if (t.Length > 1 && t[1].ToLowerInvariant() == "island")
 						{
 							yield return GwReload(playEntry);
@@ -1209,8 +1216,10 @@ namespace DynamicIslands
 						}
 						yield return WaitIslandSettled(playEntry, 0.5f, 4f);
 						KeepAlive(me);
-						int stepAfter = QuestTracker.StepOf(playEntry);
-						Check(ref ok, stepAfter == stepBefore, "after the reload the quest is still at step " + stepBefore + " (now " + stepAfter + ")");
+						int stepAfter = QuestTracker.StepOf(playEntry, rq);
+						Check(ref ok, stepAfter == stepBefore, "after the reload the quest" + (rq > 0 ? " " + (rq + 1) : "") + " is still at step " + stepBefore + " (now " + stepAfter + ")");
+						for (int k = 0; k < allBefore.Length && k < QuestTracker.QuestsOf(playEntry); k++)
+							if (QuestTracker.StepOf(playEntry, k) < allBefore[k]) Check(ref ok, false, "after the reload quest " + (k + 1) + " lost a step (" + allBefore[k] + " -> " + QuestTracker.StepOf(playEntry, k) + ")");
 						break;
 					}
 					case "empty":
