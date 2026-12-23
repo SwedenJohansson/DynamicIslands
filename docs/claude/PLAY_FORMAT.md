@@ -19,7 +19,9 @@ fights and checks the quest. A plan's test plays a world plan's story the same w
   and its work lines (`PlaySkipWork`: use, read, open, expect, ...) left out; walks, rides, climbs and waits stay.
   A line starting `keep ` (`keep use domebar`: the way on, a bell that makes the night the path needs, another
   quest's note) is kept in a skipped step; `work ` (`work climb 6 -30.5 h=4.2`: a move that is the step's own work, up
-  a ladder the step puts up) is left out with it. The word is dropped in every mode.
+  a ladder the step puts up) is left out with it; `ifskip ` (`ifskip use levd`: what only a player who skipped
+  the step must do, such as calling back a lift the skip sent down empty) runs only in a skipped step. The word is
+  dropped in every mode.
 - A flying island (`island` line, elevation over 3 m) is checked from below on arrival (`DevTests.FlyingOpenFromBelow`:
   the underside meets the ground at every coast point; rays from below into the rock pass the underside). `CIFlyTest`
   and `CIDeepWorld` (the flying generated `cideep`) run the same check.

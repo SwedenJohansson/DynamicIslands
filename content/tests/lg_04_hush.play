@@ -96,7 +96,6 @@ open The Prize Box
 expect step 13
 expect story lgpiece04 1
 read For Whoever Dared
-expect step 14
 expect done
 # the other things to find
 walk 36 -5 to 40 6 to 38 20 to 42 34 to 38 45

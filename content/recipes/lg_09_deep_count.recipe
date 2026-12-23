@@ -752,6 +752,7 @@ call lg_box x=-26.675 y=26.36 z=30 w=0.15 h=0.12 d=3.8 al=beam
 call lg_box x=-26.675 y=27.01 z=30 w=0.15 h=0.12 d=3.8 al=beam
 call lg_box x=-26.585 y=27.3 z=30 w=0.27 h=0.5 d=0.3 al=leva
 call lg_box x=-26.585 y=27.3 z=30 w=0.27 h=0.5 d=0.3 al=levb
+call lg_box x=-30.69 y=27.3 z=31.9 w=0.3 h=0.5 d=0.27 al=levd
 call lg_box x=-26.65 y=18.3 z=32.4 w=0.2 h=1.4 d=0.2 al=beam
 call lg_box x=-26.65 y=19.25 z=32.4 w=0.4 h=0.5 d=0.3 al=levc
 call lg_box x=-34 y=26.8 z=27.2 w=0.2 h=2.4 d=0.2 al=beam
@@ -1115,7 +1116,7 @@ prop shaftbell on.use=sound||event:/exploring/obstacles/bicyclebell\ncount|bell|
 prop leva obj.name=leva
 prop leva beh.use=Pull the lift lever
 prop leva if.use=count|bell|=3
-prop leva on.use=signal||riding\ncount|bell|=0\nhide|leva\nshow|levb\nsound||event:/exploring/elevator/elevator_button\nmessage||Three strokes. Men riding. Hold on to the rail.\nswitch|cage\nwait|4\nsound||event:/exploring/utopia/wood_putdown\nwait|1\nsound||event:/exploring/utopia/wood_putdown\nwait|1\nsound||event:/exploring/utopia/wood_putdown\nwait|1\nsound||event:/exploring/utopia/wood_putdown\nwait|1\nsound||event:/exploring/utopia/wood_putdown\nmessage||From a long way down, somebody answers the bell. Five strokes.
+prop leva on.use=signal||riding\ncount|bell|=0\nhide|leva\nshow|levb\nshow|levd\nsound||event:/exploring/elevator/elevator_button\nmessage||Three strokes. Men riding. Hold on to the rail.\nswitch|cage\nwait|4\nsound||event:/exploring/utopia/wood_putdown\nwait|1\nsound||event:/exploring/utopia/wood_putdown\nwait|1\nsound||event:/exploring/utopia/wood_putdown\nwait|1\nsound||event:/exploring/utopia/wood_putdown\nwait|1\nsound||event:/exploring/utopia/wood_putdown\nmessage||From a long way down, somebody answers the bell. Five strokes.
 prop leva else.use=count|bell|=0\nsound||event:/ui/click\nmessage||The lever is stiff and does nothing. The engine man wants his signal first: see the board by the lift. (The strokes are counted from the beginning again.)
 push at 0 0 h=0
 call lg_box x=-30.85 y=26.55 z=28.4 w=0.2 h=1.1 d=0.2 al=beam
@@ -1123,6 +1124,10 @@ call lg_box x=-30.85 y=27.35 z=28.4 w=0.4 h=0.5 d=0.3 al=levd
 prop levb obj.name=levb
 prop levb beh.use=Pull the lift lever
 prop levb on.use=sound||event:/exploring/elevator/elevator_button\nswitch|cage
+prop levd obj.name=levd
+prop levd beh.use=Call the lift
+prop levd on.use=sound||event:/exploring/elevator/elevator_button\nswitch|cage
+prop levd beh.hidden=1
 prop levc obj.name=levc
 prop levc beh.use=Pull the lift lever
 prop levc on.use=sound||event:/exploring/elevator/elevator_button\nswitch|cage
@@ -3050,6 +3055,7 @@ call lg_paint al=brake c=#c8322b
 call lg_paint al=leva c=#c8322b
 call lg_paint al=levb c=#c8322b
 call lg_paint al=levc c=#c8322b
+call lg_paint al=levd c=#c8322b
 call lg_paint al=levd c=#c8322b
 call lg_paint al=coat c=#3f4638
 call lg_paint al=helmet c=#c9a23a

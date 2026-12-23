@@ -238,16 +238,21 @@ namespace DynamicIslands
 			catch (Exception e) { Fail("play " + name + ": " + e.Message); yield break; }
 			// (12-23, modes skips: "keep use domebar" - the way on that the step is not about, a door's bar, the bell that makes
 			// it night so the pipe is open, another quest's note - stays when its step is skipped; "work climb 6 -30.5" - a move
-			// that is the step's own work, up a ladder the step puts up - goes with it. The word is dropped here in every mode)
+			// that is the step's own work, up a ladder the step puts up - goes with it; "ifskip use levd" - what a player who skipped
+			// the step must do that one who did it need not, such as calling back the lift the skip sent down empty - runs only
+			// when its step is skipped. The word is dropped here in every mode)
 			var ways = new HashSet<RLine>();
 			var works = new HashSet<RLine>();
+			var onlies = new HashSet<RLine>();
 			foreach (RLine r in lines)
 			{
 				string tx = r.Text.TrimStart();
 				if (tx.StartsWith("keep ", StringComparison.OrdinalIgnoreCase)) { r.Text = tx.Substring(5); ways.Add(r); }
 				else if (tx.StartsWith("work ", StringComparison.OrdinalIgnoreCase)) { r.Text = tx.Substring(5); works.Add(r); }
+				else if (tx.StartsWith("ifskip ", StringComparison.OrdinalIgnoreCase)) { r.Text = tx.Substring(7); onlies.Add(r); }
 			}
-			if (playMode != "") { lines = PlayModeLines(lines, playMode, ways, works); Log("  play " + name + ", mode " + playMode + ": " + lines.Count + " lines"); }
+			if (playMode == "") lines.RemoveAll(onlies.Contains);
+			else { lines = PlayModeLines(lines, playMode, ways, works, onlies); Log("  play " + name + ", mode " + playMode + ": " + lines.Count + " lines"); }
 			yield return EnsureAlive();
 			Network_Player me = RAPI.GetLocalPlayer();
 			bool earlyOk = true;
@@ -1438,8 +1443,10 @@ namespace DynamicIslands
 		}
 
 		/// <summary>The lines of a play in mode early or reloads (see playMode).</summary>
-		static List<RLine> PlayModeLines(List<RLine> lines, string mode, HashSet<RLine> ways = null, HashSet<RLine> works = null)
+		static List<RLine> PlayModeLines(List<RLine> lines, string mode, HashSet<RLine> ways = null, HashSet<RLine> works = null, HashSet<RLine> onlies = null)
 		{
+			if (onlies == null) onlies = new HashSet<RLine>();
+			if (mode != "skips" && mode != "skips2") lines = lines.FindAll(l => !onlies.Contains(l));
 			var marks = new List<int>();
 			int n;
 			int last = -1;
@@ -1458,6 +1465,7 @@ namespace DynamicIslands
 			if (mode == "skips" || mode == "skips2")
 			{
 				var drop = new HashSet<int>();
+				var inSkip = new HashSet<RLine>();
 				for (int k = mode == "skips" ? 1 : 0; k < marks.Count; k += 2)
 				{
 					PlayStepMark(lines[marks[k]], out n);
@@ -1467,6 +1475,7 @@ namespace DynamicIslands
 						string[] t = Tokens(lines[i].Text.Trim());
 						if (t.Length == 0) continue;
 						if (t[0].ToLowerInvariant() == "island") break;
+						if (onlies.Contains(lines[i])) { inSkip.Add(lines[i]); continue; }
 						if ((PlaySkipWork.Contains(t[0].ToLowerInvariant()) || (works != null && works.Contains(lines[i]))) && (ways == null || !ways.Contains(lines[i]))) drop.Add(i);
 					}
 					add[marks[k]] = new List<RLine> { new RLine { Text = "skipstep " + n, Where = lines[marks[k]].Where + " (skipped)" } };
@@ -1475,7 +1484,7 @@ namespace DynamicIslands
 				var add2 = new Dictionary<int, List<RLine>>();
 				for (int i = 0; i < lines.Count; i++)
 				{
-					if (drop.Contains(i)) continue;
+					if (drop.Contains(i) || (onlies.Contains(lines[i]) && !inSkip.Contains(lines[i]))) continue;
 					List<RLine> more; if (add.TryGetValue(i, out more)) add2[kept.Count] = more;
 					kept.Add(lines[i]);
 				}

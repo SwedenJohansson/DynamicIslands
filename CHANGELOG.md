@@ -33,6 +33,10 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   (the gates open, the gardens show) and makes up the rest of the count. They are used in the order their own
   conditions allow, as a player would: the play's stage ropes pulled out of order left the rowing boat standing
   on the stage, in the way of the moon's hook.
+- **Fixed: the mine lift in The Deep Count could be left at the bottom** (players): its lever is on the far side of the
+  shaft, out of reach from the top landing, so a cage sent down empty (by skipping "ring the shaft bell", or by a
+  friend riding it) left the player at the top with no way to call it. A **Call the lift** lever now stands on the
+  landing once the engine man has answered the bell.
 - **Two white towers in The Long Game** (players): the Moonshot Tower in Tomorrow Town (The Tin Moon Fair) and
   the Quill Games building on The Final Square. Each has a working lift, eight floors of rooms with loot to
   search, and a quest step inside: the course card for the rocket, and the telescope on the roof that shows the

@@ -24,19 +24,24 @@ open What Gus put under the stone
 expect done quest=2
 # the road round the hill up to the shed
 walk 36 -48 to 60 -46 to 74 -42 to 70 -40 to 60 -34 to 46 -28 to 32 -25 to 18 -23 to 4 -20 to -4 -14 to -8 -6 h=27.1
-walk -8 -6 to -2 -2 to -2 4 to -10 6.2 to -22 5.5 to -34 8.5 to -35.6 20 to -35.6 29 to -33 30 to -29 30 h=27.1
+walk -8 -6 to -2 -2 to -2 4 to -10 6.2 to -22 5.5 to -34 8.5 to -35.6 20 to -35.6 29 to -33 30 to -31.5 30 h=27.1
 use leva
 expect message stiff
 use shaftbell
 use shaftbell
 use shaftbell
+# (skipped: the skip sent the cage down empty: wait for it, call it back with the landing lever, ride it down)
+ifskip wait 10
+ifskip use levd
+ifskip wait 10
 # the cage carries its rider down
 walk -34 30 to -31 30 to -28.5 30 h=27.1 below=29
 use leva stay
+ifskip use levb stay
 wait 11
 expect shown levb
 walk -28.5 30 to -24 30 h=19.1 below=24
-zone westshelf
+keep zone westshelf
 expect step 3
 walk -24 30 to -25 38 to -28 41 to -36 41 to -42 42 h=19.1 below=24
 use brake
