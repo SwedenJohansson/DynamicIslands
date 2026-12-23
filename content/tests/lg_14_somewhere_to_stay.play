@@ -92,7 +92,8 @@ expect shown Pim Dray
 expect shown the food
 expect shown the boats
 wait 20
-walk 0 7 to 0 5 to 0 -5 to 9 -9 to 14 -13.6 to 18 -13.6 h=6.8
+# (the way down from the porch was walked both ways in the escort, lines 70 and 76: start on the lawn)
+walk 11.4 -7.5 to 11.4 -13.2 to 17 -13.2 h=6.8 below=8.5
 zone supper
 wait 1
 expect step 8
