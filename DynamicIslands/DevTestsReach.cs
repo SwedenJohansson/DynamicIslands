@@ -1670,7 +1670,10 @@ namespace DynamicIslands
 			// (a dug passage's rock is ground as the terrain is: its mouth ramps up out of a den at 35-55 deg - every spot on
 			// Hollowtrunk Grove's root den ramp was ruled out and the den called a trap, though Raft's walker came up it in 2 s, 11-08)
 			foreach (Collider c in Physics.OverlapCapsule(low, top, RRadius, reachMask, QueryTriggerInteraction.Ignore))
-				if (!StandGround(c)) { if (standWhyOn) standWhy = "low " + BlockerName(c); return false; }
+				if (!StandGround(c) && c.bounds.max.y > feet.y + 0.45f) { if (standWhyOn) standWhy = "low " + BlockerName(c); return false; }
+			// (a step whose top is within 0.45 m of the feet is one the player steps onto, not a wall: Supper for Eight's
+			// 0.35 m deep stairs had every tread ruled out by the next riser touching the capsule's foot, though Raft's walker
+			// climbs them in 2.5 s, 12-23; bounds are the axis box, so a tilted collider only counts when it is surely low)
 			return true;
 		}
 
