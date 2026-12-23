@@ -263,10 +263,10 @@ call sk_zone x=-36 z=49 al=ludeepzone id=lu_deep r=4 msg="The pit floor: the dro
 # M20 the light gate: the puffers by the drowned office; the switch on the rim lights the floodlight for 25 s (it keeps
 # them off), and the broken floodlight across the pit lights for good once its four lens glasses are fitted
 place Creature_PufferFish lupuff at -36 51 ground y=3
-place VP_Spotlight luflood1 at -24 54 ground sit yaw=250
+place RT_Floodlight luflood1 at -24 54 ground sit yaw=250
 place TP_LaserControlPanel_lever luswitch1 at -23 50 ground sit yaw=270
 place RT_Floodlight_WithoutLightSource luflood2x at -48 55 ground sit yaw=90
-place VP_Spotlight luflood2 at -48 57 ground sit yaw=100
+place RT_Floodlight luflood2 at -48 55 ground sit yaw=90
 place Loot_ChestSmall lulens1 at -34.8 57 h=-5 sit yaw=0
 place Loot_ChestSmall lulens2 at -37.8 57.5 h=-2 sit yaw=90
 place Loot_ChestSmall lulens3 at -34.8 61 h=1 sit yaw=180

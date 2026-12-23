@@ -2467,8 +2467,8 @@ loot ferrychest Scrap*5;Bolt*3;CopperOre*3;Plastic*5;Leather*2;TradeToken*2
 place Loot_SunkenBarrel - at -79.75 -90.39 ground sit yaw=60
 place Loot_SunkenBarrel - at -84.72 -96.01 ground sit yaw=210
 call airbell x=-74.76 z=-90.66 id=ferryair al=ferryair bub=ferrybub
-place VP_Spotlight - at -79.21 -102.98 ground sit yaw=356
-place VP_Spotlight - at -81.53 -86.29 ground sit yaw=168
+place RT_Floodlight - at -79.21 -102.98 ground sit yaw=356
+place RT_Floodlight - at -81.53 -86.29 ground sit yaw=168
 push at 0 0 h=0
 place Note_Paper ferrynote at -73.65 -96.81 ground y=0.4 drop yaw=130
 pop

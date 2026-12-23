@@ -1449,8 +1449,8 @@ loot marigchest Scrap*6;Plastic*6;Rope*4;Nail*10;MetalOre*3;TradeToken*2
 place Loot_SunkenBarrel - at 91.15 80.35 ground sit yaw=70
 place Loot_SunkenBarrel - at 85.28 75.68 ground sit yaw=220
 call airbell x=96.02 z=79.21 id=marigair al=marigair bub=marigbub
-place VP_Spotlight - at 89.49 67.86 ground sit yaw=7
-place VP_Spotlight - at 90.11 84.7 ground sit yaw=178
+place RT_Floodlight - at 89.49 67.86 ground sit yaw=7
+place RT_Floodlight - at 90.11 84.7 ground sit yaw=178
 place Note_Paper marignote at 96.04 72.96 ground y=0.4 drop yaw=140
 note marignote Manifest of the MARIGOLD | Rope, forty coils. Sawdust, nine sacks. One wire, best steel, for Miss Loop.\n\nShe went down in sight of the tent, the night the wirewalker left. Bim says it was the weather. The weather says nothing.\n\nWhat was worth saving is in the chest. What was not is still the wire.
 place Creature_Stingray marigfish at 84.61 82.69 h=-5

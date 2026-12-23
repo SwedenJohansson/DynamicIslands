@@ -2060,8 +2060,8 @@ prop oldhousechest note.title=The Old House
 loot oldhousechest Scrap*4;Glass*3;Rope*3;Nail*8;Cooked_Potato*2;TradeToken*2
 place Loot_SunkenBarrel - at -73.55 46.53 ground sit yaw=50
 place Loot_SunkenBarrel - at -77.47 40.14 ground sit yaw=200
-place VP_Spotlight - at -70.84 34.23 ground sit yaw=347
-place VP_Spotlight - at -76.01 50.26 ground sit yaw=158
+place RT_Floodlight - at -70.84 34.23 ground sit yaw=347
+place RT_Floodlight - at -76.01 50.26 ground sit yaw=158
 push at 0 0 h=0
 place Note_Paper oldhousenote at -77.78 42.39 ground y=0.4 drop yaw=120
 pop

@@ -2934,8 +2934,8 @@ loot rookchest TitaniumOre*2;MetalOre*4;CircuitBoard*1;Battery*1;Glass*3;TradeTo
 place Loot_SunkenBarrel - at -133.04 -45.28 ground sit yaw=90
 place Loot_SunkenBarrel - at -140.15 -47.66 ground sit yaw=240
 call airbell x=-128.85 z=-48.02 id=rookair al=rookair bub=rookbub
-place VP_Spotlight - at -138.87 -56.45 ground sit yaw=27
-place VP_Spotlight - at -132.53 -40.84 ground sit yaw=198
+place RT_Floodlight - at -138.87 -56.45 ground sit yaw=27
+place RT_Floodlight - at -132.53 -40.84 ground sit yaw=198
 push at 0 0 h=0
 place Note_Paper rooknote at -130.97 -53.9 ground y=0.4 drop yaw=160
 pop

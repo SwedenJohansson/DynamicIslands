@@ -2240,8 +2240,8 @@ prop prompchest note.title=The Prompter's Chest
 loot prompchest Glass*4;CopperOre*3;Bolt*3;Scrap*4;Cooked_Salmon*2;TradeToken*2
 place Loot_SunkenBarrel - at 108.43 -59.15 ground sit yaw=140
 place Loot_SunkenBarrel - at 102.04 -55.23 ground sit yaw=290
-place VP_Spotlight - at 96.13 -61.86 ground sit yaw=77
-place VP_Spotlight - at 112.16 -56.69 ground sit yaw=248
+place RT_Floodlight - at 96.13 -61.86 ground sit yaw=77
+place RT_Floodlight - at 112.16 -56.69 ground sit yaw=248
 place Note_Paper prompnote at 104.29 -54.92 ground y=0.4 drop yaw=210
 note prompnote The Prompter's script, wet | Act Three, Scene Two. (The house sinks.)\n\nI said it was only a stage direction. They said I was being dramatic. I took the script home, and the house took the two of us down to the bottom.\n\nThe last page is missing. It always was. - The Prompter
 place Creature_AnglerFish prompfish at 108.4 -52.21 h=-5

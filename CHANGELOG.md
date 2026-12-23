@@ -10,6 +10,10 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **Fixed: Floodlights hung in the air** (players): the dive floodlights by the underwater sites of five Long Game
+  islands, the two Lumen Shelf floodlights and the work lights of Hollowpick Quarry and Pallet Point had their
+  lamp head about a metre over the ground, tilted, with no stand under it. They are now floodlights that stand on
+  the ground.
 - **Fixed: Skipping a puzzle's step sent only its signal** (players): in The Whale Road, skipping the bone song
   moved the quest on but the aurora the song shows stayed hidden. A skipped signal or collect step now solves the
   order puzzle that sends it, with everything its solving does.

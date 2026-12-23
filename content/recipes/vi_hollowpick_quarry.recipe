@@ -52,7 +52,7 @@ place VP_RubblePile_Medium02 - at 12 4 ground sit yaw=120
 place VP_RubblePile_Small01 - at 9 -6 ground sit
 place SmallBoulder2 - at -4 -2 ground y=-3.3 yaw=50
 place SmallBoulder3 - at 14 -3 ground y=-1.1 yaw=10
-place VP_Spotlight - at 13 -8 ground sit yaw=300
+place RT_Floodlight - at 13 -8 ground sit yaw=300
 place Zone_Trigger quarrypit at 6 -2 ground y=1
 
 # ===== The wagon track down to the yard, five wagons on it, the chalk on the third ============================================
