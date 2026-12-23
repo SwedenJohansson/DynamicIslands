@@ -40,6 +40,7 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   played with a wrong step first and a reload in the middle. Fixed on the way: Off the Air's radio still wanted power
   after its code was right, and the vines over a hidden crate (every island that has one) had no name for actions to find.
   The sea life is back round the fourteen islands, and Supper for Eight's claim no longer has a pocket you can't climb out of.
+  The Harbour Light could not be finished: the mended engine still asked for a part, and a rock stood in the beam's path.
 - **Recommended storyline.** The library's Storylines tab shows its featured storyline at the top, under
   **RECOMMENDED - START HERE**, in a larger row with a **Recommended** tag; the others follow under **MORE STORYLINES**.
 

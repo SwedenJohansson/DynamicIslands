@@ -2249,11 +2249,18 @@ prop lgengine on.use=signal||lgpower\nhide|\nshow|lgengine2\nshow|emitter\nshow|
 prop lgengine else.use=message||The engine is cold, and its drive gear is gone: there is only an empty shaft. The harbour board keeps its spare parts in the NETS warehouse by the quay.
 prop lgengine2 obj.name=lgengine2
 prop lgengine2 beh.hidden=1
+prop lgengine2 if.use=
 prop lgengine2 beh.use=Listen to the engine
 prop lgengine2 on.use=message||The engine thumps away. Nineteen winters of dust are shaking off it.
 place TP_LaserEmitter emitter at 59.2 -50 ground yaw=0 sit
 place TP_MirrorHousing_Rotating mirror1 at 60 -46 ground yaw=0 sit
 place TP_MirrorHousing_Rotating mirror2 at 72 -46 ground yaw=270 sit
+clear at 59.2 -48 r=2.2 all body only=^TP_(BigRock|SmallRock|PineTree)
+clear at 62.5 -46 r=2.2 all body only=^TP_(BigRock|SmallRock|PineTree)
+clear at 65.5 -46 r=2.2 all body only=^TP_(BigRock|SmallRock|PineTree)
+clear at 68.5 -46 r=2.2 all body only=^TP_(BigRock|SmallRock|PineTree)
+clear at 71 -46 r=2.2 all body only=^TP_(BigRock|SmallRock|PineTree)
+clear at 72 -43 r=2.2 all body only=^TP_(BigRock|SmallRock|PineTree)
 place "Box Big" - at 72 -38.7 ground yaw=0 sit
 place TP_LaserDoorPanel beampanel at 72 -39.5 ground yaw=180 sit scale=2
 prop emitter obj.name=emitter
