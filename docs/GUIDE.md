@@ -1660,7 +1660,7 @@ turtle, stingray, dolphin, whale.
   it), and once it is tinted the **Strength** slider (0 to 100 %) says how strongly the colour shows. **Custom colour...**
   adds **Red**, **Green** and **Blue** sliders (0 to 255) for your own mix: the object's own colours are multiplied by
   the tint (a dug cave: the rock inside it). A tinted object also has a **surface**: **Own** (its own look, coloured), **Painted** (one plain painted
-  surface in the tint colour - also for pieces that take no tint, such as Tangaroa's walls) or **Glowing** (painted, and
+  surface in the tint colour - also for pieces that take no tint, such as Tangaroa's walls; in the shade it stays that colour, only darker) or **Glowing** (painted, and
   it shines in the dark; it lights nothing around it). In a recipe: `prop <name> skin=paint` or `skin=glow`. **Glass** makes it see-through in
   the tint colour (windows, ice, water); the tint's strength is how much it hides (`skin=glass`, `tint.amount=0.25`).
 - **Danger** (every creature spot): **Zap** makes its animals shock a player who comes within 2 m - that much damage,

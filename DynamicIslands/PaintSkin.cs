@@ -38,7 +38,72 @@ namespace DynamicIslands
 				m.SetColor("_EmissionColor", c * 1.15f);
 			}
 			made[key] = m;
+			if (!glow) { Balancer.Start(); Balancer.Fill(m, c); }
 			return m;
+		}
+
+		/// <summary>
+		/// 12-23: Raft's sky light is strongly blue, and the Standard shader takes it as it comes, so a painted piece in shade
+		/// turned blue where Raft's own pieces keep their colour: a white tower's lobby under a hill came out sky blue, its gold
+		/// desk green. Every painted (not glowing) material gets back, as a faint light of its own colour, what the sky light
+		/// lacks of grey, measured once a second: shade stays the paint's colour, only darker, by day and by night.
+		/// </summary>
+		class Balancer : MonoBehaviour
+		{
+			const float Part = 0.85f, Most = 0.6f;
+			static Balancer one;
+			static Vector3 lack;
+			static readonly Vector3[] dirs = { Vector3.up, Vector3.forward, Vector3.back, Vector3.left, Vector3.right };
+			static readonly Color[] seen = new Color[5];
+			float next;
+
+			public static void Start()
+			{
+				if (one != null) return;
+				var go = new GameObject("CI paint balance") { hideFlags = HideFlags.HideInHierarchy };
+				DontDestroyOnLoad(go);
+				one = go.AddComponent<Balancer>();
+				lack = Lack();
+			}
+
+			/// <summary>What the sky light lacks of grey, per colour channel: its brightest channel less each one.</summary>
+			static Vector3 Lack()
+			{
+				Color s = Color.black;
+				try
+				{
+					RenderSettings.ambientProbe.Evaluate(dirs, seen);
+					for (int i = 0; i < seen.Length; i++) s += seen[i];
+					s /= seen.Length;
+				}
+				catch { return Vector3.zero; }
+				float top = Mathf.Max(s.r, Mathf.Max(s.g, s.b));
+				return new Vector3(Mathf.Min(Most, Part * (top - s.r)), Mathf.Min(Most, Part * (top - s.g)), Mathf.Min(Most, Part * (top - s.b)));
+			}
+
+			/// <summary>The paint's own colour times what the sky lacks, as its glow (the sky's light is linear; the colour is not).</summary>
+			public static void Fill(Material m, Color c)
+			{
+				if (m == null || !m.HasProperty("_EmissionColor")) return;
+				bool linear = QualitySettings.activeColorSpace == ColorSpace.Linear;
+				Color l = linear ? c.linear : c;
+				Color e = new Color(l.r * lack.x, l.g * lack.y, l.b * lack.z);
+				if (linear) e = e.gamma;
+				m.EnableKeyword("_EMISSION");
+				m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
+				m.SetColor("_EmissionColor", e);
+			}
+
+			void Update()
+			{
+				if (Time.unscaledTime < next) return;
+				next = Time.unscaledTime + 1f;
+				Vector3 now = Lack();
+				if ((now - lack).sqrMagnitude < 0.00005f) return;
+				lack = now;
+				foreach (KeyValuePair<string, Material> kv in made)
+					if (kv.Value != null && !kv.Key.EndsWith("*") && !kv.Key.EndsWith("~")) Fill(kv.Value, kv.Value.color);
+			}
 		}
 
 		/// <summary>See-through glass, ice or water in a colour: strength 0.05 (a hint) to 0.95 (nearly solid). Sprites/Default is

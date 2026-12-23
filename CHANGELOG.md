@@ -10,6 +10,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **Fixed: Painted pieces turned blue in the shade** (players, island builders): Raft's sky light is strongly blue,
+  and a painted surface took it as it came, so a white tower's lobby under a hill looked sky blue and its gold desk
+  green. A painted surface now keeps its own colour in the shade, only darker, by day and by night.
 - **Fixed: Skip current quest step left the world behind** (players): skipping a step that waits for a signal
   only sent the signal, so a bell rope that makes it night, or a lever that opens the way on, never did its
   other work and the next steps were stuck. The skip now uses the shown object that sends the signal, as the
