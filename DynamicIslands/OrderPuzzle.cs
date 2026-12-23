@@ -101,6 +101,22 @@ namespace DynamicIslands.Editor
 
 		public static bool Solved(IslandWorldState.Entry e, string group) { return Behaviours.HasSignal(e, SignalOf(group)); }
 
+		/// <summary>Host, 12-23: the order puzzle the piece at index belongs to solved as its last right press would solve
+		/// it (for a skipped quest step: The Whale Road's song) - all steps done, its signal, every piece's "solved" event,
+		/// for good. The group, or null when the piece is in no order puzzle.</summary>
+		internal static string SolveAt(IslandWorldState.Entry e, int index)
+		{
+			if (e == null || !Raft_Network.IsHost) return null;
+			ObjAction a = Behaviours.ActionsOf(e, index, "use").FirstOrDefault(x => x.Verb == Verb);
+			if (a == null) return null;
+			string group = GroupOf(a);
+			if (Solved(e, group)) return group;
+			SetProgress(e, group, Steps(e, group));
+			Behaviours.SendSignal(e, SignalOf(group));
+			foreach (IslandObjectRef r in Pieces(e, group)) Behaviours.FireFromHost(e, r.Index, SolvedEvent);
+			return group;
+		}
+
 		static void SetProgress(IslandWorldState.Entry e, string group, int n)
 		{
 			e.State[KeyOf(group)] = new ObjectState { Active = true, Yield = n, Day = Behaviours.Today };

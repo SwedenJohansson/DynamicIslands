@@ -407,7 +407,8 @@ counts the step as done: the quest moves on as if you had done it (the next step
 quest after the last one), and what the step would have given is given, so the steps after it can still be done: a
 **collect** step uses the shown object whose use gives the item, as you would (a lantern you take,
 which brings its islander out), or gives the crew the story items it is short of when none does, a **signal** step uses the shown object whose
-use sends its signal, as you would (a bell rope makes it night too), or sends the signal itself when no object does
+use sends its signal, as you would (a bell rope makes it night too; an order puzzle whose solving sends it is solved,
+with all its **solved** actions), or sends the signal itself when no object does
 (or puts its object in the state it waits for, such as `Gate=open`; an object used this way uses up the story items it takes, as
 it would for you, but not common items such as planks or rope), a **look**, **still** or **dark** step sets off
 what doing it sets off, and a **read**, **reach** or **talk** step sets off the note, zone or

@@ -372,25 +372,27 @@ namespace DynamicIslands.Editor
 		static string UseSender(IslandWorldState.Entry e, string sig)
 		{
 			if (e == null || e.Root == null || Behaviours.HasSignal(e, sig)) return "";
-			List<IslandObjectRef> senders = Behaviours.RefsOf(e).Where(r => Behaviours.ActionsOf(e, r.Index, "use").Any(a => a.Verb == "signal" && string.Equals(a.Arg.Trim(), sig, StringComparison.OrdinalIgnoreCase))).ToList();
+			Func<ObjAction, bool> sends = a => a.Verb == "signal" && string.Equals(a.Arg.Trim(), sig, StringComparison.OrdinalIgnoreCase);
+			List<IslandObjectRef> senders = Behaviours.RefsOf(e).Where(r => EventDoing(e, r.Index, sends) != null).ToList();
 			foreach (IslandObjectRef r in senders)
 			{
 				bool visible, open;
 				Behaviours.StateNow(e, r, out visible, out open);
 				if (!visible) continue;
-				SpendStory(e, r.Index, "use");
-				Behaviours.Fire(e, r.Index, "use", true, true);
-				return "use of object " + r.Index + " (sends " + sig + ")";
+				string ev = EventDoing(e, r.Index, sends);
+				UseFor(e, r.Index, ev);
+				return (ev == "use" ? "use" : ev) + " of object " + r.Index + " (sends " + sig + ")";
 			}
 			foreach (IslandObjectRef r in senders)
 			{
 				IslandObjectRef sender = r;
+				string ev = EventDoing(e, r.Index, sends);
 				string by = BringOut(e, r, () =>
 				{
 					bool v, o;
 					if (e.Root == null || sender == null || Behaviours.HasSignal(e, sig)) return;
 					Behaviours.StateNow(e, sender, out v, out o);
-					if (v) { SpendStory(e, sender.Index, "use"); Behaviours.Fire(e, sender.Index, "use", true, true); }
+					if (v) UseFor(e, sender.Index, ev);
 				});
 				if (by.Length > 0) return by + ", then of object " + r.Index + " (sends " + sig + ")";
 			}
@@ -405,30 +407,53 @@ namespace DynamicIslands.Editor
 		{
 			if (e == null || e.Root == null || string.IsNullOrEmpty(id)) return "";
 			string want = StoryItems.Ref(id);
-			List<IslandObjectRef> givers = Behaviours.RefsOf(e).Where(r => Behaviours.ActionsOf(e, r.Index, "use").Any(a => a.Verb == "give"
-				&& ObjectProps.Loot(new Dictionary<string, string> { { ObjectProps.LootItems, a.Arg } }).Any(l => string.Equals(l.Key, want, StringComparison.OrdinalIgnoreCase)))).ToList();
+			Func<ObjAction, bool> gives = a => a.Verb == "give"
+				&& ObjectProps.Loot(new Dictionary<string, string> { { ObjectProps.LootItems, a.Arg } }).Any(l => string.Equals(l.Key, want, StringComparison.OrdinalIgnoreCase));
+			List<IslandObjectRef> givers = Behaviours.RefsOf(e).Where(r => EventDoing(e, r.Index, gives) != null).ToList();
 			foreach (IslandObjectRef r in givers)
 			{
 				bool visible, open;
 				Behaviours.StateNow(e, r, out visible, out open);
 				if (!visible) continue;
-				SpendStory(e, r.Index, "use");
-				Behaviours.Fire(e, r.Index, "use", true, true);
-				return "use of object " + r.Index + " (gives " + id + ")";
+				string ev = EventDoing(e, r.Index, gives);
+				UseFor(e, r.Index, ev);
+				return (ev == "use" ? "use" : ev) + " of object " + r.Index + " (gives " + id + ")";
 			}
 			foreach (IslandObjectRef r in givers)
 			{
 				IslandObjectRef giver = r;
+				string ev = EventDoing(e, r.Index, gives);
 				string by = BringOut(e, r, () =>
 				{
 					bool v, o;
 					if (e.Root == null || giver == null) return;
 					Behaviours.StateNow(e, giver, out v, out o);
-					if (v) { SpendStory(e, giver.Index, "use"); Behaviours.Fire(e, giver.Index, "use", true, true); }
+					if (v) UseFor(e, giver.Index, ev);
 				});
 				if (by.Length > 0) return by + ", then of object " + r.Index + " (gives " + id + ")";
 			}
 			return "";
+		}
+
+		/// <summary>12-23: the event of the object that does it: its "use", its puzzle's "solved" (The Whale Road's bones: the
+		/// song's signal, the aurora it shows and the whale's call are all in on.solved; skipped, only the signal came and
+		/// the aurora stayed hidden), or a stack's. Null when none does.</summary>
+		/// <summary>12-23: the object at index used for a skipped step by its event ev: a piece of an order puzzle solves the
+		/// puzzle for good (OrderPuzzle.SolveAt: its "solved" events, its signal) - the song not played again for its aurora;
+		/// anything else fired with its checks left out, the story items it takes spent first.</summary>
+		static void UseFor(IslandWorldState.Entry e, int index, string ev)
+		{
+			if (ev == OrderPuzzle.SolvedEvent && OrderPuzzle.SolveAt(e, index) != null) return;
+			SpendStory(e, index, ev);
+			Behaviours.Fire(e, index, ev, true, true);
+		}
+
+		static readonly string[] DoneEvents = { "use", "solved", MechFeatures.StackEvent };
+		static string EventDoing(IslandWorldState.Entry e, int index, Func<ObjAction, bool> what)
+		{
+			foreach (string ev in DoneEvents)
+				if (Behaviours.ActionsOf(e, index, ev).Any(what)) return ev;
+			return null;
 		}
 
 		/// <summary>12-23: a hidden object of a loaded island brought out as the host's player would: the shown object (not

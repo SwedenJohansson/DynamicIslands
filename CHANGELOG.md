@@ -10,6 +10,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **Fixed: Skipping a puzzle's step sent only its signal** (players): in The Whale Road, skipping the bone song
+  moved the quest on but the aurora the song shows stayed hidden. A skipped signal or collect step now solves the
+  order puzzle that sends it, with everything its solving does.
 - **Fixed: Skipping a cook, craft, fish or gather step gave nothing** (players): in Supper for Eight the
   sideboard takes the two cooked potatoes of the step before, so a skipped cooking step left the next step
   undoable. Skipping a craft, fish or gather step of a named item now gives the host the ones still short.
