@@ -215,6 +215,18 @@ namespace DynamicIslands.Editor
 					StoryBook.Give(id, missing, e);
 					return "gave " + id + " x" + missing;
 				}
+				// (12-23: a "craft", "fish" or "gather" step of a named Raft item skipped: what is still short given to the host's
+				// player, as making or catching it would have. Supper for Eight's sideboard takes the two cooked potatoes of the
+				// step before: skipped, the potatoes never came and the next step could not be done)
+				if ((s.Type == QuestSteps.Craft || s.Type == QuestSteps.Fish || s.Type == QuestSteps.Gather) && s.Target.Trim().Length > 0)
+				{
+					string item = s.Target.Trim();
+					if (item.IndexOf('@') >= 0) item = item.Substring(0, item.IndexOf('@')).Trim();
+					int missing = Mathf.Max(1, s.Count) - QuestTracker.Found(e, s);
+					if (item.Length == 0 || missing <= 0 || ItemManager.GetItemByName(item) == null) return "";
+					TriggerZone.Give(new[] { new KeyValuePair<string, int>(item, missing) });
+					return "gave " + item + " x" + missing;
+				}
 				if (s.Type == QuestSteps.Signal && s.Target.Trim().Length > 0)
 				{
 					string obj, state;

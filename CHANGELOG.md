@@ -10,6 +10,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **Fixed: Skipping a cook, craft, fish or gather step gave nothing** (players): in Supper for Eight the
+  sideboard takes the two cooked potatoes of the step before, so a skipped cooking step left the next step
+  undoable. Skipping a craft, fish or gather step of a named item now gives the host the ones still short.
 - **Fixed: Painted pieces turned blue in the shade** (players, island builders): Raft's sky light is strongly blue,
   and a painted surface took it as it came, so a white tower's lobby under a hill looked sky blue and its gold desk
   green. A painted surface now keeps its own colour in the shade, only darker, by day and by night.

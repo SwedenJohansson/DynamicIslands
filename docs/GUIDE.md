@@ -416,7 +416,9 @@ island's signal, a journal page) comes, and it counts as done, so doing it for r
 island the host hasn't loaded this happens when the island loads. An open step opens its chest for the host (its loot and
 what opening it does; a chest that opens on a signal, such as a number box's, has that object used first), a set step finishes its set and a light-up step switches the group's lights on, each once, and a
 **counter** step ("set all nine pieces") uses the shown objects that count it up, as the player would (their gates
-open, their pieces show), then adds what is still short, so what waits on the count (a door) opens. The
+open, their pieces show), then adds what is still short, so what waits on the count (a door) opens, and a **craft**, **fish** or **gather**
+step of a named item gives the host the ones still short (two skipped cooked potatoes are in your inventory for the step
+that takes them). The
 story items the step's chest, note, zone or islander waits on are handed over first: its own lock's, the lock whose
 signal it waits for, the door that shows it, a survivor cage's key. Other
 steps, a read step with no note named and a set or light-up step asking for only part of the group just count as done. It works on the **current quest** - any quest: a storyline island's, a plan's or a random island's, main or
