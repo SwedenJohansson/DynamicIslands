@@ -97,6 +97,11 @@ expect step 10
 open LABEL: FOR WHOEVER GOES DOWN
 # the hat
 read One Hat, Missing
+expect step 1 quest=3
+# she is shielded until the spotlight on the north shelf is on (step 1, added ee855078)
+use spotlight
+wait 1
+expect step 2 quest=3
 kill Angler fish
 expect done quest=3
 # the five shells

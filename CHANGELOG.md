@@ -24,6 +24,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   chest stayed shut with the quest's next item in it. The skip now uses the number box first, then opens it.
   Skipping a "collect" step only put the item in the bag, so what taking it sets off never happened: skipping
   "take the lantern" in The Deep Count left Ione hidden. The skip now uses the shown object that gives the item.
+  A skipped step's object also uses up the story items it takes, as doing the step would: skipping
+  "hook the line on the winch" in Wirewalker left a snap hook too many in the book. Common items it asks for
+  (planks, rope) are not taken.
 - **Fixed: skipping a counter step left what waits on the count shut** (players): skipping "set all nine
   pieces" in The Final Square moved the quest on but never raised the count, so the house door (open at nine)
   stayed shut and the next step could not be done. The skip now uses the pieces' holes as the player would

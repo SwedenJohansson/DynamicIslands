@@ -408,7 +408,8 @@ quest after the last one), and what the step would have given is given, so the s
 **collect** step uses the shown object whose use gives the item, as you would (a lantern you take,
 which brings its islander out), or gives the crew the story items it is short of when none does, a **signal** step uses the shown object whose
 use sends its signal, as you would (a bell rope makes it night too), or sends the signal itself when no object does
-(or puts its object in the state it waits for, such as `Gate=open`), a **look**, **still** or **dark** step sets off
+(or puts its object in the state it waits for, such as `Gate=open`; an object used this way uses up the story items it takes, as
+it would for you, but not common items such as planks or rope), a **look**, **still** or **dark** step sets off
 what doing it sets off, and a **read**, **reach** or **talk** step sets off the note, zone or
 islander it names as if the host had read it, walked in or talked: what that gives or opens (items, a door, the next
 island's signal, a journal page) comes, and it counts as done, so doing it for real later gives nothing twice. On an

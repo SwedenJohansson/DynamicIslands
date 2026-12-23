@@ -23,7 +23,8 @@ use bench
 wait 11
 expect shown benchbox
 expect step 4
-open Bench drawer
+# the ropes for the banker (step 7) are in this drawer: open it in every mode
+keep open Bench drawer
 use dietwo
 expect step 5
 walk -38.6 -7.7 to -39.6 0 to -37.3 7.4 to -35.4 14.8 to -30.5 20.4 to -26 26.2 to -19.6 29.4 to -13.6 33 to -6.6 33.4 to 0 34 to 6.4 32 to 11 29.5

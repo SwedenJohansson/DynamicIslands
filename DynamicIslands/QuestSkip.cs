@@ -287,6 +287,7 @@ namespace DynamicIslands.Editor
 						}
 						if (pick == null) { pick = first; pickEv = firstEv; pickActs = firstActs; pickV = firstV; }
 						if (pick == null) break;
+						SpendStory(e, pick.Index, pickEv);
 						Behaviours.Fire(e, pick.Index, pickEv, true, true);
 						done.Add(pick.Index);
 						if (!string.IsNullOrEmpty(pick.Name)) gone.Add(pick.Name);
@@ -330,20 +331,26 @@ namespace DynamicIslands.Editor
 		/// <summary>Host: steps replayed now (an island built here) and kept for their island's load (the CI checks read them).</summary>
 		internal static int Replayed, ReplayKept;
 
-		/// <summary>
-		/// Host (quest softlock audit M8): a "read", "reach" or "talk" step skipped - the note, zone or islander it names is
-		/// set off as the host's player doing it would: the note's "read" event (its checks, items, doors; marked read for the
-		/// crew) and its page in the book, the zone's walk-in (its checks, message, loot, used mark, "enter" event), the
-		/// islander's talk (marked talked to, its "talk" event). Before, only the step moved on: what the note, zone or talk
-		/// gave or opened - a key, a door, the next island's signal - never came. Its "done" mark first: a note read, a zone
-		/// that fires once fired or an islander talked to already is left alone (later done for real, the same marks keep
-		/// it from giving twice). On an island not built here: kept in its saved state, done when it loads
-		/// (Behaviours.QueueSkipped). An "open", "set" or "lights" step likewise (M8 limit closed 11-23): its chest opened for
-		/// the host's player (its checks, loot, used mark, "open" event; one opened already is left alone), its set's pieces'
-		/// "set" event and signal, its group's lights switched on (their "lit" events, then "alllit" and the signal) - a
-		/// set or group done already (its signal) is left alone, and a step asking for part of one (2 of 5) sets off nothing.
-		/// A step without a target ("read any note") or another kind of step: nothing.
-		/// </summary>
+		/// <summary>12-23: an object used for a skipped step is used with its checks left out, so its "take" lines took
+		/// nothing: skipping Wirewalker's first winch left the crew a snap hook too many (2 at the Bird Stack, where the act
+		/// has 1). The story items its use takes are taken here first, as many as the crew has (one of the alternatives
+		/// when any one will do). Common items (a price in planks or rope) stay the player's: a skip is for one who is
+		/// stuck, often for want of them.</summary>
+		static void SpendStory(IslandWorldState.Entry e, int index, string ev)
+		{
+			if (e == null) return;
+			bool any = Behaviours.AnyOf(e, index, ev);
+			foreach (ObjCheck c in Behaviours.ChecksOf(e, index, ev))
+			{
+				if (c.Kind != "take" || c.Not || !StoryItems.IsStory(c.Target)) continue;
+				string id = StoryItems.IdOf(c.Target);
+				int n = Math.Min(c.Count, StoryBook.Count(id));
+				if (any && n < c.Count) continue;
+				if (n > 0) StoryBook.Take(id, n);
+				if (any && n > 0) return;
+			}
+		}
+
 		/// <summary>12-23: the shown object whose use sends the signal, used as the host's player would - all its actions,
 		/// not the signal alone: a bell rope that makes it night, a lever that opens the way on, a number box that opens a
 		/// chest. None shown: the shown object that brings a sender out used first (the second bell rope comes out when the
@@ -359,6 +366,7 @@ namespace DynamicIslands.Editor
 				bool visible, open;
 				Behaviours.StateNow(e, r, out visible, out open);
 				if (!visible) continue;
+				SpendStory(e, r.Index, "use");
 				Behaviours.Fire(e, r.Index, "use", true, true);
 				return "use of object " + r.Index + " (sends " + sig + ")";
 			}
@@ -370,7 +378,7 @@ namespace DynamicIslands.Editor
 					bool v, o;
 					if (e.Root == null || sender == null || Behaviours.HasSignal(e, sig)) return;
 					Behaviours.StateNow(e, sender, out v, out o);
-					if (v) Behaviours.Fire(e, sender.Index, "use", true, true);
+					if (v) { SpendStory(e, sender.Index, "use"); Behaviours.Fire(e, sender.Index, "use", true, true); }
 				});
 				if (by.Length > 0) return by + ", then of object " + r.Index + " (sends " + sig + ")";
 			}
@@ -392,6 +400,7 @@ namespace DynamicIslands.Editor
 				bool visible, open;
 				Behaviours.StateNow(e, r, out visible, out open);
 				if (!visible) continue;
+				SpendStory(e, r.Index, "use");
 				Behaviours.Fire(e, r.Index, "use", true, true);
 				return "use of object " + r.Index + " (gives " + id + ")";
 			}
@@ -403,7 +412,7 @@ namespace DynamicIslands.Editor
 					bool v, o;
 					if (e.Root == null || giver == null) return;
 					Behaviours.StateNow(e, giver, out v, out o);
-					if (v) Behaviours.Fire(e, giver.Index, "use", true, true);
+					if (v) { SpendStory(e, giver.Index, "use"); Behaviours.Fire(e, giver.Index, "use", true, true); }
 				});
 				if (by.Length > 0) return by + ", then of object " + r.Index + " (gives " + id + ")";
 			}
@@ -428,6 +437,7 @@ namespace DynamicIslands.Editor
 				if (acts.Any(a => a.Verb == "teleport" || a.Verb == "moveto")) continue;
 				Behaviours.StateNow(e, f, out visible, out open);
 				if (!visible) continue;
+				SpendStory(e, f.Index, "use");
 				Behaviours.Fire(e, f.Index, "use", true, true);
 				if (then != null && DynamicIslands.instance != null) DynamicIslands.instance.StartCoroutine(After(acts.Sum(a => a.Seconds) + 0.5f, then));
 				return "use of object " + f.Index;
@@ -441,6 +451,20 @@ namespace DynamicIslands.Editor
 			try { then(); } catch (Exception x) { Debug.LogWarning("[CUSTOM ISLANDS] Quest step skip: " + x.Message); }
 		}
 
+		/// <summary>
+		/// Host (quest softlock audit M8): a "read", "reach" or "talk" step skipped - the note, zone or islander it names is
+		/// set off as the host's player doing it would: the note's "read" event (its checks, items, doors; marked read for the
+		/// crew) and its page in the book, the zone's walk-in (its checks, message, loot, used mark, "enter" event), the
+		/// islander's talk (marked talked to, its "talk" event). Before, only the step moved on: what the note, zone or talk
+		/// gave or opened - a key, a door, the next island's signal - never came. Its "done" mark first: a note read, a zone
+		/// that fires once fired or an islander talked to already is left alone (later done for real, the same marks keep
+		/// it from giving twice). On an island not built here: kept in its saved state, done when it loads
+		/// (Behaviours.QueueSkipped). An "open", "set" or "lights" step likewise (M8 limit closed 11-23): its chest opened for
+		/// the host's player (its checks, loot, used mark, "open" event; one opened already is left alone), its set's pieces'
+		/// "set" event and signal, its group's lights switched on (their "lit" events, then "alllit" and the signal) - a
+		/// set or group done already (its signal) is left alone, and a step asking for part of one (2 of 5) sets off nothing.
+		/// A step without a target ("read any note") or another kind of step: nothing.
+		/// </summary>
 		internal static string Replay(IslandWorldState.Entry e, IslandQuest.Step s)
 		{
 			string ev = EventOf(s);
@@ -534,6 +558,7 @@ namespace DynamicIslands.Editor
 				if (!Behaviours.Allows(e, index, "open")) return false;
 				ContentState.MarkUsed(c.transform, c.StateKey);
 				TriggerZone.Give(c.ThisFill());
+				SpendStory(e, index, "open");
 				Behaviours.Fire(e, index, "open", true, true);
 			}
 			else if (ev == Collectibles.SetEvent)
