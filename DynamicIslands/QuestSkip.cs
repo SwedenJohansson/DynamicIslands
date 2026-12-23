@@ -188,6 +188,7 @@ namespace DynamicIslands.Editor
 			// (xitem 12-03: the story items the step's target waits on first - its lock, the lock before it - so its replay opens it)
 			string handed = SpareKeys.ForSkip(e, s);
 			string given = Produce(e, s), replayed = Replay(e, s);
+			if (QuestSenseSteps.Is(s.Type) && QuestSenseSteps.SetOff(e, s)) replayed += (replayed.Length > 0 ? "; " : "") + s.Type + " event of " + s.Target.Trim() + " set off";
 			if (handed.Length > 0) given = handed + (given.Length > 0 ? "; " + given : "");
 			if (replayed.Length > 0) given += (given.Length > 0 ? "; " : "") + replayed;
 			Debug.Log("[CUSTOM ISLANDS] Quest step skipped by host: " + e.HostName + " quest " + (n + 1) + " step " + (step + 1) + " (" + s.Type + (s.Target.Length > 0 ? " " + s.Target : "") + (given.Length > 0 ? "; " + given : "") + ")");
@@ -215,8 +216,12 @@ namespace DynamicIslands.Editor
 					string obj, state;
 					if (!QuestSteps.IsState(s.Target, out obj, out state))
 					{
-						if (!Behaviours.HasSignal(e, s.Target.Trim())) Behaviours.SendSignal(e, s.Target.Trim());
-						return "signal " + s.Target.Trim();
+						string sig = s.Target.Trim();
+						if (Behaviours.HasSignal(e, sig)) return "";
+						string by = UseSender(e, sig);
+						if (by.Length > 0) return by;
+						Behaviours.SendSignal(e, sig);
+						return "signal " + sig;
 					}
 					// ("Gate=open": the object put in that state, as an open/close/show/hide action does - while the island is here)
 					int changed = 0;
@@ -230,6 +235,67 @@ namespace DynamicIslands.Editor
 						changed++;
 					}
 					return changed > 0 ? obj + " " + state + " (" + changed + ")" : "";
+				}
+				// (12-23: a "counter" step - "set all nine pieces" - skipped: the shown objects whose use counts that counter up, used
+				// as the host's player would, one by one until it would reach the count - their gates open, their pieces show - then
+				// what is still short added to the counter. Before, the quest moved on with the counter short, and what waits on the
+				// count - The Final Square's house door, count|pieces|>=9 - stayed shut: the next step could not be done)
+				if (s.Type == QuestWaitSteps.Counter && s.Target.Trim().Length > 0)
+				{
+					string name = s.Target.Trim();
+					int need = Mathf.Max(1, s.Count), now = GapBehaviours.Counter(e, name), used = 0;
+					if (now >= need) return "";
+					// (a used object's name and what its use hid: a second way to the same thing - the pearl or the shell itself, both
+					// lighting shell 1 - is left alone, or it counted twice)
+					HashSet<string> gone = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+					HashSet<int> done = new HashSet<int>();
+					// (each round, of the objects that would count it up, the first whose own conditions hold now - rope 5's
+					// "count|cue|=5" before rope 6's "=6" - else the first. 12-23: before, they were used in the order they were
+					// placed: rope 6 hid the boat before rope 5 put it out, and the boat stood in the way of the moon's hook)
+					while (e.Root != null && now < need && used < 64)
+					{
+						IslandObjectRef pick = null, first = null;
+						string pickEv = null, firstEv = null;
+						List<ObjAction> pickActs = null, firstActs = null;
+						int pickV = now, firstV = now;
+						foreach (IslandObjectRef r in Behaviours.RefsOf(e).ToList())
+						{
+							if (pick != null || done.Contains(r.Index)) continue;
+							foreach (string ev in new[] { "use", MechFeatures.StackEvent, "solved" })
+							{
+								List<ObjAction> acts = Behaviours.ActionsOf(e, r.Index, ev);
+								if (acts.Count == 0 || acts.Any(a => a.Verb == "teleport" || a.Verb == "moveto" || a.Verb == "hit")) continue;
+								int v = now;
+								foreach (ObjAction a in acts)
+									if (a.Verb == GapBehaviours.CountVerb && string.Equals(a.Target.Trim(), name, StringComparison.OrdinalIgnoreCase)) v = GapBehaviours.Counted(v, a.Arg);
+								if (v <= now) continue;
+								if (!string.IsNullOrEmpty(r.Name) && gone.Contains(r.Name)) continue;
+								if (acts.Any(a => a.Verb == "hide" && gone.Contains(a.Target.Trim()))) continue;
+								bool visible, open;
+								Behaviours.StateNow(e, r, out visible, out open);
+								if (!visible) continue;
+								if (first == null) { first = r; firstEv = ev; firstActs = acts; firstV = v; }
+								List<ObjCheck> checks = Behaviours.ChecksOf(e, r.Index, ev);
+								if (checks.Count == 0 || Behaviours.Passes(e, r.Index, checks, Behaviours.AnyOf(e, r.Index, ev), false))
+								{ pick = r; pickEv = ev; pickActs = acts; pickV = v; }
+								break;
+							}
+						}
+						if (pick == null) { pick = first; pickEv = firstEv; pickActs = firstActs; pickV = firstV; }
+						if (pick == null) break;
+						Behaviours.Fire(e, pick.Index, pickEv, true, true);
+						done.Add(pick.Index);
+						if (!string.IsNullOrEmpty(pick.Name)) gone.Add(pick.Name);
+						foreach (ObjAction a in pickActs) if (a.Verb == "hide" && a.Target.Trim().Length > 0) gone.Add(a.Target.Trim());
+						now = Mathf.Max(pickV, GapBehaviours.Counter(e, name)); used++;
+					}
+					string said = used > 0 ? "use of " + used + " object(s) counting " + name : "";
+					if (now < need)
+					{
+						GapBehaviours.HostCount(e, new ObjAction { Verb = GapBehaviours.CountVerb, Target = name, Arg = "+" + (need - now) });
+						said += (said.Length > 0 ? ", " : "") + "counter " + name + " +" + (need - now);
+					}
+					return said;
 				}
 			}
 			catch (Exception x) { Debug.LogWarning("[CUSTOM ISLANDS] Quest step skip: giving what the step gives failed: " + x.Message); }
@@ -274,6 +340,70 @@ namespace DynamicIslands.Editor
 		/// set or group done already (its signal) is left alone, and a step asking for part of one (2 of 5) sets off nothing.
 		/// A step without a target ("read any note") or another kind of step: nothing.
 		/// </summary>
+		/// <summary>12-23: the shown object whose use sends the signal, used as the host's player would - all its actions,
+		/// not the signal alone: a bell rope that makes it night, a lever that opens the way on, a number box that opens a
+		/// chest. None shown: the shown object that brings a sender out used first (the second bell rope comes out when the
+		/// first is pulled), then the sender once its actions are over. What was used, or "" when nothing sends it (the
+		/// caller sends the signal itself then). Before, only the signal came: the town stayed in the day the next steps
+		/// are not in.</summary>
+		static string UseSender(IslandWorldState.Entry e, string sig)
+		{
+			if (e == null || e.Root == null || Behaviours.HasSignal(e, sig)) return "";
+			List<IslandObjectRef> senders = Behaviours.RefsOf(e).Where(r => Behaviours.ActionsOf(e, r.Index, "use").Any(a => a.Verb == "signal" && string.Equals(a.Arg.Trim(), sig, StringComparison.OrdinalIgnoreCase))).ToList();
+			foreach (IslandObjectRef r in senders)
+			{
+				bool visible, open;
+				Behaviours.StateNow(e, r, out visible, out open);
+				if (!visible) continue;
+				Behaviours.Fire(e, r.Index, "use", true, true);
+				return "use of object " + r.Index + " (sends " + sig + ")";
+			}
+			foreach (IslandObjectRef r in senders)
+			{
+				IslandObjectRef sender = r;
+				string by = BringOut(e, r, () =>
+				{
+					bool v, o;
+					if (e.Root == null || sender == null || Behaviours.HasSignal(e, sig)) return;
+					Behaviours.StateNow(e, sender, out v, out o);
+					if (v) Behaviours.Fire(e, sender.Index, "use", true, true);
+				});
+				if (by.Length > 0) return by + ", then of object " + r.Index + " (sends " + sig + ")";
+			}
+			return "";
+		}
+
+		/// <summary>12-23: a hidden object of a loaded island brought out as the host's player would: the shown object (not
+		/// one that moves the player) whose "use" shows it by name, used with all its actions - a bell rope that makes the
+		/// morning the next note is in, a first rope that puts the second one out - then, after its waits, "then". What was
+		/// used ("use of object 12"), or "" when the object is shown already or nothing shown brings it out.</summary>
+		static string BringOut(IslandWorldState.Entry e, IslandObjectRef hidden, Action then)
+		{
+			if (e == null || e.Root == null || hidden == null || string.IsNullOrEmpty(hidden.Name)) return "";
+			bool visible, open;
+			Behaviours.StateNow(e, hidden, out visible, out open);
+			if (visible) return "";
+			foreach (IslandObjectRef f in Behaviours.RefsOf(e).ToList())
+			{
+				if (f.Index == hidden.Index) continue;
+				List<ObjAction> acts = Behaviours.ActionsOf(e, f.Index, "use");
+				if (!acts.Any(a => a.Verb == "show" && string.Equals(a.Target.Trim(), hidden.Name, StringComparison.OrdinalIgnoreCase))) continue;
+				if (acts.Any(a => a.Verb == "teleport" || a.Verb == "moveto")) continue;
+				Behaviours.StateNow(e, f, out visible, out open);
+				if (!visible) continue;
+				Behaviours.Fire(e, f.Index, "use", true, true);
+				if (then != null && DynamicIslands.instance != null) DynamicIslands.instance.StartCoroutine(After(acts.Sum(a => a.Seconds) + 0.5f, then));
+				return "use of object " + f.Index;
+			}
+			return "";
+		}
+
+		static System.Collections.IEnumerator After(float seconds, Action then)
+		{
+			yield return new WaitForSeconds(seconds);
+			try { then(); } catch (Exception x) { Debug.LogWarning("[CUSTOM ISLANDS] Quest step skip: " + x.Message); }
+		}
+
 		internal static string Replay(IslandWorldState.Entry e, IslandQuest.Step s)
 		{
 			string ev = EventOf(s);
@@ -307,7 +437,14 @@ namespace DynamicIslands.Editor
 						int z = l.Zones.IndexOf(i);
 						if (z >= 0 && ContentState.IsUsed(e, TriggerZone.KeyBase + z)) continue;
 					}
-					if (e.Root != null) return ReplayLoaded(e, i, ev) ? ev + " of " + name + " set off" : "";
+					if (e.Root != null)
+					{
+						// (12-23: a note, islander or zone that is not out yet - the note at the lamp on the morning that is not
+						// like the others - brought out as the player would: the shown object whose use shows it, used first)
+						IslandObjectRef r = Behaviours.RefsOf(e).FirstOrDefault(x => x.Index == i);
+						string by = r != null ? BringOut(e, r, null) : "";
+						return ReplayLoaded(e, i, ev) ? ev + " of " + name + " set off" + (by.Length > 0 ? " (" + by + ")" : "") : by;
+					}
 					Behaviours.QueueSkipped(e, i, ev);
 					ReplayKept++;
 					return ev + " of " + name + " kept for when the island loads here";
@@ -346,7 +483,18 @@ namespace DynamicIslands.Editor
 			{
 				// (as LootCrate.Open after its claim: the checks - a key taken - the used mark, the loot, the "open" event)
 				LootCrate c = r.GetComponentInChildren<LootCrate>(true);
-				if (c == null || c.Looted || !Behaviours.Allows(e, index, "open")) return false;
+				if (c == null || c.Looted) return false;
+				// (12-23: a chest that opens on a signal - The Maker's Chest on its number box's "sevens" - the signal's sender
+				// used first as the player would, else the signal. Before, the skip moved on with the chest shut and the spot
+				// for the die still in it: the next step could not be done)
+				List<ObjCheck> checks = Behaviours.ChecksOf(e, index, "open");
+				if (checks.Count > 0 && !Behaviours.Passes(e, index, checks, Behaviours.AnyOf(e, index, "open"), false))
+					foreach (ObjCheck k in checks.Where(k => k.Kind == "signal" && !k.Not && k.Target.Length > 0 && !Behaviours.HasSignal(e, k.Target)).ToList())
+					{
+						UseSender(e, k.Target);
+						if (!Behaviours.HasSignal(e, k.Target)) Behaviours.SendSignal(e, k.Target);
+					}
+				if (!Behaviours.Allows(e, index, "open")) return false;
 				ContentState.MarkUsed(c.transform, c.StateKey);
 				TriggerZone.Give(c.ThisFill());
 				Behaviours.Fire(e, index, "open", true, true);

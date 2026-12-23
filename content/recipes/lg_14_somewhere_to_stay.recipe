@@ -6,6 +6,8 @@ include lib_areas
 include lib_features
 include lib_raft2
 include lib_lg
+include lib_ni7a
+include lib_ni34
 include lib_huts
 include lib_sea
 include lib_caves
@@ -226,6 +228,7 @@ clear from 10 12 to 9 2 r=3
 clear from 9 2 to 12 -6 r=3
 clear from 19 -6 to 30 -6 r=3
 clear from 0 4 to -11 -4 r=3
+brush flatten at -72.7 42 r=13 s=20 frames=600 h=-9
 posts off
 # --- the house: a white wooden house with a yellow door, two floors and a porch --------------------------------------------
 push at 0 15 h=9 yaw=0
@@ -2043,8 +2046,52 @@ step3 talk|Marit|1|Go down to the end of the jetty and stand with Marit for a mo
 step3 escort|Marit@supper|1|Walk Marit up to the long table on the lawn. She is not quick, and she stops to look back at the water
 quest3 done=Marit sits down at the end of the table, where she can still see the sea. Somebody passes her the bread. Out in the dark, something large breathes once more, and then goes on its way.
 quest3 reward=TradeToken*2;Rope*4
+# --- under the water: The Old House ----------------------------------------------------------------------------------------
+clear at -72.7 42 r=13 all
+call hw_sunkhouse x=-72.7 z=42 h=-9 yaw=120 rn=3 a=oldhousewalls chest=oldhousechest air=oldhouseair bub=oldhousebub dal=oldhousedoor
+prop oldhousedoor beh.use=Pull the door
+prop oldhousedoor beh.move=0,-2.6,0
+prop oldhousedoor beh.moveTime=2
+prop oldhousedoor beh.moveMode=switch
+prop oldhousedoor if.use=state|oldhousedoor|closed
+prop oldhousedoor on.use=sound||event:/raft/door/door_squeal\nopen|oldhousedoor
+prop oldhousechest note.title=The Old House
+loot oldhousechest Scrap*4;Glass*3;Rope*3;Nail*8;Cooked_Potato*2;TradeToken*2
+place Loot_SunkenBarrel - at -73.55 46.53 ground sit yaw=50
+place Loot_SunkenBarrel - at -77.47 40.14 ground sit yaw=200
+place VP_Spotlight - at -70.84 34.23 ground sit yaw=347
+place VP_Spotlight - at -76.01 50.26 ground sit yaw=158
+push at 0 0 h=0
+place Note_Paper oldhousenote at -77.78 42.39 ground y=0.4 drop yaw=120
+pop
+note oldhousenote Postcard, very wet | We built it too close to the water, and the water came to visit, and it stayed.\n\nSo we built the next one up the hill, with a yellow door so the boats can find it.\n\nThis one you can keep. The chest is in the back room. Mind the fish.
+place Creature_PufferFish oldhousefish at -80.49 46.5 h=-5
+prop oldhousefish creature.count=2
+scatter "Pickup_Landmark_SilverAlgae" 2 at -72.7 42 r=10 seed=14350 wet free=1.5
+call hw_note x=-41.6 z=24 yaw=120 al=oldhouseshore
+note oldhouseshore Sign by the water | The old house is out there to the west, under the sea. We still go and visit it sometimes.\n\nHold your breath at the door.
 # 12-22: a half step out of each hollow a player could drop into (CIReachTraps: 1.1-1.5 m steps)
 brush flatten from -2.65 58.35 to -2.65 56.95 r=1.2 s=20 frames=300 h=15.25
+# --- house piles (houseloot.py) ---
+push at 0 15 h=9 yaw=0
+place Pickup_Landmark_Plank_Land - at -6.0 -5.3 y=0.60 drop yaw=41
+pop
+push at 0 15 h=9 yaw=0
+place Pickup_Landmark_Plank_Land - at -5.5 -3.2 y=0.60 drop yaw=200
+pop
+push at 0 15 h=9 yaw=0
+place "Pickup_Landmark_Scrap 1_Land" - at 1.7 3.1 y=3.80 drop yaw=251
+pop
+push at 0 15 h=9 yaw=0
+place "Pickup_Landmark_Scrap 2_Land" - at 3.6 -5.3 y=3.80 drop yaw=119
+pop
+push at 0 15 h=9 yaw=0
+place "Pickup_Landmark_Scrap 2_Land" - at -6.3 4.4 y=3.80 drop yaw=69
+pop
+push at 0 15 h=9 yaw=0
+place Pickup_Landmark_Plastic3_Land - at -0.5 -4.1 y=3.80 drop yaw=104
+pop
+# --- end house piles ---
 # hanging rocks
 clear at -17.5 45.0 r=1.2 all only=^SmallBoulder2\b
 clear at -7.0 33.9 r=1.2 all only=^SmallBoulder2\b

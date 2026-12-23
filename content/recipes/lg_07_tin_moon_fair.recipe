@@ -1640,7 +1640,7 @@ pop
 pop
 prop payout obj.name=payout
 prop payout beh.use=Push the slip through the payout window
-prop payout if.use=quest|10\ntake|story:lgslip|1
+prop payout if.use=quest|11\ntake|story:lgslip|1
 prop payout on.use=sound||event:/raft/door/drawer_close\nmessage||The little shutter snaps open, stamps your slip PAID IN FULL, ONE MOON, and snaps shut again.\nhide|Pim Dray\nhide|Posy Dray\nshow|Pim and Posy\nsignal||paid
 prop payout else.use=message||A small brass shutter: WINNINGS PAID ON PRESENTATION OF THE SLIP. You have no slip to present.
 place RopeFence_Medium - at -15 -16 ground sit tilt=350.2 yaw=314.0 roll=336.9
@@ -1756,7 +1756,7 @@ place TP_Moontown_Barrel01_Clean funnel at 4.2 2.6 y=0 yaw=0 sit
 prop funnel obj.name=funnel
 prop funnel beh.use=Pour in the lemonade
 prop funnel col.mode=box
-prop funnel if.use=quest|6\ntake|story:lgkeg|1
+prop funnel if.use=quest|7\ntake|story:lgkeg|1
 prop funnel on.use=sound||event:/exploring/utopia/scale/6_oildrum\nmessage||Glug. Glug. Something inside the rocket says "ooh". Posy writes FULL on the side in chalk. Now it has to be dark.\nsignal||fuelled
 prop funnel else.use=message||A barrel with a hose and a label: LEMONADE ONLY. The twins keep theirs under the hill.
 call lg_box x=9.4 y=0.55 z=9.5 w=0.2 h=1.1 d=0.2 al=pole
@@ -1788,7 +1788,7 @@ prop sparks atmo.lightAmount=0
 pop
 prop fuse obj.name=fuse
 prop fuse beh.use=Light the fuse
-prop fuse if.use=quest|8\n!signal|launch\ncount|fuse|=0
+prop fuse if.use=quest|9\n!signal|launch\ncount|fuse|=0
 prop fuse on.use=count|fuse|=1\nsound||event:/weapons/firework/launch\nmessage||The fuse fizzes along the sand. Posy: "TEN." Pim: "Nine." Posy: "We always skip to the good part."\nwait|3\nmessage||Three.\nsound||event:/ui/click\nwait|1\nmessage||Two.\nsound||event:/ui/click\nwait|1\nmessage||One.\nsound||event:/ui/click\nwait|1\nshow|sparks\nsound||event:/exploring/obstacles/rocketlaunch\nopen|rocket\nwait|1.6\nopen|moon\nmessage||It goes up. All three caravans of it. And it takes the moon along.\nwait|3\nsound||event:/weapons/firework/explode\nwait|3\nsound||event:/weapons/firework/explode\nwait|5\nhide|rocket\nhide|sparks\nmessage||The rocket is gone. The tin moon is not. It hangs up there next to the real one, as if somebody had promised it to somebody.\njournal|The moon is up|The rocket let go of the tin moon at the very top, and there it stays. Something small with a striped parachute is coming down on the launch hill.\nmoveto|nose|nose up,0\nmoveto|chute|chute up,0\nshow|nose\nshow|chute\nwait|.5\nmoveto|nose|nose dn,8\nmoveto|chute|chute dn,8\nwait|8.2\nhide|chute\nsignal||launch
 prop fuse else.use=message||Not yet: the barrel must be full, the sky must be dark, and nobody lights a fuse twice. If the fuse has gone out half way, pull the cord next to it and light it again.
 place Loot_Chest nose at 7.5 45.5 ground yaw=200 sit
@@ -1887,7 +1887,7 @@ place Story_Islander posy at 5.6 60.5 ground yaw=200
 prop posy obj.name=Posy Dray
 prop posy islander.character=Maya
 prop posy islander.pose=stand
-prop posy talk.text=Mrs. Buttons! You went with Mrs. Buttons! We have been waiting years for somebody to do that again.\n---\nSo the rocket is yours. It has never flown. It wants three things: our lemonade, the dark, and somebody to light it, because we both want to and neither will let the other.\n---\nThe lemonade is under this hill, in The Twins' Strongbox. There are three ways in and we hid all of them. One is behind something stripy.\n> Is it really lemonade?\n> Why a rocket?\n> What about the moon on the wire?
+prop posy talk.text=Mrs. Buttons! You went with Mrs. Buttons! We have been waiting years for somebody to do that again.\n---\nSo the rocket is yours. It has never flown. It wants four things: a course, our lemonade, the dark, and somebody to light it, because we both want to and neither will let the other.\n---\nThe course is set at the top of the Moonshot Tower, in Tomorrow Town, west of the race track. Our uncle built the whole town for the fair. The lift still works, mostly. The course card is kept somewhere in the tower.\n---\nThe lemonade is under this hill, in The Twins' Strongbox. There are three ways in and we hid all of them. One is behind something stripy.\n> Is it really lemonade?\n> Why a rocket?\n> What about the moon on the wire?
 prop posy on.choice1=message||It was lemonade when it went in.
 prop posy on.choice2=message||A man promised his little girl the moon. Somebody had to look into how.
 prop posy on.choice3=message||Tin. Four metres of washtub each side. From down on the beach you cannot tell it from the other one. That was the whole idea.
@@ -2058,6 +2058,727 @@ place Note_Paper cagepaper at -47.4 58.4 y=3.05 yaw=200
 note cagesign WINTERING CAGE - KEEP OUT | Property of P. & P. Dray.\n\nBIG LAUGHING LOU, the hyena who knows your name, is having her winter rest. She is very old, VERY big and VERY cross. She has friends.\n\nThe takings from the lean year are down there with her, in a tin box. They can stay there.\n\nIf you must: not alone. Two of you, and a long spear each.
 note cagepaper The Last Feed | Pim - I fed her through the bars and the bars aren't there any more. She laughs when she is hurt and then the others come, out of the holes in the back wall. I am NOT going down there again on my own and neither are you. The takings can wait for spring. - Posy
 pop
+# --- Tomorrow Town: the Moonshot Tower -------------------------------------------------------------------------------------
+clear at -36 6 r=8.6
+push at 0 0 h=0
+call lg_box x=-30.15 y=3.45 z=2.5 w=0.3 h=1.2 d=5 al=twhite
+call lg_box x=-30.15 y=3.45 z=9.5 w=0.3 h=1.2 d=5 al=twhite
+call lg_box x=-41.85 y=3.45 z=6 w=0.3 h=1.2 d=12 al=twhite
+call lg_box x=-36 y=3.45 z=0.15 w=11.4 h=1.2 d=0.3 al=twhite
+call lg_box x=-36 y=3.45 z=11.85 w=11.4 h=1.2 d=0.3 al=twhite
+call lg_box x=-30.15 y=5.4 z=2.5 w=0.3 h=2.7 d=5 al=tglass
+call lg_box x=-30.15 y=6.35 z=6 w=0.3 h=0.8 d=2 al=tglass
+call lg_box x=-30.15 y=5.4 z=9.5 w=0.3 h=2.7 d=5 al=tglass
+call lg_box x=-41.85 y=5.4 z=6 w=0.3 h=2.7 d=12 al=tglass
+call lg_box x=-36 y=5.4 z=0.15 w=11.4 h=2.7 d=0.3 al=tglass
+call lg_box x=-36 y=5.4 z=11.85 w=11.4 h=2.7 d=0.3 al=tglass
+call lg_box x=-30.15 y=7.05 z=2.5 w=0.3 h=0.6 d=5 al=twhite
+call lg_box x=-30.15 y=6.65 z=6 w=0.3 h=1.4 d=2 al=twhite
+call lg_box x=-30.15 y=7.05 z=9.5 w=0.3 h=0.6 d=5 al=twhite
+call lg_box x=-41.85 y=7.05 z=6 w=0.3 h=0.6 d=12 al=twhite
+call lg_box x=-36 y=7.05 z=0.15 w=11.4 h=0.6 d=0.3 al=twhite
+call lg_box x=-36 y=7.05 z=11.85 w=11.4 h=0.6 d=0.3 al=twhite
+call lg_box x=-40 y=5.4 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-40 y=5.4 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=5.4 z=2 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=5.4 z=2 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-38 y=5.4 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-38 y=5.4 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=5.4 z=4 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=5.4 z=4 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-36 y=5.4 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-36 y=5.4 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-34 y=5.4 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-34 y=5.4 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=5.4 z=8 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=5.4 z=8 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-32 y=5.4 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-32 y=5.4 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=5.4 z=10 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=5.4 z=10 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-30.15 y=7.95 z=6 w=0.3 h=1.2 d=12 al=twhite
+call lg_box x=-41.85 y=7.95 z=6 w=0.3 h=1.2 d=12 al=twhite
+call lg_box x=-36 y=7.95 z=0.15 w=11.4 h=1.2 d=0.3 al=twhite
+call lg_box x=-36 y=7.95 z=11.85 w=11.4 h=1.2 d=0.3 al=twhite
+call lg_box x=-30.15 y=9.9 z=6 w=0.3 h=2.7 d=12 al=tglass
+call lg_box x=-41.85 y=9.9 z=6 w=0.3 h=2.7 d=12 al=tglass
+call lg_box x=-36 y=9.9 z=0.15 w=11.4 h=2.7 d=0.3 al=tglass
+call lg_box x=-36 y=9.9 z=11.85 w=11.4 h=2.7 d=0.3 al=tglass
+call lg_box x=-30.15 y=11.55 z=6 w=0.3 h=0.6 d=12 al=twhite
+call lg_box x=-41.85 y=11.55 z=6 w=0.3 h=0.6 d=12 al=twhite
+call lg_box x=-36 y=11.55 z=0.15 w=11.4 h=0.6 d=0.3 al=twhite
+call lg_box x=-36 y=11.55 z=11.85 w=11.4 h=0.6 d=0.3 al=twhite
+call lg_box x=-40 y=9.9 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-40 y=9.9 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=9.9 z=2 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=9.9 z=2 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-38 y=9.9 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-38 y=9.9 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=9.9 z=4 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=9.9 z=4 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-36 y=9.9 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-36 y=9.9 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=9.9 z=6 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=9.9 z=6 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-34 y=9.9 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-34 y=9.9 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=9.9 z=8 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=9.9 z=8 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-32 y=9.9 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-32 y=9.9 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=9.9 z=10 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=9.9 z=10 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-30.15 y=12.45 z=6 w=0.3 h=1.2 d=12 al=twhite
+call lg_box x=-41.85 y=12.45 z=6 w=0.3 h=1.2 d=12 al=twhite
+call lg_box x=-36 y=12.45 z=0.15 w=11.4 h=1.2 d=0.3 al=twhite
+call lg_box x=-36 y=12.45 z=11.85 w=11.4 h=1.2 d=0.3 al=twhite
+call lg_box x=-30.15 y=14.4 z=6 w=0.3 h=2.7 d=12 al=tglass
+call lg_box x=-41.85 y=14.4 z=6 w=0.3 h=2.7 d=12 al=tglass
+call lg_box x=-36 y=14.4 z=0.15 w=11.4 h=2.7 d=0.3 al=tglass
+call lg_box x=-36 y=14.4 z=11.85 w=11.4 h=2.7 d=0.3 al=tglass
+call lg_box x=-30.15 y=16.05 z=6 w=0.3 h=0.6 d=12 al=twhite
+call lg_box x=-41.85 y=16.05 z=6 w=0.3 h=0.6 d=12 al=twhite
+call lg_box x=-36 y=16.05 z=0.15 w=11.4 h=0.6 d=0.3 al=twhite
+call lg_box x=-36 y=16.05 z=11.85 w=11.4 h=0.6 d=0.3 al=twhite
+call lg_box x=-40 y=14.4 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-40 y=14.4 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=14.4 z=2 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=14.4 z=2 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-38 y=14.4 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-38 y=14.4 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=14.4 z=4 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=14.4 z=4 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-36 y=14.4 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-36 y=14.4 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=14.4 z=6 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=14.4 z=6 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-34 y=14.4 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-34 y=14.4 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=14.4 z=8 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=14.4 z=8 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-32 y=14.4 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-32 y=14.4 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=14.4 z=10 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=14.4 z=10 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-30.15 y=16.95 z=6 w=0.3 h=1.2 d=12 al=twhite
+call lg_box x=-41.85 y=16.95 z=6 w=0.3 h=1.2 d=12 al=twhite
+call lg_box x=-36 y=16.95 z=0.15 w=11.4 h=1.2 d=0.3 al=twhite
+call lg_box x=-36 y=16.95 z=11.85 w=11.4 h=1.2 d=0.3 al=twhite
+call lg_box x=-30.15 y=18.9 z=6 w=0.3 h=2.7 d=12 al=tglass
+call lg_box x=-41.85 y=18.9 z=6 w=0.3 h=2.7 d=12 al=tglass
+call lg_box x=-36 y=18.9 z=0.15 w=11.4 h=2.7 d=0.3 al=tglass
+call lg_box x=-36 y=18.9 z=11.85 w=11.4 h=2.7 d=0.3 al=tglass
+call lg_box x=-30.15 y=20.55 z=6 w=0.3 h=0.6 d=12 al=twhite
+call lg_box x=-41.85 y=20.55 z=6 w=0.3 h=0.6 d=12 al=twhite
+call lg_box x=-36 y=20.55 z=0.15 w=11.4 h=0.6 d=0.3 al=twhite
+call lg_box x=-36 y=20.55 z=11.85 w=11.4 h=0.6 d=0.3 al=twhite
+call lg_box x=-40 y=18.9 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-40 y=18.9 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=18.9 z=2 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=18.9 z=2 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-38 y=18.9 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-38 y=18.9 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=18.9 z=4 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=18.9 z=4 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-36 y=18.9 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-36 y=18.9 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=18.9 z=6 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=18.9 z=6 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-34 y=18.9 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-34 y=18.9 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=18.9 z=8 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=18.9 z=8 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-32 y=18.9 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-32 y=18.9 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=18.9 z=10 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=18.9 z=10 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-30.15 y=21.45 z=6 w=0.3 h=1.2 d=12 al=twhite
+call lg_box x=-41.85 y=21.45 z=6 w=0.3 h=1.2 d=12 al=twhite
+call lg_box x=-36 y=21.45 z=0.15 w=11.4 h=1.2 d=0.3 al=twhite
+call lg_box x=-36 y=21.45 z=11.85 w=11.4 h=1.2 d=0.3 al=twhite
+call lg_box x=-30.15 y=23.4 z=6 w=0.3 h=2.7 d=12 al=tglass
+call lg_box x=-41.85 y=23.4 z=6 w=0.3 h=2.7 d=12 al=tglass
+call lg_box x=-36 y=23.4 z=0.15 w=11.4 h=2.7 d=0.3 al=tglass
+call lg_box x=-36 y=23.4 z=11.85 w=11.4 h=2.7 d=0.3 al=tglass
+call lg_box x=-30.15 y=25.05 z=6 w=0.3 h=0.6 d=12 al=twhite
+call lg_box x=-41.85 y=25.05 z=6 w=0.3 h=0.6 d=12 al=twhite
+call lg_box x=-36 y=25.05 z=0.15 w=11.4 h=0.6 d=0.3 al=twhite
+call lg_box x=-36 y=25.05 z=11.85 w=11.4 h=0.6 d=0.3 al=twhite
+call lg_box x=-40 y=23.4 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-40 y=23.4 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=23.4 z=2 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=23.4 z=2 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-38 y=23.4 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-38 y=23.4 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=23.4 z=4 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=23.4 z=4 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-36 y=23.4 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-36 y=23.4 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=23.4 z=6 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=23.4 z=6 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-34 y=23.4 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-34 y=23.4 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=23.4 z=8 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=23.4 z=8 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-32 y=23.4 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-32 y=23.4 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=23.4 z=10 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=23.4 z=10 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-30.15 y=25.95 z=6 w=0.3 h=1.2 d=12 al=twhite
+call lg_box x=-41.85 y=25.95 z=6 w=0.3 h=1.2 d=12 al=twhite
+call lg_box x=-36 y=25.95 z=0.15 w=11.4 h=1.2 d=0.3 al=twhite
+call lg_box x=-36 y=25.95 z=11.85 w=11.4 h=1.2 d=0.3 al=twhite
+call lg_box x=-30.15 y=27.9 z=6 w=0.3 h=2.7 d=12 al=tglass
+call lg_box x=-41.85 y=27.9 z=6 w=0.3 h=2.7 d=12 al=tglass
+call lg_box x=-36 y=27.9 z=0.15 w=11.4 h=2.7 d=0.3 al=tglass
+call lg_box x=-36 y=27.9 z=11.85 w=11.4 h=2.7 d=0.3 al=tglass
+call lg_box x=-30.15 y=29.55 z=6 w=0.3 h=0.6 d=12 al=twhite
+call lg_box x=-41.85 y=29.55 z=6 w=0.3 h=0.6 d=12 al=twhite
+call lg_box x=-36 y=29.55 z=0.15 w=11.4 h=0.6 d=0.3 al=twhite
+call lg_box x=-36 y=29.55 z=11.85 w=11.4 h=0.6 d=0.3 al=twhite
+call lg_box x=-40 y=27.9 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-40 y=27.9 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=27.9 z=2 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=27.9 z=2 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-38 y=27.9 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-38 y=27.9 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=27.9 z=4 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=27.9 z=4 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-36 y=27.9 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-36 y=27.9 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=27.9 z=6 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=27.9 z=6 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-34 y=27.9 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-34 y=27.9 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=27.9 z=8 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=27.9 z=8 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-32 y=27.9 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-32 y=27.9 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=27.9 z=10 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=27.9 z=10 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-30.15 y=30.45 z=6 w=0.3 h=1.2 d=12 al=twhite
+call lg_box x=-41.85 y=30.45 z=6 w=0.3 h=1.2 d=12 al=twhite
+call lg_box x=-36 y=30.45 z=0.15 w=11.4 h=1.2 d=0.3 al=twhite
+call lg_box x=-36 y=30.45 z=11.85 w=11.4 h=1.2 d=0.3 al=twhite
+call lg_box x=-30.15 y=32.4 z=6 w=0.3 h=2.7 d=12 al=tglass
+call lg_box x=-41.85 y=32.4 z=6 w=0.3 h=2.7 d=12 al=tglass
+call lg_box x=-36 y=32.4 z=0.15 w=11.4 h=2.7 d=0.3 al=tglass
+call lg_box x=-36 y=32.4 z=11.85 w=11.4 h=2.7 d=0.3 al=tglass
+call lg_box x=-30.15 y=34.05 z=6 w=0.3 h=0.6 d=12 al=twhite
+call lg_box x=-41.85 y=34.05 z=6 w=0.3 h=0.6 d=12 al=twhite
+call lg_box x=-36 y=34.05 z=0.15 w=11.4 h=0.6 d=0.3 al=twhite
+call lg_box x=-36 y=34.05 z=11.85 w=11.4 h=0.6 d=0.3 al=twhite
+call lg_box x=-40 y=32.4 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-40 y=32.4 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=32.4 z=2 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=32.4 z=2 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-38 y=32.4 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-38 y=32.4 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=32.4 z=4 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=32.4 z=4 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-36 y=32.4 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-36 y=32.4 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=32.4 z=6 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=32.4 z=6 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-34 y=32.4 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-34 y=32.4 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=32.4 z=8 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=32.4 z=8 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-32 y=32.4 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-32 y=32.4 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=32.4 z=10 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=32.4 z=10 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-30.15 y=34.95 z=6 w=0.3 h=1.2 d=12 al=twhite
+call lg_box x=-41.85 y=34.95 z=6 w=0.3 h=1.2 d=12 al=twhite
+call lg_box x=-36 y=34.95 z=0.15 w=11.4 h=1.2 d=0.3 al=twhite
+call lg_box x=-36 y=34.95 z=11.85 w=11.4 h=1.2 d=0.3 al=twhite
+call lg_box x=-30.15 y=36.9 z=6 w=0.3 h=2.7 d=12 al=tglass
+call lg_box x=-41.85 y=36.9 z=6 w=0.3 h=2.7 d=12 al=tglass
+call lg_box x=-36 y=36.9 z=0.15 w=11.4 h=2.7 d=0.3 al=tglass
+call lg_box x=-36 y=36.9 z=11.85 w=11.4 h=2.7 d=0.3 al=tglass
+call lg_box x=-30.15 y=38.55 z=6 w=0.3 h=0.6 d=12 al=twhite
+call lg_box x=-41.85 y=38.55 z=6 w=0.3 h=0.6 d=12 al=twhite
+call lg_box x=-36 y=38.55 z=0.15 w=11.4 h=0.6 d=0.3 al=twhite
+call lg_box x=-36 y=38.55 z=11.85 w=11.4 h=0.6 d=0.3 al=twhite
+call lg_box x=-40 y=36.9 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-40 y=36.9 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=36.9 z=2 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=36.9 z=2 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-38 y=36.9 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-38 y=36.9 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=36.9 z=4 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=36.9 z=4 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-36 y=36.9 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-36 y=36.9 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=36.9 z=6 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=36.9 z=6 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-34 y=36.9 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-34 y=36.9 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=36.9 z=8 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=36.9 z=8 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-32 y=36.9 z=-0.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-32 y=36.9 z=12.06 w=0.14 h=2.7 d=0.36 al=twhite
+call lg_box x=-42.06 y=36.9 z=10 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-29.94 y=36.9 z=10 w=0.36 h=2.7 d=0.14 al=twhite
+call lg_box x=-30.15 y=39.75 z=6 w=0.3 h=1.8 d=12 al=twhite
+call lg_box x=-41.85 y=39.75 z=6 w=0.3 h=1.8 d=12 al=twhite
+call lg_box x=-36 y=39.75 z=0.15 w=11.4 h=1.8 d=0.3 al=twhite
+call lg_box x=-36 y=39.75 z=11.85 w=11.4 h=1.8 d=0.3 al=twhite
+push at -29.96 6 y=39.05 yaw=-90
+call lg_ch_M x=-4.575 y=0 z=0 c=0.25 d=0.08 al=tgold
+call lg_ch_O x=-3.375 y=0 z=0 c=0.25 d=0.08 al=tgold
+call lg_ch_O x=-2.175 y=0 z=0 c=0.25 d=0.08 al=tgold
+call lg_ch_N x=-0.975 y=0 z=0 c=0.25 d=0.08 al=tgold
+call lg_ch_S x=0.225 y=0 z=0 c=0.25 d=0.08 al=tgold
+call lg_ch_H x=1.425 y=0 z=0 c=0.25 d=0.08 al=tgold
+call lg_ch_O x=2.625 y=0 z=0 c=0.25 d=0.08 al=tgold
+call lg_ch_T x=3.825 y=0 z=0 c=0.25 d=0.08 al=tgold
+pop
+call lg_box x=-29.95 y=4.625 z=4.925 w=0.14 h=2.95 d=0.15 al=tgold
+call lg_box x=-29.95 y=4.625 z=7.075 w=0.14 h=2.95 d=0.15 al=tgold
+call lg_box x=-29.21 y=6.175 z=6 w=1.62 h=0.15 d=3.2 al=twhite
+call lg_box x=-29.2 y=3 z=6 w=1.6 h=0.3 d=2.8 al=twhite
+call lg_box x=-36 y=3 z=5.3 w=11.4 h=0.3 d=7 al=tfloor
+call lg_box x=-34.5 y=3 z=10.25 w=8.4 h=0.3 d=2.9 al=tfloor
+call lg_box x=-36 y=3 z=1.05 w=11.4 h=0.3 d=1.5 al=tfloor
+call lg_box x=-36 y=7.5 z=5.3 w=11.4 h=0.3 d=7 al=tfloor
+call lg_box x=-34.5 y=7.5 z=10.25 w=8.4 h=0.3 d=2.9 al=tfloor
+call lg_box x=-37.95 y=7.5 z=1.05 w=7.5 h=0.3 d=1.5 al=tfloor
+call lg_box x=-31.55 y=7.5 z=1.05 w=2.5 h=0.3 d=1.5 al=tfloor
+call lg_box x=-34.2 y=8.15 z=1.05 w=0.08 h=0.08 d=1.48 al=tsteel
+call lg_box x=-34.2 y=8.65 z=1.05 w=0.08 h=0.08 d=1.48 al=tsteel
+call lg_box x=-34.2 y=8.16 z=0.35 w=0.1 h=1.06 d=0.1 al=tsteel
+call lg_box x=-34.2 y=8.16 z=1.75 w=0.1 h=1.06 d=0.1 al=tsteel
+call lg_box x=-32.8 y=8.15 z=1.05 w=0.08 h=0.08 d=1.48 al=tsteel
+call lg_box x=-32.8 y=8.65 z=1.05 w=0.08 h=0.08 d=1.48 al=tsteel
+call lg_box x=-32.8 y=8.16 z=0.35 w=0.1 h=1.06 d=0.1 al=tsteel
+call lg_box x=-32.8 y=8.16 z=1.75 w=0.1 h=1.06 d=0.1 al=tsteel
+call lg_box x=-36 y=12 z=5.3 w=11.4 h=0.3 d=7 al=tfloor
+call lg_box x=-34.5 y=12 z=10.25 w=8.4 h=0.3 d=2.9 al=tfloor
+call lg_box x=-39.45 y=12 z=1.05 w=4.5 h=0.3 d=1.5 al=tfloor
+call lg_box x=-33.05 y=12 z=1.05 w=5.5 h=0.3 d=1.5 al=tfloor
+call lg_box x=-37.2 y=12.65 z=1.05 w=0.08 h=0.08 d=1.48 al=tsteel
+call lg_box x=-37.2 y=13.15 z=1.05 w=0.08 h=0.08 d=1.48 al=tsteel
+call lg_box x=-37.2 y=12.66 z=0.35 w=0.1 h=1.06 d=0.1 al=tsteel
+call lg_box x=-37.2 y=12.66 z=1.75 w=0.1 h=1.06 d=0.1 al=tsteel
+call lg_box x=-35.8 y=12.65 z=1.05 w=0.08 h=0.08 d=1.48 al=tsteel
+call lg_box x=-35.8 y=13.15 z=1.05 w=0.08 h=0.08 d=1.48 al=tsteel
+call lg_box x=-35.8 y=12.66 z=0.35 w=0.1 h=1.06 d=0.1 al=tsteel
+call lg_box x=-35.8 y=12.66 z=1.75 w=0.1 h=1.06 d=0.1 al=tsteel
+call lg_box x=-36 y=16.5 z=5.3 w=11.4 h=0.3 d=7 al=tfloor
+call lg_box x=-34.5 y=16.5 z=10.25 w=8.4 h=0.3 d=2.9 al=tfloor
+call lg_box x=-37.95 y=16.5 z=1.05 w=7.5 h=0.3 d=1.5 al=tfloor
+call lg_box x=-31.55 y=16.5 z=1.05 w=2.5 h=0.3 d=1.5 al=tfloor
+call lg_box x=-34.2 y=17.15 z=1.05 w=0.08 h=0.08 d=1.48 al=tsteel
+call lg_box x=-34.2 y=17.65 z=1.05 w=0.08 h=0.08 d=1.48 al=tsteel
+call lg_box x=-34.2 y=17.16 z=0.35 w=0.1 h=1.06 d=0.1 al=tsteel
+call lg_box x=-34.2 y=17.16 z=1.75 w=0.1 h=1.06 d=0.1 al=tsteel
+call lg_box x=-32.8 y=17.15 z=1.05 w=0.08 h=0.08 d=1.48 al=tsteel
+call lg_box x=-32.8 y=17.65 z=1.05 w=0.08 h=0.08 d=1.48 al=tsteel
+call lg_box x=-32.8 y=17.16 z=0.35 w=0.1 h=1.06 d=0.1 al=tsteel
+call lg_box x=-32.8 y=17.16 z=1.75 w=0.1 h=1.06 d=0.1 al=tsteel
+call lg_box x=-36 y=21 z=5.3 w=11.4 h=0.3 d=7 al=tfloor
+call lg_box x=-34.5 y=21 z=10.25 w=8.4 h=0.3 d=2.9 al=tfloor
+call lg_box x=-39.45 y=21 z=1.05 w=4.5 h=0.3 d=1.5 al=tfloor
+call lg_box x=-33.05 y=21 z=1.05 w=5.5 h=0.3 d=1.5 al=tfloor
+call lg_box x=-37.2 y=21.65 z=1.05 w=0.08 h=0.08 d=1.48 al=tsteel
+call lg_box x=-37.2 y=22.15 z=1.05 w=0.08 h=0.08 d=1.48 al=tsteel
+call lg_box x=-37.2 y=21.66 z=0.35 w=0.1 h=1.06 d=0.1 al=tsteel
+call lg_box x=-37.2 y=21.66 z=1.75 w=0.1 h=1.06 d=0.1 al=tsteel
+call lg_box x=-35.8 y=21.65 z=1.05 w=0.08 h=0.08 d=1.48 al=tsteel
+call lg_box x=-35.8 y=22.15 z=1.05 w=0.08 h=0.08 d=1.48 al=tsteel
+call lg_box x=-35.8 y=21.66 z=0.35 w=0.1 h=1.06 d=0.1 al=tsteel
+call lg_box x=-35.8 y=21.66 z=1.75 w=0.1 h=1.06 d=0.1 al=tsteel
+call lg_box x=-36 y=25.5 z=5.3 w=11.4 h=0.3 d=7 al=tfloor
+call lg_box x=-34.5 y=25.5 z=10.25 w=8.4 h=0.3 d=2.9 al=tfloor
+call lg_box x=-37.95 y=25.5 z=1.05 w=7.5 h=0.3 d=1.5 al=tfloor
+call lg_box x=-31.55 y=25.5 z=1.05 w=2.5 h=0.3 d=1.5 al=tfloor
+call lg_box x=-34.2 y=26.15 z=1.05 w=0.08 h=0.08 d=1.48 al=tsteel
+call lg_box x=-34.2 y=26.65 z=1.05 w=0.08 h=0.08 d=1.48 al=tsteel
+call lg_box x=-34.2 y=26.16 z=0.35 w=0.1 h=1.06 d=0.1 al=tsteel
+call lg_box x=-34.2 y=26.16 z=1.75 w=0.1 h=1.06 d=0.1 al=tsteel
+call lg_box x=-32.8 y=26.15 z=1.05 w=0.08 h=0.08 d=1.48 al=tsteel
+call lg_box x=-32.8 y=26.65 z=1.05 w=0.08 h=0.08 d=1.48 al=tsteel
+call lg_box x=-32.8 y=26.16 z=0.35 w=0.1 h=1.06 d=0.1 al=tsteel
+call lg_box x=-32.8 y=26.16 z=1.75 w=0.1 h=1.06 d=0.1 al=tsteel
+call lg_box x=-36 y=30 z=5.3 w=11.4 h=0.3 d=7 al=tfloor
+call lg_box x=-34.5 y=30 z=10.25 w=8.4 h=0.3 d=2.9 al=tfloor
+call lg_box x=-39.45 y=30 z=1.05 w=4.5 h=0.3 d=1.5 al=tfloor
+call lg_box x=-33.05 y=30 z=1.05 w=5.5 h=0.3 d=1.5 al=tfloor
+call lg_box x=-37.2 y=30.65 z=1.05 w=0.08 h=0.08 d=1.48 al=tsteel
+call lg_box x=-37.2 y=31.15 z=1.05 w=0.08 h=0.08 d=1.48 al=tsteel
+call lg_box x=-37.2 y=30.66 z=0.35 w=0.1 h=1.06 d=0.1 al=tsteel
+call lg_box x=-37.2 y=30.66 z=1.75 w=0.1 h=1.06 d=0.1 al=tsteel
+call lg_box x=-35.8 y=30.65 z=1.05 w=0.08 h=0.08 d=1.48 al=tsteel
+call lg_box x=-35.8 y=31.15 z=1.05 w=0.08 h=0.08 d=1.48 al=tsteel
+call lg_box x=-35.8 y=30.66 z=0.35 w=0.1 h=1.06 d=0.1 al=tsteel
+call lg_box x=-35.8 y=30.66 z=1.75 w=0.1 h=1.06 d=0.1 al=tsteel
+call lg_box x=-36 y=34.5 z=5.3 w=11.4 h=0.3 d=7 al=tfloor
+call lg_box x=-34.5 y=34.5 z=10.25 w=8.4 h=0.3 d=2.9 al=tfloor
+call lg_box x=-37.95 y=34.5 z=1.05 w=7.5 h=0.3 d=1.5 al=tfloor
+call lg_box x=-31.55 y=34.5 z=1.05 w=2.5 h=0.3 d=1.5 al=tfloor
+call lg_box x=-34.2 y=35.15 z=1.05 w=0.08 h=0.08 d=1.48 al=tsteel
+call lg_box x=-34.2 y=35.65 z=1.05 w=0.08 h=0.08 d=1.48 al=tsteel
+call lg_box x=-34.2 y=35.16 z=0.35 w=0.1 h=1.06 d=0.1 al=tsteel
+call lg_box x=-34.2 y=35.16 z=1.75 w=0.1 h=1.06 d=0.1 al=tsteel
+call lg_box x=-32.8 y=35.15 z=1.05 w=0.08 h=0.08 d=1.48 al=tsteel
+call lg_box x=-32.8 y=35.65 z=1.05 w=0.08 h=0.08 d=1.48 al=tsteel
+call lg_box x=-32.8 y=35.16 z=0.35 w=0.1 h=1.06 d=0.1 al=tsteel
+call lg_box x=-32.8 y=35.16 z=1.75 w=0.1 h=1.06 d=0.1 al=tsteel
+call lg_box x=-39.45 y=39 z=1.05 w=4.5 h=0.3 d=1.5 al=twhite
+call lg_box x=-33.05 y=39 z=1.05 w=5.5 h=0.3 d=1.5 al=twhite
+call lg_box x=-36 y=39 z=6.75 w=11.4 h=0.3 d=9.9 al=twhite
+call lg_box x=-36 y=7.34 z=5.3 w=11.4 h=0.02 d=7 al=twhite
+call lg_box x=-34.5 y=7.34 z=10.25 w=8.4 h=0.02 d=2.9 al=twhite
+call lg_box x=-37.95 y=7.34 z=1.05 w=7.5 h=0.02 d=1.5 al=twhite
+call lg_box x=-31.55 y=7.34 z=1.05 w=2.5 h=0.02 d=1.5 al=twhite
+call lg_box x=-36 y=11.84 z=5.3 w=11.4 h=0.02 d=7 al=twhite
+call lg_box x=-34.5 y=11.84 z=10.25 w=8.4 h=0.02 d=2.9 al=twhite
+call lg_box x=-39.45 y=11.84 z=1.05 w=4.5 h=0.02 d=1.5 al=twhite
+call lg_box x=-33.05 y=11.84 z=1.05 w=5.5 h=0.02 d=1.5 al=twhite
+call lg_box x=-36 y=16.34 z=5.3 w=11.4 h=0.02 d=7 al=twhite
+call lg_box x=-34.5 y=16.34 z=10.25 w=8.4 h=0.02 d=2.9 al=twhite
+call lg_box x=-37.95 y=16.34 z=1.05 w=7.5 h=0.02 d=1.5 al=twhite
+call lg_box x=-31.55 y=16.34 z=1.05 w=2.5 h=0.02 d=1.5 al=twhite
+call lg_box x=-36 y=20.84 z=5.3 w=11.4 h=0.02 d=7 al=twhite
+call lg_box x=-34.5 y=20.84 z=10.25 w=8.4 h=0.02 d=2.9 al=twhite
+call lg_box x=-39.45 y=20.84 z=1.05 w=4.5 h=0.02 d=1.5 al=twhite
+call lg_box x=-33.05 y=20.84 z=1.05 w=5.5 h=0.02 d=1.5 al=twhite
+call lg_box x=-36 y=25.34 z=5.3 w=11.4 h=0.02 d=7 al=twhite
+call lg_box x=-34.5 y=25.34 z=10.25 w=8.4 h=0.02 d=2.9 al=twhite
+call lg_box x=-37.95 y=25.34 z=1.05 w=7.5 h=0.02 d=1.5 al=twhite
+call lg_box x=-31.55 y=25.34 z=1.05 w=2.5 h=0.02 d=1.5 al=twhite
+call lg_box x=-36 y=29.84 z=5.3 w=11.4 h=0.02 d=7 al=twhite
+call lg_box x=-34.5 y=29.84 z=10.25 w=8.4 h=0.02 d=2.9 al=twhite
+call lg_box x=-39.45 y=29.84 z=1.05 w=4.5 h=0.02 d=1.5 al=twhite
+call lg_box x=-33.05 y=29.84 z=1.05 w=5.5 h=0.02 d=1.5 al=twhite
+call lg_box x=-36 y=34.34 z=5.3 w=11.4 h=0.02 d=7 al=twhite
+call lg_box x=-34.5 y=34.34 z=10.25 w=8.4 h=0.02 d=2.9 al=twhite
+call lg_box x=-37.95 y=34.34 z=1.05 w=7.5 h=0.02 d=1.5 al=twhite
+call lg_box x=-31.55 y=34.34 z=1.05 w=2.5 h=0.02 d=1.5 al=twhite
+call lg_box x=-36 y=38.84 z=6 w=11.4 h=0.02 d=11.4 al=twhite
+place Block_Ladder_Tier3 tlad1 at -33.5 1.7 y=3.15 yaw=180
+place Block_Ladder_Tier3 tlad1 at -33.5 1.7 y=5.57 yaw=180
+place Block_Ladder_Tier3 tlad2 at -36.5 1.7 y=7.65 yaw=180
+place Block_Ladder_Tier3 tlad2 at -36.5 1.7 y=10.07 yaw=180
+place Block_Ladder_Tier3 tlad3 at -33.5 1.7 y=12.15 yaw=180
+place Block_Ladder_Tier3 tlad3 at -33.5 1.7 y=14.57 yaw=180
+place Block_Ladder_Tier3 tlad4 at -36.5 1.7 y=16.65 yaw=180
+place Block_Ladder_Tier3 tlad4 at -36.5 1.7 y=19.07 yaw=180
+place Block_Ladder_Tier3 tlad5 at -33.5 1.7 y=21.15 yaw=180
+place Block_Ladder_Tier3 tlad5 at -33.5 1.7 y=23.57 yaw=180
+place Block_Ladder_Tier3 tlad6 at -36.5 1.7 y=25.65 yaw=180
+place Block_Ladder_Tier3 tlad6 at -36.5 1.7 y=28.07 yaw=180
+place Block_Ladder_Tier3 tlad7 at -33.5 1.7 y=30.15 yaw=180
+place Block_Ladder_Tier3 tlad7 at -33.5 1.7 y=32.57 yaw=180
+place Block_Ladder_Tier3 tlad8 at -36.5 1.7 y=34.65 yaw=180
+place Block_Ladder_Tier3 tlad8 at -36.5 1.7 y=37.07 yaw=180
+call lg_box x=-41.050 y=8.350 z=8.900 w=1.3 h=10.400 d=0.2 al=tsteel
+call lg_box x=-41.050 y=18.750 z=8.900 w=1.3 h=10.400 d=0.2 al=tsteel
+call lg_box x=-41.050 y=29.150 z=8.900 w=1.3 h=10.400 d=0.2 al=tsteel
+call lg_box x=-39.800 y=10.517 z=8.900 w=1.2 h=9.533 d=0.2 al=tsteel
+call lg_box x=-39.800 y=20.050 z=8.900 w=1.2 h=9.533 d=0.2 al=tsteel
+call lg_box x=-39.800 y=29.583 z=8.900 w=1.2 h=9.533 d=0.2 al=tsteel
+call lg_box x=-38.950 y=8.350 z=8.900 w=0.5 h=10.400 d=0.2 al=tsteel
+call lg_box x=-38.950 y=18.750 z=8.900 w=0.5 h=10.400 d=0.2 al=tsteel
+call lg_box x=-38.950 y=29.150 z=8.900 w=0.5 h=10.400 d=0.2 al=tsteel
+call lg_box x=-41.05 y=36.6 z=8.9 w=1.3 h=4.5 d=0.2 al=tsteel
+call lg_box x=-38.95 y=36.6 z=8.9 w=0.5 h=4.5 d=0.2 al=tsteel
+call lg_box x=-39.8 y=34.5 z=8.9 w=1.2 h=0.3 d=0.2 al=tsteel
+call lg_box x=-39.8 y=38.05 z=8.9 w=1.2 h=1.6 d=0.2 al=tsteel
+call lg_box x=-38.800 y=9.100 z=10.350 w=0.2 h=11.900 d=2.7 al=tsteel
+call lg_box x=-38.800 y=21.000 z=10.350 w=0.2 h=11.900 d=2.7 al=tsteel
+call lg_box x=-38.800 y=32.900 z=10.350 w=0.2 h=11.900 d=2.7 al=tsteel
+call lg_box x=-39.8 y=3 z=8.925 w=1.2 h=0.3 d=0.25 al=tsteel
+call lg_box x=-40.46 y=4.51 z=8.76 w=0.12 h=2.72 d=0.08 al=tgold
+call lg_box x=-39.14 y=4.51 z=8.76 w=0.12 h=2.72 d=0.08 al=tgold
+call lg_box x=-39.8 y=5.81 z=8.76 w=1.44 h=0.12 d=0.08 al=tgold
+call lg_box x=-40.46 y=36.01 z=8.76 w=0.12 h=2.72 d=0.08 al=tgold
+call lg_box x=-39.14 y=36.01 z=8.76 w=0.12 h=2.72 d=0.08 al=tgold
+call lg_box x=-39.8 y=37.31 z=8.76 w=1.44 h=0.12 d=0.08 al=tgold
+call lg_box x=-40.325 y=3.075 z=10.35 w=2.55 h=0.15 d=2.5 al=liftcar
+call lg_box x=-41.56 y=3.65 z=10.35 w=0.08 h=1 d=2.5 al=liftcar
+call lg_box x=-39.09 y=3.65 z=10.35 w=0.08 h=1 d=2.5 al=liftcar
+call lg_box x=-40.325 y=3.65 z=11.56 w=2.55 h=1 d=0.08 al=liftcar
+call lg_box x=-40.325 y=4.185 z=11.55 w=2.55 h=0.07 d=0.1 al=liftrim
+call lg_box x=-41.55 y=4.185 z=10.35 w=0.1 h=0.07 d=2.5 al=liftrim
+call lg_box x=-39.1 y=4.185 z=10.35 w=0.1 h=0.07 d=2.5 al=liftrim
+prop liftcar obj.name=lift
+prop liftcar beh.move=0,31.5,0
+prop liftcar beh.moveTime=18
+prop liftcar beh.moveMode=switch
+prop liftcar beh.carry=1
+prop liftrim obj.name=lift
+prop liftrim beh.move=0,31.5,0
+prop liftrim beh.moveTime=18
+prop liftrim beh.moveMode=switch
+prop liftrim beh.carry=1
+call lg_box x=-39.8 y=35.95 z=8.64 w=1.3 h=2.6 d=0.08 al=topgate
+prop topgate obj.name=topgate
+prop topgate beh.move=-1.25,0,0
+prop topgate beh.moveTime=1.4
+prop topgate beh.moveMode=switch
+call lg_box x=-41.05 y=4.45 z=8.64 w=1.3 h=2.6 d=0.08 al=lobbyshut
+prop lobbyshut obj.name=lobbyshut
+prop lobbyshut beh.move=1.25,0,0
+prop lobbyshut beh.moveTime=1.4
+prop lobbyshut beh.moveMode=switch
+call lg_box x=-38.93 y=4.45 z=10.3 w=0.06 h=0.36 d=0.3 al=tsteel
+call lg_box x=-38.98 y=4.45 z=10.3 w=0.04 h=0.14 d=0.14 al=lbtn
+prop lbtn obj.name=lbtn
+prop lbtn col.mode=box
+prop lbtn beh.use=Press UP
+prop lbtn if.use=state|lift|closed\nstate|lobbyshut|closed
+prop lbtn on.use=playsound||event:/exploring/elevator/elevator_button|0.7|once|near\nopen|lobbyshut\nplaysound||event:/exploring/elevator/elevator_door_close|0.7|once|near\nwait|1.5\nopen|lift\nplaysound||event:/exploring/elevator/elevator_running|0.45|loop|island\nmessage||The car hums and starts to climb. Tomorrow Town drops away past the glass.\nwait|18.5\nstopsound||\nplaysound||event:/exploring/elevator/elevator_changefloor|0.8|once|island\nopen|topgate\nplaysound||event:/exploring/elevator/elevator_door_open|0.7|once|island\nmessage||Ding. FLOOR SEVEN: MISSION CONTROL.
+prop lbtn else.use=message||The lift is on its way.
+call lg_box x=-38.93 y=35.95 z=10.3 w=0.06 h=0.36 d=0.3 al=tsteel
+call lg_box x=-38.98 y=35.95 z=10.3 w=0.04 h=0.14 d=0.14 al=tbtn
+prop tbtn obj.name=tbtn
+prop tbtn col.mode=box
+prop tbtn beh.use=Press DOWN
+prop tbtn if.use=state|lift|open\nstate|topgate|open
+prop tbtn on.use=playsound||event:/exploring/elevator/elevator_button|0.7|once|near\nclose|topgate\nplaysound||event:/exploring/elevator/elevator_door_close|0.7|once|island\nwait|1.5\nclose|lift\nplaysound||event:/exploring/elevator/elevator_running|0.45|loop|island\nmessage||Down it goes, gently, the way lifts did in tomorrow.\nwait|18.5\nstopsound||\nplaysound||event:/exploring/elevator/elevator_changefloor|0.8|once|island\nclose|lobbyshut\nplaysound||event:/exploring/elevator/elevator_door_open|0.7|once|island\nmessage||Ding. THE LOBBY. Mind the gap, which there isn't.
+prop tbtn else.use=message||The lift is on its way.
+call lg_box x=-38.88 y=4.45 z=8.77 w=0.3 h=0.36 d=0.06 al=tsteel
+call lg_box x=-38.88 y=4.45 z=8.72 w=0.14 h=0.14 d=0.04 al=lcall
+prop lcall obj.name=lcall
+prop lcall col.mode=box
+prop lcall beh.use=Call the lift
+prop lcall if.use=state|lift|open\nstate|topgate|open
+prop lcall on.use=playsound||event:/exploring/elevator/elevator_button|0.7|once|near\nclose|topgate\nplaysound||event:/exploring/elevator/elevator_door_close|0.7|once|island\nwait|1.5\nclose|lift\nplaysound||event:/exploring/elevator/elevator_running|0.45|loop|island\nmessage||Down it goes, gently, the way lifts did in tomorrow.\nwait|18.5\nstopsound||\nplaysound||event:/exploring/elevator/elevator_changefloor|0.8|once|island\nclose|lobbyshut\nplaysound||event:/exploring/elevator/elevator_door_open|0.7|once|island\nmessage||Ding. THE LOBBY. Mind the gap, which there isn't.
+prop lcall else.use=message||The doors are open. Step into the car and press UP.
+call lg_box x=-38.88 y=35.95 z=8.77 w=0.3 h=0.36 d=0.06 al=tsteel
+call lg_box x=-38.88 y=35.95 z=8.72 w=0.14 h=0.14 d=0.04 al=tcall
+prop tcall obj.name=tcall
+prop tcall col.mode=box
+prop tcall beh.use=Call the lift
+prop tcall if.use=state|lift|closed\nstate|lobbyshut|closed
+prop tcall on.use=playsound||event:/exploring/elevator/elevator_button|0.7|once|near\nopen|lobbyshut\nplaysound||event:/exploring/elevator/elevator_door_close|0.7|once|near\nwait|1.5\nopen|lift\nplaysound||event:/exploring/elevator/elevator_running|0.45|loop|island\nmessage||The car hums and starts to climb. Tomorrow Town drops away past the glass.\nwait|18.5\nstopsound||\nplaysound||event:/exploring/elevator/elevator_changefloor|0.8|once|island\nopen|topgate\nplaysound||event:/exploring/elevator/elevator_door_open|0.7|once|island\nmessage||Ding. FLOOR SEVEN: MISSION CONTROL.
+prop tcall else.use=message||It is still coming, or it is up here already: step in and press DOWN.
+place Stairwell_CeilingLamp tclamp0 at -34.5 6.5 y=7.33 yaw=0
+place Story_Light lm_tower at -34.5 6.5 y=5.75 yaw=0
+place Story_Light lm_tower at -40.3 10.3 y=5.85 yaw=0
+place Stairwell_CeilingLamp tclamp1 at -34.5 6.5 y=11.83 yaw=0
+place Story_Light lm_tower at -34.5 6.5 y=10.25 yaw=0
+place Story_Light lm_tower at -40.3 10.3 y=10.35 yaw=0
+place Stairwell_CeilingLamp tclamp2 at -34.5 6.5 y=16.33 yaw=0
+place Story_Light lm_tower at -34.5 6.5 y=14.75 yaw=0
+place Story_Light lm_tower at -40.3 10.3 y=14.85 yaw=0
+place Stairwell_CeilingLamp tclamp3 at -34.5 6.5 y=20.83 yaw=0
+place Story_Light lm_tower at -34.5 6.5 y=19.25 yaw=0
+place Story_Light lm_tower at -40.3 10.3 y=19.35 yaw=0
+place Stairwell_CeilingLamp tclamp4 at -34.5 6.5 y=25.33 yaw=0
+place Story_Light lm_tower at -34.5 6.5 y=23.75 yaw=0
+place Story_Light lm_tower at -40.3 10.3 y=23.85 yaw=0
+place Stairwell_CeilingLamp tclamp5 at -34.5 6.5 y=29.83 yaw=0
+place Story_Light lm_tower at -34.5 6.5 y=28.25 yaw=0
+place Story_Light lm_tower at -40.3 10.3 y=28.35 yaw=0
+place Stairwell_CeilingLamp tclamp6 at -34.5 6.5 y=34.33 yaw=0
+place Story_Light lm_tower at -34.5 6.5 y=32.75 yaw=0
+place Story_Light lm_tower at -40.3 10.3 y=32.85 yaw=0
+place Stairwell_CeilingLamp tclamp7 at -34.5 6.5 y=38.83 yaw=0
+place Story_Light lm_tower at -34.5 6.5 y=37.25 yaw=0
+place Story_Light lm_tower at -40.3 10.3 y=37.35 yaw=0
+place Story_Light lm_tower at -36 6 y=40.35 yaw=0
+prop lm_tower light.bare=1
+call lg_box x=-35 y=3.7 z=10 w=4 h=1.1 d=0.8 al=tdesk
+call lg_box x=-35 y=4.28 z=10 w=4.2 h=0.06 d=1 al=tgold
+place TP_Selene_ComputerGeneric_01 lobbypc at -35 10 y=4.31 yaw=180 scale=0.4
+place Note_Board directory at -36 11.64 y=5.05 yaw=0
+note directory Moonshot Tower - Directory | THE CITY OF TOMORROW, AS BUILT FOR THE TIN MOON FAIR\n\nLOBBY .... Welcome. The lift is to your left. Please do not climb on the lift.\n1 ...... The Office of Tomorrow\n2 ...... The Home of Tomorrow\n3 ...... Inventions of Tomorrow\n4 ...... Tomorrow Town, Model and Plans\n5 ...... Stores\n6 ...... The Garden in the Sky\n7 ...... MISSION CONTROL\n\nLadders between all floors for the brave, or when the lift is being sulky.
+place Armchair_01 lchair1 at -41 2.5 y=3.15 yaw=270
+place Armchair_01 lchair2 at -41 4.3 y=3.15 yaw=270
+place Placeable_MajorTom lobbyrocket at -36.2 10 y=4.31 yaw=40
+place Tangaroa_OfficeKit_Cubicle1 cub0 at -35.5 5.2 y=7.65 yaw=180
+place Tangaroa_OfficeKit_Cubicle1 cub1 at -32.5 5.2 y=7.65 yaw=180
+place Tangaroa_OfficeKit_Cubicle1 cub2 at -35.5 7.6 y=7.65 yaw=180
+place Tangaroa_OfficeKit_Cubicle1 cub3 at -32.5 7.6 y=7.65 yaw=180
+call lg_box x=-41.1 y=8.125 z=3.8 w=1 h=0.95 d=1.6 al=tdesk
+place Placeable_MajorTom coffeepot at -41.1 3.6 y=8.6 yaw=60
+place Drawer_01 officedrawer at -33 11.7 y=7.65 yaw=0
+note officedrawer Office Memo | TO ALL STAFF OF TOMORROW\n\nThe rocket on the hill will be pointed at the moon on Fair Day, from MISSION CONTROL on floor seven.\nThe course card is to be kept in the model room on floor four, NOT in the lift, NOT in anybody's hat.\n\nWhen the day comes, whoever has the card puts it in the slot on the desk and presses the red button. That is all. Do not press anything else. There is nothing else, but do not press it.\n\n- T. Quill, Director of Tomorrow
+loot officedrawer TradeToken*2;Battery*1;CircuitBoard*1;Bolt*2
+prop officedrawer loot.refill=0
+place BedDouble tbed at -33.5 11.7 y=12.15 yaw=0
+place Bedsidetable_01 tbside at -31.4 11.3 y=12.15 yaw=0
+place Sofa_01 tsofa at -41.7 4.6 y=12.15 yaw=270
+place TangaroaKitchen_BenchCabinet1_Openable tkit0 at -37.75 11.7 y=12.15 yaw=0
+place TangaroaKitchen_BenchCabinet1_Openable tkit1 at -37 11.7 y=12.15 yaw=0
+place TangaroaKitchen_BenchCabinet1_Openable tkit2 at -36.25 11.7 y=12.15 yaw=0
+place Drawer_01 homedrawer at -30.3 7 y=12.15 yaw=90
+note homedrawer The Butler\'s Note | The Home of Tomorrow cooks for you, cleans for you and sings you to sleep.\n\nIt does none of those things at the moment. The butler has gone to watch the race.\nThere is a little something in the drawer for the visitor.\n\n- The Butler (out)
+loot homedrawer Watermelon*1;Banana*2;HealingSalve*1
+prop homedrawer loot.refill=0
+call lg_box x=-36 y=17.1 z=5 w=0.9 h=0.9 d=0.9 al=twhite
+call lg_box x=-36 y=17.9 z=5 w=0.8 h=0.7 d=0.8 al=tcase
+place Note_Sign inv0 at -36 4.53 y=16.8 yaw=0
+note inv0 Inventions of Tomorrow | THE SELF-WINDING HAT. Winds itself. Nobody has found out what it winds.
+call lg_box x=-33 y=17.1 z=5 w=0.9 h=0.9 d=0.9 al=twhite
+call lg_box x=-33 y=17.9 z=5 w=0.8 h=0.7 d=0.8 al=tcase
+place Note_Sign inv1 at -33 4.53 y=16.8 yaw=0
+note inv1 Inventions of Tomorrow | THE UMBRELLA FOR THE INSIDE. For houses with a cloud in them.
+call lg_box x=-36 y=17.1 z=8.2 w=0.9 h=0.9 d=0.9 al=twhite
+call lg_box x=-36 y=17.9 z=8.2 w=0.8 h=0.7 d=0.8 al=tcase
+place Note_Sign inv2 at -36 7.73 y=16.8 yaw=0
+note inv2 Inventions of Tomorrow | THE MOON (SCALE MODEL). The real one is a little further away.
+call lg_disc x=-36 y=17.85 z=8.2 d=0.45 t=0.45 al=tmoonball tilt=0 yaw=0
+place Loot_Box inventbox at -40.2 2.2 y=16.65 yaw=90
+note inventbox Spare Parts | SPARE PARTS FOR TOMORROW. Take what you need. Tomorrow will make more.
+loot inventbox MetalIngot*3;CopperIngot*2;Hinge*2;Bolt*3;Glass*2
+prop inventbox loot.refill=0
+call lg_box x=-34.5 y=21.55 z=6.5 w=5 h=0.8 d=3.8 al=tdesk
+call lg_box x=-34.5 y=21.97 z=6.5 w=4.8 h=0.04 d=3.6 al=tmodel
+call lg_box x=-36.3 y=22.44 z=5.3 w=0.44 h=0.9 d=0.44 al=twhite
+call lg_box x=-36.3 y=22.462 z=5.3 w=0.36 h=0.585 d=0.45 al=tglass
+call lg_box x=-35.5 y=22.29 z=5.6 w=0.44 h=0.6 d=0.44 al=twhite
+call lg_box x=-35.5 y=22.305 z=5.6 w=0.36 h=0.39 d=0.45 al=tglass
+call lg_box x=-34.4 y=22.59 z=5.2 w=0.44 h=1.2 d=0.44 al=twhite
+call lg_box x=-34.4 y=22.62 z=5.2 w=0.36 h=0.78 d=0.45 al=tglass
+call lg_box x=-33.2 y=22.34 z=5.8 w=0.44 h=0.7 d=0.44 al=twhite
+call lg_box x=-33.2 y=22.357 z=5.8 w=0.36 h=0.455 d=0.45 al=tglass
+call lg_box x=-36 y=22.24 z=7.4 w=0.44 h=0.5 d=0.44 al=twhite
+call lg_box x=-36 y=22.252 z=7.4 w=0.36 h=0.325 d=0.45 al=tglass
+call lg_box x=-34.8 y=22.39 z=7.6 w=0.44 h=0.8 d=0.44 al=twhite
+call lg_box x=-34.8 y=22.41 z=7.6 w=0.36 h=0.52 d=0.45 al=tglass
+call lg_box x=-33.4 y=22.49 z=7.2 w=0.44 h=1 d=0.44 al=twhite
+call lg_box x=-33.4 y=22.515 z=7.2 w=0.36 h=0.65 d=0.45 al=tglass
+call lg_box x=-32.6 y=22.215 z=7.9 w=0.44 h=0.45 d=0.44 al=twhite
+call lg_box x=-32.6 y=22.226 z=7.9 w=0.36 h=0.293 d=0.45 al=tglass
+place Note_Sign modelsign at -34.5 4.55 y=21.97 yaw=0
+note modelsign Tomorrow Town | TOMORROW TOWN, AS IT WILL BE\n\nA city with no smoke in it, all glass and white.\nIn the middle: the Moonshot Tower, and on its roof, the course for the moon.
+place Drawer_01 carddrawer at -30.3 10 y=21.15 yaw=90
+note carddrawer Course Card | In the drawer, between two pencils, a stiff card with holes punched in it, and a label in Quill\'s hand:\n\nCOURSE: THE MOON (THE TIN ONE)\nFor the slot on the desk, floor seven.
+loot carddrawer story:lgcourse*1;TradeToken*1
+prop carddrawer loot.refill=0
+place Loot_Crate store0 at -41 3.2 y=25.65 yaw=0
+loot store0 Plank*6;Rope*3;Nail*8
+prop store0 note.title=Stores: wood
+prop store0 loot.refill=0
+place Loot_Crate store1 at -41 5 y=25.65 yaw=23
+loot store1 Scrap*4;Plastic*3;Glass*2
+prop store1 note.title=Stores: odds and ends
+prop store1 loot.refill=0
+place Loot_Crate store2 at -33 10.6 y=25.65 yaw=46
+loot store2 TradeToken*3;Battery*1
+prop store2 note.title=Stores: petty cash
+prop store2 loot.refill=0
+place Loot_Crate store3 at -31.4 10.6 y=25.65 yaw=69
+loot store3 Wool*2;Leather*2;Feather*4
+prop store3 note.title=Stores: soft goods
+prop store3 loot.refill=0
+call lg_box x=-40.6 y=30.45 z=4.2 w=2 h=0.6 d=4 al=tsoilbox
+call lg_box x=-40.6 y=30.76 z=4.2 w=1.8 h=0.02 d=3.8 al=tsoil
+call lg_box x=-31.7 y=30.45 z=9.9 w=2.6 h=0.6 d=3.4 al=tsoilbox
+call lg_box x=-31.7 y=30.76 z=9.9 w=2.4 h=0.02 d=3.2 al=tsoil
+call lg_box x=-35.8 y=30.45 z=10.5 w=2.4 h=0.6 d=2.2 al=tsoilbox
+call lg_box x=-35.8 y=30.76 z=10.5 w=2.2 h=0.02 d=2 al=tsoil
+call lg_box x=-40.6 y=31.16 z=3.2 w=0.6 h=0.78 d=0.6 al=tgreen
+call lg_box x=-40.6 y=31.16 z=5.2 w=0.6 h=0.78 d=0.6 al=tgreen
+call lg_box x=-31.6 y=31.16 z=9.4 w=0.6 h=0.78 d=0.6 al=tgreen
+call lg_box x=-31.6 y=31.16 z=10.8 w=0.6 h=0.78 d=0.6 al=tgreen
+call lg_box x=-35.8 y=31.16 z=10.4 w=0.6 h=0.78 d=0.6 al=tgreen
+call lg_box x=-35.5 y=30.375 z=5.9 w=2 h=0.45 d=0.6 al=tbench
+place Drawer_01 seeddrawer at -30.3 4.6 y=30.15 yaw=90
+note seeddrawer Seeds of Tomorrow | For the garden in the sky. Plant them anywhere tomorrow is.
+loot seeddrawer Seed_Pineapple*2;Seed_Watermelon*2;Seed_Mango*1;Seed_Strawberry*2
+prop seeddrawer loot.refill=0
+place TP_Selene_ComputerGeneric_01 mcpc0 at -36.5 11 y=34.65 yaw=0
+place TP_Selene_ComputerGeneric_01 mcpc1 at -34 11 y=34.65 yaw=0
+place TP_Selene_ComputerGeneric_01 mcpc2 at -31.5 11 y=34.65 yaw=0
+call lg_box x=-35 y=35.15 z=4.8 w=4 h=1 d=1.2 al=tdesk
+call lg_box x=-35 y=35.68 z=4.8 w=4.2 h=0.06 d=1.4 al=tgold
+call lg_box x=-35 y=35.73 z=4.7 w=0.6 h=0.04 d=0.4 al=tsteel
+call lg_box x=-35 y=35.78 z=4.7 w=0.4 h=0.06 d=0.3 al=coursebtn
+prop coursebtn obj.name=coursebtn
+prop coursebtn col.mode=box
+prop coursebtn beh.use=Put in the course card and press the red button
+prop coursebtn if.use=quest|5\n!signal|course\ntake|story:lgcourse|1
+prop coursebtn on.use=playsound||event:/exploring/elevator/elevator_button|0.8|once|near\nshow|courseset\nhide|coursebtn\nsignal||course\nmessage||The card goes in with a clack. Somewhere under the floor, a great many little wheels turn round. The screen says: COURSE - THE MOON (THE TIN ONE). Out on the hill, the rocket turns its nose a little to the left.
+prop coursebtn else.use=message||A slot that says COURSE CARD, and a red button that does nothing without one. The card is kept somewhere in this tower. And somebody has to have a rocket to point.
+call lg_box x=-35 y=35.93 z=5.4 w=1.2 h=0.44 d=0.1 al=courseset
+prop courseset obj.name=courseset
+prop courseset beh.hidden=1
+place Note_Sign coursesign at -36.3 4.15 y=35.71 yaw=0
+note coursesign Mission Control | MISSION CONTROL\n\nCOURSE CARD IN THE SLOT. RED BUTTON. THAT IS ALL.\n(There is nothing else. Do not press it.)
+place Note_Board mcboard at -41.64 5 y=36.45 yaw=270
+note mcboard Fair Day Countdown | FAIR DAY\n\n10 - lemonade in the barrel\n9 - dark\n8 - course set (FLOOR 7)\n7 - fuse\n6 ... (somebody has rubbed the rest out, probably on purpose)
+place Armchair_01 mcchair at -35 3.3 y=34.65 yaw=0
+call lg_box x=-33 y=43.65 z=10 w=0.4 h=9 d=0.4 al=tsteel
+call lg_disc x=-33 y=48.45 z=10 d=0.6 t=0.6 al=tredball tilt=0 yaw=0
+call lg_box x=-33 y=42.19 z=10 w=1.2 h=0.08 d=0.1 al=tsteel
+call lg_box x=-33 y=45.19 z=10 w=1.2 h=0.08 d=0.1 al=tsteel
+place Balcony01 sky_balcony01_15 at -26 -15 y=-1.688 yaw=0 scale=0.42
+place Balcony02 sky_balcony02_5 at -47.5 -5.5 y=-0.775 yaw=0 scale=0.34
+place Balcony01 sky_balcony01_22 at -26 22 y=0.402 yaw=0 scale=0.22
+place Balcony02 sky_balcony02_24 at -48 24 y=-0.162 yaw=0 scale=0.28
+call lg_box x=-20 y=5.6 z=0 w=0.8 h=5.2 d=0.8 al=twhite
+call lg_box x=-20 y=5.6 z=12 w=0.8 h=5.2 d=0.8 al=twhite
+call lg_box x=-20 y=7.6 z=6 w=0.8 h=1.2 d=12.8 al=twhite
+push at -19.55 6 y=7.25 yaw=-90
+call lg_ch_T x=-4.545 y=0 z=0 c=0.15 d=0.06 al=tgold
+call lg_ch_O x=-3.825 y=0 z=0 c=0.15 d=0.06 al=tgold
+call lg_ch_M x=-3.105 y=0 z=0 c=0.15 d=0.06 al=tgold
+call lg_ch_O x=-2.385 y=0 z=0 c=0.15 d=0.06 al=tgold
+call lg_ch_R x=-1.665 y=0 z=0 c=0.15 d=0.06 al=tgold
+call lg_ch_R x=-0.945 y=0 z=0 c=0.15 d=0.06 al=tgold
+call lg_ch_O x=-0.225 y=0 z=0 c=0.15 d=0.06 al=tgold
+call lg_ch_W x=0.495 y=0 z=0 c=0.15 d=0.06 al=tgold
+call lg_ch_T x=1.935 y=0 z=0 c=0.15 d=0.06 al=tgold
+call lg_ch_O x=2.655 y=0 z=0 c=0.15 d=0.06 al=tgold
+call lg_ch_W x=3.375 y=0 z=0 c=0.15 d=0.06 al=tgold
+call lg_ch_N x=4.095 y=0 z=0 c=0.15 d=0.06 al=tgold
+pop
+push at -20.45 6 y=7.25 yaw=90
+call lg_ch_T x=-4.545 y=0 z=0 c=0.15 d=0.06 al=tgold
+call lg_ch_O x=-3.825 y=0 z=0 c=0.15 d=0.06 al=tgold
+call lg_ch_M x=-3.105 y=0 z=0 c=0.15 d=0.06 al=tgold
+call lg_ch_O x=-2.385 y=0 z=0 c=0.15 d=0.06 al=tgold
+call lg_ch_R x=-1.665 y=0 z=0 c=0.15 d=0.06 al=tgold
+call lg_ch_R x=-0.945 y=0 z=0 c=0.15 d=0.06 al=tgold
+call lg_ch_O x=-0.225 y=0 z=0 c=0.15 d=0.06 al=tgold
+call lg_ch_W x=0.495 y=0 z=0 c=0.15 d=0.06 al=tgold
+call lg_ch_T x=1.935 y=0 z=0 c=0.15 d=0.06 al=tgold
+call lg_ch_O x=2.655 y=0 z=0 c=0.15 d=0.06 al=tgold
+call lg_ch_W x=3.375 y=0 z=0 c=0.15 d=0.06 al=tgold
+call lg_ch_N x=4.095 y=0 z=0 c=0.15 d=0.06 al=tgold
+pop
+place Story_Light lm_town at -28 4.2 ground yaw=0
+place Story_Light lm_town at -28 7.8 ground yaw=0
+place Story_Light lm_town at -25 4.2 ground yaw=0
+place Story_Light lm_town at -25 7.8 ground yaw=0
+place Story_Light lm_town at -22 4.2 ground yaw=0
+place Story_Light lm_town at -22 7.8 ground yaw=0
+call lg_box x=-26.5 y=3.225 z=9.85 w=1.8 h=0.45 d=0.5 al=tbench
+call lg_box x=-26.5 y=3.225 z=2.15 w=1.8 h=0.45 d=0.5 al=tbench
+call lg_box x=-23.5 y=3.225 z=9.85 w=1.8 h=0.45 d=0.5 al=tbench
+call lg_box x=-23.5 y=3.225 z=2.15 w=1.8 h=0.45 d=0.5 al=tbench
+call lg_box x=-25 y=3.01 z=6 w=10 h=0.04 d=2 al=tpath
+pop
+call lg_paint al=twhite c=#f6f5ef
+call lg_paint al=tfloor c=#d9d6cc
+call lg_paint al=tsteel c=#b8bec4
+call lg_paint al=tgold c=#e0ab2c
+call lg_paint al=tdesk c=#e9e6dc
+call lg_paint al=liftcar c=#c9ced3
+call lg_paint al=liftrim c=#e0ab2c
+call lg_paint al=tmodel c=#7fae6a
+call lg_paint al=tbench c=#8a5a32
+call lg_paint al=tsoilbox c=#f6f5ef
+call lg_paint al=tsoil c=#5a3d25
+call lg_paint al=tgreen c=#4f9a4a
+call lg_paint al=tpath c=#cfcac0
+call lg_paint al=topgate c=#c9ced3
+call lg_paint al=lobbyshut c=#c9ced3
+call lg_paint al=tglass c=#cfe8f2 a=0.22 s=glass
+call lg_paint al=tcase c=#e8f4fa a=0.15 s=glass
+call lg_paint al=lbtn c=#ffd24a s=glow
+call lg_paint al=tbtn c=#ffd24a s=glow
+call lg_paint al=lcall c=#ffd24a s=glow
+call lg_paint al=tcall c=#ffd24a s=glow
+call lg_paint al=coursebtn c=#ff4a3a s=glow
+call lg_paint al=courseset c=#7cffb0 s=glow
+call lg_paint al=tredball c=#ff3020 s=glow
+call lg_paint al=tmoonball c=#fff0b0 s=glow
 # --- for two: the see-saw scale (only with a friend; nothing needs it) -----------------------------------------------------
 push at 25 -50 ground yaw=90
 call lg_disc x=-1.5 y=0.08 z=0 d=1.7 t=0.16 al=scalepan tilt=0 yaw=0
@@ -2124,6 +2845,12 @@ prop lm_fair light.on=1
 prop lm_still obj.name=Lamp
 prop lm_still light.group=still
 prop lm_still light.on=1
+prop lm_tower obj.name=Lamp
+prop lm_tower light.group=tower
+prop lm_tower light.on=1
+prop lm_town obj.name=Lamp
+prop lm_town light.group=town
+prop lm_town light.on=1
 # --- colours ---------------------------------------------------------------------------------------------------------------
 call lg_paint al=gatepost c=#c8322b
 call lg_paint al=white c=#f4f1e6
@@ -2216,6 +2943,7 @@ call lg_paint al=stbugle c=#ffe27a s=glow
 # --- story and quest -------------------------------------------------------------------------------------------------------
 story lgpiece07|Little Tin Rocket|item:Placeable_MajorTom|A toy rocket, no longer than a finger. "W" is scratched under one fin. It belongs on Barnaby Quill's board.
 story lgkeg|Keg of Lemonade|quest:Vasagatan_GasTank|Nineteen years old. It hums a little. Do not drink it, do not shake it.
+story lgcourse|Course Card|item:Note_Paper|A stiff card full of punched holes. COURSE: THE MOON (THE TIN ONE). For the slot on the desk, floor seven of the Moonshot Tower.
 story lgslip|Betting Slip|item:Note_Paper|"T. QUILL. Six tickets, on the last one. To be paid: ONE MOON." It was never stamped.
 story lgmedal|Harrow's Medal|item:TradeToken|Cut out of a tin lid. FOR DIGGING, it says. FIRST PRIZE, GUS HARROW. The twins never found the right moment to let him find it.
 info title=The Tin Moon Fair
@@ -2229,6 +2957,7 @@ step talk|Pim Dray|1|Talk to the man just inside the gate. Somewhere at this fai
 step counter|tickets|6|Win a ticket at each of the six stalls: three along the lamps, the plank over the water, the maze and the coaster tower. Every stall has a sign with its rules
 step signal|lastwins|1|Put all six tickets on one runner at the booth by the race track. The board beside it lists the runners, and the betting book next to that is worth reading
 step talk|Posy Dray|1|You have won a rocket. Go up the ramp that winds round the hill and talk to Posy
+step signal|course|1|Set the rocket's course for the moon, on the desk at the top of the Moonshot Tower in Tomorrow Town, west of the race track. The course card is somewhere in the tower
 step open|The Twins' Strongbox|1|Find the way in under the hill, and the keg of lemonade in the Strongbox. One way in is behind the big striped canvas at the race track
 step signal|fuelled|1|Pour the lemonade into the barrel with the hose, next to the rocket
 step time|night|1|Wait until it is dark, or sleep. You cannot put up a moon in the daytime
@@ -2294,6 +3023,38 @@ step5 signal|vinescut|1|Cut the thick vines with a machete. They hang in the san
 step5 open|The Prize Stall's Stock|1|Open the crate that was hidden behind the vines
 quest5 done=Gus counts the prizes twice and says nothing about the smugglers.
 quest5 reward=TradeToken*2;Rope*2
+# --- house piles (houseloot.py) ---
+push at 0 0 h=0
+place "Pickup_Landmark_Scrap 3_Land" - at -33.5 10.7 y=7.95 drop yaw=65
+pop
+push at 0 0 h=0
+place "Pickup_Landmark_Scrap 3_Land" - at -38.2 10.7 y=12.45 drop yaw=141
+pop
+push at 0 0 h=0
+place "Pickup_Landmark_Scrap 2_Land" - at -37.0 10.6 y=12.45 drop yaw=194
+pop
+push at 0 0 h=0
+place Pickup_Landmark_Plank_Land - at -31.2 7.7 y=12.45 drop yaw=242
+pop
+push at 0 0 h=0
+place "Pickup_Landmark_Scrap 2_Land" - at -41.2 2.6 y=16.95 drop yaw=52
+pop
+push at 0 0 h=0
+place Pickup_Landmark_Plastic3_Land - at -31.2 9.3 y=21.45 drop yaw=73
+pop
+push at 0 0 h=0
+place "Pickup_Landmark_Scrap 2_Land" - at -40.0 3.7 y=25.95 drop yaw=9
+pop
+push at 0 0 h=0
+place Pickup_Landmark_Plank_Land - at -39.9 5.3 y=25.95 drop yaw=34
+pop
+push at 0 0 h=0
+place "Pickup_Landmark_Scrap 3_Land" - at -32.6 9.6 y=25.95 drop yaw=203
+pop
+push at 0 0 h=0
+place Pickup_Landmark_Plank_Land - at -31.1 5.3 y=30.45 drop yaw=271
+pop
+# --- end house piles ---
 # hanging rocks
 clear at -84.0 31.5 r=1.2 all only=^CaravanIsland_SmallRock_2\b
 clear at -28.1 44.9 r=1.2 all only=^CaravanIsland_SmallRock_3\b

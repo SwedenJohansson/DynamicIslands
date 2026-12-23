@@ -77,35 +77,55 @@ walk 34 24 to 34 30 to 36.5 44 to 33.5 58 to 25 71 to 14 71 to 8 62
 use Posy Dray pick 1
 wait 1
 expect step 5
+# (12-23) Tomorrow Town: the lift up the Moonshot Tower, the desk on floor 7 (no card yet), the card on floor 4, the course set
+walk -18 6 to -24 6 to -29 6 to -34 6 to -39.8 7.6 to -39.8 10.2 h=3.2
+keep use lbtn stay
+wait 22
+expect height 34.7
+walk -39.8 10.2 to -39.8 7.6 to -35 6 h=34.7 below=36.5
+use coursebtn
+expect message A slot that says COURSE CARD
+expect step 5
+open Course Card
+expect story lgcourse 1
+use coursebtn
+expect step 6
+expect shown courseset
+expect story lgcourse 0
+walk -35 6 to -39.8 7.6 to -39.8 10.2 h=34.7 below=36.5
+keep use tbtn stay
+wait 22
+expect height 3.2
+walk -39.8 10.2 to -39.8 7.6 to -34 6 to -29 6 to -24 6 h=3.2 below=6
 # the caves: in behind the canvas, and the two other mouths
 walk 0 18 to 0 24 to 0 36 to 0 48 to 0 53 h=3
 open The Twins' Strongbox
 expect item MetalDetector 1
-expect step 6
+expect step 7
 walk -33 57 to -26 57 to -14 56.5 to -5 56 h=3
 walk 0 91 to 0 84 to 0 72 to 0 61 h=3
 # (12-22) daytime first: after a reload the clock can stand at night, and the "wait for dark" step is then done at once
 hour 12
 use funnel
 wait 2
-expect step 7
+expect step 8
 hour 12
 use fuse
-expect step 7
+expect step 8
 hour 22
 wait 10
-expect step 8
+expect step 9
 use fuse
 wait 30
-expect step 9
+expect step 10
 expect shown nose
 open The Nose Cone
 expect story lgslip 1
 expect story lgpiece07 1
-expect step 10
+expect step 11
 use payout
 wait 2
-expect step 11
+expect step 12
 expect hidden Pim Dray
 expect shown Pim and Posy
 use Pim and Posy pick 1

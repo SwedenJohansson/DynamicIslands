@@ -84,14 +84,14 @@ next
 
 # --- The lagoon floor: two sample cases among the corals, light bottles beside them, puffer fish ----------------------
 place Loot_ChestSmall casea at -22 20 ground sit yaw=30
-place UT_LightBottle01 - at -21 21.5 ground sit
+place UT_LightBottle01 - at -21 21.5 ground sit roll=180
 place Loot_ChestSmall caseb at -16 -24 ground sit yaw=-40
-place UT_LightBottle02 - at -15 -22.5 ground sit
+place UT_LightBottle02 - at -15 -22.5 ground sit roll=180
 place Creature_PufferFish puffers at -18 0 h=-1.5
 
 # --- The blue hole: the last case at its bottom, the giant angler fish in it ----------------------------------------
 place Loot_ChestSmall casec at -26 -8 ground sit yaw=45
-place UT_LightBottle03 - at -25 -6.6 ground sit
+place UT_LightBottle03 - at -25 -6.6 ground sit roll=180
 place Creature_AnglerFish lanternjaw at -26 -8 h=-8
 place Zone_Trigger edge at -26 -8 h=-4
 

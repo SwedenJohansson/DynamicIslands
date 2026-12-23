@@ -353,7 +353,7 @@ prop benchbox obj.name=benchbox
 prop benchbox beh.hidden=1
 prop benchbox loot.refill=0
 prop benchbox note.title=Bench drawer
-loot benchbox Cooked_Potato*3;Raw_Beet*2;Rope*2
+loot benchbox Cooked_Potato*3;Raw_Beet*2;Rope*2;TradeToken*1
 # --- square 9: the four flags passed on the way (red, white, blue, yellow) pressed in that order ---------------------------
 push at -40.48 4.79 h=8.71 yaw=96.8
 call lg_box y=1.15 w=0.14 h=6.7 d=0.14 al=lgpole
@@ -433,7 +433,7 @@ prop bank note.title=The Banker's Box
 prop bank loot.refill=0
 prop bank if.open=signal|paid
 prop bank else.open=message||Locked. The wooden banker holds the only key, and he wants two ropes.
-loot bank Blueprint_HeadLight*1;Plank*8;Nail*6;Scrap*4
+loot bank Blueprint_HeadLight*1;Plank*8;Nail*6;Scrap*4;TradeToken*3
 # --- square 16: the snake: gate, eyes, tongue; the slide, lamps, the belly, the den ----------------------------------------
 push at 0 -19.6 h=20.2
 call lg_box y=1.8 w=3.4 h=3.6 d=0.25 al=snakegate
@@ -521,7 +521,7 @@ prop pipbox note.title=The Maker's Chest
 prop pipbox loot.refill=0
 prop pipbox if.open=signal|sevens
 prop pipbox else.open=message||Shut tight. The number box on the wall beside it wants four numbers.
-loot pipbox story:lgpip*1;Nail*8;Bolt*2;Hinge*2
+loot pipbox story:lgpip*1;Nail*8;Bolt*2;Hinge*2;TradeToken*2
 # --- the top: a red die 5 m across; the spot of its ONE is missing, and that face is the door ------------------------------
 push at 0 -1.5 h=28.0
 call lg_box y=5.05 w=5.2 h=0.25 d=5.2 al=bigdie
@@ -573,7 +573,7 @@ prop bigdoor on.use=sound||event:/exploring/obstacles/tangaroa/baydoor_slide\nsi
 prop quillbox obj.name=quillbox
 prop quillbox note.title=Quill's Box
 prop quillbox loot.refill=0
-loot quillbox ZiplineTool*1;Blueprint_ZiplineTool*1;Blueprint_ZiplineBase*1;Blueprint_Canteen*1;story:lgpiece01*1;Scrap*6;Rope*4
+loot quillbox ZiplineTool*1;Blueprint_ZiplineTool*1;Blueprint_ZiplineBase*1;Blueprint_Canteen*1;story:lgpiece01*1;Scrap*6;Rope*4;TradeToken*1
 # the look over the whole board once the letter is read
 call r2_cam x=-46 z=-50 h=24 al=boardfly0 path=board order=0 look=pawn speed=14 hold=0
 call r2_cam x=-58 z=6 h=30 al=boardfly1 path=board order=1 look=pawn speed=14 hold=0
@@ -610,7 +610,7 @@ place Loot_Chest denchest at 14.9 5.6 h=11.65 yaw=270
 place Note_Paper dennote at 13.4 5.2 h=12.25 drop
 prop denchest note.title=What the Snake Swallowed
 prop denchest loot.refill=0
-loot denchest Scrap*6;MetalOre*3;CopperOre*3;Glass*2;Cooked_Salmon*1
+loot denchest Scrap*6;MetalOre*3;CopperOre*3;Glass*2;Cooked_Salmon*1;TradeToken*3
 # --- the Lost Property Office (west knoll) --------------------------------------------------------------------------------
 place Placeable_WorldGlobe lostglobe at -70.1 20.6 h=4.65 yaw=0 scale=1.6 drop
 place Placeable_Chair_Stool - at -69.2 21.6 h=4.65 yaw=30 drop
@@ -625,8 +625,8 @@ prop lostchest note.title=Lost Property
 prop lostchest loot.refill=0
 prop lostsmall note.title=Lost Socks and Others
 prop lostsmall loot.refill=0
-loot lostchest Scrap*6;Plastic*8;Bolt*2;VineGoo*2
-loot lostsmall Thatch*8;Rope*3;Seed_Flower_Red*2;Feather*4
+loot lostchest Scrap*6;Plastic*8;Bolt*2;VineGoo*2;TradeToken*1
+loot lostsmall Thatch*8;Rope*3;Seed_Flower_Red*2;Feather*4;TradeToken*2
 # --- the domino walk (east beach): push the first one --------------------------------------------------------------------
 push at 62.00 -30.00 yaw=27.7
 call lg_box y=1.05 w=1.1 h=2.2 d=0.28 al=domA0
@@ -901,7 +901,7 @@ prop domchest obj.name=domchest
 prop domchest beh.hidden=1
 prop domchest loot.refill=0
 prop domchest note.title=Domino Prize
-loot domchest Scrap*5;Nail*8;Cooked_Salmon*2;Glass*2
+loot domchest Scrap*5;Nail*8;Cooked_Salmon*2;Glass*2;TradeToken*2
 call hw_note x=59.8 z=-31.5 yaw=40 al=domnote
 # --- the chess table by the shore, half a game on it (finished on the Final Square, island 10) -------------------------------
 place Placeable_Table_Square_Tall chesst at -44 -44 ground sit
@@ -1120,6 +1120,11 @@ step3 bring|Pineapple@The Stakes|3|Put three pineapples in the little chest by t
 step3 bring|Watermelon@The Stakes|2|Then two watermelons, for the winner
 quest3 done=The stakes are on the table. The chest keeps its side of the bargain: the house pays before you have even won.
 quest3 reward=Rope*6;Plastic*10;Cooked_Mackerel*2
+# --- house piles (houseloot.py) ---
+push at 0 -1.5 h=28.0
+place "Pickup_Landmark_Scrap 3_Land" - at 0.6 -0.9 y=0.44 drop yaw=75
+pop
+# --- end house piles ---
 # zipline paths
 clear from 0.5 -7.0 to 20.5 -50.8 r=0.6 all body only=Tree(?!Log|_Stump)
 save Opening Move

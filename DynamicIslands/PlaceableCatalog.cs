@@ -1582,6 +1582,8 @@ namespace DynamicIslands.Editor
 			while (loadingScenes.Contains(sceneName)) yield return null;
 			if (loadedScenes.Contains(sceneName)) yield break;
 			loadingScenes.Add(sceneName);
+			if (!swapsHooked) { swapsHooked = true; SceneManager.sceneLoaded += CountSwap; }
+			int swapsBefore = sceneSwaps;
 			var result = new SceneLoad();
 			try { yield return Guarded(LoadSceneObjects(sceneName, ResolveScene(sceneName), result), "Loading objects from " + sceneName); }
 			finally
@@ -1589,10 +1591,13 @@ namespace DynamicIslands.Editor
 				loadingScenes.Remove(sceneName);
 				// (a load cut short - the scene didn't open, as when the player leaves the world while it opens - is tried
 				// again next time, up to 3 times: marked loaded, its objects would be missing until Raft restarts. 12-21)
+				// (a load cut short by the player going to another Raft scene - the menu, the editor, a world - doesn't count
+				// as a try: three of those left the scene's objects missing until Raft restarted. 12-23)
+				bool swapped = !result.Ok && sceneSwaps != swapsBefore;
 				int tries;
 				sceneTries.TryGetValue(sceneName, out tries);
-				sceneTries[sceneName] = ++tries;
-				if (result.Ok || tries >= 3) loadedScenes.Add(sceneName);
+				if (!swapped) sceneTries[sceneName] = ++tries;
+				if (result.Ok || (!swapped && tries >= 3)) loadedScenes.Add(sceneName);
 				else Debug.Log("[CUSTOM ISLANDS] " + sceneName + ": its objects weren't taken (the load was cut short): tried again when an island needs them");
 				BuildDerived();
 				RaiseChanged();
@@ -1602,6 +1607,10 @@ namespace DynamicIslands.Editor
 		/// <summary>The objects the index has under indexScene, taken from Raft's scene openScene (renamed by a Raft update - R11).</summary>
 		class SceneLoad { public bool Ok; }
 		static readonly Dictionary<string, int> sceneTries = new Dictionary<string, int>();
+		/// <summary>How many times Raft has gone to another scene (the menu, the editor, a world) since the first object load.</summary>
+		static int sceneSwaps;
+		static bool swapsHooked;
+		static void CountSwap(Scene s, LoadSceneMode mode) { if (mode == LoadSceneMode.Single) sceneSwaps++; }
 
 		static IEnumerator LoadSceneObjects(string indexScene, string sceneName, SceneLoad result)
 		{

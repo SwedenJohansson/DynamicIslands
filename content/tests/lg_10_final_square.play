@@ -12,10 +12,30 @@ read House Rules
 use The Man with the Broom pick 1
 wait 1
 expect step 1
+# (12-23) the Quill Games tower below the arch: down the road, in at the door, the lift up, the ladder to the roof, the telescope
+walk 0 -50 to 0 -60 to -1 -72 to -3 -82 to -7 -82 to -12 -82 h=3.2
+walk -12 -82 to -15 -82 to -18.8 -80.4 to -18.8 -77.8 h=3.2 below=6
+keep use lbtn stay
+wait 22
+expect height 34.7
+walk -18.8 -77.8 to -18.8 -80.4 to -15.5 -84 to -15.5 -87 h=34.7 below=36.5
+open Mr Quill's Desk
+climb -15.5 -86.3 h=34.7
+at -15 -84 h=39.2
+expect step 1
+use q_scope
+wait 8
+expect step 2
+at -15 -84 h=34.7
+walk -15 -82 to -18.8 -80.4 to -18.8 -77.8 h=34.7 below=36.5
+keep use tbtn stay
+wait 22
+expect height 3.2
+walk -18.8 -77.8 to -18.8 -80.4 to -15 -82 to -10 -82 to -7 -82 to -3 -82 to -1 -72 to 0 -60 to 0 -50 h=7.2 below=6
 # without a piece the stone says no; the tin under the arch has them all
 use Set 1
 expect message don't have
-open Lost Property
+keep open Lost Property
 expect story lgpiece01 1
 expect story lgpiece09 1
 walk 0 -50 to -30 -48 to -38 -52 to -37.9 -56.8 h=7.1
@@ -23,8 +43,8 @@ use Try 1 4
 expect message straw man
 use Set 1
 wait 4
-expect step 2
 expect story lgpiece01 0
+expect step 3
 walk -34 -57 to -34 -64 h=7.1
 # the house stays shut until nobody is missing
 use house door at 0 -5.8
@@ -54,11 +74,11 @@ walk 34 48 to 34 57 to 34 63 h=7.1
 use Set 8
 wait 4
 walk 48 34 to 57 34 to 64 34 h=7.1
-expect step 2
+expect step 3
 use Set 9
 wait 4
 walk 34 -48 to 34 -57 to 34 -64 h=7.1
-expect step 3
+expect step 4
 # up the long stairs and through the house, all five floors
 walk 0 -44 to 0 -28 to 0 -14 to 0 -8.5 h=19.3
 use house door at 0 -5.8
@@ -77,7 +97,7 @@ read Running Order
 open The Workshop Cupboard
 expect item Blueprint_TitaniumTools 1
 wait 1
-expect step 4
+expect step 5
 # the four things
 use little door
 walk 0 36 to 0 30 to 0 20 to 0 9 to 0 3 h=7.1 below=12
@@ -88,11 +108,11 @@ walk 0 50 to 0 60 h=7.1
 walk 12 84 to 2 88 to 0 98 to -4 104 h=5.6
 read The Boneyard
 use thunder sheet
-expect step 4
+expect step 5
 walk -84 2 to -92 8 to -102 10 h=5.3
 use sea cloth
 wait 1
-expect step 5
+expect step 6
 # dominoes
 read Dominoes, Large
 use standing 0
@@ -127,15 +147,15 @@ use PROMPTER off
 use KETTLE on
 use mainlev
 wait 1
-expect step 6
+expect step 7
 use fbell
 expect message Miss Vane
 use Ottoline Vane pick 2
 wait 1
-expect step 7
+expect step 8
 use fbell
 wait 3
-expect step 8
+expect step 9
 expect shown Ottoline on the Stage
 expect shown Gus in a Hat
 expect hidden The Man with the Broom
@@ -169,19 +189,19 @@ wait 2
 read Prompt Book, page 6
 use rope KNOCKER
 wait 4
-expect step 9
+expect step 10
 read Prompt Book, the last page
 walk 121 -11.6 to 117 -11 h=5.5
 zone prompt
 wait 13
-expect step 10
+expect step 11
 expect shown The Man at the Back
 use The Man at the Back
 # the moon and the line
 open The Lamplighter's Chest
 expect item Blueprint_BackpackAdvanced 1
 wait 1
-expect step 11
+expect step 12
 use moonhook
 expect message empty hook
 use moon upstairs at 0 0
@@ -191,22 +211,22 @@ zipride 7.5 0 30
 walk 113 0 to 118.5 2 to 120.6 0 h=5.5
 use moonhook
 wait 2
-expect step 12
+expect step 13
 expect shown moon on stage
 expect shown Barnaby Quill
 expect hidden raincoat
 walk 111 9.4 to 108.6 9.4 to 106 9 to 104 1 h=4.4
 use Barnaby Quill pick 1
 wait 1
-expect step 13
+expect step 14
 read A Letter for the Table
 wait 1
-expect step 14
+expect step 15
 at 1.5 -3.2 h=19.3
 zone kitchen
 look chess table 6
 wait 1
-expect step 15
+expect step 16
 expect shown mannew
 expect hidden manold
 open The Last Square

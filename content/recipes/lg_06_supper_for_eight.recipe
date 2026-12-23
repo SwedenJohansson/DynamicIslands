@@ -1738,7 +1738,7 @@ prop lakegate beh.moveMode=switch
 prop lakegate beh.use=Push
 prop lakegate on.use=message||Planks as thick as your arm, barred from the INSIDE. Behind them there is a cold draught, and it smells of wine.
 place Loot_Chest vaultchest at -12.9 26.2 h=4.6 yaw=120
-loot vaultchest Placeable_Figurine_Goat*1;Placeable_Recipe_SimpleFishStew*1;CopperIngot*3;Glass*4
+loot vaultchest Placeable_Figurine_Goat*1;Placeable_Recipe_SimpleFishStew*1;CopperIngot*3;Glass*4;TradeToken*1
 prop vaultchest note.title=Under the Roses
 prop vaultchest loot.refill=0
 push at -10.2 27.2 h=4.6 yaw=160
@@ -2207,7 +2207,7 @@ place Placeable_Flower_Rose - at 32.4 -47.6 ground yaw=0 sit
 place Placeable_Flower_Rose - at 35.6 -47.8 ground yaw=90 sit
 call hw_note x=34 z=-44.6 yaw=180 al=beenote
 place Loot_ChestSmall beechest at 36.4 -43.8 ground yaw=200 sit
-loot beechest Jar_Bee*4;Jar_Honey*1
+loot beechest Jar_Bee*4;Jar_Honey*1;TradeToken*2
 prop beechest note.title=The Beekeeper's Tin
 prop beechest loot.refill=1
 # --- Mr. Harrow's claim ----------------------------------------------------------------------------------------------------
@@ -2227,7 +2227,7 @@ zipto harrowline -30 -12
 prop harrowline obj.name=harrowline
 prop harrowline zip.slack=-0.692
 place Loot_ChestSmall lend6 at -48.6 37.4 ground yaw=200 sit
-loot lend6 ZiplineTool*1
+loot lend6 ZiplineTool*1;TradeToken*2
 prop lend6 note.title=Hooks for a Line
 prop lend6 loot.refill=1
 push at -42.6 39.6 ground yaw=120
@@ -2335,7 +2335,7 @@ place campfire_1 - at -20.2 45.2 ground yaw=0 sit
 place TreeLog_02 - at -21.4 46.6 ground yaw=20 sit
 place Story_Light lm_shore at -18.2 46 ground yaw=0
 place Loot_Chest guestbox at -20.6 42.6 ground yaw=150 sit
-loot guestbox story:lgpiece06*1;Placeable_Recipe_CoconutChicken*1;CopperIngot*4;Glass*3
+loot guestbox story:lgpiece06*1;Placeable_Recipe_CoconutChicken*1;CopperIngot*4;Glass*3;TradeToken*1
 prop guestbox note.title=The Eighth Guest's Box
 prop guestbox loot.refill=0
 prop guestbox obj.name=guestbox
@@ -2376,10 +2376,10 @@ call hw_reef x=-60 z=-84 r=6 seed=6227
 call hw_reef x=30 z=-98 r=6 seed=6236
 call hw_reef x=-84 z=56 r=6 seed=6245
 scatter Loot_SunkenBarrel 5 at 0 0 r=116 seed=6300 wet deep=9 free=2 as=seabarrel
-loot seabarrel Scrap*4;Plastic*4;Nail*4
+loot seabarrel Scrap*4;Plastic*4;Nail*4;TradeToken*3
 prop seabarrel note.title=Sunken barrel
 call hw_wreck x=34 z=-104 h=-6 yaw=30 obj=Caravan_Blue_01 al=thirdvan crate=thirdcrate r=7 cd=4
-loot thirdcrate FishingBait_Advanced*3;Glass*4;Bolt*3
+loot thirdcrate FishingBait_Advanced*3;Glass*4;Bolt*3;TradeToken*1
 prop thirdcrate note.title=The Caravan That Went Out For Fish
 prop thirdcrate loot.refill=0
 note invitation Supper at Eight | MRS. HEDDA MARSH requests the pleasure of your company at supper, as every year, on the evening of the last full moon of summer.\n\nEight places. Eight o'clock.\n\nThere will be soup. There will be fish. There may be a murder, but only a small one.\n\nKnock at the house up the avenue. If nobody answers, they are all lying, and you may begin.
@@ -2597,6 +2597,38 @@ quest4 intro=Alphonse Bisque has a recipe for chowder that needs giant clams, an
 step4 bring|Placeable_GiantClam@The Cook's Landing Crate|2|Put two giant clams in the small crate on the jetty, by the stool of the one who fishes. The clams lie on the lake bed: wade out from the shore by the boathouse and dive for them. Take any two of the three
 quest4 done=Chowder, eight bowls, and a ninth in case. Nobody is told what the ninth is for.
 quest4 reward=Cooked_Salmon*2;Glass*2
+# --- house piles (houseloot.py) ---
+push at 0 0 h=9
+place Pickup_Landmark_Plank_Land - at -9.5 -2.6 y=0.40 drop yaw=70
+pop
+push at 0 0 h=9
+place "Pickup_Landmark_Scrap 3_Land" - at -8.3 -3.1 y=0.40 drop yaw=199
+pop
+push at 0 0 h=9
+place Pickup_Landmark_Plank_Land - at 8.2 2.1 y=0.40 drop yaw=240
+pop
+push at 0 0 h=9
+place "Pickup_Landmark_Scrap 3_Land" - at 5.7 5.6 y=0.40 drop yaw=10
+pop
+push at 0 0 h=9
+place Pickup_Landmark_Plank_Land - at -8.5 1.1 y=4.10 drop yaw=20
+pop
+push at 0 0 h=9
+place Pickup_Landmark_Plank_Land - at -12.4 -1.8 y=4.10 drop yaw=53
+pop
+push at 0 0 h=9
+place Pickup_Landmark_Plank_Land - at -0.3 -5.8 y=4.10 drop yaw=99
+pop
+push at 0 0 h=9
+place "Pickup_Landmark_Scrap 2_Land" - at 7.5 -4.6 y=4.10 drop yaw=88
+pop
+push at 0 0 h=9
+place "Pickup_Landmark_Scrap 1_Land" - at -7.9 0.0 y=7.30 drop yaw=75
+pop
+push at 0 0 h=9
+place "Pickup_Landmark_Scrap 3_Land" - at 11.8 -3.5 y=4.10 drop yaw=178
+pop
+# --- end house piles ---
 # hanging rocks
 clear at -61.9 41.9 r=1.2 all only=^SmallRock_01\b
 clear at -41.8 47.5 r=1.2 all only=^SmallRock_01\b

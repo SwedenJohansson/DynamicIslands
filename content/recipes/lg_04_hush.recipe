@@ -1458,16 +1458,16 @@ pop
 push at 12 -20 h=1.2 yaw=90
 call stilt_hut y=2.6 w5=none foot=1.6
 place Rug_01 - at 2.2 2.4 y=2.62
-place Note_Paper strawcare at 3.6 3.6 y=3.5
 place "Box Small" - at 3.6 3.6 y=2.6
+place Note_Paper strawcare at 3.6 3.6 y=3.5 sit
 place Loot_Barrel - at 0.9 3.6 y=2.6
 place Placeable_Scarecrow - at 2 2.8 y=2.6 yaw=90
 pop
 push at -12 4 h=1.2 yaw=270
 call stilt_hut y=2.6 w1=none foot=1.6
 place Placeable_Piano hushpiano at 2.9 2.45 y=2.6 yaw=180
-place Note_Paper pianonote at 1 2.4 y=3.5
 place "Box Small" - at 1 2.4 y=2.6
+place Note_Paper pianonote at 1 2.4 y=3.5 sit
 place Loot_ChestSmall - at 0.8 3.8 y=2.6
 pop
 prop hushpiano beh.use=Press one key
@@ -1475,8 +1475,8 @@ prop hushpiano on.use=sound||event:/exploring/obstacles/bicyclebell\nwait|3\npla
 push at -20 -12 h=1.2 yaw=180
 call stilt_hut y=2.6 w4=none foot=1.6
 place Bench_01 - at 2.2 3.7 y=2.6
-place Note_Paper record at 1.1 3.6 y=3.5
 place "Box Small" - at 1.1 3.6 y=2.6
+place Note_Paper record at 1.1 3.6 y=3.5 sit
 place Loot_Crate - at 3.7 2.4 y=2.6
 pop
 push at 28 -2 h=1.2 yaw=0
@@ -1596,7 +1596,7 @@ place Loot_Chest ratchest at -10.4 58.6 h=3.02 yaw=300
 prop ratsA creature.count=2
 prop ratchest note.title=The Rats' Share
 prop ratchest loot.refill=0
-loot ratchest MetalIngot*4;Bolt*3;Leather*3;Rope*4
+loot ratchest MetalIngot*4;Bolt*3;Leather*3;Rope*4;TradeToken*2
 place Note_Sign ratsign at -25.4 66 ground sit yaw=140
 # --- up on the hill and off the paths: the line home, the straw field, a camp that is still warm ---------------------------
 place ZiplinePath_Landmark hushline at -5 37.6 h=15
@@ -1604,12 +1604,12 @@ zipfrom hushline -5 37.6 ground
 zipto hushline -7.6 3
 prop hushline obj.name=hushline
 place Loot_ChestSmall lend4 at -7.6 37.0 ground sit yaw=200
-loot lend4 ZiplineTool*1
+loot lend4 ZiplineTool*1;TradeToken*1
 prop lend4 note.title=Hooks for a Line
 prop lend4 loot.refill=1
 place Note_Sign linenote at -9.2 38.6 ground sit yaw=30
 place "Box Small" - at 5.6 49.0 h=3.0 sit yaw=250
-place Note_Paper counternote at 5.6 49.0 h=3.9 yaw=265
+place Note_Paper counternote at 5.6 49.0 h=3.9 sit yaw=265
 place Loot_Crate - at -5.4 55.4 ground sit
 place Placeable_Scarecrow fieldstraw at 36 18 ground sit yaw=90
 place Placeable_Scarecrow fieldstraw at 39 17 ground sit yaw=90
@@ -1626,13 +1626,13 @@ place Loot_Crate - at 45 20 ground sit yaw=70
 place Balboa_DecorationPrefabBase_SimpleTent - at 40 48.4 ground sit yaw=200
 place campfire_1 warmfire at 36.6 46.4 ground sit
 place "Box Small" - at 38.6 45 ground sit
-place Note_Paper campnote at 38.6 45 ground y=0.9
+place Note_Paper campnote at 38.6 45 ground y=0.9 sit
 place Loot_ChestSmall campchest at 42 45.6 ground sit yaw=220
 prop warmfire beh.use=Feel the ashes
 prop warmfire on.use=message||Warm. Not an hour old. There is one cup beside it, rinsed.
 prop campchest note.title=Left for You
 prop campchest loot.refill=0
-loot campchest HealingSalve*2;Cooked_Salmon*2;Rope*3;Wool*2
+loot campchest HealingSalve*2;Cooked_Salmon*2;Rope*3;Wool*2;TradeToken*1
 push at 34.4 48.2 ground yaw=40
 call lg_box y=0.3 w=1 h=0.6 d=0.5 al=birdseat
 call lg_box y=0.62 x=-0.14 w=0.42 h=0.05 d=0.07 yaw=28 al=chalk

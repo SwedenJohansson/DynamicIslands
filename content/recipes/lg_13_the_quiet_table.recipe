@@ -6,6 +6,8 @@ include lib_areas
 include lib_features
 include lib_raft2
 include lib_lg
+include lib_ni7a
+include lib_ni34
 include lib_huts
 include lib_sea
 include lib_caves
@@ -523,6 +525,7 @@ brush sand from 41 -69 to 54 -74 r=2 s=10 frames=60
 brush sand from 54 -74 to 67 -69 r=2 s=10 frames=60
 brush sand from 67 -69 to 72 -61 r=2 s=10 frames=60
 brush sand from 72 -61 to 62 -56 r=2 s=10 frames=60
+brush flatten at -79.7 -95 r=13 s=20 frames=600 h=-9
 # --- clear the paths, the nine places and the mound ------------------------------------------------------------------------
 clear at -25 -43.3 r=11 all
 clear at -46.2 -19.1 r=11 all
@@ -2454,6 +2457,27 @@ quest3 done=A melon, a pineapple and a mango. Somebody has already leaned a card
 quest3 reward=TradeToken*3;HealingSalve_Good*2
 clear at 60 -50 r=1
 call nest x=60 z=-50 al=wnest13 items=Feather*5;TradeToken*1 msg="A nest at the very top, with a view over everything. In it lies a piece of yellow chalk, worn down to the size of a tooth."
+# --- under the water: The Night Ferry --------------------------------------------------------------------------------------
+clear at -79.7 -95 r=13 all
+call wreck x=-79.7 z=-95 yaw=130 roll=14 tilt=4 sink=2.8 al=ferryhull seed=13310
+place Loot_Chest ferrychest at -76.18 -97.96 ground sit yaw=310
+prop ferrychest loot.refill=0
+prop ferrychest note.title=The Night Ferry
+loot ferrychest Scrap*5;Bolt*3;CopperOre*3;Plastic*5;Leather*2;TradeToken*2
+place Loot_SunkenBarrel - at -79.75 -90.39 ground sit yaw=60
+place Loot_SunkenBarrel - at -84.72 -96.01 ground sit yaw=210
+call airbell x=-74.76 z=-90.66 id=ferryair al=ferryair bub=ferrybub
+place VP_Spotlight - at -79.21 -102.98 ground sit yaw=356
+place VP_Spotlight - at -81.53 -86.29 ground sit yaw=168
+push at 0 0 h=0
+place Note_Paper ferrynote at -73.65 -96.81 ground y=0.4 drop yaw=130
+pop
+note ferrynote Ferry timetable | Last crossing nine o'clock. No crossing after that, the captain said, because nobody wants to arrive anywhere in the dark.\n\nShe was wrong about that one. We arrived. The ferry did not.\n\nThe tea set is ours. The rest you can have.
+place Creature_AnglerFish ferryfish at -86.59 -89.21 h=-5
+prop ferryfish creature.count=2
+scatter "Pickup_Landmark_SilverAlgae" 2 at -79.7 -95 r=10 seed=13350 wet free=1.5
+call hw_note x=-54 z=-64.3 yaw=40 al=ferryshore
+note ferryshore Pencil on the chart | FERRY, sunk. Off the south-west beach, a good swim out.\n\nThe lights are still on down there, somehow. Something with teeth likes them.
 # hanging rocks
 clear at 83.5 -52.1 r=1.2 all only=^SmallRock_02\b
 clear at 49.2 -66.8 r=1.2 all only=^SmallRock_02\b

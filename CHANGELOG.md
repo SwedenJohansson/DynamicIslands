@@ -10,13 +10,41 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **Fixed: Skip current quest step left the world behind** (players): skipping a step that waits for a signal
+  only sent the signal, so a bell rope that makes it night, or a lever that opens the way on, never did its
+  other work and the next steps were stuck. The skip now uses the shown object that sends the signal, as the
+  player would. Skipping a "look", "stand still" or "dark" step now also sets off what doing it sets off (a
+  painted wall that goes away, the glow worms). When the object that sends the signal is not out yet (the second
+  pull of a bell rope), or a note or islander the step is about is not out yet (the note left on a morning), the
+  skip first uses the shown object that brings it out, as the player would. Skipping an "open" step on a chest
+  that opens on a signal (The Maker's Chest in The Opening Move, opened by its number box) gave nothing: the
+  chest stayed shut with the quest's next item in it. The skip now uses the number box first, then opens it.
+- **Fixed: skipping a counter step left what waits on the count shut** (players): skipping "set all nine
+  pieces" in The Final Square moved the quest on but never raised the count, so the house door (open at nine)
+  stayed shut and the next step could not be done. The skip now uses the pieces' holes as the player would
+  (the gates open, the gardens show) and makes up the rest of the count. They are used in the order their own
+  conditions allow, as a player would: the play's stage ropes pulled out of order left the rowing boat standing
+  on the stage, in the way of the moon's hook.
+- **Two white towers in The Long Game** (players): the Moonshot Tower in Tomorrow Town (The Tin Moon Fair) and
+  the Quill Games building on The Final Square. Each has a working lift, eight floors of rooms with loot to
+  search, and a quest step inside: the course card for the rocket, and the telescope on the roof that shows the
+  whole board.
+- **Sunken places to dive to in The Long Game** (players): a supply boat off Wirewalker, the prompter's drowned
+  cottage off The Green Room, a small submarine off Wren's Move, the night ferry off The Quiet Table and an old
+  house off Somewhere to Stay. About nine metres down, each with a chest of materials and coins, sunken barrels, an
+  air pocket, glowing bottles, a note and fish round it; a note on the nearest beach points the way.
+- **More to find in The Long Game's houses** (players): as in Raft's own houses, rooms with a roof over them now
+  have piles of planks, scrap or plastic to pick up beside the furniture (up to ten on an island), and about half
+  of the chests on the first six islands hold a few trade coins as well.
 - **Fixed: no sea creatures around most story islands** (players): 164 islands outside The Long Game asked for
   their fish, turtles and rays with a fraction (`SeaLife=0.3`), which the generator reads as a whole number and so
   dropped. They now ask for 2 to 4 spots each, as The Long Game does.
 - **Fixed: pieces missing from islands after going back to the main menu** (players): the mod borrows some of
   Raft's pieces (the Tangaroa ones, as its outer walls) by opening that story island's scene for a moment. If the
   player left the world while it was open, the scene counted as done though nothing was taken, and every island
-  using those pieces came without them until Raft was restarted. A load cut short is now tried again.
+  using those pieces came without them until Raft was restarted. A load cut short is now tried again, and a
+  load cut short by going to the menu, the editor or a world no longer counts toward the three tries (three of
+  those in a row still left the pieces missing, and the editor said "isn't an object the editor has").
 - **Computers with small tests.** An object with `term.tests` opens a screen of minigames (repeat the lights, sums,
   stop the marker, a digit code, card pairs). Each test passed stays passed for everyone and runs the object's
   **solved** event, so a quest can ask for "any three of five": one player does them all, or each player one.

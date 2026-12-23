@@ -3264,4 +3264,18 @@ clear from -13.9 17.1 to 29.5 18.9 r=0.6 all body only=Tree(?!Log|_Stump)
 clear at -60.4 -62.7 r=1.5 all only=SmallBushyTree
 clear at 87.46 20.15 r=1.5 all only=SmallBushyTree
 clear at -101.7 42.7 r=1.5 all only=SmallBushyTree
+# --- house piles (houseloot.py) ---
+push at 0 0 h=0
+place "Pickup_Landmark_Scrap 2_Land" - at -6.1 20.2 y=-6.70 drop yaw=185
+pop
+push at 0 0 h=0
+place Pickup_Landmark_Plank_Land - at 4.7 20.8 y=-6.70 drop yaw=191
+pop
+push at 0 0 h=0
+place Pickup_Landmark_Plank_Land - at -4.5 27.2 y=-6.70 drop yaw=237
+pop
+push at 0 0 h=0
+place "Pickup_Landmark_Scrap 3_Land" - at 5.9 28.2 y=-6.70 drop yaw=320
+pop
+# --- end house piles ---
 save The Deep Count

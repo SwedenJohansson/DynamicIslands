@@ -136,12 +136,12 @@ expect step 16
 read From the Props Master
 # the star lift down, and up for the bow
 walk 0 33 to 0 24 to 0 19 to 0 16.4 to 4.5 15 below=4
-use callpost
+keep use callpost
 wait 6
 at 8 15.5 h=2.4
 wait 1
 expect height 2.0
-use starlift at 8.8 16.7 stay
+keep use starlift at 8.8 16.7 stay
 wait 6
 expect height 6.1
 expect step 17

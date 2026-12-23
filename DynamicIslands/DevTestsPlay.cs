@@ -225,15 +225,29 @@ namespace DynamicIslands
 		static IEnumerator PlayRoutine(string name)
 		{
 			playMode = "";
-			foreach (string m in new[] { " early", " reloads" })
+			foreach (string m in new[] { " early", " reloads", " skips", " skips2" })
 				if (name.EndsWith(m)) { playMode = m.Trim(); name = name.Substring(0, name.Length - m.Length).Trim(); }
 			string path = Path.Combine(RecipeFolder, name.EndsWith(".play") ? name : name + ".play");
 			if (!File.Exists(path)) { Fail("play: no file " + path); yield break; }
+			// (12-23: up to 90 s for the world - a play sent just after a new world, while Raft still loaded its landmark
+			// scenes, failed here at once: "host, in a world" with the world there a moment later)
+			for (float t = 0; t < 90 && !(LoadSceneManager.IsGameSceneLoaded && Raft_Network.IsHost); t += 1) yield return new WaitForSecondsRealtime(1);
 			if (!LoadSceneManager.IsGameSceneLoaded || !Raft_Network.IsHost) { Fail("play " + name + ": host, in a world"); yield break; }
 			List<RLine> lines;
 			try { lines = ExpandRecipe(path); }
 			catch (Exception e) { Fail("play " + name + ": " + e.Message); yield break; }
-			if (playMode != "") { lines = PlayModeLines(lines, playMode); Log("  play " + name + ", mode " + playMode + ": " + lines.Count + " lines"); }
+			// (12-23, modes skips: "keep use domebar" - the way on that the step is not about, a door's bar, the bell that makes
+			// it night so the pipe is open, another quest's note - stays when its step is skipped; "work climb 6 -30.5" - a move
+			// that is the step's own work, up a ladder the step puts up - goes with it. The word is dropped here in every mode)
+			var ways = new HashSet<RLine>();
+			var works = new HashSet<RLine>();
+			foreach (RLine r in lines)
+			{
+				string tx = r.Text.TrimStart();
+				if (tx.StartsWith("keep ", StringComparison.OrdinalIgnoreCase)) { r.Text = tx.Substring(5); ways.Add(r); }
+				else if (tx.StartsWith("work ", StringComparison.OrdinalIgnoreCase)) { r.Text = tx.Substring(5); works.Add(r); }
+			}
+			if (playMode != "") { lines = PlayModeLines(lines, playMode, ways, works); Log("  play " + name + ", mode " + playMode + ": " + lines.Count + " lines"); }
 			yield return EnsureAlive();
 			Network_Player me = RAPI.GetLocalPlayer();
 			bool earlyOk = true;
@@ -372,6 +386,14 @@ namespace DynamicIslands
 						// (a little above what is there: the player lands on it, not half inside a thick plank)
 						// (below=: what is there under that height - a deck under a crane's jib)
 						start.y = PlaySurface(start, wopt.ContainsKey("below") ? playEntry.Position.y + F(wopt["below"]) : 400f, true) + 1.1f;
+						// (a walk on from where the player stands goes on from there, as a player would: the top surface was the
+						// tower's roof, 36 m over the lobby the last walk ended in - lg_10, 12-23)
+						Vector3 mine = me.transform.position;
+						if (!wopt.ContainsKey("below") && ScFlat(mine, start) < 1f && Mathf.Abs(mine.y - start.y) > 2f && me.PersonController.controller.isGrounded)
+						{
+							Log("  (the walk starts where the player stands, " + (mine.y - playEntry.Position.y).ToString("0.0") + " m up: not on the top surface at " + (start.y - playEntry.Position.y).ToString("0.0") + " m)");
+							start = mine;
+						}
 						PlayerMove.To(me, start);
 						Vector3 islandAt = playEntry.Position;
 						yield return new WaitForSeconds(1f);
@@ -1155,6 +1177,16 @@ namespace DynamicIslands
 						Log("  " + verb + " " + what + ": " + count + " renderer(s)");
 						break;
 					}
+					case "skipstep":
+					{
+						// (mode skips: Skip current quest step on this step, as a player stuck there would)
+						int at = (int)F(t[1]);
+						bool did = QuestSkip.Skip(playEntry, 0, at);
+						yield return new WaitForSeconds(1.5f);
+						int now = QuestTracker.StepOf(playEntry);
+						Check(ref ok, did && now > at, "Skip current quest step at step " + at + ": the quest went on (now " + now + ")");
+						break;
+					}
 					case "earlybegin":
 						// (mode early: the next step's work done first, quietly)
 						earlyOk = ok; quietCheck = true; earlySeen.Clear(); earlyFrom = IslandInfo.Recent.Count; earlyAt = me.transform.position; earlyShift = IslandWorldState.ShiftedBy;
@@ -1392,6 +1424,8 @@ namespace DynamicIslands
 		static readonly HashSet<string> PlayQuietKinds = new HashSet<string> { "step", "title", "done", "story", "survivor", "shown", "hidden", "message", "item", "animals", "animalsinside" };
 
 		// (what the next step's work leaves out when done early: checks, pictures, the story and what only a test does)
+		/// <summary>Mode skips: the lines that do a step's work, left out of a skipped step (walks, rides, climbs, gives and waits stay).</summary>
+		static readonly HashSet<string> PlaySkipWork = new HashSet<string> { "use", "read", "open", "openat", "zone", "kill", "dig", "code", "term", "tame", "fish", "craft", "catch", "carry", "empty", "expect", "picture", "talk", "pick", "hit", "light", "plant", "cook" };
 		static readonly HashSet<string> PlayNotEarly = new HashSet<string> { "expect", "picture", "snap", "surface", "where", "storespot", "beam", "hide", "show", "log", "reload", "island", "plan", "note", "tune", "arrive", "sail", "empty", "hour", "day", "weather", "wait", "air", "reach", "offset", "craft", "fish" };
 
 		static bool PlayStepMark(RLine r, out int n)
@@ -1404,7 +1438,7 @@ namespace DynamicIslands
 		}
 
 		/// <summary>The lines of a play in mode early or reloads (see playMode).</summary>
-		static List<RLine> PlayModeLines(List<RLine> lines, string mode)
+		static List<RLine> PlayModeLines(List<RLine> lines, string mode, HashSet<RLine> ways = null, HashSet<RLine> works = null)
 		{
 			var marks = new List<int>();
 			int n;
@@ -1417,6 +1451,35 @@ namespace DynamicIslands
 				add[a] = new List<RLine> { new RLine { Text = "reload", Where = lines[a].Where + " (reload)" } };
 				if (b != a) add[b] = new List<RLine> { new RLine { Text = "reload island", Where = lines[b].Where + " (reload island)" } };
 				if (c != a && c != b) add[c] = new List<RLine> { new RLine { Text = "reload", Where = lines[c].Where + " (reload)" } };
+			}
+			// (skips, 12-23: the F10 / Esc "Skip current quest step" used on every other step - skips the odd ones, skips2 the even
+			// ones - its work left out (what moves the player stays), and the play must still end done: a skipped step must leave
+			// what the steps after it need)
+			if (mode == "skips" || mode == "skips2")
+			{
+				var drop = new HashSet<int>();
+				for (int k = mode == "skips" ? 1 : 0; k < marks.Count; k += 2)
+				{
+					PlayStepMark(lines[marks[k]], out n);
+					int to = k + 1 < marks.Count ? marks[k + 1] : lines.Count;
+					for (int i = marks[k] + 1; i < to; i++)
+					{
+						string[] t = Tokens(lines[i].Text.Trim());
+						if (t.Length == 0) continue;
+						if (t[0].ToLowerInvariant() == "island") break;
+						if ((PlaySkipWork.Contains(t[0].ToLowerInvariant()) || (works != null && works.Contains(lines[i]))) && (ways == null || !ways.Contains(lines[i]))) drop.Add(i);
+					}
+					add[marks[k]] = new List<RLine> { new RLine { Text = "skipstep " + n, Where = lines[marks[k]].Where + " (skipped)" } };
+				}
+				var kept = new List<RLine>();
+				var add2 = new Dictionary<int, List<RLine>>();
+				for (int i = 0; i < lines.Count; i++)
+				{
+					if (drop.Contains(i)) continue;
+					List<RLine> more; if (add.TryGetValue(i, out more)) add2[kept.Count] = more;
+					kept.Add(lines[i]);
+				}
+				lines = kept; add = add2;
 			}
 			if (mode == "early")
 				for (int k = 0; k + 1 < marks.Count; k++)
@@ -1491,7 +1554,7 @@ namespace DynamicIslands
 			switch (what)
 			{
 				case "step":
-					Check(ref ok, playMode == "early" ? step >= (int)F(t[2]) : step == (int)F(t[2]), "the quest at step " + t[2] + " of " + q.Steps.Count + " (" + step + (step < q.Steps.Count ? ": " + q.Steps[step].Describe() : ": done") + ")");
+					Check(ref ok, playMode == "early" || playMode.StartsWith("skips") ? step >= (int)F(t[2]) : step == (int)F(t[2]), "the quest at step " + t[2] + " of " + q.Steps.Count + " (" + step + (step < q.Steps.Count ? ": " + q.Steps[step].Describe() : ": done") + ")");
 					break;
 				case "title":
 					Check(ref ok, q.Title == Rest(line, 2).Trim(), "the quest's title '" + q.Title + "' (expected '" + Rest(line, 2).Trim() + "')");

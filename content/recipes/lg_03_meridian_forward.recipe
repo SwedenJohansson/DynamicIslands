@@ -1709,22 +1709,22 @@ prop warmmug on.use=message||Tea. Still warm.
 loot strongbox story:lg3key*1;MetalIngot*4;CopperIngot*3
 prop strongbox note.title=The Strongbox
 prop strongbox loot.refill=0
-loot locker Blueprint_MotorWheel*1;Blueprint_SteeringWheel*1;story:lgpiece03*1;Hat_Captain*1;CircuitBoard*1
+loot locker Blueprint_MotorWheel*1;Blueprint_SteeringWheel*1;story:lgpiece03*1;Hat_Captain*1;CircuitBoard*1;TradeToken*2
 prop locker note.title=The Captain's Locker
 prop locker loot.refill=0
-loot c1crate Scrap*4;Nail*6;Cooked_Potato*2
-loot bagcrate Leather*2;Wool*2;Rope*4
+loot c1crate Scrap*4;Nail*6;Cooked_Potato*2;TradeToken*3
+loot bagcrate Leather*2;Wool*2;Rope*4;TradeToken*1
 loot holdbarrel Plastic*6;Scrap*3
-loot holdcrate Glass*2;Nail*6;Hinge*1
-loot tornchest MetalOre*4;CopperOre*3;Bolt*2
-loot tornbarrel Plastic*5;VineGoo*2
-loot torncrate Scrap*5;Rope*3
+loot holdcrate Glass*2;Nail*6;Hinge*1;TradeToken*3
+loot tornchest MetalOre*4;CopperOre*3;Bolt*2;TradeToken*1
+loot tornbarrel Plastic*5;VineGoo*2;TradeToken*3
+loot torncrate Scrap*5;Rope*3;TradeToken*1
 loot salooncase Glass*3;HealingSalve*1;Feather*4
-loot bowbarrel Rope*4;Plastic*4
+loot bowbarrel Rope*4;Plastic*4;TradeToken*3
 loot huttin Battery*1;Rope*2;Cooked_Salmon*1
-loot cavechest CopperIngot*3;MetalIngot*2;Leather*1
-loot campcrate Plank*8;Nail*8;Cooked_Herring*2
-loot sunkb Plastic*4;Scrap*3
+loot cavechest CopperIngot*3;MetalIngot*2;Leather*1;TradeToken*1
+loot campcrate Plank*8;Nail*8;Cooked_Herring*2;TradeToken*2
+loot sunkb Plastic*4;Scrap*3;TradeToken*2
 loot boatchest Glass*2;Bolt*2;Rope*3
 story lg3key|Captain's Key|quest:Vasagatan_GreenKey|The key to the bridge of the Meridian. It hung in the strongbox, under water, for nineteen years.
 story lgpiece03|Brass Candlestick|Placeable_Candlestick|The game piece of The Meridian, Forward. It stood on the captain's table. Somebody has polished it since.
@@ -1875,6 +1875,35 @@ quest3 intro=Dr. Fairweather paid for two pearls in advance. The box is still wa
 step3 bring|Placeable_GiantClam@Cabin Six's Pearl Box|2|Put two giant clams in the small chest in the cabin full of plants. They lie on the sea floor round the bow
 quest3 done=She wanted to see if anything would grow in them. Leave the box open a little.
 quest3 reward=Glass*3;Rope*4
+# --- house piles (houseloot.py) ---
+push at 0 -14 h=0
+place "Pickup_Landmark_Scrap 1_Land" - at -13.0 6.7 y=1.80 drop yaw=52
+pop
+push at 0 -14 h=0
+place Pickup_Landmark_Plank_Land - at -21.3 -5.8 y=1.80 drop yaw=35
+pop
+push at 0 -14 h=0
+place Pickup_Landmark_Plank_Land - at -8.6 -4.5 y=1.80 drop yaw=155
+pop
+push at 0 -14 h=0
+place Pickup_Landmark_Plank_Land - at -12.9 -6.2 y=-4.90 drop yaw=169
+pop
+push at 0 -14 h=0
+place Pickup_Landmark_Plank_Land - at -18.5 5.5 y=-4.90 drop yaw=332
+pop
+push at 0 -14 h=0
+place "Pickup_Landmark_Scrap 3_Land" - at 19.0 4.2 y=-4.90 drop yaw=162
+pop
+push at 0 -14 h=0
+place Pickup_Landmark_Plank_Land - at 22.6 -4.8 y=4.90 drop yaw=124
+pop
+push at 0 -14 h=0
+place Pickup_Landmark_Plastic3_Land - at 15.3 3.7 y=8.00 drop yaw=226
+pop
+push at 0 -14 h=0
+place "Pickup_Landmark_Scrap 3_Land" - at 16.4 3.0 y=8.00 drop yaw=49
+pop
+# --- end house piles ---
 # hanging rocks
 clear at 15.3 4.6 r=1.2 all only=^SmallRock_02\b
 clear at -28.2 45.1 r=1.2 all only=^SmallRock_02\b

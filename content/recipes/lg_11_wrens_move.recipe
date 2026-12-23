@@ -7,6 +7,8 @@ include lib_areas
 include lib_features
 include lib_raft2
 include lib_lg
+include lib_ni7a
+include lib_ni34
 include lib_huts
 include lib_sea
 include lib_caves
@@ -146,6 +148,7 @@ brush sand from 60 -8 to 54 8 r=2.4 s=10 frames=60
 brush sand from 54 8 to 36 16 r=2.4 s=10 frames=60
 brush sand from 36 16 to 20 10 r=2.4 s=10 frames=60
 brush sand from 20 10 to -18 9 r=2.4 s=10 frames=60
+brush flatten at -135.3 -49.3 r=13 s=20 frames=600 h=-9
 clear at 0 -100 r=3 all
 clear at 3.5 -98 r=3 all
 clear at 7 -96 r=3 all
@@ -2921,6 +2924,53 @@ step4 read|Station Card|1|Read the card on the desk in the ground-floor hall of 
 step4 signal|radio|1|Set the dial of the hall radio by the card (the radio is on the same desk) and listen
 quest4 done=Somebody on the other end has been waiting by their set all this time. They hang up, but gently.
 quest4 reward=Battery*2;TradeToken*1
+# --- under the water: The Rook ---------------------------------------------------------------------------------------------
+clear at -135.3 -49.3 r=13 all
+call subwreck x=-135.3 z=-49.3 yaw=160 al=rooksub seed=11310
+place Loot_Chest rookchest at -135.48 -53.2 ground sit yaw=340
+prop rookchest loot.refill=0
+prop rookchest note.title=The Rook
+loot rookchest TitaniumOre*2;MetalOre*4;CircuitBoard*1;Battery*1;Glass*3;TradeToken*3
+place Loot_SunkenBarrel - at -133.04 -45.28 ground sit yaw=90
+place Loot_SunkenBarrel - at -140.15 -47.66 ground sit yaw=240
+call airbell x=-128.85 z=-48.02 id=rookair al=rookair bub=rookbub
+place VP_Spotlight - at -138.87 -56.45 ground sit yaw=27
+place VP_Spotlight - at -132.53 -40.84 ground sit yaw=198
+push at 0 0 h=0
+place Note_Paper rooknote at -130.97 -53.9 ground y=0.4 drop yaw=160
+pop
+note rooknote Chalk on the hatch | A bird in chalk, and under it:\n\nCASTLING. The rook goes under the water, the king goes nowhere.\n\nI sank this one for whoever came looking. That is you. Take what is in the box. Leave the bird. - W.
+place Creature_PufferFish rookfish at -138.38 -40.84 h=-5
+prop rookfish creature.count=3
+scatter "Pickup_Landmark_SilverAlgae" 2 at -135.3 -49.3 r=10 seed=11350 wet free=1.5
+call hw_note x=-101.5 z=-36.9 yaw=70 al=rookshore
+note rookshore A bird in chalk | A little bird in chalk on a box, its wings pointing out to sea, west, a little south.\n\nUnder it: Something went under out there on purpose. Down where it is quiet. - W.
+# --- house piles (houseloot.py) ---
+push at 0 0 h=0
+place "Pickup_Landmark_Scrap 2_Land" - at 7.5 22.0 y=37.90 drop yaw=56
+pop
+push at 0 0 h=0
+place "Pickup_Landmark_Scrap 1_Land" - at -6.9 20.5 y=37.90 drop yaw=28
+pop
+push at 0 0 h=0
+place Pickup_Landmark_Plastic3_Land - at -2.4 16.2 y=41.60 drop yaw=289
+pop
+push at 0 0 h=0
+place Pickup_Landmark_Plank_Land - at 0.7 18.8 y=41.60 drop yaw=45
+pop
+push at 0 0 h=0
+place Pickup_Landmark_Plastic3_Land - at 6.6 19.1 y=41.60 drop yaw=341
+pop
+push at 0 0 h=0
+place "Pickup_Landmark_Scrap 2_Land" - at 7.0 20.3 y=45.50 drop yaw=347
+pop
+push at 0 0 h=0
+place "Pickup_Landmark_Scrap 1_Land" - at 2.1 15.5 y=45.50 drop yaw=35
+pop
+push at 0 0 h=0
+place "Pickup_Landmark_Scrap 1_Land" - at -7.3 22.1 y=34.20 drop yaw=221
+pop
+# --- end house piles ---
 # hanging rocks
 clear at 64.1 -7.2 r=1.2 all only=^CaravanIsland_SmallRock_2\b
 clear at -71.0 18.6 r=1.2 all only=^CaravanIsland_SmallRock_2\b

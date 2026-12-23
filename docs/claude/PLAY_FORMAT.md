@@ -15,6 +15,11 @@ fights and checks the quest. A plan's test plays a world plan's story the same w
   story lines - `PlayNotEarly`), quietly (`quietCheck`: what can't be done yet doesn't fail), puts the player back
   and checks the quest is at step n or beyond; `expect step n` then reads "n or beyond". The PASS line names the play
   without the mode.
+- Modes `skips` / `skips2` (12-23): every other step (odd / even) is skipped with `skipstep n` (as F10 SkipStep)
+  and its work lines (`PlaySkipWork`: use, read, open, expect, ...) left out; walks, rides, climbs and waits stay.
+  A line starting `keep ` (`keep use domebar`: the way on, a bell that makes the night the path needs, another
+  quest's note) is kept in a skipped step; `work ` (`work climb 6 -30.5 h=4.2`: a move that is the step's own work, up
+  a ladder the step puts up) is left out with it. The word is dropped in every mode.
 - A flying island (`island` line, elevation over 3 m) is checked from below on arrival (`DevTests.FlyingOpenFromBelow`:
   the underside meets the ground at every coast point; rays from below into the rock pass the underside). `CIFlyTest`
   and `CIDeepWorld` (the flying generated `cideep`) run the same check.
@@ -58,7 +63,7 @@ expect message isn't whole
 | `offset` | `<x> <z>` | See Coordinates. |
 | `stand` | | The player on the highest gentle spot near the island terrain's top (`StandRoutine`). |
 | `at` | `<x> <z> [y=\|h=]` | The player put at the point, on what is there. |
-| `walk` | `<x> <z> to <x> <z> [to <x> <z> ...] [h=] [below=] [blocked]` | The player is put on the first point, then walks the rest with Raft's controller (`PlayWalk`). Each point must be reached within 0.7 m before 2 s stuck. `h=`: must end within 1.6 m of that height. `below=`: start on what is under that height. In a cave (a cave piece or a dug tunnel over the point) a walk starts on the cave floor, not the hill above. `blocked`: passes when the walk does not get there. `below=` within 3 m over a floor means that floor, also when a dug tunnel runs under it. |
+| `walk` | `<x> <z> to <x> <z> [to <x> <z> ...] [h=] [below=] [blocked]` | The player is put on the first point, then walks the rest with Raft's controller (`PlayWalk`). Each point must be reached within 0.7 m before 2 s stuck. `h=`: must end within 1.6 m of that height. `below=`: start on what is under that height. In a cave (a cave piece or a dug tunnel over the point) a walk starts on the cave floor, not the hill above. `blocked`: passes when the walk does not get there. `below=` within 3 m over a floor means that floor, also when a dug tunnel runs under it. Without `below=`, a walk whose first point is where the player already stands (within 1 m, on the ground) starts there, not on the top surface over it (a tower's lobby under its roof). |
 | `swim` | `<x> <z> <h> to <x> <z> <h> [to ...]` | Under the sea (11-09): the player put at the first point (h m over the sea) with the water controller, then swims straight at the rest, up and down too (`PlaySwim`). Each within 0.7 m before 2 s without headway. For flooded caves with a drop or climb a `walk` cannot take. |
 | `climb` | `<x> <z> [h=]` | The nearest collider whose name contains `climb`, within 3 m; the player 1 m above its foot. Passes when Raft's controller is climbing within 3 s. |
 | `zone` | `<id>` | The trigger zone with that id (any case) is entered (`ScEnterZone`). |

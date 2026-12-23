@@ -80,20 +80,30 @@ namespace DynamicIslands.Editor
 					if (Time.time - h.Since < Mathf.Max(1, s.Count)) continue;
 					holds.Remove(key);
 					QuestTracker.Event(e, n, s.Type, s.Target, Mathf.Max(1, s.Count));
-					string thing, zone;
-					Split(s.Type, s.Target, out thing, out zone);
-					if (s.Type != Look)
-					{
-						// (standing still or in the dark: the event of the zone itself - the glow worms come out)
-						TriggerZone where = zone.Length > 0 ? GapWorld.FindZone(e, -1, zone) : null;
-						IslandObjectRef at2 = where == null ? null : where.GetComponent<IslandObjectRef>();
-						if (at2 != null) Behaviours.Fire(e, at2.Index, Event, true);
-						continue;
-					}
-					foreach (IslandObjectRef r in Behaviours.ChildCache<IslandObjectRef>.Of(e.Root))
-						if (r != null && r.gameObject.activeInHierarchy && (r.Name ?? "").Trim().Equals(thing, StringComparison.OrdinalIgnoreCase)) { Behaviours.Fire(e, r.Index, Event, true); break; }
+					SetOff(e, s);
 				}
 			}
+		}
+
+		/// <summary>A "look", "still" or "dark" step done: the looked-at object's "look" event, or the zone's (Tick; and
+		/// QuestSkip 12-23, a skipped step: the painted wall it takes away - before, a skip left it standing). True when one fired.</summary>
+		internal static bool SetOff(IslandWorldState.Entry e, IslandQuest.Step s)
+		{
+			if (e == null || e.Root == null || s == null || !Is(s.Type)) return false;
+			string thing, zone;
+			Split(s.Type, s.Target, out thing, out zone);
+			if (s.Type != Look)
+			{
+				// (standing still or in the dark: the event of the zone itself - the glow worms come out)
+				TriggerZone where = zone.Length > 0 ? GapWorld.FindZone(e, -1, zone) : null;
+				IslandObjectRef at2 = where == null ? null : where.GetComponent<IslandObjectRef>();
+				if (at2 == null) return false;
+				Behaviours.Fire(e, at2.Index, Event, true);
+				return true;
+			}
+			foreach (IslandObjectRef r in Behaviours.ChildCache<IslandObjectRef>.Of(e.Root))
+				if (r != null && r.gameObject.activeInHierarchy && (r.Name ?? "").Trim().Equals(thing, StringComparison.OrdinalIgnoreCase)) { Behaviours.Fire(e, r.Index, Event, true); return true; }
+			return false;
 		}
 
 		static bool Moved(Vector3 from, Vector3 to)
