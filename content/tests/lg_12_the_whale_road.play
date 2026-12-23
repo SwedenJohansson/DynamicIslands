@@ -107,6 +107,10 @@ climb -48.9 44.6 h=1
 walk -47.5 44.5 to -44 44.5 to -42 42 to -42 32 to -47 25 h=10
 zone rim
 wait 2
+expect step 14
+expect shown Marit at Dusk
+use Marit at Dusk pick 1
+wait 1
 expect done
 # one pan, two fish
 open Marit's tackle box

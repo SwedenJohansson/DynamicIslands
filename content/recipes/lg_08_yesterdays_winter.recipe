@@ -1263,6 +1263,7 @@ prop cavesay on.enter=message||The pipe opens into a cave of blue ice. It is WAR
 call lg_disc x=20.3 y=3.56 z=13 d=3.6 t=1 al=stonebase tilt=0 yaw=0
 call lg_disc x=20.3 y=4.075 z=13 d=3 t=0.03 al=poolw tilt=0 yaw=0
 place Note_Sign poolnote at 23.6 15 y=4.05 yaw=250
+place Loot_ChestSmall poolbox at 25.2 15.0 y=4.05 yaw=200 sit
 place Story_Light lm_pool at 21 13 y=6.6 yaw=0
 prop lm_pool light.bare=1
 place Story_Light lm_cave at 30 13 y=7.4 yaw=0
@@ -1272,6 +1273,8 @@ place Zone_Trigger poolzone at 20.3 13 y=4.6 yaw=0
 prop poolzone obj.name=poolzone
 prop poolzone zone.id=poolzone
 prop poolzone zone.radius=1.9
+prop poolbox note.title=The Pool Box
+prop poolbox loot.refill=0
 place Zone_Atmosphere poolair at 20.3 13 y=5 yaw=0
 prop poolair zone.radius=4
 prop poolair atmo.fog=#dff0f2
@@ -2086,7 +2089,7 @@ loot bakecrate Raw_Potato*3;Raw_Beet*3;Berries_Red*4;CaveMushroom*3;Cooked_Potat
 prop bakecrate note.title=Crate of food
 loot stagecrate Battery*1;Hinge*2;Bolt*2;HealingSalve*2;Arrow_Metal*8;CircuitBoard*1 pick=3
 prop stagecrate note.title=Crate of tools
-loot marvbox TradeToken*2;Blueprint_Storage_Large*1;Feather*4
+loot marvbox TradeToken*2;Blueprint_Storage_Large*1;Feather*4;Placeable_Painting_Tangaroa_5*1
 prop marvbox note.title=Marvello's hat box
 prop marvbox loot.refill=0
 loot linebox ZiplineTool*1;Rope*2
@@ -2095,19 +2098,19 @@ prop linebox loot.refill=0
 loot lendbox ZiplineTool*1;Rope*2
 prop lendbox note.title=Lending chest, upper branch
 prop lendbox loot.refill=0
-loot towerbox TradeToken*2;TitaniumOre*2;CopperIngot*3
+loot towerbox TradeToken*2;TitaniumOre*2;CopperIngot*3;Placeable_Painting_Tangaroa_3*1
 prop towerbox note.title=The clockmaker's box
 prop towerbox loot.refill=0
 loot colbox Placeable_Recipe_StrawberryColada*1;Placeable_Recipe_SimpleSmoothie*1;TradeToken*2
 prop colbox note.title=From the Management
 prop colbox loot.refill=0
-loot hotelbox Blueprint_WaterTank*1;Placeable_Recipe_HeartyStew*1;Cassette_Elevator*1;Wool*4;Leather*2
+loot hotelbox Blueprint_WaterTank*1;Placeable_Recipe_HeartyStew*1;Cassette_Elevator*1;Wool*4;Leather*2;Placeable_Painting_Tangaroa_1*1;Placeable_Painting_Tangaroa_2*1
 prop hotelbox note.title=Lost property, Hotel
 prop hotelbox loot.refill=0
 loot cavebox TitaniumOre*2;Battery*1;HealingSalve*2
 prop cavebox note.title=Rehearsal trunk
 prop cavebox loot.refill=0
-loot domebox Blueprint_Pipe_Water*1;Blueprint_ElectricPurifier*1;CircuitBoard*2
+loot domebox Blueprint_Pipe_Water*1;Blueprint_ElectricPurifier*1;CircuitBoard*2;Placeable_Painting_Tangaroa_4*1
 prop domebox note.title=Gardener's chest
 prop domebox loot.refill=0
 loot fruitbox Banana*3;Strawberry*3
@@ -2341,7 +2344,7 @@ note drainnote Old Waterworks | The pipe goes through the hill to the hothouse.\
 note rehearsal Rehearsal Notes | THE VANISHING DAY\n\n1. Show them the calendar. Let them count the leaves.\n2. LOOK AT THE CARD. (The right hand is free.)\n3. The leaf is gone. Applause.\n4. Give the leaf BACK.\n\nNumber four is crossed out. It has been crossed out many times, and written in again almost as often.
 note watched On Being Watched | A magician looks at the HANDS. Always. He can't help it, it is how he was brought up.\n\nYou may be as quick as you like. If he sees your hands, he has you.\n\nThere is only one thing that can beat it, and that is something so fine that he forgets that he is a magician, and is eight years old, and looks UP.\n\nIt has not happened for nineteen years.\n\n(In the corner: The rockets out on the terrace are for New Year. Whenever that is.)
 note rocketnote The Terrace | ROCKETS: for New Year. One is enough.\n\nLINE: to the top of the clock tower. Mind the bell.\n\nWhoever wants to borrow a zipline tool finds one in the lending chest.
-note poolnote Nineteen Winters of Cold Feet | The only warm water in Yesterday.\n\nHOUSE RULES\nGet in.\nStand still.\nThink of nothing until it stops being difficult.\n\nThe bear has been told that it is full.
+note poolnote Nineteen Winters of Cold Feet | The only warm water in Yesterday.\n\nHOUSE RULES\nPay at the box: three planks. Nobody knows what for. It is the rule.\nGet in.\nStand still.\nThink of nothing until it stops being difficult.\n\nThe bear has been told that it is full.
 note orders Orders for Today | The square, 4 loaves.\nThe hotel, 1 loaf (the doorman does not eat, but he likes to be asked).\nPiet, 1, with seeds.\n\nNEEDED: a hot oven (noon), a jug of water (the well by the square, BEFORE noon).\n\nBaked so far: none. So far is a long time.
 note roomservice Room Service | Room 1 has rung.\n\nOne STRAWBERRY COLADA, please. I know what month it is.\n\nThe doorman has the glasses ready here on the counter. He needs 1 BANANA and 1 STRAWBERRY, in that order. He is very firm about the order.\n\nThey say that there is fruit somewhere on this island. They say it in a whisper.\n\n(Room 1 is the doorman. He has rung for himself, every day, for nineteen years.)
 note notyet Not Yet, Please | NOT YET, PLEASE.\n\nIt is yours. It was yours when you stepped ashore. But if you take it now you will only look at that, and you would miss the show.\n\nM.
@@ -2542,6 +2545,7 @@ quest2 reward=TradeToken*1;Banana*2
 quest3 title=Nineteen Winters of Cold Feet
 quest3 intro=There is one warm place in Yesterday, and it has house rules.
 step3 read|Nineteen Winters of Cold Feet|1|Read the sign at the hot pool, beside the ice cave
+step3 bring|Plank@The Pool Box|3|Pay at the small box beside the sign: three planks. Nobody knows what for. It is the rule
 step3 still|poolzone|20|Get in, and stand quite still for twenty seconds
 quest3 done=For twenty seconds you thought of nothing at all. Then you thought of soup.
 quest3 reward=HealingSalve*3;TitaniumOre*1

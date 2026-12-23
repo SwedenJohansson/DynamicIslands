@@ -22,6 +22,8 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   skip first uses the shown object that brings it out, as the player would. Skipping an "open" step on a chest
   that opens on a signal (The Maker's Chest in The Opening Move, opened by its number box) gave nothing: the
   chest stayed shut with the quest's next item in it. The skip now uses the number box first, then opens it.
+  Skipping a "collect" step only put the item in the bag, so what taking it sets off never happened: skipping
+  "take the lantern" in The Deep Count left Ione hidden. The skip now uses the shown object that gives the item.
 - **Fixed: skipping a counter step left what waits on the count shut** (players): skipping "set all nine
   pieces" in The Final Square moved the quest on but never raised the count, so the house door (open at nine)
   stayed shut and the next step could not be done. The skip now uses the pieces' holes as the player would
@@ -48,6 +50,11 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   using those pieces came without them until Raft was restarted. A load cut short is now tried again, and a
   load cut short by going to the menu, the editor or a world no longer counts toward the three tries (three of
   those in a row still left the pieces missing, and the editor said "isn't an object the editor has").
+- **More to do in The Long Game** (players): a Specimens side quest on The Deep Count (a note by Ione's, a rod
+  and bait in the chest beside it: catch two fish), The Pool Box by Yesterday's Winter's hot pool (pay three planks,
+  as the house rules say), and Marit waiting at her boat at dusk on The Whale Road for the last word. Berry bushes,
+  silver algae and sea life on more islands; aviator glasses in Mr Quill's desk and a small snowy pine in a garden
+  on The Final Square. The four balcony pieces over Tomorrow Town are gone: alone, they hung in the sky like saucers on a pole.
 - **Computers with small tests.** An object with `term.tests` opens a screen of minigames (repeat the lights, sums,
   stop the marker, a digit code, card pairs). Each test passed stays passed for everyone and runs the object's
   **solved** event, so a quest can ask for "any three of five": one player does them all, or each player one.

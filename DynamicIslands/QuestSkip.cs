@@ -208,6 +208,10 @@ namespace DynamicIslands.Editor
 					string id = StoryItems.IdOf(s.Target);
 					int missing = Mathf.Max(1, s.Count) - QuestTracker.Found(e, s);
 					if (id.Length == 0 || missing <= 0) return "";
+					// (12-23: the object the item is taken from used first, with all its actions - the lantern that, taken,
+					// brings Ione out for the talk step after it; before, only the item came, and the next islander stayed hidden)
+					string by = UseGiver(e, id);
+					if (by.Length > 0) return by;
 					StoryBook.Give(id, missing, e);
 					return "gave " + id + " x" + missing;
 				}
@@ -369,6 +373,39 @@ namespace DynamicIslands.Editor
 					if (v) Behaviours.Fire(e, sender.Index, "use", true, true);
 				});
 				if (by.Length > 0) return by + ", then of object " + r.Index + " (sends " + sig + ")";
+			}
+			return "";
+		}
+
+		/// <summary>12-23: a "collect" step skipped - the shown object whose use gives the story item ("give||story:id"), used
+		/// as the host's player taking it would: all its actions (it hides, its signal, the islander it brings out, the item
+		/// itself); one not out yet brought out first, as UseSender. What was used, or "" when nothing on the loaded island
+		/// gives it (the caller gives the item itself then).</summary>
+		static string UseGiver(IslandWorldState.Entry e, string id)
+		{
+			if (e == null || e.Root == null || string.IsNullOrEmpty(id)) return "";
+			string want = StoryItems.Ref(id);
+			List<IslandObjectRef> givers = Behaviours.RefsOf(e).Where(r => Behaviours.ActionsOf(e, r.Index, "use").Any(a => a.Verb == "give"
+				&& ObjectProps.Loot(new Dictionary<string, string> { { ObjectProps.LootItems, a.Arg } }).Any(l => string.Equals(l.Key, want, StringComparison.OrdinalIgnoreCase)))).ToList();
+			foreach (IslandObjectRef r in givers)
+			{
+				bool visible, open;
+				Behaviours.StateNow(e, r, out visible, out open);
+				if (!visible) continue;
+				Behaviours.Fire(e, r.Index, "use", true, true);
+				return "use of object " + r.Index + " (gives " + id + ")";
+			}
+			foreach (IslandObjectRef r in givers)
+			{
+				IslandObjectRef giver = r;
+				string by = BringOut(e, r, () =>
+				{
+					bool v, o;
+					if (e.Root == null || giver == null) return;
+					Behaviours.StateNow(e, giver, out v, out o);
+					if (v) Behaviours.Fire(e, giver.Index, "use", true, true);
+				});
+				if (by.Length > 0) return by + ", then of object " + r.Index + " (gives " + id + ")";
 			}
 			return "";
 		}

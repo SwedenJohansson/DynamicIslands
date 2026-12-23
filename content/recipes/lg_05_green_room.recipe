@@ -2264,7 +2264,7 @@ quest2 done=One flower for a whole sea. Florian says that is what is called scen
 quest2 reward=Placeable_Painting_Crafted_4*1;Rope*4
 quest3 title=Noises Off
 quest3 intro=Every night in act two, something grunts behind the theatre. It is not in the script.
-step3 kill|Warthog|3|Deal with the three boars behind the theatre
+step3 kill|Warthog|3|Kill the three boars behind the theatre
 quest3 done=The second act has never been so quiet. Florian finds he rather misses it.
 quest3 reward=Leather*3;Wool*3
 # --- house piles (houseloot.py) ---

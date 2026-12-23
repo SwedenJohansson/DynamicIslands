@@ -1030,6 +1030,13 @@ prop marit obj.name=Marit
 prop marit islander.character=Elaine
 prop marit islander.pose=sit
 prop marit talk.text=Sit down. You will want to, when I tell you what you have just walked past.\n---\nI have fished off this beach for forty years. A girl came here in a rowing boat once, seventeen years old, with a yellow coat and a piece of chalk. She had run away from an aunt and a tall grey house. I asked her name. She drew me a bird.\n---\nSo I didn't ask again. I gave her a net to mend. It is a fine thing to do when you don't talk.\n---\nOne evening she hit a bone by mistake with a mallet, up there on the ridge, and something far off ANSWERED. She looked at me and said: Again. It was the first word that I ever heard from her.\n---\nGo up. Follow the bones from the beach. And when you get to the top, turn round.\n> Which bones?\n> I'll go up
+place Story_Islander marit2 at -27.6 -83.6 ground yaw=150
+prop marit2 obj.name=Marit at Dusk
+prop marit2 islander.character=Elaine
+prop marit2 islander.pose=sit
+prop marit2 beh.hidden=1
+prop marit2 talk.text=Your hair is wet, and it is warm. There is only one warm pool on this island.\n---\nShow me, then. Ah. She cut that in my boat, with my fish knife, and told me it was a pebble. I never asked to see the pebble.\n---\nShe left at the end of that summer, in the rowing boat, with a school book full of words. One word for every thing on this island. The last one was not for anything here.\n---\nGo on. Somebody further on has been waiting longer than I have.\n> What was the last word?\n> Goodbye, Marit
+prop marit2 on.choice1=message||"The name of an island. She wrote it twice, and drew a line under it." Marit knocks on the side of the boat, once. "That is all you get from me."
 push at 0 0 h=0
 call lg_box x=-27.6 y=2.1 z=-84.2 w=1.6 h=0.4 d=0.6 al=woodl
 pop
@@ -2244,7 +2251,7 @@ call lg_box x=-62.68 y=-9.4 z=48.6 w=0.16 h=0.08 d=0.3 al=pc12
 prop pc12 obj.name=little bone whale
 prop pc12 beh.hidden=1
 prop pc12 beh.use=Take it
-prop pc12 on.use=hide|little bone whale\nsignal||gotpiece\ngive||story:lgpiece12*1\nsound||event:/ui/click\nmessage||A whale no longer than a finger, cut from bone. A bird in chalk is drawn on the shell under it, wings UP. Under WATER, in chalk. You do not ask how.
+prop pc12 on.use=hide|little bone whale\nsignal||gotpiece\ngive||story:lgpiece12*1\nhide|Marit\nshow|Marit at Dusk\nsound||event:/ui/click\nmessage||A whale no longer than a finger, cut from bone. A bird in chalk is drawn on the shell under it, wings UP. Under WATER, in chalk. You do not ask how.
 place Note_Paper slate at -61.5 49.9 y=-9.95 yaw=20
 pop
 call airpocketat x=-57.4 z=49.2 h=-8.4 id=whaleair al=zwair bub=bwair r=3 msg="Air, warm, and it smells of fish. It is HER breath. Breathe it."
@@ -2682,7 +2689,8 @@ step still|whale|12|Swim on to the end of the tunnel. Somebody is asleep in the 
 step signal|clam|1|She has seen you, and she has lifted her flipper. Knock on the giant clam that was under it
 step collect|lgpiece12|1|Take the little bone whale out of the clam
 step reach|rim|1|Let her breath lift you out of the pool, at the end where her tail is. Or climb the ladder at the other end
-quest done=You have the little bone whale. Behind you she breathes out, once, and it rains a little. Then the pool is still again. Wren stayed here for a summer and went away with a school book full of words. The last one on the last page is the name of an island.
+step talk|Marit at Dusk|1|Walk back down to the beach, and show Marit the little bone whale. She is sitting by her boat
+quest done=Marit holds the little bone whale for a long time. Up behind the ridge something breathes out, once, and it rains a little. Wren stayed here for a summer and went away with a school book full of words. The last one on the last page is the name of an island.
 quest reward=TitaniumOre*6;Battery*2;TradeToken*5
 quest2 title=One Pan, Two Fish
 quest2 intro=Marit would rather give you a fish. At the moment she has none.

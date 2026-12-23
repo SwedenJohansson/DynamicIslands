@@ -2453,7 +2453,7 @@ place FirTree_Big1_LodGroup - at -7.821 -1.871 ground yaw=316.959
 place FirTree_Big2_LodGroup - at -3.88 6.168 ground yaw=70.517
 place Pickup_Landmark_Flower_White - at -6.396 -3.308 ground yaw=72.724
 place Pickup_Landmark_Flower_Blue - at 7.077 -1.13 ground yaw=68.437
-place FirTree_Big1_LodGroup - at 7.101 -4.069 ground yaw=36.776
+place TP_PineTreeSnowy - at 7.101 -4.069 ground yaw=36.776 scale=0.4
 place FirTree_Big2_LodGroup - at -6.31 5.367 ground yaw=140.593
 place Pickup_Landmark_Flower_White - at 4.596 6.387 ground yaw=232.955
 place Pickup_Landmark_Flower_Blue - at -6.52 -4.482 ground yaw=292.898
@@ -5224,7 +5224,7 @@ quest2 reward=TradeToken*2;TitaniumOre*1
 quest3 title=Stage Animals
 quest3 intro=Two hyenas have been given notice by the theatre, and have taken it badly.
 step3 read|Stage Animals|1|Read the sign behind the fourth garden, the one with the straw men
-step3 kill|Hyena|2|Chase the two hyenas off the stage for good
+step3 kill|Hyena|2|Kill the two hyenas on the stage
 quest3 done=Ottoline says that they were always better in the second half.
 quest3 reward=Leather*4;TradeToken*1
 clear at -60 -104 r=1
@@ -5242,7 +5242,7 @@ quest5 intro=Out on the open ground beside the orchard lies the prop store, with
 step5 read|The Prop Store|1|Read the board in the yard with the old engine and the wall of paintings, near the orchard
 step5 signal|engine|1|Find the fuel crate in the yard, and start the engine with its gas tank
 step5 open|Engine room locker|1|Open the locker that the engine shakes open
-step5 kill|Butler bot|1|Stop the butler bot that guards the paintings
+step5 kill|Butler bot|1|Kill the butler bot that guards the paintings in the prop store yard
 step5 open|Lost Property: Paintings|1|Open the chest that was under the dust sheet
 quest5 done=The horn is a real horn. The paintings are, on the whole, quite good. Nobody has ever come for them.
 quest5 reward=TradeToken*3;Rope*3
@@ -5914,7 +5914,7 @@ place TP_Selene_ComputerGeneric_01 q_quillpc at -35 5.9 y=35.45 yaw=180 scale=0.
 place Armchair_01 q_quillchair at -35 7.4 y=34.65 yaw=0
 place Drawer_01 q_quilldesk at -30.3 10 y=34.65 yaw=90
 note q_quilldesk Mr Quill's Desk | In the top drawer, a pencil worn down to a stub and a card:\n\nTO WHOEVER GETS THIS FAR\nThe roof is the best seat in the house. Go up the last ladder and look at the board before you play it. You will see that it is only a game, and that it is a good one.\n\nB. Q.
-loot q_quilldesk TradeToken*3;Bolt*2;Battery*1
+loot q_quilldesk TradeToken*3;Bolt*2;Battery*1;Hat_Glasses_Aviator*1
 prop q_quilldesk loot.refill=0
 place Note_Sign q_roofsign at -36.5 3.1 y=34.7 yaw=180
 note q_roofsign The Roof | THE GALLERY. The telescope is for looking at the board. Not at the neighbours. There are no neighbours.

@@ -237,6 +237,7 @@ place CaravanIsland_BigRoundRock_1 - at -22 80 ground yaw=426 scale=1.04
 scatter Pickup_Landmark_PineappleLandmark 3 at -70 -40 r=20 seed=7500 free=1.2
 scatter Pickup_Landmark_WatermelonLandmark 4 at 70 44 r=18 seed=7507 free=1.2
 scatter Pickup_Landmark_Flower_Red 4 at -60 20 r=20 seed=7514 free=1.2
+scatter Pickup_Landmark_BerryBush 4 at -60 20 r=20 seed=7517 free=1.2
 scatter Pickup_Landmark_Flower_Yellow 4 at 60 66 r=16 seed=7521 free=1.2
 scatter Pickup_Landmark_Sand_Caravan 6 at 0 -86 r=26 seed=7528 free=1.2
 scatter Pickup_Landmark_Sand_Caravan 6 at -60 -60 r=24 seed=7535 free=1.2
@@ -2707,10 +2708,6 @@ call lg_box x=-33 y=43.65 z=10 w=0.4 h=9 d=0.4 al=tsteel
 call lg_disc x=-33 y=48.45 z=10 d=0.6 t=0.6 al=tredball tilt=0 yaw=0
 call lg_box x=-33 y=42.19 z=10 w=1.2 h=0.08 d=0.1 al=tsteel
 call lg_box x=-33 y=45.19 z=10 w=1.2 h=0.08 d=0.1 al=tsteel
-place Balcony01 sky_balcony01_15 at -26 -15 y=-1.688 yaw=0 scale=0.42
-place Balcony02 sky_balcony02_5 at -47.5 -5.5 y=-0.775 yaw=0 scale=0.34
-place Balcony01 sky_balcony01_22 at -26 22 y=0.402 yaw=0 scale=0.22
-place Balcony02 sky_balcony02_24 at -48 24 y=-0.162 yaw=0 scale=0.28
 call lg_box x=-20 y=5.6 z=0 w=0.8 h=5.2 d=0.8 al=twhite
 call lg_box x=-20 y=5.6 z=12 w=0.8 h=5.2 d=0.8 al=twhite
 call lg_box x=-20 y=7.6 z=6 w=0.8 h=1.2 d=12.8 al=twhite
@@ -2957,7 +2954,7 @@ step talk|Pim Dray|1|Talk to the man just inside the gate. Somewhere at this fai
 step counter|tickets|6|Win a ticket at each of the six stalls: three along the lamps, the plank over the water, the maze and the coaster tower. Every stall has a sign with its rules
 step signal|lastwins|1|Put all six tickets on one runner at the booth by the race track. The board beside it lists the runners, and the betting book next to that is worth reading
 step talk|Posy Dray|1|You have won a rocket. Go up the ramp that winds round the hill and talk to Posy
-step signal|course|1|Set the rocket's course for the moon, on the desk at the top of the Moonshot Tower in Tomorrow Town, west of the race track. The course card is somewhere in the tower
+step signal|course|1|Set the rocket's course for the moon, on the desk at the top of the Moonshot Tower in Tomorrow Town, the white tower beyond the race track. The course card is somewhere in the tower
 step open|The Twins' Strongbox|1|Find the way in under the hill, and the keg of lemonade in the Strongbox. One way in is behind the big striped canvas at the race track
 step signal|fuelled|1|Pour the lemonade into the barrel with the hose, next to the rocket
 step time|night|1|Wait until it is dark, or sleep. You cannot put up a moon in the daytime
@@ -2998,7 +2995,7 @@ quest2 reward=TradeToken*2;Leather*3
 quest3 title=Bramble Has Gone Again
 quest3 intro=The twins have a llama. At the moment the desert has it.
 step3 read|Bramble Has Gone Again|1|Read the poster at the twins' camp, by the yellow caravan and the fire
-step3 catch|Llama|1|Net Bramble. The net gun is in the twins' spare box at the camp
+step3 catch|Llama|1|Catch Bramble the llama with the net gun. The net gun is in the twins' spare box at the camp
 quest3 done=She looks pleased with herself. She will do it again next week.
 quest3 reward=Wool*4;TradeToken*1
 # --- side quest: the MOONSHOT cabinet (a computer: pass 3 of its 5 games) ---

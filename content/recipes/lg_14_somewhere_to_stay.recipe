@@ -1288,6 +1288,7 @@ place Banana_Bush_2 - at -28.5 19.5 ground yaw=25.5
 place AcaciaTree_Big1 - at 36 20 ground yaw=252
 place Pickup_Landmark_Tree_Birch - at 33 27 ground yaw=141
 place Pickup_Landmark_Tree_Pine - at 26 27 ground yaw=242
+place TP_PineTreeSnowy - at 30 32 ground yaw=0 scale=0.4
 place Well - at -19 7 ground yaw=0 sit
 place Placeable_Scarecrow scare at -29.3 11.7 ground yaw=200 sit
 place Loot_ChestSmall gardbox at -21.6 12.2 ground yaw=250 sit
@@ -1819,7 +1820,7 @@ prop ch5 cam.look=the empty chair
 # --- loot and plants -------------------------------------------------------------------------------------------------------
 loot pantry Raw_Potato*4;Raw_Beet*4;Egg*2;Strawberry*3
 prop pantry note.title=The Pantry
-loot mychest HealingSalve_Good*2;Placeable_Rug_Door*1
+loot mychest HealingSalve_Good*2;Placeable_Rug_Door*1;Placeable_TikiPole_Complete*1
 prop mychest note.title=At the Foot of the Bed
 prop mychest loot.refill=0
 loot rcjet SharkBait*2;FishingBait_Simple*4;Rope*4;Plastic*6 pick=3

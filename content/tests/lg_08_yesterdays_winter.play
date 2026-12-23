@@ -115,6 +115,9 @@ keep kill Tangaroa rat
 keep read Rehearsal Notes
 # the hot pool
 keep read Nineteen Winters of Cold Feet
+give Plank 3
+hand The Pool Box
+wait 1
 walk 30 9 to 26 12 to 22.5 13 to 20.3 13
 expect step 11
 wait 23

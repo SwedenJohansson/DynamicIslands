@@ -2040,6 +2040,7 @@ place Balboa_DecorationPrefabBase_Desk idesk at -4.4 60.2 ground yaw=180 sit
 place Loot_Chest extrbox at -1.6 60.6 ground yaw=180 sit
 place Loot_Crate rcione at -12.6 56.8 ground yaw=70 sit
 place Note_Paper ionenote at -6.4 60.8 ground yaw=180 sit
+place Note_Paper fishnote at -7.2 60.5 ground yaw=160 sit
 place Placeable_CookingPot - at -10.8 58.2 ground yaw=30 sit
 push at -4.0 57.2 ground yaw=0
 call lg_box x=0 y=.35 z=0 w=.06 h=.7 d=.06 al=woodt
@@ -2735,10 +2736,10 @@ prop dead2 loot.refill=0
 loot turbbox Blueprint_WindTurbine*1;CircuitBoard*2;CopperIngot*4
 prop turbbox note.title=Parts for the fan
 prop turbbox loot.refill=0
-loot extrbox Blueprint_BiofuelExtractorAdvanced*1;HealingSalve_Good*2;Hat_Diving*1
+loot extrbox Blueprint_BiofuelExtractorAdvanced*1;HealingSalve_Good*2;Hat_Diving*1;FishingRod*1;FishingBait_Simple*2
 prop extrbox note.title=LABEL: FOR WHOEVER GOES DOWN
 prop extrbox loot.refill=0
-loot grillbox Blueprint_ElectricGrill*1;Placeable_Recipe_Sushi*1;Placeable_TrophyBoard_Small*1;Cooked_Salmon*2
+loot grillbox Blueprint_ElectricGrill*1;Placeable_Recipe_Sushi*1;Placeable_TrophyBoard_Small*1;Cooked_Salmon*2;FishingBait_Simple*3;FishingBait_Advanced*1
 prop grillbox note.title=The cook's chest
 prop grillbox loot.refill=0
 loot battbox Blueprint_BatteryAdvanced*1;Battery*2;CopperIngot*3
@@ -2799,6 +2800,12 @@ scatter "Pickup_Landmark_SilverAlgae" 6 at 0 0 r=152 seed=9790 wet deep=11 free=
 scatter Pickup_Landmark_GiantClam 5 at 0 0 r=152 seed=9795 wet deep=11 free=1.5
 scatter Loot_SunkenBarrel 5 at 0 0 r=152 seed=9800 wet deep=12 free=1 as=seabarrel
 loot seabarrel Scrap*4;Plastic*4;ExplosiveGoo*1
+# sea life out past the dunes (COVERAGE: 3, 9, 12)
+place Creature_Dolphin dol9 at -40 185 h=-2
+place Creature_Turtle tur9 at 170 -50 h=-4
+# the two dead ends of the glow hall: dirt, mushrooms, a stone
+caveloot deadend1 dirt=1 mush=2 stone=1 vines=0
+caveloot deadend2 dirt=1 mush=2 stone=1 vines=0
 prop seabarrel note.title=Sunken barrel
 place RT_Spotlight - at -30 4 ground yaw=30 sit
 place RT_Floodlight - at 38.5 10 ground yaw=250 sit
@@ -2972,6 +2979,7 @@ note minernote My Chest | The good headlight lies in here. It's for the way DOWN
 note wagnote The Ore Wagon | Get in, pull the lever on the post, stand still.\n\nIt goes down to the water. There's a lever at the other end as well.\n\nDON'T lean out to see who's knocking.
 note turbnote For the Fan | I was going to set up a fan at the top, to blow the sound away.\n\nThen I thought: and if it stops while the fan is on, I'd never know.\n\nTake the parts. Somebody ought to have some use of the wind.
 note ionenote One Hat, Missing | LOST: one brown hat. Property of A. Harrow.\n\nHe leaned over the edge to shout at somebody. He says that it was an echo.\n\nThe hat was taken by the ANGLER FISH, female, very large, always on the side of the ship that is furthest away from the tent. She wears it, in a way of speaking. I can see it go by in the evenings.\n\nShe cannot bear light. Gus's old spotlight stands at the edge of the water, on this shelf: switch it on, and she will not be able to hide. At half her strength she will call for help.\n\nA spear or a bow. And don't stay under without air: every shell has a bell of it.\n\nDr. I. Fairweather
+note fishnote Specimens Wanted | WANTED, for the collection: FISH. Any kind. Two, so that one of them can be the control.\n\nThere is a rod in my chest by the desk. The black water by the tent is deep enough, and so is the sea outside. Gus says there is nothing in the pool but the angler fish and his hat. Gus is not a scientist.\n\n- I. F.
 note doorsign DOOR | LABEL: DOOR.\n\nOLD WAY OUT. Goes through the hill and up into the sun. Opens only from here. Pull the lever.\n\n(Smaller: I have not used it. I say that the hinges are bad.)
 note echonote In Case of Water | MERIDIAN LINE. DOORS BETWEEN THE DECKS.\n\n1. A shut door may have somebody behind it. LISTEN at the plate.\n2. Count the knocks.\n3. Answer with ONE MORE than you heard. An echo gives back the same. Only a person gives one more.\n4. Then turn the wheel.\n\nEvery door can be shut from EITHER side.
 note bisquenote Menu, Tuesday | SOUP. Then fish. Then the Dray children get the bones to bury, they have asked nicely.\n\nMr. Quill wants a second spoon. He says it's for somebody at home, she collects them.\n\nGive him the small silver one, I never liked it.\n\nA. B.
@@ -3204,7 +3212,7 @@ quest3 title=One Hat, Missing
 quest3 intro=Something in the pool wears a hat that does not belong to it.
 step3 read|One Hat, Missing|1|Read the paper at Dr. Fairweather's tent
 step3 signal|dazzle|1|Switch on the old spotlight on the shelf by the water, near the tent. She cannot bear to be lit
-step3 kill|Angler fish|1|Find the angler fish on the far side of the ship, and get her. Half way through the fight she calls for help
+step3 kill|Angler fish|1|Find the angler fish on the far side of the ship, and kill her. Half way through the fight she calls for help
 quest3 done=There is not much left of the hat. Gus says that it fits better now.
 quest3 reward=Placeable_RhinoSharkTrophy*1;TradeToken*1
 clear at 44 -96 r=1
@@ -3217,6 +3225,12 @@ step4 signal|blasted|1|Light the fuse on both piles of barrels, then push the pl
 step4 open|Harrow's Powder Store|1|Open the chest in the shed, behind where the rubble was
 quest4 done=There was powder in the shed, and a note on the lid that said: NOT FOR DOORS. Gus says he has no idea what it means.
 quest4 reward=TradeToken*2;ExplosiveGoo*2;Rope*3
+quest5 title=Specimens
+quest5 intro=Dr. Fairweather labels everything at the bottom of the pit. She has no fish yet, and it spoils the collection.
+step5 read|Specimens Wanted|1|Read the second paper at Dr. Fairweather's tent
+step5 fish||2|Catch two fish, with the rod from her chest by the desk. The black water by the tent will do, or the sea
+quest5 done=She labels them both PISCES, very neatly, and then she cooks the control.
+quest5 reward=Placeable_Recipe_SimpleFishStew*1;FishingBait_Advanced*2;TradeToken*2
 call lg_paint al=rust c=#8a4a2c
 call lg_paint al=rust2 c=#6f4030
 call lg_paint al=rust3 c=#9a6038

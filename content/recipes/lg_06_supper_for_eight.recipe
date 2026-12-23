@@ -2314,6 +2314,7 @@ prop lakechest note.title=The First Boat
 prop lakechest loot.refill=0
 scatter "SeaVine3_klump" 6 at 5 56 r=13 seed=5680 wet deep=4 free=1
 scatter "Pickup_Landmark_Sand" 5 at 5 56 r=13 seed=5681 wet deep=4 free=1
+scatter "Pickup_Landmark_SilverAlgae" 3 at 5 56 r=13 seed=5682 wet deep=4 free=1.5
 scatter "Pickup_Landmark_Clay 1" 5 at 5 56 r=13 seed=5682 wet deep=4 free=1
 scatter "Pickup_Landmark_Clay 2" 3 at 5 56 r=13 seed=5683 wet deep=4 free=1
 # --- the lake shore: the painter, and somebody's camp ----------------------------------------------------------------------

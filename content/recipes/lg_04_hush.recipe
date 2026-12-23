@@ -1963,7 +1963,7 @@ quest2 done=Eight rules. The last one is in a different hand, and underlined twi
 quest2 reward=Cooked_Salmon*2;Rope*4
 quest3 title=Not Playing
 quest3 intro=Something in the cellar under the village scratches when nobody is hiding there.
-step3 kill|Rat|2|Drive the two rats out of the rat cellar
+step3 kill|Rat|2|Kill the two rats in the rat cellar
 quest3 done=Quiet. Now the only things that move in the dark are the ones that are supposed to.
 quest3 reward=Leather*2;Bolt*2
 # --- giant clams (1223c): the offering box at the end of the pier; clams on the sea floor in front of it ---
@@ -1972,6 +1972,7 @@ place Loot_ChestSmall clambox at 52.4 -7.2 y=1.45 yaw=90
 prop clambox note.title=For the One Who Counts
 prop clambox loot.refill=0
 scatter Pickup_Landmark_GiantClam 3 at 59 -13 r=5 wet deep=12 seed=4421 free=2.5
+scatter "Pickup_Landmark_SilverAlgae" 3 at 59 -13 r=10 wet deep=12 seed=4431 free=1.5
 quest4 title=For the One Who Counts
 quest4 intro=The children of Hush left a small chest at the end of the long board walk, and it is hungry for something from the sea. Whoever counts will not come while it is fed.
 step4 bring|Placeable_GiantClam@For the One Who Counts|2|Put two giant clams in the small chest on the pier, near the wooden ladders at its far end. The clams lie on the sea floor in front of the pier: climb down a ladder and swim down (take a light). Take any two of the three; the pier is long, so bring them up one at a time

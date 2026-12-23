@@ -202,3 +202,11 @@ use stone8hit
 wait 1
 expect done
 expect shown pebble8
+# specimens (side quest 5): her note, then two fish of any kind
+read Specimens Wanted
+fish Raw_Pomfret 1
+wait 1
+expect step 1 quest=5
+fish Raw_Mackerel 1
+wait 1
+expect done quest=5

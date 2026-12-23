@@ -1864,6 +1864,10 @@ prop pearlbox loot.refill=0
 pop
 note lampnote The Deck Lamps | FOR THE NIGHT STEWARD\n\nFour lamps stand along the port rail, one behind the other. The electrician was seasick when he wired them.\n\nTouch one, and the next one along changes too. Touch the last, and the first one changes.\n\nMiss Vane says two touches are enough. I have been at it since Tuesday.
 scatter "Pickup_Landmark_GiantClam" 4 at 46 -22 r=18 wet seed=3301 free=2
+# sea life out past the reef (COVERAGE: 3, 9, 12)
+place Creature_Dolphin dol3 at 40 150 h=-2
+place Creature_Turtle tur3 at -30 -140 h=-4
+place Creature_Stingray ray3 at 130 -60 h=-6
 quest2 title=Deck Lamps
 quest2 intro=The four lamps along the deck rail were wired by a seasick man.
 step2 read|The Deck Lamps|1|Read the sign at the back end of the top deck
