@@ -586,7 +586,7 @@ brush grass at 0 48 r=9 s=10 frames=30
 dig -30.5,36.2 -24,39.5 -14,44 -4,47 0,48 r=2 slope=0 as=cellar
 dig 0,48 7,50.5 r=1.8 slope=0 as=cellarden
 dig 0,48 0,60 0,70 0,78 r=2 slope=0 as=cellar
-dig -22,68 -16,62.5 -10.5,59 r=1.8 slope=0 as=ratcellar
+dig -22,68 -10.5,59 r=1.8 slope=0 as=ratcellar
 # --- the board walks: the square, and one walk each way --------------------------------------------------------------------
 push at -6 -14 h=-0.8 yaw=0
 call boardwalk n=8 wide=8 y=2.25 rs=none rn=none

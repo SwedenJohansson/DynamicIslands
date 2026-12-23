@@ -85,7 +85,8 @@ expect shown seventh
 zipride -5 37.6 30
 walk 0 17 to 0 10 to 0 -2 to 0 -7
 zone dashhalf
-walk 0 -14 to 0 -33 to 0 -37 to 0 -44 to 1.5 -45.5 to 1.5 -48
+# (round the west end of the straw row: a skip, or a friend who touched home first, has stood them in it)
+walk 0 -14 to 0 -33 to 0 -37 to -7 -39 to -7 -44 to -2 -45.5 to 1.5 -45.5 to 1.5 -48
 use homemark
 wait 7
 expect step 12

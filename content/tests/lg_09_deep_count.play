@@ -198,7 +198,8 @@ walk 9 44 to 9 47 to 9 51 h=4
 use Ione After pick 2
 wait 1
 expect step 18
-use oldlever
+# (skipped: the skip does not open the door - the player still pulls the lever)
+keep use oldlever
 wait 5
 walk 1 60.5 to 1 64 to 1 68 to 1.4 74 to 1.4 80 to 1 89 to 1 94 below=6
 zone oldout
