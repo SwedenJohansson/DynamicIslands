@@ -14,7 +14,7 @@ include lib_sea
 new
 gen Trees=0.34 Bushes=0.5 Rocks=0.5 Harvest=0.25 BeachThings=0.4
 gen Seed=7707 Radius=115 Height=5 Roughness=0.3 Peaks=0 Shape=0 Style=2 PeakShape=0.2 Cliffs=0.3 BeachWidth=0.5
-gen Water=0.3 SeaRocks=0.6 SeaFinds=0.7 Sunken=0.6 Hostiles=0 Friendly=0 SeaLife=0.2
+gen Water=0.3 SeaRocks=0.6 SeaFinds=0.7 Sunken=0.6 Hostiles=0 Friendly=0 SeaLife=2
 generate
 # --- the plain
 brush flatten at 0 0 r=80 s=20 frames=600 h=3
@@ -1916,7 +1916,7 @@ prop both2 talk.text=What she said. - What I said. - One each.
 prop both2 obj.name=Pim and Posy
 # --- boxes, crates and treasure --------------------------------------------------------------------------------------------
 place Loot_Crate rc2 at -15.4 -57 ground yaw=0 sit
-loot rc2 Berries_Red*3;Banana*2;Raw_Potato*3;Raw_Beet*3;Watermelon*1;Pineapple*1;CaveMushroom*2 pick=3
+loot rc2 Berries_Red*3;Mango*2;Raw_Potato*3;Raw_Beet*3;Watermelon*1;Pineapple*1;CaveMushroom*2 pick=3
 prop rc2 note.title=Crate of food
 place Loot_Crate rc3 at 15.4 -63.5 ground yaw=37 sit
 loot rc3 Plank*6;Rope*4;Nail*6;Scrap*4;Plastic*6;Clay*3;Glass*2;Feather*3 pick=3
@@ -1925,7 +1925,7 @@ place Loot_Crate rc4 at -15.6 -46.5 ground yaw=74 sit
 loot rc4 Battery*1;Hinge*2;Bolt*2;HealingSalve*2;Arrow_Stone*8;FishingBait_Simple*2;TradeToken*1 pick=3
 prop rc4 note.title=Crate of tools
 place Loot_Crate rc5 at 46.8 -30 ground yaw=111 sit
-loot rc5 Berries_Red*3;Banana*2;Raw_Potato*3;Raw_Beet*3;Watermelon*1;Pineapple*1;CaveMushroom*2 pick=3
+loot rc5 Berries_Red*3;Mango*2;Raw_Potato*3;Raw_Beet*3;Watermelon*1;Pineapple*1;CaveMushroom*2 pick=3
 prop rc5 note.title=Crate of food
 place Loot_Crate rc6 at 57.6 -1.2 ground yaw=148 sit
 loot rc6 Plank*6;Rope*4;Nail*6;Scrap*4;Plastic*6;Clay*3;Glass*2;Feather*3 pick=3
@@ -1934,7 +1934,7 @@ place Loot_Crate rc7 at -47.6 -26.4 ground yaw=185 sit
 loot rc7 Battery*1;Hinge*2;Bolt*2;HealingSalve*2;Arrow_Stone*8;FishingBait_Simple*2;TradeToken*1 pick=3
 prop rc7 note.title=Crate of tools
 place Loot_Crate rc8 at 73.4 19.6 ground yaw=222 sit
-loot rc8 Berries_Red*3;Banana*2;Raw_Potato*3;Raw_Beet*3;Watermelon*1;Pineapple*1;CaveMushroom*2 pick=3
+loot rc8 Berries_Red*3;Mango*2;Raw_Potato*3;Raw_Beet*3;Watermelon*1;Pineapple*1;CaveMushroom*2 pick=3
 prop rc8 note.title=Crate of food
 place Loot_Crate rc9 at -13.5 48.5 ground yaw=259 sit
 loot rc9 Plank*6;Rope*4;Nail*6;Scrap*4;Plastic*6;Clay*3;Glass*2;Feather*3 pick=3
@@ -1943,15 +1943,15 @@ place Loot_Crate rc10 at -30.6 40 ground yaw=296 sit
 loot rc10 Battery*1;Hinge*2;Bolt*2;HealingSalve*2;Arrow_Stone*8;FishingBait_Simple*2;TradeToken*1 pick=3
 prop rc10 note.title=Crate of tools
 place Loot_Crate rc11 at 20 -20.5 ground yaw=333 sit
-loot rc11 Berries_Red*3;Banana*2;Raw_Potato*3;Raw_Beet*3;Watermelon*1;Pineapple*1;CaveMushroom*2 pick=3
+loot rc11 Berries_Red*3;Mango*2;Raw_Potato*3;Raw_Beet*3;Watermelon*1;Pineapple*1;CaveMushroom*2 pick=3
 prop rc11 note.title=Crate of food
 place Loot_Crate rc12 at -62 -24 ground yaw=370 sit
 loot rc12 Plank*6;Rope*4;Nail*6;Scrap*4;Plastic*6;Clay*3;Glass*2;Feather*3 pick=3
 prop rc12 note.title=Crate of odds and ends
 place Loot_Crate rc13 at -32 74 ground yaw=407 sit
-loot rc13 Berries_Red*3;Banana*2;Raw_Potato*3;Raw_Beet*3;Watermelon*1;Pineapple*1;CaveMushroom*2 pick=3
+loot rc13 Berries_Red*3;Mango*2;Raw_Potato*3;Raw_Beet*3;Watermelon*1;Pineapple*1;CaveMushroom*2 pick=3
 prop rc13 note.title=Crate of food
-loot rc1 Berries_Red*3;Banana*2;Raw_Potato*3;Raw_Beet*3;Watermelon*1;Pineapple*1;CaveMushroom*2 pick=3
+loot rc1 Berries_Red*3;Mango*2;Raw_Potato*3;Raw_Beet*3;Watermelon*1;Pineapple*1;CaveMushroom*2 pick=3
 prop rc1 note.title=Crate of food
 loot mazechest TradeToken*2;Cassette_Pop*1
 prop mazechest note.title=Dead End Prize
@@ -1988,6 +1988,10 @@ call treasure x=-34 z=-74 r=7 n=1 seed=75 kind=0
 prop treasure75 treasure.loot=TitaniumOre*3
 call dirt x=-58 z=-18 r=10 n=5 seed=77
 call dirt x=70 z=36 r=8 n=3 seed=78
+clear at -58 -18 r=13 all
+call vinecache x=-58 z=-18 r=11 seed=79 chest=stallstock vines=stallvines items=TradeToken*2;Feather*3;Rope*3;Nail*8
+prop stallstock note.title=The Prize Stall's Stock
+prop stallvines on.use=hide|\nshow|stallstock\nsignal||vinescut\nmessage||The machete bites through the vines. A crate of prizes was hidden behind them, still wrapped in sacking.
 call wildhive x=-54 z=-13 yaw=40 tree=AcaciaTree_Big1 d=0.6 h=2.2 bees=1
 call wildhive x=-64 z=-21 yaw=160 tree=AcaciaTree_Big1 d=0.6 h=2.2 bees=1
 call wildhive x=-55 z=-25 yaw=280 tree=AcaciaTree_Big1 d=0.6 h=2.2 bees=1
@@ -2047,7 +2051,7 @@ prop cagelou boss.phase=0.5
 prop cagelou boss.summon=3
 prop cagelou boss.speed=1.35
 prop cagelou on.defeat=message||Big Laughing Lou stops laughing. In the quiet you can hear the fair up above, very far away. The strongbox is at the back.
-loot cagebox TitaniumIngot*3;Bolt*6;Hinge*4;CircuitBoard*2;HealingSalve_Good*2;Arrow_Metal*12;Hat_Chef*1
+loot cagebox TitaniumIngot*3;Bolt*6;Hinge*4;CircuitBoard*2;HealingSalve*3;Arrow_Metal*12
 prop cagebox note.title=The Lean Year Takings
 prop cagebox loot.refill=0
 place Note_Paper cagepaper at -47.4 58.4 y=3.05 yaw=200
@@ -2284,6 +2288,12 @@ step4 read|High Score|1|Read the High Score sign by the MOONSHOT cabinet
 step4 counter|arcade|3|Beat any three of the five games on the MOONSHOT cabinet (friends can each play some)
 quest4 done=Three out of five. Gus Harrow writes your name above his brother's on the side of the cabinet, in chalk, very large.
 quest4 reward=CircuitBoard*1;Bolt*2
+quest5 title=Behind the Vines
+quest5 intro=The prize stall ran out of prizes on the first night, and Gus Harrow swears the rest of the stock is out in the dunes, where he hid it from the smugglers.
+step5 signal|vinescut|1|Cut the thick vines with a machete. They hang in the sand round the patch of five dirt spots, in the dunes, a long walk out from the fair
+step5 open|The Prize Stall's Stock|1|Open the crate that was hidden behind the vines
+quest5 done=Gus counts the prizes twice and says nothing about the smugglers.
+quest5 reward=TradeToken*2;Rope*2
 # hanging rocks
 clear at -84.0 31.5 r=1.2 all only=^CaravanIsland_SmallRock_2\b
 clear at -28.1 44.9 r=1.2 all only=^CaravanIsland_SmallRock_3\b

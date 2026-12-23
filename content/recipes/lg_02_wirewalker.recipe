@@ -13,7 +13,7 @@ include lib_sea
 new
 gen Trees=0.25 Bushes=0.28 Rocks=0.3 Harvest=0.5 BeachThings=0.5
 gen Seed=2207 Radius=90 Height=6 Roughness=0.35 Peaks=1 Shape=0 Style=0 PeakShape=0.2 Cliffs=0.15 BeachWidth=0.5
-gen Water=0.5 SeaRocks=0.5 SeaFinds=0.7 Sunken=0.6 Hostiles=0 Friendly=0 SeaLife=0.3
+gen Water=0.5 SeaRocks=0.5 SeaFinds=0.7 Sunken=0.6 Hostiles=0 Friendly=0 SeaLife=3
 generate
 # --- the land round the lagoon, the lagoon and its mouth to the sea (south-west) --------------------------------------------
 brush flatten at 0 6 r=62 s=20 frames=600 h=4.5
@@ -460,7 +460,7 @@ brush grass at 46 6 r=6.5 s=10 frames=30
 dig -17,48 -10,48 -3.5,48 6,48 r=1.9 slope=0 as=birdcave
 dig -2.81,44.44 -3.45,47.07 -3.33,49.77 -2.46,52.33 -0.90,54.53 1.22,56.21 3.73,57.23 6.42,57.49 9.08,56.99 11.49,55.76 13.45,53.90 14.81,51.56 15.45,48.93 15.33,46.23 14.46,43.67 12.90,41.47 10.78,39.79 8.27,38.77 5.58,38.51 2.92,39.01 0.51,40.24 -1.45,42.10 -2.81,44.44 r=1.8 slope=-18 as=birdspiral
 caveloot birdcave dirt=0 mush=0 stone=0 vines=0 chest=birdtin chestat=0.6
-loot birdtin Feather*4;Rope*3;Berries_Red*3;Seed_Flower_Red*1
+loot birdtin Feather*4;Rope*3;Berries_Red*3;Seed_Flower_Red*1;Placeable_Recipe_CoconutBeat*1
 prop birdtin note.title=The Nesting Tin
 prop birdtin loot.refill=0
 dig 6,48 6,0.3,48 shaft r=1.7 as=blowhole

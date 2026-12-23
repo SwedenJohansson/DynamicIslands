@@ -11,6 +11,7 @@ prop $chest note.title=Behind the vines
 prop $chest beh.hidden=1
 loot $chest $items
 beside ChoppableVines $vines $chest d=1.6
+prop $vines obj.name=$vines
 prop $vines on.use=hide|\nshow|$chest\nmessage||The machete bites through the vines. Something was hidden behind them.
 end
 #

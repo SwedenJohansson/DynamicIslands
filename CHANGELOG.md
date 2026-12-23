@@ -32,6 +32,14 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   rocks round the snowman are gone, and the ice cutter's chest is by the lookout, not on the walled mesa.
   On Wirewalker the rope fence on the long ladder's top no longer shuts the walk to the bird stack and the cannon,
   and the north beach barrel and crate are out of the boulders.
+- **The Long Game: nine new side quests** (players): For the One Who Counts (Hush) and Chowder for Eight (Supper for
+  Eight) want giant clams from the sea and the lake bed; Behind the Vines (Tin Moon Fair), The Harbour Light (Yesterday's
+  Winter, an engine house and a beam on the east point), Fire in the Hole (The Deep Count, a powder shed and a plunger,
+  and a spotlight that dazzles the angler fish), The Rigging Yard and The Prop Store (The Final Square), Off the Air
+  (Wren's Move, a radio with a code) and Marit Comes Up (Somewhere to Stay, an evening walk up from the jetty). Each was
+  played with a wrong step first and a reload in the middle. Fixed on the way: Off the Air's radio still wanted power
+  after its code was right, and the vines over a hidden crate (every island that has one) had no name for actions to find.
+  The sea life is back round the fourteen islands, and Supper for Eight's claim no longer has a pocket you can't climb out of.
 - **Recommended storyline.** The library's Storylines tab shows its featured storyline at the top, under
   **RECOMMENDED - START HERE**, in a larger row with a **Recommended** tag; the others follow under **MORE STORYLINES**.
 

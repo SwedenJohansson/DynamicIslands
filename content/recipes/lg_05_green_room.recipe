@@ -13,7 +13,7 @@ include lib_huts
 new
 gen Trees=0.8 Bushes=1 Rocks=0.5 Harvest=0.6 BeachThings=0.6
 gen Seed=5505 Radius=92 Height=4 Roughness=0.3 Peaks=0 Shape=0 Style=3 PeakShape=0.2 Cliffs=0.2 BeachWidth=0.4
-gen Water=0.4 SeaRocks=0.6 SeaFinds=0.7 Sunken=0.6 Hostiles=0 Friendly=0 SeaLife=0.2
+gen Water=0.4 SeaRocks=0.6 SeaFinds=0.7 Sunken=0.6 Hostiles=0 Friendly=0 SeaLife=2
 generate
 # --- the middle, and the lake in the west -------------------------------------------------------------------------------------
 brush flatten at 0 0 r=72 s=20 frames=600 h=3

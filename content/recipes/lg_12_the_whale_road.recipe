@@ -14,7 +14,7 @@ include lib_sunken
 new
 gen Trees=0.35 Bushes=0.5 Rocks=0.4 Harvest=0.4 BeachThings=0.6
 gen Seed=1212 Radius=112 Height=7 Roughness=0.3 Peaks=0 Shape=0 Style=3 PeakShape=0.3 Cliffs=0.2 BeachWidth=0.6
-gen Water=0.5 SeaRocks=0.6 SeaFinds=0.7 Sunken=0.5 Hostiles=0 Friendly=0 SeaLife=0.6
+gen Water=0.5 SeaRocks=0.6 SeaFinds=0.7 Sunken=0.5 Hostiles=0 Friendly=0 SeaLife=4
 generate
 # --- the sea: the lagoon with its way out
 brush flatten from -24 94 to 28 94 r=20 s=20 frames=900 h=-10
@@ -2377,7 +2377,7 @@ place Loot_Crate rc2 at -38.6 -82.5 ground yaw=15 sit
 loot rc2 Raw_Potato*3;Raw_Beet*3;Berries_Red*4;Pineapple*1 pick=3
 prop rc2 note.title=Crate of food
 place Loot_Crate rc3 at 21.5 -44 ground yaw=60 sit
-loot rc3 Battery*1;Hinge*2;Bolt*2;HealingSalve*2;Arrow_Metal*8;CircuitBoard*1 pick=3
+loot rc3 Battery*1;Hinge*2;Bolt*2;HealingSalve*2;Arrow_Metal*8 pick=3
 prop rc3 note.title=Crate of tools
 place Loot_Crate rc4 at -8.6 22 ground yaw=100 sit
 loot rc4 Plank*6;Rope*4;Nail*6;Scrap*4;Plastic*6;Glass*2 pick=3
@@ -2386,7 +2386,7 @@ place Loot_Crate rc5 at 9.4 6 ground yaw=20 sit
 loot rc5 Raw_Potato*3;Raw_Beet*3;Berries_Red*4;Pineapple*1 pick=3
 prop rc5 note.title=Crate of food
 place Loot_Crate rc6 at -54.2 14 ground yaw=80 sit
-loot rc6 Battery*1;Hinge*2;Bolt*2;HealingSalve*2;Arrow_Metal*8;CircuitBoard*1 pick=3
+loot rc6 Battery*1;Hinge*2;Bolt*2;HealingSalve*2;Arrow_Metal*8 pick=3
 prop rc6 note.title=Crate of tools
 place Loot_Crate rc7 at -4.6 70.8 ground yaw=160 sit
 loot rc7 Plank*6;Rope*4;Nail*6;Scrap*4;Plastic*6;Glass*2 pick=3

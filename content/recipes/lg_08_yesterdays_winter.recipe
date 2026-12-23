@@ -16,7 +16,7 @@ include lib_frozen
 new
 gen Trees=0.2 Bushes=0.2 Rocks=0.4 Harvest=0.15 BeachThings=0.3
 gen Seed=8808 Radius=125 Height=6 Roughness=0.3 Peaks=0 Shape=0 Style=1 PeakShape=0.2 Cliffs=0.3 BeachWidth=0.4
-gen Water=0.3 SeaRocks=0.6 SeaFinds=0.7 Sunken=0.6 Hostiles=0 Friendly=0 SeaLife=0.2
+gen Water=0.3 SeaRocks=0.6 SeaFinds=0.7 Sunken=0.6 Hostiles=0 Friendly=0 SeaLife=2
 generate
 # --- the plain, the lake, the quay
 brush flatten at 0 0 r=85 s=20 frames=600 h=4
@@ -112,6 +112,9 @@ brush flatten at -37 -50 r=8 s=20 frames=300 h=11.5
 brush flatten at -52.5 -57.5 r=5 s=20 frames=500 h=9.5
 brush flatten at -42 -69.5 r=5 s=20 frames=500 h=9.5
 brush flatten at 27.5 -34 r=5 s=20 frames=500 h=12
+# --- (12-23) the east point: the engine house, the beam, the harbour light; the lamp street out to it
+brush flatten at 66 -42 r=13 s=20 frames=400 h=4
+brush flatten from 22 -53 to 60 -52 r=4 s=20 frames=300 h=4
 # --- flat ground before the two mouths of the bear's cave
 brush flatten at -66 -56 r=7 s=20 frames=400 h=4
 brush flatten at -40 -86 r=7 s=20 frames=400 h=4
@@ -301,7 +304,9 @@ prop cardstack else.use=message||A pack of white cards, all of them blank. One i
 # --- warehouses, and the magician's lodging --------------------------------------------------------------------------------
 push at 11 -80 h=4 yaw=0
 call lg_box x=0 y=-0.14 z=0 w=9.3 h=0.52 d=7.3 al=stonebase
-call lg_box x=0 y=1.86 z=-3.5 w=9 h=3.48 d=0.25 al=wallblue
+call lg_box x=-2.6 y=1.86 z=-3.5 w=3.8 h=3.48 d=0.25 al=wallblue
+call lg_box x=0 y=2.975 z=-3.5 w=1.4 h=1.25 d=0.25 al=wallblue
+call lg_box x=2.6 y=1.86 z=-3.5 w=3.8 h=3.48 d=0.25 al=wallblue
 call lg_box x=0 y=1.86 z=3.5 w=9 h=3.48 d=0.25 al=wallblue
 call lg_box x=-4.5 y=1.86 z=0 w=0.25 h=3.48 d=7 al=wallblue
 call lg_box x=4.5 y=1.86 z=0 w=0.25 h=3.48 d=7 al=wallblue
@@ -309,8 +314,6 @@ call lg_box x=-4.5 y=1.8 z=-3.5 w=0.4 h=3.6 d=0.4 al=beam
 call lg_box x=-4.5 y=1.8 z=3.5 w=0.4 h=3.6 d=0.4 al=beam
 call lg_box x=4.5 y=1.8 z=-3.5 w=0.4 h=3.6 d=0.4 al=beam
 call lg_box x=4.5 y=1.8 z=3.5 w=0.4 h=3.6 d=0.4 al=beam
-call lg_box x=0 y=1.21 z=-3.65 w=1.4 h=2.18 d=0.1 al=doorpaint
-call lg_box x=0.5 y=1.125 z=-3.73 w=0.1 h=0.15 d=0.1 al=brass
 call lg_box x=0 y=3.66 z=0 w=9 h=0.12 d=7 al=ceil
 call lg_box x=0 y=4.892 z=2 w=10 h=0.22 d=5.076 al=roof tilt=38
 call lg_box x=0 y=5.132 z=2.06 w=9.75 h=.26 d=4.776 al=snowcap tilt=38
@@ -338,7 +341,24 @@ call lg_ch_E x=-0.39 y=0 z=0 c=0.1 d=0.06 al=gold
 call lg_ch_T x=0.09 y=0 z=0 c=0.1 d=0.06 al=gold
 call lg_ch_S x=0.57 y=0 z=0 c=0.1 d=0.06 al=gold
 pop
+place PlantationDoor netsdoor at 0 -3.5 y=0.12 yaw=0
+call lg_box x=0.95 y=1.175 z=-3.68 w=0.2 h=0.35 d=0.08 al=cardreader
+place Loot_Crate netscrate at 2.6 2.1 y=0.12 yaw=180
+call lg_box x=-2.65 y=0.51 z=2.6 w=2.5 h=0.78 d=0.8 al=woodd
+place Note_Paper netsnote at -2.6 2.6 y=0.91 yaw=180
+call lg_box x=-3.35 y=0.37 z=-2.1 w=0.9 h=0.5 d=1 al=nets
+call lg_box x=-2.15 y=0.52 z=-2.1 w=0.9 h=0.8 d=1 al=nets
+call lg_box x=-0.95 y=0.37 z=-2.1 w=0.9 h=0.5 d=1 al=nets
+place Story_Light lm_nets at 0 0 y=3.2 yaw=0
+prop lm_nets light.bare=1
 pop
+prop netsdoor obj.name=netsdoor
+prop netsdoor beh.use=Hold the keycard to the reader
+prop netsdoor if.use=has|story:lgharbourcard|1
+prop netsdoor on.use=hide|\nsignal||netsopen\nsound||event:/exploring/obstacles/keypad/keypad_correct\nmessage||The reader blinks green and the warehouse door swings open. It smells of tar and of nineteen winters.
+prop netsdoor else.use=message||A card reader beside the door: HARBOUR BOARD STAFF ONLY. The harbourmaster's card goes to the post office, up on the upper street.
+loot netscrate story:lgengpart*1;story:lglens*1;Nail*6;Scrap*3;Bolt*2
+prop netscrate note.title=The Engine Spares
 push at -12 -78 h=4 yaw=0
 call lg_box x=0 y=-0.14 z=0 w=8.3 h=0.52 d=7.3 al=stonebase
 call lg_box x=0 y=1.76 z=-3.5 w=8 h=3.28 d=0.25 al=wallred
@@ -538,6 +558,7 @@ call lg_box x=4.58 y=1.7 z=-0.5 w=0.16 h=0.4 d=0.6 al=woodl
 call lg_box x=4.58 y=1.7 z=0.3 w=0.16 h=0.4 d=0.6 al=woodl
 call lg_box x=4.58 y=1.7 z=1.1 w=0.16 h=0.4 d=0.6 al=woodl
 place Loot_Crate pocrate at 3.6 -2.6 y=0.12 yaw=0
+place Loot_ChestSmall hmparcel at -3.7 1.9 y=0.12 yaw=90
 place Note_Sign linesign at 2.6 -2.9 y=4.2 yaw=0
 place Loot_Chest linebox at 0.6 -2.9 y=4.2 yaw=0 sit
 place Story_Light lm_post at 0 0 y=3.4 yaw=0
@@ -569,6 +590,8 @@ prop letter if.use=state|mohand|shown
 prop letter on.use=hide|letter\ngive||story:lgletter*1\nmessage||"To Piet, the lamplighter. Through the chimney if his door is frozen." It has been written again today, in the same words.
 prop letter else.use=message||Too late for today. A card says: THE ROOF LINE ONLY HANGS IN THE MORNING. AFTER THAT IT IS ICE.
 place Note_Sign posign at -33.4 -45.4 ground yaw=200 sit
+loot hmparcel story:lgharbourcard*1;Mystery_Package*1
+prop hmparcel note.title=A Parcel for the Harbourmaster
 # --- the square: the fountain ----------------------------------------------------------------------------------------------
 push at 0 -34 ground
 call lg_disc x=0 y=0.25 z=0 d=5.2 t=0.5 al=fstone tilt=0 yaw=0
@@ -793,7 +816,7 @@ prop topbell obj.name=topbell
 prop topbell col.mode=box
 prop topbell beh.use=Ring the big bell
 prop topbell if.use=signal|dayback\n!signal|tomorrow
-prop topbell on.use=signal||tomorrow\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.8\nsound||event:/exploring/obstacles/bicyclebell\nhide|ropem1\nhide|ropen1\nhide|ropet1\nhide|ropem2\nhide|ropen2\nhide|ropet2\nhide|ropem3\nhide|ropen3\nhide|ropet3\nhide|mohand\nhide|skym\nhide|icemo\nhide|The Great Marvello\nhide|Sanna\nhide|Piet\nhide|dawnline\nhide|letter\nhide|ladlie\nhide|nohand\nhide|skyn\nhide|nowater\nhide|nopush\nhide|Oddny\nhide|Piet Asleep\nhide|lunch\nhide|nihand\nhide|skyt\nhide|nilit\nhide|Oddny at Night\nhide|Sanna at Night\nhide|Piet at Night\nhide|happylight\nhide|happymusic\nhide|Sanna Dancing\nhide|Piet Dancing\nhide|Oddny Singing\nhide|Marvello at Dawn\nhide|Marvello at Night\nhide|Marvello in the Dome\nhide|Marvello Looking Up\nhide|wrenstuff\nhide|lampwick\nhide|cglass\nshow|Marvello Himself\nshow|Sanna Tomorrow\nshow|Piet Tomorrow\nshow|Oddny Tomorrow\nshow|skytm\nshow|tmgold\nshow|tmhand\nshow|dp\nshow|dlamp\nwait|0.8\nsound||event:/exploring/obstacles/bicyclebell\nmessage||THREE strokes. The light that comes up over the harbour is not the same light. Water runs from every roof. Down in the street a door opens, and somebody says, slowly, as if trying it on: "Good morning. It is the FIFTEENTH."
+prop topbell on.use=signal||tomorrow\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.8\nsound||event:/exploring/obstacles/bicyclebell\nhide|ropem1\nhide|ropen1\nhide|ropet1\nhide|ropem2\nhide|ropen2\nhide|ropet2\nhide|ropem3\nhide|ropen3\nhide|ropet3\nhide|mohand\nhide|skym\nhide|icemo\nhide|The Great Marvello\nhide|Sanna\nhide|Piet\nhide|dawnline\nhide|letter\nhide|ladlie\nhide|nohand\nhide|skyn\nhide|nowater\nhide|nopush\nhide|Oddny\nhide|Piet Asleep\nhide|lunch\nhide|nihand\nhide|skyt\nhide|nilit\nhide|Oddny at Night\nhide|Sanna at Night\nhide|Piet at Night\nhide|happylight\nhide|happymusic\nhide|Sanna Dancing\nhide|Piet Dancing\nhide|Oddny Singing\nhide|Marvello at Dawn\nhide|Marvello at Night\nhide|Marvello in the Dome\nhide|Marvello Looking Up\nhide|wrenstuff\nhide|lampwick\nhide|cglass\nshow|Marvello Himself\nshow|Sanna Tomorrow\nshow|Piet Tomorrow\nshow|Oddny Tomorrow\nshow|skytm\nshow|tmgold\nshow|tmhand\nshow|dp\nshow|dlamp\nwait|0.8\nsound||event:/exploring/obstacles/bicyclebell\ncharacter||Tala\nmessage||THREE strokes. The light that comes up over the harbour is not the same light. Water runs from every roof. Down in the street a door opens, and somebody says, slowly, as if trying it on: "Good morning. It is the FIFTEENTH." Sanna is first out on the quay, her letter under her arm: she would like to see how it ends somewhere else. Tala has joined the crew.
 prop topbell else.use=message||You could ring it, and it would be yesterday again. First the calendar beside it has to be whole.
 prop mohand obj.name=mohand
 prop mohand col.mode=none
@@ -1213,6 +1236,8 @@ place Story_Light lm_drain at 36.9 -7 y=6.3 yaw=0
 place Story_Light lm_drain at 32 4 y=6.3 yaw=0
 prop lm_drain light.bare=1
 pop
+place Creature_Rat_Tangaroa drainrats at 36.8 -15 h=4.6
+prop drainrats creature.count=2
 # --- the ice cave, the hot pool, the ladder up -----------------------------------------------------------------------------
 push at 0 0 h=0
 place TP_IcePillar01 icedeco at 32.6 10 y=3.95 yaw=1010.6 scale=1.0
@@ -2072,10 +2097,10 @@ prop lendbox loot.refill=0
 loot towerbox TradeToken*2;TitaniumOre*2;CopperIngot*3
 prop towerbox note.title=The clockmaker's box
 prop towerbox loot.refill=0
-loot colbox Placeable_Recipe_StrawberryColada*1;TradeToken*2
+loot colbox Placeable_Recipe_StrawberryColada*1;Placeable_Recipe_SimpleSmoothie*1;TradeToken*2
 prop colbox note.title=From the Management
 prop colbox loot.refill=0
-loot hotelbox Blueprint_WaterTank*1;Wool*4;Leather*2
+loot hotelbox Blueprint_WaterTank*1;Placeable_Recipe_HeartyStew*1;Cassette_Elevator*1;Wool*4;Leather*2
 prop hotelbox note.title=Lost property, Hotel
 prop hotelbox loot.refill=0
 loot cavebox TitaniumOre*2;Battery*1;HealingSalve*2
@@ -2118,6 +2143,182 @@ scatter Loot_SunkenBarrel 5 at 0 0 r=148 seed=8800 wet deep=12 free=1 as=seabarr
 loot seabarrel Scrap*4;Plastic*4;ExplosiveGoo*1
 prop seabarrel note.title=Sunken barrel
 # --- notes -----------------------------------------------------------------------------------------------------------------
+# --- the harbour light: the engine house, the street lamps, the beam, the sockets, the light -------------------------------
+push at 22 -53 h=4
+call lg_box x=0 y=-0.14 z=0 w=0.44 h=0.52 d=0.44 al=stonebase
+call lg_box x=0 y=1.785 z=0 w=0.14 h=3.33 d=0.14 al=lpost
+call lg_box x=0.285 y=3.4 z=0 w=0.67 h=0.08 d=0.08 al=lpost
+call lg_box x=0.55 y=3.15 z=0 w=0.34 h=0.34 d=0.34 al=lhead
+call lg_box x=0.55 y=3.15 z=0 w=0.24 h=0.24 d=0.24 al=streetglow
+call lg_box x=0.55 y=3.35 z=0 w=0.38 h=0.06 d=0.38 al=lpost
+place Story_Light lm_street at 0.55 0 y=2.85 yaw=0
+pop
+push at 31 -53.5 h=4
+call lg_box x=0 y=-0.14 z=0 w=0.44 h=0.52 d=0.44 al=stonebase
+call lg_box x=0 y=1.785 z=0 w=0.14 h=3.33 d=0.14 al=lpost
+call lg_box x=0.285 y=3.4 z=0 w=0.67 h=0.08 d=0.08 al=lpost
+call lg_box x=0.55 y=3.15 z=0 w=0.34 h=0.34 d=0.34 al=lhead
+call lg_box x=0.55 y=3.15 z=0 w=0.24 h=0.24 d=0.24 al=streetglow
+call lg_box x=0.55 y=3.35 z=0 w=0.38 h=0.06 d=0.38 al=lpost
+place Story_Light lm_street at 0.55 0 y=2.85 yaw=0
+pop
+push at 39 -54.5 h=4
+call lg_box x=0 y=-0.14 z=0 w=0.44 h=0.52 d=0.44 al=stonebase
+call lg_box x=0 y=1.785 z=0 w=0.14 h=3.33 d=0.14 al=lpost
+call lg_box x=0.285 y=3.4 z=0 w=0.67 h=0.08 d=0.08 al=lpost
+call lg_box x=0.55 y=3.15 z=0 w=0.34 h=0.34 d=0.34 al=lhead
+call lg_box x=0.55 y=3.15 z=0 w=0.24 h=0.24 d=0.24 al=streetglow
+call lg_box x=0.55 y=3.35 z=0 w=0.38 h=0.06 d=0.38 al=lpost
+place Story_Light lm_street at 0.55 0 y=2.85 yaw=0
+pop
+push at 44 -55 h=4
+call lg_box x=0 y=-0.14 z=0 w=0.44 h=0.52 d=0.44 al=stonebase
+call lg_box x=0 y=1.785 z=0 w=0.14 h=3.33 d=0.14 al=lpost
+call lg_box x=0.285 y=3.4 z=0 w=0.67 h=0.08 d=0.08 al=lpost
+call lg_box x=0.55 y=3.15 z=0 w=0.34 h=0.34 d=0.34 al=lhead
+call lg_box x=0.55 y=3.15 z=0 w=0.24 h=0.24 d=0.24 al=streetglow
+call lg_box x=0.55 y=3.35 z=0 w=0.38 h=0.06 d=0.38 al=lpost
+place Story_Light lm_street at 0.55 0 y=2.85 yaw=0
+pop
+push at 60 -55 h=4
+call lg_box x=0 y=-0.14 z=0 w=0.44 h=0.52 d=0.44 al=stonebase
+call lg_box x=0 y=1.785 z=0 w=0.14 h=3.33 d=0.14 al=lpost
+call lg_box x=0.285 y=3.4 z=0 w=0.67 h=0.08 d=0.08 al=lpost
+call lg_box x=0.55 y=3.15 z=0 w=0.34 h=0.34 d=0.34 al=lhead
+call lg_box x=0.55 y=3.15 z=0 w=0.24 h=0.24 d=0.24 al=streetglow
+call lg_box x=0.55 y=3.35 z=0 w=0.38 h=0.06 d=0.38 al=lpost
+place Story_Light lm_street at 0.55 0 y=2.85 yaw=0
+pop
+push at 70 -52 h=4
+call lg_box x=0 y=-0.14 z=0 w=0.44 h=0.52 d=0.44 al=stonebase
+call lg_box x=0 y=1.785 z=0 w=0.14 h=3.33 d=0.14 al=lpost
+call lg_box x=0.285 y=3.4 z=0 w=0.67 h=0.08 d=0.08 al=lpost
+call lg_box x=0.55 y=3.15 z=0 w=0.34 h=0.34 d=0.34 al=lhead
+call lg_box x=0.55 y=3.15 z=0 w=0.24 h=0.24 d=0.24 al=streetglow
+call lg_box x=0.55 y=3.35 z=0 w=0.38 h=0.06 d=0.38 al=lpost
+place Story_Light lm_street at 0.55 0 y=2.85 yaw=0
+prop lm_street light.bare=1
+pop
+prop lm_street obj.name=Lamp
+prop lm_street light.group=street
+prop lm_street light.on=0
+prop streetglow obj.name=streetglow
+prop streetglow beh.hidden=1
+prop streetglow col.mode=none
+push at 50 -50 h=4 yaw=0
+call lg_box x=0 y=-0.14 z=0 w=6.3 h=0.52 d=5.3 al=stonebase
+call lg_box x=-1.85 y=1.66 z=-2.5 w=2.3 h=3.08 d=0.25 al=wallbrn
+call lg_box x=0 y=2.775 z=-2.5 w=1.4 h=0.85 d=0.25 al=wallbrn
+call lg_box x=1.85 y=1.66 z=-2.5 w=2.3 h=3.08 d=0.25 al=wallbrn
+call lg_box x=0 y=1.66 z=2.5 w=6 h=3.08 d=0.25 al=wallbrn
+call lg_box x=-3 y=1.66 z=0 w=0.25 h=3.08 d=5 al=wallbrn
+call lg_box x=3 y=1.66 z=0 w=0.25 h=3.08 d=5 al=wallbrn
+call lg_box x=-3 y=1.6 z=-2.5 w=0.4 h=3.2 d=0.4 al=beam
+call lg_box x=-3 y=1.6 z=2.5 w=0.4 h=3.2 d=0.4 al=beam
+call lg_box x=3 y=1.6 z=-2.5 w=0.4 h=3.2 d=0.4 al=beam
+call lg_box x=3 y=1.6 z=2.5 w=0.4 h=3.2 d=0.4 al=beam
+call lg_box x=0 y=3.26 z=0 w=6 h=0.12 d=5 al=ceil
+call lg_box x=0 y=4.101 z=1.5 w=7 h=0.22 d=3.807 al=roof tilt=38
+call lg_box x=0 y=4.341 z=1.56 w=6.75 h=.26 d=3.507 al=snowcap tilt=38
+call lg_box x=0 y=4.101 z=-1.5 w=7 h=0.22 d=3.807 al=roof tilt=-38
+call lg_box x=0 y=4.341 z=-1.56 w=6.75 h=.26 d=3.507 al=snowcap tilt=-38
+call lg_box x=-3 y=3.515 z=0 w=0.24 h=0.391 d=4.45 al=gable
+call lg_box x=-3 y=3.906 z=0 w=0.24 h=0.391 d=3.45 al=gable
+call lg_box x=-3 y=4.297 z=0 w=0.24 h=0.391 d=2.45 al=gable
+call lg_box x=-3 y=4.687 z=0 w=0.24 h=0.391 d=1.45 al=gable
+call lg_box x=-3 y=5.078 z=0 w=0.24 h=0.391 d=0.45 al=gable
+call lg_box x=3 y=3.515 z=0 w=0.24 h=0.391 d=4.45 al=gable
+call lg_box x=3 y=3.906 z=0 w=0.24 h=0.391 d=3.45 al=gable
+call lg_box x=3 y=4.297 z=0 w=0.24 h=0.391 d=2.45 al=gable
+call lg_box x=3 y=4.687 z=0 w=0.24 h=0.391 d=1.45 al=gable
+call lg_box x=3 y=5.078 z=0 w=0.24 h=0.391 d=0.45 al=gable
+place "VG_DecorationPrefabBase_EmergencyGenerator Variant" lgengine at 0 1.2 y=0.12 yaw=180 sit
+place "VG_DecorationPrefabBase_EmergencyGenerator Variant" lgengine2 at 0 1.2 y=0.12 yaw=180 sit
+call lg_box x=-2 y=0.46 z=1.75 w=1.2 h=0.68 d=0.9 al=woodd
+place Note_Paper enginenote at -2 1.75 y=0.81 yaw=170
+call lg_box x=2.15 y=0.31 z=1.8 w=1.1 h=0.38 d=0.8 al=woodd
+call lg_box x=2.15 y=0.725 z=1.8 w=0.9 h=0.45 d=0.6 al=woodd
+place Story_Light lm_engine at 0 -0.4 y=2.9 yaw=0
+prop lm_engine light.bare=1
+pop
+place Note_Sign enginesign at 48.2 -53.2 ground yaw=10 sit
+prop lgengine obj.name=lgengine
+prop lgengine beh.use=Fit the drive gear and start the engine
+prop lgengine if.use=!signal|lgpower\ntake|story:lgengpart|1
+prop lgengine on.use=signal||lgpower\nhide|\nshow|lgengine2\nshow|emitter\nshow|streetglow\nlight|group:street|on\nsound||event:/exploring/obstacles/tangaroa/generator_placepart\nweather|snow|10\nmessage||The gear goes in, the engine coughs twice and runs. Down the street the lamps come on, one after another - and out on the point, the old signal lamp throws a red beam. The sky over the harbour closes in. Snow.
+prop lgengine else.use=message||The engine is cold, and its drive gear is gone: there is only an empty shaft. The harbour board keeps its spare parts in the NETS warehouse by the quay.
+prop lgengine2 obj.name=lgengine2
+prop lgengine2 beh.hidden=1
+prop lgengine2 beh.use=Listen to the engine
+prop lgengine2 on.use=message||The engine thumps away. Nineteen winters of dust are shaking off it.
+place TP_LaserEmitter emitter at 59.2 -50 ground yaw=0 sit
+place TP_MirrorHousing_Rotating mirror1 at 60 -46 ground yaw=0 sit
+place TP_MirrorHousing_Rotating mirror2 at 72 -46 ground yaw=270 sit
+place "Box Big" - at 72 -38.7 ground yaw=0 sit
+place TP_LaserDoorPanel beampanel at 72 -39.5 ground yaw=180 sit scale=2
+prop emitter obj.name=emitter
+prop emitter beh.hidden=1
+prop mirror1 obj.name=mirror1
+prop mirror1 col.mode=box
+prop mirror1 on.use=switch|\nsound||event:/exploring/temperence/selene/laser_lever\nmessage||The mirror grinds round a quarter turn.
+prop mirror2 obj.name=mirror2
+prop mirror2 col.mode=box
+prop mirror2 on.use=switch|\nsound||event:/exploring/temperence/selene/laser_lever\nmessage||The mirror grinds round a quarter turn.
+prop beampanel obj.name=beampanel
+prop beampanel if.laser=!signal|lglaser
+prop beampanel on.laser=signal||lglaser\ngive||story:lglens*1\nsound||event:/exploring/obstacles/keypad/keypad_correct\nmessage||The panel drinks the beam. A drawer slides out under it with a lens in it, wrapped in a newspaper from the fourteenth of January.
+push at 72 -35.5 h=4
+call lg_box x=0 y=2.8 z=0 w=2.4 h=6.4 d=2.4 al=ltower
+call lg_box x=0 y=2 z=0 w=2.48 h=0.8 d=2.48 al=clothred
+call lg_box x=0 y=4.4 z=0 w=2.48 h=0.8 d=2.48 al=clothred
+call lg_box x=0 y=6.075 z=0 w=2.1 h=0.15 d=2.1 al=beam
+call lg_box x=0 y=6.775 z=0 w=1.7 h=1.25 d=1.7 al=glass
+call lg_box x=0 y=6.7 z=0 w=1 h=0.8 d=1 al=beaconglow
+call lg_box x=0 y=7.5 z=0 w=2.2 h=0.2 d=2.2 al=roof
+call lg_box x=0 y=7.85 z=0 w=0.24 h=0.5 d=0.24 al=beam
+place Story_Light lm_beacon at 0 0 y=7.60 yaw=0
+prop lm_beacon light.bare=1
+call lg_box x=-0.8 y=1.3 z=-1.27 w=0.4 h=0.5 d=0.1 al=beaconswitch
+pop
+prop lm_beacon obj.name=Lamp
+prop lm_beacon light.group=beacon
+prop lm_beacon light.on=0
+prop beaconglow obj.name=beaconglow
+prop beaconglow beh.hidden=1
+prop beaconglow col.mode=none
+place "Box Big" - at 69.4 -36.5 ground yaw=0 sit
+push at 0 0 h=0
+place TP_CoolingStation_Keysocket lgsock1 at 69.4 -36.5 ground y=1.2
+prop lgsock1 obj.name=lgsock1
+prop lgsock1 beh.use=Set a lens in the socket
+prop lgsock1 if.use=!signal|lgs1\ntake|story:lglens|1
+prop lgsock1 on.use=signal||lgs1\nsound||event:/exploring/obstacles/keypad/keypad_correct\nmessage||The lens clicks home in its socket.
+prop lgsock1 else.use=message||A socket for one of the light's two lenses. Its switch is on the side of the tower.
+pop
+place "Box Big" - at 74.6 -36.5 ground yaw=0 sit
+push at 0 0 h=0
+place TP_CoolingStation_Keysocket lgsock2 at 74.6 -36.5 ground y=1.2
+prop lgsock2 obj.name=lgsock2
+prop lgsock2 beh.use=Set a lens in the socket
+prop lgsock2 if.use=!signal|lgs2\ntake|story:lglens|1
+prop lgsock2 on.use=signal||lgs2\nsound||event:/exploring/obstacles/keypad/keypad_correct\nmessage||The lens clicks home in its socket.
+prop lgsock2 else.use=message||A socket for one of the light's two lenses. Its switch is on the side of the tower.
+prop beaconswitch obj.name=beaconswitch
+prop beaconswitch col.mode=box
+prop beaconswitch beh.use=Throw the switch of the harbour light
+prop beaconswitch if.use=signal|lgs1\nsignal|lgs2\n!signal|lgbeacon
+prop beaconswitch on.use=signal||lgbeacon\nshow|beaconglow\nlight|group:beacon|on\nsound||event:/exploring/obstacles/keypad/keypad_correct\nweather|raft\nmessage||The harbour light comes on. Its beam goes out over the water, round, and round - and the snow stops, as if it had only been waiting for that.
+prop beaconswitch else.use=message||The switch will not move until both lenses are in their sockets, at the foot of the tower.
+pop
+place Note_Sign lightnote at 69.6 -40.8 ground yaw=200 sit
+call lg_paint al=lpost c=#2b2f36
+call lg_paint al=ltower c=#f4f1e6
+call lg_paint al=beaconswitch c=#b8862c
+call lg_paint al=nets c=#6f7a5a
+call lg_paint al=cardreader c=#30353c
+call lg_paint al=lhead c=#e8f0f4 a=0.35 s=glass
+call lg_paint al=streetglow c=#ffd88a s=glow
+call lg_paint al=beaconglow c=#fff0b0 s=glow
 note programme This Evening's Programme | THE GREAT MARVELLO\npresents\nTHE SAME EVENING AS YESTERDAY\n\n1. A card that nobody has written on.\n2. A lamp that is never lit.\n3. A letter that never comes.\n4. Soup.\n\nDoors open at nightfall. Nightfall is when somebody pulls the bell rope.\n\nTOMORROW: the same.\n\n(Ask the gentleman with the card table, here on the quay.)
 note dontmove Please | PLEASE DO NOT MOVE THE DAY.\n\nIt has been put exactly where we want it.\n\nHarbour Office, January 14.\n\n(Under it, in pencil, in a child's round hand: It's getting DUSTY.)
 note landlady The Lodger's Rent | Mr. Marvello,\n\nYour rent is due on the FIFTEENTH.\n\nI look forward to it very much.\n\nYour landlady
@@ -2143,6 +2344,10 @@ note lakenote The Lake | Frozen since yesterday.\n\nThe boat went out for an hou
 note bignote Regarding the OTHER Bear | The bear by the lake has eaten yesterday's dinner every day for nineteen years.\n\nIt is the same dinner, but she does not know that, and it has gone to her size.\n\nDo not go out to the boat. If you go out to the boat, do not run on the ice. If you must run, run away from the lake. She does not like to leave it for long.\n\n- The Harbour Committee
 note bearnote Regarding the Bear | The bear also thinks that it is yesterday.\n\nYesterday it was HUNGRY.\n\nIt sleeps under the upper street, and it keeps everything that it finds.
 note snownote To Whoever Finds Him | He is called Mr. Fifteenth.\n\nI made him here where the street can't see him, so that nobody puts him back.\n\nHe is the only one of them who melts a little. I think that's nice.\n\nW.\n\n(You can have what's in the box. I'm too old for tokens.)
+note enginenote The Engine House | HARBOUR BOARD\n\nThe drive gear is kept in the NETS warehouse, under lock and card, so that nobody starts the harbour light by accident.\n\nNobody has. For nineteen winters.\n\n- The Harbourmaster
+note enginesign Engine House | HARBOUR BOARD. ENGINE HOUSE.\n\nThe engine works the street lamps and the signal lamp for the harbour light.\n\nThe card for the warehouse goes to the harbourmaster, care of the post office.
+note lightnote The Harbour Light | Two lenses. One is in the warehouse with the spares. The other is in the drawer under the panel, and the panel opens to the signal lamp's beam.\n\nTurn the mirrors. They are heavy, but they turn.
+note netsnote Spare Parts | DRIVE GEAR - 1. LENS - 1.\n\nThe other lens is in the panel at the light. Do NOT give it to the magician. He said he only wanted to look at it.
 prop lm_bake obj.name=Lamp
 prop lm_bake light.group=bake
 prop lm_bake light.on=1
@@ -2158,12 +2363,18 @@ prop lm_dome light.on=1
 prop lm_drain obj.name=Lamp
 prop lm_drain light.group=drain
 prop lm_drain light.on=1
+prop lm_engine obj.name=Lamp
+prop lm_engine light.group=engine
+prop lm_engine light.on=1
 prop lm_hotel obj.name=Lamp
 prop lm_hotel light.group=hotel
 prop lm_hotel light.on=1
 prop lm_lodge obj.name=Lamp
 prop lm_lodge light.group=lodge
 prop lm_lodge light.on=1
+prop lm_nets obj.name=Lamp
+prop lm_nets light.group=nets
+prop lm_nets light.on=1
 prop lm_pool obj.name=Lamp
 prop lm_pool light.group=pool
 prop lm_pool light.on=1
@@ -2282,6 +2493,9 @@ story lgcard|Blank Card|item:Note_Paper|White on both sides. Marvello says to la
 story lgcard2|Your Card|item:Note_Paper|The frost has drawn on it: a tower, a wall, and behind the wall a line that goes up the hill to the dome.
 story lgletter|Sanna's Letter|item:Note_Paper|"To Piet, the lamplighter. Through the chimney if his door is frozen."
 story lgwater|Jug of Well Water|item:Canteen_Water|Filled this morning, which in this town is saying a lot.
+story lgharbourcard|Harbourmaster's Keycard|quest:Tangaroa_KeyCard|HARBOUR BOARD. It opens the NETS warehouse on the quay. Nineteen years in a parcel, and still warm from the post office stove.
+story lgengpart|Drive Gear|quest:Tangaroa_GeneratorPart|The missing gear of the engine in the engine house, at the end of the lamp street.
+story lglens|Lamp Lens|item:Placeable_Utopia_LightBottleWhite|A heavy ring of glass for the harbour light. It needs two.
 story lgday|The Fourteenth of January|item:Note_Paper|One leaf of a calendar, worn soft. It belongs on the nail at the top of the clock tower.
 info title=Yesterday's Winter
 info author=Custom Islands
@@ -2325,6 +2539,16 @@ quest3 done=For twenty seconds you thought of nothing at all. Then you thought o
 quest3 reward=HealingSalve*3;TitaniumOre*1
 clear at 46 66 r=1
 call nest x=46 z=66 al=wnest items=Feather*4;TradeToken*1 msg="A nest on the bare rock, lined with ticket stubs: THE GREAT MARVELLO, ADMIT ONE, JANUARY 14. There are hundreds of them."
+quest4 title=The Harbour Light
+quest4 intro=The harbour light on the point past the engine house has been dark for nineteen winters. The harbourmaster's mail still comes to the post office.
+step4 open|A Parcel for the Harbourmaster|1|Open the small chest with the harbourmaster's parcel, in the post office on the upper street
+step4 signal|netsopen|1|Hold the keycard to the reader on the door of the NETS warehouse, on the quay
+step4 open|The Engine Spares|1|Open the crate of engine spares inside the NETS warehouse
+step4 signal|lgpower|1|Fit the drive gear in the engine, in the brown engine house at the end of the lamp street
+step4 signal|lglaser|1|Turn the two mirrors on the point until the red beam reaches the panel at the foot of the harbour light
+step4 signal|lgbeacon|1|Set both lenses in the sockets beside the harbour light, then throw the brass switch on the tower
+quest4 done=The light goes round over the water. Somewhere out there, for the first time in nineteen years, a boat knows where the harbour is.
+quest4 reward=CircuitBoard*1;TitaniumIngot*2;TradeToken*2
 # hanging rocks
 clear at -73.4 95.7 r=1.2 all only=^TP_SmallRock03\b
 clear at 92.1 -51.5 r=1.2 all only=^TP_SmallRock03\b

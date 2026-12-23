@@ -14,7 +14,7 @@ include lib_huts
 new
 gen Trees=0.4 Bushes=0.9 Rocks=0.6 Harvest=0.35 BeachThings=0.45
 gen Seed=4404 Radius=94 Height=4 Roughness=0.3 Peaks=0 Shape=0 Style=3 PeakShape=0.2 Cliffs=0.2 BeachWidth=0.4
-gen Water=0.4 SeaRocks=0.6 SeaFinds=0.7 Sunken=0.6 Hostiles=0 Friendly=0 SeaLife=0.2
+gen Water=0.4 SeaRocks=0.6 SeaFinds=0.7 Sunken=0.6 Hostiles=0 Friendly=0 SeaLife=2
 generate
 # --- the low middle, the mud the village stands in, its ponds ----------------------------------------------------------------
 brush flatten at 0 0 r=72 s=20 frames=600 h=2.3
@@ -150,6 +150,19 @@ brush smooth at -5.6 74.4 r=4.5 s=5 frames=40
 brush smooth at -26 42 r=4 s=5 frames=40
 brush smooth at -20 36 r=4 s=5 frames=40
 brush smooth at -28 40 r=4 s=5 frames=40
+brush smooth at -16.7 57.7 r=3.5 s=5 frames=40
+brush smooth at -14.8 60.4 r=3.5 s=5 frames=40
+brush smooth at -12.4 62.8 r=3.5 s=5 frames=40
+brush smooth at -9.6 64.7 r=3.5 s=5 frames=40
+brush smooth at -6.6 66.1 r=3.5 s=5 frames=40
+brush smooth at -3.4 67.0 r=3.5 s=5 frames=40
+brush smooth at 0.0 67.3 r=3.5 s=5 frames=40
+brush smooth at 3.4 67.0 r=3.5 s=5 frames=40
+brush smooth at 6.6 66.1 r=3.5 s=5 frames=40
+brush smooth at 9.6 64.7 r=3.5 s=5 frames=40
+brush smooth at 12.4 62.8 r=3.5 s=5 frames=40
+brush smooth at 14.8 60.4 r=3.5 s=5 frames=40
+brush smooth at 16.7 57.7 r=3.5 s=5 frames=40
 brush flatten at -32 35.5 r=4.6 s=20 frames=400 h=3
 brush flatten at 0 80 r=5 s=20 frames=400 h=3
 brush flatten at -22 68 r=5 s=20 frames=400 h=3
@@ -1381,50 +1394,50 @@ place Block_Pillar_Wood - at 3 -3 y=-0.4
 place Block_Pillar_Wood - at 3 3 y=-0.4
 call lg_box x=-2.25 z=-3.55 y=-0.42 w=1.5 h=0.7 d=0.8 al=meetstep
 roof 4 4 at -3 -3 y=0.1
-place Placeable_Table_Round - at -0.3 0.3 y=0.1
-place TP_FoldingStool - at -1.5 0.9 y=0.1
-place VP_Doll_Miranda dollA at -1.5 0.9 y=0.5 yaw=100 scale=0.5
-place Zone_Trigger dollAturn at -1.5 0.9 y=0.5 yaw=145
+place Placeable_Table_Round - at 0.15 0.3 y=0.1
+place TP_FoldingStool - at -1.05 0.9 y=0.1
+place VP_Doll_Miranda dollA at -1.05 0.9 y=0.5 yaw=100 scale=0.5
+place Zone_Trigger dollAturn at -1.05 0.9 y=0.5 yaw=145
 prop dollAturn obj.name=dollAturn
 prop dollAturn zone.radius=1
 prop dollA obj.name=dollA
 prop dollA beh.use=Look closer
 prop dollA on.use=message||Cloth and buttons. Not this one. She is facing the table like the rest.
-place TP_FoldingStool - at -1.5 -0.3 y=0.1
-place VP_Doll_Miranda dollB at -1.5 -0.3 y=0.5 yaw=80 scale=0.5
-place Zone_Trigger dollBturn at -1.5 -0.3 y=0.5 yaw=125
+place TP_FoldingStool - at -1.05 -0.3 y=0.1
+place VP_Doll_Miranda dollB at -1.05 -0.3 y=0.5 yaw=80 scale=0.5
+place Zone_Trigger dollBturn at -1.05 -0.3 y=0.5 yaw=125
 prop dollBturn obj.name=dollBturn
 prop dollBturn zone.radius=1
 prop dollB obj.name=dollB
 prop dollB beh.use=Look closer
 prop dollB on.use=message||Cloth and buttons. Not this one. She is facing the table like the rest.
-place TP_FoldingStool - at 0.9 0.9 y=0.1
-place VP_Doll_Miranda dollC at 0.9 0.9 y=0.5 yaw=260 scale=0.5
-place Zone_Trigger dollCturn at 0.9 0.9 y=0.5 yaw=220
+place TP_FoldingStool - at 1.35 0.9 y=0.1
+place VP_Doll_Miranda dollC at 1.35 0.9 y=0.5 yaw=260 scale=0.5
+place Zone_Trigger dollCturn at 1.35 0.9 y=0.5 yaw=220
 prop dollCturn obj.name=dollCturn
 prop dollCturn zone.radius=1
 prop dollC obj.name=dollC
 prop dollC beh.use=Look closer
 prop dollC on.use=message||Cloth and buttons. Not this one. She is facing the table like the rest.
-place TP_FoldingStool - at 0.9 -0.3 y=0.1
-place VP_Doll_Miranda dollD at 0.9 -0.3 y=0.5 yaw=280 scale=0.5
-place Zone_Trigger dollDturn at 0.9 -0.3 y=0.5 yaw=235
+place TP_FoldingStool - at 1.35 -0.3 y=0.1
+place VP_Doll_Miranda dollD at 1.35 -0.3 y=0.5 yaw=280 scale=0.5
+place Zone_Trigger dollDturn at 1.35 -0.3 y=0.5 yaw=235
 prop dollDturn obj.name=dollDturn
 prop dollDturn zone.radius=1
 prop dollD obj.name=dollD
 prop dollD beh.use=Look closer
 prop dollD on.use=message||Cloth and buttons. Not this one. She is facing the table like the rest.
-place TP_FoldingStool - at -0.3 -1.2 y=0.1
-place VP_Doll_Miranda dollE at -0.3 -1.2 y=0.5 yaw=0 scale=0.5
-place Zone_Trigger dollEturn at -0.3 -1.2 y=0.5 yaw=180
+place TP_FoldingStool - at 0.15 -1.2 y=0.1
+place VP_Doll_Miranda dollE at 0.15 -1.2 y=0.5 yaw=0 scale=0.5
+place Zone_Trigger dollEturn at 0.15 -1.2 y=0.5 yaw=180
 prop dollEturn obj.name=dollEturn
 prop dollEturn zone.radius=1
 prop dollE obj.name=dollE
 prop dollE beh.use=Look closer
 prop dollE on.use=message||Cloth and buttons. Not this one. She is facing the table like the rest.
-place TP_FoldingStool - at -0.3 1.9 y=0.1
-place Candle_01 - at -0.3 0.3 y=0.83
-place Note_Paper laid at -0.5 0.85 y=1.1 drop
+place TP_FoldingStool - at 0.15 1.9 y=0.1
+place Candle_01 - at 0.15 0.3 y=0.83
+place Note_Paper laid at -0.05 0.85 y=1.1 drop
 place Loot_ChestSmall - at -2.4 2.3 y=0.1 yaw=135
 pop
 place Zone_Trigger dollturn at 10 -5 h=1.6
@@ -1445,7 +1458,7 @@ pop
 push at 12 -20 h=1.2 yaw=90
 call stilt_hut y=2.6 w5=none foot=1.6
 place Rug_01 - at 2.2 2.4 y=2.62
-place Note_Paper strawcare at 3.6 3.6 y=3.5 drop
+place Note_Paper strawcare at 3.6 3.6 y=3.5
 place "Box Small" - at 3.6 3.6 y=2.6
 place Loot_Barrel - at 0.9 3.6 y=2.6
 place Placeable_Scarecrow - at 2 2.8 y=2.6 yaw=90
@@ -1453,7 +1466,7 @@ pop
 push at -12 4 h=1.2 yaw=270
 call stilt_hut y=2.6 w1=none foot=1.6
 place Placeable_Piano hushpiano at 2.9 2.45 y=2.6 yaw=180
-place Note_Paper pianonote at 1 2.4 y=3.5 drop
+place Note_Paper pianonote at 1 2.4 y=3.5
 place "Box Small" - at 1 2.4 y=2.6
 place Loot_ChestSmall - at 0.8 3.8 y=2.6
 pop
@@ -1462,7 +1475,7 @@ prop hushpiano on.use=sound||event:/exploring/obstacles/bicyclebell\nwait|3\npla
 push at -20 -12 h=1.2 yaw=180
 call stilt_hut y=2.6 w4=none foot=1.6
 place Bench_01 - at 2.2 3.7 y=2.6
-place Note_Paper record at 1.1 3.6 y=3.5 drop
+place Note_Paper record at 1.1 3.6 y=3.5
 place "Box Small" - at 1.1 3.6 y=2.6
 place Loot_Crate - at 3.7 2.4 y=2.6
 pop
@@ -1596,7 +1609,7 @@ prop lend4 note.title=Hooks for a Line
 prop lend4 loot.refill=1
 place Note_Sign linenote at -9.2 38.6 ground sit yaw=30
 place "Box Small" - at 5.6 49.0 h=3.0 sit yaw=250
-place Note_Paper counternote at 5.6 49.0 h=3.9 drop yaw=265
+place Note_Paper counternote at 5.6 49.0 h=3.9 yaw=265
 place Loot_Crate - at -5.4 55.4 ground sit
 place Placeable_Scarecrow fieldstraw at 36 18 ground sit yaw=90
 place Placeable_Scarecrow fieldstraw at 39 17 ground sit yaw=90
@@ -1612,8 +1625,8 @@ call hw_note x=40 z=22 yaw=200 al=fieldnote
 place Loot_Crate - at 45 20 ground sit yaw=70
 place Balboa_DecorationPrefabBase_SimpleTent - at 40 48.4 ground sit yaw=200
 place campfire_1 warmfire at 36.6 46.4 ground sit
-place Note_Paper campnote at 38.6 45 ground y=1.4 drop
 place "Box Small" - at 38.6 45 ground sit
+place Note_Paper campnote at 38.6 45 ground y=0.9
 place Loot_ChestSmall campchest at 42 45.6 ground sit yaw=220
 prop warmfire beh.use=Feel the ashes
 prop warmfire on.use=message||Warm. Not an hour old. There is one cup beside it, rinsed.
@@ -1953,6 +1966,17 @@ quest3 intro=Something in the cellar under the village scratches when nobody is 
 step3 kill|Rat|2|Drive the two rats out of the rat cellar
 quest3 done=Quiet. Now the only things that move in the dark are the ones that are supposed to.
 quest3 reward=Leather*2;Bolt*2
+# --- giant clams (1223c): the offering box at the end of the pier; clams on the sea floor in front of it ---
+clear at 52.4 -7.2 r=1.2 all
+place Loot_ChestSmall clambox at 52.4 -7.2 y=1.45 yaw=90
+prop clambox note.title=For the One Who Counts
+prop clambox loot.refill=0
+scatter Pickup_Landmark_GiantClam 3 at 59 -13 r=5 wet deep=12 seed=4421 free=2.5
+quest4 title=For the One Who Counts
+quest4 intro=The children of Hush left a small chest at the end of the long board walk, and it is hungry for something from the sea. Whoever counts will not come while it is fed.
+step4 bring|Placeable_GiantClam@For the One Who Counts|2|Put two giant clams in the small chest on the pier, near the wooden ladders at its far end. The clams lie on the sea floor in front of the pier: climb down a ladder and swim down (take a light). Take any two of the three; the pier is long, so bring them up one at a time
+quest4 done=The chest is empty by morning, and the lid is shut tight. The count, when it comes, is gentler.
+quest4 reward=Cooked_Salmon*2;Glass*3;Nail*6
 # hanging rocks
 clear at 74.1 -20.8 r=1.2 all only=^SmallRock_01\b
 clear at -25.7 43.0 r=1.2 all only=^SmallRock_01\b

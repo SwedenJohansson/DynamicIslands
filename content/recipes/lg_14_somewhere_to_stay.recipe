@@ -13,7 +13,7 @@ include lib_sunken
 new
 gen Trees=0.5 Bushes=0.7 Rocks=0.2 Harvest=0.5 BeachThings=0.8
 gen Seed=1414 Radius=55 Height=9 Roughness=0.2 Peaks=0 Shape=0 Style=0 PeakShape=0.3 Cliffs=0 BeachWidth=0.9
-gen Water=0.3 SeaRocks=0.5 SeaFinds=0.6 Sunken=0.5 Hostiles=0 Friendly=0 SeaLife=0.6
+gen Water=0.3 SeaRocks=0.5 SeaFinds=0.6 Sunken=0.5 Hostiles=0 Friendly=0 SeaLife=4
 generate
 # --- the plateau with the house, the hill with the store cave
 brush flatten from -40 -38 to 40 -38 r=18 s=20 frames=1600 h=3
@@ -510,7 +510,7 @@ place Plate_01 - at -6.5 0.2 y=1.22 yaw=0
 place Bowl_02 - at -6.5 0.7 y=1.2 yaw=0
 place Vases_02 - at -3.9 0.6 y=1.08 yaw=0
 place Loot_ChestSmall pantry at -6.5 -2.6 y=0.3 yaw=90
-place Placeable_Painting_Crafted_4 - at -1.3 2.5 y=1.9 yaw=270
+place Painting_Captain - at -1.3 2.5 y=1.9 yaw=270
 place UT_MarketBasket01 - at -6.3 5.2 y=0.3 yaw=0
 place Placeable_Table_Round_Small - at -2 -5.2 y=0.3 yaw=0
 place Loot_ChestSmall corntin at -2 -5.2 y=0.825 yaw=0
@@ -1154,7 +1154,7 @@ call lg_box x=0 y=1.915 z=-55.375 w=3 h=0.03 d=0.45 al=third
 prop third obj.name=the third plank
 prop third beh.use=Mind the third plank
 prop third if.use=!signal|plank3
-prop third on.use=signal||plank3\ngive||TradeToken*3\ngive||Hat_Sailor*1\nsound||event:/raft/door/door_squeal\nmessage||It creaks, and it is loose, and there is a hat under it with three tokens in it. He HAS told you to mind it.
+prop third on.use=signal||plank3\ngive||TradeToken*3\nsound||event:/raft/door/door_squeal\nmessage||It creaks, and it is loose, and there are three tokens under it, in a tobacco tin. He HAS told you to mind it.
 prop third else.use=message||It creaks. It is what it is there for.
 call lg_box x=2 y=2.45 z=-67 w=0.6 h=1.1 d=0.6 al=beamw
 place Note_Sign landsign14 at -2 -69.4 y=1.9 yaw=200
@@ -1763,7 +1763,7 @@ push at 0 0 h=0
 place Story_Islander g_marit at -1.4 -74.6 y=0.7 yaw=180
 prop g_marit obj.name=Marit
 prop g_marit islander.character=Elaine
-prop g_marit islander.pose=sit
+prop g_marit islander.pose=stand
 prop g_marit beh.hidden=1
 prop g_marit talk.text="I'll come up in a bit," says Marit. "I only want to see that she settles down." She nods out over the water. Something large lets out its breath, out there in the dark.\n---\n"Forty years I have said Again to that child. Do you know what she said when she sent for me? She said: you don't have to bring anything."\n> What did you bring?
 prop g_marit on.choice1=message||"A fish," says Marit. "One isn't a savage."
@@ -1781,7 +1781,7 @@ pop
 prop winlamp obj.name=the lamp in the window
 prop winlamp beh.use=Light the lamp
 prop winlamp if.use=quest|6
-prop winlamp on.use=signal||lamplit\nlight|group:window|on\nlight|group:feast|on\nshow|evening\nshow|the boats\nshow|the food\nshow|Barnaby Quill\nshow|Wren\nshow|Gus Harrow\nshow|Ione Fairweather\nshow|Hedda Marsh\nshow|Posy Dray\nshow|Florian Pip\nshow|Sanna\nshow|Piet\nshow|Oddny\nshow|Ottoline Vane\nshow|Agnes Fairlie\nshow|Alphonse Bisque\nshow|The Great Marvello\nshow|Marit\nshow|Pim Dray\nweather|calm|30\nsound||event:/crafting/horns/viking\nflythrough|comehome|500|once\nmessage||It takes a moment before it burns steadily. Then there is an answer from the sea: one light. And one more. And then it is as if somebody had shaken them out of a box.
+prop winlamp on.use=signal||lamplit\nlight|group:window|on\nlight|group:feast|on\nshow|evening\nshow|the boats\nshow|the food\nshow|Barnaby Quill\nshow|Wren\nshow|Gus Harrow\nshow|Ione Fairweather\nshow|Hedda Marsh\nshow|Posy Dray\nshow|Florian Pip\nshow|Sanna\nshow|Piet\nshow|Oddny\nshow|Ottoline Vane\nshow|Agnes Fairlie\nshow|Alphonse Bisque\nshow|The Great Marvello\nshow|Marit\nshow|Pim Dray\nweather|calm|30\nsound||event:/crafting/horns/viking\nflythrough|comehome|500|once\ncharacter||Maya\nmessage||It takes a moment before it burns steadily. Then there is an answer from the sea: one light. And one more. And then it is as if somebody had shaken them out of a box. The first boat in has a small figure in its bow, waving a chalk-white bird. Maya has joined the crew.
 prop winlamp else.use=message||It is filled, and the wick is trimmed. But one does not put a light in the window before the table is laid and one has sat down for a moment.
 place Camera_Point ch0 at 14 -96 h=7
 prop ch0 cam.path=comehome
@@ -1823,7 +1823,7 @@ loot rcjet SharkBait*2;FishingBait_Simple*4;Rope*4;Plastic*6 pick=3
 prop rcjet note.title=Crate on the Jetty
 loot rcwork Plank*8;Nail*8;Scrap*4;Bolt*2;Hinge*2 pick=3
 prop rcwork note.title=Crate in the Workshop
-loot rcpost TradeToken*1;Glass*3;Plastic*6;Rope*4 pick=3
+loot rcpost Blueprint_DetailPlank*1;Blueprint_Cropplot_Small_Tier3*1;Blueprint_Cropplot_Medium_Tier3*1;Blueprint_Cropplot_Large_Tier3*1;Placeable_Recipe_SpicyPineberry*1;Placeable_Recipe_RedbeetShot*1;Rope*3
 prop rcpost note.title=Crate by the Awning
 call ar_plants_hill x=-30 z=-30 r=10 seed=1401
 call ar_plants_hill x=30 z=-28 r=10 seed=1402
@@ -2036,6 +2036,13 @@ step2 open|Parcel from B. Quill|1|Open the parcel on the floor of the sitting ro
 step2 counter|shelf|12|Put the twelve things from the islands on the shelf, each in its own place. The last three are with you already: the queen, the whale and the cup
 quest2 done=It is only a shelf. But if you stand in front of it for a moment you can hear the whole way here.
 quest2 reward=TradeToken*5;Placeable_Figurine_Llama*1
+quest3 title=Marit Comes Up
+quest3 intro=Marit is still down on the jetty, looking at the water. Somebody ought to walk up with her, or she will stand there all night.
+step3 signal|lamplit|1|It has to be evening first. Light the lamp in the window of the sitting room
+step3 talk|Marit|1|Go down to the end of the jetty and stand with Marit for a moment
+step3 escort|Marit@supper|1|Walk Marit up to the long table on the lawn. She is not quick, and she stops to look back at the water
+quest3 done=Marit sits down at the end of the table, where she can still see the sea. Somebody passes her the bread. Out in the dark, something large breathes once more, and then goes on its way.
+quest3 reward=TradeToken*2;Rope*4
 # 12-22: a half step out of each hollow a player could drop into (CIReachTraps: 1.1-1.5 m steps)
 brush flatten from -2.65 58.35 to -2.65 56.95 r=1.2 s=20 frames=300 h=15.25
 # hanging rocks

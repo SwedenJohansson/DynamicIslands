@@ -14,7 +14,7 @@ include lib_sunken
 new
 gen Trees=0.5 Bushes=0.3 Rocks=0.7 Harvest=0.3 BeachThings=0.5
 gen Seed=1111 Radius=116 Height=12 Roughness=0.35 Peaks=0 Shape=0 Style=4 PeakShape=0.5 Cliffs=0.4 BeachWidth=0.4
-gen Water=0.3 SeaRocks=0.7 SeaFinds=0.6 Sunken=0.5 Hostiles=0 Friendly=0 SeaLife=0.4
+gen Water=0.3 SeaRocks=0.7 SeaFinds=0.6 Sunken=0.5 Hostiles=0 Friendly=0 SeaLife=3
 generate
 # --- the beach
 brush flatten from -46 -90 to 34 -90 r=11 s=20 frames=600 h=2.1
@@ -2219,6 +2219,11 @@ place Creature_Hyena hyenas at 74 34 ground
 place Creature_Hyena hyenas at 78 28 ground
 place Loot_Chest hyenabox at 80 36 ground yaw=240 sit
 place Note_Sign hyenanote at 63 16 ground yaw=60 sit
+# --- the north-east flats: the old bear ------------------------------------------------------------------------------------
+place Creature_MamaBear mama11 at 52 52 ground yaw=200
+prop mama11 obj.name=the old bear
+place Note_Sign mamanote at 38 38 ground yaw=225 sit
+place Loot_Chest mamabox at 58 60 ground yaw=200 sit
 # --- the Kiln: optional hard cave (a boar boss, a chest) in the volcano west foot ------------------------------------------
 brush smooth from -36 72 to -27 72.6 r=3 s=10 frames=40
 dig -37.5,71.8 -34,72 -28,72.6 -22,74.4 -17,77 r=2.2 slope=0 as=kilnway
@@ -2257,7 +2262,7 @@ prop kilnboar boss.summon=3
 prop kilnboar boss.speed=1.35
 prop kilnboar on.defeat=message||The Kiln Sow goes down in the ash and stays down. The hall ticks as it cools. Behind where she lay: the chest.
 pop
-loot kilnbox TitaniumIngot*4;CircuitBoard*2;Battery_Advanced*1;HealingSalve_Good*2;Arrow_Metal*12;Hat_Captain*1
+loot kilnbox TitaniumIngot*4;Battery_Advanced*1;HealingSalve_Good*2;Arrow_Metal*12
 prop kilnbox note.title=What the Kiln Kept
 prop kilnbox loot.refill=0
 push at 0 0 h=0
@@ -2282,11 +2287,11 @@ loot rckit Raw_Potato*3;Raw_Beet*3;Berries_Red*4;Pineapple*1 pick=3
 prop rckit note.title=Crate of food
 loot rccel2 Plank*6;Rope*4;Nail*6;Scrap*4;Plastic*6;Glass*2 pick=3
 prop rccel2 note.title=Crate of materials
-loot rcamp Battery*1;Hinge*2;Bolt*2;HealingSalve*2;Arrow_Metal*8;CircuitBoard*1 pick=3
+loot rcamp Battery*1;Hinge*2;Bolt*2;HealingSalve*2;Arrow_Metal*8 pick=3
 prop rcamp note.title=Crate of tools
 loot rcland2 Plank*6;Rope*4;Nail*6;Scrap*4;Plastic*6;Glass*2 pick=3
 prop rcland2 note.title=Crate of materials
-loot rct1 Battery*1;Hinge*2;Bolt*2;HealingSalve*2;Arrow_Metal*8;CircuitBoard*1 pick=3
+loot rct1 Battery*1;Hinge*2;Bolt*2;HealingSalve*2;Arrow_Metal*8 pick=3
 prop rct1 note.title=Crate of tools
 loot rchill Raw_Potato*3;Raw_Beet*3;Berries_Red*4;Pineapple*1 pick=3
 prop rchill note.title=Crate of food
@@ -2311,6 +2316,9 @@ prop hatbox loot.refill=0
 loot letters TradeToken*2;Feather*6;Glass*2
 prop letters note.title=Returned to sender
 prop letters loot.refill=0
+loot mamabox Leather*5;Wool*3;HealingSalve_Good*1;TradeToken*2
+prop mamabox note.title=Under the Old Bear
+prop mamabox loot.refill=0
 loot denbox TitaniumOre*4;Leather*3;TradeToken*1
 prop denbox note.title=What this bear keeps
 prop denbox loot.refill=0
@@ -2336,11 +2344,13 @@ prop bsurf obj.name=surfboard
 prop bsurf beh.use=Take it
 prop bsurf on.use=hide|surfboard\ngive||Placeable_Surfboard*1\nsound||event:/ui/click\nmessage||A surfboard, waxed last week. Nobody seems to be waiting for it.
 prop hradio obj.name=hall radio
-prop hradio beh.use=Turn the knob
-prop hradio if.use=!signal|radio
-prop hradio on.use=signal||radio\nsound||event:/raft/radio/cassette/cassette03\nmessage||Through the crackle somebody answers, quite close: "Is that the one on the stairs or the one in the cellar?" Then they hang up.
-prop hradio else.use=message||Only the crackle now, and behind it somebody breathing, who thinks that you can't hear it.
+prop hradio beh.use=Tune the dial
+prop hradio lock.code=941
+prop hradio if.use=
+prop hradio else.use=message||You turn the dial. Nothing but crackle and a long wet hiss. Somewhere between two stations a man is humming, very low, and it is not the one you want. The card on the desk says where the right one is.
+prop hradio on.use=signal||radio\nsound||event:/raft/radio/cassette/cassette03\nmessage||The needle settles, and the crackle falls away. Somebody answers, quite close: "Is that the one on the stairs or the one in the cellar?" Then they hang up.
 push at 0 0 h=0
+place Note_Paper radiocard at 7.2 22.25 y=41.91 yaw=90
 place RT_PowerBox hatpad at 3.6 13.78 y=46.5 yaw=0
 prop hatpad obj.name=hatpad
 prop hatpad beh.use=Set the four numbers
@@ -2644,6 +2654,8 @@ note visitors Visitors, Please Sign | Came for the afternoon. Stayed four days, 
 note startsign The Race | From the chalk line down to the boathouse on the beach.\nYou have SEVENTY SECONDS. The road is too long for that.\n\nFollow the CAMP FIRES. Whoever has lit them knows the way.\nWings up, wings up, and through the hill.\n\nToo slow? Come back up and stand on the line again. There is a door for it on the beach.
 note label The Label on the Parcel | TO: the one who put the red armchair back.\nAT: the boathouse. After the race.\n\nThe postmark is eleven days old.
 note bearnote Please Do Not Wave | A BEAR lives in the rock here. He was here first.\nHe is fond of RED BERRIES. Five in the trough, over on the other side of the clearing, and he forgets about everything else for a while, and about his cave.\nA. F.
+note mamanote Mind His Mother | The bear in the rock has a mother. She is twice his size, and she does not care for berries.\nShe walks these flats at all hours, and she sits on something of ours.\n\nGo round. Or run.
+note radiocard Station Card | Taped to the desk by the radio, in an old man's hand.\n\nIf she ever asks how to call the house, the dial of this set was left on the Meridian's own channel: NINE, FOUR, ONE.\n\nShe will not use it. She will turn it past it, on purpose, every night. 9-4-1.\n\nB. Quill
 note hyenanote Not Our Dogs | They came over on a wreck and they laugh at night. They have a chest. We don't know what is in it, and Agnes won't have them asked.
 # --- colours ---------------------------------------------------------------------------------------------------------------
 call lg_paint al=bstone c=#4b4744
@@ -2893,7 +2905,7 @@ step2 read|Letter of Resignation|1|Read the letter in the surveyor's camp, down 
 step2 signal|hatopen|1|Mr. Crabbe has left a note with a count in both cellars, in the kitchen, and on the lowest floor of all. Set the four wheels by the hat box upstairs to his first, second, third and fourth count
 step2 open|Hat box|1|Open the hat box
 quest2 done=A pilot's hat. It was never the right hat for a surveyor, and he must have known it.
-quest2 reward=Placeable_TikiPole_Mid_1*1;Scrap*4
+quest2 reward=Placeable_TikiPole_Mid_2*1;Scrap*4
 quest3 title=Supper for the Bear
 quest3 intro=A bear lives in the rock beside the hill. It is his rock.
 step3 read|Please Do Not Wave|1|Read the sign in the clearing below the hill, where the dead trees stand
@@ -2903,6 +2915,12 @@ quest3 done=He has not noticed. Or he has, and is being polite about it.
 quest3 reward=Leather*4;TradeToken*2
 clear at -44 44 r=1
 call nest x=-44 z=44 al=wnest11 items=Feather*4;TradeToken*1 msg="A nest lined with yellow wool. Somebody has patched a coat with the rest."
+quest4 title=Off the Air
+quest4 intro=The big house has a radio on a desk in the ground-floor hall, and a card taped beside it. Somebody wants the dial turned.
+step4 read|Station Card|1|Read the card on the desk in the ground-floor hall of the house, next to the radio
+step4 signal|radio|1|Set the dial of the hall radio by the card (the radio is on the same desk) and listen
+quest4 done=Somebody on the other end has been waiting by their set all this time. They hang up, but gently.
+quest4 reward=Battery*2;TradeToken*1
 # hanging rocks
 clear at 64.1 -7.2 r=1.2 all only=^CaravanIsland_SmallRock_2\b
 clear at -71.0 18.6 r=1.2 all only=^CaravanIsland_SmallRock_2\b

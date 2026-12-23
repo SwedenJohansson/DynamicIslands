@@ -14,7 +14,7 @@ include lib_sunken
 new
 gen Trees=0.5 Bushes=0.6 Rocks=0.5 Harvest=0.25 BeachThings=0.4
 gen Seed=1010 Radius=165 Height=5 Roughness=0.3 Peaks=0 Shape=0 Style=2 PeakShape=0.2 Cliffs=0.3 BeachWidth=0.5
-gen Water=0.3 SeaRocks=0.6 SeaFinds=0.7 Sunken=0.6 Hostiles=0 Friendly=0 SeaLife=0.4
+gen Water=0.3 SeaRocks=0.6 SeaFinds=0.7 Sunken=0.6 Hostiles=0 Friendly=0 SeaLife=3
 generate
 # --- the plain
 brush flatten at 0 10 r=80 s=20 frames=500 h=3
@@ -3262,6 +3262,10 @@ call lg_box x=2.9 y=6.69 z=.1 w=1.4 h=.1 d=.7 al=prain2 yaw=30
 place Note_Paper cavenote at -2.5 6 y=6.87 yaw=180
 place Loot_Crate rccave at -3.2 3.6 y=6.05 yaw=60
 place Loot_ChestSmall cavebox at 3.4 4.8 y=6.05 yaw=270
+pop
+place Creature_Rat_Tangaroa tunnelrats at -24 2 h=6.1499999999999995
+prop tunnelrats creature.count=2
+push at 0 0 h=0
 place Story_Light lm_cave at 0 5 y=8.05 yaw=0
 place Story_Light lm_cave at 0 16 y=8.05 yaw=0
 place Story_Light lm_cave at -14 3 y=8.05 yaw=0
@@ -3792,7 +3796,7 @@ call lg_box x=121.675 y=5.5 z=0 w=0.35 h=0.3 d=0.34 al=mhook
 prop mhook obj.name=moonhook
 prop mhook beh.use=Hang up the moon
 prop mhook if.use=signal|hasmoon\n!signal|moonup
-prop mhook on.use=signal||moonup\nshow|moon on stage\nlight|group:moon|on\nhide|air stage\nshow|air moon\nhide|The Man at the Back\nshow|Barnaby Quill\nhide|raincoat\nshow|A Letter\nhide|stage sea\nsound||event:/raft/furniture/curtain_open\nmessage||Up it goes. Nobody says anything. Then all nine of them get up from their seats at the same time, and the raincoat on the last bench is gone.
+prop mhook on.use=signal||moonup\nshow|moon on stage\nlight|group:moon|on\nhide|air stage\nshow|air moon\nhide|The Man at the Back\nshow|Barnaby Quill\nhide|raincoat\nshow|A Letter\nhide|stage sea\nsound||event:/raft/furniture/curtain_open\ncharacter||Elaine\nmessage||Up it goes. Nobody says anything. Then all nine of them get up from their seats at the same time, and the raincoat on the last bench is gone. In the wings Ottoline takes off her hat: she has played her last house, and she would like to see the sea from the other side. Elaine has joined the crew.
 prop mhook else.use=message||An empty hook, on a rope, in the middle of the stage. It has been oiled.
 place Story_Light lm_moon at 123 0 y=9 yaw=0
 place Story_Light lm_moon at 121 -5 y=8 yaw=0
@@ -4215,12 +4219,9 @@ place Pickup_Landmark_WatermelonLandmark - at -104 20 ground yaw=112
 place Pickup_Landmark_WatermelonLandmark - at -101 20.5 ground yaw=223
 place Pickup_Landmark_BerryBush - at -111 6 ground yaw=213
 place Pickup_Landmark_BerryBush - at -110 18 ground yaw=250
-place Placeable_BeeHive hive at -91.5 11 ground yaw=214.5
-place Placeable_BeeHive hive at -91.5 13 ground yaw=214.5
-place Loot_WildHive - at -114 20 ground yaw=102
+place Placeable_Flower_Rose - at -91.5 11 ground yaw=214.5
+place Placeable_Flower_Rose - at -91.5 13 ground yaw=214.5
 place Loot_Crate rcorch at -96 11 ground yaw=48
-prop hive beh.use=Listen
-prop hive on.use=message||The hives are asleep. There is a small paper crown on the roof of one of them. It says: ENOUGH HONEY. ENJOY THE FRUIT.
 place Note_Sign orchnote at -88 5.4 ground yaw=270 sit
 store - at 44 -103 ground yaw=215
 vending - at 37 -101.5 ground yaw=180
@@ -4430,10 +4431,10 @@ prop lampbox loot.refill=0
 loot lastsq Blueprint_ZiplineToolElectric*1;TitaniumOre*4;Battery*2;TradeToken*5
 prop lastsq note.title=The Last Square
 prop lastsq loot.refill=0
-loot studybox TradeToken*3;CircuitBoard*2
+loot studybox TradeToken*3;CircuitBoard*2;Placeable_Recipe_CatfishDeluxe*1;Placeable_Recipe_SalmonSalad*1;Cassette_EDM*1
 prop studybox note.title=Fines Paid to Wren
 prop studybox loot.refill=0
-loot cavebox CopperIngot*4;MetalIngot*4
+loot cavebox CopperIngot*4;MetalIngot*4;Placeable_TicTacToe*1
 prop cavebox note.title=Spare parts for games
 prop cavebox loot.refill=0
 loot bonebox TitaniumOre*4;TitaniumIngot*1;TradeToken*2;ExplosiveGoo*2
@@ -4448,7 +4449,7 @@ prop gb1 loot.refill=0
 loot gb3 CopperIngot*3;Glass*4
 prop gb3 note.title=From the captain's table
 prop gb3 loot.refill=0
-loot gb6 Cooked_Potato*4;Raw_Beet*2
+loot gb6 Cooked_Potato*4;Raw_Beet*2;Placeable_Recipe_BBQ*1
 prop gb6 note.title=What was left over
 prop gb6 loot.refill=0
 loot gb8 Wool*6;Leather*2
@@ -4639,6 +4640,154 @@ prop psea on.use=hide|sea cloth\ncount|props|+1\nsignal||gotpsea\nmessage||Forty
 prop plknob obj.name=little door
 prop prain2 obj.name=rain box
 # --- notes -----------------------------------------------------------------------------------------------------------------
+# --- the rigging yard: patch board with four wires, the stage lift, the gantry with its sweeping camera and the mystery package ----
+clear at 108 -26 r=13 all
+push at 108 -26 h=3 yaw=0
+call lg_box x=5.1 y=4.625 z=0 w=6.2 h=0.35 d=4.8 al=gdeck
+call lg_box x=2.3 y=2.225 z=-2.1 w=0.3 h=4.45 d=0.3 al=gpost
+call lg_box x=2.3 y=2.225 z=2.1 w=0.3 h=4.45 d=0.3 al=gpost
+call lg_box x=7.9 y=2.225 z=-2.1 w=0.3 h=4.45 d=0.3 al=gpost
+call lg_box x=7.9 y=2.225 z=2.1 w=0.3 h=4.45 d=0.3 al=gpost
+call lg_box x=5.1 y=3.375 z=-2.1 w=5.6 h=0.15 d=0.1 al=gpost
+call lg_box x=5.1 y=3.375 z=2.1 w=5.6 h=0.15 d=0.1 al=gpost
+call lg_box x=8.35 y=6.2 z=0 w=0.3 h=2.8 d=4.8 al=gwall
+call lg_box x=5.1 y=5.8 z=-2.3 w=6.2 h=0.1 d=0.08 al=gpost
+call lg_box x=2.1 y=5.325 z=-2.3 w=0.08 h=1.05 d=0.08 al=gpost
+call lg_box x=4 y=5.325 z=-2.3 w=0.08 h=1.05 d=0.08 al=gpost
+call lg_box x=6 y=5.325 z=-2.3 w=0.08 h=1.05 d=0.08 al=gpost
+call lg_box x=8.1 y=5.325 z=-2.3 w=0.08 h=1.05 d=0.08 al=gpost
+call lg_box x=5.1 y=5.8 z=2.3 w=6.2 h=0.1 d=0.08 al=gpost
+call lg_box x=2.1 y=5.325 z=2.3 w=0.08 h=1.05 d=0.08 al=gpost
+call lg_box x=4 y=5.325 z=2.3 w=0.08 h=1.05 d=0.08 al=gpost
+call lg_box x=6 y=5.325 z=2.3 w=0.08 h=1.05 d=0.08 al=gpost
+call lg_box x=8.1 y=5.325 z=2.3 w=0.08 h=1.05 d=0.08 al=gpost
+call lg_box x=8.1 y=7.65 z=0 w=0.2 h=0.1 d=4.8 al=gpost
+call lg_box x=-7 y=0.5 z=0 w=2.8 h=1 d=2.6 al=conbox
+call lg_box x=-7 y=1.025 z=0 w=3 h=0.05 d=2.8 al=gpost
+call lg_box x=-7.9 y=1.175 z=-0.7 w=0.24 h=0.25 d=0.24 al=kn1
+call lg_box x=-7.9 y=1.085 z=0.7 w=0.24 h=0.07 d=0.24 al=jackp
+call lg_box x=-7.9 y=1.08 z=0 w=0.08 h=0.06 d=1.1 al=ws1
+prop ws1 obj.name=ws1
+prop ws1 beh.hidden=1
+prop ws1 col.mode=none
+call lg_box x=-7.3 y=1.175 z=-0.7 w=0.24 h=0.25 d=0.24 al=kn2
+call lg_box x=-7.3 y=1.085 z=0.7 w=0.24 h=0.07 d=0.24 al=jackp
+call lg_box x=-7.3 y=1.08 z=0 w=0.08 h=0.06 d=1.1 al=ws2
+prop ws2 obj.name=ws2
+prop ws2 beh.hidden=1
+prop ws2 col.mode=none
+call lg_box x=-6.7 y=1.175 z=-0.7 w=0.24 h=0.25 d=0.24 al=kn3
+call lg_box x=-6.7 y=1.085 z=0.7 w=0.24 h=0.07 d=0.24 al=jackp
+call lg_box x=-6.7 y=1.08 z=0 w=0.08 h=0.06 d=1.1 al=ws3
+prop ws3 obj.name=ws3
+prop ws3 beh.hidden=1
+prop ws3 col.mode=none
+call lg_box x=-6.1 y=1.175 z=-0.7 w=0.24 h=0.25 d=0.24 al=kn4
+call lg_box x=-6.1 y=1.085 z=0.7 w=0.24 h=0.07 d=0.24 al=jackp
+call lg_box x=-6.1 y=1.08 z=0 w=0.08 h=0.06 d=1.1 al=ws4
+prop ws4 obj.name=ws4
+prop ws4 beh.hidden=1
+prop ws4 col.mode=none
+call lg_box x=-7 y=1.02 z=1.125 w=2.4 h=0.04 d=0.15 al=rigglow
+prop rigglow obj.name=rigglow
+prop rigglow beh.hidden=1
+prop rigglow col.mode=none
+place Story_Light lm_rig at -7 1.1 y=2.40 yaw=0
+prop lm_rig light.bare=1
+prop lm_rig obj.name=Lamp
+prop lm_rig light.group=rig
+prop lm_rig light.on=0
+place Note_Board rignote at -4.6 -2.6 y=0.05 yaw=200 sit
+pop
+prop kn1 obj.name=kn1
+prop kn1 col.mode=box
+prop kn1 beh.use=Join the red wire
+prop kn1 on.use=show|ws1\nsound||event:/ui/click\nmessage||The red wire goes in. A small lamp wakes somewhere under the console.\norder|Wires|1
+prop kn1 on.wrong=hide|ws1\nhide|ws2\nhide|ws3\nhide|ws4\nsound||event:/raft/door/door_squeal\nmessage||A spark, and all four wires jump out of their jacks. Not in that order. The order is on the board.
+prop kn3 obj.name=kn3
+prop kn3 col.mode=box
+prop kn3 beh.use=Join the yellow wire
+prop kn3 on.use=show|ws3\nsound||event:/ui/click\nmessage||Yellow. Something hums, a long way down the cable.\norder|Wires|2
+prop kn3 on.wrong=hide|ws1\nhide|ws2\nhide|ws3\nhide|ws4\nsound||event:/raft/door/door_squeal\nmessage||A spark, and all four wires jump out of their jacks. Not in that order. The order is on the board.
+prop kn2 obj.name=kn2
+prop kn2 col.mode=box
+prop kn2 beh.use=Join the blue wire
+prop kn2 on.use=show|ws2\nsound||event:/ui/click\nmessage||Blue. The jack warms up under your hand.\norder|Wires|3
+prop kn2 on.wrong=hide|ws1\nhide|ws2\nhide|ws3\nhide|ws4\nsound||event:/raft/door/door_squeal\nmessage||A spark, and all four wires jump out of their jacks. Not in that order. The order is on the board.
+prop kn4 obj.name=kn4
+prop kn4 col.mode=box
+prop kn4 beh.use=Join the green wire
+prop kn4 on.use=show|ws4\nsound||event:/ui/click\nmessage||Green. The last one in.\norder|Wires|4
+prop kn4 on.wrong=hide|ws1\nhide|ws2\nhide|ws3\nhide|ws4\nsound||event:/raft/door/door_squeal\nmessage||A spark, and all four wires jump out of their jacks. Not in that order. The order is on the board.
+prop kn4 on.solved=show|rigglow\nlight|group:rig|on\nsound||event:/exploring/boxes/safe_unlock\nmessage||All four wires are in. The console lights up, and from the gantry high above comes the sound of a cable going tight. The stage lift has power again.
+call lift x=108 z=-26 yaw=0 alias=rigglift upalias=rigglift_up chest=riggerbox tx=101.5 tz=-20.2 items=Rope*2;Feather*3;Bolt*2 title="Rigger's box"
+prop rigglift if.use=signal|order:Wires
+prop rigglift else.use=message||The lift is dead. Its cable runs to the patch board with the four coloured knobs; the board has a note beside it.
+call camera x=115.55 z=-27.6 h=9.9 yaw=270 alias=stagecam
+push at 108 -26 h=3 yaw=0
+call lg_box x=7.55 y=7.16 z=0 w=0.2 h=0.08 d=4.4 al=gpost
+pop
+prop stagecam obj.name=stagecam
+prop stagecam col.mode=box
+prop stagecam beh.move=0,0,3.2
+prop stagecam beh.moveTime=4
+prop stagecam beh.moveMode=loop
+prop stagecam beh.use=Wave at the camera
+prop stagecam if.use=!signal|filmed
+prop stagecam on.use=signal||filmed\nsound||event:/ui/click\nmessage||The camera stops, for the first time in nineteen years, and looks at you. A small red light goes on. You are on tape. Then it goes back to its rail, as if nothing had happened.
+prop stagecam else.use=message||The camera pans over you once more, and finds nothing new.
+push at 108 -26 h=3 yaw=0
+place Loot_Chest pkgchest at 5.2 0 y=4.8 yaw=90 sit
+place Story_Light lm_rigdeck at 5 -1.6 y=6.6 yaw=0
+prop lm_rigdeck light.bare=1
+pop
+loot pkgchest Mystery_Package*1;TradeToken*2
+prop pkgchest note.title=The Mystery Package
+prop pkgchest if.open=signal|filmed
+prop pkgchest else.open=message||The lid does not move. Overhead, the camera sweeps along its rail and a small red light blinks: nobody opens a package on this stage until the camera has seen them.
+call lg_paint al=gdeck c=#7a5a3e
+call lg_paint al=gpost c=#3c4044
+call lg_paint al=gwall c=#5a5f66
+call lg_paint al=conbox c=#4a4d50
+call lg_paint al=jackp c=#1f2226
+call lg_paint al=kn1 c=#c8322b
+call lg_paint al=kn2 c=#2c6fa8
+call lg_paint al=kn3 c=#e0ab2c
+call lg_paint al=kn4 c=#4f9a4a
+call lg_paint al=ws1 c=#c8322b
+call lg_paint al=ws2 c=#2c6fa8
+call lg_paint al=ws3 c=#e0ab2c
+call lg_paint al=ws4 c=#4f9a4a
+call lg_paint al=rigglow c=#ffe9a0 s=glow
+# --- the prop store: an engine, a butler bot, a wall of paintings ----------------------------------------------------------
+clear at -90 -22 r=14 all
+call enginecache x=-93 z=-22 yaw=0 alias=yardengine locker=yardlocker items=Placeable_HonkHorn_3*1;Seed_Strawberry*3;Seed_Watermelon*3;Seed_Mango*2 kx=-84 kz=-15 kr=5 seed=1223 crate=yardfuel free=3
+push at -90 -22 ground yaw=0
+call lg_box x=6.2 y=1.4 z=-7 w=8.4 h=2.8 d=0.3 al=pwall
+call lg_box x=6.2 y=2.875 z=-7 w=8.6 h=0.15 d=0.5 al=pwall2
+call lg_box x=2 y=1.5 z=-7 w=0.3 h=3 d=0.5 al=pwall2
+call lg_box x=10.4 y=1.5 z=-7 w=0.3 h=3 d=0.5 al=pwall2
+place Placeable_Painting_Felicia - at 3.6 -6.68 y=1.55 yaw=0 sit
+place Placeable_Painting_Illayda - at 3.6 -7.32 y=1.55 yaw=180 sit
+place Placeable_Painting_William - at 6.2 -6.68 y=1.55 yaw=0 sit
+place Placeable_Painting_Ellen - at 6.2 -7.32 y=1.55 yaw=180 sit
+place Placeable_Painting_Petter - at 8.8 -6.68 y=1.55 yaw=0 sit
+place Placeable_Painting_Semih - at 8.8 -7.32 y=1.55 yaw=180 sit
+place Note_Board propnote at -6.4 4.2 y=0.05 yaw=160 sit
+pop
+place Creature_ButlerBot yardbot at -81 -17.5 ground yaw=200
+prop yardbot creature.zap=8
+prop yardbot creature.count=1
+prop yardbot creature.respawn=0
+prop yardbot on.defeat=show|paintbox\nmessage||The bot sparks, says "Please mind the paintings" in a very small voice, and stops. Behind it a chest has been standing all the time, under a dust sheet.
+place Loot_ChestSmall paintbox at -79.1 -17.5 ground yaw=200 sit
+loot paintbox Placeable_Painting_Ellen*1;Placeable_Painting_Gabriel*1;Placeable_Painting_Semih*1;TradeToken*2
+prop paintbox note.title=Lost Property: Paintings
+prop paintbox loot.refill=0
+prop paintbox obj.name=paintbox
+prop paintbox beh.hidden=1
+call lg_paint al=pwall c=#b9a98a
+call lg_paint al=pwall2 c=#5c4a38
 note landsign The Final Square | THE FINAL SQUARE\n\nStraight on to GO.\nStart there. Everybody does.\n\nThe trading post is on the right, under the striped roof. It takes trade tokens, and thinks badly of nobody.
 note gorules House Rules | HOUSE RULES\n\n1. NINE GARDENS lie round the board. Every gate has a stone in front of it with three holes. Set the piece that belongs there.\n2. Read the board beside the stone, if you don't remember. Nobody will think the less of you.\n3. When all nine stand where they ought to stand, the house opens.\n4. LOST a piece? The tin under the arch.\n5. Nobody is out.\n\n(Rule 5 is written in another ink. It is a lot newer.)
 note gn1 A Note in the Grass | Islands: ONE.\n\nI built it in a spring. She was seven. The first day she found the sliding snake before she found the stairs, and went down it eleven times.\n\nB. Q.
@@ -4669,6 +4818,8 @@ note cue5 Prompt Book, page 5 | OTTOLINE:\nSeven people in a boat. They were wet
 note cue6 Prompt Book, page 6 | OTTOLINE:\nBut he was still there, you see. Every day for nine days he told them so, in the only way he had. Five, and then a rest.
 note cue7 Prompt Book, the last page | OTTOLINE:\nAnd he counted. Ninety-seven. Ninety-eight. Ninety-nine.\n\n(Here there is nothing written. Pull NO rope. Stand still, by the book, for ten seconds. Let it be quiet.)
 note letter A Letter for the Table | Dear player,\n\nthe tea is for you. The other cup isn't mine. It was here when I came in, and it is still warm.\n\nYou have walked over ten islands to find out something that I could have said in one sentence. Here it is. I had a son, and he was brave, and I miss him.\n\nIt took me nineteen years and a whole sea to get it down on paper, and now that it stands there it isn't even long.\n\nThe game is yours now. You have passed every square, so there's nothing left but to begin. Take what is in the chest. And look at the chess table before you go. I looked at it this morning, and it was still her move.\n\nI don't think that it is any longer.\n\nBarnaby Quill\n\nP. S. Wren says that two more boards are being laid. I have not been told where. I think that it is my turn to be it.
+note rignote The Rigging Yard | BACKSTAGE. RIGGING YARD.\n\nThe gantry holds the camera and whatever was delivered for the show and not collected. It is reached by the lift, and the lift is on the patch board.\n\nPATCH BOARD. Four wires, in the order of the running sheet:\nRED. YELLOW. BLUE. GREEN.\n\nAny other order and they all come out again.\n\nO.
+note propnote The Prop Store | LOST PROPERTY. PROP STORE.\n\nThe paintings on the wall are the ones that were never picked up. Those that were are in the dust-sheet chest. The usher bot is looking after them and takes its duty very seriously.\n\nThe engine ran the old lights. For a horn, some seed, and a good key, start it: it takes a gas tank, and the tank is somewhere in the yard, in a crate.\n\nO.
 prop lm_board obj.name=Lamp
 prop lm_board_b obj.name=Lamp
 prop lm_board light.group=board
@@ -4717,6 +4868,9 @@ prop lm_moonaway light.on=0
 prop lm_prompt obj.name=Lamp
 prop lm_prompt light.group=prompt
 prop lm_prompt light.on=0
+prop lm_rigdeck obj.name=Lamp
+prop lm_rigdeck light.group=rigdeck
+prop lm_rigdeck light.on=1
 prop lm_stage obj.name=Lamp
 prop lm_stage light.group=stage
 prop lm_stage light.on=0
@@ -5074,6 +5228,23 @@ quest3 done=Ottoline says that they were always better in the second half.
 quest3 reward=Leather*4;TradeToken*1
 clear at -60 -104 r=1
 call nest x=-60 z=-104 al=fnest items=Feather*4;TradeToken*1 msg="A nest of old tickets and one yellow thread. All of the tickets say: ADMIT ONE. Somebody has written MORE on one of them."
+quest4 title=The Rigging Yard
+quest4 intro=Behind the stage there is a yard with a lift that has not gone up in nineteen years, and a camera that has not stopped turning.
+step4 read|The Rigging Yard|1|Read the board beside the patch board in the yard behind the theatre stage, on the side away from the generator
+step4 signal|order:Wires|1|Join the four wires on the patch board in the order the board gives
+step4 signal|filmed|1|Ride the lift up to the gantry and wave at the camera on its rail (use it)
+step4 open|The Mystery Package|1|Open the chest on the gantry. Nobody has collected what is in it
+quest4 done=It was addressed to nobody at all, in a hand that looks very like yours. Ottoline says that she will not ask.
+quest4 reward=TradeToken*2;Rope*3
+quest5 title=The Prop Store
+quest5 intro=Out on the open ground beside the orchard lies the prop store, with a wall of paintings nobody collected, and an engine.
+step5 read|The Prop Store|1|Read the board in the yard with the old engine and the wall of paintings, near the orchard
+step5 signal|engine|1|Find the fuel crate in the yard, and start the engine with its gas tank
+step5 open|Engine room locker|1|Open the locker that the engine shakes open
+step5 kill|Butler bot|1|Stop the butler bot that guards the paintings
+step5 open|Lost Property: Paintings|1|Open the chest that was under the dust sheet
+quest5 done=The horn is a real horn. The paintings are, on the whole, quite good. Nobody has ever come for them.
+quest5 reward=TradeToken*3;Rope*3
 # hanging rocks
 clear at 34.6 138.6 r=1.2 all only=^CaravanIsland_SmallRock_2\b
 clear at 29.4 142.0 r=1.2 all only=^CaravanIsland_SmallRock_2\b

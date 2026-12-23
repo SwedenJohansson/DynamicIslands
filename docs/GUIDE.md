@@ -5709,7 +5709,7 @@ computer of five small tests (any three open the way: one player can do them all
 polar bear roams Yesterday's Winter - keep away from her. Two optional hard caves are best done by two players: the Wintering Cage
 under the Tin Moon Fair's second mesa (a huge hyena who calls her pack at half health) and the Kiln in the foot of
 Wren's Move's volcano (a huge boar); each guards a chest of titanium, parts and a hat. All of Raft's story blueprints are in the islands' chests
-and rewards. The last note of the story comes from Wren herself. The library shows it first, as **RECOMMENDED**.
+and rewards. Side quests on eight islands send you under water for giant clams, behind vines, up to the harbour light, into a powder shed with a plunger, round the rigging yard and the prop store, to a radio with a lost code and down the jetty for Marit; each one keeps its step when you leave and come back. The last note of the story comes from Wren herself. The library shows it first, as **RECOMMENDED**.
 
 | Island | Receiver | What it is |
 |---|---|---|

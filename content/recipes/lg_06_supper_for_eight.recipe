@@ -14,7 +14,7 @@ include lib_sea
 new
 gen Trees=0.8 Bushes=1 Rocks=0.5 Harvest=0.8 BeachThings=0.6
 gen Seed=5606 Radius=92 Height=4 Roughness=0.3 Peaks=0 Shape=0 Style=3 PeakShape=0.2 Cliffs=0.2 BeachWidth=0.4
-gen Water=0.4 SeaRocks=0.6 SeaFinds=0.7 Sunken=0.6 Hostiles=0 Friendly=0 SeaLife=0.2
+gen Water=0.4 SeaRocks=0.6 SeaFinds=0.7 Sunken=0.6 Hostiles=0 Friendly=0 SeaLife=2
 generate
 # --- the middle, the lake in the north ----------------------------------------------------------------------------------------
 brush flatten at 0 0 r=72 s=20 frames=600 h=3
@@ -34,6 +34,8 @@ brush flatten at 0 0 r=34 s=20 frames=600 h=6
 brush flatten at 0 0 r=26 s=20 frames=600 h=9
 brush flatten at -48 40 r=11 s=20 frames=500 h=13
 brush flatten at -48 41 r=8 s=20 frames=500 h=18
+# (12-23: a pocket under the claim's south edge, by the old zipline base, had no way out)
+brush smooth at -44.5 33.5 r=4 s=5 frames=60
 # (12-20: the claim hill's edges stood in sharp spikes)
 brush smooth at -40.0 40.5 r=4 s=5 frames=40
 brush smooth at -41.5 45.2 r=4 s=5 frames=40
@@ -1143,6 +1145,10 @@ call lg_box x=-12.7 y=0.61 z=5.28 w=0.1 h=1.06 d=0.1 al=oak
 call lg_box x=-10.533 y=0.61 z=5.28 w=0.1 h=1.06 d=0.1 al=oak
 call lg_box x=-8.367 y=0.61 z=5.28 w=0.1 h=1.06 d=0.1 al=oak
 call lg_box x=-6.2 y=0.61 z=5.28 w=0.1 h=1.06 d=0.1 al=oak
+call lg_box x=-12.78 y=0.6 z=4.24 w=0.08 h=0.08 d=2.16 al=oak
+call lg_box x=-12.78 y=1.1 z=4.24 w=0.08 h=0.08 d=2.16 al=oak
+call lg_box x=-12.78 y=0.61 z=3.2 w=0.1 h=1.06 d=0.1 al=oak
+call lg_box x=-12.78 y=0.61 z=5.28 w=0.1 h=1.06 d=0.1 al=oak
 call lg_box x=-10.45 y=-4.4 z=9.4 w=6.9 h=0.2 d=8.4 al=stone
 call lg_box x=-13.225 y=-4.4 z=4.2 w=1.35 h=0.2 d=2 al=stone
 call lg_box x=-14 y=-2.4 z=10 w=0.2 h=4.6 d=14 al=cellarwall
@@ -1562,7 +1568,7 @@ prop supperdark atmo.fogAmount=0.96
 prop supperdark atmo.light=#101420
 prop supperdark atmo.lightAmount=0.9
 prop clock if.use=signal|down\n!signal|eight\n!signal|striking
-prop clock on.use=signal||striking\nmessage||The clock takes a breath, and strikes.\nsound||event:/exploring/obstacles/bicyclebell\nwait|1.2\nsound||event:/exploring/obstacles/bicyclebell\nhide|Hedda Marsh\nhide|Hedda Thinking\nhide|Gus Harrow\nhide|Alphonse Bisque\nhide|Ione Fairweather\nhide|Pim Dray\nhide|Posy Dray\nhide|The Great Marvello\nshow|Posy at Supper\nshow|Hedda at Supper\nshow|Gus at Supper\nshow|Ione at Supper\nshow|Alphonse at Supper\nshow|Marvello at Supper\nshow|Pim at Supper\nwait|1.2\nsound||event:/exploring/obstacles/bicyclebell\nmessage||Three. Four. Chairs scrape in the dining room. They have all sat down.\nwait|1.2\nsound||event:/exploring/obstacles/bicyclebell\nwait|1.2\nsound||event:/exploring/obstacles/bicyclebell\nwait|1.2\nsound||event:/exploring/obstacles/bicyclebell\nwait|1.2\nsound||event:/exploring/obstacles/bicyclebell\nwait|1.2\nsound||event:/exploring/obstacles/bicyclebell\nwait|1.2\nlight|group:manor|off\nhide|winlit\nshow|supperdark\nsound||event:/raft/door/door_squeal|0.8|once|near\nmessage||EIGHT. Every light in the house goes out.\nwait|3\nsound||event:/char/lowbreath|0.7|once|near\nwait|2.5\nhide|soup8\nshow|bird8\nopen|bookdoor\nsound||event:/exploring/utopia/wood_putdown|0.8|once|near\nshow|guestbox\nshow|soupnote\nwait|2.5\nlight|group:manor|on\nshow|winlit\nhide|supperdark\nsignal||eight\nmessage||The lights come back. THE EIGHTH CHAIR IS EMPTY, AND SO IS ITS BOWL. On the table beside it somebody has drawn a bird in chalk. In the library, something has swung open.
+prop clock on.use=signal||striking\nmessage||The clock takes a breath, and strikes.\nsound||event:/exploring/obstacles/bicyclebell\nwait|1.2\nsound||event:/exploring/obstacles/bicyclebell\nhide|Hedda Marsh\nhide|Hedda Thinking\nhide|Gus Harrow\nhide|Alphonse Bisque\nhide|Ione Fairweather\nhide|Pim Dray\nhide|Posy Dray\nhide|The Great Marvello\nshow|Posy at Supper\nshow|Hedda at Supper\nshow|Gus at Supper\nshow|Ione at Supper\nshow|Alphonse at Supper\nshow|Marvello at Supper\nshow|Pim at Supper\nwait|1.2\nsound||event:/exploring/obstacles/bicyclebell\nmessage||Three. Four. Chairs scrape in the dining room. They have all sat down.\nwait|1.2\nsound||event:/exploring/obstacles/bicyclebell\nwait|1.2\nsound||event:/exploring/obstacles/bicyclebell\nwait|1.2\nsound||event:/exploring/obstacles/bicyclebell\nwait|1.2\nsound||event:/exploring/obstacles/bicyclebell\nwait|1.2\nsound||event:/exploring/obstacles/bicyclebell\nwait|1.2\nlight|group:manor|off\nhide|winlit\nshow|supperdark\nsound||event:/raft/door/door_squeal\nmessage||EIGHT. Every light in the house goes out.\nwait|3\nsound||event:/char/lowbreath\nwait|2.5\nhide|soup8\nshow|bird8\nopen|bookdoor\nsound||event:/exploring/utopia/wood_putdown\nshow|guestbox\nshow|soupnote\nwait|2.5\nlight|group:manor|on\nshow|winlit\nhide|supperdark\nsignal||eight\nmessage||The lights come back. THE EIGHTH CHAIR IS EMPTY, AND SO IS ITS BOWL. On the table beside it somebody has drawn a bird in chalk. In the library, something has swung open.
 prop clock else.use=message||It is wound and ready, and it will strike when supper is on the table. After that it has nothing more to say.
 # --- the kitchen, and the shelves by the cellar stair ----------------------------------------------------------------------
 place TangaroaKitchen_StoveOven - at 9.4 6.7 y=0.1 yaw=180
@@ -2197,8 +2203,8 @@ place Pickup_Landmark_Tree_Mango - at 38 -50 ground yaw=140 sit
 place Pickup_Landmark_Tree_Mango - at 30 -45.5 ground yaw=210 sit
 place Pickup_Landmark_Tree_Mango - at 38.5 -45.5 ground yaw=280 sit
 place Pickup_Landmark_Tree_Mango - at 34 -41.5 ground yaw=350 sit
-place Placeable_BeeHive - at 32.4 -47.6 ground yaw=180 sit
-place Placeable_BeeHive - at 35.6 -47.8 ground yaw=180 sit
+place Placeable_Flower_Rose - at 32.4 -47.6 ground yaw=0 sit
+place Placeable_Flower_Rose - at 35.6 -47.8 ground yaw=90 sit
 call hw_note x=34 z=-44.6 yaw=180 al=beenote
 place Loot_ChestSmall beechest at 36.4 -43.8 ground yaw=200 sit
 loot beechest Jar_Bee*4;Jar_Honey*1
@@ -2215,12 +2221,12 @@ prop strongbox note.title=Mr. Harrow's Strongbox
 prop strongbox loot.refill=0
 call hw_note x=-46 z=42 yaw=200 al=claimnote
 place Story_Light lm_claim at -44.6 41.6 ground yaw=0
-place ZiplinePath_Landmark harrowline at -44.4 37 h=21
-zipfrom harrowline -44.4 37 ground
+place ZiplinePath_Landmark harrowline at -46.6 38.8 h=21
+zipfrom harrowline -46.6 38.8 ground
 zipto harrowline -30 -12
 prop harrowline obj.name=harrowline
 prop harrowline zip.slack=-0.692
-place Loot_ChestSmall lend6 at -46.8 37.8 ground yaw=200 sit
+place Loot_ChestSmall lend6 at -48.6 37.4 ground yaw=200 sit
 loot lend6 ZiplineTool*1
 prop lend6 note.title=Hooks for a Line
 prop lend6 loot.refill=1
@@ -2391,7 +2397,7 @@ note rosebook The Rose Garden | Planted by seven people who do not garden.\n\nOn
 note stallsign Dray and Dray | WE SWAP.\n\nOne PINEAPPLE for two MANGOES.\nEight PLASTIC for six SCRAP.\nFour FEATHERS for two WOOL.\nOne METAL INGOT for two COPPER.\n\nThe crates stand in that order. Three goes at each. We had a third caravan, but it went out for fish. It is still out there, off the landing beach, a little to the right.
 note goatnote Goats | They are not lost. They know exactly where they are. They are in the trees on the far side of the barn, and they are ignoring me.\n\nHold a RAW POTATO in your hand, stand close, and wait for one to eat it. Then it will follow you anywhere.\n\nWalk it in through the gap in the fence. ONE is enough, the others come in by themselves when they see that they are missing something.\n\nA.B.
 note tombnote For the Victims | I killed every one of them, so I thought that the least I could do was a stone.\n\nIt is very peaceful. They never complain. The colonel's has been pushed over twice, by a reader, I believe.\n\nThere is one stone left. H.M.
-note beenote The Bees | These two hives are the Doctor's, and every bee has a name. Please do not take their honey, they counted it.\n\nThere are some jars in the tin for anyone who wants to start a hive of their own. Give them flowers and something to look at.\n\nThe wild ones live back in the woods round the theatre. They have no names and no manners.
+note beenote The Bees | The Doctor kept two hives here, by the roses, and every bee had a name. The hives went over the side in the big blow, and the bees with them.\n\nThere are some jars in the tin for anyone who wants to start a hive of their own. Give them flowers and something to look at.\n\nThe wild ones live back in the woods round the theatre. They have no names and no manners.
 note claimnote Harrow's Claim | There is nothing in this hill. I have dug all of it. I like the view.\n\nBut somebody has buried something down on the shore below here, on the glasshouse side, and something else out past the barn. I heard them both with the machine.\n\nI left them where they were. A man should have something to look forward to.
 note rota Who Has the Boat | Monday: Pim. Tuesday: Posy. Wednesday: Pim.\nThursday: Posy. Friday: Pim. Saturday: Posy.\nSunday: the boat has a rest.\n\nThe first boat is at the bottom of the lake. We both had it that day.\n\n(In another hand, small and neat, in chalk: Borrowed the second one for an hour. Put it back drier than I found it.)
 note paintnote Field Notes | Sedge. Birch. Birch. Goat.\n\nA light on the other side of the water, two nights running. A small tent. Nobody has been told.\n\nWhoever it is has put a ring of stones round the wild orchid, so that nobody will step on it.\n\nI decided not to tell anybody.
@@ -2581,6 +2587,16 @@ quest3 intro=The room at the end of the upstairs corridor is made up every year.
 step3 bring|Wool@The Blanket Box|4|Put four wool in the empty box beside the bed in the last room upstairs. The caravans swap wool for feathers, and the llamas have plenty
 quest3 done=The bed looks slept in already.
 quest3 reward=Leather*3;Feather*4
+# --- giant clams (1223c): clams on the lake bed; the cook's landing crate on the jetty ---
+place Loot_ChestSmall clambox at 20.6 49.3 y=1.25 yaw=180
+prop clambox note.title=The Cook's Landing Crate
+prop clambox loot.refill=0
+scatter Pickup_Landmark_GiantClam 3 at 3 56 r=9 wet deep=4 seed=6641 free=2.5
+quest4 title=Chowder for Eight
+quest4 intro=Alphonse Bisque has a recipe for chowder that needs giant clams, and a crate on the jetty where the lake is supposed to deliver them. The lake has not been told.
+step4 bring|Placeable_GiantClam@The Cook's Landing Crate|2|Put two giant clams in the small crate on the jetty, by the stool of the one who fishes. The clams lie on the lake bed: wade out from the shore by the boathouse and dive for them. Take any two of the three
+quest4 done=Chowder, eight bowls, and a ninth in case. Nobody is told what the ninth is for.
+quest4 reward=Cooked_Salmon*2;Glass*2
 # hanging rocks
 clear at -61.9 41.9 r=1.2 all only=^SmallRock_01\b
 clear at -41.8 47.5 r=1.2 all only=^SmallRock_01\b
@@ -2597,5 +2613,5 @@ clear at 9.5 34.7 r=1.2 all only=^TreeLog_02\b
 clear at -63.6 34.2 r=1.2 all only=^Log\b
 clear at 23.2 8.8 r=1.2 all only=^Log\b
 # zipline paths
-clear from -43.4 33.6 to -31.0 -8.6 r=0.6 all body only=Tree(?!Log|_Stump)
+clear from -45.5 35.5 to -31.1 -8.7 r=0.6 all body only=Tree(?!Log|_Stump)
 save Supper for Eight

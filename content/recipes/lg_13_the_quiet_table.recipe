@@ -13,7 +13,7 @@ include lib_sunken
 new
 gen Trees=0 Bushes=0.6 Rocks=0.3 Harvest=0.4 BeachThings=0.6
 gen Seed=1313 Radius=96 Height=6 Roughness=0.25 Peaks=0 Shape=0 Style=3 PeakShape=0.3 Cliffs=0.1 BeachWidth=0.7
-gen Water=0.3 SeaRocks=0.5 SeaFinds=0.6 Sunken=0.5 Hostiles=0 Friendly=0 SeaLife=0.6
+gen Water=0.3 SeaRocks=0.5 SeaFinds=0.6 Sunken=0.5 Hostiles=0 Friendly=0 SeaLife=4
 generate
 # --- the meadow, the beach
 brush flatten at 0 0 r=80 s=20 frames=900 h=5.5
@@ -2118,7 +2118,7 @@ place Loot_Crate rc2 at -48.39 -25.85 ground yaw=15 sit
 loot rc2 Raw_Potato*3;Raw_Beet*3;Berries_Red*4 pick=3
 prop rc2 note.title=Crate of food
 place Loot_Crate rc3 at -47.96 18.81 ground yaw=60 sit
-loot rc3 Battery*1;Hinge*2;Bolt*2;HealingSalve*2;Arrow_Metal*8;CircuitBoard*1 pick=3
+loot rc3 Battery*1;Hinge*2;Bolt*2;HealingSalve*2;Arrow_Metal*8 pick=3
 prop rc3 note.title=Crate of tools
 place Loot_Crate rc4 at 6.4 54.4 ground yaw=100 sit
 loot rc4 Plank*6;Rope*4;Nail*6;Scrap*4;Plastic*6;Glass*2 pick=3
@@ -2127,7 +2127,7 @@ place Loot_Crate rc5 at 37.4 39.63 ground yaw=20 sit
 loot rc5 Raw_Potato*3;Raw_Beet*3;Berries_Red*4 pick=3
 prop rc5 note.title=Crate of food
 place Loot_Crate rc6 at 51.48 7.95 ground yaw=80 sit
-loot rc6 Battery*1;Hinge*2;Bolt*2;HealingSalve*2;Arrow_Metal*8;CircuitBoard*1 pick=3
+loot rc6 Battery*1;Hinge*2;Bolt*2;HealingSalve*2;Arrow_Metal*8 pick=3
 prop rc6 note.title=Crate of tools
 place Loot_Crate rc7 at 64.6 -57.4 ground yaw=160 sit
 loot rc7 Plank*6;Rope*4;Nail*6;Scrap*4;Plastic*6;Glass*2 pick=3

@@ -145,6 +145,38 @@ expect story lgpiece13 0
 wait 1
 expect done quest=2
 use place fourteen
+# quest 3: Marit was talked to at the guest round; walk her up from the jetty a few steps at a time (she walks 1.4 m/s and waits beyond 12 m)
+expect step 2 quest=3
+walk 0 -73.5 to 0 -69
+wait 6
+walk 0 -69 to 0 -62
+wait 6
+walk 0 -62 to 0 -54
+wait 6
+walk 0 -54 to 0 -47
+wait 6
+walk 0 -47 to 0 -40
+wait 6
+walk 0 -40 to 0 -33
+wait 6
+walk 0 -33 to 0 -26
+wait 6
+walk 0 -26 to 0 -18
+wait 6
+walk 0 -18 to 0 -11
+wait 6
+walk 0 -11 to 0 -5
+wait 6
+walk 0 -5 to 5 -7
+wait 6
+walk 5 -7 to 9 -9
+wait 6
+walk 9 -9 to 14 -13.6
+wait 6
+walk 14 -13.6 to 18 -13.6 h=6.8
+wait 6
+wait 4
+expect done quest=3
 # the rest of the island
 walk 10 12 to 14 14 to 21 14 to 24.5 14 to 26 14 h=8.8
 open Tools, with your name on the lid

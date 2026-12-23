@@ -14,7 +14,7 @@ include lib_sunken
 new
 gen Trees=0.34 Bushes=0.5 Rocks=0.5 Harvest=0.25 BeachThings=0.4
 gen Seed=9909 Radius=152 Height=5 Roughness=0.3 Peaks=0 Shape=0 Style=2 PeakShape=0.2 Cliffs=0.3 BeachWidth=0.5
-gen Water=0.3 SeaRocks=0.6 SeaFinds=0.7 Sunken=0.6 Hostiles=0 Friendly=0 SeaLife=0.4
+gen Water=0.3 SeaRocks=0.6 SeaFinds=0.7 Sunken=0.6 Hostiles=0 Friendly=0 SeaLife=3
 generate
 # --- the plain
 brush flatten at 0 10 r=80 s=20 frames=500 h=3
@@ -2075,7 +2075,7 @@ prop ione obj.name=Dr. Ione Fairweather
 prop ione islander.character=Tala
 prop ione islander.pose=stand
 prop ione talk.text=Don't sit there. That is the sea. I have put a label on it, look.\n---\nDr. Ione Fairweather, botany. I write down what things are. It is a habit that you get, when one thing turned out not to be what you called it. I called it an engine noise, you see.\n---\nI was two decks up with my seedlings. Everybody in the front half said: what a strange noise the engine makes. It knocked for nine days. And then I came here to look at algae, nineteen years later, and the engine noise was still going.\n---\nThere is a garden down there. Five shells, as large as washtubs, and they all went dark. They take the light from each other, I think. I don't swim. That is, I did.\n---\nCarry the light from the lantern to the first shell, and it will show you to the next. There is a bell of air at each of them. And the last one shines on the thing that I have not written a label for.\n> What lives in there?\n> What is the thing?\n> Can I have a label?
-prop ione on.choice1=message||"One angler fish. It does not like being looked at with a lamp, and it likes the far side. It has Gus's hat."
+prop ione on.choice1=message||"One angler fish. It does not like being looked at with a lamp - Gus's old spotlight is on the shelf, and it likes the far side. It has Gus's hat."
 prop ione on.choice2=message||"Half a ship. The other half of ours. The doors were already shut."
 prop ione on.choice3=message||She writes for a while, and gives you a strip of paper. It says: STILL HERE.
 place Story_Islander ione2 at 8.6 53.2 ground yaw=200
@@ -2738,7 +2738,7 @@ prop turbbox loot.refill=0
 loot extrbox Blueprint_BiofuelExtractorAdvanced*1;HealingSalve_Good*2;Hat_Diving*1
 prop extrbox note.title=LABEL: FOR WHOEVER GOES DOWN
 prop extrbox loot.refill=0
-loot grillbox Blueprint_ElectricGrill*1;Placeable_Recipe_Sushi*1;Cooked_Salmon*2
+loot grillbox Blueprint_ElectricGrill*1;Placeable_Recipe_Sushi*1;Placeable_TrophyBoard_Small*1;Cooked_Salmon*2
 prop grillbox note.title=The cook's chest
 prop grillbox loot.refill=0
 loot battbox Blueprint_BatteryAdvanced*1;Battery*2;CopperIngot*3
@@ -2828,6 +2828,131 @@ prop snd4 sound.event=event:/raft/radio/cassette/cassette01
 prop snd4 sound.volume=0.5
 prop snd4 zone.radius=14
 # --- notes -----------------------------------------------------------------------------------------------------------------
+# --- the spotlight on the north shelf: dazzles the angler fish so that she can be hurt -------------------------------------
+push at 9 51.5 ground yaw=0
+call lg_box x=0 y=0.95 z=0 w=0.18 h=1.9 d=0.18 al=spostc
+call lg_box x=0 y=0.08 z=0 w=0.9 h=0.16 d=0.9 al=spostc
+place RT_Spotlight spotlight at 0 0 y=1.95 yaw=0 sit scale=3
+place Story_Light lm_spot at 0 -0.9 y=2 yaw=0
+prop lm_spot light.bare=1
+pop
+prop lm_spot obj.name=Lamp
+prop lm_spot light.group=spot
+prop lm_spot light.on=0
+prop spotlight obj.name=spotlight
+prop spotlight col.mode=box
+prop spotlight beh.use=Switch on the spotlight
+prop spotlight if.use=!signal|dazzle
+prop spotlight on.use=signal||dazzle\nlight|group:spot|on\nsound||event:/raft/radar/lever\nmessage||The old spotlight coughs, and blazes down on the black water. Far out, on the side of the ship that is away from the tent, something very large turns away from it and thrashes. Whatever she was hiding behind has gone.
+prop spotlight else.use=message||The lamp burns. Far down in the water somebody is angry about it.
+prop hatfish obj.name=hatfish
+prop hatfish creature.count=1
+prop hatfish creature.respawn=0
+prop hatfish creature.size=1.5
+prop hatfish creature.health=8
+prop hatfish creature.damage=1
+prop hatfish boss.phase=0.5
+prop hatfish boss.summon=2
+prop hatfish boss.summonKind=Creature_AnglerFish
+prop hatfish boss.shieldIf=!signal|dazzle
+prop hatfish on.defeat=message||She lets go. Something brown and sodden floats up past you and spins slowly in the dark: Gus Harrow's hat, or what the fish has left of it.
+place Creature_PufferFish puffers1 at -6.5 33 h=-5
+place Creature_PufferFish puffers2 at 2 19 h=-6
+prop puffers1 obj.name=puffers1
+prop puffers1 creature.count=2
+prop puffers1 creature.size=1.1
+prop puffers1 creature.health=2
+prop puffers2 obj.name=puffers2
+prop puffers2 creature.count=2
+prop puffers2 creature.size=1.1
+prop puffers2 creature.health=2
+# --- the powder shed on the flat: a crane with a net of blast barrels, a rubble wall, a plunger ----------------------------
+clear at -52 -16 r=15 all
+push at -52 -16 ground yaw=0
+call lg_box x=0 y=1.6 z=-5.8 w=6.4 h=3.2 d=0.4 al=stonew
+call lg_box x=-3 y=1.6 z=-3.75 w=0.4 h=3.2 d=4.5 al=stonew
+call lg_box x=3 y=1.6 z=-3.75 w=0.4 h=3.2 d=4.5 al=stonew
+call lg_box x=0 y=3.35 z=-3.75 w=7 h=0.3 d=5.1 al=stonew
+call lg_box x=-1.85 y=0.545 z=-1.575 w=2 h=1.09 d=0.75 al=rubble
+call lg_box x=0.05 y=0.545 z=-1.45 w=2 h=1.09 d=0.5 al=rubble2
+call lg_box x=1.95 y=0.545 z=-1.575 w=2 h=1.09 d=0.75 al=rubble
+call lg_box x=-1.8 y=1.595 z=-1.45 w=1.9 h=1.09 d=0.5 al=rubble2
+call lg_box x=0.1 y=1.595 z=-1.575 w=1.9 h=1.09 d=0.75 al=rubble
+call lg_box x=2 y=1.595 z=-1.45 w=1.9 h=1.09 d=0.5 al=rubble2
+call lg_box x=-1.85 y=2.65 z=-1.575 w=2 h=1.1 d=0.75 al=rubble
+call lg_box x=0.05 y=2.65 z=-1.45 w=2 h=1.1 d=0.5 al=rubble2
+call lg_box x=1.95 y=2.65 z=-1.575 w=2 h=1.1 d=0.75 al=rubble
+call lg_box x=-1.9 y=0.25 z=-0.4 w=0.9 h=0.5 d=0.8 al=rubble
+call lg_box x=0.6 y=0.35 z=-0.7 w=1.1 h=0.7 d=0.9 al=rubble2
+call lg_box x=2.3 y=0.225 z=-0.3 w=0.7 h=0.45 d=0.7 al=rubble
+call lg_box x=-0.5 y=0.175 z=0.1 w=0.6 h=0.35 d=0.5 al=rubble2
+call lg_box x=1.6 y=0.15 z=0.3 w=0.5 h=0.3 d=0.5 al=rubble
+prop rubble obj.name=rubwall
+prop rubble2 obj.name=rubwall
+place Loot_Chest powderbox at 0 -4.7 y=0.05 yaw=0 sit
+place Story_Light lm_powder at 0 -3.8 y=2.8 yaw=0
+prop lm_powder light.bare=1
+call lg_box x=-7.4 y=4.3 z=1.2 w=0.4 h=8.6 d=0.6 al=cranemast
+call lg_box x=-4.3 y=8.4 z=1.2 w=6.6 h=0.4 d=0.5 al=cranemast
+call lg_box x=-7.4 y=0.2 z=1.2 w=0.2 h=0.4 d=1 al=cranemast
+call lg_box x=-4.85 y=4.1 z=1.2 w=0.14 h=8.2 d=0.14 al=cranepole
+call lg_box x=-1.15 y=4.1 z=1.2 w=0.14 h=8.2 d=0.14 al=cranepole
+call lg_box x=-3 y=7.8 z=1.2 w=3.7 h=0.2 d=0.2 al=cranepole
+call lg_box x=-3 y=4.3 z=1.2 w=3.4 h=0.2 d=2.4 al=cargoplat
+call lg_box x=-4.775 y=4.3 z=1.2 w=0.15 h=0.4 d=0.4 al=cargoplat
+call lg_box x=-1.225 y=4.3 z=1.2 w=0.15 h=0.4 d=0.4 al=cargoplat
+place VP_ExplosiveBarrel_Pile blastA at -3 1.2 y=4.45 yaw=10 sit scale=.7
+prop cargoplat obj.name=cargo
+prop cargoplat beh.move=0,-4.15,0
+prop cargoplat beh.moveTime=6
+prop cargoplat beh.moveMode=switch
+prop blastA obj.name=blastA
+prop blastA beh.move=0,-4.15,0
+prop blastA beh.moveTime=6
+prop blastA beh.moveMode=switch
+prop blastA beh.use=Light the fuse
+prop blastA if.use=signal|craned
+prop blastA on.use=signal||pbA\nsound||event:/ui/click\nmessage||The fuse spits and creeps. Wires run from this pile to the plunger behind the low wall.
+prop blastA else.use=message||The net hangs far above your head, out of reach. The crane's lever is on the post beside its mast.
+place VP_ExplosiveBarrel_Pile blastB at 3.2 1.4 y=0.05 yaw=200 sit scale=.7
+prop blastB obj.name=blastB
+prop blastB beh.use=Light the fuse
+prop blastB on.use=signal||pbB\nsound||event:/ui/click\nmessage||The fuse spits and creeps. Wires run from this pile to the plunger behind the low wall.
+call lg_box x=-6 y=0.55 z=3.4 w=0.2 h=1.1 d=0.2 al=leverp
+call lg_box x=-6 y=1.175 z=3.4 w=1 h=0.15 d=0.4 al=leverp
+call lg_box x=-6 y=1.55 z=3.45 w=.14 h=.7 d=.14 al=cranelever tilt=-20
+prop cranelever obj.name=cranelever
+prop cranelever col.mode=box
+prop cranelever beh.use=Pull the crane lever
+prop cranelever if.use=!signal|craned
+prop cranelever on.use=signal||craned\nswitch|cargo\nswitch|blastA\nsound||event:/exploring/elevator/elevator_button\nmessage||The winch groans and the net of barrels comes slowly down the poles. Bump. It stands on the ground.
+prop cranelever else.use=message||The net is down already. The lever has nothing more to give.
+call lg_box x=7 y=0.45 z=2.85 w=2.6 h=0.9 d=0.5 al=sandb
+call lg_box x=7 y=0.275 z=4.7 w=0.6 h=0.55 d=0.6 al=plunb
+call lg_box x=7 y=0.775 z=4.7 w=0.06 h=0.45 d=0.06 al=plunh
+call lg_box x=7 y=1.05 z=4.7 w=0.4 h=0.1 d=0.1 al=plunh
+prop plunh obj.name=plunger
+prop plunh col.mode=box
+prop plunh beh.use=Push the plunger
+prop plunh if.use=signal|pbA\nsignal|pbB\n!signal|blasted
+prop plunh on.use=signal||blasted\nsound||event:/exploring/temperence/ravine_collapse\ncollapse|rubwall|2\nhide|blastA\nhide|blastB\nmessage||The plunger goes down. Both piles go up with a noise like a door the size of a hill - and when the dust comes down, the rubble over the shed door is a heap of loose stone, and the door is open.
+prop plunh else.use=message||Click. Nothing. The plunger is wired to both piles of barrels in front of the shed, and each needs its fuse lit first. (Or it has already done its work.)
+place Note_Board powdernote at -4.4 -1.2 y=0.05 yaw=200 sit
+pop
+call lg_paint al=spostc c=#3c4044
+call lg_paint al=rubble c=#8c8174
+call lg_paint al=rubble2 c=#6e655a
+call lg_paint al=stonew c=#a89c88
+call lg_paint al=cranemast c=#d9a62a
+call lg_paint al=cranepole c=#4a4d50
+call lg_paint al=cargoplat c=#6a4a33
+call lg_paint al=leverp c=#4a4d50
+call lg_paint al=cranelever c=#c8322b
+call lg_paint al=sandb c=#b59a6a
+call lg_paint al=plunb c=#3c4044
+call lg_paint al=plunh c=#c8322b
+loot powderbox TradeToken*3;ExplosiveGoo*2;Bolt*4
+prop powderbox note.title=Harrow's Powder Store
 note landsign Harrow's Mine | HARROW'S MINE\nCopper, and no questions\n\nCAMP: straight up from the beach, there's a fire.\nSHED: the road starts behind the dry wagons and goes round the hill.\nTHE PUMP: broken. It's the big wheel out on the flat, with nobody near it.\n\nWhoever hears counting is asked to keep out of it.
 note campnote Seven and One | I put a stone for each of us that came ashore, and a hat on every stone, so to say.\n\nSeven of them came ashore.\n\nI bought the eighth stone at the same time. I can't say why I have not put anything on it. I tell people that I ran out of pebbles.\n\nThere are nothing BUT pebbles here.\n\nG. H.
 note roadsign To the Shed | TO THE SHED\n\nOn foot. The wagons don't go any more and the donkey has retired.
@@ -2846,7 +2971,7 @@ note glownote Stand Still Here | HERE. Take off your headlight, stand still, and
 note minernote My Chest | The good headlight lies in here. It's for the way DOWN, not for the way back.\n\nWhoever puts it on in here will see everything that there is in this hall. I did it one time. I counted eight coats. I own seven.
 note wagnote The Ore Wagon | Get in, pull the lever on the post, stand still.\n\nIt goes down to the water. There's a lever at the other end as well.\n\nDON'T lean out to see who's knocking.
 note turbnote For the Fan | I was going to set up a fan at the top, to blow the sound away.\n\nThen I thought: and if it stops while the fan is on, I'd never know.\n\nTake the parts. Somebody ought to have some use of the wind.
-note ionenote One Hat, Missing | LOST: one brown hat. Property of A. Harrow.\n\nHe leaned over the edge to shout at somebody. He says that it was an echo.\n\nThe hat was taken by the ANGLER FISH, female, very large, always on the side of the ship that is furthest away from the tent. She wears it, in a way of speaking. I can see it go by in the evenings.\n\nA spear or a bow. And don't stay under without air: every shell has a bell of it.\n\nDr. I. Fairweather
+note ionenote One Hat, Missing | LOST: one brown hat. Property of A. Harrow.\n\nHe leaned over the edge to shout at somebody. He says that it was an echo.\n\nThe hat was taken by the ANGLER FISH, female, very large, always on the side of the ship that is furthest away from the tent. She wears it, in a way of speaking. I can see it go by in the evenings.\n\nShe cannot bear light. Gus's old spotlight stands at the edge of the water, on this shelf: switch it on, and she will not be able to hide. At half her strength she will call for help.\n\nA spear or a bow. And don't stay under without air: every shell has a bell of it.\n\nDr. I. Fairweather
 note doorsign DOOR | LABEL: DOOR.\n\nOLD WAY OUT. Goes through the hill and up into the sun. Opens only from here. Pull the lever.\n\n(Smaller: I have not used it. I say that the hinges are bad.)
 note echonote In Case of Water | MERIDIAN LINE. DOORS BETWEEN THE DECKS.\n\n1. A shut door may have somebody behind it. LISTEN at the plate.\n2. Count the knocks.\n3. Answer with ONE MORE than you heard. An echo gives back the same. Only a person gives one more.\n4. Then turn the wheel.\n\nEvery door can be shut from EITHER side.
 note bisquenote Menu, Tuesday | SOUP. Then fish. Then the Dray children get the bones to bury, they have asked nicely.\n\nMr. Quill wants a second spoon. He says it's for somebody at home, she collects them.\n\nGive him the small silver one, I never liked it.\n\nA. B.
@@ -2856,6 +2981,7 @@ note enginote To the Engine Room | When the bow goes, the stern goes too, if the
 note messnote Eight Chairs | EVENING ENTERTAINMENT, in the mess\n\nMr. Quill, cabin 4, has offered to hold the bank. He bets only on whoever is last.\n\nHe has won nothing so far and seems to be very pleased.
 note daynine Day Nine | Wren,\n\nyou know how we play it. I count to a hundred, and then I come and find you.\n\nI've started many times now. It's the knocking, you see: I knock so that they can hear me, five and then a rest, and then I have forgotten if it was sixty-one or seventy-one, and I begin again. You would never let me get away with that.\n\nThe door is shut, and it was I that shut it. The others are up there in the light, all seven. I heard them shout when they floated. It's the best noise I ever heard. Don't let Grandpa say that it was an accident. And don't let him say that it was sad, he is so good at that.\n\nThe lantern is for the board. I made it out of a lamp screw. It's for the corner square, where you always start.\n\nNow you must hide properly. Not under the stairs, I look there first.\n\nNinety-seven. Ninety-eight. Ninety-nine.\n\nPapa
 note pumpnote Harrow's Dry Pump | THREE VALVES\n\nFirst the one that is like the water.\nThen the one that is like the rust.\nLast the one that is like the sun.\n\nOtherwise: BANG.\n\nThe wheel lifts the stone. Under the stone is my box. I put the stone there myself so that I wouldn't open it, and I have not.
+note powdernote Fire in the Hole | HARROW'S POWDER STORE\n\nKeep out. I shut it myself, with the last charge of the first winter, because the mine kept asking for things and I had run out of ways to say no.\n\nThe powder is in the shed behind the rubble. Two piles of barrels are left: one stands on the ground, and one hangs in the crane's net. Lever on the post by the mast, to bring it down. Light the fuse on each. Then the plunger, behind the sandbags, and stand there.\n\nG. H.
 prop lm_camp obj.name=Lamp
 prop lm_camp light.group=camp
 prop lm_camp light.on=1
@@ -2877,6 +3003,9 @@ prop lm_oldway light.group=oldway
 prop lm_oldway_b light.group=oldway
 prop lm_oldway light.on=1
 prop lm_oldway_b light.on=1
+prop lm_powder obj.name=Lamp
+prop lm_powder light.group=powder
+prop lm_powder light.on=1
 prop lm_rim obj.name=Lamp
 prop lm_rim light.group=rim
 prop lm_rim light.on=1
@@ -3074,11 +3203,20 @@ quest2 reward=TradeToken*2;HealingSalve*2
 quest3 title=One Hat, Missing
 quest3 intro=Something in the pool wears a hat that does not belong to it.
 step3 read|One Hat, Missing|1|Read the paper at Dr. Fairweather's tent
-step3 kill|Angler fish|1|Find the angler fish on the far side of the ship, and get her
+step3 signal|dazzle|1|Switch on the old spotlight on the shelf by the water, near the tent. She cannot bear to be lit
+step3 kill|Angler fish|1|Find the angler fish on the far side of the ship, and get her. Half way through the fight she calls for help
 quest3 done=There is not much left of the hat. Gus says that it fits better now.
 quest3 reward=Placeable_RhinoSharkTrophy*1;TradeToken*1
 clear at 44 -96 r=1
 call nest x=44 z=-96 al=mnest items=Feather*4;TradeToken*1 msg="A nest under a thorn bush, lined with old ticket stubs from a ship. All of them say: ONE WAY."
+quest4 title=Fire in the Hole
+quest4 intro=On the flat outside the mine stands a stone shed that Gus has shut with rubble. He says that he did it himself, and that it was a good reason, and that he has forgotten what.
+step4 read|Fire in the Hole|1|Read the board in front of the stone shed with the rubble, beside the crane
+step4 signal|craned|1|Pull the lever on the post by the crane mast, and bring the net of barrels down
+step4 signal|blasted|1|Light the fuse on both piles of barrels, then push the plunger behind the sandbags
+step4 open|Harrow's Powder Store|1|Open the chest in the shed, behind where the rubble was
+quest4 done=There was powder in the shed, and a note on the lid that said: NOT FOR DOORS. Gus says he has no idea what it means.
+quest4 reward=TradeToken*2;ExplosiveGoo*2;Rope*3
 call lg_paint al=rust c=#8a4a2c
 call lg_paint al=rust2 c=#6f4030
 call lg_paint al=rust3 c=#9a6038
