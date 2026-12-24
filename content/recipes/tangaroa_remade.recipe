@@ -227,7 +227,7 @@ place Tangaroa_BoardRoomKit_Table - at -3.4 -1.2 sit
 place Tangaroa_OfficeKit_OfficeChair - at -4.6 -0.5 sit yaw=90
 place Tangaroa_OfficeKit_OfficeChair - at -2.2 -2.5 sit yaw=-90
 place VG_Safe councilvault at -5.3 3.6 sit yaw=90
-place Painting_Architect - at -3 4.4 y=1.6 yaw=180
+place Painting_Architect - at -4.3 4.4 y=1.6 yaw=0
 place RT_RoofLamp citylights at -3 0 y=3.1
 pop
 place RT_Wall1 councilshutter at -13.85 6.5 h=12.5 yaw=90
@@ -239,7 +239,7 @@ place BedSmall - at -4.5 3 sit yaw=90
 place Table_Common_01 - at -2 2.6 sit
 place Armchair_01 - at -1 1.5 sit yaw=-120
 place Locker flatlocker at -5.4 -1.5 sit yaw=90
-place Painting_03 - at -2 4.42 y=1.5 yaw=180
+place Painting_03 - at -2 4.42 y=1.5 yaw=0
 push at 0 0 y=3.05
 call rt_storey f1=RT_WallWindow1 f2=RT_WallWindow2 l1=RT_WallWindow1 l3=RT_WallWindow1 r1=RT_WallWindow1 r3=RT_WallWindow1 b1=RT_WallWindow1 b2=RT_WallWindow1
 place RT_Floor - at 0 4.5 y=3.05

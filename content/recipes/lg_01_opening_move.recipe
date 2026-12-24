@@ -59,11 +59,12 @@ brush flatten at 50 46 r=5 s=20 frames=500 h=13
 brush smooth at 49 45 r=18 s=5 frames=90
 brush flatten at 50 46 r=4 s=20 frames=300 h=12.5
 # (12-22: a ramp up the lookout from the south-west - its terraces were 3-4 m steps nobody could climb)
-for k 0 16
-brush flatten at {36+12.5*$k/16} {35+9.5*$k/16} r=2.3 s=20 frames=220 h={5.5+7*$k/16}
+# (12-24: r=2.3 was too narrow - the walker still could not get up; now r=3.6 like the ramps on 04 and 07, 24 overlapping stops)
+for k 0 24
+brush flatten at {36+12.5*$k/24} {35+9.5*$k/24} r=3.6 s=20 frames=260 h={5.5+7*$k/24}
 next
-for k 0 8
-clear at {36+12.5*$k/8} {35+9.5*$k/8} r=2.6
+for k 0 12
+clear at {36+12.5*$k/12} {35+9.5*$k/12} r=3.8
 next
 for k 0 31
 brush grass at {60*sin($k*11.6)} {60*cos($k*11.6)} r=11 s=8 frames=25
@@ -108,6 +109,11 @@ clear at -8 {52-20*$k/20} r=2.6
 next
 for k 0 20
 clear at 5 {35-27*$k/20} r=2.6
+next
+# (12-24: the lookout ramp again after the plants - ar_plants_tropical at 48 46 put SmallBoulder2 slabs on it, a 1.4 m step the walker stuck on)
+for k 0 12
+clear at {36+12.5*$k/12} {35+9.5*$k/12} r=3.8
+clear at {36+12.5*$k/12} {35+9.5*$k/12} r=4.2 all only=(?i)boulder|rock
 next
 clear at 0 0 r=11
 clear at 0 -54 r=12
@@ -1126,8 +1132,6 @@ push at 0 -1.5 h=28.0
 place "Pickup_Landmark_Scrap 3_Land" - at 0.6 -0.9 y=0.44 drop yaw=75
 pop
 # --- end house piles ---
-# zipline paths
-clear from 0.5 -7.0 to 20.5 -50.8 r=0.6 all body only=Tree(?!Log|_Stump)
 # --- islanders (islanders.py) ---
 place Story_Islander nell at -6.5 -53 ground yaw=60
 prop nell obj.name=Nell Penrose
@@ -1147,4 +1151,6 @@ prop ezra on.choice1=message||Ezra: Not unless you are her. Read the note under 
 prop ezra on.choice2=message||Ezra: Wren. She was five, and she was winning. Somebody called her away to the boat, and she never came back to finish.
 prop ezra on.choice3=message||Ezra: If you see her, tell her the knight is where she left it.
 # --- end islanders ---
+# zipline paths
+clear from 0.5 -7.0 to 20.5 -50.8 r=0.6 all body only=Tree(?!Log|_Stump)
 save Opening Move

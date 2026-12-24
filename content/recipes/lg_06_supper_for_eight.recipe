@@ -1567,9 +1567,7 @@ prop sideboard beh.use=Serve the supper
 prop sideboard if.use=!signal|table\nquest|9\ntake|Cooked_Potato|2
 prop sideboard on.use=signal||table\nshow|feast\nshow|soup8\nsound||event:/exploring/utopia/wood_putdown\nmessage||Alphonse Bisque tastes the potatoes, closes his eyes, and nods once. In one minute there is soup at eight places. Everybody is ready. Only Mr. Harrow is late, as always: he is up on his claim. RING THE BELL THERE.
 prop sideboard else.use=message||The sideboard. When the goats are in and the fish are caught, bring TWO COOKED POTATOES here.
-place Placeable_Painting_Crafted_3 - at 13.3 -5 y=2 yaw=270
-place Placeable_Painting_Crafted_1 - at 9 1.4 y=2.2 yaw=180
-place Rug_01 - at 8.7 -3 y=0.105 yaw=0
+place Placeable_Painting_Crafted_3 - at 13.3 -2.7 y=2 yaw=270
 place Story_Light lm_manor at 13 -6.9 y=0.1 yaw=0
 place Story_Light lm_manor at 13 0.9 y=0.1 yaw=0
 place Zone_Atmosphere supperdark at 6 1.6 y=-1.5 yaw=0

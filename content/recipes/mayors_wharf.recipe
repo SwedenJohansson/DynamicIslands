@@ -54,7 +54,7 @@ place Note_Paper memo at -3.3 2.7 y=0.92 sit
 # (in from the left wall: at x -5.6 their ends went 35 cm through it, off the floor's edge, CIGroundIslands)
 place "VG_DecorationPrefabBase_Bookshelf Filled 1 Variant" - at -5.2 -1.5 sit yaw=90
 place "VG_DecorationPrefabBase_Bookshelf Filled 2 Variant" - at -5.2 0.2 sit yaw=90
-place Placeable_Painting_Tangaroa_1 - at -0.15 2.5 y=1.5 yaw=270
+place Placeable_Painting_Tangaroa_1 - at -0.15 2.5 y=1.5 yaw=0
 place "VG_DecorationPrefabBase_Carpet_Rectangle Variant" - at -3 0 y=0.01
 place "VG_DecorationPrefabBase_FloorLamp Variant" - at -0.7 4 sit
 place Zone_Trigger office at -1.5 -6 y=1

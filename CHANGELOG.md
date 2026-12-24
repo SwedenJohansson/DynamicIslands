@@ -10,6 +10,14 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **Fixed: Paintings hung back to front, edge-on or over a window** (players): Raft's paintings do not all face the
+  same way, and some were turned round. The captain's portraits on Somewhere to Stay, The Drowned Metropolis and
+  Vasagatan Remade and the founder's on Tangaroa Remade showed their back, the Mayor's Wharf office painting stood
+  out from the wall on its edge, and one painting each on The Drowned Metropolis, Tangaroa Remade, Supper for Eight
+  and The Meridian Forward hung across a window. All now hang flat on a wall and face the room.
+- **Fixed: The lookout on Opening Move could not be climbed** (players): flat boulders lay across the top of the
+  ramp up to the telescope, a step too high to walk up, so the Cheap Seats step could not be reached on foot. The
+  ramp is clear now.
 - **Fixed: An escorted islander could stop just outside the place to bring her to** (players): she keeps 2.5 m
   behind you, so with you standing at a small zone she stood outside it and the step was not done (Marit and the
   supper table on Somewhere to Stay, seen with the step skips test). Once you stand in the zone she walks on into it.

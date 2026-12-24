@@ -892,6 +892,9 @@ room for all of them it says how many it placed, and **Ctrl+Z** takes the whole 
 Put it under water, inside a wreck or a cave.
 Objects from Raft's islands are placed **standing straight**: one that leant a little where Raft has it (a ladder
 against a wall) stands up straight; a bigger lean - more than 25°, a boulder lying on its side - is its look and stays.
+Paintings do not all face the same way at the same turn: at yaw 0 Raft's portraits and pictures (Captain, Architect,
+Painting_01 to 03) show their front toward -z, the crafted ones (Placeable_Painting_Crafted_1 to 3) toward +z and the
+Tangaroa painting toward -x. After hanging one, look at it from the room: a wrong one shows its back or its edge.
 
 - **Place:** click an object in the browser, then click the ground. **Q/E** turn it, **[** and **]** resize it,
   **Shift+click** keeps placing, **Esc** stops. Hold **Ctrl** to nudge it with the mouse. On a slope an object goes down to the **lowest ground under its base**,

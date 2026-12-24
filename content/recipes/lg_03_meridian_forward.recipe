@@ -943,14 +943,14 @@ place Regular_Chair - at 5.9 6.2 y=1.53 yaw=270
 place "VP_DecorationPrefabBase_Bookshelf Filled 1" - at 2.1 4.2 y=1.53 yaw=180
 place Placeable_Bookpile - at 2.6 2.4 y=1.53 yaw=180
 place Placeable_Painting_Crafted_1 - at 2.5 7.66 y=3 yaw=180
-place Placeable_Painting_Crafted_1 - at 3.3 7.66 y=3.55 yaw=180
-place Placeable_Painting_Crafted_1 - at 4.2 7.66 y=2.95 yaw=180
-place Placeable_Painting_Crafted_1 - at 5.6 7.66 y=3.6 yaw=180
-place Placeable_Painting_Crafted_1 - at 6.5 7.66 y=3.1 yaw=180
-call lg_box x=2.9 y=3.275 z=7.6 w=0.971 h=0.03 d=0.03 al=string roll=34.509
-call lg_box x=3.75 y=3.25 z=7.6 w=1.082 h=0.03 d=0.03 al=string roll=-33.69
-call lg_box x=4.9 y=3.275 z=7.6 w=1.544 h=0.03 d=0.03 al=string roll=24.905
-call lg_box x=6.05 y=3.35 z=7.6 w=1.03 h=0.03 d=0.03 al=string roll=-29.055
+place Placeable_Painting_Crafted_1 - at 3.3 7.66 y=3.6 yaw=180
+place Placeable_Painting_Crafted_1 - at 4.5 7.66 y=4 yaw=180
+place Placeable_Painting_Crafted_1 - at 5.75 7.66 y=3.05 yaw=180
+place Placeable_Painting_Crafted_1 - at 6.55 7.66 y=3.55 yaw=180
+call lg_box x=2.9 y=3.3 z=7.6 w=1.0 h=0.03 d=0.03 al=string roll=36.87
+call lg_box x=3.9 y=3.8 z=7.6 w=1.265 h=0.03 d=0.03 al=string roll=18.435
+call lg_box x=5.125 y=3.525 z=7.6 w=1.57 h=0.03 d=0.03 al=string roll=-37.235
+call lg_box x=6.15 y=3.3 z=7.6 w=0.943 h=0.03 d=0.03 al=string roll=32.005
 place Bed_Simple - at 7.85 6.3 y=1.53 yaw=180
 place Mirror_01 - at 7.14 3.4 y=1.53 yaw=0
 place Mirror_01 - at 11.86 2.8 y=1.53 yaw=180
@@ -1908,6 +1908,17 @@ push at 0 -14 h=0
 place "Pickup_Landmark_Scrap 3_Land" - at 16.4 3.0 y=8.00 drop yaw=49
 pop
 # --- end house piles ---
+# --- islanders (islanders.py) ---
+place Story_Islander ned at 14 -47.5 ground yaw=180
+prop ned obj.name=Ned Arkwright
+prop ned islander.character=Johnny
+prop ned islander.pose=fish
+prop ned talk.text=Quiet. They bite when it is quiet.\n---\nI was on the boat that came for them, you know. The fog night. We heard her horn every minute, all night, out there.\n---\nAt ten past four the horn stopped. In the morning, half of the Meridian was on this sand.\n---\n> Did anybody live?\n> Does anybody come here?\n> Caught anything?\n> Spare a fish? -> end +nedfish ?!nedfish
+prop ned on.choice1=message||Ned: Some did. They lived nine days in the cave up the hill before a boat found them. You can still see their camp by the cove.
+prop ned on.choice2=message||Ned: An old man, once a year. He stands at the bow and listens. This year somebody young came first, hood up, quick on the rocks. Did not stop to talk.
+prop ned on.choice3=message||Ned: A boot. From the ship, I think. I put it back. It is not mine to keep.
+prop ned on.choice4=give||Cooked_Mackerel*2\nmessage||Ned: Here. Still warm from the stones. Eat it before the gulls do. And walk soft on the wreck, she is still settling.
+# --- end islanders ---
 # hanging rocks
 clear at 15.3 4.6 r=1.2 all only=^SmallRock_02\b
 clear at -28.2 45.1 r=1.2 all only=^SmallRock_02\b
@@ -1921,15 +1932,4 @@ clear at 23.0 0.6 r=1.2 all only=^TreeLog_01\b
 clear at 12.0 59.8 r=1.2 all only=^TreeLog_01\b
 # zipline paths
 clear from -15.6 -3.1 to -13.4 17.0 r=0.6 all body only=Tree(?!Log|_Stump)
-# --- islanders (islanders.py) ---
-place Story_Islander ned at 14 -47.5 ground yaw=180
-prop ned obj.name=Ned Arkwright
-prop ned islander.character=Johnny
-prop ned islander.pose=fish
-prop ned talk.text=Quiet. They bite when it is quiet.\n---\nI was on the boat that came for them, you know. The fog night. We heard her horn every minute, all night, out there.\n---\nAt ten past four the horn stopped. In the morning, half of the Meridian was on this sand.\n---\n> Did anybody live?\n> Does anybody come here?\n> Caught anything?\n> Spare a fish? -> end +nedfish ?!nedfish
-prop ned on.choice1=message||Ned: Some did. They lived nine days in the cave up the hill before a boat found them. You can still see their camp by the cove.
-prop ned on.choice2=message||Ned: An old man, once a year. He stands at the bow and listens. This year somebody young came first, hood up, quick on the rocks. Did not stop to talk.
-prop ned on.choice3=message||Ned: A boot. From the ship, I think. I put it back. It is not mine to keep.
-prop ned on.choice4=give||Cooked_Mackerel*2\nmessage||Ned: Here. Still warm from the stones. Eat it before the gulls do. And walk soft on the wreck, she is still settling.
-# --- end islanders ---
 save The Meridian Forward
