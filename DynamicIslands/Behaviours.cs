@@ -1115,16 +1115,19 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>Client: until when an object's event is barred (RK4) - its checks wait for a signal the same event sends,
-		/// which only the host's echo sets here: a second use within that time ran the player's part (items, messages) twice.</summary>
-		static readonly Dictionary<string, float> signalLocks = new Dictionary<string, float>();
+		/// which only the host's echo sets here: a second use within that time ran the player's part (items, messages) twice.
+		/// Over as soon as the signal is here: then the event's own checks see it (12-24: player 2's second press was left out
+		/// for the whole 4 seconds).</summary>
+		struct SignalLock { public float Until; public string[] Sent; }
+		static readonly Dictionary<string, SignalLock> signalLocks = new Dictionary<string, SignalLock>();
 		const float SignalEchoSeconds = 4f;
 
 		static bool SignalLocked(IslandWorldState.Entry e, int index, string ev)
 		{
-			float until;
+			SignalLock l;
 			string k = AwaitKey(e.Id, index, ev);
-			if (!signalLocks.TryGetValue(k, out until)) return false;
-			if (Time.unscaledTime < until) return true;
+			if (!signalLocks.TryGetValue(k, out l)) return false;
+			if (Time.unscaledTime < l.Until && !l.Sent.All(s => HasSignal(e, s))) return true;
 			signalLocks.Remove(k);
 			return false;
 		}
@@ -1137,7 +1140,12 @@ namespace DynamicIslands.Editor
 			// (the signal comes after the actions' waits: barred that much longer)
 			float waits = 0f;
 			foreach (ObjAction a in actions) { if (a.Verb == "signal" && sent.Contains(a.Arg)) break; if (a.Verb == "wait") waits += a.Seconds; }
-			signalLocks[AwaitKey(e.Id, index, ev)] = Time.unscaledTime + SignalEchoSeconds + waits;
+			// (only the signals its checks wait for)
+			signalLocks[AwaitKey(e.Id, index, ev)] = new SignalLock
+			{
+				Until = Time.unscaledTime + SignalEchoSeconds + waits,
+				Sent = sent.Where(s => checks.Any(c => c.Kind == "signal" && c.Not && string.Equals(c.Target, s, StringComparison.OrdinalIgnoreCase))).ToArray()
+			};
 		}
 
 		/// <summary>Tests: whether an event is barred on this client until its signal comes (RK4); an event waiting for the host (RK3).</summary>

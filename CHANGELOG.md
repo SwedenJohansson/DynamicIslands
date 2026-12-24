@@ -88,6 +88,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   so facing a wall it went into the room behind it. In Wren's Move a parlour piece put down from the yard landed
   in a cellar that is not open yet, and the parlour step could not be finished. It is now put down on your side
   of the wall.
+- **Fixed: A second player's next press was ignored for 4 seconds** (players): in a game with friends, using something that
+  sends a signal (a loose plank, a lever) barred it for the friend for 4 seconds, even when the host had answered at once.
+  It is barred only until the host's answer is there.
 - **Fixed: Stairs that needed a jump in The Long Game** (players): the steps outside the white tower on The Final Square
   were 45-57 cm high and those of The Quiet Table's zipline tower 50 cm; Raft walks up 30 cm. They are 24 and 27 cm now.
 - **Fixed: Floodlights hung in the air** (players): the dive floodlights by the underwater sites of five Long Game

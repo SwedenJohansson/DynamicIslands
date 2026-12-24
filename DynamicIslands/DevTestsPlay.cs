@@ -289,7 +289,7 @@ namespace DynamicIslands
 				bool okBefore = ok;
 				// (12-24, mode guest: what a use does on player 2's game comes after the host's answer; a second use before it is left out;
 				// not before a wait: the play's own timing, The Tin Moon Fair's needle)
-				if (guest && verb != "wait" && owed > 0f && li > 0 && lines[li - 1].Text.TrimStart().StartsWith("use ", StringComparison.OrdinalIgnoreCase)) owed += 2.5f;
+				if (guest && verb != "wait" && owed > 0f && li > 0 && lines[li - 1].Text.TrimStart().StartsWith("use ", StringComparison.OrdinalIgnoreCase)) owed += 1f;
 				if (!plainExpect) groupLeft = 0;
 				if (!plainExpect && verb != "wait" && verb != "log" && owed > 0f) { yield return new WaitForSeconds(owed); owed = 0f; settleGroup = null; }
 				// (an expect that reads where things are - height, stand - waits it out too: right after an early group of shown/hidden
@@ -821,6 +821,13 @@ namespace DynamicIslands
 						// (standing on a lift: its ride takes the full time, as before)
 						if (stay) { if (used != null) Behaviours.Fire(playEntry, used.Index, "use", true); yield return new WaitForSeconds(1.2f); }
 						else { if (used != null) ScUse(playEntry, used, what); owed += 1.2f; }
+						// (12-24, mode guest: until the host has answered, and how long that took)
+						if (guest && used != null && playEntry.Root != null)
+						{
+							float asked = Time.unscaledTime;
+							while (used != null && Time.unscaledTime - asked < 6f && (Behaviours.AwaitingForTest(playEntry, used.Index, "use") || Behaviours.SignalLockedForTest(playEntry, used.Index, "use"))) yield return null;
+							if (Time.unscaledTime - asked > 0.05f) Log("  the host answered after " + (Time.unscaledTime - asked).ToString("F2") + " s");
+						}
 						break;
 					}
 					case "code":
