@@ -81,9 +81,9 @@ pop
 push at 2 14 h=2
 call hw_laundry n=5
 pop
-place Reef_Barrel2 - at -1 -14 ground sit
+place Reef_Barrel2 - at -1 -14 ground sit tilt=308.5 yaw=188.5 roll=188.5
 place Reef_Barrel4 - at 0.5 -14.5 ground sit
-place Reef_Barrel2 - at 2 -13.5 ground sit
+place Reef_Barrel2 - at 2 -13.5 ground sit tilt=308.5 yaw=188.5 roll=188.5
 place Reef_Barrel4 - at -12 12 ground sit
 place Creature_Rat rats at 0 -15 ground
 

@@ -114,7 +114,7 @@ use sea cloth
 wait 1
 expect step 6
 # dominoes
-read Dominoes, Large
+keep read Dominoes, Large
 use standing 0
 expect message One is missing
 use lost domino
@@ -125,11 +125,11 @@ use standing 0
 wait 4
 expect hidden standing 6
 expect shown fallen 6
-open The Boneyard Chest
+keep open The Boneyard Chest
 wait 1
 expect done quest=2
 # hyenas
-read Stage Animals
+keep read Stage Animals
 kill Hyena
 wait 1
 expect done quest=3

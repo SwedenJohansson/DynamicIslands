@@ -107,8 +107,8 @@ place BoatStranded hulk7 at -61 -24 ground sit y=-1.2 yaw=310
 push at 27 -37 h=1
 call hw_roof d=10 a=hull lm=none
 place Loot_Chest fueltankchest at -3 0 y=0.05 sit yaw=270
-place Reef_Barrel2 - at -5 2.5 y=0.05 sit
-place Reef_Barrel2 - at -4.2 3.2 y=0.05 sit
+place Reef_Barrel2 - at -5 2.5 y=0.05 sit tilt=308.5 yaw=188.5 roll=188.5
+place Reef_Barrel2 - at -4.2 3.2 y=0.05 sit tilt=308.5 yaw=188.5 roll=188.5
 place Loot_ChestSmall crate1 at -1 3 y=0.05 sit
 pop
 push at -27 -37 h=1

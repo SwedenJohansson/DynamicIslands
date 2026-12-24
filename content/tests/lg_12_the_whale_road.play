@@ -8,7 +8,7 @@ expect hidden coral bird
 expect hidden breath
 expect hidden little bone whale
 walk 0 -100 to -14 -92 to -25 -91 to -26 -85 h=2.2
-read Marit's Board
+keep read Marit's Board
 use Marit pick 2
 wait 1
 expect step 1

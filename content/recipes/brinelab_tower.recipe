@@ -150,7 +150,7 @@ place Placeable_Table_Basic - at 3 -3 h=-8.7 sit yaw=0
 place Note_Paper drive3 at 3 -3 h=-7.4 drop yaw=350
 call airpocketat x=4 z=0 h=-11.7 id=deep_lab al=deepair bub=deepbub r=2.5 msg="A last bubble of air in the deep storey."
 place Loot_Chest labstores at 4 -3.3 h=-14.7 sit yaw=0
-place Reef_Barrel2 - at -3 -3 h=-14.7 sit
+place Reef_Barrel2 - at -3 -3 h=-14.7 sit tilt=308.5 yaw=188.5 roll=188.5
 
 # --- The plaza: the boiler house (rats; the biofuel extractor plans), pines, crops ------------------------------------
 brush flatten at 15 6.5 r=5 s=20 frames=40 h=0.3

@@ -12,7 +12,7 @@ wait 1
 expect step 1
 # the dry pump, with one wrong valve first
 walk -50 -20 to -66 -14 to -74 -10
-read Harrow's Dry Pump
+keep read Harrow's Dry Pump
 use vred
 expect message Bang
 wait 2
@@ -20,7 +20,7 @@ use vblue
 use vred
 use vyel
 wait 8
-open What Gus put under the stone
+keep open What Gus put under the stone
 expect done quest=2
 # the road round the hill up to the shed
 walk 36 -48 to 60 -46 to 74 -42 to 70 -40 to 60 -34 to 46 -28 to 32 -25 to 18 -23 to 4 -20 to -4 -14 to -8 -6 h=27.1
@@ -101,7 +101,7 @@ wait 1
 expect step 10
 open LABEL: FOR WHOEVER GOES DOWN
 # the hat
-read One Hat, Missing
+keep read One Hat, Missing
 expect step 1 quest=3
 # she is shielded until the spotlight on the north shelf is on (step 1, added ee855078)
 use spotlight

@@ -161,7 +161,7 @@ expect shown corner8
 # the side quest of the five spoons
 expect step 0 quest=2
 expect title The Spoon Count quest=2
-read The Spoon Count
+keep read The Spoon Count
 expect step 1 quest=2
 use Spoon 1
 use Spoon 2

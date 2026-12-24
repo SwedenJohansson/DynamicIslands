@@ -25,6 +25,11 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   islands, the two Lumen Shelf floodlights and the work lights of Hollowpick Quarry and Pallet Point had their
   lamp head about a metre over the ground, tilted, with no stand under it. They are now floodlights that stand on
   the ground.
+- **Fixed: Barrels and wheelbarrows stood tilted in the air** (players): the blue oil barrel and the wheelbarrow
+  rest at a slant in the game's own model, so set on the ground they leaned over with one side in the air. The
+  18 of them on Brinelab Tower, Fleetbreak Moorings, Foundation Piles, Glasshouse Gardens, Hookline Stack,
+  Longpier Haven, Rookery Stacks, Saga Drift, Steamvent Harbour, The Floelane, The Frontier and Wrecker's Cove now
+  stand level on their bottom or their wheel and legs.
 - **Fixed: Barrels hung over the cellar floor in Supper for Eight** (players): three of the cellar's five barrels
   lay on their side a hand's breadth above the floor. The cellar's barrels now all stand on it.
 - **Fixed: Skipping the walk to a race's start began the race where you stood** (players): in Wren's Move,

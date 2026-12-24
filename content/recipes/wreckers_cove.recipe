@@ -104,7 +104,7 @@ place FishingNets_02 - at -18 -1 sit yaw=10
 place FishingNets_02 - at -16.5 -1.6 sit yaw=-40
 place "Box Small" - at -5 2.4 sit yaw=40
 place "Box Small" - at -4.4 3.2 sit yaw=10
-place Reef_Barrel2 - at -19.5 3 sit
+place Reef_Barrel2 - at -19.5 3 sit tilt=308.5 yaw=188.5 roll=188.5
 place Reef_Barrel3 - at -20.4 3.8 sit
 place Zone_Trigger cove at -10 -4 y=1.5
 # the jetty: planks on posts from the terrace out over the cove

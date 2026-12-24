@@ -55,7 +55,7 @@ place Loot_Crate - at 4 -33 ground sit yaw=10
 place Loot_Crate - at 5.4 -33.4 ground sit yaw=-15
 place Loot_Crate - at 4.6 -31.6 ground sit yaw=40
 place Reef_Barrel4 - at 6.5 -36 ground sit
-place Reef_Barrel2 - at -3 -38 ground sit
+place Reef_Barrel2 - at -3 -38 ground sit tilt=308.5 yaw=188.5 roll=188.5
 place FishingNets_02 - at 3 -38 ground sit yaw=80
 place RT_PlasticBoat - at -12 -42 ground sit yaw=200 roll=8
 place Placeable_Lantern_FireBasket - at 1.8 -39.5 ground sit

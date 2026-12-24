@@ -127,8 +127,8 @@ clear from 0 -22 to 0 -38 r=6
 place Zone_Trigger quayzone at 0 -38 ground y=1
 place Note_Sign notice at 3 -35 ground sit yaw=200
 place TP_Moontown_SealedCrate02 - at -4 -39 ground sit yaw=10
-place Reef_Barrel2 - at -3 -36.5 ground sit
-place Reef_Barrel2 - at 4.5 -40 ground sit
+place Reef_Barrel2 - at -3 -36.5 ground sit tilt=308.5 yaw=188.5 roll=188.5
+place Reef_Barrel2 - at 4.5 -40 ground sit tilt=308.5 yaw=188.5 roll=188.5
 place TP_Moontown_TarpCrate01_Clean - at -5 -34 ground sit yaw=80
 
 # --- The vent in the square: a ring of dark rock round the fissure, steam, the valve on its post, pipes to the houses ---

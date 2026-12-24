@@ -57,7 +57,7 @@ place Zone_Trigger firstzone at 0 -24 ground y=1
 place TP_Moontown_TarpCrate01_Clean - at -3 -27 ground sit yaw=30
 place Note_Paper distresscard at -2.6 -26.4 ground y=1.1 drop yaw=15
 place TP_SnowDrift02 - at 4 -28 ground sit yaw=70
-place Reef_Barrel2 - at -4.5 -22 ground sit
+place Reef_Barrel2 - at -4.5 -22 ground sit tilt=308.5 yaw=188.5 roll=188.5
 place RT_Pillar - at 2.5 -18.5 ground sy=0.4
 place TP_LaserControlPanel_lever winch at 2.5 -18.5 ground y=1.25 scale=3 yaw=180
 place Note_Sign leadsign at -2.5 -18 ground sit yaw=180

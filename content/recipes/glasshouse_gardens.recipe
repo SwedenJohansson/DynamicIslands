@@ -150,7 +150,7 @@ place Placeable_Flower_Rose titanbloom at 0 0.4 h=23.65 sit scale=2
 place Zone_Atmosphere titanglow at 0 1 h=25
 place Zone_Sound titansound at 0 1 h=25
 place Zone_Trigger greathouse at 0 0 h=25
-place Reef_Wheelbarrow - at 4 -6 h=23.65 sit yaw=30
+place Reef_Wheelbarrow - at 4 -6 h=23.65 sit tilt=43.8 yaw=70.2 roll=301.4
 place "Box Small" barrowbox at 4 -6.3 h=24.4 drop yaw=20
 
 # --- Round the gardens: the apiary on the west edge, fruit and flowers, birch and pine along the edge, goats ---------------

@@ -12,7 +12,7 @@ walk 0 -88 to 0 -72 to 0 -60 to 0 -44 to 0 -28 to 0 -14 to 0 -5 to 0 -3.4 h=9.5
 zone quiettable
 wait 1
 expect step 1
-read First Sheet
+keep read First Sheet
 read Don't Mind Him
 read Not Yet
 # nothing at the table moves before its time

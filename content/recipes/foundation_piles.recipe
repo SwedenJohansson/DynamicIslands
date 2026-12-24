@@ -72,7 +72,7 @@ place "Pickup_Landmark_Clay 2" - at 32 -5 ground sit
 place "Pickup_Landmark_Clay 3" - at 18 8 ground sit
 place "Pickup_Landmark_Sand" - at 16 -6 ground sit
 place "Pickup_Landmark_Sand" - at 20 10 ground sit
-place Reef_Barrel2 - at 31 3 ground sit
+place Reef_Barrel2 - at 31 3 ground sit tilt=308.5 yaw=188.5 roll=188.5
 # (REACH 10-28: the basin ladder stood 7 m off the basin's rim on the mudflat - 9 m up into nothing; the bank ramp is the way out now)
 # place Block_Ladder - at 13 0 ground yaw=270 sy=4
 call dirt x=18 z=0 r=6 n=3 seed=13952
