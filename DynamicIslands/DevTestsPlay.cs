@@ -287,6 +287,8 @@ namespace DynamicIslands
 				var opt = Options(t.Skip(1));
 				bool plainExpect = verb == "expect" && PlayPlainExpect(rl);
 				bool okBefore = ok;
+				// (12-24, mode guest: what a use does on player 2's game comes after the host's answer; a second use before it is left out)
+				if (guest && owed > 0f && li > 0 && lines[li - 1].Text.TrimStart().StartsWith("use ", StringComparison.OrdinalIgnoreCase)) owed += 2.5f;
 				if (!plainExpect) groupLeft = 0;
 				if (!plainExpect && verb != "wait" && verb != "log" && owed > 0f) { yield return new WaitForSeconds(owed); owed = 0f; settleGroup = null; }
 				// (an expect that reads where things are - height, stand - waits it out too: right after an early group of shown/hidden
