@@ -618,6 +618,7 @@ namespace DynamicIslands
 				yield return new WaitForSeconds(0.5f);
 				ResearchTable rt = made != null ? made.GetComponentInChildren<ResearchTable>(true) : null;
 				Check(ref ok, rt != null && UpgradeTableMenu.IsUpgradeTable(rt) && rt.slot != null, "placed: a research table, the upgrade table's");
+				if (made != null) Check(ref ok, UpPartCount(made.gameObject) > 0 && raftTable.settings_buildable.GetBlockPrefabs().All(p => p == null || UpPartCount(p.gameObject) == 0), "the placed upgrade table has 3D parts of its own (" + UpPartCount(made.gameObject) + "), Raft's has none");
 				if (rt == null || rt.slot == null || both == null) { Check(ref ok, both != null, "an item both tables research, not researched at Raft's"); yield break; }
 				rt.slot.SetItem(new ItemInstance(both, 2, both.MaxUses));
 				bool did = UpgradeTable.AskResearch(rt.slot);
@@ -652,7 +653,32 @@ namespace DynamicIslands
 					"its research items: " + shownIcons.Count + " of " + ours.Count + ", not the upgrades' costs: " + notOurs.Count + (notOurs.Count > 0 ? " (" + string.Join(", ", notOurs.Take(8).ToArray()) + ")" : "") +
 					"; " + both.UniqueName + " " + (bothIcon == null ? "not shown" : bothIcon.Researched ? "researched" : "NOT researched") +
 					", " + (raftOne != null ? raftOne.UniqueName + " " + (raftIcon == null ? "not shown" : raftIcon.Researched ? "RESEARCHED" : "not researched") : "-"));
+				// (its order: fewest items left first, learned last; the same at every opening, where Raft's sorting turned ties round)
+				Func<string> order = () => string.Join(",", content.GetComponentsInChildren<ResearchMenuItem>(false).Where(m => m.transform.parent == content).OrderBy(m => m.transform.GetSiblingIndex()).Select(m => UpgradeTableMenu.UpgradeOf(m).Name).ToArray());
+				string first = order();
+				UpgradeTableMenu.Show(false); UpgradeTableMenu.Show(true);
+				int[] left = first.Split(',').Select(n => ExtraUpgrades.Find(n)).Select(u => UpgradeTable.IsLearned(u) ? int.MaxValue : UpgradeTableMenu.Missing(u).Count).ToArray();
+				Check(ref ok, order() == first && left.Zip(left.Skip(1), (a, c) => a <= c).All(x => x), "its order: items left to research " + string.Join(" ", left.Take(12).Select(x => x.ToString()).ToArray()) + "..., the same when opened again");
+				// (what pointing at an entry and at a research item adds to the description)
+				ExtraUpgrades.Upgrade hu = UpgradeTable.Teaches.First(u => UpgradeTableMenu.Missing(u).Count > 0);
+				var descText = HarmonyLib.Traverse.Create(player.Inventory).Field("itemDescriptionText").GetValue<UnityEngine.UI.Text>();
+				ResearchMenuItem hoverEntry = inv.GetMenuItems().First(m => UpgradeTableMenu.UpgradeOf(m) == hu);
+				hoverEntry.PointerEnter();
+				string entryText = descText != null ? descText.text : "";
+				hoverEntry.PointerExit();
+				bool needs = UpgradeTableMenu.Missing(hu).All(i => entryText.Contains(i.settings_Inventory.DisplayName)) && entryText.StartsWith(hu.Description) && entryText.Contains("Costs (you have)");
+				if (bothIcon != null) bothIcon.PointerEnter();
+				string iconText = descText != null ? descText.text : "";
+				if (bothIcon != null) bothIcon.PointerExit();
+				Check(ref ok, needs && iconText.Contains("Researched here"), "pointing at " + hu.Display + ": '" + entryText.Replace("\n", " / ") + "'; at " + both.UniqueName + ": '" + iconText.Replace("\n", " / ") + "'");
+				var sumText = inv.GetComponentsInChildren<UnityEngine.UI.Text>(true).FirstOrDefault(t => t.name == "DI_UpgradeSummary");
+				Check(ref ok, sumText != null && sumText.gameObject.activeSelf && sumText.text == UpgradeTableMenu.Summary() && sumText.text.Contains(" of " + UpgradeTable.Teaches.Count() + " learned"), "the line beside the slot: '" + (sumText == null ? "none" : sumText.text.Replace("\n", " / ")) + "'");
 				UpgradeTableMenu.Show(false);
+				Check(ref ok, sumText != null && !sumText.gameObject.activeSelf, "at Raft's table the line is hidden");
+				hoverEntry.PointerEnter();
+				bool plain = descText != null && !descText.text.Contains("Costs (you have)");
+				hoverEntry.PointerExit();
+				Check(ref ok, plain, "at Raft's table nothing is added to the descriptions");
 				shown = content.GetComponentsInChildren<ResearchMenuItem>(false).Where(m => m.transform.parent == content).ToList();
 				Check(ref ok, shown.Count > 0 && !shown.Any(m => UpgradeTableMenu.IsModEntry(m)) && icons.GetComponentsInChildren<AvaialableResearchItem>(false).Any(a => a.Item == both && !a.Researched),
 					"Raft's menu: " + shown.Count + " entries, none an upgrade; " + both.UniqueName + " not researched there");
@@ -772,7 +798,8 @@ namespace DynamicIslands
 					if (u.Held != null || u.Worn != null || u.Wearing != null)
 					{
 						string what; bool good = u.Held != null ? HeldStat(u, player, out what) : WornStat(u, player, out what);
-						Check(ref ok, good && item.MaxUses == baseItem.MaxUses * u.UsesFactor, u.Display + ": " + what + ", uses " + item.MaxUses + " vs " + baseItem.MaxUses);
+						string shape; Check(ref ok, UpHandParts(u, player, out shape), u.Display + ": " + shape);
+						Check(ref ok, good && item.MaxUses == baseItem.MaxUses * u.UsesFactor && (u.UsesFactor == 1 || item.MaxUses > baseItem.MaxUses), u.Display + ": " + what + ", uses " + item.MaxUses + " vs " + baseItem.MaxUses);
 						continue;
 					}
 					Block prefab = baseItem.settings_buildable.GetBlockPrefabs()[0];
@@ -783,20 +810,24 @@ namespace DynamicIslands
 					if (made == null) continue;
 					string stat; bool better = UpgradeStat(u, prefab, made, out stat);
 					Check(ref ok, better, u.Display + ": " + stat);
-					if (u.Name == "DI_ReinforcedStorage")
+					Check(ref ok, UpPartCount(made.gameObject) > 0 && UpPartCount(prefab.gameObject) == 0 && UpPartColliders(made.gameObject) == 0,
+						u.Display + ": 3D parts of its own (" + UpPartCount(made.gameObject) + "), none on Raft's, no colliders on them");
+					if (u.Name == "DI_ReinforcedStorage" || u.Name == "DI_ReinforcedChest" || u.Name == "DI_ReinforcedBox")
 					{
 						var storage = made.GetComponentInChildren<Storage_Small>(true);
 						Inventory inv = storage != null ? HarmonyLib.Traverse.Create(storage).Field("inventoryReference").GetValue<Inventory>() : null;
-						int before = player.Inventory.GetItemCount("Plank");
+						// (an item not in its cost, so a refund can't be counted as what it held)
+						string held = new[] { "Plank", "Stone", "Feather", "Scrap" }.First(h => !cost2.Any(m => m.items.Any(i => i.UniqueName == h)));
+						int before = player.Inventory.GetItemCount(held);
 						bool filled = inv != null;
-						if (filled) inv.AddItem("Plank", 7);
+						if (filled) inv.AddItem(held, 7);
 						yield return null;
 						BlockCreator.RemoveBlockNetwork(made, player, true);
 						made = null;
 						yield return new WaitForSeconds(0.5f);
-						int got = player.Inventory.GetItemCount("Plank") - before;
-						Check(ref ok, filled && got == 7, u.Display + ": removed, its 7 planks come back to the player (" + got + ")");
-						if (got > 0) player.Inventory.RemoveItem("Plank", got);
+						int got = player.Inventory.GetItemCount(held) - before;
+						Check(ref ok, filled && got == 7, u.Display + ": removed, the 7 " + held + " it held come back to the player (" + got + ")");
+						if (got > 0) player.Inventory.RemoveItem(held, got);
 						int back = player.Inventory.GetItemCount(item.UniqueName);
 						if (back > 0) player.Inventory.RemoveItem(item.UniqueName, back);
 					}
@@ -828,11 +859,16 @@ namespace DynamicIslands
 				}
 				case "DI_TitaniumGrill":
 				case "DI_BlastFurnace":
+				case "DI_QuickGrill":
+				case "DI_InductionGrill":
+				case "DI_ArcFurnace":
 				{
 					float a = f(made.GetComponentInChildren<CookingSlot>(true), "cookTimeMultiplier"), b = f(prefab.GetComponentInChildren<CookingSlot>(true), "cookTimeMultiplier");
 					stat = nums(a, b, "cook time factor"); return a > 0f && Mathf.Abs(a - b * ExtraUpgrades.FastCookFactor) < 0.001f;
 				}
 				case "DI_ReinforcedStorage":
+				case "DI_ReinforcedChest":
+				case "DI_ReinforcedBox":
 				{
 					var s = made.GetComponentInChildren<Storage_Small>(true); var p = prefab.GetComponentInChildren<Storage_Small>(true);
 					Inventory inv = s != null ? HarmonyLib.Traverse.Create(s).Field("inventoryReference").GetValue<Inventory>() : null;
@@ -840,6 +876,7 @@ namespace DynamicIslands
 					stat = nums(a, b, "slots"); return b > 0 && a >= b * ExtraUpgrades.StorageSlotsFactor;
 				}
 				case "DI_WideNet":
+				case "DI_LongNet":
 				{
 					float a = f(made.GetComponentInChildren<ItemCollector>(true), "maxNumberOfItems"), b = f(prefab.GetComponentInChildren<ItemCollector>(true), "maxNumberOfItems");
 					var ca = HarmonyLib.Traverse.Create(made.GetComponentInChildren<ItemCollector>(true)).Field("collectorCollider").GetValue<Collider>() as BoxCollider;
@@ -854,14 +891,18 @@ namespace DynamicIslands
 					stat = nums(a != null ? a.maxCapacity : -1f, b != null ? b.maxCapacity : -1f, "capacity"); return a != null && b != null && b.maxCapacity > 0f && Mathf.Abs(a.maxCapacity - b.maxCapacity * 2f) < 0.01f;
 				}
 				case "DI_GreenhousePlot":
+				case "DI_GreenhouseBed":
+				case "DI_AdvancedGreenhouse":
 				{
-					Cropplot plot = made.GetComponentInChildren<Cropplot>(true);
-					stat = "a crop plot with " + (plot != null ? plot.plantationSlots.Count : 0) + " slots that waters itself"; return plot != null && u.Every != null;
+					Cropplot plot = made.GetComponentInChildren<Cropplot>(true), pb = prefab.GetComponentInChildren<Cropplot>(true);
+					int sa = plot != null ? plot.plantationSlots.Count : 0, sb = pb != null ? pb.plantationSlots.Count : -1;
+					stat = "a crop plot with " + sa + " slots (base " + sb + ") that waters itself"; return plot != null && sa == sb && u.Every != null;
 				}
 				case "DI_TurboEngine":
 				{
 					Component a = made.GetComponentInChildren<MotorWheel>(true), b = prefab.GetComponentInChildren<MotorWheel>(true);
-					stat = nums(f(a, "_motorStrenght"), f(b, "_motorStrenght"), "strength") + ", " + nums(f(a, "_raftSpeed"), f(b, "_raftSpeed"), "speed") + ", " + nums(f(a, "timePerFuel"), f(b, "timePerFuel"), "time per fuel");
+					stat = nums(f(a, "_motorStrenght"), f(b, "_motorStrenght"), "strength") + ", " + nums(f(a, "_raftSpeed"), f(b, "_raftSpeed"), "speed") + ", " + nums(f(a, "timePerFuel"), f(b, "timePerFuel"), "time per fuel")
+						+ ", " + nums(f(a, "timePerFuel") * f(a, "_raftSpeed"), f(b, "timePerFuel") * f(b, "_raftSpeed"), "distance per fuel");
 					return f(b, "_motorStrenght") > 0f && f(a, "_motorStrenght") == f(b, "_motorStrenght") * ExtraUpgrades.TurboStrengthFactor
 						&& Mathf.Abs(f(a, "_raftSpeed") - f(b, "_raftSpeed") * ExtraUpgrades.TurboSpeedFactor) < 0.001f && f(a, "timePerFuel") < f(b, "timePerFuel");
 				}
@@ -882,10 +923,12 @@ namespace DynamicIslands
 				}
 				case "DI_BrightLantern":
 				case "DI_BrightLamp":
+				case "DI_RoaringFireplace":
 				{
 					Light a = made.GetComponentInChildren<Light>(true), b = prefab.GetComponentInChildren<Light>(true);
 					LightSingularityExternal xa = made.GetComponentInChildren<LightSingularityExternal>(true), xb = prefab.GetComponentInChildren<LightSingularityExternal>(true);
-					float ra = a != null ? a.range : xa != null ? xa.lightRange : -1f, rb = b != null ? b.range : xb != null ? xb.lightRange : -1f;
+					LightSingularity sa = made.GetComponentInChildren<LightSingularity>(true), sb = prefab.GetComponentInChildren<LightSingularity>(true);
+					float ra = a != null ? a.range : xa != null ? xa.lightRange : sa != null ? sa.maxRange : -1f, rb = b != null ? b.range : xb != null ? xb.lightRange : sb != null ? sb.maxRange : -1f;
 					stat = nums(ra, rb, "light range"); return rb > 0f && ra >= rb * ExtraUpgrades.LightRangeFactor - 0.001f;
 				}
 				case "DI_SteelPot":
@@ -899,19 +942,28 @@ namespace DynamicIslands
 					Scarecrow a = made.GetComponentInChildren<Scarecrow>(true), b = prefab.GetComponentInChildren<Scarecrow>(true);
 					stat = "invulnerable " + (a != null && a.invurnerable) + " vs " + (b != null && b.invurnerable); return a != null && a.invurnerable;
 				}
+				case "DI_WinchAnchor":
+				{
+					Component a = made.GetComponentInChildren<Anchor_Stationary>(true), b = prefab.GetComponentInChildren<Anchor_Stationary>(true);
+					stat = nums(f(a, "dropSpeed"), f(b, "dropSpeed"), "drop speed") + ", " + nums(f(a, "weighSpeed"), f(b, "weighSpeed"), "weigh speed");
+					return f(b, "dropSpeed") > 0f && f(b, "weighSpeed") > 0f && Mathf.Abs(f(a, "dropSpeed") - f(b, "dropSpeed") * ExtraUpgrades.AnchorSpeedFactor) < 0.001f
+						&& Mathf.Abs(f(a, "weighSpeed") - f(b, "weighSpeed") * ExtraUpgrades.AnchorSpeedFactor) < 0.001f;
+				}
 				case "DI_ComfyBed":
+				case "DI_ComfyHammock":
 				{
 					Component a = made.GetComponentInChildren<Bed>(true), b = prefab.GetComponentInChildren<Bed>(true);
 					stat = nums(f(a, "healthPercentage"), f(b, "healthPercentage"), "respawn health %") + ", " + nums(f(a, "healthRegen"), f(b, "healthRegen"), "sleep healing");
 					return f(a, "healthPercentage") == Mathf.Max(f(b, "healthPercentage"), ExtraUpgrades.BedRespawnPercent) && f(b, "healthRegen") > 0f && f(a, "healthRegen") == f(b, "healthRegen") * ExtraUpgrades.BedRegenFactor;
 				}
 			}
-			stat = "no stat check"; return true;
+			stat = "no stat check"; return false;
 		}
 
 		/// <summary>Whether the local player has a hand model of a hand-held upgrade of its own, with its better stat than the base item's.</summary>
 		static bool HeldStat(ExtraUpgrades.Upgrade u, Network_Player player, out string stat)
 		{
+			if (u.Index >= GearFirst && u.Index <= GearLast) return GearStat(u, player, out stat);
 			var c = player.GetComponentInChildren<UseItemController>(true);
 			var dict = c != null ? HarmonyLib.Traverse.Create(c).Field("connectionDictionary").GetValue<Dictionary<string, ItemConnection>>() : null;
 			ItemConnection a = null, b = null;
@@ -956,7 +1008,7 @@ namespace DynamicIslands
 				stat = hf + " " + va + " vs " + vb;
 				return vb > 0f && Mathf.Abs(va - want) < 0.001f;
 			}
-			stat = "a hand model of its own (no stat check)"; return true;
+			stat = "a hand model of its own (no stat check)"; return false;
 		}
 
 		/// <summary>Whether a renderer's property block colour differs from its material's (a tint is on).</summary>
@@ -974,6 +1026,7 @@ namespace DynamicIslands
 		/// <summary>Whether the local player's equipment has a worn upgrade's Equipment of its own, with its better stat than the base item's.</summary>
 		static bool WornStat(ExtraUpgrades.Upgrade u, Network_Player player, out string stat)
 		{
+			if (u.Index >= GearFirst && u.Index <= GearLast) return GearStat(u, player, out stat);
 			var pe = player.GetComponentInChildren<PlayerEquipment>(true);
 			Equipment[] eq = pe != null ? HarmonyLib.Traverse.Create(pe).Field("equipment").GetValue<Equipment[]>() : null;
 			Equipment a = eq != null ? eq.FirstOrDefault(e => e != null && e.equipableItem == u.Item) : null;
@@ -1007,7 +1060,7 @@ namespace DynamicIslands
 				stat = "armor " + va + " vs leather " + vb + " (want " + want + " = " + ExtraUpgrades.ArmorFactor + "x)";
 				return vb > 0 && va == want && va > vb;
 			}
-			if (field == null) { stat = "equipment of its own (no stat check)"; return true; }
+			if (field == null) { stat = "equipment of its own (no stat check)"; return false; }
 			float fa = HarmonyLib.Traverse.Create(a).Field(field).GetValue<float>(), fb = HarmonyLib.Traverse.Create(b).Field(field).GetValue<float>();
 			stat = field + " " + fa + " vs " + fb;
 			return u.Name == "DI_SwiftFlippers" ? fb > 1f && Mathf.Abs(fa - (1f + (fb - 1f) * ExtraUpgrades.FlipperBoostFactor)) < 0.001f

@@ -617,7 +617,7 @@ It counts in every world except those of the plan No custom islands.
   supplies; each level more stations, storages, item nets and supplies, up to level 10: 11 x 18 with 6 smelters, 19
   storages of everything up to Tangaroa (no titanium) and 51 nets. Stations stand in the middle, nets in the water
   round the edges. Built once by the host (`HeadStart`).
-- **Extra upgrades:** better versions of Raft's things to craft, strongly tinted with glints round them, next to the thing they improve once they are
+- **Extra upgrades:** better versions of Raft's things to craft, strongly tinted with glints round them and 3D parts of their own (metal corners, a magnet, exhaust pipes), next to the thing they improve once they are
   learned at the **upgrade research table** (a violet research table of their own, four times the cost, separate research): large battery (2x charge), titanium grill and blast furnace (cook 2x as fast), reinforced storage (1.5x
   slots), wide net (2x as wide), large fuel and water tanks (2x), greenhouse plot (waters itself), turbo engine (2x
   strength, 1.5x speed), large wind turbine (2x charge), comfy bed (heals 2x as fast, respawn at 75%), magnet hook (pulls
@@ -625,8 +625,14 @@ It counts in every world except those of the plan No custom islands.
   (loses air half as fast), rapid charger (2x per fuel), fast recycler (2x as fast), bright lantern (2x as far),
   telescope (2x zoom), titanium greatsword and spear (1.5x damage), long paddle (2x push), floodlight (2x as far),
   steel pot and fast juicer (2x as fast), titanium machete (1.5x damage, creatures too; still cuts), sturdy scarecrow (never wears out), master hammer
-  (2x repair), longbow (1.5x draw and range), bright head light and bright lamp (2x as far), lumber axe (2x as fast) and marine binoculars (2x zoom, titanium;
-  see furthest with Binoculars see through fog). Item numbers 29400 and up; one another mod already uses moves to a
+  (2x repair), longbow (1.5x draw and range), bright head light and bright lamp (2x as far), lumber axe (2x as fast), marine binoculars (2x zoom, titanium;
+  see furthest with Binoculars see through fog), studded leather armour (1.5x), deep metal detector (beeps 2x as often),
+  long shovel, long sweep net and sharp shears (1.5x reach), rapid net launcher (2x as fast), sturdy fishing rod (bites 2x
+  as fast), quick hook (pulls 1.5x, gathers 2x as fast), hardened spear (1.5x damage), reinforced small storage and storage
+  box (1.5x slots), quick grill, induction grill and arc furnace (2x as fast), long net (2x wide), greenhouse bed and
+  advanced greenhouse (water themselves), comfy hammock (as the comfy bed), winch anchor (2x as fast) and roaring
+  fireplace (2x as far). The table's menu lists what is ready to learn first and tells what an upgrade still needs, costs
+  and how much of it you carry. Item numbers 29400 and up; one another mod already uses moves to a
   free number (29600 and up), with one warning in game; the world keeps that number and joining players get it before the world.
 - The host can change them in a world: `WorldOptions` shows them; `WorldOptions +ghostrafts -privatestorage` (any
   option: blueprints, storyorder, ghostrafts, privatestorage, longvoyage, ironraft, sharedxp, nightdanger, dailyquest, rogueshark, barrels, stormdays, traderraft, upgrades, stormseas, ufo, glowsea, lightning, ghostship, whalebreach, fogbanks, kraken, fogsight, mirrorislands, minimap, fullerislands).
@@ -1031,6 +1037,9 @@ The editor scene and the gizmo shaders come from a separate Unity 2021.3.45 proj
 | `Kraken.cs` | Extra option Kraken arm: the host's rolls (seed + day, storms), `Bring` picks an edge floor and a seeded side (a due arm waits while `NearIsland` finds land within 80 m), the free arms' swipes (seeded times, every machine works them out and hurts only its own player), kind 37 rise/hits/let/tear/away to every player and the join reply; hits from `KrakenMeleePatch` (melee and spears) counted by the host; the tear removes the floor plus each side neighbour with a seeded 1 in 2 by Raft's block removal; `Tentacle`/`Arm` build the look (a deep base, 1-3 look-only arms) |
 | `Cosmetics.cs` | Cosmetic rewards (hats, trophies): their definitions (fixed indexes 29460-29466), made and registered by ExtraUpgrades like the upgrades but never craftable; the chest preset Cosmetics |
 | `ExtraUpgrades.cs` | Extra option Extra upgrades: the upgrade items (copies of Raft's items and blocks with better stats), their recipes, every machine's battery slot taking the large battery, hand models and equipment for the hand-held and worn ones |
+| `UpgradeParts.cs` | The upgrades' own 3D parts put on their models: placed blocks, hand models, worn models (only while worn), the large battery; their materials |
+| `UpgradePartsMesh.cs` | Makes the meshes of those parts from short text lists (boxes, pipes, gears, coils, crystals), without calls into Unity's engine so the lists can be previewed outside Raft |
+| `UpgradePartsSpecs.cs` | The part list of every upgrade, and the part materials |
 | `UpgradeTable.cs` | Extra option Extra upgrades: the upgrade research table - its own research and learned upgrades (saved, shared with every player), Raft's research menu switched to the upgrades while it is open |
 | `Housekeeping.cs` | Tidy up: what nothing uses any more (host copies, generated islands, the files of deleted worlds), looking through every copy of every world's state, Raft's older saves too |
 | `DropList.cs` | A drop-down list (combo box) in Raft's look: the choices open under the button, each with a line saying what it does (the world plan window's rule cards) |

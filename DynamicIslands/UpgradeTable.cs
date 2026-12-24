@@ -568,6 +568,120 @@ namespace DynamicIslands.Editor
 			finally { Applying = false; }
 		}
 
+		/// <summary>The order of the upgrades' entries: ready to learn first, then those with the fewest items left to research,
+		/// the learned ones last; the same kind of upgrade by name. (Raft sorts by the share researched and turns equal ones
+		/// round each time: with this many entries they jumped about at every opening.)</summary>
+		public static List<ExtraUpgrades.Upgrade> Order(IEnumerable<ExtraUpgrades.Upgrade> ups)
+		{
+			return ups.OrderBy(u => UpgradeTable.IsLearned(u) ? int.MaxValue : Missing(u).Count).ThenBy(u => u.Display, StringComparer.OrdinalIgnoreCase).ToList();
+		}
+
+		/// <summary>What is still to be researched at the upgrade table for an upgrade.</summary>
+		public static List<Item_Base> Missing(ExtraUpgrades.Upgrade u) { return UpgradeTable.ResearchItems(u).Where(i => !UpgradeTable.IsResearched(i)).Distinct().ToList(); }
+
+		static int Carried(Item_Base i)
+		{
+			Network_Player p = RAPI.GetLocalPlayer();
+			return i != null && p != null && p.Inventory != null ? p.Inventory.GetItemCount(i.UniqueName) : 0;
+		}
+
+		/// <summary>After Raft's own sorting (SortMenuItems), while the upgrades show: the entries in Order, striped again, and
+		/// the research items with the ones this player carries and can research first, the researched ones last.</summary>
+		internal static void Sort(Inventory_ResearchTable inv)
+		{
+			Tell(inv);
+			if (!Showing || inv == null) return;
+			var entries = new Dictionary<ExtraUpgrades.Upgrade, ResearchMenuItem>();
+			foreach (ResearchMenuItem m in inv.GetMenuItems()) { ExtraUpgrades.Upgrade u = UpgradeOf(m); if (u != null) entries[u] = m; }
+			int n = 0;
+			foreach (ExtraUpgrades.Upgrade u in Order(entries.Keys))
+			{
+				entries[u].transform.SetSiblingIndex(n);
+				entries[u].SetBackgroundAlpha(n % 2 == 0 ? 125f : 50f);
+				n++;
+			}
+			n = 0;
+			foreach (var kv in Icons(inv).Where(k => k.Value != null && k.Value.transform.parent != null && k.Value.transform.parent.gameObject != iconHolder)
+				.OrderBy(k => UpgradeTable.IsResearched(k.Key) ? 2 : Carried(k.Key) > 0 ? 0 : 1).ThenBy(k => k.Key.settings_Inventory.DisplayName, StringComparer.CurrentCultureIgnoreCase).ToList())
+				kv.Value.transform.SetSiblingIndex(n++);
+		}
+
+		static UnityEngine.UI.Text summary;
+
+		/// <summary>The line right of the slot while the upgrades show: how many are learned and ready to learn.</summary>
+		public static string Summary()
+		{
+			List<ExtraUpgrades.Upgrade> all = UpgradeTable.Teaches.ToList();
+			int learned = all.Count(UpgradeTable.IsLearned), ready = all.Count(u => !UpgradeTable.IsLearned(u) && Missing(u).Count == 0);
+			return learned + " of " + all.Count + " learned" + (learned == all.Count ? "" : "\n" + (ready > 0 ? "<color=" + Good + ">" + ready + " ready to learn</color>" : "none ready to learn"));
+		}
+
+		static void Tell(Inventory_ResearchTable inv)
+		{
+			if (inv == null) return;
+			if (summary == null)
+			{
+				if (!Showing) return;
+				// (a copy of Raft's own "Researched" text beside the slot, without what translates it)
+				var from = Traverse.Create(inv).Field("researchedText").GetValue<UnityEngine.UI.Text>();
+				if (from == null) return;
+				summary = UnityEngine.Object.Instantiate(from, from.transform.parent);
+				summary.name = "DI_UpgradeSummary";
+				foreach (MonoBehaviour b in summary.GetComponents<MonoBehaviour>()) if (b != null && b.GetType().Name == "Localize") UnityEngine.Object.DestroyImmediate(b);
+				RectTransform r = summary.rectTransform;
+				r.anchoredPosition += new Vector2(172f, 0f);
+				r.sizeDelta = new Vector2(190f, 50f);
+				summary.alignment = TextAnchor.MiddleRight;
+				summary.supportRichText = true;
+				summary.raycastTarget = false;
+				summary.resizeTextMaxSize = 18;
+			}
+			summary.gameObject.SetActive(Showing);
+			if (Showing) summary.text = Summary();
+		}
+
+		const string Good = "#8FE08F", Lacking = "#FFB070";
+		static string Name(Item_Base i) { return i != null && i.settings_Inventory != null ? i.settings_Inventory.DisplayName : "?"; }
+
+		/// <summary>What pointing at an upgrade's entry adds under its description: what it still needs, and its cost with what
+		/// this player carries.</summary>
+		public static string EntryText(ExtraUpgrades.Upgrade u)
+		{
+			if (u == null || u.Item == null) return "";
+			List<Item_Base> missing = Missing(u);
+			string state = UpgradeTable.IsLearned(u) ? "<color=" + Good + ">Learned: craft it in the crafting menu.</color>"
+				: missing.Count == 0 ? "<color=" + Good + ">Ready to learn.</color>"
+				: "Research first: " + string.Join(", ", missing.Select(i => Carried(i) > 0 ? "<color=" + Good + ">" + Name(i) + " (you have it)</color>" : Name(i)).ToArray()) + ".";
+			string cost = string.Join(", ", (u.Item.settings_recipe.NewCost ?? new CostMultiple[0]).Where(c => c.items != null && c.items.Length > 0).Select(c =>
+			{
+				int have = c.items.Where(i => i != null).Distinct().Sum(i => Carried(i));
+				return "<color=" + (have >= c.amount ? Good : Lacking) + ">" + c.amount + " " + Name(c.items[0]) + " (" + have + ")</color>";
+			}).ToArray());
+			return state + "\nCosts (you have): " + cost;
+		}
+
+		/// <summary>What pointing at a research item adds: whether it is researched here, and which upgrades need it.</summary>
+		public static string ItemText(Item_Base item)
+		{
+			if (item == null) return "";
+			List<ExtraUpgrades.Upgrade> uses = UpgradeTable.Teaches.Where(u => !UpgradeTable.IsLearned(u) && UpgradeTable.ResearchItems(u).Contains(item)).ToList();
+			int have = Carried(item);
+			string state = UpgradeTable.IsResearched(item) ? "<color=" + Good + ">Researched here.</color>"
+				: have > 0 ? "<color=" + Good + ">You have " + have + ": put one on the table to research it.</color>" : "Not researched here yet.";
+			if (uses.Count == 0) return state;
+			return state + "\nFor: " + string.Join(", ", Order(uses).Take(5).Select(u => u.Display).ToArray()) + (uses.Count > 5 ? " and " + (uses.Count - 5) + " more" : "") + ".";
+		}
+
+		/// <summary>Adds a text under the description the inventory shows for what the pointer is on.</summary>
+		internal static void Describe(string more)
+		{
+			Network_Player p = RAPI.GetLocalPlayer();
+			UnityEngine.UI.Text t = p != null && p.Inventory != null ? Traverse.Create(p.Inventory).Field("itemDescriptionText").GetValue<UnityEngine.UI.Text>() : null;
+			if (t == null || string.IsNullOrEmpty(more)) return;
+			t.supportRichText = true;
+			t.text = t.text + "\n" + more;
+		}
+
 		/// <summary>The pools changed (or a world loaded): the menu again, if it shows the upgrades.</summary>
 		internal static void Refresh()
 		{
@@ -709,6 +823,43 @@ namespace DynamicIslands.Editor
 				if (!__instance.GetMenuItems().Any(m => m != null && !UpgradeTableMenu.IsModEntry(m) && m.ContainsItem(item))) __result = false;
 			}
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [upgrade table] Can research: " + e.Message); }
+		}
+	}
+
+	/// <summary>The upgrade table's menu: its own order after Raft's sorting, and more to read about what the pointer is on
+	/// (what an upgrade still needs and costs, which upgrades a research item is for). Each player's own screen only.</summary>
+	[HarmonyPatch]
+	static class UpgradeTableReadPatch
+	{
+		static bool warned;
+		static void Warn(Exception e) { if (!warned) { warned = true; Debug.LogWarning("[CUSTOM ISLANDS] [upgrade table] The menu's texts: " + e.Message); } }
+
+		[HarmonyPatch(typeof(Inventory_ResearchTable), "SortMenuItems")]
+		[HarmonyPostfix]
+		static void Sorted(Inventory_ResearchTable __instance) { try { UpgradeTableMenu.Sort(__instance); } catch (Exception e) { Warn(e); } }
+
+		[HarmonyPatch(typeof(ResearchMenuItem), "PointerEnter")]
+		[HarmonyPostfix]
+		static void Entry(ResearchMenuItem __instance)
+		{
+			try { if (UpgradeTableMenu.Showing) UpgradeTableMenu.Describe(UpgradeTableMenu.EntryText(UpgradeTableMenu.UpgradeOf(__instance))); }
+			catch (Exception e) { Warn(e); }
+		}
+
+		[HarmonyPatch(typeof(AvaialableResearchItem), "PointerEnter")]
+		[HarmonyPostfix]
+		static void Icon(AvaialableResearchItem __instance)
+		{
+			try { if (UpgradeTableMenu.Showing) UpgradeTableMenu.Describe(UpgradeTableMenu.ItemText(__instance.Item)); }
+			catch (Exception e) { Warn(e); }
+		}
+
+		[HarmonyPatch(typeof(BingoMenuItem), "UnityEngine.EventSystems.IPointerEnterHandler.OnPointerEnter")]
+		[HarmonyPostfix]
+		static void Tick(BingoMenuItem __instance)
+		{
+			try { if (UpgradeTableMenu.Showing) UpgradeTableMenu.Describe(UpgradeTableMenu.ItemText(__instance.BingoItem)); }
+			catch (Exception e) { Warn(e); }
 		}
 	}
 

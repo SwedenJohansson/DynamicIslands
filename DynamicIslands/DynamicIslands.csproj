@@ -187,6 +187,9 @@
     <Compile Include="ReadyPieces.cs" />
     <Compile Include="LaserBeam.cs" />
     <Compile Include="UpgradeTable.cs" />
+    <Compile Include="UpgradeParts.cs" />
+    <Compile Include="UpgradePartsMesh.cs" />
+    <Compile Include="UpgradePartsSpecs.cs" />
     <Compile Include="GenFeatures.cs" />
     <Compile Include="PcCheck.cs" />
     <Compile Include="VersionMismatch.cs" />
@@ -357,6 +360,9 @@
     <Compile Include="DevTestsLevels.cs" />
     <Compile Include="DevTestsLevelsMore.cs" />
     <Compile Include="DevTestsUpgradeShots.cs" />
+    <Compile Include="DevTestsUpgradeParts.cs" />
+    <Compile Include="DevTestsUpgradeGear.cs" />
+    <Compile Include="DevTestsRaftUpgrades.cs" />
     <Compile Include="DevTestsShowcase.cs" />
     <Compile Include="DevTestsMoreB.cs" />
     <Compile Include="ChoiceWindow.cs" />

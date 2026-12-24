@@ -10,6 +10,18 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **19 new extra upgrades** (players): for the hand a deep metal detector (beeps twice as often), a long shovel, a long
+  sweep net and sharp shears (reach half again as far), a rapid net launcher, a sturdy fishing rod, a quick hook and a
+  hardened spear; for the raft a reinforced small storage and storage box (half as many slots again), a quick grill, an
+  induction grill and an arc furnace (twice as fast), a long net, a greenhouse bed and an advanced greenhouse (water
+  themselves), a comfy hammock, a winch anchor and a roaring fireplace. Learned at the upgrade research table like the others.
+- **Every extra upgrade has 3D parts of its own** (players): until now an upgrade was Raft's model in another colour.
+  All of them, the earlier ones and the upgrade research table too, now have new parts built onto them, so you can tell
+  them by their shape. Their icons have two small arrowheads in the corner.
+- **Upgrade research table: a clearer menu** (players): what is ready to learn comes first, then what needs the fewest
+  items; the order no longer changes each time you open it, and a line beside the slot says how many are learned and
+  how many are ready. Point at an upgrade to read which items are still to be researched, what it costs and how much of
+  it you carry; point at a research item to read which upgrades it is for.
 - **Fixed: Bosses that knocked you out with one slap** (players, thanks for the report from Star Fort): five islands
   (Star Fort, The Great Fen, The Last Kingdom, Primeval Park and Twin Forges) have Raft's mother bear as their boss and
   made her hit twice as hard or more, which is a player's whole health at once. No animal on an island takes more than 60
