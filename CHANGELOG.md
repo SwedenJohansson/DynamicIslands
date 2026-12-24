@@ -18,7 +18,7 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Fixed: A Screecher's damage setting did nothing**: its damage is in the stone it drops. The three islands with a
   stronger Screecher (Heart of Fire, General Post Office, Radio Tower Remade) have one now, in multiplayer too.
 - **Fixed: Small boulders glued to steep cliffs** (players): on some 40 islands, most of them on Star Fort, Shelter Atoll
-  and Old Mine Islet, small scattered boulders hung half out in the air from a steep cliff. They sit in the rock now.
+  and Old Mine Islet, small scattered boulders hung half out in the air from a steep cliff. They lean with the rock now, their foot in it.
 - **Fixed: Ladders in The Long Game that could not be climbed** (players): Raft's ladders are climbed from one side
   only, and some faced the wrong way or had something hanging in front of them. The crow's nest on The Green Room
   (a main quest step), all eight floors and the roof of the glass towers on The Tin Moon Fair and The Final Square,

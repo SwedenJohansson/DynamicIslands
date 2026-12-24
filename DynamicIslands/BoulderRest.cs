@@ -4,17 +4,16 @@ using UnityEngine;
 namespace DynamicIslands.Editor
 {
 	/// <summary>
-	/// A small boulder scattered on a steep cliff is set into the rock when its island comes up in a world. Scattering puts a
-	/// rock's middle on the ground: on a wall steeper than about 50 degrees half of it hung out in the air, as if glued on
-	/// (a player's picture of Star Fort, 12-24; some 90 on 40 library islands). It goes in along the wall's own slope until a
-	/// little more than half of it is in the rock, as Raft's own cliffs hold their boulders. One that something stands on or
-	/// touches, one with settings of its own and the big ones that make up a cliff stay where they are.
+	/// A small boulder scattered on a steep cliff leans with the rock when its island comes up in a world, its foot in it, as
+	/// Raft's own cliffs hold theirs. Scattering puts a rock level with its middle on the ground: on a wall steeper than about
+	/// 48 degrees half of it hung out in the air, as if glued on (a player's picture of Star Fort, 12-24; some 90 on 40 library
+	/// islands). One that something stands on, one with settings of its own and the big ones that make up a cliff stay.
 	/// </summary>
 	public class BoulderRest : MonoBehaviour
 	{
 		static readonly Regex Small = new Regex(@"^(CaravanIsland_)?(SmallBoulder\d|SmallRock_\d)", RegexOptions.IgnoreCase);
-		/// <summary>Ground flatter than this (its normal's height) holds a boulder; the air under its outer side that is let be (m).</summary>
-		const float Steep = 0.64f, Air = 0.7f, Biggest = 7f;
+		/// <summary>The slope (degrees) from which a boulder leans, how much of its height goes into the wall, and the highest that counts as small (m).</summary>
+		const float Steep = 48f, InWall = 0.33f, Biggest = 7f;
 
 		public static void Mark(GameObject go, IslandObject o)
 		{
@@ -44,32 +43,36 @@ namespace DynamicIslands.Editor
 			if (rs.Length == 0) return false;
 			Bounds box = rs[0].bounds;
 			foreach (Renderer r in rs) box.Encapsulate(r.bounds);
-			float size = (box.extents.x + box.extents.y + box.extents.z) / 3f;
-			if (size < 0.4f || box.size.y > Biggest) return false;
-			RaycastHit at;
-			if (!Land(new Vector3(box.center.x, box.max.y + 30f, box.center.z), Vector3.down, 90f, root, out at) || at.normal.y > Steep) return false;
-			// the wall as the rock meets it: straight in from outside
-			Vector3 outward = at.normal;
-			RaycastHit wall;
-			if (!Land(box.center + outward * (size * 2.5f), -outward, size * 6f, root, out wall)) return false;
-			if (wall.normal.y > Steep) return false;
-			// air under its outer side
-			Vector3 flat = new Vector3(wall.normal.x, 0f, wall.normal.z).normalized;
-			RaycastHit below;
-			Vector3 lip = new Vector3(box.center.x, box.center.y, box.center.z) + flat * (size * 0.6f);
-			if (Land(lip, Vector3.down, 60f, root, out below) && box.min.y - below.point.y < Air) return false;
-			// something on it or against it: it may be a step or a seat
-			foreach (Collider c in Physics.OverlapBox(box.center, box.extents + Vector3.one * 0.25f, Quaternion.identity, ~0, QueryTriggerInteraction.Ignore))
+			float high = box.size.y, reach = Mathf.Min(box.extents.x, box.extents.z) * 0.8f;
+			if (high < 0.5f || high > Biggest || reach < 0.2f) return false;
+			// the wall under it: the ground all round, a little inside its edge
+			var ring = new Vector3[8];
+			float low = float.MaxValue, top = float.MinValue;
+			for (int i = 0; i < ring.Length; i++)
 			{
-				if (c is TerrainCollider || c.transform.IsChildOf(rock) || !c.transform.IsChildOf(root)) continue;
-				if (c.GetComponentInParent<BoulderRest>() != null) continue;
-				return false;
+				float a = i * Mathf.PI / 4f;
+				RaycastHit h;
+				if (!Land(new Vector3(box.center.x + Mathf.Cos(a) * reach, box.max.y + 30f, box.center.z + Mathf.Sin(a) * reach), Vector3.down, 120f, root, out h)) return false;
+				ring[i] = h.point;
+				low = Mathf.Min(low, h.point.y);
+				top = Mathf.Max(top, h.point.y);
 			}
-			Vector3 middle = wall.point - wall.normal * (size * 0.15f);
-			// (only ever into the wall: one that is in it deeper already stays)
-			Vector3 move = middle - box.center;
-			if (Vector3.Dot(move, wall.normal) > 0f) return false;
-			rock.position += move;
+			if (Mathf.Atan2(top - low, reach * 2f) * Mathf.Rad2Deg < Steep) return false;
+			if (box.min.y - low < Mathf.Max(0.35f, high * 0.25f)) return false; // (deep enough in it already)
+			// something standing on it: it is a step or a seat
+			foreach (Collider c in Physics.OverlapBox(new Vector3(box.center.x, box.max.y, box.center.z), new Vector3(box.extents.x * 0.7f, 0.25f, box.extents.z * 0.7f), Quaternion.identity, ~0, QueryTriggerInteraction.Ignore))
+				if (!(c is TerrainCollider) && !c.transform.IsChildOf(rock) && c.transform.IsChildOf(root) && c.GetComponentInParent<BoulderRest>() == null) return false;
+			Vector3 middle = Vector3.zero, normal = Vector3.zero;
+			for (int i = 0; i < ring.Length; i++) middle += ring[i] / ring.Length;
+			for (int i = 0; i < ring.Length; i++) normal += Vector3.Cross(ring[(i + 1) % ring.Length] - middle, ring[i] - middle);
+			normal = normal.normalized;
+			if (normal.y < 0f) normal = -normal;
+			// leaning with the wall, its foot a third of its height in it
+			Vector3 onWall = box.center - normal * Vector3.Dot(box.center - middle, normal);
+			Vector3 pivot = rock.position - box.center;
+			Quaternion lean = Quaternion.FromToRotation(Vector3.up, normal);
+			rock.rotation = lean * rock.rotation;
+			rock.position = onWall + normal * (high * (0.5f - InWall)) + lean * pivot;
 			return true;
 		}
 
