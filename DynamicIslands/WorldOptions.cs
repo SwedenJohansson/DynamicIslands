@@ -227,6 +227,7 @@ namespace DynamicIslands.Editor
 			ResetStep("StormDays.Reset", () => global::DynamicIslands.Editor.StormDays.Reset());
 			ResetStep("WhaleBreach.Reset", () => global::DynamicIslands.Editor.WhaleBreach.Reset());
 			ResetStep("Kraken.Reset", () => global::DynamicIslands.Editor.Kraken.Reset());
+			ResetStep("OptionLooks.Reset", () => OptionLooks.Reset());
 			ResetStep("FogSight.Reset", () => global::DynamicIslands.Editor.FogSight.Reset());
 			ResetStep("GhostShip.Reset", () => global::DynamicIslands.Editor.GhostShip.Reset());
 			ResetStep("GlowSea.Reset", () => global::DynamicIslands.Editor.GlowSea.Reset());
@@ -351,6 +352,7 @@ namespace DynamicIslands.Editor
 			ResetStep("StormDays.Reset", () => global::DynamicIslands.Editor.StormDays.Reset());
 			ResetStep("WhaleBreach.Reset", () => global::DynamicIslands.Editor.WhaleBreach.Reset());
 			ResetStep("Kraken.Reset", () => global::DynamicIslands.Editor.Kraken.Reset());
+			ResetStep("OptionLooks.Reset", () => OptionLooks.Reset());
 			ResetStep("FogSight.Reset", () => global::DynamicIslands.Editor.FogSight.Reset());
 			ResetStep("GhostShip.Reset", () => global::DynamicIslands.Editor.GhostShip.Reset());
 			ResetStep("GlowSea.Reset", () => global::DynamicIslands.Editor.GlowSea.Reset());

@@ -141,7 +141,7 @@ namespace DynamicIslands.Editor
 	/// <summary>
 	/// The glow itself, on this machine, while GlowSea.Level > 0. Every part fades with the level:
 	///   sparks on the waves (they follow the waves through a grid of the sea's heights) and some drifting under them;
-	///   soft blue patches lying on the water; bright sparks stirred up around a swimmer; halos on Raft's fish;
+	///   jellyfish with beating bells drifting under the waves; soft blue patches lying on the water; bright sparks stirred up around a swimmer; halos on Raft's fish;
 	///   a ring at a cast bobber and a flash when a fish takes the bait; a blue light low over the water at the raft;
 	///   and a little blue in the water's own glow (UltimateWater's emission colour).
 	/// </summary>
@@ -186,7 +186,7 @@ namespace DynamicIslands.Editor
 
 		internal string Describe()
 		{
-			return "sparks " + SparkCount + ", patches " + PatchCount + ", fish halos " + haloCount + " in " + fishSystems.Count + " schools, light " + LightIntensity.ToString("0.0") +
+			return "sparks " + SparkCount + ", patches " + PatchCount + ", fish halos " + haloCount + " in " + fishSystems.Count + " schools, " + JellyCount + " jellyfish, light " + LightIntensity.ToString("0.0") +
 				", water emission " + (emissionSet ? WaterEmission.ToString() : "unchanged");
 		}
 
@@ -295,6 +295,61 @@ namespace DynamicIslands.Editor
 			return Mathf.Lerp(a, b, tz);
 		}
 
+		#region Jellyfish
+
+		/// <summary>One glowing jellyfish: where it swims, how big it is, its beat.</summary>
+		class Jelly { public Transform Body; public Vector3 Pos; public float Heading, Size, Depth, Beat, Phase; }
+
+		const int Jellies = 9;
+		const float JellyRange = 34f;
+		readonly List<Jelly> jellies = new List<Jelly>();
+		static readonly Color[] JellyColours = { new Color(0.25f, 0.75f, 1f), new Color(0.7f, 0.4f, 1f), new Color(0.3f, 1f, 0.75f) };
+
+		/// <summary>Tests: how many jellyfish swim round the raft, and the nearest one to a point.</summary>
+		internal int JellyCount { get { return jellies.Count(j => j.Body != null && j.Body.GetComponentInChildren<Renderer>() != null); } }
+		internal Transform NearestJelly(Vector3 to) { return jellies.Where(j => j.Body != null).OrderBy(j => (j.Body.position - to).sqrMagnitude).Select(j => j.Body).FirstOrDefault(); }
+
+		void PlaceJelly(Jelly j, bool anywhere)
+		{
+			// (one left behind comes back at the edge, in the dark)
+			float a = Rand(0f, Mathf.PI * 2f), d = anywhere ? Rand(6f, JellyRange * 0.8f) : JellyRange * 0.92f;
+			j.Pos = centre + new Vector3(Mathf.Cos(a) * d, 0f, Mathf.Sin(a) * d);
+			j.Heading = Rand(0f, 360f); j.Size = Rand(0.34f, 0.72f); j.Depth = Rand(0.75f, 2.2f); j.Beat = Rand(0.36f, 0.5f); j.Phase = Rand(0f, 10f);
+		}
+
+		/// <summary>The jellyfish drift under the waves, pushed on by each beat of the bell; they come up as the glow begins and
+		/// sink away with it. Each player's own, like the sparks: only looks.</summary>
+		void SwimJellies(float level, float dt)
+		{
+			while (jellies.Count < Jellies)
+			{
+				var j = new Jelly();
+				PlaceJelly(j, true);
+				var go = new GameObject("Jellyfish");
+				go.transform.SetParent(transform, false);
+				OptionParts.Set(go, "Jelly", JellyColours[jellies.Count % 3 == 1 ? 1 : jellies.Count % 3 == 2 ? 2 : 0]);
+				foreach (Renderer r in go.GetComponentsInChildren<Renderer>(true)) { r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; r.receiveShadows = false; }
+				j.Body = go.transform;
+				jellies.Add(j);
+			}
+			foreach (Jelly j in jellies)
+			{
+				if (j.Body == null) continue;
+				if (Flat(j.Pos - centre).magnitude > JellyRange) PlaceJelly(j, false);
+				float t = Mathf.Repeat(Time.time * j.Beat + j.Phase, 1f);
+				// (the bell closes fast and opens slowly)
+				float shut = t < 0.3f ? Mathf.Sin(t / 0.3f * Mathf.PI * 0.5f) : Mathf.Cos((t - 0.3f) / 0.7f * Mathf.PI * 0.5f);
+				j.Heading += Mathf.Sin(Time.time * 0.13f + j.Phase) * 6f * dt;
+				j.Pos += Quaternion.Euler(0f, j.Heading, 0f) * Vector3.forward * ((0.12f + 0.5f * shut) * dt);
+				float y = SeaY(j.Pos.x, j.Pos.z) - j.Depth - j.Size * 0.8f + 0.18f * shut - (1f - level) * 7f;
+				j.Body.position = new Vector3(j.Pos.x, y, j.Pos.z);
+				j.Body.rotation = Quaternion.Euler(0f, j.Heading, 0f) * Quaternion.Euler(16f + 6f * shut, 0f, 5f * Mathf.Sin(Time.time * 0.4f + j.Phase));
+				j.Body.localScale = new Vector3(1f - 0.2f * shut, 1f + 0.16f * shut, 1f - 0.2f * shut) * j.Size;
+			}
+		}
+
+		#endregion
+
 		Color32 Blue(float bright)
 		{
 			// (deep blue to cyan, now and then nearly white: one flat colour looked like a sheet)
@@ -341,6 +396,7 @@ namespace DynamicIslands.Editor
 			Draw(patchPs, patches, level, dt, false);
 			StirAroundSwimmer(level, dt);
 			Draw(stirPs, stirred, level, dt, false, true);
+			SwimJellies(level, dt);
 			FishHalos(level);
 			Bobbers(level, dt);
 			Lights(level);

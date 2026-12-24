@@ -123,9 +123,12 @@ namespace DynamicIslands.Editor
 			foreach (Renderer r in p.GetComponentsInChildren<Renderer>(true))
 			{
 				if (r is ParticleSystemRenderer) continue;
+				if (UpgradeParts.IsPart(r)) continue;
 				if (on) WorldRandomizer.TintTextures(r, c);
 				else Untint(r);
 			}
+			// (and its own bands, studs and crest: a silver or golden barrel is told by its shape too)
+			OptionParts.Set(p.gameObject, !on ? null : c == GoldTint ? "BarrelGold" : "BarrelSilver");
 		}
 
 		/// <summary>Only this mod's tinted copies back to the material's own textures: the rest of the renderer's property block stays

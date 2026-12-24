@@ -15,9 +15,16 @@ namespace DynamicIslands.Editor
 		/// <summary>Lists tried out in game instead of OptionPartsSpecs' (dev command CIOptionParts).</summary>
 		internal static readonly Dictionary<string, string> Tried = new Dictionary<string, string>();
 
+		/// <summary>A list by its name, or several as one ("A+B"); null when one isn't there.</summary>
 		public static string SpecOf(string key)
 		{
 			string s;
+			if (key != null && key.IndexOf('+') > 0)
+			{
+				var sb = new System.Text.StringBuilder();
+				foreach (string k in key.Split('+')) { s = SpecOf(k); if (s == null) return null; sb.Append(s).Append("\nat 0,0,0\nturn 0,0,0\nbone -\non -\nmat steel\n"); }
+				return sb.ToString();
+			}
 			return key != null && (Tried.TryGetValue(key, out s) || OptionPartsSpecs.All.TryGetValue(key, out s)) ? s : null;
 		}
 

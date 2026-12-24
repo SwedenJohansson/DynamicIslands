@@ -187,6 +187,7 @@
     <Compile Include="ReadyPieces.cs" />
     <Compile Include="LaserBeam.cs" />
     <Compile Include="UpgradeTable.cs" />
+    <Compile Include="OptionLooks.cs" />
     <Compile Include="OptionParts.cs" />
     <Compile Include="OptionPartsSpecs.cs" />
     <Compile Include="UpgradeParts.cs" />

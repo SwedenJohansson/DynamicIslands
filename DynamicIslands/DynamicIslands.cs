@@ -437,6 +437,7 @@ namespace DynamicIslands
 			catch (Exception e) { TickError("Quest counts", e); }
 			try { DailyQuest.Tick(); }
 			catch (Exception e) { TickError("Daily quest", e); }
+			try { OptionLooks.Tick(); } catch (Exception ex) { TickError("World options' looks", ex); }
 			try { RogueShark.Tick(); }
 			catch (Exception e) { TickError("Rogue shark", e); }
 			try { StormDays.Tick(); }
