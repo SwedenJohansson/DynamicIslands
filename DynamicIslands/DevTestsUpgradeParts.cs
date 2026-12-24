@@ -135,7 +135,7 @@ namespace DynamicIslands
 		{
 			var s = new StringBuilder();
 			s.AppendLine("root " + root.name + " | scale " + root.transform.lossyScale.ToString("F4"));
-			s.AppendLine("tint " + UpF(u.Tint.r) + " " + UpF(u.Tint.g) + " " + UpF(u.Tint.b) + " shine " + UpF(u.ShineColor.r) + " " + UpF(u.ShineColor.g) + " " + UpF(u.ShineColor.b));
+			if (u != null) s.AppendLine("tint " + UpF(u.Tint.r) + " " + UpF(u.Tint.g) + " " + UpF(u.Tint.b) + " shine " + UpF(u.ShineColor.r) + " " + UpF(u.ShineColor.g) + " " + UpF(u.ShineColor.b));
 			foreach (Transform t in root.GetComponentsInChildren<Transform>(true))
 			{
 				bool shown = true;

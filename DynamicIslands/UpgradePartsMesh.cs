@@ -23,6 +23,8 @@ namespace DynamicIslands.Editor
 	///     frame P sx,sy,sz,wall          ring P R,r [a=arc]                    ball P r | rx,ry,rz    dome P r,h
 	///     gem P r,h [n]                  gear P R,h [n=teeth]                  coil P R,h,wire [n=turns]
 	///     fin P sx,sy,sz                 leaf P width,length,bend              pipe r P P P ...
+	///     horn P r,length[,bend]         (curved and pointed: a tusk, a spike, a hook; bends towards +Z, degrees)
+	///     lathe P r,y r,y r,y ...        (a turned profile, bottom to top: a hull, a bell, a bottle)
 	///   Every shape: r=ex,ey,ez turned; m=material; *x *y *z also mirrored; spin=k that many round the Y axis;
 	///     rep=k:dx,dy,dz that many in a row.
 	/// </summary>
@@ -122,7 +124,7 @@ namespace DynamicIslands.Editor
 			else
 			{
 				p = ToVec(args[0]);
-				float[] s = args[1];
+				float[] s = args.Count > 1 ? args[1] : new float[0];
 				switch (w[0])
 				{
 					case "box": Box(new Vector3(s[0], s[1], s[2]), bevel >= 0f ? bevel : 0.12f * Mathf.Min(s[0], Mathf.Min(s[1], s[2]))); break;
@@ -137,6 +139,8 @@ namespace DynamicIslands.Editor
 					case "gear": Gear(s[0], s[1], n > 0 ? n : 10); break;
 					case "coil": Coil(s[0], s[1], s[2], n > 0 ? n : 5); break;
 					case "fin": Fin(new Vector3(s[0], s[1], s[2])); break;
+					case "horn": Horn(s[0], s[1], s.Length > 2 ? s[2] : 0f, n > 0 ? n : 8); break;
+					case "lathe": Lathe(args, n > 0 ? n : 20); break;
 					case "leaf": Leaf(s[0], s[1], s.Length > 2 ? s[2] : 0f); break;
 					default: throw new FormatException("unknown shape " + w[0]);
 				}
@@ -456,6 +460,56 @@ namespace DynamicIslands.Editor
 			Vector3 a = new Vector3(-h.x, -h.y, 0f), b = new Vector3(h.x, -h.y, 0f), c = new Vector3(-h.x, h.y, 0f), z = new Vector3(0f, 0f, h.z), mid = (a + b + c) / 3f;
 			Face(mid, a + z, b + z, c + z); Face(mid, a - z, b - z, c - z);
 			Face(mid, a - z, b - z, b + z, a + z); Face(mid, b - z, c - z, c + z, b + z); Face(mid, c - z, a - z, a + z, c + z);
+		}
+
+		/// <summary>A curved horn growing up from the origin, thinner to a point, bending over towards +Z.</summary>
+		void Horn(float r, float len, float bend, int n)
+		{
+			int rows = Mathf.Abs(bend) > 1f ? 6 : 3;
+			Vector3 c = Vector3.zero;
+			Vector3[] last = null, lastN = null;
+			for (int j = 0; j <= rows; j++)
+			{
+				float k = j / (float)rows; double b = bend * k * Math.PI / 180.0;
+				Vector3 d = new Vector3(0f, (float)Math.Cos(b), (float)Math.Sin(b)), e = new Vector3(0f, -(float)Math.Sin(b), (float)Math.Cos(b));
+				if (j > 0) c += d * (len / rows);
+				float q = r * (float)Math.Pow(1f - k, 0.8);
+				var ring = new Vector3[n]; var nor = new Vector3[n];
+				for (int i = 0; i < n; i++)
+				{
+					double a = 2.0 * Math.PI * i / n;
+					Vector3 o = Vector3.right * (float)Math.Cos(a) + e * (float)Math.Sin(a);
+					ring[i] = c + o * q; nor[i] = Norm(o + d * (r / len));
+				}
+				if (last != null) for (int i = 0; i < n; i++) { int x = (i + 1) % n; Quad(last[i], last[x], ring[x], ring[i], lastN[i], lastN[x], nor[x], nor[i]); }
+				else for (int i = 0; i < n; i++) Face(Vector3.up * len, Vector3.zero, ring[i], ring[(i + 1) % n]);
+				last = ring; lastN = nor;
+			}
+		}
+
+		/// <summary>A profile (r,y pairs, bottom to top) turned round Y: smooth over shallow bends, an edge at sharp ones.</summary>
+		void Lathe(List<float[]> args, int n)
+		{
+			int m = args.Count - 1;
+			if (m < 2) throw new FormatException("a lathe needs two points");
+			var nor = new Vector2[m - 1];
+			for (int j = 0; j + 1 < m; j++)
+			{
+				float dr = args[j + 2][0] - args[j + 1][0], dy = args[j + 2][1] - args[j + 1][1], l = (float)Math.Sqrt(dr * dr + dy * dy);
+				nor[j] = l < 1e-9f ? new Vector2(1f, 0f) : new Vector2(dy / l, -dr / l);
+			}
+			for (int j = 0; j + 1 < m; j++)
+			{
+				Vector2 lo = nor[j], hi = nor[j];
+				if (j > 0 && Vector2.Dot(nor[j - 1], nor[j]) > 0.75f) lo = nor[j - 1] + nor[j];
+				if (j + 2 < m && Vector2.Dot(nor[j + 1], nor[j]) > 0.75f) hi = nor[j + 1] + nor[j];
+				float r0 = args[j + 1][0], y0 = args[j + 1][1], r1 = args[j + 2][0], y1 = args[j + 2][1];
+				for (int i = 0; i < n; i++)
+				{
+					float a = 360f * i / n, b = 360f * (i + 1) / n;
+					Quad(Round(r0, y0, a), Round(r0, y0, b), Round(r1, y1, b), Round(r1, y1, a), Norm(Round(lo.x, lo.y, a)), Norm(Round(lo.x, lo.y, b)), Norm(Round(hi.x, hi.y, b)), Norm(Round(hi.x, hi.y, a)));
+				}
+			}
 		}
 
 		/// <summary>A leaf growing up from the origin, seen from both sides, bending over towards +Z.</summary>

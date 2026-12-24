@@ -46,7 +46,7 @@ namespace DynamicIslands.Editor
 		public const float Chance = 1f / 8f, StormChance = 0.25f, StaySeconds = 60f, RiseSeconds = 3f, SinkSeconds = 3f;
 		/// <summary>How deep the arms' bases are, in metres under the deck.</summary>
 		public const float Depth = 18f;
-		const int SaltDay = 727, SaltTime = 728, SaltStorm = 729, SaltEvent = 730, SaltNeighbour = 731, SaltEdge = 732, SaltExtra = 733, SaltColour = 734;
+		const int SaltDay = 727, SaltTime = 728, SaltStorm = 729, SaltEvent = 730, SaltNeighbour = 731, SaltEdge = 732, SaltExtra = 733, SaltColour = 734, SaltHead = 735;
 
 		public static bool On { get { return WorldOptions.On(WorldOptions.Kraken); } }
 		static int Today { get { try { return WorldManager.DayCounter; } catch { return 0; } } }
@@ -98,6 +98,8 @@ namespace DynamicIslands.Editor
 
 		public static void Tick()
 		{
+			// (its shapes are made ahead, on another thread)
+			if (On && LoadSceneManager.IsGameSceneLoaded) KrakenLooks.Prepare();
 			if (pending != null)
 			{
 				IslandNetMessage p = pending; float since = pendingSince;
@@ -233,16 +235,6 @@ namespace DynamicIslands.Editor
 		}
 
 		public static readonly string[] ColouringNames = { "purple", "green", "blue" };
-
-		static void Colours(int colouring, out Color body, out Color band, out Color sucker)
-		{
-			switch (colouring)
-			{
-				case 1: body = new Color(0.40f, 0.60f, 0.38f); band = new Color(0.22f, 0.42f, 0.26f); sucker = new Color(0.85f, 0.92f, 0.70f); break;
-				case 2: body = new Color(0.36f, 0.48f, 0.68f); band = new Color(0.20f, 0.30f, 0.55f); sucker = new Color(0.75f, 0.85f, 0.95f); break;
-				default: body = new Color(0.62f, 0.38f, 0.62f); band = new Color(0.55f, 0.22f, 0.32f); sucker = new Color(0.95f, 0.72f, 0.75f); break;
-			}
-		}
 
 		static IslandNetMessage RiseMessage(int number, uint block, int side, int seed, int need, float stay, int hits, float elapsed)
 		{
@@ -441,31 +433,29 @@ namespace DynamicIslands.Editor
 			}
 		}
 
-		/// <summary>One tentacle: tapered capsules along a Catmull-Rom curve through Ctrl (pivot space), rising from Ctrl
-		/// moved Sunk metres down, swaying more toward the tip.</summary>
+		/// <summary>One tentacle: a mesh of KrakenMesh bent along a Catmull-Rom curve through Ctrl (parent's space), rising from
+		/// Ctrl moved down, swaying more toward the tip.</summary>
 		public class Tentacle : MonoBehaviour
 		{
 			public Vector3[] Ctrl;
 			public Vector3 Side, Out;
+			/// <summary>Where its suckers look at the root (the inside of its curl).</summary>
+			public Vector3 Inside;
 			/// <summary>0 = all under the sea, 1 = in place.</summary>
 			public float Up;
 			public float Thick = 1f, Sway = 1f, Phase0;
 			/// <summary>The curve's t where it comes out of the water (the taper is measured from there).</summary>
 			public float Surface = 0.3f;
 			public Vector3 Push;
-			public int N = 40;
+			/// <summary>How many steps the curve has (its shape's rings - 1).</summary>
+			public int N { get; private set; }
 			public Vector3[] Pts;
-			readonly List<Transform> segs = new List<Transform>();
-			readonly List<Transform> suckers = new List<Transform>();
-			readonly List<int> suckerAt = new List<int>();
-			public Material Body, Band, Pale;
-			Color bodyColour, bandColour;
+			KrakenMesh.Arm shape;
+			Mesh mesh;
+			MeshRenderer shown;
+			bool bent;
 
-			public float Radius(float t)
-			{
-				float r = t < Surface ? Mathf.Lerp(1.2f, 0.88f, t / Surface) : Mathf.Lerp(0.88f, 0.06f, Mathf.Pow((t - Surface) / (1f - Surface), 0.85f));
-				return r * Thick;
-			}
+			public float Radius(float t) { return KrakenMesh.Radius(t, Surface) * Thick; }
 
 			Vector3 At(float t)
 			{
@@ -493,81 +483,39 @@ namespace DynamicIslands.Editor
 				}
 			}
 
-			public void Build(Material skin, Color tint, Color band, Color suckerTint)
+			public void Build(KrakenMesh.Arm arm, KrakenLooks.Colours look)
 			{
-				Body = new Material(skin); Tint(Body, tint, true); bodyColour = Colour(Body);
-				Band = new Material(skin); Tint(Band, band, true); bandColour = Colour(Band);
-				Pale = new Material(skin); Tint(Pale, suckerTint, false);
-				Material pale = Pale;
-				for (int i = 0; i < N; i++)
-				{
-					GameObject g = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-					UnityEngine.Object.Destroy(g.GetComponent<Collider>());
-					g.name = "seg" + i;
-					g.transform.SetParent(transform, false);
-					g.GetComponent<Renderer>().sharedMaterial = i % 3 == 2 ? Band : Body;
-					segs.Add(g.transform);
-					if (i / (float)N > Surface + 0.08f && i % 2 == 0)
-					{
-						GameObject c = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-						UnityEngine.Object.Destroy(c.GetComponent<Collider>());
-						c.name = "sucker" + i;
-						c.transform.SetParent(transform, false);
-						c.GetComponent<Renderer>().sharedMaterial = pale;
-						suckers.Add(c.transform); suckerAt.Add(i);
-					}
-				}
-				Update();
-			}
-
-			/// <summary>Tests: another colouring on an arm already out (Kraken.Colouring), for pictures of each.</summary>
-			public void Recolour(Material skin, int colouring)
-			{
-				Color tint, band, sucker;
-				Colours(colouring, out tint, out band, out sucker);
-				Color c = Colour(skin);
-				bodyColour = new Color(c.r * tint.r, c.g * tint.g, c.b * tint.b); SetColour(Body, bodyColour);
-				bandColour = new Color(c.r * band.r, c.g * band.g, c.b * band.b); SetColour(Band, bandColour);
-				SetColour(Pale, sucker);
-			}
-
-			/// <summary>0..1: the skin goes toward an angry red.</summary>
-			public void Redden(float k)
-			{
-				Color red = new Color(0.75f, 0.12f, 0.12f);
-				SetColour(Body, Color.Lerp(bodyColour, red * bodyColour.maxColorComponent * 1.3f, k * 0.7f));
-				SetColour(Band, Color.Lerp(bandColour, red * bandColour.maxColorComponent * 1.3f, k * 0.7f));
+				shape = arm;
+				N = arm.Rings - 1;
+				mesh = new Mesh { name = "DI_KrakenArm" };
+				mesh.MarkDynamic();
+				Points();
+				shape.Pose(Pts, Inside, Thick);
+				mesh.vertices = shape.V; mesh.normals = shape.Normals; mesh.SetUVs(0, shape.Uv);
+				mesh.subMeshCount = shape.Tris.Length;
+				for (int i = 0; i < shape.Tris.Length; i++) mesh.SetTriangles(shape.Tris[i], i, false);
+				// (wide enough for every sway and swipe: not worked out again each frame)
+				var b = new Bounds(Ctrl[Ctrl.Length - 1], Vector3.zero);
+				foreach (Vector3 c in Ctrl) b.Encapsulate(c);
+				b.Expand(20f);
+				mesh.bounds = b;
+				gameObject.AddComponent<MeshFilter>().sharedMesh = mesh;
+				shown = gameObject.AddComponent<MeshRenderer>();
+				shown.sharedMaterials = new[] { look.Skin, look.Suckers, look.Claws };
 			}
 
 			public void Update()
 			{
-				if (Ctrl == null || segs.Count == 0) return;
+				if (Ctrl == null || shape == null) return;
 				Points();
-				for (int i = 0; i < segs.Count; i++)
-				{
-					Vector3 a = Pts[i], b = Pts[i + 1], dir = b - a;
-					float L = dir.magnitude, r = Radius((i + 0.5f) / N);
-					Transform t = segs[i];
-					t.localPosition = (a + b) * 0.5f;
-					t.localRotation = Quaternion.FromToRotation(Vector3.up, dir / Mathf.Max(L, 0.0001f));
-					t.localScale = new Vector3(2f * r, (L + r * 1.6f) * 0.5f, 2f * r);
-				}
-				for (int k = 0; k < suckers.Count; k++)
-				{
-					int i = suckerAt[k];
-					Vector3 a = Pts[i], b = Pts[i + 1], prev = Pts[Mathf.Max(i - 1, 0)];
-					Vector3 n = (b - a) - (a - prev);
-					Vector3 tangent = (b - a).normalized;
-					n = n - tangent * Vector3.Dot(n, tangent);
-					if (n.sqrMagnitude < 1e-6f) n = -Out;
-					n.Normalize();
-					float r = Radius((i + 0.5f) / N);
-					Transform t = suckers[k];
-					t.localPosition = (a + b) * 0.5f + n * r * 0.82f;
-					t.localRotation = Quaternion.FromToRotation(Vector3.up, n);
-					t.localScale = new Vector3(r * 0.95f, r * 0.3f, r * 0.95f);
-				}
+				// (one nobody sees isn't bent; hits go by Pts)
+				if (bent && !shown.isVisible) return;
+				bent = true;
+				shape.Pose(Pts, Inside, Thick);
+				mesh.vertices = shape.V; mesh.normals = shape.Normals;
 			}
+
+			void OnDestroy() { if (mesh != null) Destroy(mesh); }
 
 			/// <summary>Whether a swing from origin (world) along dir reaches a part of this tentacle above the water.</summary>
 			public bool Reaches(Vector3 origin, Vector3 dir, float range)
@@ -586,44 +534,6 @@ namespace DynamicIslands.Editor
 				}
 				return false;
 			}
-
-			static Color Colour(Material m) { foreach (string p in Props) if (m.HasProperty(p)) return m.GetColor(p); return Color.white; }
-			static void SetColour(Material m, Color c) { if (m == null) return; foreach (string p in Props) if (m.HasProperty(p)) { Color was = m.GetColor(p); m.SetColor(p, new Color(c.r, c.g, c.b, was.a)); } }
-		}
-
-		static readonly string[] Props = { "_Color", "_BaseColor", "_TintColor", "_MainColor", "_Albedo" };
-
-		internal static void Tint(Material m, Color c, bool multiply)
-		{
-			foreach (string p in Props)
-				if (m.HasProperty(p))
-				{
-					Color was = m.GetColor(p);
-					m.SetColor(p, multiply ? new Color(was.r * c.r, was.g * c.g, was.b * c.b, was.a) : new Color(c.r, c.g, c.b, was.a));
-				}
-		}
-
-		static Material skinCache;
-
-		/// <summary>Raft's shark material (a live shark's, else any loaded material named shark with a texture), or a plain one.</summary>
-		internal static Material Skin()
-		{
-			if (skinCache != null) return skinCache;
-			Material m = null;
-			try
-			{
-				AI_NetworkBehavior_Shark shark = UnityEngine.Object.FindObjectOfType<AI_NetworkBehavior_Shark>();
-				if (shark != null)
-				{
-					Renderer r = shark.GetComponentsInChildren<SkinnedMeshRenderer>(true).OrderByDescending(x => x.bounds.size.sqrMagnitude).FirstOrDefault(x => x.sharedMaterial != null);
-					if (r != null) m = r.sharedMaterial;
-				}
-				if (m == null) m = Resources.FindObjectsOfTypeAll<Material>().FirstOrDefault(x => x != null && x.name.IndexOf("shark", StringComparison.OrdinalIgnoreCase) >= 0 && x.name.IndexOf("cage", StringComparison.OrdinalIgnoreCase) < 0 && x.mainTexture != null);
-			}
-			catch { }
-			if (m == null) { Shader std = Shader.Find("Standard"); if (std == null) return null; m = new Material(std) { color = new Color(0.5f, 0.45f, 0.5f) }; }
-			skinCache = new Material(m);
-			return skinCache;
 		}
 
 		/// <summary>The kraken out now: the grabbing arm (a Tentacle over the floor) and 1-3 look-only arms off the edge, under
@@ -639,10 +549,13 @@ namespace DynamicIslands.Editor
 			public bool Released, Tore;
 			public Tentacle Main;
 			public readonly List<Tentacle> Others = new List<Tentacle>();
+			/// <summary>The head out at sea (null: no room for it, the raft is all round).</summary>
+			public KrakenLooks.Head Head;
+			KrakenLooks.Colours look;
 			public Vector3 WaterPoint { get { return Main != null ? transform.TransformPoint(Main.Ctrl[4]) : transform.position; } }
 			GameObject floorCopy;
 			Vector3 floorFromTip;
-			float sinkStart = -1f, flinchAt = -10f;
+			float sinkStart = -1f, flinchAt = -10f, headUp = -1f;
 			Vector3 u;
 			// The free arms' swipes, per arm in Others: the cycle seen, where it slams (arm space; null = nobody near), done
 			readonly List<int> swipeCycle = new List<int>();
@@ -654,19 +567,18 @@ namespace DynamicIslands.Editor
 			{
 				Transform pivot = b.transform.parent;
 				if (pivot == null) return null;
-				Material skin = Skin();
-				if (skin == null) return null;
 				var root = new GameObject("CI_KrakenArm");
 				root.transform.SetParent(pivot, false);
 				var a = root.AddComponent<Arm>();
 				a.Block = b; a.BlockIndex = b.ObjectIndex; a.Number = number; a.Seed = seed; a.SideIndex = side; a.Need = Mathf.Max(1, need); a.Stay = stay; a.Hits = hits;
 				a.Started = Time.time - elapsed;
-				a.Build(skin);
+				try { a.Build(); }
+				catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [kraken] " + e); UnityEngine.Object.Destroy(root); return null; }
 				a.Update();
 				return a;
 			}
 
-			void Build(Material skin)
+			void Build()
 			{
 				Vector2Int sv = StormSeas.Sides[SideIndex];
 				u = new Vector3(sv.x, 0f, sv.y);
@@ -676,8 +588,7 @@ namespace DynamicIslands.Editor
 				float deck = 0.35f;
 				try { Renderer[] er = Block.GetComponentsInChildren<Renderer>(); if (er.Length > 0) deck = er.Max(r => pivot.InverseTransformPoint(r.bounds.max).y) - e.y; } catch { }
 				Vector3 E = e + u * 0.75f, D = E + up * deck;
-				Color body, band, sucker;
-				Colours(Colouring(Seed), out body, out band, out sucker);
+				look = new KrakenLooks.Colours(Colouring(Seed));
 
 				Main = NewTentacle("main");
 				Main.Ctrl = new[]
@@ -693,17 +604,17 @@ namespace DynamicIslands.Editor
 					D + u * -0.9f + up * 2.4f,
 					D + u * -1.2f + up * 0.8f - s * 0.1f,
 					D + u * -1.35f + up * 0.12f - s * 0.25f,
-					D + u * -0.85f + up * 0.1f - s * 0.45f,
-					D + u * -0.55f + up * 0.35f - s * 0.3f,
+					// (the barbed end rears up on the deck)
+					D + u * -0.8f + up * 0.2f - s * 0.3f,
+					D + u * -0.62f + up * 1.15f - s * 0.3f,
 				};
-				Main.Surface = 3.55f / 12f; Main.N = 44; Main.Side = s; Main.Out = u;
-				Main.Build(skin, body, band, sucker);
-				Main.Redden(Hits / (float)Need);
+				Main.Surface = KrakenLooks.MainSurface; Main.Side = s; Main.Out = u; Main.Inside = -u;
+				Main.Build(KrakenLooks.MainArm, look);
+				look.Redden(Hits / (float)Need);
 
 				// 1-3 more arms off the edge, 3-8 m out, spread along it; none where the raft is
 				var grid = StormSeas.Grid(StormSeas.Foundations());
 				Vector3 o = grid.Count > 0 ? grid.First().Value.transform.localPosition : e;
-				Vector2Int home = StormSeas.CellOf(e, o);
 				int want = 1 + (int)((uint)WorldOptions.Mix(Seed, 0, SaltExtra) % 3u);
 				float[] lanes = { -7f, -3.5f, 3.5f, 7f, -10f, 10f };
 				int start = (int)((uint)WorldOptions.Mix(Seed, 1, SaltExtra) % 4u);
@@ -713,7 +624,7 @@ namespace DynamicIslands.Editor
 					float dist = 3f + 5f * (float)WorldOptions.Unit(Seed, 10 + j, SaltExtra);
 					float lat = lanes[k] + (float)(WorldOptions.Unit(Seed, 20 + j, SaltExtra) - 0.5) * 1.5f;
 					Vector3 P = E + u * dist + s * lat;
-					if (NearRaft(grid, o, P, home)) continue;
+					if (NearRaft(grid, o, P, 2)) continue;
 					float h = 3.5f + 3f * (float)WorldOptions.Unit(Seed, 30 + j, SaltExtra);
 					float ang = (float)WorldOptions.Unit(Seed, 40 + j, SaltExtra) * Mathf.PI * 2f;
 					Vector3 c = (u * Mathf.Cos(ang) + s * Mathf.Sin(ang)).normalized;
@@ -731,14 +642,26 @@ namespace DynamicIslands.Editor
 						P + up * h * 0.8f - c * 1.1f - u * 0.9f,
 						P + up * h * 0.62f - c * 0.7f - u * 0.5f,
 					};
-					t.Surface = 3.4f / 9f; t.N = 32;
+					t.Surface = KrakenLooks.FreeSurface;
 					t.Thick = 0.6f + 0.25f * (float)WorldOptions.Unit(Seed, 50 + j, SaltExtra);
 					t.Sway = 1.6f; t.Phase0 = 7f * (float)WorldOptions.Unit(Seed, 60 + j, SaltExtra);
-					t.Side = Vector3.Cross(up, c); t.Out = c;
-					t.Build(skin, body, band, sucker);
+					t.Side = Vector3.Cross(up, c); t.Out = c; t.Inside = -c;
+					t.Build(KrakenLooks.FreeArm, look);
 					Others.Add(t);
 					swipeCycle.Add(-1); swipeAt.Add(null); swipeDone.Add(false); swipePush.Add(Vector3.zero);
 					Extras++;
+				}
+
+				// The head, 15 m or so off the edge, where the sea is open all round it
+				int turn = (int)((uint)WorldOptions.Mix(Seed, 0, SaltHead) % 3u);
+				foreach (float dist in new[] { 15f, 18f, 21f })
+				{
+					for (int j = 0; j < 5 && Head == null; j++)
+					{
+						Vector3 P = E + u * dist + s * (new[] { 0f, -4f, 4f }[(turn + j) % 3] * (j < 3 ? 1f : 2.2f));
+						if (!NearRaft(grid, o, P, 5)) Head = KrakenLooks.Head.Make(transform, P, -u, look);
+					}
+					if (Head != null) break;
 				}
 
 				// A look-only copy of the floor, shown when the arm tears it away
@@ -760,11 +683,12 @@ namespace DynamicIslands.Editor
 				floorCopy.SetActive(false);
 			}
 
-			static bool NearRaft(Dictionary<Vector2Int, Block> grid, Vector3 o, Vector3 p, Vector2Int home)
+			/// <summary>Whether a floor of the raft lies within so many floors of p.</summary>
+			static bool NearRaft(Dictionary<Vector2Int, Block> grid, Vector3 o, Vector3 p, int floors)
 			{
 				Vector2Int c = StormSeas.CellOf(p, o);
-				for (int dx = -2; dx <= 2; dx++)
-					for (int dz = -2; dz <= 2; dz++)
+				for (int dx = -floors; dx <= floors; dx++)
+					for (int dz = -floors; dz <= floors; dz++)
 						if (grid.ContainsKey(c + new Vector2Int(dx, dz))) return true;
 				return false;
 			}
@@ -780,13 +704,19 @@ namespace DynamicIslands.Editor
 
 			public bool Reaches(Vector3 origin, Vector3 dir, float range) { return Main != null && Main.Reaches(origin, dir, range); }
 
-			public void Flinch() { flinchAt = Time.time; }
+			public void Flinch() { flinchAt = Time.time; if (Head != null) Head.Squint(); }
+
+			/// <summary>Tests: another colouring on one already out (Kraken.Colouring), for pictures of each.</summary>
+			public void Recolour(int colouring) { look.Set(colouring); }
+
+			void OnDestroy() { if (look != null) look.Destroy(); }
 
 			/// <summary>A hit counted (host or a player hearing of it): flinch, redden, a thump.</summary>
 			public void Struck()
 			{
 				flinchAt = Time.time;
-				if (Main != null) Main.Redden(Hits / (float)Need);
+				look.Redden(Hits / (float)Need);
+				if (Head != null) Head.Squint();
 				Sounds.Play(Sounds.Shark, "er_biteRaft", transform.TransformPoint(Main != null ? Main.Ctrl[6] : Vector3.zero));
 			}
 
@@ -936,6 +866,13 @@ namespace DynamicIslands.Editor
 					t.Up = up;
 					int i = Others.IndexOf(t);
 					t.Push = t == Main ? (u * 0.5f + Vector3.up * 0.35f) * Mathf.Sin(fl * Mathf.PI) : i >= 0 ? swipePush[i] : Vector3.zero;
+				}
+				if (Head != null)
+				{
+					float rise = Mathf.Clamp01((Time.time - Started - KrakenLooks.Head.After) / KrakenLooks.Head.Takes);
+					// (sinking from as far up as it got)
+					if (Phase == 2) { if (headUp < 0f) headUp = Head.Out; rise = headUp * up; }
+					Head.Show(rise, true);
 				}
 				if (Tore && floorCopy != null && Main != null && Main.Pts != null)
 				{

@@ -187,6 +187,8 @@
     <Compile Include="ReadyPieces.cs" />
     <Compile Include="LaserBeam.cs" />
     <Compile Include="UpgradeTable.cs" />
+    <Compile Include="OptionParts.cs" />
+    <Compile Include="OptionPartsSpecs.cs" />
     <Compile Include="UpgradeParts.cs" />
     <Compile Include="UpgradePartsMesh.cs" />
     <Compile Include="UpgradePartsSpecs.cs" />
@@ -272,6 +274,8 @@
     <Compile Include="WhaleBreach.cs" />
     <Compile Include="DevTestsWhaleBreach.cs" />
     <Compile Include="Kraken.cs" />
+    <Compile Include="KrakenLooks.cs" />
+    <Compile Include="KrakenMesh.cs" />
     <Compile Include="DevTestsKraken.cs" />
     <Compile Include="DevTestsMpKraken.cs" />
     <Compile Include="DevTestsUfo.cs" />
@@ -360,6 +364,7 @@
     <Compile Include="DevTestsLevels.cs" />
     <Compile Include="DevTestsLevelsMore.cs" />
     <Compile Include="DevTestsUpgradeShots.cs" />
+    <Compile Include="DevTestsModels.cs" />
     <Compile Include="DevTestsUpgradeParts.cs" />
     <Compile Include="DevTestsUpgradeGear.cs" />
     <Compile Include="DevTestsRaftUpgrades.cs" />

@@ -26,7 +26,8 @@ namespace DynamicIslands.Editor
 
 		static void Warn(string msg) { Debug.LogWarning("[CUSTOM ISLANDS] [upgrades] " + msg); }
 
-		public static bool IsPart(Component c) { return c != null && c.name == PartsName; }
+		/// <summary>An upgrade's own 3D part, or a world option's (OptionParts).</summary>
+		public static bool IsPart(Component c) { return c != null && (c.name == PartsName || c.name == OptionParts.PartsName); }
 
 		/// <summary>The part list of an upgrade on a model: "Name@model" for one of several models (a lantern on a wall and one
 		/// on the floor), else "Name"; null when it has none.</summary>
@@ -70,8 +71,14 @@ namespace DynamicIslands.Editor
 		{
 			if (root == null || u == null) return 0;
 			Remove(root);
-			string spec = SpecOf(u, root);
-			if (string.IsNullOrEmpty(spec)) return 0;
+			return Put(root, SpecOf(u, root), u.Display, u.Whiten ? u.Tint : u.ShineColor, PartsName);
+		}
+
+		/// <summary>Hangs a part list on a model: label for messages, own = the colour of its "tint", "deep", "glow" and "glass"
+		/// parts, name = what the objects are called. Returns how many objects hold them.</summary>
+		internal static int Put(GameObject root, string spec, string label, Color own, string name)
+		{
+			if (root == null || string.IsNullOrEmpty(spec)) return 0;
 			int n = 0;
 			try
 			{
@@ -80,7 +87,7 @@ namespace DynamicIslands.Editor
 				var made = new List<Renderer>();
 				for (int i = 0; i < b.Meshes.Length; i++)
 				{
-					Renderer r = Hang(root, u, b.Parts.Groups[i], b.Meshes[i], like);
+					Renderer r = Hang(root, label, own, name, b.Parts.Groups[i], b.Meshes[i], like);
 					if (r != null) { made.Add(r); n++; }
 				}
 				// (seen as far as the model itself: Raft swaps a far block's model for a simpler one, then for none)
@@ -92,22 +99,22 @@ namespace DynamicIslands.Editor
 					lod.SetLODs(l);
 				}
 			}
-			catch (Exception e) { Warn("the parts of " + u.Display + ": " + e.Message); }
+			catch (Exception e) { Warn("the parts of " + label + ": " + e.Message); }
 			return n;
 		}
 
-		static Renderer Hang(GameObject root, ExtraUpgrades.Upgrade u, UpgradePartsMesh.Group g, Mesh mesh, Renderer like)
+		static Renderer Hang(GameObject root, string label, Color tint, string name, UpgradePartsMesh.Group g, Mesh mesh, Renderer like)
 		{
-			var go = new GameObject(PartsName) { layer = like != null ? like.gameObject.layer : root.layer };
+			var go = new GameObject(name) { layer = like != null ? like.gameObject.layer : root.layer };
 			Renderer r;
 			if (g.Skinned)
 			{
 				// (in the bent model's own space, each part following one of its bones)
 				SkinnedMeshRenderer src = root.GetComponentsInChildren<SkinnedMeshRenderer>(true).FirstOrDefault(s => !IsPart(s) && s.sharedMesh != null && (g.On == null || s.name == g.On));
-				if (src == null) { UnityEngine.Object.Destroy(go); Warn(u.Display + ": no bending model " + g.On + " for its parts"); return null; }
+				if (src == null) { UnityEngine.Object.Destroy(go); Warn(label + ": no bending model " + g.On + " for its parts"); return null; }
 				Transform[] bones = src.bones;
 				var no = g.Bones.Select(b => Array.FindIndex(bones, t => t != null && t.name == b)).ToArray();
-				if (no.Any(x => x < 0)) { UnityEngine.Object.Destroy(go); Warn(u.Display + ": no bone " + string.Join(", ", g.Bones.Where((b, i) => no[i] < 0).ToArray()) + " for its parts"); return null; }
+				if (no.Any(x => x < 0)) { UnityEngine.Object.Destroy(go); Warn(label + ": no bone " + string.Join(", ", g.Bones.Where((b, i) => no[i] < 0).ToArray()) + " for its parts"); return null; }
 				// (the first-person model and the one others see may number their bones differently: a mesh for each)
 				string key = mesh.GetInstanceID() + "|" + src.sharedMesh.GetInstanceID();
 				Mesh own;
@@ -132,7 +139,7 @@ namespace DynamicIslands.Editor
 				{
 					Transform on = root.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == g.On);
 					if (on != null) go.transform.SetParent(on, true);
-					else Warn(u.Display + ": no " + g.On + " in " + root.name + " for its parts");
+					else Warn(label + ": no " + g.On + " in " + root.name + " for its parts");
 				}
 				if (g.Rotor != null)
 				{
@@ -144,7 +151,7 @@ namespace DynamicIslands.Editor
 				go.AddComponent<MeshFilter>().sharedMesh = mesh;
 				r = go.AddComponent<MeshRenderer>();
 			}
-			r.sharedMaterials = g.Mats.Select(m => MaterialOf(m, u)).ToArray();
+			r.sharedMaterials = g.Mats.Select(m => MaterialOf(m, tint)).ToArray();
 			if (like != null) { r.shadowCastingMode = like.shadowCastingMode; r.receiveShadows = like.receiveShadows; r.renderingLayerMask = like.renderingLayerMask; }
 			return r;
 		}
@@ -157,10 +164,12 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>Takes the parts off a model again.</summary>
-		public static void Remove(GameObject root)
+		public static void Remove(GameObject root) { Remove(root, PartsName); }
+
+		internal static void Remove(GameObject root, string name)
 		{
 			if (root == null) return;
-			foreach (Transform t in root.GetComponentsInChildren<Transform>(true).Where(t => t.name == PartsName).ToList())
+			foreach (Transform t in root.GetComponentsInChildren<Transform>(true).Where(t => t.name == name).ToList())
 			{
 				if (t == null) continue;
 				t.SetParent(null, false);
@@ -174,17 +183,27 @@ namespace DynamicIslands.Editor
 		static readonly Dictionary<string, Material> materials = new Dictionary<string, Material>();
 		static readonly Dictionary<string, Texture2D> textures = new Dictionary<string, Texture2D>();
 
-		/// <summary>A material by its name in the part lists; "tint", "deep" and "glow" take the upgrade's own colour.</summary>
-		static Material MaterialOf(string name, ExtraUpgrades.Upgrade u)
+		/// <summary>A material by its name in the part lists; "tint", "deep", "glow" and "glass" take the model's own colour;
+		/// "#rrggbb/steel" is another material (steel) in that colour.</summary>
+		internal static Material MaterialOf(string name, Color own)
 		{
-			Color own = u.Whiten ? u.Tint : u.ShineColor;
-			bool colored = name == "tint" || name == "deep" || name == "glow" || name == "glass";
+			string look = name;
+			Color? given = null;
+			int cut = name.Length > 0 && name[0] == '#' ? name.IndexOf('/') : -1;
+			if (cut > 0)
+			{
+				Color c0;
+				if (ColorUtility.TryParseHtmlString(name.Substring(0, cut), out c0)) given = c0; else Warn("no part colour " + name);
+				look = name.Substring(cut + 1);
+			}
+			bool colored = !given.HasValue && (name == "tint" || name == "deep" || name == "glow" || name == "glass");
 			string key = colored ? name + "#" + ColorUtility.ToHtmlStringRGB(own) : name;
 			Material m;
 			if (materials.TryGetValue(key, out m) && m != null) return m;
 			UpgradePartsSpecs.Look l;
-			if (!UpgradePartsSpecs.Materials.TryGetValue(name, out l)) { Warn("no part material " + name); l = UpgradePartsSpecs.Materials["steel"]; }
+			if (!UpgradePartsSpecs.Materials.TryGetValue(look, out l)) { Warn("no part material " + name); l = UpgradePartsSpecs.Materials["steel"]; }
 			Color c = l.Own > 0f ? new Color(own.r * l.Own, own.g * l.Own, own.b * l.Own, l.Color.a) + new Color(l.Color.r, l.Color.g, l.Color.b, 0f) : l.Color;
+			if (given.HasValue) c = new Color(given.Value.r, given.Value.g, given.Value.b, l.Color.a);
 			c = new Color(Mathf.Clamp01(c.r), Mathf.Clamp01(c.g), Mathf.Clamp01(c.b), c.a);
 			if (l.Kind == "glow")
 			{
