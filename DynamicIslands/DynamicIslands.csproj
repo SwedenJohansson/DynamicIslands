@@ -404,6 +404,7 @@
     <Compile Include="DevTestsPlayerFeedback.cs" />
     <Compile Include="DevTestsBuriedTreasure.cs" />
     <Compile Include="BuriedTreasure.cs" />
+    <Compile Include="BoulderRest.cs" />
     <Compile Include="CaveRest.cs" />
     <Compile Include="PaperRest.cs" />
     <Compile Include="KeycardDoor.cs" />
@@ -412,6 +413,7 @@
     <Compile Include="DevTestsStoryPieces.cs" />
     <Compile Include="DevTestsStoryline.cs" />
     <Compile Include="DevTestsUpgradeTable.cs" />
+    <Compile Include="DevTestsBossHits.cs" />
     <Compile Include="DevTestsStudded.cs" />
     <Compile Include="DevTestsUpgradeTableMp.cs" />
     <Compile Include="DevTestsGapPieces.cs" />

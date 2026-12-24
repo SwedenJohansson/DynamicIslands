@@ -677,6 +677,7 @@ namespace DynamicIslands.Editor
 					// out of Balboa's own cave zones its faces came out bright blue and patterned, in the den's back and on the mound's
 					// top (user 11-06, Old Mine Islet). Lit as the cave tool's pieces: warm grey, less shine)
 					if (o.Name != null && o.Name.StartsWith("BalboaCave", System.StringComparison.Ordinal)) CaveLit.Mark(go);
+					BoulderRest.Mark(go, o); // (small boulders on a steep cliff)
 					CaveRest.Mark(go, o); // (notes, lamps and chests under the bear cave's own floor)
 					ZiplineEnds.Apply(go, o.Props, parent.position);
 					if (ObjectProps.IsNote(o.Name, o.Props))

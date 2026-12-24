@@ -647,7 +647,7 @@ namespace DynamicIslands.Editor
 		{
 			float hp = ObjectProps.Health(props), dmg = ObjectProps.Damage(props), spd = ObjectProps.Speed(props);
 			if (!Mathf.Approximately(hp, 1f)) DynamicIslands.instance.StartCoroutine(ApplyHealth(ai, hp));
-			if (!Mathf.Approximately(dmg, 1f)) ScaleDamage(ai.gameObject, dmg, raftBites);
+			if (!Mathf.Approximately(dmg, 1f)) { ScaleDamage(ai.gameObject, dmg, raftBites); OwnStone(ai, dmg); }
 			if (!Mathf.Approximately(spd, 1f))
 				foreach (AI_Movement m in ai.GetComponentsInChildren<AI_Movement>(true)) speed[m] = spd;
 		}
@@ -676,11 +676,54 @@ namespace DynamicIslands.Editor
 
 		static readonly string[] NotDamage = { "taken", "threshold", "treshold", "range", "radius", "frequency", "time", "particle", "state", "reached", "sound", "box", "event", "cooldown", "delay" };
 
+		/// <summary>The most one hit of an animal made stronger takes of a player's 100 health (Raft's own mother bear takes 50;
+		/// an animal that hits harder than this in Raft keeps its own). Five library islands doubled her or more: one slap
+		/// knocked a player out from full health (a player's report on Star Fort, 12-24). On Hard, 60 comes to some 94.</summary>
+		public const float HardestHit = 60f;
+
+		static float StrongerHit(float raft, float multiplier, bool onRaft)
+		{
+			float hit = raft * multiplier;
+			return onRaft || multiplier <= 1f || hit <= HardestHit ? hit : Mathf.Max(raft, HardestHit);
+		}
+
+		static Transform stones;
+		static readonly Dictionary<float, StoneDrop> stoneOf = new Dictionary<float, StoneDrop>();
+
+		/// <summary>A Screecher's damage is in the stone it drops, which all of them share: one with its own damage gets a stone of
+		/// its own. On every player's game - each takes the damage of the stone its own game dropped.</summary>
+		static void OwnStone(AI_NetworkBehaviour ai, float multiplier)
+		{
+			if (ai == null || ai.behaviourType != AI_NetworkBehaviourType.StoneBird || Mathf.Approximately(multiplier, 1f)) return;
+			foreach (AI_State_StoneBird_DropStone s in ai.GetComponentsInChildren<AI_State_StoneBird_DropStone>(true))
+			{
+				Traverse field = Traverse.Create(s).Field("stoneDropPrefab");
+				StoneDrop stone = field.GetValue<StoneDrop>(), own;
+				if (stone == null || (stones != null && stone.transform.parent == stones)) continue;
+				if (stones == null)
+				{
+					var holder = new GameObject("DI_ScreecherStones");
+					holder.SetActive(false); // (its stones wait there; a dropped copy has no parent and is awake)
+					UnityEngine.Object.DontDestroyOnLoad(holder);
+					stones = holder.transform;
+					stoneOf.Clear();
+				}
+				if (!stoneOf.TryGetValue(multiplier, out own) || own == null)
+				{
+					own = UnityEngine.Object.Instantiate(stone, stones);
+					Traverse damage = Traverse.Create(own).Field("damage");
+					damage.SetValue(StrongerHit(damage.GetValue<float>(), multiplier, false));
+					stoneOf[multiplier] = own;
+				}
+				field.SetValue(own);
+			}
+		}
+
 		/// <summary>
 		/// Multiplies the damage an animal deals: Raft keeps it in the animal's own attack states and damage boxes
 		/// (fields like attackDamage, chargeDamage, explosionDamage, damage). Only this animal's copies are changed.
 		/// raftBites false: its attacks on raft blocks (the shark's AI_State_Attack_Block_Shark.attackBlockDamage) are left
-		/// as they are. Returns the names of the fields that were scaled.
+		/// as they are. A stronger animal's hit on a player stops at HardestHit. Returns the names of the fields that were scaled.
 		/// </summary>
 		public static List<string> ScaleDamage(GameObject root, float multiplier, bool raftBites = true)
 		{
@@ -690,14 +733,15 @@ namespace DynamicIslands.Editor
 				if (mb == null) continue;
 				Type t = mb.GetType();
 				if (!(t.Name.StartsWith("AI_State") || typeof(DamageBox).IsAssignableFrom(t))) continue;
-				if (!raftBites && t.Name.StartsWith("AI_State_Attack_Block")) continue;
+				bool onRaft = t.Name.StartsWith("AI_State_Attack_Block");
+				if (!raftBites && onRaft) continue;
 				for (Type c = t; c != null && c != typeof(MonoBehaviour); c = c.BaseType)
 					foreach (FieldInfo f in c.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
 					{
 						string n = f.Name.ToLowerInvariant();
 						if (!n.Contains("damage") || NotDamage.Any(n.Contains)) continue;
-						if (f.FieldType == typeof(float)) f.SetValue(mb, (float)f.GetValue(mb) * multiplier);
-						else if (f.FieldType == typeof(int)) f.SetValue(mb, Mathf.RoundToInt((int)f.GetValue(mb) * multiplier));
+						if (f.FieldType == typeof(float)) f.SetValue(mb, StrongerHit((float)f.GetValue(mb), multiplier, onRaft));
+						else if (f.FieldType == typeof(int)) f.SetValue(mb, Mathf.RoundToInt(StrongerHit((int)f.GetValue(mb), multiplier, onRaft)));
 						else continue;
 						scaled.Add(t.Name + "." + f.Name);
 					}
@@ -1213,7 +1257,8 @@ namespace DynamicIslands.Editor
 		{
 			List<CreatureSpawnPoint> spots = IslandSpawner.SpawnedRoots.Where(r => r != null)
 				.SelectMany(r => SpotsOf(r)).Where(p => p != null && p.Kind != null).ToList();
-			if (!spots.Any(p => ObjectProps.HasTint(p.Props) || !Mathf.Approximately(ObjectProps.Health(p.Props), 1f))) return;
+			if (!spots.Any(p => ObjectProps.HasTint(p.Props) || !Mathf.Approximately(ObjectProps.Health(p.Props), 1f)
+				|| (p.Kind.Type == AI_NetworkBehaviourType.StoneBird && !Mathf.Approximately(ObjectProps.Damage(p.Props), 1f)))) return;
 			AI_NetworkBehaviour[] all = Animals.All;
 			Network_Host_Entities host = HostEntities;
 			foreach (AI_NetworkBehaviour ai in all)
@@ -1226,6 +1271,7 @@ namespace DynamicIslands.Editor
 					if (sent == null) continue;
 					clientTinted.Add(ai);
 					if (ObjectProps.HasTint(sent.Props)) ObjectProps.ApplyTint(ai.gameObject, sent.Props);
+					OwnStone(ai, ObjectProps.Damage(sent.Props));
 					float shp = ObjectProps.Health(sent.Props);
 					if (!Mathf.Approximately(shp, 1f)) MatchHealth(ai, shp);
 					continue;
@@ -1250,6 +1296,7 @@ namespace DynamicIslands.Editor
 				if (best == null) continue;
 				clientTinted.Add(ai);
 				if (ObjectProps.HasTint(best.Props)) ObjectProps.ApplyTint(ai.gameObject, best.Props);
+				OwnStone(ai, ObjectProps.Damage(best.Props));
 				float hp = ObjectProps.Health(best.Props);
 				if (!Mathf.Approximately(hp, 1f)) MatchHealth(ai, hp);
 			}

@@ -1395,6 +1395,7 @@ namespace DynamicIslands
 					IslandSpawner.RegisterNetworkIds(root, entry.Id);
 					StableIds.CheckPickups(island, root, position.y > IslandSpawner.FlyingThreshold);
 					IslandObjectState.Apply(entry, IslandRules.RegrowDays(entry));
+					BoulderRest.OnIslandReady(root); // (small boulders glued to a cliff set into it)
 					CaveRest.OnIslandReady(root); // (notes, lamps and chests under a bear cave's floor lifted onto it)
 					PaperRest.OnIslandReady(root); // (notes that stand on their edge laid down on their table, before anything on it is hidden)
 					BuriedTreasure.OnIslandReady(entry);

@@ -1658,6 +1658,8 @@ turtle, stingray, dolphin, whale.
 
 - **Animals here:** 1 to 8 (a herd).
 - **Easy / Normal / Hard / Boss**, or set **health** (up to ×12, for bosses), **damage** (up to ×4), **speed** and **size** yourself.
+  However high the damage, one hit takes at most 60 of a player's 100 health (more only from an animal that hits harder
+  than that in Raft itself), so nobody at full health is knocked out by one slap; Raft's Hard mode adds to it.
   **Size** goes from ×0.5 to ×3 of Raft's own animal (the marker in the editor shows it): its body and hit box grow
   with it, its health doesn't - give a big boss more **health** too. Players in multiplayer see the same size.
 - **Comes back after** the regrow days, or **Never**.

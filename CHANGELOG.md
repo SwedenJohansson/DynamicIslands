@@ -10,6 +10,15 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **Fixed: Bosses that knocked you out with one slap** (players, thanks for the report from Star Fort): five islands
+  (Star Fort, The Great Fen, The Last Kingdom, Primeval Park and Twin Forges) have Raft's mother bear as their boss and
+  made her hit twice as hard or more, which is a player's whole health at once. No animal on an island takes more than 60
+  of your 100 health in one hit now (Raft's own mother bear takes 50; the Hard mode adds to both). It holds on islands
+  you already have too, nothing to download again.
+- **Fixed: A Screecher's damage setting did nothing**: its damage is in the stone it drops. The three islands with a
+  stronger Screecher (Heart of Fire, General Post Office, Radio Tower Remade) have one now, in multiplayer too.
+- **Fixed: Small boulders glued to steep cliffs** (players): on some 40 islands, most of them on Star Fort, Shelter Atoll
+  and Old Mine Islet, small scattered boulders hung half out in the air from a steep cliff. They sit in the rock now.
 - **Fixed: Ladders in The Long Game that could not be climbed** (players): Raft's ladders are climbed from one side
   only, and some faced the wrong way or had something hanging in front of them. The crow's nest on The Green Room
   (a main quest step), all eight floors and the roof of the glass towers on The Tin Moon Fair and The Final Square,
