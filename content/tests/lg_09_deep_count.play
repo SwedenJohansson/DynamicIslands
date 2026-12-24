@@ -193,7 +193,7 @@ expect story lgpiece09 1
 expect hidden Gus Harrow
 expect shown Ione After
 # the way back out, and up the slipway
-swim 0 38 -5.8 to 0 34 -5.8 to 0 26 -5.8 to 0 14 -5 to 3 12.4 -4 to 8 12.4 -3 to 12 14 -2 to 15.4 25 -1.2 to 13 38 -1 to 9 42 -1
+swim 0 38 -5.8 to 0 34 -5.8 to 0 26 -5.8 to 0 14 -5 to 3 12.4 -4 to 8 12.4 -3 to 12 14 -2 to 15.4 25 -1.2 to 13 38 -1 to 9 40.4 -0.8
 walk 9 44 to 9 47 to 9 51 h=4
 use Ione After pick 2
 wait 1

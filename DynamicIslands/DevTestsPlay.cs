@@ -287,8 +287,9 @@ namespace DynamicIslands
 				var opt = Options(t.Skip(1));
 				bool plainExpect = verb == "expect" && PlayPlainExpect(rl);
 				bool okBefore = ok;
-				// (12-24, mode guest: what a use does on player 2's game comes after the host's answer; a second use before it is left out)
-				if (guest && owed > 0f && li > 0 && lines[li - 1].Text.TrimStart().StartsWith("use ", StringComparison.OrdinalIgnoreCase)) owed += 2.5f;
+				// (12-24, mode guest: what a use does on player 2's game comes after the host's answer; a second use before it is left out;
+				// not before a wait: the play's own timing, The Tin Moon Fair's needle)
+				if (guest && verb != "wait" && owed > 0f && li > 0 && lines[li - 1].Text.TrimStart().StartsWith("use ", StringComparison.OrdinalIgnoreCase)) owed += 2.5f;
 				if (!plainExpect) groupLeft = 0;
 				if (!plainExpect && verb != "wait" && verb != "log" && owed > 0f) { yield return new WaitForSeconds(owed); owed = 0f; settleGroup = null; }
 				// (an expect that reads where things are - height, stand - waits it out too: right after an early group of shown/hidden
@@ -2018,6 +2019,7 @@ namespace DynamicIslands
 			foreach (Vector3 rel in points.Select(q => q - playEntry.Position).ToList())
 			{
 				float stuck = 0f, total = 0f;
+				int dives = 0;
 				Vector3 last = player.transform.position;
 				Vector3 target;
 				while (((target = playEntry.Position + rel) - player.transform.position).magnitude > 0.7f)
@@ -2033,6 +2035,15 @@ namespace DynamicIslands
 					stuck = (now - last).magnitude < speed * Time.deltaTime * 0.3f ? stuck + Time.deltaTime : 0f;
 					last = now;
 					total += Time.deltaTime;
+					// (held at the surface with open water below: a dive, as a player who looks down and swims - Raft floats a swimmer up.
+					// The Deep Count as player 2, 12-24)
+					if (stuck > 1.2f && dives < 3 && d.y < -0.8f && now.y - playEntry.Position.y > -1.3f && !Physics.SphereCast(now + Vector3.up * 0.3f, 0.25f, Vector3.down, out _, 2.2f, ~(1 << player.gameObject.layer), QueryTriggerInteraction.Ignore))
+					{
+						dives++; stuck = 0f;
+						Log("  held at the surface: a dive");
+						cc.Move(Vector3.down * Mathf.Min(1.5f, -d.y));
+						last = player.transform.position;
+					}
 					if (stuck > 2f || total > 40f)
 					{
 						RaycastHit h;
