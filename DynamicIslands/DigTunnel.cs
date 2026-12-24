@@ -38,6 +38,8 @@ namespace DynamicIslands.Editor
 		public const float CentreUp = 0.6f;
 		/// <summary>Another tunnel's passage is cut this much wider out of a tunnel's rock where it comes into it (its own walls in front).</summary>
 		const float JoinGap = 0.15f;
+		/// <summary>An end this close to another tunnel's passage, and that passage going on past it, joins it (OpenEnds; m).</summary>
+		const float JoinBy = 0.4f;
 		public const float MinRadius = 1.4f, MaxRadius = 5f, MaxSlope = 25f;
 		const int MaxPoints = 2000;
 		/// <summary>A ground cell is cut when the passage comes this close to its ground (between the points looked at).</summary>
@@ -1895,8 +1897,8 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>The passage's open ends (object space x, y, z of the centre, w its radius): a stroke's first or last point no other
-		/// stroke of this tunnel passes through.</summary>
-		List<Vector4> OpenEnds()
+		/// stroke of this tunnel, nor another tunnel of its island, passes through and that is not blind, under the ground.</summary>
+		List<Vector4> OpenEnds(Terrain land)
 		{
 			var ends = new List<Vector4>();
 			for (int si = 0; si < Strokes.Count; si++)
@@ -1918,6 +1920,20 @@ namespace DynamicIslands.Editor
 							float f, r;
 							if (SegDistance(ref g, p.Centre, out f, out r) < 0f) joinedEnd = true;
 						}
+					}
+					// (nor another tunnel of the island that goes on past it: neither is open there. Two tunnels that start in one mouth
+					// both end there: open. And a blind end under the ground is no mouth - 12-24, Rootweave Caves: its root cellar's
+					// kept the tube off the ramp 5 m away, where the ground is low under the hill: a 2.5 m hole in the wall)
+					if (!joinedEnd && st.Count > 1)
+					{
+						Vector3 on = p.Centre - (p.At == st[0].At ? st[1] : st[st.Count - 2]).Centre;
+						on.y = 0f; // (level: a ramp's end looks down into the other's floor)
+						Vector3 at = transform.TransformPoint(p.Centre), past = transform.TransformPoint(p.Centre + on.normalized * (p.R + 1f));
+						float roof = transform.TransformPoint(p.Centre + Vector3.up * p.R).y;
+						joinedEnd = land != null && GroundY(land, at) > roof && GroundY(land, past) > roof;
+						foreach (DigTunnel t in live)
+							if (!joinedEnd && t != null && t != this && t.isActiveAndEnabled && t.PointCount > 0 && t.transform.parent == transform.parent
+								&& t.Distance(t.transform.InverseTransformPoint(at)) < JoinBy && t.Distance(t.transform.InverseTransformPoint(past)) < JoinBy) joinedEnd = true;
 					}
 					if (!joinedEnd) { Vector3 c = p.Centre; ends.Add(new Vector4(c.x, c.y, c.z, p.R)); }
 				}
@@ -2134,7 +2150,7 @@ namespace DynamicIslands.Editor
 			if (upright && land != null)
 			{
 				int skUnder = 0, skEnd = 0, skWet = 0;
-				List<Vector4> ends = OpenEnds();
+				List<Vector4> ends = OpenEnds(land);
 				float wall = TubeWall / sY, sea = IslandSea(land);
 				for (int z = 0; z < nz; z++)
 					for (int x = 0; x < nx; x++)
@@ -2155,7 +2171,7 @@ namespace DynamicIslands.Editor
 						top[c] = tubeTop;
 						TubeColumns++;
 					}
-				TubeSkips = name + " " + TubeColumns + " tube, " + skUnder + " under the ground, " + skEnd + " at its " + ends.Count + " open end(s), " + skWet + " over water (sea " + sea.ToString("0.0") + ")";
+				TubeSkips = name + " " + TubeColumns + " tube, " + skUnder + " under the ground, " + skEnd + " at its " + ends.Count + " open end(s)" + string.Concat(ends.Select(e => " " + (transform.localPosition.x + e.x).ToString("0.0") + "," + (transform.localPosition.z + e.z).ToString("0.0")).ToArray()) + ", " + skWet + " over water (sea " + sea.ToString("0.0") + ")";
 			}
 			// (11-21 cv41: over the cut cells, where the ground covers the passage, the rock's top kept RoofKeep over the passage's
 			// roof, up to the ground. Let down by Under and FootDrop on the steep step beside Pendulum Isle's mouth, the top lay
@@ -2604,6 +2620,36 @@ namespace DynamicIslands.Editor
 				if (t.Distance(t.transform.InverseTransformPoint(world)) * sY < 0f) return true;
 			}
 			return false;
+		}
+
+		/// <summary>How far a world point is from the open air of the nearest live dug passage (m; under 0: in it), infinity with none
+		/// (the cave hill's skin is cut open along it - CaveMountain.OpenPassages).</summary>
+		public static float PassageDistance(Vector3 world)
+		{
+			float best = float.PositiveInfinity;
+			for (int i = 0; i < live.Count; i++)
+			{
+				DigTunnel t = live[i];
+				if (t == null || !t.isActiveAndEnabled || t.PointCount == 0) continue;
+				float sY = Mathf.Abs(t.transform.lossyScale.y) > 1e-4f ? Mathf.Abs(t.transform.lossyScale.y) : 1f;
+				best = Mathf.Min(best, t.Distance(t.transform.InverseTransformPoint(world)) * sY);
+			}
+			return best;
+		}
+
+		/// <summary>The live dug passages' bounds in the world, a metre wider each way.</summary>
+		public static List<Bounds> PassageBounds()
+		{
+			var list = new List<Bounds>();
+			for (int i = 0; i < live.Count; i++)
+			{
+				DigTunnel t = live[i];
+				if (t == null || !t.isActiveAndEnabled || t.PointCount == 0) continue;
+				Bounds b = t.WorldBounds();
+				b.Expand(2f);
+				list.Add(b);
+			}
+			return list;
 		}
 
 		/// <summary>The editor, twice a second when no stroke is under way: tunnels moved, undone, or the ground sculpted over them - made again and the ground cut again.</summary>

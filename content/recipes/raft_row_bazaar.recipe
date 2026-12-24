@@ -87,10 +87,10 @@ place Zone_Trigger fleetzone at -3 0 y=0.5
 pop
 push at 15 57 h=1
 call hw_penthouse d=12 a=concrete f2=RT_Wall1 l2=RT_WallDoor1
-place Loot_Chest backroom at -4.6 3.4 y=0.1 sit yaw=180
+place Loot_Chest backroom at -4.6 3.4 y=0.01 sit yaw=180
 place Note_Paper ledger at -1.5 3.4 y=0.1 drop
-place "Box Small" - at -5.2 -3.6 y=0.1 sit
-place "Box Small" - at -4.4 -3.6 y=0.1 sit
+place "Box Small" - at -5.2 -3.6 y=0.01 sit
+place "Box Small" - at -4.4 -3.6 y=0.01 sit
 place Placeable_Lantern_Metal - at -3 0 y=0.1 drop
 pop
 

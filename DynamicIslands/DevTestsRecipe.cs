@@ -2319,11 +2319,19 @@ namespace DynamicIslands
 							// clearing of its hilltop, 2026-12-16); only= still reaches them.
 							Func<EditorGameObject, bool> underHill = e => only == null && (e.GetComponentInChildren<DigTunnel>(true) != null
 								|| (land != null && land.SampleHeight(e.transform.position) + land.transform.position.y - e.transform.position.y > 2f));
+							// ("body" and a cave rock, 30 m wide: by its middle, unless only= names caves - a clearing 14 m off beside Lodestone
+							// Quay's seam took the whole cave with it, its lamp and chest left on open grass, 12-24)
+							Func<GameObject, bool> wholeCave = g =>
+							{
+								EditorGameObject e = g.GetComponent<EditorGameObject>();
+								PropInfo cave = e != null ? RaftProps.Get(e.GameObjectName ?? "") : null;
+								return cave != null && cave.IsCave && !(opt.ContainsKey("only") && opt["only"].IndexOf("Cave", StringComparison.OrdinalIgnoreCase) >= 0);
+							};
 							var gone = root.GetComponentsInChildren<EditorGameObject>()
 								.Where(e => !underHill(e))
 								.Where(e => (only == null || only.IsMatch(e.GameObjectName ?? "")) && e.transform.position.y - seaY < below && e.transform.position.y - seaY >= above && painted(e.transform.position))
 								.Select(e => e.gameObject)
-								.Where(g => (opt.ContainsKey("all") || !recipePlaced.Contains(g)) && (t.Contains("body") ? BodyReach(g, w, w2) : DistanceToSegment(new Vector2(g.transform.position.x, g.transform.position.z), w, w2)) <= r).ToList();
+								.Where(g => (opt.ContainsKey("all") || !recipePlaced.Contains(g)) && (t.Contains("body") && !wholeCave(g) ? BodyReach(g, w, w2) : DistanceToSegment(new Vector2(g.transform.position.x, g.transform.position.z), w, w2)) <= r).ToList();
 							if (gone.Count > 0) CommandUndoRedo.UndoRedoManager.Execute(new ObjectVisibilityCommand(gone, false));
 							break;
 						}
@@ -2424,6 +2432,18 @@ namespace DynamicIslands
 								error = Place(t[1], px, pz, o, out e);
 								if (error != null) return false;
 								made++; placed++;
+								// (a boulder a sixth of its height into the ground: set down on its lowest point it balanced on its tip -
+								// Wren's Move, 12-24; y=, h= or sit say it themselves)
+								if (e != null && t[1].IndexOf("Boulder", StringComparison.OrdinalIgnoreCase) >= 0 && !opt.ContainsKey("y") && !opt.ContainsKey("h") && !opt.ContainsKey("sit"))
+								{
+									Renderer[] rock = PlacementOptions.ShapeRenderers(e.gameObject);
+									if (rock.Length > 0)
+									{
+										Bounds rb = rock[0].bounds;
+										foreach (Renderer rr in rock) rb.Encapsulate(rr.bounds);
+										e.transform.position += Vector3.down * rb.size.y / 6f;
+									}
+								}
 								// (a scattered one with no alias is the recipe's dressing: zipto clears it from a rider's way like the
 								// generator's - 11-21, Caisson Yard's ridge line ran 7.4 m under an sk_plants boulder)
 								if (e != null && !opt.ContainsKey("as")) recipeScattered.Add(e.gameObject);

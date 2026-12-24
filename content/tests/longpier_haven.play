@@ -4,7 +4,7 @@
 island Longpier Haven
 offset 0.9253 0.0291
 expect animals Warthog 2
-expect animals Puffer fish 2
+expect animals Puffer fish 4
 expect animals Turtle 2
 wait 3
 kill Warthog

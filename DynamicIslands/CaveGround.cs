@@ -65,7 +65,7 @@ namespace DynamicIslands.Editor
 		public void CutNow()
 		{
 			caves.RemoveAll(t => t == null);
-			LastCut = LastDug = 0;
+			LastCut = LastDug = LastEdge = 0;
 			if (caves.Count == 0) return;
 			Transform island = transform.parent != null ? transform.parent : transform;
 			float started = Time.realtimeSinceStartup;
@@ -77,7 +77,7 @@ namespace DynamicIslands.Editor
 			}
 			if (LastCut + LastDug > 0)
 				Debug.Log("[CUSTOM ISLANDS] '" + island.name + "': the ground taken out of " + caves.Count + " cave piece(s)' rooms (" + LastDug + " points let down, " + LastCut +
-					" cells cut) in " + ((Time.realtimeSinceStartup - started) * 1000f).ToString("F0") + " ms");
+					" cells cut, " + LastEdge + " of them at a room's edge) in " + ((Time.realtimeSinceStartup - started) * 1000f).ToString("F0") + " ms");
 		}
 
 		static float nextLook;
@@ -1089,6 +1089,162 @@ namespace DynamicIslands.Editor
 			return to.Count;
 		}
 
+		/// <summary>Tests: how many cells at the edge of a room the last cuts took out (AcrossUnderRock).</summary>
+		internal static int LastEdge;
+
+		/// <summary>
+		/// A steep cell with the room under a part of it only, its middle in the cave's wall: its ground stood as a sheet across the
+		/// room beside the wall (Rootweave Caves' den, set 20 m deep in a hill: three sheets of rock and grass 2 m wide inside the
+		/// mouth, 12-24). It goes when some of its ground is in the room and the cave's own rock is over all of it, so nothing opens
+		/// in the hill outside.
+		/// </summary>
+		static bool AcrossUnderRock(Terrain land, Vector3 o, float sx, float sz, int x, int z, HashSet<Collider> own, Bounds b, bool walled)
+		{
+			bool through = false;
+			for (int i = 0; i <= Looks; i++)
+				for (int j = 0; j <= Looks; j++)
+				{
+					Vector3 p = new Vector3(o.x + (x + (float)i / Looks) * sx, 0f, o.z + (z + (float)j / Looks) * sz);
+					p.y = o.y + land.SampleHeight(p);
+					if (p.y >= b.max.y || float.IsInfinity(Nearest(p + Vector3.up * 0.02f, Vector3.up, b.max.y - p.y + 1f, own, true))) return false;
+					float under, over;
+					if (!through) through = Inside(p, own, b, out under, out over) && under > 0.05f && over > 0.05f && (!walled || Walled(p, own));
+				}
+			return through;
+		}
+
+		/// <summary>The cells TakeSheets took out (land's id, cell), so a hill built again gets their outside back too.</summary>
+		readonly HashSet<KeyValuePair<int, int>> sheets = new HashSet<KeyValuePair<int, int>>();
+		/// <summary>How fine a sheet is cut along the cave's rock (m, its longest side in the air), and at most how many halvings of a cell.</summary>
+		const float SheetPiece = 0.3f;
+		const int SheetFine = 128;
+
+		/// <summary>
+		/// The steep cells left standing across a room, from the hill's top outside down to the den's floor in one 2 m step (a den set
+		/// in a hill dug out by hand: three sheets of rock and grass in Rootweave Caves' den, 12-24): AcrossUnderRock leaves them, for a
+		/// hole in the hill would open outside. Called by CaveMountain while it builds its hill: the cell goes, and what of its
+		/// ground lies outside the caves' rock is given to face (four corners, anticlockwise from above) to be drawn as the hill. Cut finer along
+		/// the rock (SheetPiece). How many cells; 0 in the editor (no CaveGround).
+		/// </summary>
+		public static int TakeSheets(Transform island, System.Action<Vector3, Vector3, Vector3, Vector3> face)
+		{
+			CaveGround g = island != null ? island.GetComponentInChildren<CaveGround>(true) : null;
+			if (g == null) return 0;
+			bool backs = Physics.queriesHitBackfaces;
+			int taken = 0;
+			try
+			{
+				Physics.SyncTransforms();
+				var rock = new HashSet<Collider>();
+				float roof = float.NegativeInfinity;
+				// (the land lies beside the objects the caves are under)
+				Transform ground = g.transform.parent != null ? g.transform.parent : g.transform;
+				foreach (Terrain land in ground.GetComponentsInChildren<Terrain>())
+				{
+					TerrainData data = land.terrainData;
+					int cells = data.heightmapResolution - 1, was = taken;
+					float sx = data.size.x / cells, sz = data.size.z / cells;
+					Vector3 o = land.transform.position;
+					bool[,] solid = data.GetHoles(0, 0, cells, cells);
+					var found = new List<Vector2Int>();
+					foreach (Transform cave in g.caves)
+					{
+						HashSet<Collider> own;
+						Bounds b;
+						int x0, x1, z0, z1;
+						if (cave == null || !Reach(land, cave, out own, out b, out x0, out x1, out z0, out z1)) continue;
+						rock.UnionWith(own);
+						roof = Mathf.Max(roof, b.max.y);
+						float[,] h = data.GetHeights(x0, z0, x1 - x0 + 1, z1 - z0 + 1);
+						for (int z = z0; z < z1; z++)
+							for (int x = x0; x < x1; x++)
+							{
+								var key = new KeyValuePair<int, int>(land.GetInstanceID(), z * cells + x);
+								if (!solid[z, x])
+								{
+									if (g.sheets.Contains(key) && !found.Contains(new Vector2Int(x, z))) found.Add(new Vector2Int(x, z));
+									continue;
+								}
+								float c00 = h[z - z0, x - x0], c10 = h[z - z0, x + 1 - x0], c01 = h[z + 1 - z0, x - x0], c11 = h[z + 1 - z0, x + 1 - x0];
+								float top = o.y + Mathf.Max(Mathf.Max(c00, c10), Mathf.Max(c01, c11)) * data.size.y, bottom = o.y + Mathf.Min(Mathf.Min(c00, c10), Mathf.Min(c01, c11)) * data.size.y;
+								if (top - bottom < Steep || top <= b.min.y || bottom >= b.max.y || !SheetInRoom(land, o, sx, sz, x, z, own, b, DryFoot(cave))) continue;
+								solid[z, x] = false;
+								g.sheets.Add(key);
+								found.Add(new Vector2Int(x, z));
+								taken++;
+							}
+					}
+					if (taken > was) data.SetHoles(0, 0, solid);
+					foreach (Vector2Int c in found) SheetOutside(land, o, sx, sz, c.x, c.y, rock, roof, face);
+				}
+			}
+			finally { Physics.queriesHitBackfaces = backs; }
+			return taken;
+		}
+
+		/// <summary>Whether some of a cell's ground stands in the piece's room, clear of its floor and its roof.</summary>
+		static bool SheetInRoom(Terrain land, Vector3 o, float sx, float sz, int x, int z, HashSet<Collider> own, Bounds b, bool walled)
+		{
+			for (int i = 0; i <= Looks; i++)
+				for (int j = 0; j <= Looks; j++)
+				{
+					Vector3 p = new Vector3(o.x + (x + (float)i / Looks) * sx, 0f, o.z + (z + (float)j / Looks) * sz);
+					p.y = o.y + land.SampleHeight(p);
+					float under, over;
+					if (p.y > b.min.y && p.y < b.max.y && Inside(p, own, b, out under, out over) && under > 0.05f && over > 0.05f && (!walled || Walled(p, own))) return true;
+				}
+			return false;
+		}
+
+		/// <summary>The parts of a cell's ground with none of the caves' rock over them, in squares cut in four along that rock.</summary>
+		static void SheetOutside(Terrain land, Vector3 o, float sx, float sz, int x, int z, HashSet<Collider> rock, float roof, System.Action<Vector3, Vector3, Vector3, Vector3> face)
+		{
+			var at = new Dictionary<int, Vector3>();
+			var open = new Dictionary<int, bool>();
+			System.Func<int, int, Vector3> point = (i, j) =>
+			{
+				Vector3 p;
+				if (at.TryGetValue(i * 1000 + j, out p)) return p;
+				p = new Vector3(o.x + (x + (float)i / SheetFine) * sx, 0f, o.z + (z + (float)j / SheetFine) * sz);
+				p.y = o.y + land.SampleHeight(p);
+				return at[i * 1000 + j] = p;
+			};
+			System.Func<int, int, bool> outside = (i, j) =>
+			{
+				bool is0;
+				if (open.TryGetValue(i * 1000 + j, out is0)) return is0;
+				Vector3 p = point(i, j);
+				return open[i * 1000 + j] = p.y >= roof || float.IsInfinity(Nearest(p + Vector3.up * 0.02f, Vector3.up, roof - p.y + 1f, rock, true));
+			};
+			const int Look = SheetFine / 8; // (rock looked for over points at most this far apart)
+			var todo = new Stack<Vector3Int>(); // (corner i, j and the square's side)
+			for (int i = 0; i < SheetFine; i += SheetFine / 2)
+				for (int j = 0; j < SheetFine; j += SheetFine / 2) todo.Push(new Vector3Int(i, j, SheetFine / 2));
+			while (todo.Count > 0)
+			{
+				Vector3Int s = todo.Pop();
+				int i = s.x, j = s.y, w = s.z, step = Mathf.Min(w, Look), of = 0, n = 0;
+				for (int k = 0; k <= w; k += step)
+					for (int l = 0; l <= w; l += step) { of++; if (outside(i + k, j + l)) n++; }
+				if (n == 0) continue;
+				Vector3 a = point(i, j), b = point(i, j + w), c = point(i + w, j + w), d = point(i + w, j);
+				bool split;
+				if (n < of) split = w > 1 && (w > Look || Mathf.Max((c - a).magnitude, (d - b).magnitude) > SheetPiece);
+				else
+				{
+					// (wholly outside: in one piece where it is flat)
+					float mid = w > 1 ? point(i + w / 2, j + w / 2).y : a.y;
+					split = w > Look && (Mathf.Abs(mid - (a.y + c.y) * 0.5f) > 0.01f || Mathf.Abs(mid - (b.y + d.y) * 0.5f) > 0.01f);
+				}
+				if (split)
+				{
+					int h = w / 2;
+					todo.Push(new Vector3Int(i, j, h)); todo.Push(new Vector3Int(i + h, j, h)); todo.Push(new Vector3Int(i, j + h, h)); todo.Push(new Vector3Int(i + h, j + h, h));
+				}
+				else if (n == of) face(a, b, c, d);
+			}
+		}
+
 		static void Across(Terrain land, List<Transform> caves, bool[,] inside, List<Vector2Int> found, Dictionary<int, Vector2> roomAt = null)
 		{
 			TerrainData data = land.terrainData;
@@ -1120,7 +1276,11 @@ namespace DynamicIslands.Editor
 							mid.y = y;
 							if (Inside(mid, own, b, out under, out over)) { room = true; floorY = y - under; roofY = y + over; }
 						}
-						if (!room) continue;
+						if (!room)
+						{
+							if (AcrossUnderRock(land, o, sx, sz, x, z, own, b, DryFoot(cave))) { seen.Add(z * cells + x); found.Add(new Vector2Int(x, z)); LastEdge++; }
+							continue;
+						}
 						// (and its ground in between its corners somewhere in that room)
 						bool through = false;
 						for (int i = 1; i < Looks && !through; i++)
@@ -1130,7 +1290,11 @@ namespace DynamicIslands.Editor
 								p.y = o.y + land.SampleHeight(p);
 								through = p.y > floorY + 0.05f && p.y < roofY - 0.05f && Inside(p, own, b, out under, out over);
 							}
-						if (!through) continue;
+						if (!through)
+						{
+							if (AcrossUnderRock(land, o, sx, sz, x, z, own, b, DryFoot(cave))) { seen.Add(z * cells + x); found.Add(new Vector2Int(x, z)); LastEdge++; }
+							continue;
+						}
 						seen.Add(z * cells + x);
 						found.Add(new Vector2Int(x, z));
 						if (roomAt != null) roomAt[z * cells + x] = new Vector2(floorY, roofY);

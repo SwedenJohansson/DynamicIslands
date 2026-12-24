@@ -67,7 +67,7 @@ place Placeable_Lantern_Metal - at 1.2 -64 h=1.6 sit drop
 # --- Terrace 1: houses 3 and 4 (4: the letterbox), the tube cellar's rats (hidden: let out by the letterbox) ------------
 push at -18 -31 h=6
 call stilt_hut y=2.6 foot=1.5
-place Loot_ChestSmall letterbox at 2.25 3.6 y=2.7 sit yaw=180
+place Loot_ChestSmall letterbox at 2.25 3.6 y=2.61 sit yaw=180
 pop
 push at 8 -31 h=6
 call stilt_hut y=2.6 w1=ReefHuts_PlasticWall4 foot=2.1

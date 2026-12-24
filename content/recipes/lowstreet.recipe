@@ -168,23 +168,23 @@ brush flatten from 21.6 13.6 to 26.4 13.6 r=0.9 s=20 frames=300 h=-20.1
 # what stood on the ground it lowers (terraineditor FollowGround), so they sank with the sand to -24.7, under the shop floors.
 # Now they are placed after the strokes, standing on the shop floors at -20.)
 push at -18 10 h=-20
-place "Box Small" - at -5 3.5 y=0.1 sit
+place "Box Small" - at -5 3.5 y=0.01 sit
 place "Pickup_Landmark_Scrap 2_OceanBottom" - at -2 2 y=0.1 sit
-place Loot_ChestSmall toybox at -1.2 3.4 y=0.1 sit yaw=180
+place Loot_ChestSmall toybox at -1.2 3.4 y=0.01 sit yaw=180
 pop
 push at -3 10 h=-20
-place "Table Office" - at -4.5 3 y=0.1 sit yaw=180
-place Loot_Chest electronics at -1.2 3.4 y=0.1 sit yaw=180
+place "Table Office" - at -4.5 3 y=0.01 sit yaw=180
+place Loot_Chest electronics at -1.2 3.4 y=0.01 sit yaw=180
 pop
 push at 12 10 h=-20
-place Loot_Chest lampshop at -1.2 3.4 y=0.1 sit yaw=180
-place Floorlamp_01 - at -5 3.5 y=0.1 sit
-place Floorlamp_02 - at -4 3.5 y=0.1 sit
+place Loot_Chest lampshop at -1.2 3.4 y=0.01 sit yaw=180
+place Floorlamp_01 - at -5 3.5 y=0.01 sit
+place Floorlamp_02 - at -4 3.5 y=0.01 sit
 pop
 push at 27 10 h=-20
-place "Table Office" - at -4.5 2 y=0.1 sit
+place "Table Office" - at -4.5 2 y=0.01 sit
 place Note_Paper jonahletter at -4.5 2 y=0.9 drop yaw=15
-place Loot_Chest diner at -1.2 3.4 y=0.1 sit yaw=180
+place Loot_Chest diner at -1.2 3.4 y=0.01 sit yaw=180
 pop
 prop air4 obj.name=air4
 prop air4 zone.id=shop_4

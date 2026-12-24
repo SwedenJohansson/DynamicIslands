@@ -134,8 +134,8 @@ zipto crownzip -20 6
 # --- The council house: a storey between the roofs, its door on a keypad; five levers, five verdicts --------------------
 push at 3 34 h=1
 call hw_penthouse d=12 a=crown f2=none l2=RT_WallWindow1 r2=RT_WallWindow1 b1=RT_WallWindow1 b2=RT_WallWindow1
-place "Table Office" - at -3 1 y=0.1 sit
-place "Table Office" - at -3 2.6 y=0.1 sit
+place "Table Office" - at -3 1 y=0.01 sit
+place "Table Office" - at -3 2.6 y=0.01 sit
 place Note_Board fiveways at -5.9 -1.5 y=1.2 yaw=90
 place Placeable_Lantern_Metal - at -3 1.8 y=0.9 drop
 place TP_LaserControlPanel_lever wayauthority at -5.7 1.5 y=1.2 scale=3 yaw=90
@@ -148,7 +148,7 @@ place Note_Paper verdictfleet at -3.6 1 y=0.9 drop
 place Note_Paper verdictunion at -3.6 1 y=0.9 drop
 place Note_Paper verdictexpose at -3.6 1 y=0.9 drop
 place Note_Paper verdictfree at -3.6 1 y=0.9 drop
-place Loot_Chest councilchest at -1.2 -3.4 y=0.1 sit
+place Loot_Chest councilchest at -1.2 -3.4 y=0.01 sit
 place Note_Paper teomsg at -2.4 2.6 y=0.9 drop
 place Zone_Trigger councilzone at -3 0 y=0.1
 pop

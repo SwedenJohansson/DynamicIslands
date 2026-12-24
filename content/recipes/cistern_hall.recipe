@@ -90,7 +90,7 @@ pop
 push at -9 -22 h=1
 call hw_penthouse d=8 a=stone r2=RT_WallDoor1 l2=RT_WallWindow1 f2=RT_Wall1 b1=RT_WallWindow1
 place "Table Office" - at -4.5 3 y=0.4 sit yaw=180
-place Loot_ChestSmall drawer at -3 3.4 y=0.1 sit yaw=180
+place Loot_ChestSmall drawer at -3 3.4 y=0.01 sit yaw=180
 place RT_Clipboard - at -4.5 3 y=0.9 drop
 place Placeable_Lantern_Metal - at -3 0 y=0.1 drop
 pop
@@ -103,10 +103,10 @@ call hw_penthouse d=8 a=stone b2=none f2=RT_Wall1 l2=RT_Wall1 r2=RT_Wall1
 # (fixC 11-03: floating sweep - two front legs ended 0.98 m over the sloping basin floor: a short stub under each)
 place RT_PillarThick - at -5.9 -4.4 y=-7.2 sy=0.25
 place RT_PillarThick - at -0.1 -4.4 y=-7.2 sy=0.25
-place "VG_DecorationPrefabBase_Engine Variant" oldpump at -3 -1 y=0.1 sit
+place "VG_DecorationPrefabBase_Engine Variant" oldpump at -3 -1 y=0.01 sit
 prop oldpump obj.name=oldpump
-place Note_Sign plate at -3 -2.6 y=0.1 sit yaw=180
-place Loot_Chest anchorlocker at -5.2 3.4 y=0.1 sit yaw=180
+place Note_Sign plate at -3 -2.6 y=0.01 sit yaw=180
+place Loot_Chest anchorlocker at -5.2 3.4 y=0.01 sit yaw=180
 place Zone_Trigger pumpzone at -3 1.5 y=0.1
 place Placeable_Lantern_Metal pumpcam at -0.8 3.6 y=0.1 drop
 pop

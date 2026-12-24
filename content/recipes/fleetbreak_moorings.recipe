@@ -74,11 +74,11 @@ place BoatStranded hulkbig at 0 -49 ground sit y=-1.2 yaw=90
 push at 3 -38.5 h=1
 call hw_penthouse d=10 a=hull f1=RT_WallWindow1 f2=RT_Wall1 b1=RT_WallWindow1 b2=RT_WallDoor1 l2=RT_WallDoor1 r2=RT_WallDoor1
 # (the chart table's mesh lies 12.6 m from its pivot: centred)
-place MapTable - at -3 0 y=0.1 sit centred scale=0.6
+place MapTable - at -3 0 y=0.01 sit centred scale=0.6
 place Note_Board articles at -5.9 -3 y=1.2 yaw=90
 place Note_Board decree at -5.9 1 y=1.2 yaw=90
-place Loot_Chest bosunlocker at -5.2 3.4 y=0.1 sit yaw=180
-place Loot_ChestLarge strongbox at -4.8 -3.4 y=0.1 sit
+place Loot_Chest bosunlocker at -5.2 3.4 y=0.01 sit yaw=180
+place Loot_ChestLarge strongbox at -4.8 -3.4 y=0.01 sit
 place Note_Paper teoslog at -3 0 y=1 drop
 place Note_Paper contract at -3.4 -3.4 y=0.1 drop
 place Zone_Trigger chartzone at -3 -1 y=0.1

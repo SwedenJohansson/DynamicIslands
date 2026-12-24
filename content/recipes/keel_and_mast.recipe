@@ -156,9 +156,9 @@ place Block_Wall_Window_Wood - at 3 0.75 y=0.2 yaw=90
 place Block_Wall_Wood - at 3 2.25 y=0.2 yaw=90
 place Block_Wall_Window_Wood - at 3 3.75 y=0.2 yaw=90
 roof 2 3 at 0 0 y=0.2 wood
-place Placeable_Table_Basic - at 1.5 3.5 y=0.25 sit yaw=90
+place Placeable_Table_Basic - at 1.5 3.5 y=0.16 sit yaw=90
 place FL_Cloth - at 1.5 3.5 y=1 yaw=90
-place Loot_Chest loftchest at 2.2 1 y=0.25 sit yaw=270
+place Loot_Chest loftchest at 2.2 1 y=0.16 sit yaw=270
 pop
 line Relay_Fence_pole from 8 -58 to 8 -66 step=2 ground
 

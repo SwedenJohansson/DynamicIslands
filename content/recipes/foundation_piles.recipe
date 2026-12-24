@@ -60,7 +60,7 @@ place Zone_Sound stormsound at 0 0 ground y=3
 # --- The mudflat: the engineer's hut, his note, clay and sand ---------------------------------------------------------
 push at 26 2 h=0.8
 call stilt_hut y=2.6 w4=ReefHuts_PlasticWall4
-place Loot_ChestSmall engineerbox at 2.25 3.5 y=2.7 sit yaw=180
+place Loot_ChestSmall engineerbox at 2.25 3.5 y=2.61 sit yaw=180
 place Placeable_Lantern_Metal - at 1 3.5 y=2.7 drop
 pop
 place Note_Board enginenote at 22 -3 ground sit yaw=270

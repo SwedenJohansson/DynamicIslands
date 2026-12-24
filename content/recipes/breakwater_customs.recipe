@@ -62,10 +62,10 @@ pop
 # --- The customs house: a drowned tower's top storey, its door on the breakwater side, the radio desk ----------------
 push at 3 -55 h=1
 call hw_penthouse d=12 a=concrete f1=RT_Wall1 f2=RT_Wall1 b1=RT_Wall1 b2=RT_WallDoor1
-place "Table Office" - at -4.5 -3 y=0.1 sit yaw=180
+place "Table Office" - at -4.5 -3 y=0.01 sit yaw=180
 place RT_CommRadio - at -4.5 -3 y=0.9 drop yaw=180
 place Note_Paper cranewelcome at -3.6 -3.1 y=0.9 drop yaw=160
-place Loot_Chest radiodesk at -1.3 -3.4 y=0.1 sit
+place Loot_Chest radiodesk at -1.3 -3.4 y=0.01 sit
 place Note_Board entryrules at -5.9 1.5 y=1.2 yaw=90
 place Placeable_Lantern_Metal - at -3 0 y=0.1 drop
 place Zone_Trigger customszone at -3 2 y=0.1

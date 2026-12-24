@@ -506,7 +506,7 @@ place Placeable_Table_Square - at 5 3.4 y=0.25 drop
 place Placeable_Chair_Wood - at 5 2.3 y=0.25 yaw=0 drop
 place Placeable_Lantern_Metal - at 5.2 3.6 y=1.4 drop
 place "VG_DecorationPrefabBase_Bookshelf Filled 2 Variant" - at 0.5 2 y=0.25 drop
-place Loot_Chest pipbox at 3.1 3.85 y=0.2 yaw=180
+place Loot_Chest pipbox at 3.1 3.85 y=0.01 yaw=180
 place RT_PowerBox pippad at 4.05 4.3 y=1.35 yaw=180
 place Note_Paper dicenote at 5 3.2 y=1.6 drop
 place Note_Paper plannote at 1.1 3.8 y=1.225 sit

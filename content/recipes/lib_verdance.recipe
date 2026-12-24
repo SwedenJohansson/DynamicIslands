@@ -120,7 +120,7 @@ place Block_Wall_Fence_Rope - at 2.25 4.5 y={$lv*2.42+0.05-$deckdrop}
 place Block_Wall_Fence_Rope - at 0.75 4.5 y={$lv*2.42+0.05-$deckdrop}
 place Block_Wall_Fence_Rope - at 0 3.75 y={$lv*2.42+0.05-$deckdrop} yaw=90
 place Block_Wall_Fence_Rope - at 3 3.75 y={$lv*2.42+0.05-$deckdrop} yaw=90
-place Loot_ChestSmall $box at 0.75 2.25 y={$lv*2.42+0.165-$deckdrop} yaw=180
+place Loot_ChestSmall $box at 0.75 2.25 y={$lv*2.42+0.06-$deckdrop} yaw=180
 place Zone_Trigger $zal at 1.5 1.5 y={$lv*2.42+1.4-$deckdrop}
 place Placeable_Flag_05 - at 2.5 0.5 y={$lv*2.42+0.165-$deckdrop}
 pop

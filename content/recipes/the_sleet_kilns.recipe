@@ -126,7 +126,7 @@ roof 4 3 at 0 0 y=0.2
 place TangaroaScaleModel scales at 4.6 3.7 y=0.21 sit
 place "Box Big" - at 1.2 3.6 y=0.21 sit
 place Note_Paper kilnlog at 1.2 3.6 y=2 sit drop yaw=15
-place Loot_ChestLarge kilnstore at 5.2 1.2 y=0.21 sit yaw=270
+place Loot_ChestLarge kilnstore at 5.2 1.2 y=0.02 sit yaw=270
 place Placeable_Lantern_Metal - at 0.8 0.8 y=0.21 sit
 pop
 place Zone_Trigger smelter at 0 16 h=4

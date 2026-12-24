@@ -796,7 +796,7 @@ call lg_box x=0.12 y=0.3 z=0.41 w=0.14 h=0.4 d=0.14 al=qstraw
 call lg_box x=0.288 y=0.88 z=0.01 w=0.1 h=0.32 d=0.14 al=qcoat
 call lg_box x=0.276 y=0.7 z=0.17 w=0.08 h=0.08 d=0.3 al=qstraw
 call lg_box x=0 y=0.84 z=0 w=0.44 h=0.56 d=0.28 al=qcoat
-call lg_box x=0 y=1.24 z=0.01 w=0.26 h=0.28 d=0.26 al=qstraw
+call lg_box x=0 y=1.24 z=0.012 w=0.26 h=0.28 d=0.264 al=qstraw
 call lg_disc x=0 y=1.37 z=0.02 d=0.8 t=0.04 al=qhat tilt=0 yaw=0
 call lg_disc x=0 y=1.47 z=0 d=0.4 t=0.18 al=qhat tilt=0 yaw=0
 pop
@@ -1097,11 +1097,11 @@ prop hat2r col.mode=none
 call lg_box x=-8.15 y=0.125 z=4.6 w=0.5 h=0.25 d=1 al=woodl
 call lg_box x=-7.67 y=0.25 z=4.6 w=0.5 h=0.5 d=1 al=woodl
 call lg_box x=-7.19 y=0.375 z=4.6 w=0.5 h=0.75 d=1 al=woodl
-call lg_box x=-6.71 y=0.5 z=4.6 w=0.5 h=1 d=1 al=woodl
+call lg_box x=-6.71 y=0.502 z=4.6 w=0.5 h=1.004 d=1 al=woodl
 call lg_box x=-3.225 y=0.96 z=4.6 w=6.55 h=0.08 d=0.36 al=plank
 call lg_box x=-6.3 y=0.46 z=4.6 w=0.12 h=0.92 d=0.2 al=woodd
 call lg_box x=-3.2 y=0.46 z=4.6 w=0.12 h=0.92 d=0.2 al=woodd
-call lg_box x=0.7 y=0.5 z=4.6 w=1.4 h=1 d=1.4 al=tenta
+call lg_box x=0.7 y=0.502 z=4.6 w=1.4 h=1.004 d=1.4 al=tenta
 place Placeable_Candlestick candle at 0.8 4.6 y=1 yaw=0
 prop candle obj.name=Brass Candlestick
 prop candle beh.use=Pick up the candlestick
@@ -1129,7 +1129,7 @@ pop
 # --- place three: the bow of a small white ship, and door number four ------------------------------------------------------
 push at -48.3 12.9 h=3.5 yaw=104.954
 call lg_box x=0.55 y=0.45 z=-4 w=4.1 h=0.9 d=3.2 al=hullw
-call lg_box x=0.55 y=0.26 z=-4 w=4.1 h=0.2 d=3.26 al=hullr
+call lg_box x=0.552 y=0.26 z=-4 w=4.104 h=0.2 d=3.26 al=hullr
 call lg_box x=-1.715 y=0.45 z=-4 w=0.47 h=0.9 d=3.2 al=hullw
 call lg_box x=-2.165 y=0.475 z=-4 w=0.47 h=0.95 d=2.66 al=hullw
 call lg_box x=-2.615 y=0.5 z=-4 w=0.47 h=1 d=2.12 al=hullw
@@ -1378,7 +1378,7 @@ call lg_box x=0.12 y=0.3 z=0.41 w=0.14 h=0.4 d=0.14 al=hay5
 call lg_box x=0.288 y=0.88 z=0.01 w=0.1 h=0.32 d=0.14 al=sb0
 call lg_box x=0.276 y=0.7 z=0.17 w=0.08 h=0.08 d=0.3 al=hay5
 call lg_box x=0 y=0.84 z=0 w=0.44 h=0.56 d=0.28 al=sb0
-call lg_box x=0 y=1.24 z=0.01 w=0.26 h=0.28 d=0.26 al=hay5
+call lg_box x=0 y=1.24 z=0.012 w=0.26 h=0.28 d=0.264 al=hay5
 call lg_disc x=0 y=1.37 z=0.02 d=0.62 t=0.04 al=hat5 tilt=0 yaw=0
 call lg_disc x=0 y=1.47 z=0 d=0.31 t=0.18 al=hat5 tilt=0 yaw=0
 pop
@@ -1389,10 +1389,10 @@ call lg_box x=-0.288 y=0.88 z=0.01 w=0.1 h=0.32 d=0.14 al=sb1
 call lg_box x=-0.276 y=0.7 z=0.17 w=0.08 h=0.08 d=0.3 al=hay5
 call lg_box x=0.12 y=0.54 z=0.185 w=0.16 h=0.16 d=0.47 al=sb1
 call lg_box x=0.12 y=0.3 z=0.41 w=0.14 h=0.4 d=0.14 al=hay5
-call lg_box x=0.288 y=0.88 z=0.01 w=0.1 h=0.32 d=0.14 al=sb1
+call lg_box x=0.288 y=0.88 z=0.01 w=0.1 h=0.32 d=0.148 al=sb1
 call lg_box x=0.276 y=0.7 z=0.17 w=0.08 h=0.08 d=0.3 al=hay5
 call lg_box x=0 y=0.84 z=0 w=0.44 h=0.56 d=0.28 al=sb1
-call lg_box x=0 y=1.24 z=0.01 w=0.26 h=0.28 d=0.26 al=hay5
+call lg_box x=0 y=1.24 z=0.012 w=0.26 h=0.28 d=0.264 al=hay5
 call lg_disc x=0 y=1.37 z=0.02 d=0.62 t=0.04 al=hat5 tilt=0 yaw=0
 call lg_disc x=0 y=1.47 z=0 d=0.31 t=0.18 al=hat5 tilt=0 yaw=0
 pop
@@ -1406,7 +1406,7 @@ call lg_box x=0.12 y=0.3 z=0.41 w=0.14 h=0.4 d=0.14 al=hay5
 call lg_box x=0.288 y=0.88 z=0.01 w=0.1 h=0.32 d=0.14 al=sb0
 call lg_box x=0.276 y=0.7 z=0.17 w=0.08 h=0.08 d=0.3 al=hay5
 call lg_box x=0 y=0.84 z=0 w=0.44 h=0.56 d=0.28 al=sb0
-call lg_box x=0 y=1.24 z=0.01 w=0.26 h=0.28 d=0.26 al=hay5
+call lg_box x=0 y=1.24 z=0.012 w=0.26 h=0.28 d=0.264 al=hay5
 call lg_disc x=0 y=1.37 z=0.02 d=0.62 t=0.04 al=hat5 tilt=0 yaw=0
 call lg_disc x=0 y=1.47 z=0 d=0.31 t=0.18 al=hat5 tilt=0 yaw=0
 pop
@@ -1420,7 +1420,7 @@ call lg_box x=0.12 y=0.3 z=0.41 w=0.14 h=0.4 d=0.14 al=hay5
 call lg_box x=0.288 y=0.88 z=0.01 w=0.1 h=0.32 d=0.14 al=sb1
 call lg_box x=0.276 y=0.7 z=0.17 w=0.08 h=0.08 d=0.3 al=hay5
 call lg_box x=0 y=0.84 z=0 w=0.44 h=0.56 d=0.28 al=sb1
-call lg_box x=0 y=1.24 z=0.01 w=0.26 h=0.28 d=0.26 al=hay5
+call lg_box x=0 y=1.24 z=0.012 w=0.26 h=0.28 d=0.264 al=hay5
 call lg_disc x=0 y=1.37 z=0.02 d=0.62 t=0.04 al=hat5 tilt=0 yaw=0
 call lg_disc x=0 y=1.47 z=0 d=0.31 t=0.18 al=hat5 tilt=0 yaw=0
 pop
@@ -1612,9 +1612,9 @@ push at 48.3 12.9 h=6.5 yaw=-104.954
 call lg_box x=0 y=0.5 z=-3.3 w=4 h=1 d=0.6 al=stall
 call lg_box x=0 y=1.03 z=-3.3 w=4.2 h=0.06 d=0.8 al=woodl
 call lg_box x=-2 y=1.25 z=-3 w=0.12 h=2.5 d=0.12 al=woodd
-call lg_box x=-2 y=1.55 z=-5.6 w=0.12 h=3.1 d=0.12 al=woodd
+call lg_box x=-2 y=1.548 z=-5.6027 w=0.12 h=3.104 d=0.1335 al=woodd
 call lg_box x=2 y=1.25 z=-3 w=0.12 h=2.5 d=0.12 al=woodd
-call lg_box x=2 y=1.55 z=-5.6 w=0.12 h=3.1 d=0.12 al=woodd
+call lg_box x=2 y=1.548 z=-5.5973 w=0.12 h=3.104 d=0.1335 al=woodd
 call lg_box x=-2.1 y=2.86 z=-4.3 w=.6 h=.06 d=3.3 al=tentb tilt=13
 call lg_box x=-1.5 y=2.86 z=-4.3 w=.6 h=.06 d=3.3 al=tenta tilt=13
 call lg_box x=-0.9 y=2.86 z=-4.3 w=.6 h=.06 d=3.3 al=tentb tilt=13
@@ -1623,7 +1623,7 @@ call lg_box x=0.3 y=2.86 z=-4.3 w=.6 h=.06 d=3.3 al=tentb tilt=13
 call lg_box x=0.9 y=2.86 z=-4.3 w=.6 h=.06 d=3.3 al=tenta tilt=13
 call lg_box x=1.5 y=2.86 z=-4.3 w=.6 h=.06 d=3.3 al=tentb tilt=13
 call lg_box x=2.1 y=2.86 z=-4.3 w=.6 h=.06 d=3.3 al=tenta tilt=13
-call lg_box x=0 y=0.65 z=-5.6 w=4 h=1.3 d=0.12 al=stall
+call lg_box x=0 y=0.652 z=-5.6 w=4 h=1.304 d=0.12 al=stall
 call lg_box x=-1.25 y=2.1 z=-5.6 w=1.5 h=1.6 d=0.12 al=stall
 call lg_box x=1.25 y=2.1 z=-5.6 w=1.5 h=1.6 d=0.12 al=stall
 call lg_box x=0 y=2.6 z=-5.6 w=1 h=0.6 d=0.12 al=stall

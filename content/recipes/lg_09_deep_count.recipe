@@ -328,8 +328,8 @@ call lg_box x=-15.923 y=27.95 z=0.5 w=2.023 h=5.9 d=0.14 al=plank2
 call lg_box x=-13.821 y=27.7 z=0.5 w=2.023 h=5.4 d=0.14 al=plank3
 call lg_box x=-11.718 y=27.9 z=0.5 w=2.023 h=5.8 d=0.14 al=plank1
 call lg_box x=-9.615 y=27.55 z=0.5 w=2.023 h=5.1 d=0.14 al=plank2
-call lg_box x=-7.513 y=27.825 z=0.5 w=2.023 h=5.65 d=0.14 al=plank3
-call lg_box x=5.103 y=27.95 z=0.5 w=2.023 h=5.9 d=0.14 al=plank3
+call lg_box x=-7.513 y=27.823 z=0.5 w=2.023 h=5.654 d=0.14 al=plank3
+call lg_box x=5.103 y=27.948 z=0.5 w=2.023 h=5.904 d=0.14 al=plank3
 call lg_box x=7.205 y=27.7 z=0.5 w=2.023 h=5.4 d=0.14 al=plank1
 call lg_box x=9.308 y=27.9 z=0.5 w=2.023 h=5.8 d=0.14 al=plank2
 call lg_box x=11.41 y=27.55 z=0.5 w=2.023 h=5.1 d=0.14 al=plank3
@@ -452,7 +452,7 @@ call lg_box x=-7 y=28.8 z=0.5 w=0.7 h=7.6 d=0.8 al=beam
 call lg_box x=5 y=28.8 z=0.5 w=0.7 h=7.6 d=0.8 al=beam
 call lg_box x=-1 y=33.3 z=-0.125 w=16.8 h=1.8 d=0.25 al=sign
 pop
-push at -1 -0.32 h=33.3 yaw=0
+push at -1 -0.32 h=32.7 yaw=0
 call lg_ch_H x=-3.24 y=0 z=0 c=0.24 d=0.06 al=signt
 call lg_ch_A x=-2.088 y=0 z=0 c=0.24 d=0.06 al=signt
 call lg_ch_R x=-0.936 y=0 z=0 c=0.24 d=0.06 al=signt
@@ -2074,31 +2074,31 @@ place Placeable_CookingPot - at -10.8 58.2 ground yaw=30 sit
 push at -4.0 57.2 ground yaw=0
 call lg_box x=0 y=.35 z=0 w=.06 h=.7 d=.06 al=woodt
 call lg_box x=0 y=.82 z=0 w=1.04 h=.26 d=.05 al=label
-call lg_ch_T x=-0.36 y=.82 z=-.045 c=.042 d=.03 al=labelt
-call lg_ch_E x=-0.16 y=.82 z=-.045 c=.042 d=.03 al=labelt
-call lg_ch_N x=0.04 y=.82 z=-.045 c=.042 d=.03 al=labelt
-call lg_ch_T x=0.24 y=.82 z=-.045 c=.042 d=.03 al=labelt
+call lg_ch_T x=-0.36 y=.715 z=-.045 c=.042 d=.03 al=labelt
+call lg_ch_E x=-0.16 y=.715 z=-.045 c=.042 d=.03 al=labelt
+call lg_ch_N x=0.04 y=.715 z=-.045 c=.042 d=.03 al=labelt
+call lg_ch_T x=0.24 y=.715 z=-.045 c=.042 d=.03 al=labelt
 pop
 push at -12.4 53.4 ground yaw=0
 call lg_box x=0 y=.35 z=0 w=.06 h=.7 d=.06 al=woodt
 call lg_box x=0 y=.82 z=0 w=0.82 h=.26 d=.05 al=label
-call lg_ch_S x=-0.26 y=.82 z=-.045 c=.042 d=.03 al=labelt
-call lg_ch_E x=-0.06 y=.82 z=-.045 c=.042 d=.03 al=labelt
-call lg_ch_A x=0.14 y=.82 z=-.045 c=.042 d=.03 al=labelt
+call lg_ch_S x=-0.26 y=.715 z=-.045 c=.042 d=.03 al=labelt
+call lg_ch_E x=-0.06 y=.715 z=-.045 c=.042 d=.03 al=labelt
+call lg_ch_A x=0.14 y=.715 z=-.045 c=.042 d=.03 al=labelt
 pop
 push at 3.6 61.6 ground yaw=0
 call lg_box x=0 y=.35 z=0 w=.06 h=.7 d=.06 al=woodt
 call lg_box x=0 y=.82 z=0 w=1.04 h=.26 d=.05 al=label
-call lg_ch_D x=-0.36 y=.82 z=-.045 c=.042 d=.03 al=labelt
-call lg_ch_O x=-0.16 y=.82 z=-.045 c=.042 d=.03 al=labelt
-call lg_ch_O x=0.04 y=.82 z=-.045 c=.042 d=.03 al=labelt
-call lg_ch_R x=0.24 y=.82 z=-.045 c=.042 d=.03 al=labelt
+call lg_ch_D x=-0.36 y=.715 z=-.045 c=.042 d=.03 al=labelt
+call lg_ch_O x=-0.16 y=.715 z=-.045 c=.042 d=.03 al=labelt
+call lg_ch_O x=0.04 y=.715 z=-.045 c=.042 d=.03 al=labelt
+call lg_ch_R x=0.24 y=.715 z=-.045 c=.042 d=.03 al=labelt
 pop
 push at -9.6 55.6 ground yaw=0
 call lg_box x=0 y=.35 z=0 w=.06 h=.7 d=.06 al=woodt
 call lg_box x=0 y=.82 z=0 w=0.6 h=.26 d=.05 al=label
-call lg_ch_M x=-0.16 y=.82 z=-.045 c=.042 d=.03 al=labelt
-call lg_ch_E x=0.04 y=.82 z=-.045 c=.042 d=.03 al=labelt
+call lg_ch_M x=-0.16 y=.715 z=-.045 c=.042 d=.03 al=labelt
+call lg_ch_E x=0.04 y=.715 z=-.045 c=.042 d=.03 al=labelt
 pop
 place Story_Islander ione at -5.2 55.4 ground yaw=180
 prop ione obj.name=Dr. Ione Fairweather
@@ -2913,13 +2913,13 @@ call lg_box x=-3 y=1.6 z=-3.75 w=0.4 h=3.2 d=4.5 al=stonew
 call lg_box x=3 y=1.6 z=-3.75 w=0.4 h=3.2 d=4.5 al=stonew
 call lg_box x=0 y=3.35 z=-3.75 w=7 h=0.3 d=5.1 al=stonew
 call lg_box x=-1.85 y=0.545 z=-1.575 w=2 h=1.09 d=0.75 al=rubble
-call lg_box x=0.05 y=0.545 z=-1.45 w=2 h=1.09 d=0.5 al=rubble2
+call lg_box x=0.05 y=0.545 z=-1.448 w=2 h=1.09 d=0.504 al=rubble2
 call lg_box x=1.95 y=0.545 z=-1.575 w=2 h=1.09 d=0.75 al=rubble
-call lg_box x=-1.8 y=1.595 z=-1.45 w=1.9 h=1.09 d=0.5 al=rubble2
+call lg_box x=-1.8 y=1.595 z=-1.448 w=1.9 h=1.09 d=0.504 al=rubble2
 call lg_box x=0.1 y=1.595 z=-1.575 w=1.9 h=1.09 d=0.75 al=rubble
-call lg_box x=2 y=1.595 z=-1.45 w=1.9 h=1.09 d=0.5 al=rubble2
+call lg_box x=2.002 y=1.595 z=-1.448 w=1.904 h=1.09 d=0.504 al=rubble2
 call lg_box x=-1.85 y=2.65 z=-1.575 w=2 h=1.1 d=0.75 al=rubble
-call lg_box x=0.05 y=2.65 z=-1.45 w=2 h=1.1 d=0.5 al=rubble2
+call lg_box x=0.05 y=2.65 z=-1.448 w=2 h=1.1 d=0.504 al=rubble2
 call lg_box x=1.95 y=2.65 z=-1.575 w=2 h=1.1 d=0.75 al=rubble
 call lg_box x=-1.9 y=0.25 z=-0.4 w=0.9 h=0.5 d=0.8 al=rubble
 call lg_box x=0.6 y=0.35 z=-0.7 w=1.1 h=0.7 d=0.9 al=rubble2

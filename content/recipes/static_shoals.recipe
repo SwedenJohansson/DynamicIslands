@@ -93,7 +93,7 @@ zipto zip14 15 11
 # --- Mast 4's hut on posts on the east bar: the metal detector plans -----------------------------------------------------
 push at 16 10 h=1.5
 call stilt_hut y=2.6
-place Loot_Chest mast4chest at 3.6 3.6 y=2.7 sit yaw=225
+place Loot_Chest mast4chest at 3.6 3.6 y=2.61 sit yaw=225
 pop
 call tzone x=18.25 z=12.25 al=mast4zone id=mast_4 r=4 h=2.6 msg="Mast 4's hut, on posts over the bar. The static is loudest here."
 

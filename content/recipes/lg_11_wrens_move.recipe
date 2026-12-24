@@ -299,8 +299,8 @@ call lg_box x=0 y=31.95 z=26.5 w=16 h=3.5 d=0.2 al=bstone
 call lg_box x=-8 y=31.95 z=20 w=0.2 h=3.5 d=12.8 al=bstone
 call lg_box x=8 y=31.95 z=15.8 w=0.2 h=3.5 d=4.4 al=bstone
 call lg_box x=8 y=33.05 z=18.6 w=0.2 h=1.3 d=1.2 al=bstone
-call lg_box x=8 y=31.3 z=18 w=0.32 h=2.2 d=0.12 al=frame
-call lg_box x=8 y=31.3 z=19.2 w=0.32 h=2.2 d=0.12 al=frame
+call lg_box x=8 y=31.3 z=18 w=0.32 h=2.208 d=0.12 al=frame
+call lg_box x=8 y=31.3 z=19.2 w=0.32 h=2.208 d=0.12 al=frame
 call lg_box x=8 y=31.95 z=22.8 w=0.2 h=3.5 d=7.2 al=bstone
 call lg_box x=0 y=35.65 z=13.5 w=16 h=3.5 d=0.2 al=bstone
 call lg_box x=0 y=35.65 z=26.5 w=16 h=3.5 d=0.2 al=bstone
@@ -329,8 +329,8 @@ call lg_box x=-6.2 y=42.95 z=13.5 w=0.12 h=1.3 d=0.32 al=frame
 call lg_box x=-4.4 y=42.95 z=13.5 w=0.12 h=1.3 d=0.32 al=frame
 call lg_box x=-2.5 y=43.15 z=13.5 w=3.8 h=3.7 d=0.2 al=wgrey
 call lg_box x=0 y=44.25 z=13.5 w=1.2 h=1.5 d=0.2 al=wgrey
-call lg_box x=-0.6 y=42.4 z=13.5 w=0.12 h=2.2 d=0.32 al=frame
-call lg_box x=0.6 y=42.4 z=13.5 w=0.12 h=2.2 d=0.32 al=frame
+call lg_box x=-0.6 y=42.398 z=13.5 w=0.12 h=2.204 d=0.32 al=frame
+call lg_box x=0.6 y=42.398 z=13.5 w=0.12 h=2.204 d=0.32 al=frame
 call lg_box x=2.3 y=43.15 z=13.5 w=3.4 h=3.7 d=0.2 al=wgrey
 call lg_box x=4.9 y=44.3 z=13.5 w=1.8 h=1.4 d=0.2 al=wgrey
 call lg_box x=4.9 y=41.8 z=13.5 w=1.8 h=1 d=0.2 al=wgrey
@@ -562,7 +562,7 @@ call lg_box x=-5.123 y=30.9 z=25.4 w=0.393 h=0.45 d=1.96 al=sra
 call lg_box x=-5.517 y=30.669 z=25.4 w=0.393 h=0.45 d=1.96 al=srb
 call lg_box x=-5.91 y=30.438 z=25.4 w=0.393 h=0.45 d=1.96 al=sra
 call lg_box x=-6.303 y=30.316 z=25.4 w=0.393 h=0.231 d=1.96 al=srb
-call lg_box x=0.797 y=41.422 z=25.4 w=0.393 h=0.244 d=1.96 al=stb
+call lg_box x=0.797 y=41.422 z=25.4 w=0.393 h=0.244 d=1.968 al=stb
 call lg_box x=1.19 y=41.562 z=25.4 w=0.393 h=0.45 d=1.96 al=sta
 call lg_box x=1.583 y=41.806 z=25.4 w=0.393 h=0.45 d=1.96 al=stb
 call lg_box x=1.977 y=42.05 z=25.4 w=0.393 h=0.45 d=1.96 al=sta
@@ -617,89 +617,89 @@ pop
 # --- the outside stairs and the porch --------------------------------------------------------------------------------------
 push at 0 0 h=0
 call lg_box x=-19.35 y=29.82 z=11.4 w=0.8 h=0.64 d=2 al=ostb
-call lg_box x=-18.8 y=30.104 z=11.4 w=0.4 h=0.4 d=1.8 al=ostb
+call lg_box x=-18.8 y=30.104 z=11.4 w=0.4 h=0.4 d=1.808 al=ostb
 call lg_box x=-18.86 y=30.804 z=10.52 w=0.08 h=1 d=0.08 al=iron
 call lg_box x=-18.86 y=30.804 z=12.28 w=0.08 h=1 d=0.08 al=iron
 call lg_box x=-18.44 y=30.349 z=11.4 w=0.4 h=0.4 d=1.8 al=osta
-call lg_box x=-18.08 y=30.593 z=11.4 w=0.4 h=0.4 d=1.8 al=ostb
+call lg_box x=-18.08 y=30.593 z=11.4 w=0.4 h=0.4 d=1.808 al=ostb
 call lg_box x=-17.72 y=30.837 z=11.4 w=0.4 h=0.4 d=1.8 al=osta
-call lg_box x=-17.36 y=31.081 z=11.4 w=0.4 h=0.4 d=1.8 al=ostb
+call lg_box x=-17.36 y=31.081 z=11.4 w=0.4 h=0.4 d=1.808 al=ostb
 call lg_box x=-17 y=31.326 z=11.4 w=0.4 h=0.4 d=1.8 al=osta
 call lg_box x=-17.06 y=32.026 z=10.52 w=0.08 h=1 d=0.08 al=iron
 call lg_box x=-17.06 y=32.026 z=12.28 w=0.08 h=1 d=0.08 al=iron
-call lg_box x=-16.64 y=31.57 z=11.4 w=0.4 h=0.4 d=1.8 al=ostb
+call lg_box x=-16.64 y=31.57 z=11.4 w=0.4 h=0.4 d=1.808 al=ostb
 call lg_box x=-16.28 y=31.814 z=11.4 w=0.4 h=0.4 d=1.8 al=osta
-call lg_box x=-15.92 y=32.059 z=11.4 w=0.4 h=0.4 d=1.8 al=ostb
+call lg_box x=-15.92 y=32.059 z=11.4 w=0.4 h=0.4 d=1.808 al=ostb
 call lg_box x=-15.56 y=32.303 z=11.4 w=0.4 h=0.4 d=1.8 al=osta
 call lg_box x=-15.585 y=30.752 z=10.775 w=0.35 h=2.703 d=0.35 al=bstone
 call lg_box x=-15.585 y=30.752 z=12.025 w=0.35 h=2.703 d=0.35 al=bstone
-call lg_box x=-15.2 y=32.547 z=11.4 w=0.4 h=0.4 d=1.8 al=ostb
+call lg_box x=-15.2 y=32.547 z=11.4 w=0.4 h=0.4 d=1.808 al=ostb
 call lg_box x=-15.26 y=33.247 z=10.52 w=0.08 h=1 d=0.08 al=iron
 call lg_box x=-15.26 y=33.247 z=12.28 w=0.08 h=1 d=0.08 al=iron
 call lg_box x=-14.84 y=32.792 z=11.4 w=0.4 h=0.4 d=1.8 al=osta
-call lg_box x=-14.48 y=33.036 z=11.4 w=0.4 h=0.4 d=1.8 al=ostb
+call lg_box x=-14.48 y=33.036 z=11.4 w=0.4 h=0.4 d=1.808 al=ostb
 call lg_box x=-14.12 y=33.28 z=11.4 w=0.4 h=0.4 d=1.8 al=osta
-call lg_box x=-13.76 y=33.525 z=11.4 w=0.4 h=0.4 d=1.8 al=ostb
+call lg_box x=-13.76 y=33.525 z=11.4 w=0.4 h=0.4 d=1.808 al=ostb
 call lg_box x=-13.4 y=33.769 z=11.4 w=0.4 h=0.4 d=1.8 al=osta
 call lg_box x=-13.425 y=31.484 z=10.775 w=0.35 h=4.169 d=0.35 al=bstone
 call lg_box x=-13.425 y=31.484 z=12.025 w=0.35 h=4.169 d=0.35 al=bstone
 call lg_box x=-13.46 y=34.469 z=10.52 w=0.08 h=1 d=0.08 al=iron
 call lg_box x=-13.46 y=34.469 z=12.28 w=0.08 h=1 d=0.08 al=iron
-call lg_box x=-13.04 y=34.013 z=11.4 w=0.4 h=0.4 d=1.8 al=ostb
+call lg_box x=-13.04 y=34.013 z=11.4 w=0.4 h=0.4 d=1.808 al=ostb
 call lg_box x=-12.68 y=34.257 z=11.4 w=0.4 h=0.4 d=1.8 al=osta
-call lg_box x=-12.32 y=34.502 z=11.4 w=0.4 h=0.4 d=1.8 al=ostb
+call lg_box x=-12.32 y=34.502 z=11.4 w=0.4 h=0.4 d=1.808 al=ostb
 call lg_box x=-11.96 y=34.746 z=11.4 w=0.4 h=0.4 d=1.8 al=osta
-call lg_box x=-11.6 y=34.99 z=11.4 w=0.4 h=0.4 d=1.8 al=ostb
+call lg_box x=-11.6 y=34.99 z=11.4 w=0.4 h=0.4 d=1.808 al=ostb
 call lg_box x=-11.66 y=35.69 z=10.52 w=0.08 h=1 d=0.08 al=iron
 call lg_box x=-11.66 y=35.69 z=12.28 w=0.08 h=1 d=0.08 al=iron
 call lg_box x=-11.24 y=35.235 z=11.4 w=0.4 h=0.4 d=1.8 al=osta
 call lg_box x=-11.265 y=32.217 z=10.775 w=0.35 h=5.635 d=0.35 al=bstone
 call lg_box x=-11.265 y=32.217 z=12.025 w=0.35 h=5.635 d=0.35 al=bstone
-call lg_box x=-10.88 y=35.479 z=11.4 w=0.4 h=0.4 d=1.8 al=ostb
+call lg_box x=-10.88 y=35.479 z=11.4 w=0.4 h=0.4 d=1.808 al=ostb
 call lg_box x=-10.52 y=35.723 z=11.4 w=0.4 h=0.4 d=1.8 al=osta
-call lg_box x=-10.16 y=35.968 z=11.4 w=0.4 h=0.4 d=1.8 al=ostb
+call lg_box x=-10.16 y=35.968 z=11.4 w=0.4 h=0.4 d=1.808 al=ostb
 call lg_box x=-9.8 y=36.212 z=11.4 w=0.4 h=0.4 d=1.8 al=osta
 call lg_box x=-9.86 y=36.912 z=10.52 w=0.08 h=1 d=0.08 al=iron
 call lg_box x=-9.86 y=36.912 z=12.28 w=0.08 h=1 d=0.08 al=iron
-call lg_box x=-9.44 y=36.456 z=11.4 w=0.4 h=0.4 d=1.8 al=ostb
+call lg_box x=-9.44 y=36.456 z=11.4 w=0.4 h=0.4 d=1.808 al=ostb
 call lg_box x=-9.08 y=36.7 z=11.4 w=0.4 h=0.4 d=1.8 al=osta
 call lg_box x=-9.105 y=32.95 z=10.775 w=0.35 h=7.1 d=0.35 al=bstone
 call lg_box x=-9.105 y=32.95 z=12.025 w=0.35 h=7.1 d=0.35 al=bstone
-call lg_box x=-8.72 y=36.945 z=11.4 w=0.4 h=0.4 d=1.8 al=ostb
+call lg_box x=-8.72 y=36.945 z=11.4 w=0.4 h=0.4 d=1.808 al=ostb
 call lg_box x=-8.36 y=37.189 z=11.4 w=0.4 h=0.4 d=1.8 al=osta
-call lg_box x=-8 y=37.433 z=11.4 w=0.4 h=0.4 d=1.8 al=ostb
+call lg_box x=-8 y=37.433 z=11.4 w=0.4 h=0.4 d=1.808 al=ostb
 call lg_box x=-8.06 y=38.133 z=10.52 w=0.08 h=1 d=0.08 al=iron
 call lg_box x=-8.06 y=38.133 z=12.28 w=0.08 h=1 d=0.08 al=iron
 call lg_box x=-7.64 y=37.678 z=11.4 w=0.4 h=0.4 d=1.8 al=osta
-call lg_box x=-7.28 y=37.922 z=11.4 w=0.4 h=0.4 d=1.8 al=ostb
+call lg_box x=-7.28 y=37.922 z=11.4 w=0.4 h=0.4 d=1.808 al=ostb
 call lg_box x=-6.92 y=38.166 z=11.4 w=0.4 h=0.4 d=1.8 al=osta
 call lg_box x=-6.945 y=33.683 z=10.775 w=0.35 h=8.566 d=0.35 al=bstone
 call lg_box x=-6.945 y=33.683 z=12.025 w=0.35 h=8.566 d=0.35 al=bstone
-call lg_box x=-6.56 y=38.41 z=11.4 w=0.4 h=0.4 d=1.8 al=ostb
+call lg_box x=-6.56 y=38.41 z=11.4 w=0.4 h=0.4 d=1.808 al=ostb
 call lg_box x=-6.2 y=38.655 z=11.4 w=0.4 h=0.4 d=1.8 al=osta
 call lg_box x=-6.26 y=39.355 z=10.52 w=0.08 h=1 d=0.08 al=iron
 call lg_box x=-6.26 y=39.355 z=12.28 w=0.08 h=1 d=0.08 al=iron
-call lg_box x=-5.84 y=38.899 z=11.4 w=0.4 h=0.4 d=1.8 al=ostb
+call lg_box x=-5.84 y=38.899 z=11.4 w=0.4 h=0.4 d=1.808 al=ostb
 call lg_box x=-5.48 y=39.143 z=11.4 w=0.4 h=0.4 d=1.8 al=osta
-call lg_box x=-5.12 y=39.388 z=11.4 w=0.4 h=0.4 d=1.8 al=ostb
+call lg_box x=-5.12 y=39.388 z=11.4 w=0.4 h=0.4 d=1.808 al=ostb
 call lg_box x=-4.76 y=39.632 z=11.4 w=0.4 h=0.4 d=1.8 al=osta
 call lg_box x=-4.785 y=34.416 z=10.775 w=0.35 h=10.032 d=0.35 al=bstone
 call lg_box x=-4.785 y=34.416 z=12.025 w=0.35 h=10.032 d=0.35 al=bstone
-call lg_box x=-4.4 y=39.876 z=11.4 w=0.4 h=0.4 d=1.8 al=ostb
+call lg_box x=-4.4 y=39.876 z=11.4 w=0.4 h=0.4 d=1.808 al=ostb
 call lg_box x=-4.46 y=40.576 z=10.52 w=0.08 h=1 d=0.08 al=iron
 call lg_box x=-4.46 y=40.576 z=12.28 w=0.08 h=1 d=0.08 al=iron
 call lg_box x=-4.04 y=40.121 z=11.4 w=0.4 h=0.4 d=1.8 al=osta
-call lg_box x=-3.68 y=40.365 z=11.4 w=0.4 h=0.4 d=1.8 al=ostb
+call lg_box x=-3.68 y=40.365 z=11.4 w=0.4 h=0.4 d=1.808 al=ostb
 call lg_box x=-3.32 y=40.609 z=11.4 w=0.4 h=0.4 d=1.8 al=osta
-call lg_box x=-2.96 y=40.853 z=11.4 w=0.4 h=0.4 d=1.8 al=ostb
-call lg_box x=-2.6 y=41.098 z=11.4 w=0.4 h=0.4 d=1.8 al=osta
+call lg_box x=-2.96 y=40.853 z=11.4 w=0.4 h=0.4 d=1.808 al=ostb
+call lg_box x=-2.6 y=41.1028 z=11.4 w=0.4 h=0.4095 d=1.8 al=osta
 call lg_box x=-2.625 y=35.149 z=10.775 w=0.35 h=11.498 d=0.35 al=bstone
 call lg_box x=-2.625 y=35.149 z=12.025 w=0.35 h=11.498 d=0.35 al=bstone
 call lg_box x=-2.66 y=41.798 z=10.52 w=0.08 h=1 d=0.08 al=iron
 call lg_box x=-2.66 y=41.798 z=12.28 w=0.08 h=1 d=0.08 al=iron
 call lg_box x=-10.7 y=36.75 z=10.52 w=20.0 h=0.08 d=0.08 al=iron roll=34.16
 call lg_box x=-10.7 y=36.75 z=12.28 w=20.0 h=0.08 d=0.08 al=iron roll=34.16
-call lg_box x=-0.02 y=41.15 z=11.9 w=4.84 h=0.3 d=3 al=floor
+call lg_box x=-0.02 y=41.15 z=11.902 w=4.84 h=0.3 d=3.004 al=floor
 call lg_box x=-2.2 y=35.2 z=10.8 w=0.4 h=11.6 d=0.4 al=bstone
 call lg_box x=-2.2 y=42.75 z=10.62 w=0.24 h=2.9 d=0.24 al=frame
 call lg_box x=2.1 y=35.2 z=10.8 w=0.4 h=11.6 d=0.4 al=bstone
@@ -1128,8 +1128,8 @@ prop cd0k obj.name=door 1
 prop cd0k beh.move=1.2,0,0
 prop cd0k beh.moveTime=1.2
 prop cd0k beh.moveMode=switch
-call lg_box x=-7.1 y=35.025 z=17.17 w=0.1 h=2.25 d=0.18 al=frame
-call lg_box x=-5.9 y=35.025 z=17.17 w=0.1 h=2.25 d=0.18 al=frame
+call lg_box x=-7.098 y=35.025 z=17.17 w=0.104 h=2.25 d=0.18 al=frame
+call lg_box x=-5.902 y=35.025 z=17.17 w=0.104 h=2.25 d=0.18 al=frame
 prop cd0 beh.use=Open the door
 prop cd0 if.use=count|candles|>=1\n!signal|cdo0
 prop cd0 on.use=signal||cdo0\nopen|door 1\nsound||event:/raft/door/door_squeal\nmessage||No bricks. A small room, and the piano stops in the middle of a bar. There is nobody on the stool. There is no stool.
@@ -1184,8 +1184,8 @@ prop cd1k obj.name=door 2
 prop cd1k beh.move=1.2,0,0
 prop cd1k beh.moveTime=1.2
 prop cd1k beh.moveMode=switch
-call lg_box x=-4.5 y=35.025 z=17.17 w=0.1 h=2.25 d=0.18 al=frame
-call lg_box x=-3.3 y=35.025 z=17.17 w=0.1 h=2.25 d=0.18 al=frame
+call lg_box x=-4.498 y=35.025 z=17.17 w=0.104 h=2.25 d=0.18 al=frame
+call lg_box x=-3.302 y=35.025 z=17.17 w=0.104 h=2.25 d=0.18 al=frame
 prop cd1 beh.use=Open the door
 prop cd1 on.use=sound||event:/exploring/utopia/wood_putdown\nmessage||You pull the door open. Bricks, floor to lintel, and the mortar is wet. You shut it again.
 call lg_box x=-3.9 y=35 z=17 w=1.1 h=2.2 d=0.1 al=brick
@@ -1199,8 +1199,8 @@ prop cd2k obj.name=door 3
 prop cd2k beh.move=1.2,0,0
 prop cd2k beh.moveTime=1.2
 prop cd2k beh.moveMode=switch
-call lg_box x=-1.9 y=35.025 z=17.17 w=0.1 h=2.25 d=0.18 al=frame
-call lg_box x=-0.7 y=35.025 z=17.17 w=0.1 h=2.25 d=0.18 al=frame
+call lg_box x=-1.898 y=35.025 z=17.17 w=0.104 h=2.25 d=0.18 al=frame
+call lg_box x=-0.702 y=35.025 z=17.17 w=0.104 h=2.25 d=0.18 al=frame
 prop cd2 beh.use=Open the door
 prop cd2 on.use=sound||event:/exploring/utopia/wood_putdown\nmessage||You pull the door open. Bricks, floor to lintel, and the mortar is wet. You shut it again.
 call lg_box x=-1.3 y=35 z=17 w=1.1 h=2.2 d=0.1 al=brick
@@ -1214,8 +1214,8 @@ prop cd3k obj.name=door 4
 prop cd3k beh.move=1.2,0,0
 prop cd3k beh.moveTime=1.2
 prop cd3k beh.moveMode=switch
-call lg_box x=0.7 y=35.025 z=17.17 w=0.1 h=2.25 d=0.18 al=frame
-call lg_box x=1.9 y=35.025 z=17.17 w=0.1 h=2.25 d=0.18 al=frame
+call lg_box x=0.702 y=35.025 z=17.17 w=0.104 h=2.25 d=0.18 al=frame
+call lg_box x=1.898 y=35.025 z=17.17 w=0.104 h=2.25 d=0.18 al=frame
 prop cd3 beh.use=Open the door
 prop cd3 if.use=signal|coat\ncount|candles|>=0\n!signal|cdo3
 prop cd3 on.use=signal||cdo3\nopen|door 4\nsound||event:/raft/door/door_squeal\nmessage||No bricks. A small room, and the piano stops in the middle of a bar. There is nobody on the stool. There is no stool.
@@ -1269,8 +1269,8 @@ prop cd4k obj.name=door 5
 prop cd4k beh.move=1.2,0,0
 prop cd4k beh.moveTime=1.2
 prop cd4k beh.moveMode=switch
-call lg_box x=3.3 y=35.025 z=17.17 w=0.1 h=2.25 d=0.18 al=frame
-call lg_box x=4.5 y=35.025 z=17.17 w=0.1 h=2.25 d=0.18 al=frame
+call lg_box x=3.302 y=35.025 z=17.17 w=0.104 h=2.25 d=0.18 al=frame
+call lg_box x=4.498 y=35.025 z=17.17 w=0.104 h=2.25 d=0.18 al=frame
 prop cd4 beh.use=Open the door
 prop cd4 on.use=sound||event:/exploring/utopia/wood_putdown\nmessage||You pull the door open. Bricks, floor to lintel, and the mortar is wet. You shut it again.
 call lg_box x=3.9 y=35 z=17 w=1.1 h=2.2 d=0.1 al=brick
@@ -1284,8 +1284,8 @@ prop cd5k obj.name=door 6
 prop cd5k beh.move=1.2,0,0
 prop cd5k beh.moveTime=1.2
 prop cd5k beh.moveMode=switch
-call lg_box x=5.9 y=35.025 z=17.17 w=0.1 h=2.25 d=0.18 al=frame
-call lg_box x=7.1 y=35.025 z=17.17 w=0.1 h=2.25 d=0.18 al=frame
+call lg_box x=5.902 y=35.025 z=17.17 w=0.104 h=2.25 d=0.18 al=frame
+call lg_box x=7.098 y=35.025 z=17.17 w=0.104 h=2.25 d=0.18 al=frame
 prop cd5 beh.use=Open the door
 prop cd5 if.use=count|candles|>=2\n!signal|cdo5
 prop cd5 on.use=signal||cdo5\nopen|door 6\nsound||event:/raft/door/door_squeal\nmessage||No bricks. A small room, and the piano stops in the middle of a bar. There is nobody on the stool. There is no stool.
@@ -1407,19 +1407,19 @@ call lg_box x=0 y=30.947 z=18.4 w=1.84 h=0.025 d=1.496 al=mfl2
 call lg_box x=0 y=31.163 z=19.139 w=1.84 h=0.425 d=0.018 al=bstone
 call lg_box x=-0.91 y=31.163 z=18.4 w=0.02 h=0.425 d=1.496 al=bstone
 call lg_box x=0.91 y=31.163 z=18.4 w=0.02 h=0.425 d=1.496 al=bstone
-call lg_box x=0 y=31.373 z=18.4 w=1.84 h=0.025 d=1.496 al=mfl2
+call lg_box x=0 y=31.373 z=18.402 w=1.848 h=0.025 d=1.5 al=mfl2
 call lg_box x=0 y=31.588 z=19.139 w=1.84 h=0.425 d=0.018 al=bstone
 call lg_box x=-0.91 y=31.588 z=18.4 w=0.02 h=0.425 d=1.496 al=bstone
 call lg_box x=0.91 y=31.588 z=18.4 w=0.02 h=0.425 d=1.496 al=bstone
-call lg_box x=0 y=31.798 z=18.4 w=1.84 h=0.025 d=1.496 al=mfl2
+call lg_box x=0 y=31.798 z=18.402 w=1.848 h=0.025 d=1.5 al=mfl2
 call lg_box x=0 y=32.014 z=19.139 w=1.84 h=0.426 d=0.018 al=bstone
 call lg_box x=-0.91 y=32.014 z=18.4 w=0.02 h=0.426 d=1.496 al=bstone
 call lg_box x=0.91 y=32.014 z=18.4 w=0.02 h=0.426 d=1.496 al=bstone
-call lg_box x=0 y=32.224 z=18.4 w=1.84 h=0.025 d=1.496 al=mfl2
+call lg_box x=0 y=32.224 z=18.402 w=1.848 h=0.025 d=1.5 al=mfl2
 call lg_box x=0 y=32.451 z=19.139 w=1.84 h=0.448 d=0.018 al=wgrey
 call lg_box x=-0.91 y=32.451 z=18.4 w=0.02 h=0.448 d=1.496 al=wgrey
 call lg_box x=0.91 y=32.451 z=18.4 w=0.02 h=0.448 d=1.496 al=wgrey
-call lg_box x=0 y=32.672 z=18.4 w=1.84 h=0.025 d=1.496 al=mfl2
+call lg_box x=0 y=32.672 z=18.402 w=1.848 h=0.025 d=1.5 al=mfl2
 call lg_box x=0 y=32.894 z=19.139 w=1.84 h=0.437 d=0.018 al=wgrey2
 call lg_box x=-0.91 y=32.894 z=18.4 w=0.02 h=0.437 d=1.496 al=wgrey2
 call lg_box x=0.91 y=32.894 z=18.4 w=0.02 h=0.437 d=1.496 al=wgrey2
@@ -1758,10 +1758,10 @@ push at 0 0 h=0
 call lg_box x=2 y=31.13 z=-11.9 w=3.2 h=0.18 d=3 al=woodd
 call lg_box x=0.55 y=32.22 z=-10.6 w=0.18 h=4 d=0.2 al=frame
 call lg_box x=0.55 y=31.67 z=-13.25 w=0.12 h=1.1 d=0.1 al=iron
-call lg_box x=0.55 y=32.21 z=-11.9 w=0.08 h=0.08 d=2.8 al=iron
+call lg_box x=0.55 y=32.21 z=-11.898 w=0.08 h=0.08 d=2.804 al=iron
 call lg_box x=3.45 y=32.22 z=-10.6 w=0.18 h=4 d=0.2 al=frame
 call lg_box x=3.45 y=31.67 z=-13.25 w=0.12 h=1.1 d=0.1 al=iron
-call lg_box x=3.45 y=32.21 z=-11.9 w=0.08 h=0.08 d=2.8 al=iron
+call lg_box x=3.45 y=32.21 z=-11.898 w=0.08 h=0.08 d=2.804 al=iron
 call lg_box x=2 y=34.02 z=-10.6 w=3.1 h=0.6 d=0.1 al=banner
 pop
 push at 2 -10.5 h=33.97 yaw=180
@@ -1781,10 +1781,10 @@ call lg_box x=2 y=29.68 z=-8.575 w=1.8 h=1.12 d=0.45 al=woodd
 call lg_box x=-12 y=30.33 z=-11.9 w=3.2 h=0.18 d=3 al=woodd
 call lg_box x=-13.45 y=31.42 z=-10.6 w=0.18 h=4 d=0.2 al=frame
 call lg_box x=-13.45 y=30.87 z=-13.25 w=0.12 h=1.1 d=0.1 al=iron
-call lg_box x=-13.45 y=31.41 z=-11.9 w=0.08 h=0.08 d=2.8 al=iron
+call lg_box x=-13.45 y=31.41 z=-11.898 w=0.08 h=0.08 d=2.804 al=iron
 call lg_box x=-10.55 y=31.42 z=-10.6 w=0.18 h=4 d=0.2 al=frame
 call lg_box x=-10.55 y=30.87 z=-13.25 w=0.12 h=1.1 d=0.1 al=iron
-call lg_box x=-10.55 y=31.41 z=-11.9 w=0.08 h=0.08 d=2.8 al=iron
+call lg_box x=-10.55 y=31.41 z=-11.898 w=0.08 h=0.08 d=2.804 al=iron
 call lg_box x=-12 y=33.22 z=-10.6 w=3.1 h=0.6 d=0.1 al=banner
 pop
 push at -12 -10.5 h=33.17 yaw=180
@@ -1818,10 +1818,10 @@ push at 0 0 h=0
 call lg_box x=-8 y=10.33 z=-75.7 w=3.2 h=0.18 d=3 al=woodd
 call lg_box x=-9.45 y=11.42 z=-74.4 w=0.18 h=4 d=0.2 al=frame
 call lg_box x=-9.45 y=10.87 z=-77.05 w=0.12 h=1.1 d=0.1 al=iron
-call lg_box x=-9.45 y=11.41 z=-75.7 w=0.08 h=0.08 d=2.8 al=iron
+call lg_box x=-9.45 y=11.41 z=-75.698 w=0.08 h=0.08 d=2.804 al=iron
 call lg_box x=-6.55 y=11.42 z=-74.4 w=0.18 h=4 d=0.2 al=frame
 call lg_box x=-6.55 y=10.87 z=-77.05 w=0.12 h=1.1 d=0.1 al=iron
-call lg_box x=-6.55 y=11.41 z=-75.7 w=0.08 h=0.08 d=2.8 al=iron
+call lg_box x=-6.55 y=11.41 z=-75.698 w=0.08 h=0.08 d=2.804 al=iron
 call lg_box x=-8 y=13.22 z=-74.4 w=3.1 h=0.6 d=0.1 al=banner
 pop
 push at -8 -74.3 h=13.17 yaw=180
@@ -1836,10 +1836,10 @@ call lg_box x=-8 y=9.795 z=-73.55 w=1.8 h=0.55 d=0.5 al=woodd
 call lg_box x=10 y=10.33 z=-75.7 w=3.2 h=0.18 d=3 al=woodd
 call lg_box x=8.55 y=11.42 z=-74.4 w=0.18 h=4 d=0.2 al=frame
 call lg_box x=8.55 y=10.87 z=-77.05 w=0.12 h=1.1 d=0.1 al=iron
-call lg_box x=8.55 y=11.41 z=-75.7 w=0.08 h=0.08 d=2.8 al=iron
+call lg_box x=8.55 y=11.41 z=-75.698 w=0.08 h=0.08 d=2.804 al=iron
 call lg_box x=11.45 y=11.42 z=-74.4 w=0.18 h=4 d=0.2 al=frame
 call lg_box x=11.45 y=10.87 z=-77.05 w=0.12 h=1.1 d=0.1 al=iron
-call lg_box x=11.45 y=11.41 z=-75.7 w=0.08 h=0.08 d=2.8 al=iron
+call lg_box x=11.45 y=11.41 z=-75.698 w=0.08 h=0.08 d=2.804 al=iron
 call lg_box x=10 y=13.22 z=-74.4 w=3.1 h=0.6 d=0.1 al=banner
 pop
 push at 10 -74.3 h=13.17 yaw=180
@@ -2045,8 +2045,8 @@ call lg_box x=-43 y=5.65 z=-90 w=0.18 h=0.6 d=3.8 al=bwall
 call lg_box x=-43 y=6.2 z=-90 w=0.18 h=0.5 d=1.6 al=bwall
 call lg_box x=-35 y=5.65 z=-90 w=0.18 h=0.6 d=3.8 al=bwall
 call lg_box x=-35 y=6.2 z=-90 w=0.18 h=0.5 d=1.6 al=bwall
-call lg_box x=-35 y=3.65 z=-91.25 w=0.3 h=2.4 d=0.16 al=frame
-call lg_box x=-35 y=3.65 z=-88.75 w=0.3 h=2.4 d=0.16 al=frame
+call lg_box x=-35 y=3.648 z=-91.25 w=0.3 h=2.404 d=0.16 al=frame
+call lg_box x=-35 y=3.648 z=-88.75 w=0.3 h=2.404 d=0.16 al=frame
 call lg_box x=-34.87 y=5.125 z=-90 w=0.06 h=0.55 d=3 al=banner
 pop
 push at -34.8 -90 h=5.15 yaw=90
@@ -2378,13 +2378,13 @@ prop seabarrel note.title=Sunken barrel
 prop seabarrel loot.refill=0
 call shallows x=0 z=0 r=156 deep=11 n=4 seed=1161
 scatter DeadTree1 5 at -58 40 r=18 seed=1170 free=2
-scatter SmallBoulder4 9 at -58 40 r=18 seed=1180 free=1.2 as=wildst scale=0.5-1.6
+scatter SmallBoulder4 9 at -58 40 r=18 seed=1180 free=1.2 as=wildst scale=0.5-1.6 ground y=-0.35 sit
 scatter DeadTree2 5 at 60 46 r=18 seed=1171 free=2
-scatter SmallBoulder4 9 at 60 46 r=18 seed=1181 free=1.2 as=wildst scale=0.5-1.6
+scatter SmallBoulder4 9 at 60 46 r=18 seed=1181 free=1.2 as=wildst scale=0.5-1.6 ground y=-0.35 sit
 scatter DeadTree3 5 at 0 56 r=20 seed=1172 free=2
-scatter SmallBoulder4 9 at 0 56 r=20 seed=1182 free=1.2 as=wildst scale=0.5-1.6
+scatter SmallBoulder4 9 at 0 56 r=20 seed=1182 free=1.2 as=wildst scale=0.5-1.6 ground y=-0.35 sit
 scatter DeadTree1 5 at -70 -10 r=14 seed=1173 free=2
-scatter SmallBoulder4 9 at -70 -10 r=14 seed=1183 free=1.2 as=wildst scale=0.5-1.6
+scatter SmallBoulder4 9 at -70 -10 r=14 seed=1183 free=1.2 as=wildst scale=0.5-1.6 ground y=-0.35 sit
 clear at 0 0 r=150 all only=^(CaravanIsland_SmallRock|BigSharpRock_[15])
 push at 0 0 h=0
 place CaravanIsland_SmallRock_1 wildst at -26.07 -64.25 y=9.42 yaw=206 scale=0.97

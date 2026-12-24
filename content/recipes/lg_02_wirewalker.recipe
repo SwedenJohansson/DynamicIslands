@@ -867,17 +867,17 @@ pop
 push at 8.4 35.7 h=23 yaw=30
 place Placeable_Scarecrow - at 0 0.5 y=0 yaw=180
 call lg_box y=1.1 z=-0.15 w=0.7 h=0.8 d=0.06 al=twhite
-call lg_ch_9 x=0 y=0.8 z=-0.2 c=0.14 al=lgblack
+call lg_ch_9 x=-0.21 y=0.75 z=-0.2 c=0.14 al=lgblack
 pop
 push at 10.4 36.3 h=23 yaw=30
 place Placeable_Scarecrow - at 0 0.5 y=0 yaw=180
 call lg_box y=1.1 z=-0.15 w=0.7 h=0.8 d=0.06 al=twhite
-call lg_ch_9 x=0 y=0.8 z=-0.2 c=0.14 al=lgblack
+call lg_ch_9 x=-0.21 y=0.75 z=-0.2 c=0.14 al=lgblack
 pop
 push at 12.4 37.3 h=23 yaw=30
 place Placeable_Scarecrow - at 0 0.5 y=0 yaw=180
 call lg_box y=1.1 z=-0.15 w=0.7 h=0.8 d=0.06 al=twhite
-call lg_ch_2 x=0 y=0.8 z=-0.2 c=0.14 al=lgblack
+call lg_ch_2 x=-0.21 y=0.75 z=-0.2 c=0.14 al=lgblack
 pop
 call hw_note x=2.6 z=35.2 yaw=200 al=divenote
 place Zone_Trigger divezone at 6 22 h=-2
@@ -1230,12 +1230,12 @@ place Block_Pillar_Wood - at 4.5 0 y=0.1
 place Block_Pillar_Wood - at 4.5 3 y=0.1
 roof 3 2 at 0 0 y=0.2 wood
 place "VG_DecorationPrefabBase_Oven_Tall Variant" oven at 3.7 0.75 y=0.12
-place Placeable_Table_Round - at 1.4 1.1 y=0.12 yaw=90
+place Placeable_Table_Round - at 1.4 1.1 y=0.04 yaw=90
 call lg_box x=1.1 z=1.1 y=0.94 w=0.34 h=0.18 d=0.2 yaw=0 al=loaf
 call lg_box x=1.5 z=0.95 y=0.94 w=0.34 h=0.18 d=0.2 yaw=40 al=loaf
 call lg_box x=1.8 z=1.2 y=0.94 w=0.34 h=0.18 d=0.2 yaw=80 al=loaf
 call lg_box x=3.2 z=2.2 y=0.2 w=0.34 h=0.18 d=0.2 yaw=120 al=loaf
-place Loot_ChestSmall breadbox at 0.8 2.4 y=0.12 yaw=120
+place Loot_ChestSmall breadbox at 0.8 2.4 y=0.04 yaw=120
 pop
 prop breadbox note.title=Bread Bin
 prop breadbox loot.refill=0
@@ -1283,8 +1283,8 @@ place Note_Sign fleanote at 58.8 23.4 ground sit yaw=240
 place Placeable_Chair_Stool - at 55 22 ground sit
 place Placeable_Chair_Stool - at 56 24 ground sit
 push at 35 47 h=4.5 yaw=30
-call lg_box x=-4 y=0.35 w=0.3 h=0.7 d=0.3 al=lgpole
-call lg_box x=4 y=0.35 w=0.3 h=0.7 d=0.3 al=lgpole
+call lg_box x=-4 y=0.352 w=0.3 h=0.704 d=0.3 al=lgpole
+call lg_box x=4 y=0.352 w=0.3 h=0.704 d=0.3 al=lgpole
 call lg_box y=0.66 w=8.2 h=0.08 d=0.14 al=tyellow
 call lg_box x=-4.5 y=0.17 w=0.6 h=0.34 d=0.8 al=tred
 pop

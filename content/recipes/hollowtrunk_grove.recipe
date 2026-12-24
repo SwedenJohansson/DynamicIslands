@@ -70,7 +70,7 @@ place Note_Sign rota at 4 -36 ground sit yaw=200
 vending grovevend at -7.5 -41.5 ground yaw=180
 push at -16 -46 h=1.6
 call stilt_hut y=2.6 w1=none w2=none w3=none w4=none w5=none w6=none
-place Loot_Chest watertower at 2.25 3.6 y=2.7 sit yaw=180
+place Loot_Chest watertower at 2.25 3.6 y=2.61 sit yaw=180
 pop
 
 # --- Trunk 2: the deck on posts and the zipline to trunk 4; trunk 4's deck: its store and the crown box ---------------
@@ -96,8 +96,8 @@ brush flatten from -23.17 15 to -21.38 22.5 r=2.5 s=20 frames=150 h=2.4
 place Zone_Trigger trunk4zone at -20 28 ground
 push at -22 30 h=2
 call stilt_hut y=2.6
-place Loot_Chest trunkstore at 3.6 3.6 y=2.7 sit yaw=180
-place Loot_Crate crownbox at 0.9 3.6 y=2.7 sit yaw=160
+place Loot_Chest trunkstore at 3.6 3.6 y=2.61 sit yaw=180
+place Loot_Crate crownbox at 0.9 3.6 y=2.61 sit yaw=160
 pop
 
 # --- Trunk 1: the seed store at its foot (Ranger log 6 inside), the root hole between its roots -----------------------

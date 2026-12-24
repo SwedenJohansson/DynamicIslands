@@ -292,7 +292,7 @@ call lg_box x=-3.9 y=8.1 z=-51.95 w=0.5 h=5 d=0.5 al=arch
 call lg_box x=3.9 y=8.1 z=-51.95 w=0.5 h=5 d=0.5 al=arch
 call lg_box x=0 y=11.2 z=-51.95 w=9 h=1.6 d=0.4 al=arch
 pop
-push at 0 -52.2 h=11.2 yaw=0
+push at 0 -52.2 h=10.65 yaw=0
 call lg_ch_G x=-0.858 y=0 z=0 c=0.22 d=0.08 al=archt
 call lg_ch_O x=0.198 y=0 z=0 c=0.22 d=0.08 al=archt
 pop
@@ -385,53 +385,53 @@ pop
 # --- the way up from the beach, and the stairs up the hill -----------------------------------------------------------------
 push at 0 0 h=0
 call lg_box x=0 y=5.45 z=-41.625 w=5 h=1.7 d=0.75 al=step1
-call lg_box x=0 y=5.7 z=-41.042 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=5.7 z=-41.042 w=5.008 h=1.7 d=0.75 al=step2
 call lg_box x=0 y=5.95 z=-40.459 w=5 h=1.7 d=0.75 al=step1
-call lg_box x=0 y=6.2 z=-39.876 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=6.2 z=-39.876 w=5.008 h=1.7 d=0.75 al=step2
 call lg_box x=0 y=6.45 z=-39.293 w=5 h=1.7 d=0.75 al=step1
-call lg_box x=0 y=6.7 z=-38.71 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=6.7 z=-38.71 w=5.008 h=1.7 d=0.75 al=step2
 call lg_box x=0 y=6.95 z=-38.127 w=5 h=1.7 d=0.75 al=step1
-call lg_box x=0 y=7.2 z=-37.544 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=7.2 z=-37.544 w=5.008 h=1.7 d=0.75 al=step2
 call lg_box x=0 y=7.45 z=-36.961 w=5 h=1.7 d=0.75 al=step1
-call lg_box x=0 y=7.7 z=-36.378 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=7.7 z=-36.378 w=5.008 h=1.7 d=0.75 al=step2
 call lg_box x=0 y=7.95 z=-35.795 w=5 h=1.7 d=0.75 al=step1
-call lg_box x=0 y=8.2 z=-35.212 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=8.2 z=-35.212 w=5.008 h=1.7 d=0.75 al=step2
 call lg_box x=0 y=8.45 z=-34.629 w=5 h=1.7 d=0.75 al=step1
-call lg_box x=0 y=8.7 z=-34.046 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=8.7 z=-34.046 w=5.008 h=1.7 d=0.75 al=step2
 call lg_box x=0 y=8.95 z=-33.463 w=5 h=1.7 d=0.75 al=step1
-call lg_box x=0 y=9.2 z=-32.88 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=9.2 z=-32.88 w=5.008 h=1.7 d=0.75 al=step2
 call lg_box x=0 y=9.45 z=-32.297 w=5 h=1.7 d=0.75 al=step1
-call lg_box x=0 y=9.7 z=-31.714 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=9.7 z=-31.714 w=5.008 h=1.7 d=0.75 al=step2
 call lg_box x=0 y=9.95 z=-31.131 w=5 h=1.7 d=0.75 al=step1
-call lg_box x=0 y=10.2 z=-30.548 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=10.2 z=-30.548 w=5.008 h=1.7 d=0.75 al=step2
 call lg_box x=0 y=10.45 z=-29.965 w=5 h=1.7 d=0.75 al=step1
-call lg_box x=0 y=10.7 z=-29.382 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=10.7 z=-29.382 w=5.008 h=1.7 d=0.75 al=step2
 call lg_box x=0 y=10.95 z=-28.799 w=5 h=1.7 d=0.75 al=step1
-call lg_box x=0 y=11.2 z=-28.216 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=11.2 z=-28.216 w=5.008 h=1.7 d=0.75 al=step2
 call lg_box x=0 y=11.45 z=-27.633 w=5 h=1.7 d=0.75 al=step1
-call lg_box x=0 y=11.7 z=-27.05 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=11.7 z=-27.05 w=5.008 h=1.7 d=0.75 al=step2
 call lg_box x=0 y=11.95 z=-26.467 w=5 h=1.7 d=0.75 al=step1
-call lg_box x=0 y=12.2 z=-25.884 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=12.2 z=-25.884 w=5.008 h=1.7 d=0.75 al=step2
 call lg_box x=0 y=12.45 z=-25.301 w=5 h=1.7 d=0.75 al=step1
-call lg_box x=0 y=12.7 z=-24.718 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=12.7 z=-24.718 w=5.008 h=1.7 d=0.75 al=step2
 call lg_box x=0 y=12.95 z=-24.135 w=5 h=1.7 d=0.75 al=step1
-call lg_box x=0 y=13.2 z=-23.552 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=13.2 z=-23.552 w=5.008 h=1.7 d=0.75 al=step2
 call lg_box x=0 y=13.45 z=-22.969 w=5 h=1.7 d=0.75 al=step1
-call lg_box x=0 y=13.7 z=-22.386 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=13.7 z=-22.386 w=5.008 h=1.7 d=0.75 al=step2
 call lg_box x=0 y=13.95 z=-21.803 w=5 h=1.7 d=0.75 al=step1
-call lg_box x=0 y=14.2 z=-21.22 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=14.2 z=-21.22 w=5.008 h=1.7 d=0.75 al=step2
 call lg_box x=0 y=14.45 z=-20.637 w=5 h=1.7 d=0.75 al=step1
-call lg_box x=0 y=14.7 z=-20.054 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=14.7 z=-20.054 w=5.008 h=1.7 d=0.75 al=step2
 call lg_box x=0 y=14.95 z=-19.471 w=5 h=1.7 d=0.75 al=step1
-call lg_box x=0 y=15.2 z=-18.888 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=15.2 z=-18.888 w=5.008 h=1.7 d=0.75 al=step2
 call lg_box x=0 y=15.45 z=-18.305 w=5 h=1.7 d=0.75 al=step1
-call lg_box x=0 y=15.7 z=-17.722 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=15.7 z=-17.722 w=5.008 h=1.7 d=0.75 al=step2
 call lg_box x=0 y=15.95 z=-17.139 w=5 h=1.7 d=0.75 al=step1
-call lg_box x=0 y=16.2 z=-16.556 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=16.2 z=-16.556 w=5.008 h=1.7 d=0.75 al=step2
 call lg_box x=0 y=16.45 z=-15.973 w=5 h=1.7 d=0.75 al=step1
-call lg_box x=0 y=16.7 z=-15.39 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=16.7 z=-15.39 w=5.008 h=1.7 d=0.75 al=step2
 call lg_box x=0 y=16.95 z=-14.807 w=5 h=1.7 d=0.75 al=step1
-call lg_box x=0 y=17.2 z=-14.224 w=5 h=1.7 d=0.75 al=step2
+call lg_box x=0 y=17.2 z=-14.224 w=5.008 h=1.7 d=0.75 al=step2
 pop
 push at -2.75 -28 h=12.05 yaw=0
 call lg_box x=0.000 y=-1.944 z=-6.985 w=.12 h=.12 d=15.200 al=railw tilt=-23.2
@@ -2109,7 +2109,7 @@ call lg_box x=2 y=4.525 z=1.6 w=0.08 h=0.95 d=0.08 al=c3rail
 call lg_box x=2 y=4.525 z=3.4 w=0.08 h=0.95 d=0.08 al=c3rail
 call lg_box x=2 y=4.525 z=5.2 w=0.08 h=0.95 d=0.08 al=c3rail
 call lg_box x=2 y=4.99 z=3.45 w=0.08 h=0.08 d=4.1 al=c3rail
-push at -1.59 3.1 y=2.475 yaw=90
+push at -1.59 3.1 y=2.275 yaw=90
 call lg_ch_M x=-1.47 y=0 z=-.12 c=.08 d=.05 al=c3name
 call lg_ch_E x=-1.05 y=0 z=-.12 c=.08 d=.05 al=c3name
 call lg_ch_R x=-0.63 y=0 z=-.12 c=.08 d=.05 al=c3name
@@ -2119,7 +2119,7 @@ call lg_ch_I x=0.63 y=0 z=-.12 c=.08 d=.05 al=c3name
 call lg_ch_A x=1.05 y=0 z=-.12 c=.08 d=.05 al=c3name
 call lg_ch_N x=1.47 y=0 z=-.12 c=.08 d=.05 al=c3name
 pop
-push at 1.59 3.1 y=2.475 yaw=-90
+push at 1.59 3.1 y=2.275 yaw=-90
 call lg_ch_M x=-1.47 y=0 z=-.12 c=.08 d=.05 al=c3name
 call lg_ch_E x=-1.05 y=0 z=-.12 c=.08 d=.05 al=c3name
 call lg_ch_R x=-0.63 y=0 z=-.12 c=.08 d=.05 al=c3name
@@ -3391,12 +3391,12 @@ call lg_box x=100 y=3.99 z=8.2 w=0.52 h=0.12 d=3.6 al=bench
 call lg_box x=99.69 y=4.315 z=8.2 w=0.1 h=0.77 d=3.6 al=bench2
 call lg_box x=100 y=3.565 z=6.65 w=0.4 h=0.73 d=0.2 al=bench2
 call lg_box x=100 y=3.565 z=9.75 w=0.4 h=0.73 d=0.2 al=bench2
-call lg_box x=118.5 y=3.4 z=-12.85 w=19 h=2 d=0.3 al=apron
-call lg_box x=118.5 y=3.4 z=12.85 w=19 h=2 d=0.3 al=apron
-call lg_box x=109.150 y=3.400 z=-6.500 w=0.3 h=2 d=13.000 al=apron
-call lg_box x=109.150 y=3.400 z=6.500 w=0.3 h=2 d=13.000 al=apron
-call lg_box x=127.850 y=3.400 z=-6.500 w=0.3 h=2 d=13.000 al=apron
-call lg_box x=127.850 y=3.400 z=6.500 w=0.3 h=2 d=13.000 al=apron
+call lg_box x=118.5 y=3.402 z=-12.852 w=19.008 h=2.004 d=0.304 al=apron
+call lg_box x=118.5 y=3.402 z=12.852 w=19.008 h=2.004 d=0.304 al=apron
+call lg_box x=109.148 y=3.402 z=-6.502 w=0.304 h=2.004 d=13.004 al=apron
+call lg_box x=109.148 y=3.402 z=6.502 w=0.304 h=2.004 d=13.004 al=apron
+call lg_box x=127.852 y=3.402 z=-6.502 w=0.304 h=2.004 d=13.004 al=apron
+call lg_box x=127.852 y=3.402 z=6.502 w=0.304 h=2.004 d=13.004 al=apron
 call lg_box x=118.500 y=4.310 z=-6.500 w=19 h=0.18 d=13.000 al=stagef
 call lg_box x=118.500 y=4.310 z=6.500 w=19 h=0.18 d=13.000 al=stagef
 call lg_box x=110.000 y=4.404 z=-6.450 w=0.06 h=0.017 d=12.900 al=stagel
@@ -3463,28 +3463,28 @@ prop curL0 obj.name=curtain
 prop curL0 beh.move=0,0,-8.45
 prop curL0 beh.moveTime=5
 prop curL0 beh.moveMode=switch
-call lg_box x=111 y=8.715 z=-2.45 w=0.24 h=8.57 d=0.74 al=curL1
+call lg_box x=111 y=8.713 z=-2.45 w=0.248 h=8.574 d=0.74 al=curL1
 call lg_box x=110.9 y=8.715 z=-3.15 w=0.24 h=8.57 d=0.74 al=curL1
 call lg_box x=111 y=8.715 z=-3.85 w=0.24 h=8.57 d=0.74 al=curL1
 prop curL1 obj.name=curtain
 prop curL1 beh.move=0.14,0,-6.35
 prop curL1 beh.moveTime=5
 prop curL1 beh.moveMode=switch
-call lg_box x=111 y=8.715 z=-4.55 w=0.24 h=8.57 d=0.74 al=curL2
+call lg_box x=111 y=8.713 z=-4.55 w=0.248 h=8.574 d=0.74 al=curL2
 call lg_box x=110.9 y=8.715 z=-5.25 w=0.24 h=8.57 d=0.74 al=curL2
 call lg_box x=111 y=8.715 z=-5.95 w=0.24 h=8.57 d=0.74 al=curL2
 prop curL2 obj.name=curtain
 prop curL2 beh.move=0.28,0,-4.25
 prop curL2 beh.moveTime=5
 prop curL2 beh.moveMode=switch
-call lg_box x=111 y=8.715 z=-6.65 w=0.24 h=8.57 d=0.74 al=curL3
+call lg_box x=111 y=8.713 z=-6.65 w=0.248 h=8.574 d=0.74 al=curL3
 call lg_box x=110.9 y=8.715 z=-7.35 w=0.24 h=8.57 d=0.74 al=curL3
 call lg_box x=111 y=8.715 z=-8.05 w=0.24 h=8.57 d=0.74 al=curL3
 prop curL3 obj.name=curtain
 prop curL3 beh.move=0.42,0,-2.15
 prop curL3 beh.moveTime=5
 prop curL3 beh.moveMode=switch
-call lg_box x=111 y=8.715 z=-8.75 w=0.24 h=8.57 d=0.74 al=curL4
+call lg_box x=111 y=8.713 z=-8.75 w=0.248 h=8.574 d=0.74 al=curL4
 call lg_box x=110.9 y=8.715 z=-9.45 w=0.24 h=8.57 d=0.74 al=curL4
 call lg_box x=111 y=8.715 z=-10.15 w=0.24 h=8.57 d=0.74 al=curL4
 prop curL4 obj.name=curtain
@@ -3498,28 +3498,28 @@ prop curR0 obj.name=curtain
 prop curR0 beh.move=0,0,8.45
 prop curR0 beh.moveTime=5
 prop curR0 beh.moveMode=switch
-call lg_box x=111 y=8.715 z=2.45 w=0.24 h=8.57 d=0.74 al=curR1
+call lg_box x=111 y=8.713 z=2.45 w=0.248 h=8.574 d=0.74 al=curR1
 call lg_box x=110.9 y=8.715 z=3.15 w=0.24 h=8.57 d=0.74 al=curR1
 call lg_box x=111 y=8.715 z=3.85 w=0.24 h=8.57 d=0.74 al=curR1
 prop curR1 obj.name=curtain
 prop curR1 beh.move=0.14,0,6.35
 prop curR1 beh.moveTime=5
 prop curR1 beh.moveMode=switch
-call lg_box x=111 y=8.715 z=4.55 w=0.24 h=8.57 d=0.74 al=curR2
+call lg_box x=111 y=8.713 z=4.55 w=0.248 h=8.574 d=0.74 al=curR2
 call lg_box x=110.9 y=8.715 z=5.25 w=0.24 h=8.57 d=0.74 al=curR2
 call lg_box x=111 y=8.715 z=5.95 w=0.24 h=8.57 d=0.74 al=curR2
 prop curR2 obj.name=curtain
 prop curR2 beh.move=0.28,0,4.25
 prop curR2 beh.moveTime=5
 prop curR2 beh.moveMode=switch
-call lg_box x=111 y=8.715 z=6.65 w=0.24 h=8.57 d=0.74 al=curR3
+call lg_box x=111 y=8.713 z=6.65 w=0.248 h=8.574 d=0.74 al=curR3
 call lg_box x=110.9 y=8.715 z=7.35 w=0.24 h=8.57 d=0.74 al=curR3
 call lg_box x=111 y=8.715 z=8.05 w=0.24 h=8.57 d=0.74 al=curR3
 prop curR3 obj.name=curtain
 prop curR3 beh.move=0.42,0,2.15
 prop curR3 beh.moveTime=5
 prop curR3 beh.moveMode=switch
-call lg_box x=111 y=8.715 z=8.75 w=0.24 h=8.57 d=0.74 al=curR4
+call lg_box x=111 y=8.713 z=8.75 w=0.248 h=8.574 d=0.74 al=curR4
 call lg_box x=110.9 y=8.715 z=9.45 w=0.24 h=8.57 d=0.74 al=curR4
 call lg_box x=111 y=8.715 z=10.15 w=0.24 h=8.57 d=0.74 al=curR4
 prop curR4 obj.name=curtain
@@ -5273,13 +5273,13 @@ quest5 reward=TradeToken*3;Rope*3
 # --- the Quill Games building ----------------------------------------------------------------------------------------------
 clear at -15 -82 r=8.6
 push at 21 -88 h=0
-call lg_box x=-30.15 y=3.45 z=2.5 w=0.3 h=1.2 d=5 al=twhite
-call lg_box x=-30.15 y=3.45 z=9.5 w=0.3 h=1.2 d=5 al=twhite
+call lg_box x=-30.15 y=3.45 z=2.5047 w=0.3 h=1.2 d=5.0095 al=twhite
+call lg_box x=-30.15 y=3.45 z=9.4952 w=0.3 h=1.2 d=5.0095 al=twhite
 call lg_box x=-41.85 y=3.45 z=6 w=0.3 h=1.2 d=12 al=twhite
 call lg_box x=-36 y=3.45 z=0.15 w=11.4 h=1.2 d=0.3 al=twhite
 call lg_box x=-36 y=3.45 z=11.85 w=11.4 h=1.2 d=0.3 al=twhite
 call lg_box x=-30.15 y=5.4 z=2.5 w=0.3 h=2.7 d=5 al=tglass
-call lg_box x=-30.15 y=6.35 z=6 w=0.3 h=0.8 d=2 al=tglass
+call lg_box x=-30.15 y=6.348 z=6 w=0.308 h=0.804 d=2 al=tglass
 call lg_box x=-30.15 y=5.4 z=9.5 w=0.3 h=2.7 d=5 al=tglass
 call lg_box x=-41.85 y=5.4 z=6 w=0.3 h=2.7 d=12 al=tglass
 call lg_box x=-36 y=5.4 z=0.15 w=11.4 h=2.7 d=0.3 al=tglass
@@ -5548,8 +5548,8 @@ call lg_ch_M x=2.58 y=0 z=0 c=0.2 d=0.08 al=tname
 call lg_ch_E x=3.54 y=0 z=0 c=0.2 d=0.08 al=tname
 call lg_ch_S x=4.5 y=0 z=0 c=0.2 d=0.08 al=tname
 pop
-call lg_box x=-29.95 y=4.625 z=4.925 w=0.14 h=2.95 d=0.15 al=tgold
-call lg_box x=-29.95 y=4.625 z=7.075 w=0.14 h=2.95 d=0.15 al=tgold
+call lg_box x=-29.95 y=4.625 z=4.927 w=0.14 h=2.95 d=0.154 al=tgold
+call lg_box x=-29.95 y=4.625 z=7.073 w=0.14 h=2.95 d=0.154 al=tgold
 call lg_box x=-29.21 y=6.175 z=6 w=1.62 h=0.15 d=3.2 al=twhite
 call lg_box x=-29.2 y=3 z=6 w=1.6 h=0.3 d=2.8 al=twhite
 call lg_box x=-36 y=3 z=5.3 w=11.4 h=0.3 d=7 al=tfloor

@@ -989,23 +989,23 @@ call lg_box x=-34 y=3.323 z=-89.068 w=7.2 h=0.976 d=.14 al=hullb tilt=-157.908
 call lg_box x=-34 y=2.456 z=-89.292 w=7.2 h=1.011 d=.14 al=hulla tilt=-172.809
 call lg_box x=-34 y=5 z=-87 w=8.2 h=0.3 d=0.3 al=keel
 call lg_box x=-37.45 y=2.582 z=-89.1 w=0.14 h=1.364 d=0.52 al=hulla
-call lg_box x=-37.45 y=3.012 z=-88.58 w=0.14 h=2.224 d=0.52 al=hullb
-call lg_box x=-37.45 y=3.236 z=-88.06 w=0.14 h=2.673 d=0.52 al=hulla
-call lg_box x=-37.45 y=3.356 z=-87.54 w=0.14 h=2.911 d=0.52 al=hullb
-call lg_box x=-37.45 y=3.395 z=-87.02 w=0.14 h=2.99 d=0.52 al=hulla
-call lg_box x=-37.45 y=3.361 z=-86.5 w=0.14 h=2.922 d=0.52 al=hullb
-call lg_box x=-37.45 y=3.249 z=-85.98 w=0.14 h=2.698 d=0.52 al=hulla
-call lg_box x=-37.45 y=3.034 z=-85.46 w=0.14 h=2.268 d=0.52 al=hullb
+call lg_box x=-37.45 y=3.01 z=-88.58 w=0.14 h=2.228 d=0.52 al=hullb
+call lg_box x=-37.45 y=3.234 z=-88.06 w=0.14 h=2.677 d=0.52 al=hulla
+call lg_box x=-37.45 y=3.354 z=-87.54 w=0.14 h=2.915 d=0.52 al=hullb
+call lg_box x=-37.45 y=3.393 z=-87.02 w=0.14 h=2.994 d=0.52 al=hulla
+call lg_box x=-37.45 y=3.359 z=-86.5 w=0.14 h=2.926 d=0.52 al=hullb
+call lg_box x=-37.45 y=3.247 z=-85.98 w=0.14 h=2.702 d=0.52 al=hulla
+call lg_box x=-37.45 y=3.032 z=-85.46 w=0.14 h=2.272 d=0.52 al=hullb
 call lg_box x=-37.45 y=2.63 z=-84.94 w=0.14 h=1.46 d=0.52 al=hulla
-call lg_box x=-30.55 y=2.582 z=-89.1 w=0.14 h=1.364 d=0.52 al=hulla
-call lg_box x=-30.55 y=3.012 z=-88.58 w=0.14 h=2.224 d=0.52 al=hullb
-call lg_box x=-30.55 y=3.236 z=-88.06 w=0.14 h=2.673 d=0.52 al=hulla
+call lg_box x=-30.55 y=2.58 z=-89.1 w=0.14 h=1.368 d=0.52 al=hulla
+call lg_box x=-30.55 y=3.01 z=-88.58 w=0.14 h=2.228 d=0.52 al=hullb
+call lg_box x=-30.55 y=3.234 z=-88.06 w=0.14 h=2.677 d=0.52 al=hulla
 call lg_box x=-30.55 y=4.431 z=-87.54 w=0.14 h=0.761 d=0.52 al=hullb
 call lg_box x=-30.55 y=4.47 z=-87.02 w=0.14 h=0.84 d=0.52 al=hulla
 call lg_box x=-30.55 y=4.436 z=-86.5 w=0.14 h=0.772 d=0.52 al=hullb
-call lg_box x=-30.55 y=3.249 z=-85.98 w=0.14 h=2.698 d=0.52 al=hulla
-call lg_box x=-30.55 y=3.034 z=-85.46 w=0.14 h=2.268 d=0.52 al=hullb
-call lg_box x=-30.55 y=2.63 z=-84.94 w=0.14 h=1.46 d=0.52 al=hulla
+call lg_box x=-30.55 y=3.247 z=-85.98 w=0.14 h=2.702 d=0.52 al=hulla
+call lg_box x=-30.55 y=3.032 z=-85.46 w=0.14 h=2.272 d=0.52 al=hullb
+call lg_box x=-30.55 y=2.628 z=-84.94 w=0.14 h=1.464 d=0.52 al=hulla
 call lg_box x=-33.9 y=1.98 z=-87 w=7 h=0.16 d=3.9 al=floor
 place Placeable_Bed_Hammock - at -35.4 -86.05 y=2.06 yaw=0
 place "Balboa_DecorationPrefabBase_Old Stove" - at -36.7 -87.7 y=2.06 yaw=270
@@ -1070,9 +1070,9 @@ prop tiki12 on.use=hide|carved head\ngive||Placeable_TikiPole_Top*1\nsound||even
 pop
 # --- the bells: five bones under a beam, beside the hips -------------------------------------------------------------------
 push at 0 0 h=0
-call lg_box x=7.8 y=26.3 z=-17 w=0.32 h=5.6 d=0.32 al=bone2
+call lg_box x=7.8 y=26.302 z=-17 w=0.32 h=5.604 d=0.32 al=bone2
 call lg_box x=7.8 y=25.3 z=-17.7 w=3.13 h=0.2 d=0.2 al=bone2 yaw=-90 roll=61.699
-call lg_box x=18.4 y=26.3 z=-17 w=0.32 h=5.6 d=0.32 al=bone2
+call lg_box x=18.4 y=26.302 z=-17 w=0.32 h=5.604 d=0.32 al=bone2
 call lg_box x=18.4 y=25.3 z=-17.7 w=3.13 h=0.2 d=0.2 al=bone2 yaw=-90 roll=61.699
 call lg_box x=13.1 y=28.95 z=-17 w=11.4 h=0.3 d=0.3 al=bone
 call lg_box x=9.3 y=26.75 z=-17 w=0.3 h=2.7 d=0.26 al=bell0
@@ -1307,7 +1307,7 @@ place Note_Sign cavesign at 43.6 -11.8 ground yaw=220 sit
 push at 62.6 .2 h=24 yaw=30
 call lg_box x=0 y=0.15 z=0 w=1.2 h=0.7 d=0.7 al=slab2
 call lg_box x=-0.035 y=0.56 z=0 w=0.77 h=0.08 d=0.1 al=mallet
-call lg_box x=0.45 y=0.6 z=0 w=0.3 h=0.24 d=0.32 al=mallet
+call lg_box x=0.452 y=0.6 z=0 w=0.304 h=0.24 d=0.32 al=mallet
 pop
 prop mallet obj.name=bone mallet
 prop mallet beh.use=Take the mallet
@@ -1322,8 +1322,10 @@ place Loot_Chest cavebox at 61 -5.6 y=24 yaw=20
 pop
 # --- the lagoon: five coral heads asleep under old nets --------------------------------------------------------------------
 clear at -20 103 r=5 all
-place SmallBoulder3 head0 at -20 103 ground yaw=0 sit
-place SmallBoulder1 head0 at -17.7 101.8 ground yaw=0 sit
+push at 0 0 h=0
+place SmallBoulder3 head0 at -20 103 ground y=-0.6 yaw=0 sit
+place SmallBoulder1 head0 at -17.7 101.8 ground y=-0.35 yaw=0 sit
+pop
 place CauliCoral gr0 at -17.5 103 ground yaw=0 scale=1.15
 place CauliCoral lv0 at -17.5 103 ground yaw=0 scale=1.15
 place CylinderCoral_2 gr0 at -17.078 104.534 ground yaw=61 scale=1.5
@@ -1431,8 +1433,10 @@ place Story_Light lm_reef1 at -20 102.8 y=-4.00 yaw=0
 prop lm_reef1 light.bare=1
 pop
 clear at -10 82 r=5 all
-place SmallBoulder3 head1 at -10 82 ground yaw=70 sit
-place SmallBoulder1 head1 at -7.7 80.8 ground yaw=40 sit
+push at 0 0 h=0
+place SmallBoulder3 head1 at -10 82 ground y=-0.6 yaw=70 sit
+place SmallBoulder1 head1 at -7.7 80.8 ground y=-0.35 yaw=40 sit
+pop
 place CylinderCoral_2 gr1 at -7.857 83.288 ground yaw=0 scale=1.15
 place CylinderCoral_2 lv1 at -7.857 83.288 ground yaw=0 scale=1.15
 place LeafCoral_1 gr1 at -8.286 84.82 ground yaw=61 scale=1.5
@@ -1540,8 +1544,10 @@ place Story_Light lm_reef2 at -10 81.8 y=-4.8 yaw=0
 prop lm_reef2 light.bare=1
 pop
 clear at 14 85 r=5 all
-place SmallBoulder3 head2 at 14 85 ground yaw=140 sit
-place SmallBoulder1 head2 at 16.3 83.8 ground yaw=80 sit
+push at 0 0 h=0
+place SmallBoulder3 head2 at 14 85 ground y=-0.6 yaw=140 sit
+place SmallBoulder1 head2 at 16.3 83.8 ground y=-0.35 yaw=80 sit
+pop
 place LeafCoral_1 gr2 at 15.174 87.207 ground yaw=0 scale=1.15
 place LeafCoral_1 lv2 at 15.174 87.207 ground yaw=0 scale=1.15
 place VP_CoralDigitate02 gr2 at 14.017 88.3 ground yaw=61 scale=1.5
@@ -1649,8 +1655,10 @@ place Story_Light lm_reef3 at 14 84.8 y=-4.8 yaw=0
 prop lm_reef3 light.bare=1
 pop
 clear at 27 98 r=5 all
-place SmallBoulder3 head3 at 27 98 ground yaw=210 sit
-place SmallBoulder1 head3 at 29.3 96.8 ground yaw=120 sit
+push at 0 0 h=0
+place SmallBoulder3 head3 at 27 98 ground y=-0.6 yaw=210 sit
+place SmallBoulder1 head3 at 29.3 96.8 ground y=-0.35 yaw=120 sit
+pop
 place VP_CoralDigitate02 gr3 at 26.869 100.497 ground yaw=0 scale=1.15
 place VP_CoralDigitate02 lv3 at 26.869 100.497 ground yaw=0 scale=1.15
 place LeafCoral_2 gr3 at 25.315 100.838 ground yaw=61 scale=1.5
@@ -1758,8 +1766,10 @@ place Story_Light lm_reef4 at 27 97.8 y=-4.8 yaw=0
 prop lm_reef4 light.bare=1
 pop
 clear at 8 108 r=5 all
-place SmallBoulder3 head4 at 8 108 ground yaw=280 sit
-place SmallBoulder1 head4 at 10.3 106.8 ground yaw=160 sit
+push at 0 0 h=0
+place SmallBoulder3 head4 at 8 108 ground y=-0.6 yaw=280 sit
+place SmallBoulder1 head4 at 10.3 106.8 ground y=-0.35 yaw=160 sit
+pop
 place LeafCoral_2 gr4 at 6.602 110.073 ground yaw=0 scale=1.15
 place LeafCoral_2 lv4 at 6.602 110.073 ground yaw=0 scale=1.15
 place VP_CoralBulb04 gr4 at 5.094 109.564 ground yaw=61 scale=1.5
@@ -2055,7 +2065,7 @@ call lg_box x=-57.8 y=-9.674 z=41.821 w=1.95 h=1.793 d=.5 al=whpale tilt=101.249
 call lg_box x=-57.8 y=-9.674 z=43.379 w=1.95 h=1.793 d=.5 al=whpale tilt=78.751
 call lg_box x=-57.8 y=-9.085 z=44.782 w=1.95 h=1.793 d=.5 al=whpale tilt=55.203
 call lg_box x=-57.8 y=-8.023 z=45.753 w=1.95 h=1.793 d=.5 al=whblue tilt=28.926
-call lg_box x=-59.6 y=-6.7 z=46.1 w=1.95 h=1.793 d=.5 al=whblue2 tilt=0
+call lg_box x=-59.6 y=-6.698 z=46.1 w=1.95 h=1.797 d=0.508 al=whblue2 tilt=0
 call lg_box x=-59.6 y=-5.377 z=45.753 w=1.95 h=1.793 d=.5 al=whblue tilt=-28.926
 call lg_box x=-59.6 y=-4.315 z=44.782 w=1.95 h=1.793 d=.5 al=whblue tilt=-55.203
 call lg_box x=-59.6 y=-3.726 z=43.379 w=1.95 h=1.793 d=.5 al=whblue tilt=-78.751

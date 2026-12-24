@@ -1827,15 +1827,26 @@ namespace DynamicIslands
 			var kinds = new List<string>();
 			while (left.Any(x => x > 0))
 				for (int k = 0; k < left.Length; k++) if (left[k] > 0) { kinds.Add(kind[k]); left[k]--; }
+			var had = recipeGroups.Where(g => g.Key.EndsWith("_loot")).SelectMany(g => g.Value).Where(x => x != null && x.gameObject.activeInHierarchy).Select(x => x.transform.position).ToList();
 			int made = 0, mushN = 0, vineN = 0, skipped = 0, grounded = 0;
 			for (int k = 0; k < kinds.Count; k++)
 			{
-				var s = spots[Mathf.Min(spots.Count - 1, (int)((k + 0.5f) / kinds.Count * spots.Count))];
-				Vector3 side = Vector3.Cross(Vector3.up, s.Value).normalized * (k % 2 == 0 ? 1f : -1f);
-				RaycastHit? wall = FirstSolid(s.Key + Vector3.down * 0.5f, side, 4f);
-				float off = wall.HasValue ? Mathf.Max(0f, wall.Value.distance - 0.6f) * 0.7f : 0.8f;
-				RaycastHit? fl = FirstSolid(s.Key + side * off, Vector3.down, 4f);
-				if (!fl.HasValue || Vector3.Angle(fl.Value.normal, Vector3.up) > 35f) fl = FirstSolid(s.Key, Vector3.down, 4f);
+				// (12-24: digs that touch are one tunnel, and a second caveloot along it laid its loot on the first one's spots -
+				// two mushrooms in one in The Whale Road's caves: the nearest spot with nothing on it yet)
+				int want = Mathf.Min(spots.Count - 1, (int)((k + 0.5f) / kinds.Count * spots.Count));
+				RaycastHit? fl = null;
+				for (int d = 0; d < (had.Count > 0 ? 2 * spots.Count : 1) && !fl.HasValue; d++)
+				{
+					int i = want + (d % 2 == 0 ? d / 2 : -(d + 1) / 2);
+					if (i < 0 || i >= spots.Count) continue;
+					var s = spots[i];
+					Vector3 side = Vector3.Cross(Vector3.up, s.Value).normalized * (k % 2 == 0 ? 1f : -1f);
+					RaycastHit? wall = FirstSolid(s.Key + Vector3.down * 0.5f, side, 4f);
+					float off = wall.HasValue ? Mathf.Max(0f, wall.Value.distance - 0.6f) * 0.7f : 0.8f;
+					fl = FirstSolid(s.Key + side * off, Vector3.down, 4f);
+					if (!fl.HasValue || Vector3.Angle(fl.Value.normal, Vector3.up) > 35f) fl = FirstSolid(s.Key, Vector3.down, 4f);
+					if (fl.HasValue && had.Any(h => (h - fl.Value.point).magnitude < 0.9f)) fl = null;
+				}
 				if (!fl.HasValue || (fl.Value.point.y < wet + 0.3f && !wetOk)) { skipped++; continue; }
 				string obj = kinds[k] == "dirt" ? "Pickup_Landmark_DirtPickup" : kinds[k] == "mush" ? "Pickup_Landmark_Mushroom " + (1 + mushN++ % 3)
 					: kinds[k] == "stone" ? "Pickup_Landmark_Rock_2_Land" : kinds[k] == "titanium" ? "Pickup_Landmark_Titanium_Land" : "Placeable_Lantern_Metal";
@@ -1862,6 +1873,8 @@ namespace DynamicIslands
 				return new KeyValuePair<Vector3, Vector2>(at, new Vector2(roof.Value.point.y, fl.Value.point.y + 2.1f));
 			};
 			var used = new List<Vector3>();
+			// (nor where another caveloot hung one: its vine's top is up at the roof)
+			Func<Vector3, bool> taken = q => used.Any(u => (u - q).magnitude < 2f) || had.Any(u => Mathf.Abs(u.y - q.y) < 7f && new Vector2(u.x - q.x, u.z - q.z).magnitude < 1f);
 			for (int k = 0; k < vines; k++)
 			{
 				int want = Mathf.Min(spots.Count - 1, (int)((k + 1f) / (vines + 1) * spots.Count)), sgn = k % 2 == 0 ? -1 : 1;
@@ -1871,7 +1884,7 @@ namespace DynamicIslands
 						if (i >= 0 && i < spots.Count && first == null)
 						{
 							var r = roofAt(i, sgn);
-							if (r.HasValue && r.Value.Value.x - r.Value.Value.y >= 0.3f && !used.Any(u => (u - r.Value.Key).magnitude < 2f)) first = r;
+							if (r.HasValue && r.Value.Value.x - r.Value.Value.y >= 0.3f && !taken(r.Value.Key)) first = r;
 						}
 				if (first == null) { skipped++; continue; }
 				Vector3 at = first.Value.Key;
@@ -1893,7 +1906,7 @@ namespace DynamicIslands
 							if (i >= 0 && i < spots.Count && better == null)
 							{
 								var r = roofAt(i, sgn);
-								if (r.HasValue && h0 * 0.3f <= r.Value.Value.x + 0.2f - r.Value.Value.y && !used.Any(u => (u - r.Value.Key).magnitude < 2f)) better = r;
+								if (r.HasValue && h0 * 0.3f <= r.Value.Value.x + 0.2f - r.Value.Value.y && !taken(r.Value.Key)) better = r;
 							}
 					if (better == null) { CommandUndoRedo.UndoRedoManager.Execute(new ObjectVisibilityCommand(new List<GameObject> { e.gameObject }, false)); skipped++; continue; }
 					at = better.Value.Key; top = better.Value.Value.x; lowest = better.Value.Value.y;

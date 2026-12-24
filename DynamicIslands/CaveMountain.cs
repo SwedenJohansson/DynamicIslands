@@ -1109,6 +1109,11 @@ namespace DynamicIslands.Editor
 					}
 			}
 			finally { Physics.queriesHitBackfaces = backs; }
+			// (steep ground standing across a room: taken out, the part of it outside the rock a piece of the hill)
+			int faces0 = tris.Count, sheets = CaveGround.TakeSheets(transform, (s0, s1, s2, s3) =>
+				Quad(verts, norms, uvs, tris, origin, s0, s1, s2, s3, Vector3.Cross(s1 - s0, s3 - s0).normalized, false));
+			if (sheets > 0) Debug.Log("[CUSTOM ISLANDS] Cave mountain: " + sheets + " steep ground cell(s) standing in the caves' rooms taken out, " + (tris.Count - faces0) / 3 + " faces of them outside the rock kept");
+			PassagesOpened = OpenPassages(verts, norms, uvs, tris, origin);
 			if (tris.Count == 0) return;
 
 			var mesh = new Mesh { name = SkinName };
@@ -1165,7 +1170,7 @@ namespace DynamicIslands.Editor
 				if (asDen >= 0 && caves[asDen] != null) RockAsDen(mr, caves[asDen].gameObject);
 			}
 			DressTunnels();
-			Debug.Log("[CUSTOM ISLANDS] Cave mountain over " + caves.Count + " cave piece(s): " + verts.Count + " points, " + mr.sharedMaterial.name + ", bounds " + mr.bounds.min.ToString("0") + "-" + mr.bounds.max.ToString("0") + (OverDug > 0 ? ", " + OverDug + " cell(s) left open over dug passages" : "") + (SeaCutCells > 0 ? ", " + SeaCutCells + " sea cell(s) cut (cave.seacut)" : "") + (SkirtsCut > 0 ? ", " + SkirtsCut + " skirt strip(s) let down to the edge" : "") + (TunnelCaps > 0 ? ", " + TunnelCaps + " edge strip(s) closed beside a tunnel's way in" : "") + (CapsOpened > 0 ? ", " + CapsOpened + " across a tunnel's own opening kept open to its roof" : "") + (DenRoofs > 0 ? ", " + DenRoofs + " face(s) over a den's way in kept up at its roof" : "") + (SlitsShut > 0 ? ", " + SlitsShut + " edge strip(s) over a passage sliver drawn whole" : "") + (LonePeaks > 0 ? ", " + LonePeaks + " lone peak(s) let down" : "")
+			Debug.Log("[CUSTOM ISLANDS] Cave mountain over " + caves.Count + " cave piece(s): " + verts.Count + " points, " + mr.sharedMaterial.name + ", bounds " + mr.bounds.min.ToString("0") + "-" + mr.bounds.max.ToString("0") + (PassagesOpened > 0 ? ", " + PassagesOpened + " faces cut open where a dug passage runs through it" : "") + (OverDug > 0 ? ", " + OverDug + " cell(s) left open over dug passages" : "") + (SeaCutCells > 0 ? ", " + SeaCutCells + " sea cell(s) cut (cave.seacut)" : "") + (SkirtsCut > 0 ? ", " + SkirtsCut + " skirt strip(s) let down to the edge" : "") + (TunnelCaps > 0 ? ", " + TunnelCaps + " edge strip(s) closed beside a tunnel's way in" : "") + (CapsOpened > 0 ? ", " + CapsOpened + " across a tunnel's own opening kept open to its roof" : "") + (DenRoofs > 0 ? ", " + DenRoofs + " face(s) over a den's way in kept up at its roof" : "") + (SlitsShut > 0 ? ", " + SlitsShut + " edge strip(s) over a passage sliver drawn whole" : "") + (LonePeaks > 0 ? ", " + LonePeaks + " lone peak(s) let down" : "")
 				+ (LoneRoofGap > 0f ? ", lone den roof " + LoneRoofGap.ToString("0.0") + " m over its arch's cap" : "") + (LoneSteps != "" ? ", lone den step" + LoneSteps : "") + (LoneBrows > 0 ? ", lone den brow " + LoneBrows + " cell(s)" : "") + (CaveTry.All() != "none" ? ", try " + CaveTry.All() : ""));
 			// (lone dens walled before the hill was built: their walls' outsides drawn as the hill now)
 			foreach (Transform t in caves)
@@ -2040,6 +2045,63 @@ namespace DynamicIslands.Editor
 				Debug.Log(sb.ToString());
 			}
 			return m.name;
+		}
+
+		/// <summary>Faces of the last skin a dug passage ran through, cut open there (log, tests).</summary>
+		public int PassagesOpened;
+		/// <summary>How small a face is cut up along a dug passage's round before it is left out or kept whole (its longest side, m).</summary>
+		const float PassagePiece = 0.3f;
+
+		/// <summary>The hill left out where it runs through a dug passage (12-24, Rootweave Caves: the hill reaches 16 m round its den
+		/// and its edge goes down under the ground - through the dug warren 5 m beside the den, brown wedges across its hall and
+		/// its mouth). A face the passage's round crosses is cut in halves down to PassagePiece and only the pieces outside it kept.</summary>
+		static int OpenPassages(List<Vector3> v, List<Vector3> n, List<Vector2> u, List<int> tris, Vector3 origin)
+		{
+			List<Bounds> near = DigTunnel.PassageBounds();
+			if (near.Count == 0) return 0;
+			var keep = new List<int>(tris.Count);
+			int opened = 0;
+			for (int t = 0; t + 2 < tris.Count; t += 3)
+			{
+				int a = tris[t], b = tris[t + 1], c = tris[t + 2];
+				var box = new Bounds(origin + v[a], Vector3.zero);
+				box.Encapsulate(origin + v[b]); box.Encapsulate(origin + v[c]);
+				bool by = false;
+				for (int i = 0; i < near.Count && !by; i++) by = near[i].Intersects(box);
+				int was = keep.Count, corners = v.Count;
+				if (by && OpenPiece(v, n, u, keep, origin, a, b, c, 0)) { opened++; continue; }
+				// (nothing of it in a passage: whole, without the corners it was cut up at)
+				keep.RemoveRange(was, keep.Count - was);
+				v.RemoveRange(corners, v.Count - corners); n.RemoveRange(corners, n.Count - corners); u.RemoveRange(corners, u.Count - corners);
+				keep.Add(a); keep.Add(b); keep.Add(c);
+			}
+			if (opened > 0) { tris.Clear(); tris.AddRange(keep); }
+			return opened;
+		}
+
+		/// <summary>One face's pieces outside every dug passage added to keep; true when some of it was in one and left out.</summary>
+		static bool OpenPiece(List<Vector3> v, List<Vector3> n, List<Vector2> u, List<int> keep, Vector3 origin, int a, int b, int c, int deep)
+		{
+			Vector3 pa = v[a], pb = v[b], pc = v[c], mid = (pa + pb + pc) / 3f;
+			float reach = Mathf.Max((pa - mid).magnitude, Mathf.Max((pb - mid).magnitude, (pc - mid).magnitude));
+			float d = DigTunnel.PassageDistance(origin + mid);
+			if (d <= -reach) return true;
+			float ab = (pb - pa).magnitude, bc = (pc - pb).magnitude, ca = (pa - pc).magnitude, longest = Mathf.Max(ab, Mathf.Max(bc, ca));
+			if (d < reach && longest > PassagePiece && deep < 14)
+			{
+				// (in halves across its longest side, turned as it was)
+				if (longest == bc) { int t = a; a = b; b = c; c = t; }
+				else if (longest == ca) { int t = a; a = c; c = b; b = t; }
+				int m = v.Count;
+				v.Add((v[a] + v[b]) * 0.5f); u.Add((u[a] + u[b]) * 0.5f);
+				Vector3 up = n[a] + n[b];
+				n.Add(up.sqrMagnitude > 1e-8f ? up.normalized : n[a]);
+				bool one = OpenPiece(v, n, u, keep, origin, a, m, c, deep + 1), two = OpenPiece(v, n, u, keep, origin, m, b, c, deep + 1);
+				return one || two;
+			}
+			if (d < 0f) return true;
+			keep.Add(a); keep.Add(b); keep.Add(c);
+			return false;
 		}
 
 		/// <summary>The skin's material and tint onto every dug tunnel's rim walls under this island (DressRimWalls).</summary>

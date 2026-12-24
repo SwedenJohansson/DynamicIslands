@@ -45,13 +45,13 @@ clear at 0 -40 r=6
 #     floor to step off at its top; the tower 1.1 m up, its posts down to the old foot)
 push at -14 -12 h=7.1
 call stilt_hut y=2.6 foot=1.1
-place Loot_Chest towerchest at 3.6 3.6 y=2.7 sit yaw=180
+place Loot_Chest towerchest at 3.6 3.6 y=2.61 sit yaw=180
 # REDO 10-24: the tower's map table (the island's machine) and Oda's map case it opens
 # (c3z37 11-21: "floating 0.92 m" - its feet 4 cm inside the deck's top (2.7, where the chests stand): on the deck's top)
 # (c3z52 11-21: still "floating 1.46 m" - the table's pivot is 12.6 m from its middle (a Tangaroa landmark piece, 4.4 x 2.9 m):
 #     the table stood in the air over the ravine, not on the deck. Centred on the deck at half size, clear of the chest)
 place MapTable maptable at 1.5 3.4 y=2.7 sit centred yaw=0 scale=0.5
-place Loot_ChestSmall mapcase at 3.6 1.0 y=2.7 sit yaw=270
+place Loot_ChestSmall mapcase at 3.6 1.0 y=2.61 sit yaw=270
 pop
 # (zip deck beside the tower)
 push at -9 -14 h=6

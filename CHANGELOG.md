@@ -47,6 +47,26 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   the ground, and notes, lamps and chests put down a little too low lay beneath it - 15 notes on the library islands could
   not be seen or read, and most cave lamps were half sunk. They are lifted onto the floor when an island loads.
 - **Fixed: Walls standing over their floor** (players): the smelter house of The Sleet Kilns had a 15 cm slit all round.
+- **Fixed: Furniture a hand's breadth over the floor** (players): chests, tables and crates in the radio tower houses of
+  fourteen library islands stood 9 cm over the boards, and plank fences on several islands 10 cm over their decks.
+- **Fixed: Notes level with the sand** (players, builders): a note lying on the ground could lie a hair under it, or up to
+  30 cm deep in a slope (78 on the library islands). Such notes are laid on the ground's own slope, clear of it, when an
+  island loads. No new upload is needed.
+- **Fixed: A cave's hill inside a dug tunnel** (players, builders): the rock hill the mod raises round a cave piece ran on
+  through a tunnel dug close beside it, as brown wedges across the passage. It is cut open there now.
+- **Fixed: Sheets of ground standing in caves** (players): in a cave set deep in a hill, strips of rock and grass stood
+  across the room beside its walls (Rootweave Caves' den and others). They are taken out when an island loads.
+- **Fixed: Holes in a dug tunnel's wall** (players, island builders): over low ground the wall was missing near a blind end
+  or a joint with another tunnel (Rootweave Caves' ramp).
+- **Fixed: Lodestone Quay's cave is back** (players): the rock over its seam was missing, its chest, lamp and notes stood
+  on open grass.
+- **Fixed: Boulders balancing on their tip** (players): scattered boulders on several library islands stood on their
+  lowest point. They sit in the ground now.
+- **Fixed: Chests hovering in huts and on towers** (players): chests and tables on sixteen library islands stood 10 to
+  20 cm over the boards.
+- **Fixed: Zipline decks at a cliff edge** (players, builders): the posts of a raised zipline deck now reach down to the
+  lowest ground under it; at an edge the outer ones could end in the air.
+- **Fixed: Primeval Park's fence signs** (players): three hung in the air in front of the fence they belong to.
 - **Fixed: Notes under the furniture** (players): Ada Lind's route card in the Dead Letter Office, a receipt in
   Pumpcrown Works and a note in Stormworks lay on the floor under the cupboard or table they belong on.
 - **Fixed: Paintings hung back to front, edge-on or over a window** (players): Raft's paintings do not all face the

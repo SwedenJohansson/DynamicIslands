@@ -64,7 +64,7 @@ store rookshop at -6 8 ground
 # --- Huts on the key: the smithy, two homes; washing between them; the empty barrels -------------------------------
 push at 4 -12 h=2
 call stilt_hut y=2.6
-place Loot_Chest smithy at 2.25 3.5 y=2.7 sit yaw=180
+place Loot_Chest smithy at 2.25 3.5 y=2.61 sit yaw=180
 place Placeable_CookingStand_Smelter - at 1 3.5 y=2.7 sit yaw=180
 pop
 push at -16 2 h=2
@@ -73,7 +73,7 @@ place Placeable_Bed_Hammock - at 2.25 3.3 y=2.6 sit
 pop
 push at 6 4 h=2
 call stilt_hut y=2.6 w5=ReefHuts_PlasticWall4
-place Loot_ChestSmall barrel1 at 2.25 3.5 y=2.7 sit
+place Loot_ChestSmall barrel1 at 2.25 3.5 y=2.61 sit
 pop
 push at -4 0 h=2
 call hw_laundry n=6
@@ -110,7 +110,7 @@ call hw_bridge n=4 y=0
 pop
 push at -9.75 -30 h=1 yaw=180
 call stilt_hut y=2.6 w3=ReefHuts_PlasticWall4
-place Loot_Chest packhut at 2.25 3.5 y=2.7 sit yaw=180
+place Loot_Chest packhut at 2.25 3.5 y=2.61 sit yaw=180
 pop
 place Loot_ChestSmall barrel2 at -14 -27 h=1.05 sit
 push at 3 -30 h=1
@@ -119,7 +119,7 @@ pop
 push at -2.25 -30 h=1
 call stilt_hut y=2.6 w2=ReefHuts_PlasticWall4
 place Note_Paper elders at 1.5 3.5 y=2.7 drop
-place Loot_Chest eldershut at 3.2 3.5 y=2.7 sit yaw=180
+place Loot_Chest eldershut at 3.2 3.5 y=2.61 sit yaw=180
 pop
 place Loot_ChestSmall barrel3 at 1.8 -33.4 h=1.05 sit
 place Note_Paper storm at 0 -33 h=1.05 drop
