@@ -1863,6 +1863,27 @@ while you are in the zone - for a cave, a mine or a buried room (Old Mine Islet 
 ![The sound picker](images/editor-sound.jpg)
 *Choose sound...: Raft's sounds with a search. ► listens, Use picks it.*
 
+#### Scare pictures
+
+For a horror island: **Scare picture (horror)** in "Zones & triggers" is an invisible area, like a zone. A player who walks
+in sees a picture fill their screen for one second, then it is gone. Select it to choose the **picture** (**Mask**, **Dark
+spirit**, **Demon** or **Ghost**; the panel shows it small) and its **size** (1 to 50 m, 4 m to begin with).
+
+![The four scare pictures](images/scare-pictures.jpg)
+*Mask, Dark spirit, Demon and Ghost.*
+
+- **Once for each player.** Only the player who walks in sees it, and each player once per area: not when they come back,
+  and not after the world is loaded again. In multiplayer every player gets their own fright.
+- **It never gets in the way.** Players can walk and look around while it shows. It goes at once when they open a menu or
+  die. If they walk in with a menu or a note open, it waits until that is closed, as long as they are still inside.
+- In the editor you only see its red sphere. **Test** shows the picture, and shows it again every time you start Test.
+- **Where to put it:** on a way players must walk, in the dark, round a corner. Not on a ladder, a narrow bridge or beside
+  a drop: for that second they can't see where they walk. Two or three on an island are enough. For a sound with it, put a
+  **sound zone** (**Once on entering**) in the same place.
+- In a recipe: `place Zone_Scare fright at 0 10 h=3`, `prop fright scare.picture=ghost` (`mask`, `spirit`, `demon`, `ghost`),
+  `prop fright zone.radius=2`.
+- Players with an older version of the mod see nothing there, and get no error.
+
 ---
 
 ## 6. Stories: quests, behaviours, story items
@@ -4539,7 +4560,7 @@ Other files:
 | `world_rules.txt`, `randomizer.txt` | Your last World settings choices (monsters, build cost, extra options, level up system, islands left out and how often they come; the randomizer, the head start raft's level), the start for the next new world; also your J and K keys, the editor camera's settings (the keys are above); `newworld_plan.txt`: the plan the last new world was made with |
 | `worlds\<world>.txt` | Each world's custom islands and their state (what was used, quests, journal, levels, settings); the world's own folder carries a copy, `CustomIslands.txt` |
 | `worlds\<world id>.kept-<n>.txt` | Your own, newer copy of a world, set aside when you joined a host whose copy was older (n = its save count): the host's is played, yours stays here |
-| `worlds\<world id>-<player id>.rewards` | Which quest rewards this player has had, or is still owed, in each world (each player gets their own share of a reward of Raft's items) |
+| `worlds\<world id>-<player id>.rewards` | Which quest rewards this player has had, or is still owed, in each world (each player gets their own share of a reward of Raft's items), and which scare pictures they have seen |
 | `groups\`, `stamps\` | Your saved object groups and terrain stamps |
 | `generator_presets\` | Your generator presets (**Save these settings...**) |
 | `notice.txt` | That you folded the alpha box (**Got it**) or closed it with its **X**, for this version of the mod, and where you dragged it; that you unticked **Check automatically**, and a new version you chose not to be told about again |
@@ -5819,6 +5840,7 @@ One island each is enough to learn from; [15.5](#155-where-to-look-for) lists mo
 | Trigger zones (a message, a quest step) | The Bell Stack | The landing and the two stack zones: id, radius, message |
 | An ambush | Signal Rock | A zone that brings creatures when walked into |
 | Atmosphere and sound zones | The Bell Stack | The snowfall (fog, snow) and the wind |
+| Scare pictures | Hush, The Deep Count, Wren's Move | The red spheres: which picture, and where it waits |
 | Air pockets for a long dive | The Abyss | The zones with **Air** in its trench |
 | Things under water to dive for | Coral Observatory | Chests and finds on the sea floor |
 | Quest steps: reach, read, open, collect, pages | The Bell Stack | **Edit quest...**: four steps, each with its target |

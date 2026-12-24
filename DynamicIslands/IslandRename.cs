@@ -182,7 +182,7 @@ namespace DynamicIslands.Editor
 						string[] lines = File.ReadAllLines(file);
 						bool changed = false;
 						for (int i = 0; i < lines.Length; i++)
-							foreach (string k in new[] { "rewarded ", "owed " })
+							foreach (string k in new[] { "rewarded ", "owed ", "scared " })
 							{
 								if (!lines[i].StartsWith(k)) continue;
 								string key = lines[i].Substring(k.Length).Trim();

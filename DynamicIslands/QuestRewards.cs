@@ -28,6 +28,9 @@ namespace DynamicIslands.Editor
 		static bool readFailed;
 		static readonly HashSet<string> rewarded = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 		static readonly HashSet<string> owed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+		/// <summary>The scare picture areas this player has seen in this world ("scared <island>|scare@<place>,<picture>"; ScareZone.Key).</summary>
+		static readonly HashSet<string> scared = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+		internal const string ScareMark = "|scare@";
 		/// <summary>The Raft save each reward was given after (0 or none = not known: a file from before, or a world not saved yet).</summary>
 		static readonly Dictionary<string, long> givenAfter = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
 		/// <summary>The rewards given since the world loaded (or the host's arrived): never given again in that time.</summary>
@@ -96,7 +99,7 @@ namespace DynamicIslands.Editor
 			bool merge = loadedFor == IslandWorldState.WorldKey + "-local";
 			loadedFor = key;
 			readFailed = false;
-			if (!merge) { rewarded.Clear(); owed.Clear(); givenAfter.Clear(); }
+			if (!merge) { rewarded.Clear(); owed.Clear(); givenAfter.Clear(); scared.Clear(); }
 			try
 			{
 				string path = FilePath;
@@ -106,6 +109,7 @@ namespace DynamicIslands.Editor
 					{
 						if (line.StartsWith("rewarded ")) rewarded.Add(line.Substring(9).Trim());
 						else if (line.StartsWith("owed ")) owed.Add(line.Substring(5).Trim());
+						else if (line.StartsWith("scared ")) scared.Add(line.Substring(7).Trim());
 						else if (line.StartsWith("after "))
 						{
 							// ("after <stamp> <island>": older versions skip the line)
@@ -116,7 +120,7 @@ namespace DynamicIslands.Editor
 								givenAfter[rest.Substring(sp + 1).Trim()] = at;
 						}
 					}
-				if (merge && (rewarded.Count > 0 || owed.Count > 0)) Save();
+				if (merge && (rewarded.Count > 0 || owed.Count > 0 || scared.Count > 0)) Save();
 			}
 			// (what this session gives is still remembered; the file isn't written over with only that - every reward given
 			// before came again)
@@ -134,7 +138,7 @@ namespace DynamicIslands.Editor
 			Predicate<string> his = k => k.Equals(island, StringComparison.OrdinalIgnoreCase) || k.StartsWith(island + "#", StringComparison.OrdinalIgnoreCase);
 			foreach (string k in givenAfter.Keys.Where(k => his(k)).ToList()) givenAfter.Remove(k);
 			givenNow.RemoveWhere(his);
-			if (rewarded.RemoveWhere(his) + owed.RemoveWhere(his) > 0) Save();
+			if (rewarded.RemoveWhere(his) + owed.RemoveWhere(his) + scared.RemoveWhere(k => k.StartsWith(island + ScareMark, StringComparison.OrdinalIgnoreCase)) > 0) Save();
 		}
 
 		/// <summary>The file this player's rewards of the world are kept in (logs).</summary>
@@ -150,10 +154,15 @@ namespace DynamicIslands.Editor
 				Directory.CreateDirectory(Path.GetDirectoryName(FilePath));
 				// (in one step: a crash part way no longer leaves half a file, and the rewards given twice - AU41)
 				SafeFile.WriteAllLines(FilePath, rewarded.Select(r => "rewarded " + r).Concat(owed.Where(o => !rewarded.Contains(o)).Select(o => "owed " + o))
-					.Concat(rewarded.Where(r => givenAfter.ContainsKey(r) && givenAfter[r] != 0L).Select(r => "after " + givenAfter[r].ToString(System.Globalization.CultureInfo.InvariantCulture) + " " + r)).ToArray());
+					.Concat(rewarded.Where(r => givenAfter.ContainsKey(r) && givenAfter[r] != 0L).Select(r => "after " + givenAfter[r].ToString(System.Globalization.CultureInfo.InvariantCulture) + " " + r))
+					.Concat(scared.Select(s => "scared " + s)).ToArray());
 			}
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Quest rewards file: " + e.Message); }
 		}
+
+		/// <summary>This player has seen that scare picture area in this world (kept over a reload; ScareZone).</summary>
+		internal static bool HasSeen(string scare) { Load(); return scared.Contains(scare); }
+		internal static void MarkSeen(string scare) { Load(); if (scared.Add(scare)) Save(); }
 
 		/// <summary>Whether this machine's player got the island's quest reward already in this world.</summary>
 		public static bool Rewarded(string island) { Load(); return rewarded.Contains(island); }

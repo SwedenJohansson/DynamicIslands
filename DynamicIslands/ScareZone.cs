@@ -1,0 +1,232 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using HMLLibrary;
+using RaftModLoader;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace DynamicIslands.Editor
+{
+	/// <summary>
+	/// The "Scare picture" area (user, 2026-12-24): invisible in a world; a player who walks in sees a horror picture fill
+	/// the screen for a second. Each machine watches its own player, so only that player sees it - once per player and
+	/// area, also after the world is loaded again (QuestRewards keeps it per world and player on their own computer). In the
+	/// editor's Test it is ready again on every start.
+	/// In the .island file it is a sound zone without a sound (NameInFile): a version of the mod that doesn't know it loads
+	/// that and does nothing, where an unknown object would tell its players that something is missing.
+	/// </summary>
+	public class ScareZone : MonoBehaviour
+	{
+		/// <summary>Which picture (Pictures); every scare picture area has it, that is how the file tells it from a sound zone.</summary>
+		public const string PictureProp = "scare.picture";
+		public const float DefaultRadius = 4f;
+
+		/// <summary>The pictures: id (also the file scare\id.jpg) and the name builders see. Append only: islands hold the id.</summary>
+		public static readonly KeyValuePair<string, string>[] Pictures =
+		{
+			new KeyValuePair<string, string>("mask", "Mask"),
+			new KeyValuePair<string, string>("spirit", "Dark spirit"),
+			new KeyValuePair<string, string>("demon", "Demon"),
+			new KeyValuePair<string, string>("ghost", "Ghost"),
+		};
+
+		public string Picture = "mask";
+		public float Radius = DefaultRadius;
+		/// <summary>Its place on its island in whole metres: the same area when the island's objects are numbered anew.</summary>
+		string place = "";
+		bool seen;
+		float nextCheck;
+
+		/// <summary>Raised when this machine's player is shown the picture of an area (tests listen).</summary>
+		public static event Action<ScareZone> Shown;
+
+		#region Settings and the island file
+
+		/// <summary>The picture's id; one this version doesn't have (a newer one, a typing mistake in a recipe) is the first.</summary>
+		public static string PictureOf(IDictionary<string, string> p)
+		{
+			string id = ObjectProps.Get(p, PictureProp).Trim();
+			foreach (KeyValuePair<string, string> k in Pictures) if (k.Key.Equals(id, StringComparison.OrdinalIgnoreCase)) return k.Key;
+			return Pictures[0].Key;
+		}
+
+		public static string LabelOf(string id) { return Pictures.Where(k => k.Key == id).Select(k => k.Value).FirstOrDefault() ?? id; }
+
+		public static float RadiusOf(IDictionary<string, string> p) { return Mathf.Clamp(ObjectProps.GetFloat(p, ObjectProps.ZoneRadius, DefaultRadius), ObjectProps.MinZoneRadius, ObjectProps.MaxZoneRadius); }
+
+		/// <summary>The object's name as written in the file (and counted in StableIds' check of the names).</summary>
+		internal static string NameInFile(string name) { return name == ContentCatalog.ScareZoneName ? ContentCatalog.SoundZoneName : name; }
+
+		/// <summary>Before saving: every scare picture area says so in its settings, or it would come back as a sound zone.</summary>
+		internal static void BeforeSave(IslandFile f)
+		{
+			foreach (IslandObject o in f.Objects)
+				if (o.Name == ContentCatalog.ScareZoneName && ObjectProps.Get(o.Props, PictureProp).Length == 0) o.Props = ObjectProps.With(o.Props, PictureProp, Pictures[0].Key);
+		}
+
+		/// <summary>After reading: the sound zones that are scare picture areas get their name back.</summary>
+		internal static void AfterRead(IslandFile f)
+		{
+			foreach (IslandObject o in f.Objects)
+				if (o.Name == ContentCatalog.SoundZoneName && ObjectProps.Get(o.Props, PictureProp).Length > 0) o.Name = ContentCatalog.ScareZoneName;
+		}
+
+		static readonly Dictionary<string, Texture2D> textures = new Dictionary<string, Texture2D>();
+
+		/// <summary>A picture, read from the mod once (null when it can't be: nothing is shown then).</summary>
+		public static Texture2D TextureOf(string id)
+		{
+			Texture2D t;
+			if (textures.TryGetValue(id, out t) && t != null) return t;
+			t = null;
+			try
+			{
+				byte[] data = RaftIslands.ModFile("scare/" + id + ".jpg");
+				if (data != null)
+				{
+					t = new Texture2D(2, 2, TextureFormat.RGB24, false) { name = "CI_Scare_" + id, wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.DontUnloadUnusedAsset };
+					if (!t.LoadImage(data)) { Destroy(t); t = null; }
+				}
+			}
+			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Scare picture '" + id + "': " + e.Message); t = null; }
+			if (t == null) Debug.LogWarning("[CUSTOM ISLANDS] Scare picture '" + id + "' could not be read from the mod: the area shows nothing");
+			textures[id] = t;
+			return t;
+		}
+
+		#endregion
+
+		/// <summary>On a spawned island: position is its place in the island file.</summary>
+		public void Configure(Vector3 position, IDictionary<string, string> p)
+		{
+			string asked = ObjectProps.Get(p, PictureProp).Trim();
+			Picture = PictureOf(p);
+			if (!asked.Equals(Picture, StringComparison.OrdinalIgnoreCase)) Debug.LogWarning("[CUSTOM ISLANDS] Scare picture '" + asked + "' is not one of this version's: " + Picture + " is shown");
+			Radius = RadiusOf(p);
+			place = string.Join(",", new[] { position.x, position.y, position.z }.Select(v => Mathf.RoundToInt(v).ToString(CultureInfo.InvariantCulture)).ToArray());
+			TextureOf(Picture); // (read now: read as the player walks in, it held the game up just before the fright)
+		}
+
+		/// <summary>The name its "seen" is kept under: the island (IslandRename and the island's other copies: StoryBook.PageIsland), the place and the picture.</summary>
+		public string Key { get { return StoryBook.PageIsland(ContentState.EntryOf(transform)) + QuestRewards.ScareMark + place + "," + Picture; } }
+
+		void Update()
+		{
+			if (seen || Time.time < nextCheck) return;
+			nextCheck = Time.time + 0.1f; // (a player runs through a small one in under half a second)
+			Network_Player player = null;
+			try { player = RAPI.GetLocalPlayer(); } catch { }
+			if (player == null || (player.transform.position - transform.position).sqrMagnitude > Radius * Radius) return;
+			bool test = IslandTest.Testing;
+			if (!test && QuestRewards.HasSeen(Key)) { seen = true; return; }
+			// (dead, in a menu, reading, or another one on screen: it waits, and comes while the player is still inside)
+			if (ScareScreen.Showing || !ScareScreen.Clear(player) || !ScareScreen.Show(Picture)) return;
+			seen = true;
+			if (!test) QuestRewards.MarkSeen(Key);
+			Debug.Log("[CUSTOM ISLANDS] Scare picture '" + Picture + "' shown to this player" + (test ? " (test)" : ""));
+			if (Shown != null) try { Shown(this); } catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Scare picture listener: " + e.Message); }
+		}
+	}
+
+	/// <summary>
+	/// The picture on the screen: over the game and its bars, under every window, for a second. It takes no clicks or keys,
+	/// and goes at once when the player dies, opens a menu or leaves the world. One quick rise and one fall, no flashing.
+	/// </summary>
+	public class ScareScreen : MonoBehaviour
+	{
+		public const float Seconds = 1f;
+		const float RiseSeconds = 0.06f, FallSeconds = 0.25f, LongestSeconds = 3f;
+		/// <summary>Over the minimap (480), under the journal (490), notes (500) and the rest of the mod's windows.</summary>
+		const int SortingOrder = 485;
+
+		static ScareScreen instance;
+		CanvasGroup group;
+		RawImage picture;
+		float shownFor, startedAt;
+
+		public static bool Showing { get { return instance != null && instance.gameObject.activeSelf; } }
+		/// <summary>The last picture and how long it was on screen, real seconds (tests).</summary>
+		public static string LastPicture { get; private set; }
+		public static float LastSeconds { get; private set; }
+
+		/// <summary>Nothing is in the way of a picture: in a world, alive, no menu, page or cutscene open.</summary>
+		public static bool Clear(Network_Player player)
+		{
+			try
+			{
+				if (!LoadSceneManager.IsGameSceneLoaded || player == null) return false;
+				if ((player.PlayerScript != null && player.PlayerScript.IsDead) || (player.Stats != null && (player.Stats.IsDead || (player.Stats.stat_health != null && player.Stats.stat_health.Value <= 0f)))) return false;
+				return !ModKeys.PauseOpen() && !ModKeys.RaftMenuOpen() && !ModKeys.ModOverlayOpen() && ModCursor.Holders == 0;
+			}
+			catch (Exception) { return false; }
+		}
+
+		/// <summary>Shows a picture; false when it can't be read (or one is on screen already).</summary>
+		public static bool Show(string id)
+		{
+			if (Showing) return false;
+			Texture2D t = ScareZone.TextureOf(id);
+			if (t == null) return true; // (nothing to show, now or later: the area is done)
+			if (instance == null) Create();
+			instance.picture.texture = t;
+			instance.shownFor = 0f;
+			instance.startedAt = Time.realtimeSinceStartup;
+			LastPicture = id;
+			LastSeconds = 0f;
+			instance.gameObject.SetActive(true);
+			instance.Draw();
+			return true;
+		}
+
+		/// <summary>Takes it off the screen now.</summary>
+		public static void Hide()
+		{
+			if (!Showing) return;
+			LastSeconds = Time.realtimeSinceStartup - instance.startedAt;
+			instance.gameObject.SetActive(false);
+		}
+
+		static void Create()
+		{
+			Canvas canvas = UIKit.CreateCanvas("CustomIslands_Scare", SortingOrder);
+			// (it never takes a click: no raycaster, and nothing in it is a target)
+			GraphicRaycaster caster = canvas.GetComponent<GraphicRaycaster>();
+			if (caster != null) { caster.enabled = false; Destroy(caster); }
+			canvas.gameObject.SetActive(false);
+			instance = canvas.gameObject.AddComponent<ScareScreen>();
+			instance.group = canvas.gameObject.AddComponent<CanvasGroup>();
+			instance.group.interactable = instance.group.blocksRaycasts = false;
+			Image black = UIKit.Rect("Black", canvas.transform).gameObject.AddComponent<Image>();
+			black.color = Color.black;
+			black.raycastTarget = false;
+			UIKit.Stretch(black.rectTransform);
+			RectTransform r = UIKit.Rect("Picture", canvas.transform);
+			r.anchorMin = r.anchorMax = r.pivot = new Vector2(0.5f, 0.5f);
+			r.anchoredPosition = Vector2.zero;
+			instance.picture = r.gameObject.AddComponent<RawImage>();
+			instance.picture.raycastTarget = false;
+		}
+
+		void Update()
+		{
+			Network_Player player = null;
+			try { player = RAPI.GetLocalPlayer(); } catch { }
+			// (a hitch counts as a tenth of a second at most, or the picture was gone before it was seen; never over 3 s)
+			shownFor += Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+			if (shownFor >= Seconds || Time.realtimeSinceStartup - startedAt > LongestSeconds || !Clear(player)) { Hide(); return; }
+			Draw();
+		}
+
+		/// <summary>Fitted to the screen's height, its edges are black: a wide screen has black at the sides, a narrow one cuts
+		/// only that black off. It comes a little nearer while it is there.</summary>
+		void Draw()
+		{
+			group.alpha = Mathf.Clamp01(shownFor <= 0f ? 0.5f : shownFor / RiseSeconds) * Mathf.Clamp01((Seconds - shownFor) / FallSeconds);
+			float height = ((RectTransform)transform).rect.height, nearer = 1f + 0.14f * (1f - Mathf.Pow(1f - shownFor / Seconds, 3f));
+			Texture t = picture.texture;
+			picture.rectTransform.sizeDelta = new Vector2(height * t.width / t.height, height) * nearer;
+		}
+	}
+}

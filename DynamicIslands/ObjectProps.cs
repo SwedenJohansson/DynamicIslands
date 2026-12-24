@@ -98,7 +98,8 @@ namespace DynamicIslands.Editor
 				props[NoteText] = "";
 			}
 			if (ContentCatalog.IsLootObject(name)) props[LootItems] = name == ContentCatalog.WildHive ? ContentCatalog.PresetLoot(new[] { ContentCatalog.WildHiveLoot }) : ContentCatalog.DefaultLoot();
-			if (ContentCatalog.IsZone(name)) props[ZoneId] = ContentCatalog.NewZoneId();
+			if (name == ContentCatalog.ScareZoneName) props[ScareZone.PictureProp] = ScareZone.Pictures[0].Key;
+			else if (ContentCatalog.IsZone(name)) props[ZoneId] = ContentCatalog.NewZoneId();
 			// Raft's machete vines (the user, 2026-10-05: Raft's quest items put to work): cut with the player's own machete,
 			// which they keep for the next vines (a "has" check, not "take")
 			if (QuestItemPickups.IsModel(name)) QuestItemPickups.Defaults(name, props);

@@ -152,6 +152,7 @@ namespace DynamicIslands.Editor
 		public void Save(string path)
 		{
 			Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path)));
+			ScareZone.BeforeSave(this);
 			string tmp = path + ".tmp";
 			using (var file = File.Create(tmp))
 			{
@@ -192,7 +193,7 @@ namespace DynamicIslands.Editor
 					w.Write(Objects.Count);
 					foreach (IslandObject o in Objects)
 					{
-						w.Write(o.Name ?? "");
+						w.Write(ScareZone.NameInFile(o.Name) ?? "");
 						WriteVector(w, o.Position);
 						WriteVector(w, o.EulerRotation);
 						WriteVector(w, o.Scale);
@@ -345,6 +346,7 @@ namespace DynamicIslands.Editor
 						island.ReadMix();
 						SeaGrass.Read(island);
 					}
+					ScareZone.AfterRead(island);
 					StableIds.ReadTail(island);
 					StoryItems.FixRenamedCageKeys(island);
 					return island;

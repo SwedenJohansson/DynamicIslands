@@ -31,7 +31,7 @@ namespace DynamicIslands.Editor
 				uint h = 2166136261;
 				foreach (IslandObject o in f.Objects)
 				{
-					foreach (char c in o.Name ?? "") { h ^= c; h *= 16777619; }
+					foreach (char c in ScareZone.NameInFile(o.Name) ?? "") { h ^= c; h *= 16777619; }
 					h ^= 10; h *= 16777619;
 				}
 				return (int)h;
