@@ -19,7 +19,7 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   All of them, the earlier ones and the upgrade research table too, now have new parts built onto them, so you can tell
   them by their shape. Their icons have two small arrowheads in the corner.
 - **The World settings show in the world** (players): what a setting changes now has a look of its own.
-  - **Monster difficulty:** on **Fierce** the animals that fight you have scars, on **Savage** bone spikes and tusks, on
+  - **Monster difficulty:** on **Fierce** the animals that fight you have scars, on **Savage** bone spikes, on
     **Nightmare** armour of bone with embers under it and lit eyes. Sharks, warthogs, pigs, bears, hyenas, rats,
     screechers, puffer fish, angler fish and roaches. With **Night is dangerous** on, their eyes glow after dark.
   - **Rogue shark:** harpoons, barnacles and old scars; the **giant** one drags anchor chains and a ship's broken mast.

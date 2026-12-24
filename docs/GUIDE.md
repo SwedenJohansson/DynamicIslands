@@ -3711,7 +3711,7 @@ In Peaceful monsters leave you alone (only Raft's Varuna Point and Utopia bosses
 |---|---|
 | Timid, Normal | As Raft has them |
 | Fierce | Claw scars; the shark has a broken-off spear in its back |
-| Savage | Scars, a row of bone spikes along the back, longer tusks |
+| Savage | Scars, a row of bone spikes along the back; pigs grow tusks |
 | Nightmare | Overlapping plates of bone armour with embers glowing under them, and lit red eyes |
 
 It holds for sharks, warthogs, pigs, bears and polar bears, hyenas, rats, screechers, puffer fish, angler fish and roaches.

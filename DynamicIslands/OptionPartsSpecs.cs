@@ -134,10 +134,7 @@ namespace DynamicIslands.Editor
 				"horn 0,-.019,0 .041,.243,-26 n=8 m=#e8dcbc/black;ring 0,.002,0 .042,.011 n=10 m=#e0a49c/leather;bone Core;at 0,.12,-1.807;turn -46.4,-180,180;" +
 				"horn 0,-.018,0 .039,.231,-26 n=8 m=#e8dcbc/black;ring 0,.002,0 .04,.01 n=10 m=#e0a49c/leather;at 0,-.18,-1.773;turn -66.8,180,-180;" +
 				"horn 0,-.017,0 .035,.207,-26 n=8 m=#e8dcbc/black;ring 0,.002,0 .036,.009 n=10 m=#e0a49c/leather;bone Hip;at 0,-.46,-1.786;turn -68.3,-180,-180;" +
-				"horn 0,-.015,0 .031,.182,-26 n=8 m=#e8dcbc/black;ring 0,.002,0 .032,.008 n=10 m=#e0a49c/leather;bone Nose;at .17,1.55,-1.22;turn -42.8,-59.7,0;" +
-				"horn 0,-.034,0 .044,.289,38 n=8 m=#e8dcbc/black;at -.17,1.55,-1.22;turn -42.8,59.7,0;horn 0,-.034,0 .044,.289,38 n=8 m=#e8dcbc/black;at .13,1.72,-1.2;" +
-				"turn -37.3,-35,0;horn 0,-.022,0 .029,.187,38 n=8 m=#e8dcbc/black;at -.13,1.72,-1.2;turn -37.3,35,0;horn 0,-.022,0 .029,.187,38 n=8 m=#e8dcbc/black;" +
-				"at 0,0,0;turn 0,0,0;bone -" },
+				"horn 0,-.015,0 .031,.182,-26 n=8 m=#e8dcbc/black;ring 0,.002,0 .032,.008 n=10 m=#e0a49c/leather;at 0,0,0;turn 0,0,0;bone -" },
 			{ "Boar4",
 				"bone Head;at 0,1,-2.024;turn -77.7,-0,0;ball 0,.005,0 .234,.054,.225 n=11 m=#6e6254/black;ball 0,.039,-.027 .04,.033,.18 n=7 m=#e8dcbc/black;" +
 				"horn 0,.038,-.124 .042,.164,-30 n=7 r=-46,0,0 m=#e8dcbc/black;ball 0,-.013,-.011 .248,.032,.239 n=11 m=#ff4a1a/glow;at 0,.72,-2.057;turn -84.7,0,0;" +
@@ -178,10 +175,7 @@ namespace DynamicIslands.Editor
 				"ball 0,.003,0 .108,.032,.207 n=11 m=#6e6254/black;ball 0,.023,-.025 .018,.02,.166 n=7 m=#e8dcbc/black;" +
 				"horn 0,.022,-.114 .019,.108,-30 n=7 r=-46,0,0 m=#e8dcbc/black;bone BackLeg1_L;at -.345,-.2,-1.286;turn -85.5,92,0;" +
 				"ball 0,.003,0 .108,.032,.207 n=11 m=#6e6254/black;ball 0,.023,-.025 .018,.02,.166 n=7 m=#e8dcbc/black;" +
-				"horn 0,.022,-.114 .019,.108,-30 n=7 r=-46,0,0 m=#e8dcbc/black;bone Nose;at .17,1.55,-1.22;turn -42.8,-59.7,0;" +
-				"horn 0,-.034,0 .044,.425,38 n=8 m=#e8dcbc/black;at -.17,1.55,-1.22;turn -42.8,59.7,0;horn 0,-.034,0 .044,.425,38 n=8 m=#e8dcbc/black;at .13,1.72,-1.2;" +
-				"turn -37.3,-35,0;horn 0,-.022,0 .029,.275,38 n=8 m=#e8dcbc/black;at -.13,1.72,-1.2;turn -37.3,35,0;horn 0,-.022,0 .029,.275,38 n=8 m=#e8dcbc/black;" +
-				"at 0,0,0;turn 0,0,0;bone Head;" +
+				"horn 0,.022,-.114 .019,.108,-30 n=7 r=-46,0,0 m=#e8dcbc/black;at 0,0,0;turn 0,0,0;bone Head;" +
 				"pipe .013 0,1.502,-1.633 .028,1.446,-1.701 .056,1.39,-1.798 .084,1.333,-1.875 .113,1.277,-1.911 .141,1.221,-1.931 n=5 m=#e0a49c/leather;" +
 				"at .177,1.3,-1.766;turn -73.3,-90,-0;ball 0,-.015,0 .042,.031,.042 n=12 m=#ff2a12/glow;ball 0,.012,0 .008,.008,.026 n=7 m=black;at -.177,1.3,-1.766;" +
 				"turn -73.3,90,0;ball 0,-.015,0 .042,.031,.042 n=12 m=#ff2a12/glow;ball 0,.012,0 .008,.008,.026 n=7 m=black;at 0,0,0;turn 0,0,0;bone -" },
