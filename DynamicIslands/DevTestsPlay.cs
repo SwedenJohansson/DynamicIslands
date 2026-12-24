@@ -650,6 +650,8 @@ namespace DynamicIslands
 						foreach (Collider c in lad) lb.Encapsulate(c.bounds);
 						Vector3 lf = LadderRoot(lad[0]).forward; lf.y = 0f; lf.Normalize();
 						if (reachMask == 0) reachMask = ~0;
+						// (12-24: a camera flight holds the player - Opening Move's board, 23 s as the ladder appears: waited out)
+						for (float w = 0f; w < 60f && me.PersonController != null && !me.PersonController.enabled; w += 0.5f) { hbProg++; yield return new WaitForSeconds(0.5f); }
 						bool gotUp = false; string how = "";
 						ReachInputOn(1);
 						try { yield return LadderClimbOne(me, playEntry, lb, lf, playOffset, (o, w) => { gotUp = o; how = w; }); }
@@ -869,6 +871,14 @@ namespace DynamicIslands
 						string label = Rest(line, 1).Trim();
 						yield return ScWaitAnimals(playEntry, label, 1, 15f);
 						List<AI_NetworkBehaviour> animals = ScAnimals(playEntry, label);
+						if (animals.Count == 0)
+						{
+							// (12-24, none found - The Deep Count's angler fish on player 2's game: where every one of the kind is, hidden ones too)
+							var kinds = new HashSet<AI_NetworkBehaviourType>(playEntry.Root.GetComponentsInChildren<CreatureSpawnPoint>(true).Where(p => p.Kind != null && label.StartsWith(p.Kind.Label, StringComparison.OrdinalIgnoreCase)).Select(p => p.Kind.Type));
+							foreach (AI_NetworkBehaviour a in Resources.FindObjectsOfTypeAll<AI_NetworkBehaviour>().Where(a => a != null && a.gameObject.scene.IsValid() && kinds.Contains(a.behaviourType)).Take(12))
+								Log("  a " + a.behaviourType + " #" + a.ObjectIndex + " at " + (a.transform.position - playEntry.Position).ToString("F0") + " from the island, " + (a.gameObject.activeInHierarchy ? "active" : "NOT active") + (a.networkEntity == null ? ", no entity" : a.networkEntity.IsDead ? ", dead" : ", alive " + a.networkEntity.stat_health.Value.ToString("0")));
+							if (guest) { Log("HOSTDO CICreatures " + playEntry.HostName); yield return new WaitForSeconds(5f); }
+						}
 						Check(ref ok, animals.Count > 0, "animals '" + label + "' to defeat (" + animals.Count + ")");
 						// (then back where the player stood: left by the last animal, a later 'reach' step was done before the play
 						// walked there)
@@ -888,7 +898,7 @@ namespace DynamicIslands
 						yield return ScWaitAnimals(playEntry, label, want, 15f);
 						// (only the island's own: animals caught in an earlier run stay in the world, without a spawn spot)
 						var animals = ScAnimals(playEntry, label).OfType<AI_NetworkBehaviour_Domestic>()
-							.Where(an => an.connectedSpawner != null && an.connectedSpawner.transform.IsChildOf(playEntry.Root.transform)).Take(want).ToList();
+							.Where(an => guest || (an.connectedSpawner != null && an.connectedSpawner.transform.IsChildOf(playEntry.Root.transform))).Take(want).ToList();
 						Check(ref ok, animals.Count >= want, "animals '" + label + "' to catch (" + animals.Count + " of " + want + ")");
 						foreach (AI_NetworkBehaviour_Domestic a in animals) yield return ScCarryHome(a, false);
 						owed += 1f;
@@ -948,13 +958,19 @@ namespace DynamicIslands
 						var spots = Taming.Spots(playEntry, who);
 						Check(ref ok, spots.Count > 0, "a spot of '" + who + "' to tame");
 						if (spots.Count == 0) break;
-						for (float w = 0f; w < 20f && !spots.Any(q => q.Value.Spawned.Any(a => a != null)); w += 0.5f) yield return new WaitForSeconds(0.5f);
-						int fed = Taming.Fed, penned = Taming.Penned;
+						// (12-24, mode guest: a spot's own list and the penned count are the host's - player 2 goes by the animals its game shows
+						// near the spot, not those already at the pen, and by the quest's own count)
+						Func<CreatureSpawnPoint, IEnumerable<AI_NetworkBehaviour>> herd = sp => guest
+							? Animals.All.Where(a => a != null && a.behaviourType == sp.Kind.Type && ScFlat(a.transform.position, sp.transform.position) < 60f && ScFlat(a.transform.position, pen) > 5f)
+							: sp.Spawned.Where(a => a != null);
+						Func<int> pennedNow = () => guest ? Taming.Found(playEntry, who) : Taming.Penned;
+						for (float w = 0f; w < 20f && !spots.Any(q => herd(q.Value).Any()); w += 0.5f) yield return new WaitForSeconds(0.5f);
+						int fed = Taming.Fed, penned = pennedNow();
 						AI_NetworkBehaviour beast = null;
 						float t0 = Time.realtimeSinceStartup;
 						while (Taming.Fed == fed && Time.realtimeSinceStartup - t0 < 15f)
 						{
-							var near = spots.SelectMany(q => q.Value.Spawned.Where(a => a != null).Select(a => new KeyValuePair<AI_NetworkBehaviour, string>(a, Taming.FoodOf(q.Key.Props, q.Value.Kind.Type))))
+							var near = spots.SelectMany(q => herd(q.Value).Select(a => new KeyValuePair<AI_NetworkBehaviour, string>(a, Taming.FoodOf(q.Key.Props, q.Value.Kind.Type))))
 								.OrderBy(q => Vector3.Distance(q.Key.transform.position, me.transform.position)).ToList();
 							if (near.Count == 0) break;
 							if (beast == null)
@@ -971,7 +987,7 @@ namespace DynamicIslands
 						Check(ref ok, Taming.Fed > fed, "'" + who + "' eats from the hand (" + Taming.Why + ")");
 						if (Taming.Fed == fed || beast == null) break;
 						int leg = 0, back = 0;
-						for (int i = 0; i < 90 && Taming.Penned == penned; i++)
+						for (int i = 0; i < 90 && pennedNow() == penned; i++)
 						{
 							// (left behind - it stays where it is, still tame: back to it, as a player does, and the way again from there.
 							// Supper for Eight 12-24: the goat had run off in the first steps and the player walked to the pen alone)
@@ -993,8 +1009,8 @@ namespace DynamicIslands
 							yield return new WaitForSeconds(1.2f);
 							for (float w = 0f; w < 6f && beast != null && Vector3.Distance(Flat(beast.transform.position), Flat(me.transform.position)) > 6f; w += 0.25f) yield return new WaitForSeconds(0.25f);
 						}
-						for (float w = 0f; w < 25f && Taming.Penned == penned; w += 0.25f) { KeepAlive(me); yield return new WaitForSeconds(0.25f); }
-						Check(ref ok, Taming.Penned > penned, "'" + who + "' is in its pen (" + (beast == null ? "gone" : Vector3.Distance(Flat(beast.transform.position), Flat(pen)).ToString("F1") + " m from it, at " + beast.transform.position.ToString("F1")) + "; " + Taming.Why + ")");
+						for (float w = 0f; w < 25f && pennedNow() == penned; w += 0.25f) { KeepAlive(me); yield return new WaitForSeconds(0.25f); }
+						Check(ref ok, pennedNow() > penned, "'" + who + "' is in its pen (" + (beast == null ? "gone" : Vector3.Distance(Flat(beast.transform.position), Flat(pen)).ToString("F1") + " m from it, at " + beast.transform.position.ToString("F1")) + "; " + Taming.Why + ")");
 						owed += 1f;
 						break;
 					}
@@ -1372,7 +1388,19 @@ namespace DynamicIslands
 						}
 						else if (me != null && me.Inventory != null && t.Length > 1)
 						{
-							if (verb == "give") me.Inventory.AddItem(t[1], t.Length > 2 ? (int)F(t[2]) : 1);
+							if (verb == "give")
+							{
+								int had = me.Inventory.GetItemCount(t[1]), more = t.Length > 2 ? (int)F(t[2]) : 1;
+								me.Inventory.AddItem(t[1], more);
+								// (12-24: a bag full of the island's loot took nothing, and the step after it failed: a stack out, as a player does)
+								Slot junk = me.Inventory.GetItemCount(t[1]) >= had + more ? null : me.Inventory.allSlots.Where(x => x != null && x.active && x.HasValidItemInstance() && x.itemInstance.UniqueName != t[1] && x.itemInstance.Amount > 1).OrderByDescending(x => x.itemInstance.Amount).FirstOrDefault();
+								if (junk != null)
+								{
+									Log("  the bag is full (" + me.Inventory.allSlots.Count(x => x != null && x.HasValidItemInstance()) + " stacks): " + junk.itemInstance.Amount + " " + junk.itemInstance.UniqueName + " out");
+									junk.SetItem(null);
+									me.Inventory.AddItem(t[1], had + more - me.Inventory.GetItemCount(t[1]));
+								}
+							}
 							else { int had = me.Inventory.GetItemCount(t[1]); if (had > 0) me.Inventory.RemoveItem(t[1], had); }
 							Log("  " + verb + " " + t[1] + ": now " + me.Inventory.GetItemCount(t[1]));
 						}

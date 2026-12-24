@@ -48,7 +48,7 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   not be seen or read, and most cave lamps were half sunk. They are lifted onto the floor when an island loads.
 - **Fixed: Walls standing over their floor** (players): the smelter house of The Sleet Kilns had a 15 cm slit all round.
 - **Fixed: Furniture a hand's breadth over the floor** (players): chests, tables and crates in the radio tower houses of
-  fourteen library islands stood 9 cm over the boards, and plank fences on several islands 10 cm over their decks.
+  sixteen library islands stood 9 cm over the boards, and plank fences on several islands 10 cm over their decks.
 - **Fixed: Notes level with the sand** (players, builders): a note lying on the ground could lie a hair under it, or up to
   30 cm deep in a slope (78 on the library islands). Such notes are laid on the ground's own slope, clear of it, when an
   island loads. No new upload is needed.

@@ -62,7 +62,7 @@ place Zone_Atmosphere ventgas at -6 0 h=14
 
 # --- The vent's cap on the summit: an iron lid with the sample case on it; the reset lever beside it ---------------------
 place RT_Floor - at -4.8 -1.8 h=20.5 sx=0.4 sz=0.267
-place Loot_ChestSmall samplecase at -6 -3 h=20.6 sit yaw=180
+place Loot_ChestSmall samplecase at -6 -3 h=20.52 sit yaw=180
 place UT_JumpPuzzle_LiftMechanism_Lever ventlever at -8.5 -3 h=20.5 sit yaw=90
 place Zone_Trigger vent at -6 -3 h=21.5
 

@@ -137,7 +137,7 @@ place RT_PillarThick cablegs at $cx 36.5 h=5
 place RT_PillarThick cablegs at $cx 39.5 h=5
 next
 place RT_Floor cabplate at 1.95 39.85 h=11 sit sx=0.66 sz=0.44
-place Loot_Chest cablocker at 0.3 38 h=11.15 sit yaw=180
+place Loot_Chest cablocker at 0.3 38 h=11.08 sit yaw=180
 place LandmarkLadder_6m cabladder at 0 35.85 h=5 sit yaw=0
 place Zone_Trigger armtop at -0.8 37.6 h=11.2
 # (its near floor - 5.72 m west, 0.97 m north of where it is put, 1.35 m under its h - on the cab plate, clear of the locker)

@@ -25,6 +25,8 @@ fights and checks the quest. A plan's test plays a world plan's story the same w
 - Mode `guest` (12-24): the second player plays the whole quest; run on player 2 after `CIPlayGuest bring <island>` on the
   host. `hour` steps log `HOSTDO CITime <h>` for the runner to send to the host. `CIPlayGuest state <island>` prints one
   `GUEST` line per player to compare; `CIPlayGuest end` takes the island away (`DevTestsPlayGuest.cs`).
+  Steps that use the host's animal lists (`kill`, `catch`, `tame`) go by the animals player 2's game shows; `give` makes
+  room in a full bag; `climbup` waits for a camera flight to end.
 - A flying island (`island` line, elevation over 3 m) is checked from below on arrival (`DevTests.FlyingOpenFromBelow`:
   the underside meets the ground at every coast point; rays from below into the rock pass the underside). `CIFlyTest`
   and `CIDeepWorld` (the flying generated `cideep`) run the same check.
