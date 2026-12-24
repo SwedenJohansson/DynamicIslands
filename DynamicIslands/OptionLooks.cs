@@ -29,7 +29,7 @@ namespace DynamicIslands.Editor
 			if (!LoadSceneManager.IsGameSceneLoaded) return;
 			float t = Time.unscaledTime;
 			if (t >= nextAnimals) { nextAnimals = t + 1f; Animals(); }
-			if (t >= nextRaft) { nextRaft = t + 2f; Storages(); Floors(); }
+			if (t >= nextRaft) { nextRaft = t + 2f; Storages(); Floors(); Wrecks(); }
 		}
 
 		/// <summary>Looks at everything again at once (tests, an option changed).</summary>
@@ -101,6 +101,45 @@ namespace DynamicIslands.Editor
 		{
 			SkinnedMeshRenderer r = WorldRandomizer.BodyOf(ai).OfType<SkinnedMeshRenderer>().FirstOrDefault(x => x != null && x.sharedMesh != null);
 			return r == null ? null : r.transform.parent != null ? r.transform.parent.gameObject : r.gameObject;
+		}
+
+		#endregion
+
+		#region Ghost ships, ghost rafts, traders
+
+		const string WreckName = "DI_WreckParts";
+
+		/// <summary>The islands that are rafts and ships of these options get their own parts, once. Every machine builds them
+		/// from the same file, so nothing is sent; they hang on the island and sink or go with it.</summary>
+		static void Wrecks()
+		{
+			foreach (IslandWorldState.Entry e in IslandWorldState.Islands)
+				if (e != null && e.Root != null && e.HostName != null && e.HostName.StartsWith(CustomIslandSpawner.GeneratedPrefix, StringComparison.OrdinalIgnoreCase)) Wreck(e.Root, e.HostName);
+		}
+
+		internal static int Wreck(GameObject root, string name)
+		{
+			bool ship = name.IndexOf("-" + GhostShip.TypeName + "-", StringComparison.OrdinalIgnoreCase) >= 0, raft = name.IndexOf("-" + GhostRafts.TypeName + "-", StringComparison.OrdinalIgnoreCase) >= 0,
+				trader = name.IndexOf("-" + TraderRaft.TypeName + "-", StringComparison.OrdinalIgnoreCase) >= 0;
+			if (!ship && !raft && !trader || root.transform.Find(WreckName) != null) return 0;
+			// (all is measured from one thing on the deck: the ship's flag, the ghost raft's first barrel, the trader's stalls)
+			string from = ship ? "BoatLandmark_Flag" : raft ? "Loot_Barrel" : TradeStand.StallObject;
+			List<Transform> at = root.GetComponentsInChildren<Transform>(true).Where(t => t.name.StartsWith(from, StringComparison.Ordinal) && (t.parent == null || !t.parent.name.StartsWith(from, StringComparison.Ordinal))).ToList();
+			if (at.Count == 0) return 0;
+			var all = new GameObject(WreckName);
+			all.transform.SetParent(root.transform, false);
+			int n = Hang(all.transform, at[0].position, ship ? "GhostShip" : raft ? "GhostRaft" : "TraderRaft");
+			if (trader) for (int i = 0; i < at.Count; i++) n += Hang(all.transform, at[i].position, "TraderStall" + i % 4);
+			Log(name + ": " + n + " own parts");
+			return n;
+		}
+
+		static int Hang(Transform on, Vector3 place, string key)
+		{
+			var go = new GameObject(key);
+			go.transform.SetParent(on, false);
+			go.transform.position = place;
+			return OptionParts.Set(go, key);
 		}
 
 		#endregion

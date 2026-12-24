@@ -153,6 +153,7 @@ namespace DynamicIslands
 			Vector3? raft = CustomIslandSpawner.RaftPosition;
 			if (model == null || !raft.HasValue) { Fail("option shots: no " + what + " to copy"); yield break; }
 			int shots = 0;
+			SetHour(num("hour", 12f));
 			foreach (string key in words.Skip(1))
 			{
 				var holder = new GameObject("CITEST_OptionShot");
@@ -166,7 +167,8 @@ namespace DynamicIslands
 				holder.transform.position = raft.Value + Vector3.up * 14f;
 				copy.transform.localPosition = Vector3.zero;
 				copy.transform.localRotation = Quaternion.identity;
-				OptionParts.Set(copy, key == "-" ? null : key, OptionLooks.ColourOf(76561198000000001UL));
+				if (key.StartsWith("Barrel")) OptionParts.SetFitted(copy, key);
+				else OptionParts.Set(copy, key == "-" ? null : key, OptionLooks.ColourOf(76561198000000001UL));
 				holder.SetActive(true);
 				yield return null;
 				yield return null;
@@ -188,6 +190,68 @@ namespace DynamicIslands
 				yield return null;
 			}
 			Log("PASS: option shots (" + shots + ")");
+		}
+
+		[ConsoleCommand(name: "CIOptionWrecks", docs: "Dev, world (host, 'CI ...'): a ghost ship, a ghost raft and a trader's raft beside the raft wear their own 3D parts, once, standing on their decks; an ordinary generated island gets none. Pictures shot_ol_wreck_<type>_<side>.png at the world's hour (the ghost ship: as at night). Takes them away again. CIOptionWrecks [ghostship|ghostraft|traderraft] = only that one.")]
+		public static void OptionWrecksCommand(string[] args) { StartTest(OptionWrecksRoutine(args ?? new string[0])); }
+
+		static IEnumerator OptionWrecksRoutine(string[] args)
+		{
+			bool ok = true;
+			Network_Player me = RAPI.GetLocalPlayer();
+			Vector3? raft = CustomIslandSpawner.RaftPosition;
+			if (!Raft_Network.IsHost || me == null || !raft.HasValue || !(SaveAndLoad.CurrentGameFileName ?? "").StartsWith("CI ")) { Fail("CIOptionWrecks: the host, in a test world 'CI ...'"); yield break; }
+			var plain = new GameObject("CITEST_Plain");
+			Check(ref ok, OptionLooks.Wreck(plain, "gen-tropical-5") == 0 && plain.transform.childCount == 0, "an ordinary generated island gets no parts");
+			UnityEngine.Object.Destroy(plain);
+			bool? nightBefore = GhostShip.TestNight;
+			var types = new[] { GhostShip.TypeName, GhostRafts.TypeName, TraderRaft.TypeName }.Where(t => args.Length == 0 || args.Contains(t)).ToArray();
+			for (int i = 0; i < types.Length; i++)
+			{
+				string type = types[i];
+				bool ship = type == GhostShip.TypeName;
+				if (ship) GhostShip.TestNight = true;
+				SetHour(ship ? 22.5f : 12f);
+				MapType mt = MapTypes.Get(type);
+				float el;
+				IslandGenSettings s = MapTypes.Roll(mt, new System.Random(41 + i), out el);
+				string name = CustomIslandSpawner.FreeName(ship ? GhostShip.NamePrefix + s.Seed : CustomIslandSpawner.GeneratedPrefix + type + "-" + s.Seed);
+				Vector3 place = raft.Value + Quaternion.Euler(0f, 120f * i, 0f) * new Vector3(0f, 0f, 90f);
+				place.y = 0f;
+				IslandWorldState.Entry e = IslandWorldState.Add(name, place, null, false);
+				e.Loading = true;
+				DynamicIslands.instance.StartCoroutine(CustomIslandSpawner.GenerateAndSpawn(() => MapTypes.Create(mt, s, el, name), name, e));
+				for (float t = 0f; t < 40f && (e.Root == null || e.Loading); t += 0.5f) { yield return new WaitForSeconds(0.5f); KeepAlive(me); }
+				if (e.Root == null) { Check(ref ok, false, type + " came"); continue; }
+				yield return new WaitForSeconds(2.5f);
+				OptionLooks.Now();
+				yield return null;
+				List<Renderer> own = e.Root.GetComponentsInChildren<Renderer>().Where(r => UpgradeParts.IsPart(r)).ToList();
+				Check(ref ok, own.Count > 0, type + ": its own parts (" + own.Count + ")");
+				Check(ref ok, OptionLooks.Wreck(e.Root, name) == 0, type + ": only once");
+				if (own.Count > 0)
+				{
+					Bounds b = own[0].bounds;
+					foreach (Renderer r in own) b.Encapsulate(r.bounds);
+					Renderer[] floor = e.Root.GetComponentsInChildren<Renderer>().Where(r => !UpgradeParts.IsPart(r) && r.GetComponentsInParent<Transform>(true).Any(x => x.name.StartsWith("Block_Foundation"))).ToArray();
+					Bounds d = floor.Length > 0 ? floor[0].bounds : b;
+					foreach (Renderer r in floor) d.Encapsulate(r.bounds);
+					Log("  " + type + ": deck " + d.min.ToString("F2") + " to " + d.max.ToString("F2") + ", parts " + b.min.ToString("F2") + " to " + b.max.ToString("F2"));
+					Vector3 off = b.center - d.center;
+					Check(ref ok, Mathf.Abs(off.x) < 4f && Mathf.Abs(off.z) < 4f && b.min.y < d.max.y + 0.1f, type + ": the parts stand on its deck");
+					// (away from the raft, so nothing of it stands in the way)
+					Vector3 mid = new Vector3(d.center.x, d.max.y + 1.5f, d.center.z);
+					float far = Mathf.Max(d.size.x, d.size.z) * 0.85f + 5f;
+					foreach (int yaw in new[] { 35, 150, 215, 325 })
+						yield return CameraShot(mid + Quaternion.Euler(0f, yaw, 0f) * Vector3.forward * far + Vector3.up * (yaw == 215 ? 6f : 2.2f), mid, "ol_wreck_" + type + "_" + yaw);
+				}
+				GhostShip.Remove(e, "the test's end");
+				yield return new WaitForSeconds(1f);
+				Check(ref ok, IslandWorldState.Islands.All(x => x.HostName != name), type + ": gone again");
+			}
+			GhostShip.TestNight = nightBefore;
+			SetHour(12f);
+			if (ok) Log("PASS: option wrecks"); else Fail("option wrecks");
 		}
 	}
 }

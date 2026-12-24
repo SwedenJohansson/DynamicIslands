@@ -262,7 +262,8 @@ namespace DynamicIslands.Editor
 			bool any = false;
 			foreach (Renderer r in root.GetComponentsInChildren<Renderer>(true))
 			{
-				if (r == null || r is ParticleSystemRenderer || r.bounds.size.magnitude > 60f) continue;
+				// (its own parts, OptionLooks, have their colours already)
+				if (r == null || r is ParticleSystemRenderer || r.bounds.size.magnitude > 60f || UpgradeParts.IsPart(r)) continue;
 				if (!any) { bounds = r.bounds; any = true; } else bounds.Encapsulate(r.bounds);
 				foreach (Material m in r.materials)
 					if (m != null && m.HasProperty("_EmissionColor")) { m.EnableKeyword("_EMISSION"); m.SetColor("_EmissionColor", Glow * 0.18f); }

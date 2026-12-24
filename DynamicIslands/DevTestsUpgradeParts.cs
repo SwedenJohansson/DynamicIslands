@@ -222,8 +222,8 @@ namespace DynamicIslands
 			return name;
 		}
 
-		/// <summary>A graphics buffer's bytes. In one go, a model that doesn't bend came back as zeros over 16 KB: then piece by
-		/// piece, and then the other way Unity has.</summary>
+		/// <summary>A graphics buffer's bytes. In one go, a model that doesn't bend came back as zeros over 16 KB: piece by piece and
+		/// Unity's other way are tried then, but so far neither has given such a model (such shapes are measured from photos).</summary>
 		static byte[] UpFetch(GraphicsBuffer b)
 		{
 			var d = new byte[b.stride * b.count];
