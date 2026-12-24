@@ -49,9 +49,11 @@ namespace DynamicIslands.Editor
 		{
 			switch (type)
 			{
-				case AI_NetworkBehaviourType.Rat_Tangaroa: return "RatTangaroa";
+				// (the same bodies in another fur)
+				case AI_NetworkBehaviourType.Rat_Tangaroa: return "Rat";
 				case AI_NetworkBehaviourType.StoneBird_Caravan: return "StoneBird";
-				case AI_NetworkBehaviourType.MamaBear: return "Bear";
+				case AI_NetworkBehaviourType.MamaBear:
+				case AI_NetworkBehaviourType.PolarBear: return "Bear";
 				default: return type.ToString();
 			}
 		}

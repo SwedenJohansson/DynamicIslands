@@ -3705,6 +3705,17 @@ screechers, puffer fish, rats, hyenas, bees, angler fish and the bosses. Left as
 fish damage, and everything about Bruce and your raft (his bites on it, how often he comes, how soon he comes back).
 In Peaceful monsters leave you alone (only Raft's Varuna Point and Utopia bosses still fight), and in Creative nothing can hurt you, so there mostly their health changes.
 
+**You can see how dangerous they are:** from Fierce on the animals change their looks, the same for every player.
+
+| Level | What they look like |
+|---|---|
+| Timid, Normal | As Raft has them |
+| Fierce | Claw scars; the shark has a broken-off spear in its back |
+| Savage | Scars, a row of bone spikes along the back, longer tusks |
+| Nightmare | Overlapping plates of bone armour with embers glowing under them, and lit red eyes |
+
+It holds for sharks, warthogs, pigs, bears and polar bears, hyenas, rats, screechers, puffer fish, angler fish and roaches.
+
 #### Build cost
 
 Everything in the **build menu** (the hammer's foundations, floors, walls, roofs, stairs...) costs **0-100 % more**,
@@ -3838,12 +3849,14 @@ world, then about one every 3 km. Three sizes:
 | Large | about 1 in 10 | A wide raft with huts, pillars and a lookout, a hoard chest and barrels, guarded by rats on the deck and screechers circling above |
 
 You can walk on their decks (they float like a real raft, the deck just above the water) and loot what is on them.
+You know one by its leaning pole with a ragged dark flag, a gull's skull on top and a cage light that still burns.
 Every player sees the same ghost raft: the host brings it, as an island of the map type `ghostraft`.
 
 #### Private storages
 
 A storage opens only for the player who built it. Looking at someone else's shows whose it is instead of "Open", and
-**E** does nothing; the hammer doesn't take it down either. Storages built while the option was off (or before this version of the mod) have no builder and
+**E** does nothing; the hammer doesn't take it down either. A private storage has a **padlock** on it with a tag in its
+builder's colour (one of eight, the same on every screen). Storages built while the option was off (or before this version of the mod) have no builder and
 open for everyone. The host keeps who built which with the world, so it stays after saving, loading and joining again.
 The **host** may open the storage of a builder who isn't in the game (one who left and doesn't come back), so
 nothing stays locked for good; other players still can't.
@@ -3859,7 +3872,8 @@ random island.
 #### Iron raft
 
 The raft's blocks take **half damage** from shark bites, so there is less to repair. Taking pieces down with the
-hammer or the axe works exactly as before, and shark bait is eaten as fast as ever.
+hammer or the axe works exactly as before, and shark bait is eaten as fast as ever. The raft's outer edge wears
+**riveted iron plates**; build on and the iron moves to the new edge.
 
 #### Shared EXP
 
@@ -3873,7 +3887,8 @@ monster is worth.
 After dark the sea and the islands turn harsher: monsters have **x1.3** health and damage (on top of the world's
 monster difficulty) and the shark comes for the raft more often (it looks for a block to bite in 0.6 of the usual
 time). By day both are calmer: monsters x0.85, the shark less often (x1.25 the time). Day and night are Raft's own sky's.
-How many monsters live at each spot stays as the island's builder made it.
+How many monsters live at each spot stays as the island's builder made it. After dark their **eyes glow yellow**, so you
+can see one coming.
 
 #### Daily quest
 
@@ -3892,6 +3907,8 @@ Now and then (on about one day in eight, never before day 3) a **second shark** 
 **rust-red**, and it doesn't leave on its own: it stays until it is killed. Once it is, no other comes for **5-8 days**.
 About one rogue in five is a **giant**: twice Bruce's size, with three times his health and bites half again as hard on
 players (its bites on the raft are a normal shark's). Its banner says "A giant rogue shark".
+You can tell it from far off: the rogue has old harpoons in its back, barnacles and long scars; the **giant** also drags
+rusty anchor chains and the broken mast of a ship it sank, and its eyes glow.
 A banner says when it comes and when it dies. While it lives, the usual shark still comes back when killed; the rogue's
 body brings no new shark. It is saved with the world, keeps its colour after a load, and every player sees the same one.
 Switching the option off in a world sends a living rogue away for every player (no body, no loot; if it was the only
@@ -3903,7 +3920,8 @@ shark, a plain one comes). `RogueShark` shows where it is; the host's
 Now and then a barrel drifting in the sea is **silver** (about 1 in 40) or **golden** (about 1 in 150). Pick it up by
 hand or with the hook: besides Raft's usual barrel loot, a silver one holds **3-6 nails, 1-2 rope and 1-2 scrap**; a
 golden one **6-10 nails, 2-4 rope and 2-3 scrap**, and one in three also a battery or bolts. A banner says what was
-inside. Every player sees the same barrels shine; the extra goes to whoever picks it up. Switching the option off makes
+inside. A golden barrel has brass hoops, rubies and a jewelled lid, a silver one steel hoops and blue stones. Every
+player sees the same barrels shine; the extra goes to whoever picks it up. Switching the option off makes
 new barrels plain again.
 
 #### Storm days
@@ -3941,7 +3959,8 @@ broken and how many foundations are on the edge.
 #### Trader raft
 
 Very rarely - about once in 7 km of sailing, never in the first 3 km - a **trader's raft** comes up ahead: a small
-raft with the trader's hut, a lantern, a note, and **a stall for each offer** (three or four). Look at a stall:
+raft with the trader's hut under a sign with a pair of scales, a tall striped pennant, a lantern, a note, and **a stall
+with a striped awning for each offer** (three or four). Look at a stall:
 **[E] Trade 12 Plank for 1 Watermelon seed (3 left)**. Trading takes the price from your inventory and gives the goods;
 without the price the stall says what you are short of.
 
@@ -4085,8 +4104,8 @@ nothing to catch, nothing it does to you - so it pays to look up now and then.
 - **When:** on about two days in five (about three times in a week of Raft days, never on the first two days), at one
   hour of that day: half of them by day (8:00-18:00), half at night (21:00-3:00). Which days and hours come from the
   world's seed, so a loaded world has the same ones. A day slept through misses its saucer.
-- **What it looks like:** a flat metal disc in a **new colour every time**, with a glass dome on top, a dark underside, a
-  rim band and a ring of rim lights that blink round as it **spins**; it bobs and sways a little as it flies.
+- **What it looks like:** a flat metal disc in a **new colour every time**, with two pilots under a glass dome, a dark
+  underside with engines, a rim band and a ring of rim lights that blink round as it **spins**; it bobs and sways a little as it flies.
 - **At night** it **glows green or purple**: the rim lights take that colour, a soft halo shines around it and a light
   under it lights its underside. By day only the rim lights shine.
 - **Every player sees the same saucer at the same time:** the host picks its colour, glow, path and speed and sends them
@@ -4099,7 +4118,8 @@ On about **one night in four** the sea around the raft **glows blue**. Tiny ligh
 under them, thicker close to the raft, in deep blue, cyan and now and then nearly white; soft blue patches light the
 water here and there, and a blue light low over the water lights the raft from below. Swim, and the water **sparks**
 around you. Raft's **fish shine** and leave a few sparks behind them; a cast bobber has a ring of sparks, and when a
-fish takes the bait it **flashes**.
+fish takes the bait it **flashes**. **Glowing jellyfish** in blue, violet and green swim round the raft, most of them right
+under the surface, where each beat of the bell lights the water above it. They do nothing to you.
 
 - **Fish bite faster:** on a glowing night the wait for a bite with a fishing rod is **halved** (on top of the
   titanium rod of Extra upgrades). Otherwise the glow is only there to look at.
@@ -4165,6 +4185,8 @@ swipe: about every seven seconds each one **rears up for a second and slams down
 - **When:** on about **one day in eight from day 8** (never before), at a time in that day (1-10 minutes after the day starts while you
   play); with **Storm seas** on also in about **one storm in four**. Which days and storms, the floor it grabs and the
   floors beside it that go all come from the world's seed. A raft of **8 floors or fewer** is never grabbed. It **never comes near land**: while the raft is within 80 m of an island's shore (Raft's own or a custom one) a due arm waits, checking every half minute, until the raft is in open sea or the day ends.
+- **What it looks like:** thick wet arms with two rows of suckers and claws at the tips, and out in the water **the
+  kraken's head** comes up and watches the raft with two lit eyes. The head only looks; there is nothing to hit there.
 - **Colour:** each kraken arm (the whole sighting) is purple 3 times in 4, else greenish (1 in 8) or bluish (1 in 8); every player's PC shows the same colour.
 - **Every player sees the same arms on the same floor,** and hits from every player count: the host decides when it
   comes, counts the hits and tears the floors with Raft's own block removal, so every raft loses the same floors. A
@@ -4231,7 +4253,8 @@ The host's choice; it can be changed in a running world.
 
 On about **one night in four** a **ghost ship** comes up out of the dark a while after nightfall and drifts past the
 raft, close enough to **swim or sail to**: a wrecked ship of Raft's own pieces - a foundation hull with a pointed bow,
-a stern cabin with a roof, railings, a mast with a flag and a torn sail, an anchor and lanterns - lit by a pale
+a stern cabin with a roof, railings, a flag, a broken mast with torn glowing sails, the bare ribs of its hull, a
+**horned skull at the bow**, an anchor and lanterns - lit by a pale
 **cyan glow** in a thin mist. Climb aboard by the ladders on either side.
 
 - **Its loot is good:** a large chest (the ghost ship's hoard: titanium, explosive goo, circuit boards, a battery,

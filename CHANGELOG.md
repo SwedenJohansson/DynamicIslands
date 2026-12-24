@@ -18,6 +18,18 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Every extra upgrade has 3D parts of its own** (players): until now an upgrade was Raft's model in another colour.
   All of them, the earlier ones and the upgrade research table too, now have new parts built onto them, so you can tell
   them by their shape. Their icons have two small arrowheads in the corner.
+- **The World settings show in the world** (players): what a setting changes now has a look of its own.
+  - **Monster difficulty:** on **Fierce** the animals that fight you have scars, on **Savage** bone spikes and tusks, on
+    **Nightmare** armour of bone with embers under it and lit eyes. Sharks, warthogs, pigs, bears, hyenas, rats,
+    screechers, puffer fish, angler fish and roaches. With **Night is dangerous** on, their eyes glow after dark.
+  - **Rogue shark:** harpoons, barnacles and old scars; the **giant** one drags anchor chains and a ship's broken mast.
+  - **Kraken arm:** real tentacles with suckers and claws, and a head that watches the raft from the water.
+  - **UFO sightings:** a proper saucer with two pilots under a glass dome. **Bioluminescent sea:** glowing jellyfish
+    swim round the raft.
+  - **Ghost ship:** a horned skull at the bow, broken ribs, a mast with torn glowing sails. **Ghost rafts** fly a
+    ragged flag with a light that still burns; the **trader** has a sign, striped awnings and bunting.
+  - **Silver & golden barrels** have hoops and jewels, **Iron raft** puts riveted iron on the raft's outer edge, and
+    **private storages** wear a padlock with a tag in their builder's colour.
 - **Upgrade research table: a clearer menu** (players): what is ready to learn comes first, then what needs the fewest
   items; the order no longer changes each time you open it, and a line beside the slot says how many are learned and
   how many are ready. Point at an upgrade to read which items are still to be researched, what it costs and how much of
