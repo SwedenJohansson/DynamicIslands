@@ -2015,9 +2015,9 @@ clear from -5.3 34.1 to -7.3 6.5 r=0.6 all body only=Tree(?!Log|_Stump)
 # edge trees
 clear at -0.3 30.2 r=1.5 all only=DeadTree3
 # scare pictures: inside the hut door; in the root cellar, just after the knocks
-place Zone_Scare scarehut at 8.8 0 h=2.6
+place Zone_Scare scarehut at 9.8 0.6 h=2.2
 prop scarehut scare.picture=mask
-prop scarehut zone.radius=2
+prop scarehut zone.radius=1.6
 place Zone_Scare scarecellar at -6.5 46.2 h=3.6
 prop scarecellar scare.picture=spirit
 prop scarecellar zone.radius=2.2

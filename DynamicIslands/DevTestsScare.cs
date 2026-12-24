@@ -315,6 +315,34 @@ namespace DynamicIslands
 			if (ok) Log("PASS: scare picture after a reload"); else Fail("scare picture after a reload");
 		}
 
+		[ConsoleCommand(name: "CIScareWatch", docs: "Dev, in a world: from now on every scare picture that comes is logged and pictured (shot_scare_<island>_<picture>.png, and the same place after it: ..._after.png) - before a CIPlay that walks through one. CIScareWatch off: no more")]
+		public static void ScareWatchCommand(string[] args)
+		{
+			ScareZone.Shown -= ScareSeen;
+			bool on = args == null || args.Length == 0 || args[0] != "off";
+			if (on) ScareZone.Shown += ScareSeen;
+			Log("Scare pictures are " + (on ? "watched" : "not watched any more"));
+		}
+
+		static void ScareSeen(ScareZone zone) { DynamicIslands.instance.StartCoroutine(ScareSeenRoutine(zone)); }
+
+		static IEnumerator ScareSeenRoutine(ScareZone zone)
+		{
+			string island = "", place = "";
+			try { island = zone.Key.Split('|')[0]; place = zone.name + " " + zone.transform.localPosition.ToString("F1"); } catch { }
+			string shot = "scare_" + new string(island.Where(char.IsLetterOrDigit).ToArray()) + "_" + zone.Picture;
+			float began = Time.realtimeSinceStartup;
+			Log("scare watch: '" + zone.Picture + "' on '" + island + "' at " + place + ", scream " + (ScareScream.Playing ? ScareScream.LastScream : "none") + ", covers " + (ScareScreen.Covers * 100f).ToString("F0") + " %");
+			yield return new WaitForSecondsRealtime(0.3f);
+			Screenshot(new[] { shot });
+			while (ScareScreen.Showing) yield return null;
+			float picture = ScareScreen.LastSeconds;
+			yield return new WaitForSecondsRealtime(0.2f);
+			Screenshot(new[] { shot + "_after" });
+			while (ScareScream.Playing && Time.realtimeSinceStartup - began < 5f) yield return null;
+			Log("scare watch: the picture was there for " + picture.ToString("F2") + " s, the scream for " + (Time.realtimeSinceStartup - began).ToString("F2") + " s");
+		}
+
 		[ConsoleCommand(name: "CIScareTest", docs: "Dev, editor: the editor's Test with a Scare picture area where the player starts shows it, and shows it again the next time")]
 		public static void ScareTestCommand(string[] args) { StartTest(ScareTestRoutine()); }
 
