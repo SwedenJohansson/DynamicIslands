@@ -134,12 +134,22 @@ namespace DynamicIslands
 			}
 		}
 
+		/// <summary>The loudest channel at a metered point of the sound engine right now, 0..1.</summary>
+		static float ScarePeak(FMOD.DSP at)
+		{
+			FMOD.DSP_METERING_INFO m;
+			if (at.getMeteringInfo(IntPtr.Zero, out m) != FMOD.RESULT.OK || m.peaklevel == null) return 0f;
+			float top = 0f;
+			for (int i = 0; i < m.numchannels && i < m.peaklevel.Length; i++) top = Mathf.Max(top, m.peaklevel[i]);
+			return top;
+		}
+
 		static IEnumerator ScareGone(float max = 4f)
 		{
 			for (float end = Time.realtimeSinceStartup + max; ScareScreen.Showing && Time.realtimeSinceStartup < end;) yield return null;
 		}
 
-		[ConsoleCommand(name: "CIScareWorld", docs: "Dev, in a world (host): an island with five Scare picture areas - each of the four pictures comes on walking in, for a second, once, takes no input, and goes at once for a menu or a death. The island stays for CIScareAgain (after CISave, CIMainMenu, CILoadWorld)")]
+		[ConsoleCommand(name: "CIScareWorld", docs: "Dev, in a world (host): an island with five Scare picture areas - each of the four pictures comes on walking in, for a second over 80 % of the screen with its own scream of two seconds, once, takes no input, follows Raft's volume, and goes at once for a menu or a death. The island stays for CIScareAgain (after CISave, CIMainMenu, CILoadWorld)")]
 		public static void ScareWorldCommand(string[] args) { StartTest(ScareWorldRoutine()); }
 
 		static IEnumerator ScareWorldRoutine()
@@ -173,6 +183,9 @@ namespace DynamicIslands
 				MenuType menu = CanvasHelper.ActiveMenu;
 				yield return ScareWalk(zones[i].transform.position, 5f);
 				Check(ref ok, scareCame == ScareZone.Pictures[i].Key, "scare: walking in shows the " + ScareZone.Pictures[i].Value + " (" + (scareCame ?? "nothing") + ")");
+				string scream = ScareZone.Pictures[i].Key;
+				Check(ref ok, ScareScream.Playing && ScareScream.LastScream == scream && Mathf.Abs(ScareScream.LengthOf(scream) - 2f) < 0.05f, "scare: its own scream comes with it (" + (ScareScream.Playing ? ScareScream.LastScream : "none") + ", " + ScareScream.LengthOf(scream).ToString("F2") + " s)");
+				Check(ref ok, Mathf.Abs(ScareScreen.Covers - 0.8f) < 0.01f, "scare: it covers " + (ScareScreen.Covers * 100f).ToString("F0") + " % of the screen");
 				yield return new WaitForSecondsRealtime(0.2f);
 				bool free = control.Select(c => c != null && c.enabled).SequenceEqual(on) && Cursor.lockState == mouse && CanvasHelper.ActiveMenu == menu;
 				GameObject screen = GameObject.Find("CustomIslands_Scare");
@@ -182,17 +195,62 @@ namespace DynamicIslands
 				yield return ScareGone();
 				Check(ref ok, !ScareScreen.Showing && ScareScreen.LastSeconds > 0.85f && ScareScreen.LastSeconds < 2f, "scare: gone after " + ScareScreen.LastSeconds.ToString("F2") + " s (a screenshot was taken in it)");
 				yield return ScareWalk(zones[i].transform.position, 1.5f);
-				Check(ref ok, scareCame == null, "scare: staying inside, not again");
+				Check(ref ok, scareCame == null && !ScareScream.Playing, "scare: staying inside, not again, and the scream is over");
 				yield return ScareWalk(off, 0.6f);
 				yield return ScareWalk(zones[i].transform.position, 2f);
 				Check(ref ok, scareCame == null, "scare: out and in again, not again");
 				yield return ScareWalk(off, 0.6f);
 			}
 
-			// The time, with nothing else going on
+			// The times, with nothing else going on, and what comes out of the loudspeakers: a scream, but nothing at all while Raft is muted
+			bool muted;
+			FMOD.ChannelGroup everything;
+			FMODUnity.RuntimeManager.GetBus("bus:/").getMute(out muted);
+			FMODUnity.RuntimeManager.CoreSystem.getMasterChannelGroup(out everything);
+			FMOD.DSP own = default(FMOD.DSP), all = default(FMOD.DSP);
+			everything.getDSP(FMOD.CHANNELCONTROL_DSP_INDEX.HEAD, out all);
+			all.setMeteringEnabled(false, true);
 			ScareScreen.Show("mask");
-			yield return ScareGone();
+			float began = Time.realtimeSinceStartup, loudest = 0f, output = 0f;
+			ScareScream.Channel.getDSP(FMOD.CHANNELCONTROL_DSP_INDEX.HEAD, out own);
+			own.setMeteringEnabled(false, true);
+			bool after = false;
+			while (ScareScream.Playing && Time.realtimeSinceStartup - began < 5f)
+			{
+				loudest = Mathf.Max(loudest, ScarePeak(own));
+				output = Mathf.Max(output, ScarePeak(all));
+				after |= !ScareScreen.Showing;
+				yield return null;
+			}
+			float lasted = Time.realtimeSinceStartup - began;
 			Check(ref ok, ScareScreen.LastSeconds > 0.9f && ScareScreen.LastSeconds < 1.25f, "scare: on the screen for " + ScareScreen.LastSeconds.ToString("F2") + " s");
+			Check(ref ok, after && lasted > 1.8f && lasted < 2.3f, "scare: the scream lasts " + lasted.ToString("F2") + " s, on after the picture");
+			Check(ref ok, ScareScream.Volume <= 0f || loudest > 0.02f, "scare: the scream has sound in it (peak " + loudest.ToString("F3") + " at volume " + ScareScream.Volume.ToString("F2") + ")");
+			Check(ref ok, muted ? output < 0.0001f : output > 0f, "scare: " + (muted ? "Raft is muted and nothing comes out" : "it comes out of Raft") + " (peak " + output.ToString("F4") + ")");
+
+			// Raft's own Master slider: at nothing the scream is silent too, and its share is not counted twice
+			FMOD.Studio.VCA master = FMODUnity.RuntimeManager.GetVCA("vca:/master");
+			float masterWas, full, half;
+			master.getVolume(out masterWas);
+			try
+			{
+				master.setVolume(1f);
+				for (int i = 0; i < 5; i++) yield return null;
+				ScareScream.MainGroup().getVolume(out full);
+				master.setVolume(0.5f);
+				for (int i = 0; i < 5; i++) yield return null;
+				ScareScream.MainGroup().getVolume(out half);
+				Log("scare: Raft's main bus at Master 100 % / 50 %: " + full.ToString("F2") + " / " + half.ToString("F2") + ", the scream's own volume at 50 %: " + ScareScream.Volume.ToString("F2"));
+				master.setVolume(0f);
+				for (int i = 0; i < 5; i++) yield return null;
+				ScareScream.Play("demon");
+				float volume;
+				ScareScream.Channel.getVolume(out volume);
+				Check(ref ok, ScareScream.Volume == 0f && volume == 0f, "scare: with Raft's Master slider at nothing the scream is silent");
+				ScareScream.Stop();
+				Check(ref ok, !ScareScream.Playing, "scare: the scream can be stopped");
+			}
+			finally { master.setVolume(masterWas); }
 
 			// Raft's Esc menu takes it off, and an area waits while it is open
 			PauseMenu pause = UnityEngine.Object.FindObjectOfType<PauseMenu>();

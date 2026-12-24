@@ -1866,20 +1866,20 @@ while you are in the zone - for a cave, a mine or a buried room (Old Mine Islet 
 #### Scare pictures
 
 For a horror island: **Scare picture (horror)** in "Zones & triggers" is an invisible area, like a zone. A player who walks
-in sees a picture fill their screen for one second, then it is gone. Select it to choose the **picture** (**Mask**, **Dark
+in sees a dark picture over most of their screen (80 %) for one second and hears a scream of two seconds. Select it to choose the **picture** (**Mask**, **Dark
 spirit**, **Demon** or **Ghost**; the panel shows it small) and its **size** (1 to 50 m, 4 m to begin with).
 
 ![The four scare pictures](images/scare-pictures.jpg)
 *Mask, Dark spirit, Demon and Ghost.*
 
-- **Once for each player.** Only the player who walks in sees it, and each player once per area: not when they come back,
+- **Each picture has its own scream.** It is as loud as the player's own Master and SFX sliders in Raft's settings say.
+- **Once for each player.** Only the player who walks in sees and hears it, and each player once per area: not when they come back,
   and not after the world is loaded again. In multiplayer every player gets their own fright.
 - **It never gets in the way.** Players can walk and look around while it shows. It goes at once when they open a menu or
   die. If they walk in with a menu or a note open, it waits until that is closed, as long as they are still inside.
-- In the editor you only see its red sphere. **Test** shows the picture, and shows it again every time you start Test.
+- In the editor you only see its red sphere. **Test** shows the picture with its scream, and does so again every time you start Test.
 - **Where to put it:** on a way players must walk, in the dark, round a corner. Not on a ladder, a narrow bridge or beside
-  a drop: for that second they can't see where they walk. Two or three on an island are enough. For a sound with it, put a
-  **sound zone** (**Once on entering**) in the same place.
+  a drop: for that second they can't see where they walk. Two or three on an island are enough.
 - In a recipe: `place Zone_Scare fright at 0 10 h=3`, `prop fright scare.picture=ghost` (`mask`, `spirit`, `demon`, `ghost`),
   `prop fright zone.radius=2`.
 - Players with an older version of the mod see nothing there, and get no error.

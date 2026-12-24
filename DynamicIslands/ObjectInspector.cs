@@ -605,7 +605,7 @@ namespace DynamicIslands.Editor
 			RadiusSlider(g, target);
 		}
 
-		/// <summary>The scare picture area: which picture (a small one here - full screen it only shows in a world), and how far it reaches.</summary>
+		/// <summary>The scare picture area: which picture (a small one here, without its scream - large it only shows in a world), and how far it reaches.</summary>
 		static void ScareGroup(EditorGameObject target)
 		{
 			RectTransform g = UIKit.Group(root, "Scare picture");
