@@ -10,6 +10,16 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **Fixed: Ladders in The Long Game that could not be climbed** (players): Raft's ladders are climbed from one side
+  only, and some faced the wrong way or had something hanging in front of them. The crow's nest on The Green Room
+  (a main quest step), all eight floors and the roof of the glass towers on The Tin Moon Fair and The Final Square,
+  and the pool ladder on The Whale Road can be climbed now. The stair handrail in Supper for Eight no longer blocks
+  the way upstairs, and the sugar lumps up to the giant cup on The Green Room are wide enough to stand on.
+- **Fixed: Things that hung in the air in The Long Game** (players): the cook's landing crate on Supper for Eight stood
+  a metre over the jetty. The lanterns of the happy night, the star lamps of the one man band, the stage camera, the
+  crane's slab, two big signs on The Final Square and some smaller pieces had nothing to hold them. They now have
+  posts, cords, boards or brackets. The market stall roof on The Quiet Table leans the right way.
+- **The guide says which side a ladder is climbed from** (builders): see "Leave a way out of every cave".
 - **Fixed: Paintings hung back to front, edge-on or over a window** (players): Raft's paintings do not all face the
   same way, and some were turned round. The captain's portraits on Somewhere to Stay, The Drowned Metropolis and
   Vasagatan Remade and the founder's on Tangaroa Remade showed their back, the Mayor's Wharf office painting stood

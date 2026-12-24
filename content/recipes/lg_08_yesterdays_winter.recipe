@@ -1765,24 +1765,30 @@ push at 0 0 h=0
 call lg_box x=0 y=7.02 z=-26.8 w=0.24 h=0.24 d=0.24 al=hapr
 call lg_box x=1.8 y=7.2 z=-27.282 w=3.727 h=0.05 d=0.05 al=hapcord yaw=15 roll=0
 call lg_box x=3.6 y=7.02 z=-27.765 w=0.24 h=0.24 d=0.24 al=hapy
-call lg_box x=4.918 y=7.2 z=-29.082 w=3.727 h=0.05 d=0.05 al=hapcord yaw=45 roll=0
+call lg_box x=3.6 y=5.6 z=-27.765 w=0.14 h=3.4 d=0.14 al=happole
 call lg_box x=7.2 y=7.02 z=-34 w=0.24 h=0.24 d=0.24 al=hapr
+call lg_box x=7.2 y=5.6 z=-34 w=0.14 h=3.4 d=0.14 al=happole
 call lg_box x=6.718 y=7.2 z=-35.8 w=3.727 h=0.05 d=0.05 al=hapcord yaw=105 roll=0
 call lg_box x=6.235 y=7.02 z=-37.6 w=0.24 h=0.24 d=0.24 al=hapy
+call lg_box x=6.235 y=5.6 z=-37.6 w=0.14 h=3.4 d=0.14 al=happole
 call lg_box x=4.918 y=7.2 z=-38.918 w=3.727 h=0.05 d=0.05 al=hapcord yaw=135 roll=0
 call lg_box x=3.6 y=7.02 z=-40.235 w=0.24 h=0.24 d=0.24 al=hapg
 call lg_box x=1.8 y=7.2 z=-40.718 w=3.727 h=0.05 d=0.05 al=hapcord yaw=165 roll=0
 call lg_box x=0 y=7.02 z=-41.2 w=0.24 h=0.24 d=0.24 al=hapr
+call lg_box x=0 y=5.6 z=-41.2 w=0.14 h=3.4 d=0.14 al=happole
 call lg_box x=-1.8 y=7.2 z=-40.718 w=3.727 h=0.05 d=0.05 al=hapcord yaw=-165 roll=0
 call lg_box x=-3.6 y=7.02 z=-40.235 w=0.24 h=0.24 d=0.24 al=hapy
+call lg_box x=-3.6 y=5.6 z=-40.235 w=0.14 h=3.4 d=0.14 al=happole
 call lg_box x=-4.918 y=7.2 z=-38.918 w=3.727 h=0.05 d=0.05 al=hapcord yaw=-135 roll=0
 call lg_box x=-6.235 y=7.02 z=-37.6 w=0.24 h=0.24 d=0.24 al=hapg
 call lg_box x=-6.718 y=7.2 z=-35.8 w=3.727 h=0.05 d=0.05 al=hapcord yaw=-105 roll=0
 call lg_box x=-7.2 y=7.02 z=-34 w=0.24 h=0.24 d=0.24 al=hapr
+call lg_box x=-7.2 y=5.6 z=-34 w=0.14 h=3.4 d=0.14 al=happole
 call lg_box x=-6.718 y=7.2 z=-32.2 w=3.727 h=0.05 d=0.05 al=hapcord yaw=-75 roll=0
 call lg_box x=-6.235 y=7.02 z=-30.4 w=0.24 h=0.24 d=0.24 al=hapy
 call lg_box x=-4.918 y=7.2 z=-29.082 w=3.727 h=0.05 d=0.05 al=hapcord yaw=-45 roll=0
 call lg_box x=-3.6 y=7.02 z=-27.765 w=0.24 h=0.24 d=0.24 al=hapg
+call lg_box x=-3.6 y=5.6 z=-27.765 w=0.14 h=3.4 d=0.14 al=happole
 call lg_box x=-1.8 y=7.2 z=-27.282 w=3.727 h=0.05 d=0.05 al=hapcord yaw=-15 roll=0
 prop hapr obj.name=happylight
 prop hapr beh.hidden=1
@@ -1796,6 +1802,9 @@ prop hapg col.mode=none
 prop hapcord obj.name=happylight
 prop hapcord beh.hidden=1
 prop hapcord col.mode=none
+prop happole obj.name=happylight
+prop happole beh.hidden=1
+prop happole col.mode=none
 place Story_Light haplamp at -5 -38 y=7.2 yaw=0
 place Story_Light haplamp at 5 -38 y=7.2 yaw=0
 place Story_Light haplamp at -5 -30 y=7.2 yaw=0
@@ -2466,6 +2475,7 @@ call lg_paint al=wall3 c=#c9b48a
 call lg_paint al=walltxt c=#22305e
 call lg_paint al=foot c=#b8c4d2
 call lg_paint al=hapcord c=#30353b
+call lg_paint al=happole c=#6b4a30
 call lg_paint al=tmcloth c=#f4f1e6
 call lg_paint al=tmwood c=#6b4a30
 call lg_paint al=tmbread c=#c98a45
@@ -2561,22 +2571,6 @@ step4 signal|lglaser|1|Turn the two mirrors on the point until the red beam reac
 step4 signal|lgbeacon|1|Set both lenses in the sockets beside the harbour light, then throw the brass switch on the tower
 quest4 done=The light goes round over the water. Somewhere out there, for the first time in nineteen years, a boat knows where the harbour is.
 quest4 reward=CircuitBoard*1;TitaniumIngot*2;TradeToken*2
-# hanging rocks
-clear at -73.4 95.7 r=1.2 all only=^TP_SmallRock03\b
-clear at 92.1 -51.5 r=1.2 all only=^TP_SmallRock03\b
-clear at 35.8 106.3 r=1.2 all only=^TP_SmallRock03\b
-clear at 50.8 -28.3 r=1.2 all only=^TP_BigRock03\b
-clear at -1.2 21.2 r=1.2 all only=^TP_BigRock03\b
-clear at 94.7 -27.7 r=1.2 all only=^TP_BigRock03\b
-clear at -54.1 85.3 r=1.2 all only=^TP_BigRock03\b
-clear at -46.2 -70.8 r=1.2 all only=^TP_BigRock03\b
-clear at -94.2 79.4 r=1.2 all only=^TP_BigRock02\b
-clear at 49.0 45.7 r=1.2 all only=^Pickup_Landmark_Flower_Blue\b
-# zipline paths
-clear from -22.1 -51.7 to 9.1 -52.0 r=0.6 all body only=Tree(?!Log|_Stump)
-clear from 15.3 4.4 to -0.3 -12.9 r=0.6 all body only=Tree(?!Log|_Stump)
-# edge trees
-clear at 22.07 -16.99 r=1.5 all only=TP_PineTreeSnowy
 # --- house piles (houseloot.py) ---
 push at 11 -80 h=4 yaw=0
 place "Pickup_Landmark_Scrap 1_Land" - at 2.0 1.1 y=0.42 drop yaw=200
@@ -2609,4 +2603,20 @@ push at -14 -17 h=4 yaw=0
 place "Pickup_Landmark_Scrap 1_Land" - at 2.5 3.0 y=0.42 drop yaw=174
 pop
 # --- end house piles ---
+# hanging rocks
+clear at -73.4 95.7 r=1.2 all only=^TP_SmallRock03\b
+clear at 92.1 -51.5 r=1.2 all only=^TP_SmallRock03\b
+clear at 35.8 106.3 r=1.2 all only=^TP_SmallRock03\b
+clear at 50.8 -28.3 r=1.2 all only=^TP_BigRock03\b
+clear at -1.2 21.2 r=1.2 all only=^TP_BigRock03\b
+clear at 94.7 -27.7 r=1.2 all only=^TP_BigRock03\b
+clear at -54.1 85.3 r=1.2 all only=^TP_BigRock03\b
+clear at -46.2 -70.8 r=1.2 all only=^TP_BigRock03\b
+clear at -94.2 79.4 r=1.2 all only=^TP_BigRock02\b
+clear at 49.0 45.7 r=1.2 all only=^Pickup_Landmark_Flower_Blue\b
+# zipline paths
+clear from -22.1 -51.7 to 9.1 -52.0 r=0.6 all body only=Tree(?!Log|_Stump)
+clear from 15.3 4.4 to -0.3 -12.9 r=0.6 all body only=Tree(?!Log|_Stump)
+# edge trees
+clear at 22.07 -16.99 r=1.5 all only=TP_PineTreeSnowy
 save Yesterday's Winter

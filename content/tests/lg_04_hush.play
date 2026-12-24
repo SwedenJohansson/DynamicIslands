@@ -36,12 +36,14 @@ read Laid for Six
 walk 12 -8 to 24 -8 to 24 -13
 climb 25.1 -19.8 h=1.2
 climb 25.1 -19.8 h=7
+climbup 25.1 -19.8
 use Tam
 wait 1
 expect step 6
 # Moss: the west walk, the marsh, the ladder under the hung boat
 walk -8 -6 to -33 -6 to -37 -5.5 to -42 -4 to -48 -1 to -54 2.6
 climb -55.4 3.9 h=0.6
+climbup -55.4 3.9
 use Moss
 wait 1
 expect step 7

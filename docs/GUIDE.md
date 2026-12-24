@@ -2009,6 +2009,10 @@ and where, in words anyone can follow:
 - Leave a way out of every cave, shaft and pit (a ladder or a ramp), and nothing a player needs out of reach or inside
   rock. Raft's **Unstuck** (Esc menu) works at once under the sea and after 20 seconds without getting anywhere near a
   custom island, and takes the player back to the raft, so a mistake is not the end of a world.
+- Raft's ladders are climbed from one side only: the side the rungs stand out to (south when the ladder's yaw is 0).
+  Keep about 1 m free on that side for the whole height. A ladder up through a floor needs its opening on that side,
+  or the player's head stops against the floor; turn the ladder 180° if the opening is behind it. Leave a free step
+  on the far side at the top to walk off onto. Climb every ladder once in a world.
 - For a quest that has to be done by killing, put one more of the creature than the step asks for: one can despawn or
   fall into the sea.
 - Show the story as well as telling it: a door that opens, a bridge that lowers, a sound or an effect, with the note

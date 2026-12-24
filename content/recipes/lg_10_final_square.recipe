@@ -2222,13 +2222,13 @@ call lg_box x=2.94 y=2.53 z=1.9 w=0.32 h=3.54 d=0.2 al=c5cur
 call lg_box x=2.66 y=2.62 z=1.84 w=0.32 h=3.36 d=0.2 al=c5cur
 call lg_box x=2.38 y=2.71 z=1.9 w=0.32 h=3.18 d=0.2 al=c5cur
 call lg_box x=0 y=4.75 z=1.85 w=8.2 h=0.7 d=0.4 al=c5gold
-call lg_box x=0 y=1.35 z=3.8 w=2.1 h=1.5 d=1.2 al=c5pot yaw=0
+call lg_box x=0 y=1.25 z=3.8 w=2.1 h=1.7 d=1.2 al=c5pot yaw=0
 call lg_box x=0 y=2.12 z=3.8 w=2.3 h=.14 d=1.32 al=c5pot yaw=0
 call lg_box x=0 y=2.1 z=3.8 w=1.9 h=.14 d=1.08 al=c5soup yaw=0
-call lg_box x=0 y=1.35 z=3.8 w=2.1 h=1.5 d=1.2 al=c5pot yaw=30
+call lg_box x=0 y=1.25 z=3.8 w=2.1 h=1.7 d=1.2 al=c5pot yaw=30
 call lg_box x=0 y=2.12 z=3.8 w=2.3 h=.14 d=1.32 al=c5pot yaw=30
 call lg_box x=0 y=2.1 z=3.8 w=1.9 h=.14 d=1.08 al=c5soup yaw=30
-call lg_box x=0 y=1.35 z=3.8 w=2.1 h=1.5 d=1.2 al=c5pot yaw=60
+call lg_box x=0 y=1.25 z=3.8 w=2.1 h=1.7 d=1.2 al=c5pot yaw=60
 call lg_box x=0 y=2.12 z=3.8 w=2.3 h=.14 d=1.32 al=c5pot yaw=60
 call lg_box x=0 y=2.1 z=3.8 w=1.9 h=.14 d=1.08 al=c5soup yaw=60
 call lg_box x=0 y=0.39 z=1.3 w=4.4 h=0.06 d=0.6 al=c5deck
@@ -3215,6 +3215,8 @@ prop skyline beh.hidden=1
 prop skyline zip.slack=-0.692
 push at 0 0 h=0
 call lg_box x=5.9 y=36.35 z=0 w=0.3 h=0.3 d=2.2 al=lampg
+call lg_box x=5.9 y=36.88 z=-0.88 w=0.04 h=0.76 d=0.04 al=irond
+call lg_box x=5.9 y=36.88 z=0.88 w=0.04 h=0.76 d=0.04 al=irond
 place Story_Light lm_moonaway at 5.6 0 y=36 yaw=0
 prop lm_moonaway light.bare=1
 pop
@@ -3230,6 +3232,11 @@ call lg_ch_M x=0.903 y=0 z=0 c=0.07 d=0.05 al=archt
 call lg_ch_O x=1.239 y=0 z=0 c=0.07 d=0.05 al=archt
 call lg_ch_O x=1.575 y=0 z=0 c=0.07 d=0.05 al=archt
 call lg_ch_N x=1.911 y=0 z=0 c=0.07 d=0.05 al=archt
+pop
+push at 0 0 h=0
+call lg_box x=-5.84 y=36.56 z=0 w=0.08 h=0.56 d=4.7 al=moonsign
+call lg_box x=-5.84 y=37.05 z=-2 w=0.04 h=0.42 d=0.04 al=irond
+call lg_box x=-5.84 y=37.05 z=2 w=0.04 h=0.42 d=0.04 al=irond
 pop
 # --- under the house: the games that were made of cardboard ----------------------------------------------------------------
 push at 0 0 h=0
@@ -3543,7 +3550,8 @@ call lg_box x=112.1 y=6.65 z=-12.5 w=0.2 h=4.5 d=0.2 al=beamw
 call lg_box x=118.9 y=6.65 z=-12.5 w=0.2 h=4.5 d=0.2 al=beamw
 call lg_box x=112.9 y=7.1 z=-12.29 w=0.12 h=3.4 d=0.12 al=rp4
 call lg_box x=112.9 y=5.38 z=-12.29 w=0.24 h=0.24 d=0.24 al=rp4
-call lg_box x=112.9 y=6.65 z=-12.175 w=0.96 h=0.3 d=0.05 al=label
+call lg_box x=112.9 y=8.84 z=-12.305 w=0.18 h=0.2 d=0.23 al=beamw
+call lg_box x=112.9 y=6.65 z=-12.192 w=0.96 h=0.3 d=0.085 al=label
 pop
 push at 112.9 -12.13 h=6.65 yaw=180
 call lg_ch_D x=-0.244 y=0 z=0 c=0.028 d=0.03 al=labelt
@@ -3554,7 +3562,8 @@ pop
 push at 0 0 h=0
 call lg_box x=113.95 y=7.1 z=-12.29 w=0.12 h=3.4 d=0.12 al=rp6
 call lg_box x=113.95 y=5.38 z=-12.29 w=0.24 h=0.24 d=0.24 al=rp6
-call lg_box x=113.95 y=6.65 z=-12.175 w=0.96 h=0.3 d=0.05 al=label
+call lg_box x=113.95 y=8.84 z=-12.305 w=0.18 h=0.2 d=0.23 al=beamw
+call lg_box x=113.95 y=6.65 z=-12.192 w=0.96 h=0.3 d=0.085 al=label
 pop
 push at 113.95 -12.13 h=6.65 yaw=180
 call lg_ch_K x=-0.382 y=0 z=0 c=0.024 d=0.03 al=labelt
@@ -3568,7 +3577,8 @@ pop
 push at 0 0 h=0
 call lg_box x=115 y=7.1 z=-12.29 w=0.12 h=3.4 d=0.12 al=rp1
 call lg_box x=115 y=5.38 z=-12.29 w=0.24 h=0.24 d=0.24 al=rp1
-call lg_box x=115 y=6.65 z=-12.175 w=0.96 h=0.3 d=0.05 al=label
+call lg_box x=115 y=8.84 z=-12.305 w=0.18 h=0.2 d=0.23 al=beamw
+call lg_box x=115 y=6.65 z=-12.192 w=0.96 h=0.3 d=0.085 al=label
 pop
 push at 115 -12.13 h=6.65 yaw=180
 call lg_ch_C x=-0.382 y=0 z=0 c=0.024 d=0.03 al=labelt
@@ -3582,7 +3592,8 @@ pop
 push at 0 0 h=0
 call lg_box x=116.05 y=7.1 z=-12.29 w=0.12 h=3.4 d=0.12 al=rp5
 call lg_box x=116.05 y=5.38 z=-12.29 w=0.24 h=0.24 d=0.24 al=rp5
-call lg_box x=116.05 y=6.65 z=-12.175 w=0.96 h=0.3 d=0.05 al=label
+call lg_box x=116.05 y=8.84 z=-12.305 w=0.18 h=0.2 d=0.23 al=beamw
+call lg_box x=116.05 y=6.65 z=-12.192 w=0.96 h=0.3 d=0.085 al=label
 pop
 push at 116.05 -12.13 h=6.65 yaw=180
 call lg_ch_R x=-0.244 y=0 z=0 c=0.028 d=0.03 al=labelt
@@ -3593,7 +3604,8 @@ pop
 push at 0 0 h=0
 call lg_box x=117.1 y=7.1 z=-12.29 w=0.12 h=3.4 d=0.12 al=rp2
 call lg_box x=117.1 y=5.38 z=-12.29 w=0.24 h=0.24 d=0.24 al=rp2
-call lg_box x=117.1 y=6.65 z=-12.175 w=0.96 h=0.3 d=0.05 al=label
+call lg_box x=117.1 y=8.84 z=-12.305 w=0.18 h=0.2 d=0.23 al=beamw
+call lg_box x=117.1 y=6.65 z=-12.192 w=0.96 h=0.3 d=0.085 al=label
 pop
 push at 117.1 -12.13 h=6.65 yaw=180
 call lg_ch_T x=-0.382 y=0 z=0 c=0.024 d=0.03 al=labelt
@@ -3607,7 +3619,8 @@ pop
 push at 0 0 h=0
 call lg_box x=118.15 y=7.1 z=-12.29 w=0.12 h=3.4 d=0.12 al=rp3
 call lg_box x=118.15 y=5.38 z=-12.29 w=0.24 h=0.24 d=0.24 al=rp3
-call lg_box x=118.15 y=6.65 z=-12.175 w=0.96 h=0.3 d=0.05 al=label
+call lg_box x=118.15 y=8.84 z=-12.305 w=0.18 h=0.2 d=0.23 al=beamw
+call lg_box x=118.15 y=6.65 z=-12.192 w=0.96 h=0.3 d=0.085 al=label
 pop
 push at 118.15 -12.13 h=6.65 yaw=180
 call lg_ch_W x=-0.311 y=0 z=0 c=0.028 d=0.03 al=labelt
@@ -3653,12 +3666,12 @@ call lg_box x=116 y=4.43 z=-11 w=0.4 h=0.06 d=0.4 al=beamw
 call lg_box x=116 y=8.2 z=-11 w=0.4 h=0.2 d=0.4 al=lampg
 call lg_box x=122.85 y=6.6 z=3.5 w=0.5 h=2.6 d=6.6 al=shipA
 call lg_box x=122.835 y=8.55 z=3.5 w=0.43 h=1.3 d=5.4 al=shipAw
-call lg_box x=122.85 y=5.05 z=3.5 w=0.3 h=0.5 d=5.2 al=shipAr
+call lg_box x=122.85 y=4.85 z=3.5 w=0.3 h=0.9 d=5.2 al=shipAr
 call lg_box x=122.57 y=6.5 z=2 w=0.06 h=1.8 d=1 al=shipAd
 call lg_box x=122.57 y=6.5 z=5 w=0.06 h=1.8 d=1 al=shipAd
 call lg_box x=122.85 y=6.6 z=-3.5 w=0.5 h=2.6 d=6.6 al=shipB
 call lg_box x=122.835 y=8.55 z=-3.5 w=0.43 h=1.3 d=5.4 al=shipBw
-call lg_box x=122.85 y=5.05 z=-3.5 w=0.3 h=0.5 d=5.2 al=shipBr
+call lg_box x=122.85 y=4.85 z=-3.5 w=0.3 h=0.9 d=5.2 al=shipBr
 call lg_box x=122.57 y=6.5 z=-5 w=0.06 h=1.8 d=1 al=shipBd
 call lg_box x=122.57 y=6.5 z=-2 w=0.06 h=1.8 d=1 al=shipBd
 call lg_box x=123 y=10.3 z=3.45 w=0.3 h=2.2 d=0.9 al=shipAr
@@ -3792,6 +3805,8 @@ call lg_box x=125.800 y=12.950 z=5.950 w=0.1 h=0.3 d=11.900 al=beamw
 prop moonout obj.name=moon on stage
 prop moonout beh.hidden=1
 call lg_box x=121.675 y=9.3 z=0 w=0.15 h=7.4 d=0.12 al=mrope
+call lg_box x=121.680 y=12.990 z=-5.975 w=0.2 h=0.18 d=11.950 al=beamw
+call lg_box x=121.680 y=12.990 z=5.975 w=0.2 h=0.18 d=11.950 al=beamw
 call lg_box x=121.675 y=5.5 z=0 w=0.35 h=0.3 d=0.34 al=mhook
 prop mhook obj.name=moonhook
 prop mhook beh.use=Hang up the moon
@@ -4518,9 +4533,15 @@ call lg_ch_E x=0.342 y=0 z=0 c=0.06 d=0.1 al=youl
 call lg_ch_R x=0.63 y=0 z=0 c=0.06 d=0.1 al=youl
 call lg_ch_E x=0.918 y=0 z=0 c=0.06 d=0.1 al=youl
 pop
+push at 0 0 h=0
+call lg_box x=0 y=7.175 z=-49.81 w=2.7 h=2.35 d=0.08 al=youb
+prop youb obj.name=You Are Here
+prop youb beh.hidden=1
+prop youb col.mode=none
 prop youl obj.name=You Are Here
 prop youl beh.hidden=1
 prop youl col.mode=none
+pop
 clear at -118 -60 r=10 all
 scatter Treasure_Buried 1 at -118 -60 r=8 seed=1092 free=1 as=treasure1092
 prop treasure1092 treasure.kind=0
@@ -4726,6 +4747,8 @@ prop rigglift else.use=message||The lift is dead. Its cable runs to the patch bo
 call camera x=115.55 z=-27.6 h=9.9 yaw=270 alias=stagecam
 push at 108 -26 h=3 yaw=0
 call lg_box x=7.55 y=7.16 z=0 w=0.2 h=0.08 d=4.4 al=gpost
+call lg_box x=7.95 y=7.16 z=-1.9 w=0.7 h=0.06 d=0.1 al=gpost
+call lg_box x=7.95 y=7.16 z=1.9 w=0.7 h=0.06 d=0.1 al=gpost
 pop
 prop stagecam obj.name=stagecam
 prop stagecam col.mode=box
@@ -4767,12 +4790,12 @@ call lg_box x=6.2 y=1.4 z=-7 w=8.4 h=2.8 d=0.3 al=pwall
 call lg_box x=6.2 y=2.875 z=-7 w=8.6 h=0.15 d=0.5 al=pwall2
 call lg_box x=2 y=1.5 z=-7 w=0.3 h=3 d=0.5 al=pwall2
 call lg_box x=10.4 y=1.5 z=-7 w=0.3 h=3 d=0.5 al=pwall2
-place Placeable_Painting_Felicia - at 3.6 -6.68 y=1.55 yaw=0 sit
-place Placeable_Painting_Illayda - at 3.6 -7.32 y=1.55 yaw=180 sit
-place Placeable_Painting_William - at 6.2 -6.68 y=1.55 yaw=0 sit
-place Placeable_Painting_Ellen - at 6.2 -7.32 y=1.55 yaw=180 sit
-place Placeable_Painting_Petter - at 8.8 -6.68 y=1.55 yaw=0 sit
-place Placeable_Painting_Semih - at 8.8 -7.32 y=1.55 yaw=180 sit
+place Placeable_Painting_Felicia - at 3.6 -6.845 y=1.55 yaw=0 sit
+place Placeable_Painting_Illayda - at 3.6 -7.155 y=1.55 yaw=180 sit
+place Placeable_Painting_William - at 6.2 -6.845 y=1.55 yaw=0 sit
+place Placeable_Painting_Ellen - at 6.2 -7.155 y=1.55 yaw=180 sit
+place Placeable_Painting_Petter - at 8.8 -6.845 y=1.55 yaw=0 sit
+place Placeable_Painting_Semih - at 8.8 -7.155 y=1.55 yaw=180 sit
 place Note_Board propnote at -6.4 4.2 y=0.05 yaw=160 sit
 pop
 place Creature_ButlerBot yardbot at -81 -17.5 ground yaw=200
@@ -4876,6 +4899,8 @@ prop lm_stage light.group=stage
 prop lm_stage light.on=0
 # --- colours ---------------------------------------------------------------------------------------------------------------
 call lg_paint al=tcream c=#efe6cc
+call lg_paint al=youb c=#24405e
+call lg_paint al=moonsign c=#3a2c22
 call lg_paint al=tcream2 c=#e2d6b4
 call lg_paint al=tcorner c=#f6efdc
 call lg_paint al=sred c=#c8322b
@@ -5646,23 +5671,25 @@ call lg_box x=-36 y=34.34 z=5.3 w=11.4 h=0.02 d=7 al=twhite
 call lg_box x=-34.5 y=34.34 z=10.25 w=8.4 h=0.02 d=2.9 al=twhite
 call lg_box x=-37.95 y=34.34 z=1.05 w=7.5 h=0.02 d=1.5 al=twhite
 call lg_box x=-31.55 y=34.34 z=1.05 w=2.5 h=0.02 d=1.5 al=twhite
-call lg_box x=-36 y=38.84 z=6 w=11.4 h=0.02 d=11.4 al=twhite
-place Block_Ladder_Tier3 tlad1 at -33.5 1.7 y=3.15 yaw=180
-place Block_Ladder_Tier3 tlad1 at -33.5 1.7 y=5.57 yaw=180
-place Block_Ladder_Tier3 tlad2 at -36.5 1.7 y=7.65 yaw=180
-place Block_Ladder_Tier3 tlad2 at -36.5 1.7 y=10.07 yaw=180
-place Block_Ladder_Tier3 tlad3 at -33.5 1.7 y=12.15 yaw=180
-place Block_Ladder_Tier3 tlad3 at -33.5 1.7 y=14.57 yaw=180
-place Block_Ladder_Tier3 tlad4 at -36.5 1.7 y=16.65 yaw=180
-place Block_Ladder_Tier3 tlad4 at -36.5 1.7 y=19.07 yaw=180
-place Block_Ladder_Tier3 tlad5 at -33.5 1.7 y=21.15 yaw=180
-place Block_Ladder_Tier3 tlad5 at -33.5 1.7 y=23.57 yaw=180
-place Block_Ladder_Tier3 tlad6 at -36.5 1.7 y=25.65 yaw=180
-place Block_Ladder_Tier3 tlad6 at -36.5 1.7 y=28.07 yaw=180
-place Block_Ladder_Tier3 tlad7 at -33.5 1.7 y=30.15 yaw=180
-place Block_Ladder_Tier3 tlad7 at -33.5 1.7 y=32.57 yaw=180
-place Block_Ladder_Tier3 tlad8 at -36.5 1.7 y=34.65 yaw=180
-place Block_Ladder_Tier3 tlad8 at -36.5 1.7 y=37.07 yaw=180
+call lg_box x=-39.45 y=38.84 z=1.05 w=4.5 h=0.02 d=1.5 al=twhite
+call lg_box x=-33.05 y=38.84 z=1.05 w=5.5 h=0.02 d=1.5 al=twhite
+call lg_box x=-36 y=38.84 z=6.75 w=11.4 h=0.02 d=9.9 al=twhite
+place Block_Ladder_Tier3 tlad1 at -33.5 1.7 y=3.15 yaw=0
+place Block_Ladder_Tier3 tlad1 at -33.5 1.7 y=5.57 yaw=0
+place Block_Ladder_Tier3 tlad2 at -36.5 1.7 y=7.65 yaw=0
+place Block_Ladder_Tier3 tlad2 at -36.5 1.7 y=10.07 yaw=0
+place Block_Ladder_Tier3 tlad3 at -33.5 1.7 y=12.15 yaw=0
+place Block_Ladder_Tier3 tlad3 at -33.5 1.7 y=14.57 yaw=0
+place Block_Ladder_Tier3 tlad4 at -36.5 1.7 y=16.65 yaw=0
+place Block_Ladder_Tier3 tlad4 at -36.5 1.7 y=19.07 yaw=0
+place Block_Ladder_Tier3 tlad5 at -33.5 1.7 y=21.15 yaw=0
+place Block_Ladder_Tier3 tlad5 at -33.5 1.7 y=23.57 yaw=0
+place Block_Ladder_Tier3 tlad6 at -36.5 1.7 y=25.65 yaw=0
+place Block_Ladder_Tier3 tlad6 at -36.5 1.7 y=28.07 yaw=0
+place Block_Ladder_Tier3 tlad7 at -33.5 1.7 y=30.15 yaw=0
+place Block_Ladder_Tier3 tlad7 at -33.5 1.7 y=32.57 yaw=0
+place Block_Ladder_Tier3 tlad8 at -36.5 1.7 y=34.65 yaw=0
+place Block_Ladder_Tier3 tlad8 at -36.5 1.7 y=37.07 yaw=0
 call lg_box x=-41.050 y=8.350 z=8.900 w=1.3 h=10.400 d=0.2 al=tsteel
 call lg_box x=-41.050 y=18.750 z=8.900 w=1.3 h=10.400 d=0.2 al=tsteel
 call lg_box x=-41.050 y=29.150 z=8.900 w=1.3 h=10.400 d=0.2 al=tsteel

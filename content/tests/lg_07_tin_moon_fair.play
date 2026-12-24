@@ -57,7 +57,9 @@ use mazebell
 wait 1
 expect message CANVAS MAZE
 climb 52.6 -7.15
+climbup 52.6 -7.15
 climb 55.4 -5.45
+climbup 55.4 -5.45
 zipride 53 -5.1 30
 use pennybell
 wait 2

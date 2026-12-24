@@ -1106,8 +1106,12 @@ call lg_box x=0.9 y=11.65 z=33 w=1.4 h=0.5 d=0.4 al=hookb
 call lg_box x=1.5 y=12.25 z=33 w=0.3 h=0.9 d=0.4 al=hookb
 call lg_box x=-3.000 y=21.375 z=33.000 w=0.12 h=11.750 d=0.12 al=iron
 call lg_box x=-3.000 y=33.125 z=33.000 w=0.12 h=11.750 d=0.12 al=iron
+call lg_box x=-3 y=15.275 z=33 w=0.34 h=0.55 d=0.3 al=hookb
+call lg_box x=-3 y=14.8 z=33 w=0.14 h=0.4 d=0.12 al=hookb
 call lg_box x=5.000 y=21.375 z=33.000 w=0.12 h=11.750 d=0.12 al=iron
 call lg_box x=5.000 y=33.125 z=33.000 w=0.12 h=11.750 d=0.12 al=iron
+call lg_box x=5 y=15.275 z=33 w=0.34 h=0.55 d=0.3 al=hookb
+call lg_box x=5 y=14.8 z=33 w=0.14 h=0.4 d=0.12 al=hookb
 pop
 # --- the lift: three strokes for men riding --------------------------------------------------------------------------------
 prop shaftbell obj.name=shaftbell
@@ -2662,7 +2666,10 @@ call lg_box x=-3.4 y=.35 z=-3 w=0.3 h=.3 d=4 al=rust3
 call lg_box x=5.4 y=2 z=1.5 w=.25 h=4 d=.25 al=beam
 call lg_box x=8.6 y=2 z=1.5 w=.25 h=4 d=.25 al=beam
 call lg_box x=7 y=4.05 z=1.5 w=3.7 h=.25 d=.3 al=beam
-call lg_box x=7 y=3.1 z=1.5 w=.08 h=1.8 d=.08 al=slabrope
+call lg_box x=7 y=3.2 z=1.5 w=.08 h=1.5 d=.08 al=slabline
+call lg_box x=7 y=2.2 z=1.5 w=.08 h=.5 d=.08 al=slabrope
+call lg_box x=6.6 y=1.667 z=1.5 w=.99 h=.06 d=.06 al=slabrope roll=35.2
+call lg_box x=7.4 y=1.667 z=1.5 w=.99 h=.06 d=.06 al=slabrope roll=-35.2
 call lg_box x=7 y=1.16 z=1.5 w=1.9 h=.45 d=1.6 al=slab yaw=6
 pop
 place Loot_Chest pumpbox at -79.2 -11.31 ground yaw=60 sit
@@ -3083,6 +3090,7 @@ call lg_paint al=rope9 c=#8f8262
 call lg_paint al=pc9 c=#c79a36
 call lg_paint al=slab c=#8d8577
 call lg_paint al=slabrope c=#b8a078
+call lg_paint al=slabline c=#b8a078
 call lg_paint al=pwheel c=#7a5a3e
 call lg_paint al=vred c=#b8322b
 call lg_paint al=vblue c=#2c6fa8

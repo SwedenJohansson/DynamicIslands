@@ -30,7 +30,9 @@ expect step 4
 # the jetty, the ship's side, the crow's nest
 walk -27 2 to -29.5 2 to -37 2 h=1
 climb -59.95 5
+climbup -59.95 5
 climb -62 3.1
+climbup -62 3.1
 at -61.95 4
 reach Costume Trunk: The Sea
 open Costume Trunk: The Sea
@@ -53,6 +55,7 @@ wait 9
 expect step 6
 # up in the Gods
 climb -34 -33.25
+climbup -34 -33.25
 read Act Two: The Kitchen
 expect step 7
 zipride -31.4 -27.4 25
@@ -192,3 +195,4 @@ expect done quest=2
 kill Warthog
 wait 2
 expect done quest=3
+picture lg05_ropes -12.6 7.7 1.6 -12.6 7.3 4.7 light

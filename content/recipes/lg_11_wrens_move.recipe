@@ -860,6 +860,7 @@ place Story_Light lm_cel1 at 0 18.9 y=40.55 yaw=0
 place Story_Light lm_cel1 at -6.8 23 y=40.6 yaw=0
 prop lm_cel1 light.bare=1
 call lg_box x=0 y=40.85 z=18.9 w=1 h=0.1 d=0.6 al=lampg
+call lg_box x=0 y=41.01 z=18.9 w=0.04 h=0.22 d=0.04 al=iron
 place Shelf_Empty_01 cshelf at 7.2 15 y=37.6 yaw=270
 place Shelf_Empty_01 cshelf at 7.2 17.4 y=37.6 yaw=270
 place Loot_Crate rccel1 at 6.9 22.9 y=37.6 yaw=30
@@ -1663,8 +1664,8 @@ place Zone_Atmosphere emb1 at -14 -28 y=19 yaw=0
 prop emb1 zone.radius=12
 prop emb1 atmo.particles=embers
 call lg_box x=-14 y=18.6 z=-35 w=5.2 h=0.1 d=1.4 al=woodd
-call lg_box x=-16.9 y=18.125 z=-35 w=0.7 h=0.45 d=1.4 al=woodd
-call lg_box x=-11.1 y=18.125 z=-35 w=0.7 h=0.45 d=1.4 al=woodd
+call lg_box x=-16.9 y=18.23 z=-35 w=0.7 h=0.66 d=1.4 al=woodd
+call lg_box x=-11.1 y=18.23 z=-35 w=0.7 h=0.66 d=1.4 al=woodd
 call lg_disc x=30 y=18.75 z=-24 d=0.8 t=1.5 al=pbox tilt=0 yaw=0
 call lg_disc x=30 y=19.56 z=-24 d=0.95 t=0.12 al=pbox2 tilt=0 yaw=0
 call lg_box x=30 y=18.75 z=-24 w=0.5 h=1.3 d=0.5 al=pbox

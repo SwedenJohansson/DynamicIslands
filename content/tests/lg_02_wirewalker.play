@@ -20,6 +20,7 @@ expect story lg2hook 1
 # the long ladder
 climb -40 0.9 h=3.9
 climb -40 0.9 h=24
+climbup -40 0.9
 zone Top of the Long Ladder
 expect step 5
 carry Sandbag to -35.6 10.4

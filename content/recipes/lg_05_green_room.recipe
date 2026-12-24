@@ -859,6 +859,7 @@ prop rope1 on.use=hide|set2\nhide|set3\nshow|set1\nsound||event:/raft/furniture/
 prop rope1 else.use=message||Rope 1 is the Captain's. It goes up for a head with a PIRATE HAT on it, and only until Act One has been played.
 call lg_ch_1 x=-12.07 y=7.2 z=4.6 c=0.08 al=ropenum
 call lg_box x=-11.95 y=7.425 z=4.7 w=0.52 h=0.65 d=0.08 al=cream
+call lg_box x=-11.95 y=7.075 z=4.763 w=0.07 h=1.25 d=0.055 al=posts
 call lg_box x=-12.65 y=7.975 z=4.32 w=0.08 h=5.45 d=0.08 al=rope
 call lg_box x=-12.65 y=6.5 z=4.34 w=0.28 h=0.8 d=0.28 al=rope2
 prop rope2 obj.name=rope2
@@ -868,6 +869,7 @@ prop rope2 on.use=hide|set1\nhide|onion\nhide|set3\nshow|set2\nsound||event:/raf
 prop rope2 else.use=message||Rope 2 is the Cook's. It wants a CHEF'S HAT under it, and it wants Act One played first. Rope 2 has standards.
 call lg_ch_2 x=-12.77 y=7.2 z=4.6 c=0.08 al=ropenum
 call lg_box x=-12.65 y=7.425 z=4.7 w=0.52 h=0.65 d=0.08 al=cream
+call lg_box x=-12.65 y=7.075 z=4.763 w=0.07 h=1.25 d=0.055 al=posts
 call lg_box x=-13.35 y=7.975 z=4.32 w=0.08 h=5.45 d=0.08 al=rope
 call lg_box x=-13.35 y=6.5 z=4.34 w=0.28 h=0.8 d=0.28 al=rope3
 prop rope3 obj.name=rope3
@@ -877,6 +879,7 @@ prop rope3 on.use=hide|set1\nhide|onion\nhide|set2\nshow|set3\nsound||event:/raf
 prop rope3 else.use=message||Rope 3 is the Mayor's. No MAYOR'S HAT, no Act Three. And nobody has ever had an Act Three before Act Two was cooked.
 call lg_ch_3 x=-13.47 y=7.2 z=4.6 c=0.08 al=ropenum
 call lg_box x=-13.35 y=7.425 z=4.7 w=0.52 h=0.65 d=0.08 al=cream
+call lg_box x=-13.35 y=7.075 z=4.763 w=0.07 h=1.25 d=0.055 al=posts
 call lg_box x=12 y=6.8 z=5.34 w=0.5 h=0.6 d=0.12 al=peg1
 place Hanger_01 - at 12 5.22 y=7 yaw=0 scale=0.45
 call lg_ch_1 x=11.88 y=7.3 z=5.36 c=0.08 al=ropenum
@@ -1644,7 +1647,7 @@ call lg_box x=-63 y=8.41 z=5.25 w=0.1 h=1.06 d=0.1 al=mast
 call lg_box x=-61 y=8.41 z=5.25 w=0.1 h=1.06 d=0.1 al=mast
 place LandmarkLadder_6m - at -62 3.1 y=1.12 yaw=0
 call lg_box x=-62 y=6.425 z=-2.5 w=0.12 h=10.75 d=0.2 al=mast
-call lg_box x=-62 y=7.5 z=0.15 w=0.04 h=7 d=4.9 al=sail
+call lg_box x=-62 y=7.5 z=-0.35 w=0.04 h=7 d=3.9 al=sail
 call lg_box x=-62 y=11.7 z=6.475 w=0.1 h=1 d=1.45 al=flagk
 place Loot_Chest trunk1 at -61.95 4.75 y=7.92 yaw=180
 place Note_Paper swanrota at -62.2 -3.4 y=1.14 yaw=30
@@ -1906,8 +1909,8 @@ call lg_box x=50.85 y=9.5 z=1.099 w=0.84 h=2.2 d=0.14 al=cup yaw=330
 call lg_box x=51.6 y=8.95 z=-0.2 w=2 h=1.1 d=2 al=cupin
 call lg_disc x=51.6 y=9.57 z=-0.2 d=2.85 t=0.1 al=coffee tilt=0 yaw=0
 call lg_box x=52.35 y=9.85 z=-0.65 w=0.5 h=0.5 d=0.5 al=sugar
-call lg_box x=49.4 y=8.8 z=1 w=0.8 h=0.8 d=0.8 al=sugar
-call lg_box x=49.85 y=9.15 z=-0.2 w=0.7 h=1.5 d=0.8 al=sugar
+call lg_box x=49.375 y=8.8 z=1.375 w=0.95 h=0.8 d=0.95 al=sugar
+call lg_box x=49.575 y=9.15 z=0.325 w=0.95 h=1.5 d=0.95 al=sugar
 place Loot_ChestSmall cupchest at 51.1 0.1 y=9.62 yaw=130
 place Story_Light lm_break at 46 -19.5 ground yaw=0
 place Story_Light lm_break at 50 -19.5 ground yaw=0

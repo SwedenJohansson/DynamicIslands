@@ -49,6 +49,7 @@ expect step 4
 use door number four
 carry Brass Candlestick to -52.49 13.09
 wait 5
+picture lg13_candle -52.3 5.9 11.2 -52.49 5 13.09 light
 expect step 5
 expect shown flame
 expect shown paper 1

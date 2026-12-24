@@ -632,6 +632,25 @@ namespace DynamicIslands
 						PlayerMove.To(me, p + Vector3.up * 0.1f);
 						break;
 					}
+					case "climbup":
+					{
+						// climbup x z [h=]: the ladder nearest the point (of several over each other the one at that height) climbed with Raft's own keys, off at its top (climb only checks that Raft
+						// takes hold) - on the island as the quest has left it: a hatch open by now
+						Vector3 p = PlayPoint(F(t[1]), F(t[2]));
+						List<Collider> lad = LadderChains(playEntry).OrderBy(c => Mathf.Round(c.Min(o => ScFlat(o.bounds.center, p)))).ThenBy(c => opt.ContainsKey("h") ? c.Min(o => Mathf.Abs(o.bounds.center.y - playEntry.Position.y - F(opt["h"]))) : 0f).FirstOrDefault();
+						if (lad == null || lad.Min(o => ScFlat(o.bounds.center, p)) > 3f) { Check(ref ok, false, "a ladder near " + t[1] + "," + t[2]); break; }
+						Bounds lb = lad[0].bounds;
+						foreach (Collider c in lad) lb.Encapsulate(c.bounds);
+						Vector3 lf = LadderRoot(lad[0]).forward; lf.y = 0f; lf.Normalize();
+						if (reachMask == 0) reachMask = ~0;
+						bool gotUp = false; string how = "";
+						ReachInputOn(1);
+						try { yield return LadderClimbOne(me, playEntry, lb, lf, playOffset, (o, w) => { gotUp = o; how = w; }); }
+						finally { ReachInputOff(); }
+						Check(ref ok, gotUp, "climbed the ladder at " + F(t[1]) + "," + F(t[2]) + " with the keys: " + how);
+						checks++;
+						break;
+					}
 					case "zone":
 						Check(ref ok, ScEnterZone(playEntry, Rest(line, 1).Trim()), "zone '" + Rest(line, 1).Trim() + "' there");
 						owed += 1.2f;
@@ -944,9 +963,19 @@ namespace DynamicIslands
 						}
 						Check(ref ok, Taming.Fed > fed, "'" + who + "' eats from the hand (" + Taming.Why + ")");
 						if (Taming.Fed == fed || beast == null) break;
-						int leg = 0;
-						for (int i = 0; i < 60 && Taming.Penned == penned; i++)
+						int leg = 0, back = 0;
+						for (int i = 0; i < 90 && Taming.Penned == penned; i++)
 						{
+							// (left behind - it stays where it is, still tame: back to it, as a player does, and the way again from there.
+							// Supper for Eight 12-24: the goat had run off in the first steps and the player walked to the pen alone)
+							if (beast != null && back < 4 && Vector3.Distance(Flat(beast.transform.position), Flat(me.transform.position)) > 9f)
+							{
+								back++; leg = 0;
+								Log("  went back for '" + who + "', " + Vector3.Distance(Flat(beast.transform.position), Flat(me.transform.position)).ToString("F1") + " m behind");
+								PlayerMove.To(me, beast.transform.position + Vector3.up * 1.2f + Vector3.right * 1.6f);
+								KeepAlive(me);
+								yield return new WaitForSeconds(2f);
+							}
 							while (leg < way.Count && Vector3.Distance(Flat(me.transform.position), Flat(way[leg])) <= 0.6f) leg++;
 							if (leg >= way.Count) break;
 							Vector3 goal = way[leg];

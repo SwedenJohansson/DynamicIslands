@@ -124,6 +124,7 @@ wait 23
 expect done quest=3
 walk 20.3 13 to 22.5 13 to 26 12 to 30 14 to 30 20.2
 climb 30 21.1 h=20
+climbup 30 21.1
 wait 2
 expect step 12
 expect shown Marvello in the Dome

@@ -2367,11 +2367,11 @@ call lg_box x=-50.3 y=10.625 z=45.7 w=0.1 h=1.05 d=0.1 al=frame
 call lg_box x=-48 y=10.625 z=45.7 w=0.1 h=1.05 d=0.1 al=frame
 call lg_box x=-45.5 y=10.625 z=45.7 w=0.1 h=1.05 d=0.1 al=frame
 call lg_box x=-43.1 y=10.625 z=45.7 w=0.1 h=1.05 d=0.1 al=frame
-place Block_Ladder_Tier3 poolladder at -48.9 45.1 y=7.78 yaw=180
-place Block_Ladder_Tier3 poolladder at -48.9 45.1 y=5.36 yaw=180
-place Block_Ladder_Tier3 poolladder at -48.9 45.1 y=2.94 yaw=180
-place Block_Ladder_Tier3 poolladder at -48.9 45.1 y=0.52 yaw=180
-place Block_Ladder_Tier3 poolladder at -48.9 45.1 y=-1.9 yaw=180
+place Block_Ladder_Tier3 poolladder at -48.3 44.5 y=7.78 yaw=90
+place Block_Ladder_Tier3 poolladder at -48.3 44.5 y=5.36 yaw=90
+place Block_Ladder_Tier3 poolladder at -48.3 44.5 y=2.94 yaw=90
+place Block_Ladder_Tier3 poolladder at -48.3 44.5 y=0.52 yaw=90
+place Block_Ladder_Tier3 poolladder at -48.3 44.5 y=-1.9 yaw=90
 pop
 place Note_Sign poolsign at -41.4 47.2 ground yaw=90 sit
 place Story_Light lm_rim at -41.6 42.4 ground yaw=0

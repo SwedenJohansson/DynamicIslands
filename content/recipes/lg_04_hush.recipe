@@ -1930,7 +1930,7 @@ clear at 4.6 -46 r=1.4
 brush smooth at 4.6 -46 r=3 s=20 frames=300
 place "Box Small" - at 4.6 -46 ground sit yaw=28
 push at 4.6 -46 ground yaw=41
-call lg_box y=0.96 w=0.36 h=0.04 d=0.46 al=torn1
+call lg_box y=0.85 w=0.36 h=0.04 d=0.46 al=torn1
 pop
 call lg_paint al=torn1 c=#f2ecd8
 prop torn1 obj.name=Torn Rule 1
@@ -1940,7 +1940,7 @@ clear at -37.6 -6.4 r=1.4
 brush smooth at -37.6 -6.4 r=3 s=20 frames=300
 place "Box Small" - at -37.6 -6.4 ground sit yaw=56
 push at -37.6 -6.4 ground yaw=82
-call lg_box y=0.96 w=0.36 h=0.04 d=0.46 al=torn2
+call lg_box y=0.899 w=0.36 h=0.04 d=0.46 al=torn2
 pop
 call lg_paint al=torn2 c=#f2ecd8
 prop torn2 obj.name=Torn Rule 2
@@ -1950,7 +1950,7 @@ clear at 41.2 24.2 r=1.4
 brush smooth at 41.2 24.2 r=3 s=20 frames=300
 place "Box Small" - at 41.2 24.2 ground sit yaw=84
 push at 41.2 24.2 ground yaw=123
-call lg_box y=0.96 w=0.36 h=0.04 d=0.46 al=torn3
+call lg_box y=0.908 w=0.36 h=0.04 d=0.46 al=torn3
 pop
 call lg_paint al=torn3 c=#f2ecd8
 prop torn3 obj.name=Torn Rule 3
@@ -1960,7 +1960,7 @@ clear at -8.6 53 r=1.4
 brush smooth at -8.6 53 r=3 s=20 frames=300
 place "Box Small" - at -8.6 53 ground sit yaw=112
 push at -8.6 53 ground yaw=164
-call lg_box y=0.86 w=0.36 h=0.04 d=0.46 al=torn4
+call lg_box y=0.735 w=0.36 h=0.04 d=0.46 al=torn4
 pop
 call lg_paint al=torn4 c=#f2ecd8
 prop torn4 obj.name=Torn Rule 4
@@ -1989,6 +1989,17 @@ quest4 intro=The children of Hush left a small chest at the end of the long boar
 step4 bring|Placeable_GiantClam@For the One Who Counts|2|Put two giant clams in the small chest on the pier, near the wooden ladders at its far end. The clams lie on the sea floor in front of the pier: climb down a ladder and swim down (take a light). Take any two of the three; the pier is long, so bring them up one at a time
 quest4 done=The chest is empty by morning, and the lid is shut tight. The count, when it comes, is gentler.
 quest4 reward=Cooked_Salmon*2;Glass*3;Nail*6
+# --- islanders (islanders.py) ---
+place Story_Islander adalowe at 4.5 -74 ground yaw=200
+prop adalowe obj.name=Ada Lowe
+prop adalowe islander.character=Elaine
+prop adalowe islander.pose=stand
+prop adalowe talk.text=Oh! You gave me a fright. Nobody comes up the path any more.\n---\nAda Lowe. I was born up there. Every June I come back and dry out the straw men. I do not go up in the fog.\n---\nWhen I was nine I hid in the hay and fell asleep for forty minutes. When I woke up, the Counter had turned round.\n---\n> How do I play?\n> Who holds the record?\n> Why are they closer to the water?\n> Goodbye.
+prop adalowe on.choice1=message||Ada: Count at the post on the porch, then find all six of them. And keep an eye on the straw men while you look.
+prop adalowe on.choice2=message||Ada: A visiting boy. T. Quill, three hours and ten minutes up the net tower. His father came looking with a lamp in the end.
+prop adalowe on.choice3=message||Ada: We must have put them there. When we packed up. We must have.
+prop adalowe on.choice4=message||Ada: Be down before the fog, love.
+# --- end islanders ---
 # hanging rocks
 clear at 74.1 -20.8 r=1.2 all only=^SmallRock_01\b
 clear at -25.7 43.0 r=1.2 all only=^SmallRock_01\b
@@ -2003,15 +2014,4 @@ clear at 13.5 63.6 r=1.2 all only=^Log\b
 clear from -5.3 34.1 to -7.3 6.5 r=0.6 all body only=Tree(?!Log|_Stump)
 # edge trees
 clear at -0.3 30.2 r=1.5 all only=DeadTree3
-# --- islanders (islanders.py) ---
-place Story_Islander adalowe at 4.5 -74 ground yaw=200
-prop adalowe obj.name=Ada Lowe
-prop adalowe islander.character=Elaine
-prop adalowe islander.pose=stand
-prop adalowe talk.text=Oh! You gave me a fright. Nobody comes up the path any more.\n---\nAda Lowe. I was born up there. Every June I come back and dry out the straw men. I do not go up in the fog.\n---\nWhen I was nine I hid in the hay and fell asleep for forty minutes. When I woke up, the Counter had turned round.\n---\n> How do I play?\n> Who holds the record?\n> Why are they closer to the water?\n> Goodbye.
-prop adalowe on.choice1=message||Ada: Count at the post on the porch, then find all six of them. And keep an eye on the straw men while you look.
-prop adalowe on.choice2=message||Ada: A visiting boy. T. Quill, three hours and ten minutes up the net tower. His father came looking with a lamp in the end.
-prop adalowe on.choice3=message||Ada: We must have put them there. When we packed up. We must have.
-prop adalowe on.choice4=message||Ada: Be down before the fog, love.
-# --- end islanders ---
 save Hush

@@ -84,6 +84,7 @@ expect step 15
 expect shown skyline
 expect shown dieladder
 climb 1.5 -4.25 h=29.2
+climbup 1.5 -4.25
 zipride -1 -3.85 30
 wait 2
 expect done

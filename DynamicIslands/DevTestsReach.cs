@@ -355,6 +355,139 @@ namespace DynamicIslands
 			StartTest(ReachHeightsRoutine(string.Join(" ", args.Take(args.Length - 4).ToArray()), v[0], v[1], v[2], Mathf.Max(0.5f, v[3])));
 		}
 
+		[ConsoleCommand(name: "CILadderClimb", docs: "Dev, world (host): climbs every ladder of an island with the real player, from both sides, Raft's own keys at 1x: takes hold, looks up, walks, steps off at the top. PASS when one side gets a player onto the floor at the top. Logs each side: how high the feet came and what is over the head. The quest's hidden ladders are shown for it. CILadderClimb <island>")]
+		public static void LadderClimbCommand(string[] args)
+		{
+			if (args == null || args.Length == 0) { Fail("CILadderClimb <island>"); return; }
+			StartTest(LadderClimbRoutine(string.Join(" ", args)));
+		}
+
+		/// <summary>12-24: the reach walker stuck 1 m up two ladders of The Green Room ("in the way: nothing found") while the play's
+		/// 'climb' only checks that Raft takes hold. This says whether a player gets up, from which side, and what stops them.</summary>
+		static IEnumerator LadderClimbRoutine(string island)
+		{
+			if (!LoadSceneManager.IsGameSceneLoaded || !Raft_Network.IsHost) { Fail("CILadderClimb: host, in a world"); yield break; }
+			IslandWorldState.Entry e = null;
+			yield return ReachFindOrBring(island, "CILadderClimb", x => e = x);
+			if (e == null) yield break;
+			if (reachMask == 0) reachMask = ~0;
+			Vector2 off = ReachPlayOffset(island);
+			// (a ladder a quest shows later: shown now with everything over it, put back after)
+			var shown = new List<GameObject>();
+			foreach (Collider c in e.Root.GetComponentsInChildren<Collider>(true).Where(c => c.name.IndexOf("climb", StringComparison.OrdinalIgnoreCase) >= 0 && !c.gameObject.activeInHierarchy).ToList())
+				for (Transform t = c.transform; t != null && t != e.Root.transform; t = t.parent)
+					if (!t.gameObject.activeSelf) { t.gameObject.SetActive(true); shown.Add(t.gameObject); }
+			yield return null;
+			Physics.SyncTransforms();
+			List<List<Collider>> chains = LadderChains(e);
+			Network_Player pl = RAPI.GetLocalPlayer();
+			int bad = 0, n = 0;
+			ReachInputOn(1);
+			try
+			{
+				foreach (List<Collider> ch in chains)
+				{
+					Bounds lb = ch[0].bounds;
+					foreach (Collider c in ch) lb.Encapsulate(c.bounds);
+					if (lb.size.y < 1f) continue;
+					Transform root = LadderRoot(ch[0]);
+					Vector3 fwd = root.forward; fwd.y = 0f;
+					if (fwd.sqrMagnitude < 0.01f) continue;
+					fwd.Normalize();
+					n++;
+					string id = "ladder " + root.name + " at " + (lb.center.x - e.Position.x + off.x).ToString("F1") + " " + (lb.center.z - e.Position.z + off.y).ToString("F1") + " h=" + (lb.min.y - e.Position.y).ToString("F1") + ".." + (lb.max.y - e.Position.y).ToString("F1") + (shown.Any(o => o != null && root.IsChildOf(o.transform)) ? " (hidden at first)" : "");
+					bool up = false; string say = null;
+					yield return LadderClimbOne(pl, e, lb, fwd, off, (o, w) => { up = o; say = w; });
+					if (!up) bad++;
+					Log("LADDER " + island + " | " + id + " | " + (up ? "PASS" : "FAIL") + " " + say);
+				}
+			}
+			finally
+			{
+				ReachInputOff();
+				ReachUnclimb(pl);
+				foreach (GameObject o in shown) if (o != null) o.SetActive(false);
+			}
+			OnRaftCommand();
+			if (bad == 0) Log("PASS: ladder climb " + island + ": " + n + " ladder(s)"); else Fail("ladder climb " + island + ": " + bad + " of " + n + " ladder(s)");
+		}
+
+		/// <summary>The island's ladders (climb colliders shown now), stacked ones as one.</summary>
+		static List<List<Collider>> LadderChains(IslandWorldState.Entry e)
+		{
+			var chains = new List<List<Collider>>();
+			foreach (Collider c in e.Root.GetComponentsInChildren<Collider>(false).Where(c => c.enabled && c.name.IndexOf("climb", StringComparison.OrdinalIgnoreCase) >= 0))
+			{
+				Bounds cb = c.bounds; cb.Expand(new Vector3(0.2f, 0.6f, 0.2f));
+				var touching = chains.Where(ch => ch.Any(o => { Bounds ob = o.bounds; ob.Expand(new Vector3(0.2f, 0.6f, 0.2f)); return ob.Intersects(cb); })).ToList();
+				var merged = new List<Collider> { c };
+				foreach (var t in touching) { merged.AddRange(t); chains.Remove(t); }
+				chains.Add(merged);
+			}
+			return chains;
+		}
+
+		/// <summary>The player up one ladder with Raft's keys (ReachInputOn before it), from its back, then its front: true when they
+		/// stand at the top, and what happened. CILadderClimb, a play's 'climbup'.</summary>
+		static IEnumerator LadderClimbOne(Network_Player pl, IslandWorldState.Entry e, Bounds lb, Vector3 fwd, Vector2 off, Action<bool, string> got)
+		{
+			bool up = false;
+			var says = new List<string>();
+			foreach (int side in new[] { -1, 1 })
+			{
+				Vector3 s = fwd * side, foot = lb.center + s * 0.7f; foot.y = lb.min.y;
+				string name = side < 0 ? "its back" : "its front";
+				RaycastHit fh;
+				if (Physics.Raycast(foot + Vector3.up * 1.2f, Vector3.down, out fh, 3f, reachMask, QueryTriggerInteraction.Ignore)) foot.y = Mathf.Max(fh.point.y, foot.y - 0.5f);
+				// (a ladder out of the water: a player swims up to it at the surface, Jump held - The Meridian Forward's flooded hold)
+				if (foot.y < RSea + RSwimFeet && lb.max.y > RSea) foot.y = RSea + RSwimFeet;
+				ReachUnclimb(pl);
+				PlayerMove.To(pl, foot + Vector3.up * 0.95f);
+				ReachFree(pl);
+				float yaw = Mathf.Atan2(-s.x, -s.z) * Mathf.Rad2Deg, best = float.MinValue, since = 0f, held = 0f, over = 0f;
+				Look(pl, yaw, 0f);
+				for (int f = 0; f < 8; f++) { mmWalk = 0f; mmJump = false; MmHold(pl, false); hbProg++; yield return null; }
+				string stop = null, head = "";
+				bool top = false; int stood = 0;
+				for (float t = 0f; t < 8f + lb.size.y * 2f; t += Time.deltaTime)
+				{
+					float y = ReachFeet(pl).y;
+					bool on = Climbing(pl);
+					if (on) held += Time.deltaTime;
+					if (y > best + 0.05f) { best = y; since = 0f; } else since += Time.deltaTime;
+					// (Raft holds a climber's feet ~0.33 m under the ladder's end: from there a player walks on and jumps)
+					if (!top && y >= lb.max.y - 0.6f) top = true;
+					if (top) over += Time.deltaTime;
+					// (standing on the floor there: done - walking on, the first version fell off a small deck's far side)
+					stood = top && !on && over > 0.2f && pl.PersonController.controller != null && pl.PersonController.controller.isGrounded && y >= lb.max.y - 0.8f ? stood + 1 : 0;
+					if (stood >= 3 || over > 1.6f) break;
+					if (since > 3f) { stop = held > 0f ? "stopped" : "Raft never took hold"; head = ReachBlocker(pl, Vector3.up); break; }
+					bool swim = !on && !top && inWaterNow(pl);
+					Look(pl, yaw, on && !top ? -60f : swim ? -35f : 0f);
+					// (over the top and past the ladder: stop there, as a player does - walking on after the last jump, it went
+					// 4 m through the air and off the far side of the zipline towers' small decks, 12-24)
+					bool past = top && y >= lb.max.y - 0.25f && Vector3.Dot(Flat(ReachFeet(pl) - lb.center), -s) > 0.55f;
+					mmWalk = past ? 0f : 1f; // (jumping only until the feet are over the top: held on, the player hopped across a small deck and off its far side)
+					mmJump = top && over < 1f && y < lb.max.y - 0.15f || swim;
+					MmHold(pl, false); hbProg++;
+					yield return null;
+				}
+				mmWalk = 0f; mmJump = false;
+				for (int f = 0; f < 20; f++) { MmHold(pl, false); hbProg++; yield return null; }
+				Vector3 end = ReachFeet(pl) - e.Position;
+				// (on the floor at the top: standing within 1.2 m of the ladder's end and no longer on the ladder)
+				bool ok = top && !Climbing(pl) && end.y >= lb.max.y - e.Position.y - 1.2f;
+				up |= ok;
+				says.Add("from " + name + ": " + (ok ? "up, stands at " : top ? "at the top, then at " : (stop ?? "no time left") + " at ") + (end.x + off.x).ToString("F1") + " " + (end.z + off.y).ToString("F1") + " h=" + end.y.ToString("F1") +
+					" (highest " + (best - e.Position.y).ToString("F1") + ", held " + held.ToString("F1") + " s" + (head != "" ? ", over the head: " + head : "") + ")");
+				if (Climbing(pl)) ReachUnclimb(pl);
+				yield return EnsureAlive();
+				// (up one side is enough)
+				if (up) break;
+			}
+			got(up, string.Join("; ", says.ToArray()));
+		}
+
 		[ConsoleCommand(name: "CIReachColumns", docs: "Dev, world (host): cave check 11-08 - what the reach grid makes of n columns along a line of an island (metres from the island's position): each surface a ray down meets (height, normal, what) and whether it is a floor (Stands, not InsideSolid), and the swim cells under the sea from -1.5 m down (o free, n free nudged off the middle (SwimSpot), s the swimmer's sphere touches, i inside solid, x both). CIReachColumns <island> x0 z0 x1 z1 n")]
 		public static void ReachColumnsCommand(string[] args)
 		{
@@ -1182,6 +1315,9 @@ namespace DynamicIslands
 					{
 						lf.Normalize();
 						bool rf = LadderRoom(lb, lf), rb = !rf && LadderRoom(lb, -lf);
+						// (room at the foot on both sides, but a floor over the front one's climber: a ladder up a platform's outer edge is
+						// climbed from outside - the walker went under the platform and stuck there, The Green Room's Gods 12-24)
+						if (rf && !LadderLane(lb, lf, ch) && LadderRoom(lb, -lf) && LadderLane(lb, -lf, ch)) { rf = false; rb = true; }
 						float off = Vector3.Dot(ch[0].bounds.center - LadderRoot(ch[0]).position, lf);
 						g.LadderF[node] = rf ? lf : rb ? -lf : Mathf.Abs(off) > 0.1f ? (off > 0f ? lf : -lf) : LadderFree(lb, lf) >= LadderFree(lb, -lf) ? lf : -lf;
 					}
@@ -2207,6 +2343,17 @@ namespace DynamicIslands
 			d /= len;
 			for (float s = 0.8f; s < len - 0.1f; s += 0.2f)
 				if (!Physics.Raycast(a + d * s + Vector3.up * 0.5f, Vector3.down, 1.1f, reachMask, QueryTriggerInteraction.Ignore)) return false;
+			return true;
+		}
+
+		/// <summary>Is a climber's way up a ladder's side free from the foot to over its top (lines 0.35 and 0.5 m out from it)?</summary>
+		static bool LadderLane(Bounds lb, Vector3 side, List<Collider> own)
+		{
+			foreach (float o in new[] { 0.35f, 0.5f })
+			{
+				Vector3 c = lb.center + side * o;
+				if (!LadderClear(new Vector3(c.x, lb.min.y + 0.6f, c.z), new Vector3(c.x, lb.max.y + 0.9f, c.z), own)) return false;
+			}
 			return true;
 		}
 
