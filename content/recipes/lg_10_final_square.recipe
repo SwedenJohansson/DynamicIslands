@@ -5959,9 +5959,12 @@ call lg_box x=-40.25 y=39.375 z=3.7 w=1.5 h=0.45 d=1.4 al=tbench
 call lg_box x=-31.85 y=39.375 z=9.7 w=1.5 h=0.45 d=1.4 al=tbench
 pop
 push at 0 0 h=0
-call lg_box x=-7 y=3 z=-82 w=0.8 h=1.2 d=2.8 al=twhite
-call lg_box x=-6.2 y=3.225 z=-82 w=0.8 h=1.65 d=2.8 al=twhite
-call lg_box x=-5.2 y=3.51 z=-82 w=1.2 h=2.22 d=2.8 al=twhite
+call lg_box x=-7.165 y=2.897 z=-82 w=0.47 h=0.995 d=2.8 al=twhite
+call lg_box x=-6.695 y=3.02 z=-82 w=0.47 h=1.24 d=2.8 al=twhite
+call lg_box x=-6.225 y=3.143 z=-82 w=0.47 h=1.485 d=2.8 al=twhite
+call lg_box x=-5.755 y=3.265 z=-82 w=0.47 h=1.73 d=2.8 al=twhite
+call lg_box x=-5.285 y=3.388 z=-82 w=0.47 h=1.975 d=2.8 al=twhite
+call lg_box x=-4.815 y=3.51 z=-82 w=0.47 h=2.22 d=2.8 al=twhite
 pop
 call lg_paint al=twhite c=#f6f5ef
 call lg_paint al=tfloor c=#d9d6cc
