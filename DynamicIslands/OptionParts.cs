@@ -38,5 +38,29 @@ namespace DynamicIslands.Editor
 		}
 
 		public static int Set(GameObject root, string key) { return Set(root, key, Color.white); }
+
+		/// <summary>As Set, for lists in the model's own measure: 1 = its height, 0 = its middle.</summary>
+		public static int SetFitted(GameObject root, string key)
+		{
+			if (root == null) return 0;
+			bool any = false;
+			Bounds b = new Bounds();
+			foreach (MeshFilter f in root.GetComponentsInChildren<MeshFilter>(true))
+			{
+				if (f.sharedMesh == null || UpgradeParts.IsPart(f.GetComponent<Renderer>())) continue;
+				Bounds m = f.sharedMesh.bounds;
+				Matrix4x4 to = root.transform.worldToLocalMatrix * f.transform.localToWorldMatrix;
+				for (int i = 0; i < 8; i++)
+				{
+					Vector3 p = to.MultiplyPoint3x4(m.center + Vector3.Scale(m.extents, new Vector3((i & 1) * 2 - 1, (i & 2) - 1, (i & 4) / 2 - 1)));
+					if (!any) { b = new Bounds(p, Vector3.zero); any = true; } else b.Encapsulate(p);
+				}
+			}
+			int n = Set(root, key);
+			if (any && n > 0)
+				foreach (Transform t in root.transform)
+					if (t.name == PartsName) { t.localPosition = b.center; t.localScale = Vector3.one * b.size.y; }
+			return n;
+		}
 	}
 }

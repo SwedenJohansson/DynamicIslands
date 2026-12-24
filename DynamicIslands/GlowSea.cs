@@ -153,7 +153,7 @@ namespace DynamicIslands.Editor
 
 		struct Dot { public Vector3 pos; public Vector3 vel; public float age, life, size, depth; public Color32 col; }
 
-		ParticleSystem sparkPs, patchPs, haloPs, stirPs;
+		ParticleSystem sparkPs, patchPs, haloPs, stirPs, jellyPs;
 		ParticleSystem.Particle[] buf;
 		Dot[] sparks = new Dot[Sparks], patches = new Dot[Patches], stirred = new Dot[Stirred];
 		int stirNext;
@@ -199,6 +199,7 @@ namespace DynamicIslands.Editor
 			patchPs = MakeSystem("Patches", Patches, PatchMaterial(), ParticleSystemRenderMode.HorizontalBillboard);
 			haloPs = MakeSystem("FishHalos", Halos, PatchMaterial(), ParticleSystemRenderMode.Billboard);
 			stirPs = MakeSystem("Stirred", Stirred, SparkMaterial(), ParticleSystemRenderMode.Billboard);
+			jellyPs = MakeSystem("JellyLight", Jellies, PatchMaterial(), ParticleSystemRenderMode.HorizontalBillboard);
 			raftLight = MakeLight("RaftLight", 18f);
 			biteLight = MakeLight("BiteLight", 6f);
 			for (int i = 0; i < Stirred; i++) stirred[i].life = 0f;
@@ -298,7 +299,7 @@ namespace DynamicIslands.Editor
 		#region Jellyfish
 
 		/// <summary>One glowing jellyfish: where it swims, how big it is, its beat.</summary>
-		class Jelly { public Transform Body; public Vector3 Pos; public float Heading, Size, Depth, Beat, Phase; }
+		class Jelly { public Transform Body; public Color Colour; public Vector3 Pos; public float Heading, Size, Depth, Beat, Phase; }
 
 		const int Jellies = 9;
 		const float JellyRange = 34f;
@@ -314,7 +315,7 @@ namespace DynamicIslands.Editor
 			// (one left behind comes back at the edge, in the dark)
 			float a = Rand(0f, Mathf.PI * 2f), d = anywhere ? Rand(6f, JellyRange * 0.8f) : JellyRange * 0.92f;
 			j.Pos = centre + new Vector3(Mathf.Cos(a) * d, 0f, Mathf.Sin(a) * d);
-			j.Heading = Rand(0f, 360f); j.Size = Rand(0.34f, 0.72f); j.Depth = Rand(0.75f, 2.2f); j.Beat = Rand(0.36f, 0.5f); j.Phase = Rand(0f, 10f);
+			j.Heading = Rand(0f, 360f); j.Size = Rand(0.34f, 0.72f); j.Depth = Rand(0f, 1f) < 0.7f ? Rand(0.05f, 0.35f) : Rand(1.2f, 2.6f); j.Beat = Rand(0.36f, 0.5f); j.Phase = Rand(0f, 10f);
 		}
 
 		/// <summary>The jellyfish drift under the waves, pushed on by each beat of the bell; they come up as the glow begins and
@@ -327,11 +328,13 @@ namespace DynamicIslands.Editor
 				PlaceJelly(j, true);
 				var go = new GameObject("Jellyfish");
 				go.transform.SetParent(transform, false);
-				OptionParts.Set(go, "Jelly", JellyColours[jellies.Count % 3 == 1 ? 1 : jellies.Count % 3 == 2 ? 2 : 0]);
+				j.Colour = JellyColours[jellies.Count % JellyColours.Length];
+				OptionParts.Set(go, "Jelly", j.Colour);
 				foreach (Renderer r in go.GetComponentsInChildren<Renderer>(true)) { r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; r.receiveShadows = false; }
 				j.Body = go.transform;
 				jellies.Add(j);
 			}
+			int lights = 0;
 			foreach (Jelly j in jellies)
 			{
 				if (j.Body == null) continue;
@@ -341,11 +344,17 @@ namespace DynamicIslands.Editor
 				float shut = t < 0.3f ? Mathf.Sin(t / 0.3f * Mathf.PI * 0.5f) : Mathf.Cos((t - 0.3f) / 0.7f * Mathf.PI * 0.5f);
 				j.Heading += Mathf.Sin(Time.time * 0.13f + j.Phase) * 6f * dt;
 				j.Pos += Quaternion.Euler(0f, j.Heading, 0f) * Vector3.forward * ((0.12f + 0.5f * shut) * dt);
-				float y = SeaY(j.Pos.x, j.Pos.z) - j.Depth - j.Size * 0.8f + 0.18f * shut - (1f - level) * 7f;
+				// (Depth: of the bell's top - most swim right under the waves, where they show from the raft)
+				float sea = SeaY(j.Pos.x, j.Pos.z), y = sea - j.Depth - j.Size * 0.8f + 0.12f * shut - (1f - level) * 7f;
 				j.Body.position = new Vector3(j.Pos.x, y, j.Pos.z);
 				j.Body.rotation = Quaternion.Euler(0f, j.Heading, 0f) * Quaternion.Euler(16f + 6f * shut, 0f, 5f * Mathf.Sin(Time.time * 0.4f + j.Phase));
 				j.Body.localScale = new Vector3(1f - 0.2f * shut, 1f + 0.16f * shut, 1f - 0.2f * shut) * j.Size;
+				// (its light on the water over it, brighter with each beat)
+				Color glow = j.Colour * (level * (0.16f + 0.4f * shut) * Mathf.Clamp01(1.3f - 0.35f * j.Depth));
+				glow.a = 1f;
+				buf[lights++] = new ParticleSystem.Particle { position = new Vector3(j.Pos.x, sea + 0.1f, j.Pos.z), startSize = j.Size * (6f + 2f * shut), startColor = glow, startLifetime = 10f, remainingLifetime = 5f };
 			}
+			jellyPs.SetParticles(buf, lights);
 		}
 
 		#endregion

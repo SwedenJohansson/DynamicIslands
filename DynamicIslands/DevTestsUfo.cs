@@ -56,7 +56,9 @@ namespace DynamicIslands
 			Check(ref ok, u != null && UfoSightings.Started == startedBefore + 1, "a saucer in the sky");
 			if (u == null) { Fail("ufo: no saucer"); yield break; }
 			Check(ref ok, u.GetComponentsInChildren<Collider>(true).Length == 0, "no colliders (looks only)");
-			Check(ref ok, u.GetComponentsInChildren<Renderer>().Length >= 16, "built of " + u.GetComponentsInChildren<Renderer>().Length + " parts");
+			Transform hull = u.GetComponentsInChildren<Transform>().FirstOrDefault(t => t.name == OptionParts.PartsName);
+			int hullTris = hull == null ? 0 : hull.GetComponentsInChildren<MeshFilter>().Where(m => m.sharedMesh != null).Sum(m => (int)Enumerable.Range(0, m.sharedMesh.subMeshCount).Sum(k => (long)m.sharedMesh.GetIndexCount(k)) / 3);
+			Check(ref ok, hullTris > 3000 && u.GetComponentsInChildren<Renderer>().Length >= 8, "its own hull of " + hullTris + " triangles, " + u.GetComponentsInChildren<Renderer>().Length + " parts with the rim lights");
 
 			// It moves: about Reach * 2 / seconds metres a second, high up
 			Vector3 a = u.transform.position;

@@ -366,6 +366,7 @@
     <Compile Include="DevTestsLevelsMore.cs" />
     <Compile Include="DevTestsUpgradeShots.cs" />
     <Compile Include="DevTestsModels.cs" />
+    <Compile Include="DevTestsOptionLooks.cs" />
     <Compile Include="DevTestsUpgradeParts.cs" />
     <Compile Include="DevTestsUpgradeGear.cs" />
     <Compile Include="DevTestsRaftUpgrades.cs" />

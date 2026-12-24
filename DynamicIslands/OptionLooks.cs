@@ -16,12 +16,13 @@ namespace DynamicIslands.Editor
 	public static class OptionLooks
 	{
 		static float nextAnimals, nextRaft;
+		static int floorCount = -1, floorLast;
 		// (what each model has now, by its instance)
 		static readonly Dictionary<int, string> animals = new Dictionary<int, string>(), storages = new Dictionary<int, string>(), floors = new Dictionary<int, string>();
 
 		static void Log(string msg) { Debug.Log("[CUSTOM ISLANDS] [looks] " + msg); }
 
-		internal static void Reset() { animals.Clear(); storages.Clear(); floors.Clear(); nextAnimals = nextRaft = 0f; }
+		internal static void Reset() { animals.Clear(); storages.Clear(); floors.Clear(); nextAnimals = nextRaft = 0f; floorCount = -1; }
 
 		public static void Tick()
 		{
@@ -32,7 +33,7 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>Looks at everything again at once (tests, an option changed).</summary>
-		internal static void Now() { nextAnimals = nextRaft = 0f; Tick(); }
+		internal static void Now() { nextAnimals = nextRaft = 0f; floorCount = -1; Tick(); }
 
 		static bool Forget(Dictionary<int, string> kept, HashSet<int> seen)
 		{
@@ -65,7 +66,9 @@ namespace DynamicIslands.Editor
 				// (the look of its level, or of the nearest one below that this kind has)
 				for (int level = MonsterDifficulty.Current; level > MonsterDifficulty.Normal; level--)
 					if (OptionParts.SpecOf(kind + level) != null) { key = kind + level; break; }
-			if (NightDanger.On && NightDanger.IsNight && OptionParts.SpecOf(kind + "Eyes") != null) key += (key.Length > 0 ? "+" : "") + kind + "Eyes";
+			// (Nightmare's and the giant's own eyes are lit already)
+			bool lit = key == kind + MonsterDifficulty.Nightmare || key == "SharkGiant";
+			if (!lit && NightDanger.On && NightDanger.IsNight && OptionParts.SpecOf(kind + "Eyes") != null) key += (key.Length > 0 ? "+" : "") + kind + "Eyes";
 			return key;
 		}
 
@@ -149,17 +152,24 @@ namespace DynamicIslands.Editor
 		{
 			bool on = WorldOptions.On(WorldOptions.IronRaft);
 			if (!on && floors.Count == 0) return;
+			// (only when a block came or went: going through a big raft every time would cost frames)
+			List<Block> placed = BlockCreator.GetPlacedBlocks();
+			int count = placed != null ? placed.Count : 0, last = count > 0 && placed[count - 1] != null ? placed[count - 1].GetInstanceID() : 0;
+			if (on && count == floorCount && last == floorLast) return;
+			floorCount = on ? count : -1; floorLast = last;
 			var seen = new HashSet<int>();
+			List<Block> all = (placed ?? new List<Block>()).Where(b => b != null && b.name.Contains("Foundation") && !b.name.Contains("Counter")).ToList();
 			if (on)
 			{
-				Dictionary<Vector2Int, Block> grid = StormSeas.Grid(StormSeas.Foundations());
+				Dictionary<Vector2Int, Block> grid = StormSeas.Grid(all);
 				foreach (var kv in grid)
 				{
 					int open = 0, id = kv.Value.GetInstanceID();
 					for (int i = 0; i < StormSeas.Sides.Length; i++) if (!grid.ContainsKey(kv.Key + StormSeas.Sides[i])) open |= 1 << i;
 					seen.Add(id);
 					// (its open sides in its own turned axes: a floor can be placed any way round)
-					string key = open == 0 ? "" : IronOf(kv.Value, open), was;
+					// (a three-cornered floor has no straight edges along the grid)
+					string key = open == 0 || kv.Value.name.Contains("Triangular") ? "" : IronOf(kv.Value, open), was;
 					if (!floors.TryGetValue(id, out was)) was = "";
 					if (key == was) continue;
 					floors[id] = key;
@@ -168,7 +178,7 @@ namespace DynamicIslands.Editor
 				Forget(floors, seen);
 				return;
 			}
-			foreach (Block b in StormSeas.Foundations()) if (b != null && floors.ContainsKey(b.GetInstanceID())) OptionParts.Set(b.gameObject, null);
+			foreach (Block b in all) if (b != null && floors.ContainsKey(b.GetInstanceID())) OptionParts.Set(b.gameObject, null);
 			floors.Clear();
 		}
 

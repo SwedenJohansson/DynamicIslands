@@ -182,6 +182,9 @@ namespace DynamicIslands.Editor
 
 		static readonly Dictionary<string, Material> materials = new Dictionary<string, Material>();
 		static readonly Dictionary<string, Texture2D> textures = new Dictionary<string, Texture2D>();
+		/// <summary>See-through things are drawn after the sea: in its own turn (3000) the sea was painted over them wherever it
+		/// lay behind.</summary>
+		internal const int OverSea = 3001;
 
 		/// <summary>A material by its name in the part lists; "tint", "deep", "glow" and "glass" take the model's own colour;
 		/// "#rrggbb/steel" is another material (steel) in that colour.</summary>
@@ -210,7 +213,7 @@ namespace DynamicIslands.Editor
 				// (lit by itself: bright at night too)
 				m = new Material(Shader.Find("Unlit/Color") ?? Shader.Find("Legacy Shaders/Self-Illumin/Diffuse") ?? Shader.Find("Sprites/Default")) { color = c };
 			}
-			else if (l.Kind == "glass") m = new Material(Shader.Find("Sprites/Default")) { color = c };
+			else if (l.Kind == "glass") m = new Material(Shader.Find("Sprites/Default")) { color = c, renderQueue = OverSea };
 			else
 			{
 				m = new Material(Shader.Find("Standard") ?? Shader.Find("Legacy Shaders/Diffuse")) { color = c, mainTexture = TextureOf(l.Kind) };

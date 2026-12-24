@@ -128,7 +128,7 @@ namespace DynamicIslands.Editor
 				else Untint(r);
 			}
 			// (and its own bands, studs and crest: a silver or golden barrel is told by its shape too)
-			OptionParts.Set(p.gameObject, !on ? null : c == GoldTint ? "BarrelGold" : "BarrelSilver");
+			OptionParts.SetFitted(p.gameObject, !on ? null : c == GoldTint ? "BarrelGold" : "BarrelSilver");
 		}
 
 		/// <summary>Only this mod's tinted copies back to the material's own textures: the rest of the renderer's property block stays

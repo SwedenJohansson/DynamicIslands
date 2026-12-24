@@ -222,6 +222,28 @@ namespace DynamicIslands
 			return name;
 		}
 
+		/// <summary>A graphics buffer's bytes. In one go, a model that doesn't bend came back as zeros over 16 KB: then piece by
+		/// piece, and then the other way Unity has.</summary>
+		static byte[] UpFetch(GraphicsBuffer b)
+		{
+			var d = new byte[b.stride * b.count];
+			b.GetData(d);
+			if (d.Any(x => x != 0)) return d;
+			int step = Mathf.Max(1, 8192 / b.stride) * b.stride;
+			try { for (int at = 0; at < d.Length; at += step) b.GetData(d, at, at, Mathf.Min(step, d.Length - at)); }
+			catch (Exception e) { Log("  (piece by piece: " + e.Message + ")"); }
+			if (d.Any(x => x != 0)) { Log("  (fetched piece by piece: " + d.Length + " bytes)"); return d; }
+			try
+			{
+				AsyncGPUReadbackRequest q = AsyncGPUReadback.Request(b);
+				q.WaitForCompletion();
+				if (!q.hasError) q.GetData<byte>().CopyTo(d);
+				Log("  (fetched by readback: " + d.Length + " bytes, " + (q.hasError ? "error" : d.Any(x => x != 0) ? "fine" : "zeros") + ")");
+			}
+			catch (Exception e) { Log("  (by readback: " + e.Message + ")"); }
+			return d;
+		}
+
 		/// <summary>A mesh's points, texture places, triangles and (bending ones) first bones: also of the ones Raft keeps only
 		/// on the graphics card, as most are - their buffers fetched back and read byte by byte (put into a new Mesh, everything
 		/// over 16 KB came out as zeros).</summary>
@@ -235,7 +257,7 @@ namespace DynamicIslands
 			}
 			var data = new byte[m.vertexBufferCount][]; var stride = new int[m.vertexBufferCount];
 			for (int k = 0; k < data.Length; k++)
-				using (GraphicsBuffer b = m.GetVertexBuffer(k)) { stride[k] = b.stride; data[k] = new byte[b.stride * b.count]; b.GetData(data[k]); }
+				using (GraphicsBuffer b = m.GetVertexBuffer(k)) { stride[k] = b.stride; data[k] = UpFetch(b); }
 			int n = m.vertexCount;
 			Func<VertexAttribute, int, float[]> read = (a, want) =>
 			{
@@ -261,8 +283,7 @@ namespace DynamicIslands
 			var tr = new List<int>();
 			using (GraphicsBuffer b = m.GetIndexBuffer())
 			{
-				var d = new byte[b.stride * b.count];
-				b.GetData(d);
+				byte[] d = UpFetch(b);
 				for (int k = 0; k < m.subMeshCount; k++)
 				{
 					SubMeshDescriptor sm = m.GetSubMesh(k);

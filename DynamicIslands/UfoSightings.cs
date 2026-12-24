@@ -276,6 +276,7 @@ namespace DynamicIslands.Editor
 			// The night glow: a soft halo (faces the camera) and a light under the saucer
 			haloMat = Unlit(new Color(GlowColor.r, GlowColor.g, GlowColor.b, 0f));
 			haloMat.mainTexture = HaloTexture();
+			haloMat.renderQueue = UpgradeParts.OverSea;
 			halo = Part(PrimitiveType.Quad, transform, Vector3.zero, new Vector3(Diameter * 2.6f, Diameter * 2.6f, 1f), haloMat, "Halo").transform;
 			var lg = new GameObject("Glow");
 			lg.transform.SetParent(transform, false);

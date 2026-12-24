@@ -1,0 +1,193 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using DynamicIslands.Editor;
+using RaftModLoader;
+using UnityEngine;
+
+namespace DynamicIslands
+{
+	/// <summary>
+	/// Dev tests of the world options' own 3D looks (OptionLooks, OptionParts): CIOptionParts checks every part list,
+	/// CIOptionLooks that the options put them on and take them off, CIOptionShots photographs any list on Raft's model.
+	/// </summary>
+	public static partial class DevTests
+	{
+		[ConsoleCommand(name: "CIOptionParts", docs: "Dev, world or menu: every part list of the world options' looks makes triangles in known materials, and no two are the same. 'CIOptionParts file <path>' tries lists out in game before they are in the code ('= Name' heads each; no path: the mod's own again)")]
+		public static void OptionPartsCommand(string[] args)
+		{
+			if (args != null && args.Length > 0 && args[0] == "file")
+			{
+				OptionParts.Tried.Clear();
+				if (args.Length > 1)
+				{
+					string name = null; var sb = new StringBuilder();
+					foreach (string line in File.ReadAllLines(string.Join(" ", args.Skip(1).ToArray())).Concat(new[] { "= " }))
+					{
+						if (!line.StartsWith("= ")) { sb.Append(line).Append('\n'); continue; }
+						if (name != null) OptionParts.Tried[name] = sb.ToString();
+						name = line.Substring(2).Split('|')[0].Trim(); sb.Length = 0;
+					}
+				}
+				OptionLooks.Reset();
+				Log("PASS: option parts tried out: " + OptionParts.Tried.Count + " list(s)");
+				return;
+			}
+			bool ok = true;
+			int shapes = 0, tris = 0;
+			var seen = new Dictionary<string, string>();
+			foreach (string k in OptionPartsSpecs.All.Keys)
+			{
+				string spec = OptionPartsSpecs.All[k], other;
+				try
+				{
+					UpgradePartsMesh m = UpgradePartsMesh.Make(spec);
+					int t = m.Groups.Sum(g => g.Tris.Sum(x => x.Count)) / 3;
+					shapes += m.Shapes; tris += t;
+					string[] unknown = m.Groups.SelectMany(g => g.Mats).Where(x => !(x[0] == '#' && x.IndexOf('/') == 7 && UpgradePartsSpecs.Materials.ContainsKey(x.Substring(8))) && !UpgradePartsSpecs.Materials.ContainsKey(x)).Distinct().ToArray();
+					bool sound = m.Groups.All(g => g.V.All(v => !float.IsNaN(v.x + v.y + v.z)) && g.N.All(n => Mathf.Abs(n.magnitude - 1f) < 0.01f));
+					if (m.Shapes < 1 || t < 12 || t > 16000 || unknown.Length > 0 || !sound) Check(ref ok, false, k + ": " + m.Shapes + " shapes, " + t + " triangles" + (unknown.Length > 0 ? ", unknown material " + string.Join(", ", unknown) : "") + (sound ? "" : ", a point or normal is off"));
+				}
+				catch (Exception e) { Check(ref ok, false, k + ": " + e.Message); }
+				if (seen.TryGetValue(spec, out other)) Check(ref ok, false, k + ": the same parts as " + other);
+				seen[spec] = k;
+			}
+			if (ok) Log("PASS: option parts (" + OptionPartsSpecs.All.Count + " lists, " + shapes + " shapes, " + tris + " triangles)"); else Fail("option parts");
+		}
+
+		/// <summary>The mod's own parts on a model, or null.</summary>
+		static Transform OlParts(GameObject root) { return root == null ? null : root.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t != null && t.name == OptionParts.PartsName && t.GetComponentInChildren<Renderer>(true) != null); }
+
+		[ConsoleCommand(name: "CIOptionLooks", docs: "Dev, world (host): the world options put their own 3D parts on and take them off - the shark by monster level (none at Normal, another list for Fierce, Savage and Nightmare), its eyes at night with Night is dangerous, a silver and a golden barrel (and none once it turns plain), the padlock of a private storage in its builder's colour, iron on the raft's outer edges with Iron raft. No part has a collider. Puts every option back.")]
+		public static void OptionLooksCommand(string[] args) { StartTest(OptionLooksRoutine()); }
+
+		static IEnumerator OptionLooksRoutine()
+		{
+			bool ok = true;
+			int levelBefore = MonsterDifficulty.Current;
+			var before = WorldOptions.Current.ToList();
+			Action<string, bool> put = (key, on) =>
+			{
+				var o = WorldOptions.Current.ToList();
+				o.Remove(key); if (on) o.Add(key);
+				WorldOptions.Set(o);
+			};
+			// The sharks and the other monsters
+			AI_NetworkBehaviour shark = Editor.Animals.All.FirstOrDefault(a => a != null && a.behaviourType == AI_NetworkBehaviourType.Shark && !RogueShark.IsRogue(a));
+			if (shark == null) Log("  (no shark in the world: its looks aren't checked)");
+			else
+			{
+				put(WorldOptions.NightDanger, false);
+				var keys = new List<string>();
+				foreach (int l in new[] { MonsterDifficulty.Normal, MonsterDifficulty.Fierce, MonsterDifficulty.Savage, MonsterDifficulty.Nightmare })
+				{
+					MonsterDifficulty.Set(l);
+					OptionLooks.Now();
+					yield return null;
+					GameObject body = OptionLooks.BodyRoot(shark);
+					string key = OptionLooks.KeyOf(shark);
+					bool has = OlParts(body) != null;
+					Check(ref ok, l == MonsterDifficulty.Normal ? key == "" && !has : key != "" && has && !keys.Contains(key), "shark at monster level " + l + ": " + (key == "" ? "Raft's own" : key) + (has ? ", parts on" : ", no parts"));
+					keys.Add(key);
+				}
+				MonsterDifficulty.Set(MonsterDifficulty.Normal);
+				put(WorldOptions.NightDanger, true);
+				foreach (bool night in new[] { true, false })
+				{
+					NightDanger.TestNight = night;
+					OptionLooks.Now();
+					yield return null;
+					string key = OptionLooks.KeyOf(shark);
+					Check(ref ok, night ? key == "SharkEyes" && OlParts(OptionLooks.BodyRoot(shark)) != null : key == "" && OlParts(OptionLooks.BodyRoot(shark)) == null, "Night is dangerous, " + (night ? "night: glowing eyes" : "day: Raft's own eyes") + " (" + key + ")");
+				}
+				NightDanger.TestNight = null;
+			}
+			// A private storage and the iron edges, on blocks the test puts there itself
+			Dictionary<Vector2Int, Block> grid = StormSeas.Grid(StormSeas.Foundations());
+			put(WorldOptions.IronRaft, true);
+			OptionLooks.Now();
+			yield return null;
+			int edges = 0, wrong = 0;
+			foreach (var kv in grid)
+			{
+				bool edge = StormSeas.Sides.Any(s => !grid.ContainsKey(kv.Key + s));
+				if (edge) edges++;
+				if (edge != (OlParts(kv.Value.gameObject) != null)) wrong++;
+			}
+			Check(ref ok, edges > 0 && wrong == 0, "Iron raft: iron on the " + edges + " outer floors only (" + wrong + " wrong of " + grid.Count + ")");
+			put(WorldOptions.IronRaft, false);
+			OptionLooks.Now();
+			yield return null;
+			Check(ref ok, grid.Values.All(b => b == null || OlParts(b.gameObject) == null), "Iron raft off: no iron left");
+			// No part of any look can be bumped into
+			int colliders = Resources.FindObjectsOfTypeAll<Collider>().Count(c => c != null && c.transform.parent != null && c.GetComponentsInParent<Transform>(true).Any(t => t.name == OptionParts.PartsName));
+			Check(ref ok, colliders == 0, "no part has a collider (" + colliders + ")");
+			MonsterDifficulty.Set(levelBefore);
+			WorldOptions.Set(before);
+			OptionLooks.Now();
+			if (ok) Log("PASS: option looks"); else Fail("option looks");
+		}
+
+		[ConsoleCommand(name: "CIOptionShots", docs: "Dev, world: pictures shot_ol_<what>_<list>.png of a model wearing part lists, a copy posed over the raft in midday light. CIOptionShots <animal kind, storage or block name> <list or -> [more lists] [yaw=<deg>] [pitch=<deg>] [zoom=<x>]")]
+		public static void OptionShotsCommand(string[] args) { StartTest(OptionShotsRoutine(args ?? new string[0])); }
+
+		static IEnumerator OptionShotsRoutine(string[] args)
+		{
+			var words = args.Where(a => a.IndexOf('=') < 0).ToList();
+			Func<string, float, float> num = (k, d) => { string v = args.FirstOrDefault(a => a.StartsWith(k + "=")); float f; return v != null && float.TryParse(v.Substring(k.Length + 1), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out f) ? f : d; };
+			if (words.Count < 2) { Fail("CIOptionShots <what> <list or -> ..."); yield break; }
+			string what = words[0];
+			GameObject model = null;
+			foreach (AI_NetworkBehaviour a in Resources.FindObjectsOfTypeAll<AI_NetworkBehaviour>().Where(x => x != null && string.Equals(x.behaviourType.ToString(), what, StringComparison.OrdinalIgnoreCase)).OrderBy(x => x.gameObject.scene.IsValid() ? 0 : 1))
+			{
+				model = OptionLooks.BodyRoot(a);
+				if (model != null) break;
+			}
+			if (model == null)
+				foreach (Block b in Resources.FindObjectsOfTypeAll<Block>()) if (b != null && UpgradeParts.CleanName(b.gameObject) == what) { model = b.gameObject; break; }
+			if (model == null)
+				foreach (PickupItem_Networked p in Resources.FindObjectsOfTypeAll<PickupItem_Networked>()) if (p != null && UpgradeParts.CleanName(p.gameObject).IndexOf(what, StringComparison.OrdinalIgnoreCase) >= 0) { model = p.gameObject; break; }
+			Vector3? raft = CustomIslandSpawner.RaftPosition;
+			if (model == null || !raft.HasValue) { Fail("option shots: no " + what + " to copy"); yield break; }
+			int shots = 0;
+			foreach (string key in words.Skip(1))
+			{
+				var holder = new GameObject("CITEST_OptionShot");
+				holder.SetActive(false);
+				GameObject copy = UnityEngine.Object.Instantiate(model, holder.transform);
+				foreach (MonoBehaviour m in copy.GetComponentsInChildren<MonoBehaviour>(true)) if (m != null) UnityEngine.Object.DestroyImmediate(m);
+				foreach (Collider c in copy.GetComponentsInChildren<Collider>(true)) if (c != null) c.enabled = false;
+				foreach (Rigidbody r in copy.GetComponentsInChildren<Rigidbody>(true)) if (r != null) r.isKinematic = true;
+				foreach (Animator an in copy.GetComponentsInChildren<Animator>(true)) if (an != null) an.enabled = false;
+				copy.SetActive(true);
+				holder.transform.position = raft.Value + Vector3.up * 14f;
+				copy.transform.localPosition = Vector3.zero;
+				copy.transform.localRotation = Quaternion.identity;
+				OptionParts.Set(copy, key == "-" ? null : key, OptionLooks.ColourOf(76561198000000001UL));
+				holder.SetActive(true);
+				yield return null;
+				yield return null;
+				Bounds b = new Bounds(holder.transform.position, Vector3.zero);
+				bool any = false;
+				foreach (Renderer r in copy.GetComponentsInChildren<Renderer>())
+				{
+					if (!r.enabled || r is ParticleSystemRenderer) continue;
+					var sk = r as SkinnedMeshRenderer;
+					if (sk != null) sk.updateWhenOffscreen = true;
+					if (!any) { b = r.bounds; any = true; } else b.Encapsulate(r.bounds);
+				}
+				yield return null;
+				Vector3 dir = Quaternion.Euler(num("pitch", 14f), 0f, 0f) * Vector3.back;
+				dir = Quaternion.Euler(0f, num("yaw", 135f), 0f) * dir;
+				yield return CameraShot(b.center + dir * (b.extents.magnitude * 2.1f / num("zoom", 1f)), b.center, "ol_" + what + "_" + (key == "-" ? "Raft" : key.Replace('@', '_').Replace('+', '_')));
+				shots++;
+				UnityEngine.Object.Destroy(holder);
+				yield return null;
+			}
+			Log("PASS: option shots (" + shots + ")");
+		}
+	}
+}
