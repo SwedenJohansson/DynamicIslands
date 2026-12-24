@@ -154,6 +154,15 @@ namespace DynamicIslands
 			if (model == null || !raft.HasValue) { Fail("option shots: no " + what + " to copy"); yield break; }
 			int shots = 0;
 			SetHour(num("hour", 12f));
+			// (the box round each piece in the model's own measure: for placing parts on a model whose shape can't be read)
+			if (words.Contains("-"))
+				foreach (MeshFilter f in model.GetComponentsInChildren<MeshFilter>(true).Where(f => f.sharedMesh != null && !UpgradeParts.IsPart(f.GetComponent<Renderer>())).Take(12))
+				{
+					Matrix4x4 to = model.transform.worldToLocalMatrix * f.transform.localToWorldMatrix;
+					Bounds m = f.sharedMesh.bounds, own = new Bounds(to.MultiplyPoint3x4(m.center), Vector3.zero);
+					for (int i = 0; i < 8; i++) own.Encapsulate(to.MultiplyPoint3x4(m.center + Vector3.Scale(m.extents, new Vector3((i & 1) * 2 - 1, (i & 2) - 1, (i & 4) / 2 - 1))));
+					Log("  " + what + " " + f.name + (f.gameObject.activeInHierarchy ? "" : " (hidden)") + ": " + own.min.ToString("F3") + " to " + own.max.ToString("F3"));
+				}
 			foreach (string key in words.Skip(1))
 			{
 				var holder = new GameObject("CITEST_OptionShot");
