@@ -194,8 +194,30 @@ namespace DynamicIslands.Editor
 			Debug.Log("[CUSTOM ISLANDS] Quest step skipped by host: " + e.HostName + " quest " + (n + 1) + " step " + (step + 1) + " (" + s.Type + (s.Target.Length > 0 ? " " + s.Target : "") + (given.Length > 0 ? "; " + given : "") + ")");
 			// (the item or signal may have moved it on already - the counted check runs inside Give/Set; else as QuestTest step)
 			if (QuestTracker.StepOf(e, n) == step) QuestTracker.JumpTo(e, n, step + 1);
+			string put = ToTimedStart(e, q, step, QuestTracker.StepOf(e, n));
+			if (put.Length > 0) Debug.Log("[CUSTOM ISLANDS] Quest step skip: " + put);
 			IslandWorldState.Save();
 			return QuestTracker.StepOf(e, n) > step;
+		}
+
+		/// <summary>12-24: a "reach" step skipped into a timed step (Wren's Move: the chalk line, then the 70 s race) puts the host's
+		/// player in the step's zone - the clock starts with the timed step, so a skip from behind the house began the race 40 m
+		/// short of the line, the time ran out and the quest went back to the line: the skip had done nothing. Only near the
+		/// island (far off, the clock waits and the player is left where they are) and only into a zone that is shown.</summary>
+		static string ToTimedStart(IslandWorldState.Entry e, IslandQuest q, int skipped, int now)
+		{
+			try
+			{
+				IslandQuest.Step s = q.Steps[skipped];
+				if (s.Type != "reach" || now != skipped + 1 || now >= q.Steps.Count || q.Steps[now].Seconds <= 0 || e.Root == null || !Behaviours.Near(e)) return "";
+				string target = s.Target.Trim();
+				IslandObjectRef z = Behaviours.RefsOf(e).FirstOrDefault(r => r.gameObject.activeInHierarchy && r.ObjectName == ContentCatalog.TriggerZone
+					&& string.Equals(target, IslandQuest.Clean(ObjectProps.Get(r.Props, ObjectProps.ZoneId)), StringComparison.OrdinalIgnoreCase));
+				if (z == null) return "";
+				Behaviours.Teleport(z.transform.position + Vector3.up * 0.5f);
+				return "the host's player put in zone '" + target + "', where the timed step after it starts";
+			}
+			catch (Exception x) { Debug.LogWarning("[CUSTOM ISLANDS] Quest step skip, to the timed start: " + x.Message); return ""; }
 		}
 
 		/// <summary>Host: what doing the step would have left behind, so the steps after it can be done. Returns what was done (for the log).</summary>
@@ -372,6 +394,17 @@ namespace DynamicIslands.Editor
 		static string UseSender(IslandWorldState.Entry e, string sig)
 		{
 			if (e == null || e.Root == null || Behaviours.HasSignal(e, sig)) return "";
+			// (12-24: a step that waits for an order puzzle's own signal "order:group" - The Whale Road's "order:Song" - has no
+			// object sending it by name: the puzzle solved as its last right press would, its pieces' "solved" events with it.
+			// Before, only the bare signal came and the aurora those events show stayed hidden)
+			if (sig.Trim().StartsWith("order:", StringComparison.OrdinalIgnoreCase))
+				foreach (IslandObjectRef r in Behaviours.RefsOf(e).ToList())
+				{
+					ObjAction o = Behaviours.ActionsOf(e, r.Index, "use").FirstOrDefault(x => x.Verb == OrderPuzzle.Verb);
+					if (o == null || !string.Equals(OrderPuzzle.SignalOf(OrderPuzzle.GroupOf(o)), sig.Trim(), StringComparison.OrdinalIgnoreCase)) continue;
+					string g = OrderPuzzle.SolveAt(e, r.Index);
+					if (g != null) return "order puzzle '" + g + "' solved (sends " + sig + ")";
+				}
 			Func<ObjAction, bool> sends = a => a.Verb == "signal" && string.Equals(a.Arg.Trim(), sig, StringComparison.OrdinalIgnoreCase);
 			List<IslandObjectRef> senders = Behaviours.RefsOf(e).Where(r => EventDoing(e, r.Index, sends) != null).ToList();
 			foreach (IslandObjectRef r in senders)
@@ -448,7 +481,10 @@ namespace DynamicIslands.Editor
 			Behaviours.Fire(e, index, ev, true, true);
 		}
 
-		static readonly string[] DoneEvents = { "use", "solved", MechFeatures.StackEvent };
+		// (12-24: and an islander's answer - Supper for Eight's "accused" comes from Mrs. Marsh's third answer, with the
+		// journal page of the next steps: skipped, only the signal came and the page was never given)
+		static readonly string[] DoneEvents = { "use", "solved", MechFeatures.StackEvent,
+			Islanders.ChoicePrefix + "1", Islanders.ChoicePrefix + "2", Islanders.ChoicePrefix + "3" };
 		static string EventDoing(IslandWorldState.Entry e, int index, Func<ObjAction, bool> what)
 		{
 			foreach (string ev in DoneEvents)

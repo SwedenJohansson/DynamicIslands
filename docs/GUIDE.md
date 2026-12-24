@@ -407,13 +407,15 @@ counts the step as done: the quest moves on as if you had done it (the next step
 quest after the last one), and what the step would have given is given, so the steps after it can still be done: a
 **collect** step uses the shown object whose use gives the item, as you would (a lantern you take,
 which brings its islander out), or gives the crew the story items it is short of when none does, a **signal** step uses the shown object whose
-use sends its signal, as you would (a bell rope makes it night too; an order puzzle whose solving sends it is solved,
-with all its **solved** actions), or sends the signal itself when no object does
+use sends its signal, as you would (a bell rope makes it night too; an order puzzle whose solving sends it, or whose own `order:` signal the step waits for, is solved,
+with all its **solved** actions; an islander's answer that sends it is given, with what it gives such as a journal page), or sends the signal itself when no object does
 (or puts its object in the state it waits for, such as `Gate=open`; an object used this way uses up the story items it takes, as
 it would for you, but not common items such as planks or rope), a **look**, **still** or **dark** step sets off
 what doing it sets off, and a **read**, **reach** or **talk** step sets off the note, zone or
 islander it names as if the host had read it, walked in or talked: what that gives or opens (items, a door, the next
-island's signal, a journal page) comes, and it counts as done, so doing it for real later gives nothing twice. On an
+island's signal, a journal page) comes, and it counts as done, so doing it for real later gives nothing twice (a
+**reach** step before a timed step, such as the start line of a race, also puts the host in its zone when they are at
+the island, so the clock starts there). On an
 island the host hasn't loaded this happens when the island loads. An open step opens its chest for the host (its loot and
 what opening it does; a chest that opens on a signal, such as a number box's, has that object used first), a set step finishes its set and a light-up step switches the group's lights on, each once, and a
 **counter** step ("set all nine pieces") uses the shown objects that count it up, as the player would (their gates
@@ -2093,7 +2095,7 @@ Select any object → **Behaviour & events...**. No code needed:
   wants **3** generator parts (the object panel's **Parts needed**, 1-6); old islands keep theirs.
 - **Carry, lure, collapse and move** (2026-10-24): the action **pick up (carry)** (`carry|`, the object panel's **Players
   carry it**) lets the player who uses the object pick it up: it goes in front of them, they can't jump or ride a
-  zipline meanwhile, and the use key puts it down in front - on the ground or on top of another piece; a hit (or
+  zipline meanwhile, and the use key puts it down in front - on the ground or on top of another piece, never through a wall; a hit (or
   dying) drops it. **Snap** puts it down on a grid (0.25-2 m) turned in 90-degree steps. One player carries one piece,
   and a piece one player at a time (the host decides); where it was left is kept, after a reload and for players who
   join. Give the pieces a name and a zone a **Stack target** ([5.4](#54-trigger-zones-and-ambushes)) for "stack 4 crates
@@ -2312,8 +2314,8 @@ walks the same way back. The walk runs on the world's clock, so every player in 
 same place without extra traffic; it still talks when spoken to. The group warns about a place the island doesn't have.
 
 **Escort step** (3.4). The quest step **Escort** (`Mia@camp`) asks the players to bring an islander to a trigger zone.
-While it is the current step the islander follows the nearest player and waits when they are more than 12 m away;
-inside the zone it stops, the step is done and it stays there (after a reload too). The host leads it, so all players
+While it is the current step the islander follows the nearest player (2.5 m behind) and waits when they are more than
+12 m away; once that player stands in the zone it walks on into it. Inside the zone it stops, the step is done and it stays there (after a reload too). The host leads it, so all players
 see it walk. The **▾** lists the island's islanders and zones; the plan check warns when either is missing.
 
 **Tame step** (3.4). The quest step **Tame** (`Goat@pen`, with a count) asks the players to tame animals of the
@@ -5718,7 +5720,7 @@ computer of five small tests (any three open the way: one player can do them all
 polar bear roams Yesterday's Winter - keep away from her. Two optional hard caves are best done by two players: the Wintering Cage
 under the Tin Moon Fair's second mesa (a huge hyena who calls her pack at half health) and the Kiln in the foot of
 Wren's Move's volcano (a huge boar); each guards a chest of titanium, parts and a hat. All of Raft's story blueprints are in the islands' chests
-and rewards. Two islands have a tall white glass tower of eight floors with a working lift: the Moonshot Tower in the Tin Moon Fair's Tomorrow Town and the Quill Games building on the Final Square. Their rooms hold loot to search (drawers, cupboards, coins) and one quest step each - the rocket's course card, and the telescope on the roof that shows the whole board; ladders join the floors. Five islands have something sunk to dive to, about nine metres down and a swim off the beach, with a note on the beach pointing the way: a supply boat (Wirewalker), the prompter's cottage (The Green Room), a small submarine (Wren's Move), the night ferry (The Quiet Table) and an old house (Somewhere to Stay). Each has a chest of materials and coins, an air pocket, glowing bottles and fish round it - stingrays, anglerfish or pufferfish. As in Raft's own houses, roofed rooms have piles of planks, scrap or plastic to pick up beside the furniture, and about half the chests on the first six islands hold a few trade coins. Side quests on eight islands send you under water for giant clams, behind vines, up to the harbour light, into a powder shed with a plunger, round the rigging yard and the prop store, to a radio with a lost code and down the jetty for Marit; each one keeps its step when you leave and come back. The last note of the story comes from Wren herself. The library shows it first, as **RECOMMENDED**.
+and rewards. Two islands have a tall white glass tower of eight floors with a working lift: the Moonshot Tower in the Tin Moon Fair's Tomorrow Town and the Quill Games building on the Final Square. Their rooms hold loot to search (drawers, cupboards, coins) and one quest step each - the rocket's course card, and the telescope on the roof that shows the whole board; ladders join the floors. Five islands have something sunk to dive to, about nine metres down and a swim off the beach, with a note on the beach pointing the way: a supply boat (Wirewalker), the prompter's cottage (The Green Room), a small submarine (Wren's Move), the night ferry (The Quiet Table) and an old house (Somewhere to Stay). Each has a chest of materials and coins, an air pocket, glowing bottles and fish round it - stingrays, anglerfish or pufferfish. As in Raft's own houses, roofed rooms have piles of planks, scrap or plastic to pick up beside the furniture, and about half the chests on the first six islands hold a few trade coins. Side quests on eight islands send you under water for giant clams, behind vines, up to the harbour light, into a powder shed with a plunger, round the rigging yard and the prop store, to a radio with a lost code and down the jetty for Marit; each one keeps its step when you leave and come back. People live on or come back to most islands: they talk (press E), tell you a little more of the story, give a hint for the island's game, and one or two hand over a fish or rope the first time you ask - Nell the scene painter and Ezra at the chess table on Opening Move, Madame Puce and her flea circus and Hal the rigger on Wirewalker, Ned fishing off the Meridian's bar, Ada on the path up to Hush and Silas the ferryman at Wren's Move, besides the guests, keepers and townsfolk of the later islands. The last note of the story comes from Wren herself. The library shows it first, as **RECOMMENDED**.
 
 | Island | Receiver | What it is |
 |---|---|---|

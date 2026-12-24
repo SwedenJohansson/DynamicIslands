@@ -2585,28 +2585,28 @@ push at -10 -57 h=4 yaw=270
 place Pickup_Landmark_Plastic3_Land - at 1.8 2.0 y=0.42 drop yaw=260
 pop
 push at -10 -57 h=4 yaw=270
-place Pickup_Landmark_Plank_Land - at 2.5 -0.7 y=0.42 drop yaw=16
+place Pickup_Landmark_Plank_Land - at 1.2 -0.6 y=0.42 drop yaw=16
 pop
 push at -30 -54 h=11.5
-place Pickup_Landmark_Plastic3_Land - at 4.6 -2.1 y=0.42 drop yaw=83
+place Pickup_Landmark_Plastic3_Land - at 4.0 -1.6 y=0.42 drop yaw=83
 pop
 push at -30 -54 h=11.5
 place "Pickup_Landmark_Scrap 2_Land" - at -3.7 0.8 y=0.42 drop yaw=180
 pop
 push at 0 -14 h=4
-place Pickup_Landmark_Plank_Land - at 1.6 -2.9 y=12.80 drop yaw=182
+place "Pickup_Landmark_Scrap 1_Land" - at 1.6 -2.9 y=12.80 drop yaw=182
 pop
 push at 12.5 -19 h=4 yaw=90
 place "Pickup_Landmark_Scrap 1_Land" - at -2.9 1.1 y=0.42 drop yaw=179
 pop
 push at 12.5 -19 h=4 yaw=90
-place Pickup_Landmark_Plank_Land - at -0.4 1.9 y=0.42 drop yaw=232
+place Pickup_Landmark_Plank_Land - at 0.3 1.5 y=0.42 drop yaw=232
 pop
 push at -14 -17 h=4 yaw=0
 place "Pickup_Landmark_Scrap 2_Land" - at -3.7 1.4 y=0.42 drop yaw=173
 pop
 push at -14 -17 h=4 yaw=0
-place Pickup_Landmark_Plank_Land - at 2.5 3.0 y=0.42 drop yaw=174
+place "Pickup_Landmark_Scrap 1_Land" - at 2.5 3.0 y=0.42 drop yaw=174
 pop
 # --- end house piles ---
 save Yesterday's Winter

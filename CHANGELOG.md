@@ -10,13 +10,31 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **Fixed: An escorted islander could stop just outside the place to bring her to** (players): she keeps 2.5 m
+  behind you, so with you standing at a small zone she stood outside it and the step was not done (Marit and the
+  supper table on Somewhere to Stay, seen with the step skips test). Once you stand in the zone she walks on into it.
+- **The Long Game: people on the first islands** (players): Opening Move, Wirewalker, The Meridian Forward, Hush
+  and Wren's Move had nobody to talk to. Seven islanders now live there or come back: they tell a little more of
+  the story, give a hint for the island's game, and Hal the rigger and Ned the fisherman each give rope or fish the
+  first time you ask (the answer is gone after).
+- **Fixed: A carried piece could be put down through a wall** (players): a piece is put down 1.3 m in front of you,
+  so facing a wall it went into the room behind it. In Wren's Move a parlour piece put down from the yard landed
+  in a cellar that is not open yet, and the parlour step could not be finished. It is now put down on your side
+  of the wall.
 - **Fixed: Floodlights hung in the air** (players): the dive floodlights by the underwater sites of five Long Game
   islands, the two Lumen Shelf floodlights and the work lights of Hollowpick Quarry and Pallet Point had their
   lamp head about a metre over the ground, tilted, with no stand under it. They are now floodlights that stand on
   the ground.
+- **Fixed: Barrels hung over the cellar floor in Supper for Eight** (players): three of the cellar's five barrels
+  lay on their side a hand's breadth above the floor. The cellar's barrels now all stand on it.
+- **Fixed: Skipping the walk to a race's start began the race where you stood** (players): in Wren's Move,
+  skipping "stand on the chalk line" started the 70-second race behind the house, 40 m from the line, so the time
+  ran out and the quest went back to the line. Skipping a "go there" step whose next step is timed now puts you
+  in that place first (only while you are at the island).
 - **Fixed: Skipping a puzzle's step sent only its signal** (players): in The Whale Road, skipping the bone song
   moved the quest on but the aurora the song shows stayed hidden. A skipped signal or collect step now solves the
-  order puzzle that sends it, with everything its solving does.
+  order puzzle that sends it (or whose own "order:" signal it waits for), with everything its solving does. An islander's answer that sends a
+  step's signal is given the same way, with its journal page (Supper for Eight: Mrs. Marsh's accusation).
 - **Fixed: Skipping a cook, craft, fish or gather step gave nothing** (players): in Supper for Eight the
   sideboard takes the two cooked potatoes of the step before, so a skipped cooking step left the next step
   undoable. Skipping a craft, fish or gather step of a named item now gives the host the ones still short.

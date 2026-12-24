@@ -344,7 +344,14 @@ namespace DynamicIslands.Editor
 			Vector3 fwd = p.transform.forward; fwd.y = 0f;
 			if (fwd.sqrMagnitude < 1e-4f) fwd = Vector3.forward;
 			fwd.Normalize();
-			Vector3 at = p.transform.position + fwd * 1.3f;
+			// (not through a wall: facing one, 1.3 m on was the room behind it - from the yard into a cellar not yet open, the
+			// floor lamp of Wren's Move, 12-23; the piece stays on the player's side, a little short of the wall)
+			// (12-24: only a wall, met both low and at head height - a drawer or a stool in the way only at the knee kept the
+			// globe of Wren's Move 1.3 m short of its pale patch; over such a piece it lands on top of it, as before)
+			float reach = 1.3f;
+			float low = WallAt(p, t, p.transform.position + Vector3.up * 0.5f, fwd), high = WallAt(p, t, p.transform.position + Vector3.up * 1.5f, fwd);
+			if (low < 1.3f && high < 1.3f) reach = Mathf.Max(0.25f, Mathf.Max(low, high) - 0.45f);
+			Vector3 at = p.transform.position + fwd * reach;
 			float snap = ObjectProps.GetFloat(c.Ref.Props, CarrySnap, 0f);
 			Transform parent = t.parent;
 			if (snap > 0.05f && parent != null)
@@ -365,6 +372,15 @@ namespace DynamicIslands.Editor
 			float localYaw = parent != null ? Mathf.Repeat(yaw - parent.eulerAngles.y, 360f) : yaw;
 			Place(c.Ref, local, localYaw);
 			AskDrop(c, local, localYaw, true);
+		}
+
+		/// <summary>How far on from a point the first thing is that is neither the player nor the piece carried (1.3 m: nothing).</summary>
+		static float WallAt(Network_Player p, Transform t, Vector3 from, Vector3 fwd)
+		{
+			float d = 1.3f;
+			foreach (RaycastHit w in Physics.RaycastAll(from, fwd, 1.3f, ~0, QueryTriggerInteraction.Ignore))
+				if (!w.transform.IsChildOf(p.transform) && !w.transform.IsChildOf(t)) d = Mathf.Min(d, w.distance);
+			return d;
 		}
 
 		/// <summary>How far up it is free over a point, up to a height (a little under the ceiling there): over the player, and over the

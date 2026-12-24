@@ -2868,8 +2868,8 @@ prop hatfish boss.summon=2
 prop hatfish boss.summonKind=Creature_AnglerFish
 prop hatfish boss.shieldIf=!signal|dazzle
 prop hatfish on.defeat=message||She lets go. Something brown and sodden floats up past you and spins slowly in the dark: Gus Harrow's hat, or what the fish has left of it.
-place Creature_PufferFish puffers1 at -6.5 33 h=-5
-place Creature_PufferFish puffers2 at 2 19 h=-6
+place Creature_PufferFish puffers1 at -10 36 h=-6
+place Creature_PufferFish puffers2 at 10 22 h=-6
 prop puffers1 obj.name=puffers1
 prop puffers1 creature.count=2
 prop puffers1 creature.size=1.1
@@ -3257,6 +3257,20 @@ call lg_paint al=name c=#2c455c
 call lg_paint al=oak c=#5c4a38
 call lg_paint al=cabin c=#c4c0ac
 call lg_paint al=funnel c=#b08a3a
+# --- house piles (houseloot.py) ---
+push at 0 0 h=0
+place "Pickup_Landmark_Scrap 2_Land" - at -6.1 20.2 y=-6.70 drop yaw=185
+pop
+push at 0 0 h=0
+place Pickup_Landmark_Plank_Land - at 4.0 20.3 y=-6.70 drop yaw=191
+pop
+push at 0 0 h=0
+place "Pickup_Landmark_Scrap 1_Land" - at -4.5 27.2 y=-6.70 drop yaw=237
+pop
+push at 0 0 h=0
+place "Pickup_Landmark_Scrap 3_Land" - at 5.9 28.2 y=-6.70 drop yaw=320
+pop
+# --- end house piles ---
 # hanging rocks
 clear at -74.4 -74.7 r=1.2 all only=^CaravanIsland_SmallRock_2\b
 clear at 61.3 74.7 r=1.2 all only=^CaravanIsland_SmallRock_1\b
@@ -3284,18 +3298,4 @@ clear from -13.9 17.1 to 29.5 18.9 r=0.6 all body only=Tree(?!Log|_Stump)
 clear at -60.4 -62.7 r=1.5 all only=SmallBushyTree
 clear at 87.46 20.15 r=1.5 all only=SmallBushyTree
 clear at -101.7 42.7 r=1.5 all only=SmallBushyTree
-# --- house piles (houseloot.py) ---
-push at 0 0 h=0
-place "Pickup_Landmark_Scrap 2_Land" - at -6.1 20.2 y=-6.70 drop yaw=185
-pop
-push at 0 0 h=0
-place Pickup_Landmark_Plank_Land - at 4.7 20.8 y=-6.70 drop yaw=191
-pop
-push at 0 0 h=0
-place Pickup_Landmark_Plank_Land - at -4.5 27.2 y=-6.70 drop yaw=237
-pop
-push at 0 0 h=0
-place "Pickup_Landmark_Scrap 3_Land" - at 5.9 28.2 y=-6.70 drop yaw=320
-pop
-# --- end house piles ---
 save The Deep Count

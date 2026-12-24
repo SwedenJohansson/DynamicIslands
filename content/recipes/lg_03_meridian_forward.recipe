@@ -1884,22 +1884,22 @@ push at 0 -14 h=0
 place "Pickup_Landmark_Scrap 1_Land" - at -13.0 6.7 y=1.80 drop yaw=52
 pop
 push at 0 -14 h=0
-place Pickup_Landmark_Plank_Land - at -21.3 -5.8 y=1.80 drop yaw=35
+place "Pickup_Landmark_Scrap 1_Land" - at -21.3 -5.8 y=1.80 drop yaw=35
 pop
 push at 0 -14 h=0
-place Pickup_Landmark_Plank_Land - at -8.6 -4.5 y=1.80 drop yaw=155
+place Pickup_Landmark_Plank_Land - at -9.1 -5.8 y=1.80 drop yaw=155
 pop
 push at 0 -14 h=0
-place Pickup_Landmark_Plank_Land - at -12.9 -6.2 y=-4.90 drop yaw=169
+place Pickup_Landmark_Plank_Land - at -13.6 -5.8 y=-4.90 drop yaw=169
 pop
 push at 0 -14 h=0
-place Pickup_Landmark_Plank_Land - at -18.5 5.5 y=-4.90 drop yaw=332
+place Pickup_Landmark_Plank_Land - at -18.4 4.7 y=-4.90 drop yaw=332
 pop
 push at 0 -14 h=0
-place "Pickup_Landmark_Scrap 3_Land" - at 19.0 4.2 y=-4.90 drop yaw=162
+place "Pickup_Landmark_Scrap 3_Land" - at 20.3 2.5 y=-4.90 drop yaw=162
 pop
 push at 0 -14 h=0
-place Pickup_Landmark_Plank_Land - at 22.6 -4.8 y=4.90 drop yaw=124
+place Pickup_Landmark_Plank_Land - at 22.5 -3.4 y=4.90 drop yaw=124
 pop
 push at 0 -14 h=0
 place Pickup_Landmark_Plastic3_Land - at 15.3 3.7 y=8.00 drop yaw=226
@@ -1921,4 +1921,15 @@ clear at 23.0 0.6 r=1.2 all only=^TreeLog_01\b
 clear at 12.0 59.8 r=1.2 all only=^TreeLog_01\b
 # zipline paths
 clear from -15.6 -3.1 to -13.4 17.0 r=0.6 all body only=Tree(?!Log|_Stump)
+# --- islanders (islanders.py) ---
+place Story_Islander ned at 14 -47.5 ground yaw=180
+prop ned obj.name=Ned Arkwright
+prop ned islander.character=Johnny
+prop ned islander.pose=fish
+prop ned talk.text=Quiet. They bite when it is quiet.\n---\nI was on the boat that came for them, you know. The fog night. We heard her horn every minute, all night, out there.\n---\nAt ten past four the horn stopped. In the morning, half of the Meridian was on this sand.\n---\n> Did anybody live?\n> Does anybody come here?\n> Caught anything?\n> Spare a fish? -> end +nedfish ?!nedfish
+prop ned on.choice1=message||Ned: Some did. They lived nine days in the cave up the hill before a boat found them. You can still see their camp by the cove.
+prop ned on.choice2=message||Ned: An old man, once a year. He stands at the bow and listens. This year somebody young came first, hood up, quick on the rocks. Did not stop to talk.
+prop ned on.choice3=message||Ned: A boot. From the ship, I think. I put it back. It is not mine to keep.
+prop ned on.choice4=give||Cooked_Mackerel*2\nmessage||Ned: Here. Still warm from the stones. Eat it before the gulls do. And walk soft on the wreck, she is still settling.
+# --- end islanders ---
 save The Meridian Forward

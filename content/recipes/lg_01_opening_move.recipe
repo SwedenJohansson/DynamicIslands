@@ -1128,4 +1128,23 @@ pop
 # --- end house piles ---
 # zipline paths
 clear from 0.5 -7.0 to 20.5 -50.8 r=0.6 all body only=Tree(?!Log|_Stump)
+# --- islanders (islanders.py) ---
+place Story_Islander nell at -6.5 -53 ground yaw=60
+prop nell obj.name=Nell Penrose
+prop nell islander.character=Maya
+prop nell islander.pose=stand
+prop nell talk.text=Mind the paint, it is still wet. It is always still wet.\n---\nNell. Scenery, Lantern Players. Mr. Quill hired the whole troupe to build this board, and every spring I come back and touch up the squares.\n---\nNobody has asked me a question in years. Go on.\n> How do I play?\n> Who was it all for?\n> Did he ever lose?\n> Goodbye.
+prop nell on.choice1=message||Nell: Roll the big die on the post and follow the pawn. Each square it stops on has its own little game. The board does the rest.
+prop nell on.choice2=message||Nell: His granddaughter. Wren. It was for her seventh birthday. She never came, so the board has been waiting ever since. Boards are patient.
+prop nell on.choice3=message||Nell: Never. His rolls always came up exactly right, and he always looked so surprised. I would check that die, if I were you.
+prop nell on.choice4=message||Nell: Wipe your feet on the way out. Not on the squares.
+place Story_Islander ezra at -42.4 -43.6 ground yaw=270
+prop ezra obj.name=Ezra Holt
+prop ezra islander.character=Johnny
+prop ezra islander.pose=stand
+prop ezra talk.text=Do not touch the board, please.\n---\nEzra Holt. I played Barnaby on Sundays, and lost on Sundays. This game is not mine, though. It is his and the girl's.\n---\nWhite to move. It has been white to move for nineteen years. I dust it and I leave the knight where it is.\n> Can I move it?\n> Who plays white?\n> Goodbye.
+prop ezra on.choice1=message||Ezra: Not unless you are her. Read the note under the board, and leave the pieces for whoever is owed the move.
+prop ezra on.choice2=message||Ezra: Wren. She was five, and she was winning. Somebody called her away to the boat, and she never came back to finish.
+prop ezra on.choice3=message||Ezra: If you see her, tell her the knight is where she left it.
+# --- end islanders ---
 save Opening Move

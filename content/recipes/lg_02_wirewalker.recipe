@@ -1542,4 +1542,24 @@ clear at -24.3 -35.1 r=1.2 all only=^Log\b
 clear from -31.0 19.4 to -4.6 35.4 r=0.6 all body only=Tree(?!Log|_Stump)
 clear from 17.8 36.8 to 39.0 13.6 r=0.6 all body only=Tree(?!Log|_Stump)
 clear from 39.6 -3.0 to 11.6 -28.6 r=0.6 all body only=Tree(?!Log|_Stump)
+# --- islanders (islanders.py) ---
+place Story_Islander puce at 57 20.4 ground yaw=0
+prop puce obj.name=Madame Puce
+prop puce islander.character=Elaine
+prop puce islander.pose=stand
+prop puce talk.text=Shh! They are performing.\n---\nMadame Puce, keeper of the smallest circus on the sea. Two hundred artistes, and not one of them has ever walked out on me.\n---\nUnlike some wirewalkers I could name.\n> Any advice?\n> Where did Fenna go?\n> I think one is on me.\n> Goodbye.
+prop puce on.choice1=message||Madame Puce: For the cannon, elbows in. For the lines, look where you are going, never at your feet. My fleas know this by heart.
+prop puce on.choice2=message||Madame Puce: To bake bread, the silly girl. Every winter a loaf comes over the water for Bim, a little burned at one end. He eats every crumb.
+prop puce on.choice3=message||Madame Puce: Then you have a ticket. Hold still, he is taking a bow.
+prop puce on.choice4=message||Madame Puce: Applaud on your way out. Quietly. They have small ears.
+place Story_Islander halrook at 29 43.6 ground yaw=40
+prop halrook obj.name=Hal Rook
+prop halrook islander.character=Shogo
+prop halrook islander.pose=stand
+prop halrook talk.text=Hal Rook. Rigger. Every line on this island, I hung.\n---\nMr. Quill had me test them all to hold for twenty years. Twenty! I asked him who for. He said "for whoever is late".\n---\n> How do the lines work?\n> Who is late?\n> Any rope to spare? -> end +halrope ?!halrope\n> Goodbye.
+prop halrook on.choice1=message||Hal: Hook the line with the tool, wind it till it sings, then ride it holding the tool. Let go early and you swim.
+prop halrook on.choice2=message||Hal: He did not say. He kept looking at the sea when he said it.
+prop halrook on.choice3=give||Rope*2\nmessage||Hal: Two coils of the good stuff. Test it before you trust it. That is the whole job.
+prop halrook on.choice4=message||Hal: Mind your head on the practice wire.
+# --- end islanders ---
 save Wirewalker

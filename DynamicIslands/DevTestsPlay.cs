@@ -464,10 +464,38 @@ namespace DynamicIslands
 						if (!MechFeatures.CarryingLocal) break;
 						// the player's own turn is kept (Raft's mouse look sets it again each frame): the place to stand follows from it
 						Vector3 cFwd = new Vector3(cMe.transform.forward.x, 0f, cMe.transform.forward.z).normalized;
-						Vector3 cStand = cTo - cFwd * 1.3f;
 						// (below=: what is there under that height - a cabin under the decks over it)
 						var cOpt = Options(t.Where(x => x.Contains("=")));
-						cStand.y = PlaySurface(cStand, cOpt.ContainsKey("below") ? playEntry.Position.y + F(cOpt["below"]) : 400f) + 1.1f;
+						float cBelow = cOpt.ContainsKey("below") ? playEntry.Position.y + F(cOpt["below"]) : 400f;
+						// (12-23: the place to stand is on the floor of x z with nothing between - facing east by the floor lamp's patch of
+						// Wren's Move, 1.3 m back was the yard outside the west wall, 11 m down; then the player is turned to a way that is)
+						float cFloor = PlaySurface(cTo, cBelow);
+						// (12-24: and the line both ways, with room to stand there: facing south-west by the globe's patch, 1.3 m back was
+						// inside the parlour's wall, which a line from inside it does not meet - the player was pushed out into the hall)
+						Func<Vector3, bool> cGood = d =>
+						{
+							Vector3 s = cTo - d * 1.3f;
+							Vector3 sHead = new Vector3(s.x, cFloor + 1.4f, s.z), toHead = new Vector3(cTo.x, cFloor + 1.4f, cTo.z);
+							return Mathf.Abs(PlaySurface(s, cBelow) - cFloor) < 0.6f
+								&& !Physics.Linecast(sHead, toHead, ~0, QueryTriggerInteraction.Ignore) && !Physics.Linecast(toHead, sHead, ~0, QueryTriggerInteraction.Ignore)
+								&& !Physics.CheckCapsule(new Vector3(s.x, cFloor + 0.5f, s.z), new Vector3(s.x, cFloor + 1.6f, s.z), 0.3f, ~0, QueryTriggerInteraction.Ignore);
+						};
+						if (!cGood(cFwd))
+						{
+							float cYaw0 = Mathf.Atan2(cFwd.x, cFwd.z) * Mathf.Rad2Deg;
+							for (int a = 1; a < 8; a++)
+							{
+								float yaw = cYaw0 + a * 45f;
+								Vector3 d = new Vector3(Mathf.Sin(yaw * Mathf.Deg2Rad), 0f, Mathf.Cos(yaw * Mathf.Deg2Rad));
+								if (!cGood(d)) continue;
+								Look(cMe, yaw, 0f);
+								yield return new WaitForSeconds(0.3f);
+								cFwd = new Vector3(cMe.transform.forward.x, 0f, cMe.transform.forward.z).normalized;
+								break;
+							}
+						}
+						Vector3 cStand = cTo - cFwd * 1.3f;
+						cStand.y = PlaySurface(cStand, cBelow) + 1.1f;
 						PlayerMove.To(cMe, cStand);
 						yield return new WaitForSeconds(0.7f);
 						MechFeatures.DropMine();
@@ -475,6 +503,16 @@ namespace DynamicIslands
 						Vector3 cd = piece.transform.position - cTo;
 						Check(ref ok, !MechFeatures.CarryingLocal && new Vector2(cd.x, cd.z).magnitude < 2f, "'" + cName + "' put down by " + t[to + 1] + " " + t[to + 2] + " ("
 							+ new Vector2(cd.x, cd.z).magnitude.ToString("F1", CultureInfo.InvariantCulture) + " m off, " + (piece.transform.position.y - playEntry.Position.y).ToString("F2", CultureInfo.InvariantCulture) + " m above the sea)");
+						// (12-24: put down but not in its stack zone - where the player stood and what was in front of them, low and at head height)
+						if (cZones.Count > 0 && !cPlaced(piece))
+						{
+							Vector3 cAt = cMe.transform.position, cF = new Vector3(cMe.transform.forward.x, 0f, cMe.transform.forward.z).normalized;
+							Func<float, string> cAhead = cUp => string.Join(", ", Physics.RaycastAll(cAt + Vector3.up * cUp, cF, 1.6f, ~0, QueryTriggerInteraction.Ignore)
+								.Where(ch => !ch.transform.IsChildOf(cMe.transform)).OrderBy(ch => ch.distance)
+								.Select(ch => ch.collider.name + " " + ch.distance.ToString("F2", CultureInfo.InvariantCulture)).ToArray());
+							Log("  not in its place: the player " + (cAt - cTo).ToString("F2") + " from it facing " + cF.ToString("F2") + ", the piece " + cd.ToString("F2")
+								+ " from it; ahead at 0.5 m: [" + cAhead(0.5f) + "], at 1.5 m: [" + cAhead(1.5f) + "]");
+						}
 						owed += 1.2f;
 						break;
 					}
@@ -687,6 +725,27 @@ namespace DynamicIslands
 						// (use <islander> pick <n>, 11-05: answer n of the islander's dialogue picked as a player's click does - ends in
 						// Islanders.Talked with that choice, so its on.choice effects are checked in this play; a CITalk after the play
 						// can't be, as the next play spawns the island again)
+						// (use <islander> hidden <n>, 12-24: its dialogue paged on to its answers, answer n not among them - a gift asked
+						// for once, "-> end +flag ?!flag", is gone the next time; closed without a pick)
+						System.Text.RegularExpressions.Match hm = System.Text.RegularExpressions.Regex.Match(what, @"^(.+?)\s+hidden\s+(\d+)$", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+						if (hm.Success)
+						{
+							string who = hm.Groups[1].Value.Trim();
+							int answer = int.Parse(hm.Groups[2].Value);
+							IslandObjectRef talker = ScObjOf(playEntry, who);
+							Islander isl = talker != null ? talker.GetComponentInChildren<Islander>(true) : null;
+							Check(ref ok, isl != null, "islander '" + who + "' there");
+							if (isl == null) break;
+							PutPlayerNear(talker.transform);
+							isl.Talk();
+							yield return new WaitForSeconds(0.4f);
+							for (int pg = 0; pg < 12 && DialoguePanel.IsOpen && DialoguePanel.ShownNumbers.Count == 0; pg++) { DialoguePanel.Next(); yield return new WaitForSeconds(0.1f); }
+							List<string> shown = DialoguePanel.ShownAnswers;
+							Check(ref ok, DialoguePanel.IsOpen && shown.Count > 0 && !DialoguePanel.ShownNumbers.Contains(answer), "'" + who + "': answer " + answer + " not shown (" + string.Join(" / ", shown.ToArray()) + ")");
+							DialoguePanel.Close();
+							owed += 1.2f;
+							break;
+						}
 						System.Text.RegularExpressions.Match pm = System.Text.RegularExpressions.Regex.Match(what, @"^(.+?)\s+pick\s+(\d+)$", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 						if (pm.Success)
 						{
@@ -1470,6 +1529,14 @@ namespace DynamicIslands
 				{
 					PlayStepMark(lines[marks[k]], out n);
 					int to = k + 1 < marks.Count ? marks[k + 1] : lines.Count;
+					// (12-24: the last step's work ends at the main quest's 'expect done' - what follows is the other quests'
+					// (lg_13+skips dropped the read that starts Something for Sunday, so the fruit bowl took nothing)
+					if (k + 1 >= marks.Count)
+						for (int i = marks[k] + 1; i < to; i++)
+						{
+							string[] d = Tokens(lines[i].Text.Trim());
+							if (d.Length == 2 && d[0].ToLowerInvariant() == "expect" && d[1].ToLowerInvariant() == "done") { to = i; break; }
+						}
 					for (int i = marks[k] + 1; i < to; i++)
 					{
 						string[] t = Tokens(lines[i].Text.Trim());

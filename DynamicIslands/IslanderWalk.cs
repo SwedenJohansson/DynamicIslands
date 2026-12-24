@@ -333,17 +333,20 @@ namespace DynamicIslands.Editor
 			Network_Player p = Players.All.Where(x => x != null)
 				.OrderBy(x => (x.transform.position - transform.position).sqrMagnitude).FirstOrDefault();
 			if (p == null) { State = "wait"; return; }
-			Vector3 to = Flat(p.transform.position - transform.position);
-			float d = to.magnitude;
-			if (d > IslanderWalks.WaitDistance || d <= IslanderWalks.FollowDistance)
+			// (12-25: the player stands in the zone: she walks on into it instead of stopping FollowDistance short of them. A zone
+			// not much wider than that - The Long Game's supper table, r 2.6 - had her standing just outside, the step never done)
+			bool intoZone = z != null && IslanderWalks.Inside(z, p.transform.position);
+			Vector3 to = Flat((intoZone ? z.transform.position : p.transform.position) - transform.position);
+			float d = to.magnitude, keep = intoZone ? 0.2f : IslanderWalks.FollowDistance;
+			if (Flat(p.transform.position - transform.position).magnitude > IslanderWalks.WaitDistance || d <= keep)
 			{
 				if (to.sqrMagnitude > 1e-4f) Face(Parent != null ? Parent.InverseTransformDirection(to) : to);
 				State = "wait"; stuck = 0f;
 				SendMaybe();
 				return;
 			}
-			float spd = Mathf.Clamp(d - IslanderWalks.FollowDistance + 1.2f, 1.2f, 5f);
-			Vector3 step = to / d * Mathf.Min(spd * Time.deltaTime, d - IslanderWalks.FollowDistance);
+			float spd = intoZone ? IslanderWalks.DefaultSpeed : Mathf.Clamp(d - IslanderWalks.FollowDistance + 1.2f, 1.2f, 5f);
+			Vector3 step = to / d * Mathf.Min(spd * Time.deltaTime, d - keep);
 			Vector3 next = transform.position + step;
 			float y = 0f;
 			bool ok =OnIsland(next) && IslanderWalks.Ground(transform, next, transform.position.y, out y) && Mathf.Abs(y - transform.position.y) <= 0.35f + step.magnitude * 1.2f;

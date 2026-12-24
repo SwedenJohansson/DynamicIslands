@@ -1578,10 +1578,9 @@ pop
 push at 0 0 h=0
 call lg_disc x=-14 y=18.07 z=-27 d=9.4 t=0.1 al=lava tilt=0 yaw=0
 call lg_disc x=-13.2 y=18.1 z=-29.4 d=4.4 t=0.1 al=lava2 tilt=0 yaw=0
-call lg_box x=-14 y=18.07 z=-34.5 w=2.2 h=0.1 d=9 al=lava
-call lg_box x=-14 y=17 z=-39.4 w=2.2 h=0.5 d=2.561 al=lavafall tilt=-55.008
-call lg_box x=-14 y=13.8 z=-40.625 w=2.2 h=0.5 d=4.644 al=lavafall tilt=-76.578
-call lg_box x=-14 y=10.75 z=-41.525 w=2.2 h=0.5 d=1.978 al=lavafall tilt=-66.194
+call lg_box x=-14 y=18.07 z=-34.25 w=2.2 h=0.1 d=8.5 al=lava
+call lg_box x=-14 y=17.55 z=-38.86 w=2.2 h=0.5 d=1.444 al=lavafall tilt=-51.746
+call lg_box x=-14 y=13.58 z=-40.995 w=2.2 h=0.5 d=7.834 al=lavafall tilt=-63.435
 call lg_disc x=-14 y=10.07 z=-43.6 d=5.6 t=0.1 al=lava tilt=0 yaw=0
 place SmallBoulder4 rimst at -11.189 -31.375 y=17.85 yaw=94 scale=0.75
 place SmallBoulder4 rimst at -10.07 -30.405 y=17.85 yaw=141 scale=0.55
@@ -1612,8 +1611,6 @@ place SmallBoulder4 rimst at -15.65 -36.5 y=17.85 yaw=183 scale=0.45
 place SmallBoulder4 rimst at -12.35 -36.5 y=17.85 yaw=183 scale=0.45
 place SmallBoulder4 rimst at -15.65 -38 y=17.85 yaw=244 scale=0.52
 place SmallBoulder4 rimst at -12.35 -38 y=17.85 yaw=244 scale=0.52
-place SmallBoulder4 rimst at -15.65 -39.5 y=17.85 yaw=305 scale=0.5900000000000001
-place SmallBoulder4 rimst at -12.35 -39.5 y=17.85 yaw=305 scale=0.5900000000000001
 place SmallBoulder4 rimst at -10.75 -43.344 y=9.85 yaw=0 scale=0.55
 place SmallBoulder4 rimst at -10.812 -44.728 y=9.85 yaw=39 scale=0.55
 place SmallBoulder4 rimst at -11.472 -45.957 y=9.85 yaw=78 scale=0.55
@@ -1646,7 +1643,7 @@ prop burn2 zone.id=burn2
 prop burn2 zone.radius=1.0
 prop burn2 zone.hazard=spikes
 prop burn2 zone.hazardMsg=It is lava. It does what lava does. Go round it.
-place Zone_Trigger burn3 at -14 -39.5 y=18.2 yaw=0
+place Zone_Trigger burn3 at -14 -38.4 y=18.2 yaw=0
 prop burn3 obj.name=burn3
 prop burn3 zone.id=burn3
 prop burn3 zone.radius=1.0
@@ -2956,21 +2953,32 @@ push at 0 0 h=0
 place Pickup_Landmark_Plastic3_Land - at -2.4 16.2 y=41.60 drop yaw=289
 pop
 push at 0 0 h=0
-place Pickup_Landmark_Plank_Land - at 0.7 18.8 y=41.60 drop yaw=45
+place Pickup_Landmark_Plank_Land - at 2.9 16.7 y=41.60 drop yaw=45
 pop
 push at 0 0 h=0
-place Pickup_Landmark_Plastic3_Land - at 6.6 19.1 y=41.60 drop yaw=341
+place Pickup_Landmark_Plastic3_Land - at 6.1 18.4 y=41.60 drop yaw=341
 pop
 push at 0 0 h=0
 place "Pickup_Landmark_Scrap 2_Land" - at 7.0 20.3 y=45.50 drop yaw=347
 pop
 push at 0 0 h=0
-place "Pickup_Landmark_Scrap 1_Land" - at 2.1 15.5 y=45.50 drop yaw=35
+place "Pickup_Landmark_Scrap 1_Land" - at 3.5 14.7 y=45.50 drop yaw=35
 pop
 push at 0 0 h=0
 place "Pickup_Landmark_Scrap 1_Land" - at -7.3 22.1 y=34.20 drop yaw=221
 pop
 # --- end house piles ---
+# --- islanders (islanders.py) ---
+place Story_Islander silas at 8.5 -103 ground yaw=290
+prop silas obj.name=Silas Crane
+prop silas islander.character=Shogo
+prop silas islander.pose=stand
+prop silas talk.text=Silas Crane. I row people out here. Not many.\n---\nSome days back I rowed a young woman across. She paid in coin, drew a bird on my oar in chalk, wings up, and did not say a word all the way.\n---\nLater I saw her down on this beach with chalk to her elbows, laughing to herself. Before her it was the surveyor, Mr. Crabbe. He came down that road at a run.\n---\n> What is up there?\n> Will you wait for me?\n> Who was she?\n> Goodbye.
+prop silas on.choice1=message||Silas: A house that is too tall for its feet. The surveyor left his hat up there, if you are the sort who finds hats.
+prop silas on.choice2=message||Silas: I wait for the tide, not for people. But come down fast. Everybody runs at the end.
+prop silas on.choice3=message||Silas: She never said. The bird is still on my oar. I have not washed it off.
+prop silas on.choice4=message||Silas: Mind the cellar. It is deeper than it was.
+# --- end islanders ---
 # hanging rocks
 clear at 64.1 -7.2 r=1.2 all only=^CaravanIsland_SmallRock_2\b
 clear at -71.0 18.6 r=1.2 all only=^CaravanIsland_SmallRock_2\b

@@ -9,7 +9,7 @@ expect hidden way down
 # the landing, the road up over both terraces
 walk 0 -98 to 14 -92 to 26 -88 to 44 -84 to 62 -74 to 60 -60
 read House Rules
-read Letter of Resignation
+keep read Letter of Resignation
 walk 60 -60 to 45 -60 to 20 -60 to -10 -60 to -30 -60 to -50 -58 to -66 -50 to -66 -36 to -52 -28 to -40 -26
 read Visitors, Please Sign
 walk -40 -26 to -26 -24 to -14 -20 to 0 -28 to 20 -27 to 40 -25 to 52 -24 to 60 -8 to 54 8 to 36 16 to 24 8 to 4 4 to -14 8 to -22 11.4
@@ -20,7 +20,7 @@ zone porch
 wait 1
 expect step 1
 read Come In
-use front door
+keep use front door
 wait 2
 walk 0 12 to 0 14.5 to 0 17 to 0 20 h=42.4 below=44
 wait 1
@@ -46,7 +46,7 @@ carry Footstool to -5.7 16.4 below=44.9
 wait 2
 expect step 4
 read Survey, Second Count
-zone panel
+keep zone panel
 wait 5
 expect shown cup of tea
 # up behind the wooden wall
@@ -104,7 +104,7 @@ use the door without a handle
 wait 5
 expect step 11
 expect shown way back
-walk 5 18.6 to 8 18.6 to 10 18.6 to 13 18 to 13 8 to 6 2 to 2 2 h=31.3 below=33.6
+work walk 5 18.6 to 8 18.6 to 10 18.6 to 13 18 to 13 8 to 6 2 to 2 2 h=31.3 below=33.6
 read The Race
 open On loan at the start
 # the race, as a player runs it

@@ -20,6 +20,19 @@ generate
 brush flatten at 0 0 r=72 s=20 frames=600 h=3
 brush flatten at 5 56 r=20 s=20 frames=500 h=0.8
 brush flatten at 5 56 r=16 s=20 frames=600 h=-2.6
+# 1223: soften the pond rim: the two flattens left a stair-stepped edge (tour zzt06_out_n)
+brush smooth from 21.3 56.0 to 19.1 64.2 r=3 s=10 frames=8
+brush smooth from 19.1 64.2 to 13.2 70.1 r=3 s=10 frames=8
+brush smooth from 13.2 70.1 to 5.0 72.3 r=3 s=10 frames=8
+brush smooth from 5.0 72.3 to -3.1 70.1 r=3 s=10 frames=8
+brush smooth from -3.1 70.1 to -9.1 64.2 r=3 s=10 frames=8
+brush smooth from -9.1 64.2 to -11.3 56.0 r=3 s=10 frames=8
+brush smooth from -11.3 56.0 to -9.1 47.8 r=3 s=10 frames=8
+brush smooth from -9.1 47.8 to -3.2 41.9 r=3 s=10 frames=8
+brush smooth from -3.2 41.9 to 5.0 39.7 r=3 s=10 frames=8
+brush smooth from 5.0 39.7 to 13.2 41.9 r=3 s=10 frames=8
+brush smooth from 13.2 41.9 to 19.1 47.8 r=3 s=10 frames=8
+brush smooth from 19.1 47.8 to 21.3 56.0 r=3 s=10 frames=8
 brush flatten at -20 43 r=5.5 s=20 frames=300 h=1.1
 brush flatten at -17 55 r=5 s=20 frames=300 h=1.1
 brush flatten at 28 50 r=5.5 s=20 frames=300 h=1.2
@@ -1258,10 +1271,10 @@ prop bottle3 on.use=message||Vinegar. Labelled Poison, in Mrs. Marsh's hand. Bel
 prop cleanbottle if.use=!signal|bottle
 prop cleanbottle on.use=sound||event:/exploring/obstacles/tangaroa/baydoor_gate\nopen|rack\nopen|lakegate\nsignal||bottle\nmessage||Not a speck of dust on it, and it does not come down: it tips, like a handle. Behind you the big rack sinks into the floor, bottles and all. Not one of them breaks.
 prop cleanbottle else.use=message||It has done what it does. It will not do it twice.
-place Reef_Barrel1 - at -13.2 11.6 y=-4.3 yaw=0 sit
-place Reef_Barrel1 - at -12.2 11.8 y=-4.3 yaw=0 sit
+place Reef_Barrel2 - at -13.2 11.6 y=-4.3 sit tilt=308.5 yaw=228.5 roll=188.5
+place Reef_Barrel2 - at -12.2 11.8 y=-4.3 sit tilt=308.5 yaw=298.5 roll=188.5
 place Reef_Barrel2 - at -13.3 10.5 y=-4.3 sit tilt=308.5 yaw=188.5 roll=188.5
-place Reef_Barrel1 - at -7.6 11.6 y=-4.3 yaw=0 sit
+place Reef_Barrel2 - at -7.6 11.6 y=-4.3 sit tilt=308.5 yaw=28.5 roll=188.5
 place Reef_Barrel2 - at -7.6 6 y=-4.3 sit tilt=308.5 yaw=188.5 roll=188.5
 call lg_box x=-13.4 y=-3.46 z=7.4 w=0.6 h=0.08 d=1.6 al=oak
 call lg_box x=-13.64 y=-3.9 z=7.4 w=0.08 h=0.8 d=1.6 al=oak
@@ -2600,25 +2613,25 @@ quest4 done=Chowder, eight bowls, and a ninth in case. Nobody is told what the n
 quest4 reward=Cooked_Salmon*2;Glass*2
 # --- house piles (houseloot.py) ---
 push at 0 0 h=9
-place Pickup_Landmark_Plank_Land - at -9.5 -2.6 y=0.40 drop yaw=70
+place Pickup_Landmark_Plank_Land - at -10.2 -3.0 y=0.40 drop yaw=70
 pop
 push at 0 0 h=9
 place "Pickup_Landmark_Scrap 3_Land" - at -8.3 -3.1 y=0.40 drop yaw=199
 pop
 push at 0 0 h=9
-place Pickup_Landmark_Plank_Land - at 8.2 2.1 y=0.40 drop yaw=240
+place "Pickup_Landmark_Scrap 1_Land" - at 8.2 2.1 y=0.40 drop yaw=240
 pop
 push at 0 0 h=9
 place "Pickup_Landmark_Scrap 3_Land" - at 5.7 5.6 y=0.40 drop yaw=10
 pop
 push at 0 0 h=9
-place Pickup_Landmark_Plank_Land - at -8.5 1.1 y=4.10 drop yaw=20
+place Pickup_Landmark_Plank_Land - at -9.2 1.5 y=4.10 drop yaw=20
 pop
 push at 0 0 h=9
-place Pickup_Landmark_Plank_Land - at -12.4 -1.8 y=4.10 drop yaw=53
+place "Pickup_Landmark_Scrap 1_Land" - at -12.4 -1.8 y=4.10 drop yaw=53
 pop
 push at 0 0 h=9
-place Pickup_Landmark_Plank_Land - at -0.3 -5.8 y=4.10 drop yaw=99
+place "Pickup_Landmark_Scrap 1_Land" - at -1.5 -5.9 y=4.10 drop yaw=99
 pop
 push at 0 0 h=9
 place "Pickup_Landmark_Scrap 2_Land" - at 7.5 -4.6 y=4.10 drop yaw=88

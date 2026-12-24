@@ -443,6 +443,7 @@ namespace DynamicIslands.Editor
 		/// <summary>QE10 (tests): the branch shown ("" = the first pages) and the answers shown on this page.</summary>
 		public static string ShownSection { get { return IsOpen ? instance.pages[instance.page].Section : null; } }
 		public static List<string> ShownAnswers { get { return IsOpen ? instance.Visible().Select(a => a.Text).ToList() : new List<string>(); } }
+		public static List<int> ShownNumbers { get { return IsOpen ? instance.Visible().Select(a => a.Number).ToList() : new List<int>(); } }
 
 		public static void Close() { if (IsOpen) instance.Finish(0); }
 

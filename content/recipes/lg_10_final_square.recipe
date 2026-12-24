@@ -5972,10 +5972,10 @@ push at 0 0 h=0
 place "Pickup_Landmark_Scrap 3_Land" - at 1.7 3.4 y=30.20 drop yaw=28
 pop
 push at 0 0 h=0
-place Pickup_Landmark_Plank_Land - at -2.6 1.1 y=34.10 drop yaw=230
+place Pickup_Landmark_Plank_Land - at -1.9 0.7 y=34.10 drop yaw=230
 pop
 push at 0 0 h=0
-place "Pickup_Landmark_Scrap 2_Land" - at -5.8 -4.5 y=18.50 drop yaw=79
+place "Pickup_Landmark_Scrap 2_Land" - at -4.9 -4.7 y=18.50 drop yaw=79
 pop
 push at 21 -88 h=0
 place Pickup_Landmark_Plastic3_Land - at -33.8 10.9 y=7.95 drop yaw=270

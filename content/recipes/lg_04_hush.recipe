@@ -54,6 +54,17 @@ brush flatten at 49.8 -30.4 r=4 s=20 frames=250 h=-0.55
 brush flatten at 48.5 -31.9 r=4 s=20 frames=250 h=0.30
 brush flatten at 47.2 -33.5 r=4 s=20 frames=250 h=1.15
 brush flatten at 46.0 -35.0 r=4 s=20 frames=250 h=2.00
+# 1223: soften the pool's rim and the way to the sea: the flatten left stair-stepped cliff edges (tour zzt04_out_e). The ramp's side is left alone.
+brush smooth from 79.4 -0.3 to 73.8 5.4 r=3 s=10 frames=8
+brush smooth from 73.8 5.4 to 66.0 7.5 r=3 s=10 frames=8
+brush smooth from 66.0 7.5 to 58.2 5.4 r=3 s=10 frames=8
+brush smooth from 58.2 5.4 to 52.6 -0.3 r=3 s=10 frames=8
+brush smooth from 52.6 -0.3 to 50.5 -8.0 r=3 s=10 frames=8
+brush smooth from 50.5 -8.0 to 52.6 -15.8 r=3 s=10 frames=8
+brush smooth from 66.0 -23.5 to 73.8 -21.4 r=3 s=10 frames=8
+brush smooth from 73.8 -21.4 to 79.4 -15.8 r=3 s=10 frames=8
+brush smooth from 79.4 1.2 to 98 1.2 r=3 s=10 frames=8
+brush smooth from 79.4 -17.2 to 98 -17.2 r=3 s=10 frames=8
 brush flatten at 0 48 r=24 s=20 frames=600 h=6.5
 brush flatten from -23 40 to -14 44 r=6 s=20 frames=500 h=9.5
 brush flatten from 0 62 to 0 70 r=5.5 s=20 frames=500 h=9.5
@@ -1992,4 +2003,15 @@ clear at 13.5 63.6 r=1.2 all only=^Log\b
 clear from -5.3 34.1 to -7.3 6.5 r=0.6 all body only=Tree(?!Log|_Stump)
 # edge trees
 clear at -0.3 30.2 r=1.5 all only=DeadTree3
+# --- islanders (islanders.py) ---
+place Story_Islander adalowe at 4.5 -74 ground yaw=200
+prop adalowe obj.name=Ada Lowe
+prop adalowe islander.character=Elaine
+prop adalowe islander.pose=stand
+prop adalowe talk.text=Oh! You gave me a fright. Nobody comes up the path any more.\n---\nAda Lowe. I was born up there. Every June I come back and dry out the straw men. I do not go up in the fog.\n---\nWhen I was nine I hid in the hay and fell asleep for forty minutes. When I woke up, the Counter had turned round.\n---\n> How do I play?\n> Who holds the record?\n> Why are they closer to the water?\n> Goodbye.
+prop adalowe on.choice1=message||Ada: Count at the post on the porch, then find all six of them. And keep an eye on the straw men while you look.
+prop adalowe on.choice2=message||Ada: A visiting boy. T. Quill, three hours and ten minutes up the net tower. His father came looking with a lamp in the end.
+prop adalowe on.choice3=message||Ada: We must have put them there. When we packed up. We must have.
+prop adalowe on.choice4=message||Ada: Be down before the fog, love.
+# --- end islanders ---
 save Hush

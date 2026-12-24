@@ -2269,10 +2269,10 @@ quest3 done=The second act has never been so quiet. Florian finds he rather miss
 quest3 reward=Leather*3;Wool*3
 # --- house piles (houseloot.py) ---
 push at 0 0 h=0
-place Pickup_Landmark_Plank_Land - at -1.2 17.0 y=1.38 drop yaw=84
+place "Pickup_Landmark_Scrap 1_Land" - at -1.2 17.0 y=1.38 drop yaw=84
 pop
 push at 0 0 h=0
-place Pickup_Landmark_Plank_Land - at 3.5 17.4 y=1.38 drop yaw=281
+place "Pickup_Landmark_Scrap 1_Land" - at 3.5 17.4 y=1.38 drop yaw=281
 pop
 # --- end house piles ---
 # hanging rocks
