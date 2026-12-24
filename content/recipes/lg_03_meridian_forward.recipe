@@ -621,7 +621,7 @@ place Block_Ladder_Tier3 yladder at 23 -8.32 y=5.26 yaw=0
 # --- C deck: the foyer -----------------------------------------------------------------------------------------------------
 call lg_box x=-16 y=2 z=-2.85 w=3.2 h=1 d=0.7 al=oak
 call lg_box x=-16 y=2.55 z=-2.85 w=3.6 h=0.1 d=1.1 al=brass
-place Note_Paper paxlist at -16.6 -2.85 y=2.61 yaw=8
+place Note_Paper paxlist at -16.6 -2.85 y=2.73 drop yaw=8
 place Placeable_HonkHorn_1 - at -15 -2.9 y=2.6 yaw=0 scale=0.5
 call lg_disc x=-15.7 y=2.64 z=-2.75 d=0.34 t=0.06 al=brassd tilt=0 yaw=0
 call lg_box x=-15.7 y=2.69 z=-2.75 w=0.16 h=0.18 d=0.16 al=bell
@@ -911,7 +911,7 @@ place Placeable_WorldGlobe - at 11.45 -7 y=1.53 yaw=0
 place Placeable_ToyRobot - at 11.4 -5.8 y=1.53 yaw=60
 place Placeable_ToyRobot - at 11.5 -5.2 y=1.53 yaw=100
 place Regular_Chair - at 11.4 -2.8 y=1.53 yaw=-60
-place Note_Paper postcard at 9.5 -7.3 y=2.36 yaw=-15
+place Note_Paper postcard at 9.5 -7.3 y=2.48 drop yaw=-15
 call lg_box x=11.01 y=1.55 z=-4.1 w=0.3 h=0.04 d=0.05 al=chalk yaw=28
 call lg_box x=11.208 y=1.55 z=-4.1 w=0.3 h=0.04 d=0.05 al=chalk yaw=-28
 call lg_box x=11.1 y=1.55 z=-4 w=0.05 h=0.04 d=0.16 al=chalk yaw=0
@@ -942,11 +942,11 @@ place TP_DeskLamp - at 6.5 7.1 y=2.35 yaw=180
 place Regular_Chair - at 5.9 6.2 y=1.53 yaw=270
 place "VP_DecorationPrefabBase_Bookshelf Filled 1" - at 2.1 4.2 y=1.53 yaw=180
 place Placeable_Bookpile - at 2.6 2.4 y=1.53 yaw=180
-place Placeable_Painting_Crafted_1 - at 2.5 7.66 y=3 yaw=180
-place Placeable_Painting_Crafted_1 - at 3.3 7.66 y=3.6 yaw=180
-place Placeable_Painting_Crafted_1 - at 4.5 7.66 y=4 yaw=180
-place Placeable_Painting_Crafted_1 - at 5.75 7.66 y=3.05 yaw=180
-place Placeable_Painting_Crafted_1 - at 6.55 7.66 y=3.55 yaw=180
+place Placeable_Painting_Crafted_1 - at 2.5 7.73 y=3 yaw=180
+place Placeable_Painting_Crafted_1 - at 3.3 7.73 y=3.6 yaw=180
+place Placeable_Painting_Crafted_1 - at 4.5 7.73 y=4 yaw=180
+place Placeable_Painting_Crafted_1 - at 5.75 7.73 y=3.05 yaw=180
+place Placeable_Painting_Crafted_1 - at 6.55 7.73 y=3.55 yaw=180
 call lg_box x=2.9 y=3.3 z=7.6 w=1.0 h=0.03 d=0.03 al=string roll=36.87
 call lg_box x=3.9 y=3.8 z=7.6 w=1.265 h=0.03 d=0.03 al=string roll=18.435
 call lg_box x=5.125 y=3.525 z=7.6 w=1.57 h=0.03 d=0.03 al=string roll=-37.235
@@ -1107,7 +1107,7 @@ place Crate_Big_01 - at 23.2 0 y=1.5 yaw=90
 place FL_Crate - at 23 7 y=2.136 tilt=335.1 yaw=52.7 roll=314.6
 place FL_Crate - at 13 -7.1 y=2.136 tilt=335.1 yaw=27.7 roll=314.6
 place Loot_Crate bagcrate at 13 7.1 y=1.5 yaw=170
-place Note_Paper steward at 23.2 0 y=1.95 yaw=60
+place Note_Paper steward at 23.2 0 y=2.07 drop yaw=60
 place Story_Light lm_deckC at 15 0 y=1.5 yaw=0
 place Story_Light lm_deckC at 21 0 y=1.5 yaw=0
 place Story_Light lm_deckC at -19 -4.5 y=1.5 yaw=0
@@ -1183,7 +1183,7 @@ prop mailroom obj.name=mailroom
 prop mailroom zone.id=The Mail Room
 prop mailroom zone.radius=4.2
 call lg_box x=3.5 y=-4.8 z=-2.95 w=1.4 h=0.8 d=0.9 al=oak
-place Note_Paper undelivered at 3.5 -2.95 y=-4.39 yaw=20
+place Note_Paper undelivered at 3.5 -2.95 y=-4.27 drop yaw=20
 place Loot_Chest strongbox at 20.5 4 y=-5.2 yaw=200
 call lg_box x=20.5 y=-5.15 z=4 w=2.2 h=0.1 d=1.8 al=brass
 call lg_box x=16 y=-4.6 z=-7.3 w=1.6 h=1.2 d=0.6 al=steel
@@ -1213,7 +1213,7 @@ place RT_Pillar - at -33 0 y=-5.2 yaw=0 scale=0.5
 place VG_LoungeStage - at -21 0 y=4.6 yaw=90
 place Placeable_Piano - at -21.2 1.9 y=5.12 yaw=90
 place VG_LoungeBarStool - at -19.9 1.2 y=5.11 yaw=0
-place Note_Paper tonight at -21 -2.2 y=5.12 yaw=100
+place Note_Paper tonight at -21 -2.2 y=5.24 drop yaw=100
 call lg_box x=0 y=5.15 z=-5.55 w=9 h=1.1 d=0.7 al=oak
 call lg_box x=0 y=5.75 z=-5.5 w=9.4 h=0.1 d=1 al=brass
 place VG_LoungeBarShelf - at -2 -7.83 y=5.35 yaw=0
@@ -1255,7 +1255,7 @@ place Dinnerchair_01 - at 9.99 1.35 y=4.6 yaw=0
 place Plate_01 - at 9.99 0.5 y=5.41 yaw=0
 place PlasticCup_Empty - at 10.24 0.35 y=5.41 yaw=0
 place Placeable_Candlestick - at 8 0 y=5.41 yaw=0
-place Note_Paper capttable at 8.9 0 y=5.41 yaw=10
+place Note_Paper capttable at 8.9 0 y=5.53 drop yaw=10
 place Sofa_01 - at 20 7.75 y=4.6 yaw=0
 place Sofa_01 - at 20 -7.75 y=4.6 yaw=180
 place Rug_01 - at 20 0 y=4.62 yaw=90
@@ -1367,8 +1367,8 @@ place Placeable_SteeringWheel - at 18.6 0 y=7.7 yaw=90
 call lg_box x=19.525 y=8.15 z=-2.8 w=0.65 h=0.9 d=3.2 al=oak
 call lg_box x=19.525 y=8.15 z=2.8 w=0.65 h=0.9 d=3.2 al=oak
 place RT_CommRadio - at 19.5 -2.6 y=8.6 yaw=270
-place Note_Paper lastpage at 19.45 2.2 y=8.61 yaw=90
-place Note_Paper eighth at 19.45 -3.9 y=8.61 yaw=80
+place Note_Paper lastpage at 19.45 2.2 y=8.73 drop yaw=90
+place Note_Paper eighth at 19.45 -3.9 y=8.73 drop yaw=80
 place Placeable_HonkHorn_1 horncord at 19.5 3.6 y=8.6 yaw=90 scale=1.3
 place TP_CabinetCharts01 - at 14.5 4.45 y=7.7 yaw=180
 place TP_CabinetCharts02 - at 16.1 4.45 y=7.7 yaw=180
@@ -1548,7 +1548,7 @@ place Block_Pillar_Wood - at 2.25 -2.25 y=0.1
 place Block_Pillar_Wood - at 2.25 2.25 y=0.1
 roof 3 3 at -2.25 -2.25 y=0.1 wood
 place VP_DecorationPrefabBase_Desk - at 0.6 1.85 y=0.12 yaw=180
-place Note_Paper casebook at 0.5 1.85 y=0.93 yaw=10
+place Note_Paper casebook at 0.5 1.85 y=1.05 drop yaw=10
 place Regular_Chair - at 0.6 0.9 y=0.1 yaw=270
 place Bed_Simple - at -1.4 0.9 y=0.11
 place Loot_ChestSmall huttin at 1.7 -1.4 y=0.1 yaw=270

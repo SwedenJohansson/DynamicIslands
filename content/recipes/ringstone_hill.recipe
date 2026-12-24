@@ -69,7 +69,7 @@ call jetty n=8 h=1.5
 pop
 place Loot_Crate jettycrate at -55.5 0.8 h=1.5 sit yaw=10
 call wreck x=-56 z=26 yaw=140 roll=22 tilt=4 sink=1.4 al=keeperboat seed=7741 where=wet
-place Loot_ChestSmall wreckchest at -52 22 ground sit yaw=40
+place Loot_ChestSmall wreckchest at -59.57 21.7 ground sit yaw=230
 
 # ===== The rest: fruit, hives, dirt, a treasure; goats on the hill; Raft's finds in the shallows; turtles =================
 scatter "Pickup_Landmark_Tree_Mango" 2 at -14 18 r=10 seed=7742 free=5

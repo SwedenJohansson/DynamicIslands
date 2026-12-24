@@ -68,8 +68,8 @@ place Creature_Goat goats at 3 -29 ground
 
 # ===== The rope bridge up to the chapel stack: planks with rope rails ==================================================
 ramp Block_Floor_Wood from 0 -16.5 5 to 0 -7 9 len=1.5 top=0
-ramp Block_Wall_Fence_Rope from -0.75 -16.5 5 to -0.75 -7 9 len=1.5 top=-0.1
-ramp Block_Wall_Fence_Rope from 0.75 -16.5 5 to 0.75 -7 9 len=1.5 top=-0.1
+ramp Block_Wall_Fence_Rope from -0.75 -16.5 5 to -0.75 -7 9 len=1.5 top=0
+ramp Block_Wall_Fence_Rope from 0.75 -16.5 5 to 0.75 -7 9 len=1.5 top=0
 
 # ===== The chapel stack: the little chapel, the bell tower, the shrine on the ledge ===================================
 push at -5.5 -4 h=9

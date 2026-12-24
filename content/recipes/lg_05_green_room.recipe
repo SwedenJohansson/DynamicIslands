@@ -857,9 +857,8 @@ prop rope1 beh.use=Pull rope 1
 prop rope1 if.use=wears|Hat_Pirate\n!signal|act1
 prop rope1 on.use=hide|set2\nhide|set3\nshow|set1\nsound||event:/raft/furniture/curtain_open\nopen|curtain\nsignal||rope1\nmessage||ACT ONE: THE SEA. The curtain goes up. Forty straw people hold their breath. Captain Salt knows which chest holds the treasure: it is in the page.
 prop rope1 else.use=message||Rope 1 is the Captain's. It goes up for a head with a PIRATE HAT on it, and only until Act One has been played.
-call lg_ch_1 x=-12.07 y=7.2 z=4.6 c=0.08 al=ropenum
-call lg_box x=-11.95 y=7.425 z=4.7 w=0.52 h=0.65 d=0.08 al=cream
-call lg_box x=-11.95 y=7.075 z=4.763 w=0.07 h=1.25 d=0.055 al=posts
+call lg_ch_1 x=-12.025 y=6.55 z=4.175 c=0.05 d=0.02 al=ropeno
+call lg_box x=-11.95 y=6.675 z=4.195 w=0.22 h=0.35 d=0.02 al=ropeplate
 call lg_box x=-12.65 y=7.975 z=4.32 w=0.08 h=5.45 d=0.08 al=rope
 call lg_box x=-12.65 y=6.5 z=4.34 w=0.28 h=0.8 d=0.28 al=rope2
 prop rope2 obj.name=rope2
@@ -867,9 +866,8 @@ prop rope2 beh.use=Pull rope 2
 prop rope2 if.use=wears|Hat_Chef\nsignal|act1\n!signal|act2
 prop rope2 on.use=hide|set1\nhide|onion\nhide|set3\nshow|set2\nsound||event:/raft/furniture/curtain_open\nopen|curtain\nsignal||rope2\nmessage||ACT TWO: THE KITCHEN. A pot the size of a cow. Four things to put in it, and a song that says in what order.
 prop rope2 else.use=message||Rope 2 is the Cook's. It wants a CHEF'S HAT under it, and it wants Act One played first. Rope 2 has standards.
-call lg_ch_2 x=-12.77 y=7.2 z=4.6 c=0.08 al=ropenum
-call lg_box x=-12.65 y=7.425 z=4.7 w=0.52 h=0.65 d=0.08 al=cream
-call lg_box x=-12.65 y=7.075 z=4.763 w=0.07 h=1.25 d=0.055 al=posts
+call lg_ch_2 x=-12.725 y=6.55 z=4.175 c=0.05 d=0.02 al=ropeno
+call lg_box x=-12.65 y=6.675 z=4.195 w=0.22 h=0.35 d=0.02 al=ropeplate
 call lg_box x=-13.35 y=7.975 z=4.32 w=0.08 h=5.45 d=0.08 al=rope
 call lg_box x=-13.35 y=6.5 z=4.34 w=0.28 h=0.8 d=0.28 al=rope3
 prop rope3 obj.name=rope3
@@ -877,9 +875,10 @@ prop rope3 beh.use=Pull rope 3
 prop rope3 if.use=wears|Hat_Mayor\nsignal|act2\n!signal|line
 prop rope3 on.use=hide|set1\nhide|onion\nhide|set2\nshow|set3\nsound||event:/raft/furniture/curtain_open\nopen|curtain\nsignal||rope3\nmessage||ACT THREE: THE TOWN HALL. Somebody has put the town hall inside a soup bowl. Everybody waits for the Mayor. The Mayor is you.
 prop rope3 else.use=message||Rope 3 is the Mayor's. No MAYOR'S HAT, no Act Three. And nobody has ever had an Act Three before Act Two was cooked.
-call lg_ch_3 x=-13.47 y=7.2 z=4.6 c=0.08 al=ropenum
-call lg_box x=-13.35 y=7.425 z=4.7 w=0.52 h=0.65 d=0.08 al=cream
-call lg_box x=-13.35 y=7.075 z=4.763 w=0.07 h=1.25 d=0.055 al=posts
+call lg_ch_3 x=-13.425 y=6.55 z=4.175 c=0.05 d=0.02 al=ropeno
+call lg_box x=-13.35 y=6.675 z=4.195 w=0.22 h=0.35 d=0.02 al=ropeplate
+prop ropeno col.mode=none
+prop ropeplate col.mode=none
 call lg_box x=12 y=6.8 z=5.34 w=0.5 h=0.6 d=0.12 al=peg1
 place Hanger_01 - at 12 5.22 y=7 yaw=0 scale=0.45
 call lg_ch_1 x=11.88 y=7.3 z=5.36 c=0.08 al=ropenum
@@ -1362,9 +1361,9 @@ place Placeable_Mug - at -0.3 0.8 y=0.55 yaw=200
 place Placeable_Candlestick - at 0 0.75 y=0.54 yaw=0
 place Floorlamp_01 - at 2.3 -1 y=0.02 yaw=0
 place Placeable_Radio - at -0.15 0.35 y=0.54 yaw=200
-place Note_Paper said at -0.1 1 y=0.56 yaw=15
+place Note_Paper said at -0.1 1 y=0.68 drop yaw=15
 place Loot_ChestLarge propchest at 1.5 3.1 y=0.02 yaw=200
-place Note_Paper mastersnote at 0.35 0.95 y=0.56 yaw=-20
+place Note_Paper mastersnote at 0.35 0.95 y=0.68 drop yaw=-20
 place Placeable_Wardrobe - at 2.3 -2.4 y=0.02 yaw=180
 place Mirror_01 - at -2.6 1.2 y=0.6 yaw=0
 place Zone_Atmosphere greenlight at 0 0.5 y=1.5 yaw=0
@@ -1393,8 +1392,8 @@ prop florian obj.name=Florian
 prop florian islander.character=Johnny
 prop florian islander.pose=sit
 call lg_box x=-5 y=5.6 z=3.9 w=1 h=0.8 d=0.6 al=desk
-place Note_Paper promptbook at -5.2 3.9 y=6.02 yaw=190
-place Note_Paper act1 at -4.75 3.9 y=6.02 yaw=170
+place Note_Paper promptbook at -5.2 3.9 y=6.14 drop yaw=190
+place Note_Paper act1 at -4.75 3.9 y=6.14 drop yaw=170
 place Placeable_Lantern_Metal - at -5 4.1 y=6 yaw=0
 place Placeable_Mug - at -5.4 4.1 y=6 yaw=0
 place Story_Islander florianb at 3.4 4.1 y=5.2 yaw=180
@@ -1404,7 +1403,7 @@ prop florianb islander.pose=stand
 prop florianb beh.hidden=1
 prop florianb talk.text=I said a line. Out loud, up there, while you were in the lift. Did you hear it?\n---\nIt was "Thursday". It is not even in the play. It was WONDERFUL.
 call lg_box x=1.5 y=5.6 z=3.8 w=0.8 h=0.8 d=0.6 al=letterbox
-place Note_Paper lastline at 1.5 3.8 y=6.02 yaw=180
+place Note_Paper lastline at 1.5 3.8 y=6.14 drop yaw=180
 prop letterbox obj.name=letter
 prop letterbox beh.hidden=1
 prop lastline obj.name=letter
@@ -1559,7 +1558,7 @@ place Block_Wall_Wood - at 0.75 1.5 y=0.1 yaw=0
 place Block_Wall_Wood - at -1.5 0.75 y=0.1 yaw=90
 place Block_HalfWall_Wood - at 0.75 -1.5 y=0.15 yaw=0
 roof 2 2 at -1.5 -1.5 y=0.1 wood
-place Note_Paper programme at 0.4 -1.5 y=1.34 yaw=10
+place Note_Paper programme at 0.4 -1.5 y=1.46 drop yaw=10
 place Loot_ChestSmall tillbox at -0.9 0.9 y=0.12 yaw=180
 place VG_LoungeBarStool - at 0.2 0.1 y=0.12 yaw=0
 pop
@@ -1650,7 +1649,7 @@ call lg_box x=-62 y=6.425 z=-2.5 w=0.12 h=10.75 d=0.2 al=mast
 call lg_box x=-62 y=7.5 z=-0.35 w=0.04 h=7 d=3.9 al=sail
 call lg_box x=-62 y=11.7 z=6.475 w=0.1 h=1 d=1.45 al=flagk
 place Loot_Chest trunk1 at -61.95 4.75 y=7.92 yaw=180
-place Note_Paper swanrota at -62.2 -3.4 y=1.14 yaw=30
+place Note_Paper swanrota at -62.2 -3.4 y=1.26 drop yaw=30
 place Loot_SunkenBarrel sunk1 at -50 9 ground yaw=0 sit
 place Loot_SunkenBarrel sunk2 at -57 -9 ground yaw=40 sit
 # --- the Gods: the cheapest seats there are --------------------------------------------------------------------------------
@@ -1684,7 +1683,7 @@ call lg_box x=-31 y=12.1 z=-31.5 w=0.08 h=0.08 d=3.08 al=posts
 call lg_box x=-31 y=11.61 z=-33 w=0.1 h=1.06 d=0.1 al=posts
 call lg_box x=-31 y=11.61 z=-30 w=0.1 h=1.06 d=0.1 al=posts
 call lg_box x=-35.1 y=11.5 z=-27.9 w=1 h=0.8 d=0.6 al=desk
-place Note_Paper act2 at -35.1 -27.9 y=11.92 yaw=200
+place Note_Paper act2 at -35.1 -27.9 y=12.04 drop yaw=200
 place TangaroaBench - at -34.5 -30 y=11.1 yaw=45
 place Placeable_Scarecrow - at -34.9 -29.9 y=10.7 yaw=135
 call lg_box x=-31.8 y=11.4 z=-27.8 w=1.6 h=0.6 d=1.6 al=gods
@@ -1777,13 +1776,13 @@ place Mirror_01 - at -2.4 0 y=0.5 yaw=180 scale=0.9
 place Armchair_01 - at -4.2 0.4 y=0.12 yaw=90
 place Placeable_Wardrobe - at -6 1.2 y=0.1 yaw=90
 call lg_box x=-2.8 y=0.475 z=1.1 w=0.8 h=0.75 d=1.2 al=desk
-place Note_Paper mirrornote at -2.8 1.1 y=0.87 yaw=60
+place Note_Paper mirrornote at -2.8 1.1 y=0.99 drop yaw=60
 place Placeable_Candlestick - at -2.7 0.75 y=0.85 yaw=0
 place Placeable_Flower_Rose - at -2.75 1.5 y=0.85 yaw=0
 place Rug_02 - at -4.5 0.2 y=0.13 yaw=90 scale=0.6
 place Bed_Simple - at 0.9 0.7 y=0.12 yaw=0
-place Note_Paper floriandoor at -0.6 1.7 y=0.87 yaw=-15
 call lg_box x=-0.65 y=0.475 z=1.7 w=0.9 h=0.75 d=0.6 al=desk
+place Note_Paper floriandoor at -0.6 1.7 y=0.99 drop yaw=-15
 place Reef_Wheelbarrow - at -1.3 -0.6 y=0.12 scale=0.6 tilt=43.8 yaw=40.2 roll=301.4
 call lg_box x=-2.12 y=1.325 z=-0.88 w=0.04 h=0.25 d=0.04 al=tally
 call lg_box x=-2.12 y=1.325 z=-0.74 w=0.04 h=0.25 d=0.04 al=tally
@@ -1892,7 +1891,7 @@ call lg_box x=44.9 y=9.15 z=-3.8 w=0.24 h=1.5 d=1.6 al=toast
 call lg_box x=44.25 y=8.45 z=0.35 w=2.1 h=0.1 d=1.7 al=cream
 call lg_box x=45.15 y=8.75 z=0.35 w=0.3 h=0.5 d=1.7 al=butter
 place Loot_Chest trunk3 at 44.15 0.45 y=8.5 yaw=180
-place Note_Paper breakfast at 45.9 -4.9 y=8.42 yaw=-30
+place Note_Paper breakfast at 45.9 -4.9 y=8.54 drop yaw=-30
 call lg_box x=50.35 y=8.43 z=-3.35 w=0.3 h=0.06 d=3.1 al=knife
 call lg_box x=51.6 y=9.5 z=1.3 w=0.84 h=2.2 d=0.14 al=cup yaw=0
 call lg_box x=52.35 y=9.5 z=1.099 w=0.84 h=2.2 d=0.14 al=cup yaw=30
@@ -1919,7 +1918,7 @@ place Creature_Boar boars at -46 39 ground yaw=0
 prop boars creature.count=3
 push at -53.3 57.2 h=4
 call lg_box x=0 y=0.3 z=0 w=0.8 h=0.6 d=0.6 al=desk
-place Note_Paper act3 at 0 0 y=0.62 yaw=20
+place Note_Paper act3 at 0 0 y=0.74 drop yaw=20
 place Story_Light lm_den at 1.1 0.2 y=0.02 yaw=0
 prop lm_den light.bare=1
 place Loot_Chest denchest at -0.9 1 y=0.02 yaw=150
@@ -2118,6 +2117,8 @@ call lg_paint al=rope1 c=#b9412f
 call lg_paint al=rope2 c=#f2efe6
 call lg_paint al=rope3 c=#2f4f9a
 call lg_paint al=ropenum c=#1c1c1c
+call lg_paint al=ropeno c=#1c1c1c
+call lg_paint al=ropeplate c=#f3ead2
 call lg_paint al=peg1 c=#b9412f
 call lg_paint al=peg2 c=#f2efe6
 call lg_paint al=peg3 c=#2f4f9a

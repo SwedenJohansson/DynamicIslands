@@ -61,8 +61,8 @@ push at 3 -18 h=2
 call rt_storey a=office b1=RT_WallWindow1 b2=none f1=RT_WallWindow2 f2=none l2=none
 place RT_Floor office at 0 4.5 y=3
 call rt_railing y=3 rm=none
-place "Table Office" - at -3 -2.5 y=0.1 sit
-place Loot_Chest hallchest at -1.2 -3.4 y=0.1 sit
+place "Table Office" - at -3 -2.5 y=0.01 sit
+place Loot_Chest hallchest at -1.2 -3.4 y=0.01 sit
 place Note_Board charter at -5.9 2.4 y=1.2 yaw=90
 place Note_Board notice at -5.9 -3 y=1.2 yaw=90
 place Note_Board requisition at -5.9 3.6 y=1.2 yaw=90
@@ -79,7 +79,7 @@ zipto crane1zip 22 12
 # (c3 round 8, 11-21 c3z44: 0.18 m over at -22.9 -16.3, 3 m from the far end: cleared along the line)
 clear from 1.04 -18.83 to 22 12 r=3 body
 ramp Block_Floor_Wood from 4.5 -26 2 to 4.5 -18 5 len=1.5 top=0
-ramp Block_Wall_Fence_Rope from 5.25 -26 2 to 5.25 -18 5 len=1.5 top=-0.1
+ramp Block_Wall_Fence_Rope from 5.25 -26 2 to 5.25 -18 5 len=1.5 top=0
 
 # --- The memorial wall of lost divers, by the hall's door ------------------------------------------------------------
 place RT_Wall1 memorial at -6 -8 ground yaw=0
@@ -109,9 +109,9 @@ place Placeable_Cropplot_Medium - at 15 16 ground sit
 place Loot_ChestSmall potatobox at 6 18.5 ground sit yaw=90
 push at 2 2 h=2
 call rt_storey a=office f2=RT_WallDoor1 l2=none r2=RT_WallWindowBroken
-place Loot_Chest flarestore at -3 3.4 y=0.1 sit yaw=180
-place "Box Small" - at -5 3.4 y=0.1 sit
-place Reef_Barrel2 - at -1 3 y=0.1 sit tilt=308.5 yaw=188.5 roll=188.5
+place Loot_Chest flarestore at -3 3.4 y=0.01 sit yaw=180
+place "Box Small" - at -5 3.4 y=0.01 sit
+place Reef_Barrel2 - at -1 3 y=0.01 sit tilt=308.5 yaw=188.5 roll=188.5
 pop
 
 # --- The clay and sand barge moored off the yard -------------------------------------------------------------------

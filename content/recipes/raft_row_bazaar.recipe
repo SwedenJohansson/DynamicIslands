@@ -459,7 +459,7 @@ push at 22 52 h=2.6
 call rt_storey a=concrete f2=none
 place RT_Floor concrete at 0 4.5 y=3
 place PlantationDoor rbbackdoor at -1.5 -4.5 y=0.05 sit yaw=0
-place Loot_ChestSmall rbstrongchest at -3 2 y=0.1 sit yaw=180
+place Loot_ChestSmall rbstrongchest at -3 2 y=0.01 sit yaw=180
 pop
 prop rbbackdoor obj.name=rbbackdoor
 prop rbbackdoor beh.use=Open the back door

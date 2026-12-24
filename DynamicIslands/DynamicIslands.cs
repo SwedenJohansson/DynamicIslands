@@ -1395,6 +1395,8 @@ namespace DynamicIslands
 					IslandSpawner.RegisterNetworkIds(root, entry.Id);
 					StableIds.CheckPickups(island, root, position.y > IslandSpawner.FlyingThreshold);
 					IslandObjectState.Apply(entry, IslandRules.RegrowDays(entry));
+					CaveRest.OnIslandReady(root); // (notes, lamps and chests under a bear cave's floor lifted onto it)
+					PaperRest.OnIslandReady(root); // (notes that stand on their edge laid down on their table, before anything on it is hidden)
 					BuriedTreasure.OnIslandReady(entry);
 					RaftStore.OnIslandReady(root, entry); // Raft's trading posts: network number, goods, what was sold
 					RaftVending.OnIslandReady(root, entry); // Raft's vending machines: network number, the package in the hatch

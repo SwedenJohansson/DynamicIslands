@@ -631,44 +631,44 @@ place Loot_Chest mychest at 2.5 -5.3 y=3.5 yaw=0
 prop mybed obj.name=your bed
 prop mybed beh.use=Sit on the bed
 prop mybed on.use=heal\nmessage||It is just hard enough. Under the pillow lies a twig of pine, so that it will smell of somewhere you have been.
-push at 1.5 -0.5 y=5.95 yaw=270
-call lg_ch_Y x=-0.389 y=0 z=0 c=0.035 d=0.03 al=chalkb
-call lg_ch_O x=-0.221 y=0 z=0 c=0.035 d=0.03 al=chalkb
-call lg_ch_U x=-0.052 y=0 z=0 c=0.035 d=0.03 al=chalkb
-call lg_ch_R x=0.115 y=0 z=0 c=0.035 d=0.03 al=chalkb
-call lg_ch_S x=0.284 y=0 z=0 c=0.035 d=0.03 al=chalkb
+push at 1.5 -0.5 y=5.95 yaw=90
+call lg_ch_Y x=-0.389 y=0 z=0 c=0.035 d=0.03 al=doort
+call lg_ch_O x=-0.221 y=0 z=0 c=0.035 d=0.03 al=doort
+call lg_ch_U x=-0.052 y=0 z=0 c=0.035 d=0.03 al=doort
+call lg_ch_R x=0.115 y=0 z=0 c=0.035 d=0.03 al=doort
+call lg_ch_S x=0.284 y=0 z=0 c=0.035 d=0.03 al=doort
 pop
 place BedSmall - at -5.6 -4.1 y=3.5 yaw=180
 place "VG_DecorationPrefabBase_Bookshelf Filled 1 Variant" - at -1.72 -1.3 y=3.5 yaw=0
 place Placeable_Rug_Round_Small - at -3.4 -3.8 y=3.51 yaw=0
 place Placeable_WorldGlobe - at -6.4 -1 y=3.5 yaw=0
-place Note_Paper drawing at -4 -5.2 y=4 yaw=10
 call lg_box x=-4 y=3.97 z=-5.3 w=1.2 h=0.06 d=0.8 al=plank
+place Note_Paper drawing at -4 -5.2 y=4.12 drop yaw=10
 call lg_box x=-4.5 y=3.72 z=-5.3 w=0.08 h=0.44 d=0.6 al=plank
 call lg_box x=-3.5 y=3.72 z=-5.3 w=0.08 h=0.44 d=0.6 al=plank
 prop drawing note.text=
 prop drawing beh.use=Look at the drawing
 prop drawing on.use=message||Fourteen islands in yellow chalk, and a raft. There are two people on the raft. One of them has a very big nose. It is signed, at the bottom: not finished. W.
-push at -1.5 -3.1 y=5.95 yaw=90
-call lg_ch_T x=-0.389 y=0 z=0 c=0.035 d=0.03 al=chalkb
-call lg_ch_A x=-0.221 y=0 z=0 c=0.035 d=0.03 al=chalkb
-call lg_ch_K x=-0.052 y=0 z=0 c=0.035 d=0.03 al=chalkb
-call lg_ch_E x=0.115 y=0 z=0 c=0.035 d=0.03 al=chalkb
-call lg_ch_N x=0.284 y=0 z=0 c=0.035 d=0.03 al=chalkb
+push at -1.5 -3.1 y=5.95 yaw=270
+call lg_ch_T x=-0.389 y=0 z=0 c=0.035 d=0.03 al=doort
+call lg_ch_A x=-0.221 y=0 z=0 c=0.035 d=0.03 al=doort
+call lg_ch_K x=-0.052 y=0 z=0 c=0.035 d=0.03 al=doort
+call lg_ch_E x=0.115 y=0 z=0 c=0.035 d=0.03 al=doort
+call lg_ch_N x=0.284 y=0 z=0 c=0.035 d=0.03 al=doort
 pop
 place BedSmall - at -5.6 1.2 y=3.5 yaw=180
 place Bed_Simple - at -3 4.6 y=3.5 yaw=270
 place Drawer_01 - at -6.82 5.4 y=3.5 yaw=270
 place Placeable_Rug_Round_Small - at -3.6 1.8 y=3.51 yaw=0
 place Candle_03 - at -6.6 5.4 y=4.3 yaw=0
-push at -1.5 2.8 y=5.95 yaw=90
-call lg_ch_A x=-0.556 y=0 z=0 c=0.035 d=0.03 al=chalkb
-call lg_ch_N x=-0.388 y=0 z=0 c=0.035 d=0.03 al=chalkb
-call lg_ch_Y x=-0.22 y=0 z=0 c=0.035 d=0.03 al=chalkb
-call lg_ch_B x=-0.052 y=0 z=0 c=0.035 d=0.03 al=chalkb
-call lg_ch_O x=0.116 y=0 z=0 c=0.035 d=0.03 al=chalkb
-call lg_ch_D x=0.284 y=0 z=0 c=0.035 d=0.03 al=chalkb
-call lg_ch_Y x=0.452 y=0 z=0 c=0.035 d=0.03 al=chalkb
+push at -1.5 2.8 y=5.95 yaw=270
+call lg_ch_A x=-0.556 y=0 z=0 c=0.035 d=0.03 al=doort
+call lg_ch_N x=-0.388 y=0 z=0 c=0.035 d=0.03 al=doort
+call lg_ch_Y x=-0.22 y=0 z=0 c=0.035 d=0.03 al=doort
+call lg_ch_B x=-0.052 y=0 z=0 c=0.035 d=0.03 al=doort
+call lg_ch_O x=0.116 y=0 z=0 c=0.035 d=0.03 al=doort
+call lg_ch_D x=0.284 y=0 z=0 c=0.035 d=0.03 al=doort
+call lg_ch_Y x=0.452 y=0 z=0 c=0.035 d=0.03 al=doort
 pop
 place Placeable_Cupboard_Small - at -1.3 -4.9 y=3.5 yaw=90
 place Flowerpot_03 - at 1.2 -5.4 y=3.5 yaw=0
@@ -699,27 +699,27 @@ call lg_box x=6.7 y=2.025 z=-1.05 w=0.4 h=0.05 d=9 al=plank
 call lg_box x=6.7 y=1.175 z=-5.55 w=0.4 h=1.75 d=0.08 al=plank
 call lg_box x=6.7 y=1.175 z=-1.05 w=0.4 h=1.75 d=0.08 al=plank
 call lg_box x=6.7 y=1.175 z=3.45 w=0.4 h=1.75 d=0.08 al=plank
-push at 6.86 -1.05 y=2.85 yaw=270
-call lg_ch_T x=-2.119 y=0 z=0 c=0.045 d=0.03 al=chalkb
-call lg_ch_H x=-1.903 y=0 z=0 c=0.045 d=0.03 al=chalkb
-call lg_ch_I x=-1.688 y=0 z=0 c=0.045 d=0.03 al=chalkb
-call lg_ch_N x=-1.471 y=0 z=0 c=0.045 d=0.03 al=chalkb
-call lg_ch_G x=-1.256 y=0 z=0 c=0.045 d=0.03 al=chalkb
-call lg_ch_S x=-1.039 y=0 z=0 c=0.045 d=0.03 al=chalkb
-call lg_ch_W x=-0.607 y=0 z=0 c=0.045 d=0.03 al=chalkb
-call lg_ch_O x=-0.391 y=0 z=0 c=0.045 d=0.03 al=chalkb
-call lg_ch_R x=-0.175 y=0 z=0 c=0.045 d=0.03 al=chalkb
-call lg_ch_T x=0.041 y=0 z=0 c=0.045 d=0.03 al=chalkb
-call lg_ch_H x=0.256 y=0 z=0 c=0.045 d=0.03 al=chalkb
-call lg_ch_K x=0.688 y=0 z=0 c=0.045 d=0.03 al=chalkb
-call lg_ch_E x=0.905 y=0 z=0 c=0.045 d=0.03 al=chalkb
-call lg_ch_E x=1.12 y=0 z=0 c=0.045 d=0.03 al=chalkb
-call lg_ch_P x=1.337 y=0 z=0 c=0.045 d=0.03 al=chalkb
-call lg_ch_I x=1.553 y=0 z=0 c=0.045 d=0.03 al=chalkb
-call lg_ch_N x=1.768 y=0 z=0 c=0.045 d=0.03 al=chalkb
-call lg_ch_G x=1.985 y=0 z=0 c=0.045 d=0.03 al=chalkb
+push at 6.86 -1.05 y=2.85 yaw=90
+call lg_ch_T x=-2.119 y=0 z=0 c=0.045 d=0.03 al=doort
+call lg_ch_H x=-1.903 y=0 z=0 c=0.045 d=0.03 al=doort
+call lg_ch_I x=-1.688 y=0 z=0 c=0.045 d=0.03 al=doort
+call lg_ch_N x=-1.471 y=0 z=0 c=0.045 d=0.03 al=doort
+call lg_ch_G x=-1.256 y=0 z=0 c=0.045 d=0.03 al=doort
+call lg_ch_S x=-1.039 y=0 z=0 c=0.045 d=0.03 al=doort
+call lg_ch_W x=-0.607 y=0 z=0 c=0.045 d=0.03 al=doort
+call lg_ch_O x=-0.391 y=0 z=0 c=0.045 d=0.03 al=doort
+call lg_ch_R x=-0.175 y=0 z=0 c=0.045 d=0.03 al=doort
+call lg_ch_T x=0.041 y=0 z=0 c=0.045 d=0.03 al=doort
+call lg_ch_H x=0.256 y=0 z=0 c=0.045 d=0.03 al=doort
+call lg_ch_K x=0.688 y=0 z=0 c=0.045 d=0.03 al=doort
+call lg_ch_E x=0.905 y=0 z=0 c=0.045 d=0.03 al=doort
+call lg_ch_E x=1.12 y=0 z=0 c=0.045 d=0.03 al=doort
+call lg_ch_P x=1.337 y=0 z=0 c=0.045 d=0.03 al=doort
+call lg_ch_I x=1.553 y=0 z=0 c=0.045 d=0.03 al=doort
+call lg_ch_N x=1.768 y=0 z=0 c=0.045 d=0.03 al=doort
+call lg_ch_G x=1.985 y=0 z=0 c=0.045 d=0.03 al=doort
 pop
-push at 6.49 2.9 y=2.02 yaw=270
+push at 6.49 2.9 y=2.02 yaw=90
 call lg_ch_1 x=-0.045 y=0 z=0 c=0.03 d=0.02 al=shnum
 pop
 call lg_disc x=6.7 y=2.077 z=2.9 d=0.15 t=0.03 al=l1a tilt=0 yaw=0
@@ -739,7 +739,7 @@ prop sp1 else.use=message||This place is for the red pawn, and you don't have it
 prop sq1 obj.name=shelf mark 1
 prop sq1 beh.use=Look
 prop sq1 on.use=message||The red pawn. It is the one that went up the ladder and down the snake. It stands with its face to the window.
-push at 6.49 1.58 y=2.02 yaw=270
+push at 6.49 1.58 y=2.02 yaw=90
 call lg_ch_2 x=-0.045 y=0 z=0 c=0.03 d=0.02 al=shnum
 pop
 call lg_disc x=6.7 y=2.074 z=1.58 d=0.27 t=0.024 al=l2a tilt=0 yaw=0
@@ -761,7 +761,7 @@ prop sp2 else.use=message||This place is for the top hat, and you don't have it 
 prop sq2 obj.name=shelf mark 2
 prop sq2 beh.use=Look
 prop sq2 on.use=message||The top hat. Nobody is in it. You looked, all the same.
-push at 6.49 0.26 y=2.02 yaw=270
+push at 6.49 0.26 y=2.02 yaw=90
 call lg_ch_3 x=-0.045 y=0 z=0 c=0.03 d=0.02 al=shnum
 pop
 call lg_disc x=6.7 y=2.077 z=0.26 d=0.16 t=0.03 al=l3a tilt=0 yaw=0
@@ -784,7 +784,7 @@ prop sp3 else.use=message||This place is for the brass candlestick, and you don'
 prop sq3 obj.name=shelf mark 3
 prop sq3 beh.use=Look
 prop sq3 on.use=message||The captain's candlestick. It has stood straight through one shipwreck, and can manage a shelf.
-push at 6.49 -1.06 y=2.02 yaw=270
+push at 6.49 -1.06 y=2.02 yaw=90
 call lg_ch_4 x=-0.045 y=0 z=0 c=0.03 d=0.02 al=shnum
 pop
 call lg_box x=6.7 y=2.162 z=-1.06 w=0.07 h=0.2 d=0.07 al=l4a
@@ -808,7 +808,7 @@ prop sp4 else.use=message||This place is for the straw man, and you don't have i
 prop sq4 obj.name=shelf mark 4
 prop sq4 beh.use=Look
 prop sq4 on.use=message||The straw man. He has been told that nobody needs counting in this house.
-push at 6.49 -2.38 y=2.02 yaw=270
+push at 6.49 -2.38 y=2.02 yaw=90
 call lg_ch_5 x=-0.045 y=0 z=0 c=0.03 d=0.02 al=shnum
 pop
 call lg_disc x=6.7 y=2.132 z=-2.38 d=0.2 t=0.14 al=l5a tilt=0 yaw=0
@@ -831,7 +831,7 @@ prop sp5 else.use=message||This place is for the little soup pot, and you don't 
 prop sq5 obj.name=shelf mark 5
 prop sq5 beh.use=Look
 prop sq5 on.use=message||The little soup pot. If you lift the lid it smells of Thursday.
-push at 6.49 -3.7 y=2.02 yaw=270
+push at 6.49 -3.7 y=2.02 yaw=90
 call lg_ch_6 x=-0.045 y=0 z=0 c=0.03 d=0.02 al=shnum
 pop
 call lg_box x=6.7 y=2.077 z=-3.7 w=0.1 h=0.03 d=0.1 al=l6b
@@ -853,7 +853,7 @@ prop sp6 else.use=message||This place is for the little silver spoon, and you do
 prop sq6 obj.name=shelf mark 6
 prop sq6 beh.use=Look
 prop sq6 on.use=message||The little silver spoon, for the smallest guest at the table.
-push at 6.49 -5.02 y=2.02 yaw=270
+push at 6.49 -5.02 y=2.02 yaw=90
 call lg_ch_7 x=-0.045 y=0 z=0 c=0.03 d=0.02 al=shnum
 pop
 call lg_disc x=6.7 y=2.192 z=-5.02 d=0.09 t=0.18 al=l7a tilt=0 yaw=0
@@ -877,7 +877,7 @@ prop sp7 else.use=message||This place is for the little tin rocket, and you don'
 prop sq7 obj.name=shelf mark 7
 prop sq7 beh.use=Look
 prop sq7 on.use=message||The little tin rocket. Two moons over the harbour, and both of them paid for.
-push at 6.49 2.9 y=1.22 yaw=270
+push at 6.49 2.9 y=1.22 yaw=90
 call lg_ch_8 x=-0.045 y=0 z=0 c=0.03 d=0.02 al=shnum
 pop
 call lg_disc x=6.7 y=1.292 z=2.9 d=0.16 t=0.06 al=l8a tilt=0 yaw=0
@@ -898,7 +898,7 @@ prop sp8 else.use=message||This place is for the little snow globe, and you don'
 prop sq8 obj.name=shelf mark 8
 prop sq8 beh.use=Look
 prop sq8 on.use=message||The little snow globe. If you shake it, it snows, and after that it stops. That is the best thing about it.
-push at 6.49 1.58 y=1.22 yaw=270
+push at 6.49 1.58 y=1.22 yaw=90
 call lg_ch_9 x=-0.045 y=0 z=0 c=0.03 d=0.02 al=shnum
 pop
 call lg_disc x=6.7 y=1.274 z=1.58 d=0.12 t=0.024 al=l9a tilt=0 yaw=0
@@ -921,7 +921,7 @@ prop sp9 else.use=message||This place is for the little brass lantern, and you d
 prop sq9 obj.name=shelf mark 9
 prop sq9 beh.use=Look
 prop sq9 on.use=message||The little brass lantern. It is warm on one side. The other side is toward the wall, where number four is.
-push at 6.49 0.26 y=1.22 yaw=270
+push at 6.49 0.26 y=1.22 yaw=90
 call lg_ch_1 x=-0.117 y=0 z=0 c=0.03 d=0.02 al=shnum
 call lg_ch_0 x=0.027 y=0 z=0 c=0.03 d=0.02 al=shnum
 pop
@@ -932,7 +932,7 @@ call lg_box x=6.7 y=1.256 z=0.26 w=0.32 h=0.012 d=0.4 al=sq10
 prop sq10 obj.name=shelf place 10
 prop sq10 beh.use=Look
 prop sq10 on.use=message||The knob of door number four. Somebody has taken it off the door and screwed it on to a piece of wood. It turns now. It turns both ways.
-push at 6.49 -1.06 y=1.22 yaw=270
+push at 6.49 -1.06 y=1.22 yaw=90
 call lg_ch_1 x=-0.117 y=0 z=0 c=0.03 d=0.02 al=shnum
 call lg_ch_1 x=0.027 y=0 z=0 c=0.03 d=0.02 al=shnum
 pop
@@ -954,7 +954,7 @@ prop sp11 else.use=message||This place is for the white queen, and you don't hav
 prop sq11 obj.name=shelf mark 11
 prop sq11 beh.use=Look
 prop sq11 on.use=message||The white queen. She got here a move before you did, and says nothing about it.
-push at 6.49 -2.38 y=1.22 yaw=270
+push at 6.49 -2.38 y=1.22 yaw=90
 call lg_ch_1 x=-0.117 y=0 z=0 c=0.03 d=0.02 al=shnum
 call lg_ch_2 x=0.027 y=0 z=0 c=0.03 d=0.02 al=shnum
 pop
@@ -978,7 +978,7 @@ prop sp12 else.use=message||This place is for the little bone whale, and you don
 prop sq12 obj.name=shelf mark 12
 prop sq12 beh.use=Look
 prop sq12 on.use=message||The little bone whale. It points its nose at the sea. You have not turned it.
-push at 6.49 -3.7 y=1.22 yaw=270
+push at 6.49 -3.7 y=1.22 yaw=90
 call lg_ch_1 x=-0.117 y=0 z=0 c=0.03 d=0.02 al=shnum
 call lg_ch_3 x=0.027 y=0 z=0 c=0.03 d=0.02 al=shnum
 pop
@@ -1001,7 +1001,7 @@ prop sp13 else.use=message||This place is for the little blue cup, and you don't
 prop sq13 obj.name=shelf mark 13
 prop sq13 beh.use=Look
 prop sq13 on.use=message||The little blue cup. The name on it is yours, and the paint is older than one would think.
-push at 6.49 -5.02 y=1.22 yaw=270
+push at 6.49 -5.02 y=1.22 yaw=90
 call lg_ch_1 x=-0.117 y=0 z=0 c=0.03 d=0.02 al=shnum
 call lg_ch_4 x=0.027 y=0 z=0 c=0.03 d=0.02 al=shnum
 pop
@@ -1013,7 +1013,7 @@ place Loot_Chest parcel14 at 5.35 -5.3 y=0.3 yaw=0
 loot parcel14 story:lgpiece01*1;story:lgpiece02*1;story:lgpiece03*1;story:lgpiece04*1;story:lgpiece05*1;story:lgpiece06*1;story:lgpiece07*1;story:lgpiece08*1;story:lgpiece09*1
 prop parcel14 note.title=Parcel from B. Quill
 prop parcel14 loot.refill=0
-place Note_Paper pcard at 3.95 -5.5 y=1.225 yaw=160
+place Note_Paper pcard at 3.95 -5.5 y=1.345 drop yaw=160
 pop
 # --- the store cave in the hill behind the house ---------------------------------------------------------------------------
 brush smooth at 0 31 r=3 s=6 frames=40
@@ -1190,7 +1190,7 @@ push at 3.1 -36 ground yaw=180
 call lg_box x=0 y=0.3 z=0 w=0.12 h=1.4 d=0.12 al=frame
 call lg_box x=0 y=1.2 z=0 w=0.56 h=0.4 d=0.4 al=ydoor
 call lg_box x=0 y=1.425 z=0 w=0.6 h=0.05 d=0.44 al=plank
-place Note_Paper pc1 at -0.75 0 y=0.05 yaw=0
+place Note_Paper pc1 at -0.75 0 y=0.17 drop yaw=0
 pop
 place Note_Paper pc2 at 4.4 -36.3 ground yaw=20 sit
 place Note_Paper pc3 at 4.5 -35.4 ground yaw=-30 sit
@@ -1232,14 +1232,14 @@ place Loot_Crate rcwork at 1.4 -2.2 y=0.12 yaw=20
 place Story_Light lm_house_b at 0 0 y=3 yaw=0
 prop lm_house_b light.bare=1
 push at 0 2.94 y=2.9 yaw=0
-call lg_ch_Y x=-1.035 y=0 z=0 c=0.05 d=0.05 al=chalkb
-call lg_ch_O x=-0.795 y=0 z=0 c=0.05 d=0.05 al=chalkb
-call lg_ch_U x=-0.555 y=0 z=0 c=0.05 d=0.05 al=chalkb
-call lg_ch_R x=-0.315 y=0 z=0 c=0.05 d=0.05 al=chalkb
-call lg_ch_T x=0.165 y=0 z=0 c=0.05 d=0.05 al=chalkb
-call lg_ch_U x=0.405 y=0 z=0 c=0.05 d=0.05 al=chalkb
-call lg_ch_R x=0.645 y=0 z=0 c=0.05 d=0.05 al=chalkb
-call lg_ch_N x=0.885 y=0 z=0 c=0.05 d=0.05 al=chalkb
+call lg_ch_Y x=-1.035 y=0 z=0 c=0.05 d=0.05 al=doort
+call lg_ch_O x=-0.795 y=0 z=0 c=0.05 d=0.05 al=doort
+call lg_ch_U x=-0.555 y=0 z=0 c=0.05 d=0.05 al=doort
+call lg_ch_R x=-0.315 y=0 z=0 c=0.05 d=0.05 al=doort
+call lg_ch_T x=0.165 y=0 z=0 c=0.05 d=0.05 al=doort
+call lg_ch_U x=0.405 y=0 z=0 c=0.05 d=0.05 al=doort
+call lg_ch_R x=0.645 y=0 z=0 c=0.05 d=0.05 al=doort
+call lg_ch_N x=0.885 y=0 z=0 c=0.05 d=0.05 al=doort
 pop
 pop
 # --- the garden: one of every tree, and a bed for everything that grew on the way ------------------------------------------
@@ -1299,67 +1299,67 @@ prop scare on.use=message||This one is only a scarecrow. You say good day to it 
 place Story_Light lm_house at -27.5 11.7 ground yaw=0
 # --- the yards: hens, goats, a llama, two hives ----------------------------------------------------------------------------
 push at 0 0 h=0
-call lg_box x=-14 y=7.15 z=-6 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-14 y=6.85 z=-6 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-15 y=7.25 z=-6 w=2.12 h=0.1 d=0.05 al=frame yaw=-180 roll=0
 call lg_box x=-15 y=7.7 z=-6 w=2.12 h=0.1 d=0.05 al=frame yaw=-180 roll=0
-call lg_box x=-16 y=7.15 z=-6 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-16 y=6.85 z=-6 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-17 y=7.25 z=-6 w=2.12 h=0.1 d=0.05 al=frame yaw=-180 roll=0
 call lg_box x=-17 y=7.7 z=-6 w=2.12 h=0.1 d=0.05 al=frame yaw=-180 roll=0
-call lg_box x=-18 y=7.15 z=-6 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-18 y=6.85 z=-6 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-19 y=7.25 z=-6 w=2.12 h=0.1 d=0.05 al=frame yaw=-180 roll=0
 call lg_box x=-19 y=7.7 z=-6 w=2.12 h=0.1 d=0.05 al=frame yaw=-180 roll=0
-call lg_box x=-20 y=7.15 z=-6 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-20 y=6.85 z=-6 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-21 y=7.25 z=-6 w=2.12 h=0.1 d=0.05 al=frame yaw=-180 roll=0
 call lg_box x=-21 y=7.7 z=-6 w=2.12 h=0.1 d=0.05 al=frame yaw=-180 roll=0
-call lg_box x=-22 y=7.15 z=-6 w=0.14 h=1.5 d=0.14 al=frame
-call lg_box x=-22 y=7.15 z=-6 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-22 y=6.85 z=-6 w=0.14 h=2.1 d=0.14 al=frame
+call lg_box x=-22 y=6.85 z=-6 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-22 y=7.25 z=-7 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
 call lg_box x=-22 y=7.7 z=-7 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
-call lg_box x=-22 y=7.15 z=-8 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-22 y=6.85 z=-8 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-22 y=7.25 z=-9 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
 call lg_box x=-22 y=7.7 z=-9 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
-call lg_box x=-22 y=7.15 z=-10 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-22 y=6.85 z=-10 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-22 y=7.25 z=-11 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
 call lg_box x=-22 y=7.7 z=-11 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
-call lg_box x=-22 y=7.15 z=-12 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-22 y=6.85 z=-12 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-22 y=7.25 z=-13 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
 call lg_box x=-22 y=7.7 z=-13 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
-call lg_box x=-22 y=7.15 z=-14 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-22 y=6.85 z=-14 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-22 y=7.25 z=-15 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
 call lg_box x=-22 y=7.7 z=-15 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
-call lg_box x=-22 y=7.15 z=-16 w=0.14 h=1.5 d=0.14 al=frame
-call lg_box x=-22 y=7.15 z=-16 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-22 y=6.85 z=-16 w=0.14 h=2.1 d=0.14 al=frame
+call lg_box x=-22 y=6.85 z=-16 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-20.95 y=7.25 z=-16 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
 call lg_box x=-20.95 y=7.7 z=-16 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
-call lg_box x=-19.9 y=7.15 z=-16 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-19.9 y=6.85 z=-16 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-18.85 y=7.25 z=-16 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
 call lg_box x=-18.85 y=7.7 z=-16 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
-call lg_box x=-17.8 y=7.15 z=-16 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-17.8 y=6.85 z=-16 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-16.75 y=7.25 z=-16 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
 call lg_box x=-16.75 y=7.7 z=-16 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
-call lg_box x=-15.7 y=7.15 z=-16 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-15.7 y=6.85 z=-16 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-14.65 y=7.25 z=-16 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
 call lg_box x=-14.65 y=7.7 z=-16 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
-call lg_box x=-13.6 y=7.15 z=-16 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-13.6 y=6.85 z=-16 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-12.55 y=7.25 z=-16 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
 call lg_box x=-12.55 y=7.7 z=-16 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
-call lg_box x=-11.5 y=7.15 z=-16 w=0.14 h=1.5 d=0.14 al=frame
-call lg_box x=-11.5 y=7.15 z=-16 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-11.5 y=6.85 z=-16 w=0.14 h=2.1 d=0.14 al=frame
+call lg_box x=-11.5 y=6.85 z=-16 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-11.5 y=7.25 z=-15.06 w=1.993 h=0.1 d=0.05 al=frame yaw=-90 roll=0.001
 call lg_box x=-11.5 y=7.7 z=-15.06 w=1.993 h=0.1 d=0.05 al=frame yaw=-90 roll=0.001
-call lg_box x=-11.5 y=7.15 z=-14.12 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-11.5 y=6.85 z=-14.12 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-11.5 y=7.25 z=-13.18 w=1.993 h=0.1 d=0.05 al=frame yaw=-90 roll=-0.001
 call lg_box x=-11.5 y=7.7 z=-13.18 w=1.993 h=0.1 d=0.05 al=frame yaw=-90 roll=-0.001
-call lg_box x=-11.5 y=7.15 z=-12.24 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-11.5 y=6.85 z=-12.24 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-11.5 y=7.25 z=-11.3 w=1.993 h=0.1 d=0.05 al=frame yaw=-90 roll=0
 call lg_box x=-11.5 y=7.7 z=-11.3 w=1.993 h=0.1 d=0.05 al=frame yaw=-90 roll=0
-call lg_box x=-11.5 y=7.15 z=-10.36 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-11.5 y=6.85 z=-10.36 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-11.5 y=7.25 z=-9.42 w=1.993 h=0.1 d=0.05 al=frame yaw=-90 roll=0
 call lg_box x=-11.5 y=7.7 z=-9.42 w=1.993 h=0.1 d=0.05 al=frame yaw=-90 roll=0
-call lg_box x=-11.5 y=7.15 z=-8.48 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-11.5 y=6.85 z=-8.48 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-11.5 y=7.25 z=-7.54 w=1.993 h=0.1 d=0.05 al=frame yaw=-90 roll=0
 call lg_box x=-11.5 y=7.7 z=-7.54 w=1.993 h=0.1 d=0.05 al=frame yaw=-90 roll=0
-call lg_box x=-11.5 y=7.15 z=-6.6 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-11.5 y=6.85 z=-6.6 w=0.14 h=2.1 d=0.14 al=frame
 pop
 push at -19.6 -13.6 h=6.8 yaw=0
 call lg_box x=-1.2 y=0.15 z=-1 w=0.14 h=1.1 d=0.14 al=beamw
@@ -1405,67 +1405,67 @@ prop trough else.use=message||An empty dish, and four hens who look first at the
 pop
 place Note_Sign hensign at -14.8 -5.2 ground yaw=180 sit
 push at 0 0 h=0
-call lg_box x=-30.5 y=6.35 z=-5 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-30.5 y=6.05 z=-5 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-31.55 y=6.45 z=-5 w=2.226 h=0.1 d=0.05 al=frame yaw=-180 roll=0
 call lg_box x=-31.55 y=6.9 z=-5 w=2.226 h=0.1 d=0.05 al=frame yaw=-180 roll=0
-call lg_box x=-32.6 y=6.35 z=-5 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-32.6 y=6.05 z=-5 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-33.65 y=6.45 z=-5 w=2.226 h=0.1 d=0.05 al=frame yaw=-180 roll=0
 call lg_box x=-33.65 y=6.9 z=-5 w=2.226 h=0.1 d=0.05 al=frame yaw=-180 roll=0
-call lg_box x=-34.7 y=6.35 z=-5 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-34.7 y=6.05 z=-5 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-35.75 y=6.45 z=-5 w=2.226 h=0.1 d=0.05 al=frame yaw=-180 roll=0
 call lg_box x=-35.75 y=6.9 z=-5 w=2.226 h=0.1 d=0.05 al=frame yaw=-180 roll=0
-call lg_box x=-36.8 y=6.35 z=-5 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-36.8 y=6.05 z=-5 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-37.85 y=6.45 z=-5 w=2.226 h=0.1 d=0.05 al=frame yaw=-180 roll=0
 call lg_box x=-37.85 y=6.9 z=-5 w=2.226 h=0.1 d=0.05 al=frame yaw=-180 roll=0
-call lg_box x=-38.9 y=6.35 z=-5 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-38.9 y=6.05 z=-5 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-39.95 y=6.45 z=-5 w=2.226 h=0.1 d=0.05 al=frame yaw=-180 roll=0
 call lg_box x=-39.95 y=6.9 z=-5 w=2.226 h=0.1 d=0.05 al=frame yaw=-180 roll=0
-call lg_box x=-41 y=6.35 z=-5 w=0.14 h=1.5 d=0.14 al=frame
-call lg_box x=-41 y=6.35 z=-5 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-41 y=6.05 z=-5 w=0.14 h=2.1 d=0.14 al=frame
+call lg_box x=-41 y=6.05 z=-5 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-41 y=6.45 z=-6 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
 call lg_box x=-41 y=6.9 z=-6 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
-call lg_box x=-41 y=6.35 z=-7 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-41 y=6.05 z=-7 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-41 y=6.45 z=-8 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
 call lg_box x=-41 y=6.9 z=-8 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
-call lg_box x=-41 y=6.35 z=-9 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-41 y=6.05 z=-9 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-41 y=6.45 z=-10 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
 call lg_box x=-41 y=6.9 z=-10 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
-call lg_box x=-41 y=6.35 z=-11 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-41 y=6.05 z=-11 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-41 y=6.45 z=-12 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
 call lg_box x=-41 y=6.9 z=-12 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
-call lg_box x=-41 y=6.35 z=-13 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-41 y=6.05 z=-13 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-41 y=6.45 z=-14 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
 call lg_box x=-41 y=6.9 z=-14 w=2.12 h=0.1 d=0.05 al=frame yaw=90 roll=0
-call lg_box x=-41 y=6.35 z=-15 w=0.14 h=1.5 d=0.14 al=frame
-call lg_box x=-41 y=6.35 z=-15 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-41 y=6.05 z=-15 w=0.14 h=2.1 d=0.14 al=frame
+call lg_box x=-41 y=6.05 z=-15 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-39.95 y=6.45 z=-15 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
 call lg_box x=-39.95 y=6.9 z=-15 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
-call lg_box x=-38.9 y=6.35 z=-15 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-38.9 y=6.05 z=-15 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-37.85 y=6.45 z=-15 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
 call lg_box x=-37.85 y=6.9 z=-15 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
-call lg_box x=-36.8 y=6.35 z=-15 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-36.8 y=6.05 z=-15 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-35.75 y=6.45 z=-15 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
 call lg_box x=-35.75 y=6.9 z=-15 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
-call lg_box x=-34.7 y=6.35 z=-15 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-34.7 y=6.05 z=-15 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-33.65 y=6.45 z=-15 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
 call lg_box x=-33.65 y=6.9 z=-15 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
-call lg_box x=-32.6 y=6.35 z=-15 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-32.6 y=6.05 z=-15 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-31.55 y=6.45 z=-15 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
 call lg_box x=-31.55 y=6.9 z=-15 w=2.226 h=0.1 d=0.05 al=frame yaw=0 roll=0
-call lg_box x=-30.5 y=6.35 z=-15 w=0.14 h=1.5 d=0.14 al=frame
-call lg_box x=-30.5 y=6.35 z=-15 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-30.5 y=6.05 z=-15 w=0.14 h=2.1 d=0.14 al=frame
+call lg_box x=-30.5 y=6.05 z=-15 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-30.5 y=6.55 z=-14.125 w=1.867 h=0.1 d=0.05 al=frame yaw=-90 roll=6.52
 call lg_box x=-30.5 y=7 z=-14.125 w=1.867 h=0.1 d=0.05 al=frame yaw=-90 roll=6.52
-call lg_box x=-30.5 y=6.55 z=-13.25 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-30.5 y=6.25 z=-13.25 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-30.5 y=6.6 z=-12.375 w=1.858 h=0.1 d=0.05 al=frame yaw=-90 roll=-3.269
 call lg_box x=-30.5 y=7.05 z=-12.375 w=1.858 h=0.1 d=0.05 al=frame yaw=-90 roll=-3.269
-call lg_box x=-30.5 y=6.45 z=-11.5 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-30.5 y=6.15 z=-11.5 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-30.5 y=6.55 z=-10.625 w=1.855 h=0.1 d=0.05 al=frame yaw=-90 roll=-0.002
 call lg_box x=-30.5 y=7 z=-10.625 w=1.855 h=0.1 d=0.05 al=frame yaw=-90 roll=-0.002
-call lg_box x=-30.5 y=6.45 z=-9.75 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-30.5 y=6.15 z=-9.75 w=0.14 h=2.1 d=0.14 al=frame
 call lg_box x=-30.5 y=6.565 z=-8.875 w=1.855 h=0.1 d=0.05 al=frame yaw=-90 roll=0.958
 call lg_box x=-30.5 y=7.015 z=-8.875 w=1.855 h=0.1 d=0.05 al=frame yaw=-90 roll=0.958
-call lg_box x=-30.5 y=6.479 z=-8 w=0.14 h=1.5 d=0.14 al=frame
+call lg_box x=-30.5 y=6.179 z=-8 w=0.14 h=2.1 d=0.14 al=frame
 pop
 place Creature_Goat goats at -35 -9 ground yaw=0
 place Creature_Goat goats at -38 -12 ground yaw=90
@@ -1851,6 +1851,8 @@ clear at 30 -33 r=6 all
 scatter Treasure_Buried 1 at 30 -33 r=3 seed=1440 free=1 as=treasureQ
 prop treasureQ treasure.kind=0
 prop treasureQ treasure.loot=TitaniumOre*3;TradeToken*2;Placeable_Figurine_Chicken*1
+# 12-24: a bamboo clump half over a slope
+clear at 18.7 3.5 r=0.6 all only=^Bamboo_1\b
 scatter Loot_SunkenBarrel 5 at 0 0 r=120 seed=1441 wet deep=10 free=1 as=seabarrel
 loot seabarrel TitaniumOre*1;Scrap*4
 prop seabarrel note.title=Sunken barrel
@@ -1875,6 +1877,7 @@ note pc3 Postcard with Nothing on It | I have been told that one writes somethin
 note hensign The Hens | They are called Monday, Tuesday, Wednesday and Mrs. Buttons.\n\nThey get CORN, from the tin in the kitchen, in the dish. They will say that they haven't had any. They say it every time.\nB. Q.
 note postboard The Awning | Goods to the right, tokens to the left. Both of them work, I have oiled them.\n\nThe goats are not for sale. Somebody has written that on the goats as well.\nHedda Marsh
 # --- colours ---------------------------------------------------------------------------------------------------------------
+call lg_paint al=doort c=#5a3b24
 call lg_paint al=wallw c=#f1ead8
 call lg_paint al=wallp c=#cfdcd2
 call lg_paint al=frame c=#f7f3e8

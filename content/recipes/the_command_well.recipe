@@ -59,7 +59,7 @@ place RT_Floor deck at 9 18.5 h=29.8
 place Note_Sign liftorder at 8 12 h=29.9 sit yaw=270
 place RT_Floor landings at 9 18.5 h=19.5
 place RT_Floor landings at 9 18.5 h=9.5
-place Note_Paper inesw at 7.5 11 h=19.55 yaw=30
+place Note_Paper inesw at 7.5 11 h=19.67 drop yaw=30
 prop landings tint.color=#4e5358
 prop landings tint.amount=0.6
 macro shaftair x=0 z=0 h=10 id=air al=air bub=airbub msg="An air pocket - breathe."

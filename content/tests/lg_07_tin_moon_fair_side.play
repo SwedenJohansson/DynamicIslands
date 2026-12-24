@@ -1,0 +1,12 @@
+# The Long Game 7, The Tin Moon Fair: side quest 5 (Behind the Vines) (CIPlay lg_07_tin_moon_fair_side)
+island The Tin Moon Fair
+offset 0 0
+expect hidden stallstock
+expect hidden stallstock
+give Machete 1
+use stallvines
+wait 2
+expect shown stallstock
+open The Prize Stall's Stock
+wait 2
+expect done quest=5

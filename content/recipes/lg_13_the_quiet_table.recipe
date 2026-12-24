@@ -734,7 +734,7 @@ prop thirdcup else.use=message||A cup, standing on its head. A card leans agains
 place Placeable_Mug bluecup at 0 -0.68 y=0.78 yaw=0
 prop bluecup obj.name=little blue cup
 prop bluecup beh.hidden=1
-place Note_Paper notyet at 0.28 -0.72 y=0.772 yaw=10
+place Note_Paper notyet at 0.28 -0.72 y=0.892 drop yaw=10
 call lg_box x=-0.3 y=0.775 z=0.3 w=0.44 h=0.03 d=0.44 al=cbd
 call lg_box x=-0.445 y=0.792 z=0.155 w=0.09 h=0.004 d=0.09 al=csqb
 call lg_box x=-0.445 y=0.792 z=0.255 w=0.09 h=0.004 d=0.09 al=csqa
@@ -775,15 +775,15 @@ prop rpawn obj.name=small red pawn
 prop rpawn col.mode=box
 prop rpawn beh.use=Take the red pawn
 prop rpawn on.use=hide|small red pawn\nsignal||gotpawn\nsound||event:/ui/click\nmessage||A red pawn. It ought to be on a board with numbers on it. There is one, along the path: nine little places lie round this hill, and in every one of them something is missing.
-place Note_Paper paper0 at 0.5 0.68 y=0.772 yaw=20
+place Note_Paper paper0 at 0.5 0.68 y=0.892 drop yaw=20
 prop paper0 obj.name=paper 0
-place Note_Paper paper1 at 0.84 0.66 y=0.772 yaw=340
+place Note_Paper paper1 at 0.84 0.66 y=0.892 drop yaw=340
 prop paper1 obj.name=paper 1
 prop paper1 beh.hidden=1
-place Note_Paper paper2 at 0.84 -0.3 y=0.772 yaw=12
+place Note_Paper paper2 at 0.84 -0.3 y=0.892 drop yaw=12
 prop paper2 obj.name=paper 2
 prop paper2 beh.hidden=1
-place Note_Paper paper3 at 0.84 -0.72 y=0.772 yaw=352
+place Note_Paper paper3 at 0.84 -0.72 y=0.892 drop yaw=352
 prop paper3 obj.name=paper 3
 prop paper3 beh.hidden=1
 push at 0 1.6 y=0 yaw=180
@@ -842,7 +842,7 @@ call lg_disc x=0.62 y=0.87 z=0.2 d=0.27 t=0.16 al=hhat tilt=0 yaw=0
 prop hhat obj.name=her hat
 prop hhat beh.hidden=1
 prop hhat col.mode=none
-place Note_Paper lastnote at 0.22 -0.42 y=0.774 yaw=350
+place Note_Paper lastnote at 0.22 -0.42 y=0.894 drop yaw=350
 prop lastnote obj.name=the last note
 prop lastnote beh.hidden=1
 place Zone_Trigger qt at 0 0 y=1 yaw=0
@@ -1426,7 +1426,7 @@ call lg_disc x=0 y=1.47 z=0 d=0.31 t=0.18 al=hat5 tilt=0 yaw=0
 pop
 call lg_box x=1.9 y=0.4 z=-6.9 w=1.4 h=0.8 d=0.4 al=woodd
 place Tangaroa_BirthdayKit_PartyHat - at 1.5 -6.9 y=0.8 yaw=40
-place Note_Paper backnote at 2.1 -6.9 y=0.812 yaw=170
+place Note_Paper backnote at 2.1 -6.9 y=0.932 drop yaw=170
 place Note_Sign sign5 at -5.4 -1.2 ground yaw=150 sit
 place Story_Light lm_st5 at 0 -4.6 y=2.8 yaw=0
 place Story_Light lm_st5 at 0 -1.6 y=2.6 yaw=0
@@ -2156,6 +2156,8 @@ clear at 69 -4.6 r=6 all
 scatter Treasure_Buried 1 at 69 -4.6 r=4 seed=1405 free=1 as=treasureQ
 prop treasureQ treasure.kind=0
 prop treasureQ treasure.loot=TitaniumOre*3;TradeToken*2;CopperIngot*3
+# 12-24: a boulder that hung 3 m out over a steep bank
+clear at 79 -68.4 r=1 all only=^BigRock_Low1_Sand\b
 call vinecache x=-60 z=-44 r=7 seed=1406 chest=vinebox13 vines=vinebox13v items=TitaniumOre*2;Feather*4;TradeToken*2
 scatter Loot_SunkenBarrel 6 at 0 0 r=170 seed=1407 wet deep=10 free=1 as=seabarrel
 scatter Pickup_Landmark_SilverAlgae 6 at 0 0 r=170 seed=1408 wet deep=10 free=1
@@ -2281,7 +2283,7 @@ call lg_paint al=sb0 c=#4d6b7a
 call lg_paint al=sb1 c=#8a4f46
 call lg_paint al=gold5 c=#c99b36
 call lg_paint al=back5 c=#5b4636
-call lg_paint al=t5 c=#f3e6bd
+call lg_paint al=t5 c=#24452c
 call lg_paint al=curt0 c=#8f1f2b
 call lg_paint al=curt1 c=#8f1f2b
 call lg_paint al=curt2 c=#8f1f2b
@@ -2460,7 +2462,7 @@ call nest x=60 z=-50 al=wnest13 items=Feather*5;TradeToken*1 msg="A nest at the 
 # --- under the water: The Night Ferry --------------------------------------------------------------------------------------
 clear at -79.7 -95 r=13 all
 call wreck x=-79.7 z=-95 yaw=130 roll=14 tilt=4 sink=2.8 al=ferryhull seed=13310
-place Loot_Chest ferrychest at -76.18 -97.96 ground sit yaw=310
+place Loot_Chest ferrychest at -82.15 -99.47 ground sit yaw=220
 prop ferrychest loot.refill=0
 prop ferrychest note.title=The Night Ferry
 loot ferrychest Scrap*5;Bolt*3;CopperOre*3;Plastic*5;Leather*2;TradeToken*2

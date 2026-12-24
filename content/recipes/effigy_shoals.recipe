@@ -154,7 +154,7 @@ place Creature_PufferFish boatpuffers at 32 74 h=-9
 prop boatpuffers creature.count=2
 # --- The Choir's cave (north-east): the reliquary, locked; the novice's note -------------------------------------------
 call hw_zone x=50 z=35 al=cavez id=choircave r=4 msg="The Choir's cave. Candle stubs in every niche, and at the back an iron-bound box with a padlock."
-place Note_Paper lisenote at 48.5 34.5 h=2.45 drop yaw=180
+place Note_Paper lisenote at 48.5 34.5 h=3.3 drop yaw=180
 loot reliquary CopperIngot*2;MetalIngot*2;Battery*1;Glass*2
 prop reliquary loot.refill=0
 prop reliquary if.open=quest|12\nhas|story:reliquarykey|1

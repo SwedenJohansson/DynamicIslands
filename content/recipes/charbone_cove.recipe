@@ -69,8 +69,8 @@ place TreeLog_01 - at 1 -3.5 ground yaw=100
 # ===== The bone cave: Balboa's bear cave on the east shore, its mouth east; a tiki at the mouth; the hoard; the hyenas ====
 place BalboaCave_Bear bonecave at 22 8 h=6.55 yaw=90
 place Placeable_TikiPole_Complete - at 39 2 ground sit yaw=90
-place Placeable_SharkTrophy - at 25 5.5 h=2.05 sit yaw=-90
-place Loot_ChestSmall hoard at 27 10.5 h=2.05 sit yaw=-60
+place Placeable_SharkTrophy - at 25 5.5 h=3.3 drop yaw=-90
+place Loot_ChestSmall hoard at 27 10.5 h=3.3 drop yaw=-60
 place Creature_Hyena hyenas at 28 7 h=2.1
 prop hyenas creature.count=3
 

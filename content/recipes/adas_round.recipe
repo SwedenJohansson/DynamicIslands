@@ -62,7 +62,7 @@ pop
 push at 6.5 4 h=9
 for fx 0.75 3.75 1.5
 for fz 0.75 3.75 1.5
-place Block_Floor_Tier3 - at $fx $fz y=0.05
+place Block_Floor_Tier3 - at $fx $fz y=0.2
 next
 next
 for fx 0.75 3.75 1.5

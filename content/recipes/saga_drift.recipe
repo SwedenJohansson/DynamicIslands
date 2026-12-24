@@ -236,7 +236,7 @@ brush flatten at 59.08 -22.30 r=2.0 s=20 frames=160 h=5.62
 brush flatten at 60.04 -22.30 r=2.0 s=20 frames=160 h=5.01
 brush flatten at 61.00 -22.30 r=2.0 s=20 frames=160 h=4.40
 clear from 49.5 -22.3 to 61 -22.3 r=3 body
-place Note_Book ledger at 63.2 -34.6 h=4.5 drop yaw=200
+place Note_Book ledger at 63.2 -34.6 h=5.3 drop yaw=200
 place Zone_Trigger bergcavezone at 64 -35 h=5.4
 prop bergcavezone zone.id=berg_cave
 prop bergcavezone zone.radius=3

@@ -278,7 +278,7 @@ prop pumppuffers creature.count=2
 # --- The powder cave (north): a secret ----------------------------------------------------------------------------------
 call hw_zone x=30 z=69 al=cavez id=powdercave r=4 msg="The quarry's powder cave. Empty crates stencilled DANGER - EXPLOSIVES, every one of them prised open and emptied."
 # (T 11-01, REACH: at 28.5 68.5 the note lay in the cave's rock - no spot to read it from: by the powder chest now)
-place Note_Paper owennote at 31.2 68.2 h=6.45 drop yaw=180
+place Note_Paper owennote at 31.2 68.2 h=7.3 drop yaw=180
 loot powderchest Scrap*3;Rope*2;Battery*1;MetalOre*2
 prop powderchest loot.refill=0
 note powderchest Powder box | The blaster's box: fuse cord, scrap, a battery and ore from the cave's back wall.

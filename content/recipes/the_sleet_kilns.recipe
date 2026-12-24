@@ -101,7 +101,7 @@ prop saltheaps tint.color=#f2f2ef
 push at -3 14 h=3
 for fx 0.75 5.25 1.5
 for fz 0.75 3.75 1.5
-place Block_Floor_Tier3 - at $fx $fz y=0.05
+place Block_Floor_Tier3 - at $fx $fz y=0.2
 next
 next
 place Block_Wall_Tier3 - at 0.75 0 y=0.2
@@ -123,11 +123,11 @@ place Block_Pillar_Tier3 - at 6 0 y=0.2
 place Block_Pillar_Tier3 - at 0 4.5 y=0.2
 place Block_Pillar_Tier3 - at 6 4.5 y=0.2
 roof 4 3 at 0 0 y=0.2
-place TangaroaScaleModel scales at 4.6 3.7 y=0.25 sit
-place "Box Big" - at 1.2 3.6 y=0.25 sit
+place TangaroaScaleModel scales at 4.6 3.7 y=0.21 sit
+place "Box Big" - at 1.2 3.6 y=0.21 sit
 place Note_Paper kilnlog at 1.2 3.6 y=2 sit drop yaw=15
-place Loot_ChestLarge kilnstore at 5.2 1.2 y=0.25 sit yaw=270
-place Placeable_Lantern_Metal - at 0.8 0.8 y=0.25 sit
+place Loot_ChestLarge kilnstore at 5.2 1.2 y=0.21 sit yaw=270
+place Placeable_Lantern_Metal - at 0.8 0.8 y=0.21 sit
 pop
 place Zone_Trigger smelter at 0 16 h=4
 

@@ -67,7 +67,7 @@ call fz_tower x=20 z=42 h=20 n=3 ly=180 al=weathermast chest=mastchest zal=mastz
 place Note_Book weatherlog at 19.1 39 h=27.35 drop yaw=120
 # the ice cave (NW): its mouth south
 call ar_cave x=-30 z=40 h=4 yaw=180 al=icecave chest=icecavechest
-place Note_Paper cavemark at -29.2 34.6 h=4.5 drop yaw=20
+place Note_Paper cavemark at -29.2 34.6 h=5.3 drop yaw=20
 call fz_zone x=-30 z=35 al=icecavezone id=ice_cave r=3 y=1.4 msg="An ice cave out of the wind. The traveller slept here one night - his initials in the ice."
 # the shuttle to the pillar ledge (W) - M27 FALLBACK: Raft's snow vehicle (3 bolts: the driver's box + the hatch
 # chest) carries the player 24 m out over the lead to a ledge on posts with a cache.

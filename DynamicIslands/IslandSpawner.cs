@@ -469,9 +469,11 @@ namespace DynamicIslands.Editor
 		/// (its raft collider, 0.22 m above the block); a copy on a custom island has only the block's own collider, which
 		/// players fall through - so a ghost raft or a wreck had no floor. This is the same deck, solid like the island's land.
 		/// </summary>
+		internal const string DeckName = "CustomIslands_Deck";
+
 		static void AddDeck(GameObject foundation)
 		{
-			var deck = new GameObject("CustomIslands_Deck");
+			var deck = new GameObject(DeckName);
 			deck.layer = TerrainLayer;
 			deck.transform.SetParent(foundation.transform, false);
 			BoxCollider box = deck.AddComponent<BoxCollider>();
@@ -675,10 +677,12 @@ namespace DynamicIslands.Editor
 					// out of Balboa's own cave zones its faces came out bright blue and patterned, in the den's back and on the mound's
 					// top (user 11-06, Old Mine Islet). Lit as the cave tool's pieces: warm grey, less shine)
 					if (o.Name != null && o.Name.StartsWith("BalboaCave", System.StringComparison.Ordinal)) CaveLit.Mark(go);
+					CaveRest.Mark(go, o); // (notes, lamps and chests under the bear cave's own floor)
 					ZiplineEnds.Apply(go, o.Props, parent.position);
 					if (ObjectProps.IsNote(o.Name, o.Props))
 					{
 						CustomNote.Attach(go, o.Props);
+						PaperRest.Mark(go, o); // (papers saved standing on their edge)
 						ContentCatalog.ShowSignText(go, ObjectProps.Get(o.Props, ObjectProps.NoteTitle)); // a sign shows its title
 							ContentCatalog.ShowScribble(go, o.Name, true, ObjectProps.Get(o.Props, ObjectProps.NoteTitle)); // a board shows writing
 					}

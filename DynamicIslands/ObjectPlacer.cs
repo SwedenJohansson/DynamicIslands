@@ -28,7 +28,7 @@ namespace DynamicIslands.Editor
 		LayerMask layerMask;
 
 		Vector3 lastMouseCoordinate = Vector3.zero;
-		Quaternion baseRotation;
+		Quaternion baseRotation, wallRotation;
 		Vector3 baseScale;
 		float yaw;
 		float scale = 1f;
@@ -53,7 +53,9 @@ namespace DynamicIslands.Editor
 			layerMask = (1 << LayerMask.NameToLayer("Default")) | (1 << LayerMask.NameToLayer("Obstruction"));
 			ownColliders = GetComponentsInChildren<Collider>(true);
 			// (an object of Raft's islands that stood almost straight in Raft's scene stands straight - a ladder leant 14°)
-			baseRotation = PlacementOptions.Straight(transform.rotation);
+			// (a note's paper lies flat; pointed at a wall it hangs on it, as in Raft)
+			wallRotation = PlacementOptions.Straight(transform.rotation);
+			baseRotation = PlacementOptions.PlacedTurn(GameObjectName, transform.rotation);
 			baseScale = transform.localScale;
 			if (PlacementOptions.RandomTurnAndSize && !PlacementOptions.SnapToGrid)
 			{
@@ -117,7 +119,8 @@ namespace DynamicIslands.Editor
 		void Apply()
 		{
 			// Grid building stands straight: blocks don't lean with the slope
-			transform.rotation = PlacementOptions.SnapToGrid ? Quaternion.Euler(0f, yaw, 0f) * baseRotation : PlacementOptions.Upright(yaw, baseRotation, groundNormal);
+			Quaternion own = Mathf.Abs(groundNormal.y) < 0.4f ? wallRotation : baseRotation;
+			transform.rotation = PlacementOptions.SnapToGrid ? Quaternion.Euler(0f, yaw, 0f) * own : PlacementOptions.Upright(yaw, own, groundNormal);
 			transform.localScale = baseScale * scale;
 		}
 

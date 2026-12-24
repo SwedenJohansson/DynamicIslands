@@ -94,7 +94,7 @@ call treasure x=-3 z=41 r=4 n=1 seed=9562 kind=0
 prop treasure9562 treasure.loot=MetalOre*2;CopperOre*2;Seed_Pine*2
 # --- The root cave (west): Halvard's survey peg ---------------------------------------------------------------------
 call hw_zone x=-56 z=3 al=rootcavez id=rootcave r=4 msg="A cave under the plate's edge. Roots hang from its roof - and below the floor, through the cracks, the sea."
-place Note_Paper surveypeg at -54.5 4.5 h=6.45 drop yaw=30
+place Note_Paper surveypeg at -54.5 4.5 h=7.3 drop yaw=30
 loot rootchest Plank*4;Rope*2;Seed_Mango*1
 prop rootchest loot.refill=0
 note rootchest Root cave box | A box wedged among the roots: planks, rope and a mango stone somebody meant to plant.

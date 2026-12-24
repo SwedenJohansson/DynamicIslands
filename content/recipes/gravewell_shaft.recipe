@@ -128,7 +128,7 @@ call treasure x=52 z=-28 r=4 n=1 seed=9651 kind=0
 prop treasure9651 treasure.loot=MetalOre*3;CopperOre*2
 # --- The diver's cave (west): a secret ---------------------------------------------------------------------------------
 call hw_zone x=-62 z=15 al=diverz id=divercave r=4 msg="A cave in the rock: a diver's camp - weights, a lamp, a slate of notes."
-place Note_Paper ollenote at -60.5 15.5 h=8.45 drop yaw=0
+place Note_Paper ollenote at -60.5 15.5 h=9.3 drop yaw=0
 loot diverchest Rope*2;MetalIngot*1;Battery*1;Scrap*2
 prop diverchest loot.refill=0
 note diverchest Diver's box | Olle's box: rope, a battery for his lamp and a lump of iron he swore was not from the pump hall.
@@ -274,4 +274,6 @@ prop gwspikes zone.damage=4
 prop gwspikes zone.safe=none
 prop gwspikes zone.hazardMsg=Stakes! The drillers staked this pit against the anglers. Back up to the chamber.
 
+# (12-24: an ivy left hanging by the rim)
+clear at -54.9 35.2 r=7 all only=^SeaVine3
 save Gravewell Shaft

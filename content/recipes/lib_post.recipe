@@ -7,7 +7,7 @@
 macro posthall w=3 d=3 al=hallwall
 for fx 0.75 {$w*1.5-0.75} 1.5
 for fz 0.75 {$d*1.5-0.75} 1.5
-place Block_Floor_Tier3 - at $fx $fz y=0.05
+place Block_Floor_Tier3 - at $fx $fz y=0.2
 next
 next
 for fx 0.75 {$w*1.5-0.75} 1.5
@@ -34,7 +34,7 @@ end
 macro openhall w=2 d=2
 for fx 0.75 {$w*1.5-0.75} 1.5
 for fz 0.75 {$d*1.5-0.75} 1.5
-place Block_Floor_Tier3 - at $fx $fz y=0.05
+place Block_Floor_Tier3 - at $fx $fz y=0.2
 next
 next
 for fx 0 {$w*1.5} 1.5

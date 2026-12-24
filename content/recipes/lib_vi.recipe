@@ -38,7 +38,7 @@ end
 macro cavein x=0 z=0 h=1.6 yaw=0 al=cavechest
 set cc {cos($yaw)}
 place Loot_ChestSmall $al at {$x-2.5*$cc} {$z+5*$cc} h={$h+0.45} sit yaw={60+$yaw}
-place Placeable_Lantern_Metal - at {$x+2.6*$cc} {$z+4*$cc} h={$h+0.45} sit
+place Placeable_Lantern_Metal - at {$x+2.6*$cc} {$z+4*$cc} h={$h+1.6} drop
 end
 #
 # gantry: a raised walk of Raft's wooden floor blocks n long (along +x) and wide across, 2.52 m over a flat pad at h

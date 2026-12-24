@@ -109,7 +109,7 @@ call treasure x=-44 z=4 r=4 n=1 seed=9684 kind=0
 prop treasure9684 treasure.loot=MetalOre*3;CopperOre*2
 # --- The hour-keeper's cave (east): a secret -------------------------------------------------------------------------
 call hw_zone x=55 z=-20 al=keeperz id=hourkeeper r=4 msg="A cave in the rock: a cot, a row of stopped clocks - the hour-keeper's."
-place Note_Paper bonote at 53.5 -20.5 h=6.45 drop yaw=180
+place Note_Paper bonote at 53.5 -20.5 h=7.3 drop yaw=180
 loot keeperchest Rope*2;Plank*3;Battery*1;MetalIngot*1
 prop keeperchest loot.refill=0
 note keeperchest Hour-keeper's box | Bo's box: rope, planks, a battery - and a wind-up clock key that fits nothing on this island.

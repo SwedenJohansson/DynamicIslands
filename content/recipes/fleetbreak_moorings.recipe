@@ -46,8 +46,8 @@ clear from 0 -24 to 0 -44 r=6
 
 # --- The stair up the roof garden's south face, Balboa-like vines across its head --------------------------------------
 ramp Block_Floor_Wood from 0 -24 1.2 to 0 -16.5 7 len=1.5 top=0
-ramp Block_Wall_Fence_Rope from -0.75 -24 1.2 to -0.75 -16.5 7 len=1.5 top=-0.1
-ramp Block_Wall_Fence_Rope from 0.75 -24 1.2 to 0.75 -16.5 7 len=1.5 top=-0.1
+ramp Block_Wall_Fence_Rope from -0.75 -24 1.2 to -0.75 -16.5 7 len=1.5 top=0
+ramp Block_Wall_Fence_Rope from 0.75 -24 1.2 to 0.75 -16.5 7 len=1.5 top=0
 place ChoppableVines gardenvines at 0 -15.5 ground yaw=0
 place ChoppableVines gardenvines2 at -1.6 -15.3 ground yaw=10
 place ChoppableVines gardenvines3 at 1.6 -15.3 ground yaw=-10

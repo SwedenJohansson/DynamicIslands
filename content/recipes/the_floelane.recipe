@@ -166,7 +166,7 @@ call ar_cave x=-62 z=-24 h=2 yaw=0 al=bearden chest=denchest
 for k 0 11
 brush flatten at -63 {-3+0.6*$k} r=2.2 s=20 frames=60 h={2.1-0.3*$k}
 next
-place Note_Paper tally at -61.2 -18.6 h=2.5 drop yaw=200
+place Note_Paper tally at -61.2 -18.6 h=3.3 drop yaw=200
 place Zone_Trigger denzone at -62 -19 h=3.4
 prop denzone zone.id=bear_den
 prop denzone zone.radius=3

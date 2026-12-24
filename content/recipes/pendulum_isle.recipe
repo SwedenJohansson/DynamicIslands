@@ -370,4 +370,6 @@ loot pibobbox MetalOre*2;Bolt*2;Nail*6;Rope*1
 # (11-26 islandfix, CIGroundIslands: fill rocks that rolled onto the underside, below the sea line)
 clear at 0 0 r=120 all below=0 only=(?i)^(smallboulder|bigboulder|caravanisland_smallrock|bamboo|pickup_landmark_tree|treelog)
 
+# (12-24: the generator's bamboo, its ground cut away under it by the den and the shore: it stood in the air)
+clear at 55.2 -20.7 r=1.2 all only=^Bamboo_1
 save Pendulum Isle

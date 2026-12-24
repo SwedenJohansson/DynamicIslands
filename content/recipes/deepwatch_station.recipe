@@ -35,7 +35,7 @@ clear at 20 11 r=8
 # ===== The station: the bunker (door, broken windows), roofed; the annex with the air pocket; the cellar hatch ========
 push at 3 -2 ground y=0.05
 call rt_storey f1=RT_WallDoor1 f2=RT_WallWindowBroken l2=RT_WallWindowBroken r2=none a=station
-place Loot_Chest stationlocker at -5 3.2 y=0.1 sit yaw=90
+place Loot_Chest stationlocker at -5 3.2 y=0.01 sit yaw=90
 place "Pickup_Landmark_Scrap 1_OceanBottom" - at -1.5 -2 y=0.1 drop yaw=120
 pop
 push at 3 -2 ground y=3.05

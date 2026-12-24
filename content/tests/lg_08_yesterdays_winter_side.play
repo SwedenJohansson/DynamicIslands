@@ -1,0 +1,41 @@
+# The Long Game 8, Yesterday's Winter: side quest 4 (The Harbour Light), the wrong order first (CIPlay lg_08_yesterdays_winter_side)
+island Yesterday's Winter
+offset -0.0187 0.0226
+# without the card, the gear or the lenses nothing gives
+use netsdoor
+expect message HARBOUR BOARD STAFF ONLY
+use lgengine
+expect message shaft
+use beaconswitch
+expect hidden beaconglow
+open A Parcel for the Harbourmaster
+wait 1
+expect story lgharbourcard 1
+use netsdoor
+wait 1
+expect hidden netsdoor
+open The Engine Spares
+wait 1
+expect story lgengpart 1
+expect story lglens 1
+use lgengine
+wait 2
+expect shown lgengine2
+expect shown emitter
+beam emitter
+use mirror1
+wait 1
+use mirror2
+wait 2
+beam emitter
+expect story lglens 2
+use lgsock1
+wait 1
+use lgsock2
+wait 1
+expect story lglens 0
+use beaconswitch
+wait 2
+expect shown beaconglow
+picture lg08_beacon 60 8 -28 72 9 -35.5 light
+expect done quest=4

@@ -5,12 +5,12 @@ island Rootweave Caves keep
 offset 1.2266 0.3427
 hour 11
 weather Calm
-at 8.2 44
+at 15.2 44
 wait 5
 expect animals Rat 2
 expect animalsinside Rat 2
-picture rat_rootweave_cellar 22.5 11.5 23.5 20.5 10.3 20.5
-picture rat_rootweave_ramp 17 12.5 25 22.5 10.3 22
+picture rat_rootweave_cellar 29.5 10.5 23.5 27.5 9.3 20.5
+picture rat_rootweave_ramp 24 12.1 25 29.5 9.9 22
 wait 30
 expect animalsmoved Rat 1
 expect animals Rat 2

@@ -7,7 +7,7 @@
 macro shed w=4 d=3 door=1 wall=Block_Wall_Tier3 floor=Block_Floor_Tier3 pillar=Block_Pillar_Wood y=0.2
 for fx 0.75 {$w*1.5-0.75} 1.5
 for fz 0.75 {$d*1.5-0.75} 1.5
-place $floor - at $fx $fz y={$y-0.15}
+place $floor - at $fx $fz y=$y
 next
 next
 for i 0 {$w-1}

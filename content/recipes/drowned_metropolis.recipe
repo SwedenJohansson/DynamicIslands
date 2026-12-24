@@ -93,7 +93,7 @@ place RT_Floor - at 0 4.5 y=3
 call rt_railing y=3 rm=none
 place Balboa_DecorationPrefabBase_Desk - at -3.6 1.5 sit yaw=90
 place Balboa_DecorationPrefabBase_Desk_Chair - at -2.4 1.5 sit yaw=270
-place Note_Paper memo at -3.4 1 y=0.94 yaw=90
+place Note_Paper memo at -3.4 1 y=1.06 drop yaw=90
 place Loot_Chest penthousesafe at -5 -3.2 sit yaw=90
 place "VG_DecorationPrefabBase_FloorLamp Variant" - at -5.4 3.8 sit
 place Painting_Captain - at -5.95 2.9 y=1.6 yaw=270

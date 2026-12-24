@@ -252,8 +252,8 @@ line Balboa_DecorationPrefabBase_Fence_Mid from -20 29 to -20 45 step=2.98
 line Balboa_DecorationPrefabBase_Fence_Mid from 4 29 to 4 35 step=2.98
 place Balboa_DecorationPrefabBase_Fence_EndBroken - at 4 37.5 ground yaw=90
 line Balboa_DecorationPrefabBase_Fence_Mid from 4 41 to 4 45 step=2.98
-place Balboa_DecorationPrefabBase_Fence_Sign - at 4.5 32 y=1 yaw=90
-place Balboa_DecorationPrefabBase_Fence_Sign - at -8 28.6 y=1 yaw=180
+place Balboa_DecorationPrefabBase_Fence_Sign - at 4.12 32 y=1 yaw=90
+place Balboa_DecorationPrefabBase_Fence_Sign - at -8 28.88 y=1 yaw=180
 place Creature_Boar ironbacks at -8 38 ground
 place Zone_Trigger boarpaddock at -4 36 y=1
 push at 8 43 h=3.5
@@ -307,7 +307,7 @@ next
 for a 288 342 18
 place Balboa_DecorationPrefabBase_Fence_Mid - at {9.5*cos($a)} {-45+9.5*sin($a)} ground yaw={90-$a} sy=1.8
 next
-place Balboa_DecorationPrefabBase_Fence_Sign - at 3 -54.6 y=1 yaw=180
+place Balboa_DecorationPrefabBase_Fence_Sign - at 4.58 -53.61 y=1 yaw=162
 scatter "Pickup_Landmark_Tree_Palm 1" 2 at -4 -48 r=4 seed=81
 scatter "Pickup_Landmark_Tree_Palm 3" 2 at 4 -41 r=4 seed=82
 place RT_PillarThick - at -1.5 -46.5 ground
@@ -880,4 +880,6 @@ clear at 61.35 36.55 r=2 all only=^Pickup_Landmark_Iron
 # reached (CIReach q1.22/q1.23). Boulders off the way in.)
 clear from -86 -28 to -86 -18 r=3.5 all body only=^(SmallBoulder|BigBoulder)
 
+# (12-24: the generator's bamboo, its ground cut away under it by the den and the shore: it stood in the air)
+clear at -101 -25.6 r=1.2 all only=^Bamboo_1
 save Primeval Park

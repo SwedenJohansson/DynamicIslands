@@ -73,7 +73,7 @@ place Zone_Trigger weirwalk at 0 -32 h=2.4
 push at -21 -29 h=1.6
 for fx 0.75 3.75 1.5
 for fz 0.75 3.75 1.5
-place Block_Floor_Tier3 - at $fx $fz y=0.05
+place Block_Floor_Tier3 - at $fx $fz y=0.2
 next
 next
 place Block_Wall_Tier3 - at 0.75 4.5 y=0.2

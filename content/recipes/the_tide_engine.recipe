@@ -269,7 +269,7 @@ call treasure x=-80 z=28 r=12 n=1 seed=31038 kind=0
 prop treasure31038 treasure.loot=TitaniumIngot*2;MetalOre*2;Glass*2
 # --- Nell Okafor's cave on the east shore: her note, her tool chest (a secret) ---------------------------------------
 call hw_zone x=66 z=39 al=okaz id=okafor_cave r=4 msg="A cave on the shore, and in it a small airship's gondola on blocks, half rebuilt. Nell Okafor got here before you."
-place Note_Paper okalast at 64.5 38.5 h=2.45 drop yaw=180
+place Note_Paper okalast at 64.5 38.5 h=3.3 drop yaw=180
 loot okachest Bolt*4;Hinge*2;MetalIngot*2;CopperIngot*1
 prop okachest loot.refill=0
 note okachest Okafor's tool chest | Nell Okafor's tool chest: bolts, hinges, ingots - and a note pinned inside the lid: "TAKE WHAT YOU NEED. - N."

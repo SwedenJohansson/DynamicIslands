@@ -87,7 +87,7 @@ call treasure x=-44 z=18 r=12 n=1 seed=31044 kind=0
 prop treasure31044 treasure.loot=MetalOre*3;CopperOre*2;Glass*2
 # --- The cave on the north-east shore: Pim Lark's hide-out (a secret) ------------------------------------------------
 call hw_zone x=30 z=29 al=pimz id=pimcave r=4 msg="A cave on the shore. A bedroll, a fishing line, a tin cup - and a small boat pulled up out of sight."
-place Note_Paper pimnote at 28.5 28.5 h=2.45 drop yaw=180
+place Note_Paper pimnote at 28.5 28.5 h=3.3 drop yaw=180
 loot pimchest Cooked_GenericMeat*3;PlasticBottle_Water*2;Rope*2;Nail*6
 prop pimchest loot.refill=0
 note pimchest Pim's stores | Pim Lark's stores: dried meat, water, rope, a bag of nails "for the boat, when I have a boat worth nailing".

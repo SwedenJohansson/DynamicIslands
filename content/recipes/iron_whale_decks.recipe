@@ -53,7 +53,7 @@ prop funnel tint.color=#5a2a24
 prop funnel tint.amount=0.5
 # the stokers' cave (north-west, its mouth north)
 call ar_cave x=-30 z=50 h=3 yaw=0 al=stokercave chest=stokerchest
-place Note_Paper stokertally at -29.2 55.4 h=3.5 drop yaw=200
+place Note_Paper stokertally at -29.2 55.4 h=4.3 drop yaw=200
 call fz_zone x=-30 z=55 al=stokerzone id=stokers_cave r=3 y=1.4 msg="A cave in the seabed: coal sacks, a kettle, a stoker's tally. The stokers used it before the Whale sank onto it."
 # the seabed ridge (west) and a third treasure (south-east)
 call ar_ridge x1=-70 z1=0 x2=-55 z2=30 h=10 top=6 r=8
@@ -71,13 +71,13 @@ push at 0 0 h=5
 call rt_storey a=whalehull f1=RT_WallWindowBroken r2=RT_WallDoor1
 place "VG_DecorationPrefabBase_Engine Variant" - at -3.5 0.5 y=0.1 sit yaw=90
 place UT_JumpPuzzle_LiftMechanism_Lever mainbreaker at -5.6 3 y=0.1 sit yaw=90
-place Loot_Chest enginestore at -1.2 3.5 y=0.1 sit yaw=180
+place Loot_Chest enginestore at -1.2 3.5 y=0.01 sit yaw=180
 place "Pickup_Landmark_Scrap 2_OceanBottom" - at -5 -3 y=0.1 sit
 pop
 push at 6 0 h=5
 call rt_storey a=whalehull l1=none l2=none l3=none f2=RT_WallWindowBroken r2=RT_WallDoor1
-place UT_Generator01 - at -5 3.2 y=0.1 sit yaw=180
-place Loot_Chest chiefslocker at -1.2 3.5 y=0.1 sit yaw=180
+place UT_Generator01 - at -5 3.2 y=0.01 sit yaw=180
+place Loot_Chest chiefslocker at -1.2 3.5 y=0.01 sit yaw=180
 place Note_Paper captainslog40 at -3.8 3.4 y=0.1 drop yaw=20
 place Placeable_Lantern_Metal - at -2.5 3.8 y=0.1 drop
 pop
@@ -86,7 +86,7 @@ push at 12 0 h=5
 call rt_storey a=whalehull l1=none l2=none l3=none r2=RT_WallWindowBroken
 place RT_Floor whalehull at 0 4.5 y=3
 place RT_PillarThick - at -3 0 y=1 rot=0,0,90 sy=0.9
-place Loot_Chest shaftbox at -1.5 3.5 y=0.1 sit yaw=180
+place Loot_Chest shaftbox at -1.5 3.5 y=0.01 sit yaw=180
 place "Pickup_Landmark_Iron 1" - at -4.8 -3.4 y=0.1 sit
 place "Pickup_Landmark_Iron 2" - at -1.2 -3.4 y=0.1 sit
 pop
@@ -104,7 +104,7 @@ place RT_Floor whalehull at 0 4.5 y=3
 place PlantationDoor captdoor at -1.5 -4.5 y=0.05 sit yaw=0
 place Survivor_Cage heddacage at -4.2 2.4 y=0.1 sit yaw=135
 place Note_Paper heddasaccount at -2.6 3.6 y=0.1 drop yaw=200
-place Loot_Chest captvault at -1.1 3.5 y=0.1 sit yaw=180
+place Loot_Chest captvault at -1.1 3.5 y=0.01 sit yaw=180
 place Placeable_Lantern_Metal deckslights at -5.4 -3.8 y=0.1 drop
 pop
 call airpocket x=-3 z=0 id=captains_room al=captair bub=captbub r=2.5 msg="The captain's room - dry air, stale and cold. Someone has been breathing it."
@@ -112,13 +112,13 @@ push at 6 0 h=8
 call rt_storey a=whalehull l1=none l2=none l3=none f1=RT_WallWindowBroken
 place RT_Floor whalehull at 0 4.5 y=3
 place Placeable_CookingStand_Food_One - at -4.8 3.6 y=0.1 sit yaw=180
-place Loot_Chest galley at -1.2 3.5 y=0.1 sit yaw=180
+place Loot_Chest galley at -1.2 3.5 y=0.01 sit yaw=180
 # REDO 10-24: the officers' safe - the Bow's mess code (4127) opens it too [optional]
-place Loot_Chest officersafe at -5.4 1.2 y=0.1 sit yaw=90
+place Loot_Chest officersafe at -5.4 1.2 y=0.01 sit yaw=90
 # (box agent 10-25: 0.1 m into the wall - moved 0.12 m off it)
 place RT_PowerBox galleypad at -5.83 0 y=1.2 yaw=90
 # story pass 10-24: the radio corner - the chopped cable (the hatchet still in it) and Officer Sund at the switch
-place Placeable_Chair_Basic - at -3.4 -3.4 y=0.1 sit yaw=200
+place Placeable_Chair_Basic - at -3.4 -3.4 y=0.01 sit yaw=200
 place UT_ElectricCable01 radiocable at -1.6 -3.6 y=0.1 sit yaw=90
 place Note_Paper sundnote at -3.4 -2.5 y=0.1 drop yaw=160
 place Note_Paper cablenote at -1.6 -2.7 y=0.1 drop yaw=30

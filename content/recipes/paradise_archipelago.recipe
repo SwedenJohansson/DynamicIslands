@@ -257,9 +257,9 @@ pop
 push at 2 63 h=2.6 yaw=0
 call relay_house
 pop
-place "VG_DecorationPrefabBase_WideStationarySunbed Variant" - at -18 59.3 ground y=-0.2 yaw=0
+place "VG_DecorationPrefabBase_WideStationarySunbed Variant" - at -16.4 61.1 ground yaw=0
 place "VG_DecorationPrefabBase_WideStationarySunbed Variant" - at -8 72.4 ground yaw=90
-place "VG_DecorationPrefabBase_WideStationarySunbed Variant" - at -14 51 ground y=0.5 yaw=0
+place "VG_DecorationPrefabBase_WideStationarySunbed Variant" - at -12.2 49.4 ground yaw=0
 # (the corner villa: the dealer's letter on its table, the fridge; the card's box on the floor of its pool)
 place Table_Common_01 - at -3.5 59 h=2.6 yaw=0
 place Note_Paper dealerletter at -3.5 59 h=4 drop yaw=15
@@ -415,7 +415,7 @@ place RT_Pillar - at -8.15 -87.6 h=3.6 sy=0.37
 # --- The vault: crates of gold, the house's reserve -------------------------------------------------------------------
 for gx -13 -10 1.5
 place TP_Moontown_SealedCrate02_Clean goldcrates at $gx -79.5 h=3.6 sit
-place TP_Moontown_SealedCrate02_Clean goldcrates at $gx -79.5 h=4.6 sit
+place TP_Moontown_SealedCrate02_Clean goldcrates at $gx -79.5 h=4.53 sit
 next
 place Loot_ChestLarge goldreserve at -11 -81.5 h=3.6 yaw=180
 place Zone_Trigger vaultzone at -11 -83 h=4.6

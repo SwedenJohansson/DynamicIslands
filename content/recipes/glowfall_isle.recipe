@@ -93,8 +93,8 @@ pop
 place campfire_1 - at -37.75 17 ground
 
 # ===== The cave in the south shore's hump: its hoard, its bear =========================================================
-place Loot_ChestSmall hoardchest at -17.5 -55 h=2.05 sit yaw=240
-place Placeable_Lantern_Metal - at -22.6 -54 h=2.05 sit
+place Loot_ChestSmall hoardchest at -17.5 -55 h=3.2 drop yaw=240
+place Placeable_Lantern_Metal - at -22.6 -54 h=3.2 drop
 place Creature_Bear bear at -21 -56 h=2.1
 
 # ===== Under the sea: a plate of the craft on the sea floor, a barrel beside it; Raft's finds in the shallows ============

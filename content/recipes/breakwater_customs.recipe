@@ -84,8 +84,8 @@ push at 18 -6 h=2
 call rt_storey a=concrete f1=RT_WallDoor1 r2=RT_WallWindow1 l2=RT_WallWindow1
 place RT_Floor concrete at 0 4.5 y=3
 call rt_railing y=3
-place Loot_Chest towerlocker at -1.2 3.5 y=0.1 sit yaw=180
-place "Table Office" - at -4.8 3 y=0.1 sit yaw=180
+place Loot_Chest towerlocker at -1.2 3.5 y=0.01 sit yaw=180
+place "Table Office" - at -4.8 3 y=0.01 sit yaw=180
 place RT_Spotlight - at -3 0 y=3.05 sit yaw=160
 place Antenna_pole - at -5 3.5 y=3.05 sit
 pop
@@ -357,4 +357,7 @@ loot bwcontraband MetalIngot*2;CopperIngot*1;Rope*2;Nail*6
 place Creature_Boar bwboar at 53 -50.8 h=4.0
 prop bwboar creature.count=1
 prop bwboar creature.respawn=0
+# (12-24: the generator's bamboo, its ground cut away under it by the den and the shore: it stood in the air)
+clear at -68.9 45.3 r=1.2 all only=^Bamboo_1
+clear at -56.6 43.4 r=1.2 all only=^Bamboo_1
 save Breakwater Customs

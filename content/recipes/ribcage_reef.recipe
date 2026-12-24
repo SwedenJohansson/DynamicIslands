@@ -54,10 +54,10 @@ place DeadTree2 bone at 22 -7 ground sit scale=2.2 rot=10,0,0
 for v 0 3 1
 place BigBoulder4_Low bone at {-4-6*$v} {2+5*$v} ground sit scale=0.22 yaw={40*$v}
 next
-place TP_Icicles05 bone at 41 -3 ground sit scale=4 rot=180,0,0
-place TP_Icicles05 bone at 41 7 ground sit scale=4 rot=180,20,0
-place TP_Icicles05 bone at 47 -3 ground sit scale=4 rot=180,40,0
-place TP_Icicles05 bone at 47 7 ground sit scale=4 rot=180,60,0
+place TP_Icicles05 bone at 41 -3 ground y=-0.3 scale=4 rot=180,0,0
+place TP_Icicles05 bone at 41 7 ground y=-0.3 scale=4 rot=180,20,0
+place TP_Icicles05 bone at 47 -3 ground y=-0.3 scale=4 rot=180,40,0
+place TP_Icicles05 bone at 47 7 ground y=-0.3 scale=4 rot=180,60,0
 
 # --- The village gate between the first ribs (two tiki poles and a driftwood lintel), the invitation; the singers' houses
 # on stilts between the ribs (song shells in two of them), drying racks, nets, a fire pit, the cook pot and its box; hens;

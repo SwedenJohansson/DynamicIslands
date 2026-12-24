@@ -1,0 +1,9 @@
+# The Long Game 11, Wren's Move: side quest 4 (Off the Air): the card, a wrong dial, the right one (CIPlay lg_11_wrens_move_side)
+island Wren's Move
+offset 0.0067 -0.1964
+read Station Card
+wait 1
+code hall radio 123 wrong
+code hall radio 941
+wait 2
+expect done quest=4

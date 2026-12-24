@@ -227,6 +227,18 @@ namespace DynamicIslands.Editor
 			return Quaternion.Euler(0f, -heading, 0f) * s;
 		}
 
+		/// <summary>
+		/// The turn an object is placed with (Straight), but a sheet of paper lies flat: the copy in Raft's scene is pinned to
+		/// a wall, so notes stood on their edge on tables, sunk half into them (757 on the library islands, 12-24).
+		/// </summary>
+		public static Quaternion PlacedTurn(string name, Quaternion r, bool headingToo = false)
+		{
+			return IsPaper(name) ? Quaternion.identity : Straight(r, headingToo);
+		}
+
+		/// <summary>A sheet that lies flat unless it is put on a wall.</summary>
+		public static bool IsPaper(string name) { return name == "Note_Paper"; }
+
 		/// <summary>Rotation for an object standing on ground with this normal: its turn around the vertical, tilted with the slope if wanted.</summary>
 		public static Quaternion Upright(float yaw, Quaternion baseRotation, Vector3 normal)
 		{

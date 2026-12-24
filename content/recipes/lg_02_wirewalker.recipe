@@ -622,14 +622,14 @@ place Loot_Crate - at 15.4 -46.8 ground sit yaw=30
 place Loot_Barrel - at -15 -48 ground sit
 call hw_note x=-15.4 z=-43.2 yaw=240 al=ottonote
 push at 0 -25 h=4.5
-call lg_box y=0.12 w=2.6 h=0.26 d=1.08 yaw=0.0 al=twhite
-call lg_box y=0.12 w=2.6 h=0.26 d=1.08 yaw=22.5 al=tred
-call lg_box y=0.12 w=2.6 h=0.26 d=1.08 yaw=45.0 al=twhite
-call lg_box y=0.12 w=2.6 h=0.26 d=1.08 yaw=67.5 al=tred
-call lg_box y=0.12 w=2.6 h=0.26 d=1.08 yaw=90.0 al=twhite
-call lg_box y=0.12 w=2.6 h=0.26 d=1.08 yaw=112.5 al=tred
-call lg_box y=0.12 w=2.6 h=0.26 d=1.08 yaw=135.0 al=twhite
-call lg_box y=0.12 w=2.6 h=0.26 d=1.08 yaw=157.5 al=tred
+call lg_box y=-0.3 w=2.6 h=1.1 d=1.08 yaw=0.0 al=twhite
+call lg_box y=-0.3 w=2.6 h=1.1 d=1.08 yaw=22.5 al=tred
+call lg_box y=-0.3 w=2.6 h=1.1 d=1.08 yaw=45.0 al=twhite
+call lg_box y=-0.3 w=2.6 h=1.1 d=1.08 yaw=67.5 al=tred
+call lg_box y=-0.3 w=2.6 h=1.1 d=1.08 yaw=90.0 al=twhite
+call lg_box y=-0.3 w=2.6 h=1.1 d=1.08 yaw=112.5 al=tred
+call lg_box y=-0.3 w=2.6 h=1.1 d=1.08 yaw=135.0 al=twhite
+call lg_box y=-0.3 w=2.6 h=1.1 d=1.08 yaw=157.5 al=tred
 call lg_box y=0.29 w=0.9 h=0.1 d=0.9 al=bowmark
 pop
 # --- the bridge over the lagoon's mouth ------------------------------------------------------------------------------------
@@ -838,7 +838,7 @@ prop windtop beh.hidden=1
 prop windtop zone.radius=2.4
 prop windtop zone.push=0.7,0.35,-0.7,9
 place Creature_StoneBird bird at 14 66 h=34
-push at 14.2 37.4 h=23 yaw=130
+push at 13.6 39.6 h=22.9 yaw=130
 call lg_box y=0.55 w=0.55 h=1.1 d=0.45 al=winch2
 call lg_box y=1.15 w=0.75 h=0.1 d=0.65 al=winchtop
 place TP_Selene_DoorCrankWheel - at 0 -0.26 y=0.75 yaw=0
@@ -991,7 +991,7 @@ prop netbox loot.refill=0
 prop netbuoy obj.name=netbuoy
 prop netbuoy beh.hidden=1
 loot netbox story:lg2hook*1;Rope*6;Plastic*8;Scrap*4
-push at 45.6 -0.9 h=17 yaw=190
+push at 45.6 -0.9 h=16.83 yaw=190
 call lg_box y=0.55 w=0.55 h=1.1 d=0.45 al=winch3
 call lg_box y=1.15 w=0.75 h=0.1 d=0.65 al=winchtop
 place TP_Selene_DoorCrankWheel - at 0 -0.26 y=0.75 yaw=0
@@ -1181,7 +1181,7 @@ prop hatchest beh.hidden=1
 prop hatchest note.title=The Top Hat
 prop hatchest loot.refill=0
 loot hatchest story:lgpiece02*1;Blueprint_Recycler*1;CircuitBoard*1
-place Note_Paper bread at 1.5 -41.5 h=4.5 drop
+place Note_Paper bread at 2.1 -41.3 h=4.5 drop
 place Camera_Point sf0 at -70 -10 h=30
 prop sf0 cam.path=showfly
 prop sf0 cam.order=0
@@ -1442,7 +1442,7 @@ clear at 26 64 r=2.6 all body only=(?i)boulder|rock
 # --- under the water: The Marigold's Hold ----------------------------------------------------------------------------------
 clear at 90.4 75.8 r=13 all
 call wreck x=90.4 z=75.8 yaw=140 roll=14 tilt=4 sink=2.8 al=marighull seed=2310
-place Loot_Chest marigchest at 93.36 72.28 ground sit yaw=320
+place Loot_Chest marigchest at 87.21 71.82 ground sit yaw=230
 prop marigchest loot.refill=0
 prop marigchest note.title=The Marigold's Hold
 loot marigchest Scrap*6;Plastic*6;Rope*4;Nail*10;MetalOre*3;TradeToken*2
@@ -1531,17 +1531,6 @@ step3 counter|Buttons|5|Follow the trail of brass buttons from the tent down to 
 step3 open|The Hen's Savings|1|Open what the trail leads to
 quest3 done=It was the hen. It was always the hen. Bim has decided not to press charges.
 quest3 reward=Bolt*2;Thatch*10
-# hanging rocks
-clear at 7.0 29.2 r=1.2 all only=^SmallBoulder2\b
-clear at -21.4 -30.0 r=1.2 all only=^Bush2\b
-clear at -37.1 -47.1 r=1.2 all only=^Pickup_Landmark_Tree_Palm\b
-clear at -17.4 -25.6 r=1.2 all only=^Pickup_Landmark_PineappleLandmark\b
-clear at -12.2 25.8 r=1.2 all only=^Pickup_Landmark_Flower_White\b
-clear at -24.3 -35.1 r=1.2 all only=^Log\b
-# zipline paths
-clear from -31.0 19.4 to -4.6 35.4 r=0.6 all body only=Tree(?!Log|_Stump)
-clear from 17.8 36.8 to 39.0 13.6 r=0.6 all body only=Tree(?!Log|_Stump)
-clear from 39.6 -3.0 to 11.6 -28.6 r=0.6 all body only=Tree(?!Log|_Stump)
 # --- islanders (islanders.py) ---
 place Story_Islander puce at 57 20.4 ground yaw=0
 prop puce obj.name=Madame Puce
@@ -1562,4 +1551,15 @@ prop halrook on.choice2=message||Hal: He did not say. He kept looking at the sea
 prop halrook on.choice3=give||Rope*2\nmessage||Hal: Two coils of the good stuff. Test it before you trust it. That is the whole job.
 prop halrook on.choice4=message||Hal: Mind your head on the practice wire.
 # --- end islanders ---
+# hanging rocks
+clear at 7.0 29.2 r=1.2 all only=^SmallBoulder2\b
+clear at -21.4 -30.0 r=1.2 all only=^Bush2\b
+clear at -37.1 -47.1 r=1.2 all only=^Pickup_Landmark_Tree_Palm\b
+clear at -17.4 -25.6 r=1.2 all only=^Pickup_Landmark_PineappleLandmark\b
+clear at -12.2 25.8 r=1.2 all only=^Pickup_Landmark_Flower_White\b
+clear at -24.3 -35.1 r=1.2 all only=^Log\b
+# zipline paths
+clear from -31.0 19.4 to -4.6 35.4 r=0.6 all body only=Tree(?!Log|_Stump)
+clear from 17.8 36.8 to 39.0 13.6 r=0.6 all body only=Tree(?!Log|_Stump)
+clear from 39.6 -3.0 to 11.6 -28.6 r=0.6 all body only=Tree(?!Log|_Stump)
 save Wirewalker

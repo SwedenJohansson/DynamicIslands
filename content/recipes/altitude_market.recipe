@@ -140,7 +140,7 @@ prop treasure9585 treasure.loot=MetalOre*2;CopperOre*3
 # --- The smugglers' hole (west): Nils's note and his box --------------------------------------------------------------
 call hw_zone x=-58 z=-5 al=smugz id=smughole r=4 msg="A hole under the rock, out of the crier's sight. Somebody slept here - and counted money."
 # (REACH 10-28: by the lantern no spot could reach the note (no clear line) - now on the floor beside Nils's box)
-place Note_Paper nilsnote at -59.3 -3.8 h=6.45 drop yaw=30
+place Note_Paper nilsnote at -59.3 -3.8 h=7.3 drop yaw=30
 loot smugchest TradeToken*3;CopperOre*2;Rope*2;Battery*1
 prop smugchest loot.refill=0
 note smugchest Smuggler's box | Nils's box: Tangaroa tokens, copper and a battery he meant to sell twice.

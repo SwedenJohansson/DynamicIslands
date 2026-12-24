@@ -149,8 +149,8 @@ place campfire_1 - at 50 30 ground sit
 place "Box Big" pilotlock at 52 29 ground sit yaw=250
 place Loot_ChestSmall pilotchest at 52.6 30.6 ground sit yaw=250
 call ni8cave x=40 z=-60 h=2 yaw=0 al=cscavecave
-place Loot_ChestSmall cscavecavebox at 37.5 -55 h=2.45 sit yaw=20
-place Placeable_Lantern_Metal - at 42.6 -56 h=2.45 sit
+place Loot_ChestSmall cscavecavebox at 37.5 -55 h=3.6 drop yaw=20
+place Placeable_Lantern_Metal - at 42.6 -56 h=3.6 drop
 note cscavecavebox Ledge cave chest | A dry cave under the ledges. Someone slept here with the goats: straw, a blanket, a jar of honey.
 loot cscavecavebox Rope*2;Leather*2;HoneyComb*1
 prop cscavecavebox loot.refill=0

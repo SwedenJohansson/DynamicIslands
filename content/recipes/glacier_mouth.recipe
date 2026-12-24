@@ -112,7 +112,7 @@ place RT_Pillar - at -11.6 -9.6 ground sy=0.9 rot=8,45,0
 place RT_Pillar - at -8.4 -9.6 ground sy=0.9 rot=8,-45,0
 place RT_Pillar - at -11.6 -6.4 ground sy=0.9 rot=-8,-45,0
 place RT_Pillar - at -8.4 -6.4 ground sy=0.9 rot=-8,45,0
-place VP_HammerDrill drillhead at -10 -8 ground y=4.3
+place VP_HammerDrill drillhead at -10 -8 ground y=3.79
 place Loot_ChestLarge drillrig at -12 -10.5 ground sit yaw=200
 scatter TP_SnowDrift02 3 at 0 -4 r=15 seed=12811 free=3
 scatter TP_SnowDrift03 3 at 0 -4 r=15 seed=12812 free=3

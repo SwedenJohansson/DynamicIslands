@@ -230,7 +230,7 @@ push at -1.19 10.03 h=27.71 yaw=173.2
 call lg_numsign a=2 b=4
 pop
 # START: an arch of two striped posts and a board with letters (seen from the beach: the front faces the sea)
-push at 0 -48.5 h=4.2
+push at 0 -48.5 h=3.56
 call lg_box x=-2.6 y=0.35 w=0.6 h=0.7 d=0.6 al=lgred
 call lg_box x=-2.6 y=1.0499999999999998 w=0.6 h=0.7 d=0.6 al=lgwhite
 call lg_box x=-2.6 y=1.75 w=0.6 h=0.7 d=0.6 al=lgred
@@ -251,7 +251,7 @@ call lg_ch_R x=0.58 y=4.4 z=-0.23 c=0.2 al=lgwhite
 call lg_ch_T x=1.54 y=4.4 z=-0.23 c=0.2 al=lgwhite
 pop
 # the pawn: one buoy, so it can be moved; its stops pw1..pw16 are the squares
-place Reef_Buoy pawn at 3.4 -44.5 h=5.35 scale=1.15
+place Reef_Buoy pawn at 3.4 -44.5 h=4.72 scale=1.15
 prop pawn obj.name=pawn
 prop pawn tint.color=#c8221e
 prop pawn tint.amount=1
@@ -304,7 +304,7 @@ prop pw15 zone.radius=0.3
 place Zone_Trigger pw16 at 0.0 -25.27 h=21.12
 prop pw16 obj.name=pw16
 prop pw16 zone.radius=0.3
-push at -3.6 -46.2 h=4.3 yaw=0
+push at -3.6 -46.2 h=3.45 yaw=0
 call lg_diepost al=dieone n=3 f=1
 pop
 prop dieone obj.name=dieone
@@ -469,19 +469,19 @@ prop tongue skin=paint
 call lg_planks x1=-8 z1=50.6 h1=4.05 x2=-8 z2=36.2 h2=11.75 n=30 w=2.6 al=lgrung
 call lg_planks x1=5 z1=30.6 h1=12.2 x2=5 z2=8.5 h2=27.95 n=48 w=2.6 al=lgrung
 # --- Tail Bay: the workshop (6 x 4.5 m, its door to the snake's tail) -----------------------------------------------------------
-push at -3 58 h=4
-place Block_Floor_Wood - at 0.75 0.75 y=0.05
-place Block_Floor_Wood - at 0.75 2.25 y=0.05
-place Block_Floor_Wood - at 0.75 3.75 y=0.05
-place Block_Floor_Wood - at 2.25 0.75 y=0.05
-place Block_Floor_Wood - at 2.25 2.25 y=0.05
-place Block_Floor_Wood - at 2.25 3.75 y=0.05
-place Block_Floor_Wood - at 3.75 0.75 y=0.05
-place Block_Floor_Wood - at 3.75 2.25 y=0.05
-place Block_Floor_Wood - at 3.75 3.75 y=0.05
-place Block_Floor_Wood - at 5.25 0.75 y=0.05
-place Block_Floor_Wood - at 5.25 2.25 y=0.05
-place Block_Floor_Wood - at 5.25 3.75 y=0.05
+push at -3 58 h=3.85
+place Block_Floor_Wood - at 0.75 0.75 y=0.2
+place Block_Floor_Wood - at 0.75 2.25 y=0.2
+place Block_Floor_Wood - at 0.75 3.75 y=0.2
+place Block_Floor_Wood - at 2.25 0.75 y=0.2
+place Block_Floor_Wood - at 2.25 2.25 y=0.2
+place Block_Floor_Wood - at 2.25 3.75 y=0.2
+place Block_Floor_Wood - at 3.75 0.75 y=0.2
+place Block_Floor_Wood - at 3.75 2.25 y=0.2
+place Block_Floor_Wood - at 3.75 3.75 y=0.2
+place Block_Floor_Wood - at 5.25 0.75 y=0.2
+place Block_Floor_Wood - at 5.25 2.25 y=0.2
+place Block_Floor_Wood - at 5.25 3.75 y=0.2
 place Block_Wall_Wood - at 0.75 0 y=0.2
 place Block_Wall_Wood - at 0.75 4.5 y=0.2
 place Block_Wall_Wood - at 2.25 0 y=0.2
@@ -506,13 +506,13 @@ place Placeable_Table_Square - at 5 3.4 y=0.25 drop
 place Placeable_Chair_Wood - at 5 2.3 y=0.25 yaw=0 drop
 place Placeable_Lantern_Metal - at 5.2 3.6 y=1.4 drop
 place "VG_DecorationPrefabBase_Bookshelf Filled 2 Variant" - at 0.5 2 y=0.25 drop
-place Loot_Chest pipbox at 3.1 3.85 y=0.25 yaw=180
+place Loot_Chest pipbox at 3.1 3.85 y=0.2 yaw=180
 place RT_PowerBox pippad at 4.05 4.3 y=1.35 yaw=180
 place Note_Paper dicenote at 5 3.2 y=1.6 drop
-place Note_Paper plannote at 1.1 3.8 y=1.9 drop
-call lg_box x=2 z=1 y=0.5 w=0.5 h=0.5 d=0.5 yaw=25 al=smalldie
-call lg_box x=0.9 z=0.6 y=0.4 w=0.3 h=0.3 d=0.3 yaw=-15 al=smallblue
-call lg_box x=1.4 z=0.55 y=0.4 w=0.3 h=0.3 d=0.3 yaw=40 al=smalldie
+place Note_Paper plannote at 1.1 3.8 y=1.225 sit
+call lg_box x=2 z=1 y=0.45 w=0.5 h=0.5 d=0.5 yaw=25 al=smalldie
+call lg_box x=0.9 z=0.6 y=0.35 w=0.3 h=0.3 d=0.3 yaw=-15 al=smallblue
+call lg_box x=1.4 z=0.55 y=0.35 w=0.3 h=0.3 d=0.3 yaw=40 al=smalldie
 pop
 push at 4.6 55 h=4.05
 call lg_box y=0.5 w=1 h=1 d=1 yaw=20 al=smalldie

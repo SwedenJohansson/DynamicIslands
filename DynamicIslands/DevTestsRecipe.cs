@@ -2148,7 +2148,12 @@ namespace DynamicIslands
 					// dig <x,z | x,y,z | x,y,z,r> ... [| <next stroke> ...] [r=1.75] [slope=0] [fill] [as=<group>]: the editor's Dig brush
 					// (G1, 11-04) - each stroke pressed at its first point and dug on toward the others in turn, as the mouse steers it
 					string derr;
+					// (the brush takes away all it goes through: a piece this recipe placed that goes with it is named - Rootweave Caves' den
+					// and bee hall lost their whole rock to a tunnel through its outer side, 12-24)
+					var ownBefore = recipePlaced.Where(g => g != null && g.activeInHierarchy).ToList();
 					List<GameObject> dug = DigStep(t, out derr);
+					var ownGone = ownBefore.Where(g => g != null && !g.activeInHierarchy && g.GetComponent<DigTunnel>() == null).Select(g => g.name).ToList();
+					if (ownGone.Count > 0) Log("  WARNING: the dig (" + rl.Where + ", " + line + ") took away the recipe's own " + string.Join(", ", ownGone.Take(8).ToArray()));
 					if (derr != null) { Fail("recipe " + name + ", " + rl.Where + " (" + line + "): " + derr); yield break; }
 					var dopt = Options(t.Skip(1).Where(x => x.Contains("=")));
 					foreach (GameObject g in dug) recipePlaced.Add(g);
@@ -3672,7 +3677,11 @@ namespace DynamicIslands
 			foreach (Vector3 c in new[] { new Vector3(deck.min.x + inset, deck.min.y, deck.min.z + inset), new Vector3(deck.max.x - inset, deck.min.y, deck.min.z + inset),
 				new Vector3(deck.min.x + inset, deck.min.y, deck.max.z - inset), new Vector3(deck.max.x - inset, deck.min.y, deck.max.z - inset) })
 			{
-				float foot = GroundY(c.x, c.z) - 0.3f;
+				// (the lowest ground within 0.6 m: the line's cut after this lowers the ground at a cliff's edge - Wirewalker's Bird
+				// Stack deck, 12-24, one post 0.3 m over the slope)
+				float foot = GroundY(c.x, c.z);
+				foreach (Vector2 o in new[] { new Vector2(0.6f, 0f), new Vector2(-0.6f, 0f), new Vector2(0f, 0.6f), new Vector2(0f, -0.6f) }) foot = Mathf.Min(foot, GroundY(c.x + o.x, c.z + o.y));
+				foot = Mathf.Max(foot, GroundY(c.x, c.z) - 1.5f) - 0.3f;
 				if (c.y - foot < 0.5f || PostBlocked(things, c, foot) || !ObjectLimit.Allow(1)) continue;
 				bool spawned;
 				if (StandPost(placedRoot, c, foot, out spawned)) n++;
@@ -4183,7 +4192,13 @@ namespace DynamicIslands
 				if (!tuft && e.transform.up.y < 0.5f) continue;
 				Vector3 p = e.transform.position;
 				float land = GroundY(p.x, p.z);
-				if (land <= seaY) continue;
+				if (land <= seaY)
+				{
+					// (its ground cut away under it, down below the sea - a den's mouth, a channel: nowhere to set it down, and it stood
+					// in the air. Primeval Park's bamboo 20 m over the seabed, the floating groups check 12-24)
+					if (p.y > seaY + 0.3f && p.y - land > 1f && !PlacedUnder(e, p, land, all)) sunkKept.Add(e.gameObject);
+					continue;
+				}
 				bool sunk = !tuft && land - p.y > 1f, floating = p.y - land > 0.4f && !PlacedUnder(e, p, land, all);
 				float rt = 0.6f * Mathf.Max(0.5f, e.transform.lossyScale.x);
 				bool rim = !tuft && !floating && OnDropRim(p.x, p.z, rt);
@@ -4210,7 +4225,7 @@ namespace DynamicIslands
 			if (sunkKept.Count > 0)
 			{
 				CommandUndoRedo.UndoRedoManager.Execute(new ObjectVisibilityCommand(sunkKept, false));
-				Log("  reseat trees: " + sunkKept.Count + " sunk trees whose foot would be inside a placed object left out");
+				Log("  reseat trees: " + sunkKept.Count + " sunk trees whose foot would be inside a placed object, or trees over the sea, left out");
 			}
 			if (reseated + kept > 0) Log("  reseat trees: " + reseated + " sunk or floating trees and palms (and floating grass tufts and bushes) set back on the ground" + (moved > 0 ? ", " + moved + " of them moved off a drop's rim" : "") + (kept > 0 ? ", " + kept + " left (their foot would be inside a placed object)" : ""));
 			return reseated;
@@ -4783,7 +4798,7 @@ namespace DynamicIslands
 			// (rot=x,y,z: the object's own turn instead of the one it spawns with - Raft's scene objects keep the lean of the
 			// copy found in Raft's scene, e.g. a ladder leaning on a wall; the editor's rotate tool does the same)
 			// (as the placer: standing straight - and facing north, its own axes the world's, so pieces fit by their measures)
-			Quaternion own = opt.ContainsKey("keep") ? go.transform.rotation : PlacementOptions.Straight(go.transform.rotation, true);
+			Quaternion own = opt.ContainsKey("keep") ? go.transform.rotation : PlacementOptions.PlacedTurn(name, go.transform.rotation, true);
 			if (opt.ContainsKey("rot")) { string[] r = opt["rot"].Split(','); own = Quaternion.Euler(F(r[0]), r.Length > 1 ? F(r[1]) : 0f, r.Length > 2 ? F(r[2]) : 0f); }
 			go.transform.rotation = Quaternion.Euler(opt.ContainsKey("tilt") ? F(opt["tilt"]) : 0f, yaw, opt.ContainsKey("roll") ? F(opt["roll"]) : 0f) * own;
 			if (opt.ContainsKey("scale")) go.transform.localScale = go.transform.localScale * Mathf.Clamp(F(opt["scale"]), 0.05f, 20f);

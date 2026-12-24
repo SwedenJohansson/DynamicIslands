@@ -90,10 +90,10 @@ place Zone_Atmosphere seacave at -89 -87 h=-8
 # ===== The Wing shrine on the north-west plain: a thatched hut in a pen of planks, the keepers' net basket by the gate,
 # the keeper-box on the hut's step; the sacred hens loose in the trees round it ===========================================
 push at -51.5 48.5 h=2.6
-place Block_Floor_Wood - at 0.75 0.75 y=0.15
-place Block_Floor_Wood - at 2.25 0.75 y=0.15
-place Block_Floor_Wood - at 0.75 2.25 y=0.15
-place Block_Floor_Wood - at 2.25 2.25 y=0.15
+place Block_Floor_Wood - at 0.75 0.75 y=0.25
+place Block_Floor_Wood - at 2.25 0.75 y=0.25
+place Block_Floor_Wood - at 0.75 2.25 y=0.25
+place Block_Floor_Wood - at 2.25 2.25 y=0.25
 place Block_Wall_Thatch - at 0.75 3 y=0.25
 place Block_Wall_Thatch - at 2.25 3 y=0.25
 place Block_Wall_Thatch - at 0 0.75 y=0.25 yaw=90

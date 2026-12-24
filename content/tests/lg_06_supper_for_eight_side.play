@@ -1,0 +1,9 @@
+# The Long Game 6, Supper for Eight: side quest 4 (Chowder for Eight): two clams from the lake bed into the crate on the jetty (CIPlay lg_06_supper_for_eight_side)
+island Supper for Eight
+offset -0.1416 -1.6398
+gather Placeable_GiantClam 2
+at 20.6 47.6 h=2.4
+reach The Cook's Landing Crate
+hand The Cook's Landing Crate
+wait 2
+expect done quest=4

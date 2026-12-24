@@ -160,7 +160,7 @@ call treasure x=-66 z=-4 r=12 n=1 seed=31027 kind=0
 prop treasure31027 treasure.loot=MetalOre*3;CopperOre*2;Glass*2
 # --- The mercenaries' cave on the east shore: Silas Grey's note ---------------------------------------------------------
 call hw_zone x=60 z=-35 al=mercz id=merccave r=4 msg="A cave on the shore, crates and bear harness in it, a grey coat folded on a crate. The Syndicate's mercenaries were kennelled here."
-place Note_Paper greyfang at 58.5 -35.5 h=2.45 drop yaw=180
+place Note_Paper greyfang at 58.5 -35.5 h=3.3 drop yaw=180
 loot mercchest Rope*2;Battery*1;Nail*6;Leather*2
 prop mercchest loot.refill=0
 note mercchest Mercenaries' crate | The mercenaries' crate: rope, nails, a battery, spare harness leather.

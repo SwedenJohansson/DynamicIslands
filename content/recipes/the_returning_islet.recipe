@@ -101,7 +101,7 @@ prop netpuffers creature.count=1
 # --- The children's cave (north-east): a secret -------------------------------------------------------------------------
 call hw_zone x=28 z=25 al=cavez id=childcave r=4 msg="A little cave in the rock, the children's den. Shells in rows on a ledge, and two small pairs of boots, dry."
 # (agent Q 10-30, REACH: the note lay where nobody could stand by it: on the den's floor)
-place Note_Paper nednote at 28 25.4 h=3.45 drop yaw=180
+place Note_Paper nednote at 28 25.4 h=4.3 drop yaw=180
 loot childchest Scrap*2;Rope*1;Battery*1;CopperOre*2
 prop childchest loot.refill=0
 note childchest Den box | A tin in the den: string, scrap, a torch battery and two lumps of copper ore - a boy's treasures.

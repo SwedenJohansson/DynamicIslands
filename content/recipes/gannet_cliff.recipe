@@ -245,7 +245,7 @@ clear at 74.23 -28.53 r=0.3 all body only=^BigBoulder1_Low above=1.9
 # --- The kennel cave (north): a secret ----------------------------------------------------------------------------------
 call hw_zone x=0 z=57 al=cavez id=kennelcave r=4 msg="The Choir's kennel cave. Chains on rings in the rock, the collars still buckled - and empty. The floor is wet with sea water."
 # (REACH 10-28: by the lantern no spot could reach the note (no clear line) - now on the floor beside the kennel chest)
-place Note_Paper magsnote at 1.3 55.5 h=5.45 drop yaw=180
+place Note_Paper magsnote at 1.3 55.5 h=6.3 drop yaw=180
 loot kennelchest Rope*2;Leather*3;Scrap*2;Battery*1
 prop kennelchest loot.refill=0
 note kennelchest Kennel box | The dog keeper's box: leather for collars, rope, scrap and a battery for her lamp.

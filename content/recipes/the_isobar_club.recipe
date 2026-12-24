@@ -65,7 +65,7 @@ place Zone_Trigger clubzone at 0 -24.5 h=7.2
 push at -20 -35 h=1.5
 for fx 0.75 5.25 1.5
 for fz 0.75 6.75 1.5
-place Block_Floor_Tier3 - at $fx $fz y=0.02
+place Block_Floor_Tier3 - at $fx $fz y=0.17
 next
 next
 for wz 0.75 6.75 1.5

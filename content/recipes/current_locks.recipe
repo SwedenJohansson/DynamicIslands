@@ -414,4 +414,6 @@ place RT_PillarThick zipposts at 71.76 3.49 ground y=30 sy=0.7583
 #     its gates and the steps up the west bank kept; the two smaller rocks only, BigBoulder2_Low's 6 m would close the 8 m canal)
 cliffs at 1 -29 r=19 rocks=BigBoulder4_Low|BigBoulder1_Low walls=1,-29,19
 cliffs at 1 -62 r=7 rocks=BigBoulder4_Low|BigBoulder1_Low walls=1,-62,7
+# (12-24: the generator's bamboo, its ground cut away under it by the den and the shore: it stood in the air)
+clear at 47.9 61.1 r=1.2 all only=^Bamboo_1
 save Current Locks

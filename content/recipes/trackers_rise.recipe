@@ -165,12 +165,12 @@ prop ridgecave cave.dome=18
 # (11-10 w02 k9 REACH: the capped dome's foot left a 2x2 m pocket at -21.6 40.5, 1.5 m down with no way out - filled)
 brush flatten at -21.6 40.5 r=2.2 s=20 frames=150 h=4.8
 brush smooth at -21.6 40.5 r=3.5 s=10 frames=12
-place Loot_ChestSmall dcavechest at -7.5 55 h=3.65 sit yaw=200
+place Loot_ChestSmall dcavechest at -7.5 55 h=4.8 drop yaw=200
 prop dcavechest obj.name=dcavechest
 prop dcavechest beh.hidden=1
 beside ChoppableVines cavevines dcavechest d=1.6
 prop cavevines on.use=hide|\nshow|dcavechest\nmessage||The machete bites through the vines. A trapper's chest was hidden behind them.
-place Placeable_Lantern_Metal - at -12.6 56 h=3.65 sit
+place Placeable_Lantern_Metal - at -12.6 56 h=4.8 drop
 # CAVE 11-08 (content round 11-04, VINE): the trackers' cut - a straight cave-tool tunnel through the ridge's west
 # shoulder, from the pasture to the north shore, machete vines over both mouths, a tracker's cache half way. Optional:
 # a short cut beside the trail; the quest never goes through it, so the island still plays without a machete.

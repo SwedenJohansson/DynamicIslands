@@ -1,0 +1,41 @@
+# The Long Game 10, The Final Square: side quests 4 (The Rigging Yard) and 5 (The Prop Store) (CIPlay lg_10_final_square_side)
+island The Final Square
+offset 0 0
+# the rigging yard: a wrong order first, the lift dead until the wires are right
+read The Rigging Yard
+use kn2
+use kn1
+wait 1
+use rigglift
+expect message The lift is dead
+# (red is in already: put in again, all four would jump out)
+use kn3
+use kn2
+use kn4
+wait 1
+at 108 -26 h=4.4
+use rigglift stay
+wait 9
+where
+use stagecam
+wait 1
+open The Mystery Package
+wait 2
+expect done quest=4
+# the prop store
+read The Prop Store
+expect hidden yardlocker
+expect hidden paintbox
+open Fuel crate
+wait 1
+expect story raft-Vasagatan_GasTank 1
+use yardengine
+wait 1
+expect shown yardlocker
+open Engine room locker
+kill Butler bot
+wait 2
+expect shown paintbox
+open Lost Property: Paintings
+wait 2
+expect done quest=5

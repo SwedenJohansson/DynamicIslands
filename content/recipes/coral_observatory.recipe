@@ -168,7 +168,7 @@ brush flatten from 64 30 to 64 46 r=9 s=20 frames=300 h=4.8
 # (11-17 w15G) 18 still buried the shore start of the quest walk (stuck on CaveSkin at 59.8 -3.8)
 prop diverock cave.dome=6
 call hw_zone x=64 z=29 al=divecavez id=divecave r=4 msg="A cave in the ring, a wetsuit hung up to dry in its mouth years ago and never taken down."
-place Note_Paper tomasnote at 65.5 28.5 h=6.45 drop rot=0,0,0 yaw=0
+place Note_Paper tomasnote at 65.5 28.5 h=7.3 drop rot=0,0,0 yaw=0
 loot divebox Rope*2;Scrap*3;Bolt*2;OxygenBottle*1
 prop divebox loot.refill=0
 note divebox Diver's box | Tomas's box at the back of the cave: rope, scrap, a few bolts - and a full oxygen bottle, his spare.

@@ -336,16 +336,16 @@ call lg_box x=2.8 y=1.7 z=-3.62 w=1.14 h=1.34 d=0.06 al=frame
 call lg_box x=2.8 y=1.7 z=-3.65 w=0.9 h=1.1 d=0.06 al=pane
 call lg_box x=2.8 y=1.7 z=-3.68 w=0.88 h=1.08 d=0.06 al=nilit
 push at 0 -3.66 y=3.05 yaw=0
-call lg_ch_N x=-0.87 y=0 z=0 c=0.1 d=0.06 al=gold
-call lg_ch_E x=-0.39 y=0 z=0 c=0.1 d=0.06 al=gold
-call lg_ch_T x=0.09 y=0 z=0 c=0.1 d=0.06 al=gold
-call lg_ch_S x=0.57 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_N x=-0.87 y=0 z=0 c=0.1 d=0.06 al=signdk
+call lg_ch_E x=-0.39 y=0 z=0 c=0.1 d=0.06 al=signdk
+call lg_ch_T x=0.09 y=0 z=0 c=0.1 d=0.06 al=signdk
+call lg_ch_S x=0.57 y=0 z=0 c=0.1 d=0.06 al=signdk
 pop
 place PlantationDoor netsdoor at 0 -3.5 y=0.12 yaw=0
 call lg_box x=0.95 y=1.175 z=-3.68 w=0.2 h=0.35 d=0.08 al=cardreader
 place Loot_Crate netscrate at 2.6 2.1 y=0.12 yaw=180
 call lg_box x=-2.65 y=0.51 z=2.6 w=2.5 h=0.78 d=0.8 al=woodd
-place Note_Paper netsnote at -2.6 2.6 y=0.91 yaw=180
+place Note_Paper netsnote at -2.6 2.6 y=1.03 drop yaw=180
 call lg_box x=-3.35 y=0.37 z=-2.1 w=0.9 h=0.5 d=1 al=nets
 call lg_box x=-2.15 y=0.52 z=-2.1 w=0.9 h=0.8 d=1 al=nets
 call lg_box x=-0.95 y=0.37 z=-2.1 w=0.9 h=0.5 d=1 al=nets
@@ -437,7 +437,7 @@ place Placeable_Wardrobe - at 2.9 2.3 y=0.12 yaw=0
 place Loot_ChestSmall marvbox at 2.6 -1.8 y=0.12 yaw=270
 place TP_DeskLamp - at 0.2 2.5 y=0.92 yaw=180
 call lg_box x=0.15 y=0.51 z=2.55 w=1.9 h=0.78 d=0.7 al=woodd
-place Note_Paper landlady at -0.4 2.45 y=0.93 yaw=0
+place Note_Paper landlady at -0.4 2.45 y=1.05 drop yaw=0
 place Story_Light lm_lodge at 0 0 y=2.8 yaw=0
 prop lm_lodge light.bare=1
 call lg_box x=-3.33 y=0.6 z=-1.45 w=0.06 h=0.2 d=0.3 al=cardw
@@ -542,7 +542,7 @@ call lg_box x=-5 y=4.71 z=1.167 w=0.1 h=1.06 d=0.1 al=beam
 call lg_box x=-5 y=4.71 z=3.5 w=0.1 h=1.06 d=0.1 al=beam
 call lg_box x=0 y=0.59 z=0.45 w=4.8 h=0.94 d=0.5 al=woodd
 call lg_box x=0 y=1.09 z=0.45 w=5 h=0.06 d=0.7 al=counter
-place Note_Paper undel at -1.5 0.45 y=1.13 yaw=180
+place Note_Paper undel at -1.5 0.45 y=1.25 drop yaw=180
 call lg_box x=0.8 y=1.135 z=0.45 w=0.4 h=0.03 d=0.3 al=letter
 call lg_box x=0.8 y=1.155 z=0.46 w=0.1 h=0.01 d=0.08 al=seal
 call lg_box x=4.58 y=0.7 z=-1.3 w=0.16 h=0.4 d=0.6 al=woodl
@@ -564,16 +564,16 @@ place Loot_Chest linebox at 0.6 -2.9 y=4.2 yaw=0 sit
 place Story_Light lm_post at 0 0 y=3.4 yaw=0
 prop lm_post light.bare=1
 push at 0 3.58 y=3 yaw=180
-call lg_ch_P x=-2.55 y=0 z=0 c=0.1 d=0.06 al=gold
-call lg_ch_O x=-2.07 y=0 z=0 c=0.1 d=0.06 al=gold
-call lg_ch_S x=-1.59 y=0 z=0 c=0.1 d=0.06 al=gold
-call lg_ch_T x=-1.11 y=0 z=0 c=0.1 d=0.06 al=gold
-call lg_ch_O x=-0.15 y=0 z=0 c=0.1 d=0.06 al=gold
-call lg_ch_F x=0.33 y=0 z=0 c=0.1 d=0.06 al=gold
-call lg_ch_F x=0.81 y=0 z=0 c=0.1 d=0.06 al=gold
-call lg_ch_I x=1.29 y=0 z=0 c=0.1 d=0.06 al=gold
-call lg_ch_C x=1.77 y=0 z=0 c=0.1 d=0.06 al=gold
-call lg_ch_E x=2.25 y=0 z=0 c=0.1 d=0.06 al=gold
+call lg_ch_P x=-2.55 y=0 z=0 c=0.1 d=0.06 al=signdk
+call lg_ch_O x=-2.07 y=0 z=0 c=0.1 d=0.06 al=signdk
+call lg_ch_S x=-1.59 y=0 z=0 c=0.1 d=0.06 al=signdk
+call lg_ch_T x=-1.11 y=0 z=0 c=0.1 d=0.06 al=signdk
+call lg_ch_O x=-0.15 y=0 z=0 c=0.1 d=0.06 al=signdk
+call lg_ch_F x=0.33 y=0 z=0 c=0.1 d=0.06 al=signdk
+call lg_ch_F x=0.81 y=0 z=0 c=0.1 d=0.06 al=signdk
+call lg_ch_I x=1.29 y=0 z=0 c=0.1 d=0.06 al=signdk
+call lg_ch_C x=1.77 y=0 z=0 c=0.1 d=0.06 al=signdk
+call lg_ch_E x=2.25 y=0 z=0 c=0.1 d=0.06 al=signdk
 pop
 call lg_box x=-2.9 y=1.6 z=3.52 w=1.14 h=1.34 d=0.06 al=frame
 call lg_box x=-2.9 y=1.6 z=3.55 w=0.9 h=1.1 d=0.06 al=pane
@@ -706,7 +706,7 @@ place Block_Ladder_Tier3 towerladder at -1.2 3.95 y=2.82 yaw=180
 place Block_Ladder_Tier3 towerladder at -1.2 3.95 y=0.4 yaw=180
 place Block_Ladder_Tier3 towerladder at -1.2 3.95 y=0 yaw=180
 place Loot_ChestSmall towerbox at 2.7 -2.8 y=12.5 yaw=0 sit
-place Note_Paper towernote at 2.7 -1.5 y=12.52 yaw=30
+place Note_Paper towernote at 2.7 -1.5 y=12.64 drop yaw=30
 place Story_Light lm_tower at 0 0 y=17.5 yaw=0
 prop lm_tower light.bare=1
 pop
@@ -956,16 +956,16 @@ call lg_box x=1.6 y=1.6 z=-3.32 w=2.04 h=1.44 d=0.06 al=frame
 call lg_box x=1.6 y=1.6 z=-3.35 w=1.8 h=1.2 d=0.06 al=pane
 call lg_box x=1.6 y=1.6 z=-3.38 w=1.78 h=1.18 d=0.06 al=nilit
 push at 0.6 -3.4 y=2.75 yaw=0
-call lg_ch_O x=-2.167 y=0 z=0 c=0.085 d=0.06 al=gold
-call lg_ch_D x=-1.76 y=0 z=0 c=0.085 d=0.06 al=gold
-call lg_ch_D x=-1.351 y=0 z=0 c=0.085 d=0.06 al=gold
-call lg_ch_N x=-0.943 y=0 z=0 c=0.085 d=0.06 al=gold
-call lg_ch_Y x=-0.535 y=0 z=0 c=0.085 d=0.06 al=gold
-call lg_ch_B x=0.281 y=0 z=0 c=0.085 d=0.06 al=gold
-call lg_ch_A x=0.689 y=0 z=0 c=0.085 d=0.06 al=gold
-call lg_ch_K x=1.097 y=0 z=0 c=0.085 d=0.06 al=gold
-call lg_ch_E x=1.505 y=0 z=0 c=0.085 d=0.06 al=gold
-call lg_ch_S x=1.913 y=0 z=0 c=0.085 d=0.06 al=gold
+call lg_ch_O x=-2.167 y=0 z=0 c=0.085 d=0.06 al=signdk
+call lg_ch_D x=-1.76 y=0 z=0 c=0.085 d=0.06 al=signdk
+call lg_ch_D x=-1.351 y=0 z=0 c=0.085 d=0.06 al=signdk
+call lg_ch_N x=-0.943 y=0 z=0 c=0.085 d=0.06 al=signdk
+call lg_ch_Y x=-0.535 y=0 z=0 c=0.085 d=0.06 al=signdk
+call lg_ch_B x=0.281 y=0 z=0 c=0.085 d=0.06 al=signdk
+call lg_ch_A x=0.689 y=0 z=0 c=0.085 d=0.06 al=signdk
+call lg_ch_K x=1.097 y=0 z=0 c=0.085 d=0.06 al=signdk
+call lg_ch_E x=1.505 y=0 z=0 c=0.085 d=0.06 al=signdk
+call lg_ch_S x=1.913 y=0 z=0 c=0.085 d=0.06 al=signdk
 pop
 call lg_box x=1.3 y=0.56 z=-0.75 w=3.8 h=0.88 d=0.5 al=woodd
 call lg_box x=1.3 y=1.04 z=-0.75 w=4 h=0.08 d=0.7 al=counter
@@ -975,7 +975,7 @@ call lg_box x=1.9 y=1.19 z=-0.775 w=0.4 h=0.22 d=0.35 al=dw
 call lg_box x=2.5 y=1.19 z=-0.775 w=0.4 h=0.22 d=0.35 al=dw
 place "VG_DecorationPrefabBase_Oven_Tall Variant" - at 2.6 2.4 y=0.12 yaw=0 sit
 place TP_Moontown_SealedCrate01_Clean - at -2.9 2.2 y=0.12 yaw=10
-place Note_Paper orders at 0.75 -0.75 y=1.09 yaw=0
+place Note_Paper orders at 0.75 -0.75 y=1.21 drop yaw=0
 place Loot_Crate bakecrate at -1.4 2.3 y=0.12 yaw=0
 place Story_Light lm_bake at 0 0 y=3 yaw=0
 prop lm_bake light.bare=1
@@ -1024,11 +1024,11 @@ call lg_box x=2.9 y=1.7 z=-3.82 w=1.14 h=1.34 d=0.06 al=frame
 call lg_box x=2.9 y=1.7 z=-3.85 w=0.9 h=1.1 d=0.06 al=pane
 call lg_box x=2.9 y=1.7 z=-3.88 w=0.88 h=1.08 d=0.06 al=nilit
 push at 0 -3.95 y=3.85 yaw=0
-call lg_ch_H x=-1.332 y=0 z=0 c=0.12 d=0.06 al=gold
-call lg_ch_O x=-0.756 y=0 z=0 c=0.12 d=0.06 al=gold
-call lg_ch_T x=-0.18 y=0 z=0 c=0.12 d=0.06 al=gold
-call lg_ch_E x=0.396 y=0 z=0 c=0.12 d=0.06 al=gold
-call lg_ch_L x=0.972 y=0 z=0 c=0.12 d=0.06 al=gold
+call lg_ch_H x=-1.332 y=0 z=0 c=0.12 d=0.06 al=signdk
+call lg_ch_O x=-0.756 y=0 z=0 c=0.12 d=0.06 al=signdk
+call lg_ch_T x=-0.18 y=0 z=0 c=0.12 d=0.06 al=signdk
+call lg_ch_E x=0.396 y=0 z=0 c=0.12 d=0.06 al=signdk
+call lg_ch_L x=0.972 y=0 z=0 c=0.12 d=0.06 al=signdk
 pop
 push at 0 -3.95 y=3.1 yaw=0
 call lg_ch_O x=-1.962 y=0 z=0 c=0.06 d=0.06 al=white
@@ -1047,7 +1047,7 @@ call lg_ch_Y x=1.782 y=0 z=0 c=0.06 d=0.06 al=white
 pop
 call lg_box x=-1.8 y=0.58 z=1.75 w=2.4 h=0.92 d=0.5 al=woodd
 call lg_box x=-1.8 y=1.08 z=1.75 w=2.6 h=0.08 d=0.7 al=counter
-place Note_Paper roomservice at -2.75 1.7 y=1.13 yaw=0
+place Note_Paper roomservice at -2.75 1.7 y=1.25 drop yaw=0
 call lg_box x=-2.1 y=1.26 z=1.7 w=0.2 h=0.28 d=0.2 al=glassb
 call lg_box x=-1.4 y=1.26 z=1.7 w=0.2 h=0.28 d=0.2 al=glasss
 place Placeable_Juicer - at -1 2.8 y=0.12 yaw=270 sit
@@ -1120,7 +1120,7 @@ call lg_box x=0 y=1.7 z=-0.14 w=1 h=1 d=0.02 al=cardw
 call lg_box x=2.2 y=0.8 z=0.6 w=1 h=0.8 d=0.8 al=clothred
 place Placeable_WorldGlobe globe at 2.2 0.6 y=1.2 yaw=160 sit scale=.8
 call lg_box x=2.2 y=1.65 z=0.17 w=0.9 h=0.9 d=0.04 al=cglass
-place Note_Paper notyet at 1.9 0.28 y=1.21 yaw=20
+place Note_Paper notyet at 1.9 0.28 y=1.33 drop yaw=20
 place Note_Board lunch at -2.2 -1.9 y=0.4 yaw=180
 place Loot_Crate stagecrate at -2.8 1.6 y=0.4 yaw=0
 place Story_Light lm_stage at 0 0 y=4.2 yaw=0
@@ -1243,7 +1243,7 @@ push at 0 0 h=0
 place TP_IcePillar01 icedeco at 32.6 10 y=3.95 yaw=1010.6 scale=1.0
 place TP_IcePillar02 icedeco at 32.4 14.2 y=3.95 yaw=1004.4 scale=0.8
 place Placeable_Cropplot_Medium - at 32.6 16.2 y=4.05 yaw=90
-place Note_Paper rehearsal at 32.3 16.2 y=4.85 yaw=60
+place Note_Paper rehearsal at 32.3 16.2 y=4.97 drop yaw=60
 place Loot_Chest cavebox at 27.6 11 y=4.05 yaw=120 sit
 place Block_Ladder_Tier3 shaftladder at 30 21.15 y=4.05 yaw=0
 place Block_Ladder_Tier3 shaftladder at 30 21.15 y=6.47 yaw=0
@@ -1530,10 +1530,10 @@ place Placeable_Cropplot_Medium - at 1.2 3.6 y=0.12 yaw=0
 place Pickup_Landmark_BerryBush - at 1.2 3.6 y=0.62 yaw=180 scale=.45
 place Placeable_Cropplot_Medium - at 3.6 2.4 y=0.12 yaw=0
 place Pickup_Landmark_BerryBush - at 3.6 2.4 y=0.62 yaw=270 scale=.45
-place Flowerpot_01 - at -7.4 -1.4 y=0.12 yaw=0 scale=1.5
-place Flowerpot_02 - at -7.2 -3.4 y=0.12 yaw=80 scale=1.5
-place Flowerpot_03 - at 7.4 -1.2 y=0.12 yaw=160 scale=1.5
-place Flowerpot_01 - at 2.2 -6.8 y=0.12 yaw=240 scale=1.5
+place Flowerpot_01 - at -6.6 -1.4 y=0.12 yaw=0 scale=1.5
+place Flowerpot_02 - at -6.6 -3.4 y=0.12 yaw=80 scale=1.5
+place Flowerpot_03 - at 6.6 -1.2 y=0.12 yaw=160 scale=1.5
+place Flowerpot_01 - at 2.2 -6.6 y=0.12 yaw=240 scale=1.5
 place TangaroaBench - at 4.6 -1.6 y=0.12 yaw=250
 place Loot_Chest domebox at 3.2 -5.4 y=0.12 yaw=200 sit
 place Loot_Crate fruitbox at 6.2 -1 y=0.12 yaw=60
@@ -2248,7 +2248,7 @@ call lg_box x=3 y=5.078 z=0 w=0.24 h=0.391 d=0.45 al=gable
 place "VG_DecorationPrefabBase_EmergencyGenerator Variant" lgengine at 0 1.2 y=0.12 yaw=180 sit
 place "VG_DecorationPrefabBase_EmergencyGenerator Variant" lgengine2 at 0 1.2 y=0.12 yaw=180 sit
 call lg_box x=-2 y=0.46 z=1.75 w=1.2 h=0.68 d=0.9 al=woodd
-place Note_Paper enginenote at -2 1.75 y=0.81 yaw=170
+place Note_Paper enginenote at -2 1.75 y=0.93 drop yaw=170
 call lg_box x=2.15 y=0.31 z=1.8 w=1.1 h=0.38 d=0.8 al=woodd
 call lg_box x=2.15 y=0.725 z=1.8 w=0.9 h=0.45 d=0.6 al=woodd
 place Story_Light lm_engine at 0 -0.4 y=2.9 yaw=0
@@ -2274,6 +2274,8 @@ clear at 65.5 -46 r=2.2 all body only=^TP_(BigRock|SmallRock|PineTree)
 clear at 68.5 -46 r=2.2 all body only=^TP_(BigRock|SmallRock|PineTree)
 clear at 71 -46 r=2.2 all body only=^TP_(BigRock|SmallRock|PineTree)
 clear at 72 -43 r=2.2 all body only=^TP_(BigRock|SmallRock|PineTree)
+# 12-24: a snow drift in the air over a steep slope
+clear at 104.9 -45.5 r=1 all only=^TP_SnowDrift04\b
 place "Box Big" - at 72 -38.7 ground yaw=0 sit
 place TP_LaserDoorPanel beampanel at 72 -39.5 ground yaw=180 sit scale=2
 prop emitter obj.name=emitter
@@ -2308,7 +2310,7 @@ prop beaconglow beh.hidden=1
 prop beaconglow col.mode=none
 place "Box Big" - at 69.4 -36.5 ground yaw=0 sit
 push at 0 0 h=0
-place TP_CoolingStation_Keysocket lgsock1 at 69.4 -36.5 ground y=1.2
+place TP_CoolingStation_Keysocket lgsock1 at 69.4 -36.5 ground y=1.35 drop
 prop lgsock1 obj.name=lgsock1
 prop lgsock1 beh.use=Set a lens in the socket
 prop lgsock1 if.use=!signal|lgs1\ntake|story:lglens|1
@@ -2317,7 +2319,7 @@ prop lgsock1 else.use=message||A socket for one of the light's two lenses. Its s
 pop
 place "Box Big" - at 74.6 -36.5 ground yaw=0 sit
 push at 0 0 h=0
-place TP_CoolingStation_Keysocket lgsock2 at 74.6 -36.5 ground y=1.2
+place TP_CoolingStation_Keysocket lgsock2 at 74.6 -36.5 ground y=1.35 drop
 prop lgsock2 obj.name=lgsock2
 prop lgsock2 beh.use=Set a lens in the socket
 prop lgsock2 if.use=!signal|lgs2\ntake|story:lglens|1
@@ -2414,6 +2416,7 @@ call lg_paint al=bollard c=#3b3f45
 call lg_paint al=beam c=#5d4330
 call lg_paint al=gateboard c=#22305e
 call lg_paint al=gold c=#e0ab2c
+call lg_paint al=signdk c=#33231a
 call lg_paint al=white c=#f4f4ef
 call lg_paint al=snowcap c=#f2f6fa
 call lg_paint al=clothred c=#a8232b

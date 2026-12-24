@@ -21,8 +21,8 @@ macro mastbridge x1=0 x2=9 z=0 h=5
 ramp Block_Floor_Tier3 from {$x1+0.75} $z $h to {$x2-0.75} $z $h len=1.5 top=0
 place Antenna_pole - at $x1 {$z-0.55} y={$h-0.45} rot=0,0,-90 sy={($x2-$x1)/6.32}
 place Antenna_pole - at $x1 {$z+0.55} y={$h-0.45} rot=0,0,-90 sy={($x2-$x1)/6.32}
-ramp Block_Wall_Fence_Rope from {$x1+0.75} {$z-0.75} $h to {$x2-0.75} {$z-0.75} $h len=1.5 top=-0.1
-ramp Block_Wall_Fence_Rope from {$x1+0.75} {$z+0.75} $h to {$x2-0.75} {$z+0.75} $h len=1.5 top=-0.1
+ramp Block_Wall_Fence_Rope from {$x1+0.75} {$z-0.75} $h to {$x2-0.75} {$z-0.75} $h len=1.5 top=0
+ramp Block_Wall_Fence_Rope from {$x1+0.75} {$z+0.75} $h to {$x2-0.75} {$z+0.75} $h len=1.5 top=0
 end
 #
 # mastbridgez: the same footbridge along z, from z1 to z2 at x (z1 < z2)
@@ -30,8 +30,8 @@ macro mastbridgez z1=0 z2=9 x=0 h=5
 ramp Block_Floor_Tier3 from $x {$z1+0.75} $h to $x {$z2-0.75} $h len=1.5 top=0
 place Antenna_pole - at {$x-0.55} $z1 y={$h-0.45} rot=90,0,0 sy={($z2-$z1)/6.32}
 place Antenna_pole - at {$x+0.55} $z1 y={$h-0.45} rot=90,0,0 sy={($z2-$z1)/6.32}
-ramp Block_Wall_Fence_Rope from {$x-0.75} {$z1+0.75} $h to {$x-0.75} {$z2-0.75} $h len=1.5 top=-0.1
-ramp Block_Wall_Fence_Rope from {$x+0.75} {$z1+0.75} $h to {$x+0.75} {$z2-0.75} $h len=1.5 top=-0.1
+ramp Block_Wall_Fence_Rope from {$x-0.75} {$z1+0.75} $h to {$x-0.75} {$z2-0.75} $h len=1.5 top=0
+ramp Block_Wall_Fence_Rope from {$x+0.75} {$z1+0.75} $h to {$x+0.75} {$z2-0.75} $h len=1.5 top=0
 end
 #
 # buoychain: the marker buoy over a sunken island - a chain of antenna poles from the seabed at x z straight up to the
@@ -329,7 +329,7 @@ clear at $x $z r=19
 clear from {$x-$cs} {$z+20*$cs} to {$x-$cs} {$z+26*$cs} r=4
 place BalboaCave_Bear $al at $x $z h={$h+4.95} yaw=$yaw
 place Loot_ChestSmall $chest at {$x-2.5*$cs} {$z+5*$cs} h={$h+0.45} sit yaw={60+$yaw}
-place Placeable_Lantern_Metal - at {$x+2.6*$cs} {$z+4*$cs} h={$h+0.45} sit
+place Placeable_Lantern_Metal - at {$x+2.6*$cs} {$z+4*$cs} h={$h+1.6} drop
 end
 #
 # sk_ruin: a roofless stone house 3 x 2 blocks on a pad h m up at x z (door in the -z wall, the back and one side

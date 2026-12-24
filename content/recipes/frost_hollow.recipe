@@ -154,7 +154,7 @@ call shallows r=50 deep=5 n=1
 call ar_cave x=2 z=-40 h=3 yaw=0 al=storerock chest=bergbox
 brush auto at 2 -40 r=17 s=10 frames=25
 call hw_zone x=2 z=-35 al=samplecavez id=samplecave r=4 msg="An ice cave on the low point, racks of sample jars along its walls, frozen solid. A camp bed and a lamp."
-place Note_Paper bergnote at 0.5 -34.5 h=3.45 drop yaw=180
+place Note_Paper bergnote at 0.5 -34.5 h=4.3 drop yaw=180
 loot bergbox Wool*2;Glass*2;Battery*1;CopperIngot*1
 prop bergbox loot.refill=0
 scatter TP_PineTreeSnowy 2 at 10 -42 r=5 seed=32056

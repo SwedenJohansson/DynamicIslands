@@ -197,8 +197,8 @@ loot hgcrate story:seedjar*1;Scrap*3;Bolt*2
 # trough by the path takes five red berries and she goes to it - or the player fights her.
 # M38 lure (10-24): the berries open the trough and her spawn's home moves to it (beh.lure); her den is left free.
 call ni8cave x=66 z=-24 h=2 yaw=180 al=hgdencave
-place Loot_ChestSmall hgdencavebox at 68.5 -29 h=2.45 sit yaw=200
-place Placeable_Lantern_Metal - at 63.4 -28 h=2.45 sit
+place Loot_ChestSmall hgdencavebox at 68.5 -29 h=3.6 drop yaw=200
+place Placeable_Lantern_Metal - at 63.4 -28 h=3.6 drop
 note hgdencavebox Den chest | Under the old sow's bedding: a seedkeeper's key on a leather loop, and what she dragged in.
 loot hgdencavebox story:denkey*1;Leather*3;Feather*4
 prop hgdencavebox loot.refill=0

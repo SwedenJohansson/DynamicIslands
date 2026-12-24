@@ -69,15 +69,16 @@ pop
 
 # ===== The boat sunk in the bay, her chest by her; puffers =============================================================
 call wreck x=22 z=-64 yaw=50 roll=14 tilt=4 sink=2.8 al=bayboat seed=7791 where=wet
-place Loot_ChestSmall wreckchest at 25.5 -60.5 ground sit yaw=35 roll=8
+clear at 25.98 -67.19 r=1.8 all only=Coral
+place Loot_ChestSmall wreckchest at 25.98 -67.19 ground sit yaw=140
 place Creature_PufferFish puffers at 22 -60 h=-4
 prop puffers creature.count=2
 
 # ===== The smugglers' cave, crates inside ==============================================================================
 place BalboaCave_Bear smugglerscave at -28 18 h=6.55
-place Loot_ChestSmall smugglerschest at -30.5 23 h=2.05 sit yaw=60
-place Loot_Crate - at -25.6 22.5 h=2.05 sit yaw=20
-place Loot_Crate - at -25.8 24 h=2.05 sit yaw=-10
+place Loot_ChestSmall smugglerschest at -30.5 23 h=3.3 drop yaw=60
+place Loot_Crate - at -25.6 22.5 h=3.3 drop yaw=20
+place Loot_Crate - at -25.8 24 h=3.3 drop yaw=-10
 
 # ===== Boars; things to gather: palms, mangoes, pineapples, berries, hives, dirt, a treasure; the shallows; turtles =====
 # (11-07: at 10 10 the pair's ring put one boar on the rock step at 7 10, 3 m over the grass, hanging off its edge)

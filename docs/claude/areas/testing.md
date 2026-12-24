@@ -246,3 +246,8 @@ Use `ci.ps1` in the repo root to run this mod's console commands (the CI* test c
   the raft); the walk-on spot keeps clear of every trigger zone (landing in 'gate' set off a later "when zone" rule);
   after the reload the player is put near s3 so its island loads again. The final FAIL line lists the failed steps
   (`ci.ps1` cuts long output, Player.log rotates).
+- The Long Game's plays (`content/tests/lg_NN_*.play`): the plain name = the main quest from first to last step, `_side` =
+  side quests the main play leaves out, `_caves` = its dug caves walked, `_pics` = pictures for looking at. A new side quest
+  needs an `expect done quest=N` in one of them (12-24: nine had none, and one had its chest where nobody could get to it).
+- A recipe's `dig` step takes away all its tunnel goes through, cave rocks too; the build log then says `WARNING: the dig ...
+  took away the recipe's own ...` (12-24).

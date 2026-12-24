@@ -112,7 +112,7 @@ line Balboa_DecorationPrefabBase_Fence_Mid from 84 2 to 84 14 step=2.98
 line Balboa_DecorationPrefabBase_Fence_Mid from 84 14 to 92 14 step=2.98
 line Balboa_DecorationPrefabBase_Fence_Mid from 92 14 to 92 2 step=2.98
 place RT_Pillar - at 86 1.6 ground sit sy=0.45
-place Note_Paper shepherdnote at 86 1.5 y=1 yaw=180
+place Note_Paper shepherdnote at 86 1.5 y=1 yaw=180 rot=270,0,0
 place Zone_Trigger spring at 80 7 y=1.5
 place Creature_Goat lambs at 88 40 ground
 place Placeable_Flower_Hibiscus - at 74 -6 ground sit

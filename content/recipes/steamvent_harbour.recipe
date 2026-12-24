@@ -89,7 +89,7 @@ prop bathhouse tint.color=#6a5a4a
 prop bathhouse tint.amount=0.4
 # the driller's steam cave (west, its mouth north)
 call ar_cave x=-62 z=30 h=6 yaw=0 al=steamcave chest=steamcavechest
-place Note_Paper drillwarn at -61.2 35.4 h=6.5 drop yaw=200
+place Note_Paper drillwarn at -61.2 35.4 h=7.3 drop yaw=200
 place Zone_Trigger steamcavez at -62 35 h=7.4
 place Zone_Atmosphere steamcavefog at -62 33 h=7
 # the pumphouse ruin (north-east): the pump keeper's ledger on its table
@@ -150,10 +150,10 @@ prop steamhouses zone.radius=18
 prop steamhouses beh.hidden=1
 place RT_Pillar - at 3 -3 ground sy=0.6
 place TP_Selene_DoorCrankWheel ventvalve at 3 -3.09 ground y=1.2
-place RT_Pipe - at -5 3 ground yaw=150
-place RT_Pipe - at 5 -2 ground yaw=80
-place RT_Pipe - at -4 -6 ground yaw=40
-place RT_Pipe - at 4 6 ground yaw=20
+place RT_Pipe - at -5 3 ground sit yaw=150
+place RT_Pipe - at 5 -2 ground sit yaw=80
+place RT_Pipe - at -4 -6 ground sit yaw=40
+place RT_Pipe - at 4 6 ground sit yaw=20
 place "Pickup_Landmark_Clay 1" - at -2.8 -2.2 ground sit
 place "Pickup_Landmark_Clay 2" - at 2.4 2.8 ground sit
 

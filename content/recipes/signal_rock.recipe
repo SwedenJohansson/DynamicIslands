@@ -296,7 +296,7 @@ brush sand from 32 18 to 31 40 r=5 s=10 frames=30
 clear from 31 27.5 to 31 40 r=7 body
 call hw_zone x=32 z=17 al=rigcavez id=rigcave r=4 msg="A cave in the headland, a bedroll and a coil of cable inside. Someone lived out here, away from the station."
 # (11-18 w15P) it stood on edge: own flat turn
-place Note_Paper rignote at 30.5 17.5 h=3.95 drop rot=0,0,0 yaw=180
+place Note_Paper rignote at 30.5 17.5 h=4.8 drop rot=0,0,0 yaw=180
 loot rigbox Rope*2;CircuitBoard*1;Bolt*3;Battery*1
 prop rigbox loot.refill=0
 scatter Bush2 4 at 40 4 r=14 seed=32043

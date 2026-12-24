@@ -1,0 +1,12 @@
+# The Long Game 12, The Whale Road: side quest 2 (One Pan, Two Fish) (CIPlay lg_12_the_whale_road_side)
+island The Whale Road
+offset 1.4193 -10.8446
+read Marit's Board
+wait 1
+open Marit's tackle box
+wait 1
+fish Raw_Pomfret 1
+wait 1
+fish Raw_Mackerel 1
+wait 2
+expect done quest=2

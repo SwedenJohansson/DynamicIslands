@@ -430,12 +430,12 @@ place TP_Selene_ComputerRoom_Server01 - at 8.2 -3.9 sit yaw=270
 
 # Lamps (dark until the generator runs) and the dark air in every room
 place Stairwell_CeilingLamp lamps at 0 4.3 y=4.4
-place Stairwell_CeilingLamp lamps at 0 0 y=4.6
-place Stairwell_CeilingLamp lamps at -6 0 y=4.6
-place Stairwell_CeilingLamp lamps at 6 0 y=4.6
-place Stairwell_CeilingLamp lamps at 0 -6 y=4.6
-place Stairwell_CeilingLamp lamps at -6 -6 y=4.6
-place Stairwell_CeilingLamp lamps at 6 -6 y=4.6
+place Stairwell_CeilingLamp lamps at 0 0 y=4.72
+place Stairwell_CeilingLamp lamps at -6 0 y=4.72
+place Stairwell_CeilingLamp lamps at 6 0 y=4.72
+place Stairwell_CeilingLamp lamps at 0 -6 y=4.72
+place Stairwell_CeilingLamp lamps at -6 -6 y=4.72
+place Stairwell_CeilingLamp lamps at 6 -6 y=4.72
 place Zone_Atmosphere dark at 0 5.5 y=1
 place Zone_Atmosphere dark at 0 0 y=1
 place Zone_Atmosphere dark at -6 0 y=1
@@ -454,7 +454,7 @@ place "Box Small" - at 3.9 4.4 sit yaw=25
 place Story_Light storelamp at 5.2 5 sit
 prop storelamp light.on=1
 prop storelamp light.group=StoreLamp
-place Stairwell_CeilingLamp lamps at 6 6 y=4.6
+place Stairwell_CeilingLamp lamps at 6 6 y=4.72
 place Zone_Atmosphere dark at 6 6 y=1
 pop
 

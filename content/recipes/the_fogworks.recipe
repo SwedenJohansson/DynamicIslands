@@ -121,7 +121,7 @@ prop fogsound zone.radius=60
 
 # --- The pump hall (west): Temperance-grey metal walls, a metal roof; its three fog-line valves on its east wall ------
 push at -32 -14 h=2
-call floors w=4 d=3 y=0.05
+call floors w=4 d=3 y=0.2
 place Block_Wall_Tier3 - at 0.75 4.5 y=0.2
 place Block_Wall_Tier3 - at 2.25 4.5 y=0.2
 place Block_Wall_Tier3 - at 3.75 4.5 y=0.2
@@ -147,7 +147,7 @@ place Zone_Trigger pumphall at -29 -12 h=3
 
 # --- The control room: the cable hub of the fog lines, the shift chief's table, the radio, the keypad safe ------------
 push at -12 -14 h=2
-call floors w=3 d=3 y=0.05
+call floors w=3 d=3 y=0.2
 place Block_Wall_Window_Tier3 - at 0.75 4.5 y=0.2
 place Block_Wall_Tier3 - at 2.25 4.5 y=0.2
 place Block_Wall_Window_Tier3 - at 3.75 4.5 y=0.2
@@ -172,7 +172,7 @@ pop
 
 # --- The cold condenser: an empty hall of grey walls, the rats in it --------------------------------------------------
 push at 6 -14 h=2
-call floors w=4 d=3 y=0.05
+call floors w=4 d=3 y=0.2
 place Block_Wall_Tier3 - at 0.75 4.5 y=0.2
 place Block_Wall_Tier3 - at 2.25 4.5 y=0.2
 place Block_Wall_Tier3 - at 3.75 4.5 y=0.2
@@ -198,7 +198,7 @@ place Creature_Rat rats at 10 -11 h=2.3
 # --- The boiler house (east): the boiler (an engine of Raft's, cold), the boilerman's cage out behind it, his locker, the
 # Founders' Day crate ----------------------------------------------------------------------------------------------------
 push at 24 -14 h=2
-call floors w=4 d=3 y=0.05
+call floors w=4 d=3 y=0.2
 place Block_Wall_Tier3 - at 0.75 4.5 y=0.2
 place Block_Wall_Tier3 - at 2.25 4.5 y=0.2
 place Block_Wall_Tier3 - at 3.75 4.5 y=0.2

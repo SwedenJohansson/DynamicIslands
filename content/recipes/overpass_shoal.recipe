@@ -77,8 +77,8 @@ next
 ramp Block_Floor_Tier3 from -12.75 -1.5 3 to -46.25 -1.5 3 len=1.5 top=0
 ramp Block_Floor_Tier3 from -12.75 0 3 to -46.25 0 3 len=1.5 top=0
 ramp Block_Floor_Tier3 from -12.75 1.5 3 to -45.5 1.5 3 len=1.5 top=0
-ramp Block_Wall_Fence_Tier3 - from -14.25 -2.25 3 to -46.25 -2.25 3 len=1.5 top=-0.1
-ramp Block_Wall_Fence_Tier3 - from -14.25 2.25 3 to -44.75 2.25 3 len=1.5 top=-0.1
+ramp Block_Wall_Fence_Tier3 - from -14.25 -2.25 3 to -46.25 -2.25 3 len=1.5 top=0
+ramp Block_Wall_Fence_Tier3 - from -14.25 2.25 3 to -44.75 2.25 3 len=1.5 top=0
 # (11-28 opdiag2_28251, CIReachColumns: the deck's floor started at -14.25 and the booth's at -12.75 - a 1.5 m hole
 #  over a 5.5 m drop at -13.5; the floor now runs on from -12.75, the fences as they were)
 # (REACH 11-02 RA1: the sign faced the broken end, so its only use spot hung in the air past the deck's end - turned to

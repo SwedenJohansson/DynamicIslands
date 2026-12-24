@@ -72,11 +72,11 @@ place Note_Sign stairsign at 2.8 -22 ground yaw=180
 place Pillar_01 tombcolumns at 31.5 -8.5 ground sit
 place Pillar_01 tombcolumns at 36.5 -8.5 ground sit
 prop tombcolumns tint.color=#e2d2a8
-place UT_EndRoom_Pot02 - at 32 -20 h=4.05 sit
-place UT_EndRoom_Pot02 - at 38 -21 h=4.05 sit yaw=60
-place UT_MarketBasket01 - at 37.5 -18 h=4.05 sit
-place Loot_ChestLarge tombchest at 35.5 -19.5 h=4.05 sit yaw=0
-place Note_Paper tombtablet at 33 -18.5 h=4.05 sit yaw=30
+place UT_EndRoom_Pot02 - at 32 -20 h=5.2 drop
+place UT_EndRoom_Pot02 - at 38 -21 h=5.2 drop yaw=60
+place UT_MarketBasket01 - at 37.5 -18 h=5.2 drop
+place Loot_ChestLarge tombchest at 35.5 -19.5 h=5.2 drop yaw=0
+place Note_Paper tombtablet at 33 -18.5 h=4.9 drop yaw=30
 place Placeable_Lantern_FireBasket - at 30 -7 ground sit
 place Placeable_Lantern_FireBasket - at 38 -7 ground sit
 place Zone_Sound tombair at 35 -20 h=5

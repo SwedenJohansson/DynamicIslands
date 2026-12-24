@@ -865,7 +865,7 @@ place Shelf_Empty_01 cshelf at 7.2 15 y=37.6 yaw=270
 place Shelf_Empty_01 cshelf at 7.2 17.4 y=37.6 yaw=270
 place Loot_Crate rccel1 at 6.9 22.9 y=37.6 yaw=30
 place Loot_Barrel rbcel at -7 19.4 y=37.6 yaw=0
-place Note_Paper crabbe1 at 0.62 17.95 y=38.42 yaw=15
+place Note_Paper crabbe1 at 0.62 17.95 y=38.54 drop yaw=15
 place Table_Dining_01 fsA at 4.8 16.4 y=41.3 yaw=0
 place Dinnerchair_01 fsA at 4.8 15.15 y=41.3 yaw=180
 place Dinnerchair_01 fsA at 4.8 17.65 y=41.3 yaw=0
@@ -891,12 +891,12 @@ place "VG_DecorationPrefabBase_Stove Variant" stove at 2.5 18.3 y=41.3 yaw=0
 place Loot_Crate rckit at 7.2 18.2 y=41.3 yaw=10
 place Table_Coffee_01 desk at 7.2 22.8 y=41.3 yaw=90
 place RT_CommRadio hradio at 7.2 23.1 y=41.92 yaw=270
-place Note_Paper agnes at 1.95 20.4 y=42.3 yaw=0
 call lg_box x=1.95 y=42.25 z=20.35 w=0.5 h=0.1 d=0.9 al=bench
 call lg_box x=1.8 y=41.75 z=20.35 w=0.1 h=0.9 d=0.1 al=bench
-place Note_Paper crabbe2 at 2.4 14 y=42.3 yaw=180
+place Note_Paper agnes at 1.95 20.4 y=42.42 drop yaw=0
 call lg_box x=2.4 y=42.26 z=13.975 w=1 h=0.08 d=0.65 al=bench
 call lg_box x=2.4 y=41.76 z=13.8 w=0.2 h=0.92 d=0.2 al=bench
+place Note_Paper crabbe2 at 2.4 14 y=42.42 drop yaw=180
 place Story_Light lm_hall at 0 16.5 y=44.2 yaw=0
 call lg_box x=0 y=44.8 z=16.5 w=0.28 h=0.2 d=0.28 al=lampg
 call lg_box x=0 y=44.95 z=16.5 w=0.04 h=0.1 d=0.04 al=iron
@@ -1010,7 +1010,7 @@ place BedSmall wbed at 6.6 15.4 y=45.2 yaw=180
 place Drawer_01 wdraw at 7.85 19.6 y=45.2 yaw=90
 place Placeable_ScrapMechanic wduck at 7.6 19.6 y=46.08 yaw=250
 place Loot_ChestSmall hatbox at 2.4 14.4 y=45.2 yaw=160 sit
-place Note_Paper quill1 at 7.45 18.8 y=45.22 yaw=200
+place Note_Paper quill1 at 7.45 18.8 y=45.34 drop yaw=200
 place Placeable_TrophyBoard_Medium wboard at 4.6 24.15 y=46.9 yaw=180
 place Story_Light lm_uparl at -4.8 17 y=48 yaw=0
 call lg_box x=-4.8 y=48.6 z=17 w=0.28 h=0.2 d=0.28 al=lampg
@@ -1334,9 +1334,9 @@ push at 0 0 h=0
 place Story_Light lm_cel2 at -5 20.6 y=36.85 yaw=0
 place Story_Light lm_cel2 at 5 20.6 y=36.85 yaw=0
 prop lm_cel2 light.bare=1
-place Note_Paper crabbe3 at 5.6 23.6 y=34.7 yaw=170
 call lg_box x=5.6 y=34.65 z=23.7 w=1 h=0.1 d=0.8 al=bench
 call lg_box x=5.6 y=34.25 z=23.7 w=0.2 h=0.7 d=0.2 al=bench
+place Note_Paper crabbe3 at 5.6 23.6 y=34.82 drop yaw=170
 place Loot_Crate rccel2 at -7.1 23.2 y=33.9 yaw=80
 call lg_box x=1.2 y=35.325 z=24.17 w=0.32 h=1.05 d=0.06 al=iron
 call lg_box x=1.2 y=35 z=24.06 w=0.18 h=0.2 d=0.16 al=bolt0
@@ -1458,7 +1458,7 @@ call lg_box x=7.855 y=31.2 z=18.6 w=0.03 h=0.1 d=0.6 al=rubbed
 prop rubbed obj.name=rubbed mark
 prop rubbed col.mode=none
 place Loot_Chest cel3box at -5.4 22.6 y=30.2 yaw=150 sit
-place Note_Paper crabbe4 at -5.2 20.6 y=30.22 yaw=30
+place Note_Paper crabbe4 at -5.2 20.6 y=30.34 drop yaw=30
 place Zone_Trigger zmove1 at -7.2 25.4 y=38.5 yaw=0
 prop zmove1 obj.name=zmove1
 prop zmove1 zone.id=move1
@@ -1557,7 +1557,7 @@ call lg_box x=31.8 y=11.3 z=-58.5 w=0.12 h=3 d=0.12 al=woodd
 call lg_box x=31.8 y=11.05 z=-55.5 w=0.12 h=2.5 d=0.12 al=woodd
 call lg_box x=30 y=12.62 z=-57 w=4.4 h=0.06 d=3.7 al=canvas tilt=9.4
 place Table_Coffee_01 ctable at 30 -57.6 y=10 yaw=0
-place Note_Paper crabbe5 at 29.6 -57.6 y=10.63 yaw=170
+place Note_Paper crabbe5 at 29.6 -57.6 y=10.75 drop yaw=170
 place Placeable_Chair_Stool_Small cstool at 30.2 -56.2 y=10 yaw=0
 place Loot_Crate rcamp at 31.5 -57.9 y=10 yaw=20
 place Story_Light lm_camp at 30 -57 ground yaw=0
@@ -1571,7 +1571,7 @@ call lg_box x=-31.3 y=11.2 z=-58 w=0.2 h=2.8 d=0.2 al=frame
 call lg_box x=-28.7 y=11.2 z=-58 w=0.2 h=2.8 d=0.2 al=frame
 call lg_box x=-30 y=12.75 z=-57.7 w=3.4 h=0.1 d=2 al=roof tilt=-12
 call lg_box x=-30 y=10.4 z=-57.8 w=1.2 h=1.2 d=0.6 al=bstone2
-place Note_Paper visitors at -30 -57.8 y=11.02 yaw=180
+place Note_Paper visitors at -30 -57.8 y=11.14 drop yaw=180
 place Story_Light lm_camp_b at -30 -57.4 y=12.3 yaw=0
 prop lm_camp_b light.bare=1
 pop
@@ -1671,7 +1671,7 @@ call lg_disc x=30 y=19.56 z=-24 d=0.95 t=0.12 al=pbox2 tilt=0 yaw=0
 call lg_box x=30 y=18.75 z=-24 w=0.5 h=1.3 d=0.5 al=pbox
 call lg_box x=30 y=19.23 z=-24.395 w=0.4 h=0.06 d=0.07 al=iron
 place Loot_ChestSmall letters at 31.1 -24.2 y=18 yaw=200 sit
-place Note_Paper birthday at 30 -24 y=19.64 yaw=190
+place Note_Paper birthday at 30 -24 y=19.622 yaw=190 sit
 place Story_Light lm_camp at 30.4 -24.8 ground yaw=0
 call lg_box x=-34.694 y=18.569 z=-23.546 w=0.7 h=1.839 d=0.434 al=obsid2 yaw=90.139 tilt=1.696 roll=4.226
 call lg_box x=-33.891 y=18.698 z=-24.244 w=0.7 h=2.097 d=0.434 al=obsid yaw=102.284 tilt=10.509 roll=0.263
@@ -2066,7 +2066,7 @@ call lg_box x=-42.3 y=2.84 z=-89.4 w=0.1 h=0.78 d=0.1 al=bench
 call lg_box x=-40.5 y=2.84 z=-90.6 w=0.1 h=0.78 d=0.1 al=bench
 call lg_box x=-40.5 y=2.84 z=-89.4 w=0.1 h=0.78 d=0.1 al=bench
 place Loot_ChestSmall parcel at -41.5 -89.75 y=3.31 yaw=90 sit
-place Note_Paper label at -40.7 -89.65 y=3.33 yaw=90
+place Note_Paper label at -40.7 -89.65 y=3.45 drop yaw=90
 call lg_disc x=-41 y=3.325 z=-90.42 d=0.2 t=0.03 al=pc11 tilt=0 yaw=0
 call lg_disc x=-41 y=3.355 z=-90.42 d=0.15 t=0.03 al=pc11 tilt=0 yaw=0
 call lg_disc x=-41 y=3.47 z=-90.42 d=0.07 t=0.2 al=pc11 tilt=0 yaw=0
@@ -2166,10 +2166,10 @@ prop wdk on.use=sound||event:/raft/door/door_squeal\nmessage||You go in on the h
 pop
 # --- a yellow coat at the edge of the plateau, until you come closer -------------------------------------------------------
 push at 0 0 h=0
-call lg_box x=-5 y=30.85 z=-12.2 w=0.56 h=1 d=0.34 al=glim0
-call lg_box x=-5 y=31.55 z=-12.2 w=0.34 h=0.4 d=0.32 al=glim0
-call lg_box x=-5.125 y=30.175 z=-12.2 w=0.15 h=0.35 d=0.2 al=glim0l
-call lg_box x=-4.875 y=30.175 z=-12.2 w=0.15 h=0.35 d=0.2 al=glim0l
+call lg_box x=-5 y=30.57 z=-12.2 w=0.56 h=1 d=0.34 al=glim0
+call lg_box x=-5 y=31.27 z=-12.2 w=0.34 h=0.4 d=0.32 al=glim0
+call lg_box x=-5.125 y=29.895 z=-12.2 w=0.15 h=0.35 d=0.2 al=glim0l
+call lg_box x=-4.875 y=29.895 z=-12.2 w=0.15 h=0.35 d=0.2 al=glim0l
 prop glim0 obj.name=somebody in yellow 1
 prop glim0 col.mode=none
 prop glim0l obj.name=somebody in yellow 1
@@ -2267,7 +2267,7 @@ loot kilnbox TitaniumIngot*4;Battery_Advanced*1;HealingSalve_Good*2;Arrow_Metal*
 prop kilnbox note.title=What the Kiln Kept
 prop kilnbox loot.refill=0
 push at 0 0 h=0
-place Note_Paper kilnpaper at -4.6 80.2 y=2.65 yaw=200
+place Note_Paper kilnpaper at -4.6 80.2 y=2.77 drop yaw=200
 pop
 note kilnsign The Kiln - NOT ON YOUR OWN | Something big sleeps in the hot rock behind this hole. It came out once, in the dry year, and it took the boathouse door off with its head.\n\nThere is a chest in there. Agnes says it is worth more than the island.\n\nAgnes also says: NEVER GO IN ALONE. Two of you, full bellies, the best spears you own, and the way out behind you.
 note kilnpaper Two Went In | Tomas held the light and I held the spear. She sleeps on the warm side of the hall and she wakes the moment you come in. When she is hurt she squeals, and three more come out of the walls, and she gets QUICK.\n\nWe got the chest open and we got out, both of us, just. We left most of it.\n\nWhatever you take, take it together. - Agnes
@@ -2351,7 +2351,7 @@ prop hradio if.use=
 prop hradio else.use=message||You turn the dial. Nothing but crackle and a long wet hiss. Somewhere between two stations a man is humming, very low, and it is not the one you want. The card on the desk says where the right one is.
 prop hradio on.use=signal||radio\nsound||event:/raft/radio/cassette/cassette03\nmessage||The needle settles, and the crackle falls away. Somebody answers, quite close: "Is that the one on the stairs or the one in the cellar?" Then they hang up.
 push at 0 0 h=0
-place Note_Paper radiocard at 7.2 22.25 y=41.91 yaw=90
+place Note_Paper radiocard at 7.2 22.25 y=42.03 drop yaw=90
 place RT_PowerBox hatpad at 3.6 13.78 y=46.5 yaw=0
 prop hatpad obj.name=hatpad
 prop hatpad beh.use=Set the four numbers
@@ -2638,7 +2638,7 @@ prop wildst tint.amount=0.8
 pop
 # --- notes -----------------------------------------------------------------------------------------------------------------
 push at 0 0 h=0
-place Note_Paper tobias at 1 17.75 y=30.97 yaw=20
+place Note_Paper tobias at 1 17.75 y=31.09 drop yaw=20
 pop
 note landsign House Rules | Two ropes hang from every edge, and one of them is cut.\nThe BIRD over each rope knows which.\nWings up: yes.\nWings down: no.\n\nTake a line tool out of the chest. You will want it later, and you will want it quickly.
 note porchsign Come In | WINGS UP: yes.\nWINGS DOWN: no.\nLINES beside a bird: how many, or which one.\nA RING on the floor: stand in it, and stand STILL.\n\nShe hardly ever says anything. It is not bad manners. Wipe your feet.\nAgnes Fairlie

@@ -1,0 +1,14 @@
+# The Long Game 4, Hush: side quest 4 (For the One Who Counts): the small chest on the pier, clams from the sea floor (CIPlay lg_04_hush_side)
+island Hush
+offset -2.0467 0.4453
+# the chest stands on the pier, where the quest says, and the deck round it is whole
+at 50 -8.4 h=2.6
+walk 50 -8.4 to 52 -8.8 54.6 -8.8 54.6 -7.4 53.4 -7.2
+expect height 1.5
+reach For the One Who Counts
+picture lg04_clambox 49.6 3.6 -9.6 52.4 1.7 -7.2 light
+gather Placeable_GiantClam 2
+at 50.6 -8.4 h=2.6
+hand For the One Who Counts
+wait 2
+expect done quest=4

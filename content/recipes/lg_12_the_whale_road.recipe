@@ -1015,7 +1015,7 @@ call lg_box x=-33.7 y=2.39 z=-88.42 w=0.1 h=0.68 d=0.1 al=woodl
 call lg_box x=-33.7 y=2.39 z=-87.78 w=0.1 h=0.68 d=0.1 al=woodl
 call lg_box x=-32.3 y=2.39 z=-88.42 w=0.1 h=0.68 d=0.1 al=woodl
 call lg_box x=-32.3 y=2.39 z=-87.78 w=0.1 h=0.68 d=0.1 al=woodl
-place Note_Paper wren1 at -33.3 -88.1 y=2.81 yaw=12
+place Note_Paper wren1 at -33.3 -88.1 y=2.93 drop yaw=12
 place Placeable_Lantern_Basic - at -32.5 -88.05 y=2.8 yaw=0
 place Story_Light lm_cabin_b at -33.7 -87 y=4.2 yaw=0
 prop lm_cabin_b light.bare=1
@@ -1313,7 +1313,7 @@ prop mallet obj.name=bone mallet
 prop mallet beh.use=Take the mallet
 prop mallet on.use=hide|bone mallet\nsignal||mallet\nsound||event:/ui/click\nmessage||A mallet made of one ear bone. Heavier than it looks, and it fits a small hand better than yours.
 push at 0 0 h=0
-place Note_Paper wren2 at 62.9 0.45 y=24.52 yaw=70
+place Note_Paper wren2 at 62.47 0.48 y=24.64 drop yaw=120
 place Zone_Trigger zcave at 62 -2.2 y=25.4 yaw=0
 prop zcave obj.name=zcave
 prop zcave zone.id=bonecave
@@ -2252,7 +2252,7 @@ prop pc12 obj.name=little bone whale
 prop pc12 beh.hidden=1
 prop pc12 beh.use=Take it
 prop pc12 on.use=hide|little bone whale\nsignal||gotpiece\ngive||story:lgpiece12*1\nhide|Marit\nshow|Marit at Dusk\nsound||event:/ui/click\nmessage||A whale no longer than a finger, cut from bone. A bird in chalk is drawn on the shell under it, wings UP. Under WATER, in chalk. You do not ask how.
-place Note_Paper slate at -61.5 49.9 y=-9.95 yaw=20
+place Note_Paper slate at -61.5 49.9 y=-9.83 drop yaw=20
 pop
 call airpocketat x=-57.4 z=49.2 h=-8.4 id=whaleair al=zwair bub=bwair r=3 msg="Air, warm, and it smells of fish. It is HER breath. Breathe it."
 push at 0 0 h=0
@@ -2473,29 +2473,38 @@ place Creature_Stingray ray12 at 28 90 h=-6
 place Creature_PufferFish puf12 at 4 132 h=-5
 # --- what the gulls took ---------------------------------------------------------------------------------------------------
 place Placeable_BirdsNest - at -5.4 18 ground yaw=0 sit
-push at 0 0 h=0
-call lg_box x=-5.4 y=8.26 z=18 w=0.28 h=0.08 d=0.1 al=gl0
+push at -5.4 18 ground yaw=0
+call lg_box x=0 y=0.2 z=0 w=0.28 h=0.08 d=0.1 al=gl0
+pop
 prop gl0 obj.name=mouth organ
 prop gl0 beh.use=Take it back for Marit
 prop gl0 col.mode=box
 prop gl0 on.use=hide|mouth organ\ncount|gulls|+1\nsound||event:/ui/click\nmessage||A mouth organ, half under a rib. It has sand in the low notes.
-pop
 place Placeable_BirdsNest - at -61.2 5.5 ground yaw=50 sit
-push at 0 0 h=0
-call lg_disc x=-61.2 y=12.61 z=5.5 d=0.1 t=0.12 al=gl1 tilt=0 yaw=0
+push at -61.2 5.5 ground yaw=0
+call lg_disc x=0 y=0.2 z=0 d=0.1 t=0.12 al=gl1 tilt=0 yaw=0
+pop
 prop gl1 obj.name=brass thimble
 prop gl1 beh.use=Take it back for Marit
 prop gl1 col.mode=box
 prop gl1 on.use=hide|brass thimble\ncount|gulls|+1\nsound||event:/ui/click\nmessage||A brass thimble in a ring of white pebbles. The gull has arranged it very nicely.
-pop
 place Placeable_BirdsNest - at 45.5 -16 ground yaw=100 sit
-push at 0 0 h=0
-call lg_box x=45.415 y=20.26 z=-16 w=0.13 h=0.04 d=0.1 al=gl2
-call lg_box x=45.585 y=20.26 z=-16 w=0.13 h=0.04 d=0.1 al=gl2
+push at 45.5 -16 ground yaw=0
+call lg_disc x=-0.075 y=0.2 z=0 d=0.13 t=0.02 al=gl2 tilt=0 yaw=0
+call lg_disc x=-0.075 y=0.2 z=0 d=0.105 t=0.026 al=gl2g tilt=0 yaw=0
+call lg_box x=-0.131 y=0.2 z=-0.09 w=0.014 h=0.014 d=0.18 al=gl2
+call lg_disc x=0.075 y=0.2 z=0 d=0.13 t=0.02 al=gl2 tilt=0 yaw=0
+call lg_disc x=0.075 y=0.2 z=0 d=0.105 t=0.026 al=gl2g tilt=0 yaw=0
+call lg_box x=0.131 y=0.2 z=-0.09 w=0.014 h=0.014 d=0.18 al=gl2
+call lg_box x=0 y=0.202 z=0 w=0.05 h=0.014 d=0.014 al=gl2
+prop gl2g col.mode=none
+prop gl2g obj.name=reading glasses
+pop
 prop gl2 obj.name=reading glasses
 prop gl2 beh.use=Take it back for Marit
 prop gl2 col.mode=box
 prop gl2 on.use=hide|reading glasses\ncount|gulls|+1\nsound||event:/ui/click\nmessage||Reading glasses, folded. One of the glasses is cracked, and it does not seem to matter to the gull.
+push at 0 0 h=0
 place Loot_ChestSmall gullbowl at -32.6 -88.1 y=2.86 yaw=180
 prop gullbowl obj.name=bowl of small things
 prop gullbowl beh.use=Put her things back
@@ -2506,14 +2515,15 @@ pop
 # --- notes -----------------------------------------------------------------------------------------------------------------
 place Note_Sign gullysign at -19 27.6 ground yaw=120 sit
 push at 0 0 h=0
-place Note_Paper neckpaper at -3 39 y=15.05 yaw=30
 call lg_box x=-3 y=14.97 z=39 w=1 h=0.14 d=0.8 al=woodl
+place Note_Paper neckpaper at -3 39 y=15.17 drop yaw=30
 pop
 place Note_Sign jawsign at -2.2 69.6 ground yaw=170 sit
 place Note_Sign roadsign at -47.4 -76.6 ground yaw=60 sit
 place Note_Sign hipsign at -3.4 -17.6 ground yaw=200 sit
-push at 0 0 h=0
-place Note_Paper headpaper at -3.6 48.8 y=11.06 yaw=80
+push at -2.2 50.2 ground yaw=0
+call lg_box x=0 y=0.05 z=0 w=0.6 h=0.16 d=0.5 al=woodl
+place Note_Paper headpaper at 0 0 y=0.255 drop yaw=170
 pop
 note landsign The Whale Road | Follow the BONES from the beach. They go up the slope, along the ridge, and down the other side, and so does the path.\n\nMarit, in the upturned boat on the beach, gives advice. She would rather give you a fish.\n\nLine tools in the chest, on loan.
 note mboard Marit's Board | FISH WANTED. TWO is enough. I have got one mouth and one pan.\n\nThere is a rod in the tackle box, with bait. Cast it from the beach. Sit down while you do it. It makes no difference to the fish, but it does to you.
@@ -2577,6 +2587,7 @@ call lg_paint al=pc12 c=#f6f1e4
 call lg_paint al=gl0 c=#c9ccd0
 call lg_paint al=gl1 c=#c79a3c
 call lg_paint al=gl2 c=#b8913e
+call lg_paint al=gl2g c=#bfe3ea
 call lg_paint al=bell0 c=#efe6cf
 call lg_paint al=bell1 c=#efe6cf
 call lg_paint al=bell2 c=#efe6cf

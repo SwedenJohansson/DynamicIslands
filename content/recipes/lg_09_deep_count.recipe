@@ -1097,7 +1097,7 @@ place Story_Light lm_rim at -35.6 40 ground yaw=0
 pop
 place Note_Board liftboard at -36.6 25.4 ground yaw=60 sit
 push at 0 0 h=0
-place Note_Paper liftnote at -32.2 31.4 y=26.04 yaw=180
+place Note_Paper liftnote at -32.2 31.4 y=26.16 drop yaw=180
 call lg_box x=1.000 y=20.625 z=33.000 w=0.2 h=12.250 d=0.2 al=iron
 call lg_box x=1.000 y=32.875 z=33.000 w=0.2 h=12.250 d=0.2 al=iron
 call lg_box x=1 y=13.9 z=33 w=0.9 h=1.2 d=0.6 al=hookb
@@ -1167,13 +1167,14 @@ prop lm_wages light.bare=1
 call lg_box x=-44.35 y=18.925 z=39.65 w=3.9 h=0.15 d=0.9 al=desk
 call lg_box x=-46.1 y=18.375 z=39.65 w=0.2 h=0.95 d=0.7 al=desk
 call lg_box x=-42.6 y=18.375 z=39.65 w=0.2 h=0.95 d=0.7 al=desk
-place Note_Paper wagesbook at -44.4 39.85 y=19.02 yaw=180
+place Note_Paper wagesbook at -44.4 39.85 y=19.14 drop yaw=180
 call lg_box x=-44.35 y=19.06 z=39.28 w=3.7 h=0.12 d=0.16 al=desk
 call lg_disc x=-42.85 y=19.3 z=39.42 d=0.34 t=0.05 al=pl1 tilt=80 yaw=0
 pop
 push at -42.85 39.47 h=19.3 yaw=180
-call lg_ch_1 x=-0.075 y=0 z=0 c=0.05 d=0.03 al=pl1
+call lg_ch_1 x=-0.075 y=0 z=0 c=0.05 d=0.03 al=pld1
 pop
+prop pld1 col.mode=none
 prop pl1 obj.name=plate 1
 prop pl1 beh.use=Take number plate 1
 prop pl1 on.use=sound||event:/ui/click\ncount|hand|=1\nmessage||You have number 1 in your hand. It is cold, and somebody has polished it.
@@ -1181,8 +1182,9 @@ push at 0 0 h=0
 call lg_disc x=-43.27 y=19.3 z=39.42 d=0.34 t=0.05 al=pl2 tilt=80 yaw=0
 pop
 push at -43.27 39.47 h=19.3 yaw=180
-call lg_ch_2 x=-0.075 y=0 z=0 c=0.05 d=0.03 al=pl2
+call lg_ch_2 x=-0.075 y=0 z=0 c=0.05 d=0.03 al=pld2
 pop
+prop pld2 col.mode=none
 prop pl2 obj.name=plate 2
 prop pl2 beh.use=Take number plate 2
 prop pl2 on.use=sound||event:/ui/click\ncount|hand|=2\nmessage||You have number 2 in your hand. It is cold, and somebody has polished it.
@@ -1190,8 +1192,9 @@ push at 0 0 h=0
 call lg_disc x=-43.69 y=19.3 z=39.42 d=0.34 t=0.05 al=pl3 tilt=80 yaw=0
 pop
 push at -43.69 39.47 h=19.3 yaw=180
-call lg_ch_3 x=-0.075 y=0 z=0 c=0.05 d=0.03 al=pl3
+call lg_ch_3 x=-0.075 y=0 z=0 c=0.05 d=0.03 al=pld3
 pop
+prop pld3 col.mode=none
 prop pl3 obj.name=plate 3
 prop pl3 beh.use=Take number plate 3
 prop pl3 on.use=sound||event:/ui/click\ncount|hand|=3\nmessage||You have number 3 in your hand. It is cold, and somebody has polished it.
@@ -1199,8 +1202,9 @@ push at 0 0 h=0
 call lg_disc x=-44.11 y=19.3 z=39.42 d=0.34 t=0.05 al=pl4 tilt=80 yaw=0
 pop
 push at -44.11 39.47 h=19.3 yaw=180
-call lg_ch_4 x=-0.075 y=0 z=0 c=0.05 d=0.03 al=pl4
+call lg_ch_4 x=-0.075 y=0 z=0 c=0.05 d=0.03 al=pld4
 pop
+prop pld4 col.mode=none
 prop pl4 obj.name=plate 4
 prop pl4 beh.use=Take number plate 4
 prop pl4 on.use=sound||event:/ui/click\ncount|hand|=4\nmessage||You have number 4 in your hand. It is cold, and somebody has polished it.
@@ -1208,8 +1212,9 @@ push at 0 0 h=0
 call lg_disc x=-44.53 y=19.3 z=39.42 d=0.34 t=0.05 al=pl5 tilt=80 yaw=0
 pop
 push at -44.53 39.47 h=19.3 yaw=180
-call lg_ch_5 x=-0.075 y=0 z=0 c=0.05 d=0.03 al=pl5
+call lg_ch_5 x=-0.075 y=0 z=0 c=0.05 d=0.03 al=pld5
 pop
+prop pld5 col.mode=none
 prop pl5 obj.name=plate 5
 prop pl5 beh.use=Take number plate 5
 prop pl5 on.use=sound||event:/ui/click\ncount|hand|=5\nmessage||You have number 5 in your hand. It is cold, and somebody has polished it.
@@ -1217,8 +1222,9 @@ push at 0 0 h=0
 call lg_disc x=-44.95 y=19.3 z=39.42 d=0.34 t=0.05 al=pl6 tilt=80 yaw=0
 pop
 push at -44.95 39.47 h=19.3 yaw=180
-call lg_ch_6 x=-0.075 y=0 z=0 c=0.05 d=0.03 al=pl6
+call lg_ch_6 x=-0.075 y=0 z=0 c=0.05 d=0.03 al=pld6
 pop
+prop pld6 col.mode=none
 prop pl6 obj.name=plate 6
 prop pl6 beh.use=Take number plate 6
 prop pl6 on.use=sound||event:/ui/click\ncount|hand|=6\nmessage||You have number 6 in your hand. It is cold, and somebody has polished it.
@@ -1226,8 +1232,9 @@ push at 0 0 h=0
 call lg_disc x=-45.37 y=19.3 z=39.42 d=0.34 t=0.05 al=pl7 tilt=80 yaw=0
 pop
 push at -45.37 39.47 h=19.3 yaw=180
-call lg_ch_7 x=-0.075 y=0 z=0 c=0.05 d=0.03 al=pl7
+call lg_ch_7 x=-0.075 y=0 z=0 c=0.05 d=0.03 al=pld7
 pop
+prop pld7 col.mode=none
 prop pl7 obj.name=plate 7
 prop pl7 beh.use=Take number plate 7
 prop pl7 on.use=sound||event:/ui/click\ncount|hand|=7\nmessage||You have number 7 in your hand. It is cold, and somebody has polished it.
@@ -1235,15 +1242,16 @@ push at 0 0 h=0
 call lg_disc x=-45.79 y=19.3 z=39.42 d=0.34 t=0.05 al=pl8 tilt=80 yaw=0
 pop
 push at -45.79 39.47 h=19.3 yaw=180
-call lg_ch_8 x=-0.075 y=0 z=0 c=0.05 d=0.03 al=pl8
+call lg_ch_8 x=-0.075 y=0 z=0 c=0.05 d=0.03 al=pld8
 pop
+prop pld8 col.mode=none
 prop pl8 obj.name=plate 8
 prop pl8 beh.use=Take number plate 8
 prop pl8 on.use=sound||event:/ui/click\ncount|hand|=8\nmessage||You have number 8 in your hand. It is cold, and somebody has polished it.
 push at 0 0 h=0
 call lg_box x=-44.2 y=19.65 z=45.425 w=5.6 h=2.1 d=0.15 al=rackb
 call lg_box x=-41.15 y=18.4 z=44 w=0.5 h=1 d=0.8 al=desk
-place Note_Paper passlist at -41.15 44 y=18.92 yaw=120
+place Note_Paper passlist at -41.15 44 y=19.04 drop yaw=120
 call lg_box x=-46.3 y=19.65 z=45.25 w=0.1 h=1.1 d=0.1 al=woodt
 call lg_box x=-46.3 y=20.2 z=45.24 w=.75 h=.1 d=.1 al=irond
 call lg_disc x=-46.3 y=19 z=45.28 d=0.12 t=0.14 al=hook1 tilt=90 yaw=0
@@ -1251,7 +1259,7 @@ call lg_box x=-46.3 y=18.81 z=45.31 w=0.4 h=0.18 d=0.06 al=hook1
 call lg_disc x=-46.3 y=18.98 z=45.2 d=0.34 t=0.05 al=hung1 tilt=90 yaw=0
 pop
 push at -46.3 45.16 h=18.98 yaw=0
-call lg_ch_1 x=-0.075 y=0 z=0 c=0.05 d=0.03 al=hung1
+call lg_ch_1 x=-0.075 y=0 z=0 c=0.05 d=0.03 al=hungd1
 pop
 prop hook1 obj.name=hook1
 prop hook1 beh.use=Hang your number plate under the pick-axe
@@ -1260,6 +1268,9 @@ prop hook1 on.use=count|hand|=0\nhide|hook1\nshow|hung1\nsound||event:/exploring
 prop hook1 else.use=count|hand|=0\nmessage||That is not the number that belongs here. Who carried this off the ship? The passenger list lies on the box beside the hooks, and the plates stand on the desk.
 prop hung1 obj.name=hung1
 prop hung1 beh.hidden=1
+prop hungd1 obj.name=hung1
+prop hungd1 beh.hidden=1
+prop hungd1 col.mode=none
 push at 0 0 h=0
 call lg_disc x=-44.95 y=19.75 z=45.1 d=0.5 t=0.34 al=irond tilt=0 yaw=0
 call lg_box x=-44.95 y=19.905 z=45.1 w=0.8 h=0.05 d=0.1 al=irond
@@ -1268,7 +1279,7 @@ call lg_box x=-44.95 y=18.81 z=45.31 w=0.4 h=0.18 d=0.06 al=hook2
 call lg_disc x=-44.95 y=18.98 z=45.2 d=0.34 t=0.05 al=hung2 tilt=90 yaw=0
 pop
 push at -44.95 45.16 h=18.98 yaw=0
-call lg_ch_3 x=-0.075 y=0 z=0 c=0.05 d=0.03 al=hung2
+call lg_ch_3 x=-0.075 y=0 z=0 c=0.05 d=0.03 al=hungd2
 pop
 prop hook2 obj.name=hook2
 prop hook2 beh.use=Hang your number plate under the cooking pot
@@ -1277,6 +1288,9 @@ prop hook2 on.use=count|hand|=0\nhide|hook2\nshow|hung2\nsound||event:/exploring
 prop hook2 else.use=count|hand|=0\nmessage||That is not the number that belongs here. Who carried this off the ship? The passenger list lies on the box beside the hooks, and the plates stand on the desk.
 prop hung2 obj.name=hung2
 prop hung2 beh.hidden=1
+prop hungd2 obj.name=hung2
+prop hungd2 beh.hidden=1
+prop hungd2 col.mode=none
 push at 0 0 h=0
 call lg_disc x=-43.6 y=19.45 z=45.1 d=0.34 t=0.3 al=clayp tilt=0 yaw=0
 call lg_box x=-43.6 y=19.9 z=45.1 w=0.04 h=0.6 d=0.04 al=leafg
@@ -1288,7 +1302,7 @@ call lg_box x=-43.6 y=18.81 z=45.31 w=0.4 h=0.18 d=0.06 al=hook3
 call lg_disc x=-43.6 y=18.98 z=45.2 d=0.34 t=0.05 al=hung3 tilt=90 yaw=0
 pop
 push at -43.6 45.16 h=18.98 yaw=0
-call lg_ch_6 x=-0.075 y=0 z=0 c=0.05 d=0.03 al=hung3
+call lg_ch_6 x=-0.075 y=0 z=0 c=0.05 d=0.03 al=hungd3
 pop
 prop hook3 obj.name=hook3
 prop hook3 beh.use=Hang your number plate under the potted plant
@@ -1297,6 +1311,9 @@ prop hook3 on.use=count|hand|=0\nhide|hook3\nshow|hung3\nsound||event:/exploring
 prop hook3 else.use=count|hand|=0\nmessage||That is not the number that belongs here. Who carried this off the ship? The passenger list lies on the box beside the hooks, and the plates stand on the desk.
 prop hung3 obj.name=hung3
 prop hung3 beh.hidden=1
+prop hungd3 obj.name=hung3
+prop hungd3 beh.hidden=1
+prop hungd3 col.mode=none
 push at 0 0 h=0
 call lg_box x=-42.41 y=19.77 z=45.2 w=.24 h=.38 d=.015 al=cardw roll=18
 call lg_box x=-42.25 y=19.8 z=45.18 w=.24 h=.38 d=.015 al=cardw roll=0
@@ -1307,7 +1324,7 @@ call lg_box x=-42.25 y=18.81 z=45.31 w=0.4 h=0.18 d=0.06 al=hook4
 call lg_disc x=-42.25 y=18.98 z=45.2 d=0.34 t=0.05 al=hung4 tilt=90 yaw=0
 pop
 push at -42.25 45.16 h=18.98 yaw=0
-call lg_ch_8 x=-0.075 y=0 z=0 c=0.05 d=0.03 al=hung4
+call lg_ch_8 x=-0.075 y=0 z=0 c=0.05 d=0.03 al=hungd4
 pop
 prop hook4 obj.name=hook4
 prop hook4 beh.use=Hang your number plate under the three cards
@@ -1316,7 +1333,10 @@ prop hook4 on.use=count|hand|=0\nhide|hook4\nshow|hung4\nsound||event:/exploring
 prop hook4 else.use=count|hand|=0\nmessage||That is not the number that belongs here. Who carried this off the ship? The passenger list lies on the box beside the hooks, and the plates stand on the desk.
 prop hung4 obj.name=hung4
 prop hung4 beh.hidden=1
-push at -44.2 45.3 h=20.95 yaw=0
+prop hungd4 obj.name=hung4
+prop hungd4 beh.hidden=1
+prop hungd4 col.mode=none
+push at -44.2 45.3 h=20.36 yaw=0
 call lg_ch_L x=-1.799 y=0 z=0 c=0.055 d=0.06 al=chalk
 call lg_ch_O x=-1.535 y=0 z=0 c=0.055 d=0.06 al=chalk
 call lg_ch_S x=-1.271 y=0 z=0 c=0.055 d=0.06 al=chalk
@@ -1384,7 +1404,7 @@ pop
 place Loot_Crate rceast at 20.6 12.8 ground yaw=10 sit
 place VP_Wagon01 - at 28.5 15.5 ground yaw=30 sit
 push at 0 0 h=0
-place Note_Paper loopnote at 32.6 20.2 y=10.06 yaw=250
+place Note_Paper loopnote at 32.6 20.2 y=10.18 drop yaw=250
 pop
 place Loot_Chest lendbox2 at 21 27.4 ground yaw=150 sit
 push at 0 0 h=0
@@ -1929,7 +1949,7 @@ prop glowroom on.look=show|worms1\nlight|group:worms1|on\nshow|worms2\nlight|gro
 place Note_Paper glownote at 32.8 25.8 ground yaw=300 sit
 push at 0 0 h=0
 place Loot_Chest headbox at 58.2 36.4 y=10.14 yaw=200
-place Note_Paper minernote at 60.6 33.4 y=10.16 yaw=100
+place Note_Paper minernote at 60.6 33.4 y=10.28 drop yaw=100
 pop
 place Creature_Roach roach1 at 69 27.6 h=10.4
 place Creature_Roach roach2 at 70.6 41.2 h=10.4
@@ -2020,7 +2040,7 @@ pop
 place Loot_Crate rcwag at 31.5 46 ground yaw=60 sit
 place Loot_Chest turbbox at 34 39.4 ground yaw=270 sit
 push at 0 0 h=0
-place Note_Paper turbnote at 33.2 37.4 y=10.06 yaw=270
+place Note_Paper turbnote at 33.2 37.4 y=10.18 drop yaw=270
 prop wlevtop obj.name=wlevtop
 prop wlevtop beh.use=Pull the wagon lever
 prop wlevtop on.use=sound||event:/exploring/elevator/elevator_button\nmessage||The wagon goes whether you are in it or not.\nswitch|wagon
@@ -2534,16 +2554,16 @@ push at 0 0 h=0
 place Note_Sign echonote at 3.4 17.2 y=-6.98 yaw=200
 place Loot_Chest grillbox at -5.6 21.2 y=-6.98 yaw=90
 place Placeable_CookingPot - at -6.2 23.6 y=-6.98 yaw=180 sit
-place Note_Paper bisquenote at -4.2 20 y=-6.96 yaw=20
+place Note_Paper bisquenote at -4.2 20 y=-6.84 drop yaw=20
 place Loot_Chest battbox at 5.6 21.4 y=-6.98 yaw=270
-place Note_Paper cabinote at 4.2 23.6 y=-6.96 yaw=200
+place Note_Paper cabinote at 4.2 23.6 y=-6.84 drop yaw=200
 place Shelf_Empty_01 - at 6.3 23.4 y=-6.98 yaw=270
 place Loot_ChestSmall vanebox at -5.6 27.4 y=-6.98 yaw=90
 place Chair_01 - at -4.8 29.6 y=-6.98 yaw=140
-place Note_Paper vanenote at -4.2 26 y=-6.96 yaw=20
+place Note_Paper vanenote at -4.2 26 y=-6.84 drop yaw=20
 place Loot_Crate rcship at 5.4 27.2 y=-6.98 yaw=200
 place TP_Moontown_Barrel01 - at 5.6 29.8 y=-6.98 yaw=0
-place Note_Paper enginote at 4.2 26 y=-6.96 yaw=200
+place Note_Paper enginote at 4.2 26 y=-6.84 drop yaw=200
 place Chair_01 - at -1.9 32.6 y=-6.98 yaw=180
 place Chair_01 - at 1.9 32.6 y=-6.98 yaw=180
 place Chair_01 - at -3.05 32.6 y=-6.98 yaw=180
@@ -2554,7 +2574,7 @@ place Chair_01 - at -5.35 32.6 y=-6.98 yaw=180
 place Chair_01 - at 5.35 32.6 y=-6.98 yaw=180
 place Table - at -4.6 34.4 y=-6.98 yaw=90
 place Loot_Chest anchbox at 5.2 34.4 y=-6.98 yaw=250
-place Note_Paper messnote at -3.2 34.6 y=-6.96 yaw=160
+place Note_Paper messnote at -3.2 34.6 y=-6.84 drop yaw=160
 pop
 # --- the room behind door four ---------------------------------------------------------------------------------------------
 push at 0 0 h=0
@@ -2569,7 +2589,7 @@ prop lm_room light.bare=1
 place Bed_Simple - at -3.6 38.2 y=-6.98 yaw=0
 place Placeable_ToyRobot - at 3 39.2 y=-6.98 yaw=200
 call lg_box x=3.4 y=-6.59 z=39.4 w=2.4 h=0.78 d=0.6 al=desk
-place Note_Paper daynine at 2.9 39.35 y=-6.18 yaw=180
+place Note_Paper daynine at 2.9 39.35 y=-6.06 drop yaw=180
 call lg_box x=-2.2 y=-4.6 z=40.82 w=.05 h=.5 d=.04 al=chalk roll=-4
 call lg_box x=-1.9 y=-4.6 z=40.82 w=.05 h=.5 d=.04 al=chalk roll=3
 call lg_box x=-1.6 y=-4.6 z=40.82 w=.05 h=.5 d=.04 al=chalk roll=-2
@@ -3096,15 +3116,24 @@ call lg_paint al=vred c=#b8322b
 call lg_paint al=vblue c=#2c6fa8
 call lg_paint al=vyel c=#e0ab2c
 call lg_paint al=pl1 c=#c79a36
+call lg_paint al=pld1 c=#2a1c12
 call lg_paint al=pl2 c=#c79a36
+call lg_paint al=pld2 c=#2a1c12
 call lg_paint al=pl3 c=#c79a36
+call lg_paint al=pld3 c=#2a1c12
 call lg_paint al=pl4 c=#c79a36
+call lg_paint al=pld4 c=#2a1c12
 call lg_paint al=pl5 c=#c79a36
+call lg_paint al=pld5 c=#2a1c12
 call lg_paint al=pl6 c=#c79a36
+call lg_paint al=pld6 c=#2a1c12
 call lg_paint al=pl7 c=#c79a36
+call lg_paint al=pld7 c=#2a1c12
 call lg_paint al=pl8 c=#c79a36
+call lg_paint al=pld8 c=#2a1c12
 call lg_paint al=hook1 c=#50555b
 call lg_paint al=hung1 c=#c79a36
+call lg_paint al=hungd1 c=#2a1c12
 call lg_paint al=wdoor1 c=#5c6a66
 call lg_paint al=wdoorr1 c=#8a4a2c
 call lg_paint al=ear1 c=#b8862c
@@ -3112,6 +3141,7 @@ call lg_paint al=wheel1 c=#b8322b
 call lg_paint al=knock1 c=#c8c0a8
 call lg_paint al=hook2 c=#50555b
 call lg_paint al=hung2 c=#c79a36
+call lg_paint al=hungd2 c=#2a1c12
 call lg_paint al=wdoor2 c=#5c6a66
 call lg_paint al=wdoorr2 c=#8a4a2c
 call lg_paint al=ear2 c=#b8862c
@@ -3119,6 +3149,7 @@ call lg_paint al=wheel2 c=#b8322b
 call lg_paint al=knock2 c=#c8c0a8
 call lg_paint al=hook3 c=#50555b
 call lg_paint al=hung3 c=#c79a36
+call lg_paint al=hungd3 c=#2a1c12
 call lg_paint al=wdoor3 c=#5c6a66
 call lg_paint al=wdoorr3 c=#8a4a2c
 call lg_paint al=ear3 c=#b8862c
@@ -3126,6 +3157,7 @@ call lg_paint al=wheel3 c=#b8322b
 call lg_paint al=knock3 c=#c8c0a8
 call lg_paint al=hook4 c=#50555b
 call lg_paint al=hung4 c=#c79a36
+call lg_paint al=hungd4 c=#2a1c12
 call lg_paint al=wdoor4 c=#5c6a66
 call lg_paint al=wdoorr4 c=#8a4a2c
 call lg_paint al=ear4 c=#b8862c

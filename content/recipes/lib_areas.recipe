@@ -46,7 +46,8 @@ scatter CaravanIsland_YellowGrass 10 at $x $z r=$r seed={$seed+2} free=1
 scatter CaravanIsland_BrownGrass 10 at $x $z r=$r seed={$seed+3} free=1
 scatter DesertFern_02 4 at $x $z r=$r seed={$seed+4} free=1
 scatter CaravanIsland_SmallRock_1 6 at $x $z r=$r seed={$seed+5} free=2
-scatter BigSharpRock_5 2 at $x $z r=$r seed={$seed+6} free=3
+# (y=1: 2.4 m of its foot in the ground, as Raft sinks it - set on its lowest point it balanced on a tip, 12-24)
+scatter BigSharpRock_5 2 at $x $z r=$r seed={$seed+6} free=3 y=1
 end
 macro ar_plants_snowy x=0 z=0 r=20 seed=1
 scatter TP_PineTreeSnowy 2 at $x $z r=$r seed=$seed free=4
@@ -66,7 +67,7 @@ clear at $x $z r=19
 clear from {$x-$cs} {$z+20*$cs} to {$x-$cs} {$z+26*$cs} r=4
 place BalboaCave_Bear $al at $x $z h={$h+0.9+4.05*$s} yaw=$yaw scale=$s
 place Loot_ChestSmall $chest at {$x-2.5*$cs} {$z+5*$cs} h={$h+$cy} $cm yaw={60+$yaw}
-place Placeable_Lantern_Metal - at {$x+2.6*$cs} {$z+4*$cs} h={$h+0.45} sit
+place Placeable_Lantern_Metal - at {$x+2.6*$cs} {$z+4*$cs} h={$h+1.6} drop
 end
 #
 # ar_ruin: a roofless stone house w x d blocks (1.5 m) on a pad h m over the sea at x z, turned yaw: its door in the

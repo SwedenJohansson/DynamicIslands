@@ -53,7 +53,7 @@ place Airplane standplane at -20 -6 h=8.9 sit rot=0,0,0 yaw=90
 # (the crashed one belly-down on the flat shelf past the strip's end, its floats sunk 0.55 m in the turf)
 place Airplane crashplane at 35.5 2 h=1.95 sit rot=0,0,0 yaw=165
 place WingBroken - at 30 3 drop rot=0,20,170
-place PropellerBlade - at 26 -1.5 drop rot=0,30,90
+place PropellerBlade - at 25 4.5 drop rot=0,30,90
 # (SKYREACH 12-09: both lay 3 m down the strip's east end, on its slope over the drop where nobody could stand by them;
 # now by the strip's east end on its south side, where the ground is gentle, off the plane's path down the middle)
 place Loot_ChestSmall pilotchest at 24.5 -10 ground sit yaw=250
@@ -69,8 +69,8 @@ place Loot_Barrel fuelbarrel at -16 22.5 ground
 place Placeable_Lantern_Metal - at -18 23 ground sit
 
 # ===== The cave: the pilots' stores, nests by its mouth ================================================================
-place Loot_Chest storeschest at 7.5 11 h=9.45 sit yaw=60
-place Placeable_Lantern_Metal - at 12.6 12 h=9.45 sit
+place Loot_Chest storeschest at 7.5 11 h=10.6 drop yaw=60
+place Placeable_Lantern_Metal - at 12.6 12 h=10.6 drop
 place Bird_Nest - at -4 30 ground sit
 place Bird_Nest - at 28 14 ground sit yaw=120
 

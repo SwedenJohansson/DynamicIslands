@@ -142,7 +142,7 @@ prop treasure9725 treasure.loot=Scrap*4;Bolt*3;Hinge*1
 # --- The west cave: a secret ------------------------------------------------------------------------------------------
 call hw_zone x=-65 z=35 al=westcavez id=westcave r=4 msg="A cave in the rock. The iron in its walls rings faintly when you touch it."
 # (REACH 10-28: by the lantern no spot could reach the note (no clear line) - now on the floor beside the survey cache)
-place Note_Paper cavenote at -66.3 36.5 h=6.45 drop yaw=0
+place Note_Paper cavenote at -66.3 36.5 h=7.3 drop yaw=0
 loot westchest MetalIngot*2;TitaniumOre*1;Rope*2
 prop westchest loot.refill=0
 note westchest Survey cache | The surveyors' cache: iron ingots and a lump of titanium ore cut from the cave wall.

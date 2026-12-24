@@ -58,7 +58,7 @@ namespace DynamicIslands.Editor
 				if (free > 0f && there.Any(p => (p - flat).sqrMagnitude < free * free)) continue;
 				GameObject go = PlaceableCatalog.Spawn(name, rootObject.transform);
 				if (go == null) break;
-				go.transform.rotation = Quaternion.Euler(0f, (float)(rnd.NextDouble() * 360.0), 0f) * PlacementOptions.Straight(go.transform.rotation, true);
+				go.transform.rotation = Quaternion.Euler(0f, (float)(rnd.NextDouble() * 360.0), 0f) * PlacementOptions.PlacedTurn(name, go.transform.rotation, true);
 				go.transform.position = ground;
 				float y = Mathf.Min(ground.y, PlacementOptions.LowestGroundUnder(go));
 				go.transform.position = new Vector3(ground.x, y + PlacementOptions.PivotAboveBottom(go), ground.z);

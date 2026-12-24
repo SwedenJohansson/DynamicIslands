@@ -175,8 +175,8 @@ scatter Pickup_Landmark_Flower_Black 6 at 56 40 r=8 seed=11290 free=1.5
 place "Box Big" beacon at -2 -53 ground sit yaw=20
 place campfire_1 beaconfire at -0.6 -51.6 ground sit
 call ni8cave x=30 z=-70 h=2 yaw=0 al=bmcavecave
-place Loot_ChestSmall bmcavecavebox at 27.5 -65 h=2.45 sit yaw=20
-place Placeable_Lantern_Metal - at 32.6 -66 h=2.45 sit
+place Loot_ChestSmall bmcavecavebox at 27.5 -65 h=3.6 drop yaw=20
+place Placeable_Lantern_Metal - at 32.6 -66 h=3.6 drop
 note bmcavecavebox Seedkeepers' cellar chest | The Seedkeepers kept their spare masks and a sealed jar of ash here.
 loot bmcavecavebox Rope*2;Leather*2;ExplosiveGoo*1
 prop bmcavecavebox loot.refill=0

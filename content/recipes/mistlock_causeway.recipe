@@ -165,7 +165,7 @@ place Creature_PufferFish tollpuffers at -72 16 h=-9
 prop tollpuffers creature.count=2
 # --- The pilgrims' cave (north-west): a secret --------------------------------------------------------------------------
 call hw_zone x=-40 z=57 al=cavez id=pilgrimcave r=4 msg="A cave where pilgrims slept before the crossing. Bedrolls, cold ashes, and on the wall a scratched line for every one who went over."
-place Note_Paper josefnote at -41.5 56.5 h=2.45 drop yaw=180
+place Note_Paper josefnote at -41.5 56.5 h=3.3 drop yaw=180
 loot pilgrimchest Rope*2;Scrap*2;Battery*1;Cooked_Mackerel*2
 prop pilgrimchest loot.refill=0
 note pilgrimchest Pilgrims' box | What the pilgrims left for the next ones: rope, food, a battery and scrap.

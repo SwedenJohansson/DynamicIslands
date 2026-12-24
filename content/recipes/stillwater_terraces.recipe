@@ -176,7 +176,7 @@ prop seedpuffers creature.count=2
 # --- The ossuary cave (south-west): a secret ----------------------------------------------------------------------------
 call hw_zone x=-45 z=-57 al=cavez id=ossuary r=4 msg="The monks' ossuary cave. Niches cut in the rock, and in every niche a little straw figure where the bones should be."
 # (REACH 10-30: at -43.5 -56.5 it lay in the cave wall - nowhere to read it from; moved in beside the box)
-place Note_Paper ivonote at -45.5 -57.5 h=4.45 drop yaw=0
+place Note_Paper ivonote at -45.5 -57.5 h=5.3 drop yaw=0
 loot ossuarychest Placeable_Candlestick*2;Scrap*2;MetalOre*2;Battery*1
 prop ossuarychest loot.refill=0
 note ossuarychest Ossuary box | Brother Ivo's box: candles, a battery, scrap and ore from the cave's back wall.

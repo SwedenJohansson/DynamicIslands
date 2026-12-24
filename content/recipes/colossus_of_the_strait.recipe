@@ -76,19 +76,19 @@ place Block_Floor_Tier3 heelroof at $fx $fz y=4.05
 next
 next
 for fx 0.75 8.25 1.5
-place Block_Wall_Tier3 heelwalls at $fx 0 y=0.2 sy=1.5
-place Block_Wall_Tier3 heelwalls at $fx 4.5 y=0.2 sy=1.5
+place Block_Wall_Tier3 heelwalls at $fx 0 y=0.05 sy=1.563
+place Block_Wall_Tier3 heelwalls at $fx 4.5 y=0.05 sy=1.563
 next
-place Block_Wall_Tier3 heelwalls at 0 0.75 y=0.2 yaw=90 sy=1.5
-place Block_Wall_Tier3 heelwalls at 0 3.75 y=0.2 yaw=90 sy=1.5
+place Block_Wall_Tier3 heelwalls at 0 0.75 y=0.05 yaw=90 sy=1.563
+place Block_Wall_Tier3 heelwalls at 0 3.75 y=0.05 yaw=90 sy=1.563
 for fz 0.75 3.75 1.5
-place Block_Wall_Tier3 heelwalls at 9 $fz y=0.2 yaw=90 sy=1.5
+place Block_Wall_Tier3 heelwalls at 9 $fz y=0.05 yaw=90 sy=1.563
 next
 for px 0 9 3
-place Block_Pillar_Tier3 heelpillars at $px 0 y=0.2 sy=1.5
-place Block_Pillar_Tier3 heelpillars at $px 4.5 y=0.2 sy=1.5
+place Block_Pillar_Tier3 heelpillars at $px 0 y=0.05 sy=1.563
+place Block_Pillar_Tier3 heelpillars at $px 4.5 y=0.05 sy=1.563
 next
-place Block_Wall_Door_Tier3 heelwalls at 0 2.25 y=0.2 yaw=90 sy=1.5
+place Block_Wall_Door_Tier3 heelwalls at 0 2.25 y=0.05 yaw=90 sy=1.563
 place PlantationDoor heeldoor at 0 2.25 y=1.32 yaw=90
 place Elevator lift at 5.6 2.25 y=0.05 sit yaw=0
 place Placeable_Lantern_Metal - at 1 0.8 y=0.05 sit
@@ -117,16 +117,16 @@ for fx 21.75 23.25 1.5
 place Block_Floor_Tier3 chestroof at $fx 8.25 y=4.05
 next
 for fx 0.75 23.25 1.5
-place Block_Wall_Tier3 chestwalls at $fx 0 y=0.2 sy=1.5
-place Block_Wall_Tier3 chestwalls at $fx 9 y=0.2 sy=1.5
+place Block_Wall_Tier3 chestwalls at $fx 0 y=0.05 sy=1.563
+place Block_Wall_Tier3 chestwalls at $fx 9 y=0.05 sy=1.563
 next
 for fz 0.75 8.25 1.5
-place Block_Wall_Tier3 chestwalls at 0 $fz y=0.2 yaw=90 sy=1.5
-place Block_Wall_Tier3 chestwalls at 24 $fz y=0.2 yaw=90 sy=1.5
+place Block_Wall_Tier3 chestwalls at 0 $fz y=0.05 yaw=90 sy=1.563
+place Block_Wall_Tier3 chestwalls at 24 $fz y=0.05 yaw=90 sy=1.563
 next
 for px 0 24 3
-place Block_Pillar_Tier3 chestpillars at $px 0 y=0.2 sy=1.5
-place Block_Pillar_Tier3 chestpillars at $px 9 y=0.2 sy=1.5
+place Block_Pillar_Tier3 chestpillars at $px 0 y=0.05 sy=1.563
+place Block_Pillar_Tier3 chestpillars at $px 9 y=0.05 sy=1.563
 next
 # stone ribs across the body every 3 m: under the floor (it spans 24 m from leg to leg) and under the roof inside
 for bx 1.5 22.5 3
@@ -198,7 +198,7 @@ call treasure x=66 z=30 r=12 n=1 seed=31032 kind=0
 prop treasure31032 treasure.loot=MetalOre*3;CopperOre*2;Glass*2
 # --- Kett's cave on the west headland's south shore: her letter and her cache (a secret) ------------------------------
 call hw_zone x=-50 z=-55 al=kettcavez id=kettcave r=4 msg="A cave on the shore. A bedroll, a cold lamp, a pencil sketch of the giant pinned to the rock. Kett slept here."
-place Note_Paper kettcave at -51.5 -55.5 h=2.45 drop yaw=180
+place Note_Paper kettcave at -51.5 -55.5 h=3.3 drop yaw=180
 loot kettcavechest Rope*3;Cooked_GenericMeat*3;PlasticBottle_Water*2;Bolt*2
 prop kettcavechest loot.refill=0
 note kettcavechest Kett's cache | Kett's cache in the cave: food, water, rope - left for whoever came after her.

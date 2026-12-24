@@ -133,7 +133,7 @@ place UT_Set_GlassBridge glassbridge at 0 -11 h=4 yaw=90 scale=0.42
 push at 7 -3 h=-7
 for fx 0.75 5.25 1.5
 for fz 0.75 3.75 1.5
-place Block_Floor_Tier3 - at $fx $fz y=0.05
+place Block_Floor_Tier3 - at $fx $fz y=0.2
 next
 next
 place Block_Wall_Tier3 - at 0.75 4.5 y=0.2

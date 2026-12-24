@@ -75,7 +75,7 @@ prop $al loot.refill=0
 end
 #
 # rr_ruin: a roofless stone house w x d blocks on its own pad h m over the sea at x z, turned yaw (ar_ruin of lib_areas,
-# its table standing on the floor); the table top is at local 1.5 1.5 y=1.35 for w=3 d=2
+# its table standing on the floor); the table top is at local 1.5 1.5 y=1.1 for w=3 d=2
 macro rr_ruin x=0 z=0 h=3 yaw=0 w=3 d=2 al=ruin
 brush flatten at {$x} {$z} r={$w*1.5+4} s=20 frames=300 h=$h
 clear at $x $z r={$w*1.5+4}
@@ -98,7 +98,7 @@ place Block_Wall_Tier3 $al at {$w*1.5} 0.75 y=0.05 yaw=90
 place SmallBoulder4 - at {$w*1.5+2.2} {$d*1.5-0.3} ground yaw=30 scale=0.5
 place SmallBoulder4 - at {$w*0.75} {$d*1.5+1.6} ground yaw=80 scale=0.6
 place SmallBoulder4 - at -2.4 0.8 ground yaw=10 scale=0.5
-place Placeable_Table_Basic - at 1.5 1.5 y=0.3 sit yaw=0
+place Placeable_Table_Basic - at 1.5 1.5 y=0.05 sit yaw=0
 pop
 prop $al tint.color=#5b5650
 prop $al tint.amount=0.55

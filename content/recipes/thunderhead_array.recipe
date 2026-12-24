@@ -257,7 +257,8 @@ call kit_st x=35 z=-70 yaw=0 len=26 slope=0 end=room size=0.8 hill=0 dirt=2 mush
 prop tacablecave cave.rock=plain
 prop ta_piece1 on.set=show|ta_setchest\nmessage||All five fulgurites found.
 call rn_hidden x=5 z=26 al=ta_setchest kind=Loot_Chest
-call treasure x=36 z=72 r=5 n=1 seed=26678 kind=0
+place Treasure_Buried treasure26678 at 27 70 ground
+prop treasure26678 treasure.kind=0
 prop treasure26678 treasure.loot=CopperOre*2;MetalOre*2;TradeToken*1
 call ar_plants_hill x=-8 z=46 r=16 seed=26691
 call ar_plants_hill x=30 z=22 r=14 seed=26692

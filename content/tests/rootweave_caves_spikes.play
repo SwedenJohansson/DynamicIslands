@@ -4,12 +4,12 @@ island Rootweave Caves keep
 offset 1.2266 0.3427
 hour 11
 weather Calm
-expect stand 8.55 21.7 h=12.2 below=16
-expect stand 8.35 19.6 h=12.2 below=16
-expect stand 10.63 21.1 h=12.6 below=16
-at 8.55 21.7 h=14
+expect stand 15.55 21.7 h=11.8 below=16
+expect stand 15.35 19.6 h=11.8 below=16
+expect stand 17.63 21.1 h=12.2 below=16
+at 15.55 21.7 h=13.6
 wait 3
-picture rw_spikes 11.2 14.6 24.5 8.6 13 19.5
+picture rw_spikes 18.2 14.2 24.5 15.6 12.6 19.5
 wait 3
-at 10.63 21.1 h=14
+at 17.63 21.1 h=13.6
 wait 2

@@ -72,10 +72,10 @@ call loopsound x=0 z=0 al=rainsound ev=event:/amb/rain_ocean r=50 vol=0.4 h=2
 # --- The radio barge on the main bar: Teo's note, the Fleet's chest ------------------------------------------------------
 place RT_Floor barge at -2 2 ground sit sx=0.6 sz=0.5 yaw=20
 place RT_PlasticBoat - at -7 5 ground yaw=20
-place Placeable_Table_Basic - at -4.5 0.5 ground y=0.3 sit yaw=20
-place RT_PowerBox - at -4.5 0.5 ground y=1.3 scale=0.6 yaw=200
+place Placeable_Table_Basic - at -4.5 0.5 ground y=0.04 sit yaw=20
+place RT_PowerBox - at -4.5 0.5 ground y=1.04 scale=0.6 yaw=200
 place Note_Paper teonote at -3.6 0.2 ground y=1.3 drop yaw=15
-place Loot_Chest fleetchest at -6 -1.5 ground y=0.3 sit yaw=200
+place Loot_Chest fleetchest at -6 -1.5 ground y=0.04 sit yaw=200
 prop barge tint.color=#4a4038
 prop barge tint.amount=0.6
 call tzone x=-4 z=0 al=bargezone id=barge r=5 msg="The Fleet's radio barge, beached. Its set is dead; the masts are not."

@@ -176,8 +176,8 @@ place ReefHuts_Pillar3 - at 57 43 ground sit sy=0.5
 place "Box Big" seedvault at 55 46 ground sit yaw=200
 place Loot_ChestSmall vaultchest at 55 43.6 ground sit yaw=200
 call ni8cave x=70 z=0 h=3.8 yaw=180 al=hhcavecave
-place Loot_ChestSmall hhcavecavebox at 72.5 -5 h=4.25 sit yaw=200
-place Placeable_Lantern_Metal - at 67.4 -4 h=4.25 sit
+place Loot_ChestSmall hhcavecavebox at 72.5 -5 h=5.4 drop yaw=200
+place Placeable_Lantern_Metal - at 67.4 -4 h=5.4 drop
 note hhcavecavebox East cave chest | A dry cave on the shore: the river people's spare paddles and a jar of seeds.
 loot hhcavecavebox Rope*2;Plank*3;Seed_Flower_Yellow*1
 prop hhcavecavebox loot.refill=0

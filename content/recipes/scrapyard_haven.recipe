@@ -210,7 +210,7 @@ call shallows r=130 deep=5 n=3
 # --- DEEP 10-25: the King's back way - a cave in the south hill, his note and his dog's things ------------------------
 call ar_cave x=5 z=-74 h=5 yaw=180 al=kingrock chest=kingcavechest
 call hw_zone x=5 z=-79 al=kingcavez id=kingcave r=4 msg="A cave in the hill, its mouth on the shore. A dog's bowl, a chain on a ring - and boot prints in the sand, going down to the water and not coming back."
-place Note_Paper kingnote at 6.5 -79.5 h=5.45 drop yaw=0
+place Note_Paper kingnote at 6.5 -79.5 h=6.3 drop yaw=0
 loot kingcavechest Rope*2;Scrap*4;Bolt*3;Battery*1
 prop kingcavechest loot.refill=0
 note kingcavechest King's cave box | The King's box at the back of the cave: rope, scrap, bolts and a battery - and a dog's collar, too big for any dog.

@@ -506,4 +506,6 @@ step blueprint|Blueprint_Cropplot_Small_Tier3|1|Take the small crop plot plans f
 quest done=The flare has been fired and the ranger boat answered - a whole summer late. The Ridge Bear is gone; whatever happened to Dana, her camp is quiet now.
 quest reward=Plank*8;Rope*4;Raw_Salmon*3
 
+# (12-24: the generator's bamboo, its ground cut away under it by the den and the shore: it stood in the air)
+clear at 5.9 -66 r=1.2 all only=^Bamboo_1
 save Camp Blackwater

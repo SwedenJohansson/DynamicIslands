@@ -62,7 +62,7 @@ place Zone_Trigger caravanring at 0 0 ground y=1
 
 # ===== On the track: the vans that got as far as the beach ================================================================
 place Van_5 - at 6 -22 ground sit yaw=30
-place Van3 - at -3 -30 ground sit yaw=200 roll=4
+place Van3 - at -3 -30 ground y=-0.1 sit yaw=200 tilt=4 roll=1.5
 place Sign_02 - at 2 -16 ground sit yaw=180
 place RT_PlasticBoat - at 10 -45 ground sit rot=0,0,0 yaw=150 roll=8
 

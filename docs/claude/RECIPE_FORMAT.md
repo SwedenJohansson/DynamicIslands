@@ -208,7 +208,7 @@ plan save
 `place` options (also passed on by `scatter`, `line`): `y=`, `h=`, `ground`, `yaw=`, `tilt=`, `roll=`, `rot=x,y,z` (own
 turn instead of the straightened spawn turn), `keep` (keep the spawned turn), `scale=` (0.05-20), `sx=` `sy=` `sz=`
 (stretch one axis, 0.004-20), `centred` (visible middle at the point), `sit` (bottom at the height, not the pivot),
-`drop` (then set down on whatever is under it).
+`drop` (then set down on whatever is under it: only pieces placed on earlier lines, and only those with a collider - `Carriable_Barrel_Model` and `CaravanWorkbench` have none from above, use `y=<top> sit`). A `Note_Paper` lies flat (its pivot is its underside); on a wall: `rot=270,0,0`.
 
 ## World-plan steps
 

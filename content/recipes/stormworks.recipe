@@ -57,9 +57,9 @@ push at 4.14 -0.09 h=8.05
 call rt_storey f1=none r2=RT_WallWindow1 l2=RT_WallWindow1 a=hall
 place Placeable_CookingStand_Smelter - at -4.5 3 y=0.1 sit
 place Placeable_CookingStand_Smelter - at -1.5 3 y=0.1 sit
-place Loot_Chest hallchest at -1 -2.5 y=0.1 sit yaw=270
+place Loot_Chest hallchest at -1 -2.5 y=0.01 sit yaw=270
 place Note_Sign worksnote1 at -5.85 0 y=1.2 yaw=90
-place Placeable_Lantern_Metal - at -3 0 y=0.1 sit
+place Placeable_Lantern_Metal - at -3 0 y=0.01 sit
 pop
 # (REACH 10-30: the roof stair arrives at r1 - its window wall shut it off; r1 left open)
 push at 4.14 -0.09 h=11.05
@@ -67,9 +67,9 @@ call rt_storey f1=none r1=none r2=RT_WallWindow1 r3=RT_WallWindow1 l1=RT_WallWin
 place RT_Floor hall at 0 4.5 y=3
 call rt_railing y=3 fm=none
 place RT_SatteliteDisc - at -3 0 y=3.1 scale=0.4 yaw=180
-place Loot_Chest weatherchest at -1 3 y=0.1 sit yaw=180
-place Note_Paper worksnote2 at -4 3 y=0.1 drop yaw=30
-place Placeable_Table_Basic - at -4 3 y=0.1 sit
+place Loot_Chest weatherchest at -1 3 y=0.01 sit yaw=180
+place Placeable_Table_Basic - at -4 3 y=0.01 sit
+place Note_Paper worksnote2 at -4 3 y=1.1 drop yaw=30
 pop
 place RT_Stair roofstair at 7.64 -3.09 ground sit yaw=0 sy=0.68
 prop hall tint.color=#4a4440

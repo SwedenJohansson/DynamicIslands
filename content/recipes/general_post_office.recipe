@@ -77,13 +77,13 @@ place Creature_Hyena hyenas at -2.5 -24.5 h=2.6
 # the news kiosk
 push at 8 -28 h=2.5
 call openhall w=2 d=2
-place Loot_Chest kiosk at 1.2 1.6 y=0.15 sit drop yaw=180
+place Loot_Chest kiosk at 1.2 1.6 y=0.25 sit drop yaw=180
 pop
 # the clock tower: three storeys of walls, a hipped roof, clocks on its faces; the crank on a post by its foot
 push at 9 -20 h=2.5
 for fx 0.75 2.25 1.5
 for fz 0.75 2.25 1.5
-place Block_Floor_Tier3 - at $fx $fz y=0.05
+place Block_Floor_Tier3 - at $fx $fz y=0.2
 next
 next
 for ty 0.2 5.04 2.42
@@ -112,7 +112,7 @@ place TP_Selene_DoorCrankWheel clockcrank at 13.5 -21.12 ground y=1.1 rot=0,0,0 
 push at -7.5 -15 h=2.5
 for fx 0.75 14.25 1.5
 for fz 0.75 2.25 1.5
-place Block_Floor_Tier3 - at $fx $fz y=0.05
+place Block_Floor_Tier3 - at $fx $fz y=0.2
 next
 next
 for fx 0 15 1.5
@@ -126,7 +126,7 @@ pop
 push at -7.5 -12 h=2.5
 for fx 0.75 14.25 1.5
 for fz 0.75 8.25 1.5
-place Block_Floor_Tier3 - at $fx $fz y=0.05
+place Block_Floor_Tier3 - at $fx $fz y=0.2
 next
 next
 for fx 0.75 5.25 1.5

@@ -1,0 +1,23 @@
+# The Long Game 9, The Deep Count: side quest 4 (Fire in the Hole): the crane, both fuses, the plunger, the powder store (CIPlay lg_09_deep_count_side)
+island The Deep Count
+offset -0.0121 -0.4796
+# the plunger and the hanging pile do nothing yet
+use plunger
+expect message Click. Nothing
+use blastA
+expect message out of reach
+read Fire in the Hole
+wait 1
+use cranelever
+wait 8
+use blastA
+wait 1
+use blastB
+wait 1
+use plunger
+wait 5
+expect hidden blastA
+expect hidden blastB
+open Harrow's Powder Store
+wait 2
+expect done quest=4

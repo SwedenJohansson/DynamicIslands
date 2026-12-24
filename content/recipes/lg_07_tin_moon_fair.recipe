@@ -1875,7 +1875,7 @@ place TP_Moontown_Barrel02 - at -1.1 2.2 y=0 yaw=20 sit
 place Placeable_CookingPot - at 2.6 1.6 y=0.5 yaw=200 scale=.7
 place Loot_Chest strong at 0.6 2 y=0 yaw=180 sit
 place Crate_Big_01 - at 3.3 0.3 y=0 yaw=30 scale=.8
-place Note_Paper still at 3.3 0.3 y=0.72 yaw=40
+place Note_Paper still at 3.3 0.3 y=0.84 drop yaw=40
 place Story_Light lm_still at -2.6 -1.6 y=0 yaw=0
 place Story_Light lm_still at 3.6 -1.4 y=0 yaw=0
 place Story_Light lm_still at -1.2 -18 y=0 yaw=0
@@ -2065,7 +2065,7 @@ prop cagelou on.defeat=message||Big Laughing Lou stops laughing. In the quiet yo
 loot cagebox TitaniumIngot*3;Bolt*6;Hinge*4;CircuitBoard*2;HealingSalve*3;Arrow_Metal*12
 prop cagebox note.title=The Lean Year Takings
 prop cagebox loot.refill=0
-place Note_Paper cagepaper at -47.4 58.4 y=3.05 yaw=200
+place Note_Paper cagepaper at -47.4 58.4 y=3.17 drop yaw=200
 note cagesign WINTERING CAGE - KEEP OUT | Property of P. & P. Dray.\n\nBIG LAUGHING LOU, the hyena who knows your name, is having her winter rest. She is very old, VERY big and VERY cross. She has friends.\n\nThe takings from the lean year are down there with her, in a tin box. They can stay there.\n\nIf you must: not alone. Two of you, and a long spear each.
 note cagepaper The Last Feed | Pim - I fed her through the bars and the bars aren't there any more. She laughs when she is hurt and then the others come, out of the holes in the back wall. I am NOT going down there again on my own and neither are you. The takings can wait for spring. - Posy
 pop
@@ -2336,14 +2336,14 @@ call lg_box x=-41.85 y=39.75 z=6 w=0.3 h=1.8 d=12 al=twhite
 call lg_box x=-36 y=39.75 z=0.15 w=11.4 h=1.8 d=0.3 al=twhite
 call lg_box x=-36 y=39.75 z=11.85 w=11.4 h=1.8 d=0.3 al=twhite
 push at -29.96 6 y=39.05 yaw=-90
-call lg_ch_M x=-4.575 y=0 z=0 c=0.25 d=0.08 al=tgold
-call lg_ch_O x=-3.375 y=0 z=0 c=0.25 d=0.08 al=tgold
-call lg_ch_O x=-2.175 y=0 z=0 c=0.25 d=0.08 al=tgold
-call lg_ch_N x=-0.975 y=0 z=0 c=0.25 d=0.08 al=tgold
-call lg_ch_S x=0.225 y=0 z=0 c=0.25 d=0.08 al=tgold
-call lg_ch_H x=1.425 y=0 z=0 c=0.25 d=0.08 al=tgold
-call lg_ch_O x=2.625 y=0 z=0 c=0.25 d=0.08 al=tgold
-call lg_ch_T x=3.825 y=0 z=0 c=0.25 d=0.08 al=tgold
+call lg_ch_M x=-4.575 y=0 z=0 c=0.25 d=0.08 al=tname
+call lg_ch_O x=-3.375 y=0 z=0 c=0.25 d=0.08 al=tname
+call lg_ch_O x=-2.175 y=0 z=0 c=0.25 d=0.08 al=tname
+call lg_ch_N x=-0.975 y=0 z=0 c=0.25 d=0.08 al=tname
+call lg_ch_S x=0.225 y=0 z=0 c=0.25 d=0.08 al=tname
+call lg_ch_H x=1.425 y=0 z=0 c=0.25 d=0.08 al=tname
+call lg_ch_O x=2.625 y=0 z=0 c=0.25 d=0.08 al=tname
+call lg_ch_T x=3.825 y=0 z=0 c=0.25 d=0.08 al=tname
 pop
 call lg_box x=-29.95 y=4.625 z=4.925 w=0.14 h=2.95 d=0.15 al=tgold
 call lg_box x=-29.95 y=4.625 z=7.075 w=0.14 h=2.95 d=0.15 al=tgold
@@ -2569,31 +2569,31 @@ prop tcall if.use=state|lift|closed\nstate|lobbyshut|closed
 prop tcall on.use=playsound||event:/exploring/elevator/elevator_button|0.7|once|near\nopen|lobbyshut\nplaysound||event:/exploring/elevator/elevator_door_close|0.7|once|near\nwait|1.5\nopen|lift\nplaysound||event:/exploring/elevator/elevator_running|0.45|loop|island\nmessage||The car hums and starts to climb. Tomorrow Town drops away past the glass.\nwait|18.5\nstopsound||\nplaysound||event:/exploring/elevator/elevator_changefloor|0.8|once|island\nopen|topgate\nplaysound||event:/exploring/elevator/elevator_door_open|0.7|once|island\nmessage||Ding. FLOOR SEVEN: MISSION CONTROL.
 prop tcall else.use=message||It is still coming, or it is up here already: step in and press DOWN.
 place Stairwell_CeilingLamp tclamp0 at -34.5 6.5 y=7.33 yaw=0
-place Story_Light lm_tower at -34.5 6.5 y=5.75 yaw=0
-place Story_Light lm_tower at -40.3 10.3 y=5.85 yaw=0
+place Story_Light lm_tower_b at -34.5 6.5 y=5.75 yaw=0
+place Story_Light lm_tower_b at -40.3 10.3 y=5.85 yaw=0
 place Stairwell_CeilingLamp tclamp1 at -34.5 6.5 y=11.83 yaw=0
-place Story_Light lm_tower at -34.5 6.5 y=10.25 yaw=0
-place Story_Light lm_tower at -40.3 10.3 y=10.35 yaw=0
+place Story_Light lm_tower_b at -34.5 6.5 y=10.25 yaw=0
+place Story_Light lm_tower_b at -40.3 10.3 y=10.35 yaw=0
 place Stairwell_CeilingLamp tclamp2 at -34.5 6.5 y=16.33 yaw=0
-place Story_Light lm_tower at -34.5 6.5 y=14.75 yaw=0
-place Story_Light lm_tower at -40.3 10.3 y=14.85 yaw=0
+place Story_Light lm_tower_b at -34.5 6.5 y=14.75 yaw=0
+place Story_Light lm_tower_b at -40.3 10.3 y=14.85 yaw=0
 place Stairwell_CeilingLamp tclamp3 at -34.5 6.5 y=20.83 yaw=0
-place Story_Light lm_tower at -34.5 6.5 y=19.25 yaw=0
-place Story_Light lm_tower at -40.3 10.3 y=19.35 yaw=0
+place Story_Light lm_tower_b at -34.5 6.5 y=19.25 yaw=0
+place Story_Light lm_tower_b at -40.3 10.3 y=19.35 yaw=0
 place Stairwell_CeilingLamp tclamp4 at -34.5 6.5 y=25.33 yaw=0
-place Story_Light lm_tower at -34.5 6.5 y=23.75 yaw=0
-place Story_Light lm_tower at -40.3 10.3 y=23.85 yaw=0
+place Story_Light lm_tower_b at -34.5 6.5 y=23.75 yaw=0
+place Story_Light lm_tower_b at -40.3 10.3 y=23.85 yaw=0
 place Stairwell_CeilingLamp tclamp5 at -34.5 6.5 y=29.83 yaw=0
-place Story_Light lm_tower at -34.5 6.5 y=28.25 yaw=0
-place Story_Light lm_tower at -40.3 10.3 y=28.35 yaw=0
+place Story_Light lm_tower_b at -34.5 6.5 y=28.25 yaw=0
+place Story_Light lm_tower_b at -40.3 10.3 y=28.35 yaw=0
 place Stairwell_CeilingLamp tclamp6 at -34.5 6.5 y=34.33 yaw=0
-place Story_Light lm_tower at -34.5 6.5 y=32.75 yaw=0
-place Story_Light lm_tower at -40.3 10.3 y=32.85 yaw=0
+place Story_Light lm_tower_b at -34.5 6.5 y=32.75 yaw=0
+place Story_Light lm_tower_b at -40.3 10.3 y=32.85 yaw=0
 place Stairwell_CeilingLamp tclamp7 at -34.5 6.5 y=38.83 yaw=0
-place Story_Light lm_tower at -34.5 6.5 y=37.25 yaw=0
-place Story_Light lm_tower at -40.3 10.3 y=37.35 yaw=0
-place Story_Light lm_tower at -36 6 y=40.35 yaw=0
-prop lm_tower light.bare=1
+place Story_Light lm_tower_b at -34.5 6.5 y=37.25 yaw=0
+place Story_Light lm_tower_b at -40.3 10.3 y=37.35 yaw=0
+prop lm_tower_b light.bare=1
+place Story_Light lm_tower at -34 8.4 y=39.17 yaw=0
 call lg_box x=-35 y=3.7 z=10 w=4 h=1.1 d=0.8 al=tdesk
 call lg_box x=-35 y=4.28 z=10 w=4.2 h=0.06 d=1 al=tgold
 place TP_Selene_ComputerGeneric_01 lobbypc at -35 10 y=4.31 yaw=180 scale=0.4
@@ -2624,15 +2624,15 @@ loot homedrawer Watermelon*1;Banana*2;HealingSalve*1
 prop homedrawer loot.refill=0
 call lg_box x=-36 y=17.1 z=5 w=0.9 h=0.9 d=0.9 al=twhite
 call lg_box x=-36 y=17.9 z=5 w=0.8 h=0.7 d=0.8 al=tcase
-place Note_Sign inv0 at -36 4.53 y=16.8 yaw=0
+place Note_Sign inv0 at -36 4.53 y=16.67 yaw=0
 note inv0 Inventions of Tomorrow | THE SELF-WINDING HAT. Winds itself. Nobody has found out what it winds.
 call lg_box x=-33 y=17.1 z=5 w=0.9 h=0.9 d=0.9 al=twhite
 call lg_box x=-33 y=17.9 z=5 w=0.8 h=0.7 d=0.8 al=tcase
-place Note_Sign inv1 at -33 4.53 y=16.8 yaw=0
+place Note_Sign inv1 at -33 4.53 y=16.67 yaw=0
 note inv1 Inventions of Tomorrow | THE UMBRELLA FOR THE INSIDE. For houses with a cloud in them.
 call lg_box x=-36 y=17.1 z=8.2 w=0.9 h=0.9 d=0.9 al=twhite
 call lg_box x=-36 y=17.9 z=8.2 w=0.8 h=0.7 d=0.8 al=tcase
-place Note_Sign inv2 at -36 7.73 y=16.8 yaw=0
+place Note_Sign inv2 at -36 7.73 y=16.67 yaw=0
 note inv2 Inventions of Tomorrow | THE MOON (SCALE MODEL). The real one is a little further away.
 call lg_disc x=-36 y=17.85 z=8.2 d=0.45 t=0.45 al=tmoonball tilt=0 yaw=0
 place Loot_Box inventbox at -40.2 2.2 y=16.65 yaw=90
@@ -2724,32 +2724,32 @@ call lg_box x=-20 y=5.6 z=0 w=0.8 h=5.2 d=0.8 al=twhite
 call lg_box x=-20 y=5.6 z=12 w=0.8 h=5.2 d=0.8 al=twhite
 call lg_box x=-20 y=7.6 z=6 w=0.8 h=1.2 d=12.8 al=twhite
 push at -19.55 6 y=7.25 yaw=-90
-call lg_ch_T x=-4.545 y=0 z=0 c=0.15 d=0.06 al=tgold
-call lg_ch_O x=-3.825 y=0 z=0 c=0.15 d=0.06 al=tgold
-call lg_ch_M x=-3.105 y=0 z=0 c=0.15 d=0.06 al=tgold
-call lg_ch_O x=-2.385 y=0 z=0 c=0.15 d=0.06 al=tgold
-call lg_ch_R x=-1.665 y=0 z=0 c=0.15 d=0.06 al=tgold
-call lg_ch_R x=-0.945 y=0 z=0 c=0.15 d=0.06 al=tgold
-call lg_ch_O x=-0.225 y=0 z=0 c=0.15 d=0.06 al=tgold
-call lg_ch_W x=0.495 y=0 z=0 c=0.15 d=0.06 al=tgold
-call lg_ch_T x=1.935 y=0 z=0 c=0.15 d=0.06 al=tgold
-call lg_ch_O x=2.655 y=0 z=0 c=0.15 d=0.06 al=tgold
-call lg_ch_W x=3.375 y=0 z=0 c=0.15 d=0.06 al=tgold
-call lg_ch_N x=4.095 y=0 z=0 c=0.15 d=0.06 al=tgold
+call lg_ch_T x=-4.545 y=0 z=0 c=0.15 d=0.06 al=tname
+call lg_ch_O x=-3.825 y=0 z=0 c=0.15 d=0.06 al=tname
+call lg_ch_M x=-3.105 y=0 z=0 c=0.15 d=0.06 al=tname
+call lg_ch_O x=-2.385 y=0 z=0 c=0.15 d=0.06 al=tname
+call lg_ch_R x=-1.665 y=0 z=0 c=0.15 d=0.06 al=tname
+call lg_ch_R x=-0.945 y=0 z=0 c=0.15 d=0.06 al=tname
+call lg_ch_O x=-0.225 y=0 z=0 c=0.15 d=0.06 al=tname
+call lg_ch_W x=0.495 y=0 z=0 c=0.15 d=0.06 al=tname
+call lg_ch_T x=1.935 y=0 z=0 c=0.15 d=0.06 al=tname
+call lg_ch_O x=2.655 y=0 z=0 c=0.15 d=0.06 al=tname
+call lg_ch_W x=3.375 y=0 z=0 c=0.15 d=0.06 al=tname
+call lg_ch_N x=4.095 y=0 z=0 c=0.15 d=0.06 al=tname
 pop
 push at -20.45 6 y=7.25 yaw=90
-call lg_ch_T x=-4.545 y=0 z=0 c=0.15 d=0.06 al=tgold
-call lg_ch_O x=-3.825 y=0 z=0 c=0.15 d=0.06 al=tgold
-call lg_ch_M x=-3.105 y=0 z=0 c=0.15 d=0.06 al=tgold
-call lg_ch_O x=-2.385 y=0 z=0 c=0.15 d=0.06 al=tgold
-call lg_ch_R x=-1.665 y=0 z=0 c=0.15 d=0.06 al=tgold
-call lg_ch_R x=-0.945 y=0 z=0 c=0.15 d=0.06 al=tgold
-call lg_ch_O x=-0.225 y=0 z=0 c=0.15 d=0.06 al=tgold
-call lg_ch_W x=0.495 y=0 z=0 c=0.15 d=0.06 al=tgold
-call lg_ch_T x=1.935 y=0 z=0 c=0.15 d=0.06 al=tgold
-call lg_ch_O x=2.655 y=0 z=0 c=0.15 d=0.06 al=tgold
-call lg_ch_W x=3.375 y=0 z=0 c=0.15 d=0.06 al=tgold
-call lg_ch_N x=4.095 y=0 z=0 c=0.15 d=0.06 al=tgold
+call lg_ch_T x=-4.545 y=0 z=0 c=0.15 d=0.06 al=tname
+call lg_ch_O x=-3.825 y=0 z=0 c=0.15 d=0.06 al=tname
+call lg_ch_M x=-3.105 y=0 z=0 c=0.15 d=0.06 al=tname
+call lg_ch_O x=-2.385 y=0 z=0 c=0.15 d=0.06 al=tname
+call lg_ch_R x=-1.665 y=0 z=0 c=0.15 d=0.06 al=tname
+call lg_ch_R x=-0.945 y=0 z=0 c=0.15 d=0.06 al=tname
+call lg_ch_O x=-0.225 y=0 z=0 c=0.15 d=0.06 al=tname
+call lg_ch_W x=0.495 y=0 z=0 c=0.15 d=0.06 al=tname
+call lg_ch_T x=1.935 y=0 z=0 c=0.15 d=0.06 al=tname
+call lg_ch_O x=2.655 y=0 z=0 c=0.15 d=0.06 al=tname
+call lg_ch_W x=3.375 y=0 z=0 c=0.15 d=0.06 al=tname
+call lg_ch_N x=4.095 y=0 z=0 c=0.15 d=0.06 al=tname
 pop
 place Story_Light lm_town at -28 4.2 ground yaw=0
 place Story_Light lm_town at -28 7.8 ground yaw=0
@@ -2767,6 +2767,7 @@ call lg_paint al=twhite c=#f6f5ef
 call lg_paint al=tfloor c=#d9d6cc
 call lg_paint al=tsteel c=#b8bec4
 call lg_paint al=tgold c=#e0ab2c
+call lg_paint al=tname c=#8f6412
 call lg_paint al=tdesk c=#e9e6dc
 call lg_paint al=liftcar c=#c9ced3
 call lg_paint al=liftrim c=#e0ab2c
@@ -2855,8 +2856,11 @@ prop lm_still obj.name=Lamp
 prop lm_still light.group=still
 prop lm_still light.on=1
 prop lm_tower obj.name=Lamp
+prop lm_tower_b obj.name=Lamp
 prop lm_tower light.group=tower
+prop lm_tower_b light.group=tower
 prop lm_tower light.on=1
+prop lm_tower_b light.on=1
 prop lm_town obj.name=Lamp
 prop lm_town light.group=town
 prop lm_town light.on=1
@@ -2994,8 +2998,8 @@ clear at -67 13 r=2.5 all
 scatter Treasure_Buried 1 at -67 13 r=1.2 seed=764 free=1 as=treasure764
 prop treasure764 treasure.kind=0
 prop treasure764 treasure.loot=Nail*3;VineGoo*1
-clear at -57 13 r=2.5 all
-scatter Treasure_Buried 1 at -57 13 r=1.2 seed=765 free=1 as=treasure765
+clear at -50 8 r=2.5 all
+scatter Treasure_Buried 1 at -50 8 r=1.2 seed=765 free=1 as=treasure765
 prop treasure765 treasure.kind=0
 prop treasure765 treasure.loot=Glass*2;Scrap*1
 place Creature_Llama bramble at 28 -4 ground

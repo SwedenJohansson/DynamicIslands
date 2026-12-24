@@ -241,7 +241,7 @@ prop treasure31015 treasure.loot=MetalOre*3;CopperOre*2;Glass*2
 call hw_zone x=62 z=-15 al=embalmz id=embalmcave r=4 msg="A cave cut square into the rock: the embalmers' house. Someone has camped in it - a stove, crates, a grey coat on a nail."
 # (finsn 11-29, REACH: at 60.5 -15.5 - the cave's local +1.5 5.5, by its lamp - no spot stood within 2.5 m with a clear
 # line to it; at local -1.5 5.5 beside the chest, where the other ar_cave islands (Scrapyard Haven, also yaw 180) lay theirs)
-place Note_Paper greynote at 63.5 -15.5 h=2.45 drop yaw=180
+place Note_Paper greynote at 63.5 -15.5 h=3.3 drop yaw=180
 loot embalmchest TradeToken*4;CopperIngot*2;Rope*2;Battery*1
 prop embalmchest loot.refill=0
 prop embalmchest if.open=has|story:tombkey|1

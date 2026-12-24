@@ -19,7 +19,36 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   a metre over the jetty. The lanterns of the happy night, the star lamps of the one man band, the stage camera, the
   crane's slab, two big signs on The Final Square and some smaller pieces had nothing to hold them. They now have
   posts, cords, boards or brackets. The market stall roof on The Quiet Table leans the right way.
+- **Fixed: Floating pieces on older islands** (players): the steam pipes of Steamvent Harbour lie on the ground, bamboo
+  no longer stands in the air on Primeval Park, Breakwater Customs, Camp Blackwater, Current Locks and Pendulum Isle,
+  and a buried treasure on Thunderhead Array that lay in a cliff can be dug up. Big sharp rocks on desert islands
+  (Cinderfall, Cooling Spire, Frontier Beacon, The Abyss, The Sleet Kilns) stand in the ground and not on their tip;
+  boulders on Orrin's Sledge Camp and Coldhold Vault, ivies on Gravewell Shaft, the tables in the ruined huts of The
+  Abyss, Old Mine Islet and the remade story islands, the bunker lamps on Shelter Atoll, the sunbeds on Paradise
+  Archipelago, the drill on Glacier Mouth, a van on Caravan Rest, the ribs on Ribcage Reef, the propeller blade on
+  Stormwing Isle and the radio barge's chest and table on Static Shoals rest on something. The boulders inside Rootweave
+  Caves' caves, which its last tunnel strokes had taken away, are back.
+- **Fixed: Huts whose walls hung over their floor** (players): on Opening Move and 31 older islands, some huts, halls
+  and sheds had their walls and furniture 15 cm above the floor. They stand on it now.
+- **Fixed: Chests nobody could reach** (players): the clam digger's chest on Hush stood on the sea floor under the
+  pier, with two planks of the pier gone. The chests of the sunken ships on Wirewalker, The Quiet Table, Ringstone
+  Hill and Longpier Haven were inside the hull. They now lie beside it.
+- **Fixed: Signs in mirror writing or in the colour of the wall in The Long Game** (players): the names over the doors
+  and the shelf numbers on Somewhere to Stay and a sign on The Final Square read right. Door names, shop signs, the
+  tower names and the brass number plates on The Deep Count stand out from what is behind them, the numbers of the
+  three stage ropes on The Green Room are on the ropes' grips, and the cake ship's name on The Final Square is on
+  its hull.
+- **Fixed: Notes stood on their edge** (players, builders): a paper note put down in the editor stood upright, half
+  sunk into its table. It lies flat now, and hangs upright only when you point at a wall. Papers on islands made
+  before this lie down by themselves when the island is loaded in a world, if something is right under them; the
+  island file itself is not changed.
 - **The guide says which side a ladder is climbed from** (builders): see "Leave a way out of every cave".
+- **Fixed: Things under the bear cave's floor** (players, builders): Raft's bear cave has its own uneven earth floor over
+  the ground, and notes, lamps and chests put down a little too low lay beneath it - 15 notes on the library islands could
+  not be seen or read, and most cave lamps were half sunk. They are lifted onto the floor when an island loads.
+- **Fixed: Walls standing over their floor** (players): the smelter house of The Sleet Kilns had a 15 cm slit all round.
+- **Fixed: Notes under the furniture** (players): Ada Lind's route card in the Dead Letter Office, a receipt in
+  Pumpcrown Works and a note in Stormworks lay on the floor under the cupboard or table they belong on.
 - **Fixed: Paintings hung back to front, edge-on or over a window** (players): Raft's paintings do not all face the
   same way, and some were turned round. The captain's portraits on Somewhere to Stay, The Drowned Metropolis and
   Vasagatan Remade and the founder's on Tangaroa Remade showed their back, the Mayor's Wharf office painting stood

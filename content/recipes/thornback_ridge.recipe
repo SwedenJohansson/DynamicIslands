@@ -122,8 +122,8 @@ loot tbwest Rope*2;Leather*2;Coconut*2
 prop tbwest loot.refill=0
 call vd_spot x=-60 z=-13.5 al=tbwestz id=tb_west r=3 msg="From the lookout the thorny ridge is a sleeping beast with its spine up."
 call ni8cave x=50 z=20 h=3 yaw=180 al=tbcavecave
-place Loot_ChestSmall tbcavecavebox at 52.5 15 h=3.45 sit yaw=200
-place Placeable_Lantern_Metal - at 47.4 16 h=3.45 sit
+place Loot_ChestSmall tbcavecavebox at 52.5 15 h=4.6 drop yaw=200
+place Placeable_Lantern_Metal - at 47.4 16 h=4.6 drop
 note tbcavecavebox Thorn cave chest | A cave under the thorns, dry and warm: the hermit's winter store.
 loot tbcavecavebox Rope*2;Plank*3;HoneyComb*1
 prop tbcavecavebox loot.refill=0

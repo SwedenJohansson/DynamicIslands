@@ -176,7 +176,7 @@ call treasure x=48 z=6 r=12 n=1 seed=31022 kind=0
 prop treasure31022 treasure.loot=MetalOre*3;CopperOre*2;Glass*2
 # --- The Albatross engineer's cave on the east shore: Nell Okafor's note, her tool chest (the chart locker key) -------
 call hw_zone x=44 z=-29 al=okaz id=albatross_cave r=4 msg="A cave under a tarpaulin. A hammock, a stove, engine parts laid out in rows on a blanket."
-place Note_Paper okanote at 42.5 -29.5 h=2.45 drop yaw=180
+place Note_Paper okanote at 42.5 -29.5 h=3.3 drop yaw=180
 loot okachest story:chartkey*1;Bolt*3;Hinge*2;MetalIngot*1
 prop okachest loot.refill=0
 prop okachest if.open=quest|11

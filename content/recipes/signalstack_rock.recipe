@@ -134,8 +134,8 @@ place Note_Paper chart4 at 0.6 58.4 h=40.6 drop yaw=30
 call fz_zone x=0 z=31 al=needlezone id=needle_foot r=6 msg="The foot of the Needle. A way of sorts climbs its rock face; at the top, the beacon tower."
 # the operator's cave (its mouth north, to the Needle)
 call ar_cave x=-40 z=26 h=4 yaw=0 al=opcave chest=opcavechest
-place Note_Paper opdiary at -39.2 31.4 h=4.5 drop yaw=200
-place Note_Paper sealedorder at -40.6 30.5 h=4.5 drop yaw=140
+place Note_Paper opdiary at -39.2 31.4 h=5.3 drop yaw=200
+place Note_Paper sealedorder at -40.6 30.5 h=5.3 drop yaw=140
 place Zone_Trigger opcavezone at -40 31 h=5.4
 prop opcavezone zone.id=operator_cave
 prop opcavezone zone.radius=3

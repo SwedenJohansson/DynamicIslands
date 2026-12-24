@@ -2109,7 +2109,7 @@ call lg_box x=2 y=4.525 z=1.6 w=0.08 h=0.95 d=0.08 al=c3rail
 call lg_box x=2 y=4.525 z=3.4 w=0.08 h=0.95 d=0.08 al=c3rail
 call lg_box x=2 y=4.525 z=5.2 w=0.08 h=0.95 d=0.08 al=c3rail
 call lg_box x=2 y=4.99 z=3.45 w=0.08 h=0.08 d=4.1 al=c3rail
-push at -2.35 3.1 y=2.6 yaw=90
+push at -1.59 3.1 y=2.475 yaw=90
 call lg_ch_M x=-1.47 y=0 z=-.12 c=.08 d=.05 al=c3name
 call lg_ch_E x=-1.05 y=0 z=-.12 c=.08 d=.05 al=c3name
 call lg_ch_R x=-0.63 y=0 z=-.12 c=.08 d=.05 al=c3name
@@ -2119,7 +2119,7 @@ call lg_ch_I x=0.63 y=0 z=-.12 c=.08 d=.05 al=c3name
 call lg_ch_A x=1.05 y=0 z=-.12 c=.08 d=.05 al=c3name
 call lg_ch_N x=1.47 y=0 z=-.12 c=.08 d=.05 al=c3name
 pop
-push at 2.35 3.1 y=2.6 yaw=-90
+push at 1.59 3.1 y=2.475 yaw=-90
 call lg_ch_M x=-1.47 y=0 z=-.12 c=.08 d=.05 al=c3name
 call lg_ch_E x=-1.05 y=0 z=-.12 c=.08 d=.05 al=c3name
 call lg_ch_R x=-0.63 y=0 z=-.12 c=.08 d=.05 al=c3name
@@ -2272,21 +2272,21 @@ call lg_box x=-3 y=0.29 z=3.7 w=0.16 h=0.98 d=0.16 al=c6tab
 call lg_box x=3 y=0.29 z=2.3 w=0.16 h=0.98 d=0.16 al=c6tab
 call lg_box x=3 y=0.29 z=3.7 w=0.16 h=0.98 d=0.16 al=c6tab
 place Dinnerchair_01 c6ch at -2.6 1.35 y=0 yaw=180
-call lg_disc x=-2.6 y=0.93 z=2.55 d=0.5 t=0.03 al=c6plate tilt=90 yaw=0
+call lg_disc x=-2.6 y=0.917 z=2.55 d=0.5 t=0.03 al=c6plate tilt=0 yaw=0
 place Dinnerchair_01 c6ch at -2.6 4.65 y=0 yaw=0
-call lg_disc x=-2.6 y=0.93 z=3.45 d=0.5 t=0.03 al=c6plate tilt=90 yaw=0
+call lg_disc x=-2.6 y=0.917 z=3.45 d=0.5 t=0.03 al=c6plate tilt=0 yaw=0
 place Dinnerchair_01 c6ch at -0.87 1.35 y=0 yaw=180
-call lg_disc x=-0.87 y=0.93 z=2.55 d=0.5 t=0.03 al=c6plate tilt=90 yaw=0
+call lg_disc x=-0.87 y=0.917 z=2.55 d=0.5 t=0.03 al=c6plate tilt=0 yaw=0
 place Dinnerchair_01 c6ch at -0.87 4.65 y=0 yaw=0
-call lg_disc x=-0.87 y=0.93 z=3.45 d=0.5 t=0.03 al=c6plate tilt=90 yaw=0
+call lg_disc x=-0.87 y=0.917 z=3.45 d=0.5 t=0.03 al=c6plate tilt=0 yaw=0
 place Dinnerchair_01 c6ch at 0.86 1.35 y=0 yaw=180
-call lg_disc x=0.86 y=0.93 z=2.55 d=0.5 t=0.03 al=c6plate tilt=90 yaw=0
+call lg_disc x=0.86 y=0.917 z=2.55 d=0.5 t=0.03 al=c6plate tilt=0 yaw=0
 place Dinnerchair_01 c6ch at 0.86 4.65 y=0 yaw=0
-call lg_disc x=0.86 y=0.93 z=3.45 d=0.5 t=0.03 al=c6plate tilt=90 yaw=0
+call lg_disc x=0.86 y=0.917 z=3.45 d=0.5 t=0.03 al=c6plate tilt=0 yaw=0
 place Dinnerchair_01 c6ch at 2.59 1.35 y=0 yaw=180
-call lg_disc x=2.59 y=0.93 z=2.55 d=0.5 t=0.03 al=c6plate tilt=90 yaw=0
+call lg_disc x=2.59 y=0.917 z=2.55 d=0.5 t=0.03 al=c6plate tilt=0 yaw=0
 place Dinnerchair_01 c6ch at 2.59 4.65 y=0 yaw=0
-call lg_disc x=2.59 y=0.93 z=3.45 d=0.5 t=0.03 al=c6plate tilt=90 yaw=0
+call lg_disc x=2.59 y=0.917 z=3.45 d=0.5 t=0.03 al=c6plate tilt=0 yaw=0
 call lg_box x=-1.7 y=1.2 z=3 w=0.1 h=0.6 d=0.1 al=c6silver
 call lg_box x=-1.7 y=1.625 z=3 w=0.08 h=0.25 d=0.08 al=c6cand
 call lg_box x=1.7 y=1.2 z=3 w=0.1 h=0.6 d=0.1 al=c6silver
@@ -3151,28 +3151,28 @@ call lg_box x=3.35 y=23.12 z=2.25 w=0.24 h=0.08 d=0.44 al=igrass
 call lg_box x=3.35 y=23.24 z=2.25 w=0.1 h=0.16 d=0.16 al=p_lamp
 call lg_box x=5.5 y=22.775 z=-2.95 w=0.6 h=1.35 d=0.9 al=pldoor
 call lg_box x=5.16 y=22.76 z=-2.7 w=0.08 h=0.12 d=0.1 al=plknob
-place Note_Paper worknote at -2.6 2.6 y=23.07 yaw=180
+place Note_Paper worknote at -2.6 2.6 y=23.19 drop yaw=180
 place Story_Light lm_house at 0 0 y=25.1 yaw=0
 place Placeable_Rug_Rectangle - at 0 -1.5 y=22.1 yaw=0
 place BedSmall - at -4.6 -0.4 y=26 yaw=0
 place Placeable_Rug_Round_Small - at -1.6 0.4 y=26 yaw=0
 place Placeable_Table_Square ltable at 3.6 0.6 y=26 yaw=0
 place Placeable_Chair_Wood - at 3.6 -0.9 y=26 yaw=0
-place Note_Paper roomnote at 3.1 0.5 y=27 yaw=180
-call lg_box x=3.5 y=27 z=0.35 w=.26 h=.018 d=.18 al=letters yaw=-25
-call lg_box x=3.61 y=27.02 z=0.35 w=.26 h=.018 d=.18 al=letters yaw=-2
-call lg_box x=3.72 y=27.04 z=0.35 w=.26 h=.018 d=.18 al=letters yaw=21
-call lg_box x=3.83 y=27.06 z=0.35 w=.26 h=.018 d=.18 al=letters yaw=-6
-call lg_box x=3.94 y=27.08 z=0.35 w=.26 h=.018 d=.18 al=letters yaw=17
-call lg_box x=3.5 y=27 z=0.63 w=.26 h=.018 d=.18 al=letters yaw=-10
-call lg_box x=3.61 y=27.02 z=0.63 w=.26 h=.018 d=.18 al=letters yaw=13
-call lg_box x=3.72 y=27.04 z=0.63 w=.26 h=.018 d=.18 al=letters yaw=-14
-call lg_box x=3.83 y=27.06 z=0.63 w=.26 h=.018 d=.18 al=letters yaw=9
-call lg_box x=3.94 y=27.08 z=0.63 w=.26 h=.018 d=.18 al=letters yaw=-18
-call lg_box x=3.5 y=27 z=0.91 w=.26 h=.018 d=.18 al=letters yaw=5
-call lg_box x=3.61 y=27.02 z=0.91 w=.26 h=.018 d=.18 al=letters yaw=-22
-call lg_box x=3.72 y=27.04 z=0.91 w=.26 h=.018 d=.18 al=letters yaw=1
-call lg_box x=3.83 y=27.06 z=0.91 w=.26 h=.018 d=.18 al=letters yaw=24
+place Note_Paper roomnote at 3.1 0.5 y=27.12 drop yaw=180
+call lg_box x=3.5 y=26.75 z=0.35 w=.26 h=.018 d=.18 al=letters yaw=-25
+call lg_box x=3.61 y=26.77 z=0.35 w=.26 h=.018 d=.18 al=letters yaw=-2
+call lg_box x=3.72 y=26.79 z=0.35 w=.26 h=.018 d=.18 al=letters yaw=21
+call lg_box x=3.83 y=26.81 z=0.35 w=.26 h=.018 d=.18 al=letters yaw=-6
+call lg_box x=3.94 y=26.83 z=0.35 w=.26 h=.018 d=.18 al=letters yaw=17
+call lg_box x=3.5 y=26.75 z=0.63 w=.26 h=.018 d=.18 al=letters yaw=-10
+call lg_box x=3.61 y=26.77 z=0.63 w=.26 h=.018 d=.18 al=letters yaw=13
+call lg_box x=3.72 y=26.79 z=0.63 w=.26 h=.018 d=.18 al=letters yaw=-14
+call lg_box x=3.83 y=26.81 z=0.63 w=.26 h=.018 d=.18 al=letters yaw=9
+call lg_box x=3.94 y=26.83 z=0.63 w=.26 h=.018 d=.18 al=letters yaw=-18
+call lg_box x=3.5 y=26.75 z=0.91 w=.26 h=.018 d=.18 al=letters yaw=5
+call lg_box x=3.61 y=26.77 z=0.91 w=.26 h=.018 d=.18 al=letters yaw=-22
+call lg_box x=3.72 y=26.79 z=0.91 w=.26 h=.018 d=.18 al=letters yaw=1
+call lg_box x=3.83 y=26.81 z=0.91 w=.26 h=.018 d=.18 al=letters yaw=24
 call lg_box x=5.575 y=26.17 z=-2.76 w=0.25 h=0.34 d=0.18 al=boots
 call lg_box x=5.365 y=26.06 z=-2.76 w=0.17 h=0.12 d=0.18 al=boots
 call lg_box x=5.575 y=26.17 z=-2.44 w=0.25 h=0.34 d=0.18 al=boots
@@ -3188,7 +3188,7 @@ place Armchair_01 - at 0 -0.6 y=29.9 yaw=180
 place Placeable_WorldGlobe - at -3.8 -1.8 y=29.9 yaw=30
 place "VG_DecorationPrefabBase_Bookshelf Filled 1 Variant" - at -5.87 1 y=29.9 yaw=180
 place "VG_DecorationPrefabBase_Bookshelf Filled 1 Variant" - at -5.87 3 y=29.9 yaw=180
-place Note_Paper ledger at 0.3 1.2 y=30.87 yaw=180
+place Note_Paper ledger at 0.3 1.2 y=30.99 drop yaw=180
 place Placeable_Candlestick - at -0.9 1.3 y=30.85 yaw=0
 place Story_Light lm_house at 0 0 y=32.9 yaw=0
 place Loot_ChestSmall studybox at 2.8 3.3 y=29.9 yaw=180
@@ -3197,7 +3197,7 @@ call lg_disc x=0 y=35.5 z=0 d=2.1 t=0.16 al=moonin tilt=90 yaw=0
 call lg_disc x=0 y=35.5 z=-0.03 d=2.2 t=0.06 al=moonrim tilt=90 yaw=0
 call lg_box x=0 y=35.5 z=0 w=1.48 h=1.48 d=0.14 al=moonin
 place Loot_ChestLarge lampbox at -3.6 1.6 y=33.8 yaw=90
-place Note_Paper moonnote at -3.4 -0.6 y=33.8 yaw=90
+place Note_Paper moonnote at -3.4 -0.6 y=33.92 drop yaw=90
 place Story_Light lm_house at 0 2 y=36 yaw=0
 prop lm_house light.bare=1
 prop moonin obj.name=moon upstairs
@@ -3234,9 +3234,9 @@ call lg_ch_O x=1.575 y=0 z=0 c=0.07 d=0.05 al=archt
 call lg_ch_N x=1.911 y=0 z=0 c=0.07 d=0.05 al=archt
 pop
 push at 0 0 h=0
-call lg_box x=-5.84 y=36.56 z=0 w=0.08 h=0.56 d=4.7 al=moonsign
-call lg_box x=-5.84 y=37.05 z=-2 w=0.04 h=0.42 d=0.04 al=irond
-call lg_box x=-5.84 y=37.05 z=2 w=0.04 h=0.42 d=0.04 al=irond
+call lg_box x=-5.967 y=36.56 z=0 w=0.085 h=0.56 d=4.7 al=moonsign
+call lg_box x=-5.97 y=37.05 z=-2 w=0.04 h=0.42 d=0.04 al=irond
+call lg_box x=-5.97 y=37.05 z=2 w=0.04 h=0.42 d=0.04 al=irond
 pop
 # --- under the house: the games that were made of cardboard ----------------------------------------------------------------
 push at 0 0 h=0
@@ -3266,7 +3266,7 @@ call lg_box x=-0.29 y=6.945 z=-1.2 w=0.08 h=0.15 d=0.08 al=p_black
 call lg_box x=-0.12 y=6.945 z=-1.2 w=0.08 h=0.15 d=0.08 al=p_brass
 call lg_box x=2.9 y=6.4 z=.1 w=1.3 h=.5 d=.6 al=prain yaw=30
 call lg_box x=2.9 y=6.69 z=.1 w=1.4 h=.1 d=.7 al=prain2 yaw=30
-place Note_Paper cavenote at -2.5 6 y=6.87 yaw=180
+place Note_Paper cavenote at -2.5 6 y=6.99 drop yaw=180
 place Loot_Crate rccave at -3.2 3.6 y=6.05 yaw=60
 place Loot_ChestSmall cavebox at 3.4 4.8 y=6.05 yaw=270
 pop
@@ -3553,7 +3553,7 @@ call lg_box x=112.9 y=5.38 z=-12.29 w=0.24 h=0.24 d=0.24 al=rp4
 call lg_box x=112.9 y=8.84 z=-12.305 w=0.18 h=0.2 d=0.23 al=beamw
 call lg_box x=112.9 y=6.65 z=-12.192 w=0.96 h=0.3 d=0.085 al=label
 pop
-push at 112.9 -12.13 h=6.65 yaw=180
+push at 112.9 -12.13 h=6.58 yaw=180
 call lg_ch_D x=-0.244 y=0 z=0 c=0.028 d=0.03 al=labelt
 call lg_ch_O x=-0.109 y=0 z=0 c=0.028 d=0.03 al=labelt
 call lg_ch_O x=0.025 y=0 z=0 c=0.028 d=0.03 al=labelt
@@ -3565,7 +3565,7 @@ call lg_box x=113.95 y=5.38 z=-12.29 w=0.24 h=0.24 d=0.24 al=rp6
 call lg_box x=113.95 y=8.84 z=-12.305 w=0.18 h=0.2 d=0.23 al=beamw
 call lg_box x=113.95 y=6.65 z=-12.192 w=0.96 h=0.3 d=0.085 al=label
 pop
-push at 113.95 -12.13 h=6.65 yaw=180
+push at 113.95 -12.13 h=6.58 yaw=180
 call lg_ch_K x=-0.382 y=0 z=0 c=0.024 d=0.03 al=labelt
 call lg_ch_N x=-0.266 y=0 z=0 c=0.024 d=0.03 al=labelt
 call lg_ch_O x=-0.151 y=0 z=0 c=0.024 d=0.03 al=labelt
@@ -3580,7 +3580,7 @@ call lg_box x=115 y=5.38 z=-12.29 w=0.24 h=0.24 d=0.24 al=rp1
 call lg_box x=115 y=8.84 z=-12.305 w=0.18 h=0.2 d=0.23 al=beamw
 call lg_box x=115 y=6.65 z=-12.192 w=0.96 h=0.3 d=0.085 al=label
 pop
-push at 115 -12.13 h=6.65 yaw=180
+push at 115 -12.13 h=6.58 yaw=180
 call lg_ch_C x=-0.382 y=0 z=0 c=0.024 d=0.03 al=labelt
 call lg_ch_U x=-0.266 y=0 z=0 c=0.024 d=0.03 al=labelt
 call lg_ch_R x=-0.151 y=0 z=0 c=0.024 d=0.03 al=labelt
@@ -3595,7 +3595,7 @@ call lg_box x=116.05 y=5.38 z=-12.29 w=0.24 h=0.24 d=0.24 al=rp5
 call lg_box x=116.05 y=8.84 z=-12.305 w=0.18 h=0.2 d=0.23 al=beamw
 call lg_box x=116.05 y=6.65 z=-12.192 w=0.96 h=0.3 d=0.085 al=label
 pop
-push at 116.05 -12.13 h=6.65 yaw=180
+push at 116.05 -12.13 h=6.58 yaw=180
 call lg_ch_R x=-0.244 y=0 z=0 c=0.028 d=0.03 al=labelt
 call lg_ch_A x=-0.109 y=0 z=0 c=0.028 d=0.03 al=labelt
 call lg_ch_I x=0.025 y=0 z=0 c=0.028 d=0.03 al=labelt
@@ -3607,7 +3607,7 @@ call lg_box x=117.1 y=5.38 z=-12.29 w=0.24 h=0.24 d=0.24 al=rp2
 call lg_box x=117.1 y=8.84 z=-12.305 w=0.18 h=0.2 d=0.23 al=beamw
 call lg_box x=117.1 y=6.65 z=-12.192 w=0.96 h=0.3 d=0.085 al=label
 pop
-push at 117.1 -12.13 h=6.65 yaw=180
+push at 117.1 -12.13 h=6.58 yaw=180
 call lg_ch_T x=-0.382 y=0 z=0 c=0.024 d=0.03 al=labelt
 call lg_ch_H x=-0.266 y=0 z=0 c=0.024 d=0.03 al=labelt
 call lg_ch_U x=-0.151 y=0 z=0 c=0.024 d=0.03 al=labelt
@@ -3622,7 +3622,7 @@ call lg_box x=118.15 y=5.38 z=-12.29 w=0.24 h=0.24 d=0.24 al=rp3
 call lg_box x=118.15 y=8.84 z=-12.305 w=0.18 h=0.2 d=0.23 al=beamw
 call lg_box x=118.15 y=6.65 z=-12.192 w=0.96 h=0.3 d=0.085 al=label
 pop
-push at 118.15 -12.13 h=6.65 yaw=180
+push at 118.15 -12.13 h=6.58 yaw=180
 call lg_ch_W x=-0.311 y=0 z=0 c=0.028 d=0.03 al=labelt
 call lg_ch_A x=-0.176 y=0 z=0 c=0.028 d=0.03 al=labelt
 call lg_ch_T x=-0.042 y=0 z=0 c=0.028 d=0.03 al=labelt
@@ -3635,35 +3635,34 @@ place Zone_Trigger zprompt at 115.6 -10.8 y=5.4 yaw=0
 prop zprompt obj.name=zprompt
 prop zprompt zone.id=prompt
 prop zprompt zone.radius=3.6
-place Note_Paper cue1 at 119.6 -10.4 y=5.4 yaw=0
+place Note_Paper cue1 at 119.6 -10.4 y=5.52 drop yaw=0
 prop cue1 obj.name=cue1
 prop cue1 beh.hidden=1
-place Note_Paper cue2 at 119.6 -10.4 y=5.4 yaw=0
+place Note_Paper cue2 at 119.6 -10.4 y=5.52 drop yaw=0
 prop cue2 obj.name=cue2
 prop cue2 beh.hidden=1
-place Note_Paper cue3 at 119.6 -10.4 y=5.4 yaw=0
+place Note_Paper cue3 at 119.6 -10.4 y=5.52 drop yaw=0
 prop cue3 obj.name=cue3
 prop cue3 beh.hidden=1
-place Note_Paper cue4 at 119.6 -10.4 y=5.4 yaw=0
+place Note_Paper cue4 at 119.6 -10.4 y=5.52 drop yaw=0
 prop cue4 obj.name=cue4
 prop cue4 beh.hidden=1
-place Note_Paper cue5 at 119.6 -10.4 y=5.4 yaw=0
+place Note_Paper cue5 at 119.6 -10.4 y=5.52 drop yaw=0
 prop cue5 obj.name=cue5
 prop cue5 beh.hidden=1
-place Note_Paper cue6 at 119.6 -10.4 y=5.4 yaw=0
+place Note_Paper cue6 at 119.6 -10.4 y=5.52 drop yaw=0
 prop cue6 obj.name=cue6
 prop cue6 beh.hidden=1
-place Note_Paper cue7 at 119.6 -10.4 y=5.4 yaw=0
+place Note_Paper cue7 at 119.6 -10.4 y=5.52 drop yaw=0
 prop cue7 obj.name=cue7
 prop cue7 beh.hidden=1
-place Note_Paper cue8 at 119.6 -10.4 y=5.4 yaw=0
+place Note_Paper cue8 at 119.6 -10.4 y=5.52 drop yaw=0
 prop cue8 obj.name=cue8
 prop cue8 beh.hidden=1
-place Story_Light lm_prompt at 116 -11 y=7.8 yaw=0
+place Story_Light lm_prompt at 115.52 -11.5 y=8.3 yaw=0
 prop lm_prompt light.bare=1
-call lg_box x=116 y=6.26 z=-11 w=0.08 h=3.72 d=0.08 al=beamw
-call lg_box x=116 y=4.43 z=-11 w=0.4 h=0.06 d=0.4 al=beamw
-call lg_box x=116 y=8.2 z=-11 w=0.4 h=0.2 d=0.4 al=lampg
+call lg_box x=115.52 y=8.885 z=-11.86 w=0.1 h=0.09 d=1.12 al=beamw
+call lg_box x=115.52 y=8.725 z=-11.5 w=0.36 h=0.25 d=0.36 al=lampg
 call lg_box x=122.85 y=6.6 z=3.5 w=0.5 h=2.6 d=6.6 al=shipA
 call lg_box x=122.835 y=8.55 z=3.5 w=0.43 h=1.3 d=5.4 al=shipAw
 call lg_box x=122.85 y=4.85 z=3.5 w=0.3 h=0.9 d=5.2 al=shipAr
@@ -4028,7 +4027,7 @@ push at 0 0 h=0
 call lg_box x=113.15 y=5.325 z=17.525 w=0.3 h=0.25 d=0.15 al=plamp
 prop plamp obj.name=power lamp
 prop plamp beh.hidden=1
-place Note_Paper powernote at 113.6 15.5 y=3.06 yaw=0
+place Note_Paper powernote at 113.6 15.5 y=3.18 drop yaw=0
 place Story_Light lm_board_b at 114.8 15.4 y=5.4 yaw=0
 prop lm_board_b light.bare=1
 pop
@@ -4201,7 +4200,7 @@ call lg_box x=0.497 y=0.74 z=0 w=0.03 h=0.22 d=0.22 al=pip
 pop
 push at 0 0 h=0
 place Note_Board bonesign at 3.2 90.5 y=4.7 yaw=180
-place Note_Paper dominote at -8.8 109 y=4.5 yaw=60
+place Note_Paper dominote at -8.8 109 y=4.62 drop yaw=60
 place Loot_Crate rcq1 at 9.6 108.5 y=4.5 yaw=40
 place Loot_Crate rcq2 at -10.2 102.9 y=4.5 yaw=120
 place Story_Light lm_board at 0 100 ground yaw=0
@@ -4786,16 +4785,16 @@ call lg_paint al=rigglow c=#ffe9a0 s=glow
 clear at -90 -22 r=14 all
 call enginecache x=-93 z=-22 yaw=0 alias=yardengine locker=yardlocker items=Placeable_HonkHorn_3*1;Seed_Strawberry*3;Seed_Watermelon*3;Seed_Mango*2 kx=-84 kz=-15 kr=5 seed=1223 crate=yardfuel free=3
 push at -90 -22 ground yaw=0
-call lg_box x=6.2 y=1.4 z=-7 w=8.4 h=2.8 d=0.3 al=pwall
+call lg_box x=6.2 y=1.2 z=-7 w=8.4 h=3.2 d=0.3 al=pwall
 call lg_box x=6.2 y=2.875 z=-7 w=8.6 h=0.15 d=0.5 al=pwall2
-call lg_box x=2 y=1.5 z=-7 w=0.3 h=3 d=0.5 al=pwall2
-call lg_box x=10.4 y=1.5 z=-7 w=0.3 h=3 d=0.5 al=pwall2
-place Placeable_Painting_Felicia - at 3.6 -6.845 y=1.55 yaw=0 sit
-place Placeable_Painting_Illayda - at 3.6 -7.155 y=1.55 yaw=180 sit
-place Placeable_Painting_William - at 6.2 -6.845 y=1.55 yaw=0 sit
-place Placeable_Painting_Ellen - at 6.2 -7.155 y=1.55 yaw=180 sit
-place Placeable_Painting_Petter - at 8.8 -6.845 y=1.55 yaw=0 sit
-place Placeable_Painting_Semih - at 8.8 -7.155 y=1.55 yaw=180 sit
+call lg_box x=2 y=1.3 z=-7 w=0.3 h=3.4 d=0.5 al=pwall2
+call lg_box x=10.4 y=1.3 z=-7 w=0.3 h=3.4 d=0.5 al=pwall2
+place Placeable_Painting_Felicia - at 3.6 -6.845 h=5.2 yaw=0
+place Placeable_Painting_Illayda - at 3.6 -7.155 h=5.2 yaw=180
+place Placeable_Painting_William - at 6.2 -6.845 h=5.2 yaw=0
+place Placeable_Painting_Ellen - at 6.2 -7.155 h=5.2 yaw=180
+place Placeable_Painting_Petter - at 8.8 -6.845 h=5.2 yaw=0
+place Placeable_Painting_Semih - at 8.8 -7.155 h=5.2 yaw=180
 place Note_Board propnote at -6.4 4.2 y=0.05 yaw=160 sit
 pop
 place Creature_ButlerBot yardbot at -81 -17.5 ground yaw=200
@@ -5538,16 +5537,16 @@ call lg_box x=-41.85 y=39.75 z=6 w=0.3 h=1.8 d=12 al=twhite
 call lg_box x=-36 y=39.75 z=0.15 w=11.4 h=1.8 d=0.3 al=twhite
 call lg_box x=-36 y=39.75 z=11.85 w=11.4 h=1.8 d=0.3 al=twhite
 push at -29.96 6 y=39.05 yaw=-90
-call lg_ch_Q x=-5.1 y=0 z=0 c=0.2 d=0.08 al=tgold
-call lg_ch_U x=-4.14 y=0 z=0 c=0.2 d=0.08 al=tgold
-call lg_ch_I x=-3.18 y=0 z=0 c=0.2 d=0.08 al=tgold
-call lg_ch_L x=-2.22 y=0 z=0 c=0.2 d=0.08 al=tgold
-call lg_ch_L x=-1.26 y=0 z=0 c=0.2 d=0.08 al=tgold
-call lg_ch_G x=0.66 y=0 z=0 c=0.2 d=0.08 al=tgold
-call lg_ch_A x=1.62 y=0 z=0 c=0.2 d=0.08 al=tgold
-call lg_ch_M x=2.58 y=0 z=0 c=0.2 d=0.08 al=tgold
-call lg_ch_E x=3.54 y=0 z=0 c=0.2 d=0.08 al=tgold
-call lg_ch_S x=4.5 y=0 z=0 c=0.2 d=0.08 al=tgold
+call lg_ch_Q x=-5.1 y=0 z=0 c=0.2 d=0.08 al=tname
+call lg_ch_U x=-4.14 y=0 z=0 c=0.2 d=0.08 al=tname
+call lg_ch_I x=-3.18 y=0 z=0 c=0.2 d=0.08 al=tname
+call lg_ch_L x=-2.22 y=0 z=0 c=0.2 d=0.08 al=tname
+call lg_ch_L x=-1.26 y=0 z=0 c=0.2 d=0.08 al=tname
+call lg_ch_G x=0.66 y=0 z=0 c=0.2 d=0.08 al=tname
+call lg_ch_A x=1.62 y=0 z=0 c=0.2 d=0.08 al=tname
+call lg_ch_M x=2.58 y=0 z=0 c=0.2 d=0.08 al=tname
+call lg_ch_E x=3.54 y=0 z=0 c=0.2 d=0.08 al=tname
+call lg_ch_S x=4.5 y=0 z=0 c=0.2 d=0.08 al=tname
 pop
 call lg_box x=-29.95 y=4.625 z=4.925 w=0.14 h=2.95 d=0.15 al=tgold
 call lg_box x=-29.95 y=4.625 z=7.075 w=0.14 h=2.95 d=0.15 al=tgold
@@ -5797,7 +5796,7 @@ place Stairwell_CeilingLamp tclamp7 at -34.5 6.5 y=38.83 yaw=0
 place Story_Light lm_tower_b at -34.5 6.5 y=37.25 yaw=0
 place Story_Light lm_tower_b at -40.3 10.3 y=37.35 yaw=0
 prop lm_tower_b light.bare=1
-place Story_Light lm_tower at -36 6 y=40.07 yaw=0
+place Story_Light lm_tower at -34 8.4 y=39.17 yaw=0
 call lg_box x=-35 y=3.7 z=10 w=4 h=1.1 d=0.8 al=tdesk
 call lg_box x=-35 y=4.28 z=10 w=4.2 h=0.06 d=1 al=tgold
 place TP_Selene_ComputerGeneric_01 q_lobbypc at -35 10 y=4.31 yaw=180 scale=0.4
@@ -5808,17 +5807,17 @@ place Armchair_01 q_lchair2 at -41 4.3 y=3.15 yaw=270
 call lg_box x=-36 y=3.6 z=5 w=0.9 h=0.9 d=0.9 al=twhite
 call lg_box x=-36 y=4.35 z=5 w=0.8 h=0.6 d=0.8 al=tcase
 call lg_box x=-36 y=4.07 z=5 w=0.64 h=0.04 d=0.64 al=qgame1
-place Note_Sign q_case0 at -36 4.53 y=3.3 yaw=0
+place Note_Sign q_case0 at -36 4.53 y=3.17 yaw=0
 note q_case0 Quill Games, the early years | SNAKES AND STAIRCASES (his first). The staircases go down as well. Nobody liked that, so he kept it.
 call lg_box x=-33 y=3.6 z=5 w=0.9 h=0.9 d=0.9 al=twhite
 call lg_box x=-33 y=4.35 z=5 w=0.8 h=0.6 d=0.8 al=tcase
 call lg_box x=-33 y=4.07 z=5 w=0.64 h=0.04 d=0.64 al=qgame2
-place Note_Sign q_case1 at -33 4.53 y=3.3 yaw=0
+place Note_Sign q_case1 at -33 4.53 y=3.17 yaw=0
 note q_case1 Quill Games, the early years | THE LONG WAY ROUND. A board with no short cuts at all. It took his wife four days and she won.
 call lg_box x=-33 y=3.6 z=8.2 w=0.9 h=0.9 d=0.9 al=twhite
 call lg_box x=-33 y=4.35 z=8.2 w=0.8 h=0.6 d=0.8 al=tcase
 call lg_box x=-33 y=4.07 z=8.2 w=0.64 h=0.04 d=0.64 al=qgame3
-place Note_Sign q_case2 at -33 7.73 y=3.3 yaw=0
+place Note_Sign q_case2 at -33 7.73 y=3.17 yaw=0
 note q_case2 Quill Games, the early years | FORTY SQUARES. The first drawing of the board outside, on the back of a menu.
 call lg_box x=-33.05 y=4.19 z=8.2 w=0.2 h=0.2 d=0.2 al=twhite
 call lg_box x=-32.95 y=4.19 z=8.35 w=0.2 h=0.2 d=0.2 al=qgame2
@@ -5968,6 +5967,7 @@ call lg_paint al=twhite c=#f6f5ef
 call lg_paint al=tfloor c=#d9d6cc
 call lg_paint al=tsteel c=#b8bec4
 call lg_paint al=tgold c=#e0ab2c
+call lg_paint al=tname c=#8f6412
 call lg_paint al=tdesk c=#e9e6dc
 call lg_paint al=liftcar c=#c9ced3
 call lg_paint al=liftrim c=#e0ab2c

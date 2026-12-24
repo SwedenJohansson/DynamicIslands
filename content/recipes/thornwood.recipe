@@ -295,7 +295,7 @@ call hives x=0 z=0 r=60 n=2 seed=63
 # --- DEEP 10-25: Tama's cave on the north plateau - the guide's note, his box -----------------------------------------
 call ar_cave x=-55 z=72 h=6 yaw=180 al=tamarock chest=tamachest
 call hw_zone x=-55 z=67 al=tamazone id=tamacave r=4 msg="A cave in a hump of rock on the plateau. Boar tusks hang on cords across its mouth, clicking in the wind - a guide's charm against the King."
-place Note_Paper tamanote at -53.5 66.5 h=6.45 drop yaw=0
+place Note_Paper tamanote at -53.5 66.5 h=7.3 drop yaw=0
 loot tamachest Rope*2;Leather*3;Seed_Banana*2;Bolt*2
 prop tamachest loot.refill=0
 note tamachest Guide's box | Tama's box: leather, rope, banana seed, bolts - a guide's kit, packed and never carried.

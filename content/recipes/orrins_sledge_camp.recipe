@@ -238,7 +238,7 @@ call fz_cairn x=36 z=60 al=rimtower chest=rimcache zal=rimzone zid=rim_top msg="
 place Note_Paper wardenletter at 35.4 61.2 ground y=0.05 drop yaw=40
 # the bear cave (N): its mouth south to the camp, Orrin's trail mark inside, a brown bear in it
 call ar_cave x=-20 z=66 h=5 yaw=180 al=bearcave chest=cavestash
-place Note_Paper trailmark at -19.2 60.6 h=5.5 drop yaw=20
+place Note_Paper trailmark at -19.2 60.6 h=6.3 drop yaw=20
 place Zone_Trigger cavezone at -20 61 h=6.4
 prop cavezone zone.id=bear_cave
 prop cavezone zone.radius=3
@@ -362,4 +362,9 @@ clear at -7.26 13.98 r=1.5 only=TP_BigRock
 
 # (box agent 10-25: generated rocks left hanging over the ground check - cleared)
 clear at 64.04 4.71 r=1.5 all body only=SmallBoulder2
+# (12-24: two of the ridge's boulders were left hanging when the quarry was dug under them - set down)
+clear at 34.9 36.7 r=1.5 all only=TP_BigRock03
+clear at 15.3 46.6 r=1.5 all only=TP_BigRock03
+place TP_BigRock03 - at 34.9 36.7 h=5.2 yaw=208
+place TP_BigRock03 - at 15.3 46.6 h=5.2 yaw=226
 save Orrin's Sledge Camp

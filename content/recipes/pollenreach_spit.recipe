@@ -71,8 +71,8 @@ pop
 clear from 18 60 to 52 64 r=15
 brush raise from 18 60 to 52 64 r=13 s=20 frames=12
 call ni8cave x=34 z=50 h=3.0 yaw=180 al=dunecave
-place Loot_ChestSmall dcavechest at 36.5 45 h=3.45 sit yaw=200
-place Placeable_Lantern_Metal - at 31.4 46 h=3.45 sit
+place Loot_ChestSmall dcavechest at 36.5 45 h=4.6 drop yaw=200
+place Placeable_Lantern_Metal - at 31.4 46 h=4.6 drop
 place "Box Small" pollen3 at 29 26 ground sit yaw=250
 brush flatten at -52 30 r=10 s=20 frames=80
 clear at -52 30 r=11
@@ -156,8 +156,8 @@ call vd_dive x=35 z=-84 h=-11 yaw=20 obj="BoatStranded" al=prwreck crate=prcrate
 note prcrate Research boat's instrument crate | Packed in wool: a calibration lens marked DRIFT CASE, and two tins of the crew's rocket powder.
 loot prcrate story:lens*1;ExplosivePowder*2;Rope*1
 call ni8cave x=-62 z=-10 h=1.6 yaw=180 al=prccave
-place Loot_ChestSmall prccavebox at -59.5 -15 h=2.05 sit yaw=200
-place Placeable_Lantern_Metal - at -64.6 -14 h=2.05 sit
+place Loot_ChestSmall prccavebox at -59.5 -15 h=3.2 drop yaw=200
+place Placeable_Lantern_Metal - at -64.6 -14 h=3.2 drop
 note prccavebox Crab cave stash | A tide-pool cave. Someone kept a dry box above the waterline.
 loot prccavebox Nail*8;Rope*2;Scrap*2
 prop prccavebox loot.refill=0
