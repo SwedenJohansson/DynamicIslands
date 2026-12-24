@@ -85,7 +85,7 @@ namespace DynamicIslands
 			foreach (Renderer r in go.GetComponentsInChildren<Renderer>(false))
 			{
 				if (r == null || !r.enabled || !(r is MeshRenderer || r is SkinnedMeshRenderer)) continue;
-				if (r.bounds.size.sqrMagnitude < 1e-8f) continue;
+				if (r.bounds.size.sqrMagnitude < 1e-8f || r.bounds.size.magnitude > ExtraUpgrades.BigBox) continue;
 				if (!any) { b = r.bounds; any = true; } else b.Encapsulate(r.bounds);
 			}
 			return any;
@@ -426,9 +426,12 @@ namespace DynamicIslands
 				yield return new WaitForSeconds(0.4f);
 			}
 			GameObject sa = UsModelOf(run, u, false), sb = UsModelOf(run, u, true);
-			GameObject a = sa != null ? UsClone(sa, "US_base_" + n, null) : null, b = sb != null ? UsClone(sb, "US_up_" + n, null) : null;
-			// (a held upgrade's copy keeps its own look; a worn one shares the base's model: given the look it has while worn)
-			if (b != null && u.Held == null) { ExtraUpgrades.Untint(b); ExtraUpgrades.TintAll(b, u.Tint, u.Whiten); ExtraUpgrades.Shine(b, u.ShineColor); }
+			GameObject a = sa != null ? UsClone(sa, "US_base_" + n, null) : null;
+			// (a held upgrade's copy keeps its own look; a worn one shares the base's model: copied with the look it has while worn)
+			bool shared = sb != null && u.Held == null;
+			if (shared) { ExtraUpgrades.Untint(sb); ExtraUpgrades.TintAll(sb, u.Tint, u.Whiten); UpgradeParts.Add(sb, u); ExtraUpgrades.Shine(sb, u.ShineColor); }
+			GameObject b = sb != null ? UsClone(sb, "US_up_" + n, null) : null;
+			if (shared) ExtraUpgrades.Untint(sb);
 			if (wear != null) { try { UsTakeOff(wear); } catch { } }
 			if (sa == null || sb == null) { run.Fails++; Fail("upgrade shots: " + n + ": no model to copy (" + (sa == null ? u.BaseName : u.Name) + ")"); yield break; }
 			if (a != null) run.Objs.Add(a);

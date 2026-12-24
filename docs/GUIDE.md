@@ -3956,11 +3956,18 @@ again. Every player sees the same trader with the same offers: the host brings i
 
 #### Extra upgrades
 
-Better versions of Raft's own things to craft. Each one has a strong tint of its own and a few slow **glints** in that
-colour round it (a worn one while it is worn), so an upgrade is told from its base at a glance; the titanium spear is
-a pale, almost white metal instead. One held in the hand is also a little bigger (built
+Better versions of Raft's own things to craft. Each one has a strong tint of its own, a few slow **glints** in that
+colour round it (a worn one while it is worn) and **parts of its own** built onto it: iron corners and a lock on the
+reinforced storages, a magnet on the magnet hook, a second blade on the lumber axe, exhaust pipes on the turbo engine.
+So an upgrade is told from its base at a glance; its icon has two small **arrowheads** in the corner. The titanium
+spear is a pale, almost white metal instead of a strong colour, and the newer ones, from the deep metal detector on,
+are a darker shade. One held in the hand is also a little bigger (built
 ones keep their size, so they still fit on the grid next to other pieces). It sits in the crafting menu next to
 the thing it improves (the **base**), once it is learned at the **upgrade research table** (below):
+
+![The upgrade research table and some upgrades for the raft](images/upgrades-raft.jpg)
+
+![Some upgraded tools and weapons](images/upgrades-gear.jpg)
 
 | Upgrade | What it is | Cost | Base |
 |---|---|---|---|
@@ -4000,9 +4007,29 @@ the thing it improves (the **base**), once it is learned at the **upgrade resear
 | **Studded leather helmet** | A leather helmet with **half again the armour** (12 instead of 8), dark brown, almost black; it lasts twice as long | 2x the leather helmet | Leather helmet |
 | **Studded leather armor** | Leather body armour with **half again the armour** (18 instead of 12), dark brown, almost black; it lasts twice as long | 2x the leather armour | Leather body armour |
 | **Studded leather greaves** | Leather greaves with **half again the armour** (12 instead of 8), dark brown, almost black; they last twice as long | 2x the leather greaves | Leather greaves |
+| **Deep metal detector** | A metal detector that **beeps twice as often**, so a find is homed in on faster; it lasts twice as long | 2x the metal detector | Metal detector |
+| **Long shovel** | A shovel that **digs half again as far** away; it lasts twice as long | 2x the shovel | Shovel |
+| **Long sweep net** | A sweep net that **catches half again as far** away; it lasts twice as long | 2x the sweep net | Sweep net |
+| **Sharp shears** | Shears that **reach half again as far**; they last twice as long | 2x the shears | Shears |
+| **Rapid net launcher** | A net launcher that **reloads and fires again twice as fast** and **shoots half again as far**; it lasts twice as long | 2x the net launcher | Net launcher |
+| **Sturdy fishing rod** | A fishing rod on which **fish bite twice as fast**; it lasts twice as long | 2x the fishing rod | Fishing rod |
+| **Quick hook** | A scrap hook that **pulls in half again as fast** and **picks things up twice as fast**; it lasts twice as long | 2x the scrap hook | Scrap hook |
+| **Hardened spear** | A wooden spear that **hits half again as hard**; it lasts twice as long | 2x the wooden spear | Wooden spear |
+| **Reinforced small storage** | A small storage with **half as many slots again** | 2x the small storage | Small storage |
+| **Reinforced storage box** | A storage with **half as many slots again** | 2x the storage | Storage |
+| **Quick grill** | A simple grill that **cooks twice as fast** | 2x the simple grill | Simple grill |
+| **Induction grill** | An electric grill that **cooks twice as fast** | 2x the electric grill | Electric grill |
+| **Arc furnace** | An electric smelter that **smelts twice as fast** | 2x the electric smelter | Electric smelter |
+| **Long net** | A simple collection net that catches from a **twice as wide** area and holds **twice as many** items | 2x the simple net | Simple collection net |
+| **Greenhouse bed** | A medium crop plot that **waters itself**: its plants never go dry | 2x the medium crop plot | Medium crop plot |
+| **Advanced greenhouse** | An advanced large crop plot that **waters itself** | 2x the advanced large crop plot | Advanced large crop plot |
+| **Comfy hammock** | Sleeping heals **twice as fast** and makes you half as hungry and thirsty; you wake up from death with **75%** health, food and water | 2x the hammock | Hammock |
+| **Winch anchor** | An advanced stationary anchor that **drops and weighs twice as fast** | 2x the advanced stationary anchor | Advanced stationary anchor |
+| **Roaring fireplace** | A fireplace that lights **twice as far** and half again as bright | 2x the fireplace | Fireplace |
 
-None of them needs a new model: they are Raft's own machines and tools, each in a colour of its own (worn ones are tinted
-while they are worn). Raft's purifiers, biofuel refiner and beehive have
+They are Raft's own machines and tools with new parts and a colour of their own (worn ones only while they are worn), so
+they work, fit and are picked up like the thing they improve. Every player sees the same parts. Raft's purifiers,
+biofuel refiner and beehive have
 no upgrade, and neither does the sail (it only steers). A removed reinforced storage, titanium grill or blast furnace
 gives back what it holds, as the base does.
 
@@ -4022,12 +4049,18 @@ same mods for that world, so its saved upgrades stay what they were.
 
 The upgrades are learned at a research table of their own, not with their base: learning the battery doesn't teach
 the large battery. With the option on, the **upgrade research table** is in the crafting menu from the start, next to
-Raft's research table. It is Raft's research table in **violet** and costs **four times** as much.
+Raft's research table. It is Raft's research table in **violet**, with a brass frame, tools and a slowly turning crystal
+of its own, and costs **four times** as much.
 
 It works like Raft's table. Put an item in its slot and press **Research**. The menu lists only the upgrades, with the
 items each one needs; an upgrade can be learned once **every item it costs** is researched there (one of each - a
 titanium grill needs the advanced grill's items and titanium). Press **Learn** and every player can craft it. Raft's
 own things are not in this menu, and the upgrades are not in Raft's.
+
+The list starts with the upgrades that are **ready to learn**, then those with the fewest items left to research; learned
+ones are last. Beside the slot it says how many are learned and how many are ready. **Point at an upgrade** to read
+what it does, which items are still to be researched (green: you carry one) and what it costs, with how many of each you have. **Point at a research item** to read whether it is researched
+here, how many you carry and which upgrades it is for. The research items you carry and can research come first.
 
 The two tables keep **separate** research: what you research at Raft's table doesn't count at the upgrade table, and
 the other way round: an item researched at Raft's table has to be researched again here for an upgrade that

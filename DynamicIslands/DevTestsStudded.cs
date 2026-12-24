@@ -36,7 +36,7 @@ namespace DynamicIslands
 		static void StuddedUnequipAll(Network_Player player)
 		{
 			foreach (Slot_Equip s in Slot_Equip.allEquipSlots.ToList())
-				if (s != null && s.itemInstance != null && s.itemInstance.baseItem.settings_equipment != null) s.RemoveItem(s.itemInstance.Amount);
+				if (s != null && s.itemInstance != null && s.itemInstance.baseItem != null && s.itemInstance.baseItem.settings_equipment != null) s.RemoveItem(s.itemInstance.Amount);
 		}
 
 		static int StuddedArmorValue(Network_Player player)
