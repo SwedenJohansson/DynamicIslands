@@ -446,6 +446,9 @@
     <Compile Include="DevTestsItemHold.cs" />
     <Compile Include="DevTestsStandIn.cs" />
     <Compile Include="DevTestsMpAnswer.cs" />
+    <Compile Include="DevTestsPlayGuest.cs" />
+    <Compile Include="DevTestsSkipAll.cs" />
+    <Compile Include="DevTestsPictureCost.cs" />
     <Compile Include="DevTestsMerge1031.cs" />
     <Compile Include="DevTestsQuestStory1101.cs" />
     <Compile Include="DevTestsQuestDeep.cs" />

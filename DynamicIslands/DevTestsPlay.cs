@@ -225,14 +225,16 @@ namespace DynamicIslands
 		static IEnumerator PlayRoutine(string name)
 		{
 			playMode = "";
-			foreach (string m in new[] { " early", " reloads", " skips", " skips2" })
+			foreach (string m in new[] { " early", " reloads", " skips", " skips2", " guest" })
 				if (name.EndsWith(m)) { playMode = m.Trim(); name = name.Substring(0, name.Length - m.Length).Trim(); }
 			string path = Path.Combine(RecipeFolder, name.EndsWith(".play") ? name : name + ".play");
 			if (!File.Exists(path)) { Fail("play: no file " + path); yield break; }
 			// (12-23: up to 90 s for the world - a play sent just after a new world, while Raft still loaded its landmark
 			// scenes, failed here at once: "host, in a world" with the world there a moment later)
-			for (float t = 0; t < 90 && !(LoadSceneManager.IsGameSceneLoaded && Raft_Network.IsHost); t += 1) yield return new WaitForSecondsRealtime(1);
-			if (!LoadSceneManager.IsGameSceneLoaded || !Raft_Network.IsHost) { Fail("play " + name + ": host, in a world"); yield break; }
+			// (12-24, mode guest: the whole quest played by the second player, the host only brings the island - CIPlayGuest)
+			bool guest = playMode == "guest";
+			for (float t = 0; t < 90 && !(LoadSceneManager.IsGameSceneLoaded && Raft_Network.IsHost != guest); t += 1) yield return new WaitForSecondsRealtime(1);
+			if (!LoadSceneManager.IsGameSceneLoaded || Raft_Network.IsHost == guest) { Fail("play " + name + ": " + (guest ? "player 2" : "host") + ", in a world"); yield break; }
 			List<RLine> lines;
 			try { lines = ExpandRecipe(path); }
 			catch (Exception e) { Fail("play " + name + ": " + e.Message); yield break; }
@@ -251,7 +253,7 @@ namespace DynamicIslands
 				else if (tx.StartsWith("work ", StringComparison.OrdinalIgnoreCase)) { r.Text = tx.Substring(5); works.Add(r); }
 				else if (tx.StartsWith("ifskip ", StringComparison.OrdinalIgnoreCase)) { r.Text = tx.Substring(7); onlies.Add(r); }
 			}
-			if (playMode == "") lines.RemoveAll(onlies.Contains);
+			if (playMode == "" || guest) lines.RemoveAll(onlies.Contains);
 			else { lines = PlayModeLines(lines, playMode, ways, works, onlies); Log("  play " + name + ", mode " + playMode + ": " + lines.Count + " lines"); }
 			yield return EnsureAlive();
 			Network_Player me = RAPI.GetLocalPlayer();
@@ -327,7 +329,12 @@ namespace DynamicIslands
 							for (float w = 0f; w < 40f && planned.Root == null; w += 0.1f) yield return new WaitForSeconds(0.1f);
 							Log("  went to the plan's '" + island + "' (" + (planned.Root != null ? "loaded" : "still not loaded") + ")");
 						}
-						if (planned != null && planned.Root != null) playEntry = planned;
+						if (guest)
+						{
+							yield return GuestIsland(island);
+							if (playEntry == null) { Fail("play " + name + ": player 2 has no copy of '" + island + "'"); yield break; }
+						}
+						else if (planned != null && planned.Root != null) playEntry = planned;
 						else if (planned != null) { Fail("play " + name + ": the plan's '" + island + "' didn't load when the player came"); yield break; }
 						else
 						{
@@ -345,16 +352,16 @@ namespace DynamicIslands
 						}
 						yield return WaitIslandSettled(playEntry, 0.5f, 3f); // (until it is all there and still: 3 s at most, as before)
 						// (a clean start: the crew holds none of the island's story items - an earlier run in this world left them)
-						foreach (StoryItemDef d in StoryItems.Of(IslandCache.PropsOf(playEntry)))
+						if (!guest) foreach (StoryItemDef d in StoryItems.Of(IslandCache.PropsOf(playEntry)))
 						{
 							if (StoryBook.Count(d.Id) > 0) StoryBook.Take(d.Id, StoryBook.Count(d.Id));
 							if (IsTestWorld() && StoryBook.FoundCount(d.Id) > 0) StoryBook.ForgetForTest(d.Id); // (and its finds: a collect step counts them)
 						}
 						// (and empty hands in a test world: after many runs a full inventory took no more loot - 'expect item' failed)
-						if ((SaveAndLoad.CurrentGameFileName ?? "").StartsWith("CI ") && me.Inventory != null) { NotePlayBlueprints(me); me.Inventory.Clear(); }
+						if ((guest || (SaveAndLoad.CurrentGameFileName ?? "").StartsWith("CI ")) && me.Inventory != null) { NotePlayBlueprints(me); me.Inventory.Clear(); }
 						// (12-22: and whole again in a test world - the player waits in the sea while the island comes and can drown
 						// to 2 hp there, then dies at the first knock of the play: lg_08's run died at step 9 that way)
-						if ((SaveAndLoad.CurrentGameFileName ?? "").StartsWith("CI ")) GapBehaviours.Heal("all");
+						if (guest || (SaveAndLoad.CurrentGameFileName ?? "").StartsWith("CI ")) GapBehaviours.Heal("all");
 						Log("  '" + island + "' is in the world at " + playEntry.Position.ToString("F0"));
 						// (a flying island: seen from below, no sky between its underside and its ground - 10-16)
 						if (playEntry.Position.y > IslandSpawner.FlyingThreshold)
@@ -1187,6 +1194,7 @@ namespace DynamicIslands
 					}
 					case "hour":
 						AzureSkyHour(F(t[1]));
+						if (guest) { Log("HOSTDO CITime " + t[1]); yield return new WaitForSeconds(6f); AzureSkyHour(F(t[1])); }
 						yield return new WaitForSeconds(1f);
 						break;
 					case "day":
@@ -1746,7 +1754,11 @@ namespace DynamicIslands
 						Vector3 r = w - playEntry.Position;
 						Log("  " + label + " at " + (r.x + playOffset.x).ToString("0.0") + " " + (r.z + playOffset.y).ToString("0.0") + " y " + w.y.ToString("0.00")
 							+ ", over its floor " + (gap < 0 ? "nothing within 3 m" : gap.ToString("0.00") + " m"));
-						if (a.GetComponentInChildren<UnityEngine.AI.NavMeshAgent>(true) != null) Check(ref ok, gap >= 0 && gap < 0.6f, label + " stands on its floor (gap " + gap.ToString("0.00") + ", under 0.6)");
+						var foot = a.GetComponentInChildren<UnityEngine.AI.NavMeshAgent>(true);
+						// (12-24: one on the run crosses a ramp's lip on the straight line of its path, up to 0.8 m over the dip under it for a
+						// moment - Rootweave's rats coming up at the player; standing there 0.24 m)
+						float most = foot != null && foot.velocity.magnitude > 0.3f ? 1f : 0.6f;
+						if (foot != null) Check(ref ok, gap >= 0 && gap < most, label + (most > 0.6f ? " runs" : " stands") + " on its floor (gap " + gap.ToString("0.00") + ", under " + most.ToString("0.0") + ")");
 					}
 					animalsSeen[label] = at;
 					Dictionary<AI_NetworkBehaviour, Vector3> st = new Dictionary<AI_NetworkBehaviour, Vector3>();
@@ -2187,6 +2199,7 @@ namespace DynamicIslands
 				}
 				pic = RenderCam(cam, 1280, 720).EncodeToJPG(88);
 				LogFrameHits(cam);
+				if (pictureCost) LogPictureCost(cam, file);
 			}
 			finally
 			{

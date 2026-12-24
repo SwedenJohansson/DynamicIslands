@@ -2385,6 +2385,9 @@ scatter DeadTree3 5 at 0 56 r=20 seed=1172 free=2
 scatter SmallBoulder4 9 at 0 56 r=20 seed=1182 free=1.2 as=wildst scale=0.5-1.6 ground y=-0.35 sit
 scatter DeadTree1 5 at -70 -10 r=14 seed=1173 free=2
 scatter SmallBoulder4 9 at -70 -10 r=14 seed=1183 free=1.2 as=wildst scale=0.5-1.6 ground y=-0.35 sit
+clear at -58 -6.7 r=1 all only=^SmallBoulder4
+clear at 1.5 71.3 r=1 all only=^SmallBoulder4
+clear at 0.3 49.1 r=1 all only=^SmallBoulder4
 clear at 0 0 r=150 all only=^(CaravanIsland_SmallRock|BigSharpRock_[15])
 push at 0 0 h=0
 place CaravanIsland_SmallRock_1 wildst at -26.07 -64.25 y=9.42 yaw=206 scale=0.97

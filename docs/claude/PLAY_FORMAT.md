@@ -22,6 +22,9 @@ fights and checks the quest. A plan's test plays a world plan's story the same w
   a ladder the step puts up) is left out with it; `ifskip ` (`ifskip use levd`: what only a player who skipped
   the step must do, such as calling back a lift the skip sent down empty) runs only in a skipped step. The word is
   dropped in every mode.
+- Mode `guest` (12-24): the second player plays the whole quest; run on player 2 after `CIPlayGuest bring <island>` on the
+  host. `hour` steps log `HOSTDO CITime <h>` for the runner to send to the host. `CIPlayGuest state <island>` prints one
+  `GUEST` line per player to compare; `CIPlayGuest end` takes the island away (`DevTestsPlayGuest.cs`).
 - A flying island (`island` line, elevation over 3 m) is checked from below on arrival (`DevTests.FlyingOpenFromBelow`:
   the underside meets the ground at every coast point; rays from below into the rock pass the underside). `CIFlyTest`
   and `CIDeepWorld` (the flying generated `cideep`) run the same check.

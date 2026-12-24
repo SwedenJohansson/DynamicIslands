@@ -1520,13 +1520,13 @@ place Zone_Trigger hilltop at -9 46 y=19.5 yaw=0
 prop hilltop obj.name=hilltop
 prop hilltop zone.id=hilltop
 prop hilltop zone.radius=3
-call lg_box x=0 y=18.55 z=51.65 w=1.2 h=0.7 d=0.5 al=stone
+call lg_box x=0 y=18.59 z=51.65 w=1.2 h=0.78 d=0.5 al=stone
 pop
-push at 0 51.38 h=18.45 yaw=0
+push at 0 51.38 h=18.59 yaw=0
 call lg_ch_9 x=-0.234 y=0 z=0 c=0.06 d=0.05 al=chalkb
 call lg_ch_9 x=0.054 y=0 z=0 c=0.06 d=0.05 al=chalkb
 pop
-push at 0 51.92 h=18.45 yaw=180
+push at 0 51.92 h=18.59 yaw=180
 call lg_ch_1 x=-0.378 y=0 z=0 c=0.06 d=0.05 al=chalkb
 call lg_ch_0 x=-0.09 y=0 z=0 c=0.06 d=0.05 al=chalkb
 call lg_ch_0 x=0.198 y=0 z=0 c=0.06 d=0.05 al=chalkb
