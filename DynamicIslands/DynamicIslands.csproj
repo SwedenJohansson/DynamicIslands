@@ -38,6 +38,11 @@
   <ItemGroup>
     <Compile Include="AwaitExtensions\Engine\ContextHelper.cs" />
     <Compile Include="BlueprintSteps.cs" />
+    <Compile Include="DevTestsMonsterTable.cs" />
+    <Compile Include="MonsterRig.cs" />
+    <Compile Include="MonsterMovesLand.cs" />
+    <Compile Include="MonsterMovesMore.cs" />
+    <Compile Include="MonsterMovesSea.cs" />
     <Compile Include="DevTestsRecipeLeaves.cs" />
     <Compile Include="DevTestsFix35.cs" />
     <Compile Include="DevTestsGhosts.cs" />
