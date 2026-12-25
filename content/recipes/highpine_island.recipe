@@ -59,6 +59,7 @@ place Note_Sign peaksign at -27 32 ground yaw=270
 # ===== The east peak: the lookout's cache, the zipline down to the north shore ===========================================
 place Loot_Chest peakchest at 23 33.5 ground yaw=200
 place ZiplinePath_Landmark zipdown at 25 30 ground
+zipfrom zipdown 28.5 35.5 ground
 zipto zipdown 48 69
 
 # ===== The den: Balboa's bear cave in the east woods, its mouth west; the hoard on its floor ============================
