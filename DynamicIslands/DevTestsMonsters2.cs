@@ -77,7 +77,7 @@ namespace DynamicIslands
 					for (float w = 0f; w < 5f; w += Time.deltaTime) { LookAt(me, straw.Middle); KeepAlive(me); yield return null; if (w > 1f) { went += (straw.transform.position - last).magnitude; froze |= straw.Frozen; } last = straw.transform.position; }
 					MonsterCheck(froze && went < 0.15f, "StrawMan: looked at, it moved " + went.ToString("F2") + " m in 4 s");
 					float d0 = (straw.transform.position - me.FeetPosition).magnitude, near = d0; for (float w = 0f; w < 5f && near > 3f; w += Time.deltaTime) { LookAt(me, me.transform.position * 2f - straw.transform.position); KeepAlive(me); yield return null; near = Mathf.Min(near, (straw.transform.position - me.FeetPosition).magnitude); }
-					MonsterCheck(near < d0 - 2.5f, "StrawMan: not looked at, it came from " + d0.ToString("F1") + " to " + near.ToString("F1") + " m (" + straw.Brain.Now + ", frozen " + straw.Frozen + ", " + MonsterSight(straw, me) + ")");
+					MonsterCheck(near < d0 - 2.5f, "StrawMan: not looked at, it came from " + d0.ToString("F1") + " to " + near.ToString("F1") + " m (" + straw.Brain.Now + ", gave up '" + straw.Brain.GaveUp + "', frozen " + straw.Frozen + ", " + MonsterSight(straw, me) + ")");
 				}
 				MonsterBody chest = MonsterAt("ChestMimic"); if (chest != null) { MonsterStand(me, chest, MonsterNear(chest, 6f, 90f)); yield return new WaitForSeconds(4f); MonsterCheck(!chest.Awake, "ChestMimic: stays shut with a player 6 m away"); }
 				GameMode was = GameModeValueManager.GetCurrentGameModeValue().gameMode;
@@ -102,7 +102,7 @@ namespace DynamicIslands
 			Log("MONSTATE end, " + MonsterBody.All.Count + " (host " + Raft_Network.IsHost + ")");
 		}
 
-		[ConsoleCommand(name: "CIMonsterGuest", docs: "Dev, two players, on the joined one (island 'Monster Meadow' brought by the host): fight (goes to every monster, sees it come and attack, is hit by it or steps back, hits it for 10) / kill (kills every one and finds its body to take from), and 'crag' for the bosses of 'Monster Crag' (CIMonsterLife bosses). Compare CIMonsterState of both after each")]
+		[ConsoleCommand(name: "CIMonsterGuest", docs: "Dev, two players, on the joined one (island 'Monster Meadow' brought by the host): fight (goes to every monster, sees it come and attack, is hit by it or steps back, hits it for 10) / kill (kills every one and finds its body to take from), and 'crag' for the bosses of 'Monster Crag' (CIMonsterLife bosses), and names for only those. Compare CIMonsterState of both after each")]
 		public static void MonsterGuestCommand(string[] args) { StartTest(MonsterGuestRoutine(args ?? new string[0])); }
 
 		static IEnumerator MonsterGuestRoutine(string[] args)
@@ -111,7 +111,7 @@ namespace DynamicIslands
 			bool kill = args.Contains("kill"), there = false; monsterWrong.Clear(); yield return EnsureAlive(); yield return MonsterMeadow(args.Contains("crag") ? MonsterCrag : MonsterIsland, x => there = x); if (!there) { Fail("monster guest: the island isn't here"); yield break; }
 			Network_Player me = RAPI.GetLocalPlayer(); Network_Host host = ComponentManager<Network_Host>.Value;
 			var placed = new HashSet<MonsterKind>(monsterEntry.Root.GetComponentsInChildren<CreatureSpawnPoint>(true).Where(p => p.Kind != null && p.Kind.Monster != null).Select(p => p.Kind.Monster)); MonsterCheck(placed.Count > 0, placed.Count + " kinds placed on " + monsterEntry.HostName);
-			foreach (MonsterKind k in MonsterKinds.All.Where(x => placed.Contains(x)))
+			foreach (MonsterKind k in MonsterKinds.All.Where(x => placed.Contains(x) && (args.Contains(x.Name) || !MonsterKinds.All.Any(y => args.Contains(y.Name)))))
 			{
 				MonsterBody b = MonsterBody.All.FirstOrDefault(x => x != null && x.Kind == k && !x.Dead);
 				// (Raft sends a joined player only the animals near it: go there first)
@@ -125,7 +125,7 @@ namespace DynamicIslands
 				{
 					int acts = 0, last = -1, landed = MonsterFx.Landed; if (k.Shy) LookAt(me, me.transform.position * 2f - b.transform.position); float t = 0f;
 					for (; t < 14f && b != null && !(acts > 0 && MonsterFx.Landed > landed); t += Time.deltaTime) { yield return null; if (b == null) break; if (b.Act >= 0 && b.Act != last) acts++; last = b.Act; if (MonsterFx.Landed == landed) KeepAlive(me); if (k.Shy) LookAt(me, me.transform.position * 2f - b.transform.position); }
-					MonsterCheck(acts > 0, k.Name + ": attacks seen here " + acts + " in " + t.ToString("F1") + " s, hits on this player " + (MonsterFx.Landed - landed)); MonsterCheck(MonsterFx.Landed > landed, k.Name + ": hits this player who stands still"); KeepAlive(me); if (b == null) continue;
+					MonsterCheck(acts > 0, k.Name + ": attacks seen here " + acts + " in " + t.ToString("F1") + " s, hits on this player " + (MonsterFx.Landed - landed) + (b == null ? ", gone" : (b.Frozen ? ", frozen" : "") + ", " + (me.FeetPosition - b.transform.position).magnitude.ToString("F1") + " m away")); MonsterCheck(MonsterFx.Landed > landed, k.Name + ": hits this player who stands still"); KeepAlive(me); if (b == null) continue;
 					float was = h.Value; host.DamageEntity(b.Ai.networkEntity, b.transform, 10f, b.Middle, Vector3.up, EntityType.Player); for (float w = 0f; w < 2f && h.Value >= was; w += 0.1f) yield return new WaitForSeconds(0.1f);
 					MonsterCheck(h.Value < was, k.Name + ": this player's hit took " + (was - h.Value).ToString("F1") + ", now " + h.Value.ToString("F0") + "/" + h.Max.ToString("F0"));
 				}

@@ -171,8 +171,8 @@ namespace DynamicIslands
 			if (!k.Rooted && k.Wakes <= 0f)
 			{
 				Vector3 from = b.transform.position; float went = 0f; Vector3 last = from; bool shot = false;
-				for (float w = 0f; w < 14f && went < 2.5f; w += Time.deltaTime) { yield return null; if (b == null) yield break; went += (b.transform.position - last).magnitude; last = b.transform.position; if (pics && !shot && went > 1.2f) { shot = true; yield return MonsterPicture(b, "walk", 70f); } }
-				MonsterCheck(went > 1f, n + ": strolled " + went.ToString("F1") + " m" + (brain.Now == MonsterBrain.Doing.Follows ? " (follows)" : ""));
+				for (float w = 0f; w < 14f && went < 2.5f; w += Time.deltaTime) { if (k.Shy) LookAt(me, me.transform.position * 2f - b.transform.position); yield return null; if (b == null) yield break; went += (b.transform.position - last).magnitude; last = b.transform.position; if (pics && !shot && went > 1.2f) { shot = true; yield return MonsterPicture(b, "walk", 70f); } }
+				MonsterCheck(went > 1f, n + ": strolled " + went.ToString("F1") + " m" + " (" + brain.Now + (b.Frozen ? ", frozen" : "") + ", the player " + (me.FeetPosition - b.transform.position).magnitude.ToString("F0") + " m away)");
 			}
 			// it notices the player and comes
 			MonsterStand(me, b, k.Rooted ? MonsterNear(b, k.Attacks.Max(a => a.To) * 0.75f * b.Scale, 0f) : MonsterOpen(b, k.Wakes > 0f ? k.Wakes * 0.8f : Mathf.Min(8f, k.Sight * 0.7f))); int hitsBefore = MonsterFx.Landed; float took = 0f, start = (me.FeetPosition - b.transform.position).magnitude;
@@ -242,7 +242,7 @@ namespace DynamicIslands
 				Vector3 p = mid + Quaternion.AngleAxis(a, Vector3.up) * Vector3.forward * r; p.y = 40f; p.y = MonsterThing.Ground(p, 1f, 80f); if (p.y > 39f || p.y < 1.2f) continue;
 				float near = MonsterBody.All.Where(b => b != null && !b.Dead).Select(b => Mathf.Min(new Vector2(b.transform.position.x - p.x, b.transform.position.z - p.z).magnitude, new Vector2(b.Brain.Home.x - p.x, b.Brain.Home.z - p.z).magnitude)).DefaultIfEmpty(99f).Min(); if (near > most) { most = near; best = p; }
 			}
-			if (most > 0f) PlayerMove.To(me, best + Vector3.up * (me.transform.position.y - me.FeetPosition.y + 0.1f), ControllerType.Ground); KeepAlive(me); Log("  the host stands " + most.ToString("F0") + " m from the nearest monster");
+			if (most > 0f) PlayerMove.To(me, best + Vector3.up * (me.transform.position.y - me.FeetPosition.y + 0.1f), ControllerType.Ground); LookAt(me, me.transform.position * 2f - new Vector3(mid.x, me.transform.position.y, mid.z)); /* (the straw man stands still for anyone who looks at it) */ KeepAlive(me); Log("  the host stands " + most.ToString("F0") + " m from the nearest monster");
 		}
 
 		static string MonsterSight(MonsterBody b, Network_Player me)

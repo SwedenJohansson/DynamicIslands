@@ -64,7 +64,7 @@ namespace DynamicIslands.Editor
 			if (!begun) Begin();
 			float dt = Mathf.Min(Time.deltaTime, 0.1f); if (dt <= 0f || move == null) return;
 			if (Time.time > nextBoss) { nextBoss = Time.time + 0.5f; boss = entry != null && spot != null && BossPhases.Has(spot.Props) && BossPhases.InPhase(entry, spot); }
-			if (Now != Doing.Attacks) { Look(); if (Froze()) { Stop(); return; } }
+			if (Now != Doing.Attacks) { Look(); if (Froze()) { Stop(); stuckAt = At; stuckSince = Time.time; farSince = -1f; return; } } // (standing still because it is looked at isn't being stuck)
 			switch (Now)
 			{
 				case Doing.Sleeps: Stop(); break;
@@ -401,7 +401,8 @@ namespace DynamicIslands.Editor
 					if (act.Reach == MonsterReach.Arc && Target != null) { dash = Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward; Face(to - At, dt, 0.4f); }
 				}
 			}
-			else if (kind.Water) { velocity = Vector3.Lerp(velocity, Vector3.zero, dt * 3f); Swim(At, 0f, dt, false); }
+			// (it brakes hard as it begins: one that glides on after a player who backs away can't be got away from)
+			else if (kind.Water) { velocity = Vector3.Lerp(velocity, Vector3.zero, Mathf.Min(1f, dt * 9f)); Swim(At, 0f, dt, false); }
 			if (t < how.Length) return;
 			// done: a rest, shorter for a boss in its second phase
 			float pace = (boss ? 0.65f : 1f) * UnityEngine.Random.Range(0.85f, 1.25f); readyAt[act.Act] = Time.time + act.Pause * pace; nextAttack = Time.time + act.Pause * 0.4f * pace; side = -side;
