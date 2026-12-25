@@ -150,6 +150,19 @@ namespace DynamicIslands
 			for (float end = Time.realtimeSinceStartup + max; ScareScreen.Showing && Time.realtimeSinceStartup < end;) yield return null;
 		}
 
+		/// <summary>The island with the five areas, brought beside the raft by the host; the result: scareEntry.</summary>
+		static IslandWorldState.Entry scareEntry;
+		static IEnumerator ScareBring(Vector3 raft)
+		{
+			QuestRewards.ForgetIsland(ScareIsland);
+			ScareFile(false).Save(IslandSpawner.PathFor(ScareIsland));
+			IslandCache.Forget();
+			Vector3 pos = raft + Vector3.forward * 260f; pos.y = 0f;
+			int before = IslandWorldState.Islands.Count;
+			yield return DynamicIslands.instance.SpawnIslandFile(ScareIsland, pos, true);
+			scareEntry = IslandWorldState.Islands.Skip(before).FirstOrDefault();
+		}
+
 		[ConsoleCommand(name: "CIScareWorld", docs: "Dev, in a world (host): an island with five Scare picture areas - each of the four pictures comes on walking in, for a second over 80 % of the screen with its own scream of two seconds, once, takes no input, follows Raft's volume, and goes at once for a menu or a death. The island stays for CIScareAgain (after CISave, CIMainMenu, CILoadWorld)")]
 		public static void ScareWorldCommand(string[] args) { StartTest(ScareWorldRoutine()); }
 
@@ -159,14 +172,8 @@ namespace DynamicIslands
 			if (!raftPos.HasValue || !Raft_Network.IsHost || DynamicIslands.InEditor()) { Fail("scare world: in a world, as the host"); yield break; }
 			yield return EnsureAlive();
 			bool ok = true;
-			QuestRewards.ForgetIsland(ScareIsland);
-			string path = IslandSpawner.PathFor(ScareIsland);
-			ScareFile(false).Save(path);
-			IslandCache.Forget();
-			Vector3 pos = raftPos.Value + Vector3.forward * 260f; pos.y = 0f;
-			int before = IslandWorldState.Islands.Count;
-			yield return DynamicIslands.instance.SpawnIslandFile(ScareIsland, pos, true);
-			IslandWorldState.Entry e = IslandWorldState.Islands.Skip(before).FirstOrDefault();
+			yield return ScareBring(raftPos.Value);
+			IslandWorldState.Entry e = scareEntry;
 			if (e == null || e.Root == null) { Fail("scare world: the island did not spawn"); yield break; }
 			ScareZone[] zones = e.Root.GetComponentsInChildren<ScareZone>(true);
 			Check(ref ok, zones.Length == 5 && zones.All(z => z.Radius == 3f) && zones.All(z => z.GetComponentsInChildren<Renderer>(true).Length == 0), "scare: five areas on the island, nothing to see of them");
@@ -314,6 +321,62 @@ namespace DynamicIslands
 			QuestRewards.ForgetIsland(ScareIsland);
 			try { File.Delete(IslandSpawner.PathFor(ScareIsland)); } catch { }
 			if (ok) Log("PASS: scare picture after a reload"); else Fail("scare picture after a reload");
+		}
+
+		[ConsoleCommand(name: "CIScareMp", docs: "Dev, two players in a 'CI ...' world: bring (host: the island with the five areas) | in <1-5> (either: walks into that area) | by <1-5> [seconds] (either: stands two metres outside it and looks for that long) | end (host: the island away). in and by write SCAREMP <host or client> ...: the picture and the scream of this game alone")]
+		public static void ScareMpCommand(string[] args) { StartTest(ScareMpRoutine(args ?? new string[0])); }
+
+		static IEnumerator ScareMpRoutine(string[] a)
+		{
+			string what = a.Length > 0 ? a[0] : "", role = Raft_Network.IsHost ? "host" : "client";
+			if (!SmInTestWorld()) { Fail("scare mp: in a test world 'CI ...'"); yield break; }
+			if (what == "bring" && Raft_Network.IsHost)
+			{
+				Vector3? raft = CustomIslandSpawner.RaftPosition;
+				if (raft.HasValue) yield return ScareBring(raft.Value);
+				if (scareEntry == null || scareEntry.Root == null) Fail("scare mp: the island did not spawn"); else Log("PASS: scare mp bring");
+				yield break;
+			}
+			IslandWorldState.Entry e = IslandWorldState.Islands.LastOrDefault(x => x.HostName == ScareIsland);
+			if (e == null) { Fail("scare mp: no '" + ScareIsland + "' here (" + role + ")"); yield break; }
+			if (what == "end" && Raft_Network.IsHost)
+			{
+				PlayerMove.To(RAPI.GetLocalPlayer(), CustomIslandSpawner.RaftPosition.Value + Vector3.up * 3f);
+				IslandWorldState.RemoveIds(new[] { e.Id }, true);
+				QuestRewards.ForgetIsland(ScareIsland);
+				try { File.Delete(IslandSpawner.PathFor(ScareIsland)); } catch { }
+				Log("PASS: scare mp end");
+				yield break;
+			}
+			int n;
+			if ((what != "in" && what != "by") || a.Length < 2 || !int.TryParse(a[1], out n) || n < 1 || n > ScareAt.Length) { Fail("scare mp: bring | in <1-5> | by <1-5> [seconds] | end"); yield break; }
+			yield return EnsureAlive();
+			// (far from the island, on player 2's side it is not there yet: go close first, over an open place)
+			if (e.Root == null) PlayerMove.To(RAPI.GetLocalPlayer(), e.Position + Vector3.up * 14f);
+			for (float end = Time.realtimeSinceStartup + 40f; e.Root == null && Time.realtimeSinceStartup < end;) yield return null;
+			if (e.Root == null) { Fail("scare mp: the island did not load (" + role + ")"); yield break; }
+			ScareZone[] zones = e.Root.GetComponentsInChildren<ScareZone>(true);
+			if (zones.Length != ScareAt.Length) { Fail("scare mp: " + zones.Length + " areas on the island (" + role + ")"); yield break; }
+			float seconds;
+			if (what != "by" || a.Length < 3 || !float.TryParse(a[2], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out seconds)) seconds = what == "by" ? 10f : 4f;
+			Vector3 at = zones[n - 1].transform.position;
+			var pictures = new List<string>();
+			var screams = new List<string>();
+			PlayerMove.To(RAPI.GetLocalPlayer(), what == "in" ? at : at + new Vector3(0f, 0f, -5f));
+			if (what == "by") Log("SCAREMP " + role + " stands by area " + n);
+			float longest = 0f;
+			bool wasShowing = false, wasPlaying = false;
+			for (float end = Time.realtimeSinceStartup + seconds; Time.realtimeSinceStartup < end;)
+			{
+				bool showing = ScareScreen.Showing, playing = ScareScream.Playing;
+				if (showing && !wasShowing) pictures.Add(ScareScreen.LastPicture);
+				if (playing && !wasPlaying) screams.Add(ScareScream.LastScream);
+				if (!showing && wasShowing) longest = Mathf.Max(longest, ScareScreen.LastSeconds);
+				wasShowing = showing; wasPlaying = playing;
+				yield return null;
+			}
+			Network_Player me = RAPI.GetLocalPlayer();
+			Log("SCAREMP " + role + " " + what + " " + n + ": picture " + (pictures.Count == 0 ? "none" : string.Join("+", pictures.ToArray())) + ", scream " + (screams.Count == 0 ? "none" : string.Join("+", screams.ToArray())) + ", " + longest.ToString("F2") + " s, " + Vector3.Distance(me.transform.position, at).ToString("F1") + " m from the middle, " + UnityEngine.Object.FindObjectsOfType<Network_Player>().Length + " players");
 		}
 
 		[ConsoleCommand(name: "CIScareWatch", docs: "Dev, in a world: from now on every scare picture that comes is logged and pictured (shot_scare_<island>_<picture>.png, and the same place after it: ..._after.png) - before a CIPlay that walks through one. CIScareWatch off: no more")]
