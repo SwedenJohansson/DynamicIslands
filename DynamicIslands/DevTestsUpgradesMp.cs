@@ -64,6 +64,7 @@ namespace DynamicIslands
 		}
 
 		static bool umFrames;
+		static readonly System.Reflection.FieldInfo UmChopTimer = AccessTools.Field(typeof(Axe), "chopTimer");
 
 		/// <summary> This game's frame times while umFrames is on: a tool missed by a slow game can be told from one that is not shown </summary>
 		static IEnumerator UmFrameTimes(string what)
@@ -178,7 +179,7 @@ namespace DynamicIslands
 				}
 				Check(ref res[0], not.Count == 0, who + (gear.Count - not.Count) + " of " + gear.Count + " tools taken in hand" + (not.Count > 0 ? "; not: " + string.Join(", ", not.ToArray()) : ""));
 
-				var times = new Dictionary<string, float>();
+				var times = new Dictionary<string, List<float>>();
 				foreach (string item in new[] { "Axe_Stone", "DI_FlintAxe", "Axe", "DI_SharpAxe", "DI_SharpAxe", "DI_SharpAxe" })
 				{
 					Block floor = outer().First();
@@ -198,18 +199,34 @@ namespace DynamicIslands
 					uint id = floor.ObjectIndex;
 					CuSet(true);
 					float t0 = Time.realtimeSinceStartup;
-					while (Time.realtimeSinceStartup - t0 < 15f && floors().Any(b => b.ObjectIndex == id)) { look(); yield return null; }
+					// (how it went: Raft's chop timer starts over when the aim slips to another block; this player's hit, then the host's answer)
+					Axe axe = player.GetComponentsInChildren<Axe>().FirstOrDefault(a => a.gameObject.activeInHierarchy);
+					float counted = -1f, last = 0f, hit = -1f, longest = 0f; int again = 0;
+					while (Time.realtimeSinceStartup - t0 < 15f && floors().Any(b => b.ObjectIndex == id))
+					{
+						look();
+						yield return null;
+						longest = Mathf.Max(longest, Time.unscaledDeltaTime);
+						float now = axe != null ? (float)UmChopTimer.GetValue(axe) : 0f, at = Time.realtimeSinceStartup - t0;
+						if (now > 0f && counted < 0f) counted = at;
+						if (now < last) { if (hit >= 0f) again++; hit = at; }
+						last = now;
+					}
 					bool gone = !floors().Any(b => b.ObjectIndex == id);
 					float took = Time.realtimeSinceStartup - t0;
-					times[item] = times.ContainsKey(item) ? Mathf.Max(times[item], took) : took; // (the slowest of the sharp axe's three)
+					if (!times.ContainsKey(item)) times[item] = new List<float>();
+					times[item].Add(took);
+					Log("  " + item + ": timer from " + counted.ToString("F2") + " s, back to 0 at " + hit.ToString("F2") + " s (" + again + " times before that), floor gone at " + took.ToString("F2") + " s, longest frame " + (longest * 1000f).ToString("F0") + " ms");
 					CuSet(false);
 					yield return CuWait(0.5f);
 					Check(ref res[0], gone, who + item + " chopped a floor off in " + took.ToString("F1") + " s");
 				}
 				foreach (ExtraUpgrades.Upgrade u in gear.Where(x => x.Name == "DI_FlintAxe" || x.Name == "DI_SharpAxe"))
 				{
-					float f = times[u.Name] / times[u.BaseName];
-					Check(ref res[0], f < 0.75f, who + u.Display + ": " + times[u.Name].ToString("F1") + " s against " + times[u.BaseName].ToString("F1") + " s");
+					// (the middle one of the sharp axe's three: one chop can start over on a rocking raft)
+					List<float> t = times[u.Name].OrderBy(x => x).ToList();
+					float middle = t[t.Count / 2], old = times[u.BaseName][0];
+					Check(ref res[0], middle / old < 0.75f, who + u.Display + ": " + middle.ToString("F1") + " s against " + old.ToString("F1") + " s" + (t.Count > 1 ? " (the middle one of " + t.Count + ", the slowest " + t[t.Count - 1].ToString("F1") + " s)" : ""));
 				}
 
 				PlayerMove.To(player, outer().First().transform.position + Vector3.up * 1.2f);
