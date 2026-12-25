@@ -12,7 +12,7 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ## Next version
 - **New: Scare pictures** for horror islands: an area you place in the editor ("Zones & triggers", **Scare picture
   (horror)**). A player who walks in sees a mask, a dark spirit, a demon or a ghost over most of the screen for one
-  second and hears it scream, once.
+  second and hears it scream, once. Players with an older version of the mod see and hear nothing there.
 - **The Long Game: its three horror islands** (Hush, The Deep Count and Wren's Move) have one or two scare pictures each.
 - **Fixed: Bosses that knocked you out with one slap** (players, thanks for the report from Star Fort): five islands
   (Star Fort, The Great Fen, The Last Kingdom, Primeval Park and Twin Forges) have Raft's mother bear as their boss and
