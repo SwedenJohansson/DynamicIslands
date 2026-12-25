@@ -187,9 +187,24 @@ namespace DynamicIslands
 				bool? hit = null; float damage = 0f; yield return MonsterTrial(me, b, a, false, pics, (x, d) => { hit = x; damage = d; });
 				if (b == null || b.Dead) { MonsterCheck(false, n + ": gone in the middle"); yield break; }
 				float want = MonsterFx.DamageOf(b, a); MonsterCheck(hit == true && Mathf.Abs(damage - want) < 0.6f, n + " attack " + a.Act + " (" + a.Reach + "): " + (hit == true ? "hits a player who stands still for " + damage.ToString("F0") : "MISSED a player who stands still") + " (wanted " + want.ToString("F0") + ")");
+				if (k.Water && a.Reach == MonsterReach.Dash)
+				{
+					monsterLow = true; bool low = false; yield return MonsterTrial(me, b, a, false, false, (x, d) => low = x); monsterLow = false;
+					MonsterCheck(low, n + " attack " + a.Act + ": " + (low ? "hits" : "MISSED") + " a player who swims a metre over the sea floor");
+				}
 				if (quick || a.Reach == MonsterReach.Cloud) continue;
 				yield return MonsterTrial(me, b, a, true, false, (x, d) => hit = x);
 				MonsterCheck(hit == false, n + " attack " + a.Act + (hit == true ? ": hits a player who steps aside in time" : ": can be stepped aside from"));
+			}
+
+			// one that lives in the water, left to itself, with the player a metre over the sea floor
+			if (k.Water && b != null)
+			{
+				Vector3 at = MonsterNear(b, 6f, 0f); RaycastHit sand; if (Physics.Raycast(new Vector3(at.x, -0.3f, at.z), Vector3.down, out sand, 60f, 1 << IslandSpawner.TerrainLayer, QueryTriggerInteraction.Ignore)) at.y = sand.point.y + 1f; float up = me.transform.position.y - me.FeetPosition.y;
+				PlayerMove.To(me, at + Vector3.up * up, ControllerType.Water); KeepAlive(me); float over = me.FeetPosition.y - (at.y - 1f); int old = MonsterFx.Landed, tries = brain.Attacked.Sum(); brain.OnlyAct = -1; float t = 0f;
+				for (; t < 20f && MonsterFx.Landed == old && b != null; t += Time.deltaTime) { yield return null; if (MonsterFx.Landed == old) KeepAlive(me); }
+				if (b == null) { MonsterCheck(false, n + ": gone in the middle"); yield break; }
+				MonsterCheck(MonsterFx.Landed > old, n + ": left to itself, " + (MonsterFx.Landed > old ? "hits" : "NEVER hit") + " a player who swims " + over.ToString("F1") + " m over the sea floor, after " + t.ToString("F1") + " s and " + (brain.Attacked.Sum() - tries) + " attack(s), " + (me.FeetPosition - b.transform.position).magnitude.ToString("F1") + " m away, " + MonsterSight(b, me)); KeepAlive(me);
 			}
 
 			// hits on it, from a place where a weapon would look for it
@@ -250,6 +265,8 @@ namespace DynamicIslands
 			Vector3 to = me.FeetPosition + Vector3.up * 0.9f; RaycastHit h; return Physics.Linecast(b.Middle, to, out h, LayerMasks.MASK_Obstruction) && (h.point - to).magnitude > 0.7f ? h.collider.name + " in between" : "in plain sight";
 		}
 
+		/// <summary>In the water: the player swims a metre over the sea floor instead of level with the monster.</summary>
+		static bool monsterLow;
 		static IEnumerator MonsterTrial(Network_Player me, MonsterBody b, MonsterAttack a, bool dodge, bool pics, Action<bool, float> done)
 		{
 			MonsterBrain brain = b.Brain; brain.OnlyAct = 99; float s = b.Scale;
@@ -258,7 +275,7 @@ namespace DynamicIslands
 			float far = Mathf.Lerp(a.From, a.To, a.Reach == MonsterReach.Dash || a.Reach == MonsterReach.Landing || a.Reach == MonsterReach.Throw || a.Reach == MonsterReach.Line ? 0.55f : 0.6f) * s; if (a.Reach == MonsterReach.Cloud) far = a.Ahead * s;
 			Vector3 feet = MonsterOpen(b, far);
 			// (a swimmer: the player's chest as high as its middle, but the feet not in the sand)
-			if (b.Kind.Water) { RaycastHit sand; feet.y = b.Middle.y - 0.9f; if (Physics.Raycast(new Vector3(feet.x, -0.3f, feet.z), Vector3.down, out sand, 60f, 1 << IslandSpawner.TerrainLayer, QueryTriggerInteraction.Ignore)) feet.y = Mathf.Max(feet.y, sand.point.y + 0.15f); feet.y += me.transform.position.y - me.FeetPosition.y; } MonsterStand(me, b, feet); for (int i = 0; i < 5 && !MonsterWet(b) && me.PersonController.controllerType != ControllerType.Ground; i++) { yield return null; MonsterStand(me, b, feet); }
+			if (b.Kind.Water) { RaycastHit sand; feet.y = b.Middle.y - 0.9f; if (Physics.Raycast(new Vector3(feet.x, -0.3f, feet.z), Vector3.down, out sand, 60f, 1 << IslandSpawner.TerrainLayer, QueryTriggerInteraction.Ignore)) feet.y = monsterLow ? sand.point.y + 1f : Mathf.Max(feet.y, sand.point.y + 0.15f); feet.y += me.transform.position.y - me.FeetPosition.y; } MonsterStand(me, b, feet); for (int i = 0; i < 5 && !MonsterWet(b) && me.PersonController.controllerType != ControllerType.Ground; i++) { yield return null; MonsterStand(me, b, feet); }
 			LookAt(me, b.Kind.Shy ? me.transform.position * 2f - b.transform.position : b.Middle); yield return new WaitForSeconds(0.15f);
 			for (float w = 0f; w < 7f && UnityEngine.Object.FindObjectsOfType<MonsterThing>().Length > 0; w += Time.deltaTime) { KeepAlive(me); yield return null; } // (an earlier cloud or boulder gone first)
 			for (float w = 0f; w < 3f && !b.Kind.Shy && Vector3.Angle(b.Holder.forward, Vector3.ProjectOnPlane(me.FeetPosition - b.transform.position, Vector3.up)) > 35f; w += Time.deltaTime) { KeepAlive(me); yield return null; } // (it only strikes at what is before it)
