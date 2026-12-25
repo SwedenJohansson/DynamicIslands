@@ -288,7 +288,7 @@ namespace DynamicIslands.Editor
 		{
 			if (Raft_Network.IsHost) return spots.Any(p => p.Spawned.Contains(ai) || p.Summoned.Contains(ai));
 			if (!CreatureSpawner.IsOnCustomIsland(ai)) return false;
-			return spots.Any(p => p.Kind != null && p.Kind.Type == ai.behaviourType && (p.transform.position - ai.transform.position).sqrMagnitude < 80f * 80f);
+			return spots.Any(p => CreatureSpawner.IsKind(ai, p.Kind) && (p.transform.position - ai.transform.position).sqrMagnitude < 80f * 80f);
 		}
 
 		/// <summary>The ship's monsters as ghosts: see-through, pale and faintly glowing.</summary>

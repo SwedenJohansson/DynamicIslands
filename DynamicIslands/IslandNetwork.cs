@@ -105,6 +105,11 @@ namespace DynamicIslands.Editor
 		/// <summary>Host -> everyone: an animal turned alpha (WorldRandomizer, Big Bruce too): Index = its object index, Offsets = { max health, health }
 		/// as the host gave it then, so other players have it exactly (CreatureSpawner.HostHealth; MatchHealth stays for players who join later). An older version ignores it.</summary>
 		public const int AlphaHealth = 38;
+		/// <summary>Host -> everyone (and each player who joins): which animals carry one of the mod's monsters: Data = "object index:monster:awake:max health:health;..."
+		/// (MonsterNet). An older version ignores it.</summary>
+		public const int Monsters = 50;
+		/// <summary>Host -> everyone: what a monster does now: Index = its animal's object index, Count = MonsterNet's number (an attack, asleep, frozen...), Offsets = x, y, z.</summary>
+		public const int MonsterAct = 51;
 		/// <summary>Both ways: quest mechanics (MechFeatures). Player -> host: Name "carry" (Ids = island, object: pick it up), "drop" (Offsets = x, y, z, yaw
 		/// where it was put down, in its parent's space). Host -> everyone: "held" (Data = the holder's id), "refused" (Data = the asker), "at" (put down there),
 		/// "move" (Offsets = x, y, z, yaw, seconds: a moveto), "collapse" (Ids = island, objects...; Offsets[0] = seconds), "heldlist" (to a joiner: Data =
@@ -717,7 +722,7 @@ namespace DynamicIslands.Editor
 		/// A player drops one from anyone else (AUDIT 11-09 #14: a modified peer could set them on a public lobby).</summary>
 		internal static readonly HashSet<int> HostOnlyKinds = new HashSet<int> {
 			IslandNetMessage.Islands, IslandNetMessage.Remove, IslandNetMessage.SyncRequest, IslandNetMessage.WorldRules,
-			IslandNetMessage.ObjectSet, IslandNetMessage.QuestItemsBack, IslandNetMessage.WorldNewId, IslandNetMessage.AlphaHealth, IslandNetMessage.WorldOptions,
+			IslandNetMessage.ObjectSet, IslandNetMessage.QuestItemsBack, IslandNetMessage.WorldNewId, IslandNetMessage.AlphaHealth, IslandNetMessage.Monsters, IslandNetMessage.MonsterAct, IslandNetMessage.WorldOptions,
 			IslandNetMessage.Randomizer, IslandNetMessage.RogueShark, IslandNetMessage.WorldCopy, IslandNetMessage.WorldSave,
 			IslandNetMessage.StormSeas, IslandNetMessage.WhaleBreach, IslandNetMessage.VendingHatch, IslandNetMessage.StoryChain,
 			IslandNetMessage.QuestCount, IslandNetMessage.CreatureSpots, IslandNetMessage.Announce,
@@ -797,6 +802,7 @@ namespace DynamicIslands.Editor
 							JoinPart("story chain", () => global::DynamicIslands.Editor.StoryChain.Message(), to);
 							JoinPart("quest count", () => global::DynamicIslands.Editor.QuestCount.Message(), to);
 							JoinPart("animal spots", () => CreatureSpawner.SpotsMessage(null), to);
+							JoinPart("monsters", () => MonsterNet.Message(null), to);
 							// (after the animal spots: the randomizer looks at every animal once it comes, and took an island's
 							// animals for Raft's while their spots hadn't come yet)
 							JoinPart("randomizer", () => WorldRandomizer.Message(), to);
@@ -911,6 +917,12 @@ namespace DynamicIslands.Editor
 						break;
 					case IslandNetMessage.AlphaHealth:
 						if (!Raft_Network.IsHost && msg.Offsets != null && msg.Offsets.Length >= 2) CreatureSpawner.HostHealth(unchecked((uint)msg.Index), msg.Offsets[0], msg.Offsets[1]);
+						break;
+					case IslandNetMessage.Monsters:
+						MonsterNet.OnMonsters(msg.Data);
+						break;
+					case IslandNetMessage.MonsterAct:
+						MonsterNet.OnAct(msg);
 						break;
 					case IslandNetMessage.WorldOptions:
 						WorldOptions.OnMessage(msg);

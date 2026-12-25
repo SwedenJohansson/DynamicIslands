@@ -43,6 +43,12 @@
     <Compile Include="MonsterMovesLand.cs" />
     <Compile Include="MonsterMovesMore.cs" />
     <Compile Include="MonsterMovesSea.cs" />
+    <Compile Include="MonsterKinds.cs" />
+    <Compile Include="MonsterLooks.cs" />
+    <Compile Include="MonsterBody.cs" />
+    <Compile Include="MonsterBrain.cs" />
+    <Compile Include="MonsterFx.cs" />
+    <Compile Include="DevTestsMonsters.cs" />
     <Compile Include="DevTestsRecipeLeaves.cs" />
     <Compile Include="DevTestsFix35.cs" />
     <Compile Include="DevTestsGhosts.cs" />

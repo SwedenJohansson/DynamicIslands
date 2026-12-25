@@ -360,7 +360,7 @@ namespace DynamicIslands.Editor
 			for (int i = 0; i < hostile.Count; i++)
 			{
 				if (i % 4 == 0) row = UIKit.Row(kinds, 24f, 3f, "KindRow");
-				string type = hostile[i].Type.ToString();
+				string type = hostile[i].Name.Substring(ContentCatalog.CreaturePrefix.Length);
 				Button b = UIKit.Button(row, hostile[i].Label, () => ToggleKind(type), "Hostile " + hostile[i].Label.ToLowerInvariant() + ": " + hostile[i].Hint, -1, 24f, 11);
 				refresh.Add(() => UIKit.SetActive(b, KindChosen(type)));
 			}

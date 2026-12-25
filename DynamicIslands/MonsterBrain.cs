@@ -1,0 +1,439 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.AI;
+
+namespace DynamicIslands.Editor
+{
+	/// <summary>
+	/// What a monster does, decided on the host only (it is a state of the Raft animal that carries it, so Raft runs it): sleeps or
+	/// strolls near its spot, notices players, follows them, picks its attacks and gives up. The attacks themselves are played and
+	/// decided on each player's machine (MonsterFx): a player who has stepped aside on their own screen isn't hit.
+	/// </summary>
+	public sealed class MonsterBrain : AI_State
+	{
+		public const uint Index = 100;
+		public enum Doing { Sleeps, Strolls, Follows, Attacks, GoesHome }
+
+		public Doing Now { get; private set; }
+		public Network_Player Target { get; private set; }
+		public Vector3 Home;
+		/// <summary>Tests: how often it attacked, by act; and why it last gave up.</summary>
+		public readonly int[] Attacked = new int[4]; public string GaveUp = "";
+		/// <summary>Tests: only this attack (-1: its own choice).</summary>
+		public int OnlyAct = -1;
+
+		MonsterBody body; MonsterKind kind; AI_Movement move; Vector3 goal, dash, velocity, from, stuckAt, landing; float[] readyAt; float nextAttack, nextLook, lookedAt, wakeUntil, restUntil, lostSince = -1f, stuckSince, angryUntil, farSince = -1f, ignoreUntil, nextPath, calmSince, side = 1f;
+		bool begun, haveGoal, aimed, wasLanding; CreatureSpawnPoint spot; IslandWorldState.Entry entry; bool boss; float nextBoss;
+
+		float Speed { get { return CreatureSpawner.SpeedOf(move) * Mathf.Lerp(1f, body.Scale, 0.35f); } }
+		Vector3 At { get { return body.transform.position; } }
+		float Reach { get { return body.Scale; } }
+
+		public void Setup(MonsterBody b) { body = b; kind = b.Kind; readyAt = new float[kind.Attacks.Length]; }
+
+		public override void EnterState() { base.EnterState(); if (Raft_Network.IsHost) Begin(); }
+
+		void Begin()
+		{
+			if (begun) return;
+			begun = true; move = stateMachine != null ? stateMachine.movement : null; Home = At; from = stuckAt = At; calmSince = Time.time;
+			spot = CreatureSpawner.SpotOf(body.Ai); if (spot != null && spot.Summoned.Contains(body.Ai)) spot = null;
+			entry = spot != null ? IslandWorldState.Islands.FirstOrDefault(x => x.Root != null && spot.transform.IsChildOf(x.Root.transform)) : null;
+			if (move != null) move.SetMovementType(kind.Water || kind.Rooted ? MovementType.None : MovementType.NavmeshAgent);
+			if (!kind.Water && !kind.Rooted && Agent != null) { Agent.updateRotation = false; Agent.updateUpAxis = false; Agent.acceleration = 14f; Agent.angularSpeed = 0f; Agent.autoBraking = true; }
+			Now = kind.Wakes > 0f && !body.Awake ? Doing.Sleeps : Doing.Strolls; restUntil = Time.time + UnityEngine.Random.Range(0.5f, 3f);
+		}
+
+		NavMeshAgent Agent { get { return move != null ? move.agent : null; } }
+		bool OnGround { get { NavMeshAgent a = Agent; return a != null && a.enabled && a.isOnNavMesh; } }
+
+		public override void OnWorldShift(Vector3 shift) { Home -= shift; goal -= shift; from -= shift; stuckAt -= shift; landing -= shift; }
+
+		/// <summary>Raft's game mode: how hard its animals hit, and whether they fight at all (Peaceful).</summary>
+		public static EntityVariables Mode(MonsterBody b)
+		{
+			try { return GameModeValueManager.GetDifficultyEntityVariableFromAINetworkBehaviourType(b.Ai.behaviourType); } catch { return null; }
+		}
+		bool Tame { get { EntityVariables v = Mode(body); return v != null && v.isTame; } }
+
+		public override void UpdateState()
+		{
+			if (!Raft_Network.IsHost || body == null || body.Dead) return;
+			if (!begun) Begin();
+			float dt = Mathf.Min(Time.deltaTime, 0.1f); if (dt <= 0f || move == null) return;
+			if (Time.time > nextBoss) { nextBoss = Time.time + 0.5f; boss = entry != null && spot != null && BossPhases.Has(spot.Props) && BossPhases.InPhase(entry, spot); }
+			if (Now != Doing.Attacks) { Look(); if (Froze()) { Stop(); return; } }
+			switch (Now)
+			{
+				case Doing.Sleeps: Stop(); break;
+				case Doing.Strolls: Stroll(dt); break;
+				case Doing.Follows: Follow(dt); break;
+				case Doing.Attacks: Attack(dt); break;
+				case Doing.GoesHome: GoHome(dt); break;
+			}
+		}
+
+		#region Players
+
+		bool Valid(Network_Player p)
+		{
+			if (p == null || p.PlayerScript == null || p.PlayerScript.IsDead || p.PersonController == null || p.PersonController.HasRaftAsParent) return false;
+			if (kind.Water) { try { return Helper.IsValidWaterTarget(p); } catch { return p.FeetPosition.y < 0f; } }
+			return Mathf.Abs(p.FeetPosition.y - At.y) < 7f + kind.Height * Reach;
+		}
+
+		bool Sees(Network_Player p, float far)
+		{
+			Vector3 d = p.FeetPosition + Vector3.up * 0.9f - body.Middle; float m = d.magnitude;
+			if (m > far) return false;
+			d.y = 0f; if (Vector3.Angle(Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward, d) > 110f && m > far * 0.55f) return false;
+			return Helper.HasClearVision(body.Middle, p.FeetPosition + Vector3.up * 0.9f, LayerMasks.MASK_Obstruction, m - 0.6f);
+		}
+
+		/// <summary>Four times a second: wakes, notices a player, forgets one.</summary>
+		void Look()
+		{
+			if (Time.time < nextLook) return;
+			nextLook = Time.time + 0.25f;
+			bool tame = Tame;
+			if (Now == Doing.Follows)
+			{
+				string why = !Valid(Target) ? "the player is gone (on the raft, in the sea or knocked out)" : (Flat(Target.FeetPosition - Home)).magnitude > kind.Leash + 6f * Reach || Flat(At - Home).magnitude > kind.Leash ? "too far from its place" : tame ? "peaceful" : null;
+				if (why != null) { Lose(why); return; }
+				// (a nearer player is the better one, but not back and forth)
+				foreach (Network_Player p in Players.All) if (p != Target && Valid(p) && Dist(p) < Dist(Target) * 0.6f && Sees(p, kind.Sight)) Target = p;
+				if (Sees(Target, kind.Sight * 1.6f * Mathf.Max(1f, Reach))) lostSince = -1f; else if (lostSince < 0f) lostSince = Time.time; else if (Time.time - lostSince > 7f) Lose("lost sight of the player");
+				return;
+			}
+			if (tame) { if (Now == Doing.Sleeps && kind.Name != "ChestMimic" && Players.All.Any(p => p != null && Dist(p) < kind.Wakes * Reach)) Wake(); return; }
+			if (Now == Doing.Sleeps)
+			{
+				foreach (Network_Player p in Players.All) if (Valid(p) && Dist(p) < kind.Wakes * Mathf.Max(1f, Reach)) { Wake(); Target = p; Now = Doing.Follows; lostSince = -1f; nextAttack = wakeUntil; return; }
+				return;
+			}
+			if (Time.time < ignoreUntil) return;
+			Network_Player best = null; float near = float.MaxValue;
+			foreach (Network_Player p in Players.All)
+			{
+				if (!Valid(p)) continue; float d = Dist(p);
+				if (d < near && Flat(p.FeetPosition - Home).magnitude < kind.Leash && Sees(p, (Now == Doing.GoesHome ? 0.5f : 1f) * kind.Sight * Mathf.Max(1f, Mathf.Sqrt(Reach)))) { near = d; best = p; }
+			}
+			if (best != null) Notice(best);
+			else if (kind.Wakes > 0f && Now == Doing.Strolls && Flat(At - Home).magnitude < 2.5f && Time.time - calmSince > 14f && !Players.All.Any(p => p != null && Dist(p) < kind.Sight)) { Now = Doing.Sleeps; Stop(); MonsterNet.SendState(body, MonsterNet.Asleep); }
+		}
+
+		void Wake()
+		{
+			if (!body.Awake) MonsterNet.SendState(body, MonsterNet.Awake);
+			wakeUntil = Time.time + (kind.Name == "StoneGiant" ? 2.2f : 0.9f); calmSince = Time.time; if (Now == Doing.Sleeps) Now = Doing.Strolls;
+		}
+
+		void Notice(Network_Player p)
+		{
+			Target = p; Now = Doing.Follows; lostSince = -1f; farSince = -1f; haveGoal = false; stuckSince = Time.time; stuckAt = At;
+			nextAttack = Mathf.Max(nextAttack, Time.time + 0.6f); side = UnityEngine.Random.value < 0.5f ? -1f : 1f;
+			if (!body.Awake) Wake(); else MonsterNet.SendState(body, MonsterNet.Noticed);
+		}
+
+		void Lose(string why)
+		{
+			GaveUp = why; Target = null; haveGoal = false; calmSince = Time.time;
+			Now = kind.Rooted ? Doing.Strolls : Doing.GoesHome; ignoreUntil = Time.time + (why.StartsWith("can't") ? 6f : 1.5f);
+		}
+
+		/// <summary>Hit (host): whoever stands nearest is the one; one asleep wakes; the straw man forgets that it is looked at.</summary>
+		public void OnHurt(Vector3 at)
+		{
+			if (!begun) Begin();
+			angryUntil = Time.time + 5f; calmSince = Time.time;
+			if (body.Frozen) MonsterNet.SendState(body, MonsterNet.Thawed);
+			if (Tame) { if (!body.Awake) Wake(); return; }
+			if (Now == Doing.Attacks || (Now == Doing.Follows && Target != null)) return;
+			Network_Player best = null; float near = 45f;
+			foreach (Network_Player p in Players.All) if (Valid(p) && Dist(p) < near) { near = Dist(p); best = p; }
+			if (best != null && Flat(best.FeetPosition - Home).magnitude < kind.Leash + 6f) Notice(best); else if (!body.Awake) Wake();
+		}
+
+		/// <summary>The straw man doesn't move while someone looks at it.</summary>
+		bool Froze()
+		{
+			if (!kind.Shy || Now == Doing.Sleeps) return false;
+			if (Time.time < angryUntil || Tame) { if (body.Frozen) MonsterNet.SendState(body, MonsterNet.Thawed); return false; }
+			if (Time.time > lookedAt)
+			{
+				lookedAt = Time.time + 0.12f; bool looked = false;
+				foreach (Network_Player p in Players.All)
+				{
+					if (p == null || p.PlayerScript == null || p.PlayerScript.IsDead || Dist(p) > 32f) continue;
+					Vector3 eye = p.FeetPosition + Vector3.up * 1.6f, ahead = p.transform.forward; float wide = 42f;
+					if (p.IsLocalPlayer && Camera.main != null) { eye = Camera.main.transform.position; ahead = Camera.main.transform.forward; } else ahead.y = 0f;
+					Vector3 d = body.Middle - eye; if (!p.IsLocalPlayer) d.y = 0f;
+					if (Vector3.Angle(ahead, d) < wide && Helper.HasClearVision(eye, body.Middle, LayerMasks.MASK_Obstruction, (body.Middle - eye).magnitude - 0.7f)) { looked = true; break; }
+				}
+				if (looked != body.Frozen) MonsterNet.SendState(body, looked ? MonsterNet.Froze : MonsterNet.Thawed);
+			}
+			return body.Frozen;
+		}
+
+		#endregion
+
+		#region Getting about
+
+		static Vector3 Flat(Vector3 v) { v.y = 0f; return v; }
+		float Dist(Network_Player p) { Vector3 d = p.FeetPosition - At; if (!kind.Water) { if (Mathf.Abs(d.y) < 3f) d.y = 0f; } else d = p.FeetPosition + Vector3.up * 0.9f - body.Middle; return d.magnitude; }
+		float Yaw { get { return move != null && move.model != null ? move.model.eulerAngles.y : body.transform.eulerAngles.y; } }
+
+		void Face(Vector3 dir, float dt, float share = 1f)
+		{
+			dir.y = 0f; if (dir.sqrMagnitude < 0.0004f) return;
+			float turn = kind.Turn / Mathf.Max(1f, Mathf.Sqrt(Reach)) * share, y = Mathf.MoveTowardsAngle(Yaw, Quaternion.LookRotation(dir).eulerAngles.y, turn * dt);
+			if (move.model != null) move.model.rotation = Quaternion.Euler(0f, y, 0f); else body.transform.rotation = Quaternion.Euler(0f, y, 0f);
+		}
+
+		void Stop()
+		{
+			velocity = Vector3.zero; haveGoal = false;
+			if (OnGround && (Agent.hasPath || Agent.velocity.sqrMagnitude > 0.01f)) { Agent.ResetPath(); Agent.velocity = Vector3.zero; }
+		}
+
+		/// <summary>One step towards a place. Returns false when there is no way there.</summary>
+		bool Go(Vector3 to, float speed, float dt, bool face = true)
+		{
+			if (kind.Rooted) { Face(to - At, dt); return true; }
+			if (kind.Water) return Swim(to, speed, dt, face);
+			NavMeshAgent a = Agent;
+			if (!OnGround)
+			{
+				// (Raft turns it off for a moment when the world shifts; else it stands beside its ground: put back on it)
+				if (a != null && a.enabled && Time.time > nextPath) { nextPath = Time.time + 1f; NavMeshHit back; if (NavMesh.SamplePosition(At, out back, 6f, Filter(a)) || NavMesh.SamplePosition(Home, out back, 6f, Filter(a))) a.Warp(back.position); }
+				return true;
+			}
+			a.speed = speed; a.isStopped = false; bool way = true;
+			if (Time.time > nextPath || (to - goal).sqrMagnitude > 1f)
+			{
+				nextPath = Time.time + 0.3f; goal = to; NavMeshHit hit;
+				if (NavMesh.SamplePosition(to, out hit, 3f, Filter(a))) a.SetDestination(hit.position); else way = false;
+			}
+			if (!a.pathPending && a.hasPath && a.pathStatus != NavMeshPathStatus.PathComplete) way = false;
+			Vector3 v = a.desiredVelocity.sqrMagnitude > 0.02f ? a.desiredVelocity : a.velocity;
+			if (face) Face(v, dt);
+			// (turns on the spot before it walks the other way: nothing runs backwards)
+			float off = v.sqrMagnitude > 0.02f ? Vector3.Angle(Flat(v), Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward) : 0f;
+			a.speed = speed * (kind.Name == "GiantCrab" ? 1f : Mathf.Clamp01(1.25f - off / 110f));
+			return way;
+		}
+
+		static NavMeshQueryFilter Filter(NavMeshAgent a) { return new NavMeshQueryFilter { agentTypeID = a.agentTypeID, areaMask = NavMesh.AllAreas }; }
+		static int solid; static readonly RaycastHit[] ahead = new RaycastHit[8];
+
+		/// <summary>In the water: straight on, round what stands in the way, never out of the sea nor into its floor.</summary>
+		bool Swim(Vector3 to, float speed, float dt, bool face)
+		{
+			if (solid == 0) solid = (int)LayerMasks.MASK_GroundMask_NonRaft | (int)LayerMasks.MASK_Obstruction | (1 << IslandSpawner.TerrainLayer);
+			float r = Mathf.Max(0.35f, kind.Radius * Reach * 0.8f), half = kind.Height * Reach * 0.5f; Vector3 at = At, want = to - at;
+			float top = -half * 2f - 0.35f; want = want.normalized * speed * Mathf.Clamp01(want.magnitude / 1.2f);
+			Vector3 mid = at + Vector3.up * half; int n = want.sqrMagnitude < 0.01f ? 0 : Physics.SphereCastNonAlloc(mid - want.normalized * 0.3f, r * 0.8f, want.normalized, ahead, 2.2f * r + 0.9f, solid, QueryTriggerInteraction.Ignore);
+			bool way = true;
+			for (int i = 0; i < n; i++)
+			{
+				RaycastHit h = ahead[i]; if (h.collider == null || h.collider.transform.IsChildOf(body.transform) || h.collider.GetComponentInParent<Network_Player>() != null || h.collider.GetComponentInParent<AI_NetworkBehaviour>() != null) continue;
+				Vector3 normal = h.distance <= 0f ? Vector3.up : h.normal; float close = 1f - Mathf.Clamp01(h.distance / (2.2f * r + 0.9f)); way &= close < 0.9f;
+				// (along it, and a little to its own side and up)
+				Vector3 along = Vector3.ProjectOnPlane(want, normal); if (along.magnitude < speed * 0.35f) along += Vector3.Cross(Vector3.up, normal) * side * speed * 0.6f + Vector3.up * speed * 0.5f;
+				want = Vector3.Lerp(want, along + normal * speed * close * 0.7f, 0.35f + 0.65f * close); break;
+			}
+			velocity = Vector3.Lerp(velocity, want, 1f - Mathf.Exp(-dt * 2.6f)); Vector3 next = at + velocity * dt;
+			RaycastHit floor; if (Physics.Raycast(new Vector3(next.x, mid.y + 0.5f, next.z), Vector3.down, out floor, half + 1.6f, solid, QueryTriggerInteraction.Ignore) && next.y < floor.point.y + 0.35f) next.y = Mathf.MoveTowards(next.y, floor.point.y + 0.35f, dt * 2f);
+			if (next.y > top) next.y = Mathf.MoveTowards(next.y, top, dt * 3f);
+			body.transform.position = next; if (face) Face(velocity, dt);
+			return way;
+		}
+
+		/// <summary>Not getting on for a while although it wants to: true (and starts counting anew).</summary>
+		bool Stuck(float seconds)
+		{
+			if ((At - stuckAt).sqrMagnitude > 0.35f) { stuckAt = At; stuckSince = Time.time; return false; }
+			if (Time.time - stuckSince < seconds) return false;
+			stuckSince = Time.time; return true;
+		}
+
+		void Stroll(float dt)
+		{
+			if (Time.time < wakeUntil || kind.Rooted) { if (kind.Rooted) velocity = Vector3.zero; return; }
+			if (!haveGoal)
+			{
+				if (kind.Water) Swim(At, 0f, dt, false);
+				if (Time.time < restUntil) return;
+				float a = UnityEngine.Random.value * Mathf.PI * 2f, r = UnityEngine.Random.Range(2.5f, Mathf.Min(9f, kind.Leash * 0.4f)); Vector3 to = Home + new Vector3(Mathf.Cos(a) * r, 0f, Mathf.Sin(a) * r);
+				if (kind.Water) to.y = Home.y + UnityEngine.Random.Range(-1.5f, 1.5f);
+				else { NavMeshHit h; if (!OnGround || !NavMesh.SamplePosition(to, out h, 3f, Filter(Agent)) || Mathf.Abs(h.position.y - Home.y) > 5f) { restUntil = Time.time + 1f; return; } to = h.position; }
+				goal = to; from = At; haveGoal = true; nextPath = 0f; stuckSince = Time.time; stuckAt = At;
+			}
+			Vector3 g = goal; bool way = Go(g, kind.Walk * Speed, dt);
+			if ((kind.Water ? (At - g) : Flat(At - g)).magnitude < 0.8f + 0.3f * kind.Radius || !way || Stuck(3f)) { Stop(); restUntil = Time.time + UnityEngine.Random.Range(2f, 7f); }
+		}
+
+		void GoHome(float dt)
+		{
+			bool way = Go(Home, Mathf.Lerp(kind.Walk, kind.Run, 0.35f) * Speed, dt);
+			if ((kind.Water ? At - Home : Flat(At - Home)).magnitude < 1.6f) { Stop(); Now = Doing.Strolls; calmSince = Time.time; restUntil = Time.time + 2f; return; }
+			// (no way home and nobody near to see it: put back)
+			if ((!way || Stuck(4f)) && !Players.All.Any(p => p != null && Dist(p) < 25f))
+			{
+				if (kind.Water) body.transform.position = Home; else { NavMeshHit h; if (Agent != null && NavMesh.SamplePosition(Home, out h, 6f, Filter(Agent)) && Agent.enabled) Agent.Warp(h.position); }
+			}
+		}
+
+		void Follow(float dt)
+		{
+			if (Target == null) { Lose("no player"); return; }
+			Vector3 to = Target.FeetPosition, d = to - At; float dist = Dist(Target);
+			if (Time.time < wakeUntil) { Face(d, dt, 0.5f); return; }
+			if (Time.time >= nextAttack && Choose(dist, d)) return;
+			// its best distance: where its nearest attack reaches
+			float close = kind.Attacks.Where(a => a.Weight > 0f && a.From <= 1.3f).Select(a => a.To).DefaultIfEmpty(2f).Max() * Reach * 0.72f;
+			bool rest = Time.time < nextAttack;
+			if (dist > close || kind.Water)
+			{
+				Vector3 g = to; if (kind.Water) { g = to + Vector3.up * (0.9f - kind.Height * Reach * 0.5f); if (rest && dist < close * 1.7f) g = At - Flat(d).normalized * 2f + Vector3.Cross(Vector3.up, Flat(d).normalized) * side * 2.5f; }
+				bool way = Go(g, (rest && dist < close * 2f ? Mathf.Lerp(kind.Walk, kind.Run, 0.4f) : kind.Run) * Speed, dt, !(kind.Water && rest && dist < close * 1.7f));
+				if (kind.Water && rest && dist < close * 1.7f) Face(d, dt);
+				// it can't come to them (a rock, a ledge): after a while it gives up, unless it can throw
+				bool stuck = Stuck(4.5f); if (!way || stuck) { if (farSince < 0f) farSince = Time.time; if (stuck || Time.time - farSince > 6f) { bool throws = kind.Attacks.Any(a => a.Reach == MonsterReach.Throw) && dist < 18f; farSince = -1f; if (!throws) Lose("can't get to the player"); } } else farSince = -1f;
+			}
+			else { Stop(); stuckSince = Time.time; farSince = -1f; Face(d, dt); }
+		}
+
+		#endregion
+
+		#region Attacks
+
+		bool Choose(float dist, Vector3 d)
+		{
+			float off = Vector3.Angle(Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward, Flat(d)), sum = 0f; MonsterAttack pick = null; float reach = Mathf.Max(0.6f, Reach);
+			foreach (MonsterAttack a in kind.Attacks)
+			{
+				if (a.Weight <= 0f || (a.Boss && !boss) || (OnlyAct >= 0 && a.Act != OnlyAct) || Time.time < readyAt[a.Act]) continue;
+				if (dist < a.From * reach || dist > a.To * reach) continue;
+				if (a.Angle < 300f && off > 50f && a.Reach != MonsterReach.Ring && a.Reach != MonsterReach.Ball) continue;
+				if (!kind.Water && dist > 3f && a.Reach != MonsterReach.Throw && Mathf.Abs(d.y) > 1.6f + 0.35f * dist) continue;
+				if (a.Reach == MonsterReach.Dash && !kind.Water && !Clear(Target.FeetPosition)) continue;
+				if (dist > 2.5f && !Sees(Target, 60f)) continue;
+				sum += a.Weight; if (UnityEngine.Random.value * sum <= a.Weight) pick = a;
+			}
+			if (pick == null) return false;
+			Start(pick); return true;
+		}
+
+		/// <summary>The ground runs on straight to there (no wall, no edge).</summary>
+		bool Clear(Vector3 to) { NavMeshHit h; return OnGround && !NavMesh.Raycast(At, to, out h, Filter(Agent)); }
+
+		MonsterAttack act; float began;
+		void Start(MonsterAttack a)
+		{
+			act = a; began = Time.time; aimed = wasLanding = false; Now = Doing.Attacks; Attacked[a.Act]++; from = At; dash = Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward;
+			if (OnGround) { Agent.ResetPath(); Agent.velocity = Vector3.zero; }
+			MonsterNet.SendAct(body, a.Act, Target != null ? Target.FeetPosition : At + dash * 3f);
+		}
+
+		/// <summary>Tests and the boss phase: starts this act now, whatever the distance.</summary>
+		public bool Force(int which)
+		{
+			if (!Raft_Network.IsHost || body.Dead || which < 0 || which >= kind.Attacks.Length) return false;
+			if (!begun) Begin(); if (!body.Awake) Wake(); if (Target == null) Target = Players.All.Where(p => p != null).OrderBy(p => Dist(p)).FirstOrDefault();
+			Start(kind.Attacks[which]); return true;
+		}
+
+		void Attack(float dt)
+		{
+			MonsterMoves m = body.Moves; float t = Time.time - began; if (m == null) { Now = Doing.Follows; return; }
+			MonsterAct how = act.Act < m.Acts.Length ? m.Acts[act.Act] : null; if (how == null) { Now = Doing.Follows; return; }
+			float hit = how.Hits.Length > 0 ? how.Hits[0] : how.Length * 0.5f, go = act.Reach == MonsterReach.Dash || act.Reach == MonsterReach.Landing ? act.GoFrom : hit;
+			Vector3 to = Target != null ? Target.FeetPosition : At + dash;
+			if (act.Reach != MonsterReach.None && t < go - (act.Reach == MonsterReach.Landing ? 0f : act.Locks)) { if (Target != null) Face(to - At, dt, 0.85f); }
+			else if (!aimed)
+			{
+				// from here on it is decided where it goes: everyone sees the spot
+				aimed = true; dash = Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward; from = At; landing = to;
+				if (act.Reach == MonsterReach.Landing)
+				{
+					Vector3 d = Flat(to - At); float far = Mathf.Min(d.magnitude, act.To * Reach * 1.05f); landing = At + d.normalized * far; NavMeshHit h;
+					landing = OnGround && NavMesh.Raycast(At, landing, out h, Filter(Agent)) ? h.position : OnGround && NavMesh.SamplePosition(landing, out h, 2.5f, Filter(Agent)) ? h.position : At; dash = d.sqrMagnitude > 0.01f ? d.normalized : dash;
+				}
+				else if (act.Reach == MonsterReach.Dash && kind.Water && Target != null) dash = (to + Vector3.up * 0.9f - body.Middle).normalized;
+				if (act.Reach == MonsterReach.Landing || act.Reach == MonsterReach.Throw || act.Reach == MonsterReach.Line) MonsterNet.SendAim(body, act.Reach == MonsterReach.Line ? At + dash * act.Ahead * Reach : landing);
+			}
+			if (aimed && act.GoTo > act.GoFrom && t >= act.GoFrom && t <= act.GoTo + dt)
+			{
+				if (act.Reach == MonsterReach.Landing)
+				{
+					float q = Mathf.Clamp01((t - act.GoFrom) / (act.GoTo - act.GoFrom)); Vector3 next = Vector3.Lerp(from, landing, q);
+					if (OnGround) { Agent.Move(next - At); } wasLanding = true; Face(dash, dt, 2f);
+				}
+				else
+				{
+					// (starts and ends softly; a wall or the end of its ground stops it)
+					float q = Mathf.InverseLerp(act.GoFrom, act.GoTo, t), v = act.GoSpeed * Mathf.Lerp(1f, Reach, 0.5f) * Mathf.Clamp01(Mathf.Min(q * 6f, (1f - q) * 4f)); Vector3 step = dash * v * dt;
+					if (kind.Water) { velocity = dash * v; Swim(At + dash * 4f, v, dt, false); } else if (OnGround) Agent.Move(step);
+					if (act.Reach == MonsterReach.Arc && Target != null) { dash = Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward; Face(to - At, dt, 0.4f); }
+				}
+			}
+			else if (kind.Water) { velocity = Vector3.Lerp(velocity, Vector3.zero, dt * 3f); Swim(At, 0f, dt, false); }
+			if (t < how.Length) return;
+			// done: a rest, shorter for a boss in its second phase
+			float pace = (boss ? 0.65f : 1f) * UnityEngine.Random.Range(0.85f, 1.25f); readyAt[act.Act] = Time.time + act.Pause * pace; nextAttack = Time.time + act.Pause * 0.4f * pace; side = -side;
+			Now = Target != null ? Doing.Follows : Doing.GoesHome; stuckAt = At; stuckSince = Time.time; nextPath = 0f;
+			if (kind.Name == "TinLion" && act.Act != 2 && ++wound >= (boss ? 5 : 3)) { wound = 0; Start(kind.Attacks[2]); }
+		}
+		int wound;
+
+		#endregion
+	}
+
+	/// <summary>
+	/// The ground monsters walk on: two sizes of walker of their own (Raft's animals' ones are for theirs). An island gets the
+	/// ground of the sizes it needs, built with its animals' (CreatureSpawner.BuildNavMesh).
+	/// </summary>
+	public static class MonsterGround
+	{
+		static NavMeshBuildSettings small, big; static bool made;
+		static void Make()
+		{
+			if (made) return;
+			made = true;
+			small = NavMesh.CreateSettings(); small.agentRadius = 0.45f; small.agentHeight = 1.1f; small.agentClimb = 0.45f; small.agentSlope = 42f;
+			big = NavMesh.CreateSettings(); big.agentRadius = 0.85f; big.agentHeight = 2.3f; big.agentClimb = 0.55f; big.agentSlope = 38f;
+		}
+
+		/// <summary>The walker a monster of this size needs (null: it doesn't walk).</summary>
+		public static int? For(MonsterKind k, float size)
+		{
+			if (k == null || k.Water || k.Rooted) return null;
+			Make(); return k.Radius * size > 0.62f || k.Height * size > 2.6f ? big.agentTypeID : small.agentTypeID;
+		}
+
+		/// <summary>The build settings of one of ours (false: not ours).</summary>
+		public static bool Settings(int agentType, ref NavMeshBuildSettings s)
+		{
+			if (!made) return false;
+			if (agentType == small.agentTypeID) { s = small; return true; }
+			if (agentType == big.agentTypeID) { s = big; return true; }
+			return false;
+		}
+
+		/// <summary>Host: the animal that carries it walks on that ground, as wide as the monster.</summary>
+		public static void Fit(AI_NetworkBehaviour ai, MonsterKind k, float size)
+		{
+			int? type = For(k, size); if (type == null) return;
+			foreach (NavMeshAgent a in ai.GetComponentsInChildren<NavMeshAgent>(true))
+			{
+				bool on = a.enabled; a.enabled = false;
+				// (the agent's own sizes grow with the animal's scale)
+				float by = Mathf.Max(0.05f, ai.transform.localScale.x); a.agentTypeID = type.Value; a.radius = k.Radius * size * 0.8f / by; a.height = k.Height * size * 0.9f / by; a.baseOffset = 0f; a.obstacleAvoidanceType = ObstacleAvoidanceType.LowQualityObstacleAvoidance; a.stoppingDistance = 0.2f;
+				a.enabled = on;
+			}
+		}
+	}
+}

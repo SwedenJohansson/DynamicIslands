@@ -61,7 +61,7 @@ namespace DynamicIslands.Editor
 		/// <summary>The part lists an animal should have now ("A+B"), or "" for none.</summary>
 		public static string KeyOf(AI_NetworkBehaviour ai)
 		{
-			if (ai == null || !MonsterDifficulty.IsMonsterType(ai.behaviourType)) return "";
+			if (ai == null || !MonsterDifficulty.IsMonsterType(ai.behaviourType) || MonsterBody.Of(ai) != null) return "";
 			string kind = KindOf(ai.behaviourType), key = "";
 			if (RogueShark.IsRogue(ai)) key = RogueShark.Giant || ai.ObjectIndex == giantIndex ? "SharkGiant" : "SharkRogue";
 			else

@@ -31,7 +31,7 @@ namespace DynamicIslands.Editor
 
 		/// <summary>Name of marker parts (ground ring, labels) that only help in the editor and are never tinted.</summary>
 		public const string MarkerOnly = "CI_NoTint";
-		const string CreaturePrefix = "Creature_";
+		public const string CreaturePrefix = "Creature_";
 		const string NotePrefix = "Note_";
 
 		public enum Movement { Land, Water, Air }
@@ -42,7 +42,11 @@ namespace DynamicIslands.Editor
 			public string Label, Category, Hint;
 			public float Length, Height;
 			public Movement Moves;
-			public string Name { get { return CreaturePrefix + Type; } }
+			/// <summary>One of the mod's own monsters (Type is then only the Raft animal that carries it); null: a Raft animal.</summary>
+			public MonsterKind Monster;
+			public string Name { get { return CreaturePrefix + (Monster != null ? Monster.Name : Type.ToString()); } }
+			/// <summary>Whether this kind is that Raft animal itself (a monster never is, though one carries it).</summary>
+			public bool Is(AI_NetworkBehaviourType type) { return Monster == null && Type == type; }
 		}
 
 		static CreatureKind K(AI_NetworkBehaviourType type, string label, string category, float length, float height, string hint, Movement moves = Movement.Land)
@@ -51,7 +55,7 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>The creatures offered in the editor (Raft's own animals; bosses, NPCs and the shark are left out).</summary>
-		public static readonly CreatureKind[] Creatures =
+		public static readonly CreatureKind[] Creatures = new CreatureKind[]
 		{
 			K(AI_NetworkBehaviourType.Chicken, "Chicken", CatchableCategory, 0.5f, 0.5f, "catch it with Raft's net launcher and keep it on the raft: lays eggs"),
 			K(AI_NetworkBehaviourType.Goat, "Goat", CatchableCategory, 1.1f, 1f, "catch it with Raft's net launcher: gives milk on the raft"),
@@ -77,7 +81,7 @@ namespace DynamicIslands.Editor
 			K(AI_NetworkBehaviourType.Stingray, "Stingray", SeaCategory, 1.5f, 0.3f, "glides over the sea floor", Movement.Water),
 			K(AI_NetworkBehaviourType.Dolphin, "Dolphin", SeaCategory, 2.2f, 0.8f, "swims around", Movement.Water),
 			K(AI_NetworkBehaviourType.Whale, "Whale", SeaCategory, 12f, 4f, "a huge, harmless whale", Movement.Water),
-		};
+		}.Concat(MonsterKinds.All.Select(m => new CreatureKind { Type = AI_NetworkBehaviourType.Boar, Monster = m, Label = m.Label, Category = m.Water ? SeaCategory : HostileCategory, Length = m.Length, Height = m.Height, Hint = m.Hint, Moves = m.Moves })).ToArray();
 
 		static readonly Dictionary<string, CreatureKind> byName = Creatures.ToDictionary(c => c.Name);
 
@@ -359,6 +363,7 @@ namespace DynamicIslands.Editor
 
 		static GameObject BuildPrototype(CreatureKind k)
 		{
+			if (k.Monster != null) return BuildMonster(k);
 			GameObject model, proto;
 			if (models.TryGetValue(k.Type, out model) && model != null)
 			{
@@ -376,6 +381,28 @@ namespace DynamicIslands.Editor
 			proto.transform.localPosition = Vector3.zero;
 			AddLabel(proto.transform, k.Label, Mathf.Max(k.Height, 0.4f) + 0.5f);
 			return proto;
+		}
+
+		/// <summary>One of the mod's own monsters in the editor: a marker until its model is loaded (MonsterStatue changes it then).</summary>
+		static GameObject BuildMonster(CreatureKind k)
+		{
+			GameObject proto = BuildMarker(k);
+			proto.transform.localPosition = Vector3.zero;
+			AddLabel(proto.transform, k.Label, k.Height + 0.5f);
+			MonsterStatue s = proto.AddComponent<MonsterStatue>(); s.Monster = k.Monster.Name; s.Show(false);
+			return proto;
+		}
+
+		/// <summary>Editor: loads the monsters' models a little at a time, and gives the object list their pictures.</summary>
+		public static void LoadMonsters()
+		{
+			if (DynamicIslands.instance == null) return;
+			DynamicIslands.instance.StartCoroutine(MonsterLooks.LoadAll(m =>
+			{
+				GameObject proto = PlaceableCatalog.Get(CreaturePrefix + m.Name);
+				MonsterStatue s = proto != null ? proto.GetComponent<MonsterStatue>() : null;
+				if (s != null && !s.Shown) { s.Show(true); ObjectThumbnails.Forget(CreaturePrefix + m.Name); }
+			}));
 		}
 
 		static readonly Dictionary<AI_NetworkBehaviourType, GameObject> models = new Dictionary<AI_NetworkBehaviourType, GameObject>();
@@ -424,7 +451,7 @@ namespace DynamicIslands.Editor
 			foreach (CreatureKind k in Creatures)
 			{
 				GameObject current = PlaceableCatalog.Get(k.Name);
-				if (current == null || !models.ContainsKey(k.Type) || current.transform.Find("Marker") == null) continue;
+				if (k.Monster != null || current == null || !models.ContainsKey(k.Type) || current.transform.Find("Marker") == null) continue;
 				PlaceableCatalog.AddCustom(k.Name, BuildPrototype(k), k.Category, k.Label);
 				UnityEngine.Object.Destroy(current);
 				ObjectThumbnails.Forget(k.Name);
