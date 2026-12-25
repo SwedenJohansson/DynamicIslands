@@ -96,6 +96,10 @@ place Zone_Trigger lakebed at 2 28 h=-6
 place SmallBoulder3 - at 12 35 h=-8 sit scale=1.2 rot=0,0,25
 place SmallBoulder3 - at 14.5 35 h=-8 sit scale=1.2 rot=0,0,-25
 place Zone_Trigger cleftair at 13.2 35 h=-6.5
+# (12-25, CILakeOut: nobody got out of the lake again, not onto its shore and not onto the islet - banks of 45-60 degrees, and three of the
+# fragments lie on its floor: a plank ramp at the path's foot on the south shore and one on the islet's south side)
+ramp Block_Floor_Wood from -7.56 16.83 -1.25 to -7.56 13.32 0.92 len=1.5 top=0
+ramp Block_Floor_Wood from 2.21 15.61 -1.25 to 2.21 19.18 0.96 len=1.5 top=0
 place Zone_Atmosphere cleftbubbles at 13.2 35 h=-6.5
 place Loot_SunkenBarrel sunkcase at -11 26 h=-7 drop
 place Zone_Atmosphere starglow at 2 28 h=6

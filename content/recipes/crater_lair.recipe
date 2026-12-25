@@ -115,7 +115,10 @@ place Zone_Trigger hangar at -37.6 -4.0 h=2
 # top level with the walkway (1.0), as the glacier crevasse ladders that work)
 # (REACH 10-29: level with the walkway (top 0.9 by the probe) still 'no floor to step off' - raised 0.35 so its top
 # stands just over the walkway's edge (~1.25), its foot still in the water)
-place Block_Ladder poolladder at -38.5 5.45 h=-1.07 yaw=0
+# (12-25, CILadderClimb: nobody got up it - its climbing side, local -z, to the bank, the ladder 2 m out from the floor's edge (3.2):
+# turned round, a plank from the floor to its top)
+place Block_Floor_Wood - at -38.5 3.25 h=1.06
+place Block_Ladder poolladder at -38.5 4.08 h=-1.07 yaw=180
 
 # --- The control wing at the hangar's back: concrete walls two storeys high under the roof - the control room (the
 # console, its screens, the incinerator, lockers, the alarm light, the escape hatch in its floor) and through a gap in
@@ -174,6 +177,11 @@ place TP_Selene_Int_Room_Bars - at -34.45 -1.82 h=1.0 yaw=90
 place Creature_AnglerFish pet at -29.3 -6.5 h=-3.5
 place "Box Small" poolbox at -29.3 -6.5 ground yaw=40
 place Zone_Trigger petpool at -32.8 -3.6 h=0.5
+# (12-25, CILakeOut: nobody got out of the pet's pool again - walls of 69 degrees all round, the floor 1 m over the water, and the quest
+# sends the player in: a ladder in the gap at the bars' north end, climbed from the pool's side (its local -z, yaw 270 = from the east))
+# (and clear of the bank with a plank to it: at x -33.54 it stood in the bank, Raft never took hold)
+place Block_Floor_Wood - at -33.85 -1.75 h=1.06
+place Block_Ladder petladder at -33.02 -1.9 h=-1.07 yaw=270
 
 # --- The getaway jetty outside the door: Balboa's decking on posts, level with the hangar's walkway; the Chief's speedboat
 # moored to its post, his getaway locker; the jetty's zone (hidden until the codes burn: landing there first doesn't

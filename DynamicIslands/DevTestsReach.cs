@@ -323,6 +323,71 @@ namespace DynamicIslands
 			Log("PASS: reach swim measured");
 		}
 
+		[ConsoleCommand(name: "CILakeOut", docs: "Dev, world (host): 12-25 - can a swimmer get out of an island's inland water? The player is put at the surface at each start (metres on the island's ground from its corner, as lakeout.py gives them) and swims at the bank with Raft's own keys, jumping now and then: CILakeOut <x,z,yaw_x,z,yaw_...> <island>. PASS when one start got out onto dry ground")]
+		public static void LakeOutCommand(string[] args)
+		{
+			if (args == null || args.Length < 2) { Fail("CILakeOut <x,z,yaw_...> <island>"); return; }
+			var inv = System.Globalization.CultureInfo.InvariantCulture;
+			var starts = args[0].Split('_').Where(x => x.Length > 0).Select(x => x.Split(',')).Select(x => new Vector3(float.Parse(x[0], inv), float.Parse(x[1], inv), float.Parse(x[2], inv))).ToList();
+			StartTest(LakeOutRoutine(string.Join(" ", args.Skip(1).ToArray()), starts));
+		}
+
+		static IEnumerator LakeOutRoutine(string island, List<Vector3> starts)
+		{
+			if (!LoadSceneManager.IsGameSceneLoaded || !Raft_Network.IsHost) { Fail("CILakeOut: host, in a world"); yield break; }
+			yield return EnsureAlive();
+			var made = new List<IslandWorldState.Entry>();
+			IslandWorldState.Entry e = IslandWorldState.Islands.FirstOrDefault(x => string.Equals(x.HostName, island, StringComparison.OrdinalIgnoreCase) && x.Root != null);
+			if (e == null)
+			{
+				Vector3? spot = ScSpot(island, 400f, IslandSpawner.ElevationOf(island));
+				if (!spot.HasValue) { Fail("CILakeOut: no open sea"); yield break; }
+				yield return ScBring(island, spot.Value, made);
+				e = made.LastOrDefault();
+				if (e == null || e.Root == null) { Fail("CILakeOut: '" + island + "' didn't come"); yield break; }
+				yield return WaitIslandSettled(e, 0.5f, 6f);
+			}
+			Terrain ground = e.Root.GetComponentInChildren<Terrain>();
+			if (ground == null) { Fail("CILakeOut: no ground on " + island); yield break; }
+			Vector3 corner = ground.transform.position - ground.transform.localPosition;
+			Network_Player pl = RAPI.GetLocalPlayer();
+			int outs = 0, tried = 0;
+			ReachInputOn(1);
+			try
+			{
+				foreach (Vector3 s in starts)
+				{
+					// (the starts count from the saved ground's corner: in the world only the raised part of it stands, moved in by its crop)
+					Vector3 at = corner + new Vector3(s.x, 0f, s.y); at.y = RSea - 0.4f;
+					PlayerMove.To(pl, at, ControllerType.Water);
+					ReachFree(pl);
+					mmWalk = 0f; mmJump = false;
+					for (float t = 0f; t < 0.6f; t += Time.deltaTime) { MmHold(pl, false); yield return null; }
+					// (out = standing on something, the feet 0.25 m over the water, for 0.4 s; the transform sits 0.85 m over the feet)
+					float dry = 0f, top = -99f, took = 0f;
+					Vector3 last = pl.transform.position;
+					for (float t = 0f; t < 9f && dry < 0.4f; t += Time.deltaTime)
+					{
+						Look(pl, s.z, 0f); mmWalk = 1f; mmJump = t % 1.5f < 0.15f && t > 1.5f;
+						MmHold(pl, false);
+						yield return null;
+						last = pl.transform.position; took = t;
+						float feet = last.y - 0.85f - RSea;
+						if (feet > top) top = feet;
+						dry = feet > 0.25f && pl.PersonController.controllerType == ControllerType.Ground && pl.PersonController.controller.isGrounded ? dry + Time.deltaTime : dry > 0f && feet > 0.25f ? dry : 0f;
+					}
+					mmWalk = 0f; mmJump = false;
+					tried++;
+					if (dry >= 0.4f) outs++;
+					Vector3 l = last - corner;
+					Log("  lake " + island + " start " + s.x.ToString("F1") + " " + s.y.ToString("F1") + " yaw " + s.z.ToString("F0") + ": " + (dry >= 0.4f ? "OUT after " + took.ToString("F1") + " s" : "still in") + ", ends " + l.x.ToString("F1") + " " + l.z.ToString("F1") + ", feet at best " + top.ToString("F2") + " m, " + pl.PersonController.controllerType);
+				}
+			}
+			finally { mmWalk = 0f; mmJump = false; ReachInputOff(); }
+			if (made.Count > 0) ScRemove(made);
+			if (outs > 0) Log("PASS: lake out " + island + " (" + outs + " of " + tried + " starts)"); else Fail("lake out " + island + ": none of " + tried + " starts got out");
+		}
+
 		[ConsoleCommand(name: "CIReachWhy", docs: "Dev: PQ11 - the player's movement state: every bool field and property of PersonController and Network_Player")]
 		public static void ReachWhyCommand(string[] args)
 		{

@@ -19,7 +19,7 @@ fights and checks the quest. A plan's test plays a world plan's story the same w
   and its work lines (`PlaySkipWork`: use, read, open, expect, ...) left out; walks, rides, climbs and waits stay.
   A line starting `keep ` (`keep use domebar`: the way on, a bell that makes the night the path needs, another
   quest's note) is kept in a skipped step; `work ` (`work climb 6 -30.5 h=4.2`: a move that is the step's own work, up
-  a ladder the step puts up) is left out with it; `ifskip ` (`ifskip use levd`: what only a player who skipped
+  a ladder the step puts up) is left out with it; `ifearly ` (only in mode early, never part of the early work); `ifskip ` (`ifskip use levd`: what only a player who skipped
   the step must do, such as calling back a lift the skip sent down empty) runs only in a skipped step. The word is
   dropped in every mode.
 - Mode `guest` (12-24): the second player plays the whole quest; run on player 2 after `CIPlayGuest bring <island>` on the

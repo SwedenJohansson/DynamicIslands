@@ -212,6 +212,11 @@ place TP_Moontown_Barrel02 keg3 at 3 -4.5 sit
 place Zone_Trigger vaultair at 3 -3 y=3.6
 place Zone_Atmosphere vaultbubbles at 3 -3 y=3.6
 pop
+# (12-25, CILakeOut: nobody got out of the pool again - its rim stands 2.5 m over the water, and the quest's third keg lies down there:
+# a pool ladder on its west side, a plank from its top to the bank; a ramp to the north-west corner ended under the big rock)
+place Block_Ladder poolladder at -0.05 -85.8 h=0.18 yaw=270
+place Block_Ladder poolladder at -0.05 -85.8 h=-2.24 yaw=270
+place Block_Floor_Wood - at -0.9 -85.8 h=2.54
 
 # ===== CHAPTER 4 - THE LAST STAND =========================================================================================
 # --- The gate fight (hidden till the gun fires): the zone inside the gate, the pack's leader outside it, its music --------

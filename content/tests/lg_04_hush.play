@@ -20,7 +20,8 @@ expect step 3
 expect hidden countmark
 expect shown homemark
 # down the walk to the square
-walk 0 -44 to 0 -36 to 0 -33 to 0 -15 to 0 -10
+# (a little to the free side of each place straw1 may stand in, 2.5 m left or right of the lane: straight down the middle runs 2.45 m from it and it catches at 2.5)
+walk 0 -44 to 0.8 -36 to -0.8 -32 to 0.8 -28 to -0.8 -24 to 0.8 -20 to -0.8 -16 to 0 -10
 read Where They Hid
 expect step 4
 # Nell: in at the meeting hut's door, round the table

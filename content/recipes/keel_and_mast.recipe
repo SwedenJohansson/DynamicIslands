@@ -99,7 +99,7 @@ place FL_Plank2 strakes at -20 -3 h=5.5 rot=0,90,90
 place Pillar_04 maststep at -24 10.4 h=7.05
 place RT_PillarThick mast at -24 10.4 h=7.05
 place RT_PillarThick mast at -24 10.4 h=13.05
-place RopeFence_Medium rigging at -26.4 11.9 h=7.05
+place RopeFence_Medium rigging at -26.4 11.9 h=7.05 rot=0,0,0 yaw=90
 place UT_ClothOverhangBig04 sail at -24 10.1 h=18.6
 for sh 2 4.6 2.45
 place Block_Pillar_Wood - at -21.5 9 h=$sh

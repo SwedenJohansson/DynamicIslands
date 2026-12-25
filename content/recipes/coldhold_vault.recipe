@@ -276,6 +276,10 @@ place Note_Paper ventnote at -63.2 33.4 h=13.3 drop yaw=200
 # the flooded crevasse (east): an old survey boat 16 m down, its strongbox, an air pocket
 call fz_dive x=56 z=22 d=16 r=12 yaw=0 obj=BoatStranded al=crevboat chest=crevchest aid=crevair aal=crevairz abub=crevairb cx=6 cz=2 ax=-6 az=-3
 call fz_zone x=44 z=12 al=crevzone id=flooded_crevasse r=6 msg="The crevasse has flooded to the brim. Deep down, green in the ice light, a boat."
+# (12-25, CILakeOut: nobody got out of the flooded crevasse again - its ice rises 45 degrees and more all round, and the boat's strongbox
+# sends a player down: a plank ramp at its south end and one at its north end)
+ramp Block_Floor_Wood from 56.31 11.67 -1.25 to 57.53 7.1 1.68 len=1.5 top=0
+ramp Block_Floor_Wood from 57.98 31.65 -1.25 to 60.7 36.35 2.12 len=1.5 top=0
 call ar_ridge x1=20 z1=60 x2=55 z2=48 h=13 top=8 r=8
 call ar_plants_snowy x=38 z=54 r=24 seed=12964
 call ar_ridge x1=-75 z1=-10 x2=-55 z2=-40 h=10 top=6 r=7

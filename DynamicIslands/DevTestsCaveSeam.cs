@@ -235,10 +235,23 @@ namespace DynamicIslands
 					Vector3 stop = float.IsInfinity(best) ? o + dir * 15f : hit.point;
 					float past = -Vector3.Dot(stop - at, outward);
 					// (not through the arch: the ray's end beside it, out of the way in's width)
-					if (past >= 1.5f && Vector3.Dot(stop - at, aside) > half + 0.3f) return (float.IsInfinity(best) ? "nothing in 15 m" : (past.ToString("F1") + " m past the wall, " + hit.collider.name)) + " at " + h.ToString("F1") + " m up, slant " + k.ToString("F1");
+					// (12-25: and seen from the player's own eyes - a lump of the wall's rock 6 m up hung 0.4 m over a walker beside it, a ray from
+					// up there started in the rock and met the den: a 'look in' nobody has, the wall solid in every picture, Rootweave's Den)
+					if (past >= 1.5f && Vector3.Dot(stop - at, aside) > half + 0.3f && SeamSeen(p + Vector3.up * 0.7f, stop)) return (float.IsInfinity(best) ? "nothing in 15 m" : (past.ToString("F1") + " m past the wall, " + hit.collider.name)) + " at " + h.ToString("F1") + " m up, slant " + k.ToString("F1");
 				}
 			}
 			return null;
+		}
+
+		/// <summary>CICaveSeam look: whether nothing (back faces counted, players not) stands between the eye and a point, up to 0.2 m before it.</summary>
+		static bool SeamSeen(Vector3 eye, Vector3 stop)
+		{
+			Vector3 way = stop - eye;
+			if (way.magnitude < 0.3f) return true;
+			bool backs = Physics.queriesHitBackfaces;
+			Physics.queriesHitBackfaces = true;
+			try { return !Physics.RaycastAll(eye, way.normalized, way.magnitude - 0.2f, ~0, QueryTriggerInteraction.Ignore).Any(r => r.collider.GetComponentInParent<Network_Player>() == null); }
+			finally { Physics.queriesHitBackfaces = backs; }
 		}
 
 		/// <summary>CICaveSeam look: whether a ray meets anything within len with back faces counted (the hill's skin from inside).</summary>
