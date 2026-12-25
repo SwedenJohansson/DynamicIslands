@@ -609,14 +609,16 @@ namespace DynamicIslands.Editor
 		static void ScareGroup(EditorGameObject target)
 		{
 			RectTransform g = UIKit.Group(root, "Scare picture");
-			UIKit.Label(g, "A player who walks in sees it fill their screen for a second, once. Put it where nobody falls while they can't see.", 12, UIKit.TextMuted);
+			UIKit.Label(g, "A player who walks in sees it large for a second and hears a scream, once. Put it where nobody falls while they can't see.", 12, UIKit.TextMuted);
 			string current = ScareZone.PictureOf(target.Props);
 			Texture2D t = ScareZone.TextureOf(current);
 			if (t != null) UIKit.Picture(UIKit.Row(g, 90f, 0f, "Shown"), t, 160f, 90f, "ScarePicture");
-			RectTransform row = UIKit.Row(g, 24f, 3f, "Pictures");
-			foreach (KeyValuePair<string, string> k in ScareZone.Pictures)
+			RectTransform row = null;
+			for (int i = 0; i < ScareZone.Pictures.Length; i++)
 			{
+				KeyValuePair<string, string> k = ScareZone.Pictures[i];
 				string id = k.Key;
+				if (i % 2 == 0) row = UIKit.Row(g, 24f, 3f, "Pictures"); // (four in a row cut "Dark spirit" off)
 				Button b = UIKit.Button(row, k.Value, () => { Set(target, ScareZone.PictureProp, id); Refresh(); }, "Show the " + k.Value.ToLowerInvariant(), -1, 24f, 11);
 				UIKit.SetActive(b, id == current);
 			}

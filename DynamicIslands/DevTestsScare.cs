@@ -72,10 +72,11 @@ namespace DynamicIslands
 			foreach (KeyValuePair<string, string> k in ScareZone.Pictures)
 			{
 				Button b = Resources.FindObjectsOfTypeAll<Button>().FirstOrDefault(x => x.gameObject.activeInHierarchy && x.transform.parent != null && x.transform.parent.name == "Pictures" && UIKit.LabelOf(x) != null && UIKit.LabelOf(x).text == k.Value);
-				if (b != null) b.onClick.Invoke();
-				yield return null; yield return null;
+				bool found = b != null; // (the click builds the panel anew: this button is gone after it)
+				if (found) b.onClick.Invoke();
+				yield return new WaitForSecondsRealtime(0.3f);
 				RawImage small = Resources.FindObjectsOfTypeAll<RawImage>().FirstOrDefault(x => x.gameObject.activeInHierarchy && x.name == "ScarePicture");
-				Check(ref ok, b != null && ScareZone.PictureOf(zone.Props) == k.Key && small != null && small.texture == ScareZone.TextureOf(k.Key), "scare: the button '" + k.Value + "' sets it and shows it small");
+				Check(ref ok, found && ScareZone.PictureOf(zone.Props) == k.Key && small != null && small.texture == ScareZone.TextureOf(k.Key), "scare: the button '" + k.Value + "' sets it and shows it small (" + (!found ? "no button" : ScareZone.PictureOf(zone.Props)) + ", " + (small == null ? "no picture" : small.texture == null ? "empty" : small.texture.name) + ")");
 			}
 			CommandUndoRedo.UndoRedoManager.Undo();
 			yield return null; yield return null;
