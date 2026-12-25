@@ -1009,7 +1009,7 @@ The editor scene and the gizmo shaders come from a separate Unity 2021.3.45 proj
 | `WorldIslands.cs`, `IslandPickerWindow.cs` | The islands a world gets while sailing (the world file's `@islandsoff=`, the `WorldIslands` command) and the list in World settings (rows with picture, quest badge and description) |
 | `QuestBook.cs`, `QuestBookPreview.cs`, `MainStoryHelper.cs` | The main story in Raft's notebook (tabs, pages, ending), the world plan window's Preview notebook, and the New main story line helper |
 | `QuestItemPickups.cs`, `QuestRewards.cs` | Raft's quest item pickups as story items; each player's share of a quest's Raft-item reward (`.rewards`) |
-| `BoulderRest.cs` | Small scattered boulders that hang half out of a steep cliff lean with the rock, their foot in it, when an island loads in a world |
+| `BoulderRest.cs` | Small scattered boulders that hang half out of a steep cliff are taken away when an island loads in a world (the saved island keeps them) |
 | `CaveRest.cs` | Notes, lamps, chests and crates that lie under the floor of Raft's bear cave are lifted onto it when an island loads in a world |
 | `PaperRest.cs` | Paper notes saved standing on their edge are laid down on what is under them when an island loads in a world; flat ones level with the ground are laid clear of it on its slope |
 | `BuriedTreasure.cs`, `CodeLock.cs`, `ZiplineEnds.cs` | Buried treasure for the metal detector and shovel (extra loot `treasure.loot`, dug once for the crew), keypad code locks (`lock.code`), zipline far ends (`zip.to`) and rope slack (`zip.slack`) |

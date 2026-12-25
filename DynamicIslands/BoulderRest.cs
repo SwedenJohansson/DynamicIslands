@@ -4,16 +4,16 @@ using UnityEngine;
 namespace DynamicIslands.Editor
 {
 	/// <summary>
-	/// A small boulder scattered on a steep cliff leans with the rock when its island comes up in a world, most of it in it, as
-	/// Raft's own cliffs hold theirs. Scattering puts a rock level with its middle on the ground: on a wall steeper than about
+	/// A small boulder scattered on a steep cliff goes away when its island comes up in a world (the saved island keeps it):
+	/// Raft's own cliffs have no loose stones in them. Scattering puts a rock level with its middle on the ground: on a wall steeper than about
 	/// 48 degrees half of it hung out in the air, as if glued on (a player's picture of Star Fort, 12-24; some 90 on 40 library
 	/// islands). One that something stands on, one with settings of its own and the big ones that make up a cliff stay.
 	/// </summary>
 	public class BoulderRest : MonoBehaviour
 	{
 		static readonly Regex Small = new Regex(@"^(CaravanIsland_)?(SmallBoulder\d|SmallRock_\d)", RegexOptions.IgnoreCase);
-		/// <summary>The slope (degrees) from which a boulder leans, how much of its height goes into the wall, the most it stands out (m: a tall one was a peg, 12-25), and the highest that counts as small (m).</summary>
-		const float Steep = 48f, InWall = 0.78f, Out = 0.4f, Biggest = 7f;
+		/// <summary>The slope (degrees) from which a boulder goes, how far out of the wall it must stand for it (m), and the highest that counts as small (m).</summary>
+		const float Steep = 48f, Out = 0.3f, Biggest = 7f;
 
 		public static void Mark(GameObject go, IslandObject o)
 		{
@@ -29,15 +29,15 @@ namespace DynamicIslands.Editor
 			int set = 0;
 			foreach (BoulderRest b in rocks)
 			{
-				if (b.gameObject.activeInHierarchy && SetIn(b.transform, root.transform)) set++;
+				if (b.gameObject.activeInHierarchy && Glued(b.transform, root.transform)) set++;
 				Destroy(b);
 			}
 			if (set == 0) return;
 			Physics.SyncTransforms();
-			Debug.Log("[CUSTOM ISLANDS] " + set + " of " + rocks.Length + " small boulders on steep cliffs set into the rock");
+			Debug.Log("[CUSTOM ISLANDS] " + set + " of " + rocks.Length + " small boulders on steep cliffs taken away");
 		}
 
-		static bool SetIn(Transform rock, Transform root)
+		static bool Glued(Transform rock, Transform root)
 		{
 			Renderer[] rs = rock.GetComponentsInChildren<Renderer>();
 			if (rs.Length == 0) return false;
@@ -66,18 +66,12 @@ namespace DynamicIslands.Editor
 			for (int i = 0; i < ring.Length; i++) normal += Vector3.Cross(ring[(i + 1) % ring.Length] - middle, ring[i] - middle);
 			normal = normal.normalized;
 			if (normal.y < 0f) normal = -normal;
-			// deep enough in it already: how far it stands out from the wall now (12-25: its low edge hanging in the air was asked
-			// before - tall rocks with their foot in the ground passed, half of them over the drop all the same)
+			// how far it stands out from the wall: one that hardly does is a lump of the cliff's own
 			float stands = Vector3.Dot(box.center - middle, normal) + box.extents.x * Mathf.Abs(normal.x) + box.extents.y * Mathf.Abs(normal.y) + box.extents.z * Mathf.Abs(normal.z);
-			float cap = Mathf.Min(high * (1f - InWall), Out);
-			if (stands < cap + 0.15f) return false;
-			// leaning with the wall and nearly all of it inside: only a low cap shows, a lump of the cliff's own (with a third in,
-			// and with 62 % too, it still looked like a rock stuck on a wall: pictures of 12-25)
-			Vector3 onWall = box.center - normal * Vector3.Dot(box.center - middle, normal);
-			Vector3 pivot = rock.position - box.center;
-			Quaternion lean = Quaternion.FromToRotation(Vector3.up, normal);
-			rock.rotation = lean * rock.rotation;
-			rock.position = onWall + normal * (cap - high * 0.5f) + lean * pivot;
+			if (stands < Out) return false;
+			// (12-25: taken away, not leaned into the wall: with a third, 62 % and 78 % of it inside it still looked like a stone
+			// stuck on the cliff in every picture, its colour not the wall's)
+			rock.gameObject.SetActive(false);
 			return true;
 		}
 
