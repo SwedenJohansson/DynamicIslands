@@ -66,7 +66,7 @@ namespace DynamicIslands
 			if (man == null) yield break;
 			float wide = Mathf.Max(b.Kind.Length, b.Kind.Height) * b.Scale; Vector3 side = b.Holder.right, at = b.transform.position + side * (wide * 0.62f + 0.55f); at.y = b.Kind.Water ? b.transform.position.y - 0.2f : b.OnGround(at).y;
 			man.transform.position = at; Vector3 look = (b.transform.position + at) * 0.5f + Vector3.up * 0.85f, from = look + (b.Holder.forward * 1.0f + side * 0.25f).normalized * (wide + 2.6f) + Vector3.up * 0.7f; if (!b.Kind.Water) from.y = Mathf.Max(from.y, b.OnGround(from).y + 0.5f);
-			man.transform.rotation = Quaternion.LookRotation(Vector3.ProjectOnPlane(from - at, Vector3.up)); yield return new WaitForSeconds(0.3f); yield return PlayPicture("mon_" + monsterTag + b.Kind.Name + "_beside", from, look, b.Kind.Water ? 14f : 0f); UnityEngine.Object.Destroy(man);
+			man.transform.rotation = Quaternion.LookRotation(Vector3.ProjectOnPlane(from - at, Vector3.up)); man.SetActive(true); yield return new WaitForSeconds(0.3f); yield return PlayPicture("mon_" + monsterTag + b.Kind.Name + "_beside", from, look, b.Kind.Water ? 14f : 0f); UnityEngine.Object.Destroy(man);
 		}
 
 		static string monsterTag = "";
