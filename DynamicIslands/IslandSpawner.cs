@@ -454,6 +454,7 @@ namespace DynamicIslands.Editor
 		{
 			// (a terrain with sea grass starts as a copy of Raft's, which draws the tufts cut out - SeaGrass.NewTerrainData)
 			var data = grass ? SeaGrass.NewTerrainData() : new TerrainData();
+			SeaGrass.HolesAsCut(data);
 			// Resolution must be set before size (setting resolution rescales size)
 			data.heightmapResolution = heightmapResolution;
 			data.size = size;

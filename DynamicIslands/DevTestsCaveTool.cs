@@ -1761,6 +1761,98 @@ namespace DynamicIslands
 						+ (mf != null && mf.sharedMesh != null ? " mesh " + mf.sharedMesh.name + (mf.sharedMesh.isReadable ? "" : " (unreadable)") : "") + " material " + (r.sharedMaterial != null ? r.sharedMaterial.name : "none")));
 					if (d > topD) { topD = d; top = r; }
 				}
+				// (and what has no box: the grounds, whole layers, the sky, the camera's effects - 12-25, item 433)
+				System.Func<Color, float> off0 = c => Mathf.Abs(c.r - base0.r) + Mathf.Abs(c.g - base0.g) + Mathf.Abs(c.b - base0.b);
+				System.Action<string, Color> told = (what, c) => { if (off0(c) > 0.03f) Log("  who: without " + what + " the spot is " + ColorUtility.ToHtmlStringRGB(c)); };
+				foreach (Terrain land in Object.FindObjectsOfType<Terrain>().Where(t => t.drawHeightmap && t.enabled))
+				{
+					land.drawHeightmap = false;
+					try { told("the ground of " + (land.transform.parent != null ? land.transform.parent.name + "/" : "") + land.name, spot()); } finally { land.drawHeightmap = true; }
+				}
+				int mask = cam.cullingMask;
+				for (int i = 0; i < 32; i++)
+				{
+					if ((mask & (1 << i)) == 0) continue;
+					cam.cullingMask = mask & ~(1 << i);
+					try { told("layer " + i + " " + LayerMask.LayerToName(i), spot()); } finally { cam.cullingMask = mask; }
+				}
+				foreach (Behaviour fx in cam.GetComponents<Behaviour>().Where(x => x.enabled && !(x is Camera) && !(x is AudioListener)))
+				{
+					fx.enabled = false;
+					try { told("the camera's " + fx.GetType().Name, spot()); } finally { fx.enabled = true; }
+				}
+				CameraClearFlags clear = cam.clearFlags; Color back = cam.backgroundColor;
+				cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = Color.magenta;
+				try { told("the sky (magenta there)", spot()); } finally { cam.clearFlags = clear; cam.backgroundColor = back; }
+				// (how far off what is drawn there stands: the near plane moved out until the spot changes)
+				float near = cam.nearClipPlane; Color last = base0; int steps = 0;
+				float along = Vector3.Dot(mid.direction, cam.transform.forward);
+				try
+				{
+					for (float n = 0.5f; n <= 60f && steps < 5; n += 0.25f)
+					{
+						cam.nearClipPlane = n;
+						Color c = spot();
+						if (Mathf.Abs(c.r - last.r) + Mathf.Abs(c.g - last.g) + Mathf.Abs(c.b - last.b) <= 0.03f) continue;
+						Vector3 at3 = mid.origin + mid.direction * ((n - 0.125f) / Mathf.Max(0.1f, along));
+						Vector3 isl = e != null && e.Root != null ? e.Root.transform.InverseTransformPoint(at3) : at3;
+						var by = Object.FindObjectsOfType<Renderer>().Where(r => r.enabled && r.gameObject.activeInHierarchy && !(r is ParticleSystemRenderer) && r.bounds.SqrDistance(at3) < 0.25f).Select(r => r.name).Distinct().Take(8).ToArray();
+						var lands = Terrain.activeTerrains.Where(t => t.terrainData != null && new Rect(t.transform.position.x, t.transform.position.z, t.terrainData.size.x, t.terrainData.size.z).Contains(new Vector2(at3.x, at3.z)))
+							.Select(t => (t.transform.parent != null ? t.transform.parent.name + "/" : "") + t.name + " " + (t.transform.position.y + t.SampleHeight(at3)).ToString("F2")).ToArray();
+						Log("  who: something drawn there ends " + ((n - 0.125f) / Mathf.Max(0.1f, along)).ToString("F1") + " m off, at island " + isl.ToString("F2") + " (world " + at3.y.ToString("F2") + " high): the spot " + ColorUtility.ToHtmlStringRGB(last) + " turns " + ColorUtility.ToHtmlStringRGB(c)
+							+ "; boxes there: " + string.Join(", ", by) + "; ground there: " + string.Join(", ", lands));
+						foreach (Terrain t in Terrain.activeTerrains.Where(x => x.terrainData != null && new Rect(x.transform.position.x, x.transform.position.z, x.terrainData.size.x, x.terrainData.size.z).Contains(new Vector2(at3.x, at3.z))))
+						{
+							TerrainData td = t.terrainData; int nc = td.heightmapResolution - 1;
+							int cx = Mathf.Clamp(Mathf.FloorToInt((at3.x - t.transform.position.x) / td.size.x * nc), 0, nc - 1), cz = Mathf.Clamp(Mathf.FloorToInt((at3.z - t.transform.position.z) / td.size.z * nc), 0, nc - 1);
+							float[,] hs = td.GetHeights(cx, cz, 2, 2); float ty = t.transform.position.y;
+							Log("  who:   its ground cell " + cx + "," + cz + " (" + (td.size.x / nc).ToString("F2") + " m): corners " + string.Join(" ", new[] { hs[0, 0], hs[0, 1], hs[1, 0], hs[1, 1] }.Select(v => (ty + v * td.size.y).ToString("F2")).ToArray())
+								+ ", " + (td.GetHoles(cx, cz, 1, 1)[0, 0] ? "solid" : "CUT OUT") + "; pixel error " + t.heightmapPixelError + ", instanced " + t.drawInstanced + ", material " + (t.materialTemplate != null ? t.materialTemplate.name + " / " + t.materialTemplate.shader.name : "none")
+								+ ", collider " + (t.GetComponent<TerrainCollider>() == null ? "none" : t.GetComponent<TerrainCollider>().enabled + (t.GetComponent<TerrainCollider>().terrainData == td ? " same data" : " OTHER DATA")));
+						}
+						last = c; steps++;
+					}
+				}
+				finally { cam.nearClipPlane = near; }
+				// (a cell cut out and drawn all the same: which way of drawing it leaves the hole open - 12-25, item 433)
+				foreach (Terrain t in Terrain.activeTerrains.Where(x => x.terrainData != null && x.drawHeightmap && x.enabled))
+				{
+					TerrainData td = t.terrainData;
+					t.drawHeightmap = false; Color no; try { no = spot(); } finally { t.drawHeightmap = true; }
+					if (off0(no) <= 0.03f) continue;
+					int nh = td.holesResolution, cut = 0;
+					bool[,] was = td.GetHoles(0, 0, nh, nh); foreach (bool v in was) if (!v) cut++;
+					Material mat = t.materialTemplate;
+					Texture ht = td.holesTexture;
+					Log("  who: the ground drawn there: " + td.alphamapLayers + " layers, " + cut + " of " + nh + "x" + nh + " cells cut, compressed holes " + td.enableHolesTextureCompression + ", holes texture " + (ht != null ? ht.GetType().Name + " " + ht.width + "x" + ht.height + " " + ht.graphicsFormat + " " + ht.filterMode + " mips " + ht.mipmapCount : "none")
+						+ ", material keywords " + (mat != null ? string.Join(" ", mat.shaderKeywords) : "-") + ", base map from " + t.basemapDistance + " m; without it " + ColorUtility.ToHtmlStringRGB(no));
+					System.Action<string> now = what => { Color c = spot(); Log("  who:   " + what + ": " + ColorUtility.ToHtmlStringRGB(c) + (Mathf.Abs(c.r - no.r) + Mathf.Abs(c.g - no.g) + Mathf.Abs(c.b - no.b) <= 0.03f ? " (the hole is open)" : "")); };
+					bool packed = td.enableHolesTextureCompression;
+					try { td.enableHolesTextureCompression = !packed; td.SetHoles(0, 0, was); now(packed ? "its holes not compressed" : "its holes compressed"); } finally { td.enableHolesTextureCompression = packed; td.SetHoles(0, 0, was); }
+					var all = new bool[nh, nh];
+					td.SetHoles(0, 0, all); try { now("every cell cut"); } finally { td.SetHoles(0, 0, was); }
+					// (cells round the spot, cut wider and wider: a cell beside the one the data says could be what is drawn)
+					Vector3 sp = mid.origin + mid.direction * (10.15f);
+					int cx0 = Mathf.FloorToInt((sp.x - t.transform.position.x) / td.size.x * nh), cz0 = Mathf.FloorToInt((sp.z - t.transform.position.z) / td.size.z * nh);
+					for (int w = 0; w <= 3; w++)
+					{
+						bool[,] more = td.GetHoles(0, 0, nh, nh); var rows = new List<string>();
+						for (int z = Mathf.Max(0, cz0 - w); z <= Mathf.Min(nh - 1, cz0 + w); z++) { string row = ""; for (int x = Mathf.Max(0, cx0 - w); x <= Mathf.Min(nh - 1, cx0 + w); x++) { row += more[z, x] ? "#" : "."; more[z, x] = false; } rows.Add(row); }
+						td.SetHoles(0, 0, more); now("the " + (2 * w + 1) + "x" + (2 * w + 1) + " cells round " + cx0 + "," + cz0 + " cut too (they were " + string.Join("/", rows.ToArray()) + ", # solid, first row the lowest z)");
+					}
+					td.SetHoles(0, 0, was);
+				}
+				bool backs0 = Physics.queriesHitBackfaces;
+				try
+				{
+					foreach (bool bk in new[] { false, true })
+					{
+						Physics.queriesHitBackfaces = bk;
+						Log("  who: to be hit on its ray" + (bk ? " (backs too)" : "") + ": " + string.Join(" | ", Physics.RaycastAll(mid, 40f, ~0, QueryTriggerInteraction.Ignore).OrderBy(h => h.distance).Take(12)
+							.Select(h => h.distance.ToString("F1") + " " + h.collider.name + (h.collider is TerrainCollider ? " (ground)" : "") + " facing " + h.normal.ToString("F1")).ToArray()));
+					}
+				}
+				finally { Physics.queriesHitBackfaces = backs0; }
 				if (top != null && topD > 0.05f)
 				{
 					top.forceRenderingOff = true;
@@ -1774,6 +1866,23 @@ namespace DynamicIslands
 			}
 			foreach (var kv in results.OrderByDescending(x => x.Key).Take(12)) Log("  who: " + kv.Value);
 			Log("  who: " + (top != null && topD > 0.05f ? "the spot is drawn by " + top.name + " (shot_who_" + whoN + "_hidden.png without it)" : "no single renderer on the ray changes the spot - something without a box on it (terrain, sky, an effect)"));
+		}
+
+		[ConsoleCommand(name: "CIGroundHoles", docs: "Dev, world or editor: every ground of the mod's islands keeps its holes as cut (not compressed, SeaGrass.HolesAsCut: a compressed map drew ground over single cells); how many cells each has cut")]
+		public static void GroundHoles()
+		{
+			int n = 0, bad = 0;
+			foreach (Terrain t in Object.FindObjectsOfType<Terrain>())
+			{
+				Transform root = t.transform.root;
+				if (t.terrainData == null || !(root.name.StartsWith("CustomIsland_", System.StringComparison.Ordinal) || DynamicIslands.InEditor())) continue;
+				TerrainData td = t.terrainData; int nh = td.holesResolution, cut = 0;
+				foreach (bool v in td.GetHoles(0, 0, nh, nh)) if (!v) cut++;
+				bool ok = !td.enableHolesTextureCompression && (cut == 0 || td.holesTexture is RenderTexture);
+				n++; if (!ok) bad++;
+				Log("  " + root.name + ": " + cut + " cell(s) cut, holes " + (td.holesTexture != null ? td.holesTexture.graphicsFormat.ToString() : "none") + (ok ? "" : " COMPRESSED"));
+			}
+			Log((n > 0 && bad == 0 ? "PASS" : "FAIL") + ": ground holes, " + n + " ground(s), " + bad + " compressed");
 		}
 
 		static readonly Dictionary<Mesh, KeyValuePair<Vector3[], int[]>> rayMeshes = new Dictionary<Mesh, KeyValuePair<Vector3[], int[]>>();
