@@ -305,6 +305,12 @@ namespace DynamicIslands.Editor
 				}
 				Debug.Log("[CUSTOM ISLANDS] '" + entry.HostName + "': NavMesh for " + agentTypes.Count + " kind(s) of animal built in " + (Time.realtimeSinceStartup - started).ToString("F1") + " s");
 			}
+			// (a walking monster placed on the sea floor: that is no animal's ground, so it gets a piece of its own)
+			foreach (CreatureSpawnPoint p in wanted.Keys.Where(p => p.Kind.Monster != null && AgentTypeOf(host, p).HasValue).ToList())
+			{
+				if (root == null || !UnderWater(root, p)) continue;
+				yield return BuildSeaFloor(root, p, AgentTypeOf(host, p).Value);
+			}
 			if (root == null || entry.Root != root || !Raft_Network.IsHost) yield break;
 
 			int spawned = 0;
@@ -974,6 +980,32 @@ namespace DynamicIslands.Editor
 					yield return null;
 				}
 			}
+		}
+
+		static float SeaLevel(GameObject root) { IslandSettings s = root.GetComponent<IslandSettings>(); return s != null ? root.transform.position.y + s.WaterLevel : 0f; }
+		static bool UnderWater(GameObject root, CreatureSpawnPoint p) { return p.transform.position.y < SeaLevel(root) - 1.6f; }
+
+		/// <summary>A piece of sea floor to walk on round a monster's spot (24 m each way).</summary>
+		static IEnumerator BuildSeaFloor(GameObject root, CreatureSpawnPoint p, int agentType)
+		{
+			AsyncOperation op = null; var holder = new GameObject("CI_SeaFloor_" + p.Ordinal);
+			try
+			{
+				holder.transform.SetParent(root.transform, false);
+				Physics.SyncTransforms();
+				Vector3 at = p.transform.position; float top = SeaLevel(root) - 1.2f;
+				var box = new Bounds(at, new Vector3(48f, 16f, 48f)); box.SetMinMax(box.min, new Vector3(box.max.x, Mathf.Min(box.max.y, top), box.max.z));
+				var sources = new List<NavMeshBuildSource>();
+				NavMeshBuilder.CollectSources(root.transform, ~0, NavMeshCollectGeometry.PhysicsColliders, 0, new List<NavMeshBuildMarkup>(), sources);
+				UnreadableAsBoxes(sources);
+				NavMeshBuildSettings settings = NavMesh.GetSettingsByID(agentType); MonsterGround.Settings(agentType, ref settings);
+				settings.overrideVoxelSize = true; settings.voxelSize = Mathf.Max(0.2f, settings.agentRadius / 2f);
+				var data = new NavMeshData(agentType) { position = root.transform.position, rotation = root.transform.rotation };
+				NavMeshSurface surface = holder.AddComponent<NavMeshSurface>(); surface.agentTypeID = agentType; surface.navMeshData = data; surface.AddData();
+				op = NavMeshBuilder.UpdateNavMeshDataAsync(data, settings, sources, new Bounds(box.center - root.transform.position, box.size));
+			}
+			catch (Exception e) { Debug.LogError("[CUSTOM ISLANDS] The sea floor for the " + p.Kind.Label + ": " + e); }
+			for (float until = Time.realtimeSinceStartup + 30f; op != null && !op.isDone && root != null && Time.realtimeSinceStartup < until;) yield return null;
 		}
 
 		#endregion

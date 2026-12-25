@@ -33,7 +33,7 @@ namespace DynamicIslands.Editor
 		/// <summary>The monster's middle, for effects and for aiming at it.</summary>
 		public Vector3 Middle { get { return transform.position + Vector3.up * Kind.Height * 0.5f * Scale; } }
 
-		Transform[] bones; Transform model; MonsterLooks.Look look; float hurtAt = -99f, deadAt = -1f, yaw, nextIdle, glow = -1f, wait, decayAt = -1f; int hitsDone, hitLayer; string hitTag = "Untagged"; bool settled, heldHealth;
+		Transform[] bones; Transform model; MonsterLooks.Look look; float hurtAt = -99f, deadAt = -1f, yaw, nextIdle, glow = -1f, wait, decayAt = -1f; int hitsDone, hitLayer; string hitTag = "Untagged"; bool hitTrigger, settled, heldHealth;
 		readonly List<Collider> boxes = new List<Collider>(); BoxCollider take; MaterialPropertyBlock block; int healthTries;
 
 		public static MonsterBody Of(AI_NetworkBehaviour ai) { return ai != null ? ai.GetComponent<MonsterBody>() : null; }
@@ -85,14 +85,12 @@ namespace DynamicIslands.Editor
 			Collider old = Ai.pickupItemChanneling != null ? Traverse.Create(Ai.pickupItemChanneling).Field("pickupCollider").GetValue<Collider>() : null;
 			foreach (Renderer r in GetComponentsInChildren<Renderer>(true)) { r.enabled = false; r.forceRenderingOff = true; }
 			foreach (Animator a in GetComponentsInChildren<Animator>(true)) a.cullingMode = AnimatorCullingMode.CullCompletely;
-			bool found = false;
-			foreach (Collider c in GetComponentsInChildren<Collider>(true))
-			{
-				// (the boxes of its body tell which layer weapons and arrows look for)
-				if (!found && c != old && !c.isTrigger && !(c is CharacterController) && c.GetComponentInParent<Network_Entity>() != null) { found = true; hitLayer = c.gameObject.layer; hitTag = c.gameObject.tag; }
-				c.enabled = false;
-			}
-			if (!found) hitLayer = gameObject.layer;
+			// (the boxes of its body tell which layer weapons and arrows look for)
+			Collider[] all = GetComponentsInChildren<Collider>(true).Where(c => c != old).ToArray();
+			Collider part = all.FirstOrDefault(c => !(c is CharacterController) && c.GetComponent<Network_Entity_Redirect>() != null && c.enabled) ?? all.FirstOrDefault(c => !(c is CharacterController) && c.GetComponentInParent<Network_Entity_Redirect>() != null) ?? all.FirstOrDefault(c => !(c is CharacterController) && !c.isTrigger);
+			hitLayer = part != null ? part.gameObject.layer : gameObject.layer; if (part != null) { hitTag = part.gameObject.tag; hitTrigger = part.isTrigger; }
+			foreach (Collider c in all) c.enabled = false;
+			if (old != null) old.enabled = false;
 			foreach (Rigidbody r in GetComponentsInChildren<Rigidbody>(true)) { r.isKinematic = true; r.useGravity = false; }
 			foreach (DamageBox d in GetComponentsInChildren<DamageBox>(true)) d.enabled = false;
 			AI_Movement m = Machine != null ? Machine.GetComponentInChildren<AI_Movement>(true) : null;
@@ -112,9 +110,14 @@ namespace DynamicIslands.Editor
 		void OwnStates()
 		{
 			if (Machine == null) return;
-			// Raft's own states would look for players and charge at them: only the one that takes the body away stays
-			foreach (AI_Component c in GetComponentsInChildren<AI_Component>(true)) { c.enabled = false; Destroy(c); }
-			foreach (AI_State s in GetComponentsInChildren<AI_State>(true)) if (s != Machine.decayState) { s.enabled = false; Destroy(s); }
+			// Raft's own states would look for players and charge at them: off, but for the one that takes the body away
+			foreach (AI_Component c in GetComponentsInChildren<AI_Component>(true)) c.enabled = false;
+			foreach (AI_ComponentManager m in GetComponentsInChildren<AI_ComponentManager>(true))
+			{
+				System.Reflection.FieldInfo f = AccessTools.Field(typeof(AI_ComponentManager), "components_damageTakenEvent");
+				if (f != null && f.FieldType.IsArray) f.SetValue(m, Array.CreateInstance(f.FieldType.GetElementType(), 0));
+			}
+			foreach (AI_State s in GetComponentsInChildren<AI_State>(true)) if (s != Machine.decayState) s.enabled = false;
 			var go = new GameObject("CI_MonsterStates"); go.transform.SetParent(transform, false);
 			Brain = go.AddComponent<MonsterBrain>(); Brain.stateIndex = MonsterBrain.Index; Brain.IsFearlessInState = true; Brain.Setup(this);
 			var dead = go.AddComponent<MonsterDeadState>(); dead.stateIndex = MonsterDeadState.Index; dead.IsFearlessInState = true; dead.Body = this;
@@ -181,13 +184,12 @@ namespace DynamicIslands.Editor
 			Skin.sharedMesh = look.Mesh; Skin.sharedMaterial = look.Material; Skin.bones = bones; Skin.rootBone = Holder; Skin.quality = SkinQuality.Bone4; Skin.updateWhenOffscreen = false;
 			Bounds b = look.Mesh.bounds; b.Expand(b.size.magnitude * 0.6f); Skin.localBounds = b;
 			Network_Entity entity = Ai.networkEntity;
-			bool under = entity != null && transform.IsChildOf(entity.transform);
 			foreach (KeyValuePair<int, Bounds> x in look.Boxes)
 			{
 				var h = new GameObject("Hit"); h.layer = hitLayer; try { h.tag = hitTag; } catch { }
 				h.transform.SetParent(bones[x.Key], false);
-				var c = h.AddComponent<BoxCollider>(); c.center = x.Value.center; c.size = x.Value.size; boxes.Add(c);
-				if (!under && entity != null) h.AddComponent<Network_Entity_Redirect>().entity = entity;
+				var c = h.AddComponent<BoxCollider>(); c.center = x.Value.center; c.size = x.Value.size; c.isTrigger = hitTrigger; boxes.Add(c);
+				if (entity != null) h.AddComponent<Network_Entity_Redirect>().entity = entity;
 			}
 			if (take != null)
 			{
@@ -215,6 +217,8 @@ namespace DynamicIslands.Editor
 			if (!settled && Time.frameCount > bornFrame + 2) Settle(); if (!heldHealth) HoldHealth();
 			if (Moves == null) { if (!look.Ready) { if (look.Failed) look = MonsterLooks.Want(Kind); return; } Build(); if (settled) Settle(); }
 			bool dead = Ai.networkEntity != null && Ai.networkEntity.IsDead;
+			// (Raft starts an animal's first state half a second after it was made, but not while a world is loading)
+			if (Raft_Network.IsHost && !dead && Machine != null && Machine.currentState == null && Brain != null && Time.time - born > 1.5f) Machine.ChangeState(Brain);
 			if (dead && deadAt < 0f) Die(); else if (!dead && deadAt >= 0f) deadAt = -1f;
 			if (deadAt < 0f) yaw = Heading();
 			Holder.position = transform.position; Holder.rotation = Quaternion.AngleAxis(yaw, Vector3.up);
