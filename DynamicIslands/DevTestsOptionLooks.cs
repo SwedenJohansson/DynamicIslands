@@ -131,6 +131,59 @@ namespace DynamicIslands
 			if (ok) Log("PASS: option looks"); else Fail("option looks");
 		}
 
+		static HashSet<string> olmOptions; static int olmLevel; static Block olmStorage;
+
+		[ConsoleCommand(name: "CIOptionLooksMp", docs: "Dev, world 'CI ...' with two players: the settings' looks on both. CIOptionLooksMp on (host: monster level Savage, Iron raft, Private storage, a small storage of the host's put on the raft) / sign (either: what wears parts here, by network id - one line OLM SIGN that must be the same on both) / off (host: all as before)")]
+		public static void OptionLooksMpCommand(string[] args) { StartTest(OptionLooksMpRoutine(args != null && args.Length > 0 ? args[0] : "")); }
+
+		static IEnumerator OptionLooksMpRoutine(string part)
+		{
+			Network_Player player = RAPI.GetLocalPlayer();
+			if (player == null || !CustomIslandSpawner.RaftPosition.HasValue || !(SaveAndLoad.CurrentGameFileName ?? "CI ").StartsWith("CI ")) { Fail("option looks mp: in a test world 'CI ...'"); yield break; }
+			if (part != "sign" && !Raft_Network.IsHost) { Fail("option looks mp " + part + ": run as the host"); yield break; }
+			bool ok = true;
+			string who = Raft_Network.IsHost ? "host" : "client";
+			if (part == "on")
+			{
+				if (olmOptions == null) { olmOptions = new HashSet<string>(WorldOptions.Current); olmLevel = MonsterDifficulty.Current; }
+				MonsterDifficulty.Set(MonsterDifficulty.Savage);
+				WorldOptions.Set(new HashSet<string>(WorldOptions.Current) { WorldOptions.IronRaft, WorldOptions.PrivateStorage });
+				yield return new WaitForSeconds(0.5f);
+				Block floor = BlockCreator.GetPlacedBlocks().Where(b => b != null && b.buildableItem != null && b.buildableItem.UniqueName == "Block_Foundation").OrderBy(b => b.ObjectIndex).FirstOrDefault();
+				Item_Base box = ItemManager.GetItemByName("Placeable_Storage_Small");
+				if (floor == null || box == null) { Fail("option looks mp: no floor or no storage item"); yield break; }
+				Collider[] cs = floor.GetComponentsInChildren<Collider>();
+				float top = cs.Length > 0 ? cs.Max(c => c.bounds.max.y) - floor.transform.position.y : 0.5f;
+				if (olmStorage == null) olmStorage = player.BlockCreator.CreateBlockCheat(box, floor.transform.localPosition + Vector3.up * top, Vector3.zero, DPS.Default, 0);
+				yield return new WaitForSeconds(1f);
+				Check(ref ok, olmStorage != null && PrivateStorage.BuilderOf(olmStorage.ObjectIndex) != 0UL, "a small storage of the host's on the raft");
+			}
+			else if (part == "sign")
+			{
+				float wait = 0f;
+				while (wait < 10f && !(MonsterDifficulty.Current == MonsterDifficulty.Savage && WorldOptions.On(WorldOptions.IronRaft) && WorldOptions.On(WorldOptions.PrivateStorage))) { yield return new WaitForSeconds(0.5f); wait += 0.5f; }
+				OptionLooks.Now();
+				yield return new WaitForSeconds(0.5f);
+				List<string> monsters = Editor.Animals.All.Where(a => a != null && a.behaviourType == AI_NetworkBehaviourType.Shark && OlParts(OptionLooks.BodyRoot(a)) != null).OrderBy(a => a.ObjectIndex).Select(a => a.ObjectIndex + ":" + OptionLooks.KeyOf(a)).ToList();
+				List<uint> iron = StormSeas.Grid(StormSeas.Foundations()).Values.Where(b => b != null && OlParts(b.gameObject) != null).Select(b => b.ObjectIndex).OrderBy(i => i).ToList();
+				List<string> locks = StorageManager.allStorages.Where(s => s != null && OlParts(s.gameObject) != null).OrderBy(s => s.ObjectIndex).Select(s => s.ObjectIndex + ":" + PrivateStorage.BuilderOf(s.ObjectIndex)).ToList();
+				Check(ref ok, monsters.Count > 0, who + ": " + monsters.Count + " shark(s) with the looks of monster level " + MonsterDifficulty.Current);
+				Check(ref ok, iron.Count > 0, who + ": iron on " + iron.Count + " outer floors");
+				Check(ref ok, locks.Count > 0, who + ": a padlock on " + locks.Count + " storage(s)");
+				Log("OLM SIGN sharks " + string.Join(",", monsters.ToArray()) + " iron " + string.Join(",", iron.Select(i => i.ToString()).ToArray()) + " locks " + string.Join(",", locks.ToArray()));
+			}
+			else if (part == "off")
+			{
+				if (olmStorage != null) BlockCreator.RemoveBlockNetwork(olmStorage, null, true);
+				olmStorage = null;
+				if (olmOptions != null) { MonsterDifficulty.Set(olmLevel); WorldOptions.Set(olmOptions); }
+				olmOptions = null;
+				yield return new WaitForSeconds(0.5f);
+			}
+			else { Fail("CIOptionLooksMp on|sign|off"); yield break; }
+			if (ok) Log("PASS: option looks mp " + part + " " + who); else Fail("option looks mp " + part + " " + who);
+		}
+
 		[ConsoleCommand(name: "CIOptionShots", docs: "Dev, world: pictures shot_ol_<what>_<list>.png of a model wearing part lists, a copy posed over the raft in midday light. CIOptionShots <animal kind, storage or block name> <list or -> [more lists] [yaw=<deg>] [pitch=<deg>] [zoom=<x>]")]
 		public static void OptionShotsCommand(string[] args) { StartTest(OptionShotsRoutine(args ?? new string[0])); }
 
