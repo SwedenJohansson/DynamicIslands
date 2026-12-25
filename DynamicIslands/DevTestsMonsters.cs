@@ -256,7 +256,9 @@ namespace DynamicIslands
 			for (float w = 0f; w < 8f && brain.Now == MonsterBrain.Doing.Attacks; w += Time.deltaTime) yield return null;
 			for (float w = 0f; w < 3f && b.Frozen; w += Time.deltaTime) yield return null;
 			float far = Mathf.Lerp(a.From, a.To, a.Reach == MonsterReach.Dash || a.Reach == MonsterReach.Landing || a.Reach == MonsterReach.Throw || a.Reach == MonsterReach.Line ? 0.55f : 0.6f) * s; if (a.Reach == MonsterReach.Cloud) far = a.Ahead * s;
-			Vector3 feet = MonsterOpen(b, far); if (b.Kind.Water) feet += Vector3.down * 0.9f; MonsterStand(me, b, feet); for (int i = 0; i < 5 && !MonsterWet(b) && me.PersonController.controllerType != ControllerType.Ground; i++) { yield return null; MonsterStand(me, b, feet); }
+			Vector3 feet = MonsterOpen(b, far);
+			// (a swimmer: the player's chest as high as its middle, but the feet not in the sand)
+			if (b.Kind.Water) { RaycastHit sand; feet.y = b.Middle.y - 0.9f; if (Physics.Raycast(new Vector3(feet.x, -0.3f, feet.z), Vector3.down, out sand, 60f, 1 << IslandSpawner.TerrainLayer, QueryTriggerInteraction.Ignore)) feet.y = Mathf.Max(feet.y, sand.point.y + 0.15f); feet.y += me.transform.position.y - me.FeetPosition.y; } MonsterStand(me, b, feet); for (int i = 0; i < 5 && !MonsterWet(b) && me.PersonController.controllerType != ControllerType.Ground; i++) { yield return null; MonsterStand(me, b, feet); }
 			LookAt(me, b.Kind.Shy ? me.transform.position * 2f - b.transform.position : b.Middle); yield return new WaitForSeconds(0.15f);
 			for (float w = 0f; w < 7f && UnityEngine.Object.FindObjectsOfType<MonsterThing>().Length > 0; w += Time.deltaTime) { KeepAlive(me); yield return null; } // (an earlier cloud or boulder gone first)
 			for (float w = 0f; w < 3f && !b.Kind.Shy && Vector3.Angle(b.Holder.forward, Vector3.ProjectOnPlane(me.FeetPosition - b.transform.position, Vector3.up)) > 35f; w += Time.deltaTime) { KeepAlive(me); yield return null; } // (it only strikes at what is before it)
@@ -280,7 +282,7 @@ namespace DynamicIslands
 				if (pics && !shot1 && t > hit * 0.72f) { shot1 = true; yield return MonsterPicture(b, "act" + a.Act + "_windup", 62f, 2.6f); }
 				if (pics && !shot2 && t > hit + 0.08f) { shot2 = true; yield return MonsterPicture(b, "act" + a.Act + "_hit", 62f, 3.2f, 0.7f); }
 			}
-			bool got = MonsterFx.Landed > landed; if (got && damage == 0f) damage = MonsterFx.LastDamage; KeepAlive(me); done(got, damage);
+			bool got = MonsterFx.Landed > landed; if (got && damage == 0f) damage = MonsterFx.LastDamage; if (!got && !dodge && b != null) { Vector3 c = me.FeetPosition + Vector3.up * 0.9f - b.Middle; Log("  it missed: at first " + d0.ToString("F1") + " m away, now " + Vector3.Dot(c, b.Holder.forward).ToString("F1") + " m ahead of its middle, " + Vector3.Dot(c, b.Holder.right).ToString("F1") + " m to the side, " + c.y.ToString("F1") + " m up, " + MonsterSight(b, me)); } KeepAlive(me); done(got, damage);
 		}
 	}
 }
