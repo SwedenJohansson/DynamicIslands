@@ -64,6 +64,8 @@ namespace DynamicIslands.Editor
 			if (!begun) Begin();
 			float dt = Mathf.Min(Time.deltaTime, 0.1f); if (dt <= 0f || move == null) return;
 			if (Time.time > nextBoss) { nextBoss = Time.time + 0.5f; boss = entry != null && spot != null && BossPhases.Has(spot.Props) && BossPhases.InPhase(entry, spot); }
+			// (a test waits to have a swimmer strike from just here)
+			if (OnlyAct == 99 && kind.Water && Now != Doing.Attacks) { Stop(); stuckSince = Time.time; if (Target != null) Face(Target.FeetPosition - At, dt); return; }
 			if (Now != Doing.Attacks) { Look(); if (Froze()) { Stop(); stuckAt = At; stuckSince = Time.time; farSince = -1f; return; } } // (standing still because it is looked at isn't being stuck)
 			switch (Now)
 			{
@@ -313,8 +315,6 @@ namespace DynamicIslands.Editor
 			// (a bush or a post in between just there: closer, it won't strike at what it doesn't see)
 			if (lostSince >= 0f && close > 2f) close = 2f;
 			bool rest = Time.time < nextAttack;
-			// (a test waits to have it strike from just here)
-			if (OnlyAct == 99) { Stop(); stuckSince = Time.time; Face(d, dt); return; }
 			// (a swimmer with nothing ready keeps its distance: from right against a player its blow can't be got away from, and the eel shoots past)
 			bool off = kind.Water && dist < close * (rest ? 1.7f : 0.8f);
 			if (dist > close || kind.Water)
