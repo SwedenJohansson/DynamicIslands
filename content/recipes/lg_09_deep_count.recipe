@@ -3314,32 +3314,6 @@ push at 0 0 h=0
 place "Pickup_Landmark_Scrap 3_Land" - at 5.9 28.2 y=-6.70 drop yaw=320
 pop
 # --- end house piles ---
-# --- monsters (monadd.py) ---
-place Creature_CaveCrawler crawlers1 at 69 27.4 y=10.4 yaw=250
-prop crawlers1 creature.count=1
-place Creature_CaveCrawler crawlers2 at 70.6 41.2 y=10.4 yaw=250
-prop crawlers2 creature.count=2
-place BoatStranded crablaunch at -68 -160 ground yaw=35 sit
-prop crablaunch tint.color=#5a5048
-prop crablaunch tint.amount=0.45
-place Loot_Chest launchbox at -62.5 -157 ground yaw=215 sit
-loot launchbox TitaniumIngot*5;CopperIngot*4;Glass*4;HealingSalve_Good*2;TradeToken*5
-prop launchbox note.title=The Purser's Strong Box
-prop launchbox loot.refill=0
-place Creature_GiantCrab oldclaw at -62 -164 ground yaw=40
-prop oldclaw obj.name=Old Claw
-prop oldclaw creature.count=1
-prop oldclaw creature.size=1.6
-prop oldclaw creature.health=4
-prop oldclaw creature.damage=1.25
-prop oldclaw creature.respawn=0
-prop oldclaw boss.phase=0.5
-prop oldclaw on.defeat=message||Old Claw folds up like a deck chair. The launch is yours, and what the purser put in it.
-place Creature_GulperEel deepeel at -124 -112 ground y=1.5
-prop deepeel creature.count=1
-place Note_Sign crabsign at -2 -127 ground yaw=117 sit
-note crabsign The Launch | The other half of the ship isn't the only thing that sank here. One of her boats got as far as the west side of this bay, with the purser's strong box in it.\n\nSomething lives under that boat now. Its FRONT is like a safe door. Its BACK is not. When the big claw is stuck in the sand, swim round.\n\nI stopped counting its legs at eight. - Gus
-# --- end monsters ---
 # hanging rocks
 clear at -74.4 -74.7 r=1.2 all only=^CaravanIsland_SmallRock_2\b
 clear at 61.3 74.7 r=1.2 all only=^CaravanIsland_SmallRock_1\b
@@ -3367,4 +3341,30 @@ clear from -13.9 17.1 to 29.5 18.9 r=0.6 all body only=Tree(?!Log|_Stump)
 clear at -60.4 -62.7 r=1.5 all only=SmallBushyTree
 clear at 87.46 20.15 r=1.5 all only=SmallBushyTree
 clear at -101.7 42.7 r=1.5 all only=SmallBushyTree
+# --- monsters (monadd.py) ---
+place Creature_CaveCrawler crawlers1 at 69 27.4 y=10.4 yaw=250
+prop crawlers1 creature.count=1
+place Creature_CaveCrawler crawlers2 at 70.6 41.2 y=10.4 yaw=250
+prop crawlers2 creature.count=2
+place BoatStranded crablaunch at -68 -160 ground yaw=35 sit
+prop crablaunch tint.color=#5a5048
+prop crablaunch tint.amount=0.45
+place Loot_Chest launchbox at -62.5 -157 ground yaw=215 sit
+loot launchbox TitaniumIngot*5;CopperIngot*4;Glass*4;HealingSalve_Good*2;TradeToken*5
+prop launchbox note.title=The Purser's Strong Box
+prop launchbox loot.refill=0
+place Creature_GiantCrab oldclaw at -62 -164 ground yaw=40
+prop oldclaw obj.name=Old Claw
+prop oldclaw creature.count=1
+prop oldclaw creature.size=1.6
+prop oldclaw creature.health=4
+prop oldclaw creature.damage=1.25
+prop oldclaw creature.respawn=0
+prop oldclaw boss.phase=0.5
+prop oldclaw on.defeat=message||Old Claw folds up like a deck chair. The launch is yours, and what the purser put in it.
+place Creature_GulperEel deepeel at -148 -130 ground y=2
+prop deepeel creature.count=1
+place Note_Sign crabsign at -2 -127 ground yaw=117 sit
+note crabsign The Launch | The other half of the ship isn't the only thing that sank here. One of her boats got as far as the west side of this bay, with the purser's strong box in it.\n\nSomething lives under that boat now. Its FRONT is like a safe door. Its BACK is not. When the big claw is stuck in the sand, swim round.\n\nI stopped counting its legs at eight. - Gus
+# --- end monsters ---
 save The Deep Count
