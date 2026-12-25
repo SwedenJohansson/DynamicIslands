@@ -63,6 +63,111 @@ namespace DynamicIslands
 			return with.Count == 0 ? "nothing found" : string.Join(", ", with.Take(4).ToArray());
 		}
 
+		/// <summary> The other player takes every hand tool in hand (CIUMp tools): each is seen here, with its own 3D parts </summary>
+		static IEnumerator UmWatch(Network_Player player, List<ExtraUpgrades.Upgrade> gear, string who, bool[] res)
+		{
+			Network_Player other = player.Network.remoteUsers.Values.FirstOrDefault(p => p != null && p != player);
+			if (other == null) { Fail(who + "nobody else to watch"); res[0] = false; yield break; }
+			var seen = new HashSet<string>(); var bare = new HashSet<string>();
+			float start = Time.realtimeSinceStartup, last = start;
+			while (seen.Count < gear.Count && Time.realtimeSinceStartup - start < 120f && Time.realtimeSinceStartup - last < (seen.Count == 0 ? 60f : 12f))
+			{
+				foreach (ExtraUpgrades.Upgrade u in gear)
+				{
+					if (seen.Contains(u.Display)) continue;
+					GameObject model = CuHandModel(other, u.Name);
+					if (model == null || !model.activeInHierarchy) continue;
+					seen.Add(u.Display); last = Time.realtimeSinceStartup;
+					if (UpPartCount(model) == 0) bare.Add(u.Display);
+					// (a picture of it in the other player's hand, from their front right, as this game draws them)
+					yield return new WaitForSeconds(0.7f);
+					Transform o = other.transform;
+					Vector3 chest = o.position + Vector3.up * 0.35f;
+					yield return PlayPicture("hand_" + UtRole + "_" + u.Name + ".png", chest + (o.forward * 1.5f + o.right * 0.9f + Vector3.up * 0.25f), chest);
+					last = Time.realtimeSinceStartup;
+				}
+				yield return new WaitForSeconds(0.1f);
+			}
+			string[] not = gear.Select(u => u.Display).Where(n => !seen.Contains(n)).ToArray();
+			Check(ref res[0], not.Length == 0, who + seen.Count + " of " + gear.Count + " tools seen in the other player's hand" + (not.Length > 0 ? "; not: " + string.Join(", ", not) : ""));
+			Check(ref res[0], bare.Count == 0, who + (seen.Count - bare.Count) + " of " + seen.Count + " of them with their own 3D parts" + (bare.Count > 0 ? "; without: " + string.Join(", ", bare.ToArray()) : ""));
+		}
+
+		/// <summary> This player, the mouse button faked: every hand tool in hand; the two new axes chop floors twice as fast as Raft's; the weighted hook is thrown and pulled in </summary>
+		static IEnumerator UmTools(Network_Player player, List<ExtraUpgrades.Upgrade> gear, string who, bool[] res)
+		{
+			var harmony = new Harmony(CuHarmonyId);
+			List<System.Reflection.MethodBase> patched = null;
+			try
+			{
+				patched = CuPatch(harmony);
+				cuFake = true; cuDown = false;
+				Vector3 mid = Vector3.zero;
+				Func<List<Block>> floors = () => StormSeas.Foundations().Where(b => b != null).ToList();
+				foreach (Block b in floors()) mid += b.transform.localPosition / floors().Count;
+				Func<List<Block>> outer = () => floors().OrderByDescending(b => (b.transform.localPosition - mid).sqrMagnitude).ToList();
+				PlayerMove.To(player, outer().Last().transform.position + Vector3.up * 1.2f);
+
+				var not = new List<string>();
+				foreach (ExtraUpgrades.Upgrade u in gear)
+				{
+					KeepAlive(player);
+					bool held = GrHold(player, u.Name);
+					yield return new WaitForSeconds(2.2f);
+					GameObject model = CuHandModel(player, u.Name);
+					if (!held || model == null || !model.activeInHierarchy || player.PlayerItemManager.useItemController.GetCurrentItemInHand() != u.Item) not.Add(u.Display);
+				}
+				Check(ref res[0], not.Count == 0, who + (gear.Count - not.Count) + " of " + gear.Count + " tools taken in hand" + (not.Count > 0 ? "; not: " + string.Join(", ", not.ToArray()) : ""));
+
+				var times = new Dictionary<string, float>();
+				foreach (string item in new[] { "Axe_Stone", "DI_FlintAxe", "Axe", "DI_SharpAxe" })
+				{
+					Block floor = outer().First();
+					// (from the floor next to it, towards the middle)
+					Block from = floors().Where(b => b != floor).OrderBy(b => (b.transform.localPosition - floor.transform.localPosition).sqrMagnitude + 0.01f * (b.transform.localPosition - mid).sqrMagnitude).First();
+					PlayerMove.To(player, from.transform.position + Vector3.up * 1.2f);
+					GrHold(player, item); CuUse(item);
+					Action look = () =>
+					{
+						KeepAlive(player);
+						if (floor == null) return;
+						Vector3 to = floor.transform.position - player.CameraTransform.position;
+						if (player.transform.parent != null) to = player.transform.parent.InverseTransformDirection(to);
+						Look(player, Mathf.Atan2(to.x, to.z) * Mathf.Rad2Deg, Mathf.Atan2(-to.y, new Vector2(to.x, to.z).magnitude) * Mathf.Rad2Deg);
+					};
+					yield return CuWait(1.2f, look);
+					uint id = floor.ObjectIndex;
+					CuSet(true);
+					float t0 = Time.realtimeSinceStartup;
+					while (Time.realtimeSinceStartup - t0 < 15f && floors().Any(b => b.ObjectIndex == id)) { look(); yield return null; }
+					bool gone = !floors().Any(b => b.ObjectIndex == id);
+					times[item] = Time.realtimeSinceStartup - t0;
+					CuSet(false);
+					yield return CuWait(0.5f);
+					Check(ref res[0], gone, who + item + " chopped a floor off in " + times[item].ToString("F1") + " s");
+				}
+				foreach (ExtraUpgrades.Upgrade u in gear.Where(x => x.Name == "DI_FlintAxe" || x.Name == "DI_SharpAxe"))
+				{
+					float f = times[u.Name] / times[u.BaseName];
+					Check(ref res[0], f < 0.75f, who + u.Display + ": " + times[u.Name].ToString("F1") + " s against " + times[u.BaseName].ToString("F1") + " s");
+				}
+
+				PlayerMove.To(player, outer().First().transform.position + Vector3.up * 1.2f);
+				foreach (string item in new[] { "Hook_Plastic", "DI_WeightedHook" })
+				{
+					var hook = new bool[2];
+					yield return CuHookRun(player, item, hook);
+					Check(ref res[0], hook[0] && hook[1], who + item + " thrown into the water (" + hook[0] + ") and " + (Raft_Network.IsHost ? "debris pulled in" : "pulled back in") + " (" + hook[1] + ")");
+					yield return CuWait(0.5f);
+				}
+			}
+			finally
+			{
+				cuFake = false; cuDown = false;
+				if (patched != null) foreach (System.Reflection.MethodBase m in patched) try { harmony.Unpatch(m, HarmonyPatchType.All, CuHarmonyId); } catch (Exception e) { Log("  (unpatching " + m.Name + ": " + e.Message + ")"); }
+			}
+		}
+
 		[ConsoleCommand(name: "CIUMp", docs: "Dev, world 'CI ...' (two players; alone it works too): every extra upgrade by player 2. CIUMp setup (host: option on, nothing researched or learned, an upgrade table) / research (this player puts one of every research item in the table, then learns every upgrade) / state (either: all learned and craftable) / craft (this player crafts each in the crafting menu for exactly its cost) / place (this player places every block as Raft's click does: from the hotbar, player 2 through the host) / use (this player opens a storm sail and puts planks in the big storages) / check (either: each block there once with its look and its better stat, the sail open and pulling, the planks there) / end (host: all put back)")]
 		public static void UmCommand(string[] args) { StartTest(UmRoutine(args != null && args.Length > 0 ? args[0] : "")); }
 
@@ -279,6 +384,20 @@ namespace DynamicIslands
 					Check(ref ok, bad == 0, who + "overlap round " + round + ": " + bad + " overlapping");
 				}
 			}
+			else if (part == "toolraft")
+			{
+				// (host: 5x5 floors, for the axes to chop at)
+				if (!host || !KrakenGrowRaft(player, new List<Block>())) { Fail("upgrades mp toolraft: as the host, on a raft"); yield break; }
+				yield return new WaitForSeconds(1f);
+				Check(ref ok, StormSeas.Foundations().Count > 20, who + StormSeas.Foundations().Count + " floors");
+			}
+			else if (part == "floors")
+			{
+				yield return new WaitForSeconds(0.5f);
+				Log("UM floors: " + string.Join(",", StormSeas.Foundations().Select(b => b.ObjectIndex.ToString()).OrderBy(x => x).ToArray()));
+			}
+			else if (part == "watch") { var r = new bool[] { true }; yield return UmWatch(player, all.Where(u => u.Held != null).ToList(), who, r); ok = r[0]; }
+			else if (part == "tools") { var r = new bool[] { true }; yield return UmTools(player, all.Where(u => u.Held != null).ToList(), who, r); ok = r[0]; }
 			else if (part == "end")
 			{
 				foreach (ExtraUpgrades.Upgrade u in blocks) foreach (Block b in GupBlocks(u)) BlockCreator.RemoveBlockNetwork(b, null, true);
@@ -291,7 +410,7 @@ namespace DynamicIslands
 				yield return new WaitForSeconds(0.5f);
 				Check(ref ok, blocks.All(u => GupBlocks(u).Count == 0), who + "none of them left on the raft");
 			}
-			else { Fail("CIUMp setup|research|state|craft|place|overlap|use|use2|check|check2|end"); yield break; }
+			else { Fail("CIUMp setup|research|state|craft|place|overlap|use|use2|check|check2|toolraft|tools|watch|floors|end"); yield break; }
 			if (ok) Log("PASS: upgrades mp " + part + " " + UtRole); else Fail("upgrades mp " + part + " " + UtRole);
 		}
 	}

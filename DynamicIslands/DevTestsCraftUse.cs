@@ -386,6 +386,16 @@ namespace DynamicIslands
 			}
 			if (!res[0]) yield break;
 
+			// (player 2 makes no debris, that is the host's: the empty hook pulled in)
+			if (!Raft_Network.IsHost)
+			{
+				CuSet(true);
+				for (float t0 = Time.realtimeSinceStartup; Time.realtimeSinceStartup - t0 < 20f && th.InWater; ) { KeepAlive(player); yield return null; }
+				CuSet(false);
+				res[1] = !th.InWater;
+				yield break;
+			}
+
 			// debris on the water where the hook lies, pulled in
 			ObjectSpawner spawner = UnityEngine.Object.FindObjectOfType<ObjectSpawner_RaftDirection>();
 			var debris = new List<PickupItem_Networked>();
