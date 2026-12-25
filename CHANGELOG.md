@@ -54,6 +54,7 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   that bites, frosthorns in the snow, storm jellies on the whale road. Seven islands have a boss that guards a chest of its
   own, with a sign that says what it does and how to get away: a chess knight, the Harvest Man, Leopold the Tin Lion, the
   Old Bull, Old Claw, the Black Knight and the Doorkeeper. None of them is needed for a quest.
+- **Fixed: a blue patch in the back of a bear cave** (players): ground was drawn where the island has a hole. The game stores the holes in the ground compressed and lost some of them; the mod keeps them as cut now, wherever it cuts the ground (caves, tunnels, flying islands).
 - **The Long Game: its three horror islands** (Hush, The Deep Count and Wren's Move) have one or two scare pictures each.
 - **Fixed: Bosses that knocked you out with one slap** (players, thanks for the report from Star Fort): five islands
   (Star Fort, The Great Fen, The Last Kingdom, Primeval Park and Twin Forges) have Raft's mother bear as their boss and

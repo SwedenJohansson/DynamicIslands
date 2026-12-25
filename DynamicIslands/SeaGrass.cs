@@ -134,12 +134,19 @@ namespace DynamicIslands.Editor
 		public static TerrainData NewTerrainData()
 		{
 			if (template == null) Prototype();
-			if (template == null) return new TerrainData();
-			TerrainData d = UnityEngine.Object.Instantiate(template);
+			if (template == null) return HolesAsCut(new TerrainData());
+			TerrainData d = HolesAsCut(UnityEngine.Object.Instantiate(template));
 			d.name = BornName;
 			d.hideFlags = HideFlags.None;
 			return d;
 		}
+
+		/// <summary>
+		/// The ground's holes drawn cell for cell. Unity keeps them compressed (BC4, blocks of 4x4 cells) unless told not to, and
+		/// some blocks lose a cell cut out beside solid ones: gone for a player's feet, drawn all the same - a blue patch in the
+		/// back of Primeval Park's bear cave, lit by the sky (12-25, item 433; not compressed, the hole was open at once).
+		/// </summary>
+		public static TerrainData HolesAsCut(TerrainData d) { d.enableHolesTextureCompression = false; return d; }
 
 		/// <summary>True when the terrain data began as a copy of Raft's (its grass is cut out).</summary>
 		public static bool CutsOut(TerrainData d) { return d != null && d.name == BornName; }
