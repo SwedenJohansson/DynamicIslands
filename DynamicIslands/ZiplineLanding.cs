@@ -91,7 +91,9 @@ namespace DynamicIslands.Editor
 				bool home = left[e] || !zp.ViableForMotorUsage;
 				if (!motor && coming[e] && lower && d < 0.7f * Flat(end.position, other.position) && Mathf.Abs(speed) < Creep && speed != 0f) speed = Creep * Mathf.Sign(speed);
 				Vector3 floor;
-				if (d < TouchNear && coming[e] && Mathf.Abs(at.y - end.position.y) < FloorOff + 1f && Touches(p, line, at, end.position.y, out floor)) { Off(zp, p, end, floor, "feet"); return; }
+				if (d < TouchNear && coming[e] && Mathf.Abs(at.y - end.position.y) < FloorOff + 1f && Touches(p, line, at, end.position.y, out floor)
+					// (the end's own floor, or the ground on the way to it - not a landing 2.4 m under a tower's top)
+					&& Mathf.Abs(floor.y - end.position.y) < 0.6f + 0.45f * d) { Off(zp, p, end, floor, "feet"); return; }
 				if (home && ((d < EndNear && coming[e]) || (turned && d < StopNear)) && ByEnd(p, line, end.position, at, out floor)) { Off(zp, p, end, floor, "end"); return; }
 			}
 			Lift(zp, p, line, at);
