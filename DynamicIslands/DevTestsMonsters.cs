@@ -197,6 +197,15 @@ namespace DynamicIslands
 				MonsterCheck(hit == false, n + " attack " + a.Act + (hit == true ? ": hits a player who steps aside in time" : ": can be stepped aside from"));
 			}
 
+			// one on land, left to itself, with the player in between its long and its short attacks
+			if (!k.Water && b != null)
+			{
+				float s = Mathf.Max(1f, b.Scale), t = 0f; yield return EnsureAlive(); MonsterStand(me, b, k.Rooted ? MonsterNear(b, 2.4f, 0f) : MonsterOpen(b, 3f * s)); int old = MonsterFx.Landed, tries = brain.Attacked.Sum(); brain.OnlyAct = -1;
+				for (; t < 16f && b != null && MonsterFx.Landed == old; t += Time.deltaTime) { KeepAlive(me); if (k.Shy) LookAt(me, me.transform.position * 2f - b.transform.position); yield return null; }
+				MonsterCheck(MonsterFx.Landed > old, n + ": left to itself, " + (MonsterFx.Landed > old ? "hits" : "NEVER hit") + " a player 3 m away, after " + t.ToString("F1") + " s and " + (brain.Attacked.Sum() - tries) + " attack(s) (" + brain.Now + (b != null ? ", " + (me.FeetPosition - b.transform.position).magnitude.ToString("F1") + " m away now" : "") + ")");
+				yield return EnsureAlive();
+			}
+
 			// one that lives in the water, left to itself, with the player a metre over the sea floor
 			if (k.Water && b != null)
 			{

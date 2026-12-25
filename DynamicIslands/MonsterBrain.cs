@@ -310,8 +310,11 @@ namespace DynamicIslands.Editor
 			Vector3 to = Target.FeetPosition, d = to - At; float dist = Dist(Target);
 			if (Time.time < wakeUntil) { Face(d, dt, 0.5f); return; }
 			if (Time.time >= nextAttack && Choose(dist, d)) return;
-			// its best distance: where its nearest attack reaches
-			float close = kind.Attacks.Where(a => a.Weight > 0f && a.From <= 1.3f).Select(a => a.To).DefaultIfEmpty(2f).Max() * Reach * 0.72f;
+			// its best distance: where one of its close attacks reaches that it can use now (not one kept for the boss phase, or for later:
+			// it stood there and waited)
+			float ready = 0f, any = 0f;
+			foreach (MonsterAttack a in kind.Attacks) if (a.Weight > 0f && a.From <= 1.3f && (!a.Boss || boss)) { any = Mathf.Max(any, a.To); if (Time.time >= readyAt[a.Act] - 0.5f) ready = Mathf.Max(ready, a.To); }
+			float close = (ready > 0f ? ready : any > 0f ? any : 2f) * Reach * 0.72f;
 			// (a bush or a post in between just there: closer, it won't strike at what it doesn't see)
 			if (lostSince >= 0f && close > 2f) close = 2f;
 			bool rest = Time.time < nextAttack;
