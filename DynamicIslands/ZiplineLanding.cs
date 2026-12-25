@@ -26,7 +26,7 @@ namespace DynamicIslands.Editor
 	/// </summary>
 	public static class ZiplineLanding
 	{
-		public const float Away = 5f, TouchNear = 9f, EndNear = 1.2f, StopNear = 6f, FeetUnder = 0.88f, FloorOff = 3f, Swing = 0.35f, Creep = 3f, HookFar = 12f, Hang = 1.19f;
+		public const float Away = 5f, TouchNear = 9f, EndNear = 1.2f, StopNear = 6f, FeetUnder = 0.88f, FloorOff = 3f, Swing = 0.35f, Creep = 3f, HookFar = 12f, Clear = 6f, Hang = 1.19f;
 
 		static readonly FieldInfo pointA = AccessTools.Field(typeof(MeshPath_Zipline_Landmark), "pointA"), pointB = AccessTools.Field(typeof(MeshPath_Zipline_Landmark), "pointB");
 		static MeshPath_Zipline riding;
@@ -205,7 +205,7 @@ namespace DynamicIslands.Editor
 				for (int way = 1; way >= (k == 0 ? 1 : -1); way -= 2)
 				{
 					int i = n + k * way;
-					if (i < 0 || i >= rope.Count || (rope[i] - rope[n]).magnitude > HookFar || !Hangs(p, line, rope[i])) continue;
+					if (i < 0 || i >= rope.Count || (rope[i] - rope[n]).magnitude > HookFar || !Hangs(p, line, rope[i]) || !Out(p, line, rope, i)) continue;
 					fits = true;
 					if (k > 0) p.transform.position = rope[i];
 					return;
@@ -218,9 +218,30 @@ namespace DynamicIslands.Editor
 			int mask = ~(1 << LayerMask.NameToLayer("LocalPlayer"));
 			int n = Physics.RaycastNonAlloc(rope + Vector3.up * 0.4f, Vector3.down, hits, 0.4f + Hang + FeetUnder, mask, QueryTriggerInteraction.Ignore);
 			for (int i = 0; i < n; i++) if (hits[i].collider != null && !NotSolid(hits[i].collider, p, line)) return false;
+			return Free(p, line, rope, 0.28f);
+		}
+
+		static bool Free(Network_Player p, MeshPath_Zipline line, Vector3 rope, float r)
+		{
+			int mask = ~(1 << LayerMask.NameToLayer("LocalPlayer"));
 			Vector3 at = rope + Vector3.down * Hang;
-			n = Physics.OverlapCapsuleNonAlloc(at + Vector3.down * 0.55f, at + Vector3.up * 0.55f, 0.28f, near, mask, QueryTriggerInteraction.Ignore);
+			int n = Physics.OverlapCapsuleNonAlloc(at + Vector3.down * 0.55f, at + Vector3.up * 0.55f, r, near, mask, QueryTriggerInteraction.Ignore);
 			for (int i = 0; i < n; i++) if (near[i] != null && !NotSolid(near[i], p, line)) return false;
+			return true;
+		}
+
+		/// <summary>The way from here along the rope, off the end it is near, is free for Clear m. (A steep rope from a walled deck goes down through the
+		/// deck and out through the tower's wall: hooked on inside, the rider ran into that wall and hung there - Sealkeeper Spire, 12-25.)</summary>
+		static bool Out(Network_Player p, MeshPath_Zipline line, List<Vector3> rope, int from)
+		{
+			int way = from < rope.Count / 2 ? 1 : -1;
+			float gone = 0f;
+			for (int i = from; i + way >= 0 && i + way < rope.Count && gone < Clear; i += way)
+			{
+				float len = Vector3.Distance(rope[i], rope[i + way]);
+				for (float s = 0.3f; s < len && gone + s < Clear; s += 0.3f) if (!Free(p, line, Vector3.Lerp(rope[i], rope[i + way], s / len), 0.2f)) return false;
+				gone += len;
+			}
 			return true;
 		}
 
