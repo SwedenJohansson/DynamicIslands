@@ -604,7 +604,7 @@ namespace DynamicIslands
 							if (fi != null) try { zParams += " " + fn + "=" + Convert.ToString(fi.GetValue(fi.IsStatic ? null : zp), CultureInfo.InvariantCulture); } catch { }
 						}
 						Vector3 zIslAt = playEntry.Position;
-						for (float s = 0f; s < (zStay ? 3f : zSecs); s += 0.25f)
+						for (float s = 0f; s < (zStay ? 12f : zSecs); s += 0.25f)
 						{
 							yield return new WaitForSeconds(0.25f);
 							// (a world shift in the middle of the ride, 12-16 Opening Move: Raft moves everything a kilometre, so the points taken before it go along)
@@ -633,7 +633,7 @@ namespace DynamicIslands
 						// (12-25: and how the ride ends. It went on only to FarSkip+2 m from the end, and the test took the player off the
 						// line there: nobody saw that a rope that comes down to a deck's floor may let its rider off under that deck)
 						bool zLetGo = !zOn();
-						for (float s = 0f; s < (zStay ? 3f : 10f) && !zLetGo; s += 0.1f)
+						for (float s = 0f; s < 10f && !zLetGo; s += 0.1f)
 						{
 							yield return new WaitForSeconds(0.1f);
 							zLetGo = !zOn();
