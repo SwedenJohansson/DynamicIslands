@@ -84,7 +84,7 @@ namespace DynamicIslands.Editor
 				Length = 2.3f, Height = 1.7f, Radius = 0.6f, Health = 90f, Walk = 1.6f, Run = 6.0f, Turn = 230f, Sight = 16f, Leash = 34f,
 				Attacks = new[]
 				{
-					new MonsterAttack { Act = 0, Reach = MonsterReach.Dash, From = 4f, To = 11f, Ahead = 0.9f, Radius = 0.95f, Damage = 20f, Pause = 5f, Weight = 2f, Locks = 0.25f, GoFrom = 1.05f, GoTo = 2.25f, GoSpeed = 9f, Push = 9f, Lift = 3f },
+					new MonsterAttack { Act = 0, Reach = MonsterReach.Dash, From = 4f, To = 10.5f, Ahead = 0.9f, Radius = 0.95f, Damage = 20f, Pause = 5f, Weight = 2f, Locks = 0.25f, GoFrom = 1.05f, GoTo = 2.25f, GoSpeed = 9f, Push = 9f, Lift = 3f },
 					new MonsterAttack { Act = 1, Reach = MonsterReach.Arc, From = 0f, To = 2.2f, Radius = 2.3f, Angle = 80f, Damage = 15f, Pause = 1.8f, Locks = 0.2f },
 					new MonsterAttack { Act = 2, Reach = MonsterReach.None, To = 99f, Weight = 0f },
 				},
@@ -193,7 +193,7 @@ namespace DynamicIslands.Editor
 				Length = 4.0f, Height = 0.8f, High = 0.32f, Low = 0.57f, Radius = 0.6f, Health = 80f, Walk = 1.6f, Run = 4.0f, Turn = 130f, Sight = 16f, Leash = 26f,
 				Attacks = new[]
 				{
-					new MonsterAttack { Act = 0, Reach = MonsterReach.Dash, From = 2.5f, To = 8f, Ahead = 0.4f, Radius = 0.95f, Damage = 25f, Pause = 4.5f, Weight = 2f, Locks = 0.35f, GoFrom = 1.12f, GoTo = 1.75f, GoSpeed = 10f, Push = 4f },
+					new MonsterAttack { Act = 0, Reach = MonsterReach.Dash, From = 2.5f, To = 7.5f, Ahead = 0.4f, Radius = 0.95f, Damage = 25f, Pause = 4.5f, Weight = 2f, Locks = 0.35f, GoFrom = 1.12f, GoTo = 1.75f, GoSpeed = 12f, Push = 4f },
 					new MonsterAttack { Act = 1, Reach = MonsterReach.Spot, From = 0f, To = 1.9f, Ahead = 0.8f, Radius = 0.75f, Damage = 12f, Pause = 1.7f, Locks = 0.3f },
 				},
 				Loot = L("Raw_GenericMeat", 2, "ExplosiveGoo", 1, "Raw_GenericMeat", 1),

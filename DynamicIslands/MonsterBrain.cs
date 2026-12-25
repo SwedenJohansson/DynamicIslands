@@ -232,8 +232,8 @@ namespace DynamicIslands.Editor
 		bool Swim(Vector3 to, float speed, float dt, bool face)
 		{
 			if (solid == 0) solid = (int)LayerMasks.MASK_GroundMask_NonRaft | (int)LayerMasks.MASK_Obstruction | (1 << IslandSpawner.TerrainLayer);
-			float r = Mathf.Max(0.35f, kind.Radius * Reach * 0.8f), low = kind.Low * Reach + 0.12f; Vector3 at = At, want = to - at;
-			float top = -kind.High * Reach - 0.35f; want = want.normalized * speed * Mathf.Clamp01(want.magnitude / 1.2f);
+			float r = Mathf.Max(0.35f, kind.Radius * Reach * 0.8f); Vector3 at = At, want = to - at;
+			want = want.normalized * speed * Mathf.Clamp01(want.magnitude / 1.2f);
 			Vector3 mid = at; int n = want.sqrMagnitude < 0.01f ? 0 : Physics.SphereCastNonAlloc(mid - want.normalized * 0.3f, r * 0.8f, want.normalized, ahead, 2.2f * r + 0.9f, solid, QueryTriggerInteraction.Ignore);
 			bool way = true;
 			for (int i = 0; i < n; i++)
@@ -245,10 +245,26 @@ namespace DynamicIslands.Editor
 				want = Vector3.Lerp(want, along + normal * speed * close * 0.7f, 0.35f + 0.65f * close); break;
 			}
 			velocity = Vector3.Lerp(velocity, want, 1f - Mathf.Exp(-dt * 2.6f)); Vector3 next = at + velocity * dt;
-			RaycastHit floor; if (Physics.Raycast(new Vector3(next.x, mid.y + 0.5f, next.z), Vector3.down, out floor, low + 1.6f, solid, QueryTriggerInteraction.Ignore) && next.y < floor.point.y + low) next.y = Mathf.MoveTowards(next.y, floor.point.y + low, dt * 2f);
-			if (next.y > top) next.y = Mathf.MoveTowards(next.y, top, dt * 3f);
-			body.transform.position = next; if (face) Face(velocity, dt);
+			body.transform.position = InSea(next, mid.y, dt * 2f, dt * 3f); if (face) Face(velocity, dt);
 			return way;
+		}
+
+		/// <summary>Over the sea's floor and under its surface, brought there this far at most.</summary>
+		Vector3 InSea(Vector3 next, float from, float up, float down)
+		{
+			float low = kind.Low * Reach + 0.12f, top = -kind.High * Reach - 0.35f;
+			RaycastHit floor; if (Physics.Raycast(new Vector3(next.x, from + 0.5f, next.z), Vector3.down, out floor, low + 1.6f, solid, QueryTriggerInteraction.Ignore) && next.y < floor.point.y + low) next.y = Mathf.MoveTowards(next.y, floor.point.y + low, up);
+			if (next.y > top) next.y = Mathf.MoveTowards(next.y, top, down);
+			return next;
+		}
+
+		/// <summary>A strike in the water: straight at where it aimed (Swim keeps clear of the sand from metres off, and swerved past a player near it); what it meets it slides along.</summary>
+		void Glide(Vector3 step, float far)
+		{
+			if (solid == 0) solid = (int)LayerMasks.MASK_GroundMask_NonRaft | (int)LayerMasks.MASK_Obstruction | (1 << IslandSpawner.TerrainLayer);
+			Vector3 at = At; RaycastHit h;
+			if (far > 0.001f && Physics.SphereCast(at, 0.3f * Reach, step / far, out h, far + 0.1f, solid, QueryTriggerInteraction.Ignore) && !h.collider.transform.IsChildOf(body.transform) && h.collider.GetComponentInParent<Network_Player>() == null && h.collider.GetComponentInParent<AI_NetworkBehaviour>() == null) step = Vector3.ProjectOnPlane(step, h.normal);
+			body.transform.position = InSea(at + step, at.y, far + 0.02f, far + 0.02f);
 		}
 
 		/// <summary>Not getting on for a while although it wants to: true (and starts counting anew).</summary>
@@ -326,14 +342,15 @@ namespace DynamicIslands.Editor
 				sum += a.Weight; if (UnityEngine.Random.value * sum <= a.Weight) pick = a;
 			}
 			if (pick == null) return false;
-			Start(pick); return true;
+			Launch(pick); return true;
 		}
 
 		/// <summary>The ground runs on straight to there (no wall, no edge).</summary>
 		bool Clear(Vector3 to) { NavMeshHit h; return OnGround && !NavMesh.Raycast(At, to, out h, Filter(Agent)); }
 
 		MonsterAttack act; float began;
-		void Start(MonsterAttack a)
+		/// <summary>An attack begins (not named Start: Unity calls that itself).</summary>
+		void Launch(MonsterAttack a)
 		{
 			act = a; began = Time.time; aimed = wasLanding = false; Now = Doing.Attacks; Attacked[a.Act]++; from = At; dash = Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward;
 			if (OnGround) { Agent.ResetPath(); Agent.velocity = Vector3.zero; }
@@ -345,7 +362,7 @@ namespace DynamicIslands.Editor
 		{
 			if (!Raft_Network.IsHost || body.Dead || which < 0 || which >= kind.Attacks.Length) return false;
 			if (!begun) Begin(); if (!body.Awake) Wake(); if (Target == null) Target = Players.All.Where(p => p != null).OrderBy(p => Dist(p)).FirstOrDefault();
-			Start(kind.Attacks[which]); return true;
+			Launch(kind.Attacks[which]); return true;
 		}
 
 		void Attack(float dt)
@@ -380,7 +397,7 @@ namespace DynamicIslands.Editor
 				{
 					// (starts and ends softly; a wall or the end of its ground stops it)
 					float v = act.GoSpeed * Mathf.Lerp(1f, Reach, 0.5f), far = v * (act.GoTo - act.GoFrom) / body.Slow * (Gone(Mathf.InverseLerp(act.GoFrom, act.GoTo, t)) - Gone(Mathf.InverseLerp(act.GoFrom, act.GoTo, ago))); Vector3 step = dash * far;
-					if (kind.Water) { velocity = dash * v; Swim(At + dash * 4f, v, far / v, false); } else if (OnGround) Agent.Move(step);
+					if (kind.Water) { velocity = dash * v; Glide(step, far); } else if (OnGround) Agent.Move(step);
 					if (act.Reach == MonsterReach.Arc && Target != null) { dash = Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward; Face(to - At, dt, 0.4f); }
 				}
 			}
@@ -389,7 +406,7 @@ namespace DynamicIslands.Editor
 			// done: a rest, shorter for a boss in its second phase
 			float pace = (boss ? 0.65f : 1f) * UnityEngine.Random.Range(0.85f, 1.25f); readyAt[act.Act] = Time.time + act.Pause * pace; nextAttack = Time.time + act.Pause * 0.4f * pace; side = -side;
 			Now = Target != null ? Doing.Follows : Doing.GoesHome; stuckAt = At; stuckSince = Time.time; nextPath = 0f;
-			if (kind.Name == "TinLion" && act.Act != 2 && ++wound >= (boss ? 5 : 3)) { wound = 0; Start(kind.Attacks[2]); }
+			if (kind.Name == "TinLion" && act.Act != 2 && ++wound >= (boss ? 5 : 3)) { wound = 0; Launch(kind.Attacks[2]); }
 		}
 		int wound;
 		/// <summary>How much of a charge is behind it: quicker over the first sixth, slower over the last quarter.</summary>
