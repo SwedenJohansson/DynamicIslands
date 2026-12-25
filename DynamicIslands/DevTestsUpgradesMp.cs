@@ -28,6 +28,23 @@ namespace DynamicIslands
 			return UpgradeTable.Teaches.Where(u => u.Item != null && u.Item.settings_buildable != null && u.Item.settings_buildable.Placeable).ToList();
 		}
 
+		// (12 m over the two upgrade tables of the setup)
+		static Vector3 UmCell(Block floor, int i) { return floor.transform.localPosition + new Vector3(i % 7 * 8f - 24f, 42f, i / 7 * 8f - 24f); }
+
+		/// <summary> What a placed block overlaps with: Raft's host deletes what player 2 places when this is not empty </summary>
+		static string UmOverlap(Block b)
+		{
+			if (b == null || b.IsOverlapping() == OverlappType.None) return null;
+			var with = new HashSet<string>();
+			foreach (BoxCollider box in b.GetComponentsInChildren<AdvancedCollision>(true).SelectMany(c => c.GetComponentsInChildren<BoxCollider>(true)))
+				foreach (Collider c in Physics.OverlapBox(box.transform.TransformPoint(box.center), Vector3.Scale(box.size, box.transform.lossyScale) * 0.5f, box.transform.rotation, LayerMasks.MASK_BlockCreatorOverlap))
+				{
+					Block o = c.GetComponentInParent<Block>();
+					if (o != b) with.Add((o != null ? o.name + "/" : "") + c.name + " (layer " + c.gameObject.layer + ")");
+				}
+			return with.Count == 0 ? "nothing found" : string.Join(", ", with.Take(4).ToArray());
+		}
+
 		[ConsoleCommand(name: "CIUMp", docs: "Dev, world 'CI ...' (two players; alone it works too): every extra upgrade by player 2. CIUMp setup (host: option on, nothing researched or learned, an upgrade table) / research (this player puts one of every research item in the table, then learns every upgrade) / state (either: all learned and craftable) / craft (this player crafts each in the crafting menu for exactly its cost) / place (this player places every block as Raft's click does: from the hotbar, player 2 through the host) / use (this player opens a storm sail and puts planks in the big storages) / check (either: each block there once with its look and its better stat, the sail open and pulling, the planks there) / end (host: all put back)")]
 		public static void UmCommand(string[] args) { StartTest(UmRoutine(args != null && args.Length > 0 ? args[0] : "")); }
 
@@ -113,7 +130,7 @@ namespace DynamicIslands
 				{
 					int before = GupBlocks(u).Count;
 					// (in rows high over the raft, 8 m apart: what player 2 places overlapping something else, Raft's host deletes without a word)
-					Vector3 local = floors[0].transform.localPosition + new Vector3(i % 7 * 8f - 24f, 30f, i / 7 * 8f - 24f);
+					Vector3 local = UmCell(floors[0], i);
 					i++;
 					slot.SetItem(new ItemInstance(u.Item, 1, u.Item.MaxUses));
 					hotbar.SetSelectedSlotIndex(0);
@@ -159,18 +176,22 @@ namespace DynamicIslands
 					Storage_Small st = GupBlocks(u).Select(b => b as Storage_Small ?? b.GetComponentInChildren<Storage_Small>(true)).FirstOrDefault(x => x != null);
 					if (st == null) { Check(ref ok, false, who + u.Display + ": no storage"); continue; }
 					// (Storage_Small.OnIsRayed, the use button; closing sends what lies in it)
+					// (Raft closes a chest that its player is too far from)
+					PlayerMove.To(player, st.transform.position + Vector3.up * 1.5f);
 					var open = new Message_Storage((Messages)65, player.StorageManager, st);
 					if (host) { player.Network.RPC(open, Target.Other, EP2PSend.k_EP2PSendReliable, NetworkChannel.Channel_Game); player.StorageManager.OpenStorage(st); }
 					else player.Network.SendP2P(player.Network.HostID, open, EP2PSend.k_EP2PSendReliable, NetworkChannel.Channel_Game);
-					for (float t = 0f; t < 4f && !st.IsOpen; t += 0.1f) yield return new WaitForSeconds(0.1f);
+					for (float t = 0f; t < 4f && !st.IsOpen; t += 0.05f) { PlayerMove.To(player, st.transform.position + Vector3.up * 1.5f); yield return new WaitForSeconds(0.05f); }
 					bool opened = st.IsOpen;
 					Inventory inv = st.GetInventoryReference();
 					if (inv != null && inv.GetItemCount("Plank") == 0) inv.AddItem("Plank", UmPlanks);
-					yield return new WaitForSeconds(0.3f);
+					for (int k = 0; k < 6; k++) { PlayerMove.To(player, st.transform.position + Vector3.up * 1.5f); yield return new WaitForSeconds(0.05f); }
 					player.StorageManager.CloseCurrentStorage();
 					for (float t = 0f; t < 4f && st.IsOpen; t += 0.1f) yield return new WaitForSeconds(0.1f);
 					Check(ref ok, opened && !st.IsOpen && inv != null && inv.GetItemCount("Plank") == UmPlanks, who + u.Display + ": opened, " + UmPlanks + " planks put in, closed (opened " + opened + ", closed " + !st.IsOpen + ")");
 				}
+				Block home = BlockCreator.GetPlacedBlocks().FirstOrDefault(b => b != null && b.buildableItem != null && b.buildableItem.UniqueName == "Block_Foundation");
+				if (home != null) PlayerMove.To(player, home.transform.position + Vector3.up * 1.2f);
 			}
 			else if (part == "check")
 			{
@@ -206,6 +227,35 @@ namespace DynamicIslands
 				}
 				Check(ref ok, good == blocks.Count, who + good + " of " + blocks.Count + " placed upgrades right here");
 			}
+			else if (part == "overlap")
+			{
+				// (host, alone: would Raft's host keep each of them when player 2 places it in free space? Raft's own block at the same spot tells if it is the spot)
+				List<Block> floors = BlockCreator.GetPlacedBlocks().Where(b => b != null && b.buildableItem != null && b.buildableItem.UniqueName == "Block_Foundation").OrderBy(b => b.ObjectIndex).ToList();
+				if (!host || floors.Count == 0) { Fail("upgrades mp overlap: as the host, on a raft"); yield break; }
+				for (int round = 0; round < 2; round++)
+				{
+					var made = new List<Block>();
+					int bad = 0;
+					for (int i = 0; i < blocks.Count; i++)
+					{
+						ExtraUpgrades.Upgrade u = blocks[i];
+						foreach (Item_Base item in new[] { u.Item, u.Base })
+						{
+							Block prefab = item.settings_buildable.GetBlockPrefab(DPS.Default) ?? item.settings_buildable.GetBlockPrefabs()[0];
+							Block b = player.BlockCreator.CreateBlock(item, UmCell(floors[0], i), Vector3.zero, prefab.dpsType, -1, false, 0u, 0u, 0u);
+							string with = UmOverlap(b);
+							if (with != null) { bad++; Log("UM overlap round " + round + ": " + item.UniqueName + " in cell " + i + ": " + with); }
+							// (round 0: the upgrades stay, as in the two-player test; round 1: each alone)
+							if (b != null && (round == 1 || item != u.Item)) { BlockCreator.RemoveBlockNetwork(b, null, true); yield return null; }
+							else if (b != null) { made.Add(b); if (item == u.Item) break; }
+						}
+						if (i % 8 == 7) yield return null;
+					}
+					foreach (Block b in made) if (b != null) BlockCreator.RemoveBlockNetwork(b, null, true);
+					yield return new WaitForSeconds(0.5f);
+					Check(ref ok, bad == 0, who + "overlap round " + round + ": " + bad + " overlapping");
+				}
+			}
 			else if (part == "end")
 			{
 				foreach (ExtraUpgrades.Upgrade u in blocks) foreach (Block b in GupBlocks(u)) BlockCreator.RemoveBlockNetwork(b, null, true);
@@ -218,7 +268,7 @@ namespace DynamicIslands
 				yield return new WaitForSeconds(0.5f);
 				Check(ref ok, blocks.All(u => GupBlocks(u).Count == 0), who + "none of them left on the raft");
 			}
-			else { Fail("CIUMp setup|research|state|craft|place|use|check|end"); yield break; }
+			else { Fail("CIUMp setup|research|state|craft|place|overlap|use|check|end"); yield break; }
 			if (ok) Log("PASS: upgrades mp " + part + " " + UtRole); else Fail("upgrades mp " + part + " " + UtRole);
 		}
 	}
