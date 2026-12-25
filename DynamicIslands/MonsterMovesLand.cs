@@ -77,10 +77,10 @@ namespace DynamicIslands.Editor
 				.K("*", 0.35f, 4f, 0f, 0f, 0f, -0.10f, -0.10f).K("*", 0.95f, 9f, 0f, 0f, 0f, -0.26f, -0.30f).K("*", 1.15f, -3f, 0f, 0f, 0f, 0.02f, 0.10f).K("*", 2.3f, 2f, 0f, 0f, 0f, -0.03f, 0.05f).K("*", 2.55f, -10f, 0f, 0f, 0f, -0.08f, -0.15f)
 				.K("neck", 0.95f, -18f, 0f, 0f).K("neck", 1.2f, 14f, 0f, 0f).K("neck", 2.3f, 14f, 0f, 0f).K("head", 0.95f, 14f, 0f, 0f).K("head", 1.2f, -10f, 0f, 0f).K("head", 2.3f, -8f, 0f, 0f)
 				.K("jaw", 0.8f, 10f, 0f, 0f).K("jaw", 1.15f, 32f, 0f, 0f).K("jaw", 2.2f, 30f, 0f, 0f).K("jaw", 2.35f, 0f, 0f, 0f), 1.05f),
-			new MonsterAct("bite", new MonsterClip(1.25f)
-				.K("neck", 0.4f, -26f, 0f, 0f).K("neck", 0.52f, -28f, 0f, 0f).K("neck", 0.64f, 22f, 0f, 0f).K("neck", 0.85f, 18f, 0f, 0f).K("head", 0.5f, -14f, 0f, 0f).K("head", 0.64f, 6f, 0f, 0f)
-				.K("jaw", 0.45f, 34f, 0f, 0f).K("jaw", 0.58f, 36f, 0f, 0f).K("jaw", 0.66f, -4f, 0f, 0f).K("jaw", 0.9f, 0f, 0f, 0f)
-				.K("*", 0.5f, -5f, 0f, 0f, 0f, -0.05f, -0.16f).K("*", 0.64f, 5f, 0f, 0f, 0f, 0f, 0.26f).K("*", 0.85f, 4f, 0f, 0f, 0f, 0f, 0.22f), 0.64f),
+			new MonsterAct("bite", new MonsterClip(1.45f)
+				.K("neck", 0.54f, -26f, 0f, 0f).K("neck", 0.72f, -28f, 0f, 0f).K("neck", 0.84f, 22f, 0f, 0f).K("neck", 1.05f, 18f, 0f, 0f).K("head", 0.68f, -14f, 0f, 0f).K("head", 0.84f, 6f, 0f, 0f)
+				.K("jaw", 0.61f, 34f, 0f, 0f).K("jaw", 0.78f, 36f, 0f, 0f).K("jaw", 0.86f, -4f, 0f, 0f).K("jaw", 1.1f, 0f, 0f, 0f)
+				.K("*", 0.68f, -5f, 0f, 0f, 0f, -0.05f, -0.16f).K("*", 0.84f, 5f, 0f, 0f, 0f, 0f, 0.26f).K("*", 1.05f, 4f, 0f, 0f, 0f, 0f, 0.22f), 0.84f),
 			new MonsterAct("unwound", new MonsterClip(5.2f)
 				.K("neck", 0.6f, 14f, 0f, 0f).K("neck", 0.85f, 26f, 0f, 9f).K("neck", 4.3f, 27f, 0f, 9f).K("head", 0.9f, 8f, 0f, 12f).K("head", 4.3f, 8f, 0f, 12f).K("jaw", 1.0f, 22f, 0f, 0f).K("jaw", 4.2f, 24f, 0f, 0f)
 				.K("*", 0.9f, 4f, 0f, 2f, 0f, -0.14f, 0f).K("*", 4.3f, 5f, 0f, 2f, 0f, -0.16f, 0f).K("*", 4.7f, -4f, 0f, 0f, 0f, 0.03f, 0f), 9f)

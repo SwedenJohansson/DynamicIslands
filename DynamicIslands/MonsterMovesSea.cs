@@ -35,14 +35,14 @@ namespace DynamicIslands.Editor
 		readonly int body, head, eL, eR, pdL, pdR; readonly int[] ab = new int[6]; readonly int[,] sw = new int[5, 2], leg = new int[3, 2]; readonly Hanging fl, fr; float dive, bank, row; readonly Gaze gaze = new Gaze();
 		public ShrimpMoves(MonsterShape s) : base(s, new[]
 		{
-			new MonsterAct("punch", new MonsterClip(1.7f)
-				.K("*", 0.75f, -12f, 0f, 0f, 0f, 0.06f, -0.45f).K("*", 0.88f, -12f, 0f, 0f, 0f, 0.06f, -0.48f).K("*", 1.0f, 3f, 0f, 0f, 0f, 0f, 0.45f).K("*", 1.2f, 0f, 0f, 0f, 0f, 0f, 0.35f)
-				.K("c?1", 0.7f, 12f, 6f, 0f).K("c?1", 0.88f, 14f, 6f, 0f).K("c?1", 0.99f, -22f, -4f, 0f).K("c?1", 1.15f, -18f, -4f, 0f).K("c?2", 0.7f, -14f, 0f, 0f).K("c?2", 0.88f, -16f, 0f, 0f).K("c?2", 0.99f, 26f, 0f, 0f).K("c?2", 1.15f, 22f, 0f, 0f)
-				.K("c?3", 0.8f, 16f, 0f, 0f).K("c?3", 0.88f, 18f, 0f, 0f).K("c?3", 0.98f, -128f, 0f, 0f).K("c?3", 1.14f, -120f, 0f, 0f).K("ab0", 0.85f, 10f, 0f, 0f).K("ab2", 0.85f, 14f, 0f, 0f).K("ab4", 0.85f, 14f, 0f, 0f).K("ab2", 1.0f, -6f, 0f, 0f), 0.98f),
-			new MonsterAct("flurry", new MonsterClip(2.4f)
-				.K("*", 0.8f, -14f, 0f, 0f, 0f, 0.08f, -0.35f).K("*", 1.0f, 2f, 0f, 0f, 0f, 0f, 0.30f).K("*", 1.6f, 2f, 0f, 0f, 0f, 0f, 0.40f)
-				.K("c?2", 0.8f, -16f, 0f, 0f).K("c?2", 1.0f, 24f, 0f, 0f).K("c?2", 1.6f, 24f, 0f, 0f).K("cL3", 0.85f, 18f, 0f, 0f).K("cL3", 0.98f, -124f, 0f, 0f).K("cL3", 1.18f, 6f, 0f, 0f).K("cL3", 1.36f, 6f, 0f, 0f).K("cL3", 1.5f, -124f, 0f, 0f).K("cL3", 1.7f, -30f, 0f, 0f)
-				.K("cR3", 0.85f, 18f, 0f, 0f).K("cR3", 1.1f, 14f, 0f, 0f).K("cR3", 1.24f, -124f, 0f, 0f).K("cR3", 1.44f, 6f, 0f, 0f).K("cR3", 1.62f, 6f, 0f, 0f).K("cR3", 1.76f, -124f, 0f, 0f).K("cR3", 2.0f, -20f, 0f, 0f), 0.98f, 1.24f, 1.5f, 1.76f)
+			new MonsterAct("punch", new MonsterClip(1.92f)
+				.K("*", 0.9f, -12f, 0f, 0f, 0f, 0.06f, -0.45f).K("*", 1.1f, -12f, 0f, 0f, 0f, 0.06f, -0.48f).K("*", 1.22f, 3f, 0f, 0f, 0f, 0f, 0.45f).K("*", 1.42f, 0f, 0f, 0f, 0f, 0f, 0.35f)
+				.K("c?1", 0.84f, 12f, 6f, 0f).K("c?1", 1.1f, 14f, 6f, 0f).K("c?1", 1.21f, -22f, -4f, 0f).K("c?1", 1.37f, -18f, -4f, 0f).K("c?2", 0.84f, -14f, 0f, 0f).K("c?2", 1.1f, -16f, 0f, 0f).K("c?2", 1.21f, 26f, 0f, 0f).K("c?2", 1.37f, 22f, 0f, 0f)
+				.K("c?3", 0.96f, 16f, 0f, 0f).K("c?3", 1.1f, 18f, 0f, 0f).K("c?3", 1.2f, -128f, 0f, 0f).K("c?3", 1.36f, -120f, 0f, 0f).K("ab0", 1.02f, 10f, 0f, 0f).K("ab2", 1.02f, 14f, 0f, 0f).K("ab4", 1.02f, 14f, 0f, 0f).K("ab2", 1.22f, -6f, 0f, 0f), 1.2f),
+			new MonsterAct("flurry", new MonsterClip(2.62f)
+				.K("*", 0.96f, -14f, 0f, 0f, 0f, 0.08f, -0.35f).K("*", 1.22f, 2f, 0f, 0f, 0f, 0f, 0.30f).K("*", 1.82f, 2f, 0f, 0f, 0f, 0f, 0.40f)
+				.K("c?2", 0.96f, -16f, 0f, 0f).K("c?2", 1.22f, 24f, 0f, 0f).K("c?2", 1.82f, 24f, 0f, 0f).K("cL3", 1.02f, 18f, 0f, 0f).K("cL3", 1.2f, -124f, 0f, 0f).K("cL3", 1.4f, 6f, 0f, 0f).K("cL3", 1.58f, 6f, 0f, 0f).K("cL3", 1.72f, -124f, 0f, 0f).K("cL3", 1.92f, -30f, 0f, 0f)
+				.K("cR3", 1.02f, 18f, 0f, 0f).K("cR3", 1.32f, 14f, 0f, 0f).K("cR3", 1.46f, -124f, 0f, 0f).K("cR3", 1.66f, 6f, 0f, 0f).K("cR3", 1.84f, 6f, 0f, 0f).K("cR3", 1.98f, -124f, 0f, 0f).K("cR3", 2.22f, -20f, 0f, 0f), 1.2f, 1.46f, 1.72f, 1.98f)
 		},
 		new MonsterClip(0.4f).K("*", 0.08f, -10f, 14f, 10f, 0f, 0.05f, -0.3f).K("ab1", 0.1f, 18f, 0f, 0f).K("ab3", 0.1f, 22f, 0f, 0f),
 		new MonsterClip(3f, true).K("*", 0.5f, -20f, 0f, 30f, 0f, 0.1f, -0.2f).K("*", 1.8f, 4f, 0f, 150f, 0f, 0f, -0.2f).K("*", 3f, 8f, 0f, 178f, 0f, -0.05f, -0.2f).K("ab0", 1.2f, 16f, 0f, 0f).K("ab1", 1.2f, 22f, 0f, 0f).K("ab2", 1.2f, 26f, 0f, 0f).K("ab3", 1.2f, 26f, 0f, 0f).K("ab4", 1.2f, 24f, 0f, 0f).K("c?3", 1.0f, -50f, 0f, 0f).K("eye?", 1.4f, 50f, 0f, 0f))

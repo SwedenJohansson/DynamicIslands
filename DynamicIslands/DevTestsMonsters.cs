@@ -13,7 +13,7 @@ namespace DynamicIslands
 	/// walked with, attacked by, dodged, hurt, killed and taken from.</summary>
 	public static partial class DevTests
 	{
-		const string MonsterIsland = "Monster Meadow";
+		const string MonsterIsland = "Monster Meadow", MonsterCrag = "Monster Crag";
 		static IslandWorldState.Entry monsterEntry;
 
 		[ConsoleCommand(name: "CIMonsters", docs: "Dev, world (host, 'CI ...'; needs the island 'Monster Meadow' from CIRecipe monster_meadow): the mod's monsters one after another - carried by a hidden animal, the model on, health, strolls on the ground, notices, every attack hits a player who stands still and misses one who steps aside in time, hurt, death, loot. CIMonsters [name ...] [nopics] [quick: no dodging]. Pictures play_mon_*.jpg")]
@@ -226,10 +226,17 @@ namespace DynamicIslands
 			return MonsterNear(b, far, 0f);
 		}
 
+		/// <summary>The middle of the test island (its root stands at the corner of its ground).</summary>
+		static Vector3 MonsterMiddle()
+		{
+			Vector3[] p = monsterEntry.Root.GetComponentsInChildren<CreatureSpawnPoint>(true).Where(x => x.Kind != null && x.Kind.Monster != null && !x.Kind.Monster.Water).Select(x => x.transform.position).ToArray();
+			return p.Length == 0 ? monsterEntry.Root.transform.position : new Vector3(p.Average(x => x.x), p.Average(x => x.y), p.Average(x => x.z));
+		}
+
 		/// <summary>The player to the dry place farthest from every monster: with two players the host stands here while the other one fights.</summary>
 		static void MonsterAway(Network_Player me)
 		{
-			if (monsterEntry == null || monsterEntry.Root == null) return; Vector3 mid = monsterEntry.Root.transform.position, best = Vector3.zero; float most = 0f;
+			if (monsterEntry == null || monsterEntry.Root == null) return; Vector3 mid = MonsterMiddle(), best = Vector3.zero; float most = 0f;
 			for (int r = 0; r <= 84; r += 7) for (int a = 0; a < 360; a += 20)
 			{
 				Vector3 p = mid + Quaternion.AngleAxis(a, Vector3.up) * Vector3.forward * r; p.y = 40f; p.y = MonsterThing.Ground(p, 1f, 80f); if (p.y > 39f || p.y < 1.2f) continue;
