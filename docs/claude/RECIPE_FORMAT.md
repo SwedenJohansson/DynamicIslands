@@ -97,6 +97,9 @@ plan save
   items with `raft=` that a has/take check or cage key needs held (T8 take-out, `story-items` INFO; quest softlock
   audit 11-23), and has/take checks of Raft items players use up (M9: a blueprint WARN, a food or drink INFO). `--mods`/`--stage` an empty folder and `--library <release folder>` check one release alone. ERROR = can't finish or silently lost; exit 1 on any ERROR. Its lists mirror IntroRule/IslandQuest/
   BehaviourProps.Verbs - keep them in step with the C#.
+- `place Zone_Scare <alias> at x z h=<floor>` (`ScareZone`, 12-24): a horror picture over 80 % of the screen of a player who walks in, 1 s, with a 2 s scream,
+  once per player. `prop <alias> scare.picture=mask|spirit|demon|ghost` (default mask), `zone.radius=` (default 4). Level floor on
+  the way, no drop within the radius. `ScareNamesInFile` shows it as `Zone_Sound` in the file: meant so.
 - `prop <alias> term.tests=repeat,sums,stop,code,pairs` (`Terminal`, 12-20): the object is a computer - E opens a screen with
   those tests (up to 8, kinds may repeat); each test passed is kept for everyone (`Terminal.KeyBase`) and runs `on.solved` once.
   `term.title=<text>` heads the screen. Count them with `on.solved=count|<name>|+1` and a step `counter|<name>|N`.

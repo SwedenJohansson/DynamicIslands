@@ -573,6 +573,7 @@ namespace DynamicIslands.Editor
 						zgo.transform.position = parent.position + o.Position;
 						if (o.Name == ContentCatalog.AtmosphereZoneName) zgo.AddComponent<AtmosphereZone>().Configure(o.Props ?? new Dictionary<string, string>());
 						else if (o.Name == ContentCatalog.SoundZoneName) zgo.AddComponent<SoundZone>().Configure(o.Props ?? new Dictionary<string, string>());
+						else if (o.Name == ContentCatalog.ScareZoneName) zgo.AddComponent<ScareZone>().Configure(o.Position, o.Props);
 					}
 					Behaviours.Attach(zgo, o.Name, o.Props, index);
 					return;

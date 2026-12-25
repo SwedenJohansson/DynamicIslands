@@ -146,6 +146,7 @@ namespace DynamicIslands
 					new KeyValuePair<string, string>("trigger zone", ContentCatalog.TriggerZone),
 					new KeyValuePair<string, string>("atmosphere zone", ContentCatalog.AtmosphereZoneName),
 					new KeyValuePair<string, string>("sound zone", ContentCatalog.SoundZoneName),
+					new KeyValuePair<string, string>("scare picture", ContentCatalog.ScareZoneName),
 					new KeyValuePair<string, string>("invisible wall", ContentCatalog.HelperWall),
 					new KeyValuePair<string, string>("raft block", "Block_Foundation"),
 				};

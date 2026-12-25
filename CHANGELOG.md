@@ -41,6 +41,11 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   items; the order no longer changes each time you open it, and a line beside the slot says how many are learned and
   how many are ready. Point at an upgrade to read which items are still to be researched, what it costs and how much of
   it you carry; point at a research item to read which upgrades it is for.
+- **New: Scare pictures** for horror islands: an area you place in the editor ("Zones & triggers", **Scare picture
+  (horror)**). A player who walks in sees a mask, a dark spirit, a demon or a ghost over most of the screen for one
+  second and hears it scream, once. Players with an older version of the mod see and hear nothing there. Don't like
+  them? Each player can switch them off for themselves: New Game > World settings > **Defaults...** > **Scare pictures**.
+- **The Long Game: its three horror islands** (Hush, The Deep Count and Wren's Move) have one or two scare pictures each.
 - **Fixed: Bosses that knocked you out with one slap** (players, thanks for the report from Star Fort): five islands
   (Star Fort, The Great Fen, The Last Kingdom, Primeval Park and Twin Forges) have Raft's mother bear as their boss and
   made her hit twice as hard or more, which is a player's whole health at once. No animal on an island takes more than 60

@@ -223,6 +223,8 @@
     <Compile Include="QuestSkip.cs" />
     <Compile Include="SpareKeys.cs" />
     <Compile Include="TriggerZone.cs" />
+    <Compile Include="ScareZone.cs" />
+    <Compile Include="DevTestsScare.cs" />
     <Compile Include="GapFeatures.cs" />
     <Compile Include="ObjectInspectorGaps.cs" />
     <Compile Include="MechFeatures.cs" />

@@ -123,6 +123,8 @@ namespace DynamicIslands.Editor
 			RectTransform questRow = UIKit.Row(keysGroup, 28f, 6f, "Row_QuestPanel");
 			UIKit.Label(questRow, "Quest panel", 13, UIKit.TextColor, TextAnchor.MiddleLeft, FontStyle.Normal, "QuestPanelLabel");
 			Add("questPanelReset", UIKit.Button(questRow, "Reset place", () => { QuestTracker.ResetPlace(); SetStatus("The quest panel is back in its own place (top right).", false); Refresh(); }, "The quest panel (top right in a world) can be dragged by its title while the mouse is free (inventory open). This puts it back in its own place on this PC (double-click on the panel does too)", 110, 28f, 13));
+			// (each player's own switch for the horror islands' pictures: ScareZone.Enabled)
+			Add("scarePicturesOn", UIKit.Button(questRow, "", () => { ScareZone.Enabled = !ScareZone.Enabled; Refresh(); }, "Scare pictures: a horror picture over most of the screen for a second, with a scream, in some places on horror islands. Off: neither comes on this PC. The other players keep their own setting", 150, 28f, 13));
 
 			// The island editor's camera (world_rules.txt, this PC's own; also the editor's Camera... button)
 			RectTransform cameraGroup = UIKit.Group(left, "Editor camera (this PC)", "EditorCamera");
@@ -310,6 +312,7 @@ namespace DynamicIslands.Editor
 			QuestTracker.ResetPlace();
 			// (the Minimap box is one of the window's settings too: it stayed off)
 			if (!Minimap.Enabled) Minimap.Enabled = true;
+			if (!ScareZone.Enabled) ScareZone.Enabled = true;
 			Write(values, null);
 		}
 
@@ -346,6 +349,8 @@ namespace DynamicIslands.Editor
 			}
 			UIKit.LabelOf(buttons["minimapOn"]).text = "Minimap:  " + (Minimap.Enabled ? "ON" : "off");
 			UIKit.SetActive(buttons["minimapOn"], Minimap.Enabled);
+			UIKit.LabelOf(buttons["scarePicturesOn"]).text = "Scare pictures:  " + (ScareZone.Enabled ? "ON" : "off");
+			UIKit.SetActive(buttons["scarePicturesOn"], ScareZone.Enabled);
 			UIKit.SetActive(buttons["questPanelReset"], QuestTracker.SavedPlace.HasValue);
 			if (refreshCamera != null) refreshCamera();
 			Button receiver = buttons["showOnReceiver"];

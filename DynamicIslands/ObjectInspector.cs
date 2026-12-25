@@ -100,6 +100,7 @@ namespace DynamicIslands.Editor
 				// (nothing to colour: zones are invisible in a world)
 				if (target.GameObjectName == ContentCatalog.AtmosphereZoneName) AtmosphereGroup(target);
 				else if (target.GameObjectName == ContentCatalog.SoundZoneName) SoundGroup(target);
+				else if (target.GameObjectName == ContentCatalog.ScareZoneName) ScareGroup(target);
 				else { ZoneGroup(target); HazardGroup(target); MechZoneGroup(target); CoopZoneGroup(target); LootGroup(target, true); }
 				BehaviourGroup(target);
 				return;
@@ -602,6 +603,27 @@ namespace DynamicIslands.Editor
 			UIKit.SetActive(loop, !once);
 			UIKit.SetActive(enter, once);
 			RadiusSlider(g, target);
+		}
+
+		/// <summary>The scare picture area: which picture (a small one here, without its scream - large it only shows in a world), and how far it reaches.</summary>
+		static void ScareGroup(EditorGameObject target)
+		{
+			RectTransform g = UIKit.Group(root, "Scare picture");
+			UIKit.Label(g, "A player who walks in sees it large for a second and hears a scream, once. Put it where nobody falls while they can't see.", 12, UIKit.TextMuted);
+			string current = ScareZone.PictureOf(target.Props);
+			Texture2D t = ScareZone.TextureOf(current);
+			if (t != null) UIKit.Picture(UIKit.Row(g, 90f, 0f, "Shown"), t, 160f, 90f, "ScarePicture");
+			RectTransform row = null;
+			for (int i = 0; i < ScareZone.Pictures.Length; i++)
+			{
+				KeyValuePair<string, string> k = ScareZone.Pictures[i];
+				string id = k.Key;
+				if (i % 2 == 0) row = UIKit.Row(g, 24f, 3f, "Pictures"); // (four in a row cut "Dark spirit" off)
+				Button b = UIKit.Button(row, k.Value, () => { Set(target, ScareZone.PictureProp, id); Refresh(); }, "Show the " + k.Value.ToLowerInvariant(), -1, 24f, 11);
+				UIKit.SetActive(b, id == current);
+			}
+			UIKit.Slider(g, "Size (radius)", ObjectProps.MinZoneRadius, ObjectProps.MaxZoneRadius, ScareZone.RadiusOf(target.Props), v => v.ToString("0") + " m",
+				v => Set(target, ObjectProps.ZoneRadius, ObjectProps.Format(Mathf.Round(v)), ObjectProps.Format(ScareZone.DefaultRadius), false), "How far it reaches (the sphere)", true);
 		}
 
 		/// <summary>Renames a zone; the creatures that waited for the old name follow (one undo step each).</summary>

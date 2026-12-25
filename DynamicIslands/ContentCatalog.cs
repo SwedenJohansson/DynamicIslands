@@ -135,17 +135,20 @@ namespace DynamicIslands.Editor
 		/// <summary>Zones of the list: our name, label, marker colour, hint.</summary>
 		public const string AtmosphereZoneName = ZonePrefix + "Atmosphere";
 		public const string SoundZoneName = ZonePrefix + "Sound";
+		/// <summary>ScareZone; in island files it is written as a sound zone (ScareZone.NameInFile).</summary>
+		public const string ScareZoneName = ZonePrefix + "Scare";
 
 		static readonly KeyValuePair<string, string>[] Zones =
 		{
 			new KeyValuePair<string, string>(TriggerZone, "Trigger zone"),
 			new KeyValuePair<string, string>(AtmosphereZoneName, "Atmosphere zone"),
 			new KeyValuePair<string, string>(SoundZoneName, "Sound zone"),
+			new KeyValuePair<string, string>(ScareZoneName, "Scare picture (horror)"),
 		};
 
 		static Color ZoneColorOf(string name)
 		{
-			return name == AtmosphereZoneName ? new Color(0.75f, 0.55f, 1f) : name == SoundZoneName ? new Color(0.4f, 0.8f, 1f) : ZoneColor;
+			return name == AtmosphereZoneName ? new Color(0.75f, 0.55f, 1f) : name == SoundZoneName ? new Color(0.4f, 0.8f, 1f) : name == ScareZoneName ? new Color(1f, 0.25f, 0.3f) : ZoneColor;
 		}
 
 		public static bool IsZone(string name) { return name != null && name.StartsWith(ZonePrefix) && Zones.Any(z => z.Key == name); }
@@ -309,6 +312,7 @@ namespace DynamicIslands.Editor
 			if (name == TriggerZone) return "invisible in a world: when a player walks in it shows a message, gives items or wakes up creatures linked to it. Select it to set it up";
 			if (name == AtmosphereZoneName) return "fog colour, light tint and particles (fireflies, mist, snow, embers, bubbles, steam) around it in a world. Fly the camera in to see it";
 			if (name == SoundZoneName) return "plays one of Raft's sounds while players are in it, or once when they walk in. Select it to choose the sound";
+			if (name == ScareZoneName) return "invisible in a world: a player who walks in sees a horror picture over most of the screen for a second and hears a scream, once. Select it to choose the picture (mask, dark spirit, demon, ghost)";
 			if (name == HelperWall) return "invisible in a world, but solid: blocks a path or keeps players in. Scale and turn it to fit";
 			if (name == HelperRamp) return "invisible in a world, but players can walk up it: makes a cliff or a sea stack climbable. Scale and turn it to fit";
 			return null;
@@ -512,7 +516,7 @@ namespace DynamicIslands.Editor
 			string name = ego != null ? ego.GameObjectName : PlaceableCatalog.CleanName(go.name);
 			if (IsZone(name))
 			{
-				float radius = ObjectProps.Radius(props);
+				float radius = name == ScareZoneName ? ScareZone.RadiusOf(props) : ObjectProps.Radius(props);
 				foreach (Transform child in go.transform)
 					if (child.name == MarkerOnly && child.GetComponent<TextMesh>() == null) child.localScale = Vector3.one * radius * 2f;
 				TextMesh zl = Label(go);
@@ -532,6 +536,11 @@ namespace DynamicIslands.Editor
 					string ev = ObjectProps.Get(props, ObjectProps.SoundEvent);
 					if (zl != null) zl.text = "Sound\n<size=36>" + (ev.Length > 0 ? ev.Substring(ev.LastIndexOf('/') + 1) : "no sound yet") + " \u00B7 " +
 						(ObjectProps.Get(props, ObjectProps.SoundMode) == "enter" ? "once" : "loop") + " \u00B7 " + radius.ToString("0.#") + " m</size>";
+					return;
+				}
+				if (name == ScareZoneName)
+				{
+					if (zl != null) zl.text = "Scare: " + ScareZone.LabelOf(ScareZone.PictureOf(props)) + "\n<size=36>" + radius.ToString("0.#") + " m \u00B7 once per player</size>";
 					return;
 				}
 				if (zl != null)
