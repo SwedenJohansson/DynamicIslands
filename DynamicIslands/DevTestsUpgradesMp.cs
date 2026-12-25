@@ -36,11 +36,11 @@ namespace DynamicIslands
 		{
 			if (b == null || b.IsOverlapping() == OverlappType.None) return null;
 			var with = new HashSet<string>();
-			foreach (BoxCollider box in b.GetComponentsInChildren<AdvancedCollision>(true).SelectMany(c => c.GetComponentsInChildren<BoxCollider>(true)))
-				foreach (Collider c in Physics.OverlapBox(box.transform.TransformPoint(box.center), Vector3.Scale(box.size, box.transform.lossyScale) * 0.5f, box.transform.rotation, LayerMasks.MASK_BlockCreatorOverlap))
+			foreach (Collider part in b.GetComponentsInChildren<AdvancedCollision>(true).SelectMany(c => c.GetComponentsInChildren<Collider>(true)))
+				foreach (Collider c in Physics.OverlapBox(part.bounds.center, part.bounds.extents, Quaternion.identity, LayerMasks.MASK_BlockCreatorOverlap))
 				{
 					Block o = c.GetComponentInParent<Block>();
-					if (o != b) with.Add((o != null ? o.name + "/" : "") + c.name + " (layer " + c.gameObject.layer + ")");
+					if (o != b) with.Add((o != null ? o.name : c.transform.root.name) + "/" + c.name + " (layer " + c.gameObject.layer + ")");
 				}
 			return with.Count == 0 ? "nothing found" : string.Join(", ", with.Take(4).ToArray());
 		}
@@ -186,7 +186,10 @@ namespace DynamicIslands
 					Inventory inv = st.GetInventoryReference();
 					if (inv != null && inv.GetItemCount("Plank") == 0) inv.AddItem("Plank", UmPlanks);
 					for (int k = 0; k < 6; k++) { PlayerMove.To(player, st.transform.position + Vector3.up * 1.5f); yield return new WaitForSeconds(0.05f); }
-					player.StorageManager.CloseCurrentStorage();
+					// (StorageManager.Update, the close button: the message carries what lies in it. CloseCurrentStorage closes it here alone)
+					var close = new Message_Storage_Close((Messages)66, player.StorageManager, st);
+					if (host) { player.Network.RPC(close, Target.Other, EP2PSend.k_EP2PSendReliable, NetworkChannel.Channel_Game); player.StorageManager.CloseStorage(st); }
+					else player.SendP2P(close, EP2PSend.k_EP2PSendReliable, NetworkChannel.Channel_Game);
 					for (float t = 0f; t < 4f && st.IsOpen; t += 0.1f) yield return new WaitForSeconds(0.1f);
 					Check(ref ok, opened && !st.IsOpen && inv != null && inv.GetItemCount("Plank") == UmPlanks, who + u.Display + ": opened, " + UmPlanks + " planks put in, closed (opened " + opened + ", closed " + !st.IsOpen + ")");
 				}
