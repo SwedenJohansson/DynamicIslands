@@ -122,7 +122,7 @@ namespace DynamicIslands
 		{
 			IslandWorldState.Entry e = IslandWorldState.Islands.Where(x => (x.HostName == MonsterIsland || x.HostName == MonsterCrag) && x.Root != null).OrderBy(x => x.HostName).FirstOrDefault(); Vector3 o = e != null ? e.Root.transform.position : Vector3.zero, mid = Vector3.zero; if (e != null) { monsterEntry = e; mid = MonsterMiddle(); }
 			// (the bosses' island first, when both are in the world: only what lives there)
-			foreach (MonsterBody b in MonsterBody.All.Where(b => b != null && (b.transform.position - mid).magnitude < 190f).OrderBy(b => b.transform.position.x).OrderBy(b => b.Kind.Index)) { Vector3 p = b.transform.position - o; Stat_Health h = b.Ai.networkEntity.stat_health; Log("MONSTATE " + b.Kind.Name + " at " + p.x.ToString("F0") + " " + p.y.ToString("F0") + " " + p.z.ToString("F0") + " awake " + b.Awake + " health " + h.Value.ToString("F0") + "/" + h.Max.ToString("F0") + " dead " + b.Dead + " size " + b.Scale.ToString("F2") + " model " + (b.Skin != null)); }
+			foreach (MonsterBody b in MonsterBody.All.Where(b => b != null && (b.transform.position - mid).magnitude < 190f).OrderBy(b => b.transform.position.x).OrderBy(b => b.Kind.Index)) { Vector3 p = b.transform.position - o; Stat_Health h = b.Ai.networkEntity.stat_health; Log("MONSTATE " + b.Kind.Name + " at " + p.x.ToString("F0") + " " + p.y.ToString("F0") + " " + p.z.ToString("F0") + " awake " + b.Awake + " health " + h.Value.ToString("F0") + "/" + h.Max.ToString("F0") + " dead " + b.Dead + " loot " + MonsterLootText(MonsterKinds.RollLoot(b.Kind, b.Ai.ObjectIndex)).Replace(", ", "+") + " size " + b.Scale.ToString("F2") + " model " + (b.Skin != null)); }
 			Log("MONSTATE end, " + MonsterBody.All.Count + " (host " + Raft_Network.IsHost + ")");
 		}
 

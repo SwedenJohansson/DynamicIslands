@@ -184,11 +184,11 @@ namespace DynamicIslands.Editor
 				.K("*", 0.88f, -9f, 0f, 0f, 0f, 0.06f, -0.26f).K("*", 1.05f, 9f, -10f, 0f, 0f, 0.02f, 0.30f).K("*", 1.28f, -4f, 0f, 0f, 0f, 0.04f, 0.10f).K("*", 1.46f, 9f, 10f, 0f, 0f, 0.02f, 0.36f).K("*", 1.69f, -4f, 0f, 0f, 0f, 0.04f, 0.16f).K("*", 1.87f, 10f, 0f, 0f, 0f, 0.02f, 0.44f).K("*", 2.15f, 7f, 0f, 0f, 0f, 0f, 0.36f).K("c?1", 0.6f, -10f, 34f, 6f).K("c?1", 2.1f, 4f, 26f, 0f).K("c?4", 0.6f, 0f, 22f, 0f).K("c?4", 2.1f, 0f, 20f, 0f), 1.05f, 1.46f, 1.87f)
 		},
 		new MonsterClip(0.45f).K("*", 0.09f, -6f, 0f, 6f, 0f, -0.05f, -0.12f).K("c?1", 0.1f, -12f, 20f, 0f).K("ta1", 0.12f, -14f, 10f, 0f).K("ta3", 0.12f, 14f, 0f, 0f),
-		new MonsterClip(1.9f, true).K("*", 0.3f, -12f, 0f, 10f, 0f, 0.10f, -0.05f).K("*", 0.8f, 3f, 0f, -5f, 0f, -0.24f, 0f).K("*", 1.0f, 1f, 0f, -3f, 0f, -0.20f, 0f).K("*", 1.9f, 1f, 0f, -3f, 0f, -0.22f, 0f).K("ta1", 0.4f, -16f, 0f, 0f).K("ta1", 1.2f, -40f, 14f, 0f).K("ta2", 0.4f, 16f, 0f, 0f).K("ta2", 1.2f, -38f, 12f, 0f).K("ta3", 1.25f, -16f, 10f, 0f).K("ta4", 1.3f, -28f, 8f, 0f).K("ta5", 1.35f, -26f, 6f, 0f).K("sting", 1.4f, -30f, 0f, 0f).K("c?1", 0.4f, -24f, 20f, 0f).K("c?1", 1.0f, 8f, 16f, 0f).K("c?3", 1.0f, 8f, 0f, 0f).K("c?4", 1.2f, 0f, 14f, 0f))
+		new MonsterClip(1.9f, true).K("*", 0.3f, -12f, 0f, 10f, 0f, 0.10f, -0.05f).K("*", 0.8f, 3f, 0f, -5f, 0f, -0.24f, 0f).K("*", 1.0f, 1f, 0f, -3f, 0f, -0.20f, 0f).K("*", 1.9f, 1f, 0f, -3f, 0f, -0.22f, 0f).K("ta1", 0.4f, -16f, 0f, 0f).K("ta1", 1.2f, -40f, 14f, 0f).K("ta2", 0.4f, 16f, 0f, 0f).K("ta2", 1.2f, -30f, 12f, 0f).K("ta3", 1.25f, -14f, 10f, 0f).K("ta4", 1.3f, -20f, 8f, 0f).K("ta5", 1.35f, -16f, 6f, 0f).K("sting", 1.4f, -12f, 0f, 0f).K("c?1", 0.4f, -24f, 20f, 0f).K("c?1", 1.0f, 8f, 16f, 0f).K("c?3", 1.0f, 8f, 0f, 0f).K("c?4", 1.2f, 0f, 14f, 0f))
 		{
 			body = Rig.Find("body"); back = Rig.Find("back"); sting = Rig.Find("sting"); mL = Rig.Find("mL"); mR = Rig.Find("mR"); for (int i = 0; i < 5; i++) ta[i] = Rig.Find("ta" + (i + 1)); for (int k = 0; k < 2; k++) { string q = k == 0 ? "L" : "R"; c1[k] = Rig.Find("c" + q + "1"); c2[k] = Rig.Find("c" + q + "2"); c4[k] = Rig.Find("c" + q + "4"); }
 			for (int i = 0; i < 4; i++) for (int k = 0; k < 2; k++) { string n = "g" + i + (k == 0 ? "L" : "R"); int g = (i + k) % 2; Leg(n + "1", n + "2", null, g * 0.5f + i * 0.06f, g, 0.16f); }
-			StrideLength = 0.75f; StepSlack = 0.12f; SwingPart = 0.40f; TurnReach = 0.9f; Settles = false; Guard("cL1", "cL3"); Guard("cR1", "cR3");
+			StrideLength = 0.75f; StepSlack = 0.12f; SwingPart = 0.40f; TurnReach = 0.9f; SinkMost = 0.05f; Settles = false; Guard("cL1", "cL3"); Guard("cR1", "cR3");
 		}
 		protected override void Pose(float dt)
 		{
@@ -223,7 +223,7 @@ namespace DynamicIslands.Editor
 		},
 		new MonsterClip(0.5f).K("hips", 0.1f, -7f, 0f, 5f, 0f, -0.04f, -0.08f).K("neck", 0.1f, -8f, 14f, 0f).K("head", 0.1f, -8f, 12f, 0f).K("jaw", 0.1f, 26f, 0f, 0f),
 		new MonsterClip(2.1f, true).K("*", 0.35f, -10f, 0f, 6f, 0f, 0f, 0f).K("*", 0.75f, 4f, 0f, 16f, 0f, -0.14f, 0f).K("*", 1.25f, 4f, 0f, 84f, 0.55f, 0.50f, 0f).K("*", 1.4f, 4f, 0f, 80f, 0.55f, 0.52f, 0f).K("*", 2.1f, 4f, 0f, 86f, 0.55f, 0.50f, 0f)
-			.K("neck", 0.4f, -14f, 0f, 0f).K("neck", 1.3f, 16f, 0f, 10f).K("jaw", 0.4f, 26f, 0f, 0f).K("jaw", 1.5f, 10f, 0f, 0f).K("aL1", 1.3f, -30f, 0f, -30f).K("aL1", 1.6f, -34f, 0f, -52f).K("aL2", 1.3f, -20f, 0f, -10f).K("aL2", 1.6f, -26f, 0f, -18f).K("aR1", 1.3f, -44f, 0f, 0f).K("aR2", 1.3f, -34f, 0f, 0f).K("lL1", 1.3f, -12f, 0f, -14f).K("lL1", 1.6f, -14f, 0f, -26f).K("lR1", 1.3f, -8f, 0f, 0f))
+			.K("neck", 0.4f, -14f, 0f, 0f).K("neck", 1.3f, 16f, 0f, 10f).K("jaw", 0.4f, 26f, 0f, 0f).K("jaw", 1.5f, 10f, 0f, 0f).K("aL1", 1.3f, -30f, 0f, -30f).K("aL1", 1.6f, -34f, 0f, -52f).K("aL2", 1.3f, -20f, 0f, -10f).K("aL2", 1.6f, -26f, 0f, -18f).K("aR1", 1.3f, -58f, 0f, 22f).K("aR2", 1.3f, -40f, 0f, -10f).K("lL1", 1.3f, -12f, 0f, -14f).K("lL1", 1.6f, -14f, 0f, -26f).K("lR1", 1.3f, -16f, 0f, 20f))
 		{
 			hips = Rig.Find("hips"); chest = Rig.Find("chest"); neck = Rig.Find("neck"); head = Rig.Find("head"); jaw = Rig.Find("jaw"); aL1 = Rig.Find("aL1"); aR1 = Rig.Find("aR1"); aL2 = Rig.Find("aL2"); aR2 = Rig.Find("aR2");
 			Leg("lL1", "lL2", "lL3", 0f, 0, 0.11f); ar = Leg("aR1", "aR2", "aR3", 0.10f, 0, 0.13f); Leg("lR1", "lR2", "lR3", 0.5f, 1, 0.11f); al = Leg("aL1", "aL2", "aL3", 0.60f, 1, 0.13f);

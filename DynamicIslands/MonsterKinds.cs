@@ -276,7 +276,7 @@ namespace DynamicIslands.Editor
 					new MonsterAttack { Act = 1, Reach = MonsterReach.Cloud, From = 0f, To = 5f, Ahead = 1.4f, Radius = 1.9f, Damage = 4f, Pause = 8f, Weight = 1.2f },
 					new MonsterAttack { Act = 2, Reach = MonsterReach.Ball, From = 0f, To = 2.2f, Radius = 2.1f, Damage = 9f, Pause = 6f, Weight = 1.5f, Push = 4f, Boss = true },
 				},
-				Loot = L("Raw_GenericMeat 2-4", "SeaVine 1-3 45", "ExplosiveGoo 1-1 40", "VineGoo 1-2 40", "Leather 1-1 25", "GiantClam 1-1 20", "Raw_Mackerel 1-1 20", "Glass 1-2 20", "Scrap 1-3 30", "SilverAlgae 1-1 18", "MetalOre 1-2 18"),
+				Loot = L("Raw_GenericMeat 2-4", "SeaVine 1-3 45", "ExplosiveGoo 1-1 40", "VineGoo 1-2 40", "Leather 1-1 25", "Raw_Pomfret 1-2 25", "Raw_Mackerel 1-1 20", "Glass 1-2 20", "Scrap 1-3 30", "SilverAlgae 1-1 18", "MetalOre 1-2 18"),
 				Sounds = S("idle", "wildlife/pufferfish/pf_bubble|0.4|0.5", "notice", "wildlife/pufferfish/pf_expand|0.8|0.5", "hurt", "wildlife/pufferfish/pf_stabbed|0.9|0.6", "die", "wildlife/pufferfish/pf_die|1|0.5", "act0", "wildlife/pufferfish/pf_bubble|1|0.6+wildlife/anglerfish/af_swim|0.7|0.7", "hit0", "wildlife/anglerfish/af_bite|0.7|0.6+wildlife/shark/shark_splash|0.4|0.8", "act1", "wildlife/pufferfish/pf_expand|0.9|0.7", "hit1", "wildlife/pufferfish/pf_cloud|1|0.7", "act2", "wildlife/anglerfish/af_swim|1|0.6", "hit2", "weapons/machete|0.6|0.5+wildlife/pufferfish/pf_bubble|0.9|0.9"),
 			},
 			new MonsterKind
@@ -286,7 +286,7 @@ namespace DynamicIslands.Editor
 				Attacks = new[]
 				{
 					new MonsterAttack { Act = 0, Reach = MonsterReach.Dash, From = 3.5f, To = 10f, Ahead = 1.5f, Radius = 0.6f, Damage = 23f, Pause = 4.5f, Weight = 2f, Locks = 0.35f, GoFrom = 1.0f, GoTo = 1.75f, GoSpeed = 14f, Push = 4f },
-					new MonsterAttack { Act = 1, Reach = MonsterReach.Spot, From = 0f, To = 2.7f, Ahead = 1.6f, Radius = 0.85f, Damage = 12f, Pause = 2.2f, Locks = 0.25f, Push = 2f },
+					new MonsterAttack { Act = 1, Reach = MonsterReach.Spot, From = 0f, To = 2.7f, Ahead = 1.6f, Radius = 0.8f, Damage = 12f, Pause = 2.2f, Locks = 0.45f, Push = 2f },
 				},
 				Loot = L("Raw_GenericMeat 1-3", "Raw_Mackerel 1-2 50", "Raw_Herring 1-3 45", "Leather 1-1 30", "SeaVine 1-2 30", "Raw_Pomfret 1-2 25", "Arrow_Metal 1-3 18", "SilverAlgae 1-1 15"),
 				Sounds = S("idle", "wildlife/pufferfish/pf_bubble|0.3|1.1", "notice", "wildlife/anglerfish/af_swim|0.8|1.3", "hurt", "wildlife/shark/shark_stabbed|0.8|1.35", "die", "wildlife/shark/shark_stabbed|1|1.1", "act0", "wildlife/anglerfish/af_swim|1|1.5", "hit0", "wildlife/shark/shark_splash|0.7|1.3", "act1", "wildlife/anglerfish/af_swim|0.7|1.1", "hit1", "weapons/machete|0.9|1.1"),
@@ -300,7 +300,7 @@ namespace DynamicIslands.Editor
 					new MonsterAttack { Act = 0, Reach = MonsterReach.Spot, From = 0f, To = 2.3f, Ahead = 1.4f, Radius = 0.75f, Damage = 18f, Pause = 2.6f, Weight = 1.5f, Locks = 0.4f },
 					new MonsterAttack { Act = 1, Reach = MonsterReach.Dash, From = 2.5f, To = 6.5f, Ahead = 0.7f, Radius = 0.95f, Damage = 14f, Pause = 5f, Weight = 1.5f, Locks = 0.3f, GoFrom = 1.0f, GoTo = 2.0f, GoSpeed = 6.5f, Push = 8f },
 				},
-				Loot = L("Raw_GenericMeat 2-3", "SeaVine 1-4 65", "Leather 1-2 45", "GiantClam 1-1 25", "SilverAlgae 1-2 30", "Sand 1-3 30", "Stone 1-2 20", "Raw_Herring 1-1 20", "Scrap 1-2 20", "CopperOre 1-1 12"),
+				Loot = L("Raw_GenericMeat 2-3", "SeaVine 1-4 65", "Leather 1-2 45", "Raw_Pomfret 1-1 20", "SilverAlgae 1-2 30", "Sand 1-3 30", "Stone 1-2 20", "Raw_Herring 1-1 20", "Scrap 1-2 20", "CopperOre 1-1 12"),
 				Sounds = S("idle", "wildlife/pufferfish/pf_bubble|0.35|0.4", "notice", "wildlife/pufferfish/pf_bubble|0.9|0.45", "hurt", "crafting/hook_impact_reef|0.5|0.8+wildlife/pufferfish/pf_stabbed|0.5|0.5", "die", "wildlife/anglerfish/af_die|0.9|0.6", "act0", "wildlife/pufferfish/pf_bubble|0.9|0.6", "hit0", "wildlife/anglerfish/af_bite|1|0.75", "act1", "wildlife/pufferfish/pf_expand|0.6|0.5", "hit1", "wildlife/shark/shark_splash|0.7|0.7"),
 			},
 		};
