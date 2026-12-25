@@ -63,6 +63,26 @@ namespace DynamicIslands
 			return with.Count == 0 ? "nothing found" : string.Join(", ", with.Take(4).ToArray());
 		}
 
+		static bool umFrames;
+
+		/// <summary> This game's frame times while umFrames is on: a tool missed by a slow game can be told from one that is not shown </summary>
+		static IEnumerator UmFrameTimes(string what)
+		{
+			umFrames = true;
+			int n = 0; float all = 0f, worst = 0f;
+			var slow = new List<string>();
+			yield return null;
+			while (umFrames)
+			{
+				float d = Time.unscaledDeltaTime;
+				n++; all += d; worst = Mathf.Max(worst, d);
+				if (d > 0.25f) slow.Add(all.ToString("F1") + " s: " + (d * 1000f).ToString("F0") + " ms");
+				yield return null;
+			}
+			Log("UM frames " + what + ": " + n + " in " + all.ToString("F1") + " s, average " + (n > 0 ? all / n * 1000f : 0f).ToString("F1") + " ms, longest " + (worst * 1000f).ToString("F0") + " ms, over 250 ms: " + slow.Count
+				+ (slow.Count > 0 ? " (" + string.Join(", ", slow.Take(12).ToArray()) + ")" : ""));
+		}
+
 		/// <summary> A tool in the other player's hand, from their front right, as this game draws it: recipes/hand_(host|client)_(name).jpg </summary>
 		static IEnumerator UmHandPicture(Network_Player other, GameObject model, string name)
 		{
@@ -103,6 +123,8 @@ namespace DynamicIslands
 			if (other == null) { Fail(who + "nobody else to watch"); res[0] = false; yield break; }
 			var seen = new HashSet<string>(); var bare = new HashSet<string>();
 			float start = Time.realtimeSinceStartup, last = start;
+			int furthest = -1;
+			player.StartCoroutine(UmFrameTimes("watch " + UtRole));
 			while (seen.Count < gear.Count && Time.realtimeSinceStartup - start < 120f && Time.realtimeSinceStartup - last < (seen.Count == 0 ? 60f : 12f))
 			{
 				foreach (ExtraUpgrades.Upgrade u in gear)
@@ -113,10 +135,17 @@ namespace DynamicIslands
 					seen.Add(u.Display); last = Time.realtimeSinceStartup;
 					if (UpPartCount(model) == 0) bare.Add(u.Display);
 					// (next to this loop: a picture must not make it miss the next tool)
-					player.StartCoroutine(UmHandPicture(other, model, u.Name));
+					// (none of a tool seen only later, while the other player chops with it)
+					int nr = gear.IndexOf(u);
+					Log("  saw " + u.Display + " after " + (last - start).ToString("F1") + " s");
+					if (nr > furthest) { furthest = nr; player.StartCoroutine(UmHandPicture(other, model, u.Name)); }
 				}
-				yield return new WaitForSeconds(0.1f);
+				yield return null;
 			}
+			// (the last picture)
+			yield return new WaitForSeconds(1.5f);
+			umFrames = false;
+			yield return null; yield return null;
 			string[] not = gear.Select(u => u.Display).Where(n => !seen.Contains(n)).ToArray();
 			Check(ref res[0], not.Length == 0, who + seen.Count + " of " + gear.Count + " tools seen in the other player's hand" + (not.Length > 0 ? "; not: " + string.Join(", ", not) : ""));
 			Check(ref res[0], bare.Count == 0, who + (seen.Count - bare.Count) + " of " + seen.Count + " of them with their own 3D parts" + (bare.Count > 0 ? "; without: " + string.Join(", ", bare.ToArray()) : ""));
@@ -131,6 +160,7 @@ namespace DynamicIslands
 			{
 				patched = CuPatch(harmony);
 				cuFake = true; cuDown = false;
+				player.StartCoroutine(UmFrameTimes("tools " + UtRole));
 				Vector3 mid = Vector3.zero;
 				Func<List<Block>> floors = () => StormSeas.Foundations().Where(b => b != null).ToList();
 				foreach (Block b in floors()) mid += b.transform.localPosition / floors().Count;
@@ -149,7 +179,7 @@ namespace DynamicIslands
 				Check(ref res[0], not.Count == 0, who + (gear.Count - not.Count) + " of " + gear.Count + " tools taken in hand" + (not.Count > 0 ? "; not: " + string.Join(", ", not.ToArray()) : ""));
 
 				var times = new Dictionary<string, float>();
-				foreach (string item in new[] { "Axe_Stone", "DI_FlintAxe", "Axe", "DI_SharpAxe" })
+				foreach (string item in new[] { "Axe_Stone", "DI_FlintAxe", "Axe", "DI_SharpAxe", "DI_SharpAxe", "DI_SharpAxe" })
 				{
 					Block floor = outer().First();
 					// (from the floor next to it, towards the middle)
@@ -170,10 +200,11 @@ namespace DynamicIslands
 					float t0 = Time.realtimeSinceStartup;
 					while (Time.realtimeSinceStartup - t0 < 15f && floors().Any(b => b.ObjectIndex == id)) { look(); yield return null; }
 					bool gone = !floors().Any(b => b.ObjectIndex == id);
-					times[item] = Time.realtimeSinceStartup - t0;
+					float took = Time.realtimeSinceStartup - t0;
+					times[item] = times.ContainsKey(item) ? Mathf.Max(times[item], took) : took; // (the slowest of the sharp axe's three)
 					CuSet(false);
 					yield return CuWait(0.5f);
-					Check(ref res[0], gone, who + item + " chopped a floor off in " + times[item].ToString("F1") + " s");
+					Check(ref res[0], gone, who + item + " chopped a floor off in " + took.ToString("F1") + " s");
 				}
 				foreach (ExtraUpgrades.Upgrade u in gear.Where(x => x.Name == "DI_FlintAxe" || x.Name == "DI_SharpAxe"))
 				{
@@ -192,7 +223,7 @@ namespace DynamicIslands
 			}
 			finally
 			{
-				cuFake = false; cuDown = false;
+				cuFake = false; cuDown = false; umFrames = false;
 				if (patched != null) foreach (System.Reflection.MethodBase m in patched) try { harmony.Unpatch(m, HarmonyPatchType.All, CuHarmonyId); } catch (Exception e) { Log("  (unpatching " + m.Name + ": " + e.Message + ")"); }
 			}
 		}
