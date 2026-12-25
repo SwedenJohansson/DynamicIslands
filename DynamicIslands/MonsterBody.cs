@@ -33,7 +33,7 @@ namespace DynamicIslands.Editor
 		/// <summary>The monster's middle, for effects and for aiming at it.</summary>
 		public Vector3 Middle { get { return transform.position + Vector3.up * Kind.Height * 0.5f * Scale; } }
 
-		Transform[] bones; Transform model; MonsterLooks.Look look; float hurtAt = -99f, deadAt = -1f, yaw, nextIdle, glow = -1f, wait, decayAt = -1f; int hitsDone, hitLayer; string hitTag = "Untagged"; bool hitTrigger, settled, heldHealth;
+		Transform[] bones; Transform model; MonsterLooks.Look look; float hurtAt = -99f, deadAt = -1f, yaw, nextIdle, nextStep, glow = -1f, wait, decayAt = -1f; int hitsDone, hitLayer; string hitTag = "Untagged"; bool hitTrigger, settled, heldHealth;
 		readonly List<Collider> boxes = new List<Collider>(); BoxCollider take; MaterialPropertyBlock block; int healthTries;
 
 		public static MonsterBody Of(AI_NetworkBehaviour ai) { return ai != null ? ai.GetComponent<MonsterBody>() : null; }
@@ -235,7 +235,9 @@ namespace DynamicIslands.Editor
 			Glow(Moves.Glow);
 			if (deadAt < 0f)
 			{
-				if (Moves.Stepped && far < 1600f) MonsterSounds.Play(Kind, "step", transform.position, Scale);
+				// (many legs come down in one moment: at most some eight steps a second are heard; a flier's wings instead)
+				if (Moves.Stepped && far < 1600f && Time.time > nextStep) { nextStep = Time.time + 0.12f; MonsterSounds.Play(Kind, "step", transform.position, Scale); }
+				if (Awake && !Frozen && far < 400f && Time.time > nextStep && Kind.Sounds.ContainsKey("flap")) { nextStep = Time.time + 0.62f; MonsterSounds.Play(Kind, "flap", transform.position, Scale); }
 				if (Act >= 0) { float[] hits = Moves.Acts[Act].Hits; while (hitsDone < hits.Length && ActTime >= hits[hitsDone]) { MonsterFx.Hit(this, Act, hitsDone); hitsDone++; } MonsterFx.During(this, Act, ActTime); }
 				if (Time.time > nextIdle) { nextIdle = Time.time + UnityEngine.Random.Range(9f, 22f); if (Awake && !Frozen && Act < 0 && far < 2500f) MonsterSounds.Play(Kind, "idle", transform.position, Scale); }
 			}
