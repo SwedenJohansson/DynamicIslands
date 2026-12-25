@@ -225,7 +225,7 @@ namespace DynamicIslands
 			if (b == null) yield break; if (pics) yield return MonsterPicture(b, "dead");
 			PickupChanneling take = b.Ai.pickupItemChanneling; var box = take != null ? HarmonyLib.Traverse.Create(take).Field("pickupCollider").GetValue<Collider>() : null;
 			MonsterCheck(box != null && box.enabled, n + ": its body can be taken from (" + (take != null && take.YieldHandler != null ? string.Join(", ", take.YieldHandler.Yield.Where(c => c != null && c.item != null).Select(c => c.amount + " " + c.item.UniqueName).ToArray()) : "no loot") + ")");
-			MonsterCheck(take != null && take.YieldHandler != null && take.YieldHandler.Yield.Count == k.Loot.Length, n + ": " + k.Loot.Length + " things on it");
+			MonsterCheck(take != null && take.YieldHandler != null && MonsterLootRight(b, take), n + ": on it " + MonsterLootText(MonsterKinds.RollLoot(k, b.Ai.ObjectIndex)));
 		}
 
 		/// <summary>One attack on this player, who stands still or steps aside once it is seen where it goes.</summary>

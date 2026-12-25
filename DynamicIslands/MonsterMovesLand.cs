@@ -11,18 +11,24 @@ namespace DynamicIslands.Editor
 			switch (name)
 			{
 				case "GiantCrab": return new CrabMoves(s);
-				case "TinLion": return new LionMoves(s);
+				case "Lion": return new LionMoves(s);
 				case "Frosthorn": return new FrosthornMoves(s);
 				case "Snapvine": return new SnapvineMoves(s);
 				case "StoneGiant": return new GiantMoves(s);
 				case "CaveCrawler": return new CrawlerMoves(s);
 				case "DuskMoth": return new MothMoves(s);
-				case "ChessKnight": return new KnightMoves(s);
+				case "Warhorse": return new WarhorseMoves(s);
 				case "StrawMan": return new StrawManMoves(s);
-				case "ChestMimic": return new MimicMoves(s);
+				case "GiantToad": return new ToadMoves(s);
 				case "GulperEel": return new EelMoves(s);
 				case "MantisShrimp": return new ShrimpMoves(s);
 				case "StormJelly": return new JellyMoves(s);
+				case "Crocodile": return new CrocodileMoves(s);
+				case "GiantScorpion": return new ScorpionMoves(s);
+				case "Gorilla": return new GorillaMoves(s);
+				case "GiantOctopus": return new OctopusMoves(s);
+				case "Swordfish": return new SwordfishMoves(s);
+				case "SeaTurtle": return new TurtleMoves(s);
 			}
 			throw new ArgumentException("no such monster: " + name);
 		}
@@ -65,46 +71,6 @@ namespace DynamicIslands.Editor
 			float snap = Mathf.Max(0f, Wave(Time * 0.23f)) * Mathf.Max(0f, Wave(Time * 1.9f)); Rig.Add(claw, -20f * snap - 4f, 0f, 0f); Rig.Add(small, -26f * Mathf.Max(0f, Wave(Time * 0.31f + 0.5f)) * Mathf.Max(0f, Wave(Time * 2.3f)), 0f, 0f);
 			Rig.Add(Rig.Find("aL1"), 3f * b, -2f * b, 0f); Rig.Add(Rig.Find("aR1"), 4f * Wave(Time * 0.32f + 0.2f), 2f * b, 0f);
 		}
-	}
-
-	/// <summary>Tin lion: a fairground toy on its spring. The key turns while it goes, races before a charge, and stands still when it has run down.</summary>
-	public sealed class LionMoves : MonsterMoves
-	{
-		readonly int key, neck, head, jaw, body; readonly Gaze gaze = new Gaze(); float turn; readonly Hanging tail;
-		public LionMoves(MonsterShape s) : base(s, new[]
-		{
-			new MonsterAct("charge", new MonsterClip(3.0f)
-				.K("*", 0.35f, 4f, 0f, 0f, 0f, -0.10f, -0.10f).K("*", 0.95f, 9f, 0f, 0f, 0f, -0.26f, -0.30f).K("*", 1.15f, -3f, 0f, 0f, 0f, 0.02f, 0.10f).K("*", 2.3f, 2f, 0f, 0f, 0f, -0.03f, 0.05f).K("*", 2.55f, -10f, 0f, 0f, 0f, -0.08f, -0.15f)
-				.K("neck", 0.95f, -18f, 0f, 0f).K("neck", 1.2f, 14f, 0f, 0f).K("neck", 2.3f, 14f, 0f, 0f).K("head", 0.95f, 14f, 0f, 0f).K("head", 1.2f, -10f, 0f, 0f).K("head", 2.3f, -8f, 0f, 0f)
-				.K("jaw", 0.8f, 10f, 0f, 0f).K("jaw", 1.15f, 32f, 0f, 0f).K("jaw", 2.2f, 30f, 0f, 0f).K("jaw", 2.35f, 0f, 0f, 0f), 1.05f),
-			new MonsterAct("bite", new MonsterClip(1.45f)
-				.K("neck", 0.54f, -26f, 0f, 0f).K("neck", 0.72f, -28f, 0f, 0f).K("neck", 0.84f, 22f, 0f, 0f).K("neck", 1.05f, 18f, 0f, 0f).K("head", 0.68f, -14f, 0f, 0f).K("head", 0.84f, 6f, 0f, 0f)
-				.K("jaw", 0.61f, 34f, 0f, 0f).K("jaw", 0.78f, 36f, 0f, 0f).K("jaw", 0.86f, -4f, 0f, 0f).K("jaw", 1.1f, 0f, 0f, 0f)
-				.K("*", 0.68f, -5f, 0f, 0f, 0f, -0.05f, -0.16f).K("*", 0.84f, 5f, 0f, 0f, 0f, 0f, 0.26f).K("*", 1.05f, 4f, 0f, 0f, 0f, 0f, 0.22f), 0.84f),
-			new MonsterAct("unwound", new MonsterClip(5.2f)
-				.K("neck", 0.6f, 14f, 0f, 0f).K("neck", 0.85f, 26f, 0f, 9f).K("neck", 4.3f, 27f, 0f, 9f).K("head", 0.9f, 8f, 0f, 12f).K("head", 4.3f, 8f, 0f, 12f).K("jaw", 1.0f, 22f, 0f, 0f).K("jaw", 4.2f, 24f, 0f, 0f)
-				.K("*", 0.9f, 4f, 0f, 2f, 0f, -0.14f, 0f).K("*", 4.3f, 5f, 0f, 2f, 0f, -0.16f, 0f).K("*", 4.7f, -4f, 0f, 0f, 0f, 0.03f, 0f), 9f)
-		},
-		new MonsterClip(0.45f).K("*", 0.09f, -4f, 0f, 6f, 0f, -0.03f, -0.10f).K("neck", 0.1f, -14f, 10f, 0f).K("head", 0.12f, 0f, 14f, 0f),
-		new MonsterClip(1.9f, true).K("*", 0.3f, 6f, 0f, 6f, 0f, -0.05f, 0f).K("*", 0.55f, 4f, 0f, -4f, 0f, -0.08f, 0f).K("*", 1.05f, 0f, 0f, 84f, 0.42f, 0.30f, 0f).K("*", 1.2f, 0f, 0f, 80f, 0.42f, 0.33f, 0f).K("*", 1.35f, 0f, 0f, 86f, 0.42f, 0.29f, 0f).K("*", 1.9f, 0f, 0f, 86f, 0.42f, 0.29f, 0f)
-			.K("neck", 0.5f, 26f, 0f, 0f).K("neck", 1.2f, 10f, 0f, -14f).K("jaw", 1.1f, 26f, 0f, 0f).K("f?1", 1.2f, -18f, 0f, 0f).K("b?1", 1.2f, 14f, 0f, 0f).K("fL1", 1.3f, -18f, 0f, -14f))
-		{
-			key = Rig.Find("key"); neck = Rig.Find("neck"); head = Rig.Find("head"); jaw = Rig.Find("jaw"); body = Rig.Find("body");
-			Leg("bL1", "bL2", "bL3", 0f, 0, 0.13f); Leg("fL1", "fL2", "fL3", 0.5f, 1, 0.13f); Leg("bR1", "bR2", "bR3", 0.5f, 1, 0.13f); Leg("fR1", "fR2", "fR3", 0f, 0, 0.13f);
-			StrideLength = 0.95f; StepSlack = 0.12f; Guard("neck", "head"); tail = new Hanging(Rig, new Vector3(0f, 1.86f, -1.02f), "tail1", "tail2", "tail3") { Stiff = 260f, Drag = 5f, Bend = 40f };
-		}
-		public override void Moved(Vector3 by) { base.Moved(by); tail.Moved(by); }
-		protected override void Pose(float dt)
-		{
-			float spin = 40f + 120f * Mathf.Clamp01(Speed / 2f); if (Act == 0) spin = ActTime < 1.05f ? 1100f * Smooth(0.1f, 0.6f, ActTime) : 300f; if (Act == 2) spin = ActTime < 0.8f ? 90f * (1f - ActTime / 0.8f) : ActTime > 4.2f ? 420f : 0f; if (Dead) spin = 220f * Mathf.Max(0f, 1f - DeadTime);
-			turn += spin * dt; float tick = Mathf.Floor(turn / 22.5f) * 22.5f, part = Mathf.Repeat(turn, 22.5f) / 22.5f; Rig.Add(key, 0f, tick + 22.5f * Smooth(0.35f, 1f, part), 0f);
-			// it moves in little jerks, tooth by tooth
-			float t = Mathf.Floor(Time * 7f) / 7f, live = Dead || Act == 2 && ActTime > 0.8f && ActTime < 4.2f ? 0f : 1f;
-			Rig.Add(body, 0f, 0f, live * (0.6f * Wave(t * 0.7f) + 2.4f * Mathf.Clamp01(Speed / 1.5f) * Wave(Time * 1.6f))); Rig.BodyShift += new Vector3(0f, live * 0.02f * Mathf.Clamp01(Speed / 2f) * Wave(Time * 3.2f), 0f);
-			if (live > 0f) { Look(gaze, dt, 55f, 25f, Rig.Bind[head], neck, head); Rig.Add(head, 0f, 3f * Wave(t * 0.31f), 2f * Wave(t * 0.43f)); Rig.Add(jaw, 3f + 5f * Mathf.Max(0f, Wave(t * 0.9f)), 0f, 0f); }
-			LegWeight = Dead ? 1f - Smooth(0.45f, 0.95f, DeadTime) : 1f;
-		}
-		protected override void After(float dt) { if (!Dead || DeadTime < 0.6f) tail.Swing(this, dt); }
 	}
 
 	/// <summary>Frosthorn: heavy and slow; rears up and comes down, or hooks its horns up from the ground.</summary>

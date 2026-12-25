@@ -1693,32 +1693,44 @@ turtle, stingray, dolphin, whale.
   beast a phase that calls 2 more and says "The beast roars in fury". Everyone sees it: the host runs it, and hits from
   any player count.
 
-**The mod's own monsters** (new; marked **NEW** in the browser): thirteen monsters made for Custom Islands, with their own
+**The mod's own monsters** (new; marked **NEW** in the browser): nineteen monsters made for Custom Islands, with their own
 models, movements and attacks. They stand between Raft's animals in the lists **Animals: hostile** and **Sea creatures** and have the same settings: herd, health,
 damage, speed, size, respawn, zone, colour, boss phase. Every attack shows before it comes, and every one can be avoided:
 
 | Monster | What it does | How to beat it |
 |---|---|---|
 | **Giant crab** | slams its big claw down, sweeps it round | its front is hard: hit it from behind, or while the claw is stuck in the ground after a slam |
-| **Tin lion** | winds up and charges straight ahead; bites | step aside; after a few attacks its spring runs down, then every hit counts double |
+| **Lion** | crouches, roars and charges straight ahead; strikes with its paw | step aside; after a few attacks it has to get its breath, then every hit counts double |
 | **Frosthorn** | stamps up a line of ice spikes; tosses whoever stands close | step out of the pale line on the ground |
 | **Snapvine** | looks like a shut plant until someone comes near; whips and bites | it can't leave its spot: arrows, or walk round it |
 | **Stone giant** | lies there as a heap of rocks; throws boulders, pounds the ground | leave the red ring where the boulder will land, jump over the wave |
 | **Cave crawler** | rears up and lunges | quick, but little health |
 | **Dusk moth** | shakes off a cloud of stinging dust, swoops | don't stand in the cloud |
-| **Chess knight** | leaps onto the square you stood on; butts | step off the red square |
+| **Warhorse** | leaps onto the spot you stood on; rears and strikes with its front hoofs | step off the red ring; stay out of reach of the hoofs |
 | **Straw man** | stands still while someone looks at it, comes nearer when nobody does | keep looking at it - but a hit makes it forget that for some seconds |
-| **Snapping chest** | looks like a chest until someone reaches for it; leaps, lashes out with its tongue | good things inside |
+| **Giant toad** | sits like a mossy rock until someone comes close; leaps, shoots out its long tongue | step off the red ring, step out of the tongue's line; it has often swallowed something useful |
+| **Crocodile** | lies still like a log; rushes with open jaws, snaps, swings its heavy tail round | it turns slowly: keep to its side, and step back when the tail swings |
+| **Giant scorpion** | grips with its claws, strikes over its head with its tail | step aside when the tail draws back |
+| **Silverback** | beats its chest, charges, brings both fists down | step aside, or back when it rises |
 | **Lantern eel** (water) | strikes when the lights along its sides go out | swim aside when it turns dark |
 | **Hammer shrimp** (water) | cocks its two hammers and punches | keep to its sides |
 | **Storm jelly** (water) | glows brighter and brighter, then sends out a shock all around | swim away in time |
+| **Giant octopus** (water) | throws its arms round you and pulls you in; lets out a cloud of ink that stings | swim back when it spreads its arms, and out of the ink |
+| **Swordfish** (water) | hangs still, then darts straight ahead; slashes with its sword | swim aside when its tail begins to beat; it has little health |
+| **Great sea turtle** (water) | bites; draws in its head and rams | its shell takes half of every hit: go for the head |
 
-As a **boss** (size ×1.5 or so, more health, a **boss phase**) the giant crab, tin lion, frosthorn, stone giant, chess knight, straw man
-and hammer shrimp fit best; in their boss phase all of them attack faster, and the straw man and the hammer shrimp get an attack more. Health ×3.5 to ×5 is a
+**What they drop** is different every time: each has something that is always on it (meat, hide, stone...) and a few more
+things out of a list that fits it. A stone giant gives stone and often ore, a frosthorn hide and wool, a snapvine leaves and
+seeds, a silverback fruit, a giant toad whatever it has swallowed. All players see the same things on the same body.
+
+As a **boss** (size ×1.5 or so, more health, a **boss phase**) the giant crab, lion, frosthorn, stone giant, warhorse, straw man,
+crocodile, giant scorpion, silverback, hammer shrimp and giant octopus fit best; in their boss phase all of them attack faster, and the straw man, the giant
+scorpion, the silverback, the hammer shrimp and the giant octopus get an attack more. Health ×3.5 to ×5 is a
 good fight (the stone giant has plenty: at most ×3), damage ×1.25. A bigger one swings slower, so there is still time to get away.
 Walking monsters keep to the land, but a giant crab placed on the sea floor walks there. In a recipe: `place Creature_GiantCrab`,
-`Creature_TinLion`, `Creature_Frosthorn`, `Creature_Snapvine`, `Creature_StoneGiant`, `Creature_CaveCrawler`, `Creature_DuskMoth`,
-`Creature_ChessKnight`, `Creature_StrawMan`, `Creature_ChestMimic`, `Creature_GulperEel`, `Creature_MantisShrimp`, `Creature_StormJelly`;
+`Creature_Lion`, `Creature_Frosthorn`, `Creature_Snapvine`, `Creature_StoneGiant`, `Creature_CaveCrawler`, `Creature_DuskMoth`,
+`Creature_Warhorse`, `Creature_StrawMan`, `Creature_GiantToad`, `Creature_Crocodile`, `Creature_GiantScorpion`, `Creature_Gorilla`,
+`Creature_GulperEel`, `Creature_MantisShrimp`, `Creature_StormJelly`, `Creature_GiantOctopus`, `Creature_Swordfish`, `Creature_SeaTurtle`;
 a **defeat** quest step takes their names as they stand in the table. Players with an older version of the mod see such an island without
 them. In a Peaceful world they walk about and leave players alone, like Raft's animals.
 

@@ -109,7 +109,7 @@ namespace DynamicIslands.Editor
 				if (Sees(Target, kind.Sight * 1.6f * Mathf.Max(1f, Reach))) lostSince = -1f; else if (lostSince < 0f) lostSince = Time.time; else if (Time.time - lostSince > 7f) Lose("lost sight of the player");
 				return;
 			}
-			if (tame) { if (Now == Doing.Sleeps && kind.Name != "ChestMimic" && Players.All.Any(p => p != null && Dist(p) < kind.Wakes * Reach)) Wake(); return; }
+			if (tame) { if (Now == Doing.Sleeps && Players.All.Any(p => p != null && Dist(p) < kind.Wakes * Reach)) Wake(); return; }
 			if (Now == Doing.Sleeps)
 			{
 				foreach (Network_Player p in Players.All) if (Valid(p) && Dist(p) < kind.Wakes * Mathf.Max(1f, Reach)) { Wake(); Target = p; Now = Doing.Follows; lostSince = -1f; nextAttack = wakeUntil; return; }
@@ -411,7 +411,7 @@ namespace DynamicIslands.Editor
 			// done: a rest, shorter for a boss in its second phase
 			float pace = (boss ? 0.65f : 1f) * UnityEngine.Random.Range(0.85f, 1.25f); readyAt[act.Act] = Time.time + act.Pause * pace; nextAttack = Time.time + act.Pause * 0.4f * pace; side = -side;
 			Now = Target != null ? Doing.Follows : Doing.GoesHome; stuckAt = At; stuckSince = Time.time; nextPath = 0f;
-			if (kind.Name == "TinLion" && act.Act != 2 && ++wound >= (boss ? 5 : 3)) { wound = 0; Launch(kind.Attacks[2]); }
+			if (kind.Name == "Lion" && act.Act != 2 && ++wound >= (boss ? 5 : 3)) { wound = 0; Launch(kind.Attacks[2]); }
 		}
 		int wound;
 		/// <summary>How much of a charge is behind it: quicker over the first sixth, slower over the last quarter.</summary>

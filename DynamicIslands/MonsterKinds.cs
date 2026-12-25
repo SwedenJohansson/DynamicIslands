@@ -30,6 +30,9 @@ namespace DynamicIslands.Editor
 		public bool Boss;
 	}
 
+	/// <summary>Something a body may give: from - to of an item, in so many of a hundred bodies.</summary>
+	public sealed class MonsterLoot { public string Item; public int From, To, Chance; }
+
 	/// <summary>One of the mod's own monsters: its numbers. The model is monsters\Name.mon, the movements MonsterMovesOf.Make(Name).</summary>
 	public sealed class MonsterKind
 	{
@@ -49,8 +52,8 @@ namespace DynamicIslands.Editor
 		/// <summary>How far it sees a player, and how far from its home it follows one.</summary>
 		public float Sight = 14f, Leash = 30f;
 		public MonsterAttack[] Attacks;
-		/// <summary>What the body gives, one per take: item and how many.</summary>
-		public KeyValuePair<string, int>[] Loot;
+		/// <summary>What the body may give, one per take.</summary>
+		public MonsterLoot[] Loot;
 		/// <summary>Raft's sounds: idle, notice, hurt, die, step and the acts (act0, hit0...), each "event|volume|pitch".</summary>
 		public Dictionary<string, string> Sounds = new Dictionary<string, string>();
 		public ContentCatalog.Movement Moves { get { return Water ? ContentCatalog.Movement.Water : ContentCatalog.Movement.Land; } }
@@ -58,7 +61,7 @@ namespace DynamicIslands.Editor
 	}
 
 	/// <summary>
-	/// The mod's own monsters (ten for land, three for water), each with its place among Raft's animals (the table is in
+	/// The mod's own monsters (thirteen for land, six for water), each with its place among Raft's animals (the table is in
 	/// _ProjectDocs/plans/monsters/MONSTERS.md: Raft's own numbers were read out of the running game with CIMonsterTable).
 	/// </summary>
 	public static class MonsterKinds
@@ -75,21 +78,21 @@ namespace DynamicIslands.Editor
 					new MonsterAttack { Act = 0, Reach = MonsterReach.Spot, From = 0.8f, To = 3.4f, Ahead = 2.2f, Radius = 1.3f, Damage = 25f, Pause = 3.2f, Weight = 2f, Locks = 0.6f, Push = 5f },
 					new MonsterAttack { Act = 1, Reach = MonsterReach.Arc, From = 0f, To = 2.6f, Radius = 2.8f, Angle = 190f, Damage = 15f, Pause = 4f, Push = 7f, Lift = 2f },
 				},
-				Loot = L("Raw_GenericMeat", 2, "Raw_GenericMeat", 1, "Scrap", 2, "Sand", 2),
+				Loot = L("Raw_GenericMeat 2-3", "Sand 1-3 60", "Clay 1-3 45", "SeaVine 1-3 45", "Scrap 1-2 40", "Stone 1-2 35", "Plank 1-3 30", "Raw_Herring 1-2 25", "MetalOre 1-2 20", "SilverAlgae 1-1 12"),
 				Sounds = S("idle", "wildlife/scarab/idle|0.8|0.6", "notice", "wildlife/scarab/charge|1|0.55", "hurt", "crafting/hook_impact_reef|0.7|0.9+wildlife/scarab/stabbed|0.8|0.6", "die", "wildlife/scarab/stabbed|1|0.42+coll/armor|0.7|0.7", "step", "wildlife/scarab/footstep|0.5|0.7", "act0", "wildlife/scarab/jump|0.9|0.5", "hit0", "wildlife/boss/boss_smash_static|0.5|1.2+wildlife/bear/bear_stomp|0.9|0.9", "act1", "wildlife/scarab/melee|1|0.55", "hit1", "crafting/axe_impact|0.5|0.7"),
 			},
 			new MonsterKind
 			{
-				Name = "TinLion", Label = "Tin lion", Hint = "a clockwork lion: winds up and charges straight ahead. After a few attacks its spring runs down - then every hit counts double",
-				Length = 2.3f, Height = 1.7f, Radius = 0.6f, Health = 90f, Walk = 1.6f, Run = 6.0f, Turn = 230f, Sight = 16f, Leash = 34f,
+				Name = "Lion", Label = "Lion", Hint = "crouches and roars, then charges straight ahead. After a few attacks it has to get its breath - then every hit counts double",
+				Length = 2.4f, Height = 1.5f, Radius = 0.6f, Health = 90f, Walk = 1.6f, Run = 6.0f, Turn = 230f, Sight = 16f, Leash = 34f,
 				Attacks = new[]
 				{
 					new MonsterAttack { Act = 0, Reach = MonsterReach.Dash, From = 4f, To = 10.5f, Ahead = 0.9f, Radius = 0.95f, Damage = 20f, Pause = 5f, Weight = 2f, Locks = 0.25f, GoFrom = 1.05f, GoTo = 2.25f, GoSpeed = 9f, Push = 9f, Lift = 3f },
 					new MonsterAttack { Act = 1, Reach = MonsterReach.Arc, From = 0f, To = 2.2f, Radius = 2.3f, Angle = 80f, Damage = 15f, Pause = 1.8f, Locks = 0.2f },
 					new MonsterAttack { Act = 2, Reach = MonsterReach.None, To = 99f, Weight = 0f },
 				},
-				Loot = L("Scrap", 3, "Bolt", 1, "Scrap", 2, "Hinge", 1),
-				Sounds = S("idle", "wildlife/robotbutler/robotbutler_idle02|0.5|0.8", "notice", "exploring/obstacles/varuna/trap_metal_reset|0.8|1.1", "hurt", "wildlife/robotbutler/robotbutler_takedamage|0.9|0.85", "die", "wildlife/robotbutler/robotbutler_ko|1|0.8+exploring/utopia/metal_putdown|0.8|0.7", "step", "exploring/utopia/metal_pickup|0.25|1.3", "act0", "exploring/obstacles/varuna/trap_metal_reset|1|0.9", "hit0", "exploring/obstacles/varuna/trap_metal_swing|0.9|0.9", "act1", "raft/door/door_squeal|0.4|1.6", "hit1", "crafting/hammer_impact|0.7|1.2", "act2", "wildlife/robotbutler/robotbutler_reboot|1|0.7"),
+				Loot = L("Raw_GenericMeat 2-3", "Leather 1-3", "Wool 1-2 45", "Raw_GenericMeat 1-2 40", "Leather 1-1 30", "Raw_Drumstick 1-2 25", "Feather 1-2 20", "Thatch 1-3 20"),
+				Sounds = S("idle", "wildlife/bear/bear_pant|0.5|1.2", "notice", "wildlife/bear/bear_roar|0.9|1.2", "hurt", "wildlife/bear/bear_stabbed|0.9|1.25", "die", "wildlife/bear/bear_stabbed|1|0.95+wildlife/bear/bear_land|0.7|1.1", "step", "wildlife/hyena/hyena_footstep|0.5|0.8", "act0", "wildlife/bear/bear_roar|1|1.12", "hit0", "wildlife/bear/bear_charge|0.9|1.2", "act1", "wildlife/hyena/attack|0.9|0.65", "hit1", "weapons/machete|0.6|0.9+wildlife/bear/bear_attack|0.6|1.3", "act2", "wildlife/bear/bear_pant|1|1.3"),
 			},
 			new MonsterKind
 			{
@@ -100,7 +103,7 @@ namespace DynamicIslands.Editor
 					new MonsterAttack { Act = 0, Reach = MonsterReach.Line, From = 3f, To = 9f, Ahead = 9f, Radius = 0.9f, Damage = 20f, Pause = 4.5f, Weight = 1.5f, Locks = 0.55f, Push = 2f, Lift = 4f },
 					new MonsterAttack { Act = 1, Reach = MonsterReach.Arc, From = 0f, To = 2.7f, Radius = 2.9f, Angle = 90f, Damage = 22f, Pause = 2.6f, Locks = 0.25f, Push = 9f, Lift = 5f },
 				},
-				Loot = L("Raw_GenericMeat", 3, "Wool", 2, "Leather", 2, "Raw_GenericMeat", 2),
+				Loot = L("Raw_GenericMeat 2-4", "Leather 1-3", "Wool 1-3 75", "Raw_GenericMeat 1-3 50", "Leather 1-1 30", "Seed_Pine 1-2 25", "Stone 1-2 20", "Flower_Blue 1-1 12"),
 				Sounds = S("idle", "wildlife/bear/bear_pant|0.7|0.75", "notice", "wildlife/bear/bear_roar|0.8|0.8", "hurt", "wildlife/bear/bear_stabbed|0.9|0.8", "die", "wildlife/bear/bear_stabbed|1|0.55+wildlife/bear/bear_land|1|0.8", "step", "wildlife/hoof_step|0.6|0.6", "act0", "wildlife/boar/boar_load|1|0.6", "hit0", "wildlife/bear/bear_stomp|1|0.8+coll/stoneground|0.9|1.5", "act1", "wildlife/boar/boar_gruntlong|1|0.65", "hit1", "wildlife/boar/boar_attack|1|0.7"),
 			},
 			new MonsterKind
@@ -112,7 +115,7 @@ namespace DynamicIslands.Editor
 					new MonsterAttack { Act = 0, Reach = MonsterReach.Arc, From = 1.2f, To = 3.3f, Radius = 3.5f, Angle = 70f, Damage = 10f, Pause = 1.8f, Weight = 1.5f, Locks = 0.3f, Push = 3f },
 					new MonsterAttack { Act = 1, Reach = MonsterReach.Spot, From = 0f, To = 2.3f, Ahead = 1.5f, Radius = 1.0f, Damage = 18f, Pause = 2.6f, Locks = 0.45f },
 				},
-				Loot = L("VineGoo", 2, "Thatch", 3, "VineGoo", 1),
+				Loot = L("VineGoo 1-2", "Thatch 1-4 80", "VineGoo 1-1 40", "Raw_GenericMeat 1-1 25", "Feather 1-2 25", "Flower_Red 1-2 30", "Seed_Mango 1-1 18", "Seed_Pineapple 1-1 18", "Seed_Strawberry 1-2 22", "Seed_Watermelon 1-1 22", "Seed_Banana 1-1 18"),
 				Sounds = S("notice", "wildlife/pufferfish/pf_expand|0.8|0.7+crafting/plant_harvest|0.7|0.6", "idle", "crafting/plant_plant|0.3|0.7", "hurt", "crafting/plant_harvest|0.9|0.9", "die", "crafting/plant_harvest|1|0.5+wildlife/pufferfish/pf_die|0.6|0.7", "act0", "weapons/bow/bow_draw|0.6|0.7", "hit0", "weapons/machete|0.8|0.8", "act1", "wildlife/pufferfish/pf_bubble|0.7|0.6", "hit1", "wildlife/anglerfish/af_bite|0.8|1.1"),
 			},
 			new MonsterKind
@@ -124,7 +127,7 @@ namespace DynamicIslands.Editor
 					new MonsterAttack { Act = 0, Reach = MonsterReach.Throw, From = 5f, To = 18f, Radius = 1.7f, Damage = 25f, Pause = 4.5f, Weight = 1.5f, Locks = 0.1f, Push = 6f, Lift = 3f },
 					new MonsterAttack { Act = 1, Reach = MonsterReach.Ring, From = 0f, To = 4.2f, Ahead = 6f, Radius = 0.55f, Damage = 20f, Pause = 3.2f, Weight = 2f, Push = 5f, Lift = 4f },
 				},
-				Loot = L("Stone", 5, "MetalOre", 2, "Stone", 4, "CopperOre", 2),
+				Loot = L("Stone 4-7", "Stone 2-4 60", "MetalOre 1-3 65", "CopperOre 1-2 50", "Clay 1-3 40", "Dirt 1-2 30", "Sand 1-3 30", "CaveMushroom 1-2 20", "TitaniumOre 1-1 18"),
 				Sounds = S("idle", "coll/stoneground|0.3|0.6", "notice", "wildlife/boss/boss_rumble|0.8|1+coll/stoneground|1|0.6", "hurt", "crafting/hook_impact_reef|1|0.6", "die", "wildlife/boss/boss_smash_pillar|0.9|1+coll/stoneground|1|0.5", "step", "wildlife/bear/bear_stomp|0.5|0.6", "act0", "wildlife/alfa/pull_stone|1|0.8", "hit0", "char/throw|1|0.6", "boulder", "coll/stoneground|1|0.8+wildlife/boss/boss_smash_static|0.5|1", "act1", "wildlife/bear/bear_roar|0.5|0.5", "hit1", "wildlife/boss/boss_smash_static|0.9|0.8"),
 			},
 			new MonsterKind
@@ -136,7 +139,7 @@ namespace DynamicIslands.Editor
 					new MonsterAttack { Act = 0, Reach = MonsterReach.Dash, From = 2f, To = 4.2f, Ahead = 0.6f, Radius = 0.7f, Damage = 14f, Pause = 3f, Weight = 1.5f, Locks = 0.3f, GoFrom = 0.92f, GoTo = 1.28f, GoSpeed = 9f },
 					new MonsterAttack { Act = 1, Reach = MonsterReach.Spot, From = 0f, To = 1.9f, Ahead = 1.1f, Radius = 0.8f, Damage = 8f, Pause = 1.4f, Locks = 0.25f },
 				},
-				Loot = L("Raw_GenericMeat", 1, "VineGoo", 1),
+				Loot = L("Raw_GenericMeat 1-2", "VineGoo 1-1 55", "Leather 1-1 30", "CaveMushroom 1-2 35", "Stone 1-2 30", "CopperOre 1-1 18", "Clay 1-1 20"),
 				Sounds = S("idle", "wildlife/scarab/idle|0.6|1.2", "notice", "wildlife/scarab/charge|0.8|1.1", "hurt", "wildlife/scarab/stabbed|0.9|1.1", "die", "wildlife/scarab/stabbed|1|0.7", "step", "wildlife/rat_footstep|0.3|1.3", "act0", "wildlife/scarab/jump|0.9|1", "hit0", "wildlife/scarab/melee|1|1", "act1", "wildlife/rat/rat_jump|0.6|0.8", "hit1", "wildlife/rat/rat_melee|0.9|0.8"),
 			},
 			new MonsterKind
@@ -148,20 +151,20 @@ namespace DynamicIslands.Editor
 					new MonsterAttack { Act = 0, Reach = MonsterReach.Cloud, From = 0f, To = 5.5f, Ahead = 1.6f, Radius = 2.1f, Damage = 4f, Pause = 7f, Weight = 1.2f },
 					new MonsterAttack { Act = 1, Reach = MonsterReach.Dash, From = 1f, To = 5f, Ahead = 0.4f, Radius = 0.9f, Damage = 10f, Pause = 3.2f, Weight = 1.5f, Locks = 0.35f, GoFrom = 0.95f, GoTo = 1.6f, GoSpeed = 7f },
 				},
-				Loot = L("Feather", 2, "ExplosivePowder", 1),
+				Loot = L("Feather 1-3", "Wool 1-2 55", "ExplosivePowder 1-1 45", "HoneyComb 1-1 22", "Flower_Red 1-1 20", "Flower_Blue 1-1 20", "Seed_Strawberry 1-1 15", "Seed_Mango 1-1 12"),
 				Sounds = S("idle", "wildlife/seagull/seagull_wingflap|0.4|0.7", "flap", "wildlife/seagull/seagull_wingflap|0.16|0.75", "notice", "wildlife/stonebird/sb_wingflap|0.7|1.2", "hurt", "wildlife/scarab/stabbed|0.7|1.5", "die", "wildlife/scarab/stabbed|0.9|0.9+wildlife/seagull/seagull_wingflap|0.6|0.6", "act0", "wildlife/pufferfish/pf_expand|0.6|1.3", "hit0", "wildlife/whale/whale_spray|0.4|1.6", "act1", "wildlife/stonebird/sb_wingflap|1|1.3", "hit1", "wildlife/seagull/seagull_wingflap|1|0.8"),
 			},
 			new MonsterKind
 			{
-				Name = "ChessKnight", Label = "Chess knight", Hint = "a carved knight as tall as a man: hops after you and leaps onto the square you stood on - step off it",
-				Length = 1.2f, Height = 2.2f, Radius = 0.6f, Health = 120f, Walk = 1.4f, Run = 3.3f, Turn = 200f, Sight = 15f, Leash = 30f,
+				Name = "Warhorse", Label = "Warhorse", Hint = "a black horse in old armour: leaps onto the spot you stood on (it is marked - step off it), and rears and strikes with its front hoofs",
+				Length = 2.5f, Height = 2.2f, Radius = 0.6f, Health = 120f, Walk = 1.6f, Run = 4.0f, Turn = 170f, Sight = 15f, Leash = 30f,
 				Attacks = new[]
 				{
-					new MonsterAttack { Act = 0, Reach = MonsterReach.Landing, From = 2.5f, To = 7f, Radius = 1.25f, Damage = 25f, Pause = 4.2f, Weight = 2f, Locks = 0.55f, GoFrom = 0.67f, GoTo = 1.2f, Push = 6f, Lift = 3f },
-					new MonsterAttack { Act = 1, Reach = MonsterReach.Arc, From = 0f, To = 2.1f, Radius = 2.2f, Angle = 80f, Damage = 15f, Pause = 2.2f, Locks = 0.25f, Push = 5f },
+					new MonsterAttack { Act = 0, Reach = MonsterReach.Landing, From = 3.2f, To = 7.5f, Radius = 1.3f, Damage = 25f, Pause = 4.2f, Weight = 2f, Locks = 0.55f, GoFrom = 0.67f, GoTo = 1.2f, Push = 6f, Lift = 3f },
+					new MonsterAttack { Act = 1, Reach = MonsterReach.Arc, From = 0f, To = 2.6f, Radius = 2.6f, Angle = 75f, Damage = 16f, Pause = 2.2f, Locks = 0.3f, Push = 5f },
 				},
-				Loot = L("Plank", 4, "Scrap", 2, "Plank", 3),
-				Sounds = S("idle", "exploring/utopia/wood_pickup|0.3|0.7", "notice", "exploring/utopia/wood_putdown|0.9|0.6", "hurt", "crafting/axe_impact|0.9|0.8", "die", "crafting/scarecrow_break|1|0.8+exploring/obstacles/door_breakopen|0.7|0.8", "step", "exploring/utopia/wood_putdown|0.5|0.7", "act0", "raft/chest/chest_squeal|0.7|0.8", "land0", "wildlife/bear/bear_stomp|1|0.9+exploring/utopia/drawbridge/drawbridge_land|0.5|1.2", "act1", "raft/chest/chest_squeal|0.5|1.2", "hit1", "crafting/hammer_impact|0.9|0.7"),
+				Loot = L("Raw_GenericMeat 2-3", "Leather 1-3", "Scrap 1-3 55", "Nail 1-4 40", "Rope 1-2 35", "MetalIngot 1-1 25", "Hinge 1-1 20", "Bolt 1-1 20", "Wool 1-2 25", "Raw_Beet 1-2 20"),
+				Sounds = S("idle", "wildlife/llama/llama_idle|0.6|0.6", "notice", "wildlife/llama/llama_distressed|1|0.7", "hurt", "wildlife/llama/llama_stabbed|0.9|0.7+coll/armor|0.3|1", "die", "wildlife/llama/llama_stabbed|1|0.55+wildlife/bear/bear_land|1|0.9+coll/armor|0.6|0.9", "step", "wildlife/hoof_step|0.7|0.8", "act0", "wildlife/boar/boar_load|0.9|0.75", "land0", "wildlife/bear/bear_stomp|1|0.95+wildlife/hoof_step|1|0.6+coll/armor|0.5|0.8", "act1", "wildlife/llama/llama_distressed|1|0.8", "hit1", "wildlife/bear/bear_stomp|0.7|1.2+wildlife/hoof_step|1|0.7"),
 			},
 			new MonsterKind
 			{
@@ -172,20 +175,60 @@ namespace DynamicIslands.Editor
 					new MonsterAttack { Act = 0, Reach = MonsterReach.Arc, From = 0f, To = 2.0f, Radius = 2.2f, Angle = 100f, Damage = 16f, Pause = 2.2f, Weight = 2f, Locks = 0.25f },
 					new MonsterAttack { Act = 1, Reach = MonsterReach.Arc, From = 0f, To = 2.6f, Radius = 2.4f, Angle = 360f, Damage = 12f, Pause = 6f, Boss = true, GoFrom = 0.95f, GoTo = 1.7f, GoSpeed = 2.6f, Push = 3f },
 				},
-				Loot = L("Thatch", 4, "Rope", 1, "Thatch", 3),
+				Loot = L("Thatch 2-5", "Rope 1-2 60", "Feather 1-3 40", "Plank 1-3 45", "Leather 1-1 25", "Scrap 1-2 30", "Nail 1-3 30", "Raw_Potato 1-2 30", "Raw_Beet 1-2 25", "Seed_Watermelon 1-1 15"),
 				Sounds = S("idle", "crafting/plant_harvest|0.25|0.8", "notice", "raft/door/door_squeal|0.5|0.6", "hurt", "crafting/plant_harvest|0.9|0.7", "die", "crafting/scarecrow_break|1|0.9", "step", "crafting/plant_plant|0.3|1.1", "act0", "crafting/plant_harvest|0.6|0.6", "hit0", "weapons/machete|0.9|0.8", "act1", "wildlife/hyena/laugh|0.6|0.55", "hit1", "weapons/machete|1|0.7"),
 			},
 			new MonsterKind
 			{
-				Name = "ChestMimic", Label = "Snapping chest", Wakes = 3f, Hint = "looks like a chest until someone reaches for it: leaps, and lashes out with its tongue. Good things inside",
-				Length = 1.1f, Height = 1.0f, Radius = 0.55f, Health = 70f, Walk = 1.5f, Run = 3.9f, Turn = 260f, Sight = 11f, Leash = 22f,
+				Name = "GiantToad", Label = "Giant toad", Wakes = 3.5f, Hint = "sits like a mossy rock until someone is close: leaps, and shoots out a long tongue. It swallows whatever it finds",
+				Length = 1.35f, Height = 0.9f, Radius = 0.6f, Health = 70f, Walk = 1.5f, Run = 3.7f, Turn = 240f, Sight = 11f, Leash = 22f,
 				Attacks = new[]
 				{
-					new MonsterAttack { Act = 0, Reach = MonsterReach.Landing, From = 2f, To = 4.8f, Radius = 0.95f, Damage = 20f, Pause = 3.4f, Weight = 1.5f, Locks = 0.4f, GoFrom = 0.66f, GoTo = 1.06f, Push = 3f },
+					new MonsterAttack { Act = 0, Reach = MonsterReach.Landing, From = 2f, To = 4.8f, Radius = 1.0f, Damage = 20f, Pause = 3.4f, Weight = 1.5f, Locks = 0.4f, GoFrom = 0.66f, GoTo = 1.06f, Push = 3f },
 					new MonsterAttack { Act = 1, Reach = MonsterReach.Line, From = 0f, To = 3f, Ahead = 3.1f, Radius = 0.5f, Damage = 10f, Pause = 2.2f, Locks = 0.4f },
 				},
-				Loot = L("Scrap", 3, "MetalOre", 2, "TitaniumOre", 1, "Bolt", 1),
-				Sounds = S("notice", "raft/chest/chest_open|1|0.8+wildlife/hyena/attack|0.5|0.7", "hurt", "crafting/axe_impact|0.8|1.1", "die", "crafting/scarecrow_break|0.9|1.1+raft/chest/chest_close|1|0.7", "step", "exploring/utopia/wood_putdown|0.4|1.2", "act0", "raft/chest/chest_squeal|1|1", "land0", "raft/chest/chest_close|1|0.8+wildlife/bear/bear_land|0.5|1.2", "act1", "raft/chest/chest_open|0.9|1.2", "hit1", "wildlife/pufferfish/pf_bubble|0.7|1.4+weapons/machete|0.4|1.4"),
+				Loot = L("Raw_Drumstick 1-2", "VineGoo 1-2 65", "Leather 1-2 45", "Scrap 1-3 40", "ExplosiveGoo 1-1 25", "Feather 1-3 30", "Raw_Herring 1-1 25", "Nail 1-3 25", "Bolt 1-1 18", "MetalOre 1-2 22", "TitaniumOre 1-1 10", "CircuitBoard 1-1 8"),
+				Sounds = S("idle", "wildlife/boar/boar_gruntshort|0.35|0.5", "notice", "wildlife/boar/boar_gruntlong|0.9|0.5", "hurt", "wildlife/pufferfish/pf_stabbed|0.9|0.6+wildlife/boar/boar_gruntshort|0.6|0.65", "die", "wildlife/pufferfish/pf_die|1|0.6+wildlife/bear/bear_land|0.7|1.1", "step", "wildlife/bear/bear_land|0.35|1.5", "act0", "wildlife/boar/boar_load|0.8|0.55", "land0", "wildlife/bear/bear_stomp|0.9|1.05+wildlife/pufferfish/pf_bubble|0.6|0.6", "act1", "wildlife/pufferfish/pf_expand|0.7|0.8", "hit1", "wildlife/anglerfish/af_bite|0.6|1.4+weapons/machete|0.4|1.4"),
+			},
+			new MonsterKind
+			{
+				Name = "Crocodile", Label = "Crocodile", Wakes = 7f, Hint = "lies still like a log: rushes forward with open jaws, snaps sideways and swings its heavy tail round. Slow to turn - keep to its side, out of reach of the tail",
+				Length = 3.6f, Height = 0.8f, Radius = 0.6f, Health = 130f, Walk = 1.0f, Run = 2.8f, Turn = 85f, Sight = 13f, Leash = 24f,
+				Attacks = new[]
+				{
+					new MonsterAttack { Act = 0, Reach = MonsterReach.Dash, From = 3.2f, To = 7f, Ahead = 1.6f, Radius = 0.8f, Damage = 25f, Pause = 4.5f, Weight = 2f, Locks = 0.3f, GoFrom = 0.88f, GoTo = 1.44f, GoSpeed = 8.5f, Push = 4f },
+					new MonsterAttack { Act = 1, Reach = MonsterReach.Spot, From = 0f, To = 3.2f, Ahead = 2.0f, Radius = 0.95f, Damage = 18f, Pause = 2.4f, Weight = 1.5f, Locks = 0.35f },
+					new MonsterAttack { Act = 2, Reach = MonsterReach.Arc, From = 0f, To = 2.7f, Radius = 2.6f, Angle = 360f, Damage = 14f, Pause = 5f, Push = 9f, Lift = 2f },
+				},
+				Loot = L("Raw_GenericMeat 2-4", "Leather 2-3", "Leather 1-2 50", "Raw_GenericMeat 1-2 40", "Raw_Pomfret 1-2 30", "Feather 1-2 20", "Scrap 1-2 25", "Clay 1-3 30", "SeaVine 1-2 25", "Raw_Drumstick 1-1 15"),
+				Sounds = S("idle", "wildlife/boar/boar_gruntlong|0.35|0.42", "notice", "wildlife/pufferfish/pf_expand|0.9|0.55+wildlife/bear/bear_roar|0.5|0.65", "hurt", "wildlife/bear/bear_stabbed|0.8|0.68", "die", "wildlife/bear/bear_stabbed|1|0.5+wildlife/bear/bear_land|1|0.8", "step", "wildlife/bear/bear_land|0.22|1.25", "act0", "wildlife/pufferfish/pf_expand|1|0.5+wildlife/boar/boar_load|0.6|0.5", "hit0", "wildlife/boar/boar_attack|1|0.6", "act1", "wildlife/pufferfish/pf_expand|0.7|0.7", "hit1", "wildlife/shark/shark_bite_player|0.9|0.85", "act2", "wildlife/boar/boar_gruntshort|0.9|0.5", "hit2", "weapons/machete|0.9|0.5+wildlife/bear/bear_land|0.8|0.95"),
+			},
+			new MonsterKind
+			{
+				Name = "GiantScorpion", Label = "Giant scorpion", Hint = "grips with both claws and strikes over its head with its tail: when the tail draws back, step aside",
+				Length = 2.0f, Height = 1.1f, Mid = 0.4f, Radius = 0.6f, Health = 85f, Walk = 1.4f, Run = 3.8f, Turn = 170f, Sight = 13f, Leash = 26f,
+				Attacks = new[]
+				{
+					new MonsterAttack { Act = 0, Reach = MonsterReach.Spot, From = 0.8f, To = 2.9f, Ahead = 1.3f, Radius = 0.85f, Damage = 22f, Pause = 3.4f, Weight = 1.5f, Locks = 0.4f, GoFrom = 0.92f, GoTo = 1.08f, GoSpeed = 5f },
+					new MonsterAttack { Act = 1, Reach = MonsterReach.Arc, From = 0f, To = 2.1f, Radius = 2.0f, Angle = 90f, Damage = 12f, Pause = 1.9f, Locks = 0.25f },
+					new MonsterAttack { Act = 2, Reach = MonsterReach.Spot, From = 0f, To = 2.8f, Ahead = 1.4f, Radius = 0.85f, Damage = 12f, Pause = 6f, Weight = 1.2f, Locks = 0.35f, GoFrom = 0.92f, GoTo = 1.08f, GoSpeed = 4f, Boss = true },
+				},
+				Loot = L("Raw_GenericMeat 1-2", "VineGoo 1-2 60", "ExplosiveGoo 1-1 40", "Leather 1-1 30", "Sand 1-3 40", "Stone 1-2 30", "CopperOre 1-2 25", "MetalOre 1-1 20", "Arrow_Metal 1-2 15"),
+				Sounds = S("idle", "wildlife/scarab/idle|0.7|0.85", "notice", "wildlife/scarab/charge|1|0.75", "hurt", "wildlife/scarab/stabbed|0.9|0.85", "die", "wildlife/scarab/stabbed|1|0.55", "step", "wildlife/scarab/footstep|0.4|0.95", "act0", "wildlife/scarab/jump|0.9|0.7+weapons/bow/bow_draw|0.5|0.6", "hit0", "exploring/utopia/harpoon_impact|0.7|1.1+wildlife/scarab/melee|0.8|0.8", "act1", "wildlife/scarab/idle|1|1.1", "hit1", "wildlife/scarab/melee|1|0.75+crafting/axe_impact|0.3|1.3", "act2", "wildlife/scarab/charge|1|0.95", "hit2", "exploring/utopia/harpoon_impact|0.6|1.3+wildlife/scarab/melee|0.7|1"),
+			},
+			new MonsterKind
+			{
+				Name = "Gorilla", Label = "Silverback", Hint = "beats its chest before it means it: charges, and brings both fists down. As a boss it pounds the ground too - jump over the wave",
+				Length = 1.4f, Height = 1.75f, Radius = 0.6f, Health = 140f, Walk = 1.3f, Run = 4.4f, Turn = 170f, Sight = 15f, Leash = 28f,
+				Attacks = new[]
+				{
+					new MonsterAttack { Act = 0, Reach = MonsterReach.Dash, From = 3.5f, To = 8f, Ahead = 0.6f, Radius = 0.95f, Damage = 18f, Pause = 5f, Weight = 1.5f, Locks = 0.3f, GoFrom = 0.95f, GoTo = 1.8f, GoSpeed = 8f, Push = 10f, Lift = 3f },
+					new MonsterAttack { Act = 1, Reach = MonsterReach.Spot, From = 0f, To = 2.3f, Ahead = 1.2f, Radius = 1.2f, Damage = 23f, Pause = 2.8f, Weight = 2f, Locks = 0.4f, Push = 5f },
+					new MonsterAttack { Act = 2, Reach = MonsterReach.None, From = 4f, To = 14f, Pause = 16f, Weight = 1.2f },
+					new MonsterAttack { Act = 3, Reach = MonsterReach.Ring, From = 0f, To = 5f, Ahead = 6f, Radius = 0.55f, Damage = 18f, Pause = 6f, Weight = 1.5f, Push = 5f, Lift = 4f, Boss = true },
+				},
+				Loot = L("Raw_GenericMeat 2-3", "Leather 1-2", "Leather 1-2 45", "Wool 1-2 30", "Banana 1-3 55", "Mango 1-2 30", "Coconut 1-2 25", "Seed_Banana 1-2 30", "Plank 1-2 20", "Pineapple 1-1 15"),
+				Sounds = S("idle", "wildlife/boar/boar_gruntshort|0.4|0.7", "notice", "wildlife/bear/bear_roar|0.9|1", "hurt", "wildlife/bear/bear_stabbed|0.9|0.95", "die", "wildlife/bear/bear_stabbed|1|0.7+wildlife/bear/bear_land|1|0.9", "step", "wildlife/bear/bear_land|0.25|1.2", "act0", "wildlife/bear/bear_roar|1|0.95", "hit0", "wildlife/bear/bear_charge|1|0.95", "act1", "wildlife/bear/bear_attack|0.9|0.9", "hit1", "wildlife/bear/bear_stomp|1|1", "act2", "wildlife/bear/bear_roar|1|0.85", "hit2", "crafting/scarecrow_break|0.25|0.5+wildlife/bear/bear_land|0.7|1.7", "act3", "wildlife/bear/bear_roar|1|0.78", "hit3", "wildlife/boss/boss_smash_static|0.7|1"),
 			},
 			new MonsterKind
 			{
@@ -196,7 +239,7 @@ namespace DynamicIslands.Editor
 					new MonsterAttack { Act = 0, Reach = MonsterReach.Dash, From = 2.5f, To = 7.5f, Ahead = 0.4f, Radius = 0.95f, Damage = 25f, Pause = 4.5f, Weight = 2f, Locks = 0.35f, GoFrom = 1.12f, GoTo = 1.75f, GoSpeed = 12f, Push = 4f },
 					new MonsterAttack { Act = 1, Reach = MonsterReach.Spot, From = 0f, To = 1.9f, Ahead = 0.8f, Radius = 0.75f, Damage = 12f, Pause = 1.7f, Locks = 0.3f },
 				},
-				Loot = L("Raw_GenericMeat", 2, "ExplosiveGoo", 1, "Raw_GenericMeat", 1),
+				Loot = L("Raw_GenericMeat 2-3", "ExplosiveGoo 1-1 50", "Leather 1-2 45", "Raw_Herring 1-2 35", "Raw_Pomfret 1-2 25", "Raw_Mackerel 1-1 20", "SilverAlgae 1-1 30", "Scrap 1-2 25", "Plastic 1-3 25"),
 				Sounds = S("idle", "wildlife/pufferfish/pf_bubble|0.5|0.5", "notice", "exploring/obstacles/varuna/underwaterlight_on|1|0.7", "hurt", "wildlife/anglerfish/af_stabbed|1|0.9", "die", "wildlife/anglerfish/af_die|1|0.9", "act0", "exploring/obstacles/varuna/underwaterlight_off|1|0.8", "hit0", "wildlife/anglerfish/af_bite|1|0.8", "act1", "wildlife/pufferfish/pf_bubble|0.8|0.8", "hit1", "wildlife/anglerfish/af_bite|0.8|1.2"),
 			},
 			new MonsterKind
@@ -208,7 +251,7 @@ namespace DynamicIslands.Editor
 					new MonsterAttack { Act = 0, Reach = MonsterReach.Spot, From = 0f, To = 2.5f, Ahead = 1.6f, Radius = 0.95f, Damage = 25f, Pause = 2.8f, Weight = 2f, Locks = 0.5f, Push = 9f },
 					new MonsterAttack { Act = 1, Reach = MonsterReach.Spot, From = 0f, To = 2.5f, Ahead = 1.6f, Radius = 0.95f, Damage = 10f, Pause = 5f, Locks = 0.45f, Boss = true, Push = 2f },
 				},
-				Loot = L("Raw_GenericMeat", 2, "Scrap", 1),
+				Loot = L("Raw_GenericMeat 1-2", "SeaVine 1-3 50", "Sand 1-3 40", "Stone 1-3 40", "Scrap 1-2 35", "MetalOre 1-2 25", "CopperOre 1-1 22", "Clay 1-2 25", "Raw_Herring 1-1 20"),
 				Sounds = S("idle", "wildlife/scarab/idle|0.4|1.6", "notice", "wildlife/scarab/charge|0.7|1.4", "hurt", "wildlife/scarab/stabbed|0.8|1.3", "die", "wildlife/scarab/stabbed|1|0.8+wildlife/pufferfish/pf_die|0.4|1", "step", "wildlife/rat_footstep|0.2|1.6", "act0", "weapons/bow/bow_draw|1|0.7", "hit0", "exploring/utopia/harpoon_impact|1|0.9+wildlife/pufferfish/pf_explode|0.4|1.4", "act1", "weapons/bow/bow_draw|0.8|1", "hit1", "exploring/utopia/harpoon_impact|0.7|1.3"),
 			},
 			new MonsterKind
@@ -220,8 +263,45 @@ namespace DynamicIslands.Editor
 					new MonsterAttack { Act = 0, Reach = MonsterReach.Ball, From = 0f, To = 3.2f, Radius = 3.6f, Damage = 20f, Pause = 5f, Weight = 2f },
 					new MonsterAttack { Act = 1, Reach = MonsterReach.Ball, From = 0f, To = 1.7f, Radius = 1.7f, Damage = 8f, Pause = 2.4f },
 				},
-				Loot = L("ExplosiveGoo", 1, "VineGoo", 1),
+				Loot = L("VineGoo 1-2", "ExplosiveGoo 1-1 60", "SeaVine 1-2 40", "SilverAlgae 1-2 40", "Raw_Herring 1-2 30", "Plastic 1-3 30", "Raw_Pomfret 1-1 18", "Battery 1-1 6"),
 				Sounds = S("idle", "wildlife/pufferfish/pf_bubble|0.4|0.7", "notice", "exploring/temperence/selene/laser_sparks|0.4|0.8", "hurt", "wildlife/pufferfish/pf_stabbed|0.8|0.8", "die", "wildlife/pufferfish/pf_die|1|0.7", "act0", "wildlife/boss/boss_chargeup|0.5|1.6", "hit0", "exploring/obstacles/electricwater|1|1", "act1", "exploring/temperence/selene/laser_sparks|0.5|1", "hit1", "exploring/temperence/selene/laser_sparks|0.9|0.9"),
+			},
+			new MonsterKind
+			{
+				Name = "GiantOctopus", Label = "Giant octopus", Water = true, Hint = "spreads its arms and throws them round you, pulling you in; lets out a cloud of ink that stings as long as you swim in it",
+				Length = 2.0f, Height = 1.8f, High = 0.9f, Low = 1.0f, Radius = 0.6f, Health = 90f, Walk = 1.1f, Run = 2.7f, Turn = 110f, Sight = 13f, Leash = 22f,
+				Attacks = new[]
+				{
+					new MonsterAttack { Act = 0, Reach = MonsterReach.Spot, From = 0f, To = 2.6f, Ahead = 1.5f, Radius = 1.05f, Damage = 18f, Pause = 3.2f, Weight = 2f, Locks = 0.35f, Push = -4f },
+					new MonsterAttack { Act = 1, Reach = MonsterReach.Cloud, From = 0f, To = 5f, Ahead = 1.4f, Radius = 1.9f, Damage = 4f, Pause = 8f, Weight = 1.2f },
+					new MonsterAttack { Act = 2, Reach = MonsterReach.Ball, From = 0f, To = 2.2f, Radius = 2.1f, Damage = 9f, Pause = 6f, Weight = 1.5f, Push = 4f, Boss = true },
+				},
+				Loot = L("Raw_GenericMeat 2-4", "SeaVine 1-3 45", "ExplosiveGoo 1-1 40", "VineGoo 1-2 40", "Leather 1-1 25", "GiantClam 1-1 20", "Raw_Mackerel 1-1 20", "Glass 1-2 20", "Scrap 1-3 30", "SilverAlgae 1-1 18", "MetalOre 1-2 18"),
+				Sounds = S("idle", "wildlife/pufferfish/pf_bubble|0.4|0.5", "notice", "wildlife/pufferfish/pf_expand|0.8|0.5", "hurt", "wildlife/pufferfish/pf_stabbed|0.9|0.6", "die", "wildlife/pufferfish/pf_die|1|0.5", "act0", "wildlife/pufferfish/pf_bubble|1|0.6+wildlife/anglerfish/af_swim|0.7|0.7", "hit0", "wildlife/anglerfish/af_bite|0.7|0.6+wildlife/shark/shark_splash|0.4|0.8", "act1", "wildlife/pufferfish/pf_expand|0.9|0.7", "hit1", "wildlife/pufferfish/pf_cloud|1|0.7", "act2", "wildlife/anglerfish/af_swim|1|0.6", "hit2", "weapons/machete|0.6|0.5+wildlife/pufferfish/pf_bubble|0.9|0.9"),
+			},
+			new MonsterKind
+			{
+				Name = "Swordfish", Label = "Swordfish", Water = true, Hint = "the fastest thing in the sea: hangs still with a beating tail, then darts straight ahead - and slashes with its sword up close",
+				Length = 3.2f, Height = 0.8f, High = 0.62f, Low = 0.5f, Radius = 0.45f, Health = 55f, Walk = 2.0f, Run = 4.8f, Turn = 125f, Sight = 17f, Leash = 28f,
+				Attacks = new[]
+				{
+					new MonsterAttack { Act = 0, Reach = MonsterReach.Dash, From = 3.5f, To = 10f, Ahead = 1.5f, Radius = 0.6f, Damage = 23f, Pause = 4.5f, Weight = 2f, Locks = 0.35f, GoFrom = 1.0f, GoTo = 1.75f, GoSpeed = 14f, Push = 4f },
+					new MonsterAttack { Act = 1, Reach = MonsterReach.Spot, From = 0f, To = 2.7f, Ahead = 1.6f, Radius = 0.85f, Damage = 12f, Pause = 2.2f, Locks = 0.25f, Push = 2f },
+				},
+				Loot = L("Raw_GenericMeat 1-3", "Raw_Mackerel 1-2 50", "Raw_Herring 1-3 45", "Leather 1-1 30", "SeaVine 1-2 30", "Raw_Pomfret 1-2 25", "Arrow_Metal 1-3 18", "SilverAlgae 1-1 15"),
+				Sounds = S("idle", "wildlife/pufferfish/pf_bubble|0.3|1.1", "notice", "wildlife/anglerfish/af_swim|0.8|1.3", "hurt", "wildlife/shark/shark_stabbed|0.8|1.35", "die", "wildlife/shark/shark_stabbed|1|1.1", "act0", "wildlife/anglerfish/af_swim|1|1.5", "hit0", "wildlife/shark/shark_splash|0.7|1.3", "act1", "wildlife/anglerfish/af_swim|0.7|1.1", "hit1", "weapons/machete|0.9|1.1"),
+			},
+			new MonsterKind
+			{
+				Name = "SeaTurtle", Label = "Great sea turtle", Water = true, Hint = "slow and armoured: bites, and draws in its head to ram. Its shell takes half of every hit - go for the head",
+				Length = 2.1f, Height = 0.8f, High = 0.4f, Low = 0.32f, Radius = 0.8f, Health = 110f, Walk = 1.0f, Run = 2.4f, Turn = 80f, Sight = 11f, Leash = 22f,
+				Attacks = new[]
+				{
+					new MonsterAttack { Act = 0, Reach = MonsterReach.Spot, From = 0f, To = 2.3f, Ahead = 1.4f, Radius = 0.75f, Damage = 18f, Pause = 2.6f, Weight = 1.5f, Locks = 0.4f },
+					new MonsterAttack { Act = 1, Reach = MonsterReach.Dash, From = 2.5f, To = 6.5f, Ahead = 0.7f, Radius = 0.95f, Damage = 14f, Pause = 5f, Weight = 1.5f, Locks = 0.3f, GoFrom = 1.0f, GoTo = 2.0f, GoSpeed = 6.5f, Push = 8f },
+				},
+				Loot = L("Raw_GenericMeat 2-3", "SeaVine 1-4 65", "Leather 1-2 45", "GiantClam 1-1 25", "SilverAlgae 1-2 30", "Sand 1-3 30", "Stone 1-2 20", "Raw_Herring 1-1 20", "Scrap 1-2 20", "CopperOre 1-1 12"),
+				Sounds = S("idle", "wildlife/pufferfish/pf_bubble|0.35|0.4", "notice", "wildlife/pufferfish/pf_bubble|0.9|0.45", "hurt", "crafting/hook_impact_reef|0.5|0.8+wildlife/pufferfish/pf_stabbed|0.5|0.5", "die", "wildlife/anglerfish/af_die|0.9|0.6", "act0", "wildlife/pufferfish/pf_bubble|0.9|0.6", "hit0", "wildlife/anglerfish/af_bite|1|0.75", "act1", "wildlife/pufferfish/pf_expand|0.6|0.5", "hit1", "wildlife/shark/shark_splash|0.7|0.7"),
 			},
 		};
 
@@ -233,11 +313,35 @@ namespace DynamicIslands.Editor
 			return d;
 		}
 
-		static KeyValuePair<string, int>[] L(params object[] pairs)
+		/// <summary>Loot as "Item from-to chance", or "Item count" for what is always there.</summary>
+		static MonsterLoot[] L(params string[] what)
 		{
-			var l = new KeyValuePair<string, int>[pairs.Length / 2];
-			for (int i = 0; i < l.Length; i++) l[i] = new KeyValuePair<string, int>((string)pairs[2 * i], (int)pairs[2 * i + 1]);
-			return l;
+			return what.Select(w =>
+			{
+				string[] p = w.Split(' '), n = p[1].Split('-');
+				return new MonsterLoot { Item = p[0], From = int.Parse(n[0]), To = int.Parse(n[n.Length - 1]), Chance = p.Length > 2 ? int.Parse(p[2]) : 100 };
+			}).ToArray();
+		}
+
+		/// <summary>The most different things one body gives.</summary>
+		public const int MostLoot = 6;
+
+		/// <summary>
+		/// What one body gives: what is always there, then a throw for each of the rest, in any order. The same seed gives the same
+		/// loot, so every player finds the same on it.
+		/// </summary>
+		public static List<KeyValuePair<string, int>> RollLoot(MonsterKind kind, uint seed)
+		{
+			// (the numbers come one after the other: mixed well, or neighbours would give the same)
+			uint h = 2166136261; foreach (char c in kind.Name) h = (h ^ c) * 16777619; h ^= seed * 2654435761u;
+			Func<int, int> next = n => { h ^= h << 13; h ^= h >> 17; h ^= h << 5; return (int)((h >> 3) % (uint)n); };
+			if (h == 0) h = 1; next(2); next(2);
+			var got = new List<KeyValuePair<string, int>>(); var maybe = new List<MonsterLoot>();
+			foreach (MonsterLoot l in kind.Loot) if (l.Chance >= 100) got.Add(new KeyValuePair<string, int>(l.Item, l.From + next(l.To - l.From + 1))); else maybe.Insert(next(maybe.Count + 1), l);
+			foreach (MonsterLoot l in maybe) if (got.Count < MostLoot && next(100) < l.Chance) got.Add(new KeyValuePair<string, int>(l.Item, l.From + next(l.To - l.From + 1)));
+			// (what is only there now and then isn't always the last of it)
+			for (int i = got.Count - 1; i > 1; i--) { int j = 1 + next(i); KeyValuePair<string, int> s = got[i]; got[i] = got[j]; got[j] = s; }
+			return got;
 		}
 
 		static readonly Dictionary<string, MonsterKind> byName = new Dictionary<string, MonsterKind>(StringComparer.OrdinalIgnoreCase);
