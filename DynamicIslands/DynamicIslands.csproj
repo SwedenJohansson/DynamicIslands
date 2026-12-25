@@ -49,6 +49,7 @@
     <Compile Include="MonsterBrain.cs" />
     <Compile Include="MonsterFx.cs" />
     <Compile Include="DevTestsMonsters.cs" />
+    <Compile Include="DevTestsMonsters2.cs" />
     <Compile Include="DevTestsRecipeLeaves.cs" />
     <Compile Include="DevTestsFix35.cs" />
     <Compile Include="DevTestsGhosts.cs" />
