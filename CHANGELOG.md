@@ -65,7 +65,8 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   a metre over the jetty. The lanterns of the happy night, the star lamps of the one man band, the stage camera, the
   crane's slab, two big signs on The Final Square and some smaller pieces had nothing to hold them. They now have
   posts, cords, boards or brackets. The market stall roof on The Quiet Table leans the right way.
-- **Fixed: Floating pieces on older islands** (players): the steam pipes of Steamvent Harbour lie on the ground, bamboo
+- **Fixed: Floating pieces on older islands** (players): the rope beside the ship of Keel & Mast lies on her deck, the steam
+  pipes of Steamvent Harbour lie on the ground, bamboo
   no longer stands in the air on Primeval Park, Breakwater Customs, Camp Blackwater, Current Locks and Pendulum Isle,
   and a buried treasure on Thunderhead Array that lay in a cliff can be dug up. Big sharp rocks on desert islands
   (Cinderfall, Cooling Spire, Frontier Beacon, The Abyss, The Sleet Kilns) stand in the ground and not on their tip;
