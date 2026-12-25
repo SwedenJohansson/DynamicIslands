@@ -56,6 +56,7 @@ namespace DynamicIslands
 			else
 			{
 				MonsterBody lion = MonsterAt("TinLion");
+				MonsterCheck(lion != null, "TinLion: there");
 				if (lion != null)
 				{
 					Vector3 home = lion.Brain.Home; MonsterStand(me, lion, MonsterNear(lion, 9f, 0f)); for (float w = 0f; w < 10f && lion.Brain.Attacked.Sum() == 0; w += 0.2f) { KeepAlive(me); yield return new WaitForSeconds(0.2f); }
@@ -81,6 +82,7 @@ namespace DynamicIslands
 					MonsterCheck(MonsterFx.Landed == landed, "Peaceful: no hit on the player");
 				}
 				finally { GameModeValueManager.SelectCurrentGameMode(was); }
+				MonsterAway(me);
 			}
 			if (monsterWrong.Count == 0) Log("PASS: monster life " + part); else Fail("monster life " + part + ": " + string.Join("; ", monsterWrong.ToArray()));
 		}

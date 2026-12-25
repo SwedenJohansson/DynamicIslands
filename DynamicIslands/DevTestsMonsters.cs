@@ -164,7 +164,7 @@ namespace DynamicIslands
 			MonsterCheck(!b.GetComponentsInChildren<Renderer>(true).Any(r => r != b.Skin && r.enabled && !(r is ParticleSystemRenderer) && !r.transform.IsChildOf(b.Holder)), n + ": the animal that carries it isn't seen");
 			MonsterCheck(b.Skin.sharedMaterial != null && b.Skin.sharedMaterial.mainTexture != null, n + ": its colours are on");
 			MonsterCheck(b.HitBoxes >= 3, n + ": " + b.HitBoxes + " hit boxes");
-			if (!k.Water) { float low, high; b.Moves.Soles(out low, out high); if (low > -90f) MonsterCheck(low > -0.12f && high < 0.12f, n + ": its feet are on the ground (" + (low * 100f).ToString("F0") + " to " + (high * 100f).ToString("F0") + " cm)"); }
+			if (!k.Water) { float low, high; b.Moves.Soles(out low, out high); if (low > -90f) MonsterCheck(low > -0.1f && high < 0.1f, n + ": its feet are on the ground (" + (low * 100f).ToString("F0") + " to " + (high * 100f).ToString("F0") + " cm)"); }
 			if (pics) { yield return MonsterPicture(b, k.Wakes > 0f ? "asleep" : "idle"); yield return MonsterBeside(b); }
 
 			// it strolls (not a plant, not one asleep)
@@ -224,6 +224,18 @@ namespace DynamicIslands
 				if (!UnityEngine.AI.NavMesh.Raycast(b.transform.position, p, out h, new UnityEngine.AI.NavMeshQueryFilter { agentTypeID = g.agentTypeID, areaMask = g.areaMask }) && Helper.HasClearVision(b.Middle, p + Vector3.up * 0.9f, LayerMasks.MASK_Obstruction, far - 0.6f)) return p;
 			}
 			return MonsterNear(b, far, 0f);
+		}
+
+		/// <summary>The player to the dry place farthest from every monster: with two players the host stands here while the other one fights.</summary>
+		static void MonsterAway(Network_Player me)
+		{
+			if (monsterEntry == null || monsterEntry.Root == null) return; Vector3 mid = monsterEntry.Root.transform.position, best = Vector3.zero; float most = 0f;
+			for (int r = 0; r <= 84; r += 7) for (int a = 0; a < 360; a += 20)
+			{
+				Vector3 p = mid + Quaternion.AngleAxis(a, Vector3.up) * Vector3.forward * r; p.y = 40f; p.y = MonsterThing.Ground(p, 1f, 80f); if (p.y > 39f || p.y < 1.2f) continue;
+				float near = MonsterBody.All.Where(b => b != null && !b.Dead).Select(b => Mathf.Min(new Vector2(b.transform.position.x - p.x, b.transform.position.z - p.z).magnitude, new Vector2(b.Brain.Home.x - p.x, b.Brain.Home.z - p.z).magnitude)).DefaultIfEmpty(99f).Min(); if (near > most) { most = near; best = p; }
+			}
+			if (most > 0f) PlayerMove.To(me, best + Vector3.up * (me.transform.position.y - me.FeetPosition.y + 0.1f), ControllerType.Ground); KeepAlive(me); Log("  the host stands " + most.ToString("F0") + " m from the nearest monster");
 		}
 
 		static string MonsterSight(MonsterBody b, Network_Player me)
