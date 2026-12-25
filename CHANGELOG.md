@@ -61,7 +61,8 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   fall of 12 to 18 metres; a rope with much slack could stop you 15 metres short; and on a slow computer a fast ride
   could go through the ground at its end. Taking hold of a rope by its low end hung you in the ground, and letting go
   there left you under the island: you now hang on where there is room for you, and are put on the ground if there is
-  not. It works the same with the electric tool, up as well as down. You can still let go anywhere with jump.
+  not. A rope that runs low over a slope no longer sets you down halfway: your feet are kept over the ground. It works
+  the same with the electric tool, up as well as down. You can still let go anywhere with jump.
   The island files are not changed.
 - **Fixed: Small boulders glued to steep cliffs** (players): on some 40 islands, most of them on Star Fort, Shelter Atoll
   and Old Mine Islet, small scattered boulders hung half out in the air from a steep cliff. They are gone now; the island files are not changed.

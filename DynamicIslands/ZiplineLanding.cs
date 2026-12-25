@@ -22,6 +22,8 @@ namespace DynamicIslands.Editor
 	/// And how it begins: Raft hooks the player on at the rope's nearest point, whatever is there. By the lower end, or on a deck, that is with the
 	/// body in the ground: he hung in it, and jumping off left him under the island (The Green Room, 12-25, with the electric tool). So he is hooked
 	/// on at the nearest point where he fits (HookFar m at most), and whoever lets go with a floor between rope and feet is put on that floor.
+	/// On the way a rider whose feet would go into the ground pulls them up (Lift, Hang m at most): a rope 1.3-2 m over a slope set him down in the
+	/// middle of the ride (Cooling Spire, 33 m short).
 	/// Raft's own islands and the lines players build are left alone. Each player's own game does it for that player.
 	/// </summary>
 	public static class ZiplineLanding
@@ -38,6 +40,8 @@ namespace DynamicIslands.Editor
 		static Vector3 swingFrom, swingTo;
 		static float swing;
 		static bool fits;
+		static float lift;
+		static Vector3 before;
 
 		/// <summary>How the last ride ended ("feet", "end", or "" for Raft's own way) - tests.</summary>
 		public static string LastWay = "";
@@ -60,6 +64,8 @@ namespace DynamicIslands.Editor
 				riding = path;
 				LastWay = "";
 				for (int e = 0; e < 2; e++) { left[e] = coming[e] = false; last[e] = float.MaxValue; }
+				lift = 0f;
+				before = p.transform.position;
 			}
 			if (swingEnd != null || line.GetComponentInParent<IslandInfoTag>() == null) return;
 			Vector3 at = p.transform.position;
@@ -86,6 +92,25 @@ namespace DynamicIslands.Editor
 				if (d < TouchNear && coming[e] && Mathf.Abs(at.y - end.position.y) < FloorOff + 1f && Touches(p, line, at, end.position.y, out floor)) { Off(zp, p, end, floor, "feet"); return; }
 				if (home && ((d < EndNear && coming[e]) || (turned && d < StopNear)) && ByEnd(p, line, end.position, at, out floor)) { Off(zp, p, end, floor, "end"); return; }
 			}
+			Lift(p, line, at);
+		}
+
+		/// <summary>The feet kept over the ground and whatever stands level under the rope: the rider is raised, Raft's rope position stays.</summary>
+		static void Lift(Network_Player p, MeshPath_Zipline line, Vector3 at)
+		{
+			Vector3 on = new Vector3(at.x - before.x, 0f, at.z - before.z);
+			before = at;
+			on = on.sqrMagnitude > 0.000001f && on.sqrMagnitude < 25f ? on.normalized : Vector3.zero;
+			float want = 0f;
+			int mask = ~(1 << LayerMask.NameToLayer("LocalPlayer"));
+			for (float ahead = 0f; ahead < 1.6f; ahead += 0.5f)
+			{
+				int n = Physics.RaycastNonAlloc(at + on * ahead + Vector3.up * (Hang + 0.1f), Vector3.down, hits, Hang + 0.1f + FeetUnder, mask, QueryTriggerInteraction.Ignore);
+				for (int i = 0; i < n; i++) if (hits[i].collider != null && hits[i].normal.y > 0.5f && !NotSolid(hits[i].collider, p, line)) want = Mathf.Max(want, hits[i].point.y + 0.06f - (at.y - FeetUnder));
+				if (on == Vector3.zero) break;
+			}
+			lift = Mathf.MoveTowards(lift, Mathf.Min(want, Hang), (want > lift ? 7f : 2f) * Time.deltaTime);
+			if (lift > 0.001f) p.transform.position = at + Vector3.up * lift;
 		}
 
 		/// <summary>Raft is about to bounce the rider off something: true when that was the end's own deck, and they stand on it now.</summary>
@@ -218,14 +243,14 @@ namespace DynamicIslands.Editor
 			int mask = ~(1 << LayerMask.NameToLayer("LocalPlayer"));
 			int n = Physics.RaycastNonAlloc(rope + Vector3.up * 0.4f, Vector3.down, hits, 0.4f + Hang + FeetUnder, mask, QueryTriggerInteraction.Ignore);
 			for (int i = 0; i < n; i++) if (hits[i].collider != null && !NotSolid(hits[i].collider, p, line)) return false;
-			return Free(p, line, rope, 0.28f);
+			return Free(p, line, rope, 0.28f, 0.55f);
 		}
 
-		static bool Free(Network_Player p, MeshPath_Zipline line, Vector3 rope, float r)
+		static bool Free(Network_Player p, MeshPath_Zipline line, Vector3 rope, float r, float under)
 		{
 			int mask = ~(1 << LayerMask.NameToLayer("LocalPlayer"));
 			Vector3 at = rope + Vector3.down * Hang;
-			int n = Physics.OverlapCapsuleNonAlloc(at + Vector3.down * 0.55f, at + Vector3.up * 0.55f, r, near, mask, QueryTriggerInteraction.Ignore);
+			int n = Physics.OverlapCapsuleNonAlloc(at + Vector3.down * under, at + Vector3.up * 0.55f, r, near, mask, QueryTriggerInteraction.Ignore);
 			for (int i = 0; i < n; i++) if (near[i] != null && !NotSolid(near[i], p, line)) return false;
 			return true;
 		}
@@ -239,7 +264,7 @@ namespace DynamicIslands.Editor
 			for (int i = from; i + way >= 0 && i + way < rope.Count && gone < Clear; i += way)
 			{
 				float len = Vector3.Distance(rope[i], rope[i + way]);
-				for (float s = 0.3f; s < len && gone + s < Clear; s += 0.3f) if (!Free(p, line, Vector3.Lerp(rope[i], rope[i + way], s / len), 0.2f)) return false;
+				for (float s = 0.3f; s < len && gone + s < Clear; s += 0.3f) if (!Free(p, line, Vector3.Lerp(rope[i], rope[i + way], s / len), 0.2f, -0.1f)) return false;
 				gone += len;
 			}
 			return true;
