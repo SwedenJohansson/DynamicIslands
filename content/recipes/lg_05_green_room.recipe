@@ -24,6 +24,10 @@ brush flatten at -53 2 r=17 s=20 frames=600 h=-2.6
 brush flatten from -42 -7 to -38 -7 r=3 s=20 frames=300 h=-1.2
 brush flatten at -35.5 -7 r=3 s=20 frames=300 h=-0.3
 brush smooth from -42 -7 to -32 -7 r=4 s=4 frames=40
+# (12-25: a beach behind the painted ship too: the banks were 45-58 deg, out of the water only by the jetty, 30 m off)
+brush flatten from -66 2 to -70 2 r=3 s=20 frames=300 h=-1.2
+brush flatten at -72.5 2 r=3 s=20 frames=300 h=-0.3
+brush smooth from -66 2 to -76 2 r=4 s=4 frames=40
 # --- the landing, the front of house, the rim and the seats' slope ------------------------------------------------------------
 brush flatten from 0 -84 to 0 -72 r=6 s=20 frames=400 h=1.7
 brush flatten at 0 -70 r=6 s=20 frames=300 h=2.2
@@ -1644,6 +1648,14 @@ call lg_box x=-62 y=8.4 z=5.25 w=2.08 h=0.08 d=0.08 al=mast
 call lg_box x=-62 y=8.9 z=5.25 w=2.08 h=0.08 d=0.08 al=mast
 call lg_box x=-63 y=8.41 z=5.25 w=0.1 h=1.06 d=0.1 al=mast
 call lg_box x=-61 y=8.41 z=5.25 w=0.1 h=1.06 d=0.1 al=mast
+call lg_box x=-62.775 y=8.4 z=3.25 w=0.53 h=0.08 d=0.08 al=mast
+call lg_box x=-62.775 y=8.9 z=3.25 w=0.53 h=0.08 d=0.08 al=mast
+call lg_box x=-63 y=8.41 z=3.25 w=0.1 h=1.06 d=0.1 al=mast
+call lg_box x=-62.55 y=8.41 z=3.25 w=0.1 h=1.06 d=0.1 al=mast
+call lg_box x=-61.225 y=8.4 z=3.25 w=0.53 h=0.08 d=0.08 al=mast
+call lg_box x=-61.225 y=8.9 z=3.25 w=0.53 h=0.08 d=0.08 al=mast
+call lg_box x=-61.45 y=8.41 z=3.25 w=0.1 h=1.06 d=0.1 al=mast
+call lg_box x=-61 y=8.41 z=3.25 w=0.1 h=1.06 d=0.1 al=mast
 place LandmarkLadder_6m - at -62 3.1 y=1.12 yaw=0
 call lg_box x=-62 y=6.425 z=-2.5 w=0.12 h=10.75 d=0.2 al=mast
 call lg_box x=-62 y=7.5 z=-0.35 w=0.04 h=7 d=3.9 al=sail
@@ -1907,9 +1919,11 @@ call lg_box x=50.301 y=9.5 z=0.55 w=0.84 h=2.2 d=0.14 al=cup yaw=300
 call lg_box x=50.85 y=9.5 z=1.099 w=0.84 h=2.2 d=0.14 al=cup yaw=330
 call lg_box x=51.6 y=8.95 z=-0.2 w=2 h=1.1 d=2 al=cupin
 call lg_disc x=51.6 y=9.57 z=-0.2 d=2.85 t=0.1 al=coffee tilt=0 yaw=0
-call lg_box x=52.35 y=9.85 z=-0.65 w=0.5 h=0.5 d=0.5 al=sugar
-call lg_box x=49.375 y=8.8 z=1.375 w=0.95 h=0.8 d=0.95 al=sugar
-call lg_box x=49.575 y=9.15 z=0.325 w=0.95 h=1.5 d=0.95 al=sugar
+call lg_box x=52.35 y=9.85 z=-0.65 w=0.7 h=0.5 d=0.7 al=sugar
+call lg_box x=47.175 y=8.6 z=1.3 w=0.85 h=0.4 d=1.1 al=sugar
+call lg_box x=48.025 y=8.8 z=1.3 w=0.85 h=0.8 d=1.1 al=sugar
+call lg_box x=48.875 y=9 z=1.3 w=0.85 h=1.2 d=1.1 al=sugar
+call lg_box x=49.725 y=9.2 z=1.3 w=0.85 h=1.6 d=1.1 al=sugar
 place Loot_ChestSmall cupchest at 51.1 0.1 y=9.62 yaw=130
 place Story_Light lm_break at 46 -19.5 ground yaw=0
 place Story_Light lm_break at 50 -19.5 ground yaw=0

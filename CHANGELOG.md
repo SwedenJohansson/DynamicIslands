@@ -23,7 +23,8 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   only, and some faced the wrong way or had something hanging in front of them. The crow's nest on The Green Room
   (a main quest step), all eight floors and the roof of the glass towers on The Tin Moon Fair and The Final Square,
   and the pool ladder on The Whale Road can be climbed now. The stair handrail in Supper for Eight no longer blocks
-  the way upstairs, and the sugar lumps up to the giant cup on The Green Room are wide enough to stand on.
+  the way upstairs, and the sugar lumps up to the giant cup on The Green Room make an easy stair. Its lake has a
+  beach behind the painted ship too: most of its banks were too steep to climb out of the water.
 - **Fixed: Things that hung in the air in The Long Game** (players): the cook's landing crate on Supper for Eight stood
   a metre over the jetty. The lanterns of the happy night, the star lamps of the one man band, the stage camera, the
   crane's slab, two big signs on The Final Square and some smaller pieces had nothing to hold them. They now have

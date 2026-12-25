@@ -3336,6 +3336,10 @@ namespace DynamicIslands
 					// and the climb down ran into the roof under the body - Spirecrest's coop ladder, PQ11 sc3 11-26. A player lets go
 					// and steps off the edge past the ladder's front into the water below: dropT, once, when the next spot is the sea)
 					float dropT = 0f; bool dropped = false;
+					// (down a ladder at an open edge whose foot is right under it: the walker stepped off, turned back looking level, and Raft
+					// carried it up onto the edge again, over and over - The Green Room's crow's nest, 12-25. A player steps out past the
+					// front, turns round to the ladder and looks down it: downTry, the last try, so no walk that passes is changed)
+					bool downTry = false, downIn = false;
 					bool toSea = !up && i + 1 < way.Count && g.Kind[way[i + 1]] != 0 && g.Kind[way[i + 1]] != 3;
 					for (int n = 0; n < 6000; n++)
 					{
@@ -3369,6 +3373,11 @@ namespace DynamicIslands
 							if (!atFront && ds.magnitude < bestH - 0.1f) { bestH = ds.magnitude; since = 0f; }
 							if (!atFront && ds.sqrMagnitude > 0.04f) d = ds; else { atFront = true; d = -lfront; }
 						}
+						if (downTry && !climbing)
+						{
+							if (!downIn && (Vector3.Dot(p - lc, lfront) > 0.5f || p.y < ladTop - 0.1f)) downIn = true;
+							d = downIn ? -lfront : lfront;
+						}
 						// (a player turns to face the ladder; the walker stood on the ladder's spot facing along the wall and Raft never
 						// took hold - tower ladders at Array Root/Caisson Yard/Brinelab PQ11 10-27: sweep four headings into it)
 						if (climbing) sweepT = 0f;
@@ -3381,6 +3390,7 @@ namespace DynamicIslands
 						mmJump = wet;
 						float lpitch = climbing ? (up ? -60f : 60f) : wet ? -35f : 0f;
 						if (!up && !climbing && inWaterNow(pl)) lpitch = Mathf.Clamp(Mathf.Atan2(p.y - (ladTop - 0.5f), Mathf.Max(d.magnitude, 0.3f)) * Mathf.Rad2Deg, 0f, 80f);
+						if (downTry && downIn) lpitch = 60f;
 						Look(pl, d.sqrMagnitude > 0.01f ? Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg : pl.transform.eulerAngles.y, lpitch);
 						// (the walk turned back for a climber that made no headway; off the ladder again it kept walking backwards, away from
 						// the ladder - 5.5 m out from the coop ladder at Spirecrest, 5 m across Brinelab's lobby, PQ11 scp/s6u 11-26)
@@ -3405,6 +3415,7 @@ namespace DynamicIslands
 							// (a player who can't take hold from one side tries the other: the dp_tower ladders took hold only from their back,
 							// the walker came from the front, walked through them and on 11 m - PQ11 10-28)
 							if (held <= 0f && !climbing && hasF && !otherSide) { otherSide = true; lfront = -lfront; atFront = false; sweeps = 0; since = 0f; bestH = float.MaxValue; continue; }
+							if (!up && hasF && !downTry) { downTry = true; downIn = false; since = 0f; walkSign = 1f; sweepT = dropT = 0f; continue; }
 							mmWalk = 0f;
 							result("stuck at the ladder at " + (p - e.Position).ToString("F1") + " going " + (up ? "up" : "down") + " to h=" + (nextY - e.Position.y).ToString("F1") +
 								(held > 0f ? " (Raft held the ladder " + held.ToString("F1") + " s)" : " (Raft never took hold of it)") + " (in the way: " + ReachBlocker(pl, up ? Vector3.up : Vector3.down) + ")");
