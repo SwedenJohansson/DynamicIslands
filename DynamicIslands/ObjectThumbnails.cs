@@ -47,8 +47,12 @@ namespace DynamicIslands.Editor
 		public static void Forget(string name)
 		{
 			Texture2D rt;
-			if (done.TryGetValue(name, out rt) && rt != null) Destroy(rt);
+			bool had = done.TryGetValue(name, out rt) && rt != null;
 			done.Remove(name);
+			if (!had) return;
+			// (a tile on screen that shows the old picture gets the new one: it would stay empty)
+			foreach (RawImage shown in Resources.FindObjectsOfTypeAll<RawImage>()) if (shown.texture == rt) Request(name, shown);
+			Destroy(rt);
 		}
 
 		public static bool Has(string name)

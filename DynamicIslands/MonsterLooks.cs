@@ -93,7 +93,10 @@ namespace DynamicIslands.Editor
 		{
 			byte[] b = RaftIslands.ModFile(Folder + "/" + file);
 			if (b == null || b.Length == 0) { Debug.LogError("[CUSTOM ISLANDS] Missing in the mod: " + Folder + "/" + file); return null; }
-			var t = new Texture2D(2, 2, format, true, linear) { name = "CI_" + Path.GetFileNameWithoutExtension(file) };
+			// (4 x 4 to start with: Unity makes no packed picture smaller than one block, and a packed one stays packed when the file is read in)
+			Texture2D t;
+			try { t = new Texture2D(4, 4, format, true, linear); } catch (UnityException) { t = new Texture2D(4, 4, TextureFormat.RGB24, true, linear); }
+			t.name = "CI_" + Path.GetFileNameWithoutExtension(file);
 			// (the shine picture stays readable: it is taken apart)
 			t.LoadImage(b, !file.EndsWith("_m.jpg"));
 			t.anisoLevel = 4; t.filterMode = FilterMode.Trilinear;
