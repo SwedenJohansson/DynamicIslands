@@ -59,6 +59,16 @@ namespace DynamicIslands
 			yield return PlayPicture("mon_" + monsterTag + b.Kind.Name + "_" + what, from, look, b.Kind.Water ? 14f : 0f);
 		}
 
+		/// <summary>A picture with one of Raft's characters (1.8 m tall) standing beside it: how big it is.</summary>
+		static IEnumerator MonsterBeside(MonsterBody b)
+		{
+			GameObject man = null; try { man = Survivors.Model(Behaviours.Characters().First(c => c != null && c.modelPrefab != null), "CIBeside"); } catch (Exception e) { Log("  no figure to stand beside it: " + e.Message); }
+			if (man == null) yield break;
+			float wide = Mathf.Max(b.Kind.Length, b.Kind.Height) * b.Scale; Vector3 side = b.Holder.right, at = b.transform.position + side * (wide * 0.62f + 0.55f); at.y = b.Kind.Water ? b.transform.position.y - 0.2f : b.OnGround(at).y;
+			man.transform.position = at; Vector3 look = (b.transform.position + at) * 0.5f + Vector3.up * 0.85f, from = look + (b.Holder.forward * 1.0f + side * 0.25f).normalized * (wide + 2.6f) + Vector3.up * 0.7f; if (!b.Kind.Water) from.y = Mathf.Max(from.y, b.OnGround(from).y + 0.5f);
+			man.transform.rotation = Quaternion.LookRotation(Vector3.ProjectOnPlane(from - at, Vector3.up)); yield return new WaitForSeconds(0.3f); yield return PlayPicture("mon_" + monsterTag + b.Kind.Name + "_beside", from, look, b.Kind.Water ? 14f : 0f); UnityEngine.Object.Destroy(man);
+		}
+
 		static string monsterTag = "";
 		static readonly List<string> monsterWrong = new List<string>();
 		static void MonsterCheck(bool good, string what) { if (!good) monsterWrong.Add(what); Log((good ? "  ok: " : "  WRONG: ") + what); }
@@ -98,7 +108,7 @@ namespace DynamicIslands
 			MonsterCheck(!b.GetComponentsInChildren<Renderer>(true).Any(r => r != b.Skin && r.enabled && !(r is ParticleSystemRenderer) && !r.transform.IsChildOf(b.Holder)), n + ": the animal that carries it isn't seen");
 			MonsterCheck(b.HitBoxes >= 3, n + ": " + b.HitBoxes + " hit boxes");
 			if (!k.Water) { float off = b.transform.position.y - b.OnGround(b.transform.position).y; MonsterCheck(Mathf.Abs(off) < 0.35f, n + ": stands " + off.ToString("F2") + " m over the ground"); }
-			if (pics) yield return MonsterPicture(b, k.Wakes > 0f ? "asleep" : "idle");
+			if (pics) { yield return MonsterPicture(b, k.Wakes > 0f ? "asleep" : "idle"); yield return MonsterBeside(b); }
 
 			// it strolls (not a plant, not one asleep)
 			if (!k.Rooted && k.Wakes <= 0f)
