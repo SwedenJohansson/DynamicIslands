@@ -32,6 +32,8 @@ namespace DynamicIslands.Editor
 		public float Slow { get { return 1f / Mathf.Sqrt(Mathf.Clamp(Scale, 0.8f, 2.2f)); } }
 		public float Scale { get { return Ai != null ? Mathf.Max(0.05f, Ai.scaledSize) : 1f; } }
 		public bool Dead { get { return deadAt >= 0f; } }
+		/// <summary>Tests: its hits on this machine's player.</summary>
+		public int Landed;
 		public Transform Holder { get; private set; }
 		public int HitBoxes { get { return boxes.Count; } }
 		/// <summary>The monster's middle, for effects and for aiming at it.</summary>

@@ -41,7 +41,7 @@ namespace DynamicIslands.Editor
 		static void Strike(MonsterBody b, MonsterAttack a, Vector3 from, float share = 1f)
 		{
 			Network_Player me = Me; if (!CanBeHit(me, b.Kind.Water)) return;
-			float damage = DamageOf(b, a) * share; Landed++; LastDamage = damage; LastFrom = b.Kind.Name + "/" + a.Act; if (damage <= 0f) return;
+			float damage = DamageOf(b, a) * share; Landed++; b.Landed++; LastDamage = damage; LastFrom = b.Kind.Name + "/" + a.Act; if (damage <= 0f) return;
 			Network_Host host = ComponentManager<Network_Host>.Value; Vector3 at = me.FeetPosition + Vector3.up, away = at - from; away.y = 0f; away = away.sqrMagnitude > 0.01f ? away.normalized : b.transform.forward;
 			if (host != null) host.DamageEntity(me.Stats, null, damage, at, -away, EntityType.Enemy);
 			float push = Mathf.Lerp(1f, b.Scale, 0.4f);

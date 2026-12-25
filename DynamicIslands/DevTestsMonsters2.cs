@@ -147,9 +147,9 @@ namespace DynamicIslands
 				Stat_Health h = b.Ai.networkEntity.stat_health;
 				if (!kill)
 				{
-					int acts = 0, last = -1, landed = MonsterFx.Landed; if (k.Shy) LookAt(me, me.transform.position * 2f - b.transform.position); float t = 0f;
-					for (; t < 14f && b != null && !(acts > 0 && MonsterFx.Landed > landed); t += Time.deltaTime) { yield return null; if (b == null) break; if (b.Act >= 0 && b.Act != last) acts++; last = b.Act; if (MonsterFx.Landed == landed) KeepAlive(me); if (k.Shy) LookAt(me, me.transform.position * 2f - b.transform.position); }
-					MonsterCheck(acts > 0, k.Name + ": attacks seen here " + acts + " in " + t.ToString("F1") + " s, hits on this player " + (MonsterFx.Landed - landed) + (b == null ? ", gone" : (b.Frozen ? ", frozen" : "") + ", " + (me.FeetPosition - b.transform.position).magnitude.ToString("F1") + " m away")); MonsterCheck(MonsterFx.Landed > landed, k.Name + ": hits this player who stands still"); KeepAlive(me); if (b == null) continue;
+					int acts = 0, last = -1, landed = b.Landed; if (k.Shy) LookAt(me, me.transform.position * 2f - b.transform.position); float t = 0f;
+					for (; t < 14f && b != null && !(acts > 0 && b.Landed > landed); t += Time.deltaTime) { yield return null; if (b == null) break; if (b.Act >= 0 && b.Act != last) acts++; last = b.Act; if (b.Landed == landed) KeepAlive(me); if (k.Shy) LookAt(me, me.transform.position * 2f - b.transform.position); }
+					MonsterCheck(acts > 0, k.Name + ": attacks seen here " + acts + " in " + t.ToString("F1") + " s, hits on this player " + (b.Landed - landed) + (b == null ? ", gone" : (b.Frozen ? ", frozen" : "") + ", " + (me.FeetPosition - b.transform.position).magnitude.ToString("F1") + " m away")); MonsterCheck(b.Landed > landed, k.Name + ": hits this player who stands still"); KeepAlive(me); if (b == null) continue;
 					float was = h.Value; host.DamageEntity(b.Ai.networkEntity, b.transform, 10f, b.Middle, Vector3.up, EntityType.Player); for (float w = 0f; w < 2f && h.Value >= was; w += 0.1f) yield return new WaitForSeconds(0.1f);
 					MonsterCheck(h.Value < was, k.Name + ": this player's hit took " + (was - h.Value).ToString("F1") + ", now " + h.Value.ToString("F0") + "/" + h.Max.ToString("F0"));
 				}
