@@ -63,6 +63,39 @@ namespace DynamicIslands
 			return with.Count == 0 ? "nothing found" : string.Join(", ", with.Take(4).ToArray());
 		}
 
+		/// <summary> A tool in the other player's hand, from their front right, as this game draws it: recipes/hand_(host|client)_(name).jpg </summary>
+		static IEnumerator UmHandPicture(Network_Player other, GameObject model, string name)
+		{
+			yield return new WaitForSeconds(0.9f);
+			yield return new WaitForEndOfFrame();
+			Camera cam = Camera.main;
+			if (cam == null || other == null || model == null || !model.activeInHierarchy) { Log("  no picture of " + name); yield break; }
+			float t0 = Time.realtimeSinceStartup;
+			List<Renderer> rs = model.GetComponentsInChildren<Renderer>().Where(r => r.enabled && !(r is ParticleSystemRenderer)).ToList();
+			Bounds b = rs.Count > 0 ? rs[0].bounds : new Bounds(other.transform.position, Vector3.one);
+			foreach (Renderer r in rs) b.Encapsulate(r.bounds);
+			Transform o = other.transform;
+			// (a little towards the body, far enough for the whole tool)
+			Vector3 at = Vector3.Lerp(b.center, o.position + Vector3.up * 0.4f, 0.3f);
+			float far = Mathf.Clamp(b.extents.magnitude * 1.6f + 0.7f, 1.2f, 3f);
+			int mask = cam.cullingMask;
+			Vector3 lp = cam.transform.localPosition; Quaternion lr = cam.transform.localRotation;
+			byte[] pic;
+			try
+			{
+				// (without this player's own arms)
+				foreach (Renderer r in cam.GetComponentsInChildren<Renderer>(true)) if (r.gameObject.layer != 0) cam.cullingMask &= ~(1 << r.gameObject.layer);
+				cam.transform.position = at + (o.forward + o.right * 0.7f + Vector3.up * 0.25f).normalized * far;
+				cam.transform.LookAt(at);
+				Texture2D tex = RenderCam(cam, 800, 800);
+				pic = tex.EncodeToJPG(88);
+				UnityEngine.Object.Destroy(tex);
+			}
+			finally { cam.cullingMask = mask; cam.transform.localPosition = lp; cam.transform.localRotation = lr; }
+			System.IO.File.WriteAllBytes(System.IO.Path.Combine(RecipeFolder, "hand_" + UtRole + "_" + name + ".jpg"), pic);
+			Log("  picture of " + name + " in " + ((Time.realtimeSinceStartup - t0) * 1000f).ToString("F0") + " ms");
+		}
+
 		/// <summary> The other player takes every hand tool in hand (CIUMp tools): each is seen here, with its own 3D parts </summary>
 		static IEnumerator UmWatch(Network_Player player, List<ExtraUpgrades.Upgrade> gear, string who, bool[] res)
 		{
@@ -79,12 +112,8 @@ namespace DynamicIslands
 					if (model == null || !model.activeInHierarchy) continue;
 					seen.Add(u.Display); last = Time.realtimeSinceStartup;
 					if (UpPartCount(model) == 0) bare.Add(u.Display);
-					// (a picture of it in the other player's hand, from their front right, as this game draws them)
-					yield return new WaitForSeconds(0.7f);
-					Transform o = other.transform;
-					Vector3 chest = o.position + Vector3.up * 0.35f;
-					yield return PlayPicture("hand_" + UtRole + "_" + u.Name + ".png", chest + (o.forward * 1.5f + o.right * 0.9f + Vector3.up * 0.25f), chest);
-					last = Time.realtimeSinceStartup;
+					// (next to this loop: a picture must not make it miss the next tool)
+					player.StartCoroutine(UmHandPicture(other, model, u.Name));
 				}
 				yield return new WaitForSeconds(0.1f);
 			}
