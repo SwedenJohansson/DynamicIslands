@@ -13,9 +13,9 @@ namespace DynamicIslands.Editor
 				.K("s2", 0.6f, -24f, 0f, 0f).K("s2", 0.9f, -26f, 0f, 0f).K("s2", 1.05f, 3f, 0f, 0f).K("s2", 1.3f, 2f, 0f, 0f).K("s1", 0.6f, -26f, 0f, 0f).K("s1", 0.9f, -30f, 0f, 0f).K("s1", 1.05f, 2f, 0f, 0f).K("s1", 1.3f, 2f, 0f, 0f).K("s0", 0.6f, -10f, 0f, 0f).K("s0", 0.9f, -12f, 0f, 0f).K("s0", 1.05f, 0f, 0f, 0f)
 				.K("head", 0.6f, 44f, 0f, 0f).K("head", 0.9f, 52f, 0f, 0f).K("head", 1.05f, -4f, 0f, 0f).K("jaw?", 0.6f, 0f, 22f, 0f).K("jaw?", 0.95f, 0f, 34f, 0f).K("jaw?", 1.08f, 0f, -14f, 0f).K("jaw?", 1.35f, 0f, -12f, 0f)
 				.K("*", 0.85f, 0f, 0f, 0f, 0f, 0f, -0.24f).K("*", 1.05f, 0f, 0f, 0f, 0f, 0.02f, 0.40f).K("*", 1.3f, 0f, 0f, 0f, 0f, 0f, 0.34f), 1.05f),
-			new MonsterAct("snap", new MonsterClip(1.0f)
-				.K("s1", 0.35f, -8f, 0f, 0f).K("s1", 0.5f, 3f, 0f, 0f).K("head", 0.35f, -8f, 0f, 0f).K("head", 0.52f, 8f, 0f, 0f).K("jaw?", 0.3f, 0f, 32f, 0f).K("jaw?", 0.42f, 0f, 34f, 0f).K("jaw?", 0.53f, 0f, -14f, 0f).K("jaw?", 0.7f, 0f, -12f, 0f)
-				.K("*", 0.38f, 0f, 0f, 0f, 0f, 0f, -0.10f).K("*", 0.52f, 0f, 0f, 0f, 0f, 0f, 0.22f), 0.52f)
+			new MonsterAct("snap", new MonsterClip(1.25f)
+				.K("s1", 0.49f, -8f, 0f, 0f).K("s1", 0.72f, 3f, 0f, 0f).K("head", 0.49f, -8f, 0f, 0f).K("head", 0.74f, 8f, 0f, 0f).K("jaw?", 0.42f, 0f, 32f, 0f).K("jaw?", 0.64f, 0f, 34f, 0f).K("jaw?", 0.75f, 0f, -14f, 0f).K("jaw?", 0.92f, 0f, -12f, 0f)
+				.K("*", 0.53f, 0f, 0f, 0f, 0f, 0f, -0.10f).K("*", 0.74f, 0f, 0f, 0f, 0f, 0f, 0.22f), 0.74f)
 		},
 		new MonsterClip(0.45f).K("s1", 0.1f, -12f, 16f, 0f).K("s2", 0.1f, 0f, -14f, 0f).K("head", 0.1f, -10f, 20f, 0f),
 		new MonsterClip(1.8f, true).K("s2", 0.4f, -26f, 10f, 0f).K("s1", 0.4f, -30f, 20f, 0f).K("s2", 0.95f, 2f, 18f, 0f).K("s1", 0.95f, 4f, 30f, 0f).K("s0", 1.0f, 0f, 30f, 0f).K("head", 0.5f, 30f, 0f, 0f).K("head", 1.05f, 6f, 26f, 0f).K("jaw?", 0.4f, 0f, 30f, 0f).K("jaw?", 1.4f, 0f, 14f, 0f).K("*", 0.95f, 0f, 0f, 0f, 0f, -0.16f, 0f).K("*", 1.8f, 0f, 0f, 0f, 0f, -0.17f, 0f))

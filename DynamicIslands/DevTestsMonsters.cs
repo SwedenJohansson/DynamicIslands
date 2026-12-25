@@ -80,7 +80,15 @@ namespace DynamicIslands
 
 		static IEnumerator MonsterPicture(MonsterBody b, string what, float angle = 35f, float far = 2.3f, float up = 0.55f)
 		{
-			float size = Mathf.Max(b.Kind.Length, b.Kind.Height) * b.Scale; Vector3 look = b.Kind.Water ? b.transform.position + Vector3.up * (b.Kind.High - b.Kind.Low) * 0.5f * b.Scale : b.transform.position + Vector3.up * b.Kind.Height * 0.45f * b.Scale, from = look + Quaternion.AngleAxis(angle, Vector3.up) * b.Holder.forward * size * far * 0.75f + Vector3.up * size * up; if (!MonsterWet(b)) from.y = Mathf.Max(from.y, b.OnGround(from).y + 0.4f);
+			float size = Mathf.Max(b.Kind.Length, b.Kind.Height) * b.Scale; Vector3 look = b.Kind.Water ? b.transform.position + Vector3.up * (b.Kind.High - b.Kind.Low) * 0.5f * b.Scale : b.transform.position + Vector3.up * b.Kind.Height * 0.45f * b.Scale, from = look; int least = int.MaxValue;
+			// (from the side with the fewest plants in the way)
+			Renderer[] things = monsterEntry != null && monsterEntry.Root != null ? monsterEntry.Root.GetComponentsInChildren<Renderer>().Where(r => r.bounds.size.magnitude < 14f && (r.bounds.center - look).magnitude < size * far + 8f && !r.transform.IsChildOf(b.transform)).ToArray() : new Renderer[0];
+			foreach (float a in new[] { angle, -angle, angle + 25f, -angle - 25f, angle * 0.4f, -angle * 0.4f, 180f - angle, angle - 180f })
+			{
+				Vector3 p = look + Quaternion.AngleAxis(a, Vector3.up) * b.Holder.forward * size * far * 0.75f + Vector3.up * size * up; var ray = new Ray(p, look - p); float way = (look - p).magnitude; int n = things.Count(r => { float at; return r.bounds.Contains(p) || (r.bounds.IntersectRay(ray, out at) && at < way * 0.85f); });
+				if (n < least) { least = n; from = p; } if (n == 0) break;
+			}
+			if (!MonsterWet(b)) from.y = Mathf.Max(from.y, b.OnGround(from).y + 0.4f);
 			// (time nearly stands still meanwhile: the picture shows the moment it was asked for)
 			Time.timeScale = 0.01f; yield return PlayPicture("mon_" + monsterTag + b.Kind.Name + "_" + what, from, look, MonsterWet(b) ? 14f : 0f); Time.timeScale = 1f;
 		}
