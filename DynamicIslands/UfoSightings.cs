@@ -195,17 +195,8 @@ namespace DynamicIslands.Editor
 		Vector3 startCenter;
 		Transform spinner, halo;
 		Light glowLight;
-		Material haloMat, lightMat, rimMat;
+		Material haloMat, lightMat;
 		readonly List<Renderer> rimLights = new List<Renderer>();
-
-		static Material Lit(Color c, float metallic, float smooth)
-		{
-			Shader s = Shader.Find("Standard") ?? Shader.Find("Legacy Shaders/Diffuse");
-			var m = new Material(s) { color = c };
-			if (m.HasProperty("_Metallic")) m.SetFloat("_Metallic", metallic);
-			if (m.HasProperty("_Glossiness")) m.SetFloat("_Glossiness", smooth);
-			return m;
-		}
 
 		static Material Unlit(Color c)
 		{
@@ -268,26 +259,24 @@ namespace DynamicIslands.Editor
 			float R = Diameter / 2f;
 			spinner = new GameObject("Spinner").transform;
 			spinner.SetParent(transform, false);
-			Material hull = Lit(Hull, 0.8f, 0.75f);
-			Material under = Lit(Hull * 0.35f + new Color(0.1f, 0.1f, 0.12f), 0.9f, 0.5f);
-			Material dome = Lit(Color.Lerp(new Color(0.75f, 0.9f, 1f), GlowColor, 0.25f), 0.2f, 0.95f);
-			rimMat = Lit(Hull * 0.5f, 0.9f, 0.6f);
 			lightMat = Unlit(Color.white);
-			// The disc, its rim band, the underside and the glass dome
-			Part(PrimitiveType.Sphere, spinner, Vector3.zero, new Vector3(Diameter, Diameter * 0.16f, Diameter), hull, "Disc");
-			Part(PrimitiveType.Cylinder, spinner, Vector3.zero, new Vector3(Diameter * 1.03f, 0.22f, Diameter * 1.03f), rimMat, "Rim");
-			Part(PrimitiveType.Sphere, spinner, new Vector3(0f, -Diameter * 0.06f, 0f), new Vector3(Diameter * 0.42f, Diameter * 0.11f, Diameter * 0.42f), under, "Underside");
-			Part(PrimitiveType.Sphere, spinner, new Vector3(0f, Diameter * 0.07f, 0f), new Vector3(Diameter * 0.38f, Diameter * 0.28f, Diameter * 0.38f), dome, "Dome");
+			// The saucer itself, its pilots under the glass, the jets under it (OptionPartsSpecs "Ufo", 1 = its radius)
+			var body = new GameObject("Hull");
+			body.transform.SetParent(spinner, false);
+			body.transform.localScale = Vector3.one * R;
+			OptionParts.Set(body, GlowColor.r > GlowColor.g ? "UfoPurple" : "UfoGreen", Hull);
+			foreach (Renderer r in body.GetComponentsInChildren<Renderer>(true)) { r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; r.receiveShadows = false; }
 			// A ring of rim lights (they show the spin)
 			for (int i = 0; i < 12; i++)
 			{
 				float a = i * Mathf.PI * 2f / 12f;
-				GameObject l = Part(PrimitiveType.Sphere, spinner, new Vector3(Mathf.Cos(a) * R * 1.02f, 0.05f, Mathf.Sin(a) * R * 1.02f), Vector3.one * 0.85f, lightMat, "RimLight");
+				GameObject l = Part(PrimitiveType.Sphere, spinner, new Vector3(Mathf.Cos(a) * R * 1.035f, 0f, Mathf.Sin(a) * R * 1.035f), Vector3.one * 0.6f, lightMat, "RimLight");
 				rimLights.Add(l.GetComponent<Renderer>());
 			}
 			// The night glow: a soft halo (faces the camera) and a light under the saucer
 			haloMat = Unlit(new Color(GlowColor.r, GlowColor.g, GlowColor.b, 0f));
 			haloMat.mainTexture = HaloTexture();
+			haloMat.renderQueue = UpgradeParts.OverSea;
 			halo = Part(PrimitiveType.Quad, transform, Vector3.zero, new Vector3(Diameter * 2.6f, Diameter * 2.6f, 1f), haloMat, "Halo").transform;
 			var lg = new GameObject("Glow");
 			lg.transform.SetParent(transform, false);
@@ -329,7 +318,6 @@ namespace DynamicIslands.Editor
 				float b = 0.55f + 0.45f * Mathf.Max(0f, Mathf.Sin(Age * 6f - i * 0.9f));
 				if (rimLights[i] != null) rimLights[i].material.color = lc * b;
 			}
-			rimMat.color = Color.Lerp(Hull * 0.5f, GlowColor * 0.8f, night * 0.6f);
 			float pulse = 0.85f + 0.15f * Mathf.Sin(Age * 2.5f);
 			haloMat.color = new Color(GlowColor.r, GlowColor.g, GlowColor.b, Mathf.Lerp(0.0f, 0.55f, night) * pulse);
 			glowLight.intensity = Mathf.Lerp(0f, 6f, night) * pulse;
@@ -340,7 +328,8 @@ namespace DynamicIslands.Editor
 
 		void OnDestroy()
 		{
-			foreach (Renderer r in GetComponentsInChildren<Renderer>(true)) if (r != null && r.material != null) Destroy(r.material);
+			// (the hull's materials are shared by every saucer)
+			foreach (Renderer r in GetComponentsInChildren<Renderer>(true)) if (r != null && !UpgradeParts.IsPart(r) && r.material != null) Destroy(r.material);
 		}
 	}
 }

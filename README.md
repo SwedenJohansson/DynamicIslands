@@ -585,6 +585,7 @@ It counts in every world except those of the plan No custom islands.
 - **Whale breach:** now and then by day (about once or twice a Raft day) a whale breaches 170-320 m from the raft:
   it rises, leaps half out of the water, falls back with a big splash and spray, and dives away. Raft's own whale; looks
   only, it never comes near the raft. Every player sees the same breach (the host sends where and which way).
+- **The settings show in the world:** animals have scars on Fierce, bone spikes on Savage and glowing armour on Nightmare; the rogue shark, kraken, UFO, ghost ship, ghost rafts, trader, golden barrels, iron raft and private storages have 3D parts of their own.
 - **Kraken arm:** rarely (about one day in eight from day 8, never while the raft is near an island, and with Storm seas one storm in four) a giant tentacle
   rises from deep below with a splash, sound and banner and grabs a floor on the raft's **edge** (never one in the
   middle); one to three more arms sway 3-8 m off the edge and now and then rear up and slam where a player near them stands (5 damage, 10% more from the green and blue krakens; one sighting takes at most 30 health from a player and never brings them below 25; step away when one rears up). Each sighting is purple 3 times in 4, else greenish or bluish (1 in 8 each), the same on every player's PC. Hit the grabbing arm 10 times with melee
@@ -617,7 +618,7 @@ It counts in every world except those of the plan No custom islands.
   supplies; each level more stations, storages, item nets and supplies, up to level 10: 11 x 18 with 6 smelters, 19
   storages of everything up to Tangaroa (no titanium) and 51 nets. Stations stand in the middle, nets in the water
   round the edges. Built once by the host (`HeadStart`).
-- **Extra upgrades:** better versions of Raft's things to craft, strongly tinted with glints round them, next to the thing they improve once they are
+- **Extra upgrades:** better versions of Raft's things to craft, strongly tinted with glints round them and 3D parts of their own (metal corners, a magnet, exhaust pipes), next to the thing they improve once they are
   learned at the **upgrade research table** (a violet research table of their own, four times the cost, separate research): large battery (2x charge), titanium grill and blast furnace (cook 2x as fast), reinforced storage (1.5x
   slots), wide net (2x as wide), large fuel and water tanks (2x), greenhouse plot (waters itself), turbo engine (2x
   strength, 1.5x speed), large wind turbine (2x charge), comfy bed (heals 2x as fast, respawn at 75%), magnet hook (pulls
@@ -625,8 +626,18 @@ It counts in every world except those of the plan No custom islands.
   (loses air half as fast), rapid charger (2x per fuel), fast recycler (2x as fast), bright lantern (2x as far),
   telescope (2x zoom), titanium greatsword and spear (1.5x damage), long paddle (2x push), floodlight (2x as far),
   steel pot and fast juicer (2x as fast), titanium machete (1.5x damage, creatures too; still cuts), sturdy scarecrow (never wears out), master hammer
-  (2x repair), longbow (1.5x draw and range), bright head light and bright lamp (2x as far), lumber axe (2x as fast) and marine binoculars (2x zoom, titanium;
-  see furthest with Binoculars see through fog). Item numbers 29400 and up; one another mod already uses moves to a
+  (2x repair), longbow (1.5x draw and range), bright head light and bright lamp (2x as far), lumber axe (2x as fast), marine binoculars (2x zoom, titanium;
+  see furthest with Binoculars see through fog), studded leather armour (1.5x), deep metal detector (beeps 2x as often),
+  long shovel, long sweep net and sharp shears (1.5x reach), rapid net launcher (2x as fast), sturdy fishing rod (bites 2x
+  as fast), quick hook (pulls 1.5x, gathers 2x as fast), hardened spear (1.5x damage), reinforced small storage and storage
+  box (1.5x slots), quick grill, induction grill and arc furnace (2x as fast), long net (2x wide), greenhouse bed and
+  advanced greenhouse (water themselves), comfy hammock (as the comfy bed), winch anchor (2x as fast), roaring
+  fireplace (2x as far), sharp axe and flint axe (2x as fast), weighted hook (pulls 1.5x, gathers 2x as fast), quick, rapid
+  and twin-pump purifier (2x), fast and industrial biofuel refiner (2x as fast), wide sprinkler (2x as far), busy beehive
+  (honey 2x as fast), storm sail (the raft drifts 1.4x as fast, 1.8x with two), greenhouse box, advanced greenhouse box and
+  bed and evergreen grass plot (water themselves), big fridge (buildable; Raft has no recipe for one) and deep cupboard (1.5x slots), spring anchor (2x as fast),
+  blazing fire basket (2x as far), cosy simple bed (as the comfy bed) and iron scarecrow (never wears out). The table's menu lists what is ready to learn first and tells what an upgrade still needs, costs
+  and how much of it you carry. Item numbers 29400 and up; one another mod already uses moves to a
   free number (29600 and up), with one warning in game; the world keeps that number and joining players get it before the world.
 - The host can change them in a world: `WorldOptions` shows them; `WorldOptions +ghostrafts -privatestorage` (any
   option: blueprints, storyorder, ghostrafts, privatestorage, longvoyage, ironraft, sharedxp, nightdanger, dailyquest, rogueshark, barrels, stormdays, traderraft, upgrades, stormseas, ufo, glowsea, lightning, ghostship, whalebreach, fogbanks, kraken, fogsight, mirrorislands, minimap, fullerislands).
@@ -1029,8 +1040,13 @@ The editor scene and the gizmo shaders come from a separate Unity 2021.3.45 proj
 | `GlowSea.cs` | Extra option Bioluminescent sea: which nights glow (from the seed and the night, so nothing is sent), the halved bite wait (Raft's `Bobber.FishOnHook`), and the look: sparks and patches on the waves (following UltimateWater's heights), fish halos, bobber sparks, a light and the water's emission colour |
 | `GhostShip.cs` | Extra option Ghost ship: which nights have one (from the seed and the night), the host bringing it beside the raft at nightfall as a generated island (`gen-ghostship-night-<seed>`, map type `ghostship`: the hull, cabin, rigging, chests and crew it is built from), its glow and ghostly crew (see-through materials, a faint light) on every machine, and sinking and deleting it at dawn or when the players sleep |
 | `Kraken.cs` | Extra option Kraken arm: the host's rolls (seed + day, storms), `Bring` picks an edge floor and a seeded side (a due arm waits while `NearIsland` finds land within 80 m), the free arms' swipes (seeded times, every machine works them out and hurts only its own player), kind 37 rise/hits/let/tear/away to every player and the join reply; hits from `KrakenMeleePatch` (melee and spears) counted by the host; the tear removes the floor plus each side neighbour with a seeded 1 in 2 by Raft's block removal; `Tentacle`/`Arm` build the look (a deep base, 1-3 look-only arms) |
+| `KrakenMesh.cs`, `KrakenLooks.cs` | The kraken's own arms (suckers, claws) and the head that watches the raft; looks only |
+| `OptionLooks.cs`, `OptionParts.cs`, `OptionPartsSpecs.cs` | The World settings' own 3D parts: scars, spikes and armour on animals by monster level, the rogue sharks, padlocks on private storages, iron edges, golden barrels, the UFO, jellyfish, the ghost ship, ghost rafts and the trader. Worked out on every machine, nothing is sent |
 | `Cosmetics.cs` | Cosmetic rewards (hats, trophies): their definitions (fixed indexes 29460-29466), made and registered by ExtraUpgrades like the upgrades but never craftable; the chest preset Cosmetics |
 | `ExtraUpgrades.cs` | Extra option Extra upgrades: the upgrade items (copies of Raft's items and blocks with better stats), their recipes, every machine's battery slot taking the large battery, hand models and equipment for the hand-held and worn ones |
+| `UpgradeParts.cs` | The upgrades' own 3D parts put on their models: placed blocks, hand models, worn models (only while worn), the large battery; their materials |
+| `UpgradePartsMesh.cs` | Makes the meshes of those parts from short text lists (boxes, pipes, gears, coils, crystals), without calls into Unity's engine so the lists can be previewed outside Raft |
+| `UpgradePartsSpecs.cs` | The part list of every upgrade, and the part materials |
 | `UpgradeTable.cs` | Extra option Extra upgrades: the upgrade research table - its own research and learned upgrades (saved, shared with every player), Raft's research menu switched to the upgrades while it is open |
 | `Housekeeping.cs` | Tidy up: what nothing uses any more (host copies, generated islands, the files of deleted worlds), looking through every copy of every world's state, Raft's older saves too |
 | `DropList.cs` | A drop-down list (combo box) in Raft's look: the choices open under the button, each with a line saying what it does (the world plan window's rule cards) |

@@ -120,7 +120,7 @@ namespace DynamicIslands
 				int[] colourings = { 1, 2, Kraken.Colouring(arm.Seed) };
 				for (int k = 0; k < colourings.Length; k++)
 				{
-					foreach (var t in arm.Others.Concat(new[] { arm.Main })) t.Recolour(Kraken.Skin(), colourings[k]);
+					arm.Recolour(colourings[k]);
 					if (k < 2) yield return PlayPicture("kraken_" + Kraken.ColouringNames[colourings[k]], pivot.TransformPoint(E + s * 10f - u * 1.5f + Vector3.up * 0.9f), pivot.TransformPoint(E + Vector3.up * 2.3f + u * 2f));
 				}
 

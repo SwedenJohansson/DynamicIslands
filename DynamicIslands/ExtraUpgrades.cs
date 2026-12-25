@@ -59,6 +59,9 @@ namespace DynamicIslands.Editor
 			public int CostFactor = 2;
 			/// <summary>An extra cost item (Raft's unique name) and amount, or null.</summary>
 			public string ExtraCostItem;
+			/// <summary>For a base Raft has no recipe for (the fridge): the whole cost, "Item amount, Item amount", and the item whose
+			/// place in the crafting menu it takes.</summary>
+			public string OwnCost, MenuLike;
 			public int ExtraCostAmount;
 			/// <summary>How many times the base item's uses (a battery's charge) it has.</summary>
 			public int UsesFactor = 1;
@@ -135,6 +138,24 @@ namespace DynamicIslands.Editor
 		/// Raft's 100 = no damage at all).</summary>
 		public const float ArmorFactor = 1.5f;
 		public const int ArmorPieceMax = 30;
+		/// <summary>Winch anchor: drops and weighs this many times as fast as the advanced stationary anchor.</summary>
+		public const float AnchorSpeedFactor = 2f;
+		/// <summary>Deep metal detector: time between beeps times this (it finds the spot sooner).</summary>
+		public const float DetectorBeepFactor = 0.5f;
+		/// <summary>Long shovel, long sweep net, sharp shears: reach times this.</summary>
+		public const float ReachFactor = 1.5f;
+		/// <summary>Rapid net launcher: reload time and the cooldown between shots times this; its shot flies BowFactor times as hard.</summary>
+		public const float NetReloadFactor = 0.5f;
+		/// <summary>Twin-pump purifier: fresh water per pump times the electric purifier's (the battery use stays).</summary>
+		public const int PumpFactor = 2;
+		/// <summary>Busy beehive: time to the next honey times the beehive's.</summary>
+		public const float BeeTimeFactor = 0.5f;
+		/// <summary>Raft's sprinkler waters plots within this many metres (Sprinkler.WaterNearbyPlots), at most SprinklerHeight
+		/// above or below it; the wide sprinkler SprinklerRangeFactor times as far.</summary>
+		public const float SprinklerRange = 2.1f, SprinklerHeight = 1.21f, SprinklerRangeFactor = 2f;
+		/// <summary>Storm sail: each open one makes the raft drift this much faster, counted up to StormSailsMax of them.</summary>
+		public const float StormSailBoost = 0.4f;
+		public const int StormSailsMax = 2;
 
 		static List<Upgrade> all;
 		/// <summary>The upgrades (made once; Item set for the registered ones).</summary>
@@ -288,8 +309,133 @@ namespace DynamicIslands.Editor
 				new Upgrade { Index = 29447, Name = "DI_StuddedGreaves", BaseName = "Equipment_LeatherLegs", Display = "Studded leather greaves", Tint = new Color(0.45f, 0.28f, 0.15f), Dark = true, ShadeBy = 0.35f, UsesFactor = 2,
 					Worn = Armor,
 					Description = "Studded leather greaves: half again the armour of leather, and they last twice as long." },
+				// The gear set of 10-30 (branch upgrades2, never shipped until 12-24): drawn darker (Dark), glints kept bright
+				new Upgrade { Index = 29448, Name = "DI_DeepDetector", BaseName = "MetalDetector", Display = "Deep metal detector", Tint = new Color(0.4f, 1f, 0.55f), Dark = true, UsesFactor = 2,
+					Held = DeepDetector,
+					Description = "A metal detector that beeps twice as often (the spot is found sooner) and lasts twice as long." },
+				new Upgrade { Index = 29449, Name = "DI_LongShovel", BaseName = "Shovel", Display = "Long shovel", Tint = new Color(1f, 0.75f, 0.3f), Dark = true, UsesFactor = 2,
+					Held = LongReach,
+					Description = "A shovel that reaches half again as far and lasts twice as long." },
+				new Upgrade { Index = 29450, Name = "DI_LongSweepNet", BaseName = "SweepNet", Display = "Long sweep net", Tint = new Color(0.4f, 0.7f, 1f), Dark = true, UsesFactor = 2,
+					Held = LongReach,
+					Description = "A sweep net that reaches half again as far and lasts twice as long." },
+				new Upgrade { Index = 29451, Name = "DI_SharpShears", BaseName = "Shear", Display = "Sharp shears", Tint = new Color(0.8f, 0.5f, 1f), Dark = true, UsesFactor = 2,
+					Held = LongReach,
+					Description = "Shears that reach half again as far and last twice as long." },
+				new Upgrade { Index = 29452, Name = "DI_RapidNetLauncher", BaseName = "NetGun", Display = "Rapid net launcher", Tint = new Color(1f, 0.5f, 0.3f), Dark = true, UsesFactor = 2,
+					Held = RapidNetLauncher,
+					Description = "A net launcher that reloads and fires again twice as fast, shoots its net half again as hard and lasts twice as long." },
+				new Upgrade { Index = 29453, Name = "DI_SturdyRod", BaseName = "FishingRod", Display = "Sturdy fishing rod", Tint = new Color(0.4f, 0.9f, 1f), Dark = true, UsesFactor = 2,
+					Held = TitaniumRod,
+					Description = "A fishing rod: fish bite twice as fast, and it lasts twice as long." },
+				new Upgrade { Index = 29454, Name = "DI_QuickHook", BaseName = "Hook_Scrap", Display = "Quick hook", Tint = new Color(1f, 0.4f, 0.65f), Dark = true, UsesFactor = 2,
+					Held = MagnetHook,
+					Description = "A scrap hook that pulls in half again as fast, picks things up twice as fast and lasts twice as long." },
+				new Upgrade { Index = 29455, Name = "DI_HardenedSpear", BaseName = "Spear_Plank", Display = "Hardened spear", Tint = new Color(0.95f, 0.6f, 0.3f), Dark = true, UsesFactor = 2,
+					Held = StrongWeapon,
+					Description = "A wooden spear with a fire-hardened tip: hits half again as hard and lasts twice as long." },
+				// The third set (12-25): the simpler tools (29456-29459 are theirs; 29460-29466 are the cosmetics')
+				new Upgrade { Index = 29456, Name = "DI_SharpAxe", BaseName = "Axe", Display = "Sharp axe", Tint = new Color(0.35f, 0.8f, 1f), Dark = true, UsesFactor = 2,
+					Held = LumberAxe,
+					Description = "A metal axe that chops the raft's blocks twice as fast and lasts twice as long." },
+				new Upgrade { Index = 29457, Name = "DI_FlintAxe", BaseName = "Axe_Stone", Display = "Flint axe", Tint = new Color(1f, 0.65f, 0.35f), Dark = true, UsesFactor = 2,
+					Held = LumberAxe,
+					Description = "A stone axe with a flint edge: chops the raft's blocks twice as fast and lasts twice as long." },
+				new Upgrade { Index = 29458, Name = "DI_WeightedHook", BaseName = "Hook_Plastic", Display = "Weighted hook", Tint = new Color(0.45f, 1f, 0.6f), Dark = true, UsesFactor = 2,
+					Held = MagnetHook,
+					Description = "A plastic hook that pulls in half again as fast, picks things up twice as fast and lasts twice as long." },
 				new Upgrade { Index = TableIndex, Name = TableName, BaseName = "Placeable_ResearchTable", Display = "Upgrade research table", Tint = TableTint, Table = true, CostFactor = 4,
 					Description = "A research table of its own for the upgrades: research items here to learn better versions of Raft's things. What is researched at Raft's table doesn't count here." },
+				// The raft set of 10-30 (29470-29499 are theirs; branch upgrades2, never shipped until 12-24): drawn darker (Dark)
+				new Upgrade { Index = 29470, Name = "DI_ReinforcedChest", BaseName = "Placeable_Storage_Small", Display = "Reinforced small storage", Tint = new Color(0.8f, 0.55f, 0.3f), Dark = true,
+					Setup = BigStorage, PrefabSetup = BigStorage,
+					Description = "A small storage with half as many slots again." },
+				new Upgrade { Index = 29471, Name = "DI_ReinforcedBox", BaseName = "Placeable_Storage_Medium", Display = "Reinforced storage box", Tint = new Color(0.55f, 0.45f, 0.85f), Dark = true,
+					Setup = BigStorage, PrefabSetup = BigStorage,
+					Description = "A storage with half as many slots again." },
+				new Upgrade { Index = 29472, Name = "DI_QuickGrill", BaseName = "Placeable_CookingStand_Food_One", Display = "Quick grill", Tint = new Color(1f, 0.45f, 0.3f), Dark = true,
+					Setup = FastCooking,
+					Description = "A simple grill that cooks twice as fast." },
+				new Upgrade { Index = 29473, Name = "DI_InductionGrill", BaseName = "Placeable_CookingStand_Food_Electric", Display = "Induction grill", Tint = new Color(0.35f, 0.75f, 1f), Dark = true,
+					Setup = FastCooking,
+					Description = "An electric grill that cooks twice as fast." },
+				new Upgrade { Index = 29474, Name = "DI_ArcFurnace", BaseName = "Placeable_CookingStand_Smelter_Electric", Display = "Arc furnace", Tint = new Color(0.7f, 0.4f, 1f), Dark = true,
+					Setup = FastCooking,
+					Description = "An electric smelter that smelts twice as fast." },
+				new Upgrade { Index = 29475, Name = "DI_LongNet", BaseName = "Placeable_CollectionNet_Basic", Display = "Long net", Tint = new Color(0.4f, 0.9f, 0.8f), Dark = true,
+					Setup = WideNet,
+					Description = "A simple collection net that catches from twice as wide an area and holds twice as many items." },
+				new Upgrade { Index = 29476, Name = "DI_GreenhouseBed", BaseName = "Placeable_Cropplot_Medium", Display = "Greenhouse bed", Tint = new Color(0.45f, 0.95f, 0.4f), Dark = true,
+					Every = WaterPlot,
+					Description = "A medium crop plot that waters itself: its plants never go dry." },
+				new Upgrade { Index = 29477, Name = "DI_AdvancedGreenhouse", BaseName = "Placeable_Cropplot_Large_Tier3", Display = "Advanced greenhouse", Tint = new Color(0.7f, 1f, 0.35f), Dark = true,
+					Every = WaterPlot,
+					Description = "An advanced large crop plot that waters itself: its plants never go dry." },
+				new Upgrade { Index = 29478, Name = "DI_ComfyHammock", BaseName = "Placeable_Bed_Hammock", Display = "Comfy hammock", Tint = new Color(1f, 0.5f, 0.75f), Dark = true,
+					Setup = ComfyBed,
+					Description = "Sleeping in it heals twice as fast and makes you half as hungry and thirsty; you wake up from death with 75% health, food and water." },
+				new Upgrade { Index = 29479, Name = "DI_WinchAnchor", BaseName = "Placeable_Anchor_Stationary_Advanced", Display = "Winch anchor", Tint = new Color(0.4f, 0.55f, 1f), Dark = true,
+					Setup = QuickAnchor,
+					Description = "An advanced stationary anchor with a winch: drops and weighs twice as fast." },
+				new Upgrade { Index = 29480, Name = "DI_RoaringFireplace", BaseName = "Placeable_Lantern_Fireplace", Display = "Roaring fireplace", Tint = new Color(1f, 0.6f, 0.2f), Dark = true,
+					Setup = BrightLight,
+					Description = "A fireplace that lights twice as far and half again as bright." },
+				// The third set (12-25, 29481-29498): things of the raft that had no better version yet
+				new Upgrade { Index = 29481, Name = "DI_QuickPurifier", BaseName = "Placeable_CookingStand_Purifier_One", Display = "Quick purifier", Tint = new Color(0.35f, 0.75f, 1f), Dark = true,
+					Setup = FastCooking,
+					Description = "A simple purifier that purifies water twice as fast." },
+				new Upgrade { Index = 29482, Name = "DI_RapidPurifier", BaseName = "Placeable_CookingStand_Purifier_Two", Display = "Rapid purifier", Tint = new Color(0.3f, 1f, 0.9f), Dark = true,
+					Setup = FastCooking,
+					Description = "An advanced purifier that purifies water twice as fast." },
+				new Upgrade { Index = 29483, Name = "DI_TwinPumpPurifier", BaseName = "Placeable_Electric_Purifier", Display = "Twin-pump purifier", Tint = new Color(0.45f, 0.5f, 1f), Dark = true,
+					Setup = TwinPump,
+					Description = "An electric purifier with two pumps: twice as much fresh water for the same charge." },
+				new Upgrade { Index = 29484, Name = "DI_FastRefiner", BaseName = "Placeable_BiofuelExtractor", Display = "Fast biofuel refiner", Tint = new Color(0.65f, 1f, 0.3f), Dark = true,
+					Setup = FastRecycler,
+					Description = "A biofuel refiner that works twice as fast." },
+				new Upgrade { Index = 29485, Name = "DI_IndustrialRefiner", BaseName = "Placeable_BiofuelExtractor_Advanced", Display = "Industrial biofuel refiner", Tint = new Color(1f, 0.8f, 0.25f), Dark = true,
+					Setup = FastRecycler,
+					Description = "An advanced biofuel refiner that works twice as fast." },
+				new Upgrade { Index = 29486, Name = "DI_WideSprinkler", BaseName = "Placeable_Sprinkler", Display = "Wide sprinkler", Tint = new Color(0.4f, 0.85f, 1f), Dark = true,
+					Setup = SprinklerAsIs,
+					Description = "A sprinkler that also waters the crop plots up to twice as far away." },
+				new Upgrade { Index = 29487, Name = "DI_BusyBeehive", BaseName = "Placeable_BeeHive", Display = "Busy beehive", Tint = new Color(1f, 0.75f, 0.2f), Dark = true,
+					Setup = BusyBees,
+					Description = "A beehive whose bees make honey twice as fast." },
+				new Upgrade { Index = 29488, Name = "DI_StormSail", BaseName = "Placeable_Sail", Display = "Storm sail", Tint = new Color(1f, 0.35f, 0.35f), Dark = true,
+					Setup = SailAsIs,
+					Description = "A sail for strong winds: while it is open the raft drifts 40% faster (two of them: 80%)." },
+				new Upgrade { Index = 29489, Name = "DI_GreenhouseBox", BaseName = "Placeable_Cropplot_Small", Display = "Greenhouse box", Tint = new Color(0.5f, 1f, 0.55f), Dark = true,
+					Every = WaterPlot,
+					Description = "A small crop plot that waters itself: its plant never goes dry." },
+				new Upgrade { Index = 29490, Name = "DI_AdvancedGreenhouseBox", BaseName = "Placeable_Cropplot_Small_Tier3", Display = "Advanced greenhouse box", Tint = new Color(0.3f, 0.9f, 0.65f), Dark = true,
+					Every = WaterPlot,
+					Description = "An advanced small crop plot that waters itself: its plant never goes dry." },
+				new Upgrade { Index = 29491, Name = "DI_AdvancedGreenhouseBed", BaseName = "Placeable_Cropplot_Medium_Tier3", Display = "Advanced greenhouse bed", Tint = new Color(0.8f, 1f, 0.3f), Dark = true,
+					Every = WaterPlot,
+					Description = "An advanced medium crop plot that waters itself: its plants never go dry." },
+				new Upgrade { Index = 29492, Name = "DI_EvergreenGrass", BaseName = "Placeable_Cropplot_Grass", Display = "Evergreen grass plot", Tint = new Color(0.35f, 1f, 0.45f), Dark = true,
+					Every = WaterPlot,
+					Description = "A grass plot that waters itself: its grass never goes dry." },
+				new Upgrade { Index = 29493, Name = "DI_BigFridge", BaseName = "Placeable_Fridge", Display = "Big fridge", Tint = new Color(0.6f, 0.85f, 1f), Dark = true,
+					OwnCost = "Plastic 20, MetalIngot 8, Hinge 4, CircuitBoard 2", MenuLike = "Placeable_Storage_Large",
+					Setup = BigStorage, PrefabSetup = BigStorage,
+					Description = "A fridge to build, which Raft has no recipe for, with half as many slots again." },
+				new Upgrade { Index = 29494, Name = "DI_DeepCupboard", BaseName = "Placeable_Cupboard_Large", Display = "Deep cupboard", Tint = new Color(1f, 0.6f, 0.35f), Dark = true,
+					Setup = BigStorage, PrefabSetup = BigStorage,
+					Description = "A large cupboard with half as many slots again." },
+				new Upgrade { Index = 29495, Name = "DI_SpringAnchor", BaseName = "Placeable_Anchor_Stationary", Display = "Spring anchor", Tint = new Color(0.35f, 1f, 0.8f), Dark = true,
+					Setup = QuickAnchor,
+					Description = "A stationary anchor with a spring: drops and weighs twice as fast." },
+				new Upgrade { Index = 29496, Name = "DI_BlazingFireBasket", BaseName = "Placeable_Lantern_FireBasket", Display = "Blazing fire basket", Tint = new Color(1f, 0.5f, 0.15f), Dark = true,
+					Setup = BrightLight,
+					Description = "A fire basket that lights twice as far and half again as bright." },
+				new Upgrade { Index = 29497, Name = "DI_CosyBed", BaseName = "Placeable_Bed_Basic", Display = "Cosy simple bed", Tint = new Color(0.75f, 0.55f, 1f), Dark = true,
+					Setup = ComfyBed,
+					Description = "A simple bed with a soft mattress: sleeping in it heals twice as fast and makes you half as hungry and thirsty; you wake up from death with 75% health, food and water." },
+				new Upgrade { Index = 29498, Name = "DI_IronScarecrow", BaseName = "Placeable_Scarecrow", Display = "Iron scarecrow", Tint = new Color(0.7f, 0.8f, 0.95f), Dark = true,
+					Setup = SturdyScarecrow,
+					Description = "A simple scarecrow on an iron frame that seagulls can't peck to pieces." },
 			};
 		}
 
@@ -522,11 +668,22 @@ namespace DynamicIslands.Editor
 			inv.LocalizationTerm = "";
 			inv.DisplayName = u.Display;
 			inv.Description = u.Description;
-			inv.Sprite = TintedSprite(baseItem.settings_Inventory.Sprite, u.Tint, u.Name) ?? baseItem.settings_Inventory.Sprite;
+			inv.Sprite = TintedSprite(baseItem.settings_Inventory.Sprite, u.Tint, u.Name, u.Cosmetic ? (Color?)null : u.ShineColor) ?? baseItem.settings_Inventory.Sprite;
 			item.settings_Inventory = inv;
 
 			ItemInstance_Recipe recipe = baseItem.settings_recipe.Clone();
 			var cost = (baseItem.settings_recipe.NewCost ?? new CostMultiple[0]).Select(c => new CostMultiple(c.items, c.amount * u.CostFactor)).ToList();
+			if (u.OwnCost != null)
+			{
+				cost.Clear();
+				foreach (string part in u.OwnCost.Split(','))
+				{
+					string[] w = part.Trim().Split(' ');
+					Item_Base thing = ItemManager.GetItemByName(w[0]);
+					if (thing != null) cost.Add(new CostMultiple(new[] { thing }, int.Parse(w[1])));
+					else Log(u.Name + ": no item '" + w[0] + "' for its cost");
+				}
+			}
 			if (u.ExtraCostItem != null)
 			{
 				Item_Base extra = ItemManager.GetItemByName(u.ExtraCostItem);
@@ -551,6 +708,15 @@ namespace DynamicIslands.Editor
 					t.Field("subCategory").SetValue(from.SubCategory);
 					t.Field("subCatergoryOrder").SetValue(from.SubCategoryOrder);
 				}
+			}
+			Item_Base like = u.MenuLike != null ? ItemManager.GetItemByName(u.MenuLike) : null;
+			if (like != null)
+			{
+				t.Field("craftingCategory").SetValue(like.settings_recipe.CraftingCategory);
+				t.Field("categoryOrder").SetValue(Traverse.Create(like.settings_recipe).Field("categoryOrder").GetValue<int>());
+				t.Field("subCategory").SetValue(like.settings_recipe.SubCategory);
+				t.Field("subCatergoryOrder").SetValue(like.settings_recipe.SubCategoryOrder);
+				if (recipe.AmountToCraft < 1) t.Field("amountToCraft").SetValue(1);
 			}
 			t.Field("baseSkinItem").SetValue(null);
 			t.Field("skins").SetValue(new Item_Base[0]);
@@ -697,6 +863,7 @@ namespace DynamicIslands.Editor
 			}
 			UpgradeTable.Tick();
 			TurboTopSpeed();
+			StormSails();
 			TellClashes();
 		}
 
@@ -717,6 +884,7 @@ namespace DynamicIslands.Editor
 			model.name = basic.model.name + "_Large";
 			model.SetActive(false);
 			TintAll(model, Vivid(LargeBatteryTint));
+			UpgradeParts.Add(model, Find(large.UniqueIndex));
 			var con = new ItemModelConnection { item = large, model = model };
 			Traverse.Create(en).Field("itemConnections").SetValue(cons.Concat(new[] { con }).ToArray());
 			return true;
@@ -842,7 +1010,7 @@ namespace DynamicIslands.Editor
 		{
 			Raft raft = ComponentManager<Raft>.Value;
 			if (raft == null) return;
-			if (raft != speedRaft) { speedRaft = raft; baseMaxSpeed = raft.maxSpeed; }
+			if (raft != speedRaft) { speedRaft = raft; baseMaxSpeed = raft.maxSpeed; baseDrift = raft.waterDriftSpeed; }
 			Upgrade turbo = Find("DI_TurboEngine");
 			float extra = 0f;
 			if (turbo != null && turbo.Item != null && RaftVelocityManager.Motors != null)
@@ -852,8 +1020,88 @@ namespace DynamicIslands.Editor
 					Block b = m.GetComponentInParent<Block>();
 					if (b != null && b.buildableItem == turbo.Item) extra += m.RaftSpeed - m.RaftSpeed / TurboSpeedFactor;
 				}
-			float want = baseMaxSpeed + extra;
+			float want = Mathf.Max(baseMaxSpeed + extra, baseDrift * (1f + StormSailBoost * StormSailsOpen));
 			if (Mathf.Abs(raft.maxSpeed - want) > 0.0001f) raft.maxSpeed = want;
+		}
+
+		static float baseDrift = -1f;
+		/// <summary>How many storm sails are open on the raft now (at most StormSailsMax count).</summary>
+		public static int StormSailsOpen { get; private set; }
+
+		/// <summary>Raft's sails only steer (Raft.FixedUpdate adds their directions); without engines the raft moves at its
+		/// drift speed (Raft.ControlSpeed towards waterDriftSpeed). Open storm sails raise that speed. The host moves the raft,
+		/// but every machine keeps the same number, so a new host after a reload has it too.</summary>
+		static void StormSails()
+		{
+			Raft raft = ComponentManager<Raft>.Value;
+			if (raft == null || raft != speedRaft) { StormSailsOpen = 0; return; }
+			int open = 0;
+			Upgrade storm = Find("DI_StormSail");
+			if (storm != null && storm.Item != null && Sail.AllSails != null)
+				foreach (Sail s in Sail.AllSails)
+				{
+					if (s == null || !s.open || open >= StormSailsMax) continue;
+					Block b = s.GetComponentInParent<Block>();
+					if (b != null && b.buildableItem == storm.Item) open++;
+				}
+			StormSailsOpen = open;
+			float want = baseDrift * (1f + StormSailBoost * open);
+			if (Mathf.Abs(raft.waterDriftSpeed - want) > 0.0001f) raft.waterDriftSpeed = want;
+		}
+
+		/// <summary>The storm sail's boost is counted in StormSails.</summary>
+		static void SailAsIs(GameObject go) { }
+
+		/// <summary>The wide sprinkler's reach is added in WaterWide.</summary>
+		static void SprinklerAsIs(GameObject go) { }
+
+		static readonly MethodInfo waterPlot = AccessTools.Method(typeof(Sprinkler), "WaterCropplot"), waterEffects = AccessTools.Method(typeof(Sprinkler), "PlayWaterEffects");
+
+		/// <summary>After a sprinkler has watered its plots (host): a wide one goes on with the thirsty plots up to
+		/// SprinklerRangeFactor times as far away, each costing water and charge like Raft's own. Returns how many.</summary>
+		internal static int WaterWide(Sprinkler s)
+		{
+			if (!Raft_Network.IsHost || s == null) return 0;
+			UpgradeBlock block = s.GetComponentInParent<UpgradeBlock>();
+			if (block == null || block.Upgrade == null || block.Upgrade.Name != "DI_WideSprinkler") return 0;
+			Traverse t = Traverse.Create(s);
+			Transform centre = t.Field("findGrassPlotCenterPoint").GetValue<Transform>();
+			if (centre == null) centre = s.transform;
+			var seen = new HashSet<Cropplot>();
+			int watered = 0;
+			foreach (Collider c in Physics.OverlapSphere(centre.position, SprinklerRange * SprinklerRangeFactor, t.Field("waterableLayer").GetValue<LayerMask>()))
+			{
+				if (!s.CanWater) break;
+				Cropplot plot = c.GetComponentInParent<Cropplot>();
+				if (plot == null) plot = c.GetComponentInChildren<Cropplot>();
+				if (plot == null || !seen.Add(plot) || Mathf.Abs(plot.transform.position.y - s.transform.position.y) > SprinklerHeight || !plot.SlotsNeedWater()) continue;
+				waterPlot.Invoke(s, new object[] { plot });
+				watered++;
+			}
+			if (watered > 0)
+			{
+				// (its own spray, for every player, as Raft shows it)
+				s.StartCoroutine((System.Collections.IEnumerator)waterEffects.Invoke(s, null));
+				Raft_Network net = ComponentManager<Raft_Network>.Value;
+				if (net != null) net.RPC(new Message_NetworkBehaviour_ID(Messages.Sprinkler_Water, net.NetworkIDManager, s.ObjectIndex), Target.Other, Steamworks.EP2PSend.k_EP2PSendReliable, NetworkChannel.Channel_Game);
+			}
+			return watered;
+		}
+
+		/// <summary>Twin-pump purifier: more water per pump, the same charge.</summary>
+		static void TwinPump(GameObject go)
+		{
+			foreach (Electric_Purifier p in go.GetComponentsInChildren<Electric_Purifier>(true))
+			{
+				Traverse f = Traverse.Create(p).Field("tankFillPerPump");
+				f.SetValue(f.GetValue<int>() * PumpFactor);
+			}
+		}
+
+		/// <summary>Busy beehive: set before BeeHive.OnBlockPlaced makes its timer from the cooldown.</summary>
+		static void BusyBees(GameObject go)
+		{
+			foreach (BeeHive b in go.GetComponentsInChildren<BeeHive>(true)) Grow(Traverse.Create(b).Field("productionCooldown"), BeeTimeFactor);
 		}
 
 		static void StrongTurbine(GameObject go)
@@ -1028,6 +1276,45 @@ namespace DynamicIslands.Editor
 				a.chopBlockTime *= AxeTimeFactor;
 		}
 
+		static void QuickAnchor(GameObject go)
+		{
+			foreach (Anchor_Stationary a in go.GetComponentsInChildren<Anchor_Stationary>(true))
+			{
+				Traverse t = Traverse.Create(a);
+				foreach (string f in new[] { "dropSpeed", "weighSpeed" })
+					t.Field(f).SetValue(t.Field(f).GetValue<float>() * AnchorSpeedFactor);
+			}
+		}
+
+		static void DeepDetector(GameObject go)
+		{
+			foreach (MetalDetector d in go.GetComponentsInChildren<MetalDetector>(true))
+				foreach (string f in new[] { "searchCooldown", "minimumSearchCooldown" })
+					Grow(Traverse.Create(d).Field(f), DetectorBeepFactor);
+		}
+
+		/// <summary>Long shovel, long sweep net, sharp shears: the tool's reach times ReachFactor.</summary>
+		static void LongReach(GameObject go)
+		{
+			foreach (Shovel s in go.GetComponentsInChildren<Shovel>(true)) Grow(Traverse.Create(s).Field("useRange"), ReachFactor);
+			foreach (SweepNet n in go.GetComponentsInChildren<SweepNet>(true)) n.useRange *= ReachFactor;
+			foreach (ResourceCollector r in go.GetComponentsInChildren<ResourceCollector>(true)) Grow(Traverse.Create(r).Field("toolUseRange"), ReachFactor);
+		}
+
+		static void Grow(Traverse f, float factor) { f.SetValue(f.GetValue<float>() * factor); }
+
+		static void RapidNetLauncher(GameObject go)
+		{
+			foreach (ThrowableComponent_NetGun g in go.GetComponentsInChildren<ThrowableComponent_NetGun>(true))
+			{
+				Grow(Traverse.Create(g).Field("reloadDuration"), NetReloadFactor);
+				// (a shot also waits for this cooldown: reloading faster alone would barely fire faster)
+				Grow(Traverse.Create(g).Field("originShotCooldown"), NetReloadFactor);
+				Traverse f = Traverse.Create(g).Field("throwForce");
+				f.SetValue(f.GetValue<Vector3>() * BowFactor);
+			}
+		}
+
 		/// <summary>The head light's lamp sits on the model it shares with the advanced head light: brighter only while worn.</summary>
 		static readonly Dictionary<Light, Vector2> lightBase = new Dictionary<Light, Vector2>();
 
@@ -1064,7 +1351,7 @@ namespace DynamicIslands.Editor
 			{
 				Transform m = t.Field(f).GetValue<Transform>();
 				if (m == null) continue;
-					if (u != null && on) { Untint(m.gameObject); TintAll(m.gameObject, c, u.Whiten); Shine(m.gameObject, u.ShineColor); }
+					if (u != null && on) { Untint(m.gameObject); TintAll(m.gameObject, c, u.Whiten); UpgradeParts.Add(m.gameObject, u); Shine(m.gameObject, u.ShineColor); }
 					else Untint(m.gameObject);
 			}
 			if (u != null && u.Wearing != null) u.Wearing(e, on);
@@ -1084,7 +1371,7 @@ namespace DynamicIslands.Editor
 				if (b == null) { Warn(u + ": the player has no hand model of " + u.BaseName); continue; }
 				GameObject o = UnityEngine.Object.Instantiate(b.obj, b.obj.transform.parent, false);
 				o.name = b.obj.name + "_" + u.Name;
-				try { TintAll(o, u.Tint, u.Whiten); o.transform.localScale *= HeldGrow; Shine(o, u.ShineColor); u.Held(o); }
+				try { TintAll(o, u.Tint, u.Whiten); UpgradeParts.Add(o, u); o.transform.localScale *= HeldGrow; Shine(o, u.ShineColor); u.Held(o); }
 				catch (Exception e) { Warn(u + ": " + e.Message); }
 				list.Add(new ItemConnection { name = u.Name, inventoryItem = u.Item, obj = o, objs = b.objs });
 				int n = CopyAnimationEvents(c, b.obj, o);
@@ -1231,7 +1518,7 @@ namespace DynamicIslands.Editor
 			if (root == null) return 0;
 			foreach (Renderer r in root.GetComponentsInChildren<Renderer>(true))
 			{
-				if (r is ParticleSystemRenderer || r is LineRenderer || r is TrailRenderer || r.GetComponent<TextMesh>() != null) continue;
+				if (r is ParticleSystemRenderer || r is LineRenderer || r is TrailRenderer || UpgradeParts.IsPart(r) || r.GetComponent<TextMesh>() != null) continue;
 				// Whiten: a colour over 1 makes TintTextures lift the dark parts (the titanium spear looked like the scrap one)
 				int w = whiten ? WorldRandomizer.TintTextures(r, tint * WhitenLift) : 0;
 				if (w > 0) { n += w; continue; }
@@ -1244,18 +1531,22 @@ namespace DynamicIslands.Editor
 		/// <summary>How much lighter than its tint a Whiten upgrade is drawn (over 1: TintTextures lifts by 0.6 of the excess).</summary>
 		public const float WhitenLift = 1.9f;
 
-		/// <summary>Takes TintAll and Shine off again (a worn upgrade taken off: the model is shared with its base item).</summary>
+		/// <summary>Takes TintAll, the parts and Shine off again (a worn upgrade taken off: the model is shared with its base item).</summary>
 		public static void Untint(GameObject root)
 		{
 			if (root == null) return;
+			UpgradeParts.Remove(root);
 			Transform glints = root.transform.Find(ShineName);
 			if (glints != null) { glints.SetParent(null, false); UnityEngine.Object.Destroy(glints.gameObject); }
 			foreach (Renderer r in root.GetComponentsInChildren<Renderer>(true))
 			{
-				if (r is ParticleSystemRenderer || r is LineRenderer || r is TrailRenderer || r.GetComponent<TextMesh>() != null) continue;
+				if (r is ParticleSystemRenderer || r is LineRenderer || r is TrailRenderer || UpgradeParts.IsPart(r) || r.GetComponent<TextMesh>() != null) continue;
 				if (ObjectProps.TintRenderer(r, Color.white) == 0) r.SetPropertyBlock(new MaterialPropertyBlock());
 			}
 		}
+
+		/// <summary>No model of an upgrade is this large (m): a bigger box is one Raft made so the thing is always drawn.</summary>
+		public const float BigBox = 30f;
 
 		/// <summary>A few slow glints in the upgrade's colour round its model: something no Raft item has, so an upgrade is
 		/// told apart at a glance even where its tint is close to the base item's colours. Once per model.</summary>
@@ -1269,6 +1560,8 @@ namespace DynamicIslands.Editor
 				if (!(r is MeshRenderer || r is SkinnedMeshRenderer)) continue;
 				Bounds rb;
 				if (!MeshBounds(r, out rb)) continue;
+				// (the stationary anchor's rope: Raft gives it a box of 200 m so it is always drawn; the glints were lost in it)
+				if (rb.size.magnitude > BigBox) continue;
 				if (!any) { b = rb; any = true; } else b.Encapsulate(rb);
 			}
 			if (!any || b.size.sqrMagnitude < 1e-6f) return;
@@ -1368,8 +1661,41 @@ namespace DynamicIslands.Editor
 
 		#endregion
 
-		/// <summary>A copy of a (possibly atlased, unreadable) sprite multiplied by tint.</summary>
-		static Sprite TintedSprite(Sprite s, Color tint, string name)
+		/// <summary>Two arrowheads pointing up in the corner of an upgrade's icon, in its bright colour with a dark edge: told
+		/// from the base item at a glance in the crafting menu, a chest or the hotbar.</summary>
+		static void Badge(Texture2D tex, Color c)
+		{
+			int w = tex.width, h = tex.height;
+			float size = Mathf.Min(w, h) * 0.3f, thick = size * 0.15f, edge = Mathf.Max(1f, size * 0.09f);
+			// (the top left corner: Raft writes amounts and draws the wear bar at the bottom)
+			Vector2 mid = new Vector2(size * 0.6f, h - size * 0.62f);
+			c = Color.Lerp(c, Color.white, 0.25f); c.a = 1f;
+			var dark = new Color(0.08f, 0.06f, 0.05f, 1f);
+			int x1 = Mathf.Min(w, Mathf.CeilToInt(size * 1.25f)), y0 = Mathf.Max(0, h - Mathf.CeilToInt(size * 1.3f));
+			for (int y = y0; y < h; y++)
+				for (int x = 0; x < x1; x++)
+				{
+					float d = float.MaxValue;
+					for (int k = 0; k < 2; k++)
+					{
+						var top = mid + new Vector2(0f, size * (0.42f - 0.42f * k));
+						for (int side = -1; side <= 1; side += 2)
+						{
+							Vector2 a = top, e = new Vector2(size * 0.4f * side, -size * 0.4f), v = new Vector2(x + 0.5f, y + 0.5f) - a;
+							d = Mathf.Min(d, (v - e * Mathf.Clamp01(Vector2.Dot(v, e) / e.sqrMagnitude)).magnitude);
+						}
+					}
+					float outer = Mathf.Clamp01(thick + edge - d + 0.5f), inner = Mathf.Clamp01(thick - d + 0.5f);
+					if (outer <= 0f) continue;
+					Color was = tex.GetPixel(x, y), over = Color.Lerp(dark, c, inner);
+					Color px = Color.Lerp(new Color(was.r, was.g, was.b, 1f), over, was.a <= 0.01f ? 1f : outer);
+					px.a = Mathf.Max(was.a, outer);
+					tex.SetPixel(x, y, px);
+				}
+		}
+
+		/// <summary>A copy of a (possibly atlased, unreadable) sprite multiplied by tint, with an upgrade's badge.</summary>
+		static Sprite TintedSprite(Sprite s, Color tint, string name, Color? badge)
 		{
 			if (s == null) return null;
 			try
@@ -1383,6 +1709,7 @@ namespace DynamicIslands.Editor
 				RenderTexture.active = rt;
 				var tex = new Texture2D((int)r.width, (int)r.height, TextureFormat.RGBA32, false) { name = name + "_Icon" };
 				tex.ReadPixels(new Rect(r.x, r.y, r.width, r.height), 0, 0);
+				if (badge.HasValue) Badge(tex, badge.Value);
 				tex.Apply(false, true);
 				RenderTexture.active = previous;
 				RenderTexture.ReleaseTemporary(rt);
@@ -1437,6 +1764,7 @@ namespace DynamicIslands.Editor
 			try
 			{
 				ExtraUpgrades.TintAll(gameObject, upgrade.Tint);
+				UpgradeParts.Add(gameObject, upgrade);
 				ExtraUpgrades.Shine(gameObject, upgrade.ShineColor);
 				if (upgrade.Setup != null) upgrade.Setup(gameObject);
 			}
@@ -1462,6 +1790,17 @@ namespace DynamicIslands.Editor
 		{
 			try { ExtraUpgrades.AddToSlot(__instance); }
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [upgrades] A battery slot: " + e.Message); }
+		}
+	}
+
+	/// <summary>The wide sprinkler waters further than Raft's (ExtraUpgrades.WaterWide).</summary>
+	[HarmonyPatch(typeof(Sprinkler), "WaterNearbyPlots")]
+	static class UpgradeSprinklerPatch
+	{
+		static void Postfix(Sprinkler __instance)
+		{
+			try { ExtraUpgrades.WaterWide(__instance); }
+			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [upgrades] Wide sprinkler: " + e.Message); }
 		}
 	}
 

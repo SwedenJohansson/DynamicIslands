@@ -3705,6 +3705,17 @@ screechers, puffer fish, rats, hyenas, bees, angler fish and the bosses. Left as
 fish damage, and everything about Bruce and your raft (his bites on it, how often he comes, how soon he comes back).
 In Peaceful monsters leave you alone (only Raft's Varuna Point and Utopia bosses still fight), and in Creative nothing can hurt you, so there mostly their health changes.
 
+**You can see how dangerous they are:** from Fierce on the animals change their looks, the same for every player.
+
+| Level | What they look like |
+|---|---|
+| Timid, Normal | As Raft has them |
+| Fierce | Claw scars; the shark has a broken-off spear in its back |
+| Savage | Scars, a row of bone spikes along the back; pigs grow tusks |
+| Nightmare | Overlapping plates of bone armour with embers glowing under them, and lit red eyes |
+
+It holds for sharks, warthogs, pigs, bears and polar bears, hyenas, rats, screechers, puffer fish, angler fish and roaches.
+
 #### Build cost
 
 Everything in the **build menu** (the hammer's foundations, floors, walls, roofs, stairs...) costs **0-100 % more**,
@@ -3838,12 +3849,14 @@ world, then about one every 3 km. Three sizes:
 | Large | about 1 in 10 | A wide raft with huts, pillars and a lookout, a hoard chest and barrels, guarded by rats on the deck and screechers circling above |
 
 You can walk on their decks (they float like a real raft, the deck just above the water) and loot what is on them.
+You know one by its leaning pole with a ragged dark flag, a gull's skull on top and a cage light that still burns.
 Every player sees the same ghost raft: the host brings it, as an island of the map type `ghostraft`.
 
 #### Private storages
 
 A storage opens only for the player who built it. Looking at someone else's shows whose it is instead of "Open", and
-**E** does nothing; the hammer doesn't take it down either. Storages built while the option was off (or before this version of the mod) have no builder and
+**E** does nothing; the hammer doesn't take it down either. A private storage has a **padlock** on it with a tag in its
+builder's colour (one of eight, the same on every screen). Storages built while the option was off (or before this version of the mod) have no builder and
 open for everyone. The host keeps who built which with the world, so it stays after saving, loading and joining again.
 The **host** may open the storage of a builder who isn't in the game (one who left and doesn't come back), so
 nothing stays locked for good; other players still can't.
@@ -3859,7 +3872,8 @@ random island.
 #### Iron raft
 
 The raft's blocks take **half damage** from shark bites, so there is less to repair. Taking pieces down with the
-hammer or the axe works exactly as before, and shark bait is eaten as fast as ever.
+hammer or the axe works exactly as before, and shark bait is eaten as fast as ever. The raft's outer edge wears
+**riveted iron plates**; build on and the iron moves to the new edge.
 
 #### Shared EXP
 
@@ -3873,7 +3887,8 @@ monster is worth.
 After dark the sea and the islands turn harsher: monsters have **x1.3** health and damage (on top of the world's
 monster difficulty) and the shark comes for the raft more often (it looks for a block to bite in 0.6 of the usual
 time). By day both are calmer: monsters x0.85, the shark less often (x1.25 the time). Day and night are Raft's own sky's.
-How many monsters live at each spot stays as the island's builder made it.
+How many monsters live at each spot stays as the island's builder made it. After dark their **eyes glow yellow**, so you
+can see one coming.
 
 #### Daily quest
 
@@ -3892,6 +3907,8 @@ Now and then (on about one day in eight, never before day 3) a **second shark** 
 **rust-red**, and it doesn't leave on its own: it stays until it is killed. Once it is, no other comes for **5-8 days**.
 About one rogue in five is a **giant**: twice Bruce's size, with three times his health and bites half again as hard on
 players (its bites on the raft are a normal shark's). Its banner says "A giant rogue shark".
+You can tell it from far off: the rogue has old harpoons in its back, barnacles and long scars; the **giant** also drags
+rusty anchor chains and the broken mast of a ship it sank, and its eyes glow.
 A banner says when it comes and when it dies. While it lives, the usual shark still comes back when killed; the rogue's
 body brings no new shark. It is saved with the world, keeps its colour after a load, and every player sees the same one.
 Switching the option off in a world sends a living rogue away for every player (no body, no loot; if it was the only
@@ -3903,7 +3920,8 @@ shark, a plain one comes). `RogueShark` shows where it is; the host's
 Now and then a barrel drifting in the sea is **silver** (about 1 in 40) or **golden** (about 1 in 150). Pick it up by
 hand or with the hook: besides Raft's usual barrel loot, a silver one holds **3-6 nails, 1-2 rope and 1-2 scrap**; a
 golden one **6-10 nails, 2-4 rope and 2-3 scrap**, and one in three also a battery or bolts. A banner says what was
-inside. Every player sees the same barrels shine; the extra goes to whoever picks it up. Switching the option off makes
+inside. A golden barrel has brass hoops, rubies and a jewelled lid, a silver one steel hoops and blue stones. Every
+player sees the same barrels shine; the extra goes to whoever picks it up. Switching the option off makes
 new barrels plain again.
 
 #### Storm days
@@ -3941,7 +3959,8 @@ broken and how many foundations are on the edge.
 #### Trader raft
 
 Very rarely - about once in 7 km of sailing, never in the first 3 km - a **trader's raft** comes up ahead: a small
-raft with the trader's hut, a lantern, a note, and **a stall for each offer** (three or four). Look at a stall:
+raft with the trader's hut under a sign with a pair of scales, a tall striped pennant, a lantern, a note, and **a stall
+with a striped awning for each offer** (three or four). Look at a stall:
 **[E] Trade 12 Plank for 1 Watermelon seed (3 left)**. Trading takes the price from your inventory and gives the goods;
 without the price the stall says what you are short of.
 
@@ -3958,11 +3977,20 @@ again. Every player sees the same trader with the same offers: the host brings i
 
 #### Extra upgrades
 
-Better versions of Raft's own things to craft. Each one has a strong tint of its own and a few slow **glints** in that
-colour round it (a worn one while it is worn), so an upgrade is told from its base at a glance; the titanium spear is
-a pale, almost white metal instead. One held in the hand is also a little bigger (built
+Better versions of Raft's own things to craft. Each one has a strong tint of its own, a few slow **glints** in that
+colour round it (a worn one while it is worn) and **parts of its own** built onto it: iron corners and a lock on the
+reinforced storages, a magnet on the magnet hook, a second blade on the lumber axe, exhaust pipes on the turbo engine.
+So an upgrade is told from its base at a glance; its icon has two small **arrowheads** in the corner. The titanium
+spear is a pale, almost white metal instead of a strong colour, and the newer ones, from the deep metal detector on,
+are a darker shade. One held in the hand is also a little bigger (built
 ones keep their size, so they still fit on the grid next to other pieces). It sits in the crafting menu next to
 the thing it improves (the **base**), once it is learned at the **upgrade research table** (below):
+
+![The upgrade research table and some upgrades for the raft](images/upgrades-raft.jpg)
+
+![More upgrades for the raft: storm sail, busy beehive, greenhouse box, big fridge and others](images/upgrades-more.jpg)
+
+![Some upgraded tools and weapons](images/upgrades-gear.jpg)
 
 | Upgrade | What it is | Cost | Base |
 |---|---|---|---|
@@ -4002,11 +4030,50 @@ the thing it improves (the **base**), once it is learned at the **upgrade resear
 | **Studded leather helmet** | A leather helmet with **half again the armour** (12 instead of 8), dark brown, almost black; it lasts twice as long | 2x the leather helmet | Leather helmet |
 | **Studded leather armor** | Leather body armour with **half again the armour** (18 instead of 12), dark brown, almost black; it lasts twice as long | 2x the leather armour | Leather body armour |
 | **Studded leather greaves** | Leather greaves with **half again the armour** (12 instead of 8), dark brown, almost black; they last twice as long | 2x the leather greaves | Leather greaves |
+| **Deep metal detector** | A metal detector that **beeps twice as often**, so a find is homed in on faster; it lasts twice as long | 2x the metal detector | Metal detector |
+| **Long shovel** | A shovel that **digs half again as far** away; it lasts twice as long | 2x the shovel | Shovel |
+| **Long sweep net** | A sweep net that **catches half again as far** away; it lasts twice as long | 2x the sweep net | Sweep net |
+| **Sharp shears** | Shears that **reach half again as far**; they last twice as long | 2x the shears | Shears |
+| **Rapid net launcher** | A net launcher that **reloads and fires again twice as fast** and **shoots half again as far**; it lasts twice as long | 2x the net launcher | Net launcher |
+| **Sturdy fishing rod** | A fishing rod on which **fish bite twice as fast**; it lasts twice as long | 2x the fishing rod | Fishing rod |
+| **Quick hook** | A scrap hook that **pulls in half again as fast** and **picks things up twice as fast**; it lasts twice as long | 2x the scrap hook | Scrap hook |
+| **Hardened spear** | A wooden spear that **hits half again as hard**; it lasts twice as long | 2x the wooden spear | Wooden spear |
+| **Reinforced small storage** | A small storage with **half as many slots again** | 2x the small storage | Small storage |
+| **Reinforced storage box** | A storage with **half as many slots again** | 2x the storage | Storage |
+| **Quick grill** | A simple grill that **cooks twice as fast** | 2x the simple grill | Simple grill |
+| **Induction grill** | An electric grill that **cooks twice as fast** | 2x the electric grill | Electric grill |
+| **Arc furnace** | An electric smelter that **smelts twice as fast** | 2x the electric smelter | Electric smelter |
+| **Long net** | A simple collection net that catches from a **twice as wide** area and holds **twice as many** items | 2x the simple net | Simple collection net |
+| **Greenhouse bed** | A medium crop plot that **waters itself**: its plants never go dry | 2x the medium crop plot | Medium crop plot |
+| **Advanced greenhouse** | An advanced large crop plot that **waters itself** | 2x the advanced large crop plot | Advanced large crop plot |
+| **Comfy hammock** | Sleeping heals **twice as fast** and makes you half as hungry and thirsty; you wake up from death with **75%** health, food and water | 2x the hammock | Hammock |
+| **Winch anchor** | An advanced stationary anchor that **drops and weighs twice as fast** | 2x the advanced stationary anchor | Advanced stationary anchor |
+| **Roaring fireplace** | A fireplace that lights **twice as far** and half again as bright | 2x the fireplace | Fireplace |
+| **Sharp axe** | A metal axe that **takes building pieces apart twice as fast**; it lasts twice as long | 2x the metal axe | Metal axe |
+| **Flint axe** | A stone axe that **takes building pieces apart twice as fast**; it lasts twice as long | 2x the stone axe | Stone axe |
+| **Weighted hook** | A plastic hook that **pulls in half again as fast** and **picks things up twice as fast**; it lasts twice as long | 2x the plastic hook | Plastic hook |
+| **Quick purifier** | A simple purifier that **purifies twice as fast** | 2x the simple purifier | Simple purifier |
+| **Rapid purifier** | An advanced purifier that **purifies twice as fast** | 2x the advanced purifier | Advanced purifier |
+| **Twin-pump purifier** | An electric purifier that gives **twice as much fresh water** for the same charge | 2x the electric purifier | Electric purifier |
+| **Fast biofuel refiner** | A biofuel refiner that works **twice as fast** | 2x the biofuel refiner | Biofuel refiner |
+| **Industrial biofuel refiner** | An advanced biofuel refiner that works **twice as fast** | 2x the advanced biofuel refiner | Advanced biofuel refiner |
+| **Wide sprinkler** | A sprinkler that also waters crop plots up to **twice as far** away; each plot takes water and charge as usual | 2x the sprinkler | Sprinkler |
+| **Busy beehive** | A beehive whose bees make honey **twice as fast** (it needs flowers near it like Raft's) | 2x the beehive | Beehive |
+| **Storm sail** | A sail that steers like Raft's, and while it is open the raft **drifts 40% faster**; two open ones make it 80%, more add nothing. With engines running the engines set the speed | 2x the sail | Sail |
+| **Greenhouse box** | A small crop plot that **waters itself**: its plant never goes dry | 2x the small crop plot | Small crop plot |
+| **Advanced greenhouse box** | An advanced small crop plot that **waters itself** | 2x the advanced small crop plot | Advanced small crop plot |
+| **Advanced greenhouse bed** | An advanced medium crop plot that **waters itself** | 2x the advanced medium crop plot | Advanced medium crop plot |
+| **Evergreen grass plot** | A grass plot that **waters itself**: its grass never goes dry | 2x the grass plot | Grass plot |
+| **Big fridge** | **A fridge you can build**, which Raft has no recipe for, with **half as many slots** again | 20 plastic, 8 metal ingots, 4 hinges, 2 circuit boards | Fridge |
+| **Deep cupboard** | A large cupboard with **half as many slots again** | 2x the large cupboard | Large cupboard |
+| **Spring anchor** | A stationary anchor that **drops and weighs twice as fast** | 2x the stationary anchor | Stationary anchor |
+| **Blazing fire basket** | A fire basket that lights **twice as far** and half again as bright | 2x the fire basket | Fire basket |
+| **Cosy simple bed** | A simple bed in which sleeping heals **twice as fast** and makes you half as hungry and thirsty; you wake up from death with **75%** health, food and water | 2x the simple bed | Simple bed |
+| **Iron scarecrow** | A simple scarecrow that **never wears out**: seagulls can't peck it to pieces | 2x the scarecrow | Scarecrow |
 
-None of them needs a new model: they are Raft's own machines and tools, each in a colour of its own (worn ones are tinted
-while they are worn). Raft's purifiers, biofuel refiner and beehive have
-no upgrade, and neither does the sail (it only steers). A removed reinforced storage, titanium grill or blast furnace
-gives back what it holds, as the base does.
+They are Raft's own machines and tools with new parts and a colour of their own (worn ones only while they are worn), so
+they work, fit and are picked up like the thing they improve. Every player sees the same parts. A removed reinforced
+storage, big fridge, titanium grill or blast furnace gives back what it holds, as the base does.
 
 The large battery fits **every machine that takes a battery** (electric grill, electric smelter, electric purifier,
 juicer, recycler, sprinkler, the Receiver) and charges in the **battery charger** like a battery: twice as long, for
@@ -4024,12 +4091,18 @@ same mods for that world, so its saved upgrades stay what they were.
 
 The upgrades are learned at a research table of their own, not with their base: learning the battery doesn't teach
 the large battery. With the option on, the **upgrade research table** is in the crafting menu from the start, next to
-Raft's research table. It is Raft's research table in **violet** and costs **four times** as much.
+Raft's research table. It is Raft's research table in **violet**, with a brass frame, tools and a slowly turning crystal
+of its own, and costs **four times** as much.
 
 It works like Raft's table. Put an item in its slot and press **Research**. The menu lists only the upgrades, with the
 items each one needs; an upgrade can be learned once **every item it costs** is researched there (one of each - a
 titanium grill needs the advanced grill's items and titanium). Press **Learn** and every player can craft it. Raft's
 own things are not in this menu, and the upgrades are not in Raft's.
+
+The list starts with the upgrades that are **ready to learn**, then those with the fewest items left to research; learned
+ones are last. Beside the slot it says how many are learned and how many are ready. **Point at an upgrade** to read
+what it does, which items are still to be researched (green: you carry one) and what it costs, with how many of each you have. **Point at a research item** to read whether it is researched
+here, how many you carry and which upgrades it is for. The research items you carry and can research come first.
 
 The two tables keep **separate** research: what you research at Raft's table doesn't count at the upgrade table, and
 the other way round: an item researched at Raft's table has to be researched again here for an upgrade that
@@ -4052,8 +4125,8 @@ nothing to catch, nothing it does to you - so it pays to look up now and then.
 - **When:** on about two days in five (about three times in a week of Raft days, never on the first two days), at one
   hour of that day: half of them by day (8:00-18:00), half at night (21:00-3:00). Which days and hours come from the
   world's seed, so a loaded world has the same ones. A day slept through misses its saucer.
-- **What it looks like:** a flat metal disc in a **new colour every time**, with a glass dome on top, a dark underside, a
-  rim band and a ring of rim lights that blink round as it **spins**; it bobs and sways a little as it flies.
+- **What it looks like:** a flat metal disc in a **new colour every time**, with two pilots under a glass dome, a dark
+  underside with engines, a rim band and a ring of rim lights that blink round as it **spins**; it bobs and sways a little as it flies.
 - **At night** it **glows green or purple**: the rim lights take that colour, a soft halo shines around it and a light
   under it lights its underside. By day only the rim lights shine.
 - **Every player sees the same saucer at the same time:** the host picks its colour, glow, path and speed and sends them
@@ -4066,7 +4139,8 @@ On about **one night in four** the sea around the raft **glows blue**. Tiny ligh
 under them, thicker close to the raft, in deep blue, cyan and now and then nearly white; soft blue patches light the
 water here and there, and a blue light low over the water lights the raft from below. Swim, and the water **sparks**
 around you. Raft's **fish shine** and leave a few sparks behind them; a cast bobber has a ring of sparks, and when a
-fish takes the bait it **flashes**.
+fish takes the bait it **flashes**. **Glowing jellyfish** in blue, violet and green drift round the raft like lanterns, most of
+them with the bell over the waves; each beat of the bell lights the water round it. They do nothing to you.
 
 - **Fish bite faster:** on a glowing night the wait for a bite with a fishing rod is **halved** (on top of the
   titanium rod of Extra upgrades). Otherwise the glow is only there to look at.
@@ -4132,6 +4206,8 @@ swipe: about every seven seconds each one **rears up for a second and slams down
 - **When:** on about **one day in eight from day 8** (never before), at a time in that day (1-10 minutes after the day starts while you
   play); with **Storm seas** on also in about **one storm in four**. Which days and storms, the floor it grabs and the
   floors beside it that go all come from the world's seed. A raft of **8 floors or fewer** is never grabbed. It **never comes near land**: while the raft is within 80 m of an island's shore (Raft's own or a custom one) a due arm waits, checking every half minute, until the raft is in open sea or the day ends.
+- **What it looks like:** thick wet arms with two rows of suckers and claws at the tips, and out in the water **the
+  kraken's head** comes up and watches the raft with two lit eyes. The head only looks; there is nothing to hit there.
 - **Colour:** each kraken arm (the whole sighting) is purple 3 times in 4, else greenish (1 in 8) or bluish (1 in 8); every player's PC shows the same colour.
 - **Every player sees the same arms on the same floor,** and hits from every player count: the host decides when it
   comes, counts the hits and tears the floors with Raft's own block removal, so every raft loses the same floors. A
@@ -4198,7 +4274,8 @@ The host's choice; it can be changed in a running world.
 
 On about **one night in four** a **ghost ship** comes up out of the dark a while after nightfall and drifts past the
 raft, close enough to **swim or sail to**: a wrecked ship of Raft's own pieces - a foundation hull with a pointed bow,
-a stern cabin with a roof, railings, a mast with a flag and a torn sail, an anchor and lanterns - lit by a pale
+a stern cabin with a roof, railings, a flag, a broken mast with torn glowing sails, the bare ribs of its hull, a
+**horned skull at the bow**, an anchor and lanterns - lit by a pale
 **cyan glow** in a thin mist. Climb aboard by the ladders on either side.
 
 - **Its loot is good:** a large chest (the ghost ship's hoard: titanium, explosive goo, circuit boards, a battery,

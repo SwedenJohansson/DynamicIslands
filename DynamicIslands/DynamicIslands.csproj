@@ -187,6 +187,12 @@
     <Compile Include="ReadyPieces.cs" />
     <Compile Include="LaserBeam.cs" />
     <Compile Include="UpgradeTable.cs" />
+    <Compile Include="OptionLooks.cs" />
+    <Compile Include="OptionParts.cs" />
+    <Compile Include="OptionPartsSpecs.cs" />
+    <Compile Include="UpgradeParts.cs" />
+    <Compile Include="UpgradePartsMesh.cs" />
+    <Compile Include="UpgradePartsSpecs.cs" />
     <Compile Include="GenFeatures.cs" />
     <Compile Include="PcCheck.cs" />
     <Compile Include="VersionMismatch.cs" />
@@ -269,6 +275,8 @@
     <Compile Include="WhaleBreach.cs" />
     <Compile Include="DevTestsWhaleBreach.cs" />
     <Compile Include="Kraken.cs" />
+    <Compile Include="KrakenLooks.cs" />
+    <Compile Include="KrakenMesh.cs" />
     <Compile Include="DevTestsKraken.cs" />
     <Compile Include="DevTestsMpKraken.cs" />
     <Compile Include="DevTestsUfo.cs" />
@@ -357,6 +365,11 @@
     <Compile Include="DevTestsLevels.cs" />
     <Compile Include="DevTestsLevelsMore.cs" />
     <Compile Include="DevTestsUpgradeShots.cs" />
+    <Compile Include="DevTestsModels.cs" />
+    <Compile Include="DevTestsOptionLooks.cs" />
+    <Compile Include="DevTestsUpgradeParts.cs" />
+    <Compile Include="DevTestsUpgradeGear.cs" />
+    <Compile Include="DevTestsRaftUpgrades.cs" />
     <Compile Include="DevTestsShowcase.cs" />
     <Compile Include="DevTestsMoreB.cs" />
     <Compile Include="ChoiceWindow.cs" />
@@ -416,6 +429,7 @@
     <Compile Include="DevTestsBossHits.cs" />
     <Compile Include="DevTestsStudded.cs" />
     <Compile Include="DevTestsUpgradeTableMp.cs" />
+    <Compile Include="DevTestsUpgradesMp.cs" />
     <Compile Include="DevTestsGapPieces.cs" />
     <Compile Include="DevTestsGapWorld.cs" />
     <Compile Include="DevTestsGapWorld1104.cs" />

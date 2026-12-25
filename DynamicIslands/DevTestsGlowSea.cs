@@ -14,7 +14,7 @@ namespace DynamicIslands
 	{
 		#region Bioluminescent sea
 
-		[ConsoleCommand(name: "CIGlowSea", docs: "Dev, world (host): the option Bioluminescent sea - the night's roll comes from the seed and the night (the same twice, about 1 in 4); off: no glow, fishing as usual; on, a glowing night forced: the sparks, patches, light and the water's glow show, the fishing wait is halved, two pictures (glowsea_1, glowsea_2); then off again: all gone, the water as before")]
+		[ConsoleCommand(name: "CIGlowSea", docs: "Dev, world (host): the option Bioluminescent sea - the night's roll comes from the seed and the night (the same twice, about 1 in 4); off: no glow, fishing as usual; on, a glowing night forced: the sparks, patches, light and the water's glow show, the fishing wait is halved, jellyfish swim round the raft, four pictures (glowsea_1 to 4); then off again: all gone, the water as before")]
 		public static void GlowSeaTestCommand() { StartTest(GlowSeaRoutine()); }
 
 		/// <summary>The wait Raft's bobber gets for a fish when Raft asks for <paramref name="wait"/> s (through the GlowSea patch).</summary>
@@ -96,6 +96,17 @@ namespace DynamicIslands
 				Vector3 side = Vector3.Cross(Vector3.up, fwd);
 				yield return CameraShot(c - fwd * 9f + side * 5f + Vector3.up * 6f, c + fwd * 10f - side * 2f, "glowsea_1");
 				yield return CameraShot(c + side * 16f + Vector3.up * 1.4f, c + Vector3.up * 0.5f, "glowsea_2");
+				// The jellyfish: some round the raft, most with the bell over the waves; a picture of one from near by and from the raft
+				int jellies = GlowSea.Look != null ? GlowSea.Look.JellyCount : 0;
+				Transform jelly = GlowSea.Look != null ? GlowSea.Look.NearestJelly(c) : null;
+				Check(ref ok, jellies >= 5 && jelly != null && jelly.position.y < 0.5f, jellies + " jellyfish, the nearest " + (jelly != null ? Vector3.Distance(jelly.position, c).ToString("0") + " m from the raft at height " + jelly.position.y.ToString("0.0") : "none"));
+				int afloat = GlowSea.Look != null ? GlowSea.Look.JellyAfloat : 0;
+				Check(ref ok, afloat >= 3, afloat + " jellyfish with the glowing bell over the waves");
+				if (jelly != null)
+				{
+					yield return CameraShot(jelly.position + new Vector3(2.4f, 1.5f, 1.2f), jelly.position + Vector3.up * 0.3f, "glowsea_3");
+					yield return CameraShot(c + Vector3.up * 3f, jelly.position, "glowsea_4");
+				}
 
 				// Off again: all gone, the water as before
 				GlowSea.TestGlow = false;

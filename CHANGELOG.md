@@ -10,6 +10,37 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **19 new extra upgrades** (players): for the hand a deep metal detector (beeps twice as often), a long shovel, a long
+  sweep net and sharp shears (reach half again as far), a rapid net launcher, a sturdy fishing rod, a quick hook and a
+  hardened spear; for the raft a reinforced small storage and storage box (half as many slots again), a quick grill, an
+  induction grill and an arc furnace (twice as fast), a long net, a greenhouse bed and an advanced greenhouse (water
+  themselves), a comfy hammock, a winch anchor and a roaring fireplace. Learned at the upgrade research table like the others.
+- **21 more extra upgrades** (players), for things that had none yet: a storm sail (the raft drifts 40% faster while it is
+  open, 80% with two), a wide sprinkler (reaches twice as far), a busy beehive (honey twice as fast), a quick, a rapid and
+  a twin-pump purifier, a fast and an industrial biofuel refiner (twice as fast), a greenhouse box, an advanced greenhouse
+  box and bed and an evergreen grass plot (water themselves), a big fridge (one you can build: Raft has no recipe for a
+  fridge) and a deep cupboard, both with half as many slots again,
+  a spring anchor, a blazing fire basket, a cosy simple bed, an iron scarecrow (never wears out), a sharp axe, a flint axe
+  and a weighted hook. Learned at the upgrade research table like the others.
+- **Every extra upgrade has 3D parts of its own** (players): until now an upgrade was Raft's model in another colour.
+  All of them, the earlier ones and the upgrade research table too, now have new parts built onto them, so you can tell
+  them by their shape. Their icons have two small arrowheads in the corner.
+- **The World settings show in the world** (players): what a setting changes now has a look of its own.
+  - **Monster difficulty:** on **Fierce** the animals that fight you have scars, on **Savage** bone spikes, on
+    **Nightmare** armour of bone with embers under it and lit eyes. Sharks, warthogs, pigs, bears, hyenas, rats,
+    screechers, puffer fish, angler fish and roaches. With **Night is dangerous** on, their eyes glow after dark.
+  - **Rogue shark:** harpoons, barnacles and old scars; the **giant** one drags anchor chains and a ship's broken mast.
+  - **Kraken arm:** real tentacles with suckers and claws, and a head that watches the raft from the water.
+  - **UFO sightings:** a proper saucer with two pilots under a glass dome. **Bioluminescent sea:** glowing jellyfish
+    swim round the raft.
+  - **Ghost ship:** a horned skull at the bow, broken ribs, a mast with torn glowing sails. **Ghost rafts** fly a
+    ragged flag with a light that still burns; the **trader** has a sign, striped awnings and bunting.
+  - **Silver & golden barrels** have hoops and jewels, **Iron raft** puts riveted iron on the raft's outer edge, and
+    **private storages** wear a padlock with a tag in their builder's colour.
+- **Upgrade research table: a clearer menu** (players): what is ready to learn comes first, then what needs the fewest
+  items; the order no longer changes each time you open it, and a line beside the slot says how many are learned and
+  how many are ready. Point at an upgrade to read which items are still to be researched, what it costs and how much of
+  it you carry; point at a research item to read which upgrades it is for.
 - **Fixed: Bosses that knocked you out with one slap** (players, thanks for the report from Star Fort): five islands
   (Star Fort, The Great Fen, The Last Kingdom, Primeval Park and Twin Forges) have Raft's mother bear as their boss and
   made her hit twice as hard or more, which is a player's whole health at once. No animal on an island takes more than 60

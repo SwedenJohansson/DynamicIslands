@@ -879,7 +879,7 @@ namespace DynamicIslands.Editor
 			{
 				Material m = r.sharedMaterial;
 				string n = (r.name + " " + (m != null ? m.name : "")).ToLowerInvariant();
-				if (n.Contains("net") || n.Contains("nametag")) continue;
+				if (n.Contains("net") || n.Contains("nametag") || UpgradeParts.IsPart(r)) continue;
 				if (!list.Contains(r)) list.Add(r);
 			}
 			return list;
