@@ -91,7 +91,7 @@ namespace DynamicIslands.Editor
 				.K("body", 0.55f, -7f, 0f, 0f, 0f, 0.07f, -0.05f).K("body", 0.72f, 9f, 0f, 0f, 0f, 0.09f, 0.18f).K("body", 1.0f, 3f, 0f, 0f, 0f, 0.03f, 0.10f).K("jaw", 0.5f, 22f, 0f, 0f).K("jaw", 0.75f, 0f, 0f, 0f), 0.72f)
 		},
 		new MonsterClip(0.6f).K("body", 0.1f, -7f, 0f, 5f, 0f, 0.06f, -0.05f).K("body", 0.28f, 3f, 0f, -2f, 0f, 0.02f, 0f).K("neck", 0.12f, -16f, 10f, 0f).K("jaw", 0.1f, 22f, 0f, 0f),
-		new MonsterClip(2.0f, true).K("body", 0.4f, -8f, 0f, 8f, 0f, 0.10f, 0f).K("body", 0.75f, 6f, 0f, -12f, 0f, 0.12f, 0f).K("body", 1.35f, 0f, 0f, -88f, -0.1f, 0.50f, 0f).K("body", 1.5f, 0f, 12f, -84f, -0.12f, 0.53f, 0f).K("body", 1.65f, 0f, 20f, -90f, -0.14f, 0.50f, 0f).K("body", 2.0f, 0f, 22f, -90f, -0.14f, 0.50f, 0f).K("neck", 0.5f, -20f, 0f, 0f).K("neck", 1.4f, 0f, 0f, -4f).K("jaw", 0.4f, 24f, 0f, 0f).K("jaw", 1.6f, 14f, 0f, 0f))
+		new MonsterClip(2.0f, true).K("body", 0.4f, -8f, 0f, 8f, 0f, 0.10f, 0f).K("body", 0.75f, 6f, 0f, -12f, 0f, 0.12f, 0f).K("body", 1.35f, 0f, 0f, -99f, -0.1f, 0.50f, 0f).K("body", 1.5f, 0f, 12f, -93f, -0.12f, 0.51f, 0f).K("body", 1.65f, 0f, 20f, -99f, -0.14f, 0.50f, 0f).K("body", 2.0f, 0f, 22f, -99f, -0.14f, 0.50f, 0f).K("neck", 0.5f, -20f, 0f, 0f).K("neck", 1.4f, 0f, 0f, -4f).K("jaw", 0.4f, 24f, 0f, 0f).K("jaw", 1.6f, 14f, 0f, 0f))
 		{ stem = Rig.Find("stem"); neck = Rig.Find("neck"); head = Rig.Find("head"); jaw = Rig.Find("jaw"); }
 		public override void Moved(Vector3 by) { base.Moved(by); stand += by; from += by; }
 		protected override void Begin() { begun = false; }

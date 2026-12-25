@@ -337,6 +337,17 @@ namespace DynamicIslands.Editor
 
 		Vector3 Put(Vector3 w) { w.y = GroundAt(w) + 0f; return w; }
 
+		/// <summary>Tests: how far the standing feet are over (or, below zero, under) the ground: the lowest and the highest (-99: no feet).</summary>
+		public void Soles(out float low, out float high)
+		{
+			low = high = -99f; bool any = false;
+			foreach (MonsterLeg l in legs)
+			{
+				if (l.Up) continue; int j = l.Foot >= 0 ? l.Foot : l.Knee; Vector3 p = ToWorld(Rig.Point(j, l.Sole)); float d = p.y - GroundAt(p);
+				if (!any) { low = high = d; any = true; } else { low = Mathf.Min(low, d); high = Mathf.Max(high, d); }
+			}
+		}
+
 		/// <summary>The body's height and lean from the ground under its feet.</summary>
 		void Lean(float dt)
 		{

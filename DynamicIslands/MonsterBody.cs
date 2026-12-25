@@ -25,6 +25,8 @@ namespace DynamicIslands.Editor
 		public bool Awake = true, Frozen;
 		/// <summary>This attack has hit this machine's player already (a dash hits once).</summary>
 		public bool Struck;
+		/// <summary>Where the front of a charge was the frame before (null: it hasn't begun).</summary>
+		public Vector3? DashAt;
 		public float ActTime { get { return Act < 0 ? 0f : Time.time - ActStart; } }
 		public float Scale { get { return Ai != null ? Mathf.Max(0.05f, Ai.scaledSize) : 1f; } }
 		public bool Dead { get { return deadAt >= 0f; } }
@@ -274,7 +276,7 @@ namespace DynamicIslands.Editor
 		/// <summary>An attack begins here (every machine; the host decided it).</summary>
 		public void Play(int act, Vector3 target)
 		{
-			Act = act; ActStart = Time.time; ActTarget = target; hitsDone = 0; Struck = false; Awake = true; Frozen = false;
+			Act = act; ActStart = Time.time; ActTarget = target; hitsDone = 0; Struck = false; DashAt = null; Awake = true; Frozen = false;
 			MonsterSounds.Play(Kind, "act" + act, transform.position, Scale);
 		}
 

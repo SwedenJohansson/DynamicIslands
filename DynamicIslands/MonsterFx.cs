@@ -95,11 +95,12 @@ namespace DynamicIslands.Editor
 			MonsterAttack a = act >= 0 && act < b.Kind.Attacks.Length ? b.Kind.Attacks[act] : null;
 			if (a == null || a.Reach != MonsterReach.Dash || t < a.GoFrom || t > a.GoTo + 0.06f) return;
 			if (b.Kind.Name == "TinLion" && UnityEngine.Random.value < 0.4f) Dust(b.OnGround(b.transform.position - b.Holder.forward * 0.6f * b.Scale), 0.5f * b.Scale, 3, Sand);
-			if (b.Struck) return;
+			// (the whole way since the last frame counts: on a slow machine it is metres further at once)
+			float s = b.Scale; Vector3 head = b.Middle + b.Holder.forward * a.Ahead * s, was = b.DashAt ?? head; b.DashAt = head; if (b.Struck) return;
 			Network_Player me = Me; if (!CanBeHit(me, b.Kind.Water)) return;
-			float s = b.Scale; Vector3 chest = me.FeetPosition + Vector3.up * 0.9f, head = b.Middle + b.Holder.forward * a.Ahead * s, d = chest - head;
+			Vector3 chest = me.FeetPosition + Vector3.up * 0.9f, way = head - was; float along = way.sqrMagnitude > 0.0001f ? Mathf.Clamp01(Vector3.Dot(chest - was, way) / way.sqrMagnitude) : 1f; Vector3 d = chest - (was + way * along);
 			if (!b.Kind.Water) { if (Mathf.Abs(d.y) > b.Kind.Height * 0.5f * s + 0.9f) return; d.y = 0f; }
-			if (d.magnitude > a.Radius * s + 0.3f || Between(b, b.Middle, chest)) return;
+			if (d.magnitude > a.Radius * s + 0.3f || Between(b, was + way * along - b.Holder.forward * a.Ahead * s, chest)) return;
 			b.Struck = true; Strike(b, a, b.transform.position);
 		}
 
@@ -121,7 +122,7 @@ namespace DynamicIslands.Editor
 
 		#region Dust and the like
 
-		public static readonly Color Sand = new Color(0.80f, 0.70f, 0.52f, 0.55f), Stone = new Color(0.62f, 0.58f, 0.52f, 0.6f), Pale = new Color(0.86f, 0.82f, 0.74f, 0.5f), Ice = new Color(0.85f, 0.95f, 1f, 0.6f), Moth = new Color(0.78f, 0.62f, 0.95f, 0.5f);
+		public static readonly Color Sand = new Color(0.80f, 0.70f, 0.52f, 0.55f), Stone = new Color(0.62f, 0.58f, 0.52f, 0.6f), Pale = new Color(0.86f, 0.82f, 0.74f, 0.5f), Ice = new Color(0.85f, 0.95f, 1f, 0.6f), Moth = new Color(0.62f, 0.38f, 0.90f, 0.85f);
 		static ParticleSystem puffs, bits;
 
 		static ParticleSystem Make(string name, float gravity, float grow)
@@ -276,7 +277,7 @@ namespace DynamicIslands.Editor
 		}
 		void Draw()
 		{
-			float end = A.Ahead * Size, on = Mathf.Clamp01((end - r) / (0.35f * end)) * 0.85f, h = 0.42f * Mathf.Min(1.4f, Size);
+			float end = A.Ahead * Size, on = Mathf.Clamp01((end - r) / (0.35f * end)) * Mathf.Clamp01((r - 0.7f * Size) / (0.8f * Size)) * 0.85f, h = 0.42f * Mathf.Min(1.4f, Size);
 			for (int i = 0; i < N; i++)
 			{
 				float a = i * Mathf.PI * 2f / N; Vector3 d = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)); if ((Time.frameCount + i) % 3 == 0 || T == 0f) high[i] = Ground(transform.position + d * r, 1.6f, 2.5f) - transform.position.y;
@@ -333,12 +334,12 @@ namespace DynamicIslands.Editor
 	sealed class MonsterCloud : MonsterThing
 	{
 		public const float Lasts = 5f, Every = 0.8f; float puff, tick;
-		public static void Start(MonsterBody b, MonsterAttack a, Vector3 at) { MonsterCloud m = Make<MonsterCloud>("MonsterCloud", b, a, at); m.tick = 0.5f; for (int i = 0; i < 26; i++) m.Puff(0.4f); }
-		void Puff(float share) { Vector3 o = UnityEngine.Random.insideUnitSphere * A.Radius * Size * Mathf.Min(1f, share + 0.6f); o.y *= 0.55f; Color c = MonsterFx.Moth; c.a *= UnityEngine.Random.Range(0.35f, 0.8f); MonsterFx.Emit(MonsterFx.Puffs, transform.position + o, UnityEngine.Random.insideUnitSphere * 0.3f, c, UnityEngine.Random.Range(0.9f, 1.8f) * Size, UnityEngine.Random.Range(1.2f, 2.2f)); if (UnityEngine.Random.value < 0.5f) MonsterFx.Emit(MonsterFx.Puffs, transform.position + o, UnityEngine.Random.insideUnitSphere * 0.4f, new Color(1f, 0.92f, 0.6f, 0.9f), 0.06f, 1.4f); }
+		public static void Start(MonsterBody b, MonsterAttack a, Vector3 at) { MonsterCloud m = Make<MonsterCloud>("MonsterCloud", b, a, at); m.tick = 0.5f; for (int i = 0; i < 44; i++) m.Puff(0.4f); }
+		void Puff(float share) { Vector3 o = UnityEngine.Random.insideUnitSphere * A.Radius * Size * Mathf.Min(1f, share + 0.6f); o.y *= 0.55f; Color c = MonsterFx.Moth; c.a *= UnityEngine.Random.Range(0.55f, 1f); MonsterFx.Emit(MonsterFx.Puffs, transform.position + o, UnityEngine.Random.insideUnitSphere * 0.3f, c, UnityEngine.Random.Range(0.9f, 1.8f) * Size, UnityEngine.Random.Range(1.2f, 2.2f)); if (UnityEngine.Random.value < 0.5f) MonsterFx.Emit(MonsterFx.Puffs, transform.position + o, UnityEngine.Random.insideUnitSphere * 0.4f, new Color(1f, 0.92f, 0.6f, 0.9f), 0.06f, 1.4f); }
 		void Update()
 		{
 			T += Time.deltaTime; if (T > Lasts) { Destroy(gameObject); return; }
-			puff += Time.deltaTime; while (puff > 0.045f && T < Lasts - 1.2f) { puff -= 0.045f; Puff(1f); }
+			puff += Time.deltaTime; while (puff > 0.03f && T < Lasts - 1.2f) { puff -= 0.03f; Puff(1f); }
 			if (T < tick) return;
 			tick = T + Every; Vector3 feet; bool ground; if (Of == null || !MonsterFx.Feet(out feet, out ground)) return;
 			Vector3 d = feet + Vector3.up * 0.9f - transform.position; d.y *= 0.8f; if (d.magnitude < A.Radius * Size + 0.2f) MonsterFx.Struck(Of, A, transform.position);

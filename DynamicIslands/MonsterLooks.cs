@@ -11,7 +11,7 @@ namespace DynamicIslands.Editor
 {
 	/// <summary>
 	/// The monsters' models: read from the mod's files (monsters\Name.mon and its three pictures) the first time one is needed.
-	/// The file is read on another thread; the mesh and the pictures are made on the main one, one a frame.
+	/// Unpacking and packing them happens on another thread (MonsterPictures); the mesh and the pictures are made on the main one, one a frame.
 	/// </summary>
 	public static class MonsterLooks
 	{
@@ -52,29 +52,22 @@ namespace DynamicIslands.Editor
 		{
 			while (queue.Count > 0)
 			{
-				Look l = queue.Dequeue(); string name = l.Name; byte[] file = null; MonsterShape shape = null; Exception wrong = null; bool done = false;
-				try { file = RaftIslands.ModFile(Folder + "/" + name + ".mon"); } catch (Exception e) { wrong = e; }
-				if (file == null || file.Length == 0) { l.Failed = true; Debug.LogError("[CUSTOM ISLANDS] " + name + " has no model in the mod" + (wrong != null ? ": " + wrong.Message : "")); continue; }
-				ThreadPool.QueueUserWorkItem(_ =>
-				{
-					try { using (var s = new DeflateStream(new MemoryStream(file), CompressionMode.Decompress)) shape = MonsterShape.Read(s); l.Boxes = BoxesOf(shape); }
-					catch (Exception e) { wrong = e; }
-					done = true;
-				});
+				Look l = queue.Dequeue(); string name = l.Name; var files = new byte[4][]; string[] ends = { ".mon", "_c.jpg", "_n.jpg", "_m.jpg" };
+				for (int i = 0; i < files.Length; i++) { int n = i; Timed(name + ends[n] + " read", () => files[n] = RaftIslands.ModFile(Folder + "/" + name + ends[n])); yield return null; }
+				if (files.Any(f => f == null || f.Length == 0)) { l.Failed = true; Debug.LogError("[CUSTOM ISLANDS] " + name + " has no model in the mod"); continue; }
+				Worked w = null; Exception wrong = null; bool done = false;
+				ThreadPool.QueueUserWorkItem(_ => { try { w = Work(files); } catch (Exception e) { wrong = e; } done = true; });
 				while (!done) yield return null;
-				if (shape == null) { l.Failed = true; Debug.LogError("[CUSTOM ISLANDS] The monster " + name + "'s model can't be read: " + wrong); continue; }
-				l.Shape = shape;
-				Timed(name + " mesh", () => l.Mesh = MeshOf(name, shape));
-				yield return null;
-				Texture2D c = null, n = null, m = null;
-				Timed(name + " colours", () => c = Picture(name + "_c.jpg", false, TextureFormat.DXT1)); yield return null;
-				Timed(name + " bumps", () => n = Picture(name + "_n.jpg", true, TextureFormat.RGB24)); yield return null;
-				Timed(name + " shine", () => m = Picture(name + "_m.jpg", true, TextureFormat.RGB24)); yield return null;
-				Texture2D shine = null, glow = null;
-				Timed(name + " shine map", () => Split(name, m, c, out shine, out glow)); yield return null;
-				Timed(name + " material", () => l.Material = MaterialOf(name, c, n, shine, glow));
-				foreach (Texture t in new Texture[] { c, n, shine, glow }) if (t != null) l.Pictures.Add(t);
-				if (m != null) UnityEngine.Object.Destroy(m);
+				if (w == null) { l.Failed = true; Debug.LogError("[CUSTOM ISLANDS] The monster " + name + "'s model can't be read: " + wrong); continue; }
+				l.Shape = w.Shape; l.Boxes = w.Boxes;
+				Timed(name + " mesh", () => l.Mesh = MeshOf(name, w.Shape)); yield return null;
+				Texture2D c = null, n2 = null, shine = null, glow = null;
+				Timed(name + " colours", () => c = Picture(name + "_c", w.Colours, TextureFormat.DXT1, w.ColoursPacked, false)); yield return null;
+				Timed(name + " bumps", () => n2 = Picture(name + "_n", w.Bumps, TextureFormat.BC5, w.BumpsPacked, true)); yield return null;
+				Timed(name + " shine", () => { shine = new Texture2D(w.ShineW, w.ShineH, TextureFormat.RGBA32, true, true) { name = "CI_" + name + "_shine", filterMode = FilterMode.Trilinear }; shine.SetPixels32(w.Shine); shine.Apply(true, true); }); yield return null;
+				if (w.Glow != null) { Timed(name + " glow", () => glow = Picture(name + "_glow", w.Glow, TextureFormat.DXT1, w.GlowPacked, false)); yield return null; }
+				Timed(name + " material", () => l.Material = MaterialOf(name, c, n2, shine, glow));
+				foreach (Texture t in new Texture[] { c, n2, shine, glow }) if (t != null) l.Pictures.Add(t);
 				l.Ready = true;
 				yield return null;
 			}
@@ -89,39 +82,35 @@ namespace DynamicIslands.Editor
 			if (ms > LongestStep) { LongestStep = ms; LongestWhat = what; }
 		}
 
-		static Texture2D Picture(string file, bool linear, TextureFormat format)
+		/// <summary>What the other thread made of a monster's files: ready for the graphics card.</summary>
+		sealed class Worked
 		{
-			byte[] b = RaftIslands.ModFile(Folder + "/" + file);
-			if (b == null || b.Length == 0) { Debug.LogError("[CUSTOM ISLANDS] Missing in the mod: " + Folder + "/" + file); return null; }
-			// (4 x 4 to start with: Unity makes no packed picture smaller than one block, and a packed one stays packed when the file is read in)
-			Texture2D t;
-			try { t = new Texture2D(4, 4, format, true, linear); } catch (UnityException) { t = new Texture2D(4, 4, TextureFormat.RGB24, true, linear); }
-			t.name = "CI_" + Path.GetFileNameWithoutExtension(file);
-			// (the shine picture stays readable: it is taken apart)
-			t.LoadImage(b, !file.EndsWith("_m.jpg"));
-			t.anisoLevel = 4; t.filterMode = FilterMode.Trilinear;
-			return t;
+			public MonsterShape Shape; public List<KeyValuePair<int, Bounds>> Boxes; public MonsterPictures.Pixels Colours, Bumps, Glow; public byte[] ColoursPacked, BumpsPacked, GlowPacked; public Color32[] Shine; public int ShineW, ShineH;
 		}
 
-		/// <summary>The small picture holds metal, glow and gloss in its three colours: Unity's shader wants metal with gloss in the
-		/// alpha, and the glow as a picture of its own (white: it is coloured by the main picture's colour there, see MaterialOf).</summary>
-		static void Split(string name, Texture2D m, Texture2D c, out Texture2D shine, out Texture2D glow)
+		/// <summary>Not on the main thread. The small picture holds metal, glow and gloss in its three colours: Unity's shader wants
+		/// metal with gloss in the alpha, and the glow as a picture of its own, in the monster's own colour there.</summary>
+		static Worked Work(byte[][] files)
 		{
-			shine = glow = null; if (m == null) return;
-			Color32[] px = m.GetPixels32(); var a = new Color32[px.Length]; var g = new Color32[px.Length]; bool any = false;
-			for (int i = 0; i < px.Length; i++) { a[i] = new Color32(px[i].r, px[i].r, px[i].r, px[i].b); byte e = px[i].g < 12 ? (byte)0 : px[i].g; any |= e > 40; g[i] = new Color32(e, e, e, 255); }
-			shine = new Texture2D(m.width, m.height, TextureFormat.RGBA32, true, true) { name = "CI_" + name + "_shine" }; shine.SetPixels32(a); shine.Apply(true, true);
-			if (!any) return;
-			// the glow in the monster's own colour there: the colour picture, drawn small, times the glow
-			if (c != null)
+			var w = new Worked(); using (var s = new DeflateStream(new MemoryStream(files[0]), CompressionMode.Decompress)) w.Shape = MonsterShape.Read(s); w.Boxes = BoxesOf(w.Shape);
+			w.Colours = MonsterPictures.Read(files[1]); w.ColoursPacked = MonsterPictures.Pack(w.Colours, false); w.Bumps = MonsterPictures.Read(files[2]); w.BumpsPacked = MonsterPictures.Pack(w.Bumps, true);
+			MonsterPictures.Pixels m = MonsterPictures.Read(files[3]), small = w.Colours; while (small.W > m.W) small = MonsterPictures.Half(small);
+			w.ShineW = m.W; w.ShineH = m.H; w.Shine = new Color32[m.W * m.H]; var g = new byte[m.Rgb.Length]; bool any = false;
+			for (int i = 0, k = 0; k < g.Length; i++, k += 3)
 			{
-				RenderTexture rt = RenderTexture.GetTemporary(m.width, m.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB), was = RenderTexture.active;
-				Graphics.Blit(c, rt); RenderTexture.active = rt;
-				var small = new Texture2D(m.width, m.height, TextureFormat.RGB24, false); small.ReadPixels(new Rect(0, 0, m.width, m.height), 0, 0); RenderTexture.active = was; RenderTexture.ReleaseTemporary(rt);
-				Color32[] cp = small.GetPixels32(); UnityEngine.Object.Destroy(small);
-				for (int i = 0; i < g.Length; i++) { float e = g[i].r / 255f; g[i] = new Color32((byte)(cp[i].r * e), (byte)(cp[i].g * e), (byte)(cp[i].b * e), 255); }
+				byte metal = m.Rgb[k], e = m.Rgb[k + 1]; w.Shine[i] = new Color32(metal, metal, metal, m.Rgb[k + 2]); if (e < 12) continue;
+				any |= e > 40; for (int c = 0; c < 3; c++) g[k + c] = (byte)(small.Rgb[k + c] * e / 255);
 			}
-			glow = new Texture2D(m.width, m.height, TextureFormat.RGB24, true) { name = "CI_" + name + "_glow" }; glow.SetPixels32(g); glow.Apply(true, true);
+			if (any) { w.Glow = new MonsterPictures.Pixels { W = m.W, H = m.H, Rgb = g }; w.GlowPacked = MonsterPictures.Pack(w.Glow, false); }
+			return w;
+		}
+
+		static Texture2D Picture(string name, MonsterPictures.Pixels p, TextureFormat format, byte[] packed, bool linear)
+		{
+			bool can = SystemInfo.SupportsTextureFormat(format); var t = new Texture2D(p.W, p.H, can ? format : TextureFormat.RGB24, true, linear) { name = "CI_" + name, anisoLevel = 4, filterMode = FilterMode.Trilinear };
+			if (can) { t.LoadRawTextureData(packed); t.Apply(false, true); }
+			else { var px = new Color32[p.W * p.H]; for (int i = 0; i < px.Length; i++) px[i] = new Color32(p.Rgb[i * 3], p.Rgb[i * 3 + 1], p.Rgb[i * 3 + 2], 255); t.SetPixels32(px); t.Apply(true, true); }
+			return t;
 		}
 
 		static Material MaterialOf(string name, Texture c, Texture n, Texture shine, Texture glow)

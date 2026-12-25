@@ -18,5 +18,6 @@
   <ItemGroup>
     <Compile Include="..\..\DynamicIslands\MonsterRig.cs" Condition="Exists('..\..\DynamicIslands\MonsterRig.cs')" />
     <Compile Include="..\..\DynamicIslands\MonsterMoves*.cs" />
+    <Compile Include="..\..\DynamicIslands\MonsterPictures.cs" />
   </ItemGroup>
 </Project>
