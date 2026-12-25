@@ -112,11 +112,9 @@ namespace DynamicIslands
 				foreach (ExtraUpgrades.Upgrade u in blocks)
 				{
 					int before = GupBlocks(u).Count;
-					Block floor = floors[i % floors.Count];
-					Collider[] cs = floor.GetComponentsInChildren<Collider>();
-					float top = cs.Length > 0 ? cs.Max(c => c.bounds.max.y) - floor.transform.position.y : 0.5f;
-					int k = i++ / floors.Count;
-					Vector3 local = floor.transform.localPosition + new Vector3((k % 2 == 0 ? -0.35f : 0.35f), top, (k / 2 % 2 == 0 ? -0.35f : 0.35f));
+					// (in rows high over the raft, 8 m apart: what player 2 places overlapping something else, Raft's host deletes without a word)
+					Vector3 local = floors[0].transform.localPosition + new Vector3(i % 7 * 8f - 24f, 30f, i / 7 * 8f - 24f);
+					i++;
 					slot.SetItem(new ItemInstance(u.Item, 1, u.Item.MaxUses));
 					hotbar.SetSelectedSlotIndex(0);
 					string error = null;
