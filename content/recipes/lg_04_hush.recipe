@@ -1989,6 +1989,12 @@ quest4 intro=The children of Hush left a small chest at the end of the long boar
 step4 bring|Placeable_GiantClam@For the One Who Counts|2|Put two giant clams in the small chest on the pier, near the wooden ladders at its far end. The clams lie on the sea floor in front of the pier: climb down a ladder and swim down (take a light). Take any two of the three; the pier is long, so bring them up one at a time
 quest4 done=The chest is empty by morning, and the lid is shut tight. The count, when it comes, is gentler.
 quest4 reward=Cooked_Salmon*2;Glass*3;Nail*6
+place Zone_Scare scarehut at 9.8 0.6 h=2.2
+prop scarehut scare.picture=mask
+prop scarehut zone.radius=1.6
+place Zone_Scare scarecellar at -6.5 46.2 h=3.6
+prop scarecellar scare.picture=spirit
+prop scarecellar zone.radius=2.2
 # --- islanders (islanders.py) ---
 place Story_Islander adalowe at 4.5 -74 ground yaw=200
 prop adalowe obj.name=Ada Lowe
@@ -2014,11 +2020,4 @@ clear at 13.5 63.6 r=1.2 all only=^Log\b
 clear from -5.3 34.1 to -7.3 6.5 r=0.6 all body only=Tree(?!Log|_Stump)
 # edge trees
 clear at -0.3 30.2 r=1.5 all only=DeadTree3
-# scare pictures: inside the hut door; in the root cellar, just after the knocks
-place Zone_Scare scarehut at 9.8 0.6 h=2.2
-prop scarehut scare.picture=mask
-prop scarehut zone.radius=1.6
-place Zone_Scare scarecellar at -6.5 46.2 h=3.6
-prop scarecellar scare.picture=spirit
-prop scarecellar zone.radius=2.2
 save Hush

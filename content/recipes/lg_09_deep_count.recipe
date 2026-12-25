@@ -3297,6 +3297,9 @@ call lg_paint al=name c=#2c455c
 call lg_paint al=oak c=#5c4a38
 call lg_paint al=cabin c=#c4c0ac
 call lg_paint al=funnel c=#b08a3a
+place Zone_Scare scaregallery at 37 43 h=10.8
+prop scaregallery scare.picture=demon
+prop scaregallery zone.radius=2.2
 # --- house piles (houseloot.py) ---
 push at 0 0 h=0
 place "Pickup_Landmark_Scrap 2_Land" - at -6.1 20.2 y=-6.70 drop yaw=185
@@ -3338,8 +3341,4 @@ clear from -13.9 17.1 to 29.5 18.9 r=0.6 all body only=Tree(?!Log|_Stump)
 clear at -60.4 -62.7 r=1.5 all only=SmallBushyTree
 clear at 87.46 20.15 r=1.5 all only=SmallBushyTree
 clear at -101.7 42.7 r=1.5 all only=SmallBushyTree
-# scare picture: the end of the dark gallery, past the last glow-worms
-place Zone_Scare scaregallery at 37 43 h=10.8
-prop scaregallery scare.picture=demon
-prop scaregallery zone.radius=2.2
 save The Deep Count

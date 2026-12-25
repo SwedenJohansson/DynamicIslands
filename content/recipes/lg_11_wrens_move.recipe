@@ -2946,6 +2946,9 @@ prop rookfish creature.count=3
 scatter "Pickup_Landmark_SilverAlgae" 2 at -135.3 -49.3 r=10 seed=11350 wet free=1.5
 call hw_note x=-101.5 z=-36.9 yaw=70 al=rookshore
 note rookshore A bird in chalk | A little bird in chalk on a box, its wings pointing out to sea, west, a little south.\n\nUnder it: Something went under out there on purpose. Down where it is quiet. - W.
+place Zone_Scare scarecellar at -4 21 h=31.6
+prop scarecellar scare.picture=ghost
+prop scarecellar zone.radius=1.5
 # --- house piles (houseloot.py) ---
 push at 0 0 h=0
 place "Pickup_Landmark_Scrap 2_Land" - at 7.5 22.0 y=37.90 drop yaw=56
@@ -3006,8 +3009,4 @@ clear at 111.1 -28.5 r=1.2 all only=^Pickup_Landmark_Rock\b
 # zipline paths
 clear from 4.4 -15.4 to 19.6 -31.0 r=0.6 all body only=Tree(?!Log|_Stump)
 clear from -11.1 -78.4 to -27.9 -87.3 r=0.6 all body only=Tree(?!Log|_Stump)
-# scare picture: the foot of the stairs in the third cellar
-place Zone_Scare scarecellar at -4 21 h=31.6
-prop scarecellar scare.picture=ghost
-prop scarecellar zone.radius=1.5
 save Wren's Move
