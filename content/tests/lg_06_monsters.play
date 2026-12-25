@@ -5,7 +5,7 @@ weather Calm
 hour 12
 at 5.5 26.2 h=4.6
 wait 4
-picture mon06_1 5.5 6.3 26.2 1.0 5.4 27.6 aim=Snapping chest light
+picture mon06_1 5.5 6.3 26.2 1.0 5.4 27.6 aim=Snapping_chest light
 expect animals Snapping chest 1
 kill Snapping chest
 expect message The lid drops shut for the

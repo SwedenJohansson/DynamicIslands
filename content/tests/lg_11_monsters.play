@@ -5,7 +5,7 @@ weather Calm
 hour 12
 at -78.4 -47.1
 wait 4
-picture mon11_1 -85.2 +2.2 -45.6 -92.0 +1 -44.0 aim=Stone giant light
+picture mon11_1 -85.2 +2.2 -45.6 -92.0 +1 -44.0 aim=Stone_giant light
 expect animals Stone giant 1
 walk -66.0 -50.0 to -70.7 -53.1
 read The Heap

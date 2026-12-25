@@ -5,6 +5,6 @@ weather Calm
 hour 12
 at 20.7 93.8
 wait 4
-picture mon03_1 20.7 +1.6 93.8 24.0 +0.8 100.0 aim=Hammer shrimp light
+picture mon03_1 20.7 +1.6 93.8 24.0 +0.8 100.0 aim=Hammer_shrimp light
 expect animals Hammer shrimp 1
 kill Hammer shrimp

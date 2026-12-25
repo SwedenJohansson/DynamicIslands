@@ -1493,6 +1493,7 @@ namespace DynamicIslands
 						string aimL;
 						if (opt.TryGetValue("aim", out aimL))
 						{
+							aimL = aimL.Replace('_', ' '); // (aim=Cave_crawler: a name with a space)
 							List<AI_NetworkBehaviour> an = ScAnimals(playEntry, aimL).Where(a => Vector3.Distance(a.transform.position, from) < 30f).ToList();
 							if (an.Count > 0) { Vector3 m = Vector3.zero; foreach (AI_NetworkBehaviour a in an) m += a.transform.position; look = m / an.Count + Vector3.up * 0.25f; }
 							Log("  picture " + file + ": " + an.Count + " living '" + aimL + "' within 30 m" + (an.Count > 0 ? ", aimed at their middle" : ", aimed as written"));

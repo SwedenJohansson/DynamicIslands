@@ -5,10 +5,10 @@ weather Calm
 hour 12
 at -42.4 -112.9
 wait 4
-picture mon12_1 -42.4 +1.6 -112.9 -48.0 +0.8 -120.0 aim=Storm jelly light
+picture mon12_1 -42.4 +1.6 -112.9 -48.0 +0.8 -120.0 aim=Storm_jelly light
 at 103.8 54.4
 wait 4
-picture mon12_2 103.8 +1.6 54.4 108.0 +0.8 60.0 aim=Hammer shrimp light
+picture mon12_2 103.8 +1.6 54.4 108.0 +0.8 60.0 aim=Hammer_shrimp light
 expect animals Storm jelly 3
 expect animals Hammer shrimp 1
 kill Storm jelly
