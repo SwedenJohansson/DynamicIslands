@@ -72,10 +72,25 @@ namespace DynamicIslands
 			Vector3 d = Quaternion.AngleAxis(angle, Vector3.up) * b.Holder.forward, at = b.transform.position + d * far; if (!b.Kind.Water) at.y = b.OnGround(at).y + 0.05f; return at;
 		}
 
+		/// <summary>This far off, behind it if there is dry land (for one that lives on land): a player set down in the sea stays a swimmer, and drifts up into the air.</summary>
+		static Vector3 MonsterDry(MonsterBody b, float far)
+		{
+			if (!MonsterWet(b)) foreach (float a in new[] { 180f, 150f, -150f, 120f, -120f, 90f, -90f, 60f, -60f, 0f }) { Vector3 p = MonsterNear(b, far, a); if (p.y > 0.8f) return p; }
+			return MonsterNear(b, far, 180f);
+		}
+
 		static void MonsterStand(Network_Player me, MonsterBody b, Vector3 feet)
 		{
 			// (the player's own point is a metre or so over the feet)
 			float up = me.transform.position.y - me.FeetPosition.y; PlayerMove.To(me, b.Kind.Water ? feet : feet + Vector3.up * (up + 0.08f), MonsterWet(b) ? ControllerType.Water : ControllerType.Ground); KeepAlive(me);
+		}
+
+		/// <summary>What is drawn near a monster and belongs neither to it, the island nor the player: a thing left hanging in the air shows here by name.</summary>
+		static string MonsterStrangers(MonsterBody b, Network_Player me)
+		{
+			Transform root = monsterEntry != null && monsterEntry.Root != null ? monsterEntry.Root.transform : null;
+			return string.Join(", ", UnityEngine.Object.FindObjectsOfType<Renderer>().Where(r => r.enabled && !(r is ParticleSystemRenderer) && (r.bounds.center - b.transform.position).magnitude < 12f && r.bounds.size.magnitude < 14f && !r.transform.IsChildOf(b.transform) && !r.transform.IsChildOf(me.transform) && (root == null || !r.transform.IsChildOf(root)))
+				.Select(r => { string n = r.name; for (Transform t = r.transform.parent; t != null; t = t.parent) n = t.name + "/" + n; return n + " " + (r.bounds.center.y - b.transform.position.y).ToString("F1") + " m up"; }).Distinct().Take(12).ToArray());
 		}
 
 		static IEnumerator MonsterPicture(MonsterBody b, string what, float angle = 35f, float far = 2.3f, float up = 0.55f)
@@ -133,7 +148,7 @@ namespace DynamicIslands
 		{
 			MonsterKind k = b.Kind; string n = k.Name; MonsterBrain brain = b.Brain; monsterTag = "";
 			// near enough to be drawn, too far to be noticed
-			MonsterStand(me, b, MonsterNear(b, Mathf.Max(k.Sight, k.Wakes) * 1.35f + 2f, 180f)); yield return new WaitForSeconds(0.4f);
+			MonsterStand(me, b, MonsterDry(b, Mathf.Max(k.Sight, k.Wakes) * 1.35f + 2f)); yield return new WaitForSeconds(0.4f);
 			for (float w = 0f; w < 12f && b != null && b.Skin == null; w += 0.1f) yield return new WaitForSeconds(0.1f);
 			if (b == null || b.Skin == null) { MonsterCheck(false, n + ": its model never came"); yield break; }
 			yield return new WaitForSeconds(0.6f);
@@ -176,6 +191,7 @@ namespace DynamicIslands
 			Vector3 eye = me.FeetPosition + Vector3.up * 1.6f, to = b.Middle - eye; RaycastHit[] rays = Physics.SphereCastAll(eye, 0.12f, to.normalized, to.magnitude + 1.5f, ~0, QueryTriggerInteraction.Collide); var found = rays.Select(r => r.collider.GetComponentInParent<Network_Entity_Redirect>()).FirstOrDefault(r => r != null && r.entity == b.Ai.networkEntity);
 			MonsterCheck(found != null, n + ": a weapon's reach finds it" + (found != null ? " (layer " + LayerMask.LayerToName(found.gameObject.layer) + ")" : ""));
 			float was = h.Value; Network_Host host = ComponentManager<Network_Host>.Value; host.DamageEntity(b.Ai.networkEntity, found != null ? found.transform : b.transform, 10f, b.Middle, Vector3.up, EntityType.Player); yield return new WaitForSeconds(0.15f);
+			string others = MonsterStrangers(b, me); if (others.Length > 0) Log("  near it: " + others);
 			if (pics) yield return MonsterPicture(b, "hurt");
 			MonsterCheck(h.Value < was && h.Value > 0f, n + ": a hit of 10 took " + (was - h.Value).ToString("F1"));
 
@@ -214,8 +230,10 @@ namespace DynamicIslands
 			for (float w = 0f; w < 8f && brain.Now == MonsterBrain.Doing.Attacks; w += Time.deltaTime) yield return null;
 			for (float w = 0f; w < 3f && b.Frozen; w += Time.deltaTime) yield return null;
 			float far = Mathf.Lerp(a.From, a.To, a.Reach == MonsterReach.Dash || a.Reach == MonsterReach.Landing || a.Reach == MonsterReach.Throw || a.Reach == MonsterReach.Line ? 0.55f : 0.6f) * s; if (a.Reach == MonsterReach.Cloud) far = a.Ahead * s;
-			Vector3 feet = MonsterOpen(b, far); if (b.Kind.Water) feet += Vector3.down * 0.9f; MonsterStand(me, b, feet); LookAt(me, b.Kind.Shy ? me.transform.position * 2f - b.transform.position : b.Middle); yield return new WaitForSeconds(0.15f);
+			Vector3 feet = MonsterOpen(b, far); if (b.Kind.Water) feet += Vector3.down * 0.9f; MonsterStand(me, b, feet); for (int i = 0; i < 5 && !MonsterWet(b) && me.PersonController.controllerType != ControllerType.Ground; i++) { yield return null; MonsterStand(me, b, feet); }
+			LookAt(me, b.Kind.Shy ? me.transform.position * 2f - b.transform.position : b.Middle); yield return new WaitForSeconds(0.15f);
 			for (float w = 0f; w < 7f && UnityEngine.Object.FindObjectsOfType<MonsterThing>().Length > 0; w += Time.deltaTime) { KeepAlive(me); yield return null; } // (an earlier cloud or boulder gone first)
+			for (float w = 0f; w < 3f && !b.Kind.Shy && Vector3.Angle(b.Holder.forward, Vector3.ProjectOnPlane(me.FeetPosition - b.transform.position, Vector3.up)) > 35f; w += Time.deltaTime) { KeepAlive(me); yield return null; } // (it only strikes at what is before it)
 			int landed = MonsterFx.Landed; MonsterAct how = b.Moves.Acts[a.Act]; float hit = how.Hits[0], aim = a.Reach == MonsterReach.Landing ? a.GoFrom : a.Reach == MonsterReach.Dash ? a.GoFrom - a.Locks : hit - a.Locks, end = how.Length + (a.Reach == MonsterReach.Throw ? 1.5f : a.Reach == MonsterReach.Cloud ? 2f : 0.9f), t0 = Time.time; bool shot1 = false, shot2 = false; float damage = 0f;
 			if (!brain.Force(a.Act)) { done(false, 0f); yield break; }
 			bool back = a.Reach == MonsterReach.Arc || a.Reach == MonsterReach.Ball || a.Reach == MonsterReach.Spot, jumped = false; if (back) aim = 0.25f; // (a third of a second to see it begin)
@@ -224,7 +242,7 @@ namespace DynamicIslands
 				yield return null; if (b == null || b.Dead) break; float t = (Time.time - t0) * b.Slow;
 				if (MonsterFx.Landed == landed) KeepAlive(me); else if (damage == 0f) damage = MonsterFx.LastDamage;
 				// (a player's own running pace; a jump for the wave)
-				if (dodge && a.Reach == MonsterReach.Ring) { if (!jumped && t > hit + 0.02f) { jumped = true; me.PersonController.externalVelocity.y = me.PersonController.jumpSpeed; } }
+				if (dodge && a.Reach == MonsterReach.Ring) { if (!jumped && t > hit + 0.02f) { jumped = true; me.PersonController.SetExternalVelocity(Vector3.up * me.PersonController.jumpSpeed, 0.1f); } }
 				else if (dodge && t > aim + 0.12f && t < hit + 1.3f)
 				{
 					CharacterController c = me.PersonController.controller;

@@ -49,7 +49,7 @@ namespace DynamicIslands
 				{
 					MonsterBody b = MonsterAt(k.Name); if (killed.Contains(k.Name)) { MonsterCheck(b == null, k.Name + ": still beaten after loading"); continue; }
 					if (b == null) { MonsterCheck(false, k.Name + ": gone after loading"); continue; }
-					MonsterStand(me, b, MonsterNear(b, Mathf.Max(k.Sight, k.Wakes) * 1.35f + 2f, 180f)); for (float w = 0f; w < 10f && b != null && b.Skin == null; w += 0.1f) yield return new WaitForSeconds(0.1f);
+					MonsterStand(me, b, MonsterDry(b, Mathf.Max(k.Sight, k.Wakes) * 1.35f + 2f)); for (float w = 0f; w < 10f && b != null && b.Skin == null; w += 0.1f) yield return new WaitForSeconds(0.1f);
 					Stat_Health h = b.Ai.networkEntity.stat_health; MonsterCheck(b.Skin != null && Mathf.Abs(h.Max - k.Health) < 0.6f, k.Name + ": back after loading, health " + h.Value.ToString("F0") + "/" + h.Max.ToString("F0"));
 				}
 			}
