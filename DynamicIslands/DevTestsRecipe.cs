@@ -2794,6 +2794,14 @@ namespace DynamicIslands
 								CommandUndoRedo.UndoRedoManager.Execute(new ObjectVisibilityCommand(covered, false));
 								Log("  " + covered.Count + " plants, rocks, corals or finds under the ground (buried by the recipe's strokes) left out");
 							}
+							// (and pick-ups strewn on a cliff face no player gets near: a watermelon half in Star Fort's bare cliff, a heap of
+							// sand on it, 8 on The Long Game's islands and 140 on 67 of the library's, 12-25)
+							var onCliff = CliffPickups(seaY);
+							if (onCliff.Count > 0)
+							{
+								CommandUndoRedo.UndoRedoManager.Execute(new ObjectVisibilityCommand(onCliff, false));
+								Log("  " + onCliff.Count + " pick-ups on a cliff out of everybody's reach left out");
+							}
 							// (building pieces a cave laid after them would have cleared - the cave tool keeps them now and counts them; a
 							// deck or rail in a cave's way usually means the cave line belongs before the deck, as Overpass Shoal, c3z29 11-21)
 							if (CaveTool.KeptBuilding > 0) Log("  WARNING: " + CaveTool.KeptBuilding + " building pieces in a cave's way kept (placed before the cave): " + string.Join(" | ", CaveTool.KeptBuildingNames.ToArray()));
@@ -3802,6 +3810,35 @@ namespace DynamicIslands
 					low = Mathf.Min(low, y); high = Mathf.Max(high, y);
 				}
 			return high - low;
+		}
+
+		/// <summary>The recipe's strewn pick-ups (no name, no settings of their own) on ground too steep to stand on (55 degrees and
+		/// more), with no spot within a player's reach to stand on and nothing built near them.</summary>
+		static List<GameObject> CliffPickups(float seaY)
+		{
+			const float d = 0.6f;
+			var found = new List<GameObject>();
+			Func<float, float, float> slope = (x, z) => Mathf.Atan(new Vector2(GroundY(x + d, z) - GroundY(x - d, z), GroundY(x, z + d) - GroundY(x, z - d)).magnitude / (2f * d)) * Mathf.Rad2Deg;
+			foreach (EditorGameObject e in GameObject.Find("PlacedObjects").transform.GetComponentsInChildren<EditorGameObject>())
+			{
+				if (!e.gameObject.activeSelf || !(e.GameObjectName ?? "").StartsWith("Pickup_Landmark_", StringComparison.Ordinal) || !string.IsNullOrEmpty(ObjectProps.Get(e.Props, "obj.name"))) continue;
+				Vector3 p = e.transform.position;
+				if (p.y < seaY - 1f || Mathf.Abs(p.y - GroundY(p.x, p.z)) > 1f || slope(p.x, p.z) < 55f) continue;
+				bool near = false;
+				for (int k = 0; k < 64 && !near; k++)
+				{
+					float r = 0.8f * (1 + k / 16), a = (k % 16) * Mathf.PI / 8f, x = p.x + r * Mathf.Cos(a), z = p.z + r * Mathf.Sin(a), g = GroundY(x, z);
+					near = g > seaY - 1.2f && slope(x, z) < 45f && Vector3.Distance(new Vector3(x, g + 1.6f, z), p + Vector3.up * 0.2f) < 3.2f;
+				}
+				if (!near) near = Physics.OverlapSphere(p, 3.5f, ~0, QueryTriggerInteraction.Ignore).Any(c =>
+				{
+					if (c is TerrainCollider || c.transform.IsChildOf(e.transform)) return false;
+					EditorGameObject o = c.GetComponentInParent<EditorGameObject>();
+					return o != null && !(o.GameObjectName ?? "").StartsWith("Pickup_", StringComparison.Ordinal) && !NotABase.IsMatch(o.GameObjectName ?? "");
+				});
+				if (!near) found.Add(e.gameObject);
+			}
+			return found;
 		}
 
 		static float GroundY(float x, float z)
