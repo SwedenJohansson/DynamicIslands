@@ -1868,7 +1868,8 @@ namespace DynamicIslands
 						// (12-24: one on the run crosses a ramp's lip on the straight line of its path, up to 0.8 m over the dip under it for a
 						// moment - Rootweave's rats coming up at the player; standing there 0.24 m)
 						float most = foot != null && foot.velocity.magnitude > 0.3f ? 1f : 0.6f;
-						if (foot != null) Check(ref ok, gap >= 0 && gap < most, label + (most > 0.6f ? " runs" : " stands") + " on its floor (gap " + gap.ToString("0.00") + ", under " + most.ToString("0.0") + ")");
+						var body = a.GetComponentInChildren<MonsterBody>(true); // (the sea's own swim)
+						if (foot != null && (body == null || body.Kind == null || !body.Kind.Water)) Check(ref ok, gap >= 0 && gap < most, label + (most > 0.6f ? " runs" : " stands") + " on its floor (gap " + gap.ToString("0.00") + ", under " + most.ToString("0.0") + ")");
 					}
 					animalsSeen[label] = at;
 					Dictionary<AI_NetworkBehaviour, Vector3> st = new Dictionary<AI_NetworkBehaviour, Vector3>();

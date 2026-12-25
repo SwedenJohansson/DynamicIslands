@@ -3,8 +3,8 @@ island Wirewalker
 offset 1.9882 1.6382
 weather Calm
 hour 12
-at 3.0 48.0 h=1.2
+at -17.8 49.6
 wait 4
-picture mon02_1 3.0 2.9 48.0 11.0 2.0 48.0 aim=Dusk_moth light
+picture mon02_1 -21.8 +2.2 52.6 -29.0 +1 58.0 aim=Dusk moth light
 expect animals Dusk moth 2
 kill Dusk moth

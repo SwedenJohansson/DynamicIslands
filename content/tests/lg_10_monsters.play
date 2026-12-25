@@ -5,10 +5,10 @@ weather Calm
 hour 12
 at -117.1 22.2
 wait 4
-picture mon10_1 -121.0 +2.2 25.3 -128.0 +1 31.0 aim=Chess_knight light
+picture mon10_1 -121.0 +2.2 25.3 -128.0 +1 31.0 aim=Chess knight light
 at -114.8 -51.4
 wait 4
-picture mon10_2 -121.4 +2.2 -53.7 -128.0 +1 -56.0 aim=Chess_knight light
+picture mon10_2 -121.4 +2.2 -53.7 -128.0 +1 -56.0 aim=Chess knight light
 expect animals Chess knight 3
 walk -64.0 -34.0 to -102.5 -45.5
 read The Thirty-Third Piece

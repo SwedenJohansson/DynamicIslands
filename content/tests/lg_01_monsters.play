@@ -5,7 +5,7 @@ weather Calm
 hour 12
 at 13.2 32.1
 wait 4
-picture mon01_1 17.6 +2.2 37.6 22.0 +1 43.0 aim=Chess_knight light
+picture mon01_1 17.6 +2.2 37.6 22.0 +1 43.0 aim=Chess knight light
 expect animals Chess knight 1
 walk 11.0 29.5 to 13.4 29.8
 read One Piece Too Many

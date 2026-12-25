@@ -5,10 +5,10 @@ weather Calm
 hour 12
 at 45.5 -21.2
 wait 4
-picture mon04_1 44.3 +2.2 -28.1 43.0 +1 -35.0 aim=Straw_man light
+picture mon04_1 44.3 +2.2 -28.1 43.0 +1 -35.0 aim=Straw man light
 at 26.2 -18.9
 wait 4
-picture mon04_2 27.9 +2.2 -23.6 31.0 +1 -32.0 aim=Dusk_moth light
+picture mon04_2 27.9 +2.2 -23.6 31.0 +1 -32.0 aim=Dusk moth light
 expect animals Straw man 1
 expect animals Dusk moth 2
 walk 36.0 -5.0 to 37.5 -9.5

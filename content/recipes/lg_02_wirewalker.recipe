@@ -1552,8 +1552,8 @@ prop halrook on.choice3=give||Rope*2\nmessage||Hal: Two coils of the good stuff.
 prop halrook on.choice4=message||Hal: Mind your head on the practice wire.
 # --- end islanders ---
 # --- monsters (monadd.py) ---
-place Creature_DuskMoth cavemoths at 11 48 y=1.2 yaw=270
-prop cavemoths obj.name=the lamp moths
+place Creature_DuskMoth cavemoths at -29 58 ground yaw=120
+prop cavemoths obj.name=the bird cave's moths
 prop cavemoths creature.count=2
 # --- end monsters ---
 # hanging rocks

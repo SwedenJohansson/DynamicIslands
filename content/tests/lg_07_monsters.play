@@ -5,7 +5,7 @@ weather Calm
 hour 12
 at -72.7 -3.5
 wait 4
-picture mon07_1 -79.4 +2.2 -5.8 -86.0 +1 -8.0 aim=Tin_lion light
+picture mon07_1 -79.4 +2.2 -5.8 -86.0 +1 -8.0 aim=Tin lion light
 expect animals Tin lion 1
 walk -39.8 7.6 to -59.5 -0.4
 read LOST: ONE LION
