@@ -105,7 +105,14 @@ namespace DynamicIslands
 			}
 			if (!MonsterWet(b)) from.y = Mathf.Max(from.y, b.OnGround(from).y + 0.4f);
 			// (time nearly stands still meanwhile: the picture shows the moment it was asked for)
-			Time.timeScale = 0.01f; yield return PlayPicture("mon_" + monsterTag + b.Kind.Name + "_" + what, from, look, MonsterWet(b) ? 14f : 0f); Time.timeScale = 1f;
+			MonsterClock(0.01f); yield return PlayPicture("mon_" + monsterTag + b.Kind.Name + "_" + what, from, look, MonsterWet(b) ? 14f : 0f); MonsterClock(1f);
+		}
+
+		/// <summary>The game's clock, and the sea's with it. The sea's stands quite still while the game's nearly does: Raft works a wave's height out between two moments,
+		/// and with those a hair apart everything afloat (loose planks, a swimmer) is thrown up to 60 m up and down for minutes (mon3 12-25).</summary>
+		static void MonsterClock(float speed)
+		{
+			Time.timeScale = speed; GameManager g = SingletonGeneric<GameManager>.Singleton; if (g != null && g.water != null) g.water.Time = speed < 1f ? Time.time : -1f;
 		}
 
 		/// <summary>A picture with one of Raft's characters (1.8 m tall) standing beside it: how big it is.</summary>
@@ -127,7 +134,7 @@ namespace DynamicIslands
 			if (!CvInTestWorld("monsters")) yield break;
 			if (!Raft_Network.IsHost) { Fail("monsters: run as the host"); yield break; }
 			bool pics = !args.Contains("nopics"), quick = args.Contains("quick"), there = false; monsterDeep = args.Contains("deep"); List<string> names = all.Where(n => !args.Any(a => MonsterKinds.Of(a) != null) || args.Any(a => MonsterKinds.Of(a) != null && MonsterKinds.Of(a).Name == n)).ToList();
-			Time.timeScale = 1f; yield return EnsureAlive(); monsterWrong.Clear(); float began = Time.realtimeSinceStartup;
+			MonsterClock(1f); yield return EnsureAlive(); monsterWrong.Clear(); float began = Time.realtimeSinceStartup;
 			yield return MonsterMeadow(island, x => there = x); if (!there) yield break;
 			Network_Player me = RAPI.GetLocalPlayer(); int passed = 0;
 			// (the animals come some seconds after the island: its walking ground is made first)
