@@ -615,11 +615,12 @@ namespace DynamicIslands
 						// (12-25: and how the ride ends. It went on only to FarSkip+2 m from the end, and the test took the player off the
 						// line there: nobody saw that a rope that comes down to a deck's floor may let its rider off under that deck)
 						bool zLetGo = !zOn();
-						for (float s = 0f; s < 6f && !zLetGo; s += 0.1f)
+						for (float s = 0f; s < 10f && !zLetGo; s += 0.1f)
 						{
 							yield return new WaitForSeconds(0.1f);
 							zLetGo = !zOn();
 						}
+						float zOffY = me.transform.position.y - playEntry.Position.y;
 						try { zp.DetachFromCurrentZipline(); } catch { }
 						yield return new WaitForSeconds(1.5f);
 						Vector3 zStand = me.transform.position, zFloorFar = zFar + (playEntry.Position - zIslAt), zIsle = playEntry.Position - new Vector3(playOffset.x, 0f, playOffset.y);
@@ -629,7 +630,9 @@ namespace DynamicIslands
 						float zEndOff = new Vector2(zStand.x - zFloorFar.x, zStand.z - zFloorFar.z).magnitude;
 						bool zUnderDeck = zRoof < 1.9f || (zRoof < 6f && zEndOff < 4f && zFeet < zFloorFar.y - 0.7f);
 						Func<float, string> zF = v => v.ToString("F2", CultureInfo.InvariantCulture);
-						Check(ref ok, !zUnderDeck, "zipride " + t[1] + " " + t[2] + ": off the line " + (zLetGo ? "by itself" : "only when taken off") + ", standing at " + zF(zStand.x - zIsle.x) + " " + zF(zStand.z - zIsle.z) + ", feet h=" + zF(zFeet - zIsle.y) +
+						float zFell = zOffY - (zStand.y - playEntry.Position.y);
+						bool zBad = zUnderDeck || !zLetGo || zFell > 3f || zEndOff > 10f || zFeet < zFloorFar.y - 3f;
+						Check(ref ok, !zBad, "zipride " + t[1] + " " + t[2] + ": off the line " + (zLetGo ? "by itself (" + (ZiplineLanding.LastWay == "" ? "Raft" : ZiplineLanding.LastWay) + ")" : "only when taken off") + (zFell > 1f ? ", " + zF(zFell) + " m down" : "") + ", standing at " + zF(zStand.x - zIsle.x) + " " + zF(zStand.z - zIsle.z) + ", feet h=" + zF(zFeet - zIsle.y) +
 							" (the end's floor h=" + zF(zFloorFar.y - zIsle.y) + ", " + zF(zEndOff) + " m on" + (zRoof < 6f ? "; " + zF(zRoof) + " m of room under " + zUp.collider.name : "") + ")" + (zUnderDeck ? ": UNDER the end's floor" : ""));
 						checks++;
 						float zLeft = new Vector2(zFar.x - zLast.x, zFar.z - zLast.z).magnitude;

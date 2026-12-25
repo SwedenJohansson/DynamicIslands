@@ -410,6 +410,7 @@
     <Compile Include="DevTestsGatherAll.cs" />
     <Compile Include="DevTestsFeatureCheck.cs" />
     <Compile Include="ZiplineEnds.cs" />
+    <Compile Include="ZiplineLanding.cs" />
     <Compile Include="TestStart.cs" />
     <Compile Include="DevTestsTestStart.cs" />
     <Compile Include="DevTestsCaveTool.cs" />
