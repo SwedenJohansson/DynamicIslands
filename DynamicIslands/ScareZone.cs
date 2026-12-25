@@ -160,7 +160,8 @@ namespace DynamicIslands.Editor
 	/// </summary>
 	public static class ScareScream
 	{
-		/// <summary>The files are as loud as a file can be; Raft's own loud sounds are about half that.</summary>
+		/// <summary>So loud that a scream is like a bear's roar 2 m away. Measured 12-25 through Raft's own mixer, sliders at full:
+		/// screams peak -10 dB, loudest moment -11 to -13 LUFS; bear roar -2 dB, -13; shark bite 0 dB, -10; exploding door 0 dB, -7.</summary>
 		const float Loudness = 0.5f;
 		static readonly Dictionary<string, FMOD.Sound> sounds = new Dictionary<string, FMOD.Sound>();
 		static FMOD.Channel channel;
