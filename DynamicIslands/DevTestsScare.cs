@@ -183,6 +183,15 @@ namespace DynamicIslands
 
 			yield return ScareWalk(off, 2f);
 			Check(ref ok, scareCame == null, "scare: outside the areas nothing comes");
+			// The player's own switch off: nothing comes, and the area is not counted as seen (the loop below starts with the same one)
+			bool wanted = ScareZone.Enabled;
+			ScareZone.Enabled = false;
+			yield return ScareWalk(zones[0].transform.position, 2.5f);
+			Check(ref ok, scareCame == null && !ScareScreen.Showing && !ScareScream.Playing, "scare: switched off by the player, no picture and no scream");
+			Check(ref ok, !QuestRewards.HasSeen(zones[0].Key), "scare: switched off, the area is not counted as seen");
+			yield return ScareWalk(off, 0.6f);
+			ScareZone.Enabled = true;
+			if (!wanted) Log("scare: this PC had the scare pictures switched off; they are on for the test and stay on");
 			for (int i = 0; i < 4; i++)
 			{
 				MonoBehaviour[] control = { player.GetComponentInChildren<PersonController>(true), player.GetComponentInChildren<MouseLook>(true) };
@@ -323,7 +332,7 @@ namespace DynamicIslands
 			if (ok) Log("PASS: scare picture after a reload"); else Fail("scare picture after a reload");
 		}
 
-		[ConsoleCommand(name: "CIScareMp", docs: "Dev, two players in a 'CI ...' world: bring (host: the island with the five areas) | in <1-5> (either: walks into that area) | by <1-5> [seconds] (either: stands two metres outside it and looks for that long) | end (host: the island away). in and by write SCAREMP <host or client> ...: the picture and the scream of this game alone")]
+		[ConsoleCommand(name: "CIScareMp", docs: "Dev, two players in a 'CI ...' world: bring (host: the island with the five areas) | set on|off (either: this game's own Scare pictures switch) | in <1-5> (either: walks into that area) | by <1-5> [seconds] (either: stands two metres outside it and looks for that long) | end (host: the island away). in and by write SCAREMP <host or client> ...: the picture and the scream of this game alone")]
 		public static void ScareMpCommand(string[] args) { StartTest(ScareMpRoutine(args ?? new string[0])); }
 
 		static IEnumerator ScareMpRoutine(string[] a)
@@ -335,6 +344,13 @@ namespace DynamicIslands
 				Vector3? raft = CustomIslandSpawner.RaftPosition;
 				if (raft.HasValue) yield return ScareBring(raft.Value);
 				if (scareEntry == null || scareEntry.Root == null) Fail("scare mp: the island did not spawn"); else Log("PASS: scare mp bring");
+				yield break;
+			}
+			if (what == "set" && a.Length > 1 && (a[1] == "on" || a[1] == "off"))
+			{
+				ScareZone.Enabled = a[1] == "on";
+				ScareZone.ForgetSetting(); // (as after a new start: from this game's own file)
+				Log("SCAREMP " + role + " set " + a[1] + ": the scare pictures are " + (ScareZone.Enabled ? "on" : "off") + " here");
 				yield break;
 			}
 			IslandWorldState.Entry e = IslandWorldState.Islands.LastOrDefault(x => x.HostName == ScareIsland);
@@ -349,7 +365,7 @@ namespace DynamicIslands
 				yield break;
 			}
 			int n;
-			if ((what != "in" && what != "by") || a.Length < 2 || !int.TryParse(a[1], out n) || n < 1 || n > ScareAt.Length) { Fail("scare mp: bring | in <1-5> | by <1-5> [seconds] | end"); yield break; }
+			if ((what != "in" && what != "by") || a.Length < 2 || !int.TryParse(a[1], out n) || n < 1 || n > ScareAt.Length) { Fail("scare mp: bring | set on|off | in <1-5> | by <1-5> [seconds] | end"); yield break; }
 			yield return EnsureAlive();
 			// (far from the island, on player 2's side it is not there yet: go close first, over an open place)
 			if (e.Root == null) PlayerMove.To(RAPI.GetLocalPlayer(), e.Position + Vector3.up * 14f);
@@ -379,13 +395,71 @@ namespace DynamicIslands
 			Log("SCAREMP " + role + " " + what + " " + n + ": picture " + (pictures.Count == 0 ? "none" : string.Join("+", pictures.ToArray())) + ", scream " + (screams.Count == 0 ? "none" : string.Join("+", screams.ToArray())) + ", " + longest.ToString("F2") + " s, " + Vector3.Distance(me.transform.position, at).ToString("F1") + " m from the middle, " + UnityEngine.Object.FindObjectsOfType<Network_Player>().Length + " players");
 		}
 
+		[ConsoleCommand(name: "CIScareSetting", docs: "Dev, main menu or anywhere: the player's own Scare pictures switch - on without a line in world_rules.txt, kept there when it is switched off, the other lines stay, its button in the Defaults window, and Mod's own puts it back on")]
+		public static void ScareSettingCommand(string[] args) { StartTest(ScareSettingRoutine()); }
+
+		static IEnumerator ScareSettingRoutine()
+		{
+			bool ok = true;
+			string pool = Path.Combine(DynamicIslands.assetpath, CustomIslandSpawner.PoolFileName), rules = Path.Combine(DynamicIslands.assetpath, WorldRules.DefaultFileName);
+			CustomIslandSpawner.LoadPool(false); // (makes the file if it isn't there)
+			CameraSettings.Save();
+			string poolBefore = File.Exists(pool) ? File.ReadAllText(pool) : null, rulesBefore = File.Exists(rules) ? File.ReadAllText(rules) : null;
+			bool map = Minimap.Enabled, open = DefaultsWindow.IsOpen;
+			KeyCode j = ModKeys.Journal, s = ModKeys.Stats;
+			try
+			{
+				File.WriteAllLines(rules, new[] { "# a note", "journalkey=J", "minimap=on" });
+				ScareZone.ForgetSetting();
+				Check(ref ok, ScareZone.Enabled, "scare setting: on in a file without a line for it (a new install)");
+				ScareZone.Enabled = false;
+				ScareZone.ForgetSetting();
+				Check(ref ok, !ScareZone.Enabled && WorldRules.ReadDefault(ScareZone.SettingName) == "off", "scare setting: switched off, and off again when the file is read anew");
+				Check(ref ok, WorldRules.ReadDefault("journalkey") == "J" && WorldRules.ReadDefault("minimap") == "on", "scare setting: the file's other lines stay");
+				DefaultsWindow.Open();
+				yield return null; yield return null;
+				Button b = Resources.FindObjectsOfTypeAll<Button>().FirstOrDefault(x => x.gameObject.scene.IsValid() && x.gameObject.activeInHierarchy && UIKit.LabelOf(x) != null && UIKit.LabelOf(x).text.StartsWith("Scare pictures:"));
+				Check(ref ok, b != null && UIKit.LabelOf(b).text.EndsWith("off"), "scare setting: its button in the Defaults window says off (" + (b == null ? "no button" : UIKit.LabelOf(b).text) + ")");
+				if (b != null)
+				{
+					Text t = UIKit.LabelOf(b);
+					Check(ref ok, t.preferredWidth <= t.rectTransform.rect.width + 0.5f, "scare setting: the button's text fits (" + t.preferredWidth.ToString("F0") + " in " + t.rectTransform.rect.width.ToString("F0") + ")");
+					Screenshot(new[] { "scare_setting" });
+					yield return new WaitForSecondsRealtime(0.5f);
+					b.onClick.Invoke();
+					Check(ref ok, ScareZone.Enabled && t.text.EndsWith("ON"), "scare setting: a click switches it on (" + t.text + ")");
+					b.onClick.Invoke();
+					Check(ref ok, !ScareZone.Enabled && t.text.EndsWith("off"), "scare setting: another click switches it off (" + t.text + ")");
+				}
+				DefaultsWindow.ModsOwn();
+				Check(ref ok, !ScareZone.Enabled, "scare setting: Mod's own clicked once only asks");
+				DefaultsWindow.ModsOwn();
+				ScareZone.ForgetSetting();
+				Check(ref ok, ScareZone.Enabled, "scare setting: Mod's own clicked twice puts it back on");
+			}
+			finally
+			{
+				if (!open) DefaultsWindow.Close();
+				if (poolBefore != null) File.WriteAllText(pool, poolBefore);
+				if (rulesBefore != null) File.WriteAllText(rules, rulesBefore); else if (File.Exists(rules)) File.WriteAllText(rules, "");
+				CustomIslandSpawner.LoadPool(true);
+				CameraSettings.Reload();
+				QuestTracker.ForgetPlace();
+				ModKeys.SetFromControls(true, j);
+				ModKeys.SetFromControls(false, s);
+				if (Minimap.Enabled != map) Minimap.Enabled = map;
+				ScareZone.ForgetSetting();
+			}
+			if (ok) Log("PASS: scare pictures setting"); else Fail("scare pictures setting");
+		}
+
 		[ConsoleCommand(name: "CIScareWatch", docs: "Dev, in a world: from now on every scare picture that comes is logged and pictured (shot_scare_<island>_<picture>.png, and the same place after it: ..._after.png) - before a CIPlay that walks through one. CIScareWatch off: no more")]
 		public static void ScareWatchCommand(string[] args)
 		{
 			ScareZone.Shown -= ScareSeen;
 			bool on = args == null || args.Length == 0 || args[0] != "off";
 			if (on) ScareZone.Shown += ScareSeen;
-			Log("Scare pictures are " + (on ? "watched" : "not watched any more"));
+			Log("Scare pictures are " + (on ? "watched" : "not watched any more") + (ScareZone.Enabled ? "" : " (but this PC has them switched off: none will come)"));
 		}
 
 		static void ScareSeen(ScareZone zone) { DynamicIslands.instance.StartCoroutine(ScareSeenRoutine(zone)); }

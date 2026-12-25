@@ -43,6 +43,23 @@ namespace DynamicIslands.Editor
 		/// <summary>Raised when this machine's player is shown the picture of an area (tests listen).</summary>
 		public static event Action<ScareZone> Shown;
 
+		#region The player's own switch
+
+		/// <summary>This player wants scare pictures: Defaults... > Keys (this PC) > Scare pictures, on by default, kept in this PC's
+		/// world_rules.txt. Off: no picture, no scream, and the area is not counted as seen, so it still comes when they switch it
+		/// on later. Nothing of it is sent: the other players' are their own.</summary>
+		public static bool Enabled
+		{
+			get { if (enabled == null) enabled = (WorldRules.ReadDefault(SettingName) ?? "on").Trim().ToLowerInvariant() != "off"; return enabled.Value; }
+			set { enabled = value; WorldRules.SaveDefault(SettingName, value ? "on" : "off"); if (!value) { ScareScreen.Hide(); ScareScream.Stop(); } }
+		}
+		public const string SettingName = "scarepictures";
+		static bool? enabled;
+		/// <summary>Read from the file again (tests).</summary>
+		internal static void ForgetSetting() { enabled = null; }
+
+		#endregion
+
 		#region Settings and the island file
 
 		/// <summary>The picture's id; one this version doesn't have (a newer one, a typing mistake in a recipe) is the first.</summary>
@@ -116,7 +133,7 @@ namespace DynamicIslands.Editor
 
 		void Update()
 		{
-			if (seen || Time.time < nextCheck) return;
+			if (seen || Time.time < nextCheck || !Enabled) return;
 			nextCheck = Time.time + 0.1f; // (a player runs through a small one in under half a second)
 			Network_Player player = null;
 			try { player = RAPI.GetLocalPlayer(); } catch { }
