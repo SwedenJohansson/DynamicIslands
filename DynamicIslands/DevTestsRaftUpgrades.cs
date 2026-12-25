@@ -63,7 +63,7 @@ namespace DynamicIslands
 			if (player == null || !CustomIslandSpawner.RaftPosition.HasValue || !Raft_Network.IsHost || tableItem == null) { Fail("raft upgrades: host, in a world"); yield break; }
 			bool ok = true;
 			List<ExtraUpgrades.Upgrade> ups = RupList(only);
-			Check(ref ok, ups.Count > 0 && (only != null || ups.Count == 11), ups.Count + " raft upgrades registered");
+			Check(ref ok, ups.Count > 0 && (only != null || ups.Count == 29), ups.Count + " raft upgrades registered");
 			var optionsBefore = new HashSet<string>(WorldOptions.Current);
 			string stateBefore = UpgradeTable.State();
 			var learnedBefore = ups.ToDictionary(u => u, u => u.Base.settings_recipe.Learned);
@@ -190,7 +190,7 @@ namespace DynamicIslands
 			}
 			// check (after a save and reload, and on player 2)
 			yield return new WaitForSeconds(1f);
-			Check(ref ok, ups.Count == 11, RupRole + ": " + ups.Count + " raft upgrades registered");
+			Check(ref ok, ups.Count == 29, RupRole + ": " + ups.Count + " raft upgrades registered");
 			foreach (ExtraUpgrades.Upgrade u in ups)
 			{
 				List<Block> blocks = GupBlocks(u);
@@ -212,6 +212,128 @@ namespace DynamicIslands
 				}
 			}
 			if (ok) Log("PASS: raft upgrades check " + RupRole); else Fail("raft upgrades check " + RupRole);
+		}
+
+		[ConsoleCommand(name: "CIUpgradeList", docs: "Dev, world: writes every extra upgrade to Mods\\DynamicIslands\\upgrades_list.md, from the game's own items: what it does, the items to research at the upgrade table before it can be learned, and its crafting cost")]
+		public static void UpgradeListCommand(string[] args)
+		{
+			Func<Item_Base, string> name = i => i != null && i.settings_Inventory != null ? i.settings_Inventory.DisplayName : "?";
+			var text = new System.Text.StringBuilder("| Item | Better than | What it does | Research first | Crafting cost |\n|---|---|---|---|---|\n");
+			int n = 0, bad = 0;
+			foreach (ExtraUpgrades.Upgrade u in ExtraUpgrades.Registered.OrderBy(u => u.Table ? 0 : 1).ThenBy(u => u.Index))
+			{
+				CostMultiple[] cost = u.Item.settings_recipe.NewCost ?? new CostMultiple[0];
+				string costs = string.Join(", ", cost.Select(c => c.amount + " " + string.Join(" or ", c.items.Where(i => i != null).Select(name).Distinct().ToArray())).ToArray());
+				string need = u.Table ? "nothing (known from the start)" : string.Join(", ", UpgradeTable.ResearchItems(u).Select(name).Distinct().ToArray());
+				if (costs.Length == 0 || need.Length == 0 || (costs + need).Contains("?")) bad++;
+				text.Append("| ").Append(u.Display).Append(" | ").Append(name(u.Base)).Append(" | ").Append(u.Description.Replace("|", "/")).Append(" | ").Append(need).Append(" | ").Append(costs).Append(" |\n");
+				n++;
+			}
+			System.IO.File.WriteAllText(System.IO.Path.Combine(DynamicIslands.assetpath, "upgrades_list.md"), text.ToString());
+			if (n > 0 && bad == 0) Log("PASS: upgrade list (" + n + " items)"); else Fail("upgrade list: " + bad + " of " + n + " without a cost or research");
+		}
+
+		[ConsoleCommand(name: "CIUpgradesThird", docs: "Dev, world (host): what the storm sail and the wide sprinkler of 12-25 do. Storm sails: none, one, two and three open -> the raft's drift speed 1, 1.4, 1.8 and 1.8 times Raft's, back to Raft's when they are closed or gone; Raft's own sail changes nothing. Wide sprinkler: a thirsty plot 3.4 m away is watered by it and not by Raft's sprinkler, one 6 m away by neither, each watering costs water and charge. Everything put back")]
+		public static void UpgradesThirdCommand(string[] args) { StartTest(UpgradesThirdRoutine()); }
+
+		static IEnumerator UpgradesThirdRoutine()
+		{
+			Network_Player player = RAPI.GetLocalPlayer();
+			Raft raft = ComponentManager<Raft>.Value;
+			if (player == null || raft == null || !Raft_Network.IsHost) { Fail("upgrades third: host, in a world"); yield break; }
+			bool ok = true;
+			var made = new List<Block>();
+			Func<Item_Base, Vector3, Block> place = (i, p) => { Block b = player.BlockCreator.CreateBlockCheat(i, p, Vector3.zero, DPS.Default, 0); if (b != null) made.Add(b); return b; };
+			try
+			{
+				yield return null; yield return null;
+				float drift = raft.waterDriftSpeed, top = raft.maxSpeed;
+				Check(ref ok, drift > 0f && ExtraUpgrades.StormSailsOpen == 0, "no storm sail open: drift " + drift + ", top speed " + top);
+				// Raft's own sail first: no change
+				Item_Base plain = ItemManager.GetItemByName("Placeable_Sail"), storm = ExtraUpgrades.Find("DI_StormSail").Item;
+				Block own = place(plain, new Vector3(0f, 30f, 14f));
+				yield return new WaitForSeconds(0.5f);
+				Sail ownSail = own != null ? own.GetComponentInChildren<Sail>(true) : null;
+				if (ownSail != null) ownSail.Open();
+				yield return null; yield return null;
+				Check(ref ok, ownSail != null && ownSail.open && Mathf.Abs(raft.waterDriftSpeed - drift) < 0.001f, "Raft's own sail open: drift " + raft.waterDriftSpeed);
+				if (ownSail != null) ownSail.Close();
+				var sails = new List<Sail>();
+				for (int i = 0; i < 3; i++)
+				{
+					Block b = place(storm, new Vector3(8f * (i + 1), 30f, 14f));
+					yield return new WaitForSeconds(0.5f);
+					Sail s = b != null ? b.GetComponentInChildren<Sail>(true) : null;
+					yield return null;
+					Check(ref ok, s != null && Mathf.Abs(raft.waterDriftSpeed - drift * (1f + ExtraUpgrades.StormSailBoost * Mathf.Min(i, ExtraUpgrades.StormSailsMax))) < 0.001f, "storm sail " + (i + 1) + " placed and closed: drift " + raft.waterDriftSpeed);
+					if (s == null) continue;
+					sails.Add(s);
+					s.Open();
+					yield return null; yield return null;
+					float want = drift * (1f + ExtraUpgrades.StormSailBoost * Mathf.Min(i + 1, ExtraUpgrades.StormSailsMax));
+					Check(ref ok, Mathf.Abs(raft.waterDriftSpeed - want) < 0.001f && raft.maxSpeed >= want - 0.001f, (i + 1) + " storm sail(s) open: drift " + raft.waterDriftSpeed + " (wanted " + want + "), top speed " + raft.maxSpeed);
+				}
+				// (the raft itself: its speed goes up to the drift speed by itself, unless it is anchored)
+				if (!raft.IsAnchored)
+				{
+					for (float t = 0f; t < 8f; t += 0.25f) yield return new WaitForSeconds(0.25f);
+					float speed = HarmonyLib.Traverse.Create(raft).Field("speed").GetValue<float>();
+					Check(ref ok, speed > drift * 1.2f, "the raft's own speed went up to " + speed.ToString("0.00"));
+				}
+				else Log("  (the raft is anchored: its own speed not looked at)");
+				foreach (Sail s in sails) s.Close();
+				yield return null; yield return null;
+				Check(ref ok, Mathf.Abs(raft.waterDriftSpeed - drift) < 0.001f && Mathf.Abs(raft.maxSpeed - top) < 0.001f, "all closed: drift " + raft.waterDriftSpeed + ", top speed " + raft.maxSpeed);
+				if (sails.Count > 0)
+				{
+					sails[0].Open();
+					yield return null; yield return null;
+					bool up = raft.waterDriftSpeed > drift * 1.2f;
+					Block gone = sails[0].GetComponentInParent<Block>();
+					made.Remove(gone);
+					BlockCreator.RemoveBlockNetwork(gone, null, true);
+					yield return new WaitForSeconds(0.5f);
+					Check(ref ok, up && Mathf.Abs(raft.waterDriftSpeed - drift) < 0.001f, "an open one taken down: drift " + raft.waterDriftSpeed);
+				}
+
+				// the sprinklers: the same three plots, 1.6, 3.4 and 6 m away
+				Item_Base plotItem = ItemManager.GetItemByName("Placeable_Cropplot_Small"), battery = ItemManager.GetItemByName("Battery");
+				foreach (string name in new[] { "Placeable_Sprinkler", "DI_WideSprinkler" })
+				{
+					bool wide = name[0] == 'D';
+					Vector3 at = new Vector3(0f, 34f, wide ? 40f : 26f);
+					Block sb = place(ItemManager.GetItemByName(name), at);
+					var plots = new List<Cropplot>();
+					foreach (float d in new[] { 1.6f, 3.4f, 6f })
+					{
+						Block pb = place(plotItem, at + new Vector3(d, 0f, 0f));
+						Cropplot c = pb != null ? pb.GetComponentInChildren<Cropplot>(true) : null;
+						if (c != null) plots.Add(c);
+					}
+					yield return new WaitForSeconds(0.8f);
+					Sprinkler sp = sb != null ? sb.GetComponentInChildren<Sprinkler>(true) : null;
+					if (sp == null || plots.Count < 3) { Check(ref ok, false, name + ": placed with three plots (" + (sp != null) + ", " + plots.Count + ")"); continue; }
+					Battery slot = sb.GetComponentInChildren<Battery>(true);
+					Tank tank = HarmonyLib.Traverse.Create(sp).Field("waterTank").GetValue<Tank>();
+					bool put = slot != null && slot.Insert(null, 50, battery.UniqueIndex);
+					tank.SetTankAmount(tank.maxCapacity);
+					// (a planted, thirsty slot: what Cropplot.SlotsNeedWater asks for)
+					foreach (Cropplot c in plots) foreach (PlantationSlot ps in c.plantationSlots) { ps.busy = true; ps.hasWater = false; }
+					float water = tank.CurrentTankAmount; int charge = slot != null ? slot.BatteryUses : 0;
+					HarmonyLib.AccessTools.Method(typeof(Sprinkler), "WaterNearbyPlots").Invoke(sp, null);
+					yield return null;
+					string got = string.Join(", ", plots.Select(c => !c.SlotsNeedWater() ? "wet" : "dry").ToArray());
+					int wet = plots.Count(c => !c.SlotsNeedWater());
+					Check(ref ok, put && got == (wide ? "wet, wet, dry" : "wet, dry, dry"), name + ": plots 1.6, 3.4 and 6 m away: " + got);
+					Check(ref ok, tank.CurrentTankAmount < water && slot != null && slot.BatteryUses < charge, name + ": " + wet + " watered for " + (water - tank.CurrentTankAmount) + " water and " + (charge - (slot != null ? slot.BatteryUses : 0)) + " charge");
+					foreach (Cropplot c in plots) foreach (PlantationSlot ps in c.plantationSlots) { ps.busy = false; ps.hasWater = false; }
+				}
+			}
+			finally
+			{
+				foreach (Block b in made) if (b != null) BlockCreator.RemoveBlockNetwork(b, null, true);
+			}
+			if (ok) Log("PASS: upgrades third"); else Fail("upgrades third");
 		}
 	}
 }

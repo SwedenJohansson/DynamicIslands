@@ -631,8 +631,12 @@ It counts in every world except those of the plan No custom islands.
   long shovel, long sweep net and sharp shears (1.5x reach), rapid net launcher (2x as fast), sturdy fishing rod (bites 2x
   as fast), quick hook (pulls 1.5x, gathers 2x as fast), hardened spear (1.5x damage), reinforced small storage and storage
   box (1.5x slots), quick grill, induction grill and arc furnace (2x as fast), long net (2x wide), greenhouse bed and
-  advanced greenhouse (water themselves), comfy hammock (as the comfy bed), winch anchor (2x as fast) and roaring
-  fireplace (2x as far). The table's menu lists what is ready to learn first and tells what an upgrade still needs, costs
+  advanced greenhouse (water themselves), comfy hammock (as the comfy bed), winch anchor (2x as fast), roaring
+  fireplace (2x as far), sharp axe and flint axe (2x as fast), weighted hook (pulls 1.5x, gathers 2x as fast), quick, rapid
+  and twin-pump purifier (2x), fast and industrial biofuel refiner (2x as fast), wide sprinkler (2x as far), busy beehive
+  (honey 2x as fast), storm sail (the raft drifts 1.4x as fast, 1.8x with two), greenhouse box, advanced greenhouse box and
+  bed and evergreen grass plot (water themselves), big fridge (buildable; Raft has no recipe for one) and deep cupboard (1.5x slots), spring anchor (2x as fast),
+  blazing fire basket (2x as far), cosy simple bed (as the comfy bed) and iron scarecrow (never wears out). The table's menu lists what is ready to learn first and tells what an upgrade still needs, costs
   and how much of it you carry. Item numbers 29400 and up; one another mod already uses moves to a
   free number (29600 and up), with one warning in game; the world keeps that number and joining players get it before the world.
 - The host can change them in a world: `WorldOptions` shows them; `WorldOptions +ghostrafts -privatestorage` (any

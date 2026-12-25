@@ -9,13 +9,13 @@ using UnityEngine;
 
 namespace DynamicIslands
 {
-	/// <summary>The 10-30 gear upgrades (29448-29455): researched on the upgrade table with items, learned, crafted, their
+	/// <summary>The 10-30 gear upgrades and the simpler tools of 12-25 (29448-29459): researched on the upgrade table with items, learned, crafted, their
 	/// better stat on the player's own copy, and their darker look (held models and worn ones while worn).</summary>
 	public static partial class DevTests
 	{
-		const int GearFirst = 29448, GearLast = 29455;
+		const int GearFirst = 29448, GearLast = 29459;
 
-		[ConsoleCommand(name: "CIUpgradesGear", docs: "Dev, world (host): the 10-30 gear upgrades (indexes 29448-29455): each one not learnable with nothing researched; its cost items researched at a placed upgrade research table (slot + Research) -> learnable -> learned with its Learn button -> craftable; crafted through Raft's crafting menu with exactly its cost (one made, the cost taken); the player's own hand model or equipment has the better stat (armour, beep time, reach, reload and shot cooldown and force, bite wait, hook pull, damage); twice the uses; the darker look: a Dark tint (DarkShade of the vivid one) with bright glints, the hand model tinted with glints, a worn one's model tinted with glints only while worn. Pools, option, table and crafted items put back. CIUpgradesGear [name]")]
+		[ConsoleCommand(name: "CIUpgradesGear", docs: "Dev, world (host): the 10-30 gear upgrades and the simpler tools of 12-25 (indexes 29448-29459): each one not learnable with nothing researched; its cost items researched at a placed upgrade research table (slot + Research) -> learnable -> learned with its Learn button -> craftable; crafted through Raft's crafting menu with exactly its cost (one made, the cost taken); the player's own hand model or equipment has the better stat (armour, beep time, reach, reload and shot cooldown and force, bite wait, hook pull, damage); twice the uses; the darker look: a Dark tint (DarkShade of the vivid one) with bright glints, the hand model tinted with glints, a worn one's model tinted with glints only while worn. Pools, option, table and crafted items put back. CIUpgradesGear [name]")]
 		public static void UpgradesGearCommand(string[] args) { StartTest(UpgradesGearRoutine(args != null && args.Length > 0 ? args[0] : null)); }
 
 		static IEnumerator UpgradesGearRoutine(string only)
@@ -157,6 +157,9 @@ namespace DynamicIslands
 							good = good && fb.sqrMagnitude > 0f && (fa - fb * ExtraUpgrades.BowFactor).sqrMagnitude < 0.0001f;
 							break;
 						}
+				case "DI_SharpAxe":
+				case "DI_FlintAxe": good = cmp("chopBlockTime", o => o.GetComponentInChildren<Axe>(true), ExtraUpgrades.AxeTimeFactor); break;
+				case "DI_WeightedHook":
 				case "DI_QuickHook": good = cmp("pullSpeed", o => o.GetComponentInChildren<Hook>(true), ExtraUpgrades.HookPullFactor)
 					&& cmp("gatherTime", o => o.GetComponentInChildren<Hook>(true), ExtraUpgrades.HookGatherFactor); break;
 				case "DI_HardenedSpear":

@@ -812,7 +812,7 @@ namespace DynamicIslands
 					Check(ref ok, better, u.Display + ": " + stat);
 					Check(ref ok, UpPartCount(made.gameObject) > 0 && UpPartCount(prefab.gameObject) == 0 && UpPartColliders(made.gameObject) == 0,
 						u.Display + ": 3D parts of its own (" + UpPartCount(made.gameObject) + "), none on Raft's, no colliders on them");
-					if (u.Name == "DI_ReinforcedStorage" || u.Name == "DI_ReinforcedChest" || u.Name == "DI_ReinforcedBox")
+					if (u.Name == "DI_ReinforcedStorage" || u.Name == "DI_ReinforcedChest" || u.Name == "DI_ReinforcedBox" || u.Name == "DI_BigFridge" || u.Name == "DI_DeepCupboard")
 					{
 						var storage = made.GetComponentInChildren<Storage_Small>(true);
 						Inventory inv = storage != null ? HarmonyLib.Traverse.Create(storage).Field("inventoryReference").GetValue<Inventory>() : null;
@@ -862,6 +862,8 @@ namespace DynamicIslands
 				case "DI_QuickGrill":
 				case "DI_InductionGrill":
 				case "DI_ArcFurnace":
+				case "DI_QuickPurifier":
+				case "DI_RapidPurifier":
 				{
 					float a = f(made.GetComponentInChildren<CookingSlot>(true), "cookTimeMultiplier"), b = f(prefab.GetComponentInChildren<CookingSlot>(true), "cookTimeMultiplier");
 					stat = nums(a, b, "cook time factor"); return a > 0f && Mathf.Abs(a - b * ExtraUpgrades.FastCookFactor) < 0.001f;
@@ -869,6 +871,8 @@ namespace DynamicIslands
 				case "DI_ReinforcedStorage":
 				case "DI_ReinforcedChest":
 				case "DI_ReinforcedBox":
+				case "DI_BigFridge":
+				case "DI_DeepCupboard":
 				{
 					var s = made.GetComponentInChildren<Storage_Small>(true); var p = prefab.GetComponentInChildren<Storage_Small>(true);
 					Inventory inv = s != null ? HarmonyLib.Traverse.Create(s).Field("inventoryReference").GetValue<Inventory>() : null;
@@ -893,6 +897,10 @@ namespace DynamicIslands
 				case "DI_GreenhousePlot":
 				case "DI_GreenhouseBed":
 				case "DI_AdvancedGreenhouse":
+				case "DI_GreenhouseBox":
+				case "DI_AdvancedGreenhouseBox":
+				case "DI_AdvancedGreenhouseBed":
+				case "DI_EvergreenGrass":
 				{
 					Cropplot plot = made.GetComponentInChildren<Cropplot>(true), pb = prefab.GetComponentInChildren<Cropplot>(true);
 					int sa = plot != null ? plot.plantationSlots.Count : 0, sb = pb != null ? pb.plantationSlots.Count : -1;
@@ -917,6 +925,8 @@ namespace DynamicIslands
 					stat = nums(a != null ? a.chargePerFuelTick : -1, b != null ? b.chargePerFuelTick : -1, "charge per fuel tick"); return a != null && b != null && b.chargePerFuelTick > 0 && a.chargePerFuelTick == b.chargePerFuelTick * ExtraUpgrades.ChargerFactor;
 				}
 				case "DI_FastRecycler":
+				case "DI_FastRefiner":
+				case "DI_IndustrialRefiner":
 				{
 					float a = f(made.GetComponentInChildren<Placeable_Extractor>(true), "processCooldown"), b = f(prefab.GetComponentInChildren<Placeable_Extractor>(true), "processCooldown");
 					stat = nums(a, b, "time per cycle"); return b > 0f && Mathf.Abs(a - b * ExtraUpgrades.RecyclerTimeFactor) < 0.001f;
@@ -924,6 +934,7 @@ namespace DynamicIslands
 				case "DI_BrightLantern":
 				case "DI_BrightLamp":
 				case "DI_RoaringFireplace":
+				case "DI_BlazingFireBasket":
 				{
 					Light a = made.GetComponentInChildren<Light>(true), b = prefab.GetComponentInChildren<Light>(true);
 					LightSingularityExternal xa = made.GetComponentInChildren<LightSingularityExternal>(true), xb = prefab.GetComponentInChildren<LightSingularityExternal>(true);
@@ -938,19 +949,44 @@ namespace DynamicIslands
 					stat = "quick cooking " + a + " vs " + b; return a && !b && made.GetComponentInChildren<CookingTable>(true) != null;
 				}
 				case "DI_SturdyScarecrow":
+				case "DI_IronScarecrow":
 				{
 					Scarecrow a = made.GetComponentInChildren<Scarecrow>(true), b = prefab.GetComponentInChildren<Scarecrow>(true);
 					stat = "invulnerable " + (a != null && a.invurnerable) + " vs " + (b != null && b.invurnerable); return a != null && a.invurnerable;
 				}
 				case "DI_WinchAnchor":
+				case "DI_SpringAnchor":
 				{
 					Component a = made.GetComponentInChildren<Anchor_Stationary>(true), b = prefab.GetComponentInChildren<Anchor_Stationary>(true);
 					stat = nums(f(a, "dropSpeed"), f(b, "dropSpeed"), "drop speed") + ", " + nums(f(a, "weighSpeed"), f(b, "weighSpeed"), "weigh speed");
 					return f(b, "dropSpeed") > 0f && f(b, "weighSpeed") > 0f && Mathf.Abs(f(a, "dropSpeed") - f(b, "dropSpeed") * ExtraUpgrades.AnchorSpeedFactor) < 0.001f
 						&& Mathf.Abs(f(a, "weighSpeed") - f(b, "weighSpeed") * ExtraUpgrades.AnchorSpeedFactor) < 0.001f;
 				}
+				case "DI_TwinPumpPurifier":
+				{
+					float a = f(made.GetComponentInChildren<Electric_Purifier>(true), "tankFillPerPump"), b = f(prefab.GetComponentInChildren<Electric_Purifier>(true), "tankFillPerPump");
+					float da = f(made.GetComponentInChildren<Electric_Purifier>(true), "batteryDrainPerPump"), db = f(prefab.GetComponentInChildren<Electric_Purifier>(true), "batteryDrainPerPump");
+					stat = nums(a, b, "water per pump") + ", " + nums(da, db, "charge per pump"); return b > 0f && a == b * ExtraUpgrades.PumpFactor && da == db;
+				}
+				case "DI_BusyBeehive":
+				{
+					float a = f(made.GetComponentInChildren<BeeHive>(true), "productionCooldown"), b = f(prefab.GetComponentInChildren<BeeHive>(true), "productionCooldown");
+					stat = nums(a, b, "time to the next honey"); return b > 0f && Mathf.Abs(a - b * ExtraUpgrades.BeeTimeFactor) < 0.001f;
+				}
+				case "DI_WideSprinkler":
+				{
+					Sprinkler a = made.GetComponentInChildren<Sprinkler>(true);
+					bool patched = HarmonyLib.Harmony.GetPatchInfo(HarmonyLib.AccessTools.Method(typeof(Sprinkler), "WaterNearbyPlots")) != null;
+					stat = "a sprinkler (" + (a != null) + ") whose reach is raised (" + patched + "; its watering: CIUpgradesThird)"; return a != null && patched;
+				}
+				case "DI_StormSail":
+				{
+					Sail a = made.GetComponentInChildren<Sail>(true);
+					stat = "a sail (" + (a != null) + "; the raft's drift with it open: CIUpgradesThird)"; return a != null;
+				}
 				case "DI_ComfyBed":
 				case "DI_ComfyHammock":
+				case "DI_CosyBed":
 				{
 					Component a = made.GetComponentInChildren<Bed>(true), b = prefab.GetComponentInChildren<Bed>(true);
 					stat = nums(f(a, "healthPercentage"), f(b, "healthPercentage"), "respawn health %") + ", " + nums(f(a, "healthRegen"), f(b, "healthRegen"), "sleep healing");

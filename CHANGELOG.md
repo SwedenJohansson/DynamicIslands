@@ -15,6 +15,13 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   hardened spear; for the raft a reinforced small storage and storage box (half as many slots again), a quick grill, an
   induction grill and an arc furnace (twice as fast), a long net, a greenhouse bed and an advanced greenhouse (water
   themselves), a comfy hammock, a winch anchor and a roaring fireplace. Learned at the upgrade research table like the others.
+- **21 more extra upgrades** (players), for things that had none yet: a storm sail (the raft drifts 40% faster while it is
+  open, 80% with two), a wide sprinkler (reaches twice as far), a busy beehive (honey twice as fast), a quick, a rapid and
+  a twin-pump purifier, a fast and an industrial biofuel refiner (twice as fast), a greenhouse box, an advanced greenhouse
+  box and bed and an evergreen grass plot (water themselves), a big fridge (one you can build: Raft has no recipe for a
+  fridge) and a deep cupboard, both with half as many slots again,
+  a spring anchor, a blazing fire basket, a cosy simple bed, an iron scarecrow (never wears out), a sharp axe, a flint axe
+  and a weighted hook. Learned at the upgrade research table like the others.
 - **Every extra upgrade has 3D parts of its own** (players): until now an upgrade was Raft's model in another colour.
   All of them, the earlier ones and the upgrade research table too, now have new parts built onto them, so you can tell
   them by their shape. Their icons have two small arrowheads in the corner.

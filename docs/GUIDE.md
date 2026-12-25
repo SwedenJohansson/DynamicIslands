@@ -3988,6 +3988,8 @@ the thing it improves (the **base**), once it is learned at the **upgrade resear
 
 ![The upgrade research table and some upgrades for the raft](images/upgrades-raft.jpg)
 
+![More upgrades for the raft: storm sail, busy beehive, greenhouse box, big fridge and others](images/upgrades-more.jpg)
+
 ![Some upgraded tools and weapons](images/upgrades-gear.jpg)
 
 | Upgrade | What it is | Cost | Base |
@@ -4047,12 +4049,31 @@ the thing it improves (the **base**), once it is learned at the **upgrade resear
 | **Comfy hammock** | Sleeping heals **twice as fast** and makes you half as hungry and thirsty; you wake up from death with **75%** health, food and water | 2x the hammock | Hammock |
 | **Winch anchor** | An advanced stationary anchor that **drops and weighs twice as fast** | 2x the advanced stationary anchor | Advanced stationary anchor |
 | **Roaring fireplace** | A fireplace that lights **twice as far** and half again as bright | 2x the fireplace | Fireplace |
+| **Sharp axe** | A metal axe that **takes building pieces apart twice as fast**; it lasts twice as long | 2x the metal axe | Metal axe |
+| **Flint axe** | A stone axe that **takes building pieces apart twice as fast**; it lasts twice as long | 2x the stone axe | Stone axe |
+| **Weighted hook** | A plastic hook that **pulls in half again as fast** and **picks things up twice as fast**; it lasts twice as long | 2x the plastic hook | Plastic hook |
+| **Quick purifier** | A simple purifier that **purifies twice as fast** | 2x the simple purifier | Simple purifier |
+| **Rapid purifier** | An advanced purifier that **purifies twice as fast** | 2x the advanced purifier | Advanced purifier |
+| **Twin-pump purifier** | An electric purifier that gives **twice as much fresh water** for the same charge | 2x the electric purifier | Electric purifier |
+| **Fast biofuel refiner** | A biofuel refiner that works **twice as fast** | 2x the biofuel refiner | Biofuel refiner |
+| **Industrial biofuel refiner** | An advanced biofuel refiner that works **twice as fast** | 2x the advanced biofuel refiner | Advanced biofuel refiner |
+| **Wide sprinkler** | A sprinkler that also waters crop plots up to **twice as far** away; each plot takes water and charge as usual | 2x the sprinkler | Sprinkler |
+| **Busy beehive** | A beehive whose bees make honey **twice as fast** (it needs flowers near it like Raft's) | 2x the beehive | Beehive |
+| **Storm sail** | A sail that steers like Raft's, and while it is open the raft **drifts 40% faster**; two open ones make it 80%, more add nothing. With engines running the engines set the speed | 2x the sail | Sail |
+| **Greenhouse box** | A small crop plot that **waters itself**: its plant never goes dry | 2x the small crop plot | Small crop plot |
+| **Advanced greenhouse box** | An advanced small crop plot that **waters itself** | 2x the advanced small crop plot | Advanced small crop plot |
+| **Advanced greenhouse bed** | An advanced medium crop plot that **waters itself** | 2x the advanced medium crop plot | Advanced medium crop plot |
+| **Evergreen grass plot** | A grass plot that **waters itself**: its grass never goes dry | 2x the grass plot | Grass plot |
+| **Big fridge** | **A fridge you can build**, which Raft has no recipe for, with **half as many slots** again | 20 plastic, 8 metal ingots, 4 hinges, 2 circuit boards | Fridge |
+| **Deep cupboard** | A large cupboard with **half as many slots again** | 2x the large cupboard | Large cupboard |
+| **Spring anchor** | A stationary anchor that **drops and weighs twice as fast** | 2x the stationary anchor | Stationary anchor |
+| **Blazing fire basket** | A fire basket that lights **twice as far** and half again as bright | 2x the fire basket | Fire basket |
+| **Cosy simple bed** | A simple bed in which sleeping heals **twice as fast** and makes you half as hungry and thirsty; you wake up from death with **75%** health, food and water | 2x the simple bed | Simple bed |
+| **Iron scarecrow** | A simple scarecrow that **never wears out**: seagulls can't peck it to pieces | 2x the scarecrow | Scarecrow |
 
 They are Raft's own machines and tools with new parts and a colour of their own (worn ones only while they are worn), so
-they work, fit and are picked up like the thing they improve. Every player sees the same parts. Raft's purifiers,
-biofuel refiner and beehive have
-no upgrade, and neither does the sail (it only steers). A removed reinforced storage, titanium grill or blast furnace
-gives back what it holds, as the base does.
+they work, fit and are picked up like the thing they improve. Every player sees the same parts. A removed reinforced
+storage, big fridge, titanium grill or blast furnace gives back what it holds, as the base does.
 
 The large battery fits **every machine that takes a battery** (electric grill, electric smelter, electric purifier,
 juicer, recycler, sprinkler, the Receiver) and charges in the **battery charger** like a battery: twice as long, for
@@ -4118,8 +4139,8 @@ On about **one night in four** the sea around the raft **glows blue**. Tiny ligh
 under them, thicker close to the raft, in deep blue, cyan and now and then nearly white; soft blue patches light the
 water here and there, and a blue light low over the water lights the raft from below. Swim, and the water **sparks**
 around you. Raft's **fish shine** and leave a few sparks behind them; a cast bobber has a ring of sparks, and when a
-fish takes the bait it **flashes**. **Glowing jellyfish** in blue, violet and green swim round the raft, most of them right
-under the surface, where each beat of the bell lights the water above it. They do nothing to you.
+fish takes the bait it **flashes**. **Glowing jellyfish** in blue, violet and green drift round the raft like lanterns, most of
+them with the bell over the waves; each beat of the bell lights the water round it. They do nothing to you.
 
 - **Fish bite faster:** on a glowing night the wait for a bite with a fishing rod is **halved** (on top of the
   titanium rod of Extra upgrades). Otherwise the glow is only there to look at.

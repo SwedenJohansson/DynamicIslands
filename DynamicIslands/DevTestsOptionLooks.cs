@@ -214,12 +214,14 @@ namespace DynamicIslands
 			Check(ref ok, OptionLooks.Wreck(plain, "gen-tropical-5") == 0 && plain.transform.childCount == 0, "an ordinary generated island gets no parts");
 			UnityEngine.Object.Destroy(plain);
 			bool? nightBefore = GhostShip.TestNight;
+			var optionsBefore = new HashSet<string>(WorldOptions.Current);
 			var types = new[] { GhostShip.TypeName, GhostRafts.TypeName, TraderRaft.TypeName }.Where(t => args.Length == 0 || args.Contains(t)).ToArray();
 			for (int i = 0; i < types.Length; i++)
 			{
 				string type = types[i];
 				bool ship = type == GhostShip.TypeName;
-				if (ship) GhostShip.TestNight = true;
+				// (with its option off GhostShip.Tick takes a ghost ship away again)
+				if (ship) { GhostShip.TestNight = true; WorldOptions.Set(new HashSet<string>(WorldOptions.Current) { WorldOptions.GhostShip }); }
 				SetHour(ship ? 22.5f : 12f);
 				MapType mt = MapTypes.Get(type);
 				float el;
@@ -259,6 +261,7 @@ namespace DynamicIslands
 				Check(ref ok, IslandWorldState.Islands.All(x => x.HostName != name), type + ": gone again");
 			}
 			GhostShip.TestNight = nightBefore;
+			WorldOptions.Set(optionsBefore);
 			SetHour(12f);
 			if (ok) Log("PASS: option wrecks"); else Fail("option wrecks");
 		}

@@ -429,6 +429,7 @@
     <Compile Include="DevTestsBossHits.cs" />
     <Compile Include="DevTestsStudded.cs" />
     <Compile Include="DevTestsUpgradeTableMp.cs" />
+    <Compile Include="DevTestsUpgradesMp.cs" />
     <Compile Include="DevTestsGapPieces.cs" />
     <Compile Include="DevTestsGapWorld.cs" />
     <Compile Include="DevTestsGapWorld1104.cs" />

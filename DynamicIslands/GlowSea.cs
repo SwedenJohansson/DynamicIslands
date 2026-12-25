@@ -306,16 +306,17 @@ namespace DynamicIslands.Editor
 		readonly List<Jelly> jellies = new List<Jelly>();
 		static readonly Color[] JellyColours = { new Color(0.25f, 0.75f, 1f), new Color(0.7f, 0.4f, 1f), new Color(0.3f, 1f, 0.75f) };
 
-		/// <summary>Tests: how many jellyfish swim round the raft, and the nearest one to a point.</summary>
+		/// <summary>Tests: how many jellyfish swim round the raft, how many of them with the bell over the waves, and the nearest of those to a point.</summary>
+		internal int JellyAfloat { get { return jellies.Count(j => j.Body != null && j.Body.position.y + 0.6f * j.Size > SeaY(j.Pos.x, j.Pos.z)); } }
 		internal int JellyCount { get { return jellies.Count(j => j.Body != null && j.Body.GetComponentInChildren<Renderer>() != null); } }
-		internal Transform NearestJelly(Vector3 to) { return jellies.Where(j => j.Body != null).OrderBy(j => (j.Body.position - to).sqrMagnitude).Select(j => j.Body).FirstOrDefault(); }
+		internal Transform NearestJelly(Vector3 to) { return jellies.Where(j => j.Body != null).OrderBy(j => j.Depth > 0f ? 1 : 0).ThenBy(j => (j.Body.position - to).sqrMagnitude).Select(j => j.Body).FirstOrDefault(); }
 
 		void PlaceJelly(Jelly j, bool anywhere)
 		{
 			// (one left behind comes back at the edge, in the dark)
 			float a = Rand(0f, Mathf.PI * 2f), d = anywhere ? Rand(6f, JellyRange * 0.8f) : JellyRange * 0.92f;
 			j.Pos = centre + new Vector3(Mathf.Cos(a) * d, 0f, Mathf.Sin(a) * d);
-			j.Heading = Rand(0f, 360f); j.Size = Rand(0.34f, 0.72f); j.Depth = Rand(0f, 1f) < 0.7f ? Rand(0.05f, 0.35f) : Rand(1.2f, 2.6f); j.Beat = Rand(0.36f, 0.5f); j.Phase = Rand(0f, 10f);
+			j.Heading = Rand(0f, 360f); j.Size = Rand(0.5f, 0.95f); j.Depth = Rand(0f, 1f) < 0.75f ? -Rand(0.5f, 0.66f) * j.Size : Rand(1.2f, 2.6f); j.Beat = Rand(0.36f, 0.5f); j.Phase = Rand(0f, 10f);
 		}
 
 		/// <summary>The jellyfish drift under the waves, pushed on by each beat of the bell; they come up as the glow begins and
@@ -344,7 +345,8 @@ namespace DynamicIslands.Editor
 				float shut = t < 0.3f ? Mathf.Sin(t / 0.3f * Mathf.PI * 0.5f) : Mathf.Cos((t - 0.3f) / 0.7f * Mathf.PI * 0.5f);
 				j.Heading += Mathf.Sin(Time.time * 0.13f + j.Phase) * 6f * dt;
 				j.Pos += Quaternion.Euler(0f, j.Heading, 0f) * Vector3.forward * ((0.12f + 0.5f * shut) * dt);
-				// (Depth: of the bell's top - most swim right under the waves, where they show from the raft)
+				// (Depth: of the bell's top. At night Raft's sea is black right under the surface: most bob with the glowing bell over the
+				// waves, like lanterns; of the deep ones only the light on the water shows)
 				float sea = SeaY(j.Pos.x, j.Pos.z), y = sea - j.Depth - j.Size * 0.8f + 0.12f * shut - (1f - level) * 7f;
 				j.Body.position = new Vector3(j.Pos.x, y, j.Pos.z);
 				j.Body.rotation = Quaternion.Euler(0f, j.Heading, 0f) * Quaternion.Euler(16f + 6f * shut, 0f, 5f * Mathf.Sin(Time.time * 0.4f + j.Phase));
