@@ -19,6 +19,28 @@ namespace DynamicIslands
 	/// </summary>
 	public static partial class DevTests
 	{
+		#region CIIslandPlaces - every island at the same place on both players
+
+		[ConsoleCommand(name: "CIIslandPlaces", docs: "Dev, in game (either player): one line per island, 'PLACE <id> <x> <y> <z> loaded|away <name>', the same on both players to 5 cm (IslandNetwork.HostRaft, 12-25: they stood 0.1-0.55 m apart while the raft sailed); first HostRaft's own rules: an older host, a raft a little behind, a world shifted on one side")]
+		public static void IslandPlacesCommand(string[] args)
+		{
+			if (!LoadSceneManager.IsGameSceneLoaded) { Fail("island places: run in a world"); return; }
+			bool ok = true;
+			var here = new Vector3(100f, 0f, 50f);
+			var from = new[] { 10f, 1f, 20f, 100.4f, 0f, 49.7f };
+			Vector3 near = IslandNetwork.HostRaft(here, from, 1);
+			Check(ref ok, Mathf.Abs(near.x - 100.4f) < 0.001f && Mathf.Abs(near.z - 49.7f) < 0.001f, "the host's raft half a metre on: measured from the host's (" + near.ToString("F2") + ")");
+			Check(ref ok, IslandNetwork.HostRaft(here, new[] { 10f, 1f, 20f }, 1) == here, "a host that doesn't send its raft: measured from the raft here");
+			Check(ref ok, IslandNetwork.HostRaft(here, new[] { 10f, 1f, 20f, 900f, 0f, 50f }, 1) == here, "a world shifted on one side only: measured from the raft here");
+			var inv = CultureInfo.InvariantCulture;
+			foreach (IslandWorldState.Entry e in IslandWorldState.Islands.OrderBy(e => e.Id))
+				Log("PLACE " + e.Id + " " + e.Position.x.ToString("0.00", inv) + " " + e.Position.y.ToString("0.00", inv) + " " + e.Position.z.ToString("0.00", inv) + " " + (e.Root != null ? "loaded" : "away") + " " + (e.HostName ?? e.Name));
+			string sum = "island places (" + IslandWorldState.Islands.Count() + " islands, " + (Raft_Network.IsHost ? "host" : "player who joined") + ")";
+			if (ok) Log("PASS: " + sum); else Fail(sum);
+		}
+
+		#endregion
+
 		#region CILateState - what a player sees of the newer world options
 
 		[ConsoleCommand(name: "CILateState", docs: "Dev, in game (either player): the newer world options as this machine has them - 'LATE <what> ...' lines to compare between players (tools\\mplatejoin.ps1): options, daily quest, rogue shark, trader stalls, storm day, barrels, night danger, iron raft, shared EXP. CILateState [night|day|sky] takes night or day for the Night danger lines (sky = Raft's own, the default)")]

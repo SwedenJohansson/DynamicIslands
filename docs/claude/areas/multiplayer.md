@@ -4,7 +4,7 @@ The host owns the world: its island list, world file and settings. Clients copy 
 ## Files
 | File | Role |
 |---|---|
-| `IslandNetwork.cs` | `IslandNetMessage` (one `[Serializable]` class for every kind) and `IslandNetwork`: send helpers, `OnMessage`, join reply, island list, file transfer, `Resync`, `HashOf` |
+| `IslandNetwork.cs` | `IslandNetMessage` (one `[Serializable]` class for every kind) and `IslandNetwork`: send helpers, `OnMessage`, join reply, island list, file transfer, `Resync`, `HashOf` An island's place goes relative to the host's raft, and the raft's own place behind the last island: player 2 measures from that (`HostRaft`), not from its own raft, which lags while sailing (12-25; within 15 m, else a world shift is on its way: from its own). Check: `CIIslandPlaces` on both. |
 | `DynamicIslands.cs` | `OnNetworkMessage` (RML) -> `IslandNetwork.OnMessage`; `HookRaftEvents` re-hooks `Raft_Network.OnWorldReceivedLate`; `Update` -> `IslandNetwork.Tick`; console command `Resync` (`ResyncCommand`) |
 | `Claims.cs` | Things only one player can have (a chest's loot, a once-zone) |
 | `PlayerTrust.cs` | CB2: host takes a player's used/harvest/quest/event report only within `Allowed(e)` (unload distance + land radius + 150 m) of the island (`MayMark`); `ForTests` (set by CI world commands) skips it. A refused used/harvest answers that player only with the host's state of the key (`IslandNetwork.SendUsedCorrection`, `SendHarvestCorrection`); a claim goes through `MayMark` too |

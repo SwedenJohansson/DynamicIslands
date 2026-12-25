@@ -130,7 +130,7 @@ namespace DynamicIslands.Editor
 		// Islands: one entry per island. Offsets are x,z per island relative to the host's raft, so a world shift
 		// crossing the message on the wire doesn't matter, and y the island's own height (world shifts are flat; a
 		// joining player's raft is still settling - it was 11 m low, and every island arrived 11 m up: the persistence
-		// test). FullList: the client drops islands not in the list.
+		// test). Behind the last island: the host's raft itself (HostRaft). FullList: the client drops islands not in the list.
 		public int[] Ids;
 		public string[] Names;
 		public string[] Hashes;
@@ -509,8 +509,10 @@ namespace DynamicIslands.Editor
 				States = list.Select(e => IslandObjectState.Encode(e.State)).ToArray(),
 				Labels = list.Select(e => e.Label ?? "").ToArray(),
 				Rules = list.Select(e => e.Rule ?? "").ToArray(),
-				Offsets = new float[list.Count * 3]
+				// (after the islands: the host's raft itself, for HostRaft; an older version doesn't look at it)
+				Offsets = new float[list.Count * 3 + 3]
 			};
+			PutRaft(msg.Offsets, list.Count, raft);
 			for (int i = 0; i < list.Count; i++)
 			{
 				Vector3 o = list[i].Position - raft;
@@ -671,8 +673,8 @@ namespace DynamicIslands.Editor
 		public static void SendAnnounce(IslandWorldState.Entry e, string title, string message)
 		{
 			if (!Raft_Network.IsHost) return;
-			Vector3 o = e.Position - (CustomIslandSpawner.RaftPosition ?? Vector3.zero);
-			SendToClients(new IslandNetMessage { Kind = IslandNetMessage.Announce, Ids = new[] { e.Id }, Name = title, Data = message, Offsets = new[] { o.x, e.Position.y, o.z } });
+			Vector3 raft = CustomIslandSpawner.RaftPosition ?? Vector3.zero, o = e.Position - raft;
+			SendToClients(new IslandNetMessage { Kind = IslandNetMessage.Announce, Ids = new[] { e.Id }, Name = title, Data = message, Offsets = new[] { o.x, e.Position.y, o.z, raft.x, raft.y, raft.z } });
 		}
 
 		/// <summary>Host: an object's shared state changed.</summary>
@@ -978,7 +980,7 @@ namespace DynamicIslands.Editor
 					case IslandNetMessage.Announce:
 						// (from the raft as it arrives, like an island list; none here yet: no banner pointing from the scene's origin)
 						if (!Raft_Network.IsHost && worldReceived && msg.Offsets != null && msg.Offsets.Length >= 3 && CustomIslandSpawner.RaftPosition.HasValue)
-							WorldDirector.Show(msg.Name ?? "", msg.Data ?? "", FromHost(CustomIslandSpawner.RaftPosition.Value, msg.Offsets, 0));
+							WorldDirector.Show(msg.Name ?? "", msg.Data ?? "", FromHost(HostRaft(CustomIslandSpawner.RaftPosition.Value, msg.Offsets, 1), msg.Offsets, 0));
 						break;
 					case IslandNetMessage.Claim:
 						Claims.OnMessage(msg, from.Id, answer => SendToPlayer(answer, from));
@@ -1050,6 +1052,28 @@ namespace DynamicIslands.Editor
 			return new Vector3(raft.x + offsets[i * 3], offsets[i * 3 + 1], raft.z + offsets[i * 3 + 2]);
 		}
 
+		/// <summary>How far the raft here may lie from the host's for both games to count in the same space: the raft sails on while the
+		/// message is on its way, and this one follows a little late. A world shift that only one of them has made is hundreds of metres.</summary>
+		internal const float SameSpace = 15f;
+
+		static void PutRaft(float[] offsets, int count, Vector3 raft)
+		{
+			offsets[count * 3] = raft.x; offsets[count * 3 + 1] = raft.y; offsets[count * 3 + 2] = raft.z;
+		}
+
+		/// <summary>The raft to measure a message's islands from: the host's own, sent behind its 'count' islands, not this machine's.
+		/// Raft counts in the same space on both (Message_Raft, the world shift sent to all), but the raft here is behind the host's
+		/// while it sails, and every island stood that much off: 0.1-0.55 m, so the host and the animals stood in or over the ground
+		/// here (12-25). A host without it (older), or one that has just shifted its world: this machine's raft, as before.</summary>
+		internal static Vector3 HostRaft(Vector3 here, float[] offsets, int count)
+		{
+			if (offsets == null || offsets.Length < count * 3 + 3) return here;
+			var host = new Vector3(offsets[count * 3], offsets[count * 3 + 1], offsets[count * 3 + 2]);
+			float off = new Vector2(host.x - here.x, host.z - here.z).magnitude;
+			if (!(off < SameSpace)) { Log("The host's raft is " + off.ToString("F0") + " m from here: the islands are measured from the raft here"); return here; }
+			return host;
+		}
+
 		static void ReceiveIslands(IslandNetMessage msg)
 		{
 			// (while joining: the raft isn't where the host's is yet; the full list asked for once the world is here has it)
@@ -1065,8 +1089,8 @@ namespace DynamicIslands.Editor
 				synced = false; syncTries = 0; nextSyncTry = Time.unscaledTime + SyncRetrySeconds;
 				return;
 			}
-			Vector3 raft = raftNow.Value;
 			int n = msg.Ids != null ? msg.Ids.Length : 0;
+			Vector3 raft = HostRaft(raftNow.Value, msg.Offsets, n);
 			if (msg.FullList)
 			{
 				var keep = new HashSet<int>(msg.Ids ?? new int[0]);
@@ -1161,7 +1185,8 @@ namespace DynamicIslands.Editor
 			// (only once the whole list was taken: a single new island that came first no longer stops the asking, and a list
 			// that failed half way is asked for again)
 			if (msg.FullList) synced = true;
-			Log("Host sent " + n + " island(s)" + (msg.FullList ? " (full list)" : "") + ", " + added + " new" + (skipped > 0 ? ", " + skipped + " left out (incomplete)" : ""));
+			Log("Host sent " + n + " island(s)" + (msg.FullList ? " (full list)" : "") + ", " + added + " new" + (skipped > 0 ? ", " + skipped + " left out (incomplete)" : "")
+				+ "; measured from " + (raft == raftNow.Value ? "the raft here" : "the host's raft, " + (raft - raftNow.Value).magnitude.ToString("0.00") + " m from here"));
 		}
 
 		/// <summary>

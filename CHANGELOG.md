@@ -60,6 +60,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Fixed: A thing that has done its job no longer asks for it again** (players and builders): some 95 levers, pumps, hooks
   and valves, on older islands too, still showed their hint after they had worked, and pressed again said what they say to
   someone who comes too early ("An empty hook", with the moon hanging on it). The hint is gone once the job is done.
+- **Fixed: Two players, one island** (players): the islands of a player who joined stood 10 to 55 cm away from the host's while
+  the raft sailed, so the other player and the animals could stand a little in or over the ground there. Both now have
+  them at exactly the same place.
 - **Fixed: The end of a zipline** (players): on custom islands a zipline now sets you down on the floor its rope is tied
   to. Before, a ride to a tower or a deck bumped into its side, ran back and left you hanging - letting go could mean a
   fall of 12 to 18 metres; a rope with much slack could stop you 15 metres short; and on a slow computer a fast ride
