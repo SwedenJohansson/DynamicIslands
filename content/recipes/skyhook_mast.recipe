@@ -102,7 +102,7 @@ prop mastcone tint.color=#a8743c
 push at 4.5 -1 h=18
 for fx 0.75 3.75 1.5
 for fz 0.75 3.75 1.5
-place Block_Floor_Tier3 cabinfloor at $fx $fz y=0.05
+place Block_Floor_Tier3 cabinfloor at $fx $fz y=0.2
 place Block_Floor_Tier3 cabinroof at $fx $fz y=2.83
 next
 next
@@ -120,8 +120,8 @@ for px 0 4.5 4.5
 place Block_Pillar_Tier3 cabinpillars at $px 0 y=0.2
 place Block_Pillar_Tier3 cabinpillars at $px 4.5 y=0.2
 next
-place Loot_Chest strongbox at 3.5 3.6 y=0.05 sit yaw=180
-place "Box Small" - at 0.8 3.6 y=0.05 sit
+place Loot_Chest strongbox at 3.5 3.6 y=0.21 sit yaw=180
+place "Box Small" - at 0.8 3.6 y=0.21 sit
 place Placeable_Lantern_Metal - at 0.8 3.6 y=1.0 sit drop
 pop
 prop cabinwalls tint.color=#7d8a96

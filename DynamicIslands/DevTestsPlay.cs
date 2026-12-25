@@ -246,13 +246,18 @@ namespace DynamicIslands
 			var ways = new HashSet<RLine>();
 			var works = new HashSet<RLine>();
 			var onlies = new HashSet<RLine>();
+			// ("ifearly " lines: only in mode early, and not part of the work done early - a lift its early ride left below, called back)
+			var notNow = new HashSet<RLine>();
+			earlyOnly.Clear();
 			foreach (RLine r in lines)
 			{
 				string tx = r.Text.TrimStart();
 				if (tx.StartsWith("keep ", StringComparison.OrdinalIgnoreCase)) { r.Text = tx.Substring(5); ways.Add(r); }
 				else if (tx.StartsWith("work ", StringComparison.OrdinalIgnoreCase)) { r.Text = tx.Substring(5); works.Add(r); }
 				else if (tx.StartsWith("ifskip ", StringComparison.OrdinalIgnoreCase)) { r.Text = tx.Substring(7); onlies.Add(r); }
+				else if (tx.StartsWith("ifearly ", StringComparison.OrdinalIgnoreCase)) { r.Text = tx.Substring(8); if (playMode == "early" && !guest) earlyOnly.Add(r); else notNow.Add(r); }
 			}
+			lines.RemoveAll(notNow.Contains);
 			if (playMode == "" || guest) lines.RemoveAll(onlies.Contains);
 			else { lines = PlayModeLines(lines, playMode, ways, works, onlies); Log("  play " + name + ", mode " + playMode + ": " + lines.Count + " lines"); }
 			yield return EnsureAlive();
@@ -1642,7 +1647,7 @@ namespace DynamicIslands
 						string[] t = Tokens(lines[i].Text.Trim());
 						if (t.Length == 0) continue;
 						if (t[0].ToLowerInvariant() == "island") { work.Clear(); break; } // (the next island's: not this one's)
-						if (!PlayNotEarly.Contains(t[0].ToLowerInvariant())) work.Add(new RLine { Text = lines[i].Text, Where = lines[i].Where + " (early)" });
+						if (!PlayNotEarly.Contains(t[0].ToLowerInvariant()) && !earlyOnly.Contains(lines[i])) work.Add(new RLine { Text = lines[i].Text, Where = lines[i].Where + " (early)" });
 					}
 					if (work.Count == 0) continue;
 					PlayStepMark(lines[marks[k]], out n);
@@ -1688,6 +1693,7 @@ namespace DynamicIslands
 			return IslandWorldState.Islands.Where(x => string.Equals(x.HostName, k.Key, StringComparison.OrdinalIgnoreCase))
 				.OrderBy(x => (x.Position - k.Value).sqrMagnitude).FirstOrDefault();
 		}
+		static readonly HashSet<RLine> earlyOnly = new HashSet<RLine>();
 		static int earlyFrom; static readonly List<string> earlySeen = new List<string>(); // (mode early: the messages of the last early work)
 		static void PlayExpect(string[] t, string line, ref bool ok)
 		{
@@ -2025,7 +2031,7 @@ namespace DynamicIslands
 			float speed = Mathf.Max(2f, pc.swimSpeed);
 			foreach (Vector3 rel in points.Select(q => q - playEntry.Position).ToList())
 			{
-				float stuck = 0f, total = 0f;
+				float stuck = 0f, total = 0f, afloat = 0f;
 				int dives = 0;
 				Vector3 last = player.transform.position;
 				Vector3 target;
@@ -2044,9 +2050,11 @@ namespace DynamicIslands
 					total += Time.deltaTime;
 					// (held at the surface with open water below: a dive, as a player who looks down and swims - Raft floats a swimmer up.
 					// The Deep Count as player 2, 12-24)
-					if (stuck > 1.2f && dives < 3 && d.y < -0.8f && now.y - playEntry.Position.y > -1.3f && !Physics.SphereCast(now + Vector3.up * 0.3f, 0.25f, Vector3.down, out _, 2.2f, ~(1 << player.gameObject.layer), QueryTriggerInteraction.Ignore))
+					// (bobbing up and down there is no headway either: 40 s over the first shell, 12-25)
+					afloat = d.y < -0.8f && flat.sqrMagnitude < 1f && now.y - playEntry.Position.y > -1.3f ? afloat + Time.deltaTime : 0f;
+					if ((stuck > 1.2f || afloat > 3f) && dives < 3 && d.y < -0.8f && now.y - playEntry.Position.y > -1.3f && !Physics.SphereCast(now + Vector3.up * 0.3f, 0.25f, Vector3.down, out _, 2.2f, ~(1 << player.gameObject.layer), QueryTriggerInteraction.Ignore))
 					{
-						dives++; stuck = 0f;
+						dives++; stuck = 0f; afloat = 0f;
 						Log("  held at the surface: a dive");
 						cc.Move(Vector3.down * Mathf.Min(1.5f, -d.y));
 						last = player.transform.position;

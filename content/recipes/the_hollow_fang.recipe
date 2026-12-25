@@ -131,6 +131,8 @@ prop lionhead tint.color=#c9b48a
 # the Syndicate's mercenaries waiting; the window slot looking north to the Colossus -----------------------------------
 place Zone_Trigger trial3end at 0 -2.5 ground
 place UT_Set_GlassBridge glassbridge at 0 6 h=3 yaw=90 scale=0.32
+# (12-25, CILakeOut: the pit under the glass bridge had no way out - the other two carry a fallen player back; so does this one now)
+place Zone_Trigger bridgeback at 0 6 h=-3.5
 place "Box Big" - at 0 15.6 ground sit
 place Loot_Chest altar at 0 15.6 h=4.6 sit drop yaw=180
 place Note_Sign orinscharge at 1.8 16 ground sit yaw=180
@@ -268,6 +270,7 @@ prop trial2end zone.radius=2
 prop trial2end zone.message=The last stone holds. Ahead, the cleft simply ends in a chasm.
 prop leaplip obj.name=leaplip
 prop leaplip zone.radius=1
+prop trial3end obj.name=trial3end
 prop trial3end zone.id=trial3_end
 prop trial3end zone.radius=2.5
 prop trial3end zone.message=Solid rock under you again. The cleft opens into the hollow heart of the Fang.
@@ -307,6 +310,9 @@ prop pitback on.enter=teleport|wordstart
 prop chasmback zone.radius=5
 prop chasmback zone.message=Down into the chasm's water. You climb back up to the lip.
 prop chasmback on.enter=teleport|leaplip
+prop bridgeback zone.radius=6
+prop bridgeback zone.message=Cold, black and deep. You climb back up to where the glass begins.
+prop bridgeback on.enter=teleport|trial3end
 
 quest title=The Three Trials
 quest intro=A cleft into a spire of rock. Kett went in. Make for the spire of rock and go into the sea cave at its foot.

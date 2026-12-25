@@ -34,6 +34,9 @@ use shaftbell
 ifskip wait 10
 ifskip use levd
 ifskip wait 10
+# (early: the ride done early left the cage below: called back)
+ifearly use levd
+ifearly wait 10
 # the cage carries its rider down
 walk -34 30 to -31 30 to -28.5 30 h=27.1 below=29
 use leva stay
@@ -85,11 +88,12 @@ wait 9
 expect step 7
 expect shown worms1
 expect shown worms2
-walk 37.5 23 to 43 23.2 to 48.5 23.8 to 53 25.5 to 57.5 28 to 61.5 31.5 h=11.1 below=14
+# (past the places the eighth may stand in - 9 spots and its home 59.4 38.2 -, 0.8 m or more to the side: the way is 4.4 m wide)
+walk 37.5 23 to 43 23.2 to 48.5 23.8 to 53.6 24.4 to 58.3 27 to 61.5 31.5 h=11.1 below=14
 open The miner's chest
 wait 1
 expect step 8
-walk 61.5 31.5 to 62.2 36 to 58.5 40.5 to 53 43.4 to 47 43.4 to 41 43 to 36 43 to 31 43 h=11.1 below=14
+walk 61.5 31.5 to 63.6 35.6 to 63.2 37.1 to 59.3 41.6 to 53 44.6 to 47 44.6 to 41 44.2 to 36 44.2 to 31 43 h=11.1 below=14
 walk 31 43 to 30.6 48 to 26.6 48.1 to 24 47.8 below=14
 use wlevtop stay
 wait 11

@@ -52,6 +52,13 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   sunk into its table. It lies flat now, and hangs upright only when you point at a wall. Papers on islands made
   before this lie down by themselves when the island is loaded in a world, if something is right under them; the
   island file itself is not changed.
+- **Fixed: Water on six library islands that nobody could climb out of** (players): the pet's pool in Crater Lair (the
+  keycard lies in it), the flooded store of Star Fort (the third powder keg), the three villa pools of Paradise
+  Archipelago (the dealer's card), the crater lake of Starfall Crater (three star fragments), the flooded crevasse of
+  The Coldhold Vault and the pit under the glass bridge of The Hollow Fang. They have a ladder, a plank ramp or a way
+  back up now.
+- **Fixed: Two ladders nobody could climb** (players): the lifeguard tower's in Paradise Archipelago had a sunshade hanging
+  over it, so the box on top was out of reach, and the one out of the dock's pool in Crater Lair faced the rock.
 - **The guide says which side a ladder is climbed from** (builders): see "Leave a way out of every cave".
 - **Fixed: Things under the bear cave's floor** (players, builders): Raft's bear cave has its own uneven earth floor over
   the ground, and notes, lamps and chests put down a little too low lay beneath it - 15 notes on the library islands could

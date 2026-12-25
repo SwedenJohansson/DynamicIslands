@@ -219,7 +219,8 @@ place VG_PoolTrampoline - at 40 69.3 h=1.8 yaw=90
 place VG_PoolTrampoline - at 50 69.3 h=1.8 yaw=90
 place RestaSunshadeGround - at 33 71 ground
 place RestaSunshadeGround - at 44 64 ground
-place RestaSunshadeGround - at 57 68 ground
+# (12-25: not at 57 68, under the tower: its canopy hung over the ladder, nobody got up to the box)
+place RestaSunshadeGround - at 49.5 65 ground
 place Relay_support_beam_wood - at 53.7 63.7 h=1.8 rot=0,0,-90 sx=0.676
 place Relay_support_beam_wood - at 58.3 63.7 h=1.8 rot=0,0,-90 sx=0.676
 place Relay_support_beam_wood - at 53.7 68.3 h=1.8 rot=0,0,-90 sx=0.676
@@ -266,6 +267,17 @@ place Note_Paper dealerletter at -3.5 59 h=4 drop yaw=15
 place Placeable_Fridge villafridge at -7.6 53.5 h=2.6 yaw=90
 place Loot_ChestSmall poolbox at -14 56 ground sit yaw=30
 place Zone_Trigger villas at -3 66.5 h=3.5
+# (12-25, CILakeOut: nobody got out of the three villa pools again - sheer walls, the rim 2.5 m over the water, and the dealer's card lies in
+# one: a pool ladder each, a plank from its top to the rim)
+place Block_Ladder poolladder at -11.75 56.50 h=0.24 yaw=90
+place Block_Ladder poolladder at -11.75 56.50 h=-2.18 yaw=90
+place Block_Floor_Wood - at -10.95 56.50 h=2.56
+place Block_Ladder poolladder at -23.35 66.20 h=0.18 yaw=270
+place Block_Ladder poolladder at -23.35 66.20 h=-2.24 yaw=270
+place Block_Floor_Wood - at -24.15 66.20 h=2.50
+place Block_Ladder poolladder at -0.15 66.90 h=0.24 yaw=90
+place Block_Ladder poolladder at -0.15 66.90 h=-2.18 yaw=90
+place Block_Floor_Wood - at 0.65 66.90 h=2.56
 place Creature_Turtle turtles at -30 80 h=-1.5
 
 # ===== Chapter 2 - lighthouse point: the bar over the lighthouse's ground room ==========================================
