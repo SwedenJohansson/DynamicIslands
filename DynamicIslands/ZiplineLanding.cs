@@ -41,7 +41,7 @@ namespace DynamicIslands.Editor
 
 		/// <summary>How the last ride ended ("feet", "end", or "" for Raft's own way) - tests.</summary>
 		public static string LastWay = "";
-		/// <summary>Tests: the electric tool's walk key held (1 = the way the player looks), 0 = the real keys.</summary>
+		/// <summary>Tests: the electric tool driven along the rope's points (1 = to its last, -1 = to its first), 0 = the real keys.</summary>
 		public static float TestWalk;
 
 		static Transform End(MeshPath_Zipline_Landmark line, int e)
@@ -78,10 +78,13 @@ namespace DynamicIslands.Editor
 				if (d > Away && d > start[e] + 1.5f) left[e] = true;
 				bool lower = end.position.y < other.position.y;
 				if (!left[e] && !(fits && lower)) continue;
+				// (home: a plain tool can't climb. Hooked on at the lower end, its rider swings out in the rope's sag and would hang there, over nothing
+				// at a tower: when he comes back he is set on the floor he came from)
+				bool home = left[e] || !zp.ViableForMotorUsage;
 				if (!motor && coming[e] && lower && d < 0.7f * Flat(end.position, other.position) && Mathf.Abs(speed) < Creep && speed != 0f) speed = Creep * Mathf.Sign(speed);
 				Vector3 floor;
 				if (d < TouchNear && coming[e] && Mathf.Abs(at.y - end.position.y) < FloorOff + 1f && Touches(p, line, at, end.position.y, out floor)) { Off(zp, p, end, floor, "feet"); return; }
-				if (left[e] && (d < EndNear || (turned && d < StopNear)) && ByEnd(p, line, end.position, at, out floor)) { Off(zp, p, end, floor, "end"); return; }
+				if (home && ((d < EndNear && coming[e]) || (turned && d < StopNear)) && ByEnd(p, line, end.position, at, out floor)) { Off(zp, p, end, floor, "end"); return; }
 			}
 		}
 
@@ -221,6 +224,13 @@ namespace DynamicIslands.Editor
 			return true;
 		}
 
+		/// <summary>1 when the player looks to the rope's last point, -1 to its first - as Raft reads the walk key on a rope.</summary>
+		internal static float Facing(MeshPath_Zipline path, Network_Player p)
+		{
+			if (path == null || path.points == null || path.points.Count < 2) return 1f;
+			return Vector3.Angle(p.playerPivot.forward, path.GetWorldPointPositionFromIndex(path.points.Count - 1) - path.GetWorldPointPositionFromIndex(0)) > 90f ? -1f : 1f;
+		}
+
 		/// <summary>The line the local player rides, for LetGo.</summary>
 		internal static MeshPath_Zipline_Landmark Riding(Network_Player p) { return riding != null && p != null && p.IsLocalPlayer ? riding as MeshPath_Zipline_Landmark : null; }
 
@@ -256,7 +266,7 @@ namespace DynamicIslands.Editor
 	{
 		static bool Prefix(ZiplinePlayer __instance, MeshPath_Zipline ___ziplinePath, Network_Player ___player, ref float ___movementInput, ref bool ___usingMotor)
 		{
-			if (ZiplineLanding.TestWalk != 0f && ___player != null && ___player.IsLocalPlayer) { ___movementInput = ZiplineLanding.TestWalk; ___usingMotor = true; }
+			if (ZiplineLanding.TestWalk != 0f && ___player != null && ___player.IsLocalPlayer) { ___movementInput = ZiplineLanding.TestWalk * ZiplineLanding.Facing(___ziplinePath, ___player); ___usingMotor = true; }
 			try { return ___ziplinePath == null || !ZiplineLanding.SwingStep(__instance, ___ziplinePath, ___player); }
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] The end of a zipline: " + e.Message); ZiplineLanding.NewRide(); return true; }
 		}

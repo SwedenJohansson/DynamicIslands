@@ -574,7 +574,8 @@ namespace DynamicIslands
 						Func<Vector3, float> zUnder = p => { float top = zGround(p); RaycastHit h; return top > p.y && Physics.Raycast(p, Vector3.down, out h, 80f, 1 << IslandSpawner.TerrainLayer) ? h.point.y : top; };
 						try { zp.DetachFromCurrentZipline(); } catch { }
 						zp.AttachToZipline(zl, 0);
-						ZiplineLanding.TestWalk = zUp2 && !zStay ? 1f : 0f;
+						List<Vector3> zr2 = ZiplineEnds.Rope(zl);
+						ZiplineLanding.TestWalk = !zUp2 || zStay ? 0f : zr2.Count > 1 && ScFlat(zr2[0], zNear) > ScFlat(zr2[zr2.Count - 1], zNear) ? -1f : 1f;
 						if (zUp2) Log("  zipride: hooked on at " + new Vector2(me.transform.position.x - zNear.x, me.transform.position.z - zNear.z).magnitude.ToString("F1", CultureInfo.InvariantCulture) + " m from that end");
 						float zLen = new Vector2(zFar.x - zNear.x, zFar.z - zNear.z).magnitude, zLow = 999f, zHang = -999f, zSag = 0f;
 						Vector3 zLowAt = z0, zLast = z0, zOffAt = Vector3.zero;
