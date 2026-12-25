@@ -554,7 +554,7 @@ namespace DynamicIslands
 						bool zUp2 = t.Contains("up");
 						if (zUp2)
 						{
-							Check(ref ok, GrWear(me, "ZiplineTool_Electric", true), "zipride: the electric tool worn");
+							Check(ref ok, ZipElectric(me, true), "zipride: the electric tool worn");
 							Vector3 zs2 = zNear; zNear = zFar; zFar = zs2;
 							zFloor = zNear;
 						}
@@ -565,6 +565,10 @@ namespace DynamicIslands
 							Vector3 zTo = zFar - me.transform.position; zTo.y = 0f;
 							me.transform.rotation = Quaternion.LookRotation(zTo);
 							yield return null;
+							// (hooked on 3 m along the rope, as from the deck's edge: the rider hangs 1.2 m under the rope, and at its very end that is in the deck)
+							List<Vector3> zr2 = ZiplineEnds.Rope(zl);
+							Vector3 zs3 = zr2.Where(q => new Vector2(q.x - zNear.x, q.z - zNear.z).magnitude >= 3f).OrderBy(q => new Vector2(q.x - zNear.x, q.z - zNear.z).magnitude).FirstOrDefault();
+							if (zs3 != Vector3.zero) me.transform.position = zs3 + Vector3.up * 0.3f;
 						}
 						Vector3 z0 = me.transform.position;
 						Func<Vector3, float> zGround = p => { RaycastHit h; return Physics.Raycast(new Vector3(p.x, p.y + 40f, p.z), Vector3.down, out h, 120f, 1 << IslandSpawner.TerrainLayer) ? h.point.y : float.MinValue; };
@@ -618,7 +622,7 @@ namespace DynamicIslands
 							if (left < ZiplineEnds.FarSkip + 2f) break;
 							// (not the first NearSkip m, as the save's zipto: the rider sets off hanging under the rope's start, under his own deck's
 							// floor and posts - 11-21, Engine Court's tower lines read -3 m there, their riders carried on)
-							float g = new Vector2(p.x - zNear.x, p.z - zNear.z).magnitude < ZiplineEnds.NearSkip ? float.MinValue : zUnder(p);
+							float g = new Vector2(p.x - zNear.x, p.z - zNear.z).magnitude < (zUp2 ? 8f : ZiplineEnds.NearSkip) ? float.MinValue : zUnder(p);
 							if (g > float.MinValue && p.y - g < zLow) { zLow = p.y - g; zLowAt = p; }
 							if (zRope.Count > 1)
 							{
@@ -636,7 +640,7 @@ namespace DynamicIslands
 							zLetGo = !zOn();
 						}
 						ZiplineLanding.TestWalk = 0f;
-						if (zUp2) GrWear(me, "ZiplineTool_Electric", false);
+						if (zUp2) ZipElectric(me, false);
 						float zOffY = me.transform.position.y - playEntry.Position.y;
 						try { zp.DetachFromCurrentZipline(); } catch { }
 						yield return new WaitForSeconds(1.5f);
