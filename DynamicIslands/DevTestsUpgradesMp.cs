@@ -20,7 +20,7 @@ namespace DynamicIslands
 	{
 		static HashSet<string> umOptions;
 		static string umState;
-		const int UmPlanks = 5;
+		const int UmPlanks = 5, UmScraps = 4;
 		static readonly string[] UmStorages = { "DI_BigFridge", "DI_DeepCupboard", "DI_ReinforcedChest", "DI_ReinforcedBox", "DI_ReinforcedStorage" };
 
 		static List<ExtraUpgrades.Upgrade> UmBlocks()
@@ -29,6 +29,24 @@ namespace DynamicIslands
 		}
 
 		// (12 m over the two upgrade tables of the setup)
+		static bool umPress, umPressNow, umPatched;
+
+		/// <summary> The use button for one frame, for Raft's StorageManager alone: its own code closes the chest and sends what lies in it </summary>
+		static void UmPressClose()
+		{
+			if (!umPatched)
+			{
+				umPatched = true;
+				var h = new HarmonyLib.Harmony("DynamicIslands.DevTests.UmClose");
+				h.Patch(AccessTools.Method(typeof(StorageManager), "Update"), prefix: new HarmonyLib.HarmonyMethod(typeof(DevTests), "UmStoragePrefix"), postfix: new HarmonyLib.HarmonyMethod(typeof(DevTests), "UmStoragePostfix"));
+				h.Patch(AccessTools.Method(typeof(MyInput), "GetButtonDown", new[] { typeof(string) }), postfix: new HarmonyLib.HarmonyMethod(typeof(DevTests), "UmButtonPostfix"));
+			}
+			umPress = true;
+		}
+		static void UmStoragePrefix() { umPressNow = umPress; }
+		static void UmStoragePostfix() { umPressNow = false; }
+		static void UmButtonPostfix(string identifier, ref bool __result) { if (umPressNow && identifier == "Interact") { __result = true; umPress = false; } }
+
 		static Vector3 UmCell(Block floor, int i) { return floor.transform.localPosition + new Vector3(i % 7 * 8f - 24f, 42f, i / 7 * 8f - 24f); }
 
 		/// <summary> What a placed block overlaps with: Raft's host deletes what player 2 places when this is not empty </summary>
@@ -157,12 +175,15 @@ namespace DynamicIslands
 				if (kept != null) slot.SetItem(kept); else if (!slot.IsEmpty) slot.RemoveItem(slot.itemInstance.Amount);
 				Check(ref ok, bad.Count == 0, who + (blocks.Count - bad.Count) + " of " + blocks.Count + " placed from the hotbar" + (bad.Count > 0 ? "; not: " + string.Join(", ", bad.ToArray()) : ""));
 			}
-			else if (part == "use")
+			else if (part == "use" || part == "use2")
 			{
+				// (use: the sail, and planks in the chests; use2: the other player puts scrap in them too)
+				bool second = part == "use2";
+				string put = second ? "Scrap" : "Plank"; int many = second ? UmScraps : UmPlanks;
 				Block sailBlock = GupBlocks(blocks.First(u => u.Name == "DI_StormSail")).FirstOrDefault();
 				Sail sail = sailBlock != null ? sailBlock.GetComponentInChildren<Sail>(true) : null;
 				Check(ref ok, sail != null, who + "a storm sail to open");
-				if (sail != null && !sail.open)
+				if (!second && sail != null && !sail.open)
 				{
 					var msg = new Message_NetworkBehaviour((Messages)104, sail);
 					if (host) { sail.Open(); player.Network.RPC(msg, Target.Other, EP2PSend.k_EP2PSendReliable, NetworkChannel.Channel_Game); }
@@ -184,19 +205,17 @@ namespace DynamicIslands
 					for (float t = 0f; t < 4f && !st.IsOpen; t += 0.05f) { PlayerMove.To(player, st.transform.position + Vector3.up * 1.5f); yield return new WaitForSeconds(0.05f); }
 					bool opened = st.IsOpen;
 					Inventory inv = st.GetInventoryReference();
-					if (inv != null && inv.GetItemCount("Plank") == 0) inv.AddItem("Plank", UmPlanks);
+					if (inv != null && inv.GetItemCount(put) == 0) inv.AddItem(put, many);
 					for (int k = 0; k < 6; k++) { PlayerMove.To(player, st.transform.position + Vector3.up * 1.5f); yield return new WaitForSeconds(0.05f); }
-					// (StorageManager.Update, the close button: the message carries what lies in it. CloseCurrentStorage closes it here alone)
-					var close = new Message_Storage_Close((Messages)66, player.StorageManager, st);
-					if (host) { player.Network.RPC(close, Target.Other, EP2PSend.k_EP2PSendReliable, NetworkChannel.Channel_Game); player.StorageManager.CloseStorage(st); }
-					else player.SendP2P(close, EP2PSend.k_EP2PSendReliable, NetworkChannel.Channel_Game);
+					// (StorageManager.CloseCurrentStorage would close it here alone)
+					UmPressClose();
 					for (float t = 0f; t < 4f && st.IsOpen; t += 0.1f) yield return new WaitForSeconds(0.1f);
-					Check(ref ok, opened && !st.IsOpen && inv != null && inv.GetItemCount("Plank") == UmPlanks, who + u.Display + ": opened, " + UmPlanks + " planks put in, closed (opened " + opened + ", closed " + !st.IsOpen + ")");
+					Check(ref ok, opened && !st.IsOpen && inv != null && inv.GetItemCount(put) == many, who + u.Display + ": opened, " + many + " " + put + " put in, closed with the use button (opened " + opened + ", closed " + !st.IsOpen + ")");
 				}
 				Block home = BlockCreator.GetPlacedBlocks().FirstOrDefault(b => b != null && b.buildableItem != null && b.buildableItem.UniqueName == "Block_Foundation");
 				if (home != null) PlayerMove.To(player, home.transform.position + Vector3.up * 1.2f);
 			}
-			else if (part == "check")
+			else if (part == "check" || part == "check2")
 			{
 				yield return new WaitForSeconds(2.5f);
 				int good = 0;
@@ -216,8 +235,9 @@ namespace DynamicIslands
 						if (UmStorages.Contains(u.Name))
 						{
 							Storage_Small st = b as Storage_Small ?? b.GetComponentInChildren<Storage_Small>(true);
-							int planks = st != null && st.GetInventoryReference() != null ? st.GetInventoryReference().GetItemCount("Plank") : -1;
-							Check(ref one, planks == UmPlanks, who + u.Display + ": " + planks + " planks in it (" + UmPlanks + " put in)");
+							Inventory inv = st != null ? st.GetInventoryReference() : null;
+							int planks = inv != null ? inv.GetItemCount("Plank") : -1, scraps = inv != null ? inv.GetItemCount("Scrap") : -1, want = part == "check2" ? UmScraps : 0;
+							Check(ref one, planks == UmPlanks && scraps == want, who + u.Display + ": " + planks + " planks and " + scraps + " scrap in it (" + UmPlanks + " and " + want + " put in)");
 						}
 						Sail sail = u.Name == "DI_StormSail" ? b.GetComponentInChildren<Sail>(true) : null;
 						if (sail != null)
@@ -271,7 +291,7 @@ namespace DynamicIslands
 				yield return new WaitForSeconds(0.5f);
 				Check(ref ok, blocks.All(u => GupBlocks(u).Count == 0), who + "none of them left on the raft");
 			}
-			else { Fail("CIUMp setup|research|state|craft|place|overlap|use|check|end"); yield break; }
+			else { Fail("CIUMp setup|research|state|craft|place|overlap|use|use2|check|check2|end"); yield break; }
 			if (ok) Log("PASS: upgrades mp " + part + " " + UtRole); else Fail("upgrades mp " + part + " " + UtRole);
 		}
 	}
