@@ -550,8 +550,22 @@ namespace DynamicIslands
 						if (zp == null) { Check(ref ok, false, "zipride: the player has no ZiplinePlayer"); checks++; break; }
 						me.Inventory.AddItem(ContentCatalog.ZiplineItem, 1);
 						Vector3 zFloor = ZiplineEnds.NearFloor(zl.gameObject) ?? zNear;
+						// ("up": the other way, from the far end, with the electric tool worn and its walk key held)
+						bool zUp2 = t.Contains("up");
+						if (zUp2)
+						{
+							Check(ref ok, GrWear(me, "ZiplineTool_Electric", true), "zipride: the electric tool worn");
+							Vector3 zs2 = zNear; zNear = zFar; zFar = zs2;
+							zFloor = zNear;
+						}
 						PlayerMove.To(me, zFloor + Vector3.up * 1.2f, ControllerType.Ground);
 						yield return new WaitForSeconds(1f);
+						if (zUp2)
+						{
+							Vector3 zTo = zFar - me.transform.position; zTo.y = 0f;
+							me.transform.rotation = Quaternion.LookRotation(zTo);
+							yield return null;
+						}
 						Vector3 z0 = me.transform.position;
 						Func<Vector3, float> zGround = p => { RaycastHit h; return Physics.Raycast(new Vector3(p.x, p.y + 40f, p.z), Vector3.down, out h, 120f, 1 << IslandSpawner.TerrainLayer) ? h.point.y : float.MinValue; };
 						// (a roof over the rider is no ground: when the highest thing is above him, what is under him counts. In a hill there is
@@ -559,6 +573,7 @@ namespace DynamicIslands
 						Func<Vector3, float> zUnder = p => { float top = zGround(p); RaycastHit h; return top > p.y && Physics.Raycast(p, Vector3.down, out h, 80f, 1 << IslandSpawner.TerrainLayer) ? h.point.y : top; };
 						try { zp.DetachFromCurrentZipline(); } catch { }
 						zp.AttachToZipline(zl, 0);
+						ZiplineLanding.TestWalk = zUp2 ? 1f : 0f;
 						float zLen = new Vector2(zFar.x - zNear.x, zFar.z - zNear.z).magnitude, zLow = 999f, zHang = -999f, zSag = 0f;
 						Vector3 zLowAt = z0, zLast = z0, zOffAt = Vector3.zero;
 						// (the rope as Raft made it: the rider hangs under it, and it sags under the straight line between the ends)
@@ -620,6 +635,8 @@ namespace DynamicIslands
 							yield return new WaitForSeconds(0.1f);
 							zLetGo = !zOn();
 						}
+						ZiplineLanding.TestWalk = 0f;
+						if (zUp2) GrWear(me, "ZiplineTool_Electric", false);
 						float zOffY = me.transform.position.y - playEntry.Position.y;
 						try { zp.DetachFromCurrentZipline(); } catch { }
 						yield return new WaitForSeconds(1.5f);

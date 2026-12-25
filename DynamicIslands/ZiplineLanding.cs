@@ -36,6 +36,8 @@ namespace DynamicIslands.Editor
 
 		/// <summary>How the last ride ended ("feet", "end", or "" for Raft's own way) - tests.</summary>
 		public static string LastWay = "";
+		/// <summary>Tests: the electric tool's walk key held (1 = the way the player looks), 0 = the real keys.</summary>
+		public static float TestWalk;
 
 		static Transform End(MeshPath_Zipline_Landmark line, int e)
 		{
@@ -200,8 +202,9 @@ namespace DynamicIslands.Editor
 	[HarmonyPatch(typeof(ZiplinePlayer), "UpdateZiplineMovement")]
 	static class ZiplineLandingPatch
 	{
-		static bool Prefix(ZiplinePlayer __instance, MeshPath_Zipline ___ziplinePath, Network_Player ___player)
+		static bool Prefix(ZiplinePlayer __instance, MeshPath_Zipline ___ziplinePath, Network_Player ___player, ref float ___movementInput, ref bool ___usingMotor)
 		{
+			if (ZiplineLanding.TestWalk != 0f && ___player != null && ___player.IsLocalPlayer) { ___movementInput = ZiplineLanding.TestWalk; ___usingMotor = true; }
 			try { return ___ziplinePath == null || !ZiplineLanding.SwingStep(__instance, ___ziplinePath, ___player); }
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] The end of a zipline: " + e.Message); ZiplineLanding.NewRide(); return true; }
 		}
