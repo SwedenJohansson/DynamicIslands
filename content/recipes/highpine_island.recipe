@@ -1,15 +1,15 @@
 # Highpine Island - a new island of the library (ROADMAP 3d NI5), large, with no quest
 # A big green island with two rocky peaks in its north half and a rope bridge hanging between them over the saddle.
 # A path climbs the west peak from the west hills; the east peak is reached only over the bridge, and a zipline runs from
-# it down to the east beach. A woodcutter's cabin in the south-west, a plank pier out into the sea on the south shore,
+# it down to the north shore (not over the den's hill: its rider hung in it). A woodcutter's cabin in the south-west, a plank pier out into the sea on the south shore,
 # a boat lying wrecked on the sea floor beyond it. A bear den in the east woods, set by hand (the generator
 # found no spot for one). Monsters: a bear in
 # the east woods, hyenas in the west hills, screechers round the peaks, warthogs in the south.
 #
 # Built by the recipe player (CIRecipe highpine_island) through the editor's own operations. Points: the west peak's top
 # at -20 30, the east peak's at 20 30 (both 24 m, flat r 13); the saddle between them x -6..6 (13 m); the bridge x -8.75..8.75
-# along z 30 (deck 23-24 m, sagging); the path up the west peak from -72 30 (4 m) to -28 30; the zipline from 24 30 to the east beach
-# at 78 18; the cabin x -50..-45.5, z -34..-31 (pad 4 m, door south); the pier from 30 -80 out to 30 -98 (deck 1.8 m);
+# along z 30 (deck 23-24 m, sagging); the path up the west peak from -72 30 (4 m) to -28 30; the zipline from 24 30 to the north shore
+# at 48 69; the cabin x -50..-45.5, z -34..-31 (pad 4 m, door south); the pier from 30 -80 out to 30 -98 (deck 1.8 m);
 # the wreck at 36 -116 (sea floor 9 m down).
 include lib_huts
 include lib_sea
@@ -56,10 +56,10 @@ prop bridge tint.color=#8a6a44
 prop bridgeposts tint.color=#6b4f32
 place Note_Sign peaksign at -27 32 ground yaw=270
 
-# ===== The east peak: the lookout's cache, the zipline down to the east beach ============================================
+# ===== The east peak: the lookout's cache, the zipline down to the north shore ===========================================
 place Loot_Chest peakchest at 23 33.5 ground yaw=200
 place ZiplinePath_Landmark zipdown at 25 30 ground
-zipto zipdown 78 18
+zipto zipdown 48 69
 
 # ===== The den: Balboa's bear cave in the east woods, its mouth west; the hoard on its floor ============================
 place BalboaCave_Bear den at 55 -5 ground y=4.55 yaw=310
