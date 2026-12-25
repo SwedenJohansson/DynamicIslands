@@ -30,7 +30,8 @@ namespace DynamicIslands.Editor
 	{
 		public const float Away = 5f, TouchNear = 9f, EndNear = 1.2f, StopNear = 6f, FeetUnder = 0.88f, FloorOff = 3f, Swing = 0.35f, Creep = 3f, HookFar = 12f, Clear = 6f, Hang = 1.19f;
 
-		static readonly FieldInfo pointA = AccessTools.Field(typeof(MeshPath_Zipline_Landmark), "pointA"), pointB = AccessTools.Field(typeof(MeshPath_Zipline_Landmark), "pointB");
+		static readonly FieldInfo pointA = AccessTools.Field(typeof(MeshPath_Zipline_Landmark), "pointA"), pointB = AccessTools.Field(typeof(MeshPath_Zipline_Landmark), "pointB"),
+			hangField = AccessTools.Field(typeof(ZiplinePlayer), "zipplineYOffset");
 		static MeshPath_Zipline riding;
 		static readonly bool[] left = new bool[2], coming = new bool[2];
 		static readonly float[] last = new float[2], start = new float[2];
@@ -40,7 +41,7 @@ namespace DynamicIslands.Editor
 		static Vector3 swingFrom, swingTo;
 		static float swing;
 		static bool fits;
-		static float lift;
+		static float lift, own;
 		static Vector3 before;
 
 		/// <summary>How the last ride ended ("feet", "end", or "" for Raft's own way) - tests.</summary>
@@ -64,11 +65,12 @@ namespace DynamicIslands.Editor
 				riding = path;
 				LastWay = "";
 				for (int e = 0; e < 2; e++) { left[e] = coming[e] = false; last[e] = float.MaxValue; }
-				lift = 0f;
+				Down(zp);
 				before = p.transform.position;
 			}
 			if (swingEnd != null || line.GetComponentInParent<IslandInfoTag>() == null) return;
-			Vector3 at = p.transform.position;
+			// (where the rider would hang without Lift: the ends are told by that)
+			Vector3 at = p.transform.position + Vector3.down * lift;
 			Transform a = End(line, 0), b = End(line, 1);
 			for (int e = 0; e < 2; e++)
 			{
@@ -92,25 +94,46 @@ namespace DynamicIslands.Editor
 				if (d < TouchNear && coming[e] && Mathf.Abs(at.y - end.position.y) < FloorOff + 1f && Touches(p, line, at, end.position.y, out floor)) { Off(zp, p, end, floor, "feet"); return; }
 				if (home && ((d < EndNear && coming[e]) || (turned && d < StopNear)) && ByEnd(p, line, end.position, at, out floor)) { Off(zp, p, end, floor, "end"); return; }
 			}
-			Lift(p, line, at);
+			Lift(zp, p, line, at);
 		}
 
-		/// <summary>The feet kept over the ground and whatever stands level under the rope: the rider is raised, Raft's rope position stays.</summary>
-		static void Lift(Network_Player p, MeshPath_Zipline line, Vector3 at)
+		/// <summary>The feet kept over the ground and whatever stands level under the rope. Raft looks 0.4 m ahead from the height the rider hangs at
+		/// and lets go when it meets the ground, so that height itself is raised (from the next step on), and the rider with it.</summary>
+		static void Lift(ZiplinePlayer zp, Network_Player p, MeshPath_Zipline line, Vector3 at)
 		{
-			Vector3 on = new Vector3(at.x - before.x, 0f, at.z - before.z);
+			if (hangField == null) return;
+			Vector3 on = at - before;
 			before = at;
 			on = on.sqrMagnitude > 0.000001f && on.sqrMagnitude < 25f ? on.normalized : Vector3.zero;
+			Vector3 flat = new Vector3(on.x, 0f, on.z);
 			float want = 0f;
 			int mask = ~(1 << LayerMask.NameToLayer("LocalPlayer"));
-			for (float ahead = 0f; ahead < 1.6f; ahead += 0.5f)
+			for (float ahead = 0f; ahead < 2.1f; ahead += 0.5f)
 			{
-				int n = Physics.RaycastNonAlloc(at + on * ahead + Vector3.up * (Hang + 0.1f), Vector3.down, hits, Hang + 0.1f + FeetUnder, mask, QueryTriggerInteraction.Ignore);
+				int n = Physics.RaycastNonAlloc(at + flat * ahead + Vector3.up * (Hang + 0.1f), Vector3.down, hits, Hang + 0.1f + FeetUnder, mask, QueryTriggerInteraction.Ignore);
 				for (int i = 0; i < n; i++) if (hits[i].collider != null && hits[i].normal.y > 0.5f && !NotSolid(hits[i].collider, p, line)) want = Mathf.Max(want, hits[i].point.y + 0.06f - (at.y - FeetUnder));
 				if (on == Vector3.zero) break;
 			}
-			lift = Mathf.MoveTowards(lift, Mathf.Min(want, Hang), (want > lift ? 7f : 2f) * Time.deltaTime);
-			if (lift > 0.001f) p.transform.position = at + Vector3.up * lift;
+			float to = Mathf.MoveTowards(lift, Mathf.Min(want, Hang), (want > lift ? 7f : 2f) * Time.deltaTime);
+			// (never so low that Raft's own look ahead meets the ground: a fast ride on a slow computer)
+			for (int k = 0; k < 8 && on != Vector3.zero && to < Hang; k++)
+			{
+				bool meets = false;
+				int n = Physics.RaycastNonAlloc(at + Vector3.up * to, on, hits, 0.5f, mask, QueryTriggerInteraction.Ignore);
+				for (int i = 0; i < n && !meets; i++) meets = hits[i].collider != null && hits[i].normal.y > 0.5f && !NotSolid(hits[i].collider, p, line);
+				if (!meets) break;
+				to = Mathf.Min(Hang, to + 0.15f);
+			}
+			if (own == 0f) own = (float)hangField.GetValue(zp);
+			if (to != lift) hangField.SetValue(zp, own + to);
+			lift = to;
+		}
+
+		/// <summary>The ride is over: the next one hangs at Raft's own height again.</summary>
+		internal static void Down(ZiplinePlayer zp)
+		{
+			if (lift != 0f && own != 0f && zp != null) hangField.SetValue(zp, own);
+			lift = 0f;
 		}
 
 		/// <summary>Raft is about to bounce the rider off something: true when that was the end's own deck, and they stand on it now.</summary>
@@ -208,8 +231,9 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>A new ride (the same line taken twice: the last ride's marks would end it at once).</summary>
-		internal static void NewRide()
+		internal static void NewRide(ZiplinePlayer zp)
 		{
+			Down(zp);
 			riding = null;
 			swingEnd = null;
 		}
@@ -217,7 +241,7 @@ namespace DynamicIslands.Editor
 		/// <summary>The local player takes hold of a line: at the nearest point of the rope where there is room to hang.</summary>
 		internal static void HookOn(ZiplinePlayer zp, MeshPath_Zipline path, Network_Player p)
 		{
-			NewRide();
+			NewRide(zp);
 			fits = false;
 			var line = path as MeshPath_Zipline_Landmark;
 			if (line == null || p == null || zp.IsAttachedToZipline || line.GetComponentInParent<IslandInfoTag>() == null) return;
@@ -314,7 +338,7 @@ namespace DynamicIslands.Editor
 		{
 			if (ZiplineLanding.TestWalk != 0f && ___player != null && ___player.IsLocalPlayer) { ___movementInput = ZiplineLanding.TestWalk * ZiplineLanding.Facing(___ziplinePath, ___player); ___usingMotor = true; }
 			try { return ___ziplinePath == null || !ZiplineLanding.SwingStep(__instance, ___ziplinePath, ___player); }
-			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] The end of a zipline: " + e.Message); ZiplineLanding.NewRide(); return true; }
+			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] The end of a zipline: " + e.Message); ZiplineLanding.NewRide(__instance); return true; }
 		}
 
 		static void Postfix(ZiplinePlayer __instance, MeshPath_Zipline ___ziplinePath, Network_Player ___player, ref float ___ziplineSpeed, bool ___usingMotor)
@@ -353,8 +377,9 @@ namespace DynamicIslands.Editor
 			__state = new KeyValuePair<MeshPath_Zipline_Landmark, Vector3>(ZiplineLanding.Riding(___player), ___player != null ? ___player.transform.position : Vector3.zero);
 		}
 
-		static void Postfix(Network_Player ___player, KeyValuePair<MeshPath_Zipline_Landmark, Vector3> __state)
+		static void Postfix(ZiplinePlayer __instance, Network_Player ___player, KeyValuePair<MeshPath_Zipline_Landmark, Vector3> __state)
 		{
+			if (___player != null && ___player.IsLocalPlayer) ZiplineLanding.Down(__instance);
 			try { if (__state.Key != null) ZiplineLanding.LetGo(__state.Key, ___player, __state.Value); }
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Off a zipline: " + e.Message); }
 		}
