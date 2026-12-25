@@ -1690,6 +1690,34 @@ turtle, stingray, dolphin, whale.
   beast a phase that calls 2 more and says "The beast roars in fury". Everyone sees it: the host runs it, and hits from
   any player count.
 
+**The mod's own monsters** (new; marked **NEW** in the browser): thirteen monsters made for Custom Islands, with their own
+models, movements and attacks. They stand between Raft's animals in the lists **Animals: hostile** and **Sea creatures** and have the same settings: herd, health,
+damage, speed, size, respawn, zone, colour, boss phase. Every attack shows before it comes, and every one can be avoided:
+
+| Monster | What it does | How to beat it |
+|---|---|---|
+| **Giant crab** | slams its big claw down, sweeps it round | its front is hard: hit it from behind, or while the claw is stuck in the ground after a slam |
+| **Tin lion** | winds up and charges straight ahead; bites | step aside; after a few attacks its spring runs down, then every hit counts double |
+| **Frosthorn** | stamps up a line of ice spikes; tosses whoever stands close | step out of the pale line on the ground |
+| **Snapvine** | looks like a shut plant until someone comes near; whips and bites | it can't leave its spot: arrows, or walk round it |
+| **Stone giant** | lies there as a heap of rocks; throws boulders, pounds the ground | leave the red ring where the boulder will land, jump over the wave |
+| **Cave crawler** | rears up and lunges | quick, but little health |
+| **Dusk moth** | shakes off a cloud of stinging dust, swoops | don't stand in the cloud |
+| **Chess knight** | leaps onto the square you stood on; butts | step off the red square |
+| **Straw man** | stands still while someone looks at it, comes nearer when nobody does | keep looking at it - but a hit makes it forget that for some seconds |
+| **Snapping chest** | looks like a chest until someone reaches for it; leaps, lashes out with its tongue | good things inside |
+| **Lantern eel** (water) | strikes when the lights along its sides go out | swim aside when it turns dark |
+| **Hammer shrimp** (water) | cocks its two hammers and punches | keep to its sides |
+| **Storm jelly** (water) | glows brighter and brighter, then sends out a shock all around | swim away in time |
+
+As a **boss** (size ×1.5 or so, more health, a **boss phase**) the giant crab, tin lion, frosthorn, stone giant, chess knight, straw man
+and hammer shrimp fit best; in their boss phase all of them attack faster, and the straw man and the hammer shrimp get an attack more.
+Walking monsters keep to the land, but a giant crab placed on the sea floor walks there. In a recipe: `place Creature_GiantCrab`,
+`Creature_TinLion`, `Creature_Frosthorn`, `Creature_Snapvine`, `Creature_StoneGiant`, `Creature_CaveCrawler`, `Creature_DuskMoth`,
+`Creature_ChessKnight`, `Creature_StrawMan`, `Creature_ChestMimic`, `Creature_GulperEel`, `Creature_MantisShrimp`, `Creature_StormJelly`;
+a **defeat** quest step takes their names as they stand in the table. Players with an older version of the mod see such an island without
+them. In a Peaceful world they walk about and leave players alone, like Raft's animals.
+
 **Angler fish swim rounds** around their spot, through the open water near it (in Raft they follow a route of their
 island's; here the mod lays one out in a ring around the spot, clear of the ground and of objects). Give them room:
 a spot a few metres from walls and the sea floor, in water deeper than they are long.
