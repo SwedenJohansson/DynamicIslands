@@ -127,6 +127,22 @@ namespace DynamicIslands
 			return false;
 		}
 
+		/// <summary>The electric zipline tool in an equip slot (or out of it again): Raft's ride looks in the slot itself (equip type 7), and the tool
+		/// has no part on the player's body, so the list of worn things GrWear reads never has it.</summary>
+		static bool ZipElectric(Network_Player p, bool on)
+		{
+			const string tool = "ZiplineTool_Electric";
+			var slots = (Traverse.Create(p.Inventory).Field("equipSlots").GetValue() as System.Collections.IEnumerable ?? new object[0]).OfType<Slot_Equip>().ToList();
+			foreach (Slot_Equip s in slots.Where(s => !s.IsEmpty && s.itemInstance.UniqueName.StartsWith("ZiplineTool"))) s.Reset();
+			if (!on) return true;
+			Item_Base it = ItemManager.GetItemByName(tool);
+			Slot_Equip free = slots.FirstOrDefault(s => s.IsEmpty);
+			if (it == null || free == null) { Log("  (" + tool + ": " + (it == null ? "no such item" : "no free equip slot") + ")"); return false; }
+			free.SetItem(new ItemInstance(it, 1, it.MaxUses));
+			Slot_Equip got = p.Inventory.GetEquipmentSlotFromEquipmentType((EquipSlotType)7);
+			return got != null && !got.IsEmpty && got.itemInstance.UniqueName == tool;
+		}
+
 		/// <summary>Puts an item in the inventory if it is not there and takes it in hand (Raft's Hotbar.SelectItem).</summary>
 		static bool GrHold(Network_Player p, string item)
 		{

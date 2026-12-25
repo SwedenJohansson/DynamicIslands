@@ -841,6 +841,9 @@ makes the line from the object to there (the editor still shows Raft's own line)
 **Near end: where I look** moves the whole line so its **near end's** floor stands on the spot the camera looks at,
 on the ground or on a deck you built, so players can step onto the line from there. A line under the buttons shows
 both ends' positions (in the same metres as Place exactly), so you can set the ends to exact spots.
+In a world a ride always ends on the floor of the rope's end, on the ground as on a tower or a deck: the player steps
+off when their feet touch it, or is swung up onto it from below. Leave a square metre or two free beside that end: with
+a wall, a post or a low roof on every side there is no room to stand, and the player hangs on the rope until they jump off.
 
 **Raft's vehicles** are in the browser under their island's category. Search for them by name:
 - Caravan Town: the vans (**Van_1** to **Van_5**), the caravans, the bare caravan frame, the toy boat (**BoatMini**)

@@ -60,6 +60,14 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Fixed: A thing that has done its job no longer asks for it again** (players and builders): some 95 levers, pumps, hooks
   and valves, on older islands too, still showed their hint after they had worked, and pressed again said what they say to
   someone who comes too early ("An empty hook", with the moon hanging on it). The hint is gone once the job is done.
+- **Fixed: The end of a zipline** (players): on custom islands a zipline now sets you down on the floor its rope is tied
+  to. Before, a ride to a tower or a deck bumped into its side, ran back and left you hanging - letting go could mean a
+  fall of 12 to 18 metres; a rope with much slack could stop you 15 metres short; and on a slow computer a fast ride
+  could go through the ground at its end. Taking hold of a rope by its low end hung you in the ground, and letting go
+  there left you under the island: you now hang on where there is room for you, and are put on the ground if there is
+  not. A rope that runs low over a slope no longer sets you down halfway: your feet are kept over the ground. It works
+  the same with the electric tool, up as well as down. You can still let go anywhere with jump.
+  The island files are not changed.
 - **Fixed: Small boulders glued to steep cliffs** (players): on some 40 islands, most of them on Star Fort, Shelter Atoll
   and Old Mine Islet, small scattered boulders hung half out in the air from a steep cliff. They are gone now; the island files are not changed.
 - **Fixed: Ladders in The Long Game that could not be climbed** (players): Raft's ladders are climbed from one side
