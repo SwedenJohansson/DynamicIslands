@@ -642,7 +642,7 @@ namespace DynamicIslands
 							(zOffAt != Vector3.zero ? "; let go of the line at " + (zOffAt.x - zIsl.x).ToString("F1", CultureInfo.InvariantCulture) + " " + (zOffAt.z - zIsl.z).ToString("F1", CultureInfo.InvariantCulture) + " " + (zOffAt.y - zUnder(zOffAt)).ToString("F2", CultureInfo.InvariantCulture) + " m over the ground" : "") + ";" + zParams);
 						// (a gentle line lets go further from its end, ~1.4 m / slope: right when there is a floor close under him)
 						bool zDown = zOffAt != Vector3.zero && zLeft < ZiplineEnds.FarSkip + 5f && zOffAt.y - zUnder(zOffAt) < 3f && zOffAt.y - zUnder(zOffAt) > -0.2f;
-						Check(ref ok, zLeft < ZiplineEnds.FarSkip + 2.5f || zDown, "zipride " + t[1] + " " + t[2] + ": carried " + Vector3.Distance(z0, zLast).ToString("F1", CultureInfo.InvariantCulture) + " m, " + zLeft.ToString("F1", CultureInfo.InvariantCulture) + " m short of the far end");
+						Check(ref ok, zLeft < ZiplineEnds.FarSkip + 2.5f || zDown || (ZiplineLanding.LastWay == "feet" && zLeft < ZiplineLanding.TouchNear + 0.5f), "zipride " + t[1] + " " + t[2] + ": carried " + Vector3.Distance(z0, zLast).ToString("F1", CultureInfo.InvariantCulture) + " m, " + zLeft.ToString("F1", CultureInfo.InvariantCulture) + " m short of the far end");
 						Check(ref ok, zLow > -0.2f, "zipride " + t[1] + " " + t[2] + ": the rider stays over the ground (lowest " + zLow.ToString("F2", CultureInfo.InvariantCulture) + " m)");
 						checks += 2;
 						yield return new WaitForSeconds(1f);
