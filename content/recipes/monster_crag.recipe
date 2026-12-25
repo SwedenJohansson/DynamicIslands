@@ -12,12 +12,14 @@ place Creature_Frosthorn boss4 at 32 -44 y=0.1 yaw=320
 place Creature_ChessKnight boss5 at -32 -44 y=0.1 yaw=30
 place Creature_StrawMan boss6 at -52 17 y=0.1 yaw=110
 place Creature_MantisShrimp boss7 at 85 88 h=-5
-prop boss1 creature.size=1.5 creature.health=4 creature.damage=1.3 boss.phase=0.5 boss.speed=1.2
+place Creature_GiantCrab boss8 at -84 -84 ground
+prop boss1 creature.size=1.5 creature.health=3 creature.damage=1.3 boss.phase=0.5 boss.speed=1.2
 prop boss2 creature.size=1.5 creature.health=4 creature.damage=1.3 boss.phase=0.5 boss.speed=1.2
 prop boss3 creature.size=1.5 creature.health=4 creature.damage=1.3 boss.phase=0.5 boss.speed=1.2
 prop boss4 creature.size=1.5 creature.health=4 creature.damage=1.3 boss.phase=0.5 boss.speed=1.2
 prop boss5 creature.size=1.5 creature.health=4 creature.damage=1.3 boss.phase=0.5 boss.speed=1.2
 prop boss6 creature.size=1.7 creature.health=4 creature.damage=1.3 boss.phase=0.5 boss.speed=1.2
 prop boss7 creature.size=1.8 creature.health=4 creature.damage=1.3 boss.phase=0.5 boss.speed=1.2
+prop boss8 creature.size=1.6 creature.health=4 creature.damage=1.25 boss.phase=0.5
 info title=Monster Crag
 save Monster Crag

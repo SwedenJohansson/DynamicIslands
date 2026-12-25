@@ -108,8 +108,8 @@ namespace DynamicIslands.Editor
 		public static void Aim(MonsterBody b, Vector3 to)
 		{
 			MonsterAttack a = b.Act >= 0 && b.Act < b.Kind.Attacks.Length ? b.Kind.Attacks[b.Act] : null; if (a == null) return;
-			if (a.Reach == MonsterReach.Line) { MonsterMark.Line(b, b.transform.position, to, a.Radius * b.Scale, 1.1f); return; }
-			float wait = a.Reach == MonsterReach.Throw ? 1.5f : 0.8f;
+			if (a.Reach == MonsterReach.Line) { MonsterMark.Line(b, b.transform.position, to, a.Radius * b.Scale, 1.1f / b.Slow); return; }
+			float wait = a.Reach == MonsterReach.Throw ? 1.5f : 0.8f / b.Slow;
 			MonsterMark.Spot(b, to, a.Radius * b.Scale, wait, b.Kind.Name == "ChessKnight");
 		}
 

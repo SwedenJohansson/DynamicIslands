@@ -12,7 +12,7 @@ namespace DynamicIslands
 	/// <summary>The mod's own monsters: as bosses, on their own (giving up, looked at, peaceful, saved and loaded) and with two players.</summary>
 	public static partial class DevTests
 	{
-		[ConsoleCommand(name: "CIMonsterBosses", docs: "Dev, world (host, 'CI ...'; needs the island 'Monster Crag' from CIRecipe monster_crag): the monsters that fit as bosses, bigger, tougher and on hills - as CIMonsters, then the boss phase at half health and the attack it brings. CIMonsterBosses [name ...] [nopics] [quick]. Pictures play_mon_*.jpg")]
+		[ConsoleCommand(name: "CIMonsterBosses", docs: "Dev, world (host, 'CI ...'; needs the island 'Monster Crag' from CIRecipe monster_crag): the monsters that fit as bosses, bigger, tougher and on hills - as CIMonsters, then the boss phase at half health and the attack it brings. CIMonsterBosses [name ...] [nopics] [quick] [deep: the giant crab on the sea floor]. Pictures play_mon_*.jpg")]
 		public static void MonsterBossesCommand(string[] args) { StartTest(MonstersOn("Monster Crag", new[] { "StoneGiant", "GiantCrab", "TinLion", "Frosthorn", "ChessKnight", "StrawMan", "MantisShrimp" }, args ?? new string[0])); }
 
 		/// <summary>A boss (health more than the kind's own): its phase starts at half health, and it uses the attack kept for it.</summary>

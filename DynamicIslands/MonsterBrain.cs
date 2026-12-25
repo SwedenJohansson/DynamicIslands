@@ -350,7 +350,7 @@ namespace DynamicIslands.Editor
 
 		void Attack(float dt)
 		{
-			MonsterMoves m = body.Moves; float t = Time.time - began; if (m == null) { Now = Doing.Follows; return; }
+			MonsterMoves m = body.Moves; float t = (Time.time - began) * body.Slow; if (m == null) { Now = Doing.Follows; return; }
 			MonsterAct how = act.Act < m.Acts.Length ? m.Acts[act.Act] : null; if (how == null) { Now = Doing.Follows; return; }
 			float hit = how.Hits.Length > 0 ? how.Hits[0] : how.Length * 0.5f, go = act.Reach == MonsterReach.Dash || act.Reach == MonsterReach.Landing ? act.GoFrom : hit;
 			Vector3 to = Target != null ? Target.FeetPosition : At + dash;

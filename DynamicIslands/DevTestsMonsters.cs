@@ -54,14 +54,19 @@ namespace DynamicIslands
 			if (monsterWrong.Count == 0) Log("PASS: monster statues"); else Fail("monster statues: " + string.Join("; ", monsterWrong.ToArray()));
 		}
 
+		/// <summary>The one on the sea floor is meant (CIMonsterBosses GiantCrab deep).</summary>
+		static bool monsterDeep;
 		static MonsterBody MonsterAt(string name)
 		{
 			if (Raft_Network.IsHost && monsterEntry != null && monsterEntry.Root != null)
-				foreach (CreatureSpawnPoint p in monsterEntry.Root.GetComponentsInChildren<CreatureSpawnPoint>(true)) if (p.Kind != null && p.Kind.Monster != null && p.Kind.Monster.Name == name) { MonsterBody b = p.Spawned.Select(MonsterBody.Of).FirstOrDefault(x => x != null && !x.Dead); if (b != null) return b; }
-			return MonsterBody.All.FirstOrDefault(b => b != null && b.Kind.Name == name && !b.Dead);
+				foreach (CreatureSpawnPoint p in monsterEntry.Root.GetComponentsInChildren<CreatureSpawnPoint>(true)) if (p.Kind != null && p.Kind.Monster != null && p.Kind.Monster.Name == name && (p.Kind.Monster.Water || monsterDeep == p.transform.position.y < -1.6f)) { MonsterBody b = p.Spawned.Select(MonsterBody.Of).FirstOrDefault(x => x != null && !x.Dead); if (b != null) return b; }
+			return monsterDeep ? null : MonsterBody.All.FirstOrDefault(b => b != null && b.Kind.Name == name && !b.Dead);
 		}
 
 		/// <summary>A place on the ground (or in the water) this far from a monster, in a direction from its front.</summary>
+		/// <summary>In the sea: it swims there, or it is one of the shore on the sea floor.</summary>
+		static bool MonsterWet(MonsterBody b) { return b.Kind.Water || b.transform.position.y < -1.6f; }
+
 		static Vector3 MonsterNear(MonsterBody b, float far, float angle)
 		{
 			Vector3 d = Quaternion.AngleAxis(angle, Vector3.up) * b.Holder.forward, at = b.transform.position + d * far; if (!b.Kind.Water) at.y = b.OnGround(at).y + 0.05f; return at;
@@ -70,14 +75,14 @@ namespace DynamicIslands
 		static void MonsterStand(Network_Player me, MonsterBody b, Vector3 feet)
 		{
 			// (the player's own point is a metre or so over the feet)
-			float up = me.transform.position.y - me.FeetPosition.y; PlayerMove.To(me, b.Kind.Water ? feet : feet + Vector3.up * (up + 0.08f), b.Kind.Water ? ControllerType.Water : ControllerType.Ground); KeepAlive(me);
+			float up = me.transform.position.y - me.FeetPosition.y; PlayerMove.To(me, b.Kind.Water ? feet : feet + Vector3.up * (up + 0.08f), MonsterWet(b) ? ControllerType.Water : ControllerType.Ground); KeepAlive(me);
 		}
 
 		static IEnumerator MonsterPicture(MonsterBody b, string what, float angle = 35f, float far = 2.3f, float up = 0.55f)
 		{
-			float size = Mathf.Max(b.Kind.Length, b.Kind.Height) * b.Scale; Vector3 look = b.transform.position + Vector3.up * b.Kind.Height * 0.45f * b.Scale, from = look + Quaternion.AngleAxis(angle, Vector3.up) * b.Holder.forward * size * far * 0.75f + Vector3.up * size * up; if (!b.Kind.Water) from.y = Mathf.Max(from.y, b.OnGround(from).y + 0.4f);
+			float size = Mathf.Max(b.Kind.Length, b.Kind.Height) * b.Scale; Vector3 look = b.transform.position + Vector3.up * b.Kind.Height * 0.45f * b.Scale, from = look + Quaternion.AngleAxis(angle, Vector3.up) * b.Holder.forward * size * far * 0.75f + Vector3.up * size * up; if (!MonsterWet(b)) from.y = Mathf.Max(from.y, b.OnGround(from).y + 0.4f);
 			// (time nearly stands still meanwhile: the picture shows the moment it was asked for)
-			Time.timeScale = 0.01f; yield return PlayPicture("mon_" + monsterTag + b.Kind.Name + "_" + what, from, look, b.Kind.Water ? 14f : 0f); Time.timeScale = 1f;
+			Time.timeScale = 0.01f; yield return PlayPicture("mon_" + monsterTag + b.Kind.Name + "_" + what, from, look, MonsterWet(b) ? 14f : 0f); Time.timeScale = 1f;
 		}
 
 		/// <summary>A picture with one of Raft's characters (1.8 m tall) standing beside it: how big it is.</summary>
@@ -86,8 +91,8 @@ namespace DynamicIslands
 			GameObject man = null; try { man = Survivors.Model(Behaviours.Characters().First(c => c != null && c.modelPrefab != null), "CIBeside"); } catch (Exception e) { Log("  no figure to stand beside it: " + e.Message); }
 			if (man == null) yield break;
 			float wide = Mathf.Max(b.Kind.Length, b.Kind.Height) * b.Scale; Vector3 side = b.Holder.right, at = b.transform.position + side * (wide * 0.62f + 0.55f); at.y = b.Kind.Water ? b.transform.position.y - 0.2f : b.OnGround(at).y;
-			man.transform.position = at; Vector3 look = (b.transform.position + at) * 0.5f + Vector3.up * 0.85f, from = look + (b.Holder.forward * 1.0f + side * 0.25f).normalized * (wide + 2.6f) + Vector3.up * 0.7f; if (!b.Kind.Water) from.y = Mathf.Max(from.y, b.OnGround(from).y + 0.5f);
-			man.transform.rotation = Quaternion.LookRotation(Vector3.ProjectOnPlane(from - at, Vector3.up)); man.SetActive(true); yield return new WaitForSeconds(0.3f); yield return PlayPicture("mon_" + monsterTag + b.Kind.Name + "_beside", from, look, b.Kind.Water ? 14f : 0f); UnityEngine.Object.Destroy(man);
+			man.transform.position = at; Vector3 look = (b.transform.position + at) * 0.5f + Vector3.up * 0.85f, from = look + (b.Holder.forward * 1.0f + side * 0.25f).normalized * (wide + 2.6f) + Vector3.up * 0.7f; if (!MonsterWet(b)) from.y = Mathf.Max(from.y, b.OnGround(from).y + 0.5f);
+			man.transform.rotation = Quaternion.LookRotation(Vector3.ProjectOnPlane(from - at, Vector3.up)); man.SetActive(true); yield return new WaitForSeconds(0.3f); yield return PlayPicture("mon_" + monsterTag + b.Kind.Name + "_beside", from, look, MonsterWet(b) ? 14f : 0f); UnityEngine.Object.Destroy(man);
 		}
 
 		static string monsterTag = "";
@@ -98,7 +103,7 @@ namespace DynamicIslands
 		{
 			if (!CvInTestWorld("monsters")) yield break;
 			if (!Raft_Network.IsHost) { Fail("monsters: run as the host"); yield break; }
-			bool pics = !args.Contains("nopics"), quick = args.Contains("quick"), there = false; List<string> names = all.Where(n => !args.Any(a => MonsterKinds.Of(a) != null) || args.Any(a => MonsterKinds.Of(a) != null && MonsterKinds.Of(a).Name == n)).ToList();
+			bool pics = !args.Contains("nopics"), quick = args.Contains("quick"), there = false; monsterDeep = args.Contains("deep"); List<string> names = all.Where(n => !args.Any(a => MonsterKinds.Of(a) != null) || args.Any(a => MonsterKinds.Of(a) != null && MonsterKinds.Of(a).Name == n)).ToList();
 			Time.timeScale = 1f; yield return EnsureAlive(); monsterWrong.Clear(); float began = Time.realtimeSinceStartup;
 			yield return MonsterMeadow(island, x => there = x); if (!there) yield break;
 			Network_Player me = RAPI.GetLocalPlayer(); int passed = 0;
@@ -206,9 +211,9 @@ namespace DynamicIslands
 			int landed = MonsterFx.Landed; MonsterAct how = b.Moves.Acts[a.Act]; float hit = how.Hits[0], aim = a.Reach == MonsterReach.Landing ? a.GoFrom : a.Reach == MonsterReach.Dash ? a.GoFrom - a.Locks : hit - a.Locks, end = how.Length + (a.Reach == MonsterReach.Throw ? 1.5f : a.Reach == MonsterReach.Cloud ? 2f : 0.9f), t0 = Time.time; bool shot1 = false, shot2 = false; float damage = 0f;
 			if (!brain.Force(a.Act)) { done(false, 0f); yield break; }
 			bool back = a.Reach == MonsterReach.Arc || a.Reach == MonsterReach.Ball || a.Reach == MonsterReach.Spot, jumped = false; if (back) aim = 0.25f; // (a third of a second to see it begin)
-			while (Time.time - t0 < end)
+			while ((Time.time - t0) * b.Slow < end)
 			{
-				yield return null; float t = Time.time - t0; if (b == null || b.Dead) break;
+				yield return null; if (b == null || b.Dead) break; float t = (Time.time - t0) * b.Slow;
 				if (MonsterFx.Landed == landed) KeepAlive(me); else if (damage == 0f) damage = MonsterFx.LastDamage;
 				// (a player's own running pace; a jump for the wave)
 				if (dodge && a.Reach == MonsterReach.Ring) { if (!jumped && t > hit + 0.02f) { jumped = true; me.PersonController.externalVelocity.y = me.PersonController.jumpSpeed; } }
@@ -216,7 +221,7 @@ namespace DynamicIslands
 				{
 					CharacterController c = me.PersonController.controller;
 					Vector3 off = Vector3.ProjectOnPlane(me.FeetPosition - b.transform.position, Vector3.up).normalized, side = back ? off : Vector3.Cross(Vector3.up, off);
-					if (c != null && c.enabled) c.Move(side * (b.Kind.Water ? 3f : 5f) * Time.deltaTime); else me.transform.position += side * (b.Kind.Water ? 3f : 5f) * Time.deltaTime;
+					if (c != null && c.enabled) c.Move(side * (MonsterWet(b) ? 3f : 5f) * Time.deltaTime); else me.transform.position += side * (MonsterWet(b) ? 3f : 5f) * Time.deltaTime;
 				}
 				if (pics && !shot1 && t > hit * 0.72f) { shot1 = true; yield return MonsterPicture(b, "act" + a.Act + "_windup", 62f, 2.6f); }
 				if (pics && !shot2 && t > hit + 0.08f) { shot2 = true; yield return MonsterPicture(b, "act" + a.Act + "_hit", 62f, 3.2f, 0.7f); }

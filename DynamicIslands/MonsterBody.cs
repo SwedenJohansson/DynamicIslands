@@ -27,7 +27,9 @@ namespace DynamicIslands.Editor
 		public bool Struck;
 		/// <summary>Where the front of a charge was the frame before (null: it hasn't begun).</summary>
 		public Vector3? DashAt;
-		public float ActTime { get { return Act < 0 ? 0f : Time.time - ActStart; } }
+		public float ActTime { get { return Act < 0 ? 0f : (Time.time - ActStart) * Slow; } }
+		/// <summary>A bigger one reaches further and swings slower: as much time to get away.</summary>
+		public float Slow { get { return 1f / Mathf.Sqrt(Mathf.Clamp(Scale, 0.8f, 2.2f)); } }
 		public float Scale { get { return Ai != null ? Mathf.Max(0.05f, Ai.scaledSize) : 1f; } }
 		public bool Dead { get { return deadAt >= 0f; } }
 		public Transform Holder { get; private set; }
