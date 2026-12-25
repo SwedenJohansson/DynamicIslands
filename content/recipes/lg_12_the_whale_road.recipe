@@ -2733,6 +2733,12 @@ call nest x=57 z=80 al=wnest12 items=Feather*4;TradeToken*1 msg="A nest with a v
 brush flatten from -15.18 7.36 to -12.88 7.36 r=1.2 s=20 frames=300 h=6.65
 brush flatten from -47.48 -9.44 to -49.78 -9.44 r=1.2 s=20 frames=300 h=17.80
 brush flatten from -32.58 31.56 to -34.88 31.56 r=1.2 s=20 frames=300 h=7.85
+# --- monsters (monadd.py) ---
+place Creature_StormJelly stormjellies at -48 -120 ground y=2.6
+prop stormjellies creature.count=3
+place Creature_MantisShrimp reefshrimp at 108 60 ground y=0.6
+prop reefshrimp creature.count=1
+# --- end monsters ---
 # hanging rocks
 clear at -64.7 29.1 r=1.2 all only=^SmallRock_02\b
 clear at -49.9 52.4 r=1.2 all only=^SmallRock_01\b

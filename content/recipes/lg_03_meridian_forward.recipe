@@ -1919,6 +1919,10 @@ prop ned on.choice2=message||Ned: An old man, once a year. He stands at the bow 
 prop ned on.choice3=message||Ned: A boot. From the ship, I think. I put it back. It is not mine to keep.
 prop ned on.choice4=give||Cooked_Mackerel*2\nmessage||Ned: Here. Still warm from the stones. Eat it before the gulls do. And walk soft on the wreck, she is still settling.
 # --- end islanders ---
+# --- monsters (monadd.py) ---
+place Creature_MantisShrimp hammershrimp at 24 100 ground y=0.6
+prop hammershrimp creature.count=1
+# --- end monsters ---
 # hanging rocks
 clear at 15.3 4.6 r=1.2 all only=^SmallRock_02\b
 clear at -28.2 45.1 r=1.2 all only=^SmallRock_02\b

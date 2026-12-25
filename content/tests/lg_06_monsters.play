@@ -1,0 +1,11 @@
+# The Long Game 06: the monsters (CIPlay lg_06_monsters): made by monplays.py from the recipe's monster lines
+island Supper for Eight
+offset -0.1416 -1.6398
+weather Calm
+hour 12
+at 5.5 26.2 h=4.6
+wait 4
+picture mon06_1 5.5 6.3 26.2 1.0 5.4 27.6 aim=Snapping chest light
+expect animals Snapping chest 1
+kill Snapping chest
+expect message The lid drops shut for the

@@ -1,0 +1,10 @@
+# The Long Game 03: the monsters (CIPlay lg_03_monsters): made by monplays.py from the recipe's monster lines
+island The Meridian Forward
+offset 6.3741 2.6392
+weather Calm
+hour 12
+at 20.7 93.8
+wait 4
+picture mon03_1 20.7 +1.6 93.8 24.0 +0.8 100.0 aim=Hammer shrimp light
+expect animals Hammer shrimp 1
+kill Hammer shrimp

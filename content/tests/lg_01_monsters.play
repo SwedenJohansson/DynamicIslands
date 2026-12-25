@@ -1,0 +1,19 @@
+# The Long Game 01: the monsters (CIPlay lg_01_monsters): made by monplays.py from the recipe's monster lines
+island Opening Move
+offset 0 0
+weather Calm
+hour 12
+at 13.2 32.1
+wait 4
+picture mon01_1 17.6 +2.2 37.6 22.0 +1 43.0 aim=Chess knight light
+expect animals Chess knight 1
+walk 11.0 29.5 to 13.4 29.8
+read One Piece Too Many
+picture mon01_sign 13.6 +2.4 28.0 27.0 +1.2 47.0 light
+kill Chess knight
+expect message The knight falls over with a
+walk 14.0 30.7 to 26.0 45.5
+picture mon01_box 30.0 +1.8 49.0 27.0 +0.4 47.0 light
+openat 27.0 47.0
+expect item Feather 6
+walk 26.0 45.5 to 14.0 30.7

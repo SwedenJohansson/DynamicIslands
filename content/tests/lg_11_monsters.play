@@ -1,0 +1,19 @@
+# The Long Game 11: the monsters (CIPlay lg_11_monsters): made by monplays.py from the recipe's monster lines
+island Wren's Move
+offset 0.0067 -0.1964
+weather Calm
+hour 12
+at -78.4 -47.1
+wait 4
+picture mon11_1 -85.2 +2.2 -45.6 -92.0 +1 -44.0 aim=Stone giant light
+expect animals Stone giant 1
+walk -66.0 -50.0 to -70.7 -53.1
+read The Heap
+picture mon11_sign -68.8 +2.4 -54.5 -99.0 +1.2 -50.0 light
+kill Stone giant
+expect message It sits down, stone by stone
+walk -72.2 -55.2 to -97.2 -50.3
+picture mon11_box -96.0 +1.8 -48.0 -99.0 +0.4 -50.0 light
+openat -99.0 -50.0
+expect item TitaniumIngot 5
+walk -97.2 -50.3 to -72.2 -55.2

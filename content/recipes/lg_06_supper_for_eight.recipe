@@ -2644,6 +2644,12 @@ push at 0 0 h=9
 place "Pickup_Landmark_Scrap 3_Land" - at 11.8 -3.5 y=4.10 drop yaw=178
 pop
 # --- end house piles ---
+# --- monsters (monadd.py) ---
+place Creature_ChestMimic rootmimic at 1 27.6 h=4.6 yaw=180
+prop rootmimic creature.count=1
+prop rootmimic creature.respawn=0
+prop rootmimic on.defeat=message||The lid drops shut for the last time. Eight for supper, and one of them was the cutlery chest.
+# --- end monsters ---
 # hanging rocks
 clear at -61.9 41.9 r=1.2 all only=^SmallRock_01\b
 clear at -41.8 47.5 r=1.2 all only=^SmallRock_01\b

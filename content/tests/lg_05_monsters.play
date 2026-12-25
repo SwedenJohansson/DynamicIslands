@@ -1,0 +1,19 @@
+# The Long Game 05: the monsters (CIPlay lg_05_monsters): made by monplays.py from the recipe's monster lines
+island The Green Room
+offset 1.6756 0.0198
+weather Calm
+hour 12
+at 18.8 9.2
+wait 4
+picture mon05_1 24.9 +2.2 12.6 31.0 +1 16.0 aim=Snapvine light
+at -36.4 8.1
+wait 4
+picture mon05_2 -35.7 +2.2 15.0 -35.0 +1 22.0 aim=Snapvine light
+at 65.0 -7.3
+wait 4
+picture mon05_3 72.0 +2.2 -7.7 79.0 +1 -8.0 aim=Snapvine light
+at -66.4 -4.8
+wait 4
+picture mon05_4 -73.2 +2.2 -6.4 -80.0 +1 -8.0 aim=Snapvine light
+expect animals Snapvine 4
+kill Snapvine

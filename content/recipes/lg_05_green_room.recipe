@@ -2293,6 +2293,12 @@ push at 0 0 h=0
 place "Pickup_Landmark_Scrap 1_Land" - at 3.5 17.4 y=1.38 drop yaw=281
 pop
 # --- end house piles ---
+# --- monsters (monadd.py) ---
+place Creature_Snapvine snapvine1 at 31 16 ground yaw=200
+place Creature_Snapvine snapvine2 at -35 22 ground yaw=90
+place Creature_Snapvine snapvine3 at 79 -8 ground yaw=270
+place Creature_Snapvine snapvine4 at -80 -8 ground yaw=90
+# --- end monsters ---
 # hanging rocks
 clear at -1.6 64.2 r=1.2 all only=^SmallRock_02\b
 clear at -16.9 64.4 r=1.2 all only=^SmallRock_01\b

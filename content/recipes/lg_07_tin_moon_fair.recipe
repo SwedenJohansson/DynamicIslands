@@ -3071,6 +3071,23 @@ push at 0 0 h=0
 place Pickup_Landmark_Plank_Land - at -32.2 4.5 y=30.45 drop yaw=271
 pop
 # --- end house piles ---
+# --- monsters (monadd.py) ---
+place Creature_TinLion tinlion at -86 -8 ground yaw=70
+prop tinlion obj.name=Leopold the Tin Lion
+prop tinlion creature.count=1
+prop tinlion creature.size=1.4
+prop tinlion creature.health=4
+prop tinlion creature.damage=1.3
+prop tinlion creature.respawn=0
+prop tinlion boss.phase=0.5
+prop tinlion on.defeat=message||The key in his back turns once, twice, and stops. Somewhere in the fair a carousel is one animal short, and always will be.
+place Loot_Chest lionbox at -92 -13 ground yaw=50 sit
+loot lionbox TitaniumIngot*2;CircuitBoard*2;Bolt*6;Hinge*3;TradeToken*4
+prop lionbox note.title=The Lion's Share
+prop lionbox loot.refill=0
+place Note_Sign lionsign at -61 -1 ground yaw=68 sit
+note lionsign LOST: ONE LION | Tin. Red and white. Answers to LEOPOLD. Walked off the carousel on Tuesday with a child's hat and the whole of Monday's takings.\n\nHe runs STRAIGHT and he can't turn. After a few goes his spring is DOWN - then is the time.\n\nDo not wind him up. - Tin Moon Fair, Animals (Painted)
+# --- end monsters ---
 # hanging rocks
 clear at -84.0 31.5 r=1.2 all only=^CaravanIsland_SmallRock_2\b
 clear at -28.1 44.9 r=1.2 all only=^CaravanIsland_SmallRock_3\b

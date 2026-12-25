@@ -1,0 +1,22 @@
+# The Long Game 08: the monsters (CIPlay lg_08_monsters): made by monplays.py from the recipe's monster lines
+island Yesterday's Winter
+offset -0.0187 0.0226
+weather Calm
+hour 12
+at -103.5 15.6
+wait 4
+picture mon08_1 -105.8 +2.2 20.0 -110.0 +1 28.0 aim=Frosthorn light
+at -59.1 65.7
+wait 4
+picture mon08_2 -65.0 +2.2 69.3 -71.0 +1 73.0 aim=Frosthorn light
+expect animals Frosthorn 3
+walk -4.0 32.0 to -48.6 57.2
+read Yesterday's Bull
+picture mon08_sign -46.9 +2.4 55.6 -76.0 +1.2 78.0 light
+kill Frosthorn
+expect message The Old Bull goes down on
+walk -50.7 57.0 to -74.6 76.9
+picture mon08_box -73.0 +1.8 80.0 -76.0 +0.4 78.0 light
+openat -76.0 78.0
+expect item TitaniumIngot 3
+walk -74.6 76.9 to -50.7 57.0

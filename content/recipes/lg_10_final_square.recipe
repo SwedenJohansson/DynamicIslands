@@ -6020,6 +6020,25 @@ push at 21 -88 h=0
 place "Pickup_Landmark_Scrap 2_Land" - at -31.2 3.4 y=12.45 drop yaw=191
 pop
 # --- end house piles ---
+# --- monsters (monadd.py) ---
+place Creature_ChessKnight whiteknights at -128 31 ground yaw=130
+prop whiteknights creature.count=2
+place Creature_ChessKnight blackknight at -128 -56 ground yaw=70
+prop blackknight obj.name=the Black Knight
+prop blackknight creature.count=1
+prop blackknight creature.size=1.5
+prop blackknight creature.health=4
+prop blackknight creature.damage=1.3
+prop blackknight creature.respawn=0
+prop blackknight boss.phase=0.5
+prop blackknight on.defeat=message||The Black Knight goes over slowly, the way a king does. Thirty-two pieces again. Somebody will have to tell Quill.
+place Loot_Chest blackbox at -133 -60 ground yaw=50 sit
+loot blackbox TitaniumIngot*4;CircuitBoard*3;Battery_Advanced*1;HealingSalve_Good*2;TradeToken*5
+prop blackbox note.title=Mate in One
+prop blackbox loot.refill=0
+place Note_Sign blacksign at -104 -46 ground yaw=73 sit
+note blacksign The Thirty-Third Piece | So this is where it went.\n\nIt has grown since the first island. They do, if you leave them on the board and nobody plays.\n\nTwo steps and one to the side, and then the LEAP: when the square under you turns red, stand on another one. - B.Q.
+# --- end monsters ---
 # hanging rocks
 clear at 34.6 138.6 r=1.2 all only=^CaravanIsland_SmallRock_2\b
 clear at 29.4 142.0 r=1.2 all only=^CaravanIsland_SmallRock_2\b

@@ -1551,6 +1551,11 @@ prop halrook on.choice2=message||Hal: He did not say. He kept looking at the sea
 prop halrook on.choice3=give||Rope*2\nmessage||Hal: Two coils of the good stuff. Test it before you trust it. That is the whole job.
 prop halrook on.choice4=message||Hal: Mind your head on the practice wire.
 # --- end islanders ---
+# --- monsters (monadd.py) ---
+place Creature_DuskMoth cavemoths at 11 48 y=1.2 yaw=270
+prop cavemoths obj.name=the lamp moths
+prop cavemoths creature.count=2
+# --- end monsters ---
 # hanging rocks
 clear at 7.0 29.2 r=1.2 all only=^SmallBoulder2\b
 clear at -21.4 -30.0 r=1.2 all only=^Bush2\b

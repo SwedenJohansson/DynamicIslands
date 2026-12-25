@@ -1151,6 +1151,21 @@ prop ezra on.choice1=message||Ezra: Not unless you are her. Read the note under 
 prop ezra on.choice2=message||Ezra: Wren. She was five, and she was winning. Somebody called her away to the boat, and she never came back to finish.
 prop ezra on.choice3=message||Ezra: If you see her, tell her the knight is where she left it.
 # --- end islanders ---
+# --- monsters (monadd.py) ---
+place Creature_ChessKnight oddknight at 22 43 ground yaw=220
+prop oddknight obj.name=the knight that moved
+prop oddknight creature.count=1
+prop oddknight creature.health=0.6
+prop oddknight creature.damage=0.6
+prop oddknight creature.respawn=0
+prop oddknight on.defeat=message||The knight falls over with a clack, and then it is only a piece again. There was a box behind it all the time.
+place Loot_Chest knightbox at 27 47 ground yaw=225 sit
+loot knightbox Feather*6;Arrow_Metal*6;HealingSalve*2;Scrap*4;TradeToken*2
+prop knightbox note.title=The Knight's Square
+prop knightbox loot.refill=0
+place Note_Sign knightsign at 15 30 ground yaw=228 sit
+note knightsign One Piece Too Many | I made thirty-two chessmen. This morning I counted thirty-three.\n\nIt goes two steps and one to the side, like any knight. When it LEAPS it comes down on the square you stood on. So don't be there.\n\nYou needn't play it. The way up is behind you. - B.Q.
+# --- end monsters ---
 # zipline paths
 clear from 0.5 -7.0 to 20.5 -50.8 r=0.6 all body only=Tree(?!Log|_Stump)
 save Opening Move
