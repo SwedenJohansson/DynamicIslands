@@ -128,6 +128,8 @@ namespace DynamicIslands.Editor
 			Machine.deadState = dead; Machine.damageTakenState = null;
 			// (its cry when hit is the monster's own: OnHurt)
 			Traverse.Create(Machine).Field("playDamageFromAnimation").SetValue(true);
+			// (straw, stone and tin don't bleed: MonsterFx.Chips)
+			if (!MonsterFx.Bleeds(Kind.Name)) Traverse.Create(Machine).Field("takeDamageParticleName").SetValue("");
 		}
 
 		void OwnLoot()
@@ -307,7 +309,7 @@ namespace DynamicIslands.Editor
 		void OnHurt(float damage, Vector3 at, Vector3 normal, EntityType by, bool local)
 		{
 			if (damage <= 0f || Dead) return;
-			hurtAt = Time.time; Awake = true;
+			hurtAt = Time.time; Awake = true; if (by != EntityType.None) MonsterFx.Chips(this, at, normal);
 			if (Ai.networkEntity != null && !Ai.networkEntity.IsDead) MonsterSounds.Play(Kind, "hurt", transform.position, Scale);
 			if (Raft_Network.IsHost && Brain != null) Brain.OnHurt(at);
 		}

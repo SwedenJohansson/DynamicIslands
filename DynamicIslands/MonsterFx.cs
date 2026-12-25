@@ -157,6 +157,24 @@ namespace DynamicIslands.Editor
 			}
 		}
 
+		/// <summary>What flies off one without blood when it is hit: straw, stone, splinters, sparks, sap (null: Raft's blood).</summary>
+		static readonly Dictionary<string, Color[]> chips = new Dictionary<string, Color[]>
+		{
+			{ "TinLion", new[] { new Color(1f, 0.82f, 0.35f), new Color(1f, 0.95f, 0.75f) } }, { "StoneGiant", new[] { new Color(0.52f, 0.51f, 0.48f), new Color(0.36f, 0.35f, 0.34f) } },
+			{ "ChessKnight", new[] { new Color(0.20f, 0.15f, 0.16f), new Color(0.46f, 0.30f, 0.18f) } }, { "StrawMan", new[] { new Color(0.93f, 0.77f, 0.33f), new Color(0.76f, 0.56f, 0.20f) } },
+			{ "Snapvine", new[] { new Color(0.45f, 0.72f, 0.20f), new Color(0.24f, 0.46f, 0.13f) } }, { "DuskMoth", new[] { new Color(0.66f, 0.46f, 0.86f), new Color(0.86f, 0.74f, 0.92f) } },
+			{ "StormJelly", new[] { new Color(0.62f, 0.90f, 1f), new Color(0.85f, 0.75f, 1f) } }
+		};
+		public static bool Bleeds(string kind) { return !chips.ContainsKey(kind); }
+
+		public static void Chips(MonsterBody b, Vector3 at, Vector3 off)
+		{
+			Color[] c; if (!chips.TryGetValue(b.Kind.Name, out c)) return; if ((at - b.Middle).magnitude > 4f * b.Scale) at = b.Middle; if (Far(at)) return;
+			if (off.sqrMagnitude < 0.01f) off = Vector3.up; bool wet = b.Kind.Water;
+			for (int i = 0; i < 16; i++) Emit(Bits, at + UnityEngine.Random.insideUnitSphere * 0.08f, (off.normalized * UnityEngine.Random.Range(0.8f, 3f) + UnityEngine.Random.insideUnitSphere * 1.8f) * (wet ? 0.5f : 1f) + Vector3.up * (wet ? 0f : 1f), c[i % 2], UnityEngine.Random.Range(0.03f, 0.10f), UnityEngine.Random.Range(0.4f, 0.9f));
+			for (int i = 0; i < 5; i++) Emit(Puffs, at, off.normalized * UnityEngine.Random.Range(0.3f, 1f) + UnityEngine.Random.insideUnitSphere * 0.5f, new Color(c[1].r, c[1].g, c[1].b, 0.55f), UnityEngine.Random.Range(0.2f, 0.45f), UnityEngine.Random.Range(0.3f, 0.7f));
+		}
+
 		public static void Bubbles(Vector3 at, float r, int n)
 		{
 			if (Far(at)) return;

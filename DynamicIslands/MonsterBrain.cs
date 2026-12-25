@@ -294,6 +294,8 @@ namespace DynamicIslands.Editor
 			if (Time.time >= nextAttack && Choose(dist, d)) return;
 			// its best distance: where its nearest attack reaches
 			float close = kind.Attacks.Where(a => a.Weight > 0f && a.From <= 1.3f).Select(a => a.To).DefaultIfEmpty(2f).Max() * Reach * 0.72f;
+			// (a bush or a post in between just there: closer, it won't strike at what it doesn't see)
+			if (lostSince >= 0f && close > 2f) close = 2f;
 			bool rest = Time.time < nextAttack;
 			if (dist > close || kind.Water)
 			{
