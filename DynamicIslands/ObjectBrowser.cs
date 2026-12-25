@@ -294,6 +294,18 @@ namespace DynamicIslands.Editor
 				tt.resizeTextForBestFit = true; tt.resizeTextMinSize = 7; tt.resizeTextMaxSize = 9;
 			}
 
+			// (the mod's own monsters: new in this version)
+			ContentCatalog.CreatureKind creature = ContentCatalog.CreatureOf(e.Name);
+			if (creature != null && creature.Monster != null)
+			{
+				RectTransform tag = UIKit.Rect("NewTag", pic);
+				tag.anchorMin = tag.anchorMax = tag.pivot = new Vector2(1, 1); tag.sizeDelta = new Vector2(30, 14); tag.anchoredPosition = new Vector2(2, 2);
+				UIKit.Background(tag.gameObject, new Color(0.86f, 0.36f, 0.12f, 0.95f), 3).raycastTarget = false;
+				Text nt = UIKit.Label(tag, "NEW", 9, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold, "Text");
+				UIKit.Stretch(nt.rectTransform);
+				nt.raycastTarget = false;
+			}
+
 			Text label = UIKit.Label(r, e.Label, 11, UIKit.SlotText, TextAnchor.UpperCenter, FontStyle.Normal, "Label");
 			label.rectTransform.anchorMin = new Vector2(0, 0); label.rectTransform.anchorMax = new Vector2(1, 0); label.rectTransform.pivot = new Vector2(0.5f, 0);
 			label.rectTransform.offsetMin = new Vector2(3, 2); label.rectTransform.offsetMax = new Vector2(-3, TileHeight - TileWidth + 4);

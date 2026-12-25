@@ -87,6 +87,14 @@ namespace DynamicIslands.Editor
 
 		public static bool IsOurs(AI_NetworkBehaviour ai) { return ai != null && ours.Contains(ai); }
 
+		/// <summary>Whether a living animal is of a kind: one that carries a monster is that monster, not the Raft animal under it.</summary>
+		public static bool IsKind(AI_NetworkBehaviour ai, ContentCatalog.CreatureKind kind)
+		{
+			if (ai == null || kind == null) return false;
+			MonsterBody b = MonsterBody.Of(ai);
+			return kind.Monster != null ? b != null && b.Kind == kind.Monster : b == null && ai.behaviourType == kind.Type;
+		}
+
 		/// <summary>A player: the host says which spot each island animal belongs to (since 2026-10-06); else, as before,
 		/// the nearest spot of its kind and size is guessed.</summary>
 		public static bool HostSendsSpots { get; internal set; }
@@ -163,7 +171,7 @@ namespace DynamicIslands.Editor
 				if (r == null) continue;
 				foreach (CreatureSpawnPoint p in SpotsOf(r))
 				{
-					if (p == null || p.Kind == null || p.Kind.Type != ai.behaviourType) continue;
+					if (p == null || !IsKind(ai, p.Kind)) continue;
 					float d = (p.transform.position - ai.transform.position).sqrMagnitude;
 					if (d < bestD) { bestD = d; best = p; }
 				}
@@ -186,7 +194,7 @@ namespace DynamicIslands.Editor
 			{
 				if (r == null) continue;
 				foreach (CreatureSpawnPoint p in SpotsOf(r))
-					if (p != null && p.Kind != null && p.Kind.Type == ai.behaviourType && (p.transform.position - ai.transform.position).sqrMagnitude < 150f * 150f) return true;
+					if (p != null && IsKind(ai, p.Kind) && (p.transform.position - ai.transform.position).sqrMagnitude < 150f * 150f) return true;
 			}
 			return false;
 		}
@@ -267,9 +275,8 @@ namespace DynamicIslands.Editor
 			var agentTypes = new HashSet<int>();
 			foreach (CreatureSpawnPoint p in wanted.Keys)
 			{
-				AI_NetworkBehaviour prefab = Prefab(host, p.Kind.Type);
-				NavMeshAgent agent = prefab != null ? prefab.GetComponentInChildren<NavMeshAgent>(true) : null;
-				if (agent != null) agentTypes.Add(agent.agentTypeID);
+				int? type = AgentTypeOf(host, p);
+				if (type.HasValue) agentTypes.Add(type.Value);
 			}
 			// (built already for animals spawned earlier)
 			agentTypes.RemoveWhere(t => root.GetComponents<NavMeshSurface>().Any(s => s.agentTypeID == t));
@@ -278,14 +285,14 @@ namespace DynamicIslands.Editor
 			Landmark under = WorldRandomizer.IsExtras(entry) ? WorldRandomizer.IslandAt(entry.Position) : null;
 			// (not with a cave in them: Raft's NavMesh doesn't know its walls)
 			if (under != null && !root.GetComponentsInChildren<Transform>(true).Any(t => RaftProps.Get(t.name) != null && RaftProps.Get(t.name).IsCave))
-				agentTypes.RemoveWhere(t => wanted.Keys.Where(p => { AI_NetworkBehaviour pf = Prefab(host, p.Kind.Type); NavMeshAgent a = pf != null ? pf.GetComponentInChildren<NavMeshAgent>(true) : null; return a != null && a.agentTypeID == t; })
+				agentTypes.RemoveWhere(t => wanted.Keys.Where(p => AgentTypeOf(host, p) == t)
 					.All(p => { NavMeshHit h; return NavMesh.SamplePosition(p.transform.position, out h, 4f, new NavMeshQueryFilter { agentTypeID = t, areaMask = NavMesh.AllAreas }); }));
 			if (agentTypes.Count > 0)
 			{
 				float started = Time.realtimeSinceStartup;
 				yield return BuildNavMesh(root, agentTypes, under);
 				if (root == null) yield break;
-				List<CreatureSpawnPoint> walkers = wanted.Keys.Where(p => { AI_NetworkBehaviour pf = Prefab(host, p.Kind.Type); return pf != null && pf.GetComponentInChildren<NavMeshAgent>(true) != null; }).ToList();
+				List<CreatureSpawnPoint> walkers = wanted.Keys.Where(p => AgentTypeOf(host, p).HasValue).ToList();
 				NavMeshHit probe;
 				if (walkers.Count > 0 && !walkers.Any(p => NavMesh.SamplePosition(p.transform.position, out probe, 8f, NavMesh.AllAreas)))
 				{
@@ -297,6 +304,12 @@ namespace DynamicIslands.Editor
 					if (root == null) yield break;
 				}
 				Debug.Log("[CUSTOM ISLANDS] '" + entry.HostName + "': NavMesh for " + agentTypes.Count + " kind(s) of animal built in " + (Time.realtimeSinceStartup - started).ToString("F1") + " s");
+			}
+			// (a walking monster placed on the sea floor: that is no animal's ground, so it gets a piece of its own)
+			foreach (CreatureSpawnPoint p in wanted.Keys.Where(p => p.Kind.Monster != null && AgentTypeOf(host, p).HasValue).ToList())
+			{
+				if (root == null || !UnderWater(root, p)) continue;
+				yield return BuildSeaFloor(root, p, AgentTypeOf(host, p).Value);
 			}
 			if (root == null || entry.Root != root || !Raft_Network.IsHost) yield break;
 
@@ -401,6 +414,16 @@ namespace DynamicIslands.Editor
 			return list != null ? list.FirstOrDefault(b => b != null && b.behaviourType == type) : null;
 		}
 
+		/// <summary>The kind of walker (NavMesh) a spot's animals are; null: they don't walk (birds, fish, a plant).</summary>
+		static int? AgentTypeOf(Network_Host_Entities host, CreatureSpawnPoint p) { return AgentTypeOf(host, p.Kind, ObjectProps.Size(p.Props)); }
+		static int? AgentTypeOf(Network_Host_Entities host, ContentCatalog.CreatureKind kind, float size)
+		{
+			if (kind.Monster != null) return MonsterGround.For(kind.Monster, size);
+			AI_NetworkBehaviour prefab = Prefab(host, kind.Type);
+			NavMeshAgent agent = prefab != null ? prefab.GetComponentInChildren<NavMeshAgent>(true) : null;
+			return agent != null ? agent.agentTypeID : (int?)null;
+		}
+
 		/// <summary>Spawns one live animal at a spawn point (index i of n: a herd stands in a ring around the point).</summary>
 		public static AI_NetworkBehaviour Spawn(Network_Host_Entities host, CreatureSpawnPoint p, int i, int n)
 		{
@@ -413,22 +436,28 @@ namespace DynamicIslands.Editor
 		/// walkable ground near. (12-14 Long Voyage playtest: Thornwood's Boar King's guards, set round him in a ring, took
 		/// the nearest walkable ground - the top of a standing stone or inside the rocks - and couldn't reach the player.)
 		/// </summary>
-		static bool Walkable(Vector3 want, Vector3 centre, Vector3 point, out Vector3 at)
+		static bool Walkable(Vector3 want, Vector3 centre, Vector3 point, out Vector3 at) { return Walkable(want, centre, point, null, out at); }
+		static bool Near(Vector3 at, out NavMeshHit hit, float far, int? walker)
+		{
+			return walker.HasValue ? NavMesh.SamplePosition(at, out hit, far, new NavMeshQueryFilter { agentTypeID = walker.Value, areaMask = NavMesh.AllAreas }) : NavMesh.SamplePosition(at, out hit, far, NavMesh.AllAreas);
+		}
+		/// <summary>The same on one kind of walker's ground (the mod's monsters: null = any).</summary>
+		static bool Walkable(Vector3 want, Vector3 centre, Vector3 point, int? walker, out Vector3 at)
 		{
 			NavMeshHit home, hit;
 			at = want;
-			bool haveHome = NavMesh.SamplePosition(centre, out home, 8f, NavMesh.AllAreas) || NavMesh.SamplePosition(point, out home, 8f, NavMesh.AllAreas);
+			bool haveHome = Near(centre, out home, 8f, walker) || Near(point, out home, 8f, walker);
 			if (!haveHome)
 			{
-				if (!NavMesh.SamplePosition(want, out hit, 8f, NavMesh.AllAreas)) return false;
+				if (!Near(want, out hit, 8f, walker)) return false;
 				at = hit.position; return true;
 			}
 			var path = new NavMeshPath();
 			for (int k = 0; k < 8; k++)
 			{
-				if (!NavMesh.SamplePosition(Vector3.Lerp(want, home.position, k / 8f), out hit, k == 0 ? 8f : 3f, NavMesh.AllAreas)) continue;
+				if (!Near(Vector3.Lerp(want, home.position, k / 8f), out hit, k == 0 ? 8f : 3f, walker)) continue;
 				if (InsideSomething(hit.position)) continue;
-				if (!NavMesh.CalculatePath(hit.position, home.position, NavMesh.AllAreas, path) || path.status != NavMeshPathStatus.PathComplete) continue;
+				if (!(walker.HasValue ? NavMesh.CalculatePath(hit.position, home.position, new NavMeshQueryFilter { agentTypeID = walker.Value, areaMask = NavMesh.AllAreas }, path) : NavMesh.CalculatePath(hit.position, home.position, NavMesh.AllAreas, path)) || path.status != NavMeshPathStatus.PathComplete) continue;
 				at = hit.position; return true;
 			}
 			at = home.position; return true;
@@ -461,10 +490,10 @@ namespace DynamicIslands.Editor
 					float a = i * Mathf.PI * 2f / Mathf.Max(1, n), r = HerdRadius * Mathf.Max(1f, ObjectProps.Size(p.Props)) * (summon ? 1.5f : 1f);
 					pos += new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a)) * r;
 				}
-				if (prefab.GetComponentInChildren<NavMeshAgent>(true) != null)
+				if (kind.Monster != null ? AgentTypeOf(host, kind, ObjectProps.Size(props)).HasValue : prefab.GetComponentInChildren<NavMeshAgent>(true) != null)
 				{
 					Vector3 got;
-					if (Walkable(pos, centre, p.transform.position, out got)) pos = got;
+					if (Walkable(pos, centre, p.transform.position, kind.Monster != null ? AgentTypeOf(host, kind, ObjectProps.Size(props)) : null, out got)) pos = got;
 					else Debug.LogWarning("[CUSTOM ISLANDS] No walkable ground near the " + kind.Label + " spawn point at " + p.transform.position);
 				}
 
@@ -478,12 +507,12 @@ namespace DynamicIslands.Editor
 				spawner.entityType = kind.Type;
 				spawner.setStartRotation = true;
 				// (a sea animal that swims rounds gets rounds of its own around its spot: see Rounds)
-				WaypointHandler rounds = prefab.GetComponentInChildren<AI_State_Waypoint_Circulation>(true) != null ? Rounds(home.transform, p, pos) : null;
+				WaypointHandler rounds = kind.Monster == null && prefab.GetComponentInChildren<AI_State_Waypoint_Circulation>(true) != null ? Rounds(home.transform, p, pos) : null;
 				if (rounds != null) Traverse.Create(spawner).Field("waypointHandler").SetValue(rounds);
 
 				float scale = -1f;
 				try { scale = prefab.localScaleInterval.GetRandomValue(); } catch { }
-				if (scale <= 0f) scale = 1f;
+				if (scale <= 0f || kind.Monster != null) scale = 1f;
 				scale *= ObjectProps.Size(props);
 
 				AI_NetworkBehaviour ai = host.CreateAINetworkBehaviour(kind.Type, pos, scale, SaveAndLoad.GetUniqueObjectIndex(), SaveAndLoad.GetUniqueObjectIndex(), spawner);
@@ -492,6 +521,12 @@ namespace DynamicIslands.Editor
 				ours.Add(ai);
 				if (summon) p.Summoned.Add(ai); else p.Spawned.Add(ai);
 				if (rounds != null) KeepRounds(ai, rounds);
+				if (kind.Monster != null)
+				{
+					// (one of the mod's own: the Raft animal carries it, unseen)
+					MonsterGround.Fit(ai, kind.Monster, scale);
+					MonsterBody.Put(ai, kind.Monster, kind.Monster.Wakes <= 0f);
+				}
 				ApplyStats(ai, props);
 				ObjectProps.ApplyTint(ai.gameObject, props);
 
@@ -503,6 +538,7 @@ namespace DynamicIslands.Editor
 					// come yet was taken for one of Raft's by the players' randomizer)
 					IslandNetMessage spots = SpotsMessage(ai);
 					if (spots != null) IslandNetwork.SendToEveryone(spots);
+					if (kind.Monster != null) MonsterNet.Tell(MonsterBody.Of(ai));
 					var msg = new Message_CreateAINetworkBehaviour(Messages.CreateAINetworkBehaviour, network.NetworkIDManager, host.ObjectIndex, pos, ai, null);
 					network.RPC(msg, Target.Other, Steamworks.EP2PSend.k_EP2PSendReliable, NetworkChannel.Channel_Game);
 				}
@@ -646,8 +682,10 @@ namespace DynamicIslands.Editor
 		public static void ApplyStats(AI_NetworkBehaviour ai, IDictionary<string, string> props, bool raftBites = true)
 		{
 			float hp = ObjectProps.Health(props), dmg = ObjectProps.Damage(props), spd = ObjectProps.Speed(props);
-			if (!Mathf.Approximately(hp, 1f)) DynamicIslands.instance.StartCoroutine(ApplyHealth(ai, hp));
-			if (!Mathf.Approximately(dmg, 1f)) { ScaleDamage(ai.gameObject, dmg, raftBites); OwnStone(ai, dmg); }
+			MonsterBody monster = MonsterBody.Of(ai);
+			if (monster != null) monster.Tougher(hp);
+			else if (!Mathf.Approximately(hp, 1f)) DynamicIslands.instance.StartCoroutine(ApplyHealth(ai, hp));
+			if (monster == null && !Mathf.Approximately(dmg, 1f)) { ScaleDamage(ai.gameObject, dmg, raftBites); OwnStone(ai, dmg); }
 			if (!Mathf.Approximately(spd, 1f))
 				foreach (AI_Movement m in ai.GetComponentsInChildren<AI_Movement>(true)) speed[m] = spd;
 		}
@@ -923,6 +961,7 @@ namespace DynamicIslands.Editor
 				try
 				{
 					NavMeshBuildSettings settings = NavMesh.GetSettingsByID(agentType);
+					MonsterGround.Settings(agentType, ref settings);
 					// A little coarser than Unity's default: much quicker for a whole island, still fine for animals
 					settings.overrideVoxelSize = true;
 					settings.voxelSize = Mathf.Max(0.2f, settings.agentRadius / 2f);
@@ -941,6 +980,32 @@ namespace DynamicIslands.Editor
 					yield return null;
 				}
 			}
+		}
+
+		static float SeaLevel(GameObject root) { IslandSettings s = root.GetComponent<IslandSettings>(); return s != null ? root.transform.position.y + s.WaterLevel : 0f; }
+		static bool UnderWater(GameObject root, CreatureSpawnPoint p) { return p.transform.position.y < SeaLevel(root) - 1.6f; }
+
+		/// <summary>A piece of sea floor to walk on round a monster's spot (24 m each way).</summary>
+		static IEnumerator BuildSeaFloor(GameObject root, CreatureSpawnPoint p, int agentType)
+		{
+			AsyncOperation op = null; var holder = new GameObject("CI_SeaFloor_" + p.Ordinal);
+			try
+			{
+				holder.transform.SetParent(root.transform, false);
+				Physics.SyncTransforms();
+				Vector3 at = p.transform.position; float top = SeaLevel(root) - 1.2f;
+				var box = new Bounds(at, new Vector3(48f, 16f, 48f)); box.SetMinMax(box.min, new Vector3(box.max.x, Mathf.Min(box.max.y, top), box.max.z));
+				var sources = new List<NavMeshBuildSource>();
+				NavMeshBuilder.CollectSources(root.transform, ~0, NavMeshCollectGeometry.PhysicsColliders, 0, new List<NavMeshBuildMarkup>(), sources);
+				UnreadableAsBoxes(sources);
+				NavMeshBuildSettings settings = NavMesh.GetSettingsByID(agentType); MonsterGround.Settings(agentType, ref settings);
+				settings.overrideVoxelSize = true; settings.voxelSize = Mathf.Max(0.2f, settings.agentRadius / 2f);
+				var data = new NavMeshData(agentType) { position = root.transform.position, rotation = root.transform.rotation };
+				NavMeshSurface surface = holder.AddComponent<NavMeshSurface>(); surface.agentTypeID = agentType; surface.navMeshData = data; surface.AddData();
+				op = NavMeshBuilder.UpdateNavMeshDataAsync(data, settings, sources, new Bounds(box.center - root.transform.position, box.size));
+			}
+			catch (Exception e) { Debug.LogError("[CUSTOM ISLANDS] The sea floor for the " + p.Kind.Label + ": " + e); }
+			for (float until = Time.realtimeSinceStartup + 30f; op != null && !op.isDone && root != null && Time.realtimeSinceStartup < until;) yield return null;
 		}
 
 		#endregion
@@ -1196,7 +1261,7 @@ namespace DynamicIslands.Editor
 			string tg = IslandQuest.Clean(target).Replace(" ", "").Replace("_", "").ToLowerInvariant();
 			if (tg.StartsWith("creature")) tg = tg.Substring(8);
 			if (tg.Length == 0) return true;
-			foreach (string name in new[] { kind.Label, kind.Type.ToString() })
+			foreach (string name in new[] { kind.Label, kind.Monster != null ? kind.Monster.Name : kind.Type.ToString() })
 			{
 				string k = (name ?? "").Replace(" ", "").Replace("_", "").ToLowerInvariant();
 				if (k.Length > 0 && (tg == k || tg == k + "s" || tg + "s" == k)) return true;
@@ -1264,6 +1329,8 @@ namespace DynamicIslands.Editor
 			foreach (AI_NetworkBehaviour ai in all)
 			{
 				if (ai == null || clientTinted.Contains(ai) || ai.connectedSpawner != null) continue;
+				MonsterBody monster = MonsterBody.Of(ai);
+				if (monster != null) { if (monster.Skin != null && SentSpot(ai) != null) { clientTinted.Add(ai); monster.Dress(); } continue; }
 				// (the host said whose it is: that spot, or none - not an island's animal, or its island isn't loaded yet)
 				if (HostSendsSpots)
 				{
@@ -1289,7 +1356,7 @@ namespace DynamicIslands.Editor
 				foreach (CreatureSpawnPoint p in spots)
 				{
 					float s = ObjectProps.Size(p.Props); // (clamped as the host spawned it: a file's x5 came as x3)
-					if (p.Kind.Type != ai.behaviourType || size < s * lo - 0.05f || size > s * hi + 0.05f) continue;
+					if (!IsKind(ai, p.Kind) || size < s * lo - 0.05f || size > s * hi + 0.05f) continue;
 					float d = Vector3.Distance(p.transform.position, ai.transform.position);
 					if (d < bestDist) { bestDist = d; best = p; }
 				}
@@ -1410,6 +1477,7 @@ namespace DynamicIslands.Editor
 				if (sentHealth.Count > 4096)
 					foreach (uint old in sentHealth.Where(kv => Time.realtimeSinceStartup - kv.Value.Value >= SentHealthSeconds).Select(kv => kv.Key).ToList()) sentHealth.Remove(old);
 				sentHealth[m.behaviourObjectIndex] = new KeyValuePair<float, float>(m.entityHealth, Time.realtimeSinceStartup);
+				MonsterNet.Attach(m.behaviourObjectIndex);
 			}
 			catch { }
 		}

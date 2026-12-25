@@ -1,0 +1,189 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.IO.Compression;
+using System.Linq;
+using System.Threading;
+using UnityEngine;
+
+namespace DynamicIslands.Editor
+{
+	/// <summary>
+	/// The monsters' models: read from the mod's files (monsters\Name.mon and its three pictures) the first time one is needed.
+	/// Unpacking and packing them happens on another thread (MonsterPictures); the mesh and the pictures are made on the main one, one a frame.
+	/// </summary>
+	public static class MonsterLooks
+	{
+		public const string Folder = "monsters";
+
+		public sealed class Look
+		{
+			public string Name; public MonsterShape Shape; public Mesh Mesh; public Material Material; public bool Ready, Failed;
+			/// <summary>The body's boxes: joint, middle and size in the sculpted pose (from the joint), for hits.</summary>
+			public List<KeyValuePair<int, Bounds>> Boxes = new List<KeyValuePair<int, Bounds>>();
+			internal readonly List<Texture> Pictures = new List<Texture>();
+		}
+
+		static readonly Dictionary<string, Look> looks = new Dictionary<string, Look>();
+		/// <summary>The longest a step of loading held the game up (ms), and what it was: for the tests.</summary>
+		public static float LongestStep; public static string LongestWhat = "";
+
+		/// <summary>A monster's look, asked for: loads it if it isn't there yet (Ready says when it is).</summary>
+		public static Look Want(MonsterKind k) { return Want(k.Name); }
+		/// <summary>The same by file name: also what they throw (PropBoulder, PropIce).</summary>
+		public static Look Want(string name)
+		{
+			Look l;
+			if (looks.TryGetValue(name, out l) && !(l.Ready && l.Mesh == null)) return l;
+			l = looks[name] = new Look { Name = name };
+			queue.Enqueue(l);
+			if (!running && DynamicIslands.instance != null) { running = true; DynamicIslands.instance.StartCoroutine(Load()); }
+			return l;
+		}
+
+		/// <summary>Whether a model is here already (doesn't ask for it).</summary>
+		public static bool Loaded(string name) { Look l; return looks.TryGetValue(name, out l) && l.Ready && l.Mesh != null; }
+
+		static readonly Queue<Look> queue = new Queue<Look>();
+		static bool running;
+
+		static IEnumerator Load()
+		{
+			while (queue.Count > 0)
+			{
+				Look l = queue.Dequeue(); string name = l.Name; var files = new byte[4][]; string[] ends = { ".mon", "_c.jpg", "_n.jpg", "_m.jpg" };
+				for (int i = 0; i < files.Length; i++) { int n = i; Timed(name + ends[n] + " read", () => files[n] = RaftIslands.ModFile(Folder + "/" + name + ends[n])); yield return null; }
+				if (files.Any(f => f == null || f.Length == 0)) { l.Failed = true; Debug.LogError("[CUSTOM ISLANDS] " + name + " has no model in the mod"); continue; }
+				Worked w = null; Exception wrong = null; bool done = false;
+				ThreadPool.QueueUserWorkItem(_ => { try { w = Work(files); } catch (Exception e) { wrong = e; } done = true; });
+				while (!done) yield return null;
+				if (w == null) { l.Failed = true; Debug.LogError("[CUSTOM ISLANDS] The monster " + name + "'s model can't be read: " + wrong); continue; }
+				l.Shape = w.Shape; l.Boxes = w.Boxes;
+				Timed(name + " mesh", () => l.Mesh = MeshOf(name, w.Shape)); yield return null;
+				Texture2D c = null, n2 = null, shine = null, glow = null;
+				Timed(name + " colours", () => c = Picture(name + "_c", w.Colours, TextureFormat.DXT1, w.ColoursPacked, false)); yield return null;
+				Timed(name + " bumps", () => n2 = Picture(name + "_n", w.Bumps, TextureFormat.BC5, w.BumpsPacked, true)); yield return null;
+				Timed(name + " shine", () => { shine = new Texture2D(w.ShineW, w.ShineH, TextureFormat.RGBA32, true, true) { name = "CI_" + name + "_shine", filterMode = FilterMode.Trilinear }; shine.SetPixels32(w.Shine); shine.Apply(true, true); }); yield return null;
+				if (w.Glow != null) { Timed(name + " glow", () => glow = Picture(name + "_glow", w.Glow, TextureFormat.DXT1, w.GlowPacked, false)); yield return null; }
+				Timed(name + " material", () => l.Material = MaterialOf(name, c, n2, shine, glow));
+				foreach (Texture t in new Texture[] { c, n2, shine, glow }) if (t != null) l.Pictures.Add(t);
+				l.Ready = true;
+				yield return null;
+			}
+			running = false;
+		}
+
+		static void Timed(string what, Action step)
+		{
+			var w = System.Diagnostics.Stopwatch.StartNew();
+			try { step(); } catch (Exception e) { Debug.LogError("[CUSTOM ISLANDS] Monster model, " + what + ": " + e); }
+			float ms = (float)w.Elapsed.TotalMilliseconds;
+			if (ms > LongestStep) { LongestStep = ms; LongestWhat = what; }
+		}
+
+		/// <summary>What the other thread made of a monster's files: ready for the graphics card.</summary>
+		sealed class Worked
+		{
+			public MonsterShape Shape; public List<KeyValuePair<int, Bounds>> Boxes; public MonsterPictures.Pixels Colours, Bumps, Glow; public byte[] ColoursPacked, BumpsPacked, GlowPacked; public Color32[] Shine; public int ShineW, ShineH;
+		}
+
+		/// <summary>Not on the main thread. The small picture holds metal, glow and gloss in its three colours: Unity's shader wants
+		/// metal with gloss in the alpha, and the glow as a picture of its own, in the monster's own colour there.</summary>
+		static Worked Work(byte[][] files)
+		{
+			var w = new Worked(); using (var s = new DeflateStream(new MemoryStream(files[0]), CompressionMode.Decompress)) w.Shape = MonsterShape.Read(s); w.Boxes = BoxesOf(w.Shape);
+			w.Colours = MonsterPictures.Read(files[1]); w.ColoursPacked = MonsterPictures.Pack(w.Colours, false); w.Bumps = MonsterPictures.Read(files[2]); w.BumpsPacked = MonsterPictures.Pack(w.Bumps, true);
+			MonsterPictures.Pixels m = MonsterPictures.Read(files[3]), small = w.Colours; while (small.W > m.W) small = MonsterPictures.Half(small);
+			w.ShineW = m.W; w.ShineH = m.H; w.Shine = new Color32[m.W * m.H]; var g = new byte[m.Rgb.Length]; bool any = false;
+			for (int i = 0, k = 0; k < g.Length; i++, k += 3)
+			{
+				byte metal = m.Rgb[k], e = m.Rgb[k + 1]; w.Shine[i] = new Color32(metal, metal, metal, m.Rgb[k + 2]); if (e < 12) continue;
+				any |= e > 40; for (int c = 0; c < 3; c++) g[k + c] = (byte)(small.Rgb[k + c] * e / 255);
+			}
+			if (any) { w.Glow = new MonsterPictures.Pixels { W = m.W, H = m.H, Rgb = g }; w.GlowPacked = MonsterPictures.Pack(w.Glow, false); }
+			return w;
+		}
+
+		static Texture2D Picture(string name, MonsterPictures.Pixels p, TextureFormat format, byte[] packed, bool linear)
+		{
+			bool can = SystemInfo.SupportsTextureFormat(format); var t = new Texture2D(p.W, p.H, can ? format : TextureFormat.RGB24, true, linear) { name = "CI_" + name, anisoLevel = 4, filterMode = FilterMode.Trilinear };
+			if (can) { t.LoadRawTextureData(packed); t.Apply(false, true); }
+			else { var px = new Color32[p.W * p.H]; for (int i = 0; i < px.Length; i++) px[i] = new Color32(p.Rgb[i * 3], p.Rgb[i * 3 + 1], p.Rgb[i * 3 + 2], 255); t.SetPixels32(px); t.Apply(true, true); }
+			return t;
+		}
+
+		static Material MaterialOf(string name, Texture c, Texture n, Texture shine, Texture glow)
+		{
+			var m = new Material(Shader.Find("Standard") ?? Shader.Find("Legacy Shaders/Diffuse")) { name = "CI_" + name, mainTexture = c, color = Color.white };
+			if (n != null && m.HasProperty("_BumpMap")) { m.SetTexture("_BumpMap", n); m.EnableKeyword("_NORMALMAP"); }
+			if (shine != null && m.HasProperty("_MetallicGlossMap")) { m.SetTexture("_MetallicGlossMap", shine); m.EnableKeyword("_METALLICGLOSSMAP"); m.SetFloat("_GlossMapScale", 0.85f); }
+			else if (m.HasProperty("_Glossiness")) m.SetFloat("_Glossiness", 0.25f);
+			if (glow != null && m.HasProperty("_EmissionMap")) { m.SetTexture("_EmissionMap", glow); m.SetColor("_EmissionColor", Color.white * 1.6f); m.EnableKeyword("_EMISSION"); m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive; }
+			return m;
+		}
+
+		static Mesh MeshOf(string name, MonsterShape s)
+		{
+			int c = s.Points.Length; var mesh = new Mesh { name = "CI_" + name }; var uv = new Vector2[c]; var tan = new Vector4[c]; var w = new BoneWeight[c];
+			for (int i = 0; i < c; i++)
+			{
+				int k = 4 * i; uv[i] = new Vector2(s.Uv[2 * i], s.Uv[2 * i + 1]); tan[i] = new Vector4(s.Tangents[k], s.Tangents[k + 1], s.Tangents[k + 2], s.Tangents[k + 3]);
+				w[i] = new BoneWeight { boneIndex0 = s.Bones[k], boneIndex1 = s.Bones[k + 1], boneIndex2 = s.Bones[k + 2], boneIndex3 = s.Bones[k + 3], weight0 = s.Weights[k], weight1 = s.Weights[k + 1], weight2 = s.Weights[k + 2], weight3 = s.Weights[k + 3] };
+			}
+			mesh.vertices = s.Points; mesh.normals = s.Normals; mesh.tangents = tan; mesh.uv = uv; mesh.boneWeights = w; mesh.triangles = s.Triangles;
+			mesh.bindposes = s.Binds.Select(b => Matrix4x4.Translate(-b)).ToArray();
+			var box = new Bounds(); box.SetMinMax(s.Min, s.Min + s.Size); mesh.bounds = box;
+			return mesh;
+		}
+
+		/// <summary>A box round what hangs on each joint: its middle nine tenths, small things left out (feelers, spikes).</summary>
+		static List<KeyValuePair<int, Bounds>> BoxesOf(MonsterShape s)
+		{
+			int n = s.Joints.Length; var of = new List<Vector3>[n];
+			for (int i = 0; i < s.Points.Length; i++) { int b = s.Bones[4 * i]; if (of[b] == null) of[b] = new List<Vector3>(); of[b].Add(s.Points[i] - s.Binds[b]); }
+			var boxes = new List<KeyValuePair<int, Bounds>>(); float all = s.Size.x * s.Size.y * s.Size.z;
+			for (int j = 0; j < n; j++)
+			{
+				if (of[j] == null || of[j].Count < 24) continue;
+				Vector3 lo = Vector3.zero, hi = Vector3.zero;
+				for (int a = 0; a < 3; a++) { List<float> v = of[j].Select(p => p[a]).OrderBy(x => x).ToList(); lo[a] = v[(int)(v.Count * 0.04f)]; hi[a] = v[Mathf.Min(v.Count - 1, (int)(v.Count * 0.96f))]; }
+				Vector3 size = hi - lo; if (size.x * size.y * size.z < 0.0004f && size.magnitude < 0.22f) continue;
+				boxes.Add(new KeyValuePair<int, Bounds>(j, new Bounds((lo + hi) / 2f, new Vector3(Mathf.Max(size.x, 0.06f), Mathf.Max(size.y, 0.06f), Mathf.Max(size.z, 0.06f)))));
+			}
+			// (the biggest 24: a long crawler's 40 legs don't each need one)
+			return boxes.OrderByDescending(b => b.Value.size.x * b.Value.size.y * b.Value.size.z).Take(24).ToList();
+		}
+
+		/// <summary>Editor: loads all the models, then puts them into the object list in the markers' places.</summary>
+		public static IEnumerator LoadAll(Action<MonsterKind> each)
+		{
+			foreach (MonsterKind k in MonsterKinds.All)
+			{
+				Look l = Want(k);
+				while (!l.Ready && !l.Failed) yield return null;
+				if (l.Ready && each != null) try { each(k); } catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] The picture of the " + k.Label + ": " + e.Message); }
+			}
+		}
+	}
+
+	/// <summary>A monster standing still, for the editor: takes its marker's place once the model is loaded.</summary>
+	public sealed class MonsterStatue : MonoBehaviour
+	{
+		public string Monster;
+		public bool Shown { get { return transform.Find("Model") != null; } }
+		void Update() { if (Show(true)) enabled = false; }
+
+		/// <summary>Puts the model in the marker's place, if it is loaded (load: asks for it). True: nothing more to do.</summary>
+		public bool Show(bool load)
+		{
+			MonsterKind k = MonsterKinds.Of(Monster); if (k == null || Shown) return true;
+			if (!load && !MonsterLooks.Loaded(k.Name)) return false;
+			MonsterLooks.Look l = MonsterLooks.Want(k); if (!l.Ready) return l.Failed;
+			Transform marker = transform.Find("Marker"); if (marker != null) { marker.gameObject.SetActive(false); marker.name = "Gone"; if (Application.isPlaying) Destroy(marker.gameObject); }
+			var go = new GameObject("Model"); go.layer = gameObject.layer; go.transform.SetParent(transform, false); go.AddComponent<MeshFilter>().sharedMesh = l.Mesh; go.AddComponent<MeshRenderer>().sharedMaterial = l.Material;
+			BoxCollider box = go.AddComponent<BoxCollider>(); box.center = l.Mesh.bounds.center; box.size = l.Mesh.bounds.size;
+			return true;
+		}
+	}
+}

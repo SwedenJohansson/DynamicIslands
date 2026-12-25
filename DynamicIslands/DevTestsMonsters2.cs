@@ -1,0 +1,148 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using DynamicIslands.Editor;
+using HMLLibrary;
+using RaftModLoader;
+using UnityEngine;
+
+namespace DynamicIslands
+{
+	/// <summary>The mod's own monsters: as bosses, on their own (giving up, looked at, peaceful, saved and loaded) and with two players.</summary>
+	public static partial class DevTests
+	{
+		[ConsoleCommand(name: "CIMonsterBosses", docs: "Dev, world (host, 'CI ...'; needs the island 'Monster Crag' from CIRecipe monster_crag): the monsters that fit as bosses, bigger, tougher and on hills - as CIMonsters, then the boss phase at half health and the attack it brings. CIMonsterBosses [name ...] [nopics] [quick] [deep: the giant crab on the sea floor]. Pictures play_mon_*.jpg")]
+		public static void MonsterBossesCommand(string[] args) { StartTest(MonstersOn("Monster Crag", new[] { "StoneGiant", "GiantCrab", "TinLion", "Frosthorn", "ChessKnight", "StrawMan", "MantisShrimp" }, args ?? new string[0])); }
+
+		/// <summary>A boss (health more than the kind's own): its phase starts at half health, and it uses the attack kept for it.</summary>
+		static IEnumerator MonsterPhase(Network_Player me, MonsterBody b, CreatureSpawnPoint spot)
+		{
+			string n = b.Kind.Name; Stat_Health h = b.Ai.networkEntity.stat_health; int started = BossPhases.Started; Network_Host host = ComponentManager<Network_Host>.Value;
+			for (int i = 0; i < 40 && h.Value > h.Max * 0.46f; i++) { host.DamageEntity(b.Ai.networkEntity, b.transform, Mathf.Max(4f, h.Max * 0.06f), b.Middle, Vector3.up, EntityType.Player); yield return null; }
+			for (float w = 0f; w < 4f && !BossPhases.InPhase(monsterEntry, spot); w += 0.2f) { KeepAlive(me); yield return new WaitForSeconds(0.2f); }
+			MonsterCheck(BossPhases.InPhase(monsterEntry, spot) && BossPhases.Started > started, n + ": its boss phase starts at " + h.Value.ToString("F0") + " of " + h.Max.ToString("F0"));
+			MonsterAttack own = b.Kind.Attacks.FirstOrDefault(a => a.Boss); if (own == null) yield break;
+			int before = b.Brain.Attacked[own.Act]; b.Brain.OnlyAct = -1;
+			for (float w = 0f; w < 25f && b != null && b.Brain.Attacked[own.Act] == before; w += 0.25f) { if ((me.FeetPosition - b.transform.position).magnitude > own.To * b.Scale) MonsterStand(me, b, MonsterNear(b, own.To * 0.6f * b.Scale, 0f)); if (b.Kind.Shy) LookAt(me, me.transform.position * 2f - b.transform.position); KeepAlive(me); yield return new WaitForSeconds(0.25f); }
+			MonsterCheck(b != null && b.Brain.Attacked[own.Act] > before, n + ": uses its boss attack " + own.Act);
+		}
+
+		[ConsoleCommand(name: "CIMonsterLife", docs: "Dev, world (host, 'CI ...', island 'Monster Meadow'): the monsters on their own - CIMonsterLife way (the tin lion gives up and goes home, the straw man stands still while looked at, sleepers sleep on when nobody is near, peaceful leaves the player alone) / mark (hurts and kills some; CISave after) / check (after loading the world: the killed stay gone, the others are back whole, with their models) / meadow, bosses (only brings 'Monster Meadow' or 'Monster Crag' and stands far from them all, for a joined player to fight)")]
+		public static void MonsterLifeCommand(string[] args) { StartTest(MonsterLifeRoutine(args != null && args.Length > 0 ? args[0] : "way")); }
+
+		static IEnumerator MonsterLifeRoutine(string part)
+		{
+			if (!CvInTestWorld("monster life")) yield break; bool there = false; monsterWrong.Clear(); yield return EnsureAlive(); yield return MonsterMeadow(part == "bosses" ? MonsterCrag : MonsterIsland, x => there = x); if (!there) yield break;
+			if (part == "bosses" || part == "meadow")
+			{
+				int want = monsterEntry.Root.GetComponentsInChildren<CreatureSpawnPoint>(true).Count(p => p.Kind != null && p.Kind.Monster != null); for (float w = 0f; w < 40f && MonsterBody.All.Count(b => b != null && !b.Dead) < want; w += 0.5f) yield return new WaitForSeconds(0.5f);
+				MonsterCheck(MonsterBody.All.Count(b => b != null && !b.Dead) == want && want > 0, want + " monsters there"); MonsterAway(RAPI.GetLocalPlayer());
+				if (monsterWrong.Count == 0) Log("PASS: monster life " + part); else Fail("monster life " + part + ": " + string.Join("; ", monsterWrong.ToArray())); yield break;
+			}
+			Network_Player me = RAPI.GetLocalPlayer(); Network_Host host = ComponentManager<Network_Host>.Value; string[] killed = { "TinLion", "ChestMimic", "StormJelly" };
+			for (float w = 0f; w < 40f && MonsterBody.All.Count(b => b != null && !b.Dead) < MonsterKinds.All.Length - (part == "check" ? killed.Length : 0); w += 0.5f) yield return new WaitForSeconds(0.5f);
+			if (part == "mark")
+			{
+				foreach (string n in killed) { MonsterBody b = MonsterAt(n); if (b != null) host.DamageEntity(b.Ai.networkEntity, b.transform, 5000f, b.Middle, Vector3.up, EntityType.Player); }
+				MonsterBody crab = MonsterAt("GiantCrab"); if (crab != null) host.DamageEntity(crab.Ai.networkEntity, crab.transform, 40f, crab.Middle + crab.transform.forward * -1f, Vector3.up, EntityType.Player);
+				yield return new WaitForSeconds(3f); foreach (string n in killed) MonsterCheck(MonsterAt(n) == null, n + ": beaten before the save");
+			}
+			else if (part == "check")
+			{
+				yield return new WaitForSeconds(4f);
+				foreach (MonsterKind k in MonsterKinds.All)
+				{
+					MonsterBody b = MonsterAt(k.Name); if (killed.Contains(k.Name)) { MonsterCheck(b == null, k.Name + ": still beaten after loading"); continue; }
+					if (b == null) { MonsterCheck(false, k.Name + ": gone after loading"); continue; }
+					MonsterStand(me, b, MonsterDry(b, Mathf.Max(k.Sight, k.Wakes) * 1.35f + 2f)); for (float w = 0f; w < 10f && b != null && b.Skin == null; w += 0.1f) yield return new WaitForSeconds(0.1f);
+					Stat_Health h = b.Ai.networkEntity.stat_health; MonsterCheck(b.Skin != null && Mathf.Abs(h.Max - k.Health) < 0.6f, k.Name + ": back after loading, health " + h.Value.ToString("F0") + "/" + h.Max.ToString("F0"));
+				}
+			}
+			else
+			{
+				MonsterBody lion = MonsterAt("TinLion");
+				MonsterCheck(lion != null, "TinLion: there");
+				if (lion != null)
+				{
+					Vector3 home = lion.transform.position; MonsterStand(me, lion, MonsterOpen(lion, 9f)); for (float w = 0f; w < 10f && lion.Brain.Attacked.Sum() == 0; w += 0.2f) { KeepAlive(me); yield return new WaitForSeconds(0.2f); }
+					Vector3 away = MonsterMiddle(); Vector3 d = home - away; d.y = 0f; Vector3 far = away - d.normalized * 40f; far.y = lion.OnGround(far).y; float up = me.transform.position.y - me.FeetPosition.y; PlayerMove.To(me, far + Vector3.up * (up + 0.1f), ControllerType.Ground);
+					float took = 0f; for (; took < 45f && (lion.Brain.GaveUp.Length == 0 || (lion.transform.position - home).magnitude > 7f); took += 0.25f) { KeepAlive(me); yield return new WaitForSeconds(0.25f); }
+					MonsterCheck(lion.Brain.GaveUp.Length > 0 && (lion.transform.position - home).magnitude <= 7f, "TinLion: gave up (" + lion.Brain.GaveUp + ") and was home after " + took.ToString("F0") + " s, " + (lion.transform.position - home).magnitude.ToString("F1") + " m from its spot");
+				}
+				MonsterBody straw = MonsterAt("StrawMan");
+				if (straw != null)
+				{
+					MonsterStand(me, straw, MonsterOpen(straw, 9f)); float went = 0f; Vector3 last = straw.transform.position; bool froze = false;
+					for (float w = 0f; w < 5f; w += Time.deltaTime) { LookAt(me, straw.Middle); KeepAlive(me); yield return null; if (w > 1f) { went += (straw.transform.position - last).magnitude; froze |= straw.Frozen; } last = straw.transform.position; }
+					MonsterCheck(froze && went < 0.15f, "StrawMan: looked at, it moved " + went.ToString("F2") + " m in 4 s");
+					float d0 = (straw.transform.position - me.FeetPosition).magnitude, near = d0; for (float w = 0f; w < 5f && near > 3f; w += Time.deltaTime) { LookAt(me, me.transform.position * 2f - straw.transform.position); KeepAlive(me); yield return null; near = Mathf.Min(near, (straw.transform.position - me.FeetPosition).magnitude); }
+					MonsterCheck(near < d0 - 2.5f, "StrawMan: not looked at, it came from " + d0.ToString("F1") + " to " + near.ToString("F1") + " m (" + straw.Brain.Now + ", gave up '" + straw.Brain.GaveUp + "', frozen " + straw.Frozen + ", " + MonsterSight(straw, me) + ")");
+				}
+				MonsterBody chest = MonsterAt("ChestMimic"); if (chest != null) { MonsterStand(me, chest, MonsterNear(chest, 6f, 90f)); yield return new WaitForSeconds(4f); MonsterCheck(!chest.Awake, "ChestMimic: stays shut with a player 6 m away"); }
+				GameMode was = GameModeValueManager.GetCurrentGameModeValue().gameMode;
+				try
+				{
+					GameModeValueManager.SelectCurrentGameMode(GameMode.Peaceful); int landed = MonsterFx.Landed;
+					foreach (string n in new[] { "CaveCrawler", "GulperEel", "Snapvine" }) { MonsterBody b = MonsterAt(n); if (b == null) { MonsterCheck(false, n + ": not there"); continue; } int a0 = b.Brain.Attacked.Sum(); MonsterStand(me, b, MonsterNear(b, 2.5f, 0f)); for (float w = 0f; w < 6f; w += 0.25f) { KeepAlive(me); yield return new WaitForSeconds(0.25f); } MonsterCheck(b.Brain.Attacked.Sum() == a0, n + ": leaves the player alone in a Peaceful world"); }
+					MonsterCheck(MonsterFx.Landed == landed, "Peaceful: no hit on the player");
+				}
+				finally { GameModeValueManager.SelectCurrentGameMode(was); }
+				MonsterAway(me);
+			}
+			if (monsterWrong.Count == 0) Log("PASS: monster life " + part); else Fail("monster life " + part + ": " + string.Join("; ", monsterWrong.ToArray()));
+		}
+
+		[ConsoleCommand(name: "CIMonsterState", docs: "Dev, two players: one 'MONSTATE' line per monster as this machine has it (place, awake, act, health, dead, model) - the same on both")]
+		public static void MonsterStateCommand(string[] args)
+		{
+			IslandWorldState.Entry e = IslandWorldState.Islands.Where(x => (x.HostName == MonsterIsland || x.HostName == MonsterCrag) && x.Root != null).OrderBy(x => x.HostName).FirstOrDefault(); Vector3 o = e != null ? e.Root.transform.position : Vector3.zero, mid = Vector3.zero; if (e != null) { monsterEntry = e; mid = MonsterMiddle(); }
+			// (the bosses' island first, when both are in the world: only what lives there)
+			foreach (MonsterBody b in MonsterBody.All.Where(b => b != null && (b.transform.position - mid).magnitude < 190f).OrderBy(b => b.transform.position.x).OrderBy(b => b.Kind.Index)) { Vector3 p = b.transform.position - o; Stat_Health h = b.Ai.networkEntity.stat_health; Log("MONSTATE " + b.Kind.Name + " at " + p.x.ToString("F0") + " " + p.y.ToString("F0") + " " + p.z.ToString("F0") + " awake " + b.Awake + " health " + h.Value.ToString("F0") + "/" + h.Max.ToString("F0") + " dead " + b.Dead + " size " + b.Scale.ToString("F2") + " model " + (b.Skin != null)); }
+			Log("MONSTATE end, " + MonsterBody.All.Count + " (host " + Raft_Network.IsHost + ")");
+		}
+
+		[ConsoleCommand(name: "CIMonsterGuest", docs: "Dev, two players, on the joined one (island 'Monster Meadow' brought by the host): fight (goes to every monster, sees it come and attack, is hit by it or steps back, hits it for 10) / kill (kills every one and finds its body to take from), and 'crag' for the bosses of 'Monster Crag' (CIMonsterLife bosses), and names for only those. Compare CIMonsterState of both after each")]
+		public static void MonsterGuestCommand(string[] args) { StartTest(MonsterGuestRoutine(args ?? new string[0])); }
+
+		static IEnumerator MonsterGuestRoutine(string[] args)
+		{
+			if (Raft_Network.IsHost) { Fail("monster guest: run on the joined player"); yield break; }
+			bool kill = args.Contains("kill"), there = false; monsterWrong.Clear(); yield return EnsureAlive(); yield return MonsterMeadow(args.Contains("crag") ? MonsterCrag : MonsterIsland, x => there = x); if (!there) { Fail("monster guest: the island isn't here"); yield break; }
+			Network_Player me = RAPI.GetLocalPlayer(); Network_Host host = ComponentManager<Network_Host>.Value;
+			var placed = new HashSet<MonsterKind>(monsterEntry.Root.GetComponentsInChildren<CreatureSpawnPoint>(true).Where(p => p.Kind != null && p.Kind.Monster != null).Select(p => p.Kind.Monster)); MonsterCheck(placed.Count > 0, placed.Count + " kinds placed on " + monsterEntry.HostName);
+			foreach (MonsterKind k in MonsterKinds.All.Where(x => placed.Contains(x) && (args.Contains(x.Name) || !MonsterKinds.All.Any(y => args.Contains(y.Name)))))
+			{
+				MonsterBody b = MonsterBody.All.FirstOrDefault(x => x != null && x.Kind == k && !x.Dead);
+				// (Raft sends a joined player only the animals near it: go there first)
+				if (b == null) { yield return MonsterGoSpot(me, k); for (float w = 0f; w < 12f && b == null; w += 0.25f) { yield return new WaitForSeconds(0.25f); b = MonsterBody.All.FirstOrDefault(x => x != null && x.Kind == k && !x.Dead); } }
+				if (b == null) { MonsterCheck(false, k.Name + ": not on this machine"); continue; }
+				MonsterStand(me, b, MonsterNear(b, kill ? 6f : k.Rooted ? 2.4f : k.Wakes > 0f ? k.Wakes * 0.6f : 3f * Mathf.Max(1f, b.Scale), 0f)); for (float w = 0f; w < 10f && b != null && b.Skin == null; w += 0.1f) yield return new WaitForSeconds(0.1f);
+				if (b == null || b.Skin == null) { MonsterCheck(false, k.Name + ": no model here"); continue; }
+				CreatureSpawnPoint spot = monsterEntry.Root.GetComponentsInChildren<CreatureSpawnPoint>(true).FirstOrDefault(p => p.Kind != null && p.Kind.Monster == k); float size = spot != null ? ObjectProps.Size(spot.Props) : 1f; MonsterCheck(Mathf.Abs(b.Scale - size) < 0.02f, k.Name + ": size " + b.Scale.ToString("F2") + " here (wanted " + size.ToString("F2") + ")");
+				Stat_Health h = b.Ai.networkEntity.stat_health;
+				if (!kill)
+				{
+					int acts = 0, last = -1, landed = MonsterFx.Landed; if (k.Shy) LookAt(me, me.transform.position * 2f - b.transform.position); float t = 0f;
+					for (; t < 14f && b != null && !(acts > 0 && MonsterFx.Landed > landed); t += Time.deltaTime) { yield return null; if (b == null) break; if (b.Act >= 0 && b.Act != last) acts++; last = b.Act; if (MonsterFx.Landed == landed) KeepAlive(me); if (k.Shy) LookAt(me, me.transform.position * 2f - b.transform.position); }
+					MonsterCheck(acts > 0, k.Name + ": attacks seen here " + acts + " in " + t.ToString("F1") + " s, hits on this player " + (MonsterFx.Landed - landed) + (b == null ? ", gone" : (b.Frozen ? ", frozen" : "") + ", " + (me.FeetPosition - b.transform.position).magnitude.ToString("F1") + " m away")); MonsterCheck(MonsterFx.Landed > landed, k.Name + ": hits this player who stands still"); KeepAlive(me); if (b == null) continue;
+					float was = h.Value; host.DamageEntity(b.Ai.networkEntity, b.transform, 10f, b.Middle, Vector3.up, EntityType.Player); for (float w = 0f; w < 2f && h.Value >= was; w += 0.1f) yield return new WaitForSeconds(0.1f);
+					MonsterCheck(h.Value < was, k.Name + ": this player's hit took " + (was - h.Value).ToString("F1") + ", now " + h.Value.ToString("F0") + "/" + h.Max.ToString("F0"));
+				}
+				else
+				{
+					host.DamageEntity(b.Ai.networkEntity, b.transform, 5000f, b.Middle, Vector3.up, EntityType.Player); yield return new WaitForSeconds(2.8f); PickupChanneling take = b != null ? b.Ai.pickupItemChanneling : null; Collider box = take != null ? HarmonyLib.Traverse.Create(take).Field("pickupCollider").GetValue<Collider>() : null;
+					MonsterCheck(b != null && b.Dead && box != null && box.enabled && take.YieldHandler.Yield.Count == k.Loot.Length, k.Name + ": killed by this player, its body can be taken from here");
+				}
+				yield return EnsureAlive();
+			}
+			if (monsterWrong.Count == 0) Log("PASS: monster guest " + (kill ? "kill" : "fight")); else Fail("monster guest: " + string.Join("; ", monsterWrong.ToArray()));
+		}
+
+		static IEnumerator MonsterGoSpot(Network_Player me, MonsterKind k)
+		{
+			CreatureSpawnPoint p = monsterEntry.Root.GetComponentsInChildren<CreatureSpawnPoint>(true).FirstOrDefault(x => x.Kind != null && x.Kind.Monster == k); if (p == null) yield break;
+			PlayerMove.To(me, p.transform.position + p.transform.right * 9f + Vector3.up * (k.Water ? 0f : 3f), k.Water ? ControllerType.Water : ControllerType.Ground); KeepAlive(me); yield return new WaitForSeconds(0.5f);
+		}
+	}
+}

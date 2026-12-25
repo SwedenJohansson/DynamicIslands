@@ -417,6 +417,7 @@ namespace DynamicIslands
 			catch (Exception e) { TickError("Harvests", e); }
 			try { PlayerHold.Tick(); PlayerPlaces.Tick(); }
 			catch (Exception e) { TickError("Player hold", e); }
+			try { MonsterNet.Tick(); } catch { }
 			try { CreatureSpawner.Tick(); }
 			catch (Exception e) { TickError("Creatures", e); }
 			try { GapFeatures.Tick(); }
@@ -683,7 +684,7 @@ namespace DynamicIslands
 			await PlaceableCatalog.EnsureBuilt();
 			EditorLoadingBox.Status("Almost ready", 1f);
 			// Creature models seen in a world since the catalog was built replace their markers
-			try { ContentCatalog.UpgradeMarkers(); } catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Creature models: " + e.Message); }
+			try { ContentCatalog.UpgradeMarkers(); ContentCatalog.LoadMonsters(); } catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Creature models: " + e.Message); }
 			// The builder's saved object groups ("My groups")
 			instance.StartCoroutine(GroupLibrary.RegisterAll());
 			currentIslandProps = new Dictionary<string, string>();

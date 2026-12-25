@@ -1,0 +1,56 @@
+# Test island (not library content): the mod's monsters as bosses, on hilly ground.
+# Its tests: CIMonsterBosses (DevTestsMonsters2.cs).
+new
+gen Seed=41 Radius=95 Height=20 Shape=0 Style=0 SeaFloor=0 Shelf=0.45
+gen Trees=0.2 Bushes=0.3 Rocks=0.15 BeachThings=0 Harvest=0 Hostiles=0 Friendly=0 SeaLife=0 Loot=0
+gen Water=0 SeaRocks=0 SeaFinds=0 Sunken=0
+generate
+place Creature_StoneGiant boss1 at 0 0 y=0.1
+place Creature_GiantCrab boss2 at 0 55 y=0.1 yaw=180
+place Creature_TinLion boss3 at 52 17 y=0.1 yaw=250
+place Creature_Frosthorn boss4 at 32 -44 y=0.1 yaw=320
+place Creature_ChessKnight boss5 at -32 -44 y=0.1 yaw=30
+place Creature_StrawMan boss6 at -52 17 y=0.1 yaw=110
+place Creature_MantisShrimp boss7 at 85 88 h=-5
+place Creature_GiantCrab boss8 at -84 -84 ground
+prop boss1 creature.size=1.5
+prop boss1 creature.health=3
+prop boss1 creature.damage=1.3
+prop boss1 boss.phase=0.5
+prop boss1 boss.speed=1.2
+prop boss2 creature.size=1.5
+prop boss2 creature.health=4
+prop boss2 creature.damage=1.3
+prop boss2 boss.phase=0.5
+prop boss2 boss.speed=1.2
+prop boss3 creature.size=1.5
+prop boss3 creature.health=4
+prop boss3 creature.damage=1.3
+prop boss3 boss.phase=0.5
+prop boss3 boss.speed=1.2
+prop boss4 creature.size=1.5
+prop boss4 creature.health=4
+prop boss4 creature.damage=1.3
+prop boss4 boss.phase=0.5
+prop boss4 boss.speed=1.2
+prop boss5 creature.size=1.5
+prop boss5 creature.health=4
+prop boss5 creature.damage=1.3
+prop boss5 boss.phase=0.5
+prop boss5 boss.speed=1.2
+prop boss6 creature.size=1.7
+prop boss6 creature.health=4
+prop boss6 creature.damage=1.3
+prop boss6 boss.phase=0.5
+prop boss6 boss.speed=1.2
+prop boss7 creature.size=1.8
+prop boss7 creature.health=4
+prop boss7 creature.damage=1.3
+prop boss7 boss.phase=0.5
+prop boss7 boss.speed=1.2
+prop boss8 creature.size=1.6
+prop boss8 creature.health=4
+prop boss8 creature.damage=1.25
+prop boss8 boss.phase=0.5
+info title=Monster Crag
+save Monster Crag

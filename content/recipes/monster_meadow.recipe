@@ -1,0 +1,22 @@
+# Test island (not library content): the mod's thirteen monsters, each on its own ground, far enough apart that only one minds the player.
+# Its tests: CIMonsters (DevTestsMonsters.cs).
+new
+gen Seed=77 Radius=85 Height=9 Shape=0 Style=0 SeaFloor=0 Shelf=0.45
+gen Trees=0.12 Bushes=0.3 Rocks=0.08 BeachThings=0 Harvest=0 Hostiles=0 Friendly=0 SeaLife=0 Loot=0
+gen Water=0 SeaRocks=0 SeaFinds=0 Sunken=0
+generate
+place Creature_StoneGiant StoneGiant at 0 0 y=0.1
+place Creature_GiantCrab GiantCrab at 0 50 y=0.1 yaw=180
+place Creature_TinLion TinLion at 32 38 y=0.1 yaw=220
+place Creature_Frosthorn Frosthorn at 49 9 y=0.1 yaw=260
+place Creature_Snapvine Snapvine at 43 -25 y=0.1 yaw=300
+place Creature_CaveCrawler CaveCrawler at 17 -47 y=0.1 yaw=340
+place Creature_DuskMoth DuskMoth at -17 -47 y=0.1 yaw=20
+place Creature_ChessKnight ChessKnight at -43 -25 y=0.1 yaw=60
+place Creature_StrawMan StrawMan at -49 9 y=0.1 yaw=100
+place Creature_ChestMimic ChestMimic at -32 38 y=0.1 yaw=140
+place Creature_GulperEel GulperEel at 38 105 h=-4.5
+place Creature_MantisShrimp MantisShrimp at 72 -86 h=-4.5
+place Creature_StormJelly StormJelly at -110 -19 h=-4.5
+info title=Monster Meadow
+save Monster Meadow

@@ -466,7 +466,7 @@ namespace DynamicIslands.Editor
 			if (kill)
 			{
 				Mine.Kills++;
-				Debug.Log("[CUSTOM ISLANDS] Defeated a " + (ai != null ? ai.behaviourType.ToString() : "monster") + " (" + Mine.Kills + " monster(s) in all)");
+				Debug.Log("[CUSTOM ISLANDS] Defeated a " + (MonsterBody.Of(ai) != null ? MonsterBody.Of(ai).Kind.Label : ai != null ? ai.behaviourType.ToString() : "monster") + " (" + Mine.Kills + " monster(s) in all)");
 				if (gain <= 0) MarkChanged();
 			}
 			if (gain <= 0) return 0;
@@ -562,7 +562,8 @@ namespace DynamicIslands.Editor
 			float hp = ai.networkEntity != null && ai.networkEntity.stat_health != null ? ai.networkEntity.stat_health.Max : 0f;
 			KeyValuePair<float, int> cached;
 			if (xpCache.TryGetValue(ai, out cached) && Mathf.Abs(cached.Key - hp) < 0.01f) return cached.Value;
-			int xp = LevelRules.XpOf(hp, DamageOf(ai.gameObject, ai.behaviourType));
+			MonsterBody own = MonsterBody.Of(ai);
+			int xp = LevelRules.XpOf(hp, own != null ? own.Kind.HardestHit * MonsterFx.Harder(own) : DamageOf(ai.gameObject, ai.behaviourType));
 			if (xpCache.Count > 256) foreach (AI_NetworkBehaviour gone in xpCache.Keys.Where(k => k == null).ToList()) xpCache.Remove(gone);
 			xpCache[ai] = new KeyValuePair<float, int>(hp, xp);
 			return xp;

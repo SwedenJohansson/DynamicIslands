@@ -10,6 +10,10 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **13 new monsters** (players and island makers): the mod's first own ones, with their own models and movements. On land the giant crab, tin lion,
+  frosthorn, snapvine, stone giant, cave crawler, dusk moth, chess knight, straw man and snapping chest; in the water the lantern eel, hammer
+  shrimp and storm jelly. Each has its own attacks, which can be seen coming and avoided, and its own loot; several work as bosses. In the
+  editor under **Animals: hostile** and **Sea creatures** (marked NEW), with all the settings of Raft's animals ([guide 5.1](docs/GUIDE.md#51-creatures)).
 - **19 new extra upgrades** (players): for the hand a deep metal detector (beeps twice as often), a long shovel, a long
   sweep net and sharp shears (reach half again as far), a rapid net launcher, a sturdy fishing rod, a quick hook and a
   hardened spear; for the raft a reinforced small storage and storage box (half as many slots again), a quick grill, an
