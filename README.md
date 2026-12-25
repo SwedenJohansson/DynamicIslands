@@ -997,6 +997,7 @@ The editor scene and the gizmo shaders come from a separate Unity 2021.3.45 proj
 | `Survivors.cs` | Survivors to rescue (RF3): the survivor cage (a copy of Raft's shark cage, made when its scene loads), opening it with its key, the speech bubble, the world's survivor list (`@survivor=` lines, sent with the world rules) and the figures on the raft |
 | `MonsterKinds.cs` | The mod's own 13 monsters: their numbers (health, speed, attacks, loot, sounds) |
 | `MonsterLooks.cs` | Their models: `monsters\<Name>.mon` and pictures from the mod's files, read on another thread; the editor's statue |
+| `MonsterPictures.cs` | Reads and packs those pictures without Unity, so the game doesn't stop for it |
 | `MonsterRig.cs`, `MonsterMovesLand.cs`, `MonsterMovesMore.cs`, `MonsterMovesSea.cs` | Joints, steps and all movements, worked out on each machine from place, attack and time |
 | `MonsterBody.cs` | A monster on every machine: carried unseen by a Raft animal, own model, hit boxes, loot, sounds |
 | `MonsterBrain.cs` | What it does (host only): sleeps, strolls, notices, follows, attacks, gives up; the ground it walks on |

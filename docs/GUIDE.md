@@ -1714,7 +1714,8 @@ damage, speed, size, respawn, zone, colour, boss phase. Every attack shows befor
 | **Storm jelly** (water) | glows brighter and brighter, then sends out a shock all around | swim away in time |
 
 As a **boss** (size ×1.5 or so, more health, a **boss phase**) the giant crab, tin lion, frosthorn, stone giant, chess knight, straw man
-and hammer shrimp fit best; in their boss phase all of them attack faster, and the straw man and the hammer shrimp get an attack more.
+and hammer shrimp fit best; in their boss phase all of them attack faster, and the straw man and the hammer shrimp get an attack more. Health ×3.5 to ×5 is a
+good fight (the stone giant has plenty: at most ×3), damage ×1.25. A bigger one swings slower, so there is still time to get away.
 Walking monsters keep to the land, but a giant crab placed on the sea floor walks there. In a recipe: `place Creature_GiantCrab`,
 `Creature_TinLion`, `Creature_Frosthorn`, `Creature_Snapvine`, `Creature_StoneGiant`, `Creature_CaveCrawler`, `Creature_DuskMoth`,
 `Creature_ChessKnight`, `Creature_StrawMan`, `Creature_ChestMimic`, `Creature_GulperEel`, `Creature_MantisShrimp`, `Creature_StormJelly`;

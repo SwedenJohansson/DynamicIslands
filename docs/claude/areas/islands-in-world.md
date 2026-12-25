@@ -48,6 +48,8 @@ How a saved `.island` file becomes an island in a Raft world, streams in and out
   `CreatureSpawner.IsKind(ai, kind)` or `CreatureKind.Is`, never by `behaviourType`. `CreatureSpawner.Spawn` -> `MonsterGround.Fit` (own NavMesh agent types, two sizes;
   `BuildSeaFloor` for one placed under water) -> `MonsterBody.Put` (hides the carrier, own states 100 `MonsterBrain` and 101 `MonsterDeadState`, loot, health) -> `MonsterNet.Tell`.
   The host's brain sends acts (`MonsterNet.SendAct/SendAim/SendState`); every machine plays them (`MonsterBody.Play`, `MonsterMoves`) and `MonsterFx` decides hits for its own player only.
+  Attack times are clip times: `MonsterBody.ActTime` and the brain multiply by `Slow` (bigger = slower). Pictures: `MonsterPictures` (own JPEG reader and DXT1/BC5 packer on
+  another thread; Unity's `LoadImage` held the game up for 148 ms), the main thread only loads the packed bytes.
   Models: `monsters\<Name>.mon|_c|_n|_m.jpg`, made by `tools/monsters` (`sculpt.sh build <Name>`; `move <Name>` draws and measures the movements). Tests: `CIMonsters`, `CIMonsterTable`.
 - Boss phases (RF5, `BossPhases.cs`): `CreatureSpawner` calls `Check` once a second and after each hit, `Resume` on a respawn while the key is set, `OnDefeat` when the spot is beaten; summons (`CreatureSpawner.Summon`) are not counted for the spot's state.
 - Pickup network index `0x40000000 | (islandId & 0x3FFF) << 16 | n` (`RegisterNetworkIds`). An object this Raft no longer has gets a `PickupGap` (its count from the shipped `raft_pickups.txt`, `StableIds.ShippedPickups`; remeasure with `CIMeasurePickups`), so `n` of the pickups after it doesn't shift (R2b, `CIPickupGap`).
