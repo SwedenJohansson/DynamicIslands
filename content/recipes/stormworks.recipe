@@ -150,9 +150,12 @@ call ar_plants_snowy x=48 z=8 r=14 seed=14431
 # machete from Triangulation Rocks cuts the vines over a hidden chest, and a zipline from the ridge top is the quick way back down
 # (IG2 12-03: the big snowy rocks lying on their sides come from ar_plants_snowy above - this recipe's own, which a plain
 # clear leaves - so 'all', by body, rocks and trees only, from the zipline's foot)
-clear from 16 59 to 12 32 r=2 body all only=(?i)rock|tree
-place ZiplinePath_Landmark ridgezip at 16 59 ground
-zipto ridgezip 12 32
+# (429, 12-25: that rope, 16 59 to 12 32, went through two big rocks: the ride ended against them, 15 m short and 5 m up. Now down the
+#  ridge's west side, clear of them)
+clear from 8 61 to 0.7 44.6 r=2 body all only=(?i)rock|tree
+place ZiplinePath_Landmark ridgezip at 8 61 ground
+zipfrom ridgezip 8 61 ground
+zipto ridgezip 0.7 44.6
 
 # --- Unique layer (10-24): stormworks device - see SL14_progress.md UNIQUE ISLANDS
 call lever x=-51 z=6 yaw=180 al=cellarlever
