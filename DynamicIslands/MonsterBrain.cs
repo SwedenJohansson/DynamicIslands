@@ -313,11 +313,15 @@ namespace DynamicIslands.Editor
 			// (a bush or a post in between just there: closer, it won't strike at what it doesn't see)
 			if (lostSince >= 0f && close > 2f) close = 2f;
 			bool rest = Time.time < nextAttack;
+			// (a test waits to have it strike from just here)
+			if (OnlyAct == 99) { Stop(); stuckSince = Time.time; Face(d, dt); return; }
+			// (a swimmer with nothing ready keeps its distance: from right against a player its blow can't be got away from, and the eel shoots past)
+			bool off = kind.Water && dist < close * (rest ? 1.7f : 0.8f);
 			if (dist > close || kind.Water)
 			{
-				Vector3 g = to; if (kind.Water) { g = to + Vector3.up * 0.9f; if (rest && dist < close * 1.7f) g = At - Flat(d).normalized * 2f + Vector3.Cross(Vector3.up, Flat(d).normalized) * side * 2.5f; }
-				bool way = Go(g, (rest && dist < close * 2f ? Mathf.Lerp(kind.Walk, kind.Run, 0.4f) : kind.Run) * Speed, dt, !(kind.Water && rest && dist < close * 1.7f));
-				if (kind.Water && rest && dist < close * 1.7f) Face(d, dt);
+				Vector3 g = to; if (kind.Water) { g = to + Vector3.up * 0.9f; if (off) g = At - Flat(d).normalized * 2f + Vector3.Cross(Vector3.up, Flat(d).normalized) * side * 2.5f; }
+				bool way = Go(g, (off || rest && dist < close * 2f ? Mathf.Lerp(kind.Walk, kind.Run, 0.4f) : kind.Run) * Speed, dt, !off);
+				if (off) { Face(d, dt); stuckSince = Time.time; way = true; }
 				// it can't come to them (a rock, a ledge): after a while it gives up, unless it can throw
 				bool stuck = Stuck(4.5f); if (!way || stuck) { if (farSince < 0f) farSince = Time.time; if (stuck || Time.time - farSince > 6f) { bool throws = kind.Attacks.Any(a => a.Reach == MonsterReach.Throw) && dist < 18f; farSince = -1f; if (!throws) Lose("can't get to the player"); } } else farSince = -1f;
 			}
