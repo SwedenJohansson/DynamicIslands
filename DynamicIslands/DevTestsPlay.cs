@@ -544,6 +544,8 @@ namespace DynamicIslands
 							if (ZiplineEnds.Ends(c.gameObject, null, Vector3.zero, out zn, out zf) && (zl == null || (new Vector2(zn.x - zAt.x, zn.z - zAt.z)).sqrMagnitude < (new Vector2(zNear.x - zAt.x, zNear.z - zAt.z)).sqrMagnitude))
 							{ zl = c; zNear = zn; zFar = zf; }
 						if (zl == null) { Check(ref ok, false, "zipride: no zipline line on the island"); checks++; break; }
+						// ("show": a line the quest shows later, ridden without the quest)
+						if (t.Contains("show")) for (Transform zs = zl.transform; zs != null && zs != playEntry.Root.transform; zs = zs.parent) zs.gameObject.SetActive(true);
 						ZiplinePlayer zp = me.GetComponentInChildren<ZiplinePlayer>(true);
 						if (zp == null) { Check(ref ok, false, "zipride: the player has no ZiplinePlayer"); checks++; break; }
 						me.Inventory.AddItem(ContentCatalog.ZiplineItem, 1);
@@ -610,7 +612,26 @@ namespace DynamicIslands
 							}
 							if (s > 0.5f && !zOn()) { zOffAt = p; break; }
 						}
+						// (12-25: and how the ride ends. It went on only to FarSkip+2 m from the end, and the test took the player off the
+						// line there: nobody saw that a rope that comes down to a deck's floor may let its rider off under that deck)
+						bool zLetGo = !zOn();
+						for (float s = 0f; s < 6f && !zLetGo; s += 0.1f)
+						{
+							yield return new WaitForSeconds(0.1f);
+							zLetGo = !zOn();
+						}
 						try { zp.DetachFromCurrentZipline(); } catch { }
+						yield return new WaitForSeconds(1.5f);
+						Vector3 zStand = me.transform.position, zFloorFar = zFar + (playEntry.Position - zIslAt), zIsle = playEntry.Position - new Vector3(playOffset.x, 0f, playOffset.y);
+						float zFeet = zStand.y - 0.88f, zRoof = 99f;
+						RaycastHit zUp;
+						if (Physics.Raycast(new Vector3(zStand.x, zFeet + 0.3f, zStand.z), Vector3.up, out zUp, 6f, 1 << IslandSpawner.TerrainLayer, QueryTriggerInteraction.Ignore)) zRoof = zUp.point.y - zFeet;
+						float zEndOff = new Vector2(zStand.x - zFloorFar.x, zStand.z - zFloorFar.z).magnitude;
+						bool zUnderDeck = zRoof < 1.9f || (zRoof < 6f && zEndOff < 4f && zFeet < zFloorFar.y - 0.7f);
+						Func<float, string> zF = v => v.ToString("F2", CultureInfo.InvariantCulture);
+						Check(ref ok, !zUnderDeck, "zipride " + t[1] + " " + t[2] + ": off the line " + (zLetGo ? "by itself" : "only when taken off") + ", standing at " + zF(zStand.x - zIsle.x) + " " + zF(zStand.z - zIsle.z) + ", feet h=" + zF(zFeet - zIsle.y) +
+							" (the end's floor h=" + zF(zFloorFar.y - zIsle.y) + ", " + zF(zEndOff) + " m on" + (zRoof < 6f ? "; " + zF(zRoof) + " m of room under " + zUp.collider.name : "") + ")" + (zUnderDeck ? ": UNDER the end's floor" : ""));
+						checks++;
 						float zLeft = new Vector2(zFar.x - zLast.x, zFar.z - zLast.z).magnitude;
 						Vector3 zIsl = playEntry.Position - new Vector3(playOffset.x, 0f, playOffset.y);
 						Log("  zipride: line " + zLen.ToString("F1", CultureInfo.InvariantCulture) + " m, its rope " + zRope.Count + " points sagging " + zSag.ToString("F2", CultureInfo.InvariantCulture) + " m, the player hangs " + zHang.ToString("F2", CultureInfo.InvariantCulture) + " m under the rope at the most; lowest over the ground " +
