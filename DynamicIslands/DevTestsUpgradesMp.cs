@@ -96,8 +96,8 @@ namespace DynamicIslands
 			foreach (Renderer r in rs) b.Encapsulate(r.bounds);
 			Transform o = other.transform;
 			// (a little towards the body, far enough for the whole tool)
-			Vector3 at = Vector3.Lerp(b.center, o.position + Vector3.up * 0.4f, 0.3f);
-			float far = Mathf.Clamp(b.extents.magnitude * 1.6f + 0.7f, 1.2f, 3f);
+			Vector3 at = Vector3.Lerp(b.center, o.position + Vector3.up * 0.4f, 0.15f);
+			float far = Mathf.Clamp(b.extents.magnitude * 2.2f + 1f, 1.7f, 3.5f);
 			int mask = cam.cullingMask;
 			Vector3 lp = cam.transform.localPosition; Quaternion lr = cam.transform.localRotation;
 			byte[] pic;
@@ -117,7 +117,7 @@ namespace DynamicIslands
 		}
 
 		/// <summary> The other player takes every hand tool in hand (CIUMp tools): each is seen here, with its own 3D parts </summary>
-		static IEnumerator UmWatch(Network_Player player, List<ExtraUpgrades.Upgrade> gear, string who, bool[] res)
+		static IEnumerator UmWatch(Network_Player player, List<ExtraUpgrades.Upgrade> gear, string who, bool[] res, bool pics)
 		{
 			Network_Player other = player.Network.remoteUsers.Values.FirstOrDefault(p => p != null && p != player);
 			if (other == null) { Fail(who + "nobody else to watch"); res[0] = false; yield break; }
@@ -138,7 +138,7 @@ namespace DynamicIslands
 					// (none of a tool seen only later, while the other player chops with it)
 					int nr = gear.IndexOf(u);
 					Log("  saw " + u.Display + " after " + (last - start).ToString("F1") + " s");
-					if (nr > furthest) { furthest = nr; player.StartCoroutine(UmHandPicture(other, model, u.Name)); }
+					if (pics && nr > furthest) { furthest = nr; player.StartCoroutine(UmHandPicture(other, model, u.Name)); }
 				}
 				yield return null;
 			}
@@ -229,9 +229,9 @@ namespace DynamicIslands
 		}
 
 		[ConsoleCommand(name: "CIUMp", docs: "Dev, world 'CI ...' (two players; alone it works too): every extra upgrade by player 2. CIUMp setup (host: option on, nothing researched or learned, an upgrade table) / research (this player puts one of every research item in the table, then learns every upgrade) / state (either: all learned and craftable) / craft (this player crafts each in the crafting menu for exactly its cost) / place (this player places every block as Raft's click does: from the hotbar, player 2 through the host) / use (this player opens a storm sail and puts planks in the big storages) / check (either: each block there once with its look and its better stat, the sail open and pulling, the planks there) / end (host: all put back)")]
-		public static void UmCommand(string[] args) { StartTest(UmRoutine(args != null && args.Length > 0 ? args[0] : "")); }
+		public static void UmCommand(string[] args) { StartTest(UmRoutine(args != null && args.Length > 0 ? args[0] : "", args != null ? args.Skip(1).ToArray() : new string[0])); }
 
-		static IEnumerator UmRoutine(string part)
+		static IEnumerator UmRoutine(string part, string[] more)
 		{
 			Network_Player player = RAPI.GetLocalPlayer();
 			if (player == null || !CustomIslandSpawner.RaftPosition.HasValue || !(SaveAndLoad.CurrentGameFileName ?? "CI ").StartsWith("CI ")) { Fail("upgrades mp: in a test world 'CI ...'"); yield break; }
@@ -456,7 +456,28 @@ namespace DynamicIslands
 				yield return new WaitForSeconds(0.5f);
 				Log("UM floors: " + string.Join(",", StormSeas.Foundations().Select(b => b.ObjectIndex.ToString()).OrderBy(x => x).ToArray()));
 			}
-			else if (part == "watch") { var r = new bool[] { true }; yield return UmWatch(player, all.Where(u => u.Held != null).ToList(), who, r); ok = r[0]; }
+			else if (part == "watch" || part == "hold")
+			{
+				// (CIUMp hold <name,name> <seconds each> by one player, CIUMp watch <name,name> [nopics] by the other; no names: every hand tool)
+				List<ExtraUpgrades.Upgrade> gear = all.Where(u => u.Held != null).ToList();
+				if (more.Length > 0 && more[0].StartsWith("DI_")) gear = more[0].Split(',').Select(n => gear.FirstOrDefault(u => u.Name == n)).ToList();
+				if (gear.Contains(null)) { Fail("upgrades mp " + part + ": no such hand tool in " + more[0]); yield break; }
+				var r = new bool[] { true };
+				if (part == "watch") yield return UmWatch(player, gear, who, r, !more.Contains("nopics"));
+				else
+				{
+					float each; if (!float.TryParse(more.LastOrDefault() ?? "", System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out each)) each = 5f;
+					foreach (ExtraUpgrades.Upgrade u in gear)
+					{
+						KeepAlive(player);
+						bool held = GrHold(player, u.Name);
+						yield return new WaitForSecondsRealtime(each);
+						GameObject model = CuHandModel(player, u.Name);
+						Check(ref r[0], held && model != null && model.activeInHierarchy && player.PlayerItemManager.useItemController.GetCurrentItemInHand() == u.Item, who + u.Display + " in hand for " + each.ToString("F0") + " s");
+					}
+				}
+				ok = r[0];
+			}
 			else if (part == "tools") { var r = new bool[] { true }; yield return UmTools(player, all.Where(u => u.Held != null).ToList(), who, r); ok = r[0]; }
 			else if (part == "end")
 			{
@@ -470,7 +491,7 @@ namespace DynamicIslands
 				yield return new WaitForSeconds(0.5f);
 				Check(ref ok, blocks.All(u => GupBlocks(u).Count == 0), who + "none of them left on the raft");
 			}
-			else { Fail("CIUMp setup|research|state|craft|place|overlap|use|use2|check|check2|toolraft|tools|watch|floors|end"); yield break; }
+			else { Fail("CIUMp setup|research|state|craft|place|overlap|use|use2|check|check2|toolraft|tools|hold|watch|floors|end"); yield break; }
 			if (ok) Log("PASS: upgrades mp " + part + " " + UtRole); else Fail("upgrades mp " + part + " " + UtRole);
 		}
 	}
