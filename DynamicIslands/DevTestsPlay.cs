@@ -248,7 +248,7 @@ namespace DynamicIslands
 			var onlies = new HashSet<RLine>();
 			// ("ifearly " lines: only in mode early, and not part of the work done early - a lift its early ride left below, called back)
 			var notNow = new HashSet<RLine>();
-			earlyOnly.Clear();
+			earlyOnly.Clear(); earlyUsed.Clear();
 			foreach (RLine r in lines)
 			{
 				string tx = r.Text.TrimStart();
@@ -814,6 +814,9 @@ namespace DynamicIslands
 						{
 							what = am.Groups[1].Value.Trim();
 							used = ScObjNear(playEntry, what, PlayPoint(F(am.Groups[2].Value), F(am.Groups[3].Value)));
+							// (mode early: a piece that hides once used - the moon off its hook - was used by the next step's work already)
+							if (used != null) { if (quietCheck) earlyUsed.Add(am.Value); }
+							else if (!quietCheck && playMode == "early" && earlyUsed.Contains(am.Value)) { Log("  (early, used already: '" + what + "')"); break; }
 							Check(ref ok, used != null, "object '" + what + "' with a use, shown, within 3 m of " + am.Groups[2].Value + " " + am.Groups[3].Value);
 						}
 						else
@@ -1694,6 +1697,7 @@ namespace DynamicIslands
 				.OrderBy(x => (x.Position - k.Value).sqrMagnitude).FirstOrDefault();
 		}
 		static readonly HashSet<RLine> earlyOnly = new HashSet<RLine>();
+		static readonly HashSet<string> earlyUsed = new HashSet<string>(StringComparer.OrdinalIgnoreCase); // (mode early: the "use x at ..." its early work did)
 		static int earlyFrom; static readonly List<string> earlySeen = new List<string>(); // (mode early: the messages of the last early work)
 		static void PlayExpect(string[] t, string line, ref bool ok)
 		{
@@ -1722,6 +1726,16 @@ namespace DynamicIslands
 				case "story":
 					Check(ref ok, StoryBook.Count(t[2]) == (int)F(t[3]), "story item " + t[2] + ": " + StoryBook.Count(t[2]) + " (expected " + t[3] + ")");
 					break;
+				case "noprompt":
+				{
+					// (a thing that has done its one job shows no hint any more - Behaviours.UsedUp; after skipped steps it may still be to do)
+					IslandObjectRef spent = ScObjOf(playEntry, Rest(line, 2).Trim());
+					UseInteract hint = spent == null ? null : spent.GetComponentsInChildren<UseInteract>(true).FirstOrDefault(u => u.Ref == spent);
+					bool gone = hint != null && Behaviours.UsedUp(playEntry, spent.Index) && !hint.HintForTest();
+					if (!gone && playMode.StartsWith("skips")) Log("  (skips: '" + Rest(line, 2).Trim() + "' still to be used)");
+					else Check(ref ok, gone, "'" + Rest(line, 2).Trim() + "' has done its job, no hint on it");
+					break;
+				}
 				case "blueprints":
 				{
 					// expect blueprints: every one of Raft's story-island blueprints (raft_blueprints.txt) learned or picked up in this play - or

@@ -418,12 +418,25 @@ namespace DynamicIslands.Editor
 	{
 		public string Hint = "Use";
 		public IslandObjectRef Ref;
-		float cooldown;
+		float cooldown, lookAgain;
+		bool usedUp;
+
+		/// <summary>Tests: looked at now, does it show its hint?</summary>
+		internal bool HintForTest() { lookAgain = 0f; ((IRaycastable)this).OnIsRayed(); return !usedUp; }
 
 		void IRaycastable.OnIsRayed()
 		{
 			if (NoteReader.IsOpen || DialoguePanel.IsOpen || Terminal.IsOpen) return;
 			DisplayTextManager hints = CustomNote.Hints;
+			// (its one job done: no hint any more - Behaviours.UsedUp)
+			if (Time.time >= lookAgain)
+			{
+				lookAgain = Time.time + 0.3f;
+				bool was = usedUp;
+				usedUp = Ref != null && !CodeLock.HasCode(Ref.Props) && !Terminal.Has(Ref.Props) && Behaviours.UsedUp(ContentState.EntryOf(transform), Ref.Index);
+				if (usedUp && !was && hints != null) hints.HideDisplayTexts();
+			}
+			if (usedUp) return;
 			if (hints != null) hints.ShowText(Hint, CustomNote.InteractKey, 0, 0, true);
 			if (CustomNote.InteractPressed() && Time.time > cooldown)
 			{
@@ -804,6 +817,19 @@ namespace DynamicIslands.Editor
 			bool ok = checks.Count == 0 || Passes(e, index, checks, AnyOf(e, index, ev), false);
 			LastFailedCheck = failedBefore;
 			return ok;
+		}
+
+		/// <summary>An object that has done its one job: its use waits for a signal not to be there that the use itself has sent, and
+		/// pressed again it would only say its "otherwise" message - written for the player who comes too early ("An empty hook",
+		/// with the moon on it: The Final Square, 12-25). No hint on it then (UseInteract).</summary>
+		public static bool UsedUp(IslandWorldState.Entry e, int index)
+		{
+			if (e == null || index < 0) return false;
+			List<ObjCheck> checks = ChecksOf(e, index, "use");
+			if (checks.Count == 0 || AnyOf(e, index, "use")) return false;
+			List<ObjAction> does = ActionsOf(e, index, "use");
+			if (!checks.Any(c => c.Kind == "signal" && c.Not && does.Any(a => a.Verb == "signal" && string.Equals(a.Arg, c.Target, StringComparison.OrdinalIgnoreCase)) && HasSignal(e, c.Target))) return false;
+			return ActionsOf(e, index, "use!").All(a => a.Verb == "message" || a.Verb == "sound" || a.Verb == "character");
 		}
 
 		/// <summary>

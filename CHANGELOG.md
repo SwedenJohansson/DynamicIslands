@@ -53,6 +53,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   you already have too, nothing to download again.
 - **Fixed: A Screecher's damage setting did nothing**: its damage is in the stone it drops. The three islands with a
   stronger Screecher (Heart of Fire, General Post Office, Radio Tower Remade) have one now, in multiplayer too.
+- **Fixed: A thing that has done its job no longer asks for it again** (players and builders): some 95 levers, pumps, hooks
+  and valves, on older islands too, still showed their hint after they had worked, and pressed again said what they say to
+  someone who comes too early ("An empty hook", with the moon hanging on it). The hint is gone once the job is done.
 - **Fixed: Small boulders glued to steep cliffs** (players): on some 40 islands, most of them on Star Fort, Shelter Atoll
   and Old Mine Islet, small scattered boulders hung half out in the air from a steep cliff. They are gone now; the island files are not changed.
 - **Fixed: Ladders in The Long Game that could not be climbed** (players): Raft's ladders are climbed from one side

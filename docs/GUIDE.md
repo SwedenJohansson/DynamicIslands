@@ -2113,7 +2113,8 @@ Select any object → **Behaviour & events...**. No code needed:
   **Otherwise** any action, not only a message; the editor shows only the message and keeps the other actions as they are.)
   An island's **arrive** event whose check failed (the player came without the key) can run again when the player
   leaves (about 60 m past the shore) and comes back with it, as long as its **Otherwise** only says a message or plays
-  a sound.
+  a sound. An object that works once (used, it sends a signal its own **Only if** asks **not** to be there) shows no hint any
+  more when it has worked, so its **Otherwise** only needs to fit the player who comes too early.
 - **Wears, holds, suits and blasts** (2026-10-24): the checks **wears item** (a headlight, flippers, an oxygen tank)
   and **holds item** (in the player's hand: **binoculars** for a lookout - Raft's telescope counts too -, `Hook*` or
   `Axe*` for an opening only a hook or an axe gets through) look at the player who does it, so they are left out
