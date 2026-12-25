@@ -551,10 +551,11 @@ namespace DynamicIslands
 						me.Inventory.AddItem(ContentCatalog.ZiplineItem, 1);
 						Vector3 zFloor = ZiplineEnds.NearFloor(zl.gameObject) ?? zNear;
 						// ("up": the other way, from the far end, with the electric tool worn and its walk key held)
-						bool zUp2 = t.Contains("up");
+						// ("stay": hooked on at the far, low end with the plain tool, which can't go up: back on the ground there, not under it)
+						bool zStay = t.Contains("stay"), zUp2 = t.Contains("up") || zStay;
 						if (zUp2)
 						{
-							Check(ref ok, ZipElectric(me, true), "zipride: the electric tool worn");
+							if (!zStay) Check(ref ok, ZipElectric(me, true), "zipride: the electric tool worn");
 							Vector3 zs2 = zNear; zNear = zFar; zFar = zs2;
 							zFloor = zNear;
 						}
@@ -565,10 +566,6 @@ namespace DynamicIslands
 							Vector3 zTo = zFar - me.transform.position; zTo.y = 0f;
 							me.transform.rotation = Quaternion.LookRotation(zTo);
 							yield return null;
-							// (hooked on 3 m along the rope, as from the deck's edge: the rider hangs 1.2 m under the rope, and at its very end that is in the deck)
-							List<Vector3> zr2 = ZiplineEnds.Rope(zl);
-							Vector3 zs3 = zr2.Where(q => new Vector2(q.x - zNear.x, q.z - zNear.z).magnitude >= 3f).OrderBy(q => new Vector2(q.x - zNear.x, q.z - zNear.z).magnitude).FirstOrDefault();
-							if (zs3 != Vector3.zero) me.transform.position = zs3 + Vector3.up * 0.3f;
 						}
 						Vector3 z0 = me.transform.position;
 						Func<Vector3, float> zGround = p => { RaycastHit h; return Physics.Raycast(new Vector3(p.x, p.y + 40f, p.z), Vector3.down, out h, 120f, 1 << IslandSpawner.TerrainLayer) ? h.point.y : float.MinValue; };
@@ -577,7 +574,8 @@ namespace DynamicIslands
 						Func<Vector3, float> zUnder = p => { float top = zGround(p); RaycastHit h; return top > p.y && Physics.Raycast(p, Vector3.down, out h, 80f, 1 << IslandSpawner.TerrainLayer) ? h.point.y : top; };
 						try { zp.DetachFromCurrentZipline(); } catch { }
 						zp.AttachToZipline(zl, 0);
-						ZiplineLanding.TestWalk = zUp2 ? 1f : 0f;
+						ZiplineLanding.TestWalk = zUp2 && !zStay ? 1f : 0f;
+						if (zUp2) Log("  zipride: hooked on at " + new Vector2(me.transform.position.x - zNear.x, me.transform.position.z - zNear.z).magnitude.ToString("F1", CultureInfo.InvariantCulture) + " m from that end");
 						float zLen = new Vector2(zFar.x - zNear.x, zFar.z - zNear.z).magnitude, zLow = 999f, zHang = -999f, zSag = 0f;
 						Vector3 zLowAt = z0, zLast = z0, zOffAt = Vector3.zero;
 						// (the rope as Raft made it: the rider hangs under it, and it sags under the straight line between the ends)
@@ -605,7 +603,7 @@ namespace DynamicIslands
 							if (fi != null) try { zParams += " " + fn + "=" + Convert.ToString(fi.GetValue(fi.IsStatic ? null : zp), CultureInfo.InvariantCulture); } catch { }
 						}
 						Vector3 zIslAt = playEntry.Position;
-						for (float s = 0f; s < zSecs; s += 0.25f)
+						for (float s = 0f; s < (zStay ? 3f : zSecs); s += 0.25f)
 						{
 							yield return new WaitForSeconds(0.25f);
 							// (a world shift in the middle of the ride, 12-16 Opening Move: Raft moves everything a kilometre, so the points taken before it go along)
@@ -634,7 +632,7 @@ namespace DynamicIslands
 						// (12-25: and how the ride ends. It went on only to FarSkip+2 m from the end, and the test took the player off the
 						// line there: nobody saw that a rope that comes down to a deck's floor may let its rider off under that deck)
 						bool zLetGo = !zOn();
-						for (float s = 0f; s < 10f && !zLetGo; s += 0.1f)
+						for (float s = 0f; s < (zStay ? 3f : 10f) && !zLetGo; s += 0.1f)
 						{
 							yield return new WaitForSeconds(0.1f);
 							zLetGo = !zOn();
@@ -652,6 +650,13 @@ namespace DynamicIslands
 						bool zUnderDeck = zRoof < 1.9f || (zRoof < 6f && zEndOff < 4f && zFeet < zFloorFar.y - 0.7f);
 						Func<float, string> zF = v => v.ToString("F2", CultureInfo.InvariantCulture);
 						float zFell = zOffY - (zStand.y - playEntry.Position.y);
+						if (zStay)
+						{
+							float zFrom = new Vector2(zStand.x - zNear.x, zStand.z - zNear.z).magnitude;
+							Check(ref ok, !zUnderDeck && zFrom < 14f && zFell < 3f && zFeet > zUnder(zStand + Vector3.up) - 0.5f, "zipride " + t[1] + " " + t[2] + ": hooked on at the low end with the plain tool, then " + (zLetGo ? "off by itself (" + ZiplineLanding.LastWay + ")" : "taken off") + ": feet h=" + zF(zFeet - zIsle.y) + ", the ground h=" + zF(zUnder(zStand + Vector3.up) - zIsle.y) + ", " + zF(zFrom) + " m from the end");
+							checks++;
+							break;
+						}
 						bool zBad = zUnderDeck || !zLetGo || zFell > 3f || zEndOff > 10f || zFeet < zFloorFar.y - 3f;
 						Check(ref ok, !zBad, "zipride " + t[1] + " " + t[2] + ": off the line " + (zLetGo ? "by itself (" + (ZiplineLanding.LastWay == "" ? "Raft" : ZiplineLanding.LastWay) + ")" : "only when taken off") + (zFell > 1f ? ", " + zF(zFell) + " m down" : "") + ", standing at " + zF(zStand.x - zIsle.x) + " " + zF(zStand.z - zIsle.z) + ", feet h=" + zF(zFeet - zIsle.y) +
 							" (the end's floor h=" + zF(zFloorFar.y - zIsle.y) + ", " + zF(zEndOff) + " m on" + (zRoof < 6f ? "; " + zF(zRoof) + " m of room under " + zUp.collider.name : "") + ")" + (zUnderDeck ? ": UNDER the end's floor" : ""));

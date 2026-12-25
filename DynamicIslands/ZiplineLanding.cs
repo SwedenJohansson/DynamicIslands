@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
@@ -18,11 +19,14 @@ namespace DynamicIslands.Editor
 	///   end      within EndNear m of the end, or stopped or turned by something within StopNear m of it: up onto the floor by the rope's
 	///            end, in a short swing (Swing seconds);
 	///   neither  Raft's own ride, as before (jump lets go anywhere).
+	/// And how it begins: Raft hooks the player on at the rope's nearest point, whatever is there. By the lower end, or on a deck, that is with the
+	/// body in the ground: he hung in it, and jumping off left him under the island (The Green Room, 12-25, with the electric tool). So he is hooked
+	/// on at the nearest point where he fits (HookFar m at most), and whoever lets go with a floor between rope and feet is put on that floor.
 	/// Raft's own islands and the lines players build are left alone. Each player's own game does it for that player.
 	/// </summary>
 	public static class ZiplineLanding
 	{
-		public const float Away = 5f, TouchNear = 9f, EndNear = 1.2f, StopNear = 6f, FeetUnder = 0.88f, FloorOff = 3f, Swing = 0.35f, Creep = 3f;
+		public const float Away = 5f, TouchNear = 9f, EndNear = 1.2f, StopNear = 6f, FeetUnder = 0.88f, FloorOff = 3f, Swing = 0.35f, Creep = 3f, HookFar = 12f, Hang = 1.19f;
 
 		static readonly FieldInfo pointA = AccessTools.Field(typeof(MeshPath_Zipline_Landmark), "pointA"), pointB = AccessTools.Field(typeof(MeshPath_Zipline_Landmark), "pointB");
 		static MeshPath_Zipline riding;
@@ -33,6 +37,7 @@ namespace DynamicIslands.Editor
 		static Transform swingEnd;
 		static Vector3 swingFrom, swingTo;
 		static float swing;
+		static bool fits;
 
 		/// <summary>How the last ride ended ("feet", "end", or "" for Raft's own way) - tests.</summary>
 		public static string LastWay = "";
@@ -71,11 +76,12 @@ namespace DynamicIslands.Editor
 				if (Mathf.Abs(d - last[e]) > 0.001f) coming[e] = d < last[e];
 				last[e] = d;
 				if (d > Away && d > start[e] + 1.5f) left[e] = true;
-				if (!left[e]) continue;
-				if (!motor && coming[e] && end.position.y < other.position.y && d < 0.7f * Flat(end.position, other.position) && Mathf.Abs(speed) < Creep && speed != 0f) speed = Creep * Mathf.Sign(speed);
+				bool lower = end.position.y < other.position.y;
+				if (!left[e] && !(fits && lower)) continue;
+				if (!motor && coming[e] && lower && d < 0.7f * Flat(end.position, other.position) && Mathf.Abs(speed) < Creep && speed != 0f) speed = Creep * Mathf.Sign(speed);
 				Vector3 floor;
 				if (d < TouchNear && coming[e] && Mathf.Abs(at.y - end.position.y) < FloorOff + 1f && Touches(p, line, at, end.position.y, out floor)) { Off(zp, p, end, floor, "feet"); return; }
-				if ((d < EndNear || (turned && d < StopNear)) && ByEnd(p, line, end.position, at, out floor)) { Off(zp, p, end, floor, "end"); return; }
+				if (left[e] && (d < EndNear || (turned && d < StopNear)) && ByEnd(p, line, end.position, at, out floor)) { Off(zp, p, end, floor, "end"); return; }
 			}
 		}
 
@@ -180,6 +186,52 @@ namespace DynamicIslands.Editor
 			swingEnd = null;
 		}
 
+		/// <summary>The local player takes hold of a line: at the nearest point of the rope where there is room to hang.</summary>
+		internal static void HookOn(ZiplinePlayer zp, MeshPath_Zipline path, Network_Player p)
+		{
+			NewRide();
+			fits = false;
+			var line = path as MeshPath_Zipline_Landmark;
+			if (line == null || p == null || zp.IsAttachedToZipline || line.GetComponentInParent<IslandInfoTag>() == null) return;
+			List<Vector3> rope = ZiplineEnds.Rope(line);
+			if (rope.Count < 3) return;
+			Vector3 at = p.transform.position;
+			int n = 0;
+			for (int i = 1; i < rope.Count; i++) if ((rope[i] - at).sqrMagnitude < (rope[n] - at).sqrMagnitude) n = i;
+			for (int k = 0; k < rope.Count; k++)
+				for (int way = 1; way >= (k == 0 ? 1 : -1); way -= 2)
+				{
+					int i = n + k * way;
+					if (i < 0 || i >= rope.Count || (rope[i] - rope[n]).magnitude > HookFar || !Hangs(p, line, rope[i])) continue;
+					fits = true;
+					if (k > 0) p.transform.position = rope[i];
+					return;
+				}
+		}
+
+		/// <summary>Room for a rider under this point of the rope: no floor between it and the feet, nothing solid at the body.</summary>
+		static bool Hangs(Network_Player p, MeshPath_Zipline line, Vector3 rope)
+		{
+			int mask = ~(1 << LayerMask.NameToLayer("LocalPlayer"));
+			int n = Physics.RaycastNonAlloc(rope + Vector3.up * 0.4f, Vector3.down, hits, 0.4f + Hang + FeetUnder, mask, QueryTriggerInteraction.Ignore);
+			for (int i = 0; i < n; i++) if (hits[i].collider != null && !NotSolid(hits[i].collider, p, line)) return false;
+			Vector3 at = rope + Vector3.down * Hang;
+			n = Physics.OverlapCapsuleNonAlloc(at + Vector3.down * 0.55f, at + Vector3.up * 0.55f, 0.28f, near, mask, QueryTriggerInteraction.Ignore);
+			for (int i = 0; i < n; i++) if (near[i] != null && !NotSolid(near[i], p, line)) return false;
+			return true;
+		}
+
+		/// <summary>The line the local player rides, for LetGo.</summary>
+		internal static MeshPath_Zipline_Landmark Riding(Network_Player p) { return riding != null && p != null && p.IsLocalPlayer ? riding as MeshPath_Zipline_Landmark : null; }
+
+		/// <summary>The rider let go (jump, or Raft's own way): with a floor between the rope and the feet, onto that floor.</summary>
+		internal static void LetGo(MeshPath_Zipline_Landmark line, Network_Player p, Vector3 at)
+		{
+			Vector3 floor;
+			if (line == null || line.GetComponentInParent<IslandInfoTag>() == null || !Touches(p, line, at, at.y, out floor) || floor.y < at.y - FeetUnder + 0.05f) return;
+			PlayerMove.To(p, floor + Vector3.up * (FeetUnder + 0.08f));
+		}
+
 		/// <summary>Raft's own thud of a landing.</summary>
 		static void Impact(ZiplinePlayer zp)
 		{
@@ -229,6 +281,26 @@ namespace DynamicIslands.Editor
 	[HarmonyPatch(typeof(ZiplinePlayer), "AttachToZipline")]
 	static class ZiplineNewRidePatch
 	{
-		static void Prefix(Network_Player ___player) { if (___player == null || ___player.IsLocalPlayer) ZiplineLanding.NewRide(); }
+		static void Prefix(ZiplinePlayer __instance, MeshPath_Zipline ziplinePath, Network_Player ___player)
+		{
+			if (___player != null && !___player.IsLocalPlayer) return;
+			try { ZiplineLanding.HookOn(__instance, ziplinePath, ___player); }
+			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] The start of a zipline: " + e.Message); }
+		}
+	}
+
+	[HarmonyPatch(typeof(ZiplinePlayer), "DetachFromCurrentZipline")]
+	static class ZiplineLetGoPatch
+	{
+		static void Prefix(Network_Player ___player, out KeyValuePair<MeshPath_Zipline_Landmark, Vector3> __state)
+		{
+			__state = new KeyValuePair<MeshPath_Zipline_Landmark, Vector3>(ZiplineLanding.Riding(___player), ___player != null ? ___player.transform.position : Vector3.zero);
+		}
+
+		static void Postfix(Network_Player ___player, KeyValuePair<MeshPath_Zipline_Landmark, Vector3> __state)
+		{
+			try { if (__state.Key != null) ZiplineLanding.LetGo(__state.Key, ___player, __state.Value); }
+			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Off a zipline: " + e.Message); }
+		}
 	}
 }
