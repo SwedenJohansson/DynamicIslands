@@ -658,7 +658,7 @@ namespace DynamicIslands
 							checks++;
 							break;
 						}
-						bool zBad = zUnderDeck || !zLetGo || zFell > 3f || zEndOff > 10f || zFeet < zFloorFar.y - 3f;
+						bool zBad = zUnderDeck || !zLetGo || zFell > 3f || zEndOff > 10f || zFeet < zFloorFar.y - Mathf.Min(3f, 1f + 0.45f * zEndOff);
 						Check(ref ok, !zBad, "zipride " + t[1] + " " + t[2] + ": off the line " + (zLetGo ? "by itself (" + (ZiplineLanding.LastWay == "" ? "Raft" : ZiplineLanding.LastWay) + ")" : "only when taken off") + (zFell > 1f ? ", " + zF(zFell) + " m down" : "") + ", standing at " + zF(zStand.x - zIsle.x) + " " + zF(zStand.z - zIsle.z) + ", feet h=" + zF(zFeet - zIsle.y) +
 							" (the end's floor h=" + zF(zFloorFar.y - zIsle.y) + ", " + zF(zEndOff) + " m on" + (zRoof < 6f ? "; " + zF(zRoof) + " m of room under " + zUp.collider.name : "") + ")" + (zUnderDeck ? ": UNDER the end's floor" : ""));
 						checks++;
