@@ -35,7 +35,7 @@ namespace DynamicIslands.Editor
 		public Transform Holder { get; private set; }
 		public int HitBoxes { get { return boxes.Count; } }
 		/// <summary>The monster's middle, for effects and for aiming at it.</summary>
-		public Vector3 Middle { get { return transform.position + Vector3.up * Kind.Height * 0.5f * Scale; } }
+		public Vector3 Middle { get { return transform.position + Vector3.up * Kind.Middle * Scale; } }
 
 		Transform[] bones; Transform model; MonsterLooks.Look look; float hurtAt = -99f, deadAt = -1f, yaw, nextIdle, nextStep, glow = -1f, wait, decayAt = -1f; int hitsDone, hitLayer; string hitTag = "Untagged"; bool hitTrigger, settled, heldHealth;
 		readonly List<Collider> boxes = new List<Collider>(); BoxCollider take; MaterialPropertyBlock block; int healthTries;

@@ -93,10 +93,12 @@ namespace DynamicIslands.Editor
 		public static void During(MonsterBody b, int act, float t)
 		{
 			MonsterAttack a = act >= 0 && act < b.Kind.Attacks.Length ? b.Kind.Attacks[act] : null;
-			if (a == null || a.Reach != MonsterReach.Dash || t < a.GoFrom || t > a.GoTo + 0.06f) return;
+			if (a == null || a.Reach != MonsterReach.Dash) return;
+			if (t < a.GoFrom) { b.DashAt = b.Middle + b.Holder.forward * a.Ahead * b.Scale; return; }
+			bool last = t > a.GoTo + 0.06f; if (last && b.DashAt == null) return;
 			if (b.Kind.Name == "TinLion" && UnityEngine.Random.value < 0.4f) Dust(b.OnGround(b.transform.position - b.Holder.forward * 0.6f * b.Scale), 0.5f * b.Scale, 3, Sand);
 			// (the whole way since the last frame counts: on a slow machine it is metres further at once)
-			float s = b.Scale; Vector3 head = b.Middle + b.Holder.forward * a.Ahead * s, was = b.DashAt ?? head; b.DashAt = head; if (b.Struck) return;
+			float s = b.Scale; Vector3 head = b.Middle + b.Holder.forward * a.Ahead * s, was = b.DashAt ?? head; b.DashAt = last ? (Vector3?)null : head; if (b.Struck) return;
 			Network_Player me = Me; if (!CanBeHit(me, b.Kind.Water)) return;
 			Vector3 chest = me.FeetPosition + Vector3.up * 0.9f, way = head - was; float along = way.sqrMagnitude > 0.0001f ? Mathf.Clamp01(Vector3.Dot(chest - was, way) / way.sqrMagnitude) : 1f; Vector3 d = chest - (was + way * along);
 			if (!b.Kind.Water) { if (Mathf.Abs(d.y) > b.Kind.Height * 0.5f * s + 0.9f) return; d.y = 0f; }

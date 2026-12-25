@@ -42,6 +42,9 @@ namespace DynamicIslands.Editor
 		/// <summary>Doesn't move while a player looks at it.</summary>
 		public bool Shy;
 		public float Length, Height, Radius;
+		/// <summary>The model over and under its own point: those in the water are built round it, the others stand on it (Mid: where to aim, 0: half its height).</summary>
+		public float Mid, High, Low;
+		public float Middle { get { return Water ? 0f : Mid > 0f ? Mid : Height * 0.5f; } }
 		public float Health, Walk, Run, Turn = 200f;
 		/// <summary>How far it sees a player, and how far from its home it follows one.</summary>
 		public float Sight = 14f, Leash = 30f;
@@ -139,7 +142,7 @@ namespace DynamicIslands.Editor
 			new MonsterKind
 			{
 				Name = "DuskMoth", Label = "Dusk moth", Hint = "flutters over the ground: shakes off a cloud of dust that stings as long as you stand in it, and swoops",
-				Length = 1.4f, Height = 2.4f, Radius = 0.5f, Health = 40f, Walk = 1.8f, Run = 4.6f, Turn = 200f, Sight = 14f, Leash = 28f,
+				Length = 1.4f, Height = 2.4f, Mid = 1.7f, Radius = 0.5f, Health = 40f, Walk = 1.8f, Run = 4.6f, Turn = 200f, Sight = 14f, Leash = 28f,
 				Attacks = new[]
 				{
 					new MonsterAttack { Act = 0, Reach = MonsterReach.Cloud, From = 0f, To = 5.5f, Ahead = 1.6f, Radius = 2.1f, Damage = 4f, Pause = 7f, Weight = 1.2f },
@@ -187,7 +190,7 @@ namespace DynamicIslands.Editor
 			new MonsterKind
 			{
 				Name = "GulperEel", Label = "Lantern eel", Water = true, Hint = "a deep-sea eel with lights along its sides: when they go out, it strikes",
-				Length = 4.0f, Height = 0.8f, Radius = 0.6f, Health = 80f, Walk = 1.6f, Run = 4.0f, Turn = 130f, Sight = 16f, Leash = 26f,
+				Length = 4.0f, Height = 0.8f, High = 0.32f, Low = 0.57f, Radius = 0.6f, Health = 80f, Walk = 1.6f, Run = 4.0f, Turn = 130f, Sight = 16f, Leash = 26f,
 				Attacks = new[]
 				{
 					new MonsterAttack { Act = 0, Reach = MonsterReach.Dash, From = 2.5f, To = 8f, Ahead = 0.4f, Radius = 0.95f, Damage = 25f, Pause = 4.5f, Weight = 2f, Locks = 0.35f, GoFrom = 1.12f, GoTo = 1.75f, GoSpeed = 10f, Push = 4f },
@@ -199,7 +202,7 @@ namespace DynamicIslands.Editor
 			new MonsterKind
 			{
 				Name = "MantisShrimp", Label = "Hammer shrimp", Water = true, Hint = "cocks its two hammers and punches: keep to its sides",
-				Length = 2.2f, Height = 0.8f, Radius = 0.6f, Health = 70f, Walk = 1.4f, Run = 3.4f, Turn = 150f, Sight = 12f, Leash = 22f,
+				Length = 2.2f, Height = 0.8f, High = 0.43f, Low = 0.42f, Radius = 0.6f, Health = 70f, Walk = 1.4f, Run = 3.4f, Turn = 150f, Sight = 12f, Leash = 22f,
 				Attacks = new[]
 				{
 					new MonsterAttack { Act = 0, Reach = MonsterReach.Spot, From = 0f, To = 2.5f, Ahead = 1.6f, Radius = 0.95f, Damage = 25f, Pause = 2.8f, Weight = 2f, Locks = 0.5f, Push = 9f },
@@ -211,7 +214,7 @@ namespace DynamicIslands.Editor
 			new MonsterKind
 			{
 				Name = "StormJelly", Label = "Storm jelly", Water = true, Hint = "drifts and glows brighter and brighter, then sends out a shock all around - swim away in time",
-				Length = 1.6f, Height = 2.4f, Radius = 0.8f, Health = 45f, Walk = 0.7f, Run = 1.5f, Turn = 60f, Sight = 10f, Leash = 18f,
+				Length = 1.6f, Height = 2.4f, High = 0.56f, Low = 1.84f, Radius = 0.8f, Health = 45f, Walk = 0.7f, Run = 1.5f, Turn = 60f, Sight = 10f, Leash = 18f,
 				Attacks = new[]
 				{
 					new MonsterAttack { Act = 0, Reach = MonsterReach.Ball, From = 0f, To = 3.2f, Radius = 3.6f, Damage = 20f, Pause = 5f, Weight = 2f },

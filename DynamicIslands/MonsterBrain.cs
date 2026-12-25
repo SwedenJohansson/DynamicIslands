@@ -232,9 +232,9 @@ namespace DynamicIslands.Editor
 		bool Swim(Vector3 to, float speed, float dt, bool face)
 		{
 			if (solid == 0) solid = (int)LayerMasks.MASK_GroundMask_NonRaft | (int)LayerMasks.MASK_Obstruction | (1 << IslandSpawner.TerrainLayer);
-			float r = Mathf.Max(0.35f, kind.Radius * Reach * 0.8f), half = kind.Height * Reach * 0.5f; Vector3 at = At, want = to - at;
-			float top = -half * 2f - 0.35f; want = want.normalized * speed * Mathf.Clamp01(want.magnitude / 1.2f);
-			Vector3 mid = at + Vector3.up * half; int n = want.sqrMagnitude < 0.01f ? 0 : Physics.SphereCastNonAlloc(mid - want.normalized * 0.3f, r * 0.8f, want.normalized, ahead, 2.2f * r + 0.9f, solid, QueryTriggerInteraction.Ignore);
+			float r = Mathf.Max(0.35f, kind.Radius * Reach * 0.8f), low = kind.Low * Reach + 0.12f; Vector3 at = At, want = to - at;
+			float top = -kind.High * Reach - 0.35f; want = want.normalized * speed * Mathf.Clamp01(want.magnitude / 1.2f);
+			Vector3 mid = at; int n = want.sqrMagnitude < 0.01f ? 0 : Physics.SphereCastNonAlloc(mid - want.normalized * 0.3f, r * 0.8f, want.normalized, ahead, 2.2f * r + 0.9f, solid, QueryTriggerInteraction.Ignore);
 			bool way = true;
 			for (int i = 0; i < n; i++)
 			{
@@ -245,7 +245,7 @@ namespace DynamicIslands.Editor
 				want = Vector3.Lerp(want, along + normal * speed * close * 0.7f, 0.35f + 0.65f * close); break;
 			}
 			velocity = Vector3.Lerp(velocity, want, 1f - Mathf.Exp(-dt * 2.6f)); Vector3 next = at + velocity * dt;
-			RaycastHit floor; if (Physics.Raycast(new Vector3(next.x, mid.y + 0.5f, next.z), Vector3.down, out floor, half + 1.6f, solid, QueryTriggerInteraction.Ignore) && next.y < floor.point.y + 0.35f) next.y = Mathf.MoveTowards(next.y, floor.point.y + 0.35f, dt * 2f);
+			RaycastHit floor; if (Physics.Raycast(new Vector3(next.x, mid.y + 0.5f, next.z), Vector3.down, out floor, low + 1.6f, solid, QueryTriggerInteraction.Ignore) && next.y < floor.point.y + low) next.y = Mathf.MoveTowards(next.y, floor.point.y + low, dt * 2f);
 			if (next.y > top) next.y = Mathf.MoveTowards(next.y, top, dt * 3f);
 			body.transform.position = next; if (face) Face(velocity, dt);
 			return way;
@@ -299,7 +299,7 @@ namespace DynamicIslands.Editor
 			bool rest = Time.time < nextAttack;
 			if (dist > close || kind.Water)
 			{
-				Vector3 g = to; if (kind.Water) { g = to + Vector3.up * (0.9f - kind.Height * Reach * 0.5f); if (rest && dist < close * 1.7f) g = At - Flat(d).normalized * 2f + Vector3.Cross(Vector3.up, Flat(d).normalized) * side * 2.5f; }
+				Vector3 g = to; if (kind.Water) { g = to + Vector3.up * 0.9f; if (rest && dist < close * 1.7f) g = At - Flat(d).normalized * 2f + Vector3.Cross(Vector3.up, Flat(d).normalized) * side * 2.5f; }
 				bool way = Go(g, (rest && dist < close * 2f ? Mathf.Lerp(kind.Walk, kind.Run, 0.4f) : kind.Run) * Speed, dt, !(kind.Water && rest && dist < close * 1.7f));
 				if (kind.Water && rest && dist < close * 1.7f) Face(d, dt);
 				// it can't come to them (a rock, a ledge): after a while it gives up, unless it can throw
@@ -367,7 +367,9 @@ namespace DynamicIslands.Editor
 				else if (act.Reach == MonsterReach.Dash && kind.Water && Target != null) dash = (to + Vector3.up * 0.9f - body.Middle).normalized;
 				if (act.Reach == MonsterReach.Landing || act.Reach == MonsterReach.Throw || act.Reach == MonsterReach.Line) MonsterNet.SendAim(body, act.Reach == MonsterReach.Line ? At + dash * act.Ahead * Reach : landing);
 			}
-			if (aimed && act.GoTo > act.GoFrom && t >= act.GoFrom && t <= act.GoTo + dt)
+			// (by the clock, not by frames: a slow machine's charge goes as far as a quick one's)
+			float ago = t - Time.deltaTime * body.Slow;
+			if (aimed && act.GoTo > act.GoFrom && t >= act.GoFrom && ago <= act.GoTo)
 			{
 				if (act.Reach == MonsterReach.Landing)
 				{
@@ -377,8 +379,8 @@ namespace DynamicIslands.Editor
 				else
 				{
 					// (starts and ends softly; a wall or the end of its ground stops it)
-					float q = Mathf.InverseLerp(act.GoFrom, act.GoTo, t), v = act.GoSpeed * Mathf.Lerp(1f, Reach, 0.5f) * Mathf.Clamp01(Mathf.Min(q * 6f, (1f - q) * 4f)); Vector3 step = dash * v * dt;
-					if (kind.Water) { velocity = dash * v; Swim(At + dash * 4f, v, dt, false); } else if (OnGround) Agent.Move(step);
+					float v = act.GoSpeed * Mathf.Lerp(1f, Reach, 0.5f), far = v * (act.GoTo - act.GoFrom) / body.Slow * (Gone(Mathf.InverseLerp(act.GoFrom, act.GoTo, t)) - Gone(Mathf.InverseLerp(act.GoFrom, act.GoTo, ago))); Vector3 step = dash * far;
+					if (kind.Water) { velocity = dash * v; Swim(At + dash * 4f, v, far / v, false); } else if (OnGround) Agent.Move(step);
 					if (act.Reach == MonsterReach.Arc && Target != null) { dash = Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward; Face(to - At, dt, 0.4f); }
 				}
 			}
@@ -390,6 +392,8 @@ namespace DynamicIslands.Editor
 			if (kind.Name == "TinLion" && act.Act != 2 && ++wound >= (boss ? 5 : 3)) { wound = 0; Start(kind.Attacks[2]); }
 		}
 		int wound;
+		/// <summary>How much of a charge is behind it: quicker over the first sixth, slower over the last quarter.</summary>
+		static float Gone(float q) { return q < 1f / 6f ? 3f * q * q : q < 0.75f ? q - 1f / 12f : 0.7916667f - 2f * (1f - q) * (1f - q); }
 
 		#endregion
 	}

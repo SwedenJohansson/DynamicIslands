@@ -80,7 +80,7 @@ namespace DynamicIslands
 
 		static IEnumerator MonsterPicture(MonsterBody b, string what, float angle = 35f, float far = 2.3f, float up = 0.55f)
 		{
-			float size = Mathf.Max(b.Kind.Length, b.Kind.Height) * b.Scale; Vector3 look = b.transform.position + Vector3.up * b.Kind.Height * 0.45f * b.Scale, from = look + Quaternion.AngleAxis(angle, Vector3.up) * b.Holder.forward * size * far * 0.75f + Vector3.up * size * up; if (!MonsterWet(b)) from.y = Mathf.Max(from.y, b.OnGround(from).y + 0.4f);
+			float size = Mathf.Max(b.Kind.Length, b.Kind.Height) * b.Scale; Vector3 look = b.Kind.Water ? b.transform.position + Vector3.up * (b.Kind.High - b.Kind.Low) * 0.5f * b.Scale : b.transform.position + Vector3.up * b.Kind.Height * 0.45f * b.Scale, from = look + Quaternion.AngleAxis(angle, Vector3.up) * b.Holder.forward * size * far * 0.75f + Vector3.up * size * up; if (!MonsterWet(b)) from.y = Mathf.Max(from.y, b.OnGround(from).y + 0.4f);
 			// (time nearly stands still meanwhile: the picture shows the moment it was asked for)
 			Time.timeScale = 0.01f; yield return PlayPicture("mon_" + monsterTag + b.Kind.Name + "_" + what, from, look, MonsterWet(b) ? 14f : 0f); Time.timeScale = 1f;
 		}
@@ -206,7 +206,7 @@ namespace DynamicIslands
 			for (float w = 0f; w < 8f && brain.Now == MonsterBrain.Doing.Attacks; w += Time.deltaTime) yield return null;
 			for (float w = 0f; w < 3f && b.Frozen; w += Time.deltaTime) yield return null;
 			float far = Mathf.Lerp(a.From, a.To, a.Reach == MonsterReach.Dash || a.Reach == MonsterReach.Landing || a.Reach == MonsterReach.Throw || a.Reach == MonsterReach.Line ? 0.55f : 0.6f) * s; if (a.Reach == MonsterReach.Cloud) far = a.Ahead * s;
-			Vector3 feet = MonsterOpen(b, far); if (b.Kind.Water) feet += Vector3.up * (b.Kind.Height * 0.5f * s - 0.9f); MonsterStand(me, b, feet); LookAt(me, b.Kind.Shy ? me.transform.position * 2f - b.transform.position : b.Middle); yield return new WaitForSeconds(0.15f);
+			Vector3 feet = MonsterOpen(b, far); if (b.Kind.Water) feet += Vector3.down * 0.9f; MonsterStand(me, b, feet); LookAt(me, b.Kind.Shy ? me.transform.position * 2f - b.transform.position : b.Middle); yield return new WaitForSeconds(0.15f);
 			for (float w = 0f; w < 7f && UnityEngine.Object.FindObjectsOfType<MonsterThing>().Length > 0; w += Time.deltaTime) { KeepAlive(me); yield return null; } // (an earlier cloud or boulder gone first)
 			int landed = MonsterFx.Landed; MonsterAct how = b.Moves.Acts[a.Act]; float hit = how.Hits[0], aim = a.Reach == MonsterReach.Landing ? a.GoFrom : a.Reach == MonsterReach.Dash ? a.GoFrom - a.Locks : hit - a.Locks, end = how.Length + (a.Reach == MonsterReach.Throw ? 1.5f : a.Reach == MonsterReach.Cloud ? 2f : 0.9f), t0 = Time.time; bool shot1 = false, shot2 = false; float damage = 0f;
 			if (!brain.Force(a.Act)) { done(false, 0f); yield break; }
