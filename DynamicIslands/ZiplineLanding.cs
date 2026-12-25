@@ -27,7 +27,7 @@ namespace DynamicIslands.Editor
 		static readonly FieldInfo pointA = AccessTools.Field(typeof(MeshPath_Zipline_Landmark), "pointA"), pointB = AccessTools.Field(typeof(MeshPath_Zipline_Landmark), "pointB");
 		static MeshPath_Zipline riding;
 		static readonly bool[] left = new bool[2], coming = new bool[2];
-		static readonly float[] last = new float[2];
+		static readonly float[] last = new float[2], start = new float[2];
 		static readonly RaycastHit[] hits = new RaycastHit[24];
 		static readonly Collider[] near = new Collider[24];
 		static Transform swingEnd;
@@ -62,10 +62,13 @@ namespace DynamicIslands.Editor
 				Transform end = e == 0 ? a : b, other = e == 0 ? b : a;
 				if (end == null || other == null) continue;
 				float d = Flat(at, end.position);
+				// (the ride's first step: nothing to compare with yet. Raft may hook the rider on at the rope's second point, 5.5 m along
+				// a long one: that looked like coming on and turning, and The Final Square's ride ended where it began)
+				if (last[e] == float.MaxValue) { last[e] = start[e] = d; left[e] = d > StopNear + 1f; continue; }
 				bool turned = coming[e] && d > last[e] + 0.001f;
 				if (Mathf.Abs(d - last[e]) > 0.001f) coming[e] = d < last[e];
 				last[e] = d;
-				if (d > Away) left[e] = true;
+				if (d > Away && d > start[e] + 1.5f) left[e] = true;
 				if (!left[e]) continue;
 				if (!motor && coming[e] && end.position.y < other.position.y && d < 0.7f * Flat(end.position, other.position) && Mathf.Abs(speed) < Creep && speed != 0f) speed = Creep * Mathf.Sign(speed);
 				Vector3 floor;
