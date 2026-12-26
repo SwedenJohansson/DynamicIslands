@@ -1,0 +1,232 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using HarmonyLib;
+using UnityEngine;
+using Upgrade = DynamicIslands.Editor.ExtraUpgrades.Upgrade;
+
+namespace DynamicIslands.Editor
+{
+	/// <summary>One of the mod's own small models (monsters/*.mon) hung on something of Raft's: a player's bone, a hand, a grill. Its mesh comes when it is loaded.</summary>
+	public sealed class GearPart : MonoBehaviour
+	{
+		public const string PartName = "DI_GearPart";
+		/// <summary>The model; Cut: only what hangs on this joint and those under it (a monster's head).</summary>
+		public string Model, Cut;
+		/// <summary>Set: made as large as this box (in its parent's space) and put in its middle.</summary>
+		public Bounds? Fit;
+		MeshFilter filter; MeshRenderer skin; MonsterLooks.Look look;
+		public bool Shown { get { return filter != null && filter.sharedMesh != null; } }
+
+		public static GearPart Hang(Transform on, string model, string cut, Renderer like)
+		{
+			var go = new GameObject(PartName) { layer = like != null ? like.gameObject.layer : on.gameObject.layer };
+			go.transform.SetParent(on, false);
+			var p = go.AddComponent<GearPart>(); p.Model = model; p.Cut = cut;
+			p.filter = go.AddComponent<MeshFilter>(); p.skin = go.AddComponent<MeshRenderer>();
+			if (like != null) { p.skin.shadowCastingMode = like.shadowCastingMode; p.skin.receiveShadows = like.receiveShadows; }
+			p.Update();
+			return p;
+		}
+
+		void Update()
+		{
+			if (Shown) return;
+			if (look == null || (look.Ready && look.Mesh == null)) look = MonsterLooks.Want(Model);
+			if (look.Failed || !look.Ready || look.Mesh == null) return;
+			filter.sharedMesh = Cut == null ? look.Mesh : MonsterGearParts.CutOf(look, Cut); skin.sharedMaterial = look.Material;
+			if (!Fit.HasValue || filter.sharedMesh == null) return;
+			Bounds b = Fit.Value, m = filter.sharedMesh.bounds; float s = Mathf.Max(b.size.x, b.size.y, b.size.z) / Mathf.Max(0.01f, Mathf.Max(m.size.x, m.size.y, m.size.z));
+			// (longest side along longest side, lying as the thing it stands for)
+			Quaternion turn = b.size.y > Mathf.Max(b.size.x, b.size.z) * 1.2f ? Quaternion.Euler(0f, 0f, 90f) : b.size.z > b.size.x ? Quaternion.Euler(0f, 90f, 0f) : Quaternion.identity;
+			transform.localRotation = turn; transform.localScale = Vector3.one * s; transform.localPosition = b.center - turn * (m.center * s);
+		}
+	}
+
+	/// <summary>Where the monster gear's own models sit (Mounts), and what puts them there.</summary>
+	public static class MonsterGearParts
+	{
+		/// <summary>Worn: "bone model x,y,z rx,ry,rz scale[,sy,sz]" in the player model's rest pose; "model/joint": only that joint's part of a monster ("head-b1": without b1's).
+		/// Held: bone "-" is the hand model itself.</summary>
+		static readonly Dictionary<string, string> Mounts = new Dictionary<string, string>
+		{
+			{ "DI_ShellHelmet", "DEF-head ItemShellPlate 0,1.715,.012 -12,180,0 .225,.27,.27" },
+			{ "DI_ShellArmor", "DEF-upper_arm_01_R ItemShellPlate .225,1.415,.04 0,0,-48 .20,.24,.20;DEF-upper_arm_01_L ItemShellPlate -.225,1.415,.04 0,0,48 .20,.24,.20;" +
+				"DEF-forearm_01_R ItemShellPlate .345,1.21,.085 60,40,-20 .11,.12,.15;DEF-forearm_01_L ItemShellPlate -.345,1.21,.085 60,-40,20 .11,.12,.15" },
+			{ "DI_ShellGreaves", "DEF-shin_01_R ItemShellPlate .19,.30,-.045 -80,0,0 .13,.14,.26;DEF-shin_01_L ItemShellPlate -.19,.30,-.045 -80,0,0 .13,.14,.26" },
+			{ "DI_RunnerBoots", "" }, { "DI_SpringBoots", "DEF-shin_01_R ItemSpringSinew .20,.17,.03 0,0,0 .24;DEF-shin_01_L ItemSpringSinew -.20,.17,.03 0,0,0 .24" },
+			{ "DI_SerpentSuit", "DEF-upper_arm_01_R ItemSerpentScale .235,1.41,.04 -50,90,0 .22;DEF-upper_arm_01_L ItemSerpentScale -.235,1.41,.04 -50,-90,0 .22" },
+			{ "DI_EelLamp", "DEF-head ItemGlowOrgan 0,1.76,-.10 -60,180,0 .13" },
+			{ "DI_HeadLion", "DEF-head Lion/head 0,1.66,.0 0,180,0 .62" }, { "DI_HeadFrosthorn", "DEF-head Frosthorn/head 0,1.68,.0 0,180,0 .60" }, { "DI_HeadCrocodile", "DEF-head Crocodile/head 0,1.70,.02 0,180,0 .60" },
+			{ "DI_HeadSilverback", "DEF-head Gorilla/head 0,1.66,.0 0,180,0 .72" }, { "DI_HeadSerpent", "DEF-head SeaSerpent/head-b1 0,1.70,.02 0,180,0 .45" },
+			{ "DI_BillSword", "- GearBillSword 0,0,0 0,0,0 1" },
+		};
+		/// <summary>Places tried out in the game (dev command CIGearMount).</summary>
+		internal static readonly Dictionary<string, string> Tried = new Dictionary<string, string>();
+		public static string MountsOf(string name) { string s; return Tried.TryGetValue(name, out s) || Mounts.TryGetValue(name, out s) ? s : null; }
+
+		static void Warn(string msg) { Debug.LogWarning("[CUSTOM ISLANDS] [monster gear] " + msg); }
+		static float[] Nums(string s) { return s.Split(',').Select(n => float.Parse(n, System.Globalization.CultureInfo.InvariantCulture)).ToArray(); }
+
+		static readonly Dictionary<int, List<Renderer>> hidden = new Dictionary<int, List<Renderer>>();
+
+		/// <summary>Hangs a piece's models on a model of Raft's (on), or takes every one off it.</summary>
+		public static int Dress(GameObject root, Upgrade u, bool on)
+		{
+			foreach (GearPart p in root.GetComponentsInChildren<GearPart>(true)) { p.transform.SetParent(null, false); UnityEngine.Object.Destroy(p.gameObject); }
+			List<Renderer> hid;
+			if (hidden.TryGetValue(root.GetInstanceID(), out hid)) { foreach (Renderer r in hid) if (r != null) r.enabled = true; hidden.Remove(root.GetInstanceID()); }
+			if (!on || u == null) return 0;
+			Renderer[] own = root.GetComponentsInChildren<Renderer>(true).Where(r => !(r is ParticleSystemRenderer) && !UpgradeParts.IsPart(r) && r.enabled).ToArray();
+			SkinnedMeshRenderer[] skins = own.OfType<SkinnedMeshRenderer>().Where(s => s.sharedMesh != null).ToArray(); int n = 0;
+			string mounts = MountsOf(u.Name);
+			foreach (string m in (mounts ?? "").Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries))
+			{
+				string[] w = m.Trim().Split(' '); if (w.Length < 5) { Warn(u.Name + ": '" + m + "'"); continue; }
+				float[] at = Nums(w[2]), turn = Nums(w[3]), size = Nums(w[4]); string[] model = w[1].Split('/');
+				Matrix4x4 place = Matrix4x4.TRS(new Vector3(at[0], at[1], at[2]), Quaternion.Euler(turn[0], turn[1], turn[2]), new Vector3(size[0], size.Length > 1 ? size[1] : size[0], size.Length > 2 ? size[2] : size[0]));
+				Transform bone = root.transform; Renderer like = own.FirstOrDefault();
+				if (w[0] != "-")
+				{
+					int i = -1; SkinnedMeshRenderer s = skins.FirstOrDefault(x => (i = Array.FindIndex(x.bones, b => b != null && b.name == w[0])) >= 0);
+					if (s == null) { bone = BoneNear(root, w[0]); if (bone == null) { Warn(u.Name + ": no bone " + w[0] + " in " + root.name); continue; } place = RestOf(bone) * place; }
+					else { bone = s.bones[i]; like = s; place = s.sharedMesh.bindposes[i] * place; }
+				}
+				GearPart p = GearPart.Hang(bone, model[0], model.Length > 1 ? model[1] : null, like);
+				p.transform.localPosition = place.GetColumn(3); p.transform.localRotation = Quaternion.LookRotation(place.GetColumn(2), place.GetColumn(1)); p.transform.localScale = place.lossyScale; n++;
+			}
+			if (u.HideBase) { hid = own.ToList(); foreach (Renderer r in hid) r.enabled = false; hidden[root.GetInstanceID()] = hid; }
+			return n;
+		}
+
+		/// <summary>A hat is a plain model under the head bone, without bones of its own: the player's body knows them.</summary>
+		static Transform BoneNear(GameObject root, string name)
+		{
+			for (Transform t = root.transform; t != null; t = t.parent) if (t.name == name) return t;
+			Network_Player p = root.GetComponentInParent<Network_Player>();
+			return p != null ? p.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == name) : null;
+		}
+		static Matrix4x4 RestOf(Transform bone)
+		{
+			Network_Player p = bone.GetComponentInParent<Network_Player>();
+			if (p != null)
+				foreach (SkinnedMeshRenderer s in p.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+				{
+					if (s.sharedMesh == null) continue;
+					int i = Array.IndexOf(s.bones, bone);
+					if (i >= 0 && i < s.sharedMesh.bindposes.Length) return s.sharedMesh.bindposes[i];
+				}
+			return Matrix4x4.identity;
+		}
+
+		static readonly Dictionary<string, Mesh> cuts = new Dictionary<string, Mesh>();
+		/// <summary>The part of a monster on a joint and those under it, the joint in the middle.</summary>
+		internal static Mesh CutOf(MonsterLooks.Look look, string joint)
+		{
+			Mesh had; string key = look.Name + "/" + joint;
+			if (cuts.TryGetValue(key, out had) && had != null) return had;
+			MonsterShape s = look.Shape; string[] cut = joint.Split('-'); int j = Array.IndexOf(s.Joints, cut[0]), not = cut.Length > 1 ? Array.IndexOf(s.Joints, cut[1]) : -1;
+			if (j < 0) { Warn(look.Name + " has no joint " + joint); return null; }
+			var under = new bool[s.Joints.Length];
+			for (int i = 0; i < under.Length; i++) { int p = i; for (int n = 0; p >= 0 && p != not && n < 64 && !under[i]; n++) { if (p == j) under[i] = true; p = s.Parents[p]; } }
+			var no = new Dictionary<int, int>(); var use = new List<int>(); var tris = new List<int>();
+			Func<int, bool> on = v => { float w = 0f; for (int k = 0; k < 4; k++) if (under[s.Bones[4 * v + k]]) w += s.Weights[4 * v + k]; return w >= 0.5f; };
+			for (int t = 0; t < s.Triangles.Length; t += 3)
+			{
+				if (!on(s.Triangles[t]) || !on(s.Triangles[t + 1]) || !on(s.Triangles[t + 2])) continue;
+				for (int k = 0; k < 3; k++) { int v = s.Triangles[t + k], n; if (!no.TryGetValue(v, out n)) { no[v] = n = use.Count; use.Add(v); } tris.Add(n); }
+			}
+			var mesh = new Mesh { name = "CI_" + key, hideFlags = HideFlags.DontUnloadUnusedAsset }; Vector3 at = s.Binds[j];
+			mesh.vertices = use.Select(v => s.Points[v] - at).ToArray(); mesh.normals = use.Select(v => s.Normals[v]).ToArray();
+			mesh.tangents = use.Select(v => new Vector4(s.Tangents[4 * v], s.Tangents[4 * v + 1], s.Tangents[4 * v + 2], s.Tangents[4 * v + 3])).ToArray(); mesh.uv = use.Select(v => new Vector2(s.Uv[2 * v], s.Uv[2 * v + 1])).ToArray();
+			mesh.triangles = tris.ToArray(); mesh.RecalculateBounds(); cuts[key] = mesh; return mesh;
+		}
+
+		/// <summary>The box round a model of Raft's, in this transform's space.</summary>
+		internal static Bounds BoxOf(Transform space, GameObject model)
+		{
+			bool any = false; var b = new Bounds();
+			foreach (MeshFilter f in model.GetComponentsInChildren<MeshFilter>(true))
+			{
+				if (f.sharedMesh == null || f.GetComponent<GearPart>() != null) continue;
+				Bounds m = f.sharedMesh.bounds; Matrix4x4 to = space.worldToLocalMatrix * f.transform.localToWorldMatrix;
+				for (int i = 0; i < 8; i++) { Vector3 p = to.MultiplyPoint3x4(m.center + Vector3.Scale(m.extents, new Vector3((i & 1) * 2 - 1, (i & 2) - 1, (i & 4) / 2 - 1))); if (!any) { b = new Bounds(p, Vector3.zero); any = true; } else b.Encapsulate(p); }
+			}
+			return any ? b : new Bounds(Vector3.zero, Vector3.one * 0.2f);
+		}
+
+		/// <summary>A hand-held piece (a copy of its base's hand model): its own model instead of Raft's.</summary>
+		internal static void InHand(GameObject o, Upgrade u)
+		{
+			if (u.Model != null)
+			{
+				Bounds box = BoxOf(o.transform, o); Renderer like = o.GetComponentsInChildren<Renderer>(true).FirstOrDefault(r => !(r is ParticleSystemRenderer));
+				foreach (Renderer r in o.GetComponentsInChildren<Renderer>(true)) r.enabled = false;
+				GearPart.Hang(o.transform, u.Model, null, like).Fit = box;
+			}
+			else if (MountsOf(u.Name) != null) { u.HideBase = true; Dress(o, u, true); }
+		}
+
+		/// <summary>A grill's slot learns the monsters' meats: what it knows of the Raft meat each is made from, with their own models.</summary>
+		internal static void Grill(CookingSlot slot)
+		{
+			var list = Traverse.Create(slot).Field("itemConnections").GetValue<List<CookItemConnection>>();
+			if (list == null || list.Count == 0) return;
+			foreach (Upgrade raw in MonsterGear.Items)
+			{
+				if (raw.Model == null || raw.Item == null || raw.Base == null || !raw.Name.StartsWith("DI_Raw", StringComparison.Ordinal) || list.Any(c => c != null && c.cookableItem == raw.Item)) continue;
+				CookItemConnection like = list.FirstOrDefault(c => c != null && c.cookableItem != null && c.cookableItem.UniqueIndex == raw.Base.UniqueIndex);
+				if (like == null) continue;
+				list.Add(new CookItemConnection { name = raw.Name, cookableItem = raw.Item, rawItem = Twin(like.rawItem, raw.Model), cookedItem = Twin(like.cookedItem, raw.Model + "Cooked") });
+			}
+		}
+		static GameObject Twin(GameObject like, string model)
+		{
+			if (like == null) return null;
+			var go = new GameObject(GearPart.PartName + "_" + model) { layer = like.layer }; go.transform.SetParent(like.transform.parent, false); go.SetActive(false);
+			GearPart.Hang(go.transform, model, null, like.GetComponentInChildren<Renderer>(true)).Fit = BoxOf(go.transform, like);
+			return go;
+		}
+
+		/// <summary>A picture made with the model (monsters/Name_i.png) as an inventory icon.</summary>
+		internal static Sprite Icon(string name, float perUnit)
+		{
+			byte[] png = RaftIslands.ModFile(MonsterLooks.Folder + "/" + name + "_i.png");
+			if (png == null || png.Length == 0) { Warn("no picture " + name); return null; }
+			var t = new Texture2D(2, 2, TextureFormat.RGBA32, true) { name = name + "_Icon", wrapMode = TextureWrapMode.Clamp };
+			if (!t.LoadImage(png, true)) { Warn("the picture " + name + " can't be read"); return null; }
+			return Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(0.5f, 0.5f), perUnit);
+		}
+	}
+
+	[HarmonyPatch(typeof(CookingSlot), "Awake")]
+	static class MonsterGearGrill
+	{
+		static void Prefix(CookingSlot __instance)
+		{
+			try { MonsterGearParts.Grill(__instance); }
+			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [monster gear] A grill: " + e.Message); }
+		}
+	}
+
+	/// <summary>The second recipe for a battery: what was made is a real one.</summary>
+	[HarmonyPatch(typeof(CraftingMenu), "CraftItem")]
+	static class MonsterGearBattery
+	{
+		static void Postfix()
+		{
+			try { MonsterGear.SwapBattery(); }
+			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [monster gear] The battery: " + e.Message); }
+		}
+	}
+
+	[HarmonyPatch(typeof(PlayerStats), "Damage")]
+	static class MonsterGearThorns
+	{
+		static void Postfix(PlayerStats __instance, float __0, Vector3 __1, EntityType __3)
+		{
+			try { MonsterGear.Thorns(__instance, __0, __1, __3); }
+			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [monster gear] Shell armour: " + e.Message); }
+		}
+	}
+}

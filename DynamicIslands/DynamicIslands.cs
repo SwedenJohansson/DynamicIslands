@@ -489,7 +489,7 @@ namespace DynamicIslands
 			catch (Exception e) { TickError("Quest book", e); }
 			try { if (LoadSceneManager.IsGameSceneLoaded && !InEditor()) HotkeyHints.Tick(); }
 			catch (Exception e) { TickError("Hotbar key tabs", e); }
-			try { BlueprintBarrels.Tick(); }
+			try { MonsterGear.Tick(); BlueprintBarrels.Tick(); }
 			catch (Exception e) { TickError("Blueprint barrels", e); }
 			try { WorldRandomizer.Tick(); ScrambledBlueprints.Tick(); }
 			catch (Exception e) { TickError("World randomizer", e); }

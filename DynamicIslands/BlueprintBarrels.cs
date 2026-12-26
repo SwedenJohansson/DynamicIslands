@@ -85,6 +85,7 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>Whether nobody can be said to have it: not learned, not carried by a player who is here, in no storage.</summary>
+		internal static bool Nobody(string bp) { return Missing(bp); }
 		static bool Missing(string bp)
 		{
 			if (BlueprintSteps.Has(bp)) return false;
@@ -182,6 +183,17 @@ namespace DynamicIslands.Editor
 				IslandNetwork.SendBlueprintBarrel(new IslandNetMessage { Name = "barrel", Index = unchecked((int)p.ObjectIndex), Data = bp }, null);
 				Log("Barrel #" + p.ObjectIndex + " carries " + bp);
 			}
+			else if (Raft_Network.IsHost && GoldenBarrels.IsBarrel(p) && !marked.ContainsKey(p.ObjectIndex))
+			{
+				// (now and then something of a monster this world doesn't have)
+				string gift = MonsterGear.BarrelGift(p.ObjectIndex);
+				if (gift != null)
+				{
+					Mark(p.ObjectIndex, gift);
+					IslandNetwork.SendBlueprintBarrel(new IslandNetMessage { Name = "barrel", Index = unchecked((int)p.ObjectIndex), Data = gift }, null);
+					Log("Barrel #" + p.ObjectIndex + " carries " + gift);
+				}
+			}
 			if (In(p) == null) Dress(p);
 		}
 
@@ -189,7 +201,7 @@ namespace DynamicIslands.Editor
 		{
 			if (marked.Count >= 24) marked.Remove(marked.Keys.Min());
 			marked[index] = bp;
-			if (told.Add(bp)) IslandInfo.ShowMessage("A blue barrel is drifting towards the raft. In it is a blueprint you left behind: " + PlanChecker.Pretty(bp) + ".");
+			if (IsPlan(bp) && !bp.StartsWith("Blueprint_DI_", StringComparison.Ordinal) && told.Add(bp)) IslandInfo.ShowMessage("A blue barrel is drifting towards the raft. In it is a blueprint you left behind: " + NameOf(bp) + ".");
 		}
 
 		/// <summary>Blue with a drawing on it, or as Raft made it.</summary>
@@ -204,7 +216,7 @@ namespace DynamicIslands.Editor
 				if (r is ParticleSystemRenderer || UpgradeParts.IsPart(r)) continue;
 				if (on) WorldRandomizer.TintTextures(r, Blue); else GoldenBarrels.Untint(r);
 			}
-			OptionParts.SetFitted(p.gameObject, on ? "BarrelBlueprint" : null);
+			OptionParts.SetFitted(p.gameObject, !on ? null : IsPlan(In(p)) ? "BarrelBlueprint" : "BarrelMonster");
 			if (on) dressed.Add(id); else dressed.Remove(id);
 		}
 
@@ -215,11 +227,24 @@ namespace DynamicIslands.Editor
 			PickupItem_Networked p = item.GetComponent<PickupItem_Networked>();
 			string bp = In(p);
 			if (bp == null || !given.Add(p.ObjectIndex)) return;
-			player.Inventory.AddItem(bp, 1);
-			Log("Barrel #" + p.ObjectIndex + " taken: +" + bp);
-			IslandInfo.Show("A blueprint!", "", "In the barrel: " + PlanChecker.Pretty(bp) + ". Learn it at a research table.");
+			int n = 1, star = bp.IndexOf('*');
+			if (star > 0) { int.TryParse(bp.Substring(star + 1), out n); bp = bp.Substring(0, star); }
+			if (!BlueprintSteps.Exists(bp)) return;
+			player.Inventory.AddItem(bp, n);
+			Log("Barrel #" + p.ObjectIndex + " taken: +" + n + " " + bp);
+			if (IsPlan(bp)) IslandInfo.Show("A blueprint!", "", "In the barrel: " + NameOf(bp) + ". Learn it at a research table.");
+			else { IslandInfo.Show("Something from far away!", "", "In the barrel: " + n + " " + NameOf(bp) + "."); return; }
 			var msg = new IslandNetMessage { Name = "taken", Index = unchecked((int)p.ObjectIndex), Data = bp };
 			if (Raft_Network.IsHost) Taken(bp); else IslandNetwork.SendBlueprintBarrel(msg, null);
+		}
+
+		static bool IsPlan(string what) { return what.StartsWith("Blueprint_", StringComparison.OrdinalIgnoreCase); }
+		/// <summary>As the players read it: the item's own name, without Raft's "Blueprint: ".</summary>
+		static string NameOf(string item)
+		{
+			Item_Base i = ItemManager.GetItemByName(item); string n = i != null && i.settings_Inventory != null ? i.settings_Inventory.DisplayName : null;
+			if (string.IsNullOrEmpty(n)) return PlanChecker.Pretty(item);
+			int c = n.IndexOf(':'); return c > 0 ? n.Substring(c + 1).Trim() : n;
 		}
 
 		static void Taken(string bp) { taken[bp] = Time.time; lost.Remove(bp); }

@@ -84,6 +84,18 @@ namespace DynamicIslands.Editor
 			/// <summary>A cosmetic reward (Cosmetics, PF7): never crafted or learned, not in Registered; only quest chests and
 			/// rewards hand it out.</summary>
 			public bool Cosmetic;
+			/// <summary>What the monsters drop and what is made of it (MonsterGear): not at the upgrade table, no badge and no glints.</summary>
+			public bool Gear;
+			/// <summary>Its own inventory picture (monsters/Icon_i.png) and its own model in the hand and on a grill (monsters/Model.mon).</summary>
+			public string Icon, Model;
+			/// <summary>Its uses, when not its base's times UsesFactor.</summary>
+			public int Uses;
+			/// <summary>Raft's own model isn't seen, only the mod's.</summary>
+			public bool HideBase;
+			/// <summary>A cooked meat: made from what Raft makes of this raw one.</summary>
+			public string CookedOf;
+			/// <summary>The last touches on the item before it is registered, or null.</summary>
+			public Action<Item_Base> Finish;
 			public override string ToString() { return Display + " (" + Name + ", " + Index + ")"; }
 		}
 
@@ -172,7 +184,7 @@ namespace DynamicIslands.Editor
 		/// <summary>The cosmetic rewards (Cosmetics.Defs, PF7): made like the upgrades, but kept out of All and Registered.</summary>
 		public static List<Upgrade> CosmeticItems { get { if (cosmetics == null) { cosmetics = Cosmetics.Defs(); foreach (Upgrade u in cosmetics) { u.Cosmetic = true; Prepare(u); } } return cosmetics; } }
 		/// <summary>The upgrades and the cosmetic rewards.</summary>
-		static IEnumerable<Upgrade> Everything { get { return All.Concat(CosmeticItems); } }
+		static IEnumerable<Upgrade> Everything { get { return All.Concat(CosmeticItems).Concat(MonsterGear.Items); } }
 		static IEnumerable<Upgrade> Made { get { return Everything.Where(u => u.Item != null); } }
 		public static Upgrade Find(int index) { return all == null ? null : Made.FirstOrDefault(u => u.Index == index); }
 		/// <summary>The made upgrade whose item this is, or null - a quick lookup for the placement checks, which Raft runs
@@ -455,6 +467,7 @@ namespace DynamicIslands.Editor
 				try { if (Make(u)) made++; }
 				catch (Exception e) { Warn(u + ": " + e.Message); }
 			}
+			try { MonsterGear.Link(); } catch (Exception e) { Warn("monster gear: " + e.Message); }
 			// BlockCreator fills its static list of buildable items once; a world opened before this needs them added.
 			var buildables = Traverse.Create(typeof(BlockCreator)).Field("buildableItems").GetValue<List<Item_Base>>();
 			if (buildables != null && buildables.Count > 0)
@@ -645,7 +658,8 @@ namespace DynamicIslands.Editor
 
 		internal static bool Make(Upgrade u)
 		{
-			Item_Base baseItem = ItemManager.GetItemByName(u.BaseName);
+			Item_Base baseItem = ItemManager.GetItemByName(u.CookedOf ?? u.BaseName);
+			if (u.CookedOf != null && baseItem != null) { Cost made = baseItem.settings_cookable != null ? baseItem.settings_cookable.CookingResult : null; baseItem = made != null ? made.item : null; if (baseItem != null) u.BaseName = baseItem.UniqueName; }
 			if (baseItem == null) { Warn("Raft has no item '" + u.BaseName + "': no " + u.Display); return false; }
 			if (u.Declared == 0) u.Declared = u.Index;
 			u.Index = u.Declared;
@@ -662,13 +676,13 @@ namespace DynamicIslands.Editor
 
 			Item_Base item = ScriptableObject.Instantiate(baseItem);
 			item.name = u.Name;
-			item.Initialize(u.Index, u.Name, baseItem.MaxUses * u.UsesFactor);
+			item.Initialize(u.Index, u.Name, u.Uses > 0 ? u.Uses : baseItem.MaxUses * u.UsesFactor);
 
 			ItemInstance_Inventory inv = baseItem.settings_Inventory.Clone();
 			inv.LocalizationTerm = "";
 			inv.DisplayName = u.Display;
 			inv.Description = u.Description;
-			inv.Sprite = TintedSprite(baseItem.settings_Inventory.Sprite, u.Tint, u.Name, u.Cosmetic ? (Color?)null : u.ShineColor) ?? baseItem.settings_Inventory.Sprite;
+			inv.Sprite = (u.Icon != null ? MonsterGearParts.Icon(u.Icon, baseItem.settings_Inventory.Sprite != null ? baseItem.settings_Inventory.Sprite.pixelsPerUnit : 100f) : null) ?? TintedSprite(baseItem.settings_Inventory.Sprite, u.Tint, u.Name, u.Cosmetic || u.Gear ? (Color?)null : u.ShineColor) ?? baseItem.settings_Inventory.Sprite;
 			item.settings_Inventory = inv;
 
 			ItemInstance_Recipe recipe = baseItem.settings_recipe.Clone();
@@ -676,7 +690,7 @@ namespace DynamicIslands.Editor
 			if (u.OwnCost != null)
 			{
 				cost.Clear();
-				foreach (string part in u.OwnCost.Split(','))
+				foreach (string part in u.OwnCost.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
 				{
 					string[] w = part.Trim().Split(' ');
 					Item_Base thing = ItemManager.GetItemByName(w[0]);
@@ -733,6 +747,7 @@ namespace DynamicIslands.Editor
 				item.settings_buildable = b;
 			}
 
+			if (u.Finish != null) u.Finish(item);
 			RAPI.RegisterItem(item);
 			u.Item = ItemManager.GetItemByIndex(u.Index);
 			if (u.Item == null) { Warn(u.Display + " couldn't be registered"); return false; }
@@ -1263,7 +1278,7 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>Studded leather armour: the piece's armour times ArmorFactor (at most ArmorPieceMax).</summary>
-		static void Armor(Equipment e)
+		internal static void Armor(Equipment e)
 		{
 			var a = e as Equipment_ArmorPiece;
 			if (a == null) { Warn(e.name + ": not an armour piece, armour unchanged"); return; }
@@ -1351,9 +1366,12 @@ namespace DynamicIslands.Editor
 			{
 				Transform m = t.Field(f).GetValue<Transform>();
 				if (m == null) continue;
-					if (u != null && on) { Untint(m.gameObject); TintAll(m.gameObject, c, u.Whiten); UpgradeParts.Add(m.gameObject, u); Shine(m.gameObject, u.ShineColor); }
-					else Untint(m.gameObject);
+				if (u != null && on && u.Gear) { Untint(m.gameObject); if (!u.HideBase && c != Color.white) TintAll(m.gameObject, c, u.Whiten); }
+				else if (u != null && on) { Untint(m.gameObject); TintAll(m.gameObject, c, u.Whiten); UpgradeParts.Add(m.gameObject, u); Shine(m.gameObject, u.ShineColor); }
+				else Untint(m.gameObject);
+				MonsterGearParts.Dress(m.gameObject, u != null && u.Gear ? u : null, on);
 			}
+			if (u != null && u.Gear) MonsterGear.Changed(u, e, on);
 			if (u != null && u.Wearing != null) u.Wearing(e, on);
 		}
 
@@ -1364,14 +1382,14 @@ namespace DynamicIslands.Editor
 			if (all == null || c == null) return;
 			var list = Traverse.Create(c).Field("allConnections").GetValue<List<ItemConnection>>();
 			if (list == null) return;
-			foreach (Upgrade u in Registered.Where(x => x.Held != null).ToList())
+			foreach (Upgrade u in Made.Where(x => x.Held != null).ToList())
 			{
 				if (list.Any(k => k != null && k.inventoryItem == u.Item)) continue;
 				ItemConnection b = list.FirstOrDefault(k => k != null && k.inventoryItem != null && k.obj != null && k.inventoryItem.UniqueIndex == u.Base.UniqueIndex);
 				if (b == null) { Warn(u + ": the player has no hand model of " + u.BaseName); continue; }
 				GameObject o = UnityEngine.Object.Instantiate(b.obj, b.obj.transform.parent, false);
 				o.name = b.obj.name + "_" + u.Name;
-				try { TintAll(o, u.Tint, u.Whiten); UpgradeParts.Add(o, u); o.transform.localScale *= HeldGrow; Shine(o, u.ShineColor); u.Held(o); }
+				try { if (u.Gear) MonsterGearParts.InHand(o, u); else { TintAll(o, u.Tint, u.Whiten); UpgradeParts.Add(o, u); o.transform.localScale *= HeldGrow; Shine(o, u.ShineColor); } u.Held(o); }
 				catch (Exception e) { Warn(u + ": " + e.Message); }
 				list.Add(new ItemConnection { name = u.Name, inventoryItem = u.Item, obj = o, objs = b.objs });
 				int n = CopyAnimationEvents(c, b.obj, o);

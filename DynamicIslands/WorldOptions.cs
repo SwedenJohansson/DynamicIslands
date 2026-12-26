@@ -237,7 +237,7 @@ namespace DynamicIslands.Editor
 			ResetStep("TraderRaft.Reset", () => global::DynamicIslands.Editor.TraderRaft.Reset());
 			ResetStep("UpgradeTable.Reset", () => global::DynamicIslands.Editor.UpgradeTable.Reset());
 			ResetStep("ScrambledBlueprints.Reset", () => ScrambledBlueprints.Reset());
-			ResetStep("BlueprintBarrels.Reset", () => global::DynamicIslands.Editor.BlueprintBarrels.Reset());
+			ResetStep("BlueprintBarrels.Reset", () => { global::DynamicIslands.Editor.BlueprintBarrels.Reset(); global::DynamicIslands.Editor.MonsterGear.Reset(); });
 			ResetStep("GhostRafts.Reset", () => global::DynamicIslands.Editor.GhostRafts.Reset());
 			ResetStep("LightningStrikes.Reset", () => global::DynamicIslands.Editor.LightningStrikes.Reset());
 			ResetStep("UfoSightings.Reset", () => global::DynamicIslands.Editor.UfoSightings.Reset());
@@ -329,6 +329,7 @@ namespace DynamicIslands.Editor
 			used = false;
 			ScrambledBlueprints.Reset();
 			global::DynamicIslands.Editor.BlueprintBarrels.Reset();
+			global::DynamicIslands.Editor.MonsterGear.Reset();
 			global::DynamicIslands.Editor.UpgradeTable.Reset();
 			// (a player's fog notice, saucer and an unfinished head start build don't follow them into the next world: a joiner's
 			// Reset skips these, and the head start's wait would build at the menu after 120 s)
@@ -365,7 +366,7 @@ namespace DynamicIslands.Editor
 			ResetStep("TraderRaft.Reset", () => global::DynamicIslands.Editor.TraderRaft.Reset());
 			ResetStep("LightningStrikes.Reset", () => global::DynamicIslands.Editor.LightningStrikes.Reset());
 			ResetStep("ScrambledBlueprints.Reset", () => ScrambledBlueprints.Reset());
-			ResetStep("BlueprintBarrels.Reset", () => global::DynamicIslands.Editor.BlueprintBarrels.Reset());
+			ResetStep("BlueprintBarrels.Reset", () => { global::DynamicIslands.Editor.BlueprintBarrels.Reset(); global::DynamicIslands.Editor.MonsterGear.Reset(); });
 			ResetStep("UpgradeTable.Reset", () => global::DynamicIslands.Editor.UpgradeTable.Reset());
 			// (only counters the host uses: a player who hosts later starts at 0 - review 10-30. UfoSightings and FogBanks are
 			// left alone here: a late call - IslandNetwork's 10 s fallback - would take away a saucer or fog the host just sent)

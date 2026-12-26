@@ -143,14 +143,26 @@ namespace DynamicIslands.Editor
 			if (!MonsterFx.Bleeds(Kind.Name)) Traverse.Create(Machine).Field("takeDamageParticleName").SetValue("");
 		}
 
-		uint lootOf;
+		uint lootOf; float nextPrint;
+		/// <summary>A monster with this many times its kind's health is a boss: more of its material, and always its head.</summary>
+		const float BossHealth = 2.5f;
+		/// <summary>Dead: the blueprint is on it as long as this machine's player hasn't got it.</summary>
+		void PutBlueprint()
+		{
+			if (Time.time < nextPrint) return;
+			nextPrint = Time.time + 0.5f;
+			YieldHandler y = Ai.pickupItemChanneling != null ? Ai.pickupItemChanneling.YieldHandler : null;
+			if (y == null || y.Yield == null || y.Yield.Count == 0) return;
+			string want = MonsterGear.BlueprintOn(Kind); int at = y.Yield.FindIndex(c => c != null && c.item != null && c.item.UniqueName.StartsWith("Blueprint_DI_", StringComparison.Ordinal));
+			if (want == null && at >= 0) y.Yield.RemoveAt(at); else if (want != null && at < 0) y.Yield.Insert(0, new Cost(ItemManager.GetItemByName(want), 1));
+		}
 		/// <summary>What its body will give: thrown from its number in the world, which is the same for every player.</summary>
 		void OwnLoot()
 		{
 			YieldHandler y = Ai.pickupItemChanneling != null ? Ai.pickupItemChanneling.YieldHandler : GetComponentInChildren<YieldHandler>(true);
 			if (y == null) { Debug.LogWarning("[CUSTOM ISLANDS] The animal that carries the " + Kind.Label + " has no loot to change"); return; }
 			lootOf = Ai.ObjectIndex; y.Yield.Clear();
-			foreach (KeyValuePair<string, int> l in MonsterKinds.RollLoot(Kind, lootOf))
+			foreach (KeyValuePair<string, int> l in MonsterGear.LootOf(Kind, lootOf, Ai.networkEntity != null && Ai.networkEntity.stat_health != null && Ai.networkEntity.stat_health.Max >= Kind.Health * BossHealth))
 			{
 				Item_Base item = ItemManager.GetItemByName(l.Key);
 				if (item == null) { Debug.LogWarning("[CUSTOM ISLANDS] The " + Kind.Label + "'s loot: Raft has no item '" + l.Key + "'"); continue; }
@@ -237,6 +249,7 @@ namespace DynamicIslands.Editor
 			// (Raft starts an animal's first state half a second after it was made, but not while a world is loading)
 			if (Raft_Network.IsHost && !dead && Machine != null && Machine.currentState == null && Brain != null && Time.time - born > 1.5f) Machine.ChangeState(Brain);
 			if (dead && deadAt < 0f) Die(); else if (!dead && deadAt >= 0f) deadAt = -1f;
+			if (deadAt >= 0f) PutBlueprint();
 			if (deadAt < 0f) yaw = Heading();
 			Holder.position = transform.position; Holder.rotation = Quaternion.AngleAxis(yaw, Vector3.up);
 			float dt = Time.deltaTime; if (dt <= 0f) return;
@@ -329,7 +342,7 @@ namespace DynamicIslands.Editor
 
 		void Die()
 		{
-			deadAt = Time.time; Act = -1; Frozen = false; Holding = false; if (Ai != null && Ai.ObjectIndex != lootOf) try { OwnLoot(); } catch { }
+			deadAt = Time.time; Act = -1; Frozen = false; Holding = false; if (Ai != null) try { OwnLoot(); } catch { }
 			// (one that was dead already when this player came: lies there, no fall)
 			if (Time.time - born < 1.5f) deadAt = Time.time - 60f; else MonsterSounds.Play(Kind, "die", transform.position, Scale);
 			foreach (Collider c in boxes) c.enabled = false;

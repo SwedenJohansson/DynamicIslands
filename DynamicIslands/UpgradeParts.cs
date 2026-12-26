@@ -27,7 +27,7 @@ namespace DynamicIslands.Editor
 		static void Warn(string msg) { Debug.LogWarning("[CUSTOM ISLANDS] [upgrades] " + msg); }
 
 		/// <summary>An upgrade's own 3D part, or a world option's (OptionParts).</summary>
-		public static bool IsPart(Component c) { return c != null && (c.name == PartsName || c.name == OptionParts.PartsName); }
+		public static bool IsPart(Component c) { return c != null && (c.name == PartsName || c.name == OptionParts.PartsName || c.name == GearPart.PartName); }
 
 		/// <summary>The part list of an upgrade on a model: "Name@model" for one of several models (a lantern on a wall and one
 		/// on the floor), else "Name"; null when it has none.</summary>

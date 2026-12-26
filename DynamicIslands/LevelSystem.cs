@@ -824,6 +824,15 @@ namespace DynamicIslands.Editor
 			get { try { return RAPI.GetLocalPlayer(); } catch { return null; } }
 		}
 
+		/// <summary>This machine's player, with levels on or monster gear worn: their speeds may differ from Raft's.</summary>
+		static bool IsMine(PersonController pc)
+		{
+			if (IsLocal(pc)) return true;
+			if (pc == null || !MonsterGear.AnyWorn) return false;
+			Network_Player p = Local;
+			return p != null && p.PersonController == pc;
+		}
+
 		public static bool IsLocal(PersonController pc)
 		{
 			if (pc == null || !PlayerLevels.On) return false;
@@ -891,15 +900,15 @@ namespace DynamicIslands.Editor
 		public static Saved Boost(PersonController pc)
 		{
 			var s = new Saved();
-			if (!IsLocal(pc)) return s;
+			if (!IsMine(pc)) return s;
 			s = new Saved { Walk = pc.normalSpeed, Run = pc.sprintSpeed, Swim = pc.swimSpeed, Jump = pc.jumpSpeed, Set = true };
 			try
 			{
 				pc.normalSpeed *= PlayerLevels.Factor(LevelRules.Walk);
-				pc.sprintSpeed *= PlayerLevels.Factor(LevelRules.Run);
-				pc.swimSpeed *= PlayerLevels.Factor(LevelRules.Swim);
+				pc.sprintSpeed *= PlayerLevels.Factor(LevelRules.Run) * MonsterGear.Factor(LevelRules.Run);
+				pc.swimSpeed *= PlayerLevels.Factor(LevelRules.Swim) * MonsterGear.Factor(LevelRules.Swim);
 				// (a jump this much higher: the height goes with the take-off speed squared)
-				pc.jumpSpeed *= Mathf.Sqrt(PlayerLevels.Factor(LevelRules.Jump));
+				pc.jumpSpeed *= Mathf.Sqrt(PlayerLevels.Factor(LevelRules.Jump) * MonsterGear.Factor(LevelRules.Jump));
 			}
 			catch (Exception e)
 			{
@@ -991,7 +1000,7 @@ namespace DynamicIslands.Editor
 			{
 				if (LostPerSecond == null || !StatApply.IsLocalOxygen(__instance)) return;
 				__state = LostPerSecond(__instance);
-				LostPerSecond(__instance) = __state / PlayerLevels.Factor(LevelRules.Oxygen);
+				LostPerSecond(__instance) = __state / (PlayerLevels.Factor(LevelRules.Oxygen) * MonsterGear.Factor(LevelRules.Oxygen));
 			}
 			catch (Exception e) { if (!warned) { warned = true; Debug.LogWarning("[CUSTOM ISLANDS] Levels: oxygen: " + e.Message); } }
 		}

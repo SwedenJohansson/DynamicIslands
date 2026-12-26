@@ -280,6 +280,8 @@
     <Compile Include="DailyQuest.cs" />
     <Compile Include="RogueShark.cs" />
     <Compile Include="BlueprintBarrels.cs" />
+    <Compile Include="MonsterGear.cs" />
+    <Compile Include="MonsterGearParts.cs" />
     <Compile Include="GoldenBarrels.cs" />
     <Compile Include="StormDays.cs" />
     <Compile Include="LightningStrikes.cs" />
