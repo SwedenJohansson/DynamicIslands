@@ -327,6 +327,7 @@ namespace DynamicIslands
 				recUiCam.cullingMask = 0;
 				recUiCam.targetTexture = recRt;
 				recUiCam.allowHDR = false; recUiCam.allowMSAA = false;
+				recUiCam.depth = 90f; // (clicks: over Raft's own notebook, a canvas in the world, as an overlay canvas is in play)
 			}
 			recCanvases.RemoveAll(c => c.Canvas == null);
 			foreach (Canvas c in UnityEngine.Object.FindObjectsOfType<Canvas>())

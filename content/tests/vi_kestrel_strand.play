@@ -8,8 +8,8 @@ zone crash
 expect step 1
 read Pilot's logbook
 expect step 2
-kill Hyena
-expect animals Hyena 0
+kill Lion
+expect animals Lion 0
 expect step 3
 use plane
 expect message hatch is locked

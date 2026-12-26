@@ -8,14 +8,14 @@ offset -0.4637 -0.9763
 expect step 0
 expect title Wheels Up
 wait 5
-expect animals Warthog 4
+expect animals Giant crab 2
 expect hidden runwaylights
 expect hidden hangarlocker
 zone runway
 expect step 1
 read Strip log
 expect step 2
-kill Warthog
+kill Giant crab
 expect step 3
 use runwaygen
 expect hidden runwaylights

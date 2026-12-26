@@ -55,7 +55,10 @@ read The verdict
 expect step 10
 wait 7
 expect shown warden
-kill Mama bear
+wait 2
+picture mon_twin_forges_1 20.2 +2.4 7.8 11.0 +1 4.0 aim=Stone_giant light
+expect animals Stone giant 1
+kill Stone giant
 expect step 11
 at 2.5 -8.5 h=23
 walk 2.5 -8.5 to -1.4 -2.1 to -3.7 1.8 h=22.05

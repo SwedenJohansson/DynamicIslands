@@ -236,7 +236,7 @@ place RT_BeamThick - at 3 -43.85 h=17.6 yaw=90 sx=0.95
 push at 3 -39 h=-14
 place Loot_Box tallychest at 0 0 y=0 yaw=0
 pop
-place Creature_AnglerFish shaftlamp at 3 -39.5 h=-8
+place Creature_GulperEel shaftlamp at 3 -39.5 h=-8
 place Zone_Trigger shaft at 3 -39 h=0
 place Zone_Atmosphere shaftdark at 3 -39 h=-7
 place Zone_Sound shaftsound at 3 -39 h=-3
@@ -351,8 +351,7 @@ prop rats creature.count=4
 prop rats creature.respawn=0
 prop rats creature.zone=postoffice
 prop shaftlamp creature.count=1
-prop shaftlamp creature.size=1.5
-prop shaftlamp creature.health=2.5
+prop shaftlamp creature.health=1.5
 prop shaftlamp creature.respawn=0
 prop shaftlamp creature.zone=shaft
 prop shaftdark atmo.fog=#030405
@@ -379,7 +378,7 @@ step collect|story:shaftkey|1|Post the letters in the sorting rack - the postmis
 step reach|minehead|1|Cross the bridge to the mine head on the third stack
 step open|Bathhouse box|1|Search the winding house, where the miners washed off the coal after each shift
 step reach|shaft|1|Unlock the shaft's gate with the postmistress's key and go down to the black water
-step kill|Angler fish|1|Dive into the flooded dark and face the light coming up
+step kill|Lantern eel|1|Dive into the flooded dark and face the light coming up
 step open|Lamp-room tally chest|1|Open the lamp-room tally chest at the bottom of the shaft
 quest done=The letters are posted and the tally is up: thirty-eight came home, two did not. Blackwall's last shift is counted.
 quest reward=Stone*10;MetalOre*6;CopperOre*4

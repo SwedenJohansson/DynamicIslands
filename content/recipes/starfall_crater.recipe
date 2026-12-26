@@ -88,7 +88,7 @@ call frag frag9 -4 17.6
 place "VG_DecorationPrefabBase_WoodenBoxes_ShortSquare Variant" - at 52 8 ground sit yaw=20
 place "Box Small" gullybox at 53 9 ground sit yaw=40
 place Zone_Trigger badlands at 58 8 y=1.5
-place Creature_Hyena hyenas at 62 8 ground
+place Creature_DuskMoth moths at 62 8 ground
 
 # --- The lake: its floor zone, the cleft by the islet (two boulders leaning together, air between them), a sunk sample
 # case; the star's glow over the crater, the crater's hush --------------------------------------------------------------
@@ -152,7 +152,7 @@ island on.arrive=message||A round desert island with its middle punched in. Over
 story tongs|Fragment tongs|quest:Vasagatan_CarJack|Long ceramic tongs from the instrument crate: the fragments are too cold to touch.
 story fragment|Star fragment|Placeable_Utopia_LightBottleWhite|A shard of grey-blue rock with a violet light moving inside it, cold as ice.
 
-note fieldnotes Dr. Sato's field notes | STARFALL - FIELD NOTES, M. SATO\n\nDay 3. It's hollow. The impact broke twelve fragments off it and it CLOSED - the halves at the front sealed like a clam.\nDay 5. The fragments want to go back. Laid one near the star and it rolled towards it. Theory: all twelve in the cradle at its foot and it opens again.\nDay 6. Three fragments on the rim, three in the badland gullies (hyenas - careful), three on the lake floor round the islet, three on the star's own crown.\nDay 7. Hyenas in camp. We're leaving. Tongs in the instrument crate - DON'T touch them bare-handed.
+note fieldnotes Dr. Sato's field notes | STARFALL - FIELD NOTES, M. SATO\n\nDay 3. It's hollow. The impact broke twelve fragments off it and it CLOSED - the halves at the front sealed like a clam.\nDay 5. The fragments want to go back. Laid one near the star and it rolled towards it. Theory: all twelve in the cradle at its foot and it opens again.\nDay 6. Three fragments on the rim, three in the badland gullies (big moths, drawn to the glow - careful), three on the lake floor round the islet, three on the star's own crown.\nDay 7. Hyenas in camp. We're leaving. Tongs in the instrument crate - DON'T touch them bare-handed.
 note instruments Instrument crate | The instrument crate: a magnetometer, spare batteries, sample jars - and the long ceramic tongs.
 loot instruments story:tongs*1;Battery*1;Glass*2
 prop instruments loot.refill=0
@@ -163,7 +163,7 @@ prop heart loot.refill=0
 note foodbox Camp food box | The camp's food box: tins, crackers, water.
 loot foodbox Cooked_GenericMeat*2;PlasticBottle_Water*2;Plastic*2
 prop foodbox loot.refill=0
-note gullybox Abandoned sample bag | A sample bag dropped in the gully when the hyenas came: rock hammers and ore.
+note gullybox Abandoned sample bag | A sample bag dropped in the gully when the moths came: rock hammers and ore.
 loot gullybox MetalOre*2;CopperOre*2;Stone*3
 prop gullybox loot.refill=0
 note sunkcase Sunk sample case | A sample case lost in the lake: jars of crater mud, and good clay.
@@ -253,10 +253,10 @@ prop camp zone.message=The scientists' camp on the rim: tents, a lab table, a te
 prop badlands zone.id=badlands
 prop badlands zone.radius=12
 prop badlands zone.repeat=never
-prop badlands zone.message=The badland gullies - and the laughing starts. Hyenas, three of them!
-prop hyenas creature.count=3
-prop hyenas creature.respawn=0
-prop hyenas creature.zone=badlands
+prop badlands zone.message=The badland gullies - and the beating of wings. Dusk moths, three of them!
+prop moths creature.count=3
+prop moths creature.respawn=0
+prop moths creature.zone=badlands
 prop lakebed zone.id=lakebed
 prop lakebed zone.radius=14
 prop lakebed zone.message=The crater lake's floor: dark glassy sand, and small violet lights round the star's islet.
@@ -289,7 +289,7 @@ step reach|camp|1|Make for the fallen star in the crater lake, then climb to the
 step read|Dr. Sato's field notes|1|Read Dr. Sato's field notes
 step open|Instrument crate|1|Open the instrument crate in the camp for the fragment tongs
 step collect|story:fragment|3|Gather the three fragments on the crater's rim
-step kill|Hyena|3|Drive the hyenas out of the badland gullies
+step kill|Dusk moth|3|Drive the dusk moths out of the badland gullies
 step collect|story:fragment|6|Gather the three fragments at the gullies' ends
 step reach|lakebed|1|Dive to the crater lake's floor
 step collect|story:fragment|9|Gather the three fragments round the star's islet (breathe in the cleft)

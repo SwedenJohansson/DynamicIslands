@@ -1018,7 +1018,7 @@ namespace DynamicIslands.Editor
 			f.name = "Field_StoryEnding";
 			HelpMark(c, HelpNotebook);
 			RectTransform t = Section(card, "CREDITS", ref height);
-			InputField title = SmallField(t, "Title on the credits (empty = the plan's name)", plan.EndingTitle, 260, "The big title on the credits screen", v => plan.EndingTitle = v.Trim());
+			InputField title = SmallField(t, "Title on the credits (optional)", plan.EndingTitle, 260, "The big title on the credits screen (empty: the plan's name)", v => plan.EndingTitle = v.Trim());
 			title.characterLimit = 80;
 			title.name = "Field_EndingTitle";
 			InputField made = SmallField(t, "Made by (names; Enter = a new line)", plan.Credits, -1, "The makers' names on the credits screen", v => plan.Credits = v.Trim());

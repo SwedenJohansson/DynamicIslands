@@ -85,7 +85,15 @@ place SmallBoulder3 - at -8 -36 ground scale=0.5 yaw=70
 place UT_MarketBasket02 - at -16 -35 ground sit
 place "Box Small" terracebox at -15 -35.3 ground sit yaw=20
 place Note_Sign labeloldwall at -21.5 -27 ground sit yaw=270
-place Creature_Boar boars at -12 -27 ground
+place Creature_Snapvine snapvine1 at -17 -25.6 ground yaw=180
+place Creature_Snapvine snapvine3 at -8.5 -25.6 ground yaw=180
+prop snapvine3 creature.count=1
+prop snapvine3 creature.respawn=0
+prop snapvine3 creature.zone=topterrace
+place Creature_Snapvine snapvine2 at -12.5 -25.5 ground yaw=180
+prop snapvine2 creature.count=1
+prop snapvine2 creature.respawn=0
+prop snapvine2 creature.zone=topterrace
 place Zone_Trigger topterrace at -12 -27 y=1.5
 
 # --- The cellar on the west flank (a radio tower room, its door east toward the saddle): the four great casks on their
@@ -209,10 +217,10 @@ prop presshouse zone.message=The press house: the great screw press, empty vats,
 prop topterrace zone.id=topterrace
 prop topterrace zone.radius=9
 prop topterrace zone.repeat=never
-prop topterrace zone.message=The Old Wall terrace - and boars, tearing at the old vines!
-prop boars creature.count=3
-prop boars creature.respawn=0
-prop boars creature.zone=topterrace
+prop topterrace zone.message=The Old Wall terrace - and three of the old vines are moving!
+prop snapvine1 creature.count=1
+prop snapvine1 creature.respawn=0
+prop snapvine1 creature.zone=topterrace
 prop cellar zone.id=cellar
 prop cellar zone.radius=5
 prop cellar zone.message=The cellar: four great casks on their cradles, an old pump in the corner, its pipes running down the rock toward the sea.
@@ -251,7 +259,7 @@ step reach|presshouse|1|Make for the white press house between the two peaks and
 step read|Tomas's letter|1|Read Tomas's letter on the long table
 step catch|Chicken|2|Catch two of Tomas's hens running wild round the press house yard
 step reach|topterrace|1|Climb to the Old Wall terrace, the first vines on the hill (its label sign stands there)
-step kill|Warthog|3|Drive the boars out of the Old Wall terrace
+step kill|Snapvine|3|Cut down the three snapvines on the Old Wall terrace
 step pages||5|Find the labels of the four terraces (with the letter, five pages)
 step reach|cellar|1|Find the cellar dug into the rock below the Old Wall terrace
 step reach|vault|1|Tap the four casks in the labels' order - and dive down to the vault the pump fills with air

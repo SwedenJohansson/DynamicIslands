@@ -179,7 +179,31 @@ namespace DynamicIslands.Editor
 			UIKit.Size(UIKit.Label(row, "", 12).gameObject, -1, -1, 1);
 			Button back = UIKit.Button(row, "Back to the plan", IslandTest.Back, "Leave the test world (not saved) and go back to this world plan", 180, 26f, 12);
 			UIKit.Primary(back);
+			bar.gameObject.AddComponent<Safe>();
 			UpdateBar();
+		}
+
+		/// <summary>The preview is for reading: no shark (it ate the raft under a reader, 12-26), and hunger, thirst and health stay full.
+		/// The test world is left unsaved, so nothing has to be put back.</summary>
+		class Safe : MonoBehaviour
+		{
+			float next;
+
+			void Update()
+			{
+				if (Time.unscaledTime < next || !Active) return;
+				next = Time.unscaledTime + 1f;
+				try
+				{
+					foreach (AI_NetworkBehavior_Shark s in FindObjectsOfType<AI_NetworkBehavior_Shark>()) s.gameObject.SetActive(false);
+					Network_Player p = RAPI.GetLocalPlayer();
+					if (p == null || p.Stats == null) return;
+					p.Stats.stat_hunger.Normal.Value = p.Stats.stat_hunger.Normal.Max;
+					p.Stats.stat_thirst.Normal.Value = p.Stats.stat_thirst.Normal.Max;
+					p.Stats.stat_health.Value = p.Stats.stat_health.Max;
+				}
+				catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [quest book] " + e.Message); }
+			}
 		}
 
 		static void UpdateBar()

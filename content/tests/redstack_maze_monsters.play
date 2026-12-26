@@ -1,0 +1,20 @@
+# Redstack Maze: the new monsters (CIPlay redstack_maze_monsters): made by mon38plays.py from swap38.json
+island Redstack Maze
+offset -0.3026 0.6476
+weather Calm
+hour 12
+at 25.3 -44.7 h=-1.7
+wait 4
+picture mon_redstack_maze_1 25.3 -1.0 -44.7 31.0 -2.9 -39.0 aim=Hammer_shrimp light
+expect animals Hammer shrimp 1
+at 26.8 -43.2 h=-2.6
+wait 6
+expect animalsmoved Hammer shrimp 1
+at 11.6 -12.1 h=-2.4
+wait 4
+picture mon_redstack_maze_2 11.6 -1.7 -12.1 19.0 -2.9 -9.0 aim=Hammer_shrimp light
+expect animals Hammer shrimp 1
+at 13.5 -11.3 h=-2.6
+wait 6
+expect animalsmoved Hammer shrimp 1
+kill Hammer shrimp

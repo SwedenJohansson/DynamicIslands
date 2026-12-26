@@ -57,11 +57,17 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   round it, a metre and more above the snow. They follow its real shape now.
 - **Fixed: leaning rocks that stood a little in the air** (builders): set down on the ground, a rock with a lean of its own rests
   on its real lowest point, in the editor and in recipes.
-- **New monsters on 38 islands of the library** (players): half of the islands that had monsters got some of the new ones in
-  place of old: giant scorpions round Dunecrown's pyramids, a silverback under the mangoes, a lion loose from the
-  circus, King Orm's guardian as a real stone giant - and in the sea a giant octopus at three wrecks, lantern eels,
-  storm jellies, a swordfish, great sea turtles and the Kraken itself, now with eight arms. The quests, notes and
-  descriptions say so too. The islands need this version of the mod.
+- **Fixed: the head start raft's Receiver didn't work** (players): from level 3 up it stood on the deck, where Raft's Receiver
+  only shows its height warning. It now stands on a second floor over the back of the raft, with its 3 antennas, a rope fence
+  and stairs up. New worlds get it; on a raft you already have, move the Receiver and the antennas one floor up.
+- **Fixed: Preview notebook wasn't a safe place to read** (island makers): the shark ate the small raft under you. No shark
+  comes there now, and hunger, thirst and health stay full.
+- **New monsters on 48 islands of the library** (players): almost two in three of the islands that had monsters got some
+  of the new ones in place of old: giant scorpions round Dunecrown's pyramids, a silverback under the mangoes, a lion
+  loose from the circus and another at the crashed plane of Kestrel Strand, giant crabs asleep on Coral Runway, King
+  Orm's guardian as a real stone giant - and in the sea a giant octopus at three wrecks, lantern eels, storm jellies, a
+  swordfish, great sea turtles and the Kraken itself, now with eight arms. The quests, notes and descriptions say so
+  too. The islands need this version of the mod.
 - **The Long Game: monsters on twelve of its islands** (players): moths by the lamps, snapvines in the green room, a giant
   toad in the wine cellar, frosthorns in the snow, storm jellies, swordfish and great sea turtles on the open water. Eleven
   islands have a boss that guards a chest of its own, with a sign that says what it does and how to get away: a warhorse,

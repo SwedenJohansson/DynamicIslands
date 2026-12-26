@@ -8,6 +8,7 @@ island Shellback
 expect step 0
 expect title The Four Scutes
 expect animals Turtle 4
+expect animals Great sea turtle 1
 expect animals Goat 3
 expect animals Dolphin 2
 expect hidden tuskchest

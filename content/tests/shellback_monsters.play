@@ -1,0 +1,13 @@
+# Shellback: the new monsters (CIPlay shellback_monsters): made by mon38plays.py from swap38.json
+island Shellback
+offset 0 0
+weather Calm
+hour 12
+at -5.7 105.7 h=-4.2
+wait 4
+picture mon_shellback_1 -5.7 -3.5 105.7 0.0 -4.7 100.0 aim=Great_sea_turtle light
+expect animals Great sea turtle 1
+at -4.2 104.2 h=-4.4
+wait 6
+expect animalsmoved Great sea turtle 1
+kill Great sea turtle
