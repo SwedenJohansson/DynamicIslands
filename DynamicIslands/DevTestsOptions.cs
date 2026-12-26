@@ -2156,6 +2156,103 @@ namespace DynamicIslands
 			if (ok) Log("PASS: barrels"); else Fail("barrels");
 		}
 
+		[ConsoleCommand(name: "CIBlueprintBarrel", docs: "Dev, world (host): a blueprint left behind on an island comes by in a blue barrel - not while the raft is near, not once it is learned or in a storage; the one that passes is followed by another; picked up it gives the blueprint once: CIBlueprintBarrel <island with a blueprint>")]
+		public static void BlueprintBarrelCommand(string[] args) { StartTest(BlueprintBarrelRoutine(args != null && args.Length > 0 ? string.Join(" ", args) : "")); }
+
+		static IEnumerator BlueprintBarrelRoutine(string island)
+		{
+			if (!LoadSceneManager.IsGameSceneLoaded || !Raft_Network.IsHost) { Fail("blueprint barrel: host, in a world"); yield break; }
+			if (!System.IO.File.Exists(IslandSpawner.PathFor(island))) { Fail("blueprint barrel: no island '" + island + "'"); yield break; }
+			bool ok = true;
+			var brought = new List<IslandWorldState.Entry>();
+			var learnedBefore = new Dictionary<Item_Base, bool>();
+			var optionsBefore = new HashSet<string>(WorldOptions.Current);
+			Raft raft = ComponentManager<Raft>.Value;
+			Network_Player me = RAPI.GetLocalPlayer();
+			try
+			{
+				BlueprintBarrels.Reset();
+				BlueprintBarrels.Hurry = 3f;
+				Vector3? spot = ScSpot(island, 300f);
+				if (!spot.HasValue) { Fail("blueprint barrel: no room"); yield break; }
+				yield return ScBring(island, spot.Value, brought);
+				IslandWorldState.Entry e = brought[0];
+				List<string> on = System.Text.RegularExpressions.Regex.Matches(PlanChecker.Saved(island).AllText, "Blueprint_[A-Za-z0-9_]+").Cast<System.Text.RegularExpressions.Match>().Select(m => m.Value).Distinct().Where(b => BlueprintSteps.Exists(b) && BlueprintSteps.Teaches(b).Count > 0).ToList();
+				Check(ref ok, on.Count > 0, island + " names " + on.Count + " blueprints: " + string.Join(", ", on.ToArray()));
+				if (on.Count == 0) yield break;
+				foreach (Item_Base i in on.SelectMany(b => BlueprintSteps.Teaches(b)).Distinct()) { learnedBefore[i] = i.settings_recipe.Learned; i.settings_recipe.Learned = false; }
+				yield return new WaitForSeconds(5f);
+				Check(ref ok, BlueprintBarrels.LeftBehind.Count == 0, "the island not reached yet: nothing comes");
+				e.State[WorldDirector.VisitKey] = new ObjectState { Active = true };
+				yield return new WaitForSeconds(5f);
+				Check(ref ok, BlueprintBarrels.LeftBehind.Count == 0, "reached, the raft still near: nothing comes");
+
+				// Sailed on
+				Vector3 away = Flat(raft.transform.position - e.Position).normalized;
+				raft.body.position = e.Position + (away.sqrMagnitude > 0.1f ? away : Vector3.forward) * (CustomIslandSpawner.LandRadius(island) + BlueprintBarrels.Beyond + 250f) + Vector3.up * (raft.body.position.y - e.Position.y);
+				for (float t = 0f; t < 30f && BlueprintBarrels.LeftBehind.Count == 0; t += 0.5f) yield return new WaitForSeconds(0.5f);
+				Check(ref ok, on.All(b => BlueprintBarrels.LeftBehind.Contains(b)), "sailed on: left behind " + string.Join(", ", BlueprintBarrels.LeftBehind.ToArray()));
+
+				// A golden roll at the same time: the blueprint wins, and stays blue
+				WorldOptions.Set(new HashSet<string>(optionsBefore) { WorldOptions.Barrels });
+				GoldenBarrels.TestKind = GoldenBarrels.Gold;
+				PickupItem_Networked first = null, second = null;
+				for (float t = 0f; t < 150f && first == null; t += 0.5f) { yield return new WaitForSeconds(0.5f); first = UnityEngine.Object.FindObjectsOfType<PickupItem_Networked>().FirstOrDefault(p => BlueprintBarrels.In(p) != null); }
+				GoldenBarrels.TestKind = null;
+				Check(ref ok, first != null, "a barrel with a blueprint in it: " + (first != null ? "#" + first.ObjectIndex + " " + BlueprintBarrels.In(first) : "none in 150 s"));
+				if (first == null) yield break;
+				Check(ref ok, GoldenBarrels.LooksSpecial(first) && GoldenBarrels.Kind(first) == GoldenBarrels.None && first.GetComponentsInChildren<Renderer>(true).Any(UpgradeParts.IsPart), "it is blue with its drawing on it, not golden");
+				Check(ref ok, (IslandInfo.Recent.LastOrDefault(s => s.Contains("blue barrel")) ?? "").Length > 0, "the players are told: " + IslandInfo.Recent.LastOrDefault(s => s.Contains("blue barrel")));
+				Vector3 at = first.transform.position;
+				yield return PlayPicture("blueprint_barrel_near", at + new Vector3(1.5f, 1.3f, 1.5f), at + Vector3.up * 0.2f);
+				at = first.transform.position;
+				yield return PlayPicture("blueprint_barrel_far", at + new Vector3(9f, 4f, 9f), at);
+
+				// It drifts past: another one
+				uint had = first.ObjectIndex;
+				for (float t = 0f; t < 150f && second == null; t += 0.5f) { yield return new WaitForSeconds(0.5f); second = UnityEngine.Object.FindObjectsOfType<PickupItem_Networked>().FirstOrDefault(p => BlueprintBarrels.In(p) != null && p.ObjectIndex != had); }
+				Check(ref ok, second != null, "not taken: another comes (" + (second != null ? "#" + second.ObjectIndex + " " + BlueprintBarrels.In(second) : "none in 150 s") + ")");
+				if (second == null) yield break;
+
+				// Taken
+				BlueprintBarrels.Hurry = 0f;
+				string bp = BlueprintBarrels.In(second);
+				int count = me.Inventory.GetItemCount(bp);
+				PickupItem item = second.GetComponent<PickupItem>();
+				me.PickupScript.PickupItem(item, true, false);
+				yield return new WaitForSeconds(1f);
+				Check(ref ok, me.Inventory.GetItemCount(bp) == count + 1, "taken: " + bp + " in the bags (" + count + " > " + me.Inventory.GetItemCount(bp) + "), banner: " + IslandInfo.LastShown);
+				BlueprintBarrels.PickedUp(me, item);
+				Check(ref ok, me.Inventory.GetItemCount(bp) == count + 1, "only once");
+				me.Inventory.RemoveItem(bp, 1);
+				BlueprintBarrels.Hurry = 3f;
+				for (float t = 0f; t < 20f && !BlueprintBarrels.LeftBehind.Contains(bp); t += 0.5f) yield return new WaitForSeconds(0.5f);
+				Check(ref ok, BlueprintBarrels.LeftBehind.Contains(bp), "lost again before it was learned: it comes again");
+				foreach (Item_Base i in BlueprintSteps.Teaches(bp)) i.settings_recipe.Learned = true;
+				yield return new WaitForSeconds(2f);
+				Check(ref ok, !BlueprintBarrels.LeftBehind.Contains(bp), "learned: it comes no more");
+
+				// Raft's own story islands are known by name
+				ScrambledBlueprints.Read();
+				List<string> names = ScrambledBlueprints.OnIslands.Values.SelectMany(v => v).Distinct().OrderBy(n => n).ToList(), known = WorldManager.AllLandmarks.Where(l => l != null).Select(l => BlueprintBarrels.RaftIslandOf(l)).Where(n => n != null).Distinct().OrderBy(n => n).ToList();
+				Check(ref ok, names.SequenceEqual(known), "Raft's islands with blueprints: " + string.Join(", ", known.ToArray()) + (names.SequenceEqual(known) ? "" : " - should be " + string.Join(", ", names.ToArray())));
+
+				// Kept with the world
+				BlueprintBarrels.ReadLine("blueprintislands", "Tangaroa,Varuna");
+				Check(ref ok, string.Join(";", BlueprintBarrels.WriteLines().ToArray()) == "@blueprintislands=Tangaroa,Varuna", "Raft's islands the raft was at are kept with the world");
+			}
+			finally
+			{
+				GoldenBarrels.TestKind = null;
+				WorldOptions.Set(optionsBefore);
+				BlueprintBarrels.Hurry = 0f;
+				BlueprintBarrels.Reset();
+				foreach (KeyValuePair<Item_Base, bool> l in learnedBefore) l.Key.settings_recipe.Learned = l.Value;
+				IslandWorldState.RemoveIds(brought.Select(e => e.Id).ToList(), true);
+			}
+			if (ok) Log("PASS: blueprint barrel"); else Fail("blueprint barrel");
+		}
+
 		#endregion
 
 		#region Storm days

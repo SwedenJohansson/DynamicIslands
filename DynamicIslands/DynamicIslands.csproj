@@ -279,6 +279,7 @@
     <Compile Include="NightDanger.cs" />
     <Compile Include="DailyQuest.cs" />
     <Compile Include="RogueShark.cs" />
+    <Compile Include="BlueprintBarrels.cs" />
     <Compile Include="GoldenBarrels.cs" />
     <Compile Include="StormDays.cs" />
     <Compile Include="LightningStrikes.cs" />

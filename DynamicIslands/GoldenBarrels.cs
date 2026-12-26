@@ -88,7 +88,7 @@ namespace DynamicIslands.Editor
 		/// <summary>This barrel's kind now (a test's forced one, else the world's roll).</summary>
 		public static int Kind(PickupItem_Networked p)
 		{
-			if (!On || !IsBarrel(p)) return None;
+			if (!On || !IsBarrel(p) || BlueprintBarrels.In(p) != null) return None;
 			int forced;
 			if (coloured.TryGetValue(p.GetInstanceID(), out forced) && forced < 0) return -forced;
 			return KindOf(WorldOptions.Seed, p.ObjectIndex);
@@ -100,7 +100,7 @@ namespace DynamicIslands.Editor
 			if (p == null) return;
 			int id = p.GetInstanceID();
 			int kind = None;
-			if (On && IsBarrel(p)) kind = TestKind ?? KindOf(WorldOptions.Seed, p.ObjectIndex);
+			if (On && IsBarrel(p) && BlueprintBarrels.In(p) == null) kind = TestKind ?? KindOf(WorldOptions.Seed, p.ObjectIndex);
 			int was;
 			bool had = coloured.TryGetValue(id, out was);
 			if (kind == None) { if (had) { Paint(p, Color.white, false); coloured.Remove(id); } return; }
@@ -220,7 +220,8 @@ namespace DynamicIslands.Editor
 	{
 		static void Postfix(PickupItem_Networked __result)
 		{
-			try { GoldenBarrels.OnSpawned(__result); }
+			// (first whether it carries a blueprint: that one is blue, never silver or golden)
+			try { BlueprintBarrels.OnSpawned(__result); GoldenBarrels.OnSpawned(__result); BlueprintBarrels.Dress(__result); }
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [barrels] " + e.Message); }
 		}
 	}
@@ -230,7 +231,7 @@ namespace DynamicIslands.Editor
 	{
 		static void Postfix(Pickup __instance, PickupItem item)
 		{
-			try { GoldenBarrels.PickedUp(Traverse.Create(__instance).Field("playerNetwork").GetValue<Network_Player>(), item); }
+			try { Network_Player by = Traverse.Create(__instance).Field("playerNetwork").GetValue<Network_Player>(); BlueprintBarrels.PickedUp(by, item); GoldenBarrels.PickedUp(by, item); }
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [barrels] " + e.Message); }
 		}
 	}

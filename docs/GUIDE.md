@@ -374,6 +374,11 @@ The builder of an island can give it much more than land (see [section 5](#5-mak
   trash cubes and trade coins, and any of Raft's story blueprints you missed). Tangaroa's vending machine sells
   Tangaroa's plants for its tokens. Both keep their stock with the world, the same for every player
   ([5.3](#53-chests-and-loot)).
+- **Blueprints you left behind come after you:** when you have sailed on from an island and one of its blueprints was
+  never found, a **blue barrel** with a rolled drawing on it comes drifting towards the raft some minutes later, and a
+  message says which blueprint is in it. Fish it out like any barrel. If it gets past you another one comes, until
+  somebody on the raft has the blueprint, so none can be missed for good. (The details are in
+  [5.3](#53-chests-and-loot).)
 
 ![Reading a note](images/world-note.jpg)
 *A note found on an island ("Warthogs live here. Bring a spear."), its title in Raft's lettering and its text on Raft's light tan, as the journal shows its pages. Press E, Tab or Esc to close it.*
@@ -1812,6 +1817,15 @@ the player already has. Each store keeps its own stock: what is sold is saved wi
 player (buying together works: a joined player's purchase goes through the host). Put it on the ground (**Ground**), on
 a flat open spot with room in front of the counter. In an island recipe: `store [alias] at x z ground`.
 
+**Blueprints left behind (blue barrels).** Every blueprint an island gives comes back if the players miss it: nothing
+has to be set, it works for every island in a world. The raft must have been away from the island (more than 350 m from
+its shore) for 8 minutes, or 40 minutes while the island's quest isn't done, since the blueprint may be its reward.
+Then the blueprints that nobody has learned, no player carries and no storage holds come one at a time, each in one of
+Raft's own drifting barrels: blue, with a rolled drawing on the lid. They come at least 4 minutes apart, again and
+again, until somebody has the blueprint. Never before the players have been at the island, so a storyline's order
+stays. In a world with a main story, Raft's own story islands do the same. `BlueprintBarrels` in the console lists what
+is left behind now.
+
 **Raft's vending machine (Tangaroa's).** The **Islands** list also has **VendingMachine**: the vending machine of
 Tangaroa's glass domes, and in a world it **works** as there. Its six buttons sell Raft's goods at Raft's prices: two
 of one of Tangaroa's six plants for **one Tangaroa token** each. Press a button with a token on you (tokens are the
@@ -2061,7 +2075,8 @@ blueprints first; empty = any of Raft's story blueprints). A player has it when 
 learned it at the research table, and the step counts while that player is at the island. So put the blueprint on the
 island (a chest's loot, or lying about) and the step asks the player to find it. A player who missed it - or learned it
 somewhere else - is not stuck: learned counts too, and every **Raft store** (5.3) sells the story blueprints a player
-hasn't got, one of each, for 6 trash cubes. Check and the plan checker say when a blueprint step names a blueprint
+hasn't got, one of each, for 6 trash cubes. What is still missing when the raft sails on comes after it in a blue
+barrel (5.3). Check and the plan checker say when a blueprint step names a blueprint
 Raft doesn't have, or one no island of the plan gives.
 
 **Collect and find-pages steps** count what the whole crew holds, and finish while a player is at the island - so the
@@ -4743,6 +4758,7 @@ Press **F10** for RML's console.
 | `UpgradeTable` | World | The upgrade research table (option Extra upgrades): what this world has researched and learned there |
 | `RogueShark` / `RogueShark spawn` / `RogueShark giant` | World | The rogue shark (option Rogue shark): alive or not, giant or not, and the day before which none comes / one now, or a giant one now (host) |
 | `Barrels` / `Barrels roll <index> [<to>]` | World | The barrels in the sea now and which are silver or golden (option Silver & golden barrels) / what the barrel with that index is in this world (with `<to>`: the silver and golden ones in the range) |
+| `BlueprintBarrels` | World (host) | The blueprints left behind on islands the players have been to, and the blue barrels in the sea that carry one |
 | `StormSeas` / `StormSeas break` | World | The weather now, the raft's rocking, the storms counted, the floors broken and the edge foundations (option Storm seas) / (host, for tests) break an edge floor now |
 | `StormDays` / `StormDays roll <from> <to>` | World | Whether today is a storm day, the next one, the weather and the shark's factor (option Storm days) / the storm days between two days |
 | `GlowSea` / `GlowSea roll <from> <to>` | World | Whether tonight glows, the next glowing night, the glow and the fishing wait's factor (option Bioluminescent sea) / the glowing nights between two days |

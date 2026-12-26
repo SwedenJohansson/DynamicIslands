@@ -17,6 +17,10 @@ namespace DynamicIslands.Editor
 				"gem .44,0,0 .05,.055 r=0,0,-90 spin=4 m=red;cyl 0,.497,0 .25,.03 n=24 *y m=brass;ring 0,.514,0 .235,.013 n=24 *y m=#fff0b0/brass;" +
 				"ball .175,.518,0 .02 n=8 spin=8 *y m=white;gem 0,.51,0 .085,.075 *y m=red;turn 0,45,0;box .428,0,0 .018,.32,.05 b=.005 spin=4 m=#fff0b0/brass;" +
 				"pipe .016 .395,.11,-.1 .44,.09,-.085 .47,.02,-.05 .476,0,0 .47,.02,.05 .44,.09,.085 .395,.11,.1 spin=4 n=6 m=rope" },
+			{ "BarrelBlueprint",
+				"tube 0,.19,0 .434,.06,.03 n=28 *y m=#3f86e8/steel;tube 0,.462,0 .394,.09,.045 n=28 *y m=#3f86e8/steel;cyl 0,.497,0 .2,.024 n=22 *y m=#dfe9ff/rope;" +
+				"cyl 0,.575,0 .062,.6 r=0,0,90 n=16 *y m=#eaf1ff/rope;cyl 0,.575,0 .045,.62 r=0,0,90 n=12 *y m=#3f6fc8/rope;ring .16,.575,0 .066,.013 r=0,0,90 n=14 *y m=rope;ring -.16,.575,0 .066,.013 r=0,0,90 n=14 *y m=rope;" +
+				"box .43,0,0 .016,.2,.26 b=.004 spin=4 m=#3f6fc8/rope;box .44,.035,0 .008,.012,.2 spin=4 m=white;box .44,-.035,0 .008,.012,.2 spin=4 m=white;box .44,0,.05 .008,.14,.012 spin=4 m=white;box .44,0,-.05 .008,.14,.012 spin=4 m=white" },
 			{ "BarrelSilver",
 				"tube 0,.19,0 .432,.05,.028 n=28 *y m=steel;tube 0,.462,0 .392,.085,.045 n=28 *y m=steel;dome .434,.19,0 .015,.012 r=0,0,-90 n=8 spin=10 *y m=iron;" +
 				"box .427,0,0 .018,.34,.07 b=.005 spin=2 m=steel;cyl .43,0,0 .066,.026 r=0,0,90 n=14 spin=2 m=steel;" +
