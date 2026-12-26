@@ -1414,7 +1414,7 @@ place Loot_ChestSmall lend3 at -13.2 -7.6 h=7.7 yaw=0
 loot lend3 ZiplineTool*1
 prop lend3 note.title=Hooks for a Line
 prop lend3 loot.refill=1
-place Zone_Trigger sandland at -13 20.5 ground
+place Zone_Trigger sandland at -13.4 15.5 ground
 prop sandland obj.name=sandland
 prop sandland zone.id=The Sand Under Her Bow
 prop sandland zone.radius=9
@@ -1922,6 +1922,10 @@ prop ned on.choice4=give||Cooked_Mackerel*2\nmessage||Ned: Here. Still warm from
 # --- monsters (monadd.py) ---
 place Creature_MantisShrimp hammershrimp at 24 100 ground y=0.6
 prop hammershrimp creature.count=1
+place Creature_Swordfish swordfish at -96 -72 ground y=4
+prop swordfish creature.count=1
+place Creature_SeaTurtle reefturtle at -4 -104 ground y=0.8
+prop reefturtle creature.count=1
 # --- end monsters ---
 # hanging rocks
 clear at 15.3 4.6 r=1.2 all only=^SmallRock_02\b

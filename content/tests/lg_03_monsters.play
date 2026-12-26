@@ -5,6 +5,16 @@ weather Calm
 hour 12
 at 20.7 93.8
 wait 4
-picture mon03_1 20.7 +1.6 93.8 24.0 +0.8 100.0 aim=Hammer shrimp light
+picture mon03_1 20.7 +1.6 93.8 24.0 +0.8 100.0 aim=Hammer_shrimp light
+at -89.7 -68.9
+wait 4
+picture mon03_2 -89.7 +1.6 -68.9 -96.0 +0.8 -72.0 aim=Swordfish light
+at -4.7 -97.0
+wait 4
+picture mon03_3 -4.7 +1.6 -97.0 -4.0 +0.8 -104.0 aim=Great_sea_turtle light
 expect animals Hammer shrimp 1
+expect animals Swordfish 1
+expect animals Great sea turtle 1
 kill Hammer shrimp
+kill Swordfish
+kill Great sea turtle
