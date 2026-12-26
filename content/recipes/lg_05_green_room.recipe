@@ -2298,6 +2298,21 @@ place Creature_Snapvine snapvine1 at 31 16 ground yaw=200
 place Creature_Snapvine snapvine2 at -35 22 ground yaw=90
 place Creature_Snapvine snapvine3 at 79 -8 ground yaw=270
 place Creature_Snapvine snapvine4 at -80 -8 ground yaw=90
+place Creature_Gorilla oldmoss at -2 -77 ground yaw=0
+prop oldmoss obj.name=the Understudy
+prop oldmoss creature.count=1
+prop oldmoss creature.size=1.4
+prop oldmoss creature.health=4
+prop oldmoss creature.damage=1.25
+prop oldmoss creature.respawn=0
+prop oldmoss boss.phase=0.5
+prop oldmoss on.defeat=message||The Understudy sits down, puts his chin on his fist and closes his eyes. Mr. Tack would have called it his best scene.
+place Loot_Chest propbox at 3 -83 ground yaw=330 sit
+loot propbox TitaniumIngot*2;CircuitBoard*2;Bolt*6;Hinge*4;TradeToken*4
+prop propbox note.title=The Company's Savings
+prop propbox loot.refill=0
+place Note_Sign apesign at -2 -60 ground yaw=5 sit
+note apesign The Understudy | We hired a man in an ape suit for Act Three. The man went home in the second year.\n\nThis is not the man.\n\nWhen he POUNDS the ground, be somewhere else. When he RUNS, he runs straight. He knows every line of the play and is still waiting for his cue. - O.V.
 # --- end monsters ---
 # hanging rocks
 clear at -1.6 64.2 r=1.2 all only=^SmallRock_02\b

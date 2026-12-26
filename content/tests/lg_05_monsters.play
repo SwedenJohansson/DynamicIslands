@@ -15,5 +15,19 @@ picture mon05_3 72.0 +2.2 -7.7 79.0 +1 -8.0 aim=Snapvine light
 at -66.4 -4.8
 wait 4
 picture mon05_4 -73.2 +2.2 -6.4 -80.0 +1 -8.0 aim=Snapvine light
+at -0.8 -63.1
+wait 4
+picture mon05_5 -1.4 +2.2 -70.0 -2.0 +1 -77.0 aim=Silverback light
 expect animals Snapvine 4
+expect animals Silverback 1
+walk 0.0 -54.0 to -1.5 -58.5
+read The Understudy
+picture mon05_sign -2.6 +2.4 -57.2 3.0 +1.2 -83.0 light
 kill Snapvine
+kill Silverback
+expect message The Understudy sits down, puts his
+walk -0.8 -59.7 to 2.6 -81.2
+picture mon05_box 6.0 +1.8 -81.0 3.0 +0.4 -83.0 light
+openat 3.0 -83.0
+expect item TitaniumIngot 2
+walk 2.6 -81.2 to -0.8 -59.7

@@ -2738,6 +2738,26 @@ place Creature_StormJelly stormjellies at -48 -120 ground y=2.6
 prop stormjellies creature.count=3
 place Creature_MantisShrimp reefshrimp at 108 60 ground y=0.6
 prop reefshrimp creature.count=1
+place Creature_GiantOctopus inkwell at 88 -116 ground y=0.6 yaw=300
+prop inkwell obj.name=the Inkwell
+prop inkwell creature.count=1
+prop inkwell creature.size=1.6
+prop inkwell creature.health=4
+prop inkwell creature.damage=1.25
+prop inkwell creature.respawn=0
+prop inkwell boss.phase=0.5
+prop inkwell on.defeat=message||The Inkwell goes white, then grey, then flat. The water clears, and there is the boat that never came home.
+place BoatStranded inkboat at 92 -113 ground yaw=60 sit
+place Loot_Chest inkbox at 94 -121 ground yaw=300 sit
+loot inkbox TitaniumIngot*3;CircuitBoard*3;Battery_Advanced*1;HealingSalve_Good*2;TradeToken*5
+prop inkbox note.title=What the Boat Carried
+prop inkbox loot.refill=0
+place Note_Sign inksign at 52 -80 ground yaw=315 sit
+note inksign Don't Fish Here | Out from this sign a boat went down with a good box in it, and something moved in.\n\nIt holds on to you with its ARMS, and then it lets go of the INK, and then you see nothing. Swim up out of the ink. It stays by the floor.\n\nFor the box you need air for a long dive. For the something, more than that. - Marit
+place Creature_Swordfish swordfish at -140 -28 ground y=3.5
+prop swordfish creature.count=1
+place Creature_SeaTurtle reefturtle at -24 132 ground y=1
+prop reefturtle creature.count=1
 # --- end monsters ---
 # hanging rocks
 clear at -64.7 29.1 r=1.2 all only=^SmallRock_02\b

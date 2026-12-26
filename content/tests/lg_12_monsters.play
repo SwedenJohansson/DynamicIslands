@@ -5,11 +5,33 @@ weather Calm
 hour 12
 at -42.4 -112.9
 wait 4
-picture mon12_1 -42.4 +1.6 -112.9 -48.0 +0.8 -120.0 aim=Storm jelly light
+picture mon12_1 -42.4 +1.6 -112.9 -48.0 +0.8 -120.0 aim=Storm_jelly light
 at 103.8 54.4
 wait 4
-picture mon12_2 103.8 +1.6 54.4 108.0 +0.8 60.0 aim=Hammer shrimp light
+picture mon12_2 103.8 +1.6 54.4 108.0 +0.8 60.0 aim=Hammer_shrimp light
+at 82.6 -111.6
+wait 4
+picture mon12_3 82.6 +1.6 -111.6 88.0 +0.8 -116.0 aim=Giant_octopus light
+at -133.3 -25.8
+wait 4
+picture mon12_4 -133.3 +1.6 -25.8 -140.0 +0.8 -28.0 aim=Swordfish light
+at -21.6 125.4
+wait 4
+picture mon12_5 -21.6 +1.6 125.4 -24.0 +0.8 132.0 aim=Great_sea_turtle light
 expect animals Storm jelly 3
 expect animals Hammer shrimp 1
+expect animals Giant octopus 1
+expect animals Swordfish 1
+expect animals Great sea turtle 1
+walk 22.0 -62.0 to 50.6 -79.2
+read Don't Fish Here
+picture mon12_sign 47.0 +2.4 -75.1 94.0 +1.2 -121.0 light
 kill Storm jelly
 kill Hammer shrimp
+kill Giant octopus
+kill Swordfish
+kill Great sea turtle
+expect message The Inkwell goes white, then grey
+picture mon12_box 97.0 +1.8 -119.0 94.0 +0.4 -121.0 light
+openat 94.0 -121.0
+expect item TitaniumIngot 3
