@@ -1,0 +1,10 @@
+# Firedance Isle: the new monsters (CIPlay firedance_isle_monsters): made by mon38plays.py from swap38.json
+island Firedance Isle
+offset 0 0
+weather Calm
+hour 12
+at 32.0 18.0
+wait 4
+picture mon_firedance_isle_1 32.0 +2.2 14.0 32.0 +1 4.0 aim=Stone_giant light
+expect animals Stone giant 1
+kill Stone giant

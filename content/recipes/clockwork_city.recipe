@@ -158,6 +158,8 @@ place Zone_Atmosphere crypbubbles at -3 2 y=2.4
 place Creature_PufferFish puffers at -3 0 y=1.5
 pop
 place Zone_Trigger undercroft at -25 30 h=-5.5
+place Creature_MantisShrimp shrimp at -63 46 ground y=0.6
+prop shrimp creature.count=1
 
 # --- The observatory on the highest stack: a room of glass all round (its door south), the telescope, the thief's diary on
 # a bench, his stash; the screechers wait; the landing; the last shuttle's lever --------------------------------------------
@@ -406,7 +408,7 @@ prop clockroom zone.message=The clock room: an empty heart of cogs, a panel of h
 prop vault zone.id=vault
 prop vault zone.radius=2.5
 prop vault zone.message=The founder's vault under the tower, ticking softly all round you.
-prop puffers creature.count=2
+prop puffers creature.count=1
 prop hens creature.count=3
 prop goats creature.count=3
 prop turtles creature.count=2

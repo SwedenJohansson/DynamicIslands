@@ -117,7 +117,7 @@ place Loot_SunkenBarrel wreckbarrel at -26 -96 ground
 call shallows r=102 deep=5 n=1 seed=7840
 
 # ===== Monsters: hyenas round the pyramids, a screecher over the ridge (the rats are in the tomb) =====================
-place Creature_Hyena hyenas at -20 30 ground
+place Creature_GiantScorpion scorpions at -28 10 ground
 place Creature_StoneBird screecher at 60 0 h=30
 
 # ===== Raft's features: dirt, a buried tin in the sand, a chest under vines at the oasis ================================
@@ -128,7 +128,7 @@ call vinecache x=-50 z=-30 r=10 seed=7843 items=Rope*3;Clay*4;CopperOre*2
 # ===== Settings, notes, loot (no quest) ===================================================================================
 info title=Dunecrown Isle
 info author=Custom Islands
-info description=A big desert island with a great stepped pyramid and a smaller one, a tomb dug into the rock, an oasis among palms and a smoking ridge of black rock. A boat wrecked on the sea floor. Hyenas, rats and a screecher. No quest.
+info description=A big desert island with a great stepped pyramid and a smaller one, a tomb dug into the rock, an oasis among palms and a smoking ridge of black rock. A boat wrecked on the sea floor. Giant scorpions, rats and a screecher. No quest.
 
 note stairsign Stone at the stair | THE KING CLIMBS ALONE\nWhat he took up, he keeps.
 note crownchest The king's chest | The chest at the top of the great pyramid: copper, titanium, leather - and a feather from some bird that nests up here.
@@ -138,7 +138,7 @@ note tombtablet Tomb tablet | HERE LIES THE KEEPER OF THE CROWN\nHe kept the oas
 note tombchest Sealed coffer | The coffer in the tomb, its seal long broken by the rats: metal, rope, glass beads, a little clay.
 loot tombchest MetalIngot*3;Rope*3;Glass*2;Clay*3
 prop tombchest loot.refill=0
-note caravanledger The caravan master's ledger | DUNECROWN\n\nWater at the oasis, sweet. Palms, and shade enough for the camels.\nThe dogs circle the pyramids at dusk. Kept the fire high.\nThe black ridge smokes all night and the ground is warm. Nobody goes up.\nThe boy went into the tomb. He came out with a rat bite and a story.
+note caravanledger The caravan master's ledger | DUNECROWN\n\nWater at the oasis, sweet. Palms, and shade enough for the camels.\nThe scorpions come out round the pyramids at dusk, big as calves. Kept the fire high.\nThe black ridge smokes all night and the ground is warm. Nobody goes up.\nThe boy went into the tomb. He came out with a rat bite and a story.
 note caravanchest Caravan chest | The caravan's chest: rope, plastic, seeds, a sweep net.
 loot caravanchest Rope*2;Plastic*3;Seed_Banana*2;SweepNet*1
 prop caravanchest loot.refill=0
@@ -148,7 +148,7 @@ prop ridgebarrel loot.refill=0
 note wreckbarrel Barrel by the wreck | A barrel from the wreck south of the island, still sealed: nails, hinges, rope.
 loot wreckbarrel Nail*10;Hinge*2;Rope*2
 prop wreckbarrel loot.refill=0
-prop hyenas creature.count=3
+prop scorpions creature.count=2
 prop rats creature.count=2
 
 save Dunecrown Isle

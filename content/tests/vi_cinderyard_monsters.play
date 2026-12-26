@@ -1,0 +1,13 @@
+# Cinderyard: the new monsters (CIPlay vi_cinderyard_monsters): made by mon38plays.py from swap38.json
+island Cinderyard
+offset 0 0
+weather Calm
+hour 12
+at 19.6 -22.9
+wait 4
+picture mon_vi_cinderyard_1 21.9 +2.2 -17.4 25.0 +1 -10.0 aim=Giant_scorpion light
+expect animals Giant scorpion 1
+at 22.7 -15.5
+wait 6
+expect animalsmoved Giant scorpion 1
+kill Giant scorpion

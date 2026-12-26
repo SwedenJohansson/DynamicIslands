@@ -1,0 +1,13 @@
+# Mango Dell: the new monsters (CIPlay mango_dell_monsters): made by mon38plays.py from swap38.json
+island Mango Dell
+offset 0 0
+weather Calm
+hour 12
+at 11.9 -2.6
+wait 4
+picture mon_mango_dell_1 6.4 +2.2 -4.9 -1.0 +1 -8.0 aim=Silverback light
+expect animals Silverback 1
+at 4.5 -5.7
+wait 6
+expect animalsmoved Silverback 1
+kill Silverback

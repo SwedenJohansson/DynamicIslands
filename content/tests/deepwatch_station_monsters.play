@@ -1,0 +1,13 @@
+# Deepwatch Station: the new monsters (CIPlay deepwatch_station_monsters): made by mon38plays.py from swap38.json
+island Deepwatch Station
+offset 0 0
+weather Calm
+hour 12
+at -3.0 -15.0 h=7.3
+wait 4
+picture mon_deepwatch_station_1 -3.0 8.0 -15.0 5.0 6.8 -15.0 aim=Lantern_eel light
+expect animals Lantern eel 1
+at -1.0 -15.0 h=7.1
+wait 6
+expect animalsmoved Lantern eel 1
+kill Lantern eel

@@ -1,7 +1,7 @@
 # Whitecap Depot - a new medium island of the library (ROADMAP 3e VI2), a vehicle island with a quest
 # A snowfield island where a supply company kept its sled depot: the snowmobile shed with three sleds out in the yard,
 # a van snowed in to its wheels, a bunk caravan, the power hut, the shed locker on a winch lever. A driver took the fourth
-# sled out to the old igloo in a whiteout and never came back; a polar bear sleeps by her sled. A lookout over the yard,
+# sled out to the old igloo in a whiteout and never came back; a frosthorn sleeps by the igloo. A lookout over the yard,
 # a cave in the north snow.
 #
 # Built by the recipe player (CIRecipe vi_whitecap_depot) through the editor's own operations. Points: the depot yard
@@ -70,7 +70,7 @@ place TP_Moontown_TarpCrate02 - at -7 -13 ground sit yaw=70
 place Placeable_Lantern_FireBasket - at 2 -2 ground sit
 place Zone_Trigger depotyard at 0 -4 ground y=1
 
-# ===== The igloo camp: Maren's sled and her box, her note, the bear ======================================================================
+# ===== The igloo camp: Maren's sled and her box, her note, the frosthorn ======================================================================
 place TP_Igloo_Small_1 - at 25 -23 ground sit yaw=220
 place TP_SnowVehicle02 marensled at 19 -16 ground sit yaw=130
 place Loot_Chest marenbox at 21 -18 ground sit yaw=300
@@ -78,9 +78,9 @@ place Note_Paper marennote at 24 -19 ground sit yaw=40
 place Zone_Trigger igloocamp at 23 -21 ground y=1
 place TP_Moontown_Barrel04 - at 20 -20 ground sit
 place TP_SnowDrift03 - at 27 -18 ground sit yaw=60
-place Creature_PolarBear polarbear at 23 -26 ground
-prop polarbear creature.count=1
-prop polarbear creature.respawn=0
+place Creature_Frosthorn frosthorn at 22.3 -29.4 ground
+prop frosthorn creature.count=1
+prop frosthorn creature.respawn=0
 
 # ===== The lookout over the yard, the cave in the north snow =================================================================
 call lookout x=-20 z=-18 h=5 al=lookoutchest
@@ -101,12 +101,12 @@ call shallows r=74 deep=5 n=2 seed=864
 
 info title=Whitecap Depot
 info author=Custom Islands
-info description=A snowfield island with a sled depot on it: the snowmobile shed and four sleds in the yard, a van snowed in to its wheels, a bunk caravan, a power hut. Out by an old igloo the fourth sled stands where its driver left it in a whiteout, and a polar bear sleeps beside it.
+info description=A snowfield island with a sled depot on it: the snowmobile shed and four sleds in the yard, a van snowed in to its wheels, a bunk caravan, a power hut. Out by an old igloo the fourth sled stands where its driver left it in a whiteout, and a frosthorn has made its bed beside it.
 
 story shedkey|The shed winch key|quest:Varuna_CraneKey|Maren's key to the sled shed winch, from the box on her sled.
 story shedopen|The shed locker down|Placeable_Lantern_Metal|You turned the winch key and the shed locker came down off its hooks.
 
-note depotlog Depot log | WHITECAP DEPOT - SLED LOG\n\nSleds 1-3 in. Sled 4 out with Maren to check the fuel at the old igloo. Whiteout came down at noon.\n\nMaren not back. Sled 4 not back. She has the winch key, so the locker stays up on its hooks with the winter pay in it.\n\nSomeone go out to the igloo when it clears. Mind the bear.
+note depotlog Depot log | WHITECAP DEPOT - SLED LOG\n\nSleds 1-3 in. Sled 4 out with Maren to check the fuel at the old igloo. Whiteout came down at noon.\n\nMaren not back. Sled 4 not back. She has the winch key, so the locker stays up on its hooks with the winter pay in it.\n\nSomeone go out to the igloo when it clears. Mind the old frosthorn.
 note marennote Maren's note | Pinned under a stone by the igloo: Whiteout. Sled's dead - the cold took the battery. Walking the coast back to the depot, keeping to the shore. Key's in my box on the sled. Don't wait. - M.
 note marenbox Maren's sled box | The box on the back of sled 4: a thermos, flares gone damp, and the shed winch key on a red cord.
 loot marenbox story:shedkey*1;Rope*2;Wool*2
@@ -141,7 +141,7 @@ quest intro=A sled depot in the snow with one sled missing from its row. Walk in
 step reach|depot_yard|1|Walk into the depot yard, by the row of sleds and the sled shed
 step read|Depot log|1|Read the depot log on the board
 step reach|igloo_camp|1|Go out to the old igloo
-step kill|Polar bear|1|Drive the polar bear away from the sled
+step kill|Frosthorn|1|Drive the frosthorn away from the sled
 step read|Maren's note|1|Read the note by the igloo
 step open|Maren's sled box|1|Open the box on Maren's sled
 step collect|story:shedopen|1|Turn the winch key by the sled shed

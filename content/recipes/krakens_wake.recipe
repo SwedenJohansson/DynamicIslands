@@ -153,8 +153,8 @@ place UT_LightBottle03 - at 77 -29.5 h=-30 sit yaw=-30
 place UT_LightBottle03 - at 80.5 -32 h=-30 sit yaw=80
 place UT_LightBottle03 - at 78.5 -33 h=-30 sit yaw=10
 place UT_LightBottle03 - at 76.5 -32 h=-30 sit yaw=-70
-place Creature_AnglerFish kraken at 80 -28 h=-23
-place Creature_AnglerFish brood at 76 -33 h=-26
+place Creature_GiantOctopus kraken at 84 -30 h=-24
+place Creature_GiantOctopus brood at 88 -34 h=-27
 place Zone_Trigger lair at 72 -34 h=-18
 place Zone_Atmosphere trenchdark at 78 -30 h=-22
 place Zone_Sound trenchsound at 78 -30 h=-20
@@ -226,22 +226,25 @@ prop wakebarrel2 loot.refill=0
 prop harpoon obj.name=harpoon
 prop harpoon beh.use=Lock the three parts into the harpoon gun and lay it on the trench
 prop harpoon if.use=quest|6\ntake|story:harpoonpart|3
-prop harpoon on.use=message||Breech, spring, harpoon - the gun locks together and swings out over the trench. The water there darkens - and far below, a light comes up, and another, and another.\nsignal||armed\nshow|kraken\nshow|brood\nsound||event:/exploring/utopia/harpoon_fire\nwait|2\nsound||event:/exploring/utopia/harpoon_impact
+prop harpoon on.use=message||Breech, spring, harpoon - the gun locks together and swings out over the trench. The water there darkens - and far below an eye opens, as wide as a hatch, and then smaller ones round it.\nsignal||armed\nshow|kraken\nshow|brood\nsound||event:/exploring/utopia/harpoon_fire\nwait|2\nsound||event:/exploring/utopia/harpoon_impact
 prop harpoon else.use=message||A harpoon gun's mount with nothing on it. The warning said the parts are in the gunners' chests along the wake.
+prop kraken creature.count=1
+prop kraken creature.size=1.6
+prop kraken creature.health=4
+prop kraken creature.damage=1.3
+prop kraken boss.phase=0.5
+prop kraken tint.color=#7a2a3a
+prop kraken tint.amount=0.3
 prop kraken obj.name=kraken
 prop kraken beh.hidden=1
-prop kraken creature.count=1
-prop kraken creature.size=2.5
-prop kraken creature.health=4
-prop kraken creature.damage=2.5
 prop kraken creature.respawn=0
-prop kraken tint.color=#3a1a3a
-prop kraken tint.amount=0.6
-prop kraken on.defeat=signal||krakendead\nmessage||The great light goes out in the trench. Something huge sinks out of sight, slowly, into the dark - and the Sovereign's rigging sags off her admiral's chest.
+prop kraken on.defeat=signal||krakendead\nmessage||The great arms let go, one after another. Something huge sinks out of sight, slowly, into the dark - and the Sovereign's rigging sags off her admiral's chest.
+prop brood creature.count=3
+prop brood creature.size=0.6
+prop brood creature.health=0.4
+prop brood creature.damage=0.5
 prop brood obj.name=brood
 prop brood beh.hidden=1
-prop brood creature.count=3
-prop brood creature.size=1.1
 prop brood creature.respawn=0
 
 prop lookout zone.id=lookout
@@ -280,7 +283,7 @@ step collect|story:harpoonpart|3|Salvage the three harpoon gun parts from the gu
 step reach|battery|1|Reach the harpoon battery on the last islet
 step read|Battery gunner's log|1|Read the gunner's log on the battery
 step reach|lair|1|Arm the harpoon gun and dive into the trench where the wake ends
-step kill|Angler fish|4|Face the Kraken and its brood in the trench
+step kill|Giant octopus|4|Face the Kraken and its brood in the trench
 step open|Admiral's sea chest|1|Open the admiral's sea chest on the flagship at the trench's lip
 quest done=The wake is ended. Whatever lived in the trench lives there no longer, and the admiral's squadron rests in a line along the reef, all five ships accounted for.
 quest reward=Rope*6;MetalIngot*6;OxygenBottle*2

@@ -18,7 +18,10 @@ read The festival invitation
 expect step 2
 open Tail box
 expect step 3
-kill Roach
+wait 2
+picture mon_ribcage_reef_1 -0.1 +2.4 -2.4 3.0 +1 5.0 aim=Giant_crab light
+expect animals Giant crab 2
+kill Giant crab
 expect step 4
 open First song shell
 expect step 5

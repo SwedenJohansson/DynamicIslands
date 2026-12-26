@@ -1,0 +1,13 @@
+# Whitecap Depot: the new monsters (CIPlay vi_whitecap_depot_monsters): made by mon38plays.py from swap38.json
+island Whitecap Depot
+offset 0 0
+weather Calm
+hour 12
+at 22.3 -43.4
+wait 4
+picture mon_vi_whitecap_depot_1 22.3 +2.2 -37.4 22.3 +1 -29.4 aim=Frosthorn light
+expect animals Frosthorn 1
+at 22.3 -35.4
+wait 6
+expect animalsmoved Frosthorn 1
+kill Frosthorn

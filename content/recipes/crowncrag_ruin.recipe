@@ -80,7 +80,8 @@ place Placeable_Lantern_FireBasket - at 4 4 ground sit
 place Placeable_Lantern_FireBasket - at 16 4 ground sit
 place Creature_Rat rats at 12 2 ground
 prop rats creature.count=3
-place Creature_StoneBird screecher at {10+11.5*cos(45)} {6+11.5*sin(45)} h=20
+place Creature_Warhorse warhorse at 32 -18 ground
+prop warhorse creature.count=1
 place Bird_Nest - at {10+10*cos(90)} {6+10*sin(90)} h=10 sit yaw=40
 
 # ===== The village: three cottages, the well, the fire and woodpile, the field and its scarecrow, hens ===================
@@ -126,7 +127,7 @@ prop turtles creature.count=2
 
 info title=Crowncrag Ruin
 info author=Custom Islands
-info description=A castle crumbled on a green crag - its stone ring, two broken towers, a lookout of planks in the court and the cellar hatch - and below it a village of three cottages round a well. A cave under the north shore. Rats in the ruin, a screecher on the towers. No quest - an island to explore.
+info description=A castle crumbled on a green crag - its stone ring, two broken towers, a lookout of planks in the court and the cellar hatch - and below it a village of three cottages round a well. A cave under the north shore. Rats in the ruin, and on the meadow below it a black horse in old armour that nobody has come back for. No quest - an island to explore.
 
 note lookoutchest Chest on the lookout | Whoever kept watch from the old walls left his things up here: a spyglass with no glass, rope, nails.
 loot lookoutchest Rope*3;Nail*12;Plank*6;Feather*3

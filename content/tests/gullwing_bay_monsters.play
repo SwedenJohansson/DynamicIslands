@@ -1,0 +1,13 @@
+# Gullwing Bay: the new monsters (CIPlay gullwing_bay_monsters): made by mon38plays.py from swap38.json
+island Gullwing Bay
+offset 0.0084 -5.2062
+weather Calm
+hour 12
+at -9.4 19.9 h=-6.8
+wait 4
+picture mon_gullwing_bay_1 -9.4 -6.1 19.9 -2.0 -7.4 23.0 aim=Giant_octopus light
+expect animals Giant octopus 1
+at -7.5 20.7 h=-7.1
+wait 6
+expect animalsmoved Giant octopus 1
+kill Giant octopus

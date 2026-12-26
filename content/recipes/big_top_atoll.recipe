@@ -78,7 +78,7 @@ place UT_DogCage_Medium02 - at -26.5 -44 ground sit yaw=90
 place UT_DogCage_Medium02 - at -23 -44 ground sit yaw=80
 place "VG_DecorationPrefabBase_WoodenBoxes_ShortRect Variant" - at -30 -40.5 ground sit
 place Zone_Trigger cages at -27 -43 y=1.5
-place Creature_Hyena hyenas at -28 -47 ground
+place Creature_Lion lion at -28 -47 ground
 
 # --- The loose beasts round the ring: two llamas on the west, one on the north, two goats on the east near the rig -----
 place Creature_Llama llamas1 at -48 0 ground
@@ -147,12 +147,12 @@ call shallows r=83 deep=5 n=1
 # ===== Settings, story items, notes, behaviours, quest (10 steps) =========================================================
 info title=Big Top Atoll
 info author=Custom Islands
-info description=A circus wintering on a sandy atoll: the big top, painted wagons, a trapeze rig - and the whole menagerie loose after a storm. Net the llamas and goats, deal with the hyenas, and find the ringmaster's whip where the escape artist hid it.
+info description=A circus wintering on a sandy atoll: the big top, painted wagons, a trapeze rig - and the whole menagerie loose after a storm. Net the llamas and goats, deal with the lion, and find the ringmaster's whip where the escape artist hid it.
 island on.arrive=message||A great striped roof on a sandy ring, painted wagons in a circle - and llamas trotting along the beach as if they owned it.
 
 story whip|Ringmaster's whip|quest:Utopia_Cable|A long black whip with a brass handle that unscrews: there's a key inside.
 
-note notice Ringmaster's notice | CIRCUS ALBANI - NOTICE TO THE COMPANY\n\nWe sail for the first show at dawn. The storm broke the menagerie's pens last night: three llamas and two goats are loose round the ring, and the hyena cage is EMPTY. Keep clear of the cages.\n\nWhoever stays behind: the net launcher is in the menagerie wagon's chest. Net the beasts and they'll trot home to the pens.\n\nAlso: I have lost my whip. If anyone sees Mirela, ask her where she put it. She is NOT funny.\n- Albani, Ringmaster
+note notice Ringmaster's notice | CIRCUS ALBANI - NOTICE TO THE COMPANY\n\nWe sail for the first show at dawn. The storm broke the menagerie's pens last night: three llamas and two goats are loose round the ring, and the LION'S cage is EMPTY. Keep clear of the cages.\n\nWhoever stays behind: the net launcher is in the menagerie wagon's chest. Net the beasts and they'll trot home to the pens.\n\nAlso: I have lost my whip. If anyone sees Mirela, ask her where she put it. She is NOT funny.\n- Albani, Ringmaster
 note menagerie Menagerie wagon | The menagerie wagon's chest: feed scoops, halters, a whistle - and the net launcher with its canisters.
 loot menagerie NetGun*1;NetCanister*8;Rope*2
 prop menagerie loot.refill=0
@@ -186,10 +186,12 @@ prop bigtop zone.message=The big top: a sand ring, benches, a little stage with 
 prop cages zone.id=cages
 prop cages zone.radius=6
 prop cages zone.repeat=never
-prop cages zone.message=The menagerie's cages, doors hanging open - and a laugh behind you that isn't a person's.
-prop hyenas creature.count=2
-prop hyenas creature.respawn=0
-prop hyenas creature.zone=cages
+prop cages zone.message=The menagerie's cages, doors hanging open - and a low growl behind you that isn't a person's.
+prop lion creature.count=1
+prop lion creature.size=1.2
+prop lion creature.health=1.5
+prop lion creature.respawn=0
+prop lion creature.zone=cages
 prop trapeze zone.id=trapeze
 prop trapeze zone.radius=2
 prop trapeze zone.message=The rig's platform, twelve metres up. Far below in the lagoon, something red on the sand.
@@ -213,7 +215,7 @@ step read|Ringmaster's notice|1|Read the ringmaster's notice
 step open|Menagerie wagon|1|Take the net launcher from the menagerie wagon's chest
 step catch|Llama|3|Net the three runaway llamas
 step catch|Goat|2|Net the two runaway goats
-step kill|Hyena|2|Deal with the two hyenas from the empty cage
+step kill|Lion|1|Deal with the lion from the empty cage
 step reach|trapeze|1|Climb the practice rig to the trapeze platform
 step read|The escape artist's note|1|Read the note tied to the rig's rail
 step collect|story:whip|1|Dive to the escape artist's trunk, a chest on the lagoon floor by the rig

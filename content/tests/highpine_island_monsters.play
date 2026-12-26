@@ -1,0 +1,13 @@
+# Highpine Island: the new monsters (CIPlay highpine_island_monsters): made by mon38plays.py from swap38.json
+island Highpine Island
+offset 0 0
+weather Calm
+hour 12
+at -52.6 16.9
+wait 4
+picture mon_highpine_island_1 -54.9 +2.2 11.4 -58.0 +1 4.0 aim=Lion light
+expect animals Lion 1
+at -55.7 9.5
+wait 6
+expect animalsmoved Lion 1
+kill Lion

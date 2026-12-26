@@ -7,7 +7,7 @@ offset 0 0
 expect step 0
 expect title The Fourth Sled
 wait 5
-expect animals Polar bear 1
+expect animals Frosthorn 1
 expect hidden shedlocker
 zone depot_yard
 expect step 1
@@ -18,7 +18,7 @@ expect message winch is locked
 expect hidden shedlocker
 zone igloo_camp
 expect step 3
-kill Polar bear
+kill Frosthorn
 expect step 4
 read Maren's note
 expect step 5

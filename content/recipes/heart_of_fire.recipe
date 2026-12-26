@@ -118,7 +118,7 @@ place "Box Small" tubecache at -37.5 -51 h=18 drop yaw=30
 place Zone_Atmosphere tubeglow at -35 -52 h=18
 place Zone_Atmosphere tubeglow at -35 -44 h=18
 place Zone_Sound tubesound at -35 -50 h=18
-place Creature_Roach beetles at -35 -66 h=17
+place Creature_CaveCrawler crawlers at -35 -66 h=17
 place Zone_Trigger lavatubes at -35 -68 h=17.5
 
 # --- The black temple on the Ember's east shoulder: a court walled with black stone blocks, the sanctum in its back
@@ -302,7 +302,7 @@ story bloomstone|The Bloomstone|Placeable_Utopia_LightBottleWhite|The Green Moth
 story seedpod|The Mother's seed pod|Seed_Palm|A seed pod left on the shrine where the Bloomstone was laid: the island's first fruit.
 
 note eldercarving The elders' carving | (carved round the great post)\n\nWhen the island was young the Green Mother slept on the green peak and the Ember slept on the smoking one. In the Mother's shrine lay the Bloomstone, her heart, and while it lay there the island was green.\n\nA navigator came, Corvan, who wanted a ship that never lacked a wind. He took the Bloomstone.\n\nThe Ember woke. Fire came down the mountain and the green went grey, and the Cinderwraith rose out of the Ember's mouth and has not slept since. Corvan's ship burned in the bay as he ran.\n\nWe took the canoes and went over the sea. If the Bloomstone ever comes home to the Mother, we will come home too.
-note navlog Navigator's log | CORVAN LISLE - LOG\n\nI have it. The Bloomstone, green as a leaf with the sun in it. Already the sails fill with no wind.\n\n...\n\nThe mountain is burning. The bird of fire is over the bay. The stone CRACKED in my hands when the mast came down - three pieces. One is in the hold with me; the hatch is jammed. The bird took one in its claws and dropped it in its black temple on the burning mountain's shoulder. The third fell into the river of fire, and the beetles dragged it into the tubes.\n\nIf anyone reads this: put it back. Put it back.
+note navlog Navigator's log | CORVAN LISLE - LOG\n\nI have it. The Bloomstone, green as a leaf with the sun in it. Already the sails fill with no wind.\n\n...\n\nThe mountain is burning. The bird of fire is over the bay. The stone CRACKED in my hands when the mast came down - three pieces. One is in the hold with me; the hatch is jammed. The bird took one in its claws and dropped it in its black temple on the burning mountain's shoulder. The third fell into the river of fire, and something with too many legs dragged it into the tubes.\n\nIf anyone reads this: put it back. Put it back.
 note templecarving The temple's carving | (cut into the black stone over the braziers)\n\nLight the three fires as the sun lights them -\ndawn, noon, dusk:\nthe rising one, the high one, the setting one -\nand the stone door will open.
 note mothersong The Mother's song | (carved on a stone by the dry basin)\n\nThree that were one, lay them in my bowl.\nCarry my heart over the saddle where the Ember watches.\nLay it on my stone at the top of the world,\nand I will wake.
 note welcomepost The elders' welcome | (freshly carved, the wood still pale)\n\nThe Mother is awake and the island is green. We came home on the morning tide and found her heart in the shrine and the Ember asleep.\n\nWhoever you are - you are one of us now. Our gift is in the canoe house.
@@ -314,7 +314,7 @@ loot wreckhold story:shard*1;Scrap*3;TitaniumOre*1
 prop wreckhold loot.refill=0
 prop wreckhold if.open=quest|6\nhas|story:prybar|1
 prop wreckhold else.open=message||The hold's hatch is jammed shut with fire-warped planks. A pry bar would do it.
-note tubechest Tubes' chamber chest | A beetle-gnawed box in the glowing chamber at the tubes' end: the second shard, warm to the touch.
+note tubechest Tubes' chamber chest | A gnawed box in the glowing chamber at the tubes' end: the second shard, warm to the touch.
 loot tubechest story:shard*1;CopperOre*2
 prop tubechest loot.refill=0
 note emberpot Ember pot | A clay pot in the lava's glow, a coal burning in it that never goes out.
@@ -448,7 +448,7 @@ prop wreckzone zone.radius=10
 prop wreckzone zone.message=Corvan's ship on the floor of the bay, black with old fire, her hold's hatch jammed shut.
 prop lavatubes zone.id=lavatubes
 prop lavatubes zone.radius=10
-prop lavatubes zone.message=The lava tubes: round black tunnels lit red from deep inside - and the clicking of beetles, big ones.
+prop lavatubes zone.message=The lava tubes: round black tunnels lit red from deep inside - and the clicking of a great many legs.
 prop obsidiantemple zone.id=obsidiantemple
 prop obsidiantemple zone.radius=10
 prop obsidiantemple zone.message=The black temple: black pillars, three cold brazier stands and a door of grey stone.
@@ -471,12 +471,9 @@ prop ashboars creature.respawn=0
 prop ashboars creature.zone=village
 prop ashboars tint.color=#6a6560
 prop ashboars tint.amount=0.5
-prop beetles creature.count=4
-prop beetles creature.size=1.5
-prop beetles creature.respawn=0
-prop beetles creature.zone=lavatubes
-prop beetles tint.color=#3a1a10
-prop beetles tint.amount=0.6
+prop crawlers creature.count=3
+prop crawlers creature.respawn=0
+prop crawlers creature.zone=lavatubes
 prop cinderwraith creature.count=1
 prop cinderwraith creature.size=2
 prop cinderwraith creature.health=2
@@ -507,7 +504,7 @@ step read|Navigator's log|1|Read the navigator's log on the wreck's deck
 # Chapter 2 - the three shards
 step collect|story:shard|1|Pry open the big box in the wreck's hold for the first shard
 step reach|lavatubes|1|Find the lava tubes in the Ember's side, the smoking peak
-step kill|Roach|4|Clear the ember beetles out of the tubes
+step kill|Cave crawler|3|Clear the ember crawlers out of the tubes
 step collect|story:shard|2|Open the small chest in the glowing chamber at the tubes' end
 step collect|story:livecoal|1|Take a live coal from the ember pot by the lava glow
 step reach|obsidiantemple|1|Climb to the black temple on the Ember's shoulder

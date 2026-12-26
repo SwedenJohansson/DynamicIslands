@@ -1,0 +1,13 @@
+# Kingsrest Isle: the new monsters (CIPlay kingsrest_isle_monsters): made by mon38plays.py from swap38.json
+island Kingsrest Isle
+offset 0 0
+weather Calm
+hour 12
+at -17.9 -49.6
+wait 4
+picture mon_kingsrest_isle_1 -12.4 +2.2 -51.9 -5.0 +1 -55.0 aim=Warhorse light
+expect animals Warhorse 1
+at -10.5 -52.7
+wait 6
+expect animalsmoved Warhorse 1
+kill Warhorse

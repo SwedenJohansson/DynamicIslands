@@ -8,7 +8,7 @@ expect animals Goat 2
 expect animals Turtle 2
 wait 3
 kill Bear
-kill Screecher
+kill Stone giant
 # Along the jetty to its head, the crate
 walk -43 2 to -50 2 to -55 2 h=1.5 below=4
 open Crate on the jetty

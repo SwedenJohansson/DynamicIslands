@@ -3,13 +3,13 @@
 island Highpine Island
 offset 0 0
 expect animals Bear 1
-expect animals Hyena 3
+expect animals Lion 1
 expect animals Screecher 2
 expect animals Warthog 2
 expect animals Dolphin 2
 wait 5
 where BalboaCave
-kill Hyena
+kill Lion
 kill Screecher
 walk -66 30 to -50 30 to -36 30 to -26 30 h=24
 read Bridge sign
@@ -29,4 +29,4 @@ dig
 kill Bear
 kill Warthog
 expect animals Bear 0
-expect animals Hyena 0
+expect animals Lion 0

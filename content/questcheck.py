@@ -34,11 +34,11 @@ DEF_STAGE = ''  # none: old staging folders hold superseded islands and gave fal
 
 # ---- the game's own lists (keep in step with the C#) ----
 WHAT = {'island', 'type', 'pool', 'oneof'}                                           # IntroRule.WhatKinds
-WHEN = {'start', 'km', 'day', 'quest', 'step', 'zone', 'visit', 'rule', 'signal'}    # IntroRule.WhenKinds
+WHEN = {'start', 'km', 'day', 'quest', 'step', 'zone', 'visit', 'rule', 'signal', 'later'}    # IntroRule.WhenKinds
 WHERE = {'ahead', 'near', 'receiver', 'sailing'}                                     # IntroRule.WhereKinds
 DONE = {'quest', 'visit', 'step', 'zone', 'signal', 'note'}                          # IntroRule.DoneKinds
 QTYPES = ['reach', 'read', 'open', 'kill', 'catch', 'collect', 'pages', 'blueprint', 'talk', 'set', 'lights', 'escort',
-          'tame', 'signal', 'bring', 'craft', 'fish', 'gather', 'time', 'weather', 'counter', 'players']  # IslandQuest.Types
+          'tame', 'signal', 'bring', 'craft', 'fish', 'gather', 'time', 'weather', 'counter', 'players', 'look', 'still', 'dark']  # IslandQuest.Types
 MAX_STEPS, MAX_QUESTS, MAX_PLAYERS, MAX_PEN = 99, 9, 8, 6
 CHAIN = ['radiotower', 'vasagatan', 'balboa', 'caravantown', 'tangaroa', 'varunapoint', 'temperance', 'utopia']
 ALIAS = {'radiotower': 'radiotower', 'radio': 'radiotower', 'vasagatan': 'vasagatan', 'balboa': 'balboa',

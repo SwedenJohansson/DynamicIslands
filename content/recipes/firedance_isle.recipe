@@ -90,7 +90,8 @@ place Loot_ChestSmall cavechest at 19.5 -19 h=2.05 sit yaw=60
 # ===== Boars in the bush; things to gather: palms, mangoes, berries, hives, dirt, a treasure; the shallows; turtles =====
 place Creature_Boar boars at -20 20 ground
 prop boars creature.count=2
-place Creature_Boar boars2 at 28 4 ground
+place Creature_StoneGiant stonegiant at 32 4 ground
+prop stonegiant creature.count=1
 scatter "Pickup_Landmark_Tree_Palm 1" 4 at 0 0 r=40 seed=7741 free=6
 scatter "Pickup_Landmark_Tree_Mango" 2 at -16 10 r=30 seed=7742 free=6
 scatter "Pickup_Landmark_BerryBush" 4 at 0 0 r=38 seed=7743 free=3
@@ -103,7 +104,7 @@ prop turtles creature.count=2
 
 info title=Firedance Isle
 info author=Custom Islands
-info description=A dark volcanic island where a tribe once lived - four thatched huts round a dancing ground and its fire pit, and up on the hill their holy place: three tall idols, fire baskets and an offering stone. A cave in the south-east rock. Boars in the bush. No quest - an island to explore.
+info description=A dark volcanic island where a tribe once lived - four thatched huts round a dancing ground and its fire pit, and up on the hill their holy place: three tall idols, fire baskets and an offering stone. A cave in the south-east rock. Boars in the bush, and on the slope a heap of rocks that isn't one. No quest - an island to explore.
 
 note hutbox Box in the hut | Woven grass, mended many times. Inside, what a family kept.
 loot hutbox Rope*2;Leather*2;Feather*4;Seed_Mango*2

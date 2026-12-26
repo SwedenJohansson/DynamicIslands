@@ -44,7 +44,10 @@ at -35 -76 h=17.5
 walk -35 -76 to -35 -69 h=16.5
 zone lavatubes
 expect step 8
-kill Roach
+wait 2
+picture mon_heart_of_fire_1 -35.0 19.0 -74.0 -35.0 17.0 -66.0 aim=Cave_crawler light
+expect animals Cave crawler 3
+kill Cave crawler
 expect step 9
 open Tubes' chamber chest
 expect story shard 2

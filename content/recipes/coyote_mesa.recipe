@@ -71,12 +71,14 @@ scatter "Pickup_Landmark_Tree_Palm 2" 2 at 0 -20 r=24 seed=7653 free=6
 call dirt x=0 z=-12 r=30 n=3 seed=7663
 call treasure x=0 z=-12 r=30 n=1 seed=7413
 place Creature_Hyena hyenas at 12 -22 ground
-prop hyenas creature.count=3
+place Creature_GiantScorpion scorpion at 32 -14 ground
+prop scorpion creature.count=1
+prop hyenas creature.count=2
 call shallows r=74 deep=5 n=2 seed=753
 
 info title=Coyote Mesa
 info author=Custom Islands
-info description=A dry desert island where two mesas stand over the sand, a rope bridge hanging between their tops, a hermit's cabin and ladders at the west one's foot - hyenas on the flats and a screecher on the east mesa. No quest - an island to explore.
+info description=A dry desert island where two mesas stand over the sand, a rope bridge hanging between their tops, a hermit's cabin and ladders at the west one's foot - hyenas and a giant scorpion on the flats, and a screecher on the east mesa. No quest - an island to explore.
 
 note hermitbox Hermit's box | His box under the window: dried meat, a water bottle, rope - and a note: "the rest is where only the bird can see it".
 loot hermitbox Cooked_GenericMeat*2;PlasticBottle_Water*2;Rope*2

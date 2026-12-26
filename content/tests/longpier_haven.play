@@ -3,12 +3,13 @@
 # boars and the puffers. Points as in its recipe.
 island Longpier Haven
 offset 0.9253 0.0291
-expect animals Warthog 2
-expect animals Puffer fish 4
+expect animals Giant crab 1
+expect animals Puffer fish 2
+expect animals Hammer shrimp 1
 expect animals Turtle 2
 wait 3
-kill Warthog
-kill Puffer fish
+kill Giant crab
+kill Hammer shrimp
 # Along the pier to its head
 walk 0 -42 to 0 -48 to 0 -55 h=1.5 below=4
 # Into the harbour master's cabin, his chest

@@ -98,7 +98,7 @@ call shallows r=80 deep=5 n=1
 place Creature_Dolphin dolphins at 84 20 h=-3
 
 # ===== Animals and Raft's features: warthogs in the north bush, wild bees, dirt, a buried tin ===========================
-place Creature_Boar hogs at 12 32 ground
+place Creature_Crocodile crocodile at 20 40 ground
 call hives x=0 z=26 r=18 n=2 seed=311
 call dirt x=-12 z=20 r=16 n=3 seed=312
 call treasure x=-4 z=28 r=10 n=1 seed=313
@@ -126,7 +126,7 @@ prop fueldrum loot.refill=0
 note sunkbarrel Barrel by the sunken plane | A barrel that rolled out of number seven: leather, rope, a lump of copper.
 loot sunkbarrel Leather*3;Rope*2;CopperOre*1
 prop sunkbarrel loot.refill=0
-prop hogs creature.count=2
+prop crocodile creature.count=1
 prop dolphins creature.count=2
 
 save Propeller Point

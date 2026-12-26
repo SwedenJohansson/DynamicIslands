@@ -1,0 +1,10 @@
+# Propeller Point: the new monsters (CIPlay propeller_point_monsters): made by mon38plays.py from swap38.json
+island Propeller Point
+offset 0 0
+weather Calm
+hour 12
+at 7.1 45.4
+wait 4
+picture mon_propeller_point_1 12.6 +2.2 43.1 20.0 +1 40.0 aim=Crocodile light
+expect animals Crocodile 1
+kill Crocodile

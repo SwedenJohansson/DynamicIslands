@@ -248,7 +248,7 @@ place VP_MovingBox01 - at 104 -6 h=-2 drop yaw=30
 place VP_MovingBox03 - at 105 9 h=-2 drop yaw=-20
 place Loot_SunkenBarrel propbarrel at 103.5 5 h=-1.5 drop
 place Creature_Turtle turtles at 95 -10 h=-1.5
-place Creature_Stingray rays at 104 -12 h=-1.8
+place Creature_SeaTurtle turtle at 90 -35 ground y=1
 
 # --- Hens on the town's lawns, dolphins off the north beach ---------------------------------------------------------------
 place Creature_Chicken hens at -17 49 ground
@@ -413,7 +413,7 @@ prop dogs creature.count=2
 prop dogs creature.respawn=0
 prop dogs creature.zone=backlot
 prop turtles creature.count=2
-prop rays creature.count=2
+prop turtle creature.count=1
 
 quest title=The Door in the Sky
 quest intro=A perfect little town where it rains on cue. Start in the square - and smile, you may be on camera.

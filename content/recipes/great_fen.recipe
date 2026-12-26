@@ -368,7 +368,7 @@ pop
 place Zone_Trigger stillwater at -85 70 y=1.5
 place Note_Sign stillnote at -83 68 ground yaw=135
 place Zone_Trigger beastcauseway at -61.98 45.44 y=1.5
-place Creature_MamaBear bogbeast at -61.98 45.44 ground
+place Creature_Crocodile bogbeast at -61.98 45.44 ground
 place Zone_Sound beastmusic at -61.98 45.44 y=3
 
 # ===== CHAPTER 9 - SEVENBRIDGE ============================================================================================
@@ -635,13 +635,12 @@ prop windlass6 if.use=!signal|down6
 prop windlass6 on.use=message||The miller's windlass turns - out on the mere, the Mill Bridge comes down.\nsignal||down6\nhide|raised6\nshow|lowered6\nshow|bridge6\nsound||event:/exploring/utopia/drawbridge/drawbridge_land
 prop windlass6 else.use=message||The Mill Bridge is down.
 prop bogbeast creature.count=1
-prop bogbeast creature.size=2.3
-prop bogbeast creature.health=4
-prop bogbeast creature.damage=2.5
+prop bogbeast creature.size=1.4
+prop bogbeast creature.health=3
+prop bogbeast creature.damage=1.25
+prop bogbeast boss.phase=0.5
 prop bogbeast creature.respawn=0
 prop bogbeast creature.zone=beastcauseway
-prop bogbeast tint.color=#3a4a2a
-prop bogbeast tint.amount=0.6
 prop bogbeast on.defeat=signal||down7\nhide|raised7\nshow|lowered7\nshow|bridge7\nhide|beastmusic\nmessage||The Bog Beast sinks back into the mere and doesn't come up. At the causeway's end the Still Bridge's windlass spins free, and the last bridge comes down.\nsound||event:/exploring/utopia/drawbridge/drawbridge_land
 prop beastmusic obj.name=beastmusic
 prop beastmusic beh.hidden=1
@@ -774,7 +773,7 @@ step reach|bridge6|1|Turn the miller's windlass and cross the Mill Bridge
 # Chapter 8 - Stillwater
 step reach|stillwater|1|Go on to silent Stillwater
 step read|The last villager's warning|1|Read the last villager's warning
-step kill|Mama bear|1|Face the Bog Beast on the causeway
+step kill|Crocodile|1|Face the Bog Beast on the causeway
 step reach|bridge7|1|Cross the Still Bridge
 # Chapter 9 - Sevenbridge
 step read|The Sevenbridge charter|1|Read the charter on the town hall's door

@@ -3,12 +3,12 @@
 # on the black ridge, the wreck's barrel, the buried tins. Points as in its recipe.
 island Dunecrown Isle
 offset 0 0
-expect animals Hyena 3
+expect animals Giant scorpion 2
 expect animals Rat 2
 expect animals Screecher 1
 wait 5
 where BalboaCave
-kill Hyena
+kill Giant scorpion
 walk 0 -27 to 0 -23 h=5.5
 read Stone at the stair
 walk 0 -20 to 0 -12 to 0 -4 to 0 4 to 0 7 to 1.4 9 to 1.4 11 to 0 13 h=19
@@ -27,5 +27,5 @@ open Barrel on the ridge
 open Barrel by the wreck
 expect hidden vinechest
 dig
-expect animals Hyena 0
+expect animals Giant scorpion 0
 expect animals Rat 0

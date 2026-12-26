@@ -40,8 +40,8 @@ scatter "Pickup_Landmark_WatermelonLandmark" 2 at -4 2 r=16 seed=7427 free=3
 scatter "Pickup_Landmark_PineappleLandmark" 2 at -4 2 r=16 seed=7437 free=3
 call treasure x=-4 z=2 r=12 n=1 seed=7407
 call shallows r=44 deep=5 n=1 seed=747
-place Creature_Stingray rays at 20 -22 h=-3
-prop rays creature.count=2
+place Creature_Swordfish swordfish at 27 -27 ground y=2
+prop swordfish creature.count=1
 
 info title=Pelican Spit
 info author=Custom Islands

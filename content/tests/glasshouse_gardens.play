@@ -26,8 +26,11 @@ expect message FOR WHOEVER SEES IT BLOOM
 at 38 9 h=24.6
 walk 38 9 to 44 9 h=23.65
 zone pottingshed
-expect message Beetles
-kill Roach
+expect message Snapvines!
+wait 2
+picture mon_glasshouse_gardens_1 30.8 +2.4 1.8 36.5 +1 7.5 aim=Snapvine light
+expect animals Snapvine 2
+kill Snapvine
 expect step 3
 open Potting shed chest
 expect story brush 1

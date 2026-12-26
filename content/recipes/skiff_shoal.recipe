@@ -41,13 +41,13 @@ call reefhead 9 -8 7435
 call reefhead -7 -9 7445
 scatter SeaVine3 18 at 0 0 r=20 seed=7455 free=2
 scatter SeaVine3_klump 6 at 0 0 r=20 seed=7465 free=3
-place Creature_PufferFish puffers at 2 -2 h=6
-prop puffers creature.count=2
+place Creature_GiantOctopus octopus at -9 -7 ground y=0.6
+prop octopus creature.count=1
 call shallows x=0 z=0 r=36 deep=8 n=1 seed=745
 
 info title=Skiff Shoal
 info author=Custom Islands
-info description=A shoal that never breaks the surface - dive, and a fishing boat lies wrecked on her side in the sand, her barrels and scrap strewn round her, coral on the rocks and pufferfish on guard. No quest - an island to explore.
+info description=A shoal that never breaks the surface - dive, and a fishing boat lies wrecked on her side in the sand, her barrels and scrap strewn round her, coral on the rocks and a giant octopus on guard. No quest - an island to explore.
 
 note wreckchest The skiff's chest | Her skipper's chest, thrown clear when she went over. Still shut.
 loot wreckchest MetalIngot*2;Scrap*4;Rope*2;Battery*1;Glass*2

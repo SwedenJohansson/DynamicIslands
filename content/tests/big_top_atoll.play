@@ -28,9 +28,12 @@ expect step 5
 at -27 -41 h=3.5
 zone cages
 expect message isn't a person's
-kill Hyena
+wait 2
+picture mon_big_top_atoll_1 -20.6 +2.4 -43.9 -28.0 +1 -47.0 aim=Lion light
+expect animals Lion 1
+kill Lion
 expect step 6
-expect animals Hyena 0
+expect animals Lion 0
 at 44.9 -6 h=17.5
 zone trapeze
 expect step 7

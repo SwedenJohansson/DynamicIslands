@@ -105,7 +105,7 @@ call shallows r=100 deep=5 n=1 seed=7823
 place Creature_Dolphin dolphins at -70 -80 h=-3
 
 # ===== Monsters: warthogs in the jungle, a screecher over the crater (the bear is in the cave) ==========================
-place Creature_Boar hogs at -30 -20 ground
+place Creature_DuskMoth moths at -26 -32 ground
 place Creature_StoneBird screecher at 25 10 h=22
 
 # ===== Raft's features: wild bees, dirt, a buried tin, a chest under vines in the jungle ================================
@@ -117,10 +117,10 @@ call vinecache x=-50 z=-25 r=14 seed=7827 items=Rope*3;Nail*10;CopperOre*2
 # ===== Settings, notes, loot (no quest) ===================================================================================
 info title=Glowfall Isle
 info author=Custom Islands
-info description=A big green island where something fell from the sky: a scorched crater with a strange craft tipped over in it, its plates strewn along the furrow and a pool that glows green. Thick jungle in the west, a cave on the south shore. Warthogs, a bear and a screecher. No quest.
+info description=A big green island where something fell from the sky: a scorched crater with a strange craft tipped over in it, its plates strewn along the furrow and a pool that glows green. Thick jungle in the west, a cave on the south shore. Dusk moths, a bear and a screecher. No quest.
 
 note crashnote Scorched page | IT CAME DOWN ON THE THIRD NIGHT\nA light like a second moon, then the ground shook.\nThe thing in the pit is still warm. The water round it glows and never goes cold.\nI keep away after dark. The birds do too.
-note castawaybook The castaway's book | GLOWFALL\n\nI named this place for the night the sky fell on it.\nBananas and bamboo in plenty in the west. Pigs too - the mean kind.\nThe pit in the east hums when the wind drops. I took a crate from it and left the rest.\nThere's a bear in the rock on the south beach. Don't sleep there.
+note castawaybook The castaway's book | GLOWFALL\n\nI named this place for the night the sky fell on it.\nBananas and bamboo in plenty in the west. Moths too, big as goats, since that night. Don't breathe their dust.\nThe pit in the east hums when the wind drops. I took a crate from it and left the rest.\nThere's a bear in the rock on the south beach. Don't sleep there.
 note leantochest Castaway's chest | The castaway's chest: rope, bait, seeds from the jungle.
 loot leantochest Rope*2;FishingBait_Simple*3;Seed_Banana*2;Seed_Pineapple*1
 prop leantochest loot.refill=0
@@ -133,7 +133,7 @@ prop hoardchest loot.refill=0
 note platebarrel Barrel by the plate | A barrel caught under the fallen plate: metal, bolts, rope.
 loot platebarrel MetalIngot*2;Bolt*3;Rope*2
 prop platebarrel loot.refill=0
-prop hogs creature.count=2
+prop moths creature.count=2
 prop dolphins creature.count=2
 
 save Glowfall Isle

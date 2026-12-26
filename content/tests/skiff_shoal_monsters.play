@@ -1,0 +1,13 @@
+# Skiff Shoal: the new monsters (CIPlay skiff_shoal_monsters): made by mon38plays.py from swap38.json
+island Skiff Shoal
+offset 0 0
+weather Calm
+hour 12
+at -12.1 0.4 h=4.6
+wait 4
+picture mon_skiff_shoal_1 -12.1 5.3 0.4 -9.0 4.1 -7.0 aim=Giant_octopus light
+expect animals Giant octopus 1
+at -11.3 -1.5 h=4.4
+wait 6
+expect animalsmoved Giant octopus 1
+kill Giant octopus

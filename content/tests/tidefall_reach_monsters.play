@@ -1,0 +1,15 @@
+# Tidefall Reach: the new monsters (CIPlay tidefall_reach_monsters): made by mon38plays.py from swap38.json
+island Tidefall Reach
+offset 0.6696 20.9889
+weather Calm
+hour 12
+at -15.7 -50.7 h=-4.9
+wait 4
+picture mon_tidefall_reach_1 -15.7 -4.2 -50.7 -10.0 -5.4 -45.0 aim=Storm_jelly light
+expect animals Storm jelly 2
+at 68.4 0.1
+wait 4
+picture mon_tidefall_reach_2 66.1 +2.2 5.6 63.0 +1 13.0 aim=Giant_toad light
+expect animals Giant toad 1
+kill Storm jelly
+kill Giant toad

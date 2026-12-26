@@ -61,7 +61,10 @@ open Sunk barrel
 walk 12 30 to 16 33 h=1
 zone xmark
 expect step 10
-kill Hyena
+wait 2
+picture mon_cartographers_isles_1 23.0 +2.4 31.0 23.0 +1 39.0 aim=Giant_crab light
+expect animals Giant crab 1
+kill Giant crab
 use digmound
 expect hidden digmound
 expect shown treasure

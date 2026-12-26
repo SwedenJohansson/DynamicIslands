@@ -1,0 +1,18 @@
+# Aurelis: the new monsters (CIPlay aurelis_monsters): made by mon38plays.py from swap38.json
+island Aurelis
+offset 0 0
+weather Calm
+hour 12
+at 2.6 25.1 h=-16.4
+wait 4
+picture mon_aurelis_1 2.6 -15.7 25.1 10.0 -16.9 22.0 aim=Storm_jelly light
+expect animals Storm jelly 2
+at 14.3 -5.7 h=-8.5
+wait 4
+picture mon_aurelis_2 14.3 -7.8 -5.7 20.0 -9.0 0.0 aim=Swordfish light
+expect animals Swordfish 1
+at 15.8 -4.2 h=-8.7
+wait 6
+expect animalsmoved Swordfish 1
+kill Storm jelly
+kill Swordfish

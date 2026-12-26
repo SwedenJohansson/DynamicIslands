@@ -230,7 +230,7 @@ place Zone_Trigger thronehall at -91.5 0 h=2.5
 place UT_EndRoom_Chair throne at -93.3 0 h=1.1 drop scale=2 yaw=90
 place Placeable_ToyRobot_Golden - at -93.3 0 h=2.3 drop scale=0.5 yaw=90
 place Note_Sign orm at -92.3 -1.6 h=1.1 drop yaw=90
-place Creature_Bear guardian at -90.5 0 h=1.3
+place Creature_StoneGiant guardian at -90.5 0 h=1.3
 place Zone_Sound guardianmusic at -91 0 h=3
 place RT_Wall1 hoardgrate at -91.5 2.4 h=1.1
 place Loot_ChestLarge hoard at -93 3.5 h=1.1 drop
@@ -372,13 +372,12 @@ prop thronedoorR beh.move=0,0,-1.3
 prop thronedoorR beh.moveTime=2
 prop thronedoorR beh.moveMode=switch
 prop guardian creature.count=1
-prop guardian creature.size=2.2
-prop guardian creature.health=4
-prop guardian creature.damage=2.5
+prop guardian creature.size=1.15
+prop guardian creature.health=2.5
+prop guardian creature.damage=1.25
+prop guardian boss.phase=0.5
 prop guardian creature.respawn=0
 prop guardian creature.zone=thronehall
-prop guardian tint.color=#6a6a6a
-prop guardian tint.amount=0.6
 prop guardian on.defeat=hide|guardianmusic\nmessage||The stone guardian kneels, slowly, and is still - a statue again, beside its king's empty throne.
 prop guardianmusic obj.name=guardianmusic
 prop guardianmusic beh.hidden=1
@@ -494,7 +493,7 @@ step collect|story:thronekey|1|Open the chest in the drowned treasury for the th
 step reach|islet|1|Swim to the islet in the lake
 # Chapter 4 - the throne hall
 step reach|thronehall|1|Unlock the throne hall's doors and go in
-step kill|Bear|1|Face King Orm's stone guardian
+step kill|Stone giant|1|Face King Orm's stone guardian
 step read|King Orm's last words|1|Read the plaque on the throne
 step collect|story:crown|1|Lay King Orm's crown down on the stone - the grate behind the throne sinks
 step open|The Delvers' hoard|1|Open the Delvers' hoard

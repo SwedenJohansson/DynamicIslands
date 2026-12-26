@@ -4,12 +4,12 @@
 island Crowncrag Ruin
 offset 0 0
 expect animals Rat 3
-expect animals Screecher 1
+expect animals Warhorse 1
 expect animals Chicken 3
 expect animals Turtle 2
 wait 3
 kill Rat
-kill Screecher
+kill Warhorse
 # From the village up the path, through the gate into the court
 walk 1 -15 to 4.5 -12 to 8 -9 to 10 -4 to 10 2 h=10
 # Up the lookout's ladder, its chest

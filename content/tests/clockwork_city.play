@@ -14,7 +14,8 @@ expect animals Chicken 3
 expect animals Goat 3
 expect animals Turtle 2
 expect animals Dolphin 2
-expect animals Puffer fish 2
+expect animals Puffer fish 1
+expect animals Hammer shrimp 1
 at -41.75 -55.5 h=16
 zone harbour
 expect step 1

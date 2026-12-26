@@ -105,7 +105,7 @@ place BalboaCave_Bear den at -14 -19 h=11.06 yaw=310
 place Loot_ChestSmall denhoard at -20.8 -14.7 h=6.55 sit yaw=40
 
 # ===== Animals and Raft's features: warthogs in the west hills, wild bees, dirt ==========================================
-place Creature_Boar hogs at -22 -14 ground
+place Creature_GiantCrab crab at -26 -34 ground
 call hives x=-15 z=10 r=18 n=2 seed=321
 call dirt x=-10 z=-10 r=16 n=3 seed=322
 
@@ -131,7 +131,7 @@ prop beachbox loot.refill=0
 note wreckbarrel Barrel by the wreck | A barrel from the Saint Anna, still dry inside: net canisters, rope.
 loot wreckbarrel NetCanister*2;Rope*2
 prop wreckbarrel loot.refill=0
-prop hogs creature.count=2
+prop crab creature.count=1
 prop dolphins creature.count=2
 
 note denhoard Bear den hoard | A chest left in the bear's den: rope, nails, a net canister, some scrap.

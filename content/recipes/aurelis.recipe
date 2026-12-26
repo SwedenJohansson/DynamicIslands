@@ -113,7 +113,7 @@ place UT_LightBottle02 - at -24.6 12 ground sit
 # under the bridge; puffer fish in the canal -----------------------------------------------------------------------------
 place TP_Moontown_Bridge canalbridge at 16 14 h=-18 sit scale=0.4 yaw=22
 place Loot_ChestSmall crystal2box at 16 14 h=-21 drop yaw=22
-place Creature_PufferFish puffers at 18 18 h=-20
+place Creature_StormJelly jellies at 10 22 ground y=3
 
 # --- The tide sluice: a wall of the radio tower's walls across the inner basin's mouth on the hole's north side, its
 # middle two pieces the bronze gate that sinks into the floor when the wheel is turned; the third crystal's box in the
@@ -185,7 +185,7 @@ place Zone_Atmosphere vents at -19 3 h=-13
 place Zone_Atmosphere calderalight at 0 15 h=-10
 place Zone_Sound deepsound at 0 15 h=-12
 place Creature_Turtle turtles at -20 30 h=-8
-place Creature_Stingray rays at 20 0 h=-9
+place Creature_Swordfish swordfish at 20 0 h=-9
 place Creature_Goat goats at 66 0 ground
 prop goats creature.count=3
 
@@ -341,9 +341,9 @@ prop guardian creature.respawn=0
 prop guardian creature.zone=gate
 prop guardian tint.color=#4a6a5a
 prop guardian tint.amount=0.5
-prop puffers creature.count=3
-prop puffers creature.respawn=0
-prop rays creature.count=2
+prop jellies creature.count=2
+prop jellies creature.respawn=0
+prop swordfish creature.count=1
 prop turtles creature.count=2
 prop vents atmo.particles=bubbles
 prop vents zone.radius=4

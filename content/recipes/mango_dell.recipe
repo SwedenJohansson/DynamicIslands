@@ -31,8 +31,8 @@ place "Pickup_Landmark_Tree_Mango" - at 2 5 ground yaw=200
 place "Pickup_Landmark_Tree_Mango" - at -3 -4.5 ground yaw=290
 call hives x=0 z=0 r=8 n=2 seed=7418
 call vinecache x=0 z=0 r=12 seed=7428 items=Rope*3;Nail*8;Seed_Mango*3;HealingSalve*1
-place Creature_Boar boars at 3 4 ground
-prop boars creature.count=2
+place Creature_Gorilla silverback at -1 -8 ground
+prop silverback creature.count=1
 
 # ===== Things to gather: pineapples on the rim; a buried treasure; Raft's finds in the shallows ===========================
 scatter "Pickup_Landmark_PineappleLandmark" 2 at 0 0 r=20 seed=7438 free=4
@@ -41,6 +41,6 @@ call shallows r=42 deep=5 n=1 seed=748
 
 info title=Mango Dell
 info author=Custom Islands
-info description=A green isle with a sheltered hollow where an old mango grove has run wild - wild bees in the trees, boars under them, and a chest hidden behind the vines. No quest - an island to explore.
+info description=A green isle with a sheltered hollow where an old mango grove has run wild - wild bees in the trees, a silverback under them, and a chest hidden behind the vines. No quest - an island to explore.
 
 save Mango Dell

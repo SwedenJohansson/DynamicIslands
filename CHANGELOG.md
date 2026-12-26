@@ -50,6 +50,13 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   (horror)**). A player who walks in sees a mask, a dark spirit, a demon or a ghost over most of the screen for one
   second and hears it scream, once. Players with an older version of the mod see and hear nothing there. Don't like
   them? Each player can switch them off for themselves: New Game > World settings > **Defaults...** > **Scare pictures**.
+- **Fixed: caves you could not walk into** (players): before a cave whose floor lies level with the ground outside, the ground
+  was dug down so far that the edge of the cave's floor was too steep to climb (the bunker on Geiger Isle).
+- **New monsters on 38 islands of the library** (players): half of the islands that had monsters got some of the new ones in
+  place of old: giant scorpions round Dunecrown's pyramids, a silverback under the mangoes, a lion loose from the
+  circus, King Orm's guardian as a real stone giant - and in the sea a giant octopus at three wrecks, lantern eels,
+  storm jellies, a swordfish, great sea turtles and the Kraken itself, now with eight arms. The quests, notes and
+  descriptions say so too. The islands need this version of the mod.
 - **The Long Game: monsters on twelve of its islands** (players): moths by the lamps, snapvines in the green room, a giant
   toad in the wine cellar, frosthorns in the snow, storm jellies, swordfish and great sea turtles on the open water. Eleven
   islands have a boss that guards a chest of its own, with a sign that says what it does and how to get away: a warhorse,

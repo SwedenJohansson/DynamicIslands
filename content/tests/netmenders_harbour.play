@@ -2,7 +2,7 @@
 # harbour master's cabin, the net canisters in their chests, the beached boat, the wreck, the den, the warthogs
 island Netmender's Harbour
 offset -4.4579 0.0448
-expect animals Warthog 2
+expect animals Giant crab 1
 expect animals Dolphin 2
 wait 5
 where BalboaCave
@@ -21,5 +21,5 @@ open Box by the beached boat
 open Barrel by the wreck
 expect item NetCanister 5
 open Bear den hoard
-kill Warthog
-expect animals Warthog 0
+kill Giant crab
+expect animals Giant crab 0

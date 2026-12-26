@@ -104,7 +104,7 @@ place Creature_Dolphin dolphins at -20 -118 h=-3
 
 # ===== Monsters and animals: a bear in the east woods, hyenas in the west hills, screechers round the peaks, warthogs ====
 place Creature_Bear bear at 36 -2 ground
-place Creature_Hyena hyenas at -58 4 ground
+place Creature_Lion lion at -58 4 ground
 place Creature_StoneBird screechers at 0 30 h=34
 place Creature_Boar hogs at 2 -50 ground
 
@@ -117,10 +117,10 @@ call vinecache x=-60 z=-55 r=14 seed=554 items=Rope*3;Nail*10;CopperOre*2
 # ===== Settings, notes, loot (no quest) ===================================================================================
 info title=Highpine Island
 info author=Custom Islands
-info description=A big green island with two rocky peaks and a rope bridge hanging between them, a zipline down to the beach, a woodcutter's cabin, a pier out into the sea and a boat wrecked on the sea floor. Bears, hyenas and screechers. No quest.
+info description=A big green island with two rocky peaks and a rope bridge hanging between them, a zipline down to the beach, a woodcutter's cabin, a pier out into the sea and a boat wrecked on the sea floor. A bear, warthogs, screechers and a lion. No quest.
 
 note peaksign Bridge sign | THE HIGH CROSSING\nOne at a time. Mind the gusts.\nThe way down from the far peak is the line, not the cliff.
-note cutterbook The woodcutter's book | HIGHPINE\n\nCut the palms on the south slope, never the ones up top - they hold the rock.\nStrung the rope bridge to the east peak this summer. Left a cache on the far side for anyone who dares it.\nThe bear in the east woods took the smoked meat again. The dogs in the west hills follow me home.\nThe Wren went down off the pier in the spring storm. She's still lying out there, nine metres down.
+note cutterbook The woodcutter's book | HIGHPINE\n\nCut the palms on the south slope, never the ones up top - they hold the rock.\nStrung the rope bridge to the east peak this summer. Left a cache on the far side for anyone who dares it.\nThe bear in the east woods took the smoked meat again. The big cat in the west hills follows me home.\nThe Wren went down off the pier in the spring storm. She's still lying out there, nine metres down.
 note cabinchest Woodcutter's chest | The woodcutter's chest: his spare axe head, rope, nails, smoked meat.
 loot cabinchest MetalIngot*1;Rope*3;Nail*10;Cooked_GenericMeat*2
 prop cabinchest loot.refill=0
@@ -136,7 +136,7 @@ prop pierbarrel loot.refill=0
 note wreckbarrel Barrel by the wreck | A barrel from the Wren, still sealed: rope, nails, metal.
 loot wreckbarrel Rope*2;Nail*8;MetalIngot*2
 prop wreckbarrel loot.refill=0
-prop hyenas creature.count=3
+prop lion creature.count=1
 prop screechers creature.count=2
 prop hogs creature.count=2
 prop dolphins creature.count=2

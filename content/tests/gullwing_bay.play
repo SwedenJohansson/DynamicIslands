@@ -4,11 +4,11 @@
 island Gullwing Bay
 offset 0.0084 -5.2062
 expect animals Warthog 3
-expect animals Puffer fish 2
+expect animals Giant octopus 1
 expect animals Dolphin 2
 wait 3
 kill Warthog
-kill Puffer fish
+kill Giant octopus
 # Out along the jetty
 walk 6 14 to 6 20 to 6 28 h=1.5 below=4
 expect stand 6.75 22.75 h=1.5 below=4

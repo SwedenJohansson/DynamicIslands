@@ -74,9 +74,9 @@ place Van_4 - at 20 -14 ground sit yaw=35
 place CaravanBarebones1 harbourmaster at 18 -24 ground sit yaw=200
 place Tire_02 - at 21 -26 ground sit yaw=20
 place BenchTable_01 - at 15 -21 ground sit yaw=20
-place Creature_Hyena hyenas at 30 8 ground
-prop hyenas creature.count=2
-prop hyenas creature.respawn=0
+place Creature_GiantScorpion scorpions at 30 8 ground
+prop scorpions creature.count=2
+prop scorpions creature.respawn=0
 
 # ===== The freighter stranded on the south beach, east of the inlet's mouth ============================================================================
 place BoatStranded freighter at 24 -81 ground sit yaw=210 scale=0.7

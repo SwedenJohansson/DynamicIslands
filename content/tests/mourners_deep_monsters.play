@@ -1,0 +1,18 @@
+# Mourner's Deep: the new monsters (CIPlay mourners_deep_monsters): made by mon38plays.py from swap38.json
+island Mourner's Deep
+offset 0 0
+weather Calm
+hour 12
+at 2.4 -14.1 h=8.9
+wait 4
+picture mon_mourners_deep_1 2.4 9.6 -14.1 -5.0 8.4 -11.0 aim=Lantern_eel light
+expect animals Lantern eel 1
+at 0.5 -13.3 h=8.7
+wait 6
+expect animalsmoved Lantern eel 1
+at 11.4 16.1 h=6.9
+wait 4
+picture mon_mourners_deep_2 11.4 7.6 16.1 4.0 6.4 13.0 aim=Storm_jelly light
+expect animals Storm jelly 2
+kill Lantern eel
+kill Storm jelly

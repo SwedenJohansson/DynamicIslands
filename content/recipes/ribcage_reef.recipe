@@ -66,7 +66,7 @@ place Placeable_TikiPole_Complete - at -3 -1.5 ground sit
 place Placeable_TikiPole_Complete - at -3 5.5 ground sit
 place Note_Board invitation at -5 -3 ground yaw=90
 place Zone_Trigger ribvillage at 12 2 y=1.5
-place Creature_Roach crabs at 14 1 ground
+place Creature_GiantCrab crabs at 3 5 ground
 push at 4 -8 h=2.05
 call stilt_hut y=1
 place Loot_ChestSmall shellhouse1 at 2.25 3.6 y=1 sit yaw=180
@@ -310,12 +310,12 @@ prop blessing beh.hidden=1
 prop ribvillage zone.id=ribvillage
 prop ribvillage zone.radius=10
 prop ribvillage zone.repeat=never
-prop ribvillage zone.message=Inside the ribcage: huts on stilts between ribs taller than trees - and red crabs as big as dogs scuttling out of the nets!
-prop crabs creature.count=4
+prop ribvillage zone.message=Inside the ribcage: huts on stilts between ribs taller than trees - and two red crabs as big as rowing boats, dragging the nets behind them!
+prop crabs creature.count=2
+prop crabs tint.color=#c84a3a
+prop crabs tint.amount=0.4
 prop crabs creature.respawn=0
 prop crabs creature.zone=ribvillage
-prop crabs tint.color=#c84a3a
-prop crabs tint.amount=0.5
 prop ribtop zone.id=ribtop
 prop ribtop zone.radius=3
 prop ribtop zone.message=The top of the highest rib. The whole skeleton below you - and the skull in the bay, watching.
@@ -355,7 +355,7 @@ quest intro=A village inside a giant skeleton, its singers away on the long voya
 step reach|ribvillage|1|Make for the giant skeleton and walk in through the ribs to the singers' village
 step read|The festival invitation|1|Read the festival invitation at the gate
 step open|Tail box|1|Dive along the tail's vertebrae to the singers' offering box on the sea floor
-step kill|Roach|4|Drive the bone crabs out of the village
+step kill|Giant crab|2|Drive the bone crabs out of the village
 step open|First song shell|1|Open the small chest in a singer's stilt house for the first song shell
 step collect|story:songshell|2|Open the small chest in another stilt house for the second shell
 step reach|ribtop|1|Climb the post tower to the top of the highest rib

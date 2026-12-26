@@ -4,7 +4,7 @@
 island Glowfall Isle
 offset 0 0
 expect animals Bear 1
-expect animals Warthog 2
+expect animals Dusk moth 2
 expect animals Screecher 1
 expect animals Dolphin 2
 wait 5
@@ -17,7 +17,7 @@ open Crate from the pit
 walk -37.75 15 to -37.75 18 to -37.75 21 h=4.1
 read The castaway's book
 open Castaway's chest
-kill Warthog
+kill Dusk moth
 kill Bear
 walk -19 -72 to -19 -66 to -19 -60 to -19 -57 h=2.1 below=3
 expect stand -19 -57 h=2 below=3
@@ -26,4 +26,4 @@ open Barrel by the plate
 expect hidden vinechest
 dig
 expect animals Bear 0
-expect animals Warthog 0
+expect animals Dusk moth 0

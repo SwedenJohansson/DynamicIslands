@@ -1,0 +1,13 @@
+# Red Mesa Harbour: the new monsters (CIPlay vi_redmesa_harbour_monsters): made by mon38plays.py from swap38.json
+island Red Mesa Harbour
+offset 0.0037 1.4895
+weather Calm
+hour 12
+at 20.1 17.9
+wait 4
+picture mon_vi_redmesa_harbour_1 24.3 +2.2 13.7 30.0 +1 8.0 aim=Giant_scorpion light
+expect animals Giant scorpion 2
+at 25.8 12.2
+wait 6
+expect animalsmoved Giant scorpion 1
+kill Giant scorpion

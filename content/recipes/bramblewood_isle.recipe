@@ -66,14 +66,16 @@ call dirt x=0 z=0 r=34 n=4 seed=7541
 call vinecache x=12 z=-10 r=14 seed=7551 items=Rope*3;Nail*10;Hinge*2
 call treasure x=0 z=0 r=34 n=1 seed=7411
 place Creature_Boar boars at 14 -6 ground
-prop boars creature.count=3
+place Creature_StrawMan strawman at 26 -2 ground
+prop strawman creature.count=1
+prop boars creature.count=2
 call shallows r=72 deep=5 n=2 seed=751
 place Creature_Turtle turtles at -40 40 h=-2
 prop turtles creature.count=2
 
 info title=Bramblewood Isle
 info author=Custom Islands
-info description=A wooded isle of pines and berry bushes, a woodcutter's cabin in a clearing and his plank jetty off the south beach - and on the north shore a bear's den in a hollow rock. Boars in the woods. No quest - an island to explore.
+info description=A wooded isle of pines and berry bushes, a woodcutter's cabin in a clearing and his plank jetty off the south beach - and on the north shore a bear's den in a hollow rock. Boars in the woods, and a straw man who isn't always where you saw him last. No quest - an island to explore.
 
 note cabinbox Woodcutter's box | His box by the bed: a sharpening stone, rope, nails, and a jar of honey gone hard.
 loot cabinbox Rope*3;Nail*10;Plank*6;HealingSalve*1

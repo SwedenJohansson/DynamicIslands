@@ -1,0 +1,13 @@
+# Glowfall Isle: the new monsters (CIPlay glowfall_isle_monsters): made by mon38plays.py from swap38.json
+island Glowfall Isle
+offset 0 0
+weather Calm
+hour 12
+at -35.9 -22.1
+wait 4
+picture mon_glowfall_isle_1 -31.7 +2.2 -26.3 -26.0 +1 -32.0 aim=Dusk_moth light
+expect animals Dusk moth 2
+at -30.2 -27.8
+wait 6
+expect animalsmoved Dusk moth 1
+kill Dusk moth

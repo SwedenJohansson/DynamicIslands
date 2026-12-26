@@ -1,0 +1,13 @@
+# Pelican Spit: the new monsters (CIPlay pelican_spit_monsters): made by mon38plays.py from swap38.json
+island Pelican Spit
+offset 0 0
+weather Calm
+hour 12
+at 32.7 -21.3 h=-1.6
+wait 4
+picture mon_pelican_spit_1 32.7 -0.9 -21.3 27.0 -2.1 -27.0 aim=Swordfish light
+expect animals Swordfish 1
+at 31.2 -22.8 h=-1.8
+wait 6
+expect animalsmoved Swordfish 1
+kill Swordfish

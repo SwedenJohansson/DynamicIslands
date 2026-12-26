@@ -1,0 +1,13 @@
+# The Clockwork City: the new monsters (CIPlay clockwork_city_monsters): made by mon38plays.py from swap38.json
+island The Clockwork City
+offset 0.5882 -0.3322
+weather Calm
+hour 12
+at -66.1 38.6 h=-3.2
+wait 4
+picture mon_clockwork_city_1 -66.1 -2.5 38.6 -63.0 -3.7 46.0 aim=Hammer_shrimp light
+expect animals Hammer shrimp 1
+at -65.3 40.5 h=-3.4
+wait 6
+expect animalsmoved Hammer shrimp 1
+kill Hammer shrimp

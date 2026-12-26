@@ -1,0 +1,10 @@
+# Ringstone Hill: the new monsters (CIPlay ringstone_hill_monsters): made by mon38plays.py from swap38.json
+island Ringstone Hill
+offset 0 0
+weather Calm
+hour 12
+at 5.4 -3.5
+wait 4
+picture mon_ringstone_hill_1 3.8 +2.2 0.2 0.0 +1 9.4 aim=Stone_giant light
+expect animals Stone giant 1
+kill Stone giant

@@ -1,0 +1,13 @@
+# Ridgeback Pass: the new monsters (CIPlay vi_ridgeback_pass_monsters): made by mon38plays.py from swap38.json
+island Ridgeback Pass
+offset 0 0
+weather Calm
+hour 12
+at 57.9 40.1
+wait 4
+picture mon_vi_ridgeback_pass_1 53.7 +2.2 44.3 48.0 +1 50.0 aim=Frosthorn light
+expect animals Frosthorn 1
+at 52.2 45.8
+wait 6
+expect animalsmoved Frosthorn 1
+kill Frosthorn

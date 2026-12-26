@@ -74,13 +74,13 @@ scatter SeaVine3 20 at 0 0 r=30 seed=7781 free=2
 scatter SeaVine3_klump 6 at 0 0 r=30 seed=7782 free=3
 place Loot_SunkenBarrel - at -9 -4 ground sit
 place Loot_SunkenBarrel - at 15 4 ground sit
-place Creature_PufferFish puffers at 4 -1 h=9
-prop puffers creature.count=3
+place Creature_GulperEel eel at 5 -15 ground y=3
+prop eel creature.count=1
 call shallows x=0 z=0 r=50 deep=8 n=1 seed=773
 
 info title=Deepwatch Station
 info author=Custom Islands
-info description=An island under the sea - dive, and a sunken listening station stands on its top: a concrete bunker with broken windows and a pocket of air in its annex, a hatch in the sand beside it. A small submarine lies wrecked to the west, a rock tunnel runs to the north-east. Puffer fish round the station. No quest - an island to explore.
+info description=An island under the sea - dive, and a sunken listening station stands on its top: a concrete bunker with broken windows and a pocket of air in its annex, a hatch in the sand beside it. A small submarine lies wrecked to the west, a rock tunnel runs to the north-east. A lantern eel circles the station. No quest - an island to explore.
 
 note stationlocker Station locker | The watch's locker, bolted to the wall. The bolts are rusted through.
 loot stationlocker Battery*2;CopperIngot*2;MetalIngot*2;Glass*2;Scrap*3

@@ -125,8 +125,8 @@ call ni8air x=0 z=0 h=20 al=conesmoke fog=#3a2a20 fa=0.25 light=#ff8040 la=0.2 p
 
 # ===== Monsters: screechers round the cone, warthogs by the camp, stingrays in the drowned town =========================
 place Creature_StoneBird screechers at 0 0 h=32
-place Creature_Boar hogs at 55 5 ground
-place Creature_Stingray rays at -10 -45 h=-6
+place Creature_GiantToad toad at 63 13 ground
+place Creature_StormJelly jellies at -10 -45 ground y=2.6
 place Creature_Dolphin dolphins at -70 -85 h=-3
 
 # ===== Raft's features: wild bees, dirt, a buried tin, a chest under vines ==============================================
@@ -138,7 +138,7 @@ call vinecache x=-30 z=55 r=14 seed=7885 items=Rope*3;Nail*10;CopperOre*2
 # ===== Settings, notes, loot (no quest) ===================================================================================
 info title=Tidefall Reach
 info author=Custom Islands
-info description=A big volcanic island whose south half has sunk: a drowned town 8 m down with house walls, a temple of marble columns round a statue and two wrecked boats. On the land a tribe's camp, hot springs and the smoking cone. Screechers, warthogs and stingrays. No quest.
+info description=A big volcanic island whose south half has sunk: a drowned town 8 m down with house walls, a temple of marble columns round a statue and two wrecked boats. On the land a tribe's camp, hot springs and the smoking cone. Screechers, a giant toad, and storm jellies over the drowned town. No quest.
 
 note streetsign Stone at the street's head | TIDEFALL\nThe street went on to the market and the temple.\nIt still does.
 note offeringchest Temple offerings | The offerings under the drowned temple's roof: copper, silver algae, titanium, glass.
@@ -161,8 +161,8 @@ note bathbarrel Barrel by the springs | A barrel by the pools: sand, stone, a li
 loot bathbarrel Sand*3;Stone*4;CopperOre*2
 prop bathbarrel loot.refill=0
 prop screechers creature.count=2
-prop hogs creature.count=2
-prop rays creature.count=2
+prop toad creature.count=1
+prop jellies creature.count=2
 prop dolphins creature.count=2
 
 save Tidefall Reach

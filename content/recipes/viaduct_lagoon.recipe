@@ -84,7 +84,7 @@ place Caravan_Green_02 car3 at 7 5 ground sit yaw=60 rot=18,60,0
 place Loot_Chest locker3 at 7 5 h=-8 drop yaw=240
 place Zone_Trigger air3 at 7 5 h=-8.6
 place Zone_Atmosphere bubbles3 at 7 5 h=-9
-place Creature_PufferFish puffers at 9 7 h=-9
+place Creature_GulperEel eel at -8 5 ground y=4
 place Van_4 - at 13 -5 ground sit scale=1.2 roll=85 yaw=20
 place VP_RubblePile_Small01 - at 10 -8 ground sit
 place Loot_SunkenBarrel silt at 2 -4 h=-9 drop
@@ -208,7 +208,7 @@ prop lagoondark atmo.fogAmount=0.45
 prop lagoondark atmo.light=#3a5a70
 prop lagoondark atmo.lightAmount=0.4
 prop lagoondark zone.radius=18
-prop puffers creature.count=2
+prop eel creature.count=1
 prop snow atmo.particles=snow
 prop snow zone.radius=45
 prop goats creature.count=3

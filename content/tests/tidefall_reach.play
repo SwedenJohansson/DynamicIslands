@@ -4,19 +4,19 @@
 island Tidefall Reach
 offset 0.6696 20.9889
 expect animals Screecher 2
-expect animals Warthog 2
-expect animals Stingray 2
+expect animals Giant toad 1
+expect animals Storm jelly 2
 expect animals Dolphin 2
 wait 5
 where TangaroaFounderStatue
 read Stone at the street's head
-kill Stingray
+kill Storm jelly
 walk 0 -12 to 0 -16 to 0 -18 h=1
 expect stand 0 -38 h=-8
 open Temple offerings
 open Barrel in a drowned house
 open Barrel by the east wreck
-kill Warthog
+kill Giant toad
 walk 40 20 to 34 26 to 33.5 29 to 33.5 31.5 h=4.1
 open Tribe's chest
 open Barrel in the camp
@@ -25,5 +25,5 @@ read Sign at the springs
 open Barrel by the springs
 kill Screecher
 dig
-expect animals Stingray 0
-expect animals Warthog 0
+expect animals Storm jelly 0
+expect animals Giant toad 0

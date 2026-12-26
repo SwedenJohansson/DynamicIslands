@@ -1,0 +1,13 @@
+# Driftwood Key: the new monsters (CIPlay driftwood_key_monsters): made by mon38plays.py from swap38.json
+island Driftwood Key
+offset 0 0
+weather Calm
+hour 12
+at -26.1 15.6 h=-1.8
+wait 4
+picture mon_driftwood_key_1 -26.1 -1.1 15.6 -23.0 -2.3 23.0 aim=Great_sea_turtle light
+expect animals Great sea turtle 1
+at -25.3 17.5 h=-2.0
+wait 6
+expect animalsmoved Great sea turtle 1
+kill Great sea turtle

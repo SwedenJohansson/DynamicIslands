@@ -3,10 +3,10 @@
 # Points as in its recipe (heights over the island's own water line).
 island Mourner's Deep
 offset 0 0
-expect animals Angler fish 2
+expect animals Lantern eel 1
 wait 3
-kill Angler fish
-kill Puffer fish
+kill Lantern eel
+kill Storm jelly
 at -6 4 h=5
 open Grave goods
 at 4.25 -7.5 h=5

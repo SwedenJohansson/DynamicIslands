@@ -137,7 +137,7 @@ prop digmound tint.color=#c9a06a
 prop digmound tint.amount=0.8
 place Loot_ChestLarge treasure at 18.8 34.2 ground sit yaw=200
 place Zone_Trigger xmark at 18 35 h=2
-place Creature_Hyena hyenas at 23 39 ground
+place Creature_GiantCrab crab at 23 39 ground
 
 # ===== The lagoon: dolphins outside the islets, the haze; Raft's finds in the shallows ===================================
 place Creature_Dolphin dolphins at 0 58 h=-3
@@ -214,9 +214,9 @@ prop xmark zone.id=xmark
 prop xmark zone.radius=5
 prop xmark zone.repeat=never
 prop xmark zone.message=X: dark stones crossed on the sand - and something laughing behind the dunes.
-prop hyenas creature.count=2
-prop hyenas creature.respawn=0
-prop hyenas creature.zone=xmark
+prop crab creature.count=1
+prop crab creature.respawn=0
+prop crab creature.zone=xmark
 prop haze atmo.fog=#e8d8b8
 prop haze atmo.fogAmount=0.08
 prop haze atmo.light=#fff0c8

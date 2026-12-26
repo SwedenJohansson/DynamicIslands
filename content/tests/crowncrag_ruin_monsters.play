@@ -1,0 +1,13 @@
+# Crowncrag Ruin: the new monsters (CIPlay crowncrag_ruin_monsters): made by mon38plays.py from swap38.json
+island Crowncrag Ruin
+offset 0 0
+weather Calm
+hour 12
+at 19.1 -23.4
+wait 4
+picture mon_crowncrag_ruin_1 24.6 +2.2 -21.1 32.0 +1 -18.0 aim=Warhorse light
+expect animals Warhorse 1
+at 26.5 -20.3
+wait 6
+expect animalsmoved Warhorse 1
+kill Warhorse

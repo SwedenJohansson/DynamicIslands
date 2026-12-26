@@ -4,11 +4,11 @@
 island Charbone Cove
 offset 0 0
 expect animals Hyena 3
-expect animals Warthog 2
+expect animals Silverback 1
 expect animals Turtle 2
 wait 3
 kill Hyena
-kill Warthog
+kill Silverback
 # The camp's clearing, the chest by the fire
 walk -4 -6 to -6 -3 to -7.6 -2.2 h=4 below=6
 expect stand -6 -3 h=4 below=5

@@ -81,8 +81,8 @@ scatter "Pickup_Landmark_Tree_Palm 3" 3 at 10 -30 r=10 seed=7725 free=5
 call hives x=-20 z=0 r=18 n=2 seed=7726
 call dirt x=0 z=0 r=34 n=3 seed=7727
 call treasure x=-20 z=-10 r=14 n=1 seed=7712
-place Creature_Boar boars at -26 -14 ground
-prop boars creature.count=2
+place Creature_Gorilla silverback at -26 -14 ground
+prop silverback creature.count=1
 call wreck x=8 z=-62 yaw=60 roll=24 tilt=5 sink=1.4 al=lostboat seed=7728 where=wet
 call shallows r=72 deep=5 n=2 seed=772
 place Creature_Turtle turtles at -40 40 h=-2
@@ -90,7 +90,7 @@ prop turtles creature.count=2
 
 info title=Charbone Cove
 info author=Custom Islands
-info description=A jungle isle with a camp behind a palisade of stakes - tiki poles with shark jaws, spits over the fires, cages and old bones - and the camp's hoard in a hollow rock where hyenas den. Boars in the jungle, a wrecked boat off the south shore. No quest - an island to explore.
+info description=A jungle isle with a camp behind a palisade of stakes - tiki poles with shark jaws, spits over the fires, cages and old bones - and the camp's hoard in a hollow rock where hyenas den. A silverback in the jungle, a wrecked boat off the south shore. No quest - an island to explore.
 
 note campchest Chest by the fire | Rope, a knife with no handle, and things taken off boats.
 loot campchest Rope*3;Scrap*3;Nail*8;Leather*2

@@ -1,0 +1,13 @@
+# Halcyon Cove: the new monsters (CIPlay halcyon_cove_monsters): made by mon38plays.py from swap38.json
+island Halcyon Cove
+offset 0 0
+weather Calm
+hour 12
+at 84.3 -40.7 h=-2.9
+wait 4
+picture mon_halcyon_cove_1 84.3 -2.2 -40.7 90.0 -3.4 -35.0 aim=Great_sea_turtle light
+expect animals Great sea turtle 1
+at 85.8 -39.2 h=-3.1
+wait 6
+expect animalsmoved Great sea turtle 1
+kill Great sea turtle

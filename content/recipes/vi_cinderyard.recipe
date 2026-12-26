@@ -61,7 +61,8 @@ place Placeable_Lantern_FireBasket - at 0 -14 ground sit
 
 # ===== The crane gantry walk the hook crew used, the screecher on the crane
 call gantry x=4 z=3 h=3 n=6 wide=1 al=gantrychest
-place Creature_StoneBird screecher at 17 2 h=22
+place Creature_GiantScorpion scorpion at 25 -10 ground
+prop scorpion creature.count=1
 place Bird_Nest - at 20 -2 ground sit yaw=40
 
 

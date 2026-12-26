@@ -1,0 +1,13 @@
+# Charbone Cove: the new monsters (CIPlay charbone_cove_monsters): made by mon38plays.py from swap38.json
+island Charbone Cove
+offset 0 0
+weather Calm
+hour 12
+at -26.0 -28.0
+wait 4
+picture mon_charbone_cove_1 -26.0 +2.2 -22.0 -26.0 +1 -14.0 aim=Silverback light
+expect animals Silverback 1
+at -26.0 -20.0
+wait 6
+expect animalsmoved Silverback 1
+kill Silverback

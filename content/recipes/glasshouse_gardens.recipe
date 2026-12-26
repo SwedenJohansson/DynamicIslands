@@ -62,8 +62,9 @@ place Flowerpot_02 - at -3 3.9 y=1.2 drop
 place Flowerpot_03 - at -2.4 3.9 y=1.2 drop
 place Loot_Chest shedchest at -5.2 0 y=0 sit yaw=90
 place Zone_Trigger pottingshed at -3 0 y=1.5
-place Creature_Roach beetles at -3 1 y=0.3
 pop
+place Creature_Snapvine snapvine1 at 36.5 2 ground yaw=60
+place Creature_Snapvine snapvine2 at 36.5 13 ground yaw=120
 
 # --- The Orchid house on the north (two rooms end to end, glass all round, a door on the south): benches of orchids, the
 # misting valve, sprinklers, the ghost orchid on its stand; the mist (hidden till the valve turns) -----------------------------
@@ -189,7 +190,7 @@ story brush|Pollen brush|PaintBrush|Lind's soft sable brush in a glass tube, for
 story pollen|Pollen vial|Placeable_Utopia_LightBottleYellow|A stoppered vial of golden pollen, labelled in Lind's hand.
 story titanseed|Titan seed|Seed_Pineapple|A seed as big as a hen's egg, from the Titan's bloom.
 
-note journal Professor Lind's journal | THE TITAN - H. LIND\n\nThirty years in bud. It will bloom only with pollen from its three cousins - and they are sulky things:\n- the ghost orchid opens only in mist: turn the misting valve in the Orchid house;\n- the sago palm flowers up under the Palm house's roof: climb the gantry;\n- the night lily opens only in the dark: draw the Lily house's blinds.\nUse the sable brush (potting shed - mind the beetles, they ate my seedlings).\n\nThree vials to the Titan, and it blooms. I won't see it. You will.
+note journal Professor Lind's journal | THE TITAN - H. LIND\n\nThirty years in bud. It will bloom only with pollen from its three cousins - and they are sulky things:\n- the ghost orchid opens only in mist: turn the misting valve in the Orchid house;\n- the sago palm flowers up under the Palm house's roof: climb the gantry;\n- the night lily opens only in the dark: draw the Lily house's blinds.\nUse the sable brush (potting shed - mind the snapvines - they WERE my seedlings).\n\nThree vials to the Titan, and it blooms. I won't see it. You will.
 note shedchest Potting shed chest | The potting shed's chest: trowels, twine, seed packets - and Lind's sable brush in its glass tube.
 loot shedchest story:brush*1;Seed_Flower_Red*2;Rope*2
 prop shedchest loot.refill=0
@@ -276,13 +277,13 @@ prop gardengate zone.message=The garden gate: glasshouses on three terraces, a c
 prop pottingshed zone.id=pottingshed
 prop pottingshed zone.radius=5
 prop pottingshed zone.repeat=never
-prop pottingshed zone.message=The potting shed - and the pots are moving. Beetles, green and huge, among the seedlings!
-prop beetles creature.count=3
-prop beetles creature.size=1.2
-prop beetles creature.respawn=0
-prop beetles creature.zone=pottingshed
-prop beetles tint.color=#3a5a2a
-prop beetles tint.amount=0.5
+prop pottingshed zone.message=The potting shed. Two pots are burst from the inside - and what grew in them has found the beds outside the door. Snapvines!
+prop snapvine1 creature.count=1
+prop snapvine1 creature.respawn=0
+prop snapvine1 creature.zone=pottingshed
+prop snapvine2 creature.count=1
+prop snapvine2 creature.respawn=0
+prop snapvine2 creature.zone=pottingshed
 prop gantry zone.id=gantry
 prop gantry zone.radius=3
 prop gantry zone.message=The gantry under the Palm house's roof: hot, close, and the sago palm's flower spike right beside you.
@@ -305,7 +306,7 @@ quest title=The Titan Blooms
 quest intro=Glasshouses on a forest plateau, and a giant flower thirty years in bud. Professor Lind's journal is in her cottage by the gate.
 step reach|gardengate|1|Make for the glasshouses on the plateau and climb the stair road to the garden gate
 step read|Professor Lind's journal|1|Read Professor Lind's journal in her cottage
-step kill|Roach|3|Clear the beetles out of the potting shed
+step kill|Snapvine|2|Cut down the two snapvines outside the potting shed
 step open|Potting shed chest|1|Take Lind's pollen brush from the potting shed chest
 step collect|story:pollen|1|Mist the Orchid house and gather the ghost orchid's pollen
 step collect|story:pollen|2|Climb the Palm house's gantry for the sago palm's pollen

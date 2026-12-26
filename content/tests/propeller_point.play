@@ -2,7 +2,7 @@
 # in its chests, the warthogs
 island Propeller Point
 offset 0 0
-expect animals Warthog 2
+expect animals Crocodile 1
 expect animals Dolphin 2
 wait 5
 walk -20 -16 to 0 -16 to 20 -16 h=2.4
@@ -20,5 +20,5 @@ open Cockpit kit
 expect item Equipment_LeatherLegs 1
 open Barrel by the sunken plane
 dig
-kill Warthog
-expect animals Warthog 0
+kill Crocodile
+expect animals Crocodile 0

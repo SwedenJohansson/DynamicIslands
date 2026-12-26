@@ -72,8 +72,8 @@ place Placeable_Lantern_Basic - at 1.8 26 h=3.1 sit
 place Loot_ChestSmall bunkerchest at -1 28 h=3.1 sit yaw=180
 place Creature_Rat rats at -1 22 h=3.4
 prop rats creature.count=3
-place Creature_Roach roaches at 0 25 h=3.4
-prop roaches creature.count=2
+place Creature_CaveCrawler crawlers at 0 25 h=3.4
+prop crawlers creature.count=2
 place Zone_Atmosphere bunkerdark at -1 23 h=6
 prop bunkerdark atmo.fog=#030405
 prop bunkerdark atmo.fogAmount=0.6
@@ -90,8 +90,8 @@ scatter "Pickup_Landmark_Tree_Palm 3" 3 at -26 -4 r=9 seed=7716 free=5
 scatter "Pickup_Landmark_Tree_Palm 4" 2 at 22 -22 r=7 seed=7717 free=5
 place DeadTree2 - at 20 -6 ground yaw=40
 place DeadTree3 - at -22 14 ground yaw=200
-place Creature_Hyena hyenas at -26 -6 ground
-prop hyenas creature.count=2
+place Creature_GiantToad toad at -38 -2 ground
+prop toad creature.count=1
 call dirt x=0 z=0 r=36 n=3 seed=7718
 call treasure x=-24 z=-6 r=10 n=1 seed=7711
 call shallows r=72 deep=5 n=2 seed=771
@@ -100,7 +100,7 @@ prop turtles creature.count=2
 
 info title=Geiger Isle
 info author=Custom Islands
-info description=A black volcanic isle with a fenced yard of leaking barrels, a decontamination tent, a guard's hut and a radio mast - and a dark bunker in the rock hill where rats and roaches nest. Hyenas on the grass, a supply jetty off the south beach. No quest - an island to explore.
+info description=A black volcanic isle with a fenced yard of leaking barrels, a decontamination tent, a guard's hut and a radio mast - and a dark bunker in the rock hill where rats nest, and things with too many legs. A toad the size of a cow on the grass, a supply jetty off the south beach. No quest - an island to explore.
 
 note gatesign Warning sign | DANGER - RESTRICTED AREA\nContaminated ground. No entry without a suit.\nDo not open the drums. Do not drink the water from the bunker.
 note hutbox Guard's box | The last guard's box: a torch with no battery, a roll of tape, some rope and a scrap of a duty roster.

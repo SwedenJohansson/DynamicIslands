@@ -89,9 +89,9 @@ place VP_StorageCrate01 - at 44.5 33 ground y=0.15 sit
 place Loot_ChestLarge campchest at 36 36 ground sit yaw=315
 place TP_ElectricalBuilding - at 48 34 ground sit yaw=270
 place TP_CablePoint - at 46 37 ground sit
-place Creature_PolarBear polarbear at 52 46 ground
-prop polarbear creature.count=1
-prop polarbear creature.respawn=0
+place Creature_Frosthorn frosthorn at 48 50 ground
+prop frosthorn creature.count=1
+prop frosthorn creature.respawn=0
 
 
 # ===== Snowy pines, drifts, ice and stones (sparing); things to gather; Raft's finds in the shallows ======================

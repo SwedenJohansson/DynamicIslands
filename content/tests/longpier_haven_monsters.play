@@ -1,0 +1,21 @@
+# Longpier Haven: the new monsters (CIPlay longpier_haven_monsters): made by mon38plays.py from swap38.json
+island Longpier Haven
+offset 0.9253 0.0291
+weather Calm
+hour 12
+at 31.7 -53.3 h=-3.9
+wait 4
+picture mon_longpier_haven_1 31.7 -3.2 -53.3 26.0 -4.8 -59.0 aim=Hammer_shrimp light
+expect animals Hammer shrimp 1
+at 30.2 -54.8 h=-4.5
+wait 6
+expect animalsmoved Hammer shrimp 1
+at 37.9 -9.9
+wait 4
+picture mon_longpier_haven_2 33.7 +2.2 -5.7 28.0 +1 0.0 aim=Giant_crab light
+expect animals Giant crab 1
+at 32.2 -4.2
+wait 6
+expect animalsmoved Giant crab 1
+kill Hammer shrimp
+kill Giant crab

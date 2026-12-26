@@ -71,8 +71,8 @@ pop
 call wreck x=22 z=-64 yaw=50 roll=14 tilt=4 sink=2.8 al=bayboat seed=7791 where=wet
 clear at 25.98 -67.19 r=1.8 all only=Coral
 place Loot_ChestSmall wreckchest at 25.98 -67.19 ground sit yaw=140
-place Creature_PufferFish puffers at 22 -60 h=-4
-prop puffers creature.count=2
+place Creature_MantisShrimp shrimp at 26 -59 ground y=0.6
+prop shrimp creature.count=1
 
 # ===== The smugglers' cave, crates inside ==============================================================================
 place BalboaCave_Bear smugglerscave at -28 18 h=6.55
@@ -82,8 +82,8 @@ place Loot_Crate - at -25.8 24 h=3.3 drop yaw=-10
 
 # ===== Boars; things to gather: palms, mangoes, pineapples, berries, hives, dirt, a treasure; the shallows; turtles =====
 # (11-07: at 10 10 the pair's ring put one boar on the rock step at 7 10, 3 m over the grass, hanging off its edge)
-place Creature_Boar boars at 12.5 12.5 ground
-prop boars creature.count=2
+place Creature_GiantCrab crab at 28 0 ground
+prop crab creature.count=1
 scatter "Pickup_Landmark_Tree_Palm 1" 5 at 0 0 r=38 seed=7792 free=6
 scatter "Pickup_Landmark_Tree_Mango" 2 at -10 0 r=30 seed=7793 free=6
 # (a mango at the edge of the west flattening stood 0.7 m over the lowered ground - CIFloating, 11-07; cleared after the scatter that puts it there)
@@ -98,7 +98,7 @@ prop turtles creature.count=2
 
 info title=Longpier Haven
 info author=Custom Islands
-info description=A harbour island - a quay with a long plank pier out into the bay and the harbour master's cabin, a plank bridge out over the water to a rock stack with a watch hut, a boat sunk in the bay with her chest by her, and a smugglers' cave in the west. Boars in the bush, puffer fish by the wreck. No quest - an island to explore.
+info description=A harbour island - a quay with a long plank pier out into the bay and the harbour master's cabin, a plank bridge out over the water to a rock stack with a watch hut, a boat sunk in the bay with her chest by her, and a smugglers' cave in the west. A giant crab on the beach, a hammer shrimp by the wreck. No quest - an island to explore.
 
 note harbourchest Harbour master's chest | Ledgers gone to pulp, and under them what he took as harbour dues.
 loot harbourchest TradeToken*2;Rope*3;Nail*12;Plank*6

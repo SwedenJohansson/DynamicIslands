@@ -1,0 +1,13 @@
+# Viaduct Lagoon: the new monsters (CIPlay viaduct_lagoon_monsters): made by mon38plays.py from swap38.json
+island Viaduct Lagoon
+offset 0 0
+weather Calm
+hour 12
+at -8.0 -3.0 h=-6.5
+wait 4
+picture mon_viaduct_lagoon_1 -8.0 -5.8 -3.0 -8.0 -7.0 5.0 aim=Lantern_eel light
+expect animals Lantern eel 1
+at -8.0 -1.0 h=-6.7
+wait 6
+expect animalsmoved Lantern eel 1
+kill Lantern eel

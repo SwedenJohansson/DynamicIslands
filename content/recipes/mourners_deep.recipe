@@ -73,15 +73,15 @@ place Zone_Atmosphere gloom at 0 0 h=8
 prop gloom atmo.fog=#0b2a33
 prop gloom atmo.fogAmount=0.5
 prop gloom zone.radius=30
-place Creature_AnglerFish anglers at 0 0 h=9
-prop anglers creature.count=2
-place Creature_PufferFish puffers at -15 15 h=7
-prop puffers creature.count=1
+place Creature_GulperEel eel at -5 -11 ground y=3
+prop eel creature.count=1
+place Creature_StormJelly jellies at 4 13 ground y=2.6
+prop jellies creature.count=2
 call shallows x=0 z=0 r=40 deep=8 n=1 seed=773
 
 info title=Mourner's Deep
 info author=Custom Islands
-info description=Darker water, and eight metres down a drowned graveyard: headstones in rows, a broken fence, grey dead trees and the gravedigger's shack with air trapped under its roof. His funeral boat lies wrecked on the slope. Anglerfish in the murk. No quest - an island to dive.
+info description=Darker water, and eight metres down a drowned graveyard: headstones in rows, a broken fence, grey dead trees and the gravedigger's shack with air trapped under its roof. His funeral boat lies wrecked on the slope. Storm jellies and a lantern eel in the murk. No quest - an island to dive.
 
 note shackbox Gravedigger's box | A spade's worn head, a lantern wick, a little bag of coins for the boatman, and his good rope.
 loot shackbox Rope*3;Scrap*2;Bolt*2;Hinge*1

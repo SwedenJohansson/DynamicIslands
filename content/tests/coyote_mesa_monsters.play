@@ -1,0 +1,13 @@
+# Coyote Mesa: the new monsters (CIPlay coyote_mesa_monsters): made by mon38plays.py from swap38.json
+island Coyote Mesa
+offset 0 0
+weather Calm
+hour 12
+at 26.6 -26.9
+wait 4
+picture mon_coyote_mesa_1 28.9 +2.2 -21.4 32.0 +1 -14.0 aim=Giant_scorpion light
+expect animals Giant scorpion 1
+at 29.7 -19.5
+wait 6
+expect animalsmoved Giant scorpion 1
+kill Giant scorpion

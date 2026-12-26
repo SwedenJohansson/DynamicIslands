@@ -1,0 +1,13 @@
+# Netmender's Harbour: the new monsters (CIPlay netmenders_harbour_monsters): made by mon38plays.py from swap38.json
+island Netmender's Harbour
+offset -4.4579 0.0448
+weather Calm
+hour 12
+at -16.1 -43.9
+wait 4
+picture mon_netmenders_harbour_1 -20.3 +2.2 -39.7 -26.0 +1 -34.0 aim=Giant_crab light
+expect animals Giant crab 1
+at -21.8 -38.2
+wait 6
+expect animalsmoved Giant crab 1
+kill Giant crab

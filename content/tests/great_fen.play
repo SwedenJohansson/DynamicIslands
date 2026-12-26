@@ -122,7 +122,10 @@ read The last villager's warning
 expect step 29
 at -62 45.4 h=2.5
 zone beastcauseway
-kill Mama bear
+wait 2
+picture mon_great_fen_1 -62.0 +2.4 53.4 -62.0 +1 45.4 aim=Crocodile light
+expect animals Crocodile 1
+kill Crocodile
 expect step 30
 expect shown lowered7
 at -28.47 9.7 h=3
