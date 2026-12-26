@@ -1570,6 +1570,8 @@ prop stagebox note.title=The Night's Takings
 prop stagebox loot.refill=0
 place Note_Sign stagesign at 12 -56 ground yaw=350 sit
 note stagesign Not Part of the Show | He came with the sand for the clowns' ring, no longer than my hand. That was nineteen years ago.\n\nThe claws hold you. Then the STING comes down in a straight line in front of him. Step to the side.\n\nThe straw patrons are not afraid of him. They are straw. - Bim
+place Creature_Puffin puffins at 25 28 ground
+prop puffins creature.count=4
 # --- end monsters ---
 # hanging rocks
 clear at 7.0 29.2 r=1.2 all only=^SmallBoulder2\b

@@ -2321,6 +2321,15 @@ prop propbox note.title=The Company's Savings
 prop propbox loot.refill=0
 place Note_Sign apesign at -2 -60 ground yaw=5 sit
 note apesign The Understudy | We hired a man in an ape suit for Act Three. The man went home in the second year.\n\nThis is not the man.\n\nWhen he POUNDS the ground, be somewhere else. When he RUNS, he runs straight. He knows every line of the play and is still waiting for his cue. - O.V.
+place Creature_GiantToad pondtoad at 82 16 ground yaw=250
+prop pondtoad creature.count=1
+place Placeable_BeeHive wildhive at -71 22 ground yaw=80 sit
+place Creature_BugSwarm_Bee bees at -69.5 23 ground y=1.4
+prop bees creature.count=1
+place Loot_ChestSmall beebox at -73 24.5 ground yaw=100 sit
+loot beebox HoneyComb*4;Jar_Honey*2
+prop beebox note.title=The Beekeeper's Box
+prop beebox loot.refill=0
 # --- end monsters ---
 # hanging rocks
 clear at -1.6 64.2 r=1.2 all only=^SmallRock_02\b

@@ -346,7 +346,8 @@ namespace DynamicIslands
 		static IEnumerator GfFly(string[] t)
 		{
 			if (playEntry == null || playEntry.Root == null) { gfBad++; Log("  GUIDE: '" + t[0] + "' needs the island of a 'me' line"); yield break; }
-			float[] v = t.Skip(1).Select(GfF).ToArray(); float secs = v[v.Length - 1];
+			bool on = t[t.Length - 1] == "on"; // (... secs on = the script goes on while the camera flies)
+			float[] v = t.Skip(1).Take(t.Length - (on ? 2 : 1)).Select(GfF).ToArray(); float secs = v[v.Length - 1];
 			Func<int, Vector3> at = i => { Vector3 p = PlayPoint(v[i], v[i + 2]); p.y = playEntry.Position.y + v[i + 1]; return p; };
 			if (t[0] == "flyround")
 			{
@@ -358,7 +359,7 @@ namespace DynamicIslands
 				Vector3 p0 = at(0), l0 = at(3), p1 = at(6), l1 = at(9);
 				RecPath(s => { float e = Mathf.Clamp01(s / secs); e = e * e * (3f - 2f * e); return new Pose(Vector3.Lerp(p0, p1, e), Vector3.Lerp(l0, l1, e)); });
 			}
-			yield return RecHold(secs);
+			if (!on) yield return RecHold(secs);
 		}
 
 		static IEnumerator GfCam(Vector3 pos, Vector3 look, float secs)

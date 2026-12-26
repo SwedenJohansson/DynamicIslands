@@ -30,7 +30,8 @@ clear at -12 5 r=4
 clear at 4 -24 r=5
 
 # --- The plane and the skid of wreckage ---------------------------------------------------------------------------
-place Airplane plane at 6 4 ground sit rot=0,0,0 yaw=55 tilt=4
+# (the nose of its floats dug into the sand, so the tail rests on it too)
+place Airplane plane at 6 4 ground y=-0.5 sit rot=0,0,0 yaw=55 tilt=4
 place WingBroken - at -2 -2 ground sit rot=0,0,0 yaw=120
 place PropellerBlade - at -6 -4 ground sit rot=0,0,0 yaw=40
 place BackWingBroken - at -9 -7 ground sit rot=0,0,0 yaw=200

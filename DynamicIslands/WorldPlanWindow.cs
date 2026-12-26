@@ -664,7 +664,7 @@ namespace DynamicIslands.Editor
 			}
 			Fill(when);
 			HelpMark(when, islandMode ? HelpWhenIsland : HelpWhen);
-			Explain(card, WhenHint(r.When), ref height);
+			Explain(card, StoryWhenHint(r) ?? WhenHint(r.When), ref height);
 
 			// BRING
 			RectTransform bring = Section(card, "BRING", ref height);
@@ -774,6 +774,14 @@ namespace DynamicIslands.Editor
 
 		/// <summary>Empty room at the end of a row, so the controls keep their widths.</summary>
 		static void Fill(Transform row) { UIKit.Size(UIKit.Label(row, "", 12).gameObject, -1, -1, 1); }
+
+		/// <summary>A card later in the main story: its WHEN alone reads as if the island came at once, but it waits for the one before it.</summary>
+		string StoryWhenHint(IntroRule r)
+		{
+			if (islandMode || !r.InStory || !(r.StoryPlace ?? "").StartsWith("after:")) return null;
+			string turn = "after " + StoryOrder.NameOfKey(r.StoryPlace.Substring(6)) + " (see STORY below)";
+			return r.When == "start" ? "Not at once: it waits for its turn in the story, " + turn : WhenHint(r.When) + ". It also waits for its turn in the story, " + turn;
+		}
 
 		string WhenHint(string when)
 		{

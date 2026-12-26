@@ -35,6 +35,17 @@ namespace DynamicIslands
 			switch (t[0])
 			{
 				case "block": GfBlock(t[1], new Vector3(GfF(t[2]), GfF(t[3]), GfF(t[4])), t.Length > 5 ? GfF(t[5]) : 0f); yield return GfFrames(2); break; // raft block <item> x y z [yaw]
+				case "tower": // raft tower x z storeys [film frames a storey] [bridge]: a ladder tower from the deck, as builders put up to a floating island; its top has a floor and so many boards on towards + z
+				{
+					float x = GfF(t[1]), z = GfF(t[2]); int n = int.Parse(t[3]), gap = t.Length > 4 ? int.Parse(t[4]) : 3, over = t.Length > 5 ? int.Parse(t[5]) : 0;
+					for (int k = 0; k < n; k++)
+					{
+						for (int c = 0; c < 4; c++) GfBlock("Block_Pillar_Wood", new Vector3(x + (c % 2 == 0 ? -0.75f : 0.75f), 2.42f * k, z + (c < 2 ? -0.75f : 0.75f)), 0f);
+						GfBlock("Block_Ladder", new Vector3(x, 2.42f * k, z + 0.75f), 0f); yield return GfFrames(gap);
+					}
+					for (int k = 0; k <= over; k++) { GfBlock("Block_Floor_Wood", new Vector3(x, 2.42f * n, z + 1.5f * (k + 1)), 0f); yield return GfFrames(2); }
+					break;
+				}
 				case "list": foreach (Block b in BlockCreator.GetPlacedBlocks()) if (b != null) Log("GUIDE block " + (b.buildableItem != null ? b.buildableItem.UniqueName : b.name) + " " + b.transform.localPosition.ToString("F2") + " " + b.transform.localEulerAngles.ToString("F0")); break;
 				case "battery": // a full battery in the Receiver
 				{
