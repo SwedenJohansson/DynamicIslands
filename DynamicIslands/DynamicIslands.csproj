@@ -437,6 +437,7 @@
     <Compile Include="BoulderRest.cs" />
     <Compile Include="CaveRest.cs" />
     <Compile Include="PaperRest.cs" />
+    <Compile Include="SignBacks.cs" />
     <Compile Include="KeycardDoor.cs" />
     <Compile Include="DevTestsRfKeycard.cs" />
     <Compile Include="DevTestsTreasureProbe.cs" />

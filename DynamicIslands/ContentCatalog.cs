@@ -602,6 +602,7 @@ namespace DynamicIslands.Editor
 			bool note = ObjectProps.IsNote(name, props), loot = ObjectProps.IsLoot(name, props);
 			TextMesh tag = Label(go);
 			ShowSignText(go, note ? ObjectProps.Get(props, ObjectProps.NoteTitle) : "");
+			if (name == SignBacks.SignName) { if (note) SignBacks.Show(go); else SignBacks.Hide(go); }
 			ShowScribble(go, name, note, ObjectProps.Get(props, ObjectProps.NoteTitle));
 			bool behaves = BehaviourProps.Any(props);
 			if (!note && !loot && !behaves) { if (tag != null) UnityEngine.Object.Destroy(tag.gameObject); return; }

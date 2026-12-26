@@ -687,6 +687,7 @@ namespace DynamicIslands.Editor
 						CustomNote.Attach(go, o.Props);
 						PaperRest.Mark(go, o); // (papers saved standing on their edge)
 						ContentCatalog.ShowSignText(go, ObjectProps.Get(o.Props, ObjectProps.NoteTitle)); // a sign shows its title
+						SignBacks.Mark(go, o.Name); // (and on its back, once the island is up)
 							ContentCatalog.ShowScribble(go, o.Name, true, ObjectProps.Get(o.Props, ObjectProps.NoteTitle)); // a board shows writing
 					}
 					// Numbered in file order like the creatures (the same on every machine)
