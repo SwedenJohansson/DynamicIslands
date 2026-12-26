@@ -183,4 +183,6 @@ step read|Weather log|1|Read the traveller's weather log at the mast
 quest done=Sparks walked out over the ice toward the Whale. The tent, the cache and Bramble are yours now; the shelf will drift on without you.
 quest reward=Leather*2;Wool*2;CopperIngot*2
 
+# (12-25, CILakeOut: nobody got out of the water under the ledge again, its ice rises over 40 degrees all round: a plank ramp at its south side)
+ramp Block_Floor_Wood from -50.08 -2.76 -1.25 to -50.08 -6.41 1.01 len=1.5 top=0
 save Squall Shelf
