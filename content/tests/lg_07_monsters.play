@@ -5,13 +5,13 @@ weather Calm
 hour 12
 at -72.7 -3.5
 wait 4
-picture mon07_1 -79.4 +2.2 -5.8 -86.0 +1 -8.0 aim=Tin lion light
-expect animals Tin lion 1
-walk -39.8 7.6 to -59.5 -0.4
+picture mon07_1 -79.4 +2.2 -5.8 -86.0 +1 -8.0 aim=Lion light
+expect animals Lion 1
+walk -28.0 6.0 to -28.0 -5.0 to -50.0 -5.0 to -59.5 -1.5
 read LOST: ONE LION
 picture mon07_sign -57.3 +2.4 0.4 -92.0 +1.2 -13.0 light
-kill Tin lion
-expect message The key in his back turns
+kill Lion
+expect message Leopold lies down with a sigh
 walk -60.6 -2.1 to -90.3 -12.4
 picture mon07_box -89.0 +1.8 -11.0 -92.0 +0.4 -13.0 light
 openat -92.0 -13.0

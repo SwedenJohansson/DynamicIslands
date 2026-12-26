@@ -5,16 +5,16 @@ weather Calm
 hour 12
 at -117.1 22.2
 wait 4
-picture mon10_1 -121.0 +2.2 25.3 -128.0 +1 31.0 aim=Chess knight light
+picture mon10_1 -121.0 +2.2 25.3 -128.0 +1 31.0 aim=Warhorse light
 at -114.8 -51.4
 wait 4
-picture mon10_2 -121.4 +2.2 -53.7 -128.0 +1 -56.0 aim=Chess knight light
-expect animals Chess knight 3
-walk -64.0 -34.0 to -102.5 -45.5
-read The Thirty-Third Piece
+picture mon10_2 -121.4 +2.2 -53.7 -128.0 +1 -56.0 aim=Warhorse light
+expect animals Warhorse 3
+walk -70.0 -48.0 to -93.0 -48.0 to -102.4 -46.3
+read The Fifth Horse
 picture mon10_sign -100.5 +2.4 -44.3 -133.0 +1.2 -60.0 light
-kill Chess knight
-expect message The Black Knight goes over slowly
+kill Warhorse
+expect message The Black Knight goes down slowly
 walk -103.5 -47.1 to -131.4 -59.2
 picture mon10_box -130.0 +1.8 -58.0 -133.0 +0.4 -60.0 light
 openat -133.0 -60.0

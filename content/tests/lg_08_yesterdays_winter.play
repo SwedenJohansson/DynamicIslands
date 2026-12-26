@@ -127,15 +127,18 @@ walk 20.3 13 to 22.5 13 to 26 12 to 30 14 to 30 20.2
 climb 30 21.1 h=20
 climbup 30 21.1
 wait 2
+# (emptied before step 12 is looked at: 'early' does step 13's work there and opens the fruit crate; the bag must keep its fruit for Room Service)
+empty
 expect step 12
 expect shown Marvello in the Dome
 use dayleaf
 expect message WATCHING YOUR HANDS
 read On Being Watched
-# (emptied before the step, not after it: 'early' opens the fruit crate at step 13 and the bag must keep its fruit for Room Service)
-empty
 expect step 13
 open Fruit from the dome
+# (a skipped step 14 leaves out the fruit crate in the dome: the fruit by hand then, for Room Service at the end; 'ifskip' counts inside the skipped step only)
+ifskip give Banana 1
+ifskip give Strawberry 1
 keep use domebar
 walk 28.4 15 to 26.4 14.6 to 24.6 12.4 to 23.6 10.6 below=24.5
 use rocket
@@ -165,9 +168,6 @@ use Snow globe
 expect story lgpiece08 1
 expect done
 # room service at the hotel
-# (a skipped step 14 leaves out the fruit crate in the dome: the fruit by hand then)
-ifskip give Banana 1
-ifskip give Strawberry 1
 read Room Service
 use glasss
 use glassb
