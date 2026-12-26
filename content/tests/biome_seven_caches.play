@@ -1,0 +1,12 @@
+# Biome Seven: the caches its quest test does not open (CIPlay biome_seven_caches; written by cacheplays.py, 12-26)
+island Biome Seven
+# the vines: cut with a machete, the chest behind them shows
+expect hidden b7vinechest
+give Machete 1
+use b7vines
+wait 2
+expect hidden b7vines
+expect shown b7vinechest
+open Behind the vines
+wait 1
+expect item Rope 3

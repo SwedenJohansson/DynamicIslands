@@ -3215,7 +3215,7 @@ call lg_paint al=wt7 c=#5fe0c8 s=glow
 call lg_paint al=wt8 c=#5fe0c8 s=glow
 call lg_paint al=wt9 c=#5fe0c8 s=glow
 # --- story and quest -------------------------------------------------------------------------------------------------------
-story lgpiece09|Little Brass Lantern|item:Placeable_Lantern_Basic|No bigger than a thumb, and it is lit. Made out of a lamp screw. "W" is scratched on the bottom. It belongs on Barnaby Quill's board.
+story lgpiece09|Little Brass Lantern|item:Placeable_Lantern_Metal|No bigger than a thumb, and it is lit. Made out of a lamp screw. "W" is scratched on the bottom. It belongs on Barnaby Quill's board.
 info title=The Deep Count
 info author=Custom Islands
 info description=A mine in a red hill, and an old prospector who put seven stones round his fire and does not like the sum. Far down, under the floors and the water, somebody knocks and counts. He has never yet got to a hundred.

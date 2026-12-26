@@ -1,0 +1,12 @@
+# Brinelab Tower: the caches its quest test does not open (CIPlay brinelab_tower_caches; written by cacheplays.py, 12-26)
+island Brinelab Tower
+# the vines: cut with a machete, the chest behind them shows
+expect hidden labvinechest
+give Machete 1
+use labvines
+wait 2
+expect hidden labvines
+expect shown labvinechest
+open Behind the vines
+wait 1
+expect item Rope 3

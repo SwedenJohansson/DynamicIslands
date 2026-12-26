@@ -1,0 +1,27 @@
+# The Final Square: the caches its quest test does not open (CIPlay lg_10_final_square_caches; written by cacheplays.py, 12-26)
+island The Final Square
+# the cage: shut without the bolt cutters, open with them
+open Pieces that cheated
+expect message chained shut
+use boardcage
+expect message Bolt cutters would get through
+expect shown boardcage
+open Wren's tool tin
+wait 1
+expect story raft-Vasagatan_BoltCutter 1
+use boardcage
+wait 1
+expect hidden boardcage
+open Pieces that cheated
+wait 1
+expect item TitaniumOre 2
+# the vines: cut with a machete, the chest behind them shows
+expect hidden vinebox10
+give Machete 1
+use vinebox10v
+wait 2
+expect hidden vinebox10v
+expect shown vinebox10
+open Behind the vines
+wait 1
+expect item TitaniumOre 2

@@ -1997,7 +1997,15 @@ place Story_Light lm_east at 41.2 -9 ground yaw=0
 place Story_Light lm_east at 41 8 ground yaw=0
 # --- secrets and small finds -----------------------------------------------------------------------------------------------
 clear at -14 -52 r=5
-call vinecache x=-13 z=62 r=8 seed=5 chest=vinechest vines=vinechestvines items=Rope*4;Bolt*2;Glass*3;Cassette_Classical*1
+# (12-26: the hidden chest by hand on level ground at a cliff's foot: scattered, it stood askew in a slope and the clean-up took it away)
+place Loot_Chest vinechest at -21.3 32.1 ground yaw=180 sit
+prop vinechest obj.name=vinechest
+prop vinechest note.title=Behind the vines
+prop vinechest beh.hidden=1
+loot vinechest Rope*4;Bolt*2;Glass*3;Cassette_Classical*1;TradeToken*3
+beside ChoppableVines vinechestvines vinechest d=1.6
+prop vinechestvines obj.name=vinechestvines
+prop vinechestvines on.use=hide|\nshow|vinechest\nmessage||The machete bites through the vines. Something was hidden behind them.
 clear at 30 -19 r=3
 call wildhive x=30 z=-19 yaw=200 ty=-0.8
 clear at -30 -58 r=3
@@ -2331,7 +2339,6 @@ clear at -17.8 40.9 r=1.2 all only=^TreeLog_01\b
 clear at -55.5 48.6 r=1.2 all only=^TreeLog_01\b
 clear at -18.2 -34.0 r=1.2 all only=^Log\b
 clear at 11.8 -44.1 r=1.2 all only=^Log\b
-clear at -11.0 69.7 r=1.2 all only=^Loot_Chest\b
 # zipline paths
 clear from -29.3 -24.6 to -16.1 -6.8 r=0.6 all body only=Tree(?!Log|_Stump)
 clear from 11.9 33.6 to 19.1 7.4 r=0.6 all body only=Tree(?!Log|_Stump)

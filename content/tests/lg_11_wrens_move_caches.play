@@ -1,0 +1,12 @@
+# Wren's Move: the caches its quest test does not open (CIPlay lg_11_wrens_move_caches; written by cacheplays.py, 12-26)
+island Wren's Move
+# the vines: cut with a machete, the chest behind them shows
+expect hidden vinebox11
+give Machete 1
+use vinebox11v
+wait 2
+expect hidden vinebox11v
+expect shown vinebox11
+open Behind the vines
+wait 1
+expect item TitaniumOre 2

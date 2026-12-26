@@ -1,0 +1,17 @@
+# Yesterday's Winter: the caches its quest test does not open (CIPlay lg_08_yesterdays_winter_caches; written by cacheplays.py, 12-26)
+island Yesterday's Winter
+# the cage: shut without the bolt cutters, open with them
+open Chest in the ice house
+expect message chained shut
+use icecage
+expect message Bolt cutters would get through
+expect shown icecage
+open Ice cutter's tool chest
+wait 1
+expect story raft-Vasagatan_BoltCutter 1
+use icecage
+wait 1
+expect hidden icecage
+open Chest in the ice house
+wait 1
+expect item TitaniumOre 2

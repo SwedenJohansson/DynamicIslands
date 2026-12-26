@@ -1,0 +1,12 @@
+# Glowfall Isle: the caches its quest test does not open (CIPlay glowfall_isle_caches; written by cacheplays.py, 12-26)
+island Glowfall Isle
+# the vines: cut with a machete, the chest behind them shows
+expect hidden vinechest
+give Machete 1
+use vinechestvines
+wait 2
+expect hidden vinechestvines
+expect shown vinechest
+open Behind the vines
+wait 1
+expect item Rope 3

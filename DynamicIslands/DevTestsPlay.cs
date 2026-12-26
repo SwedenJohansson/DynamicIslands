@@ -698,6 +698,7 @@ namespace DynamicIslands
 						PlayerMove.To(me, p + Vector3.up * 0.1f);
 						break;
 					}
+					case "climbdown": // (12-26: the same ladder down again, from the floor at its top to its foot, unhurt)
 					case "climbup":
 					{
 						// climbup x z [h=]: the ladder nearest the point (of several over each other the one at that height) climbed with Raft's own keys, off at its top (climb only checks that Raft
@@ -713,9 +714,13 @@ namespace DynamicIslands
 						for (float w = 0f; w < 60f && me.PersonController != null && !me.PersonController.enabled; w += 0.5f) { hbProg++; yield return new WaitForSeconds(0.5f); }
 						bool gotUp = false; string how = "";
 						ReachInputOn(1);
-						try { yield return LadderClimbOne(me, playEntry, lb, lf, playOffset, (o, w) => { gotUp = o; how = w; }); }
+						try
+						{
+							if (verb == "climbdown") yield return LadderClimbDownOne(me, playEntry, lb, lf, playOffset, (o, w) => { gotUp = o; how = w; });
+							else yield return LadderClimbOne(me, playEntry, lb, lf, playOffset, (o, w) => { gotUp = o; how = w; });
+						}
 						finally { ReachInputOff(); }
-						Check(ref ok, gotUp, "climbed the ladder at " + F(t[1]) + "," + F(t[2]) + " with the keys: " + how);
+						Check(ref ok, gotUp, "climbed " + (verb == "climbdown" ? "down " : "") + "the ladder at " + F(t[1]) + "," + F(t[2]) + " with the keys: " + how);
 						checks++;
 						break;
 					}
@@ -1341,6 +1346,12 @@ namespace DynamicIslands
 						break;
 					case "log":
 						Log("  " + Rest(line, 1));
+						break;
+					case "run":
+						// (run <command> [args]: one of the mod's own dev commands in the middle of a play - 12-26: a play takes its
+						// island away at its end, so what a command changes on it can't be pictured by a second play)
+						RunCommand(Rest(line, 1));
+						yield return new WaitForSecondsRealtime(0.5f);
 						break;
 					case "hide":
 					case "show":

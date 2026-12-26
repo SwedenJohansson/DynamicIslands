@@ -1,0 +1,12 @@
+# Primeval Park: the caches its quest test does not open (CIPlay primeval_park_caches; written by cacheplays.py, 12-26)
+island Primeval Park
+# the vines: cut with a machete, the chest behind them shows
+expect hidden keepercache
+give Machete 1
+use keepervines
+wait 2
+expect hidden keepervines
+expect shown keepercache
+open Behind the vines
+wait 1
+expect item Rope 3

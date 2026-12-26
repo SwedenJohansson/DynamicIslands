@@ -1,0 +1,12 @@
+# Old Vine Hill: the caches its quest test does not open (CIPlay old_vine_hill_caches; written by cacheplays.py, 12-26)
+island Old Vine Hill
+# the vines: cut with a machete, the chest behind them shows
+expect hidden vintnercache
+give Machete 1
+use vintnervines
+wait 2
+expect hidden vintnervines
+expect shown vintnercache
+open Behind the vines
+wait 1
+expect item Shovel 1

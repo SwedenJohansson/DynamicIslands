@@ -1342,6 +1342,93 @@ namespace DynamicIslands
 			else Log("PASS: dug tunnels " + tuns.Count + ", " + seen + " points over the cut ground, the rock within " + max.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + " m of the ground (" + opening + " in the opening left out)");
 		}
 
+		[ConsoleCommand(name: "CIMouthSlits", docs: "Dev, in a world: the slits between the ground's cut edge and a dug tunnel's rim, closed by MouthSkirt (12-26): each tunnel's edge points, those with a slit, the widest and where (metres from its island). off / on: the skirts hidden or drawn, for a picture before and after")]
+		public static void MouthSlitsCommand(string[] args)
+		{
+			if (args != null && args.Length > 0) MouthSkirt.Hidden = args[0] == "off";
+			int n = 0, with = 0, all = 0; float widest = 0f;
+			foreach (MouthSkirt m in UnityEngine.Object.FindObjectsOfType<MouthSkirt>())
+			{
+				n++; if (m.Slits > 0) with++; all += m.Slits; widest = Mathf.Max(widest, m.Widest);
+				if (m.Slits == 0) continue;
+				IslandWorldState.Entry e = IslandWorldState.Islands.Where(x => x.Root != null && m.transform.IsChildOf(x.Root.transform)).FirstOrDefault();
+				Vector3 at = m.WidestAt - (e != null ? e.Position : Vector3.zero);
+				Log("  slits " + (e != null ? e.HostName : "?") + " " + m.transform.parent.name + ": " + m.Slits + " of " + m.Points + " edge points, widest " + m.Widest.ToString("F2") + " m at " + at.x.ToString("F1") + " " + at.z.ToString("F1") + " h=" + at.y.ToString("F1"));
+			}
+			Log("PASS: mouth slits: " + n + " tunnel(s), " + with + " with a slit, " + all + " points, widest " + widest.ToString("F2") + " m, skirts " + (MouthSkirt.Hidden ? "HIDDEN" : "drawn") + ", hung again " + MouthSkirtWatch.Again + " time(s) after the ground changed");
+		}
+
+		[ConsoleCommand(name: "CIMouthParts", docs: "Dev, in a world: what a dug tunnel's mouth is made of, in the picture itself (12-26): flat = the lining red, the rim beside a cave hill green, the rim's top (the ground's look) blue, the skirt yellow - what stays as it was is something else, or a hole; white = the rim's top without its picture, so only its light is left; off = as they were")]
+		public static void MouthPartsCommand(string[] args)
+		{
+			string how = args != null && args.Length > 0 ? args[0] : "flat";
+			int n = 0;
+			Shader flat = Shader.Find("Unlit/Color") ?? Shader.Find("Sprites/Default"); // (Raft has only the second: no light on it, both sides drawn)
+			if (how == "look" || how == "red")
+			{
+				// (look: what the rock wears, part by part; red: the rock tinted red first, to see that a tunnel's Colour shows at all)
+				foreach (DigTunnel t in UnityEngine.Object.FindObjectsOfType<DigTunnel>())
+				{
+					if (how == "red") DigTunnel.Apply(t.gameObject, new Dictionary<string, string> { { DigTunnel.PathKey, DigTunnel.Format(t.Strokes) }, { ObjectProps.TintColor, "#FF2020" } });
+					Transform rock = t.transform.Find(DigTunnel.RockName);
+					MeshRenderer mr = rock != null ? rock.GetComponent<MeshRenderer>() : null;
+					if (mr == null) continue;
+					n++;
+					Material[] mats = mr.sharedMaterials;
+					for (int i = 0; i < mats.Length; i++)
+					{
+						if (mats[i] == null) continue;
+						var b = new MaterialPropertyBlock(); mr.GetPropertyBlock(b, i);
+						Log("  " + t.name + " at " + t.transform.position.ToString("F0") + " part " + i + ": " + mats[i].name + " [" + mats[i].shader.name + "] " + string.Join(", ", mats[i].GetTexturePropertyNames().Select(x => x + "=" + (b.GetTexture(x) != null ? b.GetTexture(x).name : mats[i].GetTexture(x) != null ? "(own) " + mats[i].GetTexture(x).name : "-")).ToArray()));
+					}
+				}
+				Log((n > 0 ? "PASS" : "FAIL") + ": mouth parts " + how + ": " + n + " tunnel(s)");
+				return;
+			}
+			foreach (DigTunnel t in UnityEngine.Object.FindObjectsOfType<DigTunnel>())
+				foreach (MeshRenderer mr in t.GetComponentsInChildren<MeshRenderer>(true))
+				{
+					bool skirt = mr.name == MouthSkirt.SkirtName;
+					if (!skirt && mr.name != DigTunnel.RockName) continue;
+					Material[] was;
+					if (!mouthPartsWere.TryGetValue(mr, out was)) mouthPartsWere[mr] = was = mr.sharedMaterials;
+					n++;
+					// (nocast: the tunnels' rock throws no shadow; nolandcast: the ground neither)
+					Transform shade = skirt ? null : mr.transform.Find(TunnelShade.ShadeName);
+					if (shade != null) shade.gameObject.SetActive(how != "nocast" && how != "nolandcast"); // (cast = the whole rock's shadow, as before 12-26)
+					if (!skirt) mr.shadowCastingMode = how == "cast" ? UnityEngine.Rendering.ShadowCastingMode.TwoSided : UnityEngine.Rendering.ShadowCastingMode.Off;
+					Terrain ground = mr.GetComponentInParent<DigTunnel>().transform.root.GetComponentInChildren<Terrain>();
+					if (!skirt && ground != null)
+					{
+						if (!mouthPartsCast.ContainsKey(ground)) { mouthPartsCast[ground] = ground.shadowCastingMode; Log("  the ground's shadow: " + ground.shadowCastingMode + ", shader " + (ground.materialTemplate != null ? ground.materialTemplate.shader.name : "-") + "; the rim's top " + (was.Length > 2 && was[2] != null ? was[2].shader.name + " queue " + was[2].renderQueue : "-") + "; the lining " + was[0].shader.name + " queue " + was[0].renderQueue + "; camera " + (Camera.main != null ? Camera.main.actualRenderingPath.ToString() : "-")); }
+						ground.shadowCastingMode = how == "nolandcast" ? UnityEngine.Rendering.ShadowCastingMode.Off : mouthPartsCast[ground];
+					}
+					if (how != "flat") mr.sharedMaterials = was;
+					else if (flat != null)
+						mr.sharedMaterials = was.Select((m, i) => new Material(flat) { color = skirt ? Color.yellow : i == 0 ? Color.red : i == 1 ? Color.green : Color.blue }).ToArray();
+					int part = skirt ? 0 : 2;
+					if (part >= was.Length) continue;
+					var block = new MaterialPropertyBlock();
+					mr.GetPropertyBlock(block, part);
+					Texture own;
+					if (how == "white")
+					{
+						if (!mouthPartsPicture.ContainsKey(mr)) mouthPartsPicture[mr] = block.GetTexture("_MainTex");
+						block.SetTexture("_MainTex", Texture2D.whiteTexture); block.SetTexture("_Splat0", Texture2D.whiteTexture); // (the terrain's shader wears the second)
+						mr.SetPropertyBlock(block, part);
+					}
+					else if (mouthPartsPicture.TryGetValue(mr, out own))
+					{
+						if (own != null) block.SetTexture("_MainTex", own); if (was[part].mainTexture != null) block.SetTexture("_Splat0", was[part].mainTexture); mr.SetPropertyBlock(block, part);
+						mouthPartsPicture.Remove(mr);
+					}
+				}
+			Log((n > 0 && (flat != null || how != "flat") ? "PASS" : "FAIL") + ": mouth parts " + how + ": " + n + " mesh(es)" + (flat == null ? ", no flat shader" : ""));
+		}
+		static readonly Dictionary<Terrain, UnityEngine.Rendering.ShadowCastingMode> mouthPartsCast = new Dictionary<Terrain, UnityEngine.Rendering.ShadowCastingMode>();
+		static readonly Dictionary<MeshRenderer, Material[]> mouthPartsWere = new Dictionary<MeshRenderer, Material[]>();
+		static readonly Dictionary<MeshRenderer, Texture> mouthPartsPicture = new Dictionary<MeshRenderer, Texture>();
+
 		[ConsoleCommand(name: "CIDigMouthLook", docs: "Dev, in a world: every dug tunnel's mouths within 2000 m look as the ground round them (11-13 mouth fix) - the rim's top on a shader without shine (not Standard: a grey veil), the lining not out in the open in front of a face (a pale slab with a sawtooth edge: under 3% of its area), and each mouth's rim top, pictured, within 14 of the ground beside it in mean colour and at least 0.6 of its sharpness, on its faces no steeper than the ground beside and against the ground beside of its own colour (dig_mouthlook_<n>_<a|f|l>). 'asis': no graphics switch first, the rim tops as first baked, what a player sees (12-15); 'standard': the same baked textures on Standard for the run instead, to compare; 'stdnormal': baked again on Standard with the mixed normal map; 'stdabs': baked again on Standard, the relief shaded in against flat ground; 'relief': baked again in the look before MF1 (11-24), the relief shaded in on legacy diffuse; 'flatlit': the game's look without the normal map. Add 'fastest' to check at Raft's lowest quality level, no shadows")]
 		public static void DigMouthLookCommand(string[] args)
 		{

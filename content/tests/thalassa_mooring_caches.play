@@ -1,0 +1,12 @@
+# Thalassa Mooring: the caches its quest test does not open (CIPlay thalassa_mooring_caches; written by cacheplays.py, 12-26)
+island Thalassa Mooring
+# the vines: cut with a machete, the chest behind them shows
+expect hidden thvinechest
+give Machete 1
+use thvines
+wait 2
+expect hidden thvines
+expect shown thvinechest
+open Behind the vines
+wait 1
+expect item Rope 3

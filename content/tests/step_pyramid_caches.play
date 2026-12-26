@@ -1,0 +1,12 @@
+# The Step Pyramid: the caches its quest test does not open (CIPlay step_pyramid_caches; written by cacheplays.py, 12-26)
+island The Step Pyramid
+# the mirrors: the chest opens once both have been turned
+open The king's sun chest
+expect message sun-lock
+use sunglass1
+wait 1
+use sunglass2
+wait 1
+open The king's sun chest
+wait 1
+expect item Glass 3

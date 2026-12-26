@@ -1,0 +1,12 @@
+# Caisson Yard: the caches its quest test does not open (CIPlay caisson_yard_caches; written by cacheplays.py, 12-26)
+island Caisson Yard
+# the vines: cut with a machete, the chest behind them shows
+expect hidden cyvinechest
+give Machete 1
+use cyvines
+wait 2
+expect hidden cyvines
+expect shown cyvinechest
+open Behind the vines
+wait 1
+expect item Rope 3

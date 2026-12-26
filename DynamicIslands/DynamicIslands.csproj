@@ -52,6 +52,7 @@
     <Compile Include="MonsterFx.cs" />
     <Compile Include="DevTestsMonsters.cs" />
     <Compile Include="DevTestsMonsters2.cs" />
+    <Compile Include="DevTestsMonsterFilm.cs" />
     <Compile Include="DevTestsRecipeLeaves.cs" />
     <Compile Include="DevTestsFix35.cs" />
     <Compile Include="DevTestsGhosts.cs" />
@@ -94,6 +95,8 @@
     <Compile Include="RockNets.cs" />
     <Compile Include="CustomIslandSpawner.cs" />
     <Compile Include="DigTunnel.cs" />
+    <Compile Include="MouthSkirt.cs" />
+    <Compile Include="TunnelShade.cs" />
     <Compile Include="DevTests.cs" />
     <Compile Include="DevTestsGapsB.cs" />
     <Compile Include="DevTestsSize.cs" />

@@ -1,0 +1,17 @@
+# Rookery Stacks: the caches its quest test does not open (CIPlay rookery_stacks_caches; written by cacheplays.py, 12-26)
+island Rookery Stacks
+# the cage: shut without the bolt cutters, open with them
+open Gull keeper's chest
+expect message chained shut
+use gullcage
+expect message Bolt cutters would get through
+expect shown gullcage
+open Family's tool bag
+wait 1
+expect story raft-Vasagatan_BoltCutter 1
+use gullcage
+wait 1
+expect hidden gullcage
+open Gull keeper's chest
+wait 1
+expect item Feather 6

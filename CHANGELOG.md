@@ -58,6 +58,13 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   quest.
 - **Fixed: wooden signs seen from behind were bare boards** (players): readable signs show their title on both sides now, on every
   island, old ones too - unless a wall stands right behind them.
+- **Fixed: sand and clay stuck in a cliff** (players): a heap on a slope lies along it now, and one on a wall slides down to its foot. Before, only its edge stuck out. Works on every island.
+- **Fixed: thin black cracks beside a dug tunnel's mouth** (players, builders): in a steep wall the ground's edge round the mouth stood a
+  little over the mouth's own rock, and the slit showed the inside of the hill. It is closed now, in the ground's own colours.
+- **Fixed: a black, jagged ring in a cave mouth** (players, builders): the rock round the opening threw its shadow on its own inside.
+  Thin black lines on the hillside beside a mouth, the shadow of a small step in the ground, are gone too.
+- **Fixed: dark caves looked pale** (players, builders): a dug tunnel with a dark Colour still shone grey with the sky's light, and the
+  rocks at its mouth kept their brown. A black lava tunnel is black now.
 - **Fixed: a blue patch in the back of a bear cave** (players): ground was drawn where the island has a hole. The game stores the holes in the ground compressed and lost some of them; the mod keeps them as cut now, wherever it cuts the ground (caves, tunnels, flying islands).
 - **The Long Game: its three horror islands** (Hush, The Deep Count and Wren's Move) have one or two scare pictures each.
 - **Fixed: Bosses that knocked you out with one slap** (players, thanks for the report from Star Fort): five islands

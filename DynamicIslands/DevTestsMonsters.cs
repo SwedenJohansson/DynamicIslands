@@ -306,6 +306,7 @@ namespace DynamicIslands
 			for (float w = 0f; w < 8f && brain.Now == MonsterBrain.Doing.Attacks; w += Time.deltaTime) yield return null;
 			for (float w = 0f; w < 3f && b.Frozen; w += Time.deltaTime) yield return null;
 			float far = Mathf.Lerp(a.From, a.To, a.Reach == MonsterReach.Dash || a.Reach == MonsterReach.Landing || a.Reach == MonsterReach.Throw || a.Reach == MonsterReach.Line ? 0.55f : 0.6f) * s; if (a.Reach == MonsterReach.Cloud) far = a.Ahead * s;
+			if (monsterFilm != null && far < 5f) far = Mathf.Lerp(a.From, a.To, 0.85f) * s; // (filmed: not in between its claws)
 			Vector3 feet = MonsterOpen(b, far);
 			// (a swimmer: the player's chest as high as its middle, but the feet not in the sand)
 			if (b.Kind.Water) { RaycastHit sand; feet.y = b.Middle.y - 0.9f; if (Physics.Raycast(new Vector3(feet.x, -0.3f, feet.z), Vector3.down, out sand, 60f, 1 << IslandSpawner.TerrainLayer, QueryTriggerInteraction.Ignore)) 
@@ -323,6 +324,7 @@ namespace DynamicIslands
 			for (float w = 0f; w < 3f && !b.Kind.Shy && Vector3.Angle(b.Holder.forward, Vector3.ProjectOnPlane(me.FeetPosition - b.transform.position, Vector3.up)) > 35f; w += Time.deltaTime) { KeepAlive(me); yield return null; } // (it only strikes at what is before it)
 			float d0 = (me.FeetPosition - b.transform.position).magnitude; Vector3 its = b.transform.position; int landed = b.Landed; MonsterAct how = b.Moves.Acts[a.Act]; float hit = how.Hits[0], aim = a.Reach == MonsterReach.Landing ? a.GoFrom : a.Reach == MonsterReach.Dash ? a.GoFrom - a.Locks : hit - a.Locks, end = how.Length + (a.Reach == MonsterReach.Throw ? 1.5f : a.Reach == MonsterReach.Cloud ? 2f : 0.9f), t0 = Time.time; bool shot1 = false, shot2 = false; float damage = 0f;
 			if (monsterTurned != 0f) brain.Point(Quaternion.AngleAxis(monsterTurned, Vector3.up) * Vector3.ProjectOnPlane(me.FeetPosition - its, Vector3.up));
+			if (monsterFilm != null) yield return monsterFilm(b);
 			if (!brain.Force(a.Act)) { done(false, 0f); yield break; }
 			bool back = a.Reach == MonsterReach.Arc || a.Reach == MonsterReach.Ball || a.Reach == MonsterReach.Spot, jumped = false; Vector3 aside = Vector3.zero, stood = me.FeetPosition; if (back) aim = 0.25f; // (a third of a second to see it begin)
 			Vector3 line = Vector3.ProjectOnPlane(stood - its, Vector3.up).normalized; monsterHeld = false; bool told = !dodge || a.Reach != MonsterReach.Dash;

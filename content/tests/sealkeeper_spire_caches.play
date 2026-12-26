@@ -1,0 +1,24 @@
+# Sealkeeper Spire: the caches its quest test does not open (CIPlay sealkeeper_spire_caches; written by cacheplays.py, 12-26)
+island Sealkeeper Spire
+# the vines: cut with a machete, the chest behind them shows
+expect hidden skvinechest
+give Machete 1
+use skvines
+wait 2
+expect hidden skvines
+expect shown skvinechest
+open Behind the vines
+wait 1
+expect item Rope 3
+# the generator and the radio: the part from the toolbox, power, the voice, the supply drop
+expect hidden sksupply
+open Mechanic's toolbox
+wait 1
+use skgen
+wait 1
+use skradio
+wait 1
+expect shown sksupply
+open Supply drop
+wait 1
+expect item Battery 2

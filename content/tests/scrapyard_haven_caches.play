@@ -1,0 +1,14 @@
+# Scrapyard Haven: the caches its quest test does not open (CIPlay scrapyard_haven_caches; written by cacheplays.py, 12-26)
+island Scrapyard Haven
+# the generator and the radio: the part from the toolbox, power, the voice, the supply drop
+expect hidden scrapdrop
+open Mechanic's toolbox
+wait 1
+use scrapgen
+wait 1
+use scrapradio
+wait 1
+expect shown scrapdrop
+open Supply drop
+wait 1
+expect item Battery 2

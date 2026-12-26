@@ -1,0 +1,27 @@
+# The Deep Count: the caches its quest test does not open (CIPlay lg_09_deep_count_caches; written by cacheplays.py, 12-26)
+island The Deep Count
+# the cage: shut without the bolt cutters, open with them
+open Chest in the tool cage
+expect message chained shut
+use minecage
+expect message Bolt cutters would get through
+expect shown minecage
+open A fitter's chest
+wait 1
+expect story raft-Vasagatan_BoltCutter 1
+use minecage
+wait 1
+expect hidden minecage
+open Chest in the tool cage
+wait 1
+expect item TitaniumOre 2
+# the vines: cut with a machete, the chest behind them shows
+expect hidden vinebox9
+give Machete 1
+use vinebox9v
+wait 2
+expect hidden vinebox9v
+expect shown vinebox9
+open Behind the vines
+wait 1
+expect item Placeable_TikiPole_Top 1

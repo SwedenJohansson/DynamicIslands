@@ -1,0 +1,12 @@
+# Fleetbreak Moorings: the caches its quest test does not open (CIPlay fleetbreak_moorings_caches; written by cacheplays.py, 12-26)
+island Fleetbreak Moorings
+# the vines: cut with a machete, the chest behind them shows
+expect hidden ridgevinechest
+give Machete 1
+use ridgevines
+wait 2
+expect hidden ridgevines
+expect shown ridgevinechest
+open Gull nest cache
+wait 1
+expect item Rope 3

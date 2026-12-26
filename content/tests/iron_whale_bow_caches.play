@@ -1,0 +1,12 @@
+# The Iron Whale - Bow: the caches its quest test does not open (CIPlay iron_whale_bow_caches; written by cacheplays.py, 12-26)
+island The Iron Whale - Bow
+# the vines: cut with a machete, the chest behind them shows
+expect hidden dvinechest
+give Machete 1
+use dvines
+wait 2
+expect hidden dvines
+expect shown dvinechest
+open Behind the vines
+wait 1
+expect item Rope 3

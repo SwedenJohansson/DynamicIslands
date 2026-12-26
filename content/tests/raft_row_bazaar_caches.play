@@ -1,0 +1,17 @@
+# Raft Row Bazaar: the caches its quest test does not open (CIPlay raft_row_bazaar_caches; written by cacheplays.py, 12-26)
+island Raft Row Bazaar
+# the cage: shut without the bolt cutters, open with them
+open Pedlar's caged chest
+expect message chained shut
+use pedlarcage
+expect message Bolt cutters would get through
+expect shown pedlarcage
+open Fire warden's tools
+wait 1
+expect story raft-Vasagatan_BoltCutter 1
+use pedlarcage
+wait 1
+expect hidden pedlarcage
+open Pedlar's caged chest
+wait 1
+expect item TradeToken 3

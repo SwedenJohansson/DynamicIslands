@@ -246,7 +246,7 @@ namespace DynamicIslands.Editor
 				lightBlock.CopySHCoefficientArraysFrom(oneLight);
 				if (i == 1 && asHill && litMats[1] != null && litMats[1].HasProperty("_Smoothness_Multiplyer")) lightBlock.SetFloat("_Smoothness_Multiplyer", litMats[1].GetFloat("_Smoothness_Multiplyer") * hillShine);
 				// (and less of the sky's shine on the lining: its blue reflections washed the walls out by the mouth)
-				if (i == 0 && litMats[0] != null && litMats[0].HasProperty("_Smoothness_Multiplyer")) lightBlock.SetFloat("_Smoothness_Multiplyer", LiningShine);
+				if (i == 0 && litMats[0] != null && litMats[0].HasProperty("_Smoothness_Multiplyer")) lightBlock.SetFloat("_Smoothness_Multiplyer", LiningShine * TintShine);
 				// (and darker rock: Raft casts no sun shadow in the passage, so from the mouth its floor was in full sun - only
 				// the rock's own colour can take that down; deep in DarkAt dims the sun as well)
 				if (i == 0 && litMats[0] != null)
@@ -259,7 +259,10 @@ namespace DynamicIslands.Editor
 			oneLight[0] = open;
 			lightBlock.CopySHCoefficientArraysFrom(oneLight);
 			mr.SetPropertyBlock(lightBlock);
+			if (Skirt != null) Skirt.Light();
 		}
+		/// <summary>The skirt on its mouths' edge (MouthSkirt.Make), lit with it.</summary>
+		[NonSerialized] internal MouthSkirt Skirt;
 		[NonSerialized] Vector3 mouthMin, mouthMax;
 
 		/// <summary>The rim's rock over the cut ground: a skin just over the ground (RimSkin), so the cut's square cells are
@@ -504,10 +507,10 @@ namespace DynamicIslands.Editor
 			mc.sharedMesh = null;
 			mc.sharedMesh = mesh;
 			mc.enabled = true;
-			mr.shadowCastingMode = ShadowCastingMode.TwoSided;
 			mr.receiveShadows = true;
 			skinLand = land;
 			Skin(mr, land);
+			TunnelShade.Throw(mr); // (after SplitTop)
 			if (RockMaterial() == rockFallback && !rockLoading && !PlaceableCatalog.IsLoaded(CaveTool.Tunnel) && PlaceableCatalog.IsIndexed(CaveTool.Tunnel))
 				StartCoroutine(LoadRock());
 		}
@@ -537,6 +540,37 @@ namespace DynamicIslands.Editor
 			if (mr != null) Skin(mr, skinLand);
 		}
 
+		/// <summary>How much of its rock's shine a tinted tunnel keeps: as much as its colour is bright. (12-26, Wren's Move: the
+		/// rock shader's reflections of the sky lay over the dark rock as bright as over pale rock - black lava tunnels read as
+		/// pale grey ones.)</summary>
+		float TintShine { get { return rockTint == Color.white ? 1f : Mathf.Clamp(rockTint.grayscale, 0.05f, 1f); } }
+
+		/// <summary>Every colour texture a rock of Raft's may wear on the rim walls (part 1).</summary>
+		static readonly string[] RimTextures = { "_TopDiffuse", "_SideDiffuse", "_RockDiffuse", "_GrassDiffuse" };
+
+		/// <summary>The rim walls (part 1) in the tunnel's Colour too, unless they wear a cave hill's skin, which has its own
+		/// (12-26: brown rocks stuck in at a black tunnel's mouth).</summary>
+		void TintRim(MeshRenderer mr)
+		{
+			if (rockTint == Color.white) return;
+			CaveMountain hill = mr.GetComponentInParent<CaveMountain>();
+			if (hill != null && hill.SkinRenderer != null) return;
+			Material[] mats = mr.sharedMaterials;
+			if (mats.Length < 2 || mats[1] == null) return;
+			var b = new MaterialPropertyBlock();
+			mr.GetPropertyBlock(b, 1);
+			foreach (string tp in RimTextures)
+			{
+				if (!mats[1].HasProperty(tp)) continue;
+				Texture src = b.isEmpty ? null : b.GetTexture(tp);
+				if (src == null) src = mats[1].GetTexture(tp);
+				Texture2D own = Scaled(src, rockTint, " (tinted)");
+				if (own != null) b.SetTexture(tp, own);
+			}
+			if (mats[1].HasProperty("_Smoothness_Multiplyer")) b.SetFloat("_Smoothness_Multiplyer", mats[1].GetFloat("_Smoothness_Multiplyer") * TintShine);
+			mr.SetPropertyBlock(b, 1);
+		}
+
 		void TintRock(MeshRenderer mr)
 		{
 			liningSrc.Clear(); madeDark = false;
@@ -556,6 +590,7 @@ namespace DynamicIslands.Editor
 					Texture2D own = Scaled(src, rockTint, " (tinted)");
 					if (own != null) { b.SetTexture(tp, own); any = true; }
 				}
+				if (any && mats[i].HasProperty("_Smoothness_Multiplyer")) b.SetFloat("_Smoothness_Multiplyer", mats[i].GetFloat("_Smoothness_Multiplyer") * TintShine);
 				if (any) mr.SetPropertyBlock(b, i);
 			}
 		}
@@ -574,6 +609,7 @@ namespace DynamicIslands.Editor
 			// in the shade beside the hill)
 			RimWalls = CaveMountain.DressRimWalls(mr) ?? "";
 			SideRockOnly(mr, 1);
+			TintRim(mr);
 			GroundTop(mr, land);
 			MatchSkin(mr); // (after SplitTop: what it leaves in part 1 is the rim beside the hill's skin)
 		}
@@ -2562,6 +2598,7 @@ namespace DynamicIslands.Editor
 					bool[,] solid = data.GetHoles(0, 0, cells, cells);
 					foreach (Vector2Int c in kv.Value) if (solid[c.y, c.x]) { solid[c.y, c.x] = false; n++; }
 					if (n > 0) data.SetHoles(0, 0, solid);
+					MouthSkirt.Hang(kv.Key, kv.Value, objects); // (12-26: the slits between the cut's edge and the rim, on steep walls)
 				}
 				LastWorldCut = n;
 				int tubes = 0;
@@ -2698,6 +2735,7 @@ namespace DynamicIslands.Editor
 			foreach (Vector2Int c in want)
 				if (solid[c.y, c.x]) { solid[c.y, c.x] = false; editorCut.Add(c); changed = true; }
 			if (changed) data.SetHoles(0, 0, solid);
+			MouthSkirt.Hang(land, want, tunnels);
 			editorWant = want;
 			return want.Count;
 		}

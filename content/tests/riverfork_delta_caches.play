@@ -1,0 +1,12 @@
+# Riverfork Delta: the caches its quest test does not open (CIPlay riverfork_delta_caches; written by cacheplays.py, 12-26)
+island Riverfork Delta
+# the vines: cut with a machete, the chest behind them shows
+expect hidden dlvine
+give Machete 1
+use dlvinevines
+wait 2
+expect hidden dlvinevines
+expect shown dlvine
+open Vine-choked crate
+wait 1
+expect item Bolt 2

@@ -1,0 +1,32 @@
+# Hollowtrunk Grove: the caches its quest test does not open (CIPlay hollowtrunk_grove_caches; written by cacheplays.py, 12-26)
+island Hollowtrunk Grove
+# the vines: cut with a machete, the chest behind them shows
+expect hidden burrchest
+give Machete 1
+use burrvines
+wait 2
+expect hidden burrvines
+expect shown burrchest
+open Behind the vines
+wait 1
+expect item Leather 2
+# the vines: cut with a machete, the chest behind them shows
+expect hidden dvinechest
+give Machete 1
+use dvines
+wait 2
+expect hidden dvines
+expect shown dvinechest
+open Behind the vines
+wait 1
+expect item Rope 3
+# the vines: cut with a machete, the chest behind them shows
+expect hidden hgvine
+give Machete 1
+use hgvinevines
+wait 2
+expect hidden hgvinevines
+expect shown hgvine
+open Root-choked crate
+wait 1
+expect item Rope 2

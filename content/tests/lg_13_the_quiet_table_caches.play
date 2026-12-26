@@ -1,0 +1,12 @@
+# The Quiet Table: the caches its quest test does not open (CIPlay lg_13_the_quiet_table_caches; written by cacheplays.py, 12-26)
+island The Quiet Table
+# the vines: cut with a machete, the chest behind them shows
+expect hidden vinebox13
+give Machete 1
+use vinebox13v
+wait 2
+expect hidden vinebox13v
+expect shown vinebox13
+open Behind the vines
+wait 1
+expect item TitaniumOre 2

@@ -1,0 +1,12 @@
+# The Whale Road: the caches its quest test does not open (CIPlay lg_12_the_whale_road_caches; written by cacheplays.py, 12-26)
+island The Whale Road
+# the vines: cut with a machete, the chest behind them shows
+expect hidden vinebox12
+give Machete 1
+use vinebox12v
+wait 2
+expect hidden vinebox12v
+expect shown vinebox12
+open Behind the vines
+wait 1
+expect item TitaniumOre 2

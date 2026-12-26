@@ -1,0 +1,12 @@
+# Gilded Skull Cove: the caches its quest test does not open (CIPlay gilded_skull_cove_caches; written by cacheplays.py, 12-26)
+island Gilded Skull Cove
+# the vines: cut with a machete, the chest behind them shows
+expect hidden cookcache
+give Machete 1
+use cookvines
+wait 2
+expect hidden cookvines
+expect shown cookcache
+open Behind the vines
+wait 1
+expect item Rope 3

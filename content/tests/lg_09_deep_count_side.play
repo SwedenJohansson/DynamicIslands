@@ -18,6 +18,12 @@ use plunger
 wait 5
 expect hidden blastA
 expect hidden blastB
+# (12-26: on foot in over where the rubble was, to the chest and out again)
+walk -52 -9.5 to -52 -14.5 to -52 -17.5 to -52 -19 h=3.2
 open Harrow's Powder Store
+walk -52 -19 to -52 -17.5 to -52 -14.5 to -52 -9.5 h=3.2
 wait 2
 expect done quest=4
+# the board inside the lift shed: from the yard side of its wall
+walk -11.5 4 to -11.5 2 h=26 below=29
+read The Floors

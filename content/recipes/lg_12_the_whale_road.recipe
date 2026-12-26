@@ -1015,8 +1015,8 @@ call lg_box x=-33.7 y=2.39 z=-88.42 w=0.1 h=0.68 d=0.1 al=woodl
 call lg_box x=-33.7 y=2.39 z=-87.78 w=0.1 h=0.68 d=0.1 al=woodl
 call lg_box x=-32.3 y=2.39 z=-88.42 w=0.1 h=0.68 d=0.1 al=woodl
 call lg_box x=-32.3 y=2.39 z=-87.78 w=0.1 h=0.68 d=0.1 al=woodl
-place Note_Paper wren1 at -33.3 -88.1 y=2.93 drop yaw=12
-place Placeable_Lantern_Basic - at -32.5 -88.05 y=2.8 yaw=0
+place Note_Paper wren1 at -33.38 -88.02 y=2.93 drop yaw=12
+place Balboa_DecorationPrefabBase_Lantern - at -33.64 -88.32 y=2.8 yaw=20
 place Story_Light lm_cabin_b at -33.7 -87 y=4.2 yaw=0
 prop lm_cabin_b light.bare=1
 place Chair_01 - at -33 -87.2 y=2.06 yaw=350
@@ -2515,7 +2515,7 @@ prop gl2 beh.use=Take it back for Marit
 prop gl2 col.mode=box
 prop gl2 on.use=hide|reading glasses\ncount|gulls|+1\nsound||event:/ui/click\nmessage||Reading glasses, folded. One of the glasses is cracked, and it does not seem to matter to the gull.
 push at 0 0 h=0
-place Loot_ChestSmall gullbowl at -32.6 -88.1 y=2.86 yaw=180
+place Loot_ChestSmall gullbowl at -32.55 -88.12 y=2.8 yaw=180  scale=.55
 prop gullbowl obj.name=bowl of small things
 prop gullbowl beh.use=Put her things back
 prop gullbowl if.use=count|gulls|>=3

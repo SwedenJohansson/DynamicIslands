@@ -5211,7 +5211,7 @@ story lgpiece05|Little Soup Pot|Placeable_CookingPot|The game piece of The Green
 story lgpiece06|Little Silver Spoon|item:Placeable_Mug|A pudding spoon, child size. Somebody has kept it polished. It belongs on Barnaby Quill's board.
 story lgpiece07|Little Tin Rocket|item:Placeable_MajorTom|A toy rocket, no longer than a finger. "W" is scratched under one fin. It belongs on Barnaby Quill's board.
 story lgpiece08|Little Snow Globe|item:Placeable_WorldGlobe|A toy town under glass, with a tower no bigger than a match. "W" is scratched on the bottom. It belongs on Barnaby Quill's board.
-story lgpiece09|Little Brass Lantern|item:Placeable_Lantern_Basic|No bigger than a thumb, and it is lit. Made out of a lamp screw. "W" is scratched on the bottom. It belongs on Barnaby Quill's board.
+story lgpiece09|Little Brass Lantern|item:Placeable_Lantern_Metal|No bigger than a thumb, and it is lit. Made out of a lamp screw. "W" is scratched on the bottom. It belongs on Barnaby Quill's board.
 info title=The Final Square
 info author=Custom Islands
 info description=An island that is a board, with forty squares, nine gardens and a house on a hill. Everybody that you have met has been asked to come. The steps are swept, the stage wants a hundred amps, and somebody has ordered a moon.

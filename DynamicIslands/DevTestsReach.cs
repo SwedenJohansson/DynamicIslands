@@ -465,6 +465,10 @@ namespace DynamicIslands
 					yield return LadderClimbOne(pl, e, lb, fwd, off, (o, w) => { up = o; say = w; });
 					if (!up) bad++;
 					Log("LADDER " + island + " | " + id + " | " + (up ? "PASS" : "FAIL") + " " + say);
+					// (and down again, told but not counted: many ladders have no floor to start from, or are left by a zipline or a drop)
+					bool dn = false; string dsay = null;
+					yield return LadderClimbDownOne(pl, e, lb, fwd, off, (o, w) => { dn = o; dsay = w; });
+					Log("LADDER DOWN " + island + " | " + id + " | " + (dn ? "ok " : "NOT DOWN ") + dsay);
 				}
 			}
 			finally
@@ -551,6 +555,65 @@ namespace DynamicIslands
 				if (up) break;
 			}
 			got(up, string.Join("; ", says.ToArray()));
+		}
+
+		/// <summary>The player down one ladder with Raft's keys (ReachInputOn before it), from the floor at its top: out over the front, turned
+		/// round to the ladder, looking down, Walk held - true when they stand at its foot, unhurt. A play's 'climbdown', CILadderClimb's DOWN lines (12-26).</summary>
+		static IEnumerator LadderClimbDownOne(Network_Player pl, IslandWorldState.Entry e, Bounds lb, Vector3 fwd, Vector2 off, Action<bool, string> got)
+		{
+			bool down = false;
+			var says = new List<string>();
+			foreach (int side in new[] { -1, 1 })
+			{
+				// (the climber's side s; the floor to start from is behind the ladder, or on its front beside the shaft)
+				Vector3 s = fwd * side;
+				string name = side < 0 ? "its back" : "its front";
+				Vector3? floor = null;
+				RaycastHit fh;
+				foreach (float o in new[] { -0.8f, -0.5f, -1.1f })
+				{
+					Vector3 c = lb.center + s * o; c.y = lb.max.y + 0.9f;
+					if (Physics.Raycast(c, Vector3.down, out fh, 2f, reachMask, QueryTriggerInteraction.Ignore) && Stands(fh.point)) { floor = fh.point; break; }
+				}
+				if (!floor.HasValue) { says.Add("over " + name + ": no floor at its top behind it"); continue; }
+				ReachUnclimb(pl);
+				PlayerMove.To(pl, floor.Value + Vector3.up * 0.95f);
+				ReachFree(pl);
+				yield return EnsureAlive();
+				float hp0 = pl.Stats.stat_health.Value, outYaw = Mathf.Atan2(s.x, s.z) * Mathf.Rad2Deg, held = 0f, since = 0f, low = float.MaxValue;
+				Look(pl, outYaw, 0f);
+				for (int f = 0; f < 12; f++) { mmWalk = 0f; mmJump = false; MmHold(pl, false); hbProg++; yield return null; }
+				bool turned = false; string stop = null; int stood = 0;
+				float footY = lb.min.y;
+				for (float t = 0f; t < 10f + lb.size.y * 2.5f; t += Time.deltaTime)
+				{
+					Vector3 p = ReachFeet(pl);
+					bool on = Climbing(pl);
+					if (on) held += Time.deltaTime;
+					if (!turned && (Vector3.Dot(Flat(p - lb.center), s) > 0.45f || p.y < lb.max.y - 0.35f)) turned = true;
+					if (p.y < low - 0.05f) { low = p.y; since = 0f; } else since += Time.deltaTime;
+					stood = p.y < footY + 0.6f && (on || pl.PersonController.controller != null && pl.PersonController.controller.isGrounded || inWaterNow(pl)) ? stood + 1 : 0;
+					if (stood >= 3) break;
+					if (since > 3.5f) { stop = held > 0f ? "stopped" : "never took hold"; break; }
+					Look(pl, turned ? outYaw + 180f : outYaw, turned ? 60f : 0f);
+					mmWalk = 1f; mmJump = false;
+					MmHold(pl, false); hbProg++;
+					yield return null;
+				}
+				// (off it: a step back from the rungs)
+				for (float t = 0f; t < 1.2f; t += Time.deltaTime) { Look(pl, outYaw, Climbing(pl) ? 60f : 0f); mmWalk = t < 0.4f || Climbing(pl) ? 1f : 0f; mmJump = Climbing(pl) && t > 0.6f; MmHold(pl, false); hbProg++; yield return null; }
+				mmWalk = 0f; mmJump = false;
+				Vector3 end = ReachFeet(pl) - e.Position;
+				float hurt = hp0 - pl.Stats.stat_health.Value;
+				bool ok = stood >= 3 && !Climbing(pl) && end.y < footY - e.Position.y + 0.8f && hurt < 1f;
+				down |= ok;
+				says.Add("over " + name + ": " + (ok ? "down, stands at " : (stop ?? (stood >= 3 ? "at the foot, then at" : "no time left at")) + " ") + (end.x + off.x).ToString("F1") + " " + (end.z + off.y).ToString("F1") + " h=" + end.y.ToString("F1") +
+					" (held " + held.ToString("F1") + " s" + (hurt >= 1f ? ", HURT " + hurt.ToString("F0") : "") + (ok ? "" : ", under the feet: " + ReachBlocker(pl, Vector3.down)) + ")");
+				if (Climbing(pl)) ReachUnclimb(pl);
+				yield return EnsureAlive();
+				if (down) break;
+			}
+			got(down, string.Join("; ", says.ToArray()));
 		}
 
 		[ConsoleCommand(name: "CIReachColumns", docs: "Dev, world (host): cave check 11-08 - what the reach grid makes of n columns along a line of an island (metres from the island's position): each surface a ray down meets (height, normal, what) and whether it is a floor (Stands, not InsideSolid), and the swim cells under the sea from -1.5 m down (o free, n free nudged off the middle (SwimSpot), s the swimmer's sphere touches, i inside solid, x both). CIReachColumns <island> x0 z0 x1 z1 n")]
@@ -3486,6 +3549,36 @@ namespace DynamicIslands
 								(held > 0f ? " (Raft held the ladder " + held.ToString("F1") + " s)" : " (Raft never took hold of it)") + " (in the way: " + ReachBlocker(pl, up ? Vector3.up : Vector3.down) + ")");
 							yield break;
 						}
+					}
+					// (down at the foot, still holding on, and the next spot lies behind the ladder: the walker turned to it - into the
+					// ladder, looking level - and Raft carried it back up to the floor it came from: the Moonshot Tower's stairwell, 17
+					// chests and signs of The Tin Moon Fair called stuck, 12-26. A player steps aside and walks round it)
+					if (!up && hasF && i + 1 < way.Count && g.Kind[way[i + 1]] == 0)
+					{
+						Vector3 at = ReachFeet(pl), nx = W(way[i + 1]), ff = Vector3.Dot(at - lc, lfront) < 0f ? -lfront : lfront;
+						if (at.y < nx.y + 0.5f && Vector3.Dot(nx - lc, ff) < 0.1f)
+							foreach (float sgn in new[] { 1f, -1f })
+							{
+								Vector3 side = Vector3.Cross(Vector3.up, ff) * sgn, a1 = lc + ff * 0.6f + side, a2 = lc - ff * 0.6f + side;
+								a1.y = a2.y = at.y = nx.y;
+								if (Swept(at, a1, nx.y) || Swept(a1, a2, nx.y)) continue;
+								foreach (Vector3 to in new[] { a1, a2 })
+								{
+									Vector3 rel = to - e.Position;
+									for (float t = 0f; t < 3f; t += Time.deltaTime)
+									{
+										Vector3 dd = e.Position + rel - ReachFeet(pl); dd.y = 0f;
+										if (dd.magnitude < 0.25f) break;
+										bool on = Climbing(pl);
+										Look(pl, Mathf.Atan2(dd.x, dd.z) * Mathf.Rad2Deg, on ? 60f : 0f);
+										mmWalk = 1f; mmJump = on && t > 1f;
+										MmHold(pl, false); hbProg++;
+										yield return null;
+										if ((bad = guard()) != null) { mmWalk = 0f; mmJump = false; result(bad); yield break; }
+									}
+								}
+								break;
+							}
 					}
 					ladderUpTop = up && Climbing(pl);
 					ladderFace = pl.transform.forward; ladderFace.y = 0f;

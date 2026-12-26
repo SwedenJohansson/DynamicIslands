@@ -74,6 +74,7 @@ expect message isn't whole
 | `swim` | `<x> <z> <h> to <x> <z> <h> [to ...]` | Under the sea (11-09): the player put at the first point (h m over the sea) with the water controller, then swims straight at the rest, up and down too (`PlaySwim`). Each within 0.7 m before 2 s without headway. For flooded caves with a drop or climb a `walk` cannot take. |
 | `climb` | `<x> <z> [h=]` | The nearest collider whose name contains `climb`, within 3 m; the player 1 m above its foot. Passes when Raft's controller is climbing within 3 s. |
 | `climbup` | `<x> <z> [h=]` | 12-24: the ladder nearest the point climbed with Raft's own keys, from its foot (or the sea's surface) to standing at its top, as the quest has left the island by then (a hatch open or shut). `h=` picks one of several ladders over each other. After `climb`, which only proves that Raft takes hold. The player is left at the top. |
+| `climbdown` | `<x> <z> [h=]` | 12-26: the same ladder down with Raft's own keys: from the floor at its top out over its front, turned round to it, looking down, to its foot. Passes when the player stands there unhurt. |
 | `zone` | `<id>` | The trigger zone with that id (any case) is entered (`ScEnterZone`). |
 | `air` | `<zone id> [here]` | A shown zone with Air: a player with 10 % breath has over 90 % a moment later. The player is put in it; with `here` they must already stand in it (a walk or swim in before it, no teleport). |
 | `read` | `<title>` | Reads the note whose title contains the text, any case (or the note of a chest). |
@@ -108,6 +109,7 @@ expect message isn't whole
 | `day` | `<n>` or `+<n>` | Raft's day counter set, or moved on by n days (a plan's `later:10` islands). |
 | `weather` | `[name]` | Raft's weather whose name contains the text, set at once (`PlayWeather`); with no name or no match, logs the weathers. |
 | `log` | `<text>` | Writes the text to the log. |
+| `run` | `<command> [args]` | One of the mod's dev commands (one that is done at once, not a test of its own) in the middle of the play, e.g. `run CIMouthParts flat` before a picture. |
 | `reload` | `[island] [quest=<k>]` | Only in a test world: the world saved, left for the main menu and loaded again (`LeaveGame`, `LoadWorldRoutine`), the play's island found again by its id and waited for; with `island` only the island unloaded and loaded again (`GwReload`). Checks the quest is at the same step after it. Checks that quest k (default the main quest) stays at its step and that no quest of the island loses one (12-23). |
 | `empty` | | In a `CI ` world or one `CINewWorld` made this session: the player's inventory emptied (its blueprints noted first), as a player makes room before a chest whose loot would drop for a full bag. |
 | `storespot` | `[x z] [count] [size]` | Logs up to `count` (6) clear squares of `size` m (8) on the island's own ground for a Raft store, nearest to x z first, as ready `store - at X Z ground` lines: level within 0.6 m, at least 1 m above the sea, nothing of the island in the square up to 5 m high (`DevTests.StoreSpots` in `DevTestsStore.cs`). |

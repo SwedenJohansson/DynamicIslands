@@ -1,0 +1,13 @@
+# The Stranded Gull: the caches its quest test does not open (CIPlay stranded_gull_caches; written by cacheplays.py, 12-26)
+island The Stranded Gull
+# the engine: the gas tank from the fuel crate starts it, its locker shakes open
+expect hidden tenderlocker
+open Fuel crate
+wait 1
+expect story raft-Vasagatan_GasTank 1
+use tenderengine
+wait 1
+expect shown tenderlocker
+open Engine room locker
+wait 1
+expect item MetalIngot 2
