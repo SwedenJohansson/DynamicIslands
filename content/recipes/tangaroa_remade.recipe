@@ -350,6 +350,8 @@ pop
 # --- Settings, story items, notes, behaviours, quest ----------------------------------------------------------------
 # --- Things to gather, as suits the island (the user, 2026-10-05): palms, flowers, mangoes ----------
 scatter "Pickup_Landmark_Tree_Palm 1" 2 at 0 0 r=36.4 seed=4374 free=5
+# (12-26: the one beside the road up to the square leaned across it and stopped the walk)
+clear at 6.8 11.4 r=3 all only=^Pickup_Landmark_Tree_Palm
 scatter "Pickup_Landmark_Tree_Palm 3" 2 at 0 0 r=36.4 seed=4375 free=5
 scatter "Pickup_Landmark_Flower_Red" 2 at 0 0 r=36.4 seed=4384 free=3
 scatter "Pickup_Landmark_Flower_Yellow" 2 at 0 0 r=36.4 seed=4385 free=3
