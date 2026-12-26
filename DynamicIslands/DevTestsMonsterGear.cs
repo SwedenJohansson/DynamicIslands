@@ -205,6 +205,43 @@ namespace DynamicIslands
 			if (monsterWrong.Count == 0) Log("PASS: gear loot"); else Fail("gear loot: " + string.Join("; ", monsterWrong.ToArray()));
 		}
 
+		[ConsoleCommand(name: "CIGearStory", docs: "Dev, world 'CI ...' (host): CIGearStory <island file> [island file...] (names with _ for spaces): brings each island of a storyline, beats every one of the mod's monsters on it once and takes what is on it; says for each what it gave, and at the end which gear the crew could make from all of it (all of it = PASS). 'more': goes on counting from the last run")]
+		public static void GearStoryCommand(string[] args) { StartTest(GearStoryRoutine(args ?? new string[0])); }
+
+		static readonly Dictionary<string, int> gearGot = new Dictionary<string, int>();
+		static IEnumerator GearStoryRoutine(string[] args)
+		{
+			if (!CvInTestWorld("gear story")) yield break;
+			monsterWrong.Clear(); if (!args.Contains("more")) gearGot.Clear(); Network_Player me = RAPI.GetLocalPlayer(); Network_Host host = ComponentManager<Network_Host>.Value;
+			foreach (string island in args.Where(a => a != "more" && a != "end").Select(a => a.Replace('_', ' ')))
+			{
+				bool there = false; yield return EnsureAlive(); yield return MonsterMeadow(island, x => there = x); if (!there) { MonsterCheck(false, island + ": didn't come"); continue; }
+				List<CreatureSpawnPoint> spots = monsterEntry.Root.GetComponentsInChildren<CreatureSpawnPoint>(true).Where(p => p.Kind != null && p.Kind.Monster != null).ToList(); Log("  " + island + ": " + spots.Count + " spots of the mod's monsters");
+				foreach (CreatureSpawnPoint p in spots)
+				{
+					MonsterKind k = p.Kind.Monster; PlayerMove.To(me, p.transform.position + Vector3.up * (k.Water ? 1f : 4f) + p.transform.forward * 9f, k.Water ? ControllerType.Water : ControllerType.Ground); MonsterBody b = null;
+					for (float w = 0f; w < 14f && b == null; w += 0.5f) { KeepAlive(me); yield return new WaitForSeconds(0.5f); b = MonsterBody.All.FirstOrDefault(x => x != null && !x.Dead && x.Kind == k && CreatureSpawner.SpotOf(x.Ai) == p); }
+					if (b == null) { MonsterCheck(false, island + ": " + k.Name + " didn't come"); continue; }
+					yield return new WaitForSeconds(1.5f); bool boss = b.IsBoss; string print = MonsterGear.BlueprintOn(k); host.DamageEntity(b.Ai.networkEntity, b.transform, 50000f, b.Middle, Vector3.up, EntityType.Player); yield return new WaitForSeconds(3f);
+					PickupChanneling take = b != null ? b.Ai.pickupItemChanneling : null; if (take == null || take.YieldHandler == null || take.YieldHandler.Yield.Count == 0) { MonsterCheck(false, island + ": nothing on the " + k.Name); continue; }
+					List<Cost> on = take.YieldHandler.Yield.Where(c => c != null && c.item != null).ToList(); MonsterGear.Stuff m = MonsterGear.MaterialFrom(k); string head = MonsterGear.HeadOf(k);
+					MonsterCheck(MonsterLootRight(b, take) && (m == null || on.Any(c => c.item.UniqueName == m.Item && c.amount >= (boss ? m.BossLeast : m.Least))) && (print == null || on.Any(c => c.item.UniqueName == print)) && (!boss || head == null || on.Any(c => c.item.UniqueName == head)), island + ": " + k.Name + (boss ? " (boss)" : "") + " gave " + string.Join(", ", on.Select(c => c.amount + " " + c.item.UniqueName).ToArray()));
+					foreach (Cost c in on.Where(c => MonsterGear.Is(c.item))) { int n; gearGot.TryGetValue(c.item.UniqueName, out n); gearGot[c.item.UniqueName] = n + c.amount; }
+					foreach (Slot s in me.Inventory.allSlots.Where(s => s != null && !s.IsEmpty && !MonsterGear.Is(s.itemInstance.baseItem)).ToList()) s.Reset(); take.YieldHandler.CollectYield(me); yield return null;
+				}
+			}
+			if (args.Contains("end"))
+			{
+				foreach (MonsterGear.Stuff m in MonsterGear.Materials)
+				{
+					int have, plan; gearGot.TryGetValue(m.Item, out have); gearGot.TryGetValue(m.Blueprint, out plan); int need = m.Makes.Select(n => MonsterGear.Find(n).Item).Sum(i => i.settings_recipe.NewCost.Where(c => c.items.Any(x => x.UniqueName == m.Item)).Sum(c => c.amount));
+					MonsterCheck(plan > 0 && have >= need, string.Join(", ", m.Makes) + ": blueprint " + plan + ", " + have + " " + m.Item + " (needs " + need + ")");
+				}
+				string[] heads = MonsterKinds.All.Select(MonsterGear.HeadOf).Where(h => h != null).ToArray(); MonsterCheck(heads.All(gearGot.ContainsKey), "heads: " + string.Join(", ", heads.Where(gearGot.ContainsKey).ToArray()) + (heads.All(gearGot.ContainsKey) ? "" : "; none of " + string.Join(", ", heads.Where(h => !gearGot.ContainsKey(h)).ToArray())));
+			}
+			if (monsterWrong.Count == 0) Log("PASS: gear story"); else Fail("gear story: " + string.Join("; ", monsterWrong.ToArray()));
+		}
+
 		[ConsoleCommand(name: "CIGearThorns", docs: "Dev, world 'CI ...' (host), island 'Monster Meadow': a lion's (or the kind named) real hit on the player with the whole shell armour on costs it about 5 health, with a piece missing nothing; the armour takes some of the hit and loses a use")]
 		public static void GearThornsCommand(string[] args) { StartTest(GearThornsRoutine(args != null && args.Length > 0 ? args[0] : "Lion")); }
 

@@ -74,6 +74,8 @@ namespace DynamicIslands.Editor
 		{
 			return new Upgrade { Index = FirstIndex + i, Name = name, BaseName = from, Display = display, Tint = tint, ShineColor = tint, Icon = icon, Description = text, Gear = true, CostFactor = 0, OwnCost = "" };
 		}
+		// (costs: no more of a material than one boss leaves at the least (BossLeast), and no more of a toad's than two toads do:
+		// a storyline has many of these monsters once only)
 		static Upgrade Made(int i, string name, string from, string display, Color tint, string cost, int uses, string text)
 		{
 			Upgrade u = It(i, name, from, display, tint, null, text); u.OwnCost = cost; u.Uses = uses; return u;
@@ -99,11 +101,11 @@ namespace DynamicIslands.Editor
 			Upgrade c = Made(15, "DI_ShellArmor", "Equipment_LeatherChest", "Shell armor", Shell, "DI_ShellPlate 4, Leather 3, Rope 3", 0, "As strong as studded leather. With the whole shell armor on, whatever hits you is hurt too."); c.Worn = ExtraUpgrades.Armor; c.UsesFactor = 2; l.Add(c);
 			Upgrade g = Made(16, "DI_ShellGreaves", "Equipment_LeatherLegs", "Shell greaves", Shell, "DI_ShellPlate 3, Leather 2, Rope 2", 0, "As strong as studded leather. With the whole shell armor on, whatever hits you is hurt too."); g.Worn = ExtraUpgrades.Armor; g.UsesFactor = 2; l.Add(g);
 			Upgrade r = Made(17, "DI_RunnerBoots", "Equipment_LeatherLegs", "Runner's boots", Hide, "DI_ThickHide 3, Leather 1, Rope 2", 900, "Run 10% faster. They wear out as you run."); r.Worn = NoArmor; l.Add(r);
-			Upgrade s = Made(18, "DI_SpringBoots", "Equipment_LeatherLegs", "Spring boots", Toad, "DI_SpringSinew 3, Leather 2, Bolt 2", 300, "Jump 10% higher. They wear out as you jump."); s.Worn = NoArmor; l.Add(s);
+			Upgrade s = Made(18, "DI_SpringBoots", "Equipment_LeatherLegs", "Spring boots", Toad, "DI_SpringSinew 2, Leather 2, Bolt 2", 300, "Jump 10% higher. They wear out as you jump."); s.Worn = NoArmor; l.Add(s);
 			Upgrade e = Made(19, "DI_EelLamp", "HeadLight", "Eel lamp", Teal, "DI_GlowOrgan 1, Leather 1, Rope 2, Scrap 2", 0, "A head light that needs no battery. It shines less than Raft's own, and fades with use."); e.Worn = AsItIs; e.Wearing = EelLight; l.Add(e);
 			Upgrade b = Made(20, "DI_GelBattery", "Battery", "Battery (storm gel)", new Color(0.72f, 0.6f, 1f), "DI_StormGel 1, CopperIngot 1, Plastic 2", 0, "An ordinary battery, made with storm gel."); l.Add(b);
 			Upgrade w = Made(21, "DI_BillSword", "Spear_Scrap", "Bill sword", White, "DI_SwordBill 1, MetalIngot 1, Leather 1, Rope 2", 0, "A long thrusting sword: it hits as hard as a titanium sword, from further away."); w.Icon = "GearBillSword"; w.Held = BillSword; l.Add(w);
-			Upgrade t = Made(22, "DI_SerpentSuit", "Equipment_LeatherChest", "Serpent suit", Teal, "DI_SerpentScale 5, Leather 2, Rope 3", 900, "Swim 10% faster, and your breath lasts 10% longer. It wears out as you swim."); t.Worn = NoArmor; l.Add(t);
+			Upgrade t = Made(22, "DI_SerpentSuit", "Equipment_LeatherChest", "Serpent suit", Teal, "DI_SerpentScale 3, Leather 2, Rope 3", 900, "Swim 10% faster, and your breath lasts 10% longer. It wears out as you swim."); t.Worn = NoArmor; l.Add(t);
 
 			Food(l, 23, "CrabLegs", "crab legs", "Raw_Drumstick", 1f); Food(l, 25, "CrocodileSteak", "crocodile steak", "Raw_GenericMeat", 1.1f); Food(l, 27, "ToadLegs", "toad legs", "Raw_Drumstick", 0.9f);
 			Food(l, 29, "EelFillet", "eel fillet", "Raw_Salmon", 1f); Food(l, 31, "SwordfishSteak", "swordfish steak", "Raw_Shark", 1f); Food(l, 33, "SerpentSteak", "serpent steak", "Raw_Shark", 1.4f);
