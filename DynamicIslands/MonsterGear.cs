@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Threading;
 using HarmonyLib;
 using RaftModLoader;
 using UnityEngine;
@@ -191,17 +193,16 @@ namespace DynamicIslands.Editor
 		public const int BarrelOneIn = 50;
 		static List<Stuff> without = new List<Stuff>(); static float nextLook; static readonly HashSet<string> met = new HashSet<string>(StringComparer.OrdinalIgnoreCase); static readonly Queue<string> toRead = new Queue<string>(); static readonly HashSet<string> readNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-		internal static void Reset() { without = new List<Stuff>(); nextLook = 0f; met.Clear(); toRead.Clear(); readNames.Clear(); Worn.Clear(); }
+		internal static void Reset() { without = new List<Stuff>(); nextLook = 0f; met.Clear(); toRead.Clear(); readNames.Clear(); Worn.Clear(); lock (found) { worldNo++; found.Clear(); } }
 
-		/// <summary>Host: reads the islands of this world and its plan (one file a tick) for the monsters on them.</summary>
+		/// <summary>Host: looks through the islands of this world and of its plan for the monsters on them, each file once and on another
+		/// thread (a large island takes a tenth of a second to unpack).</summary>
 		static void Look()
 		{
-			if (toRead.Count > 0)
-			{
-				PlanChecker.Facts f = PlanChecker.Saved(toRead.Dequeue());
-				if (f != null) foreach (string c in f.Creatures.Keys) { MonsterKind k = MonsterKinds.Of(c); if (k != null) met.Add(k.Name); }
-				if (toRead.Count > 0) return;
-			}
+			if (reading) return;
+			List<string> got; lock (found) { got = found.ToList(); found.Clear(); }
+			foreach (string c in got) { ContentCatalog.CreatureKind k = ContentCatalog.CreatureOf(c); if (k != null && k.Monster != null) met.Add(k.Monster.Name); }
+			if (toRead.Count > 0) { Read(toRead.Dequeue()); return; }
 			without = readNames.Count == 0 ? new List<Stuff>() : Materials.Where(m => !m.From.Any(met.Contains)).ToList();
 			if (Time.time < nextLook && nextLook - Time.time < 61f) return;
 			nextLook = Time.time + 60f;
@@ -209,10 +210,29 @@ namespace DynamicIslands.Editor
 				if (!string.IsNullOrEmpty(n) && readNames.Add(n)) toRead.Enqueue(n);
 		}
 
+		static volatile bool reading; static readonly List<string> found = new List<string>();
+		static void Read(string name)
+		{
+			string path = IslandSpawner.PathFor(name); int world = worldNo;
+			if (!File.Exists(path)) return;
+			reading = true;
+			ThreadPool.QueueUserWorkItem(_ =>
+			{
+				try
+				{
+					List<string> names = IslandFile.LoadOffThread(path).Objects.Select(o => o.Name).Where(n => n != null && n.StartsWith("Creature_", StringComparison.Ordinal)).Distinct().ToList();
+					lock (found) if (world == worldNo) found.AddRange(names);
+				}
+				catch (Exception e) { Warn("'" + name + "' can't be looked through: " + e.Message); }
+				finally { reading = false; }
+			});
+		}
+		static int worldNo;
+
 		/// <summary>Host: what this barrel carries for a world without some of the monsters ("item*n"), or null.</summary>
 		internal static string BarrelGift(uint index)
 		{
-			if (without.Count == 0 || toRead.Count > 0 || Roll(index, "gear" + WorldOptions.Seed, BarrelOneIn) != 0) return null;
+			if (without.Count == 0 || toRead.Count > 0 || reading || Roll(index, "gear" + WorldOptions.Seed, BarrelOneIn) != 0) return null;
 			Stuff m = without[Roll(index, "which" + WorldOptions.Seed, without.Count)];
 			return BlueprintBarrels.Nobody(m.Blueprint) ? m.Blueprint : m.Item + "*" + (m.Most + Roll(index, m.Item, 2));
 		}

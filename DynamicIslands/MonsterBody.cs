@@ -144,9 +144,18 @@ namespace DynamicIslands.Editor
 		}
 
 		uint lootOf; float nextPrint;
-		/// <summary>A monster with this many times its kind's health is a boss: more of its material, and always its head.</summary>
+		/// <summary>Made a boss by the island's builder (a second phase, or this many times the health): more of its material, and always its
+		/// head. Not by its health now: the world's monster difficulty and the night change that for all of them.</summary>
 		const float BossHealth = 2.5f;
-		public bool IsBoss { get { return Ai != null && Ai.networkEntity != null && Ai.networkEntity.stat_health != null && Ai.networkEntity.stat_health.Max >= Kind.Health * BossHealth; } }
+		public bool IsBoss { get; private set; }
+		bool bossKnown; float nextBossLook;
+		void LookForBoss()
+		{
+			if (bossKnown || Ai == null) return;
+			CreatureSpawnPoint p = CreatureSpawner.SpotOf(Ai);
+			if (p == null) return;
+			bossKnown = true; IsBoss = !p.Summoned.Contains(Ai) && (BossPhases.Has(p.Props) || ObjectProps.Health(p.Props) >= BossHealth);
+		}
 		/// <summary>Dead: the blueprint is on it as long as this machine's player hasn't got it.</summary>
 		void PutBlueprint()
 		{
@@ -250,7 +259,7 @@ namespace DynamicIslands.Editor
 			// (Raft starts an animal's first state half a second after it was made, but not while a world is loading)
 			if (Raft_Network.IsHost && !dead && Machine != null && Machine.currentState == null && Brain != null && Time.time - born > 1.5f) Machine.ChangeState(Brain);
 			if (dead && deadAt < 0f) Die(); else if (!dead && deadAt >= 0f) deadAt = -1f;
-			if (deadAt >= 0f) PutBlueprint();
+			if (deadAt >= 0f) PutBlueprint(); else if (!bossKnown && Time.time > nextBossLook) { nextBossLook = Time.time + 1f; LookForBoss(); }
 			if (deadAt < 0f) yaw = Heading();
 			Holder.position = transform.position; Holder.rotation = Quaternion.AngleAxis(yaw, Vector3.up);
 			float dt = Time.deltaTime; if (dt <= 0f) return;
@@ -343,7 +352,7 @@ namespace DynamicIslands.Editor
 
 		void Die()
 		{
-			deadAt = Time.time; Act = -1; Frozen = false; Holding = false; if (Ai != null) try { OwnLoot(); } catch { }
+			deadAt = Time.time; Act = -1; Frozen = false; Holding = false; if (Ai != null) try { LookForBoss(); OwnLoot(); } catch { }
 			// (one that was dead already when this player came: lies there, no fall)
 			if (Time.time - born < 1.5f) deadAt = Time.time - 60f; else MonsterSounds.Play(Kind, "die", transform.position, Scale);
 			foreach (Collider c in boxes) c.enabled = false;
