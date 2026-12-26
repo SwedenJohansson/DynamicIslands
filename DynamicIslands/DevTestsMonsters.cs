@@ -16,7 +16,7 @@ namespace DynamicIslands
 		const string MonsterIsland = "Monster Meadow", MonsterCrag = "Monster Crag";
 		static IslandWorldState.Entry monsterEntry;
 
-		[ConsoleCommand(name: "CIMonsters", docs: "Dev, world (host, 'CI ...'; needs the island 'Monster Meadow' from CIRecipe monster_meadow): the mod's monsters one after another - carried by a hidden animal, the model on, health, strolls on the ground, notices, every attack hits a player who stands still and misses one who steps aside in time, hurt, death, loot. CIMonsters [name ...] [nopics] [quick: no dodging]. Pictures play_mon_*.jpg")]
+		[ConsoleCommand(name: "CIMonsters", docs: "Dev, world (host, 'CI ...'; needs the island 'Monster Meadow' from CIRecipe monster_meadow): the mod's monsters one after another - carried by a hidden animal, the model on, health, strolls on the ground, notices, every attack hits a player who stands still and misses one who steps aside in time, hurt, death, loot. CIMonsters [name ...] [nopics] [quick: no dodging] [dodge: only the dodging, five times per attack]. Pictures play_mon_*.jpg")]
 		public static void MonstersCommand(string[] args) { StartTest(MonstersOn(MonsterIsland, MonsterKinds.All.Select(k => k.Name).ToArray(), args ?? new string[0])); }
 
 		static IEnumerator MonsterMeadow(string island, Action<bool> done)
@@ -143,7 +143,8 @@ namespace DynamicIslands
 			foreach (string name in names)
 			{
 				int before = monsterWrong.Count; MonsterBody b = MonsterAt(name); if (b == null) { MonsterCheck(false, name + ": not there"); continue; }
-				yield return MonsterOne(me, b, pics, quick);
+				if (args.Contains("dodge")) yield return MonsterDodges(me, b); else yield return MonsterOne(me, b, pics, quick);
+				foreach (MonsterBody other in MonsterBody.All) if (other != null && other.Brain != null) other.Brain.OnlyAct = -1;
 				if (monsterWrong.Count == before) passed++; Log("MONSTER " + name + (monsterWrong.Count == before ? ": good" : ": " + (monsterWrong.Count - before) + " thing(s) wrong"));
 				yield return EnsureAlive();
 			}
@@ -151,9 +152,26 @@ namespace DynamicIslands
 			if (monsterWrong.Count == 0 && passed == names.Count) Log("PASS: monsters (" + passed + ") in " + (Time.realtimeSinceStartup - began).ToString("F0") + " s"); else Fail("monsters: " + string.Join("; ", monsterWrong.ToArray()));
 		}
 
+		/// <summary>'dodge': every attack begun five times against a player who gets out of its way in time, and none may hit (one try can be luck).</summary>
+		static IEnumerator MonsterDodges(Network_Player me, MonsterBody b)
+		{
+			foreach (MonsterBody other in MonsterBody.All) if (other != null && other.Brain != null) other.Brain.OnlyAct = 99;
+			foreach (MonsterAttack a in b.Kind.Attacks)
+			{
+				if (a.Damage <= 0f || a.Reach == MonsterReach.Cloud) continue;
+				int hits = 0, tries = 0; for (int all = 0; tries < 5 && all < 12 && b != null && !b.Dead; all++) { bool hit = false; yield return EnsureAlive(); yield return MonsterTrial(me, b, a, true, false, (x, d) => hit = x); if (monsterHeld) continue; tries++; if (hit) hits++; }
+				MonsterCheck(hits == 0 && tries == 5, b.Kind.Name + " attack " + a.Act + ": hits " + hits + " of " + tries + " times a player who steps aside in time");
+				// (a swimmer that hasn't turned to the player yet as it strikes, and the player gets out of the way on the side where its nose still points)
+				if (!b.Kind.Water || a.Reach != MonsterReach.Dash) continue;
+				hits = tries = 0; for (int all = 0; tries < 4 && all < 10 && b != null && !b.Dead; all++) { bool hit = false; monsterTurned = all % 2 == 0 ? 150f : -150f; yield return EnsureAlive(); yield return MonsterTrial(me, b, a, true, false, (x, d) => hit = x); monsterTurned = 0f; if (monsterHeld) continue; tries++; if (hit) hits++; }
+				MonsterCheck(hits == 0 && tries == 4, b.Kind.Name + " attack " + a.Act + ", begun while turned away: hits " + hits + " of " + tries + " times a player who steps aside in time");
+			}
+		}
+
 		static IEnumerator MonsterOne(Network_Player me, MonsterBody b, bool pics, bool quick)
 		{
 			MonsterKind k = b.Kind; string n = k.Name; MonsterBrain brain = b.Brain; monsterTag = "";
+			foreach (MonsterBody other in MonsterBody.All) if (other != null && other.Brain != null) other.Brain.OnlyAct = other == b ? -1 : 99; // (its neighbours keep still)
 			// near enough to be drawn, too far to be noticed
 			MonsterStand(me, b, MonsterDry(b, Mathf.Max(k.Sight, k.Wakes) * 1.35f + 2f)); yield return new WaitForSeconds(0.4f);
 			for (float w = 0f; w < 12f && b != null && b.Skin == null; w += 0.1f) yield return new WaitForSeconds(0.1f);
@@ -175,7 +193,7 @@ namespace DynamicIslands
 				MonsterCheck(went > 1f, n + ": strolled " + went.ToString("F1") + " m" + " (" + brain.Now + (b.Frozen ? ", frozen" : "") + ", the player " + (me.FeetPosition - b.transform.position).magnitude.ToString("F0") + " m away)");
 			}
 			// it notices the player and comes
-			MonsterStand(me, b, k.Rooted ? MonsterNear(b, k.Attacks.Max(a => a.To) * 0.75f * b.Scale, 0f) : MonsterOpen(b, k.Wakes > 0f ? k.Wakes * 0.8f : Mathf.Min(8f, k.Sight * 0.7f))); int hitsBefore = MonsterFx.Landed; float took = 0f, start = (me.FeetPosition - b.transform.position).magnitude;
+			MonsterStand(me, b, k.Rooted ? MonsterNear(b, k.Attacks.Max(a => a.To) * 0.75f * b.Scale, 0f) : MonsterOpen(b, k.Wakes > 0f ? k.Wakes * 0.8f : Mathf.Min(8f, k.Sight * 0.7f))); int hitsBefore = b.Landed; float took = 0f, start = (me.FeetPosition - b.transform.position).magnitude;
 			for (; took < 14f && brain.Attacked.Sum() == 0; took += Time.deltaTime) { yield return null; KeepAlive(me); if (k.Shy) LookAt(me, me.transform.position * 2f - b.transform.position); }
 			MonsterCheck(brain.Attacked.Sum() > 0, n + ": first attack " + took.ToString("F1") + " s after the player came to " + start.ToString("F1") + " m" + (brain.Attacked.Sum() > 0 ? "" : " (" + brain.Now + ", " + (me.FeetPosition - b.transform.position).magnitude.ToString("F1") + " m away, gave up: " + (brain.GaveUp ?? "no") + ", " + MonsterSight(b, me) + ")"));
 			MonsterCheck(b.Awake, n + ": awake");
@@ -193,18 +211,28 @@ namespace DynamicIslands
 					if (deep) Log("  (the sea floor is out of its reach here)"); else MonsterCheck(low, n + " attack " + a.Act + ": " + (low ? "hits" : "MISSED") + " a player who swims a metre over the sea floor");
 				}
 				if (quick || a.Reach == MonsterReach.Cloud) continue;
-				yield return MonsterTrial(me, b, a, true, false, (x, d) => hit = x);
+				for (int all = 0; all < 4 && (all == 0 || monsterHeld); all++) yield return MonsterTrial(me, b, a, true, false, (x, d) => hit = x);
 				MonsterCheck(hit == false, n + " attack " + a.Act + (hit == true ? ": hits a player who steps aside in time" : ": can be stepped aside from"));
+			}
+
+			// one on land, left to itself, with the player in between its long and its short attacks
+			if (!k.Water && b != null)
+			{
+				float s = Mathf.Max(1f, b.Scale), t = 0f; yield return EnsureAlive(); Vector3 back = brain.Home - b.transform.position; back.y = 0f; // (towards its place when it was led far from it: it gives up there, as it should)
+				MonsterStand(me, b, k.Rooted ? MonsterNear(b, 2.4f, 0f) : back.magnitude > 8f ? b.OnGround(b.transform.position + back.normalized * 3f * s) : MonsterOpen(b, 3f * s)); int old = b.Landed, tries = brain.Attacked.Sum(); brain.OnlyAct = -1; brain.GaveUp = "";
+				for (; t < 16f && b != null && b.Landed == old; t += Time.deltaTime) { KeepAlive(me); if (k.Shy) LookAt(me, me.transform.position * 2f - b.transform.position); yield return null; }
+				MonsterCheck(b.Landed > old, n + ": left to itself, " + (b.Landed > old ? "hits" : "NEVER hit") + " a player 3 m away, after " + t.ToString("F1") + " s and " + (brain.Attacked.Sum() - tries) + " attack(s) (" + brain.Now + (brain.GaveUp.Length > 0 ? ", gave up: " + brain.GaveUp : "") + (b != null ? ", " + (me.FeetPosition - b.transform.position).magnitude.ToString("F1") + " m away now" : "") + ")");
+				yield return EnsureAlive();
 			}
 
 			// one that lives in the water, left to itself, with the player a metre over the sea floor
 			if (k.Water && b != null)
 			{
 				Vector3 at = MonsterOpen(b, 6f); RaycastHit sand; if (Physics.Raycast(new Vector3(at.x, -0.3f, at.z), Vector3.down, out sand, 60f, 1 << IslandSpawner.TerrainLayer, QueryTriggerInteraction.Ignore)) at.y = sand.point.y + 1f; float up = me.transform.position.y - me.FeetPosition.y;
-				PlayerMove.To(me, at + Vector3.up * up, ControllerType.Water); KeepAlive(me); float over = me.FeetPosition.y - (at.y - 1f); int old = MonsterFx.Landed, tries = brain.Attacked.Sum(); brain.OnlyAct = -1; float t = 0f;
-				for (; t < 20f && MonsterFx.Landed == old && b != null; t += Time.deltaTime) { yield return null; if (MonsterFx.Landed == old) KeepAlive(me); }
+				PlayerMove.To(me, at + Vector3.up * up, ControllerType.Water); KeepAlive(me); float over = me.FeetPosition.y - (at.y - 1f); int old = b.Landed, tries = brain.Attacked.Sum(); brain.OnlyAct = -1; float t = 0f;
+				for (; t < 20f && b.Landed == old && b != null; t += Time.deltaTime) { yield return null; if (b.Landed == old) KeepAlive(me); }
 				if (b == null) { MonsterCheck(false, n + ": gone in the middle"); yield break; }
-				MonsterCheck(MonsterFx.Landed > old, n + ": left to itself, " + (MonsterFx.Landed > old ? "hits" : "NEVER hit") + " a player who swims " + over.ToString("F1") + " m over the sea floor, after " + t.ToString("F1") + " s and " + (brain.Attacked.Sum() - tries) + " attack(s), " + (me.FeetPosition - b.transform.position).magnitude.ToString("F1") + " m away, " + MonsterSight(b, me)); KeepAlive(me);
+				MonsterCheck(b.Landed > old, n + ": left to itself, " + (b.Landed > old ? "hits" : "NEVER hit") + " a player who swims " + over.ToString("F1") + " m over the sea floor, after " + t.ToString("F1") + " s and " + (brain.Attacked.Sum() - tries) + " attack(s), " + (me.FeetPosition - b.transform.position).magnitude.ToString("F1") + " m away, " + MonsterSight(b, me)); KeepAlive(me);
 			}
 
 			// hits on it, from a place where a weapon would look for it
@@ -225,7 +253,7 @@ namespace DynamicIslands
 			if (b == null) yield break; if (pics) yield return MonsterPicture(b, "dead");
 			PickupChanneling take = b.Ai.pickupItemChanneling; var box = take != null ? HarmonyLib.Traverse.Create(take).Field("pickupCollider").GetValue<Collider>() : null;
 			MonsterCheck(box != null && box.enabled, n + ": its body can be taken from (" + (take != null && take.YieldHandler != null ? string.Join(", ", take.YieldHandler.Yield.Where(c => c != null && c.item != null).Select(c => c.amount + " " + c.item.UniqueName).ToArray()) : "no loot") + ")");
-			MonsterCheck(take != null && take.YieldHandler != null && take.YieldHandler.Yield.Count == k.Loot.Length, n + ": " + k.Loot.Length + " things on it");
+			MonsterCheck(take != null && take.YieldHandler != null && MonsterLootRight(b, take), n + ": on it " + MonsterLootText(MonsterKinds.RollLoot(k, b.Ai.ObjectIndex)));
 		}
 
 		/// <summary>One attack on this player, who stands still or steps aside once it is seen where it goes.</summary>
@@ -271,7 +299,7 @@ namespace DynamicIslands
 		}
 
 		/// <summary>In the water: the player swims a metre over the sea floor instead of level with the monster.</summary>
-		static bool monsterLow;
+		static bool monsterLow, monsterHeld; static float monsterTurned;
 		static IEnumerator MonsterTrial(Network_Player me, MonsterBody b, MonsterAttack a, bool dodge, bool pics, Action<bool, float> done)
 		{
 			MonsterBrain brain = b.Brain; brain.OnlyAct = 99; float s = b.Scale;
@@ -293,27 +321,34 @@ namespace DynamicIslands
 			LookAt(me, b.Kind.Shy ? me.transform.position * 2f - b.transform.position : b.Middle); yield return new WaitForSeconds(0.15f);
 			for (float w = 0f; w < 7f && UnityEngine.Object.FindObjectsOfType<MonsterThing>().Length > 0; w += Time.deltaTime) { KeepAlive(me); yield return null; } // (an earlier cloud or boulder gone first)
 			for (float w = 0f; w < 3f && !b.Kind.Shy && Vector3.Angle(b.Holder.forward, Vector3.ProjectOnPlane(me.FeetPosition - b.transform.position, Vector3.up)) > 35f; w += Time.deltaTime) { KeepAlive(me); yield return null; } // (it only strikes at what is before it)
-			float d0 = (me.FeetPosition - b.transform.position).magnitude; Vector3 its = b.transform.position; int landed = MonsterFx.Landed; MonsterAct how = b.Moves.Acts[a.Act]; float hit = how.Hits[0], aim = a.Reach == MonsterReach.Landing ? a.GoFrom : a.Reach == MonsterReach.Dash ? a.GoFrom - a.Locks : hit - a.Locks, end = how.Length + (a.Reach == MonsterReach.Throw ? 1.5f : a.Reach == MonsterReach.Cloud ? 2f : 0.9f), t0 = Time.time; bool shot1 = false, shot2 = false; float damage = 0f;
+			float d0 = (me.FeetPosition - b.transform.position).magnitude; Vector3 its = b.transform.position; int landed = b.Landed; MonsterAct how = b.Moves.Acts[a.Act]; float hit = how.Hits[0], aim = a.Reach == MonsterReach.Landing ? a.GoFrom : a.Reach == MonsterReach.Dash ? a.GoFrom - a.Locks : hit - a.Locks, end = how.Length + (a.Reach == MonsterReach.Throw ? 1.5f : a.Reach == MonsterReach.Cloud ? 2f : 0.9f), t0 = Time.time; bool shot1 = false, shot2 = false; float damage = 0f;
+			if (monsterTurned != 0f) brain.Point(Quaternion.AngleAxis(monsterTurned, Vector3.up) * Vector3.ProjectOnPlane(me.FeetPosition - its, Vector3.up));
 			if (!brain.Force(a.Act)) { done(false, 0f); yield break; }
 			bool back = a.Reach == MonsterReach.Arc || a.Reach == MonsterReach.Ball || a.Reach == MonsterReach.Spot, jumped = false; Vector3 aside = Vector3.zero, stood = me.FeetPosition; if (back) aim = 0.25f; // (a third of a second to see it begin)
+			Vector3 line = Vector3.ProjectOnPlane(stood - its, Vector3.up).normalized; monsterHeld = false; bool told = !dodge || a.Reach != MonsterReach.Dash;
 			while ((Time.time - t0) * b.Slow < end)
 			{
 				yield return null; if (b == null || b.Dead) break; float t = (Time.time - t0) * b.Slow;
-				if (MonsterFx.Landed == landed) KeepAlive(me); else if (damage == 0f) { damage = MonsterFx.LastDamage; if (dodge) Log("  hit at " + t.ToString("F2") + " s of the attack, " + Vector3.ProjectOnPlane(me.FeetPosition - stood, Vector3.up).magnitude.ToString("F1") + " m from where it stood; " + d0.ToString("F1") + " m from the monster at first, " + (me.FeetPosition - b.transform.position).magnitude.ToString("F1") + " m now, which moved " + (b.transform.position - its).magnitude.ToString("F1") + " m"); }
+				if (!told && (b.Landed != landed || t > a.GoTo))
+				{
+					told = true; Vector3 went = Vector3.ProjectOnPlane(me.FeetPosition - stood, Vector3.up); float along = Vector3.Dot(went, line), off = (went - line * along).magnitude, free = (MonsterWet(b) ? 3f : 5f) * Mathf.Max(0f, t - aim - 0.12f) / b.Slow; monsterHeld = off < free * 0.6f;
+					Log("  dodged " + off.ToString("F1") + " m aside and " + along.ToString("F1") + " m along its line, of " + free.ToString("F1") + " m; it left its own line by " + Vector3.Cross(line, Vector3.ProjectOnPlane(b.transform.position - its, Vector3.up)).magnitude.ToString("F1") + " m" + (b.Landed != landed ? ", HIT" : "") + (monsterHeld ? " (something held the player up: doesn't count)" : ""));
+				}
+				if (b.Landed == landed) KeepAlive(me); else if (damage == 0f) { damage = MonsterFx.LastDamage; if (dodge) Log("  " + MonsterFx.LastFrom + " hit at " + t.ToString("F2") + " s of the attack, " + Vector3.ProjectOnPlane(me.FeetPosition - stood, Vector3.up).magnitude.ToString("F1") + " m from where it stood; " + d0.ToString("F1") + " m from the monster at first, " + (me.FeetPosition - b.transform.position).magnitude.ToString("F1") + " m now, which moved " + (b.transform.position - its).magnitude.ToString("F1") + " m"); }
 				// (a player's own running pace; a jump for the wave)
 				if (dodge && a.Reach == MonsterReach.Ring) { if (!jumped && t > hit + 0.02f) { jumped = true; me.PersonController.SetExternalVelocity(Vector3.up * me.PersonController.jumpSpeed, 0.1f); } }
 				else if (dodge && t > aim + 0.12f && t < hit + 1.3f)
 				{
 					CharacterController c = me.PersonController.controller;
 					// (straight to the side with the freer way, as somebody would run: not round it in a circle)
-					Vector3 off = Vector3.ProjectOnPlane(me.FeetPosition - b.transform.position, Vector3.up).normalized; if (aside == Vector3.zero) { aside = Vector3.Cross(Vector3.up, off); Vector3 chest = me.FeetPosition + Vector3.up * 0.9f; RaycastHit w1, w2; float free1 = Physics.SphereCast(chest, 0.3f, aside, out w1, 5f, LayerMasks.MASK_Obstruction) ? w1.distance : 5f, free2 = Physics.SphereCast(chest, 0.3f, -aside, out w2, 5f, LayerMasks.MASK_Obstruction) ? w2.distance : 5f; if (free2 > free1) aside = -aside; }
+					Vector3 off = Vector3.ProjectOnPlane(me.FeetPosition - b.transform.position, Vector3.up).normalized; if (aside == Vector3.zero) { aside = Vector3.Cross(Vector3.up, off); Vector3 chest = me.FeetPosition + Vector3.up * 0.9f; RaycastHit w1, w2; int inWay = (int)LayerMasks.MASK_Obstruction | (1 << IslandSpawner.TerrainLayer); float free1 = Physics.SphereCast(chest, 0.3f, aside, out w1, 5f, inWay) ? w1.distance : 5f, free2 = Physics.SphereCast(chest, 0.3f, -aside, out w2, 5f, inWay) ? w2.distance : 5f; if (monsterTurned != 0f ? monsterTurned < 0f : free2 > free1) aside = -aside; }
 					Vector3 side = back ? off : aside;
 					if (c != null && c.enabled) c.Move(side * (MonsterWet(b) ? 3f : 5f) * Time.deltaTime); else me.transform.position += side * (MonsterWet(b) ? 3f : 5f) * Time.deltaTime;
 				}
 				if (pics && !shot1 && t > hit * 0.72f) { shot1 = true; yield return MonsterPicture(b, "act" + a.Act + "_windup", 62f, 2.6f); }
 				if (pics && !shot2 && t > hit + 0.08f) { shot2 = true; yield return MonsterPicture(b, "act" + a.Act + "_hit", 62f, 3.2f, 0.7f); }
 			}
-			bool got = MonsterFx.Landed > landed; if (got && damage == 0f) damage = MonsterFx.LastDamage; if (!got && !dodge && b != null) { Vector3 c = me.FeetPosition + Vector3.up * 0.9f - b.Middle; Log("  it missed: at first " + d0.ToString("F1") + " m away, now " + Vector3.Dot(c, b.Holder.forward).ToString("F1") + " m ahead of its middle, " + Vector3.Dot(c, b.Holder.right).ToString("F1") + " m to the side, " + c.y.ToString("F1") + " m up, " + MonsterSight(b, me)); } KeepAlive(me); done(got, damage);
+			bool got = b.Landed > landed; if (got && damage == 0f) damage = MonsterFx.LastDamage; if (!got && !dodge && b != null) { Vector3 c = me.FeetPosition + Vector3.up * 0.9f - b.Middle; Log("  it missed: at first " + d0.ToString("F1") + " m away, now " + Vector3.Dot(c, b.Holder.forward).ToString("F1") + " m ahead of its middle, " + Vector3.Dot(c, b.Holder.right).ToString("F1") + " m to the side, " + c.y.ToString("F1") + " m up, " + MonsterSight(b, me)); } KeepAlive(me); done(got, damage);
 		}
 	}
 }

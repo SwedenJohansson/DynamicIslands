@@ -32,6 +32,8 @@ namespace DynamicIslands.Editor
 		public float Slow { get { return 1f / Mathf.Sqrt(Mathf.Clamp(Scale, 0.8f, 2.2f)); } }
 		public float Scale { get { return Ai != null ? Mathf.Max(0.05f, Ai.scaledSize) : 1f; } }
 		public bool Dead { get { return deadAt >= 0f; } }
+		/// <summary>Tests: its hits on this machine's player.</summary>
+		public int Landed;
 		public Transform Holder { get; private set; }
 		public int HitBoxes { get { return boxes.Count; } }
 		/// <summary>The monster's middle, for effects and for aiming at it.</summary>
@@ -130,16 +132,18 @@ namespace DynamicIslands.Editor
 			Machine.deadState = dead; Machine.damageTakenState = null;
 			// (its cry when hit is the monster's own: OnHurt)
 			Traverse.Create(Machine).Field("playDamageFromAnimation").SetValue(true);
-			// (straw, stone and tin don't bleed: MonsterFx.Chips)
+			// (straw, stone and leaves don't bleed: MonsterFx.Chips)
 			if (!MonsterFx.Bleeds(Kind.Name)) Traverse.Create(Machine).Field("takeDamageParticleName").SetValue("");
 		}
 
+		uint lootOf;
+		/// <summary>What its body will give: thrown from its number in the world, which is the same for every player.</summary>
 		void OwnLoot()
 		{
 			YieldHandler y = Ai.pickupItemChanneling != null ? Ai.pickupItemChanneling.YieldHandler : GetComponentInChildren<YieldHandler>(true);
 			if (y == null) { Debug.LogWarning("[CUSTOM ISLANDS] The animal that carries the " + Kind.Label + " has no loot to change"); return; }
-			y.Yield.Clear();
-			foreach (KeyValuePair<string, int> l in Kind.Loot)
+			lootOf = Ai.ObjectIndex; y.Yield.Clear();
+			foreach (KeyValuePair<string, int> l in MonsterKinds.RollLoot(Kind, lootOf))
 			{
 				Item_Base item = ItemManager.GetItemByName(l.Key);
 				if (item == null) { Debug.LogWarning("[CUSTOM ISLANDS] The " + Kind.Label + "'s loot: Raft has no item '" + l.Key + "'"); continue; }
@@ -318,7 +322,7 @@ namespace DynamicIslands.Editor
 
 		void Die()
 		{
-			deadAt = Time.time; Act = -1; Frozen = false;
+			deadAt = Time.time; Act = -1; Frozen = false; if (Ai != null && Ai.ObjectIndex != lootOf) try { OwnLoot(); } catch { }
 			// (one that was dead already when this player came: lies there, no fall)
 			if (Time.time - born < 1.5f) deadAt = Time.time - 60f; else MonsterSounds.Play(Kind, "die", transform.position, Scale);
 			foreach (Collider c in boxes) c.enabled = false;
@@ -340,7 +344,13 @@ namespace DynamicIslands.Editor
 					Vector3 from = at - transform.position; from.y = 0f; float a = from.sqrMagnitude < 0.01f ? 180f : Vector3.Angle(Quaternion.AngleAxis(yaw, Vector3.up) * Vector3.forward, from);
 					return a < 70f ? damage * 0.6f : damage;
 				}
-				case "TinLion": return Act == 2 && ActTime > 0.8f && ActTime < 4.3f ? damage * 2f : damage;
+				case "Lion": return Act == 2 && ActTime > 0.8f && ActTime < 4.3f ? damage * 2f : damage;
+				case "SeaTurtle":
+				{
+					// its shell takes half; its head, and all of it from in front, does not
+					Vector3 from = Quaternion.Inverse(Holder.rotation) * (at - Middle) / Mathf.Max(0.1f, Scale);
+					return from.z > 0.75f || from.z > 0f && Mathf.Abs(from.x) < from.z * 0.8f ? damage : damage * 0.5f;
+				}
 				case "StoneGiant": return Act >= 0 ? damage * 1.2f : damage;
 			}
 			return damage;

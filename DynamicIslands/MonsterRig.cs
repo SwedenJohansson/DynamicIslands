@@ -393,7 +393,7 @@ namespace DynamicIslands.Editor
 					if (l.Air >= 1f) { l.Up = false; l.At = to; Stepped = true; }
 					else { float u = l.Air * l.Air * (3f - 2f * l.Air); l.At = Vector3.Lerp(l.From, to, u); l.At.y += Mathf.Sin(l.Air * Mathf.PI) * l.Lift * Scale; float floor = GroundAt(l.At); if (l.At.y < floor) l.At.y = floor; }
 				}
-				if (LegWeight > 0.001f) Reach(l, dt);
+				if (LegWeight > 0.001f) Reach(l, dt); if (LegWeight < 0.9f) l.Slack = 0f; // (in the air nothing pulls it down)
 			}
 		}
 
@@ -434,6 +434,12 @@ namespace DynamicIslands.Editor
 			}
 			float near = Near(5f, dt); g.Yaw = Mathf.Lerp(g.Yaw, Mathf.Clamp(y, -maxYaw, maxYaw), near); g.Pitch = Mathf.Lerp(g.Pitch, Mathf.Clamp(p, -maxPitch, maxPitch), near);
 			foreach (int j in joints) Rig.Add(j, g.Pitch / joints.Length, g.Yaw / joints.Length, 0f);
+		}
+
+		/// <summary>A tail that hangs from its first joint, its end as far past the last joint as that is past the one before.</summary>
+		protected Hanging Tail(float stiff, float drag, float bend, params string[] j)
+		{
+			Vector3 last = Rig.Bind[Rig.Find(j[j.Length - 1])], before = Rig.Bind[Rig.Find(j[j.Length - 2])]; return new Hanging(Rig, last + (last - before), j) { Stiff = stiff, Drag = drag, Bend = bend };
 		}
 
 		/// <summary>Joints that swing after the body: each keeps its length, lags behind and falls back into place.</summary>

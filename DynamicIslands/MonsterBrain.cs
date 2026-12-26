@@ -65,7 +65,7 @@ namespace DynamicIslands.Editor
 			float dt = Mathf.Min(Time.deltaTime, 0.1f); if (dt <= 0f || move == null) return;
 			if (Time.time > nextBoss) { nextBoss = Time.time + 0.5f; boss = entry != null && spot != null && BossPhases.Has(spot.Props) && BossPhases.InPhase(entry, spot); }
 			// (a test waits to have a swimmer strike from just here)
-			if (OnlyAct == 99 && kind.Water && Now != Doing.Attacks) { Stop(); stuckSince = Time.time; if (Target != null) Face(Target.FeetPosition - At, dt); return; }
+			if (OnlyAct == 99 && kind.Water && Now != Doing.Attacks) { Stop(); stuckSince = Time.time; if (Target == null) Target = Players.All.Where(p => p != null).OrderBy(p => Dist(p)).FirstOrDefault(); if (Target != null) Face(Target.FeetPosition - At, dt); return; }
 			if (Now != Doing.Attacks) { Look(); if (Froze()) { Stop(); stuckAt = At; stuckSince = Time.time; farSince = -1f; return; } } // (standing still because it is looked at isn't being stuck)
 			switch (Now)
 			{
@@ -109,7 +109,7 @@ namespace DynamicIslands.Editor
 				if (Sees(Target, kind.Sight * 1.6f * Mathf.Max(1f, Reach))) lostSince = -1f; else if (lostSince < 0f) lostSince = Time.time; else if (Time.time - lostSince > 7f) Lose("lost sight of the player");
 				return;
 			}
-			if (tame) { if (Now == Doing.Sleeps && kind.Name != "ChestMimic" && Players.All.Any(p => p != null && Dist(p) < kind.Wakes * Reach)) Wake(); return; }
+			if (tame) { if (Now == Doing.Sleeps && Players.All.Any(p => p != null && Dist(p) < kind.Wakes * Reach)) Wake(); return; }
 			if (Now == Doing.Sleeps)
 			{
 				foreach (Network_Player p in Players.All) if (Valid(p) && Dist(p) < kind.Wakes * Mathf.Max(1f, Reach)) { Wake(); Target = p; Now = Doing.Follows; lostSince = -1f; nextAttack = wakeUntil; return; }
@@ -310,8 +310,11 @@ namespace DynamicIslands.Editor
 			Vector3 to = Target.FeetPosition, d = to - At; float dist = Dist(Target);
 			if (Time.time < wakeUntil) { Face(d, dt, 0.5f); return; }
 			if (Time.time >= nextAttack && Choose(dist, d)) return;
-			// its best distance: where its nearest attack reaches
-			float close = kind.Attacks.Where(a => a.Weight > 0f && a.From <= 1.3f).Select(a => a.To).DefaultIfEmpty(2f).Max() * Reach * 0.72f;
+			// its best distance: where one of its close attacks reaches that it can use now (not one kept for the boss phase, or for later:
+			// it stood there and waited)
+			float ready = 0f, any = 0f;
+			foreach (MonsterAttack a in kind.Attacks) if (a.Weight > 0f && a.From <= 1.3f && (!a.Boss || boss)) { any = Mathf.Max(any, a.To); if (Time.time >= readyAt[a.Act] - 0.5f) ready = Mathf.Max(ready, a.To); }
+			float close = (ready > 0f ? ready : any > 0f ? any : 2f) * Reach * 0.72f;
 			// (a bush or a post in between just there: closer, it won't strike at what it doesn't see)
 			if (lostSince >= 0f && close > 2f) close = 2f;
 			bool rest = Time.time < nextAttack;
@@ -361,6 +364,9 @@ namespace DynamicIslands.Editor
 			MonsterNet.SendAct(body, a.Act, Target != null ? Target.FeetPosition : At + dash * 3f);
 		}
 
+		/// <summary>Tests: faces this way at once.</summary>
+		public void Point(Vector3 dir) { Face(dir, 1000f); }
+
 		/// <summary>Tests and the boss phase: starts this act now, whatever the distance.</summary>
 		public bool Force(int which)
 		{
@@ -388,6 +394,7 @@ namespace DynamicIslands.Editor
 				else if (act.Reach == MonsterReach.Dash && kind.Water && Target != null) dash = (to + Vector3.up * 0.9f - body.Middle).normalized;
 				if (act.Reach == MonsterReach.Landing || act.Reach == MonsterReach.Throw || act.Reach == MonsterReach.Line) MonsterNet.SendAim(body, act.Reach == MonsterReach.Line ? At + dash * act.Ahead * Reach : landing);
 			}
+			if (aimed && kind.Water && act.Reach == MonsterReach.Dash && t < act.GoTo) Face(dash, dt, 4f); // (the nose into its line before it shoots off: one that hadn't turned yet swam sideways, and its sword stuck out at somebody who had got away)
 			// (by the clock, not by frames: a slow machine's charge goes as far as a quick one's)
 			float ago = t - Time.deltaTime * body.Slow;
 			if (aimed && act.GoTo > act.GoFrom && t >= act.GoFrom && ago <= act.GoTo)
@@ -411,7 +418,7 @@ namespace DynamicIslands.Editor
 			// done: a rest, shorter for a boss in its second phase
 			float pace = (boss ? 0.65f : 1f) * UnityEngine.Random.Range(0.85f, 1.25f); readyAt[act.Act] = Time.time + act.Pause * pace; nextAttack = Time.time + act.Pause * 0.4f * pace; side = -side;
 			Now = Target != null ? Doing.Follows : Doing.GoesHome; stuckAt = At; stuckSince = Time.time; nextPath = 0f;
-			if (kind.Name == "TinLion" && act.Act != 2 && ++wound >= (boss ? 5 : 3)) { wound = 0; Launch(kind.Attacks[2]); }
+			if (kind.Name == "Lion" && act.Act != 2 && ++wound >= (boss ? 5 : 3)) { wound = 0; Launch(kind.Attacks[2]); }
 		}
 		int wound;
 		/// <summary>How much of a charge is behind it: quicker over the first sixth, slower over the last quarter.</summary>

@@ -76,44 +76,6 @@ namespace DynamicIslands.Editor
 		}
 	}
 
-	/// <summary>Chess knight: never slides - it stands, and hops to where it wants to be.</summary>
-	public sealed class KnightMoves : MonsterMoves
-	{
-		readonly int stem, neck, head, jaw; readonly Gaze gaze = new Gaze(); Vector3 stand, from; float air = 1f, land = 9f, yawAt, yawFrom; bool begun; public float Hop = 1.15f;
-		public KnightMoves(MonsterShape s) : base(s, new[]
-		{
-			new MonsterAct("leap", new MonsterClip(2.0f)
-				.K("stem", 0.3f, 8f, 0f, 0f).K("stem", 0.5f, 10f, 0f, 0f).K("stem", 0.7f, -10f, 0f, 0f).K("stem", 1.25f, 12f, 0f, 0f).K("stem", 1.45f, 4f, 0f, 0f).K("neck", 0.45f, 16f, 0f, 0f).K("neck", 0.75f, -14f, 0f, 0f).K("neck", 1.25f, 20f, 0f, 0f).K("neck", 1.5f, -4f, 0f, 0f).K("head", 0.45f, 10f, 0f, 0f).K("head", 0.8f, -16f, 0f, 0f).K("head", 1.28f, 14f, 0f, 0f)
-				.K("jaw", 0.5f, 6f, 0f, 0f).K("jaw", 0.8f, 26f, 0f, 0f).K("jaw", 1.3f, 0f, 0f, 0f)
-				.K("body", 0.5f, 0f, 0f, 0f, 0f, 0f, 0f).K("body", 0.88f, -7f, 0f, 0f, 0f, 1.9f, 0f).K("body", 1.22f, 5f, 0f, 0f, 0f, 0f, 0f).K("body", 1.34f, 0f, 0f, 0f, 0f, 0.05f, 0f).K("body", 1.44f, 0f, 0f, 0f, 0f, 0f, 0f), 1.22f),
-			new MonsterAct("butt", new MonsterClip(1.4f)
-				.K("stem", 0.55f, -14f, 0f, 0f).K("stem", 0.72f, 18f, 0f, 0f).K("stem", 0.95f, 14f, 0f, 0f).K("neck", 0.5f, -22f, 0f, 0f).K("neck", 0.58f, -24f, 0f, 0f).K("neck", 0.72f, 42f, 0f, 0f).K("neck", 0.95f, 36f, 0f, 0f).K("head", 0.55f, 18f, 0f, 0f).K("head", 0.72f, 8f, 0f, 0f)
-				.K("body", 0.55f, -7f, 0f, 0f, 0f, 0.07f, -0.05f).K("body", 0.72f, 9f, 0f, 0f, 0f, 0.09f, 0.18f).K("body", 1.0f, 3f, 0f, 0f, 0f, 0.03f, 0.10f).K("jaw", 0.5f, 22f, 0f, 0f).K("jaw", 0.75f, 0f, 0f, 0f), 0.72f)
-		},
-		new MonsterClip(0.6f).K("body", 0.1f, -7f, 0f, 5f, 0f, 0.06f, -0.05f).K("body", 0.28f, 3f, 0f, -2f, 0f, 0.02f, 0f).K("neck", 0.12f, -16f, 10f, 0f).K("jaw", 0.1f, 22f, 0f, 0f),
-		new MonsterClip(2.0f, true).K("body", 0.4f, -8f, 0f, 8f, 0f, 0.10f, 0f).K("body", 0.75f, 6f, 0f, -12f, 0f, 0.12f, 0f).K("body", 1.35f, 0f, 0f, -99f, -0.1f, 0.50f, 0f).K("body", 1.5f, 0f, 12f, -93f, -0.12f, 0.51f, 0f).K("body", 1.65f, 0f, 20f, -99f, -0.14f, 0.50f, 0f).K("body", 2.0f, 0f, 22f, -99f, -0.14f, 0.50f, 0f).K("neck", 0.5f, -20f, 0f, 0f).K("neck", 1.4f, 0f, 0f, -4f).K("jaw", 0.4f, 24f, 0f, 0f).K("jaw", 1.6f, 14f, 0f, 0f))
-		{ stem = Rig.Find("stem"); neck = Rig.Find("neck"); head = Rig.Find("head"); jaw = Rig.Find("jaw"); }
-		public override void Moved(Vector3 by) { base.Moved(by); stand += by; from += by; }
-		protected override void Begin() { begun = false; }
-		protected override void Pose(float dt)
-		{
-			Vector3 g = At; g.y = GroundAt(At); if (!begun) { begun = true; stand = from = g; yawAt = yawFrom = Yaw; air = 1f; }
-			bool leap = Act == 0 && ActTime < Acts[0].Length || Dead; Vector3 off = g - stand; off.y = 0f; float time = 0.42f;
-			if (air >= 1f) { land += dt; if (!leap && (off.magnitude > Hop * 0.5f * Scale || Mathf.Abs(Mathf.DeltaAngle(yawAt, Yaw)) > 30f) && land > 0.10f) { air = 0f; from = stand; yawFrom = yawAt; } }
-			Vector3 at = stand; float yaw = yawAt, high = 0f, lean = 0f;
-			if (air < 1f)
-			{
-				air = Mathf.Min(1f, air + dt / time); Vector3 to = g + Vector3.ClampMagnitude(new Vector3(Velocity.x, 0f, Velocity.z) * Scale * (0.22f + time * (1f - air)), Hop * 0.75f * Scale); to.y = GroundAt(to);
-				float u = Mathf.Clamp01(air * 1.05f); at = Vector3.Lerp(from, to, u); yaw = Mathf.LerpAngle(yawFrom, Yaw, u); high = 0.42f * Mathf.Sin(air * Mathf.PI); lean = -9f * Mathf.Cos(air * Mathf.PI); if (air >= 1f) { stand = to; yawAt = Yaw; land = 0f; Stepped = true; at = to; yaw = Yaw; }
-			}
-			if (leap) { Vector3 q = Vector3.Lerp(stand, g, Dead ? 0f : Smooth(0.5f, 0.75f, ActTime)); at = q; if (!Dead && ActTime > 0.8f) { stand = g; yawAt = Yaw; } yaw = Dead ? yawAt : Mathf.LerpAngle(yawAt, Yaw, Smooth(0.1f, 0.5f, ActTime)); }
-			Vector3 own = ToOwn(at); Rig.BodyShift = own + Vector3.up * high; Vector3 slope = new Vector3((GroundAt(at + Vector3.right * 0.4f * Scale) - GroundAt(at - Vector3.right * 0.4f * Scale)) / 0.8f, 0f, (GroundAt(at + Vector3.forward * 0.4f * Scale) - GroundAt(at - Vector3.forward * 0.4f * Scale)) / 0.8f) / Scale;
-			Quaternion lie = Quaternion.FromToRotation(Vector3.up, Quaternion.AngleAxis(-Yaw, Vector3.up) * new Vector3(-slope.x, 1f, -slope.z).normalized); Rig.BodyTurn = Quaternion.Slerp(lie, Quaternion.identity, 0.6f * Mathf.Sin(Mathf.Clamp01(air) * Mathf.PI)) * Quaternion.Euler(0f, Mathf.DeltaAngle(Yaw, yaw), 0f) * Quaternion.Euler(lean, 0f, 0f);
-			float bump = land < 0.5f ? Mathf.Exp(-land * 9f) * Mathf.Cos(land * 26f) : 0f, b = Wave(Time * 0.2f); Rig.Add(stem, 5f * bump, 0f, 0f); Rig.Add(neck, 9f * bump + b - lean * 0.6f, 0f, 0f); if (!Dead) Look(gaze, dt, 45f, 25f, Rig.Bind[head], neck, head); Rig.Add(head, 6f * bump, 3f * Wave(Time * 0.13f), 0f); Rig.Add(jaw, 2f + 2f * b, 0f, 0f);
-			Glow = Act >= 0 ? 1.8f : 1f; if (Dead) Glow = Mathf.Max(0f, 1f - DeadTime / 1.6f);
-		}
-	}
-
 	/// <summary>Straw man: stands with spread arms until it wakes; walks in jerks, and not at all while someone looks at it (Frozen).</summary>
 	public sealed class StrawManMoves : MonsterMoves
 	{
@@ -144,41 +106,5 @@ namespace DynamicIslands.Editor
 			Rig.Add(a1L, -14f * o - 26f * sway * go, 0f, 40f * low); Rig.Add(a1R, -14f * o + 22f * sway * go, 0f, -40f * low); Rig.Add(a2L, -26f * o, 0f, 22f * low); Rig.Add(a2R, -30f * o, 0f, -22f * low); // (its arms hang along a pole that isn't there)
 			Glow = 0.1f + 0.9f * o + twitch; if (Dead) { LegWeight = 1f - Smooth(0.45f, 0.9f, DeadTime); Glow = Mathf.Max(0f, 1f - DeadTime); }
 		}
-	}
-
-	/// <summary>Snapping chest: a chest among chests until someone comes close.</summary>
-	public sealed class MimicMoves : MonsterMoves
-	{
-		readonly int body, lid; readonly int[] tongue; readonly int[][] leg; float up, chew; bool begun; readonly Hanging hang;
-		public MimicMoves(MonsterShape s) : base(s, new[]
-		{
-			new MonsterAct("leap", new MonsterClip(2.0f)
-				.K("body", 0.35f, 8f, 0f, 0f, 0f, -0.16f, -0.10f).K("body", 0.6f, 14f, 0f, 0f, 0f, -0.21f, -0.16f).K("body", 0.85f, -24f, 0f, 0f, 0f, 0.62f, 0.05f).K("body", 1.08f, 16f, 0f, 0f, 0f, 0.02f, 0.10f).K("body", 1.25f, 4f, 0f, 0f, 0f, -0.14f, 0.05f)
-				.K("lid", 0.4f, 34f, 0f, 0f).K("lid", 0.6f, 30f, 0f, 0f).K("lid", 0.88f, -36f, 0f, 0f).K("lid", 1.0f, -36f, 0f, 0f).K("lid", 1.1f, 38f, 0f, 0f).K("lid", 1.4f, 34f, 0f, 0f), 1.08f),
-			new MonsterAct("lick", new MonsterClip(1.5f)
-				.K("body", 0.45f, -12f, 0f, 0f, 0f, 0f, -0.12f).K("body", 0.62f, -13f, 0f, 0f, 0f, 0f, -0.14f).K("body", 0.78f, 7f, 0f, 0f, 0f, 0f, 0.12f).K("lid", 0.45f, -22f, 0f, 0f).K("lid", 0.85f, -26f, 0f, 0f)
-				.K("to1", 0.5f, -10f, 0f, 0f, 0f, 0f, -0.14f).K("to1", 0.78f, -6f, 0f, 0f, 0f, 0f, 0.10f).K("to2", 0.5f, 16f, 0f, 0f).K("to2", 0.78f, -12f, 0f, 0f, 0f, 0f, 0.42f).K("to3", 0.55f, 30f, 0f, 0f).K("to3", 0.78f, -34f, 0f, 0f, 0f, 0f, 0.60f).K("to4", 0.55f, 20f, 0f, 0f).K("to4", 0.78f, -6f, 0f, 0f, 0f, 0f, 0.50f), 0.76f)
-		},
-		new MonsterClip(0.5f).K("body", 0.1f, -9f, 0f, 7f, 0f, 0.03f, -0.10f).K("lid", 0.1f, -20f, 0f, 0f).K("lid", 0.25f, 12f, 0f, 0f),
-		new MonsterClip(1.8f, true).K("body", 0.3f, -14f, 0f, 8f, 0f, 0.10f, 0f).K("body", 0.7f, 6f, 0f, -5f, 0f, -0.33f, 0f).K("body", 0.85f, -2f, 0f, 3f, 0f, -0.27f, 0f).K("body", 1.05f, 0f, 0f, 0f, 0f, -0.34f, 0f).K("body", 1.8f, 0f, 0f, 0f, 0f, -0.34f, 0f).K("lid", 0.35f, -40f, 0f, 0f).K("lid", 0.9f, -52f, 0f, 0f).K("lid", 1.2f, -48f, 0f, 0f).K("lid", 1.8f, -50f, 0f, 0f))
-		{
-			body = Rig.Find("body"); lid = Rig.Find("lid"); tongue = new[] { Rig.Find("to1"), Rig.Find("to2"), Rig.Find("to3"), Rig.Find("to4") }; string[] n = { "fL", "fR", "bL", "bR" }; leg = new int[4][];
-			for (int i = 0; i < 4; i++) { leg[i] = new[] { Rig.Find(n[i] + "1"), Rig.Find(n[i] + "2"), Rig.Find(n[i] + "3") }; Leg(n[i] + "1", n[i] + "2", n[i] + "3", i == 0 || i == 3 ? 0f : 0.5f, i == 0 || i == 3 ? 0 : 1, 0.14f); }
-			StrideLength = 0.5f; StrideMost = 1.15f; SinkMost = 0.05f; StepSlack = 0.10f; hang = new Hanging(Rig, new Vector3(0f, 0.34f, 0.86f), "to3", "to4") { Stiff = 90f, Drag = 5f, Bend = 55f }; Guard("to2", "to2");
-		}
-		public override void Moved(Vector3 by) { base.Moved(by); hang.Moved(by); }
-		protected override void Pose(float dt)
-		{
-			if (!begun) { begun = true; up = Awake ? 1f : 0f; } up = Mathf.MoveTowards(up, Awake || Dead ? 1f : 0f, dt / 0.55f); float o = up * up * (3f - 2f * up), low = 1f - o, go = Mathf.Clamp01(Speed / 1.5f) * o; chew += dt * (0.5f + 1.7f * go);
-			float gape = 0.5f + 0.5f * Wave(chew); if (Dead) gape = 0.5f; Rig.Shift[body] += new Vector3(0f, -0.335f * low + 0.012f * Wave(Time * 0.35f) * o + 0.03f * go * Wave(Time * 2.8f), 0f); Rig.Add(body, 3f * go * Wave(Time * 1.4f + 0.2f), 0f, 4f * go * Wave(Time * 1.4f)); Rig.Add(lid, 38f * low + o * (20f - 24f * gape), 0f, 0f);
-			if (Act < 0 || Act > 1 || ActTime > 1.9f) hold = Mathf.MoveTowards(hold, 0f, dt * 4f); else hold = Mathf.MoveTowards(hold, 1f, dt * 8f);
-			// the tongue goes in behind the teeth when it shuts, and for a leap
-			float tuck = Mathf.Max(low, Act == 0 ? Smooth(0f, 0.3f, ActTime) * (1f - Smooth(1.5f, 2f, ActTime)) : 0f); Rig.Shift[tongue[0]] += new Vector3(0f, -0.14f * tuck, -0.10f * tuck); Rig.Add(tongue[0], 34f * tuck, 0f, 0f); Rig.Add(tongue[1], 50f * tuck, 0f, 0f); Rig.Add(tongue[2], 70f * tuck, 0f, 0f); Rig.Add(tongue[3], 60f * tuck, 0f, 0f);
-			LegWeight = Smooth(0.35f, 0.9f, up); if (Act == 0) LegWeight *= 1f - Smooth(0.6f, 0.7f, ActTime) * (1f - Smooth(1.02f, 1.1f, ActTime)); if (Dead) LegWeight = 1f - Smooth(0.5f, 0.9f, DeadTime);
-			float fold = Dead ? 0f : low; for (int i = 0; i < 4; i++) { float sx = i % 2 == 0 ? 1f : -1f, sz = i < 2 ? 1f : -1f; Rig.Shift[leg[i][0]] += new Vector3(-0.30f * sx, 0.24f, -0.16f * sz) * fold; Rig.Add(leg[i][0], 0f, 0f, sx * 60f * fold + (Dead ? sx * 30f * Smooth(0.4f, 0.9f, DeadTime) : 0f)); Rig.Add(leg[i][1], 0f, 0f, -sx * 130f * fold); Rig.Add(leg[i][2], 0f, 0f, sx * 60f * fold); }
-			Glow = o;
-		}
-		float hold;
-		protected override void After(float dt) { if (up > 0.98f && Act != 1 && Act != 0 && !Dead) hang.Swing(this, dt); }
 	}
 }
