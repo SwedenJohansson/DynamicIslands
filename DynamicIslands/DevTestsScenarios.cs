@@ -165,11 +165,12 @@ namespace DynamicIslands
 
 		static List<string> ScOpenChest(IslandWorldState.Entry e, string title)
 		{
-			LootCrate chest = e.Root.GetComponentsInChildren<LootCrate>(true).FirstOrDefault(c =>
+			// (two chests of one name - Blightmire's two "Behind the vines": the one still to open that can be seen)
+			LootCrate chest = e.Root.GetComponentsInChildren<LootCrate>(true).Where(c =>
 			{
 				IslandObjectRef r = c.GetComponentInParent<IslandObjectRef>();
 				return r != null && ObjectProps.Get(r.Props, ObjectProps.NoteTitle).Equals(title, StringComparison.OrdinalIgnoreCase);
-			});
+			}).OrderBy(c => (c.Looted ? 2 : 0) + (c.gameObject.activeInHierarchy ? 0 : 1)).FirstOrDefault();
 			if (chest == null) { Log("  (no chest '" + title + "' on '" + e.HostName + "')"); return null; }
 			PutPlayerNear(chest.transform);
 			chest.LastGiven = new List<string>();
