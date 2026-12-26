@@ -1024,10 +1024,10 @@ place Zone_Trigger zgun at 41.8 10.6 h=18
 prop zgun obj.name=zgun
 prop zgun zone.id=The Cannon Stack
 prop zgun zone.radius=4.5
-place Zone_Trigger zland at 8 -31 h=5
+place Zone_Trigger zland at 12 -28.3 h=5
 prop zland obj.name=zland
 prop zland zone.id=The Ring Side
-prop zland zone.radius=5
+prop zland zone.radius=7
 prop zland if.enter=signal|rigged3
 place Zone_Trigger act2 at -2 38 h=24
 prop act2 obj.name=act2
@@ -1555,6 +1555,21 @@ prop halrook on.choice4=message||Hal: Mind your head on the practice wire.
 place Creature_DuskMoth cavemoths at -29 58 ground yaw=120
 prop cavemoths obj.name=the bird cave's moths
 prop cavemoths creature.count=2
+place Creature_GiantScorpion stagehand at 16 -75 ground yaw=20
+prop stagehand obj.name=the Stagehand
+prop stagehand creature.count=1
+prop stagehand creature.size=1.5
+prop stagehand creature.health=4
+prop stagehand creature.damage=1.25
+prop stagehand creature.respawn=0
+prop stagehand boss.phase=0.5
+prop stagehand on.defeat=message||The Stagehand folds his claws and is still. There was a cash box behind him, and nobody has counted it since the last show.
+place Loot_Chest stagebox at 23 -73 ground yaw=300 sit
+loot stagebox TitaniumIngot*2;Bolt*6;CircuitBoard*2;HealingSalve_Good*1;TradeToken*4
+prop stagebox note.title=The Night's Takings
+prop stagebox loot.refill=0
+place Note_Sign stagesign at 12 -56 ground yaw=350 sit
+note stagesign Not Part of the Show | He came with the sand for the clowns' ring, no longer than my hand. That was nineteen years ago.\n\nThe claws hold you. Then the STING comes down in a straight line in front of him. Step to the side.\n\nThe straw patrons are not afraid of him. They are straw. - Bim
 # --- end monsters ---
 # hanging rocks
 clear at 7.0 29.2 r=1.2 all only=^SmallBoulder2\b

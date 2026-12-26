@@ -5,6 +5,20 @@ weather Calm
 hour 12
 at -17.8 49.6
 wait 4
-picture mon02_1 -21.8 +2.2 52.6 -29.0 +1 58.0 aim=Dusk moth light
+picture mon02_1 -21.8 +2.2 52.6 -29.0 +1 58.0 aim=Dusk_moth light
+at 24.1 -63.6
+wait 4
+picture mon02_2 20.0 +2.2 -69.3 16.0 +1 -75.0 aim=Giant_scorpion light
 expect animals Dusk moth 2
+expect animals Giant scorpion 1
+walk 49.5 -27.5 to 45.3 -41.0 to 43.8 -47.5 to 27.3 -56.0 to 22.3 -55.5 to 17.8 -53.5 to 13.5 -55.4
+read Not Part of the Show
+picture mon02_sign 10.7 +2.4 -54.0 23.0 +1.2 -73.0 light
 kill Dusk moth
+kill Giant scorpion
+expect message The Stagehand folds his claws and
+walk 13.0 -55.3 to 22.0 -71.5
+picture mon02_box 26.0 +1.8 -71.0 23.0 +0.4 -73.0 light
+openat 23.0 -73.0
+expect item TitaniumIngot 2
+walk 22.0 -71.5 to 13.0 -55.3
