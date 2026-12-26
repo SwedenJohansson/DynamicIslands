@@ -415,6 +415,8 @@ namespace DynamicIslands.Editor
 		/// notched line, gen-large r36), and within how far of the end the eased ground is kept out of the rounding.</summary>
 		const float OpenSink = 0.3f, ApronPin = 1.5f, OpenNose = 1.5f, OpenEdgeSlope = 0.4f, OpenEdgeReach = 3.5f; // (OpenEdgeSlope/Reach: the sand round an open floor's edge, m per m and how far - 1.5 m left the bank past it rising steeply to the floor, a sawtooth lip along the grid, gen-large r58)
 		 // (OpenNose: how far in from an open floor's edge the sand eases from SlabSink to SlabUnder under it)
+		/// <summary>How far under the ground out in front an open cave's floor's rounded front still counts as its edge (m).</summary>
+		const float NoseUnder = 0.5f, NoseLevel = 0.8f;
 		/// <summary>How steeply a den's raised sand falls away to the sand round about (rise per metre), and how much further than
 		/// ApronReach it may spread.</summary>
 		const float ApronSlope = 0.3f, ApronSpread = 8f;
@@ -504,9 +506,44 @@ namespace DynamicIslands.Editor
 			}
 			// (a den: to its end's mean floor - its lowest left the floor slab's front edge standing on the sand, Caisson Yard r36)
 			for (int e = 0; e < 2; e++) if (raise && endN[e] > 0) endFloor[e] = endSum[e] / endN[e];
-			var movedAt = new List<int>();
+			// (an open cave whose floor lies about level with the ground out in front: the floor's rounded front counts as its edge only to
+			// NoseUnder under that ground. Its lowest room point is on that front, not on the floor: before the bunker of Geiger Isle the
+			// yard was dug 1.5 m down to the front's lowest tip, and nobody got up the steep front again, 12-26. A floor that stands
+			// NoseLevel or more over the sand in front: as before)
 			Collider[] cols = cave.GetComponentsInChildren<Collider>();
 			Physics.SyncTransforms();
+			float[] noseLow = { endFloor[0] - SlabLook, endFloor[1] - SlabLook };
+			for (int e = 0; e < 2 && !raise; e++)
+			{
+				if (!open[e] || float.IsInfinity(endFloor[e])) continue;
+				var front = new List<float>();
+				for (int z = z0; z <= z1; z++)
+					for (int x = x0; x <= x1; x++)
+					{
+						if (inside[z, x]) continue;
+						Vector3 pw = new Vector3(o.x + x * sx, 0f, o.z + z * sz) - mid;
+						float past = (e == 0 ? 1f : -1f) * (Vector3.Dot(pw, along) - boxS) - halfLen;
+						if (past >= 1.5f && past <= ApronReach && Mathf.Abs(Vector3.Dot(pw, sideDir) - boxL) <= halfW * 0.6f) front.Add(h0[z - z0, x - x0] * sy + o.y);
+					}
+				if (front.Count == 0) continue;
+				front.Sort();
+				float before = front[front.Count / 2];
+				var flat = new List<float>();
+				for (float inBy = 3f; inBy <= 6f; inBy += 0.5f)
+					for (int c = -1; c <= 1; c++)
+					{
+						Vector3 at = mid + along * (boxS + (e == 0 ? 1f : -1f) * (halfLen - inBy)) + sideDir * (boxL + c * 0.2f * halfW);
+						float got = SlabTop(cols, new Vector3(at.x, Mathf.Max(endFloor[e], before) + SlabLook, at.z));
+						if (!float.IsNegativeInfinity(got)) flat.Add(got);
+					}
+				if (flat.Count < 5) continue;
+				flat.Sort();
+				float level = flat[flat.Count / 2];
+				if (before < level - NoseLevel) continue;
+				noseLow[e] = Mathf.Max(noseLow[e], Mathf.Min(level - 0.35f, before - NoseUnder));
+				endFloor[e] = Mathf.Max(endFloor[e], Mathf.Min(level, noseLow[e] + 0.35f));
+			}
+			var movedAt = new List<int>();
 			var upAt = new HashSet<int>();
 			var raisedAt = new List<int>();
 			int slabHits = 0;
@@ -573,7 +610,7 @@ namespace DynamicIslands.Editor
 						{
 							Vector3 at = new Vector3(o.x + x * sx, 0f, o.z + z * sz);
 							float here = SlabTop(cols, new Vector3(at.x, endFloor[e] + SlabLook, at.z));
-							if (!float.IsNegativeInfinity(here) && Mathf.Abs(here - endFloor[e]) < SlabLook && here > 0.5f)
+							if (!float.IsNegativeInfinity(here) && here - endFloor[e] < SlabLook && here > noseLow[e] && here > 0.5f)
 							{
 								// (only down, and to just under the floor where it runs down into the sand: sunk SlabUnder under every
 								// point of it, the sand crossed its rounded nose along the terrain's grid, a sawtooth line over a bare
@@ -690,7 +727,7 @@ namespace DynamicIslands.Editor
 						if (Mathf.Abs(cur - endFloor[e]) > SlabLook + OpenEdgeReach) continue;
 						float yFrom = endFloor[e] + SlabLook;
 						float here = SlabTop(cols, new Vector3(at.x, yFrom, at.z));
-						bool onFloor = !float.IsNegativeInfinity(here) && Mathf.Abs(here - endFloor[e]) < SlabLook && here > 0.5f;
+						bool onFloor = !float.IsNegativeInfinity(here) && here - endFloor[e] < SlabLook && here > noseLow[e] && here > 0.5f;
 						float cap = float.PositiveInfinity;
 						for (float r = 0.25f; r <= OpenEdgeReach + 0.01f && float.IsInfinity(cap); r += 0.25f)
 							for (int dir = 0; dir < 8; dir++)
@@ -698,7 +735,7 @@ namespace DynamicIslands.Editor
 								float ang = dir * Mathf.PI * 0.25f;
 								Vector3 by = at + new Vector3(Mathf.Cos(ang) * r, 0f, Mathf.Sin(ang) * r);
 								float there = SlabTop(cols, new Vector3(by.x, yFrom, by.z));
-								bool thereOn = !float.IsNegativeInfinity(there) && Mathf.Abs(there - endFloor[e]) < SlabLook && there > 0.5f;
+								bool thereOn = !float.IsNegativeInfinity(there) && there - endFloor[e] < SlabLook && there > noseLow[e] && there > 0.5f;
 								if (onFloor && !thereOn) { cap = here - Mathf.Min(SlabUnder, SlabSink + OpenEdgeSlope * r); break; }
 								if (!onFloor && thereOn) cap = Mathf.Min(cap, there - SlabSink + OpenEdgeSlope * r);
 							}
@@ -707,7 +744,7 @@ namespace DynamicIslands.Editor
 						if (dugTo != null && !dugTo.ContainsKey(z * res + x)) dugTo[z * res + x] = new Vector2(h[z - z0, x - x0], -1f);
 						h[z - z0, x - x0] = Mathf.Clamp01((cap - o.y) / sy); edged++; moved++;
 					}
-				Debug.Log("[CUSTOM ISLANDS] Apron " + cave.name + ": " + edged + " points held under its floor's edge");
+				Debug.Log("[CUSTOM ISLANDS] Apron " + cave.name + ": " + edged + " points held under its floor's edge (floor " + endFloor[0].ToString("F1") + "/" + endFloor[1].ToString("F1") + ", its front to " + noseLow[0].ToString("F1") + "/" + noseLow[1].ToString("F1") + ")");
 			}
 			Debug.Log("[CUSTOM ISLANDS] Apron " + cave.name + (raise ? " (both ways)" : " (down only)") + ": " + pts.Count + " room points, " + nearN + " near, "
 				+ moved + " moved, " + offSide + " to the side or behind, " + lower + " already there or lower, " + wet + " at the sea, " + slabHits + " to the slab's top");
