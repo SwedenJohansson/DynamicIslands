@@ -286,7 +286,7 @@ namespace DynamicIslands.Editor
 				Attacks = new[]
 				{
 					new MonsterAttack { Act = 0, Reach = MonsterReach.Dash, From = 3.5f, To = 10f, Ahead = 1.5f, Radius = 0.6f, Damage = 23f, Pause = 4.5f, Weight = 2f, Locks = 0.35f, GoFrom = 1.0f, GoTo = 1.75f, GoSpeed = 14f, Push = 4f },
-					new MonsterAttack { Act = 1, Reach = MonsterReach.Spot, From = 0f, To = 2.7f, Ahead = 1.6f, Radius = 0.8f, Damage = 12f, Pause = 2.2f, Locks = 0.45f, Push = 2f },
+					new MonsterAttack { Act = 1, Reach = MonsterReach.Spot, From = 0f, To = 2.6f, Ahead = 1.5f, Radius = 0.7f, Damage = 12f, Pause = 2.2f, Locks = 0.5f, Push = 2f },
 				},
 				Loot = L("Raw_GenericMeat 1-3", "Raw_Mackerel 1-2 50", "Raw_Herring 1-3 45", "Leather 1-1 30", "SeaVine 1-2 30", "Raw_Pomfret 1-2 25", "Arrow_Metal 1-3 18", "SilverAlgae 1-1 15"),
 				Sounds = S("idle", "wildlife/pufferfish/pf_bubble|0.3|1.1", "notice", "wildlife/anglerfish/af_swim|0.8|1.3", "hurt", "wildlife/shark/shark_stabbed|0.8|1.35", "die", "wildlife/shark/shark_stabbed|1|1.1", "act0", "wildlife/anglerfish/af_swim|1|1.5", "hit0", "wildlife/shark/shark_splash|0.7|1.3", "act1", "wildlife/anglerfish/af_swim|0.7|1.1", "hit1", "weapons/machete|0.9|1.1"),
@@ -297,7 +297,7 @@ namespace DynamicIslands.Editor
 				Length = 2.1f, Height = 0.8f, High = 0.4f, Low = 0.32f, Radius = 0.8f, Health = 110f, Walk = 1.0f, Run = 2.4f, Turn = 80f, Sight = 11f, Leash = 22f,
 				Attacks = new[]
 				{
-					new MonsterAttack { Act = 0, Reach = MonsterReach.Spot, From = 0f, To = 2.3f, Ahead = 1.4f, Radius = 0.75f, Damage = 18f, Pause = 2.6f, Weight = 1.5f, Locks = 0.4f },
+					new MonsterAttack { Act = 0, Reach = MonsterReach.Spot, From = 0f, To = 2.3f, Ahead = 1.35f, Radius = 0.65f, Damage = 18f, Pause = 2.6f, Weight = 1.5f, Locks = 0.45f },
 					new MonsterAttack { Act = 1, Reach = MonsterReach.Dash, From = 2.5f, To = 6.5f, Ahead = 0.7f, Radius = 0.95f, Damage = 14f, Pause = 5f, Weight = 1.5f, Locks = 0.3f, GoFrom = 1.0f, GoTo = 2.0f, GoSpeed = 6.5f, Push = 8f },
 				},
 				Loot = L("Raw_GenericMeat 2-3", "SeaVine 1-4 65", "Leather 1-2 45", "Raw_Pomfret 1-1 20", "SilverAlgae 1-2 30", "Sand 1-3 30", "Stone 1-2 20", "Raw_Herring 1-1 20", "Scrap 1-2 20", "CopperOre 1-1 12"),

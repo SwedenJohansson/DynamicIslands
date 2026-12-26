@@ -144,8 +144,8 @@ namespace DynamicIslands.Editor
 		{
 			new MonsterAct("dart", new MonsterClip(2.5f)
 				.K("*", 0.5f, 0f, 0f, 0f, 0f, 0f, -0.35f).K("*", 0.95f, -3f, 0f, 0f, 0f, 0f, -0.62f).K("*", 1.12f, 0f, 0f, 0f, 0f, 0f, 0.25f).K("*", 1.8f, 0f, 0f, 0f, 0f, 0f, 0.1f).K("jaw", 0.6f, 12f, 0f, 0f).K("jaw", 1.7f, 12f, 0f, 0f), 1.0f),
-			new MonsterAct("slash", new MonsterClip(1.5f)
-				.K("*", 0.50f, 0f, -40f, 16f, 0f, 0f, -0.15f).K("*", 0.66f, 0f, -46f, 18f, 0f, 0f, -0.18f).K("*", 0.88f, 0f, 44f, -16f, 0f, 0f, 0.22f).K("*", 1.05f, 0f, 38f, -12f, 0f, 0f, 0.18f).K("s1", 0.6f, 0f, -14f, 0f).K("s1", 0.88f, 0f, 14f, 0f).K("s2", 0.6f, 0f, -18f, 0f).K("s2", 0.92f, 0f, 18f, 0f), 0.78f)
+			new MonsterAct("slash", new MonsterClip(1.62f)
+				.K("*", 0.50f, 0f, -40f, 16f, 0f, 0f, -0.15f).K("*", 0.78f, 0f, -48f, 18f, 0f, 0f, -0.2f).K("*", 1.0f, 0f, 44f, -16f, 0f, 0f, 0.22f).K("*", 1.17f, 0f, 38f, -12f, 0f, 0f, 0.18f).K("s1", 0.72f, 0f, -14f, 0f).K("s1", 1.0f, 0f, 14f, 0f).K("s2", 0.72f, 0f, -18f, 0f).K("s2", 1.04f, 0f, 18f, 0f), 0.9f)
 		},
 		new MonsterClip(0.4f).K("*", 0.08f, -8f, 16f, 14f, 0f, 0f, -0.25f).K("s2", 0.1f, 0f, -20f, 0f),
 		new MonsterClip(3f, true).K("*", 0.5f, -18f, 0f, 30f).K("*", 1.7f, 6f, 0f, 140f, 0f, -0.05f, 0f).K("*", 3f, 12f, 0f, 174f, 0f, -0.15f, 0f).K("jaw", 0.5f, 16f, 0f, 0f).K("s1", 1.4f, 0f, 10f, 0f).K("s2", 1.4f, 0f, 12f, 0f))

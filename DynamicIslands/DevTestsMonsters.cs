@@ -16,7 +16,7 @@ namespace DynamicIslands
 		const string MonsterIsland = "Monster Meadow", MonsterCrag = "Monster Crag";
 		static IslandWorldState.Entry monsterEntry;
 
-		[ConsoleCommand(name: "CIMonsters", docs: "Dev, world (host, 'CI ...'; needs the island 'Monster Meadow' from CIRecipe monster_meadow): the mod's monsters one after another - carried by a hidden animal, the model on, health, strolls on the ground, notices, every attack hits a player who stands still and misses one who steps aside in time, hurt, death, loot. CIMonsters [name ...] [nopics] [quick: no dodging]. Pictures play_mon_*.jpg")]
+		[ConsoleCommand(name: "CIMonsters", docs: "Dev, world (host, 'CI ...'; needs the island 'Monster Meadow' from CIRecipe monster_meadow): the mod's monsters one after another - carried by a hidden animal, the model on, health, strolls on the ground, notices, every attack hits a player who stands still and misses one who steps aside in time, hurt, death, loot. CIMonsters [name ...] [nopics] [quick: no dodging] [dodge: only the dodging, five times per attack]. Pictures play_mon_*.jpg")]
 		public static void MonstersCommand(string[] args) { StartTest(MonstersOn(MonsterIsland, MonsterKinds.All.Select(k => k.Name).ToArray(), args ?? new string[0])); }
 
 		static IEnumerator MonsterMeadow(string island, Action<bool> done)
@@ -143,13 +143,25 @@ namespace DynamicIslands
 			foreach (string name in names)
 			{
 				int before = monsterWrong.Count; MonsterBody b = MonsterAt(name); if (b == null) { MonsterCheck(false, name + ": not there"); continue; }
-				yield return MonsterOne(me, b, pics, quick);
+				if (args.Contains("dodge")) yield return MonsterDodges(me, b); else yield return MonsterOne(me, b, pics, quick);
 				foreach (MonsterBody other in MonsterBody.All) if (other != null && other.Brain != null) other.Brain.OnlyAct = -1;
 				if (monsterWrong.Count == before) passed++; Log("MONSTER " + name + (monsterWrong.Count == before ? ": good" : ": " + (monsterWrong.Count - before) + " thing(s) wrong"));
 				yield return EnsureAlive();
 			}
 			Log("longest step of loading a model: " + MonsterLooks.LongestStep.ToString("F0") + " ms (" + MonsterLooks.LongestWhat + "); sounds played " + MonsterSounds.Played);
 			if (monsterWrong.Count == 0 && passed == names.Count) Log("PASS: monsters (" + passed + ") in " + (Time.realtimeSinceStartup - began).ToString("F0") + " s"); else Fail("monsters: " + string.Join("; ", monsterWrong.ToArray()));
+		}
+
+		/// <summary>'dodge': every attack begun five times against a player who gets out of its way in time, and none may hit (one try can be luck).</summary>
+		static IEnumerator MonsterDodges(Network_Player me, MonsterBody b)
+		{
+			foreach (MonsterBody other in MonsterBody.All) if (other != null && other.Brain != null) other.Brain.OnlyAct = 99;
+			foreach (MonsterAttack a in b.Kind.Attacks)
+			{
+				if (a.Damage <= 0f || a.Reach == MonsterReach.Cloud) continue;
+				int hits = 0, tries = 0; for (; tries < 5 && b != null && !b.Dead; tries++) { bool hit = false; yield return EnsureAlive(); yield return MonsterTrial(me, b, a, true, false, (x, d) => hit = x); if (hit) hits++; }
+				MonsterCheck(hits == 0 && tries == 5, b.Kind.Name + " attack " + a.Act + ": hits " + hits + " of " + tries + " times a player who steps aside in time");
+			}
 		}
 
 		static IEnumerator MonsterOne(Network_Player me, MonsterBody b, bool pics, bool quick)
