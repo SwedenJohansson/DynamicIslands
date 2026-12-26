@@ -146,6 +146,7 @@ namespace DynamicIslands.Editor
 		uint lootOf; float nextPrint;
 		/// <summary>A monster with this many times its kind's health is a boss: more of its material, and always its head.</summary>
 		const float BossHealth = 2.5f;
+		public bool IsBoss { get { return Ai != null && Ai.networkEntity != null && Ai.networkEntity.stat_health != null && Ai.networkEntity.stat_health.Max >= Kind.Health * BossHealth; } }
 		/// <summary>Dead: the blueprint is on it as long as this machine's player hasn't got it.</summary>
 		void PutBlueprint()
 		{
@@ -162,7 +163,7 @@ namespace DynamicIslands.Editor
 			YieldHandler y = Ai.pickupItemChanneling != null ? Ai.pickupItemChanneling.YieldHandler : GetComponentInChildren<YieldHandler>(true);
 			if (y == null) { Debug.LogWarning("[CUSTOM ISLANDS] The animal that carries the " + Kind.Label + " has no loot to change"); return; }
 			lootOf = Ai.ObjectIndex; y.Yield.Clear();
-			foreach (KeyValuePair<string, int> l in MonsterGear.LootOf(Kind, lootOf, Ai.networkEntity != null && Ai.networkEntity.stat_health != null && Ai.networkEntity.stat_health.Max >= Kind.Health * BossHealth))
+			foreach (KeyValuePair<string, int> l in MonsterGear.LootOf(Kind, lootOf, IsBoss))
 			{
 				Item_Base item = ItemManager.GetItemByName(l.Key);
 				if (item == null) { Debug.LogWarning("[CUSTOM ISLANDS] The " + Kind.Label + "'s loot: Raft has no item '" + l.Key + "'"); continue; }

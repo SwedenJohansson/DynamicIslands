@@ -18,6 +18,18 @@ namespace DynamicIslands
 		// (the speed stats boost Raft's own fields only while Raft moves the player - StatApply's patches on GroundControll and
 		// WaterControll - so the player is moved by Raft itself here, with MyInput's Walk axis and Sprint/Jump buttons faked)
 		static bool mmFake;
+		/// <summary>CIMoveMeasure gear: the second round in monster gear, the level system off.</summary>
+		static bool mmGear; static string mmWore = "";
+		static void MmWear(Network_Player p, string item)
+		{
+			if (!mmGear) return;
+			foreach (string g in new[] { "DI_RunnerBoots", "DI_SpringBoots", "DI_SerpentSuit" })
+			{
+				Slot_Equip s = GearSlot(p, g); if (s != null) mmWore += g + " " + s.itemInstance.baseItem.MaxUses + "->" + s.itemInstance.Uses + "; ";
+				GrWear(p, g, false);
+			}
+			if (item != null) GrWear(p, item, true);
+		}
 		static float mmWalk;
 		static bool mmSprint, mmJump;
 		const float MmSeconds = 3f, MmWarmUp = 0.75f, MmTolerance = 0.03f;
@@ -72,9 +84,10 @@ namespace DynamicIslands
 			}
 		}
 
-		[ConsoleCommand(name: "CIMoveMeasure", docs: "Dev, world, host: Raft moves the player (faked keys) on a test deck in open sea and in the water - walk, sprint and swim m/s over 3 s and the jump height, with 0 and with 10 points in those stats (level system on for it); each must be +10% (±3%); points, level system and place put back")]
-		public static void MoveMeasureCommand()
+		[ConsoleCommand(name: "CIMoveMeasure", docs: "Dev, world, host: Raft moves the player (faked keys) on a test deck in open sea and in the water - walk, sprint and swim m/s over 3 s and the jump height, with 0 and with 10 points in those stats (level system on for it); each must be +10% (±3%); points, level system and place put back. 'gear': the same with the monster gear instead of points: runner's boots for the runs, serpent suit for the swim, spring boots for the jumps (walking stays as it is), each wearing out as it is used")]
+		public static void MoveMeasureCommand(string[] args)
 		{
+			mmGear = args != null && args.Contains("gear"); mmWore = "";
 			StartTest(MoveMeasureRoutine());
 		}
 
@@ -125,9 +138,10 @@ namespace DynamicIslands
 			bool patched = false;
 			try
 			{
-				if (!wasOn) PlayerLevels.TurnOn(false);
-				if (PlayerLevels.Mine == null) { Fail("no level record for this player (local id 0?)"); yield break; }
-				kept = PlayerLevels.Mine.Copy();
+				if (mmGear && wasOn) { Fail("CIMoveMeasure gear: a world without the level system"); yield break; }
+				if (!wasOn && !mmGear) PlayerLevels.TurnOn(false);
+				if (!mmGear && PlayerLevels.Mine == null) { Fail("no level record for this player (local id 0?)"); yield break; }
+				if (!mmGear) kept = PlayerLevels.Mine.Copy();
 				patched = true;
 				harmony.Patch(getAxis, postfix: new HarmonyMethod(AccessTools.Method(typeof(DevTests), "MmAxisPostfix")));
 				harmony.Patch(getButton, postfix: new HarmonyMethod(AccessTools.Method(typeof(DevTests), "MmButtonPostfix")));
@@ -167,7 +181,8 @@ namespace DynamicIslands
 					int points = k == 0 ? 0 : 10;
 					var rec = new LevelRecord { Xp = LevelRules.TotalFor(40) };
 					rec.Points[LevelRules.Walk] = rec.Points[LevelRules.Run] = rec.Points[LevelRules.Swim] = rec.Points[LevelRules.Jump] = points;
-					PlayerLevels.SetMine(rec);
+					if (!mmGear) PlayerLevels.SetMine(rec);
+					if (k == 1) MmWear(player, "DI_RunnerBoots");
 					Log(points + " points: factors walk " + PlayerLevels.Factor(LevelRules.Walk).ToString("F2", Inv) + ", run " + PlayerLevels.Factor(LevelRules.Run).ToString("F2", Inv) + ", swim " + PlayerLevels.Factor(LevelRules.Swim).ToString("F2", Inv) + ", jump " + PlayerLevels.Factor(LevelRules.Jump).ToString("F2", Inv));
 					var r = new float[3];
 					yield return MmRun(player, runStart, fwd, ControllerType.Ground, false, r);
@@ -178,7 +193,9 @@ namespace DynamicIslands
 					sprint[k] = r[0];
 					Log("  sprint " + r[0].ToString("F3", Inv) + " m/s (sprinting " + (r[1] * 100f).ToString("F0") + "% of frames)");
 					if (r[1] < 0.9f) Log("  (not sprinting all the time: CanvasHelper.ActiveMenu is " + CanvasHelper.ActiveMenu + ")");
+					if (k == 1) MmWear(player, "DI_SerpentSuit");
 					yield return MmRun(player, swimStart, fwd, ControllerType.Water, false, r);
+					if (k == 1) MmWear(player, "DI_SpringBoots");
 					swim[k] = r[0];
 					Log("  swim " + r[0].ToString("F3", Inv) + " m/s (still swimming at the end " + (r[2] > 0.5f) + ")");
 					// Jumps from standing on the deck: the feet's highest point over where they stood, three times
@@ -203,6 +220,7 @@ namespace DynamicIslands
 						heights.Add(peak - from);
 					}
 					jump[k] = heights.Average();
+					if (k == 1) MmWear(player, null);
 					Log("  jump " + string.Join(", ", heights.Select(h => h.ToString("F3", Inv)).ToArray()) + " m, mean " + jump[k].ToString("F3", Inv));
 				}
 			}
@@ -235,8 +253,9 @@ namespace DynamicIslands
 			Func<string, float[], bool> ratio = (what, m) =>
 			{
 				float q = m[0] > 0.01f ? m[1] / m[0] : 0f;
-				bool good = m[0] > 0.3f && Mathf.Abs(q - expect) <= MmTolerance;
-				Check(ref ok, good, what + ": " + m[0].ToString("F3", Inv) + " -> " + m[1].ToString("F3", Inv) + " = x" + q.ToString("F3", Inv) + " (want x" + expect.ToString("F2", Inv) + " ± " + MmTolerance.ToString("F2", Inv) + ")");
+				float want = mmGear && what == "walk speed" ? 1f : expect;
+				bool good = m[0] > 0.3f && Mathf.Abs(q - want) <= MmTolerance;
+				Check(ref ok, good, what + ": " + m[0].ToString("F3", Inv) + " -> " + m[1].ToString("F3", Inv) + " = x" + q.ToString("F3", Inv) + " (want x" + want.ToString("F2", Inv) + " ± " + MmTolerance.ToString("F2", Inv) + ")");
 				return good;
 			};
 			Check(ref ok, walk[0] > 0.3f, "Raft moved the player with the faked keys (walk " + walk[0].ToString("F2", Inv) + " m/s)");
@@ -245,6 +264,12 @@ namespace DynamicIslands
 			ratio("sprint speed", sprint);
 			ratio("swim speed", swim);
 			ratio("jump height", jump);
+			if (mmGear)
+			{
+				Log("  uses: " + mmWore);
+				var used = mmWore.Split(new[] { "; " }, StringSplitOptions.RemoveEmptyEntries).Select(x => x.Split(new[] { " ", "->" }, StringSplitOptions.None)).ToDictionary(x => x[0], x => int.Parse(x[1]) - int.Parse(x[2]));
+				Check(ref ok, used.Count == 3 && used["DI_RunnerBoots"] >= 2 && used["DI_RunnerBoots"] <= 6 && used["DI_SerpentSuit"] >= 2 && used["DI_SerpentSuit"] <= 6 && used["DI_SpringBoots"] == 3, "worn by use: about one a second of running and of swimming, one a jump (3 jumps)");
+			}
 			Check(ref ok, Time.captureDeltaTime == capture0 && !mmFake, "the game's time step and the keys put back");
 			Check(ref ok, PlayerLevels.On == wasOn && (!wasOn || (PlayerLevels.Mine != null && kept != null && PlayerLevels.Mine.Points.SequenceEqual(kept.Points) && PlayerLevels.Mine.Xp == kept.Xp)), "the level system (" + (wasOn ? "on" : "off") + ") and the points put back");
 			Vector3? raftNow = CustomIslandSpawner.RaftPosition;

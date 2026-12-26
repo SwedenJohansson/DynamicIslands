@@ -206,7 +206,7 @@ namespace DynamicIslands
 			var harmony = new Harmony(CuHarmonyId);
 			List<MethodBase> patched = null;
 			AI_NetworkBehaviour boar = null;
-			var held = ExtraUpgrades.Registered.Where(u => u.Held != null && (only == null || u.Name == only || u.BaseName == only)).ToList();
+			var held = ExtraUpgrades.Registered.Concat(only != null ? MonsterGear.Items : new List<ExtraUpgrades.Upgrade>()).Where(u => u.Item != null && u.Held != null && (only == null || u.Name == only || u.BaseName == only)).ToList();
 			try
 			{
 				patched = CuPatch(harmony);
@@ -222,7 +222,7 @@ namespace DynamicIslands
 				}
 
 				// (2) weapons on a warthog held in front of the view
-				string[] weapons = { "DI_TitaniumGreatsword", "DI_TitaniumSpear", "DI_TitaniumMachete" };
+				string[] weapons = { "DI_TitaniumGreatsword", "DI_TitaniumSpear", "DI_TitaniumMachete", "DI_BillSword" };
 				var weaponRuns = held.Where(u => weapons.Contains(u.Name)).ToList();
 				if (weaponRuns.Count > 0)
 				{

@@ -148,6 +148,7 @@ namespace DynamicIslands.Editor
 		}
 
 		public static bool Is(Item_Base item) { return item != null && item.UniqueIndex >= FirstIndex && Items.Any(u => u.Item == item); }
+		public static string HeadOf(MonsterKind k) { string h; return k != null && Heads.TryGetValue(k.Name, out h) ? h : null; }
 		public static Stuff MaterialFrom(MonsterKind k) { return k == null ? null : Materials.FirstOrDefault(m => m.From.Contains(k.Name)); }
 
 		#region Loot
