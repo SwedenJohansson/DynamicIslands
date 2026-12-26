@@ -6,17 +6,17 @@ hour 12
 at -103.5 15.6
 wait 4
 picture mon08_1 -105.8 +2.2 20.0 -110.0 +1 28.0 aim=Frosthorn light
-at -55.7 44.3
+at 24.2 -91.5
 wait 4
-picture mon08_2 -61.3 +2.2 48.4 -67.0 +1 52.5 aim=Frosthorn light
+picture mon08_2 31.1 +2.2 -90.3 38.0 +1 -89.0 aim=Frosthorn light
 expect animals Frosthorn 3
-walk -8.0 46.0 to -44.0 46.0 to -49.0 48.0 to -49.8 56.4
+walk 2.0 -95.6 to 18.5 -88.6
 read Yesterday's Bull
-picture mon08_sign -46.9 +2.4 57.5 -76.0 +1.2 62.0 light
+picture mon08_sign 16.8 +2.4 -87.2 47.0 +1.2 -95.0 light
 kill Frosthorn
 expect message The Old Bull goes down on
-walk -50.2 56.8 to -56.0 53.0 to -66.0 56.5 to -72.0 60.0 to -74.2 61.7
-picture mon08_box -73.0 +1.8 64.0 -76.0 +0.4 62.0 light
-openat -76.0 62.0
+walk 20.3 -86.8 to 45.3 -94.5
+picture mon08_box 50.0 +1.8 -93.0 47.0 +0.4 -95.0 light
+openat 47.0 -95.0
 expect item TitaniumIngot 3
-walk -74.2 61.7 to -72.0 60.0 to -66.0 56.5 to -56.0 53.0 to -50.2 56.8
+walk 45.3 -94.5 to 20.3 -86.8

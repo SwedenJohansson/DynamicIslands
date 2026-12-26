@@ -2609,7 +2609,7 @@ pop
 # --- monsters (monadd.py) ---
 place Creature_Frosthorn frosthorns at -110 28 ground yaw=90
 prop frosthorns creature.count=2
-place Creature_Frosthorn oldbull at -67 52.5 ground yaw=120
+place Creature_Frosthorn oldbull at 38 -89 ground yaw=270
 prop oldbull obj.name=the Old Bull
 prop oldbull creature.count=1
 prop oldbull creature.size=1.35
@@ -2618,11 +2618,11 @@ prop oldbull creature.damage=1.25
 prop oldbull creature.respawn=0
 prop oldbull boss.phase=0.5
 prop oldbull on.defeat=message||The Old Bull goes down on his knees, and the ice on his back rings like glasses. It is very quiet up here now.
-place Loot_Chest bullbox at -76 62 ground yaw=135 sit
+place Loot_Chest bullbox at 47 -95 ground yaw=290 sit
 loot bullbox TitaniumIngot*3;Wool*6;Leather*5;HealingSalve_Good*2;TradeToken*3
 prop bullbox note.title=Under the Ice Horns
 prop bullbox loot.refill=0
-place Note_Sign bullsign at -50 58 ground yaw=119 sit
+place Note_Sign bullsign at 20 -88 ground yaw=90 sit
 note bullsign Yesterday's Bull | He was here before the harbour was. He has walked the same round on the same day so many times that he has worn a road in it.\n\nWhen he STAMPS, the ice comes up in a LINE. Step to the side of it, not back.\n\nHe has nothing against you. He would only like it to be tomorrow. - Harbour Office
 # --- end monsters ---
 # hanging rocks
