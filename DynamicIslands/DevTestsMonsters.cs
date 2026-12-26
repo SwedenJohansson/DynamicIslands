@@ -161,6 +161,10 @@ namespace DynamicIslands
 				if (a.Damage <= 0f || a.Reach == MonsterReach.Cloud) continue;
 				int hits = 0, tries = 0; for (int all = 0; tries < 5 && all < 12 && b != null && !b.Dead; all++) { bool hit = false; yield return EnsureAlive(); yield return MonsterTrial(me, b, a, true, false, (x, d) => hit = x); if (monsterHeld) continue; tries++; if (hit) hits++; }
 				MonsterCheck(hits == 0 && tries == 5, b.Kind.Name + " attack " + a.Act + ": hits " + hits + " of " + tries + " times a player who steps aside in time");
+				// (a swimmer that hasn't turned to the player yet as it strikes, and the player gets out of the way on the side where its nose still points)
+				if (!b.Kind.Water || a.Reach != MonsterReach.Dash) continue;
+				hits = tries = 0; for (int all = 0; tries < 4 && all < 10 && b != null && !b.Dead; all++) { bool hit = false; monsterTurned = all % 2 == 0 ? 150f : -150f; yield return EnsureAlive(); yield return MonsterTrial(me, b, a, true, false, (x, d) => hit = x); monsterTurned = 0f; if (monsterHeld) continue; tries++; if (hit) hits++; }
+				MonsterCheck(hits == 0 && tries == 4, b.Kind.Name + " attack " + a.Act + ", begun while turned away: hits " + hits + " of " + tries + " times a player who steps aside in time");
 			}
 		}
 
@@ -295,7 +299,7 @@ namespace DynamicIslands
 		}
 
 		/// <summary>In the water: the player swims a metre over the sea floor instead of level with the monster.</summary>
-		static bool monsterLow, monsterHeld;
+		static bool monsterLow, monsterHeld; static float monsterTurned;
 		static IEnumerator MonsterTrial(Network_Player me, MonsterBody b, MonsterAttack a, bool dodge, bool pics, Action<bool, float> done)
 		{
 			MonsterBrain brain = b.Brain; brain.OnlyAct = 99; float s = b.Scale;
@@ -318,6 +322,7 @@ namespace DynamicIslands
 			for (float w = 0f; w < 7f && UnityEngine.Object.FindObjectsOfType<MonsterThing>().Length > 0; w += Time.deltaTime) { KeepAlive(me); yield return null; } // (an earlier cloud or boulder gone first)
 			for (float w = 0f; w < 3f && !b.Kind.Shy && Vector3.Angle(b.Holder.forward, Vector3.ProjectOnPlane(me.FeetPosition - b.transform.position, Vector3.up)) > 35f; w += Time.deltaTime) { KeepAlive(me); yield return null; } // (it only strikes at what is before it)
 			float d0 = (me.FeetPosition - b.transform.position).magnitude; Vector3 its = b.transform.position; int landed = b.Landed; MonsterAct how = b.Moves.Acts[a.Act]; float hit = how.Hits[0], aim = a.Reach == MonsterReach.Landing ? a.GoFrom : a.Reach == MonsterReach.Dash ? a.GoFrom - a.Locks : hit - a.Locks, end = how.Length + (a.Reach == MonsterReach.Throw ? 1.5f : a.Reach == MonsterReach.Cloud ? 2f : 0.9f), t0 = Time.time; bool shot1 = false, shot2 = false; float damage = 0f;
+			if (monsterTurned != 0f) brain.Point(Quaternion.AngleAxis(monsterTurned, Vector3.up) * Vector3.ProjectOnPlane(me.FeetPosition - its, Vector3.up));
 			if (!brain.Force(a.Act)) { done(false, 0f); yield break; }
 			bool back = a.Reach == MonsterReach.Arc || a.Reach == MonsterReach.Ball || a.Reach == MonsterReach.Spot, jumped = false; Vector3 aside = Vector3.zero, stood = me.FeetPosition; if (back) aim = 0.25f; // (a third of a second to see it begin)
 			Vector3 line = Vector3.ProjectOnPlane(stood - its, Vector3.up).normalized; monsterHeld = false; bool told = !dodge || a.Reach != MonsterReach.Dash;
@@ -336,7 +341,7 @@ namespace DynamicIslands
 				{
 					CharacterController c = me.PersonController.controller;
 					// (straight to the side with the freer way, as somebody would run: not round it in a circle)
-					Vector3 off = Vector3.ProjectOnPlane(me.FeetPosition - b.transform.position, Vector3.up).normalized; if (aside == Vector3.zero) { aside = Vector3.Cross(Vector3.up, off); Vector3 chest = me.FeetPosition + Vector3.up * 0.9f; RaycastHit w1, w2; int inWay = (int)LayerMasks.MASK_Obstruction | (1 << IslandSpawner.TerrainLayer); float free1 = Physics.SphereCast(chest, 0.3f, aside, out w1, 5f, inWay) ? w1.distance : 5f, free2 = Physics.SphereCast(chest, 0.3f, -aside, out w2, 5f, inWay) ? w2.distance : 5f; if (free2 > free1) aside = -aside; }
+					Vector3 off = Vector3.ProjectOnPlane(me.FeetPosition - b.transform.position, Vector3.up).normalized; if (aside == Vector3.zero) { aside = Vector3.Cross(Vector3.up, off); Vector3 chest = me.FeetPosition + Vector3.up * 0.9f; RaycastHit w1, w2; int inWay = (int)LayerMasks.MASK_Obstruction | (1 << IslandSpawner.TerrainLayer); float free1 = Physics.SphereCast(chest, 0.3f, aside, out w1, 5f, inWay) ? w1.distance : 5f, free2 = Physics.SphereCast(chest, 0.3f, -aside, out w2, 5f, inWay) ? w2.distance : 5f; if (monsterTurned != 0f ? monsterTurned < 0f : free2 > free1) aside = -aside; }
 					Vector3 side = back ? off : aside;
 					if (c != null && c.enabled) c.Move(side * (MonsterWet(b) ? 3f : 5f) * Time.deltaTime); else me.transform.position += side * (MonsterWet(b) ? 3f : 5f) * Time.deltaTime;
 				}

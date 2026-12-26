@@ -65,7 +65,7 @@ namespace DynamicIslands.Editor
 			float dt = Mathf.Min(Time.deltaTime, 0.1f); if (dt <= 0f || move == null) return;
 			if (Time.time > nextBoss) { nextBoss = Time.time + 0.5f; boss = entry != null && spot != null && BossPhases.Has(spot.Props) && BossPhases.InPhase(entry, spot); }
 			// (a test waits to have a swimmer strike from just here)
-			if (OnlyAct == 99 && kind.Water && Now != Doing.Attacks) { Stop(); stuckSince = Time.time; if (Target != null) Face(Target.FeetPosition - At, dt); return; }
+			if (OnlyAct == 99 && kind.Water && Now != Doing.Attacks) { Stop(); stuckSince = Time.time; if (Target == null) Target = Players.All.Where(p => p != null).OrderBy(p => Dist(p)).FirstOrDefault(); if (Target != null) Face(Target.FeetPosition - At, dt); return; }
 			if (Now != Doing.Attacks) { Look(); if (Froze()) { Stop(); stuckAt = At; stuckSince = Time.time; farSince = -1f; return; } } // (standing still because it is looked at isn't being stuck)
 			switch (Now)
 			{
@@ -364,6 +364,9 @@ namespace DynamicIslands.Editor
 			MonsterNet.SendAct(body, a.Act, Target != null ? Target.FeetPosition : At + dash * 3f);
 		}
 
+		/// <summary>Tests: faces this way at once.</summary>
+		public void Point(Vector3 dir) { Face(dir, 1000f); }
+
 		/// <summary>Tests and the boss phase: starts this act now, whatever the distance.</summary>
 		public bool Force(int which)
 		{
@@ -391,6 +394,7 @@ namespace DynamicIslands.Editor
 				else if (act.Reach == MonsterReach.Dash && kind.Water && Target != null) dash = (to + Vector3.up * 0.9f - body.Middle).normalized;
 				if (act.Reach == MonsterReach.Landing || act.Reach == MonsterReach.Throw || act.Reach == MonsterReach.Line) MonsterNet.SendAim(body, act.Reach == MonsterReach.Line ? At + dash * act.Ahead * Reach : landing);
 			}
+			if (aimed && kind.Water && act.Reach == MonsterReach.Dash && t < act.GoTo) Face(dash, dt, 4f); // (the nose into its line before it shoots off: one that hadn't turned yet swam sideways, and its sword stuck out at somebody who had got away)
 			// (by the clock, not by frames: a slow machine's charge goes as far as a quick one's)
 			float ago = t - Time.deltaTime * body.Slow;
 			if (aimed && act.GoTo > act.GoFrom && t >= act.GoFrom && ago <= act.GoTo)
