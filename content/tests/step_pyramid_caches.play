@@ -2,7 +2,7 @@
 island The Step Pyramid
 # the mirrors: the chest opens once both have been turned
 open The king's sun chest
-expect message sun-lock
+expect message gold eye
 use sunglass1
 wait 1
 use sunglass2

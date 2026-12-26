@@ -286,6 +286,14 @@ namespace DynamicIslands
 				cam.aspect = RecW / (float)RecH;
 				cam.Render();
 				if (cam.targetTexture == recBig) Graphics.Blit(recBig, recRt);
+				// (through the player's own eyes: the hands and what they hold have a camera of their own, drawn over the picture)
+				Camera hand = pose.HasValue ? null : Camera.allCameras.FirstOrDefault(c => c != null && c != cam && c.name == "HandCamera" && c.transform.IsChildOf(cam.transform));
+				if (hand != null)
+				{
+					RenderTexture handTo = hand.targetTexture;
+					try { hand.targetTexture = recRt; hand.aspect = RecW / (float)RecH; hand.Render(); }
+					finally { hand.targetTexture = handTo; hand.ResetAspect(); }
+				}
 			}
 			finally
 			{

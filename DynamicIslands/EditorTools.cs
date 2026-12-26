@@ -54,7 +54,16 @@ namespace DynamicIslands.Editor
 		public static void HandleShortcuts()
 		{
 			// (not mid-stroke or mid-drag either: an undo then, and the stroke's "before" kept what was just undone)
-			if (IsTyping || !Ctrl || WindowOpen || Input.GetMouseButton(0)) return;
+			if (!Ctrl || WindowOpen || Input.GetMouseButton(0)) return;
+			// (Ctrl+S with the cursor still in a field of a panel did nothing, though the bar at the bottom says to save that way: the
+			// field's text is taken first, then the island saved. Not with Alt: AltGr is Ctrl+Alt, and AltGr+S is a letter in Polish)
+			if (IsTyping)
+			{
+				if (!KeyDown(KeyCode.S) || Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt) || Input.GetKey(KeyCode.AltGr)) return;
+				if (UnityEngine.EventSystems.EventSystem.current != null) UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(null);
+				IslandFilesWindow.QuickSave();
+				return;
+			}
 			if (KeyDown(KeyCode.Z) && !Shift) UndoRedoManager.Undo();
 			else if (KeyDown(KeyCode.Y) || (KeyDown(KeyCode.Z) && Shift)) UndoRedoManager.Redo();
 			else if (KeyDown(KeyCode.S)) IslandFilesWindow.QuickSave();

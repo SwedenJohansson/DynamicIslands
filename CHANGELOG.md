@@ -146,6 +146,7 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **The guide says which side a ladder is climbed from** (builders): see "Leave a way out of every cave".
 - **Fixed: words broken in the middle in the editor.** The hints of narrow fields ("default", "seed") and the hazard
 - **Fixed: a sea monster placed on the sea bed in the editor lay buried in it up to its head; now it rests on it** (builders)
+- **Fixed: Ctrl+S did nothing while the cursor was still in a text field of a panel** (the island's name or maker, an object's settings): it now takes what you typed and saves (builders)
 - **Fixed: a field in the editor's settings panel lost its cursor when you clicked it right after typing in another one** (builders)
   buttons of a trigger zone (now on two rows) no longer fall apart into letters. (builders)
 - **Fixed: Things under the bear cave's floor** (players, builders): Raft's bear cave has its own uneven earth floor over

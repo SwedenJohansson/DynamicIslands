@@ -113,9 +113,19 @@ namespace DynamicIslands
 					PauseMenu pm = UnityEngine.Object.FindObjectOfType<PauseMenu>();
 					if (pm != null) CallPrivate(pm, "Pause"); else gfBad++; yield return GfFrames(2); break;
 				}
-				case "calm": foreach (MonsterBody b in MonsterBody.All) if (b != null && b.Brain != null) b.Brain.OnlyAct = 99; break;
+				case "stay": // they go back to their own place and don't see the player (till "me calm" or "me wild")
+					GfAway(null);
+					break;
+				case "calm": foreach (MonsterBody b in MonsterBody.All) if (b != null && b.Brain != null) { b.Brain.OnlyAct = 99; HarmonyLib.Traverse.Create(b.Brain).Field("ignoreUntil").SetValue(0f); } break;
 				case "wild": foreach (MonsterBody b in MonsterBody.All) if (b != null && b.Brain != null) b.Brain.OnlyAct = -1; break;
 				case "hour": AzureSkyHour(GfF(t[1])); break;
+				case "hands": // which cameras draw, and what is in the player's hand
+				{
+					foreach (Camera c in Camera.allCameras) Log("GUIDE camera " + c.name + " depth " + c.depth + " mask " + c.cullingMask.ToString("X") + " clear " + c.clearFlags + (c == Camera.main ? " MAIN" : "") + " parent " + (c.transform.parent != null ? c.transform.parent.name : "-") + (c.targetTexture != null ? " to " + c.targetTexture.name : ""));
+					ItemInstance held = me.Inventory.GetSelectedHotbarItem(); Log("GUIDE held " + (held != null ? held.UniqueName : "nothing"));
+					foreach (Renderer h in me.GetComponentsInChildren<Renderer>()) if ((h.bounds.center - me.CameraTransform.position).magnitude < 2.5f) Log("GUIDE   " + h.name + " layer " + h.gameObject.layer + (h.enabled ? "" : " off") + (h.isVisible ? " seen" : "") + " " + h.shadowCastingMode + " under " + (h.transform.parent != null ? h.transform.parent.name : "-"));
+					break;
+				}
 				case "where":
 				{
 					Vector3 p = me.FeetPosition - playEntry.Position; Log("GUIDE me at " + (p.x + playOffset.x).ToString("F1") + " " + (p.z + playOffset.y).ToString("F1") + " h=" + p.y.ToString("F1") + "; health " + me.Stats.stat_health.Value.ToString("F0"));
@@ -158,11 +168,22 @@ namespace DynamicIslands
 		}
 
 		/// <summary>A fight move by move: a number = that attack of the monster, stepped out of as its warning asks; h = a hit with what is in hand; k = the last hit; s1.5 = stand and watch; x = that attack, not stepped out of (x0, x1).</summary>
+		/// <summary>Every monster but this one goes home and doesn't see the player.</summary>
+		static void GfAway(MonsterBody but)
+		{
+			foreach (MonsterBody b in MonsterBody.All)
+			{
+				if (b == null || b.Brain == null || b.Dead) continue;
+				HarmonyLib.Traverse tr = HarmonyLib.Traverse.Create(b.Brain); if (b == but) { tr.Field("ignoreUntil").SetValue(0f); continue; }
+				b.Brain.OnlyAct = 99; if (b.Brain.Target != null) tr.Method("Lose", new object[] { "filmed" }).GetValue(); tr.Field("ignoreUntil").SetValue(Time.time + 900f);
+			}
+		}
+
 		static IEnumerator GfFight(Network_Player me, string kind, float damage, string[] moves)
 		{
 			MonsterBody b = GfMonster(kind); if (b == null) { gfBad++; Log("  GUIDE: no " + kind + " to fight"); yield break; }
 			bool wet = MonsterWet(b); float run = wet ? 3f : 4.6f; Network_Host host = ComponentManager<Network_Host>.Value;
-			int only = b.Brain.OnlyAct; b.Brain.OnlyAct = 99; gfLookTime = 0.16f; gfLook = () => b != null ? Vector3.Lerp(b.Middle, b.transform.position, 0.15f) : (Vector3?)null;
+			int only = b.Brain.OnlyAct; b.Brain.OnlyAct = 99; GfAway(b); gfLookTime = 0.16f; gfLook = () => b != null ? Vector3.Lerp(b.Middle, b.transform.position, 0.15f) : (Vector3?)null;
 			Func<Vector3> off = () => { Vector3 v = me.FeetPosition - b.transform.position; if (!wet) v.y = 0f; return v; };
 			Func<float> clear = () => { Vector3 v = off(); v.y = 0f; return v.magnitude; };
 			float body = b.Kind.Length * 0.5f * b.Scale;
@@ -173,7 +194,7 @@ namespace DynamicIslands
 				if (m[0] == 's') { yield return GfFrames(Mathf.RoundToInt(GfF(m.Substring(1)) * 30f)); continue; }
 				bool hit = m == "h" || m == "k", take = m[0] == 'x'; int act = hit ? -1 : int.Parse(take ? m.Substring(1) : m);
 				MonsterAttack a = hit ? null : b.Kind.Attacks[act];
-				float want = hit ? body + 1.7f : Mathf.Lerp(a.From, a.To, a.Reach == MonsterReach.Dash || a.Reach == MonsterReach.Landing || a.Reach == MonsterReach.Throw || a.Reach == MonsterReach.Line ? 0.65f : 0.8f) * b.Scale;
+				float want = hit ? body + 2.3f : a.Reach == MonsterReach.None ? Mathf.Max(6f, a.From) : Mathf.Lerp(a.From, a.To, a.Reach == MonsterReach.Dash || a.Reach == MonsterReach.Landing || a.Reach == MonsterReach.Throw || a.Reach == MonsterReach.Line ? 0.65f : 0.8f) * b.Scale;
 				// to the right distance: straight in, or back with the eyes on it
 				for (float w = 0f; w < 4f && b != null && !b.Dead; w += Time.deltaTime)
 				{

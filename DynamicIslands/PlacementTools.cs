@@ -141,8 +141,27 @@ namespace DynamicIslands.Editor
 		/// </summary>
 		public static float RestingPivotY(GameObject go)
 		{
+			if (Swims(go)) return GroundRoundMiddle(go) + PivotAboveBottom(go);
 			float low = LowestGroundUnder(go);
 			return low + PivotAboveBottom(go);
+		}
+
+		/// <summary>One of the mod's own monsters that lives in the sea, its model shown.</summary>
+		static bool Swims(GameObject go)
+		{
+			MonsterStatue m = go.GetComponent<MonsterStatue>();
+			MonsterKind k = m != null && m.Shown ? MonsterKinds.Of(m.Monster) : null;
+			return k != null && k.Water;
+		}
+
+		/// <summary>The highest ground under the middle half of an object. A giant octopus has 6 m of arms: set down on the lowest
+		/// ground under them it lay in a sloping sea bed up to its head (12-26).</summary>
+		static float GroundRoundMiddle(GameObject go)
+		{
+			Vector3 c = go.transform.position, point, normal; float high = float.MinValue;
+			Renderer[] rs = ShapeRenderers(go); Vector3 half = rs.Length > 0 ? rs[0].bounds.extents * 0.5f : Vector3.zero;
+			for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) if (GroundAt(c + new Vector3(x * half.x, 0f, z * half.z), out point, out normal)) high = Mathf.Max(high, point.y);
+			return high > float.MinValue ? high : c.y;
 		}
 
 		/// <summary>How far an object's pivot is above its bottom when that is more than a base's own depth (more than 1 m and
@@ -156,9 +175,7 @@ namespace DynamicIslands.Editor
 			// (a vehicle rests on its wheels or hull exactly: Utopia's crane has its pivot 2.5 m up and sank that far, Varuna's
 			// excavator its pivot under its tracks and hung 0.8 m in the air - CIVehicles, 2026-10-23)
 			if (Vehicles.Contains(go.name)) return below;
-			// (a monster that swims has its pivot in its body: set down by it a giant octopus lay in the sea bed up to its head - 12-26)
-			Editor.MonsterStatue swimmer = go.GetComponent<Editor.MonsterStatue>();
-			if (swimmer != null && swimmer.Shown) { Editor.MonsterKind k = Editor.MonsterKinds.Of(swimmer.Monster); if (k != null && k.Water) return Mathf.Max(0f, below); }
+			if (Swims(go)) return Mathf.Max(0f, below); // (its pivot is in its body)
 			return below > Mathf.Max(1f, (top - bottom) / 3f) ? below - LooseBottom(go) : 0f;
 		}
 
