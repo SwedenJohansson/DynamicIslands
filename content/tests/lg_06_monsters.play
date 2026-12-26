@@ -5,7 +5,20 @@ weather Calm
 hour 12
 at 5.5 26.2 h=4.6
 wait 4
-picture mon06_1 5.5 6.3 26.2 1.0 5.4 27.6 aim=Snapping_chest light
-expect animals Snapping chest 1
-kill Snapping chest
-expect message The lid drops shut for the
+picture mon06_1 5.5 6.3 26.2 1.0 5.4 27.6 aim=Giant_toad light
+at 11.9 72.3
+wait 4
+picture mon06_2 17.0 +2.2 77.1 22.0 +1 82.0 aim=Crocodile light
+expect animals Giant toad 1
+expect animals Crocodile 1
+walk -18.0 41.0 to 24.6 63.3
+read The Ninth Guest
+picture mon06_sign 27.6 +2.4 62.3 13.0 +1.2 78.0 light
+kill Giant toad
+kill Crocodile
+expect message The Ninth Guest shuts his mouth
+walk 25.1 63.2 to 14.2 76.7
+picture mon06_box 16.0 +1.8 80.0 13.0 +0.4 78.0 light
+openat 13.0 78.0
+expect item TitaniumIngot 2
+walk 14.2 76.7 to 25.1 63.2
