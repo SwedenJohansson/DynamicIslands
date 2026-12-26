@@ -156,7 +156,32 @@ namespace DynamicIslands.Editor
 			// (a vehicle rests on its wheels or hull exactly: Utopia's crane has its pivot 2.5 m up and sank that far, Varuna's
 			// excavator its pivot under its tracks and hung 0.8 m in the air - CIVehicles, 2026-10-23)
 			if (Vehicles.Contains(go.name)) return below;
-			return below > Mathf.Max(1f, (top - bottom) / 3f) ? below : 0f;
+			return below > Mathf.Max(1f, (top - bottom) / 3f) ? below - LooseBottom(go) : 0f;
+		}
+
+		/// <summary>How far a leaning rock's real lowest point lies above the bottom of the box round it (felt from below on its
+		/// collider): set down by that box it stood up to half a metre in the air (Ringstone Hill's altar, 12-26). 0 for
+		/// anything else, and for a rock that stands straight.</summary>
+		public static float LooseBottom(GameObject go)
+		{
+			if (go.name.IndexOf("Boulder", System.StringComparison.OrdinalIgnoreCase) < 0 && go.name.IndexOf("Rock", System.StringComparison.OrdinalIgnoreCase) < 0) return 0f;
+			Renderer[] rs = ShapeRenderers(go);
+			if (rs.Length == 0) return 0f;
+			Transform t = rs[0].transform;
+			if (Mathf.Max(Mathf.Abs(t.up.y), Mathf.Abs(t.right.y), Mathf.Abs(t.forward.y)) > 0.997f) return 0f; // (straight: within 4.5 degrees)
+			Bounds b = rs[0].bounds;
+			foreach (Renderer r in rs) b.Encapsulate(r.bounds);
+			Physics.SyncTransforms();
+			float low = float.MaxValue; int hits = 0;
+			RaycastHit h;
+			foreach (Collider c in go.GetComponentsInChildren<Collider>())
+			{
+				if (c.isTrigger || !c.enabled) continue;
+				for (int i = 0; i < 14; i++)
+					for (int j = 0; j < 14; j++)
+						if (c.Raycast(new Ray(new Vector3(b.min.x + (i + 0.5f) / 14f * b.size.x, b.min.y - 0.1f, b.min.z + (j + 0.5f) / 14f * b.size.z), Vector3.up), out h, b.size.y + 0.2f)) { hits++; low = Mathf.Min(low, h.point.y); }
+			}
+			return hits < 40 ? 0f : Mathf.Clamp(low - b.min.y, 0f, b.size.y / 2f);
 		}
 
 		/// <summary>Raft's vehicles (the user, 2026-10-23: they must be placeable in the editor): Caravan Town's vans,

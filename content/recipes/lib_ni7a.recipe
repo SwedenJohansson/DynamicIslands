@@ -62,11 +62,12 @@ end
 # bedded sink m in the sand and pitched pitch degrees: the hull a radio-tower pipe grown to a boat (about 18 m long, 3.4 m
 # round), her conning tower a standing pipe with a periscope; her loot scattered round her (where: wet, or any on a
 # sunken island)
-macro subwreck x=0 z=0 yaw=0 pitch=4 sink=1 al=sub seed=1 where=wet
+# (12-26: measured - she lay 0.74 m higher than sink says, on one end only)
+macro subwreck x=0 z=0 yaw=0 pitch=1 sink=1 al=sub seed=1 where=wet
 push at $x $z yaw=$yaw ground
-place RT_Pipe $al at 0 0 y={1.7-$sink-23.2} centred roll=$pitch sx=4.5 sy=9 sz=9
-place RT_PipeDownStraight $al at 1.5 0 y={3.2-$sink} centred sx=6 sy=1.2 sz=6
-place RT_PipeDownStraight $al at 1.1 0 y={5.2-$sink} centred sx=0.6 sy=0.6 sz=0.6
+place RT_Pipe $al at 0 0 y={0.96-$sink-23.2} centred roll=$pitch sx=4.5 sy=9 sz=9
+place RT_PipeDownStraight $al at 1.5 0 y={2.46-$sink} centred sx=6 sy=1.2 sz=6
+place RT_PipeDownStraight $al at 1.1 0 y={4.46-$sink} centred sx=0.6 sy=0.6 sz=0.6
 pop
 scatter Reef_Barrel2 2 at $x $z r=10 seed=$seed $where free=2
 scatter "Pickup_Landmark_Scrap 2_OceanBottom" 2 at $x $z r=11 seed={$seed+1} $where free=1

@@ -79,7 +79,7 @@ place cogwheel turningcogs at -3 38 h=20 sit scale=6 yaw=0
 place cogwheel stillcogs at -3 38 h=20 sit scale=6 yaw=90
 place cogwheel turningcogs at -3 38 h=20 sit scale=6 yaw=90
 place RT_GroundPillar - at -8 40 h=21.8 sy=0.6
-place Note_Board timetable at -8 41.3 h=20 yaw=180
+place Note_Board timetable at -8 38.7 h=20 yaw=0
 place RestaSunshadeGround - at 0.6 37.7 ground
 place Placeable_Table_Basic - at 0.6 37.7 ground sit
 place "Box Small" stallbox at 0.8 37.9 ground y=1.5 drop yaw=20

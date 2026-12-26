@@ -52,6 +52,10 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   them? Each player can switch them off for themselves: New Game > World settings > **Defaults...** > **Scare pictures**.
 - **Fixed: caves you could not walk into** (players): before a cave whose floor lies level with the ground outside, the ground
   was dug down so far that the edge of the cave's floor was too steep to climb (the bunker on Geiger Isle).
+- **Fixed: animals walking in the air** (players): over a snowdrift, an ice shore or a low, wide rock they walked on the box
+  round it, a metre and more above the snow. They follow its real shape now.
+- **Fixed: leaning rocks that stood a little in the air** (builders): set down on the ground, a rock with a lean of its own rests
+  on its real lowest point, in the editor and in recipes.
 - **New monsters on 38 islands of the library** (players): half of the islands that had monsters got some of the new ones in
   place of old: giant scorpions round Dunecrown's pyramids, a silverback under the mangoes, a lion loose from the
   circus, King Orm's guardian as a real stone giant - and in the sea a giant octopus at three wrecks, lantern eels,

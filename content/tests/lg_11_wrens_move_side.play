@@ -1,9 +1,23 @@
 # The Long Game 11, Wren's Move: side quest 4 (Off the Air): the card, a wrong dial, the right one (CIPlay lg_11_wrens_move_side)
 island Wren's Move
 offset 0.0067 -0.1964
+use front door
+wait 3
+walk 0 12 to 0 14.5 to 0 21.6 to 2.8 21.6 to 5.8 21.4 h=42.4 below=44
 read Station Card
 wait 1
 code hall radio 123 wrong
 code hall radio 941
 wait 2
 expect done quest=4
+# through the study into the kitchen, and out by its own door
+walk 5.8 21.4 to 4.6 20 to 4.6 18.2 to 6.2 18 h=42.4 below=44
+openat 7.2 18.2
+walk 6.2 18.2 to 4.6 18.3 to 3.3 17.2 to 3 15.6 to 0 15.6 h=42.4 below=44
+# the door shut itself behind the player: opened from the inside
+use front door
+wait 3
+walk 0 15 to 0 12 h=42.4 below=44
+# under the water: the chest beside the wrecked submarine
+swim -135.5 -53.2 -2 to -135.5 -53.2 -7.2
+openat -135.5 -53.2

@@ -148,7 +148,17 @@ brush sand from 60 -8 to 54 8 r=2.4 s=10 frames=60
 brush sand from 54 8 to 36 16 r=2.4 s=10 frames=60
 brush sand from 36 16 to 20 10 r=2.4 s=10 frames=60
 brush sand from 20 10 to -18 9 r=2.4 s=10 frames=60
+brush flatten at -149.4 -54.4 r=25 s=20 frames=600 h=-29
+brush flatten at -142.4 -42.2 r=20 s=20 frames=600 h=-22
+brush flatten at -144.7 -52.7 r=20 s=20 frames=600 h=-22
+brush flatten at -135.3 -59.3 r=20 s=20 frames=600 h=-22
+brush flatten at -138.8 -45.8 r=16.5 s=20 frames=600 h=-15
+brush flatten at -140.0 -51.0 r=16.5 s=20 frames=600 h=-15
+brush flatten at -135.3 -54.3 r=16.5 s=20 frames=600 h=-15
+brush smooth at -144.7 -52.7 r=30 s=8 frames=90
 brush flatten at -135.3 -49.3 r=13 s=20 frames=600 h=-9
+brush smooth at -135.3 -49.3 r=22 s=6 frames=30
+brush flatten at -135.3 -49.3 r=9.5 s=20 frames=400 h=-9
 clear at 0 -100 r=3 all
 clear at 3.5 -98 r=3 all
 clear at 7 -96 r=3 all
@@ -2920,11 +2930,12 @@ quest3 reward=Leather*4;TradeToken*2
 clear at -44 44 r=1
 call nest x=-44 z=44 al=wnest11 items=Feather*4;TradeToken*1 msg="A nest lined with yellow wool. Somebody has patched a coat with the rest."
 quest4 title=Off the Air
-quest4 intro=The big house has a radio on a desk in the ground-floor hall, and a card taped beside it. Somebody wants the dial turned.
-step4 read|Station Card|1|Read the card on the desk in the ground-floor hall of the house, next to the radio
-step4 signal|radio|1|Set the dial of the hall radio by the card (the radio is on the same desk) and listen
+quest4 intro=The big house has a radio on a desk in the study, the last door on the right in the ground-floor hall, and a card taped beside it. Somebody wants the dial turned.
+step4 read|Station Card|1|Read the card on the desk in the study, next to the radio (the last door on the right in the ground-floor hall of the big house)
+step4 signal|radio|1|Set the dial of the radio by the card (the radio is on the same desk) and listen
 quest4 done=Somebody on the other end has been waiting by their set all this time. They hang up, but gently.
 quest4 reward=Battery*2;TradeToken*1
+clear at -135.3 -49.3 r=16 all only=^BigSharpRock
 # --- under the water: The Rook ---------------------------------------------------------------------------------------------
 clear at -135.3 -49.3 r=13 all
 call subwreck x=-135.3 z=-49.3 yaw=160 al=rooksub seed=11310

@@ -228,7 +228,14 @@ clear from 10 12 to 9 2 r=3
 clear from 9 2 to 12 -6 r=3
 clear from 19 -6 to 30 -6 r=3
 clear from 0 4 to -11 -4 r=3
+brush flatten at -76.1 51.4 r=19 s=20 frames=600 h=-22
+brush flatten at -82.5 40.3 r=19 s=20 frames=600 h=-22
+brush flatten at -74.4 46.7 r=16.5 s=20 frames=600 h=-15
+brush flatten at -77.6 41.1 r=16.5 s=20 frames=600 h=-15
+brush smooth at -80.5 46.5 r=27 s=8 frames=90
 brush flatten at -72.7 42 r=13 s=20 frames=600 h=-9
+brush smooth at -72.7 42 r=22 s=6 frames=30
+brush flatten at -72.7 42 r=9.5 s=20 frames=400 h=-9
 posts off
 # --- the house: a white wooden house with a yellow door, two floors and a porch --------------------------------------------
 push at 0 15 h=9 yaw=0
@@ -478,8 +485,8 @@ call lg_box x=1.377 y=2.4 z=5.175 w=0.393 h=0.6 d=1.45 al=stairw2
 call lg_box x=0.984 y=2.6 z=5.175 w=0.393 h=0.6 d=1.45 al=stairw
 call lg_box x=0.59 y=2.8 z=5.175 w=0.393 h=0.6 d=1.45 al=stairw2
 call lg_box x=0.197 y=3 z=5.175 w=0.393 h=0.6 d=1.45 al=stairw
-call lg_box x=2.95 y=2.85 z=4.42 w=7.065 h=0.07 d=0.07 al=frame yaw=-180 roll=27.719
-call lg_box x=5.7 y=0.85 z=4.42 w=0.08 h=1.1 d=0.08 al=frame
+call lg_box x=2.665 y=3 z=4.42 w=6.382 h=0.07 d=0.07 al=frame yaw=-180 roll=27.714
+call lg_box x=5.307 y=1.05 z=4.42 w=0.08 h=1.1 d=0.08 al=frame
 call lg_box x=4.127 y=1.65 z=4.42 w=0.08 h=1.1 d=0.08 al=frame
 call lg_box x=2.554 y=2.45 z=4.42 w=0.08 h=1.1 d=0.08 al=frame
 call lg_box x=0.98 y=3.25 z=4.42 w=0.08 h=1.1 d=0.08 al=frame

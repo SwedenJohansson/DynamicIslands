@@ -802,20 +802,73 @@ namespace DynamicIslands.Editor
 		/// Raft's object meshes can't be read at runtime, so those colliders count as their bounding boxes. The data
 		/// is registered through a NavMeshSurface on the island, which moves it along with Raft's world shifts.
 		/// </summary>
-		/// <summary>Raft's object meshes can't be read at runtime: those colliders count as their bounding boxes.</summary>
+		/// <summary>Raft's object meshes can't be read at runtime: those colliders count as their bounding boxes - the low and wide
+		/// ones (snowdrifts, flat rocks) as the columns under their real top, or animals walk over them up to a metre in the air.</summary>
 		static void UnreadableAsBoxes(List<NavMeshBuildSource> sources)
 		{
+			NavStillBoxes.Clear();
+			var columns = new List<NavMeshBuildSource>(); int shaped = 0, rays = 0; var time = System.Diagnostics.Stopwatch.StartNew();
 			for (int i = 0; i < sources.Count; i++)
 			{
 				NavMeshBuildSource s = sources[i];
 				Mesh mesh = s.shape == NavMeshBuildSourceShape.Mesh ? s.sourceObject as Mesh : null;
 				if (mesh == null || mesh.isReadable) continue;
+				if (!NavLowAsBoxes && rays < 50000 && LowAsColumns(s, columns, ref rays)) { shaped++; sources[i] = sources[sources.Count - 1]; sources.RemoveAt(sources.Count - 1); i--; continue; }
+				if (s.component is Collider && (s.component as Collider).bounds.size.x > 5f && (s.component as Collider).bounds.size.z > 5f) NavStillBoxes.Add(s.component as Collider);
 				s.shape = NavMeshBuildSourceShape.Box;
 				s.size = mesh.bounds.size;
 				s.transform = s.transform * Matrix4x4.Translate(mesh.bounds.center);
 				s.sourceObject = null;
 				sources[i] = s;
 			}
+			sources.AddRange(columns);
+			if (shaped > 0) Debug.Log("[CUSTOM ISLANDS] NavMesh: " + shaped + " low things by their real shape (" + columns.Count + " columns, " + rays + " rays, " + time.ElapsedMilliseconds + " ms)");
+		}
+
+		/// <summary>Dev (CINavBoxes): the low things as plain boxes again, to compare.</summary>
+		internal static bool NavLowAsBoxes;
+		/// <summary>Dev (CINavHover): the wide things the last build still took as boxes.</summary>
+		internal static readonly List<Collider> NavStillBoxes = new List<Collider>();
+
+		/// <summary>A low, wide thing whose mesh can't be read, as columns from its foot to its real top, felt with rays from above.
+		/// False (nothing added): too tall, too thin or mostly open (a fence, a cage) - the box stays.</summary>
+		static bool LowAsColumns(NavMeshBuildSource s, List<NavMeshBuildSource> into, ref int rays)
+		{
+			Collider c = s.component as Collider;
+			if (c == null || !c.enabled || c.isTrigger) return false;
+			Bounds b = c.bounds;
+			float wide = Mathf.Max(b.size.x, b.size.z);
+			// (an ice shore's piece is 30 m wide and more: its box was a plate over the shore and the sea)
+			if (b.size.y > (wide > 8f ? 8f : 3f) || b.size.y < 0.3f || Mathf.Min(b.size.x, b.size.z) < 1f || wide > 120f) return false;
+			float cell = Mathf.Max(0.4f, wide / (wide > 8f ? 36f : 16f));
+			int nx = Mathf.Max(2, Mathf.CeilToInt(b.size.x / cell)), nz = Mathf.Max(2, Mathf.CeilToInt(b.size.z / cell)), hits = 0, first = into.Count;
+			float dx = b.size.x / nx, dz = b.size.z / nz;
+			for (int z = 0; z < nz; z++)
+			{
+				int from = -1; float lo = 0f, hi = 0f; // (a run of columns about as high as each other is one box)
+				for (int x = 0; x <= nx; x++)
+				{
+					RaycastHit h; bool hit = false; float top = 0f;
+					if (x < nx)
+					{
+						rays++;
+						hit = c.Raycast(new Ray(new Vector3(b.min.x + (x + 0.5f) * dx, b.max.y + 0.1f, b.min.z + (z + 0.5f) * dz), Vector3.down), out h, b.size.y + 0.2f);
+						if (hit) { hits++; top = h.point.y; }
+					}
+					if (from >= 0 && (!hit || Mathf.Max(hi, top) - Mathf.Min(lo, top) > 0.1f))
+					{
+						float up = (lo + hi) / 2f - b.min.y;
+						if (up > 0.02f) into.Add(new NavMeshBuildSource { shape = NavMeshBuildSourceShape.Box, component = c, area = s.area, size = new Vector3((x - from) * dx, up, dz),
+							transform = Matrix4x4.Translate(new Vector3(b.min.x + (from + x) * 0.5f * dx, b.min.y + up / 2f, b.min.z + (z + 0.5f) * dz)) });
+						from = -1;
+					}
+					if (!hit) continue;
+					if (from < 0) { from = x; lo = hi = top; } else { lo = Mathf.Min(lo, top); hi = Mathf.Max(hi, top); }
+				}
+			}
+			if (hits >= nx * nz * (wide > 8f ? 0.15f : 0.4f)) return true;
+			into.RemoveRange(first, into.Count - first);
+			return false;
 		}
 
 		/// <summary>

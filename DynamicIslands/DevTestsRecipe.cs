@@ -4898,7 +4898,7 @@ namespace DynamicIslands
 				{
 					Bounds b = rs[0].bounds;
 					foreach (Renderer r in rs) b.Encapsulate(r.bounds);
-					go.transform.position += Vector3.up * (y - b.min.y);
+					go.transform.position += Vector3.up * (y - b.min.y - PlacementOptions.LooseBottom(go));
 				}
 			}
 			// ("drop": set down on whatever is under it, from where it was put - the rangers' locker and logbook on Balboa

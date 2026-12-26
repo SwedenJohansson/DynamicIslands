@@ -3,8 +3,8 @@ island Bramblewood Isle
 offset 0 0
 weather Calm
 hour 12
-at 26.0 -16.0
+at 23.1 -17.1
 wait 4
-picture mon_bramblewood_isle_1 26.0 +2.2 -10.0 26.0 +1 -2.0 aim=Straw_man light
+picture mon_bramblewood_isle_1 25.4 +2.2 -11.6 28.5 +1 -4.2 aim=Straw_man light
 expect animals Straw man 1
 kill Straw man

@@ -151,3 +151,7 @@ expect message crackle
 read Not Our Dogs
 open Behind the hyenas
 open Returned to sender
+# the kitchen's own door is walled up by now: into it by the study (12-26)
+walk 0 14.5 to 0 21.6 to 2.8 21.6 to 5.8 21.4 to 4.6 20 to 4.6 18.2 to 6.2 18 h=42.4 below=44
+openat 7.2 18.2
+walk 6.2 18 to 4.6 18.2 to 4.6 20 to 2.8 21.6 to 0 21.6 to 0 14.5 h=42.4 below=44

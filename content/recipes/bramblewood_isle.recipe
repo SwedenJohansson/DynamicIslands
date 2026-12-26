@@ -66,7 +66,7 @@ call dirt x=0 z=0 r=34 n=4 seed=7541
 call vinecache x=12 z=-10 r=14 seed=7551 items=Rope*3;Nail*10;Hinge*2
 call treasure x=0 z=0 r=34 n=1 seed=7411
 place Creature_Boar boars at 14 -6 ground
-place Creature_StrawMan strawman at 26 -2 ground
+place Creature_StrawMan strawman at 28.5 -4.2 ground
 prop strawman creature.count=1
 prop boars creature.count=2
 call shallows r=72 deep=5 n=2 seed=751

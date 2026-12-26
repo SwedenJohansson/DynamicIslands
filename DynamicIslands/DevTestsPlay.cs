@@ -84,6 +84,77 @@ namespace DynamicIslands
 				if (!h.collider.transform.IsChildOf(a.transform) && (best < 0 || h.distance < best)) best = h.distance;
 			return best < 0 ? -1f : Mathf.Max(0f, best - 0.5f);
 		}
+		[ConsoleCommand(name: "CINavBoxes", docs: "Dev: CINavBoxes on|off - the animals' ground takes low things (snowdrifts, flat rocks) as plain boxes, as before 12-26, for islands that come after this (to compare with CINavHover)")]
+		public static void NavBoxesCommand(string[] args)
+		{
+			CreatureSpawner.NavLowAsBoxes = args == null || args.Length == 0 || args[0] != "off";
+			Log("PASS: low things in the animals' ground " + (CreatureSpawner.NavLowAsBoxes ? "as boxes (the old way)" : "by their real shape"));
+		}
+
+		[ConsoleCommand(name: "CINavHover", docs: "Dev, in a play on an island whose animals are there: CINavHover [most=0.6] - how high the ground animals walk on (NavMesh) lies over what can be seen under it: the share over 0.45 m and over [most], and the worst places with what stands there")]
+		public static void NavHoverCommand(string[] args)
+		{
+			if (playEntry == null || playEntry.Root == null) { Fail("CINavHover (in a play, on an island)"); return; }
+			float most = args != null && args.Length > 0 ? F(args[0]) : 0.6f;
+			Physics.SyncTransforms();
+			UnityEngine.AI.NavMeshTriangulation tri = UnityEngine.AI.NavMesh.CalculateTriangulation();
+			int n = 0, some = 0, over = 0;
+			var worst = new List<KeyValuePair<float, Vector3>>();
+			// (only places the island's animals get to from where they live, asked once per 3 m)
+			var homes = UnityEngine.Object.FindObjectsOfType<AI_NetworkBehaviour>().Where(x => Vector3.Distance(x.transform.position, playEntry.Position) < 300f)
+				.Select(x => new KeyValuePair<AI_NetworkBehaviour, UnityEngine.AI.NavMeshAgent>(x, x.GetComponentInChildren<UnityEngine.AI.NavMeshAgent>(true) ?? x.GetComponentInParent<UnityEngine.AI.NavMeshAgent>())).Where(x => x.Value != null).ToList();
+			var known = new Dictionary<Vector3Int, bool>(); var path = new UnityEngine.AI.NavMeshPath();
+			Func<Vector3, bool> reached = p =>
+			{
+				Vector3Int k = Vector3Int.RoundToInt(p / 3f); bool r;
+				if (known.TryGetValue(k, out r)) return r;
+				return known[k] = homes.Count == 0 || homes.Any(x =>
+				{
+					var f = new UnityEngine.AI.NavMeshQueryFilter { agentTypeID = x.Value.agentTypeID, areaMask = -1 }; UnityEngine.AI.NavMeshHit from, to;
+					return UnityEngine.AI.NavMesh.SamplePosition(p, out to, 0.5f, f) && UnityEngine.AI.NavMesh.SamplePosition(x.Key.transform.position, out from, 2f, f)
+						&& UnityEngine.AI.NavMesh.CalculatePath(from.position, to.position, f, path) && path.status == UnityEngine.AI.NavMeshPathStatus.PathComplete;
+				});
+			};
+			for (int i = 0; i + 2 < tri.indices.Length && n < 60000; i += 3)
+			{
+				Vector3 a = tri.vertices[tri.indices[i]], b = tri.vertices[tri.indices[i + 1]], c = tri.vertices[tri.indices[i + 2]];
+				Vector3 at = playEntry.Position;
+				if (new Vector2(a.x - at.x, a.z - at.z).magnitude > 300f || a.y < at.y - 3f) continue; // (another island's; the sea floor's)
+				float area = Vector3.Cross(b - a, c - a).magnitude / 2f;
+				int k = Mathf.Clamp(Mathf.CeilToInt(Mathf.Sqrt(area) / 0.7f), 1, 40);
+				for (int u = 0; u < k; u++)
+					for (int v = 0; v < k - u; v++)
+					{
+						float fu = (u + 0.33f) / k, fv = (v + 0.33f) / k;
+						Vector3 p = a + (b - a) * fu + (c - a) * fv;
+						// (the triangles are the outline only: the height an animal walks at is the finer mesh's)
+						UnityEngine.AI.NavMeshHit real;
+						if (!UnityEngine.AI.NavMesh.SamplePosition(p, out real, 4f, -1) || new Vector2(real.position.x - p.x, real.position.z - p.z).magnitude > 0.3f) continue;
+						p = real.position;
+						float best = 99f;
+						foreach (RaycastHit h in Physics.RaycastAll(p + Vector3.up * 0.6f, Vector3.down, 5f, ~0, QueryTriggerInteraction.Ignore))
+							if (h.distance < best && h.collider.GetComponentInParent<AI_NetworkBehaviour>() == null && h.collider.GetComponentInParent<Network_Player>() == null) best = h.distance;
+						float gap = best > 50f ? 0f : best - 0.6f; // (nothing at all: the ray began under a slope's ground)
+						n++;
+						if (gap > 0.45f && !reached(p)) continue;
+						if (gap > 0.45f) some++;
+						if (gap > most) { over++; worst.Add(new KeyValuePair<float, Vector3>(gap, p)); }
+					}
+			}
+			var shown = new List<Vector3>();
+			foreach (var w in worst.OrderByDescending(x => x.Key))
+			{
+				if (shown.Count >= 12) break;
+				if (shown.Any(q => Vector3.Distance(q, w.Value) < 4f)) continue;
+				shown.Add(w.Value);
+				string by = string.Join(", ", Physics.OverlapSphere(w.Value, 1.5f, ~0, QueryTriggerInteraction.Ignore).Where(c => !(c is TerrainCollider)).Select(c => c.name).Distinct().Take(4));
+				Vector3 r = w.Value - playEntry.Position;
+				Log("  " + w.Key.ToString("0.00") + " m at " + (r.x + playOffset.x).ToString("0.0") + " " + (r.z + playOffset.y).ToString("0.0") + " h=" + r.y.ToString("0.0") + ": " + (by.Length > 0 ? by : "nothing"));
+			}
+			foreach (var g in CreatureSpawner.NavStillBoxes.Where(c => c != null).GroupBy(c => c.name + (c.transform.parent != null ? " of " + c.transform.parent.name : "")).OrderByDescending(g => g.Count()).Take(12))
+				Log("  still a box: " + g.Count() + " " + g.Key + " " + g.First().bounds.size.ToString("F1"));
+			Log((n > 0 ? "PASS" : "FAIL") + ": animals' ground over what is seen: " + n + " places, " + (100f * some / Mathf.Max(1, n)).ToString("0.0") + "% over 0.45 m, " + (100f * over / Mathf.Max(1, n)).ToString("0.0") + "% over " + most.ToString("0.##") + " m (where the " + homes.Count + " animals get to)");
+		}
 		// Raft story blueprints the player held during this play (hands are emptied at each island: 'expect blueprints' counts these)
 		static readonly HashSet<string> playBlueprints = new HashSet<string>();
 		// (Hazards.Taken at the play's start or its last expect hurt / unhurt)

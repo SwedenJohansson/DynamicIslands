@@ -30,6 +30,8 @@ generate
 # --- Terrain: the stack's flat top at 18 m, the beach and the stack's foot in the south, the wreck's shore in the
 # south-west -----------------------------------------------------------------------------------------------------------
 brush flatten at 0 6 r=13 s=20 frames=220 h=18
+# (12-26: the ground before the mast cabin lay 0.4 m under its floor, too high a step to walk in)
+brush flatten at 6.9 -1.5 r=4.5 s=20 frames=200 h=18.05
 # (DEEP 10-25: the lagoon round the airship wreck, dug first so the wreck's beach strip below wins where they meet)
 brush flatten at -27 -51 r=13 s=20 frames=180 h=-2
 brush smooth at -27 -51 r=15 s=5 frames=30
