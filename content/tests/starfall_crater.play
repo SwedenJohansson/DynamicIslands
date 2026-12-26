@@ -29,8 +29,11 @@ expect step 4
 use frag4
 expect story fragment 4
 zone badlands
-expect message Hyenas
-kill Hyena
+expect message Dusk moths
+wait 2
+picture mon_starfall_crater_1 70.0 +2.4 8.0 62.0 +1 8.0 aim=Dusk_moth light
+expect animals Dusk moth 3
+kill Dusk moth
 expect step 5
 use frag5
 use frag6

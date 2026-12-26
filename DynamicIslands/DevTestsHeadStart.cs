@@ -136,7 +136,7 @@ namespace DynamicIslands
 			float top = floor != null ? floor.GetComponentsInChildren<Collider>().Where(c => !c.isTrigger && c.enabled).Select(c => c.bounds.max.y).DefaultIfEmpty(floor.transform.position.y).Max() : 0f;
 			var gaps = new List<string>();
 			float worst = 0f;
-			foreach (Block b in blocks.Where(x => x.buildableItem.UniqueName.StartsWith("Placeable_") && !x.buildableItem.UniqueName.Contains("CollectionNet")))
+			foreach (Block b in blocks.Where(x => x.buildableItem.UniqueName.StartsWith("Placeable_") && !x.buildableItem.UniqueName.Contains("CollectionNet") && !x.buildableItem.UniqueName.Contains("Reciever")))
 			{
 				float bottom = b.GetComponentsInChildren<Collider>().Where(c => !c.isTrigger && c.enabled).Select(c => c.bounds.min.y).DefaultIfEmpty(float.NaN).Min();
 				if (float.IsNaN(bottom)) continue;
@@ -152,7 +152,7 @@ namespace DynamicIslands
 				Func<Transform, float> localY = t => raft.transform.InverseTransformPoint(t.position).y;
 				Vector3 tilt = raft.transform.eulerAngles;
 				Log("raft tilt x " + tilt.x.ToString("F1") + " z " + tilt.z.ToString("F1") + ", floor block " + floor.name + " top " + top.ToString("F2") + " (its own y " + floor.transform.position.y.ToString("F2") + "); heights in the raft's space: "
-					+ string.Join(", ", blocks.Where(x => x.buildableItem.UniqueName.StartsWith("Placeable_") && !x.buildableItem.UniqueName.Contains("CollectionNet"))
+					+ string.Join(", ", blocks.Where(x => x.buildableItem.UniqueName.StartsWith("Placeable_") && !x.buildableItem.UniqueName.Contains("CollectionNet") && !x.buildableItem.UniqueName.Contains("Reciever"))
 						.Select(x => x.buildableItem.UniqueName.Replace("Placeable_", "") + " " + (localY(x.transform) - localY(floor.transform)).ToString("F2")).ToArray()));
 			}
 			Check(ref ok, Mathf.Abs(worst) < 0.35f, "the placeables stand on the floor (the farthest " + worst.ToString("F2") + " m)");
@@ -162,7 +162,7 @@ namespace DynamicIslands
 				Battery slot = rec != null ? rec.GetComponentInChildren<Battery>(true) : null;
 				int connected = 0;
 				try { var list = Traverse.Create(rec).Field("antennas").GetValue() as System.Collections.ICollection; connected = list != null ? list.Count : 0; } catch { }
-				Check(ref ok, rec != null && slot != null && !slot.BatterySlotIsEmpty && (client || connected == 3), "the receiver: " + connected + " antennas connected, battery " + (slot != null && !slot.BatterySlotIsEmpty ? "in (" + slot.BatteryUses + ")" : "missing"));
+				Check(ref ok, rec != null && slot != null && !slot.BatterySlotIsEmpty && (client || connected == 3) && rec.HasCorrectAltitude && (client || rec.hasSignal), "the receiver: high enough " + (rec != null && rec.HasCorrectAltitude) + ", signal " + (rec != null && rec.hasSignal) + ", " + connected + " antennas connected, battery " + (slot != null && !slot.BatterySlotIsEmpty ? "in (" + slot.BatteryUses + ")" : "missing"));
 			}
 			if (ok) Log("PASS: head start raft level " + level + (client ? " (joiner)" : "")); else Fail("head start raft level " + level);
 		}

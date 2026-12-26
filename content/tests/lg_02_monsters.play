@@ -9,8 +9,12 @@ picture mon02_1 -21.8 +2.2 52.6 -29.0 +1 58.0 aim=Dusk_moth light
 at 24.1 -63.6
 wait 4
 picture mon02_2 20.0 +2.2 -69.3 16.0 +1 -75.0 aim=Giant_scorpion light
+at 34.0 17.3
+wait 4
+picture mon02_3 30.8 +2.2 21.1 25.0 +1 28.0 aim=Puffin light
 expect animals Dusk moth 2
 expect animals Giant scorpion 1
+expect animals Puffin 4
 walk 49.5 -27.5 to 45.3 -41.0 to 43.8 -47.5 to 27.3 -56.0 to 22.3 -55.5 to 17.8 -53.5 to 13.5 -55.4
 read Not Part of the Show
 picture mon02_sign 10.7 +2.4 -54.0 23.0 +1.2 -73.0 light

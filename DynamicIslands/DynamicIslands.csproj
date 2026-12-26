@@ -397,6 +397,7 @@
     <Compile Include="DevTestsFakeInput.cs" />
     <Compile Include="DevTestsGuideFilm.cs" />
     <Compile Include="DevTestsGuidePlay.cs" />
+    <Compile Include="DevTestsGuideRaft.cs" />
     <Compile Include="DevTestsShowcase.cs" />
     <Compile Include="DevTestsMoreB.cs" />
     <Compile Include="ChoiceWindow.cs" />

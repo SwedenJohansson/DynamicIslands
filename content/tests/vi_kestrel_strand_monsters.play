@@ -1,0 +1,13 @@
+# Kestrel Strand: the new monsters (CIPlay vi_kestrel_strand_monsters): made by mon38plays.py from swap38.json
+island Kestrel Strand
+offset 0 0
+weather Calm
+hour 12
+at 2.1 -15.4
+wait 4
+picture mon_vi_kestrel_strand_1 7.6 +2.2 -13.1 15.0 +1 -10.0 aim=Lion light
+expect animals Lion 1
+at 9.5 -12.3
+wait 6
+expect animalsmoved Lion 1
+kill Lion

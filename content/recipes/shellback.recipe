@@ -69,6 +69,8 @@ place RT_PlasticBoat - at 8 -85 ground yaw=40
 place "Box Small" canoebox at 9.6 -83.4 ground sit yaw=20
 place Zone_Trigger tailbeach at 0 -82 h=1.5
 place Creature_Turtle turtles at 6 -90 h=-0.8
+place Creature_SeaTurtle shrineturtle at 0 100 ground y=1
+prop shrineturtle creature.count=1
 place Loot_SunkenBarrel offeringjar at 0 -100 ground
 
 # ===== The Sea shrine on the south-west shore: an open thatched shrine on four posts; off its rocks under the water the

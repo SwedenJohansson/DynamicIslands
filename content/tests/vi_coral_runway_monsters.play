@@ -1,0 +1,13 @@
+# Coral Runway: the new monsters (CIPlay vi_coral_runway_monsters): made by mon38plays.py from swap38.json
+island Coral Runway
+offset -0.4637 -0.9763
+weather Calm
+hour 12
+at 6.0 2.0
+wait 4
+picture mon_vi_coral_runway_1 12.0 +2.2 2.0 20.0 +1 2.0 aim=Giant_crab light
+expect animals Giant crab 2
+at 14.0 2.0
+wait 6
+expect animalsmoved Giant crab 1
+kill Giant crab

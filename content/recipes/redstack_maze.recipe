@@ -126,8 +126,8 @@ place Pillar_01 - at 11.6 -20.4 h=-1 rot=0,20,80
 place BigBoulder2_Low whitestone at 39.4 -23.4 h=-1.2 scale=0.25 yaw=30
 
 # --- The dead ends: puffers in two, a sunk barrel at the end of the third ----------------------------------------------------
-place Creature_PufferFish puffers1 at 31 -39 h=-2
-place Creature_PufferFish puffers2 at 19 -9 h=-2
+place Creature_MantisShrimp shrimp1 at 31 -39 ground y=0.6
+place Creature_MantisShrimp shrimp2 at 19 -9 ground y=0.6
 place Loot_SunkenBarrel deadendbarrel at 43 -33 h=-2 drop
 
 # --- The shrine's water gate across the last channel (it sinks into the channel's floor), the shrine's pool behind it ---------
@@ -296,8 +296,8 @@ prop mazemouth zone.message=The maze's mouth: a lever on a post, and a dark chan
 prop shrine zone.id=shrine
 prop shrine zone.radius=2.5
 prop shrine zone.message=Through the gate: the shrine's pool, steps up the tallest stack, and the heron watching you from the top.
-prop puffers1 creature.count=1
-prop puffers2 creature.count=1
+prop shrimp1 creature.count=1
+prop shrimp2 creature.count=1
 prop shrinemist atmo.fog=#c8d0d0
 prop shrinemist atmo.fogAmount=0.2
 prop shrinemist atmo.particles=mist
@@ -322,7 +322,7 @@ step read|The tide-keeper's chart|1|Read the tide-keeper's chart
 step open|Tide-keeper's box|1|Take the rope and bait from the box in the corner of Tamsin's hut
 step reach|mazemouth|1|Find the lever at the maze's mouth
 step open|Barrel in the dead end|1|Learn the channels first - find the barrel wedged in a dead end
-step kill|Puffer fish|2|Clear the two puffers out of the dead ends before you race the gate
+step kill|Hammer shrimp|2|Clear the two hammer shrimps out of the dead ends before you race the gate
 step reach|shrine|1|Pull the lever and get through the maze before the shrine's gate closes
 step collect|story:heronpearl|1|Climb the shrine stack and take the pearl from the heron's nest
 step open|Tide-keeper's strongbox|1|Ring the bell by the heron's nest to ride the tide home, then open the strongbox in the hut

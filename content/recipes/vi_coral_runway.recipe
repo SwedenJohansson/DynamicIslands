@@ -50,9 +50,9 @@ prop runwaylights beh.hidden=1
 place Airplane hopper at -48 0 ground sit rot=0,0,0 yaw=90
 place Tire_03 - at -42 -4 ground sit
 place Zone_Trigger runway at -10 0 ground y=1
-place Creature_Boar hogs at 20 2 ground
-prop hogs creature.count=4
-prop hogs creature.respawn=0
+place Creature_GiantCrab crabs at 20 2 ground
+prop crabs creature.count=2
+prop crabs creature.respawn=0
 
 # ===== The tower hut and its radio, the generator, the radio caravan, the van =============================================
 push at -32 14 h=3
@@ -127,7 +127,7 @@ story runwaylit|Runway lights on|Placeable_Lantern_Metal|The runway generator ru
 story radiocall|The tower radio answered|quest:Caravan_BatteryChargerPart|You called on the tower radio. Somebody answered: bring the plane fuel and they will fly.
 story fuelpumped|The plane fuelled|quest:Vasagatan_GasTank|The fuel truck's pump ran and the plane's tanks are full.
 
-note striplog Strip log | CORAL RUNWAY - STRIP LOG\n\nGenerator part out for the night, kept in the mechanic's chest by the hangar. Lights off, so the pigs sleep on the strip. Clear the pigs before you light it.\n\nTower radio runs off the generator. Call in before any flight.\n\nFuel truck is dry - drums are at the lagoon jetty.
+note striplog Strip log | CORAL RUNWAY - STRIP LOG\n\nGenerator part out for the night, kept in the mechanic's chest by the hangar. Lights off, so the big crabs come up from the lagoon and sleep on the strip. Clear them off before you light it.\n\nTower radio runs off the generator. Call in before any flight.\n\nFuel truck is dry - drums are at the lagoon jetty.
 note mechchest Mechanic's chest | The hangar mechanic's chest: the generator part wrapped in a rag, and his tools.
 loot mechchest story:raft-Tangaroa_GeneratorPart*1;Bolt*3;Rope*2;Nail*10
 prop mechchest loot.refill=0
@@ -153,7 +153,7 @@ prop fuelpump on.use=message||The pump thumps, the hose jumps, and the plane's t
 
 prop runway zone.id=runway
 prop runway zone.radius=10
-prop runway zone.message=Coral Runway: a white strip down the island, a plane at the end of it, and pigs asleep on the coral.
+prop runway zone.message=Coral Runway: a white strip down the island, a plane at the end of it, and two giant crabs asleep on the coral.
 prop lagoonjetty zone.id=lagoon_jetty
 prop lagoonjetty zone.radius=6
 prop lagoonjetty zone.message=The lagoon jetty: boats left on the water and drums on the bank.
@@ -162,7 +162,7 @@ quest title=Wheels Up
 quest intro=An airstrip on a coral island, its plane parked and dry. Walk out onto the runway.
 step reach|runway|1|Make for the parked plane and walk out onto the runway beside it
 step read|Strip log|1|Read the strip log in the tower hut
-step kill|Warthog|4|Clear the four warthogs off the runway
+step kill|Giant crab|2|Clear the two giant crabs off the runway
 step open|Mechanic's chest|1|Open the mechanic's chest by the hangar
 step collect|story:runwaylit|1|Start the runway generator
 step collect|story:radiocall|1|Call on the radio in the tower hut

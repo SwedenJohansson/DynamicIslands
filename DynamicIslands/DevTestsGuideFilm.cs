@@ -330,10 +330,10 @@ namespace DynamicIslands
 
 		static bool gfNoUi;
 
-		static IEnumerator GfWorld(float max)
+		static IEnumerator GfWorld(float max, bool raftOnly)
 		{
 			float end = Time.realtimeSinceStartup + max; playEntry = null;
-			while (RAPI.GetLocalPlayer() == null || !IslandWorldState.Islands.Any(e => e != null && e.Root != null))
+			while (RAPI.GetLocalPlayer() == null || (raftOnly ? !IslandTest.Testing : !IslandWorldState.Islands.Any(e => e != null && e.Root != null)))
 			{
 				if (Time.realtimeSinceStartup > end) { gfBad++; Log("  GUIDE: no world after " + max + " s"); yield break; }
 				hbProg++; yield return null;
@@ -346,7 +346,8 @@ namespace DynamicIslands
 		static IEnumerator GfFly(string[] t)
 		{
 			if (playEntry == null || playEntry.Root == null) { gfBad++; Log("  GUIDE: '" + t[0] + "' needs the island of a 'me' line"); yield break; }
-			float[] v = t.Skip(1).Select(GfF).ToArray(); float secs = v[v.Length - 1];
+			bool on = t[t.Length - 1] == "on"; // (... secs on = the script goes on while the camera flies)
+			float[] v = t.Skip(1).Take(t.Length - (on ? 2 : 1)).Select(GfF).ToArray(); float secs = v[v.Length - 1];
 			Func<int, Vector3> at = i => { Vector3 p = PlayPoint(v[i], v[i + 2]); p.y = playEntry.Position.y + v[i + 1]; return p; };
 			if (t[0] == "flyround")
 			{
@@ -358,7 +359,7 @@ namespace DynamicIslands
 				Vector3 p0 = at(0), l0 = at(3), p1 = at(6), l1 = at(9);
 				RecPath(s => { float e = Mathf.Clamp01(s / secs); e = e * e * (3f - 2f * e); return new Pose(Vector3.Lerp(p0, p1, e), Vector3.Lerp(l0, l1, e)); });
 			}
-			yield return RecHold(secs);
+			if (!on) yield return RecHold(secs);
 		}
 
 		static IEnumerator GfCam(Vector3 pos, Vector3 look, float secs)
@@ -429,6 +430,7 @@ namespace DynamicIslands
 						case "pause": recPaused = true; break;
 						case "resume": recPaused = false; break;
 						case "sleep": go = GfSleep(GfF(t[1])); break;
+						case "under": go = GfUnder(); break;
 						case "to": go = GfMove(place, secs); break;
 						case "click": go = GfSeq(place != "" ? GfMove(place, secs) : null, GfFrames(4), GfClick(0), GfFrames(4)); break;
 						case "rclick": go = GfSeq(place != "" ? GfMove(place, secs) : null, GfFrames(3), GfClick(1), GfFrames(4)); break;
@@ -458,12 +460,13 @@ namespace DynamicIslands
 						case "mark": marks.Add(seg + " " + t[1] + " " + now().ToString("F2")); Log("GUIDE MARK " + seg + " " + t[1] + " " + now().ToString("F2")); break;
 						case "still": // the picture as it is now, also in a dry run
 							Directory.CreateDirectory(Path.Combine(dir, "stills")); recStill = Path.Combine(dir, "stills", rest + ".jpg"); go = GfFrames(2); break;
-						case "waitworld": go = GfWorld(t.Length > 1 ? GfF(t[1]) : 180f); break; // after Test: until the player stands in the world
+						case "waitworld": go = GfWorld(t.Length > 1 ? GfF(t[1]) : 180f, t.Length > 2 && t[2] == "raft"); break; // after Test: until the player stands in the world (raft: a plan's world, no island there yet)
 						case "screen": gfNoUi = t.Length > 1 && t[1] == "off"; break; // (every text and panel out of the picture)
 						case "fly": go = GfFly(t); break; // in a world, a camera of its own: fly x y z lx ly lz  x y z lx ly lz  secs
 						case "flyround": go = GfFly(t); break; // flyround x y z(looked at) radius height angle0 angle1 secs
 						case "flyend": recPose = null; break;
 						case "me": go = GfMe(t.Skip(1).ToArray(), rest); break;
+						case "raft": go = GfRaft(t.Skip(1).ToArray(), rest); break;
 						case "toasts": // (the mod loader's notices at the bottom right: "toasts off" keeps them out of the picture)
 							foreach (HNotify hn in UnityEngine.Object.FindObjectsOfType<HNotify>()) foreach (Canvas cv in hn.GetComponentsInChildren<Canvas>(true).Concat(hn.GetComponentsInParent<Canvas>(true)).Distinct()) cv.enabled = t.Length < 2 || t[1] != "off";
 							break;
@@ -489,6 +492,21 @@ namespace DynamicIslands
 		static bool recGuideDry;
 
 		static IEnumerator GfSeq(params IEnumerator[] parts) { foreach (IEnumerator p in parts) if (p != null) yield return p; }
+		/// <summary>What the game sees under the pretend mouse, topmost first (a button that does not answer).</summary>
+		static IEnumerator GfUnder()
+		{
+			UnityEngine.EventSystems.EventSystem es = UnityEngine.EventSystems.EventSystem.current;
+			if (es == null) { Log("GUIDE UNDER: no event system"); yield break; }
+			List<UnityEngine.EventSystems.RaycastResult> hits = new List<UnityEngine.EventSystems.RaycastResult>();
+			es.RaycastAll(new UnityEngine.EventSystems.PointerEventData(es) { position = FakeInput.Pos }, hits);
+			Log("GUIDE UNDER " + FakeInput.Pos + ": module " + (es.currentInputModule != null ? es.currentInputModule.GetType().Name : "none") + ", menu " + CanvasHelper.ActiveMenu + ", " + hits.Count + " hit(s)");
+			foreach (UnityEngine.EventSystems.RaycastResult h in hits.Take(6)) Log("GUIDE UNDER   " + h.gameObject.name + " in " + h.gameObject.transform.root.name + " by " + h.module.GetType().Name + " order " + h.sortingOrder + " depth " + h.depth);
+			// (and as players have it: the canvases over the screen again for a moment)
+			bool ui = recUi; recUi = false; RecUiRestore(); yield return GfFrames(3); hits.Clear();
+			es.RaycastAll(new UnityEngine.EventSystems.PointerEventData(es) { position = new Vector2(FakeInput.Pos.x * Screen.width / 1920f, FakeInput.Pos.y * Screen.height / 1080f) }, hits);
+			foreach (UnityEngine.EventSystems.RaycastResult h in hits.Take(3)) Log("GUIDE UNDER   in play: " + h.gameObject.name + " in " + h.gameObject.transform.root.name);
+			recUi = ui; yield return GfFrames(3);
+		}
 		static IEnumerator GfPress(int b) { FakeInput.Down(b); yield return GfFrames(3); }
 		static IEnumerator GfRelease(int b) { FakeInput.Up(b); yield return GfFrames(3); }
 		static IEnumerator GfSleep(float s) { for (float end = Time.realtimeSinceStartup + s; Time.realtimeSinceStartup < end; ) { hbProg++; yield return null; } }

@@ -1,0 +1,13 @@
+# Floe Reach: the new monsters (CIPlay floe_reach_monsters): made by mon38plays.py from swap38.json
+island Floe Reach
+offset 0 0
+weather Calm
+hour 12
+at 23.9 0.1
+wait 4
+picture mon_floe_reach_1 19.7 +2.2 4.3 14.0 +1 10.0 aim=Frosthorn light
+expect animals Frosthorn 1
+at 18.2 5.8
+wait 6
+expect animalsmoved Frosthorn 1
+kill Frosthorn

@@ -29,7 +29,7 @@ zone mazemouth
 expect step 4
 open Barrel in the dead end
 expect step 5
-kill Puffer fish
+kill Hammer shrimp
 expect step 6
 use tidelever
 expect message seventy-five seconds

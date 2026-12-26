@@ -65,6 +65,12 @@ namespace DynamicIslands
 			Network_Player me = RAPI.GetLocalPlayer();
 			// (after the editor's Test button no play has named an island: the one nearest the player)
 			if (me != null && (playEntry == null || playEntry.Root == null)) { playEntry = IslandWorldState.Islands.Where(e => e != null && e.Root != null).OrderBy(e => ScFlat(e.Position, me.transform.position)).FirstOrDefault(); playOffset = Vector2.zero; }
+			if (t[0] == "island") // me island <rule>: the plan's island the places count from (more than one in the world)
+			{
+				for (int k = 0; k < 900 && (GfRuleIsland(t[1]) == null || GfRuleIsland(t[1]).Root == null); k++) { hbProg++; yield return null; }
+				IslandWorldState.Entry of = GfRuleIsland(t[1]); if (of == null || of.Root == null) { gfBad++; Log("  GUIDE: no island of " + t[1]); yield break; }
+				playEntry = of; playOffset = Vector2.zero; yield break;
+			}
 			if (t[0] == "offset") { playOffset = new Vector2(GfF(t[1]), GfF(t[2])); yield break; }
 			if (me == null || playEntry == null || playEntry.Root == null) { gfBad++; Log("  GUIDE: 'me' needs a play's island and a player"); yield break; }
 			if (!gfPlaying) { gfPlaying = true; DynamicIslands.instance.StartCoroutine(GfHead()); }
@@ -102,6 +108,7 @@ namespace DynamicIslands
 					CustomNote note = playEntry.Root.GetComponentsInChildren<CustomNote>(true).FirstOrDefault(c => c.GetComponent<LootCrate>() == null && (c.Title ?? "").IndexOf(what, StringComparison.OrdinalIgnoreCase) >= 0);
 					if (note == null) { gfBad++; Log("  GUIDE: no note " + what); } else NoteReader.Open(note); yield return GfFrames(2); break;
 				}
+				case "use": { IslandObjectRef u = ScObjOf(playEntry, what); if (u == null) { gfBad++; Log("  GUIDE: no " + what + " to use"); } else Behaviours.Fire(playEntry, u.Index, "use", true); yield return GfFrames(2); break; } // (E pressed on it from where they stand)
 				case "close": NoteReader.Close(); yield return GfFrames(2); break;
 				case "open":
 				{
@@ -139,14 +146,17 @@ namespace DynamicIslands
 
 		static IEnumerator GfGo(Network_Player me, string[] t)
 		{
-			bool water = t[0] == "swim"; int step = water ? 3 : 2, i = 1; float n, speed = water ? 2.6f : 3.4f; var pts = new List<Vector3>(); Vector3? look = null; MonsterBody face = null;
-			for (; i + step - 1 < t.Length && float.TryParse(t[i], NumberStyles.Float, CultureInfo.InvariantCulture, out n); i += step) pts.Add(GfAt(t[i], t[i + 1], water ? t[i + 2] : "0") - playEntry.Position);
+			bool water = t[0] == "swim", onRaft = t[0] == "walk"; Transform ship = onRaft ? UnityEngine.Object.FindObjectOfType<Raft>().transform : null;
+			Func<Vector3> from = () => onRaft ? ship.position + gfRaftO : playEntry.Position; // (walk = on the raft: its places, see raft origin)
+			Func<string, string, string, Vector3> rel = (x, z, h) => onRaft ? new Vector3(GfF(x), GfF(h), GfF(z)) : GfAt(x, z, h) - playEntry.Position;
+			int step = water ? 3 : 2, i = 1; float n, speed = water ? 2.6f : 3.4f; var pts = new List<Vector3>(); Vector3? look = null; MonsterBody face = null;
+			for (; i + step - 1 < t.Length && float.TryParse(t[i], NumberStyles.Float, CultureInfo.InvariantCulture, out n); i += step) pts.Add(rel(t[i], t[i + 1], water ? t[i + 2] : "0"));
 			for (; i < t.Length; i++)
-				if (t[i] == "look") { look = GfAt(t[i + 1], t[i + 2], t[i + 3]) - playEntry.Position; i += 3; }
+				if (t[i] == "look") { look = rel(t[i + 1], t[i + 2], t[i + 3]); i += 3; }
 				else if (t[i] == "face") face = GfMonster(t[++i]);
 				else if (t[i] == "speed") speed = GfF(t[++i]);
 			Vector3 dir = Vector3.zero; gfLookTime = 0.4f; float pace = 0f;
-			if (look.HasValue) gfLook = () => playEntry.Position + look.Value;
+			if (look.HasValue) gfLook = () => from() + look.Value;
 			else if (face != null) gfLook = () => face != null ? face.Middle : (Vector3?)null;
 			else gfLook = () => dir.sqrMagnitude > 0.1f ? me.CameraTransform.position + Vector3.ProjectOnPlane(dir, water ? Vector3.zero : Vector3.up).normalized * 6f + Vector3.down * (water ? 0f : 0.55f) : (Vector3?)null;
 			for (int k = 0; k < pts.Count; k++)
@@ -154,14 +164,14 @@ namespace DynamicIslands
 				float near = k == pts.Count - 1 ? 0.25f : 0.9f, total = 0f, stuck = 0f; Vector3 last = me.transform.position;
 				while (true)
 				{
-					Vector3 d = playEntry.Position + pts[k] - (water ? me.transform.position : me.FeetPosition); if (!water) d.y = 0f;
+					Vector3 d = from() + pts[k] - (water ? me.transform.position : me.FeetPosition); if (!water) d.y = 0f;
 					if (d.magnitude < near) break;
 					dir = Vector3.Slerp(dir == Vector3.zero ? d.normalized : dir, d.normalized, Mathf.Clamp01(Time.deltaTime * 7f));
 					pace = Mathf.MoveTowards(pace, k == pts.Count - 1 && d.magnitude < 1.2f ? speed * 0.55f : speed, Time.deltaTime * 9f);
 					if (water && me.PersonController.controllerType != ControllerType.Water) me.PersonController.SwitchControllerType(ControllerType.Water);
 					GfStep(me, dir, Mathf.Min(pace, d.magnitude / Mathf.Max(0.01f, Time.deltaTime))); hbProg++; yield return null;
 					stuck = (me.transform.position - last).magnitude < speed * Time.deltaTime * 0.2f ? stuck + Time.deltaTime : 0f; last = me.transform.position; total += Time.deltaTime;
-					if (stuck > 1.5f || total > 40f) { gfBad++; Vector3 at = me.FeetPosition - playEntry.Position; Collider c = WhatBlocks(me, d.normalized); Log("  GUIDE: stuck at " + (at.x + playOffset.x).ToString("F1") + " " + (at.z + playOffset.y).ToString("F1") + " on the way to point " + (k + 1) + (c != null ? " behind " + BlockerName(c) : "")); yield break; }
+					if (stuck > 1.5f || total > 40f) { gfBad++; Vector3 at = me.FeetPosition - from(); Collider c = WhatBlocks(me, d.normalized); Log("  GUIDE: stuck at " + (at.x + playOffset.x).ToString("F1") + " " + (at.z + playOffset.y).ToString("F1") + " on the way to point " + (k + 1) + (c != null ? " behind " + BlockerName(c) : "")); yield break; }
 				}
 			}
 			if (!look.HasValue && face == null) gfLook = null;

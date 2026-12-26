@@ -19,7 +19,7 @@ namespace DynamicIslands.Editor
 	///     the start raft, the sail in front of it (level 2 up), the item nets in the water round the edges.
 	///   - Level 1: 7 x 10, a simple grill, a purifier, the research table, a bed and a small storage of first supplies.
 	///     Level 2: 7 x 14, also 2 smelters, 2 medium storages (island resources, batteries, flippers), a sail and 10 nets.
-	///     Level 3: 9 x 14, also the Receiver with its 3 antennas and a battery, 2 more storages. Levels 4-10 add
+	///     Level 3: 9 x 14, also a second floor with the Receiver, its 3 antennas and a battery, 2 more storages. Levels 4-10 add
 	///     stations, large storages and nets, and supplies up to Tangaroa (Stations, Adds): no titanium, nothing from
 	///     Varuna on; engines, steering, anchor, water tank and the like come as items in the storages, to place.
 	///   - Every level: 15 planks per level on top. The supplies go in only as far as the storages have room (nothing is
@@ -77,7 +77,7 @@ namespace DynamicIslands.Editor
 				"",
 				"A simple grill, a purifier, the research table, a bed and a small storage of planks, plastic, rope, stones, fish and potatoes.",
 				"Also 2 smelters, a sail, 2 medium storages of island resources with 2 batteries and 2 flippers.",
-				"Also the Receiver with its 3 antennas and a battery, 2 more storages of resources.",
+				"Also a second floor with the Receiver, its 3 antennas and a battery, 2 more storages of resources.",
 				"Also an advanced purifier and the first tools: axe, scrap hook, metal rod, spear, bow, shovel; oxygen bottles, ingots, nails.",
 				"Also an advanced grill, a 3rd smelter, large storages; an engine, steering wheel and anchor to place; head light, leather armour.",
 				"Also a 4th smelter; Balboa's machete, biofuel extractor and fuel tank, a 2nd engine, a backpack, crop plots and seeds.",
@@ -147,13 +147,12 @@ namespace DynamicIslands.Editor
 			public Piece(string item, float x, float z, float turn = 0f) { Item = item; X = x; Z = z; Turn = turn; }
 		}
 
-		/// <summary>A level's raft: its size, what goes where, the free station cells (antennas first go there) and the rows
+		/// <summary>A level's raft: its size, what goes where, and the rows
 		/// of the free deck (the start raft's two in its middle).</summary>
 		class Layout
 		{
 			public int W, L, Rows, DeckFrom;
 			public List<Piece> Pieces = new List<Piece>();
-			public List<Vector2Int> Spare = new List<Vector2Int>();
 		}
 
 		const string Food1 = "Placeable_CookingStand_Food_One", Food2 = "Placeable_CookingStand_Food_Two", Purifier1 = "Placeable_CookingStand_Purifier_One",
@@ -213,11 +212,6 @@ namespace DynamicIslands.Editor
 					lay.Pieces.Add(new Piece(item, x, 1 + 2 * row, TurnOf(item)));
 				}
 			lay.Rows = free.Count;
-			for (int r = 0; r < free.Count; r++)
-			{
-				for (int i = 0; i < free[r][0]; i++) lay.Spare.Add(new Vector2Int(1 + i, 1 + 2 * r));
-				for (int i = 0; i < free[r][1]; i++) lay.Spare.Add(new Vector2Int(w - 2 - i, 1 + 2 * r));
-			}
 			lay.DeckFrom = 2 * lay.Rows + 1;
 			bool sail = level >= 2;
 			lay.L = lay.DeckFrom + Deck + (sail ? 2 : 0) + 1;
@@ -303,13 +297,14 @@ namespace DynamicIslands.Editor
 			var placed = new List<Block>();
 			foreach (Piece pc in lay.Pieces)
 			{
+				if (pc.Item == Receiver) continue; // (upstairs: SetUpReceiver; its place down here stays free)
 				// (on the floor: Raft puts a placeable's pivot where the player points on the foundation's top; a net hangs
 				// in the water beside the raft, its pivot level with the top too)
 				Block b = Place(player, ItemManager.GetItemByName(pc.Item), o + new Vector3((x0 + pc.X) * Cell, top, (z0 + pc.Z) * Cell), pc.Turn);
 				if (b != null) placed.Add(b); else { failed++; Log("not placed: " + pc.Item + " at " + pc.X + "," + pc.Z); }
 			}
 			string stocked = Stock(placed);
-			string receiver = Level >= 3 ? SetUpReceiver(player, placed, o, top, x0, z0, lay, taken) : "";
+			string receiver = Level >= 3 ? SetUpReceiver(player, placed, o, top, x0, z0, lay) : "";
 			Done = true;
 			LastBuild = "level " + Level + ": " + made + " foundations, " + placed.Count + " placed" + (failed > 0 ? ", " + failed + " failed" : "") + "; " + stocked + receiver;
 			Log(LastBuild);
@@ -501,60 +496,47 @@ namespace DynamicIslands.Editor
 
 		#region The receiver
 
-		/// <summary>Level 3 up: the Receiver's 3 antennas on the raft as far apart as Raft asks, a battery in it. The antennas
-		/// go on free station cells first, then the free deck's outer cells, last the bare edge (as far as Raft's distances
-		/// allow on each).</summary>
-		static string SetUpReceiver(Network_Player player, List<Block> placed, Vector3 o, float top, int x0, int z0, Layout lay, HashSet<Vector2Int> taken)
+		/// <summary>How high Raft's walls and pillars are: the second floor's boards lie this far over the raft's.</summary>
+		const float Storey = 2.42f;
+
+		/// <summary>Level 3 up: the Receiver upstairs. Raft's Receiver works only more than 2.22 m over the raft (it stood on the
+		/// deck till 12-26 and showed nothing but its height warning), its antennas about as high, 3-15 m from it and 5 m apart.
+		/// So: a second floor on pillars over the last station rows (the edge columns left bare, as below), rope fences round it,
+		/// stairs up to it from the free deck in the aisle's place, the Receiver in its front corner looking in, an antenna in
+		/// each back corner and one in the middle, a battery in the Receiver.</summary>
+		static string SetUpReceiver(Network_Player player, List<Block> placed, Vector3 o, float top, int x0, int z0, Layout lay)
 		{
-			Block rb = placed.FirstOrDefault(b => b.buildableItem != null && b.buildableItem.UniqueName == Receiver);
+			int w = lay.W, a = (w - 1) / 2, front = lay.DeckFrom - 3, back = front - 3, failed = 0;
+			float up = top + Storey;
+			Func<string, float, float, float, float, Block> put = (item, x, y, z, turn) =>
+			{
+				Block b = Place(player, ItemManager.GetItemByName(item), o + new Vector3((x0 + x) * Cell, y, (z0 + z) * Cell), turn);
+				if (b != null) placed.Add(b); else { failed++; Log("not placed: " + item + " at " + x + "," + z); }
+				return b;
+			};
+			for (float dx = 0.5f; dx <= a - 0.5f; dx += 2f)
+				for (float z = back - 0.5f; z <= front + 0.5f; z += 2f) { put("Block_Pillar_Wood", dx, top, z, 0f); put("Block_Pillar_Wood", w - 1 - dx, top, z, 0f); }
+			for (int x = 1; x <= w - 2; x++)
+				for (int z = back; z <= front; z++) put("Block_Floor_Wood", x, up, z, 0f);
+			// (the stairs: two cells long, from the cell given up the way they face)
+			put("Block_Stair", a, top, front + 2, 180f);
+			for (int x = 1; x <= w - 2; x++)
+			{
+				put("Block_Wall_Fence_Rope", x, up, back - 0.5f, 0f);
+				if (x != a) put("Block_Wall_Fence_Rope", x, up, front + 0.5f, 0f);
+			}
+			for (int z = back; z <= front; z++) { put("Block_Wall_Fence_Rope", 0.5f, up, z, 90f); put("Block_Wall_Fence_Rope", w - 1.5f, up, z, 90f); }
+
+			Block rb = put(Receiver, 1.5f, up, front, 180f);
 			Reciever rec = rb != null ? rb.GetComponentInChildren<Reciever>(true) : null;
 			if (rec == null) return "; no receiver";
-			Vector3 at = rb.transform.localPosition;
-			float min = 0f, max = 1000f, apart = 0f;
-			try
-			{
-				object d = Traverse.Create(rec).Field("requiredAntennaDistance").GetValue();
-				if (d != null) { min = Traverse.Create(d).Field("minValue").GetValue<float>(); max = Traverse.Create(d).Field("maxValue").GetValue<float>(); }
-				apart = Traverse.Create(rec).Field("minDistanceBetweenAntennas").GetValue<float>();
-			}
-			catch (Exception e) { Log("receiver distances: " + e.Message); }
-			int w = lay.W, l = lay.L;
-			Func<Vector2Int, Vector3> pos = c => o + new Vector3((x0 + c.x) * Cell, top, (z0 + c.y) * Cell);
-			var tiers = new List<List<Vector2Int>> { lay.Spare.ToList(), new List<Vector2Int>(), new List<Vector2Int>() };
-			for (int j = lay.DeckFrom; j < lay.DeckFrom + Deck; j++) { tiers[1].Add(new Vector2Int(1, j)); tiers[1].Add(new Vector2Int(w - 2, j)); }
-			for (int i = 0; i < w; i++)
-				for (int j = 0; j < l; j++)
-					if (i == 0 || i == w - 1 || j == 0 || j == l - 1) tiers[2].Add(new Vector2Int(i, j));
-			var chosen = new List<Vector3>();
-			var cells = new List<Vector3>();
-			foreach (List<Vector2Int> tier in tiers)
-			{
-				// (the cells of this tier and the ones before, the farthest from each other first, within Raft's distance)
-				foreach (Vector2Int c in tier)
-				{
-					if (taken.Contains(new Vector2Int(x0 + c.x, z0 + c.y))) continue;
-					Vector3 p = pos(c);
-					float d = Vector3.Distance(new Vector3(p.x, 0f, p.z), new Vector3(at.x, 0f, at.z));
-					if (d > min + 0.5f && d < max - 0.5f && placed.All(b => (b.transform.localPosition - p).sqrMagnitude > 1f)) cells.Add(p);
-				}
-				chosen.Clear();
-				var left = cells.ToList();
-				while (chosen.Count < 3 && left.Count > 0)
-				{
-					Vector3 best = left.OrderByDescending(c => chosen.Count == 0 ? (c - at).sqrMagnitude : chosen.Min(x => (x - c).sqrMagnitude)).First();
-					left.Remove(best);
-					if (chosen.All(x => Vector3.Distance(x, best) > apart + 0.5f)) chosen.Add(best);
-				}
-				if (chosen.Count >= 3) break;
-			}
-			Log("receiver: antennas " + min.ToString("F1") + "-" + max.ToString("F1") + " m from it, " + apart.ToString("F1") + " m apart; " + cells.Count + " cells fit");
-			Item_Base antenna = ItemManager.GetItemByName("Placeable_Reciever_Antenna");
 			int antennas = 0;
-			foreach (Vector3 c in chosen) { Block a = Place(player, antenna, c, 0f); if (a != null) { placed.Add(a); antennas++; } }
+			foreach (Vector2Int c in new[] { new Vector2Int(1, back), new Vector2Int(w - 2, back), new Vector2Int(a, front - 1) })
+				if (put("Placeable_Reciever_Antenna", c.x, up, c.y, 0f) != null) antennas++;
 			Item_Base battery = ItemManager.GetItemByName("Battery");
 			Battery slot = rb.GetComponentInChildren<Battery>(true);
 			bool charged = slot != null && battery != null && slot.Insert(null, battery.MaxUses, battery.UniqueIndex); // (no player: it would take it from a hand)
-			return "; the receiver with " + antennas + " antennas" + (charged ? " and a battery" : ", no battery");
+			return "; upstairs the receiver with " + antennas + " antennas" + (charged ? " and a battery" : ", no battery") + (rec.HasCorrectAltitude ? "" : ", TOO LOW") + (failed > 0 ? ", " + failed + " failed" : "");
 		}
 
 		#endregion
