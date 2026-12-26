@@ -327,6 +327,8 @@ namespace DynamicIslands.Editor
 			foreach (MonsterLeg l in legs) { l.At = Put(ToWorld(l.Sole)); l.Up = false; l.Air = 0f; l.Weight = 1f; }
 			Begin();
 		}
+		/// <summary>A long body that lies along the ground all its length when it is dead: needs to know the ground, in the water too.</summary>
+		public virtual bool LiesAlong => false;
 		protected virtual void Begin() { }
 		/// <summary>The pose without the attack: breathing, walking, looking.</summary>
 		protected abstract void Pose(float dt);

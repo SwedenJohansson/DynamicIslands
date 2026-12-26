@@ -44,6 +44,7 @@
     <Compile Include="MonsterMovesMore.cs" />
     <Compile Include="MonsterMovesBeasts.cs" />
     <Compile Include="MonsterMovesSea.cs" />
+    <Compile Include="MonsterMovesSerpent.cs" />
     <Compile Include="MonsterKinds.cs" />
     <Compile Include="MonsterLooks.cs" />
     <Compile Include="MonsterPictures.cs" />

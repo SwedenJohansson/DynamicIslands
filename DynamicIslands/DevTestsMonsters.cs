@@ -210,6 +210,7 @@ namespace DynamicIslands
 					monsterLow = true; bool low = false, deep = false; yield return MonsterTrial(me, b, a, false, false, (x, d) => { low = x; deep = d < 0f; }); monsterLow = false;
 					if (deep) Log("  (the sea floor is out of its reach here)"); else MonsterCheck(low, n + " attack " + a.Act + ": " + (low ? "hits" : "MISSED") + " a player who swims a metre over the sea floor");
 				}
+				if (a.Reach == MonsterReach.Coil) yield return MonsterCoil(me, b, a, pics);
 				if (quick || a.Reach == MonsterReach.Cloud) continue;
 				for (int all = 0; all < 4 && (all == 0 || monsterHeld); all++) yield return MonsterTrial(me, b, a, true, false, (x, d) => hit = x);
 				MonsterCheck(hit == false, n + " attack " + a.Act + (hit == true ? ": hits a player who steps aside in time" : ": can be stepped aside from"));
@@ -305,7 +306,7 @@ namespace DynamicIslands
 			MonsterBrain brain = b.Brain; brain.OnlyAct = 99; float s = b.Scale;
 			for (float w = 0f; w < 8f && brain.Now == MonsterBrain.Doing.Attacks; w += Time.deltaTime) yield return null;
 			for (float w = 0f; w < 3f && b.Frozen; w += Time.deltaTime) yield return null;
-			float far = Mathf.Lerp(a.From, a.To, a.Reach == MonsterReach.Dash || a.Reach == MonsterReach.Landing || a.Reach == MonsterReach.Throw || a.Reach == MonsterReach.Line ? 0.55f : 0.6f) * s; if (a.Reach == MonsterReach.Cloud) far = a.Ahead * s;
+			float far = Mathf.Lerp(a.From, a.To, a.Reach == MonsterReach.Dash || a.Reach == MonsterReach.Landing || a.Reach == MonsterReach.Throw || a.Reach == MonsterReach.Line || a.Reach == MonsterReach.Coil ? 0.55f : 0.6f) * s; if (a.Reach == MonsterReach.Cloud) far = a.Ahead * s;
 			if (monsterFilm != null && far < 5f) far = Mathf.Lerp(a.From, a.To, 0.85f) * s; // (filmed: not in between its claws)
 			Vector3 feet = MonsterOpen(b, far);
 			// (a swimmer: the player's chest as high as its middle, but the feet not in the sand)
@@ -322,7 +323,7 @@ namespace DynamicIslands
 			LookAt(me, b.Kind.Shy ? me.transform.position * 2f - b.transform.position : b.Middle); yield return new WaitForSeconds(0.15f);
 			for (float w = 0f; w < 7f && UnityEngine.Object.FindObjectsOfType<MonsterThing>().Length > 0; w += Time.deltaTime) { KeepAlive(me); yield return null; } // (an earlier cloud or boulder gone first)
 			for (float w = 0f; w < 3f && !b.Kind.Shy && Vector3.Angle(b.Holder.forward, Vector3.ProjectOnPlane(me.FeetPosition - b.transform.position, Vector3.up)) > 35f; w += Time.deltaTime) { KeepAlive(me); yield return null; } // (it only strikes at what is before it)
-			float d0 = (me.FeetPosition - b.transform.position).magnitude; Vector3 its = b.transform.position; int landed = b.Landed; MonsterAct how = b.Moves.Acts[a.Act]; float hit = how.Hits[0], aim = a.Reach == MonsterReach.Landing ? a.GoFrom : a.Reach == MonsterReach.Dash ? a.GoFrom - a.Locks : hit - a.Locks, end = how.Length + (a.Reach == MonsterReach.Throw ? 1.5f : a.Reach == MonsterReach.Cloud ? 2f : 0.9f), t0 = Time.time; bool shot1 = false, shot2 = false; float damage = 0f;
+			float d0 = (me.FeetPosition - b.transform.position).magnitude; Vector3 its = b.transform.position; int landed = b.Landed; MonsterAct how = b.Moves.Acts[a.Act]; float hit = how.Hits[0], aim = a.Reach == MonsterReach.Landing ? a.GoFrom : a.Reach == MonsterReach.Dash || a.Reach == MonsterReach.Coil ? a.GoFrom - a.Locks : hit - a.Locks, end = how.Length + (a.Reach == MonsterReach.Throw ? 1.5f : a.Reach == MonsterReach.Cloud ? 2f : 0.9f), t0 = Time.time; bool shot1 = false, shot2 = false; float damage = 0f;
 			if (monsterTurned != 0f) brain.Point(Quaternion.AngleAxis(monsterTurned, Vector3.up) * Vector3.ProjectOnPlane(me.FeetPosition - its, Vector3.up));
 			if (monsterFilm != null) yield return monsterFilm(b);
 			if (!brain.Force(a.Act)) { done(false, 0f); yield break; }

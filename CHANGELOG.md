@@ -10,9 +10,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
-- **19 new monsters** (players and island makers): the mod's first own ones, with their own models and movements. On land the giant crab, lion,
+- **20 new monsters** (players and island makers): the mod's first own ones, with their own models and movements. On land the giant crab, lion,
   frosthorn, snapvine, stone giant, cave crawler, dusk moth, warhorse, straw man, giant toad, crocodile, giant scorpion and silverback; in the
-  water the lantern eel, hammer shrimp, storm jelly, giant octopus, swordfish and great sea turtle. Each has its own attacks, which can be seen
+  water the lantern eel, hammer shrimp, storm jelly, giant octopus, swordfish, great sea turtle and sea serpent. Each has its own attacks, which can be seen
   coming and avoided, and loot that fits it and is different every time; several work as bosses. In the editor under **Animals: hostile** and
   **Sea creatures** (marked NEW), with all the settings of Raft's animals ([guide 5.1](docs/GUIDE.md#51-creatures)).
 - **19 new extra upgrades** (players): for the hand a deep metal detector (beeps twice as often), a long shovel, a long

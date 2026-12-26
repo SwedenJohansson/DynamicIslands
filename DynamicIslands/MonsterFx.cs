@@ -63,6 +63,12 @@ namespace DynamicIslands.Editor
 				case MonsterReach.Ring: { Vector3 c = b.OnGround(at + fwd * 0.9f * s); MonsterRing.Start(b, a, c); Dust(c, 1.5f * s, 26, Stone); Shake(c, 0.5f * s); return; }
 				case MonsterReach.Cloud: MonsterCloud.Start(b, a, b.Kind.Water ? b.Middle + fwd * a.Ahead * s : at + fwd * a.Ahead * s + Vector3.up * 0.9f * s); return;
 				case MonsterReach.Dash: case MonsterReach.None: return;
+				case MonsterReach.Coil:
+					// (the first is the catch, the others squeeze whoever it caught)
+					Bubbles(b.Middle, a.Radius * s, n == 0 ? 30 : 14);
+					if (n == 0 && Reaches(b, a, at, fwd)) { b.Holding = true; b.HeldAt = Time.time; b.PassThrough(Me.PersonController.controller); Strike(b, a, at); if (Time.time > nextTold) { nextTold = Time.time + 45f; IslandInfo.ShowMessage("The " + b.Kind.Label.ToLowerInvariant() + " has you in its coils: hit it and it lets go!"); } }
+					else if (n > 0 && b.Holding && !b.HurtSince(b.HeldAt)) Strike(b, a, at);
+					return;
 				case MonsterReach.Line: if (name == "Frosthorn") { MonsterSpikes.Start(b, a, at + fwd * 1.3f * s, fwd); Shake(at, 0.35f * s); return; } break;
 				case MonsterReach.Landing: Dust(b.OnGround(at), a.Radius * s, 22, name == "Warhorse" ? Pale : Sand); Shake(at, 0.4f * s); break;
 				case MonsterReach.Spot: if (name == "GiantCrab") { Vector3 c = b.OnGround(at + fwd * a.Ahead * s); Dust(c, a.Radius * s, 24, Sand); Shake(c, 0.45f * s); } else if (b.Kind.Water) Bubbles(b.Middle + fwd * a.Ahead * s, a.Radius * s, name == "MantisShrimp" ? 40 : 12); break;
@@ -89,10 +95,22 @@ namespace DynamicIslands.Editor
 			return false;
 		}
 
-		/// <summary>Every frame of an attack: a dash hits whoever is in its way, once.</summary>
+		static float nextTold;
+		/// <summary>In its coils: this machine's player is kept in the middle of them until it is hit, or lets go by itself.</summary>
+		static void Hold(MonsterBody b, MonsterAttack a, float t)
+		{
+			if (!b.Holding) return;
+			Network_Player me = Me; Vector3 d = Vector3.zero; if (me != null) d = b.Middle - (me.FeetPosition + Vector3.up * 0.9f);
+			if (!CanBeHit(me, true) || b.HurtSince(b.HeldAt) || t > a.Holds || d.magnitude > 4f * b.Scale) { b.Holding = false; return; }
+			CharacterController cc = me.PersonController.controller; if (cc == null || !cc.enabled) return;
+			cc.Move(Vector3.ClampMagnitude(d, 7f * Time.deltaTime));
+		}
+
+		/// <summary>Every frame of an attack: a dash hits whoever is in its way, once; a coil holds.</summary>
 		public static void During(MonsterBody b, int act, float t)
 		{
 			MonsterAttack a = act >= 0 && act < b.Kind.Attacks.Length ? b.Kind.Attacks[act] : null;
+			if (a != null && a.Reach == MonsterReach.Coil) { Hold(b, a, t); return; }
 			if (a == null || a.Reach != MonsterReach.Dash) return;
 			if (t < a.GoFrom) { b.DashAt = b.Middle + b.Holder.forward * a.Ahead * b.Scale; return; }
 			bool last = t > a.GoTo + 0.06f; if (last && b.DashAt == null) return;
