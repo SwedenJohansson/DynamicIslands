@@ -50,6 +50,7 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   (horror)**). A player who walks in sees a mask, a dark spirit, a demon or a ghost over most of the screen for one
   second and hears it scream, once. Players with an older version of the mod see and hear nothing there. Don't like
   them? Each player can switch them off for themselves: New Game > World settings > **Defaults...** > **Scare pictures**.
+- **Fixed: The Iron Graveyard's crane note and the Wreckers' chest can be reached** - the ladder now goes all the way up to the crane's deck, and the ring of stakes has a way in. (players)
 - **Fixed: caves you could not walk into** (players): before a cave whose floor lies level with the ground outside, the ground
   was dug down so far that the edge of the cave's floor was too steep to climb (the bunker on Geiger Isle).
 - **Fixed: animals walking in the air** (players): over a snowdrift, an ice shore or a low, wide rock they walked on the box

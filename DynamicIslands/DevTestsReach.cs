@@ -563,6 +563,9 @@ namespace DynamicIslands
 		{
 			bool down = false;
 			var says = new List<string>();
+			// (the player out of the way first: standing by the ladder's top, their own body was what stood on its floor - Iron Graveyard's crane, 12-26)
+			PlayerMove.To(pl, lb.center + Vector3.up * (lb.size.y + 60f));
+			Physics.SyncTransforms();
 			foreach (int side in new[] { -1, 1 })
 			{
 				// (the climber's side s; the floor to start from is behind the ladder, or on its front beside the shaft)
