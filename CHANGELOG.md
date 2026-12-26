@@ -15,6 +15,11 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   water the lantern eel, hammer shrimp, storm jelly, giant octopus, swordfish, great sea turtle and sea serpent. Each has its own attacks, which can be seen
   coming and avoided, and loot that fits it and is different every time; several work as bosses. In the editor under **Animals: hostile** and
   **Sea creatures** (marked NEW), with all the settings of Raft's animals ([guide 5.1](docs/GUIDE.md#51-creatures)).
+- **Monster gear** (players): the new monsters leave materials that nothing else gives, and a blueprint on the first one you beat. Study
+  it at Raft's own research table and make shell armour (the whole set hurts whatever hits you), runner's boots (10 % faster), spring
+  boots (10 % higher), an eel lamp that needs no battery, batteries from storm gel, a long bill sword or a serpent suit (swims 10 %
+  faster, breath 10 % longer). Everything wears out with use, as in Raft. Also six new meats to cook, and the heads of five monsters
+  to wear. In a world without some of these monsters, a rare barrel brings their things ([guide 5.1](docs/GUIDE.md#51-creatures)).
 - **Blueprints can't be missed any more** (players and island makers): when the raft has sailed on from an island and a
   blueprint of it was never found, a **blue barrel** with a rolled drawing on it drifts by with it some minutes later. If it
   gets past you another comes, until somebody has the blueprint. For every island, in all storylines and in your own
