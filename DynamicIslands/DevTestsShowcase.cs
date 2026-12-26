@@ -157,8 +157,13 @@ namespace DynamicIslands
 
 		/// <summary>One frame into recTex and onto disk (encoded here, written on a pool thread). With sub-frames: false
 		/// until the last of the video frame's sub-frames, which writes their average.</summary>
+		/// <summary>One frame more to this file (CIGuideFilm's "still").</summary>
+		static string recStill;
+
 		static bool RecCapture(bool screen)
 		{
+			string still = recStill; recStill = null;
+			if (recGuideDry && still == null) return true; // (CIGuideFilm ... dry: the clock and the canvases as when filming, no pictures)
 			RenderTexture active = RenderTexture.active;
 			if (screen)
 			{
@@ -185,6 +190,7 @@ namespace DynamicIslands
 			}
 			recTex.Apply();
 			byte[] jpg = recTex.EncodeToJPG(recHq ? 97 : 93);
+			if (still != null) { File.WriteAllBytes(still, jpg); if (recGuideDry) return true; }
 			string file = Path.Combine(recDir, "f" + recFrame.ToString("D5") + ".jpg");
 			Interlocked.Increment(ref recPending);
 			ThreadPool.QueueUserWorkItem(_ => { try { File.WriteAllBytes(file, jpg); } catch { } finally { Interlocked.Decrement(ref recPending); } });
@@ -292,7 +298,7 @@ namespace DynamicIslands
 				if (pose.HasValue) { cam.transform.localPosition = lp; cam.transform.localRotation = lr; }
 				if (drops != null) foreach (Behaviour b in drops) b.enabled = true;
 			}
-			if (recUi && recUiCam != null) recUiCam.Render();
+			if (recUi && recUiCam != null && !gfNoUi) recUiCam.Render();
 		}
 
 		/// <summary>Every overlay canvas onto a camera that draws only them into the frame (an overlay canvas never reaches a

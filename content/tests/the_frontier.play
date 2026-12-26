@@ -12,7 +12,7 @@ wait 5
 # (the island's friendly animals as it arrives: hens in the lower town and by the grower's house, turtles in the harbour,
 # dolphins off the north shore - checked here, not at the end: in a long story sea creatures don't always last)
 expect animals Chicken 5
-expect animals Turtle 2
+expect animals Turtle 3
 expect animals Dolphin 2
 
 # Chapter 1 - arrival: along the quay to the shelf, the welcome board, the harbour office, the square

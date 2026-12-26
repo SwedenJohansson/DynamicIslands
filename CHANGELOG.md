@@ -144,6 +144,10 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Fixed: Two ladders nobody could climb** (players): the lifeguard tower's in Paradise Archipelago had a sunshade hanging
   over it, so the box on top was out of reach, and the one out of the dock's pool in Crater Lair faced the rock.
 - **The guide says which side a ladder is climbed from** (builders): see "Leave a way out of every cave".
+- **Fixed: words broken in the middle in the editor.** The hints of narrow fields ("default", "seed") and the hazard
+- **Fixed: a sea monster placed on the sea bed in the editor lay buried in it up to its head; now it rests on it** (builders)
+- **Fixed: a field in the editor's settings panel lost its cursor when you clicked it right after typing in another one** (builders)
+  buttons of a trigger zone (now on two rows) no longer fall apart into letters. (builders)
 - **Fixed: Things under the bear cave's floor** (players, builders): Raft's bear cave has its own uneven earth floor over
   the ground, and notes, lamps and chests put down a little too low lay beneath it - 15 notes on the library islands could
   not be seen or read, and most cave lamps were half sunk. They are lifted onto the floor when an island loads.

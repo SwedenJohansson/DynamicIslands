@@ -156,6 +156,9 @@ namespace DynamicIslands.Editor
 			// (a vehicle rests on its wheels or hull exactly: Utopia's crane has its pivot 2.5 m up and sank that far, Varuna's
 			// excavator its pivot under its tracks and hung 0.8 m in the air - CIVehicles, 2026-10-23)
 			if (Vehicles.Contains(go.name)) return below;
+			// (a monster that swims has its pivot in its body: set down by it a giant octopus lay in the sea bed up to its head - 12-26)
+			Editor.MonsterStatue swimmer = go.GetComponent<Editor.MonsterStatue>();
+			if (swimmer != null && swimmer.Shown) { Editor.MonsterKind k = Editor.MonsterKinds.Of(swimmer.Monster); if (k != null && k.Water) return Mathf.Max(0f, below); }
 			return below > Mathf.Max(1f, (top - bottom) / 3f) ? below - LooseBottom(go) : 0f;
 		}
 

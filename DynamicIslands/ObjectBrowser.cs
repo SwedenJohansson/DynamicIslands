@@ -67,6 +67,8 @@ namespace DynamicIslands.Editor
 			scatterSeed = UIKit.Field(sc, "seed", "", 26f, "Same seed, same spots (a recipe's scatter seed=). Empty: new spots each time; the one used is shown after");
 			scatterSeed.name = "Field_ScatterSeed";
 			scatterSeed.contentType = InputField.ContentType.IntegerNumber;
+			// (the narrowest field of the row: less room at its sides, or its word breaks into letters)
+			UIKit.Stretch(scatterSeed.placeholder.rectTransform, 3f, 3f, 0f, 0f); UIKit.Stretch(scatterSeed.textComponent.rectTransform, 3f, 3f, 0f, 0f);
 			PlaceableCatalog.Changed += MarkDirty;
 		}
 

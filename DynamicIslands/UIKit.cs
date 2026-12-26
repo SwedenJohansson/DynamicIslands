@@ -730,6 +730,8 @@ namespace DynamicIslands.Editor
 			f.targetGraphic = img;
 			Text ph = Label(r, placeholder, FontSize, TextMuted, TextAnchor.MiddleLeft, FontStyle.Italic, "Placeholder");
 			Stretch(ph.rectTransform, 10, 10, 0, 0);
+			// (a narrow field - "default", "seed": the text a little smaller instead of broken in the middle of the word)
+			ph.resizeTextForBestFit = true; ph.resizeTextMinSize = 9; ph.resizeTextMaxSize = ph.fontSize;
 			Text t = Label(r, "", FontSize, TextColor, TextAnchor.MiddleLeft, FontStyle.Normal, "Text");
 			Stretch(t.rectTransform, 10, 10, 0, 0);
 			t.supportRichText = false;
@@ -749,6 +751,7 @@ namespace DynamicIslands.Editor
 			f.lineType = InputField.LineType.MultiLineNewline;
 			foreach (Text t in new[] { f.textComponent, (Text)f.placeholder })
 			{
+				t.resizeTextForBestFit = false;
 				t.alignment = TextAnchor.UpperLeft;
 				t.horizontalOverflow = HorizontalWrapMode.Wrap;
 				t.verticalOverflow = VerticalWrapMode.Truncate;

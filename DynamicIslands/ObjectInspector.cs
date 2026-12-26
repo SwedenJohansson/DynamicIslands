@@ -66,13 +66,54 @@ namespace DynamicIslands.Editor
 			}
 			// (a shown object that was destroyed, e.g. by loading an island, compares equal to null: check it too)
 			bool gone = !ReferenceEquals(shown, null) && shown == null;
-			if (sel != shown || dirty || gone) Rebuild(sel);
+			// (what was typed in one field is taken when another is clicked, and that redraws the panel: not while the button is still down -
+			// the click on a button or slider would be lost - and the field that was clicked keeps its cursor)
+			if (sel != shown || gone) Rebuild(sel);
+			else if (dirty && !Input.GetMouseButton(0)) { FocusKept keep = KeepFocus(); Rebuild(sel); GiveFocus(keep); }
+			else if (again != null) PlaceCaret();
 
 			bool nowTyping = (titleField != null && titleField.isFocused) || amountFields.Any(f => f != null && f.isFocused) || placeFields.Any(f => f != null && f.isFocused);
 			if (!nowTyping) ShowPlace();
 			if (nowTyping) EditorInput.IsTyping = true;
 			else if (typing && !NoteEditorWindow.IsOpen && !ItemPickerWindow.IsOpen) EditorInput.IsTyping = false;
 			typing = nowTyping;
+		}
+
+		class FocusKept { public string Hint, Text; public int Nth, Caret, Anchor; }
+		static InputField again;
+		static FocusKept againAs;
+
+		static string HintOf(InputField f) { var ph = f.placeholder as Text; return ph != null ? ph.text : ""; }
+
+		/// <summary>The panel's field being written in (which one, its text, where the cursor is), taken before a redraw; null: none.</summary>
+		static FocusKept KeepFocus()
+		{
+			again = null; againAs = null;
+			GameObject go = UnityEngine.EventSystems.EventSystem.current != null ? UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject : null;
+			InputField f = go != null ? go.GetComponent<InputField>() : null;
+			if (f == null || !f.isFocused || !f.transform.IsChildOf(root)) return null;
+			string hint = HintOf(f);
+			var keep = new FocusKept { Hint = hint, Text = f.text, Caret = f.selectionFocusPosition, Anchor = f.selectionAnchorPosition, Nth = root.GetComponentsInChildren<InputField>().Where(x => HintOf(x) == hint).ToList().IndexOf(f) };
+			f.onEndEdit.RemoveAllListeners(); // (its text goes on in the new field: taking it here as well would redraw the panel for ever)
+			return keep;
+		}
+
+		static void GiveFocus(FocusKept keep)
+		{
+			if (keep == null || keep.Nth < 0) return;
+			InputField f = root.GetComponentsInChildren<InputField>().Where(x => HintOf(x) == keep.Hint).Skip(keep.Nth).FirstOrDefault();
+			if (f == null || !f.interactable) return;
+			if (f.text != keep.Text) f.text = keep.Text;
+			f.ActivateInputField(); again = f; againAs = keep;
+		}
+
+		/// <summary>A field given the focus selects all its text a frame later: the cursor back to where it was clicked.</summary>
+		static void PlaceCaret()
+		{
+			if (again == null) return;
+			if (!again.isFocused) return;
+			again.selectionAnchorPosition = Mathf.Min(againAs.Anchor, again.text.Length); again.selectionFocusPosition = Mathf.Min(againAs.Caret, again.text.Length);
+			again = null; againAs = null;
 		}
 
 		static void Rebuild(EditorGameObject target)
@@ -938,9 +979,10 @@ namespace DynamicIslands.Editor
 		static void Set(EditorGameObject target, string key, string value, string defaultValue = null, bool rebuild = true, string mergeKey = null)
 		{
 			if (target == null) return;
+			bool was = dirty;
 			PropsCommand.Change(target, ObjectProps.With(target.Props, key, value, defaultValue), rebuild ? null : (mergeKey ?? key));
 			// The command refreshes the inspector; while dragging, keep the controls as they are
-			if (!rebuild) dirty = false;
+			if (!rebuild) dirty = was;
 		}
 	}
 }

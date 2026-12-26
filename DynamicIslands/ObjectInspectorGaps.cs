@@ -15,10 +15,12 @@ namespace DynamicIslands.Editor
 			Dictionary<string, string> p = target.Props;
 			string kind = Hazards.KindOf(p);
 			RectTransform g = UIKit.Group(root, "Hazard");
-			RectTransform row = UIKit.Row(g, 26f, 3f, "HazardKinds");
+			// (four to a row: eight in one row were so narrow that their words broke into letters)
+			RectTransform row = null; int inRow = 0;
 			foreach (string k in Hazards.Kinds)
 			{
 				string kk = k;
+				if (inRow++ % 4 == 0) row = UIKit.Row(g, 26f, 3f, "HazardKinds");
 				Button b = UIKit.Button(row, Hazards.Label(k), () =>
 				{
 					var np = new Dictionary<string, string>(target.Props);
