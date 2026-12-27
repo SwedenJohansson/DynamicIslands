@@ -123,6 +123,14 @@ namespace DynamicIslands
 				}
 				GrWear(me, u.Name, false); yield return null; yield return null; int after = me.GetComponentsInChildren<GearPart>(false).Length; MonsterCheck(after == 0 && !MonsterGear.Wears(u.Name), u.Name + ": taken off, " + after + " models left");
 			}
+			// (a monster's hit of 20: what it costs with nothing on, in Raft's leather, in shell)
+			var hurt = new List<float>(); string[][] sets = { new string[0], new[] { "Equipment_LeatherHelmet", "Equipment_LeatherChest", "Equipment_LeatherLegs" }, new[] { "DI_ShellHelmet", "DI_ShellArmor", "DI_ShellGreaves" } };
+			foreach (string[] set in sets)
+			{
+				foreach (string n in set) GrWear(me, n, true); KeepAlive(me); yield return null; float h0 = me.Stats.stat_health.Value + me.Stats.stat_BonusHealth.Value;
+				ComponentManager<Network_Host>.Value.DamageEntity(me.Stats, null, 20f, me.FeetPosition + Vector3.up, Vector3.forward, EntityType.Enemy); yield return null; hurt.Add(h0 - me.Stats.stat_health.Value - me.Stats.stat_BonusHealth.Value); foreach (string n in set) GrWear(me, n, false); yield return new WaitForSeconds(0.6f);
+			}
+			KeepAlive(me); MonsterCheck(hurt[0] > hurt[1] && hurt[1] > hurt[2] && hurt[2] > 4f, "a hit of 20 costs " + hurt[0].ToString("F1") + " with nothing on, " + hurt[1].ToString("F1") + " in leather, " + hurt[2].ToString("F1") + " in shell armour");
 			// (the lamp: dimmer than Raft's on, Raft's as before off)
 			Func<string, string> light = n => { GrWear(me, n, true); Light l = Traverse.Create(me.GetComponentsInChildren<Equipment_HeadLight>(true).First(x => x.equipableItem.UniqueName == n)).Field("lightSourceLight").GetValue<Light>(); string s = l != null ? l.range.ToString("F1") + "/" + l.intensity.ToString("F2") : "none"; GrWear(me, n, false); return s; };
 			string raft = light("HeadLight"), eel = light("DI_EelLamp"), again = light("HeadLight"); MonsterCheck(raft == again && eel != raft, "light range/brightness: Raft's head light " + raft + ", eel lamp " + eel + ", Raft's again " + again);
@@ -193,8 +201,8 @@ namespace DynamicIslands
 				int m0 = me.Inventory.GetItemCount(m.Item), p0 = me.Inventory.GetItemCount(m.Blueprint), all = on.Count; foreach (Cost c in on) if (me.Inventory.allSlots.Count(s => s != null && s.IsEmpty) < 4) me.Inventory.RemoveItem(c.item.UniqueName, 1);
 				// (as Raft does when the channelling is done)
 				foreach (Slot s in me.Inventory.allSlots.Where(s => s != null && !s.IsEmpty && !s.itemInstance.UniqueName.StartsWith("DI_", StringComparison.Ordinal) && !s.itemInstance.UniqueName.StartsWith("Blueprint_DI_", StringComparison.Ordinal)).Take(6).ToList()) s.Reset();
-				take.YieldHandler.CollectYield(me); yield return null;
-				MonsterCheck(me.Inventory.GetItemCount(m.Item) > m0 && (!first || me.Inventory.GetItemCount(m.Blueprint) == p0 + 1), k.Name + ": taken, " + m.Item + " " + m0 + " -> " + me.Inventory.GetItemCount(m.Item) + ", " + m.Blueprint + " " + p0 + " -> " + me.Inventory.GetItemCount(m.Blueprint));
+				int grabs = 0; while (take != null && take.YieldHandler != null && !take.YieldHandler.IsYieldEmpty() && grabs++ < 12) take.YieldHandler.CollectYield(me); yield return null; // (one kind a grab, as Raft's animals)
+				MonsterCheck(me.Inventory.GetItemCount(m.Item) > m0 && (!first || me.Inventory.GetItemCount(m.Blueprint) == p0 + 1), k.Name + ": taken in " + grabs + " grabs, " + m.Item + " " + m0 + " -> " + me.Inventory.GetItemCount(m.Item) + ", " + m.Blueprint + " " + p0 + " -> " + me.Inventory.GetItemCount(m.Blueprint));
 			}
 			foreach (MonsterKind k in MonsterKinds.All.Where(k => args.Length == 0 && MonsterGear.MaterialFrom(k) != null))
 			{
@@ -227,7 +235,7 @@ namespace DynamicIslands
 					List<Cost> on = take.YieldHandler.Yield.Where(c => c != null && c.item != null).ToList(); MonsterGear.Stuff m = MonsterGear.MaterialFrom(k); string head = MonsterGear.HeadOf(k);
 					MonsterCheck(MonsterLootRight(b, take) && (m == null || on.Any(c => c.item.UniqueName == m.Item && c.amount >= (boss ? m.BossLeast : m.Least))) && (print == null || on.Any(c => c.item.UniqueName == print)) && (!boss || head == null || on.Any(c => c.item.UniqueName == head)), island + ": " + k.Name + (boss ? " (boss)" : "") + " gave " + string.Join(", ", on.Select(c => c.amount + " " + c.item.UniqueName).ToArray()));
 					foreach (Cost c in on.Where(c => MonsterGear.Is(c.item))) { int n; gearGot.TryGetValue(c.item.UniqueName, out n); gearGot[c.item.UniqueName] = n + c.amount; }
-					foreach (Slot s in me.Inventory.allSlots.Where(s => s != null && !s.IsEmpty && !MonsterGear.Is(s.itemInstance.baseItem)).ToList()) s.Reset(); take.YieldHandler.CollectYield(me); yield return null;
+					foreach (Slot s in me.Inventory.allSlots.Where(s => s != null && !s.IsEmpty && !MonsterGear.Is(s.itemInstance.baseItem)).ToList()) s.Reset(); for (int g = 0; g < 12 && take != null && take.YieldHandler != null && !take.YieldHandler.IsYieldEmpty(); g++) take.YieldHandler.CollectYield(me); yield return null;
 				}
 			}
 			if (args.Contains("end"))
@@ -302,6 +310,9 @@ namespace DynamicIslands
 		[ConsoleCommand(name: "CIGearSave", docs: "Dev, world 'CI ...' (host): 'set' puts on worn-down boots, takes one of everything and learns the runner's boots by their blueprint; save and load the world, then 'check': all of it still there, the boots with the same uses and their models, the learned still learned, the hidden still hidden")]
 		public static void GearSaveCommand(string[] args) { StartTest(GearSaveRoutine(args != null && args.Contains("check"))); }
 
+		static bool gearLamp;
+		static string GearBag(Network_Player me) { int n = 0; return string.Join(", ", me.Inventory.allSlots.Select(s => new { i = n++, s }).Where(x => x.s != null && !x.s.IsEmpty).Select(x => x.i + ":" + x.s.itemInstance.Amount + " " + x.s.itemInstance.UniqueName).ToArray()); }
+
 		static IEnumerator GearSaveRoutine(bool check)
 		{
 			if (!CvInTestWorld("gear save")) yield break;
@@ -310,14 +321,14 @@ namespace DynamicIslands
 			{
 				GearNaked(me); foreach (Slot s in me.Inventory.allSlots.Where(s => s != null && !s.IsEmpty).ToList()) s.Reset(); foreach (string i in bag) me.Inventory.AddItem(i, 1);
 				Slot sword = me.Inventory.allSlots.First(s => !s.IsEmpty && s.itemInstance.UniqueName == "DI_BillSword"); sword.itemInstance.Uses = 7; GrWear(me, boots.UniqueName, true); GearSlot(me, boots.UniqueName).itemInstance.Uses = 432; yield return GearLearnOne(me, "Blueprint_DI_RunnerBoots");
-				MonsterCheck(boots.settings_recipe.Learned && !lamp.settings_recipe.Learned, "runner's boots learned, eel lamp not"); SaveNow(); yield return new WaitForSeconds(3f);
+				MonsterCheck(boots.settings_recipe.Learned && !lamp.settings_recipe.Learned, "runner's boots learned, eel lamp not"); gearLamp = GearEntry(lamp).gameObject.activeSelf; Log("  slots: " + GearBag(me)); SaveNow(); yield return new WaitForSeconds(3f);
 			}
 			else
 			{
-				foreach (string i in bag) MonsterCheck(me.Inventory.GetItemCount(i) == 1, i + ": " + me.Inventory.GetItemCount(i) + " in the inventory");
+				Log("  slots: " + GearBag(me)); foreach (string i in bag) MonsterCheck(me.Inventory.GetItemCount(i) == 1, i + ": " + me.Inventory.GetItemCount(i) + " in the inventory");
 				Slot sword = me.Inventory.allSlots.FirstOrDefault(s => !s.IsEmpty && s.itemInstance.UniqueName == "DI_BillSword"); MonsterCheck(sword != null && sword.itemInstance.Uses == 7, "the sword has " + (sword != null ? sword.itemInstance.Uses : 0) + " uses");
 				Slot_Equip on = GearSlot(me, boots.UniqueName); MonsterCheck(on != null && on.itemInstance.Uses <= 432 && on.itemInstance.Uses > 400 && MonsterGear.Wears(boots.UniqueName) && MonsterGear.Factor(LevelRules.Run) > 1.05f, "the boots are on with " + (on != null ? on.itemInstance.Uses : 0) + " uses and make the player faster (x" + MonsterGear.Factor(LevelRules.Run) + ")");
-				MonsterCheck(boots.settings_recipe.Learned && GearEntry(boots) != null && GearEntry(boots).gameObject.activeSelf, "runner's boots still learned"); MonsterCheck(!lamp.settings_recipe.Learned && GearEntry(lamp) != null && !GearEntry(lamp).gameObject.activeSelf, "the eel lamp still hidden");
+				MonsterCheck(boots.settings_recipe.Learned && GearEntry(boots) != null && GearEntry(boots).gameObject.activeSelf, "runner's boots still learned"); MonsterCheck(!lamp.settings_recipe.Learned && GearEntry(lamp) != null && GearEntry(lamp).gameObject.activeSelf == gearLamp, "the eel lamp not learned, and " + (gearLamp ? "shown" : "hidden") + " as before");
 			}
 			if (monsterWrong.Count == 0) Log("PASS: gear save " + (check ? "check" : "set")); else Fail("gear save: " + string.Join("; ", monsterWrong.ToArray()));
 		}

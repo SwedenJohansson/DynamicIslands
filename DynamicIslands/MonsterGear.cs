@@ -95,7 +95,7 @@ namespace DynamicIslands.Editor
 			};
 			string[] what = { "Shell armor", "Runner's boots", "Spring boots", "Eel lamp", "Battery from storm gel", "Bill sword", "Serpent suit" };
 			for (int i = 0; i < Materials.Length; i++)
-				l.Add(It(7 + i, Materials[i].Blueprint, "Blueprint_Firework", "Blueprint: " + what[i], White, null, "Research it at a research table to learn how to make: " + what[i].ToLowerInvariant() + "."));
+				l.Add(It(7 + i, Materials[i].Blueprint, "Blueprint_Firework", "Blueprint: " + what[i], White, null, "The research table now shows how to make: " + what[i].ToLowerInvariant() + "."));
 
 			Upgrade h = Made(14, "DI_ShellHelmet", "Equipment_LeatherHelmet", "Shell helmet", Shell, "DI_ShellPlate 3, Leather 2, Rope 2", 0, "As strong as studded leather. With the whole shell armor on, whatever hits you is hurt too."); h.Worn = ExtraUpgrades.Armor; h.UsesFactor = 2; l.Add(h);
 			Upgrade c = Made(15, "DI_ShellArmor", "Equipment_LeatherChest", "Shell armor", Shell, "DI_ShellPlate 4, Leather 3, Rope 3", 0, "As strong as studded leather. With the whole shell armor on, whatever hits you is hurt too."); c.Worn = ExtraUpgrades.Armor; c.UsesFactor = 2; l.Add(c);
@@ -179,12 +179,18 @@ namespace DynamicIslands.Editor
 			return got;
 		}
 
-		/// <summary>The blueprint this machine's player still needs of this monster, or null: the first one beaten always has it on it,
-		/// and so has every one after it until the player has it (each player finds their own).</summary>
+		/// <summary>The blueprint the players still need of this monster, or null: the first one beaten always has it on it, and so has every
+		/// one after it until somebody picks one up (Raft then shows its recipes at the research table, for everyone).</summary>
 		public static string BlueprintOn(MonsterKind kind)
 		{
 			Stuff m = MaterialFrom(kind);
-			return m == null || ItemManager.GetItemByName(m.Blueprint) == null || BlueprintSteps.Has(m.Blueprint) ? null : m.Blueprint;
+			return m == null || ItemManager.GetItemByName(m.Blueprint) == null || BlueprintSteps.Has(m.Blueprint) || Shown(m.Blueprint) ? null : m.Blueprint;
+		}
+		/// <summary>Whether the research table shows all this blueprint teaches already.</summary>
+		static bool Shown(string blueprint)
+		{
+			Inventory_ResearchTable t = ComponentManager<Inventory_ResearchTable>.Value; Item_Base i = ItemManager.GetItemByName(blueprint);
+			return t != null && i != null && t.GetMenuItems() != null && t.GetMenuItems().Count > 0 && !t.CanResearchBlueprint(i);
 		}
 
 		#endregion

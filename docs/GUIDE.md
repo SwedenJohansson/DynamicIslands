@@ -1734,8 +1734,9 @@ seeds, a silverback fruit, a giant toad whatever it has swallowed. All players s
 Twelve of the monsters also carry a **material** that nothing else in the sea gives, and things can be made of it.
 
 1. **Beat one.** Its material is on the body: 1 or 2 on a normal one, 3 to 5 on a boss. On the first one you beat is a **blueprint** too,
-   and on every one after it until you have it.
-2. **Study the blueprint** at Raft's own **research table**. Until then the recipe isn't shown anywhere, as with Raft's own blueprints.
+   and on every one after it until somebody has picked one up.
+2. **Pick the blueprint up.** Raft's own **research table** then shows the recipe, for everyone in the world. Until then it isn't shown
+   anywhere, as with Raft's own blueprints.
 3. **Study the things it is made of** at the same table and learn it there. Then it is in the crafting menu.
 
 | Material | From | What is made of it |
