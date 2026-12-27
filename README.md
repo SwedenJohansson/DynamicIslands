@@ -66,7 +66,7 @@ This README is the full reference, in the same order: island creation first, the
     - **Random** gives each placed object a random turn and size
     - **Slope** leans objects with the ground
     - **Ground** puts the selected objects down on the terrain by their base (the lowest ground under them)
-    - objects standing on the ground go up and down with it while you sculpt (one undo step with the stroke)
+    - objects standing on the ground go up and down with it while you sculpt (one undo step with the stroke); a house of building pieces moves as one, or stays
     - **Grid** snaps placing and moving to a grid, and Q/E then turn in 90° steps; **Grid size** 0.5 / 1 / 1.5 / 2 m (1.5 m is Raft's building grid), kept on this PC
     - clicking picks the smallest object under the mouse by its real shape (a flower beside a big palm), clicking the same spot again gives the next object there, and a light blue outline shows what a click would select; a big object (a big palm) takes a click only on itself, not on the ground under its crown
     - **Caves:** the Terrain tab's **Tunnel** lays Raft's own cave tunnels along a drag into a hill, with Balboa's bear den as a room at the end (or an open far end), and raises the ground over them into a hill - a walkable cave with a framed mouth in one drag, one Ctrl+Z to undo

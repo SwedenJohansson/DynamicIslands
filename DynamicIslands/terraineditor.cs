@@ -1,6 +1,8 @@
 ﻿using DynamicIslands.Editor;
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
 using CommandUndoRedo;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -267,27 +269,104 @@ namespace DynamicIslands
 			if (root == null || gizmo == null || strokeHeights == null || modificationAction == TerrainModificationAction.PaintLayer || modificationAction == TerrainModificationAction.AutoPaint) return moved;
 			int res = terrainData.heightmapResolution;
 			Vector3 o = terrain.transform.position, size = terrainData.size;
-			foreach (EditorGameObject e in root.GetComponentsInChildren<EditorGameObject>(false))
+			// (the ground at a point before the stroke, from its snapshot)
+			Func<Vector3, float> was = p =>
+			{
+				float u = Mathf.Clamp((p.x - o.x) / size.x * (res - 1), 0f, res - 1.001f), v = Mathf.Clamp((p.z - o.z) / size.z * (res - 1), 0f, res - 1.001f);
+				int x0 = (int)u, z0 = (int)v;
+				float fx = u - x0, fz = v - z0;
+				return Mathf.Lerp(Mathf.Lerp(strokeHeights[z0, x0], strokeHeights[z0, x0 + 1], fx), Mathf.Lerp(strokeHeights[z0 + 1, x0], strokeHeights[z0 + 1, x0 + 1], fx), fz) * size.y + o.y;
+			};
+			// (what stood on the ground there: a van set down on a slope by its base stands a few metres below the ground under its middle)
+			Func<Vector3, float, bool> stood = (p, before) => p.y <= before + 0.6f && p.y >= before - 8f;
+			EditorGameObject[] all = root.GetComponentsInChildren<EditorGameObject>(false);
+			var follow = new List<KeyValuePair<EditorGameObject, float>>();
+			foreach (EditorGameObject e in all)
 			{
 				if (e.GameObjectName == DigTunnel.ObjectName) continue; // (a dug tunnel is made again under the new ground instead)
 				Vector3 p = e.transform.position;
 				if (p.x < dirtyMin.x - 1f || p.x > dirtyMax.x + 1f || p.z < dirtyMin.z - 1f || p.z > dirtyMax.z + 1f) continue;
-				// (the ground there before the stroke, from its snapshot, and now)
-				float u = Mathf.Clamp((p.x - o.x) / size.x * (res - 1), 0f, res - 1.001f), v = Mathf.Clamp((p.z - o.z) / size.z * (res - 1), 0f, res - 1.001f);
-				int x0 = (int)u, z0 = (int)v;
-				float fx = u - x0, fz = v - z0;
-				float before = Mathf.Lerp(Mathf.Lerp(strokeHeights[z0, x0], strokeHeights[z0, x0 + 1], fx), Mathf.Lerp(strokeHeights[z0 + 1, x0], strokeHeights[z0 + 1, x0 + 1], fx), fz) * size.y + o.y;
-				float now = terrain.SampleHeight(p) + o.y;
-				if (Mathf.Abs(now - before) < 0.02f || p.y > before + 0.6f || p.y < before - 8f) continue; // (a van set down on a slope by its base stands a few metres below the ground under its middle)
+				float before = was(p), now = terrain.SampleHeight(p) + o.y;
+				if (Mathf.Abs(now - before) < 0.02f || !stood(p, before)) continue;
 				// (nor a cave piece sunk under the ground: it is set by its height, not stood on the ground over it - an islet's
 				// ramp flattened over The Drowned Labyrinth's first fork lifted the whole tunnel 14 m, out of the labyrinth, c3z53)
 				if (p.y < before - 2f && global::DynamicIslands.Editor.CaveMountain.Wants(e.GameObjectName ?? "")) continue;
-				var command = new RuntimeGizmos.TransformCommand(gizmo, e.transform);
-				e.transform.position = p + Vector3.up * (now - before);
+				follow.Add(new KeyValuePair<EditorGameObject, float>(e, now - before));
+			}
+			foreach (KeyValuePair<EditorGameObject, float> f in HousesTogether(all, follow, was, stood, o.y))
+			{
+				var command = new RuntimeGizmos.TransformCommand(gizmo, f.Key.transform);
+				f.Key.transform.position += Vector3.up * f.Value;
 				command.StoreNewTransformValues();
 				moved.Add(command);
 			}
 			return moved;
+		}
+
+		static readonly Regex HousePart = new Regex("^(RT_(Floor|Wall|Pillar)|Block_(?!Wall_Fence))"), HouseFloor = new Regex("^(RT_Floor|Block_Floor|Block_Foundation)"),
+			HouseWall = new Regex("^(RT_Wall|Block_Wall_(?!Fence))");
+
+		static bool HouseBox(EditorGameObject e, out Bounds b)
+		{
+			b = default(Bounds);
+			bool any = false;
+			foreach (MeshRenderer r in e.GetComponentsInChildren<MeshRenderer>(false))
+			{
+				if (!r.enabled || r.name == ContentCatalog.MarkerOnly) continue;
+				if (any) b.Encapsulate(r.bounds); else { b = r.bounds; any = true; }
+			}
+			return any;
+		}
+
+		/// <summary>
+		/// What follows the ground, with the houses kept whole: building pieces that touch and have a floor and a wall at one
+		/// height go up or down together (roof and upper floors too), and only when the ground changed the same (within 0.3 m)
+		/// under all of them that stood on it; else the house stays where it is. What stands on its floors goes with it. Each
+		/// piece went by the ground at its own foot before: a stroke along Wreckers' Cove's lantern house set four of its walls
+		/// 0.1-0.3 m down, open under the ceiling, and Lowstreet's shops 0.75 m (12-27).
+		/// </summary>
+		static List<KeyValuePair<EditorGameObject, float>> HousesTogether(EditorGameObject[] all, List<KeyValuePair<EditorGameObject, float>> follow, Func<Vector3, float> was, Func<Vector3, float, bool> stood, float landY)
+		{
+			if (!follow.Any(f => HouseWall.IsMatch(f.Key.GameObjectName ?? "") || HouseFloor.IsMatch(f.Key.GameObjectName ?? ""))) return follow;
+			var parts = new List<KeyValuePair<EditorGameObject, Bounds>>();
+			foreach (EditorGameObject e in all)
+			{
+				Bounds b;
+				if (HousePart.IsMatch(e.GameObjectName ?? "") && HouseBox(e, out b)) { b.Expand(0.2f); parts.Add(new KeyValuePair<EditorGameObject, Bounds>(e, b)); }
+			}
+			var change = new Dictionary<EditorGameObject, float>();
+			foreach (KeyValuePair<EditorGameObject, float> f in follow) change[f.Key] = f.Value;
+			var taken = new bool[parts.Count];
+			var with = new Dictionary<EditorGameObject, float>(); // (every piece of a house and what is on its floors: how far it goes)
+			for (int i = 0; i < parts.Count; i++)
+			{
+				if (taken[i] || !change.ContainsKey(parts[i].Key)) continue;
+				var house = new List<int> { i };
+				taken[i] = true;
+				for (int k = 0; k < house.Count; k++)
+					for (int j = 0; j < parts.Count; j++)
+						if (!taken[j] && parts[j].Value.Intersects(parts[house[k]].Value)) { taken[j] = true; house.Add(j); }
+				List<int> floors = house.Where(h => HouseFloor.IsMatch(parts[h].Key.GameObjectName)).ToList();
+				if (!house.Any(h => HouseWall.IsMatch(parts[h].Key.GameObjectName) && floors.Any(f => Mathf.Abs(parts[f].Key.transform.position.y - parts[h].Key.transform.position.y) < 0.3f))) continue; // (a path or a deck: piece by piece)
+				var ground = new List<float>();
+				foreach (int h in house)
+				{
+					Vector3 p = parts[h].Key.transform.position;
+					if (stood(p, was(p))) ground.Add(terrain.SampleHeight(p) + landY - was(p));
+				}
+				ground.Sort();
+				float by = ground.Count > 0 && ground[ground.Count - 1] - ground[0] <= 0.3f ? ground[ground.Count / 2] : 0f;
+				foreach (int h in house) with[parts[h].Key] = by;
+				foreach (EditorGameObject e in all)
+				{
+					if (with.ContainsKey(e) || HousePart.IsMatch(e.GameObjectName ?? "")) continue;
+					Vector3 p = e.transform.position;
+					if (floors.Any(f => p.x > parts[f].Value.min.x && p.x < parts[f].Value.max.x && p.z > parts[f].Value.min.z && p.z < parts[f].Value.max.z &&
+						p.y > parts[f].Value.max.y - 0.35f && p.y < parts[f].Value.max.y + 2.6f)) with[e] = by;
+				}
+			}
+			if (with.Count == 0) return follow;
+			return follow.Where(f => !with.ContainsKey(f.Key)).Concat(with.Where(w => Mathf.Abs(w.Value) >= 0.02f)).ToList();
 		}
 
 		/// <summary>Runs a complete brush stroke at a point without the mouse (used by the automated tests). flattenTo: Flatten

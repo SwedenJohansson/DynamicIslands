@@ -16,6 +16,10 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   plans that came early before (the engine, fuel) changed places with later ones: the wind turbine, the electric grill, the
   water tank and the electric purifier come early now, with the titanium for them in the same chest. In your own storyline it
   is one tick box on a rule: **the raft needs an engine to get there** ([guide 7.3](docs/GUIDE.md#73-a-rule-card-part-by-part)).
+- **Houses stay whole while you sculpt** (island makers): a stroke of Raise, Lower or Flatten next to a house made of building blocks or metal
+  pieces moved each wall by the ground at its own foot, so walls sank out of line and left a gap under the ceiling. Now a house goes up or
+  down in one piece, with its roof and what stands on its floors, when the ground changes the same under all of it; else it stays
+  where it is. Eight islands of the library had such gaps: Lowstreet, Wreckers' Cove, Riverfork Delta and more. They are closed.
 - **Tidier houses and bridges** (players): on some sixty islands of the library ground lay over a room's floor or over the planks of a bridge,
   and palms and leaves grew through walls. All of that is gone. Some doors that stood without a wall round them got a frame,
   signs no longer hang over windows, and no tree stands in a tent, a van or an igloo any more. Stoves, fridges and cupboards

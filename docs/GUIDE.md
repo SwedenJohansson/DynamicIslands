@@ -739,7 +739,9 @@ items, Behaviour & events) asks first: **Save and close**, **Close without savin
   shows the brush. **Size** goes from 1 m to 160 m across; the slider gives the small sizes room. The ground has a
   height point about every 2 m, so a 1 m brush moves just the nearest point (and paints one paint pixel) and 2 m that
   point and a little of the ones beside it: for a step, a narrow ditch or a path's edge. Objects standing on the ground you sculpt **go up and down with it** (trees, rocks, huts: lowering
-  the ground no longer leaves them in the air, raising it no longer buries them); what stands higher, on a deck or a
+  the ground no longer leaves them in the air, raising it no longer buries them). A **house** made of building pieces goes in
+  one piece, with its roof and what stands on its floors, when the ground changes the same under all of it; else it stays
+  where it is. What stands higher, on a deck or a
   roof, stays, and so does a cave piece set deep under the ground. **Ctrl+Z** undoes the stroke and the objects' moves together.
   **Flatten to** (a field in the brush settings): type a height in metres above the sea (for example 4) and **Flatten**
   levels the ground to exactly that height, as a recipe's `brush flatten ... h=4` does. Leave it empty to flatten to the

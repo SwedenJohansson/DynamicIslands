@@ -305,6 +305,56 @@ namespace DynamicIslands
 			terraineditor.modificationAction = terraineditor.TerrainModificationAction.Raise;
 			UnityEngine.Object.Destroy(van);
 
+			// 3b. (12-27) A house stays whole: a stroke under one end of a 6 x 9 m room leaves all of it where it is, one over all of
+			// it takes floor, walls, ceiling and the crate on the floor down alike; one undo puts them back
+			Vector3 house = Vector3.zero;
+			for (float x = -40f; x <= 40f && house == Vector3.zero; x += 3f)
+				for (float z = -40f; z <= 40f; z += 3f)
+				{
+					Vector3 point, normal;
+					if (PlacementOptions.GroundAt(new Vector3(mid.x + x, 0f, mid.y + z), out point, out normal) && point.y > sea + 3f && Vector3.Angle(normal, Vector3.up) < 6f) { house = point; break; }
+				}
+			yield return PlaceableCatalog.EnsureLoaded(new List<string> { "RT_Floor", "RT_Wall1", "TP_Moontown_Barrel01" });
+			var pieces = new List<Transform>();
+			Action<string, float, float, float, float> build = (n, x, y, z, yaw) =>
+			{
+				GameObject g = PlaceableCatalog.Spawn(n, GameObject.Find("PlacedObjects").transform);
+				if (g == null) return;
+				EditorGameObject.Attach(g, n);
+				g.transform.SetPositionAndRotation(house + new Vector3(x, y, z), Quaternion.Euler(0f, yaw, 0f));
+				pieces.Add(g.transform);
+			};
+			build("RT_Floor", 0f, 0.1f, 4.5f, 0f); build("RT_Floor", 0f, 3.1f, 4.5f, 0f);
+			foreach (float x in new[] { -3f, 0f }) { build("RT_Wall1", x, 0.1f, 4.5f, 0f); build("RT_Wall1", x, 0.1f, -4.5f, 0f); }
+			foreach (float z in new[] { -4.5f, -1.5f, 1.5f }) { build("RT_Wall1", -6.04f, 0.1f, z, 90f); build("RT_Wall1", 0f, 0.1f, z, 90f); }
+			build("TP_Moontown_Barrel01", -3f, 0.16f, 0f, 0f);
+			Physics.SyncTransforms();
+			if (house == Vector3.zero || pieces.Count != 13) { Fail("grounding test: no flat ground or room pieces (" + pieces.Count + " of 13)"); yield break; }
+			float[] stoodAt = pieces.Select(t => t.position.y).ToArray();
+			Func<string> spread = () => { float[] d = pieces.Select((t, i) => t.position.y - stoodAt[i]).ToArray(); return d.Min().ToString("F2") + " .. " + d.Max().ToString("F2"); };
+			terraineditor.modificationAction = terraineditor.TerrainModificationAction.Lower;
+			terraineditor.brushRadius = 5f;
+			editor.SimulateStroke(house + new Vector3(-3f, 0f, 8f), 20, 0.05f);
+			yield return null;
+			string oneEnd = spread();
+			Check(ref ok, pieces.Select((t, i) => Mathf.Abs(t.position.y - stoodAt[i])).Max() < 0.01f, "ground lowered under one end of a room leaves the room whole (moved " + oneEnd + " m)");
+			CommandUndoRedo.UndoRedoManager.Undo();
+			yield return null;
+			terraineditor.brushRadius = 60f;
+			TerrainBrushes.Falloff edge = TerrainBrushes.BrushFalloff;
+			TerrainBrushes.BrushFalloff = TerrainBrushes.Falloff.Hard;
+			editor.SimulateStroke(house + new Vector3(-3f, 0f, 0f), 20, 0.05f);
+			TerrainBrushes.BrushFalloff = edge;
+			yield return null;
+			float[] went = pieces.Select((t, i) => t.position.y - stoodAt[i]).ToArray();
+			Check(ref ok, went.Max() < -0.5f && went.Max() - went.Min() < 0.01f, "ground lowered under all of it takes the room down whole, ceiling and barrel too (moved " + spread() + " m)");
+			CommandUndoRedo.UndoRedoManager.Undo();
+			yield return null;
+			Check(ref ok, pieces.Select((t, i) => Mathf.Abs(t.position.y - stoodAt[i])).Max() < 0.01f, "Ctrl+Z puts the room back (" + spread() + " m off)");
+			terraineditor.modificationAction = terraineditor.TerrainModificationAction.Raise;
+			foreach (Transform t in pieces) UnityEngine.Object.Destroy(t.gameObject);
+			yield return null;
+
 			// 4. The save's settle step (11-21): a boulder 0.7 m in the air over flat ground goes down onto it; a barrel buried
 			// 0.4 m under the ground goes up onto it
 			Vector3 flat = Vector3.zero;
