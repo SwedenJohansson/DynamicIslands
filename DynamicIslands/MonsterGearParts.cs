@@ -69,17 +69,20 @@ namespace DynamicIslands.Editor
 		static float[] Nums(string s) { return s.Split(',').Select(n => float.Parse(n, System.Globalization.CultureInfo.InvariantCulture)).ToArray(); }
 
 		static readonly Dictionary<int, List<Renderer>> hidden = new Dictionary<int, List<Renderer>>();
+		/// <summary>What hangs for a model: mostly on the player's own bones, not under the model itself.</summary>
+		static readonly Dictionary<int, List<GearPart>> hung = new Dictionary<int, List<GearPart>>();
 
 		/// <summary>Hangs a piece's models on a model of Raft's (on), or takes every one off it.</summary>
 		public static int Dress(GameObject root, Upgrade u, bool on)
 		{
-			foreach (GearPart p in root.GetComponentsInChildren<GearPart>(true)) { p.transform.SetParent(null, false); UnityEngine.Object.Destroy(p.gameObject); }
+			int id = root.GetInstanceID(); List<GearPart> old; if (!hung.TryGetValue(id, out old)) old = new List<GearPart>(); hung.Remove(id);
+			foreach (GearPart p in root.GetComponentsInChildren<GearPart>(true).Concat(old).Distinct().ToList()) if (p != null) { p.transform.SetParent(null, false); UnityEngine.Object.Destroy(p.gameObject); }
 			List<Renderer> hid;
 			if (hidden.TryGetValue(root.GetInstanceID(), out hid)) { foreach (Renderer r in hid) if (r != null) r.enabled = true; hidden.Remove(root.GetInstanceID()); }
 			if (!on || u == null) return 0;
 			Renderer[] own = root.GetComponentsInChildren<Renderer>(true).Where(r => !(r is ParticleSystemRenderer) && !UpgradeParts.IsPart(r) && r.enabled).ToArray();
 			SkinnedMeshRenderer[] skins = own.OfType<SkinnedMeshRenderer>().Where(s => s.sharedMesh != null).ToArray(); int n = 0;
-			string mounts = MountsOf(u.Name);
+			string mounts = MountsOf(u.Name); var now = new List<GearPart>();
 			foreach (string m in (mounts ?? "").Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries))
 			{
 				string[] w = m.Trim().Split(' '); if (w.Length < 5) { Warn(u.Name + ": '" + m + "'"); continue; }
@@ -93,8 +96,9 @@ namespace DynamicIslands.Editor
 					else { bone = s.bones[i]; like = s; place = s.sharedMesh.bindposes[i] * place; }
 				}
 				GearPart p = GearPart.Hang(bone, model[0], model.Length > 1 ? model[1] : null, like);
-				p.transform.localPosition = place.GetColumn(3); p.transform.localRotation = Quaternion.LookRotation(place.GetColumn(2), place.GetColumn(1)); p.transform.localScale = place.lossyScale; n++;
+				p.transform.localPosition = place.GetColumn(3); p.transform.localRotation = Quaternion.LookRotation(place.GetColumn(2), place.GetColumn(1)); p.transform.localScale = place.lossyScale; now.Add(p); n++;
 			}
+			if (n > 0) hung[id] = now;
 			if (u.HideBase) { hid = own.ToList(); foreach (Renderer r in hid) r.enabled = false; hidden[root.GetInstanceID()] = hid; }
 			return n;
 		}

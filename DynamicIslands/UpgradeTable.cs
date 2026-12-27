@@ -444,11 +444,12 @@ namespace DynamicIslands.Editor
 			return b != null && b.buildableItem != null && b.buildableItem.UniqueIndex == ExtraUpgrades.LiveIndex(ExtraUpgrades.TableIndex);
 		}
 
-		/// <summary>An entry of the mod's items (an upgrade, or the table: that one stays hidden).</summary>
+		/// <summary>An entry of the upgrades (one, or the table: that one stays hidden). The monster gear is learned at Raft's own research table: its entries are Raft's to show.</summary>
 		public static bool IsModEntry(ResearchMenuItem m)
 		{
 			Item_Base i = m != null ? m.GetItem() : null;
-			return i != null && ExtraUpgrades.Find(i.UniqueIndex) != null;
+			ExtraUpgrades.Upgrade u = i != null ? ExtraUpgrades.Find(i.UniqueIndex) : null;
+			return u != null && !u.Gear;
 		}
 
 		/// <summary>The upgrade an entry teaches, or null (Raft's entries, the table's).</summary>
@@ -456,7 +457,7 @@ namespace DynamicIslands.Editor
 		{
 			Item_Base i = m != null ? m.GetItem() : null;
 			ExtraUpgrades.Upgrade u = i != null ? ExtraUpgrades.Find(i.UniqueIndex) : null;
-			return u != null && !u.Table && !u.Cosmetic ? u : null;
+			return u != null && !u.Table && !u.Cosmetic && !u.Gear ? u : null;
 		}
 
 		internal static Dictionary<Item_Base, AvaialableResearchItem> Icons(Inventory_ResearchTable inv)

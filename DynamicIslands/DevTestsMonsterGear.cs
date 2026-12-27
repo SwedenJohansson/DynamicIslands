@@ -104,15 +104,15 @@ namespace DynamicIslands
 		{
 			return (Traverse.Create(me.Inventory).Field("equipSlots").GetValue() as IEnumerable ?? new object[0]).OfType<Slot_Equip>().FirstOrDefault(s => !s.IsEmpty && s.itemInstance.UniqueName == item);
 		}
-		static List<GearPart> GearShown(Network_Player me) { return me.GetComponentsInChildren<GearPart>(true).Where(p => p.Shown).ToList(); }
+		static List<GearPart> GearShown(Network_Player me) { return me.GetComponentsInChildren<GearPart>(false).Where(p => p.Shown).ToList(); } // (seen ones: the hand models of the sword and the meats are there too, switched off)
 		static void GearNaked(Network_Player me) { foreach (Upgrade u in MonsterGear.Items.Where(x => x.Worn != null)) GrWear(me, u.Name, false); }
 
 		static IEnumerator GearWear(Network_Player me)
 		{
-			GearNaked(me); yield return null; int before = me.GetComponentsInChildren<GearPart>(true).Length; MonsterCheck(before == 0, "nothing worn: " + before + " parts on the body");
+			GearNaked(me); yield return null; int before = me.GetComponentsInChildren<GearPart>(false).Length; MonsterCheck(before == 0, "nothing worn: " + before + " parts on the body");
 			foreach (Upgrade u in MonsterGear.Items.Where(x => x.Worn != null))
 			{
-				bool on = GrWear(me, u.Name, true); int parts = 0; for (float t = 0f; t < 6f; t += 0.1f) { parts = GearShown(me).Count; if (parts > 0 && parts == me.GetComponentsInChildren<GearPart>(true).Length) break; yield return new WaitForSeconds(0.1f); }
+				bool on = GrWear(me, u.Name, true); int parts = 0; for (float t = 0f; t < 6f; t += 0.1f) { parts = GearShown(me).Count; if (parts > 0 && parts == me.GetComponentsInChildren<GearPart>(false).Length) break; yield return new WaitForSeconds(0.1f); }
 				string mounts = MonsterGearParts.MountsOf(u.Name) ?? ""; int want = mounts.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).Length;
 				Equipment e = me.GetComponentsInChildren<Equipment>(true).FirstOrDefault(x => x.equipableItem == u.Item); var armor = e as Equipment_ArmorPiece; Slot_Equip slot = GearSlot(me, u.Name);
 				MonsterCheck(on && MonsterGear.Wears(u.Name) && parts >= want && parts <= 2 * want, u.Name + ": worn, " + parts + " models on the body (" + want + " places)" + (armor != null ? ", armour " + armor.armorValue + (u.Base != null ? " (" + u.BaseName + " " + GearArmor(me, u.BaseName) + ")" : "") : "") + ", uses " + (slot != null ? slot.itemInstance.Uses + "/" + u.Item.MaxUses : "-"));
@@ -121,7 +121,7 @@ namespace DynamicIslands
 					slot.itemInstance.Uses = 3; MonsterGear.WearOut(u.Name); int left = slot.IsEmpty ? 0 : slot.itemInstance.Uses; MonsterGear.WearOut(u.Name); MonsterGear.WearOut(u.Name); yield return null;
 					MonsterCheck(left == 2 && slot.IsEmpty && !MonsterGear.Wears(u.Name) && GearShown(me).Count == 0, u.Name + ": a use fewer (" + left + "), gone after the last (slot " + (slot.IsEmpty ? "empty" : "holds " + slot.itemInstance.UniqueName) + ", worn " + MonsterGear.Wears(u.Name) + ", " + GearShown(me).Count + " models left)");
 				}
-				GrWear(me, u.Name, false); yield return null; yield return null; int after = me.GetComponentsInChildren<GearPart>(true).Length; MonsterCheck(after == 0 && !MonsterGear.Wears(u.Name), u.Name + ": taken off, " + after + " models left");
+				GrWear(me, u.Name, false); yield return null; yield return null; int after = me.GetComponentsInChildren<GearPart>(false).Length; MonsterCheck(after == 0 && !MonsterGear.Wears(u.Name), u.Name + ": taken off, " + after + " models left");
 			}
 			// (the lamp: dimmer than Raft's on, Raft's as before off)
 			Func<string, string> light = n => { GrWear(me, n, true); Light l = Traverse.Create(me.GetComponentsInChildren<Equipment_HeadLight>(true).First(x => x.equipableItem.UniqueName == n)).Field("lightSourceLight").GetValue<Light>(); string s = l != null ? l.range.ToString("F1") + "/" + l.intensity.ToString("F2") : "none"; GrWear(me, n, false); return s; };
