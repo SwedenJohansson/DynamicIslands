@@ -39,7 +39,7 @@ namespace DynamicIslands.Editor
 		{
 			new MonsterAct("grasp", new MonsterClip(2.0f)
 				.K("a?1", 0.55f, -118f, 0f, 34f).K("a?1", 0.95f, -128f, 0f, 30f).K("a?1", 1.10f, -52f, -20f, 4f).K("a?1", 1.35f, -40f, -22f, 2f).K("a?2", 0.55f, -18f, 0f, 0f).K("a?2", 0.95f, -22f, 0f, 0f).K("a?2", 1.10f, 4f, 0f, 0f).K("a?2", 1.35f, 0f, 0f, 0f).K("a?3", 0.6f, 10f, 0f, 0f).K("a?3", 0.95f, 6f, 0f, 0f).K("a?3", 1.10f, 26f, 0f, 0f)
-				.K("chest", 0.55f, -12f, 0f, 0f).K("chest", 0.95f, -16f, 0f, 0f).K("chest", 1.10f, 24f, 0f, 0f).K("chest", 1.4f, 20f, 0f, 0f).K("spine", 0.95f, -8f, 0f, 0f).K("spine", 1.10f, 16f, 0f, 0f).K("head", 0.55f, -14f, 0f, 0f).K("head", 0.95f, -20f, 0f, 9f).K("head", 1.10f, 4f, 0f, 0f).K("jaw", 0.45f, 26f, 0f, 0f).K("jaw", 1.3f, 28f, 0f, 0f)
+				.K("chest", 0.55f, -12f, 0f, 0f).K("chest", 0.95f, -16f, 0f, 0f).K("chest", 1.10f, 24f, 0f, 0f).K("chest", 1.4f, 20f, 0f, 0f).K("spine", 0.95f, -8f, 0f, 0f).K("spine", 1.10f, 16f, 0f, 0f).K("head", 0.55f, -14f, 0f, 0f).K("head", 0.95f, -20f, 0f, 9f).K("head", 1.10f, -36f, 0f, 0f).K("head", 1.4f, -34f, 0f, 0f).K("jaw", 0.45f, 26f, 0f, 0f).K("jaw", 1.3f, 28f, 0f, 0f)
 				.K("*", 0.6f, 0f, 0f, 0f, 0f, 0.16f, -0.16f).K("*", 0.95f, 0f, 0f, 0f, 0f, 0.20f, -0.22f).K("*", 1.10f, 0f, 0f, 0f, 0f, 0.02f, 0.30f).K("*", 1.4f, 0f, 0f, 0f, 0f, 0.0f, 0.22f), 1.05f),
 			new MonsterAct("lunge", new MonsterClip(2.3f)
 				.K("a?1", 0.5f, -36f, 0f, 62f).K("a?1", 0.88f, -40f, 0f, 74f).K("a?1", 1.05f, -92f, -8f, 6f).K("a?1", 1.5f, -88f, -8f, 6f).K("a?2", 0.6f, -44f, 0f, 0f).K("a?2", 1.05f, 6f, 0f, 0f).K("a?2", 1.5f, 6f, 0f, 0f).K("a?3", 0.7f, -14f, 0f, 0f).K("a?3", 1.05f, -34f, 0f, 0f).K("a?3", 1.5f, -30f, 0f, 0f)
