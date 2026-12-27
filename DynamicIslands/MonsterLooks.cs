@@ -23,6 +23,9 @@ namespace DynamicIslands.Editor
 			/// <summary>The body's boxes: joint, middle and size in the sculpted pose (from the joint), for hits.</summary>
 			public List<KeyValuePair<int, Bounds>> Boxes = new List<KeyValuePair<int, Bounds>>();
 			internal readonly List<Texture> Pictures = new List<Texture>();
+			/// <summary>A ghost: drawn before it, only to say where its front is.</summary>
+			public Material Front;
+			public void PutOn(Renderer r) { if (Front != null) { r.sharedMaterials = new[] { Front, Material }; r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; } else r.sharedMaterial = Material; }
 		}
 
 		static readonly Dictionary<string, Look> looks = new Dictionary<string, Look>();
@@ -56,18 +59,19 @@ namespace DynamicIslands.Editor
 				Look l = (soon.Count > 0 ? soon : queue).Dequeue(); if (l.Begun) continue; l.Begun = true; string name = l.Name; var files = new byte[4][]; string[] ends = { ".mon", "_c.jpg", "_n.jpg", "_m.jpg" };
 				for (int i = 0; i < files.Length; i++) { int n = i; Timed(name + ends[n] + " read", () => files[n] = RaftIslands.ModFile(Folder + "/" + name + ends[n])); yield return null; }
 				if (files.Any(f => f == null || f.Length == 0)) { l.Failed = true; Debug.LogError("[CUSTOM ISLANDS] " + name + " has no model in the mod"); continue; }
+				MonsterKind of = MonsterKinds.All.FirstOrDefault(k => k.Name == name); bool ghostly = of != null && of.Ghostly && SystemInfo.SupportsTextureFormat(TextureFormat.DXT5);
 				Worked w = null; Exception wrong = null; bool done = false;
-				ThreadPool.QueueUserWorkItem(_ => { try { w = Work(files); } catch (Exception e) { wrong = e; } done = true; });
+				ThreadPool.QueueUserWorkItem(_ => { try { w = Work(files, ghostly); } catch (Exception e) { wrong = e; } done = true; });
 				while (!done) yield return null;
 				if (w == null) { l.Failed = true; Debug.LogError("[CUSTOM ISLANDS] The monster " + name + "'s model can't be read: " + wrong); continue; }
 				l.Shape = w.Shape; l.Boxes = w.Boxes;
 				Timed(name + " mesh", () => l.Mesh = MeshOf(name, w.Shape)); yield return null;
 				Texture2D c = null, n2 = null, shine = null, glow = null;
-				Timed(name + " colours", () => c = Picture(name + "_c", w.Colours, TextureFormat.DXT1, w.ColoursPacked, false)); yield return null;
+				Timed(name + " colours", () => c = w.Clear != null ? Clear(name + "_c", w) : Picture(name + "_c", w.Colours, TextureFormat.DXT1, w.ColoursPacked, false)); yield return null;
 				Timed(name + " bumps", () => n2 = Picture(name + "_n", w.Bumps, TextureFormat.BC5, w.BumpsPacked, true)); yield return null;
 				Timed(name + " shine", () => { shine = new Texture2D(w.ShineW, w.ShineH, TextureFormat.RGBA32, true, true) { name = "CI_" + name + "_shine", filterMode = FilterMode.Trilinear }; shine.SetPixels32(w.Shine); shine.Apply(true, true); }); yield return null;
 				if (w.Glow != null) { Timed(name + " glow", () => glow = Picture(name + "_glow", w.Glow, TextureFormat.DXT1, w.GlowPacked, false)); yield return null; }
-				Timed(name + " material", () => l.Material = MaterialOf(name, c, n2, shine, glow));
+				Timed(name + " material", () => l.Material = w.Clear != null ? GhostSkin.Make(name, c, n2, shine, glow, out l.Front) : MaterialOf(name, c, n2, shine, glow));
 				foreach (Texture t in new Texture[] { c, n2, shine, glow }) if (t != null) l.Pictures.Add(t);
 				l.Ready = true;
 				yield return null;
@@ -87,11 +91,13 @@ namespace DynamicIslands.Editor
 		sealed class Worked
 		{
 			public MonsterShape Shape; public List<KeyValuePair<int, Bounds>> Boxes; public MonsterPictures.Pixels Colours, Bumps, Glow; public byte[] ColoursPacked, BumpsPacked, GlowPacked; public Color32[] Shine; public int ShineW, ShineH;
+			/// <summary>A ghost: how much of it is there, pixel by pixel, packed with its colours.</summary>
+			public byte[] Clear;
 		}
 
 		/// <summary>Not on the main thread. The small picture holds metal, glow and gloss in its three colours: Unity's shader wants
 		/// metal with gloss in the alpha, and the glow as a picture of its own, in the monster's own colour there.</summary>
-		static Worked Work(byte[][] files)
+		static Worked Work(byte[][] files, bool ghostly)
 		{
 			var w = new Worked(); using (var s = new DeflateStream(new MemoryStream(files[0]), CompressionMode.Decompress)) w.Shape = MonsterShape.Read(s); w.Boxes = BoxesOf(w.Shape);
 			w.Colours = MonsterPictures.Read(files[1]); w.ColoursPacked = MonsterPictures.Pack(w.Colours, false); w.Bumps = MonsterPictures.Read(files[2]); w.BumpsPacked = MonsterPictures.Pack(w.Bumps, true);
@@ -99,11 +105,17 @@ namespace DynamicIslands.Editor
 			w.ShineW = m.W; w.ShineH = m.H; w.Shine = new Color32[m.W * m.H]; var g = new byte[m.Rgb.Length]; bool any = false;
 			for (int i = 0, k = 0; k < g.Length; i++, k += 3)
 			{
-				byte metal = m.Rgb[k], e = m.Rgb[k + 1]; w.Shine[i] = new Color32(metal, metal, metal, m.Rgb[k + 2]); if (e < 12) continue;
+				byte metal = ghostly ? (byte)0 : m.Rgb[k], e = m.Rgb[k + 1]; w.Shine[i] = new Color32(metal, metal, metal, m.Rgb[k + 2]); if (e < 12) continue;
 				any |= e > 40; for (int c = 0; c < 3; c++) g[k + c] = (byte)(small.Rgb[k + c] * e / 255);
 			}
 			if (any) { w.Glow = new MonsterPictures.Pixels { W = m.W, H = m.H, Rgb = g }; w.GlowPacked = MonsterPictures.Pack(w.Glow, false); }
+			if (ghostly) w.Clear = MonsterPictures.PackClear(w.Colours, w.ColoursPacked, m);
 			return w;
+		}
+
+		static Texture2D Clear(string name, Worked w)
+		{
+			var t = new Texture2D(w.Colours.W, w.Colours.H, TextureFormat.DXT5, true, false) { name = "CI_" + name, anisoLevel = 4, filterMode = FilterMode.Trilinear }; t.LoadRawTextureData(w.Clear); t.Apply(false, true); return t;
 		}
 
 		static Texture2D Picture(string name, MonsterPictures.Pixels p, TextureFormat format, byte[] packed, bool linear)
@@ -182,7 +194,7 @@ namespace DynamicIslands.Editor
 			if (!load && !MonsterLooks.Loaded(k.Name)) return false;
 			MonsterLooks.Look l = MonsterLooks.Want(k); if (!l.Ready) return l.Failed;
 			Transform marker = transform.Find("Marker"); if (marker != null) { marker.gameObject.SetActive(false); marker.name = "Gone"; if (Application.isPlaying) Destroy(marker.gameObject); }
-			var go = new GameObject("Model"); go.layer = gameObject.layer; go.transform.SetParent(transform, false); go.AddComponent<MeshFilter>().sharedMesh = l.Mesh; go.AddComponent<MeshRenderer>().sharedMaterial = l.Material;
+			var go = new GameObject("Model"); go.layer = gameObject.layer; go.transform.SetParent(transform, false); go.AddComponent<MeshFilter>().sharedMesh = l.Mesh; l.PutOn(go.AddComponent<MeshRenderer>());
 			BoxCollider box = go.AddComponent<BoxCollider>(); box.center = l.Mesh.bounds.center; box.size = l.Mesh.bounds.size;
 			return true;
 		}

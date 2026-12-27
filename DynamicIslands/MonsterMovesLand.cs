@@ -30,6 +30,8 @@ namespace DynamicIslands.Editor
 				case "Swordfish": return new SwordfishMoves(s);
 				case "SeaTurtle": return new TurtleMoves(s);
 				case "SeaSerpent": return new SerpentMoves(s);
+				case "Ghost": return new GhostMoves(s);
+				case "Banshee": return new BansheeMoves(s);
 			}
 			throw new ArgumentException("no such monster: " + name);
 		}

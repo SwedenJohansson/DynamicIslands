@@ -4,7 +4,7 @@ namespace Sculpt {
 /// <summary>sculpt icon name...: an inventory picture (256 x 256, see-through round it) next to its model (Name_i.png), and all of them on one sheet to look at.</summary>
 public static partial class Program {
   /// <summary>From where, and turned how much in the picture (degrees).</summary>
-  static readonly Dictionary<string, (V, float)> From = new Dictionary<string, (V, float)> { ["ItemShellPlate"] = (new V(.3f, .75f, 1), -8), ["ItemThickHide"] = (new V(.22f, .30f, 1), -10), ["ItemSwordBill"] = (new V(.25f, .1f, 1), -45), ["GearBillSword"] = (new V(.2f, .1f, 1), -45), ["ItemSerpentScale"] = (new V(.12f, .2f, 1), 0),
+  static readonly Dictionary<string, (V, float)> From = new Dictionary<string, (V, float)> { ["ItemShellPlate"] = (new V(.3f, .75f, 1), -8), ["ItemGhostCloth"] = (new V(.35f, .25f, 1), 8), ["GearGhostCloak"] = (new V(-.55f, .22f, 1), 0), ["ItemThickHide"] = (new V(.22f, .30f, 1), -10), ["ItemSwordBill"] = (new V(.25f, .1f, 1), -45), ["GearBillSword"] = (new V(.2f, .1f, 1), -45), ["ItemSerpentScale"] = (new V(.12f, .2f, 1), 0),
     ["FoodCrabLegs"] = (new V(.25f, 1.1f, 1), -14), ["FoodCrocodileSteak"] = (new V(.2f, 1.5f, 1), -12), ["FoodSwordfishSteak"] = (new V(.2f, 1.5f, 1), -12), ["FoodSerpentSteak"] = (new V(.2f, 1.4f, 1), -12), ["FoodToadLegs"] = (new V(.2f, .2f, 1), 0), ["FoodEelFillet"] = (new V(.3f, 1.2f, 1), -24) };
   static readonly List<string> drawn = new List<string>();
   /// <summary>Monsters whose head is worn (MonsterGear): the picture shows only that.</summary>

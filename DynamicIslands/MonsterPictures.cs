@@ -151,6 +151,21 @@ namespace DynamicIslands.Editor
 			}
 		}
 
+		/// <summary>A ghost's colours with how much is there in the alpha (DXT5): the small picture's first channel says how much is not.</summary>
+		public static byte[] PackClear(Pixels colours, byte[] packed, Pixels small)
+		{
+			var a = new Pixels { W = colours.W, H = colours.H, Rgb = new byte[colours.W * colours.H * 3] };
+			for (int y = 0; y < a.H; y++) for (int x = 0; x < a.W; x++)
+			{
+				float u = Math.Max(0f, (x + 0.5f) * small.W / a.W - 0.5f), v = Math.Max(0f, (y + 0.5f) * small.H / a.H - 0.5f); int i = (int)u, j = (int)v, i2 = Math.Min(small.W - 1, i + 1), j2 = Math.Min(small.H - 1, j + 1); u -= i; v -= j;
+				float t = (small.Rgb[(j * small.W + i) * 3] * (1f - u) + small.Rgb[(j * small.W + i2) * 3] * u) * (1f - v) + (small.Rgb[(j2 * small.W + i) * 3] * (1f - u) + small.Rgb[(j2 * small.W + i2) * 3] * u) * v;
+				a.Rgb[(y * a.W + x) * 3] = (byte)(255.5f - t);
+			}
+			// (its first half of 16 bytes is a DXT5 block's alpha, and a DXT1 block its colours)
+			byte[] two = Pack(a, true), o = new byte[two.Length]; for (int b = 0; b * 16 < o.Length; b++) { Buffer.BlockCopy(two, b * 16, o, b * 16, 8); Buffer.BlockCopy(packed, b * 8, o, b * 16 + 8, 8); }
+			return o;
+		}
+
 		/// <summary>One channel of 4 x 4 pixels: its highest and lowest, and for each pixel which of the eight steps between them.</summary>
 		static void One(byte[] b, int c, byte[] o, int at)
 		{

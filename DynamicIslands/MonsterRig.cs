@@ -296,6 +296,7 @@ namespace DynamicIslands.Editor
 		public Vector3 ToOwn(Vector3 w) => Quaternion.AngleAxis(-Yaw, Vector3.up) * (w - At) / Scale;
 		protected static float Near(float rate, float dt) => 1f - Mathf.Exp(-rate * dt);
 		protected static float Wave(float x) => Mathf.Sin(x * 2f * Mathf.PI);
+		public static float Ease(float a, float b, float x) => Smooth(a, b, x);
 		protected static float Smooth(float a, float b, float x) { x = Mathf.Clamp01((x - a) / (b - a)); return x * x * (3f - 2f * x); }
 		protected float GroundAt(Vector3 w) => Ground == null ? At.y : Ground(w);
 		public bool Dead => DeadTime >= 0f;

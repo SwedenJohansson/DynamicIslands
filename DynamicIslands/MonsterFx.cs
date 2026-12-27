@@ -59,8 +59,8 @@ namespace DynamicIslands.Editor
 			MonsterSounds.Play(b.Kind, "hit" + act, at + fwd * a.Ahead * s, s);
 			switch (a.Reach)
 			{
-				case MonsterReach.Throw: MonsterBoulder.Throw(b, a, b.Joint("aR3"), b.ActTarget); return;
-				case MonsterReach.Ring: { Vector3 c = b.OnGround(at + fwd * 0.9f * s); MonsterRing.Start(b, a, c); Dust(c, 1.5f * s, 26, Stone); Shake(c, 0.5f * s); return; }
+				case MonsterReach.Throw: if (b.Kind.Ghostly) return; MonsterBoulder.Throw(b, a, b.Joint("aR3"), b.ActTarget); return;
+				case MonsterReach.Ring: { Vector3 c = b.OnGround(at + fwd * 0.9f * s); MonsterRing.Start(b, a, c); if (b.Kind.Ghostly) { Wail(b.Joint("jaw"), s); Shake(c, 0.7f * s); return; } Dust(c, 1.5f * s, 26, Stone); Shake(c, 0.5f * s); return; }
 				case MonsterReach.Cloud: MonsterCloud.Start(b, a, b.Kind.Water ? b.Middle + fwd * a.Ahead * s : at + fwd * a.Ahead * s + Vector3.up * 0.9f * s); return;
 				case MonsterReach.Dash: case MonsterReach.None: return;
 				case MonsterReach.Coil:
@@ -112,7 +112,7 @@ namespace DynamicIslands.Editor
 			MonsterAttack a = act >= 0 && act < b.Kind.Attacks.Length ? b.Kind.Attacks[act] : null;
 			if (a != null && a.Reach == MonsterReach.Coil) { Hold(b, a, t); return; }
 			if (a == null || a.Reach != MonsterReach.Dash) return;
-			if (t < a.GoFrom) { b.DashAt = b.Middle + b.Holder.forward * a.Ahead * b.Scale; return; }
+			if (t < a.GoFrom) { b.DashAt = b.Middle + b.Holder.forward * a.Ahead * b.Scale; b.DashFrom = b.Middle; return; }
 			bool last = t > a.GoTo + 0.06f; if (last && b.DashAt == null) return;
 			if ((b.Kind.Name == "Lion" || b.Kind.Name == "Crocodile" || b.Kind.Name == "Gorilla") && UnityEngine.Random.value < 0.4f) Dust(b.OnGround(b.transform.position - b.Holder.forward * 0.6f * b.Scale), 0.5f * b.Scale, 3, Sand);
 			// (the whole way since the last frame counts: on a slow machine it is metres further at once)
@@ -121,6 +121,8 @@ namespace DynamicIslands.Editor
 			Vector3 chest = me.FeetPosition + Vector3.up * 0.9f, way = head - was; float along = way.sqrMagnitude > 0.0001f ? Mathf.Clamp01(Vector3.Dot(chest - was, way) / way.sqrMagnitude) : 1f; Vector3 d = chest - (was + way * along);
 			if (!b.Kind.Water) { if (Mathf.Abs(d.y) > b.Kind.Height * 0.5f * s + 0.9f) return; d.y = 0f; }
 			if (d.magnitude > a.Radius * s + 0.3f || Between(b, was + way * along - b.Holder.forward * a.Ahead * s, chest)) return;
+			// (a ghost flies through walls, but one who got behind a wall in time is safe from it)
+			if (b.Kind.Ghostly && !MonsterGhost.Way(b.DashFrom, chest)) return;
 			b.Struck = true; Strike(b, a, b.transform.position);
 		}
 
@@ -129,6 +131,7 @@ namespace DynamicIslands.Editor
 		{
 			MonsterAttack a = b.Act >= 0 && b.Act < b.Kind.Attacks.Length ? b.Kind.Attacks[b.Act] : null; if (a == null) return;
 			if (a.Reach == MonsterReach.Line) { MonsterMark.Line(b, b.transform.position, to, a.Radius * b.Scale, 1.1f / b.Slow); return; }
+			if (b.Kind.Ghostly && a.Reach == MonsterReach.Throw) { b.Ghost?.Aims.Add(to); MonsterMark.Spot(b, to, a.Radius * b.Scale, a.Locks / b.Slow + MonsterFlung.Flight(b.Middle, to)); return; }
 			float wait = a.Reach == MonsterReach.Throw ? 1.5f : 0.8f / b.Slow;
 			MonsterMark.Spot(b, to, a.Radius * b.Scale, wait);
 		}
@@ -183,7 +186,8 @@ namespace DynamicIslands.Editor
 			{ "StoneGiant", new[] { new Color(0.52f, 0.51f, 0.48f), new Color(0.36f, 0.35f, 0.34f) } },
 			{ "StrawMan", new[] { new Color(0.93f, 0.77f, 0.33f), new Color(0.76f, 0.56f, 0.20f) } },
 			{ "Snapvine", new[] { new Color(0.45f, 0.72f, 0.20f), new Color(0.24f, 0.46f, 0.13f) } }, { "DuskMoth", new[] { new Color(0.66f, 0.46f, 0.86f), new Color(0.86f, 0.74f, 0.92f) } },
-			{ "StormJelly", new[] { new Color(0.62f, 0.90f, 1f), new Color(0.85f, 0.75f, 1f) } }
+			{ "StormJelly", new[] { new Color(0.62f, 0.90f, 1f), new Color(0.85f, 0.75f, 1f) } },
+			{ "Ghost", new[] { new Color(0.70f, 0.95f, 0.92f, 0.35f), new Color(0.82f, 0.95f, 0.93f) } }, { "Banshee", new[] { new Color(0.72f, 0.86f, 0.98f, 0.35f), new Color(0.84f, 0.92f, 0.98f) } }
 		};
 		public static bool Bleeds(string kind) { return !chips.ContainsKey(kind); }
 
@@ -199,6 +203,21 @@ namespace DynamicIslands.Editor
 		{
 			if (Far(at)) return;
 			for (int i = 0; i < n; i++) Emit(Puffs, at + UnityEngine.Random.insideUnitSphere * r * 0.5f, UnityEngine.Random.insideUnitSphere * 1.6f + Vector3.up * 0.6f, new Color(0.85f, 0.96f, 1f, 0.7f), UnityEngine.Random.Range(0.05f, 0.22f), UnityEngine.Random.Range(0.5f, 1.3f));
+		}
+
+		/// <summary>Something thrown breaks: pieces and a little dust.</summary>
+		public static void Break(Vector3 at, Color c, float r, int n)
+		{
+			if (Far(at)) return;
+			for (int i = 0; i < n; i++) Emit(Bits, at + UnityEngine.Random.insideUnitSphere * 0.12f, UnityEngine.Random.insideUnitSphere * 2.2f + Vector3.up * UnityEngine.Random.Range(1f, 2.6f), new Color(c.r, c.g, c.b, 1f) * UnityEngine.Random.Range(0.7f, 1f), UnityEngine.Random.Range(0.04f, 0.12f) * r + 0.02f, UnityEngine.Random.Range(0.5f, 0.9f));
+			for (int i = 0; i < n / 3; i++) Emit(Puffs, at, UnityEngine.Random.insideUnitSphere * 0.8f + Vector3.up * 0.3f, new Color(c.r, c.g, c.b, 0.28f), 0.45f * r, UnityEngine.Random.Range(0.4f, 0.8f));
+		}
+
+		/// <summary>A scream one can see: the air runs away from her mouth in all directions.</summary>
+		static void Wail(Vector3 at, float s)
+		{
+			if (Far(at)) return;
+			for (int k = 0; k < 3; k++) for (int i = 0; i < 26; i++) { float a = i * Mathf.PI * 2f / 26f + k * 0.12f; Vector3 d = new Vector3(Mathf.Cos(a), (k - 1) * 0.22f, Mathf.Sin(a)); Emit(Puffs, at + d * 0.3f * s, d * (9f + 2.5f * k) * s, new Color(0.78f, 0.94f, 0.96f, 0.22f), UnityEngine.Random.Range(0.35f, 0.7f) * s, UnityEngine.Random.Range(0.5f, 0.8f)); }
 		}
 
 		/// <summary>The jelly's shock: a ball of light that flies apart.</summary>
@@ -307,6 +326,8 @@ namespace DynamicIslands.Editor
 	sealed class MonsterRing : MonsterThing
 	{
 		float r, puff; bool hit; public static void Start(MonsterBody b, MonsterAttack a, Vector3 at) { MonsterRing m = Make<MonsterRing>("MonsterRing", b, a, at); m.r = 0.5f * b.Scale; m.Begin(); }
+		/// <summary>A wail's ring: cold light, no stones.</summary>
+		bool Pale { get { return Of != null && Of.Kind.Ghostly; } }
 		Mesh mesh; const int N = 48; Vector3[] v; Color[] c; float[] high; static Material material;
 		void Begin()
 		{
@@ -320,19 +341,19 @@ namespace DynamicIslands.Editor
 			{
 				float a = i * Mathf.PI * 2f / N; Vector3 d = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)); if ((Time.frameCount + i) % 3 == 0 || T == 0f) high[i] = Ground(transform.position + d * r, 1.6f, 2.5f) - transform.position.y;
 				v[i] = d * Mathf.Max(0.05f, r - 0.7f * Size) + Vector3.up * (high[i] + 0.05f); v[N + i] = d * r + Vector3.up * (high[i] + h); v[2 * N + i] = d * (r + 0.22f * Size) + Vector3.up * (high[i] + 0.03f);
-				c[i] = new Color(0.80f, 0.72f, 0.58f, 0f); c[N + i] = new Color(0.86f, 0.78f, 0.62f, on); c[2 * N + i] = new Color(0.55f, 0.48f, 0.38f, on * 0.7f);
+				c[i] = Pale ? new Color(0.62f, 0.90f, 0.92f, 0f) : new Color(0.80f, 0.72f, 0.58f, 0f); c[N + i] = Pale ? new Color(0.78f, 0.97f, 0.97f, on) : new Color(0.86f, 0.78f, 0.62f, on); c[2 * N + i] = Pale ? new Color(0.45f, 0.72f, 0.80f, on * 0.7f) : new Color(0.55f, 0.48f, 0.38f, on * 0.7f);
 			}
 			mesh.vertices = v; mesh.colors = c; mesh.RecalculateBounds();
 		}
 		void Update()
 		{
 			float dt = Time.deltaTime, was = r; T += dt; r += 7.5f * Mathf.Lerp(1f, Size, 0.5f) * dt; Draw(); puff += dt;
-			if (puff > 0.05f) { puff = 0f; for (int i = 0; i < 7; i++) { float a = UnityEngine.Random.value * Mathf.PI * 2f; Vector3 d = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)); MonsterFx.Emit(MonsterFx.Puffs, transform.position + d * r + Vector3.up * 0.2f, d * 1.2f + Vector3.up * 0.8f, MonsterFx.Stone, 0.6f, 0.6f); } }
+			if (puff > 0.05f) { puff = 0f; for (int i = 0; i < 7; i++) { float a = UnityEngine.Random.value * Mathf.PI * 2f; Vector3 d = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)); MonsterFx.Emit(MonsterFx.Puffs, transform.position + d * r + Vector3.up * 0.2f, d * 1.2f + Vector3.up * (Pale ? 0.3f : 0.8f), Pale ? new Color(0.75f, 0.95f, 0.96f, 0.22f) : MonsterFx.Stone, 0.6f, 0.6f); } }
 			Vector3 feet; bool ground;
 			if (!hit && Of != null && MonsterFx.Feet(out feet, out ground))
 			{
 				Vector3 d = feet - transform.position; float up = feet.y - Ground(feet, 0.6f, 2.5f), m = new Vector2(d.x, d.z).magnitude;
-				if (Mathf.Abs(d.y) < 2.4f && m > was - A.Radius * Size && m < r + A.Radius * 0.5f && (ground || up < 0.22f)) { hit = true; MonsterFx.Struck(Of, A, transform.position); }
+				if (Mathf.Abs(d.y) < 2.4f && m > was - A.Radius * Size && m < r + A.Radius * 0.5f && (ground || up < 0.22f) && (!Pale || MonsterGhost.Way(transform.position + Vector3.up * 1.2f, feet + Vector3.up * 1.0f))) { hit = true; MonsterFx.Struck(Of, A, transform.position); }
 			}
 			if (r > A.Ahead * Size) Destroy(gameObject);
 		}

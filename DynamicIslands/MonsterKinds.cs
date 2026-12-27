@@ -46,6 +46,12 @@ namespace DynamicIslands.Editor
 		public float Wakes;
 		/// <summary>Doesn't move while a player looks at it.</summary>
 		public bool Shy;
+		/// <summary>A ghost: floats, needs no ground it can walk on, goes through walls and furniture, is half see-through (MonsterGhosts.cs).</summary>
+		public bool Ghostly;
+		/// <summary>A ghost that stays on its own side of the walls round its spot.</summary>
+		public bool KeepsRoom;
+		/// <summary>Always counts as a boss for what it leaves, whatever its builder set.</summary>
+		public bool Great;
 		public float Length, Height, Radius;
 		/// <summary>The model over and under its own point: those in the water are built round it, the others stand on it (Mid: where to aim, 0: half its height).</summary>
 		public float Mid, High, Low;
@@ -63,7 +69,7 @@ namespace DynamicIslands.Editor
 	}
 
 	/// <summary>
-	/// The mod's own monsters (thirteen for land, six for water), each with its place among Raft's animals (the table is in
+	/// The mod's own monsters (fifteen for land, two of them ghosts, and seven for water), each with its place among Raft's animals (the table is in
 	/// _ProjectDocs/plans/monsters/MONSTERS.md: Raft's own numbers were read out of the running game with CIMonsterTable).
 	/// </summary>
 	public static class MonsterKinds
@@ -318,6 +324,33 @@ namespace DynamicIslands.Editor
 				},
 				Loot = L("Raw_GenericMeat 2-4", "Leather 1-3 60", "SeaVine 1-3 40", "Raw_Mackerel 1-2 30", "Raw_Pomfret 1-2 25", "SilverAlgae 1-2 30", "Scrap 1-3 30", "MetalOre 1-2 22", "CopperOre 1-2 20", "Glass 1-2 15", "TitaniumOre 1-1 6"),
 				Sounds = S("idle", "wildlife/anglerfish/af_swim|0.4|0.5", "notice", "wildlife/bear/bear_roar|0.5|1.45+wildlife/anglerfish/af_swim|0.8|0.6", "hurt", "wildlife/shark/shark_stabbed|0.9|0.75", "die", "wildlife/shark/shark_stabbed|1|0.55+wildlife/anglerfish/af_die|0.7|0.6", "act0", "wildlife/anglerfish/af_swim|1|0.9+wildlife/pufferfish/pf_cloud|0.5|1.3", "hit0", "wildlife/anglerfish/af_bite|1|0.75+wildlife/shark/shark_splash|0.5|0.8", "act1", "wildlife/anglerfish/af_swim|1|0.55", "hit1", "weapons/machete|0.9|0.45+wildlife/shark/shark_splash|0.9|0.6", "act2", "wildlife/bear/bear_roar|0.55|1.3+wildlife/pufferfish/pf_expand|0.8|0.6", "hit2", "wildlife/pufferfish/pf_expand|1|0.5+wildlife/anglerfish/af_swim|0.7|0.5", "act3", "wildlife/anglerfish/af_stabbed|0.9|0.8+wildlife/pufferfish/pf_bubble|1|0.6"),
+			},
+			new MonsterKind
+			{
+				Name = "Ghost", Label = "Ghost", Ghostly = true, Hint = "drifts through walls and doors, and can hardly be seen until it strikes: it turns solid and wails a second before. Made for rooms: it needs only its spot on the floor, and with a trigger zone set it never leaves that zone",
+				Length = 0.9f, Height = 1.9f, Mid = 1.25f, Radius = 0.4f, Health = 50f, Walk = 0.9f, Run = 2.7f, Turn = 260f, Sight = 12f, Leash = 12f,
+				Attacks = new[]
+				{
+					new MonsterAttack { Act = 0, Reach = MonsterReach.Arc, From = 0f, To = 2.7f, Radius = 1.9f, Angle = 80f, Damage = 10f, Pause = 3.4f, Weight = 1.4f, Locks = 0.38f, Push = 2f },
+					new MonsterAttack { Act = 1, Reach = MonsterReach.Dash, From = 1.8f, To = 5.5f, Ahead = 0.3f, Radius = 0.6f, Damage = 12f, Pause = 4.6f, Weight = 1f, Locks = 0.32f, GoFrom = 0.95f, GoTo = 1.6f, GoSpeed = 9f },
+				},
+				Loot = L("Wool 1-1", "Rope 1-1 30", "Nail 1-2 25", "Scrap 1-1 15"),
+				Sounds = S("idle", "char/lowbreath|0.5|0.6", "notice", "wildlife/whale/whale_idle|0.35|1.8", "hurt", "wildlife/llama/llama_distressed|0.45|0.6", "die", "wildlife/whale/whale_call|0.5|1.5+char/lowbreath|0.9|0.5", "act0", "wildlife/whale/whale_call|0.55|2.1", "hit0", "char/throw|0.8|0.55", "act1", "wildlife/whale/whale_call|0.55|2.4", "hit1", "char/throw|1|0.45", "shroud", "crafting/plant_plant|0.4|0.6"),
+			},
+			new MonsterKind
+			{
+				Name = "Banshee", Label = "Banshee", Ghostly = true, KeepsRoom = true, Great = true, Hint = "a boss for a hall: her wail runs out as a ring that throws you back (jump it, or stand behind something), plates, books and chairs fly at marked spots, and she glides straight across the room. She stays between the walls round her spot",
+				Length = 1.3f, Height = 2.4f, Mid = 1.45f, Radius = 0.6f, Health = 480f, Walk = 0.8f, Run = 2.5f, Turn = 200f, Sight = 16f, Leash = 12f,
+				Attacks = new[]
+				{
+					new MonsterAttack { Act = 0, Reach = MonsterReach.Ring, From = 0f, To = 5f, Ahead = 6.5f, Radius = 0.55f, Damage = 14f, Pause = 7f, Weight = 1.5f, Push = 9f, Lift = 3f },
+					new MonsterAttack { Act = 1, Reach = MonsterReach.Throw, From = 2.5f, To = 16f, Radius = 1.05f, Damage = 12f, Pause = 5f, Weight = 1.6f, Locks = 0.4f, Push = 3f },
+					new MonsterAttack { Act = 2, Reach = MonsterReach.Dash, From = 2f, To = 9f, Ahead = 0.4f, Radius = 0.8f, Damage = 18f, Pause = 5.5f, Weight = 1.3f, Locks = 0.35f, GoFrom = 0.95f, GoTo = 1.7f, GoSpeed = 12f, Push = 5f },
+					new MonsterAttack { Act = 3, Reach = MonsterReach.Throw, From = 0f, To = 16f, Radius = 1.05f, Damage = 12f, Pause = 12f, Weight = 2f, Locks = 0.4f, Push = 3f, Boss = true },
+				},
+				Loot = L("Wool 2-3", "Rope 1-2 60", "Nail 2-4 50", "Scrap 1-3 40", "Flower_Blue 1-2 30"),
+				Sounds = S("idle", "wildlife/whale/whale_idle|0.3|1.5", "notice", "wildlife/whale/whale_call|0.6|1.5", "hurt", "wildlife/llama/llama_distressed|0.6|0.75", "die", "wildlife/whale/whale_call|0.9|1.2+amb/wreck_creaks|0.7|1.2", "act0", "char/lowbreath|1|0.7", "hit0", "wildlife/whale/whale_call|1|1.9+wildlife/whale/whale_call|0.6|2.6", "act1", "raft/door/door_squeal|0.6|0.7", "hit1", "char/throw|0.9|0.8", "act2", "wildlife/whale/whale_call|0.6|2.2", "hit2", "char/throw|1|0.45", "act3", "wildlife/whale/whale_call|0.9|1.4+raft/door/door_squeal|0.7|0.6", "hit3", "char/throw|0.9|0.8",
+					"plate", "coll/armor|0.8|1.6", "book", "coll/container|0.8|0.8", "chair", "wildlife/boss/boss_smash_barrel|0.7|1.1", "shroud", "crafting/plant_plant|0.4|0.6"),
 			},
 		};
 

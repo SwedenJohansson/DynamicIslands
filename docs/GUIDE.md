@@ -1700,7 +1700,7 @@ turtle, stingray, dolphin, whale.
   beast a phase that calls 2 more and says "The beast roars in fury". Everyone sees it: the host runs it, and hits from
   any player count.
 
-**The mod's own monsters** (new; marked **NEW** in the browser): twenty monsters made for Custom Islands, with their own
+**The mod's own monsters** (new; marked **NEW** in the browser): twenty-two monsters made for Custom Islands, with their own
 models, movements and attacks. They stand between Raft's animals in the lists **Animals: hostile** and **Sea creatures** and have the same settings: herd, health,
 damage, speed, size, respawn, zone, colour, boss phase. Every attack shows before it comes, and every one can be avoided:
 
@@ -1719,6 +1719,8 @@ damage, speed, size, respawn, zone, colour, boss phase. Every attack shows befor
 | **Crocodile** | lies still like a log; rushes with open jaws, snaps, swings its heavy tail round | it turns slowly: keep to its side, and step back when the tail swings |
 | **Giant scorpion** | grips with its claws, strikes over its head with its tail | step aside when the tail draws back |
 | **Silverback** | beats its chest, charges, brings both fists down | step aside, or back when it rises |
+| **Ghost** | drifts round you, hardly to be seen; turns solid and wails, then grabs or rushes through you. Walls, doors and furniture don't stop it | when it turns solid and wails, step back or aside. It can only hit you, and be hit, when nothing stands between you |
+| **Banshee** | the ghosts' lady, a boss for a hall: her wail runs out over the floor as a ring and throws you back; plates, books and chairs fly at you; she glides straight across the room | jump over the ring or stand behind something, keep moving while things fly, step aside when she draws back |
 | **Lantern eel** (water) | strikes when the lights along its sides go out | swim aside when it turns dark |
 | **Hammer shrimp** (water) | cocks its two hammers and punches | keep to its sides |
 | **Storm jelly** (water) | glows brighter and brighter, then sends out a shock all around | swim away in time |
@@ -1733,7 +1735,7 @@ seeds, a silverback fruit, a giant toad whatever it has swallowed. All players s
 
 #### Monster gear
 
-Twelve of the monsters also carry a **material** that nothing else in the sea gives, and things can be made of it.
+Fourteen of the monsters also carry a **material** that nothing else in the sea gives, and things can be made of it.
 
 1. **Beat one.** Its material is on the body: 1 or 2 on a normal one, 3 to 5 on a boss. On the first one you beat is a **blueprint** too,
    and on every one after it until somebody has picked one up.
@@ -1750,10 +1752,11 @@ Twelve of the monsters also carry a **material** that nothing else in the sea gi
 | **Storm gel** | storm jelly | An ordinary **battery**, out of storm gel, copper and plastic. Raft's own recipe stays as it is |
 | **Sword bill** | swordfish | **Bill sword:** hits as hard as the titanium sword, from half again as far |
 | **Serpent scale** | sea serpent | **Serpent suit:** you swim 10 % faster and your breath lasts 10 % longer |
+| **Ghost cloth** | ghost (about every second one), banshee (always 3) | **Ghost cloak:** monsters on land notice you only from half as far. It works on the mod's own monsters, not on Raft's animals |
 
 **All of it wears out** as Raft's things do: armour by being hit, the runner's boots by running, the spring boots by jumping, the
-serpent suit by swimming, the lamp while it is lit, the sword with each hit. Head, chest and feet hold one thing each, so you choose:
-the spring boots or the runner's boots, the serpent suit or the shell armor.
+serpent suit by swimming, the lamp while it is lit, the sword with each hit, the ghost cloak while a monster is near. Head, chest and feet hold one thing each, so you choose:
+the spring boots or the runner's boots, the serpent suit, the shell armor or the ghost cloak.
 
 **New meats:** crab legs, crocodile steaks, toad legs, eel fillets, swordfish steaks and serpent steaks. They cook on every grill that
 takes Raft's own meat.
@@ -1770,10 +1773,18 @@ As a **boss** (size ×1.5 or so, more health, a **boss phase**) the giant crab, 
 crocodile, giant scorpion, silverback, hammer shrimp, giant octopus and sea serpent fit best; in their boss phase all of them attack faster, and the straw man, the giant
 scorpion, the silverback, the hammer shrimp, the giant octopus and the sea serpent get an attack more. Health ×3.5 to ×5 is a
 good fight (the stone giant has plenty: at most ×3), damage ×1.25. A bigger one swings slower, so there is still time to get away.
+The banshee is a boss as she is (480 health, a fourth attack in her boss phase): leave her health at ×1.
+
+**Ghosts in a house:** the ghost and the banshee need no ground to walk on, so they work in rooms you build of blocks, upstairs too.
+Put the spot on the floor of the room with half a metre free round it: that floor is the storey they stay on. A ghost keeps
+within 12 metres of its spot; give it a trigger zone (**zone**) and it comes when a player enters the zone, and never leaves the zone
+again. A room of 4 x 4 m with an ordinary ceiling is enough. The banshee stays between the walls round her spot: give her a hall, 10 x 10 m or
+more and 5 m high. Let her boss phase call **ghosts**. In the dark, with a candle or two, all of it looks best.
+
 Walking monsters keep to the land, but a giant crab placed on the sea floor walks there. In a recipe: `place Creature_GiantCrab`,
 `Creature_Lion`, `Creature_Frosthorn`, `Creature_Snapvine`, `Creature_StoneGiant`, `Creature_CaveCrawler`, `Creature_DuskMoth`,
 `Creature_Warhorse`, `Creature_StrawMan`, `Creature_GiantToad`, `Creature_Crocodile`, `Creature_GiantScorpion`, `Creature_Gorilla`,
-`Creature_GulperEel`, `Creature_MantisShrimp`, `Creature_StormJelly`, `Creature_GiantOctopus`, `Creature_Swordfish`, `Creature_SeaTurtle`,
+`Creature_Ghost`, `Creature_Banshee`, `Creature_GulperEel`, `Creature_MantisShrimp`, `Creature_StormJelly`, `Creature_GiantOctopus`, `Creature_Swordfish`, `Creature_SeaTurtle`,
 `Creature_SeaSerpent`;
 a **defeat** quest step takes their names as they stand in the table. Players with an older version of the mod see such an island without
 them. In a Peaceful world they walk about and leave players alone, like Raft's animals.

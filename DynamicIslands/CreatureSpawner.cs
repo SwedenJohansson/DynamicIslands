@@ -488,7 +488,10 @@ namespace DynamicIslands.Editor
 				if (n > 1 || summon)
 				{
 					float a = i * Mathf.PI * 2f / Mathf.Max(1, n), r = HerdRadius * Mathf.Max(1f, ObjectProps.Size(p.Props)) * (summon ? 1.5f : 1f);
-					pos += new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a)) * r;
+					Vector3 out1 = new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a)); RaycastHit wall;
+					// (ghosts need no ground, but one called up in a room comes up in that room)
+					if (kind.Monster != null && kind.Monster.Ghostly && Physics.Raycast(centre + Vector3.up * 1.2f, out1, out wall, r + 0.5f, LayerMasks.MASK_Obstruction, QueryTriggerInteraction.Ignore)) r = Mathf.Max(0.3f, wall.distance - 0.5f);
+					pos += out1 * r;
 				}
 				if (kind.Monster != null ? AgentTypeOf(host, kind, ObjectProps.Size(props)).HasValue : prefab.GetComponentInChildren<NavMeshAgent>(true) != null)
 				{
