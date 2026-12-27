@@ -371,4 +371,10 @@ prop treasure8817 treasure.loot=TitaniumOre*3
 
 # (c3 round 4, 11-21 c3z38: a Bush2 by the west shore stood 0.74 m under the island's sea level - a flying island leaves it out)
 clear at -60 45 r=34 all only=^(Bush2?|SmallBush_\d+)$ below=-0.45
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# hut
+place Placeable_Cupboard_Small - at -61.23 45.98 h=39.982 sit yaw=90
+place Placeable_Lantern_Metal - at -61.26 46.13 h=40.903 sit yaw=5
+place TP_Moontown_Barrel01 - at -61.08 45.14 h=39.982 sit yaw=90
+# --- end of the furniture
 save The Lodestone Array

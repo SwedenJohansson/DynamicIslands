@@ -372,4 +372,11 @@ clear at 0 0 r=120 all below=0 only=(?i)^(smallboulder|bigboulder|caravanisland_
 
 # (12-24: the generator's bamboo, its ground cut away under it by the den and the shore: it stood in the air)
 clear at 55.2 -20.7 r=1.2 all only=^Bamboo_1
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# camp
+place "Box Small" - at -58.95 0.87 h=27.988 sit yaw=90
+place Placeable_Lantern_Metal - at -59.14 0.64 h=28.874 sit yaw=268
+place TP_Moontown_Barrel01 - at -56.94 -1.08 h=27.988 sit
+place Placeable_FirewoodRack - at -59.09 -0.02 h=27.988 sit yaw=90
+# --- end of the furniture
 save Pendulum Isle

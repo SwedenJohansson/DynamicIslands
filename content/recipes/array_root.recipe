@@ -292,5 +292,28 @@ quest done=The crown is dark and the root is still. The gravity sea is calm.
 quest reward=TitaniumIngot*4;MetalIngot*5;Battery*2
 
 # ground, plants and leaves out of the rooms and off the bridges
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# hut
+place Placeable_Cupboard_Small - at 53.77 40.98 h=38.993 sit yaw=90
+place Placeable_Lantern_Metal - at 53.74 41.02 h=39.915 sit yaw=188
+place UT_MarketBasket01 - at 55.99 39.14 h=38.993 sit yaw=270
+place TangaroaBucket - at 53.78 40.26 h=38.993 sit yaw=90
+# derelict
+place "VG_DecorationPrefabBase_Closet Variant" - at -55.07 -41.12 h=3.010 sit yaw=90
+place "Balboa_DecorationPrefabBase_Trash Bag 2" - at -52.36 -38.94 h=3.016 sit yaw=270
+place "VG_DecorationPrefabBase_Plants_Destroyed_2 Variant" - at -54.64 -38.91 h=3.010 sit yaw=180
+place Placeable_Chair_Basic - at -57.68 -38.79 h=3.014 sit yaw=90
+place Trashcan_01 - at -54.53 -41.01 h=3.010 sit yaw=90
+place Shelf_Empty_02 - at -56.64 -38.57 h=3.010 sit yaw=180
+place Painting_05 - at -54.60 -38.60 h=4.210 sit
+# home
+place Placeable_Cupboard_Medium - at -24.66 -25.05 h=4.197 sit yaw=90
+place Placeable_Lantern_Metal - at -24.72 -24.81 h=5.610 sit yaw=358
+place Placeable_Bookpile - at -24.60 -25.31 h=5.610 sit yaw=179
+place Drawer_01 - at -24.94 -23.80 h=4.197 sit yaw=270
+place Placeable_Clock_Fine - at -24.78 -23.93 h=5.066 sit yaw=270
+place "VG_DecorationPrefabBase_Armchair Variant" - at -24.55 -22.89 h=4.197 sit yaw=270
+place Painting_03 - at -23.85 -22.10 h=5.447 sit
+# --- end of the furniture
 clearrooms
 save The Array Root
