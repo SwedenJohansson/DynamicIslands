@@ -405,4 +405,55 @@ step reach|tower_roof|1|Climb to the linesman's signal hut and look out over the
 quest done=The tubes hiss with post again. From the signal hut you can see the telegraph poles of the Narrows across the water.
 quest reward=MetalIngot*4;CopperIngot*2;Bolt*4
 
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# stilt
+place Placeable_Cupboard_Medium - at 8.48 -52.78 h=8.597 sit yaw=90
+place Placeable_Lantern_Metal - at 8.53 -52.83 h=10.010 sit yaw=272
+place Placeable_Rug_Round_Small - at 10.59 -53.03 h=8.597 sit
+place TP_Moontown_Barrel02 - at 8.84 -54.28 h=8.597 sit yaw=40.7
+place UT_MarketBasket02 - at 9.09 -51.53 h=8.597 sit yaw=137
+place "Box Small" - at 11.59 -53.53 h=8.597 sit yaw=313
+place Placeable_Lantern_Metal - at 11.40 -53.86 h=9.483 sit yaw=51
+place Placeable_Chair_Stool_Small - at 11.84 -51.28 h=8.597 sit yaw=237.3
+place TangaroaBucket - at 12.10 -54.29 h=8.597 sit yaw=301.6
+# stilt
+place Placeable_Cupboard_Small - at -16.23 -32.85 h=13.597 sit yaw=180
+place Placeable_Lantern_Metal - at -16.14 -32.82 h=14.519 sit yaw=5
+place Placeable_Rug_Round_Small - at -17.37 -34.64 h=13.597 sit yaw=90
+place TP_Moontown_Barrel02 - at -16.37 -36.39 h=13.597 sit yaw=325.1
+place UT_MarketBasket01 - at -19.12 -33.64 h=13.597 sit yaw=129.1
+place "Box Small" - at -19.12 -35.89 h=13.597 sit yaw=39.9
+place Placeable_Lantern_Metal - at -19.05 -36.18 h=14.483 sit yaw=314.9
+place Placeable_Chair_Stool - at -15.87 -34.39 h=13.597 sit yaw=270
+place TangaroaBucket - at -17.11 -33.13 h=13.597 sit yaw=206.5
+# stilt
+place Placeable_Rug_Round_Small - at 14.39 -34.83 h=13.597 sit yaw=90
+place TP_Moontown_Barrel02 - at 15.89 -33.08 h=13.597 sit yaw=211.1
+place UT_MarketBasket01 - at 12.64 -34.33 h=13.597 sit yaw=91
+place "Box Small" - at 15.64 -36.08 h=13.597 sit yaw=320
+place Placeable_Lantern_Metal - at 15.88 -36.09 h=14.483 sit yaw=327
+place Placeable_Chair_Stool - at 12.64 -33.08 h=13.597 sit yaw=145
+place Placeable_FirewoodRack - at 13.11 -36.32 h=13.597 sit yaw=43.1
+place UT_MarketCrateSmall03 - at 13.39 -33.08 h=13.597 sit yaw=164.7
+# stilt
+place Placeable_Cupboard_Small - at -13.23 -13.85 h=18.597 sit yaw=180
+place Placeable_Lantern_Metal - at -13.17 -13.84 h=19.519 sit yaw=279
+place Placeable_Rug_Rectangle - at -11.69 -15.76 h=18.597 sit yaw=90
+place TP_Moontown_Barrel02 - at -12.69 -17.26 h=18.597 sit yaw=45.3
+place UT_MarketBasket02 - at -10.44 -14.26 h=18.597 sit yaw=222.1
+place "Box Small" - at -13.19 -15.01 h=18.597 sit yaw=104.8
+place Placeable_Lantern_Metal - at -13.22 -14.60 h=19.483 sit yaw=111.8
+place Placeable_Chair_Stool_Small - at -10.69 -17.01 h=18.597 sit yaw=326.9
+place TangaroaBucket - at -9.93 -17.02 h=18.597 sit yaw=311.3
+# stilt
+place Placeable_Cupboard_Medium - at -17.08 -50.92 h=8.597 sit yaw=180
+place Placeable_Lantern_Metal - at -16.84 -50.87 h=10.010 sit yaw=182
+place Placeable_Rug_Round_Small - at -15.46 -53.38 h=8.597 sit
+place TP_Moontown_Barrel02 - at -14.21 -51.13 h=8.597 sit yaw=226.2
+place UT_MarketBasket02 - at -17.21 -54.13 h=8.597 sit yaw=61.1
+place TP_Moontown_SealedCrate01 - at -14.45 -53.63 h=8.597 sit yaw=296.4
+place Placeable_Lantern_Metal - at -14.30 -53.46 h=9.357 sit yaw=286.4
+place Placeable_Chair_Stool_Small - at -13.96 -51.88 h=8.597 sit yaw=235.5
+place Placeable_FirewoodRack - at -16.25 -53.88 h=8.597 sit yaw=19.2
+# --- end of the furniture
 save Pneumatic Heights

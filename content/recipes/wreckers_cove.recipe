@@ -423,4 +423,36 @@ quest reward=Rope*4;Nail*20;Plastic*8
 
 # (generator stones left in the air by the shaping - taken out, 10-25)
 clear at -62.09 15.95 r=1 only=SmallBoulder2
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# camp
+place "Box Small" - at -38.87 24.94 h=31.990 sit yaw=181.7
+place Placeable_Lantern_Metal - at -38.92 25.18 h=32.876 sit yaw=193.7
+place TP_Moontown_Barrel02 - at -39.07 24.06 h=31.990 sit yaw=91.7
+# workshop
+place "VG_DecorationPrefabBase_BenchWithDrawers Variant" - at 26.99 78.92 h=-15.997 sit yaw=270
+place Placeable_ResearchTable - at 27.33 80.53 h=-15.997 sit yaw=90
+place TangaroaBucket - at 27.71 79.71 h=-15.997 sit yaw=180
+place "VG_DecorationPrefabBase_EmergencyGenerator Variant" - at 28.92 78.86 h=-15.997 sit yaw=270
+# bunk
+place "VG_DecorationPrefabBase_BunkBed Variant" - at 39.71 -51.41 h=8.176 sit
+place "VG_DecorationPrefabBase_BunkBed Variant" - at 43.35 -51.41 h=8.176 sit
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 38.05 -43.87 h=8.176 sit yaw=270
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 38.05 -44.44 h=8.176 sit yaw=270
+place Placeable_Table_Square_Small - at 40.87 -46.79 h=8.176 sit yaw=90
+place Placeable_Mug - at 40.50 -46.74 h=8.791 sit yaw=174
+place Bench_01 - at 39.43 -43.99 h=8.176 sit yaw=180
+place Placeable_Rug_Rectangle - at 41.37 -48.29 h=8.176 sit yaw=90
+place "VG_DecorationPrefabBase_Clock Variant" - at 43.94 -45.79 h=9.676 sit yaw=90
+# workshop
+place "VG_DecorationPrefabBase_Workbench Variant" - at 38.93 -52.04 h=5.170 sit yaw=180.9
+place "VG_DecorationPrefabBase_WorkshopStorage_2 Variant" - at 38.06 -51.04 h=5.170 sit yaw=270.9
+place "VG_DecorationPrefabBase_WorkshopStorage_4 Variant" - at 38.94 -43.60 h=5.170 sit yaw=0.9
+place Placeable_ResearchTable - at 43.46 -51.64 h=5.170 sit yaw=0.9
+place TP_FoldingTable_Large - at 41.62 -47.78 h=5.170 sit yaw=0.9
+place "VG_DecorationPrefabBase_Tools_Saw2 Variant" - at 41.73 -47.96 h=6.099 sit yaw=354.9
+place "VG_DecorationPrefabBase_Tools_Screwdriver Variant" - at 42.62 -47.27 h=6.099 sit yaw=97.9
+place TP_Moontown_Barrel01 - at 42.81 -43.94 h=5.170 sit yaw=180.9
+place Placeable_FirewoodRack - at 43.61 -43.94 h=5.170 sit yaw=180.9
+place "VG_DecorationPrefabBase_EmergencyGenerator Variant" - at 43.39 -44.74 h=5.170 sit yaw=270.9
+# --- end of the furniture
 save Wreckers' Cove

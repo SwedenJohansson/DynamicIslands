@@ -247,4 +247,31 @@ clear from 40.8 -31.5 to 40.3 -25 r=4.5 body
 #     sheets - sloped as rock talus to 10 m under the sea, and rock stood in the waterline at the faces still bare (rocks=),
 #     as on Caisson Yard; a pit or a dive shaft keeps its depth)
 cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# cabin
+place Bed_Simple - at -17.25 -71.19 h=1.697 sit yaw=180
+place Drawer_01 - at -12.58 -70.06 h=1.697 sit
+place Placeable_OpenBook - at -12.42 -70.28 h=2.566 sit
+place Cabinet_01 - at -17.59 -75.90 h=1.697 sit yaw=180
+place Placeable_Chair_Wood - at -12.35 -70.80 h=1.697 sit yaw=270
+place "Box Small" - at -14.25 -75.45 h=1.697 sit
+place TP_Moontown_Barrel01 - at -16.87 -75.58 h=1.697 sit
+place Painting_05 - at -14.16 -75.91 h=2.847 sit yaw=180
+place "VG_DecorationPrefabBase_Clock Variant" - at -17.91 -74.52 h=3.297 sit yaw=270
+# hut
+# derelict
+place Cabinet_01 - at -48.05 -61.41 h=-8.984 sit yaw=40
+place "Balboa_DecorationPrefabBase_Trash Bag 2" - at -51.34 -61.97 h=-8.984 sit yaw=40
+place Regular_Chair - at -48.58 -62.13 h=-8.984 sit yaw=220
+place TP_Moontown_Barrel02 - at -49.06 -62.59 h=-8.984 sit yaw=310
+place TP_FileBox05 - at -49.81 -60.24 h=-8.984 sit yaw=130
+place Painting_05 - at -50.85 -60.85 h=-7.784 sit yaw=310
+# store
+place TP_Shelf01 - at -17.89 -73.87 h=1.697 sit yaw=90
+place TP_Shelf02 - at -15.78 -75.89 h=1.697 sit
+place UT_CoveredCrate01 - at -12.69 -71.87 h=1.697 sit yaw=270
+place TP_Moontown_Barrel04 - at -12.42 -74.09 h=1.697 sit yaw=270
+place TP_Moontown_SealedCrate01 - at -12.50 -73.20 h=1.697 sit yaw=270
+place TangaroaBucket - at -13.41 -75.71 h=1.697 sit
+# --- end of the furniture
 save Lodestone Quay

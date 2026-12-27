@@ -256,13 +256,20 @@ quest reward=MetalIngot*3;Rope*4
 
 # --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
 # hut
-place Placeable_Cupboard_Small - at -23.77 39.02 h=29.984 sit yaw=270
-place Placeable_Lantern_Metal - at -23.75 38.75 h=30.905 sit yaw=91
-place TP_Moontown_Barrel01 - at -26.07 41.09 h=29.984 sit yaw=180
 # shop
-place Placeable_Clock_Fine - at 17.15 -39.21 h=6.797 sit yaw=180
+place TP_Shelf01 - at 16.42 -39.12 h=5.097 sit yaw=180
+place Shelf_Empty_02 - at 19.42 -41.22 h=5.097 sit yaw=270
+place UT_MarketBasket01 - at 18.42 -41.52 h=5.097 sit
+place UT_MarketCrateSmall03 - at 17.15 -41.29 h=5.097 sit
+place Placeable_Clock_Fine - at 15.65 -41.47 h=6.797 sit
 # stilt
-place Placeable_Chair_Stool - at 38.48 -28.27 h=7.297 sit yaw=101
-place TangaroaBucket - at 40.49 -28.02 h=7.297 sit yaw=261.7
+place Placeable_Cupboard_Small - at 38.40 -29.12 h=7.297 sit yaw=90
+place Placeable_Lantern_Metal - at 38.47 -29.05 h=8.219 sit yaw=259
+place Placeable_Rug_Round_Small - at 41.04 -30.43 h=7.297 sit yaw=90
+place TP_Moontown_Barrel01 - at 41.79 -31.43 h=7.297 sit yaw=303.1
+place UT_MarketBasket02 - at 40.79 -30.93 h=7.297 sit yaw=324.3
+place TP_Moontown_SealedCrate01 - at 39.78 -28.93 h=7.297 sit yaw=144.4
+place Placeable_Lantern_Metal - at 39.81 -29.06 h=8.057 sit yaw=225.4
+place Placeable_Chair_Stool - at 38.54 -27.93 h=7.297 sit yaw=124
 # --- end of the furniture
 save Altitude Market

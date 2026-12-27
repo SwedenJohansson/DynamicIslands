@@ -271,5 +271,13 @@ quest reward=MetalIngot*2;Rope*3
 clear at 57.83 7.64 r=1.5 all body only=SmallBoulder2
 clear at -34.38 -24.85 r=1.5 all body only=TP_BigRock03
 clear at 3.12 6.46 r=1.5 all body only=TP_SmallRock01
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# hut
+place Placeable_Cupboard_Small - at -3.75 -17.51 h=2.597 sit yaw=90
+place Placeable_Lantern_Metal - at -3.69 -17.43 h=3.519 sit yaw=267
+place TP_Moontown_Barrel01 - at -3.61 -16.67 h=2.597 sit yaw=90
+place UT_MarketCrateSmall01 - at -2.75 -17.61 h=2.597 sit
+place TangaroaBucket - at -3.73 -16.03 h=2.597 sit yaw=90
+# --- end of the furniture
 clearrooms max=2
 save Signalstack Rock

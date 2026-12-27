@@ -322,4 +322,11 @@ call treasure x=0 z=0 r=26 n=1 seed=8819
 pop
 prop treasure8819 treasure.loot=TitaniumOre*3
 
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# home
+place Placeable_Table_Square_Small - at 8.35 -27.07 h=9.197 sit yaw=90
+place Placeable_Mug - at 8.60 -27.09 h=9.812 sit yaw=178
+place Painting_03 - at 10.92 -28.07 h=10.447 sit yaw=90
+place Painting_05 - at 6.59 -27.82 h=10.397 sit yaw=270
+# --- end of the furniture
 save Ada's Round

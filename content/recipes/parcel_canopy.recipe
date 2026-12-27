@@ -404,4 +404,9 @@ quest reward=MetalIngot*3;Bolt*4;Scrap*4
 clear from -56 -48 to -46 -60 r=9 all only=SmallBoulder2
 clear from 2 -66 to 16 -70 r=8 all only=SmallBoulder2
 clear from 50 -66 to 64 -52 r=8 all only=SmallBoulder2
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# stilt
+place Placeable_Chair_Stool - at -7.75 2.35 h=8.597 sit yaw=8
+place TangaroaBucket - at -8.01 6.12 h=8.597 sit yaw=165.4
+# --- end of the furniture
 save Parcel Canopy
