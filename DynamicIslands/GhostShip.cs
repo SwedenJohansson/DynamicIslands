@@ -334,11 +334,17 @@ namespace DynamicIslands.Editor
 					r.sharedMaterials = ghosts;
 					r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
 				}
+			FaintLight(go, 5f, 1.2f);
+		}
+
+		/// <summary>The light a ghost carries; it also marks it as one (<see cref="IsGhost"/>).</summary>
+		internal static void FaintLight(GameObject go, float range, float strength)
+		{
 			var glow = new GameObject(GlowName);
 			glow.transform.SetParent(go.transform, false);
 			glow.transform.localPosition = Vector3.up * 0.8f;
 			Light l = glow.AddComponent<Light>();
-			l.type = LightType.Point; l.color = Glow; l.range = 5f; l.intensity = 1.2f; l.shadows = LightShadows.None;
+			l.type = LightType.Point; l.color = Glow; l.range = range; l.intensity = strength; l.shadows = LightShadows.None;
 		}
 
 		#endregion

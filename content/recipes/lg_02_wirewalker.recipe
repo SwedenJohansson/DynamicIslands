@@ -1272,22 +1272,6 @@ prop ggoldS beh.hinge=gift hinge S
 prop ggoldS beh.moveTime=1.7
 prop ggoldS beh.moveMode=switch
 prop ggoldS beh.rumble=0.7
-prop glidS obj.name=giftS
-prop glidS beh.hidden=1
-prop glidS beh.tilt=90
-prop glidS beh.tiltTo=180
-prop glidS beh.hinge=gift hinge S
-prop glidS beh.moveTime=1.7
-prop glidS beh.moveMode=switch
-prop glidS beh.rumble=0.7
-prop gbowS obj.name=giftS
-prop gbowS beh.hidden=1
-prop gbowS beh.tilt=90
-prop gbowS beh.tiltTo=180
-prop gbowS beh.hinge=gift hinge S
-prop gbowS beh.moveTime=1.7
-prop gbowS beh.moveMode=switch
-prop gbowS beh.rumble=0.7
 push at 0 0 y=0 yaw=270
 call lg_box x=-1.184 y=1.55 z=1.54 w=0.592 h=2.9 d=0.12 al=gredW
 call lg_box x=-0.592 y=1.55 z=1.54 w=0.592 h=2.9 d=0.12 al=gwhiteW
@@ -1329,6 +1313,22 @@ call lg_box x=-0.42 y=3.5 w=0.95 h=0.12 d=0.42 al=gbowS roll=-28
 call lg_box x=-0.62 y=3.3 z=0.2 w=0.8 h=0.05 d=0.3 al=gbowS yaw=-24
 call lg_box x=0.42 y=3.5 w=0.95 h=0.12 d=0.42 al=gbowS roll=28
 call lg_box x=0.62 y=3.3 z=0.2 w=0.8 h=0.05 d=0.3 al=gbowS yaw=24
+prop glidS obj.name=giftS
+prop glidS beh.hidden=1
+prop glidS beh.tilt=90
+prop glidS beh.tiltTo=180
+prop glidS beh.hinge=gift hinge S
+prop glidS beh.moveTime=1.7
+prop glidS beh.moveMode=switch
+prop glidS beh.rumble=0.7
+prop gbowS obj.name=giftS
+prop gbowS beh.hidden=1
+prop gbowS beh.tilt=90
+prop gbowS beh.tiltTo=180
+prop gbowS beh.hinge=gift hinge S
+prop gbowS beh.moveTime=1.7
+prop gbowS beh.moveMode=switch
+prop gbowS beh.rumble=0.7
 prop gredN beh.use=Pull the ribbon
 prop gredN if.use=signal|bowed\n!signal|giftopen
 prop gredN on.use=signal||giftopen\nplaysound||event:/exploring/obstacles/door_explosion|0.7|once\nopen|giftN\nwait|0.45\nopen|giftE\nopen|giftW\nwait|0.45\nopen|giftS\nshow|giftparty\nwait|1.9\nshow|bravo0\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo1\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo2\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo3\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo4\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nmessage||Out of the biggest present you have ever been given falls a hat for somebody three metres tall.\nwait|25\nhide|giftparty
