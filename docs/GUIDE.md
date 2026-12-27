@@ -1848,6 +1848,35 @@ are copies of Raft's own hats and trophies in a colour of their own, so they loo
 They are in **Add items...** like any item, and the loot preset **Cosmetics** puts the Admiral's hat and the Golden
 shark trophy in a chest. Worlds keep them like Raft's own items (worn, in chests, placed).
 
+**Trophies for the raft.** Twenty small things with models of their own, half a metre to a metre high, to put on the raft's floor
+or on a table and look at. Many of them move, and some light up at night. Like the cosmetic rewards they are never crafted or
+learned. *The Long Game* gives fourteen, one for each island a player finishes, and six more are hidden on islands:
+
+| Trophy | What it looks like | How you get it |
+|---|---|---|
+| The snake's ladder (`DI_TrophyLadder`) | A green snake wound round a small golden ladder | The Long Game, for finishing an island |
+| The tightrope walker (`DI_TrophyWalker`) | A little man with a long pole on a rope; he sways | The Long Game, for finishing an island |
+| Liner in a bottle (`DI_TrophyLiner`) | An ocean liner in a bottle, rolling on its own waves | The Long Game, for finishing an island |
+| The straw man who counts (`DI_TrophyStraw`) | A straw man keeping count on a slate | The Long Game, for finishing an island |
+| The smallest theatre (`DI_TrophyStage`) | A tiny theatre with a red curtain and an onion on the stage; lit at night | The Long Game, for finishing an island |
+| Ghost in a jar (`DI_TrophyGhost`) | A pale ghost floating in a corked jar; glows | The Long Game, for finishing an island |
+| The tin moon (`DI_TrophyMoon`) | A riveted moon of tin on a chain, a star beside it; glows at night | The Long Game, for finishing an island |
+| Yesterday's snow globe (`DI_TrophyGlobe`) | A cabin in a glass globe where it always snows; its windows light up at night | The Long Game, for finishing an island |
+| The deep lamp (`DI_TrophyHelmet`) | An old diver's helmet with a lamp inside | The Long Game, for finishing an island |
+| The last pawn (`DI_TrophyPawn`) | A big red pawn on a round game board that slowly turns | The Long Game, for finishing an island |
+| The white queen (`DI_TrophyQueen`) | A white chess queen between two burning candles | The Long Game, for finishing an island |
+| The whale's tail (`DI_TrophyWhale`) | A whale's tail that beats in a barrel of sea water | The Long Game, for finishing an island |
+| The quiet table (`DI_TrophyTea`) | A small table laid for tea; the cup steams | The Long Game, for finishing an island |
+| Somewhere to stay (`DI_TrophyHouse`) | A white house with a red roof, its chimney smoking; lit at night | The Long Game, for finishing an island |
+| The clockwork gull (`DI_TrophyGull`) | A wooden gull on a clockwork box that beats its wings | Hidden on an island |
+| Storm in a bottle (`DI_TrophyStorm`) | A cloud over a rough little sea in a bottle; it flashes at night | Hidden on an island |
+| The music box (`DI_TrophyDancer`) | A dancer turning in a music box: press **E** for a tune | Hidden on an island |
+| The buoy that lost (`DI_TrophyArm`) | A tentacle wrapped round a buoy; the lamp is on at night | Hidden on an island |
+| A very small volcano (`DI_TrophyVolcano`) | A volcano on its own island, with glowing lava and smoke | Hidden on an island |
+| The night geode (`DI_TrophyGeode`) | A split stone full of purple crystals that glow at night | Hidden on an island |
+
+Island makers can give any of them too: they are in **Add items...**, and the loot preset **Trophies** puts the six hidden ones in a chest.
+
 **The abandoned raft crate.** "Loot & chests" also has Raft's own **Abandoned raft crate**: the box you grab on the
 small abandoned rafts that drift by in Raft. In a world it works as there: a player takes it whole (look at it, **E**) and
 gets a handful of random items from Raft's own loot for those rafts - now and then a cooking recipe or a mystery package.

@@ -84,6 +84,8 @@ namespace DynamicIslands.Editor
 			/// <summary>A cosmetic reward (Cosmetics, PF7): never crafted or learned, not in Registered; only quest chests and
 			/// rewards hand it out.</summary>
 			public bool Cosmetic;
+			/// <summary>One of the raft trophies (Trophies), a Cosmetic with a model of its own: no tint, no parts, no glints.</summary>
+			public TrophySpecs.Spec Trophy;
 			/// <summary>What the monsters drop and what is made of it (MonsterGear): not at the upgrade table, no badge and no glints.</summary>
 			public bool Gear;
 			/// <summary>Its own inventory picture (monsters/Icon_i.png) and its own model in the hand and on a grill (monsters/Model.mon).</summary>
@@ -183,8 +185,8 @@ namespace DynamicIslands.Editor
 		}
 		public static IEnumerable<Upgrade> Registered { get { return All.Where(u => u.Item != null); } }
 		static List<Upgrade> cosmetics;
-		/// <summary>The cosmetic rewards (Cosmetics.Defs, PF7): made like the upgrades, but kept out of All and Registered.</summary>
-		public static List<Upgrade> CosmeticItems { get { if (cosmetics == null) { cosmetics = Cosmetics.Defs(); foreach (Upgrade u in cosmetics) { u.Cosmetic = true; Prepare(u); } } return cosmetics; } }
+		/// <summary>The cosmetic rewards (Cosmetics.Defs, PF7) and the raft trophies (Trophies.Defs): made like the upgrades, but kept out of All and Registered.</summary>
+		public static List<Upgrade> CosmeticItems { get { if (cosmetics == null) { cosmetics = Cosmetics.Defs().Concat(Trophies.Defs()).ToList(); foreach (Upgrade u in cosmetics) { u.Cosmetic = true; Prepare(u); } } return cosmetics; } }
 		/// <summary>The upgrades and the cosmetic rewards.</summary>
 		static IEnumerable<Upgrade> Everything { get { return All.Concat(CosmeticItems).Concat(MonsterGear.Items).Concat(ChessBoard.Items); } }
 		static IEnumerable<Upgrade> Made { get { return Everything.Where(u => u.Item != null); } }
@@ -1784,7 +1786,7 @@ namespace DynamicIslands.Editor
 			done = true;
 			try
 			{
-				if (!upgrade.Plain)
+				if (!upgrade.Plain && upgrade.Trophy == null)
 				{
 					ExtraUpgrades.TintAll(gameObject, upgrade.Tint);
 					UpgradeParts.Add(gameObject, upgrade);

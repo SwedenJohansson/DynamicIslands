@@ -18,6 +18,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   you click it. Whoever sat first plays white, and the colour belongs to the chair: swap seats and you play the other's pieces.
   **Continue later** keeps the game, also when the world is saved and loaded; **Reset** asks the other player. Four chairs, two games at
   once ([guide 9.8](docs/GUIDE.md#98-the-chessboard)).
+- **Trophies for your raft**: twenty new things to put on the raft and look at, such as a tin moon that glows at night, a ghost in a jar
+  and a music box that plays. You get one for each island you finish in The Long Game, and six more are hidden on islands
+  ([the list](docs/GUIDE.md#53-chests-and-loot)).
 - **Gates, lids and drawbridges** (island makers): an object that opens and closes can now tip over and swing round a hinge, any other
   object on the island, so all the pieces of a big door, a lid or a bridge move as one. A heavy one can make the ground shake. New
   particles for the moment something is won: confetti ([guide 6.2](docs/GUIDE.md#62-behaviour-and-events)).
