@@ -88,7 +88,7 @@ namespace DynamicIslands.Editor
 		{
 			try
 			{
-				return DialoguePanel.IsOpen || CodeLock.IsOpen || Terminal.IsOpen || ChoiceWindow.IsOpen || StoryCredits.IsOpen || QuestSkip.ConfirmShown
+				return DialoguePanel.IsOpen || CodeLock.IsOpen || Editor.ChessWindow.IsOpen || Terminal.IsOpen || ChoiceWindow.IsOpen || StoryCredits.IsOpen || QuestSkip.ConfirmShown
 					|| CameraMoment.Active || CameraFlight.Active;
 			}
 			catch (Exception) { return false; }

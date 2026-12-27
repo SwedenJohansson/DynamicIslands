@@ -66,6 +66,14 @@ namespace DynamicIslands.Editor
 			return b;
 		}
 
+		/// <summary>The one mesh of a part list that hangs on nothing, and its materials (the chessboard's pieces). Shared: made once a list.</summary>
+		internal static Mesh MeshOf(string spec, out Material[] mats)
+		{
+			Baked b = Bake(spec);
+			mats = b.Parts.Groups[0].Mats.Select(m => MaterialOf(m, Color.white)).ToArray();
+			return b.Meshes[0];
+		}
+
 		/// <summary>Puts an upgrade's parts on a model (its root object). Returns how many objects hold them (0: no parts).</summary>
 		public static int Add(GameObject root, ExtraUpgrades.Upgrade u)
 		{

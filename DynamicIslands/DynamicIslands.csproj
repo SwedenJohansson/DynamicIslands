@@ -286,6 +286,11 @@
     <Compile Include="RogueShark.cs" />
     <Compile Include="BlueprintBarrels.cs" />
     <Compile Include="RaftEngine.cs" />
+    <Compile Include="ChessRules.cs" />
+    <Compile Include="ChessArt.cs" />
+    <Compile Include="ChessBoard.cs" />
+    <Compile Include="ChessGames.cs" />
+    <Compile Include="ChessWindow.cs" />
     <Compile Include="MonsterGear.cs" />
     <Compile Include="DevTestsMonsterGear.cs" />
     <Compile Include="MonsterGearParts.cs" />

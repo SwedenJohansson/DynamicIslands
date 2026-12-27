@@ -237,6 +237,7 @@ namespace DynamicIslands.Editor
 			ResetStep("TraderRaft.Reset", () => global::DynamicIslands.Editor.TraderRaft.Reset());
 			ResetStep("UpgradeTable.Reset", () => global::DynamicIslands.Editor.UpgradeTable.Reset());
 			ResetStep("ScrambledBlueprints.Reset", () => ScrambledBlueprints.Reset());
+			ResetStep("ChessGames.Reset", () => global::DynamicIslands.Editor.ChessGames.Reset());
 			ResetStep("BlueprintBarrels.Reset", () => { global::DynamicIslands.Editor.BlueprintBarrels.Reset(); global::DynamicIslands.Editor.MonsterGear.Reset(); });
 			ResetStep("GhostRafts.Reset", () => global::DynamicIslands.Editor.GhostRafts.Reset());
 			ResetStep("LightningStrikes.Reset", () => global::DynamicIslands.Editor.LightningStrikes.Reset());
@@ -254,7 +255,7 @@ namespace DynamicIslands.Editor
 				case "optionsused": used = true; return true;
 				case "optionseed": int.TryParse(value.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out Seed); Notify(); return true;
 			}
-			return global::DynamicIslands.Editor.HeadStart.ReadLine(key, value) || global::DynamicIslands.Editor.PrivateStorage.ReadLine(key, value) || global::DynamicIslands.Editor.GhostRafts.ReadLine(key, value) || global::DynamicIslands.Editor.DailyQuest.ReadLine(key, value) || global::DynamicIslands.Editor.RogueShark.ReadLine(key, value) || global::DynamicIslands.Editor.TraderRaft.ReadLine(key, value) || global::DynamicIslands.Editor.UpgradeTable.ReadLine(key, value) || global::DynamicIslands.Editor.StormSeas.ReadLine(key, value) || global::DynamicIslands.Editor.ExtraUpgrades.ReadIndexLine(key, value) || global::DynamicIslands.Editor.BlueprintBarrels.ReadLine(key, value);
+			return global::DynamicIslands.Editor.ChessGames.ReadLine(key, value) || global::DynamicIslands.Editor.HeadStart.ReadLine(key, value) || global::DynamicIslands.Editor.PrivateStorage.ReadLine(key, value) || global::DynamicIslands.Editor.GhostRafts.ReadLine(key, value) || global::DynamicIslands.Editor.DailyQuest.ReadLine(key, value) || global::DynamicIslands.Editor.RogueShark.ReadLine(key, value) || global::DynamicIslands.Editor.TraderRaft.ReadLine(key, value) || global::DynamicIslands.Editor.UpgradeTable.ReadLine(key, value) || global::DynamicIslands.Editor.StormSeas.ReadLine(key, value) || global::DynamicIslands.Editor.ExtraUpgrades.ReadIndexLine(key, value) || global::DynamicIslands.Editor.BlueprintBarrels.ReadLine(key, value);
 		}
 
 		internal static IEnumerable<string> WriteLines()
@@ -278,9 +279,10 @@ namespace DynamicIslands.Editor
 			foreach (string l in global::DynamicIslands.Editor.StormSeas.WriteLines()) yield return l;
 			foreach (string l in global::DynamicIslands.Editor.ExtraUpgrades.IndexLines()) yield return l;
 			foreach (string l in global::DynamicIslands.Editor.BlueprintBarrels.WriteLines()) yield return l;
+			foreach (string l in global::DynamicIslands.Editor.ChessGames.WriteLines()) yield return l;
 		}
 
-		internal static bool HasState { get { return Current.Count > 0 || used || global::DynamicIslands.Editor.BlueprintBarrels.HasState || global::DynamicIslands.Editor.PrivateStorage.HasState || global::DynamicIslands.Editor.HeadStart.HasState || global::DynamicIslands.Editor.ExtraUpgrades.HasIndexState; } }
+		internal static bool HasState { get { return Current.Count > 0 || used || global::DynamicIslands.Editor.ChessGames.HasState || global::DynamicIslands.Editor.BlueprintBarrels.HasState || global::DynamicIslands.Editor.PrivateStorage.HasState || global::DynamicIslands.Editor.HeadStart.HasState || global::DynamicIslands.Editor.ExtraUpgrades.HasIndexState; } }
 
 		#endregion
 
@@ -328,6 +330,7 @@ namespace DynamicIslands.Editor
 			Seed = 0;
 			used = false;
 			ScrambledBlueprints.Reset();
+			global::DynamicIslands.Editor.ChessGames.Reset();
 			global::DynamicIslands.Editor.BlueprintBarrels.Reset();
 			global::DynamicIslands.Editor.MonsterGear.Reset();
 			global::DynamicIslands.Editor.UpgradeTable.Reset();
@@ -366,6 +369,7 @@ namespace DynamicIslands.Editor
 			ResetStep("TraderRaft.Reset", () => global::DynamicIslands.Editor.TraderRaft.Reset());
 			ResetStep("LightningStrikes.Reset", () => global::DynamicIslands.Editor.LightningStrikes.Reset());
 			ResetStep("ScrambledBlueprints.Reset", () => ScrambledBlueprints.Reset());
+			ResetStep("ChessGames.Reset", () => global::DynamicIslands.Editor.ChessGames.Reset());
 			ResetStep("BlueprintBarrels.Reset", () => { global::DynamicIslands.Editor.BlueprintBarrels.Reset(); global::DynamicIslands.Editor.MonsterGear.Reset(); });
 			ResetStep("UpgradeTable.Reset", () => global::DynamicIslands.Editor.UpgradeTable.Reset());
 			// (only counters the host uses: a player who hosts later starts at 0 - review 10-30. UfoSightings and FogBanks are

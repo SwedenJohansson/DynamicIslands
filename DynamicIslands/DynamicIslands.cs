@@ -491,6 +491,8 @@ namespace DynamicIslands
 			catch (Exception e) { TickError("Hotbar key tabs", e); }
 			try { MonsterGear.Tick(); BlueprintBarrels.Tick(); }
 			catch (Exception e) { TickError("Blueprint barrels", e); }
+			try { Editor.ChessGames.Tick(); }
+			catch (Exception e) { TickError("Chess", e); }
 			try { WorldRandomizer.Tick(); ScrambledBlueprints.Tick(); }
 			catch (Exception e) { TickError("World randomizer", e); }
 			try { Editor.ExtraUpgrades.Tick(); }
