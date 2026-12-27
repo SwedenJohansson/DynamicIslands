@@ -170,7 +170,8 @@ place RT_Floor - at 3 3 y=3 sx=0.5 sz=0.3333
 place "Balboa_DecorationPrefabBase_Wooden Spikes" sunspikes at 3.2 1.5 y=0 sit scale=0.22 yaw=90
 place Loot_ChestSmall sunchest at 2.4 1.5 y=0 sit yaw=90
 pop
-place UT_JumpPuzzle_LiftMechanism_Lever sunlever at -34.5 9 ground yaw=90
+place Block_Pillar_Wood - at -34.5 9 ground sit sy=0.46 yaw=90
+place TP_CoolingStation_Monitor_Lever sunlever at -34.5 9 ground y=1.12 scale=2 yaw=90
 place "Balboa_Bush_01 Variant" - at -35.2 10.6 ground
 place Bush - at -33.6 7.6 ground
 
@@ -403,7 +404,7 @@ prop sp_maze tint.color=#4e6b3a
 prop sp_maze tint.amount=0.55
 prop sp_mazechest loot.refill=0
 call hw_zone x=38.5 z=37 al=sp_mazez id=sp_maze r=3 msg="A maze of old walls. Somewhere in the middle, a box."
-call hw_machine x=93 z=-7 yaw=-45 al=sp_machine nm="Calendar stone" obj=TP_LaserControlPanel_lever sc=3 a=sp_top b=sp_cave done=sp_fixed rew=sp_rewchest rnote=sp_rewnote msg="It works." hint="It wants the sun disc from Jaguar Hill and the moon disc from Serpent Cave."
+call hw_machine x=93 z=-7 yaw=-45 al=sp_machine nm="Calendar stone" obj=TP_CoolingStation_Monitor_Lever sc=2 my=1.2 a=sp_top b=sp_cave done=sp_fixed rew=sp_rewchest rnote=sp_rewnote msg="It works." hint="It wants the sun disc from Jaguar Hill and the moon disc from Serpent Cave."
 call hw_note x=90.4 z=-5.8 yaw=-25 al=sp_hint
 call ss_piece x=-55 z=-10 al=sp_piece1 set="Jade beads"
 call ss_piece x=5 z=56 al=sp_piece2 set="Jade beads"
@@ -488,7 +489,8 @@ prop spspikes zone.pulse=2,3
 prop spspikes zone.hazardMsg=Stone stakes stab up through the floor slabs and sink back. The priests' trap still works - time it, or find their lever.
 place Note_Sign spspikewarn at 20.5 -34.8 h=5 drop yaw=270
 note spspikewarn (a carving over the passage) | Robber, the floor bites. Only the priests' hand at the hall's end can stay it.
-place UT_JumpPuzzle_LiftMechanism_Lever splever at 11.5 -37.2 h=5 drop yaw=90
+place Block_Pillar_Wood - at 11.5 -37.2 h=5 drop sy=0.46 yaw=90
+place TP_CoolingStation_Monitor_Lever splever at 11.5 -37.2 h=6 drop scale=2 yaw=90
 prop splever obj.name=splever
 prop splever beh.use=Pull the priests' lever
 prop splever on.use=hide|spspikes\nhide|spspike\nmessage||The stone lever grinds over. Under the robbers' way something heavy drops into place, and the stakes stay down.

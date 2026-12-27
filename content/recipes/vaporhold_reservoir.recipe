@@ -368,7 +368,7 @@ place Loot_ChestSmall vrvalvechest at -57.5 -55.5 h=4.5 drop yaw=70
 prop vrvalvechest loot.refill=0
 note vrvalvechest Intake valve store | The intake crew's store in the valve chamber: a spare spindle, rope, and a tin of bolts.
 loot vrvalvechest Bolt*3;Rope*2;MetalIngot*1
-call hw_machine x=0 z=18 yaw=180 al=vr_machine nm="Outflow gate" obj=TP_LaserControlPanel_lever sc=3 a=vr_top b=vr_cave done=vr_fixed rew=vr_rewchest rnote=vr_rewnote msg="It works." hint="It wants the level float from Spillway Hill and the outflow gate key from Seep Cave."
+call hw_machine x=0 z=18 yaw=180 al=vr_machine nm="Outflow gate" obj=TP_CoolingStation_Monitor_Lever sc=2 my=1.2 a=vr_top b=vr_cave done=vr_fixed rew=vr_rewchest rnote=vr_rewnote msg="It works." hint="It wants the level float from Spillway Hill and the outflow gate key from Seep Cave."
 call hw_note x=-2.6 z=19.2 yaw=200 al=vr_hint
 
 # --- Settings, story items, notes, behaviours, quest ----------------------------------------------------------------

@@ -184,7 +184,8 @@ pop
 place UT_WaterChallengeWheel3 millwheel at -59.5 100 h=1.6 scale=0.5 rot=0,0,90
 place UT_WaterChallengeWheel3 millwheelturn at -59.5 100 h=1.6 scale=0.5 rot=0,0,90
 place RT_Wall1 millsluice at -52.5 106.5 h=-2 yaw=60
-place TP_LaserControlPanel_lever sluicelever at -60.5 108.5 h=3 drop scale=3 yaw=150
+place Block_Pillar_Wood - at -60.5 108.5 h=3 drop sy=0.46 yaw=150
+place TP_CoolingStation_Monitor_Lever sluicelever at -60.5 108.5 h=5 drop scale=2 yaw=150
 place Zone_Sound millsound at -58 102 h=2
 place Zone_Trigger mill at -64 100 y=1.5
 

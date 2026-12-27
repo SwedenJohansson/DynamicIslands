@@ -230,7 +230,7 @@ call rn_cam x=-40 z=60 h=40 al=km_cam2 path=km_view order=2 look=km_mast speed=9
 call rn_cam x=30 z=30 h=45 al=km_cam3 path=km_view order=3 look=km_isl speed=9 hold=0
 call rn_cam x=60 z=0 h=35 al=km_cam4 path=km_view order=4 look=km_lampchest speed=9 hold=0
 call rn_cam x=60 z=50 h=25 al=km_cam5 path=km_view order=5 look=km_caverock speed=9 hold=2
-call hw_machine x=-52 z=0 yaw=90 al=km_machine nm="Reserve winch" obj=TP_LaserControlPanel_lever sc=3 a=km_top b=km_cave done=km_fixed rew=km_rewchest rnote=km_rewnote msg="It works." hint="It wants the spotter's reel from Gull Crown and the winch governor from Wind Cave."
+call hw_machine x=-52 z=0 yaw=90 al=km_machine nm="Reserve winch" obj=TP_CoolingStation_Monitor_Lever sc=2 my=1.2 a=km_top b=km_cave done=km_fixed rew=km_rewchest rnote=km_rewnote msg="It works." hint="It wants the spotter's reel from Gull Crown and the winch governor from Wind Cave."
 call hw_note x=-54.6 z=1.2 yaw=110 al=km_hint
 
 # RAIN 10-26: rocks left hanging by the new hills

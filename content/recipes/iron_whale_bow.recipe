@@ -40,7 +40,8 @@ prop dockcrane tint.amount=0.45
 # (UT 11-04: the ladders took hold from under the cab's floor - the climber stopped at 30.7 under it: turned (ly=180),
 # climbed from outside the tower, the top steps off onto the cab's floor)
 call fz_tower x=-34 z=-18 h=13.16 n=8 ly=180 al=cranetower chest=cabchest zal=cabzone zid=crane_cab msg="The crane's cab. Below, the whole bow - and the cargo hatch, white with ice. The hook's lever is by your hand."
-place UT_JumpPuzzle_LiftMechanism_Lever cranelever at -33.3 -19.4 h=32.57 sit yaw=180
+place Block_Pillar_Wood - at -33.3 -19.4 h=32.57 sy=0.46 yaw=180
+place TP_CoolingStation_Monitor_Lever cranelever at -33.3 -19.4 h=33.69 scale=2 yaw=180
 call fz_zone x=-20 z=-10 al=cranefoot id=crane_foot r=5 msg="The foot of the Crane Ridge. The old dock crane leans on its top; a ladder tower climbs to its cab."
 # the hummock ridge (north-east)
 call ar_ridge x1=32 z1=30 x2=62 z2=20 h=9 top=5 r=7

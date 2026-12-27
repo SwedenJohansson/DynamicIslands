@@ -231,7 +231,7 @@ call hw_note x=-57 z=31 yaw=90 al=abernethyslip
 # the sluices (mech 10-24: moveto + state checks): four levers by the hub, each dropping its sluice gate, in the
 # pump-keeper's order (3-1-4-2, the reward note). Out of turn a lever jams; the reset lever by the hub lifts all gates.
 place RT_Pillar - at -3.95 -73.17 ground sit sy=0.4
-place TP_LaserControlPanel_lever ch_g1 at -3.95 -73.17 ground y=1.25 scale=3 yaw=47.86
+place TP_CoolingStation_Monitor_Lever ch_g1 at -3.95 -73.17 ground y=1.2 scale=2 yaw=47.86
 prop ch_g1 obj.name=ch_g1
 prop ch_g1 beh.use=Pull sluice 1
 place Block_Wall_Tier3 ch_gate1 at -2.93 -74.27 ground yaw=47.86
@@ -247,7 +247,7 @@ prop ch_g1 if.use=state|ch_s3|shown\nstate|ch_s1|hidden
 prop ch_g1 on.use=show|ch_s1\nmoveto|ch_gate1|ch_dn1,3\nmessage||Sluice gate 1 grinds down into its slot.
 prop ch_g1 else.use=message||The lever jams - the water still pushes against that gate. The order matters; the reset lever by the hub lifts the gates again.
 place RT_Pillar - at -5.7 -74.82 ground sit sy=0.4
-place TP_LaserControlPanel_lever ch_g2 at -5.7 -74.82 ground y=1.25 scale=3 yaw=47.86
+place TP_CoolingStation_Monitor_Lever ch_g2 at -5.7 -74.82 ground y=1.2 scale=2 yaw=47.86
 prop ch_g2 obj.name=ch_g2
 prop ch_g2 beh.use=Pull sluice 2
 place Block_Wall_Tier3 ch_gate2 at -4.68 -75.92 ground yaw=47.86
@@ -263,7 +263,7 @@ prop ch_g2 if.use=state|ch_s4|shown\nstate|ch_s2|hidden
 prop ch_g2 on.use=show|ch_s2\nmoveto|ch_gate2|ch_dn2,3\ngive||story:ch_gates*1\nshow|ch_pumpchest\nsound||event:/exploring/obstacles/keypad/keypad_correct\nmessage||The last sluice gate sinks into its slot - the old pump hall drains, and its keeper's chest stands dry.
 prop ch_g2 else.use=message||The lever jams - the water still pushes against that gate. The order matters; the reset lever by the hub lifts the gates again.
 place RT_Pillar - at -7.45 -76.46 ground sit sy=0.4
-place TP_LaserControlPanel_lever ch_g3 at -7.45 -76.46 ground y=1.25 scale=3 yaw=47.86
+place TP_CoolingStation_Monitor_Lever ch_g3 at -7.45 -76.46 ground y=1.2 scale=2 yaw=47.86
 prop ch_g3 obj.name=ch_g3
 prop ch_g3 beh.use=Pull sluice 3
 place Block_Wall_Tier3 ch_gate3 at -6.43 -77.56 ground yaw=47.86
@@ -279,7 +279,7 @@ prop ch_g3 if.use=state|ch_s3|hidden
 prop ch_g3 on.use=show|ch_s3\nmoveto|ch_gate3|ch_dn3,3\nmessage||Sluice gate 3 grinds down into its slot.
 prop ch_g3 else.use=message||The lever jams - the water still pushes against that gate. The order matters; the reset lever by the hub lifts the gates again.
 place RT_Pillar - at -9.19 -78.11 ground sit sy=0.4
-place TP_LaserControlPanel_lever ch_g4 at -9.19 -78.11 ground y=1.25 scale=3 yaw=47.86
+place TP_CoolingStation_Monitor_Lever ch_g4 at -9.19 -78.11 ground y=1.2 scale=2 yaw=47.86
 prop ch_g4 obj.name=ch_g4
 prop ch_g4 beh.use=Pull sluice 4
 place Block_Wall_Tier3 ch_gate4 at -8.17 -79.21 ground yaw=47.86
@@ -295,7 +295,7 @@ prop ch_g4 if.use=state|ch_s1|shown\nstate|ch_s4|hidden
 prop ch_g4 on.use=show|ch_s4\nmoveto|ch_gate4|ch_dn4,3\nmessage||Sluice gate 4 grinds down into its slot.
 prop ch_g4 else.use=message||The lever jams - the water still pushes against that gate. The order matters; the reset lever by the hub lifts the gates again.
 place RT_Pillar - at -2.2 -71.52 ground sit sy=0.4
-place TP_LaserControlPanel_lever ch_reset at -2.2 -71.52 ground y=1.25 scale=3 yaw=47.86
+place TP_CoolingStation_Monitor_Lever ch_reset at -2.2 -71.52 ground y=1.2 scale=2 yaw=47.86
 prop ch_reset obj.name=ch_reset
 prop ch_reset beh.use=Pull the reset lever
 prop ch_reset if.use=state|ch_s2|hidden
@@ -543,7 +543,8 @@ prop chflowacid zone.hazard=acid
 prop chflowacid zone.damage=4
 prop chflowacid zone.safe=suit
 prop chflowacid zone.hazardMsg=The channel floor is acid sludge from the pump hall. Put on a suit from the box at the mouth - or shut the overflow with the valve outside.
-place UT_JumpPuzzle_LiftMechanism_Lever chflowvalve at 70.8 -62.5 ground sit yaw=210
+place Block_Pillar_Wood - at 70.8 -62.5 ground sit sy=0.46 yaw=210
+place TP_CoolingStation_Monitor_Lever chflowvalve at 70.8 -62.5 ground y=1.12 scale=2 yaw=210
 prop chflowvalve obj.name=chflowvalve
 prop chflowvalve beh.use=Turn the overflow valve
 prop chflowvalve on.use=hide|chflowacid\nmessage||The valve groans shut. In the channel the sludge drains away down a crack to the sea, and the floor steams dry.

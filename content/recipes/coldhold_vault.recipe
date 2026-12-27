@@ -77,7 +77,8 @@ push at 3 -24 h=4
 call rt_storey a=vaultice f1=RT_WallDoor1 b1=none
 place RT_Floor vaultice at 0 4.5 y=3
 place UT_Generator01 - at -3 1.1 y=0.01 sit yaw=90
-place UT_JumpPuzzle_LiftMechanism_Lever powerlever at -5.6 0.6 y=0.1 sit yaw=90
+place Block_Pillar_Wood - at -5.6 0.6 y=0.1 sy=0.46 yaw=90
+place TP_CoolingStation_Monitor_Lever powerlever at -5.6 0.6 y=1.22 scale=2 yaw=90
 place Placeable_Table_Basic - at -1.5 -2 y=0.01 sit yaw=90
 place Note_Book charter at -1.5 -2 y=1 drop yaw=20
 place Loot_Chest keepershooks at -0.9 2.5 y=0.01 sit yaw=270
@@ -161,9 +162,12 @@ call rt_storey a=vaultice f1=none
 place RT_Floor vaultice at 0 4.5 y=3
 place DoorMetal controldoor at -4.5 -4.5 y=0.05 sit yaw=0
 place Note_Sign interlockplate at -1.5 -5.3 ground sit yaw=180
-place UT_JumpPuzzle_LiftMechanism_Lever keeplever at -4.5 3.4 y=0.1 sit yaw=180
-place UT_JumpPuzzle_LiftMechanism_Lever carrylever at -3 3.4 y=0.1 sit yaw=180
-place UT_JumpPuzzle_LiftMechanism_Lever broadcastlever at -1.5 3.4 y=0.1 sit yaw=180
+place Block_Pillar_Wood - at -4.5 3.4 y=0.1 sy=0.46 yaw=180
+place TP_CoolingStation_Monitor_Lever keeplever at -4.5 3.4 y=1.22 scale=2 yaw=180
+place Block_Pillar_Wood - at -3 3.4 y=0.1 sy=0.46 yaw=180
+place TP_CoolingStation_Monitor_Lever carrylever at -3 3.4 y=1.22 scale=2 yaw=180
+place Block_Pillar_Wood - at -1.5 3.4 y=0.1 sy=0.46 yaw=180
+place TP_CoolingStation_Monitor_Lever broadcastlever at -1.5 3.4 y=1.22 scale=2 yaw=180
 place Note_Sign switches at -3 2.4 y=0.1 sit yaw=180
 place Note_Paper verdictkeep at -5.2 0 y=0.1 drop yaw=10
 place Note_Paper verdictcarry at -5.2 0.8 y=0.1 drop yaw=40
@@ -186,7 +190,8 @@ prop vaultice tint.amount=0.6
 
 # --- The flood door at the vault's north end, its lever ------------------------------------------------------------------
 place DoorMetal flooddoor at 0 35 ground sit yaw=0 scale=1.6
-place UT_JumpPuzzle_LiftMechanism_Lever floodlever at 2.6 34.4 ground sit yaw=180
+place Block_Pillar_Wood - at 2.6 34.4 ground sit sy=0.46 yaw=180
+place TP_CoolingStation_Monitor_Lever floodlever at 2.6 34.4 ground y=1.12 scale=2 yaw=180
 place Zone_Trigger floodzone at 0 33 ground y=1
 
 # --- The ice cap: ice rock round the vault floor on ice-tinted pillars, frost inside, snow on the slope ------------------

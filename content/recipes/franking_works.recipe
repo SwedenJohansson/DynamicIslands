@@ -120,7 +120,8 @@ prop fwbed zone.pulse=2,3
 prop fwbed zone.hazardMsg=The press! The registration pins thrust up out of the bed with every stroke of the die. Wait for it to lift - or find the stop lever.
 place Note_Sign fwwarn at 19.2 -46.5 ground sit yaw=90
 note fwwarn PRESS LINE 4 - KEEP OFF THE BED | The die drops every five seconds and the pins come up with it. Do not cross the bed while she is running. The stop lever is on the post at the end of the line. - Foreman
-place UT_JumpPuzzle_LiftMechanism_Lever fwlever at 29.4 -44.4 ground sit yaw=270
+place Block_Pillar_Wood - at 29.4 -44.4 ground sit sy=0.46 yaw=270
+place TP_CoolingStation_Monitor_Lever fwlever at 29.4 -44.4 ground y=1.12 scale=2 yaw=270
 prop fwlever obj.name=fwlever
 prop fwlever beh.use=Throw the stop lever
 prop fwlever on.use=hide|fwbed\nhide|fwspike\nmessage||The lever clunks over. The press jams at the top of its stroke and the pins drop away into the bed.

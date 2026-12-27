@@ -195,7 +195,7 @@ call ar_plants_hill x=-69 z=15 r=14 seed=27293
 call ar_plants_hill x=43 z=-53 r=14 seed=27294
 call ar_plants_hill x=67 z=7 r=14 seed=27295
 call ar_plants_hill x=-17 z=31 r=14 seed=27296
-call hw_machine x=0 z=16 yaw=180 al=qp_machine nm="Ferry bell" obj=TP_LaserControlPanel_lever sc=3 a=qp_top b=qp_cave done=qp_fixed rew=qp_rewchest rnote=qp_rewnote msg="It works." hint="It wants the bell clapper from Ferry Hill and the bell rope from Tide Cave."
+call hw_machine x=0 z=16 yaw=180 al=qp_machine nm="Ferry bell" obj=TP_CoolingStation_Monitor_Lever sc=2 my=1.2 a=qp_top b=qp_cave done=qp_fixed rew=qp_rewchest rnote=qp_rewnote msg="It works." hint="It wants the bell clapper from Ferry Hill and the bell rope from Tide Cave."
 call hw_note x=-2.6 z=17.2 yaw=200 al=qp_hint
 
 # --- Settings, notes, behaviours, quest --------------------------------------------------------------------------------

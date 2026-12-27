@@ -189,7 +189,8 @@ place TP_SeleneReactorChimney - at 28 -20 ground sit scale=0.5
 # --- Area C, the crane: Varuna's crane by the pit, its lever and hook; the cab on a pillar tower, its ladder ----------
 place VP_ApexCrane crane at 18 22 ground yaw=270
 place Zone_Trigger crane_base at 15 17 ground y=1
-place UT_JumpPuzzle_LiftMechanism_Lever cranelever at 13.6 14 ground sit yaw=90
+place Block_Pillar_Wood - at 13.6 14 ground sit sy=0.46 yaw=90
+place TP_CoolingStation_Monitor_Lever cranelever at 13.6 14 ground y=1.12 scale=2 yaw=90
 place UT_HookRoom_Weight02 hookup at 16.5 12.5 ground sit
 place UT_HookRoom_Weight02 hookdown at 2.4 -10.5 ground sit yaw=40
 push at 20 2 h=10

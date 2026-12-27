@@ -80,7 +80,8 @@ place "Box Big" liftedbox at 8.25 17 h=2.45 sit yaw=10
 place UT_ElectricityIsland_Crane02 crane at 1 0 h=2.3
 place Block_Ladder - at -1.35 -2.44 h=2.3 yaw=0
 place Block_Ladder - at -1.35 -2.44 h=4.72 yaw=0
-place UT_JumpPuzzle_LiftMechanism_Lever cranelever at -0.4 -1.2 h=8.83 yaw=90
+place Block_Pillar_Wood - at -0.4 -1.2 h=8.83 sy=0.46 yaw=90
+place TP_CoolingStation_Monitor_Lever cranelever at -0.4 -1.2 h=9.95 scale=2 yaw=90
 place Zone_Trigger cranecab at 0.2 -1.4 h=7.8
 
 # ===== The sunk catcher Skua, 7 m down at the quay's end ==============================================================

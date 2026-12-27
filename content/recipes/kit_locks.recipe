@@ -10,7 +10,8 @@ place TP_SeleneEntranceGate sgate at 10 22
 place VP_GarageDoor_Frame gframe at 25 22
 place VP_GarageDoor gdoor at 25 22
 # row 2 (z 0): levers, the crank, pumps
-place UT_JumpPuzzle_LiftMechanism_Lever lever at -30 0
+place Block_Pillar_Wood - at -30 0 ground sit sy=0.46 yaw=0
+place TP_CoolingStation_Monitor_Lever lever at -30 0 ground y=1.12 scale=2 yaw=0
 place TP_Selene_DoorCrank crank at -22 0
 place TP_Selene_DoorCrankWheel wheel at -14 0 y=1.2
 place RT_PowerBox powerbox at -8 0 y=1.2

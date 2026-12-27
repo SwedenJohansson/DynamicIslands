@@ -595,7 +595,7 @@ prop pp_mazechest loot.refill=0
 call hw_zone x=-25.5 z=-101 al=pp_mazez id=pp_maze r=3 msg="A maze of old walls. Somewhere in the middle, a box."
 # (agent Q 10-30, REACH: its reward chest, 2 m before it, fell off the pad's edge to the sea floor - the console moved in
 # off the edge and turned so the chest lands on the pad)
-call hw_machine x=-53 z=-91 yaw=-135 al=pp_machine nm="Hatchery console" obj=TP_LaserControlPanel_lever sc=3 a=pp_top b=pp_cave done=pp_fixed rew=pp_rewchest rnote=pp_rewnote msg="It works." hint="It wants the camera lens from Fern Knoll and the hatchery tag gun from Nest Cave."
+call hw_machine x=-53 z=-91 yaw=-135 al=pp_machine nm="Hatchery console" obj=TP_CoolingStation_Monitor_Lever sc=2 my=1.2 a=pp_top b=pp_cave done=pp_fixed rew=pp_rewchest rnote=pp_rewnote msg="It works." hint="It wants the camera lens from Fern Knoll and the hatchery tag gun from Nest Cave."
 call hw_note x=-51.8 z=-88.4 yaw=-25 al=pp_hint
 call ss_piece x=-22 z=80 al=pp_piece1 set="Park tickets"
 call ss_piece x=41 z=-64 al=pp_piece2 set="Park tickets"

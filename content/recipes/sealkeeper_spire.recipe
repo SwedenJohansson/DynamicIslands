@@ -213,13 +213,13 @@ place Antenna_pole cable at 16.6 4.3 h=1.6 rot=0,0,-110 sy=0.5
 place Zone_Trigger cablezone at 15 4 h=2.6
 place Note_Paper twoswitches at 14 5.2 h=1.6 drop yaw=0
 place RT_Pillar - at 14 2.6 h=1.6 sy=0.4
-place TP_LaserControlPanel_lever restore at 14 2.6 h=2.85 scale=3 yaw=0
+place TP_CoolingStation_Monitor_Lever restore at 14 2.6 h=2.8 scale=2 yaw=0
 place RT_Pillar - at 16 2.6 h=1.6 sy=0.4
-place TP_LaserControlPanel_lever seal at 16 2.6 h=2.85 scale=3 yaw=0
+place TP_CoolingStation_Monitor_Lever seal at 16 2.6 h=2.8 scale=2 yaw=0
 place Note_Paper verdictrestore at 15 3.4 h=1.6 drop yaw=10
 place Note_Paper verdictseal at 15 3.4 h=1.6 drop yaw=350
 place RT_Pillar - at 16.4 5.4 h=1.6 sy=0.4
-place TP_LaserControlPanel_lever descend at 16.4 5.4 h=2.85 scale=3 yaw=90
+place TP_CoolingStation_Monitor_Lever descend at 16.4 5.4 h=2.8 scale=2 yaw=90
 
 # --- Storm, reefs, the sea -----------------------------------------------------------------------------------------------
 place Zone_Atmosphere storm at 0 0 h=6

@@ -329,7 +329,8 @@ place "VG_DecorationPrefabBase_BunkBed Variant" - at -7.7 -2.0 y=0 yaw=90
 place "VG_DecorationPrefabBase_BunkBed Variant" - at -7.7 0.8 y=0 yaw=90
 # (the vault: the Initiative's strongbox, the emergency release lever)
 place Loot_ChestLarge vault at 8.2 0 y=0 yaw=270
-place UT_JumpPuzzle_LiftMechanism_Lever releaselever at 8.4 2.2 y=2.13 yaw=270
+place Block_Pillar_Wood - at 8.4 2.2 y=2.13 sy=0.46 yaw=270
+place TP_CoolingStation_Monitor_Lever releaselever at 8.4 2.2 y=3.25 scale=2 yaw=270
 place Zone_Trigger vaultroom at 6 0 y=1.5
 pop
 
@@ -420,7 +421,7 @@ place Loot_ChestSmall jbis at -2.05 -5.64 h=9.6 sit yaw=0
 prop jbis loot.refill=0
 pop
 call hw_zone x=24 z=82 al=is_jumpz id=is_jumps r=6 h=1 msg="Stacks, one higher than the next. Something at the top."
-call hw_machine x=-51 z=-69 yaw=-45 al=is_machine nm="Broadcast desk" obj=TP_LaserControlPanel_lever sc=3 a=is_top b=is_cave done=is_fixed rew=is_rewchest rnote=is_rewnote msg="It works." hint="It wants the relay crystal from Mist Hill and the tape reel from Echo Cave."
+call hw_machine x=-51 z=-69 yaw=-45 al=is_machine nm="Broadcast desk" obj=TP_CoolingStation_Monitor_Lever sc=2 my=1.2 a=is_top b=is_cave done=is_fixed rew=is_rewchest rnote=is_rewnote msg="It works." hint="It wants the relay crystal from Mist Hill and the tape reel from Echo Cave."
 call hw_note x=-53.6 z=-67.8 yaw=-25 al=is_hint
 call ss_piece x=71 z=47 al=is_piece1 set="Initiative badges"
 call ss_piece x=-55 z=65 al=is_piece2 set="Initiative badges"

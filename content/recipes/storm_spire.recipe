@@ -353,7 +353,7 @@ prop treasure26778 treasure.loot=CopperOre*2;MetalOre*2;TradeToken*1
 call ar_plants_hill x=18 z=80 r=18 seed=26791
 call ar_plants_hill x=66 z=-4 r=12 seed=26792
 call ar_plants_hill x=-50 z=-46 r=10 seed=26793
-call hw_machine x=-38 z=-14 yaw=69.78 al=ss_machine nm="Storm siren" obj=TP_LaserControlPanel_lever sc=3 a=ss_top b=ss_cave done=ss_fixed rew=ss_rewchest rnote=ss_rewnote msg="It works." hint="It wants the siren rotor from Thunder Knoll and the siren coil from Lightning Cave."
+call hw_machine x=-38 z=-14 yaw=69.78 al=ss_machine nm="Storm siren" obj=TP_CoolingStation_Monitor_Lever sc=2 my=1.2 a=ss_top b=ss_cave done=ss_fixed rew=ss_rewchest rnote=ss_rewnote msg="It works." hint="It wants the siren rotor from Thunder Knoll and the siren coil from Lightning Cave."
 call hw_note x=-40.6 z=-12.8 yaw=89.78 al=ss_hint
 
 # RAFT2 10-26: scattered rocks that came out floating on the new slopes (CIGroundIslands)

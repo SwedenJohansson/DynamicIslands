@@ -281,7 +281,8 @@ call sk_zone x=-30 z=49 al=cydeepzone id=cy_deep r=4 msg="The pit floor: the dro
 
 # M24 the dropped counterweight: the release lever on the rim (it wants the crane key from the east rock) drops the
 # crane's weight onto the store roof - the cap goes, the weight lies on the roof
-place TP_LaserControlPanel_lever cylever at -20 50 ground sit yaw=225
+place Block_Pillar_Wood - at -20 50 ground sit sy=0.46 yaw=225
+place TP_CoolingStation_Monitor_Lever cylever at -20 50 ground y=1.12 scale=2 yaw=225
 place VP_ConcretePipe02 cyweight at -31.5 60 h=-1 sit yaw=0
 
 # --- Settings, notes, behaviours, quest ---------------------------------------------------------------------------------

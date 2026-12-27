@@ -61,9 +61,9 @@ prop pylons tint.color=#4a5560
 prop pylons tint.amount=0.6
 prop pylons on.use=message||The pylon hums through the water, iron-grey and far too heavy to move.\nsound||event:/raft/radar/radar_on
 place RT_Pillar - at 9.5 -2 ground sy=0.4
-place TP_LaserControlPanel_lever pylona at 9.5 -2 ground y=1.25 scale=3 yaw=90
+place TP_CoolingStation_Monitor_Lever pylona at 9.5 -2 ground y=1.2 scale=2 yaw=90
 place RT_Pillar - at -9.5 2 ground sy=0.4
-place TP_LaserControlPanel_lever pylonb at -9.5 2 ground y=1.25 scale=3 yaw=270
+place TP_CoolingStation_Monitor_Lever pylonb at -9.5 2 ground y=1.2 scale=2 yaw=270
 place Zone_Trigger ringzone at 0 -17 ground y=1
 place Note_Sign crewnotice at 3 -16 ground sit yaw=180
 place Placeable_Lantern_Metal rootcam at 4 -3 ground y=0.05 sit
@@ -86,7 +86,7 @@ call airpocket x=-7.5 z=13.5 id=dome_2 al=dome2air bub=dome2bub r=2.5 msg="Chamb
 place Zone_Trigger pitzone at 0 0 ground y=1
 place Creature_AnglerFish rootguard at 0 0 ground y=3
 place RT_Pillar - at 5 -5 ground sy=0.4
-place TP_LaserControlPanel_lever rootcutoff at 5 -5 ground y=1.25 scale=3 yaw=225
+place TP_CoolingStation_Monitor_Lever rootcutoff at 5 -5 ground y=1.2 scale=2 yaw=225
 place Loot_ChestLarge rootvault at -5 -5 ground sit yaw=45
 place "Box Small" - at -6.5 -3.8 ground sit
 place Note_Paper apology at -6.5 -3.8 ground y=1.6 drop yaw=30
@@ -258,7 +258,8 @@ prop arcool zone.hazard=acid
 prop arcool zone.damage=4
 prop arcool zone.safe=suit
 prop arcool zone.hazardMsg=The floor is awash with acid coolant. Put on a work suit from the box by the door - or drain it with the valve on the store's side wall.
-place UT_JumpPuzzle_LiftMechanism_Lever ardrain at -25.9 -25 ground sit yaw=270
+place Block_Pillar_Wood - at -25.9 -25 ground sit sy=0.46 yaw=270
+place TP_CoolingStation_Monitor_Lever ardrain at -25.9 -25 ground y=1.12 scale=2 yaw=270
 prop ardrain obj.name=ardrain
 prop ardrain beh.use=Turn the coolant drain valve
 prop ardrain on.use=hide|arcool\nmessage||The drain valve groans open and the coolant runs off into the pit's sump. The store floor clears.

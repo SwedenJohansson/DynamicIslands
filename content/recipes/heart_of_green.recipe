@@ -115,7 +115,7 @@ pop
 place Zone_Trigger labzone at 14.75 0 ground
 place Zone_Trigger rootgate at -24 0 ground
 place RT_Pillar - at -24 3 ground sy=0.4
-place TP_LaserControlPanel_lever gatelever at -24 3 ground y=1.25 scale=3 yaw=90
+place TP_CoolingStation_Monitor_Lever gatelever at -24 3 ground y=1.2 scale=2 yaw=90
 
 # --- Flowers, mango, titanium buried by the lab; the shallows ----------------------------------------------------
 scatter Pickup_Landmark_Flower_Yellow 8 at 0 0 r=38 seed=11102 free=2

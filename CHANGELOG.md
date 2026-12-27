@@ -364,6 +364,8 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   bubble too, so from inside it you could not see the fog, light or fireflies you had just chosen.
 - **Things built of several pieces can move as one** (`beh.phase`): a boat or swing of several objects that bobs, turns or
   moves back and forth keeps together when its pieces are given the same number.
+- **Levers you can see** (players): on 56 of the mod's islands the levers were small hooks beside a post, or hung in the air. They are now
+  clear levers on a post.
 
 ## 3.6.5 - 2026-12-14
 

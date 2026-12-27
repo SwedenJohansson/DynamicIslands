@@ -369,7 +369,8 @@ prop blspill zone.hazard=acid
 prop blspill zone.damage=4
 prop blspill zone.safe=suit
 prop blspill zone.hazardMsg=The floor is awash with brine acid. Put on a spill suit from the box by the door - or drain it with the lever round the back.
-place UT_JumpPuzzle_LiftMechanism_Lever bldrain at 47 -16.6 ground sit yaw=0
+place Block_Pillar_Wood - at 47 -16.6 ground sit sy=0.46 yaw=0
+place TP_CoolingStation_Monitor_Lever bldrain at 47 -16.6 ground y=1.12 scale=2 yaw=0
 prop bldrain obj.name=bldrain
 prop bldrain beh.use=Pull the annex drain lever
 prop bldrain on.use=hide|blspill\nmessage||The drain under the annex coughs open and the acid runs off down the old sample gully. The floor steams, then dries.

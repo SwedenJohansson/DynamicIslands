@@ -55,9 +55,12 @@ place Note_Book riddles at 2.25 3.6 y=0.45 sit yaw=15
 place Loot_ChestLarge hermitchest at 3.6 2.2 y=0.4 sit yaw=270
 pop
 place Bench_01 - at 3 20 ground yaw=180
-place UT_JumpPuzzle_LiftMechanism_Lever leverstones at 8 18 ground sit yaw=90
-place UT_JumpPuzzle_LiftMechanism_Lever leverfootsteps at 8 20 ground sit yaw=90
-place UT_JumpPuzzle_LiftMechanism_Lever levertides at 8 22 ground sit yaw=90
+place Block_Pillar_Wood - at 8 18 ground sit sy=0.46 yaw=90
+place TP_CoolingStation_Monitor_Lever leverstones at 8 18 ground y=1.12 scale=2 yaw=90
+place Block_Pillar_Wood - at 8 20 ground sit sy=0.46 yaw=90
+place TP_CoolingStation_Monitor_Lever leverfootsteps at 8 20 ground y=1.12 scale=2 yaw=90
+place Block_Pillar_Wood - at 8 22 ground sit sy=0.46 yaw=90
+place TP_CoolingStation_Monitor_Lever levertides at 8 22 ground y=1.12 scale=2 yaw=90
 place Creature_StoneBird birds at 14 6 h=40
 place Zone_Trigger top at 3 18 h=34.5
 place Zone_Sound wind at 3 14 h=36

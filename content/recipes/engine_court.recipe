@@ -417,7 +417,8 @@ place "Box Big" ecsuits at 34.5 -37.9 ground sit yaw=90
 prop ecsuits obj.name=ecsuits
 prop ecsuits beh.use=Put on a coolant suit
 prop ecsuits on.use=suit||180\nmessage||An engine crew's rubber suit and gloves - three minutes before the coolant gets through.
-place UT_JumpPuzzle_LiftMechanism_Lever ecvalve at 45.9 -26.5 ground sit yaw=180
+place Block_Pillar_Wood - at 45.9 -26.5 ground sit sy=0.46 yaw=180
+place TP_CoolingStation_Monitor_Lever ecvalve at 45.9 -26.5 ground y=1.12 scale=2 yaw=180
 prop ecvalve obj.name=ecvalve
 prop ecvalve beh.use=Turn the coolant valve
 prop ecvalve on.use=hide|ecacid\nhide|ecmist\nmessage||The valve squeals shut. Inside, the coolant drains off down a grate, and the side cut's floor steams dry.

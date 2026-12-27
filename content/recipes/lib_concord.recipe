@@ -30,7 +30,7 @@ end
 # lever: a lever on a short post at x z (alias al)
 macro lever x=0 z=0 yaw=0 al=lever
 place RT_Pillar - at $x $z ground sy=0.4
-place TP_LaserControlPanel_lever $al at $x $z ground y=1.25 scale=3 yaw=$yaw
+place TP_CoolingStation_Monitor_Lever $al at $x $z ground y=1.2 scale=2 yaw=$yaw
 prop $al obj.name=$al
 end
 #

@@ -107,7 +107,7 @@ place Loot_Chest fireworks at 2.4 8.5 ground sit yaw=90
 place UT_ElectricityIsland_Crane02 ballastcrane at 20.5 -17 ground sit scale=0.45 yaw=135
 place SmallRock_02 ballaststone at 23.1 -19.6 h=3.5 scale=1.1 yaw=40
 place RT_Pillar - at 17 -17 ground sy=0.4
-place TP_LaserControlPanel_lever release at 17 -17 ground y=1.25 scale=3 yaw=135
+place TP_CoolingStation_Monitor_Lever release at 17 -17 ground y=1.2 scale=2 yaw=135
 place Placeable_Lantern_Metal ballastcam at 16 -12 ground y=1.1 drop
 
 # --- The station's old vending machine and tokens dropped round the square -------------------------------------------

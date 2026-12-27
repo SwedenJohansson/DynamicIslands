@@ -118,7 +118,8 @@ place SmallRock_02 gate at -12.25 $gz h=3.9 scale=1.2 yaw={$gz*40}
 place SmallRock_02 gate at -12.25 $gz h=5.6 scale=1.1 yaw={$gz*70}
 next
 call icetint al=gate
-place UT_JumpPuzzle_LiftMechanism_Lever gatelever at -15.6 -2.6 h=4.1 yaw=270
+place Block_Pillar_Wood - at -15.6 -2.6 h=4.1 sy=0.46 yaw=270
+place TP_CoolingStation_Monitor_Lever gatelever at -15.6 -2.6 h=5.22 scale=2 yaw=270
 
 # --- The drop from the flood door, the surface hole, the ice anglers, puffers, reefs ---------------------------------------
 place Zone_Trigger dropzone at -18 0 h=14

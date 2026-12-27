@@ -1594,6 +1594,17 @@ namespace DynamicIslands
 						}
 						break;
 					}
+					case "objpics":
+					{
+						// (objpics <object> <picture name> [scale=min]: a picture of every such object on the island and what it
+						// stands on; one that hangs in the air fails - DevTestsObjPics.cs, 12-27)
+						if (t.Length < 3) { Check(ref ok, false, rl.Where + ": objpics <object> <picture name> [scale=min]"); break; }
+						int opN = 0, opLoose = 0;
+						yield return ObjPics(t[1], t[2], opt.ContainsKey("scale") ? F(opt["scale"]) : 0f, (x, y) => { opN = x; opLoose = y; });
+						Check(ref ok, opN > 0 && opLoose == 0, "objpics " + t[1] + ": " + opN + " pictured, " + opLoose + " hanging in the air");
+						checks++;
+						break;
+					}
 					case "beam":
 					{
 						// (beam <emitter>: its beam traced now and logged - where it starts, by which mirrors, what it ends on; the

@@ -279,9 +279,9 @@ end
 #
 # hw_machine: what the climb and the dive are for - a machine on a post at x z (alias al, its name nm) that needs both
 # story items (a, b): used, it gives story done, shows the hidden reward chest (alias rew) and note (alias rnote)
-macro hw_machine x=0 z=0 yaw=0 al=machine nm=Machine obj=RT_PowerBox sc=1 a=top b=deep done=fixed rew=machinechest rnote=machinenote msg="It runs." hint="Something is missing."
+macro hw_machine x=0 z=0 yaw=0 al=machine nm=Machine obj=RT_PowerBox sc=1 my=1.25 a=top b=deep done=fixed rew=machinechest rnote=machinenote msg="It runs." hint="Something is missing."
 place RT_Pillar - at $x $z ground sit sy=0.4
-place $obj $al at $x $z ground y=1.25 scale=$sc yaw=$yaw
+place $obj $al at $x $z ground y=$my scale=$sc yaw=$yaw
 prop $al obj.name=$al
 prop $al beh.use=$nm
 prop $al if.use=has|story:$a|1\nhas|story:$b|1\n!signal|$done

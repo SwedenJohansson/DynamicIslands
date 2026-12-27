@@ -293,7 +293,7 @@ brush flatten at 49.88 -25.13 r=2.2 s=20 frames=200 h=-1.2
 brush flatten at 48.74 -25.76 r=2.2 s=20 frames=200 h=-1.9
 clear from 55.56 -21.99 to 48.74 -25.76 r=3.2 body
 call hw_zone x=70 z=-22 al=sl_jumpz id=sl_jumps r=6 h=1 msg="Stacks, one higher than the next. Something at the top."
-call hw_machine x=-33 z=39 yaw=-45 al=sl_machine nm="Signal lamp" obj=TP_LaserControlPanel_lever sc=3 a=sl_top b=sl_cave done=sl_fixed rew=sl_rewchest rnote=sl_rewnote msg="It works." hint="It wants the lookout's spyglass from Ice Crown and the lamp carbons from Frost Cave."
+call hw_machine x=-33 z=39 yaw=-45 al=sl_machine nm="Signal lamp" obj=TP_CoolingStation_Monitor_Lever sc=2 my=1.2 a=sl_top b=sl_cave done=sl_fixed rew=sl_rewchest rnote=sl_rewnote msg="It works." hint="It wants the lookout's spyglass from Ice Crown and the lamp carbons from Frost Cave."
 call hw_note x=-35.6 z=40.2 yaw=-25 al=sl_hint
 call ss_piece x=50 z=-10 al=sl_piece1 set="Deck chairs"
 call ss_piece x=-7 z=-40 al=sl_piece2 set="Deck chairs"

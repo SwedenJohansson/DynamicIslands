@@ -223,7 +223,7 @@ call ar_plants_hill x=-33 z=3 r=14 seed=27893
 call ar_plants_hill x=-69 z=11 r=14 seed=27894
 call ar_plants_hill x=67 z=15 r=14 seed=27895
 call ar_plants_hill x=-45 z=-53 r=14 seed=27896
-call hw_machine x=0 z=22 yaw=180 al=qa_machine nm="Village pump" obj=TP_LaserControlPanel_lever sc=3 a=qa_top b=qa_cave done=qa_fixed rew=qa_rewchest rnote=qa_rewnote msg="It works." hint="It wants the pump plunger from Heather Hill and the pump leather from Fox Cave."
+call hw_machine x=0 z=22 yaw=180 al=qa_machine nm="Village pump" obj=TP_CoolingStation_Monitor_Lever sc=2 my=1.2 a=qa_top b=qa_cave done=qa_fixed rew=qa_rewchest rnote=qa_rewnote msg="It works." hint="It wants the pump plunger from Heather Hill and the pump leather from Fox Cave."
 call hw_note x=-2.6 z=23.2 yaw=200 al=qa_hint
 
 # --- Settings, notes, behaviours, quest --------------------------------------------------------------------------------

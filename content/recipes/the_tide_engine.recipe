@@ -115,7 +115,7 @@ place UT_WaterChallengeWheel3 wheel3 at 31.5 2.75 h=6.6 rot=90,0,0 scale=0.4
 place Zone_Trigger wheelhall at 28.5 0 h=5
 place Note_Sign diagram at 27 -3.5 ground sit yaw=0
 place RT_Pillar - at 31.5 -2.5 h=5 sy=0.4
-place TP_LaserControlPanel_lever sluicelever at 31.5 -2.5 h=6.25 sit scale=3 yaw=180
+place TP_CoolingStation_Monitor_Lever sluicelever at 31.5 -2.5 h=6.2 scale=2 yaw=180
 place UT_Drawbridge sluicegate at 37.5 -12 h=-3 sit yaw=90 sx=2.6
 place Zone_Trigger sluicezone at 46 -12 h=-1
 place Creature_Stingray rays at 50 -12 h=-2.4
@@ -129,7 +129,7 @@ prop wheel3 tint.color=#a8743c
 place UT_ElectricityIsland_Crane02 armlow at 1 30 ground sit scale=0.5 yaw=180
 place UT_ElectricityIsland_Crane01 armhigh at 1 30 ground sit scale=0.4 yaw=180
 place RT_Pillar - at -3 26 h=5 sy=0.4
-place TP_LaserControlPanel_lever claw at -3 26 h=6.25 sit scale=3 yaw=180
+place TP_CoolingStation_Monitor_Lever claw at -3 26 h=6.2 scale=2 yaw=180
 place Zone_Trigger cranehall at 0 28.5 h=5
 place Note_Sign tidetablet at 3 25 ground sit yaw=0
 for cx -1.5 1.5 3
@@ -184,7 +184,7 @@ place "Box Big" - at 6 6.8 h=2 sit
 place TP_LaserDoorPanel reactorpanel at 6 6 h=2 sit scale=2 yaw=180
 place Note_Sign heartinscription at -3 9 h=2 sit yaw=180
 place RT_Pillar - at -6 6 h=2 sy=0.4
-place TP_LaserControlPanel_lever seventhlever at -6 6 h=3.25 sit scale=3 yaw=180
+place TP_CoolingStation_Monitor_Lever seventhlever at -6 6 h=3.2 scale=2 yaw=180
 place Loot_ChestLarge treasury at 3.5 -8.5 h=2 sit yaw=-30
 place Zone_Trigger heartzone at 0 -6 h=2
 place Placeable_Lantern_Metal wellcam at 10 -12 h=5 sit

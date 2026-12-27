@@ -47,7 +47,7 @@ clear at -18.5 -16.5 r=5
 place SnowmobileShedMesh sledshed at -8 2 ground sit yaw=180
 place "VG_DecorationPrefabBase_Engine Variant" - at -2 0 ground sit yaw=90
 place RT_Pillar - at -1 5 ground sy=0.4
-place TP_LaserControlPanel_lever shedlever at -1 5 ground y=1.25 scale=3 yaw=180
+place TP_CoolingStation_Monitor_Lever shedlever at -1 5 ground y=1.2 scale=2 yaw=180
 place Loot_ChestLarge shedlocker at -3 4.5 ground sit yaw=180
 place TP_SnowVehicle01 - at 5 1 ground sit yaw=30
 place TP_SnowVehicle01 - at 9 -3 ground sit yaw=40

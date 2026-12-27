@@ -254,7 +254,7 @@ prop phtubesz obj.name=phtubesz
 prop phtubesz zone.id=ph_tubes
 prop phtubesz zone.radius=5
 prop phtubesz zone.message=The sorting room. Brass tube mouths in every wall, a dead brass sorter's hand-wheel in the corner, and dust over all of it.
-call hw_machine x=0 z=22 yaw=180 al=qh_machine nm="North line pump" obj=TP_LaserControlPanel_lever sc=3 a=qh_top b=qh_cave done=qh_fixed rew=qh_rewchest rnote=qh_rewnote msg="It works." hint="It wants the pump gauge from Pressure Hill and the pump bellows from Vent Cave."
+call hw_machine x=0 z=22 yaw=180 al=qh_machine nm="North line pump" obj=TP_CoolingStation_Monitor_Lever sc=2 my=1.2 a=qh_top b=qh_cave done=qh_fixed rew=qh_rewchest rnote=qh_rewnote msg="It works." hint="It wants the pump gauge from Pressure Hill and the pump bellows from Vent Cave."
 call hw_note x=-2.6 z=23.2 yaw=200 al=qh_hint
 
 # --- Settings, notes, behaviours, quest --------------------------------------------------------------------------------

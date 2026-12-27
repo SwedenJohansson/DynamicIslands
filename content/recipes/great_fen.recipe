@@ -333,7 +333,8 @@ call stilt_hut w3=ReefHuts_Wall3
 pop
 place Zone_Trigger willowbend at -115 -10 y=1.5
 place Note_Sign locknote at -119 -15.5 ground yaw=225
-place TP_LaserControlPanel_lever locklever at -118.6 -14 ground sit scale=3 yaw=225
+place Block_Pillar_Wood - at -118.6 -14 ground sit sy=0.46 yaw=225
+place TP_CoolingStation_Monitor_Lever locklever at -118.6 -14 ground y=1.12 scale=2 yaw=225
 place "Box Small" willowbox at -121 -9 ground sit yaw=50
 # (the mill isle's banks walled where they could be waded, the lock gate in the gap facing the village)
 place Helper_Wall - at -129.42 -19.9 h=-2 sy=1.8 yaw=197.69

@@ -70,7 +70,7 @@ place VP_Forklift - at 14 -26 ground sit yaw=30
 place VP_Forklift - at 19 -31 ground sit yaw=300
 place UT_ElectricityIsland_Crane01 haulcrane at 31 -28 ground sit scale=0.55 yaw=250
 place RT_Pillar - at 26 -27 ground sy=0.4
-place TP_LaserControlPanel_lever cranelever at 26 -27 ground y=1.25 scale=3 yaw=90
+place TP_CoolingStation_Monitor_Lever cranelever at 26 -27 ground y=1.2 scale=2 yaw=90
 place TreeLog_02 - at 22 -30 ground sit yaw=80
 place TreeLog_01 - at 24 -31 ground sit yaw=85
 place Scaffolding_6x4m - at 12 -32 ground sit yaw=0

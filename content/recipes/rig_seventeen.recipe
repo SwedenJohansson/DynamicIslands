@@ -77,7 +77,7 @@ pop
 place RT_Wall1 baydoor at 44.96 -10.5 h=8 yaw=90
 place Zone_Trigger lifeboatbay at 47.8 -9 h=9.5
 place RT_Pillar - at 43.6 -12.9 h=8.05 sy=0.4
-place TP_LaserControlPanel_lever override at 43.6 -12.9 h=9.3 scale=3 yaw=90
+place TP_CoolingStation_Monitor_Lever override at 43.6 -12.9 h=9.25 scale=2 yaw=90
 
 # ===== The main deck (12.4 m): an open floor with the derrick on it, valve three in its north-west corner; the pump room
 # beside it (its door west) with the pump and valve two; the control room on the pump room's roof (its door west) with
@@ -198,7 +198,7 @@ prop rigpipeA on.use=switch|\nmessage||The valve squeals a quarter turn.
 prop rigpipeB on.use=switch|\nmessage||The bend's valve squeals a quarter turn.
 prop rigpipeC on.use=switch|\nmessage||The valve squeals a quarter turn.
 place RT_Pillar - at 26 -15 ground sy=0.4
-place TP_LaserControlPanel_lever riglever at 26 -15 ground y=1.25 scale=3 yaw=270
+place TP_CoolingStation_Monitor_Lever riglever at 26 -15 ground y=1.2 scale=2 yaw=270
 prop riglever obj.name=riglever
 prop riglever if.use=state|rigpipeA|open\nstate|rigpipeB|closed\nstate|rigpipeC|open
 prop riglever on.use=message||The pipes thump, the line holds - and the stash locker by the lever drops open.\nsignal||rigflow\nshow|rigstash

@@ -168,7 +168,8 @@ brush flatten from 28 -40 to 32 -40 r=3 s=20 frames=150 h=1.4
 clear from 9 -40 to 17 -40 r=3
 clear from 27 -40 to 33 -40 r=3
 place CaravanHubBridge3 eastbridge at 13.2 -40 h=1.1 yaw=90
-place UT_JumpPuzzle_LiftMechanism_Lever bridgelever at 10 -42.5 ground sit yaw=90
+place Block_Pillar_Wood - at 10 -42.5 ground sit sy=0.46 yaw=90
+place TP_CoolingStation_Monitor_Lever bridgelever at 10 -42.5 ground y=1.12 scale=2 yaw=90
 # the outpost's map screen
 # (11-09 w02, REACH: on the bank 5 m over the pad a reader found no way back down - on the pad by the hut now)
 # (IG2 12-03: one side of its foot 0.84 m over the slope - the spot levelled first)

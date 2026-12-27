@@ -258,7 +258,7 @@ place UT_DogCage_Medium02 wardencage at 66 60 ground sit yaw=200
 place Loot_Chest lodgechest at 68.6 58.8 ground sit yaw=200
 place Loot_ChestSmall trenchchest at 62 -58 ground sit yaw=40
 place RT_Pillar - at 55 51 ground sy=0.4
-place TP_LaserControlPanel_lever doorlever at 55 51 ground y=1.25 scale=3 yaw=220
+place TP_CoolingStation_Monitor_Lever doorlever at 55 51 ground y=1.2 scale=2 yaw=220
 place Loot_Chest strongroom at 0 -16.5 ground sit yaw=0
 place Zone_Trigger hctrenchdark at 62 -58 ground y=1
 

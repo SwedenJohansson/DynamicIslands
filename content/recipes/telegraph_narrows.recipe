@@ -206,7 +206,7 @@ call lp_cam x=-30 z=70 h=50 al=qt_cam2 path=qt_view order=2 look=qt_caverock spe
 call lp_cam x=40 z=60 h=50 al=qt_cam3 path=qt_view order=3 look=qt_caverock speed=9 hold=0
 call lp_cam x=80 z=-10 h=45 al=qt_cam4 path=qt_view order=4 look=qt_isl speed=9 hold=0
 call lp_cam x=0 z=-88 h=60 al=qt_cam5 path=qt_view order=5 look=qt_isl speed=9 hold=2
-call hw_machine x=-54 z=40 yaw=126.53 al=qt_machine nm="Line repeater" obj=TP_LaserControlPanel_lever sc=3 a=qt_top b=qt_cave done=qt_fixed rew=qt_rewchest rnote=qt_rewnote msg="It works." hint="It wants the relay coil from Wire Hill and the relay key from Seal Cave."
+call hw_machine x=-54 z=40 yaw=126.53 al=qt_machine nm="Line repeater" obj=TP_CoolingStation_Monitor_Lever sc=2 my=1.2 a=qt_top b=qt_cave done=qt_fixed rew=qt_rewchest rnote=qt_rewnote msg="It works." hint="It wants the relay coil from Wire Hill and the relay key from Seal Cave."
 call hw_note x=-56.6 z=41.2 yaw=146.53 al=qt_hint
 
 # --- 11-12 (w12 prep): the cable room under the narrows - optional, no quest step (plan 12 row: UW, an ST cable tunnel under the

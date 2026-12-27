@@ -115,7 +115,7 @@ place test_debris_plank - at -25 $tz h=1.48 scale=0.45 yaw=0
 next
 place VP_Wagon02 wagon at -25 -9 h=1.8 scale=1.4
 place RT_Pillar - at -22.8 -9 h=1.5 sy=0.4
-place TP_LaserControlPanel_lever brake at -22.8 -9 h=2.75 scale=3 yaw=270
+place TP_CoolingStation_Monitor_Lever brake at -22.8 -9 h=2.7 scale=2 yaw=270
 place VP_Wagon01 - at -20 -6 h=1.5 yaw=10
 place VP_Wagon01 - at -20 -8.4 h=1.5 yaw=-5
 place Pillar_04 - at -25 -58.8 h=1.5

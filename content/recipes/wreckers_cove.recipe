@@ -276,7 +276,8 @@ prop wcspikes zone.hazardMsg=Sharpened stakes punch up through the floor and dro
 # (11-18 w15N) down rays: the dug floor here is 7.1 (box top 8.1), but the box still read as hanging (wc_cellar_in) and the
 # lever's bar still short of the roof: box and chest sunk 0.15 m into the floor, the lever 1 m higher (bar into the roof,
 # its pull handle at chest height)
-place UT_JumpPuzzle_LiftMechanism_Lever wclever at -52.8 24.5 h=10.27 yaw=180
+place Block_Pillar_Wood - at -52.8 24.5 h=10.27 sy=0.46 yaw=180
+place TP_CoolingStation_Monitor_Lever wclever at -52.8 24.5 h=11.39 scale=2 yaw=180
 prop wclever obj.name=wclever
 prop wclever beh.use=Throw the wreckers' lever
 prop wclever on.use=hide|wcspikes\nhide|wcspike\nmessage||The lever thumps over. Under the passage a beam drops into its socket, and the stakes stay down.

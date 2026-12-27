@@ -169,7 +169,8 @@ place Log boglog3 at 54.6 38.6 ground sit yaw=45
 place Tree_Stump - at 56 40 ground sit
 place "Box Big" - at 57.6 41.6 ground sit yaw=40
 place Loot_ChestSmall fueldrum at 56.6 41.9 ground sit yaw=220
-place UT_JumpPuzzle_LiftMechanism_Lever bogpump at 47.5 31.5 ground sit yaw=225
+place Block_Pillar_Wood - at 47.5 31.5 ground sit sy=0.46 yaw=225
+place TP_CoolingStation_Monitor_Lever bogpump at 47.5 31.5 ground y=1.12 scale=2 yaw=225
 scatter Pickup_Landmark_Flower_Black 6 at 56 40 r=8 seed=11290 free=1.5
 # the burner beacon on the hummock: the fuel lights it, a fire every drowned island can see
 place "Box Big" beacon at -2 -53 ground sit yaw=20

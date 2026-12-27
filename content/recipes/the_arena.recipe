@@ -388,7 +388,7 @@ prop ta_maze tint.color=#4e6b3a
 prop ta_maze tint.amount=0.55
 prop ta_mazechest loot.refill=0
 call hw_zone x=-73.5 z=-3 al=ta_mazez id=ta_maze r=3 msg="A maze of old walls. Somewhere in the middle, a box."
-call hw_machine x=77 z=13 yaw=-45 al=ta_machine nm="Sponsors' gate" obj=TP_LaserControlPanel_lever sc=3 a=ta_top b=ta_cave done=ta_fixed rew=ta_rewchest rnote=ta_rewnote msg="It works." hint="It wants the camera relay from Victor's Rock and the gate key from Hideout Cave."
+call hw_machine x=77 z=13 yaw=-45 al=ta_machine nm="Sponsors' gate" obj=TP_CoolingStation_Monitor_Lever sc=2 my=1.2 a=ta_top b=ta_cave done=ta_fixed rew=ta_rewchest rnote=ta_rewnote msg="It works." hint="It wants the camera relay from Victor's Rock and the gate key from Hideout Cave."
 call hw_note x=74.4 z=14.2 yaw=-25 al=ta_hint
 call ss_piece x=-76 z=-13 al=ta_piece1 set="Tribute tokens"
 call ss_piece x=23 z=-70 al=ta_piece2 set="Tribute tokens"

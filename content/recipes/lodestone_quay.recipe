@@ -66,7 +66,7 @@ prop needlesflat tint.amount=0.6
 prop needlesup tint.color=#9a3b2e
 prop needlesup tint.amount=0.6
 place RT_Pillar - at 0 -24 ground sy=0.4
-place TP_LaserControlPanel_lever lever at 0 -24 ground y=1.25 scale=3 yaw=180
+place TP_CoolingStation_Monitor_Lever lever at 0 -24 ground y=1.2 scale=2 yaw=180
 place Zone_Trigger quayzone at 0 -30 ground
 
 # --- The Institute's notice board facing the sea; the harbour crane and the builders' store beside it ---------------

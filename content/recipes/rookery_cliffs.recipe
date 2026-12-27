@@ -64,14 +64,14 @@ place Creature_Goat goats at -32 8 ground
 # cable drum on the ledge above with the top lever; the arrival spots; a box by the foot =================================
 place UT_HookRoom_Lift basket at -18 -12.5 h=4.2 yaw=90
 place RT_Pillar - at -20.6 -14.4 ground sy=0.4
-place TP_LaserControlPanel_lever winchup at -20.6 -14.4 ground y=1.25 scale=3 yaw=90
+place TP_CoolingStation_Monitor_Lever winchup at -20.6 -14.4 ground y=1.2 scale=2 yaw=90
 place "Box Small" winchbox at -21 -10.6 ground sit yaw=20
 place RT_PillarThick - at -14.4 -11.4 h=20.3 sy=0.6
 place RT_PillarThick - at -14.4 -13.6 h=20.3 sy=0.6
 place RT_Beam - at -14.4 -13.85 h=23.9 yaw=90 sx=0.45
 place Cableroll_01 - at -11.8 -11.4 h=20.3 sit
 place RT_Pillar - at -12.4 -13.8 h=20.3 sy=0.4
-place TP_LaserControlPanel_lever winchdown at -12.4 -13.8 h=21.55 scale=3 yaw=270
+place TP_CoolingStation_Monitor_Lever winchdown at -12.4 -13.8 h=21.5 scale=2 yaw=270
 place Zone_Trigger crestop at -12 -12.5 h=21.5
 place Zone_Trigger winchfoot at -21 -12.5 h=5.5
 
