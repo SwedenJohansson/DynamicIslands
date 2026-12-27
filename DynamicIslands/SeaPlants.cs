@@ -16,7 +16,7 @@ namespace DynamicIslands
 			{ "SeaVine3", 7.51f }, { "SeaVine3_klump", 6.16f }, { "seavine_tongue", 10.4f }, { "Seavine_tongue", 10.36f },
 		};
 		/// <summary>How far under the sea's level the top stays (its waves).</summary>
-		const float Under = 0.4f, Smallest = 0.12f;
+		const float Under = 1f, Smallest = 0.12f;
 
 		/// <summary>The size for a plant whose foot is at y: smaller when its top would stand out of the sea; one on land stays as it is.</summary>
 		public static Vector3 Fit(string name, float y, Vector3 scale, float sea)
