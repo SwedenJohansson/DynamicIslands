@@ -1,4 +1,5 @@
 ﻿using System.Text.RegularExpressions;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace DynamicIslands.Editor
@@ -139,24 +140,27 @@ namespace DynamicIslands.Editor
 			float high = box.size.y, reach = Mathf.Min(box.extents.x, box.extents.z) * 0.8f;
 			if (high < 0.5f || high > Biggest || reach < 0.2f) return false;
 			// the wall under it: the ground all round, a little inside its edge
-			var ring = new Vector3[8];
+			// (a point over a dug tunnel's opening has no ground: with one such the rock was never looked at, and stayed stuck on the
+			// wall over the mouth - The Whale Road's sea tunnel, 12-27)
+			var ring = new List<Vector3>(8);
 			float low = float.MaxValue, top = float.MinValue;
-			for (int i = 0; i < ring.Length; i++)
+			for (int i = 0; i < 8; i++)
 			{
 				float a = i * Mathf.PI / 4f;
 				RaycastHit h;
-				if (!Land(new Vector3(box.center.x + Mathf.Cos(a) * reach, box.max.y + 30f, box.center.z + Mathf.Sin(a) * reach), Vector3.down, 120f, root, out h)) return false;
-				ring[i] = h.point;
+				if (!Land(new Vector3(box.center.x + Mathf.Cos(a) * reach, box.max.y + 30f, box.center.z + Mathf.Sin(a) * reach), Vector3.down, 120f, root, out h)) continue;
+				ring.Add(h.point);
 				low = Mathf.Min(low, h.point.y);
 				top = Mathf.Max(top, h.point.y);
 			}
+			if (ring.Count < 5) return false;
 			if (Mathf.Atan2(top - low, reach * 2f) * Mathf.Rad2Deg < Steep) return false;
 			// something standing on it: it is a step or a seat
 			foreach (Collider c in Physics.OverlapBox(new Vector3(box.center.x, box.max.y, box.center.z), new Vector3(box.extents.x * 0.7f, 0.25f, box.extents.z * 0.7f), Quaternion.identity, ~0, QueryTriggerInteraction.Ignore))
 				if (!(c is TerrainCollider) && !c.transform.IsChildOf(rock) && c.transform.IsChildOf(root) && c.GetComponentInParent<BoulderRest>() == null) return false;
 			Vector3 middle = Vector3.zero, normal = Vector3.zero;
-			for (int i = 0; i < ring.Length; i++) middle += ring[i] / ring.Length;
-			for (int i = 0; i < ring.Length; i++) normal += Vector3.Cross(ring[(i + 1) % ring.Length] - middle, ring[i] - middle);
+			for (int i = 0; i < ring.Count; i++) middle += ring[i] / ring.Count;
+			for (int i = 0; i < ring.Count; i++) normal += Vector3.Cross(ring[(i + 1) % ring.Count] - middle, ring[i] - middle);
 			normal = normal.normalized;
 			if (normal.y < 0f) normal = -normal;
 			// how far it stands out from the wall: one that hardly does is a lump of the cliff's own
