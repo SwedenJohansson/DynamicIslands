@@ -32,7 +32,7 @@ namespace DynamicIslands.Editor
 		void Update()
 		{
 			if (Shown) return;
-			if (look == null || (look.Ready && look.Mesh == null)) look = MonsterLooks.Want(Model);
+			if (look == null || (look.Ready && look.Mesh == null)) look = MonsterLooks.Want(Model, true);
 			if (look.Failed || !look.Ready || look.Mesh == null) return;
 			filter.sharedMesh = Cut == null ? look.Mesh : MonsterGearParts.CutOf(look, Cut); skin.sharedMaterial = look.Material;
 			if (!Fit.HasValue || filter.sharedMesh == null) return;

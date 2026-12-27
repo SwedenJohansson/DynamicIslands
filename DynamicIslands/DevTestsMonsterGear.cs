@@ -372,8 +372,40 @@ namespace DynamicIslands
 		{
 			Log("GEAR host " + Raft_Network.IsHost + " learned " + string.Join(",", GearMade.Where(u => u.Item.settings_recipe.Learned).Select(u => u.Name).ToArray()) + " shown " + string.Join(",", GearMade.Where(u => GearEntry(u.Item) != null && GearEntry(u.Item).gameObject.activeSelf).Select(u => u.Name).ToArray()));
 			foreach (Network_Player p in UnityEngine.Object.FindObjectsOfType<Network_Player>().OrderBy(p => p.IsLocalPlayer))
-				Log("GEAR " + (p.IsLocalPlayer ? "me" : "other") + " wears " + string.Join(",", p.GetComponentsInChildren<Equipment>(true).Where(e => e.Equipped && MonsterGear.Is(e.equipableItem)).Select(e => e.equipableItem.UniqueName).ToArray()) + " models " + string.Join(",", GearShown(p).GroupBy(g => g.Model).Select(g => g.Count() + " " + g.Key).ToArray()));
+				Log("GEAR " + (p.IsLocalPlayer ? "me" : "other") + " wears " + string.Join(",", p.GetComponentsInChildren<Equipment>(true).Where(e => e.Equipped && MonsterGear.Is(e.equipableItem)).Select(e => e.equipableItem.UniqueName).ToArray()) + " models " + string.Join(",", p.GetComponentsInChildren<GearPart>(false).Where(g => g.Shown).GroupBy(g => g.Model).Select(g => g.Count() + " " + g.Key).ToArray()));
+			Log("GEAR blueprints still on bodies " + string.Join(",", MonsterKinds.All.Select(MonsterGear.BlueprintOn).Where(x => x != null).Distinct().OrderBy(x => x, StringComparer.Ordinal).ToArray()));
 			Log("GEAR end");
+		}
+
+		[ConsoleCommand(name: "CIGearGuest", docs: "Dev, two players, on the joined one (island 'Monster Meadow' brought by the host): CIGearGuest [kind...]: beats each and takes what is on it (its material, the blueprint of the first), then puts the whole shell armour on (seen on itself within 10 s), lets a silverback hit it and sees that hurt")]
+		public static void GearGuestCommand(string[] args) { StartTest(GearGuestRoutine(args != null && args.Length > 0 ? args : new[] { "GiantCrab", "Lion", "StormJelly" })); }
+
+		static IEnumerator GearGuestRoutine(string[] kinds)
+		{
+			if (Raft_Network.IsHost) { Fail("gear guest: run on the joined player"); yield break; }
+			bool there = false; monsterWrong.Clear(); yield return EnsureAlive(); yield return MonsterMeadow(MonsterIsland, x => there = x); if (!there) { Fail("gear guest: the island isn't here"); yield break; }
+			Network_Player me = RAPI.GetLocalPlayer(); Network_Host host = ComponentManager<Network_Host>.Value; MonsterBody b = null; GearNaked(me);
+			foreach (MonsterKind k in MonsterKinds.All.Where(x => kinds.Contains(x.Name)))
+			{
+				yield return MonsterGoSpot(me, k); b = null; for (float w = 0f; w < 14f && b == null; w += 0.25f) { yield return new WaitForSeconds(0.25f); b = MonsterBody.All.FirstOrDefault(x => x != null && x.Kind == k && !x.Dead); }
+				if (b == null) { MonsterCheck(false, k.Name + ": not on this machine"); continue; }
+				MonsterGear.Stuff m = MonsterGear.MaterialFrom(k); string print = MonsterGear.BlueprintOn(k); MonsterStand(me, b, MonsterNear(b, 6f, 0f)); KeepAlive(me); yield return new WaitForSeconds(0.5f);
+				host.DamageEntity(b.Ai.networkEntity, b.transform, 5000f, b.Middle, Vector3.up, EntityType.Player); yield return new WaitForSeconds(3f); PickupChanneling take = b != null ? b.Ai.pickupItemChanneling : null;
+				if (take == null || take.YieldHandler == null || take.YieldHandler.Yield.Count == 0) { MonsterCheck(false, k.Name + ": no loot"); continue; }
+				string on = string.Join(", ", take.YieldHandler.Yield.Where(c => c != null && c.item != null).Select(c => c.amount + " " + c.item.UniqueName).ToArray()); foreach (Slot s in me.Inventory.allSlots.Where(s => s != null && !s.IsEmpty && !MonsterGear.Is(s.itemInstance.baseItem)).Take(8).ToList()) s.Reset();
+				int m0 = me.Inventory.GetItemCount(m.Item), p0 = me.Inventory.GetItemCount(m.Blueprint); for (int g = 0; g < 12 && take != null && take.YieldHandler != null && !take.YieldHandler.IsYieldEmpty(); g++) take.YieldHandler.CollectYield(me); yield return new WaitForSeconds(1f);
+				int m1 = me.Inventory.GetItemCount(m.Item), p1 = me.Inventory.GetItemCount(m.Blueprint); MonsterCheck(m1 > m0 && p1 - p0 == (print != null ? 1 : 0) && (print == null || MonsterGear.BlueprintOn(k) == null), k.Name + ": on it " + on + "; this player took " + (m1 - m0) + " " + m.Item + ", " + (p1 - p0) + " " + m.Blueprint + (print == null ? " (found before)" : ", the next one has none"));
+			}
+			string[] set = { "DI_ShellHelmet", "DI_ShellArmor", "DI_ShellGreaves" }; foreach (string n in set) GrWear(me, n, true); int want = set.Sum(n => (MonsterGearParts.MountsOf(n) ?? "").Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).Length); float t = 0f;
+			for (; t < 10f && GearShown(me).Count < want; t += 0.1f) yield return new WaitForSeconds(0.1f); MonsterCheck(GearShown(me).Count == want, "the whole shell armour on: " + GearShown(me).Count + " of " + want + " pieces seen after " + t.ToString("F1") + " s");
+			MonsterKind ape = MonsterKinds.All.First(x => x.Name == "Gorilla"); yield return MonsterGoSpot(me, ape); b = null; for (float w = 0f; w < 14f && b == null; w += 0.25f) { yield return new WaitForSeconds(0.25f); b = MonsterBody.All.FirstOrDefault(x => x != null && x.Kind == ape && !x.Dead); }
+			if (b == null) MonsterCheck(false, "no silverback on this machine");
+			else
+			{
+				MonsterStand(me, b, MonsterNear(b, 3f, 0f)); Stat_Health h = b.Ai.networkEntity.stat_health; float was = h.Value; int landed = b.Landed; for (t = 0f; t < 25f && b != null && b.Landed == landed; t += Time.deltaTime) { yield return null; KeepAlive(me); }
+				int hits = b != null ? b.Landed - landed : 0; for (float w = 0f; w < 2f && h.Value >= was; w += 0.1f) yield return new WaitForSeconds(0.1f); MonsterCheck(hits > 0 && was - h.Value > 1f && was - h.Value < 14f, "the silverback hit this player " + hits + " time(s) and lost " + (was - h.Value).ToString("F1") + " by it");
+			}
+			GearNaked(me); yield return EnsureAlive(); if (monsterWrong.Count == 0) Log("PASS: gear guest"); else Fail("gear guest: " + string.Join("; ", monsterWrong.ToArray()));
 		}
 
 		[ConsoleCommand(name: "CIGearDo", docs: "Dev, two players, either one: 'wear <item>', 'off', 'hold <item>', 'give <item> [n]', 'learn <blueprint>' (host: at a real table)")]
