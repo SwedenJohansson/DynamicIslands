@@ -292,6 +292,7 @@
     <Compile Include="ChessGames.cs" />
     <Compile Include="ChessWindow.cs" />
     <Compile Include="MonsterGear.cs" />
+    <Compile Include="DevTestsChess.cs" />
     <Compile Include="DevTestsMonsterGear.cs" />
     <Compile Include="MonsterGearParts.cs" />
     <Compile Include="GoldenBarrels.cs" />

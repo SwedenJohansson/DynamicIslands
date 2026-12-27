@@ -155,8 +155,11 @@ namespace DynamicIslands.Editor
 			Block block = chair.GetComponentInParent<Block>();
 			if (block == null || block.ObjectIndex == 0 || n < 0 || n >= seats.Length) return;
 			Transform on = seats[n].thirdPersonParent != null ? seats[n].thirdPersonParent : seats[n].firstPersonParent != null ? seats[n].firstPersonParent : seats[n].transform;
-			list.Add(new Sitter { Player = player, Seat = block.ObjectIndex.ToString(CultureInfo.InvariantCulture) + "." + n, Chair = block, At = on.position, Looks = on.forward });
+			list.Add(new Sitter { Player = player, Seat = block.ObjectIndex.ToString(CultureInfo.InvariantCulture) + "." + n, Chair = block, At = on.position, Looks = Stool(block) ? Vector3.zero : on.forward });
 		}
+
+		/// <summary>A stool has no front: whoever sits on one near a board is at it, however the stool was turned when it was put down.</summary>
+		static bool Stool(Block b) { return b.buildableItem != null && b.buildableItem.UniqueName.IndexOf("Stool", StringComparison.OrdinalIgnoreCase) >= 0; }
 
 		static Vector3 Flat(Vector3 v) { v.y = 0f; return v; }
 
@@ -170,7 +173,7 @@ namespace DynamicIslands.Editor
 				Vector3 to = b.transform.position - s.At;
 				if (Mathf.Abs(to.y) > Height) continue;
 				to = Flat(to);
-				if (to.magnitude >= near || Vector3.Angle(Flat(s.Looks), to) > Turned) continue;
+				if (to.magnitude >= near || s.Looks != Vector3.zero && Vector3.Angle(Flat(s.Looks), to) > Turned) continue;
 				near = to.magnitude; best = b;
 			}
 			return best;
