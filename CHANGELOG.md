@@ -336,6 +336,8 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   need not have pale brown walls.
 - **The weather action's fog works.** Raft has no fog weather of its own, so `weather|fog` did nothing. The mod now brings
   one: a grey sky over a calm sea, without rain.
+- **Fixed: a long quest made the quest editor taller than the screen** (builders): nine steps and a new island at the
+  end put its title and its Save button over the edges. The list of steps now gets lower and scrolls instead.
 - **Things built of several pieces can move as one** (`beh.phase`): a boat or swing of several objects that bobs, turns or
   moves back and forth keeps together when its pieces are given the same number.
 
