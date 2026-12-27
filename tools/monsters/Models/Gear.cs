@@ -17,6 +17,19 @@ public static partial class Models {
     foreach (var (x, z) in new[] { (0f, .02f), (.2f, .12f), (-.2f, .1f), (.14f, -.16f), (-.15f, -.17f), (0f, .25f) }) b.Limb(v(x, .19f, z), v(x * 1.15f, .30f, z * 1.15f), .05f, .012f);
     b.Add(new Ell(v(0, -.10f, 0), v(.50f, .245f, .41f), Q.Identity), true); b.Fine = p => .006f * Fbm(p * 24, 3); return m; }
 
+  /// <summary>The back of the lion's head that is worn: locks from the crown down over the neck (the head alone is cut off behind the ears). In the lion's size, its head joint in the middle.</summary>
+  public static Model GearLionMane() {
+    V c0 = v(0, 1.26f, .78f); var m = Thing("GearLionMane"); var mane = new Paint(0x7a4620, 0x9c5f2c, .14f, 0, 4) { Pattern = (q, n, c) => { V p = q + c0; float d = (p - v(0, 1.25f, .92f)).Length() + .06f * Noise(p * 6); c = Mix(c, Hex(0x4a2814), .9f * Smooth(.36f, .62f, d)); return Mix(c, Hex(0x22120c), .75f * Smooth(1.0f, .80f, p.Y + .08f * Noise(p * 7))); } };
+    var b = Piece(m, "mane", .0135f, 2600, mane, .06f); V o = v(0, 1.25f, .72f), ra = v(.285f, .295f, .165f), w = v(0, 1.37f, .55f); b.Ball(o - c0, ra); b.Ball(v(0, 1.06f, .685f) - c0, v(.235f, .16f, .10f)); var rnd = new Random(9); float Rn(float x, float y) => x + (y - x) * (float)rnd.NextDouble();
+    // (locks from a whorl on the crown out to the head's own mane, and longer and longer down over the neck)
+    V On(float x, float y, float off) { float fx = x / ra.X, fy = (y - o.Y) / ra.Y, e = MathF.Sqrt(fx * fx + fy * fy), most = M.Lerp(.86f, 1.6f, Smooth(1.16f, 1.00f, y)); if (e > most) { x *= most / e; y = o.Y + (y - o.Y) * most / e; fx = x / ra.X; fy = (y - o.Y) / ra.Y; } float k = MathF.Sqrt(MathF.Max(.06f, 1 - fx * fx - fy * fy)); return v(x, y, o.Z - ra.Z * k - off) - c0; }
+    b.Blend(.040f); for (int r = 3; r >= 0; r--) { int n = 7 + 4 * r; for (int i = 0; i < n; i++) {
+      float a = (i + .5f * (r % 2) + Rn(-.15f, .15f)) * 2 * Pi / n, dx = MathF.Sin(a), dy = MathF.Cos(a), down = .5f - .5f * dy, at0 = .015f + .070f * r, len = Rn(.13f, .16f) + .21f * down * down * down;
+      if (at0 * dy + len * .8f * dy > .17f) len = MathF.Max(.05f, .17f / dy - at0); float X(float t) => dx * (at0 + len * t) * (1 - .25f * down * t); float Y(float t) => w.Y + dy * (at0 + len * t) - .05f * t * t * (1 - down);
+      b.Pipe(new[] { On(X(0), Y(0), -.012f), On(X(.35f), Y(.35f), .016f), On(X(.72f), Y(.72f), .014f), On(X(1), Y(1), -.004f) + v(Rn(-.015f, .015f), 0, .01f) }, Rad(.030f, .040f, .030f, .005f), 4); } }
+    b.Bump = p => { V q = p + c0 - w; float a = MathF.Atan2(q.X, q.Y); return .012f * (Ridge(v(a * 9 + 1.4f * Noise(p * 5), q.Length() * 1.6f, 0), 2) - .3f); }; b.Fine = p => { V q = p + c0 - w; float a = MathF.Atan2(q.X, q.Y); return .006f * (Ridge(v(a * 26 + 1.5f * Noise(p * 8), q.Length() * 4, 0), 2) - .3f); };
+    return m; }
+
   /// <summary>A stretched pelt: neck, four legs and a tail, dark along the back, the pale skin showing at the turned-up edge.</summary>
   public static Model ItemThickHide() {
     var m = Thing("ItemThickHide"); Func<V, float> back = p => MathF.Abs(p.X + .03f * MathF.Sin(p.Y * 7));
