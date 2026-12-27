@@ -252,10 +252,15 @@ namespace DynamicIslands
 				if (hangs) return null;
 				foreach (Vector3 p in ways) if (b.Far(p) < 0.8f) return "in a way";
 				foreach (Vector3 p in keep) if (b.Far(p) < 0.7f) return "before something used";
+				// (on the island's own ground: down to its lowest under the piece, 14 cm of slope at most)
+				float low = 99999f, top = -99999f; bool ground = false;
 				foreach (Vector3 p in b.Rim(-0.04f))
 				{
 					RaycastHit? f = hit(p + Vector3.up * 0.5f, Vector3.down, 0.9f);
-					if (!f.HasValue || Mathf.Abs(f.Value.point.y - b.Y0) > 0.05f) return "no level floor";
+					if (!f.HasValue) return "no floor";
+					if (f.Value.collider is TerrainCollider) ground = true;
+					low = Mathf.Min(low, f.Value.point.y); top = Mathf.Max(top, f.Value.point.y);
+					if (top - low > (ground ? 0.14f : 0.05f)) return "no level floor";
 					RaycastHit? r = hit(p + Vector3.up * 0.3f, Vector3.up, 9f);
 					if (r.HasValue && r.Value.distance + 0.3f < b.Y1 - b.Y0 + 0.03f) return "too low a roof";
 				}
@@ -266,6 +271,7 @@ namespace DynamicIslands
 				HashSet<long> to = reach(left, from);
 				if (to.Count < left.Count - 3) return "shuts a corner off";
 				foreach (long m in must) if (!to.Contains(m) && near(to, floor[m], 0.8f) < 0) return "shuts something off";
+				b.Y1 += low - b.Y0; b.Y0 = low; b.C.y = low;
 				return null;
 			};
 			Action<string, FurnBox, float, bool> put = (n, b, sc, flat) =>
