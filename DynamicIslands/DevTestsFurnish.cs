@@ -126,13 +126,23 @@ namespace DynamicIslands
 
 			// --- the room: its turn, its floor cell by cell, where it goes on
 			Vector3 mid = origin + spot;
-			RaycastHit? fl = null;
-			for (float r = 0f; r < 2f && !fl.HasValue; r += 0.25f)
-				for (int a = 0; a < 8 && !fl.HasValue; a++)
+			RaycastHit? fl = null; float flBest = float.MinValue;
+			for (float r = 0f; r < 2f; r += 0.25f)
+				for (int a = 0; a < (r == 0f ? 1 : 8); a++)
 				{
 					Vector3 p = mid + Quaternion.Euler(0f, a * 45f, 0f) * Vector3.forward * r;
 					RaycastHit? f = hit(p + Vector3.up * 1.2f, Vector3.down, 1.6f);
-					if (f.HasValue && f.Value.normal.y > 0.9f && Mathf.Abs(f.Value.point.y - mid.y) < 0.3f && !thing(f.Value.collider) && !Physics.CheckSphere(f.Value.point + Vector3.up * 1.1f, 0.25f, ~0, QueryTriggerInteraction.Ignore)) fl = f;
+					if (f.HasValue && f.Value.normal.y > 0.9f && Mathf.Abs(f.Value.point.y - mid.y) < 0.3f && !thing(f.Value.collider) && !Physics.CheckSphere(f.Value.point + Vector3.up * 1.1f, 0.25f, ~0, QueryTriggerInteraction.Ignore))
+					{
+						// (the one with the most room around it, in sight of the given spot: not one in a doorway)
+						float clear = 2f; Vector3 o = f.Value.point + Vector3.up * 1.2f;
+						for (int e = 0; e < 8; e++) { RaycastHit? w = hit(o, Quaternion.Euler(0f, e * 45f, 0f) * Vector3.forward, 2f); if (w.HasValue) clear = Mathf.Min(clear, w.Value.distance); }
+						Vector3 back = mid + Vector3.up * 1.2f - o;
+						if (r > 0f && hit(o, back.normalized, back.magnitude).HasValue) clear -= 5f;
+						if (!hit(o, Vector3.up, 12f).HasValue) clear -= 5f;
+						clear -= r * 0.15f;
+						if (clear > flBest) { flBest = clear; fl = f; }
+					}
 				}
 			if (!fl.HasValue) { done("FAIL no floor to start on"); yield break; }
 			Vector3 start = fl.Value.point;
@@ -150,6 +160,14 @@ namespace DynamicIslands
 			Func<int, int, Vector3> cellAt = (i, k) => start + q0 * new Vector3(i * FurnCell, 0f, k * FurnCell);
 			var floor = new Dictionary<long, Vector3>();
 			var ways = new List<Vector3>();
+			var wayWhy = new Dictionary<string, int>();
+			Action<Vector3, string> way = (p, w) => { ways.Add(p); int c0; wayWhy.TryGetValue(w, out c0); wayWhy[w] = c0 + 1; };
+			// (a thatched roof has slits a ray slips through)
+			Func<Vector3, bool> roofed = p =>
+			{
+				for (int e = 0; e < 5; e++) if (hit(p + Vector3.up * 0.4f + (e == 0 ? Vector3.zero : q0 * Quaternion.Euler(0f, e * 90f, 0f) * new Vector3(0.12f, 0f, 0.2f)), Vector3.up, 12f).HasValue) return true;
+				return false;
+			};
 			Func<int, int, long> key = (i, k) => (long)(i + 5000) * 10000 + (k + 5000);
 			// (a doorway has a wall on both sides: a post by a wall, or a shelf, makes none)
 			var noJamb = new Regex("Pillar|Beam|Shelf|Fence|Rail|Stair|Roof|IceShore");
@@ -182,18 +200,18 @@ namespace DynamicIslands
 					if (wall && !low) continue;
 					if (low) continue;
 					RaycastHit? f = hit(n + Vector3.up * 1.0f, Vector3.down, 1.35f);
-					if (!f.HasValue || f.Value.point.y < p.y - 0.25f) { ways.Add(n); continue; }  // (stairs down, a hatch, an edge)
-					if (f.Value.point.y > p.y + 0.25f) { if (!thing(f.Value.collider)) ways.Add(n); continue; }  // (stairs up)
+					if (!f.HasValue || f.Value.point.y < p.y - 0.25f) { way(n, "down"); continue; }  // (stairs down, a hatch, an edge)
+					if (f.Value.point.y > p.y + 0.25f) { if (!thing(f.Value.collider)) way(n, "up onto " + (f.Value.collider is TerrainCollider ? "ground" : (InnerTop(f.Value.collider.transform, holder) ?? root).name)); continue; }  // (stairs up)
 					if (thing(f.Value.collider) && f.Value.point.y > p.y + 0.1f) continue;
-					RaycastHit? roof = hit(f.Value.point + Vector3.up * 0.4f, Vector3.up, 12f);
-					if (!roof.HasValue) { ways.Add(n); continue; }  // (out of doors)
-					if (!narrowRoom && Mathf.Min(gapAlong(f.Value.point, q0 * Vector3.right), gapAlong(f.Value.point, q0 * Vector3.forward)) < 1.5f) { ways.Add(n); continue; }  // (a doorway)
-					if ((f.Value.point - start).sqrMagnitude > 16f * 16f) { ways.Add(n); continue; }
+					if (!roofed(f.Value.point)) { way(n, "no roof"); continue; }  // (out of doors)
+					if (!narrowRoom && Mathf.Min(gapAlong(f.Value.point, q0 * Vector3.right), gapAlong(f.Value.point, q0 * Vector3.forward)) < 1.5f) { way(n, "doorway"); continue; }  // (a doorway)
+					if ((f.Value.point - start).sqrMagnitude > 16f * 16f) { way(n, "far"); continue; }
 					floor[key(ni, nk)] = f.Value.point; open.Enqueue(key(ni, nk));
 				}
 				if (Time.realtimeSinceStartup - slice > 0.03f) { yield return null; slice = Time.realtimeSinceStartup; }
 			}
 			float area = floor.Count * FurnCell * FurnCell;
+			if (wayWhy.Count > 0) Log("  furnish: " + ways.Count + " cells of ways in: " + string.Join(", ", wayWhy.OrderByDescending(w => w.Value).Select(w => w.Value + "x " + w.Key).ToArray()));
 			if (area < 2.5f) { done("FAIL the room is only " + area.ToString("F1", ci) + " m2 of floor"); yield break; }
 			Func<Vector3, bool> stand = p => !Physics.CheckCapsule(p + Vector3.up * 0.65f, p + Vector3.up * 1.5f, 0.27f, ~0, QueryTriggerInteraction.Ignore);
 			var free = new HashSet<long>(floor.Where(f => stand(f.Value)).Select(f => f.Key));
