@@ -375,7 +375,7 @@ namespace DynamicIslands
 		static IEnumerator HauntCheck(Network_Player me)
 		{
 			yield return new WaitForSeconds(4f); MonsterCheck(HauntAlias("Ghost", -4.4f, 0f, -0.8f) == null, "the ghost beaten before the save stays beaten"); MonsterBody up = HauntAlias("Ghost", 3.1f, 3f, 1.4f), lady = HauntAlias("Banshee", 16f, 0f, -1f), out4 = HauntAlias("Ghost", -14f, -3.1f, 0f);
-			MonsterCheck(up != null && Mathf.Abs(up.transform.position.y - HauntAt(0f, 3f, 0f).y) < 0.4f, "the ghost upstairs is back upstairs: " + (up != null ? (up.transform.position.y - HauntAt(0f, 0f, 0f).y).ToString("F2") + " m up" : "not there")); MonsterCheck(out4 != null, "the ghost outside is back");
+			MonsterCheck(up != null && Mathf.Abs(up.transform.position.y - HauntAt(0f, 3f, 0f).y) < up.Brain.Climbs + 0.05f, "the ghost upstairs is back upstairs: " + (up != null ? (up.transform.position.y - HauntAt(0f, 0f, 0f).y).ToString("F2") + " m up" : "not there")); MonsterCheck(out4 != null, "the ghost outside is back");
 			if (lady != null) { HauntStand(me, HauntAt(10.5f, 0f, 0f), lady.Middle); yield return HauntModel(lady); Stat_Health h = lady.Ai.networkEntity.stat_health; MonsterCheck(lady.Skin != null && Mathf.Abs(h.Max - 480f) < 1f, "the banshee is back, health " + h.Value.ToString("F0") + "/" + h.Max.ToString("F0")); } else MonsterCheck(false, "the banshee is gone after loading");
 		}
 

@@ -1761,8 +1761,14 @@ the spring boots or the runner's boots, the serpent suit, the shell armor or the
 **New meats:** crab legs, crocodile steaks, toad legs, eel fillets, swordfish steaks and serpent steaks. They cook on every grill that
 takes Raft's own meat.
 
-**Heads to wear:** now and then (about one in five) the head of a lion, frosthorn, crocodile, silverback or sea serpent can be taken, and
-a boss always has it. They go on your own head and are for looks only.
+**Heads, for the wall or to wear:** now and then (about one in five) a monster's head can be taken, and a boss always has it. Build one of
+Raft's trophy boards, take the head in your hand, look at the board and press the use key: there it hangs, for everyone to see. The same key takes
+it down again, and a board you take apart gives it back. You can also put any of them on your own head, just for looks.
+
+| Trophy board | Heads |
+|---|---|
+| Large | lion, frosthorn, crocodile, silverback, sea serpent, warhorse, gulper eel, snapvine, stone giant |
+| Medium | giant toad, swordfish, straw man |
 
 **No such monster in your world, or only one that never comes back?** Then its material and blueprint still turn up, but rarely: about one drifting barrel in fifty is
 hung with shells and spikes and has something of it inside. That goes for worlds with custom islands or a storyline.

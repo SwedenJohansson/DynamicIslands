@@ -15,6 +15,8 @@ namespace DynamicIslands.Editor
 		public string Model, Cut;
 		/// <summary>Set: made as large as this box (in its parent's space) and put in its middle.</summary>
 		public Bounds? Fit;
+		/// <summary>Set (a trophy board): what reaches further back than this, in its parent's space, ends flat there.</summary>
+		public float? Back;
 		MeshFilter filter; MeshRenderer skin; MonsterLooks.Look look;
 		public bool Shown { get { return filter != null && filter.sharedMesh != null; } }
 
@@ -31,10 +33,11 @@ namespace DynamicIslands.Editor
 
 		void Update()
 		{
-			if (Shown) return;
+			if (Shown || Model == null) return;
 			if (look == null || (look.Ready && look.Mesh == null)) look = MonsterLooks.Want(Model, true);
 			if (look.Failed || !look.Ready || look.Mesh == null) return;
 			filter.sharedMesh = Cut == null ? look.Mesh : MonsterGearParts.CutOf(look, Cut); skin.sharedMaterial = look.Material;
+			if (Back.HasValue && filter.sharedMesh != null) filter.sharedMesh = MonsterGearBoards.Flat(filter.sharedMesh, transform, Back.Value);
 			if (!Fit.HasValue || filter.sharedMesh == null) return;
 			Bounds b = Fit.Value, m = filter.sharedMesh.bounds; float s = Mathf.Max(b.size.x, b.size.y, b.size.z) / Mathf.Max(0.01f, Mathf.Max(m.size.x, m.size.y, m.size.z));
 			// (longest side along longest side, lying as the thing it stands for)
@@ -59,6 +62,8 @@ namespace DynamicIslands.Editor
 			{ "DI_EelLamp", "DEF-head ItemGlowOrgan 0,1.81,.055 -70,180,0 .19" },
 			{ "DI_HeadLion", "DEF-head Lion/head 0,1.615,-.075 0,0,0 .66,.68,.72;DEF-head GearLionMane 0,1.615,-.075 0,0,0 .66,.68,.72" }, { "DI_HeadFrosthorn", "DEF-head Frosthorn/head 0,1.615,-.065 0,0,0 .64,.72,.72" }, { "DI_HeadCrocodile", "DEF-head Crocodile/head 0,1.625,-.03 0,0,0 .76,1,.66" },
 			{ "DI_HeadSilverback", "DEF-head Gorilla/head 0,1.575,-.02 0,0,0 .86,.96,.92" }, { "DI_HeadSerpent", "DEF-head SeaSerpent/head-b1 0,1.6,.01 0,0,0 .59,.70,.50" },
+			{ "DI_HeadWarhorse", "DEF-head Warhorse/head 0,1.66,-.03 0,0,0 .95,1,1" }, { "DI_HeadToad", "DEF-head GiantToad/head 0,1.715,-.06 0,0,0 .55,.62,.55" }, { "DI_HeadEel", "DEF-head GulperEel/head-b1 0,1.79,-.05 0,0,0 .75,.62,.62" },
+			{ "DI_HeadSwordfish", "DEF-head Swordfish/body-s1 0,1.68,-.05 0,0,0 .6,.75,.55" }, { "DI_HeadSnapvine", "DEF-head Snapvine/head 0,1.66,-.08 0,0,0 .5" }, { "DI_HeadStone", "DEF-head StoneGiant/head 0,1.62,-.05 0,0,0 .62,.55,.6" }, { "DI_HeadStraw", "DEF-head StrawMan/head 0,1.62,-.02 0,0,0 .8" },
 			{ "DI_GhostCloak", "chest GearGhostCloak 0,0,0 0,0,0 1" },
 			{ "DI_BillSword", "- GearBillSword 0,0,0 0,0,0 1" },
 		};
@@ -77,7 +82,7 @@ namespace DynamicIslands.Editor
 		}
 
 		static void Warn(string msg) { Debug.LogWarning("[CUSTOM ISLANDS] [monster gear] " + msg); }
-		static float[] Nums(string s) { return s.Split(',').Select(n => float.Parse(n, System.Globalization.CultureInfo.InvariantCulture)).ToArray(); }
+		internal static float[] Nums(string s) { return s.Split(',').Select(n => float.Parse(n, System.Globalization.CultureInfo.InvariantCulture)).ToArray(); }
 
 		/// <summary>Raft's player lies in its meshes with z up and -y to the front.</summary>
 		static readonly Matrix4x4 Rest = Matrix4x4.Rotate(Quaternion.LookRotation(Vector3.down, Vector3.forward));
@@ -167,9 +172,10 @@ namespace DynamicIslands.Editor
 			for (int i = 0; i < under.Length; i++) { int p = i; for (int n = 0; p >= 0 && p != not && n < 64 && !under[i]; n++) { if (p == j) under[i] = true; p = s.Parents[p]; } }
 			var no = new Dictionary<int, int>(); var use = new List<int>(); var tris = new List<int>();
 			Func<int, bool> on = v => { float w = 0f; for (int k = 0; k < 4; k++) if (under[s.Bones[4 * v + k]]) w += s.Weights[4 * v + k]; return w >= 0.5f; };
+			HashSet<int> specks = Specks(s, on);
 			for (int t = 0; t < s.Triangles.Length; t += 3)
 			{
-				if (!on(s.Triangles[t]) || !on(s.Triangles[t + 1]) || !on(s.Triangles[t + 2])) continue;
+				if (!on(s.Triangles[t]) || !on(s.Triangles[t + 1]) || !on(s.Triangles[t + 2]) || specks.Contains(t)) continue;
 				for (int k = 0; k < 3; k++) { int v = s.Triangles[t + k], n; if (!no.TryGetValue(v, out n)) { no[v] = n = use.Count; use.Add(v); } tris.Add(n); }
 			}
 			var mesh = new Mesh { name = "CI_" + key, hideFlags = HideFlags.DontUnloadUnusedAsset }; Vector3 at = s.Binds[j];
@@ -178,6 +184,20 @@ namespace DynamicIslands.Editor
 			Close(s, on, no, points, normals, tangents, uv, tris);
 			mesh.SetVertices(points); mesh.SetNormals(normals); mesh.SetTangents(tangents); mesh.SetUVs(0, uv); mesh.SetTriangles(tris, 0);
 			mesh.RecalculateBounds(); cuts[key] = mesh; return mesh;
+		}
+
+		/// <summary>The triangles of specks: pieces of four or fewer that hang together with nothing else (two of them float over the straw man's hat).</summary>
+		static HashSet<int> Specks(MonsterShape s, Func<int, bool> on)
+		{
+			var place = new Dictionary<Vector3Int, int>(); Func<int, int> spot = v => { Vector3 p = s.Points[v] * 5000f; var k = new Vector3Int(Mathf.RoundToInt(p.x), Mathf.RoundToInt(p.y), Mathf.RoundToInt(p.z)); int n; if (!place.TryGetValue(k, out n)) place[k] = n = place.Count; return n; };
+			var of = new Dictionary<int, int>(); Func<int, int> top = x => { while (of[x] != x) x = of[x] = of[of[x]]; return x; }; var kept = new List<int>();
+			for (int t = 0; t < s.Triangles.Length; t += 3)
+			{
+				if (!on(s.Triangles[t]) || !on(s.Triangles[t + 1]) || !on(s.Triangles[t + 2])) continue;
+				int a = spot(s.Triangles[t]), b = spot(s.Triangles[t + 1]), c = spot(s.Triangles[t + 2]); kept.Add(t); foreach (int x in new[] { a, b, c }) if (!of.ContainsKey(x)) of[x] = x;
+				of[top(a)] = top(b); of[top(b)] = top(c);
+			}
+			return new HashSet<int>(kept.GroupBy(t => top(spot(s.Triangles[t]))).Where(g => g.Count() <= 4).SelectMany(g => g));
 		}
 
 		/// <summary>The neck of a cut off head closed with a round back in the colour of its edge (12-27: the player's hair was seen through the hole).</summary>

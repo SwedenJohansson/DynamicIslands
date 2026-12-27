@@ -288,7 +288,9 @@
     <Compile Include="RaftEngine.cs" />
     <Compile Include="MonsterGear.cs" />
     <Compile Include="DevTestsMonsterGear.cs" />
+    <Compile Include="DevTestsTrophyBoards.cs" />
     <Compile Include="MonsterGearParts.cs" />
+    <Compile Include="MonsterGearBoards.cs" />
     <Compile Include="GoldenBarrels.cs" />
     <Compile Include="StormDays.cs" />
     <Compile Include="LightningStrikes.cs" />
