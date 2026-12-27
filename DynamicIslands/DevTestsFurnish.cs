@@ -140,7 +140,7 @@ namespace DynamicIslands
 						Vector3 back = mid + Vector3.up * 1.2f - o;
 						if (r > 0f && hit(o, back.normalized, back.magnitude).HasValue) clear -= 5f;
 						if (!hit(o, Vector3.up, 12f).HasValue) clear -= 5f;
-						clear -= r * 0.15f;
+						clear -= r * 0.5f; // (not out through the door)
 						if (clear > flBest) { flBest = clear; fl = f; }
 					}
 				}

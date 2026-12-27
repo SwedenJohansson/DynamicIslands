@@ -2074,6 +2074,7 @@ namespace DynamicIslands
 			recipeNoPosts = false;
 			recipeReseat = true;
 			leftOutBuried = 0;
+			lateFloors.Clear();
 			CaveTool.KeptBuilding = 0;
 			CaveTool.KeptBuildingNames.Clear();
 			pendingQuest = null;
@@ -2802,6 +2803,10 @@ namespace DynamicIslands
 							// (and plants, rocks, corals and finds the recipe's own strokes buried whole - a footing flattened over the shelf:
 							// Signal Rock's table coral 0.3 m under its platform's sea floor; nothing showed of them, the review 2026-10-03)
 							KeptByMiddle.Clear();
+							var lost = lateFloors.Where(f => f != null && f.activeSelf && BuriedWhole(f)).ToList();
+							if (lateFloors.Count > 0) Log("  " + lateFloors.Count + " floor pieces under the ground when placed: " + lost.Count + " still under it left out, " + (lateFloors.Count - lost.Count) + " kept");
+							if (lost.Count > 0) { CommandUndoRedo.UndoRedoManager.Execute(new ObjectVisibilityCommand(lost, false)); leftOutBuried += lost.Count; }
+							lateFloors.Clear();
 							var covered = GameObject.Find("PlacedObjects").transform.GetComponentsInChildren<EditorGameObject>()
 								.Where(e => e.gameObject.activeSelf && (NotABase.IsMatch(e.GameObjectName ?? "") || RaftUnderwater.CategoryOf(e.GameObjectName ?? "") != null) &&
 									(e.GameObjectName ?? "").IndexOf("Cave", StringComparison.OrdinalIgnoreCase) < 0 && (e.GameObjectName ?? "").IndexOf("Tunnel", StringComparison.OrdinalIgnoreCase) < 0 && BuriedWhole(e.gameObject))
@@ -4236,6 +4241,9 @@ namespace DynamicIslands
 
 		/// <summary>Pieces the recipe left out because they were under the ground whole (this run).</summary>
 		static int leftOutBuried;
+		/// <summary>Floor pieces under the ground where they were placed: "clearrooms" lets the ground of a room down later, so only the save
+		/// leaves out the ones still under it (12-27: 14 of 40 floor tiles of Steamvent Harbour's huts were missing).</summary>
+		static readonly List<GameObject> lateFloors = new List<GameObject>();
 		static bool recipeNoPosts, recipeReseat;
 
 		/// <summary>Grass tufts and bushes the generator scattered: a recipe's strokes lowered the ground under some (Firedance Isle's
@@ -4950,6 +4958,7 @@ namespace DynamicIslands
 			// (an unnamed piece at a set height buried whole - a stilt's lower segment where the sea floor is higher than the
 			// recipe guessed, a walkway's planks inside the beach - is left out: nobody sees it, and CIFloating counts it as
 			// buried, 2026-10-02)
+			else if (!onGround && opt.ContainsKey(SkipBuried) && BuriedWhole(go) && name.StartsWith("Block_Floor") && go.transform.up.y > 0.99f) lateFloors.Add(go);
 			else if (!onGround && opt.ContainsKey(SkipBuried) && BuriedWhole(go))
 			{
 				go.SetActive(false);

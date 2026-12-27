@@ -519,4 +519,6 @@ place Placeable_Lantern_Metal - at -18.10 -54.19 h=4.483 sit yaw=229.2
 # stilt
 place TP_Moontown_Barrel01 - at -20.34 -17.74 h=4.597 sit yaw=188
 # --- end of the furniture
+# (12-27: floor tiles under a rise of the ground were left out; the ground goes down under the rooms' floors)
+clearrooms
 save Rookery Stacks

@@ -162,4 +162,6 @@ prop screechers creature.count=2
 prop dolphins creature.count=2
 
 posts off
+# (12-27: floor tiles under a rise of the ground were left out; the ground goes down under the rooms' floors)
+clearrooms
 save Kingsrest Isle

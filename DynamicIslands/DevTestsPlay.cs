@@ -442,6 +442,7 @@ namespace DynamicIslands
 						// to 2 hp there, then dies at the first knock of the play: lg_08's run died at step 9 that way)
 						if (guest || (SaveAndLoad.CurrentGameFileName ?? "").StartsWith("CI ")) GapBehaviours.Heal("all");
 						Log("  '" + island + "' is in the world at " + playEntry.Position.ToString("F0"));
+						try { GroundInRooms(island); } catch (Exception gx) { Log("  (rooms not looked at for ground: " + gx.Message + ")"); }
 						// (a flying island: seen from below, no sky between its underside and its ground - 10-16)
 						if (playEntry.Position.y > IslandSpawner.FlyingThreshold)
 						{

@@ -32,6 +32,44 @@ namespace DynamicIslands
 
 		static Transform InnerTop(Transform t, Transform root) { while (t != null && t.parent != root && t.parent != null) t = t.parent; return t; }
 
+		/// <summary>Every island of a play (12-27, Riverfork Delta's shed: the foot of a cave's hill stood 1 m high in its corner, only in a
+		/// world): the rooms whose floor the hill over a cave (CaveSkin) or the ground comes up through. Told in the log and kept in
+		/// recipes\groundinrooms.txt.</summary>
+		static void GroundInRooms(string island)
+		{
+			Transform root = playEntry.Root.transform, holder = root.Find("Objects") ?? root;
+			CultureInfo ci = CultureInfo.InvariantCulture;
+			var found = new List<KeyValuePair<Vector3, string>>();
+			foreach (Transform f in holder.Cast<Transform>().Where(t => t.gameObject.activeInHierarchy && (t.name.StartsWith("Block_Floor") || t.name.StartsWith("RT_Floor")) && t.up.y > 0.99f).ToList())
+			{
+				Collider[] own = f.GetComponentsInChildren<Collider>(false).Where(c => c.enabled && !c.isTrigger).ToArray();
+				if (own.Length == 0) continue;
+				Bounds b = own[0].bounds; foreach (Collider c in own) b.Encapsulate(c.bounds);
+				int nx = Mathf.Max(2, Mathf.RoundToInt(b.size.x / 0.75f)), nz = Mathf.Max(2, Mathf.RoundToInt(b.size.z / 0.75f));
+				float most = 0f; string what = null; Vector3 at = Vector3.zero;
+				for (int i = 0; i < nx * nz; i++)
+				{
+					var p = new Vector3(b.min.x + b.size.x * (i % nx + 0.5f) / nx, b.max.y, b.min.z + b.size.z * (i / nx + 0.5f) / nz);
+					// (a room: a building's piece over it within 5 m, and the spot on this floor)
+					bool roof = false;
+					foreach (RaycastHit h in Physics.RaycastAll(p + Vector3.up * 1.7f, Vector3.up, 3.5f, ~0, QueryTriggerInteraction.Ignore))
+						if (h.collider.transform.IsChildOf(holder) && Regex.IsMatch((InnerTop(h.collider.transform, holder) ?? root).name, "^(Block_(Roof|Floor)|RT_Floor)")) roof = true;
+					if (!roof) continue;
+					foreach (RaycastHit h in Physics.RaycastAll(p + Vector3.up * 1.7f, Vector3.down, 1.6f, ~0, QueryTriggerInteraction.Ignore))
+					{
+						if (!h.collider.transform.IsChildOf(root)) continue;
+						bool land = h.collider is TerrainCollider, skin = h.collider.name == "CaveSkin";
+						if ((land || skin) && h.point.y - p.y > most) { most = h.point.y - p.y; what = land ? "ground" : "a cave's hill"; at = h.point; }
+					}
+				}
+				if (what != null) found.Add(new KeyValuePair<Vector3, string>(Quaternion.Inverse(root.rotation) * (at - playEntry.Position), what + " " + most.ToString("F2", ci) + " m over " + f.name));
+			}
+			if (found.Count == 0) return;
+			var lines = found.OrderBy(q => q.Value).Select(q => string.Format(ci, "{0}\t{1:F1} {2:F1} h={3:F2}\t{4}", island, q.Key.x, q.Key.z, q.Key.y, q.Value)).ToArray();
+			Log("  WARNING: ground in rooms: " + found.Count + " floor pieces: " + string.Join(" | ", lines.Take(6).Select(l => l.Substring(island.Length + 1).Replace('\t', ' ')).ToArray()));
+			System.IO.File.AppendAllText(System.IO.Path.Combine(RecipeFolder, "groundinrooms.txt"), string.Join("\n", lines) + "\n");
+		}
+
 		static IEnumerator InnerPics(string prefix, bool onlyBare, Action<int, int> done)
 		{
 			Transform root = playEntry.Root.transform;
