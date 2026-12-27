@@ -338,6 +338,10 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   one: a grey sky over a calm sea, without rain.
 - **Fixed: a long quest made the quest editor taller than the screen** (builders): nine steps and a new island at the
   end put its title and its Save button over the edges. The list of steps now gets lower and scrolls instead.
+- **Fixed: a quest's "Next: ..." messages could lag behind.** A player who finished steps quickly was still told about steps
+  already done; now only the newest one is shown.
+- **Fixed: many chests showed an empty page when opened.** A chest that has a name but no letter in it just opens now
+  (293 chests on 40 islands said "The page is empty").
 - **Fixed: a click in the editor could select something far away** (builders): ropes, wide trigger boxes and models that Raft
   merged with others took the clicks on everything near them. Now only what you see of an object counts.
 - **The ready-made puzzle "Levers in order" has levers you can see** (builders): each stands on its own post, twice the size.

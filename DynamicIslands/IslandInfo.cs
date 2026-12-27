@@ -214,6 +214,7 @@ namespace DynamicIslands.Editor
 			Recent.Add(LastShown);
 			if (Recent.Count > 20) Recent.RemoveAt(0);
 			bool busy = banner.gameObject.activeSelf;
+			ForgetOldSteps(title, description, busy);
 			if (busy || waiting.Count > 0)
 			{
 				string[] next = { title, author, description };
@@ -224,6 +225,26 @@ namespace DynamicIslands.Editor
 				return;
 			}
 			Display(title, author, description);
+		}
+
+		/// <summary>How a quest's banner of its next step begins (Quest.Show).</summary>
+		public const string NextStep = "Next: ";
+
+		/// <summary>
+		/// A quest's "Next: ..." is out of date as soon as its next one comes, or the quest is done: those waiting are dropped,
+		/// the one up fades. A quick player was told to bring the planks while the gate behind them already opened (12-27).
+		/// </summary>
+		static void ForgetOldSteps(string title, string description, bool busy)
+		{
+			bool step = description.StartsWith(NextStep);
+			System.Func<string, string, bool> old = (t, d) => t.Length > 0 && d.StartsWith(NextStep) && d != description && (step ? t == title : title.Length > t.Length && title.EndsWith(t));
+			if (waiting.Any(w => old(w[0], w[2])))
+			{
+				List<string[]> keep = waiting.Where(w => !old(w[0], w[2])).ToList();
+				waiting.Clear();
+				foreach (string[] w in keep) waiting.Enqueue(w);
+			}
+			if (busy && titleText.gameObject.activeSelf && old(titleText.text, descText.text)) showFor = Mathf.Min(showFor, Time.unscaledTime - shownAt + 1.2f);
 		}
 
 		static void Display(string title, string author, string description)
