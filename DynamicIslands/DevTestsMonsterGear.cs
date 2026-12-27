@@ -57,7 +57,7 @@ namespace DynamicIslands
 		static IEnumerator GearLearn(Network_Player me)
 		{
 			Item_Base box = ItemManager.GetItemByName("Placeable_ResearchTable"); Block made = null;
-			try { made = me.BlockCreator.CreateBlockCheat(box, new Vector3(0f, 30f, 0f), Vector3.zero, DPS.Default, 0); } catch (Exception e) { Log("  (table: " + e.Message + ")"); }
+			try { made = me.BlockCreator.CreateBlockCheat(box, new Vector3(0f, 30f, 0f), Vector3.zero, DPS.Default, -1); } catch (Exception e) { Log("  (table: " + e.Message + ")"); }
 			ResearchTable table = UtTableOf(made); if (table == null || GearTable == null) { MonsterCheck(false, "no research table"); yield break; }
 			yield return null; UtOpen(GearTable, table); yield return null; var craft = Resources.FindObjectsOfTypeAll<CraftingMenu>().FirstOrDefault(m => m.gameObject.scene.IsValid());
 			foreach (MonsterGear.Stuff m in MonsterGear.Materials)
@@ -125,12 +125,14 @@ namespace DynamicIslands
 			}
 			// (a monster's hit of 20: what it costs with nothing on, in Raft's leather, in shell)
 			var hurt = new List<float>(); string[][] sets = { new string[0], new[] { "Equipment_LeatherHelmet", "Equipment_LeatherChest", "Equipment_LeatherLegs" }, new[] { "DI_ShellHelmet", "DI_ShellArmor", "DI_ShellGreaves" } };
+			// (GrWear takes a piece off twice, once itself and once through its slot: the armour is counted from nothing here, and on and off only by the slot, as a player does it)
+			StuddedUnequipAll(me); ArmorHandler guard = me.Stats.armorHandler; Traverse.Create(guard).Field("totallArmorValue").SetValue(0); var worth = new List<int>(); int rest = 0;
 			foreach (string[] set in sets)
 			{
-				foreach (string n in set) GrWear(me, n, true); KeepAlive(me); yield return null; float h0 = me.Stats.stat_health.Value + me.Stats.stat_BonusHealth.Value;
-				ComponentManager<Network_Host>.Value.DamageEntity(me.Stats, null, 20f, me.FeetPosition + Vector3.up, Vector3.forward, EntityType.Enemy); yield return null; hurt.Add(h0 - me.Stats.stat_health.Value - me.Stats.stat_BonusHealth.Value); foreach (string n in set) GrWear(me, n, false); yield return new WaitForSeconds(0.6f);
+				foreach (string n in set) GrWear(me, n, true); worth.Add(guard.ArmorValue); KeepAlive(me); yield return null; float h0 = me.Stats.stat_health.Value + me.Stats.stat_BonusHealth.Value;
+				ComponentManager<Network_Host>.Value.DamageEntity(me.Stats, null, 20f, me.FeetPosition + Vector3.up, Vector3.forward, EntityType.Enemy); yield return null; hurt.Add(h0 - me.Stats.stat_health.Value - me.Stats.stat_BonusHealth.Value); StuddedUnequipAll(me); rest += guard.ArmorValue; yield return new WaitForSeconds(0.6f);
 			}
-			KeepAlive(me); MonsterCheck(hurt[0] > hurt[1] && hurt[1] > hurt[2] && hurt[2] > 4f, "a hit of 20 costs " + hurt[0].ToString("F1") + " with nothing on, " + hurt[1].ToString("F1") + " in leather, " + hurt[2].ToString("F1") + " in shell armour");
+			KeepAlive(me); MonsterCheck(hurt[0] > hurt[1] && hurt[1] > hurt[2] && hurt[2] > 4f, "a hit of 20 costs " + hurt[0].ToString("F1") + " with nothing on, " + hurt[1].ToString("F1") + " in leather, " + hurt[2].ToString("F1") + " in shell armour (armour " + string.Join(", ", worth.Select(w => w.ToString()).ToArray()) + "; after taking off " + rest + ")"); MonsterCheck(rest == 0, "no armour left when it is off: " + rest);
 			// (the lamp: dimmer than Raft's on, Raft's as before off)
 			Func<string, string> light = n => { GrWear(me, n, true); Light l = Traverse.Create(me.GetComponentsInChildren<Equipment_HeadLight>(true).First(x => x.equipableItem.UniqueName == n)).Field("lightSourceLight").GetValue<Light>(); string s = l != null ? l.range.ToString("F1") + "/" + l.intensity.ToString("F2") : "none"; GrWear(me, n, false); return s; };
 			string raft = light("HeadLight"), eel = light("DI_EelLamp"), again = light("HeadLight"); MonsterCheck(raft == again && eel != raft, "light range/brightness: Raft's head light " + raft + ", eel lamp " + eel + ", Raft's again " + again);
@@ -157,7 +159,7 @@ namespace DynamicIslands
 			Log("  cooking stands: " + string.Join(", ", stands.Select(s => s.UniqueName).ToArray())); int meats = 0, x = 0;
 			foreach (Item_Base s in stands)
 			{
-				Block_CookingStand b = null; try { b = me.BlockCreator.CreateBlockCheat(s, new Vector3(5f * x++, 30f, 0f), Vector3.zero, DPS.Default, 0) as Block_CookingStand; } catch (Exception e) { Log("  (" + s.UniqueName + ": " + e.Message + ")"); }
+				Block_CookingStand b = null; try { b = me.BlockCreator.CreateBlockCheat(s, new Vector3(5f * x++, 30f, 0f), Vector3.zero, DPS.Default, -1) as Block_CookingStand; } catch (Exception e) { Log("  (" + s.UniqueName + ": " + e.Message + ")"); }
 				if (b == null) { Log("  (" + s.UniqueName + " not placed)"); continue; } yield return null; yield return null;
 				foreach (Upgrade raw in MonsterGear.Items.Where(u => u.Name.StartsWith("DI_Raw", StringComparison.Ordinal)))
 				{
@@ -351,7 +353,7 @@ namespace DynamicIslands
 
 		static IEnumerator GearLearnOne(Network_Player me, string blueprint)
 		{
-			Block made = null; try { made = me.BlockCreator.CreateBlockCheat(ItemManager.GetItemByName("Placeable_ResearchTable"), new Vector3(0f, 30f, 0f), Vector3.zero, DPS.Default, 0); } catch (Exception e) { Log("  (table: " + e.Message + ")"); }
+			Block made = null; try { made = me.BlockCreator.CreateBlockCheat(ItemManager.GetItemByName("Placeable_ResearchTable"), new Vector3(0f, 30f, 0f), Vector3.zero, DPS.Default, -1); } catch (Exception e) { Log("  (table: " + e.Message + ")"); }
 			ResearchTable table = UtTableOf(made); if (table == null) yield break; yield return null; UtOpen(GearTable, table); yield return null; MonsterGear.Stuff m = MonsterGear.Materials.First(x => x.Blueprint == blueprint);
 			GearStudy(table, ItemManager.GetItemByName(blueprint)); foreach (Item_Base i in m.Makes.Select(n => MonsterGear.Find(n).Item)) { foreach (CostMultiple c in i.settings_recipe.NewCost) GearStudy(table, c.items[0]); yield return null; GearEntry(i).LearnButton(); }
 			yield return null; UtEsc(); try { BlockCreator.RemoveBlock(made, null, false); } catch (Exception e) { Log("  (table away: " + e.Message + ")"); }

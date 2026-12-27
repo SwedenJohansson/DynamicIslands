@@ -18,11 +18,11 @@ namespace DynamicIslands.Editor
 		MeshFilter filter; MeshRenderer skin; MonsterLooks.Look look;
 		public bool Shown { get { return filter != null && filter.sharedMesh != null; } }
 
-		public static GearPart Hang(Transform on, string model, string cut, Renderer like)
+		public static GearPart Hang(Transform on, string model, string cut, Renderer like, Bounds? fit = null)
 		{
 			var go = new GameObject(PartName) { layer = like != null ? like.gameObject.layer : on.gameObject.layer };
 			go.transform.SetParent(on, false);
-			var p = go.AddComponent<GearPart>(); p.Model = model; p.Cut = cut;
+			var p = go.AddComponent<GearPart>(); p.Model = model; p.Cut = cut; p.Fit = fit; // (before its first Update: a model that is ready is put on at once)
 			p.filter = go.AddComponent<MeshFilter>(); p.skin = go.AddComponent<MeshRenderer>();
 			if (like != null) { p.skin.shadowCastingMode = like.shadowCastingMode; p.skin.receiveShadows = like.receiveShadows; }
 			p.Update();
@@ -210,7 +210,7 @@ namespace DynamicIslands.Editor
 			{
 				Bounds box = BoxOf(o.transform, o); Renderer like = o.GetComponentsInChildren<Renderer>(true).FirstOrDefault(r => !(r is ParticleSystemRenderer));
 				foreach (Renderer r in o.GetComponentsInChildren<Renderer>(true)) r.enabled = false;
-				GearPart.Hang(o.transform, u.Model, null, like).Fit = box; if (Raft_Network.InMenuScene == false) Debug.Log("[CUSTOM ISLANDS] [monster gear] " + u.Name + " in the hand: " + Vector3.Scale(box.size, o.transform.lossyScale).ToString("F2") + " m, of " + string.Join(", ", o.GetComponentsInChildren<MeshFilter>(true).Where(f => f.sharedMesh != null).Select(f => f.name + " " + Vector3.Scale(f.sharedMesh.bounds.size, f.transform.lossyScale).ToString("F2")).ToArray()));
+				GearPart.Hang(o.transform, u.Model, null, like, box);
 			}
 			else if (MountsOf(u.Name) != null) { u.HideBase = true; Dress(o, u, true); }
 		}
@@ -232,7 +232,7 @@ namespace DynamicIslands.Editor
 		{
 			if (like == null) return null;
 			var go = new GameObject(GearPart.PartName + "_" + model) { layer = like.layer }; go.transform.SetParent(like.transform.parent, false); go.SetActive(false);
-			GearPart.Hang(go.transform, model, null, like.GetComponentInChildren<Renderer>(true)).Fit = BoxOf(go.transform, like);
+			GearPart.Hang(go.transform, model, null, like.GetComponentInChildren<Renderer>(true), BoxOf(go.transform, like));
 			return go;
 		}
 
