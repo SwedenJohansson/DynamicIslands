@@ -258,8 +258,8 @@ prop swspike3 zone.safe=none
 prop swspike3 zone.hazardMsg=Stakes in the silt under the grate! Back up onto the planks.
 
 # --- Settings, story items, notes, behaviours, quest ----------------------------------------------------------------
-place Creature_Swordfish nmswordfish at -72 76 ground y=2.5
-prop nmswordfish creature.count=1
+place Creature_SeaSerpent nmserpent at -76 80 ground y=2
+prop nmserpent creature.count=1
 info title=Stormworks
 info author=Custom Islands
 info description=A dark rock with smoke over it: the iron smelter hall where the Concord Engine's parts were cast, a weather room on its roof, a lightning rod on the spur - and the last crew's three notes.

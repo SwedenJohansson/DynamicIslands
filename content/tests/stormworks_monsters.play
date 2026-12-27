@@ -3,12 +3,12 @@ island Stormworks
 offset -1.3400 -0.8200
 weather Calm
 hour 12
-at -79.4 72.9 h=-3.8
+at -68.6 83.1 h=-5.8
 wait 4
-picture mon_stormworks_1 -79.4 -3.1 72.9 -72.0 -4.3 76.0 aim=Swordfish light
-expect animals Swordfish 1
-at -77.5 73.7 h=-4.0
+picture mon_stormworks_1 -68.6 -5.1 83.1 -76.0 -6.3 80.0 aim=Sea_serpent light
+expect animals Sea serpent 1
+at -70.5 82.3 h=-6.0
 wait 6
-expect animalsmoved Swordfish 1
-kill Swordfish
-expect animals Swordfish 0
+expect animalsmoved Sea serpent 1
+kill Sea serpent
+expect animals Sea serpent 0

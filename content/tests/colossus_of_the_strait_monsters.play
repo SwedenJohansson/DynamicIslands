@@ -3,12 +3,12 @@ island Colossus of the Strait
 offset 0.5500 -2.0100
 weather Calm
 hour 12
-at 112.9 -23.4 h=-5.7
+at -24.0 108.0 h=-3.5
 wait 4
-picture mon_colossus_of_the_strait_1 112.9 -5.0 -23.4 116.0 -6.2 -16.0 aim=Swordfish light
-expect animals Swordfish 1
-at 113.7 -21.5 h=-5.9
+picture mon_colossus_of_the_strait_1 -24.0 -2.8 108.0 -16.0 -4.0 108.0 aim=Sea_serpent light
+expect animals Sea serpent 1
+at -22.0 108.0 h=-3.7
 wait 6
-expect animalsmoved Swordfish 1
-kill Swordfish
-expect animals Swordfish 0
+expect animalsmoved Sea serpent 1
+kill Sea serpent
+expect animals Sea serpent 0
