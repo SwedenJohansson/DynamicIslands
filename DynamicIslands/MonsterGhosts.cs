@@ -342,7 +342,7 @@ namespace DynamicIslands.Editor
 		public static Material Make(string name, Texture colour, Texture bumps, Texture shine, Texture glow, out Material front, out Material over)
 		{
 			over = null; Material m = Make(name, colour, bumps, shine, glow, out front); if (!Layered || front == null || bumps == null || shine == null) return m;
-			UnityEngine.Object.Destroy(m); m = New(folds, "CI_" + name); m.mainTexture = colour; m.color = new Color(1f, 1f, 1f, 0.7f); m.SetTexture("_BumpMap", bumps); m.SetFloat("_BumpScale", 1f); m.SetTexture("_MetallicGlossMap", shine); m.SetFloat("_GlossMapScale", 0.12f); m.SetFloat("_Metallic", 0f); // (hardly any shine: the sky mirrored in it makes it blue)
+			UnityEngine.Object.Destroy(m); m = New(folds, "CI_" + name); m.mainTexture = colour; m.color = new Color(1f, 1f, 1f, 0.7f); m.SetTexture("_BumpMap", bumps); m.SetFloat("_BumpScale", QualitySettings.masterTextureLimit >= 2 ? 0.15f : 1f); m.SetTexture("_MetallicGlossMap", shine); // (Raft's lowest texture settings: the folds run into one another, and show as patches) m.SetFloat("_GlossMapScale", 0.12f); m.SetFloat("_Metallic", 0f); // (hardly any shine: the sky mirrored in it makes it blue)
 			over = New(glows, "CI_" + name + "_glow"); over.renderQueue = 3001; over.color = Color.black; over.SetFloat("_Glossiness", 0f); over.SetFloat("_Metallic", 0f); over.SetTexture("_EmissionMap", glow != null ? glow : Texture2D.blackTexture); over.SetColor("_EmissionColor", Color.white); return m;
 		}
 

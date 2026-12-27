@@ -32,6 +32,8 @@ namespace DynamicIslands
 
 		static IEnumerator HauntOn(string[] args)
 		{
+			// (before the first monster is loaded: at CIGfx low the pictures' textures went up at an eighth of their size and stayed so, at a picture's better quality too)
+			if (args.Contains("sharp")) { QualitySettings.masterTextureLimit = 0; Log("PASS: haunt sharp: texture limit " + QualitySettings.masterTextureLimit); yield break; }
 			if (!CvInTestWorld("haunt")) yield break;
 			if (!Raft_Network.IsHost) { Fail("haunt: run as the host"); yield break; }
 			bool pics = !args.Contains("nopics"), there = false; monsterDeep = false; monsterWrong.Clear(); MonsterClock(1f); yield return EnsureAlive();
@@ -40,7 +42,7 @@ namespace DynamicIslands
 			// (the lady's spot is at 16, -1 with its face to the west: from there every other place is known)
 			if (hauntZero != null) UnityEngine.Object.Destroy(hauntZero.gameObject); hauntZero = new GameObject("CIHauntZero").transform; hauntZero.SetParent(HauntRoot, false); hauntZero.rotation = lady.transform.rotation * Quaternion.Euler(0f, 90f, 0f); hauntZero.position = lady.transform.position; hauntZero.position = hauntZero.TransformPoint(new Vector3(-16f, 0f, 1f)) - Vector3.up * 0.02f;
 			for (float w = 0f; w < 40f && MonsterBody.All.Count(b => b != null && b.Kind.Ghostly && !b.Dead) < (args.Contains("check") ? 3 : 4); w += 0.5f) yield return new WaitForSeconds(0.5f);
-			Log("HAUNT: " + string.Join(", ", MonsterBody.All.Where(b => b != null && b.Kind.Ghostly).Select(b => b.Kind.Name + " " + hauntZero.InverseTransformPoint(b.transform.position).ToString("F1")).ToArray()));
+			Log("  textures: limit " + QualitySettings.masterTextureLimit + ", pixel lights " + QualitySettings.pixelLightCount); Log("HAUNT: " + string.Join(", ", MonsterBody.All.Where(b => b != null && b.Kind.Ghostly).Select(b => b.Kind.Name + " " + hauntZero.InverseTransformPoint(b.transform.position).ToString("F1")).ToArray()));
 			AzureSkyHour(args.Contains("day") ? 12f : 22f);
 			foreach (string part in args.Where(a => a != "nopics" && a != "day"))
 			{
