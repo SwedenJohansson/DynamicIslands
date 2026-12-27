@@ -36,6 +36,13 @@ namespace DynamicIslands
 			Log("  surfaces that take the globe: " + string.Join(", ", takes.Select(q => q.name).Distinct().ToArray()) + " (of " + string.Join(", ", kinds.Select(q => q.name).Distinct().ToArray()) + ")");
 			foreach (Upgrade u in all) { List<string> not = takes.Where(q => !q.AcceptsBlock(u.Item)).Select(q => q.name).Distinct().ToList(); if (not.Count > 0) TrophyCheck(false, u.Name + " isn't taken by " + string.Join(", ", not.ToArray())); }
 
+			// room on the raft: a ring of foundations round it (a new raft is two by two)
+			Raft raft = UnityEngine.Object.FindObjectOfType<Raft>(); List<Block> floors = StormSeas.Foundations(); if (floors.Count == 0) { TrophyCheck(false, "the raft has no foundation"); TrophiesDone("by hand"); yield break; }
+			Vector3 o0 = floors[0].transform.localPosition; var cells = new HashSet<Vector2Int>(floors.Select(b => StormSeas.CellOf(b.transform.localPosition, o0))); Item_Base floorItem = ItemManager.GetItemByName("Block_Foundation");
+			if (cells.Count < 14) foreach (Vector2Int c in cells.SelectMany(c => new[] { -1, 0, 1 }.SelectMany(x => new[] { -1, 0, 1 }.Select(z => new Vector2Int(c.x + x, c.y + z)))).Distinct().Where(c => !cells.Contains(c)).ToList())
+				try { bc.CreateBlockCheat(floorItem, o0 + new Vector3(c.x * HeadStart.Cell, 0f, c.y * HeadStart.Cell), Vector3.zero, DPS.Default, -1); } catch (Exception e) { Log("  (a foundation: " + e.Message + ")"); }
+			yield return new WaitForSecondsRealtime(0.5f);
+
 			// a table beside the player, to stand one on
 			Item_Base tableItem = ItemManager.GetItemByName("Placeable_Table_Basic"); Block table = null; string[] tf = new string[2];
 			if (tableItem != null)
@@ -75,11 +82,15 @@ namespace DynamicIslands
 						// (Raft's own turning, as while its turn key is held)
 						float a0 = ghost.transform.localEulerAngles.y; for (int i = 0; i < 5; i++) { CanvasHelper.ActiveMenu = MenuType.None; turn.Invoke(bc, new object[] { ghost, 9f, false }); yield return null; }
 						yield return null; float a1 = ghost.transform.localEulerAngles.y; TrophyCheck(Mathf.Abs(Mathf.DeltaAngle(a0, a1)) > 5f, who + ": turned from " + a0.ToString("0") + " to " + a1.ToString("0") + " degrees");
-						object still = AccessTools.Method(typeof(BlockCreator), "CanBuildBlock").Invoke(bc, new object[] { ghost }); if (Convert.ToInt32(still) != 0) Log("  (" + who + ": turned, Raft says " + still + ")");
+						// (turned, it may touch what stands beside it: turned on until Raft says green, as a player does)
+						Func<bool> green = () => Convert.ToInt32(AccessTools.Method(typeof(BlockCreator), "CanBuildBlock").Invoke(bc, new object[] { ghost })) == 0;
+						for (int i = 0; i < 12 && !green(); i++) { turn.Invoke(bc, new object[] { ghost, 30f, false }); yield return null; yield return null; }
+						a1 = ghost.transform.localEulerAngles.y;
 						var before = new HashSet<Block>(BlockCreator.GetPlacedBlocks()); Block made = null;
-						for (int f = 0; f < 10 && made == null; f++) { CanvasHelper.ActiveMenu = MenuType.None; realClickFrame = Time.frameCount + 1; yield return null; made = BlockCreator.GetPlacedBlocks().FirstOrDefault(b => b != null && !before.Contains(b)); }
+						for (int f = 0; f < 40 && made == null; f++) { CanvasHelper.ActiveMenu = MenuType.None; if (f % 8 == 0) realClickFrame = Time.frameCount + 1; yield return null; made = BlockCreator.GetPlacedBlocks().FirstOrDefault(b => b != null && !before.Contains(b)); }
+						if (made == null) found[1] = "green " + green();
 						realClickFrame = -1; realAim = null; yield return new WaitForSecondsRealtime(0.3f);
-						if (made == null) { TrophyCheck(false, who + ": the click placed nothing"); into.Reset(); continue; }
+						if (made == null) { TrophyCheck(false, who + ": the click placed nothing (" + found[1] + ")"); into.Reset(); continue; }
 						TrophyCheck(made.buildableItem == item && Mathf.Abs(Mathf.DeltaAngle(made.transform.localEulerAngles.y, a1)) < 1f, who + ": placed, turned as it was held (" + made.transform.localEulerAngles.y.ToString("0") + ")");
 						if (onTable) TrophyCheck(made.transform.position.y > table.transform.position.y + 0.3f, who + ": it stands on top");
 						TrophyCheck(me.Inventory.GetItemCount(item.UniqueName) == had, who + ": used up from the hotbar");
