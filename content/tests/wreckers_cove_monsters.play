@@ -1,6 +1,6 @@
 # Wreckers' Cove: the new monsters of 12-27 (CIPlay wreckers_cove_monsters): made by plays15.py from swap15.json
 island Wreckers' Cove
-offset 0 0
+offset -6.3335 -8.5374
 weather Calm
 hour 12
 at -10.0 88.0 h=-6.8
