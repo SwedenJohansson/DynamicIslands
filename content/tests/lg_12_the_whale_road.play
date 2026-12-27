@@ -79,6 +79,7 @@ zone bell
 look coral bird 6
 wait 5
 expect step 9
+picture weed_open -22 -8 86 -36 -8 86 light
 swim -26 86 -8 to -36 86 -8 to -44 85 -8 to -51 80 -8 to -54 77.5 -8
 air tunnelair
 zone tunnelair

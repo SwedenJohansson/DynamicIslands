@@ -1983,8 +1983,8 @@ prop weedb beh.move=0,-6.2,0
 prop weedb beh.moveTime=4
 prop weedb beh.moveMode=switch
 pop
-place SmallBoulder2 - at -31.4 81.6 ground yaw=10 sit
-place SmallBoulder2 - at -31.4 90.6 ground yaw=200 sit
+place SmallBoulder2 - at -31.4 79.5 ground yaw=10 sit scale=.8
+place SmallBoulder2 - at -31.4 92.8 ground yaw=200 sit scale=.8
 place Story_Light lm_weed at -28.6 82.4 ground yaw=0
 place SeaVine3_klump - at -28 91.5 ground yaw=30 sit
 place SeaVine3_klump - at -27.6 80.2 ground yaw=90 sit
@@ -2758,6 +2758,10 @@ place Creature_Swordfish swordfish at -140 -28 ground y=3.5
 prop swordfish creature.count=1
 place Creature_SeaTurtle reefturtle at -24 132 ground y=1
 prop reefturtle creature.count=1
+place Creature_GiantCrab beachcrab at 34 61 ground yaw=0
+prop beachcrab creature.count=1
+place Creature_Whale whale at 0 184 h=-9 yaw=90
+prop whale creature.count=1
 # --- end monsters ---
 # hanging rocks
 clear at -64.7 29.1 r=1.2 all only=^SmallRock_02\b
