@@ -1,0 +1,183 @@
+# Gull Point: the island of guide video 3 (video/guide3/mkisland.py). Not in the library.
+include lib_huts
+new
+gen Trees=0.25 Bushes=0.3 Rocks=0.25 Harvest=0.4 BeachThings=0.6
+gen Seed=5117 Radius=46 Height=6 Roughness=0.25 Peaks=1 Shape=0 Style=0 BeachWidth=0.7 Cliffs=0 PeakShape=0.3
+gen SeaFloor=0 Shelf=0.6 Seabed=2
+gen Water=0.6 SeaRocks=0.3 SeaFinds=0.4 Sunken=0 Hostiles=0 Friendly=0 SeaLife=3
+generate
+# --- land: Mara's beach, the hill with the tunnel, the house's and the lighthouse's level ground
+brush flatten at 3 -27 r=9 s=20 frames=80 h=1.6
+brush flatten at 10 -2 r=8 s=20 frames=90 h=4.5
+brush flatten at 16 16 r=9 s=20 frames=90 h=5
+brush flatten at -19 8 r=13 s=20 frames=120 h=11
+brush flatten at -16 -10 r=6 s=20 frames=90 h=3.2
+brush smooth at -19 8 r=17 s=6 frames=20
+brush flatten at -16 -10 r=5 s=20 frames=60 h=3.2
+brush smooth at 3 -15 r=9 s=6 frames=30
+brush smooth at 12 7 r=6 s=6 frames=30
+brush sand from 3 -24 to 6 -6 r=2.2 s=20 frames=20
+brush sand from 6 -6 to 13 11 r=2 s=20 frames=20
+brush sand from 3 -16 to -14 -11 r=2.2 s=20 frames=20
+clear at 3 -27 r=8
+clear at 10 -2 r=7
+clear at 16 15 r=8
+clear at -16 -9 r=8
+clear from 3 -22 to 6 -6 r=2.5
+clear from 6 -6 to 13 11 r=2.5
+clear from 3 -16 to -14 -11 r=2.5
+# --- the tunnel: straight in, then round to the left; the gate in front
+dig -16,-5 -16,6 -21,13 r=1.9 slope=0 as=tun
+place TP_SeleneEntranceGate gate at -16 -7.6 h=3.2 sit scale=0.7
+place RT_PillarThick - at -18.8 -7.6 h=2.4 sy=0.85
+place RT_PillarThick - at -13.2 -7.6 h=2.4 sy=0.85
+place BigBoulder4_Low - at -20.4 -7 ground sit yaw=30 scale=0.8
+place BigBoulder4_Low - at -11.6 -6.8 ground sit yaw=200 scale=0.8
+place UT_JumpPuzzle_LiftMechanism_Lever lever at -11.4 -10.6 ground sit yaw=180 scale=0.75
+# --- the keeper's house (3 x 3 cells), its door to the west
+push at 7.75 -4.25 h=4.5
+call floors w=3 d=3 y=0.05
+place Block_Wall_Wood - at 0.75 0 y=0.05
+place Block_Wall_Window_Wood - at 2.25 0 y=0.05
+place Block_Wall_Wood - at 3.75 0 y=0.05
+place Block_Wall_Wood - at 0.75 4.5 y=0.05
+place Block_Wall_Window_Wood - at 2.25 4.5 y=0.05
+place Block_Wall_Wood - at 3.75 4.5 y=0.05
+place Block_Wall_Wood - at 0 0.75 y=0.05 yaw=90
+place Block_Wall_Wood - at 0 3.75 y=0.05 yaw=90
+place Block_Wall_Wood - at 4.5 0.75 y=0.05 yaw=90
+place Block_Wall_Wood - at 4.5 2.25 y=0.05 yaw=90
+place Block_Wall_Wood - at 4.5 3.75 y=0.05 yaw=90
+call corners w=3 d=3 y=0.05
+roof 3 3 at 0 0 y=0.05 wood
+place TowerDoorL door at 0 1.52 y=0.92 yaw=90 sx=1.07
+place Bed_Simple - at 0.95 3.4 y=0.05 sit yaw=90
+place Placeable_Table_Basic - at 3.6 1.1 y=0.05 sit
+place Placeable_Lantern_Basic - at 3.6 0.6 y=0.8 sit drop
+place TP_Shelf01 - at 4.2 3.0 y=0.05 sit yaw=270 scale=0.75
+place RT_PowerBox oilpad at 3.4 4.36 y=1.6 yaw=180
+place Note_Paper codenote at 0.9 4.36 y=1.5 rot=90,0,0
+pop
+# --- the lighthouse: two of Varuna's pipes, a gallery of planks 8 m over the ground, the lamp under a roof; the lift
+place VP_ConcretePipe02 tower1 at 16 16 h=4.09 rot=90,0,0 scale=1.4
+place VP_ConcretePipe02 tower2 at 16 16 h=9.87 rot=90,0,0 scale=1.4
+prop tower1 tint.color=#f1ead8
+prop tower1 skin=paint
+prop tower1 tint.amount=1
+prop tower2 tint.color=#c8402e
+prop tower2 skin=paint
+prop tower2 tint.amount=1
+push at 13.75 13.75 h=13.04
+call floors w=3 d=3 y=0
+place Block_Wall_Fence_Rope - at 0.75 0 y=0
+place Block_Wall_Fence_Rope - at 3.75 0 y=0
+for gx 0.75 3.75 1.5
+place Block_Wall_Fence_Rope - at $gx 4.5 y=0
+place Block_Wall_Fence_Rope - at 0 $gx y=0 yaw=90
+place Block_Wall_Fence_Rope - at 4.5 $gx y=0 yaw=90
+next
+place Block_Pillar_Wood - at 1.5 1.5 y=0
+place Block_Pillar_Wood - at 3 1.5 y=0
+place Block_Pillar_Wood - at 1.5 3 y=0
+place Block_Pillar_Wood - at 3 3 y=0
+roof 1 1 at 1.5 1.5 y=0 wood
+place Placeable_Lantern_Basic lamp at 2.25 2.25 y=0 sit scale=1.6
+place RT_Floodlight lamplight at 0.75 3.0 y=0 sit yaw=200
+place RT_Spotlight beam at 3.75 3.0 y=0.66
+pop
+place Block_Floor_Wood lift at 16 12.55 h=5.04 sx=1.5 sz=1.5
+place RT_PillarThick - at 14.55 12.55 h=4.5 sy=1.6 sx=0.5 sz=0.5
+place RT_PillarThick - at 17.45 12.55 h=4.5 sy=1.6 sx=0.5 sz=0.5
+# --- the beach: Mara's boat, the shop's table
+place BoatStranded - at 8.6 -29.5 ground sit yaw=160 scale=0.55
+place Placeable_Table_Basic stall at -3.6 -25.5 ground sit yaw=90
+place Placeable_Lantern_Basic - at -3.6 -26.2 y=0.8 drop
+# --- the characters, the settings
+place Story_Islander mara at 4.6 -26.6 ground yaw=200
+prop mara obj.name=Mara
+prop mara islander.character=Elaine
+prop mara islander.pose=stand
+prop mara talk.text=Ahoy! My boat is broken, and the lighthouse has been dark for a week.\n---\nBring me four planks, and I will tell you how to get in.\n> I will help you.\n> Who lives here?
+prop mara on.choice1=message||Mara smiles. "Four planks. The lever by the gate opens the tunnel."
+prop mara on.choice2=message||"Old Finn, the keeper. He lost his key in the tunnel, and went home."
+prop gate obj.name=Gate
+prop gate beh.move=0,-4.1,0
+prop gate beh.moveTime=3
+prop lever obj.name=Lever
+prop lever beh.use=Pull the lever
+prop lever on.use=open|Gate\nsound||event:/exploring/utopia/gate_metal_open
+place Loot_ChestSmall keychest at -20.6 12.2 h=6 drop yaw=150
+loot keychest story:rusty-key*1
+prop keychest note.title=Finn's box
+prop door obj.name=Door
+prop door beh.turn=100
+prop door beh.moveTime=1.5
+prop door beh.use=Open the door
+prop door if.use=has|story:rusty-key|1
+prop door on.use=open|Door\nmessage||The rusty key turns in the lock.
+prop door else.use=message||It's locked. The key must be somewhere in the tunnel.
+note codenote Finn's note | The oil is in the box on the wall.\nThe code is the year I came here: 1987.
+prop oilpad obj.name=Oil box
+prop oilpad beh.use=Type the code
+prop oilpad lock.code=1987
+prop oilpad on.use=give||story:lamp-oil*1\nmessage||The box clicks open. One can of lamp oil.\nsound||event:/exploring/obstacles/keypad/keypad_correct
+prop lift obj.name=Lift
+prop lift beh.move=0,8,0
+prop lift beh.moveTime=6
+prop lift beh.carry=1
+prop lift beh.use=Use the lift
+prop lift on.use=switch|Lift
+place Zone_Trigger gallery at 16 14.4 h=14
+prop gallery zone.id=gallery
+prop gallery zone.radius=2
+prop lamp obj.name=Lamp
+prop lamp beh.use=Light the lamp
+prop lamp if.use=quest|8\ntake|story:lamp-oil|1
+prop lamp on.use=signal||lamp
+prop lamp else.use=message||Not yet. The lamp is lit when it gets dark.
+prop lamplight obj.name=Light
+prop lamplight beh.hidden=1
+prop beam obj.name=Light
+prop beam beh.hidden=1
+prop beam beh.spin=45
+place Camera_Point cammark at -9 -12 h=17
+prop cammark obj.name=cammark
+prop stall obj.name=Shop
+prop stall trade.give=Plank*10
+prop stall trade.get=MetalIngot*1
+prop stall trade.stock=3
+place Story_Collectible coin1 at -24 -19 ground sit
+place Story_Collectible coin2 at 26 -4 ground sit
+place Story_Collectible coin3 at 2 27 ground sit
+for i 1 3
+prop coin$i collect.set=Coins
+prop coin$i obj.name=Coin
+next
+story rusty-key|Rusty key|Caravan_KeyInfirmary|An old key. It opens the keeper's house.
+story lamp-oil|Lamp oil|Placeable_Lantern_Basic|Oil for the lighthouse lamp. It burns for one night.
+quest title=The dark lighthouse
+quest intro=The lighthouse on Gull Point has gone dark. Talk to Mara on the beach.
+step talk|Mara|1|Talk to Mara on the beach
+step bring|Plank@Mara|4|Bring Mara four planks
+step signal|Gate=open|1|Pull the lever by the gate
+step collect|story:rusty-key|1|Find the key at the end of the tunnel
+step signal|Door=open|1|Open the keeper's house
+step collect|story:lamp-oil|1|Open the oil box. The code is on the wall
+step reach|gallery|1|Get up to the lamp before the oil runs out
+step time|night|1|Wait until it is night
+step signal|lamp|1|Light the lamp
+quest timers=7=40
+quest done=The light of Gull Point shines again. Far out at sea, somebody has seen it.
+quest reward=TitaniumIngot*2;Rope*6
+quest2 title=Three lost coins
+quest2 intro=Finn dropped three gold coins on the island.
+step2 set|Coins|3|Find the three gold coins
+quest2 done=Three coins for Finn. He says you can keep them.
+quest2 reward=Scrap*10
+island on.arrive=message||Gulls, a beach, and a lighthouse without a light.
+island on.quest=show|Light\ncamera|cammark|Lamp|7|80
+island rules.regrow=3
+rule reward | type:treasure | quest:self | near:self:600:north | A light far out at sea answers. | Treasure
+info title=Gull Point
+info author=MajorGump
+save Gull Point

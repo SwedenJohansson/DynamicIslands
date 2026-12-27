@@ -2385,7 +2385,7 @@ only for someone who has it), or **a locked chest** whose key is hidden in drift
 **Puzzle sets** (the window's **Puzzles** row, 2026-11-03) place a working puzzle made of Raft's own pieces (loaded
 from Raft's islands first, a few seconds the first time), each with a note that hints the answer:
 
-- **Levers in order:** three levers, an order puzzle ([6.2](#62-behaviour-and-events), "In this order"): the right
+- **Levers in order:** three levers on posts, an order puzzle ([6.2](#62-behaviour-and-events), "In this order"): the right
   one, the left one, the middle one (as seen from the note). Solved, a hidden chest behind them shows.
 - **Three wheels:** Utopia's three water wheels and a gate that opens only when the outer two are turned and the
   middle one is not (**Only if** checks on their state); the gate sends `wheels`.

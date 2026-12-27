@@ -49,6 +49,7 @@ namespace DynamicIslands.Editor
 				if (hit.collider.GetComponent<Terrain>() != null) { terrainDistance = hit.distance; break; }
 				EditorGameObject owner = hit.collider.GetComponentInParent<EditorGameObject>();
 				if (!SelectionTools.Pickable(owner)) continue;
+				if (FarFromWhatIsSeen(owner.transform, hit.point)) continue;
 				MeshCollider mc = hit.collider as MeshCollider;
 				Add(found, owner.transform, hit.distance, mc != null && !mc.convex, true);
 			}
@@ -62,7 +63,8 @@ namespace DynamicIslands.Editor
 					foreach (Renderer r in o.GetComponentsInChildren<Renderer>())
 					{
 						float d;
-						if (r == null || !r.enabled || r.name == ContentCatalog.MarkerOnly || r is ParticleSystemRenderer || !r.bounds.IntersectRay(ray, out d) || d >= terrainDistance) continue;
+						// (a drawn line's box can span the island: the lift lever's rope, 12-27)
+						if (r == null || !r.enabled || r.name == ContentCatalog.MarkerOnly || !(r is MeshRenderer || r is SkinnedMeshRenderer) || !r.bounds.IntersectRay(ray, out d) || d >= terrainDistance) continue;
 						bool exact;
 						float surface;
 						if (MeshHit(r, ray, out exact, out surface))
@@ -84,6 +86,17 @@ namespace DynamicIslands.Editor
 			if (firstSurface < float.MaxValue) list.RemoveAll(c => c.Distance > firstSurface + BehindMargin);
 			foreach (Candidate c in list) c.Size = SizeOf(c.Root);
 			return list.OrderBy(c => !c.Solid && c.Size > BigObject).ThenBy(c => c.Size).ThenBy(c => c.Distance).ToList();
+		}
+
+		/// <summary>A collider hit further than this from what is seen of its object is no click on it.</summary>
+		public const float PastSeen = 1f;
+
+		/// <summary>Whether a point of an object's collider lies away from all its meshes: Utopia's lift lever kept a trigger box
+		/// of tens of metres, and a click on anyone near it took the lever (12-27). False for an object without meshes.</summary>
+		static bool FarFromWhatIsSeen(Transform root, Vector3 point)
+		{
+			Renderer[] rs = PlacementOptions.ShapeRenderers(root.gameObject);
+			return rs.Length > 0 && rs.All(r => r.bounds.SqrDistance(point) > PastSeen * PastSeen);
 		}
 
 		/// <summary>Bounds narrowed to their middle Loose part across (x and z); the full height kept.</summary>
@@ -121,23 +134,34 @@ namespace DynamicIslands.Editor
 		#region Ray against a mesh
 
 		sealed class MeshData { public Vector3[] Vertices; public int[] Triangles; }
-		static readonly Dictionary<Mesh, MeshData> meshes = new Dictionary<Mesh, MeshData>();
+		static readonly Dictionary<KeyValuePair<Mesh, int>, MeshData> meshes = new Dictionary<KeyValuePair<Mesh, int>, MeshData>();
 
 		/// <summary>
 		/// The ray against a renderer's own mesh. False: the mesh can be read and the ray misses it (it only went through the
 		/// bounds). True with exact: the surface's distance. True without exact: the mesh can't be read (or is skinned, or too
 		/// big) - the bounds are all there is.
 		/// </summary>
-		static bool MeshHit(Renderer r, Ray ray, out bool exact, out float distance)
+		internal static bool MeshHit(Renderer r, Ray ray, out bool exact, out float distance)
 		{
 			exact = false; distance = 0f;
 			if (!(r is MeshRenderer)) return true;
 			MeshFilter mf = r.GetComponent<MeshFilter>();
 			Mesh mesh = mf != null ? mf.sharedMesh : null;
-			MeshData data = Data(mesh);
+			// (Raft merges the still things of a scene into one mesh: only this renderer's own part of it counts, and it is drawn
+			// from the batch's root. Before, a click on anything in the ray of some other merged thing took the lift lever: 12-27)
+			int part = -1, parts = 0;
+			Transform space = r.transform;
+			if (r.isPartOfStaticBatch)
+			{
+				part = ((MeshRenderer)r).subMeshStartIndex;
+				Shader outline = DynamicIslands._shaders != null && DynamicIslands._shaders.Count > 1 ? DynamicIslands._shaders[1] : null;
+				parts = Mathf.Max(1, r.sharedMaterials.Count(m => m != null && m.shader != outline));
+				space = PlaceableCatalog.BatchRoot(r);
+			}
+			MeshData data = Data(mesh, part, parts);
 			if (data == null) return true;
 
-			Matrix4x4 toLocal = r.transform.worldToLocalMatrix, toWorld = r.transform.localToWorldMatrix;
+			Matrix4x4 toLocal = space != null ? space.worldToLocalMatrix : Matrix4x4.identity, toWorld = space != null ? space.localToWorldMatrix : Matrix4x4.identity;
 			Vector3 o = toLocal.MultiplyPoint3x4(ray.origin), dir = toLocal.MultiplyVector(ray.direction);
 			float best = float.MaxValue;
 			Vector3[] v = data.Vertices;
@@ -153,23 +177,32 @@ namespace DynamicIslands.Editor
 			return true;
 		}
 
-		static MeshData Data(Mesh mesh)
+		/// <summary>A mesh's triangles, or null (not readable, too many). part: the first of its parts (submeshes) to take, -1 = all.</summary>
+		static MeshData Data(Mesh mesh, int part, int parts)
 		{
 			if (mesh == null) return null;
 			MeshData data;
-			if (meshes.TryGetValue(mesh, out data)) return data;
+			var key = new KeyValuePair<Mesh, int>(mesh, part);
+			if (meshes.TryGetValue(key, out data)) return data;
 			if (meshes.Count > 2000) meshes.Clear();
 			data = null;
 			try
 			{
 				if (mesh.isReadable)
 				{
-					int[] tris = mesh.triangles;
+					int[] tris;
+					if (part < 0) tris = mesh.triangles;
+					else
+					{
+						var own = new List<int>();
+						for (int i = part; i < part + parts && i < mesh.subMeshCount; i++) own.AddRange(mesh.GetTriangles(i));
+						tris = own.ToArray();
+					}
 					if (tris.Length / 3 <= MaxExactTriangles) data = new MeshData { Vertices = mesh.vertices, Triangles = tris };
 				}
 			}
 			catch { data = null; }
-			meshes[mesh] = data;
+			meshes[key] = data;
 			return data;
 		}
 

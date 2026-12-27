@@ -26,6 +26,7 @@ namespace DynamicIslands.Editor
 		RectTransform stepsRoot;
 		ScrollRect stepsScroll;
 		LayoutElement stepsBoxSize;
+		RectTransform fitPanel;
 		Text rewardText, namesText, mainNote;
 		readonly List<InputField> fields = new List<InputField>();
 		bool pickingReward;
@@ -263,6 +264,7 @@ namespace DynamicIslands.Editor
 		void Build()
 		{
 			RectTransform panel = UIKit.Panel(transform, "Panel", new RectOffset(16, 16, 14, 16), 8f);
+			fitPanel = panel;
 			UIKit.Anchor(panel, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(960, 0));
 			RectTransform head = UIKit.Row(panel, 28f, 6f, "Head");
 			UIKit.Label(head, "QUEST EDITOR", 18, UIKit.Accent, TextAnchor.MiddleLeft, FontStyle.Bold);
@@ -430,6 +432,13 @@ namespace DynamicIslands.Editor
 			{ QuestSenseSteps.Dark, "trigger zone name (\u25be)" },
 		};
 
+		/// <summary>A hint without what stands in brackets: the whole one ran over two lines out of the narrow field (12-27); it is in the tooltip.</summary>
+		static string ShortHint(string hint)
+		{
+			int at = hint.IndexOf(" (", StringComparison.Ordinal);
+			return at > 0 ? hint.Substring(0, at) : hint;
+		}
+
 		/// <summary>Takes what was typed into the step rows before they are rebuilt.</summary>
 		void ShowSteps()
 		{
@@ -456,7 +465,7 @@ namespace DynamicIslands.Editor
 				s.Type = v;
 				RedoRow(s);
 			}, 104, "What the player must do. Kinds: " + StepNamesText() + ". Point at one in the list to see what it asks", 28f, 12);
-			InputField target = UIKit.Field(row, TargetHints[s.Type], s.Target, 28f, "Must match a name on the island exactly: \u25BE lists the ones it has");
+			InputField target = UIKit.Field(row, ShortHint(TargetHints[s.Type]), s.Target, 28f, char.ToUpperInvariant(TargetHints[s.Type][0]) + TargetHints[s.Type].Substring(1) + ". Must match a name on the island exactly: \u25BE lists the ones it has");
 			UIKit.Size(target.gameObject, 196, 28);
 			target.onEndEdit.AddListener(v => s.Target = v.Trim());
 			fields.Add(target);
@@ -509,11 +518,25 @@ namespace DynamicIslands.Editor
 			return row;
 		}
 
-		/// <summary>The box is as tall as the steps, up to 10 rows: more scroll.</summary>
+		/// <summary>The box is as tall as the steps, up to 10 rows: more scroll. Fewer rows when the window would be taller than the screen (12-27: nine
+		/// steps and a new island at the end put its title and Save over the edges).</summary>
 		void SizeStepsBox()
 		{
-			if (stepsBoxSize != null) stepsBoxSize.preferredHeight = Mathf.Min(quest.Steps.Count, 10) * 32f + 4f;
+			if (stepsBoxSize == null) return;
+			stepsBoxSize.preferredHeight = Mathf.Min(quest.Steps.Count, 10) * 32f + 4f;
+			if (fitPanel == null || !fitPanel.gameObject.activeInHierarchy) return;
+			LayoutRebuilder.ForceRebuildLayoutImmediate(fitPanel);
+			FitToScreen();
 		}
+
+		void FitToScreen()
+		{
+			if (fitPanel == null || stepsBoxSize == null) return;
+			float over = fitPanel.rect.height - (((RectTransform)fitPanel.parent).rect.height - 24f), least = Mathf.Min(quest.Steps.Count, 4) * 32f + 4f;
+			if (over > 1f && stepsBoxSize.preferredHeight > least) stepsBoxSize.preferredHeight = Mathf.Max(least, stepsBoxSize.preferredHeight - over);
+		}
+
+		void LateUpdate() { FitToScreen(); } // (what is brought at the end can grow the window too)
 
 		/// <summary>Takes a row out now (Destroy waits for the frame's end, and the rows' places must be right at once).</summary>
 		void DropRow(Transform row)

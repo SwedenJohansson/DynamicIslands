@@ -332,7 +332,7 @@ namespace DynamicIslands.Editor
 			for (int i = 0; i < 3; i++)
 			{
 				int axis = i;
-				Field(o, axes[i], off[i] == 0f ? "" : off[i].ToString("0.##", CultureInfo.InvariantCulture), 70, "Metres along " + axes[i], v =>
+				Field(o, axes[i], off[i] == 0f ? "" : off[i].ToString("0.##", CultureInfo.InvariantCulture), 86, "Metres along " + axes[i], v =>
 				{
 					Vector3 cur = BehaviourProps.Offset(props);
 					float f;

@@ -109,6 +109,18 @@ namespace DynamicIslands
 					if (note == null) { gfBad++; Log("  GUIDE: no note " + what); } else NoteReader.Open(note); yield return GfFrames(2); break;
 				}
 				case "use": { IslandObjectRef u = ScObjOf(playEntry, what); if (u == null) { gfBad++; Log("  GUIDE: no " + what + " to use"); } else Behaviours.Fire(playEntry, u.Index, "use", true); yield return GfFrames(2); break; } // (E pressed on it from where they stand)
+				case "talk": // me talk <islander>: its dialogue opens, as with E; the answers are clicked with the pointer
+				{
+					IslandObjectRef who = ScObjOf(playEntry, what); Islander isl = who != null ? who.GetComponentInChildren<Islander>(true) : null;
+					if (isl == null) { gfBad++; Log("  GUIDE: no islander " + what); } else isl.Talk(); yield return GfFrames(2); break;
+				}
+				case "code": // me code <name>: its keypad, as E opens it; me digits 1987OK types on it
+				{
+					IslandObjectRef pad = ScObjOf(playEntry, what); if (pad == null || !CodeLock.HasCode(pad.Props)) { gfBad++; Log("  GUIDE: no keypad on " + what); break; }
+					CodeLock.Use(playEntry, pad.Index, ObjectProps.Get(pad.Props, CodeLock.Code), pad.transform); yield return GfFrames(2); break;
+				}
+				case "digits": foreach (char c in what.Replace("OK", "")) { CodeLock.Press(c.ToString()); yield return GfFrames(9); } if (what.EndsWith("OK")) { yield return GfFrames(8); CodeLock.Press("OK"); yield return GfFrames(2); } break;
+				case "wear": if (!GrWear(me, t[1], true)) { gfBad++; Log("  GUIDE: can't wear " + what); } yield return GfFrames(3); break; // (a headlight, from the bag)
 				case "close": NoteReader.Close(); yield return GfFrames(2); break;
 				case "open":
 				{
