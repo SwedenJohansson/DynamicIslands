@@ -5944,11 +5944,7 @@ loot q_quilldesk TradeToken*3;Bolt*2;Battery*1;Hat_Glasses_Aviator*1
 prop q_quilldesk loot.refill=0
 place Note_Sign q_roofsign at -36.5 3.1 y=34.7 yaw=180
 note q_roofsign The Roof | THE GALLERY. The telescope is for looking at the board. Not at the neighbours. There are no neighbours.
-call lg_box x=-36.35 y=39.775 z=5.8 w=0.08 h=1.25 d=0.08 al=tsteel
-call lg_box x=-35.65 y=39.775 z=5.8 w=0.08 h=1.25 d=0.08 al=tsteel
-call lg_box x=-36 y=39.775 z=6.4 w=0.08 h=1.25 d=0.08 al=tsteel
-call lg_box x=-36 y=40.49 z=6.2 w=0.24 h=0.28 d=1.6 al=q_scope
-call lg_box x=-36 y=40.49 z=7.1 w=0.32 h=0.32 d=0.2 al=tgold
+place TP_Telescope q_scope at -36 6 y=39.15 yaw=0 sit scale=0.35
 prop q_scope obj.name=q_scope
 prop q_scope col.mode=box
 prop q_scope beh.use=Look through the telescope at the board
@@ -5980,7 +5976,6 @@ call lg_paint al=qtable c=#6b4a2e
 call lg_paint al=qgame1 c=#c8402e
 call lg_paint al=qgame2 c=#2e6bc8
 call lg_paint al=qgame3 c=#e8c43a
-call lg_paint al=q_scope c=#3a3f46
 call lg_paint al=tglass c=#cfe8f2 a=0.22 s=glass
 call lg_paint al=tcase c=#e8f4fa a=0.15 s=glass
 call lg_paint al=lbtn c=#ffd24a s=glow
@@ -6102,6 +6097,14 @@ place Placeable_WorldGlobe - at -17.58 -83.80 h=34.650 sit
 place Sofa_01 - at -20.53 -83.40 h=34.650 sit yaw=270
 place LargePlant2 - at -20.02 -80.96 h=34.650 sit
 place Placeable_Clock_Fine - at -9.43 -85.20 h=34.650 sit yaw=270
+# Quill & Co.: the roof terrace
+place "VG_DecorationPrefabBase_WideStationarySunbed Variant" - at -11.10 -85.72 h=39.150 sit
+place LargePlant2 - at -20.02 -86.96 h=39.150 sit
+place LargePlant2 - at -10.02 -82.96 h=39.150 sit
+place LargePlant2 - at -10.02 -76.96 h=39.150 sit
+place Table_Coffee_01 - at -18.30 -83.90 h=39.150 sit yaw=90
+place Placeable_Mug - at -18.27 -83.50 h=39.758 sit
+place Placeable_Bookpile - at -18.31 -84.20 h=39.758 sit yaw=30
 # the house: kitchen
 place "VG_DecorationPrefabBase_SmallFridge Variant" - at -5.85 0.30 h=18.200 sit yaw=270
 place Placeable_Cupboard_Medium - at -5.58 3.60 h=18.200 sit yaw=90
