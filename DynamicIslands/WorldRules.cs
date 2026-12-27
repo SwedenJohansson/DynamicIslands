@@ -582,10 +582,10 @@ namespace DynamicIslands.Editor
 			set { monsterChoice = MonsterDifficulty.Clamp(value); Refresh(); }
 		}
 
-		/// <summary>The hunger and thirst percent shown in the box (the last choice until it is moved).</summary>
+		/// <summary>The hunger and thirst percent shown in the box: Raft's own (0) for every new world until it is moved.</summary>
 		public static int HungerPercent
 		{
-			get { if (!hungerChoice.HasValue) hungerChoice = HungerRate.Default; return hungerChoice.Value; }
+			get { return hungerChoice ?? 0; }
 			set { hungerChoice = HungerRate.Clamp(value); Refresh(); }
 		}
 
@@ -801,12 +801,12 @@ namespace DynamicIslands.Editor
 				MonsterDifficulty.Pending = l;
 				BuildCost.Pending = p;
 				HungerRate.Pending = NewWorldRulesBox.HungerPercent;
-				HungerRate.SaveDefault(NewWorldRulesBox.HungerPercent);
+				NewWorldRulesBox.HungerPercent = 0; // (the user 12-27: "make it start on default 0%": every new world starts there, not at the last choice)
 				MonsterDifficulty.SaveDefault(l);
 				BuildCost.SaveDefault(p);
 				AnimalLooks.Pending = NewWorldRulesBox.LooksLevel;
 				AnimalLooks.SaveDefault(NewWorldRulesBox.LooksLevel);
-				Debug.Log("[CUSTOM ISLANDS] Creating a world with the monster difficulty " + MonsterDifficulty.Describe(l) + ", the build cost " + BuildCost.Describe(p) + " and hunger and thirst " + HungerRate.Describe(NewWorldRulesBox.HungerPercent));
+				Debug.Log("[CUSTOM ISLANDS] Creating a world with the monster difficulty " + MonsterDifficulty.Describe(l) + ", the build cost " + BuildCost.Describe(p) + " and hunger and thirst " + HungerRate.Describe(HungerRate.Pending ?? 0));
 			}
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] New world rules: " + e); }
 		}

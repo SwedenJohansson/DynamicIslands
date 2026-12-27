@@ -62,8 +62,6 @@ namespace DynamicIslands
 					yield return null;
 					Check(ref ok, own != null && s.value == 0f && NewWorldRulesBox.HungerPercent == 0 && value.text == "Raft's own", "'Raft's own' puts it back to 0: " + value.text);
 				}
-				HungerRate.SaveDefault(-5);
-				Check(ref ok, HungerRate.Default == -5, "the last choice is remembered: " + HungerRate.Default + "%");
 			}
 			finally
 			{

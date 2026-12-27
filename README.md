@@ -654,7 +654,7 @@ It counts in every world except those of the plan No custom islands.
 
 ## World rules: monster difficulty and build cost
 
-Two sliders in the **World settings** window (Raft's **New Game** box, **WORLD SETTINGS...**) set rules for the new world: the **Monster difficulty** and the **Build cost**. The text under each slider says what the chosen setting does, and each has a **?** with the details. Your last choices are kept for the next new world (`Mods\DynamicIslands\world_rules.txt`).
+Three sliders in the **World settings** window (Raft's **New Game** box, **WORLD SETTINGS...**) set rules for the new world: the **Monster difficulty**, **Hunger and thirst** (from 10% slower to 25% faster, in steps of 5; it always starts on Raft's own) and the **Build cost**. The text under each slider says what the chosen setting does, and each has a **?** with the details. Your last choices are kept for the next new world (`Mods\DynamicIslands\world_rules.txt`).
 
 **Every player in a world has the same rules as the host.** They're saved with the world (`@monsters=`, `@buildcost=` in its file) and sent to every player who joins, and again to everyone when the host changes one. Leaving and joining again, loading the world again and restarting Raft change nothing, and every new world gets its own rules from the box.
 

@@ -19,7 +19,7 @@ namespace DynamicIslands.Editor
 
 		/// <summary>The current world's percent (clients get the host's): above 0 faster, below slower.</summary>
 		public static int Current;
-		/// <summary>Chosen in the New Game box for the world being created (null = the last choice, Default).</summary>
+		/// <summary>Chosen in the New Game box for the world being created (null = 0, Raft's own).</summary>
 		public static int? Pending;
 
 		static void Log(string msg) { Debug.Log("[CUSTOM ISLANDS] [hunger] " + msg); }
@@ -58,7 +58,7 @@ namespace DynamicIslands.Editor
 		{
 			if (newWorld)
 			{
-				Current = Clamp(Pending ?? Default);
+				Current = Clamp(Pending ?? 0);
 				Pending = null;
 				Log("New world '" + SaveAndLoad.CurrentGameFileName + "': hunger and thirst " + Describe(Current));
 				if (Current != 0) DynamicIslands.Notify("Hunger and thirst in this world: " + Describe(Current));
@@ -128,7 +128,6 @@ namespace DynamicIslands.Editor
 				if (!inGame)
 				{
 					NewWorldRulesBox.HungerPercent = p;
-					SaveDefault(p);
 					DynamicIslands.Notify("Hunger and thirst in the next new world: " + Describe(p));
 					return;
 				}
