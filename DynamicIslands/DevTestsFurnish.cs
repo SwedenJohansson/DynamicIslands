@@ -230,7 +230,9 @@ namespace DynamicIslands
 			// --- putting a piece down
 			var boxes = new List<FurnBox>(); var lines = new List<string>(); var placed = new List<string>();
 			var others = holder.GetComponentsInChildren<Renderer>(false).Where(r => r.enabled && !(r is ParticleSystemRenderer) && r.bounds.max.x > x0 && r.bounds.min.x < x1 && r.bounds.max.z > z0 && r.bounds.min.z < z1 && r.bounds.max.y > y0 && r.bounds.min.y < y1
-				&& Mathf.Max(r.bounds.size.x, r.bounds.size.z) < 4f && r.bounds.size.y > 0.06f).Select(r => r.bounds).ToList();
+				&& Mathf.Max(r.bounds.size.x, r.bounds.size.z) < 4f && r.bounds.size.y > 0.06f)
+				// (what has a body is asked for by it: this is for the things without one)
+				.Select(r => new KeyValuePair<Transform, Bounds>(InnerTop(r.transform, holder), r.bounds)).Where(q => q.Key != null && !q.Key.GetComponentsInChildren<Collider>(false).Any(c => c.enabled && !c.isTrigger)).ToList();
 			float used = 0f;
 			Func<string, FurnSize> size = n => { FurnSize s; return furnSizes.TryGetValue(n, out s) ? s : null; };
 			Func<string, float> front = n => { float f; return furnFront.TryGetValue(n, out f) ? f : 0f; };
@@ -248,10 +250,13 @@ namespace DynamicIslands
 					if (c.transform.IsChildOf(root) && (hangs || onTop || !(c is TerrainCollider))) return "in " + (InnerTop(c.transform, holder) ?? c.transform).name;
 				foreach (FurnBox o in boxes) if (!o.Flat && b.Meets(o, 0.03f)) return "in another piece";
 				if (onTop) return null;
-				foreach (Bounds o in others)
-					if (o.max.y > b.Y0 + up && o.min.y < b.Y1 - 0.02f && b.Rim(0f).Any(p => p.x > o.min.x + 0.03f && p.x < o.max.x - 0.03f && p.z > o.min.z + 0.03f && p.z < o.max.z - 0.03f)) return "in a thing";
+				foreach (KeyValuePair<Transform, Bounds> oo in others)
+				{
+					Bounds o = oo.Value;
+					if (o.max.y > b.Y0 + up && o.min.y < b.Y1 - 0.02f && b.Rim(0f).Any(p => p.x > o.min.x + 0.03f && p.x < o.max.x - 0.03f && p.z > o.min.z + 0.03f && p.z < o.max.z - 0.03f)) return "in the thing " + oo.Key.name;
+				}
 				if (hangs) return null;
-				foreach (Vector3 p in ways) if (b.Far(p) < 0.8f) return "in a way";
+				foreach (Vector3 p in ways) if (b.Far(p) < (area < 10f ? 0.45f : 0.8f)) return "in a way";
 				foreach (Vector3 p in keep) if (b.Far(p) < 0.7f) return "before something used";
 				// (on the island's own ground: down to its lowest under the piece, 14 cm of slope at most)
 				float low = 99999f, top = -99999f; bool ground = false;
@@ -278,7 +283,7 @@ namespace DynamicIslands
 			Func<FurnBox, bool, bool, string> bad = (b, hangs, onTop) =>
 			{
 				string t = bad0(b, hangs, onTop); int c;
-				if (t != null && !onTop) { why.TryGetValue(t, out c); why[t] = c + 1; }
+				if (t != null) { if (onTop) t = "on top: " + t; why.TryGetValue(t, out c); why[t] = c + 1; }
 				return t;
 			};
 			Action<string, FurnBox, float, bool> put = (n, b, sc, flat) =>
@@ -348,6 +353,9 @@ namespace DynamicIslands
 				for (int tries = 0; tries < 160; tries++)
 				{
 					Vector3 p = cells[rnd.Next(cells.Count)].Value;
+					// (a table goes on the rug, if there's one)
+					FurnBox under = it.Kind == "rug" ? null : boxes.LastOrDefault(o => o.Flat);
+					if (under != null && tries < 12) { if (best != null) break; p = under.C; }
 					float room = 9f;
 					for (int a = 0; a < 8 && room > bestRoom; a++) { RaycastHit? w = hit(p + Vector3.up * 0.4f, q0 * (Quaternion.Euler(0f, a * 45f, 0f) * Vector3.forward), 4f); if (w.HasValue) room = Mathf.Min(room, w.Value.distance); }
 					foreach (Vector3 w in ways) room = Mathf.Min(room, (w - p).magnitude);
