@@ -2012,6 +2012,14 @@ place Placeable_Mug - at 17.78 50.10 h=15.545 sit
 place Placeable_Bookpile - at 14.39 49.20 h=14.130 sit yaw=30
 place Placeable_Clock_Basic - at 17.91 49.40 h=14.130 sit yaw=270
 place Placeable_FirewoodRack - at 14.27 48.34 h=14.130 sit
+# the hold: torn bow
+place UT_CoveredCrate03 - at -30.90 -19.60 h=-5.200 sit yaw=75
+place VP_StorageCrate01 - at -28.60 -12.70 h=-5.200 sit yaw=100
+place TP_Moontown_Barrel02 - at -30.90 -12.00 h=-5.200 sit
+place TP_Moontown_Barrel01 - at -31.70 -12.50 h=-5.200 sit
+place TP_Moontown_SealedCrate01 - at -34.00 -20.21 h=-5.200 sit yaw=20
+place Placeable_Storage_Medium - at -33.60 -13.00 h=-5.200 sit yaw=200
+place TP_Moontown_Barrel01_Clean - at -28.20 -18.30 h=-5.200 sit
 # --- end interiors ---
 # --- monsters (monadd.py) ---
 place Creature_MantisShrimp hammershrimp at 24 100 ground y=0.6

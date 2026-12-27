@@ -1159,6 +1159,16 @@ place Placeable_Rug_Round_Small - at -0.20 60.10 h=4.090 sit
 place Placeable_Chair_Stool - at -1.60 60.90 h=4.060 sit
 place Tangaroa_ArtistKit_Easel1 - at -1.60 59.60 h=4.060 sit yaw=60
 place TangaroaBucket - at 0.90 61.88 h=4.060 sit
+# the Lost Property Office
+place Placeable_Storage_Medium - at -67.55 16.05 h=5.4 drop yaw=45
+place Placeable_Bookpile - at -66.7 18.4 h=5.4 drop yaw=20
+place Placeable_ToyRobot - at -65.4 16.75 h=5.4 drop yaw=200
+place Placeable_Clock_Basic - at -68.5 18.9 h=5.4 drop yaw=140
+place Placeable_Chair_Wood - at -65.6 14.2 h=5.4 drop yaw=70
+place TP_FileBox01 - at -64.4 15.7 h=5.4 drop yaw=160
+place Placeable_Figurine_Goat - at -62.2 15.1 h=5.4 drop yaw=190
+place Placeable_Bookpile_Standing - at -66.9 6.2 h=5.4 drop yaw=60
+place Placeable_Storage_Small - at -65.0 5.6 h=5.4 drop yaw=35
 # --- end interiors ---
 # --- monsters (monadd.py) ---
 place Creature_Warhorse oddknight at 22 43 ground yaw=220

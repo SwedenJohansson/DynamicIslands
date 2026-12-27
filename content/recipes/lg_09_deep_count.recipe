@@ -3395,7 +3395,7 @@ place "VG_DecorationPrefabBase_WorkshopStorage_1 Variant" - at 12.90 64.97 groun
 place Pallet - at 15.60 63.20 ground sit yaw=90
 place TP_Moontown_Barrel02 - at -32.40 63.40 ground sit
 place TP_Moontown_Barrel01 - at -31.20 63.80 ground sit
-place Reef_Barrel4 - at -31.92 62.42 ground sit
+place TP_Moontown_Barrel01_Clean - at -31.90 62.40 ground sit
 place TP_Moontown_TarpCrate01 - at -34.60 62.60 ground sit yaw=85
 place TP_Shelf01 - at -37.32 52.60 ground sit yaw=90
 place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at -37.37 55.20 ground sit yaw=270

@@ -2629,7 +2629,7 @@ place "VG_DecorationPrefabBase_WorkshopStorage_3 Variant" - at 15.22 -80.60 h=4.
 place Pallet - at 12.90 -82.20 h=4.120 sit scale=0.45
 place TP_Moontown_SealedCrate01 - at 12.90 -82.21 h=4.350 sit yaw=12
 place TP_Moontown_Barrel01 - at 14.60 -82.60 h=4.120 sit
-place Reef_Barrel4 - at 14.68 -78.98 h=4.120 sit
+place TP_Moontown_Barrel01_Clean - at 14.70 -79.00 h=4.120 sit
 place Placeable_Storage_Medium - at 10.60 -77.25 h=4.120 sit yaw=180
 place Placeable_Chair_Stool - at 8.40 -78.30 h=4.120 sit
 # the magician's lodging
