@@ -106,13 +106,13 @@ place RT_WallDoor1 door at 0 -1.5 yaw=90
 place RT_WallWindow1 - at 0 1.5 yaw=90
 
 # Inside: the desk with the dead transmitter, the operator's log, the console, counters, boxes, a lamp
-place "Table Office" desk at -3 3.55 sit
-place RT_CommRadio radio at -3.3 3.95 y=1.08 sit
-place RT_CommRadio radioLive at -3.3 3.95 y=1.08 sit
-place Note_Book log at -2.3 3.85 y=1.08 sit
-place Note_Papers printout at -4.1 3.9 y=1.08 sit
+place "Table Office" desk at -3 3.55 sit tilt=-90
+place RT_CommRadio radio at -3.3 3.95 y=1.4 sit drop
+place RT_CommRadio radioLive at -3.3 3.95 y=1.4 sit drop
+place Note_Book log at -2.3 3.85 y=1.4 sit drop
+place Note_Papers printout at -3.85 3.9 y=1.4 sit drop
 place "Chair Office" - at -3 2.7 sit yaw=170
-place Placeable_Lantern_Metal - at -1.8 4.05 y=1.08 sit
+place Placeable_Lantern_Metal - at -2.15 3.95 y=1.4 sit drop
 place RT_RadarScreen - at -5.45 -0.5 sit yaw=90
 place Cupboard - at -5.75 -0.5 y=2.5 yaw=90
 place "Counter Left" - at -5 -4.4 sit

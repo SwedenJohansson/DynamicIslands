@@ -370,7 +370,7 @@ prop clspikes zone.hazardMsg=Steel pins punch up out of the floor and drop back.
 place Note_Sign clspikewarn at -11.2 -27.5 h=7.5 drop yaw=0
 note clspikewarn SERVICE WAY - TRAP LIVE | The floor pins fire every five seconds. Staff use the main gate. The shut-off lever is at the hall end of this passage. - Security
 place Block_Pillar_Wood - at -9 -17 h=7.5 drop sy=0.46 yaw=180
-place TP_CoolingStation_Monitor_Lever cllever at -9 -17 h=8.5 drop scale=2 yaw=180
+place TP_CoolingStation_Monitor_Lever cllever at -9 -17 h=7.16 scale=2 yaw=180
 prop cllever obj.name=cllever
 prop cllever beh.use=Throw the trap's shut-off lever
 prop cllever on.use=hide|clspikes\nhide|clspike\nmessage||The lever clanks down. Somewhere in the floor a motor dies, and the pins sink away for good.

@@ -58,10 +58,10 @@ push at -15 -6 h=6
 call shed w=8 d=4 door=3
 place Tangaroa_BallroomKit_GrandPiano piano at 9 3.8 y=0.6 sit drop yaw=90
 place Loot_ChestSmall musicbox at 9 3.8 y=2.8 sit drop yaw=90
-place "Table Office" admitdesk at 2 4.9 y=1.2 sit drop yaw=0
+place "Table Office" admitdesk at 2 4.9 y=1.2 sit drop yaw=0 tilt=-90
 place Note_Paper admissions at 2 4.9 y=2.2 sit drop yaw=10
 # (w10fix3 11-14, REACH: in the corner by the west wall the walk out snagged on the desk now and then - by the door now)
-place "Table Office" nursedesk at 7.5 1.0 y=1.2 sit drop yaw=180
+place "Table Office" nursedesk at 7.5 1 y=1.2 sit drop yaw=180 tilt=-90
 place Note_Paper rota at 7.5 1.0 y=2.2 sit drop yaw=-15
 for cx 1.5 6 1.5
 place Placeable_Chair_Wood - at $cx 2.6 y=0.8 sit drop yaw=0
@@ -111,7 +111,7 @@ prop basinwater tint.amount=0.75
 place WaterPipe_Long_2 drainpipes at 6.6 1 y=0.3 sit drop yaw=90
 place TP_Selene_DoorCrankWheel crank at 0.5 3 y=1.4 yaw=90
 place Loot_Chest vellcabinet at 6.6 5.2 y=0.6 sit drop yaw=180
-place "Table Office" velltable at 1.5 5.1 y=1.2 sit drop yaw=0
+place "Table Office" velltable at 1.5 5.1 y=1.2 sit drop yaw=0 tilt=-90
 place Note_Paper vellentry at 1.5 5.1 y=2.2 sit drop yaw=20
 place Zone_Trigger hydrozone at 3.75 1.2 y=1
 place Zone_Trigger drainzone at 3.75 3 y=1

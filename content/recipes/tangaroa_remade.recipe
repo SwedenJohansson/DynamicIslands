@@ -141,10 +141,10 @@ place LandmarkLadder_6m eastladder at 83.6 -12.2 h=-4.35 yaw=-90
 push at 80 2 h=1.96
 call rt_storey floor=none l2=RT_WallDoor1 f1=RT_WallWindow1 f2=RT_WallWindow1 b1=RT_WallWindow2 r2=RT_WallWindow1
 place RT_Floor - at 0 4.5 y=3.05
-place "Table Office" harbourdesk at -3 3.4 sit
+place "Table Office" harbourdesk at -3 3.4 sit tilt=-90
 place "Chair Office" - at -3 2.5 sit yaw=170
 place Locker harbourlocker at -5.4 3.6 sit yaw=90
-place Note_Book - at -2.4 3.7 y=1.08 sit
+place Note_Book - at -2.4 3.7 y=1.4 sit drop
 place RT_RadarScreen - at -0.5 0 sit yaw=-90
 place "Box Big" - at -5.3 -3.6 sit yaw=15
 pop

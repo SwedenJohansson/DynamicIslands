@@ -78,17 +78,17 @@ place Placeable_Lantern_Metal - at 1.3 -122 h=3 sit drop
 # --- The pier master's cottage at the land end (door to the south) ---------------------------------------------------
 push at 5.25 -16.25 h=2.2
 call posthall w=3 d=3 al=cottage
-place "Table Office" - at 2.25 3.2 y=1.3 sit drop yaw=0
+place "Table Office" - at 2.25 3.2 y=1.3 sit drop yaw=0 tilt=-90
 place "Chair Office" - at 2.25 2.3 y=1.3 sit drop yaw=0
 place Placeable_Shelf_Small_Basic - at 0.9 1.6 y=1.3 sit drop yaw=90
 place Placeable_Cupboard_Small - at 3.9 1 y=1.3 sit drop yaw=270
-place Note_Paper masterlog at 2.6 3.2 y=2 sit drop yaw=-5
+place Note_Paper masterlog at 2.6 3.2 y=2.7 sit drop yaw=-5
 pop
 
 # --- The sorting shed: an open hall on posts, sorting tables and mail sacks ------------------------------------------
 push at -14 -19.25 h=2.2
 call openhall w=4 d=2
-place "Table Office" - at 3 1.5 y=1.3 sit drop yaw=0
+place "Table Office" - at 3 1.5 y=1.3 sit drop yaw=0 tilt=-90
 place "Box Big" - at 1.1 0.9 y=1.3 sit drop yaw=10
 place "Box Small" - at 5 1.2 y=1.3 sit drop yaw=-20
 call mailsack x=4.6 z=2.3 yaw=40 al=sacks

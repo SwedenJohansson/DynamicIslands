@@ -25,10 +25,10 @@ place BoatStranded barge at 0 -2 ground yaw=90 roll=-6
 push at -6 4 h=1.4
 call openhall w=4 d=2
 place Zone_Trigger deckzone at 3 1.5 y=0.8
-place "Table Office" - at 1.5 1.6 y=0.2 sit drop yaw=0
-place Note_Paper clerklog at 1.8 1.8 y=1.1 sit drop yaw=-8
-place "Table Office" - at 3.6 1.6 y=0.2 sit drop yaw=0
-place TangaroaScaleModel scales at 3.4 2 y=1.1 sit drop yaw=0
+place "Table Office" - at 1.5 1.6 y=0.2 sit drop yaw=0 tilt=-90
+place Note_Paper clerklog at 1.8 1.8 y=1.6 sit drop yaw=-8
+place "Table Office" - at 3.6 1.6 y=0.2 sit drop yaw=0 tilt=-90
+place TangaroaScaleModel scales at 3.4 2 y=1.6 sit drop yaw=0
 place Loot_Chest strongbox at 5.4 2.3 y=0.2 sit drop yaw=180
 place Note_Paper clerkthanks at 5.4 0.9 y=0.2 sit drop yaw=15
 call mailsack x=0.8 z=0.6 yaw=40 al=sacks

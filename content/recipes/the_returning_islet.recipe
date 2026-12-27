@@ -51,20 +51,20 @@ call ar_ruin x=-26 z=22 h=20 yaw=0 w=3 d=2 al=watchhut
 # --- The hut on stilts (deck 2.6 m over the pad), its ladder to the south; the table for four ----------------------
 push at -2.25 -2.25 h=2.5
 call stilt_hut y=2.6
-place "Table Office" - at 2.25 2.7 y=3.6 sit drop yaw=0
+place "Table Office" - at 2.25 2.7 y=3.6 sit drop yaw=0 tilt=-90
 place Placeable_Chair_Wood - at 1.7 1.75 y=3.4 sit drop yaw=0
 place Placeable_Chair_Wood - at 2.8 1.75 y=3.4 sit drop yaw=0
 place Placeable_Chair_Wood - at 1.7 3.65 y=3.4 sit drop yaw=180
 place Placeable_Chair_Wood - at 2.8 3.65 y=3.4 sit drop yaw=180
-place Plate_01 - at 1.7 2.45 y=4.2 sit drop
-place Plate_01 - at 2.8 2.45 y=4.2 sit drop
-place Plate_01 - at 1.7 2.95 y=4.2 sit drop
-place Plate_01 - at 2.8 2.95 y=4.2 sit drop
-place Candle_03 - at 2.25 2.7 y=4.2 sit drop
-place Note_Paper plate1 at 1.7 2.45 y=4.4 sit drop yaw=5
-place Note_Paper plate2 at 2.8 2.45 y=4.4 sit drop yaw=-10
-place Note_Paper plate3 at 1.7 2.95 y=4.4 sit drop yaw=170
-place Note_Paper plate4 at 2.8 2.95 y=4.4 sit drop yaw=185
+place Plate_01 - at 1.7 2.45 y=5 sit drop
+place Plate_01 - at 2.8 2.45 y=5 sit drop
+place Plate_01 - at 1.7 2.95 y=5 sit drop
+place Plate_01 - at 2.8 2.95 y=5 sit drop
+place Candle_03 - at 2.25 2.7 y=5 sit drop
+place Note_Paper plate1 at 1.7 2.45 y=5 sit drop yaw=5
+place Note_Paper plate2 at 2.8 2.45 y=5 sit drop yaw=-10
+place Note_Paper plate3 at 1.7 2.95 y=5 sit drop yaw=170
+place Note_Paper plate4 at 2.8 2.95 y=5 sit drop yaw=185
 place TangaroaHatchRoom_Hatch floorhatch at 3.6 0.9 y=2.62 yaw=0
 place Loot_Chest hatchbox at 3.4 1.6 y=0.6 sit drop yaw=0
 pop

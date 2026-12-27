@@ -18,10 +18,14 @@ namespace DynamicIslands
 		{
 			int n = 0, loose = 0;
 			Transform root = playEntry.Root.transform;
-			List<IslandObjectRef> all = root.GetComponentsInChildren<IslandObjectRef>(true).Where(r => string.Equals(r.ObjectName, what, StringComparison.OrdinalIgnoreCase) && r.transform.lossyScale.y >= minScale).ToList();
-			foreach (IslandObjectRef o in all)
+			// (by the object's own name in the world: only a thing with settings has an IslandObjectRef - a plain table has none)
+			string name2 = what.Replace('_', ' ');
+			Func<Transform, bool> named = t => string.Equals(t.name, what, StringComparison.OrdinalIgnoreCase) || string.Equals(t.name, name2, StringComparison.OrdinalIgnoreCase);
+			List<Transform> all = root.GetComponentsInChildren<Transform>(true).Where(t => named(t) && !named(t.parent) && t.lossyScale.y >= minScale).ToList();
+			foreach (Transform o in all)
 			{
-				string label = string.IsNullOrEmpty(o.Name) ? "#" + o.Index : o.Name;
+				IslandObjectRef set = o.GetComponent<IslandObjectRef>();
+				string label = set == null || string.IsNullOrEmpty(set.Name) ? "-" : set.Name;
 				List<Renderer> rs = o.GetComponentsInChildren<Renderer>().Where(r => r.enabled).ToList();
 				if (rs.Count == 0) { Log("  objpics " + label + ": not shown now"); continue; }
 				Bounds b = rs[0].bounds; foreach (Renderer r in rs) b.Encapsulate(r.bounds);
@@ -46,7 +50,7 @@ namespace DynamicIslands
 				bool hangs = near.Length == 0;
 				if (hangs) loose++;
 				string file = prefix + "_" + n;
-				Log("  objpics " + file + " " + label + " at " + at.x.ToString("F1") + " " + at.z.ToString("F1") + " h=" + at.y.ToString("F1") + ": " + b.size.x.ToString("F2") + " x " + b.size.y.ToString("F2") + " x " + b.size.z.ToString("F2") + " m, below it " + (down < -0.5f ? "nothing" : down.ToString("F2") + " m") + ", touched by " + (hangs ? "NOTHING: it hangs in the air" : string.Join(", ", near.Select(c => c.GetComponentInParent<IslandObjectRef>()).Select(r => r != null ? r.ObjectName : "ground").Distinct().Take(3).ToArray())));
+				Log("  objpics " + file + " " + label + " at " + at.x.ToString("F1") + " " + at.z.ToString("F1") + " h=" + at.y.ToString("F1") + ": " + b.size.x.ToString("F2") + " x " + b.size.y.ToString("F2") + " x " + b.size.z.ToString("F2") + " m, below it " + (down < -0.5f ? "nothing" : down.ToString("F2") + " m") + ", touched by " + (hangs ? "NOTHING: it hangs in the air" : string.Join(", ", near.Select(c => { Transform t = c.transform; while (t.parent != null && t.parent != root) t = t.parent; return t.name; }).Distinct().Take(8).ToArray())));
 				yield return PlayPicture(file, cam, b.center, 8f);
 			}
 			done(n, loose);

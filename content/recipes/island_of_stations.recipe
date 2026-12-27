@@ -169,7 +169,7 @@ prop stationradio beh.use=
 prop stationradio if.use=
 prop stationradio else.use=
 prop stationradio on.use=
-place "Table Office" - at 71.8 8.5 h=6 drop yaw=90
+place "Table Office" - at 71.8 8.5 h=6 drop yaw=90 tilt=-90
 place Balboa_DecorationPrefabBase_RadioDevice stationradio at 71.8 9.2 h=7.5 drop yaw=90
 # (scenery: the gull station's radios, long dead - the ready piece's lock taken off)
 prop stationradio beh.use=
@@ -312,11 +312,11 @@ place TangaroaHatchRoom_Hatch - at 2.6 6.4 y=6 yaw=80
 # (the terminal room: the terminal on its desk, the clock on the wall, the rations' shelves, the manual; the lamps and
 # the computers' hum)
 # (Selene's walls are planes 0.2 m inside their cell's edges)
-place "Table Office" - at 0.6 -2.75 y=1 drop yaw=0
+place "Table Office" - at 0.6 -2.75 y=1 drop yaw=0 tilt=-90
 place Balboa_DecorationPrefabBase_CRTScreen - at 0.9 -2.35 y=2 drop yaw=0
 place Balboa_DecorationPrefabBase_ComputerChassis - at -0.1 -2.4 y=2 drop yaw=0
-place Tangaroa_OfficeKit_Keyboard terminal at 0.9 -2.1 y=2 drop yaw=0
-place Note_Book manual at 1.4 -2.15 y=2 drop yaw=20
+place Tangaroa_OfficeKit_Keyboard terminal at 0.9 -2.35 y=2.4 sit drop yaw=0
+place Note_Book manual at 1.4 -2.35 y=2.4 sit drop yaw=20
 place "VG_DecorationPrefabBase_Clock Variant" - at 0.6 -2.79 y=2.6 yaw=0
 place Shelf_Empty_02 rations at -2.1 -2.75 y=0 yaw=0
 place Stairwell_CeilingLamp - at 0 0 y=4.6

@@ -190,14 +190,15 @@ prop vaultice tint.amount=0.6
 
 # --- The flood door at the vault's north end, its lever ------------------------------------------------------------------
 place DoorMetal flooddoor at 0 35 ground sit yaw=0 scale=1.6
-place Block_Pillar_Wood - at 2.6 34.4 ground sit sy=0.46 yaw=180
-place TP_CoolingStation_Monitor_Lever floodlever at 2.6 34.4 ground y=1.12 scale=2 yaw=180
+place Block_Pillar_Wood - at 1.8 33.8 ground sit sy=0.46 yaw=180
+place TP_CoolingStation_Monitor_Lever floodlever at 1.8 33.8 ground y=1.12 scale=2 yaw=180
 place Zone_Trigger floodzone at 0 33 ground y=1
 
 # --- The ice cap: ice rock round the vault floor on ice-tinted pillars, frost inside, snow on the slope ------------------
 # (c3z54: the ring's rocks at 165-210 degrees stand under vaultzip's line or its cut's sides and held the land there,
 # the rope 0.03 m in the ground at 1.2 -31.8: the ring left open where the line comes in; c3z57: the rock at 150 too)
-for ca 0 135 15
+# (12-27: no rock at 0 degrees: it stood in the flood door and over its lever)
+for ca 15 135 15
 place SmallRock_02 ice at {25*sin($ca)} {10+25*cos($ca)} ground y=-2 scale=3 yaw=$ca
 next
 for ca 225 345 15

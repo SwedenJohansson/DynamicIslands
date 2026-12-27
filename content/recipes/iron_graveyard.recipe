@@ -98,7 +98,7 @@ push at 18 -64 h=2.05
 call rt_storey l2=RT_WallDoor1 f1=RT_WallWindow1 b2=RT_WallWindow2
 place RT_Floor - at 0 4.5 y=3.05
 place VG_Safe officesafe at -5.3 3.6 sit yaw=90
-place "Table Office" - at -3 3.4 sit
+place "Table Office" - at -3 3.4 sit tilt=-90
 place "Chair Office" - at -3 2.6 sit yaw=170
 pop
 place Note_Board foremansboard at 10.4 -60.6 h=2 yaw=-90

@@ -89,7 +89,7 @@ pop
 # --- The councillor's office: a storey on legs, its door on the walkway's side ---------------------------------------
 push at -9 -22 h=1
 call hw_penthouse d=8 a=stone r2=RT_WallDoor1 l2=RT_WallWindow1 f2=RT_Wall1 b1=RT_WallWindow1
-place "Table Office" - at -4.5 3 y=0.4 sit yaw=180
+place "Table Office" - at -4.5 3 y=0.4 sit yaw=180 tilt=-90
 place Loot_ChestSmall drawer at -3 3.4 y=0.01 sit yaw=180
 place RT_Clipboard - at -4.5 3 y=0.9 drop
 place Placeable_Lantern_Metal - at -3 0 y=0.1 drop
@@ -544,7 +544,7 @@ prop chflowacid zone.damage=4
 prop chflowacid zone.safe=suit
 prop chflowacid zone.hazardMsg=The channel floor is acid sludge from the pump hall. Put on a suit from the box at the mouth - or shut the overflow with the valve outside.
 place Block_Pillar_Wood - at 70.8 -62.5 ground sit sy=0.46 yaw=210
-place TP_CoolingStation_Monitor_Lever chflowvalve at 70.8 -62.5 ground y=1.12 scale=2 yaw=210
+place TP_CoolingStation_Monitor_Lever chflowvalve at 70.8 -62.5 ground y=0.84 scale=2 yaw=210
 prop chflowvalve obj.name=chflowvalve
 prop chflowvalve beh.use=Turn the overflow valve
 prop chflowvalve on.use=hide|chflowacid\nmessage||The valve groans shut. In the channel the sludge drains away down a crack to the sea, and the floor steams dry.

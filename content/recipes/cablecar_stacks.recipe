@@ -66,8 +66,8 @@ end
 push at 37.16 -32.77 h=6.15 yaw=67
 call station wheel1 wheel1spin
 place RT_PowerBox fusebox at -1.5 4.3 y=1.4 yaw=180
-place "Table Office" - at -4.6 2.6 y=0.05 sit yaw=90
-place Note_Book oplog at -4.6 2.6 y=1.1 sit yaw=80
+place "Table Office" - at -4.6 2.6 y=0.05 sit yaw=90 tilt=-90
+place Note_Book oplog at -4.6 2.6 y=1.45 sit drop yaw=80
 place Caravan_Yellow_01 car1 at -3 -3 y=0.05 sit yaw=90 scale=0.8
 place "Box Small" ticketbox at -0.8 2.8 y=0.05 sit yaw=20
 pop
@@ -106,11 +106,11 @@ place Creature_StoneBird screechers at -8 -45 h=34
 # lineman's note by it, car three, a box; the arrival zone
 push at -40.34 -6.02 h=44.15 yaw=263.5
 call station wheel3 wheel3spin
-place "Table Office" - at -3 3.5 y=0.05 sit yaw=180
-place TP_CoolingStation_Monitor_Lever brakered at -3.6 3.5 y=1.1 sit scale=1.5 yaw=180
-place TP_CoolingStation_Monitor_Lever brakeblue at -3 3.5 y=1.1 sit scale=1.5 yaw=180
-place TP_CoolingStation_Monitor_Lever brakegreen at -2.4 3.5 y=1.1 sit scale=1.5 yaw=180
-place Note_Paper linenote at -2.1 3.2 y=1.1 sit yaw=170
+place "Table Office" - at -3 3.5 y=0.05 sit yaw=180 tilt=-90
+place TP_CoolingStation_Monitor_Lever brakered at -3.6 3.5 y=1.45 sit drop scale=1.5 yaw=180
+place TP_CoolingStation_Monitor_Lever brakeblue at -3 3.5 y=1.45 sit drop scale=1.5 yaw=180
+place TP_CoolingStation_Monitor_Lever brakegreen at -2.4 3.5 y=1.45 sit drop scale=1.5 yaw=180
+place Note_Paper linenote at -2.15 3.2 y=1.45 sit drop yaw=170
 place Caravan_Green_01 car3 at -3 -3 y=0.05 sit yaw=90 scale=0.8
 place "Box Small" highbox at -5.2 -1 y=0.05 sit yaw=50
 pop
@@ -124,8 +124,8 @@ place Zone_Trigger summit at 0.5 -10 h=57
 push at -1 -3 h=55.15
 call rt_storey f1=RT_WallDoor1 b1=RT_WallWindow1 l2=RT_WallWindow2 r2=RT_WallWindow2
 place RT_Floor - at 0 4.5 y=3
-place "Table Office" - at -4.6 2.8 y=0.05 sit yaw=90
-place Note_Book keeperdiary at -4.6 2.8 y=1.1 sit yaw=60
+place "Table Office" - at -4.6 2.8 y=0.05 sit yaw=90 tilt=-90
+place Note_Book keeperdiary at -4.6 2.8 y=1.45 sit drop yaw=60
 place VG_Safe - at -1 3.6 y=0.05 sit yaw=180
 place Loot_ChestLarge vault at -2.2 3.8 y=0.05 sit yaw=180
 pop

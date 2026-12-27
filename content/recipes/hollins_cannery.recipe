@@ -51,7 +51,7 @@ call ar_plane x=-45 z=42 h=3 yaw=130 al=spotterplane crate=spottercrate
 # --- The hall: 9 x 6 m of Raft's metal walls, a wooden roof on its corner posts, the door to the south ----------------
 push at -12 -3 h=3
 call shed w=6 d=4 door=2
-place "Table Office" logtable at 1.6 4.9 y=1.2 sit drop yaw=0
+place "Table Office" logtable at 1.6 4.9 y=1.2 sit drop yaw=0 tilt=-90
 place Note_Paper shiftlog at 1.6 4.9 y=2.2 sit drop yaw=20
 place "Chair Office" - at 1.6 3.9 y=0.8 sit drop yaw=180
 place Survivor_Cage pimcage at 7 4.2 y=0.3 sit drop yaw=180
@@ -66,7 +66,7 @@ pop
 push at 0 -3 h=3
 call shed w=3 d=3 door=1
 place Block_Wall_Tier3 colddoor at 2.25 0 y=0.2
-place "Table Office" foremantable at 3.3 3.6 y=1.2 sit drop yaw=0
+place "Table Office" foremantable at 3.3 3.6 y=1.2 sit drop yaw=0 tilt=-90
 place Loot_ChestSmall foremandesk at 3.3 3.6 y=2.2 sit drop yaw=180
 place Zone_Trigger coldzone at 2.25 2 y=1
 place Zone_Atmosphere colddark at 2.25 2 y=1.2

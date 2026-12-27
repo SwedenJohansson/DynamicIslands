@@ -177,11 +177,11 @@ place Block_Wall_Wood - at 6 3.75 y=0.1 yaw=90
 call corners w=4 d=3
 roof 4 3 at 0 0 y=0.1 wood
 place Locker harbouroffice at 0.5 3.8 y=0.1 sit yaw=90
-place "Table Office" - at 3 3.7 y=0.1 sit yaw=180
+place "Table Office" - at 3 3.7 y=0.1 sit yaw=180 tilt=-90
 place "Chair Office" - at 3 3 y=0.1 sit
-place Placeable_Lantern_Metal - at 3.4 3.7 y=0.9 sit drop
+place Placeable_Lantern_Metal - at 3.4 3.7 y=1.5 sit drop
 # (REACH 10-29: dropped, it fell through the table top to the floor under it - set on the top)
-place RT_CommRadio officeradio at 2.5 3.7 y=1.1 yaw=180
+place RT_CommRadio officeradio at 2.5 3.7 y=1.5 sit drop yaw=180
 place Loot_Chest officecache at 4.8 0.6 y=0.1 sit yaw=0
 place Crate_Big_02 - at 1 0.9 y=0.1 sit yaw=8
 place Pickup_Landmark_Plank_Land - at 2.0 2.0 y=0.4 drop yaw=29

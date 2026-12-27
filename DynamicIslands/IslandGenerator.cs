@@ -528,10 +528,11 @@ namespace DynamicIslands.Editor
 		/// <summary>A radio room's things on its floor: the radio on its table, a chair, a locker with loot, the radar screen, a lamp.</summary>
 		static void RadioRoom(MapKit k, Frame f, string title)
 		{
-			Bounds table;
-			Sit(k, f, "Table Office", -3f, 3.4f);
-			// (the radio on the table's top)
-			Sit(k, f, "RT_CommRadio", -3.3f, 3.8f, GenBuildings.Measured("Table Office", out table) ? table.size.y : 1.08f);
+			// (Raft's office table is modelled lying on its side, 12-27: stood up, its feet are at its pivot and its top 0.8 m over
+			// them; as it was the radio hung in the air beside the plate)
+			IslandObject table = P(k, f, "Table Office", -3f, 3.55f);
+			table.EulerRotation = new Vector3(-90f, table.EulerRotation.y, 0f);
+			Sit(k, f, "RT_CommRadio", -3.3f, 3.6f, 0.8f);
 			Sit(k, f, "Chair Office", -3f, 2.6f, 0f, 170f);
 			Sit(k, f, "Locker", -0.6f, 2.5f, 0f, 270f, new Dictionary<string, string> { { ObjectProps.LootItems, MapKit.Loot("Metal") }, { ObjectProps.NoteTitle, title } });
 			Sit(k, f, "RT_RadarScreen", -5.45f, -0.5f, 0f, 90f);

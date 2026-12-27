@@ -284,7 +284,7 @@ note snwarn THE STORE OF THE EMBALMERS | Who goes on to the store without the le
 # passage line (r=1.6) in its east wall; turned to yaw=315 they lie at -41 -2, in the hall's open west end by the
 # passage mouth, off the walk into the store)
 place Block_Pillar_Wood - at -40 -3 h=5.8 drop sy=0.46 yaw=315
-place TP_CoolingStation_Monitor_Lever snlever at -40 -3 h=6.8 drop scale=2 yaw=315
+place TP_CoolingStation_Monitor_Lever snlever at -40 -3 h=6.92 scale=2 yaw=315
 prop snlever obj.name=snlever
 prop snlever beh.use=Pull the embalmers' lever
 prop snlever on.use=hide|snstakes\nhide|snstake1\nhide|snstake2\nmessage||Stone grinds on stone deep in the rock. The stakes in the passage sink into the floor and stay down.

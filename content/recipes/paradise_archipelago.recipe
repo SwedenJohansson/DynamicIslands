@@ -403,12 +403,12 @@ place TP_RotatingRedLight camlights at -13.85 -88 h=5.9
 place TP_RotatingRedLight camlights at -2.15 -87.4 h=5.9
 place TP_RotatingRedLight camlights at -8.15 -79 h=5.9
 place TP_Selene_Int_Room_Bars - at -7.2 -100 h=3.6 yaw=0
-place "Table Office" - at -4 -98 h=3.6 sit yaw=0
+place "Table Office" - at -4 -98 h=3.6 sit yaw=0 tilt=-90
 place Note_Book ledger at -4 -98 h=5 drop yaw=20
 # --- The back room by the yard door; the counting room with its rats -------------------------------------------------
 place Zone_Trigger casinofloor at -17 -91.5 h=4.6
 place "Box Small" - at -19 -88 h=3.6 sit yaw=10
-place "Table Office" - at -5 -91 h=3.6 sit yaw=0
+place "Table Office" - at -5 -91 h=3.6 sit yaw=0 tilt=-90
 place "VG_DecorationPrefabBase_Tray2 Variant" - at -5.4 -91 h=5 drop
 place "VG_DecorationPrefabBase_Tray2 Variant" - at -4.6 -91 h=5 drop yaw=30
 place Creature_Rat_Tangaroa cashrats at -4 -89 h=3.9

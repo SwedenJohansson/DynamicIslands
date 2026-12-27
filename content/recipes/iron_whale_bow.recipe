@@ -121,7 +121,7 @@ place QuestItemPickup_Tangaroa_Token - at -0.8 3.8 y=0.05
 pop
 push at 12 4.5 h=4
 call rt_storey a=whalehull l1=none l2=none l3=none b1=RT_WallWindow2 f2=RT_WallWindow2 r2=RT_WallWindowBroken
-place "Table Office" - at -2 3.4 sit yaw=180
+place "Table Office" - at -2 3.4 sit yaw=180 tilt=-90
 place Loot_ChestLarge cargooffice at -4.5 3.6 sit yaw=180
 place Placeable_Storage_Medium - at -0.8 -3.6 sit yaw=0
 pop

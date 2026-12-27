@@ -88,7 +88,7 @@ place TP_LaboratoryMachine_Large01 - at -3.2 3.4 sit
 place TP_LaboratoryMachine_Large02 - at -5.2 3.4 sit
 place TP_Selene_ComputerRoom_Server01 - at -5.3 -1 sit yaw=90
 place Locker plantstore at -5.4 2.6 sit yaw=90
-place "Table Office" - at -1.4 3.3 sit yaw=180
+place "Table Office" - at -1.4 3.3 sit yaw=180 tilt=-90
 pop
 place Zone_Trigger hall at 3 31.5 h=4.6
 place Creature_CaveCrawler roaches at 3 30.5 h=3.8

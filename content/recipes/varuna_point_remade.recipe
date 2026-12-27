@@ -89,7 +89,7 @@ place VP_BrickStack01 - at 27.4 -3 ground yaw=0
 # --- The site office (Varuna's break room on its stilts) and the yard: machines, pipes, beams, crates ---------------------
 place "Varuna BreakRoomBuilding" siteoffice at 6 -8 h=10 yaw=0
 # (the break room is one solid block: the foreman works at a desk out by its steps)
-place "Table Office" foremansdesk at 13.5 -2.6 ground yaw=180
+place "Table Office" foremansdesk at 13.5 -2.6 ground yaw=180 tilt=-90
 place VP_DecorationPrefabBase_OfficeChair - at 13.5 -1.7 ground yaw=170
 place Note_Paper foremanslog at 13.3 -2.6 h=12 sit drop yaw=80
 # (the excavator's tracks 0.5 m lower, their bottom at 10.3 m: set down by the lowest ground under its box at 10.81 m, its base

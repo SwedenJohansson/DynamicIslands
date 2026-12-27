@@ -53,7 +53,7 @@ call rt_storey a=shiphull f1=RT_WallDoor1 f2=RT_WallWindow1 b1=RT_WallWindow1 b2
 place RT_Floor shiphull at 0 4.5 y=3
 place Placeable_SteeringWheel shiphull at -3 3 y=0 sit yaw=180
 place RT_RadarScreen shiphull at -1.4 3.6 y=0 sit yaw=180
-place "Table Office" shiphull at -4.8 -1 y=0 sit yaw=90
+place "Table Office" shiphull at -4.8 -1 y=0 sit yaw=90 tilt=-90
 place Loot_ChestSmall captaindesk at -4.8 0.4 y=0 sit yaw=90
 place Zone_Trigger bridge at -3 0 y=1.5
 pop

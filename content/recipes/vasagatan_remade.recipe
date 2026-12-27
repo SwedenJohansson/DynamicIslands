@@ -85,9 +85,9 @@ place RT_WallWindowBroken1 - at 0 -1.5 yaw=90
 place RT_Wall1 - at -3 1.5
 place RT_WallDoor1 - at 0 1.5
 place Bed_Simple - at -5.2 -3.2 sit
-place "Table Office" - at -3.4 0.85 sit yaw=180
+place "Table Office" - at -3.4 0.85 sit yaw=180 tilt=-90
 place "Chair Office" - at -3.4 -0.1 sit yaw=200
-place "VG_DecorationPrefabBase_Paper_BigPile Variant" - at -3.0 0.85 y=1.08 sit
+place "VG_DecorationPrefabBase_Paper_BigPile Variant" - at -3 0.85 y=1.4 sit drop
 place Painting_Captain - at -4.8 1.42 y=1.6 yaw=0
 place VG_SignCaptainsQuarters - at -1.5 1.42 y=2.45 yaw=180
 place Locker sterncabin at -0.5 -3.3 sit yaw=270

@@ -121,10 +121,10 @@ place "VG_DecorationPrefabBase_Bookshelf Filled 3 Variant" - at -0.08 12.6 y=0 s
 place Tangaroa_CockpitLaunchKeypad keypad at 0 7.88 y=1.35 yaw=270
 # (the safe room: the screens on the office table, the radar console, the bunk bed, sealed crates, the water tank, the
 # log, the turning red light, the escape hatch in the floor; dark red air and the screens' hum)
-place "Table Office" - at 4.2 12.6 y=0 sit
-place Balboa_DecorationPrefabBase_Flatscreen - at 3.5 13.1 y=1.08 sit yaw=180
-place Balboa_DecorationPrefabBase_Flatscreen - at 4.2 13.1 y=1.08 sit yaw=180
-place Balboa_DecorationPrefabBase_Flatscreen - at 4.9 13.1 y=1.08 sit yaw=180
+place "Table Office" - at 4.2 12.6 y=0 sit tilt=-90
+place Balboa_DecorationPrefabBase_Flatscreen - at 3.5 13 y=1.4 sit drop yaw=180
+place Balboa_DecorationPrefabBase_Flatscreen - at 4.2 13 y=1.4 sit drop yaw=180
+place Balboa_DecorationPrefabBase_Flatscreen - at 4.9 13 y=1.4 sit drop yaw=180
 place Note_Book panicnote at 3.9 12.7 y=1.1 drop yaw=10 rot=0,0,0
 place "Chair Office" - at 4.2 11.8 y=0 sit yaw=180
 place RT_RadarScreen - at 5.3 9 y=0 sit yaw=90

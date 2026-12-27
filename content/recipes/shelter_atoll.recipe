@@ -385,7 +385,7 @@ place "Pickup_Landmark_Tree_Palm 2" - at -18 -9 ground yaw=60
 # --- Inside. The hatch hall: an extinguisher; the main hall: a table, chairs and a red emergency light --------------
 place "Fire Estinguisher" - at -2.1 3.5 sit
 place Zone_Trigger hatchhall at 0 4.5 y=1.5
-place "Table Office" - at 0 0.2 sit
+place "Table Office" - at 0 0.2 sit tilt=-90
 place "Chair Office" - at -0.6 -0.6 sit yaw=180
 place "Chair Office" - at 0.7 1.1 sit yaw=20
 place TP_RotatingRedLight redlight at 0.2 0.4 y=2 drop
@@ -399,11 +399,11 @@ place Creature_Rat rats at -6.5 0 y=0.5
 place Zone_Trigger dorm at -6 0 y=1.5
 
 # The radio room: the operator's table with the radios and the log, the radar screen, a computer
-place "Table Office" - at 7.6 0 sit yaw=90
-place RT_CommRadio opradio at 7.8 0.6 y=0.8 sit yaw=90
+place "Table Office" - at 7.6 0 sit yaw=90 tilt=-90
+place RT_CommRadio opradio at 7.8 0.6 y=1.4 sit drop yaw=90
 prop opradio obj.name=opradio
-place Model_Radio - at 7.8 -0.6 y=0.8 sit yaw=90
-place Note_Book radiolog at 7.3 0 y=0.81 yaw=90
+place Model_Radio - at 7.8 -0.6 y=1.4 sit drop yaw=90
+place Note_Book radiolog at 7.3 0 y=1.4 sit drop yaw=90
 place "Chair Office" - at 6.5 0 sit yaw=270
 place Balboa_DecorationPrefabBase_Microphone - at 8.2 1.8 sit yaw=200
 place RT_RadarScreen - at 4.1 2.4 sit yaw=180

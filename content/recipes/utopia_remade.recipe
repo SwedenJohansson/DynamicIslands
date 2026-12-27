@@ -88,7 +88,7 @@ place Zone_Trigger docks at 8 46 h=3
 # --- The warden's prison house on the east flats: Utopia's prison on its stilts (its mesh 11.4 m east and 33.9 m north
 # of its pivot), the prison clerk's desk out in front of it - where the rats have moved in -----------------------------
 place UT_Set_Prison prisonhouse at 10.6 -21.9 h=6
-place "Table Office" clerksdesk at 22 28.6 ground yaw=180
+place "Table Office" clerksdesk at 22 28.6 ground yaw=180 tilt=-90
 place "Chair Office" - at 22 27.5 ground yaw=190
 place UT_MarketCrateSmall01 clerkscrate at 24.5 30.5 ground yaw=40
 place Zone_Trigger clerkyard at 22 29 h=7.2

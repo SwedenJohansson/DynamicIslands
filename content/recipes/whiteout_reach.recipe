@@ -101,8 +101,8 @@ pop
 push at 5 -2 h=21.05
 call rt_storey b2=RT_WallDoor1 f1=RT_WallWindow1 l2=RT_WallWindow1
 place RT_Floor - at 0 4.5 y=3.05
-place "Table Office" radiodesk at -3 -3.4 sit
-place RT_CommRadio hutradio at -3 -3.4 y=0.95 sit drop
+place "Table Office" radiodesk at -3 -3.4 sit tilt=-90
+place RT_CommRadio hutradio at -3 -3.4 y=1.4 sit drop
 place Note_Paper radiolog at -2.4 -3.3 y=1.2 sit drop yaw=20
 place Zone_Trigger radiohut at -3 0 y=1.5
 pop

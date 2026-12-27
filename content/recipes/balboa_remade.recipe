@@ -87,7 +87,7 @@ place RT_PillarThick mastplate at 0 0 y=0
 place RT_PillarThick - at 0 0 y=6
 place RT_SatteliteDisc - at 0 0 y=12
 place RT_RoofLamp - at 0 0 y=12.6
-place "Table Office" radiodesk at 3 1.5 y=0 yaw=180
+place "Table Office" radiodesk at 3 1.5 y=0 yaw=180 tilt=-90
 place RT_CommRadio mastradio at 3 1.5 y=2 sit drop yaw=180
 place "Chair Office" - at 3 0.4 y=0 yaw=20
 place "Box Small" sparesbox at -2.5 2 y=0 yaw=15

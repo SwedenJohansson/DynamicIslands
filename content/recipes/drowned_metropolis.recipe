@@ -120,9 +120,9 @@ place Antenna_pole - at 48 1.5 h=8.8 sit
 # --- The council offices, sunk on the sea floor: two storeys, windows broken in ----------------------------------------
 push at 8 -28 h=-12.6
 call rt_storey f1=none r2=RT_WallWindowBroken l2=RT_WallWindowBroken b1=RT_WallWindow1 b2=RT_WallWindowBroken
-place "Table Office" - at -3 1.5 sit
+place "Table Office" - at -3 1.5 sit tilt=-90
 place "Chair Office" - at -3 0.4 sit yaw=10
-place "Table Office" - at -3 -2 sit
+place "Table Office" - at -3 -2 sit tilt=-90
 place Loot_Crate cabinet at -5 3.4 sit yaw=90
 place Zone_Trigger offices at -3 0 y=1.5
 place Creature_PufferFish puffers at -3 -6 y=2
@@ -131,7 +131,7 @@ pop
 push at 8 -28 h=-9.6
 call rt_storey r1=RT_WallWindowBroken r3=RT_WallWindowBroken l1=RT_WallWindowBroken l3=RT_WallWindow2 f2=RT_WallWindowBroken
 place RT_Floor - at 0 4.5 y=3
-place "Table Office" - at -2 1 sit yaw=30
+place "Table Office" - at -2 1 sit yaw=30 tilt=-90
 place "Chair Office" - at -4 -2 sit tilt=80
 pop
 

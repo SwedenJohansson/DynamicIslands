@@ -91,7 +91,7 @@ place Block_Pillar_Tier3 - at 0 4.5 y=0.2
 place Block_Pillar_Tier3 - at 4.5 4.5 y=0.2
 roof 3 3 at 0 0 y=0.2
 place Locker pumplocker at 1 3.6 y=0.25 yaw=180
-place "Table Office" pumptable at 3.4 2.6 y=0.54 yaw=90
+place "Table Office" pumptable at 3.4 2.6 y=0.54 yaw=90 tilt=-90
 place Note_Paper maintcard at 3.4 2.6 y=2 sit drop yaw=80
 pop
 
@@ -99,7 +99,7 @@ pop
 call crankcache x=-11 z=-30.2 yaw=90 alias=sluicecrank sig=sluice chest=crankcrate cx=-14 cz=-34 cyaw=0 items=Bolt*2;Rope*2 title="Sluice tool crate"
 
 # --- The weir keeper's table at the east end of the walk, his log on it --------------------------------------------
-place "Table Office" keepertable at 14 -30 ground yaw=0
+place "Table Office" keepertable at 14 -30 ground yaw=0 tilt=-90
 place Note_Paper keeperslog at 14 -30 h=8 sit drop yaw=20
 place Placeable_Lantern_Metal - at 13.4 -30 h=8 sit drop
 place "Chair Office" - at 14 -28.8 ground yaw=180

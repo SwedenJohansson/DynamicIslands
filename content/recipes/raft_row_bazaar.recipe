@@ -80,9 +80,9 @@ pop
 push at 15 47 h=1
 call hw_roof d=12 a=concrete lm=none
 place Placeable_Flag_02 fleetflag at -1 -3.5 y=0.05 sit
-place "Table Office" - at -3 0 y=0.05 sit
+place "Table Office" - at -3 0 y=0.05 sit tilt=-90
 place Loot_Chest fleetstall at -3 2.4 y=0.05 sit
-place Note_Paper teoschalk at -3 0 y=0.85 drop
+place Note_Paper teoschalk at -3 0 y=1.45 sit drop
 place Zone_Trigger fleetzone at -3 0 y=0.5
 pop
 push at 15 57 h=1
