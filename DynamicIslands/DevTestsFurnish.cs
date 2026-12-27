@@ -387,6 +387,26 @@ namespace DynamicIslands
 				FurnTops(it, best, rnd, hit, size, boxOf, bad, put);
 				return true;
 			};
+			// (a hut without whole walls: small things by its edge, a little askew)
+			Func<FurnItem, string, bool> loose = (it, n) =>
+			{
+				FurnSize s = size(n); if (s == null) return false;
+				Vector3 mid0 = cells.Aggregate(Vector3.zero, (a, b) => a + b.Value) / cells.Count;
+				FurnBox best = null; float bestFar = -1f;
+				for (int tries = 0; tries < 140; tries++)
+				{
+					Vector3 p = cells[rnd.Next(cells.Count)].Value;
+					float far = (p - mid0).magnitude + (float)rnd.NextDouble() * 0.8f;
+					if (far <= bestFar) continue;
+					FurnBox b = boxOf(n, p, Mathf.Atan2(mid0.x - p.x, mid0.z - p.z) * Mathf.Rad2Deg - front(n) + rnd.Next(-14, 15), it.Scale);
+					if (bad(b, false, false) != null) continue;
+					best = b; bestFar = far;
+				}
+				if (best == null) return false;
+				put(n, best, it.Scale, false);
+				FurnTops(it, best, rnd, hit, size, boxOf, bad, put);
+				return true;
+			};
 			int misses = 0;
 			// (a hall gets a smaller share of its floor, and the theme more than once)
 			if (fill <= 0f) fill = Mathf.Min(0.26f, 7f / area + 0.07f);
@@ -400,7 +420,7 @@ namespace DynamicIslands
 					bool ok = false;
 					foreach (string n in it.Names.Select(FurnName).OrderBy(q => rnd.Next()).ToList())
 					{
-						ok = it.Kind == "centre" || it.Kind == "rug" ? inMiddle(it, n) : againstWall(it, n);
+						ok = it.Kind == "loose" ? loose(it, n) : it.Kind == "centre" || it.Kind == "rug" ? inMiddle(it, n) : againstWall(it, n);
 						if (ok) break;
 						yield return null;
 					}

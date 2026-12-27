@@ -223,6 +223,15 @@ wall Box Small/VG_Safe
 corner Placeable_WorldGlobe/TP_Moontown_Barrel01
 picture Painting_Captain/Painting_05 ^1.15
 picture VG Clock ^1.6
+theme stilt
+wall Placeable_Cupboard_Small/Placeable_Cupboard_Medium | Placeable_Lantern_Metal
+rug Placeable_Rug_Round_Small/Placeable_Rug_Rectangle
+loose TP_Moontown_Barrel01/TP_Moontown_Barrel02
+loose UT_MarketBasket01/UT_MarketBasket02
+loose Box Small/TP_Moontown_SealedCrate01 | Placeable_Lantern_Metal
+loose Placeable_Chair_Stool_Small/Placeable_Chair_Stool
+loose Placeable_FirewoodRack/TangaroaBucket
+loose UT_MarketCrateSmall01/UT_MarketCrateSmall03
 theme camp
 wall Placeable_Bed_Basic
 wall Placeable_Bed_Basic/Bed_Simple
