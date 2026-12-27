@@ -3336,6 +3336,7 @@ prop belld beh.use=Ring for the nursery
 prop belld if.use=!signal|butler
 prop belld on.use=playsound||event:/exploring/obstacles/bicyclebell|1|once|near\nmessage||A very small bell. Something laughs upstairs, where there is only the attic.\norder|Bells|2
 prop belld else.use=playsound||event:/exploring/obstacles/bicyclebell|1|once|near
+prop bella if.solved=!signal|butler
 prop bella on.solved=signal||butler\ncount|endings|+1\njournal|The Butler, Book Two|Four bells in half an hour, on four different floors, with a tray. He could not have done it. For once he did not, and now somebody has said so.\nmessage||The fourth bell dies away. Somewhere in the dark a whole jury clears its throat. "Thank you," says the Butler. "I shall take the evening OFF." One ending.
 prop bella on.wrong=message||"No, no," says the Butler. "That is how it was SAID to have been." All four bells swing once, and hang still. (Begin again.)
 prop bellb on.wrong=message||"No, no," says the Butler. "That is how it was SAID to have been." All four bells swing once, and hang still. (Begin again.)
@@ -3742,18 +3743,6 @@ prop lw_gwlow light.bare=1
 place Story_Light lw_gwtop_b at 3.2 4.5 y=13.8 yaw=0
 place Story_Light lw_gwtop_b at 8.4 20.8 y=13.8 yaw=0
 prop lw_gwtop_b light.bare=1
-prop lw_gwbath obj.name=Gas lamp
-prop lw_gwbath light.group=gwbath
-prop lw_gwbath light.on=1
-prop lw_gwmid obj.name=Gas lamp
-prop lw_gwmid light.group=gwmid
-prop lw_gwmid light.on=1
-prop lw_gwstr obj.name=Gas lamp
-prop lw_gwstr light.group=gwstr
-prop lw_gwstr light.on=1
-prop lw_gwhall obj.name=Gas lamp
-prop lw_gwhall light.group=gwhall
-prop lw_gwhall light.on=0
 prop lw_gwmusic obj.name=Gas lamp
 prop lw_gwmusic light.group=gwmusic
 prop lw_gwmusic light.on=1
@@ -3766,6 +3755,18 @@ prop lw_gwtop light.group=gwtop
 prop lw_gwtop_b light.group=gwtop
 prop lw_gwtop light.on=1
 prop lw_gwtop_b light.on=1
+prop lw_gwstr obj.name=Gas lamp
+prop lw_gwstr light.group=gwstr
+prop lw_gwstr light.on=1
+prop lw_gwbath obj.name=Gas lamp
+prop lw_gwbath light.group=gwbath
+prop lw_gwbath light.on=1
+prop lw_gwhall obj.name=Gas lamp
+prop lw_gwhall light.group=gwhall
+prop lw_gwhall light.on=0
+prop lw_gwmid obj.name=Gas lamp
+prop lw_gwmid light.group=gwmid
+prop lw_gwmid light.on=1
 place Zone_Atmosphere gwdark at 6 5 y=8 yaw=0
 place Zone_Atmosphere gwdark at 6 14 y=8 yaw=0
 place Zone_Atmosphere gwdark at 6 23 y=8 yaw=0
