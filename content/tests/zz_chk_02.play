@@ -1,0 +1,8 @@
+# check pictures (scratch)
+island Wirewalker
+offset 1.9882 1.6382
+hour 10
+weather Calm
+at 0 -45
+wait 3
+picture chk02_poles 0.1 24.5 44.0 4.1 23.3 48.0

@@ -1,0 +1,15 @@
+# zz (never committed): 12-23 tour pictures for the floating/graphics pass (lg_01_opening_move)
+island Opening Move
+offset 0 0
+hour 11
+weather Calm
+at 0 0
+wait 4
+picture zzt01_d60_60 60 +22 60 0 5 0
+picture zzt01_d60_-60 60 +22 -60 0 5 0
+picture zzt01_d-60_-60 -60 +22 -60 0 5 0
+picture zzt01_d-60_60 -60 +22 60 0 5 0
+picture zzt01_out_n 0 +10 32 0 3 95
+picture zzt01_out_e 32 +10 0 95 3 0
+picture zzt01_out_s 0 +10 -32 0 3 -95
+picture zzt01_out_w -32 +10 0 -95 3 0

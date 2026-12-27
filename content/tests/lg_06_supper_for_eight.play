@@ -166,7 +166,7 @@ expect shown corner8
 use wingdoor
 wait 3
 expect step 19
-walk -17.5 5 to -19.4 5 to -22 4.9 to -24 5 to -26 5 to -26 10 to -26 15 h=9.1
+walk -17.5 5 to -19.4 5 to -22 4.9 to -24 5 to -26 5 to -26 10 to -26 15 h=9.1 below=11
 read House Rules of the Old Wing
 # the locked doors say why
 use stairdoor
@@ -186,7 +186,7 @@ use The Stranger pick 2
 expect message her own list
 use The Stranger pick 1
 expect message list of the names
-walk -26 15.2 to -23.8 15.2 to -21.8 16.6 h=9.1
+walk -26 15.2 to -23.8 15.2 to -21.8 16.6 h=9.1 below=11
 open The Toy Box
 wait 1
 expect shown dolltwo
@@ -194,14 +194,14 @@ expect hidden dollone
 use studydoor
 wait 3
 expect message smells of ink
-walk -26 24 to -26 26.3 to -24 26.3 to -22.4 26 h=9.1
+walk -26 24 to -26 26.3 to -24 26.3 to -22.4 26 h=9.1 below=11
 read Names That I Never Used
 read About Book Forty
 use The Stranger pick 2
 expect message AMBROSE LARK
 expect step 19
 # Sir Rupert: the bolt is in the bath
-walk -26 26.9 to -27.8 26.9 to -28.4 27.4 h=9.1
+walk -26 26.9 to -27.8 26.9 to -28.4 27.4 h=9.1 below=11
 use rupbolt
 wait 4
 expect hidden rupbolt
@@ -209,20 +209,20 @@ use rupsash
 wait 1
 expect shown rupshut
 expect hidden rupsash
-walk -26 16 to -27.6 16 to -30.8 17.8 h=9.1
+walk -26 16.4 to -27.6 16.2 to -30.8 17.8 h=9.1 below=11
 # Lady Agatha: the wrong one first
-walk -26 22 to -27.6 22 to -28.4 22 h=9.1
+walk -26 22 to -27.6 22 to -28.4 22 h=9.1 below=11
 use parrot
 expect message TWO LUMPS
 read Tea in the Music Room
 use porvicar
+wait 4
 expect message Not that one
-wait 3
 use pordoctor
 wait 2
 expect message painted smile
 # the Butler: a wrong bell, then the night of Book Two
-walk -26 9.7 to -24 9.7 to -22.6 11.6 h=9.1
+walk -26 9.7 to -24 9.7 to -22.6 11.6 h=9.1 below=11
 read The Bells, the Night of Book Two
 use belld
 wait 1
@@ -239,39 +239,41 @@ expect step 19
 use stairdoor
 wait 3
 expect message AT LAST, sir
-walk -26 10.7 to -27.6 10.7 to -28.6 12.7 to -31 12.8 to -31 10 to -31 7.6 to -29 6.9 h=9.1
+walk -26 10.7 to -27.6 10.7 to -28.6 12.7 to -31 12.8 to -31 10 to -31 7.6 to -29 6.9 h=6.1 below=11
 kill Ghost
 wait 3
 expect step 20
-walk -28.6 10.6 to -27.8 12.1 to -26 12.1 to -26 8.5 to -24.2 8.5 h=6.1
+walk -28.6 10.6 to -27.8 12.1 to -26 12.1 to -26 8.5 to -24.2 8.5 h=6.1 below=8
 read Notes for Book Thirty-Three
 use wsheet
 expect message A great deal of dust
 use thechair
 wait 4
 expect message It was the chair all along
-walk -26 12.1 to -24 12.1 to -21.6 12.4 h=6.1
+walk -26 12.1 to -24 12.1 to -21.6 12.4 h=6.1 below=8
 use gaswheel
 wait 1
 expect message lamps of the ballroom
-walk -26 12.1 to -26 14.7 to -23 14.8 h=6.1
-walk -24.6 8.6 to -23.6 7 to -22.4 6.5 to -21 6.5 to -21 9 to -21 11.6 to -22.4 12.6 to -26 12.6 to -26 13.6 to -26 15.2 h=6.1
+walk -26 12.1 to -26 14.7 to -23 14.8 h=6.1 below=8
+walk -24.6 8.6 to -23.6 7 to -22.4 6.5 to -21 6.5 to -21 9 to -21 11.6 to -22.4 12.6 to -26 12.6 to -26 13.6 to -26 15.2 h=3.1 below=8
 use cryptkey
 wait 1
 use cryptdoor
 wait 3
-walk -26 11.7 to -27.6 11.7 to -28.6 12.2 h=3.1
+walk -26 11.7 to -27.6 11.7 to -28.6 12.2 h=3.1 below=5
 open The Fourth Coffin
 read Book Nineteen
 read Below Stairs
-walk -26 7.7 to -27.6 7.7 to -28.6 7.6 h=3.1
+walk -26 7.7 to -27.6 7.7 to -28.6 7.6 h=3.1 below=5
 # the lady of the ballroom
 expect step 20
 kill Banshee
 wait 6
 expect step 21
+kill Rat
+kill Roach
 expect shown The Lady of Book Forty
-walk -26 20 to -26 24.4 to -26 26.3 to -26 27.6 h=3.1
+walk -26 20 to -26 24.4 to -26 26.3 to -26 27.6 h=3.1 below=5
 use wtype2
 expect message BOOK FORTY, LAST CHAPTER
 use The Lady of Book Forty pick 1
@@ -288,8 +290,8 @@ use gardendoor
 expect message bolted on the inside
 use gardenbolt
 wait 3
-walk -30.1 24.6 to -30.1 26.9 to -30.4 28.3 to -31.4 28.3 to -32.6 28.3 to -35 28.3 h=3.1
-walk -35 28.3 to -32.6 28.3 to -30.4 28.3 h=3
+walk -30.1 24.6 to -30.1 26.9 to -30.4 28.3 to -31.4 28.3 to -32.6 28.3 to -35 28.3 h=3.1 below=5
+walk -35 28.3 to -32.6 28.3 to -30.4 28.3 h=3 below=4.9
 # the ladders: the attic, the musicians' gallery
 climbup -26 28.5 h=9.1
 climbup -20.8 28.9 h=3.1

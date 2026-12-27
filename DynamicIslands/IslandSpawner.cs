@@ -655,7 +655,7 @@ namespace DynamicIslands.Editor
 				go.transform.rotation = Quaternion.Euler(o.EulerRotation);
 				// (the randomizer's set pieces stand at the size of Raft's own - some of Raft's are scaled in their scene, like
 				// Balboa's caves: one made before its piece was loaded was saved at scale 1; the copy has Raft's scale)
-				if (o.Scale != Vector3.one || o.Props == null || !o.Props.ContainsKey("set.piece")) go.transform.localScale = o.Scale;
+				if (o.Scale != Vector3.one || o.Props == null || !o.Props.ContainsKey("set.piece")) go.transform.localScale = editable ? o.Scale : SeaPlants.Fit(o.Name, o.Position.y, o.Scale, island.WaterLevel);
 				EnableColliders(go);
 				if (!editable && o.Name.StartsWith("Block_Foundation", System.StringComparison.Ordinal)) AddDeck(go);
 				CaveBacks.Add(go, o.Name); // (a cave piece's rock, or a Selene room's wall, seen from outside too - X7)

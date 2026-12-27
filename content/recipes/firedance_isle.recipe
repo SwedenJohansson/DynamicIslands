@@ -48,7 +48,7 @@ clear from 21 -8 to 21 -2 r=4
 # ===== The village: four thatched huts round the dancing ground; the fire pit, the drum-fire, wood, a hut's goods ========
 push at -18.5 -18 h=3 yaw=180
 call thatchhut w=3 d=2 al=hut1
-place Bed_Simple - at 3.6 2.2 y=0.1 sit yaw=90
+place Bed_Simple - at 3.41 2.2 y=0.1 sit yaw=90
 pop
 push at -9.75 -20 h=3 yaw=180
 call thatchhut w=3 d=2 al=hut2

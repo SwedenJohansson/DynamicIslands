@@ -65,7 +65,7 @@ place "Table Office" - at -3 -2.5 y=0.01 sit tilt=-90
 place Loot_Chest hallchest at -1.2 -3.4 y=0.01 sit
 place Note_Board charter at -5.9 2.4 y=1.2 yaw=90
 place Note_Board notice at -5.9 -3 y=1.2 yaw=90
-place Note_Board requisition at -5.9 3.6 y=1.2 yaw=90
+place Note_Board requisition at -5.9 3.06 y=1.2 yaw=90
 place Note_Paper bramletter at 1.5 -3.4 y=0.1 drop yaw=20
 place Zone_Trigger hallzone at -3 0 y=0.1
 place Placeable_Lantern_Metal - at -3 -2.5 y=1.41 sit drop

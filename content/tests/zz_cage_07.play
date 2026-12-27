@@ -1,0 +1,23 @@
+# the Wintering Cage (12-21): the Tin Moon Fair's optional hard cave - the sign, the tunnel, the hall wakes Big Laughing Lou, the box
+island The Tin Moon Fair
+hour 12
+weather Calm
+at -46 33
+wait 3
+picture cage_mouth -42 6 30 -47 4 41 light
+read WINTERING CAGE - KEEP OUT
+walk -46 33 to -47 38 to -47.4 44 to -48.4 48.6
+picture cage_tube -46.6 4.8 37 -48.4 4 48 light=14
+walk -48.4 48.6 to -49.4 53
+expect message starts to laugh
+wait 5
+expect animals Hyena 1
+picture cage_hall -48.6 7 49.6 -50.6 3.4 60 light=14
+picture cage_hall2 -53 7 52 -48 3.4 60 light=14
+kill Hyena
+expect message stops laughing
+open The Lean Year Takings
+expect item TitaniumIngot 3
+expect item Hat_Chef 1
+read The Last Feed
+picture cage_after -49 6 52 -50 3.4 60 light=14

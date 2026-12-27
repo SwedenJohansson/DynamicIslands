@@ -1,0 +1,20 @@
+# zz (never committed): 12-23 pictures of the piles, the sunken place, the tower
+island The Tin Moon Fair
+offset 0 0
+hour 11
+weather Calm
+at -33.5 10.7
+wait 4
+picture zz07_pile_a -31.3 9.55 12.3 -33.5 8.15 10.7
+picture zz07_pile_b -35.7 9.55 9.1 -33.5 8.15 10.7
+picture zz07_tower_far 9.0 14 -29.0 -36.0 14 6.0
+picture zz07_tower_lobby -32.0 4.9 8.0 -34.0 4.0 14.0
+# the lobby walk (12-23: lg_10's twin put the player on its roof)
+at -29 6 h=3.2
+wait 2
+walk -29 6 to -34 6 h=3.2 below=5
+expect height 3.2
+walk -34 6 to -36 6 h=3.2 below=6
+expect height 3.2
+walk -36 6 to -39.8 7.6 to -39.8 10.2 h=3.2 below=6
+expect height 3.2

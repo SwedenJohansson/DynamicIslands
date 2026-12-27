@@ -1,0 +1,42 @@
+island The Quiet Table
+offset 1.1363 -2.5539
+hour 10
+weather Calm
+at 0 -88
+wait 3
+picture route13_o01 0.0 +1.7 -88.0 0.0 +1.5 -80.0
+picture route13_o02 0.0 +1.7 -72.0 0.0 +1.5 -64.0
+picture route13_o03 0.0 +1.7 -60.0 0.0 +1.5 -52.0
+picture route13_o04 0.0 +1.7 -44.0 0.0 +1.5 -36.0
+picture route13_o05 0.0 +1.7 -14.0 0.0 +1.5 -6.0
+picture route13_o06 0.0 +1.7 -5.0 0.0 +1.5 -13.0
+picture route13_o07 0.0 +1.7 -12.0 -8.0 +1.5 -12.1
+picture route13_o08 -26.7 +1.7 -41.2 -33.1 +1.5 -36.4
+picture route13_o09 -37.6 +1.7 -33.0 -41.6 +1.5 -26.1
+picture route13_o10 -46.0 +1.7 -16.9 -47.6 +1.5 -9.0
+picture route13_o11 44.4 +1.7 -18.3 41.0 +1.5 -25.6
+picture route13_o12 37.6 +1.7 -33.0 30.6 +1.5 -36.8
+picture route13_o13 32.0 +1.7 -50.0 32.0 +1.5 -58.0
+picture route13_o14 54.0 +1.7 -74.0 61.5 +1.5 -71.1
+picture route13_o15 67.0 +1.7 -69.0 71.2 +1.5 -62.2
+picture route13_o16 72.0 +1.7 -61.0 64.8 +1.5 -57.4
+picture route13_i01 0.0 10.3 -3.4 0.0 9.8 -9.4 light=12
+picture route13_i02 0.0 10.3 -3.4 0.0 9.8 2.6 light=12
+picture route13_i03 -23.5 6.3 -40.7 -20.5 5.8 -35.5 light=12
+picture route13_i04 -23.5 6.3 -40.7 -26.5 5.8 -45.9 light=12
+picture route13_i05 -44.6 6.8 -20.8 -41.6 6.3 -26.0 light=12
+picture route13_i06 -49.5 6.8 -20.5 -44.0 6.3 -18.2 light=12
+picture route13_i07 -49.5 6.8 -20.5 -55.1 6.3 -22.8 light=12
+picture route13_i08 -51.8 5.2 12.1 -46.0 4.7 10.6 light=12
+picture route13_i09 -51.8 5.2 12.1 -57.6 4.7 13.6 light=12
+picture route13_i10 -30.4 4.8 39.7 -35.2 4.3 36.1 light=12
+picture route13_i11 -0.0 7.4 54.2 0.0 6.9 48.2 light=12
+picture route13_i12 -0.0 7.4 54.2 -0.0 6.9 60.2 light=12
+picture route13_i13 55.3 7.3 14.8 56.2 6.8 8.8 light=12
+picture route13_i14 55.3 7.3 14.8 54.3 6.8 20.7 light=12
+picture route13_i15 23.5 6.8 -40.7 28.8 6.3 -37.8 light=12
+picture route13_i16 50.5 6.8 -50.5 45.6 6.3 -54.0 light=12
+picture route13_i17 50.5 6.8 -50.5 55.4 6.3 -47.0 light=12
+picture route13_i18 31.0 6.8 -31.0 35.2 6.3 -35.2 light=12
+picture route13_i19 31.0 6.8 -31.0 26.8 6.3 -26.8 light=12
+picture route13_i20 56.0 24.8 -54.5 61.8 24.3 -56.0 light=12

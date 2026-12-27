@@ -1,0 +1,8 @@
+island The Green Room
+offset 1.6756 0.0198
+hour 12
+weather Calm
+at 28 -12
+wait 3
+picture zz_hv051 33 6.5 -16 28.3 4.5 -19
+picture zz_hv052 24 6 -23 28.3 4.5 -19

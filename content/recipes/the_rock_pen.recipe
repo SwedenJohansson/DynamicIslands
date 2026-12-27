@@ -110,7 +110,7 @@ place "VG_DecorationPrefabBase_OfficeChair Variant" - at -3 3.5 y=0 sit
 place TP_CabinetCharts01 - at -5.4 3.7 y=0 sit yaw=90
 place TP_CabinetCharts01 - at -5.4 2.3 y=0 sit yaw=90
 place "VG_DecorationPrefabBase_Bookshelf Filled 1 Variant" - at -0.08 3 y=0 sit
-place VG_Safe wardensafe at -1 4 y=0 sit yaw=180
+place VG_Safe wardensafe at -1 3.73 y=0 sit yaw=180
 pop
 # (the yard between them: benches, a sign, the guard tower in its south-east corner - four thick legs, a deck on top
 # with rails, a ladder up one leg, the searchlight sweeping, the guards' box)

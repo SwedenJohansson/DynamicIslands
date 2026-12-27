@@ -1,0 +1,10 @@
+# zz (never committed): 12-24 retake of zz03c_pile1 (the camera at top+1.5 stood inside a beam): three low cameras round it
+island The Meridian Forward
+offset 6.3741 2.6392
+hour 11
+weather Calm
+at -9.1 -19.8
+wait 4
+picture zz03d_pile1_w -10.4 2.7 -19.8 -9.1 1.6 -19.8 light
+picture zz03d_pile1_s -9.1 2.7 -21.1 -9.1 1.6 -19.8 light
+picture zz03d_pile1_n -9.1 2.7 -18.5 -9.1 1.6 -19.8 light

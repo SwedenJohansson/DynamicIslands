@@ -1,0 +1,47 @@
+# The Harbour Light (quest 4), wrong order first, a reload in the middle
+island Yesterday's Winter
+offset -0.0187 0.0226
+stand
+expect step 0 quest=4
+expect hidden lgengine2
+expect hidden emitter
+use lgengine
+expect message drive gear is gone
+use netsdoor
+expect message card reader
+use lgsock1
+expect message socket for one
+use beaconswitch
+expect message will not move
+open A Parcel for the Harbourmaster
+expect story lgharbourcard 1
+expect step 1 quest=4
+use netsdoor
+expect hidden netsdoor
+expect step 2 quest=4
+open The Engine Spares
+expect story lgengpart 1
+expect story lglens 1
+expect step 3 quest=4
+use lgsock1
+expect story lglens 0
+reload
+use lgengine
+expect shown lgengine2
+expect shown emitter
+expect story lgengpart 0
+expect step 4 quest=4
+use lgengine2
+expect message thumps away
+beam emitter
+use mirror1
+use mirror2
+wait 2
+beam emitter
+expect story lglens 1
+expect step 5 quest=4
+use lgsock2
+expect story lglens 0
+use beaconswitch
+expect shown beaconglow
+expect done quest=4

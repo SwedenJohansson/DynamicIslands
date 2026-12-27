@@ -191,7 +191,7 @@ place Block_Wall_Window_Tier3 - at 7.5 3.75 y=0.1 yaw=90
 place Block_Wall_Tier3 - at 7.5 5.25 y=0.1 yaw=90
 call corners w=5 d=4
 roof 5 4 at 0 0 y=0.1 wood
-place VG_LoungeStage - at 3.75 4.6 y=0.1 sit
+place VG_LoungeStage - at 3.75 4.3 y=0.1 sit
 place Placeable_Piano - at 5.95 3.45 y=0.61 sit yaw=200
 place Note_Papers page5 at 3.2 4.8 y=0.61 drop yaw=-10 rot=0,0,0
 # (12-27: the lounge chairs stand on their feet - PlacementOptions.StandsAs)

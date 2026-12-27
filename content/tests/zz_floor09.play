@@ -1,0 +1,17 @@
+# zz (never committed): 12-23 FIXQUEUE 180/236 through-floor check: the three CookingPots of The Deep Count (12-24 cameras moved: b sat on the crate rcione, c inside the cellar wall)
+island The Deep Count
+offset -0.0121 -0.4796
+hour 11
+weather Calm
+at 13 -73
+wait 4
+picture zz09_pot_a 16.4 +1.6 -76.6 14.6 +0.4 -74.6 light
+picture zz09_pot_a2 12.2 +1.6 -76.4 14.6 +0.4 -74.6 light
+at -10 56.5
+wait 2
+picture zz09_pot_b -9.0 +2.4 56.4 -10.8 +0.5 58.2 light
+picture zz09_pot_b2 -12.8 +2.4 59.8 -10.8 +0.5 58.2 light
+at -7 22
+wait 2
+picture zz09_pot_c -4.6 -5.2 21.6 -6.2 -6.6 23.6 light
+picture zz09_pot_c2 -6.2 -4.8 21.0 -6.2 -6.6 23.6 light

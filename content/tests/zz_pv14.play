@@ -1,0 +1,9 @@
+# zz scratch (12-22): look at the props CIGroundIslands calls floating
+island Somewhere to Stay
+offset 0.1494 -3.4516
+hour 12
+weather Calm
+at 15 -8
+wait 3
+picture zz_pv141 13.850000000000001 12.6 -15.65 18.85 9.6 -10.65
+picture zz_pv142 13.850000000000001 12.6 -9.45 18.85 9.6 -4.45

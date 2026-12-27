@@ -1,0 +1,9 @@
+# zz (never committed): 12-23 pictures of the piles, the sunken place, the tower
+island The Meridian Forward
+offset 0 0
+hour 11
+weather Calm
+at -13.0 6.7
+wait 4
+picture zz03_pile_a -10.8 3.40 8.3 -13.0 2.00 6.7
+picture zz03_pile_b -15.2 3.40 5.1 -13.0 2.00 6.7

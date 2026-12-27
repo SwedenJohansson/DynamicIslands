@@ -1,0 +1,20 @@
+island The Green Room
+offset 1.6756 0.0198
+hour 10
+weather Calm
+at 0 -54
+wait 3
+picture route05_o01 0.0 +1.7 -54.0 0.0 +1.5 -46.0
+picture route05_o02 0.0 +1.7 -42.0 0.0 +1.5 -34.0
+picture route05_o03 0.0 +1.7 -30.0 0.0 +1.5 -22.0
+picture route05_o04 0.0 +1.7 -18.0 0.0 +1.5 -10.0
+picture route05_o05 0.0 +1.7 -8.0 0.0 +1.5 0.0
+picture route05_o06 -9.5 +1.7 0.0 -9.5 +1.5 8.0
+picture route05_o07 9.5 +1.7 0.0 9.5 +1.5 8.0
+picture route05_o08 48.0 +1.7 -18.0 48.0 +1.5 -10.0
+picture route05_i01 -9.5 6.0 4.0 -9.5 5.5 -2.0 light=12
+picture route05_i02 -9.5 6.0 4.0 -9.5 5.5 10.0 light=12
+picture route05_i03 9.5 6.0 4.0 9.5 5.5 -2.0 light=12
+picture route05_i04 9.5 6.0 4.0 9.5 5.5 10.0 light=12
+picture route05_i05 -37.0 1.8 2.0 -31.0 1.3 2.0 light=12
+picture route05_i06 -37.0 1.8 2.0 -43.0 1.3 2.0 light=12

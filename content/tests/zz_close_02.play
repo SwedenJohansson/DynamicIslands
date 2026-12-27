@@ -1,0 +1,9 @@
+# close pictures (scratch)
+island Wirewalker
+offset 1.9882 1.6382
+hour 10
+weather Calm
+at 0 -45
+wait 3
+picture close02_nest 2.0 25.6 44.0 6.0 24.0 48.0
+picture close02_ring -16.0 11.0 -18.0 0.0 4.0 0.0

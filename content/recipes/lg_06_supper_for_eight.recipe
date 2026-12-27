@@ -219,6 +219,9 @@ brush flatten from -28 7.6 to -28 28.6 r=4 s=20 frames=700 h=2.8
 brush flatten from -30.6 7.6 to -30.6 28.6 r=4 s=20 frames=700 h=2.8
 brush flatten from -22 1.6 to -20 1.6 r=2.4 s=20 frames=200 h=8.3
 brush flatten at -14.6 34.8 r=5.6 s=20 frames=400 h=9
+brush flatten from -18.56 5.8 to -18.56 29.3 r=1.3 s=20 frames=700 h=2.7
+brush flatten from -30.2 3.85 to -18.56 3.85 r=1.3 s=20 frames=400 h=2.7
+brush flatten at -20.5 31.2 r=1.2 s=20 frames=300 h=2.7
 # --- the autumn wood -------------------------------------------------------------------------------------------------------
 brush grass at 0 0 r=74 s=10 frames=60
 brush grass at 0 22 r=30 s=10 frames=40
@@ -3333,8 +3336,12 @@ prop belld beh.use=Ring for the nursery
 prop belld if.use=!signal|butler
 prop belld on.use=playsound||event:/exploring/obstacles/bicyclebell|1|once|near\nmessage||A very small bell. Something laughs upstairs, where there is only the attic.\norder|Bells|2
 prop belld else.use=playsound||event:/exploring/obstacles/bicyclebell|1|once|near
+prop bella if.solved=!signal|butler
 prop bella on.solved=signal||butler\ncount|endings|+1\njournal|The Butler, Book Two|Four bells in half an hour, on four different floors, with a tray. He could not have done it. For once he did not, and now somebody has said so.\nmessage||The fourth bell dies away. Somewhere in the dark a whole jury clears its throat. "Thank you," says the Butler. "I shall take the evening OFF." One ending.
 prop bella on.wrong=message||"No, no," says the Butler. "That is how it was SAID to have been." All four bells swing once, and hang still. (Begin again.)
+prop bellb on.wrong=message||"No, no," says the Butler. "That is how it was SAID to have been." All four bells swing once, and hang still. (Begin again.)
+prop bellc on.wrong=message||"No, no," says the Butler. "That is how it was SAID to have been." All four bells swing once, and hang still. (Begin again.)
+prop belld on.wrong=message||"No, no," says the Butler. "That is how it was SAID to have been." All four bells swing once, and hang still. (Begin again.)
 call lg_box x=7.35 y=10.125 z=6 w=0.3 h=0.05 d=1.2 al=woak
 call lg_box x=7.11 y=10.075 z=5.55 w=0.18 h=0.15 d=0.1 al=woak
 call lg_box x=7.11 y=10.075 z=6.45 w=0.18 h=0.15 d=0.1 al=woak
@@ -3736,37 +3743,45 @@ prop lw_gwlow light.bare=1
 place Story_Light lw_gwtop_b at 3.2 4.5 y=13.8 yaw=0
 place Story_Light lw_gwtop_b at 8.4 20.8 y=13.8 yaw=0
 prop lw_gwtop_b light.bare=1
-prop lw_gwhall obj.name=Gas lamp
-prop lw_gwhall light.group=gwhall
-prop lw_gwhall light.on=0
 prop lw_gwbath obj.name=Gas lamp
 prop lw_gwbath light.group=gwbath
 prop lw_gwbath light.on=1
-prop lw_gwstr obj.name=Gas lamp
-prop lw_gwstr light.group=gwstr
-prop lw_gwstr light.on=1
-prop lw_gwmusic obj.name=Gas lamp
-prop lw_gwmusic light.group=gwmusic
-prop lw_gwmusic light.on=1
+prop lw_gwbath light.power=0.42
+prop lw_gwhall obj.name=Gas lamp
+prop lw_gwhall light.group=gwhall
+prop lw_gwhall light.on=0
+prop lw_gwhall light.power=1
 prop lw_gwlow obj.name=Gas lamp
 prop lw_gwlow light.group=gwlow
 prop lw_gwlow light.on=1
+prop lw_gwlow light.power=0.42
+prop lw_gwmid obj.name=Gas lamp
+prop lw_gwmid light.group=gwmid
+prop lw_gwmid light.on=1
+prop lw_gwmid light.power=0.42
+prop lw_gwmusic obj.name=Gas lamp
+prop lw_gwmusic light.group=gwmusic
+prop lw_gwmusic light.on=1
+prop lw_gwmusic light.power=0.42
+prop lw_gwstr obj.name=Gas lamp
+prop lw_gwstr light.group=gwstr
+prop lw_gwstr light.on=1
+prop lw_gwstr light.power=0.42
 prop lw_gwtop obj.name=Gas lamp
 prop lw_gwtop_b obj.name=Gas lamp
 prop lw_gwtop light.group=gwtop
 prop lw_gwtop_b light.group=gwtop
 prop lw_gwtop light.on=1
 prop lw_gwtop_b light.on=1
-prop lw_gwmid obj.name=Gas lamp
-prop lw_gwmid light.group=gwmid
-prop lw_gwmid light.on=1
+prop lw_gwtop light.power=0.42
+prop lw_gwtop_b light.power=0.42
 place Zone_Atmosphere gwdark at 6 5 y=8 yaw=0
 place Zone_Atmosphere gwdark at 6 14 y=8 yaw=0
 place Zone_Atmosphere gwdark at 6 23 y=8 yaw=0
 prop gwdark obj.name=gwdark
 prop gwdark zone.radius=9.2
-prop gwdark atmo.light=#39425c
-prop gwdark atmo.lightAmount=0.6
+prop gwdark atmo.light=#1f2638
+prop gwdark atmo.lightAmount=0.88
 prop gwdark atmo.fog=#0b0e16
 prop gwdark atmo.fogAmount=0.35
 place Zone_Scare scareone at 6 17.4 y=9.1 yaw=0
@@ -4054,7 +4069,7 @@ place Placeable_Storage_Medium - at 95.44 39.74 h=-19.414 sit yaw=112
 place Placeable_Wardrobe - at -24.05 2.89 h=9.100 sit
 place Mirror_02 - at -23.78 6.59 h=9.400 sit yaw=180
 place Rug_02 - at -22.60 4.60 h=9.100 sit yaw=90
-place Painting_Captain - at -21.80 2.24 h=10.000 sit yaw=180
+place Painting_Captain - at -21.38 2.24 h=10.000 sit yaw=180
 place LargePlant2 - at -20.72 2.74 h=9.100 sit
 # wing: the morning room
 place Placeable_Table_Square_Small - at -31.00 4.40 h=9.100 sit
@@ -4124,12 +4139,12 @@ place Placeable_Bookpile - at -23.81 28.40 h=9.100 sit yaw=40
 place Placeable_Bookpile - at -24.40 27.91 h=9.100 sit yaw=110
 place Armchair_01 - at -24.00 29.32 h=9.100 sit
 place Rug_03 - at -22.70 26.80 h=9.100 sit
-place "VG_DecorationPrefabBase_BoardWithPapers Variant" - at -21.00 23.61 h=10.100 sit
+place "VG_DecorationPrefabBase_BoardWithPapers Variant" - at -21.55 23.61 h=10.200 sit scale=0.8
 # wing: the long corridor
-place Carpet_01 - at -26.00 4.60 h=9.100 sit yaw=90
-place Carpet_01 - at -26.00 10.20 h=9.100 sit yaw=90
-place Carpet_01 - at -26.00 16.20 h=9.100 sit yaw=90
-place Carpet_01 - at -26.00 22.20 h=9.100 sit yaw=90
+place Carpet_02 - at -26.00 5.15 h=9.100 sit yaw=90
+place Carpet_02 - at -26.00 11.10 h=9.100 sit yaw=90
+place Carpet_02 - at -26.00 17.05 h=9.100 sit yaw=90
+place Carpet_02 - at -26.00 23.00 h=9.100 sit yaw=90
 place Placeable_Cupboard_Small - at -25.41 7.40 h=9.100 sit yaw=270
 place Placeable_Candlestick - at -25.45 7.40 h=10.015 sit yaw=90
 place Painting_01 - at -26.75 8.80 h=10.200 sit yaw=90
@@ -4278,7 +4293,7 @@ prop sixthdummy creature.respawn=0
 prop sixthdummy obj.name=the Sixth Dummy
 prop sixthdummy on.defeat=message||Number six. There is a label sewn into the collar: PROPERTY OF NOBODY.
 place Creature_Roach wingroach at -23.6 12.4 h=3.1
-prop wingroach creature.count=3
+prop wingroach creature.count=2
 prop wingroach creature.respawn=0
 place Creature_Rat wingrats at -29.2 8.6 h=3.1
 prop wingrats creature.count=3

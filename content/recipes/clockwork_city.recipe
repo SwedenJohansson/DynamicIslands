@@ -512,8 +512,8 @@ place Placeable_Chair_Stool - at 42.80 13.60 h=12.050 sit yaw=90
 place TP_Moontown_Barrel01 - at 39.90 13.00 h=12.050 sit yaw=90
 # the vault of the second gear
 place TP_Shelf01 - at 42.10 31.84 h=12.050 sit yaw=180
-place VG_Safe - at 41.10 26.53 h=12.050 sit
-place VG_Safe - at 42.20 26.53 h=12.050 sit
+place VG_Safe - at 41.10 26.77 h=12.050 sit
+place VG_Safe - at 42.20 26.77 h=12.050 sit
 place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 39.30 26.12 h=12.050 sit yaw=180
 place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 38.75 26.12 h=12.050 sit yaw=180
 place TP_Moontown_SealedCrate01 - at 38.89 31.20 h=12.050 sit yaw=90
@@ -534,8 +534,8 @@ place Placeable_Bookpile - at 22.39 -14.20 h=28.050 sit yaw=20
 place LargePlant2 - at 17.78 -8.26 h=28.050 sit
 # the founder's vault
 place Placeable_Rug_Rectangle - at 80.00 45.10 h=24.070 sit
-place VG_Safe - at 77.52 46.50 h=24.050 sit yaw=90
-place VG_Safe - at 77.52 45.30 h=24.050 sit yaw=90
+place VG_Safe - at 77.76 46.50 h=24.050 sit yaw=90
+place VG_Safe - at 77.76 45.30 h=24.050 sit yaw=90
 place Placeable_Clock_Basic - at 82.72 46.90 h=24.050 sit yaw=270
 place Placeable_Clock_Basic - at 82.72 45.10 h=24.050 sit yaw=270
 place Placeable_Cupboard_Large - at 82.63 42.10 h=24.050 sit yaw=270

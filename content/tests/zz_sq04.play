@@ -1,0 +1,13 @@
+# Hush side quest 4, For the One Who Counts: one giant clam at a time, a reload between
+island Hush
+offset -2.0467 0.4453
+expect step 0 quest=4
+give Placeable_GiantClam 1
+hand For the One Who Counts
+expect message You hand over
+expect step 0 quest=4
+reload quest=4
+expect step 0 quest=4
+give Placeable_GiantClam 1
+hand For the One Who Counts
+expect done quest=4

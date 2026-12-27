@@ -159,7 +159,7 @@ roof 2 2 at 0 0 y=0.1 wood
 place Tangaroa_OutdoorFurniture_Table - at 2.2 2.3 y=0.1 sit
 place Balboa_DecorationPrefabBase_CRTScreen - at 2.4 2.4 y=0.85 sit yaw=180
 place Note_Book securitylog at 1.9 2.1 y=0.85 drop yaw=-15 rot=0,0,0
-place Balboa_DecorationPrefabBase_SmallLocker gatelocker at 0.4 2.4 y=0.1 sit yaw=90
+place Balboa_DecorationPrefabBase_SmallLocker gatelocker at 0.53 2.4 y=0.1 sit yaw=90
 place Zone_Trigger driveway at 1.5 -3 y=1
 place "Pickup_Landmark_Scrap 4_Land" - at 1.5 1.0 y=0.4 drop yaw=96
 pop

@@ -1,0 +1,15 @@
+# zz (never committed): 12-23 FIXQUEUE 180/236 through-floor check: cellar Reef_Barrels, the two CookingPots
+island Supper for Eight
+offset -0.1416 -1.6398
+hour 11
+weather Calm
+at -10 9
+wait 4
+picture zz06_cellar_w -9.5 -3.0 7.0 -12.7 -4.25 11.7 light
+picture zz06_cellar_e -10.0 -3.0 8.5 -7.6 -4.25 10.0 light
+at 11 1
+wait 2
+picture zz06_pot_a 11.2 1.1 1.2 12.72 0.15 2.5 light
+at 0 -2
+wait 2
+picture zz06_pot_b -0.8 4.9 -2.4 0.6 3.85 -1.2 light

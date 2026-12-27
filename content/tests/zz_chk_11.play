@@ -1,0 +1,8 @@
+# check pictures (scratch)
+island Wren's Move
+offset 0.0067 -0.1964
+hour 10
+weather Calm
+at 0 -45
+wait 3
+picture chk11_sign -5.7 42.5 8.6 -1.7 41.3 12.6

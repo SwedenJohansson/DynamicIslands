@@ -1,0 +1,9 @@
+# zz (never committed): 12-24 piles moved by houseloot clear() (0.4 m off walls, 0.6 m off chalk): top + side view
+island Somewhere to Stay
+offset 0.1494 -3.4516
+hour 11
+weather Calm
+at 2.4 17.7
+wait 3
+picture zz14e_pilea_top 2.71 14.30 17.97 2.41 12.55 17.67 light
+picture zz14e_pilea_side 2.38 13.70 16.57 2.41 12.60 17.67 light

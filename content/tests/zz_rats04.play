@@ -1,0 +1,9 @@
+# zz (never committed): 12-23 Hush rat cellar dug level (was at sea level, the Rats' Share chest 3 m up)
+island Hush
+offset -2.0467 0.4453
+hour 11
+weather Calm
+walk -22 67.5 to -16 63.3 to -12.2 60.2 h=3
+wait 2
+picture zz04_rats -15.5 3.9 62.6 -10.4 3.2 58.6 light
+open The Rats' Share

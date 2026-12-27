@@ -119,7 +119,7 @@ place Placeable_Table_Basic - at 2.6 2.0 y=14.52 sit yaw=0
 place Note_Paper inesmessage at 2.6 2.0 y=15.8 drop yaw=15
 # STORY 10-24s: the Director's confession, on the control room floor by the window
 place Note_Paper confession at 2.6 3.4 y=15.0 drop yaw=200
-place Note_Board networkmap at 4.4 1.2 y=15.5 yaw=270
+place Note_Board networkmap at 4.4 1.47 y=15.5 yaw=270
 place RT_PowerBox controlpad at 0.15 1.2 y=15.9 yaw=90
 place RT_Pillar - at 3.6 0.6 y=14.52 sy=0.6
 place TP_Selene_DoorCrankWheel winch at 3.6 0.51 y=15.72

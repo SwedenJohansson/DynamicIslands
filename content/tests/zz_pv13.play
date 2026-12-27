@@ -1,0 +1,8 @@
+# zz scratch (12-22): look at the props CIGroundIslands calls floating
+island The Quiet Table
+offset 1.1363 -2.5539
+hour 12
+weather Calm
+at 40 -20
+wait 3
+picture zz_pv131 40.59 12 -23.93 45.59 9 -18.93

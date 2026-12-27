@@ -1,0 +1,11 @@
+# The ice cave's stalagmites, pillars and icicles (12-21): named so the build keeps them
+island Yesterday's Winter
+offset -0.0187 0.0226
+hour 12
+weather Calm
+at 30 9
+wait 3
+picture lg08_ice_a 31 6.2 7 30 4.6 17 light
+picture lg08_ice_b 28 6.0 13.5 20 4.4 13 light
+picture lg08_ice_c 35 6.4 -12 37 6.5 -20 light
+picture lg08_pool 25.5 5.6 11.5 20.3 4.1 13 light

@@ -1,0 +1,23 @@
+# zz (never committed): 12-24 small boulders on Star Fort's cliffs set into the rock (item 400)
+island Star Fort
+offset 0 0
+hour 11
+weather Calm
+at 82.2 -4.4
+wait 2
+picture zz400_0 98.41 9.68 -0.32 90.15 8.18 -4.88 light
+at -35.4 -53.9
+wait 2
+picture zz400_1 -39.98 17.20 -70.02 -39.77 15.70 -60.59 light
+at -66.5 -8.3
+wait 2
+picture zz400_2 -81.79 16.65 -15.18 -74.46 15.15 -9.24 light
+at 25.4 -57.8
+wait 2
+picture zz400_3 36.38 21.16 -70.47 28.59 19.66 -65.16 light
+at 63.3 11.7
+wait 2
+picture zz400_4 78.12 15.75 19.53 71.16 14.25 13.16 light
+at -48.0 -45.9
+wait 2
+picture zz400_5 -56.06 15.39 -60.58 -53.74 13.89 -51.44 light

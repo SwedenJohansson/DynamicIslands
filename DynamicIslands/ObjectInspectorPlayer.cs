@@ -195,6 +195,13 @@ namespace DynamicIslands.Editor
 			Button offB = UIKit.Button(row, "off", () => { Set(target, Lights.OnProp, null); Refresh(); }, "The light starts switched off", -1, 26f, 12);
 			Button onB = UIKit.Button(row, "on", () => { Set(target, Lights.OnProp, "1"); Refresh(); }, "The light starts switched on (players switch it off)", -1, 26f, 12);
 			UIKit.Primary(on ? onB : offB);
+			float power = Lights.PowerOf(target.Props);
+			RectTransform strong = UIKit.Row(g, 26f, 4f, "LightPower");
+			UIKit.Size(UIKit.Label(strong, "Shines", 13, UIKit.TextMuted).gameObject, 80);
+			Button dimB = UIKit.Button(strong, "dim", () => { Set(target, Lights.PowerProp, "0.4"); Refresh(); }, "A weak light: a candle, a gas lamp in a gloomy house", -1, 26f, 12);
+			Button normB = UIKit.Button(strong, "normal", () => { Set(target, Lights.PowerProp, null); Refresh(); }, "The usual strength", -1, 26f, 12);
+			Button brightB = UIKit.Button(strong, "bright", () => { Set(target, Lights.PowerProp, "2"); Refresh(); }, "A strong light: a stage, a hall", -1, 26f, 12);
+			UIKit.Primary(power < 0.99f ? dimB : power > 1.01f ? brightB : normB);
 			if (Lights.Is(target.GameObjectName))
 			{
 				bool bare = Lights.IsBare(target.GameObjectName, target.Props);

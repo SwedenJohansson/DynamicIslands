@@ -1,0 +1,19 @@
+# The Tin Moon Fair side quest 5, Behind the Vines: the crate stays hidden until the vines are cut, a reload between
+island The Tin Moon Fair
+offset 0 0
+stand
+expect step 0 quest=5
+expect shown stallvines
+expect hidden stallstock
+reload
+expect step 0 quest=5
+expect shown stallvines
+expect hidden stallstock
+give Machete 1
+use stallvines
+expect message machete bites through the vines
+expect hidden stallvines
+expect shown stallstock
+expect step 1 quest=5
+open The Prize Stall's Stock
+expect done quest=5

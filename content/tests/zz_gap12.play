@@ -1,0 +1,11 @@
+# zz (never committed): 12-23 Marit at Dusk by her boat (shown only for the picture)
+island The Whale Road
+offset 1.4193 -10.8446
+hour 18
+weather Calm
+at -25 -88
+wait 4
+hide Marit
+show Marit at Dusk
+wait 1
+picture zz12_marit_dusk -26.1 +1.5 -86.2 -27.6 +0.9 -83.6

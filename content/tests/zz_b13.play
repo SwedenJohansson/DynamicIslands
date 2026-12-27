@@ -1,0 +1,12 @@
+# zz scratch (12-22): Quiet Table south beach, where lg_13's first walk starts - the test player died there twice
+island The Quiet Table
+offset 1.1363 -2.5539
+hour 12
+weather Calm
+at 0 -100
+wait 3
+picture zzb13a 0 6 -104 0 2 -86
+picture zzb13b 8 8 -80 0 2 -90
+walk 0 -88 to 0 -72 to 0 -60
+wait 2
+walk 0 -96 to 0 -88 to 0 -72

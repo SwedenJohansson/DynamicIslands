@@ -1,0 +1,9 @@
+# zz scratch (12-22): ground sweep floaters - Yesterday's snowy pine feet
+island Yesterday's Winter
+offset -0.0187 0.0226
+hour 12
+weather Calm
+at -62 -80
+wait 3
+picture zzf08a -62 5 -86 -62 3.6 -80
+picture zzf08b 22 6 66 22 4.6 72

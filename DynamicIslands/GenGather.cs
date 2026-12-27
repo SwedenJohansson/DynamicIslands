@@ -250,7 +250,7 @@ namespace DynamicIslands.Editor
 					int pick = rnd.Next(total);
 					string name = finds[0].Key;
 					foreach (var w in finds) { if (pick < w.Value) { name = w.Key; break; } pick -= w.Value; }
-					f.Objects.Add(new IslandObject { Name = name, Position = new Vector3(x, h, z), Scale = ScaleOf(name), Unscaled = PlaceableCatalog.Get(name) == null, EulerRotation = new Vector3(0f, (float)(rnd.NextDouble() * 360.0), 0f) });
+					f.Objects.Add(new IslandObject { Name = name, Position = new Vector3(x, h, z), Scale = SeaPlants.Fit(name, h, ScaleOf(name), sea), Unscaled = PlaceableCatalog.Get(name) == null, EulerRotation = new Vector3(0f, (float)(rnd.NextDouble() * 360.0), 0f) });
 					taken.Add(cell(x, z));
 					wet++;
 				}

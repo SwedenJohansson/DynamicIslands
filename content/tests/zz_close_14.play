@@ -1,0 +1,12 @@
+# close pictures (scratch)
+island Somewhere to Stay
+offset 0.1494 -3.4516
+hour 10
+weather Calm
+at 0 -45
+wait 3
+picture close14_porch -6.0 11.4 3.0 0.0 10.0 10.0
+show the boats
+picture close14_mooring -11.0 5.2 -82.0 0.0 1.2 -74.0
+picture close14_purif 21.1 10.4 7.3 24.6 9.0 10.8 light=12
+picture close14_store 0.0 10.8 35.0 0.0 10.0 40.0 light=14

@@ -1,0 +1,42 @@
+island Somewhere to Stay
+offset 0.1494 -3.4516
+hour 10
+weather Calm
+at 0 -75.2
+wait 3
+picture route14_o01 0.0 +1.7 -69.0 0.0 +1.5 -61.0
+picture route14_o02 0.0 +1.7 -54.0 0.0 +1.5 -46.0
+picture route14_o03 0.0 +1.7 -37.0 0.0 +1.5 -29.0
+picture route14_o04 0.0 +1.7 -5.0 0.0 +1.5 3.0
+picture route14_o05 0.0 +1.7 4.0 -7.0 +1.5 0.1
+picture route14_o06 -9.0 +1.7 -2.5 -14.6 +1.5 -8.2
+picture route14_o07 11.3 +1.7 -4.0 9.6 +1.5 3.8
+picture route14_o08 0.0 +1.7 -5.0 7.3 +1.5 -8.2
+picture route14_o09 10.0 +1.7 12.0 17.2 +1.5 15.6
+picture route14_o10 -9.0 +1.7 14.0 -16.8 +1.5 12.1
+picture route14_o11 -21.0 +1.7 11.0 -28.8 +1.5 13.0
+picture route14_o12 19.0 +1.7 -6.0 27.0 +1.5 -6.0
+picture route14_o13 30.0 +1.7 -6.0 37.8 +1.5 -7.6
+picture route14_o14 0.0 +1.7 -34.0 7.4 +1.5 -37.2
+picture route14_o15 15.3 +1.7 33.5 18.8 +1.5 40.7
+picture route14_o16 17.0 +1.7 42.5 16.1 +1.5 50.5
+picture route14_i01 0.2 10.1 10.2 -0.3 9.6 4.2 light=12
+picture route14_i02 0.2 10.1 10.2 0.7 9.6 16.2 light=12
+picture route14_i03 -4.2 9.9 22.4 -4.2 9.4 28.4 light=12
+picture route14_i04 4.0 13.3 12.5 0.6 12.8 17.4 light=12
+picture route14_i05 -3.4 13.3 17.0 0.8 12.8 21.2 light=12
+picture route14_i06 -3.4 13.3 17.0 -7.6 12.8 12.8 light=12
+picture route14_i07 -14.6 7.6 -8.4 -18.6 7.1 -12.8 light=12
+picture route14_i08 0.0 9.9 45.8 0.0 9.4 39.8 light=12
+picture route14_i09 17.0 7.6 -13.2 11.0 7.1 -13.2 light=12
+picture route14_i10 17.0 7.6 -13.2 23.0 7.1 -13.2 light=12
+picture route14_i11 9.5 9.8 4.0 8.1 9.3 9.8 light=12
+picture route14_i12 -2.2 10.1 7.8 -8.0 9.6 9.4 light=12
+picture route14_i13 26.0 9.6 14.0 20.0 9.1 14.0 light=12
+picture route14_i14 -25.7 9.2 12.2 -19.9 8.7 10.7 light=12
+picture route14_i15 -25.7 9.2 12.2 -31.5 8.7 13.7 light=12
+picture route14_i16 -34.0 6.8 -9.0 -39.1 6.3 -12.2 light=12
+picture route14_i17 35.0 7.0 -7.0 29.1 6.5 -5.8 light=12
+picture route14_i18 15.5 4.2 -39.0 9.5 3.7 -39.0 light=12
+picture route14_i19 15.5 4.2 -39.0 21.5 3.7 -39.0 light=12
+picture route14_i20 -7.0 19.3 48.0 -12.6 18.8 45.9 light=12

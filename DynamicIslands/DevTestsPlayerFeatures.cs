@@ -711,6 +711,7 @@ namespace DynamicIslands
 			IDictionary<string, string> bare = Lights.Expand(Lights.ObjectName, P(Lights.GroupProp, "T", BehaviourProps.Use, "Switch the light", Lights.BareProp, "1"));
 			Check(ref ok, Lights.IsBare(Lights.ObjectName, bare) && ObjectProps.Get(bare, "on.use").Length == 0 && ObjectProps.Get(bare, BehaviourProps.Use).Length == 0, "a light that is only light can't be switched by players");
 			Check(ref ok, Lights.StartsOn(P(Lights.OnProp, "1")) && Lights.StartsOn(P(Lights.OnProp, "on")) && !Lights.StartsOn(P(Lights.OnProp, "0")), "starts on: 1/on");
+			Check(ref ok, Lights.PowerOf(P(Lights.PowerProp, "0.4")) == 0.4f && Lights.PowerOf(P(Lights.OnProp, "1")) == 1f && Lights.PowerOf(P(Lights.PowerProp, "99")) == 4f, "how strong it shines: 0.4, 1 without the value, at most 4");
 			Check(ref ok, Lights.SignalOf(" Lamps ") == "lights:lamps", "the group's signal (lights:lamps)");
 			ObjAction a = ObjAction.Parse("light|group:Lamps|off");
 			Check(ref ok, a != null && a.Verb == "light" && a.Target == "group:Lamps" && a.Arg == "off" && a.Shared && ObjAction.HasTarget("light") && ObjAction.HasArg("light"), "light|group:Lamps|off parses; it is shared (host)");

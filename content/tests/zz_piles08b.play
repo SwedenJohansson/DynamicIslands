@@ -1,0 +1,9 @@
+# zz (never committed): 12-23 house piles again with the island's real offset (the first set used 0 0)
+island Yesterday's Winter
+offset -0.0187 0.0226
+hour 11
+weather Calm
+at 13.1 -78.8
+wait 4
+picture zz08b_pile1 11.9 5.62 -79.5 13.1 4.22 -78.8 light
+picture zz08b_pile2 -11.1 5.62 -56.0 -12.0 4.22 -55.2 light

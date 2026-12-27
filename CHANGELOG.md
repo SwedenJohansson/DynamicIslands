@@ -104,6 +104,12 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   Orm's guardian as a real stone giant - and in the sea a giant octopus at three wrecks, lantern eels, storm jellies, a
   swordfish, great sea turtles and the Kraken itself, now with eight arms. The quests, notes and descriptions say so
   too. The islands need this version of the mod.
+- **The Long Game: big moments on four islands** (players): a giant present falls open in the circus ring on Wirewalker, the
+  whole bow of The Meridian Forward swings open, the GO square of The Final Square opens and a stage rises, and a road of lit
+  stones comes up out of the sea at the end of Somewhere to Stay. Something waits behind each of them.
+- **Lamp strength** (island makers): a puzzle light shines dim, normal or bright (`light.power`), for gloomy houses and big halls.
+- **The Long Game: the old wing** (players): Mrs. Marsh's house on Supper for Eight has a haunted wing of eighteen rooms: locked doors, five
+  ghosts from her crime novels who want a better ending, monsters in the dark, and the lady of the ballroom.
 - **The Long Game: monsters on twelve of its islands** (players): moths by the lamps, snapvines in the green room, a giant
   toad in the wine cellar, frosthorns in the snow, storm jellies, swordfish and great sea turtles on the open water. Eleven
   islands have a boss that guards a chest of its own, with a sign that says what it does and how to get away: a warhorse,
@@ -144,6 +150,8 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   The island files are not changed.
 - **Fixed: Small boulders glued to steep cliffs** (players): on some 40 islands, most of them on Star Fort, Shelter Atoll
   and Old Mine Islet, small scattered boulders hung half out in the air from a steep cliff. They are gone now; the island files are not changed.
+- **Fixed: Sea vines that stood out of the water** (players, builders): in shallow water they are now small enough to stay
+  under the surface, in every world and on islands made before, and the generator makes them that size.
 - **Fixed: Ladders in The Long Game that could not be climbed** (players): Raft's ladders are climbed from one side
   only, and some faced the wrong way or had something hanging in front of them. The crow's nest on The Green Room
   (a main quest step), all eight floors and the roof of the glass towers on The Tin Moon Fair and The Final Square,

@@ -1,0 +1,9 @@
+# check pictures (scratch)
+island The Deep Count
+offset -0.0121 -0.4796
+hour 10
+weather Calm
+at 0 -45
+wait 3
+picture chk09_sign 0.9 -5.8 14.7 3.4 -7.0 17.2 light=14
+picture chk09_pot -4.6 -6.6 22.2 -6.1 -7.6 23.6 light=14

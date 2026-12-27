@@ -1,0 +1,11 @@
+# zz scratch (12-22): Supper ladder + two upstairs cubes
+island Supper for Eight
+offset -0.1416 -1.6398
+hour 12
+weather Calm
+at -44.5 36.6
+wait 3
+picture zzt06a -44.5 19 30 -44.5 16 36.6
+picture zzt06b -38 20 36.6 -44.5 16 36.6
+picture zzt06c 0 13 -1 0 11.5 -7.5
+picture zzt06d 8 13 5.7 13.5 11.5 5.7

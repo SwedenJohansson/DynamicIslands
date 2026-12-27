@@ -1,0 +1,12 @@
+# zz (never committed): 12-23 house piles again with the island's real offset (the first set used 0 0)
+island The Tin Moon Fair
+offset 0 0
+hour 11
+weather Calm
+at -33.5 10.7
+wait 4
+picture zz07b_pile1 -34.5 9.15 10.2 -33.5 7.75 10.7 light
+picture zz07b_pile2 -36.9 13.65 10.6 -38.2 12.25 10.7 light
+picture zz07b_coaster_w 32 +10 0 54 9 -4 light
+picture zz07b_coaster_n 54 +9 16 54 11 -4 light
+picture zz07b_coaster_s 50 +8 -22 54 11 -4 light

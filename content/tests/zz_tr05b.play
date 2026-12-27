@@ -1,0 +1,11 @@
+# zz scratch (12-22): Green Room - out from under the trapdoor by the ramp, as a player who fell
+island The Green Room
+offset 1.6756 0.0198
+hour 12
+weather Calm
+at 0 30
+wait 3
+walk 0 11.2 to 0 13 to 0 14.5 to 0 16.4 below=3 h=1.1
+where under
+walk 0 11.2 to 0 12.5 to 0 16.4 below=3 h=1.1
+where under2

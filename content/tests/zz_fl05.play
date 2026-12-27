@@ -1,0 +1,9 @@
+# zz scratch (12-22): ground sweep floaters - Green Room pine and zipline end
+island The Green Room
+offset 1.6756 0.0198
+hour 12
+weather Calm
+at 30 -19
+wait 3
+picture zzf05a 30 5.5 -25 30 4 -19
+picture zzf05b -31.4 14 -33 -31.4 11.6 -27.34

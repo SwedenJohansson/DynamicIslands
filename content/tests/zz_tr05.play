@@ -1,0 +1,10 @@
+# zz scratch (12-22): Green Room under-water trap
+island The Green Room
+offset 1.6756 0.0198
+hour 12
+weather Calm
+at 1.7 10.1
+wait 3
+picture zzt05a 1.7 4 2 1.7 -1 10.1
+picture zzt05b -6 3 13 -1.4 -0.5 13
+picture zzt05c 1.7 0.5 6 1.7 -1.5 10.1

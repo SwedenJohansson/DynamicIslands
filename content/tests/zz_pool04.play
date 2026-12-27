@@ -1,0 +1,11 @@
+# zz (never committed): 12-23 the drowned house's pool rim after the brush smooth (tour zzt04_out_e showed stair-stepped cliff edges)
+island Hush
+offset -2.0467 0.4453
+hour 11
+weather Calm
+at 40 -30
+wait 4
+picture zz04_pool_e 32 +10 0 95 3 0 light
+picture zz04_pool_n 66 +14 -30 66 -2 0 light
+picture zz04_pool_s 66 +14 18 66 -2 -12 light
+picture zz04_ramp 40 +8 -40 60 -4 -16 light

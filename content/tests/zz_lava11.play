@@ -1,0 +1,10 @@
+# zz (never committed): 12-23 the terrace-one lava fall at (-14,-40): tour zzt11_d-60_-60 showed it standing off the cliff face
+island Wren's Move
+offset 0.0067 -0.1964
+hour 11
+weather Calm
+at -14 -50
+wait 4
+picture zz11_lava_e 2 +4 -41 -14 13 -41 light
+picture zz11_lava_w -30 +4 -41 -14 13 -41 light
+picture zz11_lava_s -14 +5 -58 -14 14 -40 light

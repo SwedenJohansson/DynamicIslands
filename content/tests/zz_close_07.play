@@ -1,0 +1,11 @@
+# close pictures (scratch)
+island The Tin Moon Fair
+offset 0 0
+hour 10
+weather Calm
+at 0 -45
+wait 3
+picture close07_fence -15.0 5.7 -22.0 -12.0 3.5 -16.0
+picture close07_pot 0.2 5.2 55.1 2.6 4.0 57.1 light=14
+picture close07_potout 66.5 5.3 15.0 70.0 3.8 18.5
+picture close07_rocket -16.0 12.0 -28.0 0.0 10.0 -8.0

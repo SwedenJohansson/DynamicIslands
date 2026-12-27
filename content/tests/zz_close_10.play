@@ -1,0 +1,10 @@
+# close pictures (scratch)
+island The Final Square
+offset 0 0
+hour 10
+weather Calm
+at 0 -45
+wait 3
+picture close10_quarry -9.0 9.0 94.0 -9.0 6.0 108.0
+picture close10_stage 109.0 8.0 -2.0 118.0 6.0 5.0
+picture close10_table -20.0 21.0 -26.0 0.0 9.0 0.0

@@ -1,0 +1,10 @@
+# zz (never committed): 12-24 retake of zz_lava11b (its surface rows were reversed, so none logged) - 12-24 the terrace-one lava fall (315): the real cliff face under it (surface grid) and an oblique look
+island Wren's Move
+offset 0.0067 -0.1964
+hour 11
+weather Calm
+at -14 -50
+wait 4
+surface -16 -45 -12 -37 0.5
+picture zz11c_lava_sw -24 +3 -50 -14 13 -41 light
+picture zz11c_lava_se -4 +3 -50 -14 13 -41 light

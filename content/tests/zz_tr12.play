@@ -1,0 +1,16 @@
+# zz scratch (12-22): the Whale Road traps and the lagoon corals
+island The Whale Road
+offset 1.4193 -10.8446
+hour 12
+weather Calm
+at -31.8 -2.6
+wait 3
+picture zzt12a1 -31.8 34 -22 -31.8 4 -2.6
+picture zzt12a2 -6 22 7.4 -14.6 6 7.4
+picture zzt12b1 -30.9 32 -34 -30.9 17 -14.7
+picture zzt12b2 -40 30 -9.4 -49 17.5 -9.4
+picture zzt12c1 -25.3 28 12 -25.3 5 27.2
+picture zzt12c2 -26 20 31.6 -34 7.5 31.6
+picture zzt12r0 -20 -3 96 -20 -7 103
+picture zzt12r1 -10 -3 75 -10 -7 82
+picture zzt12r2 14 -3 78 14 -7 85

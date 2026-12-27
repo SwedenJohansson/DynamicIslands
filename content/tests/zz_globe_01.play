@@ -1,0 +1,7 @@
+# Lost Property's globe (12-21): named so the build keeps it
+island Opening Move
+hour 12
+weather Calm
+at -65 15
+wait 3
+picture lg01_globe -66.8 5.5 16.8 -70.1 4.9 20.6 light

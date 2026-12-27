@@ -176,7 +176,7 @@ prop bathseam tint.color=#4e5a58
 prop bathseam tint.amount=0.5
 # (w10fix3 11-13, REACH: on the floor in the corner by the door the walk ended 4 m from the eye - on the bench now, in
 # the middle of the air pocket)
-place Placeable_Table_Basic bathbench at 59.2 -58.9 ground yaw=90
+place Placeable_Table_Basic bathbench at 59.47 -58.9 ground yaw=90
 place Note_Paper mabelnote at 59.2 -58.9 h=-12.6 sit drop yaw=20
 loot bathchest MetalIngot*1;Rope*2;Glass*2;HealingSalve*1
 prop bathchest loot.refill=0

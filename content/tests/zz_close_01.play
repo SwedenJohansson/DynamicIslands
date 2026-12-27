@@ -1,0 +1,10 @@
+# close pictures (scratch)
+island Opening Move
+offset 0 0
+hour 10
+weather Calm
+at 0 -45
+wait 3
+picture close01_lost -67.4 6.8 17.8 -70.4 5.6 20.4 light=14
+picture close01_die -10.0 11.0 -52.0 0.0 6.0 -40.0
+picture close01_dune 18.0 9.0 -62.0 30.0 4.0 -50.0
