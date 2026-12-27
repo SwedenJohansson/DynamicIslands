@@ -203,4 +203,10 @@ prop treasure8855 treasure.loot=TitaniumOre*2
 #     sheets - sloped as rock talus to 10 m under the sea, and rock stood in the waterline at the faces still bare (rocks=),
 #     as on Caisson Yard; a pit or a dive shaft keeps its depth)
 cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# camp
+place "Box Small" - at -38.86 6.95 h=11.990 sit yaw=180
+place Placeable_Lantern_Metal - at -38.72 7.19 h=12.877 sit yaw=277
+place TP_Moontown_Barrel01 - at -39.09 6.07 h=11.990 sit yaw=90
+# --- end of the furniture
 save Stilt Hollow

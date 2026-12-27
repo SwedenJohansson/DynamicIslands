@@ -851,4 +851,19 @@ place VP_Forklift - at 45 89 ground sit yaw=90
 # the generator's rocks that floated over the slope (VI4 ground check, 2026-10-24)
 clear at 57.92 -27.76 r=1.5 only=SmallRock_03
 
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# derelict
+place Cabinet_01 - at 87.60 10.40 h=-5.103 sit
+place "VG_DecorationPrefabBase_BenchWithDrawers Variant" - at 86.23 10.01 h=-5.103 sit
+place VP_MovingBox01 - at 87.27 5.04 h=-5.103 sit yaw=270
+place "Balboa_DecorationPrefabBase_Trash Bag 2" - at 87.64 9.18 h=-5.103 sit yaw=270
+place Table_Common_01 - at 84.70 7.05 h=-5.103 sit
+place WBottle_01 - at 84.39 6.86 h=-4.199 sit yaw=89
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at 84.02 6.90 h=-4.199 sit yaw=180
+place "VG_DecorationPrefabBase_Plants_Destroyed_2 Variant" - at 84.53 10.09 h=-5.103 sit yaw=180
+place Regular_Chair - at 87.65 5.85 h=-5.103 sit yaw=180
+place TP_FileBox05 - at 83.91 5.00 h=-5.103 sit
+place Shelf_Empty_02 - at 85.45 4.56 h=-5.103 sit
+place Painting_03 - at 87.90 7.05 h=-3.903 sit yaw=90
+# --- end of the furniture
 save The Frontier

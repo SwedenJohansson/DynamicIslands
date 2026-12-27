@@ -355,5 +355,14 @@ note ruannote Keeper Ruan's note | (Charcoal on a bark sheet, dry in the air poc
 note halnote Explorer Hal Brandt's letter | Dear Margaret,\n\nI have the finest collection of carved tusks in the Empire - two, and soon three, if I can open the hill shrine. The natives say I mustn't. Tama says I mustn't. Old Ruan looked at me as if I were already dead.\n\nLast night something came down off the hill and stood at the edge of the firelight. It was the size of a cow and it didn't make a sound. This morning the guide was gone and the keeper's house was under the sea.\n\nI have buried our valuables near the camp, under the big palm, in case I can't carry everything to the boat.\n\nI'm leaving the tusks. God help me, I'm leaving the tusks.
 
 # ground, plants and leaves out of the rooms and off the bridges
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# derelict
+place "VG_DecorationPrefabBase_Closet Variant" - at -109.44 84.57 h=-18.012 sit yaw=270
+place "VG_DecorationPrefabBase_BenchWithDrawers Variant" - at -109.01 80.92 h=-18.011 sit yaw=270
+place VP_MovingBox01 - at -108.77 82.58 h=-18.011 sit yaw=90
+place "Balboa_DecorationPrefabBase_Trash Bag 1" - at -109.15 83.45 h=-18.011 sit yaw=90
+place "VG_DecorationPrefabBase_Plants_Destroyed_2 Variant" - at -106.90 82.11 h=-18.011 sit yaw=270
+place Painting_05 - at -106.59 81.58 h=-16.811 sit yaw=90
+# --- end of the furniture
 clearrooms
 save Thornwood

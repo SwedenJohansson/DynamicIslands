@@ -290,5 +290,23 @@ quest done=The ferry's papers give the next station: Cinderfall, a geothermal pl
 quest reward=Plank*8;Rope*3;Nail*6
 
 # ground, plants and leaves out of the rooms and off the bridges
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# office
+place "VG_DecorationPrefabBase_Desk Variant" - at -16.08 25.12 h=2.360 sit
+place "VG_DecorationPrefabBase_DeskLamp Variant" - at -16.22 25.15 h=3.173 sit yaw=7
+place Placeable_OpenBook - at -15.60 25.12 h=3.173 sit
+place "Table Office" - at -13.82 20.00 h=2.360 sit
+place Placeable_Bookpile - at -13.35 20.15 h=3.161 sit yaw=11
+place Placeable_Mug - at -13.09 19.78 h=3.161 sit yaw=175
+place "VP_DecorationPrefabBase_Bookshelf Filled 2" - at -11.86 25.41 h=2.360 sit yaw=270
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at -16.95 24.53 h=2.360 sit yaw=270
+place "VG_DecorationPrefabBase_Billy Variant" - at -15.08 16.62 h=2.360 sit yaw=180
+place Placeable_Bookpile_Standing - at -15.04 16.93 h=4.871 sit yaw=277
+place MediumPlant3 - at -14.10 16.99 h=2.360 sit
+place Trashcan_01 - at -16.55 23.81 h=2.360 sit yaw=90
+place TP_FileBox02 - at -16.54 18.32 h=2.360 sit yaw=90
+place "VG_DecorationPrefabBase_BoardWithPapers Variant" - at -11.11 20.25 h=3.360 sit yaw=90
+place Painting_Architect - at -16.97 23.50 h=3.860 sit yaw=270
+# --- end of the furniture
 clearrooms
 save Saltmarsh Ferry

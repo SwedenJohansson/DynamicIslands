@@ -535,4 +535,17 @@ place VP_Excavator - at -56.5 -18 ground sit yaw=0
 clear at -15.53 -56.52 r=1.5 only=SmallBoulder1
 
 reseat trees
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# control
+place Balboa_DecorationPrefabBase_Desk - at 35.85 -18.33 h=5.110 sit yaw=289.7
+place TP_DeskLamp - at 36.11 -17.45 h=6.046 sit yaw=188.7
+place "Balboa_DecorationPrefabBase_ElectronicCloset 1" - at 28.91 -23.13 h=5.110 sit yaw=19.7
+place "Balboa_DecorationPrefabBase_ElectronicCloset 4" - at 35.20 -20.00 h=5.110 sit yaw=289.7
+place TP_CabinetCharts04 - at 29.93 -23.68 h=5.110 sit yaw=19.7
+place TP_FoldingTable_Large - at 32.37 -20.23 h=5.110 sit yaw=19.7
+place Balboa_DecorationPrefabBase_RadioDevice - at 32.09 -20.12 h=6.039 sit yaw=19.7
+place Placeable_Mug - at 33.42 -20.35 h=6.039 sit yaw=288.7
+place "VG_DecorationPrefabBase_BoardWithPapers Variant" - at 34.71 -22.94 h=6.110 sit yaw=109.7
+place "VG_DecorationPrefabBase_Clock Variant" - at 29.86 -19.09 h=6.810 sit yaw=289.7
+# --- end of the furniture
 save The Drowned Gate

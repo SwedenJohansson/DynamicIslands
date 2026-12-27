@@ -247,4 +247,24 @@ step collect|story:tooth|1|Take the tooth from the altar in the chapel
 quest done=The Lantern-Mother's tooth hums in your pack. The Choir is at the quarry with the mirrors. The Receiver points far out to sea: the last frequency.
 quest reward=OxygenBottle*1;Canteen_Water*2
 
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# hut
+place Placeable_Cupboard_Medium - at 54.17 38.34 h=-7.995 sit
+place Placeable_Lantern_Metal - at 53.97 38.30 h=-6.582 sit yaw=273
+place TP_Moontown_Barrel01 - at 53.91 40.56 h=-7.995 sit yaw=90
+place UT_MarketBasket02 - at 54.01 37.42 h=-7.995 sit yaw=90
+place Placeable_FirewoodRack - at 53.91 39.23 h=-7.995 sit yaw=90
+place "Box Small" - at 54.05 36.32 h=-7.995 sit yaw=90
+# cabin
+place Bed_Simple - at 5.20 -1.15 h=6.197 sit yaw=90
+place "VG_DecorationPrefabBase_Desk Variant" - at 8.15 -2.06 h=6.197 sit yaw=90
+place Placeable_OpenBook - at 8.15 -2.25 h=7.010 sit yaw=90
+place Placeable_Lantern_Metal - at 8.07 -1.58 h=7.010 sit yaw=171
+place "VG_DecorationPrefabBase_Closet Variant" - at 8.43 -0.85 h=6.197 sit yaw=90
+place Placeable_Chair_Wood - at 8.15 2.65 h=6.197 sit yaw=180
+place "Box Small" - at 7.95 0.05 h=6.197 sit yaw=270
+place Placeable_WorldGlobe - at 4.33 2.68 h=6.197 sit yaw=180
+place Painting_05 - at 5.44 2.91 h=7.347 sit
+place "VG_DecorationPrefabBase_Clock Variant" - at 4.44 -2.92 h=7.797 sit yaw=180
+# --- end of the furniture
 save Cradle Reef

@@ -319,4 +319,24 @@ quest reward=Plank*6;Rope*3;Scrap*4
 
 # --- Raft's vehicles (VI4, 2026-10-23): parked on open ground, clear of paths and quest objects ---
 place VP_Forklift - at 13 0 ground sit yaw=270
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# camp
+# cabin
+place Bed_Simple - at 23.69 -74.79 h=-13.983 sit yaw=90
+place "VG_DecorationPrefabBase_Desk Variant" - at 25.15 -71.94 h=-13.983 sit yaw=90
+place Placeable_OpenBook - at 25.15 -71.42 h=-13.170 sit yaw=90
+place Placeable_Lantern_Metal - at 25.24 -72.37 h=-13.170 sit yaw=349
+place "VG_DecorationPrefabBase_Closet Variant" - at 22.88 -73.93 h=-13.983 sit yaw=180
+place Placeable_Chair_Wood - at 23.14 -71.35 h=-13.983 sit yaw=180
+place Painting_05 - at 23.60 -71.10 h=-12.833 sit
+place "VG_DecorationPrefabBase_Clock Variant" - at 25.10 -76.91 h=-12.383 sit yaw=180
+# store
+place Shelf_Empty_01 - at 4.43 -0.81 h=3.197 sit yaw=270
+place TP_Shelf02 - at 0.11 -2.21 h=3.197 sit yaw=90
+place TP_Moontown_SealedCrate02 - at 0.88 0.92 h=3.197 sit yaw=180
+place TP_Moontown_Barrel04 - at 4.08 -2.26 h=3.197 sit yaw=270
+place TP_Moontown_Barrel02 - at 1.01 -2.58 h=3.197 sit
+place TP_Moontown_Barrel01 - at 3.32 -2.58 h=3.197 sit
+place TangaroaBucket - at 2.00 1.22 h=3.197 sit yaw=180
+# --- end of the furniture
 save Hollins Cannery

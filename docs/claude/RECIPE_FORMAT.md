@@ -103,6 +103,7 @@ plan save
 - `prop <alias> term.tests=repeat,sums,stop,code,pairs` (`Terminal`, 12-20): the object is a computer - E opens a screen with
   those tests (up to 8, kinds may repeat); each test passed is kept for everyone (`Terminal.KeyBase`) and runs `on.solved` once.
   `term.title=<text>` heads the screen. Count them with `on.solved=count|<name>|+1` and a step `counter|<name>|N`.
+- Lids, gates, drawbridges (12-27): `beh.tilt=<degrees>` tips the open pose toward `beh.tiltTo=<compass>` (0 = +z, 90 = +x); `beh.hinge=<obj.name | x,y,z>` is what `beh.tilt` and `beh.turn` go round (a `Camera_Point` at the edge is an unseen hinge; every piece with the same hinge swings as one); `beh.rumble=0..3` shakes the ground near it. Examples: `lg_02` (gift box), `lg_03` (bow doors), `lg_10` (GO hatches), `lg_14` (road out of the sea).
 - `prop <alias> beh.phase=<seconds>` (`BehaviourProps.Phase`, 12-20): where in its cycle a mover (`beh.move` loop, `beh.bob`, `beh.spin`) starts.
   Unset = from its place in the island file, so pieces of one thing drift apart: give them all the same number.
 - `prop <cave piece alias> cave.seacut=1` (`ObjectProps.CaveSeaCut`): the cave hill over that island leaves out its skin over

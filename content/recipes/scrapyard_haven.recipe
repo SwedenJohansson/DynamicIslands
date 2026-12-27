@@ -360,4 +360,12 @@ clear at 13.79 -92.55 r=1.5 only=^SmallBushyTree
 clear at 10.38 -96.34 r=1.5 only=^SmallBushyTree
 clear at -10.04 -70.02 r=1.5 all only=^Pickup_Landmark_PineappleLandmark
 
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# derelict
+place "VG_DecorationPrefabBase_Closet Variant" - at 56.89 -41.94 h=-13.983 sit yaw=180
+place "Balboa_DecorationPrefabBase_Trash Bag 1" - at 59.07 -39.35 h=-13.983 sit yaw=180
+place Regular_Chair - at 59.15 -39.96 h=-13.983 sit yaw=180
+place TP_Moontown_Barrel02 - at 59.08 -40.84 h=-13.983 sit yaw=270
+place Painting_05 - at 57.30 -39.10 h=-12.783 sit
+# --- end of the furniture
 save Scrapyard Haven

@@ -25,7 +25,8 @@ namespace DynamicIslands.Editor
 	public static class Islanders
 	{
 		public const string ObjectName = "Story_Islander";
-		public const string CharacterProp = "islander.character", PoseProp = "islander.pose", TextProp = "talk.text";
+		public const string CharacterProp = "islander.character", PoseProp = "islander.pose", TextProp = "talk.text",
+			GhostProp = "islander.ghost"; // (1: see-through and faintly glowing, as the ghost ship's dead)
 		public const string TalkEvent = "talk", ChoicePrefix = "choice", QuestType = "talk";
 		public static readonly string[] Poses = { "stand", "sit", "fish", "sleep", "lean" };
 		/// <summary>Talked to (by anyone of the crew): TalkedBase + object, after Survivors.KeyBase 0xD0000 + 0xFFFF and
@@ -338,6 +339,7 @@ namespace DynamicIslands.Editor
 			m.transform.localPosition = Vector3.zero;
 			m.transform.localRotation = Quaternion.identity;
 			m.SetActive(true);
+			if (ObjectProps.Get(Ref.Props, Islanders.GhostProp) == "1") { try { GhostShip.MakeGhost(m); } catch (System.Exception x) { Debug.Log("[CUSTOM ISLANDS] An islander's ghost looks: " + x.Message); } }
 			model = m;
 			Character = c;
 			string pose = Islanders.PoseOf(Ref.Props);

@@ -469,4 +469,17 @@ place VP_Excavator - at -15 36 ground sit yaw=90
 clear at -25.19 -28.12 r=1.5 only=CaravanIsland_SmallRock
 clear at -63.4 -30.15 r=1.5 only=BigSharpRock
 
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# lab
+place TP_LaboratoryMachine_Small01 - at 0.57 29.19 h=3.660 sit yaw=90.6
+place TP_CabinetCharts02 - at 5.58 35.21 h=3.660 sit yaw=270.6
+place MetalTable_01 - at 2.14 33.17 h=3.660 sit yaw=0.6
+place TP_LaboratoryMachine_Small02 - at 5.45 33.60 h=3.660 sit yaw=270.6
+place TP_Shelf02 - at 0.14 30.34 h=3.660 sit yaw=90.6
+place "VG_DecorationPrefabBase_BenchWithSink Variant" - at 5.52 30.81 h=3.660 sit yaw=90.6
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 0.09 34.48 h=3.660 sit yaw=270.6
+place TP_Moontown_Barrel03_Clean - at 4.79 35.56 h=3.660 sit yaw=180.6
+place TP_FileBox01 - at 0.43 27.44 h=3.660 sit yaw=90.6
+place "Balboa_DecorationPrefabBase_ElectronicCloset 3" - at 0.64 31.59 h=3.660 sit yaw=90.6
+# --- end of the furniture
 save Cinderfall

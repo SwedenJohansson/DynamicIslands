@@ -10,6 +10,10 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **Gates, lids and drawbridges** (island makers): an object that opens and closes can now tip over and swing round a hinge, any other
+  object on the island, so all the pieces of a big door, a lid or a bridge move as one. A heavy one can make the ground shake. New
+  particles for the moment something is won: confetti ([guide 6.2](docs/GUIDE.md#62-behaviour-and-events)).
+- **Ghosts to talk to** (island makers): a story character can be a ghost, pale and see-through, with one tick.
 - **The raft's engine matters now** (players and island makers): in all 16 storylines the engine's and the steering wheel's plans are found
   about 55-65 % of the way in, and the islands after that lie against the wind: sails can't take a raft there, an engine can.
   Until there is one on the raft, tuning in to such an island tells what is still missing and which island has its plans. The

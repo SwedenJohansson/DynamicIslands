@@ -254,4 +254,11 @@ note efunderchest The Choir's undercroft | Under the Ash Dunes, out of the tide:
 place Note_Sign efundersign at 50 -42 ground sit yaw=90
 prop efundersign obj.name=efundersign
 note efundersign THE UNDERCROFT | The Choir swam to their dry room from this beach. Wade out past the ash-grey dunes until the sand drops away, dive, and follow the tunnel up under the dunes. Take a full breath.
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# store
+place TP_Shelf01 - at 39.36 67.58 h=-13.983 sit yaw=268.7
+place TP_Shelf02 - at 39.38 65.47 h=-13.983 sit yaw=268.7
+place TangaroaBucket - at 37.60 66.29 h=-13.983 sit yaw=358.7
+place TangaroaBucket - at 37.61 65.71 h=-13.983 sit yaw=178.7
+# --- end of the furniture
 save Effigy Shoals

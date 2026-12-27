@@ -602,4 +602,26 @@ place BigBoulder4_Low - at 64.71 -28.42 h=-14.8 rot=0,0,0 yaw=90 sx=0.9 sy=8.9 s
 place BigBoulder4_Low - at 64.9 -26.3 h=-14.8 rot=0,0,0 yaw=-45 sx=1.0 sy=8.9 sz=1.2
 place BigBoulder4_Low - at 66.67 -24.51 h=-14.8 rot=0,0,0 yaw=-45 sx=0.9 sy=8.7 sz=1.2
 place BigBoulder4_Low - at 70.57 -20.61 h=-14.8 rot=0,0,0 yaw=90 sx=0.9 sy=8.6 sz=1.2
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# hut
+place Placeable_Cupboard_Small - at -67.23 24.98 h=37.976 sit yaw=90
+place Placeable_Lantern_Metal - at -67.17 25.12 h=38.898 sit yaw=190
+place UT_MarketBasket01 - at -66.99 23.93 h=37.984 sit yaw=90
+# bunk
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 74.85 -30.07 h=-13.983 sit
+place "VG_DecorationPrefabBase_Lockers_Open Variant" - at 74.85 -29.94 h=-13.983 sit yaw=180
+place Bench_01 - at 74.96 -31.45 h=-13.983 sit yaw=90
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 77.16 -32.94 h=-13.983 sit yaw=180
+place "VG_DecorationPrefabBase_Clock Variant" - at 74.59 -31.45 h=-12.483 sit yaw=270
+# lab
+place TP_LaboratoryMachine_Small01 - at 23.02 -11.46 h=10.197 sit
+place TP_CabinetCharts03 - at 16.77 -11.57 h=10.197 sit
+place MetalTable_01 - at 19.15 -9.40 h=10.197 sit yaw=90
+place TP_LaboratoryMachine_Small02 - at 22.94 -10.53 h=10.197 sit yaw=270
+place TP_Shelf01 - at 16.11 -9.78 h=10.197 sit yaw=90
+place "VG_DecorationPrefabBase_BenchWithSink Variant" - at 23.02 -9.09 h=10.197 sit yaw=90
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 18.43 -6.07 h=10.197 sit
+place Balboa_DecorationPrefabBase_ToxicBarrel - at 22.57 -11.57 h=10.197 sit
+place TP_FileBox01 - at 16.40 -8.14 h=10.197 sit yaw=90
+# --- end of the furniture
 save The Listening Mirrors

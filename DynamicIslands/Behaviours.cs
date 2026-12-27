@@ -48,6 +48,12 @@ namespace DynamicIslands.Editor
 		public const string Phase = "beh.phase";
 		/// <summary>A mover that carries the player standing on it along (a lift, a moving platform - ROADMAP LM12).</summary>
 		public const string Carry = "beh.carry";
+		/// <summary>A lid, a drawbridge (12-27): the open pose is tipped this many degrees toward a compass direction (beh.tiltTo: 0 = north
+		/// (+z), 90 = east (+x)), round the hinge: beh.hinge, the name of an object on the island (or x,y,z metres from this object). All pieces of
+		/// a lid with the same hinge swing as one; beh.turn goes round the hinge too. Without a hinge: round the object's own middle.</summary>
+		public const string Tilt = "beh.tilt", TiltTo = "beh.tiltTo", Hinge = "beh.hinge",
+			/// <summary>A heavy one (0-3): the ground shakes for a player near it while it moves, and with a thud when it gets there.</summary>
+			Rumble = "beh.rumble";
 		public const string Name = "obj.name", Spin = "beh.spin", Bob = "beh.bob", BobTime = "beh.bobTime", Move = "beh.move", Turn = "beh.turn",
 			MoveTime = "beh.moveTime", MoveMode = "beh.moveMode", Hidden = "beh.hidden", Use = "beh.use", Collision = "col.mode";
 		public const string EventPrefix = "on.";
@@ -85,7 +91,21 @@ namespace DynamicIslands.Editor
 			return string.Join(",", new[] { v.x, v.y, v.z }.Select(f => f.ToString("0.##", CultureInfo.InvariantCulture)).ToArray());
 		}
 
-		public static bool Moves(IDictionary<string, string> p) { return Offset(p) != Vector3.zero || ObjectProps.GetFloat(p, Turn, 0f) != 0f; }
+		public static bool Moves(IDictionary<string, string> p) { return Offset(p) != Vector3.zero || ObjectProps.GetFloat(p, Turn, 0f) != 0f || ObjectProps.GetFloat(p, Tilt, 0f) != 0f; }
+		/// <summary>The tilt and the turn at s (0 closed, 1 open).</summary>
+		public static Quaternion Swing(float turn, float tilt, float toward, float s)
+		{
+			Quaternion q = Quaternion.Euler(0f, turn * s, 0f);
+			return tilt == 0f ? q : q * Quaternion.AngleAxis(tilt * s, Vector3.Cross(Vector3.up, Quaternion.Euler(0f, toward, 0f) * Vector3.forward));
+		}
+		/// <summary>A hinge given as "x,y,z" (metres from the object); false: it is a name, or nothing.</summary>
+		public static bool HingeOffset(string hinge, out Vector3 v)
+		{
+			v = Vector3.zero;
+			string[] c = (hinge ?? "").Split(',');
+			return c.Length == 3 && float.TryParse(c[0], NumberStyles.Float, CultureInfo.InvariantCulture, out v.x) && float.TryParse(c[1], NumberStyles.Float, CultureInfo.InvariantCulture, out v.y)
+				&& float.TryParse(c[2], NumberStyles.Float, CultureInfo.InvariantCulture, out v.z) && v.sqrMagnitude < 1e6f;
+		}
 		public static bool Switches(IDictionary<string, string> p) { return Moves(p) && ObjectProps.Get(p, MoveMode) != "loop"; }
 		public static bool StartsHidden(IDictionary<string, string> p) { return ObjectProps.GetBool(p, Hidden, false); }
 
@@ -292,7 +312,11 @@ namespace DynamicIslands.Editor
 		/// <summary>Carries this machine's player when they stand on it (a lift): each machine carries its own player.</summary>
 		public bool Carry;
 		public Vector3 Offset;
-		public float TurnDegrees;
+		public float TurnDegrees, TiltDegrees, TiltToward, Rumble;
+		static float nextRumble, nextThud;
+		string hinge = "";
+		Vector3 hingeAt;
+		bool hinged, seeking;
 		/// <summary>0 = closed (placed pose), 1 = open.</summary>
 		public float Target, Current;
 		Vector3 startPos;
@@ -307,11 +331,18 @@ namespace DynamicIslands.Editor
 			BobTime = Mathf.Max(0.2f, ObjectProps.GetFloat(p, BehaviourProps.BobTime, 3f));
 			Offset = BehaviourProps.Offset(p);
 			TurnDegrees = ObjectProps.GetFloat(p, BehaviourProps.Turn, 0f);
+			TiltDegrees = ObjectProps.GetFloat(p, BehaviourProps.Tilt, 0f);
+			TiltToward = ObjectProps.GetFloat(p, BehaviourProps.TiltTo, 0f);
+			hinge = ObjectProps.Get(p, BehaviourProps.Hinge).Trim();
+			Rumble = Mathf.Clamp(ObjectProps.GetFloat(p, BehaviourProps.Rumble, 0f), 0f, 3f);
 			MoveTime = Mathf.Max(0.1f, ObjectProps.GetFloat(p, BehaviourProps.MoveTime, 2f));
 			Loop = ObjectProps.Get(p, BehaviourProps.MoveMode) == "loop";
 			Carry = ObjectProps.GetBool(p, BehaviourProps.Carry, false);
 			startPos = transform.localPosition;
 			startRot = transform.localRotation;
+			Vector3 from;
+			hinged = BehaviourProps.HingeOffset(hinge, out from);
+			hingeAt = hinged ? startPos + from : startPos;
 			// Objects start at different points of their cycles, the same on every machine (from their place in the island file)
 			phase = string.IsNullOrEmpty(ObjectProps.Get(p, BehaviourProps.Phase)) ? Mathf.Repeat(index * 0.618034f, 1f) * 10f : ObjectProps.GetFloat(p, BehaviourProps.Phase, 0f);
 		}
@@ -319,18 +350,24 @@ namespace DynamicIslands.Editor
 		/// <summary>Jumps to the open or closed pose (an island loading with its saved state).</summary>
 		public void Snap(bool open) { Target = Current = open ? 1f : 0f; Pose(); }
 
-		bool Animates { get { return SpinSpeed != 0f || BobHeight != 0f || Offset != Vector3.zero || TurnDegrees != 0f; } }
+		bool Animates { get { return SpinSpeed != 0f || BobHeight != 0f || Offset != Vector3.zero || TurnDegrees != 0f || TiltDegrees != 0f; } }
 
 		void Update()
 		{
 			if (!Animates) return;
 			// (a door, gate or lift at rest: already posed - it was set again every frame, moving its colliders in the physics
 			// scene each time, for every mover on every loaded island. Audit 2026-10-06)
-			if (!Loop && SpinSpeed == 0f && BobHeight == 0f && Current == Target) return;
+			if (!Loop && SpinSpeed == 0f && BobHeight == 0f && Current == Target && !(seeking && Current > 0f)) return;
 			float t = SharedClock.Now + phase;
 			Vector3 before = transform.position;
 			if (Loop) Current = Mathf.PingPong(t / MoveTime, 1f);
-			else if (Current != Target) Current = Mathf.MoveTowards(Current, Target, Time.deltaTime / MoveTime);
+			else if (Current != Target)
+			{
+				Current = Mathf.MoveTowards(Current, Target, Time.deltaTime / MoveTime);
+				// (many pieces move as one: one shake for them all)
+				if (Rumble > 0f && Current == Target && Time.time >= nextThud) { nextThud = Time.time + 0.4f; MonsterFx.Shake(transform.position, Rumble, 30f); }
+				else if (Rumble > 0f && Time.time >= nextRumble) { nextRumble = Time.time + 0.35f; MonsterFx.Shake(transform.position, Rumble * 0.3f, 30f); }
+			}
 			Pose();
 			if (Carry) CarryPlayer(transform.position - before);
 		}
@@ -355,17 +392,30 @@ namespace DynamicIslands.Editor
 			Physics.SyncTransforms();
 		}
 
+		/// <summary>The hinge by its name: the object on this island (one spawned after this piece is found a frame later).</summary>
+		void FindHinge()
+		{
+			seeking = false;
+			if (hinged || hinge.Length == 0 || transform.parent == null) return;
+			foreach (IslandObjectRef r in transform.parent.GetComponentsInChildren<IslandObjectRef>(true))
+				if (r != null && r.transform.parent == transform.parent && string.Equals(r.Name, hinge, StringComparison.OrdinalIgnoreCase)) { hingeAt = r.transform.localPosition; hinged = true; return; }
+			seeking = seekTries++ < 120;
+		}
+		int seekTries;
+
 		void Pose()
 		{
+			if (!hinged && hinge.Length > 0) FindHinge();
 			float now = SharedClock.Now + phase;
 			float s = Mathf.SmoothStep(0f, 1f, Current);
 			Transform parent = transform.parent;
 			// The offset is in world directions (as the builder sees them); the island root isn't turned, so local = world
-			Vector3 pos = startPos + Offset * s;
+			Quaternion swing = BehaviourProps.Swing(TurnDegrees, TiltDegrees, TiltToward, s);
+			Vector3 pos = (hinged ? hingeAt + swing * (startPos - hingeAt) : startPos) + Offset * s;
 			if (BobHeight != 0f) pos += Vector3.up * BobHeight * Mathf.Sin(now * Mathf.PI * 2f / BobTime);
 			float spin = Mathf.Repeat(SpinSpeed * now, 360f);
-			Quaternion rot = SpinOwn ? Quaternion.Euler(0f, TurnDegrees * s, 0f) * startRot * Quaternion.Euler(0f, spin, 0f)
-				: Quaternion.Euler(0f, TurnDegrees * s + spin, 0f) * startRot;
+			Quaternion rot = SpinOwn ? swing * startRot * Quaternion.Euler(0f, spin, 0f)
+				: Quaternion.Euler(0f, spin, 0f) * swing * startRot;
 			transform.localPosition = pos;
 			transform.localRotation = rot;
 		}

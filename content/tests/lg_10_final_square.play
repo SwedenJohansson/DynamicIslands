@@ -233,6 +233,8 @@ wait 1
 expect step 16
 expect shown mannew
 expect hidden manold
+at 0 -41 h=6.1
+wait 8
 open The Last Square
 expect item Blueprint_ZiplineToolElectric 1
 wait 2

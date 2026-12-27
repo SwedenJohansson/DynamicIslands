@@ -387,5 +387,18 @@ prop gctally loot.refill=0
 loot gctally Rope*2;Nail*6;Bolt*2;Hinge*1
 note gctally Collectors' tally box | The egg collectors' tally box, left in the cliff when the vines grew over: rope, nails, a hinge - and a slate of eggs counted per day. The last line is not eggs: "3.12 - she sang again".
 # ground, plants and leaves out of the rooms and off the bridges
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# camp
+# cabin
+place Drawer_01 - at 73.43 -38.97 h=-13.983 sit yaw=90
+place Placeable_OpenBook - at 73.22 -38.85 h=-13.113 sit yaw=90
+place Cabinet_01 - at 73.40 -39.84 h=-13.983 sit yaw=90
+place Placeable_Chair_Wood - at 73.15 -40.47 h=-13.983 sit yaw=270
+place TP_Moontown_Barrel01 - at 73.08 -38.08 h=-13.983 sit yaw=270
+place Painting_05 - at 70.59 -38.45 h=-12.833 sit yaw=270
+place "VG_DecorationPrefabBase_Clock Variant" - at 72.95 -42.91 h=-12.383 sit yaw=180
+place Placeable_Chair_Wood - at 71.70 -40.34 h=-13.983 sit yaw=180
+place Placeable_Chair_Wood - at 71.70 -39.65 h=-13.983 sit
+# --- end of the furniture
 clearrooms
 save Gannet Cliff

@@ -448,5 +448,23 @@ brush smooth from 61.2 -66 to 64.7 -66 r=2 s=10 frames=12
 clear from 61.2 -66 to 64.7 -66 r=2.6 body
 
 # ground, plants and leaves out of the rooms and off the bridges
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# workshop
+place "VG_DecorationPrefabBase_Workbench Variant" - at 27.56 29.66 h=7.060 sit yaw=90
+place "VG_DecorationPrefabBase_WorkshopStorage_1 Variant" - at 27.91 31.16 h=7.060 sit yaw=90
+place "VG_DecorationPrefabBase_WorkshopStorage_4 Variant" - at 27.91 32.68 h=7.060 sit yaw=90
+place CaravanWorkbench - at 22.48 29.90 h=7.060 sit yaw=90
+place Placeable_Table_Square - at 25.05 33.16 h=7.060 sit
+place "VG_DecorationPrefabBase_Tools_Saw2 Variant" - at 24.84 32.84 h=7.797 sit yaw=2
+place "VG_DecorationPrefabBase_Tools_Screwdriver Variant" - at 25.14 33.18 h=7.797 sit yaw=359
+place TP_Moontown_Barrel02 - at 22.41 36.03 h=7.060 sit yaw=90
+place Pallet - at 22.80 32.16 h=7.060 sit yaw=90 scale=0.6
+# store
+place TP_Shelf02 - at -14.60 -36.83 h=3.097 sit yaw=90
+place UT_CoveredCrate01 - at -11.06 -37.53 h=3.097 sit
+place TangaroaBucket - at -12.15 -35.49 h=3.097 sit yaw=180
+# hut
+place Placeable_Bed_Basic - at -20.95 -19.02 h=3.097 sit
+# --- end of the furniture
 clearrooms
 save Steamvent Harbour

@@ -115,6 +115,10 @@ use Pim Dray pick 1
 use the empty chair
 use Wren pick 1
 wait 2
+zone roadzone
+wait 22
+open The Fifteenth Square
+wait 2
 expect done
 # the shelf
 open Parcel from B. Quill

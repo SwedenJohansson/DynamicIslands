@@ -273,4 +273,10 @@ prop treasure8821 treasure.loot=TitaniumOre*3
 # (generator stones left in the air by the shaping - taken out, 10-25)
 clear at 77.18 -21.01 r=1 only=SmallBoulder1
 clear at -18.83 55 r=1 only=SmallBoulder1
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# hut
+place Placeable_Cupboard_Medium - at -62.83 17.16 h=21.981 sit yaw=180
+place Placeable_Lantern_Metal - at -63.00 17.17 h=23.395 sit yaw=92
+place UT_MarketBasket02 - at -62.99 15.92 h=21.981 sit yaw=90
+# --- end of the furniture
 save Coral Observatory

@@ -1939,7 +1939,7 @@ an arena, or make a cliff climbable.
 ### 5.5 Atmosphere and sound
 
 An **atmosphere zone** changes the fog colour, the light and adds particles (fireflies, mist, snow, embers, bubbles,
-steam)
+steam, confetti)
 around a spot; a **sound zone** plays one of Raft's 500+ sounds while a player is inside (**While inside**, louder
 towards the middle) or once on entering (**Once on entering**; a looping sound fades out after 6 seconds). **Choose sound...** picks the sound (► listens, ■
 stops), the **Volume** slider sets how loud it is in the middle of the zone (5 to 100 %, 80 % to begin with), and the
@@ -2168,6 +2168,13 @@ Select any object → **Behaviour & events...**. No code needed:
 - **Movement:** spin, bob, move back and forth, or **open and close** like a door, gate, bridge or lift (with a
   Preview in the editor: the window steps aside while it plays, Esc stops it). A spin turns around the vertical, or with **Own axis** around the object's own up axis:
   tilt it first - a water wheel, a windmill's blades, a fan (Tide Farm's wheel in the library). With **Carries players**, players standing on a moving object ride along (a lift).
+  - **Tips over** (degrees) with **toward** (0 = north, 90 = east, 180 = south, 270 = west) is for lids, hatches and drawbridges: a
+    drawbridge that stands upright and comes down tips 90, a chest lid about 100.
+  - **Hinge** is the name of another object on the island, such as a post, a bolt or a camera point placed at the edge: the piece turns and tips
+    round that spot, not round its own middle. Give every piece of a gate, a lid or a bridge the same hinge and the same numbers and
+    they swing as one. Two halves with a hinge each at the outer edge make a double door.
+  - **Rumbles** is for something heavy: the ground shakes for a player near it while it moves, and thuds when it gets there.
+  - For a road that rises out of the sea, give each stone its own name and open them one after another with a **wait** between them.
 - **At first:** there, or **hidden until shown** (a hidden creature spot is an ambush).
 - **Players can use it:** Raft's "press E" hint with your own text ("Pull the lever"). With a **keypad code** (the
   **Keypad code** field under **Behaviour & events...** in the object panel; it shows once players can use the object) a keypad opens first, as on Tangaroa:
@@ -2417,7 +2424,8 @@ the survivor was freed first. A check that takes the key does not get it back.
 
 **Islanders to talk to** (2026-10-25). **Notes & signs** has **Islander (talks)**: in the editor a plain figure with a
 name tag, in a world one of Raft's six characters. In its **Islander** group set its **Name** (who quests and checks
-talk to), who it **Looks like** (a Raft character; any: picked by the island and the object), its **Pose** (stand,
+talk to), who it **Looks like** (a Raft character; any: picked by the island and the object), whether it is a **Ghost** (see-through, pale and faintly
+  glowing in a world; it talks like any other), its **Pose** (stand,
 sit, fish, sleep, lean - place it where that fits: on a bench, at the water, against a wall) and **What it says**:
 the dialogue. A line `---` starts a new page; lines starting with `>` are answers to pick (up to three in all).
 Players look at it and press **E**: the dialogue opens with the islander's name, **Next** (or E) turns the pages, and

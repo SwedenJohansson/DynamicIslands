@@ -339,4 +339,51 @@ prop sacellar cave.rock=plain
 place Note_Sign sacellarsign at -13 30.5 ground sit yaw=300
 prop sacellarsign obj.name=sacellarsign
 note sacellarsign OLD COLD CELLARS | Dug into Chapel Hill for the kitchens' ice. Closed 1951: the night nurses would not go down any more - they said the rock sings. The way in is the dark cut in the hill's face, just past this sign.
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# hut
+place Placeable_Cupboard_Small - at -39.02 38.77 h=27.988 sit
+place Placeable_Lantern_Metal - at -38.81 38.75 h=28.909 sit yaw=354
+place UT_MarketCrateSmall01 - at -41.09 39.98 h=27.988 sit yaw=90
+# bunk
+place "VG_DecorationPrefabBase_BunkBed Variant" - at 4.06 -5.38 h=6.197 sit yaw=90
+place Bed_Simple - at 11.25 -4.80 h=6.197 sit
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 11.93 -0.35 h=6.197 sit yaw=90
+place "VG_DecorationPrefabBase_Lockers_Open Variant" - at 3.76 -0.07 h=6.197 sit
+place Placeable_Table_Square_Small - at 8.60 -2.97 h=6.197 sit
+place Placeable_Mug - at 8.57 -3.20 h=6.812 sit yaw=350
+place Bench_01 - at 4.71 -0.46 h=6.197 sit yaw=180
+place "Box Small" - at 5.94 -0.55 h=6.197 sit yaw=180
+place TP_Moontown_Barrel01 - at 6.89 -0.42 h=6.197 sit yaw=180
+place "VG_DecorationPrefabBase_Clock Variant" - at 4.35 -0.08 h=7.697 sit
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 7.55 -0.07 h=6.197 sit
+place "VG_DecorationPrefabBase_Lockers_Open Variant" - at 8.54 -0.07 h=6.197 sit
+place Placeable_Table_Square_Small - at 6.10 -3.47 h=6.197 sit yaw=90
+place Placeable_Chair_Basic - at 6.10 -4.01 h=6.197 sit yaw=358
+place Placeable_Chair_Stool - at 6.10 -2.98 h=6.197 sit yaw=178
+place Placeable_Mug - at 6.25 -3.47 h=6.812 sit yaw=191
+place Bench_01 - at 10.55 -0.46 h=6.197 sit yaw=180
+place "VG_DecorationPrefabBase_Clock Variant" - at 7.85 -5.92 h=7.697 sit yaw=180
+place "VG_DecorationPrefabBase_Clock Variant" - at 5.85 -0.08 h=7.697 sit
+# living
+place "VG_DecorationPrefabBase_Sofa Variant" - at -5.39 -5.56 h=6.197 sit yaw=180
+place VG_LoungeTable - at -9.40 -1.97 h=6.197 sit yaw=90
+place Placeable_Mug - at -9.85 -2.37 h=6.991 sit yaw=96
+place Placeable_Bookpile - at -9.47 -2.02 h=6.991 sit yaw=281
+place "VG_DecorationPrefabBase_TVBench Variant" - at -3.28 -4.95 h=6.197 sit yaw=90
+place "VG_DecorationPrefabBase_Armchair Variant" - at -14.56 -5.55 h=6.197 sit yaw=270
+place Placeable_Clock_Basic - at -4.02 -5.78 h=6.197 sit
+place LargePlant2 - at -3.69 -0.60 h=6.197 sit yaw=270
+place Shelf_Empty_02 - at -11.23 -0.07 h=6.197 sit yaw=180
+place Painting_03 - at -14.92 -2.72 h=7.497 sit yaw=270
+place Sofa_01 - at -9.29 -0.12 h=6.197 sit
+place "VG_DecorationPrefabBase_TVBench Variant" - at -14.73 -1.05 h=6.197 sit yaw=270
+place "VG_DecorationPrefabBase_Armchair Variant" - at -14.56 -4.77 h=6.197 sit yaw=270
+place Placeable_Clock_Basic - at -13.85 -5.78 h=6.197 sit
+place Shelf_Empty_02 - at -3.07 -2.97 h=6.197 sit yaw=270
+place Painting_03 - at -12.40 -5.91 h=7.497 sit yaw=180
+place "VG_DecorationPrefabBase_TVBench Variant" - at -14.73 -3.39 h=6.197 sit yaw=270
+place "VG_DecorationPrefabBase_Armchair Variant" - at -12.65 -5.55 h=6.197 sit yaw=180
+place Placeable_Clock_Basic - at -3.23 -1.92 h=6.197 sit yaw=270
+place Painting_03 - at -9.90 -0.10 h=7.497 sit
+# --- end of the furniture
 save Saint Agnes Sanatorium

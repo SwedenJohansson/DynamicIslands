@@ -165,4 +165,15 @@ step open|Floor hatch|1|Open the hatch in the floor and the box under the hut
 quest done=The table is empty now. The islet will not come back.
 quest reward=TitaniumIngot*1;Cooked_Mackerel*2
 
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# cabin
+place Bed_Simple - at 29.69 -28.80 h=-11.987 sit yaw=90
+place "VG_DecorationPrefabBase_Desk Variant" - at 31.15 -25.95 h=-11.987 sit yaw=90
+place Placeable_OpenBook - at 31.15 -26.21 h=-11.174 sit yaw=90
+place Placeable_Lantern_Metal - at 31.27 -25.63 h=-11.174 sit yaw=262
+place "VG_DecorationPrefabBase_Closet Variant" - at 28.56 -27.61 h=-11.987 sit yaw=270
+place Placeable_Chair_Wood - at 29.14 -25.35 h=-11.987 sit yaw=180
+place Painting_05 - at 31.40 -29.70 h=-10.837 sit yaw=90
+place "VG_DecorationPrefabBase_Clock Variant" - at 28.59 -29.45 h=-10.387 sit yaw=270
+# --- end of the furniture
 save The Returning Islet

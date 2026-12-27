@@ -288,4 +288,17 @@ step blueprint|Blueprint_ZiplineTool|1|Take the zipline tool plans from the rare
 quest done=The vault gives up the Corps' rarest plans - and their map: Hightide Harbor, a fishing town on stilts, where the fleet went.
 quest reward=Plank*6;Plastic*6;Rope*2
 
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# derelict
+place Cabinet_01 - at -2.08 -10.13 h=-2.490 sit yaw=90
+place Bed_Simple - at -3.18 -15.68 h=-2.490 sit yaw=270
+place VP_MovingBox01 - at -7.25 -8.07 h=-2.490 sit yaw=90
+place "Balboa_DecorationPrefabBase_Trash Bag 1" - at -7.63 -8.96 h=-2.490 sit yaw=90
+place Table_Common_01 - at -5.36 -12.76 h=-2.490 sit yaw=90
+place Placeable_Chair_Basic - at -4.51 -12.32 h=-2.490 sit yaw=270
+place WBottle_01 - at -5.08 -13.05 h=-1.586 sit yaw=349
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -5.48 -12.97 h=-1.586 sit yaw=188
+place Placeable_Chair_Basic - at -2.30 -14.43 h=-2.490 sit yaw=270
+place Painting_03 - at -6.11 -7.57 h=-1.290 sit
+# --- end of the furniture
 save The Sunken Archive

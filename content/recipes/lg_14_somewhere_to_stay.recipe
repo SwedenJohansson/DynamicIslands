@@ -228,6 +228,76 @@ clear from 10 12 to 9 2 r=3
 clear from 9 2 to 12 -6 r=3
 clear from 19 -6 to 30 -6 r=3
 clear from 0 4 to -11 -4 r=3
+# (531) a ramp from the workshop yard down to the east beach
+brush flatten at 37.50 -2.00 r=3 s=20 frames=250 h=6.20
+brush flatten at 38.50 -1.30 r=3 s=20 frames=250 h=6.00
+brush flatten at 39.50 -0.60 r=3 s=20 frames=250 h=5.80
+brush flatten at 40.50 0.10 r=3 s=20 frames=250 h=5.60
+brush flatten at 41.50 0.80 r=3 s=20 frames=250 h=5.40
+brush flatten at 42.50 1.50 r=3 s=20 frames=250 h=5.20
+brush flatten at 43.30 2.40 r=3 s=20 frames=250 h=4.82
+brush flatten at 44.10 3.30 r=3 s=20 frames=250 h=4.44
+brush flatten at 44.90 4.20 r=3 s=20 frames=250 h=4.06
+brush flatten at 45.70 5.10 r=3 s=20 frames=250 h=3.68
+brush flatten at 46.50 6.00 r=3 s=20 frames=250 h=3.30
+brush flatten at 46.90 7.10 r=3 s=20 frames=250 h=2.88
+brush flatten at 47.30 8.20 r=3 s=20 frames=250 h=2.46
+brush flatten at 47.70 9.30 r=3 s=20 frames=250 h=2.04
+brush flatten at 48.10 10.40 r=3 s=20 frames=250 h=1.62
+brush flatten at 48.50 11.50 r=3 s=20 frames=250 h=1.20
+brush smooth at 41.10 -2.20 r=3.4 s=5 frames=30
+brush smooth at 42.10 -1.50 r=3.4 s=5 frames=30
+brush smooth at 43.10 -0.80 r=3.4 s=5 frames=30
+brush smooth at 44.10 -0.10 r=3.4 s=5 frames=30
+brush smooth at 44.90 0.80 r=3.4 s=5 frames=30
+brush smooth at 45.70 1.70 r=3.4 s=5 frames=30
+brush smooth at 46.50 2.60 r=3.4 s=5 frames=30
+brush smooth at 47.30 3.50 r=3.4 s=5 frames=30
+brush smooth at 48.10 4.40 r=3.4 s=5 frames=30
+brush smooth at 48.50 5.50 r=3.4 s=5 frames=30
+brush smooth at 48.90 6.60 r=3.4 s=5 frames=30
+brush smooth at 49.30 7.70 r=3.4 s=5 frames=30
+brush smooth at 49.70 8.80 r=3.4 s=5 frames=30
+brush smooth at 50.10 9.90 r=3.4 s=5 frames=30
+brush flatten at 37.50 -2.00 r=2.4 s=20 frames=250 h=6.20
+brush flatten at 38.50 -1.30 r=2.4 s=20 frames=250 h=6.00
+brush flatten at 39.50 -0.60 r=2.4 s=20 frames=250 h=5.80
+brush flatten at 40.50 0.10 r=2.4 s=20 frames=250 h=5.60
+brush flatten at 41.50 0.80 r=2.4 s=20 frames=250 h=5.40
+brush flatten at 42.50 1.50 r=2.4 s=20 frames=250 h=5.20
+brush flatten at 43.30 2.40 r=2.4 s=20 frames=250 h=4.82
+brush flatten at 44.10 3.30 r=2.4 s=20 frames=250 h=4.44
+brush flatten at 44.90 4.20 r=2.4 s=20 frames=250 h=4.06
+brush flatten at 45.70 5.10 r=2.4 s=20 frames=250 h=3.68
+brush flatten at 46.50 6.00 r=2.4 s=20 frames=250 h=3.30
+brush flatten at 46.90 7.10 r=2.4 s=20 frames=250 h=2.88
+brush flatten at 47.30 8.20 r=2.4 s=20 frames=250 h=2.46
+brush flatten at 47.70 9.30 r=2.4 s=20 frames=250 h=2.04
+brush flatten at 48.10 10.40 r=2.4 s=20 frames=250 h=1.62
+brush flatten at 48.50 11.50 r=2.4 s=20 frames=250 h=1.20
+brush sand at 37.50 -2.00 r=1.7 s=10 frames=14
+brush sand at 38.50 -1.30 r=1.7 s=10 frames=14
+brush sand at 39.50 -0.60 r=1.7 s=10 frames=14
+brush sand at 40.50 0.10 r=1.7 s=10 frames=14
+brush sand at 41.50 0.80 r=1.7 s=10 frames=14
+brush sand at 42.50 1.50 r=1.7 s=10 frames=14
+brush sand at 43.30 2.40 r=1.7 s=10 frames=14
+brush sand at 44.10 3.30 r=1.7 s=10 frames=14
+brush sand at 44.90 4.20 r=1.7 s=10 frames=14
+brush sand at 45.70 5.10 r=1.7 s=10 frames=14
+brush sand at 46.50 6.00 r=1.7 s=10 frames=14
+brush sand at 46.90 7.10 r=1.7 s=10 frames=14
+brush sand at 47.30 8.20 r=1.7 s=10 frames=14
+brush sand at 47.70 9.30 r=1.7 s=10 frames=14
+brush sand at 48.10 10.40 r=1.7 s=10 frames=14
+brush sand at 48.50 11.50 r=1.7 s=10 frames=14
+clear from 37.5 -2 to 42.5 1.5 r=3
+clear from 42.5 1.5 to 46.5 6 r=3
+clear from 46.5 6 to 48.5 11.5 r=3
+clear from 48.5 11.5 to 53 2 r=3
+clear from 30 -6 to 37.5 -2 r=2.6
+clear at 53 2 r=5 all
+clear from 54 2 to 86 2 r=4 all
 brush flatten at -76.1 51.4 r=19 s=20 frames=600 h=-22
 brush flatten at -82.5 40.3 r=19 s=20 frames=600 h=-22
 brush flatten at -74.4 46.7 r=16.5 s=20 frames=600 h=-15
@@ -1634,28 +1704,28 @@ call lg_box x=7.8 y=1.6 z=3.1 w=0.16 h=4.2 d=0.16 al=frame
 call lg_box x=-3.9 y=3.375 z=-3.1 w=7.813 h=0.035 d=0.05 al=mrope2 yaw=0 roll=-3.302
 call lg_box x=3.9 y=3.375 z=-3.1 w=7.813 h=0.035 d=0.05 al=mrope2 yaw=0 roll=3.302
 call lg_disc x=-5.2 y=3.25 z=-3.1 d=0.24 t=0.28 al=plamp2 tilt=0 yaw=0
-place Story_Light lm_feast at -5.2 -3.1 y=3 yaw=0
+place Story_Light lm_feast_b at -5.2 -3.1 y=3 yaw=0
 call lg_disc x=-2.6 y=3.1 z=-3.1 d=0.24 t=0.28 al=plamp1 tilt=0 yaw=0
-place Story_Light lm_feast at -2.6 -3.1 y=2.85 yaw=0
+place Story_Light lm_feast_b at -2.6 -3.1 y=2.85 yaw=0
 call lg_disc x=0 y=2.95 z=-3.1 d=0.24 t=0.28 al=plamp0 tilt=0 yaw=0
-place Story_Light lm_feast at 0 -3.1 y=2.7 yaw=0
+place Story_Light lm_feast_b at 0 -3.1 y=2.7 yaw=0
 call lg_disc x=2.6 y=3.1 z=-3.1 d=0.24 t=0.28 al=plamp2 tilt=0 yaw=0
-place Story_Light lm_feast at 2.6 -3.1 y=2.85 yaw=0
+place Story_Light lm_feast_b at 2.6 -3.1 y=2.85 yaw=0
 call lg_disc x=5.2 y=3.25 z=-3.1 d=0.24 t=0.28 al=plamp1 tilt=0 yaw=0
-place Story_Light lm_feast at 5.2 -3.1 y=3 yaw=0
+place Story_Light lm_feast_b at 5.2 -3.1 y=3 yaw=0
 call lg_box x=-3.9 y=3.375 z=3.1 w=7.813 h=0.035 d=0.05 al=mrope2 yaw=0 roll=-3.302
 call lg_box x=3.9 y=3.375 z=3.1 w=7.813 h=0.035 d=0.05 al=mrope2 yaw=0 roll=3.302
 call lg_disc x=-5.2 y=3.25 z=3.1 d=0.24 t=0.28 al=plamp2 tilt=0 yaw=0
-place Story_Light lm_feast at -5.2 3.1 y=3 yaw=0
+place Story_Light lm_feast_b at -5.2 3.1 y=3 yaw=0
 call lg_disc x=-2.6 y=3.1 z=3.1 d=0.24 t=0.28 al=plamp1 tilt=0 yaw=0
-place Story_Light lm_feast at -2.6 3.1 y=2.85 yaw=0
+place Story_Light lm_feast_b at -2.6 3.1 y=2.85 yaw=0
 call lg_disc x=0 y=2.95 z=3.1 d=0.24 t=0.28 al=plamp0 tilt=0 yaw=0
-place Story_Light lm_feast at 0 3.1 y=2.7 yaw=0
+place Story_Light lm_feast_b at 0 3.1 y=2.7 yaw=0
 call lg_disc x=2.6 y=3.1 z=3.1 d=0.24 t=0.28 al=plamp2 tilt=0 yaw=0
-place Story_Light lm_feast at 2.6 3.1 y=2.85 yaw=0
+place Story_Light lm_feast_b at 2.6 3.1 y=2.85 yaw=0
 call lg_disc x=5.2 y=3.25 z=3.1 d=0.24 t=0.28 al=plamp1 tilt=0 yaw=0
-place Story_Light lm_feast at 5.2 3.1 y=3 yaw=0
-prop lm_feast light.bare=1
+place Story_Light lm_feast_b at 5.2 3.1 y=3 yaw=0
+prop lm_feast_b light.bare=1
 place Placeable_CookingPot - at 8.9 -2.4 y=0 yaw=180
 place Zone_Trigger supper at 0 -1.9 y=1 yaw=0
 prop supper obj.name=supper
@@ -1826,7 +1896,471 @@ prop ch5 cam.path=comehome
 prop ch5 cam.order=5
 prop ch5 cam.speed=7
 prop ch5 cam.look=the empty chair
+# --- the fifteenth square: a road of lamps that comes up out of the sea ----------------------------------------------------
+push at 0 0 h=0
+call lg_box x=55 y=-3.81 z=2 w=1.6 h=1.18 d=1.6 al=road1
+call lg_box x=55 y=-3.16 z=2 w=1.72 h=0.12 d=1.72 al=roadt1
+call lg_box x=55 y=-2.575 z=1.34 w=0.1 h=1.05 d=0.1 al=roadp1
+call lg_box x=55 y=-1.875 z=1.34 w=0.3 h=0.35 d=0.3 al=roadl1
+call lg_box x=55 y=-1.67 z=1.34 w=0.38 h=0.06 d=0.38 al=roadp1
+prop road1 obj.name=road1
+prop road1 beh.move=0,3.4,0
+prop road1 beh.moveTime=1.7
+prop road1 beh.moveMode=switch
+prop road1 beh.rumble=0.5
+prop roadt1 obj.name=road1
+prop roadt1 beh.move=0,3.4,0
+prop roadt1 beh.moveTime=1.7
+prop roadt1 beh.moveMode=switch
+prop roadt1 beh.rumble=0.5
+prop roadp1 obj.name=road1
+prop roadp1 beh.move=0,3.4,0
+prop roadp1 beh.moveTime=1.7
+prop roadp1 beh.moveMode=switch
+prop roadp1 beh.rumble=0.5
+prop roadl1 obj.name=road1
+prop roadl1 beh.move=0,3.4,0
+prop roadl1 beh.moveTime=1.7
+prop roadl1 beh.moveMode=switch
+prop roadl1 beh.rumble=0.5
+call lg_box x=56.78 y=-4.035 z=2.57 w=1.6 h=2.13 d=1.6 al=road2
+call lg_box x=56.78 y=-2.91 z=2.57 w=1.72 h=0.12 d=1.72 al=roadt2
+call lg_box x=56.78 y=-2.325 z=3.23 w=0.1 h=1.05 d=0.1 al=roadp2
+call lg_box x=56.78 y=-1.625 z=3.23 w=0.3 h=0.35 d=0.3 al=roadl2
+call lg_box x=56.78 y=-1.42 z=3.23 w=0.38 h=0.06 d=0.38 al=roadp2
+prop road2 obj.name=road2
+prop road2 beh.move=0,3.4,0
+prop road2 beh.moveTime=1.7
+prop road2 beh.moveMode=switch
+prop road2 beh.rumble=0.5
+prop roadt2 obj.name=road2
+prop roadt2 beh.move=0,3.4,0
+prop roadt2 beh.moveTime=1.7
+prop roadt2 beh.moveMode=switch
+prop roadt2 beh.rumble=0.5
+prop roadp2 obj.name=road2
+prop roadp2 beh.move=0,3.4,0
+prop roadp2 beh.moveTime=1.7
+prop roadp2 beh.moveMode=switch
+prop roadp2 beh.rumble=0.5
+prop roadl2 obj.name=road2
+prop roadl2 beh.move=0,3.4,0
+prop roadl2 beh.moveTime=1.7
+prop roadl2 beh.moveMode=switch
+prop roadl2 beh.rumble=0.5
+place Story_Light lm_road1 at 56.78 3.23 y=1.65 yaw=0
+prop lm_road1 obj.name=Lamp
+prop lm_road1 light.group=road1
+prop lm_road1 light.on=0
+call lg_box x=58.56 y=-4.26 z=3.024 w=1.6 h=3.08 d=1.6 al=road3
+call lg_box x=58.56 y=-2.66 z=3.024 w=1.72 h=0.12 d=1.72 al=roadt3
+call lg_box x=58.56 y=-2.075 z=2.364 w=0.1 h=1.05 d=0.1 al=roadp3
+call lg_box x=58.56 y=-1.375 z=2.364 w=0.3 h=0.35 d=0.3 al=roadl3
+call lg_box x=58.56 y=-1.17 z=2.364 w=0.38 h=0.06 d=0.38 al=roadp3
+prop road3 obj.name=road3
+prop road3 beh.move=0,3.4,0
+prop road3 beh.moveTime=1.7
+prop road3 beh.moveMode=switch
+prop road3 beh.rumble=0.5
+prop roadt3 obj.name=road3
+prop roadt3 beh.move=0,3.4,0
+prop roadt3 beh.moveTime=1.7
+prop roadt3 beh.moveMode=switch
+prop roadt3 beh.rumble=0.5
+prop roadp3 obj.name=road3
+prop roadp3 beh.move=0,3.4,0
+prop roadp3 beh.moveTime=1.7
+prop roadp3 beh.moveMode=switch
+prop roadp3 beh.rumble=0.5
+prop roadl3 obj.name=road3
+prop roadl3 beh.move=0,3.4,0
+prop roadl3 beh.moveTime=1.7
+prop roadl3 beh.moveMode=switch
+prop roadl3 beh.rumble=0.5
+call lg_box x=60.34 y=-4.485 z=3.272 w=1.6 h=3.83 d=1.6 al=road4
+call lg_box x=60.34 y=-2.51 z=3.272 w=1.72 h=0.12 d=1.72 al=roadt4
+call lg_box x=60.34 y=-1.925 z=3.932 w=0.1 h=1.05 d=0.1 al=roadp4
+call lg_box x=60.34 y=-1.225 z=3.932 w=0.3 h=0.35 d=0.3 al=roadl4
+call lg_box x=60.34 y=-1.02 z=3.932 w=0.38 h=0.06 d=0.38 al=roadp4
+prop road4 obj.name=road4
+prop road4 beh.move=0,3.4,0
+prop road4 beh.moveTime=1.7
+prop road4 beh.moveMode=switch
+prop road4 beh.rumble=0.5
+prop roadt4 obj.name=road4
+prop roadt4 beh.move=0,3.4,0
+prop roadt4 beh.moveTime=1.7
+prop roadt4 beh.moveMode=switch
+prop roadt4 beh.rumble=0.5
+prop roadp4 obj.name=road4
+prop roadp4 beh.move=0,3.4,0
+prop roadp4 beh.moveTime=1.7
+prop roadp4 beh.moveMode=switch
+prop roadp4 beh.rumble=0.5
+prop roadl4 obj.name=road4
+prop roadl4 beh.move=0,3.4,0
+prop roadl4 beh.moveTime=1.7
+prop roadl4 beh.moveMode=switch
+prop roadl4 beh.rumble=0.5
+place Story_Light lm_road0 at 60.34 3.932 y=2.05 yaw=0
+prop lm_road0 obj.name=Lamp
+prop lm_road0 light.group=road0
+prop lm_road0 light.on=0
+call lg_box x=62.12 y=-4.735 z=3.261 w=1.6 h=4.33 d=1.6 al=road5
+call lg_box x=62.12 y=-2.51 z=3.261 w=1.72 h=0.12 d=1.72 al=roadt5
+call lg_box x=62.12 y=-1.925 z=2.601 w=0.1 h=1.05 d=0.1 al=roadp5
+call lg_box x=62.12 y=-1.225 z=2.601 w=0.3 h=0.35 d=0.3 al=roadl5
+call lg_box x=62.12 y=-1.02 z=2.601 w=0.38 h=0.06 d=0.38 al=roadp5
+prop road5 obj.name=road5
+prop road5 beh.move=0,3.4,0
+prop road5 beh.moveTime=1.7
+prop road5 beh.moveMode=switch
+prop road5 beh.rumble=0.5
+prop roadt5 obj.name=road5
+prop roadt5 beh.move=0,3.4,0
+prop roadt5 beh.moveTime=1.7
+prop roadt5 beh.moveMode=switch
+prop roadt5 beh.rumble=0.5
+prop roadp5 obj.name=road5
+prop roadp5 beh.move=0,3.4,0
+prop roadp5 beh.moveTime=1.7
+prop roadp5 beh.moveMode=switch
+prop roadp5 beh.rumble=0.5
+prop roadl5 obj.name=road5
+prop roadl5 beh.move=0,3.4,0
+prop roadl5 beh.moveTime=1.7
+prop roadl5 beh.moveMode=switch
+prop roadl5 beh.rumble=0.5
+call lg_box x=63.9 y=-5.085 z=2.996 w=1.6 h=5.03 d=1.6 al=road6
+call lg_box x=63.9 y=-2.51 z=2.996 w=1.72 h=0.12 d=1.72 al=roadt6
+call lg_box x=63.9 y=-1.925 z=3.656 w=0.1 h=1.05 d=0.1 al=roadp6
+call lg_box x=63.9 y=-1.225 z=3.656 w=0.3 h=0.35 d=0.3 al=roadl6
+call lg_box x=63.9 y=-1.02 z=3.656 w=0.38 h=0.06 d=0.38 al=roadp6
+prop road6 obj.name=road6
+prop road6 beh.move=0,3.4,0
+prop road6 beh.moveTime=1.7
+prop road6 beh.moveMode=switch
+prop road6 beh.rumble=0.5
+prop roadt6 obj.name=road6
+prop roadt6 beh.move=0,3.4,0
+prop roadt6 beh.moveTime=1.7
+prop roadt6 beh.moveMode=switch
+prop roadt6 beh.rumble=0.5
+prop roadp6 obj.name=road6
+prop roadp6 beh.move=0,3.4,0
+prop roadp6 beh.moveTime=1.7
+prop roadp6 beh.moveMode=switch
+prop roadp6 beh.rumble=0.5
+prop roadl6 obj.name=road6
+prop roadl6 beh.move=0,3.4,0
+prop roadl6 beh.moveTime=1.7
+prop roadl6 beh.moveMode=switch
+prop roadl6 beh.rumble=0.5
+place Story_Light lm_road2 at 63.9 3.656 y=2.05 yaw=0
+prop lm_road2 obj.name=Lamp
+prop lm_road2 light.group=road2
+prop lm_road2 light.on=0
+call lg_box x=65.68 y=-5.485 z=2.529 w=1.6 h=5.83 d=1.6 al=road7
+call lg_box x=65.68 y=-2.51 z=2.529 w=1.72 h=0.12 d=1.72 al=roadt7
+call lg_box x=65.68 y=-1.925 z=1.869 w=0.1 h=1.05 d=0.1 al=roadp7
+call lg_box x=65.68 y=-1.225 z=1.869 w=0.3 h=0.35 d=0.3 al=roadl7
+call lg_box x=65.68 y=-1.02 z=1.869 w=0.38 h=0.06 d=0.38 al=roadp7
+prop road7 obj.name=road7
+prop road7 beh.move=0,3.4,0
+prop road7 beh.moveTime=1.7
+prop road7 beh.moveMode=switch
+prop road7 beh.rumble=0.5
+prop roadt7 obj.name=road7
+prop roadt7 beh.move=0,3.4,0
+prop roadt7 beh.moveTime=1.7
+prop roadt7 beh.moveMode=switch
+prop roadt7 beh.rumble=0.5
+prop roadp7 obj.name=road7
+prop roadp7 beh.move=0,3.4,0
+prop roadp7 beh.moveTime=1.7
+prop roadp7 beh.moveMode=switch
+prop roadp7 beh.rumble=0.5
+prop roadl7 obj.name=road7
+prop roadl7 beh.move=0,3.4,0
+prop roadl7 beh.moveTime=1.7
+prop roadl7 beh.moveMode=switch
+prop roadl7 beh.rumble=0.5
+call lg_box x=67.46 y=-5.785 z=1.955 w=1.6 h=6.43 d=1.6 al=road8
+call lg_box x=67.46 y=-2.51 z=1.955 w=1.72 h=0.12 d=1.72 al=roadt8
+call lg_box x=67.46 y=-1.925 z=2.615 w=0.1 h=1.05 d=0.1 al=roadp8
+call lg_box x=67.46 y=-1.225 z=2.615 w=0.3 h=0.35 d=0.3 al=roadl8
+call lg_box x=67.46 y=-1.02 z=2.615 w=0.38 h=0.06 d=0.38 al=roadp8
+prop road8 obj.name=road8
+prop road8 beh.move=0,3.4,0
+prop road8 beh.moveTime=1.7
+prop road8 beh.moveMode=switch
+prop road8 beh.rumble=0.5
+prop roadt8 obj.name=road8
+prop roadt8 beh.move=0,3.4,0
+prop roadt8 beh.moveTime=1.7
+prop roadt8 beh.moveMode=switch
+prop roadt8 beh.rumble=0.5
+prop roadp8 obj.name=road8
+prop roadp8 beh.move=0,3.4,0
+prop roadp8 beh.moveTime=1.7
+prop roadp8 beh.moveMode=switch
+prop roadp8 beh.rumble=0.5
+prop roadl8 obj.name=road8
+prop roadl8 beh.move=0,3.4,0
+prop roadl8 beh.moveTime=1.7
+prop roadl8 beh.moveMode=switch
+prop roadl8 beh.rumble=0.5
+place Story_Light lm_road1 at 67.46 2.615 y=2.05 yaw=0
+prop lm_road1 obj.name=Lamp
+prop lm_road1 light.group=road1
+prop lm_road1 light.on=0
+call lg_box x=69.24 y=-6.085 z=1.39 w=1.6 h=7.03 d=1.6 al=road9
+call lg_box x=69.24 y=-2.51 z=1.39 w=1.72 h=0.12 d=1.72 al=roadt9
+call lg_box x=69.24 y=-1.925 z=0.73 w=0.1 h=1.05 d=0.1 al=roadp9
+call lg_box x=69.24 y=-1.225 z=0.73 w=0.3 h=0.35 d=0.3 al=roadl9
+call lg_box x=69.24 y=-1.02 z=0.73 w=0.38 h=0.06 d=0.38 al=roadp9
+prop road9 obj.name=road9
+prop road9 beh.move=0,3.4,0
+prop road9 beh.moveTime=1.7
+prop road9 beh.moveMode=switch
+prop road9 beh.rumble=0.5
+prop roadt9 obj.name=road9
+prop roadt9 beh.move=0,3.4,0
+prop roadt9 beh.moveTime=1.7
+prop roadt9 beh.moveMode=switch
+prop roadt9 beh.rumble=0.5
+prop roadp9 obj.name=road9
+prop roadp9 beh.move=0,3.4,0
+prop roadp9 beh.moveTime=1.7
+prop roadp9 beh.moveMode=switch
+prop roadp9 beh.rumble=0.5
+prop roadl9 obj.name=road9
+prop roadl9 beh.move=0,3.4,0
+prop roadl9 beh.moveTime=1.7
+prop roadl9 beh.moveMode=switch
+prop roadl9 beh.rumble=0.5
+call lg_box x=71.02 y=-6.385 z=0.948 w=1.6 h=7.63 d=1.6 al=road10
+call lg_box x=71.02 y=-2.51 z=0.948 w=1.72 h=0.12 d=1.72 al=roadt10
+call lg_box x=71.02 y=-1.925 z=1.608 w=0.1 h=1.05 d=0.1 al=roadp10
+call lg_box x=71.02 y=-1.225 z=1.608 w=0.3 h=0.35 d=0.3 al=roadl10
+call lg_box x=71.02 y=-1.02 z=1.608 w=0.38 h=0.06 d=0.38 al=roadp10
+prop road10 obj.name=road10
+prop road10 beh.move=0,3.4,0
+prop road10 beh.moveTime=1.7
+prop road10 beh.moveMode=switch
+prop road10 beh.rumble=0.5
+prop roadt10 obj.name=road10
+prop roadt10 beh.move=0,3.4,0
+prop roadt10 beh.moveTime=1.7
+prop roadt10 beh.moveMode=switch
+prop roadt10 beh.rumble=0.5
+prop roadp10 obj.name=road10
+prop roadp10 beh.move=0,3.4,0
+prop roadp10 beh.moveTime=1.7
+prop roadp10 beh.moveMode=switch
+prop roadp10 beh.rumble=0.5
+prop roadl10 obj.name=road10
+prop roadl10 beh.move=0,3.4,0
+prop roadl10 beh.moveTime=1.7
+prop roadl10 beh.moveMode=switch
+prop roadl10 beh.rumble=0.5
+place Story_Light lm_road0 at 71.02 1.608 y=2.05 yaw=0
+prop lm_road0 light.bare=1
+prop lm_road0 obj.name=Lamp
+prop lm_road0 light.group=road0
+prop lm_road0 light.on=0
+call lg_box x=72.8 y=-6.685 z=0.72 w=1.6 h=8.23 d=1.6 al=road11
+call lg_box x=72.8 y=-2.51 z=0.72 w=1.72 h=0.12 d=1.72 al=roadt11
+call lg_box x=72.8 y=-1.925 z=0.06 w=0.1 h=1.05 d=0.1 al=roadp11
+call lg_box x=72.8 y=-1.225 z=0.06 w=0.3 h=0.35 d=0.3 al=roadl11
+call lg_box x=72.8 y=-1.02 z=0.06 w=0.38 h=0.06 d=0.38 al=roadp11
+prop road11 obj.name=road11
+prop road11 beh.move=0,3.4,0
+prop road11 beh.moveTime=1.7
+prop road11 beh.moveMode=switch
+prop road11 beh.rumble=0.5
+prop roadt11 obj.name=road11
+prop roadt11 beh.move=0,3.4,0
+prop roadt11 beh.moveTime=1.7
+prop roadt11 beh.moveMode=switch
+prop roadt11 beh.rumble=0.5
+prop roadp11 obj.name=road11
+prop roadp11 beh.move=0,3.4,0
+prop roadp11 beh.moveTime=1.7
+prop roadp11 beh.moveMode=switch
+prop roadp11 beh.rumble=0.5
+prop roadl11 obj.name=road11
+prop roadl11 beh.move=0,3.4,0
+prop roadl11 beh.moveTime=1.7
+prop roadl11 beh.moveMode=switch
+prop roadl11 beh.rumble=0.5
+call lg_box x=74.58 y=-7.035 z=0.75 w=1.6 h=8.93 d=1.6 al=road12
+call lg_box x=74.58 y=-2.51 z=0.75 w=1.72 h=0.12 d=1.72 al=roadt12
+call lg_box x=74.58 y=-1.925 z=1.41 w=0.1 h=1.05 d=0.1 al=roadp12
+call lg_box x=74.58 y=-1.225 z=1.41 w=0.3 h=0.35 d=0.3 al=roadl12
+call lg_box x=74.58 y=-1.02 z=1.41 w=0.38 h=0.06 d=0.38 al=roadp12
+prop road12 obj.name=road12
+prop road12 beh.move=0,3.4,0
+prop road12 beh.moveTime=1.7
+prop road12 beh.moveMode=switch
+prop road12 beh.rumble=0.5
+prop roadt12 obj.name=road12
+prop roadt12 beh.move=0,3.4,0
+prop roadt12 beh.moveTime=1.7
+prop roadt12 beh.moveMode=switch
+prop roadt12 beh.rumble=0.5
+prop roadp12 obj.name=road12
+prop roadp12 beh.move=0,3.4,0
+prop roadp12 beh.moveTime=1.7
+prop roadp12 beh.moveMode=switch
+prop roadp12 beh.rumble=0.5
+prop roadl12 obj.name=road12
+prop roadl12 beh.move=0,3.4,0
+prop roadl12 beh.moveTime=1.7
+prop roadl12 beh.moveMode=switch
+prop roadl12 beh.rumble=0.5
+place Story_Light lm_road2 at 74.58 1.41 y=2.05 yaw=0
+prop lm_road2 light.bare=1
+prop lm_road2 obj.name=Lamp
+prop lm_road2 light.group=road2
+prop lm_road2 light.on=0
+call lg_box x=76.36 y=-7.385 z=1.034 w=1.6 h=9.63 d=1.6 al=road13
+call lg_box x=76.36 y=-2.51 z=1.034 w=1.72 h=0.12 d=1.72 al=roadt13
+call lg_box x=76.36 y=-1.925 z=0.374 w=0.1 h=1.05 d=0.1 al=roadp13
+call lg_box x=76.36 y=-1.225 z=0.374 w=0.3 h=0.35 d=0.3 al=roadl13
+call lg_box x=76.36 y=-1.02 z=0.374 w=0.38 h=0.06 d=0.38 al=roadp13
+prop road13 obj.name=road13
+prop road13 beh.move=0,3.4,0
+prop road13 beh.moveTime=1.7
+prop road13 beh.moveMode=switch
+prop road13 beh.rumble=0.5
+prop roadt13 obj.name=road13
+prop roadt13 beh.move=0,3.4,0
+prop roadt13 beh.moveTime=1.7
+prop roadt13 beh.moveMode=switch
+prop roadt13 beh.rumble=0.5
+prop roadp13 obj.name=road13
+prop roadp13 beh.move=0,3.4,0
+prop roadp13 beh.moveTime=1.7
+prop roadp13 beh.moveMode=switch
+prop roadp13 beh.rumble=0.5
+prop roadl13 obj.name=road13
+prop roadl13 beh.move=0,3.4,0
+prop roadl13 beh.moveTime=1.7
+prop roadl13 beh.moveMode=switch
+prop roadl13 beh.rumble=0.5
+call lg_box x=78.14 y=-7.835 z=1.513 w=1.6 h=10.53 d=1.6 al=road14
+call lg_box x=78.14 y=-2.51 z=1.513 w=1.72 h=0.12 d=1.72 al=roadt14
+call lg_box x=78.14 y=-1.925 z=2.173 w=0.1 h=1.05 d=0.1 al=roadp14
+call lg_box x=78.14 y=-1.225 z=2.173 w=0.3 h=0.35 d=0.3 al=roadl14
+call lg_box x=78.14 y=-1.02 z=2.173 w=0.38 h=0.06 d=0.38 al=roadp14
+prop road14 obj.name=road14
+prop road14 beh.move=0,3.4,0
+prop road14 beh.moveTime=1.7
+prop road14 beh.moveMode=switch
+prop road14 beh.rumble=0.5
+prop roadt14 obj.name=road14
+prop roadt14 beh.move=0,3.4,0
+prop roadt14 beh.moveTime=1.7
+prop roadt14 beh.moveMode=switch
+prop roadt14 beh.rumble=0.5
+prop roadp14 obj.name=road14
+prop roadp14 beh.move=0,3.4,0
+prop roadp14 beh.moveTime=1.7
+prop roadp14 beh.moveMode=switch
+prop roadp14 beh.rumble=0.5
+prop roadl14 obj.name=road14
+prop roadl14 beh.move=0,3.4,0
+prop roadl14 beh.moveTime=1.7
+prop roadl14 beh.moveMode=switch
+prop roadl14 beh.rumble=0.5
+place Story_Light lm_road1 at 78.14 2.173 y=2.05 yaw=0
+prop lm_road1 light.bare=1
+prop lm_road1 obj.name=Lamp
+prop lm_road1 light.group=road1
+prop lm_road1 light.on=0
+call lg_box x=81.750 y=-13.850 z=1.513 w=5.2 h=7.500 d=5.2 al=road15
+call lg_box x=81.750 y=-6.350 z=1.513 w=5.2 h=7.500 d=5.2 al=road15
+call lg_box x=81.75 y=-2.525 z=1.513 w=5.5 h=0.15 d=5.5 al=sq15
+call lg_box x=79.225 y=-2.442 z=1.513 w=0.15 h=0.015 d=5.2 al=sq15y
+call lg_box x=84.275 y=-2.442 z=1.513 w=0.15 h=0.015 d=5.2 al=sq15y
+call lg_box x=81.75 y=-2.442 z=-1.012 w=4.9 h=0.015 d=0.15 al=sq15y
+call lg_box x=81.75 y=-2.442 z=4.038 w=4.9 h=0.015 d=0.15 al=sq15y
+call lg_box x=81.15 y=-2.442 z=2.063 w=1.6 h=0.015 d=0.24 al=sq15y
+call lg_box x=81.83 y=-2.442 z=1.063 w=0.24 h=0.015 d=0.9 al=sq15y
+call lg_box x=81.49 y=-2.442 z=1.393 w=0.45 h=0.015 d=0.24 al=sq15y
+call lg_box x=81.15 y=-2.442 z=1.063 w=0.24 h=0.015 d=0.9 al=sq15y
+call lg_box x=80.81 y=-2.442 z=0.733 w=0.45 h=0.015 d=0.24 al=sq15y
+call lg_box x=80.47 y=-2.442 z=1.063 w=0.24 h=0.015 d=0.9 al=sq15y
+call lg_box x=79.45 y=-1.675 z=-0.787 w=0.14 h=1.55 d=0.14 al=roadp15
+call lg_box x=79.45 y=-0.675 z=-0.787 w=0.4 h=0.45 d=0.4 al=roadl15
+call lg_box x=79.45 y=-0.415 z=-0.787 w=0.5 h=0.07 d=0.5 al=roadp15
+call lg_box x=79.45 y=-1.675 z=3.813 w=0.14 h=1.55 d=0.14 al=roadp15
+call lg_box x=79.45 y=-0.675 z=3.813 w=0.4 h=0.45 d=0.4 al=roadl15
+call lg_box x=79.45 y=-0.415 z=3.813 w=0.5 h=0.07 d=0.5 al=roadp15
+call lg_box x=84.05 y=-1.675 z=-0.787 w=0.14 h=1.55 d=0.14 al=roadp15
+call lg_box x=84.05 y=-0.675 z=-0.787 w=0.4 h=0.45 d=0.4 al=roadl15
+call lg_box x=84.05 y=-0.415 z=-0.787 w=0.5 h=0.07 d=0.5 al=roadp15
+call lg_box x=84.05 y=-1.675 z=3.813 w=0.14 h=1.55 d=0.14 al=roadp15
+call lg_box x=84.05 y=-0.675 z=3.813 w=0.4 h=0.45 d=0.4 al=roadl15
+call lg_box x=84.05 y=-0.415 z=3.813 w=0.5 h=0.07 d=0.5 al=roadp15
+prop road15 obj.name=road15
+prop road15 beh.move=0,3.4,0
+prop road15 beh.moveTime=4
+prop road15 beh.moveMode=switch
+prop road15 beh.rumble=1.2
+prop sq15 obj.name=road15
+prop sq15 beh.move=0,3.4,0
+prop sq15 beh.moveTime=4
+prop sq15 beh.moveMode=switch
+prop sq15 beh.rumble=1.2
+prop sq15y obj.name=road15
+prop sq15y beh.move=0,3.4,0
+prop sq15y beh.moveTime=4
+prop sq15y beh.moveMode=switch
+prop sq15y beh.rumble=1.2
+prop roadp15 obj.name=road15
+prop roadp15 beh.move=0,3.4,0
+prop roadp15 beh.moveTime=4
+prop roadp15 beh.moveMode=switch
+prop roadp15 beh.rumble=1.2
+prop roadl15 obj.name=road15
+prop roadl15 beh.move=0,3.4,0
+prop roadl15 beh.moveTime=4
+prop roadl15 beh.moveMode=switch
+prop roadl15 beh.rumble=1.2
+place Story_Light lm_road9 at 81.75 1.513 y=3.2 yaw=0
+prop lm_road9 light.bare=1
+prop lm_road9 obj.name=Lamp
+prop lm_road9 light.group=road9
+prop lm_road9 light.on=0
+place Loot_Chest fifteenbox at 83.25 1.513 y=0.97 yaw=90
+prop fifteenbox obj.name=fifteen
+prop fifteenbox beh.hidden=1
+place Note_Paper fifteennote at 83.05 0.313 y=1.1 drop yaw=80
+prop fifteennote obj.name=fifteen
+prop fifteennote beh.hidden=1
+place Zone_Atmosphere roadflies at 77.75 1.513 y=2 yaw=0
+prop roadflies obj.name=fifteen
+prop roadflies beh.hidden=1
+prop roadflies atmo.particles=fireflies
+prop roadflies atmo.fogAmount=0
+prop roadflies atmo.lightAmount=0
+prop roadflies zone.radius=9
+place Zone_Trigger roadzone at 51.5 3 y=0.8 yaw=0
+prop roadzone obj.name=roadzone
+prop roadzone zone.radius=6
+prop roadzone zone.repeat=never
+prop roadzone if.enter=any\ntalked|Wren\nquest|9
+prop roadzone on.enter=signal||road\nmessage||The water out there has begun to move.\nplaysound||event:/exploring/obstacles/tangaroa/baydoor_slide|0.6|once\nwait|1\nopen|road1\nwait|0.55\nopen|road2\nwait|0.55\nopen|road3\nwait|0.55\nopen|road4\nwait|0.55\nopen|road5\nwait|0.55\nopen|road6\nwait|0.55\nopen|road7\nwait|0.55\nopen|road8\nwait|0.55\nopen|road9\nwait|0.55\nopen|road10\nwait|0.55\nopen|road11\nwait|0.55\nopen|road12\nwait|0.55\nopen|road13\nwait|0.55\nopen|road14\nwait|0.55\nwait|0.6\nlight|group:road0|on\nopen|road15\nlight|group:road1|on\nwait|1.5\nlight|group:road2|on\nwait|2.8\nlight|group:road9|on\nshow|fifteen\nsound||event:/crafting/horns/viking\nmessage||Fourteen stones, fourteen lamps. And at the end of them something that was never on any of the boards.
+pop
+place Story_Light lm_feast at 36 -4.6 ground
+place Story_Light lm_feast at 44.3 1.2 ground
+place Story_Light lm_feast at 49.8 9 ground
 # --- loot and plants -------------------------------------------------------------------------------------------------------
+loot fifteenbox TitaniumIngot*6;TradeToken*15;Battery*3;CircuitBoard*3;HealingSalve_Good*3
+prop fifteenbox note.title=The Fifteenth Square
+prop fifteenbox loot.refill=0
 loot pantry Raw_Potato*4;Raw_Beet*4;Egg*2;Strawberry*3
 prop pantry note.title=The Pantry
 loot mychest HealingSalve_Good*2;Placeable_Rug_Door*1;Placeable_TikiPole_Complete*1
@@ -1875,7 +2409,8 @@ place Creature_Turtle - at 38 -80 h=-2.5
 place Creature_Stingray - at -70 -30 h=-2.5
 clear at -12 50 r=1
 call nest x=-12 z=50 al=wnest14 items=Feather*5;TradeToken*1 msg="A nest beside the bench, and it is not afraid of the bench. Nobody who sits there ever shouts."
-# --- notes, and not one of them from Wren ----------------------------------------------------------------------------------
+# --- notes, and only the very last of them from Wren -----------------------------------------------------------------------
+note fifteennote The Fifteenth Square | You asked if there would be a fifteenth.\n\nHere it is. It has got no riddle on it, and no door, and nobody hides. Turn round. That is the whole of it.\n\nThat is what I wanted to have when I was seven: somewhere to stand, a little way out, from where one can see that the light is on.\n\nIt is always your turn.\n\n(A small bird, in yellow chalk.)
 note ropesign To the Jetty | For when you can't be bothered with the path.\n\nHook on, and let go over the planks. I am seventy-eight and I do it twice a day.\nB. Q.
 note pcard A Card from B. Quill | There is a parcel on the floor. It is everything that I left lying about on nine islands, and you picked it up.\n\nI don't need it on the big board any more. One only needs a thing like that until one has said it.\n\nThere are fourteen places on the shelf. I made them fourteen. The last one is empty, and that is not a mistake.\nB. Q.
 note jamsign The Store | Take what you need. It fills up again. Don't ask how, it is Hedda.\n\nThe GOOD jam is the jar in the middle, at the back. It is for when there are people.\nB. Q.
@@ -1886,6 +2421,52 @@ note pc3 Postcard with Nothing on It | I have been told that one writes somethin
 note hensign The Hens | They are called Monday, Tuesday, Wednesday and Mrs. Buttons.\n\nThey get CORN, from the tin in the kitchen, in the dish. They will say that they haven't had any. They say it every time.\nB. Q.
 note postboard The Awning | Goods to the right, tokens to the left. Both of them work, I have oiled them.\n\nThe goats are not for sale. Somebody has written that on the goats as well.\nHedda Marsh
 # --- colours ---------------------------------------------------------------------------------------------------------------
+call lg_paint al=road1 c=#8b8c86
+call lg_paint al=road2 c=#8b8c86
+call lg_paint al=road3 c=#8b8c86
+call lg_paint al=road4 c=#8b8c86
+call lg_paint al=road5 c=#8b8c86
+call lg_paint al=road6 c=#8b8c86
+call lg_paint al=road7 c=#8b8c86
+call lg_paint al=road8 c=#8b8c86
+call lg_paint al=road9 c=#8b8c86
+call lg_paint al=road10 c=#8b8c86
+call lg_paint al=road11 c=#8b8c86
+call lg_paint al=road12 c=#8b8c86
+call lg_paint al=road13 c=#8b8c86
+call lg_paint al=road14 c=#8b8c86
+call lg_paint al=road15 c=#8b8c86
+call lg_paint al=roadt1 c=#d9d2bd
+call lg_paint al=roadt2 c=#d9d2bd
+call lg_paint al=roadt3 c=#d9d2bd
+call lg_paint al=roadt4 c=#d9d2bd
+call lg_paint al=roadt5 c=#d9d2bd
+call lg_paint al=roadt6 c=#d9d2bd
+call lg_paint al=roadt7 c=#d9d2bd
+call lg_paint al=roadt8 c=#d9d2bd
+call lg_paint al=roadt9 c=#d9d2bd
+call lg_paint al=roadt10 c=#d9d2bd
+call lg_paint al=roadt11 c=#d9d2bd
+call lg_paint al=roadt12 c=#d9d2bd
+call lg_paint al=roadt13 c=#d9d2bd
+call lg_paint al=roadt14 c=#d9d2bd
+call lg_paint al=roadp1 c=#3a342c
+call lg_paint al=roadp2 c=#3a342c
+call lg_paint al=roadp3 c=#3a342c
+call lg_paint al=roadp4 c=#3a342c
+call lg_paint al=roadp5 c=#3a342c
+call lg_paint al=roadp6 c=#3a342c
+call lg_paint al=roadp7 c=#3a342c
+call lg_paint al=roadp8 c=#3a342c
+call lg_paint al=roadp9 c=#3a342c
+call lg_paint al=roadp10 c=#3a342c
+call lg_paint al=roadp11 c=#3a342c
+call lg_paint al=roadp12 c=#3a342c
+call lg_paint al=roadp13 c=#3a342c
+call lg_paint al=roadp14 c=#3a342c
+call lg_paint al=roadp15 c=#3a342c
+call lg_paint al=sq15 c=#f3ecd6
+call lg_paint al=sq15y c=#f0b820
 call lg_paint al=doort c=#5a3b24
 call lg_paint al=wallw c=#f1ead8
 call lg_paint al=wallp c=#cfdcd2
@@ -1988,13 +2569,31 @@ call lg_paint al=sp9 c=#d9c7a2
 call lg_paint al=sp11 c=#d9c7a2
 call lg_paint al=sp12 c=#d9c7a2
 call lg_paint al=sp13 c=#d9c7a2
+call lg_paint al=roadl1 c=#ff9d6a s=glow
+call lg_paint al=roadl2 c=#fff0c0 s=glow
+call lg_paint al=roadl3 c=#ffc46a s=glow
+call lg_paint al=roadl4 c=#ffd27a s=glow
+call lg_paint al=roadl5 c=#ff9d6a s=glow
+call lg_paint al=roadl6 c=#fff0c0 s=glow
+call lg_paint al=roadl7 c=#ffc46a s=glow
+call lg_paint al=roadl8 c=#ffd27a s=glow
+call lg_paint al=roadl9 c=#ff9d6a s=glow
+call lg_paint al=roadl10 c=#fff0c0 s=glow
+call lg_paint al=roadl11 c=#ffc46a s=glow
+call lg_paint al=roadl12 c=#ffd27a s=glow
+call lg_paint al=roadl13 c=#ff9d6a s=glow
+call lg_paint al=roadl14 c=#fff0c0 s=glow
+call lg_paint al=roadl15 c=#ffc46a s=glow
 call lg_paint al=plamp0 c=#ffd27a s=glow
 call lg_paint al=plamp1 c=#ff9d6a s=glow
 call lg_paint al=plamp2 c=#fff0c0 s=glow
 call lg_paint al=l9b c=#ffc46a s=glow
 prop lm_feast obj.name=Lamp
+prop lm_feast_b obj.name=Lamp
 prop lm_feast light.group=feast
+prop lm_feast_b light.group=feast
 prop lm_feast light.on=0
+prop lm_feast_b light.on=0
 prop lm_house obj.name=Lamp
 prop lm_house_b obj.name=Lamp
 prop lm_house light.group=house
@@ -2044,7 +2643,9 @@ step still|porch|15|Sit down on the porch for a moment, by the yellow door. Noth
 step signal|lamplit|1|It is a good evening. Light the lamp in the window of the sitting room
 step reach|supper|1|They saw it. Go down to the long table
 step talk|Wren|1|One chair is empty. Wren has kept it for you
-quest done=A long table full of people, and nobody is counting them. The lamp is burning in the window. Out on the jetty somebody is fishing without a hook. Tomorrow you can sail on, if you like. The bed is made, the hens have eaten, and the door is yellow, so that you can see it from far away.
+step signal|road|1|Wren keeps looking out over the water, to the east. Before you go to bed: walk past the workshop and down to the little east beach
+step open|The Fifteenth Square|1|Walk out on the road of lamps, to the very end of it
+quest done=From out here you can see all of it at once: a long table full of people, and nobody is counting them. The lamp is burning in the window. Out on the jetty somebody is fishing without a hook. Tomorrow you can sail on, if you like. The bed is made, the hens have eaten, and the door is yellow, so that you can see it from far away.
 quest reward=TitaniumOre*6;Battery*2;TradeToken*10
 quest2 title=Things Worth Keeping
 quest2 intro=There is a shelf in the sitting room with fourteen places on it.
