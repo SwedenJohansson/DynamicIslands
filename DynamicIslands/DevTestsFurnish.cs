@@ -389,7 +389,7 @@ namespace DynamicIslands
 			};
 			int misses = 0;
 			// (a hall gets a smaller share of its floor, and the theme more than once)
-			if (fill <= 0f) fill = Mathf.Min(0.24f, 5f / area + 0.06f);
+			if (fill <= 0f) fill = Mathf.Min(0.26f, 7f / area + 0.07f);
 			for (int pass = 0; pass < 3 && placed.Count < 40; pass++)
 			{
 				if (pass > 0 && (used > area * fill * 0.6f || area < 14f)) break;
