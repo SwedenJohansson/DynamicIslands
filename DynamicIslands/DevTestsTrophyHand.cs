@@ -47,9 +47,12 @@ namespace DynamicIslands
 			Item_Base tableItem = ItemManager.GetItemByName("Placeable_Table_Basic"); Block table = null; string[] tf = new string[2];
 			if (tableItem != null)
 			{
-				bc.SetBlockTypeToBuild(tableItem); yield return new WaitForSecondsRealtime(0.3f); yield return GreenSpot(bc, tableItem, me, tf, true);
+				// (put up at a cell two away from the player, at the height the globe stands at on the floor)
+				bc.SetBlockTypeToBuild(globe); yield return new WaitForSecondsRealtime(0.3f); yield return GreenSpot(bc, globe, me, tf, false);
 				Block tg = Traverse.Create(bc).Field("selectedBlock").GetValue<Block>();
-				if (tf[0] != null && tg != null) table = bc.CreateBlockCheat(tableItem, tg.transform.localPosition, tg.transform.localEulerAngles, Traverse.Create(bc).Field("quadSurface").Field("dpsType").GetValue<DPS>(), -1);
+				Block under = StormSeas.Foundations().Where(b => tg != null && Vector3.Distance(b.transform.position, me.transform.position) > 1.6f).OrderBy(b => Vector3.Distance(b.transform.position, me.transform.position)).FirstOrDefault();
+				if (tf[0] != null && tg != null && under != null) table = bc.CreateBlockCheat(tableItem, new Vector3(under.transform.localPosition.x, tg.transform.localPosition.y, under.transform.localPosition.z), Vector3.zero, Traverse.Create(bc).Field("quadSurface").Field("dpsType").GetValue<DPS>(), -1);
+				if (table == null) tf[1] = tf[1] + ", under " + (under != null);
 				realAim = null; yield return new WaitForSecondsRealtime(0.4f);
 			}
 			TrophyCheck(table != null, "a table to put them on" + (table == null ? " (" + tf[1] + ")" : ""));

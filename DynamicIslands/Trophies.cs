@@ -47,7 +47,8 @@ namespace DynamicIslands.Editor
 			if (box != null)
 			{
 				// (a little over the ground, as the globe's: it must not overlap the floor it stands on)
-				const float Lift = 0.03f; Vector3 middle = s.Middle, size = s.Size; middle.y += Lift / 2f; size.y -= Lift;
+				// (one whose model reaches under the floor could never be put down: red everywhere)
+				const float Lift = 0.03f; Vector3 middle = s.Middle, size = s.Size; float under = Lift + Mathf.Max(0f, size.y / 2f - middle.y); middle.y += under / 2f; size.y -= under;
 				box.center = box.transform.InverseTransformPoint(go.transform.TransformPoint(middle)); Vector3 k = box.transform.localScale; box.size = new Vector3(size.x / k.x, size.y / k.y, size.z / k.z);
 			}
 			else Debug.LogWarning("[CUSTOM ISLANDS] " + s.Display + ": the globe has no box");
