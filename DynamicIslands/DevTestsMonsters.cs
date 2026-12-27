@@ -21,7 +21,8 @@ namespace DynamicIslands
 
 		static IEnumerator MonsterMeadow(string island, Action<bool> done)
 		{
-			for (float w = 0f; w < 60f && !(LoadSceneManager.IsGameSceneLoaded && WorldDirector.WorldHandled); w += Time.unscaledDeltaTime) yield return null;
+			// (WorldHandled is the host's: a joined player waited the whole minute here, beside the monster of the test before, and was dead when its own began)
+			for (float w = 0f; w < 60f && !(LoadSceneManager.IsGameSceneLoaded && (Raft_Network.IsHost ? WorldDirector.WorldHandled : IslandWorldState.Islands.Any(x => x.HostName == island && x.Root != null))); w += Time.unscaledDeltaTime) yield return null;
 			monsterEntry = IslandWorldState.Islands.FirstOrDefault(x => x.HostName == island && x.Root != null);
 			if (monsterEntry == null && Raft_Network.IsHost)
 			{

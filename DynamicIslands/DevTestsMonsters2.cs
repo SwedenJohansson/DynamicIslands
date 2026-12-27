@@ -231,11 +231,11 @@ namespace DynamicIslands
 				else
 				{
 					host.DamageEntity(b.Ai.networkEntity, b.transform, 5000f, b.Middle, Vector3.up, EntityType.Player); yield return new WaitForSeconds(2.8f); PickupChanneling take = b != null ? b.Ai.pickupItemChanneling : null; Collider box = take != null ? HarmonyLib.Traverse.Create(take).Field("pickupCollider").GetValue<Collider>() : null;
-					MonsterCheck(b != null && b.Dead && box != null && box.enabled && MonsterLootRight(b, take), k.Name + ": killed by this player, its body can be taken from here");
+					MonsterCheck(b != null && b.Dead && box != null && box.enabled && MonsterLootRight(b, take), k.Name + ": killed by this player, its body can be taken from here: " + (take != null && take.YieldHandler != null ? string.Join(", ", take.YieldHandler.Yield.Where(c => c != null && c.item != null).Select(c => c.amount + " " + c.item.UniqueName).ToArray()) : "nothing"));
 				}
 				yield return EnsureAlive();
 			}
-			if (monsterWrong.Count == 0) Log("PASS: monster guest " + (kill ? "kill" : "fight")); else Fail("monster guest: " + string.Join("; ", monsterWrong.ToArray()));
+			MonsterAway(me); if (monsterWrong.Count == 0) Log("PASS: monster guest " + (kill ? "kill" : "fight")); else Fail("monster guest: " + string.Join("; ", monsterWrong.ToArray()));
 		}
 
 		static IEnumerator MonsterGoSpot(Network_Player me, MonsterKind k)
