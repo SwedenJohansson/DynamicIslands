@@ -2731,7 +2731,7 @@ step collect|lgpiece12|1|Take the little bone whale out of the clam
 step reach|rim|1|Let her breath lift you out of the pool, at the end where her tail is. Or climb the ladder at the other end
 step talk|Marit at Dusk|1|Walk back down to the beach, and show Marit the little bone whale. She is sitting by her boat
 quest done=Marit holds the little bone whale for a long time. Up behind the ridge something breathes out, once, and it rains a little. Wren stayed here for a summer and went away with a school book full of words. The last one on the last page is the name of an island.
-quest reward=TitaniumOre*6;Battery*2;TradeToken*5
+quest reward=TitaniumOre*6;Battery*2;TradeToken*5;DI_TrophyWhale*1
 quest2 title=One Pan, Two Fish
 quest2 intro=Marit would rather give you a fish. At the moment she has none.
 step2 read|Marit's Board|1|Read the board beside the upturned boat
@@ -2781,7 +2781,7 @@ prop inkwell boss.phase=0.5
 prop inkwell on.defeat=message||The Inkwell goes white, then grey, then flat. The water clears, and there is the boat that never came home.
 place BoatStranded inkboat at 92 -113 ground yaw=60 sit
 place Loot_Chest inkbox at 94 -121 ground yaw=300 sit
-loot inkbox TitaniumIngot*3;CircuitBoard*3;Battery_Advanced*1;HealingSalve_Good*2;TradeToken*5
+loot inkbox TitaniumIngot*3;CircuitBoard*3;Battery_Advanced*1;HealingSalve_Good*2;TradeToken*5;DI_TrophyArm*1
 prop inkbox note.title=What the Boat Carried
 prop inkbox loot.refill=0
 place Note_Sign inksign at 52 -80 ground yaw=315 sit

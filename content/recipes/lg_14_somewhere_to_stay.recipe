@@ -3633,7 +3633,7 @@ place Loot_ChestLarge kcrown at -13.4 -1.5 y=0.1 yaw=90
 prop kcrown obj.name=the kings crown
 prop kcrown if.open=signal|kingdown
 prop kcrown else.open=message||It has no lock. It doesn't open either. It was made by somebody who thinks that one should win first.
-loot kcrown TitaniumIngot*12;Battery_Advanced*2;CircuitBoard*6;TradeToken*20;Explosive_Goo*6
+loot kcrown TitaniumIngot*12;Battery_Advanced*2;CircuitBoard*6;TradeToken*20;ExplosiveGoo*6
 prop kcrown note.title=The King's Box
 place Zone_Trigger kboard at 0 0 y=1 yaw=0
 prop kboard obj.name=kboard
@@ -4095,7 +4095,7 @@ step talk|Wren|1|One chair is empty. Wren has kept it for you
 step signal|road|1|Wren keeps looking out over the water, to the east. Before you go to bed: walk past the workshop and down to the little east beach
 step open|The Fifteenth Square|1|Walk out on the road of lamps, to the very end of it
 quest done=From out here you can see all of it at once: a long table full of people, and nobody is counting them. The lamp is burning in the window. Out on the jetty somebody is fishing without a hook. Tomorrow you can sail on, if you like. The bed is made, the hens have eaten, and the door is yellow, so that you can see it from far away.
-quest reward=TitaniumOre*6;Battery*2;TradeToken*10
+quest reward=TitaniumOre*6;Battery*2;TradeToken*10;DI_TrophyHouse*1
 quest2 title=Things Worth Keeping
 quest2 intro=There is a shelf in the sitting room with fourteen places on it.
 step2 open|Parcel from B. Quill|1|Open the parcel on the floor of the sitting room, below the shelf

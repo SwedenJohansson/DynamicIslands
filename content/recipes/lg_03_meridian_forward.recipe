@@ -2130,7 +2130,7 @@ step read|Who Set Off the Rocket|1|Somebody answered from the pine hill. From th
 step signal|bowopen|1|A lever with a red ribbon stands beside the note, and its wire goes down to the ship. Pull it, and watch her bow
 step open|Fourteen Birthdays|1|The whole bow of the Meridian has opened. Go down the hill, and in through the front of the ship
 quest done=Eight cups and seven names. Someone who was never on the passenger list has been sleeping in cabin four.
-quest reward=Plank*10;Nail*10;Bolt*3;Cooked_Mackerel*2
+quest reward=Plank*10;Nail*10;Bolt*3;Cooked_Mackerel*2;DI_TrophyLiner*1
 # --- paint -----------------------------------------------------------------------------------------------------------------
 call lg_paint al=bowrN c=#8f2f2a
 call lg_paint al=bowrS c=#8f2f2a

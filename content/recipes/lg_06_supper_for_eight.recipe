@@ -2559,7 +2559,7 @@ step open|The Eighth Guest's Box|1|Follow the passage behind the bottles, out un
 step signal|pagedone|1|Take the last corner back to the desk in the library, and lay it in its place
 step talk|Hedda Smiling|1|Mrs. Marsh has come in. Hear what she has to say
 quest done=The old wing has a light in every window, and there is a waltz coming out of it, the whole of it, right to the end. Mrs. Marsh has put her pen away. In the kitchen the pudding bowl on the cellar stairs is clean.
-quest reward=Placeable_Recipe_VegetableSoup*1;Plank*10;Wool*4
+quest reward=Placeable_Recipe_VegetableSoup*1;Plank*10;Wool*4;DI_TrophyGhost*1
 clear from -26 5 to -26 27 r=8.5 all only=(?i)tree|pine|birch|fir|bush|log|boulder|rock|flower|stump|berry|melon|mango|pineapple
 # --- the haunted wing: floors, walls, stairs -------------------------------------------------------------------------------
 push at -32 2 h=0

@@ -1658,7 +1658,7 @@ step signal|giftopen|1|Something very big has landed in the ring, under the tent
 step open|The Top Hat|1|Open the chest that was inside
 step read|Gone Baking|1|Read the note beside the top hat
 quest done=The show went on. Somebody has already coiled up the good rope, and the next board is the one Barnaby Quill kept putting off.
-quest reward=Rope*10;Scrap*6;Bolt*2;Cooked_Salmon*2
+quest reward=Rope*10;Scrap*6;Bolt*2;Cooked_Salmon*2;DI_TrophyWalker*1
 call lg_paint al=gredN c=#c8221e
 call lg_paint al=gwhiteN c=#fff3d6
 call lg_paint al=ggoldN c=#e0ac2c

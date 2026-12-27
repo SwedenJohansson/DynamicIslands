@@ -2571,7 +2571,7 @@ step signal|tomorrow|1|Ring the BIG bell, up here beside the calendar
 step talk|Marvello Himself|1|It is the fifteenth. Go down the ladder at the back of the tower and talk to Marvello beside his stage
 step collect|lgpiece08|1|Take what has been standing on the conjurer's table the whole time
 quest done=It is the fifteenth of January. It is a perfectly ordinary day, and five people are walking round in it as if they had been given it.
-quest reward=Blueprint_SmelterElectric*1;Blueprint_BiofuelExtractor*1;Blueprint_Fueltank*1;Blueprint_Pipe_Fuel*1;TitaniumOre*3;TradeToken*2
+quest reward=Blueprint_SmelterElectric*1;Blueprint_BiofuelExtractor*1;Blueprint_Fueltank*1;Blueprint_Pipe_Fuel*1;TitaniumOre*3;TradeToken*2;DI_TrophyGlobe*1
 # --- side quests: room service; the hot pool ---
 quest2 title=Room Service
 quest2 intro=The doorman at the hotel has rung for himself every day for nineteen years. Nobody has ever come.

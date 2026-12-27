@@ -3067,7 +3067,7 @@ step open|The Nose Cone|1|Something has come down on the launch hill by parachut
 step signal|paid|1|Take the old betting slip back to the race track, and push it through the payout window
 step talk|Pim and Posy|1|The twins are standing at the payout window. Hear what they have to say
 quest done=There are two moons over the harbour tonight. He had paid for it and all. It only took somebody to come and collect.
-quest reward=Blueprint_BatteryCharger*1;Battery*2;TitaniumOre*2
+quest reward=Blueprint_BatteryCharger*1;Battery*2;TitaniumOre*2;DI_TrophyMoon*1
 # --- side quests: the lucky dip; Bramble ---
 clear at -66 4 r=2.5 all
 scatter Treasure_Buried 1 at -66 4 r=1.2 seed=761 free=1 as=treasure761

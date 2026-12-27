@@ -2273,7 +2273,7 @@ prop kilnboar boss.summon=3
 prop kilnboar boss.speed=1.35
 prop kilnboar on.defeat=message||The Kiln Sow goes down in the ash and stays down. The hall ticks as it cools. Behind where she lay: the chest.
 pop
-loot kilnbox TitaniumIngot*4;Battery_Advanced*1;HealingSalve_Good*2;Arrow_Metal*12
+loot kilnbox TitaniumIngot*4;Battery_Advanced*1;HealingSalve_Good*2;Arrow_Metal*12;DI_TrophyVolcano*1
 prop kilnbox note.title=What the Kiln Kept
 prop kilnbox loot.refill=0
 push at 0 0 h=0
@@ -2912,7 +2912,7 @@ step open|The Parcel|1|You have done it. Open the parcel on the bench in the boa
 step collect|lgpiece11|1|Take the white queen that stands beside the parcel
 quest timers=13=70<1
 quest done=You have the white queen. The coat on the hook is dripping, the last fire is still burning, and the beach is empty. There are footprints down to the water, and they are in no hurry at all. She let you win, or she didn't. It is your move.
-quest reward=TitaniumOre*6;Battery*2;TradeToken*5
+quest reward=TitaniumOre*6;Battery*2;TradeToken*5;DI_TrophyQueen*1
 quest2 title=The Surveyor's Hat
 quest2 intro=Mr. Crabbe left in a hurry, and he left without his hat.
 step2 read|Letter of Resignation|1|Read the letter in the surveyor's camp, down by the black glass
