@@ -24,8 +24,9 @@ namespace DynamicIslands.Editor
 	public static class FogSight
 	{
 		public const float HazeFactor = 0.7f, BinocularsFactor = 1.2f, TelescopeFactor = 1.5f, MarineFactor = 1.8f, Speed = 3f;
-		/// <summary>Raft's ambient light is lifted to at least this (times the night lift) with Marine binoculars raised.</summary>
-		public const float NightAmbient = 1f, NightExposure = 1.5f;
+		/// <summary>Raft's ambient light below NightAmbient is dusk or night; Marine binoculars raised lift it to NightLit (by how
+		/// dark it is), the sky's exposure by NightExposure. In every world: the option is only about the fog.</summary>
+		public const float NightAmbient = 1f, NightLit = 2f, NightExposure = 1.8f;
 
 		/// <summary>The factor on Raft's fog distance now (eased), and the one it moves to.</summary>
 		public static float Factor { get; private set; } = 1f;
@@ -96,14 +97,11 @@ namespace DynamicIslands.Editor
 		{
 			if (!On)
 			{
-				Looking = ""; Target = 1f;
-				Factor = 1f; NightLift = 0f;
-				return;
+				Target = 1f; Factor = 1f;
 			}
 			Looking = LookNow();
-			Target = FactorFor(Looking);
 			float step = TestInstant ? 100f : Time.unscaledDeltaTime * Speed;
-			Factor = Mathf.MoveTowards(Factor, Target, step);
+			if (On) { Target = FactorFor(Looking); Factor = Mathf.MoveTowards(Factor, Target, step); }
 			NightLift = Mathf.MoveTowards(NightLift, Looking == "marine" ? 1f : 0f, step);
 		}
 
@@ -122,8 +120,8 @@ namespace DynamicIslands.Editor
 			lent = false;
 			RaftDistance = s.fogDistance;
 			ShownDistance = s.fogDistance;
-			if (!On || Underwater) return;
-			float f = WithBank(Factor, FogBanks.Weight);
+			if (Underwater) return;
+			float f = On ? WithBank(Factor, FogBanks.Weight) : 1f;
 			bool dark = NightLift > 0.001f;
 			if (Mathf.Abs(f - 1f) < 0.001f && !dark) return;
 			lent = true;
@@ -149,9 +147,9 @@ namespace DynamicIslands.Editor
 		/// <summary>FogSightNightPatch, after Raft's sky set the ambient light this frame: lifted with Marine binoculars.</summary>
 		internal static void LiftNight(AzureSkyController s)
 		{
-			if (NightLift <= 0.001f || !On) return;
+			if (NightLift <= 0.001f) return;
 			float now = RenderSettings.ambientIntensity;
-			if (now < NightAmbient) RenderSettings.ambientIntensity = Mathf.Lerp(now, NightAmbient, NightLift);
+			if (now < NightAmbient) RenderSettings.ambientIntensity = Mathf.Lerp(now, NightLit, NightLift * Darkness(s));
 		}
 
 		[ConsoleCommand(name: "FogSight", docs: "The world option Binoculars see through fog: FogSight = what this player looks through and the fog now; FogSight test none|binoculars|telescope|marine|auto = look through that on this machine (auto = what the player really does) - tests")]
@@ -171,7 +169,24 @@ namespace DynamicIslands.Editor
 		}
 	}
 
-	/// <summary>Binoculars see through fog: Marine binoculars lift Raft's ambient light at night (see FogSight).</summary>
+	/// <summary>Raft hides only its own model while one looks through the binoculars: an upgrade's glints and parts hung in front
+	/// of the eyes as big stars (a player's picture, 12-27).</summary>
+	[HarmonyPatch(typeof(Binoculars), "SetRenderState")]
+	static class BinocularsHidePatch
+	{
+		static void Postfix(Binoculars __instance, bool state)
+		{
+			Transform t = __instance.transform;
+			for (int i = 0; i < 4 && t != null; i++, t = t.parent)
+			{
+				Transform glints = t.Find(ExtraUpgrades.ShineName);
+				if (glints != null) foreach (Renderer r in glints.GetComponentsInChildren<Renderer>(true)) r.enabled = state;
+			}
+			foreach (Renderer r in __instance.GetComponentsInChildren<Renderer>(true)) if (UpgradeParts.IsPart(r)) r.enabled = state;
+		}
+	}
+
+	/// <summary>Marine binoculars lift Raft's ambient light at night (see FogSight).</summary>
 	[HarmonyPatch(typeof(AzureSkyController), "Update")]
 	static class FogSightNightPatch
 	{

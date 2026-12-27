@@ -4225,7 +4225,7 @@ the thing it improves (the **base**), once it is learned at the **upgrade resear
 | **Bright head light** | A head light that lights **twice as far** and half again as bright; it lasts twice as long | 2x the head light | Head light |
 | **Bright lamp** | A lantern that lights **twice as far** and half again as bright | 2x the lantern | Lantern |
 | **Lumber axe** | A titanium axe that **takes building pieces apart twice as fast**; it lasts twice as long | 2x the titanium axe | Titanium axe |
-| **Marine binoculars** | Titanium binoculars that **zoom in twice as far** like the telescope; with **Binoculars see through fog** on they see furthest through haze and fog and **lighten the view at dusk and at night** | 2x the binoculars + 3 titanium ingots | Binoculars |
+| **Marine binoculars** | Titanium binoculars that **zoom in twice as far** like the telescope; and **lighten the view at dusk and at night**; with **Binoculars see through fog** on they also see furthest through haze and fog | 2x the binoculars + 3 titanium ingots | Binoculars |
 | **Studded leather helmet** | A leather helmet with **half again the armour** (12 instead of 8), dark brown, almost black; it lasts twice as long | 2x the leather helmet | Leather helmet |
 | **Studded leather armor** | Leather body armour with **half again the armour** (18 instead of 12), dark brown, almost black; it lasts twice as long | 2x the leather armour | Leather body armour |
 | **Studded leather greaves** | Leather greaves with **half again the armour** (12 instead of 8), dark brown, almost black; they last twice as long | 2x the leather greaves | Leather greaves |
@@ -4434,7 +4434,7 @@ islands show up later - until you **raise binoculars** (right mouse button with 
 - **Each player sees through their own binoculars:** what one player looks through changes only their own view.
 - The telescope and Marine binoculars count as binoculars wherever an island or a plan step asks for binoculars.
 - The Marine binoculars are an [extra upgrade](#extra-upgrades) (the option Extra upgrades): learned at the upgrade
-  research table once the binoculars are known. Without this option they zoom like the telescope.
+  research table once the binoculars are known. Without this option they zoom like the telescope and still lighten the night.
 - `FogSight` (F10) shows what you look through and how far the fog is now.
 
 #### Mirrored islands
