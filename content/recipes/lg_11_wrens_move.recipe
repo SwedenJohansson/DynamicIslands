@@ -3013,6 +3013,8 @@ prop giantbox note.title=What It Slept On
 prop giantbox loot.refill=0
 place Note_Sign giantsign at -72 -54 ground yaw=56 sit
 note giantsign The Heap | Agnes says those rocks were on the other side of the bay when she was a girl.\n\nThey have a drawing on them, like a snail. Don't go nearer than you need to read that.\n\nIf it does get up: LEAVE THE RED RING before the boulder lands, and JUMP when it hits the ground with both hands.
+place Creature_GiantScorpion rockscorpions at -80 16 ground yaw=90
+prop rockscorpions creature.count=2
 # --- end monsters ---
 # hanging rocks
 clear at 64.1 -7.2 r=1.2 all only=^CaravanIsland_SmallRock_2\b
