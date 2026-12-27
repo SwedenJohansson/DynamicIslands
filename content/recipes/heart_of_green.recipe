@@ -366,4 +366,16 @@ place SmallBoulder3 - at 58.3 -17.4 ground y=-0.3 sit scale=1.7 yaw=20
 #     sheets - sloped as rock talus to 10 m under the sea, and rock stood in the waterline at the faces still bare (rocks=),
 #     as on Caisson Yard; a pit or a dive shaft keeps its depth)
 cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# stilt
+place Placeable_Cupboard_Medium - at -15.08 -3.92 h=6.597 sit yaw=180
+place Placeable_Lantern_Metal - at -14.67 -4.07 h=8.010 sit yaw=10
+place Placeable_Rug_Round_Small - at -13.59 -5.97 h=6.597 sit yaw=90
+place TP_Moontown_Barrel01 - at -12.09 -4.22 h=6.597 sit yaw=230
+place UT_MarketBasket02 - at -13.34 -7.47 h=6.597 sit yaw=344.8
+place "Box Small" - at -13.09 -4.72 h=6.597 sit yaw=208.5
+place Placeable_Lantern_Metal - at -13.26 -4.57 h=7.483 sit yaw=299.5
+place Placeable_Chair_Stool - at -15.59 -6.47 h=6.597 sit yaw=83.5
+place Placeable_FirewoodRack - at -15.10 -5.18 h=6.597 sit yaw=102.8
+# --- end of the furniture
 save The Heart of Green

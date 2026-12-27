@@ -368,5 +368,19 @@ clear at 15.3 46.6 r=1.5 all only=TP_BigRock03
 place TP_BigRock03 - at 34.9 36.7 h=5.2 yaw=208
 place TP_BigRock03 - at 15.3 46.6 h=5.2 yaw=226
 # ground, plants and leaves out of the rooms and off the bridges
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# home
+place BedSmall - at -3.72 -20.25 h=1.597 sit yaw=270.6
+place Cabinet_01 - at 0.37 -22.93 h=1.597 sit yaw=180.6
+place Placeable_Table_Square_Small - at -1.04 -21.46 h=1.597 sit yaw=0.6
+place Placeable_Chair_Basic - at -1.59 -21.45 h=1.597 sit yaw=92.6
+place Placeable_Mug - at -1.10 -21.75 h=2.212 sit yaw=181.6
+place Placeable_Cupboard_Small - at -2.11 -18.79 h=1.597 sit yaw=180.6
+place Placeable_Lantern_Metal - at -2.29 -18.79 h=2.519 sit yaw=89.6
+place Drawer_01 - at 0.72 -21.80 h=1.597 sit yaw=90.6
+place Placeable_Clock_Fine - at 0.55 -21.96 h=2.466 sit yaw=90.6
+place Painting_03 - at -5.13 -22.16 h=2.847 sit yaw=270.6
+place Painting_05 - at -5.13 -19.66 h=2.797 sit yaw=270.6
+# --- end of the furniture
 clearrooms
 save Orrin's Sledge Camp
