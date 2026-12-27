@@ -5955,8 +5955,8 @@ prop q_scope beh.use=Look through the telescope at the board
 prop q_scope on.use=signal||boardseen\ncamera|q_view|house door|6|25\nmessage||The whole board at once: forty squares round the edge, nine gardens with their gates and stones, the long stairs in the middle up to the house on the hill, the theatre behind it, the quarry and the orchard. Down at GO a very small man leans on a broom and waves. Seen from up here, it is a game you could win.
 place Camera_Point q_view at -36 16 h=49.15
 prop q_view obj.name=q_view
-place Placeable_Sofa2Seat - at -40.55 3.9 y=39.15 yaw=90 sit
-place Placeable_Sofa2Seat - at -31.55 9.5 y=39.15 yaw=270 sit
+place Bench_01 - at -40.5 3.9 y=39.15 yaw=90 sit scale=1.2
+place Bench_01 - at -31.6 9.5 y=39.15 yaw=270 sit scale=1.2
 pop
 push at 0 0 h=0
 call lg_box x=-7.165 y=2.897 z=-82 w=0.47 h=0.995 d=2.8 al=twhite
