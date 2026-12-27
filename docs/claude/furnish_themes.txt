@@ -81,7 +81,7 @@ wall VG Lockers_Closed
 corner TP_Moontown_Barrel03_Clean/BA ToxicBarrel
 corner TP_FileBox01/TP_FileBox02
 wall BA ElectronicCloset 1/BA ElectronicCloset 3
-picture RadiationMap_Off/VG BoardWithPapers ^0.9
+picture VG BoardWithPapers ^0.9
 theme control
 wall BA Desk/VG Desk | TP_DeskLamp
 wall BA ElectronicCloset 1/BA ElectronicCloset 2
@@ -241,3 +241,5 @@ wall Placeable_FirewoodRack
 wall UT_MarketBasket01/TP_FileBox05
 centre Placeable_Chair_Stool_Small
 corner UT_CoveredCrate01/Box Big
+# (look: nothing placed, only the two pictures: a rebuilt island)
+theme look

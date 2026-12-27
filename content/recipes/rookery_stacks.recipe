@@ -503,13 +503,20 @@ place "VG_DecorationPrefabBase_Plants_Destroyed_1 Variant" - at 19.07 -73.62 h=-
 place Placeable_Chair_Basic - at 18.80 -69.32 h=-15.981 sit yaw=180
 place TP_Moontown_Barrel02 - at 18.93 -70.55 h=-15.993 sit yaw=90
 place TP_FileBox05 - at 21.01 -72.88 h=-15.996 sit yaw=270
-place Painting_05 - at 21.41 -70.09 h=-14.786 sit yaw=90
+place Painting_05 - at 21.41 -72.84 h=-14.797 sit yaw=90
 # kitchen
 place Placeable_Cupboard_Medium - at 3.51 -14.50 h=4.597 sit yaw=270
 place Bowl_02 - at 3.55 -14.64 h=6.010 sit yaw=182
 place Bottles_01 - at 3.52 -14.02 h=6.010 sit yaw=350
 # stilt
+place TP_Moontown_Barrel01 - at -6.49 -49.54 h=3.597 sit yaw=169.2
+place Placeable_Chair_Stool - at -5.24 -51.54 h=3.597 sit yaw=324.6
+place Placeable_FirewoodRack - at -8.26 -50.01 h=3.597 sit yaw=75.5
 # stilt
+place TP_Moontown_Barrel01 - at -20.27 -54.22 h=3.597 sit yaw=106.1
+place "Box Small" - at -18.27 -53.97 h=3.597 sit yaw=239.2
+place Placeable_Lantern_Metal - at -18.10 -54.19 h=4.483 sit yaw=229.2
 # stilt
+place TP_Moontown_Barrel01 - at -20.34 -17.74 h=4.597 sit yaw=188
 # --- end of the furniture
 save Rookery Stacks

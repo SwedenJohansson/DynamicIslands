@@ -429,5 +429,8 @@ place "VG_DecorationPrefabBase_Clock Variant" - at 80.59 30.23 h=-16.493 sit yaw
 # stilt
 place Placeable_Cupboard_Small - at 56.17 6.20 h=3.397 sit yaw=180
 place Placeable_Lantern_Metal - at 56.20 6.15 h=4.319 sit yaw=3
+place TP_Moontown_Barrel01 - at 53.09 4.33 h=3.397 sit yaw=101.7
+place Placeable_Chair_Stool - at 54.34 2.33 h=3.397 sit yaw=358
+place TangaroaBucket - at 54.58 4.34 h=3.397 sit yaw=115.1
 # --- end of the furniture
 save The Foundation Piles
