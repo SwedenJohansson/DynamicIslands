@@ -8,7 +8,7 @@
 #
 # Built by the recipe player (CIRecipe stormwing_isle) through the editor's own operations. Points (metres over the
 # island's own water line; in the world it all floats 30 m higher): the strip from -28 -6 to 28 -6 (9 m, 12 m wide); the
-# beacons at -31 -6 and 31 -6; the standing plane at -20 -6; the crashed plane at 35.5 2; the hangar at -20 20 (pad 9 m,
+# beacons at -31 -6 and 31 -6; the standing plane at -20 -6; the crashed plane at 39.5 -9; the hangar at -20 20 (pad 9 m,
 # r 11); the cave rock at 10 16 (pad 9 m, floor 9.45 m, the mouth south at z 0, the passage to -5).
 include lib_huts
 include lib_features
@@ -42,7 +42,7 @@ call ni8cave x=10 z=16 h=9 yaw=180 al=caverock
 prop caverock cave.dome=10
 clear from -32 -6 to 32 -6 r=7
 clear at -20 20 r=12
-clear at 35.5 2 r=7.5
+clear at 38 -9 r=8.5
 
 # ===== The airfield: the beacons, the standing plane, the crashed one with its wing and blade thrown off ================
 place TP_RotatingRedLight - at -31 -6 ground sit
@@ -51,9 +51,10 @@ place TP_RotatingRedLight - at 31 -6 ground sit
 # ground; level, both floats rest on the pad, sunk 0.1 m)
 place Airplane standplane at -20 -6 h=8.9 sit rot=0,0,0 yaw=90
 # (the crashed one belly-down on the flat shelf past the strip's end, its floats sunk 0.55 m in the turf)
-place Airplane crashplane at 35.5 2 h=1.95 sit rot=0,0,0 yaw=165
-place WingBroken - at 30 3 drop rot=0,20,170
-place PropellerBlade - at 25 4.5 drop rot=0,30,90
+# (12-27: at 35.5 2 the den's rock hill, 25 m wide, had swallowed its tail and the wing and blade)
+place Airplane crashplane at 39.5 -9 h=1.95 sit rot=0,0,0 yaw=165
+place WingBroken - at 33.5 -13 drop rot=0,20,170
+place PropellerBlade - at 35.5 -4.5 drop rot=0,30,90
 # (SKYREACH 12-09: both lay 3 m down the strip's east end, on its slope over the drop where nobody could stand by them;
 # now by the strip's east end on its south side, where the ground is gentle, off the plane's path down the middle)
 place Loot_ChestSmall pilotchest at 24.5 -10 ground sit yaw=250
