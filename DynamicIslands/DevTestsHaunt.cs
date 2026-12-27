@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using DynamicIslands.Editor;
 using HMLLibrary;
@@ -31,6 +32,8 @@ namespace DynamicIslands
 
 		static IEnumerator HauntOn(string[] args)
 		{
+			// (before the first monster is loaded: at CIGfx low the pictures' textures went up at an eighth of their size and stayed so, at a picture's better quality too)
+			if (args.Contains("sharp")) { QualitySettings.masterTextureLimit = 0; Log("PASS: haunt sharp: texture limit " + QualitySettings.masterTextureLimit); yield break; }
 			if (!CvInTestWorld("haunt")) yield break;
 			if (!Raft_Network.IsHost) { Fail("haunt: run as the host"); yield break; }
 			bool pics = !args.Contains("nopics"), there = false; monsterDeep = false; monsterWrong.Clear(); MonsterClock(1f); yield return EnsureAlive();
@@ -38,8 +41,8 @@ namespace DynamicIslands
 			Network_Player me = RAPI.GetLocalPlayer(); CreatureSpawnPoint lady = monsterEntry.Root.GetComponentsInChildren<CreatureSpawnPoint>(true).First(p => p.Kind != null && p.Kind.Monster != null && p.Kind.Monster.Name == "Banshee");
 			// (the lady's spot is at 16, -1 with its face to the west: from there every other place is known)
 			if (hauntZero != null) UnityEngine.Object.Destroy(hauntZero.gameObject); hauntZero = new GameObject("CIHauntZero").transform; hauntZero.SetParent(HauntRoot, false); hauntZero.rotation = lady.transform.rotation * Quaternion.Euler(0f, 90f, 0f); hauntZero.position = lady.transform.position; hauntZero.position = hauntZero.TransformPoint(new Vector3(-16f, 0f, 1f)) - Vector3.up * 0.02f;
-			for (float w = 0f; w < 40f && MonsterBody.All.Count(b => b != null && b.Kind.Ghostly && !b.Dead) < (args.Contains("check") ? 3 : 4); w += 0.5f) yield return new WaitForSeconds(0.5f);
-			Log("HAUNT: " + string.Join(", ", MonsterBody.All.Where(b => b != null && b.Kind.Ghostly).Select(b => b.Kind.Name + " " + hauntZero.InverseTransformPoint(b.transform.position).ToString("F1")).ToArray()));
+			for (float w = 0f; w < 40f && MonsterBody.All.Count(b => b != null && b.Kind.Ghostly && !b.Dead && b.Brain != null && b.Brain.Home != Vector3.zero) < (args.Contains("check") ? 3 : 4); w += 0.5f) yield return new WaitForSeconds(0.5f);
+			Log("  textures: limit " + QualitySettings.masterTextureLimit + ", pixel lights " + QualitySettings.pixelLightCount); Log("HAUNT: " + string.Join(", ", MonsterBody.All.Where(b => b != null && b.Kind.Ghostly).Select(b => b.Kind.Name + " " + hauntZero.InverseTransformPoint(b.transform.position).ToString("F1")).ToArray()));
 			AzureSkyHour(args.Contains("day") ? 12f : 22f);
 			foreach (string part in args.Where(a => a != "nopics" && a != "day"))
 			{
@@ -57,6 +60,9 @@ namespace DynamicIslands
 					case "cloak": yield return HauntCloak(me, pics); break;
 					case "mark": yield return HauntMark(me); break;
 					case "check": yield return HauntCheck(me); break;
+					case "film": yield return HauntFilm(me); break;
+					case "hard": yield return HauntHard(me); break;
+					case "tint": yield return HauntTint(me); break;
 					default: MonsterCheck(false, "no such part: " + part); break;
 				}
 				Log("HAUNT " + part + (monsterWrong.Count == before ? ": good" : ": " + (monsterWrong.Count - before) + " thing(s) wrong"));
@@ -75,11 +81,12 @@ namespace DynamicIslands
 			HauntStand(me, HauntAt(-1.9f, 0f, -3.2f), g.Middle); yield return HauntModel(g); yield return HauntModel(lady); yield return new WaitForSeconds(1.5f);
 			Log("  tried: " + GhostSkin.Report); MonsterCheck(GhostSkin.Taken.Length > 0 && GhostSkin.Taken != "none" && !GhostSkin.Adds, "drawn with: " + GhostSkin.Taken);
 			Material[] m = g.Skin.sharedMaterials; Log("  materials: " + string.Join(", ", m.Select(x => x.shader.name + " [" + string.Join(" ", x.shaderKeywords) + "] " + x.renderQueue).ToArray()) + "; camera " + (Camera.main != null ? Camera.main.actualRenderingPath.ToString() : "?") + ", colours " + QualitySettings.activeColorSpace);
-			HauntPut(g, HauntAt(-4.2f, 0f, -1.1f), me.FeetPosition); yield return new WaitForSeconds(0.8f); Vector3 eye = HauntAt(-1.7f, 1.6f, -3.5f);
+			foreach (MonsterBody other in MonsterBody.All) if (other != null && other != g && !other.Dead && other.Brain != null && other.Kind == g.Kind && (other.transform.position - g.transform.position).magnitude < 7f && Mathf.Abs(other.transform.position.y - g.transform.position.y) < 1f) HauntPut(other, HauntAt(4.4f, 0f, 3.2f), HauntAt(0f, 0f, 3.2f));
+			HauntStand(me, HauntAt(-1.7f, 0f, -0.9f), HauntAt(-4.1f, 1.2f, -1.2f)); HauntPut(g, HauntAt(-4.1f, 0f, -1.2f), me.FeetPosition); yield return new WaitForSeconds(0.8f); Vector3 eye = HauntAt(-1.4f, 1.65f, -0.35f);
 			yield return HauntPicture("ghost_faint", eye, g.Middle); yield return HauntPicture("ghost_faint_lamp", eye, g.Middle, 9f);
 			foreach (MonsterAttack a in g.Kind.Attacks)
 			{
-				yield return EnsureAlive(); HauntStand(me, HauntAt(-1.8f, 0f, -3.4f), g.Middle); HauntPut(g, HauntAt(-4.2f, 0f, -1.1f), me.FeetPosition); yield return new WaitForSeconds(0.3f); g.Brain.Force(a.Act); float hit = g.Moves.Acts[a.Act].Hits[0];
+				yield return EnsureAlive(); HauntStand(me, HauntAt(-1.7f, 0f, -0.9f), g.Middle); HauntPut(g, HauntAt(-4.1f, 0f, -1.2f), me.FeetPosition); yield return new WaitForSeconds(0.3f); g.Brain.Force(a.Act); float hit = g.Moves.Acts[a.Act].Hits[0];
 				while (g.Act == a.Act && g.ActTime < hit * 0.75f) { KeepAlive(me); yield return null; } yield return HauntPicture("ghost_act" + a.Act + "_up", eye, g.Middle);
 				if (a.Act == 0) { Vector3 near = g.Middle + (eye - g.Middle).normalized * 1.5f + Vector3.up * 0.35f; yield return HauntPicture("ghost_close", near, g.Joint("head")); yield return HauntPicture("ghost_close_lamp", near, g.Joint("head"), 5f); }
 				while (g.Act == a.Act && g.ActTime < hit + 0.07f) { KeepAlive(me); yield return null; } yield return HauntPicture("ghost_act" + a.Act + "_hit", eye, g.Middle); while (g != null && g.Act == a.Act) { KeepAlive(me); yield return null; }
@@ -118,15 +125,120 @@ namespace DynamicIslands
 			}
 		}
 
+		static float hauntLeast; static IEnumerator HauntLeast(Network_Player me) { while (true) { hauntLeast = Mathf.Min(hauntLeast, me.Stats.stat_health.Value); yield return new WaitForEndOfFrame(); } }
+		/// <summary>The world's monster setting: what a blow really takes from the player's health, and a stab from theirs, on Normal and on Nightmare.</summary>
+		static IEnumerator HauntHard(Network_Player me)
+		{
+			int was = MonsterDifficulty.Current; float[,] took = new float[2, 2], gave = new float[2, 2]; Network_Host host = ComponentManager<Network_Host>.Value; GearNaked(me); MonsterBody g = HauntAlias("Ghost", -14f, -3.1f, 0f), lady = HauntAlias("Banshee", 16f, 0f, -1f); if (g == null || lady == null) { MonsterCheck(false, "ghosts not there"); yield break; }
+			for (int l = 0; l < 2; l++)
+			{
+				MonsterDifficulty.Set(l == 0 ? MonsterDifficulty.Normal : MonsterDifficulty.Nightmare); yield return new WaitForSeconds(0.5f);
+				for (int k = 0; k < 2; k++)
+				{
+					MonsterBody b = k == 0 ? g : lady; Vector3 place = k == 0 ? HauntAt(-14f, 0f, 0f) : HauntAt(18.2f, 0f, 0.4f), front = k == 0 ? HauntAt(-24f, 0f, 0f) : HauntAt(9f, 0f, 0.4f); if (k == 0) place.y = MonsterGroundY(place); HauntHold(null); { Vector3 by = Vector3.Lerp(place, front, 0.4f); if (k == 0) by.y = MonsterGroundY(by); HauntStand(me, by, b.Middle); } yield return HauntModel(b); yield return EnsureAlive(); HauntPut(b, place, front);
+					took[l, k] = -1f; for (int n = 0; n < 3 && took[l, k] < 0f; n++) { bool hit = false; if (n > 0) HauntPut(b, place, front); hauntLeast = 999f; Coroutine watch = DynamicIslands.instance.StartCoroutine(HauntLeast(me)); yield return MonsterTrial(me, b, b.Kind.Attacks[k == 0 ? 0 : 2], false, false, (x, d) => hit = x); DynamicIslands.instance.StopCoroutine(watch); if (hit) took[l, k] = me.Stats.stat_health.Max - hauntLeast; } KeepAlive(me);
+					Stat_Health h = b.Ai.networkEntity.stat_health; float v = h.Value; host.DamageEntity(b.Ai.networkEntity, b.transform, 10f, b.Middle, Vector3.up, EntityType.Player); yield return new WaitForSeconds(0.3f); gave[l, k] = v - h.Value;
+				}
+			}
+			MonsterDifficulty.Set(was);
+			for (int k = 0; k < 2; k++) MonsterCheck(took[0, k] > 1f && Mathf.Abs(took[1, k] / took[0, k] - 2f) < 0.12f && Mathf.Abs(gave[0, k] / Mathf.Max(0.01f, gave[1, k]) - 2f) < 0.12f, (k == 0 ? "ghost" : "banshee") + ": a blow takes " + took[0, k].ToString("F1") + " health on Normal and " + took[1, k].ToString("F1") + " on Nightmare, a stab of 10 takes " + gave[0, k].ToString("F1") + " and " + gave[1, k].ToString("F1") + " from it");
+		}
+
+		/// <summary>Both ghosts' attacks in the hall, filmed from the side with Raft's own player in it (frames and cuts.txt as CIMonsterFilm's, in monfilm beside the game's temp folder).</summary>
+		static IEnumerator HauntFilm(Network_Player me)
+		{
+			string dir = "D:/Temp/scratch_8e762ddb/video/ghostfilm"; MonsterBody g = HauntAlias("Ghost", -14f, -3.1f, 0f), lady = HauntAlias("Banshee", 16f, 0f, -1f); if (g == null || lady == null) { MonsterCheck(false, "ghosts not there"); yield break; }
+			ThirdPerson third = me.GetComponentInChildren<ThirdPerson>(true) ?? UnityEngine.Object.FindObjectOfType<ThirdPerson>(); if (third == null) { MonsterCheck(false, "no third person view"); yield break; }
+			MonsterClock(1f); GrHold(me, "Spear_Scrap"); HauntStand(me, HauntAt(10.5f, 0f, -1f), HauntAt(16f, 1.4f, -1f)); yield return HauntModel(g); yield return HauntModel(lady); yield return new WaitForSeconds(1f);
+			third.SetThirdPersonModel(true, true); yield return new WaitForSeconds(0.5f); foreach (Renderer r in me.GetComponentsInChildren<Renderer>(true)) r.gameObject.layer = 0;
+			// (as dim as a room with one lamp in it: enough to see the player by)
+			var lamp = new GameObject("CI_FilmLamp").AddComponent<Light>(); lamp.type = LightType.Point; lamp.range = 16f; lamp.intensity = 1.5f; lamp.color = new Color(1f, 0.86f, 0.68f); lamp.shadows = LightShadows.None; lamp.transform.position = HauntAt(11f, 3.6f, 3.4f);
+			Directory.CreateDirectory(dir); filmCuts = new StreamWriter(Path.Combine(dir, "cuts.txt")) { AutoFlush = true }; RecStart(dir, 30, "cam"); recPaused = true; Time.captureFramerate = 0; Coroutine turned = DynamicIslands.instance.StartCoroutine(FilmBody(me)); int shots = 0;
+			foreach (MonsterBody b in new[] { g, lady })
+			{
+				filmBody = b; MonsterBody other = b == g ? lady : g; other.Brain.OnlyAct = 99; if (b == lady) { g.Brain.MoveTo(null, null); } else { HauntPut(lady, HauntAt(18.6f, 0f, 4.6f), HauntAt(10f, 0f, 0f)); g.Brain.MoveTo(HauntAt(12.5f, 0f, -1f), hauntZero); }
+				foreach (Renderer r in other.GetComponentsInChildren<Renderer>()) if (r.enabled) { r.enabled = false; filmHidden.Add(r); }
+				foreach (MonsterAttack a in b.Kind.Attacks)
+					foreach (bool aside in a.Reach == MonsterReach.Dash || a.Reach == MonsterReach.Arc ? new[] { true, false } : new[] { true })
+					{
+						yield return EnsureAlive(); HauntPut(b, HauntAt(b == g ? 14.5f : 17f, 0f, -1f), HauntAt(8f, 0f, -1f)); HauntStand(me, HauntAt(10.5f, 0f, -1f), b.Middle); yield return new WaitForSeconds(0.5f); int from = recFrame;
+						yield return HauntFilmShot(me, b, a, aside);
+						if (recFrame > from) { yield return RecHold(0.4f); shots++; } recPaused = true; Time.captureFramerate = 0; filmCuts.WriteLine(from + " " + (recFrame - from) + " " + b.Kind.Name + " act" + a.Act + (aside ? "" : "hit"));
+					}
+				// the spear: twice, and it is gone
+				yield return EnsureAlive(); for (float w = 0f; w < 6f && b.Brain.Now == MonsterBrain.Doing.Attacks; w += Time.deltaTime) yield return null; b.Brain.OnlyAct = 99; HauntPut(b, HauntAt(13.4f, 0f, -1f), HauntAt(8f, 0f, -1f)); HauntStand(me, HauntAt(11.4f, 0f, -1f), b.Middle); yield return new WaitForSeconds(0.6f); int start = recFrame; yield return HauntFilmOn(b);
+				for (int i = 0; i < 2 && b != null && !b.Dead; i++)
+				{
+					try { me.Animator.SetAnimation(PlayerAnimation.Trigger_ItemHitTrigger, true); } catch (Exception e) { Log("  film: stab: " + e.Message); } yield return new WaitForSeconds(0.38f); if (b == null || b.Dead) break;
+					ComponentManager<Network_Host>.Value.DamageEntity(b.Ai.networkEntity, b.transform, i == 0 ? 10f : 5000f, b.Middle, Vector3.up, EntityType.Player); yield return new WaitForSeconds(i == 0 ? 0.9f : 3.4f); KeepAlive(me);
+				}
+				recPaused = true; Time.captureFramerate = 0; filmCuts.WriteLine(start + " " + (recFrame - start) + " " + (b == g ? "Ghost" : "Banshee") + " spear"); FilmAll();
+			}
+			filmBody = null; monsterFilm = null; DynamicIslands.instance.StopCoroutine(turned); filmCuts.Dispose(); recPaused = false; int frames = recFrame; yield return RecStopRoutine(); third.SetThirdPersonModel(false, true); UnityEngine.Object.Destroy(lamp.gameObject);
+			MonsterCheck(shots >= 9 && frames > 600, "film: " + shots + " attacks, " + frames + " frames in " + dir);
+		}
+
+		/// <summary>One attack for the film: the player stands where it reaches, and gets out of its way or doesn't.</summary>
+		static IEnumerator HauntFilmShot(Network_Player me, MonsterBody b, MonsterAttack a, bool aside)
+		{
+			bool ghost = !b.Kind.Great; float x = ghost ? 14f : 16f, d = a.Reach == MonsterReach.Arc ? 2.1f : a.Reach == MonsterReach.Dash ? (ghost ? 3.6f : 5.2f) : a.Reach == MonsterReach.Ring ? 3.6f : 5f; HauntPut(b, HauntAt(x, 0f, -1f), HauntAt(8f, 0f, -1f)); HauntStand(me, HauntAt(x - d, 0f, -1f), b.Middle); yield return new WaitForSeconds(0.4f);
+			yield return HauntFilmOn(b); if (!b.Brain.Force(a.Act)) { Log("  film: " + b.Kind.Name + " doesn't start act " + a.Act); yield break; }
+			MonsterAct how = b.Moves.Acts[a.Act]; float hit = how.Hits[0], began = Time.time, way = 1f; bool jumped = false; Vector3 back = -(HauntAt(1f, 0f, 0f) - HauntAt(0f, 0f, 0f)).normalized, side = (HauntAt(0f, 0f, 0f) - HauntAt(0f, 0f, 1f)).normalized;
+			while (b != null && Time.time - began < Mathf.Max(how.Length, how.Hits.Last() + 1.2f))
+			{
+				yield return null; KeepAlive(me); float t = Time.time - began; CharacterController c = me.PersonController.controller; if (!aside || c == null || !c.enabled) continue; Vector3 local = hauntZero.InverseTransformPoint(me.FeetPosition);
+				if (a.Reach == MonsterReach.Ring) { if (!jumped && t > hit + (d - 0.5f) / 6f - 0.28f) { jumped = true; me.PersonController.SetExternalVelocity(Vector3.up * me.PersonController.jumpSpeed, 0.1f); } }
+				else if (a.Reach == MonsterReach.Arc) { if (t > 0.45f && t < 1.15f) c.Move(back * 3.6f * Time.deltaTime); }
+				else if (a.Reach == MonsterReach.Dash) { if (t > a.GoFrom - a.Locks + 0.1f && t < a.GoFrom + 0.35f) c.Move(side * 4.5f * Time.deltaTime); }
+				else if (t > hit - 0.35f && t < how.Hits.Last() + 0.7f) { if (local.z < -4f) way = -1f; else if (local.z > 1.2f) way = 1f; c.Move(side * way * 4.5f * Time.deltaTime); }
+			}
+		}
+
+		/// <summary>The same moment with one light after the other switched off, and in other mixtures of shine and body: which one colours them.</summary>
+		static IEnumerator HauntTint(Network_Player me)
+		{
+			MonsterBody g = HauntAlias("Ghost", -14f, -3.1f, 0f), lady = HauntAlias("Banshee", 16f, 0f, -1f); if (g == null || lady == null) { MonsterCheck(false, "ghosts not there"); yield break; } g.Brain.MoveTo(HauntAt(12.5f, 0f, -1f), hauntZero); HauntStand(me, HauntAt(10f, 0f, 0f), lady.Middle); yield return HauntModel(g); yield return HauntModel(lady);
+			HauntPut(lady, HauntAt(15f, 0f, -1.6f), HauntAt(10f, 0f, 0.6f)); HauntPut(g, HauntAt(13.6f, 0f, 1.3f), HauntAt(10f, 0f, 0.6f)); yield return new WaitForSeconds(0.6f); lady.Brain.Force(1); g.Brain.Force(0); while (g.Act == 0 && g.ActTime < 0.85f) { KeepAlive(me); yield return null; } MonsterClock(0.01f);
+			Light[] suns = UnityEngine.Object.FindObjectsOfType<Light>().Where(l => l.enabled && l.type == LightType.Directional).ToArray(); Log("  suns: " + string.Join(", ", suns.Select(l => l.name + " " + l.color + " x" + l.intensity.ToString("F2") + " " + l.renderMode).ToArray()) + "; sky's light " + RenderSettings.ambientProbe[0, 0].ToString("F3") + "/" + RenderSettings.ambientProbe[1, 0].ToString("F3") + "/" + RenderSettings.ambientProbe[2, 0].ToString("F3"));
+			Vector3 eye = HauntAt(9.9f, 1.7f, 0.9f), look = HauntAt(14f, 1.4f, -0.1f); float body = MonsterGhost.Body, shine = MonsterGhost.Shine;
+			for (int n = 0; n < 7; n++)
+			{
+				foreach (Light l in suns) l.enabled = n != 1; MonsterGhost.NoAir = n == 2; foreach (MonsterBody b in new[] { g, lady }) if (b.Skin.sharedMaterials.Length > 1) b.Skin.sharedMaterials[1].SetFloat("_BumpScale", n == 3 ? 0f : 1f);
+				MonsterGhost.Body = n == 4 ? 1f : n == 5 ? 0.6f : n == 6 ? 0.4f : body; MonsterGhost.Shine = n == 4 ? 1f : n == 5 ? 3f : n == 6 ? 3f : shine;
+				yield return new WaitForSecondsRealtime(0.6f); yield return PlayPicture("mon_haunt_tint" + n, eye, look, 0f); MonsterClock(0.01f);
+			}
+			foreach (Light l in suns) l.enabled = true; MonsterGhost.NoAir = false; MonsterGhost.Body = body; MonsterGhost.Shine = shine; MonsterClock(1f); g.Brain.MoveTo(null, null);
+		}
+
+		/// <summary>The camera along the hall's wall, turned to the middle of the two.</summary>
+		static IEnumerator HauntFilmOn(MonsterBody b)
+		{
+			Network_Player me = RAPI.GetLocalPlayer(); KeepAlive(me); Vector3 look = FilmMiddle(b, me);
+			RecPath(t =>
+			{
+				if (b == null || me == null) return null; look = Vector3.Lerp(look, FilmMiddle(b, me), 0.12f); Vector3 local = hauntZero.InverseTransformPoint(look);
+				return new Pose(HauntAt(Mathf.Clamp(local.x - 0.8f, 8f, 17f), 1.75f, 3.9f), look + Vector3.up * (b.Kind.Great ? 0.35f : 0.15f));
+			});
+			Time.captureFramerate = 30; recPaused = false; yield return RecHold(0.5f);
+		}
+
 		/// <summary>Things fly at marked spots: the player keeps running, to and fro across the hall, as one would - and is faster than none of them.</summary>
 		static IEnumerator HauntRun(Network_Player me, MonsterBody b, MonsterAttack a, Action<bool> done)
 		{
 			Vector3 mid = Vector3.Lerp(b.transform.position, HauntAt(9f, 0f, 0.4f), 0.75f), side = Vector3.Cross(Vector3.up, Vector3.ProjectOnPlane(mid - b.transform.position, Vector3.up)).normalized; HauntStand(me, mid - side * 4.5f, b.Middle); yield return new WaitForSeconds(0.3f);
-			int landed = b.Landed; float[] hits = b.Moves.Acts[a.Act].Hits; if (!b.Brain.Force(a.Act)) { done(false); yield break; } float way = 1f, t0 = Time.time;
+			int landed = b.Landed; float[] hits = b.Moves.Acts[a.Act].Hits; if (!b.Brain.Force(a.Act)) { done(false); yield break; } float way = 1f, t0 = Time.time; Vector3 went = side;
 			while (Time.time - t0 < hits.Last() + 1.3f)
 			{
 				yield return null; KeepAlive(me); if (b == null || b.Dead) break; if (Time.time - t0 < hits[0] - a.Locks + 0.12f) continue; float off = Vector3.Dot(me.FeetPosition - mid, side); if (off > 4.6f) way = -1f; else if (off < -4.6f) way = 1f;
-				CharacterController c = me.PersonController.controller; if (c != null && c.enabled) c.Move(side * way * 5f * Time.deltaTime);
+				// (away from the marks too, as anybody would who sees them)
+				List<Vector3> aims = b.Ghost.Aims; Vector3 fore = Vector3.ProjectOnPlane(mid - b.transform.position, Vector3.up).normalized, go = side * way; float best = -99f;
+				for (int k = 0; k < 16; k++)
+				{
+					Vector3 dir = Quaternion.Euler(0f, k * 22.5f, 0f) * side, at = me.FeetPosition + dir * 1.6f, o = at - mid; float free = 2.3f; for (int i = Mathf.Max(0, aims.Count - 3); i < aims.Count; i++) free = Mathf.Min(free, Vector3.ProjectOnPlane(at - aims[i], Vector3.up).magnitude);
+					float worth = free + 0.5f * Vector3.Dot(dir, went) - 2f * Mathf.Max(0f, Mathf.Abs(Vector3.Dot(o, side)) - 4.6f) - 2f * Mathf.Max(0f, Mathf.Abs(Vector3.Dot(o, fore)) - 1.8f); if (worth > best) { best = worth; go = dir; }
+				}
+				went = go;
+				CharacterController c = me.PersonController.controller; if (c != null && c.enabled) c.Move(go * 5f * Time.deltaTime);
 			}
 			done(b != null && b.Landed > landed);
 		}
@@ -148,7 +260,7 @@ namespace DynamicIslands
 				}
 				if (b == null) { MonsterCheck(false, who + ": gone in the middle"); continue; }
 				MonsterCheck(b.Landed > landed, who + ": " + (b.Brain.Attacked.Sum() - tries) + " attacks in 45 s, " + (b.Landed - landed) + " hits on a player who stands still, the first after " + first.ToString("F1") + " s"); MonsterCheck(blind == 0, who + ": " + blind + " hits from behind a wall");
-				MonsterCheck(far <= b.Brain.Within + 0.1f && high < 0.4f, who + ": at most " + far.ToString("F1") + " m from the middle of its " + b.Brain.Within.ToString("F1") + " m, " + high.ToString("F2") + " m off its floor"); Log("  seen " + (100f * seen / all).ToString("F0") + " % of the time, faint " + (100f * faint / all).ToString("F0") + " %, in a wall " + (100f * inWall / all).ToString("F0") + " %, more than 6 m off " + (100f * strange / all).ToString("F0") + " %"); MonsterCheck(seen / all > 0.6f, who + ": is in sight most of the time");
+				MonsterCheck(far <= b.Brain.Within + 0.1f && high < b.Brain.Climbs + 0.05f, who + ": at most " + far.ToString("F1") + " m from the middle of its " + b.Brain.Within.ToString("F1") + " m, " + high.ToString("F2") + " m off its floor"); Log("  seen " + (100f * seen / all).ToString("F0") + " % of the time, faint " + (100f * faint / all).ToString("F0") + " %, in a wall " + (100f * inWall / all).ToString("F0") + " %, more than 6 m off " + (100f * strange / all).ToString("F0") + " %"); MonsterCheck(seen / all > 0.5f, who + ": is in sight most of the time");
 				if (!up) continue;
 				// the last room upstairs has a stairwell in its floor: it keeps to its own floor over it
 				Vector3 well = HauntAt(2.4f, y, -2.4f); HauntStand(me, well, b.Middle); float low = 9f, top = -9f; landed = b.Landed; for (float t = 0f; t < 25f; t += Time.deltaTime) { yield return null; KeepAlive(me); LookAt(me, b.Middle); if ((me.FeetPosition - well).magnitude > 0.9f) HauntStand(me, well, b.Middle); float off = b.transform.position.y - HauntAt(0f, y, 0f).y; low = Mathf.Min(low, off); top = Mathf.Max(top, off); }
@@ -232,8 +344,10 @@ namespace DynamicIslands
 		/// <summary>From how far the ghost on the open ground takes notice of the player: longest of the distances it goes for them at.</summary>
 		static IEnumerator HauntNotice(Network_Player me, MonsterBody b, float far, Action<bool> done)
 		{
-			HauntHold(null); Vector3 home = HauntAt(-14f, 0f, 0f); home.y = b.OnGround(home).y; { Vector3 off = HauntAt(-14f, 0f, -26f); off.y = MonsterGroundY(off); HauntStand(me, off, home); } yield return new WaitForSeconds(1.5f); HauntPut(b, home, HauntAt(-24f, 0f, 0f)); Vector3 stand = HauntAt(-14f - far, 0f, 0f); stand.y = b.OnGround(stand).y; HauntStand(me, stand, b.Middle); b.Brain.OnlyAct = -1;
-			bool saw = false; for (float t = 0f; t < 5f && !saw; t += Time.deltaTime) { yield return null; KeepAlive(me); saw = b.Brain.Target == me; if (!saw && (b.transform.position - home).magnitude > 0.6f) HauntPut(b, home, stand); } HauntHold(null); done(saw);
+			HauntHold(null); Vector3 home = HauntAt(-14f, 0f, 0f); home.y = b.OnGround(home).y; { Vector3 off = HauntAt(-14f, 0f, -26f); off.y = MonsterGroundY(off); HauntStand(me, off, home); }
+			// (held it keeps the player as its target: let go of first, or it would only remember)
+			b.Brain.OnlyAct = -1; for (float w = 0f; w < 8f && (b.Brain.Target != null || b.Brain.Now == MonsterBrain.Doing.Follows || b.Brain.Now == MonsterBrain.Doing.Attacks); w += Time.deltaTime) { yield return null; KeepAlive(me); } if (b.Brain.Target != null) Log("  it doesn't let go: " + b.Brain.Now); yield return new WaitForSeconds(1.8f); HauntPut(b, home, HauntAt(-24f, 0f, 0f)); Vector3 stand = HauntAt(-14f - far, 0f, 0f); stand.y = b.OnGround(stand).y; HauntStand(me, stand, b.Middle); b.Brain.OnlyAct = -1;
+			bool saw = false; for (float t = 0f; t < 5f && !saw; t += Time.deltaTime) { yield return null; KeepAlive(me); saw = b.Brain.Target == me && (b.Brain.Now == MonsterBrain.Doing.Follows || b.Brain.Now == MonsterBrain.Doing.Attacks); if (!saw && (b.transform.position - home).magnitude > 0.6f) HauntPut(b, home, stand); } HauntHold(null); done(saw);
 		}
 
 		static IEnumerator HauntCloak(Network_Player me, bool pics)

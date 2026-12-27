@@ -60,7 +60,7 @@ namespace DynamicIslands.Editor
 			switch (a.Reach)
 			{
 				case MonsterReach.Throw: if (b.Kind.Ghostly) return; MonsterBoulder.Throw(b, a, b.Joint("aR3"), b.ActTarget); return;
-				case MonsterReach.Ring: { Vector3 c = b.OnGround(at + fwd * 0.9f * s); MonsterRing.Start(b, a, c); if (b.Kind.Ghostly) { Wail(b.Joint("jaw"), s); Shake(c, 0.7f * s); return; } Dust(c, 1.5f * s, 26, Stone); Shake(c, 0.5f * s); return; }
+				case MonsterReach.Ring: { Vector3 c = b.OnGround(b.Kind.Ghostly ? at : at + fwd * 0.9f * s); MonsterRing.Start(b, a, c); if (b.Kind.Ghostly) { Wail(b.Joint("jaw"), s); Shake(c, 0.7f * s); return; } Dust(c, 1.5f * s, 26, Stone); Shake(c, 0.5f * s); return; }
 				case MonsterReach.Cloud: MonsterCloud.Start(b, a, b.Kind.Water ? b.Middle + fwd * a.Ahead * s : at + fwd * a.Ahead * s + Vector3.up * 0.9f * s); return;
 				case MonsterReach.Dash: case MonsterReach.None: return;
 				case MonsterReach.Coil:
@@ -328,26 +328,33 @@ namespace DynamicIslands.Editor
 		float r, puff; bool hit; public static void Start(MonsterBody b, MonsterAttack a, Vector3 at) { MonsterRing m = Make<MonsterRing>("MonsterRing", b, a, at); m.r = 0.5f * b.Scale; m.Begin(); }
 		/// <summary>A wail's ring: cold light, no stones.</summary>
 		bool Pale { get { return Of != null && Of.Kind.Ghostly; } }
-		Mesh mesh; const int N = 48; Vector3[] v; Color[] c; float[] high; static Material material;
+		Mesh mesh; const int N = 64; Vector3[] v; Color[] c; float[] high; static Material material;
+		/// <summary>A wail's ring from the outside in: how far behind its front, how high, how strong. Thin ripples in the air, one behind the other.</summary>
+		static readonly Vector3[] Ripples = { new Vector3(-0.10f, 0.02f, 0f), new Vector3(0f, 0.26f, 1f), new Vector3(0.15f, 0.05f, 0.10f), new Vector3(0.42f, 0.15f, 0.5f), new Vector3(0.57f, 0.04f, 0.05f), new Vector3(0.88f, 0.09f, 0.24f), new Vector3(1.15f, 0.03f, 0f) };
 		void Begin()
 		{
-			v = new Vector3[N * 3]; c = new Color[N * 3]; high = new float[N]; var t = new List<int>(); for (int k = 0; k < 2; k++) for (int i = 0; i < N; i++) { int j = (i + 1) % N, a = k * N; t.AddRange(new[] { a + i, a + N + i, a + j, a + j, a + N + i, a + N + j }); }
+			int rows = Pale ? Ripples.Length : 3; v = new Vector3[N * rows]; c = new Color[N * rows]; high = new float[N]; var t = new List<int>(); for (int k = 0; k < rows - 1; k++) for (int i = 0; i < N; i++) { int j = (i + 1) % N, a = k * N; t.AddRange(new[] { a + i, a + N + i, a + j, a + j, a + N + i, a + N + j }); }
 			mesh = new Mesh { name = "CI_MonsterRing" }; mesh.vertices = v; mesh.triangles = t.ToArray(); gameObject.AddComponent<MeshFilter>().sharedMesh = mesh; var q = gameObject.AddComponent<MeshRenderer>(); if (material == null) material = new Material(Shader.Find("Sprites/Default")) { name = "CI_MonsterRing" }; q.sharedMaterial = material; q.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; Draw();
 		}
 		void Draw()
 		{
-			float end = A.Ahead * Size, on = Mathf.Clamp01((end - r) / (0.35f * end)) * Mathf.Clamp01((r - 0.7f * Size) / (0.8f * Size)) * 0.85f, h = 0.42f * Mathf.Min(1.4f, Size);
+			float end = A.Ahead * Size, on = Mathf.Clamp01((end - r) / (0.35f * end)) * Mathf.Clamp01((r - 0.7f * Size) / (0.8f * Size)) * (Pale ? 0.62f : 0.85f), h = 0.42f * Mathf.Min(1.4f, Size);
 			for (int i = 0; i < N; i++)
 			{
 				float a = i * Mathf.PI * 2f / N; Vector3 d = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)); if ((Time.frameCount + i) % 3 == 0 || T == 0f) high[i] = Ground(transform.position + d * r, 1.6f, 2.5f) - transform.position.y;
+				if (Pale)
+				{
+					for (int k = 0; k < Ripples.Length; k++) { Vector3 w = Ripples[k]; float back = r - w.x * Size; v[k * N + i] = d * Mathf.Max(0.05f, back) + Vector3.up * (high[i] + 0.03f + w.y * Mathf.Min(1.4f, Size)); c[k * N + i] = new Color(0.17f, 0.44f, 0.42f, on * w.z * Mathf.Clamp01(back / (0.6f * Size))); }
+					continue;
+				}
 				v[i] = d * Mathf.Max(0.05f, r - 0.7f * Size) + Vector3.up * (high[i] + 0.05f); v[N + i] = d * r + Vector3.up * (high[i] + h); v[2 * N + i] = d * (r + 0.22f * Size) + Vector3.up * (high[i] + 0.03f);
-				c[i] = Pale ? new Color(0.62f, 0.90f, 0.92f, 0f) : new Color(0.80f, 0.72f, 0.58f, 0f); c[N + i] = Pale ? new Color(0.78f, 0.97f, 0.97f, on) : new Color(0.86f, 0.78f, 0.62f, on); c[2 * N + i] = Pale ? new Color(0.45f, 0.72f, 0.80f, on * 0.7f) : new Color(0.55f, 0.48f, 0.38f, on * 0.7f);
+				c[i] = new Color(0.80f, 0.72f, 0.58f, 0f); c[N + i] = new Color(0.86f, 0.78f, 0.62f, on); c[2 * N + i] = new Color(0.55f, 0.48f, 0.38f, on * 0.7f);
 			}
 			mesh.vertices = v; mesh.colors = c; mesh.RecalculateBounds();
 		}
 		void Update()
 		{
-			float dt = Time.deltaTime, was = r; T += dt; r += 7.5f * Mathf.Lerp(1f, Size, 0.5f) * dt; Draw(); puff += dt;
+			float dt = Time.deltaTime, was = r; T += dt; r += (Pale ? 6f : 7.5f) * Mathf.Lerp(1f, Size, 0.5f) * dt; Draw(); puff += dt;
 			if (puff > 0.05f) { puff = 0f; for (int i = 0; i < 7; i++) { float a = UnityEngine.Random.value * Mathf.PI * 2f; Vector3 d = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)); MonsterFx.Emit(MonsterFx.Puffs, transform.position + d * r + Vector3.up * 0.2f, d * 1.2f + Vector3.up * (Pale ? 0.3f : 0.8f), Pale ? new Color(0.75f, 0.95f, 0.96f, 0.22f) : MonsterFx.Stone, 0.6f, 0.6f); } }
 			Vector3 feet; bool ground;
 			if (!hit && Of != null && MonsterFx.Feet(out feet, out ground))

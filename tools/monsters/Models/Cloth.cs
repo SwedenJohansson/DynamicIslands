@@ -8,7 +8,7 @@ public static partial class Models {
 
   /// <summary>Fallen in a heap: a wide thin edge, soft folds that run over each other, the hood still round where the head was.</summary>
   public static Model PropShroud() {
-    var m = new Model { Name = "PropShroud", Tex = 512, Height = .3f, Low = .80f, Top = 1.08f, Edge = .25f, Cavity = .7f, Shade = Hex(0x2a3f44), Light = Hex(0xe6fff6), AoFar = .08f }; m.Bone("root", null, V.Zero);
+    var m = new Model { Name = "PropShroud", Tex = 512, Height = .3f, Low = .80f, Top = 1.08f, Edge = .25f, Cavity = .7f, Shade = Hex(0x2a3f44), Light = Hex(0xe6fff6), AoFar = .08f, Relief = .5f }; m.Bone("root", null, V.Zero);
     // (folds as cloth lays them: round backs with narrow valleys in between, bent round the middle)
     float Wave(float t) { float s = .5f + .5f * MathF.Sin(t); return MathF.Sqrt(s) * .75f + .25f * s; }
     float H(float x, float z) {

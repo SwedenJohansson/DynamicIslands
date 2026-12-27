@@ -124,12 +124,14 @@ namespace DynamicIslands.Editor
 			string best = null; float high = 0.9f;
 			foreach (SkinnedMeshRenderer s in skins) for (int i = 0; i < s.bones.Length && i < s.sharedMesh.bindposes.Length; i++)
 			{
-				if (s.bones[i] == null) continue; Vector3 at = Rest.inverse.MultiplyPoint3x4(s.sharedMesh.bindposes[i].inverse.MultiplyPoint3x4(Vector3.zero));
+				if (s.bones[i] == null || Sided(s.bones[i].name)) continue; Vector3 at = Rest.inverse.MultiplyPoint3x4(s.sharedMesh.bindposes[i].inverse.MultiplyPoint3x4(Vector3.zero));
 				if (Mathf.Abs(at.x) < 0.03f && at.y > high && at.y < 1.38f) { high = at.y; best = s.bones[i].name; }
 			}
 			if (best != ChestBone) { ChestBone = best; Debug.Log("[CUSTOM ISLANDS] [monster gear] the player's chest bone: " + best + " at " + high.ToString("0.00")); }
 			return best;
 		}
+		/// <summary>A bone of one side only: a collar bone begins on the middle line too, but goes with its arm.</summary>
+		static bool Sided(string bone) { return bone.EndsWith("_L") || bone.EndsWith("_R") || bone.EndsWith(".L") || bone.EndsWith(".R") || bone.Contains("_L.") || bone.Contains("_R."); }
 		/// <summary>Tests: which bone that was.</summary>
 		internal static string ChestBone;
 

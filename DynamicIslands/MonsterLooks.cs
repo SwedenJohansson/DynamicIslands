@@ -25,7 +25,9 @@ namespace DynamicIslands.Editor
 			internal readonly List<Texture> Pictures = new List<Texture>();
 			/// <summary>A ghost: drawn before it, only to say where its front is.</summary>
 			public Material Front;
-			public void PutOn(Renderer r) { if (Front != null) { r.sharedMaterials = new[] { Front, Material }; r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; } else r.sharedMaterial = Material; }
+			/// <summary>A ghost: its glow, laid over it (null: in the first material).</summary>
+			public Material Glow;
+			public void PutOn(Renderer r) { if (Front != null) { r.sharedMaterials = Glow != null ? new[] { Front, Material, Glow } : new[] { Front, Material }; r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; } else r.sharedMaterial = Material; }
 		}
 
 		static readonly Dictionary<string, Look> looks = new Dictionary<string, Look>();
@@ -70,8 +72,8 @@ namespace DynamicIslands.Editor
 				Timed(name + " colours", () => c = w.Clear != null ? Clear(name + "_c", w) : Picture(name + "_c", w.Colours, TextureFormat.DXT1, w.ColoursPacked, false)); yield return null;
 				Timed(name + " bumps", () => n2 = Picture(name + "_n", w.Bumps, TextureFormat.BC5, w.BumpsPacked, true)); yield return null;
 				Timed(name + " shine", () => { shine = new Texture2D(w.ShineW, w.ShineH, TextureFormat.RGBA32, true, true) { name = "CI_" + name + "_shine", filterMode = FilterMode.Trilinear }; shine.SetPixels32(w.Shine); shine.Apply(true, true); }); yield return null;
-				if (w.Glow != null) { Timed(name + " glow", () => glow = Picture(name + "_glow", w.Glow, TextureFormat.DXT1, w.GlowPacked, false)); yield return null; }
-				Timed(name + " material", () => l.Material = w.Clear != null ? GhostSkin.Make(name, c, n2, shine, glow, out l.Front) : MaterialOf(name, c, n2, shine, glow));
+				if (w.Glow != null) { Timed(name + " glow", () => glow = w.GlowPacked == null ? Whole(name + "_glow", w.Glow) : Picture(name + "_glow", w.Glow, TextureFormat.DXT1, w.GlowPacked, false)); yield return null; }
+				Timed(name + " material", () => l.Material = w.Clear != null ? GhostSkin.Make(name, c, n2, shine, glow, out l.Front, out l.Glow) : MaterialOf(name, c, n2, shine, glow));
 				foreach (Texture t in new Texture[] { c, n2, shine, glow }) if (t != null) l.Pictures.Add(t);
 				l.Ready = true;
 				yield return null;
@@ -108,14 +110,33 @@ namespace DynamicIslands.Editor
 				byte metal = ghostly ? (byte)0 : m.Rgb[k], e = m.Rgb[k + 1]; w.Shine[i] = new Color32(metal, metal, metal, m.Rgb[k + 2]); if (e < 12) continue;
 				any |= e > 40; for (int c = 0; c < 3; c++) g[k + c] = (byte)(small.Rgb[k + c] * e / 255);
 			}
+			if (ghostly) { w.Glow = Shimmer(w.Colours, m); w.Clear = MonsterPictures.PackClear(w.Colours, w.ColoursPacked, m); return w; }
 			if (any) { w.Glow = new MonsterPictures.Pixels { W = m.W, H = m.H, Rgb = g }; w.GlowPacked = MonsterPictures.Pack(w.Glow, false); }
-			if (ghostly) w.Clear = MonsterPictures.PackClear(w.Colours, w.ColoursPacked, m);
 			return w;
+		}
+
+		/// <summary>A ghost's own pale light, as fine as its cloth: most of it is so dark that packed small it broke up into green and pink patches, so it is kept whole.</summary>
+		static MonsterPictures.Pixels Shimmer(MonsterPictures.Pixels colours, MonsterPictures.Pixels m)
+		{
+			MonsterPictures.Pixels s = MonsterPictures.Half(colours); while (s.W > 512) s = MonsterPictures.Half(s);
+			var g = new byte[s.Rgb.Length]; var much = new float[256]; for (int i = 0; i < 256; i++) much[i] = Mathf.Pow(i / 255f, 0.8f);
+			for (int y = 0; y < s.H; y++) for (int x = 0; x < s.W; x++)
+			{
+				float u = Mathf.Clamp((x + 0.5f) * m.W / s.W - 0.5f, 0f, m.W - 1.001f), v = Mathf.Clamp((y + 0.5f) * m.H / s.H - 0.5f, 0f, m.H - 1.001f), e = 0f; int i = (int)u, j = (int)v; u -= i; v -= j;
+				for (int c = 0; c < 4; c++) { int k = ((j + (c >> 1)) * m.W + i + (c & 1)) * 3; e += much[m.Rgb[k + 1]] * (255 - m.Rgb[k]) / 255f * ((c & 1) == 0 ? 1f - u : u) * (c < 2 ? 1f - v : v); }
+				int o = (y * s.W + x) * 3; for (int c = 0; c < 3; c++) g[o + c] = (byte)(s.Rgb[o + c] * e + 0.5f);
+			}
+			return new MonsterPictures.Pixels { W = s.W, H = s.H, Rgb = g };
 		}
 
 		static Texture2D Clear(string name, Worked w)
 		{
 			var t = new Texture2D(w.Colours.W, w.Colours.H, TextureFormat.DXT5, true, false) { name = "CI_" + name, anisoLevel = 4, filterMode = FilterMode.Trilinear }; t.LoadRawTextureData(w.Clear); t.Apply(false, true); return t;
+		}
+
+		static Texture2D Whole(string name, MonsterPictures.Pixels p)
+		{
+			var t = new Texture2D(p.W, p.H, TextureFormat.RGBA32, true, false) { name = "CI_" + name, anisoLevel = 4, filterMode = FilterMode.Trilinear }; var px = new Color32[p.W * p.H]; for (int i = 0; i < px.Length; i++) px[i] = new Color32(p.Rgb[i * 3], p.Rgb[i * 3 + 1], p.Rgb[i * 3 + 2], 255); t.SetPixels32(px); t.Apply(true, true); return t;
 		}
 
 		static Texture2D Picture(string name, MonsterPictures.Pixels p, TextureFormat format, byte[] packed, bool linear)

@@ -17,9 +17,17 @@ namespace DynamicIslands.Editor
 		public const float GhostRange = 12f;
 		/// <summary>A ghost climbs and sinks at most this far from its spot's floor: stairs' lower half, a dais, not the next storey.</summary>
 		const float Storey = 0.9f;
-		Transform around; float within, wallsAt = 2.4f, waited, turnOf; bool zoned, foundWall; int aims; static readonly RaycastHit[] through = new RaycastHit[16];
+		Transform around; float within, wallsAt = 2.4f, climbs = Storey; internal float Climbs { get { return climbs; } } float waited, turnOf; bool zoned, foundWall; int aims; static readonly RaycastHit[] through = new RaycastHit[16];
 
 		/// <summary>Where its zone is and how far it goes (tests too).</summary>
+		/// <summary>Tests: another place is its own for a while, then its real one again (null; the world may have moved in between).</summary>
+		Transform lentFrom, lentAround; Vector3 lentHome;
+		internal void MoveTo(Vector3? at, Transform fixedTo)
+		{
+			if (at != null) { if (lentFrom == null) { lentFrom = fixedTo; lentHome = fixedTo.InverseTransformPoint(Home); lentAround = around; } Home = at.Value; around = null; }
+			else if (lentFrom != null) { Home = lentFrom.TransformPoint(lentHome); around = lentAround; lentFrom = null; }
+			body.transform.position = Home;
+		}
 		public Vector3 Middle { get { return around != null ? around.position : Home; } }
 		public float Within { get { return within; } }
 
@@ -38,6 +46,8 @@ namespace DynamicIslands.Editor
 			float y; if (Floor(at, out y)) at.y = y; body.transform.position = at; Home = at; from = stuckAt = at;
 			// (its walls are felt for over the furniture and over the doors, under the ceiling)
 			RaycastHit up; float roof = Physics.Raycast(Home + Vector3.up * 0.8f, Vector3.up, out up, 6f, LayerMasks.MASK_Obstruction, QueryTriggerInteraction.Ignore) ? up.distance + 0.8f : 6f; wallsAt = Mathf.Clamp(roof - 0.35f, 1.2f, 3.1f);
+			// (over a bed or a step only as far as its head stays under the ceiling; through the rest of it)
+			climbs = Mathf.Clamp(roof - kind.Height * 1.25f * body.Scale, 0.05f, Storey);
 		}
 
 		static bool Other(Collider c) { return c == null || c.attachedRigidbody != null || c.GetComponentInParent<Network_Player>() != null || c.GetComponentInParent<AI_NetworkBehaviour>() != null; }
@@ -75,7 +85,7 @@ namespace DynamicIslands.Editor
 				off = Flat(next - Middle);
 			}
 			if (off.magnitude > within) { off = off.normalized * within; next.x = Middle.x + off.x; next.z = Middle.z + off.z; }
-			float y; if (Floor(next, out y)) next.y = Mathf.MoveTowards(at.y, y < Home.y - Storey ? Home.y : Mathf.Min(y, Home.y + Storey), 1.8f * dt); else next.y = Mathf.MoveTowards(at.y, Home.y, 1.8f * dt); // (over a stairwell, or outside over nothing, it keeps the height of its own floor)
+			float y; if (Floor(next, out y)) next.y = Mathf.MoveTowards(at.y, y < Home.y - Storey ? Home.y : Mathf.Min(y, Home.y + climbs), 1.8f * dt); else next.y = Mathf.MoveTowards(at.y, Home.y, 1.8f * dt); // (over a stairwell, or outside over nothing, it keeps the height of its own floor)
 			body.transform.position = next;
 		}
 
@@ -155,7 +165,7 @@ namespace DynamicIslands.Editor
 
 		public MonsterGhost(MonsterBody b)
 		{
-			body = b; solid = Faint; Seen = true; b.Skin.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; b.Skin.receiveShadows = false;
+			body = b; solid = Faint; Seen = true; b.Skin.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; b.Skin.receiveShadows = false; b.Skin.lightProbeUsage = UnityEngine.Rendering.LightProbeUsage.CustomProvided;
 			var go = new GameObject("CI_GhostLight"); go.transform.SetParent(b.Holder, false); go.transform.localPosition = new Vector3(0f, b.Kind.Middle * b.Scale, 0.55f * b.Scale);
 			light = go.AddComponent<Light>(); light.type = LightType.Point; light.color = Cold; light.range = 5.5f * b.Scale * (b.Kind.Great ? 1.5f : 1f); light.shadows = LightShadows.None; light.intensity = 0f;
 			MonsterLooks.Want("PropShroud", true); if (b.Kind.Attacks.Any(a => a.Reach == MonsterReach.Throw)) foreach (string s in Things) MonsterLooks.Want(s, true);
@@ -175,11 +185,21 @@ namespace DynamicIslands.Editor
 			else if (m.HurtTime < 0.6f) { want = 0.8f; quick = 9f; }
 			solid = Mathf.MoveTowards(solid, want, quick * dt); Skin(m.Glow, dead);
 			Camera cam = Camera.main; float far = cam != null ? (cam.transform.position - body.Middle).magnitude : 99f;
-			float shine = far > 40f ? 0f : dead >= 0f ? 1.6f * solid : (body.Kind.Great ? 0.55f : 0.22f) + 1.0f * Mathf.Clamp01((solid - 0.2f) / 0.7f); bright = Mathf.MoveTowards(bright, shine, 2.5f * dt); light.intensity = bright; light.enabled = bright > 0.02f;
+			float shine = far > 40f ? 0f : dead >= 0f ? 1.6f * solid : (body.Kind.Great ? 0.55f : 0.22f) + 0.75f * Mathf.Clamp01((solid - 0.2f) / 0.7f); bright = Mathf.MoveTowards(bright, shine, 2.5f * dt); light.intensity = bright; light.enabled = bright > 0.02f;
 			// (it can be hit where it can be seen, and nowhere else: not through the wall it is behind)
 			if (Time.time > look && dead < 0f) { look = Time.time + 0.09f; bool see = cam == null || Sees(cam.transform.position); if (see != Seen) { Seen = see; body.HitBoxesOn(see); } }
 			if (dead < 0f && far < 28f && Seen) { mist += dt * (body.Kind.Great ? 9f : 5f) * (1f + solid); while (mist > 1f) { mist -= 1f; Trail(); } }
 			Lift();
+		}
+
+		/// <summary>The light of the air on it, as strong as on everything there but always cold and pale: Raft's own is deep blue at night.</summary>
+		readonly UnityEngine.Rendering.SphericalHarmonicsL2[] air = new UnityEngine.Rendering.SphericalHarmonicsL2[1]; float airAt; static readonly Vector3 Pale = new Vector3(0.96f, 1.24f, 1.18f);
+		/// <summary>How much of it is lit by what is round it, and how much shines by itself.</summary>
+		internal static float Body = 0.6f, Shine = 1.8f; internal static bool NoAir;
+		void Air()
+		{
+			if (Time.unscaledTime < airAt) return; airAt = Time.unscaledTime + 0.4f; UnityEngine.Rendering.SphericalHarmonicsL2 sh; LightProbes.GetInterpolatedProbe(body.Middle, body.Skin, out sh);
+			for (int k = 0; k < 9; k++) { float l = 0.30f * sh[0, k] + 0.42f * sh[1, k] + 0.28f * sh[2, k]; for (int c = 0; c < 3; c++) sh[c, k] = NoAir ? 0f : l * Pale[c]; } air[0] = sh;
 		}
 
 		void Skin(float glow, float dead)
@@ -187,7 +207,8 @@ namespace DynamicIslands.Editor
 			SkinnedMeshRenderer s = body.Skin; bool there = solid > 0.015f; if (s.enabled != there) s.enabled = there; if (!there) return;
 			// (what shines on it fades with the rest of it: its eyes are kept as bright)
 			float a = Mathf.Clamp01(solid); Color c = dye; c.a = a; if (GhostSkin.Adds) { c *= a; c.a = 1f; }
-			int i = s.sharedMaterials.Length - 1; s.GetPropertyBlock(block, i); block.SetColor("_Color", c); block.SetColor("_EmissionColor", dye * (1.6f * Mathf.Max(0f, glow) * (GhostSkin.Adds ? 1f : 1f / Mathf.Max(0.3f, a)))); s.SetPropertyBlock(block, i);
+			Air(); if (s.sharedMaterials.Length > 2) { s.GetPropertyBlock(block, 1); block.CopySHCoefficientArraysFrom(air); block.SetColor("_Color", new Color(c.r * Body, c.g * Body, c.b * Body, c.a)); s.SetPropertyBlock(block, 1); s.GetPropertyBlock(block, 2); block.SetColor("_EmissionColor", dye * (Shine * Mathf.Max(0f, glow) * Mathf.Min(1f, a / 0.35f))); s.SetPropertyBlock(block, 2); return; }
+			int i = s.sharedMaterials.Length - 1; s.GetPropertyBlock(block, i); block.CopySHCoefficientArraysFrom(air); block.SetColor("_Color", c); block.SetColor("_EmissionColor", dye * (1.6f * Mathf.Max(0f, glow) * (GhostSkin.Adds ? 1f : 1f / Mathf.Max(0.3f, a)))); s.SetPropertyBlock(block, i);
 		}
 
 		bool Sees(Vector3 eye)
@@ -254,7 +275,7 @@ namespace DynamicIslands.Editor
 
 		void Update()
 		{
-			float dt = Time.deltaTime; T += dt; Transform t = transform; Vector3 size = Vector3.one * sizes[Array.IndexOf(MonsterGhost.Things, what)] * Mathf.Min(1.4f, Size);
+			float dt = Time.deltaTime; T += dt; Transform t = transform; if (!cold) Chill(); Vector3 size = Vector3.one * sizes[Array.IndexOf(MonsterGhost.Things, what)] * Mathf.Min(1.4f, Size);
 			if (GetComponent<MeshFilter>() == null) MonsterProps.Dress(gameObject, what);
 			if (Of == null) { Destroy(gameObject); return; }
 			if (falls) { from += Vector3.down * 9f * dt; t.position += from * dt; t.Rotate(spin * dt, Space.World); if (T > hung) { MonsterFx.Break(t.position, colours[Array.IndexOf(MonsterGhost.Things, what)], 0.5f, 6); Destroy(gameObject); } return; }
@@ -275,6 +296,12 @@ namespace DynamicIslands.Editor
 			if (!stopped && MonsterFx.Feet(out feet, out ground)) { Vector3 d = feet - to; if (Mathf.Abs(d.y) < 1.7f) { d.y = 0f; if (d.magnitude < A.Radius * Size + 0.25f && MonsterGhost.Way(to + Vector3.up * 0.8f, feet + Vector3.up * 1.0f)) MonsterFx.Struck(Of, A, to - (to - from).normalized); } }
 			Destroy(gameObject);
 		}
+		/// <summary>Her cold light clings to what she throws: seen from the front, with her light behind it, it would be black.</summary>
+		bool cold; static readonly Dictionary<string, Material> chilled = new Dictionary<string, Material>();
+		void Chill()
+		{
+			MeshRenderer r = GetComponent<MeshRenderer>(); if (r == null || r.sharedMaterial == null) return; cold = true; Material m; if (!chilled.TryGetValue(what, out m) || m == null) { m = new Material(r.sharedMaterial) { name = r.sharedMaterial.name + "_cold" }; m.EnableKeyword("_EMISSION"); m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive; m.SetTexture("_EmissionMap", m.mainTexture); m.SetColor("_EmissionColor", MonsterGhost.Cold * 0.35f); chilled[what] = m; } r.sharedMaterial = m;
+		}
 		public static float Flight(Vector3 from, Vector3 to) { return Mathf.Clamp((to - from).magnitude / 11f, 0.45f, 0.8f); }
 	}
 
@@ -286,7 +313,9 @@ namespace DynamicIslands.Editor
 	{
 		sealed class Way { public string Name, Shader; public string[] Keys; public int Src, Dst; public bool Add; }
 		static readonly string[] Bump = { "_NORMALMAP" }, Shine = { "_METALLICGLOSSMAP" }, Emit = { "_EMISSION" };
-		static Way way; static bool tried;
+		static Way way, folds, glows; static bool tried;
+		/// <summary>Drawn in two layers: the body with every fold of its surface, and over it only its glow (Raft has no way that does both at once).</summary>
+		public static bool Layered { get { return folds != null && glows != null; } }
 		/// <summary>Which way was taken, and what each looked like (tests).</summary>
 		public static string Taken = "", Report = "";
 		/// <summary>Only adds its light to what is behind it: fainter is darker.</summary>
@@ -319,6 +348,14 @@ namespace DynamicIslands.Editor
 			return m;
 		}
 
+		/// <summary>The same in two layers where Raft can: the glow is a third material (null: it is in the first one).</summary>
+		public static Material Make(string name, Texture colour, Texture bumps, Texture shine, Texture glow, out Material front, out Material over)
+		{
+			over = null; Material m = Make(name, colour, bumps, shine, glow, out front); if (!Layered || front == null || bumps == null || shine == null) return m;
+			UnityEngine.Object.Destroy(m); m = New(folds, "CI_" + name); m.mainTexture = colour; m.color = new Color(1f, 1f, 1f, 0.7f); m.SetTexture("_BumpMap", bumps); m.SetFloat("_BumpScale", QualitySettings.masterTextureLimit >= 2 ? 0.15f : 1f); m.SetTexture("_MetallicGlossMap", shine); // (Raft's lowest texture settings: the folds run into one another, and show as patches) m.SetFloat("_GlossMapScale", 0.12f); m.SetFloat("_Metallic", 0f); // (hardly any shine: the sky mirrored in it makes it blue)
+			over = New(glows, "CI_" + name + "_glow"); over.renderQueue = 3001; over.color = Color.black; over.SetFloat("_Glossiness", 0f); over.SetFloat("_Metallic", 0f); over.SetTexture("_EmissionMap", glow != null ? glow : Texture2D.blackTexture); over.SetColor("_EmissionColor", Color.white); return m;
+		}
+
 		/// <summary>A black square, a quarter there and shining green, over red: seen through it is three quarters red with some green.</summary>
 		static void Try()
 		{
@@ -336,10 +373,11 @@ namespace DynamicIslands.Editor
 					bool through = w.Add ? c.r > 0.9f : c.r > 0.5f && c.r < 0.92f, glows = c.g > (w.Add ? 0.5f : 0.12f); said.Add(w.Name + " " + c.r.ToString("0.00") + "/" + c.g.ToString("0.00"));
 					// (seen through first of all; then its glow; then how much of its surface can be used; what only adds light comes last)
 					float good = !through ? 0f : (w.Add ? 1f : 10f) + (glows ? 5f : 0f) + (w.Keys.Contains("_NORMALMAP") ? 1f : 0f) + (w.Keys.Contains("_METALLICGLOSSMAP") ? 0.5f : 0f); if (good > best) { best = good; way = w; }
+					if (through && !w.Add && folds == null && w.Keys.Contains("_NORMALMAP") && w.Keys.Contains("_METALLICGLOSSMAP") && !w.Keys.Contains("_EMISSION")) folds = w; if (through && w.Add && glows && w.Keys.Length == 1 && w.Keys[0] == "_EMISSION") GhostSkin.glows = w;
 				}
 			}
 			finally { RenderTexture.active = was; cam.targetTexture = null; RenderSettings.fog = fog; UnityEngine.Object.Destroy(eye); UnityEngine.Object.Destroy(quad); UnityEngine.Object.Destroy(rt); UnityEngine.Object.Destroy(read); UnityEngine.Object.Destroy(dull); }
-			Report = string.Join(", ", said.ToArray()); Taken = way != null ? way.Name : "none"; Debug.Log("[CUSTOM ISLANDS] The ghosts are drawn with: " + Taken);
+			Report = string.Join(", ", said.ToArray()); Taken = way == null ? "none" : Layered ? folds.Name + " under " + glows.Name : way.Name; Debug.Log("[CUSTOM ISLANDS] The ghosts are drawn with: " + Taken);
 		}
 	}
 }
