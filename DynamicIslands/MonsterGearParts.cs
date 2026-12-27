@@ -65,6 +65,16 @@ namespace DynamicIslands.Editor
 		internal static readonly Dictionary<string, string> Tried = new Dictionary<string, string>();
 		public static string MountsOf(string name) { string s; return Tried.TryGetValue(name, out s) || Mounts.TryGetValue(name, out s) ? s : null; }
 
+		static IEnumerable<string> ModelsOf(Upgrade u) { return (MountsOf(u.Name) ?? "").Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).Select(m => m.Trim().Split(' ')).Where(w => w.Length > 1).Select(w => w[1].Split('/')[0]).Distinct(); }
+		/// <summary>Whether a piece's models are loaded.</summary>
+		internal static bool Here(Upgrade u) { return ModelsOf(u).All(MonsterLooks.Loaded); }
+		/// <summary>Asks for the models of what the player carries, so they are there when it is put on (a whole monster takes seconds).</summary>
+		internal static void Fetch()
+		{
+			Network_Player me = RAPI.GetLocalPlayer(); if (me == null || me.Inventory == null) return;
+			foreach (Upgrade u in MonsterGear.Items) if (u.Worn != null && u.Item != null && me.Inventory.GetItemCount(u.Item) > 0) foreach (string m in ModelsOf(u)) MonsterLooks.Want(m);
+		}
+
 		static void Warn(string msg) { Debug.LogWarning("[CUSTOM ISLANDS] [monster gear] " + msg); }
 		static float[] Nums(string s) { return s.Split(',').Select(n => float.Parse(n, System.Globalization.CultureInfo.InvariantCulture)).ToArray(); }
 

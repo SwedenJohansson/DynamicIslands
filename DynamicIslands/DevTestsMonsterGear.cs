@@ -282,13 +282,17 @@ namespace DynamicIslands
 		{
 			if (!CvInTestWorld("gear pictures")) yield break;
 			yield return EnsureAlive(); Network_Player me = RAPI.GetLocalPlayer(); ThirdPerson third = me.GetComponentInChildren<ThirdPerson>(true) ?? UnityEngine.Object.FindObjectOfType<ThirdPerson>(); if (third == null) { Fail("gear pictures: no third person view"); yield break; }
-			AzureSkyHour(11f); GearNaked(me); third.SetThirdPersonModel(true, true); yield return new WaitForSeconds(0.5f); int n = 0; var sets = MonsterGear.Items.Where(u => u.Worn != null || u.Held != null).Select(u => new[] { u.Name }).ToList(); sets.Insert(0, new[] { "DI_ShellHelmet", "DI_ShellArmor", "DI_ShellGreaves" });
+			AzureSkyHour(11f); GearNaked(me); third.SetThirdPersonModel(true, true); yield return new WaitForSeconds(0.5f); int n = 0, bad = 0; var sets = MonsterGear.Items.Where(u => u.Worn != null || u.Held != null).Select(u => new[] { u.Name }).ToList(); sets.Insert(0, new[] { "DI_ShellHelmet", "DI_ShellArmor", "DI_ShellGreaves" });
 			// (Raft's own, to compare the size)
 			sets.AddRange(new[] { "Raw_Shark", "Raw_Drumstick", "Raw_Salmon", "Raw_GenericMeat" }.Select(x => new[] { x }));
 			foreach (string[] set in sets.Where(s => args.Length == 0 || (s.Length > 1 ? args.Contains("ShellSet") : args.Any(a => s[0] == "DI_" + a || s[0] == a))))
 			{
 				Upgrade u = MonsterGear.Find(set[0]); bool worn = u != null && u.Worn != null; KeepAlive(me); OnRaftCommand(); yield return null;
 				if (worn) foreach (string s in set) GrWear(me, s, true); else GrHold(me, set[0]);
+				bool whole = worn && u.Name.StartsWith("DI_Head", StringComparison.Ordinal); float asked = Time.realtimeSinceStartup;
+				if (whole && !MonsterGearParts.Here(u) && me.currentModel.CurrentHairStyle == HairStyle.Bald) { bad++; Log("  WRONG " + u.Name + ": no hair, and no head yet"); }
+				while (Time.realtimeSinceStartup - asked < 20f && me.GetComponentsInChildren<GearPart>(true).Any(p => !p.Shown)) yield return null;
+				if (Time.realtimeSinceStartup - asked > 0.1f) Log("  (" + set[0] + ": its models were there after " + (Time.realtimeSinceStartup - asked).ToString("0.0") + " s)");
 				yield return new WaitForSeconds(worn ? 0.8f : 1.4f); foreach (Renderer r in me.GetComponentsInChildren<Renderer>(true)) r.gameObject.layer = 0; yield return null;
 				string tag = set.Length > 1 ? "ShellSet" : u != null ? u.Name.Replace("DI_", "") : "Raft_" + set[0]; Vector3 fwd = Vector3.ProjectOnPlane(me.transform.forward, Vector3.up).normalized, feet = me.FeetPosition; bool head = tag.StartsWith("Head", StringComparison.Ordinal) || tag.EndsWith("Helmet", StringComparison.Ordinal) || tag == "EelLamp", low = tag.EndsWith("Boots", StringComparison.Ordinal) || tag.EndsWith("Greaves", StringComparison.Ordinal);
 				Vector3 look = feet + Vector3.up * (head ? 1.65f : low ? 0.45f : worn ? 1.0f : 1.25f); float far = head ? 1.3f : low ? 1.4f : worn ? 2.5f : 1.7f;
@@ -298,10 +302,11 @@ namespace DynamicIslands
 					Vector3 on = me.transform.position; pictureRides = me.transform; yield return PlayPicture("gear_" + tag + "_" + side.Key, look - feet + me.FeetPosition - on + Quaternion.AngleAxis(side.Value, Vector3.up) * fwd * far + Vector3.up * 0.25f * far, look - feet + me.FeetPosition - on, 0f); pictureRides = null; n++;
 				}
 				if (!worn) { third.SetThirdPersonModel(false, true); yield return new WaitForSeconds(0.4f); yield return new WaitForEndOfFrame(); GearEyes("gear_" + tag + "_eyes"); n++; third.SetThirdPersonModel(true, true); }
-				if (worn) foreach (string s in set) GrWear(me, s, false);
+				HairStyle hair = me.currentModel.CurrentHairStyle; if (worn) foreach (string s in set) GrWear(me, s, false);
 				yield return null;
+				if (whole) { HairStyle back = me.currentModel.CurrentHairStyle; bool ok = hair == HairStyle.Bald && back != HairStyle.Bald; if (!ok) bad++; Log((ok ? "  ok: " : "  WRONG ") + u.Name + ": hair " + hair + " under it, " + back + " after taking it off"); }
 			}
-			third.SetThirdPersonModel(false, true); Log("PASS: gear pictures (" + n + ")");
+			third.SetThirdPersonModel(false, true); Log((bad == 0 ? "PASS" : "FAIL") + ": gear pictures (" + n + ")" + (bad == 0 ? "" : ", " + bad + " wrong"));
 		}
 
 		/// <summary>What the player sees: the world, and the hands with what they hold, which have a camera of their own.</summary>

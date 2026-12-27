@@ -131,8 +131,17 @@ namespace DynamicIslands.Editor
 		}
 
 		static void AsItIs(Equipment e) { }
-		/// <summary>A whole head goes over the player's own: no hair under it (Raft's own way with hats; which hair depends on the character).</summary>
-		static void NoHair(Equipment e) { var h = e as Equipment_Hat; if (h != null) Traverse.Create(h).Field("hairStyle").SetValue(HairStyle.Bald); }
+		/// <summary>A whole head goes over the player's own: no hair under it (Raft's own way with hats; which hair depends on the character).
+		/// Until the head's model is there (seconds, the first time) the player keeps it: Hair.</summary>
+		static void NoHair(Equipment e) { var h = e as Equipment_Hat; if (h != null) Traverse.Create(h).Field("hairStyle").SetValue(HairStyle.Full); }
+		static readonly List<KeyValuePair<Equipment_Hat, Upgrade>> waiting = new List<KeyValuePair<Equipment_Hat, Upgrade>>();
+		static bool Hair(Equipment_Hat h, Upgrade u)
+		{
+			if (!MonsterGearParts.Here(u)) return false;
+			Traverse t = Traverse.Create(h); t.Field("hairStyle").SetValue(HairStyle.Bald); Network_Player p = t.Field("playerNetwork").GetValue<Network_Player>();
+			if (p != null && p.currentModel != null) p.currentModel.ActivateHairStyle(HairStyle.Bald, true);
+			return true;
+		}
 		static void NoArmor(Equipment e) { var a = e as Equipment_ArmorPiece; if (a != null) { a.armorValue = 0; a.hasDurability = false; } }
 
 		/// <summary>All items made: what needs two of them - blueprints and their gear, raw meat and cooked - and Raft's own rules for hidden recipes.</summary>
@@ -277,6 +286,8 @@ namespace DynamicIslands.Editor
 		{
 			Network_Player p = Traverse.Create(e).Field("playerNetwork").GetValue<Network_Player>();
 			if (p != null && p.IsLocalPlayer) { if (on) Worn[u.Name] = e; else Worn.Remove(u.Name); }
+			var hat = e as Equipment_Hat; if (hat == null || !u.HideBase) return;
+			waiting.RemoveAll(w => w.Key == null || w.Key == hat); if (on && !Hair(hat, u)) waiting.Add(new KeyValuePair<Equipment_Hat, Upgrade>(hat, u));
 		}
 
 		static float second; static bool jumped;
@@ -292,6 +303,8 @@ namespace DynamicIslands.Editor
 		{
 			if (!LoadSceneManager.IsGameSceneLoaded) return;
 			if (Raft_Network.IsHost && Time.frameCount % 60 == 0) Look();
+			if (waiting.Count > 0) waiting.RemoveAll(w => w.Key == null || Hair(w.Key, w.Value));
+			if (Time.frameCount % 120 == 7) MonsterGearParts.Fetch();
 			if (Worn.Count == 0) return;
 			Network_Player me = RAPI.GetLocalPlayer(); PersonController pc = me != null ? me.PersonController : null;
 			if (pc == null) return;
