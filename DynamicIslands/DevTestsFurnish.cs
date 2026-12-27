@@ -93,6 +93,9 @@ namespace DynamicIslands
 			return furnSizes[name] = s;
 		}
 
+		/// <summary>The ice shore's body is far bigger than its ice (what stands above a floor is found by the rays down).</summary>
+		static readonly Regex InnerIce = new Regex("^TP_IceShore");
+
 		static IEnumerator Furnish(string pic, string theme, Vector3 spot, int seed, float fill, bool append, Action<string> done)
 		{
 			FurnRead();
@@ -148,10 +151,13 @@ namespace DynamicIslands
 			var floor = new Dictionary<long, Vector3>();
 			var ways = new List<Vector3>();
 			Func<int, int, long> key = (i, k) => (long)(i + 5000) * 10000 + (k + 5000);
+			// (a doorway has a wall on both sides: a post by a wall, or a shelf, makes none)
+			var noJamb = new Regex("Pillar|Beam|Shelf|Fence|Rail|Stair|Roof|IceShore");
+			Func<Collider, bool> jamb = c => c is TerrainCollider || !thing(c) && !noJamb.IsMatch((InnerTop(c.transform, holder) ?? c.transform).name);
 			Func<Vector3, Vector3, float> gapAlong = (p, d) =>
 			{
 				RaycastHit? a = hit(p + Vector3.up * 1.2f, d, 2f), b = hit(p + Vector3.up * 1.2f, -d, 2f);
-				if (!a.HasValue || !b.HasValue || thing(a.Value.collider) || thing(b.Value.collider)) return 9f;
+				if (!a.HasValue || !b.HasValue || !jamb(a.Value.collider) || !jamb(b.Value.collider)) return 9f;
 				return a.Value.distance + b.Value.distance;
 			};
 			bool narrowRoom = Mathf.Min(gapAlong(start, q0 * Vector3.right), gapAlong(start, q0 * Vector3.forward)) < 1.6f;
@@ -248,7 +254,7 @@ namespace DynamicIslands
 				float up = hangs || onTop ? 0.01f : 0.09f;
 				var half = new Vector3(Mathf.Max(0.02f, b.HX - 0.02f), Mathf.Max(0.01f, (b.Y1 - b.Y0 - up) / 2f - 0.01f), Mathf.Max(0.02f, b.HZ - 0.02f));
 				foreach (Collider c in Physics.OverlapBox(new Vector3(b.C.x, (b.Y0 + up + b.Y1) / 2f, b.C.z), half, Quaternion.Euler(0f, b.Yaw, 0f), ~0, QueryTriggerInteraction.Ignore))
-					if (c.transform.IsChildOf(root) && (hangs || onTop || !(c is TerrainCollider))) return "in " + (InnerTop(c.transform, holder) ?? c.transform).name;
+					if (c.transform.IsChildOf(root) && (hangs || onTop || !(c is TerrainCollider)) && !InnerIce.IsMatch((InnerTop(c.transform, holder) ?? c.transform).name)) return "in " + (InnerTop(c.transform, holder) ?? c.transform).name;
 				foreach (FurnBox o in boxes) if (!o.Flat && b.Meets(o, 0.03f)) return "in another piece";
 				if (onTop) return null;
 				foreach (KeyValuePair<Transform, Bounds> oo in others)
