@@ -2997,11 +2997,27 @@ prop silas on.choice2=message||Silas: I wait for the tide, not for people. But c
 prop silas on.choice3=message||Silas: She never said. The bird is still on my oar. I have not washed it off.
 prop silas on.choice4=message||Silas: Mind the cellar. It is deeper than it was.
 # --- end islanders ---
+# --- roof ends (gablefix.py) ---
+call lg_box x=-3.826 y=51.104 z=13.496 w=9.456 h=0.692 d=0.23 al=gfix0 yaw=0 tilt=0 roll=27.6
+call lg_box x=-3.826 y=51.104 z=26.496 w=9.456 h=0.692 d=0.23 al=gfix0 yaw=0 tilt=0 roll=27.6
+call lg_box x=3.832 y=51.104 z=13.496 w=9.456 h=0.692 d=0.23 al=gfix0 yaw=0 tilt=0 roll=-27.6
+call lg_box x=3.832 y=51.104 z=26.496 w=9.456 h=0.692 d=0.23 al=gfix0 yaw=0 tilt=0 roll=-27.6
+call lg_box x=-42.997 y=5.719 z=-91.505 w=0.23 h=0.489 d=3.712 al=gfix1 yaw=0 tilt=-24 roll=0
+call lg_box x=-34.997 y=5.719 z=-91.505 w=0.23 h=0.489 d=3.712 al=gfix1 yaw=0 tilt=-24 roll=0
+call lg_box x=-42.997 y=5.719 z=-88.502 w=0.23 h=0.489 d=3.712 al=gfix1 yaw=0 tilt=24 roll=0
+call lg_box x=-34.997 y=5.719 z=-88.502 w=0.23 h=0.489 d=3.712 al=gfix1 yaw=0 tilt=24 roll=0
+prop gfix0 skin=paint
+prop gfix0 tint.amount=1
+prop gfix0 tint.color=#5d646b
+prop gfix1 skin=paint
+prop gfix1 tint.amount=1
+prop gfix1 tint.color=#7d8a90
+# --- end roof ends ---
 # --- interiors (furnish.py) ---
 # the first cellar, east side
 place TP_Shelf01 - at 3.60 14.13 h=37.600 sit
 place Shelf_Empty_03 - at 6.82 18.60 h=37.600 sit yaw=270
-place Reef_Barrel1 - at 1.62 14.78 h=37.600 sit
+place TP_Moontown_Barrel01 - at 1.60 14.80 h=37.600 sit
 place Placeable_Storage_Medium - at 4.90 23.40 h=37.600 sit yaw=180
 place Placeable_Clock_Basic - at 2.20 23.91 h=37.600 sit yaw=180
 # the kitchen

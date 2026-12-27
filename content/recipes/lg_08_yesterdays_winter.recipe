@@ -2606,13 +2606,29 @@ push at -14 -17 h=4 yaw=0
 place "Pickup_Landmark_Scrap 1_Land" - at 2.5 3.0 y=0.42 drop yaw=174
 pop
 # --- end house piles ---
+# --- roof ends (gablefix.py) ---
+call lg_box x=6.503 y=8.789 z=-78.173 w=0.28 h=0.175 d=4.932 al=gfix0 yaw=0 tilt=38 roll=0
+call lg_box x=15.503 y=8.789 z=-78.173 w=0.28 h=0.175 d=4.932 al=gfix0 yaw=0 tilt=38 roll=0
+call lg_box x=6.503 y=8.789 z=-81.829 w=0.28 h=0.175 d=4.932 al=gfix0 yaw=0 tilt=-38 roll=0
+call lg_box x=15.503 y=8.789 z=-81.829 w=0.28 h=0.175 d=4.932 al=gfix0 yaw=0 tilt=-38 roll=0
+call lg_box x=-15.997 y=8.589 z=-76.173 w=0.28 h=0.175 d=4.932 al=gfix1 yaw=0 tilt=38 roll=0
+call lg_box x=-7.997 y=8.589 z=-76.173 w=0.28 h=0.175 d=4.932 al=gfix1 yaw=0 tilt=38 roll=0
+call lg_box x=-15.997 y=8.589 z=-79.829 w=0.28 h=0.175 d=4.932 al=gfix1 yaw=0 tilt=-38 roll=0
+call lg_box x=-7.997 y=8.589 z=-79.829 w=0.28 h=0.175 d=4.932 al=gfix1 yaw=0 tilt=-38 roll=0
+prop gfix0 skin=paint
+prop gfix0 tint.amount=1
+prop gfix0 tint.color=#5b86a8
+prop gfix1 skin=paint
+prop gfix1 tint.amount=1
+prop gfix1 tint.color=#a8483c
+# --- end roof ends ---
 # --- interiors (furnish.py) ---
 # the net warehouse
 place TP_Shelf01 - at 6.83 -79.60 h=4.120 sit yaw=90
 place "VG_DecorationPrefabBase_WorkshopStorage_3 Variant" - at 15.22 -80.60 h=4.120 sit yaw=90
 place Pallet - at 12.90 -82.20 h=4.120 sit scale=0.45
 place TP_Moontown_SealedCrate01 - at 12.90 -82.21 h=4.350 sit yaw=12
-place Reef_Barrel1 - at 14.62 -82.62 h=4.120 sit
+place TP_Moontown_Barrel01 - at 14.60 -82.60 h=4.120 sit
 place Reef_Barrel4 - at 14.68 -78.98 h=4.120 sit
 place Placeable_Storage_Medium - at 10.60 -77.25 h=4.120 sit yaw=180
 place Placeable_Chair_Stool - at 8.40 -78.30 h=4.120 sit

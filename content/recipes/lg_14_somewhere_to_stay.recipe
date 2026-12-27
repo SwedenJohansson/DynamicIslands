@@ -376,16 +376,16 @@ call lg_box x=2.3 y=3.375 z=6 w=4.6 h=0.25 d=0.2 al=floor
 call lg_box x=0 y=6.45 z=0 w=14.2 h=0.1 d=12.2 al=ceil
 call lg_box x=0 y=8.088 z=3.35 w=15.4 h=0.22 d=7.736 al=roof tilt=30
 call lg_box x=0 y=8.088 z=-3.35 w=15.4 h=0.22 d=7.736 al=roof tilt=-30
-call lg_box x=-7.1 y=6.852 z=0 w=0.24 h=0.704 d=10.858 al=gable
-call lg_box x=-7.1 y=7.557 z=0 w=0.24 h=0.704 d=8.418 al=gable
-call lg_box x=-7.1 y=8.261 z=0 w=0.24 h=0.704 d=5.978 al=gable
-call lg_box x=-7.1 y=8.965 z=0 w=0.24 h=0.704 d=3.538 al=gable
-call lg_box x=-7.1 y=9.67 z=0 w=0.24 h=0.704 d=1.098 al=gable
-call lg_box x=7.1 y=6.852 z=0 w=0.24 h=0.704 d=10.858 al=gable
-call lg_box x=7.1 y=7.557 z=0 w=0.24 h=0.704 d=8.418 al=gable
-call lg_box x=7.1 y=8.261 z=0 w=0.24 h=0.704 d=5.978 al=gable
-call lg_box x=7.1 y=8.965 z=0 w=0.24 h=0.704 d=3.538 al=gable
-call lg_box x=7.1 y=9.67 z=0 w=0.24 h=0.704 d=1.098 al=gable
+call lg_box x=-7.1 y=6.852 z=0 w=0.24 h=0.704 d=10.126 al=gable
+call lg_box x=-7.1 y=7.557 z=0 w=0.24 h=0.704 d=7.686 al=gable
+call lg_box x=-7.1 y=8.261 z=0 w=0.24 h=0.704 d=5.246 al=gable
+call lg_box x=-7.1 y=8.965 z=0 w=0.24 h=0.704 d=2.806 al=gable
+call lg_box x=-7.1 y=9.67 z=0 w=0.24 h=0.704 d=0.366 al=gable
+call lg_box x=7.1 y=6.852 z=0 w=0.24 h=0.704 d=10.126 al=gable
+call lg_box x=7.1 y=7.557 z=0 w=0.24 h=0.704 d=7.686 al=gable
+call lg_box x=7.1 y=8.261 z=0 w=0.24 h=0.704 d=5.246 al=gable
+call lg_box x=7.1 y=8.965 z=0 w=0.24 h=0.704 d=2.806 al=gable
+call lg_box x=7.1 y=9.67 z=0 w=0.24 h=0.704 d=0.366 al=gable
 call lg_box x=-7.1 y=3.225 z=-6.1 w=0.28 h=6.45 d=0.28 al=frame
 call lg_box x=-7.1 y=3.225 z=6.1 w=0.28 h=6.45 d=0.28 al=frame
 call lg_box x=7.1 y=3.225 z=-6.1 w=0.28 h=6.45 d=0.28 al=frame
@@ -1215,16 +1215,16 @@ call lg_box x=0 y=3.3 z=-3 w=8.4 h=0.2 d=0.2 al=beamw
 call lg_box x=0 y=3.3 z=3 w=8.4 h=0.2 d=0.2 al=beamw
 call lg_box x=0 y=3.925 z=1.8 w=9.4 h=0.22 d=3.883 al=roof2 tilt=22
 call lg_box x=0 y=3.925 z=-1.8 w=9.4 h=0.22 d=3.883 al=roof2 tilt=-22
-call lg_box x=-4.2 y=3.525 z=0 w=0.24 h=0.25 d=5.518 al=gable
-call lg_box x=-4.2 y=3.776 z=0 w=0.24 h=0.25 d=4.278 al=gable
-call lg_box x=-4.2 y=4.026 z=0 w=0.24 h=0.25 d=3.038 al=gable
-call lg_box x=-4.2 y=4.277 z=0 w=0.24 h=0.25 d=1.798 al=gable
-call lg_box x=-4.2 y=4.527 z=0 w=0.24 h=0.25 d=0.558 al=gable
-call lg_box x=4.2 y=3.525 z=0 w=0.24 h=0.25 d=5.518 al=gable
-call lg_box x=4.2 y=3.776 z=0 w=0.24 h=0.25 d=4.278 al=gable
-call lg_box x=4.2 y=4.026 z=0 w=0.24 h=0.25 d=3.038 al=gable
-call lg_box x=4.2 y=4.277 z=0 w=0.24 h=0.25 d=1.798 al=gable
-call lg_box x=4.2 y=4.527 z=0 w=0.24 h=0.25 d=0.558 al=gable
+call lg_box x=-4.2 y=3.525 z=0 w=0.24 h=0.25 d=5.146 al=gable
+call lg_box x=-4.2 y=3.776 z=0 w=0.24 h=0.25 d=3.906 al=gable
+call lg_box x=-4.2 y=4.026 z=0 w=0.24 h=0.25 d=2.666 al=gable
+call lg_box x=-4.2 y=4.277 z=0 w=0.24 h=0.25 d=1.426 al=gable
+call lg_box x=-4.2 y=4.527 z=0 w=0.24 h=0.25 d=0.186 al=gable
+call lg_box x=4.2 y=3.525 z=0 w=0.24 h=0.25 d=5.146 al=gable
+call lg_box x=4.2 y=3.776 z=0 w=0.24 h=0.25 d=3.906 al=gable
+call lg_box x=4.2 y=4.026 z=0 w=0.24 h=0.25 d=2.666 al=gable
+call lg_box x=4.2 y=4.277 z=0 w=0.24 h=0.25 d=1.426 al=gable
+call lg_box x=4.2 y=4.527 z=0 w=0.24 h=0.25 d=0.186 al=gable
 call lg_box x=0 y=1.66 z=3 w=8.2 h=3.08 d=0.1 al=wallw
 place Placeable_ResearchTable - at -3 1.9 y=0.12 yaw=180 sit
 place Placeable_CookingStand_Smelter - at -0.7 1.7 y=0.12 yaw=180 sit
@@ -1383,16 +1383,16 @@ call lg_box x=-0.9 y=1.3 z=-1.15 w=1 h=1.2 d=0.1 al=ydoor
 call lg_box x=0.9 y=1.3 z=-1.15 w=1 h=1.2 d=0.1 al=ydoor
 call lg_box x=0 y=2.16 z=0.75 w=3.4 h=0.22 d=1.732 al=roof2 tilt=30
 call lg_box x=0 y=2.16 z=-0.75 w=3.4 h=0.22 d=1.732 al=roof2 tilt=-30
-call lg_box x=-1.4 y=1.969 z=0 w=0.24 h=0.139 d=2.136 al=gable
-call lg_box x=-1.4 y=2.108 z=0 w=0.24 h=0.139 d=1.656 al=gable
-call lg_box x=-1.4 y=2.246 z=0 w=0.24 h=0.139 d=1.176 al=gable
-call lg_box x=-1.4 y=2.385 z=0 w=0.24 h=0.139 d=0.696 al=gable
-call lg_box x=-1.4 y=2.524 z=0 w=0.24 h=0.139 d=0.216 al=gable
-call lg_box x=1.4 y=1.969 z=0 w=0.24 h=0.139 d=2.136 al=gable
-call lg_box x=1.4 y=2.108 z=0 w=0.24 h=0.139 d=1.656 al=gable
-call lg_box x=1.4 y=2.246 z=0 w=0.24 h=0.139 d=1.176 al=gable
-call lg_box x=1.4 y=2.385 z=0 w=0.24 h=0.139 d=0.696 al=gable
-call lg_box x=1.4 y=2.524 z=0 w=0.24 h=0.139 d=0.216 al=gable
+call lg_box x=-1.4 y=1.969 z=0 w=0.24 h=0.139 d=1.992 al=gable
+call lg_box x=-1.4 y=2.108 z=0 w=0.24 h=0.139 d=1.512 al=gable
+call lg_box x=-1.4 y=2.246 z=0 w=0.24 h=0.139 d=1.032 al=gable
+call lg_box x=-1.4 y=2.385 z=0 w=0.24 h=0.139 d=0.552 al=gable
+call lg_box x=-1.4 y=2.524 z=0 w=0.24 h=0.139 d=0.072 al=gable
+call lg_box x=1.4 y=1.969 z=0 w=0.24 h=0.139 d=1.992 al=gable
+call lg_box x=1.4 y=2.108 z=0 w=0.24 h=0.139 d=1.512 al=gable
+call lg_box x=1.4 y=2.246 z=0 w=0.24 h=0.139 d=1.032 al=gable
+call lg_box x=1.4 y=2.385 z=0 w=0.24 h=0.139 d=0.552 al=gable
+call lg_box x=1.4 y=2.524 z=0 w=0.24 h=0.139 d=0.072 al=gable
 place Placeable_BirdsNest eggs at -0.8 0.4 y=0.7 yaw=0
 place Loot_ChestSmall eggbox at 1.1 -1.75 y=0 yaw=20
 pop
@@ -2105,11 +2105,20 @@ push at 0 15 h=9 yaw=0
 place Pickup_Landmark_Plastic3_Land - at -0.5 -4.1 y=3.80 drop yaw=104
 pop
 # --- end house piles ---
+# --- roof ends (gablefix.py) ---
+call lg_box x=-6.998 y=16.874 z=18.069 w=0.23 h=0.453 d=7.459 al=gfix0 yaw=0 tilt=30 roll=0
+call lg_box x=7.002 y=16.874 z=18.069 w=0.23 h=0.453 d=7.459 al=gfix0 yaw=0 tilt=30 roll=0
+call lg_box x=-6.998 y=16.874 z=11.935 w=0.23 h=0.453 d=7.459 al=gfix0 yaw=0 tilt=-30 roll=0
+call lg_box x=7.002 y=16.874 z=11.935 w=0.23 h=0.453 d=7.459 al=gfix0 yaw=0 tilt=-30 roll=0
+prop gfix0 skin=paint
+prop gfix0 tint.amount=1
+prop gfix0 tint.color=#f1ead8
+# --- end roof ends ---
 # --- interiors (furnish.py) ---
 # the workshop
 place "VG_DecorationPrefabBase_BoardWithToolOutline Variant" - at 28.89 12.22 h=10.170 sit yaw=90 scale=0.7
 place Placeable_Chair_Stool - at 24.80 16.50 h=8.820 sit yaw=90
-place Reef_Barrel1 - at 28.38 13.38 h=8.820 sit yaw=90
+place TP_Moontown_Barrel01 - at 28.40 13.40 h=8.820 sit yaw=90
 place Placeable_Storage_Medium - at 26.60 10.69 h=8.820 sit
 # The Old House
 place Placeable_Cupboard_Small - at -72.63 43.33 h=-9.050 sit yaw=210

@@ -3313,6 +3313,29 @@ push at 0 0 h=0
 place "Pickup_Landmark_Scrap 3_Land" - at 5.9 28.2 y=-6.70 drop yaw=320
 pop
 # --- end house piles ---
+# --- roof ends (gablefix.py) ---
+call lg_box x=-37.996 y=32.208 z=5.621 w=0.17 h=0.196 d=10.607 al=gfix0 yaw=0 tilt=-15 roll=0
+call lg_box x=-37.996 y=35.11 z=16.153 w=0.43 h=0.273 d=12.08 al=gfix1 yaw=0 tilt=-15 roll=0
+call lg_box x=-37.996 y=32.189 z=60.375 w=0.17 h=0.235 d=10.607 al=gfix2 yaw=0 tilt=15 roll=0
+call lg_box x=-37.996 y=35.11 z=49.848 w=0.43 h=0.273 d=12.08 al=gfix1 yaw=0 tilt=15 roll=0
+call lg_box x=-37.996 y=38.019 z=38.62 w=0.17 h=0.235 d=12.08 al=gfix0 yaw=0 tilt=15 roll=0
+call lg_box x=-5.196 y=38.12 z=27.386 w=0.43 h=0.273 d=12.08 al=gfix1 yaw=0 tilt=-15 roll=0
+call lg_box x=44.004 y=32.214 z=5.347 w=0.43 h=0.273 d=11.196 al=gfix1 yaw=0 tilt=-15 roll=0
+call lg_box x=44.004 y=35.009 z=16.148 w=0.17 h=0.235 d=12.08 al=gfix2 yaw=0 tilt=-15 roll=0
+call lg_box x=44.004 y=38.12 z=27.386 w=0.43 h=0.273 d=12.08 al=gfix1 yaw=0 tilt=-15 roll=0
+call lg_box x=44.004 y=32.214 z=60.654 w=0.43 h=0.273 d=11.196 al=gfix1 yaw=0 tilt=15 roll=0
+call lg_box x=44.004 y=35.027 z=49.858 w=0.17 h=0.196 d=12.08 al=gfix0 yaw=0 tilt=15 roll=0
+call lg_box x=44.004 y=38.12 z=38.615 w=0.43 h=0.273 d=12.08 al=gfix1 yaw=0 tilt=15 roll=0
+prop gfix0 skin=paint
+prop gfix0 tint.amount=1
+prop gfix0 tint.color=#6a4a33
+prop gfix1 skin=paint
+prop gfix1 tint.amount=1
+prop gfix1 tint.color=#4a3526
+prop gfix2 skin=paint
+prop gfix2 tint.amount=1
+prop gfix2 tint.color=#8c6a48
+# --- end roof ends ---
 # --- interiors (furnish.py) ---
 # the cook's cabin
 place Placeable_Table_Square_Small - at -3.60 19.73 h=-7.000 sit
@@ -3362,7 +3385,7 @@ place "VG_DecorationPrefabBase_SmallFridge Variant" - at -3.40 1.48 ground sit y
 place TP_Moontown_SealedCrate03 - at 14.60 2.69 ground sit yaw=4
 place TP_Moontown_SealedCrate01 - at 16.90 2.59 ground sit yaw=20
 place VP_MetalCrate01 - at 27.20 3.00 ground sit
-place Reef_Barrel1 - at 29.02 2.38 ground sit
+place TP_Moontown_Barrel01 - at 29.00 2.40 ground sit
 place TP_Shelf01 - at -10.00 64.92 ground sit yaw=180
 place TP_Shelf01 - at -6.90 64.92 ground sit yaw=180
 place VP_MetalCrate03 - at -2.80 63.60 ground sit yaw=90
@@ -3370,8 +3393,8 @@ place VP_MetalCrate04 - at 3.60 63.30 ground sit
 place TP_Moontown_TarpCrate02 - at 6.40 63.40 ground sit yaw=5
 place "VG_DecorationPrefabBase_WorkshopStorage_1 Variant" - at 12.90 64.97 ground sit
 place Pallet - at 15.60 63.20 ground sit yaw=90
-place Reef_Barrel3 - at -32.42 63.40 ground sit
-place Reef_Barrel1 - at -31.18 63.78 ground sit
+place TP_Moontown_Barrel02 - at -32.40 63.40 ground sit
+place TP_Moontown_Barrel01 - at -31.20 63.80 ground sit
 place Reef_Barrel4 - at -31.92 62.42 ground sit
 place TP_Moontown_TarpCrate01 - at -34.60 62.60 ground sit yaw=85
 place TP_Shelf01 - at -37.32 52.60 ground sit yaw=90
@@ -3386,7 +3409,7 @@ loot sunkbox1 Titanium*3;Scrap*8;CircuitBoard*1;Rope*3
 prop sunkbox1 note.title=Cargo of the Meridian
 prop sunkbox1 loot.refill=0
 place TP_Moontown_SealedCrate01 - at -17.85 205.54 h=-24.230 sit yaw=349
-place Reef_Barrel1 - at -17.03 206.74 h=-24.230 sit yaw=337
+place TP_Moontown_Barrel01 - at -17.06 206.75 h=-24.230 sit yaw=337
 place Placeable_Storage_Medium - at -16.29 202.00 h=-24.230 sit yaw=57
 # --- end interiors ---
 # --- monsters (monadd.py) ---

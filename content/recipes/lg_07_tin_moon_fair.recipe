@@ -3125,8 +3125,8 @@ place "VG_DecorationPrefabBase_WorkshopStorage_1 Variant" - at -30.33 8.10 h=25.
 place "VG_DecorationPrefabBase_WorkshopStorage_3 Variant" - at -41.57 7.20 h=25.650 sit yaw=270
 place Pallet - at -36.40 8.90 h=25.650 sit yaw=90 scale=0.5
 place TP_Moontown_SealedCrate01 - at -36.40 8.89 h=25.900 sit yaw=10
-place Reef_Barrel3 - at -37.92 11.00 h=25.650 sit
-place Reef_Barrel1 - at -36.88 11.08 h=25.650 sit
+place TP_Moontown_Barrel02 - at -37.90 11.00 h=25.650 sit
+place TP_Moontown_Barrel01 - at -36.90 11.10 h=25.650 sit
 place TP_Moontown_SealedCrate02 - at -31.41 3.30 h=25.650 sit yaw=90
 # Moonshot Tower: Seeds of Tomorrow
 place Placeable_Table_Square - at -40.57 7.60 h=30.150 sit yaw=90
@@ -3151,7 +3151,7 @@ loot sunkbox1 Battery*1;Scrap*6;Bolt*3;Plastic*8
 prop sunkbox1 note.title=Fair Goods, Never Collected
 prop sunkbox1 loot.refill=0
 place TP_Moontown_SealedCrate01 - at -127.01 -96.65 h=-11.063 sit yaw=4
-place Reef_Barrel1 - at -126.13 -95.90 h=-11.063 sit yaw=352
+place TP_Moontown_Barrel01 - at -126.16 -95.88 h=-11.063 sit yaw=352
 place Placeable_Storage_Medium - at -126.54 -99.70 h=-11.063 sit yaw=72
 # --- end interiors ---
 # --- monsters (monadd.py) ---

@@ -2067,7 +2067,7 @@ loot sunkbox1 Scrap*6;Plastic*10;Rope*3;CopperOre*3
 prop sunkbox1 note.title=Lost Freight
 prop sunkbox1 loot.refill=0
 place TP_Moontown_SealedCrate01 - at -123.64 10.85 h=-11.916 sit yaw=170
-place Reef_Barrel1 - at -124.35 9.85 h=-11.916 sit yaw=158
+place TP_Moontown_Barrel01 - at -124.33 9.84 h=-11.916 sit yaw=158
 place Placeable_Storage_Medium - at -124.91 13.85 h=-11.916 sit yaw=238
 # --- end interiors ---
 # --- monsters (monadd.py) ---

@@ -2762,7 +2762,7 @@ loot sunkbox1 Titanium*2;Scrap*8;Leather*3;Rope*4
 prop sunkbox1 note.title=A Whaler's Freight
 prop sunkbox1 loot.refill=0
 place TP_Moontown_SealedCrate01 - at -118.62 19.59 h=-13.339 sit yaw=42
-place Reef_Barrel1 - at -117.16 19.66 h=-13.339 sit yaw=30
+place TP_Moontown_Barrel01 - at -117.17 19.69 h=-13.339 sit yaw=30
 place Placeable_Storage_Medium - at -120.53 16.18 h=-13.339 sit yaw=110
 # --- end interiors ---
 # --- monsters (monadd.py) ---

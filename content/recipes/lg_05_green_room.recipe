@@ -2324,7 +2324,7 @@ loot sunkbox1 Bolt*3;Scrap*6;Hinge*2;Feather*6
 prop sunkbox1 note.title=Costumes, Water Damaged
 prop sunkbox1 loot.refill=0
 place TP_Moontown_SealedCrate01 - at 45.79 -119.56 h=-10.177 sit yaw=251
-place Reef_Barrel1 - at 44.78 -119.06 h=-10.177 sit yaw=239
+place TP_Moontown_Barrel01 - at 44.78 -119.09 h=-10.177 sit yaw=239
 place Placeable_Storage_Medium - at 48.33 -117.99 h=-10.177 sit yaw=319
 # --- end interiors ---
 clearrooms

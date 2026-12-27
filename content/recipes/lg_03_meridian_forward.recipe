@@ -1931,8 +1931,8 @@ place Placeable_Piano - at -8.09 -14.08 h=-5.200 sit yaw=180
 place Placeable_Clock_Basic - at -6.34 -11.60 h=-5.200 sit yaw=270
 place TP_Moontown_SealedCrate01 - at -11.50 -6.67 h=-5.200 sit yaw=180
 place TP_Moontown_SealedCrate02 - at -14.91 -20.90 h=-5.200 sit yaw=95
-place Reef_Barrel1 - at -19.18 -18.42 h=-5.200 sit
-place Reef_Barrel3 - at -18.22 -18.90 h=-5.200 sit
+place TP_Moontown_Barrel01 - at -19.20 -18.40 h=-5.200 sit
+place TP_Moontown_Barrel02 - at -18.20 -18.90 h=-5.200 sit
 # the mail room
 place Placeable_Table_Square - at -5.20 -14.60 h=-5.200 sit
 place TP_FileBox01 - at -5.20 -14.05 h=-4.463 sit yaw=90

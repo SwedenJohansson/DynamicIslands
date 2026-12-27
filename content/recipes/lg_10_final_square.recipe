@@ -6020,6 +6020,15 @@ push at 21 -88 h=0
 place "Pickup_Landmark_Scrap 2_Land" - at -31.2 3.4 y=12.45 drop yaw=191
 pop
 # --- end house piles ---
+# --- roof ends (gablefix.py) ---
+call lg_box x=72.952 y=11.782 z=33.553 w=2.09 h=0.571 d=0.27 al=gfix0 yaw=90 tilt=0 roll=-50
+call lg_box x=75.052 y=11.782 z=33.553 w=2.09 h=0.571 d=0.27 al=gfix0 yaw=90 tilt=0 roll=-50
+call lg_box x=72.952 y=11.782 z=34.457 w=2.09 h=0.571 d=0.27 al=gfix0 yaw=90 tilt=0 roll=50
+call lg_box x=75.052 y=11.782 z=34.457 w=2.09 h=0.571 d=0.27 al=gfix0 yaw=90 tilt=0 roll=50
+prop gfix0 skin=paint
+prop gfix0 tint.amount=1
+prop gfix0 tint.color=#8c5a46
+# --- end roof ends ---
 # --- interiors (furnish.py) ---
 # Quill & Co.: lobby
 place Placeable_Rug_Round_Large - at -18.60 -84.60 h=3.170 sit
@@ -6073,8 +6082,8 @@ place TP_Shelf01 - at -9.36 -81.00 h=25.650 sit yaw=270
 place TP_Shelf01 - at -9.36 -84.20 h=25.650 sit yaw=270
 place Pallet - at -15.40 -80.80 h=25.650 sit yaw=90 scale=0.5
 place TP_Moontown_SealedCrate01 - at -15.40 -80.81 h=25.900 sit yaw=10
-place Reef_Barrel1 - at -16.88 -77.12 h=25.650 sit
-place Reef_Barrel3 - at -15.92 -77.20 h=25.650 sit
+place TP_Moontown_Barrel01 - at -16.90 -77.10 h=25.650 sit
+place TP_Moontown_Barrel02 - at -15.90 -77.20 h=25.650 sit
 # Quill & Co.: the board room
 place Carpet_04 - at -18.60 -82.40 h=30.170 sit
 place Tangaroa_BoardRoomKit_WhiteBoard - at -20.58 -83.40 h=30.150 sit yaw=90
