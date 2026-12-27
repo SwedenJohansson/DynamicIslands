@@ -12,12 +12,12 @@ picture mon09_2 63.0 12.1 38.0 67.6 11.2 39.9 aim=Cave_crawler light
 at -55.9 -160.5
 wait 4
 picture mon09_3 -55.9 +1.6 -160.5 -62.0 +0.8 -164.0 aim=Giant_crab light
-at -144.3 -124.0
+at -143.3 -122.3
 wait 4
-picture mon09_4 -144.3 +1.6 -124.0 -148.0 +0.8 -130.0 aim=Lantern_eel light
+picture mon09_4 -143.3 +1.6 -122.3 -148.0 +0.8 -130.0 aim=Lantern_eel light
 expect animals Cave crawler 2
 expect animals Giant crab 1
-expect animals Lantern eel 1
+expect animals Lantern eel 2
 walk 0.0 -128.0 to -0.6 -127.7
 read The Launch
 picture mon09_sign 5.3 +2.4 -123.4 -62.5 +1.2 -157.0 light
