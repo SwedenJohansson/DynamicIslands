@@ -37,8 +37,15 @@ namespace DynamicIslands.Editor
 		public float Slow { get { return 1f / Mathf.Sqrt(Mathf.Clamp(Scale, 0.8f, 2.2f)); } }
 		public float Scale { get { return Ai != null ? Mathf.Max(0.05f, Ai.scaledSize) : 1f; } }
 		public bool Dead { get { return deadAt >= 0f; } }
+		/// <summary>Where a dash began.</summary>
+		public Vector3 DashFrom;
 		/// <summary>Tests: its hits on this machine's player.</summary>
 		public int Landed;
+		/// <summary>What makes a ghost one (null: it isn't).</summary>
+		public MonsterGhost Ghost { get; private set; }
+		/// <summary>Tests: whether it can be hit now on this machine.</summary>
+		public bool HitBoxesAreOn { get { return boxes.Any(c => c != null && c.enabled); } }
+		internal void HitBoxesOn(bool on) { foreach (Collider c in boxes) if (c != null) c.enabled = on && !Dead; }
 		public Transform Holder { get; private set; }
 		public int HitBoxes { get { return boxes.Count; } }
 		/// <summary>How far this place is from the nearest part of its body.</summary>
@@ -89,7 +96,7 @@ namespace DynamicIslands.Editor
 			if (Ai != null && Ai.networkEntity != null) Ai.networkEntity.OnDamageTakenEvent -= OnHurt;
 		}
 
-		void OnShift(Vector3 shift) { ground.Clear(); ActTarget -= shift; if (Moves != null) Moves.Moved(-shift); }
+		void OnShift(Vector3 shift) { ground.Clear(); ActTarget -= shift; DashFrom -= shift; if (Ghost != null) Ghost.Shift(shift); if (Moves != null) Moves.Moved(-shift); }
 
 		#region The animal that carries it
 
@@ -154,7 +161,7 @@ namespace DynamicIslands.Editor
 			if (bossKnown || Ai == null) return;
 			CreatureSpawnPoint p = CreatureSpawner.SpotOf(Ai);
 			if (p == null) return;
-			bossKnown = true; IsBoss = !p.Summoned.Contains(Ai) && (BossPhases.Has(p.Props) || ObjectProps.Health(p.Props) >= BossHealth);
+			bossKnown = true; IsBoss = !p.Summoned.Contains(Ai) && (Kind.Great || BossPhases.Has(p.Props) || ObjectProps.Health(p.Props) >= BossHealth);
 		}
 		/// <summary>Dead: the blueprint is on it as long as this machine's player hasn't got it.</summary>
 		void PutBlueprint()
@@ -220,7 +227,7 @@ namespace DynamicIslands.Editor
 			MonsterShape s = look.Shape; bones = new Transform[s.Joints.Length];
 			for (int i = 0; i < bones.Length; i++) { bones[i] = new GameObject(s.Joints[i]).transform; bones[i].SetParent(Holder, false); bones[i].localPosition = s.Binds[i]; }
 			Skin = go.AddComponent<SkinnedMeshRenderer>();
-			Skin.sharedMesh = look.Mesh; Skin.sharedMaterial = look.Material; Skin.bones = bones; Skin.rootBone = Holder; Skin.quality = SkinQuality.Bone4; Skin.updateWhenOffscreen = false;
+			Skin.sharedMesh = look.Mesh; look.PutOn(Skin); Skin.bones = bones; Skin.rootBone = Holder; Skin.quality = SkinQuality.Bone4; Skin.updateWhenOffscreen = false;
 			Bounds b = look.Mesh.bounds; b.Expand(b.size.magnitude * 0.6f); Skin.localBounds = b;
 			Network_Entity entity = Ai.networkEntity;
 			foreach (KeyValuePair<int, Bounds> x in look.Boxes)
@@ -236,6 +243,7 @@ namespace DynamicIslands.Editor
 				take.size = new Vector3(size.x / Mathf.Max(0.01f, by.x), size.y / Mathf.Max(0.01f, by.y), size.z / Mathf.Max(0.01f, by.z)); take.center = t.InverseTransformPoint(transform.position + Vector3.up * size.y * 0.5f);
 			}
 			Moves = MonsterMovesOf.Make(Kind.Name, s); Moves.Ground = Kind.Water && !Moves.LiesAlong ? (Func<Vector3, float>)null : GroundAt; if (Kind.Water && Moves.LiesAlong) Moves.Under = UnderAt; Moves.Awake = Awake;
+			if (Kind.Ghostly) Ghost = new MonsterGhost(this);
 			Dress();
 		}
 
@@ -243,7 +251,7 @@ namespace DynamicIslands.Editor
 		public void Dress()
 		{
 			if (Skin == null) return;
-			CreatureSpawnPoint p = CreatureSpawner.SpotOf(Ai);
+			CreatureSpawnPoint p = CreatureSpawner.SpotOf(Ai); if (Ghost != null) { Ghost.Dye(p != null ? p.Props : null); return; }
 			if (p != null && ObjectProps.HasTint(p.Props)) ObjectProps.ApplyTint(Holder.gameObject, ObjectProps.Tint(p.Props), ObjectProps.TintStrength(p.Props));
 			glow = -1f;
 		}
@@ -272,7 +280,7 @@ namespace DynamicIslands.Editor
 			LookAtPlayer();
 			if (!Frozen || dead) Moves.Step(dt);
 			MonsterRig rig = Moves.Rig; for (int i = 0; i < bones.Length; i++) { bones[i].localPosition = rig.P[i]; bones[i].localRotation = rig.R[i]; }
-			Glow(Moves.Glow);
+			if (Ghost != null) Ghost.Step(dt); else Glow(Moves.Glow);
 			if (deadAt < 0f)
 			{
 				// (many legs come down in one moment: at most some eight steps a second are heard; a flier's wings instead)
@@ -314,7 +322,7 @@ namespace DynamicIslands.Editor
 		/// <summary>An attack begins here (every machine; the host decided it).</summary>
 		public void Play(int act, Vector3 target)
 		{
-			Act = act; ActStart = Time.time; ActTarget = target; hitsDone = 0; Struck = false; Holding = false; DashAt = null; Awake = true; Frozen = false;
+			Act = act; ActStart = Time.time; ActTarget = target; hitsDone = 0; if (Ghost != null) Ghost.Aims.Clear(); Struck = false; Holding = false; DashAt = null; Awake = true; Frozen = false;
 			MonsterSounds.Play(Kind, "act" + act, transform.position, Scale);
 		}
 
@@ -453,7 +461,7 @@ namespace DynamicIslands.Editor
 		public override void EnterState()
 		{
 			base.EnterState();
-			try { if (Raft_Network.IsHost) { stateMachine.movement.SetMovementType(MovementType.None); } } catch { }
+			try { if (Raft_Network.IsHost) { stateMachine.movement.SetMovementType(MovementType.None); if (Body != null && Body.Kind.Ghostly && Body.Brain != null) Body.Brain.LayDown(); } } catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] A monster's end: " + e.Message); }
 		}
 		public override void UpdateState()
 		{

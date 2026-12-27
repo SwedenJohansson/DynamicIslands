@@ -11,7 +11,7 @@ namespace DynamicIslands.Editor
 	/// strolls near its spot, notices players, follows them, picks its attacks and gives up. The attacks themselves are played and
 	/// decided on each player's machine (MonsterFx): a player who has stepped aside on their own screen isn't hit.
 	/// </summary>
-	public sealed class MonsterBrain : AI_State
+	public sealed partial class MonsterBrain : AI_State
 	{
 		public const uint Index = 100;
 		public enum Doing { Sleeps, Strolls, Follows, Attacks, GoesHome }
@@ -39,15 +39,16 @@ namespace DynamicIslands.Editor
 		{
 			if (begun) return;
 			begun = true; move = stateMachine != null ? stateMachine.movement : null; Home = At; from = stuckAt = At; calmSince = Time.time;
-			spot = CreatureSpawner.SpotOf(body.Ai); if (spot != null && spot.Summoned.Contains(body.Ai)) spot = null;
+			spot = CreatureSpawner.SpotOf(body.Ai); CreatureSpawnPoint mine = spot; if (spot != null && spot.Summoned.Contains(body.Ai)) spot = null;
 			entry = spot != null ? IslandWorldState.Islands.FirstOrDefault(x => x.Root != null && spot.transform.IsChildOf(x.Root.transform)) : null;
-			if (move != null) move.SetMovementType(kind.Water || kind.Rooted ? MovementType.None : MovementType.NavmeshAgent);
-			if (!kind.Water && !kind.Rooted && Agent != null) { Agent.updateRotation = false; Agent.updateUpAxis = false; Agent.acceleration = 14f; Agent.angularSpeed = 0f; Agent.autoBraking = true; }
+			if (move != null) move.SetMovementType(kind.Water || kind.Rooted || kind.Ghostly ? MovementType.None : MovementType.NavmeshAgent);
+			if (kind.Ghostly) BeginGhost(mine);
+			if (!kind.Water && !kind.Rooted && !kind.Ghostly && Agent != null) { Agent.updateRotation = false; Agent.updateUpAxis = false; Agent.acceleration = 14f; Agent.angularSpeed = 0f; Agent.autoBraking = true; }
 			Now = kind.Wakes > 0f && !body.Awake ? Doing.Sleeps : Doing.Strolls; restUntil = Time.time + UnityEngine.Random.Range(0.5f, 3f);
 		}
 
 		NavMeshAgent Agent { get { return move != null ? move.agent : null; } }
-		bool OnGround { get { NavMeshAgent a = Agent; return a != null && a.enabled && a.isOnNavMesh; } }
+		bool OnGround { get { NavMeshAgent a = Agent; return !kind.Ghostly && a != null && a.enabled && a.isOnNavMesh; } }
 
 		public override void OnWorldShift(Vector3 shift) { Home -= shift; goal -= shift; from -= shift; stuckAt -= shift; landing -= shift; }
 
@@ -65,7 +66,7 @@ namespace DynamicIslands.Editor
 			float dt = Mathf.Min(Time.deltaTime, 0.1f); if (dt <= 0f || move == null) return;
 			if (Time.time > nextBoss) { nextBoss = Time.time + 0.5f; boss = entry != null && spot != null && BossPhases.Has(spot.Props) && BossPhases.InPhase(entry, spot); }
 			// (a test waits to have a swimmer strike from just here)
-			if (OnlyAct == 99 && kind.Water && Now != Doing.Attacks) { Stop(); stuckSince = Time.time; if (Target == null) Target = Players.All.Where(p => p != null).OrderBy(p => Dist(p)).FirstOrDefault(); if (Target != null) Face(Target.FeetPosition - At, dt); return; }
+			if (OnlyAct == 99 && (kind.Water || kind.Ghostly) && Now != Doing.Attacks) { Stop(); stuckSince = Time.time; if (Target == null) Target = Players.All.Where(p => p != null).OrderBy(p => Dist(p)).FirstOrDefault(); if (Target != null) Face(Target.FeetPosition - At, dt); return; }
 			if (Now != Doing.Attacks) { Look(); if (Froze()) { Stop(); stuckAt = At; stuckSince = Time.time; farSince = -1f; return; } } // (standing still because it is looked at isn't being stuck)
 			switch (Now)
 			{
@@ -83,6 +84,8 @@ namespace DynamicIslands.Editor
 		{
 			if (p == null || p.PlayerScript == null || p.PlayerScript.IsDead || p.PersonController == null || p.PersonController.HasRaftAsParent) return false;
 			if (kind.Water) { try { return Helper.IsValidWaterTarget(p); } catch { return p.FeetPosition.y < 0f; } }
+			// (a ghost stays on its storey: whoever is a floor above or below is out of its world)
+			if (kind.Ghostly) return Mathf.Abs(p.FeetPosition.y - At.y) < (kind.KeepsRoom ? 4.5f : 2.3f);
 			return Mathf.Abs(p.FeetPosition.y - At.y) < 7f + kind.Height * Reach;
 		}
 
@@ -102,17 +105,17 @@ namespace DynamicIslands.Editor
 			bool tame = Tame;
 			if (Now == Doing.Follows)
 			{
-				string why = !Valid(Target) ? "the player is gone (on the raft, in the sea or knocked out)" : (Flat(Target.FeetPosition - Home)).magnitude > kind.Leash + 6f * Reach || Flat(At - Home).magnitude > kind.Leash ? "too far from its place" : tame ? "peaceful" : null;
+				string why = !Valid(Target) ? "the player is gone (on the raft, in the sea or knocked out)" : kind.Ghostly ? (!Inside(Target.FeetPosition, 0.8f) ? "out of its zone" : tame ? "peaceful" : null) : (Flat(Target.FeetPosition - Home)).magnitude > kind.Leash + 6f * Reach || Flat(At - Home).magnitude > kind.Leash ? "too far from its place" : tame ? "peaceful" : null;
 				if (why != null) { Lose(why); return; }
 				// (a nearer player is the better one, but not back and forth)
 				foreach (Network_Player p in Players.All) if (p != Target && Valid(p) && Dist(p) < Dist(Target) * 0.6f && Sees(p, kind.Sight)) Target = p;
-				if (Sees(Target, kind.Sight * 1.6f * Mathf.Max(1f, Reach))) lostSince = -1f; else if (lostSince < 0f) lostSince = Time.time; else if (Time.time - lostSince > 7f) Lose("lost sight of the player");
+				if (kind.Ghostly && !kind.KeepsRoom || Sees(Target, kind.Sight * 1.6f * Mathf.Max(1f, Reach))) lostSince = -1f; else if (lostSince < 0f) lostSince = Time.time; else if (Time.time - lostSince > 7f) Lose("lost sight of the player");
 				return;
 			}
 			if (tame) { if (Now == Doing.Sleeps && Players.All.Any(p => p != null && Dist(p) < kind.Wakes * Reach)) Wake(); return; }
 			if (Now == Doing.Sleeps)
 			{
-				foreach (Network_Player p in Players.All) if (Valid(p) && Dist(p) < kind.Wakes * Mathf.Max(1f, Reach)) { Wake(); Target = p; Now = Doing.Follows; lostSince = -1f; nextAttack = wakeUntil; return; }
+				foreach (Network_Player p in Players.All) if (Valid(p) && Dist(p) < kind.Wakes * Seen(p) * Mathf.Max(1f, Reach)) { Wake(); Target = p; Now = Doing.Follows; lostSince = -1f; nextAttack = wakeUntil; return; }
 				return;
 			}
 			if (Time.time < ignoreUntil) return;
@@ -120,11 +123,15 @@ namespace DynamicIslands.Editor
 			foreach (Network_Player p in Players.All)
 			{
 				if (!Valid(p)) continue; float d = Dist(p);
-				if (d < near && Flat(p.FeetPosition - Home).magnitude < kind.Leash && Sees(p, (Now == Doing.GoesHome ? 0.5f : 1f) * kind.Sight * Mathf.Max(1f, Mathf.Sqrt(Reach)))) { near = d; best = p; }
+				if (kind.Ghostly) { if (d < near && Feels(p)) { near = d; best = p; } continue; }
+				if (d < near && Flat(p.FeetPosition - Home).magnitude < kind.Leash && Sees(p, (Now == Doing.GoesHome ? 0.5f : 1f) * kind.Sight * Seen(p) * Mathf.Max(1f, Mathf.Sqrt(Reach)))) { near = d; best = p; }
 			}
 			if (best != null) Notice(best);
 			else if (kind.Wakes > 0f && Now == Doing.Strolls && Flat(At - Home).magnitude < 2.5f && Time.time - calmSince > 14f && !Players.All.Any(p => p != null && Dist(p) < kind.Sight)) { Now = Doing.Sleeps; Stop(); MonsterNet.SendState(body, MonsterNet.Asleep); }
 		}
+
+		/// <summary>From how far it notices this player, of the usual: half, for one in a ghost cloak. Not under water.</summary>
+		float Seen(Network_Player p) { return kind.Water ? 1f : MonsterGear.Unseen(p); }
 
 		void Wake()
 		{
@@ -207,6 +214,7 @@ namespace DynamicIslands.Editor
 		{
 			if (kind.Rooted) { Face(to - At, dt); return true; }
 			if (kind.Water) return Swim(to, speed, dt, face);
+			if (kind.Ghostly) return Drift(to, speed, dt, face);
 			NavMeshAgent a = Agent;
 			if (!OnGround)
 			{
@@ -288,6 +296,7 @@ namespace DynamicIslands.Editor
 				if (Time.time < restUntil) return;
 				float a = UnityEngine.Random.value * Mathf.PI * 2f, r = UnityEngine.Random.Range(2.5f, Mathf.Min(9f, kind.Leash * 0.4f)); Vector3 to = Home + new Vector3(Mathf.Cos(a) * r, 0f, Mathf.Sin(a) * r);
 				if (kind.Water) to.y = Home.y + UnityEngine.Random.Range(-1.5f, 1.5f);
+				else if (kind.Ghostly) { if (!Inside(to)) { restUntil = Time.time + 0.2f; return; } }
 				else { NavMeshHit h; if (!OnGround || !NavMesh.SamplePosition(to, out h, 3f, Filter(Agent)) || Mathf.Abs(h.position.y - Home.y) > 5f) { restUntil = Time.time + 1f; return; } to = h.position; }
 				goal = to; from = At; haveGoal = true; nextPath = 0f; stuckSince = Time.time; stuckAt = At;
 			}
@@ -302,13 +311,14 @@ namespace DynamicIslands.Editor
 			// (no way home and nobody near to see it: put back)
 			if ((!way || Stuck(4f)) && !Players.All.Any(p => p != null && Dist(p) < 25f))
 			{
-				if (kind.Water) body.transform.position = Home; else { NavMeshHit h; if (Agent != null && NavMesh.SamplePosition(Home, out h, 6f, Filter(Agent)) && Agent.enabled) Agent.Warp(h.position); }
+				if (kind.Water || kind.Ghostly) body.transform.position = Home; else { NavMeshHit h; if (Agent != null && NavMesh.SamplePosition(Home, out h, 6f, Filter(Agent)) && Agent.enabled) Agent.Warp(h.position); }
 			}
 		}
 
 		void Follow(float dt)
 		{
 			if (Target == null) { Lose("no player"); return; }
+			if (kind.Ghostly) { Haunt(dt); return; }
 			Vector3 to = Target.FeetPosition, d = to - At; float dist = Dist(Target);
 			if (Time.time < wakeUntil) { Face(d, dt, 0.5f); return; }
 			if (Time.time >= nextAttack && Choose(dist, d)) return;
@@ -340,13 +350,14 @@ namespace DynamicIslands.Editor
 		bool Choose(float dist, Vector3 d)
 		{
 			float off = Vector3.Angle(Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward, Flat(d)), sum = 0f; MonsterAttack pick = null; float reach = Mathf.Max(0.6f, Reach);
+			if (kind.Ghostly && !Fair()) return false;
 			foreach (MonsterAttack a in kind.Attacks)
 			{
 				if (a.Weight <= 0f || (a.Boss && !boss) || (OnlyAct >= 0 && a.Act != OnlyAct) || Time.time < readyAt[a.Act]) continue;
 				if (dist < a.From * reach || dist > a.To * reach) continue;
 				if (a.Angle < 300f && off > 50f && a.Reach != MonsterReach.Ring && a.Reach != MonsterReach.Ball) continue;
 				if (!kind.Water && dist > 3f && a.Reach != MonsterReach.Throw && Mathf.Abs(d.y) > 1.6f + 0.35f * dist) continue;
-				if (a.Reach == MonsterReach.Dash && !kind.Water && !Clear(Target.FeetPosition)) continue;
+				if (a.Reach == MonsterReach.Dash && !kind.Water && !kind.Ghostly && !Clear(Target.FeetPosition)) continue;
 				if (dist > 2.5f && !Sees(Target, 60f)) continue;
 				sum += a.Weight; if (UnityEngine.Random.value * sum <= a.Weight) pick = a;
 			}
@@ -361,7 +372,7 @@ namespace DynamicIslands.Editor
 		/// <summary>An attack begins (not named Start: Unity calls that itself).</summary>
 		void Launch(MonsterAttack a)
 		{
-			act = a; began = Time.time; aimed = wasLanding = false; Now = Doing.Attacks; Attacked[a.Act]++; from = At; dash = Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward;
+			act = a; began = Time.time; aimed = wasLanding = false; aims = 0; waited = 0f; Now = Doing.Attacks; Attacked[a.Act]++; from = At; dash = Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward;
 			if (OnGround) { Agent.ResetPath(); Agent.velocity = Vector3.zero; }
 			MonsterNet.SendAct(body, a.Act, Target != null ? Target.FeetPosition : At + dash * 3f);
 		}
@@ -383,6 +394,7 @@ namespace DynamicIslands.Editor
 			MonsterAct how = act.Act < m.Acts.Length ? m.Acts[act.Act] : null; if (how == null) { Now = Doing.Follows; return; }
 			float hit = how.Hits.Length > 0 ? how.Hits[0] : how.Length * 0.5f, go = act.Reach == MonsterReach.Dash || act.Reach == MonsterReach.Landing || act.Reach == MonsterReach.Coil ? act.GoFrom : hit;
 			Vector3 to = Target != null ? Target.FeetPosition : At + dash;
+			if (kind.Ghostly && act.Reach == MonsterReach.Throw) AimNext(how, t);
 			if (act.Reach != MonsterReach.None && t < go - (act.Reach == MonsterReach.Landing ? 0f : act.Locks)) { if (Target != null) Face(to - At, dt, 0.85f); }
 			else if (!aimed)
 			{
@@ -395,7 +407,7 @@ namespace DynamicIslands.Editor
 				}
 				else if (act.Reach == MonsterReach.Dash && kind.Water && Target != null) dash = (to + Vector3.up * 0.9f - body.Middle).normalized;
 				else if (act.Reach == MonsterReach.Coil && Target != null) { Vector3 d = Vector3.ClampMagnitude(to + Vector3.up * 0.9f - body.Middle, act.To * Reach * 1.1f); landing = At + d; if (d.sqrMagnitude > 0.01f) dash = d.normalized; }
-				if (act.Reach == MonsterReach.Landing || act.Reach == MonsterReach.Throw || act.Reach == MonsterReach.Line) MonsterNet.SendAim(body, act.Reach == MonsterReach.Line ? At + dash * act.Ahead * Reach : landing);
+				if (act.Reach == MonsterReach.Landing || act.Reach == MonsterReach.Throw && !kind.Ghostly || act.Reach == MonsterReach.Line) MonsterNet.SendAim(body, act.Reach == MonsterReach.Line ? At + dash * act.Ahead * Reach : landing);
 			}
 			if (aimed && kind.Water && (act.Reach == MonsterReach.Dash || act.Reach == MonsterReach.Coil) && t < act.GoTo) Face(dash, dt, 4f); // (the nose into its line before it shoots off: one that hadn't turned yet swam sideways, and its sword stuck out at somebody who had got away)
 			// (by the clock, not by frames: a slow machine's charge goes as far as a quick one's)
@@ -412,12 +424,18 @@ namespace DynamicIslands.Editor
 				{
 					// (starts and ends softly; a wall or the end of its ground stops it)
 					float v = act.GoSpeed * Mathf.Lerp(1f, Reach, 0.5f), far = v * (act.GoTo - act.GoFrom) / body.Slow * (Gone(Mathf.InverseLerp(act.GoFrom, act.GoTo, t)) - Gone(Mathf.InverseLerp(act.GoFrom, act.GoTo, ago))); Vector3 step = dash * far;
-					if (kind.Water) { velocity = dash * v; Glide(step, far); } else if (OnGround) Agent.Move(step);
+					if (kind.Water) { velocity = dash * v; Glide(step, far); } else if (kind.Ghostly) { velocity = dash * v * 0.6f; Pass(step, dt); } else if (OnGround) Agent.Move(step);
 					if (act.Reach == MonsterReach.Arc && Target != null) { dash = Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward; Face(to - At, dt, 0.4f); }
 				}
 			}
 			// (it brakes hard as it begins: one that glides on after a player who backs away can't be got away from)
 			else if (kind.Water) { velocity = Vector3.Lerp(velocity, Vector3.zero, Mathf.Min(1f, dt * 9f)); Swim(At, 0f, dt, false); }
+			else if (kind.Ghostly)
+			{
+				// (its hands up it comes slowly nearer, until it knows where it strikes; else it hangs there)
+				Vector3 d = Flat(to - At); bool near = act.Reach == MonsterReach.Arc && !aimed && Target != null && d.magnitude > 1.25f * Reach;
+				Drift(near ? At + d : At, near ? 1.7f * Speed : 0f, dt, false); if (act.Reach == MonsterReach.Throw && Target != null) Face(d, dt, 0.7f);
+			}
 			// (nobody in its coils, or long enough: it lets go)
 			if (act.Reach == MonsterReach.Coil && (t >= act.Holds || t >= hit + 0.18f && !Caught())) { LetGo(); return; }
 			if (t < how.Length) return;
@@ -461,7 +479,7 @@ namespace DynamicIslands.Editor
 		/// <summary>The walker a monster of this size needs (null: it doesn't walk).</summary>
 		public static int? For(MonsterKind k, float size)
 		{
-			if (k == null || k.Water || k.Rooted) return null;
+			if (k == null || k.Water || k.Rooted || k.Ghostly) return null;
 			Make(); return k.Radius * size > 0.62f || k.Height * size > 2.6f ? big.agentTypeID : small.agentTypeID;
 		}
 

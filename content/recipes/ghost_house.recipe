@@ -1,0 +1,98 @@
+# Test island (not library content): a house for the mod's two ghosts, built like the manor's haunted wing in The Long Game - rooms of 4 x 4 m under
+# 3.3 m ceilings, doorways 1.4 m wide, box walls and floors, an upper storey with nothing under it, and a hall of 13 x 14 x 6 m for the banshee.
+# Its tests: CIGhosts (DevTestsGhosts.cs), CIMonsters Ghost|Banshee.
+include lib_lg
+new
+gen Seed=77 Radius=70 Height=5 Shape=0 Style=0 SeaFloor=0 Shelf=0.45
+gen Trees=0.05 Bushes=0.1 Rocks=0 BeachThings=0 Harvest=0 Hostiles=0 Friendly=0 SeaLife=0 Loot=0
+gen Water=0 SeaRocks=0 SeaFinds=0 Sunken=0
+generate
+brush flatten at 6 0 r=30 s=20 frames=600 h=3
+clear at 6 0 r=26 all
+push at 0 0 h=3.35
+# --- the wing: a passage 2 m wide, two rooms on each side, the same again upstairs
+call lg_box x=0 y=-0.1 z=0 w=10.6 h=0.2 d=8.6 al=boards
+call lg_box x=-1.1 y=1.65 z=-3.45 w=0.2 h=3.3 d=1.3 al=plaster
+call lg_box x=-1.1 y=2.8 z=-2.1 w=0.2 h=1 d=1.4 al=plaster
+call lg_box x=-1.1 y=1.65 z=0 w=0.2 h=3.3 d=2.8 al=plaster
+call lg_box x=-1.1 y=2.8 z=2.1 w=0.2 h=1 d=1.4 al=plaster
+call lg_box x=-1.1 y=1.65 z=3.45 w=0.2 h=3.3 d=1.3 al=plaster
+call lg_box x=1.1 y=1.65 z=-3.45 w=0.2 h=3.3 d=1.3 al=plaster
+call lg_box x=1.1 y=2.8 z=-2.1 w=0.2 h=1 d=1.4 al=plaster
+call lg_box x=1.1 y=1.65 z=0 w=0.2 h=3.3 d=2.8 al=plaster
+call lg_box x=1.1 y=2.8 z=2.1 w=0.2 h=1 d=1.4 al=plaster
+call lg_box x=1.1 y=1.65 z=3.45 w=0.2 h=3.3 d=1.3 al=plaster
+call lg_box x=-5.2 y=1.65 z=0 w=0.2 h=3.3 d=8.2 al=plaster
+call lg_box x=5.2 y=1.65 z=0 w=0.2 h=3.3 d=8.2 al=plaster
+call lg_box x=-3 y=1.65 z=-4.2 w=4.6 h=3.3 d=0.2 al=plaster
+call lg_box x=0 y=2.8 z=-4.2 w=1.4 h=1 d=0.2 al=plaster
+call lg_box x=3 y=1.65 z=-4.2 w=4.6 h=3.3 d=0.2 al=plaster
+call lg_box x=0 y=1.65 z=4.2 w=10.6 h=3.3 d=0.2 al=plaster
+call lg_box x=-3.15 y=1.65 z=0 w=3.9 h=3.3 d=0.2 al=plaster
+call lg_box x=3.15 y=1.65 z=0 w=3.9 h=3.3 d=0.2 al=plaster
+call lg_box x=0 y=3.4 z=0 w=10.6 h=0.2 d=8.6 al=boards
+call lg_box x=-1.1 y=5.15 z=-3.45 w=0.2 h=3.3 d=1.3 al=plaster
+call lg_box x=-1.1 y=6.3 z=-2.1 w=0.2 h=1 d=1.4 al=plaster
+call lg_box x=-1.1 y=5.15 z=0 w=0.2 h=3.3 d=2.8 al=plaster
+call lg_box x=-1.1 y=6.3 z=2.1 w=0.2 h=1 d=1.4 al=plaster
+call lg_box x=-1.1 y=5.15 z=3.45 w=0.2 h=3.3 d=1.3 al=plaster
+call lg_box x=1.1 y=5.15 z=-3.45 w=0.2 h=3.3 d=1.3 al=plaster
+call lg_box x=1.1 y=6.3 z=-2.1 w=0.2 h=1 d=1.4 al=plaster
+call lg_box x=1.1 y=5.15 z=0 w=0.2 h=3.3 d=2.8 al=plaster
+call lg_box x=1.1 y=6.3 z=2.1 w=0.2 h=1 d=1.4 al=plaster
+call lg_box x=1.1 y=5.15 z=3.45 w=0.2 h=3.3 d=1.3 al=plaster
+call lg_box x=-5.2 y=5.15 z=0 w=0.2 h=3.3 d=8.2 al=plaster
+call lg_box x=5.2 y=5.15 z=0 w=0.2 h=3.3 d=8.2 al=plaster
+call lg_box x=0 y=5.15 z=-4.2 w=10.6 h=3.3 d=0.2 al=plaster
+call lg_box x=0 y=5.15 z=4.2 w=10.6 h=3.3 d=0.2 al=plaster
+call lg_box x=-3.15 y=5.15 z=0 w=3.9 h=3.3 d=0.2 al=plaster
+call lg_box x=3.15 y=5.15 z=0 w=3.9 h=3.3 d=0.2 al=plaster
+call lg_box x=0 y=6.9 z=0 w=10.6 h=0.2 d=8.6 al=boards
+# furniture: a table, a wardrobe, a bed
+call lg_box x=-3.1 y=0.74 z=-2.2 w=1.2 h=0.08 d=0.8 al=wood
+call lg_box x=-3.62 y=0.35 z=-2.52 w=0.08 h=0.7 d=0.08 al=wood
+call lg_box x=-3.62 y=0.35 z=-1.88 w=0.08 h=0.7 d=0.08 al=wood
+call lg_box x=-2.58 y=0.35 z=-2.52 w=0.08 h=0.7 d=0.08 al=wood
+call lg_box x=-2.58 y=0.35 z=-1.88 w=0.08 h=0.7 d=0.08 al=wood
+call lg_box x=4.3 y=1.05 z=-3.725 w=1.4 h=2.1 d=0.55 al=wood
+call lg_box x=3.2 y=3.75 z=3.5 w=2 h=0.5 d=1 al=wood
+# --- the hall
+call lg_box x=14.7 y=-0.1 z=0 w=13.4 h=0.2 d=14.6 al=boards
+call lg_box x=8.1 y=3 z=-3.85 w=0.2 h=6 d=6.3 al=plaster
+call lg_box x=8.1 y=4.15 z=0 w=0.2 h=3.7 d=1.4 al=plaster
+call lg_box x=8.1 y=3 z=3.85 w=0.2 h=6 d=6.3 al=plaster
+call lg_box x=21.3 y=3 z=0 w=0.2 h=6 d=14 al=plaster
+call lg_box x=14.7 y=3 z=-7.1 w=13.4 h=6 d=0.2 al=plaster
+call lg_box x=14.7 y=3 z=7.1 w=13.4 h=6 d=0.2 al=plaster
+call lg_box x=14.7 y=6.1 z=0 w=13.4 h=0.2 d=14.6 al=boards
+call lg_box x=14.75 y=0.75 z=4.8 w=4.5 h=0.1 d=1.2 al=wood
+call lg_box x=12.7 y=0.35 z=4.35 w=0.12 h=0.7 d=0.12 al=wood
+call lg_box x=12.7 y=0.35 z=5.25 w=0.12 h=0.7 d=0.12 al=wood
+call lg_box x=16.8 y=0.35 z=4.35 w=0.12 h=0.7 d=0.12 al=wood
+call lg_box x=16.8 y=0.35 z=5.25 w=0.12 h=0.7 d=0.12 al=wood
+call lg_box x=20.7 y=1.2 z=-2.75 w=0.8 h=2.4 d=2.5 al=wood
+call lg_paint al=boards c=#5a3d28
+call lg_paint al=plaster c=#8d8676
+call lg_paint al=wood c=#3d2718
+# --- light: little of it
+place Tablelamp_01 - at -3.1 -2.2 y=0.78
+place Tablelamp_01 - at 14.7 4.8 y=0.8
+place Tablelamp_01 - at 3.2 3.5 y=4.0
+# --- the ghosts: one left to its room, one upstairs, one called by the passage's zone, and the lady of the hall
+place Creature_Ghost ghost1 at -4.4 -0.8 y=0.02 yaw=90
+place Creature_Ghost ghost2 at 3.1 1.4 y=3.52 yaw=180
+place Creature_Ghost ghost3 at 4.4 -0.9 y=0.02 yaw=270
+place Zone_Trigger wing at 0 1.2 y=0.1
+prop wing zone.id=wing
+prop wing zone.radius=5.6
+prop ghost3 creature.zone=wing
+place Creature_Banshee lady at 16 -1 y=0.02 yaw=270
+prop lady boss.phase=0.5
+prop lady boss.summon=2
+prop lady boss.summonKind=Creature_Ghost
+prop lady boss.signal=ladyrage
+prop lady on.defeat=signal||hallquiet\nmessage||The hall is quiet again.
+# one outside on open ground, for its attacks one by one
+place Creature_Ghost ghost4 at -14 0 y=-0.25 yaw=270
+info title=Ghost House
+save Ghost House

@@ -41,7 +41,8 @@ public static class M {
 }
 /// <summary>A paint: two colours mixed by noise, gloss, metal, glow, and an own pattern on top.</summary>
 public class Paint { public V A, B; public float Gloss = .25f, Metal, Glow, Scale = 3, Mix = 1; public Func<V, V, V, V> Pattern; // (point, normal, colour) -> colour
-  public Func<V, V, float> GlowAt;
+  public Func<V, V, float> GlowAt; /// <summary>A ghost's: how see-through it is here, 0 to 1 (kept where the metal is: ghosts have none).</summary>
+  public Func<V, V, float> FadeAt;
   public Paint(int a, int b, float gloss = .25f, float metal = 0, float scale = 3) { A = M.Hex(a); B = M.Hex(b); Gloss = gloss; Metal = metal; Scale = scale; } }
 public abstract class Prim {
   public string Bone; public int BoneI; public Paint P; public float K; public bool Cut; public V C; public float R; public Q Inv = Q.Identity; public string[] Bones; public int[] BonesI;
@@ -136,12 +137,13 @@ public class Part {
   public void Colour(V p, V n, out V col, out float gloss, out float metal, out float glow) { int N = L.Count; Span<float> w = stackalloc float[N]; float dd = 1e9f; // (in the order they were put together, so a cut's paint covers all of what it cut; a cut without paint shows what was inside)
     for (int i = 0; i < N; i++) { w[i] = 0; var s = L[i]; float lb = (p - s.C).Length() - s.R; if (lb > (s.Cut ? -dd : dd) + 8 * ColSoft) continue; float x = s.D(p), t; if (s.Cut) { t = 1 / (1 + MathF.Exp(Math.Clamp((dd + x) / ColSoft, -30, 30))); dd = MathF.Max(dd, -x); if (s.P == null) continue; } else { t = dd > 1e8f ? 1 : 1 / (1 + MathF.Exp(Math.Clamp((x - dd) / ColSoft, -30, 30))); dd = MathF.Min(dd, x); } for (int k = 0; k < i; k++) w[k] *= 1 - t; w[i] = t; }
     col = V.Zero; gloss = metal = glow = 0; float sum = 0; Paint last = null; V lc = V.Zero; float lg = 0;
-    for (int i = 0; i < N; i++) { if (w[i] < .004f || L[i].P == null) continue; var q = L[i].P; float a = w[i]; if (q != last) { last = q; float t = M.Clamp01(.5f + .9f * M.Fbm(p * q.Scale, 3)); t = M.Lerp(t, M.Smooth(.35f, .65f, t), .5f); lc = M.Lerp(q.A, q.B, t * q.Mix); if (q.Pattern != null) lc = q.Pattern(p, n, lc); lg = q.GlowAt != null ? q.GlowAt(p, n) : q.Glow; } col += lc * a; gloss += q.Gloss * a; metal += q.Metal * a; glow += lg * a; sum += a; }
+    for (int i = 0; i < N; i++) { if (w[i] < .004f || L[i].P == null) continue; var q = L[i].P; float a = w[i]; if (q != last) { last = q; float t = M.Clamp01(.5f + .9f * M.Fbm(p * q.Scale, 3)); t = M.Lerp(t, M.Smooth(.35f, .65f, t), .5f); lc = M.Lerp(q.A, q.B, t * q.Mix); if (q.Pattern != null) lc = q.Pattern(p, n, lc); lg = q.GlowAt != null ? q.GlowAt(p, n) : q.Glow; } col += lc * a; gloss += q.Gloss * a; metal += (q.FadeAt != null ? q.FadeAt(p, n) : q.Metal) * a; glow += lg * a; sum += a; }
     if (sum > 0) { col /= sum; gloss /= sum; metal /= sum; glow /= sum; } }
 }
 public class Joint { public string Name, Parent; public V P; }
 public class Model {
-  public string Name; public int Tex = 1024; public List<Joint> J = new List<Joint>(); public List<Part> Parts = new List<Part>(); public float Height = 1, Top = 1.06f, Low = .74f, Edge = .16f, Cavity = .42f, Brush = .1f; public V Shade = M.Hex(0x3a2f4a), Light = M.Hex(0xfff1d0); public float AoFar = .35f;
+  public string Name; /// <summary>Drawn see-through (Paint.FadeAt).</summary>
+  public bool Ghost; public int Tex = 1024; public List<Joint> J = new List<Joint>(); public List<Part> Parts = new List<Part>(); public float Height = 1, Top = 1.06f, Low = .74f, Edge = .16f, Cavity = .42f, Brush = .1f; public V Shade = M.Hex(0x3a2f4a), Light = M.Hex(0xfff1d0); public float AoFar = .35f;
   readonly List<string> tmp = new List<string>();
   /// <summary>A joint's number; a sculpted limb's own joints (with #) are 1000 and up, until its copies name them.</summary>
   public int JointI(string n) { if (n.Contains("#")) lock (tmp) { int k = tmp.IndexOf(n); if (k < 0) { k = tmp.Count; tmp.Add(n); } return 1000 + k; } int i = J.FindIndex(j => j.Name == n); if (i < 0) throw new Exception(Name + ": no joint " + n); return i; }

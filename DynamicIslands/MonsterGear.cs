@@ -20,24 +20,29 @@ namespace DynamicIslands.Editor
 	///     and a second recipe for Raft's battery (GelBattery is swapped for a real Battery the moment it is made).
 	///   - six meats, raw and cooked: copies of Raft's meats that every grill takes (Grill).
 	///   - five heads to wear, now and then from a monster and always from a boss.
+	///   - the ghosts' cloth and its cloak, which came later (12-27): 29580-29582.
 	/// Models and pictures: tools/monsters Models/Gear.cs (monsters/*.mon, *_i.png). Worn pieces hang on the bones of Raft's own
 	/// player model (Mounts, in its rest pose: metres, the face to -Z).
-	/// Item indexes 29540-29579: fixed for ever, worlds save them.
+	/// Item indexes 29540-29599 (29583 on are free; ExtraUpgrades.ClashBase begins at 29600): fixed for ever, worlds save them.
 	/// </summary>
 	public static class MonsterGear
 	{
-		public const int FirstIndex = 29540, Count = 40;
+		public const int FirstIndex = 29540, Count = 43;
 		public const float RunFactor = 1.10f, JumpFactor = 1.10f, SwimFactor = 1.10f, BreathFactor = 1.10f;
 		/// <summary>What anything that hits a player in the whole shell armour takes itself.</summary>
 		public const float ThornDamage = 5f;
 		/// <summary>The eel lamp against Raft's head light: how far and how bright it shines.</summary>
 		public const float LampRange = 0.75f, LampBright = 0.6f;
 		public const int HeadChance = 20;
+		/// <summary>In a ghost cloak: from how much of the usual distance a land monster notices its wearer, and how near one must be for the cloak to wear.</summary>
+		public const float CloakSight = 0.5f, CloakWears = 35f;
 
 		/// <summary>A material: its blueprint, what that teaches, which monsters have it, how many a kill gives.</summary>
 		public sealed class Stuff
 		{
 			public string Item, Blueprint; public string[] Makes, From; public int Least = 1, Most = 2, BossLeast = 3, BossMost = 5;
+			/// <summary>In so many of a hundred bodies (a boss always has it).</summary>
+			public int Chance = 100;
 		}
 		public static readonly Stuff[] Materials =
 		{
@@ -48,6 +53,7 @@ namespace DynamicIslands.Editor
 			new Stuff { Item = "DI_StormGel", Blueprint = "Blueprint_DI_GelBattery", Makes = new[] { "DI_GelBattery" }, From = new[] { "StormJelly" } },
 			new Stuff { Item = "DI_SwordBill", Blueprint = "Blueprint_DI_BillSword", Makes = new[] { "DI_BillSword" }, From = new[] { "Swordfish" }, Most = 1, BossLeast = 1, BossMost = 2 },
 			new Stuff { Item = "DI_SerpentScale", Blueprint = "Blueprint_DI_SerpentSuit", Makes = new[] { "DI_SerpentSuit" }, From = new[] { "SeaSerpent" } },
+			new Stuff { Item = "DI_GhostCloth", Blueprint = "Blueprint_DI_GhostCloak", Makes = new[] { "DI_GhostCloak" }, From = new[] { "Ghost", "Banshee" }, Most = 1, BossMost = 3, Chance = 50 },
 		};
 
 		/// <summary>Monster -> its own meat, which takes the place of Raft's meat in its loot.</summary>
@@ -93,9 +99,9 @@ namespace DynamicIslands.Editor
 				It(5, "DI_SwordBill", "Leather", "Sword bill", White, "ItemSwordBill", "A swordfish's sword, as long as an arm and as sharp as it looks."),
 				It(6, "DI_SerpentScale", "Leather", "Serpent scale", White, "ItemSerpentScale", "Scales of the sea serpent, smooth one way only: water runs off them."),
 			};
-			string[] what = { "Shell armor", "Runner's boots", "Spring boots", "Eel lamp", "Battery from storm gel", "Bill sword", "Serpent suit" };
+			string[] what = { "Shell armor", "Runner's boots", "Spring boots", "Eel lamp", "Battery from storm gel", "Bill sword", "Serpent suit", "Ghost cloak" };
 			for (int i = 0; i < Materials.Length; i++)
-				l.Add(It(7 + i, Materials[i].Blueprint, "Blueprint_Firework", "Blueprint: " + what[i], White, null, "The research table now shows how to make: " + what[i].ToLowerInvariant() + "."));
+				l.Add(It(i < 7 ? 7 + i : 34 + i, Materials[i].Blueprint, "Blueprint_Firework", "Blueprint: " + what[i], White, null, "The research table now shows how to make: " + what[i].ToLowerInvariant() + "."));
 
 			Upgrade h = Made(14, "DI_ShellHelmet", "Equipment_LeatherHelmet", "Shell helmet", Shell, "DI_ShellPlate 3, Leather 2, Rope 2", 0, "As strong as studded leather. With the whole shell armor on, whatever hits you is hurt too."); h.Worn = ExtraUpgrades.Armor; h.UsesFactor = 2; l.Add(h);
 			Upgrade c = Made(15, "DI_ShellArmor", "Equipment_LeatherChest", "Shell armor", Shell, "DI_ShellPlate 4, Leather 3, Rope 3", 0, "As strong as studded leather. With the whole shell armor on, whatever hits you is hurt too."); c.Worn = ExtraUpgrades.Armor; c.UsesFactor = 2; l.Add(c);
@@ -106,6 +112,9 @@ namespace DynamicIslands.Editor
 			Upgrade b = Made(20, "DI_GelBattery", "Battery", "Battery (storm gel)", new Color(0.72f, 0.6f, 1f), "DI_StormGel 1, CopperIngot 1, Plastic 2", 0, "An ordinary battery, made with storm gel."); l.Add(b);
 			Upgrade w = Made(21, "DI_BillSword", "Spear_Scrap", "Bill sword", White, "DI_SwordBill 1, MetalIngot 1, Leather 1, Rope 2", 0, "A long thrusting sword: it hits as hard as a titanium sword, from further away."); w.Icon = "GearBillSword"; w.Held = BillSword; l.Add(w);
 			Upgrade t = Made(22, "DI_SerpentSuit", "Equipment_LeatherChest", "Serpent suit", Teal, "DI_SerpentScale 3, Leather 2, Rope 3", 900, "Swim 10% faster, and your breath lasts 10% longer. It wears out as you swim."); t.Worn = NoArmor; l.Add(t);
+
+			l.Add(It(40, "DI_GhostCloth", "Leather", "Ghost cloth", White, "ItemGhostCloth", "Cold, thin cloth from a ghost's shroud. Hold it up and you see less of what is behind it - and of yourself."));
+			Upgrade o = Made(42, "DI_GhostCloak", "Equipment_LeatherChest", "Ghost cloak", new Color(0.72f, 0.86f, 0.84f), "DI_GhostCloth 3, Leather 1, Rope 2", 600, "Monsters on land notice you only from half as far. It wears out while any are near."); o.Worn = NoArmor; o.HideBase = true; o.Icon = "GearGhostCloak"; l.Add(o);
 
 			Food(l, 23, "CrabLegs", "crab legs", "Raw_Drumstick", 1f); Food(l, 25, "CrocodileSteak", "crocodile steak", "Raw_GenericMeat", 1.1f); Food(l, 27, "ToadLegs", "toad legs", "Raw_Drumstick", 0.9f);
 			Food(l, 29, "EelFillet", "eel fillet", "Raw_Drumstick", 1.1f); Food(l, 31, "SwordfishSteak", "swordfish steak", "Raw_Shark", 1f); Food(l, 33, "SerpentSteak", "serpent steak", "Raw_Shark", 1.4f);
@@ -179,7 +188,8 @@ namespace DynamicIslands.Editor
 		public static List<KeyValuePair<string, int>> LootOf(MonsterKind kind, uint seed, bool boss)
 		{
 			var got = new List<KeyValuePair<string, int>>(); Stuff m = MaterialFrom(kind); string meat, head;
-			if (m != null) { int a = boss ? m.BossLeast : m.Least, b = boss ? m.BossMost : m.Most; got.Add(new KeyValuePair<string, int>(m.Item, a + Roll(seed, m.Item, b - a + 1))); }
+			if (kind.Great) boss = true;
+			if (m != null && (boss || m.Chance >= 100 || Roll(seed, m.Item + "?", 100) < m.Chance)) { int a = boss ? m.BossLeast : m.Least, b = boss ? m.BossMost : m.Most; got.Add(new KeyValuePair<string, int>(m.Item, a + Roll(seed, m.Item, b - a + 1))); }
 			if (Heads.TryGetValue(kind.Name, out head) && (boss || Roll(seed, head, 100) < HeadChance)) got.Add(new KeyValuePair<string, int>(head, 1));
 			Meats.TryGetValue(kind.Name, out meat); int most = MonsterKinds.MostLoot - (m != null ? 1 : 0);
 			foreach (KeyValuePair<string, int> l in MonsterKinds.RollLoot(kind, seed).Take(most))
@@ -213,7 +223,7 @@ namespace DynamicIslands.Editor
 		public const int BarrelOneIn = 50;
 		static List<Stuff> without = new List<Stuff>(); static float nextLook; static readonly HashSet<string> met = new HashSet<string>(StringComparer.OrdinalIgnoreCase); static readonly Queue<string> toRead = new Queue<string>(); static readonly HashSet<string> readNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-		internal static void Reset() { without = new List<Stuff>(); nextLook = 0f; met.Clear(); toRead.Clear(); readNames.Clear(); Worn.Clear(); lock (found) { worldNo++; found.Clear(); } }
+		internal static void Reset() { without = new List<Stuff>(); nextLook = 0f; met.Clear(); toRead.Clear(); readNames.Clear(); Worn.Clear(); cloaked.Clear(); lock (found) { worldNo++; found.Clear(); } }
 
 		/// <summary>Host: looks through the islands of this world and of its plan for the monsters on them that come back, each file once and on another
 		/// thread (a large island takes a tenth of a second to unpack).</summary>
@@ -286,8 +296,21 @@ namespace DynamicIslands.Editor
 		{
 			Network_Player p = Traverse.Create(e).Field("playerNetwork").GetValue<Network_Player>();
 			if (p != null && p.IsLocalPlayer) { if (on) Worn[u.Name] = e; else Worn.Remove(u.Name); }
+			if (p != null && u.Name == "DI_GhostCloak") { cloaked.RemoveWhere(x => x == null); if (on) cloaked.Add(p); else cloaked.Remove(p); }
 			var hat = e as Equipment_Hat; if (hat == null || !u.HideBase) return;
 			waiting.RemoveAll(w => w.Key == null || w.Key == hat); if (on && !Hair(hat, u)) waiting.Add(new KeyValuePair<Equipment_Hat, Upgrade>(hat, u));
+		}
+
+		/// <summary>Who wears a ghost cloak, of all players: what the host's monsters see goes by it.</summary>
+		static readonly HashSet<Network_Player> cloaked = new HashSet<Network_Player>();
+		public static float Unseen(Network_Player p) { return cloaked.Count > 0 && p != null && cloaked.Contains(p) ? CloakSight : 1f; }
+		static float cloakAt;
+		/// <summary>The cloak wears out a little each second that something on land it hides from is near.</summary>
+		static void WearCloak(Network_Player me)
+		{
+			if (!Wears("DI_GhostCloak") || Time.time < cloakAt) return;
+			cloakAt = Time.time + 1f; Vector3 at = me.transform.position;
+			if (MonsterBody.All.Any(b => b != null && !b.Dead && b.Kind != null && !b.Kind.Water && (b.transform.position - at).sqrMagnitude < CloakWears * CloakWears)) WearOut("DI_GhostCloak");
 		}
 
 		static float second; static bool jumped;
@@ -308,6 +331,7 @@ namespace DynamicIslands.Editor
 			if (Worn.Count == 0) return;
 			Network_Player me = RAPI.GetLocalPlayer(); PersonController pc = me != null ? me.PersonController : null;
 			if (pc == null) return;
+			WearCloak(me);
 			bool water = pc.controllerType == ControllerType.Water, jumps = !water && JustJumped != null && JustJumped(pc);
 			if (jumps && !jumped) WearOut("DI_SpringBoots");
 			jumped = jumps;

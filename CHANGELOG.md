@@ -29,6 +29,10 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   water the lantern eel, hammer shrimp, storm jelly, giant octopus, swordfish, great sea turtle and sea serpent. Each has its own attacks, which can be seen
   coming and avoided, and loot that fits it and is different every time; several work as bosses. In the editor under **Animals: hostile** and
   **Sea creatures** (marked NEW), with all the settings of Raft's animals ([guide 5.1](docs/GUIDE.md#51-creatures)).
+- **Two ghosts** (players and island makers): the **ghost**, a hollow figure in a torn shroud that drifts through walls and can hardly be seen until
+  it turns solid, wails and strikes; and the **banshee**, a tall grey lady in an old ball gown, a boss for a hall: her wail throws you back, and
+  plates, books and chairs fly. They work in houses built of blocks, on every floor, and hit nobody through a wall. They leave wool
+  and ghost cloth, for a **ghost cloak**: the mod's monsters on land notice you only from half as far ([guide 5.1](docs/GUIDE.md#51-creatures)).
 - **Monster gear** (players): the new monsters leave materials that nothing else gives, and a blueprint on the first one you beat. Study
   it at Raft's own research table and make shell armour (the whole set hurts whatever hits you), runner's boots (10 % faster), spring
   boots (10 % higher), an eel lamp that needs no battery, batteries from storm gel, a long bill sword or a serpent suit (swims 10 %

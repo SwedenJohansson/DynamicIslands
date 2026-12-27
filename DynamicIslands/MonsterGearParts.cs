@@ -47,7 +47,7 @@ namespace DynamicIslands.Editor
 	public static class MonsterGearParts
 	{
 		/// <summary>Worn: "bone model x,y,z rx,ry,rz scale[,sy,sz]" in the player model's rest pose, metres from the ground between its feet: x its right hand, y up, z where it looks; "model/joint": only that joint's part of a monster ("head-b1": without b1's).
-		/// Held: bone "-" is the hand model itself.</summary>
+		/// Bone "chest": the one that carries the ribs, found by where it is. Held: bone "-" is the hand model itself.</summary>
 		static readonly Dictionary<string, string> Mounts = new Dictionary<string, string>
 		{
 			{ "DI_ShellHelmet", "DEF-head ItemShellPlate 0,1.655,-.012 -10,0,0 .235,.50,.275" },
@@ -59,6 +59,7 @@ namespace DynamicIslands.Editor
 			{ "DI_EelLamp", "DEF-head ItemGlowOrgan 0,1.81,.055 -70,180,0 .19" },
 			{ "DI_HeadLion", "DEF-head Lion/head 0,1.615,-.075 0,0,0 .66,.68,.72;DEF-head GearLionMane 0,1.615,-.075 0,0,0 .66,.68,.72" }, { "DI_HeadFrosthorn", "DEF-head Frosthorn/head 0,1.615,-.065 0,0,0 .64,.72,.72" }, { "DI_HeadCrocodile", "DEF-head Crocodile/head 0,1.625,-.03 0,0,0 .76,1,.66" },
 			{ "DI_HeadSilverback", "DEF-head Gorilla/head 0,1.575,-.02 0,0,0 .86,.96,.92" }, { "DI_HeadSerpent", "DEF-head SeaSerpent/head-b1 0,1.6,.01 0,0,0 .59,.70,.50" },
+			{ "DI_GhostCloak", "chest GearGhostCloak 0,0,0 0,0,0 1" },
 			{ "DI_BillSword", "- GearBillSword 0,0,0 0,0,0 1" },
 		};
 		/// <summary>Places tried out in the game (dev command CIGearMount).</summary>
@@ -102,6 +103,7 @@ namespace DynamicIslands.Editor
 				float[] at = Nums(w[2]), turn = Nums(w[3]), size = Nums(w[4]); string[] model = w[1].Split('/');
 				Matrix4x4 place = Matrix4x4.TRS(new Vector3(at[0], at[1], at[2]), Quaternion.Euler(turn[0], turn[1], turn[2]), new Vector3(size[0], size.Length > 1 ? size[1] : size[0], size.Length > 2 ? size[2] : size[0]));
 				Transform bone = root.transform; Renderer like = own.FirstOrDefault();
+				if (w[0] == "chest") w[0] = Chest(skins) ?? w[0];
 				if (w[0] != "-")
 				{
 					int i = -1; SkinnedMeshRenderer s = skins.FirstOrDefault(x => (i = Array.FindIndex(x.bones, b => b != null && b.name == w[0])) >= 0);
@@ -115,6 +117,21 @@ namespace DynamicIslands.Editor
 			if (u.HideBase) { hid = own.ToList(); foreach (Renderer r in hid) r.enabled = false; hidden[root.GetInstanceID()] = hid; }
 			return n;
 		}
+
+		/// <summary>The bone of the player's back that begins highest under the arms (in the rest pose, on the middle line, below 1.38 m).</summary>
+		static string Chest(SkinnedMeshRenderer[] skins)
+		{
+			string best = null; float high = 0.9f;
+			foreach (SkinnedMeshRenderer s in skins) for (int i = 0; i < s.bones.Length && i < s.sharedMesh.bindposes.Length; i++)
+			{
+				if (s.bones[i] == null) continue; Vector3 at = Rest.inverse.MultiplyPoint3x4(s.sharedMesh.bindposes[i].inverse.MultiplyPoint3x4(Vector3.zero));
+				if (Mathf.Abs(at.x) < 0.03f && at.y > high && at.y < 1.38f) { high = at.y; best = s.bones[i].name; }
+			}
+			if (best != ChestBone) { ChestBone = best; Debug.Log("[CUSTOM ISLANDS] [monster gear] the player's chest bone: " + best + " at " + high.ToString("0.00")); }
+			return best;
+		}
+		/// <summary>Tests: which bone that was.</summary>
+		internal static string ChestBone;
 
 		/// <summary>A hat is a plain model under the head bone, without bones of its own: the player's body knows them.</summary>
 		static Transform BoneNear(GameObject root, string name)
