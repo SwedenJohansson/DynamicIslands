@@ -62,7 +62,7 @@ namespace DynamicIslands
 					if (!f.HasValue) break;
 					Vector3 p = f.Value.point;
 					// (nobody dives below 40 m: a sunken tower's foundations)
-					if (p.y - root.position.y < -40f) break;
+					if (p.y - playEntry.Position.y < -40f) break;
 					from.y = p.y - 0.06f;
 					// (a slab's own layers count once: the top one)
 					if (k == 0 || f.Value.normal.y < 0.8f || last - p.y < 0.5f) continue;
