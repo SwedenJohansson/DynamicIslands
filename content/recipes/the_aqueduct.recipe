@@ -25,6 +25,8 @@ brush flatten from -12 2 to 8 2 r=8 s=20 frames=300 h=-5
 brush flatten from -12 2 to 8 2 r=8 s=20 frames=300 h=-5
 brush smooth from -12 2 to 8 2 r=12 s=10 frames=5
 brush flatten at -19.5 -14 r=7 s=20 frames=200 h=18
+# (and the ground before its door and round its corner: the hill stood a metre up against both, 12-27)
+brush flatten at -13.6 -15.8 r=4 s=20 frames=200 h=18
 for i 0 24 1
 brush flatten at {-55+25*$i/24} {-5-23*$i/24} r=3 s=20 frames=150 h={2+10*$i/24}
 next
