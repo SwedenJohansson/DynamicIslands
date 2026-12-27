@@ -108,6 +108,7 @@ namespace DynamicIslands
 					CustomNote note = playEntry.Root.GetComponentsInChildren<CustomNote>(true).FirstOrDefault(c => c.GetComponent<LootCrate>() == null && (c.Title ?? "").IndexOf(what, StringComparison.OrdinalIgnoreCase) >= 0);
 					if (note == null) { gfBad++; Log("  GUIDE: no note " + what); } else NoteReader.Open(note); yield return GfFrames(2); break;
 				}
+				case "fire": { string who = string.Join(" ", t.Skip(2).ToArray()); IslandObjectRef f = ScObjOf(playEntry, who); if (f == null) { gfBad++; Log("  GUIDE: no " + who + " to fire"); } else Behaviours.Fire(playEntry, f.Index, t[1], true, true); break; } // me fire enter gozone: its event without its checks (12-27)
 				case "use": { IslandObjectRef u = ScObjOf(playEntry, what); if (u == null) { gfBad++; Log("  GUIDE: no " + what + " to use"); } else Behaviours.Fire(playEntry, u.Index, "use", true); yield return GfFrames(2); break; } // (E pressed on it from where they stand)
 				case "talk": // me talk <islander>: its dialogue opens, as with E; the answers are clicked with the pointer
 				{
