@@ -104,15 +104,15 @@ namespace DynamicIslands
 		{
 			return (Traverse.Create(me.Inventory).Field("equipSlots").GetValue() as IEnumerable ?? new object[0]).OfType<Slot_Equip>().FirstOrDefault(s => !s.IsEmpty && s.itemInstance.UniqueName == item);
 		}
-		static List<GearPart> GearShown(Network_Player me) { return me.GetComponentsInChildren<GearPart>(false).Where(p => p.Shown).ToList(); } // (seen ones: the hand models of the sword and the meats are there too, switched off)
+		static List<GearPart> GearShown(Network_Player me) { return GearOnBody(me).Where(p => p.Shown).ToList(); } // (seen ones: the hand models of the sword and the meats are there too, switched off)
 		static void GearNaked(Network_Player me) { foreach (Upgrade u in MonsterGear.Items.Where(x => x.Worn != null)) GrWear(me, u.Name, false); }
 
 		static IEnumerator GearWear(Network_Player me)
 		{
-			GearNaked(me); yield return null; int before = me.GetComponentsInChildren<GearPart>(false).Length; MonsterCheck(before == 0, "nothing worn: " + before + " parts on the body");
+			GearNaked(me); yield return null; List<GearPart> before = GearOnBody(me); MonsterCheck(before.Count == 0, "nothing worn: " + before.Count + " parts on the body " + string.Join(", ", before.Select(p => p.Model + " on " + p.transform.parent.name).ToArray()));
 			foreach (Upgrade u in MonsterGear.Items.Where(x => x.Worn != null))
 			{
-				bool on = GrWear(me, u.Name, true); int parts = 0; for (float t = 0f; t < 6f; t += 0.1f) { parts = GearShown(me).Count; if (parts > 0 && parts == me.GetComponentsInChildren<GearPart>(false).Length) break; yield return new WaitForSeconds(0.1f); }
+				bool on = GrWear(me, u.Name, true); int parts = 0; for (float t = 0f; t < 6f; t += 0.1f) { parts = GearShown(me).Count; if (parts > 0 && parts == GearOnBody(me).Count) break; yield return new WaitForSeconds(0.1f); }
 				string mounts = MonsterGearParts.MountsOf(u.Name) ?? ""; int want = mounts.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).Length;
 				Equipment e = me.GetComponentsInChildren<Equipment>(true).FirstOrDefault(x => x.equipableItem == u.Item); var armor = e as Equipment_ArmorPiece; Slot_Equip slot = GearSlot(me, u.Name);
 				MonsterCheck(on && MonsterGear.Wears(u.Name) && parts >= want && parts <= 2 * want, u.Name + ": worn, " + parts + " models on the body (" + want + " places)" + (armor != null ? ", armour " + armor.armorValue + (u.Base != null ? " (" + u.BaseName + " " + GearArmor(me, u.BaseName) + ")" : "") : "") + ", uses " + (slot != null ? slot.itemInstance.Uses + "/" + u.Item.MaxUses : "-"));
@@ -121,7 +121,7 @@ namespace DynamicIslands
 					slot.itemInstance.Uses = 3; MonsterGear.WearOut(u.Name); int left = slot.IsEmpty ? 0 : slot.itemInstance.Uses; MonsterGear.WearOut(u.Name); MonsterGear.WearOut(u.Name); yield return null;
 					MonsterCheck(left == 2 && slot.IsEmpty && !MonsterGear.Wears(u.Name) && GearShown(me).Count == 0, u.Name + ": a use fewer (" + left + "), gone after the last (slot " + (slot.IsEmpty ? "empty" : "holds " + slot.itemInstance.UniqueName) + ", worn " + MonsterGear.Wears(u.Name) + ", " + GearShown(me).Count + " models left)");
 				}
-				GrWear(me, u.Name, false); yield return null; yield return null; int after = me.GetComponentsInChildren<GearPart>(false).Length; MonsterCheck(after == 0 && !MonsterGear.Wears(u.Name), u.Name + ": taken off, " + after + " models left");
+				GrWear(me, u.Name, false); yield return null; yield return null; int after = GearOnBody(me).Count; MonsterCheck(after == 0 && !MonsterGear.Wears(u.Name), u.Name + ": taken off, " + after + " models left");
 			}
 			// (a monster's hit of 20: what it costs with nothing on, in Raft's leather, in shell)
 			var hurt = new List<float>(); string[][] sets = { new string[0], new[] { "Equipment_LeatherHelmet", "Equipment_LeatherChest", "Equipment_LeatherLegs" }, new[] { "DI_ShellHelmet", "DI_ShellArmor", "DI_ShellGreaves" } };
@@ -278,6 +278,9 @@ namespace DynamicIslands
 		[ConsoleCommand(name: "CIGearPics", docs: "Dev, world 'CI ...' (host): pictures of the player (third person) wearing each piece from the front, the side and behind, and holding the sword and the meats: play_gear_<name>_<side>.jpg. Names: only those")]
 		public static void GearPicsCommand(string[] args) { StartTest(GearPicsRoutine(args ?? new string[0])); }
 
+		/// <summary>What is hung on the player's body: not what is held (a meat or the sword still in the hand).</summary>
+		static List<GearPart> GearOnBody(Network_Player me) { return me.GetComponentsInChildren<GearPart>(false).Where(p => !p.Model.StartsWith("Food", StringComparison.Ordinal) && p.Model != "GearBillSword").ToList(); }
+
 		static IEnumerator GearPicsRoutine(string[] args)
 		{
 			if (!CvInTestWorld("gear pictures")) yield break;
@@ -291,7 +294,7 @@ namespace DynamicIslands
 				if (worn) foreach (string s in set) GrWear(me, s, true); else GrHold(me, set[0]);
 				bool whole = worn && u.Name.StartsWith("DI_Head", StringComparison.Ordinal); float asked = Time.realtimeSinceStartup;
 				if (whole && !MonsterGearParts.Here(u) && me.currentModel.CurrentHairStyle == HairStyle.Bald) { bad++; Log("  WRONG " + u.Name + ": no hair, and no head yet"); }
-				while (Time.realtimeSinceStartup - asked < 20f && me.GetComponentsInChildren<GearPart>(true).Any(p => !p.Shown)) yield return null;
+				while (Time.realtimeSinceStartup - asked < 20f && me.GetComponentsInChildren<GearPart>(false).Any(p => !p.Shown)) yield return null;
 				if (Time.realtimeSinceStartup - asked > 0.1f) Log("  (" + set[0] + ": its models were there after " + (Time.realtimeSinceStartup - asked).ToString("0.0") + " s)");
 				yield return new WaitForSeconds(worn ? 0.8f : 1.4f); foreach (Renderer r in me.GetComponentsInChildren<Renderer>(true)) r.gameObject.layer = 0; yield return null;
 				string tag = set.Length > 1 ? "ShellSet" : u != null ? u.Name.Replace("DI_", "") : "Raft_" + set[0]; Vector3 fwd = Vector3.ProjectOnPlane(me.transform.forward, Vector3.up).normalized, feet = me.FeetPosition; bool head = tag.StartsWith("Head", StringComparison.Ordinal) || tag.EndsWith("Helmet", StringComparison.Ordinal) || tag == "EelLamp", low = tag.EndsWith("Boots", StringComparison.Ordinal) || tag.EndsWith("Greaves", StringComparison.Ordinal);
