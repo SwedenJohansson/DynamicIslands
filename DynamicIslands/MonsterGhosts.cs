@@ -20,6 +20,8 @@ namespace DynamicIslands.Editor
 		Transform around; float within, wallsAt = 2.4f, climbs = Storey; internal float Climbs { get { return climbs; } } float waited, turnOf; bool zoned, foundWall; int aims; static readonly RaycastHit[] through = new RaycastHit[16];
 
 		/// <summary>Where its zone is and how far it goes (tests too).</summary>
+		/// <summary>Tests: another place is its own from now on.</summary>
+		internal void MoveTo(Vector3 at) { Home = at; around = null; body.transform.position = at; }
 		public Vector3 Middle { get { return around != null ? around.position : Home; } }
 		public float Within { get { return within; } }
 
@@ -186,10 +188,12 @@ namespace DynamicIslands.Editor
 
 		/// <summary>The light of the air on it, as strong as on everything there but always cold and pale: Raft's own is deep blue at night.</summary>
 		readonly UnityEngine.Rendering.SphericalHarmonicsL2[] air = new UnityEngine.Rendering.SphericalHarmonicsL2[1]; float airAt; static readonly Vector3 Pale = new Vector3(0.96f, 1.24f, 1.18f);
+		/// <summary>How much of it is lit by what is round it, and how much shines by itself.</summary>
+		internal static float Body = 0.6f, Shine = 1.8f; internal static bool NoAir;
 		void Air()
 		{
-			if (Time.time < airAt) return; airAt = Time.time + 0.4f; UnityEngine.Rendering.SphericalHarmonicsL2 sh; LightProbes.GetInterpolatedProbe(body.Middle, body.Skin, out sh);
-			for (int k = 0; k < 9; k++) { float l = 0.30f * sh[0, k] + 0.42f * sh[1, k] + 0.28f * sh[2, k]; for (int c = 0; c < 3; c++) sh[c, k] = l * Pale[c]; } air[0] = sh;
+			if (Time.unscaledTime < airAt) return; airAt = Time.unscaledTime + 0.4f; UnityEngine.Rendering.SphericalHarmonicsL2 sh; LightProbes.GetInterpolatedProbe(body.Middle, body.Skin, out sh);
+			for (int k = 0; k < 9; k++) { float l = 0.30f * sh[0, k] + 0.42f * sh[1, k] + 0.28f * sh[2, k]; for (int c = 0; c < 3; c++) sh[c, k] = NoAir ? 0f : l * Pale[c]; } air[0] = sh;
 		}
 
 		void Skin(float glow, float dead)
@@ -197,7 +201,7 @@ namespace DynamicIslands.Editor
 			SkinnedMeshRenderer s = body.Skin; bool there = solid > 0.015f; if (s.enabled != there) s.enabled = there; if (!there) return;
 			// (what shines on it fades with the rest of it: its eyes are kept as bright)
 			float a = Mathf.Clamp01(solid); Color c = dye; c.a = a; if (GhostSkin.Adds) { c *= a; c.a = 1f; }
-			Air(); if (s.sharedMaterials.Length > 2) { s.GetPropertyBlock(block, 1); block.CopySHCoefficientArraysFrom(air); block.SetColor("_Color", c); s.SetPropertyBlock(block, 1); s.GetPropertyBlock(block, 2); block.SetColor("_EmissionColor", dye * (1.7f * Mathf.Max(0f, glow) * Mathf.Min(1f, a / 0.35f))); s.SetPropertyBlock(block, 2); return; }
+			Air(); if (s.sharedMaterials.Length > 2) { s.GetPropertyBlock(block, 1); block.CopySHCoefficientArraysFrom(air); block.SetColor("_Color", new Color(c.r * Body, c.g * Body, c.b * Body, c.a)); s.SetPropertyBlock(block, 1); s.GetPropertyBlock(block, 2); block.SetColor("_EmissionColor", dye * (Shine * Mathf.Max(0f, glow) * Mathf.Min(1f, a / 0.35f))); s.SetPropertyBlock(block, 2); return; }
 			int i = s.sharedMaterials.Length - 1; s.GetPropertyBlock(block, i); block.CopySHCoefficientArraysFrom(air); block.SetColor("_Color", c); block.SetColor("_EmissionColor", dye * (1.6f * Mathf.Max(0f, glow) * (GhostSkin.Adds ? 1f : 1f / Mathf.Max(0.3f, a)))); s.SetPropertyBlock(block, i);
 		}
 
