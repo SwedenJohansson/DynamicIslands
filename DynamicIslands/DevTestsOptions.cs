@@ -149,6 +149,13 @@ namespace DynamicIslands
 				if (unknown.Count > 0) why.Add("unknown " + string.Join(",", unknown.ToArray()));
 				if (count("Note_Bottle") + count("Note_Paper") < 1) why.Add("no note");
 				if (count("Loot_Barrel") < 1) why.Add("no barrel");
+				// (its ghosts, tied to a zone over the whole raft, and one small area with a scream and no picture)
+				IslandObject haunt = f.Objects.FirstOrDefault(o => o.Name == ContentCatalog.TriggerZone && ObjectProps.Get(o.Props, ObjectProps.ZoneId) == GhostRafts.GhostZone);
+				List<IslandObject> ghosts = f.Objects.Where(o => o.Name == "Creature_Ghost").ToList(), screams = f.Objects.Where(o => o.Name == ContentCatalog.ScareZoneName).ToList();
+				if (ghosts.Count != (size == GhostRafts.Large ? 2 : 1) || ghosts.Any(o => ObjectProps.Get(o.Props, ObjectProps.CreatureZone) != GhostRafts.GhostZone)) why.Add(ghosts.Count + " ghosts");
+				Func<IslandObject, IslandObject, float> apart = (p, q) => Vector2.Distance(new Vector2(p.Position.x, p.Position.z), new Vector2(q.Position.x, q.Position.z));
+				if (haunt == null || f.Objects.Any(o => o.Name == "Block_Foundation" && apart(o, haunt) > ObjectProps.Radius(haunt.Props))) why.Add("the ghosts' zone misses a part of the raft");
+				if (screams.Count != 1 || !ScareZone.ScreamOnlyOf(screams[0].Props) || ScareZone.RadiusOf(screams[0].Props) > 2f || !f.Objects.Any(o => o.Name == "Block_Foundation" && apart(o, screams[0]) < 0.8f)) why.Add(screams.Count + " scream areas, or not on the deck");
 				if (size == GhostRafts.Large)
 				{
 					if (count("Creature_Rat") < 2) why.Add(count("Creature_Rat") + " rat spots");
@@ -158,7 +165,7 @@ namespace DynamicIslands
 				}
 				if (why.Count > 0) badRafts.Add(i + " (" + GhostRafts.SizeNames[size] + ": " + string.Join(", ", why.ToArray()) + ")");
 			}
-			Check(ref ok, badRafts.Count == 0, "300 ghost rafts: foundations, a barrel and a note on each; each large one with rats, screechers and a hoard; every object known" + (badRafts.Count > 0 ? " - not: " + string.Join("; ", badRafts.Take(4).ToArray()) : ""));
+			Check(ref ok, badRafts.Count == 0, "300 ghost rafts: foundations, a barrel, a note, a ghost and a scream on each; each large one with rats, screechers and a hoard; every object known" + (badRafts.Count > 0 ? " - not: " + string.Join("; ", badRafts.Take(4).ToArray()) : ""));
 			Check(ref ok, sizes[0] > 140 && sizes[0] < 220 && sizes[1] > 50 && sizes[2] > 15 && sizes[2] < 60, "their sizes: " + sizes[0] + " small, " + sizes[1] + " medium, " + sizes[2] + " large (about 60 / 28 / 12 %)");
 			// The last choice
 			string rules = Path.Combine(DynamicIslands.assetpath, WorldRules.DefaultFileName);

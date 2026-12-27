@@ -59,7 +59,7 @@ namespace DynamicIslands.Editor
 		{
 			"The blueprints lying on Raft's story islands are found on other story islands than usual. What the story needs (the steering wheel, the engine and its fuel, the machete) is never moved: the story can always be finished.",
 			"Raft's story islands come in another order: the Receiver's frequencies and the notes that lead on follow the new order. The ending stays last. For players who know the way by heart.",
-			"Abandoned rafts drift by while sailing: small ones with a little loot and a note, and now and then a large one guarded by rats and screechers, with a better hoard.",
+			"Abandoned rafts drift by while sailing, each with a ghost aboard: small ones with a little loot and a note, and now and then a large one guarded by rats and screechers too, with a better hoard.",
 			"A storage opens only for the player who built it: each player keeps their own things. Storages built before the option was on (or by nobody) open for everyone.",
 			"Random custom islands come half as often and lie further apart, so food, water and the raft matter more between stops. Raft's own islands, and quest and plan islands, keep their places.",
 			"The raft's blocks take half damage from shark bites: fewer repairs. Taking pieces down with the hammer or the axe works as always, and shark bait is eaten as fast as ever.",
@@ -93,7 +93,7 @@ namespace DynamicIslands.Editor
 		{
 			"Raft's story blueprints lie on other story islands than usual. What the story needs is never moved.",
 			"Raft's story islands come in another order; the Receiver and the notes follow it. The ending stays last.",
-			"Abandoned rafts drift by: small ones with a little loot and a note, now and then a large one guarded by rats and screechers.",
+			"Abandoned rafts drift by, each with a ghost aboard: small ones with a little loot, now and then a large one guarded by rats and screechers too.",
 			"A storage opens only for the player who built it: each player keeps their own things.",
 			"Random custom islands come half as often and lie further apart. Raft's own, quest and plan islands stay where they are.",
 			"The raft's blocks take half damage from shark bites: fewer repairs.",

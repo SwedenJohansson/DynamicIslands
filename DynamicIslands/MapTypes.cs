@@ -387,7 +387,7 @@ namespace DynamicIslands.Editor
 				Settings = rnd => new IslandGenSettings { Seed = rnd.Next(1, 999999), Radius = 16f, Height = 2f },
 				Build = Wreck },
 
-			new MapType { Name = GhostRafts.TypeName, Label = "Ghost raft", Title = "Ghost raft", Description = "No land: an abandoned raft of Raft's blocks with loot and a note - small, medium, or large and guarded by rats and screechers (the world option Ghost rafts brings them while sailing)",
+			new MapType { Name = GhostRafts.TypeName, Label = "Ghost raft", Title = "Ghost raft", Description = "No land: an abandoned raft of Raft's blocks with loot, a note, a ghost and a scream - small, medium, or large and guarded by rats and screechers too (the world option Ghost rafts brings them while sailing)",
 				Settings = GhostRafts.Settings, Build = GhostRafts.Build },
 			new MapType { Name = TraderRaft.TypeName, Label = "Trader raft", Title = "Trader raft", Description = "No land: a merchant's raft with a hut and stalls that swap basic resources for seeds, a tree seed or a blueprint (the world option Trader raft brings them while sailing)",
 				Settings = TraderRaft.Settings, Build = TraderRaft.Build },

@@ -650,7 +650,11 @@ namespace DynamicIslands.Editor
 		static void ScareGroup(EditorGameObject target)
 		{
 			RectTransform g = UIKit.Group(root, "Scare picture");
-			UIKit.Label(g, "A player who walks in sees it large for a second and hears a scream, once. Put it where nobody falls while they can't see.", 12, UIKit.TextMuted);
+			bool only = ScareZone.ScreamOnlyOf(target.Props);
+			UIKit.Label(g, only ? "A player who walks in hears the scream of this picture, once. The picture itself isn't shown." : "A player who walks in sees it large for a second and hears a scream, once. Put it where nobody falls while they can't see.", 12, UIKit.TextMuted);
+			RectTransform what = UIKit.Row(g, 24f, 3f, "What");
+			UIKit.SetActive(UIKit.Button(what, "Picture and scream", () => { Set(target, ScareZone.ScreamOnlyProp, null); Refresh(); }, "The picture over most of the screen for a second, with its scream", -1, 24f, 11), !only);
+			UIKit.SetActive(UIKit.Button(what, "Scream only", () => { Set(target, ScareZone.ScreamOnlyProp, "1"); Refresh(); }, "Only the scream that goes with the picture below: nothing covers the screen", -1, 24f, 11), only);
 			string current = ScareZone.PictureOf(target.Props);
 			Texture2D t = ScareZone.TextureOf(current);
 			if (t != null) UIKit.Picture(UIKit.Row(g, 90f, 0f, "Shown"), t, 160f, 90f, "ScarePicture");
