@@ -1,0 +1,234 @@
+# The furnish step's themes (12-27, item 524): written by themes.py. front <deg the front looks at yaw 0> names; theme; wall/corner/centre/rug/picture <one of these> [@scale] [^height] [; seats *n] [| on top]
+front 90 VG_DecorationPrefabBase_Frame_1 Variant,VG_DecorationPrefabBase_Frame_2 Variant,VG_DecorationPrefabBase_Frame_3 Variant,VG_DecorationPrefabBase_Frame_4 Variant,Placeable_Bed_Wood,Regular_Chair
+front 180 VG_DecorationPrefabBase_Armchair Variant,VG_DecorationPrefabBase_Sofa Variant,VG_DecorationPrefabBase_SofaU_Fabric Variant,VG_DecorationPrefabBase_SofaU_Leather Variant,VG_DecorationPrefabBase_DinnerChair Variant,VG_DecorationPrefabBase_OfficeChair Variant,VG_DecorationPrefabBase_Closet Variant,VG_DecorationPrefabBase_TVBench Variant,VG_DecorationPrefabBase_TV Variant,VG_DecorationPrefabBase_Billy Variant,VG_DecorationPrefabBase_Lockers_Closed Variant,VG_DecorationPrefabBase_Lockers_Open Variant,VG_DecorationPrefabBase_BoardWithToolOutline Variant,VG_DecorationPrefabBase_Workbench Variant,VG_DecorationPrefabBase_WorkshopStorage_1 Variant,VG_DecorationPrefabBase_WorkshopStorage_2 Variant,VG_DecorationPrefabBase_WorkshopStorage_3 Variant,VG_DecorationPrefabBase_WorkshopStorage_4 Variant,VG_DecorationPrefabBase_BenchWithDrawers Variant,VG_DecorationPrefabBase_BenchWithSink Variant,VG_DecorationPrefabBase_Refrigerator Variant,VG_DecorationPrefabBase_SmallFridge Variant,VG_DecorationPrefabBase_Stove Variant,VG_DecorationPrefabBase_Oven_Tall Variant,VG_DecorationPrefabBase_ToiletFancier Variant,VG_DecorationPrefabBase_ShowerWDrapes Variant,VG_DecorationPrefabBase_FancySink Variant,VG_DecorationPrefabBase_BathroomShelf Variant,VG_DecorationPrefabBase_Bedside_Table Variant,VG_DecorationPrefabBase_Desk Variant,VG_DecorationPrefabBase_BigOfficeDesk Variant,Armchair_01,Sofa_01,SofaU_01,BedDouble,BedSmall,Bedsidetable_01,Cabinet_01,Dinnerchair_01,Toilet_01,Placeable_Fridge,Chair Office,Chair_01,Closet_01,Model_TV,Painting_Captain,Painting_Architect,Painting_03,Painting_05,VG_DecorationPrefabBase_Clock Variant,VG_DecorationPrefabBase_Toilet Variant,VG_DecorationPrefabBase_BoardWithPapers Variant,VG_DecorationPrefabBase_BedKingsize Variant,Drawer_01
+front 270 VG_DecorationPrefabBase_Bookshelf Filled 1 Variant,VG_DecorationPrefabBase_Bookshelf Filled 2 Variant,VG_DecorationPrefabBase_Bookshelf Filled 3 Variant,VP_DecorationPrefabBase_Bookshelf Filled 1,VP_DecorationPrefabBase_Bookshelf Filled 2,VP_DecorationPrefabBase_Bookshelf Filled 3
+theme home
+wall Bed_Simple/Placeable_Bed_Basic/BedSmall
+corner Placeable_Wardrobe/VG Closet/Cabinet_01
+rug Placeable_Rug_Rectangle/Rug_03/Placeable_Rug_Round_Large
+centre Placeable_Table_Square_Small/Placeable_Table_Round_Small ; Placeable_Chair_Wood/Placeable_Chair_Basic *2 | Placeable_Mug, Placeable_Bookpile
+wall Placeable_Cupboard_Medium/Placeable_Cupboard_Small | Placeable_Lantern_Metal, Placeable_Bookpile
+wall Drawer_01/Placeable_Cupboard_Small | Placeable_Clock_Fine, Placeable_OpenBook
+wall Armchair_01/VG Armchair
+corner LargePlant2/HangingPlant1/MediumPlant3
+wall VG Billy/Shelf_Empty_03
+picture Placeable_Painting_Crafted_1/Painting_03/Placeable_Painting_Crafted_2 ^1.25
+picture Painting_05/Placeable_Painting_Crafted_3/Painting_Captain ^1.2
+corner Placeable_Clock_Basic
+theme room
+wall BedDouble/VG BedKingsize/BedSmall
+corner Closet_01/VG Closet/Cabinet_01
+wall Bedsidetable_01/VG Bedside_Table | Tablelamp_01
+rug Carpet_04/Rug_04/Rug_03
+wall VG Desk/Drawer_01 | VG DeskLamp, Placeable_OpenBook
+wall VG Armchair/Armchair_01
+wall VG TVBench/Placeable_Cupboard_Small | VG Plants_Whole_1
+corner LargePlant2/MediumPlant3/LargePlant1
+wall VG FloorLamp
+picture Painting_Captain/Painting_Architect/Painting_03 ^1.15
+picture Painting_05/Painting_03 ^1.2
+theme living
+wall VG Sofa/Sofa_01
+rug Rug_04/Carpet_04/Placeable_Rug_Round_Large
+centre Table_Coffee_01/VG_LoungeTable | Placeable_Mug, Placeable_Bookpile
+wall VG TVBench | VG TV
+wall VG Armchair/Armchair_01
+wall VP Bookshelf Filled 1/VP Bookshelf Filled 2/VP Bookshelf Filled 3
+corner VG FloorLamp/Placeable_Clock_Basic
+corner LargePlant1/LargePlant2
+wall VG Billy/Shelf_Empty_02
+picture Painting_05/Painting_03 ^1.3
+picture Painting_Architect/Painting_Captain ^1.15
+theme kitchen
+wall VG Stove/VG Oven_Tall/BA Old Stove
+wall Placeable_Fridge/VG SmallFridge
+wall VG BenchWithSink/VG BenchWithDrawers
+wall VG BenchWithDrawers/Placeable_Cupboard_Medium | Bowl_02, Bottles_01
+centre Placeable_Table_Square/Placeable_Table_Square_Small ; Placeable_Chair_Wood/Placeable_Chair_Basic *4 | Plate_01, Placeable_Mug, Bowl_01
+wall Placeable_Cupboard_Small | VG Pot
+corner UT_MarketBasket01/UT_MarketBasket02/TP_Moontown_Barrel01_Clean
+corner Trashcan_01/TangaroaBucket
+picture Placeable_Clock_Fine ^1.6
+theme dining
+rug Placeable_Rug_Round_Large/Carpet_04
+centre Table_Common_01/VG DinnerTable/Placeable_Table_Square ; VG DinnerChair/Dinnerchair_01/Placeable_Chair_Wood *6 | Plate_01, Placeable_Candlestick, Placeable_Mug, Bowl_02
+wall Placeable_Cupboard_Large/Placeable_Cupboard_Medium | Vases_03, Bottles_01
+wall Placeable_Cupboard_Medium | Placeable_Lantern_Metal
+corner LargePlant2/Placeable_Clock_Basic
+wall Counter Mid | Bowl_01
+picture Painting_05/Painting_Captain ^1.2
+picture Painting_03/Placeable_Painting_Crafted_4 ^1.3
+theme office
+wall VG Desk/Placeable_Table_Square_Small | VG DeskLamp, Placeable_OpenBook
+centre Table Office/Placeable_Table_Square ; VG OfficeChair *1 | Placeable_Bookpile, Placeable_Mug
+wall VP Bookshelf Filled 1/VP Bookshelf Filled 2/VP Bookshelf Filled 3
+wall VG Lockers_Closed
+wall VG Billy/Placeable_Cupboard_Medium | Placeable_Bookpile_Standing
+rug Placeable_Rug_Rectangle/Rug_03
+corner LargePlant2/MediumPlant3
+corner Trashcan_01/TP_FileBox01
+wall TP_FileBox02/VP_MovingBox03
+picture VG BoardWithPapers ^1.0
+picture VG Clock/Painting_Architect ^1.5
+theme lab
+wall TP_LaboratoryMachine_Small01/TP_LaboratoryMachine_Small03
+wall TP_CabinetCharts01/TP_CabinetCharts02/TP_CabinetCharts03
+centre MetalTable_01/TP_FoldingTable_Large ; VG Stool/TP_FoldingStool *2 | TP_LabBottle01, TP_LabBottle03, TP_LabBottle04
+wall TP_LaboratoryMachine_Small02
+wall TP_Shelf01/TP_Shelf02
+wall VG BenchWithSink
+wall VG Lockers_Closed
+corner TP_Moontown_Barrel03_Clean/BA ToxicBarrel
+corner TP_FileBox01/TP_FileBox02
+wall BA ElectronicCloset 1/BA ElectronicCloset 3
+picture RadiationMap_Off/VG BoardWithPapers ^0.9
+theme control
+wall BA Desk/VG Desk | TP_DeskLamp
+wall BA ElectronicCloset 1/BA ElectronicCloset 2
+wall BA ElectronicCloset 3/BA ElectronicCloset 4
+wall TP_CabinetCharts04/TP_CabinetCharts02
+centre TP_FoldingTable_Large/Table Office ; VG OfficeChair *2 | BA RadioDevice, Placeable_Mug
+wall VG Lockers_Closed
+wall Placeable_BatteryCharger
+corner TP_FileBox05/TP_FileBox06
+corner BA Trashcan/Trashcan_01
+wall BA Electrical Box 1 ^1.1
+picture VG BoardWithPapers ^1.0
+picture VG Clock ^1.7
+theme workshop
+wall VG Workbench/VG BenchWithDrawers
+picture VG BoardWithToolOutline ^1.35
+wall VG WorkshopStorage_1/VG WorkshopStorage_2
+wall VG WorkshopStorage_3/VG WorkshopStorage_4
+wall CaravanWorkbench/Placeable_ResearchTable
+centre Placeable_Table_Square/TP_FoldingTable_Large ; Placeable_Chair_Stool *1 | VG Tools_Saw2, VG Tools_Screwdriver
+corner TP_Moontown_Barrel01/TP_Moontown_Barrel02
+wall Pallet @0.6
+corner TP_Moontown_SealedCrate01/Box Small
+corner TangaroaBucket/Placeable_FirewoodRack
+wall VG EmergencyGenerator
+theme store
+wall TP_Shelf01/Shelf_Empty_01/VG WorkshopStorage_2
+wall TP_Shelf02/Shelf_Empty_02/VG WorkshopStorage_4
+corner TP_Moontown_SealedCrate02/TP_Moontown_TarpCrate01/UT_CoveredCrate01
+corner TP_Moontown_Barrel01/TP_Moontown_Barrel04
+wall TP_Moontown_SealedCrate01/Box Big/VP_MovingBox01 | VP_MovingBox04
+wall TP_Moontown_Barrel02/TP_Moontown_Barrel03
+wall Box Small/VP_MovingBox02
+wall UT_MarketStackBox01/UT_MarketCrateSmall02
+corner TP_Moontown_SealedCrate03/UT_CoveredCrate01
+wall TP_Moontown_Barrel01
+wall UT_MarketBasket02/TangaroaBucket
+theme bunk
+wall VG BunkBed/Bed_Simple
+wall VG BunkBed/Bed_Simple
+wall VG Lockers_Closed
+wall VG Lockers_Open/VG Lockers_Closed
+centre Placeable_Table_Square_Small/BenchTable_01 ; Placeable_Chair_Stool/Placeable_Chair_Basic *2 | Placeable_Mug, Placeable_OpenBook
+wall Bench_01
+wall Box Small/VP_MovingBox01
+corner VG Lockers_Closed/TP_Moontown_Barrel01
+rug Placeable_Rug_Rectangle
+picture VG Clock/Placeable_Painting_Crafted_2 ^1.5
+theme shop
+wall TP_Shelf01/VG WorkshopStorage_1
+wall Shelf_Empty_01/Shelf_Empty_02
+wall Placeable_Cupboard_Large | Bottles_01, Bowl_02, Vases_03
+centre Placeable_Table_Square/UT_MarketStackBox01 | Bowl_02, Bottles_01
+corner UT_MarketBasket03_Banana/UT_MarketBasket01
+wall UT_MarketCrateSmall01/UT_MarketCrateSmall03
+wall UT_MarketBasket02
+corner TP_Moontown_Barrel01_Clean
+wall TP_Moontown_SealedCrate01_Clean
+corner LargePlant2
+picture Placeable_Clock_Fine ^1.7
+theme library
+wall VP Bookshelf Filled 1
+wall VP Bookshelf Filled 2
+wall VP Bookshelf Filled 3
+wall VP Bookshelf Filled 1/VP Bookshelf Filled 2
+rug Placeable_Rug_Round_Large/Carpet_04
+centre Placeable_Table_Square ; Placeable_Chair_Wood *2 | Placeable_OpenBook, Placeable_Bookpile, Placeable_Candlestick
+wall Armchair_01/VG Armchair
+corner Placeable_WorldGlobe/Placeable_Clock_Basic
+corner LargePlant2
+picture Painting_Captain/Painting_Architect ^1.15
+theme bath
+wall VG FancySink/Tangaroa_BathroomSink
+wall VG ToiletFancier/Toilet_01
+wall Placeable_Bathtub/VG ShowerWDrapes
+wall VG BathroomShelf
+corner TangaroaBucket/Trashcan_01
+theme derelict
+wall VG Closet/Cabinet_01
+wall Bed_Simple/VG BenchWithDrawers
+corner VP_MovingBox01/VP_MovingBox02
+wall BA Trash Bag 1/BA Trash Bag 2
+centre Placeable_Table_Square_Small/Table_Common_01 ; Placeable_Chair_Basic *1 | WBottle_01, BA PaperTrash 1
+wall VG Plants_Destroyed_1/VG Plants_Destroyed_2
+wall Regular_Chair/Placeable_Chair_Basic
+corner Trashcan_01/TP_Moontown_Barrel02
+wall VP_MovingBox03/TP_FileBox05
+wall Shelf_Empty_02/Shelf_Empty_03
+picture Painting_03/Painting_05 ^1.2
+theme hut
+wall Bed_Simple/Placeable_Bed_Basic
+wall Placeable_Cupboard_Small/Placeable_Cupboard_Medium | Placeable_Lantern_Metal
+corner TP_Moontown_Barrel01/UT_MarketBasket01
+centre Placeable_Table_Round_Small/Placeable_Table_Square_Small ; Placeable_Chair_Stool/Placeable_Chair_Stool_Small *2 | Placeable_Mug, Bowl_01
+wall UT_MarketBasket02/UT_MarketCrateSmall01
+rug Placeable_Rug_Round_Small/Placeable_Rug_Rectangle
+corner Placeable_FirewoodRack/TangaroaBucket
+wall Box Small/FishingNets_02
+picture Placeable_Painting_Crafted_1/Placeable_Painting_Crafted_4 ^1.25
+theme engine
+wall BA Generator
+wall BA ElectronicCloset 1/BA ElectronicCloset 4
+wall VG Workbench/VG BenchWithDrawers
+picture VG BoardWithToolOutline ^1.35
+corner Placeable_FuelTank/TP_Moontown_Barrel04
+corner TP_Moontown_Barrel03/TP_Moontown_Barrel04
+wall VG EmergencyGenerator
+wall VG WorkshopStorage_3/VG WorkshopStorage_1
+wall VG Lockers_Closed
+corner TangaroaBucket/Trashcan_01
+wall Placeable_BatteryCharger
+theme ruin
+corner UT_EndRoom_Pot02 @0.7
+corner UT_EndRoom_Pot03 @0.7
+wall Vases_02
+corner Vases_02
+wall Placeable_Candlestick @1.4
+wall Vases_03/Vases_01
+wall UT_MarketBasket01/TP_Moontown_SealedCrate01
+rug Carpet_04/Rug_03
+wall Placeable_Candlestick @1.4
+wall Vases_01
+theme garden
+wall Placeable_Cropplot_Medium
+wall Placeable_Cropplot_Medium/Placeable_Cropplot_Small
+centre Placeable_Table_Square_Small ; Placeable_Chair_Stool *1 | VG Pot, SmallPlant1, SmallPlant3
+corner LargePlant1/LargePlant2
+corner TangaroaBucket
+wall LargePlant2/MediumPlant3
+wall UT_MarketCrateSmall02/UT_MarketBasket01
+corner TP_Moontown_Barrel01_Clean
+theme cabin
+wall Bed_Simple/BedSmall
+wall VG Desk/Drawer_01 | Placeable_OpenBook, Placeable_Lantern_Metal
+corner VG Closet/Cabinet_01
+wall Placeable_Chair_Wood/Armchair_01
+rug Rug_03/Placeable_Rug_Rectangle
+wall Box Small/VG_Safe
+corner Placeable_WorldGlobe/TP_Moontown_Barrel01
+picture Painting_Captain/Painting_05 ^1.15
+picture VG Clock ^1.6
+theme camp
+wall Placeable_Bed_Basic
+wall Placeable_Bed_Basic/Bed_Simple
+wall TP_Moontown_SealedCrate01/Box Small | Placeable_Lantern_Metal
+corner TP_Moontown_Barrel01/TP_Moontown_Barrel02
+wall Placeable_FirewoodRack
+wall UT_MarketBasket01/TP_FileBox05
+centre Placeable_Chair_Stool_Small
+corner UT_CoveredCrate01/Box Big

@@ -1594,6 +1594,19 @@ namespace DynamicIslands
 						}
 						break;
 					}
+					case "furnish":
+					{
+						// (furnish <picture name> <theme> <x> <z> <height> [seed=n] [fill=0.24]: a room furnished there and then, its recipe lines in recipes\furn_<picture name>.txt - DevTestsFurnish.cs)
+						if (t.Length < 6) { Check(ref ok, false, rl.Where + ": furnish <picture name> <theme> <x> <z> <height>"); break; }
+						int fs = 1; float ff = 0.24f;
+						foreach (string x in t.Skip(6)) { if (x.StartsWith("seed=")) fs = int.Parse(x.Substring(5)); if (x.StartsWith("fill=")) ff = F(x.Substring(5)); }
+						bool more = furnishedBefore == t[1]; furnishedBefore = t[1];
+						string fr = "";
+						yield return Furnish(t[1], t[2], new Vector3(F(t[3]), F(t[5]), F(t[4])), fs, ff, more, x => fr = x);
+						Log("furnish " + string.Join(" ", t.Skip(1).ToArray()) + ": " + fr);
+						checks++;
+						break;
+					}
 					case "innerpics":
 						// (innerpics <picture name> [bare]: every room of the island listed with what stands in it, and pictured - DevTestsInner.cs)
 						if (t.Length < 2) { Check(ref ok, false, rl.Where + ": innerpics <picture name> [bare]"); break; }

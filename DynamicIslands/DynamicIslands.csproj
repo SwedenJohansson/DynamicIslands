@@ -446,6 +446,7 @@
     <Compile Include="DevTestsBigBoxes.cs" />
     <Compile Include="DevTestsObjPics.cs" />
     <Compile Include="DevTestsRooms.cs" />
+    <Compile Include="DevTestsFurnish.cs" />
     <Compile Include="DevTestsInner.cs" />
     <Compile Include="DevTestsSwallowed.cs" />
     <Compile Include="DevTestsSeaGrass.cs" />
