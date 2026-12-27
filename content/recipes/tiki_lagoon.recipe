@@ -146,7 +146,7 @@ place Block_Wall_Wood - at 0 0.75 y=0.1 yaw=90
 place Block_Wall_Wood - at 3 0.75 y=0.1 yaw=90
 call corners w=2 d=1
 roof 2 1 at 0 0 y=0.1 wood
-place Balboa_DecorationPrefabBase_Generator generator at 1.1 0.9 y=0.1 sit
+place Balboa_DecorationPrefabBase_Generator generator at 1.1 0.68 y=0.1 sit
 place Placeable_FuelTank - at 2.4 0.85 y=0.1 sit scale=0.6
 pop
 # --- Raft's special features (lib_features; the user, 2026-10-10: every Raft feature on more than one island): two

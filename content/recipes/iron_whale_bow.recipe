@@ -104,7 +104,7 @@ place TP_SnowDrift03 - at 0 -20 ground sit yaw=120
 # --- The lower deck: the water plant (west), the cargo hatch (middle), the cargo office (east, in the bow) -------------
 push at 0 4.5 h=4
 call rt_storey a=whalehull f1=RT_WallDoor1 f2=RT_WallWindowBroken l2=RT_WallWindow2 r1=RT_Wall1 r2=RT_WallDoor1 r3=RT_Wall1
-place Placeable_WaterTank - at -5.2 3.4 sit yaw=90
+place Placeable_WaterTank - at -5.2 2.43 sit yaw=90
 place Placeable_WaterTank - at -5.2 1.4 sit yaw=90
 place RT_Pipe - at -3 4.2 y=2.2
 place RT_PipeDownStraight - at -1 4.2 y=0.1

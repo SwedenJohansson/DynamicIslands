@@ -213,7 +213,7 @@ place Placeable_Figurine_Chicken - at 5.6 1 y=1.15 sit yaw=270
 place Loot_Crate giftshop at 1.2 -3.6 y=0 sit
 # (the restaurant: two tables, chairs, the kitchen's fridge)
 place Table_Dining_01 - at -3.5 10 y=0 sit
-place Table_Dining_01 - at -3.5 14 y=0 sit
+place Table_Dining_01 - at -3.5 14.39 y=0 sit
 place Dinnerchair_01 - at -3.5 9.15 y=0 sit yaw=180
 place Dinnerchair_01 - at -3.5 10.85 y=0 sit
 place Dinnerchair_01 - at -3.5 13.15 y=0 sit yaw=180

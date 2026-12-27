@@ -50,7 +50,7 @@ push at 2 3 h=8.05
 call rt_storey f1=RT_WallDoor1 f2=RT_WallWindow1 l2=RT_WallWindow1 r2=RT_WallWindow1 b1=RT_WallWindow1
 place RT_Floor - at 0 4.5 y=3
 place UT_WaterPump - at -4.5 3 y=0 sit scale=0.6
-place Placeable_WaterTank - at -1.2 3.5 y=0 sit
+place Placeable_WaterTank - at -1.2 3.16 y=0 sit
 place Placeable_WaterTank - at -1.2 1.2 y=0 sit
 place "VG_DecorationPrefabBase_DinnerTable Variant" - at -3.5 -1.5 y=0 sit yaw=90
 place Note_Paper letter at -3.5 -1.5 y=1.5 drop yaw=20

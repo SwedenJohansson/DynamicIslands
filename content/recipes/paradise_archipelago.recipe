@@ -195,7 +195,7 @@ place Zone_Trigger hotel at 17 -13 h=7
 push at 8 -18 h=6.1 yaw=180
 place TangaroaKitchen_Bench5 - at -0.4 3.8 y=0 sit yaw=180
 place TangaroaKitchen_StoveOven - at -0.4 -1 y=0 sit yaw=270
-place "VG_DecorationPrefabBase_WorkshopStorage_3 Variant" - at -5.98 4.1 y=0 sit yaw=270
+place "VG_DecorationPrefabBase_WorkshopStorage_3 Variant" - at -5.98 3.97 y=0 sit yaw=270
 place "Box Small" servicebox at -5.2 2.6 y=0.05 sit yaw=10
 place Creature_Roach kitchenroaches at -2 1 y=0.3
 place Zone_Trigger hotelkitchen at -3 1 y=1.5
@@ -287,7 +287,7 @@ call rt_storey f1=RT_WallDoor1 l2=RT_WallWindow1 b1=RT_WallWindow1
 pop
 push at -48 44 h=6.1 yaw=0
 call rt_storey f2=RT_WallDoor1 l1=RT_WallWindow1 l2=RT_WallWindow1 l3=RT_WallWindow1 b1=RT_WallWindow1 b2=RT_WallWindow1 r1=RT_WallWindow1 r3=RT_WallWindow1
-place VG_LoungeBar2 - at -3 2.6 y=0 sit yaw=180
+place VG_LoungeBar2 - at -2.73 2.6 y=0 sit yaw=180
 place VG_LoungeBarStool - at -4.5 0.9 y=0 sit
 place VG_LoungeBarStool - at -3.3 0.9 y=0 sit
 place VG_LoungeBarStool - at -2.1 0.9 y=0 sit
@@ -388,7 +388,7 @@ place Tangaroa_BallroomKit_ChandelierOn - at -17 -101.5 h=6.55
 place Tangaroa_BallroomKit_ChandelierOn - at -13 -101.5 h=6.55
 place Claw_ControlBoard - at -19 -104.2 h=3.6 sit yaw=0
 place VendingMachine_w_Animations slotmachine at -18.6 -96.9 h=3.6 sit yaw=180
-place VG_LoungeStage - at -5 -103.2 h=3.6 sit yaw=0
+place VG_LoungeStage - at -5.76 -103.2 h=3.6 sit yaw=0
 place "VG_DecorationPrefabBase_DJ_MixTable Variant" - at -5 -103.5 h=4.15 sit yaw=180
 place VG_LoungeBar2 - at -15 -104 h=3.6 sit yaw=180
 place RT_Camera - at -19.6 -104.6 h=6.2 yaw=45

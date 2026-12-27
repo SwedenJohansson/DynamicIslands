@@ -190,7 +190,7 @@ pop
 # --- Flat 3 (block B, 12 m): the letter in the cabinet ----------------------------------------------------------------
 push at 13.2 -3 h=12
 place BedSmall - at -1.1 2.6 y=0 yaw=0
-place Cabinet_01 flat3 at -0.4 -2 y=0 yaw=270
+place Cabinet_01 flat3 at -0.53 -2 y=0 yaw=270
 place Table_Common_01 - at -3.5 -3 y=0 yaw=90
 place Dinnerchair_01 - at -2.65 -3 y=0 yaw=90
 pop
