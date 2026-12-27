@@ -3322,6 +3322,10 @@ or a click outside closes the list).*
 | **The lines in italics** | Under each section: what the chosen option does, with the numbers and names you gave. For a map type, what kind of island it makes |
 | **?** | At the end of each section: hover it for every choice of that section in a few words |
 
+![A rule that needs an engine](images/plan-engine.jpg)
+*The tick box **the raft needs an engine to get there**: the island lies against the wind and comes once an engine
+stands on the raft. The sentence at the top of the card says so too.*
+
 **The ▾ lists.** A field that names something has a **▾** after it: the island a rule waits for, the zone, signal or quest
 step on that island, the island to put it near, the map type or saved island to bring, and a story rule's "done when"
 zone, signal, step or note. It lists what exists, so there is nothing to misspell: the plan's rules (with what they bring),
