@@ -195,7 +195,7 @@ namespace DynamicIslands
 
 		static Vector3 FilmFrom(MonsterBody b, Vector3 look, Vector3 side)
 		{
-			Vector3 p = look + side * filmFar + Vector3.up * filmUp; if (!MonsterWet(b)) p.y = Mathf.Max(p.y, b.OnGround(p).y + 0.6f); return p;
+			Vector3 p = look + side * filmFar + Vector3.up * filmUp; if (MonsterWet(b)) p.y = Mathf.Min(p.y, -1.2f); p.y = Mathf.Max(p.y, b.OnGround(p).y + 0.6f); return p; // (a swimmer from under the surface)
 		}
 	}
 }
