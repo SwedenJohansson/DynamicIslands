@@ -2368,6 +2368,8 @@ namespace DynamicIslands
 		internal static Vector3? LastPictureFrom, LastPictureLook;
 		internal static string LastPictureIsland;
 
+		/// <summary>Set: a picture's places are from this one as it is when the picture is taken (someone on the raft, which floats on).</summary>
+		static Transform pictureRides;
 		static IEnumerator PlayPicture(string file, Vector3 from, Vector3 look, float lightM = 0f)
 		{
 			if (playEntry != null && playEntry.Root != null)
@@ -2392,6 +2394,7 @@ namespace DynamicIslands
 			GameObject lamp = null;
 			try
 			{
+				if (pictureRides != null) { from += pictureRides.position; look += pictureRides.position; }
 				cam.transform.position = from;
 				cam.transform.LookAt(look);
 				if (lightM > 0f)

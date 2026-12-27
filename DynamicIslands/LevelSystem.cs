@@ -940,7 +940,8 @@ namespace DynamicIslands.Editor
 
 		public static bool IsLocalOxygen(Stat_Oxygen o)
 		{
-			if (o == null || !PlayerLevels.On) return false;
+			// (the serpent suit works without levels too)
+			if (o == null || !PlayerLevels.On && !MonsterGear.AnyWorn) return false;
 			Network_Player p = Local;
 			return p != null && p.Stats != null && p.Stats.stat_oxygen == o;
 		}

@@ -46,19 +46,19 @@ namespace DynamicIslands.Editor
 	/// <summary>Where the monster gear's own models sit (Mounts), and what puts them there.</summary>
 	public static class MonsterGearParts
 	{
-		/// <summary>Worn: "bone model x,y,z rx,ry,rz scale[,sy,sz]" in the player model's rest pose; "model/joint": only that joint's part of a monster ("head-b1": without b1's).
+		/// <summary>Worn: "bone model x,y,z rx,ry,rz scale[,sy,sz]" in the player model's rest pose, metres from the ground between its feet: x its right hand, y up, z where it looks; "model/joint": only that joint's part of a monster ("head-b1": without b1's).
 		/// Held: bone "-" is the hand model itself.</summary>
 		static readonly Dictionary<string, string> Mounts = new Dictionary<string, string>
 		{
-			{ "DI_ShellHelmet", "DEF-head ItemShellPlate 0,1.715,.012 -12,180,0 .225,.27,.27" },
-			{ "DI_ShellArmor", "DEF-upper_arm_01_R ItemShellPlate .225,1.415,.04 0,0,-48 .20,.24,.20;DEF-upper_arm_01_L ItemShellPlate -.225,1.415,.04 0,0,48 .20,.24,.20;" +
-				"DEF-forearm_01_R ItemShellPlate .345,1.21,.085 60,40,-20 .11,.12,.15;DEF-forearm_01_L ItemShellPlate -.345,1.21,.085 60,-40,20 .11,.12,.15" },
-			{ "DI_ShellGreaves", "DEF-shin_01_R ItemShellPlate .19,.30,-.045 -80,0,0 .13,.14,.26;DEF-shin_01_L ItemShellPlate -.19,.30,-.045 -80,0,0 .13,.14,.26" },
-			{ "DI_RunnerBoots", "" }, { "DI_SpringBoots", "DEF-shin_01_R ItemSpringSinew .20,.17,.03 0,0,0 .24;DEF-shin_01_L ItemSpringSinew -.20,.17,.03 0,0,0 .24" },
-			{ "DI_SerpentSuit", "DEF-upper_arm_01_R ItemSerpentScale .235,1.41,.04 -50,90,0 .22;DEF-upper_arm_01_L ItemSerpentScale -.235,1.41,.04 -50,-90,0 .22" },
-			{ "DI_EelLamp", "DEF-head ItemGlowOrgan 0,1.76,-.10 -60,180,0 .13" },
-			{ "DI_HeadLion", "DEF-head Lion/head 0,1.66,.0 0,180,0 .62" }, { "DI_HeadFrosthorn", "DEF-head Frosthorn/head 0,1.68,.0 0,180,0 .60" }, { "DI_HeadCrocodile", "DEF-head Crocodile/head 0,1.70,.02 0,180,0 .60" },
-			{ "DI_HeadSilverback", "DEF-head Gorilla/head 0,1.66,.0 0,180,0 .72" }, { "DI_HeadSerpent", "DEF-head SeaSerpent/head-b1 0,1.70,.02 0,180,0 .45" },
+			{ "DI_ShellHelmet", "DEF-head ItemShellPlate 0,1.715,-.012 -12,0,0 .225,.27,.27" },
+			{ "DI_ShellArmor", "DEF-upper_arm_01_R ItemShellPlate .225,1.415,-.04 0,180,48 .20,.24,.20;DEF-upper_arm_01_L ItemShellPlate -.225,1.415,-.04 0,180,-48 .20,.24,.20;" +
+				"DEF-forearm_01_R ItemShellPlate .345,1.21,-.085 60,140,20 .11,.12,.15;DEF-forearm_01_L ItemShellPlate -.345,1.21,-.085 60,-140,-20 .11,.12,.15" },
+			{ "DI_ShellGreaves", "DEF-shin_01_R ItemShellPlate .19,.3,.045 -80,180,0 .13,.14,.26;DEF-shin_01_L ItemShellPlate -.19,.3,.045 -80,180,0 .13,.14,.26" },
+			{ "DI_RunnerBoots", "" }, { "DI_SpringBoots", "DEF-shin_01_R ItemSpringSinew .2,.17,-.03 0,180,0 .24;DEF-shin_01_L ItemSpringSinew -.2,.17,-.03 0,180,0 .24" },
+			{ "DI_SerpentSuit", "DEF-upper_arm_01_R ItemSerpentScale .235,1.41,-.04 -50,90,0 .22;DEF-upper_arm_01_L ItemSerpentScale -.235,1.41,-.04 -50,-90,0 .22" },
+			{ "DI_EelLamp", "DEF-head ItemGlowOrgan 0,1.76,.1 -60,0,0 .13" },
+			{ "DI_HeadLion", "DEF-head Lion/head 0,1.66,0 0,0,0 .62" }, { "DI_HeadFrosthorn", "DEF-head Frosthorn/head 0,1.68,0 0,0,0 .60" }, { "DI_HeadCrocodile", "DEF-head Crocodile/head 0,1.7,-.02 0,0,0 .60" },
+			{ "DI_HeadSilverback", "DEF-head Gorilla/head 0,1.66,0 0,0,0 .72" }, { "DI_HeadSerpent", "DEF-head SeaSerpent/head-b1 0,1.7,-.02 0,0,0 .45" },
 			{ "DI_BillSword", "- GearBillSword 0,0,0 0,0,0 1" },
 		};
 		/// <summary>Places tried out in the game (dev command CIGearMount).</summary>
@@ -67,6 +67,9 @@ namespace DynamicIslands.Editor
 
 		static void Warn(string msg) { Debug.LogWarning("[CUSTOM ISLANDS] [monster gear] " + msg); }
 		static float[] Nums(string s) { return s.Split(',').Select(n => float.Parse(n, System.Globalization.CultureInfo.InvariantCulture)).ToArray(); }
+
+		/// <summary>Raft's player lies in its meshes with z up and -y to the front.</summary>
+		static readonly Matrix4x4 Rest = Matrix4x4.Rotate(Quaternion.LookRotation(Vector3.down, Vector3.forward));
 
 		static readonly Dictionary<int, List<Renderer>> hidden = new Dictionary<int, List<Renderer>>();
 		/// <summary>What hangs for a model: mostly on the player's own bones, not under the model itself.</summary>
@@ -92,8 +95,8 @@ namespace DynamicIslands.Editor
 				if (w[0] != "-")
 				{
 					int i = -1; SkinnedMeshRenderer s = skins.FirstOrDefault(x => (i = Array.FindIndex(x.bones, b => b != null && b.name == w[0])) >= 0);
-					if (s == null) { bone = BoneNear(root, w[0]); if (bone == null) { Warn(u.Name + ": no bone " + w[0] + " in " + root.name); continue; } place = RestOf(bone) * place; }
-					else { bone = s.bones[i]; like = s; place = s.sharedMesh.bindposes[i] * place; }
+					if (s == null) { bone = BoneNear(root, w[0]); if (bone == null) { Warn(u.Name + ": no bone " + w[0] + " in " + root.name); continue; } place = RestOf(bone) * Rest * place; }
+					else { bone = s.bones[i]; like = s; place = s.sharedMesh.bindposes[i] * Rest * place; }
 				}
 				GearPart p = GearPart.Hang(bone, model[0], model.Length > 1 ? model[1] : null, like);
 				p.transform.localPosition = place.GetColumn(3); p.transform.localRotation = Quaternion.LookRotation(place.GetColumn(2), place.GetColumn(1)); p.transform.localScale = place.lossyScale; now.Add(p); n++;

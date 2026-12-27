@@ -282,7 +282,7 @@ namespace DynamicIslands
 				foreach (KeyValuePair<string, float> side in new Dictionary<string, float> { { "front", 25f }, { "side", 85f }, { "back", 165f } })
 				{
 					if (!worn && side.Key == "back") continue;
-					yield return PlayPicture("gear_" + tag + "_" + side.Key, look + Quaternion.AngleAxis(side.Value, Vector3.up) * fwd * far + Vector3.up * 0.25f * far, look, 0f); n++;
+					Vector3 on = me.transform.position; pictureRides = me.transform; yield return PlayPicture("gear_" + tag + "_" + side.Key, look - feet + me.FeetPosition - on + Quaternion.AngleAxis(side.Value, Vector3.up) * fwd * far + Vector3.up * 0.25f * far, look - feet + me.FeetPosition - on, 0f); pictureRides = null; n++;
 				}
 				if (worn) foreach (string s in set) GrWear(me, s, false);
 				yield return null;

@@ -349,11 +349,11 @@ namespace DynamicIslands.Editor
 		static void BillSword(GameObject o)
 		{
 			// (as hard as Raft's titanium sword, half again as far; the thrust is the metal spear's)
-			UseItemController c = o.GetComponentInParent<UseItemController>();
+			UseItemController c = o.GetComponentInParent<UseItemController>(true); // (the hand models are switched off when they are made)
 			List<ItemConnection> all = c != null ? Traverse.Create(c).Field("allConnections").GetValue<List<ItemConnection>>() : null;
 			ItemConnection sword = all != null ? all.FirstOrDefault(k => k != null && k.inventoryItem != null && k.obj != null && k.inventoryItem.UniqueName == "Sword_Titanium") : null;
 			MeleeWeapon has = o.GetComponentInChildren<MeleeWeapon>(true), like = sword != null ? sword.obj.GetComponentInChildren<MeleeWeapon>(true) : null;
-			if (has == null || like == null) { Warn("the bill sword has no weapon to copy"); return; }
+			if (has == null || like == null) { Warn("the bill sword has no weapon to copy (" + (has == null ? "it is none itself; " : "") + (c == null ? "no hands; " : "") + (sword == null ? "no titanium sword" : "") + ")"); return; }
 			Traverse a = Traverse.Create(has), b = Traverse.Create(like); float reach = b.Field("attackRange").GetValue<float>(), own = a.Field("attackRange").GetValue<float>();
 			a.Field("damage").SetValue(b.Field("damage").GetValue<int>()); a.Field("attackRange").SetValue(Mathf.Max(own, reach * 1.5f));
 			Log("Bill sword: damage " + a.Field("damage").GetValue<int>() + ", reach " + Mathf.Max(own, reach * 1.5f).ToString("0.0") + " m (titanium sword " + reach.ToString("0.0") + ", metal spear " + own.ToString("0.0") + ")");
