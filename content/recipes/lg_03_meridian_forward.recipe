@@ -2004,7 +2004,7 @@ place Pickup_Landmark_GiantClam - at 16 1 ground sit
 place Loot_SunkenBarrel sunkb at -44 -18 h=-2 drop
 place Loot_SunkenBarrel sunkb at 2 -26 h=-2 drop
 place Creature_PufferFish puffer at -56 -14 h=-4
-prop puffer creature.count=2
+prop puffer creature.count=3
 scatter "Pickup_Landmark_SilverAlgae" 5 at 0 0 r=110 seed=3390 wet deep=8 free=1.5
 clear at 40 -42 r=5
 call treasure x=40 z=-42 r=8 n=1 seed=33 kind=1
@@ -2438,19 +2438,6 @@ prop stowbox loot.refill=0
 place Note_Sign stowsign at -70 -42 ground yaw=350 sit
 note stowsign One Passenger Too Many | She had one more on board than the list says. It came along under the keel, all the way from the deep, and it stayed when the ship did.\n\nStraight out from this sign, down on the flat sand beside her. The purser's trunk lies there too.\n\nIt BITES when you are in front of it. It WHIPS its tail when you are behind it. When it swims a ring round you, get OUT of the ring before it closes.\n\nOnly go if you want the trunk. Nobody on the list is waiting down there.
 # --- end monsters ---
-# hanging rocks
-clear at 15.3 4.6 r=1.2 all only=^SmallRock_02\b
-clear at -28.2 45.1 r=1.2 all only=^SmallRock_02\b
-clear at -1.4 53.5 r=1.2 all only=^SmallRock_01\b
-clear at 35.1 39.9 r=1.2 all only=^SmallRock_03\b
-clear at -80.3 4.6 r=1.2 all only=^SmallRock_01\b
-clear at -53.1 4.3 r=1.2 all only=^SmallRock_01\b
-clear at -46.9 4.2 r=1.2 all only=^SmallRock_01\b
-clear at 6.4 -32.5 r=1.2 all only=^SmallRock_03\b
-clear at 23.0 0.6 r=1.2 all only=^TreeLog_01\b
-clear at 12.0 59.8 r=1.2 all only=^TreeLog_01\b
-# zipline paths
-clear from -15.6 -3.1 to -13.4 17.0 r=0.6 all body only=Tree(?!Log|_Stump)
 # --- the golden die (dice.py) ---
 push at 68.5 12.0 ground yaw=24
 call lg_box x=0 y=0.12 z=0 w=0.24 h=0.24 d=0.24 al=gdie
@@ -2470,11 +2457,11 @@ call lg_disc x=-0.121 y=0.182 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
 call lg_disc x=0.121 y=0.182 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
 call lg_disc x=-0.121 y=0.058 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
 place Story_Light gdiel at 0 0 y=0.6
+prop gdiel light.bare=1
 pop
 call lg_paint al=gdie c=#f2b81e
 call lg_paint al=gdiep c=#5a3208
 prop gdiel light.power=0.4
-prop gdiel light.bare=1
 prop gdiel light.on=1
 prop gdie obj.name=golden die
 prop gdiep obj.name=golden die
@@ -2485,4 +2472,17 @@ prop gdie if.use=!signal|gdie
 prop gdie on.use=signal||gdie\nhide|golden die\ngive||story:lgdie*1\nsound||event:/ui/click\njournal|Golden Die, X|Ten. Now you have used up all your fingers. From here on you will have to count on other people.\nwait|2.5\nmessage||It is wrapped in a twist of brown paper with X on it. Inside the paper it says: "Ten. Now you have used up all your fingers. From here on you will have to count on other people."
 story lgdie|Golden die|TradeToken|A small golden die, wrapped in brown paper. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
 # --- end golden die ---
+# hanging rocks
+clear at 15.3 4.6 r=1.2 all only=^SmallRock_02\b
+clear at -28.2 45.1 r=1.2 all only=^SmallRock_02\b
+clear at -1.4 53.5 r=1.2 all only=^SmallRock_01\b
+clear at 35.1 39.9 r=1.2 all only=^SmallRock_03\b
+clear at -80.3 4.6 r=1.2 all only=^SmallRock_01\b
+clear at -53.1 4.3 r=1.2 all only=^SmallRock_01\b
+clear at -46.9 4.2 r=1.2 all only=^SmallRock_01\b
+clear at 6.4 -32.5 r=1.2 all only=^SmallRock_03\b
+clear at 23.0 0.6 r=1.2 all only=^TreeLog_01\b
+clear at 12.0 59.8 r=1.2 all only=^TreeLog_01\b
+# zipline paths
+clear from -15.6 -3.1 to -13.4 17.0 r=0.6 all body only=Tree(?!Log|_Stump)
 save The Meridian Forward

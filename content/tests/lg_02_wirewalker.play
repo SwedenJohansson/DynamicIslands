@@ -58,6 +58,7 @@ wait 6
 expect step 12
 where
 open The Net Box
+expect item NetGun 1
 expect step 13
 expect story lg2hook 1
 walk 49.5 -27.5 to 49.5 -24 to 49.5 -14 to 49.5 -4 to 48.5 0 h=17.8
