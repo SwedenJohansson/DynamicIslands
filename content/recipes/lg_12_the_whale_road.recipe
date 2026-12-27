@@ -2731,7 +2731,7 @@ step collect|lgpiece12|1|Take the little bone whale out of the clam
 step reach|rim|1|Let her breath lift you out of the pool, at the end where her tail is. Or climb the ladder at the other end
 step talk|Marit at Dusk|1|Walk back down to the beach, and show Marit the little bone whale. She is sitting by her boat
 quest done=Marit holds the little bone whale for a long time. Up behind the ridge something breathes out, once, and it rains a little. Wren stayed here for a summer and went away with a school book full of words. The last one on the last page is the name of an island.
-quest reward=TitaniumOre*6;Battery*2;TradeToken*5
+quest reward=TitaniumOre*6;Battery*2;TradeToken*5;DI_TrophyWhale*1
 quest2 title=One Pan, Two Fish
 quest2 intro=Marit would rather give you a fish. At the moment she has none.
 step2 read|Marit's Board|1|Read the board beside the upturned boat
@@ -2781,7 +2781,7 @@ prop inkwell boss.phase=0.5
 prop inkwell on.defeat=message||The Inkwell goes white, then grey, then flat. The water clears, and there is the boat that never came home.
 place BoatStranded inkboat at 92 -113 ground yaw=60 sit
 place Loot_Chest inkbox at 94 -121 ground yaw=300 sit
-loot inkbox TitaniumIngot*3;CircuitBoard*3;Battery_Advanced*1;HealingSalve_Good*2;TradeToken*5
+loot inkbox TitaniumIngot*3;CircuitBoard*3;Battery_Advanced*1;HealingSalve_Good*2;TradeToken*5;DI_TrophyArm*1
 prop inkbox note.title=What the Boat Carried
 prop inkbox loot.refill=0
 place Note_Sign inksign at 52 -80 ground yaw=315 sit
@@ -2846,4 +2846,38 @@ clear at -67.1 82.7 r=1.2 all only=^Log\b
 clear at 86.3 3.1 r=1.2 all only=^TreeLog_02\b
 # zipline paths
 clear from 0.0 -3.2 to 0.0 37.5 r=0.6 all body only=Tree(?!Log|_Stump)
+# --- the golden die (dice.py) ---
+push at 4.6 48.6 ground yaw=24
+call lg_box x=0 y=0.12 z=0 w=0.24 h=0.24 d=0.24 al=gdie
+call lg_disc x=0.000 y=0.241 z=0.000 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=-0.062 y=0.241 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=0.062 y=0.241 z=0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=-0.062 y=0.241 z=0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=0.062 y=0.241 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=0.000 y=0.120 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.000 y=0.120 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=-0.062 y=0.058 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=-0.062 y=0.182 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.062 y=0.182 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.062 y=0.058 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.121 y=0.058 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+call lg_disc x=-0.121 y=0.182 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+call lg_disc x=0.121 y=0.182 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+call lg_disc x=-0.121 y=0.058 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+place Story_Light gdiel at 0 0 y=0.6
+pop
+call lg_paint al=gdie c=#f2b81e
+call lg_paint al=gdiep c=#5a3208
+prop gdiel light.power=0.4
+prop gdiel light.bare=1
+prop gdiel light.on=1
+prop gdie obj.name=golden die
+prop gdiep obj.name=golden die
+prop gdiel obj.name=golden die
+prop gdiep col.mode=none
+prop gdie beh.use=Pick up the golden die
+prop gdie if.use=!signal|gdie
+prop gdie on.use=signal||gdie\nhide|golden die\ngive||story:lgdie*1\nsound||event:/ui/click\njournal|Golden Die, XIX|Nineteen. When you have lost something, look first in the place where you were last happy. It isn't always there. But then you are there.\nwait|2.5\nmessage||It is wrapped in a twist of brown paper with XIX on it. Inside the paper it says: "Nineteen. When you have lost something, look first in the place where you were last happy. It isn't always there. But then you are there."
+story lgdie|Golden die|TradeToken|A small golden die, wrapped in brown paper. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
+# --- end golden die ---
 save The Whale Road

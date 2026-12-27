@@ -112,7 +112,7 @@ namespace DynamicIslands.Editor
 					"How often: every time / now and then / once\n" +
 					"Versions: " + Versions + ", mod loader:, other mods:\n" +
 					"Single player or together: (host / joined, how many players)\n" +
-					"World settings: (what WorldOptions, Monsters, BuildCost, Randomizer, WorldPlan, WorldIslands, SpawnPool print)\n" +
+					"World settings: (what WorldOptions, Monsters, HungerRate, BuildCost, Randomizer, WorldPlan, WorldIslands, SpawnPool print)\n" +
 					"Islands and world plans used: (names, files or download links)\n" +
 					"Attached: Player.log, Player-prev.log, screenshots, ...\n";
 			}

@@ -2758,7 +2758,7 @@ prop linebox loot.refill=0
 loot headbox Blueprint_HeadLight_Advanced*1;Battery*1;HealingSalve_Good*2;TitaniumOre*1
 prop headbox note.title=The miner's chest
 prop headbox loot.refill=0
-loot dead1 TitaniumOre*2;ExplosiveGoo*2
+loot dead1 TitaniumOre*2;ExplosiveGoo*2;DI_TrophyGeode*1
 prop dead1 note.title=A tin box with a good lock
 prop dead1 loot.refill=0
 loot dead2 TitaniumOre*2;Placeable_TikiPole_Mid_1*1
@@ -3244,7 +3244,7 @@ step reach|oldout|1|Pull the lever beside the door at the tent, and walk the old
 step talk|Gus at the End|1|Talk to Gus outside
 step signal|eighth|1|Put the pebble on the bare stone beside him
 quest done=Eight stones, eight pebbles. One hundred. There is one island left, and somebody there has swept the steps.
-quest reward=Blueprint_MotorWheel*1;Blueprint_SteeringWheel*1;Blueprint_EngineControls*1;Placeable_TikiPole_Feet*1;TitaniumOre*3
+quest reward=Blueprint_MotorWheel*1;Blueprint_SteeringWheel*1;Blueprint_EngineControls*1;Placeable_TikiPole_Feet*1;TitaniumOre*3;DI_TrophyHelmet*1
 # --- side quests: the dry pump; the hat ---
 quest2 title=Harrow's Dry Pump
 quest2 intro=Out on the flat stands a water wheel that has not turned for nineteen years, and a box that its owner has put a stone on.
@@ -3481,4 +3481,38 @@ clear from -13.9 17.1 to 29.5 18.9 r=0.6 all body only=Tree(?!Log|_Stump)
 clear at -60.4 -62.7 r=1.5 all only=SmallBushyTree
 clear at 87.46 20.15 r=1.5 all only=SmallBushyTree
 clear at -101.7 42.7 r=1.5 all only=SmallBushyTree
+# --- the golden die (dice.py) ---
+push at -34.8 63.9 ground yaw=24
+call lg_box x=0 y=0.12 z=0 w=0.24 h=0.24 d=0.24 al=gdie
+call lg_disc x=0.000 y=0.241 z=0.000 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=-0.062 y=0.241 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=0.062 y=0.241 z=0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=-0.062 y=0.241 z=0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=0.062 y=0.241 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=0.000 y=0.120 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.000 y=0.120 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=-0.062 y=0.058 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=-0.062 y=0.182 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.062 y=0.182 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.062 y=0.058 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.121 y=0.058 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+call lg_disc x=-0.121 y=0.182 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+call lg_disc x=0.121 y=0.182 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+call lg_disc x=-0.121 y=0.058 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+place Story_Light gdiel at 0 0 y=0.6
+pop
+call lg_paint al=gdie c=#f2b81e
+call lg_paint al=gdiep c=#5a3208
+prop gdiel light.power=0.4
+prop gdiel light.bare=1
+prop gdiel light.on=1
+prop gdie obj.name=golden die
+prop gdiep obj.name=golden die
+prop gdiel obj.name=golden die
+prop gdiep col.mode=none
+prop gdie beh.use=Pick up the golden die
+prop gdie if.use=!signal|gdie
+prop gdie on.use=signal||gdie\nhide|golden die\ngive||story:lgdie*1\nsound||event:/ui/click\njournal|Golden Die, XVI|Sixteen. You may borrow the boat. Bring it back. Bring yourself back as well, and that first.\nwait|2.5\nmessage||It is wrapped in a twist of brown paper with XVI on it. Inside the paper it says: "Sixteen. You may borrow the boat. Bring it back. Bring yourself back as well, and that first."
+story lgdie|Golden die|TradeToken|A small golden die, wrapped in brown paper. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
+# --- end golden die ---
 save The Deep Count

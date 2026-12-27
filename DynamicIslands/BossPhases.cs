@@ -24,6 +24,11 @@ namespace DynamicIslands.Editor
 	{
 		public const int KeyBase = 0xE0000;
 		public const string Share = "boss.phase", Summon = "boss.summon", SummonKind = "boss.summonKind", Speed = "boss.speed", Signal = "boss.signal";
+		/// <summary>boss.heal=seconds: left alone that long (no living player within HealNear metres), the boss is whole again and
+		/// its phase has not begun: a very hard fight can't be won a scratch at a time.</summary>
+		public const string Heal = "boss.heal";
+		public const float HealNear = 32f;
+		static readonly Dictionary<int, float> leftAlone = new Dictionary<int, float>();
 		public const string Event = "phase", DefaultSignal = "phase";
 		public const int MaxSummon = 6;
 		public const float MinShare = 0.05f, MaxShare = 0.95f, MinSpeed = 0.5f, MaxSpeed = 2.5f;
@@ -81,11 +86,38 @@ namespace DynamicIslands.Editor
 		/// <summary>Host, once a second and after each hit: starts the phase when an animal of the spot is low enough.</summary>
 		internal static void Check(IslandWorldState.Entry e, CreatureSpawnPoint p)
 		{
-			if (e == null || p == null || p.Kind == null || !Raft_Network.IsHost || !Has(p.Props) || InPhase(e, p)) return;
+			if (e == null || p == null || p.Kind == null || !Raft_Network.IsHost) return;
+			HealAlone(e, p);
+			if (!Has(p.Props) || InPhase(e, p)) return;
 			float share = ShareOf(p.Props);
 			AI_NetworkBehaviour low = p.Spawned.FirstOrDefault(ai => ai != null && ai.networkEntity != null && ai.networkEntity.stat_health != null &&
 				ai.networkEntity.stat_health.Max > 0f && ai.networkEntity.stat_health.Value > 0f && ai.networkEntity.stat_health.Value <= share * ai.networkEntity.stat_health.Max);
 			if (low != null) Start(e, p, low);
+		}
+
+		static void HealAlone(IslandWorldState.Entry e, CreatureSpawnPoint p)
+		{
+			float after = ObjectProps.GetFloat(p.Props, Heal, 0f);
+			if (after <= 0f) return;
+			int id = p.GetInstanceID();
+			AI_NetworkBehaviour hurt = p.Spawned.FirstOrDefault(ai => ai != null && ai.networkEntity != null && ai.networkEntity.stat_health != null &&
+				ai.networkEntity.stat_health.Value > 0f && ai.networkEntity.stat_health.Value < ai.networkEntity.stat_health.Max);
+			bool near = hurt != null && Players.All.Any(pl => pl != null && pl.Stats != null && !pl.Stats.IsDead && (pl.transform.position - hurt.transform.position).sqrMagnitude < HealNear * HealNear);
+			float since;
+			if (hurt == null || near) { leftAlone.Remove(id); return; }
+			if (!leftAlone.TryGetValue(id, out since)) { leftAlone[id] = Time.time; return; }
+			if (Time.time - since < after) return;
+			leftAlone.Remove(id);
+			foreach (AI_NetworkBehaviour ai in p.Spawned)
+				if (ai != null && ai.networkEntity != null && ai.networkEntity.stat_health != null && ai.networkEntity.stat_health.Value > 0f) ai.networkEntity.stat_health.Value = ai.networkEntity.stat_health.Max;
+			int key = KeyOf(p);
+			if (Has(p.Props) && InPhase(e, p))
+			{
+				e.State.Remove(key);
+				float mult = SpeedOf(p.Props);
+				if (!Mathf.Approximately(mult, 1f)) foreach (AI_NetworkBehaviour ai in p.Spawned) CreatureSpawner.MultiplySpeed(ai, 1f / mult);
+			}
+			Debug.Log("[CUSTOM ISLANDS] Boss on '" + e.HostName + "': the " + p.Kind.Label + " was left alone for " + after.ToString("0", CultureInfo.InvariantCulture) + " s and is whole again");
 		}
 
 		static int Today { get { try { return WorldManager.DayCounter; } catch { return 0; } } }

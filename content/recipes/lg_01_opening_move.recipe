@@ -631,7 +631,7 @@ prop lostchest note.title=Lost Property
 prop lostchest loot.refill=0
 prop lostsmall note.title=Lost Socks and Others
 prop lostsmall loot.refill=0
-loot lostchest Scrap*6;Plastic*8;Bolt*2;VineGoo*2;TradeToken*1
+loot lostchest Scrap*6;Plastic*8;Bolt*2;VineGoo*2;TradeToken*1;DI_TrophyGull*1
 loot lostsmall Thatch*8;Rope*3;Seed_Flower_Red*2;Feather*4;TradeToken*2
 # --- the domino walk (east beach): push the first one --------------------------------------------------------------------
 push at 62.00 -30.00 yaw=27.7
@@ -977,7 +977,7 @@ step open|Quill's Box|1|Step inside the die and open Quill's box
 step read|To Whoever Rolled|1|Read the letter on the table
 step signal|flown|1|Something has come down outside. Take the zipline tool from Quill's box, climb the new ladder at the back of the die, hook on at the top and ride back to START
 quest done=One board played, nine to go. The next is run by a lady who walks on wires.
-quest reward=Plank*10;Nail*10;Scrap*5;Cooked_Salmon*2
+quest reward=Plank*10;Nail*10;Scrap*5;Cooked_Salmon*2;DI_TrophyLadder*1
 place Zone_Trigger startz at 0 -48.5 ground
 prop startz zone.id=START
 prop startz zone.radius=5
@@ -1187,4 +1187,38 @@ note knightsign One Knight Too Many | I sent for four horses, to be the knights 
 # --- end monsters ---
 # zipline paths
 clear from 0.5 -7.0 to 20.5 -50.8 r=0.6 all body only=Tree(?!Log|_Stump)
+# --- the golden die (dice.py) ---
+push at -83.3 -13.6 ground yaw=24
+call lg_box x=0 y=0.12 z=0 w=0.24 h=0.24 d=0.24 al=gdie
+call lg_disc x=0.000 y=0.241 z=0.000 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=-0.062 y=0.241 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=0.062 y=0.241 z=0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=-0.062 y=0.241 z=0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=0.062 y=0.241 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=0.000 y=0.120 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.000 y=0.120 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=-0.062 y=0.058 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=-0.062 y=0.182 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.062 y=0.182 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.062 y=0.058 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.121 y=0.058 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+call lg_disc x=-0.121 y=0.182 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+call lg_disc x=0.121 y=0.182 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+call lg_disc x=-0.121 y=0.058 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+place Story_Light gdiel at 0 0 y=0.6
+pop
+call lg_paint al=gdie c=#f2b81e
+call lg_paint al=gdiep c=#5a3208
+prop gdiel light.power=0.4
+prop gdiel light.bare=1
+prop gdiel light.on=1
+prop gdie obj.name=golden die
+prop gdiep obj.name=golden die
+prop gdiel obj.name=golden die
+prop gdiep col.mode=none
+prop gdie beh.use=Pick up the golden die
+prop gdie if.use=!signal|gdie
+prop gdie on.use=signal||gdie\nhide|golden die\ngive||story:lgdie*1\nsound||event:/ui/click\njournal|Golden Die, VIII|Eight. You may go first today. That is what birthdays are for.\nwait|2.5\nmessage||It is wrapped in a twist of brown paper with VIII on it. Inside the paper it says: "Eight. You may go first today. That is what birthdays are for."
+story lgdie|Golden die|TradeToken|A small golden die, wrapped in brown paper. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
+# --- end golden die ---
 save Opening Move

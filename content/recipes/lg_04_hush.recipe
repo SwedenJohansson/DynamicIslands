@@ -1915,7 +1915,7 @@ step signal|homefree|1|RUN HOME! Take the line or the path down, through the vil
 step open|The Prize Box|1|Open the box that has appeared on the porch
 step read|For Whoever Dared|1|Read the note beside the box
 quest done=You won, and the fog has gone home. That night you count the crew twice before you sleep.
-quest reward=Nail*10;Rope*6;Leather*2;Cooked_Salmon*2
+quest reward=Nail*10;Rope*6;Leather*2;Cooked_Salmon*2;DI_TrophyStraw*1
 call lg_paint al=homewood c=#5a4632
 call lg_paint al=darkwood c=#2b241d
 call lg_paint al=chalk c=#f4f4ee
@@ -2067,7 +2067,7 @@ place Placeable_Wardrobe - at 65.27 -7.30 h=-9.150 sit yaw=90
 place Placeable_ToyRobot - at 67.15 -5.60 h=-9.150 sit yaw=200
 # container: Lost Freight
 place Loot_ChestSmall sunkbox1 at -125.16 12.40 h=-11.916 sit yaw=68
-loot sunkbox1 Scrap*6;Plastic*10;Rope*3;CopperOre*3
+loot sunkbox1 Scrap*6;Plastic*10;Rope*3;CopperOre*3;DI_TrophyStorm*1
 prop sunkbox1 note.title=Lost Freight
 prop sunkbox1 loot.refill=0
 place TP_Moontown_SealedCrate01 - at -123.64 10.85 h=-11.916 sit yaw=170
@@ -2107,4 +2107,38 @@ clear at 13.5 63.6 r=1.2 all only=^Log\b
 clear from -5.3 34.1 to -7.3 6.5 r=0.6 all body only=Tree(?!Log|_Stump)
 # edge trees
 clear at -0.3 30.2 r=1.5 all only=DeadTree3
+# --- the golden die (dice.py) ---
+push at 48.7 -8.0 ground yaw=24
+call lg_box x=0 y=0.12 z=0 w=0.24 h=0.24 d=0.24 al=gdie
+call lg_disc x=0.000 y=0.241 z=0.000 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=-0.062 y=0.241 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=0.062 y=0.241 z=0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=-0.062 y=0.241 z=0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=0.062 y=0.241 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=0.000 y=0.120 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.000 y=0.120 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=-0.062 y=0.058 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=-0.062 y=0.182 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.062 y=0.182 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.062 y=0.058 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.121 y=0.058 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+call lg_disc x=-0.121 y=0.182 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+call lg_disc x=0.121 y=0.182 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+call lg_disc x=-0.121 y=0.058 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+place Story_Light gdiel at 0 0 y=0.6
+pop
+call lg_paint al=gdie c=#f2b81e
+call lg_paint al=gdiep c=#5a3208
+prop gdiel light.power=0.4
+prop gdiel light.bare=1
+prop gdiel light.on=1
+prop gdie obj.name=golden die
+prop gdiep obj.name=golden die
+prop gdiel obj.name=golden die
+prop gdiep col.mode=none
+prop gdie beh.use=Pick up the golden die
+prop gdie if.use=!signal|gdie
+prop gdie on.use=signal||gdie\nhide|golden die\ngive||story:lgdie*1\nsound||event:/ui/click\njournal|Golden Die, XI|Eleven. One is allowed to be bad at something and go on with it. I have played the violin for years. Ask Grandpa. No, don't ask him.\nwait|2.5\nmessage||It is wrapped in a twist of brown paper with XI on it. Inside the paper it says: "Eleven. One is allowed to be bad at something and go on with it. I have played the violin for years. Ask Grandpa. No, don't ask him."
+story lgdie|Golden die|TradeToken|A small golden die, wrapped in brown paper. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
+# --- end golden die ---
 save Hush

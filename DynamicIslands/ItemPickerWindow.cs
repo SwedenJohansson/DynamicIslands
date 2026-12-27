@@ -155,7 +155,7 @@ namespace DynamicIslands.Editor
 			titleText = UIKit.Label(head, "ITEMS FOR THE CHEST", 18, UIKit.Accent, TextAnchor.MiddleLeft, FontStyle.Bold);
 			countText = UIKit.Label(head, "", 12, UIKit.TextMuted, TextAnchor.MiddleRight);
 
-			search = UIKit.Field(panel, "Search Raft's items (plank, scrap, potato...)", "", 30f, "Type part of an item's name");
+			search = UIKit.Field(panel, "Search the items (plank, scrap, trophy...)", "", 30f, "Type part of an item's name");
 			search.onValueChanged.AddListener(v => Filter());
 
 			RectTransform listBox = UIKit.Rect("List", panel);

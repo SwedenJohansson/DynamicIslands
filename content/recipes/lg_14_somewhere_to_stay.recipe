@@ -275,6 +275,15 @@ brush flatten at 47.30 8.20 r=2.4 s=20 frames=250 h=2.46
 brush flatten at 47.70 9.30 r=2.4 s=20 frames=250 h=2.04
 brush flatten at 48.10 10.40 r=2.4 s=20 frames=250 h=1.62
 brush flatten at 48.50 11.50 r=2.4 s=20 frames=250 h=1.20
+# (540) the ground grid points under the house go down, then those round them back to level
+brush flatten from -5.24 17.74 to 4.53 17.74 r=2 s=20 frames=200 h=4.7 line
+brush flatten from -5.24 15.79 to 4.53 15.79 r=2 s=20 frames=200 h=4.7 line
+brush flatten from -5.24 13.83 to 4.53 13.83 r=2 s=20 frames=200 h=4.7 line
+brush flatten from -5.24 11.88 to 4.53 11.88 r=2 s=20 frames=200 h=4.7 line
+brush flatten from -7.19 9.93 to 6.48 9.93 r=2 s=20 frames=200 h=8.98 line
+brush flatten from -7.19 19.69 to 6.48 19.69 r=2 s=20 frames=200 h=8.98 line
+brush flatten from -7.19 9.93 to -7.19 19.69 r=2 s=20 frames=200 h=8.98 line
+brush flatten from 6.48 9.93 to 6.48 19.69 r=2 s=20 frames=200 h=8.98 line
 brush sand at 37.50 -2.00 r=1.7 s=10 frames=14
 brush sand at 38.50 -1.30 r=1.7 s=10 frames=14
 brush sand at 39.50 -0.60 r=1.7 s=10 frames=14
@@ -298,6 +307,10 @@ clear from 48.5 11.5 to 53 2 r=3
 clear from 30 -6 to 37.5 -2 r=2.6
 clear at 53 2 r=5 all
 clear from 54 2 to 86 2 r=4 all
+# --- 546: a flat rock out in the bay
+brush flatten at -92 -18 r=40 s=20 frames=900 h=-7
+brush flatten at -92 -18 r=33 s=20 frames=900 h=-1.5
+brush flatten at -92 -18 r=28 s=20 frames=900 h=2.4
 brush flatten at -76.1 51.4 r=19 s=20 frames=600 h=-22
 brush flatten at -82.5 40.3 r=19 s=20 frames=600 h=-22
 brush flatten at -74.4 46.7 r=16.5 s=20 frames=600 h=-15
@@ -309,8 +322,14 @@ brush flatten at -72.7 42 r=9.5 s=20 frames=400 h=-9
 posts off
 # --- the house: a white wooden house with a yellow door, two floors and a porch --------------------------------------------
 push at 0 15 h=9 yaw=0
-call lg_box x=0 y=-0.45 z=0 w=14.3 h=0.9 d=12.3 al=stone
-call lg_box x=0 y=0.15 z=0 w=14.2 h=0.3 d=12.2 al=floor
+call lg_box x=-3.825 y=-0.45 z=0 w=6.65 h=0.9 d=12.3 al=stone
+call lg_box x=5.725 y=-0.45 z=0 w=2.85 h=0.9 d=12.3 al=stone
+call lg_box x=1.9 y=-0.45 z=-2.4 w=4.8 h=0.9 d=7.5 al=stone
+call lg_box x=1.9 y=-0.45 z=4.375 w=4.8 h=0.9 d=3.55 al=stone
+call lg_box x=-3.8 y=0.15 z=0 w=6.6 h=0.3 d=12.2 al=floor
+call lg_box x=5.7 y=0.15 z=0 w=2.8 h=0.3 d=12.2 al=floor
+call lg_box x=1.9 y=0.15 z=-2.375 w=4.8 h=0.3 d=7.45 al=floor
+call lg_box x=1.9 y=0.15 z=4.35 w=4.8 h=0.3 d=3.5 al=floor
 call lg_box x=-6.05 y=1.775 z=-6 w=2.1 h=2.95 d=0.2 al=wallw
 call lg_box x=-4.3 y=2.925 z=-6 w=1.4 h=0.65 d=0.2 al=wallw
 call lg_box x=-4.3 y=0.8 z=-6 w=1.4 h=1 d=0.2 al=wallw
@@ -605,8 +624,8 @@ place Armchair_01 - at 4.1 -0.6 y=0.3 yaw=100
 place Placeable_Clock_Fine - at -0.75 -4.8 y=1.9 yaw=90
 place Placeable_Radio radio14 at 1.3 -5.45 y=0.825 yaw=0
 place Placeable_Table_Round_Small - at 1.3 -5.45 y=0.3 yaw=0
-place Floorlamp_01 - at 4.6 0.8 y=0.3 yaw=0
-place Vases_01 - at 0.8 5.4 y=0.3 yaw=0
+place Floorlamp_01 - at 5.15 -1.35 y=0.3 yaw=0
+place Vases_01 - at 2.95 5.5 y=0.3 yaw=0
 prop radio14 beh.use=Turn the radio on or off
 prop radio14 on.use=switch|parlour music\nmessage||Click.
 place Zone_Sound music14 at 1.3 -5 y=1.3 yaw=0
@@ -2357,6 +2376,1428 @@ pop
 place Story_Light lm_feast at 36 -4.6 ground
 place Story_Light lm_feast at 44.3 1.2 ground
 place Story_Light lm_feast at 49.8 9 ground
+# --- under the floor: fourteen boards that go down one after the other -----------------------------------------------------
+push at 0 15 h=9 yaw=0
+call lg_box x=4.129 y=0.15 z=1.975 w=0.343 h=0.3 d=1.25 al=gs1
+call lg_box x=4.129 y=-1.81 z=1.975 w=0.343 h=3.62 d=1.21 al=gu1
+prop gs1 obj.name=board 1
+prop gs1 beh.move=0,-0.28,0
+prop gs1 beh.moveTime=0.9
+prop gs1 beh.moveMode=switch
+prop gs1 beh.rumble=0.35
+prop gu1 obj.name=board 1
+prop gu1 beh.move=0,-0.28,0
+prop gu1 beh.moveTime=0.9
+prop gu1 beh.moveMode=switch
+prop gu1 beh.rumble=0.35
+call lg_box x=3.786 y=0.15 z=1.975 w=0.343 h=0.3 d=1.25 al=gs2
+call lg_box x=3.786 y=-1.67 z=1.975 w=0.343 h=3.34 d=1.21 al=gu2
+prop gs2 obj.name=board 2
+prop gs2 beh.move=0,-0.56,0
+prop gs2 beh.moveTime=0.95
+prop gs2 beh.moveMode=switch
+prop gs2 beh.rumble=0.35
+prop gu2 obj.name=board 2
+prop gu2 beh.move=0,-0.56,0
+prop gu2 beh.moveTime=0.95
+prop gu2 beh.moveMode=switch
+prop gu2 beh.rumble=0.35
+call lg_box x=3.443 y=0.15 z=1.975 w=0.343 h=0.3 d=1.25 al=gs3
+call lg_box x=3.443 y=-1.53 z=1.975 w=0.343 h=3.06 d=1.21 al=gu3
+prop gs3 obj.name=board 3
+prop gs3 beh.move=0,-0.84,0
+prop gs3 beh.moveTime=1
+prop gs3 beh.moveMode=switch
+prop gs3 beh.rumble=0.35
+prop gu3 obj.name=board 3
+prop gu3 beh.move=0,-0.84,0
+prop gu3 beh.moveTime=1
+prop gu3 beh.moveMode=switch
+prop gu3 beh.rumble=0.35
+call lg_box x=3.1 y=0.15 z=1.975 w=0.343 h=0.3 d=1.25 al=gs4
+call lg_box x=3.1 y=-1.39 z=1.975 w=0.343 h=2.78 d=1.21 al=gu4
+prop gs4 obj.name=board 4
+prop gs4 beh.move=0,-1.12,0
+prop gs4 beh.moveTime=1.05
+prop gs4 beh.moveMode=switch
+prop gs4 beh.rumble=0.35
+prop gu4 obj.name=board 4
+prop gu4 beh.move=0,-1.12,0
+prop gu4 beh.moveTime=1.05
+prop gu4 beh.moveMode=switch
+prop gu4 beh.rumble=0.35
+call lg_box x=2.757 y=0.15 z=1.975 w=0.343 h=0.3 d=1.25 al=gs5
+call lg_box x=2.757 y=-1.25 z=1.975 w=0.343 h=2.5 d=1.21 al=gu5
+prop gs5 obj.name=board 5
+prop gs5 beh.move=0,-1.4,0
+prop gs5 beh.moveTime=1.1
+prop gs5 beh.moveMode=switch
+prop gs5 beh.rumble=0.35
+prop gu5 obj.name=board 5
+prop gu5 beh.move=0,-1.4,0
+prop gu5 beh.moveTime=1.1
+prop gu5 beh.moveMode=switch
+prop gu5 beh.rumble=0.35
+call lg_box x=2.414 y=0.15 z=1.975 w=0.343 h=0.3 d=1.25 al=gs6
+call lg_box x=2.414 y=-1.11 z=1.975 w=0.343 h=2.22 d=1.21 al=gu6
+prop gs6 obj.name=board 6
+prop gs6 beh.move=0,-1.68,0
+prop gs6 beh.moveTime=1.15
+prop gs6 beh.moveMode=switch
+prop gs6 beh.rumble=0.35
+prop gu6 obj.name=board 6
+prop gu6 beh.move=0,-1.68,0
+prop gu6 beh.moveTime=1.15
+prop gu6 beh.moveMode=switch
+prop gu6 beh.rumble=0.35
+call lg_box x=2.071 y=0.15 z=1.975 w=0.343 h=0.3 d=1.25 al=gs7
+call lg_box x=2.071 y=-0.97 z=1.975 w=0.343 h=1.94 d=1.21 al=gu7
+prop gs7 obj.name=board 7
+prop gs7 beh.move=0,-1.96,0
+prop gs7 beh.moveTime=1.2
+prop gs7 beh.moveMode=switch
+prop gs7 beh.rumble=0.35
+prop gu7 obj.name=board 7
+prop gu7 beh.move=0,-1.96,0
+prop gu7 beh.moveTime=1.2
+prop gu7 beh.moveMode=switch
+prop gu7 beh.rumble=0.35
+call lg_box x=1.729 y=0.15 z=1.975 w=0.343 h=0.3 d=1.25 al=gs8
+call lg_box x=1.729 y=-0.83 z=1.975 w=0.343 h=1.66 d=1.21 al=gu8
+prop gs8 obj.name=board 8
+prop gs8 beh.move=0,-2.24,0
+prop gs8 beh.moveTime=1.25
+prop gs8 beh.moveMode=switch
+prop gs8 beh.rumble=0.35
+prop gu8 obj.name=board 8
+prop gu8 beh.move=0,-2.24,0
+prop gu8 beh.moveTime=1.25
+prop gu8 beh.moveMode=switch
+prop gu8 beh.rumble=0.35
+call lg_box x=1.386 y=0.15 z=1.975 w=0.343 h=0.3 d=1.25 al=gs9
+call lg_box x=1.386 y=-0.69 z=1.975 w=0.343 h=1.38 d=1.21 al=gu9
+prop gs9 obj.name=board 9
+prop gs9 beh.move=0,-2.52,0
+prop gs9 beh.moveTime=1.3
+prop gs9 beh.moveMode=switch
+prop gs9 beh.rumble=0.35
+prop gu9 obj.name=board 9
+prop gu9 beh.move=0,-2.52,0
+prop gu9 beh.moveTime=1.3
+prop gu9 beh.moveMode=switch
+prop gu9 beh.rumble=0.35
+call lg_box x=1.043 y=0.15 z=1.975 w=0.343 h=0.3 d=1.25 al=gs10
+call lg_box x=1.043 y=-0.55 z=1.975 w=0.343 h=1.1 d=1.21 al=gu10
+prop gs10 obj.name=board 10
+prop gs10 beh.move=0,-2.8,0
+prop gs10 beh.moveTime=1.35
+prop gs10 beh.moveMode=switch
+prop gs10 beh.rumble=0.35
+prop gu10 obj.name=board 10
+prop gu10 beh.move=0,-2.8,0
+prop gu10 beh.moveTime=1.35
+prop gu10 beh.moveMode=switch
+prop gu10 beh.rumble=0.35
+call lg_box x=0.7 y=0.15 z=1.975 w=0.343 h=0.3 d=1.25 al=gs11
+call lg_box x=0.7 y=-0.41 z=1.975 w=0.343 h=0.82 d=1.21 al=gu11
+prop gs11 obj.name=board 11
+prop gs11 beh.move=0,-3.08,0
+prop gs11 beh.moveTime=1.4
+prop gs11 beh.moveMode=switch
+prop gs11 beh.rumble=0.35
+prop gu11 obj.name=board 11
+prop gu11 beh.move=0,-3.08,0
+prop gu11 beh.moveTime=1.4
+prop gu11 beh.moveMode=switch
+prop gu11 beh.rumble=0.35
+call lg_box x=0.357 y=0.15 z=1.975 w=0.343 h=0.3 d=1.25 al=gs12
+call lg_box x=0.357 y=-0.27 z=1.975 w=0.343 h=0.54 d=1.21 al=gu12
+prop gs12 obj.name=board 12
+prop gs12 beh.move=0,-3.36,0
+prop gs12 beh.moveTime=1.45
+prop gs12 beh.moveMode=switch
+prop gs12 beh.rumble=0.35
+prop gu12 obj.name=board 12
+prop gu12 beh.move=0,-3.36,0
+prop gu12 beh.moveTime=1.45
+prop gu12 beh.moveMode=switch
+prop gu12 beh.rumble=0.35
+call lg_box x=0.014 y=0.15 z=1.975 w=0.343 h=0.3 d=1.25 al=gs13
+call lg_box x=0.014 y=-0.13 z=1.975 w=0.343 h=0.26 d=1.21 al=gu13
+prop gs13 obj.name=board 13
+prop gs13 beh.move=0,-3.64,0
+prop gs13 beh.moveTime=1.5
+prop gs13 beh.moveMode=switch
+prop gs13 beh.rumble=0.35
+prop gu13 obj.name=board 13
+prop gu13 beh.move=0,-3.64,0
+prop gu13 beh.moveTime=1.5
+prop gu13 beh.moveMode=switch
+prop gu13 beh.rumble=0.35
+call lg_box x=-0.329 y=0.15 z=1.975 w=0.343 h=0.3 d=1.25 al=gs14
+prop gs14 obj.name=board 14
+prop gs14 beh.move=0,-3.92,0
+prop gs14 beh.moveTime=1.55
+prop gs14 beh.moveMode=switch
+prop gs14 beh.rumble=0.35
+call lg_box x=-0.325 y=-4 z=-0.175 w=9.95 h=0.2 d=6.05 al=gfloor
+call lg_box x=-5.2 y=-2.4 z=-0.175 w=0.2 h=3 d=6.05 al=gwall
+call lg_box x=4.55 y=-2.4 z=-0.175 w=0.2 h=3 d=6.05 al=gwall
+call lg_box x=-0.325 y=-2.4 z=-3.1 w=9.55 h=3 d=0.2 al=gwall
+call lg_box x=-0.325 y=-2.4 z=2.75 w=9.55 h=3 d=0.2 al=gwall
+call lg_box x=-3.6 y=-1.01 z=-0.175 w=0.18 h=0.22 d=5.65 al=beamw
+call lg_box x=-1.1 y=-1.01 z=-0.175 w=0.18 h=0.22 d=5.65 al=beamw
+call lg_box x=1.4 y=-1.01 z=-0.175 w=0.18 h=0.22 d=5.65 al=beamw
+call lg_box x=-1.1 y=-2.51 z=1.15 w=0.22 h=2.78 d=0.22 al=gpost
+call lg_box x=-1.1 y=-2.38 z=1.15 w=0.23 h=0.2 d=0.23 al=gworn
+call lg_box x=-1.21 y=-2.954 z=1.135 w=0.01 h=0.012 d=0.13 al=chalkb
+push at -1.212 1 y=-2.98 yaw=90
+call lg_ch_3 x=-0.018 y=0 z=0 c=0.012 d=0.01 al=chalkb
+pop
+call lg_box x=-1.21 y=-2.874 z=1.135 w=0.01 h=0.012 d=0.13 al=chalkb
+push at -1.212 1 y=-2.9 yaw=90
+call lg_ch_4 x=-0.018 y=0 z=0 c=0.012 d=0.01 al=chalkb
+pop
+call lg_box x=-1.21 y=-2.804 z=1.135 w=0.01 h=0.012 d=0.13 al=chalkb
+push at -1.212 1 y=-2.83 yaw=90
+call lg_ch_5 x=-0.018 y=0 z=0 c=0.012 d=0.01 al=chalkb
+pop
+call lg_box x=-1.21 y=-2.734 z=1.135 w=0.01 h=0.012 d=0.13 al=chalkb
+push at -1.212 1 y=-2.76 yaw=90
+call lg_ch_6 x=-0.018 y=0 z=0 c=0.012 d=0.01 al=chalkb
+pop
+call lg_box x=-1.21 y=-2.674 z=1.135 w=0.01 h=0.012 d=0.13 al=chalkb
+push at -1.212 1 y=-2.7 yaw=90
+call lg_ch_7 x=-0.018 y=0 z=0 c=0.012 d=0.01 al=chalkb
+pop
+prop gworn obj.name=the post
+prop gworn beh.use=Put your forehead against the post and count
+prop gworn if.use=signal|road\nsignal|letter\n!signal|counted
+prop gworn else.use=message||The wood is worn quite smooth here, at the height of a forehead. Beside it somebody has been measured, from three to seven. It is a post for counting at. One needs somebody to go and look for, all the same: first the letter on the bench, and then an evening with people in it.
+prop gworn on.use=signal||counted\nmessage||One. Two. Three. Four. It goes by itself.\nshow|sea lamp 1\nwait|0.7\nshow|sea lamp 2\nwait|0.7\nshow|sea lamp 3\nwait|0.7\nshow|sea lamp 4\nwait|0.7\nshow|sea lamp 5\nwait|0.7\nmessage||Sixty-one. Or was it seventy-one? No. Sixty-one.\nopen|tin ship\nshow|sea lamp 6\nwait|0.9\nshow|sea lamp 7\nwait|0.9\nshow|sea lamp 8\nwait|0.9\nshow|sea lamp 9\nwait|0.9\nshow|sea lamp 10\nwait|0.9\nshow|sea lamp 11\nwait|0.9\nshow|sea lamp 12\nwait|0.9\nshow|sea lamp 13\nwait|0.9\nmessage||Ninety-seven. Ninety-eight. Ninety-nine.\nwait|4\nshow|sea lamp 14\nplaysound||event:/crafting/horns/bugle|0.6|once|near\nmessage||ONE HUNDRED.\nwait|2.5\nhide|Gus Harrow\nhide|Ione Fairweather\nhide|Hedda Marsh\nhide|Posy Dray\nhide|Florian Pip\nhide|Sanna\nhide|Piet\nhide|Oddny\nhide|Ottoline Vane\nhide|Agnes Fairlie\nhide|Alphonse Bisque\nhide|The Great Marvello\nhide|Pim Dray\nhide|Barnaby Quill\nhide|Wren\nhide|the food\nshow|hid Gus\nshow|hid Ione\nshow|hid Hedda\nshow|hid Posy\nshow|hid Florian\nshow|hid Sanna\nshow|hid Piet\nshow|hid Oddny\nshow|hid Ottoline\nshow|hid Agnes\nshow|hid Alphonse\nshow|hid Marvello\nshow|hid Pim\nshow|hid Barnaby\nshow|hid Wren\nsignal||seek\nmessage||Overhead somebody laughs, and is told to be quiet. A door. Feet on the grass, a lot of them. And then not a sound. Ready or not!
+call lg_box x=2.3 y=-3.075 z=-2.55 w=2.2 h=0.07 d=0.8 al=plank
+call lg_box x=1.3 y=-3.505 z=-2.85 w=0.1 h=0.79 d=0.1 al=beamw
+call lg_box x=1.3 y=-3.505 z=-2.25 w=0.1 h=0.79 d=0.1 al=beamw
+call lg_box x=3.3 y=-3.505 z=-2.85 w=0.1 h=0.79 d=0.1 al=beamw
+call lg_box x=3.3 y=-3.505 z=-2.25 w=0.1 h=0.79 d=0.1 al=beamw
+place Placeable_Lantern_Metal - at 3.15 -2.7 y=-3.04 yaw=20
+place Placeable_Mug - at 1.45 -2.7 y=-3.04 yaw=60
+place Placeable_Mug - at 1.68 -2.78 y=-3.04 yaw=200
+place Placeable_Mug - at 1.52 -2.45 y=-3.04 yaw=120
+place Note_Paper letter21 at 2.35 -2.5 y=-2.9 drop yaw=180
+prop letter21 obj.name=the letter
+prop letter21 on.read=signal||letter
+place "VG_DecorationPrefabBase_Stool Variant" - at 2.3 -1.7 y=-3.9 yaw=0
+place Loot_ChestSmall goldnails at 4 -2.5 y=-3.9 yaw=180
+loot goldnails Nail*20;Bolt*6;Hinge*6;Plank*20;TitaniumIngot*2
+prop goldnails note.title=Nails, for a House
+prop goldnails loot.refill=0
+place TangaroaBucket - at 4 -1.6 y=-3.9 yaw=30
+place TP_Moontown_Barrel01_Clean - at 4 0.55 y=-3.9 yaw=0
+place Placeable_Rug_Rectangle - at 1.7 -0.4 y=-3.89 yaw=0
+call lg_disc x=-2.95 y=-3.15 z=-0.75 d=2.5 t=0.1 al=plank tilt=0 yaw=0
+call lg_disc x=-2.95 y=-3.088 z=-0.75 d=2.36 t=0.03 al=gsea tilt=0 yaw=0
+call lg_disc x=-2.95 y=-3.55 z=-0.75 d=0.34 t=0.7 al=beamw tilt=0 yaw=0
+call lg_disc x=-2.95 y=-3.85 z=-0.75 d=1.2 t=0.1 al=beamw tilt=0 yaw=0
+call lg_disc x=-2.95 y=-3.055 z=0.23 d=0.2 t=0.04 al=gi1 tilt=0 yaw=0
+call lg_disc x=-2.95 y=-3.02 z=0.23 d=0.11 t=0.05 al=gi1 tilt=0 yaw=0
+call lg_box x=-2.9 y=-2.978 z=0.23 w=0.044 h=0.045 d=0.044 al=gl1
+prop gl1 obj.name=sea lamp 1
+prop gl1 beh.hidden=1
+prop gl1 col.mode=none
+call lg_disc x=-2.525 y=-3.055 z=0.133 d=0.23 t=0.04 al=gi2 tilt=0 yaw=0
+call lg_disc x=-2.525 y=-3.02 z=0.133 d=0.127 t=0.05 al=gi2 tilt=0 yaw=0
+call lg_box x=-2.525 y=-2.94 z=0.133 w=0.04 h=0.12 d=0.04 al=frame
+call lg_box x=-2.475 y=-2.978 z=0.133 w=0.044 h=0.045 d=0.044 al=gl2
+prop gl2 obj.name=sea lamp 2
+prop gl2 beh.hidden=1
+prop gl2 col.mode=none
+call lg_disc x=-2.184 y=-3.055 z=-0.139 d=0.26 t=0.04 al=gi3 tilt=0 yaw=0
+call lg_disc x=-2.184 y=-3.02 z=-0.139 d=0.143 t=0.05 al=gi3 tilt=0 yaw=0
+call lg_box x=-2.184 y=-2.98 z=-0.139 w=0.16 h=0.04 d=0.06 al=roadp1
+call lg_box x=-2.134 y=-2.978 z=-0.139 w=0.044 h=0.045 d=0.044 al=gl3
+prop gl3 obj.name=sea lamp 3
+prop gl3 beh.hidden=1
+prop gl3 col.mode=none
+call lg_disc x=-1.995 y=-3.055 z=-0.532 d=0.2 t=0.04 al=gi4 tilt=0 yaw=0
+call lg_disc x=-1.995 y=-3.02 z=-0.532 d=0.11 t=0.05 al=gi4 tilt=0 yaw=0
+call lg_box x=-1.995 y=-2.975 z=-0.532 w=0.07 h=0.05 d=0.07 al=wallw
+call lg_box x=-1.945 y=-2.978 z=-0.532 w=0.044 h=0.045 d=0.044 al=gl4
+prop gl4 obj.name=sea lamp 4
+prop gl4 beh.hidden=1
+prop gl4 col.mode=none
+call lg_disc x=-1.995 y=-3.055 z=-0.968 d=0.23 t=0.04 al=gi5 tilt=0 yaw=0
+call lg_disc x=-1.995 y=-3.02 z=-0.968 d=0.127 t=0.05 al=gi5 tilt=0 yaw=0
+call lg_box x=-1.995 y=-2.94 z=-0.968 w=0.04 h=0.12 d=0.04 al=frame
+call lg_box x=-1.945 y=-2.978 z=-0.968 w=0.044 h=0.045 d=0.044 al=gl5
+prop gl5 obj.name=sea lamp 5
+prop gl5 beh.hidden=1
+prop gl5 col.mode=none
+call lg_disc x=-2.184 y=-3.055 z=-1.361 d=0.26 t=0.04 al=gi6 tilt=0 yaw=0
+call lg_disc x=-2.184 y=-3.02 z=-1.361 d=0.143 t=0.05 al=gi6 tilt=0 yaw=0
+call lg_box x=-2.134 y=-2.978 z=-1.361 w=0.044 h=0.045 d=0.044 al=gl6
+prop gl6 obj.name=sea lamp 6
+prop gl6 beh.hidden=1
+prop gl6 col.mode=none
+call lg_disc x=-2.525 y=-3.055 z=-1.633 d=0.2 t=0.04 al=gi7 tilt=0 yaw=0
+call lg_disc x=-2.525 y=-3.02 z=-1.633 d=0.11 t=0.05 al=gi7 tilt=0 yaw=0
+call lg_box x=-2.525 y=-2.975 z=-1.633 w=0.07 h=0.05 d=0.07 al=wallw
+call lg_box x=-2.475 y=-2.978 z=-1.633 w=0.044 h=0.045 d=0.044 al=gl7
+prop gl7 obj.name=sea lamp 7
+prop gl7 beh.hidden=1
+prop gl7 col.mode=none
+call lg_disc x=-2.95 y=-3.055 z=-1.73 d=0.23 t=0.04 al=gi8 tilt=0 yaw=0
+call lg_disc x=-2.95 y=-3.02 z=-1.73 d=0.127 t=0.05 al=gi8 tilt=0 yaw=0
+call lg_box x=-2.9 y=-2.978 z=-1.73 w=0.044 h=0.045 d=0.044 al=gl8
+prop gl8 obj.name=sea lamp 8
+prop gl8 beh.hidden=1
+prop gl8 col.mode=none
+call lg_disc x=-3.375 y=-3.055 z=-1.633 d=0.26 t=0.04 al=gi9 tilt=0 yaw=0
+call lg_disc x=-3.375 y=-3.02 z=-1.633 d=0.143 t=0.05 al=gi9 tilt=0 yaw=0
+call lg_box x=-3.325 y=-2.978 z=-1.633 w=0.044 h=0.045 d=0.044 al=gl9
+prop gl9 obj.name=sea lamp 9
+prop gl9 beh.hidden=1
+prop gl9 col.mode=none
+call lg_disc x=-3.716 y=-3.055 z=-1.361 d=0.2 t=0.04 al=gi10 tilt=0 yaw=0
+call lg_disc x=-3.716 y=-3.02 z=-1.361 d=0.11 t=0.05 al=gi10 tilt=0 yaw=0
+call lg_box x=-3.716 y=-2.94 z=-1.361 w=0.04 h=0.12 d=0.04 al=frame
+call lg_box x=-3.666 y=-2.978 z=-1.361 w=0.044 h=0.045 d=0.044 al=gl10
+prop gl10 obj.name=sea lamp 10
+prop gl10 beh.hidden=1
+prop gl10 col.mode=none
+call lg_disc x=-3.905 y=-3.055 z=-0.968 d=0.23 t=0.04 al=gi11 tilt=0 yaw=0
+call lg_disc x=-3.905 y=-3.02 z=-0.968 d=0.127 t=0.05 al=gi11 tilt=0 yaw=0
+call lg_box x=-3.855 y=-2.978 z=-0.968 w=0.044 h=0.045 d=0.044 al=gl11
+prop gl11 obj.name=sea lamp 11
+prop gl11 beh.hidden=1
+prop gl11 col.mode=none
+call lg_disc x=-3.905 y=-3.055 z=-0.532 d=0.26 t=0.04 al=gi12 tilt=0 yaw=0
+call lg_disc x=-3.905 y=-3.02 z=-0.532 d=0.143 t=0.05 al=gi12 tilt=0 yaw=0
+call lg_box x=-3.855 y=-2.978 z=-0.532 w=0.044 h=0.045 d=0.044 al=gl12
+prop gl12 obj.name=sea lamp 12
+prop gl12 beh.hidden=1
+prop gl12 col.mode=none
+call lg_disc x=-3.716 y=-3.055 z=-0.139 d=0.2 t=0.04 al=gi13 tilt=0 yaw=0
+call lg_disc x=-3.716 y=-3.02 z=-0.139 d=0.11 t=0.05 al=gi13 tilt=0 yaw=0
+call lg_box x=-3.716 y=-2.975 z=-0.139 w=0.07 h=0.05 d=0.07 al=wallw
+call lg_box x=-3.666 y=-2.978 z=-0.139 w=0.044 h=0.045 d=0.044 al=gl13
+prop gl13 obj.name=sea lamp 13
+prop gl13 beh.hidden=1
+prop gl13 col.mode=none
+call lg_disc x=-3.375 y=-3.055 z=0.133 d=0.23 t=0.04 al=gi14 tilt=0 yaw=0
+call lg_disc x=-3.375 y=-3.02 z=0.133 d=0.127 t=0.05 al=gi14 tilt=0 yaw=0
+call lg_box x=-3.325 y=-2.978 z=0.133 w=0.044 h=0.045 d=0.044 al=gl14
+prop gl14 obj.name=sea lamp 14
+prop gl14 beh.hidden=1
+prop gl14 col.mode=none
+call lg_disc x=-2.95 y=-3.05 z=-0.75 d=0.62 t=0.05 al=gi2 tilt=0 yaw=0
+call lg_disc x=-2.95 y=-3 z=-0.75 d=0.4 t=0.06 al=gi2 tilt=0 yaw=0
+call lg_box x=-2.95 y=-2.91 z=-0.75 w=0.2 h=0.12 d=0.16 al=wallw
+call lg_box x=-2.95 y=-2.835 z=-0.75 w=0.24 h=0.03 d=0.2 al=roof
+call lg_box x=-2.95 y=-2.805 z=-0.75 w=0.14 h=0.03 d=0.12 al=roof
+call lg_box x=-2.95 y=-2.935 z=-0.835 w=0.036 h=0.07 d=0.01 al=ydoor
+call lg_box x=-2.95 y=-3.048 z=-0.05 w=0.22 h=0.045 d=0.07 al=gship
+call lg_box x=-2.955 y=-3.013 z=-0.05 w=0.11 h=0.025 d=0.05 al=gship2
+call lg_box x=-2.95 y=-2.97 z=-0.05 w=0.025 h=0.06 d=0.024 al=gship3
+prop gship obj.name=tin ship
+prop gship beh.move=0,0,0
+prop gship beh.turn=345
+prop gship beh.moveTime=11
+prop gship beh.moveMode=switch
+prop gship col.mode=none
+prop gship2 obj.name=tin ship
+prop gship2 beh.move=0,0,0
+prop gship2 beh.turn=345
+prop gship2 beh.moveTime=11
+prop gship2 beh.moveMode=switch
+prop gship2 col.mode=none
+prop gship3 obj.name=tin ship
+prop gship3 beh.move=0,0,0
+prop gship3 beh.turn=345
+prop gship3 beh.moveTime=11
+prop gship3 beh.moveMode=switch
+prop gship3 col.mode=none
+prop gship beh.hinge=0,0,-.7
+prop gship2 beh.hinge=0.005,0,-.7
+prop gship3 beh.hinge=0,0,-.7
+place Story_Light lm_below at -3.4 1.6 y=-1.55 yaw=0
+place Story_Light lm_below at 2.6 -1.2 y=-1.55 yaw=0
+place Story_Light lm_below at -1.6 -2.2 y=-1.55 yaw=0
+prop lm_below light.bare=1
+call lg_box x=-4.94 y=-2.625 z=1.25 w=0.28 h=0.05 d=2.1 al=plank
+call lg_disc x=-4.94 y=-2.52 z=0.5 d=0.2 t=0.16 al=ydoor tilt=0 yaw=0
+call lg_disc x=-4.94 y=-2.52 z=0.95 d=0.2 t=0.16 al=ydoor tilt=0 yaw=0
+call lg_disc x=-4.94 y=-2.52 z=1.4 d=0.2 t=0.16 al=wallw tilt=0 yaw=0
+call lg_disc x=-4.94 y=-2.52 z=1.85 d=0.2 t=0.16 al=roof tilt=0 yaw=0
+place Placeable_Lantern_Metal - at -4.95 2.15 y=-2.6 yaw=0
+push at -0.3 -2.98 y=-1.75 yaw=180
+call lg_ch_O x=-2.657 y=0 z=0 c=0.035 d=0.02 al=chalkb
+call lg_ch_N x=-2.489 y=0 z=0 c=0.035 d=0.02 al=chalkb
+call lg_ch_E x=-2.321 y=0 z=0 c=0.035 d=0.02 al=chalkb
+call lg_ch_H x=-1.985 y=0 z=0 c=0.035 d=0.02 al=chalkb
+call lg_ch_A x=-1.817 y=0 z=0 c=0.035 d=0.02 al=chalkb
+call lg_ch_S x=-1.649 y=0 z=0 c=0.035 d=0.02 al=chalkb
+call lg_ch_T x=-1.313 y=0 z=0 c=0.035 d=0.02 al=chalkb
+call lg_ch_O x=-1.145 y=0 z=0 c=0.035 d=0.02 al=chalkb
+call lg_ch_B x=-0.809 y=0 z=0 c=0.035 d=0.02 al=chalkb
+call lg_ch_E x=-0.641 y=0 z=0 c=0.035 d=0.02 al=chalkb
+call lg_ch_G x=-0.473 y=0 z=0 c=0.035 d=0.02 al=chalkb
+call lg_ch_I x=-0.304 y=0 z=0 c=0.035 d=0.02 al=chalkb
+call lg_ch_N x=-0.137 y=0 z=0 c=0.035 d=0.02 al=chalkb
+call lg_ch_W x=0.2 y=0 z=0 c=0.035 d=0.02 al=chalkb
+call lg_ch_I x=0.367 y=0 z=0 c=0.035 d=0.02 al=chalkb
+call lg_ch_T x=0.535 y=0 z=0 c=0.035 d=0.02 al=chalkb
+call lg_ch_H x=0.704 y=0 z=0 c=0.035 d=0.02 al=chalkb
+call lg_ch_T x=1.039 y=0 z=0 c=0.035 d=0.02 al=chalkb
+call lg_ch_H x=1.208 y=0 z=0 c=0.035 d=0.02 al=chalkb
+call lg_ch_E x=1.375 y=0 z=0 c=0.035 d=0.02 al=chalkb
+call lg_ch_C x=1.712 y=0 z=0 c=0.035 d=0.02 al=chalkb
+call lg_ch_E x=1.88 y=0 z=0 c=0.035 d=0.02 al=chalkb
+call lg_ch_L x=2.048 y=0 z=0 c=0.035 d=0.02 al=chalkb
+call lg_ch_L x=2.215 y=0 z=0 c=0.035 d=0.02 al=chalkb
+call lg_ch_A x=2.383 y=0 z=0 c=0.035 d=0.02 al=chalkb
+call lg_ch_R x=2.551 y=0 z=0 c=0.035 d=0.02 al=chalkb
+pop
+place Zone_Trigger below at 2.2 -0.4 y=-2.9 yaw=0
+prop below obj.name=below
+prop below zone.id=below
+prop below zone.radius=2.6
+call lg_box x=6.625 y=1.282 z=-5.185 w=0.04 h=0.04 d=0.04 al=gdice
+call lg_box x=6.625 y=1.263 z=-5.185 w=0.042 h=0.002 d=0.042 al=gsq
+call lg_box x=6.775 y=1.282 z=-5.185 w=0.04 h=0.04 d=0.04 al=gdice
+call lg_box x=6.775 y=1.263 z=-5.185 w=0.042 h=0.002 d=0.042 al=gsq
+call lg_box x=6.625 y=1.282 z=-5.13 w=0.04 h=0.04 d=0.04 al=gdice
+call lg_box x=6.625 y=1.263 z=-5.13 w=0.042 h=0.002 d=0.042 al=gsq
+call lg_box x=6.775 y=1.282 z=-5.13 w=0.04 h=0.04 d=0.04 al=gdice
+call lg_box x=6.775 y=1.263 z=-5.13 w=0.042 h=0.002 d=0.042 al=gsq
+call lg_box x=6.625 y=1.282 z=-5.075 w=0.04 h=0.04 d=0.04 al=gdice
+call lg_box x=6.625 y=1.263 z=-5.075 w=0.042 h=0.002 d=0.042 al=gsq
+call lg_box x=6.775 y=1.282 z=-5.075 w=0.04 h=0.04 d=0.04 al=gdice
+call lg_box x=6.775 y=1.263 z=-5.075 w=0.042 h=0.002 d=0.042 al=gsq
+call lg_box x=6.625 y=1.282 z=-5.02 w=0.04 h=0.04 d=0.04 al=gdice
+call lg_box x=6.625 y=1.263 z=-5.02 w=0.042 h=0.002 d=0.042 al=gsq
+call lg_box x=6.775 y=1.282 z=-5.02 w=0.04 h=0.04 d=0.04 al=gdice
+call lg_box x=6.775 y=1.263 z=-5.02 w=0.042 h=0.002 d=0.042 al=gsq
+call lg_box x=6.625 y=1.282 z=-4.965 w=0.04 h=0.04 d=0.04 al=gdice
+call lg_box x=6.625 y=1.263 z=-4.965 w=0.042 h=0.002 d=0.042 al=gsq
+call lg_box x=6.775 y=1.282 z=-4.965 w=0.04 h=0.04 d=0.04 al=gdice
+call lg_box x=6.775 y=1.263 z=-4.965 w=0.042 h=0.002 d=0.042 al=gsq
+call lg_box x=6.625 y=1.282 z=-4.91 w=0.04 h=0.04 d=0.04 al=gdice
+call lg_box x=6.625 y=1.263 z=-4.91 w=0.042 h=0.002 d=0.042 al=gsq
+call lg_box x=6.775 y=1.282 z=-4.91 w=0.04 h=0.04 d=0.04 al=gdice
+call lg_box x=6.775 y=1.263 z=-4.91 w=0.042 h=0.002 d=0.042 al=gsq
+call lg_box x=6.625 y=1.282 z=-4.855 w=0.04 h=0.04 d=0.04 al=gdice
+call lg_box x=6.625 y=1.263 z=-4.855 w=0.042 h=0.002 d=0.042 al=gsq
+call lg_box x=6.775 y=1.282 z=-4.855 w=0.04 h=0.04 d=0.04 al=gdice
+call lg_box x=6.775 y=1.263 z=-4.855 w=0.042 h=0.002 d=0.042 al=gsq
+prop gdice obj.name=the golden dice
+prop gdice beh.hidden=1
+prop gdice col.mode=none
+prop sp14 beh.use=Look at the empty place
+prop sp14 if.use=take|story:lgdie|14
+prop sp14 on.use=signal||dice14\nshow|the golden dice\nsound||event:/exploring/utopia/wood_putdown\nmessage||They fit. The last one goes down with a small click, and something under the floor answers, a long way down.\nwait|2\nlight|group:below|on\nplaysound||event:/exploring/obstacles/tangaroa/baydoor_slide|0.5|once|near\nopen|board 1\nwait|0.3\nopen|board 2\nwait|0.3\nopen|board 3\nwait|0.3\nopen|board 4\nwait|0.3\nopen|board 5\nwait|0.3\nopen|board 6\nwait|0.3\nopen|board 7\nwait|0.3\nopen|board 8\nwait|0.3\nopen|board 9\nwait|0.3\nopen|board 10\nwait|0.3\nopen|board 11\nwait|0.3\nopen|board 12\nwait|0.3\nopen|board 13\nwait|0.3\nopen|board 14\nwait|0.3
+prop sp14 else.use=message||Nothing stands here yet. An old brass plate has been let into the wood, all the same, with fourteen small square hollows in it. Each of them would hold something about as large as a sugar lump.
+place Story_Islander h_wren at 1.6 5.1 y=0.3 yaw=180
+prop h_wren obj.name=hid Wren
+prop h_wren islander.character=Maya
+prop h_wren islander.pose=sit
+prop h_wren beh.hidden=1
+call lg_box x=1.6 y=0.51 z=5.125 w=0.44 h=0.42 d=0.45 al=cupb
+prop h_wren talk.text=She sits on a box under the stairs, with her head on one side. She is much too big for it.\n---\n"I always hid here," says Wren. "I knew that he looked here first. That was the whole point."\n> Found you!
+prop h_wren if.choice1=count|found|14\n!signal|wrenfound
+prop h_wren else.choice1=message||"SHH," says Wren. "You haven't got the others yet. The last one has to be the last one. Go away. I am very well hidden."
+prop h_wren on.choice1=signal||wrenfound\nmessage||"Yes," says Wren. And after a while: "That took a long time." She creeps out, and bumps her head, as she must have done every single time. "I built this house on top of a cellar that I found, and I could hear that the floor was hollow. I never asked anybody. Come. They are waiting. And the last one who is found counts next time, so that will be me."\nwait|7\nhide|hid Wren\nhide|hid Barnaby\nhide|hid Gus\nhide|hid Ione\nhide|hid Hedda\nhide|hid Posy\nhide|hid Florian\nhide|hid Sanna\nhide|hid Piet\nhide|hid Oddny\nhide|hid Ottoline\nhide|hid Agnes\nhide|hid Alphonse\nhide|hid Marvello\nhide|hid Pim\nshow|Gus Harrow\nshow|Ione Fairweather\nshow|Hedda Marsh\nshow|Posy Dray\nshow|Florian Pip\nshow|Sanna\nshow|Piet\nshow|Oddny\nshow|Ottoline Vane\nshow|Agnes Fairlie\nshow|Alphonse Bisque\nshow|The Great Marvello\nshow|Pim Dray\nshow|Barnaby Quill\nshow|Wren\nshow|the food\nshow|lawn end\nshow|the last box
+pop
+# --- ready or not: fourteen of them, all over the island -------------------------------------------------------------------
+push at 0 15 h=9 yaw=0
+place Story_Islander h_flor at -5.2 4.7 y=3.5 yaw=150
+prop h_flor obj.name=hid Florian
+prop h_flor islander.character=Johnny
+prop h_flor islander.pose=stand
+prop h_flor beh.hidden=1
+prop h_flor talk.text=In the corner stands Florian with a lampshade on his head. He doesn't breathe.\n> Found you!
+prop h_flor if.choice1=!signal|hsh_flor
+prop h_flor on.choice1=signal||hsh_flor\ncount|found|+1\nsound||event:/exploring/utopia/wood_putdown\nmessage||"Was it the breathing?" says Florian. "I have played a lamp before. In the second act. Nobody noticed me then either, and that was the good part of it."
+prop h_flor else.choice1=message||"You have found me already," says Florian. "Go on! There are more."
+place Story_Islander h_piet at -3.9 -7.5 y=3.5 yaw=180
+prop h_piet obj.name=hid Piet
+prop h_piet islander.character=Shogo
+prop h_piet islander.pose=stand
+prop h_piet beh.hidden=1
+prop h_piet talk.text=Piet stands on the balcony, in full view, and looks out over the water.\n> Found you!
+prop h_piet if.choice1=!signal|hsh_piet
+prop h_piet on.choice1=signal||hsh_piet\ncount|found|+1\nsound||event:/exploring/utopia/wood_putdown\nmessage||"I didn't hide," says Piet. "I went to where one can see everybody else do it. Forty years in a tower. Hedda is in the workshop, by the way. You didn't get that from me."
+prop h_piet else.choice1=message||"You have found me already," says Piet. "Go on! There are more."
+place Story_Islander h_odd at -4.6 4.6 y=0.3 yaw=150
+prop h_odd obj.name=hid Oddny
+prop h_odd islander.character=Elaine
+prop h_odd islander.pose=stand
+prop h_odd beh.hidden=1
+prop h_odd talk.text="I am NOT hiding," whispers Oddny, behind the stove. "I am looking after something that is in the oven."\n> Found you!
+prop h_odd if.choice1=!signal|hsh_odd
+prop h_odd on.choice1=signal||hsh_odd\ncount|found|+1\nsound||event:/exploring/utopia/wood_putdown\nmessage||"There isn't anything in the oven," Oddny admits. "I haven't played this since there were days. I had forgotten that one gets a stomach ache from it. A good one."
+prop h_odd else.choice1=message||"You have found me already," says Oddny. "Go on! There are more."
+place Story_Islander h_agnes at -5.1 -1.2 y=3.5 yaw=150
+prop h_agnes obj.name=hid Agnes
+prop h_agnes islander.character=Elaine
+prop h_agnes islander.pose=stand
+prop h_agnes beh.hidden=1
+prop h_agnes talk.text=She stands behind the door in the small room, with her hat on, and is very straight. "One is supposed to be quiet, I think," says the aunt.\n> Found you!
+prop h_agnes if.choice1=!signal|hsh_agnes
+prop h_agnes on.choice1=signal||hsh_agnes\ncount|found|+1\nsound||event:/exploring/utopia/wood_putdown\nmessage||"She asked me to play, the first week," says Agnes. "I said that it was not a time for games." She puts her hat right. "Tell her that you had to look for a long time."
+prop h_agnes else.choice1=message||"You have found me already," says Agnes. "Go on! There are more."
+pop
+push at 0 0 h=0
+place Story_Islander h_ione at -0.9 45.2 y=9.12 yaw=150
+prop h_ione obj.name=hid Ione
+prop h_ione islander.character=Tala
+prop h_ione islander.pose=stand
+prop h_ione beh.hidden=1
+prop h_ione talk.text=Between the shelves stands Ione. She has put a label on herself. It says: SHELF.\n> Found you!
+prop h_ione if.choice1=!signal|hsh_ione
+prop h_ione on.choice1=signal||hsh_ione\ncount|found|+1\nsound||event:/exploring/utopia/wood_putdown\nmessage||"It nearly worked," says Ione. She turns the label over. On the back it says: FOUND, BY A FRIEND, and the time. She fills in the time.
+prop h_ione else.choice1=message||"You have found me already," says Ione. "Go on! There are more."
+pop
+place Story_Islander h_gus at -7.2 46.6 ground yaw=200
+prop h_gus obj.name=hid Gus
+prop h_gus islander.character=Shogo
+prop h_gus islander.pose=stand
+prop h_gus beh.hidden=1
+prop h_gus talk.text=Gus lies flat behind the stone on the top of the hill, as far as one can lie flat with that stomach. No: he is standing. He only believes that he is lying.\n> Found you!
+prop h_gus if.choice1=!signal|hsh_gus
+prop h_gus on.choice1=signal||hsh_gus\ncount|found|+1\nsound||event:/exploring/utopia/wood_putdown\nmessage||"I got up here, and then it was quiet," says Gus. "And I thought: now it begins. But it was only quiet. Do you know, I nearly fell asleep."
+prop h_gus else.choice1=message||"You have found me already," says Gus. "Go on! There are more."
+place Story_Islander h_marv at 1.3 -15.2 ground yaw=180
+prop h_marv obj.name=hid Marvello
+prop h_marv islander.character=Johnny
+prop h_marv islander.pose=stand
+prop h_marv beh.hidden=1
+prop h_marv talk.text=In the middle of the path stands the Great Marvello, and holds a tablecloth in front of himself. You can see his shoes.\n> Found you!
+prop h_marv if.choice1=!signal|hsh_marv
+prop h_marv on.choice1=signal||hsh_marv\ncount|found|+1\nsound||event:/exploring/utopia/wood_putdown\nmessage||"Impossible!" says Marvello behind the cloth. "I am INVISIBLE!" He looks over the edge. "All right. It is the shoes, isn't it. It is always the shoes."
+prop h_marv else.choice1=message||"I am still invisible," says the cloth.
+place Story_Islander h_sanna at 4.9 -34.6 ground yaw=300
+prop h_sanna obj.name=hid Sanna
+prop h_sanna islander.character=Tala
+prop h_sanna islander.pose=stand
+prop h_sanna beh.hidden=1
+prop h_sanna talk.text=Behind the post box somebody is standing with a stamp on her forehead.\n> Found you!
+prop h_sanna if.choice1=!signal|hsh_sanna
+prop h_sanna on.choice1=signal||hsh_sanna\ncount|found|+1\nsound||event:/exploring/utopia/wood_putdown\nmessage||"I had thought that I would be SENT," says Sanna. "Then it would have been a really good hiding place. Do you know what it costs to send a whole person? I DO!"
+prop h_sanna else.choice1=message||"You have found me already," says Sanna. "Go on! There are more."
+place Story_Islander h_alph at 19.2 -40.2 ground yaw=30
+prop h_alph obj.name=hid Alphonse
+prop h_alph islander.character=Rouhi
+prop h_alph islander.pose=stand
+prop h_alph beh.hidden=1
+prop h_alph talk.text=Under the awning crouches Alphonse with a pot over his head. The pot is not quite big enough.\n> Found you!
+prop h_alph if.choice1=!signal|hsh_alph
+prop h_alph on.choice1=signal||hsh_alph\ncount|found|+1\nsound||event:/exploring/utopia/wood_putdown\nmessage||"The soup needs stirring every ten minutes," says Alphonse out of the pot, "so I have only hidden for ten minutes at a time. Help me. It has got stuck on the ears."
+prop h_alph else.choice1=message||"You have found me already," says Alphonse. "Go on! There are more."
+place Story_Islander h_pim at -31.4 11.6 ground yaw=200
+prop h_pim obj.name=hid Pim
+prop h_pim islander.character=Johnny
+prop h_pim islander.pose=stand
+prop h_pim beh.hidden=1
+prop h_pim talk.text=There are two scarecrows in the garden today. One of them has a fishing rod.\n> Found you!
+prop h_pim if.choice1=!signal|hsh_pim
+prop h_pim on.choice1=signal||hsh_pim\ncount|found|+1\nsound||event:/exploring/utopia/wood_putdown\nmessage||"Hello," says the second scarecrow. "The other one is behind the well. She said that we shouldn't hide in the same place. We have never tried that before. I didn't care for it."
+prop h_pim else.choice1=message||"You have found me already," says Pim. "Go on! There are more."
+place Story_Islander h_posy at -19.2 9.2 ground yaw=180
+prop h_posy obj.name=hid Posy
+prop h_posy islander.character=Maya
+prop h_posy islander.pose=stand
+prop h_posy beh.hidden=1
+prop h_posy talk.text=Behind the well stands Posy, and holds her own hand.\n> Found you!
+prop h_posy if.choice1=!signal|hsh_posy
+prop h_posy on.choice1=signal||hsh_posy\ncount|found|+1\nsound||event:/exploring/utopia/wood_putdown\nmessage||"Hello. Is the other one found? BOTH of us?" She counts it on her fingers. "One each," she says, very pleased.
+prop h_posy else.choice1=message||"You have found me already," says Posy. "Go on! There are more."
+push at 0 0 h=0
+place Story_Islander h_ott at 80.7 1 y=0.96 yaw=270
+prop h_ott obj.name=hid Ottoline
+prop h_ott islander.character=Elaine
+prop h_ott islander.pose=stand
+prop h_ott beh.hidden=1
+prop h_ott talk.text=At the very end of the road of lamps, in the best light on the whole island, stands Ottoline Vane.\n> Found you!
+prop h_ott if.choice1=!signal|hsh_ott
+prop h_ott on.choice1=signal||hsh_ott\ncount|found|+1\nsound||event:/exploring/utopia/wood_putdown\nmessage||"One doesn't hide in the dark, child," says Ottoline. "Any fool can do that. One hides where everybody can see it, and then one waits, until somebody comes who looks." She takes your arm all the way back. No: she doesn't. She has found a second lamp.
+prop h_ott else.choice1=message||"You have found me already," says Ottoline. "Go on! There are more."
+pop
+push at 26 14 h=8.7 yaw=90
+place Story_Islander h_hedda at 1.1 2.2 y=0.12 yaw=180
+prop h_hedda obj.name=hid Hedda
+prop h_hedda islander.character=Elaine
+prop h_hedda islander.pose=stand
+prop h_hedda beh.hidden=1
+prop h_hedda talk.text=Behind the workbench there is a noise like a small oil can. "Nobody is here," says the workbench.\n> Found you!
+prop h_hedda if.choice1=!signal|hsh_hedda
+prop h_hedda on.choice1=signal||hsh_hedda\ncount|found|+1\nsound||event:/exploring/utopia/wood_putdown\nmessage||"I was going to be under the bench," says Hedda, "but there was a hinge there." She wipes her hands. "Seven of us came out of that ship, and there is not one who has said the word GAME to her in all this time. Not one. And then she asks us herself."
+prop h_hedda else.choice1=message||"You have found me already," says Hedda. "Go on! There are more."
+pop
+push at 19 -11 h=6.8 yaw=0
+place Story_Islander h_quill at -6.95 0 y=0 yaw=90
+prop h_quill obj.name=hid Barnaby
+prop h_quill islander.character=Rouhi
+prop h_quill islander.pose=sit
+prop h_quill beh.hidden=1
+prop h_quill talk.text=Barnaby Quill sits in his chair at the empty table, with a napkin over his head.\n---\n"I am not playing," says the napkin.\n> Found you!
+prop h_quill if.choice1=!signal|hsh_quill
+prop h_quill on.choice1=signal||hsh_quill\ncount|found|+1\nsound||event:/exploring/utopia/wood_putdown\nmessage||"Seventy-eight years old," says Quill, and lifts one corner. "I said that I wasn't playing, and then I heard you say it down there, the whole number, right through the floor. So then I had to have something over my head." He is quiet for a moment. "She will be where he looks first. She always was."
+prop h_quill else.choice1=message||"I am not playing," says the napkin. "And you have had me already. Think, now. Where does one look FIRST?"
+place Zone_Trigger lawnend at 0 0 y=1 yaw=0
+prop lawnend obj.name=lawnend
+prop lawnend zone.id=lawnend
+prop lawnend zone.radius=7.5
+prop lawnend obj.name=lawn end
+prop lawnend beh.hidden=1
+prop lawnend zone.repeat=never
+prop lawnend if.enter=signal|wrenfound
+prop lawnend on.enter=signal||home\nmessage||All the chairs are taken. Somebody has lit a lantern, and passes it on, and lights one more.\nwait|1\nshow|the shower\nplaysound||event:/weapons/firework/explode|0.7|once\nshow|sky 1\nopen|sky 1\nwait|0.5\nshow|sky 2\nopen|sky 2\nwait|0.5\nshow|sky 3\nopen|sky 3\nwait|0.5\nshow|sky 4\nopen|sky 4\nwait|0.5\nshow|sky 5\nopen|sky 5\nwait|0.5\nshow|sky 6\nopen|sky 6\nwait|0.5\nshow|sky 7\nopen|sky 7\nwait|0.5\nshow|sky 8\nopen|sky 8\nwait|0.5\nshow|sky 9\nopen|sky 9\nwait|0.5\nshow|sky 10\nopen|sky 10\nwait|0.5\nshow|sky 11\nopen|sky 11\nwait|0.5\nshow|sky 12\nopen|sky 12\nwait|0.5\nshow|sky 13\nopen|sky 13\nwait|0.5\nshow|sky 14\nopen|sky 14\nwait|0.5\nflythrough|lastlook|400|once\nplaysound||event:/weapons/firework/explode|0.8|once\nwait|3\nplaysound||event:/weapons/firework/explode|1|once\nwait|4\nmessage||Fourteen lanterns, one for every year. They go up over the roof, and out over the water, and nobody counts them.\nplaysound||event:/weapons/firework/explode|0.8|once\nwait|10\nhide|the shower\nwait|50\nhide|sky 1\nhide|sky 2\nhide|sky 3\nhide|sky 4\nhide|sky 5\nhide|sky 6\nhide|sky 7\nhide|sky 8\nhide|sky 9\nhide|sky 10\nhide|sky 11\nhide|sky 12\nhide|sky 13\nhide|sky 14
+place Zone_Atmosphere shower at 0 0 y=3 yaw=0
+prop shower obj.name=the shower
+prop shower beh.hidden=1
+prop shower atmo.particles=confetti
+prop shower atmo.fogAmount=0
+prop shower atmo.lightAmount=0
+prop shower zone.radius=16
+call lg_box x=2.295 y=0.55 z=4.856 w=0.4 h=0.6 d=0.4 al=sky1a yaw=0
+call lg_box x=2.295 y=0.875 z=4.856 w=0.46 h=0.05 d=0.46 al=sky1b yaw=0
+call lg_box x=2.295 y=0.225 z=4.856 w=0.46 h=0.05 d=0.46 al=sky1c yaw=0
+prop sky1a obj.name=sky 1
+prop sky1a beh.move=14,33,4
+prop sky1a beh.moveTime=46
+prop sky1a beh.moveMode=switch
+prop sky1a beh.hidden=1
+prop sky1a col.mode=none
+prop sky1b obj.name=sky 1
+prop sky1b beh.move=14,33,4
+prop sky1b beh.moveTime=46
+prop sky1b beh.moveMode=switch
+prop sky1b beh.hidden=1
+prop sky1b col.mode=none
+prop sky1c obj.name=sky 1
+prop sky1c beh.move=14,33,4
+prop sky1c beh.moveTime=46
+prop sky1c beh.moveMode=switch
+prop sky1c beh.hidden=1
+prop sky1c col.mode=none
+call lg_box x=6.379 y=0.55 z=3.77 w=0.4 h=0.6 d=0.4 al=sky2a yaw=25
+call lg_box x=6.379 y=0.875 z=3.77 w=0.46 h=0.05 d=0.46 al=sky2b yaw=25
+call lg_box x=6.379 y=0.225 z=3.77 w=0.46 h=0.05 d=0.46 al=sky2c yaw=25
+prop sky2a obj.name=sky 2
+prop sky2a beh.move=22.769,30.405,-15.599
+prop sky2a beh.moveTime=49
+prop sky2a beh.moveMode=switch
+prop sky2a beh.hidden=1
+prop sky2a col.mode=none
+prop sky2b obj.name=sky 2
+prop sky2b beh.move=22.769,30.405,-15.599
+prop sky2b beh.moveTime=49
+prop sky2b beh.moveMode=switch
+prop sky2b beh.hidden=1
+prop sky2b col.mode=none
+prop sky2c obj.name=sky 2
+prop sky2c beh.move=22.769,30.405,-15.599
+prop sky2c beh.moveTime=49
+prop sky2c beh.moveMode=switch
+prop sky2c beh.hidden=1
+prop sky2c col.mode=none
+call lg_box x=9.201 y=0.55 z=1.817 w=0.4 h=0.6 d=0.4 al=sky3a yaw=50
+call lg_box x=9.201 y=0.875 z=1.817 w=0.46 h=0.05 d=0.46 al=sky3b yaw=50
+call lg_box x=9.201 y=0.225 z=1.817 w=0.46 h=0.05 d=0.46 al=sky3c yaw=50
+prop sky3a obj.name=sky 3
+prop sky3a beh.move=17.945,24.545,-26.381
+prop sky3a beh.moveTime=52
+prop sky3a beh.moveMode=switch
+prop sky3a beh.hidden=1
+prop sky3a col.mode=none
+prop sky3b obj.name=sky 3
+prop sky3b beh.move=17.945,24.545,-26.381
+prop sky3b beh.moveTime=52
+prop sky3b beh.moveMode=switch
+prop sky3b beh.hidden=1
+prop sky3b col.mode=none
+prop sky3c obj.name=sky 3
+prop sky3c beh.move=17.945,24.545,-26.381
+prop sky3c beh.moveTime=52
+prop sky3c beh.moveMode=switch
+prop sky3c beh.hidden=1
+prop sky3c col.mode=none
+call lg_box x=10.2 y=0.55 z=-0.614 w=0.4 h=0.6 d=0.4 al=sky4a yaw=75
+call lg_box x=10.2 y=0.875 z=-0.614 w=0.46 h=0.05 d=0.46 al=sky4b yaw=75
+call lg_box x=10.2 y=0.225 z=-0.614 w=0.46 h=0.05 d=0.46 al=sky4c yaw=75
+prop sky4a obj.name=sky 4
+prop sky4a beh.move=7.006,19.763,-1.931
+prop sky4a beh.moveTime=55
+prop sky4a beh.moveMode=switch
+prop sky4a beh.hidden=1
+prop sky4a col.mode=none
+prop sky4b obj.name=sky 4
+prop sky4b beh.move=7.006,19.763,-1.931
+prop sky4b beh.moveTime=55
+prop sky4b beh.moveMode=switch
+prop sky4b beh.hidden=1
+prop sky4b col.mode=none
+prop sky4c obj.name=sky 4
+prop sky4c beh.move=7.006,19.763,-1.931
+prop sky4c beh.moveTime=55
+prop sky4c beh.moveMode=switch
+prop sky4c beh.hidden=1
+prop sky4c col.mode=none
+call lg_box x=9.179 y=0.55 z=-3.042 w=0.4 h=0.6 d=0.4 al=sky5a yaw=10
+call lg_box x=9.179 y=0.875 z=-3.042 w=0.46 h=0.05 d=0.46 al=sky5b yaw=10
+call lg_box x=9.179 y=0.225 z=-3.042 w=0.46 h=0.05 d=0.46 al=sky5c yaw=10
+prop sky5a obj.name=sky 5
+prop sky5a beh.move=6.908,19.605,-2.149
+prop sky5a beh.moveTime=58
+prop sky5a beh.moveMode=switch
+prop sky5a beh.hidden=1
+prop sky5a col.mode=none
+prop sky5b obj.name=sky 5
+prop sky5b beh.move=6.908,19.605,-2.149
+prop sky5b beh.moveTime=58
+prop sky5b beh.moveMode=switch
+prop sky5b beh.hidden=1
+prop sky5b col.mode=none
+prop sky5c obj.name=sky 5
+prop sky5c beh.move=6.908,19.605,-2.149
+prop sky5c beh.moveTime=58
+prop sky5c beh.moveMode=switch
+prop sky5c beh.hidden=1
+prop sky5c col.mode=none
+call lg_box x=6.34 y=0.55 z=-4.987 w=0.4 h=0.6 d=0.4 al=sky6a yaw=35
+call lg_box x=6.34 y=0.875 z=-4.987 w=0.46 h=0.05 d=0.46 al=sky6b yaw=35
+call lg_box x=6.34 y=0.225 z=-4.987 w=0.46 h=0.05 d=0.46 al=sky6c yaw=35
+prop sky6a obj.name=sky 6
+prop sky6a beh.move=17.804,24.188,-26.501
+prop sky6a beh.moveTime=46
+prop sky6a beh.moveMode=switch
+prop sky6a beh.hidden=1
+prop sky6a col.mode=none
+prop sky6b obj.name=sky 6
+prop sky6b beh.move=17.804,24.188,-26.501
+prop sky6b beh.moveTime=46
+prop sky6b beh.moveMode=switch
+prop sky6b beh.hidden=1
+prop sky6b col.mode=none
+prop sky6c obj.name=sky 6
+prop sky6c beh.move=17.804,24.188,-26.501
+prop sky6c beh.moveTime=46
+prop sky6c beh.moveMode=switch
+prop sky6c beh.hidden=1
+prop sky6c col.mode=none
+call lg_box x=2.245 y=0.55 z=-6.063 w=0.4 h=0.6 d=0.4 al=sky7a yaw=60
+call lg_box x=2.245 y=0.875 z=-6.063 w=0.46 h=0.05 d=0.46 al=sky7b yaw=60
+call lg_box x=2.245 y=0.225 z=-6.063 w=0.46 h=0.05 d=0.46 al=sky7c yaw=60
+prop sky7a obj.name=sky 7
+prop sky7a beh.move=22.803,30.114,-15.327
+prop sky7a beh.moveTime=49
+prop sky7a beh.moveMode=switch
+prop sky7a beh.hidden=1
+prop sky7a col.mode=none
+prop sky7b obj.name=sky 7
+prop sky7b beh.move=22.803,30.114,-15.327
+prop sky7b beh.moveTime=49
+prop sky7b beh.moveMode=switch
+prop sky7b beh.hidden=1
+prop sky7b col.mode=none
+prop sky7c obj.name=sky 7
+prop sky7c beh.move=22.803,30.114,-15.327
+prop sky7c beh.moveTime=49
+prop sky7c beh.moveMode=switch
+prop sky7c beh.hidden=1
+prop sky7c col.mode=none
+call lg_box x=-2.295 y=0.55 z=-6.056 w=0.4 h=0.6 d=0.4 al=sky8a yaw=85
+call lg_box x=-2.295 y=0.875 z=-6.056 w=0.46 h=0.05 d=0.46 al=sky8b yaw=85
+call lg_box x=-2.295 y=0.225 z=-6.056 w=0.46 h=0.05 d=0.46 al=sky8c yaw=85
+prop sky8a obj.name=sky 8
+prop sky8a beh.move=14.157,32.99,3.998
+prop sky8a beh.moveTime=52
+prop sky8a beh.moveMode=switch
+prop sky8a beh.hidden=1
+prop sky8a col.mode=none
+prop sky8b obj.name=sky 8
+prop sky8b beh.move=14.157,32.99,3.998
+prop sky8b beh.moveTime=52
+prop sky8b beh.moveMode=switch
+prop sky8b beh.hidden=1
+prop sky8b col.mode=none
+prop sky8c obj.name=sky 8
+prop sky8c beh.move=14.157,32.99,3.998
+prop sky8c beh.moveTime=52
+prop sky8c beh.moveMode=switch
+prop sky8c beh.hidden=1
+prop sky8c col.mode=none
+call lg_box x=-6.379 y=0.55 z=-4.97 w=0.4 h=0.6 d=0.4 al=sky9a yaw=20
+call lg_box x=-6.379 y=0.875 z=-4.97 w=0.46 h=0.05 d=0.46 al=sky9b yaw=20
+call lg_box x=-6.379 y=0.225 z=-4.97 w=0.46 h=0.05 d=0.46 al=sky9c yaw=20
+prop sky9a obj.name=sky 9
+prop sky9a beh.move=5.267,30.684,-15.871
+prop sky9a beh.moveTime=55
+prop sky9a beh.moveMode=switch
+prop sky9a beh.hidden=1
+prop sky9a col.mode=none
+prop sky9b obj.name=sky 9
+prop sky9b beh.move=5.267,30.684,-15.871
+prop sky9b beh.moveTime=55
+prop sky9b beh.moveMode=switch
+prop sky9b beh.hidden=1
+prop sky9b col.mode=none
+prop sky9c obj.name=sky 9
+prop sky9c beh.move=5.267,30.684,-15.871
+prop sky9c beh.moveTime=55
+prop sky9c beh.moveMode=switch
+prop sky9c beh.hidden=1
+prop sky9c col.mode=none
+call lg_box x=-9.201 y=0.55 z=-3.017 w=0.4 h=0.6 d=0.4 al=sky10a yaw=45
+call lg_box x=-9.201 y=0.875 z=-3.017 w=0.46 h=0.05 d=0.46 al=sky10b yaw=45
+call lg_box x=-9.201 y=0.225 z=-3.017 w=0.46 h=0.05 d=0.46 al=sky10c yaw=45
+prop sky10a obj.name=sky 10
+prop sky10a beh.move=9.914,24.905,-26.256
+prop sky10a beh.moveTime=58
+prop sky10a beh.moveMode=switch
+prop sky10a beh.hidden=1
+prop sky10a col.mode=none
+prop sky10b obj.name=sky 10
+prop sky10b beh.move=9.914,24.905,-26.256
+prop sky10b beh.moveTime=58
+prop sky10b beh.moveMode=switch
+prop sky10b beh.hidden=1
+prop sky10b col.mode=none
+prop sky10c obj.name=sky 10
+prop sky10c beh.move=9.914,24.905,-26.256
+prop sky10c beh.moveTime=58
+prop sky10c beh.moveMode=switch
+prop sky10c beh.hidden=1
+prop sky10c col.mode=none
+call lg_box x=-10.2 y=0.55 z=-0.586 w=0.4 h=0.6 d=0.4 al=sky11a yaw=70
+call lg_box x=-10.2 y=0.875 z=-0.586 w=0.46 h=0.05 d=0.46 al=sky11b yaw=70
+call lg_box x=-10.2 y=0.225 z=-0.586 w=0.46 h=0.05 d=0.46 al=sky11c yaw=70
+prop sky11a obj.name=sky 11
+prop sky11a beh.move=20.894,19.938,-1.715
+prop sky11a beh.moveTime=46
+prop sky11a beh.moveMode=switch
+prop sky11a beh.hidden=1
+prop sky11a col.mode=none
+prop sky11b obj.name=sky 11
+prop sky11b beh.move=20.894,19.938,-1.715
+prop sky11b beh.moveTime=46
+prop sky11b beh.moveMode=switch
+prop sky11b beh.hidden=1
+prop sky11b col.mode=none
+prop sky11c obj.name=sky 11
+prop sky11c beh.move=20.894,19.938,-1.715
+prop sky11c beh.moveTime=46
+prop sky11c beh.moveMode=switch
+prop sky11c beh.hidden=1
+prop sky11c col.mode=none
+call lg_box x=-9.179 y=0.55 z=1.842 w=0.4 h=0.6 d=0.4 al=sky12a yaw=5
+call lg_box x=-9.179 y=0.875 z=1.842 w=0.46 h=0.05 d=0.46 al=sky12b yaw=5
+call lg_box x=-9.179 y=0.225 z=1.842 w=0.46 h=0.05 d=0.46 al=sky12c yaw=5
+prop sky12a obj.name=sky 12
+prop sky12a beh.move=21.188,19.465,-2.371
+prop sky12a beh.moveTime=49
+prop sky12a beh.moveMode=switch
+prop sky12a beh.hidden=1
+prop sky12a col.mode=none
+prop sky12b obj.name=sky 12
+prop sky12b beh.move=21.188,19.465,-2.371
+prop sky12b beh.moveTime=49
+prop sky12b beh.moveMode=switch
+prop sky12b beh.hidden=1
+prop sky12b col.mode=none
+prop sky12c obj.name=sky 12
+prop sky12c beh.move=21.188,19.465,-2.371
+prop sky12c beh.moveTime=49
+prop sky12c beh.moveMode=switch
+prop sky12c beh.hidden=1
+prop sky12c col.mode=none
+call lg_box x=-6.34 y=0.55 z=3.787 w=0.4 h=0.6 d=0.4 al=sky13a yaw=30
+call lg_box x=-6.34 y=0.875 z=3.787 w=0.46 h=0.05 d=0.46 al=sky13b yaw=30
+call lg_box x=-6.34 y=0.225 z=3.787 w=0.46 h=0.05 d=0.46 al=sky13c yaw=30
+prop sky13a obj.name=sky 13
+prop sky13a beh.move=10.339,23.837,-26.617
+prop sky13a beh.moveTime=52
+prop sky13a beh.moveMode=switch
+prop sky13a beh.hidden=1
+prop sky13a col.mode=none
+prop sky13b obj.name=sky 13
+prop sky13b beh.move=10.339,23.837,-26.617
+prop sky13b beh.moveTime=52
+prop sky13b beh.moveMode=switch
+prop sky13b beh.hidden=1
+prop sky13b col.mode=none
+prop sky13c obj.name=sky 13
+prop sky13c beh.move=10.339,23.837,-26.617
+prop sky13c beh.moveTime=52
+prop sky13c beh.moveMode=switch
+prop sky13c beh.hidden=1
+prop sky13c col.mode=none
+call lg_box x=-2.245 y=0.55 z=4.863 w=0.4 h=0.6 d=0.4 al=sky14a yaw=55
+call lg_box x=-2.245 y=0.875 z=4.863 w=0.46 h=0.05 d=0.46 al=sky14b yaw=55
+call lg_box x=-2.245 y=0.225 z=4.863 w=0.46 h=0.05 d=0.46 al=sky14c yaw=55
+prop sky14a obj.name=sky 14
+prop sky14a beh.move=5.165,29.812,-15.053
+prop sky14a beh.moveTime=55
+prop sky14a beh.moveMode=switch
+prop sky14a beh.hidden=1
+prop sky14a col.mode=none
+prop sky14b obj.name=sky 14
+prop sky14b beh.move=5.165,29.812,-15.053
+prop sky14b beh.moveTime=55
+prop sky14b beh.moveMode=switch
+prop sky14b beh.hidden=1
+prop sky14b col.mode=none
+prop sky14c obj.name=sky 14
+prop sky14c beh.move=5.165,29.812,-15.053
+prop sky14c beh.moveTime=55
+prop sky14c beh.moveMode=switch
+prop sky14c beh.hidden=1
+prop sky14c col.mode=none
+place Loot_Chest lastbox at 4.4 -3.9 y=0 yaw=0
+prop lastbox obj.name=the last box
+prop lastbox beh.hidden=1
+loot lastbox DI_TrophyDancer*1;TitaniumIngot*8;TradeToken*21;CircuitBoard*4;Battery*2
+prop lastbox note.title=For Whoever Got the Whole Way
+prop lastbox loot.refill=0
+pop
+place Camera_Point ll0 at 19 -27 h=9.5
+prop ll0 cam.path=lastlook
+prop ll0 cam.order=0
+prop ll0 cam.speed=9
+prop ll0 cam.look=the empty chair
+place Camera_Point ll1 at 26 -52 h=14
+prop ll1 cam.path=lastlook
+prop ll1 cam.order=1
+prop ll1 cam.speed=9
+prop ll1 cam.look=the empty chair
+place Camera_Point ll2 at 44 -74 h=20
+prop ll2 cam.path=lastlook
+prop ll2 cam.order=2
+prop ll2 cam.speed=9
+prop ll2 cam.look=the empty chair
+place Camera_Point ll3 at 78 -62 h=26
+prop ll3 cam.path=lastlook
+prop ll3 cam.order=3
+prop ll3 cam.speed=9
+prop ll3 cam.look=the empty chair
+place Camera_Point ll4 at 98 -26 h=27
+prop ll4 cam.path=lastlook
+prop ll4 cam.order=4
+prop ll4 cam.speed=9
+prop ll4 cam.look=the empty chair
+push at 0 0 h=0
+call lg_disc x=-5.2 y=14.22 z=19.7 d=0.44 t=0.26 al=hshade tilt=0 yaw=0
+call lg_disc x=-5.2 y=14.37 z=19.7 d=0.3 t=0.06 al=hshade tilt=0 yaw=0
+prop hshade obj.name=hid Florian
+prop hshade beh.hidden=1
+prop hshade col.mode=none
+pop
+push at 1.3 -15.75 ground yaw=0
+call lg_box x=0 y=0.85 z=0 w=1.24 h=1.14 d=0.06 al=hcloth
+pop
+prop hcloth obj.name=hid Marvello
+prop hcloth beh.hidden=1
+prop hcloth col.mode=none
+push at 19.2 -40.2 ground yaw=0
+call lg_disc x=0 y=1.72 z=0 d=0.36 t=0.3 al=hpot tilt=0 yaw=0
+call lg_disc x=0 y=1.88 z=0 d=0.38 t=0.03 al=hpot tilt=0 yaw=0
+pop
+prop hpot obj.name=hid Alphonse
+prop hpot beh.hidden=1
+prop hpot col.mode=none
+push at 0 0 h=0
+call lg_box x=-0.79 y=10.33 z=45 w=0.24 h=0.16 d=0.02 al=hlabel
+prop hlabel obj.name=hid Ione
+prop hlabel beh.hidden=1
+prop hlabel col.mode=none
+pop
+push at 19 -11 h=6.8 yaw=0
+call lg_box x=-6.93 y=1.315 z=0 w=0.34 h=0.03 d=0.34 al=hnap
+call lg_box x=-7.11 y=1.215 z=0 w=0.02 h=0.23 d=0.34 al=hnap
+call lg_box x=-6.75 y=1.24 z=0 w=0.02 h=0.18 d=0.34 al=hnap
+pop
+prop hnap obj.name=hid Barnaby
+prop hnap beh.hidden=1
+prop hnap col.mode=none
+note letter21 Twenty-One | Wren,\n\nwhen you get to the last envelope it will be empty. That is as it should be. The letter is here, because it is about here.\n\nYou are standing in the cellar of a house. There isn't any house yet. One has to begin with the cellar, and I have only got that far, between two trips. Grandpa thinks that I have been fishing.\n\nIt is for you, if you want one. Build what you like on top of it. Your mother always said that a door ought to be yellow, so that one can see it when one is far out.\n\nThere is one thing that I would like to have in return. When you were small we always had to stop before the end, because it was supper, or bedtime, or a ship. You have never once got to hear me say a hundred.\n\nSo get them together, whoever there is. There ought to be people by now. Put your head against the post, and count the whole way, and say it out loud.\n\nAnd then go and find them. ALL of them.\n\nPapa\n\nP.S. There is always one who says that he isn't playing. He is playing.
+call lg_paint al=gfloor c=#6f6a60
+call lg_paint al=gwall c=#8b8579
+call lg_paint al=gpost c=#6f563d
+call lg_paint al=gworn c=#b08d5c
+call lg_paint al=gsea c=#3f7fa8
+call lg_paint al=gship c=#1f3550
+call lg_paint al=gship2 c=#f3ecd6
+call lg_paint al=gship3 c=#c43a33
+call lg_paint al=gdice c=#f0b820
+call lg_paint al=gsq c=#5a3b24
+call lg_paint al=hshade c=#e8c27a
+call lg_paint al=hcloth c=#f4f1ea
+call lg_paint al=hpot c=#4a5257
+call lg_paint al=hlabel c=#f7f3e8
+call lg_paint al=hnap c=#f7f3e8
+call lg_paint al=gs1 c=#a67c4e
+call lg_paint al=gs2 c=#a67c4e
+call lg_paint al=gs3 c=#a67c4e
+call lg_paint al=gs4 c=#a67c4e
+call lg_paint al=gs5 c=#a67c4e
+call lg_paint al=gs6 c=#a67c4e
+call lg_paint al=gs7 c=#a67c4e
+call lg_paint al=gs8 c=#a67c4e
+call lg_paint al=gs9 c=#a67c4e
+call lg_paint al=gs10 c=#a67c4e
+call lg_paint al=gs11 c=#a67c4e
+call lg_paint al=gs12 c=#a67c4e
+call lg_paint al=gs13 c=#a67c4e
+call lg_paint al=gs14 c=#a67c4e
+call lg_paint al=gu1 c=#7d5d3b
+call lg_paint al=gu2 c=#7d5d3b
+call lg_paint al=gu3 c=#7d5d3b
+call lg_paint al=gu4 c=#7d5d3b
+call lg_paint al=gu5 c=#7d5d3b
+call lg_paint al=gu6 c=#7d5d3b
+call lg_paint al=gu7 c=#7d5d3b
+call lg_paint al=gu8 c=#7d5d3b
+call lg_paint al=gu9 c=#7d5d3b
+call lg_paint al=gu10 c=#7d5d3b
+call lg_paint al=gu11 c=#7d5d3b
+call lg_paint al=gu12 c=#7d5d3b
+call lg_paint al=gu13 c=#7d5d3b
+call lg_paint al=gi1 c=#8a6d43
+call lg_paint al=gi2 c=#6f8f4a
+call lg_paint al=gi3 c=#c9b27c
+call lg_paint al=gi4 c=#d9b760
+call lg_paint al=gi5 c=#9a8f7a
+call lg_paint al=gi6 c=#5f6f58
+call lg_paint al=gi7 c=#b86f4a
+call lg_paint al=gi8 c=#e9eef2
+call lg_paint al=gi9 c=#5b5f66
+call lg_paint al=gi10 c=#c43a33
+call lg_paint al=gi11 c=#6b7f5a
+call lg_paint al=gi12 c=#a9b7bd
+call lg_paint al=gi13 c=#7fa06a
+call lg_paint al=gi14 c=#6f8f4a
+call lg_paint al=sky1b c=#3a342c
+call lg_paint al=sky1c c=#3a342c
+call lg_paint al=sky2b c=#3a342c
+call lg_paint al=sky2c c=#3a342c
+call lg_paint al=sky3b c=#3a342c
+call lg_paint al=sky3c c=#3a342c
+call lg_paint al=sky4b c=#3a342c
+call lg_paint al=sky4c c=#3a342c
+call lg_paint al=sky5b c=#3a342c
+call lg_paint al=sky5c c=#3a342c
+call lg_paint al=sky6b c=#3a342c
+call lg_paint al=sky6c c=#3a342c
+call lg_paint al=sky7b c=#3a342c
+call lg_paint al=sky7c c=#3a342c
+call lg_paint al=sky8b c=#3a342c
+call lg_paint al=sky8c c=#3a342c
+call lg_paint al=sky9b c=#3a342c
+call lg_paint al=sky9c c=#3a342c
+call lg_paint al=sky10b c=#3a342c
+call lg_paint al=sky10c c=#3a342c
+call lg_paint al=sky11b c=#3a342c
+call lg_paint al=sky11c c=#3a342c
+call lg_paint al=sky12b c=#3a342c
+call lg_paint al=sky12c c=#3a342c
+call lg_paint al=sky13b c=#3a342c
+call lg_paint al=sky13c c=#3a342c
+call lg_paint al=sky14b c=#3a342c
+call lg_paint al=sky14c c=#3a342c
+call lg_paint al=gl1 c=#ffd27a s=glow
+call lg_paint al=gl2 c=#ffd27a s=glow
+call lg_paint al=gl3 c=#ffd27a s=glow
+call lg_paint al=gl4 c=#ffd27a s=glow
+call lg_paint al=gl5 c=#ffd27a s=glow
+call lg_paint al=gl6 c=#ffd27a s=glow
+call lg_paint al=gl7 c=#ffd27a s=glow
+call lg_paint al=gl8 c=#ffd27a s=glow
+call lg_paint al=gl9 c=#ffd27a s=glow
+call lg_paint al=gl10 c=#ffd27a s=glow
+call lg_paint al=gl11 c=#ffd27a s=glow
+call lg_paint al=gl12 c=#ffd27a s=glow
+call lg_paint al=gl13 c=#ffd27a s=glow
+call lg_paint al=gl14 c=#ffd27a s=glow
+call lg_paint al=sky1a c=#ff9d6a s=glow
+call lg_paint al=sky2a c=#ffe9b0 s=glow
+call lg_paint al=sky3a c=#ffd27a s=glow
+call lg_paint al=sky4a c=#ff9d6a s=glow
+call lg_paint al=sky5a c=#ffe9b0 s=glow
+call lg_paint al=sky6a c=#ffd27a s=glow
+call lg_paint al=sky7a c=#ff9d6a s=glow
+call lg_paint al=sky8a c=#ffe9b0 s=glow
+call lg_paint al=sky9a c=#ffd27a s=glow
+call lg_paint al=sky10a c=#ff9d6a s=glow
+call lg_paint al=sky11a c=#ffe9b0 s=glow
+call lg_paint al=sky12a c=#ffd27a s=glow
+call lg_paint al=sky13a c=#ff9d6a s=glow
+call lg_paint al=sky14a c=#ffe9b0 s=glow
+# --- the board in the bay --------------------------------------------------------------------------------------------------
+clear at -92 -18 r=30 all body
+push at -92 -18 h=2.4
+call lg_box x=0.000 y=-0.275 z=-8.300 w=33.2 h=0.65 d=16.600 al=kwhite
+call lg_box x=0.000 y=-0.275 z=8.300 w=33.2 h=0.65 d=16.600 al=kwhite
+call lg_box x=-14 y=-0.105 z=-14 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-14 y=-0.105 z=-6 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-14 y=-0.105 z=2 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-14 y=-0.105 z=10 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-10 y=-0.105 z=-10 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-10 y=-0.105 z=-2 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-10 y=-0.105 z=6 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-10 y=-0.105 z=14 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-6 y=-0.105 z=-14 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-6 y=-0.105 z=-6 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-6 y=-0.105 z=2 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-6 y=-0.105 z=10 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-2 y=-0.105 z=-10 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-2 y=-0.105 z=-2 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-2 y=-0.105 z=6 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-2 y=-0.105 z=14 w=4 h=0.39 d=4 al=kblack
+call lg_box x=2 y=-0.105 z=-14 w=4 h=0.39 d=4 al=kblack
+call lg_box x=2 y=-0.105 z=-6 w=4 h=0.39 d=4 al=kblack
+call lg_box x=2 y=-0.105 z=2 w=4 h=0.39 d=4 al=kblack
+call lg_box x=2 y=-0.105 z=10 w=4 h=0.39 d=4 al=kblack
+call lg_box x=6 y=-0.105 z=-10 w=4 h=0.39 d=4 al=kblack
+call lg_box x=6 y=-0.105 z=-2 w=4 h=0.39 d=4 al=kblack
+call lg_box x=6 y=-0.105 z=6 w=4 h=0.39 d=4 al=kblack
+call lg_box x=6 y=-0.105 z=14 w=4 h=0.39 d=4 al=kblack
+call lg_box x=10 y=-0.105 z=-14 w=4 h=0.39 d=4 al=kblack
+call lg_box x=10 y=-0.105 z=-6 w=4 h=0.39 d=4 al=kblack
+call lg_box x=10 y=-0.105 z=2 w=4 h=0.39 d=4 al=kblack
+call lg_box x=10 y=-0.105 z=10 w=4 h=0.39 d=4 al=kblack
+call lg_box x=14 y=-0.105 z=-10 w=4 h=0.39 d=4 al=kblack
+call lg_box x=14 y=-0.105 z=-2 w=4 h=0.39 d=4 al=kblack
+call lg_box x=14 y=-0.105 z=6 w=4 h=0.39 d=4 al=kblack
+call lg_box x=14 y=-0.105 z=14 w=4 h=0.39 d=4 al=kblack
+call lg_box x=0 y=-0.25 z=-16.95 w=34.6 h=1.1 d=0.7 al=krim
+call lg_box x=-16.950 y=-0.250 z=-8.300 w=0.7 h=1.1 d=16.600 al=krim
+call lg_box x=-16.950 y=-0.250 z=8.300 w=0.7 h=1.1 d=16.600 al=krim
+call lg_box x=0 y=-0.25 z=16.95 w=34.6 h=1.1 d=0.7 al=krim
+call lg_box x=16.95 y=-0.25 z=-9.8 w=0.7 h=1.1 d=13.6 al=krim
+call lg_box x=16.95 y=-0.25 z=9.8 w=0.7 h=1.1 d=13.6 al=krim
+call lg_box x=16.95 y=-0.35 z=0 w=0.7 h=0.9 d=6 al=krim
+call lg_box x=-6 y=0.2 z=10 w=2.2 h=0.4 d=2.2 al=krookw
+call lg_box x=-6 y=1.35 z=10 w=1.6 h=1.9 d=1.6 al=krookw
+call lg_box x=-6 y=2.475 z=10 w=2 h=0.35 d=2 al=krookw
+call lg_box x=-6.75 y=2.875 z=9.25 w=0.5 h=0.45 d=0.5 al=krookw
+call lg_box x=-6.75 y=2.875 z=10.75 w=0.5 h=0.45 d=0.5 al=krookw
+call lg_box x=-5.25 y=2.875 z=9.25 w=0.5 h=0.45 d=0.5 al=krookw
+call lg_box x=-5.25 y=2.875 z=10.75 w=0.5 h=0.45 d=0.5 al=krookw
+call lg_box x=6 y=0.2 z=-10 w=2.2 h=0.4 d=2.2 al=krookw
+call lg_box x=6 y=1.35 z=-10 w=1.6 h=1.9 d=1.6 al=krookw
+call lg_box x=6 y=2.475 z=-10 w=2 h=0.35 d=2 al=krookw
+call lg_box x=5.25 y=2.875 z=-10.75 w=0.5 h=0.45 d=0.5 al=krookw
+call lg_box x=5.25 y=2.875 z=-9.25 w=0.5 h=0.45 d=0.5 al=krookw
+call lg_box x=6.75 y=2.875 z=-10.75 w=0.5 h=0.45 d=0.5 al=krookw
+call lg_box x=6.75 y=2.875 z=-9.25 w=0.5 h=0.45 d=0.5 al=krookw
+call lg_box x=8 y=0.2 z=7 w=2.2 h=0.4 d=2.2 al=krookb
+call lg_box x=8 y=1.1 z=7 w=1.6 h=1.4 d=1.6 al=krookb
+call lg_box x=8 y=1.975 z=7 w=2 h=0.35 d=2 al=krookb
+call lg_box x=7.25 y=2.375 z=6.25 w=0.5 h=0.45 d=0.5 al=krookb
+call lg_box x=7.25 y=2.375 z=7.75 w=0.5 h=0.45 d=0.5 al=krookb
+call lg_box x=8.75 y=2.375 z=6.25 w=0.5 h=0.45 d=0.5 al=krookb
+call lg_box x=8.75 y=2.375 z=7.75 w=0.5 h=0.45 d=0.5 al=krookb
+call lg_box x=-7 y=0.2 z=-8 w=2.2 h=0.4 d=2.2 al=krookb
+call lg_box x=-7 y=1.1 z=-8 w=1.6 h=1.4 d=1.6 al=krookb
+call lg_box x=-7 y=1.975 z=-8 w=2 h=0.35 d=2 al=krookb
+call lg_box x=-7.75 y=2.375 z=-8.75 w=0.5 h=0.45 d=0.5 al=krookb
+call lg_box x=-7.75 y=2.375 z=-7.25 w=0.5 h=0.45 d=0.5 al=krookb
+call lg_box x=-6.25 y=2.375 z=-8.75 w=0.5 h=0.45 d=0.5 al=krookb
+call lg_box x=-6.25 y=2.375 z=-7.25 w=0.5 h=0.45 d=0.5 al=krookb
+push at 14.2 -13.6 yaw=90
+call lg_box x=0 y=0.125 z=0 w=2.2 h=0.25 d=1 al=kwood
+call lg_box x=0 y=0.8 z=0 w=2 h=1.1 d=0.8 al=kwood
+call lg_disc x=-0.5 y=0.85 z=-0.41 d=0.72 t=0.04 al=kface tilt=90 yaw=0
+call lg_box x=-0.5 y=0.975 z=-0.44 w=0.06 h=0.25 d=0.02 al=kblack2
+call lg_box x=-0.42 y=0.85 z=-0.44 w=0.2 h=0.04 d=0.02 al=kblack2
+call lg_disc x=0.5 y=0.85 z=-0.41 d=0.72 t=0.04 al=kface tilt=90 yaw=0
+call lg_box x=0.5 y=0.975 z=-0.44 w=0.06 h=0.25 d=0.02 al=kblack2
+call lg_box x=0.58 y=0.85 z=-0.44 w=0.2 h=0.04 d=0.02 al=kblack2
+call lg_box x=-0.46 y=1.425 z=0 w=0.32 h=0.15 d=0.32 al=kbrass
+call lg_box x=0.46 y=1.485 z=0 w=0.44 h=0.27 d=0.4 al=kbtne
+pop
+prop kbtne obj.name=the near clock
+prop kbtne beh.use=Strike the clock
+push at -14.2 13.6 yaw=270
+call lg_box x=0 y=0.125 z=0 w=2.2 h=0.25 d=1 al=kwood
+call lg_box x=0 y=0.8 z=0 w=2 h=1.1 d=0.8 al=kwood
+call lg_disc x=-0.5 y=0.85 z=-0.41 d=0.72 t=0.04 al=kface tilt=90 yaw=0
+call lg_box x=-0.5 y=0.975 z=-0.44 w=0.06 h=0.25 d=0.02 al=kblack2
+call lg_box x=-0.42 y=0.85 z=-0.44 w=0.2 h=0.04 d=0.02 al=kblack2
+call lg_disc x=0.5 y=0.85 z=-0.41 d=0.72 t=0.04 al=kface tilt=90 yaw=0
+call lg_box x=0.5 y=0.975 z=-0.44 w=0.06 h=0.25 d=0.02 al=kblack2
+call lg_box x=0.58 y=0.85 z=-0.44 w=0.2 h=0.04 d=0.02 al=kblack2
+call lg_box x=-0.46 y=1.425 z=0 w=0.32 h=0.15 d=0.32 al=kbrass
+call lg_box x=0.46 y=1.485 z=0 w=0.44 h=0.27 d=0.4 al=kbtnw
+pop
+prop kbtnw obj.name=the far clock
+prop kbtnw beh.use=Strike the clock
+place Story_Light klme at 14.2 -13.6 y=2.3 yaw=0
+prop klme light.bare=1
+prop klme obj.name=clock lamp e
+prop klme light.color=#ffd27a
+prop klme light.power=2
+prop klme beh.hidden=1
+place Story_Light klmw at -14.2 13.6 y=2.3 yaw=0
+prop klmw light.bare=1
+prop klmw obj.name=clock lamp w
+prop klmw light.color=#ffd27a
+prop klmw light.power=2
+prop klmw beh.hidden=1
+call lg_box x=-6 y=1.1 z=10 w=0.2 h=0.2 d=0.2 al=khand
+prop khand obj.name=clock hand
+prop khand beh.move=0,-0.1,0
+prop khand beh.moveTime=0.2
+prop khand beh.moveMode=switch
+call lg_box x=-6 y=1.6 z=10 w=0.2 h=0.2 d=0.2 al=kside
+prop kside obj.name=clock side
+prop kside beh.move=0,-0.1,0
+prop kside beh.moveTime=0.2
+prop kside beh.moveMode=switch
+call lg_disc x=-10 y=0.35 z=0 d=5.4 t=0.7 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=0.9 z=0 d=4.6 t=0.5 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=1.3 z=0 d=4.9 t=0.3 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=1.7 z=0 d=3.5 t=0.46 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=2.12 z=0 d=3.37 t=0.46 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=2.54 z=0 d=3.24 t=0.46 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=2.96 z=0 d=3.11 t=0.46 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=3.38 z=0 d=2.98 t=0.46 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=3.8 z=0 d=2.85 t=0.46 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=4.22 z=0 d=2.72 t=0.46 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=4.64 z=0 d=2.59 t=0.46 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=5.06 z=0 d=2.46 t=0.46 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=5.48 z=0 d=2.33 t=0.46 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=5.9 z=0 d=2.2 t=0.46 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=6.32 z=0 d=2.07 t=0.46 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=6.75 z=0 d=3.3 t=0.3 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=7.05 z=0 d=2.7 t=0.3 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=7.35 z=0 d=2.3 t=0.3 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=7.7 z=0 d=2.05 t=0.34 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=8.02 z=0 d=2.29 t=0.34 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=8.34 z=0 d=2.53 t=0.34 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=8.66 z=0 d=2.77 t=0.34 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=9.05 z=0 d=2.9 t=0.22 al=kgold tilt=0 yaw=0
+call lg_disc x=-10 y=9.25 z=0 d=1.7 t=0.2 al=kking tilt=0 yaw=0
+call lg_box x=-10 y=10 z=0 w=0.34 h=1.4 d=0.34 al=kgold
+call lg_box x=-10 y=10.06 z=0 w=0.34 h=0.32 d=1.1 al=kgold
+call lg_box x=-10 y=3.2 z=0 w=3 h=6.4 d=3 al=kcore
+prop kking obj.name=the stone king
+prop kgold obj.name=the stone king
+prop kcore obj.name=the stone king
+prop kcore col.mode=box
+call lg_box x=-11.14 y=8.35 z=0 w=-0.32 h=0.2 d=1.5 al=kfront
+call lg_box x=-11.2 y=7.875 z=0 w=-0.44 h=0.65 d=0.32 al=kfront
+call lg_box x=-11.06 y=8.08 z=-0.42 w=-0.12 h=0.16 d=0.4 al=keyes
+call lg_box x=-11.06 y=8.08 z=0.42 w=-0.12 h=0.16 d=0.4 al=keyes
+call lg_box x=-11.225 y=7.51 z=0 w=-0.45 h=0.22 d=1.32 al=kfront
+call lg_box x=-11.265 y=7.19 z=0 w=-0.43 h=0.26 d=1.08 al=kfront
+call lg_box x=-11.305 y=6.87 z=0 w=-0.41 h=0.3 d=0.84 al=kfront
+call lg_box x=-11.345 y=6.55 z=0 w=-0.39 h=0.34 d=0.6 al=kfront
+call lg_box x=-11.385 y=6.23 z=0 w=-0.37 h=0.38 d=0.36 al=kfront
+place Camera_Point kaxis at -10 0 y=1 yaw=0
+prop kaxis obj.name=king axis
+prop kfront obj.name=king front
+prop kfront beh.turn=180
+prop kfront beh.hinge=king axis
+prop kfront beh.moveTime=9
+prop kfront beh.moveMode=switch
+prop kfront beh.rumble=1.5
+prop keyes obj.name=king front
+prop keyes beh.turn=180
+prop keyes beh.hinge=king axis
+prop keyes beh.moveTime=9
+prop keyes beh.moveMode=switch
+push at -10 0 yaw=35
+call lg_box x=-0.99 y=1.11 z=0 w=0.42 h=2.18 d=2.2 al=kfall
+call lg_box x=-0.53 y=1.085 z=0 w=0.42 h=2.13 d=2.14 al=kfall
+call lg_box x=-0.07 y=1.06 z=0 w=0.42 h=2.08 d=2.08 al=kfall
+call lg_box x=0.39 y=1.035 z=0 w=0.42 h=2.03 d=2.02 al=kfall
+call lg_box x=0.85 y=1.01 z=0 w=0.42 h=1.98 d=1.96 al=kfall
+call lg_box x=1.31 y=0.985 z=0 w=0.42 h=1.93 d=1.9 al=kfall
+call lg_box x=1.77 y=0.96 z=0 w=0.42 h=1.88 d=1.84 al=kfall
+call lg_box x=2.23 y=0.935 z=0 w=0.42 h=1.83 d=1.78 al=kfall
+call lg_box x=2.69 y=0.91 z=0 w=0.42 h=1.78 d=1.72 al=kfall
+call lg_box x=3.15 y=0.885 z=0 w=0.42 h=1.73 d=1.66 al=kfall
+call lg_box x=3.61 y=0.86 z=0 w=0.42 h=1.68 d=1.6 al=kfall
+call lg_box x=4.07 y=0.835 z=0 w=0.42 h=1.63 d=1.54 al=kfall
+call lg_box x=4.53 y=0.81 z=0 w=0.42 h=1.58 d=1.48 al=kfall
+call lg_box x=4.99 y=0.785 z=0 w=0.42 h=1.53 d=1.42 al=kfall
+call lg_box x=5.75 y=1.075 z=0 w=0.5 h=2.05 d=2.4 al=kfallg
+pop
+prop kfall obj.name=the fallen king
+prop kfall beh.hidden=1
+prop kfallg obj.name=the fallen king
+prop kfallg beh.hidden=1
+place Loot_ChestLarge kcrown at -13.4 -1.5 y=0.1 yaw=90
+prop kcrown obj.name=the kings crown
+prop kcrown if.open=signal|kingdown
+prop kcrown else.open=message||It has no lock. It doesn't open either. It was made by somebody who thinks that one should win first.
+loot kcrown TitaniumIngot*12;Battery_Advanced*2;CircuitBoard*6;TradeToken*20;ExplosiveGoo*6
+prop kcrown note.title=The King's Box
+place Zone_Trigger kboard at 0 0 y=1 yaw=0
+prop kboard obj.name=kboard
+prop kboard zone.id=the board
+prop kboard zone.radius=25
+prop kboard on.enter=close|clock hand
+prop kboard if.enter=state|clock hand|open
+place FL_Crate kfoodone at 15.2 2.2 y=0.736 tilt=335.1 yaw=307.7 roll=314.6
+loot kfoodone Cooked_Shark*2;HealingSalve*2;Arrow_Titanium*20
+prop kfoodone note.title=A Bite Between Two Games
+prop kfoodone obj.name=bite one
+prop kfoodone beh.hidden=1
+place FL_Crate kfoodtwo at 15.2 -2.2 y=0.736 tilt=335.1 yaw=307.7 roll=314.6
+loot kfoodtwo Cooked_Shark*2;HealingSalve*2;Arrow_Titanium*20
+prop kfoodtwo note.title=A Bite Between Two Games
+prop kfoodtwo obj.name=bite two
+prop kfoodtwo beh.hidden=1
+pop
+place Creature_StrawMan kpawna at -98 -29 h=2.5 yaw=90
+prop kpawna obj.name=black pawns
+prop kpawna beh.hidden=1
+prop kpawna creature.zone=the board
+prop kpawna creature.respawn=0
+prop kpawna tint.color=#17171d
+prop kpawna tint.amount=0.78
+prop kpawna creature.count=4
+prop kpawna creature.health=1.8
+prop kpawna creature.damage=1.6
+prop kpawna creature.size=1.1
+place Creature_StrawMan kpawnb at -98 -7 h=2.5 yaw=90
+prop kpawnb obj.name=black pawns
+prop kpawnb beh.hidden=1
+prop kpawnb creature.zone=the board
+prop kpawnb creature.respawn=0
+prop kpawnb tint.color=#17171d
+prop kpawnb tint.amount=0.78
+prop kpawnb creature.count=4
+prop kpawnb creature.health=1.8
+prop kpawnb creature.damage=1.6
+prop kpawnb creature.size=1.1
+place Creature_Warhorse kknight at -96 -24 h=2.5 yaw=90
+prop kknight obj.name=black pieces
+prop kknight beh.hidden=1
+prop kknight creature.zone=the board
+prop kknight creature.respawn=0
+prop kknight tint.color=#17171d
+prop kknight tint.amount=0.78
+prop kknight creature.count=2
+prop kknight creature.health=2.6
+prop kknight creature.damage=1.6
+prop kknight creature.size=1.2
+place Creature_DuskMoth kbishop at -96 -12 h=2.5 yaw=90
+prop kbishop obj.name=black pieces
+prop kbishop beh.hidden=1
+prop kbishop creature.zone=the board
+prop kbishop creature.respawn=0
+prop kbishop tint.color=#17171d
+prop kbishop tint.amount=0.78
+prop kbishop creature.count=2
+prop kbishop creature.health=3
+prop kbishop creature.damage=1.6
+prop kbishop creature.size=1.6
+place Creature_StoneGiant kboss at -101 -18 h=2.5 yaw=90
+prop kboss obj.name=the Black King
+prop kboss beh.hidden=1
+prop kboss creature.zone=the board
+prop kboss creature.respawn=0
+prop kboss tint.color=#17171d
+prop kboss tint.amount=0.78
+prop kboss creature.count=1
+prop kboss creature.health=5
+prop kboss creature.damage=1.9
+prop kboss creature.size=1.75
+prop kboss boss.phase=0.5
+prop kboss boss.summon=2
+prop kboss boss.summonKind=Creature_Warhorse
+prop kboss boss.speed=1.25
+prop kboss boss.signal=kinghalf
+prop kboss boss.heal=20
+prop kboss boss.shieldIf=state|clock hand|closed
+prop kpawna if.defeat=signal|kpawnbgone
+prop kpawna on.defeat=signal||kpawnagone\nsignal||pawnsdown\nsound||event:/wildlife/boss/boss_rumble\nshow|bite one\nmessage||"Pawns," says something very deep, and not at all troubled. "Those one gives away." There is something to eat by the bridge. The next ones are knights, and bishops who fly.\nwait|14\nshow|black pieces
+prop kpawna else.defeat=signal||kpawnagone
+prop kpawnb if.defeat=signal|kpawnagone
+prop kpawnb on.defeat=signal||kpawnbgone\nsignal||pawnsdown\nsound||event:/wildlife/boss/boss_rumble\nshow|bite one\nmessage||"Pawns," says something very deep, and not at all troubled. "Those one gives away." There is something to eat by the bridge. The next ones are knights, and bishops who fly.\nwait|14\nshow|black pieces
+prop kpawnb else.defeat=signal||kpawnbgone
+prop kknight if.defeat=signal|kbishopgone
+prop kknight on.defeat=signal||kknightgone\nsignal||piecesdown\nsound||event:/wildlife/boss/boss_rumble\nshow|bite two\nmessage||It is quiet on the board for a moment. Then the stone cracks from the foot to the crown. Eat something first.\nwait|14\nhide|the stone king\nhide|king front\nshow|the Black King\nshow|clock lamp e\nplaysound|king music\nmessage||He never let anybody win. Blows glance off him as long as YOUR time is running. Strike the clock with the lamp over it: then HIS time runs, for eighteen seconds.
+prop kknight else.defeat=signal||kknightgone
+prop kbishop if.defeat=signal|kknightgone
+prop kbishop on.defeat=signal||kbishopgone\nsignal||piecesdown\nsound||event:/wildlife/boss/boss_rumble\nshow|bite two\nmessage||It is quiet on the board for a moment. Then the stone cracks from the foot to the crown. Eat something first.\nwait|14\nhide|the stone king\nhide|king front\nshow|the Black King\nshow|clock lamp e\nplaysound|king music\nmessage||He never let anybody win. Blows glance off him as long as YOUR time is running. Strike the clock with the lamp over it: then HIS time runs, for eighteen seconds.
+prop kbishop else.defeat=signal||kbishopgone
+push at 0 0 h=0
+place Zone_Sound kmus at -92 -18 y=4 yaw=0
+prop kmus obj.name=king music
+prop kmus beh.hidden=1
+prop kmus sound.event=event:/music/music_boss
+prop kmus zone.radius=34
+prop kmus sound.volume=0.8
+prop kbtne if.use=signal|piecesdown\n!signal|kingdown\nstate|clock hand|closed\nstate|clock side|closed
+prop kbtne on.use=sound||event:/ui/click\nopen|clock side\nopen|clock hand\nhide|clock lamp e\nmessage||HIS time is running. Now!\nwait|18\nclose|clock hand\nshow|clock lamp w\nsound||event:/ui/click\nmessage||Your time. The lamp is on the other clock.
+place Zone_Trigger kstart at -78.5 -18 y=3.4 yaw=0
+prop kstart obj.name=white side
+prop kstart zone.radius=2.6
+prop kstart if.enter=signal|kingturned\n!signal|kingdare
+prop kstart on.enter=signal||kingdare\nsound||event:/ui/click\nmessage||The pendulum starts. On the other side of the board eight small ones stand up. They only move when you look away from them.\nwait|3\nshow|black pawns
+prop kbtne else.use=message||It ticks, but it is not this one's turn.
+prop kbtnw if.use=signal|piecesdown\n!signal|kingdown\nstate|clock hand|closed\nstate|clock side|open
+prop kbtnw on.use=sound||event:/ui/click\nclose|clock side\nopen|clock hand\nhide|clock lamp w\nmessage||HIS time is running. Now!\nwait|18\nclose|clock hand\nshow|clock lamp e\nsound||event:/ui/click\nmessage||Your time. The lamp is on the other clock.
+prop kbtnw else.use=message||It ticks, but it is not this one's turn.
+prop kboss on.defeat=signal||kingdown\nstopsound|king music\nhide|clock lamp e\nhide|clock lamp w\nshow|the fallen king\nsound||event:/wildlife/boss/boss_rumble\nmessage||The king lies down. He does it slowly, and by himself, as one does when one has understood the position. Under his foot there was a box.
+pop
+# --- five stones, and a sign -----------------------------------------------------------------------------------------------
+push at -52.20 -15.00 h=0
+call lg_box x=0 y=-4.1 z=0 w=4 h=1 d=3.4 al=kstep
+pop
+push at -56.75 -15.55 h=0
+call lg_box x=0 y=-4.1 z=0 w=4 h=1 d=3.4 al=kstep
+pop
+push at -61.30 -16.10 h=0
+call lg_box x=0 y=-4.1 z=0 w=4 h=1 d=3.4 al=kstep
+pop
+push at -65.85 -16.65 h=0
+call lg_box x=0 y=-4.1 z=0 w=4 h=1 d=3.4 al=kstep
+pop
+push at -70.40 -17.20 h=0
+call lg_box x=0 y=-4.1 z=0 w=4 h=1 d=3.4 al=kstep
+pop
+prop kstep obj.name=king stones
+prop kstep beh.move=0,4.9,0
+prop kstep beh.moveTime=6
+prop kstep beh.moveMode=switch
+prop kstep beh.rumble=0.6
+push at 0 0 h=0
+place Zone_Trigger kshore at -46 -14 y=2 yaw=0
+prop kshore obj.name=kshore
+prop kshore zone.id=the west beach
+prop kshore zone.radius=13
+prop kshore if.enter=quest|11\nstate|king stones|closed
+prop kshore on.enter=signal||kingturned\nsound||event:/wildlife/boss/boss_rumble\nopen|king front\nwait|4\nopen|king stones\nmessage||Something out in the bay, very big and very heavy, is turning round.
+pop
+island if.quest=!signal|kingturned
+island on.quest=signal||kingturned\nwait|25\nsignal||kingturned\nsound||event:/wildlife/boss/boss_rumble\nopen|king front\nwait|4\nopen|king stones\nmessage||Something out in the bay, very big and very heavy, is turning round.
+call hw_note x=-45.6 z=-10.5 yaw=270 al=ksign
+note ksign Sign by the Water | Leave him be. He is thinking.\n\nHe has been thinking since before there was a house here. I put him with his back to us, so that one can eat in peace.\nB. Q.
+call lg_paint al=kwhite c=#cfc6b0
+call lg_paint al=kblack c=#26262c
+call lg_paint al=krim c=#4a3524
+call lg_paint al=krookw c=#d8cfba
+call lg_paint al=krookb c=#2b2b33
+call lg_paint al=kwood c=#5b3a22
+call lg_paint al=kbrass c=#c9a24a
+call lg_paint al=kbtne c=#c9a24a
+call lg_paint al=kbtnw c=#c9a24a
+call lg_paint al=kblack2 c=#17171b
+call lg_paint al=kface c=#efe7d2
+call lg_paint al=kking c=#1d1d24
+call lg_paint al=kcore c=#1d1d24
+call lg_paint al=kfront c=#2c2c36
+call lg_paint al=kgold c=#b8933c
+call lg_paint al=kfall c=#1d1d24
+call lg_paint al=kfallg c=#b8933c
+call lg_paint al=kstep c=#6d6a63
+call lg_paint al=keyes c=#ff9a3c a=1.6 s=glow
 # --- loot and plants -------------------------------------------------------------------------------------------------------
 loot fifteenbox TitaniumIngot*6;TradeToken*15;Battery*3;CircuitBoard*3;HealingSalve_Good*3
 prop fifteenbox note.title=The Fifteenth Square
@@ -2593,6 +4034,9 @@ call lg_paint al=plamp0 c=#ffd27a s=glow
 call lg_paint al=plamp1 c=#ff9d6a s=glow
 call lg_paint al=plamp2 c=#fff0c0 s=glow
 call lg_paint al=l9b c=#ffc46a s=glow
+prop lm_below obj.name=Lamp
+prop lm_below light.group=below
+prop lm_below light.on=0
 prop lm_feast obj.name=Lamp
 prop lm_feast_b obj.name=Lamp
 prop lm_feast light.group=feast
@@ -2651,7 +4095,7 @@ step talk|Wren|1|One chair is empty. Wren has kept it for you
 step signal|road|1|Wren keeps looking out over the water, to the east. Before you go to bed: walk past the workshop and down to the little east beach
 step open|The Fifteenth Square|1|Walk out on the road of lamps, to the very end of it
 quest done=From out here you can see all of it at once: a long table full of people, and nobody is counting them. The lamp is burning in the window. Out on the jetty somebody is fishing without a hook. Tomorrow you can sail on, if you like. The bed is made, the hens have eaten, and the door is yellow, so that you can see it from far away.
-quest reward=TitaniumOre*6;Battery*2;TradeToken*10
+quest reward=TitaniumOre*6;Battery*2;TradeToken*10;DI_TrophyHouse*1
 quest2 title=Things Worth Keeping
 quest2 intro=There is a shelf in the sitting room with fourteen places on it.
 step2 open|Parcel from B. Quill|1|Open the parcel on the floor of the sitting room, below the shelf
@@ -2665,6 +4109,27 @@ step3 talk|Marit|1|Go down to the end of the jetty and stand with Marit for a mo
 step3 escort|Marit@supper|1|Walk Marit up to the long table on the lawn. She is not quick, and she stops to look back at the water
 quest3 done=Marit sits down at the end of the table, where she can still see the sea. Somebody passes her the bread. Out in the dark, something large breathes once more, and then goes on its way.
 quest3 reward=TradeToken*2;Rope*4
+quest4 title=Ready or Not
+quest4 intro=There was something under the floor. Go down and see what it is.
+step4 signal|dice14|1|Something is waiting for fourteen of something
+step4 signal|letter|1|There is a light under the floor. Go down the steps and read the letter on the bench
+step4 signal|counted|1|Put your forehead against the post beside the steps, and count to a hundred. Do it in the evening, when everybody is at the table
+step4 counter|found|14|Find them. All of them. They are somewhere on the island
+step4 signal|wrenfound|1|One is missing, and it is Wren. She is where he always looked first
+step4 reach|lawnend|1|Go down to the long table
+quest4 done=He did get to a hundred in the end. It only took a few more people than he had thought. The dice are lying on the shelf, all fourteen of them, and Wren has begun to count. You had better run.
+quest4 reward=TradeToken*10;TitaniumIngot*2
+quest4 secret=1
+quest5 title=His Move
+quest5 intro=You are standing on a chessboard, and it is the other side that begins.
+step5 signal|kingdare|1|Go over to the board in the bay, and stand on the white side
+step5 signal|pawnsdown|1|Eight black pawns. They only move while you look away from them
+step5 signal|piecesdown|1|Two knights that leap and two bishops that fly. Something to eat stands by the bridge
+step5 signal|kingdown|1|The Black King. Strike the clock with the lamp over it: he can only be hurt while HIS time is running, eighteen seconds at a time. Leave him alone and he is whole again
+step5 open|The King's Box|1|Open the box that he was standing on
+quest5 done=He has lost. It has taken a while. There are four figures cut into the wood on the inside of the lid, by somebody with a pocket knife and very little room, and the Receiver has begun to hum.
+quest5 reward=TitaniumIngot*8;TradeToken*15
+quest5 secret=1
 # --- under the water: The Old House ----------------------------------------------------------------------------------------
 clear at -72.7 42 r=13 all
 call hw_sunkhouse x=-72.7 z=42 h=-9 yaw=120 rn=3 a=oldhousewalls chest=oldhousechest air=oldhouseair bub=oldhousebub dal=oldhousedoor
@@ -2710,6 +4175,9 @@ pop
 push at 0 15 h=9 yaw=0
 place Pickup_Landmark_Plastic3_Land - at -0.5 -4.1 y=3.80 drop yaw=104
 pop
+push at 0 15 h=9 yaw=0
+place "Pickup_Landmark_Scrap 2_Land" - at 5.6 -4.2 y=0.60 drop yaw=235
+pop
 # --- end house piles ---
 # --- roof ends (gablefix.py) ---
 push at 0 0 h=0
@@ -2736,6 +4204,40 @@ place Placeable_Clock_Basic - at -74.35 41.53 h=-9.050 sit yaw=30
 place Placeable_Wardrobe - at -71.68 42.25 h=-9.050 sit yaw=210
 place Placeable_ToyRobot - at -71.20 39.80 h=-9.050 sit yaw=320
 # --- end interiors ---
+# --- the golden die (dice.py) ---
+push at -19.05 -13.1 h=7.5 yaw=24
+call lg_box x=0 y=0.12 z=0 w=0.24 h=0.24 d=0.24 al=gdie
+call lg_disc x=0.000 y=0.241 z=0.000 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=-0.062 y=0.241 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=0.062 y=0.241 z=0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=-0.062 y=0.241 z=0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=0.062 y=0.241 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=0.000 y=0.120 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.000 y=0.120 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=-0.062 y=0.058 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=-0.062 y=0.182 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.062 y=0.182 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.062 y=0.058 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.121 y=0.058 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+call lg_disc x=-0.121 y=0.182 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+call lg_disc x=0.121 y=0.182 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+call lg_disc x=-0.121 y=0.058 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+place Story_Light gdiel at 0 0 y=0.6
+prop gdiel light.bare=1
+pop
+call lg_paint al=gdie c=#f2b81e
+call lg_paint al=gdiep c=#5a3208
+prop gdiel light.power=0.4
+prop gdiel light.on=1
+prop gdie obj.name=golden die
+prop gdiep obj.name=golden die
+prop gdiel obj.name=golden die
+prop gdiep col.mode=none
+prop gdie beh.use=Pick up the golden die
+prop gdie if.use=!signal|gdie
+prop gdie on.use=signal||gdie\nhide|golden die\ngive||story:lgdie*1\nsound||event:/ui/click\njournal|Golden Die, XXI|Twenty-one. This one isn't a present, it is a key. All of them are. Somebody will have kept a place for them.\nwait|2.5\nmessage||It is wrapped in a twist of brown paper with XXI on it. Inside the paper it says: "Twenty-one. This one isn't a present, it is a key. All of them are. Somebody will have kept a place for them."
+story lgdie|Golden die|TradeToken|A small golden die, wrapped in brown paper. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
+# --- end golden die ---
 # hanging rocks
 clear at -17.5 45.0 r=1.2 all only=^SmallBoulder2\b
 clear at -7.0 33.9 r=1.2 all only=^SmallBoulder2\b

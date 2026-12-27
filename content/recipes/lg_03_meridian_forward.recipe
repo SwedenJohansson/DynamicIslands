@@ -2130,7 +2130,7 @@ step read|Who Set Off the Rocket|1|Somebody answered from the pine hill. From th
 step signal|bowopen|1|A lever with a red ribbon stands beside the note, and its wire goes down to the ship. Pull it, and watch her bow
 step open|Fourteen Birthdays|1|The whole bow of the Meridian has opened. Go down the hill, and in through the front of the ship
 quest done=Eight cups and seven names. Someone who was never on the passenger list has been sleeping in cabin four.
-quest reward=Plank*10;Nail*10;Bolt*3;Cooked_Mackerel*2
+quest reward=Plank*10;Nail*10;Bolt*3;Cooked_Mackerel*2;DI_TrophyLiner*1
 # --- paint -----------------------------------------------------------------------------------------------------------------
 call lg_paint al=bowrN c=#8f2f2a
 call lg_paint al=bowrS c=#8f2f2a
@@ -2451,4 +2451,38 @@ clear at 23.0 0.6 r=1.2 all only=^TreeLog_01\b
 clear at 12.0 59.8 r=1.2 all only=^TreeLog_01\b
 # zipline paths
 clear from -15.6 -3.1 to -13.4 17.0 r=0.6 all body only=Tree(?!Log|_Stump)
+# --- the golden die (dice.py) ---
+push at 68.5 12.0 ground yaw=24
+call lg_box x=0 y=0.12 z=0 w=0.24 h=0.24 d=0.24 al=gdie
+call lg_disc x=0.000 y=0.241 z=0.000 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=-0.062 y=0.241 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=0.062 y=0.241 z=0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=-0.062 y=0.241 z=0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=0.062 y=0.241 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=0.000 y=0.120 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.000 y=0.120 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=-0.062 y=0.058 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=-0.062 y=0.182 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.062 y=0.182 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.062 y=0.058 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.121 y=0.058 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+call lg_disc x=-0.121 y=0.182 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+call lg_disc x=0.121 y=0.182 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+call lg_disc x=-0.121 y=0.058 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+place Story_Light gdiel at 0 0 y=0.6
+pop
+call lg_paint al=gdie c=#f2b81e
+call lg_paint al=gdiep c=#5a3208
+prop gdiel light.power=0.4
+prop gdiel light.bare=1
+prop gdiel light.on=1
+prop gdie obj.name=golden die
+prop gdiep obj.name=golden die
+prop gdiel obj.name=golden die
+prop gdiep col.mode=none
+prop gdie beh.use=Pick up the golden die
+prop gdie if.use=!signal|gdie
+prop gdie on.use=signal||gdie\nhide|golden die\ngive||story:lgdie*1\nsound||event:/ui/click\njournal|Golden Die, X|Ten. Now you have used up all your fingers. From here on you will have to count on other people.\nwait|2.5\nmessage||It is wrapped in a twist of brown paper with X on it. Inside the paper it says: "Ten. Now you have used up all your fingers. From here on you will have to count on other people."
+story lgdie|Golden die|TradeToken|A small golden die, wrapped in brown paper. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
+# --- end golden die ---
 save The Meridian Forward

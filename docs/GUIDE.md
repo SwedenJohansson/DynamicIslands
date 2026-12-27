@@ -114,6 +114,7 @@ First: [Three things you can make](#three-things-you-can-make) (island, world pl
    - [9.5 Islands while sailing](#95-islands-while-sailing)
    - [9.6 The level up system](#96-the-level-up-system)
    - [9.7 Spawn to raft: the way out when you are stuck](#97-spawn-to-raft-the-way-out-when-you-are-stuck)
+   - [9.8 The chessboard](#98-the-chessboard)
 10. [Settings files](#10-settings-files)
 11. [Console commands](#11-console-commands)
 12. [Limitations: what can't be changed](#12-limitations-what-cant-be-changed)
@@ -1853,6 +1854,35 @@ are copies of Raft's own hats and trophies in a colour of their own, so they loo
 They are in **Add items...** like any item, and the loot preset **Cosmetics** puts the Admiral's hat and the Golden
 shark trophy in a chest. Worlds keep them like Raft's own items (worn, in chests, placed).
 
+**Trophies for the raft.** Twenty small things with models of their own, half a metre to a metre high, to put on the raft's floor
+or on a table and look at. Many of them move, and some light up at night. Like the cosmetic rewards they are never crafted or
+learned. *The Long Game* gives fourteen, one for each island a player finishes, and six more are hidden on islands:
+
+| Trophy | What it looks like | How you get it |
+|---|---|---|
+| The snake's ladder (`DI_TrophyLadder`) | A green snake wound round a small golden ladder | The Long Game, for finishing an island |
+| The tightrope walker (`DI_TrophyWalker`) | A little man with a long pole on a rope; he sways | The Long Game, for finishing an island |
+| Liner in a bottle (`DI_TrophyLiner`) | An ocean liner in a bottle, rolling on its own waves | The Long Game, for finishing an island |
+| The straw man who counts (`DI_TrophyStraw`) | A straw man keeping count on a slate | The Long Game, for finishing an island |
+| The smallest theatre (`DI_TrophyStage`) | A tiny theatre with a red curtain and an onion on the stage; lit at night | The Long Game, for finishing an island |
+| Ghost in a jar (`DI_TrophyGhost`) | A pale ghost floating in a corked jar; glows | The Long Game, for finishing an island |
+| The tin moon (`DI_TrophyMoon`) | A riveted moon of tin on a chain, a star beside it; glows at night | The Long Game, for finishing an island |
+| Yesterday's snow globe (`DI_TrophyGlobe`) | A cabin in a glass globe where it always snows; its windows light up at night | The Long Game, for finishing an island |
+| The deep lamp (`DI_TrophyHelmet`) | An old diver's helmet with a lamp inside | The Long Game, for finishing an island |
+| The last pawn (`DI_TrophyPawn`) | A big red pawn on a round game board that slowly turns | The Long Game, for finishing an island |
+| The white queen (`DI_TrophyQueen`) | A white chess queen between two burning candles | The Long Game, for finishing an island |
+| The whale's tail (`DI_TrophyWhale`) | A whale's tail that beats in a barrel of sea water | The Long Game, for finishing an island |
+| The quiet table (`DI_TrophyTea`) | A small table laid for tea; the cup steams | The Long Game, for finishing an island |
+| Somewhere to stay (`DI_TrophyHouse`) | A white house with a red roof, its chimney smoking; lit at night | The Long Game, for finishing an island |
+| The clockwork gull (`DI_TrophyGull`) | A wooden gull on a clockwork box that beats its wings | Hidden on an island |
+| Storm in a bottle (`DI_TrophyStorm`) | A cloud over a rough little sea in a bottle; it flashes at night | Hidden on an island |
+| The music box (`DI_TrophyDancer`) | A dancer turning in a music box: press **E** for a tune | Hidden on an island |
+| The buoy that lost (`DI_TrophyArm`) | A tentacle wrapped round a buoy; the lamp is on at night | Hidden on an island |
+| A very small volcano (`DI_TrophyVolcano`) | A volcano on its own island, with glowing lava and smoke | Hidden on an island |
+| The night geode (`DI_TrophyGeode`) | A split stone full of purple crystals that glow at night | Hidden on an island |
+
+Island makers can give any of them too: they are in **Add items...**, and the loot preset **Trophies** puts the six hidden ones in a chest.
+
 **The abandoned raft crate.** "Loot & chests" also has Raft's own **Abandoned raft crate**: the box you grab on the
 small abandoned rafts that drift by in Raft. In a world it works as there: a player takes it whole (look at it, **E**) and
 gets a handful of random items from Raft's own loot for those rafts - now and then a cooking recipe or a mystery package.
@@ -2268,7 +2298,8 @@ Select any object → **Behaviour & events...**. No code needed:
   after `count|found|+1` turns the statue one step further each time. The new place is kept. Don't use it on an
   object that spins, bobs or moves by itself. A creature spot's **Guarded while** lines (`boss.shieldIf=state|Feeder|open`,
   the behaviour window's checks) keep players' weapons glancing off its animals while all of them hold: a boss
-  guarded while its feeder runs - close the feeder (or blast it, **hurt creatures**) to fight it.
+  guarded while its feeder runs - close the feeder (or blast it, **hurt creatures**) to fight it. In a recipe, `boss.heal=20` on the
+  spot makes a boss whole again (and its boss phase start anew) once no living player has been within 32 m of it for 20 seconds.
 - **Comes closer while nobody looks** (the object panel's **Lure and carry** group, `beh.stalk=Stand here|15|2.5|12`): a
   doll, a scarecrow, a statue that moves when your back is turned. Place some spots where it may stand and give them all
   one name (trigger zones without a message do: players don't see them). Every 15 seconds the count ends, and the object
@@ -2403,6 +2434,14 @@ only a way out, and there is no way back: an item taken out no longer counts for
 - Story items show with their picture, name and description; when a check **uses one up**, it leaves the journal.
 - A quest step **Collect** or **Find pages** counts what the journal holds, also what was found before the
   quest.
+
+**Things to find all over a storyline.** Give every island the same story item, with the same id, and say how many there are at the end of
+its `story` line in a recipe: `story shell|Shell|Placeable_Shell|One of five.|of=5`. Finding one says "Shell: 2 of 5", the quest book's
+**Found items** counts them, and once the first is found each island's page tells whether one is still hidden there. A lock that wants all
+of them is a **take** check with a number: `take|story:shell|5`.
+
+**A secret quest.** One of the **further quests** can have the tick **A secret: nobody is told of this quest until its first step is done**.
+Make the first step a signal that something odd on the island sends. (In a recipe: `quest3 secret=1`, after its steps.)
 
 **Story sets** place a ready piece of a story in one step: **a locked door and its key** (in a chest with a note),
 **a trail of notes** leading to a hidden chest, **a treasure map** (a bottle gives the map; the X digs up a chest
@@ -3343,6 +3382,7 @@ or a click outside closes the list).*
 | **WHERE** | Ahead of the raft, near an island, on the Receiver, or by chance while sailing; then the **metres** (50 to 5000). For "near an island", also the **direction** (a ▼ list: Any way, North, North-east...) and **of** which island (empty = the island where the WHEN happened) |
 | **DOT** | When the island's dot shows on the Receiver's radar: **Always** (the default, as Raft's story islands), or only once the player has the **Motor wheel**, **Steering wheel** or **Engine controls** blueprint. Until then the island comes straight ahead of the raft (a player without an engine can still reach it) and has no dot; after it, a "near" island takes its place to the side. Check calls a blueprint Raft doesn't have a problem |
 | **ENGINE** | The tick box **the raft needs an engine to get there** (for an island near another or on the Receiver). The island lies **against the wind**: sails only ever carry a raft the way the sea drifts, an engine drives it anywhere. Until there is an engine on the raft the island waits, and players who tune in to it read what they still need: the engine (and on which island its plans are), a steering wheel and fuel - planks or biofuel. Build it, and the island comes. Give the engine's plans on an island before it, about halfway to two thirds into the story: Check calls it a problem when no island does |
+| **AFTER THE END** | The tick box **the story is over without this island**. The ending page and the credits come once all the other islands are done, and the quest book has no tab for this one before it has come. For something hidden behind the finished story: let it come by a quest or a signal players only get to after the end |
 | **TELL** | The message every player sees when the island appears (up to 160 letters) (with how far and which way it is), and the island's name **on the Receiver** (up to 18 letters). Both optional |
 | **STORY** | World plans only: **side quest** (the journal) or **main story** (Raft's notebook) - the island's place in the story (a ▼ list: side quest, main story first, after or in place of one of Raft's story islands, or beside Raft's story) and, for the main story, **next coordinates when** ([6.5](#65-your-islands-in-rafts-story-the-receiver)). A main story island's WHERE is always **On the Receiver** |
 | **NOTEBOOK** | Main story only: the island's **tab title**, **tab colour** (a ▼ list of Raft's nine: Pink, Sand, Purple, Teal, Olive, Red, Green, Blue, Light blue; **Automatic colour** takes one by the island's place in the story) and the **first page** intro in Raft's notebook |
@@ -3584,7 +3624,7 @@ rule = id | what | when | where | message | Receiver name
 |---|---|
 | what | `island:<saved island>`, `type:<map type>`, `pool`, `oneof:<island>, <island>, ...` |
 | when | `start`, `km:<km>`, `day:<day>` (`km:<km>:again`, `day:<day>:again` = again until done, [7.4](#74-everything-a-rule-can-do)), `later:<days>` or `later:<from>-<to>` (days after the story island before it), `quest:<island>` (`quest:<island>:2` for its quest 2), `step:<island>:<steps>`, `zone:<island>:<zone>`, `visit:<island>`, `rule:<rule id>`, `signal:<island>:<signal>` |
-| where | `ahead:<m>`, `near:<island>:<m>:<direction>`, `receiver:<m>`, `sailing:<m>`. In `near`, `self` = the island where the WHEN happened (the window writes it when **of** is empty); the direction can also be degrees. End with `:needs=<blueprint>` (`engine`, `steering`, `controls` or a Raft item name, e.g. `near:self:700:east:needs=engine`) to hold the Receiver dot and the side placing until the player has that blueprint (the DOT choice). `:engine=yes` at the end of `near` or `receiver` = the raft needs an engine to get there (the ENGINE tick box): the island waits for an engine on the raft and then lies against the wind |
+| where | `ahead:<m>`, `near:<island>:<m>:<direction>`, `receiver:<m>`, `sailing:<m>`. In `near`, `self` = the island where the WHEN happened (the window writes it when **of** is empty); the direction can also be degrees. End with `:needs=<blueprint>` (`engine`, `steering`, `controls` or a Raft item name, e.g. `near:self:700:east:needs=engine`) to hold the Receiver dot and the side placing until the player has that blueprint (the DOT choice). `:engine=yes` at the end of `near` or `receiver` = the raft needs an engine to get there (the ENGINE tick box): the island waits for an engine on the raft and then lies against the wind. `:extra=yes` = the story is over without this island (the AFTER THE END tick box) |
 
 Two more parts put an island into the main story: `| first` / `after:<story island or rule id>` / `instead:<story island>` / `beside`
 and when it's done: `quest`, `visit`, `step:<n>`, `zone:<zone>`, `signal:<signal>`, `note:<note number or title>` (empty: its quest, or reaching it). Prefer the note's title (`note:Letter addressed to your raft`, any case): a note's number is its place in the island file and changes when the island is saved again with things added or taken away. A number that is no note with a text on the island any more is not a dead end: on an island with one note, reading that note finishes the step; otherwise the island's quest does (the log says `its note '...' is no note with a text on ...`). The plan check reports a title no note has, or a stale number, for a rule beside Raft's story too (its done-when marks its notebook chapter done). Three more parts style its notebook tab: `| tab title | tab colour | tab intro`; the colour is a number, 1 pink, 2 sand, 4 purple, 5 teal, 6 olive, 7 red, 8 green, 9 blue, 10 light blue (there is no 3; empty or 0 = by the island's place in the story). Other lines: `description = ...`, `storyending = ...` (the last page; `\n` = a new line), `endingtitle = ...` and `credits = ...` (the credits' title and the makers' names, `\n` between names),
@@ -3763,13 +3803,14 @@ an explanation. **Raft's own** puts every setting back to plain Raft; **Defaults
 | Group | What it does |
 |---|---|
 | **World rules: monster difficulty** | How tough monsters are in this world: Timid, Normal, Fierce, Savage or Nightmare (see [section 9.2](#92-world-rules-monster-difficulty-and-build-cost)) |
+| **World rules: hunger and thirst** | How fast food and water run down: 10 % slower up to 25 % faster, Raft's own by default (see [section 9.2](#92-world-rules-monster-difficulty-and-build-cost)) |
 | **World rules: build cost** | How many more materials the build menu costs: Raft's own up to +100 %, rounded (never below Raft's own) |
 | **Rare animal looks** | How often cluckers, goats and llamas come with a rare look: Normal (Raft's own), More or Lots, with three new looks per animal (see [section 9.2](#92-world-rules-monster-difficulty-and-build-cost)) |
 | **World randomizer** | A normal Raft world made different: a ▼ list with Off, Light, Normal or Wild (each says what it means), and which parts take part (lit parts are on: click a part to switch it off; see [section 9.3](#93-the-world-randomizer)) |
 | **Extra options** | More ways to play Raft again, for players who know it by heart: each switched **ON** or off with its own button (below) |
 | **Islands while sailing** | Which of your islands (and which kinds of new islands) turn up by chance while you sail in this world: **CHOOSE ISLANDS...** opens the list (below) |
 
-**Raft's own** sets monsters to Normal, the build cost to Raft's own, rare animal looks to Normal, the randomizer to Off and every extra option to
+**Raft's own** sets monsters to Normal, hunger and thirst and the build cost to Raft's own, rare animal looks to Normal, the randomizer to Off and every extra option to
 off, the level up system and the head start raft too (it leaves the islands while sailing and their gap as you chose them, and those two don't count as changed settings: the button can read `Raft's own` while some islands are left out). The line at the bottom of the window sums up what the world will get. Nothing is
 final until you click **Create** in the New Game box.
 
@@ -3795,6 +3836,7 @@ The host can also change every group with a console command (F10):
 | Group | Show it | Change it (host) |
 |---|---|---|
 | Monster difficulty | `Monsters` | `Monsters savage` |
+| Hunger and thirst | `HungerRate` | `HungerRate -5` |
 | Build cost | `BuildCost` | `BuildCost 25` |
 | Rare animal looks | `AnimalLooks` | `AnimalLooks lots` |
 | World randomizer | `Randomizer` | `Randomizer wild`, `Randomizer -alphas +bosses` |
@@ -3808,6 +3850,7 @@ already in the world is taken away. What each one does from the moment it change
 | Setting | In a world already under way |
 |---|---|
 | Monster difficulty | At once, on the next hit - monsters already out too |
+| Hunger and thirst | At once |
 | Build cost | The build menu at once; a block built before gives back what it cost when it was placed |
 | Rare animal looks | Animals that come from now on; an animal already out keeps its look |
 | Regrow days (F10 `RegrowDays`) | Counts from the next time an island loads; an island's own rule still wins |
@@ -3869,6 +3912,14 @@ In Peaceful monsters leave you alone (only Raft's Varuna Point and Utopia bosses
 | Nightmare | Overlapping plates of bone armour with embers glowing under them, and lit red eyes |
 
 It holds for sharks, warthogs, pigs, bears and polar bears, hyenas, rats, screechers, puffer fish, angler fish and roaches.
+
+#### Hunger and thirst
+
+The slider **Hunger and thirst**, under Monster difficulty, sets how fast food and water run down: **10 % or 5 %
+slower**, **Raft's own** (0 %, the default: nothing is changed), or **5, 10, 15, 20 or 25 % faster**. Food and drink
+fill the bars as much as in Raft. With the level up system, the points spent on Hunger and Thirst work on top. It is the
+host's for every player, also players who join later; the host can change it in a world (Esc → Custom Islands, or
+`HungerRate -5`, one of the eight values). At the main menu the command sets the choice for the next new world.
 
 #### Build cost
 
@@ -4661,6 +4712,25 @@ is taken to the raft and the quests stay as they are. The button is greyed out w
 or on a zipline. If no raft floor is found at that moment, the box still opens and **Spawn to raft** tells you why
 it can't move you. (Until 11-24 this was a **SPAWN TO RAFT** button in Raft's own Esc menu.)
 
+### 9.8 The chessboard
+
+The **Chessboard** is in Raft's own crafting menu, with the chairs and tables, in every world and from the start: 20 planks, 5 scrap, 5 plastic and 5 stone. Put it on a table (or on the floor) and place chairs at it, facing the board; a stool may stand any way round.
+
+- **To play**, two players sit down at different sides of the board, opposite each other or round a corner. The game opens for both by itself.
+  Alone, you only see that it waits for somebody.
+- **Whoever sat down first plays white.** The colour belongs to the chair: if you two swap seats, you play the other's pieces.
+- **Click a piece** to see where it may go, then click one of those squares. The window shows whose turn it is, the last move,
+  check, and the pieces taken. All the rules of chess hold: castling, en passant, a pawn that becomes another piece, and a draw
+  when nobody can win, after fifty moves without a capture or a pawn move, or when a position comes back for the third time.
+- **Continue later** (or Esc) closes the window for both and keeps the game. While you both still sit there, a click opens it again;
+  standing up or leaving the game keeps it too. It is saved with the world: sit down on the same two chairs to go on.
+- **Reset** starts over, if the other player says yes. After the end there is **New game**.
+- **More chairs, more games:** each pair of chairs has a game of its own, so four players can play two games at one board. The pieces
+  on the board show the game played on last.
+- **Move or take away one of the two chairs, or the board, and that game is gone.**
+
+`Chess` in the console lists the boards and their games.
+
 ---
 
 
@@ -4731,6 +4801,7 @@ there means plain Raft.
 |---|---|---|---|
 | `monsters` | `timid`, `normal`, `fierce`, `savage`, `nightmare`; `easy`, `moderate`, `hard`, `impossible` or 0-4 are read too | The monster difficulty the next new world starts with | **Monster difficulty** in World settings, when you press **Create**; `Monsters <level>` in the main menu, at once |
 | `rarelooks` | 0-2 (Normal, More, Lots) | How often animals have a rare look in the next new world | **Rare animal looks** in World settings (Create); `AnimalLooks <level>` in the main menu |
+| `hungerrate` | -10, -5, 0, 5 ... 25 | How many % faster (below 0: slower) food and water run down in the next new world | **Hunger and thirst** in World settings (Create); `HungerRate <%>` in the main menu |
 | `buildcost` | 0-100 | How many % more the build menu costs in the next new world | **Build cost** in World settings (Create); `BuildCost <0-100>` in the main menu |
 | `options` | The extra options that are on, separated by commas: `ghostrafts`, `privatestorage`, `longvoyage`, `ironraft`, `sharedxp`, `nightdanger`, `dailyquest`, `rogueshark`, `barrels`, `stormdays`, `traderraft`, `upgrades`, `stormseas`, `ufo`, `glowsea`, `lightning`, `ghostship`, `whalebreach`, `fogbanks`, `kraken`, `fogsight`, `mirrorislands`, `minimap`, `fullerislands` | The extra options the next new world starts with | The option buttons in World settings (Create); `WorldOptions +option -option` in the main menu |
 | `levels` | `on`, `off` | The level up system in the next new world | **Level up system** in World settings (Create); `Levels on` / `Levels off` in the main menu |
@@ -4817,6 +4888,7 @@ Press **F10** for RML's console.
 | `WorldIslands` / `WorldIslands -<island>` / `+<island>` / `all` | World or main menu | Which islands turn up by chance while sailing in this world / leave one out, let it take part again, all of them (host; also `type:<map type>`; at the main menu: the next new world). A player who joined sees the host's list, and changing it says only the host chooses |
 | `WorldIslandsGap` / `WorldIslandsGap <min>-<max>` | World or main menu | How often random islands come: one after every min-max of Raft's own islands met (default 3-6; min 2-20, max 4-50) / change it (host; at the main menu: the next new world) |
 | `Monsters` / `Monsters <level>` | World or main menu | The monster difficulty / change it (host; at the main menu: the next new world). The level is `timid`, `normal`, `fierce`, `savage` or `nightmare`; `easy`, `moderate`, `hard` and `impossible` (the words the levels were first called: they mean timid, fierce, savage and nightmare) and the numbers 0-4 (timid to nightmare) work too; any other word is refused and the five are listed |
+| `HungerRate` / `HungerRate <%>` | World or main menu | Hunger and thirst / change it (host; at the main menu: the next new world): `-10`, `-5`, `0`, `5`, `10`, `15`, `20` or `25` |
 | `BuildCost` / `BuildCost <0-100>` | World or main menu | The build cost / change it (host; at the main menu: the next new world). Any whole number from 0 to 100, with or without `%` (`BuildCost 25%`); the slider in World settings moves in steps of 5 |
 | `AnimalLooks` / `AnimalLooks <level>` | World or main menu | Rare animal looks and the looks tamed per animal / change it (host; at the main menu: the next new world). The level is `Normal`, `More`, `Lots` or 0-2 |
 | `SkipStep` | World (host) | Stuck on a quest? The current quest's step counts as done and the quest moves on (a collect step's story items, through the shown object that gives them when there is one, or a signal step's signal given first, a read, reach or talk step's note, zone or islander set off, an open step's chest opened, a set or light-up step's set or lights done, a counter step's objects used and its count made up; the last step finishes the quest). The same as **Esc > Custom Islands > Skip current quest step**, without the question. No quest under way: "No quest in progress" |
@@ -4826,6 +4898,7 @@ Press **F10** for RML's console.
 | `UpgradeTable` | World | The upgrade research table (option Extra upgrades): what this world has researched and learned there |
 | `RogueShark` / `RogueShark spawn` / `RogueShark giant` | World | The rogue shark (option Rogue shark): alive or not, giant or not, and the day before which none comes / one now, or a giant one now (host) |
 | `Barrels` / `Barrels roll <index> [<to>]` | World | The barrels in the sea now and which are silver or golden (option Silver & golden barrels) / what the barrel with that index is in this world (with `<to>`: the silver and golden ones in the range) |
+| `Chess` | World | The chessboards on the raft and the games kept on them |
 | `BlueprintBarrels` | World (host) | The blueprints left behind on islands the players have been to, and the blue barrels in the sea that carry one |
 | `StormSeas` / `StormSeas break` | World | The weather now, the raft's rocking, the storms counted, the floors broken and the edge foundations (option Storm seas) / (host, for tests) break an edge floor now |
 | `StormDays` / `StormDays roll <from> <to>` | World | Whether today is a storm day, the next one, the weather and the shark's factor (option Storm days) / the storm days between two days |

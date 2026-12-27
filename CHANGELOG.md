@@ -10,9 +10,26 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **Hunger and thirst** (world setting): in World settings, next to Monster difficulty, food and water can run down 10 % or 5 %
+  slower, or 5 to 25 % faster. Raft's own (0 %) is the default. The host can change it in a world (Esc > Custom Islands, or
+  `HungerRate`) ([guide 9.2](docs/GUIDE.md#92-world-rules-monster-difficulty-and-build-cost)).
+- **Chess** (players): a **Chessboard** in Raft's crafting menu, in every world, from the start (20 planks, 5 scrap, 5 plastic, 5 stone). Put it on a table or the
+  floor with chairs at it. When two players sit down on different sides, the game opens: real chess, with the moves of a piece shown when
+  you click it. Whoever sat first plays white, and the colour belongs to the chair: swap seats and you play the other's pieces.
+  **Continue later** keeps the game, also when the world is saved and loaded; **Reset** asks the other player. Four chairs, two games at
+  once ([guide 9.8](docs/GUIDE.md#98-the-chessboard)).
+- **Trophies for your raft**: twenty new things to put on the raft and look at, such as a tin moon that glows at night, a ghost in a jar
+  and a music box that plays. You get one for each island you finish in The Long Game, and six more are hidden on islands
+  ([the list](docs/GUIDE.md#53-chests-and-loot)).
 - **Gates, lids and drawbridges** (island makers): an object that opens and closes can now tip over and swing round a hinge, any other
   object on the island, so all the pieces of a big door, a lid or a bridge move as one. A heavy one can make the ground shake. New
   particles for the moment something is won: confetti ([guide 6.2](docs/GUIDE.md#62-behaviour-and-events)).
+- **Things to find all over a storyline** (island makers): a story item can be one of a set, `|of=5` at the end of its line. Finding one
+  says "2 of 5", and the quest book tells on which islands one is still hidden ([guide 6.3](docs/GUIDE.md#63-story-items-and-story-sets)).
+- **Secret quests** (island makers): a further quest with the tick **A secret** is listed nowhere until its first step is done.
+- **After the end** (island makers): the tick **the story is over without this island** on a storyline rule. The ending and the credits
+  come without it, and the quest book is silent about it before it has come ([guide 7.3](docs/GUIDE.md#73-a-rule-card-part-by-part)).
+- **Bosses that heal** (island makers): `boss.heal=20` on a creature spot: left alone for 20 seconds, the boss is whole again.
 - **Ghosts to talk to** (island makers): a story character can be a ghost, pale and see-through, with one tick.
 - **The raft's engine matters now** (players and island makers): in all 16 storylines the engine's and the steering wheel's plans are found
   about 55-65 % of the way in, and the islands after that lie against the wind: sails can't take a raft there, an engine can.

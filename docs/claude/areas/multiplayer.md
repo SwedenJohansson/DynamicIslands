@@ -60,10 +60,11 @@ Fields: `Ids`, `Names`, `Hashes`, `Offsets`, `States`, `Labels`, `Rules`, `FullL
 | 38 `AlphaHealth` | host -> clients | an animal turned alpha (Big Bruce too), sent once by `CreatureSpawner.SendHostHealth` after `ApplyStats`: `Index` object index, `Offsets` { max, health }; `CreatureSpawner.HostHealth` sets it exactly (or keeps it 60 s for `MatchHealth` when the animal isn't there yet) |
 | 50 `Monsters` | host -> clients, joiners | the mod's own monsters: `Data` `objectIndex:monster:awake:max health:health;...` (`MonsterNet.OnMonsters`; kept until the animal is here, either comes first) |
 | 51 `MonsterAct` | host -> clients | `Index` object index, `Count` what it does (0-9 an attack, 20-29 where it comes down, 100-104 awake, asleep, froze, thawed, noticed), `Offsets` x, y, z |
+| 53 `Chess` | host <-> clients, joiners | the chessboards (`ChessGames`): client -> host `Name` move/later/open/reset/yes/no/new, `Data` the game's id, `Hash` the move (`e2e4`, `a7a8q`), `Index` moves made before it; host -> clients `game` (`Data` = the `@chess` line plus white id, black id, open, who asks for a reset), `gone` (id), `all` (joiner, a line a game). The host answers a wrong move with the game as it is |
 | 21 `CreatureSpots`, 22 `ObjectHarvest` | host -> clients; via host | `Data` `objectIndex:islandId:spot;...`; `Ids` island, active, yield, `Index` ordinal, `Count` day (host sets its own) |
 
 ## Where to change X
-- New kind: a const in `IslandNetMessage` (1-29, 33-42 and 50-51 are taken, 30-32 unused; the next free one is 43), a send helper in `IslandNetwork`, a `case` in `IslandNetwork.OnMessage`.
+- New kind: a const in `IslandNetMessage` (1-29, 33-42 and 50-53 are taken, 30-32 unused; the next free one is 43), a send helper in `IslandNetwork`, a `case` in `IslandNetwork.OnMessage`.
 - State a joining player needs: the `JoinPart` list in `OnMessage` case `SyncRequest`, plus a broadcast on change.
 - Island list fields: `IslandsMessage` and `ReceiveIslands`. Files: `ResolveFile`, `SendFile`, `ReceiveChunk`.
 - One-player-only things: `Claims.May`, `Claims.HostGrant`. Shared settings: `WorldRules.HostSettingsData`, `HostSettingsFrom`.

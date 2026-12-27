@@ -1658,7 +1658,7 @@ step signal|giftopen|1|Something very big has landed in the ring, under the tent
 step open|The Top Hat|1|Open the chest that was inside
 step read|Gone Baking|1|Read the note beside the top hat
 quest done=The show went on. Somebody has already coiled up the good rope, and the next board is the one Barnaby Quill kept putting off.
-quest reward=Rope*10;Scrap*6;Bolt*2;Cooked_Salmon*2
+quest reward=Rope*10;Scrap*6;Bolt*2;Cooked_Salmon*2;DI_TrophyWalker*1
 call lg_paint al=gredN c=#c8221e
 call lg_paint al=gwhiteN c=#fff3d6
 call lg_paint al=ggoldN c=#e0ac2c
@@ -1867,4 +1867,38 @@ clear at -24.3 -35.1 r=1.2 all only=^Log\b
 clear from -31.0 19.4 to -4.6 35.4 r=0.6 all body only=Tree(?!Log|_Stump)
 clear from 17.8 36.8 to 39.0 13.6 r=0.6 all body only=Tree(?!Log|_Stump)
 clear from 39.6 -3.0 to 11.6 -28.6 r=0.6 all body only=Tree(?!Log|_Stump)
+# --- the golden die (dice.py) ---
+push at -38.95 1.65 ground yaw=24
+call lg_box x=0 y=0.12 z=0 w=0.24 h=0.24 d=0.24 al=gdie
+call lg_disc x=0.000 y=0.241 z=0.000 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=-0.062 y=0.241 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=0.062 y=0.241 z=0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=-0.062 y=0.241 z=0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=0.062 y=0.241 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=0.000 y=0.120 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.000 y=0.120 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=-0.062 y=0.058 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=-0.062 y=0.182 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.062 y=0.182 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.062 y=0.058 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.121 y=0.058 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+call lg_disc x=-0.121 y=0.182 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+call lg_disc x=0.121 y=0.182 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+call lg_disc x=-0.121 y=0.058 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+place Story_Light gdiel at 0 0 y=0.6
+pop
+call lg_paint al=gdie c=#f2b81e
+call lg_paint al=gdiep c=#5a3208
+prop gdiel light.power=0.4
+prop gdiel light.bare=1
+prop gdiel light.on=1
+prop gdie obj.name=golden die
+prop gdiep obj.name=golden die
+prop gdiel obj.name=golden die
+prop gdiep col.mode=none
+prop gdie beh.use=Pick up the golden die
+prop gdie if.use=!signal|gdie
+prop gdie on.use=signal||gdie\nhide|golden die\ngive||story:lgdie*1\nsound||event:/ui/click\njournal|Golden Die, IX|Nine. If somebody lets you win, say thank you. Then win once more, without help.\nwait|2.5\nmessage||It is wrapped in a twist of brown paper with IX on it. Inside the paper it says: "Nine. If somebody lets you win, say thank you. Then win once more, without help."
+story lgdie|Golden die|TradeToken|A small golden die, wrapped in brown paper. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
+# --- end golden die ---
 save Wirewalker

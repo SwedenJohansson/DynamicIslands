@@ -732,6 +732,13 @@ namespace DynamicIslands.Editor
 			UIKit.SetCheck(needsEngine, r.Engine);
 			Fill(engine);
 			HelpMark(engine, HelpEngine);
+			RectTransform extra = Section(card, "AFTER THE END", ref height);
+			Button afterEnd = UIKit.Check(extra, "the story is over without this island", () => { Keep(); r.Extra = !r.Extra; ShowRules(); }, HelpExtra, 26f, 12);
+			afterEnd.name = "Check_Extra";
+			UIKit.Size(afterEnd.gameObject, 300, 26);
+			UIKit.SetCheck(afterEnd, r.Extra);
+			Fill(extra);
+			HelpMark(extra, HelpExtra);
 			// (SL9: the dot, and any place off to the side, wait for a blueprint - Raft's engine lets players reach off-course places)
 			RectTransform dot = Section(card, "DOT", ref height);
 			List<DropList.Option> needsOptions = NeedsOptions.ToList();
@@ -1376,6 +1383,10 @@ namespace DynamicIslands.Editor
 			"• On the Receiver: it gets its own frequency, and comes when a player tunes Raft's Receiver to it\n" +
 			"• By chance while sailing: it comes up ahead some time later\n\nThe ▾ after \"of\" lists the plan's rules and your saved islands.";
 		const string HelpWhereIsland = "WHERE it comes: that many metres ahead of the raft, or near an island (\"self\" = this island) in a direction - Any way means wherever there's room.";
+		const string HelpExtra = "AFTER THE END - tick it for an island that is hidden behind the finished story:\n" +
+			"• The ending page and the credits come when all the other islands are done.\n" +
+			"• The quest book shows no tab for it before it has come.\n\n" +
+			"Let it come by something players do after the end, such as a second quest on the last island (WHEN: quest).";
 		const string HelpEngine = "ENGINE - tick it when players should need an engine for this island:\n" +
 			"• It lies against the wind. The sea carries a raft one way and sails can't turn it round, so only an engine gets there.\n" +
 			"• It comes once an engine stands on the raft. Until then its quest book tab, and the Receiver tuned to it, say what the raft still needs.\n\n" +

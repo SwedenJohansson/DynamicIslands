@@ -2273,7 +2273,7 @@ prop kilnboar boss.summon=3
 prop kilnboar boss.speed=1.35
 prop kilnboar on.defeat=message||The Kiln Sow goes down in the ash and stays down. The hall ticks as it cools. Behind where she lay: the chest.
 pop
-loot kilnbox TitaniumIngot*4;Battery_Advanced*1;HealingSalve_Good*2;Arrow_Metal*12
+loot kilnbox TitaniumIngot*4;Battery_Advanced*1;HealingSalve_Good*2;Arrow_Metal*12;DI_TrophyVolcano*1
 prop kilnbox note.title=What the Kiln Kept
 prop kilnbox loot.refill=0
 push at 0 0 h=0
@@ -2912,7 +2912,7 @@ step open|The Parcel|1|You have done it. Open the parcel on the bench in the boa
 step collect|lgpiece11|1|Take the white queen that stands beside the parcel
 quest timers=13=70<1
 quest done=You have the white queen. The coat on the hook is dripping, the last fire is still burning, and the beach is empty. There are footprints down to the water, and they are in no hurry at all. She let you win, or she didn't. It is your move.
-quest reward=TitaniumOre*6;Battery*2;TradeToken*5
+quest reward=TitaniumOre*6;Battery*2;TradeToken*5;DI_TrophyQueen*1
 quest2 title=The Surveyor's Hat
 quest2 intro=Mr. Crabbe left in a hurry, and he left without his hat.
 step2 read|Letter of Resignation|1|Read the letter in the surveyor's camp, down by the black glass
@@ -3077,4 +3077,38 @@ clear at 111.1 -28.5 r=1.2 all only=^Pickup_Landmark_Rock\b
 # zipline paths
 clear from 4.4 -15.4 to 19.6 -31.0 r=0.6 all body only=Tree(?!Log|_Stump)
 clear from -11.1 -78.4 to -27.9 -87.3 r=0.6 all body only=Tree(?!Log|_Stump)
+# --- the golden die (dice.py) ---
+push at -43.6 -90.0 ground yaw=24
+call lg_box x=0 y=0.12 z=0 w=0.24 h=0.24 d=0.24 al=gdie
+call lg_disc x=0.000 y=0.241 z=0.000 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=-0.062 y=0.241 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=0.062 y=0.241 z=0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=-0.062 y=0.241 z=0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=0.062 y=0.241 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
+call lg_disc x=0.000 y=0.120 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.000 y=0.120 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=-0.062 y=0.058 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=-0.062 y=0.182 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.062 y=0.182 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.062 y=0.058 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
+call lg_disc x=0.121 y=0.058 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+call lg_disc x=-0.121 y=0.182 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+call lg_disc x=0.121 y=0.182 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+call lg_disc x=-0.121 y=0.058 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+place Story_Light gdiel at 0 0 y=0.6
+pop
+call lg_paint al=gdie c=#f2b81e
+call lg_paint al=gdiep c=#5a3208
+prop gdiel light.power=0.4
+prop gdiel light.bare=1
+prop gdiel light.on=1
+prop gdie obj.name=golden die
+prop gdiep obj.name=golden die
+prop gdiel obj.name=golden die
+prop gdiep col.mode=none
+prop gdie beh.use=Pick up the golden die
+prop gdie if.use=!signal|gdie
+prop gdie on.use=signal||gdie\nhide|golden die\ngive||story:lgdie*1\nsound||event:/ui/click\njournal|Golden Die, XVIII|Eighteen. Nobody is grown up. One gets longer, and then one has to pay for the window oneself.\nwait|2.5\nmessage||It is wrapped in a twist of brown paper with XVIII on it. Inside the paper it says: "Eighteen. Nobody is grown up. One gets longer, and then one has to pay for the window oneself."
+story lgdie|Golden die|TradeToken|A small golden die, wrapped in brown paper. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
+# --- end golden die ---
 save Wren's Move

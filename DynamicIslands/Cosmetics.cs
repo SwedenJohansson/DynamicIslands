@@ -57,7 +57,8 @@ namespace DynamicIslands.Editor
 			};
 		}
 
-		public static IEnumerable<ExtraUpgrades.Upgrade> All { get { return ExtraUpgrades.CosmeticItems; } }
+		/// <summary>The hats and trophies of this file (the twenty raft trophies are in Trophies.All).</summary>
+		public static IEnumerable<ExtraUpgrades.Upgrade> All { get { return ExtraUpgrades.CosmeticItems.Where(u => u.Trophy == null); } }
 		public static IEnumerable<ExtraUpgrades.Upgrade> Hats { get { return All.Where(u => u.Worn != null); } }
 		public static IEnumerable<ExtraUpgrades.Upgrade> Trophies { get { return All.Where(u => u.Worn == null); } }
 

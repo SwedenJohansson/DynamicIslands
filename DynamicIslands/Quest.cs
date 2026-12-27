@@ -23,7 +23,7 @@ namespace DynamicIslands.Editor
 	{
 		/// <summary>Timed steps: "step=seconds;..." (1-based steps; QE9). Its own key, so older versions just ignore it.</summary>
 		public const string KeyTimers = "quest.timers";
-		public const string KeyTitle = "quest.title", KeyIntro = "quest.intro", KeySteps = "quest.steps", KeyReward = "quest.reward", KeyDone = "quest.done";
+		public const string KeyTitle = "quest.title", KeyIntro = "quest.intro", KeySteps = "quest.steps", KeyReward = "quest.reward", KeyDone = "quest.done", KeySecret = "quest.secret";
 		public static readonly string[] Types = { "reach", "read", "open", "kill", "catch", "collect", "pages", "blueprint", Islanders.QuestType, Collectibles.QuestType, Lights.QuestType, IslanderWalks.QuestType, Taming.QuestType, QuestSteps.Signal, QuestSteps.Bring, QuestSteps.Craft, QuestSteps.Fish, QuestSteps.Gather, QuestWaitSteps.Time, QuestWaitSteps.Weather, QuestWaitSteps.Counter, QuestWaitSteps.Players, QuestSenseSteps.Look, QuestSenseSteps.Still, QuestSenseSteps.Dark };
 
 		/// <summary>Steps the crew's story book counts (the host checks them), not events.</summary>
@@ -58,6 +58,9 @@ namespace DynamicIslands.Editor
 		}
 
 		public string Title = "", Intro = "", Reward = "", Done = "";
+		/// <summary>A further quest nobody is told of until its first step is done (12-27: a surprise): not in the panel, the
+		/// journal, the quest book or the skip button's list. Its title and intro come when that step is done.</summary>
+		public bool Secret;
 		public List<Step> Steps = new List<Step>();
 
 		public bool Exists { get { return Steps.Count > 0; } }
@@ -122,6 +125,7 @@ namespace DynamicIslands.Editor
 				q.Steps.Add(new Step { Type = p[0], Target = p.Length > 1 ? p[1] : "", Count = p.Length > 2 && int.TryParse(p[2], out count) ? Mathf.Clamp(count, 1, 99) : 1, Text = p.Length > 3 ? text(p[3], 400) : "" });
 			}
 			QuestTimers.Read(ObjectProps.Get(props, Key(KeyTimers, n)), q.Steps);
+			q.Secret = n > 0 && ObjectProps.Get(props, Key(KeySecret, n)).Trim() == "1";
 			return q;
 		}
 
@@ -132,7 +136,9 @@ namespace DynamicIslands.Editor
 		{
 			foreach (string k in new[] { KeyTitle, KeyIntro, KeySteps, KeyReward, KeyDone }) props.Remove(Key(k, n));
 			props.Remove(Key(KeyTimers, n));
+			props.Remove(Key(KeySecret, n));
 			if (!Exists) return;
+			if (Secret && n > 0) props[Key(KeySecret, n)] = "1";
 			if (Title.Trim().Length > 0) props[Key(KeyTitle, n)] = Title.Trim();
 			if (Intro.Trim().Length > 0) props[Key(KeyIntro, n)] = Intro.Trim();
 			if (Reward.Length > 0) props[Key(KeyReward, n)] = Reward;
@@ -183,6 +189,12 @@ namespace DynamicIslands.Editor
 
 		/// <summary>How many quests the island has (ROADMAP LM4).</summary>
 		public static int QuestsOf(IslandWorldState.Entry e) { return e != null ? IslandQuest.CountIn(IslandCache.PropsOf(e)) : 0; }
+
+		/// <summary>A secret quest nobody has begun yet: shown nowhere (IslandQuest.Secret).</summary>
+		public static bool Hidden(IslandWorldState.Entry e, int n) { return n > 0 && e != null && StepOf(e, n) == 0 && QuestOf(e, n).Secret; }
+
+		/// <summary>The secret quests this player has been near before they began: told of when their first step is done.</summary>
+		static readonly HashSet<int> unseenSecrets = new HashSet<int>();
 
 		// State keys of quest n: the main quest's as before; the others after the main quest's early work (0x40100 + step)
 		static int StepKeyOf(int n) { return n == 0 ? StepKey : 0x40200 + n * 2; }
@@ -876,7 +888,7 @@ namespace DynamicIslands.Editor
 			// (guarded: a throw here used to stop the counted steps and the panel too)
 			try { QuestSkip.Tick(); } catch (Exception ex) { DynamicIslands.TickError("Quest skip", ex); }
 			try { QuestTimers.Tick(); } catch (Exception ex) { DynamicIslands.TickError("Quest timers", ex); }
-			if (!LoadSceneManager.IsGameSceneLoaded) { introduced.Clear(); panelIsland = -1; doneSince.Clear(); closedKey = -1; followedIsland = followedStep = -1; DoneHideSeconds = 30f; if (panel != null) panel.gameObject.SetActive(false); return; }
+			if (!LoadSceneManager.IsGameSceneLoaded) { introduced.Clear(); unseenSecrets.Clear(); panelIsland = -1; doneSince.Clear(); closedKey = -1; followedIsland = followedStep = -1; DoneHideSeconds = 30f; if (panel != null) panel.gameObject.SetActive(false); return; }
 			TickCount++;
 			if (Raft_Network.IsHost) CheckCounted();
 			CheckBlueprints();
@@ -899,14 +911,21 @@ namespace DynamicIslands.Editor
 				Show("Your share of the reward: " + qn.ShownTitle, "");
 			}
 			// (the panel: the first quest not done yet, the main one first - LM4; all done: the main quest, ticked)
-			int shown = Enumerable.Range(0, quests).FirstOrDefault(n => TickQuest(at, n).Exists && StepOf(at, n) < TickQuest(at, n).Steps.Count);
+			for (int n = 1; n < quests; n++)
+			{
+				IslandQuest secret = TickQuest(at, n);
+				if (!secret.Secret) continue;
+				if (StepOf(at, n) == 0) unseenSecrets.Add(at.Id * 16 + n);
+				else if (unseenSecrets.Remove(at.Id * 16 + n)) Show(secret.ShownTitle, secret.Intro);
+			}
+			int shown = Enumerable.Range(0, quests).FirstOrDefault(n => TickQuest(at, n).Exists && !(TickQuest(at, n).Secret && StepOf(at, n) == 0) && StepOf(at, n) < TickQuest(at, n).Steps.Count);
 			if (!TickQuest(at, shown).Exists) shown = Enumerable.Range(0, quests).First(n => TickQuest(at, n).Exists);
 			IslandQuest q = TickQuest(at, shown);
 			int step = StepOf(at, shown);
 			PanelQuest = shown;
 			if (introduced.Add(at.Id) && step == 0 && q.Intro.Length > 0) Show(q.ShownTitle, q.Intro + StartHint(at));
 			if (panel == null) Build();
-			int open = Enumerable.Range(0, quests).Count(n => n != shown && TickQuest(at, n).Exists && StepOf(at, n) < TickQuest(at, n).Steps.Count);
+			int open = Enumerable.Range(0, quests).Count(n => n != shown && TickQuest(at, n).Exists && !(TickQuest(at, n).Secret && StepOf(at, n) == 0) && StepOf(at, n) < TickQuest(at, n).Steps.Count);
 			// (every quest here done: the panel goes after DoneHideSeconds; closed with its X: gone until the step changes)
 			int shownKey = at.Id * 16 + shown;
 			bool hide = shownKey == closedKey && step == closedStep;
