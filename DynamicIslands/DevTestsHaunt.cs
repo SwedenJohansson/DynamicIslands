@@ -15,7 +15,7 @@ namespace DynamicIslands
 	{
 		const string HauntHouse = "Ghost House";
 
-		[ConsoleCommand(name: "CIHaunt", docs: "Dev, world (host, 'CI ...'; needs the island 'Ghost House' from CIRecipe ghost_house): the two ghosts indoors, in rooms of 4 x 4 m built of boxes. CIHaunt look (how they are drawn, pictures) | hits (each attack at a player who stands still) | dodge (five times each at one who gets out of the way) | rooms (left to itself in its room and upstairs) | walls (nothing goes through a wall, either way) | zone | fight (one beaten, what is left of it) | boss (her second half, the two she calls, what she leaves) | cloak (from how far one is noticed with and without it, how it wears; pictures of it worn) | mark, then save and load, check (one ghost beaten stays beaten, the rest are back on their storey). Several at once: CIHaunt hits dodge. nopics: no pictures")]
+		[ConsoleCommand(name: "CIHaunt", docs: "Dev, world (host, 'CI ...'; needs the island 'Ghost House' from CIRecipe ghost_house): the two ghosts indoors, in rooms of 4 x 4 m built of boxes. CIHaunt look (how they are drawn, pictures) | hits (each attack at a player who stands still) | dodge (five times each at one who gets out of the way) | rooms (left to itself in its room and upstairs) | walls (nothing goes through a wall, either way) | zone | fight (one beaten, what is left of it) | boss (her second half, the two she calls, what she leaves) | cloak (from how far one is noticed with and without it, how it wears; pictures of it worn) | mark, then save and load, check (one ghost beaten stays beaten, the rest are back on their storey). Several at once: CIHaunt hits dodge. nopics: no pictures; slow: at 6 frames a second")]
 		public static void HauntCommand(string[] args) { StartTest(HauntOn(args ?? new string[0])); }
 
 		static Transform HauntRoot { get { return monsterEntry.Root.transform; } }
@@ -44,7 +44,8 @@ namespace DynamicIslands
 			for (float w = 0f; w < 40f && MonsterBody.All.Count(b => b != null && b.Kind.Ghostly && !b.Dead && b.Brain != null && b.Brain.Home != Vector3.zero) < (args.Contains("check") ? 3 : 4); w += 0.5f) yield return new WaitForSeconds(0.5f);
 			Log("  textures: limit " + QualitySettings.masterTextureLimit + ", pixel lights " + QualitySettings.pixelLightCount); Log("HAUNT: " + string.Join(", ", MonsterBody.All.Where(b => b != null && b.Kind.Ghostly).Select(b => b.Kind.Name + " " + hauntZero.InverseTransformPoint(b.transform.position).ToString("F1")).ToArray()));
 			AzureSkyHour(args.Contains("day") ? 12f : 22f);
-			foreach (string part in args.Where(a => a != "nopics" && a != "day"))
+			MonsterSlow(args.Contains("slow"));
+			foreach (string part in args.Where(a => a != "nopics" && a != "day" && a != "slow"))
 			{
 				int before = monsterWrong.Count; HauntHold(null); yield return EnsureAlive(); Log("HAUNT " + part);
 				switch (part)
@@ -68,7 +69,7 @@ namespace DynamicIslands
 				Log("HAUNT " + part + (monsterWrong.Count == before ? ": good" : ": " + (monsterWrong.Count - before) + " thing(s) wrong"));
 			}
 			foreach (MonsterBody b in MonsterBody.All) if (b != null && b.Brain != null) b.Brain.OnlyAct = -1;
-			if (monsterWrong.Count == 0) Log("PASS: haunt " + string.Join(" ", args)); else Fail("haunt: " + string.Join("; ", monsterWrong.ToArray()));
+			MonsterSlow(false); if (monsterWrong.Count == 0) Log("PASS: haunt " + string.Join(" ", args)); else Fail("haunt: " + string.Join("; ", monsterWrong.ToArray()));
 		}
 
 		/// <summary>All keep still but this one.</summary>

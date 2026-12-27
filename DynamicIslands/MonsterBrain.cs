@@ -275,7 +275,7 @@ namespace DynamicIslands.Editor
 		{
 			if (solid == 0) solid = (int)LayerMasks.MASK_GroundMask_NonRaft | (int)LayerMasks.MASK_Obstruction | (1 << IslandSpawner.TerrainLayer);
 			Vector3 at = At; RaycastHit h;
-			if (far > 0.001f && Physics.SphereCast(at, 0.3f * Reach, step / far, out h, far + 0.1f, solid, QueryTriggerInteraction.Ignore) && !h.collider.transform.IsChildOf(body.transform) && h.collider.GetComponentInParent<Network_Player>() == null && h.collider.GetComponentInParent<AI_NetworkBehaviour>() == null) step = Vector3.ProjectOnPlane(step, h.normal);
+			if (far > 0.001f && Physics.SphereCast(at, 0.3f * Reach, step / far, out h, far + 0.1f, solid, QueryTriggerInteraction.Ignore) && !h.collider.transform.IsChildOf(body.transform) && h.collider.GetComponentInParent<Network_Player>() == null && h.collider.GetComponentInParent<AI_NetworkBehaviour>() == null) { Vector3 there = step / far * Mathf.Clamp(h.distance - 0.1f, 0f, far); step = there + Vector3.ProjectOnPlane(step - there, h.normal); } // (up to it, then along it: on a stuttering machine one step is metres long)
 			body.transform.position = InSea(at + step, at.y, far + 0.02f, far + 0.02f);
 		}
 

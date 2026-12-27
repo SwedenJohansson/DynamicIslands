@@ -80,7 +80,9 @@ namespace DynamicIslands.Editor
 				if (far < r + m)
 				{
 					foundWall = true; RaycastHit h; Vector3 n = Physics.Raycast(eye, step / m, out h, r + m + 0.1f, LayerMasks.MASK_Obstruction, QueryTriggerInteraction.Ignore) ? Flat(h.normal).normalized : -step / m;
-					step = Vector3.ProjectOnPlane(step, n); float q = step.magnitude; if (q > 0.0001f && Free(eye, step / q, r + q) < r + q) step = Vector3.zero; next = at + step;
+					// (first as far as it is free: the whole step left out, a dash on a stuttering machine ended metres before the player, 12-27)
+					Vector3 there = step / m * Mathf.Clamp(far - r, 0f, m); step = Vector3.ProjectOnPlane(step - there, n); float q = step.magnitude; if (q > 0.0001f && Free(eye + there, step / q, r + q) < r + q) step = Vector3.zero;
+					step += there; next = at + step;
 				}
 				off = Flat(next - Middle);
 			}

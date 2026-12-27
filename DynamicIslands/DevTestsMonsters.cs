@@ -16,7 +16,7 @@ namespace DynamicIslands
 		const string MonsterIsland = "Monster Meadow", MonsterCrag = "Monster Crag";
 		static IslandWorldState.Entry monsterEntry;
 
-		[ConsoleCommand(name: "CIMonsters", docs: "Dev, world (host, 'CI ...'; needs the island 'Monster Meadow' from CIRecipe monster_meadow): the mod's monsters one after another - carried by a hidden animal, the model on, health, strolls on the ground, notices, every attack hits a player who stands still and misses one who steps aside in time, hurt, death, loot. CIMonsters [name ...] [nopics] [quick: no dodging] [dodge: only the dodging, five times per attack]. Pictures play_mon_*.jpg")]
+		[ConsoleCommand(name: "CIMonsters", docs: "Dev, world (host, 'CI ...'; needs the island 'Monster Meadow' from CIRecipe monster_meadow): the mod's monsters one after another - carried by a hidden animal, the model on, health, strolls on the ground, notices, every attack hits a player who stands still and misses one who steps aside in time, hurt, death, loot. CIMonsters [name ...] [nopics] [quick: no dodging] [dodge: only the dodging, five times per attack] [slow: at 6 frames a second]. Pictures play_mon_*.jpg")]
 		public static void MonstersCommand(string[] args) { StartTest(MonstersOn(MonsterIsland, MonsterKinds.All.Select(k => k.Name).ToArray(), args ?? new string[0])); }
 
 		static IEnumerator MonsterMeadow(string island, Action<bool> done)
@@ -118,6 +118,15 @@ namespace DynamicIslands
 			Time.timeScale = speed; GameManager g = SingletonGeneric<GameManager>.Singleton; if (g != null && g.water != null) g.water.Time = speed < 1f ? Time.time : -1f;
 		}
 
+		/// <summary>'slow': 6 frames a second, as on a machine that stutters (Raft's own static is set too: it puts that one into Unity's every frame).</summary>
+		static void MonsterSlow(bool on)
+		{
+			if (on == monsterSlow) return; monsterSlow = on;
+			if (on) { monsterCap = GameManager.targetFrameRate; monsterSync = QualitySettings.vSyncCount; QualitySettings.vSyncCount = 0; GameManager.targetFrameRate = Application.targetFrameRate = 6; }
+			else { QualitySettings.vSyncCount = monsterSync; GameManager.targetFrameRate = Application.targetFrameRate = monsterCap; }
+		}
+		static bool monsterSlow; static int monsterCap, monsterSync;
+
 		/// <summary>A picture with one of Raft's characters (1.8 m tall) standing beside it: how big it is.</summary>
 		static IEnumerator MonsterBeside(MonsterBody b)
 		{
@@ -143,6 +152,7 @@ namespace DynamicIslands
 			// (the animals come some seconds after the island: its walking ground is made first)
 			for (float w = 0f; w < 40f && names.Any(n => MonsterAt(n) == null); w += 0.5f) yield return new WaitForSeconds(0.5f);
 			Log("MONSTERS on '" + island + "': " + MonsterBody.All.Count + " of " + all.Length + " after " + (Time.realtimeSinceStartup - began).ToString("F0") + " s; longest step of loading a model " + MonsterLooks.LongestStep.ToString("F0") + " ms (" + MonsterLooks.LongestWhat + ")");
+			MonsterSlow(args.Contains("slow"));
 			foreach (string name in names)
 			{
 				int before = monsterWrong.Count; MonsterBody b = MonsterAt(name); if (b == null) { MonsterCheck(false, name + ": not there"); continue; }
@@ -152,6 +162,7 @@ namespace DynamicIslands
 				yield return EnsureAlive();
 			}
 			Log("longest step of loading a model: " + MonsterLooks.LongestStep.ToString("F0") + " ms (" + MonsterLooks.LongestWhat + "); sounds played " + MonsterSounds.Played);
+			MonsterSlow(false);
 			if (monsterWrong.Count == 0 && passed == names.Count) Log("PASS: monsters (" + passed + ") in " + (Time.realtimeSinceStartup - began).ToString("F0") + " s"); else Fail("monsters: " + string.Join("; ", monsterWrong.ToArray()));
 		}
 
