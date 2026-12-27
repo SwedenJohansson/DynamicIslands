@@ -164,8 +164,8 @@ namespace DynamicIslands
 			// Levers in order
 			List<GameObject> levers = StorySets.LeversInOrder(none, c + new Vector3(-20f, 0f, -20f));
 			Dictionary<string, List<int>> steps = OrderPuzzle.EditorSteps(placed.GetComponentsInChildren<EditorGameObject>(true));
-			Check(ref ok, levers.Count == 5 && steps.ContainsKey("Levers") && steps["Levers"].OrderBy(i => i).SequenceEqual(new[] { 1, 2, 3 }) && OrderPuzzle.Problem("Levers", steps["Levers"]) == null,
-				"levers in order: 5 objects, the order puzzle Levers with steps 1-3 (" + levers.Count + ")");
+			Check(ref ok, levers.Count == 8 && steps.ContainsKey("Levers") && steps["Levers"].OrderBy(i => i).SequenceEqual(new[] { 1, 2, 3 }) && OrderPuzzle.Problem("Levers", steps["Levers"]) == null,
+				"levers in order: 8 objects (three on their posts, the chest, the note), the order puzzle Levers with steps 1-3 (" + levers.Count + ")");
 			Check(ref ok, prop("lever-right", "on.use").EndsWith("order|Levers|1") && prop("lever-left", "on.use").EndsWith("order|Levers|2") && prop("lever-middle", "on.use").EndsWith("order|Levers|3"),
 				"right 1, left 2, middle 3");
 			Check(ref ok, prop("lever-right", "on.solved").StartsWith("show|lever-chest|") && prop("lever-chest", BehaviourProps.Hidden) == "1" && prop("lever-chest", ObjectProps.LootItems).Length > 0, "solved shows the hidden chest");

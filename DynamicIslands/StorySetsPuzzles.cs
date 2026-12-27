@@ -14,7 +14,10 @@ namespace DynamicIslands.Editor
 	/// </summary>
 	public static partial class StorySets
 	{
-		public static readonly string[] LeverPieces = { "TP_LaserControlPanel_lever", "TP_CoolingStation_Monitor_Lever", "TradingPost_Register_Lever" };
+		public static readonly string[] LeverPieces = { "TP_CoolingStation_Monitor_Lever", "TradingPost_Register_Lever" };
+		/// <summary>What each lever stands on, and how much of its height (a lever alone was a hook of 20 cm in the air: 12-27).</summary>
+		const string LeverPost = "Block_Pillar_Wood";
+		const float PostHeight = 0.46f, LeverHeight = 1.12f, LeverScale = 2f;
 		public static readonly string[] WheelPieces = { "UT_WaterChallengeWheel1", "UT_WaterChallengeWheel2", "UT_WaterChallengeWheel3" };
 		public static readonly string[] GeneratorPieces = { "EmergencyGenerator", "Generator", "UT_Generator01", "VG_DecorationPrefabBase_EmergencyGenerator Variant" };
 		public static readonly string[] RadioPieces = { "Model_Radio", "RT_CommRadio", "Balboa_DecorationPrefabBase_RadioDevice" };
@@ -70,12 +73,18 @@ namespace DynamicIslands.Editor
 				p[BehaviourProps.EventKey("use")] = "message||Clunk.";
 				p = OrderPuzzle.MakePiece(p, group, n);
 				if (n == 1) p[BehaviourProps.EventKey(OrderPuzzle.SolvedEvent)] = "show|" + chest + "|\nmessage||The last lever locks with a heavy clunk. Something opened behind the levers!";
-				Put(list, lever, at + new Vector3(x[n - 1], 0f, 0f), 0f, p);
+				Vector3 spot = at + new Vector3(x[n - 1], 0f, 0f);
+				GameObject post = Put(list, LeverPost, spot, 0f, P());
+				GameObject handle = Put(list, lever, spot, 180f, p);
+				if (post == null || handle == null) return Done(list, 8);
+				post.transform.localScale = Vector3.Scale(post.transform.localScale, new Vector3(1f, PostHeight, 1f));
+				handle.transform.position += Vector3.up * LeverHeight;
+				handle.transform.localScale *= LeverScale;
 			}
 			Put(list, "Loot_Chest", at + new Vector3(0f, 0f, 5f), 180f, P(BehaviourProps.Name, chest, BehaviourProps.Hidden, "1", ObjectProps.LootItems, "Scrap*6;Bolt*4;Nail*12", ObjectProps.NoteTitle, "Chest"));
 			Put(list, "Note_Paper", at + new Vector3(0f, 0f, -3f), 0f, P(ObjectProps.NoteTitle, "Scribbled note",
 				ObjectProps.NoteText, "The levers only work in the right order. A wrong one and they all click back.\n\nStand here and face them: the right one first, then the left one, the middle one last."));
-			return Done(list, 5);
+			return Done(list, 8);
 		}
 
 		/// <summary>

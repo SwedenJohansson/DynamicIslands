@@ -73,5 +73,36 @@ namespace DynamicIslands
 			}
 			Log("PASS: big boxes: " + looked + " objects looked at, " + triggers + " trigger(s) and " + solids + " solid collider(s) reach more than " + past + " m past what is seen");
 		}
+
+		[ConsoleCommand(name: "CIPickWhy", docs: "Dev test, editor: what a click in the middle of the view would take, in order, and which mesh or collider of each lies in the way")]
+		public static void PickWhy(string[] args)
+		{
+			Camera cam = DynamicIslands.EditorGizmoHandler != null ? DynamicIslands.EditorGizmoHandler.GetComponent<Camera>() : Camera.main;
+			if (cam == null) { Log("FAIL: pick why: no camera"); return; }
+			Ray ray = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+			int n = 0;
+			foreach (ObjectPick.Candidate c in ObjectPick.Candidates(ray, ~0))
+			{
+				Log("  PICK " + (++n) + ". " + c.Root.name + ": " + c.Distance.ToString("0.0") + " m away, size " + c.Size.ToString("0.0") + (c.Exact ? ", its surface" : ", its box") + (c.Solid ? ", solid" : ""));
+				foreach (Renderer r in c.Root.GetComponentsInChildren<Renderer>())
+				{
+					float d, at; bool exact;
+					if (!r.enabled || r is ParticleSystemRenderer || !r.bounds.IntersectRay(ray, out d) || !ObjectPick.MeshHit(r, ray, out exact, out at)) continue;
+					Log("      " + r.GetType().Name + " '" + r.name + "' " + (exact ? "surface at " + at.ToString("0.0") : "box at " + d.ToString("0.0")) + " m, box " + r.bounds.size.ToString("0.0") + (r.isPartOfStaticBatch ? ", merged by Raft" : ""));
+				}
+				foreach (Collider k in c.Root.GetComponentsInChildren<Collider>())
+				{
+					RaycastHit hit;
+					if (k.enabled && k.Raycast(ray, out hit, 5000f)) Log("      " + k.GetType().Name + " '" + k.name + "' at " + hit.distance.ToString("0.0") + " m, box " + k.bounds.size.ToString("0.0") + (k.isTrigger ? ", trigger" : ""));
+				}
+			}
+			foreach (LineRenderer line in UnityEngine.Object.FindObjectsOfType<LineRenderer>())
+			{
+				Vector3[] at = new Vector3[line.positionCount];
+				line.GetPositions(at);
+				Log("  LINE '" + line.name + "' of " + line.transform.root.name + "/" + (line.transform.parent != null ? line.transform.parent.name : "-") + ", " + (line.useWorldSpace ? "world" : "own") + " space, on " + line.enabled + ", width " + line.widthMultiplier + ", box " + line.bounds.size.ToString("0.0") + " at " + line.bounds.center.ToString("0.0") + ", object at " + line.transform.position.ToString("0.0") + ", points " + string.Join(" ", at.Take(4).Select(v => v.ToString("0.0")).ToArray()));
+			}
+			Log("PASS: pick why: " + n + " object(s)");
+		}
 	}
 }

@@ -338,8 +338,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   one: a grey sky over a calm sea, without rain.
 - **Fixed: a long quest made the quest editor taller than the screen** (builders): nine steps and a new island at the
   end put its title and its Save button over the edges. The list of steps now gets lower and scrolls instead.
-- **Fixed: a click in the editor could select something far away** (builders): some of Raft's machine parts have an
-  invisible box many metres wide, which took the clicks on everything near it. Only a click on what you see counts.
+- **Fixed: a click in the editor could select something far away** (builders): ropes, wide trigger boxes and models that Raft
+  merged with others took the clicks on everything near them. Now only what you see of an object counts.
+- **The ready-made puzzle "Levers in order" has levers you can see** (builders): each stands on its own post, twice the size.
 - **Fixed: hints in the quest editor's step rows ran out of their fields** (builders): the short hint is in the field, the
   whole one shows when you point at it.
 - **Fixed: flying into a selected zone turned the sky orange** (builders): the selection outline was drawn round the zone's
