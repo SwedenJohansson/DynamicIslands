@@ -213,10 +213,16 @@ clear at 70 34 r=13.5 all
 clear at 34 -70 r=13.5 all
 # --- the board: forty squares ----------------------------------------------------------------------------------------------
 push at 0 0 h=0
-call lg_box x=-3.425 y=5.84 z=-48 w=2.45 h=0.48 d=5 al=tcream
-call lg_box x=3.425 y=5.84 z=-48 w=2.45 h=0.48 d=5 al=tcream
-call lg_box x=0 y=5.84 z=-49.75 w=4.4 h=0.48 d=1.5 al=tcream
-call lg_box x=0 y=5.84 z=-45.7 w=4.4 h=0.48 d=0.4 al=tcream
+call lg_box x=-3.425 y=5.84 z=-47.675 w=2.45 h=0.48 d=7.55 al=tcream
+call lg_box x=3.425 y=5.84 z=-47.675 w=2.45 h=0.48 d=7.55 al=tcream
+call lg_box x=0 y=5.84 z=-50.225 w=4.4 h=0.48 d=2.45 al=tcream
+call lg_box x=0 y=5.84 z=-44.9 w=4.4 h=0.48 d=2 al=tcream
+call lg_box x=-2.26 y=4.9 z=-47.45 w=0.12 h=1.4 d=3.34 al=gopit
+call lg_box x=2.26 y=4.9 z=-47.45 w=0.12 h=1.4 d=3.34 al=gopit
+call lg_box x=0 y=4.9 z=-49.06 w=4.4 h=1.4 d=0.12 al=gopit
+call lg_box x=0 y=4.9 z=-45.84 w=4.4 h=1.4 d=0.12 al=gopit
+call lg_box x=4.575 y=5.35 z=-47.675 w=0.15 h=0.5 d=7.45 al=tcream
+call lg_box x=-4.575 y=5.35 z=-47.675 w=0.15 h=0.5 d=7.45 al=tcream
 call lg_box x=-9.6 y=5.84 z=-48 w=9.3 h=0.48 d=5 al=tcream2
 call lg_box x=-9.6 y=6.075 z=-46.65 w=8.9 h=0.05 d=0.9 al=sred
 call lg_box x=-19.2 y=5.84 z=-48 w=9.3 h=0.48 d=5 al=tcream
@@ -4431,7 +4437,13 @@ loot rcwing Battery*1;Hinge*2;Bolt*2;HealingSalve*2;Arrow_Metal*8;CircuitBoard*1
 prop rcwing note.title=Crate of odds and ends
 loot rchill Raw_Potato*3;Raw_Beet*3;Berries_Red*4;Pineapple*1 pick=3
 prop rchill note.title=Crate of food
-brush flatten at 0 -47.5 r=2.6 s=20 frames=300 h=3.4
+brush flatten from -2.82 -45.64 to 3.04 -45.64 r=0.8 s=20 frames=160 h=3.2
+brush flatten from -2.82 -47.6 to 3.04 -47.6 r=0.8 s=20 frames=160 h=3.2
+brush flatten from -2.82 -49.54 to 3.04 -49.54 r=0.8 s=20 frames=160 h=3.2
+brush flatten from -4.78 -43.69 to 4.99 -43.69 r=0.8 s=20 frames=160 h=5.98
+brush flatten from -4.78 -51.5 to 4.99 -51.5 r=0.8 s=20 frames=160 h=5.98
+brush flatten from -4.78 -51.5 to -4.78 -43.69 r=0.8 s=20 frames=160 h=5.98
+brush flatten from 4.99 -51.5 to 4.99 -43.69 r=0.8 s=20 frames=160 h=5.98
 push at 0 0 h=0
 place Loot_Chest lastsq at 0 -47.45 y=4.77 yaw=180
 prop lastsq obj.name=gostage
@@ -4999,6 +5011,7 @@ prop lm_stage light.group=stage
 prop lm_stage light.on=0
 # --- colours ---------------------------------------------------------------------------------------------------------------
 call lg_paint al=gostage c=#f6efdc
+call lg_paint al=gopit c=#3a2c22
 call lg_paint al=gostageg c=#d9a93a
 call lg_paint al=gohatchW c=#8f1f24
 call lg_paint al=gohatchE c=#8f1f24
