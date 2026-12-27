@@ -18,7 +18,7 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   is one tick box on a rule: **the raft needs an engine to get there** ([guide 7.3](docs/GUIDE.md#73-a-rule-card-part-by-part)).
 - **Tidier houses and bridges** (players): on some sixty islands of the library ground lay over a room's floor or over the planks of a bridge,
   and palms and leaves grew through walls. All of that is gone. Some doors that stood without a wall round them got a frame,
-  and signs no longer hang over windows.
+  signs no longer hang over windows, and no tree stands in a tent, a van or an igloo any more.
 - **20 new monsters** (players and island makers): the mod's first own ones, with their own models and movements. On land the giant crab, lion,
   frosthorn, snapvine, stone giant, cave crawler, dusk moth, warhorse, straw man, giant toad, crocodile, giant scorpion and silverback; in the
   water the lantern eel, hammer shrimp, storm jelly, giant octopus, swordfish, great sea turtle and sea serpent. Each has its own attacks, which can be seen

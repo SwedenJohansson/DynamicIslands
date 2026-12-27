@@ -463,7 +463,7 @@ place PlantationDoorFrame - at -1.5 -4.5 y=0.02 sit yaw=0
 place RT_Wall1 concrete at -2.33 -4.5 y=0.02 sx=0.225
 place RT_Wall1 concrete at 0 -4.5 y=0.02 sx=0.225
 place RT_Wall1 concrete at -0.645 -4.5 y=2.795 sx=0.57 sy=0.075
-place PlantationDoor rbbackdoor at -1.5 -4.5 y=0.02 sit yaw=0
+place PlantationDoor rbbackdoor at -1.5 -4.5 y=0.08 sit yaw=0
 place Loot_ChestSmall rbstrongchest at -3 2 y=0.01 sit yaw=180
 pop
 prop rbbackdoor obj.name=rbbackdoor

@@ -107,7 +107,7 @@ place PlantationDoorFrame - at -1.5 -4.5 y=0.02 sit yaw=0
 place RT_Wall1 whalehull at -2.33 -4.5 y=0.02 sx=0.225
 place RT_Wall1 whalehull at 0 -4.5 y=0.02 sx=0.225
 place RT_Wall1 whalehull at -0.645 -4.5 y=2.795 sx=0.57 sy=0.075
-place PlantationDoor captdoor at -1.5 -4.5 y=0.02 sit yaw=0
+place PlantationDoor captdoor at -1.5 -4.5 y=0.08 sit yaw=0
 place Survivor_Cage heddacage at -4.2 2.4 y=0.1 sit yaw=135
 place Note_Paper heddasaccount at -2.6 3.6 y=0.1 drop yaw=200
 place Loot_Chest captvault at -1.1 3.5 y=0.01 sit yaw=180

@@ -1594,6 +1594,12 @@ namespace DynamicIslands
 						}
 						break;
 					}
+					case "innerpics":
+						// (innerpics <picture name> [bare]: every room of the island listed with what stands in it, and pictured - DevTestsInner.cs)
+						if (t.Length < 2) { Check(ref ok, false, rl.Where + ": innerpics <picture name> [bare]"); break; }
+						yield return InnerPics(t[1], t.Length > 2 && t[2] == "bare", (x, y) => Log("innerpics " + t[1] + ": " + x + " rooms, " + y + " with little in them"));
+						checks++;
+						break;
 					case "roompics":
 					{
 						// (roompics <picture name>: a picture from inside every room whose floor the ground comes up through -

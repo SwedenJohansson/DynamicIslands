@@ -162,7 +162,7 @@ place PlantationDoorFrame - at 1.5 29.5 h=1 sit yaw=0
 place RT_Wall1 crown at 0.67 29.5 h=1 sx=0.225
 place RT_Wall1 crown at 3 29.5 h=1 sx=0.225
 place RT_Wall1 crown at 2.355 29.5 h=3.775 sx=0.57 sy=0.075
-place PlantationDoor councilgate at 1.5 29.5 h=1 sit yaw=0
+place PlantationDoor councilgate at 1.5 29.5 h=1.06 sit yaw=0
 place RT_PowerBox councilpad at 3.2 28.6 h=2.3 yaw=90
 place Zone_Trigger doorzone at 1.5 28 h=1.5
 place Creature_StoneBird screechers at 0 30 h=12

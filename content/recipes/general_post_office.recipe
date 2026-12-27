@@ -148,6 +148,8 @@ place Block_Pillar_Tier3 - at 0 9 y=0.2
 place Block_Pillar_Tier3 - at 15 9 y=0.2
 roof 10 6 at 0 0 y=0.2
 place UT_Skyscraber01PadlockDoor frontdoors at 7.25 0 y=0.2 sit yaw=0
+# (12-27, item 514: the open doorway at the back let anyone walk round to it - bolted too, by the same clock)
+place UT_Skyscraber01PadlockDoor backdoors at 6.25 9.12 y=0.2 sit yaw=180
 place Zone_Trigger hallzone at 7.5 4.5 y=0.8
 place Placeable_Cupboard_Small - at 5 0.8 y=1.3 sit drop yaw=0
 place Note_Paper rules at 5 0.8 y=2 sit drop yaw=8
@@ -450,10 +452,11 @@ prop clockcrank beh.use=Wind and set the clock
 prop clockcrank if.use=!signal|clockset
 prop clockcrank on.use=sound||event:/raft/radar/lever\nmessage||The crank grinds round and round; up on the tower the hands swing to nine o'clock and a bell strikes. Across the square, the post office doors unbolt.\nsignal||crank\nsignal||clockset\ngive||story:clockset*1
 prop clockcrank else.use=message||The clock is set and running.
+prop backdoors obj.name=backdoors
 prop frontdoors obj.name=frontdoors
 prop frontdoors beh.use=Open the front doors
 prop frontdoors if.use=signal|clockset
-prop frontdoors on.use=hide|\nmessage||The bolts are drawn back: the front doors swing open on the sorting hall.
+prop frontdoors on.use=hide|\nhide|backdoors\nmessage||The bolts are drawn back: the front doors swing open on the sorting hall.
 prop frontdoors else.use=message||The front doors are bolted. A brass plate: "OPENS AT NINE BY THE TOWER CLOCK".
 
 note rules Sorting hall rules | GENERAL POST OFFICE - SORTING HALL\n\n1. Every registered parcel is weighed before it goes to the vault. Three were waiting at closing.\n2. The router sends the weighed parcels' slip to the vault by tube - throw it once the scales are done.\n3. The vault sends its combination back by capsule. Destroy the card after use. (Nobody ever does.)

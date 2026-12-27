@@ -20,11 +20,13 @@ wait 3
 expect step 4
 use frontdoors
 expect message bolted
+expect shown backdoors
 use clockcrank
 expect story clockset 1
 expect step 5
 use frontdoors
 expect hidden frontdoors
+expect hidden backdoors
 zone main_hall
 expect step 6
 read Sorting hall rules

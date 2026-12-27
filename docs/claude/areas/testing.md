@@ -272,3 +272,7 @@ Use `ci.ps1` in the repo root to run this mod's console commands (the CI* test c
   needs an `expect done quest=N` in one of them (12-24: nine had none, and one had its chest where nobody could get to it).
 - A recipe's `dig` step takes away all its tunnel goes through, cave rocks too; the build log then says `WARNING: the dig ...
   took away the recipe's own ...` (12-24).
+- Engine (12-27, `DevTestsRaftEngine.cs`): `CIRaftEngine` (world, host: sails never go back, the engine drives against the
+  wind), `CIEngineTick` (editor: the tick box, `shot_plan_engine.png`), `CIEngineStories [plan]` (test world: the first engine
+  island of every storyline waits, tells what is missing, then comes). `CICheckPlans library` = every storyline's Check,
+  PASS / FAIL: it reads the island files of that Raft, so build or copy the islands first.

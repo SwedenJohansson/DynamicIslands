@@ -14,6 +14,8 @@ expect story authcoat 1
 expect step 1
 use hallgate
 expect hidden hallgate
+# (12-27: the one way in)
+walk 1.5 -49.4 to 1.9 -46 h=2.1
 open Purifier hall
 wait 3
 expect step 2
