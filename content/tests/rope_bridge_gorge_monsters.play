@@ -3,6 +3,7 @@ island Rope Bridge Gorge
 offset 0.0400 -2.0300
 weather Calm
 hour 12
+zone temple_ground
 at 14.0 -10.0
 wait 1
 expect animals Silverback 1

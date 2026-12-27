@@ -3,6 +3,7 @@ island Cinderfall
 offset 0.7300 1.9400
 weather Calm
 hour 12
+zone hall
 at -0.7 32.0 h=4.1
 wait 1
 expect animals Cave crawler 2

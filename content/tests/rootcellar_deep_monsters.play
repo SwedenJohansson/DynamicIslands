@@ -3,6 +3,7 @@ island Rootcellar Deep
 offset -0.6600 0.3400
 weather Calm
 hour 12
+zone root_cave
 at 21.0 8.0 h=6.5
 wait 1
 expect animals Lantern eel 1
