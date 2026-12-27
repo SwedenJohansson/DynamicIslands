@@ -1709,7 +1709,7 @@ prop warmmug on.use=message||Tea. Still warm.
 loot strongbox story:lg3key*1;MetalIngot*4;CopperIngot*3
 prop strongbox note.title=The Strongbox
 prop strongbox loot.refill=0
-loot locker Blueprint_WindTurbine*1;Blueprint_ElectricGrill*1;story:lgpiece03*1;Hat_Captain*1;CircuitBoard*1;TradeToken*2
+loot locker Blueprint_WindTurbine*1;Blueprint_ElectricGrill*1;story:lgpiece03*1;Hat_Captain*1;CircuitBoard*1;TitaniumIngot*10;TradeToken*2
 prop locker note.title=The Captain's Locker
 prop locker loot.refill=0
 loot c1crate Scrap*4;Nail*6;Cooked_Potato*2;TradeToken*3

@@ -2065,7 +2065,7 @@ loot trunk3 Hat_Mayor*1;CopperIngot*3;MetalIngot*3;Wool*3
 prop trunk3 note.title=Costume Trunk: The Town Hall
 prop trunk3 loot.refill=0
 prop trunk3 on.open=signal||trunk3\nmessage||The Mayor's hat. There is a name inked inside the band, and a line through it, and no other name. Put it ON, and pull rope 3 beside the stage.
-loot propchest Blueprint_Machete*1;Blueprint_ElectricPurifier*1;Blueprint_WaterTank*1;Blueprint_Pipe_Water*1;story:lgpiece05*1;CircuitBoard*1;Hinge*2
+loot propchest Blueprint_Machete*1;Blueprint_ElectricPurifier*1;Blueprint_WaterTank*1;Blueprint_Pipe_Water*1;story:lgpiece05*1;CircuitBoard*1;Hinge*2;TitaniumIngot*7
 prop propchest note.title=The Props Master's Chest
 prop propchest loot.refill=0
 prop propchest on.open=signal||boxopen\nmessage||A very small pot of soup, made of brass: the fifth game piece. And four plans in Mr. Tack's square hand. Now for your entrance: the star lift is back under the stage.
@@ -2294,6 +2294,7 @@ quest3 intro=Every night in act two, something grunts behind the theatre. It is 
 step3 kill|Warthog|3|Kill the three boars behind the theatre
 quest3 done=The second act has never been so quiet. Florian finds he rather misses it.
 quest3 reward=Leather*3;Wool*3
+clearrooms
 # --- house piles (houseloot.py) ---
 push at 0 0 h=0
 place "Pickup_Landmark_Scrap 1_Land" - at -1.2 17.0 y=1.38 drop yaw=84

@@ -114,6 +114,8 @@ place Loot_Chest masonchest at -44.4 -56.2 ground sit yaw=39
 prop masonchest loot.refill=0
 call notebox x=-39 z=56.3 yaw=326 al=masonnotice
 call camp x=48.2 z=-52.7 yaw=137 fire=campfire_1
+# (a tree stood in it, item 512)
+clear at 47.5 -51.6 r=2.2 only=Palm
 call treasure x=-68.9 z=0.4 r=5 n=1 seed=14113
 
 # --- Areas (10-24: every story island has places all over it and its quest crosses it): the east ridge with its lookout and a

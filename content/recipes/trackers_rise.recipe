@@ -273,7 +273,7 @@ prop trcrate else.open=message||The drawer is rusted shut. The trackers' notch p
 # likeness with an empty lamp socket; the trailer's lamp lights it, and his journal page shows behind it
 clear at 24 65 r=5
 brush flatten at 24 65 r=4 s=20 frames=150 h=3
-place ReefHuts_Pillar3 carving at 24 65 ground sit sy=0.7
+place ReefHuts_Pillar3 carving at 24 65 ground sy=0.7
 prop carving tint.color=#6b4a2e
 prop carving tint.amount=0.6
 place Placeable_Lantern_Metal carvinglamp at 24 65 ground y=3.4

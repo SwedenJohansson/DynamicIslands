@@ -78,10 +78,10 @@ origin
 place Balboa_Shack longhouse at -14 7 sit yaw=180
 macro nethut x z yaw
 push at $x $z yaw=$yaw
-place ReefHuts_Pillar1 - at -2 -1.4 sit
-place ReefHuts_Pillar1 - at -2 1.4 sit
-place ReefHuts_Pillar1 - at 2 -1.4 sit
-place ReefHuts_Pillar1 - at 2 1.4 sit
+place ReefHuts_Pillar1 - at -2 -1.4
+place ReefHuts_Pillar1 - at -2 1.4
+place ReefHuts_Pillar1 - at 2 -1.4
+place ReefHuts_Pillar1 - at 2 1.4
 place ReefHuts_Tarpaulin - at 0 0 y=2.7 tilt=6 rot=0,0,0
 place ReefHuts_Wall2 - at 0 1.5 sit
 place FishingNets_02 - at -1 0 sit yaw=30

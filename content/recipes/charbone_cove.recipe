@@ -34,6 +34,7 @@ brush sand from 38 7 to 46 7 r=4 s=20 frames=20
 brush rock at 14 -18 r=11 s=20 frames=30
 brush rock at 20 -26 r=7 s=20 frames=20
 clear at -4 4 r=14
+clear at -4 4 r=18 only=Palm above=4
 clear at 22 8 r=17
 clear from 36 7 to 46 7 r=4
 clear at 10 -4.5 r=2.5

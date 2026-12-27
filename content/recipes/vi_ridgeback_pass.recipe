@@ -105,6 +105,8 @@ scatter TP_BigRock03 4 at 10 0 r=50 seed=8759 free=6 ground y=-2
 place TP_IcePillar01 - at 60 -10 ground sit yaw=30
 place TP_IcePillar02 - at -60 -6 ground sit yaw=120
 place TP_Igloo_Small_1 - at 30 50 ground sit yaw=200
+# (pines stood in its wall, item 512)
+clear at 30 50 r=8 only=Pine all
 scatter "Pickup_Landmark_Tree_Pine" 4 at -20 20 r=48 seed=8755 free=6
 scatter "Pickup_Landmark_BerryBush" 2 at -40 -30 r=14 seed=8756 free=3
 call treasure x=0 z=0 r=66 n=2 seed=8633

@@ -166,6 +166,8 @@ pop
 # (outside: the gate standing open by the road, the family's van, the carport's tool crate)
 place Block_Wall_Gate_Tier3 - at 16.6 -22.4 ground yaw=60
 place Van_2 - at 4 -16 ground
+# (a tree stood in it, item 512)
+clear at 3 -13.1 r=1.5 only=Tree
 place Loot_Crate garagecrate at 7 -14 ground yaw=20
 
 # --- The garden on the villa's seaward side: loungers, a sun shade, a table and chairs, cacti and aloes, two palms; the

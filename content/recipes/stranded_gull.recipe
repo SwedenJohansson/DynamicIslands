@@ -50,10 +50,10 @@ place "VG_DecorationPrefabBase_Lockers_Open Variant" - at 7.4 -12.3 h=2.55 sit y
 clear at -4 3 r=8
 # (the posts under the tarp's edges: at z 1.6 / 4.4 they stood 11 cm outside them and the tarp hung on nothing,
 # CIGroundIslands)
-place ReefHuts_Pillar1 - at -6.2 1.75 sit
-place ReefHuts_Pillar1 - at -6.2 4.25 sit
-place ReefHuts_Pillar1 - at -1.8 1.75 sit
-place ReefHuts_Pillar1 - at -1.8 4.25 sit
+place ReefHuts_Pillar1 - at -6.2 1.75
+place ReefHuts_Pillar1 - at -6.2 4.25
+place ReefHuts_Pillar1 - at -1.8 1.75
+place ReefHuts_Pillar1 - at -1.8 4.25
 place ReefHuts_Tarpaulin tarp at -4 3 y=2.7 tilt=6 rot=0,0,0
 place VG_LoungeCouch - at -4.8 3.9 sit yaw=180
 place VG_LoungeCouch - at -2.9 3.9 sit yaw=180
@@ -79,6 +79,8 @@ place Zone_Trigger camp at -4 3 y=1
 
 # --- Palms and bushes on the sand, shells and stones to pick up ---------------------------------------------------
 scatter "Pickup_Landmark_Tree_Palm 2" 2 at -10 0 r=5 seed=31
+# (one of them grew through the sunbed, item 512)
+clear at -8.8 3.9 r=1 only=Palm all
 scatter "Pickup_Landmark_Tree_Palm 4" 2 at 8 4 r=5 seed=32
 scatter "Pickup_Landmark_Tree_Palm 1" 1 at -16 -4 r=3 seed=33
 scatter Bush2 5 at 0 0 r=14 seed=34

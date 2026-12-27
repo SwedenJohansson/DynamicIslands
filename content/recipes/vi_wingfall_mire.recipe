@@ -107,6 +107,8 @@ scatter Bamboo_1 3 at -10 -8 r=6 seed=8651 free=3
 scatter Bamboo_2 3 at 12 -22 r=6 seed=8652 free=3
 scatter Bamboo_3 3 at 10 12 r=5 seed=8653 free=3
 scatter BirchTree_Small1 3 at 0 0 r=36 seed=8654 free=8
+# (one stood in the plane, item 512)
+clear at 2.5 -8.6 r=1.5 only=Birch all
 scatter Monstera_1 3 at 0 0 r=34 seed=8655 free=4
 place TreeLog_01 - at 26 -6 ground sit yaw=40
 place TreeLog_02 - at -28 -10 ground sit yaw=110

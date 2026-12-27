@@ -102,6 +102,8 @@ prop surveychest loot.refill=0
 call notebox x=-27.3 z=64.5 yaw=338 al=surveynote
 call camp x=-9 z=-64.7 yaw=188 fire=campfire_1
 place Caravan_Blue_01 - at 31.6 64.6 ground sit yaw=116
+# (a tree stood in it, item 512)
+clear at 33 62.6 r=1.5 only=Palm
 
 # --- Areas (10-24: every story island has places all over it and its quest crosses it): the west ridge with its lookout and a
 # buried treasure, the cave in the south-east bluff, the surveyors' ruined house in the north, the plane in the south-west

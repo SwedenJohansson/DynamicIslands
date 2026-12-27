@@ -56,6 +56,8 @@ place VP_Forklift - at 5 -18 ground sit yaw=200
 place VP_Wagon02 - at -4 -20 ground sit yaw=90
 place TreeLog_02 - at -2 -16 ground sit yaw=0
 place Van_5 - at 10 -4 ground sit yaw=160
+# (a tree stood in it, item 512)
+clear at 11.2 -5.7 r=1.5 only=Palm
 place Caravan_Yellow_01 - at 12 -13 ground sit yaw=0
 place Bench_01 - at 9 -16 ground sit yaw=180
 place campfire_1 - at 9 -19 ground sit

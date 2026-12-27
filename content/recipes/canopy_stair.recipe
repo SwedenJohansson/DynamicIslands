@@ -140,10 +140,10 @@ loot cscrate story:pilotkey*1;Scrap*3;Bolt*2
 # the pilot's camp east of the shelf: four old pillars of a burnt hut, a tent, the pilot's locker (her key is in the plane)
 clear at 50 30 r=6
 brush flatten at 50 30 r=5 s=20 frames=150
-place ReefHuts_Pillar3 - at 47.5 27.5 ground sit sy=0.6
-place ReefHuts_Pillar3 - at 52.5 27.5 ground sit sy=0.6
-place ReefHuts_Pillar3 - at 47.5 32.5 ground sit sy=0.6
-place ReefHuts_Pillar3 - at 52.5 32.5 ground sit sy=0.6
+place ReefHuts_Pillar3 - at 47.5 27.5 ground sy=0.6
+place ReefHuts_Pillar3 - at 52.5 27.5 ground sy=0.6
+place ReefHuts_Pillar3 - at 47.5 32.5 ground sy=0.6
+place ReefHuts_Pillar3 - at 52.5 32.5 ground sy=0.6
 place Balboa_DecorationPrefabBase_SimpleTent - at 46 35.5 ground sit yaw=200
 place campfire_1 - at 50 30 ground sit
 place "Box Big" pilotlock at 52 29 ground sit yaw=250

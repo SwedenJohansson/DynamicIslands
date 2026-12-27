@@ -364,7 +364,8 @@ namespace DynamicIslands
 		public static void CheckPlansCommand(string[] args)
 		{
 			bool one = args != null && args.Length > 0;
-			List<string> names = one ? new List<string> { string.Join(" ", args) } : CIPlans.Select(t => t.Key).ToList();
+			bool all = one && args[0] == "library";   // (12-27: every plan of the mod folder but the tests' own)
+			List<string> names = all ? WorldPlan.All().Where(x => x != WorldPlan.RandomName && !x.StartsWith("CI ") && !x.StartsWith("Gull")).ToList() : one ? new List<string> { string.Join(" ", args) } : CIPlans.Select(t => t.Key).ToList();
 			bool ok = true;
 			foreach (string n in names)
 			{
@@ -376,7 +377,8 @@ namespace DynamicIslands
 				foreach (PlanChecker.Finding f in found) Log("  " + f.Level + " " + (f.Rule + 1) + ": " + f.Text);
 				if (found.Any(f => f.Level == PlanChecker.Level.Problem)) ok = false;
 			}
-			if (!one) { if (ok) Log("PASS: test plans check clean"); else Fail("test plans check clean"); }
+			string which = all ? names.Count + " storylines" : one ? "plan " + names[0] : "test plans";
+			if (ok) Log("PASS: " + which + " check clean"); else Fail(which + " check clean");
 		}
 
 		const string CrateIsland = "cicrate";

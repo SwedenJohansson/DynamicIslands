@@ -88,6 +88,8 @@ call cavein x=8 z=26 h=2 yaw=0 al=snowcavechest
 
 # ===== Snowy pines, drifts and ice; things to gather; Raft's finds in the shallows =========================================
 scatter TP_PineTreeSnowy 4 at -10 10 r=36 seed=8641 free=8
+# (one stood in the van, item 512)
+clear at 14.8 8.5 r=1.5 only=Pine all
 scatter TP_SnowDrift01 3 at 0 0 r=36 seed=8642 free=6
 scatter TP_SmallRock02 4 at 0 0 r=40 seed=8643 free=3 scale=0.5-0.6 ground y=-1
 place TP_IcePillar01 - at 30 20 ground sit yaw=30

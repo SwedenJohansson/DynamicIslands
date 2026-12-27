@@ -86,7 +86,8 @@ prop tombair zone.radius=8
 place Creature_Rat rats at 35 -17 h=4.1
 
 # ===== The oasis: palms round the pool, a caravan's two tents and their fire, a chest in a tent =========================
-for a 0 330 30
+# (none at 0 and 330: they stood in the tents, item 512)
+for a 30 300 30
 place "Pickup_Landmark_Tree_Palm {1+$a/30-4*floor($a/120)}" - at {-38+10.5*cos($a)} {-38+10.5*sin($a)} ground sit yaw={$a*7}
 next
 scatter Banana_Bush_1 3 at -38 -38 r=14 seed=7830 free=3

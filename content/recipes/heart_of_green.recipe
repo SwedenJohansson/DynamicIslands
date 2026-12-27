@@ -142,6 +142,8 @@ place RT_PlasticBoat - at 8 -64 ground sit yaw=300
 #     off the quest's objects and paths
 scatter "Pickup_Landmark_Tree_Palm 1" 10 at 0 0 r=80 seed=11212 free=5
 scatter "Pickup_Landmark_Tree_Palm 2" 10 at 0 0 r=80 seed=11213 free=5
+# (one stood in the tent, item 512)
+clear at -12.9 -59.3 r=1.5 only=Palm all
 scatter "Pickup_Landmark_Tree_Palm 4" 6 at 0 0 r=80 seed=11214 free=5
 scatter "Pickup_Landmark_Tree_Mango" 6 at 0 0 r=80 seed=11215 free=5
 scatter "Balboa_Bush_01 Variant" 30 at 0 0 r=80 seed=11216 free=2.5
@@ -171,8 +173,8 @@ prop hhcrate else.open=message||The fridge's seal is locked tight. The Seedkeepe
 # shows what the Seedkeepers kept back
 clear at 55 45 r=5
 brush flatten at 55 45 r=4 s=20 frames=150
-place ReefHuts_Pillar3 - at 53 43 ground sit sy=0.5
-place ReefHuts_Pillar3 - at 57 43 ground sit sy=0.5
+place ReefHuts_Pillar3 - at 53 43 ground sy=0.5
+place ReefHuts_Pillar3 - at 57 43 ground sy=0.5
 place "Box Big" seedvault at 55 46 ground sit yaw=200
 place Loot_ChestSmall vaultchest at 55 43.6 ground sit yaw=200
 call ni8cave x=70 z=0 h=3.8 yaw=180 al=hhcavecave
