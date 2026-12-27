@@ -94,10 +94,24 @@ namespace DynamicIslands.Editor
 					l.Add(spot);
 				}
 			foreach (DigTunnel t in tunnels) Under(t, bins);
+			foreach (Spot s in spots) if (s.Depth > Deep && OverOpening(s)) { s.Depth = -1f; s.Of = null; }
 			Feet(land, edges, spots, tunnels);
 			foreach (DigTunnel t in tunnels) Make(t, land, edges, spots);
 			int slits = spots.Count(q => q.Depth > Least);
 			if (slits > 0) Debug.Log("[CUSTOM ISLANDS] Dug tunnels' mouths: " + slits + " of " + spots.Length + " points along the cut's edge with a slit under them, closed; the widest " + spots.Max(q => q.Depth).ToString("F2") + " m");
+		}
+
+		/// <summary>A slit deeper than this is looked at for open air (m).</summary>
+		const float Deep = 0.3f;
+
+		/// <summary>Open passage between the ground's edge and the face found under it: that face is the mouth's own floor, not the rim
+		/// beside the edge. (12-27: a tunnel begun 1.4 m outside a hill had one such point over its mouth, and a spike of ground hung
+		/// from there down to the floor, right across the opening.)</summary>
+		static bool OverOpening(Spot s)
+		{
+			for (float down = 0.15f; down < s.Depth - 0.1f; down += 0.15f)
+				if (DigTunnel.PassageDistance(s.P + Vector3.down * down) < -0.12f) return true;
+			return false;
 		}
 
 		/// <summary>The cut's cells and one more round them, within the ground's own.</summary>
