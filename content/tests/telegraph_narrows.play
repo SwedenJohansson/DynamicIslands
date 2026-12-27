@@ -30,10 +30,10 @@ code cabinetpad 1111 wrong
 code cabinetpad 7241
 open Telegraph cabinet
 wait 3
-expect item Blueprint_WindTurbine 1
+expect item Blueprint_MotorWheel 1
 expect item Blueprint_BatteryAdvanced 1
 expect item Blueprint_HeadLight_Advanced 1
-expect item Blueprint_ElectricGrill 1
+expect item Blueprint_SteeringWheel 1
 expect step 13
 # POST 10-26: the hub, Dagny Ek, the climb, Seal Cave, the secrets
 expect hidden qt_rewchest

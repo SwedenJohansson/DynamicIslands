@@ -3314,6 +3314,7 @@ or a click outside closes the list).*
 | **BRING** | What kind of island: a new island of a map type, one of your saved islands, one island from a list, or a random one from the spawn pool. The field after it says which (**map type**, **island**, **islands**) |
 | **WHERE** | Ahead of the raft, near an island, on the Receiver, or by chance while sailing; then the **metres** (50 to 5000). For "near an island", also the **direction** (a ▼ list: Any way, North, North-east...) and **of** which island (empty = the island where the WHEN happened) |
 | **DOT** | When the island's dot shows on the Receiver's radar: **Always** (the default, as Raft's story islands), or only once the player has the **Motor wheel**, **Steering wheel** or **Engine controls** blueprint. Until then the island comes straight ahead of the raft (a player without an engine can still reach it) and has no dot; after it, a "near" island takes its place to the side. Check calls a blueprint Raft doesn't have a problem |
+| **ENGINE** | The tick box **the raft needs an engine to get there** (for an island near another or on the Receiver). The island lies **against the wind**: sails only ever carry a raft the way the sea drifts, an engine drives it anywhere. Until there is an engine on the raft the island waits, and players who tune in to it read what they still need: the engine (and on which island its plans are), a steering wheel and fuel - planks or biofuel. Build it, and the island comes. Give the engine's plans on an island before it, about halfway to two thirds into the story: Check calls it a problem when no island does |
 | **TELL** | The message every player sees when the island appears (up to 160 letters) (with how far and which way it is), and the island's name **on the Receiver** (up to 18 letters). Both optional |
 | **STORY** | World plans only: **side quest** (the journal) or **main story** (Raft's notebook) - the island's place in the story (a ▼ list: side quest, main story first, after or in place of one of Raft's story islands, or beside Raft's story) and, for the main story, **next coordinates when** ([6.5](#65-your-islands-in-rafts-story-the-receiver)). A main story island's WHERE is always **On the Receiver** |
 | **NOTEBOOK** | Main story only: the island's **tab title**, **tab colour** (a ▼ list of Raft's nine: Pink, Sand, Purple, Teal, Olive, Red, Green, Blue, Light blue; **Automatic colour** takes one by the island's place in the story) and the **first page** intro in Raft's notebook |
@@ -3551,7 +3552,7 @@ rule = id | what | when | where | message | Receiver name
 |---|---|
 | what | `island:<saved island>`, `type:<map type>`, `pool`, `oneof:<island>, <island>, ...` |
 | when | `start`, `km:<km>`, `day:<day>` (`km:<km>:again`, `day:<day>:again` = again until done, [7.4](#74-everything-a-rule-can-do)), `later:<days>` or `later:<from>-<to>` (days after the story island before it), `quest:<island>` (`quest:<island>:2` for its quest 2), `step:<island>:<steps>`, `zone:<island>:<zone>`, `visit:<island>`, `rule:<rule id>`, `signal:<island>:<signal>` |
-| where | `ahead:<m>`, `near:<island>:<m>:<direction>`, `receiver:<m>`, `sailing:<m>`. In `near`, `self` = the island where the WHEN happened (the window writes it when **of** is empty); the direction can also be degrees. End with `:needs=<blueprint>` (`engine`, `steering`, `controls` or a Raft item name, e.g. `near:self:700:east:needs=engine`) to hold the Receiver dot and the side placing until the player has that blueprint (the DOT choice) |
+| where | `ahead:<m>`, `near:<island>:<m>:<direction>`, `receiver:<m>`, `sailing:<m>`. In `near`, `self` = the island where the WHEN happened (the window writes it when **of** is empty); the direction can also be degrees. End with `:needs=<blueprint>` (`engine`, `steering`, `controls` or a Raft item name, e.g. `near:self:700:east:needs=engine`) to hold the Receiver dot and the side placing until the player has that blueprint (the DOT choice). `:engine=yes` at the end of `near` or `receiver` = the raft needs an engine to get there (the ENGINE tick box): the island waits for an engine on the raft and then lies against the wind |
 
 Two more parts put an island into the main story: `| first` / `after:<story island or rule id>` / `instead:<story island>` / `beside`
 and when it's done: `quest`, `visit`, `step:<n>`, `zone:<zone>`, `signal:<signal>`, `note:<note number or title>` (empty: its quest, or reaching it). Prefer the note's title (`note:Letter addressed to your raft`, any case): a note's number is its place in the island file and changes when the island is saved again with things added or taken away. A number that is no note with a text on the island any more is not a dead end: on an island with one note, reading that note finishes the step; otherwise the island's quest does (the log says `its note '...' is no note with a text on ...`). The plan check reports a title no note has, or a stale number, for a rule beside Raft's story too (its done-when marks its notebook chapter done). Three more parts style its notebook tab: `| tab title | tab colour | tab intro`; the colour is a number, 1 pink, 2 sand, 4 purple, 5 teal, 6 olive, 7 red, 8 green, 9 blue, 10 light blue (there is no 3; empty or 0 = by the island's place in the story). Other lines: `description = ...`, `storyending = ...` (the last page; `\n` = a new line), `endingtitle = ...` and `credits = ...` (the credits' title and the makers' names, `\n` between names),
@@ -5279,8 +5280,8 @@ brought **after a distance sailed**, ahead of the raft.
 **Raft Remade** - Raft's story as you know it, but every story island is made anew. Each of Raft's eight story
 islands is replaced on the Receiver by a remade version of itself: its land made by the generator **like** Raft's own
 island ([4.5](#45-the-island-generator) - its shape and style, something new each time it is built), then rebuilt with
-new set pieces, new missions, other monsters and a boss. Each hands out the blueprints the original island has, so the
-raft still gets its steering wheel, engine, fuel, machete and everything the story needs; the last island's quest is
+new set pieces, new missions, other monsters and a boss. They hand out Raft's blueprints between them in an order of their
+own: the steering wheel and the engine come on the sixth island, and the last two can't be reached without them; the last island's quest is
 the ending. Its main islands are about 70% the size of Raft's own big islands.
 
 | Instead of | The plan's island | What it is |
@@ -5320,8 +5321,9 @@ What it shows: rules brought by **quests and visits**, main story islands **besi
 **Raft 2: The Drowned Frontier** - a sequel with a story of its own: years after Utopia the sea is rising again, and a
 trail of the old Frontier Corps' stations leads across the storm belt to the last high ground. Raft's story islands are
 off; the plan's ten quest islands come one after the other - the first is on the Receiver from the start, and each quest done
-gives the next station's frequency on the Receiver. Raft's key blueprints are found along the way in Raft's order, so
-the raft can still be steered, driven and fuelled; the tenth island's quest is the ending. Its main islands are as big as Raft's own (land out to 70-95 m), an hour each:
+gives the next station's frequency on the Receiver. Raft's key blueprints are found along the way: the fuel's on the
+fifth island, the engine's and the steering wheel's on the sixth. From the seventh on the islands lie against the wind and
+the raft needs that engine ([7.3](#73-a-rule-card-part-by-part)); the tenth island's quest is the ending. Its main islands are as big as Raft's own (land out to 70-95 m), an hour each:
 round every station a cave, an islander's ruined house with a ring of four lamps, a set of five, a buried cache and,
 on most, a crashed plane and a jump course; the small stations (the Beacon, Storm Spire) gain new land with a hill, a
 mast and a zipline down, and a machine (a fog horn, a storm siren) that wants the mast's and the cave's parts. Three
@@ -5331,10 +5333,10 @@ to eight new steps come before each quest's last one; worlds already started kee
 |---|---|---|
 | 1 | ![](images/library/frontier_beacon.jpg) **Frontier Beacon** | A black volcanic spike: the keeper's hut on the ash flats, a ramp of fill up to the beacon's terrace, a spare cell in a sunk supply boat, stone birds and their sentinel (the Receiver's and the antenna's blueprints) |
 | 2 | ![](images/library/saltmarsh_ferry.jpg) **Saltmarsh Ferry** | A salt marsh cut by a tidal channel, the Corps' ferry beached at its end - pump her dry, clear the rats out of her hold (the motor wheel's and the steering wheel's) |
-| 3 | ![](images/library/cinderfall.jpg) **Cinderfall** | A volcano with a geothermal plant at its foot - three relief valves on its flanks, the stone birds' matriarch, roaches in the turbine hall (the machete and the fuel blueprints) |
-| 4 | ![](images/library/sunken_archive.jpg) **The Sunken Archive** | An archive standing in the sea between five palm islets, its stacks flooded - catalogue cards, an air pocket, an angler at the vault (the engine controls', the metal detector's, the firework's and the zipline's) |
-| 5 | ![](images/library/hightide_harbor.jpg) **Hightide Harbor** | A fishing town on stilts round a bay - bears in the fish hall, the water works on the hill, a lamp tower of Raft's blocks to light (the water blueprints); Raft's vending machine |
-| 6 | ![](images/library/iron_graveyard.jpg) **The Iron Graveyard** | A ship breakers' yard on a red mesa's beach - beached hulls to climb, a barge sunk off the beach, a crawler crane, the turbine on the mesa (the power blueprints); off the quest, Raft's **generator** and **radio** (a supply drop) and Vasagatan's **engine** (`lib_features`) |
+| 3 | ![](images/library/cinderfall.jpg) **Cinderfall** | A volcano with a geothermal plant at its foot - three relief valves on its flanks, the stone birds' matriarch, roaches in the turbine hall (the machete and the water blueprints) |
+| 4 | ![](images/library/sunken_archive.jpg) **The Sunken Archive** | An archive standing in the sea between five palm islets, its stacks flooded - catalogue cards, an air pocket, an angler at the vault (the advanced anchor's, the metal detector's, the firework's and the zipline's) |
+| 5 | ![](images/library/hightide_harbor.jpg) **Hightide Harbor** | A fishing town on stilts round a bay - bears in the fish hall, the water works on the hill, a lamp tower of Raft's blocks to light (the fuel blueprints); Raft's vending machine |
+| 6 | ![](images/library/iron_graveyard.jpg) **The Iron Graveyard** | A ship breakers' yard on a red mesa's beach - beached hulls to climb, a barge sunk off the beach, a crawler crane, the turbine on the mesa (the engine's and the power blueprints); off the quest, Raft's **generator** and **radio** (a supply drop) and Vasagatan's **engine** (`lib_features`) |
 | 7 | ![](images/library/storm_spire.jpg) **Storm Spire** | A weather station on a needle of rock in the storm belt - a short climb, three conductor rods, the storm bird; a storm siren and a maze on the new land (the electric smelter's, the advanced biofuel extractor's and anchor's); a Raft store at the needle's foot |
 | 8 | ![](images/library/whiteout_reach.jpg) **Whiteout Reach** | The Corps' winter camp on a snowy hill - a supply ship frozen into the shore ice, the polar bear matriarch in a crevasse, the radio hut on the summit |
 | 9 | ![](images/library/drowned_gate.jpg) **The Drowned Gate** | A sea wall across a strait between two hills - its lock of two steel gates that sink to open, the pump house's flooded hall with an angler in it, the gate office's vault (the titanium tools', the big backpack's and the electric zipline's); a Raft store on the east hill |
@@ -5609,7 +5611,7 @@ script that makes them do something (the dev command `CIStoryAudit`, left out of
 the plan's own chain takes its place on the Receiver. Nimbus Works sold rain, and then the rain didn't stop. Each
 station's logbook gives the frequency of the next, and the trail ends at the Rain Engine, the machine that still seeds
 the whole sky. Each island has notes from the staff, a survivor or a family story, a blueprint cache (Raft's
-blueprints in Raft's order; the quest has a **Blueprint** step for each, so taking them is part of it) and a frequency
+blueprints, the engine's on the sixth island; from the seventh on the raft needs it; the quest has a **Blueprint** step for each, so taking them is part of it) and a frequency
 for the next island. The Sleet Kilns and The Isobar Club each have a **Raft store**: Raft's goods, and any story
 blueprint a player missed. At the end every player sees the credits and a closing note. Its main islands are as big as Raft's own big islands, about an hour each: round the old station new land adds high
 ground with a trail and a mast, a cave, a ruined house whose islander you can talk to (four lamps by the door: light
@@ -5625,9 +5627,9 @@ and The Rain Engine. The quest walks you across the new land before each station
 | ![](images/library/the_fogworks.jpg) **The Fogworks** (1000) | A fog factory town: boardwalks across a shallow bay, cottages on stilts, two hourglass cooling towers, the pump hall and the control room | Towers of Varuna's pillars (one upside down on the other), fog off the towers, valves and a cable hub, a safe behind a keypad |
 | ![](images/library/vaporhold_reservoir.jpg) **Vaporhold Reservoir** (1000) | An embankment round a deep reservoir lake, the valve tower in the lake, the pump hall drowned on its floor | Utopia's glass bridge, a case dug up with the metal detector and shovel, a valve wheel that opens a flood gate under water, an air pocket in the rocks |
 | ![](images/library/thunderhead_array.jpg) **Thunderhead Array** (1100) | A basalt plateau with a grid of forty lightning rods, the generator hall and the control bunker | Mist and a rain sound for a storm that comes in, wires from rod to rod, three generators and a grid board, a keycard door, the engineer in a cage, a zipline down to the shore |
-| ![](images/library/the_sleet_kilns.jpg) **The Sleet Kilns** (1100) | Five bottle kilns of seeding salt on a black-sand volcano shore, a tramway up from the landing | Tangaroa's vases as kilns, salt sacks weighed on scales, a kiln door that is a chest, hyenas on the way out, a Raft store by the tramway |
-| ![](images/library/the_isobar_club.jpg) **The Isobar Club** (1200) | The company's members' club on a granite shelf: a pavilion on the upper shelf, tidal pools and a wine cellar below | Tangaroa's facade panels as one low pavilion, Varuna's scissor lift as a funicular, a safe whose code is in the board minutes, Dagny Holm found in the cellar, a Raft store on the upper shelf; Raft's vending machine |
-| ![](images/library/the_rain_engine.jpg) **The Rain Engine** (1400, the finale) | The seeding machine on a mountain island: four arms round a storm crown, the drum hall and the Heart | A 30-step quest over four areas: a gatehouse key in the salt caves, a lift up the mountain, four arm devices that each **signal** a master board, ziplines between the arms, a **laser** to turn with three mirrors, spinning drums stopped by a lever, a polar-bear boss that summons bears, and a master switch that hides the storm and shows a clear sky |
+| ![](images/library/the_sleet_kilns.jpg) **The Sleet Kilns** (1100, needs the engine) | Five bottle kilns of seeding salt on a black-sand volcano shore, a tramway up from the landing | Tangaroa's vases as kilns, salt sacks weighed on scales, a kiln door that is a chest, hyenas on the way out, a Raft store by the tramway |
+| ![](images/library/the_isobar_club.jpg) **The Isobar Club** (1200, needs the engine) | The company's members' club on a granite shelf: a pavilion on the upper shelf, tidal pools and a wine cellar below | Tangaroa's facade panels as one low pavilion, Varuna's scissor lift as a funicular, a safe whose code is in the board minutes, Dagny Holm found in the cellar, a Raft store on the upper shelf; Raft's vending machine |
+| ![](images/library/the_rain_engine.jpg) **The Rain Engine** (1400, needs the engine, the finale) | The seeding machine on a mountain island: four arms round a storm crown, the drum hall and the Heart | A 30-step quest over four areas: a gatehouse key in the salt caves, a lift up the mountain, four arm devices that each **signal** a master board, ziplines between the arms, a **laser** to turn with three mirrors, spinning drums stopped by a lever, a polar-bear boss that summons bears, and a master switch that hides the storm and shows a clear sky |
 
 To learn from it: open the plan with **EDITOR** > **A world plan** and look at its rules (`first`, then `after:` the
 one before, each on a Receiver frequency); open any of its islands in the editor and look at the behaviours on the
@@ -5641,7 +5643,8 @@ the plan's own chain on the Receiver, 500 to 1400). The Coastal Post was the las
 first stop, the Dead Letter Office, a letter waits that is addressed to your raft, with five dead letters in the
 pigeon-holes. Each dead letter is delivered on a later island (a `take` check on a letterbox, locker or pigeonhole) and
 its answer points on down the route, to the General Post Office, where the postmistress Ada Lind waits with the last
-letter. Each island has Raft's blueprints in Raft's order (a **Blueprint** step for each), Pneumatic Heights comes only
+letter. Each island has some of Raft's blueprints (a **Blueprint** step for each; the engine's are on the sixth, and the
+raft needs it from the seventh on), Pneumatic Heights comes only
 from day 10 on (`day:10`), and the later islands have a **Raft store**; the General Post Office also has Raft's
 vending machine. A side island, **The Wandering Sorting Barge**, comes ahead of the raft every 6 km until its quest is
 done (`km:6:again`). Its main islands are as big as Raft's own (radius 82-98 m), an hour each: the old island
@@ -5660,9 +5663,9 @@ Telegraph Narrows a telescope.
 | ![](images/library/pneumatic_heights.jpg) **Pneumatic Heights** (1000) | A terraced tube-post town round its exchange tower | Comes on day 10 (`day:10`), done after step 18 (`step:18`), valves, tubes and capsules, rats from the cellar |
 | ![](images/library/sorting_rock.jpg) **Sorting Rock** (1000) | A sorting hall in a quarried bowl, five parcel scales | A buried safe found with the metal detector, scales that each give a story item |
 | ![](images/library/telegraph_narrows.jpg) **Telegraph Narrows** (1100) | Two headlands and eight sea stacks, a telegraph pole and a zipline on each | Ziplines downhill stack to stack, a generator and a cable hub, a keypad code in Morse, a telegraphist in a cage |
-| ![](images/library/franking_works.jpg) **The Franking Works** (1100) | A stamp factory: works hall, presses, ink tanks, chimney | Done on landing (`visit`), Tangaroa's tokens as rare stamps (`take` 3), a Raft store by the yard |
-| ![](images/library/adas_round.jpg) **Ada's Round** (1200) | The postmistress's homestead on a green hill | A dovecote that shows the key box, Vasagatan's padlock door opened with a story key, a Raft store |
-| ![](images/library/general_post_office.jpg) **The General Post Office** (1400, the finale) | A white colonnade, a clock tower and the sorting hall on a half-drowned square, the archive and the roof above | A 34-step quest over four areas: a crank that unbolts the doors, a pneumatic router and a vault keypad, two scissor lifts, a claw, a brood mother boss, a character (Ada) who joins the crew, a camera moment at the flag, a Raft store and a vending machine |
+| ![](images/library/franking_works.jpg) **The Franking Works** (1100, needs the engine) | A stamp factory: works hall, presses, ink tanks, chimney | Done on landing (`visit`), Tangaroa's tokens as rare stamps (`take` 3), a Raft store by the yard |
+| ![](images/library/adas_round.jpg) **Ada's Round** (1200, needs the engine) | The postmistress's homestead on a green hill | A dovecote that shows the key box, Vasagatan's padlock door opened with a story key, a Raft store |
+| ![](images/library/general_post_office.jpg) **The General Post Office** (1400, needs the engine, the finale) | A white colonnade, a clock tower and the sorting hall on a half-drowned square, the archive and the roof above | A 34-step quest over four areas: a crank that unbolts the doors, a pneumatic router and a vault keypad, two scissor lifts, a claw, a brood mother boss, a character (Ada) who joins the crew, a camera moment at the flag, a Raft store and a vending machine |
 | ![](images/library/wandering_sorting_barge.jpg) **The Wandering Sorting Barge** (side, every 6 km) | A mail barge aground on a sandbar | A side rule that comes back until done (`km:6:again`) |
 
 To learn from it: open the plan with **EDITOR** > **A world plan** and compare its "done when" parts (`note:`, `zone:`,
@@ -5686,9 +5689,9 @@ islands come ahead of the raft by distance and by day (`km:8`, `day:5`). Its mai
 | ![](images/library/sunstaff_mesa.jpg) **Sunstaff Mesa** (800, instead of Balboa) | A red sandstone mesa split by a slot canyon, a map room on top | Vines that block the stair till cut, three turning mirrors that bring a sunbeam to a panel, Balboa's blueprints as steps |
 | ![](images/library/sandsunk_necropolis.jpg) **Sandsunk Necropolis** (900, after Caravan Town) | Dunes over a city of the dead, the great tomb of the sea kings | A seal found with the metal detector and shovel, scarabs in the dark, a gate that drops after its lever, the first gear |
 | ![](images/library/skyhook_mast.jpg) **Skyhook Mast** (900, after Tangaroa) | A steel mooring mast on a sea stack, Kett's airship wrecked below | A lift up the stack, screechers on the mast, a zipline down to the wreck, Raft's vending machine and Tangaroa tokens, done after step 5 (`step:5`) |
-| ![](images/library/the_hollow_fang.jpg) **The Hollow Fang** (1000, after Varuna Point) | A rock spire with three trials inside | Spinning blades, lettered stones that throw you back (zones with `teleport`), an invisible bridge shown by thrown sand |
-| ![](images/library/colossus_of_the_strait.jpg) **Colossus of the Strait** (1100, after Temperance) | A stone giant standing across a strait between two headlands | A keycard door and a lift up the leg, the three gears in a wheel that lights the giant's eyes, a Raft store |
-| ![](images/library/the_tide_engine.jpg) **The Tide Engine** (1300, the finale) | A ring of desert rock round a vast well with the Engine's heart | A 36-step quest: tide wheels, a sluice, a zipline, Kett in a cage, a boss's beast, a beam through two mirrors, a Raft store |
+| ![](images/library/the_hollow_fang.jpg) **The Hollow Fang** (1000, needs the engine, after Varuna Point) | A rock spire with three trials inside | Spinning blades, lettered stones that throw you back (zones with `teleport`), an invisible bridge shown by thrown sand |
+| ![](images/library/colossus_of_the_strait.jpg) **Colossus of the Strait** (1100, needs the engine, after Temperance) | A stone giant standing across a strait between two headlands | A keycard door and a lift up the leg, the three gears in a wheel that lights the giant's eyes, a Raft store |
+| ![](images/library/the_tide_engine.jpg) **The Tide Engine** (1300, needs the engine, the finale) | A ring of desert rock round a vast well with the Engine's heart | A 36-step quest: tide wheels, a sluice, a zipline, Kett in a cage, a boss's beast, a beam through two mirrors, a Raft store |
 | ![](images/library/dredgers_bank.jpg) **Dredgers Bank** (side, after 8 km) | The Syndicate's dredging rig on a sandbank | A safe whose code is in the manifest, a ladder up the rig, a side quest by distance (`km:8`) |
 | ![](images/library/rope_bridge_gorge.jpg) **Rope Bridge Gorge** (side, from day 5) | A jungle island split by a gorge, a rope bridge to a temple porch | Doll idols with lanterns, the temple's warthogs, a side quest seen ahead of the raft from day 5 (`day:5`) |
 
@@ -5716,9 +5719,9 @@ Raft's vending machine and Tangaroa tokens; Gannet Cliff and The Listening Mirro
 | ![](images/library/the_returning_islet.jpg) **The Returning Islet** (side, every 2nd day) | One palm and a hut on stilts with a candle lit | Comes back ahead of the raft (`day:2:again`); a timed `wait` step |
 | ![](images/library/stillwater_terraces.jpg) **Stillwater Terraces** (900) | Flooded rice terraces with a shrine at the top | Three sets of statues, one shown at a time (`show`/`hide` on zones); three Bell stones set in a stand open the stair |
 | ![](images/library/mistlock_causeway.jpg) **Mistlock Causeway** (900) | Plank decks on posts across a misty lagoon, two forks | A safe branch told by sound (`Zone_Sound`); the wrong one sends you back; a timed gate lever |
-| ![](images/library/gannet_cliff.jpg) **Gannet Cliff** (1000) | A commune of tents on a cliff, a stone-lined listening pit, dishes in the ground | A gate that asks for a story item from Effigy Shoals (`if.use=has`), a deserter who joins the crew, a Raft store |
-| ![](images/library/cradle_reef.jpg) **Cradle Reef** (1000) | A buoy at sea; deep below it a drowned dormitory of cribs | A dive to a sunken building; a music box whose song is a story item |
-| ![](images/library/the_listening_mirrors.jpg) **The Listening Mirrors** (1200, the finale) | A quarry with five antenna mirrors round a pit | A 37-step quest over four areas: a generator and a keypad hut, a chapel, a cage and a bell, a crane and its claw, a boss in the pit, a Raft store |
+| ![](images/library/gannet_cliff.jpg) **Gannet Cliff** (1000, needs the engine) | A commune of tents on a cliff, a stone-lined listening pit, dishes in the ground | A gate that asks for a story item from Effigy Shoals (`if.use=has`), a deserter who joins the crew, a Raft store |
+| ![](images/library/cradle_reef.jpg) **Cradle Reef** (1000, needs the engine) | A buoy at sea; deep below it a drowned dormitory of cribs | A dive to a sunken building; a music box whose song is a story item |
+| ![](images/library/the_listening_mirrors.jpg) **The Listening Mirrors** (1200, needs the engine, the finale) | A quarry with five antenna mirrors round a pit | A 37-step quest over four areas: a generator and a keypad hut, a chapel, a cage and a bell, a crane and its claw, a boss in the pit, a Raft store |
 
 To learn from it: open the plan with **EDITOR** > **A world plan** and compare its "when" parts (`quest:`, `day:`,
 `zone:`, `step:`, `visit:`); then open Stillwater Terraces to see how zones show and hide sets of statues as you climb.
@@ -5744,7 +5747,7 @@ machine; Pendulum Isle, The Stair of Hours and The Lodestone Array have a **Raft
 | ![](images/library/altitude_market.jpg) **Altitude Market** (900, 30 m up) | A market town on a rock plate, a clock tower on stilts | Choppable vines, a keypad, a zipline down, Raft's vending machine |
 | ![](images/library/sinkmarket_floor.jpg) **Sinkmarket Floor** (700, 30 m down) | The market's lower town, a diving bell, a flooded cistern | 19 steps under water, air pockets in a bell and a cistern |
 | ![](images/library/pendulum_isle.jpg) **Pendulum Isle** (1000, 12 m up) | A long island low over the sea, a pendulum hall | Sail under it; a shaft to its keel (`zone:keel`), a Raft store |
-| ![](images/library/gravewell_shaft.jpg) **Gravewell Shaft** (900, 45 m down) | A well shaft cut into the seabed, a pump hall at its bottom | A spiral stair down the shaft, galleries with air, anglers in the dark |
+| ![](images/library/gravewell_shaft.jpg) **Gravewell Shaft** (900, needs the engine, 45 m down) | A well shaft cut into the seabed, a pump hall at its bottom | A spiral stair down the shaft, galleries with air, anglers in the dark |
 | ![](images/library/the_stair_of_hours.jpg) **The Stair of Hours** (1100, 30 m up) | Terraces that make a giant sundial, an observatory | Hour stones walked in turn, a telescope aimed at the Array, a Raft store |
 | ![](images/library/the_lodestone_array.jpg) **The Lodestone Array** (1300, 30 m up, finale part 1) | Four magnet arms round a core platform | A 27-step quest: ziplines between the arms, a glass bridge that breaks, a beam through two mirrors, a Raft store |
 | ![](images/library/the_array_root.jpg) **The Array Root** (800, 35 m down, finale part 2) | The Array's foundation: four pylons round a pit | Comes when the crown is dark (`zone:array:core`); 18 steps: the root's guardian and its cutoff |
@@ -5765,21 +5768,21 @@ a pollen spit up a river delta, through a grove of giant trees and the caves und
 stair of roots to the Heart of Green. There you turn one valve, **BURN** or **SPREAD**, and the Rootcore under the tree
 is finished the same way. The islands show every kind of "when": a quest (`quest:spit`), a landing (`visit:landing`), a
 quest step (`step:delta:6`), a zone (`zone:grove:roots`), a signal (`signal:heart:below`), a rule (`rule:mire`), a
-day (`day:6`) and a frequency that needs the engine (`receiver:1000:needs=engine`). Raft's story is off, so all of Raft's
+day (`day:6`) and a frequency that needs the engine (`receiver:1000:engine=yes`). Raft's story is off, so all of Raft's
 story blueprints are **Blueprint** steps on the way. Hollowtrunk Grove has Raft's vending machine; Canopy Stair and The
 Heart of Green have a **Raft store**. Titanium lies buried on Blightmire, Canopy Stair, the Heart and the Rootcore. Its quest islands are as big as Raft's own big islands.
 
 | Island | What it is | What to look at |
 |---|---|---|
 | ![](images/library/pollenreach_spit.jpg) **Pollenreach Spit** (first, 500) | A sand spit in drifting pollen, a ranger beacon | A short quest; the Receiver and antenna plans |
-| ![](images/library/ranger_landing.jpg) **Ranger Landing** (700) | A ranger station on stilts, hens under it | Ranger logs as notes; the motor wheel and steering plans |
+| ![](images/library/ranger_landing.jpg) **Ranger Landing** (700) | A ranger station on stilts, hens under it | Ranger logs as notes; the wind turbine and electric grill plans |
 | ![](images/library/riverfork_delta.jpg) **Riverfork Delta** (800) | River arms cut into the land, an outpost, a ferry crank | Arriving at the landing brings it (`visit:landing`); boars upriver |
 | ![](images/library/trackers_rise.jpg) **Tracker's Rise** (700, a meadow 6 m up) | A tracker's tower, goats and llamas, a gully | A zipline from the tower; the goat Burr in a log cage |
 | ![](images/library/hollowtrunk_grove.jpg) **Hollowtrunk Grove** (900) | Five giant firs and birches, a greenhouse, a water tower | Raft's vending machine; walking into the roots (`zone:roots`) brings the caves |
 | ![](images/library/rootweave_caves.jpg) **Rootweave Caves** (600) | A rock hill with four of Raft's caves: fungus hall, bee hall, flooded passage, den | Air pockets, wild hives, a mama bear |
 | ![](images/library/blightmire.jpg) **Blightmire** (1000, needs the engine) | A poisoned marsh, three purple roots | Roots burnt in order, chained by signals; `signal:cleansed` ends it |
-| ![](images/library/canopy_stair.jpg) **Canopy Stair** (900, a shelf 10 m up) | Giant roots up a slope, the Seedkeepers' last camp | A Raft store; a zipline pointing at the Heart |
-| ![](images/library/heart_of_green.jpg) **The Heart of Green** (1200, finale part 1) | A giant fir on a plateau, three balconies, a crown terrace | 23 steps: a generator, a spore press, a keypad, the BURN / SPREAD valves (`!signal|chosen`) |
+| ![](images/library/canopy_stair.jpg) **Canopy Stair** (900, needs the engine, a shelf 10 m up) | Giant roots up a slope, the Seedkeepers' last camp | A Raft store; a zipline pointing at the Heart |
+| ![](images/library/heart_of_green.jpg) **The Heart of Green** (1200, needs the engine, finale part 1) | A giant fir on a plateau, three balconies, a crown terrace | 23 steps: a generator, a spore press, a keypad, the BURN / SPREAD valves (`!signal|chosen`) |
 | ![](images/library/the_rootcore.jpg) **The Rootcore** (400, finale part 2) | Raft's bear cave as the dome under the Heart | The Blightmother boss and her brood; core valves that check the Heart's choice (`has|story:burnway`) |
 | ![](images/library/thornback_ridge.jpg) **Thornback Ridge** (side, day 6) | A thorny ridge, a hermit's camp, a mango grove | Turns up ahead of the raft on day 6 (`day:6`, `ahead:500`) |
 
@@ -5796,7 +5799,7 @@ whaling ships and a glacier with a sign cut in its face. Under the glacier lies 
 switches - **KEEP**, **CARRY** or **BROADCAST** - and, thirty metres down, the flooded Seed Ark it opens. The islands
 show every kind of "when": a quest (`quest:stack`), a signal (`signal:leads:rescued`), a rule (`rule:sledge`), a zone
 (`zone:bow:hatch`), a quest step (`step:decks:10`), a landing (`visit:mouth`), a day (`day:9:again`) and a frequency
-that needs the engine (`receiver:1100:needs=engine`). All of Raft's story blueprints are **Blueprint** steps on the way.
+that needs the engine (`receiver:900:engine=yes`). All of Raft's story blueprints are **Blueprint** steps on the way.
 The Iron Whale's bow has Raft's vending machine; Glacier Mouth and The Coldhold Vault have a **Raft store**. Titanium
 lies buried on Saga Drift, Glacier Mouth and in the Coldhold. Its quest islands are as big as Raft's own big islands.
 
@@ -5806,11 +5809,11 @@ lies buried on Saga Drift, Glacier Mouth and in the Coldhold. Its quest islands 
 | ![](images/library/the_floelane.jpg) **The Floelane** (700) | Five floes, a crushed sealer, her crew caged on the ice | A winch shows an ice bridge for 40 s (`show`, `wait`, `hide`); `signal:rescued` brings the next |
 | ![](images/library/steamvent_harbour.jpg) **Steamvent Harbour** (800) | Houses round a steaming vent, a greenhouse grown shut | A stuck valve; fruit trees on the warm ground |
 | ![](images/library/orrins_sledge_camp.jpg) **Orrin's Sledge Camp** (900) | A fodder barn, goats and llamas, a lookout | Polar bears that wait for the barn (`creature.zone`) |
-| ![](images/library/iron_whale_bow.jpg) **The Iron Whale - Bow** (1100, needs the engine) | An icebreaker's bow on a pressure ridge | Raft's vending machine, a zipline from the mast; the cargo hatch (`zone:hatch`) brings the stern |
+| ![](images/library/iron_whale_bow.jpg) **The Iron Whale - Bow** (1100) | An icebreaker's bow on a pressure ridge | Raft's vending machine, a zipline from the mast; the cargo hatch (`zone:hatch`) brings the stern |
 | ![](images/library/iron_whale_decks.jpg) **The Iron Whale - Engine Decks** (300) | Her stern, sunk 15 m deeper than normal | Air pockets, anglers, a keycard door, the captain in a cage |
-| ![](images/library/saga_drift.jpg) **Saga Drift** (900) | Nine whaling ships lashed into a city | Screechers on the masts, rats in the holds, buried titanium |
-| ![](images/library/glacier_mouth.jpg) **Glacier Mouth** (1000) | A glacier front, a depot, the Ringwave cut in the ice | A Raft store; landing here (`visit:mouth`) brings the vault |
-| ![](images/library/coldhold_vault.jpg) **The Coldhold Vault** (700, finale part 1) | A seed bank under an ice cap | 24 steps: a crevasse zipline, a keypad (a wrong code first), three canisters, KEEP / CARRY / BROADCAST |
+| ![](images/library/saga_drift.jpg) **Saga Drift** (900, needs the engine) | Nine whaling ships lashed into a city | Screechers on the masts, rats in the holds, buried titanium |
+| ![](images/library/glacier_mouth.jpg) **Glacier Mouth** (1000, needs the engine) | A glacier front, a depot, the Ringwave cut in the ice | A Raft store; landing here (`visit:mouth`) brings the vault |
+| ![](images/library/coldhold_vault.jpg) **The Coldhold Vault** (700, needs the engine, finale part 1) | A seed bank under an ice cap | 24 steps: a crevasse zipline, a keypad (a wrong code first), three canisters, KEEP / CARRY / BROADCAST |
 | ![](images/library/seed_ark.jpg) **The Seed Ark** (400, finale part 2) | Pressure rooms 30 m down, racks of seeds | Air pockets in every room, an ice gate on a timer, the ark valve that lights the racks |
 | ![](images/library/squall_shelf.jpg) **Squall Shelf** (side, day 9 and every 9 days) | A tent on a low ice shelf | A llama to catch, a bear that wakes at the tent (`day:9:again`, `ahead:600`) |
 
@@ -5828,8 +5831,8 @@ Bridgeworks Crown in a storm. There you decide: **Authority**, **Fleet**, **Unio
 Rookery. The storm cracks the piles under the city, and only the FREE choice brings the epilogue shoal. The islands show
 every kind of "when": a quest (`quest:customs`), a quest step (`step:bazaar:5`), a rule (`rule:hookline`), a zone
 (`zone:pumps:outfall`), a signal (`signal:cistern:evidence`, `signal:crown:free`), a frequency that needs the engine
-(`receiver:900:needs=engine`) and an island turning up ahead (`ahead:700`). Every one of Raft's story blueprints is a
-**Blueprint** step on the way, in Raft's order. Raft Row Bazaar has Raft's vending machine; Rookery Stacks and the
+(`receiver:700:engine=yes`) and an island turning up ahead (`ahead:700`). Every one of Raft's story blueprints is a
+**Blueprint** step on the way, the engine's on the sixth island. Raft Row Bazaar has Raft's vending machine; Rookery Stacks and the
 Bridgeworks Crown have a **Raft store**. Titanium lies buried on Cistern Hall, Rookery Stacks, the Crown and the Piles.
 Raft's vehicles stand about the city: vans and caravans on the bazaar's key and in Lowstreet (the drowned tram),
 forklifts and wagons at the Pumpcrown Works and on the Crown, ship hulks round the Fleet's moorings. Its quest islands are as big as Raft's own big islands.
@@ -5838,13 +5841,13 @@ forklifts and wagons at the Pumpcrown Works and on the Crown, ship hulks round t
 |---|---|---|
 | ![](images/library/breakwater_customs.jpg) **Breakwater Customs** (first, 500) | A low key, a breakwater of slabs on drowned-tower legs, the customs house | A short quest; the Receiver and antenna plans |
 | ![](images/library/raft_row_bazaar.jpg) **Raft Row Bazaar** (600) | Rafts lashed between four drowned roofs, stalls, string lights | Raft's vending machine; a van and a caravan on the key |
-| ![](images/library/fleetbreak_moorings.jpg) **Fleetbreak Moorings** (700) | A drowned office block gone to jungle, a ring of moored hulks | The bosun's machete cuts the garden vines; the fuel plans |
+| ![](images/library/fleetbreak_moorings.jpg) **Fleetbreak Moorings** (700) | A drowned office block gone to jungle, a ring of moored hulks | The bosun's machete cuts the garden vines; the water plans |
 | ![](images/library/hookline_stack.jpg) **Hookline Stack** (800) | The Union hall on a half-sunk block, three cranes, a sorting yard | A zipline from the crane; scrap, ore, clay and sand |
-| ![](images/library/pumpcrown_works.jpg) **Pumpcrown Works** (900, needs the engine) | Three tower roofs joined by bridges with water pipes, a boom tower | Bees in the stores; the outfall grating (`zone:outfall`) brings Lowstreet |
-| ![](images/library/lowstreet.jpg) **Lowstreet** (250) | A drowned high street 20 m down, a tram of caravans, a cinema roof | Air pockets; the lost expedition in four cages, a big stingray; the wind turbine plans |
-| ![](images/library/cistern_hall.jpg) **Cistern Hall** (700) | The Authority's tower, an open cistern six metres deep | The old pump, the evidence (`signal:evidence`) |
-| ![](images/library/rookery_stacks.jpg) **Rookery Stacks** (800) | Shanty huts on the lowest roofs, rope bridges, a soup kitchen | A Raft store; a zipline; the titanium tools plans |
-| ![](images/library/bridgeworks_crown.jpg) **Bridgeworks Crown** (1000, finale part 1) | Four tower roofs and the council house in a storm | 26 steps: three secrets, a keypad door, five choices (`!signal|chosen`); a Raft store |
+| ![](images/library/pumpcrown_works.jpg) **Pumpcrown Works** (900) | Three tower roofs joined by bridges with water pipes, a boom tower | Bees in the stores; the outfall grating (`zone:outfall`) brings Lowstreet |
+| ![](images/library/lowstreet.jpg) **Lowstreet** (250) | A drowned high street 20 m down, a tram of caravans, a cinema roof | Air pockets; the lost expedition in four cages, a big stingray; the engine's plans |
+| ![](images/library/cistern_hall.jpg) **Cistern Hall** (700, needs the engine) | The Authority's tower, an open cistern six metres deep | The old pump, the evidence (`signal:evidence`) |
+| ![](images/library/rookery_stacks.jpg) **Rookery Stacks** (800, needs the engine) | Shanty huts on the lowest roofs, rope bridges, a soup kitchen | A Raft store; a zipline; the titanium tools plans |
+| ![](images/library/bridgeworks_crown.jpg) **Bridgeworks Crown** (1000, needs the engine, finale part 1) | Four tower roofs and the council house in a storm | 26 steps: three secrets, a keypad door, five choices (`!signal|chosen`); a Raft store |
 | ![](images/library/foundation_piles.jpg) **The Foundation Piles** (400, finale part 2) | Giant stone piles in a basin 10 m down, two cracked | Shoring jacks; the pile stingray in two phases |
 | ![](images/library/freehold_shoal.jpg) **Freehold Shoal** (epilogue, ahead) | A sandy shoal, frames of new huts, the Rookery's boats | Turns up only after the FREE choice (`signal:crown:free`) |
 
@@ -5862,7 +5865,7 @@ yard and a city in the trench, 45 m down, where the last diver is held. At the S
 or **SEAL** - decide the Network, and the descend lever opens The Stalker's Hollow under the trench lip, where the
 choice is answered at the valve. The islands show every kind of "when": a quest (`quest:spire`), a quest step
 (`step:9`, `step:24`), a signal (`signal:brinelab:drives`), a zone (`zone:thalassa:bell`), a rule (`rule:caisson`),
-a frequency that needs the engine (`receiver:1000:needs=engine`) and a distance (`km:4`, `ahead:450`). All of Raft's
+a frequency that needs the engine (`receiver:1000:engine=yes`) and a distance (`km:4`, `ahead:450`). All of Raft's
 story blueprints are **Blueprint** steps on the way. Thalassa Mooring has Raft's vending machine; Caisson Yard and the
 Sealkeeper Spire have a **Raft store**. Titanium lies buried on Thalassa Mooring, Caisson Yard and the Sealkeeper Spire. Its quest islands are as big as Raft's own big islands.
 
@@ -5875,9 +5878,9 @@ Sealkeeper Spire have a **Raft store**. Titanium lies buried on Thalassa Mooring
 | ![](images/library/thalassa_mooring.jpg) **Thalassa Mooring** (900) | A surface station on pontoons | Raft's vending machine; a diving bell that carries you 20 m down (`beh.move` with carry); buried titanium |
 | ![](images/library/lumen_shelf.jpg) **Lumen Shelf** (600) | A glowing shelf edge 25 m down | An arch and a spar, air pockets along the route |
 | ![](images/library/caisson_yard.jpg) **Caisson Yard** (1000, needs the engine) | A dry yard of cranes in the sea | A Raft store, crane ziplines, buried titanium; Raft's excavator and forklift |
-| ![](images/library/hadal_commons.jpg) **Hadal Commons** (800) | A trench city 45 m down, lit by its own windows | Doors sealed with the Ringwave, Ines Marlowe in a cage, air decks on the way; a sunken van and caravan in the streets |
-| ![](images/library/sealkeeper_spire.jpg) **Sealkeeper Spire** (1200, finale part 1) | The Network's switchboard in a storm | 24 steps: three fuses, a keypad (2817), RESTORE / SEAL, a Raft store, buried titanium |
-| ![](images/library/stalkers_hollow.jpg) **The Stalker's Hollow** (500, finale part 2) | An arena 40 m down under the trench lip | 12 steps: lamp alcoves, the Stalker (a boss with `on.defeat`), the valve that answers the choice |
+| ![](images/library/hadal_commons.jpg) **Hadal Commons** (800, needs the engine) | A trench city 45 m down, lit by its own windows | Doors sealed with the Ringwave, Ines Marlowe in a cage, air decks on the way; a sunken van and caravan in the streets |
+| ![](images/library/sealkeeper_spire.jpg) **Sealkeeper Spire** (1200, needs the engine, finale part 1) | The Network's switchboard in a storm | 24 steps: three fuses, a keypad (2817), RESTORE / SEAL, a Raft store, buried titanium |
+| ![](images/library/stalkers_hollow.jpg) **The Stalker's Hollow** (500, needs the engine, finale part 2) | An arena 40 m down under the trench lip | 12 steps: lamp alcoves, the Stalker (a boss with `on.defeat`), the valve that answers the choice |
 | ![](images/library/shuttlewreck_reef.jpg) **Shuttlewreck Reef** (side, km 4) | A buoy over a reef, a sunken shuttle | A cabin with an air pocket, luggage to search |
 
 To learn from it: open the Sealkeeper Spire and look at the two levers - each gives a story item (`restorechoice` or
@@ -5893,7 +5896,7 @@ Court, where three rings of iron turn round the Concord Engine. There the Ringwa
 **reactivate**, **shut down** or **redirect** it. The court's housing opens the Command Well, 30 m down, where the choice
 plays out at the engine's heart. The islands show every kind of "when": a quest (`quest:stormworks`), a quest step
 (`step:breakwater:7`), a signal (`signal:triangle:fixed`, `signal:court:open`), a zone (`zone:reefmachine:cage`), a rule
-(`rule:spire`), a visit (`visit:locks`), a day (`day:5`), a frequency that needs the engine (`receiver:900:needs=engine`)
+(`rule:spire`), a visit (`visit:locks`), a day (`day:5`), a frequency that needs the engine (`receiver:800:engine=yes`)
 and a distance (`km:3`, `km:12:again`). All of Raft's story blueprints are **Blueprint** steps on the way. The Outer
 Breakwater has Raft's vending machine; the Cooling Spire and Engine Court have a **Raft store**. Titanium lies buried on
 Stormworks, the Cooling Spire and Engine Court; puffer fish on the Reefmachine Atoll give explosive goo, the spire's
@@ -5905,11 +5908,11 @@ llamas wool, and chickens on Beacon Saddle and the Current Locks eggs. Its quest
 | ![](images/library/reefmachine_atoll.jpg) **Reefmachine Atoll** (600) | A lagoon of iron frames grown over with reef: the engine's intake | A sunk service boat, a pump head with air in it, the cage zone that brings the next island |
 | ![](images/library/triangulation_rocks.jpg) **Triangulation Rocks** (700) | Three rock tops, a relay mast on each | Wake the three masts; the last one sends `signal:fixed` |
 | ![](images/library/static_shoals.jpg) **Static Shoals** (800) | Two sand bars, four masts strung with cable, a beached radio barge | Screechers over the bars; the barge to search |
-| ![](images/library/outer_breakwater.jpg) **Outer Breakwater** (900, needs the engine, from day 5) | An iron wall across the island, storm on one side, a garden on the other | Raft's vending machine on the wall walk; a forklift and an ore wagon at the gate |
+| ![](images/library/outer_breakwater.jpg) **Outer Breakwater** (900, from day 5) | An iron wall across the island, storm on one side, a garden on the other | Raft's vending machine on the wall walk; a forklift and an ore wagon at the gate |
 | ![](images/library/current_locks.jpg) **Current Locks** (1000) | A straight canal with three lock gates and a crank for each | Gates hidden by a crank (`beh.hidden`); a bear's den, a deep basin with anglers |
-| ![](images/library/stormworks.jpg) **Stormworks** (800) | A dark rock with an iron smelter hall and a weather room on its roof | The last crew's three notes; buried titanium |
-| ![](images/library/cooling_spire.jpg) **Cooling Spire** (700) | A pale four-storey tower in its own fog | Outside stairs up the storeys, a cable down from the roof, Hedda's Raft store, llamas, buried titanium |
-| ![](images/library/engine_court.jpg) **Engine Court** (600, finale part 1) | A round court of three iron rings round the engine's housing | 28 steps: three ring cranks, a keypad, the choice (`reactivateway`, `shutdownway`, `redirectway`), Teo's Raft store, a forklift and caravans, buried titanium |
+| ![](images/library/stormworks.jpg) **Stormworks** (800, needs the engine) | A dark rock with an iron smelter hall and a weather room on its roof | The last crew's three notes; buried titanium |
+| ![](images/library/cooling_spire.jpg) **Cooling Spire** (700, needs the engine) | A pale four-storey tower in its own fog | Outside stairs up the storeys, a cable down from the roof, Hedda's Raft store, llamas, buried titanium |
+| ![](images/library/engine_court.jpg) **Engine Court** (600, needs the engine, finale part 1) | A round court of three iron rings round the engine's housing | 28 steps: three ring cranks, a keypad, the choice (`reactivateway`, `shutdownway`, `redirectway`), Teo's Raft store, a forklift and caravans, buried titanium |
 | ![](images/library/the_command_well.jpg) **The Command Well** (300, finale part 2) | A lift shaft 30 m down to a dry dome with three great rings | 12 steps: air on the way down, the command desk, the rings set the way the court chose |
 | ![](images/library/drifting_relay_buoy.jpg) **Drifting Relay Buoy** (side, km 12, again) | A sand bar and a buoy that blinks Morse | An island that comes back every 12 km with a new message |
 

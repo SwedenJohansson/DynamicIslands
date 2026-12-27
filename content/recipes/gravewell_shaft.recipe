@@ -160,14 +160,14 @@ note karinnote Pump keeper Karin Vik's note | PUMP KEEPER - K. VIK\n\nI take the
 note ollenote Diver Olle Strand's slate | (A diver's slate, scratched with a nail)\n\nDIVE 31. Shaft wall: the iron in the rock is warm. Stone is not warm 45 m down.\nDIVE 34. The anglers came up out of the pit - came UP, out of the dark. They do not like the cage lights.\nDIVE 40. The supply plane came down beside the rim. Pilot got out. Load did not.\nDIVE 41. Karin will not lend me the fuse. Fine. I go down the stair.\nDIVE 42. Pump hall locked. The key is in gallery 2 and gallery 2 is full of teeth.
 note pilotnote Supply pilot's note | Engine died at 200 m over the Gravity Sea - no warning, the compass spinning like a top. Put her down by the shaft. She went under in a minute. Swam for it. The load was for the pump hall: if anyone wants it, it is still in the crate. - E. Lind, Institute supply flight
 note pumphall Pump hall | The pump hall's chest: the shift's last pay and a spare coil of wire.
-note smelterstore Smelter store | The smelter store: Halvard's heavy plans - an electric smelter, an advanced biofuel extractor and an advanced anchor - "for the Array's foundations".
+note smelterstore Smelter store | The smelter store: Halvard's heavy plans - an electric smelter, an advanced biofuel extractor and engine controls - "for the Array's barge".
 note log7 Halvard's log 7 | HALVARD - LOG 7\n\nThe Array hangs 30 m over the sea, on the field it makes itself. Its root is on the seabed under it. To stop it, both must be shut off - the crown above and the root below.\n\nI am going up to the Stair of Hours. From there the telescope sees the crown. Band 1100.
 note pumpkeybox Gallery crate | A crate in gallery 2, the pump hall's key on top of it.
 loot pumphall MetalIngot*2;CopperIngot*2;Bolt*2
 prop pumphall loot.refill=0
 prop pumphall if.open=has|story:pumpkey|1
 prop pumphall else.open=message||The pump hall is locked. Its key is up in gallery 2.
-loot smelterstore Blueprint_SmelterElectric*1;Blueprint_BiofuelExtractorAdvanced*1;Blueprint_AnchorStationaryAdvanced*1;MetalIngot*2
+loot smelterstore Blueprint_SmelterElectric*1;Blueprint_BiofuelExtractorAdvanced*1;Blueprint_EngineControls*1;MetalIngot*2
 prop smelterstore loot.refill=0
 prop smelterstore if.open=has|story:pumpkey|1
 prop smelterstore else.open=message||The smelter store is locked with the pump hall. Its key is up in gallery 2.
@@ -214,7 +214,7 @@ step reach|gallery_2|1|Breathe in gallery 2 and take the pump key
 step open|Pump hall|1|Open the pump hall with its key
 step blueprint|Blueprint_SmelterElectric|1|Take the electric smelter plans from the smelter store
 step blueprint|Blueprint_BiofuelExtractorAdvanced|1|Take the advanced biofuel extractor plans from the smelter store
-step blueprint|Blueprint_AnchorStationaryAdvanced|1|Take the advanced anchor plans from the smelter store
+step blueprint|Blueprint_EngineControls|1|Take the engine controls plans from the smelter store
 step read|Halvard's log 7|1|Read Halvard's log 7
 quest done=Both halves must be shut off - the Array's crown and its root. Halvard went up to the Stair of Hours: band 1100.
 quest reward=MetalIngot*4;CopperIngot*2

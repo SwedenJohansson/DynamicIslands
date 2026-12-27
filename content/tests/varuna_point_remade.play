@@ -74,6 +74,6 @@ expect step 9
 reach Foreman's strongbox
 open Foreman's strongbox
 wait 5
-expect item Blueprint_WindTurbine 1
-expect item Blueprint_ElectricGrill 1
+expect item Blueprint_MotorWheel 1
+expect item Blueprint_SteeringWheel 1
 expect done

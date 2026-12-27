@@ -353,9 +353,9 @@ story confession|Dagny's first tape|Placeable_Lantern_Metal|Dagny Holm's first c
 story boilerkey|Boilerman's cage key|Placeable_Lantern_Metal|The key of the cage behind the Fogworks boiler, from the Founders' Day crate.
 
 note bulletin Fogworks bulletin | NIMBUS WORKS - THE FOGWORKS - SHIFT BULLETIN\n\nFog lines: valves A and C OPEN, valve B SHUT. Any other way and the control room goes dark.\n\nRats in the cold condenser again. Do not go in alone.\n\nFounders' Day: the crate in the boiler house is NOT to be opened before the chief engineer's broadcast.\n\nMattis - stop sleeping in the boiler cage.
-note chiefnotes Shift chief's notes | Shift chief's notes, last week:\n\nThe towers will not stop. We shut the burners and the fog keeps coming - the Rain Engine is feeding them from the mountain.\n\nThe safe holds the engine control plans. Code: 3157. If I'm not back, give them to whoever can use them.\n\nDagny is going on the radio tonight. God help her.
-note controlsafe Control room safe | The control room's safe: Nimbus Works' plans for engine controls, and the shift's petty cash in scrap.
-loot controlsafe Blueprint_EngineControls*1;Scrap*4;Bolt*2
+note chiefnotes Shift chief's notes | Shift chief's notes, last week:\n\nThe towers will not stop. We shut the burners and the fog keeps coming - the Rain Engine is feeding them from the mountain.\n\nThe safe holds the plans of the big anchor. Code: 3157. If I'm not back, give them to whoever can use them.\n\nDagny is going on the radio tonight. God help her.
+note controlsafe Control room safe | The control room's safe: Nimbus Works' plans for an advanced anchor, and the shift's petty cash in scrap.
+loot controlsafe Blueprint_AnchorStationaryAdvanced*1;Scrap*4;Bolt*2
 prop controlsafe loot.refill=0
 prop controlsafe obj.name=controlsafe
 prop controlsafe beh.hidden=1
@@ -452,7 +452,7 @@ step collect|story:foglines|1|Set the fog-line valves as the bulletin says and c
 step read|Shift chief's notes|1|Read the shift chief's notes in the control room
 step kill|Rat|4|Clear the rats out of the cold condenser
 step open|Control room safe|1|Open the control room safe
-step blueprint|Blueprint_EngineControls|1|Take the engine controls plans from the control room safe
+step blueprint|Blueprint_AnchorStationaryAdvanced|1|Take the advanced anchor plans from the control room safe
 step reach|tower_top|1|Climb to the top of the cooling tower with the cabin on it
 step open|Tower cabin chest|1|Open the chest on the tower top
 step blueprint|Blueprint_MetalDetector|1|Take the metal detector plans from the tower cabin chest

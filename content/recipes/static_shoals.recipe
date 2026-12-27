@@ -2,7 +2,7 @@
 # Two low sand bars under a grey sky that never lifts, four tall radio masts strung with cable, and static on every band:
 # the masts still shout the engine's old traffic into the air. The Fleet's last radio barge is beached on the main bar;
 # Teo left his note in it - the Fleet's way south ends here. Screechers nest on the masts. A zipline runs from mast 1
-# over the channel to mast 4's hut on the east bar. Quest "Static" (15 steps): Teo's note, the engine control plans in
+# over the channel to mast 4's hut on the east bar. Quest "Static" (15 steps): Teo's note, the advanced anchor plans in
 # the barge, the screechers, the zipline to mast 4, the metal detector plans in its hut, the flare locker, the relay spares crate in the vine-hung shoal cave, the workshop.
 #
 # Built by the recipe player (CIRecipe static_shoals) through the editor's own operations. Points (metres over the sea):
@@ -390,11 +390,11 @@ info description=Two sand bars under a sky that never clears, four radio masts s
 island on.arrive=message||Static on every band at once. Four masts stand over two grey sand bars, their red lights turning.
 
 note teonote Teo's note | TEO - on the back of a Fleet logbook page\n\nThe Fleet's way south ends here. Most of them turned back at the static. I do not blame them; it gets into your teeth, and then into your dreams, and my dreams were bad enough already.\n\nSomebody has to keep the masts lit so the boats can find their way home, so it is me. Hedda said she would wait for me at the wall. Ines went ahead with the radio, because of course she did.\n\nThe engine plans are in the chest - the Fleet's mechanics drew them from what they found in the masts. Mast 4 has a hut. Ride the cable, and do not look down; I looked down.\n\nIf you find tobacco, it was mine. Review of the Static Shoals: no stars. Too loud.\n\n- T. Varga
-note fleetchest Fleet chest | The Fleet's chest: the engine control plans the mechanics drew, and a zipline handle for the cable to mast 4.
+note fleetchest Fleet chest | The Fleet's chest: the advanced anchor plans the mechanics drew, and a zipline handle for the cable to mast 4.
 note mast4chest Mast 4 hut | A chest in mast 4's hut: a metal detector's plans, the static crackling in its coil.
 note flarelocker Flare locker | The masts' flare locker: a firework's plans and a box of dry rockets.
 note workshop Mast workshop | The workshop under mast 3: a zipline base's plans, for the cable crews.
-loot fleetchest Blueprint_EngineControls*1;ZiplineTool*1;Scrap*4
+loot fleetchest Blueprint_AnchorStationaryAdvanced*1;ZiplineTool*1;Scrap*4
 prop fleetchest loot.refill=0
 loot mast4chest Blueprint_MetalDetector*1;Battery*1;CopperOre*2
 prop mast4chest loot.refill=0
@@ -438,7 +438,7 @@ note heddass Hedda's watch | CAPTAIN'S WATCH - Hedda's capitals, on a page left 
 quest title=Static
 quest intro=A beached radio barge on a grey bar, static from every mast. Look in the barge.
 step read|Teo's note|1|Read Teo's note in the beached radio barge, the big wreck on the bar
-step blueprint|Blueprint_EngineControls|1|Take the engine control plans from the Fleet chest by the barge
+step blueprint|Blueprint_AnchorStationaryAdvanced|1|Take the advanced anchor plans from the Fleet chest by the barge
 step kill|Screecher|4|Drive the screechers off the masts
 step reach|mast_4|1|Ride the cable from mast 1 to mast 4's hut
 step blueprint|Blueprint_MetalDetector|1|Take the metal detector plans in mast 4's hut
@@ -459,4 +459,6 @@ quest reward=Rope*6;Scrap*6;CopperOre*2
 #     sheets - sloped as rock talus to 10 m under the sea, and rock stood in the waterline at the faces still bare (rocks=),
 #     as on Caisson Yard; a pit or a dive shaft keeps its depth)
 cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Static Shoals

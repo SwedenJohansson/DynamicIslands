@@ -2113,13 +2113,13 @@ prop towerbox loot.refill=0
 loot colbox Placeable_Recipe_StrawberryColada*1;Placeable_Recipe_SimpleSmoothie*1;TradeToken*2
 prop colbox note.title=From the Management
 prop colbox loot.refill=0
-loot hotelbox Blueprint_WaterTank*1;Placeable_Recipe_HeartyStew*1;Cassette_Elevator*1;Wool*4;Leather*2;Placeable_Painting_Tangaroa_1*1;Placeable_Painting_Tangaroa_2*1
+loot hotelbox Placeable_Recipe_HeartyStew*1;Cassette_Elevator*1;Wool*4;Leather*2;Placeable_Painting_Tangaroa_1*1;Placeable_Painting_Tangaroa_2*1
 prop hotelbox note.title=Lost property, Hotel
 prop hotelbox loot.refill=0
 loot cavebox TitaniumOre*2;Battery*1;HealingSalve*2
 prop cavebox note.title=Rehearsal trunk
 prop cavebox loot.refill=0
-loot domebox Blueprint_Pipe_Water*1;Blueprint_ElectricPurifier*1;CircuitBoard*2;Placeable_Painting_Tangaroa_4*1
+loot domebox BioFuel*2;CircuitBoard*2;Placeable_Painting_Tangaroa_4*1
 prop domebox note.title=Gardener's chest
 prop domebox loot.refill=0
 loot fruitbox Banana*3;Strawberry*3
@@ -2546,7 +2546,7 @@ step signal|tomorrow|1|Ring the BIG bell, up here beside the calendar
 step talk|Marvello Himself|1|It is the fifteenth. Go down the ladder at the back of the tower and talk to Marvello beside his stage
 step collect|lgpiece08|1|Take what has been standing on the conjurer's table the whole time
 quest done=It is the fifteenth of January. It is a perfectly ordinary day, and five people are walking round in it as if they had been given it.
-quest reward=Blueprint_SmelterElectric*1;TitaniumOre*3;TradeToken*2
+quest reward=Blueprint_SmelterElectric*1;Blueprint_BiofuelExtractor*1;Blueprint_Fueltank*1;Blueprint_Pipe_Fuel*1;TitaniumOre*3;TradeToken*2
 # --- side quests: room service; the hot pool ---
 quest2 title=Room Service
 quest2 intro=The doorman at the hotel has rung for himself every day for nineteen years. Nobody has ever come.

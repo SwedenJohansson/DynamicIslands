@@ -347,4 +347,6 @@ prop treasure8807 treasure.loot=TitaniumOre*3
 clear at 10.21 -10.49 r=1.2 all only=SmallBoulder
 clear at -1.6 -16 r=0.4 all only=RT_PillarThick
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save The Hollow Fang

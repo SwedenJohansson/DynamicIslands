@@ -478,6 +478,13 @@ namespace DynamicIslands.Editor
 				Progress p = Progression(c);
 				CheckBlueprints(c, p);
 				CheckBlueprintOrder(c, p);
+				foreach (var e in p.NoEngine.GroupBy(x => x.Key))
+				{
+					string what = string.Join(" or ", e.Select(x => Pretty(x.Value)).ToArray());
+					bool engine = e.Any(x => x.Value == RaftEngine.EngineBlueprint);
+					c.Add(e.Key, engine ? Level.Problem : Level.Warning, R(c, e.Key) + " is only reached with an engine, but no island before it gives the " + what + " blueprint" + (engine ? ": players can't get there." : ": hard to steer there."),
+						"Put it in a chest on an island before it (best with a quest step for it), or take off the tick at ENGINE.");
+				}
 				CheckTools(c, p);
 				CheckStoryOrder(c);
 				CheckCodes(c);
@@ -704,6 +711,8 @@ namespace DynamicIslands.Editor
 			public List<Step> Steps = new List<Step>();
 			/// <summary>Blueprints the story islands the plan keeps give, and those never given (Blueprint_... names).</summary>
 			public List<string> Kept = new List<string>(), Missing = new List<string>();
+			/// <summary>Rules only reached with an engine, with a blueprint (engine, steering wheel) no island before them gives.</summary>
+			public List<KeyValuePair<int, string>> NoEngine = new List<KeyValuePair<int, string>>();
 			/// <summary>Raft's story-island blueprints in all (0: raft_blueprints.txt not read).</summary>
 			public int All;
 		}
@@ -768,6 +777,9 @@ namespace DynamicIslands.Editor
 							s.ToolNeeds.Add(new Progress.ToolNeed { Island = f.Describe, Feature = feature, Tool = kv.Key, Main = f.MainNeeds.Contains(kv.Key + "|" + feature), Advice = f.Advice.Contains(kv.Key + "|" + feature), Later = later > n ? StopName(c, stops[later]) : null });
 					}
 				}
+				if (c.Plan.Rules[s.Rule].Engine)
+					foreach (string b in new[] { RaftEngine.EngineBlueprint, RaftEngine.WheelBlueprint })
+						if (p.All > 0 && !given.Contains(b)) p.NoEngine.Add(new KeyValuePair<int, string>(s.Rule, b));
 				given.UnionWith(s.Blueprints);
 				// (a lock of a later island wanting one of these is opened by the one found here: kept by the crew)
 				foreach (Facts f in here[n]) foreach (string g in f.GivesStory) if (!storyFrom.ContainsKey(g)) storyFrom[g] = StopName(c, stops[n]);

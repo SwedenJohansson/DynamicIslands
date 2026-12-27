@@ -3,7 +3,7 @@
 # stand over the sorting yard - scrap piles, ore crates, potato planters - and a barge of clay and sand lies moored
 # off the yard. A zipline runs from the hall's roof crane to the third crane. A memorial wall names the lost divers; a
 # dive rope hangs off the jetty into the drowned street below. Quest "The Salvagers' Union" (19 steps, STORY 10-24: the climb first, Crane's requisition, Bram's tonnage ledger from the strongroom; the crane console gone): the hall, the
-# Union's charter, the engine controls' plans, the zipline to crane three, the metal detector's plans, the flare
+# Union's charter, the advanced anchor's plans, the zipline to crane three, the metal detector's plans, the flare
 # store's firework plans, the zipline's plans in the crane cab. Contract "Lost Below" (4): the missing expedition
 # notice, the dive rope, two salvage tags off the street below, the Union's receipt (unionfriend).
 #
@@ -271,14 +271,14 @@ note notice Missing expedition notice | MISSING - THE LOWSTREET EXPEDITION\n\nFi
 note bramletter Bram's letter | On the hall floor, weighed down with a rivet -\n\nSo now you've read it. Eleven thousand tons, and I'm not a mad old man.\n\nI asked at Pumpcrown once where it all goes. Wilmer Dobbs - foreman at the Works, writes complaints the way other men breathe - said the Council's barges tie up at the Works first, every one, and sit low in the water, and leave lower. He said the pumps there make a noise at night like they're running the wrong way. He said a lot of things. Wilmer always does. But Wilmer is never wrong about pumps.\n\nThe Authority's waterworks answers on band nine hundred. You'll want an engine on that raft - you've got the plans from my desk. And if you meet Ines, tell her the Union is still keeping her hook on the wall.\n\n- Bram
 note memorialsign Memorial wall | THE UNION REMEMBERS\n\nA hundred names, scratched into the concrete. The newest are only chalk: MARLOWE. OKONJO. FENN. THE TWO DALY BROTHERS.\n\nSomeone has drawn a small question mark next to MARLOWE, and someone else has rubbed it out, and the first someone has drawn it again, bigger.\n\nAt the bottom, cut deep: WHAT WE BRING UP, WE SHARE. WHO WE LOSE, WE KEEP.
 note receipt Union receipt | RECEIVED: two salvage tags, Marlowe's team.\n\nThey were alive when they dropped them - the cords are cut, not torn. A diver cuts her tag off when she means to be thought dead.\n\nI'm not putting that in the tally. I'm putting it here, for you. If Ines is alive she had a reason to vanish, and the reason is on Lowstreet.\n\nThe Union owes you a diver's debt. - Bram Hask, foreman
-note hallchest Hall desk | The hall's desk: the engine controls' plans, a foreman's whistle - and a spare diver's kit, an oxygen bottle and flippers. No diver goes down alone, and none goes down short of air.
+note hallchest Hall desk | The hall's desk: the advanced anchor's plans, a foreman's whistle - and a spare diver's kit, an oxygen bottle and flippers. No diver goes down alone, and none goes down short of air.
 note foremanbox Foreman's box | The yard foreman's box: the metal detector's plans, a list of what the street gave up this week.
 note flarestore Flare store | The Union's flare store: the firework's plans, flares for divers in trouble.
 note cranecab Crane cab | Crane three's cab: the zipline's plans, a thermos, a view over the yard.
 note potatobox Planter box | Seed potatoes for the yard's planters.
 note tag1 Salvage cache | A diver's cache on the street below, tied to a lamp post.
 note tag2 Salvage cache | A diver's cache on the street below, wedged in a shop door.
-loot hallchest Blueprint_EngineControls*1;MetalIngot*2;Bolt*4;OxygenBottle*1;Flipper*1
+loot hallchest Blueprint_AnchorStationaryAdvanced*1;MetalIngot*2;Bolt*4;OxygenBottle*1;Flipper*1
 prop hallchest loot.refill=0
 loot foremanbox Blueprint_MetalDetector*1;Scrap*4
 prop foremanbox loot.refill=0
@@ -372,7 +372,7 @@ quest intro=The Union works the cranes on the half-sunk block. Find their hall -
 step reach|union_hall|1|Go into the Union hall, the half-sunk block with the crane on its roof
 step read|Union charter|1|Read the Union's charter
 step read|Council requisition|1|Read the Council's requisition pinned beside it
-step blueprint|Blueprint_EngineControls|1|Take the engine controls' plans from the hall's desk
+step blueprint|Blueprint_AnchorStationaryAdvanced|1|Take the advanced anchor's plans from the hall's desk
 step reach|hk_trail|1|Find the foot of the trail up Scrapjaw Heights, the big scrap mountain
 step reach|hk_summit|1|Climb the trail to the top of Scrapjaw Heights
 step collect|story:hk_top|1|Climb the dragline's boom ladder and take the strongroom key from the box on its deck
@@ -482,4 +482,6 @@ loot hkcutbox Scrap*4;Nail*8;Rope*1;MetalIngot*1
 # (keep=, lib 3.5.1 minor fixes 11-23: the talus filled or buried the Union strongroom's dive site - the sunk block, the boat, its crate and the puffers - left as built)
 # (walls=, lib 3.5.1 extra fixes 11-23: the kept walls still showed as bare sheets - no talus there, so the pit keeps its depth, but rock is stood on its faces)
 cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low walls=71,-23,16
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Hookline Stack

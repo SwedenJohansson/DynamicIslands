@@ -48,8 +48,8 @@ zone bunker
 expect step 7
 open Bunker lockers
 wait 3
-expect item Blueprint_WindTurbine 1
-expect item Blueprint_ElectricGrill 1
+expect item Blueprint_MotorWheel 1
+expect item Blueprint_SteeringWheel 1
 expect story cagekey 1
 expect step 12
 read Array engineer's diary

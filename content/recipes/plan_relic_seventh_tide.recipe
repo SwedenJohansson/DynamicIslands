@@ -14,9 +14,9 @@ plan rule museum | island:Marrow Key Museum | km:3 | receiver:600 | A museum's a
 plan rule mesa | island:Sunstaff Mesa | quest:museum | receiver:800 | Kett's next broadcast: a mesa of red sandstone, his map room on top. | Sunstaff Mesa | instead:Balboa | quest
 plan rule necro | island:Sandsunk Necropolis | visit:mesa | receiver:900 | From the mesa's map room the Receiver finds a dig's beacon: a necropolis half under the sand. | Sandsunk Necropolis | after:CaravanTown | quest
 plan rule mast | island:Skyhook Mast | rule:necro | receiver:900 | A mooring mast's beacon on 900, blinking for an airship that never came. | Skyhook Mast | after:Tangaroa | step:5
-plan rule fang | island:The Hollow Fang | quest:mast | receiver:1000 | Kett's voice, thin with static: "The Fang. Three trials. Mind the glass." | The Hollow Fang | after:VarunaPoint | quest
-plan rule colossus | island:Colossus of the Strait | quest:fang | receiver:1100 | A Syndicate channel on 1100: "The giant in the strait. Dig out the heel." | Colossus of the Strait | after:Temperance | quest
-plan rule engine | island:The Tide Engine | quest:colossus | receiver:1300 | On 1300 the sea itself seems to hum: seven beats, over and over. The Tide Engine. | The Tide Engine | after:colossus | quest
+plan rule fang | island:The Hollow Fang | quest:mast | receiver:1000:engine=yes | Kett's voice, thin with static: "The Fang. Three trials. Mind the glass." | The Hollow Fang | after:VarunaPoint | quest
+plan rule colossus | island:Colossus of the Strait | quest:fang | receiver:1100:engine=yes | A Syndicate channel on 1100: "The giant in the strait. Dig out the heel." | Colossus of the Strait | after:Temperance | quest
+plan rule engine | island:The Tide Engine | quest:colossus | receiver:1300:engine=yes | On 1300 the sea itself seems to hum: seven beats, over and over. The Tide Engine. | The Tide Engine | after:colossus | quest
 plan rule dredgers | island:Dredgers Bank | km:8 | sailing:600 | A generator coughs somewhere out to sea - a sandbank with a rig on legs. | Dredgers Bank
 plan rule gorge | island:Rope Bridge Gorge | day:5 | ahead:450 | An island split in two ahead, a rope bridge swaying over the gap. | Rope Bridge Gorge
 plan credits A Professor Kett adventure | Custom Islands

@@ -2,7 +2,7 @@
 # The Pelagic Network's surface station on a rock shelf: a steel deck on posts over the rock with a moonpool shaft cut
 # through it down into the sea, and over the shaft a crane holding the diving bell - Varuna's scissor lift, used here the
 # other way: it carries whoever stands on it 20 m straight down the shaft to a bell zone with air in it, and back up.
-# A water tower on legs (the water tank plans on its top), the pump pipes, the station office (the purifier plans), the
+# A water tower on legs (the fuel tank plans on its top), the pump pipes, the station office (the biofuel extractor plans), the
 # store shed (the large storage plans), the vending machine under a canopy on posts with four Tangaroa tokens round the
 # decks, palms and grass, two reefs, buried titanium for the metal detector. Quest "The Surface Station" (15 steps).
 #
@@ -278,16 +278,16 @@ island on.arrive=message||A crane over a steel deck - and under it, a square of 
 # open Kingdom charter) - fails if that play stops going there)
 island reach.byplay=th_seagate;Kingdom charter
 
-note handbook Station handbook | THALASSA MOORING - HANDBOOK (annotated by the last crew)\n\n1. Fresh water from the tower. Pipes to the deck. Don't drink from the moonpool. ("Kowalski.")\n2. The purifier plans are in the office. Keep the filters dry.\n3. The bell: stand on it, use it. It goes down the shaft to the shelf at twenty metres and comes back when used again.\n4. Tokens for the machine - the old crews hid them round the decks, like squirrels with a pension.\n5. Nobody goes below the shelf edge. Nobody.\n\nPencilled over rule 5, in a different hand: "Unless the Spire sends you. Then everybody does, and nobody comes back."
-note towerchest Water tower chest | A chest on top of the water tower: water tank plans.
-note pipecrate Pipe crate | A crate of pipe fittings: water pipe plans.
-note officechest Station office chest | The office chest: electric purifier plans and a logbook stub.
+note handbook Station handbook | THALASSA MOORING - HANDBOOK (annotated by the last crew)\n\n1. Fresh water from the tower. Pipes to the deck. Don't drink from the moonpool. ("Kowalski.")\n2. The extractor's plans are in the office. Keep them dry.\n3. The bell: stand on it, use it. It goes down the shaft to the shelf at twenty metres and comes back when used again.\n4. Tokens for the machine - the old crews hid them round the decks, like squirrels with a pension.\n5. Nobody goes below the shelf edge. Nobody.\n\nPencilled over rule 5, in a different hand: "Unless the Spire sends you. Then everybody does, and nobody comes back."
+note towerchest Water tower chest | A chest on top of the water tower: fuel tank plans.
+note pipecrate Pipe crate | A crate of pipe fittings: fuel pipe plans.
+note officechest Station office chest | The office chest: biofuel extractor plans and a logbook stub.
 note storeshed Store shed chest | The store shed's chest: large storage plans.
-loot towerchest Blueprint_WaterTank*1;Plank*4
+loot towerchest Blueprint_Fueltank*1;Plank*4
 prop towerchest loot.refill=0
-loot pipecrate Blueprint_Pipe_Water*1;Scrap*3
+loot pipecrate Blueprint_Pipe_Fuel*1;Scrap*3
 prop pipecrate loot.refill=0
-loot officechest Blueprint_ElectricPurifier*1;Bolt*2
+loot officechest Blueprint_BiofuelExtractor*1;Bolt*2
 prop officechest loot.refill=0
 loot storeshed Blueprint_Storage_Large*1;Plank*6;Nail*10
 prop storeshed loot.refill=0
@@ -380,9 +380,9 @@ quest title=The Surface Station
 quest intro=Wren's boat brought Ines and Teo to this surface station. Find its deck.
 step reach|deck|1|Climb onto the station's deck
 step read|Station handbook|1|Read the station handbook
-step blueprint|Blueprint_WaterTank|1|Climb the water tower: water tank plans
-step blueprint|Blueprint_Pipe_Water|1|Find the water pipe plans in the pipe crate
-step blueprint|Blueprint_ElectricPurifier|1|Find the purifier plans in the station office
+step blueprint|Blueprint_Fueltank|1|Climb the water tower: fuel tank plans
+step blueprint|Blueprint_Pipe_Fuel|1|Find the fuel pipe plans in the pipe crate
+step blueprint|Blueprint_BiofuelExtractor|1|Find the biofuel extractor plans in the station office
 step blueprint|Blueprint_Storage_Large|1|Open the store shed: large storage plans
 step read|Dive log|1|Read the dive log in the dive master's hut on the rocks
 step read|Dinghy logbook|1|Read the logbook at the divers' wrecked dinghy
@@ -460,4 +460,6 @@ place Block_Wall_Tier3 lining at 7.13 2.53 h=-0.42
 place Block_Wall_Tier3 lining at 8.65 2.53 h=-0.42
 prop lining tint.color=#5b6266
 prop lining tint.amount=0.45
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Thalassa Mooring

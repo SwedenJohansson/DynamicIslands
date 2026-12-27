@@ -138,4 +138,6 @@ note denhoard Bear den hoard | A chest left in the bear's den: rope, nails, a ne
 loot denhoard NetCanister*1;Rope*2;Nail*6;Scrap*2
 prop denhoard loot.refill=0
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Netmender's Harbour

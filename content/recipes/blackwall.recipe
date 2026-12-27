@@ -383,4 +383,6 @@ step open|Lamp-room tally chest|1|Open the lamp-room tally chest at the bottom o
 quest done=The letters are posted and the tally is up: thirty-eight came home, two did not. Blackwall's last shift is counted.
 quest reward=Stone*10;MetalOre*6;CopperOre*4
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Blackwall

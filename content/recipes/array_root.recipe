@@ -291,4 +291,6 @@ step reach|surface_buoy|1|Swim up to the buoy on the surface
 quest done=The crown is dark and the root is still. The gravity sea is calm.
 quest reward=TitaniumIngot*4;MetalIngot*5;Battery*2
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save The Array Root

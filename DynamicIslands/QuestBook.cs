@@ -138,9 +138,10 @@ namespace DynamicIslands.Editor
 
 		static string IntroOf(IntroRule r, string title, string frequency)
 		{
-			return r.TabIntro.Trim().Length > 0 ? r.TabIntro.Trim() :
+			string engine = !r.Engine ? "" : "\n\n" + (Preview ? title + " lies against the wind: the raft needs an engine, a steering wheel and fuel to get there." : RaftEngine.Needed(title));
+			return (r.TabIntro.Trim().Length > 0 ? r.TabIntro.Trim() :
 				(r.Where == "receiver" && frequency.Length > 0 ? "A new frequency: " + frequency + ".\nTune the Receiver to it to find " + title + "." : "The way to " + title + " is open.") +
-				(r.Message.Trim().Length > 0 ? "\n\n" + r.Message.Trim() : "");
+				(r.Message.Trim().Length > 0 ? "\n\n" + r.Message.Trim() : "")) + engine;
 		}
 
 		static void Checklist(Island i, IslandQuest q, int at)

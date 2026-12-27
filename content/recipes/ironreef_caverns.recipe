@@ -280,8 +280,8 @@ prop powdercrate loot.refill=0
 note sunkenbox Sunken powder box | A tin box on the flooded floor of the adit, sealed with tar: a bundle of blasting charges, dry inside.
 loot sunkenbox story:charges*1;Scrap*4
 prop sunkenbox loot.refill=0
-note strongbox Company strongbox | The Ironreef Mining Company's strongbox: wages never paid, the richest ore of the reef - and the Heart of Ironreef.
-loot strongbox Blueprint_TitaniumTools*1;TitaniumOre*4;MetalIngot*6;CopperIngot*4
+note strongbox Company strongbox | The Ironreef Mining Company's strongbox: wages never paid, the richest ore of the reef, the plans of the ore boat's engine - and the Heart of Ironreef.
+loot strongbox Blueprint_TitaniumTools*1;Blueprint_MotorWheel*1;Blueprint_SteeringWheel*1;Blueprint_BiofuelExtractor*1;Blueprint_Fueltank*1;Blueprint_Pipe_Fuel*1;TitaniumOre*4;MetalIngot*6;CopperIngot*4
 prop strongbox loot.refill=0
 prop strongbox tint.color=#4a4e55
 prop strongbox tint.amount=0.6
@@ -382,7 +382,10 @@ step reach|bearhall|1|Enter the Bear Hall
 step kill|Bear|1|Defeat Ironhide
 step open|Company strongbox|1|Open the company's strongbox
 step blueprint|Blueprint_TitaniumTools|1|Take the titanium tools plans from the company strongbox
-quest done=Ironhide is dead and the strongbox is open: the Heart of Ironreef - a fist-sized lump of pure iron - and the blueprint the company kept from its miners are yours.
+step blueprint|Blueprint_MotorWheel|1|Take the engine plans from the company strongbox
+step blueprint|Blueprint_SteeringWheel|1|Take the steering wheel plans from the company strongbox
+step blueprint|Blueprint_BiofuelExtractor|1|Take the biofuel extractor plans from the company strongbox
+quest done=Ironhide is dead and the strongbox is open: the Heart of Ironreef - a fist-sized lump of pure iron - and the blueprints the company kept from its miners are yours. With the ore boat's engine on the raft, not even the wind can hold it.
 quest reward=MetalIngot*8;Nail*20;Bolt*6
 
 # --- A Raft store on the north beach: the mining company's tally shop, still trading (Raft's goods, and plans the crew missed) --

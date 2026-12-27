@@ -256,13 +256,13 @@ note winch11 Winch 11 log | WINCH 11 - Kasimir\n\nThe pigs are digging under the
 note fuelcan Winch fuel can | A dented can of the winch engine's fuel, under a tarp.
 loot fuelcan story:raft-Vasagatan_GasTank*1;Plastic*2
 prop fuelcan loot.refill=0
-note fuelstore Fuel store | The launch shed's fuel store: Nimbus Works' plans for a fuel tank and the pipes that feed an engine from it.
-loot fuelstore Blueprint_Fueltank*1;Blueprint_Pipe_Fuel*1;MetalIngot*2;Bolt*2
+note fuelstore Fuel store | The launch shed's fuel store: Nimbus Works' plans for a water tank and the pipes that lead from it.
+loot fuelstore Blueprint_WaterTank*1;Blueprint_Pipe_Water*1;MetalIngot*2;Bolt*2;TitaniumIngot*7
 prop fuelstore loot.refill=0
 prop fuelstore if.open=signal|engine
 prop fuelstore else.open=message||The fuel store's lid is chained to the winch engine's drive. Start the engine.
-note biopress Biofuel press | The crew's biofuel press, cold: the plans for an extractor that makes winch fuel out of leaves and fish.
-loot biopress Blueprint_BiofuelExtractor*1;Plank*4;Scrap*3
+note biopress Biofuel press | The crew's biofuel press, cold. Rolled up in it: the plans for an electric purifier, for days when the rain stays up there.
+loot biopress Blueprint_ElectricPurifier*1;Plank*4;Scrap*3
 prop biopress loot.refill=0
 prop biopress if.open=signal|engine
 prop biopress else.open=message||The biofuel press is bolted to the engine's drive shaft. Start the engine.
@@ -333,10 +333,10 @@ step pages||4|Read the logs at the feet of winches 2, 7 and 11 (the roster is th
 step collect|story:shedopen|1|Open the launch shed with the winch code
 step collect|story:kitesup|1|Start the winch engine (its fuel is under a tarp by the shed)
 step open|Fuel store|1|Open the fuel store in the shed
-step blueprint|Blueprint_Fueltank|1|Take the fuel tank plans from the fuel store
-step blueprint|Blueprint_Pipe_Fuel|1|Take the fuel pipe plans from the fuel store
+step blueprint|Blueprint_WaterTank|1|Take the water tank plans from the fuel store
+step blueprint|Blueprint_Pipe_Water|1|Take the water pipe plans from the fuel store
 step open|Biofuel press|1|Open the biofuel press in the shed
-step blueprint|Blueprint_BiofuelExtractor|1|Take the biofuel extractor plans from the biofuel press
+step blueprint|Blueprint_ElectricPurifier|1|Take the electric purifier plans from the biofuel press
 step read|Kite crew's notice|1|Read the kite crew's notice by the reserve winch
 step talk|Ivar Brekke|1|Talk to Ivar Brekke at the ruined house away from the masts
 step reach|km_hill|1|Climb to Gull Crown, the hill with the kite spotter's tower

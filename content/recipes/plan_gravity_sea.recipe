@@ -15,10 +15,10 @@ plan rule cellar | island:Rootcellar Deep | signal:orchard:roots | receiver:600 
 plan rule market | island:Altitude Market | rule:cellar | receiver:900 | A market crier on 900, shouting prices into the wind - 30 m up. | Altitude Market | after:cellar | step:9
 plan rule sink | island:Sinkmarket Floor | signal:market:ballast | receiver:700 | Where the ballast stone fell, the Receiver picks up a diving bell's tapping on 700. | Sinkmarket Floor | after:market | quest
 plan rule pendulum | island:Pendulum Isle | quest:sink | receiver:1000 | On 1000, a slow tick - tock, tick - tock: a pendulum hall, low over the water. | Pendulum Isle | after:sink | zone:keel
-plan rule gravewell | island:Gravewell Shaft | quest:pendulum | receiver:900 | Straight down from the keel: a pump hall's alarm on 900, 45 m under the sea. | Gravewell Shaft | after:pendulum | quest
-plan rule stair | island:The Stair of Hours | visit:gravewell | receiver:1100 | Halvard's own voice on 1100, tired: "From the Stair you can see the crown. Come up." | The Stair of Hours | after:gravewell | quest
-plan rule array | island:The Lodestone Array | quest:stair | receiver:1300 | On 1300 the Receiver only crackles - a field so strong it bends the signal. The crown. | The Lodestone Array | after:stair | zone:core
-plan rule root | island:The Array Root | zone:array:core | receiver:800 | With the crown dark, the root's hum comes through on 800, straight under it. | The Array Root | after:array | quest
+plan rule gravewell | island:Gravewell Shaft | quest:pendulum | receiver:900:engine=yes | Straight down from the keel: a pump hall's alarm on 900, 45 m under the sea. | Gravewell Shaft | after:pendulum | quest
+plan rule stair | island:The Stair of Hours | visit:gravewell | receiver:1100:engine=yes | Halvard's own voice on 1100, tired: "From the Stair you can see the crown. Come up." | The Stair of Hours | after:gravewell | quest
+plan rule array | island:The Lodestone Array | quest:stair | receiver:1300:engine=yes | On 1300 the Receiver only crackles - a field so strong it bends the signal. The crown. | The Lodestone Array | after:stair | zone:core
+plan rule root | island:The Array Root | zone:array:core | receiver:800:engine=yes | With the crown dark, the root's hum comes through on 800, straight under it. | The Array Root | after:array | quest
 plan rule shoal | island:Weatherglass Shoal | km:5 | ahead:450 | Ahead, a sandbank with something glinting on it - a glass column, taller than a man. | Weatherglass Shoal
 plan rule deep | island:Weatherglass Deep | visit:shoal | near:shoal:600:north | North of the shoal, under the water: the outline of a second station. | Weatherglass Deep
 plan credits The Gravity Sea | Custom Islands

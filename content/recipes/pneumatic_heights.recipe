@@ -3,7 +3,7 @@
 # houses on stilts, the brick exchange on the hilltop with the tube valves, the tube connector and the crank of the
 # second tube outside it, its vault inside behind a keypad; the linesman's signal hut on the top's west edge.
 # Quest "By Tube" (29 steps): the harbour steps, the exchange instructions, three tube valves, tube A connected at the
-# exchange, capsule 1, house 4's letterbox (engine controls blueprint) and the rats it lets out, tube B's crank,
+# exchange, capsule 1, house 4's letterbox (advanced anchor blueprint) and the rats it lets out, tube B's crank,
 # capsule 2 (the vault code), the exchange vault (metal detector), the festival crate (fireworks), the linesman's locker
 # (zipline) - done-when step:18 - then the telegraphist's letter down the exchange chute, the reply, the signal hut.
 #
@@ -296,8 +296,8 @@ prop tubehub else.use=message||The connector hisses and nothing comes. The three
 note capsule1 Capsule 1 | (A brass capsule. Inside, a note:)\n\nHouse 4 on the lower terrace never collected its post. The letterbox is full - and something has been living in the tube cellar under it.
 prop capsule1 obj.name=capsule1
 prop capsule1 beh.hidden=1
-note letterbox House 4 letterbox | House 4's letterbox, stuffed full: a mechanic's catalogue with the engine controls' plans folded inside.
-loot letterbox Blueprint_EngineControls*1;Bolt*2;Nail*6
+note letterbox House 4 letterbox | House 4's letterbox, stuffed full: a mechanic's catalogue with the advanced anchor's plans folded inside.
+loot letterbox Blueprint_AnchorStationaryAdvanced*1;Bolt*2;Nail*6
 prop letterbox loot.refill=0
 prop letterbox on.open=show|rats\nmessage||The letterbox lid squeals - and under the stilts the tube cellar's rats come pouring out.
 prop rats obj.name=rats
@@ -379,7 +379,7 @@ step collect|story:valve|3|Turn the three tube valves on the middle terrace to E
 step collect|story:tubea|1|Connect tube A at the exchange, at the connector by the capsule rack
 step read|Capsule 1|1|Read the capsule that comes up tube A
 step open|House 4 letterbox|1|Open House 4's letterbox on the lower terrace
-step blueprint|Blueprint_EngineControls|1|Take the engine controls plans from the letterbox
+step blueprint|Blueprint_AnchorStationaryAdvanced|1|Take the advanced anchor plans from the letterbox
 step kill|Rat|6|Deal with the rats from the tube cellar
 step collect|story:tubeb|1|Turn the crank for tube B, by the exchange vault
 step read|Capsule 2|1|Read the second capsule

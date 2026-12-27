@@ -519,4 +519,6 @@ step read|Scavenger's inventory|1|Read what the scavenger took - and what he saw
 quest done=The Director drowned the stations to keep the Stalker from the Commons. Face him at the Spire on the trench - the Receiver finds it on band 1200.
 quest reward=TitaniumOre*2;Battery*1
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Hadal Commons

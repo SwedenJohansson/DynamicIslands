@@ -271,4 +271,5 @@ quest reward=MetalIngot*2;Rope*3
 clear at 57.83 7.64 r=1.5 all body only=SmallBoulder2
 clear at -34.38 -24.85 r=1.5 all body only=TP_BigRock03
 clear at 3.12 6.46 r=1.5 all body only=TP_SmallRock01
+clearrooms max=2
 save Signalstack Rock

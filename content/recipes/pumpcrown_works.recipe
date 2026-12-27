@@ -68,7 +68,7 @@ place Loot_Chest hallchest at -1.2 3.4 y=0.01 sit yaw=180
 place Loot_Chest purifierbench at -5.2 -1 y=0.01 sit yaw=90
 place RT_Pipe - at -1 0 y=0.1 sit
 place Placeable_Lantern_Metal - at -3 0 y=0.1 drop
-place Note_Board roster at -5.9 1.5 y=1.2 yaw=90
+place Note_Board roster at -5.9 3 y=1.2 yaw=90
 place "Table Office" - at -3 -2.5 y=0.01 sit tilt=-90
 # (fin 11-28 fm_pc, REACH: dropped from 0.9, inside the table's box (its collider 0.0-1.08 over its foot), the papers fell
 # through it to the floor under the table - the memo's middle inside the table: dropped from over the table's top instead)
@@ -78,7 +78,12 @@ place Note_Paper dobbsdesk at -3.4 -2.1 y=1.41 sit drop yaw=10
 place Note_Paper cranememo at -2.5 -2.1 y=1.41 sit drop yaw=40
 place RT_Camera - at -5.5 4 y=2.6 yaw=135
 pop
-place PlantationDoor hallgate at 1.5 -2.5 h=2 sit yaw=0
+# (12-27: the door is 1.3 m wide in a 3 m gap - its frame, and wall either side of it and over it)
+place PlantationDoorFrame - at 1.5 -2.5 h=2.1 sit yaw=0
+place RT_Wall1 works at 0.67 -2.5 h=2.1 sx=0.225
+place RT_Wall1 works at 3 -2.5 h=2.1 sx=0.225
+place RT_Wall1 works at 2.355 -2.5 h=4.875 sx=0.57 sy=0.075
+place PlantationDoor hallgate at 1.5 -2.5 h=2.1 sit yaw=0
 place Note_Sign hallsign at 4.5 -3.6 ground sit yaw=180
 place Note_Sign complaint300 at -52.5 -8.5 ground sit yaw=240
 
@@ -273,20 +278,20 @@ note roster Authority duty roster | DUTY ROSTER - PUMPCROWN\n\nDawn: the pumps. 
 note receipt Authority receipt | HARBOR AUTHORITY - RECEIPT\n\nFor winding the boom winch and clearing the tower. Paid.\n\nThe Authority remembers its friends. - the duty clerk
 note coatline Laundry basket | The guards' laundry basket. A coat with the Authority's crest on the sleeve is nearly dry.
 note hallchest Purifier hall | The purifier hall's locker: a gauge log, filters, and an Authority keycard on a hook. Authority lockers all over the city open to it.
-note purifierbench Purifier bench | The purifier bench: the electric purifier's plans, pinned under a spanner.
-note tankhouse Tank house locker | The tank house locker: the water tank's plans.
-note pipegallery Pipe gallery | The pipe gallery's chest: the water pipe's plans, a coil of hose.
+note purifierbench Purifier bench | The purifier bench: a biofuel extractor's plans, pinned under a spanner.
+note tankhouse Tank house locker | The tank house locker: the fuel tank's plans.
+note pipegallery Pipe gallery | The pipe gallery's chest: the fuel pipe's plans, a coil of hose.
 note stores Authority stores | The Authority's stores: the large storage's plans. Filters, stacked and stamped.
 note seedbox Planter box | Seeds for the guards' planters.
 loot coatline story:authcoat*1;Leather*1
 prop coatline loot.refill=0
 loot hallchest MetalIngot*2;Glass*2;Bolt*2;story:raft-Tangaroa_KeyCard*1
 prop hallchest loot.refill=0
-loot purifierbench Blueprint_ElectricPurifier*1;CircuitBoard*1
+loot purifierbench Blueprint_BiofuelExtractor*1;CircuitBoard*1
 prop purifierbench loot.refill=0
-loot tankhouse Blueprint_WaterTank*1;Plastic*4
+loot tankhouse Blueprint_Fueltank*1;Plastic*4
 prop tankhouse loot.refill=0
-loot pipegallery Blueprint_Pipe_Water*1;Plastic*4;MetalIngot*1
+loot pipegallery Blueprint_Pipe_Fuel*1;Plastic*4;MetalIngot*1
 prop pipegallery loot.refill=0
 loot stores Blueprint_Storage_Large*1;Plank*6;Nail*10
 prop stores loot.refill=0
@@ -328,9 +333,9 @@ step read|Dobbs's warning|1|Read Dobbs's warning by the shorted breaker, the pow
 step collect|story:pc_breaker|1|Tape the shorted breaker and switch the live water off
 step reach|pc_deep|1|Dive to the flooded intake chamber, sunk off the shore by the breaker
 step collect|story:pc_deep|1|Take the intake gauge from the chest in its back room and bring it up
-step blueprint|Blueprint_WaterTank|1|Take the water tank's plans from the tank house
-step blueprint|Blueprint_Pipe_Water|1|Take the water pipe's plans from the pipe gallery
-step blueprint|Blueprint_ElectricPurifier|1|Take the electric purifier's plans from the purifier bench
+step blueprint|Blueprint_Fueltank|1|Take the fuel tank's plans from the tank house
+step blueprint|Blueprint_Pipe_Fuel|1|Take the fuel pipe's plans from the pipe gallery
+step blueprint|Blueprint_BiofuelExtractor|1|Take the biofuel extractor's plans from the purifier bench
 step blueprint|Blueprint_Storage_Large|1|Take the large storage's plans from the Authority's stores
 step reach|reservoir_bank|1|Climb the reservoir bank, the long raised bank behind the works
 step read|Filter house notice|1|Read the notice at the old ruined filter house
@@ -409,4 +414,5 @@ call ar_plants_hill x=4 z=62 r=12 seed=6020
 #     over its -16 m floor, and the sunk boat's crate behind a talus bank out of reach: walls= raises no point there, so the
 #     dive site stays as built, and stands rock at its bare faces, as on Bridgeworks Crown and Hookline Stack)
 cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low walls=-68,-38,16
+clearrooms
 save Pumpcrown Works

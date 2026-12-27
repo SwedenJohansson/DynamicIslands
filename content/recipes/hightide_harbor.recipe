@@ -5,7 +5,7 @@
 # buoys. Quest "The Fleet Comes Home" (22 steps): the quay, the harbour master's log, three pages of the fleet's log in the
 # stilt houses, the bears in the fish hall and its office locker's fuse, the works' switch and the valve house, three cans
 # of lamp oil (the valve house, the Mary, the sunken Heron), the screechers on the lamp tower, the lamp, the master's safe
-# (the water plans: pipes, purifier, tank, big storage).
+# (the water plans: pipes, biofuel extractor, tank, big storage).
 # RAFT2 10-26 (1-hour pass): the east shore grows - Gull Head (east) with a pilot mast, Smugglers' Cave (south-east), the net loft ruin (north-east) where Nell Garrow waits (a lamp puzzle), the fishery plane down on the south bank, a jump course (north), five net floats (a set), a buried cache
 #
 # Built by the recipe player (CIRecipe hightide_harbor) through the editor's own operations.
@@ -411,8 +411,8 @@ prop marylocker loot.refill=0
 note heronhold The Heron's hold | The sunken Heron's hold: nets, a drowned radio - and a sealed can of lamp oil.
 loot heronhold story:lampoil*1;Scrap*4
 prop heronhold loot.refill=0
-note masterssafe Harbour master's safe | The harbour master's safe: the Corps' water plans - pipes, purifiers, tanks and stores - and a chart with the Iron Graveyard marked on it.
-loot masterssafe Blueprint_Pipe_Water*1;Blueprint_ElectricPurifier*1;Blueprint_WaterTank*1;Blueprint_Storage_Large*1;Battery*1
+note masterssafe Harbour master's safe | The harbour master's safe: the Corps' fuel plans - pipes, an extractor, tanks and stores - and a chart with the Iron Graveyard marked on it.
+loot masterssafe Blueprint_Pipe_Fuel*1;Blueprint_BiofuelExtractor*1;Blueprint_Fueltank*1;Blueprint_Storage_Large*1;Battery*1
 prop masterssafe loot.refill=0
 # the stores cage (T-4c2): Raft's own check (the bolt cutters, kept); the chest opens on its signal
 prop storescage obj.name=storescage
@@ -502,9 +502,9 @@ step reach|hh_summit|1|Climb the trail to the top of Gull Head
 step reach|hh_cave|1|Find Smugglers' Cave, the cave mouth in the rocks by the water
 step open|Smugglers' Cave chest|1|Open the chest at the back of Smugglers' Cave
 step open|Harbour master's safe|1|Open the harbour master's safe
-step blueprint|Blueprint_Pipe_Water|1|Take the water pipe plans from the harbour master's safe
-step blueprint|Blueprint_ElectricPurifier|1|Take the electric purifier plans from the harbour master's safe
-step blueprint|Blueprint_WaterTank|1|Take the water tank plans from the harbour master's safe
+step blueprint|Blueprint_Pipe_Fuel|1|Take the fuel pipe plans from the harbour master's safe
+step blueprint|Blueprint_BiofuelExtractor|1|Take the biofuel extractor plans from the harbour master's safe
+step blueprint|Blueprint_Fueltank|1|Take the fuel tank plans from the harbour master's safe
 step blueprint|Blueprint_Storage_Large|1|Take the large storage plans from the harbour master's safe
 quest done=The lamp burns over the harbour mouth again - for a fleet that went on to the Iron Graveyard, the chart in the safe says. The water runs, and the next crew will find the way.
 quest reward=Plank*10;Rope*4;Raw_Herring*4
@@ -515,4 +515,6 @@ place QuestItemPickup_Tangaroa_Token - at -0.5 8 ground
 place QuestItemPickup_Tangaroa_Token - at 20 -4 ground
 place QuestItemPickup_Tangaroa_Token - at 16 28 ground
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Hightide Harbor

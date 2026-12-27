@@ -3,7 +3,7 @@
 # moon-town barrels blown up to silo size and painted galvanised grey. The farmer Teo's wooden farmhouse
 # on its stone base to the west, the goat pen to the east with its goats loose. Quest "The Seed Silos" (16 steps): the
 # farm gate, net the three goats, Teo's letter to his daughter, the hatch at the foot of silo three (the silo key in the
-# farmhouse drawer), the silo's store (the motor wheel's and the steering wheel's blueprints), free Teo from the seed
+# farmhouse drawer), the silo's store (the wind turbine's and the electric grill's blueprints), free Teo from the seed
 # cage, his seed box.
 #
 # Built by the recipe player (CIRecipe cirrus_silo_farm) through the editor's own operations.
@@ -315,7 +315,7 @@ note toolchest Farm tool chest | A tool chest by the pen: a net launcher and its
 loot toolchest NetGun*1;NetCanister*4;Rope*2
 prop toolchest loot.refill=0
 note silostore Silo 3 store | Silo three's store under the hatch: sacks of grey seeding salt, and Nimbus Works' plans for a raft that steers itself into the wind.
-loot silostore Blueprint_MotorWheel*1;Blueprint_SteeringWheel*1;Blueprint_HeadLight*1;Blueprint_Recycler*1;Scrap*4;Bolt*2
+loot silostore Blueprint_WindTurbine*1;Blueprint_ElectricGrill*1;Blueprint_HeadLight*1;Blueprint_Recycler*1;Scrap*4;Bolt*2;TitaniumIngot*10
 prop silostore loot.refill=0
 prop silostore obj.name=silostore
 prop silostore beh.hidden=1
@@ -374,8 +374,8 @@ step catch|Goat|3|Net the three runaway goats (the net launcher is in the tool c
 step read|Farmer Teo's letter to his daughter|1|Read the letter on the farmhouse table
 step collect|story:silohatch|1|Open the hatch at the foot of silo three with the silo key
 step open|Silo 3 store|1|Open the store under silo three
-step blueprint|Blueprint_MotorWheel|1|Take the engine plans from the silo 3 store
-step blueprint|Blueprint_SteeringWheel|1|Take the steering wheel plans from the silo 3 store
+step blueprint|Blueprint_WindTurbine|1|Take the wind turbine plans from the silo 3 store
+step blueprint|Blueprint_ElectricGrill|1|Take the electric grill plans from the silo 3 store
 step blueprint|Blueprint_HeadLight|1|Take the headlight plans from the silo 3 store
 step blueprint|Blueprint_Recycler|1|Take the recycler plans from the silo 3 store
 step read|Farmhand's notice|1|Read the farmhand's notice by the salt blower

@@ -4,7 +4,7 @@
 # the sunken lane; one of them shelters an air pocket. The toll booth at the top of the ramp (a hut, its roof on its
 # corner posts) keeps a strongbox only the booth key opens. Sandbars with clay to the south. Quest "The Drowned Highway"
 # (15 steps): the ramp top, the toll booth log, the sunken lane, the van's glovebox (the booth key), the motor wheel
-# plans in the booth's strongbox, the steering wheel plans in the bus locker.
+# plans in the booth's strongbox, the electric grill plans in the bus locker.
 #
 # Points (metres over the sea): the road (3 lanes, z -2.25..2.25) on the embankment at 3 m from x -6 to 10; down the
 # sunken lane to -8 m at x 40; the overpass on pillars from x -6 west to -20 (its broken end); the toll booth x 2..5,
@@ -296,13 +296,13 @@ story boothkey|Toll booth key|Placeable_Lantern_Metal|The toll booth's key, from
 note endsign Road's end | ROAD CLOSED\nBy order of G. Fennick, Network door warden.\nNo vehicles. No swimming. No lights after dark.\nIf you are the Stalker, go home.
 note boothlog Toll booth log | TOLL BOOTH 4 - LOG (A. Petrov, keeper)\n\nTues. Water over lane 3. Cars still trying the ramp, as if the sea will let them through for a token.\nWeds. The children's shuttle came up the ramp at dusk, twelve small faces at the windows and one big yellow whale. The diver, Marlowe, ran the last hundred metres to kiss her boy through the glass. Driver left my spare key in his glovebox - "back tonight".\nWeds, late. The booth radio, the Director again, slow and kind as a doctor: "This is the Sealkeeper. The road is closed for your safety. Lights off. Wait for us." Wait for whom?\nThurs. The diver came back up the road, alone, wet to the neck. Shuttle never made the Yard. She asked me which way the labs were and went that way without a word.\nStrongbox stays locked. I am going to sit on the hill and watch for headlights.
 note glovebox Van glovebox | The van's glovebox: a booth key on a red tag.
-note boothbox Toll booth strongbox | The booth's strongbox: the takings and motor wheel plans.
-note buslocker Bus locker | The bus driver's locker: steering wheel plans and a tool roll.
+note boothbox Toll booth strongbox | The booth's strongbox: the takings and wind turbine plans.
+note buslocker Bus locker | The bus driver's locker: electric grill plans and a tool roll.
 loot glovebox story:boothkey*1;BioFuel*1;Scrap*2
 prop glovebox loot.refill=0
-loot boothbox Blueprint_MotorWheel*1;TradeToken*2
+loot boothbox Blueprint_WindTurbine*1;TradeToken*2;TitaniumIngot*10
 prop boothbox loot.refill=0
-loot buslocker Blueprint_SteeringWheel*1;Bolt*3;Scrap*2
+loot buslocker Blueprint_ElectricGrill*1;Bolt*3;Scrap*2
 prop buslocker loot.refill=0
 
 prop boothbox if.open=has|story:boothkey|1
@@ -392,10 +392,10 @@ step open|Toll hill locker|1|Open the toll men's locker on the hill
 step read|Teo's card (Toll Hill)|1|Read the caretaker's card on Toll Hill
 step reach|sunken_lane|1|Dive down the lane to the air pocket by the vans
 step open|Van glovebox|1|Open the glovebox of the van on the lane
-step blueprint|Blueprint_MotorWheel|1|Open the booth's strongbox with the key: motor wheel plans
+step blueprint|Blueprint_WindTurbine|1|Open the booth's strongbox with the key: wind turbine plans
 step read|Toll keeper's tally|1|Read the tally in the toll keeper's ruined house
 step read|Caravan diary|1|Read the diary at the abandoned caravans
-step blueprint|Blueprint_SteeringWheel|1|Take the steering wheel plans from the bus locker
+step blueprint|Blueprint_ElectricGrill|1|Take the electric grill plans from the bus locker
 step collect|story:op_jack|1|Find five jack parts in the caravans' gloveboxes, then build the jack at the workbench
 step collect|story:op_lifted|1|Jack the slab off the sunken depot's roof hatch
 step open|Depot chest|1|Dive into the depot and open its stock chest at the bottom
@@ -457,4 +457,6 @@ clear at 40 43 r=7 all only=(?i)^(bigboulder|smallboulder|caravanisland_smallroc
 # (the culvert and its Flood store are walked to by overpass_shoal_caves.play: walk ... below=, air op_culvert here, open Flood store)
 island reach.byplay=op_culvert;Flood store;op_dair;Depot chest;Depot foreman's note
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Overpass Shoal

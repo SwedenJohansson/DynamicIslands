@@ -4,7 +4,7 @@
 # tree, pineapple and berries, the gardener's rota, the control desk, the seed vault and a lab goat in a cage. The
 # airlock is a short block tunnel on the north side with a hatch in its roof. Outside: a big puffer, stingrays at the
 # outer vent and its shed, three reefs, glowing water, and the marker buoy on the surface. Quest "The Glass Dome"
-# (17 steps): the airlock, its hatch, the rota, three melon seed packets, the engine control plans, 2 stingrays, the
+# (17 steps): the airlock, its hatch, the rota, three melon seed packets, the advanced anchor plans, 2 stingrays, the
 # metal detector plans, the firework plans, the sprinkler crank (the dry beds give way to full ones), the zipline plans
 # on the maintenance gantry on the dome's cap.
 #
@@ -250,12 +250,12 @@ note wrenletter Wren's letter | WREN ASHBY - LETTER, IN A TIN UNDER THE BEDS\n\n
 prop wrenletter obj.name=wrenletter
 prop wrenletter beh.hidden=1
 note rota Gardener's rota | BIOME SEVEN - ROTA (W. Ashby, gardener, staff of one)\n\nMon: melons. Tue: melons. Wed: the goat, who has opinions about Wednesdays. Thu: melons.\nFri: vent filters. Take the harpoon, the rays are back and they think the filters are a buffet.\nSat: crank the sprinklers. The valve sticks. Swear at it, it works better.\nSun: write to the Commons. They don't write back any more. Write to Sato. She does.\n\nAdded in red, last week: "Lights off after dark - by order of the Sealkeeper." Fine. Melons don't need the lights. I do, a bit.
-note controldesk Control desk chest | The control desk's chest: engine control plans, "for the shuttle".
+note controldesk Control desk chest | The control desk's chest: advanced anchor plans, "for the shuttle".
 note gardenlocker Gardener's locker | Wren's locker: firework plans and her good gloves.
 note seedvault Seed vault | The seed vault: mango, pineapple, strawberry, banana, beets, potatoes.
 note ventchest Vent shed chest | A chest in the vent shed: metal detector plans, a filter.
 note gantrybox Gantry box | The gantry's box on the dome's cap: zipline plans.
-loot controldesk Blueprint_EngineControls*1;Bolt*2
+loot controldesk Blueprint_AnchorStationaryAdvanced*1;Bolt*2
 prop controldesk loot.refill=0
 loot gardenlocker Blueprint_Firework*1;Leather*1
 prop gardenlocker loot.refill=0
@@ -351,7 +351,7 @@ step reach|airlock|1|Dive to the airlock hatch on the big glass dome
 step collect|story:cycled|1|Open the airlock hatch
 step read|Gardener's rota|1|Read the gardener's rota
 step collect|story:melonseed|3|Take the three melon seed packets from the beds
-step blueprint|Blueprint_EngineControls|1|Find the engine control plans at the control desk
+step blueprint|Blueprint_AnchorStationaryAdvanced|1|Find the advanced anchor plans at the control desk
 step read|Hydrophone log|1|Read the hydrophone printout by the control desk
 step kill|Stingray|2|Drive the stingrays off the outer vent
 step blueprint|Blueprint_MetalDetector|1|Take the metal detector plans from the vent shed
@@ -404,4 +404,6 @@ prop bsrootair zone.message=The root room. The dome's old mushroom farm - and ai
 #     round -49 70 (10 faces, by the sunk caravan) and -14.5 83 (9). Sloped there only; rocks where the slope can't reach)
 cliffs at -49 69.5 r=9 rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
 cliffs at -14.5 83 r=10 rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Biome Seven

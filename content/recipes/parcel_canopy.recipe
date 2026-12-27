@@ -4,8 +4,8 @@
 # beach, three tree houses on stilts joined by plank walks on the west terrace (the mailbags were carried up there out of
 # the silverback's reach), the fuel shed in the west woods; Eskil's grave on the hilltop, a propeller blade for its stone.
 # Quest "The Last Mail Flight" (23 steps): the beach, Eskil's notebook, the camp chest (the machete and its blueprint),
-# the tail behind the vines, five mailbags, the silverback, the cargo hold (fuel tank and fuel pipe blueprints), the radio,
-# the fuel shed (biofuel extractor blueprint), Eskil's letter laid on his grave, the beacon (done-when signal:beacon).
+# the tail behind the vines, five mailbags, the silverback, the cargo hold (water tank and water pipe blueprints), the radio,
+# the fuel shed (electric purifier blueprint), Eskil's letter laid on his grave, the beacon (done-when signal:beacon).
 #
 # Built by the recipe player (CIRecipe parcel_canopy) through the editor's own operations.
 include lib_sea
@@ -315,7 +315,7 @@ prop tailzone zone.message=The tail section: the cargo door hangs open.
 prop tailzone obj.name=tailzone
 prop tailzone beh.hidden=1
 note cargohold Cargo hold | The mail plane's cargo hold: the fuel system's plans, in the mechanic's folder.
-loot cargohold Blueprint_Fueltank*1;Blueprint_Pipe_Fuel*1;MetalIngot*2;Bolt*3
+loot cargohold Blueprint_WaterTank*1;Blueprint_Pipe_Water*1;MetalIngot*2;Bolt*3;TitaniumIngot*7
 prop cargohold loot.refill=0
 prop warthogs creature.count=1
 prop warthogs creature.respawn=0
@@ -324,8 +324,8 @@ prop planeradio beh.use=Use the plane's radio
 prop planeradio if.use=
 prop planeradio else.use=
 prop planeradio on.use=message||Static... then the Coastal Post's band, a recorded voice: "Pneumatic Heights exchange opens on the tenth day. All mail by tube."\ngive||story:planeradio*1\nsound||event:/raft/radio/casette_switch
-note fuelshed Fuel shed | The airstrip's fuel shed: drums, a funnel, and the plans for a biofuel extractor, "for when the avgas runs out".
-loot fuelshed Blueprint_BiofuelExtractor*1;Plank*4;Rope*2
+note fuelshed Fuel shed | The airstrip's fuel shed: drums, a funnel, and the plans for an electric purifier, "for when the rain barrel runs dry".
+loot fuelshed Blueprint_ElectricPurifier*1;Plank*4;Rope*2
 prop fuelshed loot.refill=0
 prop grave obj.name=grave
 prop grave beh.use=Lay the letter on the grave
@@ -382,11 +382,11 @@ step reach|tail|1|Cut through the vines to the plane's tail section
 step collect|story:mailbag|5|Bring down the five mailbags from the tree houses
 step kill|Silverback|1|Drive off the silverback in the woods
 step open|Cargo hold|1|Open the cargo hold in the tail
-step blueprint|Blueprint_Fueltank|1|Take the fuel tank plans from the cargo hold
-step blueprint|Blueprint_Pipe_Fuel|1|Take the fuel pipe plans from the cargo hold
+step blueprint|Blueprint_WaterTank|1|Take the water tank plans from the cargo hold
+step blueprint|Blueprint_Pipe_Water|1|Take the water pipe plans from the cargo hold
 step collect|story:planeradio|1|Use the plane's radio
 step open|Fuel shed|1|Open the fuel shed in the woods on the hilltop
-step blueprint|Blueprint_BiofuelExtractor|1|Take the biofuel extractor plans from the fuel shed
+step blueprint|Blueprint_ElectricPurifier|1|Take the electric purifier plans from the fuel shed
 step collect|story:eskildelivered|1|Lay Eskil's letter on his grave on the hilltop
 step read|Pump keeper's notice|1|Read the pump keeper's notice by the airstrip pump
 step talk|Mira Dahl|1|Talk to Mira Dahl at the ruined house on the shore

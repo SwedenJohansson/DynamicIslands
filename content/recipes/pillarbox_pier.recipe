@@ -240,8 +240,8 @@ note ferryreply Ferry Master's reply | You found her letter. Thank you.\n\nMy wi
 prop ferryreply obj.name=ferryreply
 prop ferryreply beh.hidden=1
 note masterlog Pier master's log | Day 1: Ferry out at 07:00, never back.\nDay 3: Still no ferry. Moved the waiting room locker key to the locker itself - nobody here to steal it.\nDay 9: Post sorted in the shed. Nothing for me.\nDay 30: I keep checking box 7.
-note locker Waiting room locker | The ferry's spare parts locker: the motor wheel's and the steering wheel's plans, rolled in oilcloth.
-loot locker Blueprint_MotorWheel*1;Blueprint_SteeringWheel*1;Blueprint_HeadLight*1;Cooked_Potato*3;Cooked_Beet*2;Coconut*3
+note locker Waiting room locker | The ferry's spare parts locker: the wind turbine's and the electric grill's plans, rolled in oilcloth.
+loot locker Blueprint_WindTurbine*1;Blueprint_ElectricGrill*1;Blueprint_HeadLight*1;Cooked_Potato*3;Cooked_Beet*2;Coconut*3;TitaniumIngot*10
 prop locker loot.refill=0
 
 prop headzone zone.id=pier_head
@@ -282,8 +282,8 @@ step read|Ferry timetable|1|Read the ferry timetable in the waiting room
 step collect|story:ferrydelivered|1|Post the Ferry Master's letter in pillar box 7
 step read|Ferry Master's reply|1|Read the Ferry Master's reply
 step open|Waiting room locker|1|Open the waiting room locker
-step blueprint|Blueprint_MotorWheel|1|Take the motor wheel plans from the locker
-step blueprint|Blueprint_SteeringWheel|1|Take the steering wheel plans from the locker
+step blueprint|Blueprint_WindTurbine|1|Take the wind turbine plans from the locker
+step blueprint|Blueprint_ElectricGrill|1|Take the electric grill plans from the locker
 step blueprint|Blueprint_HeadLight|1|Take the head light plans from the locker
 step read|Bell ringer's notice|1|Read the bell ringer's notice by the ferry bell
 step talk|Nils|1|Talk to Nils at the ruined house on the shore

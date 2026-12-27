@@ -784,4 +784,6 @@ step open|Sevenbridge's hoard|1|Open the town's hoard
 quest done=Seven bridges down, the bell rung, and Sevenbridge joined to the fen again. The villages will come over the causeways tomorrow - to a town somebody saved.
 quest reward=Cooked_Herring*4;Rope*6;Plank*8
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save The Great Fen

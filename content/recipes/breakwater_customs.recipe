@@ -66,7 +66,7 @@ place "Table Office" - at -4.5 -3 y=0.01 sit yaw=180 tilt=-90
 place RT_CommRadio - at -4.5 -3 y=1.41 sit drop yaw=180
 place Note_Paper cranewelcome at -3.65 -3.1 y=1.41 sit drop yaw=160
 place Loot_Chest radiodesk at -1.3 -3.4 y=0.01 sit
-place Note_Board entryrules at -5.9 1.5 y=1.2 yaw=90
+place Note_Board entryrules at -5.9 3 y=1.2 yaw=90
 place Placeable_Lantern_Metal - at -3 0 y=0.1 drop
 place Zone_Trigger customszone at -3 2 y=0.1
 place RT_Spotlight - at -0.6 -4 y=3.05 sit yaw=200
@@ -360,4 +360,5 @@ prop bwboar creature.respawn=0
 # (12-24: the generator's bamboo, its ground cut away under it by the den and the shore: it stood in the air)
 clear at -68.9 45.3 r=1.2 all only=^Bamboo_1
 clear at -56.6 43.4 r=1.2 all only=^Bamboo_1
+clearrooms max=2
 save Breakwater Customs

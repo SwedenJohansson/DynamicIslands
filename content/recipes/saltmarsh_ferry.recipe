@@ -3,7 +3,7 @@
 # when the tide went out for good. Quest "Down the Marsh" (17 steps): the ferry, the captain's notice at the Corps'
 # office, two of its hens netted, the reed cutter's chest out in the marsh and the bilge pump's handle from it, the
 # marsh goats netted, the ferry's hold, the rats and their king, the engineer's locker (after the pump) and the
-# captain's safe (the motor wheel's and the steering wheel's blueprints).
+# captain's safe (the wind turbine's and the electric grill's blueprints).
 # RAFT2 10-26 (1-hour pass): the marsh gets relief - Heron Hill (west) with a lookout mast and three low knolls, Eel Cave (south-east), the reed cutters' ruin (north-west) where Wenna Rook waits (a lamp puzzle), a ferry-service plane on the east marsh, a jump course (south), five duck decoys (a set), a buried cache
 #
 # Built by the recipe player (CIRecipe saltmarsh_ferry) through the editor's own operations.
@@ -210,17 +210,17 @@ island on.arrive=message||Reeds, salt pools, a channel winding in from the sea -
 
 story pumphandle|Pump handle|quest:Balboa_BrunosTool_Wrench|The ferry's bilge pump handle, from the reed cutter's camp in the marsh.
 
-note captainsnotice Captain's notice | FRONTIER CORPS - STATION TWO - FERRY NOTICE\n\nThe tide is gone and the ferry is on the mud. Her bilge is full and the rats have the hold.\n\nThe pump's handle is at the reed cutter's camp, out in the marsh - I took it so nobody would run the pump dry.\n\nThe engineer's locker and my safe have what the next crew needs to get a raft moving: the motor wheel, the steering. Station Three is at the foot of the volcano - mind the pressure.
+note captainsnotice Captain's notice | FRONTIER CORPS - STATION TWO - FERRY NOTICE\n\nThe tide is gone and the ferry is on the mud. Her bilge is full and the rats have the hold.\n\nThe pump's handle is at the reed cutter's camp, out in the marsh - I took it so nobody would run the pump dry.\n\nThe engineer's locker and my safe have what the next crew needs to live on a raft: a wind turbine's plans, an electric grill's. Station Three is at the foot of the volcano - mind the pressure.
 note reedchest Reed cutter's chest | The reed cutter's chest by his tent: the ferry's pump handle, greased and wrapped in oilcloth.
 loot reedchest story:pumphandle*1;Rope*2;Plank*3
 prop reedchest loot.refill=0
-note engineerslocker Engineer's locker | The ferry engineer's locker, hauled out of the flooded engine room: the motor wheel's plans, his tools.
-loot engineerslocker Blueprint_MotorWheel*1;Bolt*4;Nail*8;Scrap*4
+note engineerslocker Engineer's locker | The ferry engineer's locker, hauled out of the flooded engine room: the wind turbine's plans, his tools.
+loot engineerslocker Blueprint_WindTurbine*1;Bolt*4;Nail*8;Scrap*4;TitaniumIngot*10
 prop engineerslocker loot.refill=0
 prop engineerslocker if.open=signal|pumped
 prop engineerslocker else.open=message||The locker's still half under the bilge water's mud - pump the ferry dry first.
-note captainssafe Captain's safe | The captain's safe, dragged off the ferry onto the bank: the steering wheel's plans - and the next station's frequency on a slip of paper.
-loot captainssafe Blueprint_SteeringWheel*1;Battery*1
+note captainssafe Captain's safe | The captain's safe, dragged off the ferry onto the bank: the electric grill's plans - and the next station's frequency on a slip of paper.
+loot captainssafe Blueprint_ElectricGrill*1;Battery*1
 prop captainssafe loot.refill=0
 # the ferry's bolt cutters (T-4c2): they cut the harbour master's cage at Hightide Harbor (rule 5)
 prop ferrytools obj.name=ferrytools
@@ -283,10 +283,12 @@ step reach|sm_summit|1|Climb the trail to the top of Heron Hill
 step reach|sm_cave|1|Find Eel Cave, the cave mouth in the rocks at the marsh edge
 step open|Eel Cave chest|1|Open the chest at the back of Eel Cave
 step open|Engineer's locker|1|Pump the ferry dry and open the engineer's locker
-step blueprint|Blueprint_MotorWheel|1|Take the engine plans from the engineer's locker
+step blueprint|Blueprint_WindTurbine|1|Take the wind turbine plans from the engineer's locker
 step open|Captain's safe|1|Open the captain's safe on the bank
-step blueprint|Blueprint_SteeringWheel|1|Take the steering wheel plans from the captain's safe
-quest done=The ferry's papers give the next station: Cinderfall, a geothermal plant at the foot of a volcano. With a motor wheel and a steering wheel, the raft can get there under its own power.
+step blueprint|Blueprint_ElectricGrill|1|Take the electric grill plans from the captain's safe
+quest done=The ferry's papers give the next station: Cinderfall, a geothermal plant at the foot of a volcano. With a wind turbine and an electric grill on it, a raft is fit for the way there.
 quest reward=Plank*8;Rope*3;Nail*6
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Saltmarsh Ferry

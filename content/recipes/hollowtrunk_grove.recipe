@@ -4,8 +4,8 @@
 # tower and an old token machine; a zipline runs from the deck at the second trunk to the fourth; the seed store sits at
 # the foot of the biggest trunk, and between its roots a hollow runs down: the root hole. Bees hum in the birches. Burr
 # the goat stands by a vine-choked cache in the north-east. Quest "The Hollow Trees" (12 steps): the greenhouse, the
-# watering rota, the water tank plans in the water tower, the zipline to the fourth trunk, the water pipe plans in its
-# store, the purifier plans in the crown box, the large storage plans in the seed store, the seed drawers, Ranger log 6,
+# watering rota, the fuel tank plans in the water tower, the zipline to the fourth trunk, the fuel pipe plans in its
+# store, the biofuel extractor plans in the crown box, the large storage plans in the seed store, the seed drawers, Ranger log 6,
 # the root hole (it brings Rootweave Caves).
 #
 # Built by the recipe player (CIRecipe hollowtrunk_grove) through the editor's own operations. Points (metres over the
@@ -257,18 +257,18 @@ info author=Custom Islands
 info description=Five giant trees with huts at their feet, the Seedkeepers' greenhouse and a zipline between the trunks - and a hole between the biggest tree's roots. The fifth island of The Last Green World.
 island on.arrive=message||Trees as tall as towers. Under the biggest one, the ground falls away into the dark between its roots.
 
-note rota Seedkeeper's watering rota | WATERING ROTA - SEEDKEEPERS\n\nTank first, then the trunks, in order.\nTrunk 2: ride the line to trunk 4. Pipes and the purifier are on the deck.\n\nPump parts: one in each trunk - 3 with the bees, 4 in the store, 5 under the vines.\nSeed store at the big tree. Keep the drawers locked.\n\nNO ONE goes into the roots. - M.
+note rota Seedkeeper's watering rota | WATERING ROTA - SEEDKEEPERS\n\nTank first, then the trunks, in order.\nTrunk 2: ride the line to trunk 4. Pipes and the extractor are on the deck.\n\nPump parts: one in each trunk - 3 with the bees, 4 in the store, 5 under the vines.\nSeed store at the big tree. Keep the drawers locked.\n\nNO ONE goes into the roots. - M.
 note rangerlog6 Ranger log 6 | RANGER LOG 6 - O. FENN\n\nThe greenhouse is dry. The seed drawers are full, every packet labelled - they meant to come back. Seedkeepers do not leave seeds behind. That is the whole job; it is in the name.\n\nTheir lamps went down between the roots of the big tree. The ground there breathes: warm air, and a smell like fruit left in a hot room.\n\nBurr will not go near it. He stood at the edge and rang his bell at me until I threw a pine cone at him. He did not take it personally. He ate it.\n\nUnder the grove the roots go on - Rootweave, the Seedkeepers call it, caves of root and stone all the way to the Heart. Aki ran their root gate down there. The band is 600.\n\nI am going down. I have the vial, the lamp and a goat. That is more than most expeditions.
 note watertower Water tower tank | The water tower's tank: the tank's own plans in a tin, wrapped in oilcloth.
-note trunkstore Trunk store | Trunk 4's store box: plans for water pipes, a coil of rope.
-note crownbox Crown box | The crown box on trunk 4's deck: the plans of a purifier that runs on power.
+note trunkstore Trunk store | Trunk 4's store box: plans for fuel pipe, a coil of rope.
+note crownbox Crown box | The crown box on trunk 4's deck: the plans of a biofuel extractor, for seeds past saving.
 note seedstore Seed store | The seed store's big chest: its own plans, for a store like it.
 note seeddrawers Seed drawers | The seed drawers: pineapple, mango and a black flower's seeds, each in a labelled paper.
-loot watertower Blueprint_WaterTank*1;Plank*4;Nail*6
+loot watertower Blueprint_Fueltank*1;Plank*4;Nail*6
 prop watertower loot.refill=0
-loot trunkstore Blueprint_Pipe_Water*1;Rope*2;story:pumppart*1
+loot trunkstore Blueprint_Pipe_Fuel*1;Rope*2;story:pumppart*1
 prop trunkstore loot.refill=0
-loot crownbox Blueprint_ElectricPurifier*1;CopperIngot*1
+loot crownbox Blueprint_BiofuelExtractor*1;CopperIngot*1
 prop crownbox loot.refill=0
 loot seedstore Blueprint_Storage_Large*1;Plank*6
 prop seedstore loot.refill=0
@@ -332,10 +332,10 @@ quest title=The Hollow Trees
 quest intro=Trees as tall as towers. Make for the tall trunks, then find the Seedkeepers' greenhouse on the beach.
 step reach|greenhouse|1|Go to the Seedkeepers' greenhouse
 step read|Seedkeeper's watering rota|1|Read the watering rota
-step blueprint|Blueprint_WaterTank|1|Take the water tank plans from the water tower
+step blueprint|Blueprint_Fueltank|1|Take the fuel tank plans from the water tower
 step reach|trunk_4|1|Ride the zipline from trunk 2 to trunk 4
-step blueprint|Blueprint_Pipe_Water|1|Take the water pipe plans from trunk 4's store
-step blueprint|Blueprint_ElectricPurifier|1|Take the purifier plans from the crown box
+step blueprint|Blueprint_Pipe_Fuel|1|Take the fuel pipe plans from trunk 4's store
+step blueprint|Blueprint_BiofuelExtractor|1|Take the biofuel extractor plans from the crown box
 step collect|story:pumppart|3|Find the pump's three parts in trunks 3, 4 and 5
 step collect|story:water|1|Fit the parts to the water tower's pump
 step blueprint|Blueprint_Storage_Large|1|Take the large storage plans from the seed store
@@ -357,4 +357,6 @@ prop hgwreck obj.name=hgwreck
 #     sheets - sloped as rock talus to 10 m under the sea, and rock stood in the waterline at the faces still bare (rocks=),
 #     as on Caisson Yard; a pit or a dive shaft keeps its depth)
 cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Hollowtrunk Grove

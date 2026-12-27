@@ -182,7 +182,7 @@ note stationoffice Station office | The cable-car station's office chest: the en
 note clockroom Clock tower room | The clock tower room's chest: the market's fireworks money and a rigger's spare rope.
 note fireworks Fireworks stall | The fireworks seller's chest: rockets for the Lift Day show that never was, and how to make them.
 note riggerchest Rigger's chest | The rigger's chest on the tower deck: a zipline base's plans, "the quick way down to the terrace" - and his air bottle, for whatever falls into the sea below.
-loot stationoffice Blueprint_EngineControls*1;Blueprint_MetalDetector*1;Scrap*3
+loot stationoffice Blueprint_AnchorStationaryAdvanced*1;Blueprint_MetalDetector*1;Scrap*3
 prop stationoffice loot.refill=0
 loot portertools Machete*1;Rope*1
 prop portertools loot.refill=0
@@ -237,7 +237,7 @@ quest intro=A market town 30 m over the sea. Make for the clock tower and climb 
 step reach|market_rim|1|Make for the clock tower; climb onto the market's rim
 step read|Market crier's board|1|Read the crier's board in the square
 step reach|station|1|Cut the vines and go into the cable-car station
-step blueprint|Blueprint_EngineControls|1|Take the engine control plans from the station office
+step blueprint|Blueprint_AnchorStationaryAdvanced|1|Take the advanced anchor plans from the station office
 step blueprint|Blueprint_MetalDetector|1|Take the metal detector plans from the station office
 step kill|Screecher|4|Drive the screechers off the clock tower
 step open|Clock tower room|1|Open the clock tower room's chest (the crier's code)

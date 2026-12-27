@@ -36,7 +36,7 @@ code safekeypad 3157
 expect shown controlsafe
 open Control room safe
 wait 3
-expect item Blueprint_EngineControls 1
+expect item Blueprint_AnchorStationaryAdvanced 1
 expect step 8
 zone tower_top
 expect step 9

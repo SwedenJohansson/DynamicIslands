@@ -77,4 +77,6 @@ note cavechest Chest in the headland cave | Kept dry in the cave: somebody's sto
 loot cavechest Glass*3;Plastic*4;Nail*10;Leather*2
 prop cavechest loot.refill=0
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Gullwing Bay

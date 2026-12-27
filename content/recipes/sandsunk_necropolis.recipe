@@ -422,4 +422,6 @@ quest reward=TradeToken*8;CopperIngot*4;Rope*4
 #     sheets - sloped as rock talus to 10 m under the sea, and rock stood in the waterline at the faces still bare (rocks=),
 #     as on Caisson Yard; a pit or a dive shaft keeps its depth)
 cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Sandsunk Necropolis

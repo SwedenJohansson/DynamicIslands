@@ -5,7 +5,7 @@
 # bow. Rats and screechers own it now; fog off the ice. Quest "The Floating City" (10 steps): the gangway, the city
 # charter, three screechers, the electric smelter's plans (the smelter yard), the council minutes ("the comms off, on
 # the Coldhold's order"), four rats (in the rendering house), the advanced biofuel extractor's plans, the chapel
-# strongbox (its keypad wants the year the charter was signed), the advanced anchor's plans (the winch), the last sermon.
+# strongbox (its keypad wants the year the charter was signed), the engine controls' plans (the winch), the last sermon.
 # DEEP 10-24: 12 -> 15 steps - the harbour master's ledger (berg cave), the crane top on the berg, the winch's pawl.
 # Story pass 10-24: 16 steps - Sparks' tent (his farewell) after the minutes; the berg climbed on foot to the fallen crane.
 #
@@ -303,7 +303,7 @@ note flensechest Smelter yard chest | Smelter yard chest: the electric smelter's
 note councilchest Council chest | The council's chest: beets from the planter boxes, the city's seal.
 note renderchest Rendering house chest | Rendering house chest: the advanced biofuel extractor's plans, oil-stained.
 note chapelbox Chapel strongbox | The city's treasury in tokens, the chaplain's prayer book.
-note anchorchest Winch locker | Winch locker: the advanced anchor's plans - it held nine ships.
+note anchorchest Winch locker | Winch locker: the engine controls' plans. They steered nine ships as one.
 loot flensechest Blueprint_SmelterElectric*1;MetalIngot*2;Scrap*3
 prop flensechest loot.refill=0
 loot councilchest Raw_Beet*4;Plank*6;Rope*2
@@ -312,7 +312,7 @@ loot renderchest Blueprint_BiofuelExtractorAdvanced*1;Leather*2;Bolt*2
 prop renderchest loot.refill=0
 loot chapelbox TradeToken*6;MetalIngot*2;Raw_Beet*2
 prop chapelbox loot.refill=0
-loot anchorchest Blueprint_AnchorStationaryAdvanced*1;MetalIngot*2;Rope*4
+loot anchorchest Blueprint_EngineControls*1;MetalIngot*2;Rope*4
 prop anchorchest obj.name=anchorchest
 prop anchorchest beh.hidden=1
 prop bell1 obj.name=bell1
@@ -398,7 +398,7 @@ step reach|crane_top|1|Climb the iceberg on foot to the fallen crane's cab on it
 step collect|story:pawl|1|Take the winch's pawl from the crane cab chest
 step collect|story:bellrung|3|Ring the three ships' bells - "all hands"
 step collect|story:winchfree|1|Turn the anchor winch at the flagship's bow
-step blueprint|Blueprint_AnchorStationaryAdvanced|1|Take the advanced anchor's plans from the winch locker
+step blueprint|Blueprint_EngineControls|1|Take the engine controls' plans from the winch locker
 step read|Last sermon|1|Read the chaplain's last sermon
 quest done=The vault ordered the silence. The glacier calls on 1000.
 quest reward=MetalIngot*3;Rope*4;Raw_Beet*3

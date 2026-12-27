@@ -31,15 +31,15 @@ expect animals Silverback 0
 expect step 7
 open Cargo hold
 wait 3
-expect item Blueprint_Fueltank 1
-expect item Blueprint_Pipe_Fuel 1
+expect item Blueprint_WaterTank 1
+expect item Blueprint_Pipe_Water 1
 expect step 10
 use planeradio
 expect message Pneumatic Heights
 expect step 11
 open Fuel shed
 wait 3
-expect item Blueprint_BiofuelExtractor 1
+expect item Blueprint_ElectricPurifier 1
 expect step 13
 use grave
 expect story eskildelivered 1

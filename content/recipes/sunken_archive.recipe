@@ -217,8 +217,8 @@ prop cardbox2 loot.refill=0
 note cardbox3 Deep card box | The last box of catalogue cards, in the deepest room - one still readable.
 loot cardbox3 story:card*1;Scrap*2
 prop cardbox3 loot.refill=0
-note rarebookvault Rare book vault | The archive's vault: the Corps' rarest plans - engine controls, a metal detector, fireworks, a zipline - and their map to Hightide Harbor.
-loot rarebookvault Blueprint_EngineControls*1;Blueprint_MetalDetector*1;Blueprint_Firework*1;Blueprint_ZiplineBase*1;Blueprint_BatteryCharger*1;Blueprint_ZiplineTool*1;Battery*1
+note rarebookvault Rare book vault | The archive's vault: the Corps' rarest plans - an advanced anchor, a metal detector, fireworks, a zipline - and their map to Hightide Harbor.
+loot rarebookvault Blueprint_AnchorStationaryAdvanced*1;Blueprint_MetalDetector*1;Blueprint_Firework*1;Blueprint_ZiplineBase*1;Blueprint_BatteryCharger*1;Blueprint_ZiplineTool*1;Battery*1
 prop rarebookvault loot.refill=0
 prop rarebookvault if.open=signal|indexed
 prop rarebookvault else.open=message||The vault's lock is wired to the index desk upstairs - it wants the three catalogue cards first.
@@ -279,7 +279,7 @@ step reach|sa_summit|1|Climb the trail to the top of Reading Hill
 step reach|sa_cave|1|Find Binding Cave, the cave mouth in the rocks by the water
 step open|Binding Cave chest|1|Open the chest at the back of Binding Cave
 step open|Rare book vault|1|Feed the cards through the index, then open the rare book vault
-step blueprint|Blueprint_EngineControls|1|Take the engine controls plans from the rare book vault
+step blueprint|Blueprint_AnchorStationaryAdvanced|1|Take the advanced anchor plans from the rare book vault
 step blueprint|Blueprint_MetalDetector|1|Take the metal detector plans from the rare book vault
 step blueprint|Blueprint_Firework|1|Take the firework plans from the rare book vault
 step blueprint|Blueprint_ZiplineBase|1|Take the zipline plans from the rare book vault

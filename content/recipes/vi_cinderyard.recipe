@@ -87,4 +87,6 @@ note gantrychest Chest on the gantry | The hook crew's box at the end of the wal
 loot gantrychest MetalIngot*3;CopperIngot*1;Bolt*2;Scrap*3
 prop gantrychest loot.refill=0
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Cinderyard

@@ -428,8 +428,8 @@ note supplydrop Supply drop | A crate on the islet under a sky-blue chute: a gam
 loot supplydrop story:wardenpass*1;PlasticBottle_Water*2
 prop supplydrop loot.refill=0
 prop supplydrop on.open=wait|8\nshow|champion\nshow|finalmusic\nsound||event:/crafting/horns/air\nmessage||THE FINAL ROUND - the champion is in the meadow!
-note prizevault Prize vault | The prize vault: a champion's sword, leather armour, the wardens' plans for their camera lines - and a heap of coins for a crowd that never came.
-loot prizevault Sword_Titanium*1;Equipment_LeatherChest*1;Equipment_LeatherLegs*1;Blueprint_ZiplineTool*1;Blueprint_ZiplineBase*1;TradeToken*20
+note prizevault Prize vault | The prize vault: a champion's sword, leather armour, the wardens' plans for their camera lines and their camera boat's engine - and a heap of coins for a crowd that never came.
+loot prizevault Sword_Titanium*1;Blueprint_MotorWheel*1;Blueprint_SteeringWheel*1;Blueprint_BiofuelExtractor*1;Blueprint_Fueltank*1;Blueprint_Pipe_Fuel*1;Equipment_LeatherChest*1;Equipment_LeatherLegs*1;Blueprint_ZiplineTool*1;Blueprint_ZiplineBase*1;TradeToken*20
 prop prizevault loot.refill=0
 prop prizevault if.open=has|story:prizekey|1
 prop prizevault else.open=message||The prize vault answers to the master console's key.
@@ -568,6 +568,9 @@ step read|Sponsors' ledger|1|Bring both to the sponsors' gate and read what it s
 step open|Prize vault|1|Open the prize vault
 step blueprint|Blueprint_ZiplineTool|1|Take the zipline tool plans from the prize vault
 step blueprint|Blueprint_ZiplineBase|1|Take the zipline base plans from the prize vault
+step blueprint|Blueprint_MotorWheel|1|Take the engine plans from the prize vault
+step blueprint|Blueprint_SteeringWheel|1|Take the steering wheel plans from the prize vault
+step blueprint|Blueprint_BiofuelExtractor|1|Take the biofuel extractor plans from the prize vault
 quest done=The screens say GAMES ENDED and every camera on the island stops turning. You won - the only contestant in nineteen seasons to walk out through the wardens' door.
 quest reward=MetalIngot*6;HealingSalve_Good*3;Cooked_GenericMeat*4
 

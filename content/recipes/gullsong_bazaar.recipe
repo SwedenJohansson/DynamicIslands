@@ -182,4 +182,6 @@ place QuestItemPickup_Tangaroa_Token - at -21 1 ground
 place QuestItemPickup_Tangaroa_Token - at -31 5 ground
 place QuestItemPickup_Tangaroa_Token - at -25 -8 ground
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Gullsong Bazaar

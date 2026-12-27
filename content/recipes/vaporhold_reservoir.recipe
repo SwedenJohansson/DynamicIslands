@@ -385,8 +385,8 @@ note surveynote Surveyors' note | VAPORHOLD - SURVEY TEAM\n\nThe company wants t
 note surveybox Surveyors' toolbox | The surveyors' toolbox: a metal detector and a spade, left for whoever comes back for the valve wheel.
 loot surveybox MetalDetector*1;Shovel*1;Rope*2
 prop surveybox loot.refill=0
-note pumpstore Pump hall store | The pump hall's store, dry in its sealed chest: Nimbus Works' plans for water tanks, pipes, an electric purifier and a large storage - and tins of food.
-loot pumpstore Blueprint_WaterTank*1;Blueprint_Pipe_Water*1;Blueprint_ElectricPurifier*1;Blueprint_Storage_Large*1;Cooked_GenericMeat*2;PlasticBottle_Water*2
+note pumpstore Pump hall store | The pump hall's store, dry in its sealed chest: Nimbus Works' plans for fuel tanks, fuel pipes, a biofuel extractor and a large storage - and tins of food.
+loot pumpstore Blueprint_Fueltank*1;Blueprint_Pipe_Fuel*1;Blueprint_BiofuelExtractor*1;Blueprint_Storage_Large*1;Cooked_GenericMeat*2;PlasticBottle_Water*2
 prop pumpstore loot.refill=0
 prop pumpstore if.open=signal|valve
 prop pumpstore else.open=message||The flood gate is shut across the pump hall's door. The valve tower works it.
@@ -443,9 +443,9 @@ step reach|valve_tower|1|Cross the glass bridge to the valve tower
 step collect|story:valveopen|1|Fit the valve wheel on its spindle and turn it
 step reach|pump_hall|1|Dive to the drowned pump hall on the lake floor (an air pocket by its door)
 step open|Pump hall store|1|Open the pump hall's store
-step blueprint|Blueprint_WaterTank|1|Take the water tank plans from the pump hall store
-step blueprint|Blueprint_Pipe_Water|1|Take the water pipe plans from the pump hall store
-step blueprint|Blueprint_ElectricPurifier|1|Take the electric purifier plans from the pump hall store
+step blueprint|Blueprint_Fueltank|1|Take the fuel tank plans from the pump hall store
+step blueprint|Blueprint_Pipe_Fuel|1|Take the fuel pipe plans from the pump hall store
+step blueprint|Blueprint_BiofuelExtractor|1|Take the biofuel extractor plans from the pump hall store
 step blueprint|Blueprint_Storage_Large|1|Take the large storage plans from the pump hall store
 step read|Dam keeper's notice|1|Read the dam keeper's notice by the outflow gate
 step talk|Ove Strand|1|Talk to Ove Strand at the ruined house outside the dam ring
@@ -456,7 +456,7 @@ step reach|vr_cave|1|Find Seep Cave, the rock cave in the far hillside
 step collect|story:vr_cave|1|Take the outflow gate key from the chest at the back of the cave
 step read|Outflow ledger|1|Bring both to the outflow gate and read what it shows
 step read|Dagny's letter to the town|1|Read the letter on the crate in the pump hall
-quest done=The water plans are yours, and Dagny's letter says where this ends: the Rain Engine. The next station answers on 1100.
+quest done=The fuel plans are yours, and Dagny's letter says where this ends: the Rain Engine. The next station answers on 1100.
 quest reward=Plank*6;Rope*2;Scrap*4
 
 # (11-14 w11g: the valve chamber den's hill buries these sea finds and rocks - the same seven since w11c)

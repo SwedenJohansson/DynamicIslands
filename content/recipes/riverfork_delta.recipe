@@ -4,7 +4,7 @@
 # vines choke the path to the west arm, where a rope ferry's crank wheel stands on a post. Upriver, a crocodile lies round a
 # fuel cache and a pressing shed. Quest "The Rivers" (13 steps): the river mouth, the river chart, the machete plans in
 # the outpost, the vines and the west arm, the ferry crank, upriver (it brings Tracker's Rise), the crocodile, the fuel
-# tank and fuel pipe plans in the fuel cache, the biofuel extractor plans in the pressing shed, Ranger log 4.
+# tank and water pipe plans in the fuel cache, the electric purifier plans in the pressing shed, Ranger log 4.
 #
 # Built by the recipe player (CIRecipe riverfork_delta) through the editor's own operations. Points (metres over the
 # sea): the river arms 1.2 m under the sea along x -22 and x 22 (z -85..30) and the upper river along z 30; the mouth
@@ -238,13 +238,13 @@ story ferry|Ferry crossed|Note_Paper|The delta's rope ferry, wound across the fe
 note riverchart River chart | THE DELTA - RIVER PEOPLE'S CHART\n\nWest arm: the ferry. Keep the vines cut.\nEast arm: shallow, no crossing in rain.\nUpper river: the fuel cache and the pressing shed. The crocodile.\nOutpost: tools on the rack.\n\nUpriver of everything: the rise, and past it the hollow trees.
 note rangerlog4 Ranger log 4 | RANGER LOG 4 - O. FENN\n\nThe river people are gone. Their shed is full, their fire cold, their pot of porridge still on the hook. Fourteen people do not leave porridge. Hedda would come back from the dead for porridge.\n\nIn their water barrel I found a little glass vial, empty, with a lab label: V-1 - T.L. - TRIAL DOSE. Teodor's writing. He told me once the delta water was the worst on the coast. Now it is clear as glass, and it smells of flowers, and nobody is here to drink it.\n\nI have the vial in my breast pocket. I will ask him what it is. I will ask him very calmly.\n\nThe crocodile came for me twice today. The animals turn mean near the dark roots. I am going up onto Tracker's Rise - the trackers' tower can see the whole wood, and the trackers can see where fourteen people walk to.
 note toolrack Outpost tool rack | The outpost's tool rack: a machete's plans pinned beside an empty hook.
-note fuelcache Fuel cache | The river people's fuel cache: plans for a fuel tank and its pipes, in a tin box.
+note fuelcache Fuel cache | The river people's fuel cache: plans for a water tank and its pipes, in a tin box.
 note pressshed Pressing shed | The pressing shed's chest: the press's plans, explosive goo in a jar and a sack of potatoes.
 loot toolrack Blueprint_Machete*1;Machete*1;Rope*2;Nail*8
 prop toolrack loot.refill=0
-loot fuelcache Blueprint_Fueltank*1;Blueprint_Pipe_Fuel*1;MetalIngot*2;story:fuelcan*1
+loot fuelcache Blueprint_WaterTank*1;Blueprint_Pipe_Water*1;MetalIngot*2;story:fuelcan*1;TitaniumIngot*7
 prop fuelcache loot.refill=0
-loot pressshed Blueprint_BiofuelExtractor*1;ExplosiveGoo*2;Raw_Potato*3
+loot pressshed Blueprint_ElectricPurifier*1;ExplosiveGoo*2;Raw_Potato*3
 prop pressshed loot.refill=0
 prop pressshed obj.name=pressshed
 prop pressshed beh.hidden=1
@@ -349,11 +349,11 @@ step reach|west_arm|1|Cut through the vines to the rope ferry
 step collect|story:ferry|1|Wind the rope ferry across
 step reach|upriver|1|Go upriver
 step kill|Crocodile|1|Drive off the crocodile
-step blueprint|Blueprint_Fueltank|1|Take the fuel tank plans from the fuel cache
-step blueprint|Blueprint_Pipe_Fuel|1|Take the fuel pipe plans from the fuel cache
+step blueprint|Blueprint_WaterTank|1|Take the water tank plans from the fuel cache
+step blueprint|Blueprint_Pipe_Water|1|Take the water pipe plans from the fuel cache
 step collect|story:fuelcan|3|Find three fuel cans: by the ferry landing, in the drawbridge camp and in the fuel cache crate
 step collect|story:pressed|1|Cut the vines by the pressing shed and fill the press
-step blueprint|Blueprint_BiofuelExtractor|1|Take the biofuel extractor plans from the pressing shed
+step blueprint|Blueprint_ElectricPurifier|1|Take the electric purifier plans from the pressing shed
 step collect|story:fuse|1|Dive to the sunk barge off the mouth for the relay fuse in its fuse box
 step collect|story:relay|3|Switch on three relays: by the landing, over the drawbridge, behind the vines
 step collect|story:rivercode|1|Read the route code on the outpost's map screen
@@ -412,4 +412,6 @@ loot rdseeds Seed_Mango*2;Seed_Pineapple*2;Seed_Watermelon*2;Seed_Banana*1
 # (11-09 w02: a banana bush on the trial pit's new ramp stood 0.5 m off its smoothed bank)
 clear at -8.7 32.9 r=2 all body only=Banana
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Riverfork Delta

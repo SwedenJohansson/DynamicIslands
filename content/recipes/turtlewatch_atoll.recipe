@@ -65,8 +65,12 @@ place Note_Board welcome at 3 37.5 ground yaw=0
 place "Box Small" landingbox at 5.5 35 ground sit yaw=30
 
 # ===== Palms round the ring =============================================================================================
-for a 30 330 30
+for a 30 240 30
 place "Pickup_Landmark_Tree_Palm 2" - at {33*cos($a)} {33*sin($a)} ground yaw={$a*2}
+next
+place "Pickup_Landmark_Tree_Palm 2" - at {33*cos(300)} {33*sin(300)} ground yaw=240
+place "Pickup_Landmark_Tree_Palm 2" - at {33*cos(330)} {33*sin(330)} ground yaw=300
+for a 30 330 30
 place "Pickup_Landmark_Tree_Palm 4" - at {29*cos($a+12)} {29*sin($a+12)} ground yaw=$a
 next
 
@@ -110,4 +114,6 @@ note landingbox Landing box | A box by the board: water for visitors, fruit, a s
 loot landingbox PlasticBottle_Water*3;Banana*2;Mango*2
 prop landingbox loot.refill=0
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Turtlewatch Atoll

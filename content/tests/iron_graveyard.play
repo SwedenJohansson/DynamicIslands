@@ -104,8 +104,8 @@ expect story hub 0
 at 25 -61.4 h=3.1
 open Yard store
 wait 5
-expect item Blueprint_WindTurbine 1
-expect item Blueprint_ElectricGrill 1
+expect item Blueprint_MotorWheel 1
+expect item Blueprint_SteeringWheel 1
 expect done
 # Raft's story machinery: the radio is dead without power and the generator won't start without its part; the part from
 # the mechanic's toolbox starts it, the radio then gives away the supply drop on the mesa. The trawler's engine is dry;

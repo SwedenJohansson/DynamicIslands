@@ -2,8 +2,8 @@
 # The edge of the continental shelf: a long seabed terrace that drops into the dark, glowing water over it, silver
 # algae and giant clams along it, a survey line of lamps on stone posts running out to the edge. The wind spar stands
 # on the shelf and pokes out of the sea: a hollow pillar of stone walls with a ladder up its inside (air pockets in it),
-# Varuna's wind turbine on a small platform on top - the only part above water. The survey hut (battery plans), the
-# team's mess (the grill plans), the survey sled (the head light plans), a rock arch at the edge with air under it, and
+# Varuna's engine on a small platform on top - the only part above water. The survey hut (battery plans), the
+# team's mess (the steering wheel plans), the survey sled (the head light plans), a rock arch at the edge with air under it, and
 # anglers hunting the dark below. Quest "The Glowing Shelf" (19 steps).
 #
 # Points (metres over the island's own water line; in the world it all lies 25 m lower): the shelf at 0 (x -26..12),
@@ -282,17 +282,17 @@ island on.arrive=message||A wind turbine standing on the sea, on a stone pillar 
 
 note surveynotes Survey line notes | SURVEY LINE - NOTES (K. Lindqvist, survey lead)\n\nFive lamps, shelf foot to the edge, one every forty metres, because I am a romantic. Lamp 3 has air.\nThe turbine on the spar charges the lamps. Climb inside the spar - it holds air in two places, and it hums when the current is up, which the new boy thinks is ghosts.\nBatteries in the hut. Headlights in the sled. Nobody walks the shelf outside the light.\nNew order from the Spire this week: "Survey lamps to half, then off." Off? The lamps are the only reason any of us are alive down here. I have put them to half and written a polite letter. I will put them to off when the Director comes down here and walks the shelf in the dark himself.
 note lastnote Last survey note | LAST SURVEY NOTE\n\nLights off below the edge. It comes to the lights. It comes to the noise. It sings back the noises it hears - the bell, the beacon, our radio's line tone. "Calling. Calling."\nWe have turned the line down to half. The diver, Marlowe, came down the bell yesterday and said it's only anglers. Then she saw the teal lamp walking against the current and she stopped saying that.\nWe are leaving the shelf for the Caisson Yard over the trench, where the children went. The warden says there are cranes there and a sealed office, and the Yard's lights still run on their own generator.\nFix the big floodlight if you can. Then follow us. Keep low.
-note sparchest Spar platform chest | A chest on the spar's platform: wind turbine plans.
+note sparchest Spar platform chest | A chest on the spar's platform: engine plans.
 note surveyhut Survey hut chest | The survey hut's chest: advanced battery plans, lamp wicks.
 note sledbox Survey sled box | The survey sled's box: advanced head light plans.
-note messchest Mess chest | The mess chest: electric grill plans, two clean plates.
-loot sparchest Blueprint_WindTurbine*1;Bolt*2
+note messchest Mess chest | The mess chest: steering wheel plans, two clean plates.
+loot sparchest Blueprint_MotorWheel*1;Bolt*2;BioFuel*4
 prop sparchest loot.refill=0
 loot surveyhut Blueprint_BatteryAdvanced*1;CopperIngot*1
 prop surveyhut loot.refill=0
 loot sledbox Blueprint_HeadLight_Advanced*1;Scrap*2
 prop sledbox loot.refill=0
-loot messchest Blueprint_ElectricGrill*1;Plank*2
+loot messchest Blueprint_SteeringWheel*1;Plank*2
 prop messchest loot.refill=0
 
 prop sparfoot zone.id=spar_foot
@@ -382,7 +382,7 @@ quest title=The Glowing Shelf
 quest intro=Ines rode the bell down to these survey lamps, 25 m deep. Find the wind spar's foot.
 step reach|spar_foot|1|Dive to the foot of the wind spar
 step read|Survey line notes|1|Read the survey line notes
-step blueprint|Blueprint_WindTurbine|1|Climb the spar from inside: wind turbine plans on its platform
+step blueprint|Blueprint_MotorWheel|1|Climb the spar from inside: engine plans on its platform
 step reach|lamp_3|1|Follow the survey line to lamp 3
 step kill|Angler fish|3|Fight off the three anglers from the dark
 step blueprint|Blueprint_BatteryAdvanced|1|Find the battery plans in the survey hut
@@ -391,7 +391,7 @@ step read|Surveyor's hut note|1|Read the note in the surveyor's old hut on the s
 step reach|lu_cave|1|Follow the line of lamps through the dark to the cave
 step read|Caravan logbook|1|Read the logbook at the sunken caravan
 step reach|edge|1|Reach the air under the arch at the edge
-step blueprint|Blueprint_ElectricGrill|1|Open the mess chest: electric grill plans
+step blueprint|Blueprint_SteeringWheel|1|Open the mess chest: steering wheel plans
 step read|Last survey note|1|Read the last survey note in the mess
 step collect|story:lu_gate|1|Throw the floodlight switch on the pit rim to hold the puffers off
 step open|Survey office chest|1|Dive to the bottom of the drowned survey office and open its chest

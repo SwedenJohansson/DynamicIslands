@@ -316,8 +316,8 @@ call scaleuse al=scale2
 call scaleuse al=scale3
 call scaleuse al=scale4
 call scaleuse al=scale5
-note ratesoffice Rates office | The rates office's chest, its shutter open now: the water works' plans - the post kept its own cistern.
-loot ratesoffice Blueprint_WaterTank*1;Blueprint_Pipe_Water*1;Blueprint_ElectricPurifier*1;Blueprint_Storage_Large*1;Blueprint_Recycler*1;Cooked_Potato*3;Cooked_Beet*2
+note ratesoffice Rates office | The rates office's chest, its shutter open now: the motor pool's plans - the post pressed its own fuel.
+loot ratesoffice Blueprint_Fueltank*1;Blueprint_Pipe_Fuel*1;Blueprint_BiofuelExtractor*1;Blueprint_Storage_Large*1;Blueprint_Recycler*1;Cooked_Potato*3;Cooked_Beet*2
 prop ratesoffice loot.refill=0
 prop ratesoffice if.open=quest|5\nhas|story:weighed|3
 prop ratesoffice else.open=message||The rates office shutter is down. A card on it: "Opens when three parcels are weighed".
@@ -368,9 +368,9 @@ step open|Sorter's tool rack|1|Take the metal detector and the spade from the to
 step collect|story:parcelweights|1|Dig up the buried postal safe near the landing stair
 step collect|story:weighed|3|Weigh three parcels on the scales
 step open|Rates office|1|Open the rates office chest
-step blueprint|Blueprint_WaterTank|1|Take the water tank plans
-step blueprint|Blueprint_Pipe_Water|1|Take the water pipe plans
-step blueprint|Blueprint_ElectricPurifier|1|Take the electric purifier plans
+step blueprint|Blueprint_Fueltank|1|Take the fuel tank plans
+step blueprint|Blueprint_Pipe_Fuel|1|Take the fuel pipe plans
+step blueprint|Blueprint_BiofuelExtractor|1|Take the biofuel extractor plans
 step blueprint|Blueprint_Storage_Large|1|Take the large storage plans
 step blueprint|Blueprint_Recycler|1|Take the recycler plans
 step collect|story:lisedelivered|1|Put Lise's letter in her locker
@@ -395,4 +395,6 @@ pop
 # (CIGroundIslands 10-26: gen rocks left floating over a slope)
 clear at -12.4 72.7 r=1.5 all only=BigSharpRock
 clear at 62.1 -31.8 r=1.5 all only=BigSharpRock
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Sorting Rock

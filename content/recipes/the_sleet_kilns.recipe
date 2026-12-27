@@ -359,8 +359,8 @@ loot kiln4door story:storekey*1;MetalIngot*2
 prop kiln4door loot.refill=0
 prop kiln4door if.open=has|story:weighed|1
 prop kiln4door else.open=message||Kiln 4's door is clamped shut. A chalk note on it: WEIGH A BATCH FIRST.
-note kilnstore Kiln store | The kiln store: Nimbus Works' plans for an electric smelter, an advanced biofuel refiner and a stationary anchor that holds in any storm - and the company's metal.
-loot kilnstore Blueprint_SmelterElectric*1;Blueprint_BiofuelExtractorAdvanced*1;Blueprint_AnchorStationaryAdvanced*1;MetalIngot*4;Bolt*3
+note kilnstore Kiln store | The kiln store: Nimbus Works' plans for an electric smelter, an advanced biofuel refiner and engine controls for every engine at once - and the company's metal.
+loot kilnstore Blueprint_SmelterElectric*1;Blueprint_BiofuelExtractorAdvanced*1;Blueprint_EngineControls*1;MetalIngot*4;Bolt*3
 prop kilnstore loot.refill=0
 prop kilnstore if.open=has|story:storekey|1
 prop kilnstore else.open=message||The kiln store is locked. The kiln master hid the key - his log says where.
@@ -438,7 +438,7 @@ step open|Kiln 4 door|1|Open Kiln 4's iron door
 step open|Kiln store|1|Open the kiln store with the key from Kiln 4
 step blueprint|Blueprint_SmelterElectric|1|Take the electric smelter plans from the kiln store
 step blueprint|Blueprint_BiofuelExtractorAdvanced|1|Take the advanced biofuel extractor plans from the kiln store
-step blueprint|Blueprint_AnchorStationaryAdvanced|1|Take the advanced stationary anchor plans from the kiln store
+step blueprint|Blueprint_EngineControls|1|Take the engine controls plans from the kiln store
 step read|Kiln hand's notice|1|Read the kiln hand's notice by the salt crusher
 step talk|Kalle Strom|1|Talk to Kalle Strom at the ruined house away from the kilns
 step reach|sk_trail|1|Find the foot of the trail up Cinder Knoll, below the salt-drop chimney

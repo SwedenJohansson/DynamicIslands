@@ -5,7 +5,7 @@
 # the meteorologist's tapes at the landing on the west beach; grey storm light, mist and rain round the spire. Quest "Eye
 # of the Storm" (17 steps): the tapes, the climb, the storm bird on the mast, the dive for the cove's
 # box, three conductor rods (the shed, the tower's landing, the cove), the station's locker (the electric smelter's, the advanced biofuel
-# extractor's and the advanced anchor's blueprints).
+# extractor's and the engine controls' blueprints).
 # RAFT2 10-26 (1-hour pass): the needle's new shore - Thunder Knoll (north) with a lightning mast, Lightning Cave (south-east), the old met hut (east) where Ivo Brand waits (a lamp puzzle), a weather plane down in the south-west shallows, a jump course (north-east), the Corps' storm maze (south), five storm glasses (a set), a buried cache; by the shed the storm siren that wants the mast's rotor and the cave's coil
 #
 # Built by the recipe player (CIRecipe storm_spire) through the editor's own operations.
@@ -400,8 +400,8 @@ prop rodledge loot.refill=0
 note rodcove Cove box | A box on the cove's floor: the third copper rod.
 loot rodcove story:rod*1;Plastic*2
 prop rodcove loot.refill=0
-note stationlocker Station locker | The weather station's locker, behind the instrument panel: an electric smelter, an advanced biofuel extractor, an anchor for any storm.
-loot stationlocker Blueprint_SmelterElectric*1;Blueprint_BiofuelExtractorAdvanced*1;Blueprint_AnchorStationaryAdvanced*1;CopperIngot*3
+note stationlocker Station locker | The weather station's locker, behind the instrument panel: an electric smelter, an advanced biofuel extractor, engine controls for a run through any storm.
+loot stationlocker Blueprint_SmelterElectric*1;Blueprint_BiofuelExtractorAdvanced*1;Blueprint_EngineControls*1;CopperIngot*3
 prop stationlocker loot.refill=0
 prop stationlocker if.open=quest|13\ntake|story:rod|3
 prop stationlocker else.open=message||The locker is behind the instrument panel - and the panel's lightning line is broken in three places. It takes three rods.
@@ -473,7 +473,7 @@ step read|Siren log|1|Bring both to the storm siren and read what it shows
 step open|Station locker|1|Mend the lightning line and open the station's locker
 step blueprint|Blueprint_SmelterElectric|1|Take the electric smelter plans from the station locker
 step blueprint|Blueprint_BiofuelExtractorAdvanced|1|Take the advanced biofuel extractor plans from the station locker
-step blueprint|Blueprint_AnchorStationaryAdvanced|1|Take the advanced stationary anchor plans from the station locker
+step blueprint|Blueprint_EngineControls|1|Take the engine controls plans from the station locker
 quest done=The line holds as the next strike hits - the instruments live again, and their last reading points the way to Whiteout Reach.
 quest reward=CopperIngot*2;Plank*6;Rope*2
 

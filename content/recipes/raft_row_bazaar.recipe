@@ -2,8 +2,8 @@
 # Highwater's black market: a raft of Raft's own foundations lashed between four drowned towers' roofs off a small green
 # key, stalls under wooden roofs, string lights, flags, a vending machine on the key. The key is the market's garden:
 # hens and goats, flowers in five colours, pineapples, watermelons, strawberries and beet planters. Quest "Prices
-# Without Rules" (24 steps): the market, the price board, the engine stall's plans (motor wheel), the shortage list,
-# the Free Fleet's stall, the steering wheel's plans, the merchant's back room (key from his drawer), the withheld
+# Without Rules" (24 steps): the market, the price board, the wind turbine stall's plans (wind turbine), the shortage list,
+# the Free Fleet's stall, the electric grill's plans, the merchant's back room (key from his drawer), the withheld
 # stock ledger, a hen for the Fleet's coop, the merchant's warning.
 #
 # Points: the key 0 0 (r about 40, levelled at 2 round -4 4); the causeway along x 0 from z 36 to 46; the market's
@@ -301,13 +301,13 @@ note shortage Shortage list | Chalked on a slate, rubbed out and written again m
 note teoschalk Free Fleet stall | FREE FLEET - WE FIND THINGS\n\nEngines, wheels, anything that floats. Ask for Teo.\n\nTeo is out. Teo is always out. Teo is at sea, where the Authority can't count him.\n\nTake what you need from the crate - the Fleet trusts you or it doesn't, and if it doesn't, you'll find out. If you're new: the wheel plans in there are good. My father drew them. He sailed out past Pumpcrown when the rules said nobody could, and he came back, which is more than the rules ever did.\n\n- T. Varga
 note ledger Withheld stock ledger | The merchant's real book, in his small, careful hand.\n\nFilters received from the Authority: 400.\nFilters sold at the board: 0.\nFilters held back to raise the price: 400.\n\nThe Authority's cut, paid each week at Pumpcrown - to a clerk with a Council seal, never the same clerk twice.\n\nAt the bottom of the page, in a shakier hand: I didn't want this. They told me the market stays open as long as the board says ASK. My daughter drinks clean water. Other people's daughters don't. I write it down here so that somebody knows I know.\n\nSo the shortage is made. Someone should know.
 note drawer Merchant's drawer | The stall's drawer: string, a broken pencil, a key on a tag that says BACK.
-note enginecrate Engine stall crate | The engine stall's crate: the motor wheel's plans, bolts, a greasy rag.
-note fleetstall Free Fleet stall | The Fleet's crate: the steering wheel's plans, and a chalked note - for the one who reads the board.
+note enginecrate Engine stall crate | The engine stall's crate: a wind turbine's plans, bolts, a greasy rag.
+note fleetstall Free Fleet stall | The Fleet's crate: the electric grill's plans, and a chalked note - for the one who reads the board.
 note backroom Back room | The back room's strongbox. Filters, stacked to the ceiling - and the merchant's warning.
 note seedbox Garden box | The garden's seed box: beets and potatoes to plant.
-loot enginecrate Blueprint_MotorWheel*1;Bolt*3;Nail*10
+loot enginecrate Blueprint_WindTurbine*1;Bolt*3;Nail*10;TitaniumIngot*10
 prop enginecrate loot.refill=0
-loot fleetstall Blueprint_SteeringWheel*1;Rope*2;Plank*4
+loot fleetstall Blueprint_ElectricGrill*1;Rope*2;Plank*4
 prop fleetstall loot.refill=0
 loot drawer story:backkey*1;Rope*1
 prop drawer loot.refill=0
@@ -344,10 +344,10 @@ quest title=Prices Without Rules
 quest intro=The tip said the bazaar sells what the Authority says doesn't exist. Find the market.
 step reach|market|1|Walk onto the market between the towers
 step read|Bazaar price board|1|Read the price board
-step blueprint|Blueprint_MotorWheel|1|Take the motor wheel's plans from the engine stall's crate
+step blueprint|Blueprint_WindTurbine|1|Take the wind turbine's plans from the engine stall's crate
 step read|Shortage list|1|Read the shortage list at the corner stall
 step reach|fleet_stall|1|Find the stall with the Free Fleet flag on a tower roof at the market
-step blueprint|Blueprint_SteeringWheel|1|Take the steering wheel's plans from the chest at the Fleet's stall
+step blueprint|Blueprint_ElectricGrill|1|Take the electric grill's plans from the chest at the Fleet's stall
 step read|Complaint No. 230|1|Read the complaint pinned under the price board
 step read|Councillor's broadcast|1|Listen to the market's speaker
 step open|Back room|1|Find the merchant's key and open the back room's strongbox
@@ -458,7 +458,12 @@ origin
 push at 22 52 h=2.6
 call rt_storey a=concrete f2=none
 place RT_Floor concrete at 0 4.5 y=3
-place PlantationDoor rbbackdoor at -1.5 -4.5 y=0.05 sit yaw=0
+# (12-27: the door is 1.3 m wide in a 3 m gap - its frame, and wall either side of it and over it)
+place PlantationDoorFrame - at -1.5 -4.5 y=0.02 sit yaw=0
+place RT_Wall1 concrete at -2.33 -4.5 y=0.02 sx=0.225
+place RT_Wall1 concrete at 0 -4.5 y=0.02 sx=0.225
+place RT_Wall1 concrete at -0.645 -4.5 y=2.795 sx=0.57 sy=0.075
+place PlantationDoor rbbackdoor at -1.5 -4.5 y=0.02 sit yaw=0
 place Loot_ChestSmall rbstrongchest at -3 2 y=0.01 sit yaw=180
 pop
 prop rbbackdoor obj.name=rbbackdoor
@@ -487,4 +492,5 @@ prop rbjohnny on.choice3=hide|rbbackdoor\nshow|rbstrongchest\nmessage||Johnny sl
 # (keep=, lib 3.5.1 minor fixes 11-23: the talus filled or buried the sunk arcade's dive site - the arcade, the boat, its crate and the puffers - left as built)
 # (walls=, lib 3.5.1 extra fixes 11-23: the kept walls still showed as bare sheets - no talus there, so the pit keeps its depth, but rock is stood on its faces)
 cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low walls=-78,-14,17
+clearrooms
 save Raft Row Bazaar

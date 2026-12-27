@@ -3,9 +3,9 @@
 # Hall (south, dim green, the survey team's camp), the Bee Hall (east, a vine-choked cave humming with wild hives), the
 # Flooded Passage (west, its floor under the sea, two air pockets on the way in) and the Den (north, Balboa's bear cave,
 # where a mama bear keeps the river people's cache). On the hilltop over the Bee Hall the survey team's wind turbine
-# still turns. Quest "The Living Labyrinth" (12 steps): the Fungus Hall, the cave survey, the wind turbine plans on the
+# still turns. Quest "The Living Labyrinth" (12 steps): the Fungus Hall, the cave survey, the engine plans on the
 # hilltop, the Bee Hall, the advanced battery plans there, the Flooded Passage, the advanced headlight plans at its
-# end, the mama bear, the electric grill plans in the den cache, the poison sample report.
+# end, the mama bear, the steering wheel plans in the den cache, the poison sample report.
 #
 # Built by the recipe player (CIRecipe rootweave_caves) through the editor's own operations. Each cave is placed from a
 # frame at its mouth as on Ironreef Caverns (the frame's floor the ground there, its +z out of the mouth; the ground
@@ -280,14 +280,14 @@ note samplereport Poison sample report | SAMPLE 31 - ROOT TISSUE, DEN - T.L.\n\n
 note akilog Root gate log | ROOT GATE LOG - AKI, gatekeeper\n\nThe gate at the bottom of the grove's root hole is mine. I open it for the lamps and close it for the bears, and I keep the book.\n\nIn: the river people, fourteen, singing. They did not want to stop. I let them through. I should not have. They were so happy.\nIn: the Seedkeepers' crew, looking for them. Lise, Bo, Greta and the sandwiches.\nOut: nobody.\n\nTeodor came through last, with a crate of jars on his back. He patted my shoulder and said, "Close it behind me, Aki. Nobody needs to follow." Then he went on, to the marsh.\n\nI did not close it. Marit says I never close anything.
 note jonasmush Soup note | SOUP - by Jonas, for whoever is cold\n\nCave mushrooms: three. Water: some. Salt: if you have it. Hope: a lot.\n\nBoil until it smells like a forest. Do not boil until it smells like a lab.\n\nThis basket is for the survey crew. If the survey crew is gone, it is for you. Food does not care who eats it; that is the nicest thing about food.\n\nI am going on to the Heart with the honey. Teodor asked for it. He says sweet things help the cultures. I said they help people too. He said, "That is what I am counting on, Jonas," and I did not like the way he smiled.
 note mushroombasket Mushroom basket | The survey camp's mushroom basket, still full. A label on the handle in Jonas's capitals: CAVE MUSHROOMS. NOT FOR TEODOR. HE PUTS THEM UNDER GLASS. MUSHROOMS ARE FOR SOUP.
-note mastbox Turbine mast box | The box at the turbine's foot: its plans, oiled and rolled.
+note mastbox Turbine mast box | The box at the turbine's foot: an engine's plans, oiled and rolled.
 note beecache Bee hall cache | A chest deep in the Bee Hall, behind the vines: an advanced battery's plans in wax, and a fuse.
 note drownedcrate Drowned crate | A crate at the end of the flooded passage, sealed tight: a headlight's plans and a fuse, dry inside.
 note dencache Den cache | The river people's cache in the den: a fuse in a tin, and a lump of leather.
 loot mushroombasket CaveMushroom*6
 prop mushroombasket loot.refill=0
 # (box agent 10-25: a spare machete here - the vines need one, and a fresh world or a lost one from the delta left the island stuck)
-loot mastbox Blueprint_WindTurbine*1;CopperIngot*2;Machete*1
+loot mastbox Blueprint_MotorWheel*1;CopperIngot*2;Machete*1;BioFuel*4
 prop mastbox loot.refill=0
 loot beecache Blueprint_BatteryAdvanced*1;Battery*1;story:rwfuse*1;OxygenBottle*1
 prop beecache loot.refill=0
@@ -306,8 +306,8 @@ prop fusebox beh.use=Fit the fuses
 prop fusebox if.use=take|story:rwfuse|3
 prop fusebox on.use=message||Three fuses in. The turbine's charge reaches the lamps: the Fungus Hall glows, and the lab corner at the back comes out of the dark.\ngive||story:camplight*1\nshow|labchest\nshow|samplereport
 prop fusebox else.use=message||The survey camp's fuse box: three empty fuse clips. The survey kit was split between the far caves.
-note labchest Lab chest | The survey lab's chest: an electric grill's plans (for the samples), and glass.
-loot labchest Blueprint_ElectricGrill*1;Glass*2;CaveMushroom*2
+note labchest Lab chest | The survey lab's chest: a steering wheel's plans (for the way home), and glass.
+loot labchest Blueprint_SteeringWheel*1;Glass*2;CaveMushroom*2
 prop labchest loot.refill=0
 prop labchest obj.name=labchest
 prop labchest beh.hidden=1
@@ -343,7 +343,7 @@ quest title=The Living Labyrinth
 quest intro=Four caves in a hill of roots. Make for the survey mast on the rocky top; the survey team camped in the Fungus Hall, a cave mouth at the foot of the hill.
 step reach|fungus_hall|1|Go into the Fungus Hall
 step read|Cave survey|1|Read the cave survey
-step blueprint|Blueprint_WindTurbine|1|Take the wind turbine plans from the crate by the mast on the hilltop
+step blueprint|Blueprint_MotorWheel|1|Take the engine plans from the crate by the mast on the hilltop
 step reach|bee_hall|1|Go into the Bee Hall
 step blueprint|Blueprint_BatteryAdvanced|1|Take the advanced battery plans from the Bee Hall's cache
 step reach|flooded_passage|1|Swim into the Flooded Passage
@@ -351,7 +351,7 @@ step blueprint|Blueprint_HeadLight_Advanced|1|Take the headlight plans from the 
 step kill|Mama bear|1|Defeat the mama bear in the Den
 step collect|story:rwfuse|3|Find the three fuses in chests: the Bee Hall, the Flooded Passage and the Den
 step collect|story:camplight|1|Fit the fuses to the survey camp's fuse box
-step blueprint|Blueprint_ElectricGrill|1|Take the electric grill plans from the lab chest
+step blueprint|Blueprint_SteeringWheel|1|Take the steering wheel plans from the lab chest
 step read|Poison sample report|1|Read the poison sample report in the lab
 quest done=Something in the roots. The marsh station has the samples - band 1000.
 quest reward=CaveMushroom*3;Leather*2

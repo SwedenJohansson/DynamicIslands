@@ -87,6 +87,8 @@ expect animals Bear 0
 walk -4 32 to -4.5 14 h=6.8
 open Company strongbox
 wait 2
+expect item Blueprint_MotorWheel 1
+expect item Blueprint_SteeringWheel 1
 expect item Blueprint_TitaniumTools 1
 expect done
 # DEEP 10-25: the missing miner's letter by the strongbox (after the quest: no step, the pages counts untouched)

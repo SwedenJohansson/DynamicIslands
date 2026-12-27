@@ -82,5 +82,5 @@ reach Plant store
 open Plant store
 wait 5
 expect item Blueprint_Machete 1
-expect item Blueprint_Pipe_Fuel 1
+expect item Blueprint_Pipe_Water 1
 expect done

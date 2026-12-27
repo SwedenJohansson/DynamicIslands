@@ -466,7 +466,7 @@ namespace DynamicIslands.Editor
 			if (r.Where == "receiver")
 			{
 				string title = r.Label.Length > 0 ? r.Label : "A new signal";
-				string text = (r.Message.Length > 0 ? r.Message + "\n" : "") + "Tune the Receiver to " + FrequencyOf(r.Id);
+				string text = (r.Message.Length > 0 ? r.Message + "\n" : "") + "Tune the Receiver to " + FrequencyOf(r.Id) + (r.Engine ? "\nIt lies against the wind: the raft needs an engine to get there" : "");
 				Banner(title, text);
 				try { StoryBook.AddPage("storyfreq:" + r.Id, title, text.Replace("\n", " "), ""); } catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [story chain] " + e.Message); }
 			}
@@ -588,7 +588,7 @@ namespace DynamicIslands.Editor
 			if (why == null) { Brought.Add(r.Id); retryAt.Remove(r.Id); answerFirst.Remove(r.Id); noRoom.Remove(r.Id); Changed(); return; }
 			retryAt[r.Id] = Time.unscaledTime + RetrySeconds;
 			if (why.StartsWith("no free spot")) noRoom.Add(r.Id);
-			if (warned.Add(r.Id + why)) Log("Rule '" + r.Id + "' waits: " + why);
+			if (warned.Add(r.Id + why)) { Log("Rule '" + r.Id + "' waits: " + why); if (why == RaftEngine.Waits && r.Where != "receiver") RaftEngine.Tell(r); }
 			// (the host is told when the island isn't on this PC: the Receiver gave nothing and the story stopped, silently)
 			WorldDirector.NoteMissingIf(why, r, null);
 			if (!WorldDirector.IsMissing(why)) return;
@@ -639,6 +639,8 @@ namespace DynamicIslands.Editor
 			if (r == null || !Fired.Contains(r.Id)) return;
 			if (Brought.Contains(r.Id)) { BringBackTuned(r); return; }
 			if (IslandWorldState.Islands.Any(e => e.Rule.Equals(r.Id, StringComparison.OrdinalIgnoreCase))) { Brought.Add(r.Id); answerFirst.Remove(r.Id); return; }
+			// (only reached with an engine, and none on the raft: a new tune says what is missing; it comes by itself once one stands there)
+			if (RaftEngine.Missing(r)) { if (TuneIsFresh(r.Id, Time.unscaledTime, Time.frameCount)) RaftEngine.Tell(r); return; }
 			TryBring(r);
 		}
 
@@ -841,7 +843,7 @@ namespace DynamicIslands.Editor
 		internal static void Announce(string title, string text) { Banner(title, text); }
 
 		/// <summary>A banner on every machine (and the host's own).</summary>
-		static void Banner(string title, string text)
+		internal static void Banner(string title, string text)
 		{
 			Show(title, text);
 			if (Raft_Network.IsHost) IslandNetwork.SendToEveryone(Message(title + "\n" + text));

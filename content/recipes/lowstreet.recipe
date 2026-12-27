@@ -3,9 +3,9 @@
 # vans on the street, lamp posts, a cinema whose roof (the wind turbine on it) is the only thing above the sea. In four
 # shops the Union's divers left air pockets; at the street's east end the department store has come down, and in its
 # cages the lost expedition waits - Ines Marlowe and her three divers. Anglers in the shops, a big stingray on the
-# street. Quest "The Drowned District" (23 steps, STORY 10-24: the Council's flood notice, No. 14 and Jonah's letter, Ines revealed as the friend, her chalk hooks to the sewer; Tramhead Bluff, its depot and its signal box gone): the tram stop, the expedition plan, the wind turbine's plans (the
+# street. Quest "The Drowned District" (23 steps, STORY 10-24: the Council's flood notice, No. 14 and Jonah's letter, Ines revealed as the friend, her chalk hooks to the sewer; Tramhead Bluff, its depot and its signal box gone): the tram stop, the expedition plan, the engine's plans (the
 # cinema roof), the first shop's air, three anglers, the advanced battery's plans (the electronics shop), the store
-# front, the four cages, Ines's report, the advanced headlight's plans, the stingray, the electric grill's plans (the
+# front, the four cages, Ines's report, the advanced headlight's plans, the stingray, the steering wheel's plans (the
 # diner).
 #
 # Points: the islet 0 0 (small, low); the street along z 0 from x -45 to 45 at -20 (levelled, r 10); the shops north
@@ -318,22 +318,22 @@ note dinersign Diner | OPEN ALL NIGHT\n\n(It was.)
 note inesreport Ines's report | INES MARLOWE - UNION DIVER\n\nYes. I'm the friend. I'm sorry about the hurry and the no-names.\n\nThe store came down on us in the second tide. I was the smallest, so I went out through the sewer the first week for help - and found that a Union diver who comes up asking about the pumps gets a Council boat waiting for her. So I hid, and I wrote to you instead: the Breakwater, the bazaar, the Fleet's mast. Then I came back down to bring my divers food, and the floor shifted and took me too. I'm not proud of that part.\n\nThe valves under the store were not broken. They were turned by hand - every one, the same night - and the pumps at Pumpcrown run the sea in, not out. Somebody drowned Lowstreet on purpose and has kept it drowned.\n\nThe reason is in the Council's own ledger, in Cistern Hall. I tore one page out of it, before, and hid it at the Rookery. The rest of the book is still there.\n\n- Ines
 note jonahletter Jonah's letter | Left on the diner's table, under the salt, folded for a child -\n\nPip,\n\nGran will take you up to the Rookery on the Council's boat. They say no luggage - every pound counts, the man said, as though people were cargo. I know you took your tram out of its box when I said no. Good girl. Keep it in your coat. They don't weigh coats.\n\nI'm taking the six-forty round once more. There are people on Bellow Street who haven't heard, and old Mr Abernethy who can't walk, and I'm the only one who knows where every stop is with the lamps out.\n\nI'll be up after. Save me some of Gran's terrible soup.\n\nLove you to the moon and back down again,\nDad
 note ineschalk Ines's chalk note | A slate on a string, tied to the railing at the sewer's lip -\n\nThis is the way I came out the first week: down the sewer mouth, through the old drain, and up into the overflow under Cistern Hall. You need an oxygen bottle for it and more nerve than sense. I had the second.\n\nCistern Hall answers on band seven hundred. The Council's records are in the clerks' vault behind the sluices, and the sluices only open in one order. Crane's clerks never trusted each other, so each of them wrote down one piece of the order and kept it in their own desk. Find all four pieces.\n\nI left my cache in the sewer mouth, if you have the air for it. Take what helps.\n\n- I.M.
-note projectorbox Projection box | The cinema's projection box, up on the roof: the wind turbine's plans. Reels of film, all wet.
+note projectorbox Projection box | The cinema's projection box, up on the roof: the engine's plans. Reels of film, all wet.
 note electronics Electronics shop | Behind the counter: the advanced battery's plans, in a sealed bag.
 note lampshop Lamp shop | The lamp shop's safe: the advanced headlight's plans.
-note diner Diner | The diner's kitchen locker: the electric grill's plans, a menu, a jar of salt.
+note diner Diner | The diner's kitchen locker: the steering wheel's plans, a menu, a jar of salt.
 note toybox Toy box at No. 14 | A child's toy box on the Penns' table.
 prop toybox on.open=message||The box is empty: only a tram-shaped dent in the felt, and a label in a child's capitals - PIP'S TRAM. DO NOT TUCH. Somebody took it out in a hurry.
 loot toybox Plastic*2;Rope*1
 prop toybox loot.refill=0
 note storeoffice Floor manager's office | The floor manager's desk, under the fallen floor: the cage key on its ring.
-loot projectorbox Blueprint_WindTurbine*1;MetalIngot*2;Plastic*2
+loot projectorbox Blueprint_MotorWheel*1;MetalIngot*2;Plastic*2;BioFuel*4
 prop projectorbox loot.refill=0
 loot electronics Blueprint_BatteryAdvanced*1;CircuitBoard*1;CopperIngot*2
 prop electronics loot.refill=0
 loot lampshop Blueprint_HeadLight_Advanced*1;Glass*2
 prop lampshop loot.refill=0
-loot diner Blueprint_ElectricGrill*1;MetalIngot*2;SeaVine*2
+loot diner Blueprint_SteeringWheel*1;MetalIngot*2;SeaVine*2
 prop diner loot.refill=0
 loot storeoffice story:storekey*1;Scrap*2
 prop storeoffice loot.refill=0
@@ -366,14 +366,14 @@ step reach|shop_1|1|Breathe in the air pocket at No. 14, the blue door
 step open|Toy box at No. 14|1|Open the toy box in the Penns' rooms
 step kill|Angler fish|3|Drive off the three anglers in the shops
 step blueprint|Blueprint_BatteryAdvanced|1|Take the advanced battery's plans from the electronics shop
-step blueprint|Blueprint_ElectricGrill|1|Take the electric grill's plans from the drivers' diner
+step blueprint|Blueprint_SteeringWheel|1|Take the steering wheel's plans from the drivers' diner
 step read|Jonah's letter|1|Read the letter left on the diner's table
 step reach|store_front|1|Swim to the fallen department store at the end of the street, past the diner
 step collect|story:cagesopen|1|Find the cage key and open the four cages
 step read|Ines's report|1|Read Ines's report
 step reach|ls_hook1|1|Find the chalk hook on the store's last pillar
 step reach|ls_hook2|1|Follow the chalk hooks along the street - the next is by the cinema
-step blueprint|Blueprint_WindTurbine|1|Take the wind turbine's plans from the cinema's projection box, up on its roof
+step blueprint|Blueprint_MotorWheel|1|Take the engine's plans from the cinema's projection box, up on its roof
 step blueprint|Blueprint_HeadLight_Advanced|1|Take the advanced headlight's plans from the lamp shop
 step kill|Stingray|1|Drive off the big stingray on the street
 step reach|embankment|1|Climb the old tram embankment, the raised line on the hills behind the islet

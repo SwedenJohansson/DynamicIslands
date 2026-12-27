@@ -191,4 +191,6 @@ step open|Hermit's chest|1|Cross to the hermit's cell and open his chest
 quest done=The bell's note is still in the rock, the bridge is still there, and the hermit's chant is whole again.
 quest reward=Wool*3;Rope*3;Plank*6
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save The Bell Stack

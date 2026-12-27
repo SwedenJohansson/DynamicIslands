@@ -257,8 +257,8 @@ note anjanote Dr. Anja Roos's note | Ernst -\n\nI have moved what is left of the
 note pernote Night watchman Per Ek's note | NIGHT WATCH - P. EK\n\nNight 1: the bob swung by itself at 2 in the morning. Nobody touched it. I wrote it down, as I was told.\nNight 3: the bob swings every night at 2. Halvard says 'tidal'. There is no tide 12 m up.\nNight 7: moved my bed out here, to the far end. I can hear it from here anyway. Tick. Tock.\nNight 9: the survey plane's pilot is staying in the compass garden. He says the compass in his plane points at the shaft hatch. I have nailed the hatch shut. Halvard has un-nailed it.
 note lodenote Lodestone survey | INSTITUTE LODESTONE SURVEY - RIDGE NORTH\n\nThe ridge is lodestone through and through. Every compass on the island points at it - but the field does not stop here. Read downwards: the pull runs from the ridge, under the hall, to the KEEL.\n\nThe pendulum swings north-south because of this ridge. What it measures is underneath us.\n\nNext: survey the island from Needle Knoll, then go down the keel shaft.\n- Survey team 3
 note planenote Survey pilot's note | Photographed the whole Gravity Sea from 300 m. Every island is pointing at the same spot on the seabed, like iron filings round a magnet. The camera jammed on the last frame. Leaving the plane here: the engine will not start while the pendulum swings. - J. Moe, Institute survey flight
-note genroom Generator room | The generator room's chest: the power plans of the Institute - a wind turbine, an advanced battery, an advanced head light and an electric grill.
-loot genroom Blueprint_WindTurbine*1;Blueprint_BatteryAdvanced*1;Blueprint_HeadLight_Advanced*1;Blueprint_ElectricGrill*1;Battery*1
+note genroom Generator room | The generator room's chest: the power plans of the Institute - an engine, an advanced battery, an advanced head light and a steering wheel.
+loot genroom Blueprint_MotorWheel*1;Blueprint_BatteryAdvanced*1;Blueprint_HeadLight_Advanced*1;Blueprint_SteeringWheel*1;Battery*1;BioFuel*4
 prop genroom loot.refill=0
 prop genroom if.open=signal|power
 prop genroom else.open=message||The generator room is dark and its chest bolted. The pendulum frame wants its survey bolt.
@@ -297,10 +297,10 @@ step reach|bobtop|1|Climb Bob Hill
 step read|Halvard's sighting log|1|Read Halvard's sighting log by his tower
 step collect|story:surveybolt|1|Dig up the buried survey bolt near the pendulum hall (metal detector and shovel)
 step collect|story:power|1|Set the survey bolt in the pendulum frame
-step blueprint|Blueprint_WindTurbine|1|Take the wind turbine plans from the generator room
+step blueprint|Blueprint_MotorWheel|1|Take the engine plans from the generator room
 step blueprint|Blueprint_BatteryAdvanced|1|Take the advanced battery plans from the generator room
 step blueprint|Blueprint_HeadLight_Advanced|1|Take the advanced head light plans from the generator room
-step blueprint|Blueprint_ElectricGrill|1|Take the electric grill plans from the generator room
+step blueprint|Blueprint_SteeringWheel|1|Take the steering wheel plans from the generator room
 step reach|ironridge|1|Walk out to the Iron Ridge, the dark ridge where every compass points
 step read|Lodestone survey|1|Read the Institute's lodestone survey on the ridge
 step reach|needletop|1|Climb Needle Knoll, the hill by the compass garden, and look the island over

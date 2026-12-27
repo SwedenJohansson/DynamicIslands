@@ -132,8 +132,8 @@ note bucketbox Bee tower deck box | A box on the bee tower's deck, the well buck
 note beebook Erik Kristen's bee book | BEES - E. KRISTEN\n\nSince the lift the bees fly lower. They go out over the edge, drop like stones for ten metres, and come back up laughing. (I am sure bees can laugh. I have watched them.)\n\nThe hives would not stay put in the bee house - they kept lifting off their stands. I carried them up the hill to the tower and roped them to the rail. The honey there is the best we ever had.\n\nFather is furious about the bucket. It came up the well on its own, full of apples, and caught on the tower. I only tied it there so it would not float away. That is what I will tell him.\n\nIf anyone reads this: the bees are not dangerous. Only offended.
 note surveypeg Halvard's survey peg | (A brass tag on a survey peg, driven into the cave floor)\n\nHALVARD INSTITUTE - SURVEY PEG 7\nPlate thickness: 6.2 m. Day 20: 5.9 m.\nThe roots are letting go one at a time. Whatever holds this plate up holds it by the iron in the rock, and the iron is in the cellar line far below.\nDo not dig here. Do not let the farmer dig here.\n- E.H.
 note martamsg Marta's message | (A scrap of paper, wrapped round a pebble, tied to a basket handle - it came up the well rope)\n\nJohan -\nThe apples come down warm. I do not know how. The bells give air for an hour at a time and I sing to make it last. Tell Erik his mother is fine and he should eat something that is not honey.\nWhen the rope comes down again, I will climb it.\n- M.
-note farmchest Farmhouse chest | Kristen's chest: two rolled plans from the boatyard, a motor wheel and a steering wheel - "for the raft we never built".
-loot farmchest Blueprint_MotorWheel*1;Blueprint_SteeringWheel*1;Plank*6;Rope*2
+note farmchest Farmhouse chest | Kristen's chest: two rolled plans from the boatyard, a wind turbine and an electric grill - "for the raft we never built".
+loot farmchest Blueprint_WindTurbine*1;Blueprint_ElectricGrill*1;Plank*6;Rope*2;TitaniumIngot*10
 prop farmchest loot.refill=0
 
 prop apple1 obj.name=apple1
@@ -166,8 +166,8 @@ quest intro=An orchard in the sky. You made it up - step onto the rim, by the we
 step reach|rim|1|Climb onto the orchard's rim by the well (the tall bee tower marks the island)
 step read|Orchard keeper's diary|1|Read the orchard keeper's diary under the trees
 step collect|story:upapple|4|Find the four baskets of upfall apples - the wind has scattered them over the plate
-step blueprint|Blueprint_MotorWheel|1|Take the motor wheel plans from the farmhouse chest
-step blueprint|Blueprint_SteeringWheel|1|Take the steering wheel plans from the farmhouse chest
+step blueprint|Blueprint_WindTurbine|1|Take the wind turbine plans from the farmhouse chest
+step blueprint|Blueprint_ElectricGrill|1|Take the electric grill plans from the farmhouse chest
 step read|Well notice|1|Read the notice by the well
 step read|Erik Kristen's bee book|1|Find the roofless bee house, with bees still circling, and read Erik's bee book
 step reach|beefoot|1|Find the path up Bee Hill, the hill with the tall bee tower

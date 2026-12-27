@@ -459,4 +459,6 @@ step open|The governor's chest|1|Open the governor's chest
 quest done=The siege of the beasts is over for another season. Fort Meridian held - by one defender. When you go, leave the gate open.
 quest reward=TitaniumIngot*2;MetalIngot*4;Cooked_GenericMeat*3
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms max=2.6
 save Star Fort

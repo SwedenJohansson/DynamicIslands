@@ -300,7 +300,7 @@ island on.arrive=message||Snow, two igloos with their lamps out, a dark station 
 
 story cable|Cable drum|quest:Temperance_ElectricalCable|A drum of the reactor's heavy cable - the reactor needs five.
 
-note chiefsnote Station chief's note | TEMPERANCE STATION - CHIEF'S NOTE\n\nThe storm tripped the reactor and tore out every cable run. Three drums of cable are left on the island: one in the village store, one up at the telescope where the survey team left it, and one went through the ice in the bay with Mikkel's snowmobile.\n\nWithout the reactor the inner doors stay shut - and my vault with them: the smelter plans, the refinery, the anchors.\n\nAnd something has moved into the inner hall. The big she-bear. Do not start the reactor unarmed.
+note chiefsnote Station chief's note | TEMPERANCE STATION - CHIEF'S NOTE\n\nThe storm tripped the reactor and tore out every cable run. Three drums of cable are left on the island: one in the village store, one up at the telescope where the survey team left it, and one went through the ice in the bay with Mikkel's snowmobile.\n\nWithout the reactor the inner doors stay shut - and my vault with them: the smelter plans, the refinery, the engine controls.\n\nAnd something has moved into the inner hall. The big she-bear. Do not start the reactor unarmed.
 note cable1 Village store crate | The village store's crate: tinned fish, candles - and a drum of the reactor's cable.
 loot cable1 story:cable*1;Wool*2
 prop cable1 loot.refill=0
@@ -310,8 +310,8 @@ prop cable2 loot.refill=0
 note cable3 Sled crate | The crate from Mikkel's sled, under the ice: a drum of cable, his gloves.
 loot cable3 story:cable*1;Leather*2
 prop cable3 loot.refill=0
-note chiefsvault Chief's vault | The station chief's vault: the plans she kept for the day the station would run again - an electric smelter, an advanced refinery, an anchor that holds a raft in any storm.
-loot chiefsvault Blueprint_SmelterElectric*1;Blueprint_BiofuelExtractorAdvanced*1;Blueprint_AnchorStationaryAdvanced*1;Battery_Advanced*1
+note chiefsvault Chief's vault | The station chief's vault: the plans she kept for the day the station would run again - an electric smelter, an advanced refinery, engine controls that run a whole raft from one lever.
+loot chiefsvault Blueprint_SmelterElectric*1;Blueprint_BiofuelExtractorAdvanced*1;Blueprint_EngineControls*1;Battery_Advanced*1
 prop chiefsvault loot.refill=0
 
 prop reactor obj.name=reactor
@@ -365,8 +365,8 @@ step kill|Polar bear|1|Face the polar bear mother in the inner hall
 step open|Chief's vault|1|Open the station chief's vault
 step blueprint|Blueprint_SmelterElectric|1|Take the electric smelter plans from the chief's vault
 step blueprint|Blueprint_BiofuelExtractorAdvanced|1|Take the advanced biofuel extractor plans from the chief's vault
-step blueprint|Blueprint_AnchorStationaryAdvanced|1|Take the advanced stationary anchor plans from the chief's vault
-quest done=The vault opens on the chief's plans: an electric smelter, an advanced refinery, an anchor for any storm. Behind you the reactor hums, and the station's lights burn over the snow again.
+step blueprint|Blueprint_EngineControls|1|Take the engine controls plans from the chief's vault
+quest done=The vault opens on the chief's plans: an electric smelter, an advanced refinery, engine controls. Behind you the reactor hums, and the station's lights burn over the snow again.
 quest reward=Wool*4;Plank*8;Glass*2
 
 # Buried treasure (one of the story line's last islands): titanium ore on top of Raft's own treasure loot - the metal detector finds it, the shovel digs it

@@ -32,7 +32,7 @@ zone pump_hall
 expect step 5
 open Pump hall store
 wait 3
-expect item Blueprint_WaterTank 1
+expect item Blueprint_Fueltank 1
 expect item Blueprint_Storage_Large 1
 expect step 10
 # RAIN 10-26: the hub, Ove Strand, the climb, Seep Cave, the secrets

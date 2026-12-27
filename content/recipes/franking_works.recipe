@@ -244,8 +244,8 @@ prop stampalbum beh.use=Set the rare stamps in the album
 prop stampalbum if.use=take|story:raft-Tangaroa_Token|3
 prop stampalbum on.use=message||Three stamps, three frames. The album is complete - and with a clunk the vault's bolts draw back.\nsignal||vault\ngive||story:albumfull*1\nsound||event:/exploring/obstacles/keypad/keypad_correct
 prop stampalbum else.use=message||The stamp album: three empty frames for the gold Tangaroa series. You need all three rare stamps.
-note vault Vault | The works' vault: the plans of the machines that made the post's metal and fuel, and the anchor of the post ship.
-loot vault Blueprint_SmelterElectric*1;Blueprint_BiofuelExtractorAdvanced*1;Blueprint_AnchorStationaryAdvanced*1;MetalIngot*3;Bolt*2;TitaniumIngot*3
+note vault Vault | The works' vault: the plans of the machines that made the post's metal and fuel, and the engine controls of the post ship.
+loot vault Blueprint_SmelterElectric*1;Blueprint_BiofuelExtractorAdvanced*1;Blueprint_EngineControls*1;MetalIngot*3;Bolt*2;TitaniumIngot*3
 prop vault loot.refill=0
 prop vault if.open=signal|vault
 prop vault else.open=message||The vault is bolted. A brass plate: "OPENS WHEN THE ALBUM IS COMPLETE".
@@ -295,7 +295,7 @@ step collect|story:albumfull|1|Set the stamps in the stamp album
 step open|Vault|1|Open the vault
 step blueprint|Blueprint_SmelterElectric|1|Take the electric smelter plans
 step blueprint|Blueprint_BiofuelExtractorAdvanced|1|Take the advanced biofuel extractor plans
-step blueprint|Blueprint_AnchorStationaryAdvanced|1|Take the advanced stationary anchor plans
+step blueprint|Blueprint_EngineControls|1|Take the engine controls plans
 step collect|story:adadelivered|1|Put Ada's letter in her pigeonhole
 step read|Perforator notice|1|Read the perforator notice by the perforating machine
 step talk|Bertil Gran|1|Talk to Bertil Gran at the ruined house on the shore

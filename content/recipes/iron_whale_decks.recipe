@@ -3,10 +3,10 @@
 # engine room, the boiler hall, the propeller shaft) under two cabins (the captain's room, the officers' galley), and
 # the stern mast standing up out of the sea with the Whale's wind turbine on it - the only part above water. Air
 # pockets in the boiler hall, the shaft and the captain's room; anglers in the dark. Captain Hedda Brask sits in a cage
-# in her own sealed room, on her rations. Quest "The Engine Decks" (17 steps; DEEP 10-24: the propeller trench and the funnel at the end): the mast, the wind turbine's plans, the
+# in her own sealed room, on her rations. Quest "The Engine Decks" (17 steps; DEEP 10-24: the propeller trench and the funnel at the end): the mast, the engine's plans, the
 # boiler hall's air, the captain's log, three anglers, the advanced battery's and the advanced headlight's plans, the
 # shaft's air, the captain's room (the keycard is in the chief engineer's locker), Hedda's account (the plan's
-# done-when, step 10), the electric grill's plans (the galley), the main breaker (the bow's lights come on).
+# done-when, step 10), the steering wheel's plans (the galley), the main breaker (the bow's lights come on).
 #
 # Built by the recipe player (CIRecipe iron_whale_decks) through the editor's own operations. Points (metres over the
 # island's own water line; in the world it all lies 15 m lower): the seabed under the hull at 4.8; the lower rooms'
@@ -102,7 +102,12 @@ prop anglerzone zone.radius=3
 push at 0 0 h=8
 call rt_storey a=whalehull f2=none
 place RT_Floor whalehull at 0 4.5 y=3
-place PlantationDoor captdoor at -1.5 -4.5 y=0.05 sit yaw=0
+# (12-27: the door is 1.3 m wide in a 3 m gap - its frame, and wall either side of it and over it)
+place PlantationDoorFrame - at -1.5 -4.5 y=0.02 sit yaw=0
+place RT_Wall1 whalehull at -2.33 -4.5 y=0.02 sx=0.225
+place RT_Wall1 whalehull at 0 -4.5 y=0.02 sx=0.225
+place RT_Wall1 whalehull at -0.645 -4.5 y=2.795 sx=0.57 sy=0.075
+place PlantationDoor captdoor at -1.5 -4.5 y=0.02 sit yaw=0
 place Survivor_Cage heddacage at -4.2 2.4 y=0.1 sit yaw=135
 place Note_Paper heddasaccount at -2.6 3.6 y=0.1 drop yaw=200
 place Loot_Chest captvault at -1.1 3.5 y=0.01 sit yaw=180
@@ -217,7 +222,7 @@ note heddasaccount Hedda Brask's account | (written small, on the back of a char
 note enginestore Engine store | Engine room store: the advanced battery's plans, cells packed in wax.
 note chiefslocker Chief engineer's locker | Chief's locker: headlight plans, spanners, the captain's keycard on a lanyard.
 note shaftbox Shaft box | Bolted to the shaft wall: stern gland tools, iron for patches.
-note galley Officers' galley | Officers' galley: the grill's plans. Taped inside: SAFE = SAME AS THE MESS.
+note galley Officers' galley | Officers' galley: the steering wheel's plans. Taped inside: SAFE = SAME AS THE MESS.
 note officersafe Officers' safe | The officers' safe: their pay, a spare cell, copper wire.
 note sundnote The radio officer | (on a signal pad, in pencil, by the switch) - Y. SUND, RADIO OFFICER\n\nDay 39. The bow's aerial was cut on the 31st and the stern cable chopped the same night, so I am working the hand key into the stern mast's wire, which is held on with a bootlace and prayer. The captain taps; I keep the battery warm inside my coat. It is the most romantic thing I have ever done with a battery.\nThe hull groans every hour now. The stokers say that means she will go soon. Stokers say a lot of things.\nIf she goes, I will hold this switch down until the last burst is out. Somebody on 900 might still be listening. Somebody on the ice might hear the captain and come.\nTell my sister the cards are in my bunk. All forty-one.
 note cablenote Radio cable, chopped | CHIEF'S TAG, TIED TO THE CABLE - M. DAHL, CHIEF ENGINEER\n\nFound like this the night of the 31st, by the light of my pipe. The stern's radio cable chopped through in two blows, and the hatchet still in it - left behind in a hurry, like a man who heard my boots on the ladder.\nIt is not one of ours. Our axes are red and stamped WHALE. This one is old and loved, its handle carved like a dog's head, ears back, worn smooth by somebody's thumb.\nI have not pulled it out. The captain says leave it, so whoever owns it knows we have seen it.\nThe order to keep silent came on Saga Drift's band, on 900. If you want to know who is behind this, start there.
@@ -235,16 +240,16 @@ prop galleypad beh.use=Type the officers' safe code
 prop galleypad lock.code=4127
 prop galleypad on.use=sound||event:/exploring/obstacles/keypad/keypad_correct\nmessage||The keypad beeps. The officers' safe opens.\nsignal||galleycode\ngive||story:galleycode*1
 prop galleypad else.use=message||Four digits. The card in the galley locker says: same as the mess.
-note mastbox Mast box | The mast's box, iced over: the wind turbine's plans.
+note mastbox Mast box | The mast's box, iced over: the engine's plans.
 loot enginestore Blueprint_BatteryAdvanced*1;story:fuse*1;Battery*1;CopperIngot*2
 prop enginestore loot.refill=0
 loot chiefslocker Blueprint_HeadLight_Advanced*1;story:raft-Tangaroa_KeyCard*1;story:fuse*1;Bolt*3
 prop chiefslocker loot.refill=0
 loot shaftbox story:fuse*1;MetalIngot*3;Scrap*4;Hinge*2
 prop shaftbox loot.refill=0
-loot galley Blueprint_ElectricGrill*1;Raw_GenericMeat*2;Bucket*1
+loot galley Blueprint_SteeringWheel*1;Raw_GenericMeat*2;Bucket*1
 prop galley loot.refill=0
-loot mastbox Blueprint_WindTurbine*1;CircuitBoard*1;Rope*2
+loot mastbox Blueprint_MotorWheel*1;CircuitBoard*1;Rope*2;BioFuel*4
 prop mastbox loot.refill=0
 loot captvault story:heddakey*1;TradeToken*4;MetalIngot*2
 prop captvault loot.refill=0
@@ -343,7 +348,7 @@ pop
 quest title=The Engine Decks
 quest intro=A mast out of the sea, a stern on the seabed. Climb to the mast's platform.
 step reach|stern_mast|1|Climb the stern mast sticking out of the sea
-step blueprint|Blueprint_WindTurbine|1|Take the wind turbine's plans from the mast box
+step blueprint|Blueprint_MotorWheel|1|Take the engine's plans from the mast box
 step reach|boiler_hall|1|Dive into the stern and find the air in the boiler hall
 step read|Captain's log, day 40|1|Read the captain's log
 step kill|Angler fish|3|Deal with the three anglers in the engine room
@@ -354,7 +359,7 @@ step open|Captain's room|1|Open the captain's room with the chief's keycard
 step read|Hedda Brask's account|1|Read Hedda Brask's account
 step read|The radio officer|1|Find the radio officer at her switch, next door in the officers' galley
 step read|Radio cable, chopped|1|Look at the chopped radio cable beside her
-step blueprint|Blueprint_ElectricGrill|1|Take the electric grill's plans from the officers' galley
+step blueprint|Blueprint_SteeringWheel|1|Take the steering wheel's plans from the officers' galley
 step collect|story:fuse|3|Find the three breaker fuses (engine store, chief's locker, shaft box)
 step collect|story:breaker|1|Throw the main breaker in the engine room
 step reach|prop_trench|1|With the lights on, dive into the dark trench beside the stern to the Whale's propeller
@@ -378,4 +383,5 @@ clear at 23.50 -21.47 r=1.5 only=TP_BigRock
 clear at -9.92 16.93 r=1.5 only=TP_BigRock
 clear at 12.77 -21.00 r=1.5 only=TP_BigRock
 
+clearrooms
 save The Iron Whale - Engine Decks

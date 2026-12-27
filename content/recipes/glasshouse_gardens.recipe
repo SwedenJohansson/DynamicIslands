@@ -317,4 +317,5 @@ step open|Lind's legacy|1|Open Professor Lind's legacy in her cottage
 quest done=The Titan blooms, red as a sunset, filling the Great House with its scent. Thirty years - and you were the one who saw it.
 quest reward=Seed_Flower_Red*3;Mango*3;Rope*2
 
+clearrooms
 save Glasshouse Gardens

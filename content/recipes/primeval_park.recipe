@@ -882,4 +882,6 @@ clear from -86 -28 to -86 -18 r=3.5 all body only=^(SmallBoulder|BigBoulder)
 
 # (12-24: the generator's bamboo, its ground cut away under it by the den and the shore: it stood in the air)
 clear at -101 -25.6 r=1.2 all only=^Bamboo_1
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Primeval Park

@@ -26,7 +26,7 @@ read Capsule 1
 expect step 5
 open House 4 letterbox
 wait 3
-expect item Blueprint_EngineControls 1
+expect item Blueprint_AnchorStationaryAdvanced 1
 expect shown rats
 expect step 7
 kill Rat

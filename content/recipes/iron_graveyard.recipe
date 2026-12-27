@@ -5,7 +5,7 @@
 # (18 steps): the gate, the foreman's board, the yard's dogs and their alpha, three turbine blades from the beached hulls,
 # the angler in the sunken barge and the fourth blade, the crane operator's note in the cab, the office safe's crane key,
 # the hub lifted off the tanker, the turbine turning again and the store (the wind turbine's, the advanced battery's, the
-# head lamp's and the electric grill's blueprints).
+# head lamp's and the steering wheel's blueprints).
 # RAFT2 10-26 (1-hour pass): secrets on the yard's flats - Rivet Cave (east), the breakers' hut (north-west) where Big Sol waits (a lamp puzzle), five builder's plates (a set), a buried cache
 #
 # Built by the recipe player (CIRecipe iron_graveyard) through the editor's own operations.
@@ -237,8 +237,8 @@ prop bladecrate3 loot.refill=0
 note bladecrate4 Barge's hold | A crate out of the sunken barge's hold: the fourth blade, and the yard's spare bolts.
 loot bladecrate4 story:blade*1;Scrap*3;Bolt*4
 prop bladecrate4 loot.refill=0
-note yardstore Yard store | The yard's store: the plans the breakers kept for themselves - a wind turbine, advanced batteries, a head lamp, a grill.
-loot yardstore Blueprint_WindTurbine*1;Blueprint_BatteryAdvanced*1;Blueprint_HeadLight_Advanced*1;Blueprint_ElectricGrill*1;MetalIngot*4
+note yardstore Yard store | The yard's store: the plans the breakers kept for themselves - an engine, advanced batteries, a head lamp, a steering wheel.
+loot yardstore Blueprint_MotorWheel*1;Blueprint_BatteryAdvanced*1;Blueprint_HeadLight_Advanced*1;Blueprint_SteeringWheel*1;MetalIngot*4;BioFuel*4
 prop yardstore loot.refill=0
 prop yardstore if.open=signal|turbine
 prop yardstore else.open=message||The store's crate is chained to an electric lock - and the yard has no power while the turbine stands still.
@@ -305,10 +305,10 @@ step talk|Big Sol|1|Talk to Big Sol at the ruined house in the yard
 step reach|ig_cave|1|Find Rivet Cave, the cave mouth in the rocks by the water
 step open|Rivet Cave chest|1|Open the chest at the back of Rivet Cave
 step open|Yard store|1|Get the turbine turning and open the yard store
-step blueprint|Blueprint_WindTurbine|1|Take the wind turbine plans from the yard store
+step blueprint|Blueprint_MotorWheel|1|Take the engine plans from the yard store
 step blueprint|Blueprint_BatteryAdvanced|1|Take the advanced battery plans from the yard store
 step blueprint|Blueprint_HeadLight_Advanced|1|Take the advanced headlamp plans from the yard store
-step blueprint|Blueprint_ElectricGrill|1|Take the electric grill plans from the yard store
+step blueprint|Blueprint_SteeringWheel|1|Take the steering wheel plans from the yard store
 quest done=The turbine turns over a lit yard. The breakers' plans are yours - and the chalk on the board says the Corps' fleet went on to Storm Spire.
 quest reward=Plank*8;MetalIngot*4;Bolt*6
 

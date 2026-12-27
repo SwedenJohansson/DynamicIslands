@@ -5,7 +5,7 @@
 # statue lies toppled in the harbour. Quest "The Lights of Tangaroa" (6 steps): the council's notice on the harbour, the
 # dive to the old statue's strongbox, the rats in the pump house and the generator's part, the three key cards (the
 # founder's, the harbour master's, the caretaker's), the generator started and the council's vault (Tangaroa's
-# blueprints: the water pipe, the electric purifier, the water tank, the large storage).
+# blueprints: the fuel pipe, the biofuel extractor, the fuel tank, the large storage).
 # RAFT REMADE 10-26 (1-hour pass): grown to Raft's size (r80 about 75) by land added round it: Lookout Hill (west, 20 m)
 # and its lookout mast, the fuel depot (south shore), a hidden cave, a ferry aground, the slab stacks (a jump course,
 # north). The generator now needs two cans of fuel too: the depot's and the lookout's. Quest 10 -> 15 steps.
@@ -402,8 +402,8 @@ prop flatlocker loot.refill=0
 note pumplocker Pump house locker | The pump house locker, chewed at the corners: the generator's part, wrapped in an oily rag.
 loot pumplocker story:genpart*1;Bolt*4;Scrap*3
 prop pumplocker loot.refill=0
-note councilvault Council's vault | The council's vault: the founders' plans for keeping a floating city alive - water pipes, purifiers, tanks and stores.
-loot councilvault Blueprint_Pipe_Water*1;Blueprint_ElectricPurifier*1;Blueprint_WaterTank*1;Blueprint_Storage_Large*1;CopperIngot*3
+note councilvault Council's vault | The council's vault: the founders' plans for keeping a floating city moving - fuel pipes, an extractor, fuel tanks and stores.
+loot councilvault Blueprint_Pipe_Fuel*1;Blueprint_BiofuelExtractor*1;Blueprint_Fueltank*1;Blueprint_Storage_Large*1;CopperIngot*3
 prop councilvault loot.refill=0
 prop councilvault if.open=quest|10\ntake|story:keycard|3
 prop councilvault else.open=message||Three card slots - the harbour master's, the caretaker's and the founder's. The council's notice said where they are.
@@ -451,11 +451,11 @@ step open|Lookout's box|1|Climb the mast and open the lookout's box - the counci
 step collect|story:fuel|2|Carry both cans of fuel for the generator
 step collect|story:keycard|3|Find the other two key cards: the harbour master's and the caretaker's
 step open|Council's vault|1|Start the generator on the square and open the council's vault
-step blueprint|Blueprint_Pipe_Water|1|Take the water pipe plans from the council's vault
-step blueprint|Blueprint_ElectricPurifier|1|Take the electric purifier plans from the council's vault
-step blueprint|Blueprint_WaterTank|1|Take the water tank plans from the council's vault
+step blueprint|Blueprint_Pipe_Fuel|1|Take the fuel pipe plans from the council's vault
+step blueprint|Blueprint_BiofuelExtractor|1|Take the biofuel extractor plans from the council's vault
+step blueprint|Blueprint_Fueltank|1|Take the fuel tank plans from the council's vault
 step blueprint|Blueprint_Storage_Large|1|Take the large storage plans from the council's vault
-quest done=The vault opens on a city lit again: water pipes, purifiers, tanks - the founders' plans for keeping a floating city alive.
+quest done=The vault opens on a city lit again: fuel pipes, an extractor, fuel tanks - the founders' plans for keeping a floating city moving.
 quest reward=Plank*10;Plastic*6;Battery*1
 
 # Buried treasure (the story line's middle): titanium ore on top of Raft's own treasure loot - the metal detector finds it, the shovel digs it
@@ -477,4 +477,6 @@ clear at -9.83 41.36 r=0.5 all body only=SmallBoulder2
 clear at 4.20 -47.26 r=0.5 all body only=SmallBoulder2
 clear at 7.73 -44.01 r=0.5 all body only=SmallBoulder2
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms max=2.6
 save Tangaroa Remade

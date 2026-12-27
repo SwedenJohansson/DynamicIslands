@@ -488,6 +488,37 @@ namespace DynamicIslands
 			}
 		}
 
+		[ConsoleCommand(name: "CIItemCosts", docs: "Dev: writes what every craftable item of Raft costs (unique name | shown name | the blueprints it needs | its materials) to Mods\\DynamicIslands\\itemcosts.txt, and what the engine's parts are made of: their components and number fields")]
+		public static void ItemCosts()
+		{
+			Func<Item_Base, string> bps = i =>
+			{
+				var b = new List<string>();
+				if (i.settings_recipe.BlueprintItem != null) b.Add(i.settings_recipe.BlueprintItem.UniqueName);
+				if (i.settings_recipe.ExtraBlueprintItems != null) b.AddRange(i.settings_recipe.ExtraBlueprintItems.Where(x => x != null).Select(x => x.UniqueName));
+				return string.Join("+", b.ToArray());
+			};
+			var lines = (ItemManager.GetAllItems() ?? new List<Item_Base>()).Where(i => i != null && i.settings_recipe != null && i.settings_recipe.NewCost != null && i.settings_recipe.NewCost.Length > 0)
+				.OrderBy(i => i.UniqueName).Select(i => i.UniqueName + " | " + ContentCatalog.ItemLabel(i.UniqueName) + " | " + bps(i) + " | " +
+					string.Join(", ", i.settings_recipe.NewCost.Where(c => c != null && c.items != null).Select(c => c.amount + " " + string.Join("/", c.items.Where(x => x != null).Select(x => x.UniqueName).ToArray())).ToArray()) +
+					" | makes " + i.settings_recipe.AmountToCraft + (i.settings_recipe.LearnedFromBeginning ? " | known from the start" : "")).ToList();
+			Log(lines.Count + " items with a cost written to itemcosts.txt");
+			foreach (Item_Base i in (ItemManager.GetAllItems() ?? new List<Item_Base>()).Where(i => i != null && System.Text.RegularExpressions.Regex.IsMatch(i.UniqueName, "^Placeable_.*(Motor|Steering|Engine|Fuel|Biofuel)") && i.settings_buildable != null))
+			{
+				Block b = i.settings_buildable.GetBlockPrefab(DPS.Default) ?? i.settings_buildable.GetBlockPrefab(DPS.Floor);
+				if (b == null) { lines.Add("## " + i.UniqueName + ": no block"); continue; }
+				foreach (MonoBehaviour m in b.GetComponentsInChildren<MonoBehaviour>(true).Where(m => m != null && m.GetType().Assembly == typeof(Block).Assembly))
+					lines.Add("## " + i.UniqueName + " / " + m.GetType().Name + ": " + string.Join("; ", m.GetType().GetFields(System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic)
+						.Where(f => f.FieldType.IsPrimitive || f.FieldType.IsEnum || f.FieldType == typeof(string) || f.FieldType == typeof(Item_Base) || f.FieldType == typeof(List<Item_Base>) || f.FieldType == typeof(Item_Base[]))
+						.Select(f =>
+						{
+							object v = f.GetValue(m); var many = v as IEnumerable<Item_Base>; var one = v as Item_Base;
+							return f.Name + "=" + (many != null ? string.Join("/", many.Where(x => x != null).Select(x => x.UniqueName).ToArray()) : one != null ? one.UniqueName : "" + v);
+						}).ToArray()));
+			}
+			File.WriteAllLines(Path.Combine(DynamicIslands.assetpath, "itemcosts.txt"), lines.ToArray());
+		}
+
 		[ConsoleCommand(name: "CILootTest", docs: "Dev, editor: chests - the Loot & chests category, default loot, the item picker, amounts, undo, making any object a chest, save and load")]
 		public static void LootTest()
 		{

@@ -352,4 +352,6 @@ place VP_Forklift - at -14 -22 ground sit yaw=90
 clear at -27.55 -33.09 r=1.5 only=BigRock_2
 pop
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Hailstone Weir

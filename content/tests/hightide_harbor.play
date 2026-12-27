@@ -125,6 +125,6 @@ open Float basket
 at -9 -12.3 h=2.5
 open Harbour master's safe
 wait 5
-expect item Blueprint_WaterTank 1
-expect item Blueprint_ElectricPurifier 1
+expect item Blueprint_Fueltank 1
+expect item Blueprint_BiofuelExtractor 1
 expect done

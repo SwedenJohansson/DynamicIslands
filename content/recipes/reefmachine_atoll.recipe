@@ -2,8 +2,8 @@
 # A low ring of sand round a lagoon - and in the lagoon four rows of iron frames, half in the water, the reef growing over
 # them. The frames are an intake: the engine drinks the sea here. A sunk service boat lies on the lagoon floor, the pump
 # head under the middle has an air pocket, and on the islet the old intake cage still holds its water behind a gate.
-# Quest "The Intake" (15 steps; the frame tower is an optional climb since the 10-24 story pass): the frame rows, the frame plate (the Ringwave again), the stingrays, the Motor plans in
-# the sunk boat, the puffers, the pump head, the steering plans in it, the frame valve, the service note, the cage.
+# Quest "The Intake" (15 steps; the frame tower is an optional climb since the 10-24 story pass): the frame rows, the frame plate (the Ringwave again), the stingrays, the Wind turbine plans in
+# the sunk boat, the puffers, the pump head, the electric grill plans in it, the frame valve, the service note, the cage.
 #
 # Built by the recipe player (CIRecipe reefmachine_atoll) through the editor's own operations. Points (metres over the
 # sea): the lagoon floor at -5 m (round 0 0, r 12), the frame rows at z -9 -3 3 9 (posts x -9 -3 3 9, beams at 0.5 m),
@@ -218,12 +218,12 @@ story valve|Frame valve turned|Hinge|You wound the frame valve on Reefmachine At
 
 note frameplate Frame plate | A plate bolted to the first frame, green with age.\n\nCONCORD WORKS - INTAKE 4\nTHE RINGWAVE\n\nUnder the words, the sign again: a ring, cut through by three waves.
 note servicenote Service note | SERVICE NOTE - scratched into a tin plate, by the pump crew\n\nStation 4 reef. Feeding the engine's intake.\n\nKeep the frames clear of shell. Keep the cage full for the inspectors. Smile at the inspectors; they have never once smiled back.\n\nIf the inspectors stop coming, open the valve and go home.\n\nUnderneath, in a different hand, much later: The inspectors stopped coming. We opened the valve. Nobody told us where home was, so we stayed a while longer and scraped the frames for no one. Old habits. If you are here, scrape one for us. The reef likes it.
-note boatchest Service boat | A motor's plans in an oil bag.
-note pumpchest Pump head | Dry in the trapped air: a steering wheel's plans.
+note boatchest Service boat | A wind turbine's plans in an oil bag.
+note pumpchest Pump head | Dry in the trapped air: an electric grill's plans.
 note cagecrate Cage crate | Shells, tools, and a tin of goo.
-loot boatchest Blueprint_MotorWheel*1;Scrap*4;Bolt*2
+loot boatchest Blueprint_WindTurbine*1;Scrap*4;Bolt*2;TitaniumIngot*10
 prop boatchest loot.refill=0
-loot pumpchest Blueprint_SteeringWheel*1;Hinge*2;MetalIngot*1
+loot pumpchest Blueprint_ElectricGrill*1;Hinge*2;MetalIngot*1
 prop pumpchest loot.refill=0
 loot cagecrate ExplosiveGoo*2;SilverAlgae*2;CopperOre*2;Bolt*2
 prop cagecrate loot.refill=0
@@ -268,10 +268,10 @@ quest intro=Iron frames in a lagoon, coral over them. Go ashore by the first row
 step reach|frame_row|1|Go ashore by the rows of iron frames in the lagoon
 step read|Frame plate|1|Read the plate on the first frame
 step kill|Stingray|2|Drive off the two stingrays in the lagoon
-step blueprint|Blueprint_MotorWheel|1|Take the motor plans from the sunk service boat
+step blueprint|Blueprint_WindTurbine|1|Take the wind turbine plans from the sunk service boat
 step kill|Puffer fish|2|Clear the puffer fish from the frames
 step reach|pump_head|1|Swim down into the pump head's air pocket
-step blueprint|Blueprint_SteeringWheel|1|Take the steering plans from the pump head
+step blueprint|Blueprint_ElectricGrill|1|Take the electric grill plans from the pump head
 step collect|story:valve|1|Wind the frame valve on the lagoon bank, by the service note
 step read|Service note|1|Read the service note by the valve
 step collect|story:reefhandle|1|Find the sluice handle in the crashed supply plane's crate on the shore

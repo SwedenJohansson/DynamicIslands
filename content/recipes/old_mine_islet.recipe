@@ -510,4 +510,6 @@ reseat trees
 # the save's reseat sets back - taken off, CIGroundIslands 11-21)
 clear at 13 9 r=13 only=(?i)Tree
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Old Mine Islet

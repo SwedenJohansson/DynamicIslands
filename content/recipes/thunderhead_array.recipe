@@ -290,8 +290,8 @@ note gridnote Grid restored | GRID RESTORED\n\nAll rows live. Charge going to th
 note hallchest Generator hall chest | The generator hall's chest: the bunker's keycard on a lanyard, a coil of wire, spare bolts.
 loot hallchest story:raft-Tangaroa_KeyCard*1;CopperIngot*2;Bolt*3
 prop hallchest loot.refill=0
-note bunkerlockers Bunker lockers | The bunker's lockers: Nimbus Works' power plans - a wind turbine, a better battery, a headlamp, an electric grill - tins, water, and a small key on a hook, CAGE.
-loot bunkerlockers Blueprint_WindTurbine*1;Blueprint_BatteryAdvanced*1;Blueprint_HeadLight_Advanced*1;Blueprint_ElectricGrill*1;story:cagekey*1;Cooked_GenericMeat*2;PlasticBottle_Water*2
+note bunkerlockers Bunker lockers | The bunker's lockers: Nimbus Works' power plans - an engine, a better battery, a headlamp, a steering wheel - tins, water, and a small key on a hook, CAGE.
+loot bunkerlockers Blueprint_MotorWheel*1;Blueprint_BatteryAdvanced*1;Blueprint_HeadLight_Advanced*1;Blueprint_SteeringWheel*1;story:cagekey*1;Cooked_GenericMeat*2;PlasticBottle_Water*2;BioFuel*4
 prop bunkerlockers loot.refill=0
 prop bunkerlockers if.open=signal|bunker
 prop bunkerlockers else.open=message||The lockers are behind the bunker's keycard door.
@@ -415,10 +415,10 @@ step read|Grid restored|1|Wire the three rows of rods at their connectors and sw
 step kill|Screecher|3|Drive off the screechers the rods drew in
 step reach|bunker|1|Open the control bunker (its keycard is in the generator hall chest)
 step open|Bunker lockers|1|Open the bunker lockers
-step blueprint|Blueprint_WindTurbine|1|Take the wind turbine plans from the bunker lockers
+step blueprint|Blueprint_MotorWheel|1|Take the engine plans from the bunker lockers
 step blueprint|Blueprint_BatteryAdvanced|1|Take the advanced battery plans from the bunker lockers
 step blueprint|Blueprint_HeadLight_Advanced|1|Take the advanced headlamp plans from the bunker lockers
-step blueprint|Blueprint_ElectricGrill|1|Take the electric grill plans from the bunker lockers
+step blueprint|Blueprint_SteeringWheel|1|Take the steering wheel plans from the bunker lockers
 step read|Array engineer's diary|1|Read the array engineer's diary
 step open|Ingrid's tool bag|1|Free Ingrid from the cage and take her tool bag
 step read|Linesman's notice|1|Read the linesman's notice by the earthing switch

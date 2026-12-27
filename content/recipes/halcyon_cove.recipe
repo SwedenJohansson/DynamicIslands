@@ -432,4 +432,6 @@ step open|The last prop crate|1|Climb the stair, open the door in the sky, and o
 quest done=You walk out through the door in the sky, onto a narrow ledge over the real sea. Behind you, Halcyon Cove is quiet: no rain, no cameras, no script - just a town, and an island, and the way out.
 quest reward=Plastic*10;Coconut*4;Watermelon*2
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Halcyon Cove

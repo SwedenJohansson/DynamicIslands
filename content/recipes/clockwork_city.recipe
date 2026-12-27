@@ -471,4 +471,5 @@ step open|The founder's vault|1|Open the founder's vault
 quest done=The clock strikes the hour and Horologe winds itself again: cogs turning, figures walking their rounds, shuttles sliding over the water. Teodor Vance's city keeps time - thanks to you.
 quest reward=CopperIngot*3;Bolt*6;Cooked_GenericMeat*3
 
+clearrooms
 save The Clockwork City

@@ -125,7 +125,7 @@ place "Pickup_Landmark_Tree_Palm 2" - at {6+20*cos($a)} {26*sin($a)} ground yaw=
 next
 place "Pickup_Landmark_Tree_Palm 4" - at 15 12 ground yaw=40
 place "Pickup_Landmark_Tree_Palm 4" - at 14 -12 ground yaw=200
-place "Pickup_Landmark_Tree_Palm 4" - at -9 32 ground yaw=110
+place "Pickup_Landmark_Tree_Palm 4" - at -9 34 ground yaw=110
 place "Pickup_Landmark_Tree_Palm 4" - at -8 -30 ground yaw=300
 place Creature_Turtle turtles at -25 -5 h=-2
 place Creature_Dolphin dolphins at -55 0 h=-3

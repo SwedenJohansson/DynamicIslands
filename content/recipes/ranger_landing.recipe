@@ -2,7 +2,7 @@
 # The rangers' forward camp on Verdance's shore: a watch station on stilts over the beach, a hen run, a drying rack and
 # a fire pit; a trail of footprints and broken bushes leads into the birch wood to the rangers' boat shed. Ranger Oda
 # Fenn left her jobs on the board. Quest "The Forgotten Shore" (6 steps): the station, Oda's job board, the trail
-# (three marks in order - each shows the next), the motor wheel and steering wheel plans in the boat shed, Ranger log 3.
+# (three marks in order - each shows the next), the wind turbine and electric grill plans in the boat shed, Ranger log 3.
 #
 # Built by the recipe player (CIRecipe ranger_landing) through the editor's own operations. Points (metres over the
 # sea): the station pad at 1.4 m round -10 -24 (the stilt hut x -12..-7.5, z -26..-21.5, deck 2.6 m over the pad), the
@@ -243,11 +243,11 @@ info description=The rangers' forward camp on Verdance's shore: a watch station 
 island reach.byplay=Training tower box;rl_top
 island on.arrive=message||A watch station on stilts over the beach, hens scratching under it. Smoke from a fire pit - still warm.
 
-note jobboard Oda's job board | RANGER STATION - JOBS\n\n1. Follow the trail to the boat shed. Three marks: the split stone, the bent birch, the shed path. Walk them in order or you lose it.\n2. The shed winch is stripped - I hid its parts from the scavengers: the crank in the bear cave, the chain with the plane, the pawl in the old tower's ruins. Fit them and the door goes up. The boat's wheels are in the shed. Take them, and my stores key. A raft with a motor goes where the rivers go.\n3. Read my log before you go upriver.\n\n- Oda Fenn, ranger
+note jobboard Oda's job board | RANGER STATION - JOBS\n\n1. Follow the trail to the boat shed. Three marks: the split stone, the bent birch, the shed path. Walk them in order or you lose it.\n2. The shed winch is stripped - I hid its parts from the scavengers: the crank in the bear cave, the chain with the plane, the pawl in the old tower's ruins. Fit them and the door goes up. The boat's wheels are in the shed. Take them, and my stores key. A raft with light and a hot stove goes a long way.\n3. Read my log before you go upriver.\n\n- Oda Fenn, ranger
 note rangerlog2 Ranger log 2 | RANGER LOG 2 - O. FENN\n\nThe hens are laying again, which makes one of us. The deer did not come to the salt lick. Nothing comes out of the birch wood any more except the wind, and the wind smells sweet, like a greenhouse with the door shut.\n\nMarit wrote from the Heart lab. My sister has always had nicer handwriting than me and worse news. Teodor has stopped coming to meals. He sleeps in the lab, next to his sample tanks, and talks to them. Jonas says it is fine, all scientists talk to their tanks. Jonas says everything is fine; that is his job.\n\nI asked Marit to come down to the coast for a week. She said: "Who would hold the ropes?"\n\nTraining course today: 36 seconds. Getting old is a choice. I refuse it.
 note rangerlog3 Ranger log 3 | RANGER LOG 3 - O. FENN\n\nThe delta's river people have not answered in six days. Fourteen of them, and a ferry, and children who steal my apples. Six days of nothing on 800.\n\nI am going upriver. The machete plans are at their outpost - the vines grow back faster every week, and last night they grew over the slipway while I slept beside it.\n\nIf you read this, you followed my trail, fixed my winch and put my tools back where they live. Thank you. Nobody has done that for me since Marit was twelve.\n\nTake the boat's wheels. Take my stores key - the ranger lockers upriver open with it. Feed the hens if you pass this way again.\n\nRiverfork Delta, across the water from here. The band is 800. I will leave a light at the outpost.\n\n- Oda
-note boatshed Ranger boat shed | The rangers' boat shed: the motor wheel's and the steering wheel's plans, oiled and rolled.
-loot boatshed Blueprint_MotorWheel*1;Blueprint_SteeringWheel*1;Bolt*3;Hinge*2;story:rangerkey*1
+note boatshed Ranger boat shed | The rangers' boat shed: the wind turbine's and the electric grill's plans, oiled and rolled.
+loot boatshed Blueprint_WindTurbine*1;Blueprint_ElectricGrill*1;Bolt*3;Hinge*2;story:rangerkey*1;TitaniumIngot*10
 prop boatshed loot.refill=0
 prop boatshed obj.name=boatshed
 prop boatshed beh.hidden=1
@@ -299,8 +299,8 @@ step read|Oda's job board|1|Read Oda's job board
 step reach|track_3|1|Follow the trail: the split stone, the bent birch, the shed path
 step collect|story:winchpart|3|Find the winch's three parts in chests: bear cave, plane wreck, old tower ruins
 step collect|story:winch|1|Fit the three parts to the slipway winch at the boat shed
-step blueprint|Blueprint_MotorWheel|1|Take the motor wheel plans from the boat shed
-step blueprint|Blueprint_SteeringWheel|1|Take the steering wheel plans from the boat shed
+step blueprint|Blueprint_WindTurbine|1|Take the wind turbine plans from the boat shed
+step blueprint|Blueprint_ElectricGrill|1|Take the electric grill plans from the boat shed
 step reach|rl_top|1|Climb Oda's training hill and tower to the flag
 step collect|story:tool|3|Find Oda's three tools: in the tower box, the fox den under the hill and a quarry chest
 step collect|story:rack|1|Hang the tools back on the rack by the station

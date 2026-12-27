@@ -15,9 +15,9 @@ plan rule cove | island:Wreckers' Cove | start | receiver:700 | Under the Radio 
 plan rule thornwood | island:Thornwood | start | receiver:900 | The Vasagatan's radio picks up drums - and an explorer's call for help from a jungle island. | Thornwood | after:Vasagatan | quest
 plan rule scrapyard | island:Scrapyard Haven | start | receiver:900 | Balboa's radio mast catches a trader's broadcast: Scrapyard Haven, open for business. | Scrapyard Haven | after:Balboa | quest
 plan rule ironreef | island:Ironreef Caverns | start | receiver:900 | A mining company's beacon, still running after all these years. | Ironreef Caverns | after:CaravanTown | quest
-plan rule metropolis | island:The Drowned Metropolis | start | receiver:1000 | Tangaroa's archives name a sister city: Meridian, drowned when the water rose. | The Drowned Metropolis | after:Tangaroa | quest
-plan rule observatory | island:Coral Observatory | start | receiver:1000 | A research station's automatic call: the reef observatory is still listening. | Coral Observatory | after:VarunaPoint | quest
-plan rule glacier | island:Glacier Station | start | receiver:1000 | A weak call from beyond Temperance: a station on a glacier, its reactor dead. | Glacier Station | after:Temperance | quest
+plan rule metropolis | island:The Drowned Metropolis | start | receiver:1000:engine=yes | Tangaroa's archives name a sister city: Meridian, drowned when the water rose. | The Drowned Metropolis | after:Tangaroa | quest
+plan rule observatory | island:Coral Observatory | start | receiver:1000:engine=yes | A research station's automatic call: the reef observatory is still listening. | Coral Observatory | after:VarunaPoint | quest
+plan rule glacier | island:Glacier Station | start | receiver:1000:engine=yes | A weak call from beyond Temperance: a station on a glacier, its reactor dead. | Glacier Station | after:Temperance | quest
 
 # --- Side trips: the smaller islands, now and then ahead while sailing ------------------------------------------------
 plan rule gull | island:The Stranded Gull | km:2 | ahead:450 | A white hull glints on a sandbar ahead. | The Stranded Gull

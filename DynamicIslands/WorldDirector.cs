@@ -48,6 +48,8 @@ namespace DynamicIslands.Editor
 		/// the side ("" = none, Raft's way for its story islands). Until the host has it, the island comes straight ahead
 		/// of the raft (players may have no engine yet). Written as a last WHERE part: "ahead:300:needs=engine".</summary>
 		public string Needs = "";
+		/// <summary>Only reached with an engine: it comes once one stands on the raft, against the wind (RaftEngine). WHERE part "engine=yes".</summary>
+		public bool Engine;
 		/// <summary>Short names for the blueprints a Needs part usually names.</summary>
 		public static readonly string[][] NeedsAliases = { new[] { "engine", "Blueprint_MotorWheel" }, new[] { "steering", "Blueprint_SteeringWheel" }, new[] { "controls", "Blueprint_EngineControls" } };
 		/// <summary>A Needs part as written ("engine", "Blueprint_SteeringWheel"...) to the blueprint's name; "" stays "".</summary>
@@ -142,6 +144,7 @@ namespace DynamicIslands.Editor
 			}
 			string where = Where == "near" ? "near:" + Part(WhereRef.Length > 0 ? WhereRef : Self) + ":" + Num(Distance) + ":" + Part(Direction) : Where + ":" + Num(Distance);
 			if (Needs.Length > 0) where += ":needs=" + Part(NeedsShort(Needs));
+			if (Engine) where += ":engine=yes";
 			var parts = new List<string> { Part(Id), what, when, where, Text(Message), Text(Label) };
 			bool tab = TabTitle.Length > 0 || TabColour > 0 || TabIntro.Length > 0;
 			if (StoryPlace.Length > 0 || StoryDone.Length > 0 || tab) { parts.Add(Text(StoryPlace)); parts.Add(Text(StoryDone)); }
@@ -186,6 +189,8 @@ namespace DynamicIslands.Editor
 			string[] where = p[3].Split(':').Select(x => x.Trim()).ToArray();
 			string needs = where.FirstOrDefault(x => x.StartsWith("needs=", StringComparison.OrdinalIgnoreCase));
 			if (needs != null) { r.Needs = NeedsBlueprint(needs.Substring(6)); where = where.Where(x => x != needs).ToArray(); }
+			string engine = where.FirstOrDefault(x => x.StartsWith("engine=", StringComparison.OrdinalIgnoreCase));
+			if (engine != null) { r.Engine = !engine.Substring(7).Trim().Equals("no", StringComparison.OrdinalIgnoreCase); where = where.Where(x => x != engine).ToArray(); }
 			r.Where = where[0].ToLowerInvariant();
 			if (!WhereKinds.Contains(r.Where)) return null;
 			float d;
@@ -276,7 +281,7 @@ namespace DynamicIslands.Editor
 
 		public string DescribeWhere()
 		{
-			string w = DescribePlace();
+			string w = DescribePlace() + (Engine ? ", against the wind, once an engine stands on the raft" : "");
 			return Needs.Length == 0 ? w : w + "; its Receiver dot and any side placing wait for the " + PlanChecker.Pretty(Needs) + " blueprint (straight ahead until then)";
 		}
 
@@ -1356,7 +1361,7 @@ namespace DynamicIslands.Editor
 				// (the host is told once: it only waited in the log before)
 				if (tries + 1 == 3 && Raft_Network.IsHost) DynamicIslands.Notify("A rule of the world's plan ('" + r.Id + "') has no room for its island near the raft: it keeps looking, further out", true);
 			}
-			if (warned.Add(key + why)) Log("Rule '" + r.Id + "' (" + r.Describe() + ") waits: " + why);
+			if (warned.Add(key + why)) { Log("Rule '" + r.Id + "' (" + r.Describe() + ") waits: " + why); if (why == RaftEngine.Waits) RaftEngine.Tell(r); }
 			if (why.StartsWith(NoIslandPrefix) || why.StartsWith(NoneOfPrefix)) NoteMissing(r, owner);
 		}
 
@@ -1687,6 +1692,7 @@ namespace DynamicIslands.Editor
 		internal static string Bring(IntroRule r, IslandWorldState.Entry owner, IslandWorldState.Entry at)
 		{
 			if (!CustomIslandSpawner.RaftPosition.HasValue) return "no raft";
+			if (RaftEngine.Missing(r)) return RaftEngine.Waits;
 			var rnd = new System.Random(Guid.NewGuid().GetHashCode());
 			string name = null;
 			MapType type = null;
@@ -1813,9 +1819,10 @@ namespace DynamicIslands.Editor
 			}
 			else
 			{
-				Vector3 dir = CustomIslandSpawner.SailDirection();
+				// (only reached with an engine: against the wind, never so far to the side that sails alone get there)
+				Vector3 dir = r.Engine ? -RaftEngine.Drift : CustomIslandSpawner.SailDirection();
 				float distance = Mathf.Max(r.Distance, radius + CustomIslandSpawner.Clearance + CustomIslandSpawner.RaftRadius);
-				foreach (Vector2 o in Candidates(false).Where(o => wideSearch || Mathf.Abs(o.x) <= 60f).OrderBy(o => waits && Mathf.Abs(o.x) > 16f ? 1 : 0))
+				foreach (Vector2 o in Candidates(false).Where(o => wideSearch && !r.Engine || Mathf.Abs(o.x) <= 60f).OrderBy(o => waits && Mathf.Abs(o.x) > 16f ? 1 : 0))
 				{
 					Vector3 c = raft + Quaternion.Euler(0, o.x, 0) * dir * distance * o.y;
 					c.y = elevation;

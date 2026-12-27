@@ -164,4 +164,6 @@ step open|Hoist crate|1|Open the crate the crane lowered
 quest done=The quarry crew is paid at last. The crane stands still over the yard, its hook empty at last.
 quest reward=MetalIngot*3;Bolt*3;Rope*2
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Hollowpick Quarry

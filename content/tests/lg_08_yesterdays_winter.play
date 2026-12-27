@@ -167,6 +167,9 @@ expect step 17
 use Snow globe
 expect story lgpiece08 1
 expect done
+expect item Blueprint_BiofuelExtractor 1
+expect item Blueprint_Fueltank 1
+expect item Blueprint_Pipe_Fuel 1
 # room service at the hotel
 read Room Service
 use glasss

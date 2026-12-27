@@ -1981,7 +1981,7 @@ prop campbox loot.refill=0
 loot birdchest Hat_Tiki*1;TradeToken*2;Feather*6
 prop birdchest note.title=The bird's savings
 prop birdchest loot.refill=0
-loot strong story:lgkeg*1;Blueprint_MetalDetector*1;Blueprint_EngineControls*1;MetalDetector*1;Shovel*1;TradeToken*1
+loot strong story:lgkeg*1;Blueprint_MetalDetector*1;Blueprint_AnchorStationaryAdvanced*1;MetalDetector*1;Shovel*1;TradeToken*1
 prop strong note.title=The Twins' Strongbox
 prop strong loot.refill=0
 loot nose story:lgpiece07*1;story:lgslip*1;Blueprint_Firework*1;ExplosivePowder*2

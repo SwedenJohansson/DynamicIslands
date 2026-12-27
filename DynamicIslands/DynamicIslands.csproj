@@ -175,6 +175,7 @@
     <Compile Include="DevTestsHang.cs" />
     <Compile Include="DevTestsGuideShots.cs" />
     <Compile Include="DevTestsRadarNeeds.cs" />
+    <Compile Include="DevTestsRaftEngine.cs" />
     <Compile Include="DevTestsReceiverPlans.cs" />
     <Compile Include="DevTestsRaftView.cs" />
     <Compile Include="DevTestsScenarios.cs" />
@@ -280,6 +281,7 @@
     <Compile Include="DailyQuest.cs" />
     <Compile Include="RogueShark.cs" />
     <Compile Include="BlueprintBarrels.cs" />
+    <Compile Include="RaftEngine.cs" />
     <Compile Include="MonsterGear.cs" />
     <Compile Include="DevTestsMonsterGear.cs" />
     <Compile Include="MonsterGearParts.cs" />

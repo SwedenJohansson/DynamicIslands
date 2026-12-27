@@ -323,4 +323,6 @@ step blueprint|Blueprint_Cropplot_Large_Tier3|1|Take the large crop plot plans f
 quest done=The lights are on, the jukebox is playing, the goats are safe. The season is open - and you're the only guest.
 quest reward=Pineapple*2;Coconut*4;Plastic*8
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Tiki Lagoon

@@ -86,8 +86,8 @@ expect step 11
 open The Captain's Locker
 expect step 12
 expect story lgpiece03 1
-expect item Blueprint_MotorWheel 1
-expect item Blueprint_SteeringWheel 1
+expect item Blueprint_WindTurbine 1
+expect item Blueprint_ElectricGrill 1
 read What I Have Not Said
 use horncord
 wait 16

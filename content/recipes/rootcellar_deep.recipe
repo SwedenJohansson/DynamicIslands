@@ -135,10 +135,10 @@ story cellaropen|Cellar hatch open|Placeable_Lantern_Metal|You gave Marta's appl
 
 note diary Cellar diary (the other half) | CELLAR DIARY - M. KRISTEN\n\nThe hill went up and the cellar stayed. Jon is up there with the trees; I am down here with the roots. The Institute's bells give me air.\n\nI have kept the hatch shut against the fish in the roots. I will open it for one thing only: our apples. Jon says he will send them down the well. If you have them, bring them to the hatch.\n\nIf you need air, you will find Sven up on the Root Stack - the old taproot rock that sticks up out of the sea. It is the only bit of our hill that still reaches the surface, and he pumps the bells from its crown. Sven talks too much. Let him: he has nobody else.
 note cellarchest Cellar chest | Marta's cellar chest: Jon's old machete and its maker's plans, wrapped in a feed sack. "For the vines up at the market - they grow over everything."
-note rootcache Root cave cache | The Institute's fuel cache, wedged in the roots: plans for a fuel tank, fuel pipes and a biofuel extractor, in a sealed tin.
+note rootcache Root cave cache | The Institute's fuel cache, wedged in the roots: plans for a water tank, water pipes and an electric purifier, in a sealed tin.
 loot cellarchest Blueprint_Machete*1;Machete*1;Rope*2
 prop cellarchest loot.refill=0
-loot rootcache Blueprint_Fueltank*1;Blueprint_Pipe_Fuel*1;Blueprint_BiofuelExtractor*1;MetalIngot*2;Scrap*3
+loot rootcache Blueprint_WaterTank*1;Blueprint_Pipe_Water*1;Blueprint_ElectricPurifier*1;MetalIngot*2;Scrap*3;TitaniumIngot*7
 prop rootcache loot.refill=0
 
 prop cellardoor obj.name=cellardoor
@@ -177,9 +177,9 @@ step collect|story:cellaropen|1|Bring the four baskets of upfall apples to the c
 step reach|cellar|1|Breathe in the cellar's air pocket
 step blueprint|Blueprint_Machete|1|Take the machete plans from the cellar chest
 step kill|Puffer fish|3|Drive the puffer fish out of the roots
-step blueprint|Blueprint_Fueltank|1|Take the fuel tank plans from the root cave cache
-step blueprint|Blueprint_Pipe_Fuel|1|Take the fuel pipe plans from the root cave cache
-step blueprint|Blueprint_BiofuelExtractor|1|Take the biofuel extractor plans from the root cave cache
+step blueprint|Blueprint_WaterTank|1|Take the water tank plans from the root cave cache
+step blueprint|Blueprint_Pipe_Water|1|Take the water pipe plans from the root cave cache
+step blueprint|Blueprint_ElectricPurifier|1|Take the electric purifier plans from the root cave cache
 quest done=Marta has her apples. Her radio gives the next band: the market that went up with the hill - Altitude Market, 900.
 quest reward=MetalIngot*3;Bolt*2
 
@@ -225,4 +225,6 @@ prop rcgalchest loot.refill=0
 note rcgalchest Upper store crate | The farm's last crate in the upper store, carried up the ramp when the water came into the cellars. Chalked on the lid: SEED - FOR THE OTHER HALF.
 loot rcgalchest Seed_Pine*2;Seed_Mango*1;Rope*2;Scrap*3
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Rootcellar Deep

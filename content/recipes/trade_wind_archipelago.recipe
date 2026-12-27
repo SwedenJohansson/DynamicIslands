@@ -576,4 +576,6 @@ step open|The Trade Wind Trophy|1|Open the Trade Wind Trophy
 quest done=Crew 17, the only starter of the storm year, sailed the whole Trade Wind course alone - and the trophy says so, in silver.
 quest reward=Rope*6;Plank*10;Cooked_Herring*4
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save The Trade Wind Archipelago

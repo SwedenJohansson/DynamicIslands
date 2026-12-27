@@ -692,4 +692,6 @@ step open|Crew's strongbox|1|Open the crew's strongbox on the getaway boat
 quest done=The job is done - five specialists' worth of it, by one. The Golden Gull's lights are out, its vault is empty, and the crew's shares are yours. Spend them somewhere dry.
 quest reward=TitaniumIngot*4;Battery*4;MetalIngot*10
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Paradise Archipelago

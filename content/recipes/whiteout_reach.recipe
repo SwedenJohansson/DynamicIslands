@@ -335,4 +335,6 @@ quest reward=Wool*6;Plank*8;Battery*2
 call treasure x=0 z=0 r=50 n=1 seed=8801
 prop treasure8801 treasure.loot=TitaniumOre*3
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Whiteout Reach

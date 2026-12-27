@@ -83,7 +83,7 @@ expect step 19
 open Ranger's strongbox
 wait 5
 expect item Blueprint_Machete 1
-expect item Blueprint_Fueltank 1
+expect item Blueprint_WaterTank 1
 expect done
 
 # RAFT REMADE 10-26: the secrets - the poachers' chest and their boat's key, the cave, the ranger badges, the slab stacks

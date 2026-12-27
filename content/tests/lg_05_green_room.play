@@ -131,9 +131,9 @@ expect step 15
 walk 0 14.5 to 0 17 to 0 19 to 0 21 to 0 24 to 0 28 to 0 33 to 0 38 below=4
 open The Props Master's Chest
 expect item Blueprint_Machete 1
-expect item Blueprint_BiofuelExtractor 1
-expect item Blueprint_Fueltank 1
-expect item Blueprint_Pipe_Fuel 1
+expect item Blueprint_ElectricPurifier 1
+expect item Blueprint_WaterTank 1
+expect item Blueprint_Pipe_Water 1
 expect story lgpiece05 1
 expect step 16
 read From the Props Master

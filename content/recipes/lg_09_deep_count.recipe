@@ -2764,13 +2764,13 @@ prop dead1 loot.refill=0
 loot dead2 TitaniumOre*2;Placeable_TikiPole_Mid_1*1
 prop dead2 note.title=A tin box with no lock
 prop dead2 loot.refill=0
-loot turbbox Blueprint_WindTurbine*1;CircuitBoard*2;CopperIngot*4
+loot turbbox CircuitBoard*3;Bolt*4;CopperIngot*4
 prop turbbox note.title=Parts for the fan
 prop turbbox loot.refill=0
 loot extrbox Blueprint_BiofuelExtractorAdvanced*1;HealingSalve_Good*2;Hat_Diving*1;FishingRod*1;FishingBait_Simple*2
 prop extrbox note.title=LABEL: FOR WHOEVER GOES DOWN
 prop extrbox loot.refill=0
-loot grillbox Blueprint_ElectricGrill*1;Placeable_Recipe_Sushi*1;Placeable_TrophyBoard_Small*1;Cooked_Salmon*2;FishingBait_Simple*3;FishingBait_Advanced*1
+loot grillbox BioFuel*2;Placeable_Recipe_Sushi*1;Placeable_TrophyBoard_Small*1;Cooked_Salmon*2;FishingBait_Simple*3;FishingBait_Advanced*1
 prop grillbox note.title=The cook's chest
 prop grillbox loot.refill=0
 loot battbox Blueprint_BatteryAdvanced*1;Battery*2;CopperIngot*3
@@ -2779,7 +2779,7 @@ prop battbox loot.refill=0
 loot vanebox Mystery_Package*1;TradeToken*2
 prop vanebox note.title=Property of Miss Vane
 prop vanebox loot.refill=0
-loot anchbox Blueprint_AnchorStationaryAdvanced*1;MetalIngot*5;TitaniumOre*2
+loot anchbox Hinge*4;MetalIngot*5;TitaniumOre*2
 prop anchbox note.title=The boatswain's chest
 prop anchbox loot.refill=0
 loot pumpbox TitaniumOre*2;TradeToken*2;VineGoo*3
@@ -3244,7 +3244,7 @@ step reach|oldout|1|Pull the lever beside the door at the tent, and walk the old
 step talk|Gus at the End|1|Talk to Gus outside
 step signal|eighth|1|Put the pebble on the bare stone beside him
 quest done=Eight stones, eight pebbles. One hundred. There is one island left, and somebody there has swept the steps.
-quest reward=Placeable_TikiPole_Feet*1;TitaniumOre*3
+quest reward=Blueprint_MotorWheel*1;Blueprint_SteeringWheel*1;Blueprint_EngineControls*1;Placeable_TikiPole_Feet*1;TitaniumOre*3
 # --- side quests: the dry pump; the hat ---
 quest2 title=Harrow's Dry Pump
 quest2 intro=Out on the flat stands a water wheel that has not turned for nineteen years, and a box that its owner has put a stone on.

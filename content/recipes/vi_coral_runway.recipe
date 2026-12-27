@@ -175,4 +175,6 @@ step blueprint|Blueprint_HeadLight|1|Take the landing light plans from the hanga
 quest done=The plane is fuelled and the tower is listening. Coral Runway is open again - for whoever flies next.
 quest reward=MetalIngot*4;CopperIngot*2;Rope*3;Plastic*4
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Coral Runway

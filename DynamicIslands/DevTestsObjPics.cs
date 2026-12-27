@@ -55,30 +55,27 @@ namespace DynamicIslands
 		static IEnumerator RoomPics(string prefix, Action<int, int> done)
 		{
 			Transform root = playEntry.Root.transform;
-			List<Transform> floors = root.GetComponentsInChildren<Transform>(true).Where(t => t.name == "RT_Floor" && t.parent.name != "RT_Floor" && t.gameObject.activeInHierarchy).ToList();
+			List<List<Plate>> houses = RoomPlates(root.GetComponentsInChildren<Transform>(false).Where(t => (t.name.StartsWith("RT_") || t.name.StartsWith("Block_")) && t.parent.name != t.name).Select(t => new KeyValuePair<string, Transform>(t.name, t)));
 			TerrainCollider[] land = root.GetComponentsInChildren<TerrainCollider>();
-			int rooms = 0, n = 0;
-			foreach (Transform f in floors)
+			int rooms = houses.Count, n = 0;
+			foreach (List<Plate> house in houses)
 			{
-				if (!floors.Any(o => o != f && new Vector2(o.position.x - f.position.x, o.position.z - f.position.z).magnitude < 1f && o.position.y - f.position.y > 2f && o.position.y - f.position.y < 3.6f)) continue;
-				rooms++;
 				var pts = new List<KeyValuePair<Vector3, float>>();
-				for (int i = 0; i < 8; i++)
-					for (int j = 0; j < 12; j++)
-					{
-						Vector3 p = f.TransformPoint(new Vector3(-0.5f - 5f * i / 7f, 0f, -0.5f - 8f * j / 11f)); float up = 0f;
-						foreach (TerrainCollider c in land) { RaycastHit h; if (c.Raycast(new Ray(p + Vector3.up * 2.85f, Vector3.down), out h, 2.85f)) up = Mathf.Max(up, h.point.y - p.y); }
-						pts.Add(new KeyValuePair<Vector3, float>(p, up));
-					}
+				foreach (Vector3 p in house.SelectMany(f => f.Spots()))
+				{
+					float up = 0f;
+					foreach (TerrainCollider c in land) { RaycastHit h; if (c.Raycast(new Ray(p + Vector3.up * 2.85f, Vector3.down), out h, 2.85f)) up = Mathf.Max(up, h.point.y - p.y); }
+					pts.Add(new KeyValuePair<Vector3, float>(p, up));
+				}
 				int over = pts.Count(p => p.Value > 0.1f);
 				if (over < 4) continue;
 				n++;
 				KeyValuePair<Vector3, float> top = pts.OrderByDescending(p => p.Value).First();
 				KeyValuePair<Vector3, float> eye = pts.OrderByDescending(p => (p.Key - top.Key).magnitude - p.Value * 4f).First();
-				Vector3 at = Quaternion.Inverse(root.rotation) * (f.position - playEntry.Position);
+				Vector3 at = Quaternion.Inverse(root.rotation) * (house[0].T.position - playEntry.Position);
 				string file = prefix + "_" + n;
-				Log("  roompics " + file + " floor at " + at.x.ToString("F1") + " " + at.z.ToString("F1") + " h=" + at.y.ToString("F1") + ": ground over " + 100 * over / pts.Count + "% of it, up to " + top.Value.ToString("F2") + " m");
-				yield return PlayPicture(file, eye.Key + Vector3.up * Mathf.Min(2.4f, eye.Value + 1.65f), top.Key + Vector3.up * Mathf.Min(1.4f, top.Value * 0.6f), 8f);
+				Log("  roompics " + file + " floor at " + at.x.ToString("F1") + " " + at.z.ToString("F1") + " h=" + at.y.ToString("F1") + ": ground over " + 100 * over / pts.Count + "% of it, up to " + top.Value.ToString("F2") + " m" + (house[0].X1 - house[0].X0 < 2f ? " (wood)" : ""));
+				yield return PlayPicture(file, eye.Key + Vector3.up * Mathf.Min(house[0].X1 - house[0].X0 < 2f ? 1.9f : 2.4f, eye.Value + 1.65f), top.Key + Vector3.up * Mathf.Min(1.4f, top.Value * 0.6f), 8f);
 			}
 			done(rooms, n);
 		}

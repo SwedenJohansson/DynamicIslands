@@ -71,7 +71,7 @@ namespace DynamicIslands.Editor
 		internal static bool HasState { get { return seen.Count > 0; } }
 
 		/// <summary>The blueprints an island's file names (in its chests, as rewards, asked for by its quest).</summary>
-		static string[] Of(string island)
+		internal static string[] Of(string island)
 		{
 			string[] list;
 			if (onIsland.TryGetValue(island, out list)) return list;

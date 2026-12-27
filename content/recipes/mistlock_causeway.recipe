@@ -195,8 +195,8 @@ note pilgrimsrule Pilgrim's rule | THE PILGRIMS' RULE\n\nWalk only where she sin
 note edwinnote Lamplighter Edwin Sallow's log | LAMPS - E. SALLOW\n\nI have lit the causeway for thirty years: the lane and the safe branches, never the others, so the pilgrims would know where to walk.\n\nThis month they all wanted to cross. Hundreds. They came off the boats humming and walked into the mist in a line and did not come back for their boats.\n\nSo I took the handle off the gatehouse lever and brought it up here. Let them stand at the gate and turn round.\n\nI have not lit the lamps since Tuesday. They are lit every night all the same. I count them from the tor and every night there is one more lamp than there are posts, and the extra one is walking.\n\nIf you need the handle, take it. I do not think a gate is going to stop her.
 note martanote Toll keeper Marta Lund's note | (Written on a roll of tickets, dry in the air pocket)\n\nOne ticket a head, to the gatehouse and on to Gannet Rock. I have sold four hundred this month. Some of them paid twice. I did not like to say.\n\nThe night the sea came over the toll house there was a queue to the door, every one of them humming the same thing, and when the water reached their chins they kept on humming under it, and the queue did not move.\n\nI am in the air under the roof. When I look out of the window the queue is still there, on the bottom, waiting very patiently.\n\nThey are all facing the causeway. Every so often one of them steps forward.
 note josefnote Pilgrim Josef Brandt's note | J. BRANDT, PILGRIM\n\nThey say if you walk where she sings you come to the Choir and the Choir will teach you to listen without going under. I have come a long way to learn that.\n\nLast night in the cave my wife sat up in her bedroll and sang the whole lullaby in a voice that was not hers. In the morning she remembered none of it, and she had wet sand in her hair.\n\nThere are more lines on the wall than people who have slept here. I have counted twice.\n\nWe cross tonight. If I come back for my coat, do not give it to me unless I can tell you the colour of my wife's eyes.
-note satchel Pilgrim's satchel | A pilgrim's satchel on the gatehouse floor: a spear, a bundle of arrows, food for the road - and a ticket stamped GANNET ROCK, ADMIT ONE.
-loot satchel Spear_Scrap*1;Arrow_Metal*8;Cooked_Mackerel*3;Canteen_Water*1
+note satchel Pilgrim's satchel | A pilgrim's satchel on the gatehouse floor: a spear, a bundle of arrows, food for the road, the old ferry's engine and helm drawn on oiled paper - and a ticket stamped GANNET ROCK, ADMIT ONE.
+loot satchel Blueprint_MotorWheel*1;Blueprint_SteeringWheel*1;Blueprint_BiofuelExtractor*1;Blueprint_Fueltank*1;Blueprint_Pipe_Fuel*1;Spear_Scrap*1;Arrow_Metal*8;Cooked_Mackerel*3;Canteen_Water*1
 prop satchel loot.refill=0
 
 prop causeway_start zone.id=causeway_start
@@ -266,6 +266,9 @@ step read|Toll keeper Marta Lund's note|1|Breathe in the toll house's front room
 step collect|story:handleset|1|Fit the handle to the gatehouse lever
 step collect|story:lever|1|Pull the lever by the gate
 step open|Pilgrim's satchel|1|Get through the gate in time and open the pilgrim's satchel
+step blueprint|Blueprint_MotorWheel|1|Take the engine plans from the pilgrim's satchel
+step blueprint|Blueprint_SteeringWheel|1|Take the steering wheel plans from the pilgrim's satchel
+step blueprint|Blueprint_BiofuelExtractor|1|Take the biofuel extractor plans from the pilgrim's satchel
 quest done=The ticket in the satchel says GANNET ROCK. The Receiver has caught a new voice: a choir, singing, very far off.
 quest reward=Rope*4;Plank*6;MetalIngot*2
 

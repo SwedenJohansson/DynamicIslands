@@ -3,7 +3,7 @@
 # engine's water ran through here once, lock by lock, south to the ring. The lock keeper's rules still hang on the first
 # gate, anglers have the deep basin under it, a bear has the path to the third. In the keeper's kitchen at the north end
 # a note from Ines: she has seen three rings before. Quest "Three Locks" (17 steps): lock 1, the rules, the lock house's
-# wind turbine plans, crank 1, the anglers in the basin, the advanced battery plans, crank 2, the bear, the headlight
+# engine plans, crank 1, the anglers in the basin, the advanced battery plans, crank 2, the bear, the headlight
 # plans, crank 3, the keeper's kitchen.
 #
 # Built by the recipe player (CIRecipe current_locks) through the editor's own operations. Points (metres over the sea):
@@ -100,7 +100,7 @@ call wheel x=6 z=-2 yaw=270 al=crank2
 call wheel x=6 z=28.67 yaw=270 al=crank3
 call loopsound x=0 z=0 al=canalsound ev=event:/raft/engine/waterwheel r=20 vol=0.3 h=0
 
-# --- Lock 1: its zone, the rules on the gate post, the lock house with the turbine plans -----------------------------------
+# --- Lock 1: its zone, the rules on the gate post, the lock house with the engine plans -----------------------------------
 call tzone x=7 z=-34.67 al=lock1zone id=lock_1 r=5 msg="Lock 1. An iron gate across the canal, a crank on the bank - and the keeper's rules nailed to the post."
 place Note_Sign lockrules at 5.5 -31.47 ground sit yaw=270
 push at 8 -37.67 h=2
@@ -320,17 +320,17 @@ story lock3|Lock 3 open|Hinge|You wound open the last lock on Current Locks. The
 
 note lockrules Lock keeper's rules | LOCK KEEPER'S RULES\n\n1. Locks open in order. One, two, three. Never three first.\n2. Keep the basin clear. The anglers come up the canal at night.\n3. Feed the bear nothing. It lives by lock 2 and it thinks it owns lock 2.\n4. The canal carries the engine's water to the ring. When the ring stops asking, close the gates and go home.\n\nThe ring stopped asking.
 note inesnote Ines's note | INES - in neat small letters, on a page torn from her radio log\n\nThe engine has three rings. I have seen this before. In the Commons.\n\nThe same sign - a ring cut by three waves - was on the doors of the Hearth there, under the sea. The Commons drew it for luck. I think the people who built this drew it first, and we copied it without knowing what it meant, the way children copy a word.\n\nThe pulse is clear enough now to write down. Three beats, a pause, three beats. It is a station call. Station 1. Somebody down there is calling a crew, and somebody up here is answering every time.\n\nHedda has gone to the smelters. I go to the spire. If you are following us: thank you. It is easier to be brave with someone behind you.
-note lockhouse Lock house | The lock house chest: a wind turbine's plans, flapping in the draught.
+note lockhouse Lock house | The lock house chest: an engine's plans, flapping in the draught.
 note basinchest Basin chest | A chest on the basin floor, half buried: an advanced battery's plans, sealed in wax.
 note denchest Bear den | Under the bear's bedding: a headlamp's plans, chewed at one corner.
-note kitchen Keeper's kitchen | The keeper's kitchen chest: an electric grill's plans and a sack of seeds and roots.
-loot lockhouse Blueprint_WindTurbine*1;Scrap*4;Plank*6
+note kitchen Keeper's kitchen | The keeper's kitchen chest: a steering wheel's plans and a sack of seeds and roots.
+loot lockhouse Blueprint_MotorWheel*1;Scrap*4;Plank*6;BioFuel*4
 prop lockhouse loot.refill=0
 loot basinchest Blueprint_BatteryAdvanced*1;CopperOre*2;Battery*1
 prop basinchest loot.refill=0
 loot denchest Blueprint_HeadLight_Advanced*1;Leather*2;Scrap*2
 prop denchest loot.refill=0
-loot kitchen Blueprint_ElectricGrill*1;Raw_Beet*2;Raw_Potato*2;Seed_Pineapple*2;Seed_Watermelon*2;Seed_Strawberry*2
+loot kitchen Blueprint_SteeringWheel*1;Raw_Beet*2;Raw_Potato*2;Seed_Pineapple*2;Seed_Watermelon*2;Seed_Strawberry*2
 prop kitchen loot.refill=0
 
 prop crank1 beh.use=Wind lock 1's crank
@@ -379,7 +379,7 @@ quest title=Three Locks
 quest intro=A canal with three shut gates. Go to the first lock.
 step reach|lock_1|1|Go to lock 1, the first iron gate across the canal
 step read|Lock keeper's rules|1|Read the lock keeper's rules on the gate post
-step blueprint|Blueprint_WindTurbine|1|Take the wind turbine plans from the lock house
+step blueprint|Blueprint_MotorWheel|1|Take the engine plans from the lock house
 step collect|story:lock1|1|Wind lock 1's crank
 step kill|Angler fish|3|Clear the anglers out of the basin under lock 1
 step blueprint|Blueprint_BatteryAdvanced|1|Take the battery plans from the chest on the basin floor
@@ -393,7 +393,7 @@ step open|Fuel crate|1|Find the fuel crate by the canal plane
 step open|Engine room locker|1|Start the dredge engine by the ruined bunkhouse and open its locker
 step reach|cl_dive|1|Dive into the old lock chamber
 step collect|story:dredgekey|1|Take the dredge key from the grate
-step blueprint|Blueprint_ElectricGrill|1|Take the electric grill plans from the keeper's kitchen
+step blueprint|Blueprint_SteeringWheel|1|Take the steering wheel plans from the keeper's kitchen
 quest done=The canal runs free. Down it, far off, smoke over a dark island - and the clang of a smelter.
 quest reward=Seed_Mango*2;Scrap*6;Rope*4
 
@@ -416,4 +416,6 @@ cliffs at 1 -29 r=19 rocks=BigBoulder4_Low|BigBoulder1_Low walls=1,-29,19
 cliffs at 1 -62 r=7 rocks=BigBoulder4_Low|BigBoulder1_Low walls=1,-62,7
 # (12-24: the generator's bamboo, its ground cut away under it by the den and the shore: it stood in the air)
 clear at 47.9 61.1 r=1.2 all only=^Bamboo_1
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Current Locks

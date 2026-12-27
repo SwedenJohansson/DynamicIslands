@@ -3,7 +3,7 @@
 # on the roof, and on the spur behind them a lightning rod. The last crew's three notes tell what the engine was for,
 # what their standby order said - and what the thing they called the Stalker really was. Screechers nest on the spur.
 # Quest "The Works" (14 steps): the smelter hall, note 1, the electric smelter plans, the weather room, note 2, the
-# advanced extractor plans, the screechers, the anchor store, the rod top, note 3.
+# advanced extractor plans, the screechers, the engine controls store, the rod top, note 3.
 #
 # Built by the recipe player (CIRecipe stormworks) through the editor's own operations. Points (metres over the sea):
 # the works plateau at 8 m round 0 0 (r 13), the smelter hall x -3..3, z -4.5..4.5 (its open bay at the front, z -4.5), the
@@ -270,14 +270,14 @@ note worksnote2 Stormworks note 2 | STORMWORKS - NOTE 2, the standing order to t
 note worksnote3 Stormworks note 3 | STORMWORKS - NOTE 3, scratched into the rod's foot\n\nThe rafts call it the Stalker. It is not a beast.\n\nIt was our maintenance drone. It kept the ring clean of anything that grew on it, or swam into it, or came too close. When the crews left nobody told it to stop. It is still cleaning. It thinks you are something growing on the ring.\n\nBelow, fresh, in Hedda's hand: Saw one of them tonight, out over the water, a long grey shape following an old man in a dory like a dog on a lead. He stopped, and it stopped. He went on, and it went on. It is not cleaning any more. It is guarding him.\n\nSouth, the pale tower in the steam. Ines is there. I am going to her. - H.
 note hallchest Smelter hall | The hall's tool chest: an electric smelter's plans, soot in every fold.
 note weatherchest Weather room | The weather room's chest: an advanced extractor's plans and a stopped barometer.
-note anchorstore Anchor store | The anchor store on the clay beach: an advanced anchor's plans, for the ore barges.
+note anchorstore Anchor store | The anchor store on the clay beach: the engine controls' plans, for the ore barges.
 note orebin1 Copper bin | An ore bin, half full of copper.
 note orebin2 Iron bin | An ore bin, half full of iron.
 loot hallchest Blueprint_SmelterElectric*1;Blueprint_BatteryCharger*1;MetalIngot*2;Scrap*4
 prop hallchest loot.refill=0
 loot weatherchest Blueprint_BiofuelExtractorAdvanced*1;Battery*1;CircuitBoard*1
 prop weatherchest loot.refill=0
-loot anchorstore Blueprint_AnchorStationaryAdvanced*1;Blueprint_ZiplineTool*1;Rope*6;MetalIngot*2
+loot anchorstore Blueprint_EngineControls*1;Blueprint_ZiplineTool*1;Rope*6;MetalIngot*2
 prop anchorstore loot.refill=0
 loot orebin1 CopperOre*4
 loot orebin2 MetalOre*4
@@ -318,7 +318,7 @@ step reach|weather_room|1|Climb up to the weather room on the roof
 step read|Stormworks note 2|1|Read the second note in the weather room
 step blueprint|Blueprint_BiofuelExtractorAdvanced|1|Take the advanced extractor plans from the weather room
 step kill|Screecher|3|Drive the screechers off the rod spur
-step blueprint|Blueprint_AnchorStationaryAdvanced|1|Take the advanced anchor and zipline plans from the store on the clay beach
+step blueprint|Blueprint_EngineControls|1|Take the engine controls and zipline plans from the store on the clay beach
 step blueprint|Blueprint_ZiplineTool|1|Take the zipline plans from the store on the clay beach too
 step reach|stormridge|1|Climb the ridge behind the works and watch the lightning
 step read|Smelters' roll|1|Read the smelters' roll at the ruined smelthouse inland
@@ -329,4 +329,6 @@ step read|Stormworks note 3|1|Read the last note under the lightning rod
 quest done=The Stalker was the engine's drone, still cleaning. Far off, a pale tower stands in cold steam.
 quest reward=MetalIngot*4;CopperOre*2;Scrap*6
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Stormworks

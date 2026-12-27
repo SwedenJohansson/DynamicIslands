@@ -300,12 +300,12 @@ note foremanboard Foreman's board | CAISSON YARD - FOREMAN (J. Achterberg)\n\nSm
 note trenchchart Trench chart | TRENCH CHART - CAISSON YARD\n\nThe trench below the yard, contour by contour, in three colours of ink and one of tea.\nOne mark, circled twice: HADAL COMMONS, 45 m. The city under the sea, where the Network's families live.\nIn pencil beside it, Ines Marlowe's hand: "Doors shut from inside. Fennick has the keys. If they let me in, I'll stay with Milo till the Spire sends the lift. If they don't, I'll knock."\nAnd under that, much later, in red: "The Spire is not sending the lift."
 note smelterchest Smelter chest | The smelter chest: electric smelter plans.
 note fuelchest Fuel shed chest | The fuel shed's chest: advanced biofuel extractor plans.
-note anchorchest Anchor gear chest | The anchor gear: advanced anchor plans, for the trench.
+note anchorchest Anchor gear chest | The anchor gear's chest: the engine controls' plans, for the tenders over the trench.
 loot smelterchest Blueprint_SmelterElectric*1;Blueprint_BatteryCharger*1;Scrap*3
 prop smelterchest loot.refill=0
 loot fuelchest Blueprint_BiofuelExtractorAdvanced*1;BioFuel*1
 prop fuelchest loot.refill=0
-loot anchorchest Blueprint_AnchorStationaryAdvanced*1;Blueprint_ZiplineTool*1;MetalIngot*2
+loot anchorchest Blueprint_EngineControls*1;Blueprint_ZiplineTool*1;MetalIngot*2
 prop anchorchest loot.refill=0
 
 prop yardzone zone.id=yard
@@ -449,7 +449,7 @@ step reach|crane_2|1|Take the zipline from crane 1 to crane 2
 step blueprint|Blueprint_SmelterElectric|1|Find the electric smelter and battery charger plans under the smelter's roof
 step blueprint|Blueprint_BatteryCharger|1|Take the battery charger plans from under the smelter's roof too
 step blueprint|Blueprint_BiofuelExtractorAdvanced|1|Open the chest in the little fuel shed on the caisson next to the yard
-step blueprint|Blueprint_AnchorStationaryAdvanced|1|Open the chest by the anchor post on the crane 2 caisson: anchor gear plans
+step blueprint|Blueprint_EngineControls|1|Open the chest by the anchor post on the crane 2 caisson: engine controls plans
 step blueprint|Blueprint_ZiplineTool|1|Take the zipline plans from the same chest too
 step read|Yard office book|1|Read the book in the ruined yard office
 step collect|story:sk_mo|1|Look in the yard office's lost property box

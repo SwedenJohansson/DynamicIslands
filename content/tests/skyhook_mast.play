@@ -49,6 +49,8 @@ expect story chartkey 1
 expect step 12
 open Albatross chart locker
 wait 2
+expect item Blueprint_MotorWheel 1
+expect item Blueprint_SteeringWheel 1
 expect done
 zone sk_jumps
 open Riggers' halfway box

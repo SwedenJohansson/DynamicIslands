@@ -434,4 +434,5 @@ step open|Manager's strongbox|1|Open the manager's strongbox with the key from t
 quest done=The cannon is spiked, the men's pay is up, and the old whale and her calf have the bay to themselves. Whalebone Bay's last season is over - properly, this time.
 quest reward=Plank*10;Cooked_Herring*4;Rope*4
 
+clearrooms max=2
 save Whalebone Bay

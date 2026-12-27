@@ -262,8 +262,8 @@ prop strongbox loot.refill=0
 prop chartlocker if.open=has|story:chartkey|1
 prop chartlocker else.open=message||The Albatross's chart locker, green with weed and locked tight. The chart locker key would open it - the engineer kept the keys.
 prop chartlocker loot.refill=0
-note chartlocker Albatross chart locker | The Albatross's chart locker: Kett's sea charts in oilcloth, the Fang marked in red - "THREE TRIALS - MIND THE GLASS" - and the airship's brass compass.
-loot chartlocker Rope*3;MetalIngot*2;CopperIngot*2;TradeToken*2
+note chartlocker Albatross chart locker | The Albatross's chart locker: Kett's sea charts in oilcloth, the Fang marked in red - "THREE TRIALS - MIND THE GLASS" - the plans of the airship's engine and wheel, and her brass compass.
+loot chartlocker Blueprint_MotorWheel*1;Blueprint_SteeringWheel*1;Rope*3;MetalIngot*2;CopperIngot*2;TradeToken*2
 note holtnote Station keeper Bram Holt's note | B. HOLT, KEEPER, SKYHOOK MOORING STATION\n\nThe Albatross came in crooked on the morning wind and went down in the shallows before I could get a line on her. The professor got out, and her engineer, the Okafor girl, and that was everyone.\n\nThe professor went up the lift, left her box in the strongbox and was off on the next boat before noon. Okafor stayed. She says an airship is only a balloon with ideas, and she will have her flying again.\n\nShe has set up in the cave with the tarpaulin, down on the shore. She has the keys to everything on that ship. If you want what the professor left in the chart locker, ask Nell, not me. I only keep the mast.
 note okanote Nell Okafor's note | N. OKAFOR, ENGINEER, AIRSHIP ALBATROSS\n\nTo whoever reads this, if it isn't the man in the grey coat:\n\nThe chart locker fell out of the gondola when we hit. It's in the lagoon by the wreck, a few feet down. The key's in my tool chest - take it. The professor's charts are in that locker, and the Fang is marked on them. She wanted whoever followed her to have them.\n\nThe grey-coat man's diver came round twice asking after the locker. I told him it sank in deep water off the island, with the supply barge. He has been diving on the wrong wreck all week.\n\nI am going after the professor as soon as the engine runs. - Nell
 note greyreport Silas Grey's report | S. GREY - SKYHOOK, REPORT\n\nThe barge out in the deep water is a barge. Rope, iron, lamp glass. No charts.\n\nThe engineer lied to my diver, and he believed her, and I have told him what I think of that. We have lost three days.\n\nThe keeper says Kett went to the Fang. Everyone in these waters knows the Fang: a hollow tooth of rock with a pool of glass inside it and trials the old kings set. Men who go in for the gear come out without it, or do not come out.\n\nGood. Let her go first. Let the Fang do our work. We wait at the strait, by the giant, where every road from here ends.
@@ -309,7 +309,9 @@ step reach|albatross_cave|1|Find the engineer's cave with the tarpaulin over its
 step read|Nell Okafor's note|1|Read Nell Okafor's note
 step collect|story:chartkey|1|Take the chart locker key from her tool chest
 step open|Albatross chart locker|1|Dive in the lagoon by the wreck and open the Albatross's chart locker
-quest done=The second gear. The log said where Kett went: the Fang, a hollow tooth of rock - 1000 on the Receiver.
+step blueprint|Blueprint_MotorWheel|1|Take the engine plans from the Albatross's chart locker
+step blueprint|Blueprint_SteeringWheel|1|Take the steering wheel plans from the Albatross's chart locker
+quest done=The second gear, and the Albatross's engine on paper. The log said where Kett went: the Fang, a hollow tooth of rock - 1000 on the Receiver.
 quest reward=Rope*4;Feather*4;Bolt*4
 
 # (the boulders the ground check found hanging off the slopes, 2026-10-25)

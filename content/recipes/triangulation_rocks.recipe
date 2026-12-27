@@ -2,8 +2,8 @@
 # Three rock tops round a green hollow, a relay mast on each - a dish, a red light and a power box at its foot - and in the
 # hollow the survey camp the engine's builders left when the masts lost their bearing. Each mast, woken, reads out one
 # bearing; three bearings fix where the pulse comes from. Quest "Three Bearings" (19 steps): the camp, the survey orders,
-# the machete plans, the vined cleft to relay 1, the boars, relay 1, the fuel tank plans, relay 2, the fuel pipe plans,
-# relay 3's keypad, relay 3, the biofuel extractor plans.
+# the machete plans, the vined cleft to relay 1, the boars, relay 1, the water tank plans, relay 2, the water pipe plans,
+# relay 3's keypad, relay 3, the electric purifier plans.
 #
 # Built by the recipe player (CIRecipe triangulation_rocks) through the editor's own operations. Points (metres over
 # the sea): the survey camp at 3 m round 0 -2, relay 1 at -18 12 (6 m, behind the vined cleft at -10 6), relay 2 at 18 12
@@ -186,16 +186,16 @@ story fixed|Pulse fixed|Placeable_Lantern_Metal|Relay 3 read out the last bearin
 note surveyorders Survey orders | CONCORD WORKS - SURVEY ORDERS\n\nThree masts. Three bearings. Where they cross, the source.\n\n1. Clear the cleft to relay 1 - the vines grow back every season. Machete in the camp chest.\n2. Wake each mast at its power box. Note its bearing.\n3. Relay 3 is locked. The code is on the camp map.\n\nSend the fix to the engine crew. Then wait for the ring to answer.
 note campmap Camp map | A map of the three rock tops, pencilled over and over.\n\nRELAY 1 - the top through the cleft\nRELAY 2 - the top across the hollow\nRELAY 3 - the top with the keypad box. Box code 2417\n\nIn the corner, in a different hand: Teo was here. The masts still work. We went south.
 note campchest Survey camp | The survey team's chest: a machete's plans - and the team's own machete, still oiled.
-note fuelcache Fuel cache | A fuel cache under relay 1's mast: a fuel tank's plans and two empty cans.
-note relay2locker Relay 2 locker | Relay 2's locker: a fuel pipe's plans, coiled like the pipe itself.
-note relay3locker Relay 3 locker | Relay 3's locker: a biofuel extractor's plans and a jar of old goo.
+note fuelcache Fuel cache | A fuel cache under relay 1's mast: a water tank's plans and two empty cans.
+note relay2locker Relay 2 locker | Relay 2's locker: a water pipe's plans, coiled like the pipe itself.
+note relay3locker Relay 3 locker | Relay 3's locker: an electric purifier's plans and a jar of old goo.
 loot campchest Blueprint_Machete*1;Machete*1;Rope*2;Scrap*2
 prop campchest loot.refill=0
-loot fuelcache Blueprint_Fueltank*1;Scrap*2;Plastic*4
+loot fuelcache Blueprint_WaterTank*1;Scrap*2;Plastic*4;TitaniumIngot*7
 prop fuelcache loot.refill=0
-loot relay2locker Blueprint_Pipe_Fuel*1;Bolt*2;Plastic*2
+loot relay2locker Blueprint_Pipe_Water*1;Bolt*2;Plastic*2
 prop relay2locker loot.refill=0
-loot relay3locker Blueprint_BiofuelExtractor*1;ExplosiveGoo*1;Hinge*2
+loot relay3locker Blueprint_ElectricPurifier*1;ExplosiveGoo*1;Hinge*2
 prop relay3locker loot.refill=0
 
 prop cleftvines obj.name=cleftvines
@@ -309,9 +309,9 @@ step blueprint|Blueprint_Machete|1|Take the machete plans from the camp chest
 step reach|relay_1|1|Cut through the vined cleft to relay 1
 step kill|Warthog|3|Drive the boars off relay 1's mast
 step collect|story:bearing1|1|Wake relay 1
-step blueprint|Blueprint_Fueltank|1|Take the fuel tank plans from the cache under relay 1
+step blueprint|Blueprint_WaterTank|1|Take the water tank plans from the cache under relay 1
 step collect|story:bearing2|1|Cross the hollow to the second mast and wake relay 2
-step blueprint|Blueprint_Pipe_Fuel|1|Take the fuel pipe plans from relay 2's locker
+step blueprint|Blueprint_Pipe_Water|1|Take the water pipe plans from relay 2's locker
 step collect|story:unlock3|1|Type the code from the camp map into relay 3's box
 step collect|story:fixed|1|Pull relay 3's lever
 step reach|westridge|1|Climb the ridge beyond relay 1's mast and look for the still water
@@ -321,7 +321,7 @@ step open|Instrument chest|1|Open the instrument chest in the cave in the bluff 
 step read|Surveyors' dig map|1|Find the surveyors' dig map on the flat by the cairns
 step collect|story:surveyfix|3|Dig up the three tins of fix-pins - not the decoy
 step open|Surveyor's case|1|Open the surveyor's case on the flat by the cairns with the three fix-pins
-step blueprint|Blueprint_BiofuelExtractor|1|Take the biofuel extractor plans from relay 3's locker
+step blueprint|Blueprint_ElectricPurifier|1|Take the electric purifier plans from relay 3's locker
 quest done=Three bearings - three, five, eight - and the pulse is fixed. Something answers beyond the rocks: static, and a mast.
 quest reward=Scrap*6;Rope*4;CopperOre*2
 

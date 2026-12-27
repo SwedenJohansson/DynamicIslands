@@ -4,8 +4,8 @@
 # the bears, then went for help and never came back); the cage keys are in the sealer's locker on the west floe. The lead
 # between the first floe and the hull floe opens and closes: a winch lever on the first floe hauls the loose ice into the
 # lead for 40 seconds. Quest "The White Sea" (12 steps; DEEP 10-24: the berg, the bear den, the lookout key): the first floe, the distress card, across the lead to the hull,
-# the motor wheel's plans (engine room), the three cages and the hull bell (signal "rescued", the plan's done-when), the
-# steering wheel's plans (wheelhouse), the survivors' thanks.
+# the wind turbine's plans (engine room), the three cages and the hull bell (signal "rescued", the plan's done-when), the
+# electric grill's plans (wheelhouse), the survivors' thanks.
 #
 # Built by the recipe player (CIRecipe the_floelane) through the editor's own operations. Points (metres over the sea):
 # the shoal at -3.5 everywhere; floes at 0.5: the first floe (r 8) round 0 -24, the west floe round -20 -6, the east floe
@@ -205,16 +205,16 @@ story rescued|The sealers freed|Placeable_Lantern_Metal|The three sealers are ou
 note distresscard Sealer's distress card | MV KITTIWAKE - SEALER - DISTRESS\n\nIced in and crushed on the Floelane. Two crew aboard, and the relay man Ivo, who came to us off the stack with his headphones still round his neck.\nWe have no set. The courier took it "for repair" and left us a paper telling us to be quiet. Quiet! On a floe, with bears.\nBears on the floes every night: I have locked the three of them in the sealing cages for safety and taken the dinghy for help. Do not laugh, Ivo. You will thank me when you still have legs.\nCage keys in my locker on the west floe.\nThe lead to the hull opens and shuts with the ice - the winch hauls the loose floes in. Be quick about it.\n\n- Master Halvorsen
 note leadsign Winch | HAUL ICE INTO LEAD\nIt holds less than a minute.
 note sealerslocker Sealer's locker | Halvorsen's locker: three cage keys on a ring, an empty flask.
-note engineroom Engine room | The engine room, half under the ice: the motor wheel's plans, oiled.
-note wheelhouse Wheelhouse locker | The wheelhouse locker: the steering plans, a chart marked "steam harbour".
+note engineroom Engine room | The engine room, half under the ice: the wind turbine's plans, oiled.
+note wheelhouse Wheelhouse locker | The wheelhouse locker: the electric grill plans, a chart marked "steam harbour".
 note thanks Survivors' thanks | (pinned to the bell rope, three hands taking turns)\n\nYou came for us. Thank you. Sigrid wants it written that she was not crying, it was the wind.\nThe master never came back. The dinghy has gone under, we think. He locked us up to keep the bears off and went out alone on the black water. That was Halvorsen. Stubborn to the end, and right.\nWe're going to the steam harbour, the three of us. It's warm there, they have a bath you could boil an egg in, and somebody there will have heard the Whale.\nIvo says: whoever is sending from the north is still sending. The silence is an order, he says, not a law of nature.\nGo there. 800 on the set.\n\n- Sigrid, Bo, and Ivo Rask of the relay
 note silenceposter SILENCE ORDER | (a printed sheet nailed to the Kittiwake's mast, spat on)\n\nSILENCE ORDER - BY THE WARDEN OF THE COLDHOLD\n\nTo every boat, station and town of the north.\nA signal moves in the south. It is slow and it is patient, and it listens for us. Every voice on the air draws it nearer to every one of us.\nFrom this day: no transmission on any band. Sets are to be handed to the courier for safekeeping. Calls from the north are to go unanswered, whatever they say. A voice that begs is still a voice.\nThose who keep the silence will be kept. There is room below the ice.\n\nANSEL HOLT, WARDEN\n\n(Under it, scratched with a knife: "Room for who, Ansel?")
 note qslcard A QSL card | (a postcard tucked behind the Kittiwake's wheel, a cartoon penguin in headphones on it)\n\nQSL - CONFIRMING OUR CONTACT\nTo: MV Kittiwake. From: SAGA DRIFT, Tor Hallen, "Sparks". Band 500, seven o'clock, signal fair, crew singing.\n\nKittiwake! Thank you for calling GOOD MORNING, ICE! to report a seal "the size of a church". Our studio expert (me) rates it a large seal. Your cook's song about it has been played four times by request (my request).\nCaller 41 was a penguin again. Said nothing. Still the best caller this week.\nKeep your set warm and your lines open. A sea with nobody talking on it is just water.\n- Sparks, 73
 loot sealerslocker story:sealkey*3;Rope*2;Wool*1
 prop sealerslocker loot.refill=0
-loot engineroom Blueprint_MotorWheel*1;Scrap*4;Bolt*2
+loot engineroom Blueprint_WindTurbine*1;Scrap*4;Bolt*2;TitaniumIngot*10
 prop engineroom loot.refill=0
-loot wheelhouse Blueprint_SteeringWheel*1;Plank*6;Nail*10
+loot wheelhouse Blueprint_ElectricGrill*1;Plank*6;Nail*10
 prop wheelhouse loot.refill=0
 
 # --- DEEP 10-24: the berg, the den, the hut, the sister boat ---
@@ -280,14 +280,14 @@ quest intro=Floes, leads, a crushed boat - and three cages on the ice. Make for 
 step reach|first_floe|1|Make for the crushed boat; land on the ice floe with the winch lever
 step read|Sealer's distress card|1|Read the sealer's distress card
 step reach|hull|1|Pull the winch lever, then cross the ice to the crushed boat
-step blueprint|Blueprint_MotorWheel|1|Take the motor wheel's plans from the chest in the boat's engine room
+step blueprint|Blueprint_WindTurbine|1|Take the wind turbine's plans from the chest in the boat's engine room
 step read|SILENCE ORDER|1|Read the paper nailed to the Kittiwake's mast
 step collect|story:rescued|1|Take the cage keys from the sealer's locker, free the 3 caged sealers, ring the hull bell
 step reach|berg_foot|1|The wheelhouse is locked. Go to the tall grounded iceberg with the lookout on top
 step read|Lookout's tally|1|Find the lookout's tally board in the bear den, a cave beside the floes
 step reach|berg_top|1|Climb the iceberg on foot to Ivar's cairn on its top
 step collect|story:wheelkey|1|Take the wheelhouse key from the chest at Ivar's cairn
-step blueprint|Blueprint_SteeringWheel|1|Take the steering wheel's plans from the wheelhouse locker
+step blueprint|Blueprint_ElectricGrill|1|Take the electric grill's plans from the wheelhouse locker
 step read|Survivors' thanks|1|Read the survivors' thanks on the bell rope
 quest done=The sealers are going to the steam harbour. It is warm there, they say - band 800.
 quest reward=MetalIngot*2;Rope*3;Leather*1

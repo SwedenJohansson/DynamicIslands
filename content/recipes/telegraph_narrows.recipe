@@ -267,7 +267,7 @@ prop cabinetpad if.use=quest|5\nhas|story:linewire|1
 prop cabinetpad on.use=sound||event:/exploring/obstacles/keypad/keypad_correct\nmessage||The keypad chirps and the telegraph cabinet unlocks.\nsignal||cabinet
 prop cabinetpad else.use=message||The keypad is dark: no current on the line.
 note cabinet Telegraph cabinet | The telegraph cabinet: the line's power plans, and a key on a hook labelled CAGE.
-loot cabinet Blueprint_WindTurbine*1;Blueprint_BatteryAdvanced*1;Blueprint_HeadLight_Advanced*1;Blueprint_ElectricGrill*1;story:cagekey*1;CopperIngot*2
+loot cabinet Blueprint_MotorWheel*1;Blueprint_BatteryAdvanced*1;Blueprint_HeadLight_Advanced*1;Blueprint_SteeringWheel*1;story:cagekey*1;CopperIngot*2;BioFuel*4
 prop cabinet loot.refill=0
 prop cabinet if.open=signal|cabinet
 prop cabinet else.open=message||The cabinet is locked from the keypad on the wall.
@@ -326,10 +326,10 @@ step collect|story:linewire|1|Join the line at stack 4's connector
 step kill|Screecher|2|Drive the screechers off stack 6
 step reach|last_hut|1|Ride the line down to the last hut
 step open|Telegraph cabinet|1|Open the telegraph cabinet with the code from the sheet
-step blueprint|Blueprint_WindTurbine|1|Take the wind turbine plans
+step blueprint|Blueprint_MotorWheel|1|Take the engine plans
 step blueprint|Blueprint_BatteryAdvanced|1|Take the advanced battery plans
 step blueprint|Blueprint_HeadLight_Advanced|1|Take the advanced headlight plans
-step blueprint|Blueprint_ElectricGrill|1|Take the electric grill plans
+step blueprint|Blueprint_SteeringWheel|1|Take the steering wheel plans
 step collect|story:cagekey|1|Take the cage key from the cabinet
 step read|Repeater notice|1|Read the repeater notice by the line repeater
 step talk|Dagny Ek|1|Talk to Dagny Ek at the ruined house on the far headland

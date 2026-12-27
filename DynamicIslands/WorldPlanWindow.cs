@@ -724,6 +724,14 @@ namespace DynamicIslands.Editor
 			}
 			Fill(where);
 			HelpMark(where, islandMode ? HelpWhereIsland : HelpWhere);
+			// (the user 12-27: "a tick box in the storyline editor for if the engine is required to travel to the location")
+			RectTransform engine = Section(card, "ENGINE", ref height);
+			Button needsEngine = UIKit.Check(engine, "the raft needs an engine to get there", () => { Keep(); r.Engine = !r.Engine; ShowRules(); }, HelpEngine, 26f, 12);
+			needsEngine.name = "Check_Engine";
+			UIKit.Size(needsEngine.gameObject, 300, 26);
+			UIKit.SetCheck(needsEngine, r.Engine);
+			Fill(engine);
+			HelpMark(engine, HelpEngine);
 			// (SL9: the dot, and any place off to the side, wait for a blueprint - Raft's engine lets players reach off-course places)
 			RectTransform dot = Section(card, "DOT", ref height);
 			List<DropList.Option> needsOptions = NeedsOptions.ToList();
@@ -1368,6 +1376,10 @@ namespace DynamicIslands.Editor
 			"• On the Receiver: it gets its own frequency, and comes when a player tunes Raft's Receiver to it\n" +
 			"• By chance while sailing: it comes up ahead some time later\n\nThe ▾ after \"of\" lists the plan's rules and your saved islands.";
 		const string HelpWhereIsland = "WHERE it comes: that many metres ahead of the raft, or near an island (\"self\" = this island) in a direction - Any way means wherever there's room.";
+		const string HelpEngine = "ENGINE - tick it when players should need an engine for this island:\n" +
+			"• It lies against the wind. The sea carries a raft one way and sails can't turn it round, so only an engine gets there.\n" +
+			"• It comes once an engine stands on the raft. Until then its quest book tab, and the Receiver tuned to it, say what the raft still needs.\n\n" +
+			"Give the plans on an island before it: the engine (Blueprint_MotorWheel) and the steering wheel (Blueprint_SteeringWheel) in a chest, best with a quest step for each. Check tells when no island before it has them.";
 		const string HelpNeeds = "DOT - when the island's dot shows on Raft's Receiver:\n" +
 			"• Always: as Raft's own story islands (the default)\n" +
 			"• Once players have the engine / steering wheel / engine controls: each player sees the dot once they have that blueprint. Until the host has it, the island comes straight ahead of the raft (a raft without an engine can't turn far), even a \"near\" one; once they have it, it may come to the side as WHERE says.";

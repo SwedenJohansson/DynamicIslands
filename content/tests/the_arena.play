@@ -127,6 +127,8 @@ expect shown ta_setchest
 open Tribute chest
 open Prize vault
 wait 2
+expect item Blueprint_MotorWheel 1
+expect item Blueprint_SteeringWheel 1
 expect done
 
 # The other gifts: on the upland, sunk in the lake

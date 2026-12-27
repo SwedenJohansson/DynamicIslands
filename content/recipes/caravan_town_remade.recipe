@@ -6,7 +6,7 @@
 # sunk in the bay, an air pocket beside it. Quest "The Mayor's Toll" (12 steps): the market, the toll notice, the
 # market's ledger, the air pocket by the sunken trailer, the diver's crate and the winch's crank in it, the bridge slid
 # back across, the mayor's hyenas, his roof, the white screecher on it, his key in her nest and his chest (Caravan
-# Town's blueprints: the firework, the engine controls, the metal detector).
+# Town's blueprints: the firework, the advanced anchor, the metal detector).
 # RAFT REMADE 10-26 (1-hour pass): Raft's own size already; adds the smugglers' cave, the toll tokens (a set), the
 # drovers' lanterns (a puzzle), the slab stacks (a jump course) on the west flats, and three more of the mayor's plans
 # in his chest - the battery charger, the zipline tool, the zipline base - each its own step. Quest 15 -> 18 steps.
@@ -292,7 +292,7 @@ note nest Screecher's nest | A nest of wire and rags on the mayor's roof - and s
 loot nest story:mayorkey*1;Feather*4
 prop nest loot.refill=0
 note mayorschest Mayor's chest | The mayor's chest: the toll money, the town's deeds - and the plans he never shared.
-loot mayorschest Blueprint_Firework*1;Blueprint_EngineControls*1;Blueprint_MetalDetector*1;Blueprint_BatteryCharger*1;Blueprint_ZiplineTool*1;Blueprint_ZiplineBase*1;Scrap*6;Nail*10
+loot mayorschest Blueprint_Firework*1;Blueprint_AnchorStationaryAdvanced*1;Blueprint_MetalDetector*1;Blueprint_BatteryCharger*1;Blueprint_ZiplineTool*1;Blueprint_ZiplineBase*1;Scrap*6;Nail*10
 prop mayorschest loot.refill=0
 prop mayorschest if.open=take|story:mayorkey|1
 prop mayorschest else.open=message||The mayor's chest is locked. Perhaps the white bird on his roof has the key.
@@ -350,12 +350,12 @@ step kill|Caravan screecher|1|Drive the white screecher off his roof
 step open|Screecher's nest|1|Take the mayor's key from her nest of wire and rags
 step open|Mayor's chest|1|Open the mayor's chest
 step blueprint|Blueprint_Firework|1|Take the firework plans from the mayor's chest
-step blueprint|Blueprint_EngineControls|1|Take the engine controls plans from the mayor's chest
+step blueprint|Blueprint_AnchorStationaryAdvanced|1|Take the advanced anchor plans from the mayor's chest
 step blueprint|Blueprint_MetalDetector|1|Take the metal detector plans from the mayor's chest
 step blueprint|Blueprint_BatteryCharger|1|Take the battery charger plans from the mayor's chest
 step blueprint|Blueprint_ZiplineTool|1|Take the zipline tool plans from the mayor's chest
 step blueprint|Blueprint_ZiplineBase|1|Take the zipline base plans from the mayor's chest
-quest done=The chest opens: the fireworks' plans, the engine controls', a metal detector's - a battery charger's, and a zipline's with its bases. Down in the market, someone has already started to sweep.
+quest done=The chest opens: the fireworks' plans, the advanced anchor's, a metal detector's - a battery charger's, and a zipline's with its bases. Down in the market, someone has already started to sweep.
 quest reward=Plank*8;Scrap*6;Rope*3
 
 # --- RAFT REMADE 10-27: groundall - rocks the scatters/randomizer left off a slope or edge (CIGroundIslands): taken away by their

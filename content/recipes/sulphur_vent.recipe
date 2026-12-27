@@ -245,4 +245,6 @@ step open|Works safe|1|Open the works' safe in the boathouse
 quest done=You stand in the boathouse with the case in your arms while the yellow rolls past the door. Dr. Varga's samples are safe - and so are you.
 quest reward=Stone*6;Glass*4;Rope*2
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Sulphur Vent

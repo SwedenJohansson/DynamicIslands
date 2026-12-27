@@ -3,7 +3,7 @@
 # was built against never stops: grey fog, rain, the sea thrown at the iron. North of it, out of the wind, the wall
 # keeper's garden: flowers of every colour, planters, a goat called Burr, and a stair up to the inner terrace. On the wall
 # walk an old token machine still works. Quest "The Wall" (15 steps): the gate house, the rain cistern's tank plans, the
-# pipe store, the gate crank, the keeper's purifier plans, the wall store, the inner stair.
+# pipe store, the gate crank, the keeper's biofuel extractor plans, the wall store, the inner stair.
 #
 # Built by the recipe player (CIRecipe outer_breakwater) through the editor's own operations. Points (metres over the
 # sea): the ground at 2 m north and south of the wall, the wall along z -6 from x -21 to 21 (6 m high, the gate x -3..3),
@@ -239,15 +239,15 @@ island on.arrive=message||An iron wall, two storeys high, right across the islan
 story gate|Wall gate open|Hinge|You wound open the gate in the Outer Breakwater.
 
 note keeperbook Wall keeper's book | WALL KEEPER'S BOOK - chained to the gate house\n\nDay 1 of my watch: storm.\nDay 40: storm.\nDay 400: storm. The wall holds. Burr eats the flowers.\nDay 4000: Burr is the third goat called Burr. The flowers do not notice.\n\nA woman came through last week, walking like a captain who has lost her ship. Hedda, she said. She asked for water and the way through, and she waited three days for a friend with a radio. I opened the gate for her. She left a crate of seeds and called it rent.\n\nBefore her, an old man in a dory, the first boat in years. He did not ask for the gate. He knew the crank better than I do. He said, I kept a light once, so I know what you are, and went through without a word more. Burr bit him. Burr has good judgement.
-note cistern Rain cistern | The rain cistern's chest, dripping: a water tank's plans in a jar.
-note pipestore Pipe store | The pipe store: a water pipe's plans and a length of the real thing.
-note keeperchest Keeper's chest | Purifier plans, and seeds from Hedda's crate.
+note cistern Rain cistern | The rain cistern's chest, dripping: a fuel tank's plans in a jar.
+note pipestore Pipe store | The pipe store: a fuel pipe's plans and a length of the real thing.
+note keeperchest Keeper's chest | Biofuel extractor plans, and seeds from Hedda's crate.
 note wallstore Wall store | Large storage plans, a machete, and the keeper's spare everything.
-loot cistern Blueprint_WaterTank*1;Plastic*4;Scrap*2
+loot cistern Blueprint_Fueltank*1;Plastic*4;Scrap*2
 prop cistern loot.refill=0
-loot pipestore Blueprint_Pipe_Water*1;Scrap*3;Bolt*2
+loot pipestore Blueprint_Pipe_Fuel*1;Scrap*3;Bolt*2
 prop pipestore loot.refill=0
-loot keeperchest Blueprint_ElectricPurifier*1;Seed_Strawberry*2;Seed_Watermelon*2;Raw_Beet*2;Raw_Potato*2
+loot keeperchest Blueprint_BiofuelExtractor*1;Seed_Strawberry*2;Seed_Watermelon*2;Raw_Beet*2;Raw_Potato*2
 prop keeperchest loot.refill=0
 loot wallstore Blueprint_Storage_Large*1;Plank*20;Nail*20;Rope*4;Machete*1
 prop wallstore loot.refill=0
@@ -291,10 +291,10 @@ note inesob Ines's radio log: the terrace | A page of Ines's radio log, tucked i
 quest title=The Wall
 quest intro=An iron wall, a storm and a gate house. Go up to the gate.
 step reach|gate_house|1|Go up to the gate house in the iron wall
-step blueprint|Blueprint_WaterTank|1|Take the water tank plans from the rain cistern
-step blueprint|Blueprint_Pipe_Water|1|Take the water pipe plans from the pipe store
+step blueprint|Blueprint_Fueltank|1|Take the fuel tank plans from the rain cistern
+step blueprint|Blueprint_Pipe_Fuel|1|Take the fuel pipe plans from the pipe store
 step collect|story:gate|1|Wind the gate crank
-step blueprint|Blueprint_ElectricPurifier|1|Take the purifier plans from the keeper's chest in his hut
+step blueprint|Blueprint_BiofuelExtractor|1|Take the biofuel extractor plans from the keeper's chest in his hut
 step blueprint|Blueprint_Storage_Large|1|Take the large storage plans from the wall store
 step reach|eastridge|1|Climb the ridge that looks down on the wall
 step collect|story:smugbolt|1|Cut the vines in the smugglers' cave in the shore and pull the lever behind them

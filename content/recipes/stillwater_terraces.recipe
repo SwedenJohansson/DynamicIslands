@@ -294,4 +294,6 @@ step reach|altar|1|Stand at the altar
 quest done=They face the sea now, all of them. Out in the fog bank a line of lamps - a causeway. The Receiver crackles; tune it when it settles.
 quest reward=MetalIngot*4;TitaniumIngot*1
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Stillwater Terraces

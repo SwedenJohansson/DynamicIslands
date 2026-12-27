@@ -5,7 +5,7 @@
 # goes up, the marsh is cleansed and the root it grew on opens. Quest "The Poisoned Marsh" (11 steps): the hummock, the
 # blight map, the electric smelter plans in the camp, three hyenas, the west root burnt, the north root burnt, the
 # advanced biofuel extractor plans in the marsh station by it, the giant toad, the east root burnt (the marsh cleansed), the
-# advanced anchor plans in the root cache, the Seedkeeper's confession. Buried in the marsh: titanium.
+# engine controls plans in the root cache, the Seedkeeper's confession. Buried in the marsh: titanium.
 #
 # Built by the recipe player (CIRecipe blightmire) through the editor's own operations. Points (metres over the sea),
 # in the content frame (push 0 -8.8): the hummock 3.6 m round 0 -49.6 (the camp round -4.65 -55.8), the roots west -46.5 0,
@@ -265,13 +265,13 @@ note blightmap Blight map | BLIGHT MAP - MARSH STATION\n\nThree roots up through
 note confession Seedkeeper's confession | To whoever burns the last root -\n\nThank you. I mean that. I could not do it; I tried twice and stood here with the torch until it went out.\n\nI made it. V-1. A spore to eat the oil out of the river and give back clean water. It did. And then it went on into the roots, and fed on the roots, and then on whatever lay down among them to rest. Fourteen river people. Lise's crew. They are not dead, exactly. They are part of it. It sings with their voices at night.\n\nThe ranger has my first trial vial. I saw her pocket it. She is looking for me, and she will want to burn everything, and she will be right, and it will still be the wrong answer.\n\nThe Seedkeepers' last camp is on Canopy Stair, the climb to the Heart. Come up. I left the stair for you. - T.L.
 note smeltercamp Smelter camp chest | The smelter camp's chest: the plans of a smelter that runs on power.
 note marshstation Marsh station locker | The marsh station's locker: an advanced extractor's plans and the root samples, sealed.
-note rootcache Root cache | A chest the root had grown round: an anchor's plans, and the Seedkeepers' mark on the lid.
+note rootcache Root cache | A chest the root had grown round: the engine controls' plans, and the Seedkeepers' mark on the lid.
 # (box agent 10-25: a spare machete here - the vines need one, and a fresh world or a lost one from the delta left the island stuck)
 loot smeltercamp Blueprint_SmelterElectric*1;MetalIngot*2;CopperIngot*1;Machete*1
 prop smeltercamp loot.refill=0
 loot marshstation Blueprint_BiofuelExtractorAdvanced*1;ExplosiveGoo*1
 prop marshstation loot.refill=0
-loot rootcache Blueprint_AnchorStationaryAdvanced*1;MetalIngot*2
+loot rootcache Blueprint_EngineControls*1;MetalIngot*2
 prop rootcache loot.refill=0
 
 prop hummockzone zone.id=hummock
@@ -339,7 +339,7 @@ step collect|story:burnt|2|Burn the root by the marsh station
 step blueprint|Blueprint_BiofuelExtractorAdvanced|1|Take the advanced extractor plans from the marsh station
 step kill|Giant toad|1|Drive off the giant toad
 step collect|story:burnt|3|Burn the root where the giant toad sat
-step blueprint|Blueprint_AnchorStationaryAdvanced|1|Take the advanced anchor plans from the root cache
+step blueprint|Blueprint_EngineControls|1|Take the engine controls plans from the root cache
 step collect|story:valve|1|Dive to the sunk pump barge off the shore and open its valve box
 step collect|story:fuel|1|Cross the acid bog to the fuel drum (drain it with the bog pump, or wear the blight suit)
 step collect|story:beacon|1|Light the beacon on the hummock with the fuel

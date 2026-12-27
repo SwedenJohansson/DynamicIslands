@@ -478,4 +478,6 @@ store giftshop at 2 -30 ground
 call treasure x=0 z=0 r=35 n=1 seed=8846
 prop treasure8846 treasure.loot=TitaniumOre*2
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Highmoor Lodge

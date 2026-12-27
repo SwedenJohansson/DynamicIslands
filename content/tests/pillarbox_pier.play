@@ -20,8 +20,8 @@ read Ferry Master's reply
 expect step 4
 open Waiting room locker
 wait 3
-expect item Blueprint_MotorWheel 1
-expect item Blueprint_SteeringWheel 1
+expect item Blueprint_WindTurbine 1
+expect item Blueprint_ElectricGrill 1
 expect item Blueprint_HeadLight 1
 expect step 8
 # POST 10-26: the hub, Nils, the climb, Tide Cave, the secrets

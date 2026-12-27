@@ -16,10 +16,10 @@ plan rule blackwater | island:Camp Blackwater | start | receiver:700 | Under the
 plan rule liner | island:The Sunken Liner | start | receiver:900 | The Vasagatan's radio finds an old distress call on a loop: a liner, broken on the ice-rocks. | The Sunken Liner | after:Vasagatan | quest
 plan rule pyramid | island:The Step Pyramid | start | receiver:900 | Balboa's radio mast catches an explorer's last broadcast from a jungle plateau. | The Step Pyramid | after:Balboa | quest
 plan rule arena | island:The Arena | start | receiver:900 | A cheerful voice on the Receiver announces the games - season nineteen, contestants welcome. | The Arena | after:CaravanTown | quest
-plan rule airfield | island:Albatross Field | start | receiver:1000 | A tower's call sign, sent by a machine: Albatross Field, runway open, one flight still out. | Albatross Field | after:Tangaroa | quest
-plan rule stations | island:The Island of Stations | start | receiver:1000 | Numbers, read out over and over in a calm voice - and a station's call sign between them. | The Island of Stations | after:VarunaPoint | quest
-plan rule park | island:Primeval Park | start | receiver:1000 | A park's welcome jingle - and under it, something big bellowing. | Primeval Park | after:Temperance | quest
-plan rule sundown | island:Sundown Canyons | start | receiver:1000 | A telegraph key clicks on the Receiver: a frontier town's sheriff, asking for help. | Sundown Canyons | after:park | quest
+plan rule airfield | island:Albatross Field | start | receiver:1000:engine=yes | A tower's call sign, sent by a machine: Albatross Field, runway open, one flight still out. | Albatross Field | after:Tangaroa | quest
+plan rule stations | island:The Island of Stations | start | receiver:1000:engine=yes | Numbers, read out over and over in a calm voice - and a station's call sign between them. | The Island of Stations | after:VarunaPoint | quest
+plan rule park | island:Primeval Park | start | receiver:1000:engine=yes | A park's welcome jingle - and under it, something big bellowing. | Primeval Park | after:Temperance | quest
+plan rule sundown | island:Sundown Canyons | start | receiver:1000:engine=yes | A telegraph key clicks on the Receiver: a frontier town's sheriff, asking for help. | Sundown Canyons | after:park | quest
 
 # --- Side trips: the normal-size themed islands, now and then ahead while sailing ---------------------------------------
 plan rule tiki | island:Tiki Lagoon | km:2 | ahead:450 | Thatched roofs and a tiki bar on a sandy key ahead. | Tiki Lagoon

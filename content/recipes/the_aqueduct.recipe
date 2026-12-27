@@ -427,4 +427,6 @@ step open|The city treasury|1|Open the city treasury
 quest done=Water runs from the source to the city again, in every gutter and through the fountain's mouth. Aquila is alive - for as long as somebody keeps the valves.
 quest reward=Mango*3;CopperIngot*2;Rope*3
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save The Aqueduct

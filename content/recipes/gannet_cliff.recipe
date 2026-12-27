@@ -386,4 +386,6 @@ place Loot_ChestSmall gctally at -15.5 7.4 h=9 drop yaw=180
 prop gctally loot.refill=0
 loot gctally Rope*2;Nail*6;Bolt*2;Hinge*1
 note gctally Collectors' tally box | The egg collectors' tally box, left in the cliff when the vines grew over: rope, nails, a hinge - and a slate of eggs counted per day. The last line is not eggs: "3.12 - she sang again".
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Gannet Cliff

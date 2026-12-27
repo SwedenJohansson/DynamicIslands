@@ -329,4 +329,6 @@ clear at -52.9 -59.36 r=1.5 all only=CaravanIsland_SmallRock_1
 clear at -16.14 51.06 r=1.5 all only=BigSharpRock_5
 clear at -62.79 -57.53 r=1.5 all only=SmallBushyTree_1
 
+# ground, plants and leaves out of the rooms and off the bridges
+clearrooms
 save Cooling Spire

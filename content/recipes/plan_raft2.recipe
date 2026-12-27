@@ -17,9 +17,9 @@ plan rule cinder | island:Cinderfall | start | receiver:900 | A geothermal plant
 plan rule archive | island:The Sunken Archive | start | receiver:900 | A library's catalogue, read out number by number. | Sunken Archive | after:cinder | quest
 plan rule harbor | island:Hightide Harbor | start | receiver:1000 | A harbour master calls the fishing fleet home. No one answers. | Hightide Harbor | after:archive | quest
 plan rule graveyard | island:The Iron Graveyard | start | receiver:1000 | Cutting torches, a radio left on in a breakers' yard. | Iron Graveyard | after:harbor | quest
-plan rule spire | island:Storm Spire | start | receiver:1100 | A weather spire in the storm belt, its warning on a loop. | Storm Spire | after:graveyard | quest
-plan rule whiteout | island:Whiteout Reach | start | receiver:1100 | The corps' winter camp: "Do not come in winter." | Whiteout Reach | after:spire | quest
-plan rule gate | island:The Drowned Gate | start | receiver:1200 | The sea wall's lock keeper, counting the hours. | Drowned Gate | after:whiteout | quest
-plan rule frontier | island:The Frontier | start | receiver:1300 | The Frontier: "If you can hear this, you are almost home." | The Frontier | after:gate | quest
+plan rule spire | island:Storm Spire | start | receiver:1100:engine=yes | A weather spire in the storm belt, its warning on a loop. | Storm Spire | after:graveyard | quest
+plan rule whiteout | island:Whiteout Reach | start | receiver:1100:engine=yes | The corps' winter camp: "Do not come in winter." | Whiteout Reach | after:spire | quest
+plan rule gate | island:The Drowned Gate | start | receiver:1200:engine=yes | The sea wall's lock keeper, counting the hours. | Drowned Gate | after:whiteout | quest
+plan rule frontier | island:The Frontier | start | receiver:1300:engine=yes | The Frontier: "If you can hear this, you are almost home." | The Frontier | after:gate | quest
 plan ending The Frontier holds. Ten stations, one trail, and the last high ground above the rising sea - you followed the Corps all the way.\n\nThe end of Raft 2 - The Drowned Frontier.
 plan save

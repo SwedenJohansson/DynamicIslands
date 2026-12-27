@@ -29,9 +29,9 @@ expect story weighed 3
 expect step 5
 open Rates office
 wait 3
-expect item Blueprint_WaterTank 1
-expect item Blueprint_Pipe_Water 1
-expect item Blueprint_ElectricPurifier 1
+expect item Blueprint_Fueltank 1
+expect item Blueprint_Pipe_Fuel 1
+expect item Blueprint_BiofuelExtractor 1
 expect item Blueprint_Storage_Large 1
 expect item Blueprint_Recycler 1
 expect step 11

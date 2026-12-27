@@ -47,12 +47,12 @@ expect hidden kitesdown
 expect step 9
 open Fuel store
 wait 3
-expect item Blueprint_Fueltank 1
-expect item Blueprint_Pipe_Fuel 1
+expect item Blueprint_WaterTank 1
+expect item Blueprint_Pipe_Water 1
 expect step 12
 open Biofuel press
 wait 3
-expect item Blueprint_BiofuelExtractor 1
+expect item Blueprint_ElectricPurifier 1
 expect step 14
 # RAIN 10-26: the hub, Ivar Brekke, the climb, Wind Cave, the secrets
 expect hidden km_rewchest
