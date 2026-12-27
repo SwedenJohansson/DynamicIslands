@@ -6020,6 +6020,125 @@ push at 21 -88 h=0
 place "Pickup_Landmark_Scrap 2_Land" - at -31.2 3.4 y=12.45 drop yaw=191
 pop
 # --- end house piles ---
+# --- interiors (furnish.py) ---
+# Quill & Co.: lobby
+place Placeable_Rug_Round_Large - at -18.60 -84.60 h=3.170 sit
+place LargePlant2 - at -20.12 -86.96 h=3.150 sit
+place Table_Coffee_01 - at -18.30 -84.60 h=3.170 sit yaw=90
+place Placeable_Bookpile - at -18.31 -84.10 h=3.778 sit yaw=20
+place Placeable_TicTacToe - at -18.30 -85.00 h=3.778 sit
+place VendingMachine_w_Animations - at -20.01 -81.20 h=3.150 sit yaw=90
+place LargePlant2 - at -9.93 -79.62 h=3.150 sit yaw=270
+place Placeable_Clock_Basic - at -9.47 -84.40 h=3.150 sit yaw=270
+place Bench_01 - at -9.71 -86.40 h=3.150 sit yaw=270
+# Quill & Co.: the drawing office
+place VP_Whiteboard - at -9.31 -81.60 h=7.650 sit yaw=270
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at -20.59 -81.40 h=7.650 sit yaw=270
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at -20.59 -80.80 h=7.650 sit yaw=270
+place "VP_DecorationPrefabBase_Bookshelf Filled 2" - at -19.84 -86.34 h=7.650 sit yaw=90
+place "VG_DecorationPrefabBase_SmallFridge Variant" - at -16.60 -76.36 h=7.650 sit
+place Tangaroa_ArtistKit_Easel1 - at -14.60 -76.82 h=7.650 sit yaw=180
+place Placeable_Table_Square - at -10.31 -79.20 h=7.650 sit yaw=270
+place Placeable_Mug - at -10.28 -79.73 h=8.387 sit
+place TP_FileBox01 - at -10.31 -78.87 h=8.387 sit yaw=80
+place LargePlant2 - at -9.93 -86.62 h=7.650 sit yaw=270
+# Quill & Co.: the archive
+place TP_Shelf01 - at -20.54 -81.00 h=12.150 sit yaw=90
+place TP_Shelf01 - at -20.54 -84.00 h=12.150 sit yaw=90
+place Placeable_Table_Square - at -14.60 -81.20 h=12.150 sit yaw=90
+place Placeable_OpenBook - at -15.00 -81.20 h=12.887 sit yaw=10
+place Placeable_Bookpile_Standing - at -14.10 -81.01 h=12.887 sit yaw=20
+place Placeable_Chair_Wood - at -14.90 -80.19 h=12.150 sit yaw=180
+place "VP_DecorationPrefabBase_Bookshelf Filled 1" - at -19.84 -86.94 h=12.150 sit yaw=90
+place TP_FileBox02 - at -16.74 -83.21 h=12.150 sit yaw=20
+place TP_FileBox05 - at -16.66 -82.34 h=12.150 sit yaw=70
+# Quill & Co.: the workshop
+place Workbench - at -14.60 -76.72 h=16.650 sit yaw=180
+place "VG_DecorationPrefabBase_BoardWithToolOutline Variant" - at -13.56 -76.38 h=18.150 sit
+place "VG_DecorationPrefabBase_WorkshopStorage_1 Variant" - at -12.20 -76.36 h=16.650 sit
+place "VG_DecorationPrefabBase_WorkshopStorage_3 Variant" - at -20.59 -81.40 h=16.650 sit yaw=270
+place Placeable_Chair_Stool - at -13.00 -83.00 h=16.650 sit
+place Placeable_ResearchTable - at -10.08 -83.59 h=16.650 sit yaw=270
+# Quill & Co.: the canteen
+place "VG_DecorationPrefabBase_Refrigerator Variant" - at -12.90 -76.38 h=21.150 sit
+place Placeable_Clock_Basic - at -20.43 -81.00 h=21.150 sit yaw=90
+place Placeable_Table_Square - at -19.59 -84.20 h=21.150 sit yaw=90
+place Placeable_Mug - at -19.56 -83.90 h=21.887 sit
+place Placeable_TicTacToe - at -19.59 -84.49 h=21.887 sit
+place Placeable_Chair_Wood - at -19.40 -85.26 h=21.150 sit
+place Placeable_Chair_Wood - at -19.40 -83.14 h=21.150 sit yaw=180
+place LargePlant2 - at -9.93 -86.42 h=21.150 sit yaw=270
+# Quill & Co.: the stores
+place TP_Shelf01 - at -9.36 -81.00 h=25.650 sit yaw=270
+place TP_Shelf01 - at -9.36 -84.20 h=25.650 sit yaw=270
+place Pallet - at -15.40 -80.80 h=25.650 sit yaw=90 scale=0.5
+place TP_Moontown_SealedCrate01 - at -15.40 -80.81 h=25.900 sit yaw=10
+place Reef_Barrel1 - at -16.88 -77.12 h=25.650 sit
+place Reef_Barrel3 - at -15.92 -77.20 h=25.650 sit
+# Quill & Co.: the board room
+place Carpet_04 - at -18.60 -82.40 h=30.170 sit
+place Tangaroa_BoardRoomKit_WhiteBoard - at -20.58 -83.40 h=30.150 sit yaw=90
+place Placeable_Cupboard_Large - at -13.40 -76.61 h=30.150 sit yaw=180
+place LargePlant2 - at -10.18 -76.98 h=30.150 sit yaw=180
+place LargePlant2 - at -19.97 -86.78 h=30.150 sit yaw=90
+place Painting_Captain - at -9.32 -85.00 h=31.050 sit yaw=90
+# Quill & Co.: the director's office
+place Rug_04 - at -14.00 -79.00 h=34.670 sit
+place "VP_DecorationPrefabBase_Bookshelf Filled 1" - at -10.06 -79.26 h=34.650 sit yaw=270
+place "VP_DecorationPrefabBase_Bookshelf Filled 2" - at -10.06 -80.96 h=34.650 sit yaw=270
+place "VP_DecorationPrefabBase_Bookshelf Filled 3" - at -10.06 -82.66 h=34.650 sit yaw=270
+place Painting_05 - at -14.00 -76.37 h=35.850 sit
+place Placeable_WorldGlobe - at -16.58 -81.20 h=34.650 sit
+place Sofa_01 - at -20.53 -83.40 h=34.650 sit yaw=270
+place LargePlant2 - at -20.02 -80.96 h=34.650 sit
+place Placeable_Clock_Fine - at -9.43 -85.20 h=34.650 sit yaw=270
+# the house: kitchen
+place "VG_DecorationPrefabBase_SmallFridge Variant" - at -5.85 0.30 h=18.200 sit yaw=270
+place Placeable_Cupboard_Medium - at -5.58 3.60 h=18.200 sit yaw=90
+place Vases_01 - at -5.54 3.90 h=19.615 sit
+place Placeable_Clock_Fine - at -5.53 3.40 h=19.615 sit yaw=90
+place Placeable_Clock_Basic - at -1.95 -5.69 h=18.200 sit
+place LargePlant2 - at 1.98 -5.23 h=18.200 sit
+place Placeable_Shelf_Wood - at 3.40 5.53 h=18.200 sit yaw=180
+place Placeable_Rug_Rectangle - at 0.00 -3.20 h=18.220 sit
+place Armchair_01 - at 5.02 5.02 h=18.200 sit yaw=45
+place Placeable_Cupboard_Large - at 5.60 -4.35 h=18.200 sit yaw=270
+place Placeable_Radio - at 5.56 -5.13 h=18.833 sit yaw=270
+place Placeable_Candlestick - at 5.57 -4.05 h=18.833 sit yaw=90
+# the house: the game maker
+place "VG_DecorationPrefabBase_WorkshopStorage_1 Variant" - at 5.85 3.70 h=22.100 sit yaw=90
+place "VG_DecorationPrefabBase_WorkshopStorage_3 Variant" - at -5.85 3.60 h=22.100 sit yaw=270
+place Placeable_Cupboard_Large - at -5.60 -4.20 h=22.100 sit yaw=90
+place Placeable_ToyRobot - at -5.57 -5.10 h=22.733 sit yaw=90
+place Placeable_ToyRobot - at -5.57 -4.45 h=22.733 sit yaw=60
+place Placeable_Figurine_Goat - at -5.52 -3.51 h=22.733 sit yaw=180 scale=0.8
+place Placeable_Rug_Round_Large - at 0.20 -1.90 h=22.120 sit
+place Tangaroa_ArtistKit_Easel1 - at -3.00 -4.90 h=22.100 sit yaw=30
+place Tangaroa_ArtistKit_CanvasStack_Blank - at -2.03 -5.31 h=22.100 sit
+place Placeable_Chair_Stool - at -2.30 -3.80 h=22.100 sit
+place Placeable_Bookpile - at 4.89 -4.90 h=22.100 sit yaw=30
+# the house: the bedroom
+place Placeable_Wardrobe - at -5.19 -3.45 h=26.000 sit yaw=90
+place "VP_DecorationPrefabBase_Bookshelf Filled 3" - at 5.10 3.94 h=26.000 sit yaw=270
+place Placeable_Rug_Round_Large - at -0.30 -0.70 h=26.020 sit
+place Placeable_ToyRobot - at 0.30 -1.20 h=26.000 sit yaw=200
+place Placeable_Storage_Medium - at -3.30 3.40 h=26.000 sit yaw=150
+place Armchair_01 - at 0.41 3.23 h=26.000 sit yaw=10
+place Floorlamp_02 - at 1.50 3.50 h=26.000 sit
+# the house: the study
+place Rug_04 - at 0.00 -1.90 h=29.920 sit
+place Placeable_Clock_Basic - at -5.69 -3.60 h=29.900 sit yaw=90
+place Sofa_01 - at 5.79 -3.40 h=29.900 sit yaw=90
+place LargePlant2 - at 5.23 3.58 h=29.900 sit yaw=270
+place Placeable_Bookpile - at -1.91 -1.20 h=29.900 sit yaw=15
+place Placeable_Bookpile - at -2.11 -0.49 h=29.900 sit yaw=70
+place Tangaroa_ArtistKit_Easel1 - at -4.40 -4.90 h=29.900 sit yaw=40
+# the house: the roof
+place Bench_01 - at 3.60 2.80 h=33.800 sit yaw=250
+place LargePlant2 - at 5.18 4.94 h=33.800 sit
+place Flowerpot_02 - at -5.20 4.90 h=33.800 sit
+place Flowerpot_03 - at -5.20 -0.60 h=33.800 sit
+# --- end interiors ---
 # --- monsters (monadd.py) ---
 place Creature_Warhorse whiteknights at -128 31 ground yaw=130
 prop whiteknights creature.count=2

@@ -3089,7 +3089,7 @@ place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at -41.57 7.20 h=7.650 
 place "VP_DecorationPrefabBase_Bookshelf Filled 1" - at -31.08 10.34 h=7.650 sit yaw=270
 place LargePlant2 - at -30.95 3.58 h=7.650 sit yaw=270
 place Placeable_Table_Square - at -37.30 10.67 h=7.650 sit yaw=180
-place Placeable_Radio - at -37.78 10.67 h=8.387 sit
+place Placeable_Radio - at -37.60 10.67 h=8.387 sit
 place Placeable_Mug - at -37.17 10.77 h=8.387 sit
 place Placeable_Mug - at -36.87 10.57 h=8.387 sit
 place "VG_DecorationPrefabBase_SmallFridge Variant" - at -35.80 11.67 h=7.650 sit
@@ -3116,9 +3116,9 @@ place Bench_01 - at -40.90 5.90 h=21.150 sit yaw=90
 place VP_Whiteboard - at -41.57 3.20 h=21.150 sit yaw=90
 place LargePlant2 - at -37.72 11.14 h=21.150 sit
 place Placeable_Table_Square - at -35.20 10.67 h=21.150 sit yaw=180
-place TP_FileBox01 - at -35.70 10.67 h=21.887 sit
+place TP_FileBox01 - at -35.20 11.27 h=21.887 sit
 place Placeable_PaperBundle - at -35.10 10.66 h=21.887 sit yaw=20
-place Placeable_PaperBundle - at -34.59 10.72 h=21.887 sit yaw=350
+place Placeable_PaperBundle - at -35.29 10.07 h=21.887 sit yaw=350
 # Moonshot Tower: the stores
 place TP_Shelf01 - at -30.38 5.40 h=25.650 sit yaw=270
 place "VG_DecorationPrefabBase_WorkshopStorage_1 Variant" - at -30.33 8.10 h=25.650 sit yaw=90
@@ -3130,7 +3130,7 @@ place Reef_Barrel1 - at -36.88 11.08 h=25.650 sit
 place TP_Moontown_SealedCrate02 - at -31.41 3.30 h=25.650 sit yaw=90
 # Moonshot Tower: Seeds of Tomorrow
 place Placeable_Table_Square - at -40.57 7.60 h=30.150 sit yaw=90
-place Flowerpot_02 - at -40.57 8.10 h=30.887 sit
+place Flowerpot_02 - at -40.57 8.06 h=30.887 sit
 place Placeable_PaperBundle - at -40.57 7.39 h=30.887 sit yaw=80
 place Placeable_Cupboard_Small - at -30.53 6.60 h=30.150 sit yaw=270
 place Placeable_Chair_Stool - at -39.20 7.90 h=30.150 sit

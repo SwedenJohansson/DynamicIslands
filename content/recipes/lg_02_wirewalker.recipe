@@ -1555,7 +1555,6 @@ prop halrook on.choice4=message||Hal: Mind your head on the practice wire.
 # the bakery
 place Placeable_Cupboard_Small - at -47.98 -18.00 h=4.550 sit yaw=270
 place Bowl_01 - at -48.02 -18.00 h=5.465 sit
-place UT_MarketBasket03 - at -48.60 -17.55 h=4.550 sit
 place TangaroaBucket - at -49.50 -19.42 h=4.550 sit
 # --- end interiors ---
 # --- monsters (monadd.py) ---

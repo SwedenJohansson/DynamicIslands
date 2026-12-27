@@ -2649,7 +2649,7 @@ pop
 place Rug_02 - at -8.40 5.20 h=12.820 sit
 place Rug_02 - at 7.40 4.70 h=12.820 sit
 place Painting_05 - at -10.20 7.31 h=13.800 sit
-place Painting_03 - at -4.00 7.31 h=13.850 sit
+place Painting_03 - at -13.31 4.20 h=13.850 sit yaw=270
 place Painting_Architect - at 6.05 7.31 h=13.650 sit
 place Placeable_Cupboard_Large - at -7.00 3.63 h=12.800 sit
 place Placeable_Candlestick - at -7.80 3.66 h=13.433 sit
@@ -2674,7 +2674,7 @@ place Tangaroa_ArtistKit_PaintBrushJar - at -9.00 1.99 h=16.000 sit
 place Placeable_Bathtub - at -3.60 -3.60 h=16.000 sit yaw=10
 place Placeable_WorldGlobe - at -2.27 -3.00 h=16.000 sit
 place Placeable_Storage_Medium - at 0.60 -3.40 h=16.000 sit yaw=8
-place Placeable_Storage_Medium - at 0.70 -3.40 h=16.555 sit yaw=354
+place Placeable_Storage_Medium - at 0.60 -3.40 h=16.555 sit yaw=8
 place "Box Big" - at 2.10 -3.50 h=16.000 sit yaw=12
 place "Box Small" - at 0.90 -2.30 h=16.000 sit yaw=35
 place Placeable_Clock_Basic - at 2.37 2.87 h=16.000 sit yaw=160
@@ -2685,7 +2685,7 @@ place Vases_01 - at 4.60 -2.60 h=16.000 sit
 place Placeable_Chair_Wood - at 6.61 3.11 h=16.000 sit yaw=215
 place Placeable_Chair_Wood - at 7.29 2.71 h=16.000 sit yaw=120
 place Placeable_Table_Square_Small - at 8.50 -3.20 h=16.000 sit yaw=90
-place Placeable_TicTacToe - at 8.50 -3.20 h=16.620 sit
+place Placeable_TicTacToe - at 8.50 -3.20 h=16.620 sit scale=0.7
 place Placeable_ToyRobot - at 7.40 -3.50 h=16.000 sit yaw=170
 place Crate_Big_02 - at 6.50 -3.70 h=16.000 sit yaw=5
 place Placeable_Figurine_Chicken - at -10.97 -2.38 h=16.000 sit yaw=60

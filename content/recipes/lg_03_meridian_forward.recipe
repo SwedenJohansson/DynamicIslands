@@ -1925,7 +1925,7 @@ place UT_CoveredCrate03 - at -12.20 -13.40 h=-5.200 sit yaw=90
 place VP_StorageCrate01 - at -18.95 -15.90 h=-5.200 sit yaw=90
 place TP_Moontown_SealedCrate03 - at -19.24 -10.60 h=-5.200 sit yaw=90
 place Placeable_Storage_Medium - at -10.00 -21.20 h=-5.200 sit
-place Placeable_Storage_Medium - at -9.95 -21.20 h=-4.645 sit yaw=8
+place Placeable_Storage_Medium - at -10.00 -21.20 h=-4.645 sit
 place Placeable_Storage_Medium - at -9.85 -20.20 h=-5.200 sit yaw=25
 place Placeable_Piano - at -8.09 -14.08 h=-5.200 sit yaw=180
 place Placeable_Clock_Basic - at -6.34 -11.60 h=-5.200 sit yaw=270
@@ -1973,7 +1973,7 @@ place Regular_Chair - at -21.26 -14.08 h=1.520 sit yaw=330
 place Painting_Captain - at -15.90 -6.29 h=2.300 sit
 place Painting_05 - at -24.90 -6.29 h=2.700 sit
 place Placeable_Cupboard_Large - at -15.70 -21.47 h=1.500 sit
-place TP_FileBox01 - at -16.60 -21.44 h=2.133 sit
+place TP_FileBox01 - at -16.60 -21.44 h=2.133 sit yaw=90
 place Placeable_Bookpile_Standing - at -15.70 -21.44 h=2.133 sit
 place Placeable_Radio - at -14.88 -21.43 h=2.133 sit
 place Placeable_Storage_Medium - at -13.01 -18.60 h=1.500 sit yaw=90

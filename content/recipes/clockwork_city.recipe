@@ -496,7 +496,7 @@ place LargePlant1 - at -8.08 27.82 h=20.050 sit yaw=90
 place LargePlant2 - at 2.18 28.64 h=20.050 sit
 place Placeable_Cupboard_Large - at 2.63 23.00 h=20.050 sit yaw=270
 place Placeable_Clock_Fine - at 2.59 22.20 h=20.683 sit yaw=270
-place Placeable_Candlestick - at 2.60 23.10 h=20.683 sit
+place Placeable_Candlestick - at 2.60 23.10 h=20.683 sit yaw=90
 place Vases_03 - at 2.59 23.90 h=20.683 sit
 # the gearworks
 place Workbench - at 42.90 12.48 h=12.050 sit
@@ -504,7 +504,7 @@ place "VG_DecorationPrefabBase_BoardWithToolOutline Variant" - at 41.86 12.14 h=
 place "VG_DecorationPrefabBase_WorkshopStorage_1 Variant" - at 37.90 12.12 h=12.050 sit yaw=180
 place "VG_DecorationPrefabBase_WorkshopStorage_3 Variant" - at 43.70 17.89 h=12.050 sit
 place Placeable_Table_Square_Small - at 38.30 17.39 h=12.050 sit yaw=180
-place cogwheel - at 38.30 17.39 h=12.670 sit yaw=90
+place cogwheel - at 38.30 17.39 h=12.670 sit yaw=180
 place Placeable_Chair_Stool - at 42.80 13.60 h=12.050 sit yaw=90
 place Reef_Barrel1 - at 39.88 12.98 h=12.050 sit yaw=90
 # the vault of the second gear

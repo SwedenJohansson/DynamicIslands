@@ -2302,8 +2302,7 @@ place Vases_01 - at 36.22 31.60 h=6.015 sit
 place LargePlant2 - at 38.80 30.73 h=5.100 sit yaw=270
 # the understudy
 place Placeable_Table_Square_Small - at 43.17 31.00 h=5.100 sit yaw=270
-place Tablelamp_01 - at 43.17 31.20 h=5.720 sit
-place Placeable_Mug - at 43.20 30.75 h=5.720 sit
+place Tablelamp_01 - at 43.17 31.05 h=5.720 sit
 place Placeable_Storage_Medium - at 40.79 32.85 h=5.100 sit yaw=90
 # the chorus
 place Mirror_01 - at 47.67 31.98 h=5.550 sit yaw=270

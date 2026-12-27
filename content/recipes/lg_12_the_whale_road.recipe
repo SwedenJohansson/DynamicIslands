@@ -1008,7 +1008,7 @@ call lg_box x=-30.55 y=3.032 z=-85.46 w=0.14 h=2.272 d=0.52 al=hullb
 call lg_box x=-30.55 y=2.628 z=-84.94 w=0.14 h=1.464 d=0.52 al=hulla
 call lg_box x=-33.9 y=1.98 z=-87 w=7 h=0.16 d=3.9 al=floor
 place Placeable_Bed_Hammock - at -35.4 -86.05 y=2.06 yaw=0
-place "Balboa_DecorationPrefabBase_Old Stove" - at -36.7 -87.7 y=2.06 yaw=270
+place "Balboa_DecorationPrefabBase_Old Stove" - at -36.7 -87.7 y=2.06 yaw=90
 place Loot_Chest mchest at -32.8 -85.75 y=2.06 yaw=180
 call lg_box x=-33 y=2.76 z=-88.1 w=1.6 h=0.08 d=0.8 al=woodl
 call lg_box x=-33.7 y=2.39 z=-88.42 w=0.1 h=0.68 d=0.1 al=woodl
@@ -2752,6 +2752,11 @@ call nest x=57 z=80 al=wnest12 items=Feather*4;TradeToken*1 msg="A nest with a v
 brush flatten from -15.18 7.36 to -12.88 7.36 r=1.2 s=20 frames=300 h=6.65
 brush flatten from -47.48 -9.44 to -49.78 -9.44 r=1.2 s=20 frames=300 h=17.80
 brush flatten from -32.58 31.56 to -34.88 31.56 r=1.2 s=20 frames=300 h=7.85
+# --- interiors (furnish.py) ---
+# Marit's cabin
+place Placeable_Rug_Round_Small - at -34.60 -87.30 h=2.080 sit
+place Placeable_Bookpile - at -31.21 -86.20 h=2.060 sit yaw=30
+# --- end interiors ---
 # --- monsters (monadd.py) ---
 place Creature_StormJelly stormjellies at -48 -120 ground y=2.6
 prop stormjellies creature.count=3

@@ -2997,6 +2997,23 @@ prop silas on.choice2=message||Silas: I wait for the tide, not for people. But c
 prop silas on.choice3=message||Silas: She never said. The bird is still on my oar. I have not washed it off.
 prop silas on.choice4=message||Silas: Mind the cellar. It is deeper than it was.
 # --- end islanders ---
+# --- interiors (furnish.py) ---
+# the first cellar, east side
+place TP_Shelf01 - at 3.60 14.13 h=37.600 sit
+place Shelf_Empty_03 - at 6.82 18.60 h=37.600 sit yaw=270
+place Reef_Barrel1 - at 1.62 14.78 h=37.600 sit
+place Placeable_Storage_Medium - at 4.90 23.40 h=37.600 sit yaw=180
+place Placeable_Clock_Basic - at 2.20 23.91 h=37.600 sit yaw=180
+# the kitchen
+place "VG_DecorationPrefabBase_SmallFridge Variant" - at 3.75 18.47 h=41.300 sit
+# Wren's bedroom
+place Placeable_Rug_Round_Large - at 4.40 18.60 h=45.220 sit
+place Placeable_Wardrobe - at 2.44 19.75 h=45.200 sit yaw=90
+place "VP_DecorationPrefabBase_Bookshelf Filled 2" - at 2.53 22.06 h=45.200 sit yaw=90
+place Placeable_ToyRobot - at 3.40 17.90 h=45.200 sit yaw=40
+place Placeable_Bookpile - at 5.29 19.40 h=45.200 sit yaw=25
+place Placeable_Figurine_Goat - at 2.23 17.16 h=45.200 sit yaw=60
+# --- end interiors ---
 # --- monsters (monadd.py) ---
 place Creature_StoneGiant stonegiant at -92 -44 ground yaw=60
 prop stonegiant obj.name=the Doorkeeper

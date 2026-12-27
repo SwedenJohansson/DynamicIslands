@@ -2606,6 +2606,67 @@ push at -14 -17 h=4 yaw=0
 place "Pickup_Landmark_Scrap 1_Land" - at 2.5 3.0 y=0.42 drop yaw=174
 pop
 # --- end house piles ---
+# --- interiors (furnish.py) ---
+# the net warehouse
+place TP_Shelf01 - at 6.83 -79.60 h=4.120 sit yaw=90
+place "VG_DecorationPrefabBase_WorkshopStorage_3 Variant" - at 15.22 -80.60 h=4.120 sit yaw=90
+place Pallet - at 12.90 -82.20 h=4.120 sit scale=0.45
+place TP_Moontown_SealedCrate01 - at 12.90 -82.21 h=4.350 sit yaw=12
+place Reef_Barrel1 - at 14.62 -82.62 h=4.120 sit
+place Reef_Barrel4 - at 14.68 -78.98 h=4.120 sit
+place Placeable_Storage_Medium - at 10.60 -77.25 h=4.120 sit yaw=180
+place Placeable_Chair_Stool - at 8.40 -78.30 h=4.120 sit
+# the magician's lodging
+place Placeable_Chair_Wood - at -11.49 -56.80 h=4.120 sit yaw=270
+place Placeable_Rug_Round_Large - at -9.80 -56.40 h=4.140 sit yaw=270
+place Armchair_01 - at -10.52 -54.77 h=4.120 sit yaw=325
+place Mirror_01 - at -12.62 -55.18 h=4.620 sit yaw=90
+place Painting_Architect - at -10.20 -60.06 h=5.020 sit yaw=180
+place Placeable_Table_Square_Small - at -7.58 -55.70 h=4.120 sit yaw=270
+place Placeable_TicTacToe - at -7.58 -55.70 h=4.740 sit scale=0.7
+place Placeable_Figurine_Goat - at -7.42 -58.03 h=4.120 sit yaw=290
+# the bakery
+place Placeable_Cupboard_Large - at 15.17 -19.70 h=4.120 sit yaw=270
+place Placeable_Shelf_Wood - at 11.90 -15.60 h=4.120 sit yaw=180
+place UT_MarketBasket03 - at 13.10 -22.25 h=4.120 sit yaw=90
+place UT_MarketBasket01 - at 10.20 -22.10 h=4.120 sit yaw=180
+place Placeable_Chair_Stool - at 9.80 -19.60 h=4.120 sit yaw=90
+place Placeable_Table_Round_Small - at 10.30 -21.00 h=4.120 sit yaw=90
+# the hotel
+place Rug_03 - at -14.00 -18.80 h=4.140 sit
+place Table_Coffee_01 - at -16.90 -18.60 h=4.120 sit yaw=90
+place Placeable_Bookpile - at -16.91 -18.20 h=4.728 sit yaw=30
+place Placeable_Mug - at -16.77 -19.10 h=4.728 sit
+place Armchair_01 - at -17.51 -16.72 h=4.120 sit yaw=350
+place Placeable_Clock_Basic - at -9.94 -16.60 h=4.120 sit yaw=270
+place LargePlant2 - at -10.40 -18.62 h=4.120 sit yaw=270
+place Painting_05 - at -9.79 -17.80 h=5.420 sit yaw=90
+place Painting_03 - at -18.21 -18.60 h=5.420 sit yaw=270
+place Armchair_01 - at -15.72 -18.70 h=4.120 sit yaw=90
+# the post office
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at -27.80 -50.83 h=11.620 sit
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at -27.25 -50.83 h=11.620 sit
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at -26.70 -50.83 h=11.620 sit
+place Placeable_Clock_Basic - at -29.60 -57.01 h=11.620 sit
+place Placeable_Table_Square - at -31.40 -56.17 h=11.620 sit
+place TP_FileBox01 - at -31.40 -55.57 h=12.357 sit
+place Placeable_PaperBundle - at -31.30 -56.18 h=12.357 sit yaw=15
+place Placeable_PaperBundle - at -31.49 -56.77 h=12.357 sit yaw=340
+place Bench_01 - at -31.90 -51.20 h=11.620 sit yaw=180
+place LargePlant2 - at -33.95 -54.58 h=11.620 sit yaw=90
+place "Balboa_DecorationPrefabBase_Trash Bag 1" - at -27.70 -56.60 h=11.620 sit yaw=30
+# the winter garden
+place LargePlant1 - at 24.68 28.18 h=22.100 sit
+place LargePlant2 - at 36.38 18.44 h=22.100 sit
+place LargePlant1 - at 34.48 28.08 h=22.100 sit
+place LargePlant2 - at 24.18 16.44 h=22.100 sit
+place Placeable_Table_Round_Small - at 24.20 24.60 h=22.100 sit
+place Placeable_Chair_Wood - at 23.09 24.70 h=22.100 sit yaw=95
+place Placeable_Chair_Wood - at 24.10 25.71 h=22.100 sit yaw=185
+place TangaroaBucket - at 32.60 25.68 h=22.100 sit
+place TangaroaBucket - at 28.00 24.28 h=22.100 sit
+place Bench_01 - at 30.00 29.70 h=22.100 sit yaw=180
+# --- end interiors ---
 # --- monsters (monadd.py) ---
 place Creature_Frosthorn frosthorns at -110 28 ground yaw=90
 prop frosthorns creature.count=2

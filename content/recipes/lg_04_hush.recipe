@@ -2019,7 +2019,7 @@ place Placeable_ToyRobot - at -16.05 -24.25 h=3.800 sit yaw=110
 # hut: the straw mender
 place CaravanWorkbench - at 13.54 -20.66 h=3.800 sit yaw=180
 place "VG_DecorationPrefabBase_Tools_Hammer Variant" - at 13.20 -20.78 h=4.770 sit yaw=130
-place Placeable_PaperBundle - at 13.54 -21.06 h=4.770 sit yaw=105
+place Placeable_PaperBundle - at 13.54 -20.85 h=4.770 sit yaw=105
 place Placeable_Chair_Stool_Small - at 13.50 -21.65 h=3.800 sit yaw=90
 place Placeable_Bed_Basic - at 13.36 -23.57 h=3.800 sit yaw=90 scale=0.85
 place Placeable_FirewoodRack - at 16.03 -22.24 h=3.800 sit yaw=180
