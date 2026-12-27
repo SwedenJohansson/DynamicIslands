@@ -2,9 +2,9 @@
 # A jungle hill where the Coastal Post's last mail plane came down: the plane (the pilot island's) on a rock shelf east
 # of the top, a wing torn off below it, its tail section behind a curtain of vines; the pilot Eskil's camp on the south
 # beach, three tree houses on stilts joined by plank walks on the west terrace (the mailbags were carried up there out of
-# the warthogs' reach), the fuel shed in the west woods; Eskil's grave on the hilltop, a propeller blade for its stone.
+# the silverback's reach), the fuel shed in the west woods; Eskil's grave on the hilltop, a propeller blade for its stone.
 # Quest "The Last Mail Flight" (23 steps): the beach, Eskil's notebook, the camp chest (the machete and its blueprint),
-# the tail behind the vines, five mailbags, the warthogs, the cargo hold (fuel tank and fuel pipe blueprints), the radio,
+# the tail behind the vines, five mailbags, the silverback, the cargo hold (fuel tank and fuel pipe blueprints), the radio,
 # the fuel shed (biofuel extractor blueprint), Eskil's letter laid on his grave, the beacon (done-when signal:beacon).
 #
 # Built by the recipe player (CIRecipe parcel_canopy) through the editor's own operations.
@@ -91,7 +91,7 @@ pop
 push at -1 28 h=6
 call stilt_hut y=2.6 w3=none w4=none
 pop
-# the mailbags, carried up out of the warthogs' reach
+# the mailbags, carried up out of the silverback's reach
 place Reef_Container bag1 at -20.6 31.4 h=8.65 sit yaw=20 scale=0.15
 place Reef_Container bag2 at -18.8 30.6 h=8.65 sit yaw=-60 scale=0.15
 place Reef_Container bag3 at -9.4 31.6 h=8.65 sit yaw=80 scale=0.15
@@ -112,8 +112,8 @@ place "Box Big" - at 14.5 -2 ground yaw=20
 place Balboa_DecorationPrefabBase_RadioDevice planeradio at 14.5 -2 h=13 drop yaw=20
 place Placeable_Lantern_Metal landinglight at 18.5 -6.1 h=16 drop
 
-# --- The warthogs in the woods below the terrace ----------------------------------------------------------------
-place Creature_Boar warthogs at -8 -18 ground
+# --- The silverback in the woods below the terrace ----------------------------------------------------------------
+place Creature_Gorilla warthogs at -8 -18 ground
 
 # --- The fuel shed in the west woods ----------------------------------------------------------------------------
 push at -29.25 -15.25 h=4
@@ -269,7 +269,7 @@ call hw_note x=-2.6 z=35.2 yaw=200 al=qc_hint
 # --- Settings, notes, behaviours, quest --------------------------------------------------------------------------------
 info title=Parcel Canopy
 info author=Custom Islands
-info description=A jungle hill where the Coastal Post's last mail plane came down. Its pilot's camp on the beach, mailbags in tree houses, warthogs in the woods, the plane's tail behind the vines - and on the hilltop the pilot himself. The third stop of The Last Post.
+info description=A jungle hill where the Coastal Post's last mail plane came down. Its pilot's camp on the beach, mailbags in tree houses, a silverback in the woods, the plane's tail behind the vines - and on the hilltop the pilot himself. The third stop of The Last Post.
 island on.arrive=message||Green hill, white sand - and up on its shoulder something red and white with wings: a plane, nose down in the trees.
 
 prop bag1 tint.color=#b8a478
@@ -301,7 +301,7 @@ call bag al=bag4
 call bag al=bag5
 pop
 
-note notebook Pilot Eskil's notebook | E. BRANDT - MAIL PILOT\n\nEngine quit over the canopy. Put her down in the trees - she held.\n\nMailbags carried up to the tree houses: the warthogs root through anything on the ground. The tail section is grown in with vines; the cargo hold is in the tail. Machete in my camp chest.\n\nFuel shed in the woods on the hilltop. If the radio still works, I'll light the beacon on the hill so the next plane finds the strip.\n\nI don't think the next plane is coming.
+note notebook Pilot Eskil's notebook | E. BRANDT - MAIL PILOT\n\nEngine quit over the canopy. Put her down in the trees - she held.\n\nMailbags carried up to the tree houses: the big ape goes through anything left on the ground. The tail section is grown in with vines; the cargo hold is in the tail. Machete in my camp chest.\n\nFuel shed in the woods on the hilltop. If the radio still works, I'll light the beacon on the hill so the next plane finds the strip.\n\nI don't think the next plane is coming.
 note campchest Pilot's camp chest | Eskil's camp chest: his machete, its plans, and the last of his food.
 loot campchest Blueprint_Machete*1;Machete*1;Cooked_Potato*2;Coconut*2
 prop campchest loot.refill=0
@@ -317,7 +317,7 @@ prop tailzone beh.hidden=1
 note cargohold Cargo hold | The mail plane's cargo hold: the fuel system's plans, in the mechanic's folder.
 loot cargohold Blueprint_Fueltank*1;Blueprint_Pipe_Fuel*1;MetalIngot*2;Bolt*3
 prop cargohold loot.refill=0
-prop warthogs creature.count=4
+prop warthogs creature.count=1
 prop warthogs creature.respawn=0
 prop planeradio obj.name=planeradio
 prop planeradio beh.use=Use the plane's radio
@@ -380,7 +380,7 @@ step open|Pilot's camp chest|1|Open the pilot's camp chest
 step blueprint|Blueprint_Machete|1|Take the machete plans from the camp chest
 step reach|tail|1|Cut through the vines to the plane's tail section
 step collect|story:mailbag|5|Bring down the five mailbags from the tree houses
-step kill|Warthog|4|Drive off the warthogs in the woods
+step kill|Silverback|1|Drive off the silverback in the woods
 step open|Cargo hold|1|Open the cargo hold in the tail
 step blueprint|Blueprint_Fueltank|1|Take the fuel tank plans from the cargo hold
 step blueprint|Blueprint_Pipe_Fuel|1|Take the fuel pipe plans from the cargo hold

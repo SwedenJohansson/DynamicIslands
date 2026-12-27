@@ -272,6 +272,8 @@ place Loot_ChestSmall lulens2 at -37.8 57.5 h=-2 sit yaw=90
 place Loot_ChestSmall lulens3 at -34.8 61 h=1 sit yaw=180
 
 # --- Settings, notes, behaviours, quest ---------------------------------------------------------------------------------
+place Creature_StormJelly nmjellies at -68 83 ground y=3
+prop nmjellies creature.count=2
 info title=Lumen Shelf
 info author=Custom Islands
 info description=A glowing seabed terrace 25 m down, a survey line of lamps to its edge and a stone wind spar breaking the surface. Below the edge, anglers. The sixth island of The Sunken Kingdom.

@@ -201,6 +201,8 @@ call r2_bareflank x=-60 z=-14 b=20 h=16
 # --- Raft's finds in the shallows round the island (lib_sea) ----------------------------------------
 call shallows r=110 deep=5 n=2
 
+place Creature_GiantToad nmtoad at -32 -32 ground
+prop nmtoad creature.count=1
 info title=Saltmarsh Ferry
 info author=Custom Islands
 info description=Station Two of the Frontier Corps: a salt marsh cut by a tidal channel, and at its end the Corps' ferry, beached on a mud bank - its bilge full, its hold full of rats. The second island of Raft 2: The Drowned Frontier.

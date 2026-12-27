@@ -408,6 +408,8 @@ scatter "Pickup_Landmark_PineappleLandmark" 6 at 0 0 r=63.0 seed=4142 free=3
 # --- Raft's finds in the shallows round the island (lib_sea) ----------------------------------------
 call shallows r=110 deep=5 n=2
 
+place Creature_GulperEel nmeel at -60 -80 ground y=3
+prop nmeel creature.count=1
 info title=The Drowned Gate
 info author=Custom Islands
 info description=Station Nine of the Frontier Corps: a sea wall across the strait between two hills, its locks and its pump house - the outer gate jammed, the pump hall flooded and something with a lamp on its head in its water. The ninth island of Raft 2: The Drowned Frontier.

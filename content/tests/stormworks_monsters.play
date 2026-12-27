@@ -1,0 +1,15 @@
+# Stormworks: the new monsters of 12-27 (CIPlay stormworks_monsters): made by plays15.py from swap15.json
+island Stormworks
+offset 1.3157 -1.5104
+weather Calm
+hour 12
+at -68.6 83.1 h=-5.8
+wait 1
+expect animals Sea serpent 1
+wait 3
+picture mon_stormworks_1 -68.6 -5.1 83.1 -76.0 -6.3 80.0 aim=Sea_serpent light
+at -70.5 82.3 h=-6.0
+wait 6
+expect animalsmoved Sea serpent 1
+kill Sea serpent
+expect animals Sea serpent 0

@@ -15,6 +15,15 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   water the lantern eel, hammer shrimp, storm jelly, giant octopus, swordfish, great sea turtle and sea serpent. Each has its own attacks, which can be seen
   coming and avoided, and loot that fits it and is different every time; several work as bosses. In the editor under **Animals: hostile** and
   **Sea creatures** (marked NEW), with all the settings of Raft's animals ([guide 5.1](docs/GUIDE.md#51-creatures)).
+- **Monster gear** (players): the new monsters leave materials that nothing else gives, and a blueprint on the first one you beat. Study
+  it at Raft's own research table and make shell armour (the whole set hurts whatever hits you), runner's boots (10 % faster), spring
+  boots (10 % higher), an eel lamp that needs no battery, batteries from storm gel, a long bill sword or a serpent suit (swims 10 %
+  faster, breath 10 % longer). Everything wears out with use, as in Raft. Also six new meats to cook, and the heads of five monsters
+  to wear. In a world without some of these monsters, or with one that never comes back, a rare barrel brings their things ([guide 5.1](docs/GUIDE.md#51-creatures)).
+- **Blueprints can't be missed any more** (players and island makers): when the raft has sailed on from an island and a
+  blueprint of it was never found, a **blue barrel** with a rolled drawing on it drifts by with it some minutes later. If it
+  gets past you another comes, until somebody has the blueprint. For every island, in all storylines and in your own
+  ones, and for Raft's own story islands in a world with a main story ([guide 5.3](docs/GUIDE.md#53-chests-and-loot)).
 - **19 new extra upgrades** (players): for the hand a deep metal detector (beeps twice as often), a long shovel, a long
   sweep net and sharp shears (reach half again as far), a rapid net launcher, a sturdy fishing rod, a quick hook and a
   hardened spear; for the raft a reinforced small storage and storage box (half as many slots again), a quick grill, an
@@ -64,6 +73,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   and stairs up. New worlds get it; on a raft you already have, move the Receiver and the antennas one floor up.
 - **Fixed: Preview notebook wasn't a safe place to read** (island makers): the shark ate the small raft under you. No shark
   comes there now, and hunger, thirst and health stay full.
+- **New monsters in the other 15 storylines too** (players): 53 of their islands got some of the new monsters, 67 in all and more
+  than half of them in the sea. Mostly they are extra, sometimes one takes the place of an animal that was there, also where a
+  quest asks you to beat it. So monster gear can be found in every storyline.
 - **New monsters on 48 islands of the library** (players): almost two in three of the islands that had monsters got some
   of the new ones in place of old: giant scorpions round Dunecrown's pyramids, a silverback under the mangoes, a lion
   loose from the circus and another at the crashed plane of Kestrel Strand, giant crabs asleep on Coral Runway, King

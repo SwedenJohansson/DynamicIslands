@@ -59,7 +59,7 @@ namespace DynamicIslands
 				bool first = true;
 				foreach (MonsterAttack a in b.Kind.Attacks)
 				{
-					if (a.Boss) continue;
+					if (a.Boss && !(a.Reach == MonsterReach.Coil && b.IsBoss) || a.Reach == MonsterReach.None && a.Weight <= 0f) continue;
 					yield return EnsureAlive();
 					int from = recFrame;
 					monsterFilm = FilmOn;
@@ -69,6 +69,13 @@ namespace DynamicIslands
 						MonsterStand(me, b, MonsterOpen(b, 5.5f * Mathf.Max(1f, b.Scale))); FilmFace(me, b); yield return new WaitForSeconds(0.8f);
 						yield return FilmOn(b); b.Brain.Force(a.Act);
 						for (float t = 0f; t < b.Moves.Acts[a.Act].Length && b != null; t += Time.deltaTime) { KeepAlive(me); yield return null; }
+					}
+					else if (a.Reach == MonsterReach.Coil)
+					{
+						// (a boss coils round the player and lets go)
+						Vector3 feet = MonsterOpen(b, a.To * 0.5f * b.Scale); feet.y = b.Middle.y - 0.9f; MonsterStand(me, b, feet + Vector3.up * (me.transform.position.y - me.FeetPosition.y)); FilmFace(me, b); yield return new WaitForSeconds(0.8f);
+						yield return FilmOn(b); if (!b.Brain.Force(a.Act)) Log("  film: the coil doesn't start");
+						for (float t = 0f; t < b.Moves.Acts[a.Act].Length + 0.8f && b != null; t += Time.deltaTime) { KeepAlive(me); yield return null; }
 					}
 					else yield return MonsterTrial(me, b, a, first && (a.Reach == MonsterReach.Dash || a.Reach == MonsterReach.Landing || a.Reach == MonsterReach.Line) || a.Reach == MonsterReach.Ring, false, (x, d) => { });
 					monsterFilm = null;
@@ -195,7 +202,7 @@ namespace DynamicIslands
 
 		static Vector3 FilmFrom(MonsterBody b, Vector3 look, Vector3 side)
 		{
-			Vector3 p = look + side * filmFar + Vector3.up * filmUp; if (!MonsterWet(b)) p.y = Mathf.Max(p.y, b.OnGround(p).y + 0.6f); return p;
+			Vector3 p = look + side * filmFar + Vector3.up * filmUp; if (MonsterWet(b)) p.y = Mathf.Min(p.y, -1.2f); else p.y = Mathf.Max(p.y, b.OnGround(p).y + 0.6f); return p; // (a swimmer from under the surface)
 		}
 	}
 }

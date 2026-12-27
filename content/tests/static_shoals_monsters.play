@@ -1,0 +1,12 @@
+# Static Shoals: the new monsters of 12-27 (CIPlay static_shoals_monsters): made by plays15.py from swap15.json
+island Static Shoals
+offset -4.6583 3.0912
+weather Calm
+hour 12
+at 77.7 54.3 h=-4.7
+wait 1
+expect animals Storm jelly 2
+wait 3
+picture mon_static_shoals_1 77.7 -4.0 54.3 72.0 -5.2 60.0 aim=Storm_jelly light
+kill Storm jelly
+expect animals Storm jelly 0

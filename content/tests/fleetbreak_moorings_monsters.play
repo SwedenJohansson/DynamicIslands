@@ -1,0 +1,15 @@
+# Fleetbreak Moorings: the new monsters of 12-27 (CIPlay fleetbreak_moorings_monsters): made by plays15.py from swap15.json
+island Fleetbreak Moorings
+offset 0.1535 -0.2791
+weather Calm
+hour 12
+at -11.9 13.9
+wait 1
+expect animals Silverback 1
+wait 3
+picture mon_fleetbreak_moorings_1 -7.7 +2.2 9.7 -2.0 +1 4.0 aim=Silverback light
+at -6.2 8.2
+wait 6
+expect animalsmoved Silverback 1
+kill Silverback
+expect animals Silverback 0

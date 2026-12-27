@@ -1,0 +1,15 @@
+# Shelter Atoll: the new monsters of 12-27 (CIPlay shelter_atoll_monsters): made by plays15.py from swap15.json
+island Shelter Atoll
+offset 21.2479 6.9145
+weather Calm
+hour 12
+at -53.7 30.3 h=-5.2
+wait 1
+expect animals Hammer shrimp 1
+wait 3
+picture mon_shelter_atoll_1 -53.7 -4.5 30.3 -48.0 -5.7 36.0 aim=Hammer_shrimp light
+at -52.2 31.8 h=-5.4
+wait 6
+expect animalsmoved Hammer shrimp 1
+kill Hammer shrimp
+expect animals Hammer shrimp 0

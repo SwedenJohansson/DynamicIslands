@@ -169,6 +169,8 @@ scatter "Banana_Bush_2" 9 at 0 0 r=91.0 seed=4313 free=3
 # --- Raft's finds in the shallows round the island (lib_sea) ----------------------------------------
 call shallows r=150 deep=5 n=3
 
+place Creature_StormJelly nmjellies at 52 -40 ground y=3
+prop nmjellies creature.count=2
 info title=The Drowned Metropolis
 info author=Custom Islands
 info description=Meridian, a city the sea took: skyscraper crowns over a shallow sea, a wrecked ferry, the mayor's penthouse on a sloping roof, council offices on the sea floor - and in the Spire's foundations, the Lantern Lord. Three keycards open the city vault on the Meridian Tower.

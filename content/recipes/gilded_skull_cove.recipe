@@ -247,6 +247,8 @@ loot gsseacavechest TradeToken*3;Glass*2;Rope*3;MetalIngot*2
 # --- Raft's finds in the shallows round the island (sand, clay, stones, ores, scrap - every Raft island has them): lib_sea
 call shallows r=60 deep=5
 
+place Creature_Swordfish nmswordfish at 44 40 ground y=2.5
+prop nmswordfish creature.count=1
 info title=Gilded Skull Cove
 info author=Custom Islands
 info description=Two jungle peaks over a small cove, like the brows of a skull: a pirate captain's camp on the beach, her ship sunk in the cove's mouth, and somewhere on the saddle her hoard. She tore the map in three - find the pieces, read the verse, move the stones and dig.

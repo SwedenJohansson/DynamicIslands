@@ -90,5 +90,7 @@ open Salt case
 expect shown ambushzone
 zone ambush
 wait 2
-kill Hyena
+picture mon_the_sleet_kilns_1 4 +2.2 -50 -10 +1 -38 aim=Frosthorn light
+expect animals Frosthorn 1
+kill Frosthorn
 expect done

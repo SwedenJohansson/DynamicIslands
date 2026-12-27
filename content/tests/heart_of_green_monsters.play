@@ -1,0 +1,15 @@
+# The Heart of Green: the new monsters of 12-27 (CIPlay heart_of_green_monsters): made by plays15.py from swap15.json
+island The Heart of Green
+offset -0.1674 0.1611
+weather Calm
+hour 12
+at -21.9 -14.1
+wait 1
+expect animals Dusk moth 2
+wait 3
+picture mon_heart_of_green_1 -17.7 +2.2 -18.3 -12.0 +1 -24.0 aim=Dusk_moth light
+at -16.2 -19.8
+wait 6
+expect animalsmoved Dusk moth 1
+kill Dusk moth
+expect animals Dusk moth 0

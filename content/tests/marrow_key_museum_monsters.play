@@ -1,0 +1,15 @@
+# Marrow Key Museum: the new monsters of 12-27 (CIPlay marrow_key_museum_monsters): made by plays15.py from swap15.json
+island Marrow Key Museum
+offset 0 0
+weather Calm
+hour 12
+at -64.6 83.1 h=-6.3
+wait 1
+expect animals Giant octopus 1
+wait 3
+picture mon_marrow_key_museum_1 -64.6 -5.6 83.1 -72.0 -6.8 80.0 aim=Giant_octopus light
+at -66.5 82.3 h=-6.5
+wait 6
+expect animalsmoved Giant octopus 1
+kill Giant octopus
+expect animals Giant octopus 0

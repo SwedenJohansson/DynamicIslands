@@ -382,6 +382,8 @@ note ssspares Relay spares crate | FLEET - MAST SPARES. Valves, wire, a spare in
 loot ssspares CopperIngot*2;Scrap*3;Rope*1;Battery*1
 
 # --- Settings, story items, notes, behaviours, quest ----------------------------------------------------------------
+place Creature_StormJelly nmjellies at 72 60 ground y=3
+prop nmjellies creature.count=2
 info title=Static Shoals
 info author=Custom Islands
 info description=Two sand bars under a sky that never clears, four radio masts strung with cable shouting static on every band, and the Fleet's last radio barge beached on the main bar.

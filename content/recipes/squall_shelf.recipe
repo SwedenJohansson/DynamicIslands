@@ -137,6 +137,8 @@ scatter CaravanIsland_SmallRock_1 24 at 0 0 r=55 seed=13302 free=3 ground y=-0.6
 scatter "Pickup_Landmark_BerryBush" 6 at 0 0 r=55 seed=13303 free=3
 
 # --- Settings, notes, behaviours, quest ----------------------------------------------------------------------------------
+place Creature_Swordfish nmswordfish at -36 64 ground y=2.5
+prop nmswordfish creature.count=1
 info title=Squall Shelf
 info author=Custom Islands
 info description=A low ice shelf the storms keep pushing back into the lanes: one tent, a stranded traveller's cache, a llama off its tether and a bear that smells food. It comes back every nine days. The side island of The Frozen Horizon.

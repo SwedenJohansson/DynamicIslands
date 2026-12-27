@@ -1,0 +1,12 @@
+# Saltmarsh Ferry: the new monsters of 12-27 (CIPlay saltmarsh_ferry_monsters): made by plays15.py from swap15.json
+island Saltmarsh Ferry
+offset 0.0301 -0.0455
+weather Calm
+hour 12
+at -22.1 -41.9
+wait 1
+expect animals Giant toad 1
+wait 3
+picture mon_saltmarsh_ferry_1 -26.3 +2.2 -37.7 -32.0 +1 -32.0 aim=Giant_toad light
+kill Giant toad
+expect animals Giant toad 0

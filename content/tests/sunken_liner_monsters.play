@@ -1,0 +1,15 @@
+# The Sunken Liner: the new monsters of 12-27 (CIPlay sunken_liner_monsters): made by plays15.py from swap15.json
+island The Sunken Liner
+offset -4.573 -4.058
+weather Calm
+hour 12
+at -56.6 63.1 h=-5.7
+wait 1
+expect animals Giant octopus 1
+wait 3
+picture mon_sunken_liner_1 -56.6 -5.0 63.1 -64.0 -6.4 60.0 aim=Giant_octopus light
+at -58.5 62.3 h=-6.1
+wait 6
+expect animalsmoved Giant octopus 1
+kill Giant octopus
+expect animals Giant octopus 0

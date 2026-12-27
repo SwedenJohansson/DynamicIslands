@@ -3,7 +3,7 @@
 # turbine hall, pipes up the slope - and three relief valves stuck open on its flanks, the pressure rising. Quest
 # "Pressure" (17 steps): the camp, the engineer's warning, the three valves one by one (the west plateau, the south-east
 # spur, the north shoulder where the stone birds' matriarch nests - reached, she driven off, then its valve), the turbine
-# hall reached and its roaches, the plant's store opened (the machete's, the biofuel refiner's, the fuel tank's and the
+# hall reached and its cave crawlers, the plant's store opened (the machete's, the biofuel refiner's, the fuel tank's and the
 # fuel pipe's blueprints).
 # RAFT2 10-26 (1-hour pass): the ash flats' secrets - Slag Cave (south-east), the old survey hut (east) where Tomas Reyes waits (a lamp puzzle), a survey plane on the north-west flats, a jump course (north), the slag-heap maze (east), five obsidian shards (a set), a buried cache
 #
@@ -79,7 +79,7 @@ place Placeable_Flag_03 - at -18 44 ground
 place Zone_Trigger camp at -10 47 h=4.4
 
 # --- The turbine hall at the volcano's foot: one of the radio tower's rooms, its machines, the plant's store - and the
-# roaches; the pipes up the slope behind it ---------------------------------------------------------------------------
+# cave crawlers; the pipes up the slope behind it ---------------------------------------------------------------------------
 # (turned round: its door in the front wall, facing the camp - a door in a back wall stays shut)
 push at 0 31.5 h=3.6 yaw=180
 call rt_storey f2=RT_WallDoor1 f1=RT_WallWindow1 l2=RT_WallWindow1 r2=RT_WallWindow1 b1=RT_WallWindowBroken1
@@ -91,7 +91,7 @@ place Locker plantstore at -5.4 2.6 sit yaw=90
 place "Table Office" - at -1.4 3.3 sit yaw=180
 pop
 place Zone_Trigger hall at 3 31.5 h=4.6
-place Creature_Roach roaches at 3 30.5 h=3.8
+place Creature_CaveCrawler roaches at 3 30.5 h=3.8
 place VP_ConcretePipe02 - at 10.5 33 ground yaw=0
 place VP_ConcretePipe02 - at 12.5 29 ground yaw=15
 place VP_ConcretePipe01 - at 9 38 ground yaw=40
@@ -373,7 +373,7 @@ island on.arrive=message||A black volcano breathing steam, tents on the ash, a h
 
 story valvetag|Valve tag|quest:Varuna_CraneKey|The brass tag from a relief valve, taken once it was shut - the plant's store opens to all three.
 
-note engineerswarning Engineer's warning | FRONTIER CORPS - STATION THREE - CINDERFALL PLANT\n\nPRESSURE RISING. The three relief valves are stuck open - one on the high plateau, one on the rocky spur across the plain, one on the shoulder up the ramp, where the stone birds nest.\n\nShut each by its wheel and bring me its brass tag: the plant's store opens to the three tags. The roaches have the turbine hall - mind your boots.\n\nThe Corps went on to the Sunken Archive. The machete is in the store - you'll want it there.
+note engineerswarning Engineer's warning | FRONTIER CORPS - STATION THREE - CINDERFALL PLANT\n\nPRESSURE RISING. The three relief valves are stuck open - one on the high plateau, one on the rocky spur across the plain, one on the shoulder up the ramp, where the stone birds nest.\n\nShut each by its wheel and bring me its brass tag: the plant's store opens to the three tags. The cave crawlers have the turbine hall - mind your boots.\n\nThe Corps went on to the Sunken Archive. The machete is in the store - you'll want it there.
 note plantstore Plant store | The plant's store: the machete, the plans for a biofuel refiner, a fuel tank and fuel pipes - all a raft needs to run on its own fuel.
 loot plantstore Blueprint_Machete*1;Blueprint_BiofuelExtractor*1;Blueprint_Fueltank*1;Blueprint_Pipe_Fuel*1;Scrap*6;ExplosiveGoo*3
 prop plantstore loot.refill=0
@@ -401,11 +401,11 @@ prop camp zone.radius=8
 prop camp zone.message=The workers' camp: three tents, a cold campfire - and nobody.
 prop hall zone.id=hall
 prop hall zone.radius=5
-prop hall zone.message=The turbine hall - and roaches pouring out of the machines!
+prop hall zone.message=The turbine hall - and cave crawlers pouring out of the machines!
 prop nest zone.id=nest
 prop nest zone.radius=6
 prop nest zone.message=The north shoulder: the third valve - and a huge stone bird rising from her nest beside it!
-prop roaches creature.count=3
+prop roaches creature.count=2
 prop roaches creature.respawn=0
 prop roaches creature.zone=hall
 prop matriarch creature.count=1
@@ -444,7 +444,7 @@ step reach|nest|1|Take the ramp up to the shoulder where the stone birds nest
 step kill|Screecher|1|Drive off the stone birds' matriarch by the third valve
 step collect|story:valvetag|3|Shut the last valve - three brass tags, and the hiss dies
 step reach|hall|1|Go down to the turbine hall at the volcano's foot
-step kill|Roach|3|Clear the roaches out of the turbine hall
+step kill|Cave crawler|2|Clear the cave crawlers out of the turbine hall
 step talk|Forgekeeper Johnny|1|Talk to Forgekeeper Johnny at the ruined house on the ash plain
 step reach|cf_cave|1|Find Slag Cave, the cave mouth in the rocks by the shore
 step open|Slag Cave chest|1|Open the chest at the back of Slag Cave
@@ -460,8 +460,8 @@ quest reward=Plank*8;Scrap*6;Rope*2
 call treasure x=0 z=0 r=40 n=1 seed=8829
 prop treasure8829 treasure.loot=TitaniumOre*3
 # Puffer fish off the shore (explosive goo)
-place Creature_PufferFish puffers at 0 92 h=-3
-prop puffers creature.count=3
+place Creature_Swordfish puffers at -16 104 ground y=2.5
+prop puffers creature.count=1
 
 # --- Raft's vehicles (VI4, 2026-10-23): parked on open ground, clear of paths and quest objects ---
 place VP_Excavator - at -15 36 ground sit yaw=90

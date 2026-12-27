@@ -297,6 +297,8 @@ call hw_machine x=0 z=18 yaw=180 al=cs_machine nm="Salt blower" obj=RT_PowerBox 
 call hw_note x=-2.6 z=19.2 yaw=200 al=cs_hint
 
 # --- Settings, story items, notes, behaviours, quest ----------------------------------------------------------------
+place Creature_StrawMan nmstrawman at -56 -4 ground
+prop nmstrawman creature.count=1
 info title=Cirrus Silo Farm
 info author=Custom Islands
 info description=Nimbus Works' second station: a grass island in a steady drizzle, six galvanised silos of cloud-seeding salt, a farmhouse and a goat pen - and the farmer Teo, who never left. The second island of The Rainmakers. Raft-sized: high ground, a cave, a ruined house where Marta Hollis still lives, a crashed plane and secrets off the path.

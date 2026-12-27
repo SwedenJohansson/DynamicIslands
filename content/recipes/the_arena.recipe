@@ -5,10 +5,10 @@
 #   plain that runs down to the south beach; on the plain the arena: a meadow with a great canopy of supplies in its middle, a lake
 #   dug down to the sea's level west of it with an islet, the wardens' control room cut into the south-west peak's flank.
 # The contest still runs on its own, though the gamewardens left long ago: step onto a starting plate and the horn sounds.
-# Three rounds - boars, hounds, a champion - with supplies under the great canopy and a last gift on the lake's islet holding
+# Three rounds - boars, lion, a champion - with supplies under the great canopy and a last gift on the lake's islet holding
 # a warden's pass. When the champion falls, a door opens in the peak.
 # Quest "The Games Run On" (21 steps): the shore, the rules, the starting plate (round one), the boars, the canopy's crate,
-# a contestant's diary, round two's hounds, the gift on the islet (warden's pass), the champion, the hidden door, the
+# a contestant's diary, round two's lion, the gift on the islet (warden's pass), the champion, the hidden door, the
 # warden's log, the master console, the prize vault (titanium sword, leather armour, zipline tool blueprint).
 #
 # Built by the recipe player (CIRecipe the_arena) through the editor's own operations.
@@ -119,10 +119,10 @@ place RT_Camera cams at -4 -58 y=6.2 yaw=44
 place RT_Floodlight - at -1 -11 ground scale=2.2 yaw=149
 place RT_Floodlight - at 36 -12 ground scale=2.2 yaw=-141
 
-# --- The rounds, hidden at the meadow's edges till the horn calls them: the boars east, the hounds south-east, the
+# --- The rounds, hidden at the meadow's edges till the horn calls them: the boars east, the lion south-east, the
 # champion in the valley between the peaks; the champion's music over the meadow -----------------------------------------
 place Creature_Boar round1 at 36 -30 ground
-place Creature_Hyena round2 at 38 -52 ground
+place Creature_Lion round2 at 38 -52 ground
 place Creature_Bear champion at 15 -17 ground
 place Zone_Sound finalmusic at 15 -38 y=3
 
@@ -416,14 +416,14 @@ story wardenpass|Gamewarden's pass|quest:Tangaroa_KeyCard|A gamewarden's pass on
 story prizekey|Prize vault key|quest:Caravan_KeyMayor|The prize vault's key, from the master console.
 
 note rules Rules of the Arena | THE ARENA - RULES\n\n1. The games begin when a contestant steps onto a starting plate.\n2. There are three rounds. Survive each.\n3. The canopy holds supplies for those quick enough.\n4. A gift may fall from the sky for the worthy.\n5. The champion of the final round must fall.\n6. There is no rule six.\n\n- The Gamewardens (who are always watching)
-note diary A contestant's diary | Day 2. The canopy, the boars, the run. Got a knife from the crates.\nDay 3. The hounds came at dusk.\nDay 4. I saw a warden - a man with a pass on a lanyard - walking out of the peak above the lake. There is a DOOR in the rock up there. It only opens when the games end.\nDay 5. The champion is a bear. A BEAR.\nDay 6. If you're reading this, I never got the pass. They drop it in the last gift before the final round - on the islet in the lake.\n- Pia
+note diary A contestant's diary | Day 2. The canopy, the boars, the run. Got a knife from the crates.\nDay 3. The lion came at dusk.\nDay 4. I saw a warden - a man with a pass on a lanyard - walking out of the peak above the lake. There is a DOOR in the rock up there. It only opens when the games end.\nDay 5. The champion is a bear. A BEAR.\nDay 6. If you're reading this, I never got the pass. They drop it in the last gift before the final round - on the islet in the lake.\n- Pia
 note wardenlog Gamewarden's log | ARENA CONTROL - SEASON 19\n\nStatus: running on automatic.\nThe wardens have left. The games run on their own until somebody shuts them down at the master console with a warden's pass.\nThe prize vault opens to the console's key.\n\nWhoever reads this has won. There is nobody left to congratulate you.
 note horncrate Canopy supply crate | The canopy's crate: whatever a contestant can grab in ten seconds - a spear, bandages, food.
 loot horncrate Spear_Scrap*1;HealingSalve*2;Cooked_GenericMeat*2;Rope*2
 prop horncrate loot.refill=0
 prop horncrate if.open=signal|round1
 prop horncrate else.open=message||The crate is chained. Rule three: supplies for those quick enough - after round one.
-prop horncrate on.open=message||Supplies! And somewhere a horn: twenty seconds to round two.\nwait|20\nshow|round2\nsound||event:/crafting/horns/air\nmessage||ROUND TWO - the hounds!
+prop horncrate on.open=message||Supplies! And somewhere a horn: twenty seconds to round two.\nwait|20\nshow|round2\nsound||event:/crafting/horns/air\nmessage||ROUND TWO - the lion!
 note supplydrop Supply drop | A crate on the islet under a sky-blue chute: a gamewarden's pass on a lanyard, a water flask, a note: "For the worthy." As you lift the pass, the horn sounds once, long.
 loot supplydrop story:wardenpass*1;PlasticBottle_Water*2
 prop supplydrop loot.refill=0
@@ -470,7 +470,7 @@ prop round1 creature.respawn=0
 prop round1 on.defeat=signal||round1\nsound||event:/crafting/horns/air\nmessage||The horn: round one is over. The chain on the canopy's crate falls away.
 prop round2 obj.name=round2
 prop round2 beh.hidden=1
-prop round2 creature.count=4
+prop round2 creature.count=1
 prop round2 creature.respawn=0
 prop round2 on.defeat=show|supplydrop\nsound||event:/crafting/horns/air\nmessage||The horn: round two is over. Something drops out of the sky onto the lake's islet - a gift for the worthy.
 prop supplydrop obj.name=supplydrop
@@ -551,7 +551,7 @@ step reach|ring|1|Step onto a starting plate round the great canopy
 step kill|Warthog|4|Round one: survive the boars
 step open|Canopy supply crate|1|Open the supply crate under the great canopy
 step read|A contestant's diary|1|Find last year's contestant's diary in the woods by the lake
-step kill|Hyena|4|Round two: the hounds
+step kill|Lion|1|Round two: the lion
 step collect|story:wardenpass|1|Swim to the gift crate on the lake's islet for the warden's pass
 step kill|Bear|1|The final round: the champion
 step reach|controlroom|1|Find the door that opened in the peak

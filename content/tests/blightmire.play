@@ -34,8 +34,8 @@ expect shown marshstation
 open Marsh station locker
 wait 3
 expect step 7
-kill Warthog
-expect animals Warthog 0
+kill Giant toad
+expect animals Giant toad 0
 expect step 8
 use root3
 expect story burnt 3

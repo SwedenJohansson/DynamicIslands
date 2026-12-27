@@ -374,6 +374,11 @@ The builder of an island can give it much more than land (see [section 5](#5-mak
   trash cubes and trade coins, and any of Raft's story blueprints you missed). Tangaroa's vending machine sells
   Tangaroa's plants for its tokens. Both keep their stock with the world, the same for every player
   ([5.3](#53-chests-and-loot)).
+- **Blueprints you left behind come after you:** when you have sailed on from an island and one of its blueprints was
+  never found, a **blue barrel** with a rolled drawing on it comes drifting towards the raft some minutes later, and a
+  message says which blueprint is in it. Fish it out like any barrel. If it gets past you another one comes, until
+  somebody on the raft has the blueprint, so none can be missed for good. (The details are in
+  [5.3](#53-chests-and-loot).)
 
 ![Reading a note](images/world-note.jpg)
 *A note found on an island ("Warthogs live here. Bring a spear."), its title in Raft's lettering and its text on Raft's light tan, as the journal shows its pages. Press E, Tab or Esc to close it.*
@@ -1724,6 +1729,41 @@ damage, speed, size, respawn, zone, colour, boss phase. Every attack shows befor
 things out of a list that fits it. A stone giant gives stone and often ore, a frosthorn hide and wool, a snapvine leaves and
 seeds, a silverback fruit, a giant toad whatever it has swallowed. All players see the same things on the same body.
 
+#### Monster gear
+
+Twelve of the monsters also carry a **material** that nothing else in the sea gives, and things can be made of it.
+
+1. **Beat one.** Its material is on the body: 1 or 2 on a normal one, 3 to 5 on a boss. On the first one you beat is a **blueprint** too,
+   and on every one after it until somebody has picked one up.
+2. **Pick the blueprint up.** Raft's own **research table** then shows the recipe, for everyone in the world. Until then it isn't shown
+   anywhere, as with Raft's own blueprints.
+3. **Study the things it is made of** at the same table and learn it there. Then it is in the crafting menu.
+
+| Material | From | What is made of it |
+|---|---|---|
+| **Shell plate** | giant crab, giant scorpion, hammer shrimp, great sea turtle, cave crawler | **Shell helmet, shell armor, shell greaves:** as strong as studded leather. With all three on, whatever hits you is hurt too (5) |
+| **Thick hide** | lion, crocodile, silverback, frosthorn, warhorse | **Runner's boots:** you run 10 % faster |
+| **Spring sinew** | giant toad | **Spring boots:** you jump 10 % higher |
+| **Glow organ** | lantern eel | **Eel lamp:** a head light that needs no battery. It shines less than Raft's own |
+| **Storm gel** | storm jelly | An ordinary **battery**, out of storm gel, copper and plastic. Raft's own recipe stays as it is |
+| **Sword bill** | swordfish | **Bill sword:** hits as hard as the titanium sword, from half again as far |
+| **Serpent scale** | sea serpent | **Serpent suit:** you swim 10 % faster and your breath lasts 10 % longer |
+
+**All of it wears out** as Raft's things do: armour by being hit, the runner's boots by running, the spring boots by jumping, the
+serpent suit by swimming, the lamp while it is lit, the sword with each hit. Head, chest and feet hold one thing each, so you choose:
+the spring boots or the runner's boots, the serpent suit or the shell armor.
+
+**New meats:** crab legs, crocodile steaks, toad legs, eel fillets, swordfish steaks and serpent steaks. They cook on every grill that
+takes Raft's own meat.
+
+**Heads to wear:** now and then (about one in five) the head of a lion, frosthorn, crocodile, silverback or sea serpent can be taken, and
+a boss always has it. They go on your own head and are for looks only.
+
+**No such monster in your world, or only one that never comes back?** Then its material and blueprint still turn up, but rarely: about one drifting barrel in fifty is
+hung with shells and spikes and has something of it inside. That goes for worlds with custom islands or a storyline.
+
+Island makers can put all of these in chests and trades too, like any other item.
+
 As a **boss** (size ×1.5 or so, more health, a **boss phase**) the giant crab, lion, frosthorn, stone giant, warhorse, straw man,
 crocodile, giant scorpion, silverback, hammer shrimp, giant octopus and sea serpent fit best; in their boss phase all of them attack faster, and the straw man, the giant
 scorpion, the silverback, the hammer shrimp, the giant octopus and the sea serpent get an attack more. Health ×3.5 to ×5 is a
@@ -1811,6 +1851,15 @@ yet (6 trash cubes each, one each), so a missed blueprint can always be had late
 the player already has. Each store keeps its own stock: what is sold is saved with the world and is the same for every
 player (buying together works: a joined player's purchase goes through the host). Put it on the ground (**Ground**), on
 a flat open spot with room in front of the counter. In an island recipe: `store [alias] at x z ground`.
+
+**Blueprints left behind (blue barrels).** Every blueprint an island gives comes back if the players miss it: nothing
+has to be set, it works for every island in a world. The raft must have been away from the island (more than 350 m from
+its shore) for 8 minutes, or 40 minutes while the island's quest isn't done, since the blueprint may be its reward.
+Then the blueprints that nobody has learned, no player carries and no storage holds come one at a time, each in one of
+Raft's own drifting barrels: blue, with a rolled drawing on the lid. They come at least 4 minutes apart, again and
+again, until somebody has the blueprint. Never before the players have been at the island, so a storyline's order
+stays. In a world with a main story, Raft's own story islands do the same. `BlueprintBarrels` in the console lists what
+is left behind now.
 
 **Raft's vending machine (Tangaroa's).** The **Islands** list also has **VendingMachine**: the vending machine of
 Tangaroa's glass domes, and in a world it **works** as there. Its six buttons sell Raft's goods at Raft's prices: two
@@ -2061,7 +2110,8 @@ blueprints first; empty = any of Raft's story blueprints). A player has it when 
 learned it at the research table, and the step counts while that player is at the island. So put the blueprint on the
 island (a chest's loot, or lying about) and the step asks the player to find it. A player who missed it - or learned it
 somewhere else - is not stuck: learned counts too, and every **Raft store** (5.3) sells the story blueprints a player
-hasn't got, one of each, for 6 trash cubes. Check and the plan checker say when a blueprint step names a blueprint
+hasn't got, one of each, for 6 trash cubes. What is still missing when the raft sails on comes after it in a blue
+barrel (5.3). Check and the plan checker say when a blueprint step names a blueprint
 Raft doesn't have, or one no island of the plan gives.
 
 **Collect and find-pages steps** count what the whole crew holds, and finish while a player is at the island - so the
@@ -4743,6 +4793,7 @@ Press **F10** for RML's console.
 | `UpgradeTable` | World | The upgrade research table (option Extra upgrades): what this world has researched and learned there |
 | `RogueShark` / `RogueShark spawn` / `RogueShark giant` | World | The rogue shark (option Rogue shark): alive or not, giant or not, and the day before which none comes / one now, or a giant one now (host) |
 | `Barrels` / `Barrels roll <index> [<to>]` | World | The barrels in the sea now and which are silver or golden (option Silver & golden barrels) / what the barrel with that index is in this world (with `<to>`: the silver and golden ones in the range) |
+| `BlueprintBarrels` | World (host) | The blueprints left behind on islands the players have been to, and the blue barrels in the sea that carry one |
 | `StormSeas` / `StormSeas break` | World | The weather now, the raft's rocking, the storms counted, the floors broken and the edge foundations (option Storm seas) / (host, for tests) break an edge floor now |
 | `StormDays` / `StormDays roll <from> <to>` | World | Whether today is a storm day, the next one, the weather and the shark's factor (option Storm days) / the storm days between two days |
 | `GlowSea` / `GlowSea roll <from> <to>` | World | Whether tonight glows, the next glowing night, the glow and the fishing wait's factor (option Bioluminescent sea) / the glowing nights between two days |

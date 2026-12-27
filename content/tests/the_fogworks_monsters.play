@@ -1,0 +1,12 @@
+# The Fogworks: the new monsters of 12-27 (CIPlay the_fogworks_monsters): made by plays15.py from swap15.json
+island The Fogworks
+offset -0.3076 13.3254
+weather Calm
+hour 12
+at 3.4 112.9 h=-4.3
+wait 1
+expect animals Storm jelly 2
+wait 3
+picture mon_the_fogworks_1 3.4 -3.6 112.9 -4.0 -4.8 116.0 aim=Storm_jelly light
+kill Storm jelly
+expect animals Storm jelly 0

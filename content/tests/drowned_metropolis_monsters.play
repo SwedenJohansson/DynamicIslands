@@ -1,0 +1,12 @@
+# The Drowned Metropolis: the new monsters of 12-27 (CIPlay drowned_metropolis_monsters): made by plays15.py from swap15.json
+island The Drowned Metropolis
+offset -14.0833 7.0994
+weather Calm
+hour 12
+at 55.1 -47.4 h=-2.6
+wait 1
+expect animals Storm jelly 2
+wait 3
+picture mon_drowned_metropolis_1 55.1 -1.9 -47.4 52.0 -3.1 -40.0 aim=Storm_jelly light
+kill Storm jelly
+expect animals Storm jelly 0

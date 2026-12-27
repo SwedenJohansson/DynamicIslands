@@ -21,7 +21,8 @@ namespace DynamicIslands
 
 		static IEnumerator MonsterMeadow(string island, Action<bool> done)
 		{
-			for (float w = 0f; w < 60f && !(LoadSceneManager.IsGameSceneLoaded && WorldDirector.WorldHandled); w += Time.unscaledDeltaTime) yield return null;
+			// (WorldHandled is the host's: a joined player waited the whole minute here, beside the monster of the test before, and was dead when its own began)
+			for (float w = 0f; w < 60f && !(LoadSceneManager.IsGameSceneLoaded && (Raft_Network.IsHost ? WorldDirector.WorldHandled : IslandWorldState.Islands.Any(x => x.HostName == island && x.Root != null))); w += Time.unscaledDeltaTime) yield return null;
 			monsterEntry = IslandWorldState.Islands.FirstOrDefault(x => x.HostName == island && x.Root != null);
 			if (monsterEntry == null && Raft_Network.IsHost)
 			{
@@ -95,15 +96,17 @@ namespace DynamicIslands
 
 		static IEnumerator MonsterPicture(MonsterBody b, string what, float angle = 35f, float far = 2.3f, float up = 0.55f)
 		{
-			float size = Mathf.Max(b.Kind.Length, b.Kind.Height) * b.Scale; Vector3 look = b.Kind.Water ? b.transform.position + Vector3.up * (b.Kind.High - b.Kind.Low) * 0.5f * b.Scale : b.transform.position + Vector3.up * b.Kind.Height * 0.45f * b.Scale, from = look; int least = int.MaxValue;
+			bool wet = MonsterWet(b); float size = Mathf.Max(b.Kind.Length, b.Kind.Height) * b.Scale; if (wet) size = Mathf.Min(size, 5f); Vector3 look = b.Kind.Water ? b.transform.position + Vector3.up * (b.Kind.High - b.Kind.Low) * 0.5f * b.Scale : b.transform.position + Vector3.up * b.Kind.Height * 0.45f * b.Scale, from = look; int least = int.MaxValue;
 			// (from the side with the fewest plants in the way)
 			Renderer[] things = monsterEntry != null && monsterEntry.Root != null ? monsterEntry.Root.GetComponentsInChildren<Renderer>().Where(r => r.bounds.size.magnitude < 14f && (r.bounds.center - look).magnitude < size * far + 8f && !r.transform.IsChildOf(b.transform)).ToArray() : new Renderer[0];
 			foreach (float a in new[] { angle, -angle, angle + 25f, -angle - 25f, angle * 0.4f, -angle * 0.4f, 180f - angle, angle - 180f })
 			{
-				Vector3 p = look + Quaternion.AngleAxis(a, Vector3.up) * b.Holder.forward * size * far * 0.75f + Vector3.up * size * up; var ray = new Ray(p, look - p); float way = (look - p).magnitude; int n = things.Count(r => { float at; return r.bounds.Contains(p) || (r.bounds.IntersectRay(ray, out at) && at < way * 0.85f); });
+				Vector3 p = look + Quaternion.AngleAxis(a, Vector3.up) * b.Holder.forward * size * far * 0.75f + Vector3.up * size * up; if (wet) { RaycastHit bed; p.y = Mathf.Min(p.y, -1.6f); if (Physics.Raycast(new Vector3(p.x, 0f, p.z), Vector3.down, out bed, 40f, (int)LayerMasks.MASK_GroundMask_NonRaft | (1 << IslandSpawner.TerrainLayer), QueryTriggerInteraction.Ignore)) { if (bed.point.y > -2.3f) continue; p.y = Mathf.Max(p.y, bed.point.y + 0.6f); } } var ray = new Ray(p, look - p); float way = (look - p).magnitude; int n = things.Count(r => { float at; return r.bounds.Contains(p) || (r.bounds.IntersectRay(ray, out at) && at < way * 0.85f); });
 				if (n < least) { least = n; from = p; } if (n == 0) break;
 			}
-			if (!MonsterWet(b)) from.y = Mathf.Max(from.y, b.OnGround(from).y + 0.4f);
+			if (least == int.MaxValue) from = look + b.Holder.right * size + Vector3.up * 0.8f; // (shallow all round)
+			// (a long swimmer from near by and from under the surface: from 17 m away and 5 m up only the sea was seen, 12-27)
+			if (!wet) from.y = Mathf.Max(from.y, b.OnGround(from).y + 0.4f);
 			// (time nearly stands still meanwhile: the picture shows the moment it was asked for)
 			MonsterClock(0.01f); yield return PlayPicture("mon_" + monsterTag + b.Kind.Name + "_" + what, from, look, MonsterWet(b) ? 14f : 0f); MonsterClock(1f);
 		}
@@ -193,7 +196,9 @@ namespace DynamicIslands
 				MonsterCheck(went > 1f, n + ": strolled " + went.ToString("F1") + " m" + " (" + brain.Now + (b.Frozen ? ", frozen" : "") + ", the player " + (me.FeetPosition - b.transform.position).magnitude.ToString("F0") + " m away)");
 			}
 			// it notices the player and comes
-			MonsterStand(me, b, k.Rooted ? MonsterNear(b, k.Attacks.Max(a => a.To) * 0.75f * b.Scale, 0f) : MonsterOpen(b, k.Wakes > 0f ? k.Wakes * 0.8f : Mathf.Min(8f, k.Sight * 0.7f))); int hitsBefore = b.Landed; float took = 0f, start = (me.FeetPosition - b.transform.position).magnitude;
+			MonsterStand(me, b, k.Rooted ? MonsterNear(b, k.Attacks.Max(a => a.To) * 0.75f * b.Scale, 0f) : MonsterOpen(b, k.Wakes > 0f ? k.Wakes * 0.8f : Mathf.Min(8f, k.Sight * 0.7f))); // (where it can see the player: on a slope the first spot was behind a rise of sand, 12-27)
+			if (k.Water) for (int turn = 1; turn < 12 && MonsterSight(b, me) != "in plain sight"; turn++) MonsterStand(me, b, b.transform.position + Quaternion.AngleAxis((turn % 2 == 0 ? -15f : 15f) * turn, Vector3.up) * b.Holder.forward * Mathf.Min(8f, k.Sight * 0.7f));
+			int hitsBefore = b.Landed; float took = 0f, start = (me.FeetPosition - b.transform.position).magnitude;
 			for (; took < 14f && brain.Attacked.Sum() == 0; took += Time.deltaTime) { yield return null; KeepAlive(me); if (k.Shy) LookAt(me, me.transform.position * 2f - b.transform.position); }
 			MonsterCheck(brain.Attacked.Sum() > 0, n + ": first attack " + took.ToString("F1") + " s after the player came to " + start.ToString("F1") + " m" + (brain.Attacked.Sum() > 0 ? "" : " (" + brain.Now + ", " + (me.FeetPosition - b.transform.position).magnitude.ToString("F1") + " m away, gave up: " + (brain.GaveUp ?? "no") + ", " + MonsterSight(b, me) + ")"));
 			MonsterCheck(b.Awake, n + ": awake");
@@ -254,7 +259,7 @@ namespace DynamicIslands
 			if (b == null) yield break; if (pics) yield return MonsterPicture(b, "dead");
 			PickupChanneling take = b.Ai.pickupItemChanneling; var box = take != null ? HarmonyLib.Traverse.Create(take).Field("pickupCollider").GetValue<Collider>() : null;
 			MonsterCheck(box != null && box.enabled, n + ": its body can be taken from (" + (take != null && take.YieldHandler != null ? string.Join(", ", take.YieldHandler.Yield.Where(c => c != null && c.item != null).Select(c => c.amount + " " + c.item.UniqueName).ToArray()) : "no loot") + ")");
-			MonsterCheck(take != null && take.YieldHandler != null && MonsterLootRight(b, take), n + ": on it " + MonsterLootText(MonsterKinds.RollLoot(k, b.Ai.ObjectIndex)));
+			MonsterCheck(take != null && take.YieldHandler != null && MonsterLootRight(b, take), n + ": on it " + MonsterLootText(MonsterGear.LootOf(k, b.Ai.ObjectIndex, b.IsBoss)));
 		}
 
 		/// <summary>One attack on this player, who stands still or steps aside once it is seen where it goes.</summary>
@@ -289,7 +294,7 @@ namespace DynamicIslands
 			for (int r = 0; r <= 84; r += 7) for (int a = 0; a < 360; a += 20)
 			{
 				Vector3 p = mid + Quaternion.AngleAxis(a, Vector3.up) * Vector3.forward * r; p.y = 40f; p.y = MonsterThing.Ground(p, 1f, 80f); if (p.y > 39f || p.y < 1.2f) continue;
-				float near = MonsterBody.All.Where(b => b != null && !b.Dead).Select(b => Mathf.Min(new Vector2(b.transform.position.x - p.x, b.transform.position.z - p.z).magnitude, new Vector2(b.Brain.Home.x - p.x, b.Brain.Home.z - p.z).magnitude)).DefaultIfEmpty(99f).Min(); if (near > most) { most = near; best = p; }
+				float near = MonsterBody.All.Where(b => b != null && !b.Dead).Select(b => Mathf.Min(new Vector2(b.transform.position.x - p.x, b.transform.position.z - p.z).magnitude, new Vector2((b.Brain != null ? b.Brain.Home : b.transform.position).x - p.x, (b.Brain != null ? b.Brain.Home : b.transform.position).z - p.z).magnitude)).DefaultIfEmpty(99f).Min(); if (near > most) { most = near; best = p; }
 			}
 			if (most > 0f) PlayerMove.To(me, best + Vector3.up * (me.transform.position.y - me.FeetPosition.y + 0.1f), ControllerType.Ground); LookAt(me, me.transform.position * 2f - new Vector3(mid.x, me.transform.position.y, mid.z)); /* (the straw man stands still for anyone who looks at it) */ KeepAlive(me); Log("  the host stands " + most.ToString("F0") + " m from the nearest monster");
 		}

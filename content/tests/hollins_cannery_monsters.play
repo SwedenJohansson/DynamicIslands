@@ -1,0 +1,15 @@
+# Hollins Cannery: the new monsters of 12-27 (CIPlay hollins_cannery_monsters): made by plays15.py from swap15.json
+island Hollins Cannery
+offset 0 0
+weather Calm
+hour 12
+at 16.3 -92.3 h=-2.1
+wait 1
+expect animals Giant octopus 1
+wait 3
+picture mon_hollins_cannery_1 16.3 -1.4 -92.3 22.0 -4.1 -98.0 aim=Giant_octopus light
+at 17.8 -93.8 h=-3.8
+wait 6
+expect animalsmoved Giant octopus 1
+kill Giant octopus
+expect animals Giant octopus 0

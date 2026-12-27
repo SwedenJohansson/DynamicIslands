@@ -274,6 +274,8 @@ loot hwgaugechest Glass*2;Rope*2;Bolt*3;TitaniumOre*1
 clear at -26.2 20 r=2 only=BigRock_2
 clear at -35.9 -24.15 r=1.5 only=SmallRock_03
 # --- Settings, story items, notes, behaviours, quest ----------------------------------------------------------------
+place Creature_StormJelly nmjellies at 64 -100 ground y=3
+prop nmjellies creature.count=2
 info title=Hailstone Weir
 info author=Custom Islands
 info description=Nimbus Works' first station: a forested island whose river mouth the company closed with a concrete weir - three sluice gates, a pump house on the bank, and the weir keeper's log. The first island of The Rainmakers. Raft-sized: high ground, a cave, a ruined house where Brita Sand still lives, a crashed plane and secrets off the path.

@@ -173,8 +173,8 @@ namespace DynamicIslands
 		/// <summary>What can be taken from a body is what its number in the world throws: the same on every machine.</summary>
 		static bool MonsterLootRight(MonsterBody b, PickupChanneling take)
 		{
-			List<KeyValuePair<string, int>> want = MonsterKinds.RollLoot(b.Kind, b.Ai.ObjectIndex);
-			return want.Count > 0 && string.Join(",", want.Select(x => x.Key + x.Value).ToArray()) == string.Join(",", take.YieldHandler.Yield.Select(x => x.item.UniqueName + x.amount).ToArray());
+			List<KeyValuePair<string, int>> want = MonsterGear.LootOf(b.Kind, b.Ai.ObjectIndex, b.IsBoss);
+			return want.Count > 0 && string.Join(",", want.Select(x => x.Key + x.Value).ToArray()) == string.Join(",", take.YieldHandler.Yield.Where(x => !x.item.UniqueName.StartsWith("Blueprint_DI_", StringComparison.Ordinal)).Select(x => x.item.UniqueName + x.amount).ToArray());
 		}
 
 		[ConsoleCommand(name: "CIMonsterLoot", docs: "Dev, anywhere in a world: every item a monster may give is there in Raft, what is always there always is, and two bodies seldom give the same (one line per monster)")]
@@ -231,11 +231,11 @@ namespace DynamicIslands
 				else
 				{
 					host.DamageEntity(b.Ai.networkEntity, b.transform, 5000f, b.Middle, Vector3.up, EntityType.Player); yield return new WaitForSeconds(2.8f); PickupChanneling take = b != null ? b.Ai.pickupItemChanneling : null; Collider box = take != null ? HarmonyLib.Traverse.Create(take).Field("pickupCollider").GetValue<Collider>() : null;
-					MonsterCheck(b != null && b.Dead && box != null && box.enabled && MonsterLootRight(b, take), k.Name + ": killed by this player, its body can be taken from here");
+					MonsterCheck(b != null && b.Dead && box != null && box.enabled && MonsterLootRight(b, take), k.Name + ": killed by this player, its body can be taken from here: " + (take != null && take.YieldHandler != null ? string.Join(", ", take.YieldHandler.Yield.Where(c => c != null && c.item != null).Select(c => c.amount + " " + c.item.UniqueName).ToArray()) : "nothing"));
 				}
 				yield return EnsureAlive();
 			}
-			if (monsterWrong.Count == 0) Log("PASS: monster guest " + (kill ? "kill" : "fight")); else Fail("monster guest: " + string.Join("; ", monsterWrong.ToArray()));
+			MonsterAway(me); if (monsterWrong.Count == 0) Log("PASS: monster guest " + (kill ? "kill" : "fight")); else Fail("monster guest: " + string.Join("; ", monsterWrong.ToArray()));
 		}
 
 		static IEnumerator MonsterGoSpot(Network_Player me, MonsterKind k)

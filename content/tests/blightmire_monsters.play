@@ -1,0 +1,12 @@
+# Blightmire: the new monsters of 12-27 (CIPlay blightmire_monsters): made by plays15.py from swap15.json
+island Blightmire
+offset -0.4861 0.0378
+weather Calm
+hour 12
+at 27.4 24.0
+wait 1
+expect animals Giant toad 1
+wait 3
+picture mon_blightmire_1 32.9 +2.2 21.7 40.3 +1 18.6 aim=Giant_toad light
+kill Giant toad
+expect animals Giant toad 0

@@ -143,14 +143,36 @@ namespace DynamicIslands.Editor
 			if (!MonsterFx.Bleeds(Kind.Name)) Traverse.Create(Machine).Field("takeDamageParticleName").SetValue("");
 		}
 
-		uint lootOf;
+		uint lootOf; float nextPrint;
+		/// <summary>Made a boss by the island's builder (a second phase, or this many times the health): more of its material, and always its
+		/// head. Not by its health now: the world's monster difficulty and the night change that for all of them.</summary>
+		const float BossHealth = 2.5f;
+		public bool IsBoss { get; private set; }
+		bool bossKnown; float nextBossLook;
+		void LookForBoss()
+		{
+			if (bossKnown || Ai == null) return;
+			CreatureSpawnPoint p = CreatureSpawner.SpotOf(Ai);
+			if (p == null) return;
+			bossKnown = true; IsBoss = !p.Summoned.Contains(Ai) && (BossPhases.Has(p.Props) || ObjectProps.Health(p.Props) >= BossHealth);
+		}
+		/// <summary>Dead: the blueprint is on it as long as this machine's player hasn't got it.</summary>
+		void PutBlueprint()
+		{
+			if (Time.time < nextPrint) return;
+			nextPrint = Time.time + 0.5f;
+			YieldHandler y = Ai.pickupItemChanneling != null ? Ai.pickupItemChanneling.YieldHandler : null;
+			if (y == null || y.Yield == null || y.Yield.Count == 0) return;
+			string want = MonsterGear.BlueprintOn(Kind); int at = y.Yield.FindIndex(c => c != null && c.item != null && c.item.UniqueName.StartsWith("Blueprint_DI_", StringComparison.Ordinal));
+			if (want == null && at >= 0) y.Yield.RemoveAt(at); else if (want != null && at < 0) y.Yield.Insert(0, new Cost(ItemManager.GetItemByName(want), 1));
+		}
 		/// <summary>What its body will give: thrown from its number in the world, which is the same for every player.</summary>
 		void OwnLoot()
 		{
 			YieldHandler y = Ai.pickupItemChanneling != null ? Ai.pickupItemChanneling.YieldHandler : GetComponentInChildren<YieldHandler>(true);
 			if (y == null) { Debug.LogWarning("[CUSTOM ISLANDS] The animal that carries the " + Kind.Label + " has no loot to change"); return; }
 			lootOf = Ai.ObjectIndex; y.Yield.Clear();
-			foreach (KeyValuePair<string, int> l in MonsterKinds.RollLoot(Kind, lootOf))
+			foreach (KeyValuePair<string, int> l in MonsterGear.LootOf(Kind, lootOf, IsBoss))
 			{
 				Item_Base item = ItemManager.GetItemByName(l.Key);
 				if (item == null) { Debug.LogWarning("[CUSTOM ISLANDS] The " + Kind.Label + "'s loot: Raft has no item '" + l.Key + "'"); continue; }
@@ -213,7 +235,7 @@ namespace DynamicIslands.Editor
 				Transform t = take.transform; Vector3 size = new Vector3(Mathf.Max(1.2f, look.Mesh.bounds.size.x * 0.8f), Mathf.Max(0.9f, Kind.Height * 0.7f), Mathf.Max(1.4f, Kind.Length)) * Scale, by = t.lossyScale;
 				take.size = new Vector3(size.x / Mathf.Max(0.01f, by.x), size.y / Mathf.Max(0.01f, by.y), size.z / Mathf.Max(0.01f, by.z)); take.center = t.InverseTransformPoint(transform.position + Vector3.up * size.y * 0.5f);
 			}
-			Moves = MonsterMovesOf.Make(Kind.Name, s); Moves.Ground = Kind.Water && !Moves.LiesAlong ? (Func<Vector3, float>)null : GroundAt; Moves.Awake = Awake;
+			Moves = MonsterMovesOf.Make(Kind.Name, s); Moves.Ground = Kind.Water && !Moves.LiesAlong ? (Func<Vector3, float>)null : GroundAt; if (Kind.Water && Moves.LiesAlong) Moves.Under = UnderAt; Moves.Awake = Awake;
 			Dress();
 		}
 
@@ -237,6 +259,7 @@ namespace DynamicIslands.Editor
 			// (Raft starts an animal's first state half a second after it was made, but not while a world is loading)
 			if (Raft_Network.IsHost && !dead && Machine != null && Machine.currentState == null && Brain != null && Time.time - born > 1.5f) Machine.ChangeState(Brain);
 			if (dead && deadAt < 0f) Die(); else if (!dead && deadAt >= 0f) deadAt = -1f;
+			if (deadAt >= 0f) PutBlueprint(); else if (!bossKnown && Time.time > nextBossLook) { nextBossLook = Time.time + 1f; LookForBoss(); }
 			if (deadAt < 0f) yaw = Heading();
 			Holder.position = transform.position; Holder.rotation = Quaternion.AngleAxis(yaw, Vector3.up);
 			float dt = Time.deltaTime; if (dt <= 0f) return;
@@ -329,7 +352,7 @@ namespace DynamicIslands.Editor
 
 		void Die()
 		{
-			deadAt = Time.time; Act = -1; Frozen = false; Holding = false; if (Ai != null && Ai.ObjectIndex != lootOf) try { OwnLoot(); } catch { }
+			deadAt = Time.time; Act = -1; Frozen = false; Holding = false; if (Ai != null) try { LookForBoss(); OwnLoot(); } catch { }
 			// (one that was dead already when this player came: lies there, no fall)
 			if (Time.time - born < 1.5f) deadAt = Time.time - 60f; else MonsterSounds.Play(Kind, "die", transform.position, Scale);
 			foreach (Collider c in boxes) c.enabled = false;
@@ -384,6 +407,21 @@ namespace DynamicIslands.Editor
 			const float grid = 0.35f; float x = w.x / grid, z = w.z / grid; int ix = Mathf.FloorToInt(x), iz = Mathf.FloorToInt(z); x -= ix; z -= iz;
 			float a = Read(ix, iz, grid), b = Read(ix + 1, iz, grid), c = Read(ix, iz + 1, grid), d = Read(ix + 1, iz + 1, grid);
 			return Mathf.Lerp(Mathf.Lerp(a, b, x), Mathf.Lerp(c, d, x), z);
+		}
+
+		/// <summary>The sea bed (or a rock) under one joint of a long body, from its own height: the ground read above goes by the middle of the body, and a slope
+		/// is metres higher at the other end of eight.</summary>
+		float UnderAt(Vector3 w)
+		{
+			if (groundMask == 0) groundMask = (int)LayerMasks.MASK_GroundMask_NonRaft | (int)LayerMasks.MASK_Obstruction | (1 << IslandSpawner.TerrainLayer);
+			float best = -9999f; int n = Physics.RaycastNonAlloc(w + Vector3.up * 1.5f * Scale, Vector3.down, rays, 2.6f * Scale, groundMask, QueryTriggerInteraction.Ignore);
+			for (int i = 0; i < n; i++)
+			{
+				Collider k = rays[i].collider; if (k == null || k.attachedRigidbody != null || rays[i].point.y <= best) continue;
+				if (k.gameObject.layer == hitLayer && k.transform.IsChildOf(transform)) continue;
+				best = rays[i].point.y;
+			}
+			return best;
 		}
 
 		float Read(int x, int z, float grid)

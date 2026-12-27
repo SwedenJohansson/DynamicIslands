@@ -190,6 +190,8 @@ call treasure x=62 z=-32 r=14 n=1 seed=30307 kind=0
 prop treasure30307 treasure.loot=MetalOre*3;CopperOre*2;Hinge*1
 
 # --- Settings, story items, notes, behaviours, quest ----------------------------------------------------------------
+place Creature_SeaTurtle nmturtle at -96 16 ground y=1
+prop nmturtle creature.count=1
 info title=Stillwater Terraces
 info author=Custom Islands
 info description=Flooded rice terraces climbing a green hill to an altar, and twelve robed figures mourning in the paddies, on an island as big as Raft's own big islands: Hermit's Peak and its ruined hermitage, a seed store drowned off the shore, the ossuary cave, a crashed mail plane. The fifth island of The Lullaby Frequency.

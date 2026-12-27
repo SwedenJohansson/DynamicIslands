@@ -339,6 +339,8 @@ place Note_Paper bessnote at -66.71 -19.74 h=9.1 drop yaw=10
 call treasure x=-61 z=-28 r=12 n=1 seed=32007 kind=0
 prop treasure32007 treasure.loot=MetalOre*3;CopperOre*2;Hinge*1
 
+place Creature_GiantOctopus nmoctopus at -10 80 ground y=0.6
+prop nmoctopus creature.count=1
 info title=Wreckers' Cove
 info author=Custom Islands
 info description=A green crescent around a shallow cove: a wreckers' hamlet on the shore, the schooner Marigold wrecked on the reef at the mouth, a smugglers' den in a sea cave, a lookout mast on the hill, a pilot's house drowned off the shore - and on the point the false lantern that lured her there. Inspired by Raft's Vasagatan and Radio Tower.

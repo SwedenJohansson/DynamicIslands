@@ -1,0 +1,15 @@
+# The Abyss: the new monsters of 12-27 (CIPlay the_abyss_monsters): made by plays15.py from swap15.json
+island The Abyss
+offset 0.3976 -0.4419
+weather Calm
+hour 12
+at -52.6 43.1 h=-2.6
+wait 1
+expect animals Lantern eel 1
+wait 3
+picture mon_the_abyss_1 -52.6 -1.9 43.1 -60.0 -3.1 40.0 aim=Lantern_eel light
+at -54.5 42.3 h=-2.8
+wait 6
+expect animalsmoved Lantern eel 1
+kill Lantern eel
+expect animals Lantern eel 0

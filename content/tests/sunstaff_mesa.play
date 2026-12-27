@@ -25,8 +25,8 @@ expect shown stairzone
 walk 0 -58 to 0 -50 to 0 -42 h=1.6
 zone canyon_stair
 expect step 5
-expect animals Warthog 4
-kill Warthog
+expect animals Giant scorpion 2
+kill Giant scorpion
 expect step 6
 walk 0 -18 to 0 -10 to 0 -2 to 0 6 to 0 12 h=12
 zone map_room

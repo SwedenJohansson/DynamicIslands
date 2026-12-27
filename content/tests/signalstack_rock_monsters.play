@@ -1,0 +1,15 @@
+# Signalstack Rock: the new monsters of 12-27 (CIPlay signalstack_rock_monsters): made by plays15.py from swap15.json
+island Signalstack Rock
+offset 1.5725 1.6733
+weather Calm
+hour 12
+at -42.6 9.1
+wait 1
+expect animals Frosthorn 1
+wait 3
+picture mon_signalstack_rock_1 -44.9 +2.2 14.6 -48.0 +1 22.0 aim=Frosthorn light
+at -45.7 16.5
+wait 6
+expect animalsmoved Frosthorn 1
+kill Frosthorn
+expect animals Frosthorn 0

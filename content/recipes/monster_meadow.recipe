@@ -1,4 +1,4 @@
-# Test island (not library content): the mod's nineteen monsters, each on its own ground, far enough apart that only one minds the player.
+# Test island (not library content): the mod's twenty monsters, each on its own ground, far enough apart that only one minds the player.
 # Its tests: CIMonsters (DevTestsMonsters.cs).
 new
 gen Seed=77 Radius=112 Height=9 Shape=0 Style=0 SeaFloor=0 Shelf=0.45
@@ -24,5 +24,6 @@ place Creature_StormJelly StormJelly at -144 -25 h=-4.5
 place Creature_GiantOctopus GiantOctopus at -94 112 h=-5
 place Creature_Swordfish Swordfish at 144 25 h=-4.5
 place Creature_SeaTurtle SeaTurtle at -50 -137 h=-4.5
+place Creature_SeaSerpent SeaSerpent at 22 -146 h=-5
 info title=Monster Meadow
 save Monster Meadow

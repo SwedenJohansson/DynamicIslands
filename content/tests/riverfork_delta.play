@@ -25,8 +25,8 @@ expect shown dcaneast
 open Fisher's can
 zone upriver
 expect step 6
-kill Warthog
-expect animals Warthog 0
+kill Crocodile
+expect animals Crocodile 0
 expect step 7
 open Fuel cache
 wait 3

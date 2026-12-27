@@ -1,0 +1,15 @@
+# Triangulation Rocks: the new monsters of 12-27 (CIPlay triangulation_rocks_monsters): made by plays15.py from swap15.json
+island Triangulation Rocks
+offset -0.0129 0.0027
+weather Calm
+hour 12
+at 62.0 61.0
+wait 1
+expect animals Giant crab 1
+wait 3
+picture mon_triangulation_rocks_1 62.0 +2.2 55.0 62.0 +1 47.0 aim=Giant_crab light
+at 62.0 53.0
+wait 6
+expect animalsmoved Giant crab 1
+kill Giant crab
+expect animals Giant crab 0

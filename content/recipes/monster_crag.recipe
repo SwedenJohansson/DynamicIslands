@@ -76,5 +76,11 @@ prop boss12 creature.health=4
 prop boss12 creature.damage=1.3
 prop boss12 boss.phase=0.5
 prop boss12 boss.speed=1.2
+place Creature_SeaSerpent boss13 at -108 108 h=-6
+prop boss13 creature.size=1.35
+prop boss13 creature.health=5
+prop boss13 creature.damage=1.3
+prop boss13 boss.phase=0.5
+prop boss13 boss.speed=1.2
 info title=Monster Crag
 save Monster Crag

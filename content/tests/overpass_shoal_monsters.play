@@ -1,0 +1,25 @@
+# Overpass Shoal: the new monsters of 12-27 (CIPlay overpass_shoal_monsters): made by plays15.py from swap15.json
+island Overpass Shoal
+offset 0.0177 -0.0024
+weather Calm
+hour 12
+at 33.9 65.9
+wait 1
+expect animals Giant crab 1
+wait 3
+picture mon_overpass_shoal_1 29.7 +2.2 61.7 24.0 +1 56.0 aim=Giant_crab light
+at 28.2 60.2
+wait 6
+expect animalsmoved Giant crab 1
+kill Giant crab
+expect animals Giant crab 0
+at 104.9 -7.4 h=-4.8
+wait 1
+expect animals Hammer shrimp 1
+wait 3
+picture mon_overpass_shoal_2 104.9 -4.1 -7.4 108.0 -5.8 0.0 aim=Hammer_shrimp light
+at 105.7 -5.5 h=-5.5
+wait 6
+expect animalsmoved Hammer shrimp 1
+kill Hammer shrimp
+expect animals Hammer shrimp 0

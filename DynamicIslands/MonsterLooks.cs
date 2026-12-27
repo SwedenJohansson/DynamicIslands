@@ -19,7 +19,7 @@ namespace DynamicIslands.Editor
 
 		public sealed class Look
 		{
-			public string Name; public MonsterShape Shape; public Mesh Mesh; public Material Material; public bool Ready, Failed;
+			public string Name; public MonsterShape Shape; public Mesh Mesh; public Material Material; public bool Ready, Failed; internal bool Begun;
 			/// <summary>The body's boxes: joint, middle and size in the sculpted pose (from the joint), for hits.</summary>
 			public List<KeyValuePair<int, Bounds>> Boxes = new List<KeyValuePair<int, Bounds>>();
 			internal readonly List<Texture> Pictures = new List<Texture>();
@@ -32,12 +32,13 @@ namespace DynamicIslands.Editor
 		/// <summary>A monster's look, asked for: loads it if it isn't there yet (Ready says when it is).</summary>
 		public static Look Want(MonsterKind k) { return Want(k.Name); }
 		/// <summary>The same by file name: also what they throw (PropBoulder, PropIce).</summary>
-		public static Look Want(string name)
+		/// <param name="first">What somebody wears or holds: before the monsters that wait for theirs (12-27: on an island with many kinds a joining player saw no armour for half a minute).</param>
+		public static Look Want(string name, bool first = false)
 		{
 			Look l;
-			if (looks.TryGetValue(name, out l) && !(l.Ready && l.Mesh == null)) return l;
+			if (looks.TryGetValue(name, out l) && !(l.Ready && l.Mesh == null)) { if (first && !l.Ready && !l.Begun && !soon.Contains(l)) soon.Enqueue(l); return l; }
 			l = looks[name] = new Look { Name = name };
-			queue.Enqueue(l);
+			(first ? soon : queue).Enqueue(l);
 			if (!running && DynamicIslands.instance != null) { running = true; DynamicIslands.instance.StartCoroutine(Load()); }
 			return l;
 		}
@@ -45,14 +46,14 @@ namespace DynamicIslands.Editor
 		/// <summary>Whether a model is here already (doesn't ask for it).</summary>
 		public static bool Loaded(string name) { Look l; return looks.TryGetValue(name, out l) && l.Ready && l.Mesh != null; }
 
-		static readonly Queue<Look> queue = new Queue<Look>();
+		static readonly Queue<Look> queue = new Queue<Look>(), soon = new Queue<Look>();
 		static bool running;
 
 		static IEnumerator Load()
 		{
-			while (queue.Count > 0)
+			while (queue.Count + soon.Count > 0)
 			{
-				Look l = queue.Dequeue(); string name = l.Name; var files = new byte[4][]; string[] ends = { ".mon", "_c.jpg", "_n.jpg", "_m.jpg" };
+				Look l = (soon.Count > 0 ? soon : queue).Dequeue(); if (l.Begun) continue; l.Begun = true; string name = l.Name; var files = new byte[4][]; string[] ends = { ".mon", "_c.jpg", "_n.jpg", "_m.jpg" };
 				for (int i = 0; i < files.Length; i++) { int n = i; Timed(name + ends[n] + " read", () => files[n] = RaftIslands.ModFile(Folder + "/" + name + ends[n])); yield return null; }
 				if (files.Any(f => f == null || f.Length == 0)) { l.Failed = true; Debug.LogError("[CUSTOM ISLANDS] " + name + " has no model in the mod"); continue; }
 				Worked w = null; Exception wrong = null; bool done = false;

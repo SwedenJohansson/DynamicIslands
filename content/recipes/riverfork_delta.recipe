@@ -1,9 +1,9 @@
 # Riverfork Delta - the third island of the library's plan The Last Green World (SL11, Verdance)
 # A jungle delta cut by river arms: the west and east arms run down to the sea and an upper river joins them, so the
 # middle of the island is an island of its own. The river people's outpost stands on it with their tool rack; Balboa's
-# vines choke the path to the west arm, where a rope ferry's crank wheel stands on a post. Upriver, boars root round a
+# vines choke the path to the west arm, where a rope ferry's crank wheel stands on a post. Upriver, a crocodile lies round a
 # fuel cache and a pressing shed. Quest "The Rivers" (13 steps): the river mouth, the river chart, the machete plans in
-# the outpost, the vines and the west arm, the ferry crank, upriver (it brings Tracker's Rise), three boars, the fuel
+# the outpost, the vines and the west arm, the ferry crank, upriver (it brings Tracker's Rise), the crocodile, the fuel
 # tank and fuel pipe plans in the fuel cache, the biofuel extractor plans in the pressing shed, Ranger log 4.
 #
 # Built by the recipe player (CIRecipe riverfork_delta) through the editor's own operations. Points (metres over the
@@ -64,7 +64,7 @@ place Note_Sign riverchart at 3 -50 ground sit yaw=180
 place Zone_Trigger mouthzone at 0 -52 ground
 place Creature_PufferFish puffers at 0 -82 h=-5
 prop puffers creature.count=2
-place Creature_Stingray rays at 22 -88 h=-4
+place Creature_SeaTurtle rays at 22 -100 ground y=1
 prop rays creature.count=1
 
 # --- The outpost on the middle ground: the tool rack chest -----------------------------------------------------------
@@ -81,10 +81,10 @@ place Zone_Trigger westarm at -15 6 ground
 call crank x=-16 z=8.5 yaw=180 alias=ferrycrank
 place RT_PlasticBoat ferryboat at -20.5 7 h=0 yaw=90
 
-# --- Upriver: the boars, the fuel cache, the pressing shed (Ranger log 4 inside) -------------------------------------
+# --- Upriver: the crocodile, the fuel cache, the pressing shed (Ranger log 4 inside) -------------------------------------
 place Zone_Trigger upriverzone at 0 40 ground
-place Creature_Boar boars at -4 50 ground
-prop boars creature.count=3
+place Creature_Crocodile boars at -4 50 ground
+prop boars creature.count=1
 prop boars creature.respawn=0
 place Loot_Crate fuelcache at -8 48 ground sit yaw=30
 place "Box Big" - at -9.5 46 ground sit yaw=10
@@ -218,7 +218,7 @@ note teodortrial Water trial, sheet 1 | SEEDKEEPERS - HEART LAB - WATER TRIAL, S
 # (REACH 10-28: at 0.3 over the ground it lay in the bank - dropped from 1 m)
 # (11-09 w02: at -18.5 5 it lay in the hill beside the cut - in the cut by the ferry zone now)
 place Note_Paper ferrylog at -13 5.3 ground y=1.0 drop
-note ferrylog Ferry log | FERRY LOG - HEDDA, ferry keeper\n\nCrossings today: 31. Fares paid: 4. Fares paid in fish: 9. Fares paid in "I will pay you tomorrow, Hedda": everyone else, as usual.\n\nThe rope is growing leaves. I cut them in the morning and by supper there are more. The lab man says it is good. The lab man has never had to wind a ferry with a salad on the rope.\n\nThe water smells sweet at night. People go down to the bank and stand there, just stand. Old Ulf stood there till midnight and said he heard singing upriver.\n\nI told him that was the boars. He did not laugh. He always laughs at my jokes; that is why he pays in fish.
+note ferrylog Ferry log | FERRY LOG - HEDDA, ferry keeper\n\nCrossings today: 31. Fares paid: 4. Fares paid in fish: 9. Fares paid in "I will pay you tomorrow, Hedda": everyone else, as usual.\n\nThe rope is growing leaves. I cut them in the morning and by supper there are more. The lab man says it is good. The lab man has never had to wind a ferry with a salad on the rope.\n\nThe water smells sweet at night. People go down to the bank and stand there, just stand. Old Ulf stood there till midnight and said he heard singing upriver.\n\nI told him that was the crocodile. He did not laugh. He always laughs at my jokes; that is why he pays in fish.
 place Note_Paper fishernote at 28 -16 ground y=0.3 drop
 note fishernote Fisher's diary | ULF - FISHING, drawbridge arm\n\nThe puffers have come back to the barge wreck. They feed where it lies, off the mouth, ten metres down. I have not seen puffers here since I was a boy.\n\nThe fish taste of honey now. My wife says that is not natural. I say nothing about this river has been natural since the timber men came. This is the first nice thing.\n\nThere is singing upriver at night. Not people. More like a lot of leaves moving the same way at the same time.\n\nTomorrow the whole village is going up to see. Hedda says she is staying with the ferry. Hedda says that every time, and then she comes.
 place Note_Paper pimnote at -57.8 6.5 h=3.3 drop
@@ -227,15 +227,15 @@ note pimnote Note in the otter den | MY HIDING PLACE, by PIM (age 9). KEEP OUT. 
 # --- Settings, story items, notes, behaviours, quest ----------------------------------------------------------------
 info title=Riverfork Delta
 info author=Custom Islands
-info description=A jungle delta cut by river arms: the river people's outpost, vines on the paths, a rope ferry and boars upriver. The third island of The Last Green World.
+info description=A jungle delta cut by river arms: the river people's outpost, vines on the paths, a rope ferry and a crocodile upriver. The third island of The Last Green World.
 # (REACH 11-09: the crane top is a ladder climb the 1x walker can't judge - the play climbs it and reads the cab note)
 island reach.byplay=Crane cab box;dl_top
 island on.arrive=message||Fresh water runs into the sea here - three river arms through the jungle. Somewhere a wheel creaks on a rope.
 
 story ferry|Ferry crossed|Note_Paper|The delta's rope ferry, wound across the ferry arm.
 
-note riverchart River chart | THE DELTA - RIVER PEOPLE'S CHART\n\nWest arm: the ferry. Keep the vines cut.\nEast arm: shallow, no crossing in rain.\nUpper river: the fuel cache and the pressing shed. Boars.\nOutpost: tools on the rack.\n\nUpriver of everything: the rise, and past it the hollow trees.
-note rangerlog4 Ranger log 4 | RANGER LOG 4 - O. FENN\n\nThe river people are gone. Their shed is full, their fire cold, their pot of porridge still on the hook. Fourteen people do not leave porridge. Hedda would come back from the dead for porridge.\n\nIn their water barrel I found a little glass vial, empty, with a lab label: V-1 - T.L. - TRIAL DOSE. Teodor's writing. He told me once the delta water was the worst on the coast. Now it is clear as glass, and it smells of flowers, and nobody is here to drink it.\n\nI have the vial in my breast pocket. I will ask him what it is. I will ask him very calmly.\n\nThe boars charged me twice today. The animals turn mean near the dark roots. I am going up onto Tracker's Rise - the trackers' tower can see the whole wood, and the trackers can see where fourteen people walk to.
+note riverchart River chart | THE DELTA - RIVER PEOPLE'S CHART\n\nWest arm: the ferry. Keep the vines cut.\nEast arm: shallow, no crossing in rain.\nUpper river: the fuel cache and the pressing shed. The crocodile.\nOutpost: tools on the rack.\n\nUpriver of everything: the rise, and past it the hollow trees.
+note rangerlog4 Ranger log 4 | RANGER LOG 4 - O. FENN\n\nThe river people are gone. Their shed is full, their fire cold, their pot of porridge still on the hook. Fourteen people do not leave porridge. Hedda would come back from the dead for porridge.\n\nIn their water barrel I found a little glass vial, empty, with a lab label: V-1 - T.L. - TRIAL DOSE. Teodor's writing. He told me once the delta water was the worst on the coast. Now it is clear as glass, and it smells of flowers, and nobody is here to drink it.\n\nI have the vial in my breast pocket. I will ask him what it is. I will ask him very calmly.\n\nThe crocodile came for me twice today. The animals turn mean near the dark roots. I am going up onto Tracker's Rise - the trackers' tower can see the whole wood, and the trackers can see where fourteen people walk to.
 note toolrack Outpost tool rack | The outpost's tool rack: a machete's plans pinned beside an empty hook.
 note fuelcache Fuel cache | The river people's fuel cache: plans for a fuel tank and its pipes, in a tin box.
 note pressshed Pressing shed | The pressing shed's chest: the press's plans, explosive goo in a jar and a sack of potatoes.
@@ -290,7 +290,7 @@ prop westarm zone.radius=3
 prop westarm zone.message=The ferry arm. A rope ferry, a crank wheel on a post.
 prop upriverzone zone.id=upriver
 prop upriverzone zone.radius=6
-prop upriverzone zone.message=Upriver. A fuel cache, a pressing shed - and boars.
+prop upriverzone zone.message=Upriver. A fuel cache, a pressing shed - and a crocodile.
 
 # DEEP 10-24 settings
 story fuse|Relay fuse|Placeable_Lantern_Metal|A ranger fuse for Relay Mouth, from the sunk barge.
@@ -347,7 +347,7 @@ step blueprint|Blueprint_Machete|1|Take the machete plans from the outpost's too
 step reach|west_arm|1|Cut through the vines to the rope ferry
 step collect|story:ferry|1|Wind the rope ferry across
 step reach|upriver|1|Go upriver
-step kill|Warthog|3|Drive off the three boars
+step kill|Crocodile|1|Drive off the crocodile
 step blueprint|Blueprint_Fueltank|1|Take the fuel tank plans from the fuel cache
 step blueprint|Blueprint_Pipe_Fuel|1|Take the fuel pipe plans from the fuel cache
 step collect|story:fuelcan|3|Find three fuel cans: by the ferry landing, in the drawbridge camp and in the fuel cache crate

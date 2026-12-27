@@ -271,6 +271,8 @@ prop rk_ledge if.open=has|Tangaroa_KeyCard|1
 prop rk_ledge else.open=message||A card lock on the box - a Tangaroa keycard would open it.
 
 # --- Settings, story items, notes, behaviours, quest ------------------------------------------------------------------
+place Creature_GiantOctopus nmoctopus at -10 -103 ground y=0.6
+prop nmoctopus creature.count=1
 info title=Rookery Stacks
 info author=Custom Islands
 info description=Highwater's poor quarter on the city's lowest roofs: huts stacked on drowned towers, washing on every line, a soup kitchen, a tollgate of spikes - and empty water barrels. The eighth island of The City That Never Sank.

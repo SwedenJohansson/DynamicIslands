@@ -204,6 +204,8 @@ call treasure x=-40 z=58 r=12 n=1 seed=31003 kind=0
 prop treasure31003 treasure.loot=MetalOre*2;Glass*3;Rope*2
 
 # --- Settings, story items, notes, behaviours, quest ----------------------------------------------------------------
+place Creature_GiantOctopus nmoctopus at -72 80 ground y=0.6
+prop nmoctopus creature.count=1
 info title=Marrow Key Museum
 info author=Custom Islands
 info description=A coral key as big as Raft's own big islands, with a small sandstone museum: a portico of pillars, glass cases on plinths, a founder's statue and a smashed skylight. Signal Hill and the curator's mast, the Syndicate's launch on a beach, a smugglers' cave and a customs house drowned off a headland. Someone got here first. The first island of Relic of the Seventh Tide.

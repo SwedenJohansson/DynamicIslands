@@ -744,6 +744,8 @@ prop turtles creature.count=2
 prop dolphins creature.count=3
 prop vultures creature.zone=derailment
 
+place Creature_GiantScorpion nmscorpion at -100 0 ground
+prop nmscorpion creature.count=1
 info title=Sundown Canyons
 info author=Custom Islands
 info description=A red-rock island of canyons and mesas: the town of Sundown on its shore, a ranch on the plain, a silver train derailed in the canyon, a mine with a lift through Black Mesa - and on the mesa's top, the outlaw fort where the gang took the town's silver and the bank's key. The sheriff rode after them and didn't come back. Her badge is on the desk.

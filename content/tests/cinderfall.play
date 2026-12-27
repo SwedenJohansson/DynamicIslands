@@ -1,7 +1,7 @@
 # Play test of Cinderfall (CIPlay cinderfall, in a test world 'CI ...'). Points as in its recipe: the camp on the ash
 # plain (3.2 m), the turbine hall's pad (3.45 m), the valves' ledges - the west plateau (10.4 m), the south-east spur
 # (7 m), the north shoulder (16 m) up the ramp. Quest "Pressure", 10 steps: camp, warning, valve 1, valve 2, the nest,
-# the matriarch, valve 3, the hall, its roaches, the store opened.
+# the matriarch, valve 3, the hall, its cave crawlers, the store opened.
 island Cinderfall
 offset 0.9743 -0.0458
 expect step 0
@@ -37,11 +37,11 @@ use valve3
 expect story valvetag 3
 expect step 7
 
-# Down to the turbine hall: its roaches, then the plant's store
+# Down to the turbine hall: its cave crawlers, then the plant's store
 walk 1.5 42 to 1.5 37.5 to 1.5 33.5 h=3.6
 zone hall
 expect step 8
-kill Roach
+kill Cave crawler
 expect step 9
 # RAFT2 10-26: Forgekeeper Johnny (11-12 w09; was Tomas Reyes), the climb, Slag Cave, the secrets
 use Forgekeeper Johnny

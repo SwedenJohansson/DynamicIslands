@@ -344,8 +344,8 @@ quest done=Holger is free and the line is live. Over the wire, faint: the Franki
 quest reward=MetalIngot*3;CopperIngot*2;Bolt*4
 
 # Puffer fish off the shore (explosive goo)
-place Creature_PufferFish puffers at 0 80 h=-3
-prop puffers creature.count=3
+place Creature_StormJelly puffers at -12 92 ground y=3
+prop puffers creature.count=2
 
 # (CIGroundIslands 10-26: a gen rock left floating over a slope)
 clear at -39.4 -4.5 r=1.5 all only=CaravanIsland_SmallRock

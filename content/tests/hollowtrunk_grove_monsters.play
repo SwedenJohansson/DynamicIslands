@@ -1,0 +1,12 @@
+# Hollowtrunk Grove: the new monsters of 12-27 (CIPlay hollowtrunk_grove_monsters): made by plays15.py from swap15.json
+island Hollowtrunk Grove
+offset -0.9434 0.7172
+weather Calm
+hour 12
+at -42.1 -37.9
+wait 1
+expect animals Snapvine 1
+wait 3
+picture mon_hollowtrunk_grove_1 -46.3 +2.2 -33.7 -52.0 +1 -28.0 aim=Snapvine light
+kill Snapvine
+expect animals Snapvine 0

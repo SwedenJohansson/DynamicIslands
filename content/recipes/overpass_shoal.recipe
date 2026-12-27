@@ -282,6 +282,10 @@ place Placeable_Table_Basic opbench at -46 30 ground sit yaw=30
 place Placeable_Lantern_Metal - at -44.5 31.5 ground sit
 
 # --- Settings, story items, notes, behaviours, quest ----------------------------------------------------------------
+place Creature_GiantCrab nmcrab at 24 56 ground
+prop nmcrab creature.count=1
+place Creature_MantisShrimp nmshrimp at 108 0 ground y=0.6
+prop nmshrimp creature.count=1
 info title=Overpass Shoal
 info author=Custom Islands
 info description=A highway that climbs out of the sea over a grassy embankment and ends in the air - its lower half under water, rusted cars still on it. The second island of The Sunken Kingdom.

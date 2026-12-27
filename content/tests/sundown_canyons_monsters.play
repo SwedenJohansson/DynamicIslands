@@ -1,0 +1,15 @@
+# Sundown Canyons: the new monsters of 12-27 (CIPlay sundown_canyons_monsters): made by plays15.py from swap15.json
+island Sundown Canyons
+offset 0.1226 1.0923
+weather Calm
+hour 12
+at -114.0 0.0
+wait 1
+expect animals Giant scorpion 1
+wait 3
+picture mon_sundown_canyons_1 -108.0 +2.2 0.0 -100.0 +1 0.0 aim=Giant_scorpion light
+at -106.0 0.0
+wait 6
+expect animalsmoved Giant scorpion 1
+kill Giant scorpion
+expect animals Giant scorpion 0

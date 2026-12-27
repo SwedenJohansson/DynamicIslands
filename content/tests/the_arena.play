@@ -38,10 +38,12 @@ read A contestant's diary
 expect step 6
 open Lean-to box
 
-# Round two: the hounds
+# Round two: the lion
 wait 5
 expect shown round2
-kill Hyena
+wait 2
+picture mon_the_arena_1 30 +2.2 -52 38 +1 -52 aim=Lion light
+kill Lion
 expect step 7
 expect shown supplydrop
 

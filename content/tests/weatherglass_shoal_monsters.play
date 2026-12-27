@@ -1,0 +1,15 @@
+# Weatherglass Shoal: the new monsters of 12-27 (CIPlay weatherglass_shoal_monsters): made by plays15.py from swap15.json
+island Weatherglass Shoal
+offset 0 0
+weather Calm
+hour 12
+at 36.6 -59.1 h=-4.2
+wait 1
+expect animals Great sea turtle 1
+wait 3
+picture mon_weatherglass_shoal_1 36.6 -3.5 -59.1 44.0 -4.7 -56.0 aim=Great_sea_turtle light
+at 38.5 -58.3 h=-4.4
+wait 6
+expect animalsmoved Great sea turtle 1
+kill Great sea turtle
+expect animals Great sea turtle 0

@@ -378,6 +378,8 @@ loot ferrycrate Nail*8;Rope*2;Plastic*3
 call treasure x=-62 z=4 r=14 n=1 seed=26998 kind=0
 prop treasure26998 treasure.loot=CopperIngot*2;TitaniumOre*1;Nail*8
 
+place Creature_Swordfish nmswordfish at 72 32 ground y=2.5
+prop nmswordfish creature.count=1
 info title=Tangaroa Remade
 info author=Custom Islands
 info description=Raft's Tangaroa made anew, on an island as big as Raft's own: the floating city on a hill of its own, Lookout Hill and its mast, the fuel depot, a ferry aground - its harbour on one of the old pontoons, Chi's Burgers on the harbour front, the founder's statue on the square - and every light out. Three key cards, a generator part and the council's vault. Raft Remade's fifth island.

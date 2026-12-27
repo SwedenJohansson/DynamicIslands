@@ -235,6 +235,8 @@ call treasure x=-50 z=36 r=14 n=1 seed=30007 kind=0
 prop treasure30007 treasure.loot=MetalOre*3;CopperOre*2
 
 # --- Settings, story items, notes, behaviours, quest ----------------------------------------------------------------
+place Creature_GiantOctopus nmoctopus at 22 -98 ground y=0.6
+prop nmoctopus creature.count=1
 info title=Hollins Cannery
 info author=Custom Islands
 info description=A fish cannery on a tidal shelf as big as Raft's own big islands: Smokehouse Hill with the radio mast that still plays the song, the drowned net loft in a hole off the shore, an old ice cave, a fish-spotter plane - and a corrugated hall, a plank conveyor, a dark cold store and a cage with a boy in it who will not stop humming. The first island of The Lullaby Frequency.

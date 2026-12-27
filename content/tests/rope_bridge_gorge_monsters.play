@@ -1,0 +1,16 @@
+# Rope Bridge Gorge: the new monsters of 12-27 (CIPlay rope_bridge_gorge_monsters): made by plays15.py from swap15.json
+island Rope Bridge Gorge
+offset 0 0
+weather Calm
+hour 12
+zone temple_ground
+at 14.0 -10.0
+wait 1
+expect animals Silverback 1
+wait 3
+picture mon_rope_bridge_gorge_1 20.0 +2.2 -10.0 28.0 +1 -10.0 aim=Silverback light
+at 22.0 -10.0
+wait 6
+expect animalsmoved Silverback 1
+kill Silverback
+expect animals Silverback 0

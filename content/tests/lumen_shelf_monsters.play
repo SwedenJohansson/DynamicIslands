@@ -1,0 +1,12 @@
+# Lumen Shelf: the new monsters of 12-27 (CIPlay lumen_shelf_monsters): made by plays15.py from swap15.json
+island Lumen Shelf
+offset -0.0987 -1.9185
+weather Calm
+hour 12
+at -62.3 88.7 h=-3.4
+wait 1
+expect animals Storm jelly 2
+wait 3
+picture mon_lumen_shelf_1 -62.3 -2.7 88.7 -68.0 -3.9 83.0 aim=Storm_jelly light
+kill Storm jelly
+expect animals Storm jelly 0

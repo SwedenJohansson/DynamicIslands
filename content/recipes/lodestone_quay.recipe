@@ -124,7 +124,7 @@ loot mailcrate Battery*1;Plastic*4;Rope*3;Nail*6
 prop mailcrate loot.refill=0
 note mailcrate Mail plane's cargo | The mail plane's cargo crate: parcels for the Institute, never collected.
 place Note_Paper pilotnote at -40 30 ground drop yaw=60
-place Creature_Boar boars2 at -20 50 ground
+place Creature_StoneGiant boars2 at -24 54 ground
 prop boars2 creature.count=1
 # --- The tide office, drowned off the south-west point (-9 m): a secret with an air pocket -------------------------
 call hw_sunkhouse x=-50 z=-62 h=-9 yaw=40 a=tideoffice chest=tidechest air=tideair bub=tidebub dal=tidedoor

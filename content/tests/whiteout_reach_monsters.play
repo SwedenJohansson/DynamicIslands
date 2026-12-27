@@ -1,0 +1,15 @@
+# Whiteout Reach: the new monsters of 12-27 (CIPlay whiteout_reach_monsters): made by plays15.py from swap15.json
+island Whiteout Reach
+offset 0.1003 -0.1005
+weather Calm
+hour 12
+at -30.1 -73.9
+wait 1
+expect animals Frosthorn 1
+wait 3
+picture mon_whiteout_reach_1 -34.3 +2.2 -69.7 -40.0 +1 -64.0 aim=Frosthorn light
+at -35.8 -68.2
+wait 6
+expect animalsmoved Frosthorn 1
+kill Frosthorn
+expect animals Frosthorn 0

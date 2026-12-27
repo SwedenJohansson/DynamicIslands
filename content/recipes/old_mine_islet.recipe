@@ -458,10 +458,10 @@ dig 44.7,-12.0 54.5,-9.0 r=1.75 slope=12 as=oldwork
 dig 64.7,-19.4 61.2,-19.0 57.5,-13.5 54.5,-9.0 r=1.75 slope=-5 as=oldwork
 dig 54.5,-9.0 54.0,-4.5 r=1.75 slope=-10 as=oldwork
 dig 54.0,-4.5 55.0,1.0 r=3.0 as=oldwork
-# (11-05 user: monsters in caves - two rats in the old work's drift, between the man-way and the chest chamber,
+# (11-05 user: monsters in caves - a cave crawler (two rats until 12-27) in the old work's drift, between the man-way and the chest chamber,
 # 6+ m from both; the shore adit is a second way past them)
-place Creature_Rat oldrats at 59.0 -15.8 h=6.0 drop
-prop oldrats creature.count=2
+place Creature_CaveCrawler oldrats at 59.0 -15.8 h=6.0 drop
+prop oldrats creature.count=1
 prop oldrats creature.respawn=0
 caveloot oldwork dirt=3 mush=2 stone=2 vines=2
 # cavecheck inside minerchest oldrats

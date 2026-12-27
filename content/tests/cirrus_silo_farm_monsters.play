@@ -1,0 +1,12 @@
+# Cirrus Silo Farm: the new monsters of 12-27 (CIPlay cirrus_silo_farm_monsters): made by plays15.py from swap15.json
+island Cirrus Silo Farm
+offset 0.0374 0.0427
+weather Calm
+hour 12
+at -50.6 8.9
+wait 1
+expect animals Straw man 1
+wait 3
+picture mon_cirrus_silo_farm_1 -52.9 +2.2 3.4 -56.0 +1 -4.0 aim=Straw_man light
+kill Straw man
+expect animals Straw man 0
