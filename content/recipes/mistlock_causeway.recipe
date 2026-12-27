@@ -179,6 +179,8 @@ call treasure x=39 z=-44 r=7 n=1 seed=30407 kind=0
 prop treasure30407 treasure.loot=MetalOre*3;CopperOre*2
 
 # --- Settings, story items, notes, behaviours, quest ----------------------------------------------------------------
+place Creature_DuskMoth nmmoths at -56 0 ground
+prop nmmoths creature.count=2
 info title=Mistlock Causeway
 info author=Custom Islands
 info description=A plank causeway lit by street lamps across a misty lagoon, to a stone gatehouse, on an island as big as Raft's own big islands: Lamplighter's Tor above the mist, a toll house drowned off the shore, the pilgrims' cave, a plane lost in the fog. Walk where she sings. The sixth island of The Lullaby Frequency.

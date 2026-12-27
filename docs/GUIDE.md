@@ -1758,7 +1758,7 @@ takes Raft's own meat.
 **Heads to wear:** now and then (about one in five) the head of a lion, frosthorn, crocodile, silverback or sea serpent can be taken, and
 a boss always has it. They go on your own head and are for looks only.
 
-**No such monster in your world?** Then its material and blueprint still turn up, but rarely: about one drifting barrel in fifty is
+**No such monster in your world, or only one that never comes back?** Then its material and blueprint still turn up, but rarely: about one drifting barrel in fifty is
 hung with shells and spikes and has something of it inside. That goes for worlds with custom islands or a storyline.
 
 Island makers can put all of these in chests and trades too, like any other item.

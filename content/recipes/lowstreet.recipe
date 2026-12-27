@@ -274,6 +274,8 @@ call hw_reef x=-81 z=37 r=3 seed=13686
 place Creature_PufferFish ls_puffers at -80 25 h=-12
 prop ls_puffers creature.count=2
 # --- Settings, story items, notes, behaviours, quest ------------------------------------------------------------------
+place Creature_StormJelly nmjellies at -100 33 ground y=3
+prop nmjellies creature.count=2
 info title=Lowstreet
 info author=Custom Islands
 info description=The drowned district, twenty metres down: a high street of shop fronts with air under their ceilings, a tram of vans, a cinema whose roof still breaks the sea - and the Union's lost expedition in a fallen department store. The sixth island of The City That Never Sank.

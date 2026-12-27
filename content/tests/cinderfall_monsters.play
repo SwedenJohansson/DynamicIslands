@@ -1,0 +1,23 @@
+# Cinderfall: the new monsters of 12-27 (CIPlay cinderfall_monsters): made by plays15.py from swap15.json
+island Cinderfall
+offset 0.7300 1.9400
+weather Calm
+hour 12
+at -0.7 32.0 h=4.1
+wait 4
+picture mon_cinderfall_1 -0.7 5.5 32.0 3.0 4.1 30.5 aim=Cave_crawler light
+expect animals Cave crawler 2
+at -0.2 31.8 h=4.1
+wait 6
+expect animalsmoved Cave crawler 1
+kill Cave crawler
+expect animals Cave crawler 0
+at -24.0 104.0 h=-4.7
+wait 4
+picture mon_cinderfall_2 -24.0 -4.0 104.0 -16.0 -5.2 104.0 aim=Swordfish light
+expect animals Swordfish 1
+at -22.0 104.0 h=-4.9
+wait 6
+expect animalsmoved Swordfish 1
+kill Swordfish
+expect animals Swordfish 0

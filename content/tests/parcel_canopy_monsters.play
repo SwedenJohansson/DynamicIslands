@@ -1,0 +1,14 @@
+# Parcel Canopy: the new monsters of 12-27 (CIPlay parcel_canopy_monsters): made by plays15.py from swap15.json
+island Parcel Canopy
+offset 0.1500 -2.5400
+weather Calm
+hour 12
+at 1.9 -34.1
+wait 4
+picture mon_parcel_canopy_1 -2.3 +2.2 -38.3 -8.0 +1 -44.0 aim=Silverback light
+expect animals Silverback 1
+at -3.8 -39.8
+wait 6
+expect animalsmoved Silverback 1
+kill Silverback
+expect animals Silverback 0

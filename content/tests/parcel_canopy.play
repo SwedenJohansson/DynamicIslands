@@ -26,8 +26,8 @@ use bag4
 use bag5
 expect story mailbag 5
 expect step 6
-kill Warthog
-expect animals Warthog 0
+kill Silverback
+expect animals Silverback 0
 expect step 7
 open Cargo hold
 wait 3

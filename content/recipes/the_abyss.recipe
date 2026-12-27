@@ -382,6 +382,8 @@ scatter "Pickup_Landmark_Tree_Palm 3" 6 at 0 0 r=56.0 seed=4341 free=5
 # --- Raft's finds in the shallows round the island (lib_sea) ----------------------------------------
 call shallows r=100 deep=5 n=2
 
+place Creature_GulperEel nmeel at -60 40 ground y=3
+prop nmeel creature.count=1
 info title=The Abyss
 info author=Custom Islands
 info description=A volcanic island as big as Raft's own: a ring of black sea stacks round a lagoon and a trench that falls away into the dark, the expedition's raft moored over its edge. On the shore the divers' camp and the last diver who stayed; Black Peak, Wreck Cove, an ash ridge with a lava tube - and at the bottom of the trench, the lair of the thing the expedition came to find. The Abyss Expedition's end.

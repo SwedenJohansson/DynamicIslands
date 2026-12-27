@@ -1,0 +1,14 @@
+# Sunstaff Mesa: the new monsters of 12-27 (CIPlay sunstaff_mesa_monsters): made by plays15.py from swap15.json
+island Sunstaff Mesa
+offset 0.4900 -0.8000
+weather Calm
+hour 12
+at -10.9 -27.4
+wait 4
+picture mon_sunstaff_mesa_1 -5.4 +2.2 -25.1 2.0 +1 -22.0 aim=Giant_scorpion light
+expect animals Giant scorpion 2
+at -3.5 -24.3
+wait 6
+expect animalsmoved Giant scorpion 1
+kill Giant scorpion
+expect animals Giant scorpion 0

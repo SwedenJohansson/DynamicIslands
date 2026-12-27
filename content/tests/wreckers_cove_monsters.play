@@ -1,0 +1,14 @@
+# Wreckers' Cove: the new monsters of 12-27 (CIPlay wreckers_cove_monsters): made by plays15.py from swap15.json
+island Wreckers' Cove
+offset 7.2900 32.8000
+weather Calm
+hour 12
+at -10.0 88.0 h=-6.8
+wait 4
+picture mon_wreckers_cove_1 -10.0 -6.1 88.0 -10.0 -7.3 80.0 aim=Giant_octopus light
+expect animals Giant octopus 1
+at -10.0 86.0 h=-7.0
+wait 6
+expect animalsmoved Giant octopus 1
+kill Giant octopus
+expect animals Giant octopus 0

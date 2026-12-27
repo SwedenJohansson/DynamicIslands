@@ -250,6 +250,8 @@ place Note_Paper burrbell at -57.6 38.8 h=22.1 drop
 note burrbell Note on the fire ring | O.F. - OWL HILL\n\nSat up here to look for lamps. Saw none. Heard a bell instead, all night, going round and round the hill. Burr, following me up in the dark like a very small, very bad guard.\n\nI used to bring Marit up here when she was little. She counted the owls carved on the stones and always got a different number. Twenty-two. Twenty-six. "Owls move, Oda."\n\nThere are twenty-four. I counted three times. I will tell her when I find her and she will say they moved.
 
 # --- Settings, story items, notes, behaviours, quest ----------------------------------------------------------------
+place Creature_Snapvine nmvine at -52 -28 ground
+prop nmvine creature.count=1
 info title=Hollowtrunk Grove
 info author=Custom Islands
 info description=Five giant trees with huts at their feet, the Seedkeepers' greenhouse and a zipline between the trunks - and a hole between the biggest tree's roots. The fifth island of The Last Green World.

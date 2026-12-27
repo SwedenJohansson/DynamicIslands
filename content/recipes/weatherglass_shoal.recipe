@@ -75,6 +75,8 @@ loot shoalcrate Rope*2;Nail*6;Plastic*2;Cooked_Mackerel*1
 note shoalcrate Stranded boat's crate | The boat's crate: rope, nails and a salted fish wrapped in a page of the weather log.
 
 # --- Settings, story items, notes, behaviours, quest ----------------------------------------------------------------
+place Creature_SeaTurtle nmturtle at 44 -56 ground y=1
+prop nmturtle creature.count=1
 info title=Weatherglass Shoal
 info author=Custom Islands
 info description=A low shoal with the Halvard Institute's weather station, the Dune with the keeper's signal mast and a stranded fishing boat: a boardwalk, a Stevenson screen and a great glass barometer. A side island of The Gravity Sea - its twin lies drowned just beside it.

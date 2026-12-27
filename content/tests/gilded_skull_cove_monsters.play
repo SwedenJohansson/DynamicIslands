@@ -1,0 +1,14 @@
+# Gilded Skull Cove: the new monsters of 12-27 (CIPlay gilded_skull_cove_monsters): made by plays15.py from swap15.json
+island Gilded Skull Cove
+offset 0.0200 -0.2000
+weather Calm
+hour 12
+at 47.1 47.4 h=-4.1
+wait 4
+picture mon_gilded_skull_cove_1 47.1 -3.4 47.4 44.0 -4.6 40.0 aim=Swordfish light
+expect animals Swordfish 1
+at 46.3 45.5 h=-4.3
+wait 6
+expect animalsmoved Swordfish 1
+kill Swordfish
+expect animals Swordfish 0

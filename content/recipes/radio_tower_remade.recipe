@@ -301,6 +301,8 @@ loot mailcrate Battery*1;CopperIngot*1;Glass*2;Rope*2
 note trawlercrate Trawler's crate | A crate from the trawler's hold: net, floats, rope.
 loot trawlercrate Rope*3;Plank*4;Scrap*2
 
+place Creature_GiantOctopus nmoctopus at 16 -60 ground y=0.6
+prop nmoctopus creature.count=1
 info title=Radio Tower Remade
 info author=Custom Islands
 info description=Raft's radio tower, made anew on an island as big as Raft's own: a steeper rock, a tower of three storeys climbing it, Antenna Hill and its relay mast, the keeper's cove, Wreckers' Point, Gull Cliffs and a sea cave, the old shark cage on the seabed - and a screecher that has taken the roof. The battery bank fell into the sea in a storm; the radio waits for it. Raft Remade's first island.

@@ -1,0 +1,14 @@
+# Tiki Lagoon: the new monsters of 12-27 (CIPlay tiki_lagoon_monsters): made by plays15.py from swap15.json
+island Tiki Lagoon
+offset 0.5500 0.5100
+weather Calm
+hour 12
+at -37.4 20.9
+wait 4
+picture mon_tiki_lagoon_1 -35.1 +2.2 15.4 -32.0 +1 8.0 aim=Giant_crab light
+expect animals Giant crab 1
+at -34.3 13.5
+wait 6
+expect animalsmoved Giant crab 1
+kill Giant crab
+expect animals Giant crab 0

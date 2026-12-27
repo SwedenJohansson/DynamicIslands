@@ -203,6 +203,8 @@ scatter "Pickup_Landmark_BerryBush" 6 at 0 0 r=70.0 seed=4387 free=3
 # --- Raft's finds in the shallows round the island (lib_sea) ----------------------------------------
 call shallows r=120 deep=5 n=3
 
+place Creature_Frosthorn nmfrosthorn at -40 -64 ground
+prop nmfrosthorn creature.count=1
 info title=Whiteout Reach
 info author=Custom Islands
 info description=Station Eight of the Frontier Corps: the winter camp on a snowy hill, its boiler cold and its domes empty, a supply ship frozen in the ice at the water's edge and a polar bear matriarch in a crevasse. The eighth island of Raft 2: The Drowned Frontier.

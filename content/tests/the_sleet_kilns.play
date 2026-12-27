@@ -90,5 +90,5 @@ open Salt case
 expect shown ambushzone
 zone ambush
 wait 2
-kill Hyena
+kill Frosthorn
 expect done

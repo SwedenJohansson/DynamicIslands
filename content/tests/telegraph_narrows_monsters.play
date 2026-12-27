@@ -1,0 +1,11 @@
+# Telegraph Narrows: the new monsters of 12-27 (CIPlay telegraph_narrows_monsters): made by plays15.py from swap15.json
+island Telegraph Narrows
+offset -0.0500 0.5000
+weather Calm
+hour 12
+at -12.0 100.0 h=-4.5
+wait 4
+picture mon_telegraph_narrows_1 -12.0 -3.8 100.0 -12.0 -5.0 92.0 aim=Storm_jelly light
+expect animals Storm jelly 2
+kill Storm jelly
+expect animals Storm jelly 0

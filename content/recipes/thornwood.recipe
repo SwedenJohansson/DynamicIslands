@@ -209,6 +209,8 @@ scatter "Pickup_Landmark_PineappleLandmark" 6 at 0 0 r=80.5 seed=4602 free=3
 # --- Raft's finds in the shallows round the island (lib_sea) ----------------------------------------
 call shallows r=135 deep=5 n=3
 
+place Creature_StrawMan nmstrawman at -52 88 ground
+prop nmstrawman creature.count=1
 info title=Thornwood
 info author=Custom Islands
 info description=A jungle island split by a river gorge. An explorer's camp on the beach, a guide's cave on the plateau, a shrine keeper's house drowned off the coast, an old rope bridge, three shrines in the jungle - and on the hill, a ring of standing stones where the Boar King guards the boar idol. Inspired by Raft's Balboa.

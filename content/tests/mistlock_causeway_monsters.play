@@ -1,0 +1,14 @@
+# Mistlock Causeway: the new monsters of 12-27 (CIPlay mistlock_causeway_monsters): made by plays15.py from swap15.json
+island Mistlock Causeway
+offset 0.5400 -0.4400
+weather Calm
+hour 12
+at -50.6 -12.9
+wait 4
+picture mon_mistlock_causeway_1 -52.9 +2.2 -7.4 -56.0 +1 0.0 aim=Dusk_moth light
+expect animals Dusk moth 2
+at -53.7 -5.5
+wait 6
+expect animalsmoved Dusk moth 1
+kill Dusk moth
+expect animals Dusk moth 0

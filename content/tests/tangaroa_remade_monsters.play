@@ -1,0 +1,14 @@
+# Tangaroa Remade: the new monsters of 12-27 (CIPlay tangaroa_remade_monsters): made by plays15.py from swap15.json
+island Tangaroa Remade
+offset -2.3100 0.2100
+weather Calm
+hour 12
+at 66.3 37.7 h=-2.0
+wait 4
+picture mon_tangaroa_remade_1 66.3 -1.3 37.7 72.0 -2.5 32.0 aim=Swordfish light
+expect animals Swordfish 1
+at 67.8 36.2 h=-2.2
+wait 6
+expect animalsmoved Swordfish 1
+kill Swordfish
+expect animals Swordfish 0

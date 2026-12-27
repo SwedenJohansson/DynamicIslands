@@ -213,6 +213,8 @@ prop icebox loot.refill=0
 call treasure x=-29 z=-93 r=12 n=1 seed=32036 kind=0
 prop treasure32036 treasure.loot=MetalIngot*2;CopperIngot*2;Bolt*3
 
+place Creature_Swordfish nmswordfish at 124 66 ground y=2.5
+prop nmswordfish creature.count=1
 info title=Glacier Station
 info author=Custom Islands
 info description=A research station at the edge of a glacier, dark since its reactor failed: a pump house sunk off the shore, an ice cave on the peak's flank, cold domes on the shore (they light up when the power is back), an observatory on the peak, a crevasse where the Polar Bear Queen dens, and the reactor's twin chimneys in a basin of snow. Inspired by Raft's Temperance.

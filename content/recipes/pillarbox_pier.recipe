@@ -199,6 +199,8 @@ call hw_machine x=0 z=16 yaw=180 al=qp_machine nm="Ferry bell" obj=TP_LaserContr
 call hw_note x=-2.6 z=17.2 yaw=200 al=qp_hint
 
 # --- Settings, notes, behaviours, quest --------------------------------------------------------------------------------
+place Creature_SeaTurtle nmturtle at 12 -108 ground y=1
+prop nmturtle creature.count=1
 info title=Pillarbox Pier
 info author=Custom Islands
 info description=A low sandy island and its ferry pier, ninety metres of planks lined with red pillar boxes, a waiting room at its head. The ferry never came back - but the Ferry Master is still waiting for a letter. The second stop of The Last Post.

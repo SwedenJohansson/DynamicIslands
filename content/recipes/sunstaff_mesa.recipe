@@ -3,7 +3,7 @@
 # over the lower canyon, an oasis of palms at its head with a well, a stepped stair up to the top - and on the top the
 # map room: a colonnade of stone pillars under a flat roof with an open oculus, a model of the islands on its sand floor,
 # and the sun beam (Temperance's laser emitter and three turning mirrors) that burns the dig mark. Quest "The Map Room"
-# (21 steps): the camp, the trunk (the machete plans), the vines, the oasis warthogs, the map room, Kett's journal stand,
+# (21 steps): the camp, the trunk (the machete plans), the vines, the oasis giant scorpions, the map room, Kett's journal stand,
 # the beam, the map room cache (the fuel tank and fuel pipe plans), Gnomon Butte in the east and Pim Lark's note and the
 # windlass handle on its mast, Silas Grey's log in the Syndicate's cave in the west, the well's windlass (needs the
 # handle), the drowned workshop locker (the biofuel extractor plans).
@@ -62,7 +62,7 @@ place ChoppableVines canyonvines2 at 0 -50 ground yaw=0
 place ChoppableVines canyonvines3 at 2.6 -50 ground yaw=0
 place Zone_Trigger stair at 0 -42 h=2
 
-# --- The oasis at the canyon's head: palms, banana bushes, the warthogs, the well and its windlass -------------------
+# --- The oasis at the canyon's head: palms, banana bushes, the giant scorpions, the well and its windlass -------------------
 place BigPalm2 palms at -5 -27 ground scale=0.3 yaw=40
 place BigPalm4 palms at 5.5 -20 ground scale=0.3 yaw=200
 place BigPalm2 palms at -4.5 -19 ground scale=0.26 yaw=130
@@ -70,7 +70,7 @@ place Banana_Bush_2 - at -6 -23 ground
 place Banana_Bush_1 - at 6 -28 ground
 place Banana_Bush_3 - at 6.5 -24.5 ground scale=0.8
 place Bush2 - at -2 -30 ground
-place Creature_Boar hogs at 2 -22 ground
+place Creature_GiantScorpion hogs at 2 -22 ground
 place Zone_Trigger wellzone at 0 -28 h=2
 push at 0 -28 h=2.15
 place Block_Wall_Tier3 wellring at 0 -0.75 y=0 sy=0.35
@@ -292,7 +292,7 @@ prop maproom zone.message=The map room: pillars, a roof with an open eye, and th
 prop wellzone zone.id=oasis_well
 prop wellzone zone.radius=3
 prop wellzone zone.message=The oasis well. Its windlass still turns - and something heavy hangs on the chain.
-prop hogs creature.count=4
+prop hogs creature.count=2
 prop hogs creature.respawn=0
 
 quest title=The Map Room
@@ -302,7 +302,7 @@ step read|Kett's camp diary|1|Read Kett's camp diary
 step open|Kett's camp trunk|1|Open Kett's camp trunk
 step blueprint|Blueprint_Machete|1|Take the machete plans from the trunk
 step reach|canyon_stair|1|Cut through the vines to the canyon stair
-step kill|Warthog|4|Drive off the four warthogs in the oasis
+step kill|Giant scorpion|2|Drive off the two giant scorpions in the oasis
 step reach|map_room|1|Climb the stair to the map room on top
 step collect|story:sunangle|1|Read Kett's setting at the journal stand
 step collect|story:beamset|1|Turn the three mirrors to bring the sun beam onto the mark

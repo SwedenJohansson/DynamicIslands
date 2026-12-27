@@ -323,6 +323,8 @@ clear at 70 -14 r=23 all only=^TP_(BigRock03|SmallRock01)
 clear from 48.74 -25.76 to 55.56 -21.99 r=3.6 all body only=^TP_(BigRock03|SmallRock01|PineTreeSnowy)
 
 # ===== Settings, story items, notes, behaviours, quest (19 steps) =========================================================
+place Creature_GiantOctopus nmoctopus at -64 60 ground y=0.6
+prop nmoctopus creature.count=1
 info title=The Sunken Liner
 info author=Custom Islands
 info description=Icy rocks in a cold sea, and between them on the sea floor a great liner broken in two: her ballroom still holds a breath of air, her purser's safe the Polar Star sapphire - and something with lamps lives in her stern. Lifeboat 7's survivors left a log on the biggest rock.

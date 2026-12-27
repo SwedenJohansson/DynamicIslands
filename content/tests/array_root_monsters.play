@@ -1,0 +1,14 @@
+# The Array Root: the new monsters of 12-27 (CIPlay array_root_monsters): made by plays15.py from swap15.json
+island The Array Root
+offset 0.4700 -0.6700
+weather Calm
+hour 12
+at -28.0 -60.0 h=4.3
+wait 4
+picture mon_array_root_1 -28.0 5.0 -60.0 -20.0 3.8 -60.0 aim=Giant_octopus light
+expect animals Giant octopus 1
+at -26.0 -60.0 h=4.1
+wait 6
+expect animalsmoved Giant octopus 1
+kill Giant octopus
+expect animals Giant octopus 0

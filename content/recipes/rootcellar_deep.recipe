@@ -80,7 +80,7 @@ prop roots tint.amount=0.6
 place Loot_Chest rootcache at 13 7 ground sit yaw=225
 place Zone_Trigger rootcave at 12 6 ground y=1
 place Creature_PufferFish puffers at 10 5 ground y=2
-place Creature_AnglerFish anglers at 13 8 ground y=2
+place Creature_GulperEel anglers at 13 8 ground y=3
 call airpocket x=8 z=8 id=root_air al=rootair bub=rootbub r=2.5
 
 # --- Reefs on the walls and the floor, kelp ---------------------------------------------------------------------------
@@ -159,7 +159,7 @@ prop rootcave zone.message=The roots close round you - and things move in them!
 prop puffers creature.count=3
 prop puffers creature.respawn=0
 prop puffers creature.zone=root_cave
-prop anglers creature.count=2
+prop anglers creature.count=1
 prop anglers creature.respawn=0
 prop anglers creature.zone=root_cave
 

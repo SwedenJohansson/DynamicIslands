@@ -1,0 +1,11 @@
+# Thornwood: the new monsters of 12-27 (CIPlay thornwood_monsters): made by plays15.py from swap15.json
+island Thornwood
+offset 0.7300 -0.8100
+weather Calm
+hour 12
+at -64.9 82.6
+wait 4
+picture mon_thornwood_1 -59.4 +2.2 84.9 -52.0 +1 88.0 aim=Straw_man light
+expect animals Straw man 1
+kill Straw man
+expect animals Straw man 0

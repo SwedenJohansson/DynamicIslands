@@ -8,8 +8,8 @@ zone trunk_door
 expect step 1
 read Heart lab notice
 expect step 2
-kill Warthog
-expect animals Warthog 0
+kill Dusk moth
+expect animals Dusk moth 0
 expect step 3
 open Root store
 wait 2

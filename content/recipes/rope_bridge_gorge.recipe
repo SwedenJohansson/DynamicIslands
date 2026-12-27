@@ -1,7 +1,7 @@
 # Rope Bridge Gorge - a side island of the library's plan Relic of the Seventh Tide (seen ahead from day 5)
 # A jungle island split north to south by a deep gorge. A rope bridge of Caravan Town's plank spans on thick posts
 # at the lips crosses it to a temple porch on the far side, where Balboa's doll effigies stand as
-# idols with lanterns. Quest "The Idol's Bridge" (13 steps): the west lip, the idol's warning, the temple's warthogs,
+# idols with lanterns. Quest "The Idol's Bridge" (13 steps): the west lip, the idol's warning, the temple's silverback,
 # the idol's offering, the far porch; then the Lantern Hill on the west half and Kett's note and the coffer key on its
 # mast, the builders' cave on the east half's south shore (its coffer needs the key), and the 1931 expedition's camp
 # house drowned off the north-east with Dr. Ostrander's note.
@@ -110,9 +110,9 @@ prop rbgrottochest loot.refill=0
 note rbgrottochest Bridge builders' store | Rope for the bridge, kept dry in the rock. Whoever crosses next: check the knots at the far posts.
 loot rbgrottochest Rope*4;Plank*6;Nail*10;Scrap*2
 
-# --- The temple's warthogs, things to gather, the reef --------------------------------------------------------------
+# --- The temple's silverback, things to gather, the reef --------------------------------------------------------------
 place Zone_Trigger templeground at 14 0 h=4
-place Creature_Boar hogs at 28 -10 ground
+place Creature_Gorilla hogs at 28 -10 ground
 scatter "Pickup_Landmark_PineappleLandmark" 2 at -30 12 r=8 seed=9911 free=3
 call shallows x=-24 z=-56 r=10 deep=3 n=1 seed=9912
 call hw_reef x=-52 z=-30 r=4 seed=31050
@@ -168,8 +168,8 @@ prop bridgelip zone.message=The bridge's planks creak. Far below, the gorge's fl
 prop templeground zone.id=temple_ground
 prop templeground zone.radius=8
 prop templeground zone.repeat=never
-prop templeground zone.message=Warthogs! They root among the temple's stones.
-prop hogs creature.count=3
+prop templeground zone.message=A silverback! It lives among the temple's stones.
+prop hogs creature.count=1
 prop hogs creature.respawn=0
 prop hogs creature.zone=temple_ground
 prop farporch zone.id=far_porch
@@ -180,7 +180,7 @@ quest title=The Idol's Bridge
 quest intro=A rope bridge crosses a gorge to a temple porch with two tall idols.
 step reach|bridge_lip|1|Make for the rope bridge and go to its lip
 step read|Idol warning|1|Read the warning at the bridge
-step kill|Warthog|3|Drive off the temple's warthogs
+step kill|Silverback|1|Drive off the temple's silverback
 step open|Idol's offering|1|Open the idols' offering
 step reach|far_porch|1|Stand on the temple porch
 step reach|lanternfoot|1|Cross back and find the path up the Lantern Hill, the hill with Kett's lookout mast

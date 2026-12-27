@@ -3,7 +3,7 @@
 # up to kiln size, brick-red, on stone stacks), white salt heaps, a tramway on grey floors from the landing up to the
 # kiln yard, and the smelter house with its roof on pillars. Quest "Seeding Salt" (17 steps): the tram stop, the kiln
 # master's log, three salt sacks weighed on the scales, Kiln 4's door, the kiln store (the smelter blueprints), and the
-# hyenas that come for the tram stop on the way out.
+# a frosthorn that comes for the tram stop on the way out.
 #
 # Built by the recipe player (CIRecipe the_sleet_kilns) through the editor's own operations.
 include lib_sea
@@ -131,9 +131,9 @@ place Placeable_Lantern_Metal - at 0.8 0.8 y=0.21 sit
 pop
 place Zone_Trigger smelter at 0 16 h=4
 
-# --- The ambush: hyenas from the slag heaps, waiting for the tram stop once the store is opened ----------------------
+# --- The ambush: a frosthorn from the slag heaps, waiting for the tram stop once the store is opened ----------------------
 place Zone_Trigger ambushzone at 0 -44 h=2
-place Creature_Hyena hyenas at -10 -38 ground
+place Creature_Frosthorn hyenas at -10 -38 ground
 
 # --- A Raft store by the tramway: Nimbus Works' company shop, still trading (Raft's goods, and plans the crew missed) --
 store kilnshop at 12 -30 ground
@@ -398,8 +398,8 @@ prop ambushzone zone.radius=6
 prop ambushzone zone.repeat=never
 prop ambushzone obj.name=ambushzone
 prop ambushzone beh.hidden=1
-prop ambushzone zone.message=Laughing in the slag heaps - hyenas, come down to the tram stop for you!
-prop hyenas creature.count=3
+prop ambushzone zone.message=Something snorts in the slag heaps - a frosthorn, come down to the tram stop for you!
+prop hyenas creature.count=1
 prop hyenas creature.respawn=0
 prop hyenas creature.zone=ambush
 
@@ -447,7 +447,7 @@ step collect|story:sk_top|1|Climb the salt-drop chimney and take the chimney dam
 step reach|sk_cave|1|Find Ash Cave, the rock cave in the far hillside
 step collect|story:sk_cave|1|Take the kiln six fire bar from the chest at the back of the cave
 step read|Crusher ledger|1|Bring both to the salt crusher and read what it shows
-step kill|Hyena|3|Deal with the hyenas at the tram stop on the way out
+step kill|Frosthorn|1|Deal with the frosthorn at the tram stop on the way out
 quest done=The smelter plans are yours. In the store's ledger: the salt went on to the members' club - the next station answers on 1200.
 quest reward=MetalIngot*6;Bolt*4;Hinge*2
 

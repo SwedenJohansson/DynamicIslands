@@ -262,6 +262,8 @@ loot lifeboatchest MetalIngot*2;CopperIngot*2;TitaniumOre*1
 # the generator's rocks that floated over the slope (ground check, 2026-10-23)
 clear at 1.39 34.25 r=1.5 only=TP_BigRock
 
+place Creature_GulperEel nmeel at -96 -8 ground y=3
+prop nmeel creature.count=1
 info title=The Iron Whale - Bow
 info author=Custom Islands
 info description=The front half of a huge icebreaker thrown up on a pressure ridge: a rust-red hull to walk through, a crew mess with a vending machine and a safe, a zipline from the mast to the crane on the ice, and a cargo hatch down to her flooded stern. The fifth island of The Frozen Horizon.

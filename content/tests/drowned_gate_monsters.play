@@ -1,0 +1,14 @@
+# The Drowned Gate: the new monsters of 12-27 (CIPlay drowned_gate_monsters): made by plays15.py from swap15.json
+island The Drowned Gate
+offset -7.3200 2.2700
+weather Calm
+hour 12
+at -65.7 -74.3 h=-2.2
+wait 4
+picture mon_drowned_gate_1 -65.7 -1.5 -74.3 -60.0 -2.7 -80.0 aim=Lantern_eel light
+expect animals Lantern eel 1
+at -64.2 -75.8 h=-2.4
+wait 6
+expect animalsmoved Lantern eel 1
+kill Lantern eel
+expect animals Lantern eel 0

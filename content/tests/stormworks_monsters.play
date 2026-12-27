@@ -1,0 +1,14 @@
+# Stormworks: the new monsters of 12-27 (CIPlay stormworks_monsters): made by plays15.py from swap15.json
+island Stormworks
+offset -1.3400 -0.8200
+weather Calm
+hour 12
+at -79.4 72.9 h=-3.8
+wait 4
+picture mon_stormworks_1 -79.4 -3.1 72.9 -72.0 -4.3 76.0 aim=Swordfish light
+expect animals Swordfish 1
+at -77.5 73.7 h=-4.0
+wait 6
+expect animalsmoved Swordfish 1
+kill Swordfish
+expect animals Swordfish 0

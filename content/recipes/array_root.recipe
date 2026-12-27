@@ -152,7 +152,7 @@ prop treasure9726 treasure.loot=CopperOre*3;MetalOre*2
 call hw_wreck x=30 z=-60 h=4 yaw=20 obj=BoatStranded al=crewlaunch crate=launchcrate r=8
 loot launchcrate Rope*3;Nail*8;Plastic*2;MetalIngot*1
 note launchcrate Crew launch's crate | The crew launch's crate: rope, nails and an iron ingot for the pylon repairs that never came.
-place Creature_Stingray rays at -20 -60 ground y=2
+place Creature_GiantOctopus rays at -20 -60 ground y=0.6
 prop rays creature.count=1
 
 

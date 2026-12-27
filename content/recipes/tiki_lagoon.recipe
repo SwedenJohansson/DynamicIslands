@@ -253,6 +253,8 @@ note tlseacavechest Staff stash | The bar staff's stash: the good rum, a box of 
 loot tlseacavechest Battery*1;Plastic*3;Glass*2;Rope*1
 
 # ===== Settings, story items, notes, behaviours, quest (5 steps) ==========================================================
+place Creature_GiantCrab nmcrab at -32 8 ground
+prop nmcrab creature.count=1
 info title=Tiki Lagoon
 info author=Custom Islands
 info description=A beach club on low sandy keys, left in a hurry before a storm: a tiki bar, bungalows on stilts over the lagoon, a diving board, a jukebox with no power - and two goats from the petting zoo still running loose. Get the generator going and the season starts again.

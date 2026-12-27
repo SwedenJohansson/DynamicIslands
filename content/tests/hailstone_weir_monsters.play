@@ -1,0 +1,11 @@
+# Hailstone Weir: the new monsters of 12-27 (CIPlay hailstone_weir_monsters): made by plays15.py from swap15.json
+island Hailstone Weir
+offset -0.7100 3.3800
+weather Calm
+hour 12
+at 67.1 -92.6 h=-4.3
+wait 4
+picture mon_hailstone_weir_1 67.1 -3.6 -92.6 64.0 -4.8 -100.0 aim=Storm_jelly light
+expect animals Storm jelly 2
+kill Storm jelly
+expect animals Storm jelly 0

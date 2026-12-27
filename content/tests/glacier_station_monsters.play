@@ -1,0 +1,14 @@
+# Glacier Station: the new monsters of 12-27 (CIPlay glacier_station_monsters): made by plays15.py from swap15.json
+island Glacier Station
+offset -1.6200 1.3500
+weather Calm
+hour 12
+at 120.9 73.4 h=-2.9
+wait 4
+picture mon_glacier_station_1 120.9 -2.2 73.4 124.0 -3.4 66.0 aim=Swordfish light
+expect animals Swordfish 1
+at 121.7 71.5 h=-3.1
+wait 6
+expect animalsmoved Swordfish 1
+kill Swordfish
+expect animals Swordfish 0

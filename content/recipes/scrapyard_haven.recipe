@@ -230,6 +230,8 @@ call hw_reef x=66 z=-36 r=3 seed=32022
 call treasure x=-15 z=60 r=12 n=1 seed=32023 kind=0
 prop treasure32023 treasure.loot=MetalOre*3;TitaniumOre*1;Hinge*1
 
+place Creature_MantisShrimp nmshrimp at 68 -26 ground y=0.6
+prop nmshrimp creature.count=1
 info title=Scrapyard Haven
 info author=Custom Islands
 info description=A junk town on a desert crescent: a harbour of wrecks, a cave in the hill, a strongroom sunk in the bay, a ring of stacked caravans for a wall, a gate trailer on a winch, a scrap pit with a hyena pack - and on the ridge, the scrap king's bamboo fortress on stilts. Inspired by Raft's Caravan Town and Utopia.

@@ -191,13 +191,14 @@ namespace DynamicIslands.Editor
 
 		#region Barrels
 
-		/// <summary>One barrel in this many carries a material no monster of this world has (or its blueprint first).</summary>
+		/// <summary>One barrel in this many carries a material no monster of this world has, or none that comes back once beaten (or its
+		/// blueprint first): gear wears out, so a world with one lion for good must have more hide somewhere.</summary>
 		public const int BarrelOneIn = 50;
 		static List<Stuff> without = new List<Stuff>(); static float nextLook; static readonly HashSet<string> met = new HashSet<string>(StringComparer.OrdinalIgnoreCase); static readonly Queue<string> toRead = new Queue<string>(); static readonly HashSet<string> readNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
 		internal static void Reset() { without = new List<Stuff>(); nextLook = 0f; met.Clear(); toRead.Clear(); readNames.Clear(); Worn.Clear(); lock (found) { worldNo++; found.Clear(); } }
 
-		/// <summary>Host: looks through the islands of this world and of its plan for the monsters on them, each file once and on another
+		/// <summary>Host: looks through the islands of this world and of its plan for the monsters on them that come back, each file once and on another
 		/// thread (a large island takes a tenth of a second to unpack).</summary>
 		static void Look()
 		{
@@ -222,7 +223,8 @@ namespace DynamicIslands.Editor
 			{
 				try
 				{
-					List<string> names = IslandFile.LoadOffThread(path).Objects.Select(o => o.Name).Where(n => n != null && n.StartsWith("Creature_", StringComparison.Ordinal)).Distinct().ToList();
+					IslandFile f = IslandFile.LoadOffThread(path); string days; if (f.Props != null && f.Props.TryGetValue(IslandProps.RegrowDays, out days) && days.Trim() == "0") return; // (nothing on it comes back)
+					List<string> names = f.Objects.Where(o => o.Name != null && o.Name.StartsWith("Creature_", StringComparison.Ordinal) && ObjectProps.Respawns(o.Props)).Select(o => o.Name).Distinct().ToList();
 					lock (found) if (world == worldNo) found.AddRange(names);
 				}
 				catch (Exception e) { Warn("'" + name + "' can't be looked through: " + e.Message); }

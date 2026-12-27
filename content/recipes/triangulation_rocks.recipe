@@ -169,8 +169,8 @@ prop treasure14925 treasure.loot=story:surveyfix*1;MetalIngot*1
 scatter Treasure_Buried 1 at 58 50 r=3 seed=14926 free=1.5 as=treasure14926
 prop treasure14926 treasure.kind=0
 prop treasure14926 treasure.loot=Scrap*2
-place Creature_Rat trrats at 66 55 ground
-prop trrats creature.count=3
+place Creature_GiantCrab trrats at 62 47 ground
+prop trrats creature.count=1
 
 # --- Settings, story items, notes, behaviours, quest ----------------------------------------------------------------
 info title=Triangulation Rocks

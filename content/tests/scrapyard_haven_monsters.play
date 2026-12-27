@@ -1,0 +1,14 @@
+# Scrapyard Haven: the new monsters of 12-27 (CIPlay scrapyard_haven_monsters): made by plays15.py from swap15.json
+island Scrapyard Haven
+offset -35.9500 13.6600
+weather Calm
+hour 12
+at 68.0 -18.0 h=-2.7
+wait 4
+picture mon_scrapyard_haven_1 68.0 -2.0 -18.0 68.0 -3.2 -26.0 aim=Hammer_shrimp light
+expect animals Hammer shrimp 1
+at 68.0 -20.0 h=-2.9
+wait 6
+expect animalsmoved Hammer shrimp 1
+kill Hammer shrimp
+expect animals Hammer shrimp 0

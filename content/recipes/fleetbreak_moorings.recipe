@@ -1,9 +1,9 @@
 # Fleetbreak Moorings - the third island of the library's plan The City That Never Sank (SL13, Highwater, chapter 3)
 # The Free Fleet's harbour: a drowned office block whose roof went wild into a jungle garden, and round it a ring of
 # ship hulks moored as a harbour wall, plank gangways between them. The Fleet's chart room stands on the biggest hulk's
-# deck; Balboa-like vines close the stair up to the roof garden, where escaped boars root among mango and banana trees.
+# deck; Balboa-like vines close the stair up to the roof garden, where a silverback lives among mango and banana trees.
 # Puffers drift in the moorings. Quest "The Free Fleet" (22 steps, STORY 10-24: the dive first, Crane's decree, the flagship's log, a friend's signal on the fell; the foghorn lever gone): the chart room, the Fleet's articles, the machete's
-# plans, the vines and the roof garden, three boars, the fuel tank's and the fuel pipe's plans, Teo's log, the biofuel
+# plans, the vines and the roof garden, the silverback, the fuel tank's and the fuel pipe's plans, Teo's log, the biofuel
 # press, the Fleet's strongbox (goo, leather and a forged Authority pass), the contract offer. Contract "Filters Past
 # the Boom" (5): the boom, three filter crates off the hulks, the Rookery's drop, the receipt, the reward (fleetfriend).
 #
@@ -55,7 +55,7 @@ place RT_Wall1 - at -4 -15 ground yaw=0
 place RT_Wall1 - at 4 -15 ground yaw=0
 place Zone_Trigger gardenzone at 0 -6 ground y=1
 
-# --- The roof garden: the biofuel press, boars, fruit --------------------------------------------------------------
+# --- The roof garden: the biofuel press, the silverback, fruit --------------------------------------------------------------
 place Loot_Chest presschest at 6 -4 ground sit yaw=200
 place "VG_DecorationPrefabBase_Engine Variant" press at 7.6 -5.6 ground sit yaw=200
 place Placeable_Cropplot_Large - at -6 -6 ground sit
@@ -66,7 +66,7 @@ place Pickup_Landmark_Tree_Banana - at 10 4 ground sit
 place Pickup_Landmark_Tree_Banana - at -10 -9 ground sit
 place Pickup_Landmark_Tree_Banana - at 0 12 ground sit
 scatter Pickup_Landmark_BerryBush 3 at 0 0 r=14 seed=13302 free=2
-place Creature_Boar boars at -2 4 ground
+place Creature_Gorilla boars at -2 4 ground
 
 # --- The chart room on the biggest hulk's deck ---------------------------------------------------------------------------
 place BoatStranded hulkbig at 0 -49 ground sit y=-1.2 yaw=90
@@ -237,7 +237,7 @@ story filtercrate|Filter crate|Placeable_Storage_Small|A crate of water filters 
 
 prop hull tint.color=#5a4a40
 prop hull tint.amount=0.4
-prop boars creature.count=3
+prop boars creature.count=1
 prop boars creature.respawn=0
 prop puffers creature.count=3
 
@@ -309,7 +309,7 @@ prop chartzone zone.radius=3
 prop chartzone zone.message=The Fleet's chart room. Charts of the drowned streets, pinned over charts of the open sea.
 prop gardenzone zone.id=roof_garden
 prop gardenzone zone.radius=6
-prop gardenzone zone.message=The roof garden. Once an office block's terrace; now a jungle with boars in it.
+prop gardenzone zone.message=The roof garden. Once an office block's terrace; now a jungle, with a silverback in it.
 prop boomzone zone.id=boom
 prop boomzone zone.radius=5
 prop boomzone zone.message=The boom. The Authority's lamp sweeps it from Pumpcrown - but not often.
@@ -343,7 +343,7 @@ step reach|fb_deep|1|Dive to the sunk flagship's deckhouse, sunk beside the ring
 step collect|story:fb_deep|1|Bring up the flagship's log from the deckhouse strongbox
 step blueprint|Blueprint_Machete|1|Take the machete's plans from the bosun's locker in the chart room
 step reach|roof_garden|1|Cut the vines on the stair and climb to the roof garden
-step kill|Warthog|3|Drive the three boars out of the roof garden
+step kill|Silverback|1|Drive the silverback out of the roof garden
 step blueprint|Blueprint_BiofuelExtractor|1|Take the biofuel extractor's plans from the press in the roof garden
 step blueprint|Blueprint_Fueltank|1|Take the fuel tank's plans from the chest on an outer hulk, next to the biggest hulk
 step blueprint|Blueprint_Pipe_Fuel|1|Take the fuel pipe's plans from the fuel store chest on the other outer hulk
