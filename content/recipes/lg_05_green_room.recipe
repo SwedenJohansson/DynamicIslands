@@ -929,6 +929,7 @@ call lg_disc x=3.2 y=5.3 z=8.6 d=1.25 t=0.1 al=s1wave0 tilt=90 yaw=0
 call lg_disc x=4.7 y=5.3 z=8.6 d=1.25 t=0.1 al=s1wave0 tilt=90 yaw=0
 call lg_disc x=6.2 y=5.3 z=8.6 d=1.25 t=0.1 al=s1wave0 tilt=90 yaw=0
 call lg_disc x=7.7 y=5.3 z=8.6 d=1.25 t=0.1 al=s1wave0 tilt=90 yaw=0
+call lg_box x=-0.75 y=4.83 z=8.6 w=21.7 h=0.46 d=0.26 al=wavebeam
 call lg_disc x=-9.5 y=5.3 z=18 d=1.25 t=0.1 al=s1wave1 tilt=90 yaw=0
 call lg_disc x=-8 y=5.3 z=18 d=1.25 t=0.1 al=s1wave1 tilt=90 yaw=0
 call lg_disc x=-6.5 y=5.3 z=18 d=1.25 t=0.1 al=s1wave1 tilt=90 yaw=0
@@ -941,6 +942,7 @@ call lg_disc x=2.5 y=5.3 z=18 d=1.25 t=0.1 al=s1wave1 tilt=90 yaw=0
 call lg_disc x=4 y=5.3 z=18 d=1.25 t=0.1 al=s1wave1 tilt=90 yaw=0
 call lg_disc x=5.5 y=5.3 z=18 d=1.25 t=0.1 al=s1wave1 tilt=90 yaw=0
 call lg_disc x=7 y=5.3 z=18 d=1.25 t=0.1 al=s1wave1 tilt=90 yaw=0
+call lg_box x=-0.75 y=4.83 z=18 w=21.7 h=0.46 d=0.26 al=wavebeam
 call lg_box x=0 y=5.55 z=17.5 w=1.8 h=0.7 d=0.6 al=s1boat
 call lg_box x=0 y=7.15 z=17.5 w=0.1 h=2.5 d=0.1 al=s1boat
 call lg_box x=0.65 y=7.3 z=17.5 w=1.1 h=1.8 d=0.04 al=s1cloud
@@ -2154,6 +2156,7 @@ call lg_paint al=liftlever c=#c8221e
 call lg_paint al=callpost c=#c8221e
 call lg_paint al=s1sky c=#79b8e0
 call lg_paint al=s1cloud c=#ffffff
+call lg_paint al=wavebeam c=#4a2f20
 call lg_paint al=s1wave0 c=#2a6fb0
 call lg_paint al=s1wave1 c=#3d88c8
 call lg_paint al=s1chestl c=#7a4a22

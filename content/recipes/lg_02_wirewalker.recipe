@@ -90,6 +90,11 @@ brush flatten at -40 2.2 r=4.6 s=20 frames=700 h=3.9
 brush flatten at -40 14 r=9.5 s=20 frames=700 h=28
 brush flatten at -43.5 17 r=9 s=20 frames=700 h=28
 brush flatten at 48.5 8.5 r=8 s=20 frames=600 h=17
+# the knoll of the first bakery (12-27)
+brush flatten at -50 -18.5 r=7 s=20 frames=400 h=4.36
+brush smooth at -50 -18.5 r=9.5 s=4 frames=30
+brush flatten at -50 -18.5 r=4.6 s=20 frames=300 h=4.36
+brush auto at -50 -18.5 r=10 s=10 frames=25
 # --- plants in the ring, then off the paths and the building spots ---------------------------------------------------------
 call ar_plants_tropical x=-56 z=-6 r=10 seed=300
 call ar_plants_tropical x=-58 z=30 r=12 seed=310
@@ -1208,6 +1213,8 @@ prop sf4 cam.order=4
 prop sf4 cam.speed=22
 prop sf4 cam.look=bowmark
 # --- extras: the first bakery, the sunk clown car, the strongman, the flea circus, the practice wire, caches ---------------
+# (12-27: a big rock of the generator came up through the floor)
+clear at -50 -18.5 r=3.4 all body only=Boulder
 push at -52.2 -20 h=4.5
 place Block_Floor_Wood - at 0.75 0.75 y=0.03
 place Block_Floor_Wood - at 0.75 2.25 y=0.03
@@ -1231,10 +1238,15 @@ place Block_Pillar_Wood - at 4.5 3 y=0.1
 roof 3 2 at 0 0 y=0.2 wood
 place "VG_DecorationPrefabBase_Oven_Tall Variant" oven at 3.7 0.75 y=0.12 yaw=180
 place Placeable_Table_Round - at 1.4 1.1 y=0.04 yaw=90
-call lg_box x=1.1 z=1.1 y=0.94 w=0.34 h=0.18 d=0.2 yaw=0 al=loaf
-call lg_box x=1.5 z=0.95 y=0.94 w=0.34 h=0.18 d=0.2 yaw=40 al=loaf
-call lg_box x=1.8 z=1.2 y=0.94 w=0.34 h=0.18 d=0.2 yaw=80 al=loaf
-call lg_box x=3.2 z=2.2 y=0.2 w=0.34 h=0.18 d=0.2 yaw=120 al=loaf
+call lg_box x=1.1 z=1.1 y=0.82 w=0.34 h=0.1 d=0.2 yaw=0 al=loaf
+call lg_box x=1.1 z=1.1 y=0.89 w=0.3 h=0.05 d=0.16 yaw=0 al=loaftop
+call lg_box x=1.5 z=0.95 y=0.82 w=0.34 h=0.1 d=0.2 yaw=40 al=loaf
+call lg_box x=1.5 z=0.95 y=0.89 w=0.3 h=0.05 d=0.16 yaw=40 al=loaftop
+call lg_box x=1.8 z=1.2 y=0.82 w=0.34 h=0.1 d=0.2 yaw=80 al=loaf
+call lg_box x=1.8 z=1.2 y=0.89 w=0.3 h=0.05 d=0.16 yaw=80 al=loaftop
+call lg_box x=3.2 z=2.2 y=0.09 w=0.34 h=0.1 d=0.2 yaw=120 al=loaf
+call lg_box x=3.2 z=2.2 y=0.16 w=0.3 h=0.05 d=0.16 yaw=120 al=loaftop
+place Tangaroa_BirthdayKit_OldCake - at 1.55 1.55 y=0.77 scale=0.4 sit
 place Loot_ChestSmall breadbox at 0.8 2.4 y=0.04 yaw=120
 pop
 prop breadbox note.title=Bread Bin
@@ -1426,6 +1438,7 @@ call lg_paint al=lgrung-rail c=#f0c020
 call lg_paint al=netbuoy c=#e02a20
 call lg_paint al=lgblack c=#1c1c1c
 call lg_paint al=loaf c=#8a5426
+call lg_paint al=loaftop c=#c08a4c
 call lg_paint al=weight c=#1c1c1c
 call lg_paint al=tophat c=#17171c
 call lg_paint al=hatband c=#c8221e
