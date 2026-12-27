@@ -368,7 +368,10 @@ namespace DynamicIslands
 					foreach (Vector3 w in ways) room = Mathf.Min(room, (w - p).magnitude);
 					if (room < need * 0.92f || room <= bestRoom) continue;
 					FurnBox b = boxOf(n, p, turn + (rnd.Next(2) == 0 ? 0f : 90f) - front(n), sc);
+					// (a rug lies clear of what stands there: not half under a diving bell)
+					float top0 = b.Y1 - b.Y0; if (it.Kind == "rug") b.Y1 = b.Y0 + 0.6f;
 					if (bad(b, false, false) != null) continue;
+					b.Y1 = b.Y0 + top0;
 					best = b; bestRoom = room;
 				}
 				if (best == null) return false;
