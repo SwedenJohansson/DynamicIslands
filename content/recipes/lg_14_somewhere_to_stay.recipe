@@ -1952,53 +1952,53 @@ place Story_Light lm_road1 at 56.78 3.23 y=1.65 yaw=0
 prop lm_road1 obj.name=Lamp
 prop lm_road1 light.group=road1
 prop lm_road1 light.on=0
-call lg_box x=58.56 y=-4.26 z=3.024 w=1.6 h=3.08 d=1.6 al=road3
-call lg_box x=58.56 y=-2.66 z=3.024 w=1.72 h=0.12 d=1.72 al=roadt3
-call lg_box x=58.56 y=-2.075 z=2.364 w=0.1 h=1.05 d=0.1 al=roadp3
-call lg_box x=58.56 y=-1.375 z=2.364 w=0.3 h=0.35 d=0.3 al=roadl3
-call lg_box x=58.56 y=-1.17 z=2.364 w=0.38 h=0.06 d=0.38 al=roadp3
+call lg_box x=58.56 y=-5.46 z=3.024 w=1.6 h=3.08 d=1.6 al=road3
+call lg_box x=58.56 y=-3.86 z=3.024 w=1.72 h=0.12 d=1.72 al=roadt3
+call lg_box x=58.56 y=-3.275 z=2.364 w=0.1 h=1.05 d=0.1 al=roadp3
+call lg_box x=58.56 y=-2.575 z=2.364 w=0.3 h=0.35 d=0.3 al=roadl3
+call lg_box x=58.56 y=-2.37 z=2.364 w=0.38 h=0.06 d=0.38 al=roadp3
 prop road3 obj.name=road3
-prop road3 beh.move=0,3.4,0
+prop road3 beh.move=0,4.6,0
 prop road3 beh.moveTime=1.7
 prop road3 beh.moveMode=switch
 prop road3 beh.rumble=0.5
 prop roadt3 obj.name=road3
-prop roadt3 beh.move=0,3.4,0
+prop roadt3 beh.move=0,4.6,0
 prop roadt3 beh.moveTime=1.7
 prop roadt3 beh.moveMode=switch
 prop roadt3 beh.rumble=0.5
 prop roadp3 obj.name=road3
-prop roadp3 beh.move=0,3.4,0
+prop roadp3 beh.move=0,4.6,0
 prop roadp3 beh.moveTime=1.7
 prop roadp3 beh.moveMode=switch
 prop roadp3 beh.rumble=0.5
 prop roadl3 obj.name=road3
-prop roadl3 beh.move=0,3.4,0
+prop roadl3 beh.move=0,4.6,0
 prop roadl3 beh.moveTime=1.7
 prop roadl3 beh.moveMode=switch
 prop roadl3 beh.rumble=0.5
-call lg_box x=60.34 y=-4.485 z=3.272 w=1.6 h=3.83 d=1.6 al=road4
-call lg_box x=60.34 y=-2.51 z=3.272 w=1.72 h=0.12 d=1.72 al=roadt4
-call lg_box x=60.34 y=-1.925 z=3.932 w=0.1 h=1.05 d=0.1 al=roadp4
-call lg_box x=60.34 y=-1.225 z=3.932 w=0.3 h=0.35 d=0.3 al=roadl4
-call lg_box x=60.34 y=-1.02 z=3.932 w=0.38 h=0.06 d=0.38 al=roadp4
+call lg_box x=60.34 y=-6.285 z=3.272 w=1.6 h=3.83 d=1.6 al=road4
+call lg_box x=60.34 y=-4.31 z=3.272 w=1.72 h=0.12 d=1.72 al=roadt4
+call lg_box x=60.34 y=-3.725 z=3.932 w=0.1 h=1.05 d=0.1 al=roadp4
+call lg_box x=60.34 y=-3.025 z=3.932 w=0.3 h=0.35 d=0.3 al=roadl4
+call lg_box x=60.34 y=-2.82 z=3.932 w=0.38 h=0.06 d=0.38 al=roadp4
 prop road4 obj.name=road4
-prop road4 beh.move=0,3.4,0
+prop road4 beh.move=0,5.2,0
 prop road4 beh.moveTime=1.7
 prop road4 beh.moveMode=switch
 prop road4 beh.rumble=0.5
 prop roadt4 obj.name=road4
-prop roadt4 beh.move=0,3.4,0
+prop roadt4 beh.move=0,5.2,0
 prop roadt4 beh.moveTime=1.7
 prop roadt4 beh.moveMode=switch
 prop roadt4 beh.rumble=0.5
 prop roadp4 obj.name=road4
-prop roadp4 beh.move=0,3.4,0
+prop roadp4 beh.move=0,5.2,0
 prop roadp4 beh.moveTime=1.7
 prop roadp4 beh.moveMode=switch
 prop roadp4 beh.rumble=0.5
 prop roadl4 obj.name=road4
-prop roadl4 beh.move=0,3.4,0
+prop roadl4 beh.move=0,5.2,0
 prop roadl4 beh.moveTime=1.7
 prop roadl4 beh.moveMode=switch
 prop roadl4 beh.rumble=0.5
@@ -2378,6 +2378,11 @@ call ar_plants_hill x=40 z=6 r=8 seed=1403
 call ar_plants_hill x=-42 z=4 r=8 seed=1404
 call ar_plants_hill x=9 z=44 r=4 seed=1405
 call ar_plants_hill x=-13 z=38 r=4.5 seed=1406
+clear from 30 -6 to 37.5 -2 r=2.7 all only=Tree_|Bamboo|Bush|SmallBoulder
+clear from 37.5 -2 to 42.5 1.5 r=2.7 all only=Tree_|Bamboo|Bush|SmallBoulder
+clear from 42.5 1.5 to 46.5 6 r=2.7 all only=Tree_|Bamboo|Bush|SmallBoulder
+clear from 46.5 6 to 48.5 11.5 r=2.7 all only=Tree_|Bamboo|Bush|SmallBoulder
+clear from 48.5 11.5 to 53 2 r=2.7 all only=Tree_|Bamboo|Bush|SmallBoulder
 scatter Pickup_Landmark_Flower_Red 6 at 8 -1 r=5 seed=1420 free=1
 scatter Pickup_Landmark_Flower_White 6 at -8 -1 r=5 seed=1421 free=1
 scatter Pickup_Landmark_Flower_Yellow 8 at 0 50 r=6 seed=1422 free=1
