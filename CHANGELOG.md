@@ -10,6 +10,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **Trophies for your raft**: twenty new things to put on the raft and look at, such as a tin moon that glows at night, a ghost in a jar
+  and a music box that plays. You get one for each island you finish in The Long Game, and six more are hidden on islands
+  ([the list](docs/GUIDE.md#53-chests-and-loot)).
 - **Gates, lids and drawbridges** (island makers): an object that opens and closes can now tip over and swing round a hinge, any other
   object on the island, so all the pieces of a big door, a lid or a bridge move as one. A heavy one can make the ground shake. New
   particles for the moment something is won: confetti ([guide 6.2](docs/GUIDE.md#62-behaviour-and-events)).
