@@ -2703,7 +2703,8 @@ namespace DynamicIslands
 							IslandQuest q = PendingQuest(questNo);
 							if (field == "title") q.Title = value; else if (field == "intro") q.Intro = value; else if (field == "done") q.Done = value; else if (field == "reward") q.Reward = value;
 							else if (field == "timers" && q.Exists) QuestTimers.Read(value, q.Steps);
-							else { error = "quest: title, intro, done, reward or timers (after its steps)"; break; }
+							else if (field == "secret") q.Secret = value == "1";
+							else { error = "quest: title, intro, done, reward, secret or timers (after its steps)"; break; }
 							int qn = questNo;
 							if (q.Exists) IslandSettingsUndo.Change(() => { q.To(DynamicIslands.currentIslandProps, qn); EditorUI.RefreshIsland(); });
 							break;

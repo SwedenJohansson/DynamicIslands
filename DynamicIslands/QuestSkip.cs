@@ -40,7 +40,7 @@ namespace DynamicIslands.Editor
 		{
 			if (e == null) return false;
 			IslandQuest q = QuestTracker.QuestOf(e, n);
-			return q.Exists && QuestTracker.StepOf(e, n) < q.Steps.Count;
+			return q.Exists && !QuestTracker.Hidden(e, n) && QuestTracker.StepOf(e, n) < q.Steps.Count;
 		}
 
 		/// <summary>

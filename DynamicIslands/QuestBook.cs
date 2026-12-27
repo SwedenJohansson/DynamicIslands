@@ -193,11 +193,18 @@ namespace DynamicIslands.Editor
 				for (int n = 1, count = QuestTracker.QuestsOf(entry); n < count; n++)
 				{
 					IslandQuest more = QuestTracker.QuestOf(entry, n);
-					if (!more.Exists) continue;
+					if (!more.Exists || QuestTracker.Hidden(entry, n)) continue;
 					i.Checklist.Add(more.ShownTitle + ":");
 					Checklist(i, more, QuestTracker.StepOf(entry, n));
 				}
 			else if (entry == null) i.Checklist.Add(stepDone ? "Done." : "Not reached yet.");
+			// (its piece of a set found all over the story, 12-27: nothing tells of them until the crew has found the first one)
+			foreach (IslandWorldState.Entry e in entries)
+				foreach (StoryItemDef d in StoryItems.Of(IslandCache.PropsOf(e)))
+				{
+					if (d.Of <= 0 || StoryBook.FoundCount(d.Id) == 0) continue;
+					i.Checklist.Add(StoryBook.FoundOn(d.Id, e) > 0 ? "<s>" + d.ShownName + "</s>  found" : d.ShownName + ": still hidden here");
+				}
 			// (its notes read and the pages its events wrote - everything the journal would have had of it - in the order the
 			// crew found them)
 			foreach (IslandWorldState.Entry e in entries)
@@ -733,15 +740,17 @@ namespace DynamicIslands.Editor
 				Sprite s = StoryItems.IconSprite(h.Def.Icon);
 				if (img != null && img.GetComponent<Image>() != null && s != null) img.GetComponent<Image>().sprite = s;
 				Transform amount = g.transform.Find("AmountText"), amountBack = g.transform.Find("AmountBackground");
-				if (amount != null && amount.GetComponent<TMP_Text>() != null) amount.GetComponent<TMP_Text>().text = h.Count.ToString(CultureInfo.InvariantCulture);
-				if (amount != null) amount.gameObject.SetActive(h.Count > 1);
-				if (amountBack != null) amountBack.gameObject.SetActive(h.Count > 1);
+				int of = Preview ? 0 : StoryItems.SetSize(h.Def.Id);
+				string many = of > 0 ? StoryBook.FoundCount(h.Def.Id) + "/" + of : h.Count.ToString(CultureInfo.InvariantCulture);
+				if (amount != null && amount.GetComponent<TMP_Text>() != null) amount.GetComponent<TMP_Text>().text = many;
+				if (amount != null) amount.gameObject.SetActive(h.Count > 1 || of > 0);
+				if (amountBack != null) amountBack.gameObject.SetActive(h.Count > 1 || of > 0);
 				QuestBookItemHover hover = g.AddComponent<QuestBookItemHover>();
 				hover.Text = itemText;
-				hover.Label = h.Def.ShownName;
+				hover.Label = h.Def.ShownName + (of > 0 ? ": " + StoryBook.FoundCount(h.Def.Id) + " of " + of : "");
 				g.transform.SetAsLastSibling();
 				g.SetActive(true);
-				Items.Add(h.Def.ShownName + (h.Count > 1 ? " x" + h.Count : ""));
+				Items.Add(h.Def.ShownName + (of > 0 ? " " + many : h.Count > 1 ? " x" + h.Count : ""));
 			}
 		}
 

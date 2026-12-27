@@ -22,26 +22,37 @@ namespace DynamicIslands.Editor
 		/// items (a save with them would break without the mod); this links one to an item Raft already has.
 		/// </summary>
 		public string RaftItem = "";
-		const string RaftField = "raft=";
+		const string RaftField = "raft=", SetField = "of=";
+		/// <summary>12-27: one of a set found all over the story ("of=14": every island hides one of the fourteen golden dice):
+		/// finding one says "5 of 14", and once one is found the quest book's page of every island says whether its own is. 0: not one of a set.</summary>
+		public int Of;
 
-		/// <summary>"id|name|icon|description", and "|raft=&lt;Raft item&gt;" at the end for one that can be taken out (T8).</summary>
+		/// <summary>"id|name|icon|description", and at the end "|raft=&lt;Raft item&gt;" for one that can be taken out (T8) and "|of=&lt;number&gt;" for one of a set.</summary>
 		public static StoryItemDef Parse(string line)
 		{
 			string[] p = (line ?? "").Split('|');
 			if (p.Length < 1 || p[0].Trim().Length == 0) return null;
 			string raft = "";
-			int last = p.Length;
-			if (p.Length > 4 && p[p.Length - 1].Trim().StartsWith(RaftField, StringComparison.OrdinalIgnoreCase)) { raft = p[p.Length - 1].Trim().Substring(RaftField.Length).Trim(); last--; }
-			return new StoryItemDef { Id = p[0].Trim(), Name = p.Length > 1 ? p[1].Trim() : "", Icon = p.Length > 2 ? p[2].Trim() : "", Description = last > 3 ? string.Join("|", p.Skip(3).Take(last - 3).ToArray()).Trim() : "", RaftItem = raft };
+			int last = p.Length, of = 0;
+			while (last > 4)
+			{
+				string x = p[last - 1].Trim();
+				int n;
+				if (x.StartsWith(RaftField, StringComparison.OrdinalIgnoreCase)) raft = x.Substring(RaftField.Length).Trim();
+				else if (x.StartsWith(SetField, StringComparison.OrdinalIgnoreCase) && int.TryParse(x.Substring(SetField.Length).Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out n)) of = Mathf.Clamp(n, 0, 999);
+				else break;
+				last--;
+			}
+			return new StoryItemDef { Id = p[0].Trim(), Name = p.Length > 1 ? p[1].Trim() : "", Icon = p.Length > 2 ? p[2].Trim() : "", Description = last > 3 ? string.Join("|", p.Skip(3).Take(last - 3).ToArray()).Trim() : "", RaftItem = raft, Of = of };
 		}
 
-		public string ToLine() { return Clean(Id) + "|" + Clean(Name) + "|" + Clean(Icon) + "|" + (Description ?? "").Replace("\n", " ").Trim() + ((RaftItem ?? "").Trim().Length > 0 ? "|" + RaftField + Clean(RaftItem) : ""); }
+		public string ToLine() { return Clean(Id) + "|" + Clean(Name) + "|" + Clean(Icon) + "|" + (Description ?? "").Replace("\n", " ").Trim() + ((RaftItem ?? "").Trim().Length > 0 ? "|" + RaftField + Clean(RaftItem) : "") + (Of > 0 ? "|" + SetField + Of.ToString(CultureInfo.InvariantCulture) : ""); }
 
 		static string Clean(string s) { return (s ?? "").Replace("|", "/").Replace("\n", " ").Trim(); }
 
 		public string ShownName { get { return Name.Length > 0 ? Name : Id; } }
 
-		public StoryItemDef Copy() { return new StoryItemDef { Id = Id, Name = Name, Icon = Icon, Description = Description, RaftItem = RaftItem }; }
+		public StoryItemDef Copy() { return new StoryItemDef { Id = Id, Name = Name, Icon = Icon, Description = Description, RaftItem = RaftItem, Of = Of }; }
 	}
 
 	/// <summary>
@@ -67,6 +78,28 @@ namespace DynamicIslands.Editor
 		}
 
 		public static string Text(IEnumerable<StoryItemDef> defs) { return string.Join("\n", defs.Where(d => d.Id.Length > 0).Select(d => d.ToLine()).ToArray()); }
+
+		static readonly Dictionary<string, int> setSizes = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+		static int setSizesFor = -1;
+		static float setSizesAt;
+		/// <summary>How many pieces the set has that a story item is one of (its definition's "of="), 0 = it is no such piece.
+		/// Read from the world's islands: what the crew holds is saved without it.</summary>
+		public static int SetSize(string id)
+		{
+			id = IdOf(id);
+			int count = IslandWorldState.Islands.Count;
+			if (count != setSizesFor || Time.unscaledTime - setSizesAt > 20f || Time.unscaledTime < setSizesAt)
+			{
+				setSizes.Clear();
+				setSizesFor = count;
+				setSizesAt = Time.unscaledTime;
+				foreach (IslandWorldState.Entry e in IslandWorldState.Islands)
+					foreach (StoryItemDef d in Of(IslandCache.PropsOf(e)))
+						if (d.Of > 0) { int was; setSizes.TryGetValue(d.Id, out was); setSizes[d.Id] = Mathf.Max(was, d.Of); }
+			}
+			int n;
+			return setSizes.TryGetValue(id, out n) ? n : 0;
+		}
 
 		/// <summary>A story item's definition: held by the crew, on the island being edited, or on any island of the world.</summary>
 		public static StoryItemDef Find(string id)
@@ -387,6 +420,14 @@ namespace DynamicIslands.Editor
 			return held.TryGetValue(StoryItems.IdOf(id), out h) ? Mathf.Max(h.Found, h.Count) : 0;
 		}
 
+		/// <summary>How many of a story item the crew found on one island of the world.</summary>
+		public static int FoundOn(string id, IslandWorldState.Entry e)
+		{
+			Held h;
+			int n;
+			return e != null && held.TryGetValue(StoryItems.IdOf(id), out h) && h.From.TryGetValue(PageIsland(e), out n) ? n : 0;
+		}
+
 		public static StoryItemDef DefOf(string id)
 		{
 			Held h;
@@ -425,7 +466,11 @@ namespace DynamicIslands.Editor
 			if (from == null) from = IslandHere();
 			Change("give", Fields(d.Id, count.ToString(CultureInfo.InvariantCulture), d.Name, d.Icon, d.Description, d.RaftItem, from != null ? PageIsland(from) : ""));
 			// (the main story's items are in Raft's notebook's Found items, the side quests' in the journal)
-			IslandInfo.ShowMessage("Story item: " + d.ShownName + (count > 1 ? " \u00D7" + count : "") + (QuestBook.MainItemIds().Contains(d.Id) ? "   (T: notebook)" : "   (J: journal)"));
+			int of = StoryItems.SetSize(d.Id);
+			int found = held.ContainsKey(d.Id) ? FoundCount(d.Id) : 0;
+			// (the host counts it at once, a joined player when the host's word comes back)
+			if (of > 0) IslandInfo.ShowMessage(d.ShownName + ": " + Mathf.Clamp(Raft_Network.IsHost ? found : found + count, 1, of) + " of " + of + (QuestBook.MainItemIds().Contains(d.Id) ? "   (T: notebook)" : "   (J: journal)"));
+			else IslandInfo.ShowMessage("Story item: " + d.ShownName + (count > 1 ? " \u00D7" + count : "") + (QuestBook.MainItemIds().Contains(d.Id) ? "   (T: notebook)" : "   (J: journal)"));
 		}
 
 		/// <summary>The crew's story items are used up (a "take" check passed).</summary>
@@ -955,7 +1000,7 @@ namespace DynamicIslands.Editor
 				for (int n = 1; n < count; n++)
 				{
 					IslandQuest q = QuestTracker.QuestOf(e, n);
-					if (!q.Exists) continue;
+					if (!q.Exists || same.All(x => QuestTracker.Hidden(x, n))) continue;
 					int qn = n;
 					list.Add(new Quest { Name = Behaviours.IslandTitle(e) + " \u2013 " + (q.Title.Length > 0 ? q.Title : "quest " + (n + 1)), Group = same.Any(QuestBook.IsMainIsland) ? PlanStory : Met, Done = same.Any(x => QuestTracker.IsDone(x, qn)) });
 				}

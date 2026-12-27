@@ -30,6 +30,7 @@ namespace DynamicIslands.Editor
 		Text rewardText, namesText, mainNote;
 		readonly List<InputField> fields = new List<InputField>();
 		bool pickingReward;
+		Button secretCheck;
 
 		/// <summary>"When the quest is done: bring ..." (a rule of the island, WorldDirector); null = nothing.</summary>
 		IntroRule bring;
@@ -313,6 +314,10 @@ namespace DynamicIslands.Editor
 			doneField = UIKit.Field(doneRow, "Message when the quest is done (optional)", "", 30f, "Shown with \"Quest complete\"");
 			doneField.characterLimit = 200;
 			fields.Add(doneField);
+
+			RectTransform secretRow = UIKit.Row(reward, 24f, 8f, "Secret");
+			secretCheck = UIKit.Check(secretRow, "A secret: nobody is told of this quest until its first step is done", () => { quest.Secret = !quest.Secret; UIKit.SetCheck(secretCheck, quest.Secret); },
+				"For a surprise: not in the quest panel, the journal or the notebook before. Only further quests, never the main one");
 
 			// A new island when the quest is done (the island's own rule; works in any world, and for every player)
 			RectTransform next = UIKit.Group(panel, "When the quest is done, bring a new island");
@@ -638,6 +643,8 @@ namespace DynamicIslands.Editor
 
 		void ShowReward()
 		{
+			UIKit.SetCheck(secretCheck, quest.Secret);
+			secretCheck.transform.parent.gameObject.SetActive(!ReferenceEquals(quest, working[0]));
 			List<KeyValuePair<string, int>> items = ObjectProps.Loot(new Dictionary<string, string> { { ObjectProps.LootItems, quest.Reward } });
 			rewardText.text = items.Count == 0 ? "<i>No reward</i>" : "Reward: " + string.Join(", ", items.Select(l => ContentCatalog.ItemLabel(l.Key) + " \u00D7" + l.Value).ToArray());
 		}

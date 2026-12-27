@@ -339,7 +339,7 @@ namespace DynamicIslands.Editor
 			List<IslandObjectRef> refs = null;
 			for (int n = 0; n < count; n++)
 			{
-				if (QuestTracker.IsDone(e, n)) continue;
+				if (QuestTracker.IsDone(e, n) || QuestTracker.Hidden(e, n)) continue;
 				IslandQuest q = QuestTracker.QuestOf(e, n);
 				int s = QuestTracker.StepOf(e, n);
 				if (!q.Exists || s < 0 || s >= q.Steps.Count) continue;
