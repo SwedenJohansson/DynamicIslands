@@ -1,6 +1,6 @@
 # Sundown Canyons: the new monsters of 12-27 (CIPlay sundown_canyons_monsters): made by plays15.py from swap15.json
 island Sundown Canyons
-offset 0 0
+offset 0.1226 1.0923
 weather Calm
 hour 12
 at -114.0 0.0

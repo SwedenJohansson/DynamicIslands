@@ -1,6 +1,6 @@
 # The Sunken Liner: the new monsters of 12-27 (CIPlay sunken_liner_monsters): made by plays15.py from swap15.json
 island The Sunken Liner
-offset 0 0
+offset -4.573 -4.058
 weather Calm
 hour 12
 at -56.6 63.1 h=-5.7

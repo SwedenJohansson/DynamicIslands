@@ -1,6 +1,6 @@
 # Stillwater Terraces: the new monsters of 12-27 (CIPlay stillwater_terraces_monsters): made by plays15.py from swap15.json
 island Stillwater Terraces
-offset 0 0
+offset -0.1166 -0.1607
 weather Calm
 hour 12
 at -99.1 8.6 h=-3.0

@@ -1,6 +1,6 @@
 # Cirrus Silo Farm: the new monsters of 12-27 (CIPlay cirrus_silo_farm_monsters): made by plays15.py from swap15.json
 island Cirrus Silo Farm
-offset 0 0
+offset 0.0374 0.0427
 weather Calm
 hour 12
 at -50.6 8.9

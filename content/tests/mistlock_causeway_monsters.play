@@ -1,6 +1,6 @@
 # Mistlock Causeway: the new monsters of 12-27 (CIPlay mistlock_causeway_monsters): made by plays15.py from swap15.json
 island Mistlock Causeway
-offset 0 0
+offset -0.0229 0.0648
 weather Calm
 hour 12
 at -50.6 -12.9

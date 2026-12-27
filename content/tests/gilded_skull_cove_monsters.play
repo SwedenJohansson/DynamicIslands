@@ -1,6 +1,6 @@
 # Gilded Skull Cove: the new monsters of 12-27 (CIPlay gilded_skull_cove_monsters): made by plays15.py from swap15.json
 island Gilded Skull Cove
-offset 0 0
+offset -4.7939 -5.0838
 weather Calm
 hour 12
 at 47.1 47.4 h=-4.1
