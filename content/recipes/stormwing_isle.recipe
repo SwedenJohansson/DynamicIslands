@@ -64,7 +64,9 @@ place Note_Paper flightlog at 23.4 -9.4 ground sit yaw=40
 place Note_Sign stripsign at -26 -0.6 ground yaw=180
 
 # ===== The hangar: the frame of pillars, crates and the mechanics' chest under it =====================================
-place Pillars hangar at -20 20 ground sit yaw=90
+# (12-27: with its roof, from the same point - without it the poles that carry the cloth hung in the air)
+place Pillars hangar at -20 20 h=9 yaw=90
+place Roof hangar at -20 20 h=9 yaw=90
 place Crate_Big_01 - at -23 17 ground yaw=12
 place Crate_Big_01 - at -23 15.6 ground yaw=80
 place Loot_Crate hangarcrate at -17 18 ground sit yaw=20

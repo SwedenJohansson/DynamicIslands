@@ -112,8 +112,9 @@ place Zone_Trigger harbour at 24 25 y=1.5
 place Zone_Trigger wreckzone at 40 8 y=1.5
 
 # Inside the wall: the market under the canopy, the raft monument, a well, a watchtower of three caravans, scrap
-place Pillars - at 15 33 centred sit
-place Roof - at 15 33 centred sit
+# (12-27: both from one point - each set down by its own box, the roof lay on the ground, 3 m under its poles' tops)
+place Pillars - at 14.85 32.54 h=5.05
+place Roof - at 14.85 32.54 h=5.05
 place RaftMonument monument at 11 24 ground sit yaw=200
 place Well well at 7 31 ground sit
 place Caravan_Blue_01 - at 8 36 ground sit yaw=20
