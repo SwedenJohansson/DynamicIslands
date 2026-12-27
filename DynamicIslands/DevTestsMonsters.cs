@@ -332,7 +332,7 @@ namespace DynamicIslands
 			if (monsterTurned != 0f) brain.Point(Quaternion.AngleAxis(monsterTurned, Vector3.up) * Vector3.ProjectOnPlane(me.FeetPosition - its, Vector3.up));
 			if (monsterFilm != null) yield return monsterFilm(b);
 			if (!brain.Force(a.Act)) { done(false, 0f); yield break; }
-			bool back = a.Reach == MonsterReach.Arc || a.Reach == MonsterReach.Ball || a.Reach == MonsterReach.Spot, jumped = false; Vector3 aside = Vector3.zero, stood = me.FeetPosition; if (back) aim = 0.25f; // (a third of a second to see it begin)
+			bool back = a.Reach == MonsterReach.Arc || a.Reach == MonsterReach.Ball || a.Reach == MonsterReach.Spot, jumped = false; float upMost = 0f; Vector3 aside = Vector3.zero, stood = me.FeetPosition; if (back) aim = 0.25f; // (a third of a second to see it begin)
 			Vector3 line = Vector3.ProjectOnPlane(stood - its, Vector3.up).normalized; monsterHeld = false; bool told = !dodge || a.Reach != MonsterReach.Dash;
 			while ((Time.time - t0) * b.Slow < end)
 			{
@@ -342,7 +342,8 @@ namespace DynamicIslands
 					told = true; Vector3 went = Vector3.ProjectOnPlane(me.FeetPosition - stood, Vector3.up); float along = Vector3.Dot(went, line), off = (went - line * along).magnitude, free = (MonsterWet(b) ? 3f : 5f) * Mathf.Max(0f, t - aim - 0.12f) / b.Slow; monsterHeld = off < free * 0.6f;
 					Log("  dodged " + off.ToString("F1") + " m aside and " + along.ToString("F1") + " m along its line, of " + free.ToString("F1") + " m; it left its own line by " + Vector3.Cross(line, Vector3.ProjectOnPlane(b.transform.position - its, Vector3.up)).magnitude.ToString("F1") + " m" + (b.Landed != landed ? ", HIT" : "") + (monsterHeld ? " (something held the player up: doesn't count)" : ""));
 				}
-				if (b.Landed == landed) KeepAlive(me); else if (damage == 0f) { damage = MonsterFx.LastDamage; if (dodge) Log("  " + MonsterFx.LastFrom + " hit at " + t.ToString("F2") + " s of the attack, " + Vector3.ProjectOnPlane(me.FeetPosition - stood, Vector3.up).magnitude.ToString("F1") + " m from where it stood; " + d0.ToString("F1") + " m from the monster at first, " + (me.FeetPosition - b.transform.position).magnitude.ToString("F1") + " m now, which moved " + (b.transform.position - its).magnitude.ToString("F1") + " m"); }
+				upMost = Mathf.Max(upMost, me.FeetPosition.y - stood.y);
+				if (b.Landed == landed) KeepAlive(me); else if (damage == 0f) { if (jumped) Log("  jumped: " + upMost.ToString("F2") + " m at most, " + (me.FeetPosition.y - stood.y).ToString("F2") + " m up when it hit"); damage = MonsterFx.LastDamage; if (dodge) Log("  " + MonsterFx.LastFrom + " hit at " + t.ToString("F2") + " s of the attack, " + Vector3.ProjectOnPlane(me.FeetPosition - stood, Vector3.up).magnitude.ToString("F1") + " m from where it stood; " + d0.ToString("F1") + " m from the monster at first, " + (me.FeetPosition - b.transform.position).magnitude.ToString("F1") + " m now, which moved " + (b.transform.position - its).magnitude.ToString("F1") + " m"); }
 				// (a player's own running pace; a jump for the wave)
 				if (dodge && a.Reach == MonsterReach.Ring) { if (!jumped && t > hit + 0.02f) { jumped = true; me.PersonController.SetExternalVelocity(Vector3.up * me.PersonController.jumpSpeed, 0.1f); } }
 				else if (dodge && t > aim + 0.12f && t < hit + 1.3f)

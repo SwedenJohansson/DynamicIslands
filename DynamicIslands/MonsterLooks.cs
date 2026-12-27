@@ -25,7 +25,9 @@ namespace DynamicIslands.Editor
 			internal readonly List<Texture> Pictures = new List<Texture>();
 			/// <summary>A ghost: drawn before it, only to say where its front is.</summary>
 			public Material Front;
-			public void PutOn(Renderer r) { if (Front != null) { r.sharedMaterials = new[] { Front, Material }; r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; } else r.sharedMaterial = Material; }
+			/// <summary>A ghost: its glow, laid over it (null: in the first material).</summary>
+			public Material Glow;
+			public void PutOn(Renderer r) { if (Front != null) { r.sharedMaterials = Glow != null ? new[] { Front, Material, Glow } : new[] { Front, Material }; r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; } else r.sharedMaterial = Material; }
 		}
 
 		static readonly Dictionary<string, Look> looks = new Dictionary<string, Look>();
@@ -71,7 +73,7 @@ namespace DynamicIslands.Editor
 				Timed(name + " bumps", () => n2 = Picture(name + "_n", w.Bumps, TextureFormat.BC5, w.BumpsPacked, true)); yield return null;
 				Timed(name + " shine", () => { shine = new Texture2D(w.ShineW, w.ShineH, TextureFormat.RGBA32, true, true) { name = "CI_" + name + "_shine", filterMode = FilterMode.Trilinear }; shine.SetPixels32(w.Shine); shine.Apply(true, true); }); yield return null;
 				if (w.Glow != null) { Timed(name + " glow", () => glow = Picture(name + "_glow", w.Glow, TextureFormat.DXT1, w.GlowPacked, false)); yield return null; }
-				Timed(name + " material", () => l.Material = w.Clear != null ? GhostSkin.Make(name, c, n2, shine, glow, out l.Front) : MaterialOf(name, c, n2, shine, glow));
+				Timed(name + " material", () => l.Material = w.Clear != null ? GhostSkin.Make(name, c, n2, shine, glow, out l.Front, out l.Glow) : MaterialOf(name, c, n2, shine, glow));
 				foreach (Texture t in new Texture[] { c, n2, shine, glow }) if (t != null) l.Pictures.Add(t);
 				l.Ready = true;
 				yield return null;
@@ -105,8 +107,8 @@ namespace DynamicIslands.Editor
 			w.ShineW = m.W; w.ShineH = m.H; w.Shine = new Color32[m.W * m.H]; var g = new byte[m.Rgb.Length]; bool any = false;
 			for (int i = 0, k = 0; k < g.Length; i++, k += 3)
 			{
-				byte metal = ghostly ? (byte)0 : m.Rgb[k], e = m.Rgb[k + 1]; w.Shine[i] = new Color32(metal, metal, metal, m.Rgb[k + 2]); if (e < 12) continue;
-				any |= e > 40; for (int c = 0; c < 3; c++) g[k + c] = (byte)(small.Rgb[k + c] * e / 255);
+				byte metal = ghostly ? (byte)0 : m.Rgb[k], e = m.Rgb[k + 1]; w.Shine[i] = new Color32(metal, metal, metal, m.Rgb[k + 2]); if (e < (ghostly ? 3 : 12)) continue;
+				any |= e > 40; for (int c = 0; c < 3; c++) g[k + c] = (byte)(small.Rgb[k + c] * e / 255 * (ghostly ? 255 - m.Rgb[k] : 255) / 255);
 			}
 			if (any) { w.Glow = new MonsterPictures.Pixels { W = m.W, H = m.H, Rgb = g }; w.GlowPacked = MonsterPictures.Pack(w.Glow, false); }
 			if (ghostly) w.Clear = MonsterPictures.PackClear(w.Colours, w.ColoursPacked, m);

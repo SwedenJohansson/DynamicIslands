@@ -143,7 +143,7 @@ public class Part {
 public class Joint { public string Name, Parent; public V P; }
 public class Model {
   public string Name; /// <summary>Drawn see-through (Paint.FadeAt).</summary>
-  public bool Ghost; public int Tex = 1024; public List<Joint> J = new List<Joint>(); public List<Part> Parts = new List<Part>(); public float Height = 1, Top = 1.06f, Low = .74f, Edge = .16f, Cavity = .42f, Brush = .1f; public V Shade = M.Hex(0x3a2f4a), Light = M.Hex(0xfff1d0); public float AoFar = .35f;
+  public bool Ghost; public int Tex = 1024; public List<Joint> J = new List<Joint>(); public List<Part> Parts = new List<Part>(); public float Height = 1, Top = 1.06f, Low = .74f, /* how much of the light from above and in front is painted in: for what is drawn without its bumps */ Relief = 0, Edge = .16f, Cavity = .42f, Brush = .1f; public V Shade = M.Hex(0x3a2f4a), Light = M.Hex(0xfff1d0); public float AoFar = .35f;
   readonly List<string> tmp = new List<string>();
   /// <summary>A joint's number; a sculpted limb's own joints (with #) are 1000 and up, until its copies name them.</summary>
   public int JointI(string n) { if (n.Contains("#")) lock (tmp) { int k = tmp.IndexOf(n); if (k < 0) { k = tmp.Count; tmp.Add(n); } return 1000 + k; } int i = J.FindIndex(j => j.Name == n); if (i < 0) throw new Exception(Name + ": no joint " + n); return i; }
