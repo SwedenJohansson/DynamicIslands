@@ -6021,10 +6021,12 @@ place "Pickup_Landmark_Scrap 2_Land" - at -31.2 3.4 y=12.45 drop yaw=191
 pop
 # --- end house piles ---
 # --- roof ends (gablefix.py) ---
+push at 0 0 h=0
 call lg_box x=72.952 y=11.782 z=33.553 w=2.09 h=0.571 d=0.27 al=gfix0 yaw=90 tilt=0 roll=-50
 call lg_box x=75.052 y=11.782 z=33.553 w=2.09 h=0.571 d=0.27 al=gfix0 yaw=90 tilt=0 roll=-50
 call lg_box x=72.952 y=11.782 z=34.457 w=2.09 h=0.571 d=0.27 al=gfix0 yaw=90 tilt=0 roll=50
 call lg_box x=75.052 y=11.782 z=34.457 w=2.09 h=0.571 d=0.27 al=gfix0 yaw=90 tilt=0 roll=50
+pop
 prop gfix0 skin=paint
 prop gfix0 tint.amount=1
 prop gfix0 tint.color=#8c5a46

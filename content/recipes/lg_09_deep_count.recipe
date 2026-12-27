@@ -3314,27 +3314,43 @@ place "Pickup_Landmark_Scrap 3_Land" - at 5.9 28.2 y=-6.70 drop yaw=320
 pop
 # --- end house piles ---
 # --- roof ends (gablefix.py) ---
-call lg_box x=-37.996 y=32.208 z=5.621 w=0.17 h=0.196 d=10.607 al=gfix0 yaw=0 tilt=-15 roll=0
-call lg_box x=-37.996 y=35.11 z=16.153 w=0.43 h=0.273 d=12.08 al=gfix1 yaw=0 tilt=-15 roll=0
-call lg_box x=-37.996 y=32.189 z=60.375 w=0.17 h=0.235 d=10.607 al=gfix2 yaw=0 tilt=15 roll=0
-call lg_box x=-37.996 y=35.11 z=49.848 w=0.43 h=0.273 d=12.08 al=gfix1 yaw=0 tilt=15 roll=0
-call lg_box x=-37.996 y=38.019 z=38.62 w=0.17 h=0.235 d=12.08 al=gfix0 yaw=0 tilt=15 roll=0
-call lg_box x=-5.196 y=38.12 z=27.386 w=0.43 h=0.273 d=12.08 al=gfix1 yaw=0 tilt=-15 roll=0
-call lg_box x=44.004 y=32.214 z=5.347 w=0.43 h=0.273 d=11.196 al=gfix1 yaw=0 tilt=-15 roll=0
-call lg_box x=44.004 y=35.009 z=16.148 w=0.17 h=0.235 d=12.08 al=gfix2 yaw=0 tilt=-15 roll=0
-call lg_box x=44.004 y=38.12 z=27.386 w=0.43 h=0.273 d=12.08 al=gfix1 yaw=0 tilt=-15 roll=0
-call lg_box x=44.004 y=32.214 z=60.654 w=0.43 h=0.273 d=11.196 al=gfix1 yaw=0 tilt=15 roll=0
-call lg_box x=44.004 y=35.027 z=49.858 w=0.17 h=0.196 d=12.08 al=gfix0 yaw=0 tilt=15 roll=0
-call lg_box x=44.004 y=38.12 z=38.615 w=0.43 h=0.273 d=12.08 al=gfix1 yaw=0 tilt=15 roll=0
+push at 0 0 h=0
+call lg_box x=-37.996 y=32.208 z=5.621 w=0.43 h=0.196 d=10.607 al=gfix0 yaw=0 tilt=-15 roll=0
+call lg_box x=-37.996 y=35.11 z=16.153 w=0.43 h=0.273 d=12.08 al=gfix0 yaw=0 tilt=-15 roll=0
+call lg_box x=-37.996 y=38.056 z=27.371 w=0.43 h=0.157 d=12.08 al=gfix0 yaw=0 tilt=-15 roll=0
+call lg_box x=-37.996 y=32.189 z=60.375 w=0.43 h=0.235 d=10.607 al=gfix0 yaw=0 tilt=15 roll=0
+call lg_box x=-37.996 y=35.11 z=49.848 w=0.43 h=0.273 d=12.08 al=gfix0 yaw=0 tilt=15 roll=0
+call lg_box x=-37.996 y=38.019 z=38.62 w=0.43 h=0.235 d=12.08 al=gfix0 yaw=0 tilt=15 roll=0
+call lg_box x=-21.596 y=32.27 z=5.332 w=0.43 h=0.157 d=11.196 al=gfix0 yaw=0 tilt=-15 roll=0
+call lg_box x=-21.596 y=38.176 z=27.371 w=0.43 h=0.157 d=12.08 al=gfix0 yaw=0 tilt=-15 roll=0
+call lg_box x=-21.596 y=32.27 z=60.669 w=0.43 h=0.157 d=11.196 al=gfix0 yaw=0 tilt=15 roll=0
+call lg_box x=-21.596 y=38.176 z=38.63 w=0.43 h=0.157 d=12.08 al=gfix0 yaw=0 tilt=15 roll=0
+call lg_box x=-21.596 y=35.166 z=49.863 w=0.43 h=0.157 d=12.08 al=gfix0 yaw=0 tilt=15 roll=0
+call lg_box x=-5.196 y=32.27 z=5.332 w=0.43 h=0.157 d=11.196 al=gfix0 yaw=0 tilt=-15 roll=0
+call lg_box x=-5.196 y=38.12 z=27.386 w=0.43 h=0.273 d=12.08 al=gfix0 yaw=0 tilt=-15 roll=0
+call lg_box x=-5.196 y=32.27 z=60.669 w=0.43 h=0.157 d=11.196 al=gfix0 yaw=0 tilt=15 roll=0
+call lg_box x=-5.196 y=38.176 z=38.63 w=0.43 h=0.157 d=12.08 al=gfix0 yaw=0 tilt=15 roll=0
+call lg_box x=-5.196 y=35.166 z=16.138 w=0.43 h=0.157 d=12.08 al=gfix0 yaw=0 tilt=-15 roll=0
+call lg_box x=-5.196 y=35.166 z=49.863 w=0.43 h=0.157 d=12.08 al=gfix0 yaw=0 tilt=15 roll=0
+call lg_box x=11.204 y=32.27 z=5.332 w=0.43 h=0.157 d=11.196 al=gfix0 yaw=0 tilt=-15 roll=0
+call lg_box x=11.204 y=38.176 z=27.371 w=0.43 h=0.157 d=12.08 al=gfix0 yaw=0 tilt=-15 roll=0
+call lg_box x=11.204 y=32.27 z=60.669 w=0.43 h=0.157 d=11.196 al=gfix0 yaw=0 tilt=15 roll=0
+call lg_box x=11.204 y=35.166 z=16.138 w=0.43 h=0.157 d=12.08 al=gfix0 yaw=0 tilt=-15 roll=0
+call lg_box x=11.204 y=35.166 z=49.863 w=0.43 h=0.157 d=12.08 al=gfix0 yaw=0 tilt=15 roll=0
+call lg_box x=27.604 y=38.176 z=27.371 w=0.43 h=0.157 d=12.08 al=gfix0 yaw=0 tilt=-15 roll=0
+call lg_box x=27.604 y=32.27 z=60.669 w=0.43 h=0.157 d=11.196 al=gfix0 yaw=0 tilt=15 roll=0
+call lg_box x=27.604 y=38.176 z=38.63 w=0.43 h=0.157 d=12.08 al=gfix0 yaw=0 tilt=15 roll=0
+call lg_box x=27.604 y=35.166 z=16.138 w=0.43 h=0.157 d=12.08 al=gfix0 yaw=0 tilt=-15 roll=0
+call lg_box x=44.004 y=32.214 z=5.347 w=0.43 h=0.273 d=11.196 al=gfix0 yaw=0 tilt=-15 roll=0
+call lg_box x=44.004 y=35.009 z=16.148 w=0.43 h=0.235 d=12.08 al=gfix0 yaw=0 tilt=-15 roll=0
+call lg_box x=44.004 y=38.12 z=27.386 w=0.43 h=0.273 d=12.08 al=gfix0 yaw=0 tilt=-15 roll=0
+call lg_box x=44.004 y=32.214 z=60.654 w=0.43 h=0.273 d=11.196 al=gfix0 yaw=0 tilt=15 roll=0
+call lg_box x=44.004 y=35.027 z=49.858 w=0.43 h=0.196 d=12.08 al=gfix0 yaw=0 tilt=15 roll=0
+call lg_box x=44.004 y=38.12 z=38.615 w=0.43 h=0.273 d=12.08 al=gfix0 yaw=0 tilt=15 roll=0
+pop
 prop gfix0 skin=paint
 prop gfix0 tint.amount=1
-prop gfix0 tint.color=#6a4a33
-prop gfix1 skin=paint
-prop gfix1 tint.amount=1
-prop gfix1 tint.color=#4a3526
-prop gfix2 skin=paint
-prop gfix2 tint.amount=1
-prop gfix2 tint.color=#8c6a48
+prop gfix0 tint.color=#4a3526
 # --- end roof ends ---
 # --- interiors (furnish.py) ---
 # the cook's cabin

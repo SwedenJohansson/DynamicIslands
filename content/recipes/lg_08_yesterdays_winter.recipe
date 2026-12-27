@@ -2607,20 +2607,31 @@ place "Pickup_Landmark_Scrap 1_Land" - at 2.5 3.0 y=0.42 drop yaw=174
 pop
 # --- end house piles ---
 # --- roof ends (gablefix.py) ---
-call lg_box x=6.503 y=8.789 z=-78.173 w=0.28 h=0.175 d=4.932 al=gfix0 yaw=0 tilt=38 roll=0
-call lg_box x=15.503 y=8.789 z=-78.173 w=0.28 h=0.175 d=4.932 al=gfix0 yaw=0 tilt=38 roll=0
-call lg_box x=6.503 y=8.789 z=-81.829 w=0.28 h=0.175 d=4.932 al=gfix0 yaw=0 tilt=-38 roll=0
-call lg_box x=15.503 y=8.789 z=-81.829 w=0.28 h=0.175 d=4.932 al=gfix0 yaw=0 tilt=-38 roll=0
-call lg_box x=-15.997 y=8.589 z=-76.173 w=0.28 h=0.175 d=4.932 al=gfix1 yaw=0 tilt=38 roll=0
-call lg_box x=-7.997 y=8.589 z=-76.173 w=0.28 h=0.175 d=4.932 al=gfix1 yaw=0 tilt=38 roll=0
-call lg_box x=-15.997 y=8.589 z=-79.829 w=0.28 h=0.175 d=4.932 al=gfix1 yaw=0 tilt=-38 roll=0
-call lg_box x=-7.997 y=8.589 z=-79.829 w=0.28 h=0.175 d=4.932 al=gfix1 yaw=0 tilt=-38 roll=0
+push at 0 0 h=0
+call lg_box x=6.503 y=8.789 z=-78.173 w=0.27 h=0.175 d=4.932 al=gfix0 yaw=0 tilt=38 roll=0
+call lg_box x=15.503 y=8.789 z=-78.173 w=0.27 h=0.175 d=4.932 al=gfix0 yaw=0 tilt=38 roll=0
+call lg_box x=6.503 y=8.789 z=-81.829 w=0.27 h=0.175 d=4.932 al=gfix0 yaw=0 tilt=-38 roll=0
+call lg_box x=15.503 y=8.789 z=-81.829 w=0.27 h=0.175 d=4.932 al=gfix0 yaw=0 tilt=-38 roll=0
+call lg_box x=-15.997 y=8.589 z=-76.173 w=0.27 h=0.175 d=4.932 al=gfix0 yaw=0 tilt=38 roll=0
+call lg_box x=-7.997 y=8.589 z=-76.173 w=0.27 h=0.175 d=4.932 al=gfix0 yaw=0 tilt=38 roll=0
+call lg_box x=-15.997 y=8.589 z=-79.829 w=0.27 h=0.175 d=4.932 al=gfix0 yaw=0 tilt=-38 roll=0
+call lg_box x=-7.997 y=8.589 z=-79.829 w=0.27 h=0.175 d=4.932 al=gfix0 yaw=0 tilt=-38 roll=0
+call lg_box x=-11.692 y=8.278 z=-60.501 w=0.27 h=0.143 d=4.57 al=gfix0 yaw=-90 tilt=38 roll=0
+call lg_box x=-11.692 y=8.278 z=-53.501 w=0.27 h=0.143 d=4.57 al=gfix0 yaw=-90 tilt=38 roll=0
+call lg_box x=-8.302 y=8.278 z=-60.501 w=0.27 h=0.143 d=4.57 al=gfix0 yaw=-90 tilt=-38 roll=0
+call lg_box x=-8.302 y=8.278 z=-53.501 w=0.27 h=0.143 d=4.57 al=gfix0 yaw=-90 tilt=-38 roll=0
+call lg_box x=14.198 y=8.478 z=-15.001 w=0.27 h=0.143 d=4.57 al=gfix0 yaw=90 tilt=38 roll=0
+call lg_box x=14.198 y=8.478 z=-23.001 w=0.27 h=0.143 d=4.57 al=gfix0 yaw=90 tilt=38 roll=0
+call lg_box x=10.808 y=8.478 z=-15.001 w=0.27 h=0.143 d=4.57 al=gfix0 yaw=90 tilt=-38 roll=0
+call lg_box x=10.808 y=8.478 z=-23.001 w=0.27 h=0.143 d=4.57 al=gfix0 yaw=90 tilt=-38 roll=0
+call lg_box x=-18.497 y=9.683 z=-15.068 w=0.27 h=0.143 d=5.173 al=gfix0 yaw=0 tilt=38 roll=0
+call lg_box x=-9.497 y=9.683 z=-15.068 w=0.27 h=0.143 d=5.173 al=gfix0 yaw=0 tilt=38 roll=0
+call lg_box x=-18.497 y=9.683 z=-18.934 w=0.27 h=0.143 d=5.173 al=gfix0 yaw=0 tilt=-38 roll=0
+call lg_box x=-9.497 y=9.683 z=-18.934 w=0.27 h=0.143 d=5.173 al=gfix0 yaw=0 tilt=-38 roll=0
+pop
 prop gfix0 skin=paint
 prop gfix0 tint.amount=1
-prop gfix0 tint.color=#5b86a8
-prop gfix1 skin=paint
-prop gfix1 tint.amount=1
-prop gfix1 tint.color=#a8483c
+prop gfix0 tint.color=#8f7355
 # --- end roof ends ---
 # --- interiors (furnish.py) ---
 # the net warehouse

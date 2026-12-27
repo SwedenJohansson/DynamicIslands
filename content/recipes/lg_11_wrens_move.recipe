@@ -2998,14 +2998,16 @@ prop silas on.choice3=message||Silas: She never said. The bird is still on my oa
 prop silas on.choice4=message||Silas: Mind the cellar. It is deeper than it was.
 # --- end islanders ---
 # --- roof ends (gablefix.py) ---
+push at 0 0 h=0
 call lg_box x=-3.826 y=51.104 z=13.496 w=9.456 h=0.692 d=0.23 al=gfix0 yaw=0 tilt=0 roll=27.6
 call lg_box x=-3.826 y=51.104 z=26.496 w=9.456 h=0.692 d=0.23 al=gfix0 yaw=0 tilt=0 roll=27.6
 call lg_box x=3.832 y=51.104 z=13.496 w=9.456 h=0.692 d=0.23 al=gfix0 yaw=0 tilt=0 roll=-27.6
 call lg_box x=3.832 y=51.104 z=26.496 w=9.456 h=0.692 d=0.23 al=gfix0 yaw=0 tilt=0 roll=-27.6
-call lg_box x=-42.997 y=5.719 z=-91.505 w=0.23 h=0.489 d=3.712 al=gfix1 yaw=0 tilt=-24 roll=0
-call lg_box x=-34.997 y=5.719 z=-91.505 w=0.23 h=0.489 d=3.712 al=gfix1 yaw=0 tilt=-24 roll=0
-call lg_box x=-42.997 y=5.719 z=-88.502 w=0.23 h=0.489 d=3.712 al=gfix1 yaw=0 tilt=24 roll=0
-call lg_box x=-34.997 y=5.719 z=-88.502 w=0.23 h=0.489 d=3.712 al=gfix1 yaw=0 tilt=24 roll=0
+call lg_box x=-42.997 y=5.719 z=-91.505 w=0.21 h=0.489 d=3.712 al=gfix1 yaw=0 tilt=-24 roll=0
+call lg_box x=-34.997 y=5.719 z=-91.505 w=0.21 h=0.489 d=3.712 al=gfix1 yaw=0 tilt=-24 roll=0
+call lg_box x=-42.997 y=5.719 z=-88.502 w=0.21 h=0.489 d=3.712 al=gfix1 yaw=0 tilt=24 roll=0
+call lg_box x=-34.997 y=5.719 z=-88.502 w=0.21 h=0.489 d=3.712 al=gfix1 yaw=0 tilt=24 roll=0
+pop
 prop gfix0 skin=paint
 prop gfix0 tint.amount=1
 prop gfix0 tint.color=#5d646b
