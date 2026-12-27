@@ -50,13 +50,13 @@ namespace DynamicIslands.Editor
 		/// Held: bone "-" is the hand model itself.</summary>
 		static readonly Dictionary<string, string> Mounts = new Dictionary<string, string>
 		{
-			{ "DI_ShellHelmet", "DEF-head ItemShellPlate 0,1.715,-.012 -12,0,0 .225,.27,.27" },
+			{ "DI_ShellHelmet", "DEF-head ItemShellPlate 0,1.655,-.012 -10,0,0 .235,.50,.275" },
 			{ "DI_ShellArmor", "DEF-upper_arm_01_R ItemShellPlate .225,1.415,-.04 0,180,48 .20,.24,.20;DEF-upper_arm_01_L ItemShellPlate -.225,1.415,-.04 0,180,-48 .20,.24,.20;" +
 				"DEF-forearm_01_R ItemShellPlate .345,1.21,-.085 60,140,20 .11,.12,.15;DEF-forearm_01_L ItemShellPlate -.345,1.21,-.085 60,-140,-20 .11,.12,.15" },
-			{ "DI_ShellGreaves", "DEF-shin_01_R ItemShellPlate .19,.3,.045 -80,180,0 .13,.14,.26;DEF-shin_01_L ItemShellPlate -.19,.3,.045 -80,180,0 .13,.14,.26" },
+			{ "DI_ShellGreaves", "DEF-shin_01_R ItemShellPlate .175,.315,-.005 -84,180,0 .135,.17,.29;DEF-shin_01_L ItemShellPlate -.175,.315,-.005 -84,180,0 .135,.17,.29" },
 			{ "DI_RunnerBoots", "" }, { "DI_SpringBoots", "DEF-shin_01_R ItemSpringSinew .2,.17,-.03 0,180,0 .24;DEF-shin_01_L ItemSpringSinew -.2,.17,-.03 0,180,0 .24" },
 			{ "DI_SerpentSuit", "DEF-upper_arm_01_R ItemSerpentScale .235,1.41,-.04 -50,90,0 .22;DEF-upper_arm_01_L ItemSerpentScale -.235,1.41,-.04 -50,-90,0 .22" },
-			{ "DI_EelLamp", "DEF-head ItemGlowOrgan 0,1.76,.1 -60,0,0 .13" },
+			{ "DI_EelLamp", "DEF-head ItemGlowOrgan 0,1.81,.055 -70,180,0 .19" },
 			{ "DI_HeadLion", "DEF-head Lion/head 0,1.66,0 0,0,0 .62" }, { "DI_HeadFrosthorn", "DEF-head Frosthorn/head 0,1.68,0 0,0,0 .60" }, { "DI_HeadCrocodile", "DEF-head Crocodile/head 0,1.7,-.02 0,0,0 .60" },
 			{ "DI_HeadSilverback", "DEF-head Gorilla/head 0,1.66,0 0,0,0 .72" }, { "DI_HeadSerpent", "DEF-head SeaSerpent/head-b1 0,1.7,-.02 0,0,0 .45" },
 			{ "DI_BillSword", "- GearBillSword 0,0,0 0,0,0 1" },
@@ -144,9 +144,50 @@ namespace DynamicIslands.Editor
 				for (int k = 0; k < 3; k++) { int v = s.Triangles[t + k], n; if (!no.TryGetValue(v, out n)) { no[v] = n = use.Count; use.Add(v); } tris.Add(n); }
 			}
 			var mesh = new Mesh { name = "CI_" + key, hideFlags = HideFlags.DontUnloadUnusedAsset }; Vector3 at = s.Binds[j];
-			mesh.vertices = use.Select(v => s.Points[v] - at).ToArray(); mesh.normals = use.Select(v => s.Normals[v]).ToArray();
-			mesh.tangents = use.Select(v => new Vector4(s.Tangents[4 * v], s.Tangents[4 * v + 1], s.Tangents[4 * v + 2], s.Tangents[4 * v + 3])).ToArray(); mesh.uv = use.Select(v => new Vector2(s.Uv[2 * v], s.Uv[2 * v + 1])).ToArray();
-			mesh.triangles = tris.ToArray(); mesh.RecalculateBounds(); cuts[key] = mesh; return mesh;
+			List<Vector3> points = use.Select(v => s.Points[v] - at).ToList(), normals = use.Select(v => s.Normals[v]).ToList();
+			List<Vector4> tangents = use.Select(v => new Vector4(s.Tangents[4 * v], s.Tangents[4 * v + 1], s.Tangents[4 * v + 2], s.Tangents[4 * v + 3])).ToList(); List<Vector2> uv = use.Select(v => new Vector2(s.Uv[2 * v], s.Uv[2 * v + 1])).ToList();
+			Close(s, on, no, points, normals, tangents, uv, tris);
+			mesh.SetVertices(points); mesh.SetNormals(normals); mesh.SetTangents(tangents); mesh.SetUVs(0, uv); mesh.SetTriangles(tris, 0);
+			mesh.RecalculateBounds(); cuts[key] = mesh; return mesh;
+		}
+
+		/// <summary>The neck of a cut off head closed with a round back in the colour of its edge (12-27: the player's hair was seen through the hole).</summary>
+		static void Close(MonsterShape s, Func<int, bool> on, Dictionary<int, int> no, List<Vector3> points, List<Vector3> normals, List<Vector4> tangents, List<Vector2> uv, List<int> tris)
+		{
+			// the cut: edges between a triangle that is kept and one that isn't (the seams of its colours split points: by place)
+			var place = new Dictionary<Vector3Int, int>(); Func<int, int> spot = v => { Vector3 p = s.Points[v] * 5000f; var k = new Vector3Int(Mathf.RoundToInt(p.x), Mathf.RoundToInt(p.y), Mathf.RoundToInt(p.z)); int n; if (!place.TryGetValue(k, out n)) place[k] = n = place.Count; return n; };
+			var gone = new HashSet<long>(); var edges = new List<int[]>();
+			for (int pass = 0; pass < 2; pass++)
+				for (int t = 0; t < s.Triangles.Length; t += 3)
+				{
+					bool keep = on(s.Triangles[t]) && on(s.Triangles[t + 1]) && on(s.Triangles[t + 2]); if (keep != (pass == 1)) continue;
+					for (int k = 0; k < 3; k++)
+					{
+						int a = s.Triangles[t + k], b = s.Triangles[t + (k + 1) % 3]; long back = ((long)spot(b) << 32) | (uint)spot(a), way = ((long)spot(a) << 32) | (uint)spot(b);
+						if (pass == 0) gone.Add(way); else if (gone.Contains(back)) edges.Add(new[] { a, b });
+					}
+				}
+			if (edges.Count < 3) return;
+			// each ring of them by itself
+			var of = new Dictionary<int, int>(); Func<int, int> top = null; top = x => of[x] == x ? x : (of[x] = top(of[x]));
+			foreach (int[] e in edges) { int a = spot(e[0]), b = spot(e[1]); if (!of.ContainsKey(a)) of[a] = a; if (!of.ContainsKey(b)) of[b] = b; of[top(a)] = top(b); }
+			foreach (var ring in edges.GroupBy(e => top(spot(e[0]))).Where(g => g.Count() >= 6))
+			{
+				Vector3 mid = Vector3.zero, way = Vector3.zero; foreach (int[] e in ring) mid += points[no[e[0]]]; mid /= ring.Count(); float r = 0f;
+				foreach (int[] e in ring) { Vector3 a = points[no[e[1]]] - mid, b = points[no[e[0]]] - mid; way += Vector3.Cross(a, b); r += b.magnitude; }
+				r /= ring.Count(); if (way.sqrMagnitude < 1e-12f) continue; way = way.normalized;
+				// (three steps in to the middle, bulging out)
+				float[] left = { 1f, 0.78f, 0.45f, 0f }, up = { 0f, 0.2f, 0.36f, 0.42f }, flat = { 0.35f, 0.7f, 1.4f, 9f }; var made = new Dictionary<int, int>();
+				Func<int, int, int> at = (v, step) =>
+				{
+					int n, k = spot(v) * 4 + step; if (made.TryGetValue(k, out n)) return n;
+					Vector3 p = points[no[v]], side = p - mid; made[k] = n = points.Count; points.Add(mid + side * left[step] + way * r * up[step]); normals.Add((side.normalized + way * flat[step]).normalized); tangents.Add(tangents[no[v]]); uv.Add(uv[no[v]]); return n;
+				};
+				foreach (int[] e in ring) for (int step = 0; step < 3; step++)
+				{
+					int a = at(e[1], step), b = at(e[0], step), c = at(e[0], step + 1), d = at(e[1], step + 1); tris.AddRange(new[] { a, b, c }); if (step < 2) tris.AddRange(new[] { a, c, d });
+				}
+			}
 		}
 
 		/// <summary>The box round a model of Raft's, in this transform's space.</summary>
@@ -169,7 +210,7 @@ namespace DynamicIslands.Editor
 			{
 				Bounds box = BoxOf(o.transform, o); Renderer like = o.GetComponentsInChildren<Renderer>(true).FirstOrDefault(r => !(r is ParticleSystemRenderer));
 				foreach (Renderer r in o.GetComponentsInChildren<Renderer>(true)) r.enabled = false;
-				GearPart.Hang(o.transform, u.Model, null, like).Fit = box;
+				GearPart.Hang(o.transform, u.Model, null, like).Fit = box; if (Raft_Network.InMenuScene == false) Debug.Log("[CUSTOM ISLANDS] [monster gear] " + u.Name + " in the hand: " + Vector3.Scale(box.size, o.transform.lossyScale).ToString("F2") + " m, of " + string.Join(", ", o.GetComponentsInChildren<MeshFilter>(true).Where(f => f.sharedMesh != null).Select(f => f.name + " " + Vector3.Scale(f.sharedMesh.bounds.size, f.transform.lossyScale).ToString("F2")).ToArray()));
 			}
 			else if (MountsOf(u.Name) != null) { u.HideBase = true; Dress(o, u, true); }
 		}

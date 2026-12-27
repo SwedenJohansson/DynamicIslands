@@ -1382,6 +1382,7 @@ namespace DynamicIslands.Editor
 			if (all == null || c == null) return;
 			var list = Traverse.Create(c).Field("allConnections").GetValue<List<ItemConnection>>();
 			if (list == null) return;
+			MonsterGear.Hands = c;
 			foreach (Upgrade u in Made.Where(x => x.Held != null).ToList())
 			{
 				if (list.Any(k => k != null && k.inventoryItem == u.Item)) continue;

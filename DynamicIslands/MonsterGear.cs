@@ -352,10 +352,12 @@ namespace DynamicIslands.Editor
 
 		#region Hand-held
 
+		/// <summary>The hands whose models are being made (ExtraUpgrades.AddHeldItems).</summary>
+		internal static UseItemController Hands;
 		static void BillSword(GameObject o)
 		{
 			// (as hard as Raft's titanium sword, half again as far; the thrust is the metal spear's)
-			UseItemController c = o.GetComponentInParent<UseItemController>(true); // (the hand models are switched off when they are made)
+			UseItemController c = Hands;
 			List<ItemConnection> all = c != null ? Traverse.Create(c).Field("allConnections").GetValue<List<ItemConnection>>() : null;
 			ItemConnection sword = all != null ? all.FirstOrDefault(k => k != null && k.inventoryItem != null && k.obj != null && k.inventoryItem.UniqueName == "Sword_Titanium") : null;
 			MeleeWeapon has = o.GetComponentInChildren<MeleeWeapon>(true), like = sword != null ? sword.obj.GetComponentInChildren<MeleeWeapon>(true) : null;
