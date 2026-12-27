@@ -1,0 +1,236 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using HarmonyLib;
+using UnityEngine;
+using Spec = DynamicIslands.Editor.UpgradeSculptSpecs.Spec;
+using Piece = DynamicIslands.Editor.UpgradeSculptSpecs.Piece;
+
+namespace DynamicIslands.Editor
+{
+	/// <summary>
+	/// Puts an upgrade's own whole model (UpgradeSculptSpecs; sculpted with tools/monsters, "sculpt upgrade") in the place of Raft's:
+	/// Raft's objects stay with everything that is on them, only the mesh and the material they draw become ours. Until a model
+	/// is read (a fraction of a second, the first time one is seen) Raft's is shown; also when it can't be read.
+	/// The same on every computer, nothing is sent.
+	/// </summary>
+	public static class UpgradeSculpts
+	{
+		sealed class Wait { public GameObject Root; public ExtraUpgrades.Upgrade U; public Spec S; public bool Keep; }
+		sealed class Was { public Renderer R; public Mesh Mesh; public Material[] Materials; }
+
+		static readonly List<Wait> waiting = new List<Wait>();
+		static bool running;
+		/// <summary>Where Raft's objects are in a model at rest: from the model's own space to the object's.</summary>
+		static readonly Dictionary<string, Matrix4x4> rest = new Dictionary<string, Matrix4x4>();
+		static readonly Dictionary<string, Mesh> meshes = new Dictionary<string, Mesh>();
+		/// <summary>The prefabs of a spec: changed too once its model is there, so the next block has it from the start.</summary>
+		static readonly Dictionary<string, GameObject> prefabs = new Dictionary<string, GameObject>();
+		/// <summary>What a shared model (a worn thing's) showed before, to give it back.</summary>
+		static readonly Dictionary<int, List<Was>> kept = new Dictionary<int, List<Was>>();
+		const string MeshName = "CI_Up/";
+
+		static void Warn(string msg) { Debug.LogWarning("[CUSTOM ISLANDS] [upgrade models] " + msg); }
+
+		public static Spec SpecOf(ExtraUpgrades.Upgrade u, GameObject root) { return u == null || root == null ? null : UpgradeSculptSpecs.Of(u.Name, UpgradeParts.CleanName(root)); }
+
+		/// <summary>The name of an upgrade's own icon (monsters/Name_i.png), or null.</summary>
+		public static string IconOf(ExtraUpgrades.Upgrade u)
+		{
+			string key = UpgradeSculptSpecs.All.Keys.FirstOrDefault(k => k == u.Name || k.StartsWith(u.Name + "@", StringComparison.Ordinal));
+			return key == null ? null : UpgradeSculptSpecs.Read(key, UpgradeSculptSpecs.All[key]).Model;
+		}
+
+		/// <summary>Whether a renderer shows one of these models.</summary>
+		public static bool Shows(Renderer r) { Mesh m = MeshOf(r); return m != null && m.name.StartsWith(MeshName, StringComparison.Ordinal); }
+		static Mesh MeshOf(Renderer r) { var s = r as SkinnedMeshRenderer; if (s != null) return s.sharedMesh; MeshFilter f = r != null ? r.GetComponent<MeshFilter>() : null; return f != null ? f.sharedMesh : null; }
+
+		/// <summary>A block prefab of an upgrade: how its pieces lie at rest is noted here, before anything moves them.</summary>
+		public static void Prefab(GameObject prefab, ExtraUpgrades.Upgrade u) { Spec s = SpecOf(u, prefab); if (s == null) return; Learn(prefab, s); prefabs[s.Key] = prefab; }
+
+		/// <summary>Gives a model of Raft's an upgrade's own look, now or as soon as it is read. False: the upgrade has none (or it can't be read).</summary>
+		/// <param name="keep">The model is shared with other items: Restore gives it Raft's look back.</param>
+		public static bool Put(GameObject root, ExtraUpgrades.Upgrade u, bool keep = false)
+		{
+			Spec s = SpecOf(u, root); if (s == null) return false;
+			Learn(root, s); waiting.RemoveAll(w => w.Root == root || w.Root == null);
+			if (MonsterLooks.Loaded(s.Model) && (!s.Clear || MonsterLooks.Loaded(s.Model + "Clear"))) { Swap(root, s, keep); return true; }
+			// (a hand model lies ready long before it is held: its files are read when it is, or when the player carries one)
+			waiting.Add(new Wait { Root = root, U = u, S = s, Keep = keep });
+			if (!running && DynamicIslands.instance != null) { running = true; DynamicIslands.instance.StartCoroutine(Waiting()); }
+			return true;
+		}
+
+		/// <summary>What the player carries is read before it is taken in hand or put on.</summary>
+		internal static void Fetch(Network_Player me)
+		{
+			if (me == null || me.Inventory == null) return;
+			foreach (ExtraUpgrades.Upgrade u in ExtraUpgrades.All.Where(x => x.Item != null && (x.Held != null || x.Worn != null))) { string m = IconOf(u); if (m != null && !MonsterLooks.Loaded(m) && me.Inventory.GetItemCount(u.Item) > 0) MonsterLooks.Want(m, true); }
+		}
+
+		static IEnumerator Waiting()
+		{
+			while (waiting.Count > 0)
+			{
+				for (int i = waiting.Count - 1; i >= 0; i--)
+				{
+					Wait w = waiting[i]; if (w.Root == null) { waiting.RemoveAt(i); continue; }
+					if (!w.Root.activeInHierarchy) continue;
+					MonsterLooks.Look l = MonsterLooks.Want(w.S.Model, true), c = w.S.Clear ? MonsterLooks.Want(w.S.Model + "Clear", true) : null;
+					if (l.Failed) { waiting.RemoveAt(i); Warn(w.U.Display + " keeps Raft's look: its model can't be read"); continue; }
+					if (!l.Ready || l.Mesh == null || (c != null && !c.Ready && !c.Failed)) continue;
+					waiting.RemoveAt(i);
+					try { GameObject pre; if (prefabs.TryGetValue(w.S.Key, out pre) && pre != null) Swap(pre, w.S, false); Swap(w.Root, w.S, w.Keep); }
+					catch (Exception e) { Warn(w.U.Display + ": " + e); }
+				}
+				yield return null;
+			}
+			running = false;
+		}
+
+		/// <summary>Raft's object of a piece.</summary>
+		static Transform NodeOf(GameObject root, Piece p)
+		{
+			if (p.Node == ".") return root.transform;
+			int n = p.Nth; foreach (Transform t in root.GetComponentsInChildren<Transform>(true)) if (t.name == p.Node && t != root.transform && !UpgradeParts.IsPart(t) && n-- == 0) return t;
+			return null;
+		}
+
+		static void Learn(GameObject root, Spec s)
+		{
+			for (int i = 0; i < s.Pieces.Length; i++)
+			{
+				string key = s.Key + "|" + i; if (s.Pieces[i].Bent || rest.ContainsKey(key)) continue;
+				Transform t = NodeOf(root, s.Pieces[i]); if (t == null) { Warn(s.Key + ": no " + s.Pieces[i].Node + " in " + root.name); continue; }
+				rest[key] = t.worldToLocalMatrix * root.transform.localToWorldMatrix;
+			}
+		}
+
+		static void Swap(GameObject root, Spec s, bool keep)
+		{
+			MonsterLooks.Look l = MonsterLooks.Want(s.Model, true), c = s.Clear ? MonsterLooks.Want(s.Model + "Clear", true) : null; if (!l.Ready || l.Mesh == null) return;
+			var done = new List<Renderer>(); List<Was> was = null; if (keep && !kept.TryGetValue(root.GetInstanceID(), out was)) kept[root.GetInstanceID()] = was = new List<Was>();
+			OccupyingComponent placing = root.GetComponentInChildren<OccupyingComponent>(true);
+			for (int i = 0; i < s.Pieces.Length; i++)
+			{
+				Piece p = s.Pieces[i]; Transform t = NodeOf(root, p); if (t == null) continue; string key = s.Key + "|" + i;
+				Renderer r = p.Bent ? (Renderer)t.GetComponent<SkinnedMeshRenderer>() : t.GetComponent<MeshRenderer>(); if (r == null) { Warn(s.Key + ": " + p.Node + " shows nothing"); continue; }
+				done.Add(r); if (Shows(r)) continue;
+				if (was != null) was.Add(new Was { R = r, Mesh = MeshOf(r), Materials = r.sharedMaterials });
+				if (p.Bent) { var k = (SkinnedMeshRenderer)r; Mesh m = Bent(l, k, key); if (m == null) continue; k.sharedMesh = m; }
+				else { Mesh m = Cut(l, p, key); if (m == null) continue; t.GetComponent<MeshFilter>().sharedMesh = m; }
+				Dress(r, l.Material, placing);
+				if (c != null && c.Ready && c.Mesh != null && !p.Bent && p.Groups.Any(g => g.Joints.Any(j => Array.IndexOf(c.Shape.Joints, j) >= 0))) done.Add(Glass(t, r, Cut(c, p, key + "|clear"), c.Material, root));
+			}
+			foreach (string h in s.Hide) { Transform t = NodeOf(root, new Piece { Node = h }); Renderer r = t != null ? t.GetComponent<Renderer>() : null; if (r != null) r.forceRenderingOff = true; }
+			Far(root, done); Block b = root.GetComponent<Block>(); if (b != null && (b.currentColorA != null || b.currentColorB != null)) Wash(b);
+		}
+
+		/// <summary>Our material on it; where Raft shows it green or red just now (while it is placed), it is what comes after that.</summary>
+		static void Dress(Renderer r, Material ours, OccupyingComponent placing)
+		{
+			Material[] now = r.sharedMaterials; bool coloured = false;
+			Array known = placing != null ? Traverse.Create(placing).Field("materialConnections").GetValue() as Array : null;
+			for (int i = 0; known != null && i < known.Length; i++)
+			{
+				var k = (MaterialRendConnection)known.GetValue(i); if (k.renderer != r) continue;
+				coloured = k.originalMaterials != null && !k.originalMaterials.SequenceEqual(now); k.originalMaterials = new[] { ours }; known.SetValue(k, i);
+			}
+			r.sharedMaterials = new[] { coloured && now.Length > 0 ? now[0] : ours };
+		}
+
+		static readonly int Main = Shader.PropertyToID("_Color");
+		static MaterialPropertyBlock mine;
+		/// <summary>A painted block: its (first) colour over our model.</summary>
+		internal static void Wash(Block b)
+		{
+			if (b == null || b.occupyingComponent == null || b.occupyingComponent.renderers == null || b.GetComponent<UpgradeBlock>() == null) return;
+			SO_ColorValue paint = b.currentColorA ?? b.currentColorB; if (mine == null) mine = new MaterialPropertyBlock();
+			Color c = Color.white; if (paint != null && paint.uniqueColorIndex != 0) { c = Color.Lerp(Color.white, paint.paintColor, 0.8f); c.a = 1f; }
+			foreach (Renderer r in b.occupyingComponent.renderers) if (r != null && Shows(r)) { r.GetPropertyBlock(mine); mine.SetColor(Main, c); r.SetPropertyBlock(mine); }
+		}
+
+		static Renderer Glass(Transform on, Renderer like, Mesh mesh, Material m, GameObject root)
+		{
+			var go = new GameObject(UpgradeParts.PartsName) { layer = like.gameObject.layer }; go.transform.SetParent(on, false);
+			// (Raft doesn't colour what has this tag while it is placed: clear stays clear)
+			try { go.tag = "OccupyingComponentExclude"; } catch (UnityException) { }
+			go.AddComponent<MeshFilter>().sharedMesh = mesh; MeshRenderer r = go.AddComponent<MeshRenderer>(); r.sharedMaterial = m; r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; r.receiveShadows = false; return r;
+		}
+
+		/// <summary>From afar Raft shows a simpler model of its own: ours there too.</summary>
+		static void Far(GameObject root, List<Renderer> ours)
+		{
+			foreach (LODGroup g in root.GetComponentsInChildren<LODGroup>(true))
+			{
+				LOD[] l = g.GetLODs(); if (l.Length < 2 || !l[0].renderers.Any(ours.Contains)) continue; Renderer[] first = l[0].renderers;
+				for (int i = 1; i < l.Length; i++) { foreach (Renderer r in l[i].renderers) if (r != null && !first.Contains(r) && !(r is ParticleSystemRenderer)) r.forceRenderingOff = true; l[i].renderers = l[i].renderers.Union(first).ToArray(); }
+				g.SetLODs(l);
+			}
+		}
+
+		/// <summary>A shared model shows what it did before.</summary>
+		public static void Restore(GameObject root)
+		{
+			if (root == null) return; waiting.RemoveAll(w => w.Root == root); List<Was> was; if (!kept.TryGetValue(root.GetInstanceID(), out was)) return; kept.Remove(root.GetInstanceID());
+			foreach (Was w in was)
+			{
+				if (w.R == null) continue; var k = w.R as SkinnedMeshRenderer; if (k != null) k.sharedMesh = w.Mesh; else w.R.GetComponent<MeshFilter>().sharedMesh = w.Mesh; w.R.sharedMaterials = w.Materials;
+			}
+			foreach (Renderer r in root.GetComponentsInChildren<Renderer>(true)) r.forceRenderingOff = false;
+		}
+
+		/// <summary>The part of a model that hangs on some of its joints, in the space of Raft's object that shows it. Made once.</summary>
+		static Mesh Cut(MonsterLooks.Look l, Piece p, string key)
+		{
+			Mesh had; if (meshes.TryGetValue(key, out had) && had != null) return had; Matrix4x4 to; if (!rest.TryGetValue(key.Replace("|clear", ""), out to)) return null;
+			MonsterShape s = l.Shape; bool flip = to.determinant < 0f; var tris = new List<int>(); var points = new List<Vector3>(); var normals = new List<Vector3>(); var tangents = new List<Vector4>(); var uv = new List<Vector2>();
+			foreach (UpgradeSculptSpecs.Group g in p.Groups)
+			{
+				var on = new HashSet<int>(g.Joints.Select(j => Array.IndexOf(s.Joints, j))); if (on.Contains(-1) && !key.EndsWith("|clear", StringComparison.Ordinal)) Warn(l.Name + " has no joint " + string.Join(", ", g.Joints.Where(j => Array.IndexOf(s.Joints, j) < 0).ToArray()));
+				Matrix4x4 at = to * Matrix4x4.TRS(new Vector3(g.At[0], g.At[1], g.At[2]), Quaternion.Euler(g.Turn[0], g.Turn[1], g.Turn[2]), Vector3.one * g.Size), nt = at.inverse.transpose; var no = new Dictionary<int, int>();
+				for (int t = 0; t < s.Triangles.Length; t += 3)
+				{
+					if (!on.Contains(Most(s, s.Triangles[t]))) continue;
+					for (int k = 0; k < 3; k++)
+					{
+						int v = s.Triangles[t + (flip ? 2 - k : k)], n;
+						if (!no.TryGetValue(v, out n))
+						{
+							no[v] = n = points.Count; points.Add(at.MultiplyPoint3x4(s.Points[v])); normals.Add(nt.MultiplyVector(s.Normals[v]).normalized); uv.Add(new Vector2(s.Uv[2 * v], s.Uv[2 * v + 1]));
+							Vector3 a = at.MultiplyVector(new Vector3(s.Tangents[4 * v], s.Tangents[4 * v + 1], s.Tangents[4 * v + 2])).normalized; tangents.Add(new Vector4(a.x, a.y, a.z, flip ? -s.Tangents[4 * v + 3] : s.Tangents[4 * v + 3]));
+						}
+						tris.Add(n);
+					}
+				}
+			}
+			var m = new Mesh { name = MeshName + l.Name + "/" + p.Node, hideFlags = HideFlags.DontUnloadUnusedAsset }; m.SetVertices(points); m.SetNormals(normals); m.SetTangents(tangents); m.SetUVs(0, uv); m.SetTriangles(tris, 0); m.RecalculateBounds(); meshes[key] = m; return m;
+		}
+
+		/// <summary>The joint a point hangs on most.</summary>
+		static int Most(MonsterShape s, int v) { int best = 0; for (int k = 1; k < 4; k++) if (s.Weights[4 * v + k] > s.Weights[4 * v + best]) best = k; return s.Bones[4 * v + best]; }
+
+		/// <summary>A whole model that follows the bones of one Raft bends: our joints carry their names. (The hand model and the one others see may number them differently: a mesh for each.)</summary>
+		static Mesh Bent(MonsterLooks.Look l, SkinnedMeshRenderer on, string key)
+		{
+			if (on.sharedMesh == null) return null; key += "|" + on.sharedMesh.GetInstanceID(); Mesh m; if (meshes.TryGetValue(key, out m) && m != null) return m;
+			MonsterShape s = l.Shape; Transform[] bones = on.bones; int[] no = s.Joints.Select(j => Array.FindIndex(bones, b => b != null && b.name == j)).ToArray(); int any = no.FirstOrDefault(x => x >= 0);
+			for (int i = 0; i < no.Length; i++) if (no[i] < 0) { if (s.Joints[i] != "root") Warn(l.Name + ": Raft's " + on.name + " has no bone " + s.Joints[i]); int up = s.Parents[i]; no[i] = up >= 0 && up < i ? no[up] : any; }
+			m = UnityEngine.Object.Instantiate(l.Mesh); m.name = MeshName + l.Name + "/" + on.name; m.hideFlags = HideFlags.DontUnloadUnusedAsset; var w = new BoneWeight[s.Points.Length];
+			for (int v = 0; v < w.Length; v++) w[v] = new BoneWeight { boneIndex0 = no[s.Bones[4 * v]], boneIndex1 = no[s.Bones[4 * v + 1]], boneIndex2 = no[s.Bones[4 * v + 2]], boneIndex3 = no[s.Bones[4 * v + 3]], weight0 = s.Weights[4 * v], weight1 = s.Weights[4 * v + 1], weight2 = s.Weights[4 * v + 2], weight3 = s.Weights[4 * v + 3] };
+			m.boneWeights = w; m.bindposes = on.sharedMesh.bindposes; meshes[key] = m; return m;
+		}
+	}
+
+	/// <summary>Raft's paint has a material of its own that only its own models wear: on ours the brush's colour lies over the whole thing.</summary>
+	[HarmonyPatch(typeof(Block), "SetInstanceColorAndPattern")]
+	static class UpgradeSculptPaintPatch
+	{
+		static void Postfix(Block __instance)
+		{
+			try { UpgradeSculpts.Wash(__instance); }
+			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [upgrade models] Paint: " + e.Message); }
+		}
+	}
+}
