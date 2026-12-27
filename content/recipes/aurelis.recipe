@@ -43,8 +43,9 @@ brush smooth at {34*cos($a)} {15+34*sin($a)} r=4 s=10 frames=10
 next
 brush flatten from 12 4 to 20 24 r=2.5 s=20 frames=120 h=-22
 # (the banks under the bridge's two feet: it hung free, 12-27)
-brush flatten at 19.4 12.7 r=2.2 s=20 frames=120 h=-18.4
-brush flatten at 12.6 15.3 r=2.2 s=20 frames=120 h=-18.4
+brush flatten at 19.8 12.45 r=2.2 s=20 frames=120 h=-18.4
+brush flatten at 12.2 15.55 r=2.2 s=20 frames=120 h=-18.4
+brush flatten at 16.6 14.8 r=1.2 s=20 frames=120 h=-22
 brush flatten at 0 44 r=6 s=20 frames=150 h=-18
 # (the throne hall's floor, last: the terraces' strokes run over it)
 for gz -6 12 3
@@ -115,7 +116,7 @@ place UT_LightBottle02 - at -24.6 12 ground sit
 # --- The canal across the 18 m terrace east, Temperance's stone bridge over it, the second crystal's box on its floor
 # under the bridge; puffer fish in the canal -----------------------------------------------------------------------------
 place TP_Moontown_Bridge canalbridge at 16 14 h=-18.8 sit scale=0.4 yaw=22
-place Loot_ChestSmall crystal2box at 16 14 h=-21 drop yaw=22
+place Loot_ChestSmall crystal2box at 16.6 14.8 ground sit yaw=22
 place Creature_StormJelly jellies at 10 22 ground y=3
 
 # --- The tide sluice: a wall of the radio tower's walls across the inner basin's mouth on the hole's north side, its
