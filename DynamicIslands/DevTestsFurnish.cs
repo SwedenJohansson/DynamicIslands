@@ -194,14 +194,15 @@ namespace DynamicIslands
 
 			// --- what must stay in reach: ways out, and everything the quest or a player uses
 			var keep = new List<Vector3>();
-			var file = IslandFile.Load(System.IO.Path.Combine(System.IO.Path.GetDirectoryName(RecipeFolder.TrimEnd('\\', '/')), playEntry.HostName + ".island"));
+			IslandFile file = IslandFile.Load(System.IO.Path.Combine(System.IO.Path.GetDirectoryName(RecipeFolder.TrimEnd('\\', '/')), playEntry.HostName + ".island"));
+			Vector3 filed = file == null ? origin : holder.position + new Vector3(file.TerrainSize.x / 2f, file.WaterLevel, file.TerrainSize.z / 2f);
 			float x0 = floor.Values.Min(p => p.x) - 1f, x1 = floor.Values.Max(p => p.x) + 1f, z0 = floor.Values.Min(p => p.z) - 1f, z1 = floor.Values.Max(p => p.z) + 1f, y0 = floor.Values.Min(p => p.y) - 0.5f, y1 = floor.Values.Max(p => p.y) + 2.6f;
 			var useful = new Regex("^(beh|note|loot|on|if|talk|obj|code|door|move|vis|show|hide|creature|boss)\\.");
 			var usefulName = new Regex("Door|Ladder|Stair|Lever|Button|Note_|Loot|Chest|Creature_|Story_|Hatch|Gate|Elevator|Lift|Pickup_|Zone_Teleport", RegexOptions.IgnoreCase);
 			if (file != null)
 				foreach (IslandObject o in file.Objects)
 				{
-					Vector3 p = origin + new Vector3(o.Position.x - file.TerrainSize.x / 2f, o.Position.y - file.WaterLevel, o.Position.z - file.TerrainSize.z / 2f);
+					Vector3 p = holder.position + o.Position;
 					if (p.x < x0 || p.x > x1 || p.z < z0 || p.z > z1 || p.y < y0 || p.y > y1) continue;
 					bool use = usefulName.IsMatch(o.Name) || (o.Props != null && o.Props.Keys.Any(q => useful.IsMatch(q)));
 					if (use && !o.Name.StartsWith("Zone_Trigger", StringComparison.Ordinal) && !o.Name.StartsWith("Story_Light", StringComparison.Ordinal)) keep.Add(p);
@@ -276,8 +277,9 @@ namespace DynamicIslands
 				var one = new IslandFile { Name = "furnish" };
 				one.Objects.Add(new IslandObject { Name = n, Position = pivot - holder.position, EulerRotation = (yaw * s.Own).eulerAngles, Scale = s.Scale * sc });
 				IslandSpawner.SpawnObjects(one, holder, false);
-				Vector3 at = pivot - origin;
-				lines.Add(string.Format(ci, "place {0} - at {1:F2} {2:F2} h={3:F3} sit{4}{5}", n.IndexOf(' ') >= 0 ? "\"" + n + "\"" : n, at.x, at.z, b.Y0 - origin.y, Mathf.Abs(Mathf.DeltaAngle(0f, b.Yaw)) > 0.05f ? string.Format(ci, " yaw={0:0.#}", Mathf.Repeat(b.Yaw, 360f)) : "", sc != 1f ? string.Format(ci, " scale={0:0.##}", sc) : ""));
+				// (as in the island's file, from its middle and its water line: the recipe's coordinates but for the save's shift)
+				Vector3 at = pivot - filed;
+				lines.Add(string.Format(ci, "place {0} - at {1:F2} {2:F2} h={3:F3} sit{4}{5}", n.IndexOf(' ') >= 0 ? "\"" + n + "\"" : n, at.x, at.z, b.Y0 - filed.y, Mathf.Abs(Mathf.DeltaAngle(0f, b.Yaw)) > 0.05f ? string.Format(ci, " yaw={0:0.#}", Mathf.Repeat(b.Yaw, 360f)) : "", sc != 1f ? string.Format(ci, " scale={0:0.##}", sc) : ""));
 				placed.Add(n); b.Flat = flat; boxes.Add(b);
 				if (!flat && b.Y0 < start.y + 0.3f) { main.RemoveWhere(c => b.Far(floor[c]) <= 0.29f); used += b.HX * b.HZ * 4f; if (!main.Contains(home) && main.Count > 0) home = near(main, floor[home], 3f); }
 				Physics.SyncTransforms();
