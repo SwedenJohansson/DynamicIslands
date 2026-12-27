@@ -1974,14 +1974,28 @@ call lg_box x=-30.87 y=-7.375 z=87.24 w=0.3 h=6.05 d=0.68 al=weed
 call lg_box x=-30.75 y=-7.2 z=87.86 w=0.3 h=6.4 d=0.68 al=weedb
 call lg_box x=-30.87 y=-7.55 z=88.48 w=0.3 h=5.7 d=0.68 al=weed
 call lg_box x=-30.75 y=-7.375 z=89.1 w=0.3 h=6.05 d=0.68 al=weedb
+place SeaVine3_klump weedv at -30.25 83.05 y=-10.45 yaw=0 scale=0.72
+place SeaVine3_klump weedv at -29.95 83.67 y=-10.45 yaw=77 scale=0.79
+place SeaVine3_klump weedv at -30.25 84.29 y=-10.45 yaw=154 scale=0.86
+place SeaVine3_klump weedv at -29.95 84.91 y=-10.45 yaw=231 scale=0.72
+place SeaVine3_klump weedv at -30.25 85.53 y=-10.45 yaw=308 scale=0.79
+place SeaVine3_klump weedv at -29.95 86.15 y=-10.45 yaw=25 scale=0.86
+place SeaVine3_klump weedv at -30.25 86.77 y=-10.45 yaw=102 scale=0.72
+place SeaVine3_klump weedv at -29.95 87.39 y=-10.45 yaw=179 scale=0.79
+place SeaVine3_klump weedv at -30.25 88.01 y=-10.45 yaw=256 scale=0.86
+place SeaVine3_klump weedv at -29.95 88.63 y=-10.45 yaw=333 scale=0.72
 prop weed obj.name=curtain of weed
-prop weed beh.move=0,-6.2,0
+prop weed beh.move=0,-7,0
 prop weed beh.moveTime=4
 prop weed beh.moveMode=switch
 prop weedb obj.name=curtain of weed
-prop weedb beh.move=0,-6.2,0
+prop weedb beh.move=0,-7,0
 prop weedb beh.moveTime=4
 prop weedb beh.moveMode=switch
+prop weedv obj.name=curtain of weed
+prop weedv beh.move=0,-7,0
+prop weedv beh.moveTime=4
+prop weedv beh.moveMode=switch
 pop
 place SmallBoulder2 - at -31.4 79.5 ground yaw=10 sit scale=.8
 place SmallBoulder2 - at -31.4 92.8 ground yaw=200 sit scale=.8
@@ -2577,8 +2591,8 @@ call lg_paint al=pale c=#e6d9bd
 call lg_paint al=mallet c=#f2ebd8
 call lg_paint al=iron c=#4b5257
 call lg_paint al=bellt c=#b8793e
-call lg_paint al=weed c=#23422f
-call lg_paint al=weedb c=#2f5a3c
+call lg_paint al=weed c=#16281d
+call lg_paint al=weedb c=#1b3324
 call lg_paint al=whblue c=#3d5566
 call lg_paint al=whblue2 c=#48667a
 call lg_paint al=whpale c=#b9c3c2
