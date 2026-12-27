@@ -30,20 +30,24 @@ namespace DynamicIslands
 				if (rs.Count == 0) { Log("  objpics " + label + ": not shown now"); continue; }
 				Bounds b = rs[0].bounds; foreach (Renderer r in rs) b.Encapsulate(r.bounds);
 				// (what touches it: anything solid of the island within 12 cm of the box round it)
-				Collider[] near = Physics.OverlapBox(b.center, b.extents + Vector3.one * 0.12f, Quaternion.identity, ~0, QueryTriggerInteraction.Ignore).Where(c => !c.transform.IsChildOf(o.transform) && c.transform.IsChildOf(root)).ToArray();
+				Collider[] near = Physics.OverlapBox(b.center, b.extents + Vector3.one * 0.12f, Quaternion.identity, ~0, QueryTriggerInteraction.Ignore).Where(c => !c.transform.IsChildOf(o) && c.transform.IsChildOf(root)).ToArray();
 				float down = -1f;
 				foreach (RaycastHit h in Physics.RaycastAll(b.center, Vector3.down, 30f, ~0, QueryTriggerInteraction.Ignore).OrderBy(h => h.distance))
-					if (!h.collider.transform.IsChildOf(o.transform)) { down = b.min.y - h.point.y; break; }
-				// (the camera: its front first, then round it, where nothing stands between)
-				Vector3 cam = b.center; float best = -1f;
-				for (int i = 0; i < 8; i++)
+					if (!h.collider.transform.IsChildOf(o)) { down = b.min.y - h.point.y; break; }
+				// (the camera: its front first, then round it and higher up, from just over it to where nothing stands between; a
+				// thing turned on end - an office table - has no front: its own up is taken)
+				Vector3 front = Vector3.ProjectOnPlane(-o.forward, Vector3.up);
+				if (front.magnitude < 0.5f) front = Vector3.ProjectOnPlane(o.up, Vector3.up);
+				front = front.magnitude < 0.1f ? Vector3.forward : front.normalized;
+				Vector3 from = b.center + Vector3.up * (b.extents.y + 0.12f), cam = from; float best = -1f;
+				for (int i = 0; i < 24 && best < 2.6f; i++)
 				{
-					int turn = i == 0 ? 0 : (i + 1) / 2 * (i % 2 == 0 ? -45 : 45);
-					Vector3 dir = Quaternion.Euler(0f, turn, 0f) * Vector3.ProjectOnPlane(-o.transform.forward, Vector3.up).normalized + Vector3.up * 0.25f;
+					int k = i % 12;
+					Vector3 dir = (Quaternion.Euler(0f, (k + 1) / 2 * (k % 2 == 0 ? -30 : 30), 0f) * front + Vector3.up * (i < 12 ? 0.35f : 0.9f)).normalized;
 					float free = 3f;
-					foreach (RaycastHit h in Physics.RaycastAll(b.center, dir.normalized, 3f, ~0, QueryTriggerInteraction.Ignore))
-						if (!h.collider.transform.IsChildOf(o.transform) && h.distance > 0.3f) free = Mathf.Min(free, h.distance - 0.3f);
-					if (free > best + 0.4f) { best = free; cam = b.center + dir.normalized * free; }
+					foreach (RaycastHit h in Physics.RaycastAll(from, dir, 3f, ~0, QueryTriggerInteraction.Ignore))
+						if (!h.collider.transform.IsChildOf(o)) free = Mathf.Min(free, h.distance - 0.3f);
+					if (free > best + 0.3f) { best = free; cam = from + dir * free; }
 				}
 				n++;
 				Vector3 at = Quaternion.Inverse(root.rotation) * (b.center - playEntry.Position);
