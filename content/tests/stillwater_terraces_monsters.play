@@ -4,9 +4,10 @@ offset 0.1100 -0.1700
 weather Calm
 hour 12
 at -99.1 8.6 h=-3.0
-wait 4
-picture mon_stillwater_terraces_1 -99.1 -2.3 8.6 -96.0 -3.5 16.0 aim=Great_sea_turtle light
+wait 1
 expect animals Great sea turtle 1
+wait 3
+picture mon_stillwater_terraces_1 -99.1 -2.3 8.6 -96.0 -3.5 16.0 aim=Great_sea_turtle light
 at -98.3 10.5 h=-3.2
 wait 6
 expect animalsmoved Great sea turtle 1

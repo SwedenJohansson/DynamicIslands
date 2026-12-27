@@ -4,9 +4,10 @@ offset 0.1100 -0.1800
 weather Calm
 hour 12
 at 38.6 44.9
-wait 4
-picture mon_saga_drift_1 40.9 +2.2 39.4 44.0 +1 32.0 aim=Frosthorn light
+wait 1
 expect animals Frosthorn 1
+wait 3
+picture mon_saga_drift_1 40.9 +2.2 39.4 44.0 +1 32.0 aim=Frosthorn light
 at 41.7 37.5
 wait 6
 expect animalsmoved Frosthorn 1

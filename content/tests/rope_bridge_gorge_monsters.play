@@ -4,9 +4,10 @@ offset 0.0400 -2.0300
 weather Calm
 hour 12
 at 14.0 -10.0
-wait 4
-picture mon_rope_bridge_gorge_1 20.0 +2.2 -10.0 28.0 +1 -10.0 aim=Silverback light
+wait 1
 expect animals Silverback 1
+wait 3
+picture mon_rope_bridge_gorge_1 20.0 +2.2 -10.0 28.0 +1 -10.0 aim=Silverback light
 at 22.0 -10.0
 wait 6
 expect animalsmoved Silverback 1

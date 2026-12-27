@@ -4,9 +4,10 @@ offset 0.8200 0.2700
 weather Calm
 hour 12
 at 62.0 61.0
-wait 4
-picture mon_triangulation_rocks_1 62.0 +2.2 55.0 62.0 +1 47.0 aim=Giant_crab light
+wait 1
 expect animals Giant crab 1
+wait 3
+picture mon_triangulation_rocks_1 62.0 +2.2 55.0 62.0 +1 47.0 aim=Giant_crab light
 at 62.0 53.0
 wait 6
 expect animalsmoved Giant crab 1

@@ -4,9 +4,10 @@ offset 2.9200 -0.8400
 weather Calm
 hour 12
 at -96.0 -16.0 h=-2.8
-wait 4
-picture mon_iron_whale_bow_1 -96.0 -2.1 -16.0 -96.0 -3.3 -8.0 aim=Lantern_eel light
+wait 1
 expect animals Lantern eel 1
+wait 3
+picture mon_iron_whale_bow_1 -96.0 -2.1 -16.0 -96.0 -3.3 -8.0 aim=Lantern_eel light
 at -96.0 -14.0 h=-3.0
 wait 6
 expect animalsmoved Lantern eel 1

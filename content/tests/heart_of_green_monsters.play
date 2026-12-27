@@ -4,9 +4,10 @@ offset 0.2500 -0.0100
 weather Calm
 hour 12
 at -21.9 -14.1
-wait 4
-picture mon_heart_of_green_1 -17.7 +2.2 -18.3 -12.0 +1 -24.0 aim=Dusk_moth light
+wait 1
 expect animals Dusk moth 2
+wait 3
+picture mon_heart_of_green_1 -17.7 +2.2 -18.3 -12.0 +1 -24.0 aim=Dusk_moth light
 at -16.2 -19.8
 wait 6
 expect animalsmoved Dusk moth 1

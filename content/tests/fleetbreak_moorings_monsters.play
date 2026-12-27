@@ -3,11 +3,12 @@ island Fleetbreak Moorings
 offset 0.5100 -1.8800
 weather Calm
 hour 12
-at -2.0 -59.0
-wait 4
-picture mon_fleetbreak_moorings_1 -2.0 +2.2 -53.0 -2.0 +1 -45.0 aim=Silverback light
+at -11.9 13.9
+wait 1
 expect animals Silverback 1
-at -2.0 -51.0
+wait 3
+picture mon_fleetbreak_moorings_1 -7.7 +2.2 9.7 -2.0 +1 4.0 aim=Silverback light
+at -6.2 8.2
 wait 6
 expect animalsmoved Silverback 1
 kill Silverback

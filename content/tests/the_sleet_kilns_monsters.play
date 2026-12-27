@@ -4,9 +4,10 @@ offset 0.3600 -1.5500
 weather Calm
 hour 12
 at -22.9 -61.6
-wait 4
-picture mon_the_sleet_kilns_1 -17.4 +2.2 -63.9 -10.0 +1 -67.0 aim=Frosthorn light
+wait 1
 expect animals Frosthorn 1
+wait 3
+picture mon_the_sleet_kilns_1 -17.4 +2.2 -63.9 -10.0 +1 -67.0 aim=Frosthorn light
 at -15.5 -64.7
 wait 6
 expect animalsmoved Frosthorn 1

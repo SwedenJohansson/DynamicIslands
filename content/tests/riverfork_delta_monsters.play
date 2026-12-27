@@ -4,15 +4,17 @@ offset 0.6100 0.7500
 weather Calm
 hour 12
 at 8.9 44.6
-wait 4
-picture mon_riverfork_delta_1 3.4 +2.2 46.9 -4.0 +1 50.0 aim=Crocodile light
+wait 1
 expect animals Crocodile 1
+wait 3
+picture mon_riverfork_delta_1 3.4 +2.2 46.9 -4.0 +1 50.0 aim=Crocodile light
 kill Crocodile
 expect animals Crocodile 0
 at 14.0 -100.0 h=-2.6
-wait 4
-picture mon_riverfork_delta_2 14.0 -1.9 -100.0 22.0 -3.1 -100.0 aim=Great_sea_turtle light
+wait 1
 expect animals Great sea turtle 1
+wait 3
+picture mon_riverfork_delta_2 14.0 -1.9 -100.0 22.0 -3.1 -100.0 aim=Great_sea_turtle light
 at 16.0 -100.0 h=-2.8
 wait 6
 expect animalsmoved Great sea turtle 1

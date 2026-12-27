@@ -4,8 +4,9 @@ offset 0.7300 -0.8100
 weather Calm
 hour 12
 at -64.9 82.6
-wait 4
-picture mon_thornwood_1 -59.4 +2.2 84.9 -52.0 +1 88.0 aim=Straw_man light
+wait 1
 expect animals Straw man 1
+wait 3
+picture mon_thornwood_1 -59.4 +2.2 84.9 -52.0 +1 88.0 aim=Straw_man light
 kill Straw man
 expect animals Straw man 0

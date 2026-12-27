@@ -4,9 +4,10 @@ offset -0.7400 0.7400
 weather Calm
 hour 12
 at 6.3 -113.7 h=-5.5
-wait 4
-picture mon_pillarbox_pier_1 6.3 -4.8 -113.7 12.0 -6.0 -108.0 aim=Great_sea_turtle light
+wait 1
 expect animals Great sea turtle 1
+wait 3
+picture mon_pillarbox_pier_1 6.3 -4.8 -113.7 12.0 -6.0 -108.0 aim=Great_sea_turtle light
 at 7.8 -112.2 h=-5.7
 wait 6
 expect animalsmoved Great sea turtle 1

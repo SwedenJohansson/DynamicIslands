@@ -4,9 +4,10 @@ offset -1.6200 1.3500
 weather Calm
 hour 12
 at 120.9 73.4 h=-2.9
-wait 4
-picture mon_glacier_station_1 120.9 -2.2 73.4 124.0 -3.4 66.0 aim=Swordfish light
+wait 1
 expect animals Swordfish 1
+wait 3
+picture mon_glacier_station_1 120.9 -2.2 73.4 124.0 -3.4 66.0 aim=Swordfish light
 at 121.7 71.5 h=-3.1
 wait 6
 expect animalsmoved Swordfish 1

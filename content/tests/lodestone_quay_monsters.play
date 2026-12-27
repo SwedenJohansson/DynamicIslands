@@ -4,8 +4,9 @@ offset 0.5500 0.6400
 weather Calm
 hour 12
 at -14.1 63.9
-wait 4
-picture mon_lodestone_quay_1 -16.9 +2.2 61.1 -24.0 +1 54.0 aim=Stone_giant light
+wait 1
 expect animals Stone giant 1
+wait 3
+picture mon_lodestone_quay_1 -16.9 +2.2 61.1 -24.0 +1 54.0 aim=Stone_giant light
 kill Stone giant
 expect animals Stone giant 0

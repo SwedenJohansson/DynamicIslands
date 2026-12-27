@@ -4,9 +4,10 @@ offset -0.1700 -0.7000
 weather Calm
 hour 12
 at 56.6 -19.0 h=6.3
-wait 4
-picture mon_old_mine_islet_1 56.6 7.7 -19.0 59.0 6.3 -15.8 aim=Cave_crawler light
+wait 1
 expect animals Cave crawler 1
+wait 3
+picture mon_old_mine_islet_1 56.6 7.7 -19.0 59.0 6.3 -15.8 aim=Cave_crawler light
 at 56.9 -18.6 h=6.3
 wait 6
 expect animalsmoved Cave crawler 1

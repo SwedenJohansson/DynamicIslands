@@ -4,9 +4,10 @@ offset 15.0100 -4.4500
 weather Calm
 hour 12
 at -56.6 63.1 h=-5.7
-wait 4
-picture mon_sunken_liner_1 -56.6 -5.0 63.1 -64.0 -6.4 60.0 aim=Giant_octopus light
+wait 1
 expect animals Giant octopus 1
+wait 3
+picture mon_sunken_liner_1 -56.6 -5.0 63.1 -64.0 -6.4 60.0 aim=Giant_octopus light
 at -58.5 62.3 h=-6.1
 wait 6
 expect animalsmoved Giant octopus 1

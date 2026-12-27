@@ -4,9 +4,10 @@ offset 0.8400 0.9400
 weather Calm
 hour 12
 at -6.9 -110.4 h=-5.9
-wait 4
-picture mon_rookery_stacks_1 -6.9 -5.2 -110.4 -10.0 -6.4 -103.0 aim=Giant_octopus light
+wait 1
 expect animals Giant octopus 1
+wait 3
+picture mon_rookery_stacks_1 -6.9 -5.2 -110.4 -10.0 -6.4 -103.0 aim=Giant_octopus light
 at -7.7 -108.5 h=-6.1
 wait 6
 expect animalsmoved Giant octopus 1

@@ -4,9 +4,10 @@ offset 0.5200 0.7900
 weather Calm
 hour 12
 at 23.4 -63.1 h=-6.9
-wait 4
-picture mon_radio_tower_remade_1 23.4 -6.2 -63.1 16.0 -7.4 -60.0 aim=Giant_octopus light
+wait 1
 expect animals Giant octopus 1
+wait 3
+picture mon_radio_tower_remade_1 23.4 -6.2 -63.1 16.0 -7.4 -60.0 aim=Giant_octopus light
 at 21.5 -62.3 h=-7.1
 wait 6
 expect animalsmoved Giant octopus 1

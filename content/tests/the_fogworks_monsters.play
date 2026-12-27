@@ -4,8 +4,9 @@ offset 0.0800 -0.5100
 weather Calm
 hour 12
 at 3.4 112.9 h=-4.3
-wait 4
-picture mon_the_fogworks_1 3.4 -3.6 112.9 -4.0 -4.8 116.0 aim=Storm_jelly light
+wait 1
 expect animals Storm jelly 2
+wait 3
+picture mon_the_fogworks_1 3.4 -3.6 112.9 -4.0 -4.8 116.0 aim=Storm_jelly light
 kill Storm jelly
 expect animals Storm jelly 0

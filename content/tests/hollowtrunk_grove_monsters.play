@@ -4,8 +4,9 @@ offset -0.0500 0.4400
 weather Calm
 hour 12
 at -42.1 -37.9
-wait 4
-picture mon_hollowtrunk_grove_1 -46.3 +2.2 -33.7 -52.0 +1 -28.0 aim=Snapvine light
+wait 1
 expect animals Snapvine 1
+wait 3
+picture mon_hollowtrunk_grove_1 -46.3 +2.2 -33.7 -52.0 +1 -28.0 aim=Snapvine light
 kill Snapvine
 expect animals Snapvine 0

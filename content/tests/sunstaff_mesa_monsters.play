@@ -4,9 +4,10 @@ offset 0.4900 -0.8000
 weather Calm
 hour 12
 at -10.9 -27.4
-wait 4
-picture mon_sunstaff_mesa_1 -5.4 +2.2 -25.1 2.0 +1 -22.0 aim=Giant_scorpion light
+wait 1
 expect animals Giant scorpion 2
+wait 3
+picture mon_sunstaff_mesa_1 -5.4 +2.2 -25.1 2.0 +1 -22.0 aim=Giant_scorpion light
 at -3.5 -24.3
 wait 6
 expect animalsmoved Giant scorpion 1

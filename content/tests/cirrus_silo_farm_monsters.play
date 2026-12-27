@@ -4,8 +4,9 @@ offset -0.3900 0.3500
 weather Calm
 hour 12
 at -50.6 8.9
-wait 4
-picture mon_cirrus_silo_farm_1 -52.9 +2.2 3.4 -56.0 +1 -4.0 aim=Straw_man light
+wait 1
 expect animals Straw man 1
+wait 3
+picture mon_cirrus_silo_farm_1 -52.9 +2.2 3.4 -56.0 +1 -4.0 aim=Straw_man light
 kill Straw man
 expect animals Straw man 0
