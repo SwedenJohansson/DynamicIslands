@@ -276,4 +276,13 @@ prop gwspikes zone.hazardMsg=Stakes! The drillers staked this pit against the an
 
 # (12-24: an ivy left hanging by the rim)
 clear at -54.9 35.2 r=7 all only=^SeaVine3
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# store
+place Shelf_Empty_01 - at 46.82 -34.79 h=29.984 sit yaw=225
+place Shelf_Empty_02 - at 45.44 -34.46 h=29.984 sit yaw=315
+place TP_Moontown_Barrel04 - at 45.15 -33.63 h=29.984 sit yaw=225
+place TP_Moontown_Barrel02 - at 45.75 -34.84 h=29.984 sit yaw=135
+# workshop
+place "VG_DecorationPrefabBase_EmergencyGenerator Variant" - at -0.92 1.54 h=1.097 sit yaw=0.6
+# --- end of the furniture
 save Gravewell Shaft
