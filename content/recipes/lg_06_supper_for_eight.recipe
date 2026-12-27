@@ -2706,6 +2706,14 @@ place Placeable_Table_Square_Small - at -8.90 11.70 h=4.700 sit yaw=90
 place Placeable_Candlestick - at -8.90 11.70 h=5.320 sit
 place Placeable_Chair_Stool - at -9.90 11.60 h=4.700 sit
 place Placeable_Storage_Medium - at -12.61 8.90 h=4.700 sit yaw=90
+# container: Deep Freight
+place Loot_ChestSmall sunkbox1 at 97.17 40.59 h=-19.414 sit yaw=302
+loot sunkbox1 Titanium*2;Scrap*8;CopperOre*4;Glass*2
+prop sunkbox1 note.title=Deep Freight
+prop sunkbox1 loot.refill=0
+place TP_Moontown_SealedCrate01 - at 97.65 43.40 h=-19.414 sit yaw=44
+place Reef_Barrel1 - at 99.25 43.43 h=-19.414 sit yaw=32
+place Placeable_Storage_Medium - at 95.44 39.74 h=-19.414 sit yaw=112
 # --- end interiors ---
 # --- monsters (monadd.py) ---
 # (12-26: the island's own birches, a boulder and a bush out of the chest's and the sign's spot)

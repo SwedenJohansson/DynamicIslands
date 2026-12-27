@@ -3380,6 +3380,14 @@ place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at -37.37 55.76 ground 
 place Workbench - at 42.80 44.20 ground sit yaw=270
 place "VG_DecorationPrefabBase_WorkshopStorage_3 Variant" - at 43.17 46.80 ground sit yaw=90
 place UT_CoveredCrate02 - at 42.10 32.40 ground sit yaw=90
+# container: Cargo of the Meridian
+place Loot_ChestSmall sunkbox1 at -16.02 203.72 h=-24.230 sit yaw=247
+loot sunkbox1 Titanium*3;Scrap*8;CircuitBoard*1;Rope*3
+prop sunkbox1 note.title=Cargo of the Meridian
+prop sunkbox1 loot.refill=0
+place TP_Moontown_SealedCrate01 - at -17.85 205.54 h=-24.230 sit yaw=349
+place Reef_Barrel1 - at -17.03 206.74 h=-24.230 sit yaw=337
+place Placeable_Storage_Medium - at -16.29 202.00 h=-24.230 sit yaw=57
 # --- end interiors ---
 # --- monsters (monadd.py) ---
 place Creature_CaveCrawler crawlers1 at 69 27.4 h=10.4 yaw=250
