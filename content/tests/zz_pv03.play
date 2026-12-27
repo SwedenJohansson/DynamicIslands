@@ -1,0 +1,10 @@
+# zz scratch (12-22): look at the props CIGroundIslands calls floating
+island The Meridian Forward
+offset 6.3741 2.6392
+hour 12
+weather Calm
+at -5 -15
+wait 3
+picture zz_pv031 -12.67 6.2 -29.09 -7.67 3.2 -24.09
+picture zz_pv032 -18.57 5.6 -14.28 -13.57 2.6 -9.28
+picture zz_pv033 -28.85 11.4 -28.05 -23.85 8.4 -23.05

@@ -3746,9 +3746,18 @@ prop lw_gwtop_b light.bare=1
 prop lw_gwmusic obj.name=Gas lamp
 prop lw_gwmusic light.group=gwmusic
 prop lw_gwmusic light.on=1
+prop lw_gwbath obj.name=Gas lamp
+prop lw_gwbath light.group=gwbath
+prop lw_gwbath light.on=1
+prop lw_gwmid obj.name=Gas lamp
+prop lw_gwmid light.group=gwmid
+prop lw_gwmid light.on=1
 prop lw_gwlow obj.name=Gas lamp
 prop lw_gwlow light.group=gwlow
 prop lw_gwlow light.on=1
+prop lw_gwhall obj.name=Gas lamp
+prop lw_gwhall light.group=gwhall
+prop lw_gwhall light.on=0
 prop lw_gwtop obj.name=Gas lamp
 prop lw_gwtop_b obj.name=Gas lamp
 prop lw_gwtop light.group=gwtop
@@ -3758,22 +3767,13 @@ prop lw_gwtop_b light.on=1
 prop lw_gwstr obj.name=Gas lamp
 prop lw_gwstr light.group=gwstr
 prop lw_gwstr light.on=1
-prop lw_gwbath obj.name=Gas lamp
-prop lw_gwbath light.group=gwbath
-prop lw_gwbath light.on=1
-prop lw_gwhall obj.name=Gas lamp
-prop lw_gwhall light.group=gwhall
-prop lw_gwhall light.on=0
-prop lw_gwmid obj.name=Gas lamp
-prop lw_gwmid light.group=gwmid
-prop lw_gwmid light.on=1
 place Zone_Atmosphere gwdark at 6 5 y=8 yaw=0
 place Zone_Atmosphere gwdark at 6 14 y=8 yaw=0
 place Zone_Atmosphere gwdark at 6 23 y=8 yaw=0
 prop gwdark obj.name=gwdark
 prop gwdark zone.radius=9.2
-prop gwdark atmo.light=#39425c
-prop gwdark atmo.lightAmount=0.6
+prop gwdark atmo.light=#1f2638
+prop gwdark atmo.lightAmount=0.88
 prop gwdark atmo.fog=#0b0e16
 prop gwdark atmo.fogAmount=0.35
 place Zone_Scare scareone at 6 17.4 y=9.1 yaw=0
@@ -4133,10 +4133,10 @@ place Armchair_01 - at -24.00 29.32 h=9.100 sit
 place Rug_03 - at -22.70 26.80 h=9.100 sit
 place "VG_DecorationPrefabBase_BoardWithPapers Variant" - at -21.00 23.61 h=10.100 sit
 # wing: the long corridor
-place Carpet_01 - at -26.00 4.60 h=9.100 sit yaw=90
-place Carpet_01 - at -26.00 10.20 h=9.100 sit yaw=90
-place Carpet_01 - at -26.00 16.20 h=9.100 sit yaw=90
-place Carpet_01 - at -26.00 22.20 h=9.100 sit yaw=90
+place Carpet_02 - at -26.00 5.15 h=9.100 sit yaw=90
+place Carpet_02 - at -26.00 11.10 h=9.100 sit yaw=90
+place Carpet_02 - at -26.00 17.05 h=9.100 sit yaw=90
+place Carpet_02 - at -26.00 23.00 h=9.100 sit yaw=90
 place Placeable_Cupboard_Small - at -25.41 7.40 h=9.100 sit yaw=270
 place Placeable_Candlestick - at -25.45 7.40 h=10.015 sit yaw=90
 place Painting_01 - at -26.75 8.80 h=10.200 sit yaw=90

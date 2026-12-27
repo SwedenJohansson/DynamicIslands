@@ -1,0 +1,19 @@
+# zz (never committed): 12-24 the islanders added by islanders.py - pictures (none floating, none in a wall) and their talk
+island Wirewalker
+offset 1.9882 1.6382
+hour 11
+weather Calm
+at 62.0 25.4
+wait 4
+picture zzf02_puce_f 57.0 +1.6 23.6 57 +1.0 20.4 light
+picture zzf02_puce_s 61.2 +1.6 21.9 57 +1.0 20.4 light
+picture zzf02_hal_f 31.1 +1.6 46.1 29 +1.0 43.6 light
+picture zzf02_hal_s 33.2 +1.6 42.1 29 +1.0 43.6 light
+use Madame Puce pick 2
+expect message little burned
+use Hal Rook pick 3
+expect item Rope 2
+expect message Two coils
+use Hal Rook hidden 3
+use Hal Rook pick 1
+expect message wind it till it sings

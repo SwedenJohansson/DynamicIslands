@@ -1,0 +1,16 @@
+# close pictures (scratch)
+island Yesterday's Winter
+offset -0.0187 0.0226
+hour 10
+weather Calm
+at 0 -45
+wait 3
+picture close08_quayboat 4.0 3.5 -129.5 9.0 1.0 -124.5
+picture close08_quay -14.0 9.0 -114.0 0.0 3.0 -100.0
+picture close08_strand -27.0 8.5 -110.0 -19.0 4.5 -101.0
+picture close08_skboat -73.0 7.5 20.0 -67.0 5.0 25.0
+picture close08_icecave 29.5 6.4 7.5 30.0 5.2 13.0 light=14
+picture close08_pool 25.8 6.1 14.0 20.3 4.8 13.0 light=14
+picture close08_curtain -11.1 6.1 -26.6 -11.1 5.6 -20.6
+picture close08_ice -68.0 13.0 75.0 -77.0 9.0 84.0
+picture close08_pite -9.3 5.8 -56.1 -12.3 5.0 -54.1 light=14

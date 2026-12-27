@@ -1,0 +1,11 @@
+# zz (never committed): 12-23 pictures of the piles, the sunken place, the tower
+island Somewhere to Stay
+offset 0.1494 -3.4516
+hour 11
+weather Calm
+at -4.5 8.0 h=10.2
+wait 4
+picture zz14_pile_a -3.8 11.4 7.6 -6.0 9.9 9.7 light
+picture zz14_pile_b -3.4 11.4 11.6 -5.5 9.9 11.8 light
+picture zz14_uw_a -63.7 -5 49.0 -72.7 -8.5 42.0 light
+picture zz14_uw_b -81.7 -5 35.0 -72.7 -8.5 42.0 light

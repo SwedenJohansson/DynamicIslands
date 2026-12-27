@@ -1,0 +1,10 @@
+# zz scratch (12-22): Tin Moon ladder + rocket barrels
+island The Tin Moon Fair
+offset 0 0
+hour 12
+weather Calm
+at 63.4 -57.5
+wait 3
+picture zzt07a 57 14 -57.5 63.4 12 -57.5
+picture zzt07b 63.4 15 -51 63.4 12 -57.5
+picture zzt07c 0 22 66 0 19 56

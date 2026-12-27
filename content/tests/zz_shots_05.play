@@ -1,0 +1,11 @@
+# zz (never committed): 12-23 pictures of the piles, the sunken place, the tower
+island The Green Room
+offset 0 0
+hour 11
+weather Calm
+at 62.3 -36.0
+wait 4
+picture zz05_uw_a 112.9 -5 -53.0 103.9 -8.5 -60.0 light
+picture zz05_uw_b 94.9 -5 -67.0 103.9 -8.5 -60.0 light
+# the Royal Box note (reach said: inside a cube)
+picture zz05_royal 0.0 17.4 37.6 -0.8 15.2 34.6 light

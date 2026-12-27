@@ -1,0 +1,9 @@
+# zz (never committed): 12-24 piles moved by houseloot clear() (0.4 m off walls, 0.6 m off chalk): top + side view
+island The Meridian Forward
+offset 6.3741 2.6392
+hour 11
+weather Calm
+at 20.3 -11.5
+wait 3
+picture zz03e_pilea_top 20.59 -3.40 -11.19 20.29 -5.15 -11.49 light
+picture zz03e_pilea_side 20.08 -4.00 -12.57 20.29 -5.10 -11.49 light

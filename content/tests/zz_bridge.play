@@ -1,0 +1,8 @@
+island The Tin Moon Fair
+offset 0 0
+walk -15 55 to -18 55 h=16
+walk -18 55 to -24 55 h=16
+walk -24 55 to -30 55 h=16
+walk -30 55 to -38 55 h=16
+walk -38 55 to -44 55 h=16
+walk -44 55 to -30 55 to -15 55 h=16

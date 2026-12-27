@@ -1,0 +1,10 @@
+# check pictures (scratch)
+island Hush
+offset -2.0467 0.4453
+hour 10
+weather Calm
+at 0 -45
+wait 3
+picture chk04_scare -2.5 16.2 45.1 0.0 15.0 47.6 light=14
+picture chk04_doll -2.5 16.2 51.2 0.0 15.0 53.7 light=14
+picture chk04_sign -7.6 2.7 -15.4 -3.6 1.5 -11.4

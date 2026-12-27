@@ -1,0 +1,9 @@
+# zz scratch (12-22): ground sweep floaters - Quiet Table pine and zipline rope
+island The Quiet Table
+offset 1.1363 -2.5539
+hour 12
+weather Calm
+at 50.6 -25.7
+wait 3
+picture zzf13a 50.6 10.5 -31.7 50.6 8.7 -25.7
+picture zzf13b 45.4 25.5 -51.4 45.4 22.7 -45.4

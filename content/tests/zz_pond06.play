@@ -1,0 +1,10 @@
+# zz (never committed): 12-23 the pond rim on 06 after the brush smooth (tour zzt06_out_n showed a stair-stepped edge)
+island Supper for Eight
+offset -0.1416 -1.6398
+hour 11
+weather Calm
+at 0 30
+wait 4
+picture zz06_pond_n 0 +10 32 0 3 95 light
+picture zz06_pond_w -18 +8 56 5 0 56 light
+picture zz06_pond_e 28 +8 60 5 0 56 light

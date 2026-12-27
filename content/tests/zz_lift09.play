@@ -1,0 +1,26 @@
+# zz (never committed): 12-23 the Call the lift lever on the top landing of the mine lift (The Deep Count)
+island The Deep Count
+offset -0.0121 -0.4796
+hour 11
+weather Calm
+at -33 30 h=27.1
+wait 3
+expect hidden levd
+picture zz09_lift_before -35.2 27.7 29.0 -29.5 26.8 31.0 light
+use shaftbell
+use shaftbell
+use shaftbell
+walk -34 30 to -31 30 to -28.5 30 h=27.1 below=29
+use leva stay
+wait 11
+expect shown levd
+at -33 30 h=27.1
+wait 2
+picture zz09_lift_down -35.2 27.7 29.0 -29.5 26.8 31.0 light
+use levd
+wait 10
+walk -34 30 to -31 30 to -28.5 30 h=27.1 below=29
+picture zz09_lift_up -35.2 27.7 29.0 -29.5 26.8 31.0 light
+use levb stay
+wait 11
+walk -28.5 30 to -24 30 h=19.1 below=24

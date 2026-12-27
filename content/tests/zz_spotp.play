@@ -1,0 +1,9 @@
+# zz (never committed): 12-23 Pallet Point's work light (VP_Spotlight -> RT_Floodlight): standing on the ground?
+island Pallet Point
+offset 0 0
+hour 11
+weather Calm
+at 0 0
+wait 3
+picture zzspp_1 1 +1 -8 5 +0.3 -8 light
+picture zzspp_2 5 +1 -12 5 +0.3 -8 light

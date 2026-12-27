@@ -1,0 +1,10 @@
+# zz (never committed): 12-23 pictures of the piles, the sunken place, the tower
+island Supper for Eight
+offset 0 0
+hour 11
+weather Calm
+at -9.5 -2.6
+wait 4
+picture zz06_pile_a -7.3 2.00 -1.0 -9.5 0.60 -2.6
+picture zz06_pile_b -11.7 2.00 -4.2 -9.5 0.60 -2.6
+picture zz06_cellar -10.4 6.3 9.6 -13.0 5.0 11.4

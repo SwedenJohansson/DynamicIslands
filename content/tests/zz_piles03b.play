@@ -1,0 +1,9 @@
+# zz (never committed): 12-23 house piles again with the island's real offset (the first set used 0 0)
+island The Meridian Forward
+offset 6.3741 2.6392
+hour 11
+weather Calm
+at -13.0 -7.3
+wait 4
+picture zz03b_pile1 -11.8 3.00 -7.7 -13.0 1.60 -7.3 light
+picture zz03b_pile2 -21.6 3.00 -18.6 -21.3 1.60 -19.8 light

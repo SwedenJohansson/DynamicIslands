@@ -1,0 +1,37 @@
+island The Meridian Forward
+offset 6.3741 2.6392
+hour 10
+weather Calm
+at 38 -41
+wait 3
+picture route03_o01 38.0 +1.7 -41.0 30.0 +1.5 -41.3
+picture route03_o02 15.0 +1.7 -42.0 7.0 +1.5 -42.0
+picture route03_o03 -10.0 +1.7 -42.0 -17.9 +1.5 -40.9
+picture route03_o04 -27.2 +1.7 -27.0 -27.2 +1.5 -19.0
+picture route03_o05 20.0 +1.7 -20.0 12.1 +1.5 -21.2
+picture route03_o06 10.0 +1.7 -21.5 10.4 +1.5 -13.5
+picture route03_o07 -15.0 +1.7 32.0 -13.9 +1.5 39.9
+picture route03_o08 -13.0 +1.7 46.0 -9.0 +1.5 52.9
+picture route03_o09 4.0 +1.7 62.0 8.0 +1.5 55.1
+picture route03_o10 8.0 +1.7 44.0 6.4 +1.5 36.2
+picture route03_o11 38.0 +1.7 -41.0 44.9 +1.5 -37.0
+picture route03_o12 60.0 +1.7 -16.0 59.0 +1.5 -8.1
+picture route03_o13 58.0 +1.7 0.0 52.9 +1.5 6.1
+picture route03_o14 48.0 +1.7 12.0 40.3 +1.5 14.1
+picture route03_o15 10.0 +1.7 17.0 2.0 +1.5 17.8
+picture route03_o16 -22.0 +1.7 23.0 -28.4 +1.5 27.8
+picture route03_i01 -15.0 -2.6 -10.0 -11.0 -3.3 -14.0 light=14
+picture route03_i02 -7.5 -3.4 -18.0 -4.5 -3.7 -18.0 light=14
+picture route03_i03 1.0 -3.2 -14.0 6.5 -3.7 -10.0 light=14
+picture route03_i04 9.5 -3.4 -10.0 18.5 -3.7 -10.5 light=14
+picture route03_i05 18.5 -3.4 -12.0 16.5 -3.7 -18.5 light=14
+picture route03_i06 16.0 -3.0 -17.0 14.0 -3.3 -14.0 light=14
+picture route03_i07 14.0 -6.8 -14.0 14.0 -7.1 -25.0 light=14
+picture route03_i08 10.4 8.5 -14.0 10.1 8.0 -20.0 light=12
+picture route03_i09 10.4 8.5 -14.0 10.7 8.0 -8.0 light=12
+picture route03_i10 -10.0 5.4 -14.0 -10.0 4.9 -20.0 light=12
+picture route03_i11 -10.0 5.4 -14.0 -10.0 4.9 -8.0 light=12
+picture route03_i12 -10.0 2.3 -21.4 -10.0 1.8 -15.4 light=12
+picture route03_i13 -10.0 2.3 -21.4 -10.0 1.8 -27.4 light=12
+picture route03_i14 -10.0 8.5 -14.0 -10.0 8.0 -8.0 light=12
+picture route03_i15 -10.0 8.5 -14.0 -10.0 8.0 -20.0 light=12

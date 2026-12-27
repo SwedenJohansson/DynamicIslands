@@ -1,0 +1,15 @@
+# zz (never committed): 12-24 the islanders added by islanders.py - pictures (none floating, none in a wall) and their talk
+island The Meridian Forward
+offset 6.3741 2.6392
+hour 11
+weather Calm
+at 19.0 -42.5
+wait 4
+picture zzf03_ned_f 14.0 +1.6 -50.7 14 +1.0 -47.5 light
+picture zzf03_ned_s 9.8 +1.6 -49.0 14 +1.0 -47.5 light
+use Ned Arkwright pick 4
+expect item Cooked_Mackerel 2
+expect message Still warm
+use Ned Arkwright hidden 4
+use Ned Arkwright pick 2
+expect message hood up

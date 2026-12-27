@@ -1,0 +1,8 @@
+island The Meridian Forward
+offset 6.3741 2.6392
+swim 1 -14 -3.6 to -3 -14 -3.6
+swim -3 -14 -3.6 to 1 -14 -3.6
+swim 1 -14 -3.6 to 4 -14 -3.6
+swim 1 -14 -3.6 to 1 -10.5 -3.6
+swim 14 -14 -6.2 to 14 -14 -7.2 to 14 -25 -7.2
+swim 14 -14 -3.6 to 14 -14 -7.2

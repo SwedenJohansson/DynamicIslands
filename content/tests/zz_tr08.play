@@ -1,0 +1,9 @@
+# zz scratch (12-22): Yesterday's Winter ice shore
+island Yesterday's Winter
+offset -0.0187 0.0226
+hour 12
+weather Calm
+at -80 87.5
+wait 3
+picture zzt08a -60 12 87.5 -80 1 87.5
+picture zzt08b -95 8 70 -90 1 87.5

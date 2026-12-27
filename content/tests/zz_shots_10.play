@@ -1,0 +1,22 @@
+# zz (never committed): 12-23 pictures of the piles, the sunken place, the tower
+island The Final Square
+offset 0 0
+hour 11
+weather Calm
+at -2.5 3.7
+wait 4
+picture zz10_pile_a -0.3 24.00 5.3 -2.5 22.60 3.7
+picture zz10_pile_b -4.7 24.00 2.1 -2.5 22.60 3.7
+picture zz10_tower_far 30.0 14 -117.0 -15.0 14 -82.0
+picture zz10_tower_lobby -11.0 4.9 -80.0 -13.0 4.0 -74.0
+# the lobby walk that put the player on the roof (12-23 lg_10 normal, old mod)
+at -10 -82 h=3.2
+wait 2
+walk -10 -82 to -12 -82 h=3.2 below=6
+walk -12 -82 to -13.5 -82 h=3.2 below=6
+expect height 3.2
+walk -13.5 -82 to -15 -82 h=3.2 below=6
+expect height 3.2
+picture zz10_centre -11.0 5.0 -82.0 -15.0 4.0 -82.0
+walk -15 -82 to -18.8 -80.4 to -18.8 -77.8 h=3.2 below=6
+expect height 3.2

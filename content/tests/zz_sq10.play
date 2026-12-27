@@ -1,0 +1,62 @@
+# The Final Square side quests 4 and 5: The Rigging Yard (patch board wrong order first, lift, camera, package) and
+# The Prop Store (engine without the tank first, locker, butler bot, paintings), a reload in the middle of each
+island The Final Square
+offset 0 0
+stand
+expect step 0 quest=4
+expect step 0 quest=5
+# --- The Rigging Yard (quest 4)
+read The Rigging Yard
+expect step 1 quest=4
+expect hidden rigglow
+use rigglift
+expect message The lift is dead
+use kn3
+expect message A spark, and all four wires
+expect hidden rigglow
+expect step 1 quest=4
+use kn1
+use kn3
+use kn2
+use kn4
+expect message All four wires are in
+expect shown rigglow
+expect step 2 quest=4
+reload
+expect shown rigglow
+expect step 2 quest=4
+use rigglift
+wait 6
+open The Mystery Package
+expect message camera has seen them
+expect step 2 quest=4
+use stagecam
+expect message You are on tape
+expect step 3 quest=4
+open The Mystery Package
+expect done quest=4
+# --- The Prop Store (quest 5)
+read The Prop Store
+expect step 1 quest=5
+expect hidden paintbox
+use yardengine
+expect message tank is dry
+expect step 1 quest=5
+open Fuel crate
+expect story raft-Vasagatan_GasTank 1
+# (12-23: off the butler bot first - idle by it through the reload, it zapped the test player dead)
+at -95 -26
+reload
+expect story raft-Vasagatan_GasTank 1
+expect step 1 quest=5
+use yardengine
+expect message sputters, then roars
+expect step 2 quest=5
+open Engine room locker
+expect item Seed_Strawberry 3
+expect step 3 quest=5
+kill Butler bot
+expect shown paintbox
+expect step 4 quest=5
+open Lost Property: Paintings
+expect done quest=5

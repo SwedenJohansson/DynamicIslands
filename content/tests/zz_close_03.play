@@ -1,0 +1,12 @@
+# close pictures (scratch)
+island The Meridian Forward
+offset 6.3741 2.6392
+hour 10
+weather Calm
+at 0 -45
+wait 3
+picture close03_lifeboats -30.0 16.0 -34.0 0.0 4.0 0.0
+picture close03_beachboat -70.0 6.0 17.0 -62.0 3.0 22.0
+picture close03_crates -14.5 -2.7 -16.5 -17.5 -3.9 -19.5 light=14
+picture close03_crateA 19.5 4.3 -10.5 23.0 2.8 -7.0 light=12
+picture close03_galley 5.4 3.3 -17.4 6.4 2.2 -20.6 light=14

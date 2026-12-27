@@ -1,0 +1,13 @@
+# Supper for Eight side quest 4, Chowder for Eight: one giant clam at a time, a reload between
+island Supper for Eight
+offset -0.1416 -1.6398
+expect step 0 quest=4
+give Placeable_GiantClam 1
+hand The Cook's Landing Crate
+expect message You hand over
+expect step 0 quest=4
+reload quest=4
+expect step 0 quest=4
+give Placeable_GiantClam 1
+hand The Cook's Landing Crate
+expect done quest=4

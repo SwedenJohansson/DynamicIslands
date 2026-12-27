@@ -1,0 +1,9 @@
+# zz (never committed): 12-23 Hollowpick Quarry's work light (VP_Spotlight -> RT_Floodlight): standing on the ground?
+island Hollowpick Quarry
+offset 0 0
+hour 11
+weather Calm
+at 0 0
+wait 3
+picture zzspq_1 9 +1 -8 13 +0.3 -8 light
+picture zzspq_2 13 +1 -12 13 +0.3 -8 light

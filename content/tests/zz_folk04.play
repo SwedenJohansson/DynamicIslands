@@ -1,0 +1,11 @@
+# zz (never committed): 12-24 the islanders added by islanders.py - pictures (none floating, none in a wall) and their talk
+island Hush
+offset -2.0467 0.4453
+hour 11
+weather Calm
+at 9.5 -69.0
+wait 4
+picture zzf04_ada_f 3.4 +1.6 -77.0 4.5 +1.0 -74 light
+picture zzf04_ada_s 0.0 +1.6 -74.0 4.5 +1.0 -74 light
+use Ada Lowe pick 2
+expect message three hours and ten

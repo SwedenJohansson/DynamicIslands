@@ -1,0 +1,9 @@
+# zz (never committed): 12-23 Specimens Wanted beside Ione's note, the rod chest
+island The Deep Count
+offset -0.0121 -0.4796
+hour 11
+weather Calm
+at -6 57 h=4.5
+wait 4
+picture zz09_fishnote -7.0 5.6 57.4 -7.1 4.2 60.5 light
+picture zz09_tent -2.6 6.4 54.6 -5.0 4.6 60.4 light

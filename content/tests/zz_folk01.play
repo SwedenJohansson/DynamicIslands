@@ -1,0 +1,15 @@
+# zz (never committed): 12-24 the islanders added by islanders.py - pictures (none floating, none in a wall) and their talk
+island Opening Move
+offset 0 0
+hour 11
+weather Calm
+at -1.5 -48.0
+wait 4
+picture zzf01_nell_f -3.7 +1.6 -51.4 -6.5 +1.0 -53 light
+picture zzf01_nell_s -3.1 +1.6 -55.9 -6.5 +1.0 -53 light
+picture zzf01_ezra_f -45.6 +1.6 -43.6 -42.4 +1.0 -43.6 light
+picture zzf01_ezra_s -43.9 +1.6 -39.4 -42.4 +1.0 -43.6 light
+use Nell Penrose pick 2
+expect message seventh birthday
+use Ezra Holt pick 2
+expect message she was winning

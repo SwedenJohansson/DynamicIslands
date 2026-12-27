@@ -1,0 +1,11 @@
+island Zip Test
+offset 0 0
+expect hidden hidline
+at -20 0
+use rig
+wait 1
+expect shown hidline
+at -16 0
+snap ziptest_rigged hidline
+zipride -16 0 30
+expect stand 14 0 h=4 below=6

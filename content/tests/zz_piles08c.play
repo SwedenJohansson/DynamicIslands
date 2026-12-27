@@ -1,0 +1,9 @@
+# zz (never committed): 12-24 house piles moved by houseloot.py plank_ok (a plank needs its whole 1 m circle clear)
+island Yesterday's Winter
+offset -0.0187 0.0226
+hour 11
+weather Calm
+at -9.4 -55.8
+wait 4
+picture zz08c_pile1 -10.0 5.62 -57.0 -9.4 4.22 -55.8 light
+picture zz08c_pile2 12.8 5.62 -19.1 14.0 4.22 -19.3 light

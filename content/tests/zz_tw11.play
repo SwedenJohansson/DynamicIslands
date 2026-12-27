@@ -1,0 +1,8 @@
+island Wren's Move
+offset 0.0067 -0.1964
+hour 12
+weather Calm
+at 2 -6
+wait 3
+picture zz_tw111 6 33 -5 2 30 -12
+picture zz_tw112 9 30 -20 4 28.5 -15

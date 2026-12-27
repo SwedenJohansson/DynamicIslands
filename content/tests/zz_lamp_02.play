@@ -1,0 +1,8 @@
+# The nest's lantern (12-21): named so the build keeps it
+island Wirewalker
+offset 1.9882 1.6382
+hour 12
+weather Calm
+at -2 48
+wait 3
+picture lg02_nestlamp -1.5 5.9 48 4 5 48 light

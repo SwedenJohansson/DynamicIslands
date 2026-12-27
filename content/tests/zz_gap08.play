@@ -1,0 +1,9 @@
+# zz (never committed): 12-23 the Pool Box by the hot pool's sign
+island Yesterday's Winter
+offset -0.0187 0.0226
+hour 11
+weather Calm
+at 30 6
+wait 4
+picture zz08_poolbox 21.8 5.8 13.3 25.2 4.5 15.0 light=20
+picture zz08_poolbox_b 28.6 5.8 13.8 25.2 4.5 15.0 light=20

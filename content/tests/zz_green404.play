@@ -1,0 +1,14 @@
+# zz (never committed): 12-25 The Green Room's cup stair, crow's nest front, west beach (item 404)
+island The Green Room
+offset 0 0
+hour 11
+weather Calm
+at 40 -22
+wait 2
+picture zz404_0 44.2 11.6 6.4 49.2 9.4 1.0 light
+picture zz404_1 47.4 13.0 5.2 50.6 9.9 0.2 light
+at -30 2
+wait 2
+picture zz404_2 -56.5 10.4 -3.2 -62.0 8.2 4.4 light
+picture zz404_3 -60.6 5.2 -7.5 -71.0 0.2 2.0 light
+picture zz404_4 -78.0 4.6 7.5 -66.0 0.0 1.0 light

@@ -1,0 +1,52 @@
+# The Deep Count side quests 3 and 4: One Hat, Missing (the spotlight, then the angler fish) and Fire in the Hole
+# (barrels, crane, plunger, wrong order first), a reload in the middle of each
+island The Deep Count
+offset -0.0121 -0.4796
+stand
+expect step 0 quest=3
+expect step 0 quest=4
+# --- One Hat, Missing (quest 3)
+read One Hat, Missing
+expect step 1 quest=3
+use spotlight
+expect message old spotlight coughs
+expect step 2 quest=3
+use spotlight
+expect message The lamp burns
+reload
+expect step 2 quest=3
+use spotlight
+expect message The lamp burns
+kill Angler fish
+expect done quest=3
+# --- Fire in the Hole (quest 4)
+read Fire in the Hole
+expect step 1 quest=4
+use blastA
+expect message hangs far above your head
+use blastB
+expect message The fuse spits and creeps
+use plunger
+expect message Click. Nothing.
+expect step 1 quest=4
+use cranelever
+expect message winch groans
+expect step 2 quest=4
+use cranelever
+expect message net is down already
+wait 7
+reload
+expect step 2 quest=4
+use cranelever
+expect message net is down already
+use blastA
+expect message The fuse spits and creeps
+use plunger
+expect message Both piles go up
+expect step 3 quest=4
+wait 4
+expect hidden rubwall
+expect hidden blastA
+expect hidden blastB
+open Harrow's Powder Store
+expect done quest=4

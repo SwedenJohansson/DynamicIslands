@@ -1,0 +1,20 @@
+# close pictures (scratch)
+island Supper for Eight
+offset -0.1416 -1.6398
+hour 10
+weather Calm
+at 0 -45
+wait 3
+picture close06_invite 8.2 4.8 -67.5 8.2 4.0 -63.0
+picture close06_sign 0.0 7.1 -66.0 0.0 6.3 -58.0
+show Posy at Supper
+show Hedda at Supper
+show Gus at Supper
+show Ione at Supper
+show Alphonse at Supper
+show Marvello at Supper
+show Pim at Supper
+picture close06_supper 5.2 11.8 -0.4 8.6 10.2 -3.0 light=14
+picture close06_room -5.4 14.4 -4.0 -8.0 13.6 -1.0 light=14
+picture close06_boat 3.0 3.5 62.0 8.0 1.0 58.0
+picture close06_desk -6.1 11.0 -3.0 -8.6 10.0 -0.6 light=14

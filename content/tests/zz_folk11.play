@@ -1,0 +1,11 @@
+# zz (never committed): 12-24 the islanders added by islanders.py - pictures (none floating, none in a wall) and their talk
+island Wren's Move
+offset 0.0067 -0.1964
+hour 11
+weather Calm
+at 13.5 -98.0
+wait 4
+picture zzf11_silas_f 5.5 +1.6 -101.9 8.5 +1.0 -103 light
+picture zzf11_silas_s 8.5 +1.6 -98.5 8.5 +1.0 -103 light
+use Silas Crane pick 3
+expect message not washed it off

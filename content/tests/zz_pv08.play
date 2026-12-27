@@ -1,0 +1,15 @@
+island Yesterday's Winter
+offset -0.0187 0.0226
+hour 12
+weather Calm
+at -10 -40
+wait 3
+picture zz_pv081 43 9 -54 37 4.5 -60
+picture zz_pv082 31 9 -66 37 4.5 -60
+picture zz_pv083 32 8 -59 27 4.5 -64
+picture zz_pv084 68 8 33 63 4.5 28
+picture zz_pv085 52 8 61 47 4.5 56
+picture zz_pv086 -43 8 13 -48 4.5 8
+picture zz_pv087 -78 12 -42 -84 8 -36
+picture zz_pv088 -10 9 -48 -10 4.5 -56
+picture zz_pv089 42 15 46 36.8 11 41

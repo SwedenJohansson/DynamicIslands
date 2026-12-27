@@ -1,0 +1,10 @@
+# check pictures (scratch)
+island Somewhere to Stay
+offset 0.1494 -3.4516
+hour 10
+weather Calm
+at 0 -45
+wait 3
+picture chk14_sign1 -2.2 13.7 2.8 1.8 12.5 6.8
+picture chk14_sign2 -4.0 11.9 43.5 0.0 10.8 47.5
+picture chk14_sign3 -6.0 3.1 -73.4 -2.0 1.9 -69.4

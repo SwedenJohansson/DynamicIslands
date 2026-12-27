@@ -1,0 +1,9 @@
+# check pictures (scratch)
+island The Tin Moon Fair
+offset 0 0
+hour 10
+weather Calm
+at 0 -45
+wait 3
+picture chk07_barrel1 1.7 17.2 55.1 4.2 16.0 57.6 light=14
+picture chk07_barrel2 -12.5 17.2 53.5 -10.0 16.0 56.0 light=14

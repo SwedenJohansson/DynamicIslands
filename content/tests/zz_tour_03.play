@@ -1,0 +1,15 @@
+# zz (never committed): 12-23 tour pictures for the floating/graphics pass (lg_03_meridian_forward)
+island The Meridian Forward
+offset 6.3741 2.6392
+hour 11
+weather Calm
+at 0 0
+wait 4
+picture zzt03_d60_60 60 +22 60 0 5 0
+picture zzt03_d60_-60 60 +22 -60 0 5 0
+picture zzt03_d-60_-60 -60 +22 -60 0 5 0
+picture zzt03_d-60_60 -60 +22 60 0 5 0
+picture zzt03_out_n 0 +10 32 0 3 95
+picture zzt03_out_e 32 +10 0 95 3 0
+picture zzt03_out_s 0 +10 -32 0 3 -95
+picture zzt03_out_w -32 +10 0 -95 3 0

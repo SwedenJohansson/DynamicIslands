@@ -1,0 +1,11 @@
+# zz (never committed): 12-23 pictures of the piles, the sunken place, the tower
+island Wren's Move
+offset 0 0
+hour 11
+weather Calm
+at 7.5 22.0
+wait 4
+picture zz11_pile_a 9.7 39.50 23.6 7.5 38.10 22.0
+picture zz11_pile_b 5.3 39.50 20.4 7.5 38.10 22.0
+picture zz11_uw_a -126.3 -5 -42.3 -135.3 -8.5 -49.3 light
+picture zz11_uw_b -144.3 -5 -56.3 -135.3 -8.5 -49.3 light

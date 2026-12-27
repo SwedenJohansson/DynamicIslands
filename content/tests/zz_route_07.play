@@ -1,0 +1,28 @@
+island The Tin Moon Fair
+offset 0 0
+hour 10
+weather Calm
+at 0 -84
+wait 3
+picture route07_o01 0.0 +1.7 -84.0 0.0 +1.5 -76.0
+picture route07_o02 0.0 +1.7 -72.0 0.0 +1.5 -64.0
+picture route07_o03 0.0 +1.7 -62.0 0.0 +1.5 -54.0
+picture route07_o04 0.0 +1.7 -50.0 0.0 +1.5 -42.0
+picture route07_o05 0.0 +1.7 -38.0 0.0 +1.5 -30.0
+picture route07_o06 34.0 +1.7 24.0 34.0 +1.5 32.0
+picture route07_o07 33.5 +1.7 58.0 29.1 +1.5 64.7
+picture route07_o08 25.0 +1.7 71.0 17.0 +1.5 71.0
+picture route07_o09 14.0 +1.7 71.0 9.6 +1.5 64.3
+picture route07_o10 0.0 +1.7 18.0 0.0 +1.5 26.0
+picture route07_o11 0.0 +1.7 36.0 0.0 +1.5 44.0
+picture route07_o12 -33.0 +1.7 57.0 -25.0 +1.5 57.0
+picture route07_o13 -14.0 +1.7 56.5 -6.0 +1.5 56.1
+picture route07_o14 0.0 +1.7 91.0 0.0 +1.5 83.0
+picture route07_o15 0.0 +1.7 72.0 0.0 +1.5 64.0
+picture route07_o16 -44.0 +1.7 55.0 -36.0 +1.5 55.0
+picture route07_i01 0.0 3.8 53.0 0.0 3.3 47.0 light=12
+picture route07_i02 0.0 3.8 53.0 0.0 3.3 59.0 light=12
+picture route07_i03 -5.0 3.8 56.0 -11.0 3.3 56.3 light=12
+picture route07_i04 -5.0 3.8 56.0 1.0 3.3 55.7 light=12
+picture route07_i05 -15.0 16.8 55.0 -21.0 16.3 55.0 light=12
+picture route07_i06 -15.0 16.8 55.0 -9.0 16.3 55.0 light=12

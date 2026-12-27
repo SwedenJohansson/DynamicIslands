@@ -1,0 +1,9 @@
+# zz (never committed): 12-23 house piles again with the island's real offset (the first set used 0 0)
+island The Green Room
+offset 1.6756 0.0198
+hour 11
+weather Calm
+at -1.2 17.0
+wait 4
+picture zz05b_pile1 0.1 2.58 17.0 -1.2 1.18 17.0 light
+picture zz05b_pile2 2.2 2.58 17.1 3.5 1.18 17.4 light

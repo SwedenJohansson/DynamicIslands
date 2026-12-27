@@ -1,0 +1,9 @@
+# zz scratch (12-22): ground sweep floaters - Meridian curtains and balloons
+island The Meridian Forward
+offset 6.3741 2.6392
+hour 12
+weather Calm
+at -1.3 -21.45
+wait 3
+picture zzf03a -1.3 4 -17.5 -1.3 3 -21.45
+picture zzf03b -5.5 3.5 -2.5 -5.5 2.6 -6.6

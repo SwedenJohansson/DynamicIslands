@@ -1,0 +1,42 @@
+island The Deep Count
+offset -0.0121 -0.4796
+hour 10
+weather Calm
+at 0 -128
+wait 3
+picture route09_o01 0.0 +1.7 -128.0 0.0 +1.5 -120.0
+picture route09_o02 0.0 +1.7 -118.0 0.0 +1.5 -110.0
+picture route09_o03 0.0 +1.7 -106.0 1.0 +1.5 -98.1
+picture route09_o04 3.0 +1.7 -76.0 5.5 +1.5 -68.4
+picture route09_o05 -50.0 +1.7 -20.0 -57.5 +1.5 -17.2
+picture route09_o06 36.0 +1.7 -48.0 44.0 +1.5 -47.3
+picture route09_o07 60.0 +1.7 -46.0 67.7 +1.5 -43.8
+picture route09_o08 60.0 +1.7 -34.0 52.6 +1.5 -30.8
+picture route09_o09 46.0 +1.7 -28.0 38.2 +1.5 -26.3
+picture route09_o10 32.0 +1.7 -25.0 24.1 +1.5 -23.9
+picture route09_o11 4.0 +1.7 -20.0 -2.4 +1.5 -15.2
+picture route09_o12 -4.0 +1.7 -14.0 -7.6 +1.5 -6.8
+picture route09_o13 -2.0 +1.7 4.0 -9.7 +1.5 6.1
+picture route09_o14 -22.0 +1.7 5.5 -29.8 +1.5 7.4
+picture route09_o15 -35.6 +1.7 20.0 -35.6 +1.5 28.0
+picture route09_o16 -33.0 +1.7 30.0 -25.0 +1.5 30.0
+picture route09_i01 -8.0 27.9 -6.0 -5.3 27.4 -11.4 light=12
+picture route09_i02 -8.0 27.9 -6.0 -10.7 27.4 -0.6 light=12
+picture route09_i03 -29.0 27.9 30.0 -23.0 27.4 30.0 light=12
+picture route09_i04 -24.0 19.9 30.0 -30.0 19.4 30.0 light=12
+picture route09_i05 -42.0 19.9 42.0 -36.1 19.4 41.0 light=12
+picture route09_i06 -42.0 19.9 42.0 -47.9 19.4 43.0 light=12
+picture route09_i07 37.5 11.9 23.0 43.5 11.4 23.0 light=12
+picture route09_i08 61.5 11.9 31.5 57.0 11.4 27.5 light=12
+picture route09_i09 31.0 11.9 43.0 37.0 11.4 43.0 light=12
+picture route09_i10 31.0 11.9 43.0 25.0 11.4 43.0 light=12
+picture route09_i11 2.0 4.9 56.0 -3.7 4.4 54.1 light=12
+picture route09_i12 -12.2 -5.6 27.5 -12.2 -5.4 20.0 light=14
+picture route09_i13 -4.5 -5.6 13.4 1.0 -5.4 13.2 light=14
+picture route09_i14 13.4 -5.1 23.0 11.4 -4.9 14.4 light=14
+picture route09_i15 8.0 -4.6 13.4 3.0 -4.9 13.4 light=14
+picture route09_i16 0.0 -5.4 31.0 0.0 -5.7 34.4 light=14
+picture route09_i17 0.0 -5.4 38.0 0.0 -5.7 34.0 light=14
+picture route09_i18 8.0 -2.6 12.4 12.0 -1.9 14.0 light=14
+picture route09_i19 15.4 -0.8 25.0 13.0 -0.9 38.0 light=14
+picture route09_i20 9.0 4.8 51.0 9.0 4.3 45.0 light=12

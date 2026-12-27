@@ -1,0 +1,15 @@
+# Wren's Move side quest 4, Off the Air: a wrong dial first, the card, the right dial, a reload between
+island Wren's Move
+offset 0.0067 -0.1964
+expect step 0 quest=4
+code hall radio 123 wrong
+expect step 0 quest=4
+read Station Card
+expect step 1 quest=4
+code hall radio 123 wrong
+expect step 1 quest=4
+reload
+expect step 1 quest=4
+code hall radio 941
+expect message needle settles
+expect done quest=4

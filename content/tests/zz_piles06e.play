@@ -1,0 +1,9 @@
+# zz (never committed): 12-24 piles moved by houseloot clear() (0.4 m off walls, 0.6 m off chalk): top + side view
+island Supper for Eight
+offset -0.1416 -1.6398
+hour 11
+weather Calm
+at -1.5 -5.9
+wait 3
+picture zz06e_pilea_top -1.16 14.60 -5.64 -1.46 12.85 -5.94 light
+picture zz06e_pilea_side -1.24 14.00 -4.86 -1.46 12.90 -5.94 light

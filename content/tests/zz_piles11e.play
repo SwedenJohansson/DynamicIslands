@@ -1,0 +1,13 @@
+# zz (never committed): 12-24 piles moved by houseloot clear() (0.4 m off walls, 0.6 m off chalk): top + side view
+island Wren's Move
+offset 0.0067 -0.1964
+hour 11
+weather Calm
+at 6.1 18.4
+wait 3
+picture zz11e_pilea_top 6.42 43.10 18.73 6.12 41.35 18.43 light
+picture zz11e_pilea_side 5.20 42.50 19.03 6.12 41.40 18.43 light
+at 3.5 14.7
+wait 3
+picture zz11e_pileb_top 3.75 47.00 15.02 3.45 45.25 14.72 light
+picture zz11e_pileb_side 3.48 46.40 15.82 3.45 45.30 14.72 light

@@ -1,0 +1,10 @@
+# zz scratch (12-22): look at the props CIGroundIslands calls floating
+island The Deep Count
+offset -0.0121 -0.4796
+hour 12
+weather Calm
+at 0 20
+wait 3
+picture zz_pv091 -4.99 8.5 23.48 0.01 5.5 28.48
+picture zz_pv092 -33.489999999999995 33.3 25.48 -28.49 30.3 30.48
+picture zz_pv093 -38.99 30.3 23.23 -33.99 27.3 28.23

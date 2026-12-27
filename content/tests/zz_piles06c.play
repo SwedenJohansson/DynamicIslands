@@ -1,0 +1,9 @@
+# zz (never committed): 12-24 house piles moved by houseloot.py plank_ok (a plank needs its whole 1 m circle clear)
+island Supper for Eight
+offset -0.1416 -1.6398
+hour 11
+weather Calm
+at -10.2 -3.0
+wait 4
+picture zz06c_pile1 -9.4 10.60 -2.0 -10.2 9.20 -3.0 light
+picture zz06c_pile2 -8.4 14.30 0.6 -9.2 12.90 1.6 light
