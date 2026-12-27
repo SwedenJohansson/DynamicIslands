@@ -180,7 +180,7 @@ namespace DynamicIslands.Editor
 				float[] left = { 1f, 0.78f, 0.45f, 0f }, up = { 0f, 0.2f, 0.36f, 0.42f }, flat = { 0.35f, 0.7f, 1.4f, 9f }; var made = new Dictionary<int, int>();
 				Func<int, int, int> at = (v, step) =>
 				{
-					int n, k = spot(v) * 4 + step; if (made.TryGetValue(k, out n)) return n;
+					int n, k = v * 4 + step; if (made.TryGetValue(k, out n)) return n; // (by point, not by place: at a seam of the colours one place has two)
 					Vector3 p = points[no[v]], side = p - mid; made[k] = n = points.Count; points.Add(mid + side * left[step] + way * r * up[step]); normals.Add((side.normalized + way * flat[step]).normalized); tangents.Add(tangents[no[v]]); uv.Add(uv[no[v]]); return n;
 				};
 				foreach (int[] e in ring) for (int step = 0; step < 3; step++)

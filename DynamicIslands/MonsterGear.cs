@@ -108,7 +108,7 @@ namespace DynamicIslands.Editor
 			Upgrade t = Made(22, "DI_SerpentSuit", "Equipment_LeatherChest", "Serpent suit", Teal, "DI_SerpentScale 3, Leather 2, Rope 3", 900, "Swim 10% faster, and your breath lasts 10% longer. It wears out as you swim."); t.Worn = NoArmor; l.Add(t);
 
 			Food(l, 23, "CrabLegs", "crab legs", "Raw_Drumstick", 1f); Food(l, 25, "CrocodileSteak", "crocodile steak", "Raw_GenericMeat", 1.1f); Food(l, 27, "ToadLegs", "toad legs", "Raw_Drumstick", 0.9f);
-			Food(l, 29, "EelFillet", "eel fillet", "Raw_Salmon", 1f); Food(l, 31, "SwordfishSteak", "swordfish steak", "Raw_Shark", 1f); Food(l, 33, "SerpentSteak", "serpent steak", "Raw_Shark", 1.4f);
+			Food(l, 29, "EelFillet", "eel fillet", "Raw_Drumstick", 1.1f); Food(l, 31, "SwordfishSteak", "swordfish steak", "Raw_Shark", 1f); Food(l, 33, "SerpentSteak", "serpent steak", "Raw_Shark", 1.4f);
 
 			Head(l, 35, "DI_HeadLion", "Lion's mane", "The mane and jaws of a lion."); Head(l, 36, "DI_HeadFrosthorn", "Frosthorn head", "The horns of a frosthorn."); Head(l, 37, "DI_HeadCrocodile", "Crocodile head", "The jaws of a crocodile.");
 			Head(l, 38, "DI_HeadSilverback", "Silverback head", "The scowl of a silverback."); Head(l, 39, "DI_HeadSerpent", "Sea serpent head", "The crest and teeth of a sea serpent.");
@@ -117,7 +117,7 @@ namespace DynamicIslands.Editor
 
 		static void Head(List<Upgrade> l, int i, string name, string display, string text)
 		{
-			Upgrade u = It(i, name, "Hat_Fishing", display, White, name.Replace("DI_", "Gear"), text + " Worn on the head; just for looks."); u.Worn = AsItIs; u.HideBase = true; l.Add(u);
+			Upgrade u = It(i, name, "Hat_Fishing", display, White, name.Replace("DI_", "Gear"), text + " Worn on the head; just for looks."); u.Worn = NoHair; u.HideBase = true; l.Add(u);
 		}
 
 		static void Food(List<Upgrade> l, int i, string name, string display, string rawBase, float filling)
@@ -131,6 +131,8 @@ namespace DynamicIslands.Editor
 		}
 
 		static void AsItIs(Equipment e) { }
+		/// <summary>A whole head goes over the player's own: no hair under it (Raft's own way with hats; which hair depends on the character).</summary>
+		static void NoHair(Equipment e) { var h = e as Equipment_Hat; if (h != null) Traverse.Create(h).Field("hairStyle").SetValue(HairStyle.Bald); }
 		static void NoArmor(Equipment e) { var a = e as Equipment_ArmorPiece; if (a != null) { a.armorValue = 0; a.hasDurability = false; } }
 
 		/// <summary>All items made: what needs two of them - blueprints and their gear, raw meat and cooked - and Raft's own rules for hidden recipes.</summary>
