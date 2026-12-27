@@ -494,4 +494,22 @@ prop rkhollow cave.rock=plain
 # (keep=, lib 3.5.1 minor fixes 11-23: the talus filled or buried the bathhouse cellar's dive site - the cellar, the boat, its crate and the puffers - left as built)
 # (walls=, lib 3.5.1 extra fixes 11-23: the kept walls still showed as bare sheets - no talus there, so the pit keeps its depth, but rock is stood on its faces)
 cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low walls=21,-73,17
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# derelict
+place Cabinet_01 - at 18.91 -72.09 h=-15.997 sit
+place VP_MovingBox02 - at 19.22 -71.42 h=-15.997 sit yaw=90
+place "Balboa_DecorationPrefabBase_Trash Bag 1" - at 21.16 -74.56 h=-15.997 sit yaw=270
+place "VG_DecorationPrefabBase_Plants_Destroyed_1 Variant" - at 19.07 -73.62 h=-15.997 sit yaw=90
+place Placeable_Chair_Basic - at 18.80 -69.32 h=-15.981 sit yaw=180
+place TP_Moontown_Barrel02 - at 18.93 -70.55 h=-15.993 sit yaw=90
+place TP_FileBox05 - at 21.01 -72.88 h=-15.996 sit yaw=270
+place Painting_05 - at 21.41 -70.09 h=-14.786 sit yaw=90
+# kitchen
+place Placeable_Cupboard_Medium - at 3.51 -14.50 h=4.597 sit yaw=270
+place Bowl_02 - at 3.55 -14.64 h=6.010 sit yaw=182
+place Bottles_01 - at 3.52 -14.02 h=6.010 sit yaw=350
+# stilt
+# stilt
+# stilt
+# --- end of the furniture
 save Rookery Stacks

@@ -419,4 +419,15 @@ clear at 3.80 19.38 r=0.3 all body only=^BigBoulder1_Low above=4
 clear at 69.58 30.19 r=0.3 all body only=^BigBoulder2_Low above=5.7
 clear at 70.34 32.98 r=0.3 all body only=^BigBoulder1_Low above=3.9
 clear at 77.32 44.79 r=0.3 all body only=^BigBoulder1_Low above=4
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# bunk
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 83.44 29.34 h=-17.993 sit yaw=90
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 80.57 31.65 h=-17.993 sit yaw=270
+place Bench_01 - at 83.04 30.28 h=-17.993 sit yaw=270
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 83.44 31.22 h=-17.993 sit yaw=90
+place "VG_DecorationPrefabBase_Clock Variant" - at 80.59 30.23 h=-16.493 sit yaw=270
+# stilt
+place Placeable_Cupboard_Small - at 56.17 6.20 h=3.397 sit yaw=180
+place Placeable_Lantern_Metal - at 56.20 6.15 h=4.319 sit yaw=3
+# --- end of the furniture
 save The Foundation Piles

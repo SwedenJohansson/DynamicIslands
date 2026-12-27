@@ -330,5 +330,27 @@ quest done=The Stalker was the engine's drone, still cleaning. Far off, a pale t
 quest reward=MetalIngot*4;CopperOre*2;Scrap*6
 
 # ground, plants and leaves out of the rooms and off the bridges
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# living
+place Sofa_01 - at -1.75 3.14 h=11.110 sit yaw=270
+place Table_Coffee_01 - at 1.57 0.54 h=11.110 sit
+place Placeable_Mug - at 1.78 0.28 h=11.726 sit yaw=265
+place Placeable_Bookpile - at 0.90 0.56 h=11.726 sit yaw=263
+place "VG_DecorationPrefabBase_TVBench Variant" - at 3.06 4.11 h=11.110 sit
+place "VG_DecorationPrefabBase_Armchair Variant" - at -1.43 1.57 h=11.110 sit yaw=270
+place "VP_DecorationPrefabBase_Bookshelf Filled 3" - at -1.81 0.29 h=11.110 sit yaw=180
+place Placeable_Clock_Basic - at -0.51 4.16 h=11.110 sit yaw=180
+place LargePlant1 - at -1.00 -1.36 h=11.110 sit yaw=90
+place Painting_03 - at 0.82 4.34 h=12.410 sit
+place Painting_Architect - at 3.57 4.34 h=12.260 sit
+# workshop
+place "VG_DecorationPrefabBase_Workbench Variant" - at 3.16 -4.14 h=8.110 sit yaw=180
+place "VG_DecorationPrefabBase_WorkshopStorage_1 Variant" - at -1.20 4.32 h=8.110 sit
+place "VG_DecorationPrefabBase_WorkshopStorage_4 Variant" - at 1.21 4.32 h=8.110 sit
+place Placeable_ResearchTable - at -1.04 1.87 h=8.110 sit yaw=90
+place Placeable_Table_Square - at 0.92 -1.41 h=8.110 sit
+place "VG_DecorationPrefabBase_Tools_Saw2 Variant" - at 0.96 -1.40 h=8.847 sit yaw=274
+place "VG_DecorationPrefabBase_Tools_Screwdriver Variant" - at 0.84 -1.68 h=8.847 sit yaw=183
+# --- end of the furniture
 clearrooms
 save Stormworks

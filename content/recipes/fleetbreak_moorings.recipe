@@ -458,7 +458,7 @@ place "VG_DecorationPrefabBase_Desk Variant" - at -77.15 28.05 h=-11.987 sit yaw
 place Placeable_OpenBook - at -77.15 28.31 h=-11.174 sit yaw=270
 place Placeable_Lantern_Metal - at -77.04 27.46 h=-11.174 sit yaw=178
 place "VG_DecorationPrefabBase_Closet Variant" - at -77.43 26.85 h=-11.987 sit yaw=270
-place Painting_05 - at -74.55 27.54 h=-10.837 sit yaw=90
-place "VG_DecorationPrefabBase_Clock Variant" - at -74.54 23.79 h=-10.387 sit yaw=90
+place Painting_05 - at -74.60 27.54 h=-10.837 sit yaw=90
+place "VG_DecorationPrefabBase_Clock Variant" - at -74.59 23.79 h=-10.387 sit yaw=90
 # --- end of the furniture
 save Fleetbreak Moorings

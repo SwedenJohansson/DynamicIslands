@@ -460,5 +460,19 @@ quest reward=Rope*6;Scrap*6;CopperOre*2
 #     as on Caisson Yard; a pit or a dive shaft keeps its depth)
 cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
 # ground, plants and leaves out of the rooms and off the bridges
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# store
+place Shelf_Empty_01 - at 38.94 -51.64 h=5.897 sit yaw=270
+place Shelf_Empty_02 - at 38.20 -56.43 h=6.028 sit
+place TP_Moontown_TarpCrate01 - at 30.77 -57.04 h=5.897 sit yaw=90
+place TP_Moontown_Barrel01 - at 32.59 -59.06 h=5.897 sit yaw=270
+place VP_MovingBox01 - at 30.73 -51.04 h=5.897 sit yaw=90
+place TP_Moontown_Barrel02 - at 32.56 -53.92 h=5.897 sit yaw=180
+place VP_MovingBox02 - at 36.78 -52.57 h=5.897 sit yaw=270
+place UT_MarketCrateSmall02 - at 41.42 -53.90 h=5.920 sit yaw=180
+place TP_Moontown_SealedCrate03 - at 32.35 -55.39 h=5.897 sit yaw=270
+place TP_Moontown_Barrel01 - at 38.57 -56.91 h=6.020 sit yaw=180
+place TangaroaBucket - at 32.71 -53.18 h=5.897 sit yaw=270
+# --- end of the furniture
 clearrooms
 save Static Shoals
