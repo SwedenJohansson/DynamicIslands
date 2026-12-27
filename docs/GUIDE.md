@@ -1778,8 +1778,8 @@ The banshee is a boss as she is (480 health, a fourth attack in her boss phase):
 **Ghosts in a house:** the ghost and the banshee need no ground to walk on, so they work in rooms you build of blocks, upstairs too.
 Put the spot on the floor of the room with half a metre free round it: that floor is the storey they stay on. A ghost keeps
 within 12 metres of its spot; give it a trigger zone (**zone**) and it comes when a player enters the zone, and never leaves the zone
-again. A room of 4 x 4 m with an ordinary ceiling is enough. The banshee stays between the walls round her spot: give her a hall, 10 x 10 m or
-more and 5 m high. Let her boss phase call **ghosts**. In the dark, with a candle or two, all of it looks best.
+again. A room of 4 x 4 m with a ceiling at 2.6 m is enough. The banshee stays between the walls round her spot: give her a hall, 10 x 10 m or
+more and at least 3.5 m high. Let her boss phase call **ghosts**. In the dark, with a candle or two, all of it looks best.
 
 Walking monsters keep to the land, but a giant crab placed on the sea floor walks there. In a recipe: `place Creature_GiantCrab`,
 `Creature_Lion`, `Creature_Frosthorn`, `Creature_Snapvine`, `Creature_StoneGiant`, `Creature_CaveCrawler`, `Creature_DuskMoth`,
