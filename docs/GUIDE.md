@@ -2262,7 +2262,8 @@ Select any object → **Behaviour & events...**. No code needed:
   after `count|found|+1` turns the statue one step further each time. The new place is kept. Don't use it on an
   object that spins, bobs or moves by itself. A creature spot's **Guarded while** lines (`boss.shieldIf=state|Feeder|open`,
   the behaviour window's checks) keep players' weapons glancing off its animals while all of them hold: a boss
-  guarded while its feeder runs - close the feeder (or blast it, **hurt creatures**) to fight it.
+  guarded while its feeder runs - close the feeder (or blast it, **hurt creatures**) to fight it. In a recipe, `boss.heal=20` on the
+  spot makes a boss whole again (and its boss phase start anew) once no living player has been within 32 m of it for 20 seconds.
 - **Comes closer while nobody looks** (the object panel's **Lure and carry** group, `beh.stalk=Stand here|15|2.5|12`): a
   doll, a scarecrow, a statue that moves when your back is turned. Place some spots where it may stand and give them all
   one name (trigger zones without a message do: players don't see them). Every 15 seconds the count ends, and the object
@@ -2397,6 +2398,14 @@ only a way out, and there is no way back: an item taken out no longer counts for
 - Story items show with their picture, name and description; when a check **uses one up**, it leaves the journal.
 - A quest step **Collect** or **Find pages** counts what the journal holds, also what was found before the
   quest.
+
+**Things to find all over a storyline.** Give every island the same story item, with the same id, and say how many there are at the end of
+its `story` line in a recipe: `story shell|Shell|Placeable_Shell|One of five.|of=5`. Finding one says "Shell: 2 of 5", the quest book's
+**Found items** counts them, and once the first is found each island's page tells whether one is still hidden there. A lock that wants all
+of them is a **take** check with a number: `take|story:shell|5`.
+
+**A secret quest.** One of the **further quests** can have the tick **A secret: nobody is told of this quest until its first step is done**.
+Make the first step a signal that something odd on the island sends. (In a recipe: `quest3 secret=1`, after its steps.)
 
 **Story sets** place a ready piece of a story in one step: **a locked door and its key** (in a chest with a note),
 **a trail of notes** leading to a hidden chest, **a treasure map** (a bottle gives the map; the X digs up a chest
@@ -3337,6 +3346,7 @@ or a click outside closes the list).*
 | **WHERE** | Ahead of the raft, near an island, on the Receiver, or by chance while sailing; then the **metres** (50 to 5000). For "near an island", also the **direction** (a ▼ list: Any way, North, North-east...) and **of** which island (empty = the island where the WHEN happened) |
 | **DOT** | When the island's dot shows on the Receiver's radar: **Always** (the default, as Raft's story islands), or only once the player has the **Motor wheel**, **Steering wheel** or **Engine controls** blueprint. Until then the island comes straight ahead of the raft (a player without an engine can still reach it) and has no dot; after it, a "near" island takes its place to the side. Check calls a blueprint Raft doesn't have a problem |
 | **ENGINE** | The tick box **the raft needs an engine to get there** (for an island near another or on the Receiver). The island lies **against the wind**: sails only ever carry a raft the way the sea drifts, an engine drives it anywhere. Until there is an engine on the raft the island waits, and players who tune in to it read what they still need: the engine (and on which island its plans are), a steering wheel and fuel - planks or biofuel. Build it, and the island comes. Give the engine's plans on an island before it, about halfway to two thirds into the story: Check calls it a problem when no island does |
+| **AFTER THE END** | The tick box **the story is over without this island**. The ending page and the credits come once all the other islands are done, and the quest book has no tab for this one before it has come. For something hidden behind the finished story: let it come by a quest or a signal players only get to after the end |
 | **TELL** | The message every player sees when the island appears (up to 160 letters) (with how far and which way it is), and the island's name **on the Receiver** (up to 18 letters). Both optional |
 | **STORY** | World plans only: **side quest** (the journal) or **main story** (Raft's notebook) - the island's place in the story (a ▼ list: side quest, main story first, after or in place of one of Raft's story islands, or beside Raft's story) and, for the main story, **next coordinates when** ([6.5](#65-your-islands-in-rafts-story-the-receiver)). A main story island's WHERE is always **On the Receiver** |
 | **NOTEBOOK** | Main story only: the island's **tab title**, **tab colour** (a ▼ list of Raft's nine: Pink, Sand, Purple, Teal, Olive, Red, Green, Blue, Light blue; **Automatic colour** takes one by the island's place in the story) and the **first page** intro in Raft's notebook |
@@ -3578,7 +3588,7 @@ rule = id | what | when | where | message | Receiver name
 |---|---|
 | what | `island:<saved island>`, `type:<map type>`, `pool`, `oneof:<island>, <island>, ...` |
 | when | `start`, `km:<km>`, `day:<day>` (`km:<km>:again`, `day:<day>:again` = again until done, [7.4](#74-everything-a-rule-can-do)), `later:<days>` or `later:<from>-<to>` (days after the story island before it), `quest:<island>` (`quest:<island>:2` for its quest 2), `step:<island>:<steps>`, `zone:<island>:<zone>`, `visit:<island>`, `rule:<rule id>`, `signal:<island>:<signal>` |
-| where | `ahead:<m>`, `near:<island>:<m>:<direction>`, `receiver:<m>`, `sailing:<m>`. In `near`, `self` = the island where the WHEN happened (the window writes it when **of** is empty); the direction can also be degrees. End with `:needs=<blueprint>` (`engine`, `steering`, `controls` or a Raft item name, e.g. `near:self:700:east:needs=engine`) to hold the Receiver dot and the side placing until the player has that blueprint (the DOT choice). `:engine=yes` at the end of `near` or `receiver` = the raft needs an engine to get there (the ENGINE tick box): the island waits for an engine on the raft and then lies against the wind |
+| where | `ahead:<m>`, `near:<island>:<m>:<direction>`, `receiver:<m>`, `sailing:<m>`. In `near`, `self` = the island where the WHEN happened (the window writes it when **of** is empty); the direction can also be degrees. End with `:needs=<blueprint>` (`engine`, `steering`, `controls` or a Raft item name, e.g. `near:self:700:east:needs=engine`) to hold the Receiver dot and the side placing until the player has that blueprint (the DOT choice). `:engine=yes` at the end of `near` or `receiver` = the raft needs an engine to get there (the ENGINE tick box): the island waits for an engine on the raft and then lies against the wind. `:extra=yes` = the story is over without this island (the AFTER THE END tick box) |
 
 Two more parts put an island into the main story: `| first` / `after:<story island or rule id>` / `instead:<story island>` / `beside`
 and when it's done: `quest`, `visit`, `step:<n>`, `zone:<zone>`, `signal:<signal>`, `note:<note number or title>` (empty: its quest, or reaching it). Prefer the note's title (`note:Letter addressed to your raft`, any case): a note's number is its place in the island file and changes when the island is saved again with things added or taken away. A number that is no note with a text on the island any more is not a dead end: on an island with one note, reading that note finishes the step; otherwise the island's quest does (the log says `its note '...' is no note with a text on ...`). The plan check reports a title no note has, or a stale number, for a rule beside Raft's story too (its done-when marks its notebook chapter done). Three more parts style its notebook tab: `| tab title | tab colour | tab intro`; the colour is a number, 1 pink, 2 sand, 4 purple, 5 teal, 6 olive, 7 red, 8 green, 9 blue, 10 light blue (there is no 3; empty or 0 = by the island's place in the story). Other lines: `description = ...`, `storyending = ...` (the last page; `\n` = a new line), `endingtitle = ...` and `credits = ...` (the credits' title and the makers' names, `\n` between names),

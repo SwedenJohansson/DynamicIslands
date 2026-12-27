@@ -13,6 +13,12 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Gates, lids and drawbridges** (island makers): an object that opens and closes can now tip over and swing round a hinge, any other
   object on the island, so all the pieces of a big door, a lid or a bridge move as one. A heavy one can make the ground shake. New
   particles for the moment something is won: confetti ([guide 6.2](docs/GUIDE.md#62-behaviour-and-events)).
+- **Things to find all over a storyline** (island makers): a story item can be one of a set, `|of=5` at the end of its line. Finding one
+  says "2 of 5", and the quest book tells on which islands one is still hidden ([guide 6.3](docs/GUIDE.md#63-story-items-and-story-sets)).
+- **Secret quests** (island makers): a further quest with the tick **A secret** is listed nowhere until its first step is done.
+- **After the end** (island makers): the tick **the story is over without this island** on a storyline rule. The ending and the credits
+  come without it, and the quest book is silent about it before it has come ([guide 7.3](docs/GUIDE.md#73-a-rule-card-part-by-part)).
+- **Bosses that heal** (island makers): `boss.heal=20` on a creature spot: left alone for 20 seconds, the boss is whole again.
 - **Ghosts to talk to** (island makers): a story character can be a ghost, pale and see-through, with one tick.
 - **The raft's engine matters now** (players and island makers): in all 16 storylines the engine's and the steering wheel's plans are found
   about 55-65 % of the way in, and the islands after that lie against the wind: sails can't take a raft there, an engine can.

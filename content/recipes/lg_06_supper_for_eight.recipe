@@ -4362,4 +4362,108 @@ prop gdie if.use=!signal|gdie
 prop gdie on.use=signal||gdie\nhide|golden die\ngive||story:lgdie*1\nsound||event:/ui/click\njournal|Golden Die, XIII|Thirteen. If you don't want to talk to anybody today, then that is a kind of talking too. I am in the kitchen.\nwait|2.5\nmessage||It is wrapped in a twist of brown paper with XIII on it. Inside the paper it says: "Thirteen. If you don't want to talk to anybody today, then that is a kind of talking too. I am in the kitchen."
 story lgdie|Golden die|TradeToken|A small golden die, wrapped in brown paper. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
 # --- end golden die ---
+# --- for two (coop.py) ---
+clear at 35.1 12.6 r=4 all
+push at 35.1 12.6 ground yaw=20
+call lg_box x=-1.05 y=0.475 z=0 w=0.12 h=1.05 d=0.12 al=csw tilt=-32
+call lg_box x=-1.05 y=0.475 z=0 w=0.12 h=1.05 d=0.12 al=csw tilt=32
+call lg_box x=-1.05 y=0.225 z=0 w=0.1 h=0.09 d=0.72 al=csw
+call lg_box x=1.05 y=0.475 z=0 w=0.12 h=1.05 d=0.12 al=csw tilt=-32
+call lg_box x=1.05 y=0.475 z=0 w=0.12 h=1.05 d=0.12 al=csw tilt=32
+call lg_box x=1.05 y=0.225 z=0 w=0.1 h=0.09 d=0.72 al=csw
+call lg_box x=0 y=0.225 z=0 w=2.1 h=0.09 d=0.1 al=csw
+call lg_box x=-0.881 y=0.86 z=0 w=1.738 h=0.4 d=0.4 al=clogw tilt=0.0
+call lg_box x=-0.881 y=0.86 z=0 w=1.738 h=0.4 d=0.4 al=clogw tilt=22.5
+call lg_box x=-0.881 y=0.86 z=0 w=1.738 h=0.4 d=0.4 al=clogw tilt=45.0
+call lg_box x=-0.881 y=0.86 z=0 w=1.738 h=0.4 d=0.4 al=clogw tilt=67.5
+call lg_disc x=-1.754 y=0.86 z=0 d=0.4 t=0.01 al=clogwe tilt=90 yaw=90
+call lg_box x=0.881 y=0.86 z=0 w=1.738 h=0.4 d=0.4 al=cloge tilt=0.0
+call lg_box x=0.881 y=0.86 z=0 w=1.738 h=0.4 d=0.4 al=cloge tilt=22.5
+call lg_box x=0.881 y=0.86 z=0 w=1.738 h=0.4 d=0.4 al=cloge tilt=45.0
+call lg_box x=0.881 y=0.86 z=0 w=1.738 h=0.4 d=0.4 al=cloge tilt=67.5
+call lg_disc x=1.754 y=0.86 z=0 d=0.4 t=0.01 al=clogee tilt=90 yaw=90
+call lg_box x=0 y=1.09 z=0 w=0.016 h=0.22 d=2.3 al=csaw
+call lg_box x=0 y=0.965 z=-1.08 w=0.012 h=0.05 d=0.04 al=csaw
+call lg_box x=0 y=0.965 z=-0.98 w=0.012 h=0.05 d=0.04 al=csaw
+call lg_box x=0 y=0.965 z=-0.88 w=0.012 h=0.05 d=0.04 al=csaw
+call lg_box x=0 y=0.965 z=-0.78 w=0.012 h=0.05 d=0.04 al=csaw
+call lg_box x=0 y=0.965 z=-0.68 w=0.012 h=0.05 d=0.04 al=csaw
+call lg_box x=0 y=0.965 z=-0.58 w=0.012 h=0.05 d=0.04 al=csaw
+call lg_box x=0 y=0.965 z=-0.48 w=0.012 h=0.05 d=0.04 al=csaw
+call lg_box x=0 y=0.965 z=-0.38 w=0.012 h=0.05 d=0.04 al=csaw
+call lg_box x=0 y=0.965 z=-0.28 w=0.012 h=0.05 d=0.04 al=csaw
+call lg_box x=0 y=0.965 z=-0.18 w=0.012 h=0.05 d=0.04 al=csaw
+call lg_box x=0 y=0.965 z=-0.08 w=0.012 h=0.05 d=0.04 al=csaw
+call lg_box x=0 y=0.965 z=0.02 w=0.012 h=0.05 d=0.04 al=csaw
+call lg_box x=0 y=0.965 z=0.12 w=0.012 h=0.05 d=0.04 al=csaw
+call lg_box x=0 y=0.965 z=0.22 w=0.012 h=0.05 d=0.04 al=csaw
+call lg_box x=0 y=0.965 z=0.32 w=0.012 h=0.05 d=0.04 al=csaw
+call lg_box x=0 y=0.965 z=0.42 w=0.012 h=0.05 d=0.04 al=csaw
+call lg_box x=0 y=0.965 z=0.52 w=0.012 h=0.05 d=0.04 al=csaw
+call lg_box x=0 y=0.965 z=0.62 w=0.012 h=0.05 d=0.04 al=csaw
+call lg_box x=0 y=0.965 z=0.72 w=0.012 h=0.05 d=0.04 al=csaw
+call lg_box x=0 y=0.965 z=0.82 w=0.012 h=0.05 d=0.04 al=csaw
+call lg_box x=0 y=0.965 z=0.92 w=0.012 h=0.05 d=0.04 al=csaw
+call lg_box x=0 y=0.965 z=1.02 w=0.012 h=0.05 d=0.04 al=csaw
+call lg_box x=0 y=1.21 z=-1.2 w=0.08 h=0.42 d=0.08 al=csaws
+call lg_box x=0 y=1.21 z=1.2 w=0.08 h=0.42 d=0.08 al=csawn
+prop csaw obj.name=saw
+prop csaw beh.move=0.144,0,0.395
+prop csaw beh.moveTime=0.55
+prop csaw beh.moveMode=switch
+prop csaws obj.name=saw
+prop csaws beh.move=0.144,0,0.395
+prop csaws beh.moveTime=0.55
+prop csaws beh.moveMode=switch
+prop csawn obj.name=saw
+prop csawn beh.move=0.144,0,0.395
+prop csawn beh.moveTime=0.55
+prop csawn beh.moveMode=switch
+prop csaws beh.use=Pull the saw
+prop csaws if.use=state|saw|open\n!signal|sawn
+prop csaws on.use=close|saw\ncount|sawcuts|+1\nsound||event:/exploring/utopia/wood_putdown
+prop csaws else.use=message||It is the other end's turn now. (One pulls. Nobody pushes. If you are alone, you walk round.)
+prop csawn beh.use=Pull the saw
+prop csawn if.use=state|saw|closed\n!signal|sawn
+prop csawn on.use=open|saw\ncount|sawcuts|+1\nsound||event:/exploring/utopia/wood_putdown
+prop csawn else.use=message||It is the other end's turn now. (One pulls. Nobody pushes. If you are alone, you walk round.)
+prop clogw obj.name=the log
+prop clogw beh.use=Take the firewood
+prop clogw if.use=count|sawcuts|>=12\n!signal|sawn
+prop clogw on.use=signal||sawn\nsound||event:/exploring/utopia/wood_putdown\nhide|the log\nhide|log ends\nshow|the sawn wood\ngive|Plank*14\nmessage||Straight through, and nobody has lost a finger. Fourteen good planks, and the sound of it was half the pleasure.
+prop clogw else.use=message||It is not through yet. One at each end of the saw, and pull in turns: twelve good pulls will do it.
+prop cloge obj.name=the log
+prop cloge beh.use=Take the firewood
+prop cloge if.use=count|sawcuts|>=12\n!signal|sawn
+prop cloge on.use=signal||sawn\nsound||event:/exploring/utopia/wood_putdown\nhide|the log\nhide|log ends\nshow|the sawn wood\ngive|Plank*14\nmessage||Straight through, and nobody has lost a finger. Fourteen good planks, and the sound of it was half the pleasure.
+prop cloge else.use=message||It is not through yet. One at each end of the saw, and pull in turns: twelve good pulls will do it.
+prop clogwe obj.name=log ends
+prop clogee obj.name=log ends
+call lg_box x=-1.9 y=0.2 z=1.5 w=0.9 h=0.4 d=0.4 al=cpile tilt=0.0
+call lg_box x=-1.9 y=0.2 z=1.5 w=0.9 h=0.4 d=0.4 al=cpile tilt=22.5
+call lg_box x=-1.9 y=0.2 z=1.5 w=0.9 h=0.4 d=0.4 al=cpile tilt=45.0
+call lg_box x=-1.9 y=0.2 z=1.5 w=0.9 h=0.4 d=0.4 al=cpile tilt=67.5
+call lg_box x=-1.9 y=0.2 z=1.92 w=0.9 h=0.4 d=0.4 al=cpile tilt=0.0
+call lg_box x=-1.9 y=0.2 z=1.92 w=0.9 h=0.4 d=0.4 al=cpile tilt=22.5
+call lg_box x=-1.9 y=0.2 z=1.92 w=0.9 h=0.4 d=0.4 al=cpile tilt=45.0
+call lg_box x=-1.9 y=0.2 z=1.92 w=0.9 h=0.4 d=0.4 al=cpile tilt=67.5
+call lg_box x=-1.9 y=0.56 z=1.71 w=0.9 h=0.4 d=0.4 al=cpile tilt=0.0
+call lg_box x=-1.9 y=0.56 z=1.71 w=0.9 h=0.4 d=0.4 al=cpile tilt=22.5
+call lg_box x=-1.9 y=0.56 z=1.71 w=0.9 h=0.4 d=0.4 al=cpile tilt=45.0
+call lg_box x=-1.9 y=0.56 z=1.71 w=0.9 h=0.4 d=0.4 al=cpile tilt=67.5
+prop cpile obj.name=the sawn wood
+prop cpile beh.hidden=1
+pop
+call hw_note x=32.3 z=9.6 yaw=45 al=cnote6
+note cnote6 A Saw for Two | THE RULES OF THE SAW\n\nOne at each end. You PULL. You never push. The one who pushes will hear about it.\n\nIt cannot be done in a bad mood. I have sent quarrelling guests out here before now, and had them back by coffee time with firewood.\n\nIf there is only one of you: pull, walk round, pull. It takes longer, and one has nobody to blame.\nA. Bisque
+call lg_paint al=csw c=#7a5a3a
+call lg_paint al=clogw c=#6b4a30
+call lg_paint al=cloge c=#6b4a30
+call lg_paint al=clogwe c=#d9b98a
+call lg_paint al=clogee c=#d9b98a
+call lg_paint al=csaw c=#a9b0b5
+call lg_paint al=csaws c=#b0492f
+call lg_paint al=csawn c=#b0492f
+call lg_paint al=cpile c=#a57a4e
+# --- end for two ---
 save Supper for Eight

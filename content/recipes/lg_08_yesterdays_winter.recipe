@@ -2795,4 +2795,308 @@ prop gdie if.use=!signal|gdie
 prop gdie on.use=signal||gdie\nhide|golden die\ngive||story:lgdie*1\nsound||event:/ui/click\njournal|Golden Die, XV|Fifteen. Find somebody to be quiet with. They are harder to find than the ones who can talk.\nwait|2.5\nmessage||It is wrapped in a twist of brown paper with XV on it. Inside the paper it says: "Fifteen. Find somebody to be quiet with. They are harder to find than the ones who can talk."
 story lgdie|Golden die|TradeToken|A small golden die, wrapped in brown paper. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
 # --- end golden die ---
+# --- for two (coop.py) ---
+clear at 43 -29 r=8.6 all
+push at 43 -29 ground
+call lg_box x=-5.6 y=0.575 z=-3.6 w=0.6 h=1.35 d=1.2 al=csn
+call lg_box x=-5.6 y=0.425 z=-2.4 w=0.6 h=1.05 d=1.2 al=csn
+call lg_box x=-5.6 y=0.575 z=-1.2 w=0.6 h=1.35 d=1.2 al=csn
+call lg_box x=-5.6 y=0.425 z=-0 w=0.6 h=1.05 d=1.2 al=csn
+call lg_box x=-5.6 y=0.575 z=1.2 w=0.6 h=1.35 d=1.2 al=csn
+call lg_box x=-5.6 y=0.425 z=2.4 w=0.6 h=1.05 d=1.2 al=csn
+call lg_box x=-5.6 y=0.575 z=3.6 w=0.6 h=1.35 d=1.2 al=csn
+call lg_box x=-6.4 y=0.475 z=-4.45 w=2.2 h=1.15 d=0.6 al=csn
+call lg_box x=-6.4 y=0.475 z=4.45 w=2.2 h=1.15 d=0.6 al=csn
+call lg_box x=-7.1 y=1.55 z=4.4 w=0.1 h=3.3 d=0.1 al=cspw
+call lg_box x=-7.1 y=2.75 z=3.925 w=0.06 h=0.7 d=0.85 al=cflw
+call lg_disc x=-6.15 y=1.12 z=-2.4 d=0.44 t=0.25 al=cbarw tilt=90 yaw=90
+call lg_disc x=-5.91 y=1.14 z=-2.4 d=0.428 t=0.25 al=cbarw tilt=90 yaw=90
+call lg_disc x=-5.67 y=1.16 z=-2.4 d=0.416 t=0.25 al=cbarw tilt=90 yaw=90
+call lg_disc x=-5.43 y=1.18 z=-2.4 d=0.404 t=0.25 al=cbarw tilt=90 yaw=90
+call lg_disc x=-5.19 y=1.2 z=-2.4 d=0.392 t=0.25 al=cbarw tilt=90 yaw=90
+call lg_disc x=-4.95 y=1.22 z=-2.4 d=0.38 t=0.25 al=cbarw tilt=90 yaw=90
+call lg_box x=-6 y=0.575 z=-2.4 w=0.6 h=0.75 d=0.44 al=cspw
+call lg_box x=-6.36 y=1.12 z=-2.4 w=0.08 h=0.2 d=0.2 al=cpullw0
+call lg_box x=-4.6 y=1.22 z=-2.4 w=0.34 h=0.34 d=0.34 al=cballw0 tilt=0 yaw=0
+call lg_box x=-4.6 y=1.22 z=-2.4 w=0.34 h=0.34 d=0.34 al=cballw0 tilt=30 yaw=30
+call lg_box x=-4.6 y=1.22 z=-2.4 w=0.34 h=0.34 d=0.34 al=cballw0 tilt=60 yaw=60
+prop cballw0 obj.name=ball w0
+prop cballw0 beh.hidden=1
+prop cballw0 col.mode=none
+prop cballw0 beh.move=10.6,-0.15,0
+prop cballw0 beh.moveTime=0.9
+prop cballw0 beh.moveMode=switch
+place Zone_Trigger chitw0 at 6.6 -2.4 y=1 yaw=0
+prop chitw0 obj.name=hit w0
+prop chitw0 beh.hidden=1
+prop chitw0 zone.radius=1.0
+prop chitw0 zone.push=1,0.25,0,0,7
+prop chitw0 on.enter=count|hits on east|+1\nmessage||SPLAT! Right in the scarf.
+call lg_box x=6.6 y=0.06 z=-2.4 w=0.7 h=0.08 d=0.7 al=csplw0
+call lg_box x=6.6 y=0.13 z=-2.4 w=0.5 h=0.08 d=0.54 al=csplw0
+call lg_box x=6.6 y=0.2 z=-2.4 w=0.3 h=0.08 d=0.38 al=csplw0
+call lg_box x=6.6 y=0.27 z=-2.4 w=0.1 h=0.08 d=0.22 al=csplw0
+prop csplw0 obj.name=splash w0
+prop csplw0 beh.hidden=1
+prop csplw0 col.mode=none
+prop cpullw0 obj.name=pull w0
+prop cpullw0 beh.use=Fire a snowball
+prop cpullw0 if.use=state|ball w0|closed
+prop cpullw0 on.use=show|ball w0\nopen|ball w0\nsound||event:/weapons/firework/launch\nwait|0.9\nshow|hit w0\nshow|splash w0\nhide|ball w0\nwait|0.6\nhide|hit w0\nhide|splash w0\nclose|ball w0\nwait|1.0
+prop cpullw0 else.use=message||Still loading. Snow takes its time.
+call lg_disc x=-6.15 y=1.12 z=0 d=0.44 t=0.25 al=cbarw tilt=90 yaw=90
+call lg_disc x=-5.91 y=1.14 z=0 d=0.428 t=0.25 al=cbarw tilt=90 yaw=90
+call lg_disc x=-5.67 y=1.16 z=0 d=0.416 t=0.25 al=cbarw tilt=90 yaw=90
+call lg_disc x=-5.43 y=1.18 z=0 d=0.404 t=0.25 al=cbarw tilt=90 yaw=90
+call lg_disc x=-5.19 y=1.2 z=0 d=0.392 t=0.25 al=cbarw tilt=90 yaw=90
+call lg_disc x=-4.95 y=1.22 z=0 d=0.38 t=0.25 al=cbarw tilt=90 yaw=90
+call lg_box x=-6 y=0.575 z=0 w=0.6 h=0.75 d=0.44 al=cspw
+call lg_box x=-6.36 y=1.12 z=0 w=0.08 h=0.2 d=0.2 al=cpullw1
+call lg_box x=-4.6 y=1.22 z=0 w=0.34 h=0.34 d=0.34 al=cballw1 tilt=0 yaw=0
+call lg_box x=-4.6 y=1.22 z=0 w=0.34 h=0.34 d=0.34 al=cballw1 tilt=30 yaw=30
+call lg_box x=-4.6 y=1.22 z=0 w=0.34 h=0.34 d=0.34 al=cballw1 tilt=60 yaw=60
+prop cballw1 obj.name=ball w1
+prop cballw1 beh.hidden=1
+prop cballw1 col.mode=none
+prop cballw1 beh.move=10.6,-0.15,0
+prop cballw1 beh.moveTime=0.9
+prop cballw1 beh.moveMode=switch
+place Zone_Trigger chitw1 at 6.6 0 y=1 yaw=0
+prop chitw1 obj.name=hit w1
+prop chitw1 beh.hidden=1
+prop chitw1 zone.radius=1.0
+prop chitw1 zone.push=1,0.25,0,0,7
+prop chitw1 on.enter=count|hits on east|+1\nmessage||SPLAT! Right in the scarf.
+call lg_box x=6.6 y=0.06 z=0 w=0.7 h=0.08 d=0.7 al=csplw1
+call lg_box x=6.6 y=0.13 z=0 w=0.5 h=0.08 d=0.54 al=csplw1
+call lg_box x=6.6 y=0.2 z=0 w=0.3 h=0.08 d=0.38 al=csplw1
+call lg_box x=6.6 y=0.27 z=0 w=0.1 h=0.08 d=0.22 al=csplw1
+prop csplw1 obj.name=splash w1
+prop csplw1 beh.hidden=1
+prop csplw1 col.mode=none
+prop cpullw1 obj.name=pull w1
+prop cpullw1 beh.use=Fire a snowball
+prop cpullw1 if.use=state|ball w1|closed
+prop cpullw1 on.use=show|ball w1\nopen|ball w1\nsound||event:/weapons/firework/launch\nwait|0.9\nshow|hit w1\nshow|splash w1\nhide|ball w1\nwait|0.6\nhide|hit w1\nhide|splash w1\nclose|ball w1\nwait|1.0
+prop cpullw1 else.use=message||Still loading. Snow takes its time.
+call lg_disc x=-6.15 y=1.12 z=2.4 d=0.44 t=0.25 al=cbarw tilt=90 yaw=90
+call lg_disc x=-5.91 y=1.14 z=2.4 d=0.428 t=0.25 al=cbarw tilt=90 yaw=90
+call lg_disc x=-5.67 y=1.16 z=2.4 d=0.416 t=0.25 al=cbarw tilt=90 yaw=90
+call lg_disc x=-5.43 y=1.18 z=2.4 d=0.404 t=0.25 al=cbarw tilt=90 yaw=90
+call lg_disc x=-5.19 y=1.2 z=2.4 d=0.392 t=0.25 al=cbarw tilt=90 yaw=90
+call lg_disc x=-4.95 y=1.22 z=2.4 d=0.38 t=0.25 al=cbarw tilt=90 yaw=90
+call lg_box x=-6 y=0.575 z=2.4 w=0.6 h=0.75 d=0.44 al=cspw
+call lg_box x=-6.36 y=1.12 z=2.4 w=0.08 h=0.2 d=0.2 al=cpullw2
+call lg_box x=-4.6 y=1.22 z=2.4 w=0.34 h=0.34 d=0.34 al=cballw2 tilt=0 yaw=0
+call lg_box x=-4.6 y=1.22 z=2.4 w=0.34 h=0.34 d=0.34 al=cballw2 tilt=30 yaw=30
+call lg_box x=-4.6 y=1.22 z=2.4 w=0.34 h=0.34 d=0.34 al=cballw2 tilt=60 yaw=60
+prop cballw2 obj.name=ball w2
+prop cballw2 beh.hidden=1
+prop cballw2 col.mode=none
+prop cballw2 beh.move=10.6,-0.15,0
+prop cballw2 beh.moveTime=0.9
+prop cballw2 beh.moveMode=switch
+place Zone_Trigger chitw2 at 6.6 2.4 y=1 yaw=0
+prop chitw2 obj.name=hit w2
+prop chitw2 beh.hidden=1
+prop chitw2 zone.radius=1.0
+prop chitw2 zone.push=1,0.25,0,0,7
+prop chitw2 on.enter=count|hits on east|+1\nmessage||SPLAT! Right in the scarf.
+call lg_box x=6.6 y=0.06 z=2.4 w=0.7 h=0.08 d=0.7 al=csplw2
+call lg_box x=6.6 y=0.13 z=2.4 w=0.5 h=0.08 d=0.54 al=csplw2
+call lg_box x=6.6 y=0.2 z=2.4 w=0.3 h=0.08 d=0.38 al=csplw2
+call lg_box x=6.6 y=0.27 z=2.4 w=0.1 h=0.08 d=0.22 al=csplw2
+prop csplw2 obj.name=splash w2
+prop csplw2 beh.hidden=1
+prop csplw2 col.mode=none
+prop cpullw2 obj.name=pull w2
+prop cpullw2 beh.use=Fire a snowball
+prop cpullw2 if.use=state|ball w2|closed
+prop cpullw2 on.use=show|ball w2\nopen|ball w2\nsound||event:/weapons/firework/launch\nwait|0.9\nshow|hit w2\nshow|splash w2\nhide|ball w2\nwait|0.6\nhide|hit w2\nhide|splash w2\nclose|ball w2\nwait|1.0
+prop cpullw2 else.use=message||Still loading. Snow takes its time.
+call lg_box x=5.6 y=0.575 z=-3.6 w=0.6 h=1.35 d=1.2 al=csn
+call lg_box x=5.6 y=0.425 z=-2.4 w=0.6 h=1.05 d=1.2 al=csn
+call lg_box x=5.6 y=0.575 z=-1.2 w=0.6 h=1.35 d=1.2 al=csn
+call lg_box x=5.6 y=0.425 z=-0 w=0.6 h=1.05 d=1.2 al=csn
+call lg_box x=5.6 y=0.575 z=1.2 w=0.6 h=1.35 d=1.2 al=csn
+call lg_box x=5.6 y=0.425 z=2.4 w=0.6 h=1.05 d=1.2 al=csn
+call lg_box x=5.6 y=0.575 z=3.6 w=0.6 h=1.35 d=1.2 al=csn
+call lg_box x=6.4 y=0.475 z=-4.45 w=2.2 h=1.15 d=0.6 al=csn
+call lg_box x=6.4 y=0.475 z=4.45 w=2.2 h=1.15 d=0.6 al=csn
+call lg_box x=7.1 y=1.55 z=4.4 w=0.1 h=3.3 d=0.1 al=cspw
+call lg_box x=7.1 y=2.75 z=3.925 w=0.06 h=0.7 d=0.85 al=cfle
+call lg_disc x=6.15 y=1.12 z=-2.4 d=0.44 t=0.25 al=cbare tilt=90 yaw=90
+call lg_disc x=5.91 y=1.14 z=-2.4 d=0.428 t=0.25 al=cbare tilt=90 yaw=90
+call lg_disc x=5.67 y=1.16 z=-2.4 d=0.416 t=0.25 al=cbare tilt=90 yaw=90
+call lg_disc x=5.43 y=1.18 z=-2.4 d=0.404 t=0.25 al=cbare tilt=90 yaw=90
+call lg_disc x=5.19 y=1.2 z=-2.4 d=0.392 t=0.25 al=cbare tilt=90 yaw=90
+call lg_disc x=4.95 y=1.22 z=-2.4 d=0.38 t=0.25 al=cbare tilt=90 yaw=90
+call lg_box x=6 y=0.575 z=-2.4 w=0.6 h=0.75 d=0.44 al=cspw
+call lg_box x=6.36 y=1.12 z=-2.4 w=0.08 h=0.2 d=0.2 al=cpulle0
+call lg_box x=4.6 y=1.22 z=-2.4 w=0.34 h=0.34 d=0.34 al=cballe0 tilt=0 yaw=0
+call lg_box x=4.6 y=1.22 z=-2.4 w=0.34 h=0.34 d=0.34 al=cballe0 tilt=30 yaw=30
+call lg_box x=4.6 y=1.22 z=-2.4 w=0.34 h=0.34 d=0.34 al=cballe0 tilt=60 yaw=60
+prop cballe0 obj.name=ball e0
+prop cballe0 beh.hidden=1
+prop cballe0 col.mode=none
+prop cballe0 beh.move=-10.6,-0.15,0
+prop cballe0 beh.moveTime=0.9
+prop cballe0 beh.moveMode=switch
+place Zone_Trigger chite0 at -6.6 -2.4 y=1 yaw=0
+prop chite0 obj.name=hit e0
+prop chite0 beh.hidden=1
+prop chite0 zone.radius=1.0
+prop chite0 zone.push=-1,0.25,0,0,7
+prop chite0 on.enter=count|hits on west|+1\nmessage||SPLAT! Right in the scarf.
+call lg_box x=-6.6 y=0.06 z=-2.4 w=0.7 h=0.08 d=0.7 al=csple0
+call lg_box x=-6.6 y=0.13 z=-2.4 w=0.5 h=0.08 d=0.54 al=csple0
+call lg_box x=-6.6 y=0.2 z=-2.4 w=0.3 h=0.08 d=0.38 al=csple0
+call lg_box x=-6.6 y=0.27 z=-2.4 w=0.1 h=0.08 d=0.22 al=csple0
+prop csple0 obj.name=splash e0
+prop csple0 beh.hidden=1
+prop csple0 col.mode=none
+prop cpulle0 obj.name=pull e0
+prop cpulle0 beh.use=Fire a snowball
+prop cpulle0 if.use=state|ball e0|closed
+prop cpulle0 on.use=show|ball e0\nopen|ball e0\nsound||event:/weapons/firework/launch\nwait|0.9\nshow|hit e0\nshow|splash e0\nhide|ball e0\nwait|0.6\nhide|hit e0\nhide|splash e0\nclose|ball e0\nwait|1.0
+prop cpulle0 else.use=message||Still loading. Snow takes its time.
+call lg_disc x=6.15 y=1.12 z=0 d=0.44 t=0.25 al=cbare tilt=90 yaw=90
+call lg_disc x=5.91 y=1.14 z=0 d=0.428 t=0.25 al=cbare tilt=90 yaw=90
+call lg_disc x=5.67 y=1.16 z=0 d=0.416 t=0.25 al=cbare tilt=90 yaw=90
+call lg_disc x=5.43 y=1.18 z=0 d=0.404 t=0.25 al=cbare tilt=90 yaw=90
+call lg_disc x=5.19 y=1.2 z=0 d=0.392 t=0.25 al=cbare tilt=90 yaw=90
+call lg_disc x=4.95 y=1.22 z=0 d=0.38 t=0.25 al=cbare tilt=90 yaw=90
+call lg_box x=6 y=0.575 z=0 w=0.6 h=0.75 d=0.44 al=cspw
+call lg_box x=6.36 y=1.12 z=0 w=0.08 h=0.2 d=0.2 al=cpulle1
+call lg_box x=4.6 y=1.22 z=0 w=0.34 h=0.34 d=0.34 al=cballe1 tilt=0 yaw=0
+call lg_box x=4.6 y=1.22 z=0 w=0.34 h=0.34 d=0.34 al=cballe1 tilt=30 yaw=30
+call lg_box x=4.6 y=1.22 z=0 w=0.34 h=0.34 d=0.34 al=cballe1 tilt=60 yaw=60
+prop cballe1 obj.name=ball e1
+prop cballe1 beh.hidden=1
+prop cballe1 col.mode=none
+prop cballe1 beh.move=-10.6,-0.15,0
+prop cballe1 beh.moveTime=0.9
+prop cballe1 beh.moveMode=switch
+place Zone_Trigger chite1 at -6.6 0 y=1 yaw=0
+prop chite1 obj.name=hit e1
+prop chite1 beh.hidden=1
+prop chite1 zone.radius=1.0
+prop chite1 zone.push=-1,0.25,0,0,7
+prop chite1 on.enter=count|hits on west|+1\nmessage||SPLAT! Right in the scarf.
+call lg_box x=-6.6 y=0.06 z=0 w=0.7 h=0.08 d=0.7 al=csple1
+call lg_box x=-6.6 y=0.13 z=0 w=0.5 h=0.08 d=0.54 al=csple1
+call lg_box x=-6.6 y=0.2 z=0 w=0.3 h=0.08 d=0.38 al=csple1
+call lg_box x=-6.6 y=0.27 z=0 w=0.1 h=0.08 d=0.22 al=csple1
+prop csple1 obj.name=splash e1
+prop csple1 beh.hidden=1
+prop csple1 col.mode=none
+prop cpulle1 obj.name=pull e1
+prop cpulle1 beh.use=Fire a snowball
+prop cpulle1 if.use=state|ball e1|closed
+prop cpulle1 on.use=show|ball e1\nopen|ball e1\nsound||event:/weapons/firework/launch\nwait|0.9\nshow|hit e1\nshow|splash e1\nhide|ball e1\nwait|0.6\nhide|hit e1\nhide|splash e1\nclose|ball e1\nwait|1.0
+prop cpulle1 else.use=message||Still loading. Snow takes its time.
+call lg_disc x=6.15 y=1.12 z=2.4 d=0.44 t=0.25 al=cbare tilt=90 yaw=90
+call lg_disc x=5.91 y=1.14 z=2.4 d=0.428 t=0.25 al=cbare tilt=90 yaw=90
+call lg_disc x=5.67 y=1.16 z=2.4 d=0.416 t=0.25 al=cbare tilt=90 yaw=90
+call lg_disc x=5.43 y=1.18 z=2.4 d=0.404 t=0.25 al=cbare tilt=90 yaw=90
+call lg_disc x=5.19 y=1.2 z=2.4 d=0.392 t=0.25 al=cbare tilt=90 yaw=90
+call lg_disc x=4.95 y=1.22 z=2.4 d=0.38 t=0.25 al=cbare tilt=90 yaw=90
+call lg_box x=6 y=0.575 z=2.4 w=0.6 h=0.75 d=0.44 al=cspw
+call lg_box x=6.36 y=1.12 z=2.4 w=0.08 h=0.2 d=0.2 al=cpulle2
+call lg_box x=4.6 y=1.22 z=2.4 w=0.34 h=0.34 d=0.34 al=cballe2 tilt=0 yaw=0
+call lg_box x=4.6 y=1.22 z=2.4 w=0.34 h=0.34 d=0.34 al=cballe2 tilt=30 yaw=30
+call lg_box x=4.6 y=1.22 z=2.4 w=0.34 h=0.34 d=0.34 al=cballe2 tilt=60 yaw=60
+prop cballe2 obj.name=ball e2
+prop cballe2 beh.hidden=1
+prop cballe2 col.mode=none
+prop cballe2 beh.move=-10.6,-0.15,0
+prop cballe2 beh.moveTime=0.9
+prop cballe2 beh.moveMode=switch
+place Zone_Trigger chite2 at -6.6 2.4 y=1 yaw=0
+prop chite2 obj.name=hit e2
+prop chite2 beh.hidden=1
+prop chite2 zone.radius=1.0
+prop chite2 zone.push=-1,0.25,0,0,7
+prop chite2 on.enter=count|hits on west|+1\nmessage||SPLAT! Right in the scarf.
+call lg_box x=-6.6 y=0.06 z=2.4 w=0.7 h=0.08 d=0.7 al=csple2
+call lg_box x=-6.6 y=0.13 z=2.4 w=0.5 h=0.08 d=0.54 al=csple2
+call lg_box x=-6.6 y=0.2 z=2.4 w=0.3 h=0.08 d=0.38 al=csple2
+call lg_box x=-6.6 y=0.27 z=2.4 w=0.1 h=0.08 d=0.22 al=csple2
+prop csple2 obj.name=splash e2
+prop csple2 beh.hidden=1
+prop csple2 col.mode=none
+prop cpulle2 obj.name=pull e2
+prop cpulle2 beh.use=Fire a snowball
+prop cpulle2 if.use=state|ball e2|closed
+prop cpulle2 on.use=show|ball e2\nopen|ball e2\nsound||event:/weapons/firework/launch\nwait|0.9\nshow|hit e2\nshow|splash e2\nhide|ball e2\nwait|0.6\nhide|hit e2\nhide|splash e2\nclose|ball e2\nwait|1.0
+prop cpulle2 else.use=message||Still loading. Snow takes its time.
+push at 8.2 0 yaw=0
+call lg_disc x=0 y=0.01 z=0 d=0.66 t=0.231 al=csnm tilt=0 yaw=0
+call lg_disc x=0 y=0.23 z=0 d=1.008 t=0.231 al=csnm tilt=0 yaw=0
+call lg_disc x=0 y=0.45 z=0 d=1.1 t=0.231 al=csnm tilt=0 yaw=0
+call lg_disc x=0 y=0.67 z=0 d=1.008 t=0.231 al=csnm tilt=0 yaw=0
+call lg_disc x=0 y=0.89 z=0 d=0.66 t=0.231 al=csnm tilt=0 yaw=0
+call lg_disc x=0 y=0.88 z=0 d=0.48 t=0.168 al=csnm tilt=0 yaw=0
+call lg_disc x=0 y=1.04 z=0 d=0.733 t=0.168 al=csnm tilt=0 yaw=0
+call lg_disc x=0 y=1.2 z=0 d=0.8 t=0.168 al=csnm tilt=0 yaw=0
+call lg_disc x=0 y=1.36 z=0 d=0.733 t=0.168 al=csnm tilt=0 yaw=0
+call lg_disc x=0 y=1.52 z=0 d=0.48 t=0.168 al=csnm tilt=0 yaw=0
+call lg_disc x=0 y=1.56 z=0 d=0.33 t=0.116 al=csnm tilt=0 yaw=0
+call lg_disc x=0 y=1.67 z=0 d=0.504 t=0.116 al=csnm tilt=0 yaw=0
+call lg_disc x=0 y=1.78 z=0 d=0.55 t=0.116 al=csnm tilt=0 yaw=0
+call lg_disc x=0 y=1.89 z=0 d=0.504 t=0.116 al=csnm tilt=0 yaw=0
+call lg_disc x=0 y=2 z=0 d=0.33 t=0.116 al=csnm tilt=0 yaw=0
+call lg_disc x=0 y=2.06 z=0 d=0.62 t=0.05 al=cblk tilt=0 yaw=0
+call lg_disc x=0 y=2.22 z=0 d=0.42 t=0.32 al=cblk tilt=0 yaw=0
+call lg_box x=-0.37 y=1.77 z=0 w=0.26 h=0.06 d=0.06 al=cnose
+call lg_box x=-0.265 y=1.89 z=-0.11 w=0.05 h=0.06 d=0.06 al=cblk
+call lg_box x=-0.265 y=1.89 z=0.11 w=0.05 h=0.06 d=0.06 al=cblk
+pop
+prop csnm obj.name=the snowman
+call lg_box x=-7.1 y=0.5 z=-3.5 w=0.1 h=1.2 d=0.1 al=cspw
+call lg_box x=-7.1 y=1.19 z=-3.5 w=0.36 h=0.18 d=0.36 al=cbell
+prop cbell obj.name=snow bell
+prop cbell beh.use=Ring for the snowman
+prop cbell if.use=!signal|snowman busy
+prop cbell on.use=signal||snowman busy\nmessage||The snowman straightens his hat. Ten balls. Stand still for none of them.\nwait|2
+prop cbell else.use=message||He is already playing.
+prop cbell on.use=signal||snowman busy\nmessage||The snowman straightens his hat. Ten balls. Stand still for none of them.\nwait|2\nshow|ball e1\nopen|ball e1\nsound||event:/weapons/firework/launch\nwait|0.9\nshow|hit e1\nshow|splash e1\nhide|ball e1\nwait|0.6\nhide|hit e1\nhide|splash e1\nclose|ball e1\nwait|1.0\nshow|ball e0\nopen|ball e0\nsound||event:/weapons/firework/launch\nwait|0.9\nshow|hit e0\nshow|splash e0\nhide|ball e0\nwait|0.6\nhide|hit e0\nhide|splash e0\nclose|ball e0\nwait|1.0\nshow|ball e2\nopen|ball e2\nsound||event:/weapons/firework/launch\nwait|0.9\nshow|hit e2\nshow|splash e2\nhide|ball e2\nwait|0.6\nhide|hit e2\nhide|splash e2\nclose|ball e2\nwait|1.0\nshow|ball e2\nopen|ball e2\nsound||event:/weapons/firework/launch\nwait|0.9\nshow|hit e2\nshow|splash e2\nhide|ball e2\nwait|0.6\nhide|hit e2\nhide|splash e2\nclose|ball e2\nwait|1.0\nshow|ball e1\nopen|ball e1\nsound||event:/weapons/firework/launch\nwait|0.9\nshow|hit e1\nshow|splash e1\nhide|ball e1\nwait|0.6\nhide|hit e1\nhide|splash e1\nclose|ball e1\nwait|1.0\nshow|ball e0\nopen|ball e0\nsound||event:/weapons/firework/launch\nwait|0.9\nshow|hit e0\nshow|splash e0\nhide|ball e0\nwait|0.6\nhide|hit e0\nhide|splash e0\nclose|ball e0\nwait|1.0\nshow|ball e1\nopen|ball e1\nsound||event:/weapons/firework/launch\nwait|0.9\nshow|hit e1\nshow|splash e1\nhide|ball e1\nwait|0.6\nhide|hit e1\nhide|splash e1\nclose|ball e1\nwait|1.0\nshow|ball e2\nopen|ball e2\nsound||event:/weapons/firework/launch\nwait|0.9\nshow|hit e2\nshow|splash e2\nhide|ball e2\nwait|0.6\nhide|hit e2\nhide|splash e2\nclose|ball e2\nwait|1.0\nshow|ball e0\nopen|ball e0\nsound||event:/weapons/firework/launch\nwait|0.9\nshow|hit e0\nshow|splash e0\nhide|ball e0\nwait|0.6\nhide|hit e0\nhide|splash e0\nclose|ball e0\nwait|1.0\nshow|ball e1\nopen|ball e1\nsound||event:/weapons/firework/launch\nwait|0.9\nshow|hit e1\nshow|splash e1\nhide|ball e1\nwait|0.6\nhide|hit e1\nhide|splash e1\nclose|ball e1\nwait|1.0\nsignal||snowed\nmessage||Ten. The snowman lifts his hat. There is cocoa in the box behind the west wall.
+prop cbell if.use=state|ball e1|closed
+place Loot_Crate cprz at -7.6 2.6 y=0 yaw=90
+loot cprz Cooked_Potato*4;Wool*4;TradeToken*3;HealingSalve*1
+prop cprz note.title=For Cold Fingers
+prop cprz if.open=any\nsignal|snowed\ncount|hits on east|>=3\ncount|hits on west|>=3
+prop cprz else.open=message||FOR COLD FINGERS, it says on the lid. Yours are still warm. Three hits, or ten balls from the snowman.
+pop
+call hw_note x=33.8 z=-33.6 yaw=40 al=cnote8
+note cnote8 The Snow War of January the 14th | IT HAS BEEN GOING ON SINCE THIS MORNING.\n\nThree guns on each side. Each one shoots straight ahead. The ball needs about a second, so if you SEE it, you can still step aside.\n\nNobody has won so far. Nobody has wanted to.\n\nNobody to play with? Ring the bell. HE always has time.\nThe children of the Lower Street
+call lg_paint al=csn c=#f2f7fb
+call lg_paint al=cspw c=#6b4a30
+call lg_paint al=cflw c=#2f6fb3
+call lg_paint al=cfle c=#c8372d
+call lg_paint al=cbarw c=#33506e
+call lg_paint al=cbare c=#7a2f2a
+call lg_paint al=csnm c=#f7fafc
+call lg_paint al=cblk c=#1c1c20
+call lg_paint al=cnose c=#e07b28
+call lg_paint al=cbell c=#d8b04a
+call lg_paint al=cpullw0 c=#d8b04a
+call lg_paint al=cpullw1 c=#d8b04a
+call lg_paint al=cpullw2 c=#d8b04a
+call lg_paint al=cpulle0 c=#d8b04a
+call lg_paint al=cpulle1 c=#d8b04a
+call lg_paint al=cpulle2 c=#d8b04a
+call lg_paint al=cballw0 c=#ffffff
+call lg_paint al=cballw1 c=#ffffff
+call lg_paint al=cballw2 c=#ffffff
+call lg_paint al=cballe0 c=#ffffff
+call lg_paint al=cballe1 c=#ffffff
+call lg_paint al=cballe2 c=#ffffff
+call lg_paint al=csplw0 c=#ffffff
+call lg_paint al=csplw1 c=#ffffff
+call lg_paint al=csplw2 c=#ffffff
+call lg_paint al=csple0 c=#ffffff
+call lg_paint al=csple1 c=#ffffff
+call lg_paint al=csple2 c=#ffffff
+# --- end for two ---
 save Yesterday's Winter
