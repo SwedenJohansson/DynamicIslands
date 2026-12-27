@@ -108,6 +108,15 @@ namespace DynamicIslands
 			TrophiesDone("by hand");
 		}
 
+		[ConsoleCommand(name: "CIBackpacks", docs: "Dev, world: how many slots Raft's bags open and how many the inventory window has for them")]
+		public static void BackpacksCommand()
+		{
+			PlayerInventory inv = RAPI.GetLocalPlayer() != null ? RAPI.GetLocalPlayer().Inventory : null; if (inv == null) { Fail("backpacks: in a world"); return; }
+			var slots = Traverse.Create(inv).Field("backpackSlots").GetValue<List<Slot>>(); var g = Traverse.Create(inv).Field("gridLayoutGroup").GetValue<GridLayoutGroup>();
+			foreach (Equipment_Backpack b in RAPI.GetLocalPlayer().GetComponentsInChildren<Equipment_Backpack>(true)) Log("  bag " + b.name + ": " + Traverse.Create(b).Field("extraBackpackSlots").GetValue<int>() + " slots");
+			Log("PASS: backpacks: the window has " + (slots != null ? slots.Count : -1) + " slots for bags, of " + inv.allSlots.Count + " in all, hotbar " + inv.hotslotCount + (g != null ? ", " + g.constraint + " " + g.constraintCount + ", window " + ((RectTransform)g.transform).rect.size + ", cell " + g.cellSize : ""));
+		}
+
 		[ConsoleCommand(name: "CITrophyEditor", docs: "Dev, island editor: 'trophy' typed in the item picker shows all twenty, each click puts one into a chest (two chests hold them all) with its name and picture, a quest's reward takes them too, and the island saves and loads with them")]
 		public static void TrophyEditorCommand() { StartTest(TrophyEditorRoutine()); }
 
