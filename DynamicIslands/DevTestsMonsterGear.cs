@@ -334,9 +334,9 @@ namespace DynamicIslands
 			monsterWrong.Clear(); yield return EnsureAlive(); Network_Player me = RAPI.GetLocalPlayer(); string[] bag = { "DI_ShellPlate", "DI_StormGel", "Blueprint_DI_ShellArmor", "DI_BillSword", "DI_RawCrabLegs", "DI_CookedSerpentSteak", "DI_HeadLion", "DI_SerpentSuit" }; Item_Base boots = MonsterGear.Find("DI_RunnerBoots").Item, lamp = MonsterGear.Find("DI_EelLamp").Item;
 			if (!check)
 			{
-				GearNaked(me); foreach (Slot s in me.Inventory.allSlots.Where(s => s != null && !s.IsEmpty).ToList()) s.Reset(); foreach (string i in bag) me.Inventory.AddItem(i, 1);
+				GearNaked(me); foreach (Slot s in me.Inventory.allSlots.Where(s => s != null && !s.IsEmpty).ToList()) s.Reset(); foreach (string i in bag) me.Inventory.AddItem(i, 1); Log("  put in: " + GearBag(me));
 				Slot sword = me.Inventory.allSlots.First(s => !s.IsEmpty && s.itemInstance.UniqueName == "DI_BillSword"); sword.itemInstance.Uses = 7; GrWear(me, boots.UniqueName, true); GearSlot(me, boots.UniqueName).itemInstance.Uses = 432; yield return GearLearnOne(me, "Blueprint_DI_RunnerBoots");
-				MonsterCheck(boots.settings_recipe.Learned && !lamp.settings_recipe.Learned, "runner's boots learned, eel lamp not"); gearLamp = GearEntry(lamp).gameObject.activeSelf; Log("  slots: " + GearBag(me)); SaveNow(); yield return new WaitForSeconds(3f);
+				MonsterCheck(boots.settings_recipe.Learned && !lamp.settings_recipe.Learned, "runner's boots learned, eel lamp not"); gearLamp = GearEntry(lamp).gameObject.activeSelf; Log("  slots: " + GearBag(me)); foreach (string i in bag) MonsterCheck(me.Inventory.GetItemCount(i) == 1, i + ": " + me.Inventory.GetItemCount(i) + " in the inventory before saving"); SaveNow(); yield return new WaitForSeconds(3f);
 			}
 			else
 			{
