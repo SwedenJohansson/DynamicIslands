@@ -286,7 +286,13 @@
     <Compile Include="RogueShark.cs" />
     <Compile Include="BlueprintBarrels.cs" />
     <Compile Include="RaftEngine.cs" />
+    <Compile Include="ChessRules.cs" />
+    <Compile Include="ChessArt.cs" />
+    <Compile Include="ChessBoard.cs" />
+    <Compile Include="ChessGames.cs" />
+    <Compile Include="ChessWindow.cs" />
     <Compile Include="MonsterGear.cs" />
+    <Compile Include="DevTestsChess.cs" />
     <Compile Include="DevTestsMonsterGear.cs" />
     <Compile Include="MonsterGearParts.cs" />
     <Compile Include="GoldenBarrels.cs" />
@@ -317,6 +323,10 @@
     <Compile Include="DevTestsFogSight.cs" />
     <Compile Include="Cosmetics.cs" />
     <Compile Include="DevTestsCosmetics.cs" />
+    <Compile Include="Trophies.cs" />
+    <Compile Include="TrophySpecs.cs" />
+    <Compile Include="DevTestsTrophies.cs" />
+    <Compile Include="DevTestsTrophyHand.cs" />
     <Compile Include="MirrorIslands.cs" />
     <Compile Include="DevTestsMirror.cs" />
     <Compile Include="ExtraUpgrades.cs" />
@@ -422,6 +432,8 @@
     <Compile Include="DevTestsLoad.cs" />
     <Compile Include="NewWorldOptions.cs" />
     <Compile Include="MonsterDifficulty.cs" />
+    <Compile Include="HungerRate.cs" />
+    <Compile Include="DevTestsHungerRate.cs" />
     <Compile Include="WorldRules.cs" />
     <Compile Include="DevTestsDifficulty.cs" />
     <Compile Include="DevTestsHostSettings.cs" />

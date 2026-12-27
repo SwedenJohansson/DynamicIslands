@@ -2758,7 +2758,7 @@ prop linebox loot.refill=0
 loot headbox Blueprint_HeadLight_Advanced*1;Battery*1;HealingSalve_Good*2;TitaniumOre*1
 prop headbox note.title=The miner's chest
 prop headbox loot.refill=0
-loot dead1 TitaniumOre*2;ExplosiveGoo*2
+loot dead1 TitaniumOre*2;ExplosiveGoo*2;DI_TrophyGeode*1
 prop dead1 note.title=A tin box with a good lock
 prop dead1 loot.refill=0
 loot dead2 TitaniumOre*2;Placeable_TikiPole_Mid_1*1
@@ -3244,7 +3244,7 @@ step reach|oldout|1|Pull the lever beside the door at the tent, and walk the old
 step talk|Gus at the End|1|Talk to Gus outside
 step signal|eighth|1|Put the pebble on the bare stone beside him
 quest done=Eight stones, eight pebbles. One hundred. There is one island left, and somebody there has swept the steps.
-quest reward=Blueprint_MotorWheel*1;Blueprint_SteeringWheel*1;Blueprint_EngineControls*1;Placeable_TikiPole_Feet*1;TitaniumOre*3
+quest reward=Blueprint_MotorWheel*1;Blueprint_SteeringWheel*1;Blueprint_EngineControls*1;Placeable_TikiPole_Feet*1;TitaniumOre*3;DI_TrophyHelmet*1
 # --- side quests: the dry pump; the hat ---
 quest2 title=Harrow's Dry Pump
 quest2 intro=Out on the flat stands a water wheel that has not turned for nineteen years, and a box that its owner has put a stone on.

@@ -5358,7 +5358,7 @@ step read|A Letter for the Table|1|Read the letter on the kitchen table, on the 
 step look|chess table@kitchen|4|Look at the chess table in the corner of the kitchen
 step open|The Last Square|1|Something very heavy moved, far below. Go down to GO, where the board begins and ends
 quest done=The last square has your name on it. It says GO. Up in the house two cups are being washed up, and somebody laughs. Two more boards are being laid.
-quest reward=Placeable_TikiPole_Top*1;TitaniumOre*4;TradeToken*5
+quest reward=Placeable_TikiPole_Top*1;TitaniumOre*4;TradeToken*5;DI_TrophyPawn*1
 quest2 title=Dominoes, Large
 quest2 intro=In the quarry behind the house stand the games that never worked. One of them is seven dominoes, as tall as a door.
 step2 read|Dominoes, Large|1|Read the rules beside the giant dominoes in the quarry

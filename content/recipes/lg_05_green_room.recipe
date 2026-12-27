@@ -2255,7 +2255,7 @@ step open|The Props Master's Chest|1|Follow the passage from under the stage to 
 step signal|curtaincall|1|Back under the stage, call the star lift down at its post, step on the star and work the lever. They are waiting for you
 step read|The Last Line|1|Read the letter that stands at the front of the stage, beside Florian
 quest done=The soup is finished, and so is the play. One of your ten pieces is a very small pot.
-quest reward=Plank*10;Nail*10;VineGoo*4;Cooked_Salmon*2
+quest reward=Plank*10;Nail*10;VineGoo*4;Cooked_Salmon*2;DI_TrophyStage*1
 call shallows x=0 z=0 r=112 deep=9 n=2 seed=5100
 # --- under the water: The Prompter's Chest ---------------------------------------------------------------------------------
 clear at 103.9 -60 r=13 all

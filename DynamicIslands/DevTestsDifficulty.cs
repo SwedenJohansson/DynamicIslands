@@ -320,7 +320,7 @@ namespace DynamicIslands
 				shown.Add(UIKit.ShownHelp ?? "");
 				if (UIKit.ShownHelp != null) m.Toggle();
 			}
-			Check(ref ok, marks.Count == 2 && MonsterDifficulty.Names.All(n => shown[0].Contains(n)) && shown[1].Contains("rounded") && shown[1].Contains("join"), "two ?: every monster level, and the build cost (rounded, players who join get it)");
+			Check(ref ok, marks.Count == 3 && MonsterDifficulty.Names.All(n => shown[0].Contains(n)) && shown[1].Contains("join") && shown[2].Contains("rounded") && shown[2].Contains("join"), "three ?: every monster level, hunger and thirst, and the build cost (rounded, players who join get it)");
 
 			// The layout: in the World settings window, inside its frame, nothing else of it drawn on top; Raft's box its own
 			Canvas.ForceUpdateCanvases();

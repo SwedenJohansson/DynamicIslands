@@ -50,6 +50,9 @@ namespace DynamicIslands.Editor
 		public string Needs = "";
 		/// <summary>Only reached with an engine: it comes once one stands on the raft, against the wind (RaftEngine). WHERE part "engine=yes".</summary>
 		public bool Engine;
+		/// <summary>After the end: the story is over (its ending page and credits) without this island, and the quest book has no
+		/// tab for it before it has come. For something hidden behind a finished story. WHERE part "extra=yes".</summary>
+		public bool Extra;
 		/// <summary>Short names for the blueprints a Needs part usually names.</summary>
 		public static readonly string[][] NeedsAliases = { new[] { "engine", "Blueprint_MotorWheel" }, new[] { "steering", "Blueprint_SteeringWheel" }, new[] { "controls", "Blueprint_EngineControls" } };
 		/// <summary>A Needs part as written ("engine", "Blueprint_SteeringWheel"...) to the blueprint's name; "" stays "".</summary>
@@ -145,6 +148,7 @@ namespace DynamicIslands.Editor
 			string where = Where == "near" ? "near:" + Part(WhereRef.Length > 0 ? WhereRef : Self) + ":" + Num(Distance) + ":" + Part(Direction) : Where + ":" + Num(Distance);
 			if (Needs.Length > 0) where += ":needs=" + Part(NeedsShort(Needs));
 			if (Engine) where += ":engine=yes";
+			if (Extra) where += ":extra=yes";
 			var parts = new List<string> { Part(Id), what, when, where, Text(Message), Text(Label) };
 			bool tab = TabTitle.Length > 0 || TabColour > 0 || TabIntro.Length > 0;
 			if (StoryPlace.Length > 0 || StoryDone.Length > 0 || tab) { parts.Add(Text(StoryPlace)); parts.Add(Text(StoryDone)); }
@@ -191,6 +195,8 @@ namespace DynamicIslands.Editor
 			if (needs != null) { r.Needs = NeedsBlueprint(needs.Substring(6)); where = where.Where(x => x != needs).ToArray(); }
 			string engine = where.FirstOrDefault(x => x.StartsWith("engine=", StringComparison.OrdinalIgnoreCase));
 			if (engine != null) { r.Engine = !engine.Substring(7).Trim().Equals("no", StringComparison.OrdinalIgnoreCase); where = where.Where(x => x != engine).ToArray(); }
+			string extra = where.FirstOrDefault(x => x.StartsWith("extra=", StringComparison.OrdinalIgnoreCase));
+			if (extra != null) { r.Extra = !extra.Substring(6).Trim().Equals("no", StringComparison.OrdinalIgnoreCase); where = where.Where(x => x != extra).ToArray(); }
 			r.Where = where[0].ToLowerInvariant();
 			if (!WhereKinds.Contains(r.Where)) return null;
 			float d;

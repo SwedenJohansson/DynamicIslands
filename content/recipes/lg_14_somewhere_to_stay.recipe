@@ -276,14 +276,14 @@ brush flatten at 47.70 9.30 r=2.4 s=20 frames=250 h=2.04
 brush flatten at 48.10 10.40 r=2.4 s=20 frames=250 h=1.62
 brush flatten at 48.50 11.50 r=2.4 s=20 frames=250 h=1.20
 # (540) the ground grid points under the house go down, then those round them back to level
-brush flatten from -5.24 17.74 to 4.53 17.74 r=0.8 s=20 frames=200 h=4.7
-brush flatten from -5.24 15.79 to 4.53 15.79 r=0.8 s=20 frames=200 h=4.7
-brush flatten from -5.24 13.83 to 4.53 13.83 r=0.8 s=20 frames=200 h=4.7
-brush flatten from -5.24 11.88 to 4.53 11.88 r=0.8 s=20 frames=200 h=4.7
-brush flatten from -7.19 9.93 to 6.48 9.93 r=0.8 s=20 frames=200 h=8.98
-brush flatten from -7.19 19.69 to 6.48 19.69 r=0.8 s=20 frames=200 h=8.98
-brush flatten from -7.19 9.93 to -7.19 19.69 r=0.8 s=20 frames=200 h=8.98
-brush flatten from 6.48 9.93 to 6.48 19.69 r=0.8 s=20 frames=200 h=8.98
+brush flatten from -5.24 17.74 to 4.53 17.74 r=2 s=20 frames=200 h=4.7 line
+brush flatten from -5.24 15.79 to 4.53 15.79 r=2 s=20 frames=200 h=4.7 line
+brush flatten from -5.24 13.83 to 4.53 13.83 r=2 s=20 frames=200 h=4.7 line
+brush flatten from -5.24 11.88 to 4.53 11.88 r=2 s=20 frames=200 h=4.7 line
+brush flatten from -7.19 9.93 to 6.48 9.93 r=2 s=20 frames=200 h=8.98 line
+brush flatten from -7.19 19.69 to 6.48 19.69 r=2 s=20 frames=200 h=8.98 line
+brush flatten from -7.19 9.93 to -7.19 19.69 r=2 s=20 frames=200 h=8.98 line
+brush flatten from 6.48 9.93 to 6.48 19.69 r=2 s=20 frames=200 h=8.98 line
 brush sand at 37.50 -2.00 r=1.7 s=10 frames=14
 brush sand at 38.50 -1.30 r=1.7 s=10 frames=14
 brush sand at 39.50 -0.60 r=1.7 s=10 frames=14
@@ -307,6 +307,10 @@ clear from 48.5 11.5 to 53 2 r=3
 clear from 30 -6 to 37.5 -2 r=2.6
 clear at 53 2 r=5 all
 clear from 54 2 to 86 2 r=4 all
+# --- 546: a flat rock out in the bay
+brush flatten at -92 -18 r=40 s=20 frames=900 h=-7
+brush flatten at -92 -18 r=33 s=20 frames=900 h=-1.5
+brush flatten at -92 -18 r=28 s=20 frames=900 h=2.4
 brush flatten at -76.1 51.4 r=19 s=20 frames=600 h=-22
 brush flatten at -82.5 40.3 r=19 s=20 frames=600 h=-22
 brush flatten at -74.4 46.7 r=16.5 s=20 frames=600 h=-15
@@ -3429,6 +3433,371 @@ call lg_paint al=sky11a c=#ffe9b0 s=glow
 call lg_paint al=sky12a c=#ffd27a s=glow
 call lg_paint al=sky13a c=#ff9d6a s=glow
 call lg_paint al=sky14a c=#ffe9b0 s=glow
+# --- the board in the bay --------------------------------------------------------------------------------------------------
+clear at -92 -18 r=30 all body
+push at -92 -18 h=2.4
+call lg_box x=0.000 y=-0.275 z=-8.300 w=33.2 h=0.65 d=16.600 al=kwhite
+call lg_box x=0.000 y=-0.275 z=8.300 w=33.2 h=0.65 d=16.600 al=kwhite
+call lg_box x=-14 y=-0.105 z=-14 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-14 y=-0.105 z=-6 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-14 y=-0.105 z=2 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-14 y=-0.105 z=10 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-10 y=-0.105 z=-10 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-10 y=-0.105 z=-2 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-10 y=-0.105 z=6 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-10 y=-0.105 z=14 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-6 y=-0.105 z=-14 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-6 y=-0.105 z=-6 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-6 y=-0.105 z=2 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-6 y=-0.105 z=10 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-2 y=-0.105 z=-10 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-2 y=-0.105 z=-2 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-2 y=-0.105 z=6 w=4 h=0.39 d=4 al=kblack
+call lg_box x=-2 y=-0.105 z=14 w=4 h=0.39 d=4 al=kblack
+call lg_box x=2 y=-0.105 z=-14 w=4 h=0.39 d=4 al=kblack
+call lg_box x=2 y=-0.105 z=-6 w=4 h=0.39 d=4 al=kblack
+call lg_box x=2 y=-0.105 z=2 w=4 h=0.39 d=4 al=kblack
+call lg_box x=2 y=-0.105 z=10 w=4 h=0.39 d=4 al=kblack
+call lg_box x=6 y=-0.105 z=-10 w=4 h=0.39 d=4 al=kblack
+call lg_box x=6 y=-0.105 z=-2 w=4 h=0.39 d=4 al=kblack
+call lg_box x=6 y=-0.105 z=6 w=4 h=0.39 d=4 al=kblack
+call lg_box x=6 y=-0.105 z=14 w=4 h=0.39 d=4 al=kblack
+call lg_box x=10 y=-0.105 z=-14 w=4 h=0.39 d=4 al=kblack
+call lg_box x=10 y=-0.105 z=-6 w=4 h=0.39 d=4 al=kblack
+call lg_box x=10 y=-0.105 z=2 w=4 h=0.39 d=4 al=kblack
+call lg_box x=10 y=-0.105 z=10 w=4 h=0.39 d=4 al=kblack
+call lg_box x=14 y=-0.105 z=-10 w=4 h=0.39 d=4 al=kblack
+call lg_box x=14 y=-0.105 z=-2 w=4 h=0.39 d=4 al=kblack
+call lg_box x=14 y=-0.105 z=6 w=4 h=0.39 d=4 al=kblack
+call lg_box x=14 y=-0.105 z=14 w=4 h=0.39 d=4 al=kblack
+call lg_box x=0 y=-0.25 z=-16.95 w=34.6 h=1.1 d=0.7 al=krim
+call lg_box x=-16.950 y=-0.250 z=-8.300 w=0.7 h=1.1 d=16.600 al=krim
+call lg_box x=-16.950 y=-0.250 z=8.300 w=0.7 h=1.1 d=16.600 al=krim
+call lg_box x=0 y=-0.25 z=16.95 w=34.6 h=1.1 d=0.7 al=krim
+call lg_box x=16.95 y=-0.25 z=-9.8 w=0.7 h=1.1 d=13.6 al=krim
+call lg_box x=16.95 y=-0.25 z=9.8 w=0.7 h=1.1 d=13.6 al=krim
+call lg_box x=16.95 y=-0.35 z=0 w=0.7 h=0.9 d=6 al=krim
+call lg_box x=-6 y=0.2 z=10 w=2.2 h=0.4 d=2.2 al=krookw
+call lg_box x=-6 y=1.35 z=10 w=1.6 h=1.9 d=1.6 al=krookw
+call lg_box x=-6 y=2.475 z=10 w=2 h=0.35 d=2 al=krookw
+call lg_box x=-6.75 y=2.875 z=9.25 w=0.5 h=0.45 d=0.5 al=krookw
+call lg_box x=-6.75 y=2.875 z=10.75 w=0.5 h=0.45 d=0.5 al=krookw
+call lg_box x=-5.25 y=2.875 z=9.25 w=0.5 h=0.45 d=0.5 al=krookw
+call lg_box x=-5.25 y=2.875 z=10.75 w=0.5 h=0.45 d=0.5 al=krookw
+call lg_box x=6 y=0.2 z=-10 w=2.2 h=0.4 d=2.2 al=krookw
+call lg_box x=6 y=1.35 z=-10 w=1.6 h=1.9 d=1.6 al=krookw
+call lg_box x=6 y=2.475 z=-10 w=2 h=0.35 d=2 al=krookw
+call lg_box x=5.25 y=2.875 z=-10.75 w=0.5 h=0.45 d=0.5 al=krookw
+call lg_box x=5.25 y=2.875 z=-9.25 w=0.5 h=0.45 d=0.5 al=krookw
+call lg_box x=6.75 y=2.875 z=-10.75 w=0.5 h=0.45 d=0.5 al=krookw
+call lg_box x=6.75 y=2.875 z=-9.25 w=0.5 h=0.45 d=0.5 al=krookw
+call lg_box x=8 y=0.2 z=7 w=2.2 h=0.4 d=2.2 al=krookb
+call lg_box x=8 y=1.1 z=7 w=1.6 h=1.4 d=1.6 al=krookb
+call lg_box x=8 y=1.975 z=7 w=2 h=0.35 d=2 al=krookb
+call lg_box x=7.25 y=2.375 z=6.25 w=0.5 h=0.45 d=0.5 al=krookb
+call lg_box x=7.25 y=2.375 z=7.75 w=0.5 h=0.45 d=0.5 al=krookb
+call lg_box x=8.75 y=2.375 z=6.25 w=0.5 h=0.45 d=0.5 al=krookb
+call lg_box x=8.75 y=2.375 z=7.75 w=0.5 h=0.45 d=0.5 al=krookb
+call lg_box x=-7 y=0.2 z=-8 w=2.2 h=0.4 d=2.2 al=krookb
+call lg_box x=-7 y=1.1 z=-8 w=1.6 h=1.4 d=1.6 al=krookb
+call lg_box x=-7 y=1.975 z=-8 w=2 h=0.35 d=2 al=krookb
+call lg_box x=-7.75 y=2.375 z=-8.75 w=0.5 h=0.45 d=0.5 al=krookb
+call lg_box x=-7.75 y=2.375 z=-7.25 w=0.5 h=0.45 d=0.5 al=krookb
+call lg_box x=-6.25 y=2.375 z=-8.75 w=0.5 h=0.45 d=0.5 al=krookb
+call lg_box x=-6.25 y=2.375 z=-7.25 w=0.5 h=0.45 d=0.5 al=krookb
+push at 14.2 -13.6 yaw=90
+call lg_box x=0 y=0.125 z=0 w=2.2 h=0.25 d=1 al=kwood
+call lg_box x=0 y=0.8 z=0 w=2 h=1.1 d=0.8 al=kwood
+call lg_disc x=-0.5 y=0.85 z=-0.41 d=0.72 t=0.04 al=kface tilt=90 yaw=0
+call lg_box x=-0.5 y=0.975 z=-0.44 w=0.06 h=0.25 d=0.02 al=kblack2
+call lg_box x=-0.42 y=0.85 z=-0.44 w=0.2 h=0.04 d=0.02 al=kblack2
+call lg_disc x=0.5 y=0.85 z=-0.41 d=0.72 t=0.04 al=kface tilt=90 yaw=0
+call lg_box x=0.5 y=0.975 z=-0.44 w=0.06 h=0.25 d=0.02 al=kblack2
+call lg_box x=0.58 y=0.85 z=-0.44 w=0.2 h=0.04 d=0.02 al=kblack2
+call lg_box x=-0.46 y=1.425 z=0 w=0.32 h=0.15 d=0.32 al=kbrass
+call lg_box x=0.46 y=1.485 z=0 w=0.44 h=0.27 d=0.4 al=kbtne
+pop
+prop kbtne obj.name=the near clock
+prop kbtne beh.use=Strike the clock
+push at -14.2 13.6 yaw=270
+call lg_box x=0 y=0.125 z=0 w=2.2 h=0.25 d=1 al=kwood
+call lg_box x=0 y=0.8 z=0 w=2 h=1.1 d=0.8 al=kwood
+call lg_disc x=-0.5 y=0.85 z=-0.41 d=0.72 t=0.04 al=kface tilt=90 yaw=0
+call lg_box x=-0.5 y=0.975 z=-0.44 w=0.06 h=0.25 d=0.02 al=kblack2
+call lg_box x=-0.42 y=0.85 z=-0.44 w=0.2 h=0.04 d=0.02 al=kblack2
+call lg_disc x=0.5 y=0.85 z=-0.41 d=0.72 t=0.04 al=kface tilt=90 yaw=0
+call lg_box x=0.5 y=0.975 z=-0.44 w=0.06 h=0.25 d=0.02 al=kblack2
+call lg_box x=0.58 y=0.85 z=-0.44 w=0.2 h=0.04 d=0.02 al=kblack2
+call lg_box x=-0.46 y=1.425 z=0 w=0.32 h=0.15 d=0.32 al=kbrass
+call lg_box x=0.46 y=1.485 z=0 w=0.44 h=0.27 d=0.4 al=kbtnw
+pop
+prop kbtnw obj.name=the far clock
+prop kbtnw beh.use=Strike the clock
+place Story_Light klme at 14.2 -13.6 y=2.3 yaw=0
+prop klme light.bare=1
+prop klme obj.name=clock lamp e
+prop klme light.color=#ffd27a
+prop klme light.power=2
+prop klme beh.hidden=1
+place Story_Light klmw at -14.2 13.6 y=2.3 yaw=0
+prop klmw light.bare=1
+prop klmw obj.name=clock lamp w
+prop klmw light.color=#ffd27a
+prop klmw light.power=2
+prop klmw beh.hidden=1
+call lg_box x=-6 y=1.1 z=10 w=0.2 h=0.2 d=0.2 al=khand
+prop khand obj.name=clock hand
+prop khand beh.move=0,-0.1,0
+prop khand beh.moveTime=0.2
+prop khand beh.moveMode=switch
+call lg_box x=-6 y=1.6 z=10 w=0.2 h=0.2 d=0.2 al=kside
+prop kside obj.name=clock side
+prop kside beh.move=0,-0.1,0
+prop kside beh.moveTime=0.2
+prop kside beh.moveMode=switch
+call lg_disc x=-10 y=0.35 z=0 d=5.4 t=0.7 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=0.9 z=0 d=4.6 t=0.5 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=1.3 z=0 d=4.9 t=0.3 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=1.7 z=0 d=3.5 t=0.46 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=2.12 z=0 d=3.37 t=0.46 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=2.54 z=0 d=3.24 t=0.46 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=2.96 z=0 d=3.11 t=0.46 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=3.38 z=0 d=2.98 t=0.46 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=3.8 z=0 d=2.85 t=0.46 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=4.22 z=0 d=2.72 t=0.46 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=4.64 z=0 d=2.59 t=0.46 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=5.06 z=0 d=2.46 t=0.46 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=5.48 z=0 d=2.33 t=0.46 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=5.9 z=0 d=2.2 t=0.46 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=6.32 z=0 d=2.07 t=0.46 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=6.75 z=0 d=3.3 t=0.3 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=7.05 z=0 d=2.7 t=0.3 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=7.35 z=0 d=2.3 t=0.3 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=7.7 z=0 d=2.05 t=0.34 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=8.02 z=0 d=2.29 t=0.34 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=8.34 z=0 d=2.53 t=0.34 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=8.66 z=0 d=2.77 t=0.34 al=kking tilt=0 yaw=0
+call lg_disc x=-10 y=9.05 z=0 d=2.9 t=0.22 al=kgold tilt=0 yaw=0
+call lg_disc x=-10 y=9.25 z=0 d=1.7 t=0.2 al=kking tilt=0 yaw=0
+call lg_box x=-10 y=10 z=0 w=0.34 h=1.4 d=0.34 al=kgold
+call lg_box x=-10 y=10.06 z=0 w=0.34 h=0.32 d=1.1 al=kgold
+call lg_box x=-10 y=3.2 z=0 w=3 h=6.4 d=3 al=kcore
+prop kking obj.name=the stone king
+prop kgold obj.name=the stone king
+prop kcore obj.name=the stone king
+prop kcore col.mode=box
+call lg_box x=-11.14 y=8.35 z=0 w=-0.32 h=0.2 d=1.5 al=kfront
+call lg_box x=-11.2 y=7.875 z=0 w=-0.44 h=0.65 d=0.32 al=kfront
+call lg_box x=-11.06 y=8.08 z=-0.42 w=-0.12 h=0.16 d=0.4 al=keyes
+call lg_box x=-11.06 y=8.08 z=0.42 w=-0.12 h=0.16 d=0.4 al=keyes
+call lg_box x=-11.225 y=7.51 z=0 w=-0.45 h=0.22 d=1.32 al=kfront
+call lg_box x=-11.265 y=7.19 z=0 w=-0.43 h=0.26 d=1.08 al=kfront
+call lg_box x=-11.305 y=6.87 z=0 w=-0.41 h=0.3 d=0.84 al=kfront
+call lg_box x=-11.345 y=6.55 z=0 w=-0.39 h=0.34 d=0.6 al=kfront
+call lg_box x=-11.385 y=6.23 z=0 w=-0.37 h=0.38 d=0.36 al=kfront
+place Camera_Point kaxis at -10 0 y=1 yaw=0
+prop kaxis obj.name=king axis
+prop kfront obj.name=king front
+prop kfront beh.turn=180
+prop kfront beh.hinge=king axis
+prop kfront beh.moveTime=9
+prop kfront beh.moveMode=switch
+prop kfront beh.rumble=1.5
+prop keyes obj.name=king front
+prop keyes beh.turn=180
+prop keyes beh.hinge=king axis
+prop keyes beh.moveTime=9
+prop keyes beh.moveMode=switch
+push at -10 0 yaw=35
+call lg_box x=-0.99 y=1.11 z=0 w=0.42 h=2.18 d=2.2 al=kfall
+call lg_box x=-0.53 y=1.085 z=0 w=0.42 h=2.13 d=2.14 al=kfall
+call lg_box x=-0.07 y=1.06 z=0 w=0.42 h=2.08 d=2.08 al=kfall
+call lg_box x=0.39 y=1.035 z=0 w=0.42 h=2.03 d=2.02 al=kfall
+call lg_box x=0.85 y=1.01 z=0 w=0.42 h=1.98 d=1.96 al=kfall
+call lg_box x=1.31 y=0.985 z=0 w=0.42 h=1.93 d=1.9 al=kfall
+call lg_box x=1.77 y=0.96 z=0 w=0.42 h=1.88 d=1.84 al=kfall
+call lg_box x=2.23 y=0.935 z=0 w=0.42 h=1.83 d=1.78 al=kfall
+call lg_box x=2.69 y=0.91 z=0 w=0.42 h=1.78 d=1.72 al=kfall
+call lg_box x=3.15 y=0.885 z=0 w=0.42 h=1.73 d=1.66 al=kfall
+call lg_box x=3.61 y=0.86 z=0 w=0.42 h=1.68 d=1.6 al=kfall
+call lg_box x=4.07 y=0.835 z=0 w=0.42 h=1.63 d=1.54 al=kfall
+call lg_box x=4.53 y=0.81 z=0 w=0.42 h=1.58 d=1.48 al=kfall
+call lg_box x=4.99 y=0.785 z=0 w=0.42 h=1.53 d=1.42 al=kfall
+call lg_box x=5.75 y=1.075 z=0 w=0.5 h=2.05 d=2.4 al=kfallg
+pop
+prop kfall obj.name=the fallen king
+prop kfall beh.hidden=1
+prop kfallg obj.name=the fallen king
+prop kfallg beh.hidden=1
+place Loot_ChestLarge kcrown at -13.4 -1.5 y=0.1 yaw=90
+prop kcrown obj.name=the kings crown
+prop kcrown if.open=signal|kingdown
+prop kcrown else.open=message||It has no lock. It doesn't open either. It was made by somebody who thinks that one should win first.
+loot kcrown TitaniumIngot*12;Battery_Advanced*2;CircuitBoard*6;TradeToken*20;ExplosiveGoo*6
+prop kcrown note.title=The King's Box
+place Zone_Trigger kboard at 0 0 y=1 yaw=0
+prop kboard obj.name=kboard
+prop kboard zone.id=the board
+prop kboard zone.radius=25
+prop kboard on.enter=close|clock hand
+prop kboard if.enter=state|clock hand|open
+place FL_Crate kfoodone at 15.2 2.2 y=0.736 tilt=335.1 yaw=307.7 roll=314.6
+loot kfoodone Cooked_Shark*2;HealingSalve*2;Arrow_Titanium*20
+prop kfoodone note.title=A Bite Between Two Games
+prop kfoodone obj.name=bite one
+prop kfoodone beh.hidden=1
+place FL_Crate kfoodtwo at 15.2 -2.2 y=0.736 tilt=335.1 yaw=307.7 roll=314.6
+loot kfoodtwo Cooked_Shark*2;HealingSalve*2;Arrow_Titanium*20
+prop kfoodtwo note.title=A Bite Between Two Games
+prop kfoodtwo obj.name=bite two
+prop kfoodtwo beh.hidden=1
+pop
+place Creature_StrawMan kpawna at -98 -29 h=2.5 yaw=90
+prop kpawna obj.name=black pawns
+prop kpawna beh.hidden=1
+prop kpawna creature.zone=the board
+prop kpawna creature.respawn=0
+prop kpawna tint.color=#17171d
+prop kpawna tint.amount=0.78
+prop kpawna creature.count=4
+prop kpawna creature.health=1.8
+prop kpawna creature.damage=1.6
+prop kpawna creature.size=1.1
+place Creature_StrawMan kpawnb at -98 -7 h=2.5 yaw=90
+prop kpawnb obj.name=black pawns
+prop kpawnb beh.hidden=1
+prop kpawnb creature.zone=the board
+prop kpawnb creature.respawn=0
+prop kpawnb tint.color=#17171d
+prop kpawnb tint.amount=0.78
+prop kpawnb creature.count=4
+prop kpawnb creature.health=1.8
+prop kpawnb creature.damage=1.6
+prop kpawnb creature.size=1.1
+place Creature_Warhorse kknight at -96 -24 h=2.5 yaw=90
+prop kknight obj.name=black pieces
+prop kknight beh.hidden=1
+prop kknight creature.zone=the board
+prop kknight creature.respawn=0
+prop kknight tint.color=#17171d
+prop kknight tint.amount=0.78
+prop kknight creature.count=2
+prop kknight creature.health=2.6
+prop kknight creature.damage=1.6
+prop kknight creature.size=1.2
+place Creature_DuskMoth kbishop at -96 -12 h=2.5 yaw=90
+prop kbishop obj.name=black pieces
+prop kbishop beh.hidden=1
+prop kbishop creature.zone=the board
+prop kbishop creature.respawn=0
+prop kbishop tint.color=#17171d
+prop kbishop tint.amount=0.78
+prop kbishop creature.count=2
+prop kbishop creature.health=3
+prop kbishop creature.damage=1.6
+prop kbishop creature.size=1.6
+place Creature_StoneGiant kboss at -101 -18 h=2.5 yaw=90
+prop kboss obj.name=the Black King
+prop kboss beh.hidden=1
+prop kboss creature.zone=the board
+prop kboss creature.respawn=0
+prop kboss tint.color=#17171d
+prop kboss tint.amount=0.78
+prop kboss creature.count=1
+prop kboss creature.health=5
+prop kboss creature.damage=1.9
+prop kboss creature.size=1.75
+prop kboss boss.phase=0.5
+prop kboss boss.summon=2
+prop kboss boss.summonKind=Creature_Warhorse
+prop kboss boss.speed=1.25
+prop kboss boss.signal=kinghalf
+prop kboss boss.heal=20
+prop kboss boss.shieldIf=state|clock hand|closed
+prop kpawna if.defeat=signal|kpawnbgone
+prop kpawna on.defeat=signal||kpawnagone\nsignal||pawnsdown\nsound||event:/wildlife/boss/boss_rumble\nshow|bite one\nmessage||"Pawns," says something very deep, and not at all troubled. "Those one gives away." There is something to eat by the bridge. The next ones are knights, and bishops who fly.\nwait|14\nshow|black pieces
+prop kpawna else.defeat=signal||kpawnagone
+prop kpawnb if.defeat=signal|kpawnagone
+prop kpawnb on.defeat=signal||kpawnbgone\nsignal||pawnsdown\nsound||event:/wildlife/boss/boss_rumble\nshow|bite one\nmessage||"Pawns," says something very deep, and not at all troubled. "Those one gives away." There is something to eat by the bridge. The next ones are knights, and bishops who fly.\nwait|14\nshow|black pieces
+prop kpawnb else.defeat=signal||kpawnbgone
+prop kknight if.defeat=signal|kbishopgone
+prop kknight on.defeat=signal||kknightgone\nsignal||piecesdown\nsound||event:/wildlife/boss/boss_rumble\nshow|bite two\nmessage||It is quiet on the board for a moment. Then the stone cracks from the foot to the crown. Eat something first.\nwait|14\nhide|the stone king\nhide|king front\nshow|the Black King\nshow|clock lamp e\nplaysound|king music\nmessage||He never let anybody win. Blows glance off him as long as YOUR time is running. Strike the clock with the lamp over it: then HIS time runs, for eighteen seconds.
+prop kknight else.defeat=signal||kknightgone
+prop kbishop if.defeat=signal|kknightgone
+prop kbishop on.defeat=signal||kbishopgone\nsignal||piecesdown\nsound||event:/wildlife/boss/boss_rumble\nshow|bite two\nmessage||It is quiet on the board for a moment. Then the stone cracks from the foot to the crown. Eat something first.\nwait|14\nhide|the stone king\nhide|king front\nshow|the Black King\nshow|clock lamp e\nplaysound|king music\nmessage||He never let anybody win. Blows glance off him as long as YOUR time is running. Strike the clock with the lamp over it: then HIS time runs, for eighteen seconds.
+prop kbishop else.defeat=signal||kbishopgone
+push at 0 0 h=0
+place Zone_Sound kmus at -92 -18 y=4 yaw=0
+prop kmus obj.name=king music
+prop kmus beh.hidden=1
+prop kmus sound.event=event:/music/music_boss
+prop kmus zone.radius=34
+prop kmus sound.volume=0.8
+prop kbtne if.use=signal|piecesdown\n!signal|kingdown\nstate|clock hand|closed\nstate|clock side|closed
+prop kbtne on.use=sound||event:/ui/click\nopen|clock side\nopen|clock hand\nhide|clock lamp e\nmessage||HIS time is running. Now!\nwait|18\nclose|clock hand\nshow|clock lamp w\nsound||event:/ui/click\nmessage||Your time. The lamp is on the other clock.
+place Zone_Trigger kstart at -78.5 -18 y=3.4 yaw=0
+prop kstart obj.name=white side
+prop kstart zone.radius=2.6
+prop kstart if.enter=signal|kingturned\n!signal|kingdare
+prop kstart on.enter=signal||kingdare\nsound||event:/ui/click\nmessage||The pendulum starts. On the other side of the board eight small ones stand up. They only move when you look away from them.\nwait|3\nshow|black pawns
+prop kbtne else.use=message||It ticks, but it is not this one's turn.
+prop kbtnw if.use=signal|piecesdown\n!signal|kingdown\nstate|clock hand|closed\nstate|clock side|open
+prop kbtnw on.use=sound||event:/ui/click\nclose|clock side\nopen|clock hand\nhide|clock lamp w\nmessage||HIS time is running. Now!\nwait|18\nclose|clock hand\nshow|clock lamp e\nsound||event:/ui/click\nmessage||Your time. The lamp is on the other clock.
+prop kbtnw else.use=message||It ticks, but it is not this one's turn.
+prop kboss on.defeat=signal||kingdown\nstopsound|king music\nhide|clock lamp e\nhide|clock lamp w\nshow|the fallen king\nsound||event:/wildlife/boss/boss_rumble\nmessage||The king lies down. He does it slowly, and by himself, as one does when one has understood the position. Under his foot there was a box.
+pop
+# --- five stones, and a sign -----------------------------------------------------------------------------------------------
+push at -52.20 -15.00 h=0
+call lg_box x=0 y=-4.1 z=0 w=4 h=1 d=3.4 al=kstep
+pop
+push at -56.75 -15.55 h=0
+call lg_box x=0 y=-4.1 z=0 w=4 h=1 d=3.4 al=kstep
+pop
+push at -61.30 -16.10 h=0
+call lg_box x=0 y=-4.1 z=0 w=4 h=1 d=3.4 al=kstep
+pop
+push at -65.85 -16.65 h=0
+call lg_box x=0 y=-4.1 z=0 w=4 h=1 d=3.4 al=kstep
+pop
+push at -70.40 -17.20 h=0
+call lg_box x=0 y=-4.1 z=0 w=4 h=1 d=3.4 al=kstep
+pop
+prop kstep obj.name=king stones
+prop kstep beh.move=0,4.9,0
+prop kstep beh.moveTime=6
+prop kstep beh.moveMode=switch
+prop kstep beh.rumble=0.6
+push at 0 0 h=0
+place Zone_Trigger kshore at -46 -14 y=2 yaw=0
+prop kshore obj.name=kshore
+prop kshore zone.id=the west beach
+prop kshore zone.radius=13
+prop kshore if.enter=quest|11\nstate|king stones|closed
+prop kshore on.enter=signal||kingturned\nsound||event:/wildlife/boss/boss_rumble\nopen|king front\nwait|4\nopen|king stones\nmessage||Something out in the bay, very big and very heavy, is turning round.
+pop
+island if.quest=!signal|kingturned
+island on.quest=signal||kingturned\nwait|25\nsignal||kingturned\nsound||event:/wildlife/boss/boss_rumble\nopen|king front\nwait|4\nopen|king stones\nmessage||Something out in the bay, very big and very heavy, is turning round.
+call hw_note x=-45.6 z=-10.5 yaw=270 al=ksign
+note ksign Sign by the Water | Leave him be. He is thinking.\n\nHe has been thinking since before there was a house here. I put him with his back to us, so that one can eat in peace.\nB. Q.
+call lg_paint al=kwhite c=#cfc6b0
+call lg_paint al=kblack c=#26262c
+call lg_paint al=krim c=#4a3524
+call lg_paint al=krookw c=#d8cfba
+call lg_paint al=krookb c=#2b2b33
+call lg_paint al=kwood c=#5b3a22
+call lg_paint al=kbrass c=#c9a24a
+call lg_paint al=kbtne c=#c9a24a
+call lg_paint al=kbtnw c=#c9a24a
+call lg_paint al=kblack2 c=#17171b
+call lg_paint al=kface c=#efe7d2
+call lg_paint al=kking c=#1d1d24
+call lg_paint al=kcore c=#1d1d24
+call lg_paint al=kfront c=#2c2c36
+call lg_paint al=kgold c=#b8933c
+call lg_paint al=kfall c=#1d1d24
+call lg_paint al=kfallg c=#b8933c
+call lg_paint al=kstep c=#6d6a63
+call lg_paint al=keyes c=#ff9a3c a=1.6 s=glow
 # --- loot and plants -------------------------------------------------------------------------------------------------------
 loot fifteenbox TitaniumIngot*6;TradeToken*15;Battery*3;CircuitBoard*3;HealingSalve_Good*3
 prop fifteenbox note.title=The Fifteenth Square
@@ -3726,7 +4095,7 @@ step talk|Wren|1|One chair is empty. Wren has kept it for you
 step signal|road|1|Wren keeps looking out over the water, to the east. Before you go to bed: walk past the workshop and down to the little east beach
 step open|The Fifteenth Square|1|Walk out on the road of lamps, to the very end of it
 quest done=From out here you can see all of it at once: a long table full of people, and nobody is counting them. The lamp is burning in the window. Out on the jetty somebody is fishing without a hook. Tomorrow you can sail on, if you like. The bed is made, the hens have eaten, and the door is yellow, so that you can see it from far away.
-quest reward=TitaniumOre*6;Battery*2;TradeToken*10
+quest reward=TitaniumOre*6;Battery*2;TradeToken*10;DI_TrophyHouse*1
 quest2 title=Things Worth Keeping
 quest2 intro=There is a shelf in the sitting room with fourteen places on it.
 step2 open|Parcel from B. Quill|1|Open the parcel on the floor of the sitting room, below the shelf
@@ -3751,6 +4120,16 @@ step4 reach|lawnend|1|Go down to the long table
 quest4 done=He did get to a hundred in the end. It only took a few more people than he had thought. The dice are lying on the shelf, all fourteen of them, and Wren has begun to count. You had better run.
 quest4 reward=TradeToken*10;TitaniumIngot*2
 quest4 secret=1
+quest5 title=His Move
+quest5 intro=You are standing on a chessboard, and it is the other side that begins.
+step5 signal|kingdare|1|Go over to the board in the bay, and stand on the white side
+step5 signal|pawnsdown|1|Eight black pawns. They only move while you look away from them
+step5 signal|piecesdown|1|Two knights that leap and two bishops that fly. Something to eat stands by the bridge
+step5 signal|kingdown|1|The Black King. Strike the clock with the lamp over it: he can only be hurt while HIS time is running, eighteen seconds at a time. Leave him alone and he is whole again
+step5 open|The King's Box|1|Open the box that he was standing on
+quest5 done=He has lost. It has taken a while. There are four figures cut into the wood on the inside of the lid, by somebody with a pocket knife and very little room, and the Receiver has begun to hum.
+quest5 reward=TitaniumIngot*8;TradeToken*15
+quest5 secret=1
 # --- under the water: The Old House ----------------------------------------------------------------------------------------
 clear at -72.7 42 r=13 all
 call hw_sunkhouse x=-72.7 z=42 h=-9 yaw=120 rn=3 a=oldhousewalls chest=oldhousechest air=oldhouseair bub=oldhousebub dal=oldhousedoor
@@ -3825,20 +4204,6 @@ place Placeable_Clock_Basic - at -74.35 41.53 h=-9.050 sit yaw=30
 place Placeable_Wardrobe - at -71.68 42.25 h=-9.050 sit yaw=210
 place Placeable_ToyRobot - at -71.20 39.80 h=-9.050 sit yaw=320
 # --- end interiors ---
-# hanging rocks
-clear at -17.5 45.0 r=1.2 all only=^SmallBoulder2\b
-clear at -7.0 33.9 r=1.2 all only=^SmallBoulder2\b
-clear at -50.8 -27.2 r=1.2 all only=^SmallBoulder2\b
-clear at -39.3 13.6 r=1.2 all only=^SmallBoulder1\b
-clear at 10.4 41.2 r=1.2 all only=^SmallBoulder4\b
-clear at -9.0 50.7 r=1.2 all only=^Log\b
-clear at 15.9 51.7 r=1.2 all only=^Log\b
-clear at -41.5 -17.9 r=1.2 all only=^Log\b
-clear at 30.4 -1.1 r=1.2 all only=^Log\b
-# zipline paths
-clear from 0.1 4.1 to 1.9 -63.5 r=0.6 all body only=Tree(?!Log|_Stump)
-# edge trees
-clear at -14.9 38.25 r=1.5 all only=Bamboo
 # --- the golden die (dice.py) ---
 push at -19.05 -13.1 h=7.5 yaw=24
 call lg_box x=0 y=0.12 z=0 w=0.24 h=0.24 d=0.24 al=gdie
@@ -3858,11 +4223,11 @@ call lg_disc x=-0.121 y=0.182 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
 call lg_disc x=0.121 y=0.182 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
 call lg_disc x=-0.121 y=0.058 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
 place Story_Light gdiel at 0 0 y=0.6
+prop gdiel light.bare=1
 pop
 call lg_paint al=gdie c=#f2b81e
 call lg_paint al=gdiep c=#5a3208
 prop gdiel light.power=0.4
-prop gdiel light.bare=1
 prop gdiel light.on=1
 prop gdie obj.name=golden die
 prop gdiep obj.name=golden die
@@ -3873,4 +4238,18 @@ prop gdie if.use=!signal|gdie
 prop gdie on.use=signal||gdie\nhide|golden die\ngive||story:lgdie*1\nsound||event:/ui/click\njournal|Golden Die, XXI|Twenty-one. This one isn't a present, it is a key. All of them are. Somebody will have kept a place for them.\nwait|2.5\nmessage||It is wrapped in a twist of brown paper with XXI on it. Inside the paper it says: "Twenty-one. This one isn't a present, it is a key. All of them are. Somebody will have kept a place for them."
 story lgdie|Golden die|TradeToken|A small golden die, wrapped in brown paper. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
 # --- end golden die ---
+# hanging rocks
+clear at -17.5 45.0 r=1.2 all only=^SmallBoulder2\b
+clear at -7.0 33.9 r=1.2 all only=^SmallBoulder2\b
+clear at -50.8 -27.2 r=1.2 all only=^SmallBoulder2\b
+clear at -39.3 13.6 r=1.2 all only=^SmallBoulder1\b
+clear at 10.4 41.2 r=1.2 all only=^SmallBoulder4\b
+clear at -9.0 50.7 r=1.2 all only=^Log\b
+clear at 15.9 51.7 r=1.2 all only=^Log\b
+clear at -41.5 -17.9 r=1.2 all only=^Log\b
+clear at 30.4 -1.1 r=1.2 all only=^Log\b
+# zipline paths
+clear from 0.1 4.1 to 1.9 -63.5 r=0.6 all body only=Tree(?!Log|_Stump)
+# edge trees
+clear at -14.9 38.25 r=1.5 all only=Bamboo
 save Somewhere to Stay

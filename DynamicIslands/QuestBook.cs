@@ -122,7 +122,7 @@ namespace DynamicIslands.Editor
 			// (beside Raft's story: on the Receiver its tab opens with its frequency; an older plan's, when it comes)
 			if (r.Beside && r.Where != "receiver") return WorldDirector.Done.Contains(r.Id) || IslandWorldState.Islands.Any(e => e.Rule.Equals(r.Id, StringComparison.OrdinalIgnoreCase));
 			// (an island that comes days later: no tab before its day)
-			if (r.When == "later") return StoryChain.Fired.Contains(r.Id) || StoryChain.Done.Contains(step);
+			if (r.When == "later" || r.Extra) return StoryChain.Fired.Contains(r.Id) || StoryChain.Done.Contains(step);
 			return StoryChain.Fired.Contains(r.Id) || StoryChain.Unlocked.Contains(step) || StoryChain.Done.Contains(step);
 		}
 		static bool DoneNow(string step)
@@ -303,7 +303,7 @@ namespace DynamicIslands.Editor
 			{
 				if (Preview) return QuestBookPreview.Over;
 				List<string> steps = StepsNow;
-				List<string> main = steps.Where(s => !StoryChain.IsRaft(s) && StoryChain.BookRules.Any(r => r.Id.Equals(StoryChain.RuleIdOf(s), StringComparison.OrdinalIgnoreCase))).ToList();
+				List<string> main = steps.Where(s => !StoryChain.IsRaft(s) && StoryChain.BookRules.Any(r => !r.Extra && r.Id.Equals(StoryChain.RuleIdOf(s), StringComparison.OrdinalIgnoreCase))).ToList();
 				// (Raft's islands count only when the plan's chain has them: beside Raft's own story, only the plan's)
 				bool raftDone = !StoryChain.Active || steps.Where(StoryChain.IsRaft).All(s => StoryChain.Done.Contains(s) || StoryChain.TypeOfStep(s) == ChunkPointType.Landmark_Utopia);
 				return main.Count > 0 && raftDone && main.All(DoneNow);

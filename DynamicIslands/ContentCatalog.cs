@@ -252,6 +252,8 @@ namespace DynamicIslands.Editor
 			new KeyValuePair<string, string[]>("Treasure", new[] { "TitaniumIngot*3", "ExplosiveGoo*2", "CircuitBoard*2", "Battery*1", "HealingSalve_Good*2", "Jar_Honey*1" }),
 			// PF7: a cosmetic hat and trophy (Cosmetics)
 			new KeyValuePair<string, string[]>("Cosmetics", Cosmetics.PresetLoot),
+			// the raft trophies that no storyline gives (Trophies)
+			new KeyValuePair<string, string[]>("Trophies", Trophies.PresetLoot),
 		};
 
 		/// <summary>The loot of a preset: its candidates that exist in this version of Raft.</summary>

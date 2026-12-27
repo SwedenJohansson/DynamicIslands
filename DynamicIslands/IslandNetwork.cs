@@ -113,6 +113,9 @@ namespace DynamicIslands.Editor
 		/// <summary>Host -> everyone: Name "barrel" (Index = a drifting barrel's network index, Data = the blueprint in it), "state" for a player who joins;
 		/// player -> host: "taken", "carry" (Data = the blueprints they carry; BlueprintBarrels). An older version ignores it.</summary>
 		public const int BlueprintBarrel = 52;
+		/// <summary>The chessboards (ChessGames). Player -> host: Name "move" (Hash = the move, Index = how many were made before), "later", "open", "reset", "yes", "no", "new",
+		/// Data = the game's id. Host -> everyone: "game" (Data = the game as it is now), "gone" (its id); "all" to a player who joins. An older version ignores it.</summary>
+		public const int Chess = 53;
 		/// <summary>Both ways: quest mechanics (MechFeatures). Player -> host: Name "carry" (Ids = island, object: pick it up), "drop" (Offsets = x, y, z, yaw
 		/// where it was put down, in its parent's space). Host -> everyone: "held" (Data = the holder's id), "refused" (Data = the asker), "at" (put down there),
 		/// "move" (Offsets = x, y, z, yaw, seconds: a moveto), "collapse" (Ids = island, objects...; Offsets[0] = seconds), "heldlist" (to a joiner: Data =
@@ -461,6 +464,14 @@ namespace DynamicIslands.Editor
 			else if (InMultiplayerGame || Loopback != null) SendToHost(msg);
 		}
 
+		/// <summary>The chessboards: the host to one player or everyone; a player to the host.</summary>
+		public static void SendChess(IslandNetMessage msg, Network_UserId? to)
+		{
+			msg.Kind = IslandNetMessage.Chess;
+			if (Raft_Network.IsHost) { if (to.HasValue) SendToPlayer(msg, to.Value); else SendToClients(msg); }
+			else if (InMultiplayerGame || Loopback != null) SendToHost(msg);
+		}
+
 		public static void SendUpgradeTable(IslandNetMessage msg, Network_UserId? to)
 		{
 			msg.Kind = IslandNetMessage.UpgradeTable;
@@ -747,7 +758,7 @@ namespace DynamicIslands.Editor
 		/// quests: the quest code's own checks.)</summary>
 		internal static readonly HashSet<int> FromHostOnPlayers = new HashSet<int> {
 			IslandNetMessage.Claim, IslandNetMessage.Kraken, IslandNetMessage.Mech, IslandNetMessage.Story, IslandNetMessage.Levels,
-			IslandNetMessage.UpgradeTable, IslandNetMessage.BlueprintBarrel };
+			IslandNetMessage.UpgradeTable, IslandNetMessage.BlueprintBarrel, IslandNetMessage.Chess };
 
 		/// <summary>Tests: how many host-only messages from someone else a player dropped.</summary>
 		internal static int DroppedNotFromHost;
@@ -811,6 +822,7 @@ namespace DynamicIslands.Editor
 							JoinPart("upgrade numbers", () => global::DynamicIslands.Editor.UpgradeTable.IndexMessage(), to);
 							JoinPart("upgrade table", () => global::DynamicIslands.Editor.UpgradeTable.Message(), to);
 							JoinPart("blueprint barrels", () => global::DynamicIslands.Editor.BlueprintBarrels.Message(), to);
+							JoinPart("chess games", () => global::DynamicIslands.Editor.ChessGames.Message(), to);
 							JoinPart("rogue shark", () => global::DynamicIslands.Editor.RogueShark.Message("state"), to);
 							JoinPart("story chain", () => global::DynamicIslands.Editor.StoryChain.Message(), to);
 							JoinPart("quest count", () => global::DynamicIslands.Editor.QuestCount.Message(), to);
@@ -981,6 +993,9 @@ namespace DynamicIslands.Editor
 						break;
 					case IslandNetMessage.BlueprintBarrel:
 						global::DynamicIslands.Editor.BlueprintBarrels.OnMessage(msg, from);
+						break;
+					case IslandNetMessage.Chess:
+						global::DynamicIslands.Editor.ChessGames.OnMessage(msg, from);
 						break;
 					case IslandNetMessage.StoryChain:
 						global::DynamicIslands.Editor.StoryChain.OnMessage(msg);

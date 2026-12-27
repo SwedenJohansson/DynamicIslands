@@ -2445,7 +2445,7 @@ step collect|lgpiece13|1|Turn the third cup the right way up
 step talk|Barnaby Quill|1|Talk to Barnaby Quill
 step read|The Last Note|1|Read the last note. It lies on the table in front of your cup
 quest done=Three cups, one kettle, and a game that nobody is in a hurry to finish. Wren has won, or she hasn't. It gets dark, and nobody lights anything, because nine small places down in the meadow do it for you. There is one name more on the chart now, in yellow chalk.
-quest reward=TitaniumOre*6;Battery*2;TradeToken*5
+quest reward=TitaniumOre*6;Battery*2;TradeToken*5;DI_TrophyTea*1
 quest2 title=Wet Chalk
 quest2 intro=Somebody is writing to you, at the table, whenever you are not there.
 step2 read|First Sheet|1|Read the sheet of paper that lies on the table under the tree

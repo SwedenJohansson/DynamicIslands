@@ -52,7 +52,7 @@ namespace DynamicIslands.Editor
 		{
 			get
 			{
-				return Chosen.Count + (PlayerLevels.Chosen ? 1 : 0) + (HeadStart.Chosen > 0 ? 1 : 0) + (NewWorldOptions.Randomizer.On ? 1 : 0) + (NewWorldRulesBox.MonsterLevel != MonsterDifficulty.Normal ? 1 : 0) + (NewWorldRulesBox.BuildPercent > 0 ? 1 : 0) + (NewWorldRulesBox.LooksLevel != AnimalLooks.Normal ? 1 : 0);
+				return Chosen.Count + (PlayerLevels.Chosen ? 1 : 0) + (HeadStart.Chosen > 0 ? 1 : 0) + (NewWorldOptions.Randomizer.On ? 1 : 0) + (NewWorldRulesBox.MonsterLevel != MonsterDifficulty.Normal ? 1 : 0) + (NewWorldRulesBox.HungerPercent != 0 ? 1 : 0) + (NewWorldRulesBox.BuildPercent > 0 ? 1 : 0) + (NewWorldRulesBox.LooksLevel != AnimalLooks.Normal ? 1 : 0);
 				// (islands left out and the gap are not counted: "Raft's own" keeps them as the player chose - they are this PC's list, not a world rule)
 			}
 		}
@@ -74,7 +74,7 @@ namespace DynamicIslands.Editor
 				holder.anchoredPosition = new Vector2(-16f, 44f);
 				holder.sizeDelta = new Vector2(292f, 34f);
 				UIKit.Horizontal(holder.gameObject, 0f, new RectOffset(0, 0, 0, 0));
-				openButton = UIKit.Button(holder, "", Open, "The world's settings: monster difficulty, build cost, rare animal looks, the world randomizer, the islands while sailing and the extra options (the level up system and the head start raft too)", -1, 34f, 14);
+				openButton = UIKit.Button(holder, "", Open, "The world's settings: monster difficulty, hunger and thirst, build cost, rare animal looks, the world randomizer, the islands while sailing and the extra options (the level up system and the head start raft too)", -1, 34f, 14);
 				UIKit.Primary(openButton);
 			}
 			if (window == null) Build(box);
@@ -93,6 +93,7 @@ namespace DynamicIslands.Editor
 			window.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.6f); // (the menu behind it dimmed, its clicks taken)
 			RectTransform panel = UIKit.Panel(window, "Panel", new RectOffset(18, 18, 12, 14), 8f);
 			UIKit.Anchor(panel, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(930f, 0f));
+			panel.gameObject.AddComponent<FitToScreen>();
 			RectTransform head = UIKit.Row(panel, 30f, 6f, "Head");
 			Text title = UIKit.Label(head, "WORLD SETTINGS", 22, UIKit.Accent, TextAnchor.MiddleLeft, FontStyle.Bold, "Title");
 			UIKit.UseTitleFont(title);
@@ -160,7 +161,7 @@ namespace DynamicIslands.Editor
 			summary.horizontalOverflow = HorizontalWrapMode.Wrap;
 			UIKit.Size(summary.gameObject, -1, 30);
 			RectTransform buttons = UIKit.Row(panel, 34f, 8f, "Buttons");
-			UIKit.Button(buttons, "Raft's own", RaftsOwn, "Every setting back to plain Raft: Normal monsters, Raft's build cost and animal looks, no randomizer, no extra options, the level up system off, no head start raft. The islands while sailing and their gap stay as they are", 150, 34f, 14);
+			UIKit.Button(buttons, "Raft's own", RaftsOwn, "Every setting back to plain Raft: Normal monsters, Raft's hunger and thirst, build cost and animal looks, no randomizer, no extra options, the level up system off, no head start raft. The islands while sailing and their gap stay as they are", 150, 34f, 14);
 			// (spawnpool.txt's settings for every world this PC hosts, without editing the file - ROADMAP AU46)
 			UIKit.Button(buttons, "Defaults...", DefaultsWindow.Open, "This PC's settings for every world it hosts: random islands, spacing, distances, the Receiver, regrow days, generated islands", 150, 34f, 14).name = "Button_Defaults";
 			UIKit.Label(buttons, "", 12);
@@ -192,7 +193,7 @@ namespace DynamicIslands.Editor
 			Show();
 		}
 
-		/// <summary>Everything back to plain Raft: no extra options, the randomizer off, Normal monsters, Raft's build cost.</summary>
+		/// <summary>Everything back to plain Raft: no extra options, the randomizer off, Normal monsters, Raft's hunger and thirst, Raft's build cost.</summary>
 		public static void RaftsOwn()
 		{
 			Chosen.Clear();
@@ -201,6 +202,7 @@ namespace DynamicIslands.Editor
 			NewWorldOptions.Randomizer.Level = RandomizerSettings.Off;
 			NewWorldOptions.Randomizer.Disabled.Clear();
 			NewWorldRulesBox.MonsterLevel = MonsterDifficulty.Normal;
+			NewWorldRulesBox.HungerPercent = 0;
 			NewWorldRulesBox.BuildPercent = 0;
 			NewWorldRulesBox.LooksLevel = AnimalLooks.Normal;
 			NewWorldOptions.Refresh();
@@ -232,10 +234,23 @@ namespace DynamicIslands.Editor
 			int changed = Changed;
 			if (openButton != null) UIKit.LabelOf(openButton).text = "WORLD SETTINGS...   " + (changed == 0 ? "Raft's own" : changed + " changed");
 			if (summary != null)
-				summary.text = "Now: monsters " + MonsterDifficulty.Describe(NewWorldRulesBox.MonsterLevel) + ", build cost " + BuildCost.Describe(NewWorldRulesBox.BuildPercent) + ", rare animal looks " + AnimalLooks.Describe(NewWorldRulesBox.LooksLevel) +
+				summary.text = "Now: monsters " + MonsterDifficulty.Describe(NewWorldRulesBox.MonsterLevel) + ", hunger and thirst " + HungerRate.Describe(NewWorldRulesBox.HungerPercent) + ", build cost " + BuildCost.Describe(NewWorldRulesBox.BuildPercent) + ", rare animal looks " + AnimalLooks.Describe(NewWorldRulesBox.LooksLevel) +
 					", the world randomizer " + NewWorldOptions.Randomizer.Describe() + ", extra options: " + WorldOptions.Describe(on).ToLowerInvariant() + ", levels " + (PlayerLevels.Chosen ? "on" : "off") + ", head start raft " + HeadStart.Describe(HeadStart.Chosen) +
 					(WorldIslands.Chosen.Count(WorldIslands.IsIsland) > 0 ? ", islands while sailing: " + WorldIslands.Chosen.Count(WorldIslands.IsIsland) + " left out" : "") +
 					". The Custom Islands plan ('" + NewWorldOptions.Selected + "') is chosen in the New Game box.";
+		}
+	}
+
+	/// <summary>A window taller than the screen is drawn smaller, so its buttons stay reachable.</summary>
+	class FitToScreen : MonoBehaviour
+	{
+		void LateUpdate()
+		{
+			var rt = (RectTransform)transform;
+			var screen = rt.parent as RectTransform;
+			if (screen == null || rt.rect.height <= 0f) return;
+			float s = Mathf.Min(1f, screen.rect.height / rt.rect.height);
+			if (rt.localScale.y != s) rt.localScale = new Vector3(s, s, 1f);
 		}
 	}
 

@@ -3067,7 +3067,7 @@ step open|The Nose Cone|1|Something has come down on the launch hill by parachut
 step signal|paid|1|Take the old betting slip back to the race track, and push it through the payout window
 step talk|Pim and Posy|1|The twins are standing at the payout window. Hear what they have to say
 quest done=There are two moons over the harbour tonight. He had paid for it and all. It only took somebody to come and collect.
-quest reward=Blueprint_BatteryCharger*1;Battery*2;TitaniumOre*2
+quest reward=Blueprint_BatteryCharger*1;Battery*2;TitaniumOre*2;DI_TrophyMoon*1
 # --- side quests: the lucky dip; Bramble ---
 clear at -66 4 r=2.5 all
 scatter Treasure_Buried 1 at -66 4 r=1.2 seed=761 free=1 as=treasure761
@@ -3307,4 +3307,114 @@ prop gdie if.use=!signal|gdie
 prop gdie on.use=signal||gdie\nhide|golden die\ngive||story:lgdie*1\nsound||event:/ui/click\njournal|Golden Die, XIV|Fourteen. Nobody has laughed at you half as much as you think. I have asked round.\nwait|2.5\nmessage||It is wrapped in a twist of brown paper with XIV on it. Inside the paper it says: "Fourteen. Nobody has laughed at you half as much as you think. I have asked round."
 story lgdie|Golden die|TradeToken|A small golden die, wrapped in brown paper. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
 # --- end golden die ---
+# --- for two (coop.py) ---
+clear at 39 -13 r=8 all
+push at 39 -13 ground
+call lg_box x=0 y=0.26 z=0 w=0.44 h=0.72 d=1.4 al=cseb
+call lg_disc x=0 y=0.7 z=-0.5 d=0.34 t=0.5 al=csea tilt=90 yaw=0
+call lg_disc x=0 y=0.7 z=0.5 d=0.34 t=0.5 al=csea tilt=90 yaw=0
+call lg_box x=-0.019 y=0.869 z=0 w=0.9 h=0.12 d=8 al=csep yaw=90 tilt=-9
+call lg_box x=-3.24 y=0.429 z=0 w=0.8 h=0.02 d=1.3 al=cser yaw=90 tilt=-9
+call lg_box x=3.18 y=1.446 z=0 w=0.8 h=0.02 d=1.3 al=cseg yaw=90 tilt=-9
+place Camera_Point cseh at 0 0 y=0.75 yaw=0
+prop cseh obj.name=seesaw axis
+prop csep obj.name=seesaw
+prop csep beh.tilt=18
+prop csep beh.tiltTo=90
+prop csep beh.hinge=seesaw axis
+prop csep beh.moveTime=0.25
+prop csep beh.moveMode=switch
+prop cser obj.name=seesaw
+prop cser beh.tilt=18
+prop cser beh.tiltTo=90
+prop cser beh.hinge=seesaw axis
+prop cser beh.moveTime=0.25
+prop cser beh.moveMode=switch
+prop cseg obj.name=seesaw
+prop cseg beh.tilt=18
+prop cseg beh.tiltTo=90
+prop cseg beh.hinge=seesaw axis
+prop cseg beh.moveTime=0.25
+prop cseg beh.moveMode=switch
+place Zone_Trigger cslow at -3.3 0 y=0.9 yaw=0
+prop cslow obj.name=red end
+prop cslow zone.id=red end
+prop cslow zone.radius=1.1
+place Zone_Trigger cshigh at 3.3 0 y=2 yaw=0
+prop cshigh obj.name=green end
+prop cshigh zone.id=green end
+prop cshigh zone.radius=0.95
+prop cshigh if.enter=players|red end|1\nstate|seesaw|closed
+prop cshigh on.enter=signal||flown\nopen|seesaw\nsound||event:/exploring/utopia/wood_putdown\nshow|the throw\nwait|1\nhide|the throw\nwait|2.5\nclose|seesaw
+place Zone_Trigger csthrow at -3.3 0 y=1.2 yaw=0
+prop csthrow obj.name=the throw
+prop csthrow beh.hidden=1
+prop csthrow zone.radius=1.7
+prop csthrow zone.push=-0.30,1,0,0,13.5
+call lg_box x=5.55 y=0.11 z=3.15 w=1.6 h=0.32 d=0.5 al=csbx
+call lg_box x=5.55 y=0.245 z=2.65 w=1.6 h=0.59 d=0.5 al=csbx
+call lg_box x=5.55 y=0.38 z=2.15 w=1.6 h=0.86 d=0.5 al=csbx
+call lg_box x=5.55 y=0.515 z=1.65 w=1.6 h=1.13 d=0.5 al=csbx
+call lg_box x=5.55 y=0.65 z=1.15 w=1.6 h=1.4 d=0.5 al=csbx
+call lg_box x=5.55 y=0.785 z=0.65 w=1.6 h=1.67 d=0.5 al=csbx
+call lg_box x=5.55 y=0.92 z=0.15 w=1.6 h=1.94 d=0.5 al=csbx
+call lg_box x=5.55 y=1.055 z=-0.35 w=1.6 h=2.21 d=0.5 al=csbx
+call lg_box x=5.55 y=1.19 z=-0.85 w=1.6 h=2.48 d=0.5 al=csbx
+call lg_box x=5.55 y=2.4 z=-1.1 w=1.6 h=0.2 d=1 al=csbx
+call lg_box x=5.55 y=1.13 z=-1.35 w=1.6 h=2.36 d=0.5 al=csbx
+call lg_box x=3.275 y=5.55 z=0 w=0.45 h=0.7 d=0.5 al=csack
+call lg_box x=3.275 y=5.975 z=0 w=0.15 h=0.15 d=0.16 al=csack
+call lg_box x=3.275 y=6.675 z=0 w=0.07 h=1.25 d=0.06 al=csrope
+call lg_box x=0.05 y=7.4 z=0 w=6.9 h=0.2 d=0.2 al=cspole
+call lg_box x=-5.05 y=3.7 z=-1.6 w=0.2 h=7.6 d=0.2 al=cspole
+call lg_box x=-5.05 y=7.4 z=-0.8 w=0.2 h=0.2 d=1.8 al=cspole
+call lg_box x=-4.225 y=7.4 z=0 w=1.65 h=0.2 d=0.2 al=cspole
+call lg_box x=-2.99 y=4.8 z=0.55 w=0.06 h=5 d=0.06 al=csrope
+call lg_box x=-2.99 y=2.225 z=0.55 w=0.18 h=0.25 d=0.18 al=csgrip
+call lg_box x=-2.99 y=7.27 z=0.275 w=0.06 h=0.06 d=0.55 al=csrope
+prop csack obj.name=the sack
+prop csack beh.move=0,-3.3,0
+prop csack beh.moveTime=0.45
+prop csack beh.moveMode=switch
+prop csgrip obj.name=flour rope
+prop csgrip beh.use=Let go of the flour sack
+prop csgrip if.use=state|seesaw|closed\nplayers|red end|1
+prop csgrip on.use=message||Keep your knees together...\nwait|1\nopen|the sack\nwait|0.4\nsignal||flown\nopen|seesaw\nsound||event:/exploring/utopia/wood_putdown\nshow|the throw\nwait|1\nhide|the throw\nwait|2.5\nclose|seesaw\nclose|the sack
+prop csgrip else.use=message||First stand on the red end of the plank, and wait until it lies still.
+call lg_box x=-9.15 y=3 z=-1.75 w=0.22 h=6.4 d=0.22 al=cspole
+call lg_box x=-9.15 y=3 z=1.75 w=0.22 h=6.4 d=0.22 al=cspole
+call lg_box x=-5.65 y=3 z=-1.75 w=0.22 h=6.4 d=0.22 al=cspole
+call lg_box x=-5.65 y=3 z=1.75 w=0.22 h=6.4 d=0.22 al=cspole
+call lg_box x=-7.4 y=5.1 z=0 w=3.9 h=0.2 d=3.9 al=csdk
+call lg_box x=-9.25 y=6.1 z=0 w=0.1 h=0.1 d=3.5 al=cspole
+call lg_box x=-7.4 y=6.1 z=-1.8 w=3.5 h=0.1 d=0.1 al=cspole
+call lg_box x=-7.4 y=6.1 z=1.8 w=3.5 h=0.1 d=0.1 al=cspole
+place Loot_Chest csch at -8.5 -0.9 y=5.22 yaw=90
+loot csch TradeToken*4;TitaniumOre*3;Cooked_Shark*1;Glass*4
+prop csch note.title=What Goes Up
+place Block_Ladder_Tier3 cslad0 at -7.4 2.05 y=2.8 yaw=180
+place Block_Ladder_Tier3 cslad1 at -7.4 2.05 y=0.38 yaw=180
+prop cslad0 obj.name=the ladder down
+prop cslad0 beh.hidden=1
+prop cslad1 obj.name=the ladder down
+prop cslad1 beh.hidden=1
+place Zone_Trigger csup at -7.4 0 y=6 yaw=0
+prop csup zone.id=crows nest
+prop csup zone.radius=2.2
+prop csup on.enter=show|the ladder down
+pop
+call hw_note x=40 z=-17.4 yaw=0 al=cnote7
+note cnote7 The Great Leveller | ONE stands on the RED end.\nONE goes up the steps and JUMPS onto the GREEN end.\n\nThe first one is then somewhere else.\n\nHeavy people on green. We do not weigh anybody. You know who you are.\n\nALONE? Stand on the red end, and let go of the flour sack.\nPim (green) and Posy (red)
+call lg_paint al=cseb c=#39424d
+call lg_paint al=csea c=#c9a24a
+call lg_paint al=csep c=#e9dfc8
+call lg_paint al=cser c=#c8372d
+call lg_paint al=cseg c=#2f8f4e
+call lg_paint al=csbx c=#a57a4e
+call lg_paint al=csack c=#d9cba6
+call lg_paint al=csrope c=#b89a66
+call lg_paint al=cspole c=#7a5a3a
+call lg_paint al=csgrip c=#c8372d
+call lg_paint al=csdk c=#a57a4e
+# --- end for two ---
 save The Tin Moon Fair
