@@ -342,6 +342,8 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   invisible box many metres wide, which took the clicks on everything near it. Only a click on what you see counts.
 - **Fixed: hints in the quest editor's step rows ran out of their fields** (builders): the short hint is in the field, the
   whole one shows when you point at it.
+- **Fixed: flying into a selected zone turned the sky orange** (builders): the selection outline was drawn round the zone's
+  bubble too, so from inside it you could not see the fog, light or fireflies you had just chosen.
 - **Things built of several pieces can move as one** (`beh.phase`): a boat or swing of several objects that bobs, turns or
   moves back and forth keeps together when its pieces are given the same number.
 

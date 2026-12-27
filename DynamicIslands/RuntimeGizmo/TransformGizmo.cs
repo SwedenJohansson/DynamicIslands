@@ -796,6 +796,8 @@ namespace RuntimeGizmos
 				for(int i = 0; i < renderersBuffer.Count; i++)
 				{
 					Renderer render = renderersBuffer[i];
+					// (12-27: not a zone's bubble, its ring or its name: from inside a selected bubble the outline painted the whole sky orange)
+					if(render.name == DynamicIslands.Editor.ContentCatalog.MarkerOnly || render is ParticleSystemRenderer) continue;
 
 					if(!highlightedRenderers.Contains(render))
 					{
