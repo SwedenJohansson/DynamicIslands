@@ -323,6 +323,78 @@ namespace DynamicIslands.Editor
 		/// <summary>Raft's character it shows (null: the marker figure).</summary>
 		public SO_Character Character { get; private set; }
 
+		static readonly Dictionary<Texture, Material[]> ghostSkins = new Dictionary<Texture, Material[]>();
+		static Texture2D dull;
+
+		/// <summary>
+		/// A character made a ghost: pale, half see-through, with their face and clothes still to be seen, a faint light on them. (12-27: with the
+		/// ghost ship's looks, which only add light, a person came out as one bright shape without a face.)
+		/// </summary>
+		static void GhostLooks(GameObject go)
+		{
+			if (GhostShip.IsGhost(go)) return;
+			if (dull == null) { dull = new Texture2D(1, 1, TextureFormat.RGBA32, false, true); dull.SetPixel(0, 0, new Color(0f, 0f, 0f, 0.15f)); dull.Apply(); }
+			foreach (Renderer r in go.GetComponentsInChildren<Renderer>(true))
+			{
+				if (!(r is SkinnedMeshRenderer) && !(r is MeshRenderer)) continue;
+				Material[] was = r.sharedMaterials;
+				var now = new List<Material>();
+				Material before = null;
+				foreach (Material w in was)
+				{
+					Texture tex = w != null && w.HasProperty("_MainTex") && w.mainTexture != null ? w.mainTexture : Texture2D.whiteTexture;
+					Material[] skin;
+					if (!ghostSkins.TryGetValue(tex, out skin) || skin[0] == null)
+					{
+						Texture whole = Whole(tex);
+						Material front, m = GhostSkin.Make("GhostIslander", whole, null, dull, whole, out front);
+						m.color = new Color(0.66f, 0.88f, 0.92f, 0.52f);
+						if (m.HasProperty("_EmissionColor")) m.SetColor("_EmissionColor", new Color(0.12f, 0.34f, 0.36f));
+						if (front != null) front.SetFloat("_Cutoff", 0f);
+						ghostSkins[tex] = skin = new[] { m, front };
+					}
+					now.Add(skin[0]);
+					before = skin[1];
+				}
+				// (drawn first, it only marks the front, so the far side doesn't shine through; one more material than the mesh has parts draws its last part again)
+				if (before != null) now.Add(before);
+				r.sharedMaterials = now.ToArray();
+				r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+			}
+			GhostShip.FaintLight(go, 3.5f, 0.6f);
+		}
+
+		/// <summary>The picture itself, or a copy without holes when its fourth channel means something else than what is there.</summary>
+		static Texture Whole(Texture tex)
+		{
+			if (tex == Texture2D.whiteTexture) return tex;
+			RenderTexture was = RenderTexture.active;
+			RenderTexture small = RenderTexture.GetTemporary(32, 32, 0, RenderTextureFormat.ARGB32);
+			Graphics.Blit(tex, small);
+			RenderTexture.active = small;
+			var look = new Texture2D(32, 32, TextureFormat.RGBA32, false);
+			look.ReadPixels(new Rect(0, 0, 32, 32), 0, 0);
+			float a = 0f;
+			foreach (Color32 c in look.GetPixels32()) a += c.a / 255f / 1024f;
+			UnityEngine.Object.Destroy(look);
+			RenderTexture.active = was;
+			RenderTexture.ReleaseTemporary(small);
+			if (a > 0.9f) return tex;
+			int side = Mathf.Min(512, tex.width), high = Mathf.Min(512, tex.height);
+			RenderTexture big = RenderTexture.GetTemporary(side, high, 0, RenderTextureFormat.ARGB32);
+			Graphics.Blit(tex, big);
+			RenderTexture.active = big;
+			var copy = new Texture2D(side, high, TextureFormat.RGBA32, true) { name = "CI_GhostIslander" };
+			copy.ReadPixels(new Rect(0, 0, side, high), 0, 0);
+			Color32[] px = copy.GetPixels32();
+			for (int i = 0; i < px.Length; i++) px[i].a = 255;
+			copy.SetPixels32(px);
+			copy.Apply(true, true);
+			RenderTexture.active = was;
+			RenderTexture.ReleaseTemporary(big);
+			return copy;
+		}
+
 		void Start()
 		{
 			if (Body == null || Ref == null) return;
@@ -339,7 +411,7 @@ namespace DynamicIslands.Editor
 			m.transform.localPosition = Vector3.zero;
 			m.transform.localRotation = Quaternion.identity;
 			m.SetActive(true);
-			if (ObjectProps.Get(Ref.Props, Islanders.GhostProp) == "1") { try { GhostShip.MakeGhost(m); } catch (System.Exception x) { Debug.Log("[CUSTOM ISLANDS] An islander's ghost looks: " + x.Message); } }
+			if (ObjectProps.Get(Ref.Props, Islanders.GhostProp) == "1") { try { GhostLooks(m); } catch (System.Exception x) { Debug.Log("[CUSTOM ISLANDS] An islander's ghost looks: " + x.Message); } }
 			model = m;
 			Character = c;
 			string pose = Islanders.PoseOf(Ref.Props);
