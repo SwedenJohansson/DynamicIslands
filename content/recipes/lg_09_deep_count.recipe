@@ -3366,7 +3366,7 @@ place Reef_Barrel1 - at 29.02 2.38 ground sit
 place TP_Shelf01 - at -10.00 64.92 ground sit yaw=180
 place TP_Shelf01 - at -6.90 64.92 ground sit yaw=180
 place VP_MetalCrate03 - at -2.80 63.60 ground sit yaw=90
-place VP_MetalCrate04 - at 0.20 63.30 ground sit
+place VP_MetalCrate04 - at 3.60 63.30 ground sit
 place TP_Moontown_TarpCrate02 - at 6.40 63.40 ground sit yaw=5
 place "VG_DecorationPrefabBase_WorkshopStorage_1 Variant" - at 12.90 64.97 ground sit
 place Pallet - at 15.60 63.20 ground sit yaw=90
@@ -3377,8 +3377,8 @@ place TP_Moontown_TarpCrate01 - at -34.60 62.60 ground sit yaw=85
 place TP_Shelf01 - at -37.32 52.60 ground sit yaw=90
 place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at -37.37 55.20 ground sit yaw=270
 place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at -37.37 55.76 ground sit yaw=270
-place Workbench - at 42.80 44.20 ground sit yaw=270
-place "VG_DecorationPrefabBase_WorkshopStorage_3 Variant" - at 43.17 46.80 ground sit yaw=90
+place Workbench - at 42.80 47.40 ground sit yaw=270
+place "VG_DecorationPrefabBase_WorkshopStorage_3 Variant" - at 43.17 50.20 ground sit yaw=90
 place UT_CoveredCrate02 - at 42.10 32.40 ground sit yaw=90
 # container: Cargo of the Meridian
 place Loot_ChestSmall sunkbox1 at -16.02 203.72 h=-24.230 sit yaw=247

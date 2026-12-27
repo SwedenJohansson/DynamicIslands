@@ -6088,7 +6088,7 @@ place "VP_DecorationPrefabBase_Bookshelf Filled 1" - at -10.06 -79.26 h=34.650 s
 place "VP_DecorationPrefabBase_Bookshelf Filled 2" - at -10.06 -80.96 h=34.650 sit yaw=270
 place "VP_DecorationPrefabBase_Bookshelf Filled 3" - at -10.06 -82.66 h=34.650 sit yaw=270
 place Painting_05 - at -14.00 -76.37 h=35.850 sit
-place Placeable_WorldGlobe - at -16.58 -81.20 h=34.650 sit
+place Placeable_WorldGlobe - at -17.58 -83.80 h=34.650 sit
 place Sofa_01 - at -20.53 -83.40 h=34.650 sit yaw=270
 place LargePlant2 - at -20.02 -80.96 h=34.650 sit
 place Placeable_Clock_Fine - at -9.43 -85.20 h=34.650 sit yaw=270
@@ -6119,7 +6119,7 @@ place Placeable_Chair_Stool - at -2.30 -3.80 h=22.100 sit
 place Placeable_Bookpile - at 4.89 -4.90 h=22.100 sit yaw=30
 # the house: the bedroom
 place Placeable_Wardrobe - at -5.19 -3.45 h=26.000 sit yaw=90
-place "VP_DecorationPrefabBase_Bookshelf Filled 3" - at 5.10 3.94 h=26.000 sit yaw=270
+place Shelf_Empty_03 - at 5.85 2.90 h=26.000 sit yaw=270
 place Placeable_Rug_Round_Large - at -0.30 -0.70 h=26.020 sit
 place Placeable_ToyRobot - at 0.30 -1.20 h=26.000 sit yaw=200
 place Placeable_Storage_Medium - at -3.30 3.40 h=26.000 sit yaw=150
@@ -6132,10 +6132,8 @@ place Sofa_01 - at 5.79 -3.40 h=29.900 sit yaw=90
 place LargePlant2 - at 5.23 3.58 h=29.900 sit yaw=270
 place Placeable_Bookpile - at -1.91 -1.20 h=29.900 sit yaw=15
 place Placeable_Bookpile - at -2.11 -0.49 h=29.900 sit yaw=70
-place Tangaroa_ArtistKit_Easel1 - at -4.40 -4.90 h=29.900 sit yaw=40
 # the house: the roof
 place Bench_01 - at 3.60 2.80 h=33.800 sit yaw=250
-place LargePlant2 - at 5.18 4.94 h=33.800 sit
 place Flowerpot_02 - at -5.20 4.90 h=33.800 sit
 place Flowerpot_03 - at -5.20 -0.60 h=33.800 sit
 # --- end interiors ---

@@ -482,17 +482,16 @@ place Placeable_Clock_Basic - at -45.00 -41.77 h=15.050 sit yaw=180
 place Rug_03 - at -44.60 -46.60 h=15.070 sit
 place "VP_DecorationPrefabBase_Bookshelf Filled 2" - at -42.87 -45.46 h=15.050 sit yaw=270
 place Placeable_Cupboard_Large - at -42.37 -48.90 h=15.050 sit yaw=270
-place LargePlant2 - at -47.22 -48.36 h=15.050 sit
 # the Hall of Hours
 place Carpet_01 - at -3.00 24.60 h=20.070 sit
-place Bench_01 - at -5.60 25.90 h=20.050 sit yaw=180
-place Bench_01 - at -5.60 23.30 h=20.050 sit
-place Bench_01 - at -0.40 25.90 h=20.050 sit yaw=180
-place Bench_01 - at -0.40 23.30 h=20.050 sit
+place Bench_01 - at -5.85 21.03 h=20.050 sit
+place Bench_01 - at -1.85 21.03 h=20.050 sit
+place Bench_01 - at -1.10 28.97 h=20.050 sit yaw=180
+place Bench_01 - at 0.70 28.97 h=20.050 sit yaw=180
 place Placeable_Clock_Basic - at -7.80 20.79 h=20.050 sit
 place Placeable_Clock_Basic - at -3.90 20.79 h=20.050 sit
 place Placeable_Clock_Basic - at 0.20 20.79 h=20.050 sit
-place LargePlant1 - at -8.08 27.82 h=20.050 sit yaw=90
+place LargePlant2 - at -8.32 22.94 h=20.050 sit
 place LargePlant2 - at 2.18 28.64 h=20.050 sit
 place Placeable_Cupboard_Large - at 2.63 23.00 h=20.050 sit yaw=270
 place Placeable_Clock_Fine - at 2.59 22.20 h=20.683 sit yaw=270

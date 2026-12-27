@@ -2052,7 +2052,7 @@ place Placeable_Shelf_Wood - at 8.43 2.40 h=1.600 sit yaw=90
 place Placeable_Clock_Basic - at 12.40 4.73 h=1.600 sit yaw=180
 place Placeable_Cupboard_Small - at 13.69 0.35 h=1.600 sit yaw=270
 place Placeable_Candlestick - at 13.65 0.35 h=2.515 sit yaw=270
-place Placeable_Chair_Stool - at 13.40 1.45 h=1.600 sit
+place Placeable_Chair_Stool - at 13.75 1.30 h=1.600 sit
 place Placeable_FirewoodRack - at 8.54 0.58 h=1.600 sit yaw=90
 # the Pearls' house
 place Placeable_Cupboard_Small - at 64.81 -8.60 h=-9.150 sit yaw=90

@@ -3005,11 +3005,11 @@ place Reef_Barrel1 - at 1.62 14.78 h=37.600 sit
 place Placeable_Storage_Medium - at 4.90 23.40 h=37.600 sit yaw=180
 place Placeable_Clock_Basic - at 2.20 23.91 h=37.600 sit yaw=180
 # the kitchen
-place "VG_DecorationPrefabBase_SmallFridge Variant" - at 3.75 18.47 h=41.300 sit
+place Placeable_Clock_Basic - at 3.60 14.19 h=41.300 sit
 # Wren's bedroom
 place Placeable_Rug_Round_Large - at 4.40 18.60 h=45.220 sit
-place Placeable_Wardrobe - at 2.44 19.75 h=45.200 sit yaw=90
-place "VP_DecorationPrefabBase_Bookshelf Filled 2" - at 2.53 22.06 h=45.200 sit yaw=90
+place Placeable_Wardrobe - at 2.44 20.45 h=45.200 sit yaw=90
+place "VP_DecorationPrefabBase_Bookshelf Filled 2" - at 2.53 22.66 h=45.200 sit yaw=90
 place Placeable_ToyRobot - at 3.40 17.90 h=45.200 sit yaw=40
 place Placeable_Bookpile - at 5.29 19.40 h=45.200 sit yaw=25
 place Placeable_Figurine_Goat - at 2.23 17.16 h=45.200 sit yaw=60
