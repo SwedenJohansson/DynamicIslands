@@ -787,15 +787,25 @@ namespace RuntimeGizmos
 			AddTarget(target, false);
 		}
 
+		/// <summary>Whether all of a renderer's materials are drawn see-through (a glow, a flame, a pane of glass).</summary>
+		static bool SeeThrough(Renderer render)
+		{
+			Material[] ms = render.sharedMaterials;
+			return ms.Length > 0 && ms.All(m => m == null || m.renderQueue >= 2900);
+		}
+
 		void AddTargetHighlightedRenderers(Transform target)
 		{
 			if(target != null)
 			{
 				GetTargetRenderers(target, renderersBuffer);
+				bool anySolid = renderersBuffer.Any(r => !SeeThrough(r) && r.name != DynamicIslands.Editor.ContentCatalog.MarkerOnly);
 
 				for(int i = 0; i < renderersBuffer.Count; i++)
 				{
 					Renderer render = renderersBuffer[i];
+					// (12-27: nor a lantern's glow: the outline drew its flat square as a dark board over the lantern)
+					if(anySolid && SeeThrough(render)) continue;
 					// (12-27: not a zone's bubble, its ring or its name: from inside a selected bubble the outline painted the whole sky orange)
 					if(render.name == DynamicIslands.Editor.ContentCatalog.MarkerOnly || render is ParticleSystemRenderer) continue;
 
