@@ -152,7 +152,7 @@ place Zone_Trigger thronehallair at 0 -3 y=4.2
 place Zone_Atmosphere thronebubbles at 0 -3 y=4
 pop
 place Zone_Trigger gate at 0 10 h=-19
-place Creature_AnglerFish guardian at 6 10 h=-19
+place Creature_SeaSerpent guardian at 4 4 h=-17
 
 # ===== CHAPTER 4 - RISING ===================================================================================================
 # --- The risen crown of the tower, hidden until the crown lies on the altar: a fourth pipe on the drowned tower's top
@@ -334,13 +334,12 @@ prop thronehallair zone.air=1
 prop thronebubbles atmo.particles=bubbles
 prop thronebubbles zone.radius=3
 prop guardian creature.count=1
-prop guardian creature.size=2.4
-prop guardian creature.health=4
-prop guardian creature.damage=2
+prop guardian creature.size=1.2
+prop guardian creature.health=3.5
+prop guardian creature.damage=1.2
+prop guardian boss.phase=0.5
 prop guardian creature.respawn=0
 prop guardian creature.zone=gate
-prop guardian tint.color=#4a6a5a
-prop guardian tint.amount=0.5
 prop jellies creature.count=2
 prop jellies creature.respawn=0
 prop swordfish creature.count=1
@@ -376,7 +375,7 @@ step reach|sluice|1|Find the tide sluice and turn its wheel to open the inner ba
 step collect|story:crystal|3|Open the small chest in the inner basin's shrine for the third crystal
 # Chapter 3 - the gate
 step reach|gate|1|Find the crystal gate at the foot of the drowned tower
-step kill|Angler fish|1|Face the gate's guardian
+step kill|Sea serpent|1|Face the gate's guardian
 step reach|thronehall|1|Set the three crystals in the gate and swim into the throne hall
 step collect|story:crown|1|Open the chest on the drowned throne for the crown (breathe under the dome)
 # Chapter 4 - rising

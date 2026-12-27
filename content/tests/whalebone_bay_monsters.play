@@ -1,0 +1,13 @@
+# Whalebone Bay: the new monsters (CIPlay whalebone_bay_monsters): made by mon38plays.py from swap38.json
+island Whalebone Bay
+offset 0.5516 0.197
+weather Calm
+hour 12
+at 12.0 95.0 h=-6.0
+wait 4
+picture mon_whalebone_bay_1 12.0 -5.3 95.0 20.0 -6.5 95.0 aim=Sea_serpent light
+expect animals Sea serpent 1
+at 14.0 95.0 h=-6.2
+wait 6
+expect animalsmoved Sea serpent 1
+kill Sea serpent

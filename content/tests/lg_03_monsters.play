@@ -15,11 +15,25 @@ picture mon03_3 -4.7 +1.6 -97.0 -4.0 +0.8 -104.0 aim=Great_sea_turtle light
 at -45.7 -101.4
 wait 4
 picture mon03_4 -45.7 +1.6 -101.4 -48.0 +0.8 -108.0 aim=Storm_jelly light
+at -26.5 -14.0 h=-6.0
+wait 4
+picture mon03_5 -26.5 -4.3 -14.0 -75.0 -5.2 -13.0 aim=Sea_serpent light
 expect animals Hammer shrimp 1
 expect animals Swordfish 1
 expect animals Great sea turtle 1
 expect animals Storm jelly 1
+expect animals Sea serpent 1
+walk -27.2 -38.0 to -68.4 -41.9
+read One Passenger Too Many
+picture mon03_sign -68.3 +2.4 -44.6 -84.0 +1.2 -20.0 light
 kill Hammer shrimp
 kill Swordfish
 kill Great sea turtle
 kill Storm jelly
+kill Sea serpent
+expect message The long shape goes slack and
+walk -71.0 -42.6 to -83.0 -21.5
+picture mon03_box -81.0 +1.8 -18.0 -84.0 +0.4 -20.0 light
+openat -84.0 -20.0
+expect item TitaniumIngot 3
+walk -83.0 -21.5 to -71.0 -42.6

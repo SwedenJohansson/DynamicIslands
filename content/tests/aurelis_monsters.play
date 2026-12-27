@@ -14,5 +14,13 @@ expect animals Swordfish 1
 at 15.8 -4.2 h=-8.7
 wait 6
 expect animalsmoved Swordfish 1
+at 7.1 11.4 h=-16.5
+wait 4
+picture mon_aurelis_3 7.1 -15.8 11.4 4.0 -17.0 4.0 aim=Sea_serpent light
+expect animals Sea serpent 1
+at 6.3 9.5 h=-16.7
+wait 6
+expect animalsmoved Sea serpent 1
 kill Storm jelly
 kill Swordfish
+kill Sea serpent

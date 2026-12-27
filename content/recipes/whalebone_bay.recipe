@@ -32,6 +32,7 @@ end
 brush flatten at 32 40 r=16 s=20 frames=60 h=-12
 brush smooth at 32 40 r=22 s=10 frames=20
 brush flatten at 32 40 r=12 s=20 frames=40 h=-12
+brush flatten at 20 95 r=15 s=20 frames=60 h=-9.5
 brush flatten from 0 28 to 16 28 r=6 s=20 frames=60 h=-7
 brush flatten from 8.25 9 to 8.25 21 r=4 s=20 frames=40 h=-3
 # (the station's shelves: along the south shore and up the west shore; the beach for the old catcher)
@@ -116,6 +117,8 @@ place RT_Pipe - at 0.3 1.6 y=-1.4 yaw=0
 place RT_PipeDownStraight - at -0.73 2.2 y=2.0
 place RT_PipeDownStraight - at -0.73 2.2 y=4.2
 place Creature_PolarBear bears at 5.5 3.5 y=0.3
+place Creature_SeaSerpent serpent at 20 95 h=-6.5
+prop serpent creature.count=1
 place Zone_Trigger boilerhouse at 3.75 3 y=1.5
 pop
 # --- The coal store west of it (a lean-to of 2 x 2 cells, open to the shelf): a coal heap, sacks, the last sack -------
