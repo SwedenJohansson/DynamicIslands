@@ -142,7 +142,8 @@ namespace DynamicIslands
 			Vector3 back = me.transform.position, deep = CustomIslandSpawner.RaftPosition.Value + new Vector3(60f, -8f, 60f); var lost = new float[2];
 			for (int k = 0; k < 2; k++)
 			{
-				GearNaked(me); if (k == 1) GrWear(me, "DI_SerpentSuit", true); KeepAlive(me); PlayerMove.To(me, deep, ControllerType.Water); yield return new WaitForSeconds(1.5f);
+				GearNaked(me); if (k == 1) GrWear(me, "DI_SerpentSuit", true); KeepAlive(me); PlayerMove.To(me, deep, ControllerType.Water); // (measured once the breath really goes down: it can take a while after the move)
+				float full = me.Stats.stat_oxygen.Value, till = Time.time + 12f; while (Time.time < till && me.Stats.stat_oxygen.Value > full - 4f) { me.transform.position = new Vector3(me.transform.position.x, deep.y, me.transform.position.z); full = Mathf.Max(full, me.Stats.stat_oxygen.Value); yield return null; }
 				float was = me.Stats.stat_oxygen.Value, from = Time.time; while (Time.time - from < 8f) { me.transform.position = new Vector3(me.transform.position.x, deep.y, me.transform.position.z); yield return null; }
 				lost[k] = (was - me.Stats.stat_oxygen.Value) / (Time.time - from);
 			}

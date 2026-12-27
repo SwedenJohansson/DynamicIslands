@@ -13,7 +13,7 @@ namespace DynamicIslands.Editor
 		const int Joints = 18; const float Long = 0.40f, Ring = 0.95f;
 		readonly int head, jaw, crown, pL, pR, qL, qR; readonly int[] j = new int[Joints]; readonly Vector3 end = new Vector3(0f, 0f, -7.05f);
 		readonly Vector3[] at = new Vector3[Joints + 1]; readonly float[] under = new float[Joints]; int turn; readonly Gaze gaze = new Gaze();
-		float swim, slow, dive, bank, rise, coil, coiled, whip, leave = 1f; bool begun; Vector3 leftAt; Quaternion leftTurn = Quaternion.identity, rootTurn = Quaternion.identity; Vector3 root;
+		float swim, slow, dive, bank, rise, coil, coiled, whip, leave = 1f; bool begun; float seat, grip, squeeze; Vector3 leftAt; Quaternion leftTurn = Quaternion.identity, rootTurn = Quaternion.identity; Vector3 root;
 
 		public SerpentMoves(MonsterShape s) : base(s, new[]
 		{
@@ -23,7 +23,7 @@ namespace DynamicIslands.Editor
 			new MonsterAct("whip", new MonsterClip(2.5f).K("jaw", 0.5f, 10f, 0f, 0f).K("jaw", 1.3f, 14f, 0f, 0f).K("jaw", 1.8f, 4f, 0f, 0f), 1.42f),
 			new MonsterAct("coil", new MonsterClip(HoldEnds + 0.4f)
 				.K("*", 0.6f, -8f, 0f, 0f, 0f, 0.12f, -0.45f).K("*", 1.1f, -12f, 0f, 0f, 0f, 0.18f, -0.75f).K("*", 1.35f, 0f, 0f, 0f)
-				.K("jaw", 0.6f, 18f, 0f, 0f).K("jaw", 1.15f, 30f, 0f, 0f).K("jaw", 1.7f, 6f, 0f, 0f).K("jaw", 2.35f, 24f, 0f, 0f).K("jaw", 2.75f, 12f, 0f, 0f).K("jaw", 3.4f, 26f, 0f, 0f).K("jaw", 3.75f, 12f, 0f, 0f).K("jaw", 4.4f, 28f, 0f, 0f).K("jaw", 4.8f, 10f, 0f, 0f).K("head", 1.05f, -14f, 0f, 0f).K("head", 1.35f, 0f, 0f, 0f), 1.6f, 2.6f, 3.6f, 4.6f),
+				.K("jaw", 0.6f, 18f, 0f, 0f).K("jaw", 1.15f, 30f, 0f, 0f).K("jaw", 1.7f, 6f, 0f, 0f).K("jaw", 2.45f, 32f, 0f, 0f).K("jaw", 2.64f, -2f, 0f, 0f).K("jaw", 2.95f, 8f, 0f, 0f).K("jaw", 3.45f, 34f, 0f, 0f).K("jaw", 3.64f, -2f, 0f, 0f).K("jaw", 3.95f, 8f, 0f, 0f).K("jaw", 4.45f, 36f, 0f, 0f).K("jaw", 4.64f, -2f, 0f, 0f).K("head", 1.05f, -14f, 0f, 0f).K("head", 1.35f, 0f, 0f, 0f), 1.6f, 2.6f, 3.6f, 4.6f),
 			new MonsterAct("letgo", new MonsterClip(1.3f).K("jaw", 0.15f, 30f, 0f, 0f).K("jaw", 0.6f, 12f, 0f, 0f).K("head", 0.12f, -14f, 16f, 0f).K("head", 0.4f, -4f, -10f, 0f), 0.05f)
 		},
 		new MonsterClip(0.45f).K("head", 0.1f, -14f, 20f, 0f).K("jaw", 0.1f, 22f, 0f, 0f).K("*", 0.12f, 0f, 0f, 10f, 0f, 0f, -0.2f),
@@ -83,12 +83,17 @@ namespace DynamicIslands.Editor
 			// round a player; let go: from where its head is, on to where it swims
 			bool holds = Act == 2 && !Dead && ActTime > 1.2f && ActTime < HoldEnds; coil = Mathf.MoveTowards(coil, holds ? 1f : 0f, dt * (holds ? 5f : 1.9f));
 			if (holds) { coiled = Mathf.Min(windingLong, coiled + dt * Mathf.Lerp(6f, 12.5f, Smooth(1.2f, 1.6f, ActTime)) * Mathf.Clamp(0.12f + (windingLong - coiled) / 1.6f, 0.1f, 1f)); leave = 0f; } else if (coil <= 0f) coiled = 0f;
+			// it isn't still while it holds: loosens, slides back a little and sways, then drives round, pulls tight and snaps
+			grip = holds ? Smooth(windingLong - 1.6f, windingLong - 0.1f, coiled) : Mathf.MoveTowards(grip, 0f, dt * 2.5f); squeeze = 0f;
+			if (Act == 2) foreach (float h in Acts[2].Hits) if (h > 2f) squeeze = Mathf.Max(squeeze, Smooth(h - 0.24f, h, ActTime) * (1f - Smooth(h + 0.12f, h + 0.62f, ActTime)));
+			seat = coiled - 0.75f * grip * (1f - squeeze) * Smooth(1.9f, 2.35f, ActTime);
 			whip = Mathf.MoveTowards(whip, Act == 1 && !Dead && ActTime < 2.02f ? 1f : 0f, dt * 4f);
 			root = Vector3.zero; rootTurn = Quaternion.identity;
 			if (coil > 0f && coiled > 0f)
 			{
-				root = On(coiled); Vector3 way = On(coiled + 0.12f) - On(coiled - 0.12f); if (coiled > windingLong - 0.15f) way = On(windingLong) - On(windingLong - 0.3f); way.y *= 0.8f; Quaternion turn = Quaternion.LookRotation(way.normalized, Vector3.up); float on = Smooth(0.35f, 1.1f, coiled), done = Smooth(windingLong - 1.2f, windingLong, coiled);
+				root = On(seat); Vector3 way = On(seat + 0.12f) - On(seat - 0.12f); if (seat > windingLong - 0.15f) way = On(windingLong) - On(windingLong - 0.3f); way.y *= 0.8f; Quaternion turn = Quaternion.LookRotation(way.normalized, Vector3.up); float on = Smooth(0.35f, 1.1f, coiled), done = Mathf.Max(grip, Smooth(windingLong - 1.2f, windingLong, coiled));
 				turn = Quaternion.Slerp(turn, Quaternion.LookRotation(new Vector3(0f, 0.35f, 0f) - root, Vector3.up), done * 0.85f); rootTurn = Quaternion.Slerp(Quaternion.identity, turn, on);
+				Vector3 beside = rootTurn * Vector3.right, ahead = new Vector3(0f, 0.35f, 0f) - root; float sway = Wave(ActTime * 0.8f) * grip * (1f - squeeze); root += beside * (0.34f * sway) + Vector3.up * (0.14f * Wave(ActTime * 1.15f + 0.2f) * grip * (1f - squeeze)) + ahead.normalized * (0.42f * squeeze * grip); rootTurn = rootTurn * Quaternion.Euler(-9f * grip * (1f - squeeze) + 7f * squeeze * grip, -12f * sway, 14f * sway);
 				if (holds) { leftAt = root; leftTurn = rootTurn; leave = 0f; }
 			}
 			if (!holds && leave < 1f)
@@ -117,8 +122,8 @@ namespace DynamicIslands.Editor
 			float back = 0.25f + Long * i; to = Vector3.zero; up = Vector3.up;
 			if (coil > 0f && coiled > 0f)
 			{
-				float u = coiled - back; to = On(u); Vector3 off = to; off.y = 0f;
-				if (Act == 2) { float s = 0f; foreach (float h in Acts[2].Hits) if (h > 2f) s = Mathf.Max(s, Smooth(h - 0.45f, h, ActTime) * (1f - Smooth(h + 0.1f, h + 0.5f, ActTime))); if (to.z < 0.72f) to -= off * 0.16f * s; }
+				float u = seat - back; to = On(u); Vector3 off = to; off.y = 0f;
+				if (to.z < 0.72f) to += off * grip * (0.20f * (1f - squeeze) - 0.18f * squeeze); to.y += 0.10f * grip * Wave(ActTime * 0.9f - back * 0.30f);
 				up = (Vector3.up + off.normalized * 0.45f * Mathf.Clamp01(1.2f - to.z)).normalized; return Smooth(0f, 1f, coil) * Smooth(0.45f, 1.1f, u);
 			}
 			if (whip > 0f)
