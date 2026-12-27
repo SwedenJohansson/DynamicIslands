@@ -1963,17 +1963,14 @@ caveloot seatunnel dirt=1 mush=2 stone=0 vines=1 light=2 wet=1
 caveloot searoom dirt=2 mush=2 stone=0 vines=1 light=1 wet=1
 caveloot seatunnel2 dirt=1 mush=2 stone=0 vines=1 light=2 wet=1
 push at 0 0 h=0
-call lg_box x=-30.75 y=-7.55 z=82.9 w=0.3 h=5.7 d=0.68 al=weedb
-call lg_box x=-30.87 y=-7.375 z=83.52 w=0.3 h=6.05 d=0.68 al=weed
-call lg_box x=-30.75 y=-7.2 z=84.14 w=0.3 h=6.4 d=0.68 al=weedb
-call lg_box x=-30.87 y=-7.55 z=84.76 w=0.3 h=5.7 d=0.68 al=weed
-call lg_box x=-30.75 y=-7.375 z=85.38 w=0.3 h=6.05 d=0.68 al=weedb
-call lg_box x=-30.87 y=-7.2 z=86 w=0.3 h=6.4 d=0.68 al=weed
-call lg_box x=-30.75 y=-7.55 z=86.62 w=0.3 h=5.7 d=0.68 al=weedb
-call lg_box x=-30.87 y=-7.375 z=87.24 w=0.3 h=6.05 d=0.68 al=weed
-call lg_box x=-30.75 y=-7.2 z=87.86 w=0.3 h=6.4 d=0.68 al=weedb
-call lg_box x=-30.87 y=-7.55 z=88.48 w=0.3 h=5.7 d=0.68 al=weed
-call lg_box x=-30.75 y=-7.375 z=89.1 w=0.3 h=6.05 d=0.68 al=weedb
+call lg_box x=-30.87 y=-8.275 z=83.52 w=0.3 h=4.25 d=0.68 al=weed
+call lg_box x=-30.75 y=-8.175 z=84.14 w=0.3 h=4.45 d=0.68 al=weedb
+call lg_box x=-30.87 y=-8.375 z=84.76 w=0.3 h=4.05 d=0.68 al=weed
+call lg_box x=-30.75 y=-8.275 z=85.38 w=0.3 h=4.25 d=0.68 al=weedb
+call lg_box x=-30.87 y=-8.175 z=86 w=0.3 h=4.45 d=0.68 al=weed
+call lg_box x=-30.75 y=-8.375 z=86.62 w=0.3 h=4.05 d=0.68 al=weedb
+call lg_box x=-30.87 y=-8.275 z=87.24 w=0.3 h=4.25 d=0.68 al=weed
+call lg_box x=-30.75 y=-8.175 z=87.86 w=0.3 h=4.45 d=0.68 al=weedb
 place SeaVine3_klump weedv at -30.25 83.05 y=-10.45 yaw=0 scale=0.72
 place SeaVine3_klump weedv at -29.95 83.67 y=-10.45 yaw=77 scale=0.79
 place SeaVine3_klump weedv at -30.25 84.29 y=-10.45 yaw=154 scale=0.86
@@ -1984,6 +1981,14 @@ place SeaVine3_klump weedv at -30.25 86.77 y=-10.45 yaw=102 scale=0.72
 place SeaVine3_klump weedv at -29.95 87.39 y=-10.45 yaw=179 scale=0.79
 place SeaVine3_klump weedv at -30.25 88.01 y=-10.45 yaw=256 scale=0.86
 place SeaVine3_klump weedv at -29.95 88.63 y=-10.45 yaw=333 scale=0.72
+place SeaVine3_klump weedv at -30.5 83.6 y=-10.45 yaw=40 scale=0.74
+place SeaVine3_klump weedv at -30.5 84.24 y=-10.45 yaw=171 scale=0.82
+place SeaVine3_klump weedv at -30.5 84.88 y=-10.45 yaw=302 scale=0.66
+place SeaVine3_klump weedv at -30.5 85.52 y=-10.45 yaw=73 scale=0.74
+place SeaVine3_klump weedv at -30.5 86.16 y=-10.45 yaw=204 scale=0.82
+place SeaVine3_klump weedv at -30.5 86.8 y=-10.45 yaw=335 scale=0.66
+place SeaVine3_klump weedv at -30.5 87.44 y=-10.45 yaw=106 scale=0.74
+place SeaVine3_klump weedv at -30.5 88.08 y=-10.45 yaw=237 scale=0.82
 prop weed obj.name=curtain of weed
 prop weed beh.move=0,-7,0
 prop weed beh.moveTime=4
