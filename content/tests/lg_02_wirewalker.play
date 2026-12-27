@@ -86,6 +86,10 @@ where
 use bowmark
 wait 12
 expect step 19
+expect shown giftN
+use giftN
+wait 6
+expect shown bravo4
 open The Top Hat
 expect step 20
 expect story lgpiece02 1

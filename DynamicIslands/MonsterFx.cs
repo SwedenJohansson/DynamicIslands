@@ -230,10 +230,10 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>The ground shakes a little for a player standing near.</summary>
-		static void Shake(Vector3 at, float by)
+		internal static void Shake(Vector3 at, float by, float reach = 14f)
 		{
-			Camera c = Camera.main; if (c == null) return; float d = (c.transform.position - at).magnitude; if (d > 14f) return;
-			try { if (EZCameraShake.CameraShaker.Instance != null) EZCameraShake.CameraShaker.Instance.ShakeOnce(3.2f * by * (1f - d / 14f), 7f, 0.04f, 0.5f); } catch { }
+			Camera c = Camera.main; if (c == null) return; float d = (c.transform.position - at).magnitude; if (d > reach) return;
+			try { if (EZCameraShake.CameraShaker.Instance != null) EZCameraShake.CameraShaker.Instance.ShakeOnce(3.2f * by * (1f - d / reach), 7f, 0.04f, 0.5f); } catch { }
 		}
 
 		#endregion

@@ -339,4 +339,13 @@ clear at 26.15 13.43 r=1.5 only=TP_BigRock
 clear at -50.16 -42.91 r=1.5 only=TP_BigRock
 clear at -87.97 17.13 r=1.5 only=TP_BigRock
 
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# store
+place TP_Shelf01 - at 111.38 51.55 h=-13.983 sit yaw=270
+place Shelf_Empty_02 - at 108.56 49.19 h=-13.983 sit yaw=90
+place TP_Moontown_Barrel01 - at 108.91 52.56 h=-13.983 sit yaw=90
+place TP_Moontown_SealedCrate01 - at 109.00 50.57 h=-13.983 sit yaw=90
+place TP_Moontown_Barrel02 - at 108.92 48.07 h=-13.983 sit yaw=90
+place VP_MovingBox02 - at 109.49 49.28 h=-13.983 sit yaw=180
+# --- end of the furniture
 save Glacier Station

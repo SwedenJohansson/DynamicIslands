@@ -1446,6 +1446,14 @@ namespace DynamicIslands
 						Log("  " + verb + " " + what + ": " + count + " renderer(s)");
 						break;
 					}
+					case "fire":
+					{
+						// (12-27, pictures of a set piece: an object's event without its checks - "fire use bowlever")
+						IslandObjectRef fr = ScObjOf(playEntry, Rest(line, 2).Trim());
+						Check(ref ok, fr != null, "fire " + t[1] + " on '" + Rest(line, 2).Trim() + "'");
+						if (fr != null) Behaviours.Fire(playEntry, fr.Index, t[1], true, true);
+						break;
+					}
 					case "skipstep":
 					{
 						// (mode skips: Skip current quest step on this step, as a player stuck there would)

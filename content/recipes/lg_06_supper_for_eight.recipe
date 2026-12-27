@@ -212,6 +212,13 @@ brush smooth at 30 34.5 r=4 s=4 frames=30
 brush smooth at 30 38 r=4 s=4 frames=30
 brush smooth at 29 42 r=4 s=4 frames=30
 brush smooth at 28 46 r=4 s=4 frames=30
+# --- the haunted wing: the ground it stands on -----------------------------------------------------------------------------
+brush flatten from -22.2 7.6 to -22.2 28.6 r=4 s=20 frames=700 h=2.8
+brush flatten from -25 7.6 to -25 28.6 r=4 s=20 frames=700 h=2.8
+brush flatten from -28 7.6 to -28 28.6 r=4 s=20 frames=700 h=2.8
+brush flatten from -30.6 7.6 to -30.6 28.6 r=4 s=20 frames=700 h=2.8
+brush flatten from -22 1.6 to -20 1.6 r=2.4 s=20 frames=200 h=8.3
+brush flatten at -14.6 34.8 r=5.6 s=20 frames=400 h=9
 # --- the autumn wood -------------------------------------------------------------------------------------------------------
 brush grass at 0 0 r=74 s=10 frames=60
 brush grass at 0 22 r=30 s=10 frames=40
@@ -2364,7 +2371,7 @@ prop hedda3 obj.name=Hedda Smiling
 prop hedda3 islander.character=Elaine
 prop hedda3 islander.pose=stand
 prop hedda3 beh.hidden=1
-prop hedda3 talk.text=She is to have his pudding. Nineteen years we have laid that place, and wondered what he would have liked to say to us. It was not even for us. It was an ORDER.\n---\nI know whose hand that bird is. Everybody in this house knows. No, I am not going to tell you. You would spoil the ending.\n---\nKeep the spoon. Barnaby will want it on his board. And if you happen to meet somebody out there, in a yellow raincoat, ahead of you: say that there is pudding. There has always been pudding.
+prop hedda3 talk.text=She is to have his pudding. Nineteen years we have laid that place, and wondered what he would have liked to say to us. It was not even for us. It was an ORDER.\n---\nI know whose hand that bird is. Everybody in this house knows. No, I am not going to tell you. You would spoil the ending.\n---\nKeep the spoon. Barnaby will want it on his board. And if you happen to meet somebody out there, in a yellow raincoat, ahead of you: say that there is pudding. There has always been pudding.\n---\nAnd here. This is the key of the old wing, on the far side of the terrace. Forty books, and the last of them has no ending. The ones that I was careless with walk about in there, and one of them has begun to scream. I have never had the courage. You have come through a wall for a bowl of pudding. I think that you will do.
 pop
 # --- things to find: the vines, the shore, the sea -------------------------------------------------------------------------
 clear at 60 40 r=7
@@ -2548,8 +2555,1324 @@ step signal|bottle|1|Mrs. Marsh never dusts. Find the one bottle in the wine cel
 step open|The Eighth Guest's Box|1|Follow the passage behind the bottles, out under the hill. Somebody has a camp where it comes out, by the lake
 step signal|pagedone|1|Take the last corner back to the desk in the library, and lay it in its place
 step talk|Hedda Smiling|1|Mrs. Marsh has come in. Hear what she has to say
-quest done=They have eaten. There was pudding, and they left one on the cellar stairs. In the morning the bowl was clean.
+quest done=The old wing has a light in every window, and there is a waltz coming out of it, the whole of it, right to the end. Mrs. Marsh has put her pen away. In the kitchen the pudding bowl on the cellar stairs is clean.
 quest reward=Placeable_Recipe_VegetableSoup*1;Plank*10;Wool*4
+clear from -26 5 to -26 27 r=8.5 all only=(?i)tree|pine|birch|fir|bush|log|boulder|rock|flower|stump|berry|melon|mango|pineapple
+# --- the haunted wing: floors, walls, stairs -------------------------------------------------------------------------------
+push at -32 2 h=0
+call lg_box x=0.250 y=9.000 z=7.100 w=0.1 h=0.2 d=13.800 al=wboards
+call lg_box x=0.250 y=9.000 z=20.900 w=0.1 h=0.2 d=13.800 al=wboards
+call lg_box x=6.750 y=9.000 z=7.100 w=10.1 h=0.2 d=13.800 al=wboards
+call lg_box x=6.750 y=9.000 z=20.900 w=10.1 h=0.2 d=13.800 al=wboards
+call lg_box x=1 y=9 z=2.975 w=1.4 h=0.2 d=5.55 al=wboards
+call lg_box x=1 y=9 z=18.95 w=1.4 h=0.2 d=17.7 al=wboards
+call lg_box x=5.24 y=6 z=7.85 w=10.08 h=0.2 d=8.3 al=wboards
+call lg_box x=11.798 y=6 z=7.85 w=0.004 h=0.2 d=8.3 al=wboards
+call lg_box x=11.04 y=6 z=4.45 w=1.52 h=0.2 d=1.5 al=wboards
+call lg_box x=11.04 y=6 z=10.11 w=1.52 h=0.2 d=3.78 al=wboards
+call lg_box x=6 y=6 z=12.8 w=11.6 h=0.2 d=1.6 al=wboards
+call lg_box x=5.4 y=6 z=26.1 w=10.4 h=0.2 d=3.4 al=wboards
+call lg_box x=11.798 y=6 z=26.1 w=0.004 h=0.2 d=3.4 al=wboards
+call lg_box x=11.2 y=6 z=25.35 w=1.2 h=0.2 d=1.9 al=wboards
+call lg_box x=11.2 y=6 z=27.75 w=1.2 h=0.2 d=0.1 al=wboards
+call lg_box x=6 y=2.9 z=7.85 w=11.6 h=0.4 d=8.3 al=wstone
+call lg_box x=6 y=2.9 z=18.2 w=11.6 h=0.4 d=12.4 al=wparquet
+call lg_box x=5.9 y=2.9 z=26.1 w=11.8 h=0.4 d=3.4 al=wstone
+call lg_box x=2.800 y=12.100 z=7.100 w=5.2 h=0.2 d=13.800 al=wboards
+call lg_box x=2.800 y=12.100 z=20.900 w=5.2 h=0.2 d=13.800 al=wboards
+call lg_box x=9.200 y=12.100 z=7.100 w=5.2 h=0.2 d=13.800 al=wboards
+call lg_box x=9.200 y=12.100 z=20.900 w=5.2 h=0.2 d=13.800 al=wboards
+call lg_box x=6.000 y=12.100 z=6.550 w=1.2 h=0.2 d=12.700 al=wboards
+call lg_box x=6.000 y=12.100 z=19.250 w=1.2 h=0.2 d=12.700 al=wboards
+call lg_box x=6 y=12.1 z=27.4 w=1.2 h=0.2 d=0.8 al=wboards
+call lg_box x=6 y=7.2 z=0.1 w=12 h=9.6 d=0.2 al=wplaster
+call lg_box x=6 y=7.2 z=27.9 w=12 h=9.6 d=0.2 al=wplaster
+call lg_box x=0.100 y=2.750 z=6.550 w=0.2 h=0.7 d=12.700 al=wplaster
+call lg_box x=0.100 y=2.750 z=19.250 w=0.2 h=0.7 d=12.700 al=wplaster
+call lg_box x=0.098 y=2.9 z=26.3 w=0.204 h=0.408 d=1.4 al=wplaster
+call lg_box x=0.098 y=2.75 z=27.4 w=0.204 h=0.7 d=0.8 al=wplaster
+call lg_box x=0.100 y=6.000 z=6.550 w=0.2 h=5.8 d=12.700 al=wplaster
+call lg_box x=0.100 y=6.000 z=19.250 w=0.2 h=5.8 d=12.700 al=wplaster
+call lg_box x=0.1 y=7.1 z=26.3 w=0.2 h=3.6 d=1.4 al=wplaster
+call lg_box x=0.1 y=6 z=27.4 w=0.2 h=5.8 d=0.8 al=wplaster
+call lg_box x=0.1 y=10.45 z=7.65 w=0.2 h=3.1 d=14.9 al=wplaster
+call lg_box x=0.1 y=11.75 z=15.8 w=0.2 h=0.5 d=1.4 al=wplaster
+call lg_box x=0.1 y=10.45 z=22.15 w=0.2 h=3.1 d=11.3 al=wplaster
+call lg_box x=0.1 y=9.45 z=15.8 w=0.2 h=1.1 d=1.4 al=wplaster
+call lg_box x=11.900 y=5.650 z=7.100 w=0.2 h=6.5 d=13.800 al=wplaster
+call lg_box x=11.900 y=5.650 z=20.900 w=0.2 h=6.5 d=13.800 al=wplaster
+call lg_box x=11.9 y=10.45 z=1.25 w=0.2 h=3.1 d=2.1 al=wplaster
+call lg_box x=11.9 y=11.65 z=3 w=0.2 h=0.7 d=1.4 al=wplaster
+call lg_box x=11.900 y=10.450 z=9.725 w=0.2 h=3.1 d=12.050 al=wplaster
+call lg_box x=11.900 y=10.450 z=21.775 w=0.2 h=3.1 d=12.050 al=wplaster
+call lg_box x=11.9 y=9 z=3 w=0.2 h=0.2 d=1.4 al=wboards
+call lg_box x=6 y=5.65 z=3.6 w=11.6 h=6.5 d=0.2 al=wstone
+call lg_box x=5.1 y=10.55 z=1.1 w=0.16 h=2.9 d=1.8 al=winner
+call lg_box x=5.1 y=11.65 z=2.7 w=0.16 h=0.7 d=1.4 al=winner
+call lg_box x=5.1 y=10.55 z=5.7 w=0.16 h=2.9 d=4.6 al=winner
+call lg_box x=5.1 y=11.65 z=8.7 w=0.16 h=0.7 d=1.4 al=winner
+call lg_box x=5.1 y=10.55 z=11.35 w=0.16 h=2.9 d=3.9 al=winner
+call lg_box x=5.1 y=11.65 z=14 w=0.16 h=0.7 d=1.4 al=winner
+call lg_box x=5.1 y=10.55 z=17 w=0.16 h=2.9 d=4.6 al=winner
+call lg_box x=5.1 y=11.65 z=20 w=0.16 h=0.7 d=1.4 al=winner
+call lg_box x=5.1 y=10.55 z=22.45 w=0.16 h=2.9 d=3.5 al=winner
+call lg_box x=5.1 y=11.65 z=24.9 w=0.16 h=0.7 d=1.4 al=winner
+call lg_box x=5.1 y=10.55 z=26.7 w=0.16 h=2.9 d=2.2 al=winner
+call lg_box x=6.9 y=10.55 z=1.25 w=0.16 h=2.9 d=2.1 al=winner
+call lg_box x=6.9 y=11.65 z=3 w=0.16 h=0.7 d=1.4 al=winner
+call lg_box x=6.9 y=10.55 z=5.35 w=0.16 h=2.9 d=3.3 al=winner
+call lg_box x=6.9 y=11.65 z=7.7 w=0.16 h=0.7 d=1.4 al=winner
+call lg_box x=6.9 y=10.55 z=10.45 w=0.16 h=2.9 d=4.1 al=winner
+call lg_box x=6.9 y=11.65 z=13.2 w=0.16 h=0.7 d=1.4 al=winner
+call lg_box x=6.9 y=10.55 z=15.95 w=0.16 h=2.9 d=4.1 al=winner
+call lg_box x=6.9 y=11.65 z=18.7 w=0.16 h=0.7 d=1.4 al=winner
+call lg_box x=6.9 y=10.55 z=21.5 w=0.16 h=2.9 d=4.2 al=winner
+call lg_box x=6.9 y=11.65 z=24.3 w=0.16 h=0.7 d=1.4 al=winner
+call lg_box x=6.9 y=10.55 z=26.4 w=0.16 h=2.9 d=2.8 al=winner
+call lg_box x=2.61 y=10.55 z=5.5 w=4.82 h=2.9 d=0.16 al=winner
+call lg_box x=2.61 y=10.55 z=11.5 w=4.82 h=2.9 d=0.16 al=winner
+call lg_box x=2.61 y=10.55 z=17 w=4.82 h=2.9 d=0.16 al=winner
+call lg_box x=2.61 y=10.55 z=23 w=4.82 h=2.9 d=0.16 al=winner
+call lg_box x=9.39 y=10.55 z=5 w=4.82 h=2.9 d=0.16 al=winner
+call lg_box x=9.39 y=10.55 z=10.5 w=4.82 h=2.9 d=0.16 al=winner
+call lg_box x=9.39 y=10.55 z=16 w=4.82 h=2.9 d=0.16 al=winner
+call lg_box x=9.39 y=10.55 z=21.5 w=4.82 h=2.9 d=0.16 al=winner
+call lg_box x=5.1 y=7.5 z=6.55 w=0.16 h=2.8 d=5.7 al=winner
+call lg_box x=5.1 y=8.6 z=10.1 w=0.16 h=0.6 d=1.4 al=winner
+call lg_box x=5.1 y=7.5 z=11.36 w=0.16 h=2.8 d=1.12 al=winner
+call lg_box x=6.9 y=7.5 z=4.75 w=0.16 h=2.8 d=2.1 al=winner
+call lg_box x=6.9 y=8.6 z=6.5 w=0.16 h=0.6 d=1.4 al=winner
+call lg_box x=6.9 y=7.5 z=8.3 w=0.16 h=2.8 d=2.2 al=winner
+call lg_box x=6.9 y=8.6 z=10.1 w=0.16 h=0.6 d=1.4 al=winner
+call lg_box x=6.9 y=7.5 z=11.36 w=0.16 h=2.8 d=1.12 al=winner
+call lg_box x=9.39 y=7.5 z=8.3 w=4.82 h=2.8 d=0.16 al=winner
+call lg_box x=10.2 y=7.5 z=3.75 w=0.16 h=2.8 d=0.1 al=winner
+call lg_box x=10.2 y=8.65 z=4.5 w=0.16 h=0.5 d=1.4 al=winner
+call lg_box x=10.2 y=7.5 z=6.71 w=0.16 h=2.8 d=3.02 al=winner
+call lg_box x=2.75 y=7.5 z=12 w=5.1 h=2.8 d=0.16 al=winner
+call lg_box x=6 y=8.6 z=12 w=1.4 h=0.6 d=0.16 al=winner
+call lg_box x=9.25 y=7.5 z=12 w=5.1 h=2.8 d=0.16 al=winner
+call lg_box x=5.1 y=4.5 z=4.35 w=0.16 h=2.8 d=1.3 al=winner
+call lg_box x=5.1 y=5.6 z=5.7 w=0.16 h=0.6 d=1.4 al=winner
+call lg_box x=5.1 y=4.5 z=7.7 w=0.16 h=2.8 d=2.6 al=winner
+call lg_box x=5.1 y=5.6 z=9.7 w=0.16 h=0.6 d=1.4 al=winner
+call lg_box x=5.1 y=4.5 z=11.16 w=0.16 h=2.8 d=1.52 al=winner
+call lg_box x=6.9 y=4.5 z=6.8 w=0.16 h=2.8 d=6.2 al=winner
+call lg_box x=6.9 y=5.6 z=10.6 w=0.16 h=0.6 d=1.4 al=winner
+call lg_box x=6.9 y=4.5 z=11.61 w=0.16 h=2.8 d=0.62 al=winner
+call lg_box x=2.61 y=4.5 z=7.7 w=4.82 h=2.8 d=0.16 al=winner
+call lg_box x=2.7 y=4.5 z=12 w=5 h=2.8 d=0.16 al=winner
+call lg_box x=6 y=5.65 z=12 w=1.6 h=0.5 d=0.16 al=winner
+call lg_box x=9.3 y=4.5 z=12 w=5 h=2.8 d=0.16 al=winner
+call lg_box x=0.7 y=4.5 z=24.5 w=1 h=2.8 d=0.2 al=winner
+call lg_box x=1.9 y=5.6 z=24.5 w=1.4 h=0.6 d=0.2 al=winner
+call lg_box x=3.952 y=4.5 z=24.5 w=2.704 h=2.8 d=0.2 al=winner
+call lg_box x=6 y=5.548 z=24.5 w=1.4 h=0.704 d=0.2 al=winner
+call lg_box x=8.048 y=4.5 z=24.5 w=2.704 h=2.8 d=0.2 al=winner
+call lg_box x=10.1 y=5.6 z=24.5 w=1.4 h=0.6 d=0.2 al=winner
+call lg_box x=11.3 y=4.5 z=24.5 w=1 h=2.8 d=0.2 al=winner
+call lg_box x=3.5 y=4.5 z=26.2 w=0.2 h=2.8 d=3.2 al=winner
+call lg_box x=8.5 y=4.5 z=26.2 w=0.2 h=2.8 d=3.2 al=winner
+call lg_box x=1 y=8.72 z=9.915 w=1.4 h=0.26 d=0.37 al=woak
+call lg_box x=1 y=8.47 z=9.565 w=1.4 h=0.26 d=0.37 al=woak
+call lg_box x=1 y=8.22 z=9.215 w=1.4 h=0.26 d=0.37 al=woak
+call lg_box x=1 y=7.97 z=8.865 w=1.4 h=0.26 d=0.37 al=woak
+call lg_box x=1 y=7.72 z=8.515 w=1.4 h=0.26 d=0.37 al=woak
+call lg_box x=1 y=7.47 z=8.165 w=1.4 h=0.26 d=0.37 al=woak
+call lg_box x=1 y=7.22 z=7.815 w=1.4 h=0.26 d=0.37 al=woak
+call lg_box x=1 y=6.97 z=7.465 w=1.4 h=0.26 d=0.37 al=woak
+call lg_box x=1 y=6.72 z=7.115 w=1.4 h=0.26 d=0.37 al=woak
+call lg_box x=1 y=6.47 z=6.765 w=1.4 h=0.26 d=0.37 al=woak
+call lg_box x=1 y=6.22 z=6.415 w=1.4 h=0.26 d=0.37 al=woak
+call lg_box x=1.78 y=9.6 z=7.9 w=0.08 h=0.08 d=4.48 al=woak
+call lg_box x=1.78 y=10.1 z=7.9 w=0.08 h=0.08 d=4.48 al=woak
+call lg_box x=1.78 y=9.61 z=5.7 w=0.1 h=1.06 d=0.1 al=woak
+call lg_box x=1.78 y=9.61 z=7.9 w=0.1 h=1.06 d=0.1 al=woak
+call lg_box x=1.78 y=9.61 z=10.1 w=0.1 h=1.06 d=0.1 al=woak
+call lg_box x=1 y=9.6 z=5.68 w=1.48 h=0.08 d=0.08 al=woak
+call lg_box x=1 y=10.1 z=5.68 w=1.48 h=0.08 d=0.08 al=woak
+call lg_box x=0.3 y=9.61 z=5.68 w=0.1 h=1.06 d=0.1 al=woak
+call lg_box x=1.7 y=9.61 z=5.68 w=0.1 h=1.06 d=0.1 al=woak
+call lg_box x=1.74 y=7.55 z=7.95 w=4.801 h=0.09 d=0.09 al=woak yaw=90 roll=-35.676
+call lg_box x=11.04 y=5.72 z=5.375 w=1.52 h=0.26 d=0.35 al=woak
+call lg_box x=11.04 y=5.47 z=5.705 w=1.52 h=0.26 d=0.35 al=woak
+call lg_box x=11.04 y=5.22 z=6.035 w=1.52 h=0.26 d=0.35 al=woak
+call lg_box x=11.04 y=4.97 z=6.365 w=1.52 h=0.26 d=0.35 al=woak
+call lg_box x=11.04 y=4.72 z=6.695 w=1.52 h=0.26 d=0.35 al=woak
+call lg_box x=11.04 y=4.47 z=7.025 w=1.52 h=0.26 d=0.35 al=woak
+call lg_box x=11.04 y=4.22 z=7.355 w=1.52 h=0.26 d=0.35 al=woak
+call lg_box x=11.04 y=3.97 z=7.685 w=1.52 h=0.26 d=0.35 al=woak
+call lg_box x=11.04 y=3.72 z=8.015 w=1.52 h=0.26 d=0.35 al=woak
+call lg_box x=11.04 y=3.47 z=8.345 w=1.52 h=0.26 d=0.35 al=woak
+call lg_box x=11.04 y=3.22 z=8.675 w=1.52 h=0.26 d=0.35 al=woak
+call lg_box x=10.24 y=4.55 z=7.05 w=4.328 h=0.09 d=0.09 al=woak yaw=-90 roll=-40.314
+place Block_Ladder - at 6 26.88 y=9.1 yaw=0
+place Block_Ladder - at 6 26.88 y=10.3 yaw=0
+place Block_Ladder - at 11.2 26.42 y=3.1 yaw=180
+place Block_Ladder - at 11.2 26.42 y=4.3 yaw=180
+call lg_box x=6 y=6.6 z=13.55 w=11.48 h=0.08 d=0.08 al=woak
+call lg_box x=6 y=7.1 z=13.55 w=11.48 h=0.08 d=0.08 al=woak
+call lg_box x=0.3 y=6.61 z=13.55 w=0.1 h=1.06 d=0.1 al=woak
+call lg_box x=2.58 y=6.61 z=13.55 w=0.1 h=1.06 d=0.1 al=woak
+call lg_box x=4.86 y=6.61 z=13.55 w=0.1 h=1.06 d=0.1 al=woak
+call lg_box x=7.14 y=6.61 z=13.55 w=0.1 h=1.06 d=0.1 al=woak
+call lg_box x=9.42 y=6.61 z=13.55 w=0.1 h=1.06 d=0.1 al=woak
+call lg_box x=11.7 y=6.61 z=13.55 w=0.1 h=1.06 d=0.1 al=woak
+call lg_box x=6 y=6.6 z=24.46 w=11.48 h=0.08 d=0.08 al=woak
+call lg_box x=6 y=7.1 z=24.46 w=11.48 h=0.08 d=0.08 al=woak
+call lg_box x=0.3 y=6.61 z=24.46 w=0.1 h=1.06 d=0.1 al=woak
+call lg_box x=2.58 y=6.61 z=24.46 w=0.1 h=1.06 d=0.1 al=woak
+call lg_box x=4.86 y=6.61 z=24.46 w=0.1 h=1.06 d=0.1 al=woak
+call lg_box x=7.14 y=6.61 z=24.46 w=0.1 h=1.06 d=0.1 al=woak
+call lg_box x=9.42 y=6.61 z=24.46 w=0.1 h=1.06 d=0.1 al=woak
+call lg_box x=11.7 y=6.61 z=24.46 w=0.1 h=1.06 d=0.1 al=woak
+call lg_box x=10.52 y=6.6 z=27 w=0.08 h=0.08 d=1.48 al=woak
+call lg_box x=10.52 y=7.1 z=27 w=0.08 h=0.08 d=1.48 al=woak
+call lg_box x=10.52 y=6.61 z=26.3 w=0.1 h=1.06 d=0.1 al=woak
+call lg_box x=10.52 y=6.61 z=27.7 w=0.1 h=1.06 d=0.1 al=woak
+call lg_box x=0.5 y=4.5 z=13.42 w=0.24 h=2.8 d=0.24 al=wbeam
+call lg_box x=3.6 y=4.5 z=13.42 w=0.24 h=2.8 d=0.24 al=wbeam
+call lg_box x=8.4 y=4.5 z=13.42 w=0.24 h=2.8 d=0.24 al=wbeam
+call lg_box x=11.5 y=4.5 z=13.42 w=0.24 h=2.8 d=0.24 al=wbeam
+call lg_box x=6 y=5.75 z=24.477 w=11.6 h=0.3 d=0.254 al=wbeam
+call lg_box x=6 y=5.75 z=13.48 w=11.6 h=0.3 d=0.24 al=wbeam
+call lg_box x=0.32 y=6 z=15.6 w=0.24 h=5.8 d=0.4 al=wbeam
+call lg_box x=11.68 y=6 z=15.6 w=0.24 h=5.8 d=0.4 al=wbeam
+call lg_box x=6 y=8.75 z=15.6 w=11.6 h=0.3 d=0.24 al=wbeam
+call lg_box x=0.32 y=6 z=18.6 w=0.24 h=5.8 d=0.4 al=wbeam
+call lg_box x=11.68 y=6 z=18.6 w=0.24 h=5.8 d=0.4 al=wbeam
+call lg_box x=6 y=8.75 z=18.6 w=11.6 h=0.3 d=0.24 al=wbeam
+call lg_box x=0.32 y=6 z=21.6 w=0.24 h=5.8 d=0.4 al=wbeam
+call lg_box x=11.68 y=6 z=21.6 w=0.24 h=5.8 d=0.4 al=wbeam
+call lg_box x=6 y=8.75 z=21.6 w=11.6 h=0.3 d=0.24 al=wbeam
+# --- the haunted wing: the roof, the gables, the attic ---------------------------------------------------------------------
+call lg_box x=2.600 y=14.186 z=6.700 w=8.55 h=0.24 d=14.600 al=wslate roll=38
+call lg_box x=2.600 y=14.186 z=21.300 w=8.55 h=0.24 d=14.600 al=wslate roll=38
+call lg_box x=2.67 y=14.106 z=-0.62 w=8.55 h=0.4 d=0.16 al=wbeam roll=38
+call lg_box x=2.67 y=14.106 z=28.62 w=8.55 h=0.4 d=0.16 al=wbeam roll=38
+call lg_box x=3.38 y=14.881 z=4.2 w=1.3 h=0.06 d=0.9 al=wslateb roll=38
+call lg_box x=2.7 y=14.35 z=11.0 w=1.3 h=0.06 d=1.4 al=wslateb roll=38
+call lg_box x=2.05 y=13.842 z=17.5 w=1.3 h=0.06 d=0.8 al=wslateb roll=38
+call lg_box x=1.56 y=13.459 z=22.4 w=1.3 h=0.06 d=1.2 al=wslateb roll=38
+call lg_box x=9.400 y=14.186 z=6.700 w=8.55 h=0.24 d=14.600 al=wslate roll=-38
+call lg_box x=9.400 y=14.186 z=21.300 w=8.55 h=0.24 d=14.600 al=wslate roll=-38
+call lg_box x=9.33 y=14.106 z=-0.62 w=8.55 h=0.4 d=0.16 al=wbeam roll=-38
+call lg_box x=9.33 y=14.106 z=28.62 w=8.55 h=0.4 d=0.16 al=wbeam roll=-38
+call lg_box x=8.62 y=14.881 z=4.2 w=1.3 h=0.06 d=0.9 al=wslateb roll=-38
+call lg_box x=9.3 y=14.35 z=11.0 w=1.3 h=0.06 d=1.4 al=wslateb roll=-38
+call lg_box x=9.95 y=13.842 z=17.5 w=1.3 h=0.06 d=0.8 al=wslateb roll=-38
+call lg_box x=10.44 y=13.459 z=22.4 w=1.3 h=0.06 d=1.2 al=wslateb roll=-38
+call lg_box x=2.9 y=13.906 z=0.1 w=7.7 h=0.7 d=0.215 al=wplaster roll=38
+call lg_box x=2.9 y=13.906 z=27.9 w=7.7 h=0.7 d=0.215 al=wplaster roll=38
+call lg_box x=2.9 y=13.966 z=14 w=7.5 h=0.6 d=0.17 al=winner roll=38
+call lg_box x=9.1 y=13.906 z=0.1 w=7.7 h=0.7 d=0.215 al=wplaster roll=-38
+call lg_box x=9.1 y=13.906 z=27.9 w=7.7 h=0.7 d=0.215 al=wplaster roll=-38
+call lg_box x=9.1 y=13.966 z=14 w=7.5 h=0.6 d=0.17 al=winner roll=-38
+call lg_box x=6.000 y=16.870 z=6.690 w=0.5 h=0.3 d=14.620 al=wbeam
+call lg_box x=6.000 y=16.870 z=21.310 w=0.5 h=0.3 d=14.620 al=wbeam
+call lg_box x=6 y=12.17 z=0.1 w=11.565 h=0.34 d=0.2 al=wplaster
+call lg_box x=6 y=12.51 z=0.1 w=10.694 h=0.34 d=0.2 al=wplaster
+call lg_box x=6 y=12.85 z=0.1 w=9.824 h=0.34 d=0.2 al=wplaster
+call lg_box x=6 y=13.19 z=0.1 w=8.954 h=0.34 d=0.2 al=wplaster
+call lg_box x=6 y=13.53 z=0.1 w=8.083 h=0.34 d=0.2 al=wplaster
+call lg_box x=6 y=13.87 z=0.1 w=7.213 h=0.34 d=0.2 al=wplaster
+call lg_box x=6 y=14.21 z=0.1 w=6.343 h=0.34 d=0.2 al=wplaster
+call lg_box x=6 y=14.55 z=0.1 w=5.472 h=0.34 d=0.2 al=wplaster
+call lg_box x=6 y=14.89 z=0.1 w=4.602 h=0.34 d=0.2 al=wplaster
+call lg_box x=6 y=15.23 z=0.1 w=3.732 h=0.34 d=0.2 al=wplaster
+call lg_box x=6 y=15.57 z=0.1 w=2.861 h=0.34 d=0.2 al=wplaster
+call lg_box x=6 y=15.91 z=0.1 w=1.991 h=0.34 d=0.2 al=wplaster
+call lg_box x=6 y=16.25 z=0.1 w=1.121 h=0.34 d=0.2 al=wplaster
+call lg_box x=6 y=16.59 z=0.1 w=0.25 h=0.34 d=0.2 al=wplaster
+call lg_box x=2.759 y=12.27 z=14 w=5.082 h=0.14 d=0.16 al=winner
+call lg_box x=9.241 y=12.27 z=14 w=5.082 h=0.14 d=0.16 al=winner
+call lg_box x=2.976 y=12.51 z=14 w=4.647 h=0.34 d=0.16 al=winner
+call lg_box x=9.024 y=12.51 z=14 w=4.647 h=0.34 d=0.16 al=winner
+call lg_box x=3.194 y=12.85 z=14 w=4.212 h=0.34 d=0.16 al=winner
+call lg_box x=8.806 y=12.85 z=14 w=4.212 h=0.34 d=0.16 al=winner
+call lg_box x=3.412 y=13.19 z=14 w=3.777 h=0.34 d=0.16 al=winner
+call lg_box x=8.588 y=13.19 z=14 w=3.777 h=0.34 d=0.16 al=winner
+call lg_box x=3.629 y=13.53 z=14 w=3.342 h=0.34 d=0.16 al=winner
+call lg_box x=8.371 y=13.53 z=14 w=3.342 h=0.34 d=0.16 al=winner
+call lg_box x=3.847 y=13.87 z=14 w=2.907 h=0.34 d=0.16 al=winner
+call lg_box x=8.153 y=13.87 z=14 w=2.907 h=0.34 d=0.16 al=winner
+call lg_box x=4.064 y=14.21 z=14 w=2.471 h=0.34 d=0.16 al=winner
+call lg_box x=7.936 y=14.21 z=14 w=2.471 h=0.34 d=0.16 al=winner
+call lg_box x=6 y=14.55 z=14 w=5.472 h=0.34 d=0.16 al=winner
+call lg_box x=6 y=14.89 z=14 w=4.602 h=0.34 d=0.16 al=winner
+call lg_box x=6 y=15.23 z=14 w=3.732 h=0.34 d=0.16 al=winner
+call lg_box x=6 y=15.57 z=14 w=2.861 h=0.34 d=0.16 al=winner
+call lg_box x=6 y=15.91 z=14 w=1.991 h=0.34 d=0.16 al=winner
+call lg_box x=6 y=16.25 z=14 w=1.121 h=0.34 d=0.16 al=winner
+call lg_box x=6 y=16.59 z=14 w=0.25 h=0.34 d=0.16 al=winner
+call lg_box x=6 y=12.17 z=27.9 w=11.565 h=0.34 d=0.2 al=wplaster
+call lg_box x=6 y=12.51 z=27.9 w=10.694 h=0.34 d=0.2 al=wplaster
+call lg_box x=6 y=12.85 z=27.9 w=9.824 h=0.34 d=0.2 al=wplaster
+call lg_box x=6 y=13.19 z=27.9 w=8.954 h=0.34 d=0.2 al=wplaster
+call lg_box x=6 y=13.53 z=27.9 w=8.083 h=0.34 d=0.2 al=wplaster
+call lg_box x=6 y=13.87 z=27.9 w=7.213 h=0.34 d=0.2 al=wplaster
+call lg_box x=6 y=14.21 z=27.9 w=6.343 h=0.34 d=0.2 al=wplaster
+call lg_box x=6 y=14.55 z=27.9 w=5.472 h=0.34 d=0.2 al=wplaster
+call lg_box x=6 y=14.89 z=27.9 w=4.602 h=0.34 d=0.2 al=wplaster
+call lg_box x=6 y=15.23 z=27.9 w=3.732 h=0.34 d=0.2 al=wplaster
+call lg_box x=6 y=15.57 z=27.9 w=2.861 h=0.34 d=0.2 al=wplaster
+call lg_box x=6 y=15.91 z=27.9 w=1.991 h=0.34 d=0.2 al=wplaster
+call lg_box x=6 y=16.25 z=27.9 w=1.121 h=0.34 d=0.2 al=wplaster
+call lg_box x=6 y=16.59 z=27.9 w=0.25 h=0.34 d=0.2 al=wplaster
+call lg_box x=9.2 y=15.1 z=24.6 w=1.2 h=5.8 d=1.2 al=wbrick
+call lg_box x=9.2 y=18.125 z=24.6 w=1.4 h=0.25 d=1.4 al=wbeam
+call lg_box x=8.95 y=18.5 z=24.6 w=0.32 h=0.5 d=0.32 al=wbrick
+call lg_box x=9.45 y=18.5 z=24.6 w=0.32 h=0.5 d=0.32 al=wbrick
+# --- the haunted wing: stone foot, timbers, windows with boards ------------------------------------------------------------
+call lg_box x=-0.050 y=3.075 z=6.375 w=0.1 h=1.35 d=12.750 al=wstone
+call lg_box x=-0.050 y=3.075 z=19.125 w=0.1 h=1.35 d=12.750 al=wstone
+call lg_box x=-0.05 y=3.075 z=27.6 w=0.1 h=1.35 d=1 al=wstone
+call lg_box x=5.95 y=3.075 z=28.05 w=12.1 h=1.35 d=0.1 al=wstone
+call lg_box x=-0.04 y=7.198 z=0.06 w=0.08 h=9.604 d=0.26 al=wbeam
+call lg_box x=-0.04 y=7.875 z=3.55 w=0.08 h=8.25 d=0.26 al=wbeam
+call lg_box x=-0.04 y=7.875 z=7.05 w=0.08 h=8.25 d=0.26 al=wbeam
+call lg_box x=-0.04 y=7.875 z=10.5 w=0.08 h=8.25 d=0.26 al=wbeam
+call lg_box x=-0.04 y=7.875 z=13.9 w=0.08 h=8.25 d=0.26 al=wbeam
+call lg_box x=-0.04 y=7.875 z=17 w=0.08 h=8.25 d=0.26 al=wbeam
+call lg_box x=-0.04 y=7.875 z=20 w=0.08 h=8.25 d=0.26 al=wbeam
+call lg_box x=-0.04 y=7.875 z=24.5 w=0.08 h=8.25 d=0.26 al=wbeam
+call lg_box x=-0.04 y=7.875 z=27.94 w=0.08 h=8.25 d=0.26 al=wbeam
+call lg_box x=0.06 y=7.2 z=-0.04 w=0.26 h=9.6 d=0.08 al=wbeam
+call lg_box x=0.06 y=7.875 z=28.04 w=0.26 h=8.25 d=0.08 al=wbeam
+call lg_box x=3 y=7.2 z=-0.04 w=0.26 h=9.6 d=0.08 al=wbeam
+call lg_box x=3 y=7.875 z=28.04 w=0.26 h=8.25 d=0.08 al=wbeam
+call lg_box x=6 y=7.2 z=-0.04 w=0.26 h=9.6 d=0.08 al=wbeam
+call lg_box x=6 y=7.875 z=28.04 w=0.26 h=8.25 d=0.08 al=wbeam
+call lg_box x=9 y=7.2 z=-0.04 w=0.26 h=9.6 d=0.08 al=wbeam
+call lg_box x=9 y=7.875 z=28.04 w=0.26 h=8.25 d=0.08 al=wbeam
+call lg_box x=11.94 y=7.198 z=-0.04 w=0.26 h=9.604 d=0.08 al=wbeam
+call lg_box x=11.94 y=7.875 z=28.04 w=0.26 h=8.25 d=0.08 al=wbeam
+call lg_box x=12.04 y=10.525 z=0.2 w=0.08 h=2.95 d=0.26 al=wbeam
+call lg_box x=12.04 y=10.525 z=5.2 w=0.08 h=2.95 d=0.26 al=wbeam
+call lg_box x=12.04 y=10.525 z=9.6 w=0.08 h=2.95 d=0.26 al=wbeam
+call lg_box x=12.04 y=10.525 z=14.4 w=0.08 h=2.95 d=0.26 al=wbeam
+call lg_box x=12.04 y=10.5 z=18.6 w=0.08 h=3 d=0.26 al=wbeam
+call lg_box x=12.04 y=10.5 z=23.2 w=0.08 h=3 d=0.26 al=wbeam
+call lg_box x=12.04 y=10.5 z=27.94 w=0.08 h=3 d=0.26 al=wbeam
+call lg_box x=-0.050 y=8.990 z=7.000 w=0.1 h=0.26 d=14.000 al=wbeam
+call lg_box x=-0.050 y=8.990 z=21.000 w=0.1 h=0.26 d=14.000 al=wbeam
+call lg_box x=6 y=8.99 z=-0.05 w=12 h=0.26 d=0.1 al=wbeam
+call lg_box x=6 y=8.99 z=28.05 w=12 h=0.26 d=0.1 al=wbeam
+call lg_box x=-0.050 y=11.890 z=7.000 w=0.1 h=0.22 d=14.000 al=wbeam
+call lg_box x=-0.050 y=11.890 z=21.000 w=0.1 h=0.22 d=14.000 al=wbeam
+call lg_box x=6 y=11.89 z=-0.05 w=12 h=0.22 d=0.1 al=wbeam
+call lg_box x=6 y=11.89 z=28.05 w=12 h=0.22 d=0.1 al=wbeam
+call lg_box x=-0.05 y=5.99 z=6.95 w=0.1 h=0.26 d=13.9 al=wbeam
+call lg_box x=-0.05 y=5.99 z=26.25 w=0.1 h=0.26 d=3.5 al=wbeam
+call lg_box x=6 y=5.99 z=28.05 w=12 h=0.26 d=0.1 al=wbeam
+call lg_box x=12.050 y=11.890 z=7.000 w=0.1 h=0.22 d=14.000 al=wbeam
+call lg_box x=12.050 y=11.890 z=21.000 w=0.1 h=0.22 d=14.000 al=wbeam
+call lg_box x=0.1 y=10.65 z=1.6 w=0.25 h=1.62 d=1.32 al=wframe
+call lg_box x=0.1 y=10.65 z=1.6 w=0.29 h=1.4 d=1.1 al=wglass
+call lg_box x=0.1 y=10.65 z=1.6 w=0.31 h=1.38 d=1.08 al=wlit
+call lg_box x=0.1 y=10.65 z=1.6 w=0.34 h=1.4 d=0.07 al=wbar
+call lg_box x=0.1 y=10.65 z=1.6 w=0.34 h=0.07 d=1.1 al=wbar
+call lg_box x=-0.1 y=10.286 z=1.6 w=1.6 h=0.2 d=0.05 al=wplank yaw=90 roll=5
+call lg_box x=-0.1 y=11.014 z=1.6 w=1.6 h=0.2 d=0.05 al=wplank yaw=90 roll=9
+call lg_box x=0.1 y=10.65 z=4.1 w=0.25 h=1.62 d=1.32 al=wframe
+call lg_box x=0.1 y=10.65 z=4.1 w=0.29 h=1.4 d=1.1 al=wglass
+call lg_box x=0.1 y=10.65 z=4.1 w=0.31 h=1.38 d=1.08 al=wlit
+call lg_box x=0.1 y=10.65 z=4.1 w=0.34 h=1.4 d=0.07 al=wbar
+call lg_box x=0.1 y=10.65 z=4.1 w=0.34 h=0.07 d=1.1 al=wbar
+call lg_box x=-0.1 y=10.65 z=4.1 w=1.6 h=0.2 d=0.05 al=wplank yaw=90 roll=-7
+call lg_box x=0.1 y=10.65 z=12.9 w=0.25 h=1.62 d=1.32 al=wframe
+call lg_box x=0.1 y=10.65 z=12.9 w=0.29 h=1.4 d=1.1 al=wglass
+call lg_box x=0.1 y=10.65 z=12.9 w=0.31 h=1.38 d=1.08 al=wlit
+call lg_box x=0.1 y=10.65 z=12.9 w=0.34 h=1.4 d=0.07 al=wbar
+call lg_box x=0.1 y=10.65 z=12.9 w=0.34 h=0.07 d=1.1 al=wbar
+call lg_box x=0.1 y=10.65 z=18.4 w=0.25 h=1.62 d=1.32 al=wframe
+call lg_box x=0.1 y=10.65 z=18.4 w=0.29 h=1.4 d=1.1 al=wglass
+call lg_box x=0.1 y=10.65 z=18.4 w=0.31 h=1.38 d=1.08 al=wlit
+call lg_box x=0.1 y=10.65 z=18.4 w=0.34 h=1.4 d=0.07 al=wbar
+call lg_box x=0.1 y=10.65 z=18.4 w=0.34 h=0.07 d=1.1 al=wbar
+call lg_box x=-0.1 y=10.286 z=18.4 w=1.6 h=0.2 d=0.05 al=wplank yaw=90 roll=9
+call lg_box x=-0.1 y=11.014 z=18.4 w=1.6 h=0.2 d=0.05 al=wplank yaw=90 roll=-7
+call lg_box x=0.1 y=10.65 z=21.6 w=0.25 h=1.62 d=1.32 al=wframe
+call lg_box x=0.1 y=10.65 z=21.6 w=0.29 h=1.4 d=1.1 al=wglass
+call lg_box x=0.1 y=10.65 z=21.6 w=0.31 h=1.38 d=1.08 al=wlit
+call lg_box x=0.1 y=10.65 z=21.6 w=0.34 h=1.4 d=0.07 al=wbar
+call lg_box x=0.1 y=10.65 z=21.6 w=0.34 h=0.07 d=1.1 al=wbar
+call lg_box x=-0.1 y=10.65 z=21.6 w=1.6 h=0.2 d=0.05 al=wplank yaw=90 roll=-7
+call lg_box x=0.1 y=10.65 z=26.2 w=0.25 h=1.62 d=1.32 al=wframe
+call lg_box x=0.1 y=10.65 z=26.2 w=0.29 h=1.4 d=1.1 al=wglass
+call lg_box x=0.1 y=10.65 z=26.2 w=0.31 h=1.38 d=1.08 al=wlit
+call lg_box x=0.1 y=10.65 z=26.2 w=0.34 h=1.4 d=0.07 al=wbar
+call lg_box x=0.1 y=10.65 z=26.2 w=0.34 h=0.07 d=1.1 al=wbar
+call lg_box x=-0.1 y=10.286 z=26.2 w=1.6 h=0.2 d=0.05 al=wplank yaw=90 roll=5
+call lg_box x=-0.1 y=11.014 z=26.2 w=1.6 h=0.2 d=0.05 al=wplank yaw=90 roll=9
+call lg_box x=0.1 y=7.5 z=5.3 w=0.25 h=1.62 d=1.32 al=wframe
+call lg_box x=0.1 y=7.5 z=5.3 w=0.29 h=1.4 d=1.1 al=wglass
+call lg_box x=0.1 y=7.5 z=5.3 w=0.31 h=1.38 d=1.08 al=wlit
+call lg_box x=0.1 y=7.5 z=5.3 w=0.34 h=1.4 d=0.07 al=wbar
+call lg_box x=0.1 y=7.5 z=5.3 w=0.34 h=0.07 d=1.1 al=wbar
+call lg_box x=-0.1 y=7.136 z=5.3 w=1.6 h=0.2 d=0.05 al=wplank yaw=90 roll=5
+call lg_box x=-0.1 y=7.864 z=5.3 w=1.6 h=0.2 d=0.05 al=wplank yaw=90 roll=9
+call lg_box x=0.1 y=7.5 z=8.7 w=0.25 h=1.62 d=1.32 al=wframe
+call lg_box x=0.1 y=7.5 z=8.7 w=0.29 h=1.4 d=1.1 al=wglass
+call lg_box x=0.1 y=7.5 z=8.7 w=0.31 h=1.38 d=1.08 al=wlit
+call lg_box x=0.1 y=7.5 z=8.7 w=0.34 h=1.4 d=0.07 al=wbar
+call lg_box x=0.1 y=7.5 z=8.7 w=0.34 h=0.07 d=1.1 al=wbar
+call lg_box x=-0.1 y=7.5 z=8.7 w=1.6 h=0.2 d=0.05 al=wplank yaw=90 roll=9
+call lg_box x=0.1 y=7.5 z=10.9 w=0.25 h=1.62 d=1.32 al=wframe
+call lg_box x=0.1 y=7.5 z=10.9 w=0.29 h=1.4 d=1.1 al=wglass
+call lg_box x=0.1 y=7.5 z=10.9 w=0.31 h=1.38 d=1.08 al=wlit
+call lg_box x=0.1 y=7.5 z=10.9 w=0.34 h=1.4 d=0.07 al=wbar
+call lg_box x=0.1 y=7.5 z=10.9 w=0.34 h=0.07 d=1.1 al=wbar
+call lg_box x=-0.1 y=7.136 z=10.9 w=1.6 h=0.2 d=0.05 al=wplank yaw=90 roll=5
+call lg_box x=-0.1 y=7.864 z=10.9 w=1.6 h=0.2 d=0.05 al=wplank yaw=90 roll=9
+call lg_box x=0.1 y=4.7 z=5.7 w=0.25 h=0.82 d=1.12 al=wframe
+call lg_box x=0.1 y=4.7 z=5.7 w=0.29 h=0.6 d=0.9 al=wglass
+call lg_box x=0.1 y=4.7 z=5.7 w=0.31 h=0.58 d=0.88 al=wlit
+call lg_box x=0.1 y=4.7 z=5.7 w=0.34 h=0.6 d=0.07 al=wbar
+call lg_box x=0.1 y=4.7 z=5.7 w=0.34 h=0.07 d=0.9 al=wbar
+call lg_box x=-0.1 y=4.7 z=5.7 w=1.4 h=0.2 d=0.05 al=wplank yaw=90 roll=9
+call lg_box x=0.1 y=6.2 z=15.15 w=0.25 h=3.82 d=1.72 al=wframe
+call lg_box x=0.1 y=6.2 z=15.15 w=0.29 h=3.6 d=1.5 al=wglass
+call lg_box x=0.1 y=6.2 z=15.15 w=0.31 h=3.58 d=1.48 al=wlit
+call lg_box x=0.1 y=6.2 z=15.15 w=0.34 h=3.6 d=0.07 al=wbar
+call lg_box x=0.1 y=6.2 z=15.15 w=0.34 h=0.07 d=1.5 al=wbar
+call lg_box x=-0.1 y=4.328 z=15.15 w=2 h=0.2 d=0.05 al=wplank yaw=90 roll=9
+call lg_box x=-0.1 y=6.2 z=15.15 w=2 h=0.2 d=0.05 al=wplank yaw=90 roll=-7
+call lg_box x=-0.1 y=8.072 z=15.15 w=2 h=0.2 d=0.05 al=wplank yaw=90 roll=5
+call lg_box x=0.1 y=6.2 z=18.55 w=0.25 h=3.82 d=1.72 al=wframe
+call lg_box x=0.1 y=6.2 z=18.55 w=0.29 h=3.6 d=1.5 al=wglass
+call lg_box x=0.1 y=6.2 z=18.55 w=0.31 h=3.58 d=1.48 al=wlit
+call lg_box x=0.1 y=6.2 z=18.55 w=0.34 h=3.6 d=0.07 al=wbar
+call lg_box x=0.1 y=6.2 z=18.55 w=0.34 h=0.07 d=1.5 al=wbar
+call lg_box x=-0.1 y=5.264 z=18.55 w=2 h=0.2 d=0.05 al=wplank yaw=90 roll=-7
+call lg_box x=-0.1 y=7.136 z=18.55 w=2 h=0.2 d=0.05 al=wplank yaw=90 roll=5
+call lg_box x=0.1 y=6.2 z=21.95 w=0.25 h=3.82 d=1.72 al=wframe
+call lg_box x=0.1 y=6.2 z=21.95 w=0.29 h=3.6 d=1.5 al=wglass
+call lg_box x=0.1 y=6.2 z=21.95 w=0.31 h=3.58 d=1.48 al=wlit
+call lg_box x=0.1 y=6.2 z=21.95 w=0.34 h=3.6 d=0.07 al=wbar
+call lg_box x=0.1 y=6.2 z=21.95 w=0.34 h=0.07 d=1.5 al=wbar
+call lg_box x=-0.1 y=4.328 z=21.95 w=2 h=0.2 d=0.05 al=wplank yaw=90 roll=-7
+call lg_box x=-0.1 y=6.2 z=21.95 w=2 h=0.2 d=0.05 al=wplank yaw=90 roll=5
+call lg_box x=-0.1 y=8.072 z=21.95 w=2 h=0.2 d=0.05 al=wplank yaw=90 roll=9
+call lg_box x=2.6 y=10.65 z=0.1 w=1.32 h=1.62 d=0.25 al=wframe
+call lg_box x=2.6 y=10.65 z=0.1 w=1.1 h=1.4 d=0.29 al=wglass
+call lg_box x=2.6 y=10.65 z=0.1 w=1.08 h=1.38 d=0.31 al=wlit
+call lg_box x=2.6 y=10.65 z=0.1 w=0.07 h=1.4 d=0.34 al=wbar
+call lg_box x=2.6 y=10.65 z=0.1 w=1.1 h=0.07 d=0.34 al=wbar
+call lg_box x=2.6 y=10.286 z=-0.1 w=1.6 h=0.2 d=0.05 al=wplank roll=9
+call lg_box x=2.6 y=11.014 z=-0.1 w=1.6 h=0.2 d=0.05 al=wplank roll=-7
+call lg_box x=2.6 y=10.65 z=27.9 w=1.32 h=1.62 d=0.25 al=wframe
+call lg_box x=2.6 y=10.65 z=27.9 w=1.1 h=1.4 d=0.29 al=wglass
+call lg_box x=2.6 y=10.65 z=27.9 w=1.08 h=1.38 d=0.31 al=wlit
+call lg_box x=2.6 y=10.65 z=27.9 w=0.07 h=1.4 d=0.34 al=wbar
+call lg_box x=2.6 y=10.65 z=27.9 w=1.1 h=0.07 d=0.34 al=wbar
+call lg_box x=2.6 y=10.65 z=28.1 w=1.6 h=0.2 d=0.05 al=wplank roll=9
+call lg_box x=9.4 y=10.65 z=0.1 w=1.32 h=1.62 d=0.25 al=wframe
+call lg_box x=9.4 y=10.65 z=0.1 w=1.1 h=1.4 d=0.29 al=wglass
+call lg_box x=9.4 y=10.65 z=0.1 w=1.08 h=1.38 d=0.31 al=wlit
+call lg_box x=9.4 y=10.65 z=0.1 w=0.07 h=1.4 d=0.34 al=wbar
+call lg_box x=9.4 y=10.65 z=0.1 w=1.1 h=0.07 d=0.34 al=wbar
+call lg_box x=9.4 y=10.65 z=-0.1 w=1.6 h=0.2 d=0.05 al=wplank roll=9
+call lg_box x=9.4 y=10.65 z=27.9 w=1.32 h=1.62 d=0.25 al=wframe
+call lg_box x=9.4 y=10.65 z=27.9 w=1.1 h=1.4 d=0.29 al=wglass
+call lg_box x=9.4 y=10.65 z=27.9 w=1.08 h=1.38 d=0.31 al=wlit
+call lg_box x=9.4 y=10.65 z=27.9 w=0.07 h=1.4 d=0.34 al=wbar
+call lg_box x=9.4 y=10.65 z=27.9 w=1.1 h=0.07 d=0.34 al=wbar
+call lg_box x=9.4 y=10.286 z=28.1 w=1.6 h=0.2 d=0.05 al=wplank roll=9
+call lg_box x=9.4 y=11.014 z=28.1 w=1.6 h=0.2 d=0.05 al=wplank roll=-7
+call lg_box x=6 y=14 z=0.1 w=1.12 h=1.32 d=0.25 al=wframe
+call lg_box x=6 y=14 z=0.1 w=0.9 h=1.1 d=0.29 al=wglass
+call lg_box x=6 y=14 z=0.1 w=0.88 h=1.08 d=0.31 al=wlit
+call lg_box x=6 y=14 z=0.1 w=0.07 h=1.1 d=0.34 al=wbar
+call lg_box x=6 y=14 z=0.1 w=0.9 h=0.07 d=0.34 al=wbar
+call lg_box x=6 y=14 z=0.1 w=0.86 h=1.06 d=0.32 al=wattic
+call lg_box x=6 y=14 z=27.9 w=1.12 h=1.32 d=0.25 al=wframe
+call lg_box x=6 y=14 z=27.9 w=0.9 h=1.1 d=0.29 al=wglass
+call lg_box x=6 y=14 z=27.9 w=0.88 h=1.08 d=0.31 al=wlit
+call lg_box x=6 y=14 z=27.9 w=0.07 h=1.1 d=0.34 al=wbar
+call lg_box x=6 y=14 z=27.9 w=0.9 h=0.07 d=0.34 al=wbar
+call lg_box x=6 y=13.714 z=28.1 w=1.4 h=0.2 d=0.05 al=wplank roll=9
+call lg_box x=6 y=14.286 z=28.1 w=1.4 h=0.2 d=0.05 al=wplank roll=-7
+call lg_box x=6 y=7.5 z=27.9 w=1.72 h=1.72 d=0.25 al=wframe
+call lg_box x=6 y=7.5 z=27.9 w=1.5 h=1.5 d=0.29 al=wglass
+call lg_box x=6 y=7.5 z=27.9 w=1.48 h=1.48 d=0.31 al=wlit
+call lg_box x=6 y=7.5 z=27.9 w=0.07 h=1.5 d=0.34 al=wbar
+call lg_box x=6 y=7.5 z=27.9 w=1.5 h=0.07 d=0.34 al=wbar
+call lg_box x=6 y=7.11 z=28.1 w=2 h=0.2 d=0.05 al=wplank roll=9
+call lg_box x=6 y=7.89 z=28.1 w=2 h=0.2 d=0.05 al=wplank roll=-7
+call lg_box x=9.9 y=4.7 z=27.9 w=1.22 h=1.32 d=0.25 al=wframe
+call lg_box x=9.9 y=4.7 z=27.9 w=1 h=1.1 d=0.29 al=wglass
+call lg_box x=9.9 y=4.7 z=27.9 w=0.98 h=1.08 d=0.31 al=wlit
+call lg_box x=9.9 y=4.7 z=27.9 w=0.07 h=1.1 d=0.34 al=wbar
+call lg_box x=9.9 y=4.7 z=27.9 w=1 h=0.07 d=0.34 al=wbar
+call lg_box x=9.9 y=4.414 z=28.1 w=1.5 h=0.2 d=0.05 al=wplank roll=-7
+call lg_box x=9.9 y=4.986 z=28.1 w=1.5 h=0.2 d=0.05 al=wplank roll=5
+call lg_box x=11.9 y=10.6 z=7.7 w=0.25 h=1.62 d=1.32 al=wframe
+call lg_box x=11.9 y=10.6 z=7.7 w=0.29 h=1.4 d=1.1 al=wglass
+call lg_box x=11.9 y=10.6 z=7.7 w=0.31 h=1.38 d=1.08 al=wlit
+call lg_box x=11.9 y=10.6 z=7.7 w=0.34 h=1.4 d=0.07 al=wbar
+call lg_box x=11.9 y=10.6 z=7.7 w=0.34 h=0.07 d=1.1 al=wbar
+call lg_box x=12.1 y=10.236 z=7.7 w=1.6 h=0.2 d=0.05 al=wplank yaw=90 roll=5
+call lg_box x=12.1 y=10.964 z=7.7 w=1.6 h=0.2 d=0.05 al=wplank yaw=90 roll=9
+call lg_box x=11.9 y=10.6 z=12.8 w=0.25 h=1.62 d=1.32 al=wframe
+call lg_box x=11.9 y=10.6 z=12.8 w=0.29 h=1.4 d=1.1 al=wglass
+call lg_box x=11.9 y=10.6 z=12.8 w=0.31 h=1.38 d=1.08 al=wlit
+call lg_box x=11.9 y=10.6 z=12.8 w=0.34 h=1.4 d=0.07 al=wbar
+call lg_box x=11.9 y=10.6 z=12.8 w=0.34 h=0.07 d=1.1 al=wbar
+call lg_box x=12.1 y=9.872 z=12.8 w=1.6 h=0.2 d=0.05 al=wplank yaw=90 roll=-7
+call lg_box x=12.1 y=10.6 z=12.8 w=1.6 h=0.2 d=0.05 al=wplank yaw=90 roll=5
+call lg_box x=12.1 y=11.328 z=12.8 w=1.6 h=0.2 d=0.05 al=wplank yaw=90 roll=9
+call lg_box x=0.1 y=9.96 z=15.8 w=0.26 h=0.12 d=1.6 al=wframe
+call lg_box x=0.1 y=11.54 z=15.8 w=0.26 h=0.12 d=1.6 al=wframe
+call lg_box x=0.1 y=10.75 z=15.06 w=0.26 h=1.7 d=0.12 al=wframe
+call lg_box x=0.1 y=10.75 z=16.54 w=0.26 h=1.7 d=0.12 al=wframe
+call lg_box x=0.105 y=11.115 z=15.8 w=0.05 h=0.73 d=1.36 al=wglass
+call lg_box x=0.165 y=11.1 z=15.8 w=0.05 h=0.76 d=1.36 al=rupsash
+call lg_box x=0.168 y=10.75 z=15.8 w=0.065 h=0.06 d=1.36 al=rupsash
+call lg_box x=0.168 y=11.45 z=15.8 w=0.065 h=0.06 d=1.36 al=rupsash
+call lg_box x=0.165 y=10.4 z=15.8 w=0.05 h=0.76 d=1.36 al=rupshut
+call lg_box x=0.168 y=10.05 z=15.8 w=0.065 h=0.06 d=1.36 al=rupshut
+call lg_box x=0.168 y=10.75 z=15.8 w=0.065 h=0.06 d=1.36 al=rupshut
+call lg_box x=0.22 y=10.09 z=15.8 w=0.04 h=0.08 d=0.2 al=rupshut
+place "overgrowthIvy_medium Variant" wivy at -0.13 2.9 y=8.2 yaw=270
+place "overgrowthIvy_long_01 Variant" wivy at -0.13 6.4 y=8.9 yaw=270
+place "overgrowthIvy_round Variant" wivy at -0.13 9.6 y=10.2 yaw=270
+place "overgrowthIvy_medium Variant" wivy at -0.13 10 y=5.5 yaw=270
+place "overgrowthIvy_long_01 Variant" wivy at -0.13 12 y=8.6 yaw=270
+place "overgrowthIvy_medium Variant" wivy at -0.13 16.8 y=8.4 yaw=270
+place "overgrowthIvy_long_01 Variant" wivy at -0.13 20.1 y=11.4 yaw=270
+place "overgrowthIvy_medium Variant" wivy at -0.13 23.6 y=8 yaw=270
+place "overgrowthIvy_round Variant" wivy at -0.13 24.2 y=5.2 yaw=270
+place "overgrowthIvy_long_01 Variant" wivy at 1 -0.13 y=9.2 yaw=180
+place "overgrowthIvy_medium Variant" wivy at 7.4 -0.13 y=8.4 yaw=180
+place "overgrowthIvy_round Variant" wivy at 10.8 -0.13 y=10.9 yaw=180
+call lg_box x=12.65 y=8.825 z=7.525 w=1.3 h=0.45 d=17.05 al=flags
+call lg_box x=13.4 y=5.7 z=22.2 w=2.8 h=6.6 d=12.4 al=wstone
+call lg_box x=12.65 y=5.5 z=-0.4 w=1.3 h=6.2 d=1.2 al=wstone
+call lg_box x=-0.5 y=2.7 z=26.3 w=1 h=0.4 d=1.8 al=wstone
+pop
+place DeadTree1 - at -35.2 9.5 ground yaw=40 sit
+place DeadTree1 - at -35.6 21.5 ground yaw=200 sit
+push at -32 2 h=0
+# --- the haunted wing: its doors -------------------------------------------------------------------------------------------
+call lg_box x=11.9 y=10.2 z=3 w=0.1 h=2.2 d=1.4 al=wingdoor
+call lg_box x=11.9 y=9.695 z=3 w=0.14 h=0.79 d=1.04 al=wingdoorp
+call lg_box x=11.9 y=10.672 z=3 w=0.14 h=0.856 d=1.04 al=wingdoorp
+call lg_box x=11.9 y=10.156 z=3.59 w=0.156 h=0.088 d=0.06 al=wingdoork
+prop wingdoor obj.name=wingdoor
+prop wingdoor beh.move=0,0,1.42
+prop wingdoor beh.moveTime=2
+prop wingdoor beh.moveMode=switch
+prop wingdoorp obj.name=wingdoor
+prop wingdoorp beh.move=0,0,1.42
+prop wingdoorp beh.moveTime=2
+prop wingdoorp beh.moveMode=switch
+prop wingdoork obj.name=wingdoor
+prop wingdoork beh.move=0,0,1.42
+prop wingdoork beh.moveTime=2
+prop wingdoork beh.moveMode=switch
+call lg_box x=5.1 y=10.2 z=8.7 w=0.1 h=2.2 d=1.4 al=stairdoor
+call lg_box x=5.1 y=9.695 z=8.7 w=0.14 h=0.79 d=1.04 al=stairdoorp
+call lg_box x=5.1 y=10.672 z=8.7 w=0.14 h=0.856 d=1.04 al=stairdoorp
+call lg_box x=5.1 y=10.156 z=9.29 w=0.156 h=0.088 d=0.06 al=stairdoork
+prop stairdoor obj.name=stairdoor
+prop stairdoor beh.move=0,0,1.42
+prop stairdoor beh.moveTime=2
+prop stairdoor beh.moveMode=switch
+prop stairdoorp obj.name=stairdoor
+prop stairdoorp beh.move=0,0,1.42
+prop stairdoorp beh.moveTime=2
+prop stairdoorp beh.moveMode=switch
+prop stairdoork obj.name=stairdoor
+prop stairdoork beh.move=0,0,1.42
+prop stairdoork beh.moveTime=2
+prop stairdoork beh.moveMode=switch
+call lg_box x=6.9 y=10.2 z=24.3 w=0.1 h=2.2 d=1.4 al=studydoor
+call lg_box x=6.9 y=9.695 z=24.3 w=0.14 h=0.79 d=1.04 al=studydoorp
+call lg_box x=6.9 y=10.672 z=24.3 w=0.14 h=0.856 d=1.04 al=studydoorp
+call lg_box x=6.9 y=10.156 z=24.89 w=0.156 h=0.088 d=0.06 al=studydoork
+prop studydoor obj.name=studydoor
+prop studydoor beh.move=0,0,1.42
+prop studydoor beh.moveTime=2
+prop studydoor beh.moveMode=switch
+prop studydoorp obj.name=studydoor
+prop studydoorp beh.move=0,0,1.42
+prop studydoorp beh.moveTime=2
+prop studydoorp beh.moveMode=switch
+prop studydoork obj.name=studydoor
+prop studydoork beh.move=0,0,1.42
+prop studydoork beh.moveTime=2
+prop studydoork beh.moveMode=switch
+call lg_box x=5.1 y=4.2 z=9.7 w=0.1 h=2.2 d=1.4 al=cryptdoor
+call lg_box x=5.1 y=3.695 z=9.7 w=0.14 h=0.79 d=1.04 al=cryptdoorp
+call lg_box x=5.1 y=4.672 z=9.7 w=0.14 h=0.856 d=1.04 al=cryptdoorp
+call lg_box x=5.1 y=4.156 z=10.29 w=0.156 h=0.088 d=0.06 al=cryptdoork
+prop cryptdoor obj.name=cryptdoor
+prop cryptdoor beh.move=0,0,1.42
+prop cryptdoor beh.moveTime=2
+prop cryptdoor beh.moveMode=switch
+prop cryptdoorp obj.name=cryptdoor
+prop cryptdoorp beh.move=0,0,1.42
+prop cryptdoorp beh.moveTime=2
+prop cryptdoorp beh.moveMode=switch
+prop cryptdoork obj.name=cryptdoor
+prop cryptdoork beh.move=0,0,1.42
+prop cryptdoork beh.moveTime=2
+prop cryptdoork beh.moveMode=switch
+call lg_box x=0.1 y=4.2 z=26.3 w=0.1 h=2.2 d=1.4 al=gardendoor
+call lg_box x=0.1 y=3.695 z=26.3 w=0.14 h=0.79 d=1.04 al=gardendoorp
+call lg_box x=0.1 y=4.672 z=26.3 w=0.14 h=0.856 d=1.04 al=gardendoorp
+call lg_box x=0.1 y=4.156 z=26.89 w=0.156 h=0.088 d=0.06 al=gardendoork
+prop gardendoor obj.name=gardendoor
+prop gardendoor beh.move=0,0,1.42
+prop gardendoor beh.moveTime=2
+prop gardendoor beh.moveMode=switch
+prop gardendoorp obj.name=gardendoor
+prop gardendoorp beh.move=0,0,1.42
+prop gardendoorp beh.moveTime=2
+prop gardendoorp beh.moveMode=switch
+prop gardendoork obj.name=gardendoor
+prop gardendoork beh.move=0,0,1.42
+prop gardendoork beh.moveTime=2
+prop gardendoork beh.moveMode=switch
+prop gardendoor beh.move=0,0,-1.42
+prop gardendoorp beh.move=0,0,-1.42
+prop gardendoork beh.move=0,0,-1.42
+call lg_box x=12.06 y=9.75 z=3 w=1.9 h=0.2 d=0.05 al=wingplank yaw=90 roll=8
+call lg_box x=12.06 y=10.5 z=3 w=1.9 h=0.2 d=0.05 al=wingplank yaw=90 roll=-6
+prop wingplank obj.name=wingplank
+prop wingdoor beh.use=Unlock the old wing
+prop wingdoor if.use=quest|18\n!signal|wing
+prop wingdoor on.use=signal||wing\nhide|wingplank\nopen|wingdoor\nsound||event:/raft/door/door_squeal\njournal|The old wing|Mrs. Marsh has given me the key of the part of the house that has no lights in it. She says that the people in there are quite polite, and that some of the others are not. She did not say which others.\nmessage||The boards come off, and the door slides back into the wall as if somebody had pulled it from the other side. The air that comes out is much colder than the cellar.
+prop wingdoor else.use=message||Boards, and a card nailed to them, in Mrs. Marsh's hand: OUT OF SEASON. H.M.
+prop stairdoor beh.use=Open the door to the stairs
+prop stairdoor if.use=any\ncount|endings|>=4\nquest|20
+prop stairdoor on.use=open|stairdoor\nsound||event:/raft/door/door_squeal\nmessage||"AT LAST, sir!" shouts somebody downstairs. "Come down here where I can SEE you!"
+prop stairdoor else.use=message||Somebody is holding it shut from the other side. "NOT YET, SIR!" says a loud voice. "See to the CIVILIANS first! There are four of them up here!"
+prop studydoor beh.use=Unlock the study
+prop studydoor if.use=signal|studykey
+prop studydoor on.use=open|studydoor\nsound||event:/raft/door/door_squeal\nmessage||The toy key turns. It smells of ink in there, and of somebody who has not slept.
+prop studydoor else.use=message||Locked. A label hangs from the door knob: THE KEY LIVES WITH THE TOYS NOW. I AM NOT TO BE LET IN. H.M.
+prop cryptdoor beh.use=Unlock the crypt
+prop cryptdoor if.use=signal|cryptkey
+prop cryptdoor on.use=open|cryptdoor\nsound||event:/raft/door/door_squeal\nmessage||The key turns by itself, the last bit.
+prop cryptdoor else.use=message||Locked. Something behind it says "Shh", and it is not talking to you.
+prop wingdoorp beh.use=Unlock the old wing
+prop wingdoorp if.use=quest|18\n!signal|wing
+prop wingdoorp on.use=signal||wing\nhide|wingplank\nopen|wingdoor\nsound||event:/raft/door/door_squeal\njournal|The old wing|Mrs. Marsh has given me the key of the part of the house that has no lights in it. She says that the people in there are quite polite, and that some of the others are not. She did not say which others.\nmessage||The boards come off, and the door slides back into the wall as if somebody had pulled it from the other side. The air that comes out is much colder than the cellar.
+prop wingdoorp else.use=message||Boards, and a card nailed to them, in Mrs. Marsh's hand: OUT OF SEASON. H.M.
+prop stairdoorp beh.use=Open the door to the stairs
+prop stairdoorp if.use=any\ncount|endings|>=4\nquest|20
+prop stairdoorp on.use=open|stairdoor\nsound||event:/raft/door/door_squeal\nmessage||"AT LAST, sir!" shouts somebody downstairs. "Come down here where I can SEE you!"
+prop stairdoorp else.use=message||Somebody is holding it shut from the other side. "NOT YET, SIR!" says a loud voice. "See to the CIVILIANS first! There are four of them up here!"
+prop studydoorp beh.use=Unlock the study
+prop studydoorp if.use=signal|studykey
+prop studydoorp on.use=open|studydoor\nsound||event:/raft/door/door_squeal\nmessage||The toy key turns. It smells of ink in there, and of somebody who has not slept.
+prop studydoorp else.use=message||Locked. A label hangs from the door knob: THE KEY LIVES WITH THE TOYS NOW. I AM NOT TO BE LET IN. H.M.
+prop cryptdoorp beh.use=Unlock the crypt
+prop cryptdoorp if.use=signal|cryptkey
+prop cryptdoorp on.use=open|cryptdoor\nsound||event:/raft/door/door_squeal\nmessage||The key turns by itself, the last bit.
+prop cryptdoorp else.use=message||Locked. Something behind it says "Shh", and it is not talking to you.
+prop gardendoor beh.use=Try the garden door
+prop gardendoor on.use=message||It is bolted on the inside.
+call lg_box x=0.235 y=4.15 z=26.3 w=0.07 h=0.1 d=0.8 al=gardenbolt
+prop gardenbolt obj.name=gardenbolt
+prop gardenbolt beh.use=Draw the bolt
+prop gardenbolt on.use=open|gardendoor\nhide|gardenbolt\nsound||event:/raft/door/door_squeal\nmessage||The bolt has rusted, but it gives. Fresh air, and the way out to the garden on the lake side.
+# --- the haunted wing: the vestibule and the morning room ------------------------------------------------------------------
+call lg_box x=10.6 y=9.76 z=4.5 w=1.2 h=0.08 d=0.6 al=woak
+place Note_Paper wingnote at 10.6 4.45 y=9.94 drop yaw=0
+call lg_box x=10.035 y=9.41 z=4.235 w=0.07 h=0.62 d=0.07 al=woak
+call lg_box x=10.035 y=9.41 z=4.765 w=0.07 h=0.62 d=0.07 al=woak
+call lg_box x=11.165 y=9.41 z=4.235 w=0.07 h=0.62 d=0.07 al=woak
+call lg_box x=11.165 y=9.41 z=4.765 w=0.07 h=0.62 d=0.07 al=woak
+place Story_Islander stranger at 2 3.9 y=9.1 yaw=120
+prop stranger obj.name=The Stranger
+prop stranger islander.character=Johnny
+prop stranger islander.pose=stand
+prop stranger talk.text=Do come in. I would tell you my name, but she never thought of one. Book Twelve. I come in on page nine and ask the way to the station, and on page eleven I am dead.\n---\nA STRANGER, it says on my stone. You can't think what it is like, nobody ever knowing whom to pass the salt to.\n> What would you like to be called?\n> Your name is Ambrose Lark.
+prop stranger on.choice1=message||"Anything. Anything at all. She keeps a list of the names that she never used. It is in her study, at the end of the corridor, and she has locked herself out of it. The key went to live in the nursery."
+prop stranger if.choice2=signal|larkname\n!signal|stranger
+prop stranger on.choice2=signal||stranger\ncount|endings|+1\njournal|The Stranger, Book Twelve|His name is Ambrose Lark. It was on her list all the time, with a note beside it: too nice, nobody would believe that he was dead.\nmessage||"Ambrose Lark," he says, and again, more slowly, to see how it sits. Then he shakes your hand, which is like putting it into a cold bath. "How do you do. AMBROSE LARK." One ending.
+prop stranger else.choice2=message||He would like to believe you. "But it has to come from her own list," he says, "or it will not stay on."
+# --- the haunted wing: Sir Rupert's bedroom, the bathroom ------------------------------------------------------------------
+place Story_Islander rupert at 3.3 15.9 y=9.1 yaw=270
+prop rupert obj.name=Sir Rupert
+prop rupert islander.character=Rouhi
+prop rupert islander.pose=stand
+prop rupert talk.text=Would you be so good as to shut that window? I always sleep with one open. In Book One somebody comes in by it. Every time that anybody READS Book One, somebody comes in by it.\n---\nIt will not stay down. She took the bolt out in chapter three, so that it would work. I heard it go down the bath, two doors along.
+prop rupsash obj.name=rupsash
+prop rupsash beh.use=Shut the window
+prop rupsash if.use=signal|rupbolt
+prop rupsash on.use=hide|rupsash\nshow|rupshut\nsignal||rupert\ncount|endings|+1\nsound||event:/exploring/obstacles/tangaroa/baydoor_gate\njournal|Sir Rupert, Book One|He would have a window open. It is shut now, and bolted, with all four screws. Somebody rattled it from outside for a while, and then went away and was somebody in another book.\nmessage||Down it goes, and the bolt goes home. Outside, something that was half way up the ivy says a word that is not in any of the books, and climbs down again. "Good NIGHT," says Sir Rupert. One ending.
+prop rupsash else.use=message||Down it comes, and up it slides again, as soon as you let go. There are four small holes in the frame, where a bolt should be.
+prop rupshut obj.name=rupshut
+prop rupshut beh.hidden=1
+call lg_box x=2.675 y=9.35 z=26.6 w=0.25 h=0.06 d=0.1 al=rupbolt
+call lg_box x=2.63 y=9.405 z=26.6 w=0.06 h=0.05 d=0.1 al=rupbolt
+prop rupbolt obj.name=rupbolt
+prop rupbolt col.mode=box
+prop rupbolt beh.use=Take the window bolt out of the bath
+prop rupbolt on.use=hide|rupbolt\nsignal||rupbolt\nlight|group:gwbath|off\nmessage||A brass window bolt, and four screws. Then the light goes out, and the plug hole says, quite clearly: "Mine."\nwait|3\nlight|group:gwbath|on
+# --- the haunted wing: the music room - who poisoned Lady Agatha -----------------------------------------------------------
+place Story_Islander agatha at 2.2 18.3 y=9.1 yaw=60
+prop agatha obj.name=Lady Agatha
+prop agatha islander.character=Maya
+prop agatha islander.pose=stand
+prop agatha talk.text=Somebody put something in my tea. In this room, at five o'clock, in Book Seven. I never saw who. My parrot did, and she had to write a whole other book to get rid of HIM.\n---\nHe still says it, over and over. Nobody has ever listened to him. The four of them hang there on the wall. Point at the right one, dear, and I shall be able to put this cup down.
+call lg_box x=4.42 y=9.775 z=18.1 w=0.07 h=1.35 d=0.07 al=wbeam
+call lg_box x=4.42 y=10.475 z=18.1 w=0.07 h=0.05 d=0.56 al=wbeam
+call lg_disc x=4.42 y=9.12 z=18.1 d=0.5 t=0.04 al=wbeam tilt=0 yaw=0
+call lg_box x=4.42 y=10.68 z=18.1 w=0.34 h=0.16 d=0.17 al=parrot roll=-68
+call lg_box x=4.55 y=10.5 z=18.1 w=0.36 h=0.05 d=0.08 al=parrot roll=-62
+call lg_box x=4.34 y=10.875 z=18.1 w=0.14 h=0.15 d=0.15 al=parrothead
+call lg_box x=4.23 y=10.855 z=18.1 w=0.08 h=0.07 d=0.05 al=parrotbeak
+prop parrot obj.name=parrot
+prop parrot beh.use=Listen to the parrot
+prop parrot on.use=message||"TWO LUMPS for ME!" screams the parrot. "None for YOU, dear! TWO LUMPS for ME! Drink it while it is HOT!"
+prop parrothead obj.name=parrot
+prop parrothead beh.use=Listen to the parrot
+prop parrothead on.use=message||"TWO LUMPS for ME!" screams the parrot. "None for YOU, dear! TWO LUMPS for ME! Drink it while it is HOT!"
+prop parrotbeak obj.name=parrot
+prop parrotbeak beh.use=Listen to the parrot
+prop parrotbeak on.use=message||"TWO LUMPS for ME!" screams the parrot. "None for YOU, dear! TWO LUMPS for ME! Drink it while it is HOT!"
+call lg_box x=0.75 y=10.65 z=22.88 w=0.8 h=1.1 d=0.08 al=porvicar
+call lg_box x=0.75 y=10.65 z=22.835 w=0.66 h=0.96 d=0.03 al=porback
+call lg_box x=0.75 y=10.385 z=22.81 w=0.48 h=0.43 d=0.04 al=porvicarc
+call lg_box x=0.75 y=10.54 z=22.788 w=0.1 h=0.16 d=0.025 al=porvicart
+call lg_disc x=0.75 y=10.78 z=22.8 d=0.3 t=0.04 al=porface tilt=90 yaw=0
+prop porvicarc col.mode=none
+prop porvicart col.mode=none
+prop porvicar obj.name=porvicar
+prop porvicar col.mode=box
+prop porvicar beh.use=Accuse the vicar
+prop porvicar on.use=light|group:gwmusic|off\nwait|2\nlight|group:gwmusic|on\nmessage||The VICAR. He looks down at you as if you had come in late. The lamps go out, and come on again, and Lady Agatha sighs. "No, dear. Not that one. Do listen to the bird."
+call lg_box x=1.87 y=10.65 z=22.88 w=0.8 h=1.1 d=0.08 al=pornephew
+call lg_box x=1.87 y=10.65 z=22.835 w=0.66 h=0.96 d=0.03 al=porback
+call lg_box x=1.87 y=10.385 z=22.81 w=0.48 h=0.43 d=0.04 al=pornephewc
+call lg_box x=1.87 y=10.54 z=22.788 w=0.1 h=0.16 d=0.025 al=pornephewt
+call lg_disc x=1.87 y=10.78 z=22.8 d=0.3 t=0.04 al=porface tilt=90 yaw=0
+prop pornephewc col.mode=none
+prop pornephewt col.mode=none
+prop pornephew obj.name=pornephew
+prop pornephew col.mode=box
+prop pornephew beh.use=Accuse the nephew
+prop pornephew on.use=light|group:gwmusic|off\nwait|2\nlight|group:gwmusic|on\nmessage||The NEPHEW. He has a tennis racket, and debts. The lamps go out, and come on again, and Lady Agatha sighs. "No, dear. Not that one. Do listen to the bird."
+call lg_box x=2.99 y=10.65 z=22.88 w=0.8 h=1.1 d=0.08 al=pordoctor
+call lg_box x=2.99 y=10.65 z=22.835 w=0.66 h=0.96 d=0.03 al=porback
+call lg_box x=2.99 y=10.385 z=22.81 w=0.48 h=0.43 d=0.04 al=pordoctorc
+call lg_box x=2.99 y=10.54 z=22.788 w=0.1 h=0.16 d=0.025 al=pordoctort
+call lg_disc x=2.99 y=10.78 z=22.8 d=0.3 t=0.04 al=porface tilt=90 yaw=0
+prop pordoctorc col.mode=none
+prop pordoctort col.mode=none
+prop pordoctor obj.name=pordoctor
+prop pordoctor col.mode=box
+prop pordoctor beh.use=Accuse the doctor
+prop pordoctor if.use=!signal|agatha
+prop pordoctor on.use=signal||agatha\ncount|endings|+1\nlight|group:gwmusic|off\njournal|Lady Agatha, Book Seven|It was the doctor. He takes two lumps, and he told the parrot so. Nobody listens to a parrot, and in Book Eight that cost it dear.\nwait|1\nlight|group:gwmusic|on\nmessage||The painted smile goes first, and then the rest of him: there is only a chair in the picture now. "The DOCTOR," says Lady Agatha, "and I left him the clock." She puts her cup down. It has taken her thirty-three books. One ending.
+prop pordoctor else.use=message||There is only a chair in the picture. He has gone to explain himself to somebody.
+call lg_box x=4.11 y=10.65 z=22.88 w=0.8 h=1.1 d=0.08 al=porcousin
+call lg_box x=4.11 y=10.65 z=22.835 w=0.66 h=0.96 d=0.03 al=porback
+call lg_box x=4.11 y=10.385 z=22.81 w=0.48 h=0.43 d=0.04 al=porcousinc
+call lg_box x=4.11 y=10.54 z=22.788 w=0.1 h=0.16 d=0.025 al=porcousint
+call lg_disc x=4.11 y=10.78 z=22.8 d=0.3 t=0.04 al=porface tilt=90 yaw=0
+prop porcousinc col.mode=none
+prop porcousint col.mode=none
+prop porcousin obj.name=porcousin
+prop porcousin col.mode=box
+prop porcousin beh.use=Accuse the cousin from Hull
+prop porcousin on.use=light|group:gwmusic|off\nwait|2\nlight|group:gwmusic|on\nmessage||The COUSIN FROM HULL. She has the look of a person who counts the spoons. The lamps go out, and come on again, and Lady Agatha sighs. "No, dear. Not that one. Do listen to the bird."
+prop porback col.mode=none
+prop porface col.mode=none
+call lg_box x=1.2 y=9.73 z=18.05 w=1 h=0.06 d=0.6 al=woak
+call lg_box x=0.73 y=9.4 z=17.78 w=0.06 h=0.6 d=0.06 al=woak
+call lg_box x=0.73 y=9.4 z=18.32 w=0.06 h=0.6 d=0.06 al=woak
+call lg_box x=1.67 y=9.4 z=17.78 w=0.06 h=0.6 d=0.06 al=woak
+call lg_box x=1.67 y=9.4 z=18.32 w=0.06 h=0.6 d=0.06 al=woak
+place Note_Paper teanote at 1.2 18.05 y=9.9 drop yaw=0
+# --- the haunted wing: the butler's pantry and its bells -------------------------------------------------------------------
+place Story_Islander butler at 9.2 6.2 y=9.1 yaw=350
+prop butler obj.name=The Butler
+prop butler islander.character=Shogo
+prop butler islander.pose=stand
+prop butler talk.text=You rang, I presume. Everybody does. In Book Two everybody says that it was the butler. For once, it was not.\n---\nI was answering bells, from ten to eight until they found him. Ring them in the order in which they rang that night, and anybody can hear that I had no time to murder a fly. I have written them down. The book lies open on the shelf there.
+call lg_box x=9.25 y=10.8 z=10.39 w=3.3 h=0.5 d=0.06 al=wbellboard
+call lg_box x=8.05 y=10.83 z=10.28 w=0.04 h=0.3 d=0.16 al=wbar
+call lg_disc x=8.05 y=10.6 z=10.22 d=0.24 t=0.2 al=bella tilt=0 yaw=0
+call lg_disc x=8.05 y=10.5 z=10.22 d=0.32 t=0.05 al=bella tilt=0 yaw=0
+prop bella obj.name=bella
+prop bella col.mode=box
+prop bella beh.use=Ring for the bedroom
+prop bella if.use=!signal|butler
+prop bella on.use=playsound||event:/exploring/obstacles/bicyclebell|1|once|near\nmessage||A thin, cold little bell.\norder|Bells|4
+prop bella else.use=playsound||event:/exploring/obstacles/bicyclebell|1|once|near
+call lg_box x=8.85 y=10.83 z=10.28 w=0.04 h=0.3 d=0.16 al=wbar
+call lg_disc x=8.85 y=10.6 z=10.22 d=0.24 t=0.2 al=bellb tilt=0 yaw=0
+call lg_disc x=8.85 y=10.5 z=10.22 d=0.32 t=0.05 al=bellb tilt=0 yaw=0
+prop bellb obj.name=bellb
+prop bellb col.mode=box
+prop bellb beh.use=Ring for the morning room
+prop bellb if.use=!signal|butler
+prop bellb on.use=playsound||event:/exploring/obstacles/bicyclebell|1|once|near\nmessage||A comfortable bell, a bit cracked.\norder|Bells|1
+prop bellb else.use=playsound||event:/exploring/obstacles/bicyclebell|1|once|near
+call lg_box x=9.65 y=10.83 z=10.28 w=0.04 h=0.3 d=0.16 al=wbar
+call lg_disc x=9.65 y=10.6 z=10.22 d=0.24 t=0.2 al=bellc tilt=0 yaw=0
+call lg_disc x=9.65 y=10.5 z=10.22 d=0.32 t=0.05 al=bellc tilt=0 yaw=0
+prop bellc obj.name=bellc
+prop bellc col.mode=box
+prop bellc beh.use=Ring for the music room
+prop bellc if.use=!signal|butler
+prop bellc on.use=playsound||event:/exploring/obstacles/bicyclebell|1|once|near\nmessage||It rings in tune.\norder|Bells|3
+prop bellc else.use=playsound||event:/exploring/obstacles/bicyclebell|1|once|near
+call lg_box x=10.45 y=10.83 z=10.28 w=0.04 h=0.3 d=0.16 al=wbar
+call lg_disc x=10.45 y=10.6 z=10.22 d=0.21 t=0.2 al=belld tilt=0 yaw=0
+call lg_disc x=10.45 y=10.5 z=10.22 d=0.27 t=0.05 al=belld tilt=0 yaw=0
+prop belld obj.name=belld
+prop belld col.mode=box
+prop belld beh.use=Ring for the nursery
+prop belld if.use=!signal|butler
+prop belld on.use=playsound||event:/exploring/obstacles/bicyclebell|1|once|near\nmessage||A very small bell. Something laughs upstairs, where there is only the attic.\norder|Bells|2
+prop belld else.use=playsound||event:/exploring/obstacles/bicyclebell|1|once|near
+prop bella on.solved=signal||butler\ncount|endings|+1\njournal|The Butler, Book Two|Four bells in half an hour, on four different floors, with a tray. He could not have done it. For once he did not, and now somebody has said so.\nmessage||The fourth bell dies away. Somewhere in the dark a whole jury clears its throat. "Thank you," says the Butler. "I shall take the evening OFF." One ending.
+prop bella on.wrong=message||"No, no," says the Butler. "That is how it was SAID to have been." All four bells swing once, and hang still. (Begin again.)
+call lg_box x=7.35 y=10.125 z=6 w=0.3 h=0.05 d=1.2 al=woak
+call lg_box x=7.11 y=10.075 z=5.55 w=0.18 h=0.15 d=0.1 al=woak
+call lg_box x=7.11 y=10.075 z=6.45 w=0.18 h=0.15 d=0.1 al=woak
+place Note_Paper bellbook at 7.3 6 y=10.29 drop yaw=90
+# --- the haunted wing: the nursery, the sewing room, the study -------------------------------------------------------------
+place Loot_ChestSmall toybox at 11.2 14.6 y=9.1 yaw=270
+loot toybox Placeable_Figurine_Chicken*1;Wool*2;Plank*4;Feather*4;TradeToken*2
+prop toybox note.title=The Toy Box
+prop toybox loot.refill=0
+prop toybox obj.name=toybox
+prop toybox on.open=signal||studykey\nhide|dollone\nshow|dolltwo\nmessage||Bricks, a tin duck, and at the very bottom a brass key with a label: STUDY. Behind you, something small has got down from its chair.
+place TP_Doll_Henry dollone at 11.1 11.5 y=9.1 yaw=300
+prop dollone obj.name=dollone
+place TP_Doll_Henry dolltwo at 6.3 16.4 y=9.1 yaw=190
+prop dolltwo obj.name=dolltwo
+prop dolltwo beh.hidden=1
+call lg_box x=8.6 y=9.96 z=15.575 w=1.4 h=0.08 d=0.55 al=woak
+place Note_Paper nurserynote at 8.6 15.55 y=10.14 drop yaw=0
+call lg_box x=7.935 y=9.51 z=15.335 w=0.07 h=0.82 d=0.07 al=woak
+call lg_box x=7.935 y=9.51 z=15.815 w=0.07 h=0.82 d=0.07 al=woak
+call lg_box x=9.265 y=9.51 z=15.335 w=0.07 h=0.82 d=0.07 al=woak
+call lg_box x=9.265 y=9.51 z=15.815 w=0.07 h=0.82 d=0.07 al=woak
+call lg_disc x=7.7 y=9.12 z=20.8 d=0.5 t=0.05 al=wbeam tilt=0 yaw=0
+call lg_box x=7.7 y=9.5 z=20.8 w=0.05 h=0.8 d=0.05 al=wbeam
+call lg_disc x=7.7 y=10.22 z=20.8 d=0.44 t=0.66 al=dressa tilt=0 yaw=0
+call lg_disc x=7.7 y=9.88 z=20.8 d=0.66 t=0.12 al=dressa tilt=0 yaw=0
+call lg_disc x=7.7 y=10.6 z=20.8 d=0.13 t=0.14 al=wbeam tilt=0 yaw=0
+call lg_disc x=8.8 y=9.12 z=16.9 d=0.5 t=0.05 al=wbeam tilt=0 yaw=0
+call lg_box x=8.8 y=9.5 z=16.9 w=0.05 h=0.8 d=0.05 al=wbeam
+call lg_disc x=8.8 y=10.22 z=16.9 d=0.44 t=0.66 al=dressb tilt=0 yaw=0
+call lg_disc x=8.8 y=9.88 z=16.9 d=0.66 t=0.12 al=dressb tilt=0 yaw=0
+call lg_disc x=8.8 y=10.6 z=16.9 d=0.13 t=0.14 al=wbeam tilt=0 yaw=0
+call lg_disc x=9.9 y=9.12 z=20.9 d=0.5 t=0.05 al=wbeam tilt=0 yaw=0
+call lg_box x=9.9 y=9.5 z=20.9 w=0.05 h=0.8 d=0.05 al=wbeam
+call lg_disc x=9.9 y=10.22 z=20.9 d=0.44 t=0.66 al=dressc tilt=0 yaw=0
+call lg_disc x=9.9 y=9.88 z=20.9 d=0.66 t=0.12 al=dressc tilt=0 yaw=0
+call lg_disc x=9.9 y=10.6 z=20.9 d=0.13 t=0.14 al=wbeam tilt=0 yaw=0
+call lg_disc x=11.2 y=9.12 z=17.2 d=0.5 t=0.05 al=wbeam tilt=0 yaw=0
+call lg_box x=11.2 y=9.5 z=17.2 w=0.05 h=0.8 d=0.05 al=wbeam
+call lg_disc x=11.2 y=10.22 z=17.2 d=0.44 t=0.66 al=dressa tilt=0 yaw=0
+call lg_disc x=11.2 y=9.88 z=17.2 d=0.66 t=0.12 al=dressa tilt=0 yaw=0
+call lg_disc x=11.2 y=10.6 z=17.2 d=0.13 t=0.14 al=wbeam tilt=0 yaw=0
+call lg_disc x=10.9 y=9.12 z=19.2 d=0.5 t=0.05 al=wbeam tilt=0 yaw=0
+call lg_box x=10.9 y=9.5 z=19.2 w=0.05 h=0.8 d=0.05 al=wbeam
+call lg_disc x=10.9 y=10.22 z=19.2 d=0.44 t=0.66 al=dressb tilt=0 yaw=0
+call lg_disc x=10.9 y=9.88 z=19.2 d=0.66 t=0.12 al=dressb tilt=0 yaw=0
+call lg_disc x=10.9 y=10.6 z=19.2 d=0.13 t=0.14 al=wbeam tilt=0 yaw=0
+call lg_box x=7.375 y=9.84 z=16.9 w=0.65 h=0.08 d=1.2 al=woak
+place Note_Paper sewnote at 7.35 17 y=10.02 drop yaw=0
+call lg_box x=7.08 y=9.45 z=16.33 w=0.06 h=0.7 d=0.06 al=woak
+call lg_box x=7.08 y=9.45 z=17.47 w=0.06 h=0.7 d=0.06 al=woak
+call lg_box x=7.67 y=9.45 z=16.33 w=0.06 h=0.7 d=0.06 al=woak
+call lg_box x=7.67 y=9.45 z=17.47 w=0.06 h=0.7 d=0.06 al=woak
+place Loot_ChestSmall sewbox at 11.3 20.6 y=9.1 yaw=270
+loot sewbox Wool*3;Leather*2;Rope*4;Thatch*6;TradeToken*1
+prop sewbox note.title=What Was Under the Dresses
+prop sewbox loot.refill=0
+call lg_box x=9 y=9.84 z=22.35 w=2.6 h=0.08 d=0.9 al=woak
+place Note_Paper fortynote at 9.5 22.35 y=10.02 drop yaw=0
+place Note_Paper namesnote at 8.4 22.35 y=10.02 drop yaw=0
+call lg_box x=7.74 y=9.45 z=21.94 w=0.08 h=0.7 d=0.08 al=woak
+call lg_box x=7.74 y=9.45 z=22.76 w=0.08 h=0.7 d=0.08 al=woak
+call lg_box x=10.26 y=9.45 z=21.94 w=0.08 h=0.7 d=0.08 al=woak
+call lg_box x=10.26 y=9.45 z=22.76 w=0.08 h=0.7 d=0.08 al=woak
+call lg_box x=9.91 y=9.965 z=22.275 w=0.38 h=0.17 d=0.35 al=wtype
+call lg_box x=9.91 y=10.085 z=22.19 w=0.3 h=0.07 d=0.14 al=wtype
+call lg_box x=9.91 y=10.175 z=22.155 w=0.22 h=0.25 d=0.01 al=wpage
+prop namesnote on.read=signal||larkname
+place Loot_Chest studybox at 11.2 27 y=9.1 yaw=225
+loot studybox CopperIngot*3;MetalIngot*3;Glass*3;Battery*1
+prop studybox note.title=Advance Payments
+prop studybox loot.refill=0
+# --- the haunted wing: the attic -------------------------------------------------------------------------------------------
+place Loot_Chest atticbox at 3 3.2 y=12.2 yaw=60
+loot atticbox TitaniumIngot*2;Placeable_Candelabra*1;Rope*4;Wool*4;TradeToken*3
+prop atticbox note.title=Costumes, Books One to Twenty
+prop atticbox loot.refill=0
+place Loot_ChestSmall atticboxb at 9 20.5 y=12.2 yaw=250
+loot atticboxb ExplosivePowder*2;Bolt*4;Hinge*2
+prop atticboxb note.title=Fireworks, for a Happy Ending
+prop atticboxb loot.refill=0
+# --- the haunted wing: the trophy room, the smoking room, the lamp room ----------------------------------------------------
+place Zone_Trigger colonelzone at 3.2 8.5 y=6.7 yaw=0
+prop colonelzone obj.name=colonelzone
+prop colonelzone zone.id=
+prop colonelzone zone.radius=2.6
+prop colonelzone on.enter=message||"COLONEL PYKE, sir! Book Twenty-Six! Hit from BEHIND, sir, on page four, because the READERS asked for it! This time we do it FACE TO FACE!"
+prop colonelzone if.enter=!signal|colonel
+push at 8.2 4.25 y=6.1 yaw=20
+call lg_box x=0 y=0.23 z=0.01 w=0.84 h=0.46 d=0.82 al=wsheet
+call lg_box x=0 y=0.74 z=-0.3 w=0.84 h=0.56 d=0.28 al=wsheet
+call lg_box x=-0.38 y=0.54 z=0.05 w=0.16 h=0.28 d=0.7 al=wsheet
+call lg_box x=0.38 y=0.54 z=0.05 w=0.16 h=0.28 d=0.7 al=wsheet
+pop
+push at 9.2 7.6 y=6.1 yaw=190
+call lg_box x=0 y=0.23 z=0.01 w=0.84 h=0.46 d=0.82 al=wsheet
+call lg_box x=0 y=0.74 z=-0.3 w=0.84 h=0.56 d=0.28 al=wsheet
+call lg_box x=-0.38 y=0.54 z=0.05 w=0.16 h=0.28 d=0.7 al=wsheet
+call lg_box x=0.38 y=0.54 z=0.05 w=0.16 h=0.28 d=0.7 al=wsheet
+pop
+push at 7.7 7.65 y=6.1 yaw=150
+call lg_box x=0 y=0.23 z=0.01 w=0.84 h=0.46 d=0.82 al=wsheet
+call lg_box x=0 y=0.74 z=-0.3 w=0.84 h=0.56 d=0.28 al=wsheet
+call lg_box x=-0.38 y=0.54 z=0.05 w=0.16 h=0.28 d=0.7 al=wsheet
+call lg_box x=0.38 y=0.54 z=0.05 w=0.16 h=0.28 d=0.7 al=wsheet
+pop
+prop wsheet obj.name=wsheet
+prop wsheet beh.use=Sit down
+prop wsheet on.use=message||A great deal of dust comes up, and nothing else happens. Nobody has sat here for years.
+place Armchair_01 thechair at 8.55 5.95 y=6.1 yaw=90
+prop thechair obj.name=thechair
+prop thechair beh.use=Sit down in the chair without dust
+prop thechair if.use=any\ncount|endings|>=5\nquest|20
+prop thechair on.use=open|smokecase\nsound||event:/exploring/obstacles/tangaroa/baydoor_gate\nmessage||You sit down. Something goes click under you, and the bookcase rolls aside. It was the chair all along.
+prop thechair else.use=message||The chair keeps very still, the way things do when they are listening. "NOT," it creaks at last, "before all FIVE of them have their ending."
+call lg_box x=10.06 y=7.27 z=4.5 w=0.12 h=2.3 d=1.48 al=smokecase
+call lg_box x=9.9 y=7.27 z=3.79 w=0.2 h=2.3 d=0.06 al=smokecase
+call lg_box x=9.9 y=7.27 z=5.21 w=0.2 h=2.3 d=0.06 al=smokecase
+call lg_box x=9.9 y=6.145 z=4.5 w=0.2 h=0.05 d=1.36 al=smokecase
+call lg_box x=9.9 y=6.625 z=4.5 w=0.2 h=0.05 d=1.36 al=smokecase
+call lg_box x=9.9 y=7.105 z=4.5 w=0.2 h=0.05 d=1.36 al=smokecase
+call lg_box x=9.9 y=7.585 z=4.5 w=0.2 h=0.05 d=1.36 al=smokecase
+call lg_box x=9.9 y=8.025 z=4.5 w=0.2 h=0.05 d=1.36 al=smokecase
+call lg_box x=9.9 y=8.385 z=4.5 w=0.2 h=0.05 d=1.36 al=smokecase
+call lg_box x=9.915 y=6.35 z=4.01 w=0.17 h=0.36 d=0.3 al=smokecasea
+call lg_box x=9.915 y=6.32 z=4.29 w=0.17 h=0.3 d=0.22 al=smokecaseb
+call lg_box x=9.915 y=6.36 z=4.57 w=0.17 h=0.38 d=0.3 al=smokecasec
+call lg_box x=9.915 y=6.33 z=4.86 w=0.17 h=0.32 d=0.24 al=smokecasea
+call lg_box x=9.915 y=6.35 z=5.09 w=0.17 h=0.36 d=0.18 al=smokecaseb
+call lg_box x=9.915 y=6.8 z=3.97 w=0.17 h=0.3 d=0.22 al=smokecaseb
+call lg_box x=9.915 y=6.84 z=4.25 w=0.17 h=0.38 d=0.3 al=smokecasec
+call lg_box x=9.915 y=6.81 z=4.54 w=0.17 h=0.32 d=0.24 al=smokecasea
+call lg_box x=9.915 y=6.83 z=4.77 w=0.17 h=0.36 d=0.18 al=smokecaseb
+call lg_box x=9.915 y=7.31 z=4.01 w=0.17 h=0.36 d=0.3 al=smokecasea
+call lg_box x=9.915 y=7.28 z=4.29 w=0.17 h=0.3 d=0.22 al=smokecaseb
+call lg_box x=9.915 y=7.32 z=4.57 w=0.17 h=0.38 d=0.3 al=smokecasec
+call lg_box x=9.915 y=7.29 z=4.86 w=0.17 h=0.32 d=0.24 al=smokecasea
+call lg_box x=9.915 y=7.31 z=5.09 w=0.17 h=0.36 d=0.18 al=smokecaseb
+call lg_box x=9.915 y=7.76 z=3.97 w=0.17 h=0.3 d=0.22 al=smokecaseb
+call lg_box x=9.915 y=7.8 z=4.25 w=0.17 h=0.38 d=0.3 al=smokecasec
+call lg_box x=9.915 y=7.77 z=4.54 w=0.17 h=0.32 d=0.24 al=smokecasea
+call lg_box x=9.915 y=7.79 z=4.77 w=0.17 h=0.36 d=0.18 al=smokecaseb
+prop smokecase obj.name=smokecase
+prop smokecase beh.move=0,0,1.52
+prop smokecase beh.moveTime=3
+prop smokecase beh.moveMode=switch
+prop smokecasea obj.name=smokecase
+prop smokecasea beh.move=0,0,1.52
+prop smokecasea beh.moveTime=3
+prop smokecasea beh.moveMode=switch
+prop smokecaseb obj.name=smokecase
+prop smokecaseb beh.move=0,0,1.52
+prop smokecaseb beh.moveTime=3
+prop smokecaseb beh.moveMode=switch
+prop smokecasec obj.name=smokecase
+prop smokecasec beh.move=0,0,1.52
+prop smokecasec beh.moveTime=3
+prop smokecasec beh.moveMode=switch
+prop smokecase beh.use=Look at the bookcase
+prop smokecase on.use=message||Forty copies of Book Thirty-Three: THE CHAIR. There is a draught between them.
+call lg_box x=7.235 y=6.76 z=5 w=0.43 h=0.08 d=0.8 al=woak
+place Note_Paper chairnote at 7.2 5 y=6.94 drop yaw=90
+call lg_box x=7.045 y=6.41 z=4.625 w=0.05 h=0.62 d=0.05 al=woak
+call lg_box x=7.045 y=6.41 z=5.375 w=0.05 h=0.62 d=0.05 al=woak
+call lg_box x=7.425 y=6.41 z=4.625 w=0.05 h=0.62 d=0.05 al=woak
+call lg_box x=7.425 y=6.41 z=5.375 w=0.05 h=0.62 d=0.05 al=woak
+call lg_disc x=11.72 y=7.35 z=10.2 d=0.7 t=0.06 al=gaswheel tilt=90 yaw=90
+call lg_disc x=11.66 y=7.35 z=10.2 d=0.16 t=0.14 al=wbeam tilt=90 yaw=90
+call lg_box x=11.66 y=7.35 z=10.2 w=0.08 h=0.06 d=0.64 al=gaswheel
+call lg_box x=11.66 y=7.35 z=10.2 w=0.08 h=0.64 d=0.06 al=gaswheel
+call lg_box x=11.75 y=7.5 z=10.2 w=0.1 h=2.8 d=0.16 al=wbeam
+prop gaswheel obj.name=gaswheel
+prop gaswheel col.mode=box
+prop gaswheel beh.use=Turn on the gas
+prop gaswheel on.use=light|group:gwhall|on\nsignal||gas\nmessage||It hisses, all the way down through the house. Under your feet, one after the other, the lamps of the ballroom take light. Somebody down there stops humming.
+place Loot_ChestSmall lampbox at 11.3 11.4 y=6.1 yaw=225
+loot lampbox HealingSalve_Good*2;Placeable_Candlestick*1;Rope*2;TradeToken*3
+prop lampbox note.title=Lamp Oil, and What Else One Needs
+prop lampbox loot.refill=0
+place Zone_Trigger balconyzone at 6 12.9 y=6.7 yaw=0
+prop balconyzone obj.name=balconyzone
+prop balconyzone zone.id=
+prop balconyzone zone.radius=1.6
+prop balconyzone if.enter=!signal|lady
+prop balconyzone on.enter=message||Far below, in the dark, a tall grey lady goes round and round the floor with one arm held out, the way that one does at a ball when nobody has come.
+# --- the haunted wing: below stairs ----------------------------------------------------------------------------------------
+place Loot_ChestSmall kitchenbox at 11.3 11.2 y=3.1 yaw=225
+loot kitchenbox Cooked_Potato*3;Jar_Honey*1;HealingSalve_Good*1;Placeable_Recipe_HeadBroth*1;TradeToken*2
+prop kitchenbox note.title=Cook's Own Cupboard
+prop kitchenbox loot.refill=0
+call lg_box x=7.2 y=4.13 z=8 w=0.4 h=0.06 d=0.8 al=woak
+call lg_box x=7.1 y=4.05 z=7.75 w=0.2 h=0.1 d=0.1 al=woak
+call lg_box x=7.1 y=4.05 z=8.25 w=0.2 h=0.1 d=0.1 al=woak
+place Note_Paper servantnote at 7.2 8 y=4.3 drop yaw=90
+place SmallBoulder4 coal at 0.9 4.4 y=3.05 yaw=0 scale=0.62
+place SmallBoulder4 coal at 1.7 4.3 y=3.05 yaw=70 scale=0.5
+place SmallBoulder4 coal at 0.8 5.2 y=3.05 yaw=140 scale=0.5
+place SmallBoulder4 coal at 1.4 5 y=3.05 yaw=210 scale=0.7
+place SmallBoulder4 coal at 2.3 4.3 y=3.05 yaw=280 scale=0.4
+place SmallBoulder4 coal at 0.7 6 y=3.05 yaw=350 scale=0.36
+call lg_box x=4.1 y=4.5 z=7.61 w=0.4 h=0.2 d=0.06 al=wbeam
+call lg_box x=4.1 y=4.35 z=7.53 w=0.06 h=0.26 d=0.06 al=cryptkey
+call lg_box x=4.1 y=4.47 z=7.53 w=0.14 h=0.1 d=0.06 al=cryptkey
+prop cryptkey obj.name=cryptkey
+prop cryptkey col.mode=box
+prop cryptkey beh.use=Take the key from its nail
+prop cryptkey on.use=hide|cryptkey\nsignal||cryptkey\nmessage||A long black key. The label says CRYPT, and under it, in smaller letters: WHY WOULD YOU.
+call lg_box x=1.5 y=3.35 z=8.775 w=2 h=0.5 d=0.75 al=coffin
+call lg_box x=1.5 y=3.66 z=8.775 w=2.08 h=0.1 d=0.8 al=coffinlid yaw=0
+call lg_box x=1.5 y=3.725 z=8.775 w=0.28 h=0.03 d=0.07 al=wbrass
+call lg_box x=1.5 y=3.35 z=9.925 w=2 h=0.5 d=0.75 al=coffin
+call lg_box x=1.5 y=3.66 z=9.925 w=2.08 h=0.1 d=0.8 al=coffinlid yaw=0
+call lg_box x=1.5 y=3.725 z=9.925 w=0.28 h=0.03 d=0.07 al=wbrass
+call lg_box x=1.5 y=3.35 z=11.075 w=2 h=0.5 d=0.75 al=coffin
+call lg_box x=1.5 y=3.66 z=11.215 w=2.08 h=0.1 d=0.8 al=coffinlid yaw=9
+call lg_box x=1.5 y=3.725 z=11.075 w=0.28 h=0.03 d=0.07 al=wbrass
+place Note_Paper cryptnote at 1.9 8.78 y=3.85 drop yaw=30
+place Loot_Chest cryptbox at 4.2 11.3 y=3.1 yaw=200
+loot cryptbox TitaniumIngot*2;Wool*3;Leather*2;CircuitBoard*1;HealingSalve_Good*2;TradeToken*1
+prop cryptbox note.title=The Fourth Coffin
+prop cryptbox loot.refill=0
+# --- the haunted wing: the ballroom, the fireplace -------------------------------------------------------------------------
+call lg_box x=5.025 y=4.275 z=24.185 w=0.55 h=2.35 d=0.47 al=wbrick
+call lg_box x=6.975 y=4.275 z=24.185 w=0.55 h=2.35 d=0.47 al=wbrick
+call lg_box x=6 y=5.375 z=24.185 w=2.5 h=0.35 d=0.47 al=wbrick
+call lg_box x=6 y=5.6 z=24.11 w=2.9 h=0.1 d=0.62 al=woak
+call lg_box x=6 y=3.13 z=23.575 w=2 h=0.06 d=0.75 al=wstone
+call lg_box x=6 y=4.15 z=24.5 w=1.4 h=2.1 d=0.12 al=fireback
+call lg_box x=6 y=3.23 z=24.235 w=1.1 h=0.14 d=0.17 al=fireback
+call lg_box x=5.975 y=3.365 z=24.255 w=0.85 h=0.13 d=0.15 al=fireback
+prop fireback obj.name=fireback
+prop fireback beh.move=0,-2.4,0
+prop fireback beh.moveTime=4
+prop fireback beh.moveMode=switch
+prop fireback beh.use=Look into the fireplace
+prop fireback if.use=any\nsignal|lady\nquest|21
+prop fireback on.use=open|fireback\nshow|The Lady of Book Forty\nmessage||The back of the fireplace goes down into the floor.
+prop fireback else.use=message||Cold ashes, and a draught that smells of new paper. There is a room behind there. She is not going to let you look for it while she is dancing.
+place Tangaroa_BallroomKit_ChandelierOn - at 6 16.9 y=8.55
+place Tangaroa_BallroomKit_ChandelierOn - at 6 20.4 y=8.55
+place Tangaroa_BallroomKit_ChandelierOn - at 3 18.6 y=8.55
+place Tangaroa_BallroomKit_ChandelierOn - at 9 18.6 y=8.55
+# --- the haunted wing: the dressing room, the gallery, the garden hall, the room that was never written --------------------
+place Loot_ChestSmall dressbox at 9 27.3 y=3.1 yaw=130
+loot dressbox Hat_Pirate*1;Wool*2;Leather*1;Feather*4;TradeToken*1
+prop dressbox note.title=Somebody's Ball Shoes
+prop dressbox loot.refill=0
+place Loot_Chest bandbox at 0.8 27.2 y=6.1 yaw=130
+loot bandbox TitaniumIngot*1;Battery*1;CopperIngot*4;Bolt*4
+prop bandbox note.title=The Band's Money, Never Fetched
+prop bandbox loot.refill=0
+place Story_Islander band1 at 4.6 26.7 y=6.1 yaw=180
+prop band1 obj.name=The Pianist
+prop band1 islander.character=Johnny
+prop band1 islander.pose=stand
+prop band1 talk.text=We were booked for one evening, dear. Three waltzes and a galop. She never wrote what happened after the first waltz, so we play the first waltz.
+place Story_Islander band2 at 8.2 25.9 y=6.1 yaw=190
+prop band2 obj.name=The Second Fiddle
+prop band2 islander.character=Tala
+prop band2 islander.pose=stand
+prop band2 talk.text=Do not stop, he says, or she will start screaming again. She starts screaming again anyway. I think that it may be the piano.
+call lg_box x=3.61 y=4.5 z=26.2 w=0.02 h=2.8 d=3.2 al=wpage
+call lg_box x=8.39 y=4.5 z=26.2 w=0.02 h=2.8 d=3.2 al=wpage
+call lg_box x=6 y=4.5 z=27.78 w=4.76 h=2.8 d=0.04 al=wpage
+call lg_box x=4.46 y=4.5 z=24.62 w=1.68 h=2.8 d=0.04 al=wpage
+call lg_box x=7.54 y=4.5 z=24.62 w=1.68 h=2.8 d=0.04 al=wpage
+call lg_box x=6 y=5.55 z=24.62 w=1.4 h=0.7 d=0.04 al=wpage
+call lg_box x=6 y=3.115 z=26.18 w=4.76 h=0.03 d=3.16 al=wpage
+call lg_box x=6 y=5.88 z=26.18 w=4.76 h=0.04 d=3.16 al=wpage
+call lg_box x=6 y=3.85 z=27.05 w=1.6 h=0.06 d=0.7 al=wpage
+call lg_box x=5.23 y=3.475 z=26.73 w=0.06 h=0.69 d=0.06 al=wpage
+call lg_box x=5.23 y=3.475 z=27.37 w=0.06 h=0.69 d=0.06 al=wpage
+call lg_box x=6.77 y=3.475 z=26.73 w=0.06 h=0.69 d=0.06 al=wpage
+call lg_box x=6.77 y=3.475 z=27.37 w=0.06 h=0.69 d=0.06 al=wpage
+call lg_box x=6 y=3.97 z=27.025 w=0.44 h=0.18 d=0.35 al=wtype2
+call lg_box x=6 y=4.095 z=27.06 w=0.36 h=0.07 d=0.16 al=wtype2
+call lg_box x=6 y=4.205 z=27.055 w=0.24 h=0.29 d=0.01 al=wpage
+place Placeable_Chair_Wood - at 6 26.2 y=3.13 yaw=0
+prop wtype2 obj.name=wtype2
+prop wtype2 beh.use=Look at the typewriter
+prop wtype2 on.use=message||BOOK FORTY, LAST CHAPTER. She came to the ball at seven, and. That is all. The paper is quite clean from there on. The lady beside you holds her breath.
+call lg_box x=4.4 y=3.145 z=25.4 w=0.3 h=0.03 d=0.42 al=wpaperb yaw=20
+call lg_box x=4.9 y=3.145 z=26.6 w=0.3 h=0.03 d=0.42 al=wpaperb yaw=70
+call lg_box x=7.4 y=3.145 z=25.3 w=0.3 h=0.03 d=0.42 al=wpaperb yaw=130
+call lg_box x=7.6 y=3.145 z=26.8 w=0.3 h=0.03 d=0.42 al=wpaperb yaw=10
+call lg_box x=6.9 y=3.145 z=25.9 w=0.3 h=0.03 d=0.42 al=wpaperb yaw=50
+call lg_box x=5.3 y=3.145 z=25.2 w=0.3 h=0.03 d=0.42 al=wpaperb yaw=100
+place Loot_Chest lastbox at 4.2 27.2 y=3.13 yaw=130
+loot lastbox TitaniumIngot*3;CircuitBoard*2;Placeable_Candelabra*1;Wool*4;MetalIngot*4;TradeToken*2
+prop lastbox note.title=Everything She Was Paid For It
+prop lastbox loot.refill=0
+place Story_Islander ladyghost at 7.3 26.3 y=3.13 yaw=215
+prop ladyghost obj.name=The Lady of Book Forty
+prop ladyghost islander.character=Elaine
+prop ladyghost islander.pose=stand
+prop ladyghost beh.hidden=1
+prop ladyghost talk.text=There was to be a ball. I was dressed at six. Then she put her pen down, and it has been seven o'clock for nineteen years.\n---\nI am sorry about the screaming. One does not know what else to say, when there is no next line.\n---\nThere is paper in the machine. She will never do it. YOU tell me. How does it end?\n> Somebody comes in, late and out of breath, and asks you to dance.\n> You take your coat, and walk home, and it is a fine night.\n> Nobody was murdered at all. It was only a very long evening.
+prop ladyghost if.choice1=!signal|ending
+prop ladyghost on.choice1=signal||ending\nlight|group:gwhall|on\nshow|wlit\nhide|wglass\nhide|gwdark\nhide|The Stranger\nhide|Sir Rupert\nhide|Lady Agatha\nhide|The Butler\nshow|Mr. Lark\nshow|Sir Rupert, at the ball\nshow|Lady Agatha, at the ball\nshow|The Butler, off duty\nshow|The Colonel\njournal|Book Forty, Last Chapter|Somebody came in, late and out of breath, and asked her to dance. THE END.\nmessage||The typewriter writes it down by itself, with two fingers, like Mrs. Marsh. "Late," she says. "Of COURSE. That is why." She is already listening for the door. Up and down the old wing, one window after the other lights up.
+prop ladyghost else.choice1=message||"It is written," she says. "I like it as it is. Go and look at the ballroom."
+prop ladyghost if.choice2=!signal|ending
+prop ladyghost on.choice2=signal||ending\nlight|group:gwhall|on\nshow|wlit\nhide|wglass\nhide|gwdark\nhide|The Stranger\nhide|Sir Rupert\nhide|Lady Agatha\nhide|The Butler\nshow|Mr. Lark\nshow|Sir Rupert, at the ball\nshow|Lady Agatha, at the ball\nshow|The Butler, off duty\nshow|The Colonel\njournal|Book Forty, Last Chapter|She took her coat and walked home. It was a fine night. THE END.\nmessage||The typewriter writes it down by itself, with two fingers, like Mrs. Marsh. "One can just GO?" she says. "Nobody ever told me that one can just go." She has the most beautiful laugh. Up and down the old wing, one window after the other lights up.
+prop ladyghost else.choice2=message||"It is written," she says. "I like it as it is. Go and look at the ballroom."
+prop ladyghost if.choice3=!signal|ending
+prop ladyghost on.choice3=signal||ending\nlight|group:gwhall|on\nshow|wlit\nhide|wglass\nhide|gwdark\nhide|The Stranger\nhide|Sir Rupert\nhide|Lady Agatha\nhide|The Butler\nshow|Mr. Lark\nshow|Sir Rupert, at the ball\nshow|Lady Agatha, at the ball\nshow|The Butler, off duty\nshow|The Colonel\njournal|Book Forty, Last Chapter|Nobody was murdered at all. It was only a very long evening. THE END.\nmessage||The typewriter writes it down by itself, with two fingers, like Mrs. Marsh. "Then I may sit down," she says, and she does, and takes off her shoes. Up and down the old wing, one window after the other lights up.
+prop ladyghost else.choice3=message||"It is written," she says. "I like it as it is. Go and look at the ballroom."
+place Story_Islander ballone at 3.4 17.4 y=3.1 yaw=70
+prop ballone obj.name=Mr. Lark
+prop ballone islander.character=Johnny
+prop ballone islander.pose=stand
+prop ballone beh.hidden=1
+prop ballone talk.text=AMBROSE LARK. How do you do. Have I said that already? I may say it again. It is a very good name to say.
+place Story_Islander balltwo at 9.4 21.6 y=3.1 yaw=200
+prop balltwo obj.name=Sir Rupert, at the ball
+prop balltwo islander.character=Rouhi
+prop balltwo islander.pose=stand
+prop balltwo beh.hidden=1
+prop balltwo talk.text=They have opened all the windows. I find that I do not mind.
+place Story_Islander ballthree at 4.6 17.9 y=3.1 yaw=250
+prop ballthree obj.name=Lady Agatha, at the ball
+prop ballthree islander.character=Maya
+prop ballthree islander.pose=stand
+prop ballthree beh.hidden=1
+prop ballthree talk.text=A cup of tea, and nothing in it. Nothing at ALL. It is delicious.
+place Story_Islander ballfour at 9.6 16.2 y=3.1 yaw=300
+prop ballfour obj.name=The Butler, off duty
+prop ballfour islander.character=Shogo
+prop ballfour islander.pose=stand
+prop ballfour beh.hidden=1
+prop ballfour talk.text=I am a guest this evening. I have rung for a glass of sherry, and nobody has come. I am enjoying it immensely.
+place Story_Islander ballfive at 7.9 18.7 y=3.1 yaw=180
+prop ballfive obj.name=The Colonel
+prop ballfive islander.character=Johnny
+prop ballfive islander.pose=stand
+prop ballfive beh.hidden=1
+prop ballfive talk.text=From the FRONT, sir! And they CLAPPED!
+prop stranger islander.ghost=1
+prop rupert islander.ghost=1
+prop agatha islander.ghost=1
+prop butler islander.ghost=1
+prop band1 islander.ghost=1
+prop band2 islander.ghost=1
+prop ladyghost islander.ghost=1
+prop ballone islander.ghost=1
+prop balltwo islander.ghost=1
+prop ballthree islander.ghost=1
+prop ballfour islander.ghost=1
+prop ballfive islander.ghost=1
+# --- the haunted wing: candles, gas lamps, the dark, frights ---------------------------------------------------------------
+place Placeable_Candlestick - at 10.2 4.5 y=9.8 yaw=0
+place Story_Light lw_gwtop_b at 10.2 4.5 y=10.65 yaw=0
+place Story_Light lw_gwtop_b at 6 1 y=12.10 yaw=0
+place Story_Light lw_gwtop at 6 11.2 y=11.11 yaw=0
+place Story_Light lw_gwtop at 6 21.8 y=11.11 yaw=0
+call lg_box x=6 y=11.725 z=1 w=0.1 h=0.55 d=0.1 al=wbrass
+call lg_disc x=6 y=11.42 z=1 d=0.34 t=0.14 al=wbrass tilt=0 yaw=0
+call lg_box x=6 y=11.725 z=11.2 w=0.1 h=0.55 d=0.1 al=wbrass
+call lg_disc x=6 y=11.42 z=11.2 d=0.34 t=0.14 al=wbrass tilt=0 yaw=0
+call lg_box x=6 y=11.725 z=21.8 w=0.1 h=0.55 d=0.1 al=wbrass
+call lg_disc x=6 y=11.42 z=21.8 d=0.34 t=0.14 al=wbrass tilt=0 yaw=0
+place Placeable_Candlestick - at 1 2.4 y=9.84 yaw=0
+place Story_Light lw_gwstr at 1 2.4 y=10.69 yaw=0
+prop lw_gwstr light.bare=1
+place Story_Light lw_gwtop_b at 3.4 10.9 y=10.8 yaw=0
+place Story_Light lw_gwtop_b at 1 12.2 y=10.5 yaw=0
+place Story_Light lw_gwmusic at 2.6 20.2 y=11.2 yaw=0
+prop lw_gwmusic light.bare=1
+place Story_Light lw_gwbath at 2.6 24 y=11.1 yaw=0
+prop lw_gwbath light.bare=1
+place Story_Light lw_gwtop_b at 9.4 9.4 y=11 yaw=0
+place Story_Light lw_gwtop_b at 9.4 13.2 y=10.8 yaw=0
+place Story_Light lw_gwtop_b at 9.4 18.9 y=10.7 yaw=0
+place Story_Light lw_gwtop_b at 9.2 23 y=10.7 yaw=0
+place Story_Light lw_gwmid at 2.9 4.7 y=8 yaw=0
+place Story_Light lw_gwmid at 2.9 11 y=8 yaw=0
+place Story_Light lw_gwmid at 6 8 y=8.2 yaw=0
+place Story_Light lw_gwmid at 8.6 5.9 y=8.1 yaw=0
+place Story_Light lw_gwmid at 9.2 10.6 y=8.2 yaw=0
+place Story_Light lw_gwmid at 6 12.8 y=8.1 yaw=0
+prop lw_gwmid light.bare=1
+place Story_Light lw_gwlow at 8.4 6.6 y=5.1 yaw=0
+place Story_Light lw_gwlow at 9.6 11 y=5.1 yaw=0
+place Story_Light lw_gwlow at 6 7.8 y=5.2 yaw=0
+place Story_Light lw_gwlow at 3.4 5.4 y=4.8 yaw=0
+place Story_Light lw_gwlow at 3.6 9 y=4.7 yaw=0
+place Story_Light lw_gwlow at 1.9 26 y=5.1 yaw=0
+place Story_Light lw_gwlow at 10.1 25.4 y=5.1 yaw=0
+place Story_Light lw_gwlow at 4.4 25 y=8 yaw=0
+place Story_Light lw_gwlow at 6 25.9 y=5.4 yaw=0
+place Story_Light lw_gwhall at 3 15.2 y=6.3 yaw=0
+place Story_Light lw_gwhall at 3 18.6 y=7.3 yaw=0
+place Story_Light lw_gwhall at 3 22 y=6.3 yaw=0
+place Story_Light lw_gwhall at 9 15.2 y=6.3 yaw=0
+place Story_Light lw_gwhall at 9 18.6 y=7.3 yaw=0
+place Story_Light lw_gwhall at 9 22 y=6.3 yaw=0
+prop lw_gwhall light.bare=1
+place Story_Light lw_gwlow at 6 23.2 y=4.3 yaw=0
+prop lw_gwlow light.bare=1
+place Story_Light lw_gwtop_b at 3.2 4.5 y=13.8 yaw=0
+place Story_Light lw_gwtop_b at 8.4 20.8 y=13.8 yaw=0
+prop lw_gwtop_b light.bare=1
+prop lw_gwlow obj.name=Gas lamp
+prop lw_gwlow light.group=gwlow
+prop lw_gwlow light.on=1
+prop lw_gwmusic obj.name=Gas lamp
+prop lw_gwmusic light.group=gwmusic
+prop lw_gwmusic light.on=1
+prop lw_gwstr obj.name=Gas lamp
+prop lw_gwstr light.group=gwstr
+prop lw_gwstr light.on=1
+prop lw_gwtop obj.name=Gas lamp
+prop lw_gwtop_b obj.name=Gas lamp
+prop lw_gwtop light.group=gwtop
+prop lw_gwtop_b light.group=gwtop
+prop lw_gwtop light.on=1
+prop lw_gwtop_b light.on=1
+prop lw_gwhall obj.name=Gas lamp
+prop lw_gwhall light.group=gwhall
+prop lw_gwhall light.on=0
+prop lw_gwbath obj.name=Gas lamp
+prop lw_gwbath light.group=gwbath
+prop lw_gwbath light.on=1
+prop lw_gwmid obj.name=Gas lamp
+prop lw_gwmid light.group=gwmid
+prop lw_gwmid light.on=1
+place Zone_Atmosphere gwdark at 6 5 y=8 yaw=0
+place Zone_Atmosphere gwdark at 6 14 y=8 yaw=0
+place Zone_Atmosphere gwdark at 6 23 y=8 yaw=0
+prop gwdark obj.name=gwdark
+prop gwdark zone.radius=9.2
+prop gwdark atmo.light=#39425c
+prop gwdark atmo.lightAmount=0.6
+prop gwdark atmo.fog=#0b0e16
+prop gwdark atmo.fogAmount=0.35
+place Zone_Scare scareone at 6 17.4 y=9.1 yaw=0
+prop scareone scare.picture=spirit
+prop scareone zone.radius=1.2
+place Zone_Scare scaretwo at 4 26.9 y=9.1 yaw=0
+prop scaretwo scare.picture=ghost
+prop scaretwo zone.radius=1.0
+place Zone_Scare scarethree at 2.6 6.6 y=3.1 yaw=0
+prop scarethree scare.picture=mask
+prop scarethree zone.radius=1.1
+pop
+note wingnote House Rules of the Old Wing | Nobody lives here. Several people are dead here, which is not the same thing.\n\nI wrote them into these rooms, one book at a time, and I was careless with FIVE of them. They never got a proper ending, and they are still waiting for one:\n\nSIR RUPERT, Book 1. THE BUTLER, Book 2. LADY AGATHA, Book 7. THE STRANGER, Book 12. COLONEL PYKE, Book 26.\n\nThey are quite polite. Ask them what is missing. Some of the OTHERS are not polite. Bring something sharp.\n\nH.M.
+note teanote Tea in the Music Room | For the maid, so that she need not ask again.\n\nLady Agatha: milk, no sugar.\n\nThe VICAR: no sugar. He says that he is sweet enough.\nThe NEPHEW: one lump.\nThe DOCTOR: two lumps.\nThe COUSIN from Hull: three lumps, and one in her handbag.\n\nThe parrot: nothing, whatever he says.
+note bellbook The Bells, the Night of Book Two | TWENTY PAST EIGHT: the bedroom. A draught.\n\nTEN TO EIGHT: the morning room. More coal.\n\nFIVE PAST EIGHT: the music room. Sherry, two glasses.\n\nFIVE TO EIGHT: the nursery. A bad dream.\n\nTwenty-one minutes past eight: the body. I was on the back stairs, with the sherry.\n\n(I have put them down as I remembered them, not as they rang. I was upset.)
+note nurserynote The Nursery | There are no children in my books. I never could.\n\nBut a big house has a nursery, so I furnished one. In the mornings the toys were not where I had put them.\n\nI want it to be understood that I have never written ANYTHING about the dolls.\n\nH.M.
+note sewnote To Whoever Does the Sewing | There are SIX dressed figures in this room.\n\nI have only ever bought five dummies.\n\nH.M.
+note namesnote Names That I Never Used | (Two pages of names, every one of them crossed out, with the number of a book behind it. One is left.)\n\nAMBROSE LARK. Too nice. Nobody would believe that he was dead.
+note fortynote About Book Forty | It opens at a ball. A lady in grey has been waiting since six o'clock, and then I don't know.\n\nI have written nineteen endings and torn up nineteen. She has begun to SCREAM. I hear her under the floor, when the house is quiet, and she knocks people off their feet with it. I have had that floor shut up. The way down is through the smoking room, if one must.\n\nSomebody will have to go and quiet her, and then somebody has to write the end. The machine is still down there, behind the fireplace, where I left it.\n\nIt will not be me.
+note chairnote Notes for Book Thirty-Three | It was the chair all along.\n\nHow does the reader find out WHICH chair? There are four of them in the smoking room, and three are under their dust sheets, because nobody is so foolish as to sit down in this house.\n\nThe fourth never has any dust on it. Not one speck. Good. Leave it at that.
+note servantnote Below Stairs | The coal is in the coal cellar. So are the rats.\n\nThe key of the crypt hangs on the nail over there as well, because nobody would think of looking for it there. Nobody would think of wanting it.\n\nWhoever eats the honey in the cook's cupboard will be written into the next one.
+note cryptnote Book Nineteen | In Book Nineteen the dead man gets up on the last page, and says that he was only pretending.\n\nThe readers were delighted. I have never had so many letters.\n\nHe has been pretending ever since. He is not at all good at knowing when to stop.
+call lg_paint al=wattic c=#e8a040 s=glow
+call lg_paint al=wingdoor c=#33261b
+call lg_paint al=wingdoorp c=#3f3023
+call lg_paint al=wingdoork c=#a8853c
+call lg_paint al=stairdoor c=#33261b
+call lg_paint al=stairdoorp c=#3f3023
+call lg_paint al=stairdoork c=#a8853c
+call lg_paint al=studydoor c=#33261b
+call lg_paint al=studydoorp c=#3f3023
+call lg_paint al=studydoork c=#a8853c
+call lg_paint al=cryptdoor c=#33261b
+call lg_paint al=cryptdoorp c=#3f3023
+call lg_paint al=cryptdoork c=#a8853c
+call lg_paint al=gardendoor c=#33261b
+call lg_paint al=gardendoorp c=#3f3023
+call lg_paint al=gardendoork c=#a8853c
+call lg_paint al=porvicar c=#7a5a22
+call lg_paint al=porvicarc c=#15161a
+call lg_paint al=porvicart c=#f0efe8
+call lg_paint al=pornephew c=#7a5a22
+call lg_paint al=pornephewc c=#c79a2e
+call lg_paint al=pornephewt c=#2d4a7a
+call lg_paint al=pordoctor c=#7a5a22
+call lg_paint al=pordoctorc c=#e8ecec
+call lg_paint al=pordoctort c=#4a5560
+call lg_paint al=porcousin c=#7a5a22
+call lg_paint al=porcousinc c=#2f5b40
+call lg_paint al=porcousint c=#c8b38a
+call lg_paint al=bella c=#c09a3e
+call lg_paint al=bellb c=#c09a3e
+call lg_paint al=bellc c=#c09a3e
+call lg_paint al=belld c=#c09a3e
+call lg_paint al=wboards c=#4a382a
+call lg_paint al=wstone c=#5b5750
+call lg_paint al=wparquet c=#5a3a26
+call lg_paint al=wplaster c=#8d8674
+call lg_paint al=winner c=#5d6660
+call lg_paint al=woak c=#3d2a1c
+call lg_paint al=wbeam c=#241b14
+call lg_paint al=wslate c=#2a2f36
+call lg_paint al=wslateb c=#1d2126
+call lg_paint al=wbrick c=#5c352c
+call lg_paint al=wframe c=#8b8474
+call lg_paint al=wbar c=#2e2620
+call lg_paint al=wplank c=#6a563f
+call lg_paint al=wglass c=#0f141b
+call lg_paint al=rupsash c=#8b8474
+call lg_paint al=rupshut c=#8b8474
+call lg_paint al=wingplank c=#6a563f
+call lg_paint al=gardenbolt c=#7a6a4a
+call lg_paint al=rupbolt c=#d9a62e
+call lg_paint al=parrot c=#3f8a3c
+call lg_paint al=parrothead c=#b8322a
+call lg_paint al=parrotbeak c=#e0b040
+call lg_paint al=porback c=#2a2320
+call lg_paint al=porface c=#d8b690
+call lg_paint al=wbellboard c=#3d2a1c
+call lg_paint al=dressa c=#6a3040
+call lg_paint al=dressb c=#39506a
+call lg_paint al=dressc c=#7a7050
+call lg_paint al=wtype c=#1c1c1c
+call lg_paint al=wtype2 c=#1c1c1c
+call lg_paint al=wpage c=#f4f4ef
+call lg_paint al=wpaperb c=#dfe3ea
+call lg_paint al=wsheet c=#b9b4a6
+call lg_paint al=smokecase c=#33251a
+call lg_paint al=smokecasea c=#8e1526
+call lg_paint al=smokecaseb c=#2c4a3c
+call lg_paint al=smokecasec c=#27395c
+call lg_paint al=gaswheel c=#a8322a
+call lg_paint al=coal c=#141414
+call lg_paint al=cryptkey c=#8a8a80
+call lg_paint al=coffin c=#2a1f18
+call lg_paint al=coffinlid c=#3a2c22
+call lg_paint al=wbrass c=#a8853c
+call lg_paint al=fireback c=#2b2523
+call lg_paint al=wlit c=#ffc860 s=glow
+prop wlit obj.name=wlit
+prop wlit beh.hidden=1
+prop wglass obj.name=wglass
+step signal|wing|1|One more thing wants an ending. Mrs. Marsh has given you the key of the old wing, the dark, boarded part of the house on the far side of the terrace. Unlock its door
+step counter|endings|5|Five of the victims in Mrs. Marsh's books never got a proper ending. Go through the rooms of the old wing, ask each of them what is missing, and put it right
+step kill|Banshee|1|It was the chair all along: find the armchair without dust in the smoking room, and the way down behind it. Quiet the lady who screams in the ballroom
+step signal|ending|1|There is a room behind the ballroom's fireplace, where Book Forty stopped. Talk to the lady in it, and tell her how it ends
 # --- side quests: the spoon count; wool for the eighth room ---
 push at 0 0 h=9
 place Note_Paper spoonnote at 7.9 4.5 y=1.09 drop yaw=180
@@ -2640,8 +3963,8 @@ pop
 push at 0 0 h=9
 place "Pickup_Landmark_Scrap 1_Land" - at -7.9 0.0 y=7.30 drop yaw=75
 pop
-push at 0 0 h=9
-place "Pickup_Landmark_Scrap 3_Land" - at 11.8 -3.5 y=4.10 drop yaw=178
+push at -32 2 h=0
+place "Pickup_Landmark_Scrap 3_Land" - at 10.8 13.6 y=9.40 drop yaw=322
 pop
 # --- end house piles ---
 # --- roof ends (gablefix.py) ---
@@ -2727,6 +4050,194 @@ prop sunkbox1 loot.refill=0
 place TP_Moontown_SealedCrate01 - at 97.65 43.40 h=-19.414 sit yaw=44
 place TP_Moontown_Barrel01 - at 99.25 43.45 h=-19.414 sit yaw=32
 place Placeable_Storage_Medium - at 95.44 39.74 h=-19.414 sit yaw=112
+# wing: the vestibule
+place Placeable_Wardrobe - at -24.05 2.89 h=9.100 sit
+place Mirror_02 - at -23.78 6.59 h=9.400 sit yaw=180
+place Rug_02 - at -22.60 4.60 h=9.100 sit yaw=90
+place Painting_Captain - at -21.80 2.24 h=10.000 sit yaw=180
+place LargePlant2 - at -20.72 2.74 h=9.100 sit
+# wing: the morning room
+place Placeable_Table_Square_Small - at -31.00 4.40 h=9.100 sit
+place Armchair_01 - at -31.02 2.98 h=9.100 sit yaw=220
+place Sofa_01 - at -30.20 7.33 h=9.100 sit
+place Placeable_Lantern_Fireplace - at -28.60 2.62 h=9.100 sit
+place Rug_03 - at -29.40 4.70 h=9.100 sit
+place Painting_03 - at -28.10 7.38 h=10.200 sit
+place Placeable_Cupboard_Small - at -27.21 6.50 h=9.100 sit yaw=270
+place Vases_02 - at -27.25 6.50 h=10.015 sit
+# wing: the stair hall
+place Placeable_Clock_Basic - at -27.70 13.23 h=9.100 sit yaw=180
+place Painting_Architect - at -28.60 7.62 h=10.000 sit yaw=180
+place Placeable_Cupboard_Small - at -27.21 8.60 h=9.100 sit yaw=270
+place Placeable_Candlestick - at -27.25 8.60 h=10.015 sit yaw=90
+place Floorlamp_02 - at -28.60 13.00 h=9.100 sit
+place Rug_02 - at -28.50 10.60 h=9.100 sit
+# wing: Sir Rupert's bedroom
+place BedSmall - at -29.30 15.04 h=9.100 sit yaw=180
+place Bedsidetable_01 - at -30.80 13.94 h=9.100 sit yaw=180
+place Placeable_Candlestick - at -30.80 13.94 h=9.915 sit yaw=90
+place Placeable_Wardrobe - at -27.75 18.23 h=9.100 sit yaw=180
+place Rug_04 - at -29.50 17.60 h=9.100 sit yaw=90
+place Painting_Captain - at -27.02 18.00 h=10.100 sit yaw=90
+place Placeable_Chair_Wood - at -27.29 14.30 h=9.100 sit yaw=270
+# wing: the music room
+place Placeable_Piano - at -30.04 22.01 h=9.100 sit yaw=90
+place Placeable_Chair_Stool - at -29.55 21.20 h=9.100 sit
+place Rug_03 - at -29.30 22.60 h=9.100 sit yaw=90
+place Placeable_Cupboard_Small - at -29.00 19.31 h=9.100 sit
+place Placeable_Chair_Wood - at -28.60 23.39 h=9.100 sit yaw=10
+# wing: the bathroom
+place Placeable_Bathtub - at -29.30 28.60 h=9.100 sit
+place Toilet_01 - at -31.39 26.40 h=9.100 sit yaw=270
+place Tangaroa_BathroomSink - at -29.40 25.11 h=9.100 sit
+place Tangaroa_BathroomMirror - at -29.40 25.11 h=10.350 sit
+place Placeable_Cupboard_Small - at -27.21 28.90 h=9.100 sit yaw=270
+# wing: the butler's pantry
+place Placeable_Cupboard_Large - at -20.48 9.00 h=9.100 sit yaw=270
+place Vases_03 - at -20.52 8.40 h=9.733 sit
+place Bowl_01 - at -20.51 9.10 h=9.733 sit
+place WBottle_01 - at -20.51 9.70 h=9.733 sit
+place Placeable_Cupboard_Medium - at -22.00 7.38 h=9.100 sit
+place Placeable_Table_Square_Small - at -22.60 10.30 h=9.100 sit
+place WBottle_02 - at -22.76 10.30 h=9.720 sit
+place Rug_02 - at -23.00 9.30 h=9.100 sit yaw=90
+# wing: the nursery
+place Placeable_Bed_Basic - at -23.38 13.74 h=9.100 sit
+place Placeable_Rug_Round_Large - at -22.40 15.30 h=9.100 sit
+place Placeable_ToyRobot - at -21.80 15.90 h=9.100 sit yaw=230
+place Placeable_ToyRobot - at -22.70 16.30 h=9.100 sit yaw=120
+place Placeable_TicTacToe - at -22.30 14.80 h=9.100 sit yaw=20
+place Shelf_Empty_03 - at -21.60 17.89 h=9.100 sit yaw=180
+place Tangaroa_BirthdayKit_WallBalloons1 - at -20.25 13.60 h=10.300 sit yaw=270
+place Painting_05 - at -21.10 12.62 h=10.200 sit yaw=180
+# wing: the sewing room
+place Placeable_Cupboard_Medium - at -21.90 18.38 h=9.100 sit
+place Mirror_01 - at -23.18 23.09 h=9.400 sit yaw=180
+place Rug_04 - at -22.70 20.70 h=9.100 sit yaw=90
+place Placeable_Chair_Stool - at -24.05 19.30 h=9.100 sit
+# wing: the study
+place Placeable_Chair_Wood - at -23.10 25.31 h=9.100 sit yaw=180
+place "VG_DecorationPrefabBase_Bookshelf Filled 1 Variant" - at -20.23 25.40 h=9.100 sit
+place "VG_DecorationPrefabBase_Bookshelf Filled 2 Variant" - at -20.23 27.20 h=9.100 sit
+place Placeable_Bookpile_Standing - at -21.30 24.20 h=9.100 sit
+place Placeable_Bookpile - at -23.81 28.40 h=9.100 sit yaw=40
+place Placeable_Bookpile - at -24.40 27.91 h=9.100 sit yaw=110
+place Armchair_01 - at -24.00 29.32 h=9.100 sit
+place Rug_03 - at -22.70 26.80 h=9.100 sit
+place "VG_DecorationPrefabBase_BoardWithPapers Variant" - at -21.00 23.61 h=10.100 sit
+# wing: the long corridor
+place Carpet_01 - at -26.00 4.60 h=9.100 sit yaw=90
+place Carpet_01 - at -26.00 10.20 h=9.100 sit yaw=90
+place Carpet_01 - at -26.00 16.20 h=9.100 sit yaw=90
+place Carpet_01 - at -26.00 22.20 h=9.100 sit yaw=90
+place Placeable_Cupboard_Small - at -25.41 7.40 h=9.100 sit yaw=270
+place Placeable_Candlestick - at -25.45 7.40 h=10.015 sit yaw=90
+place Painting_01 - at -26.75 8.80 h=10.200 sit yaw=90
+place Painting_02 - at -25.25 12.40 h=10.200 sit yaw=270
+place Painting_06 - at -26.75 19.00 h=10.200 sit yaw=90
+place Painting_04 - at -25.25 23.60 h=10.200 sit yaw=270
+# wing: the attic, south
+place Placeable_Rug_Rectangle - at -26.00 9.40 h=12.200 sit yaw=10
+place "Box Small" - at -23.30 5.00 h=12.200 sit yaw=20
+place "Box Big" - at -22.60 6.40 h=12.200 sit yaw=70
+place Placeable_Storage_Medium - at -22.70 11.20 h=12.200 sit yaw=95
+place Tangaroa_ArtistKit_Easel1 - at -28.60 12.20 h=12.200 sit yaw=150
+place Placeable_WorldGlobe - at -28.78 9.40 h=12.200 sit
+place Placeable_Figurine_Goat - at -23.33 13.64 h=12.200 sit yaw=240
+place Placeable_Clock_Basic - at -27.61 2.92 h=12.200 sit yaw=10
+place Placeable_Chair_Wood - at -24.19 10.01 h=12.200 sit yaw=250
+place Vases_01 - at -29.00 7.20 h=12.200 sit
+place Vases_03 - at -28.60 7.60 h=12.200 sit
+# wing: the attic, north
+place Crate_Big_02 - at -22.80 18.40 h=12.200 sit yaw=15
+place "Box Big" - at -29.10 20.00 h=12.200 sit yaw=80
+place "Box Small" - at -28.60 21.30 h=12.200 sit yaw=30
+place Floorlamp_02 - at -23.60 17.00 h=12.200 sit
+place Placeable_Bookpile - at -27.41 18.00 h=12.200 sit yaw=20
+place Placeable_Bookpile_Standing - at -28.00 24.41 h=12.200 sit yaw=200
+place Placeable_Table_Square_Small - at -23.40 26.20 h=12.200 sit yaw=10
+place Placeable_Radio - at -29.01 25.39 h=12.200 sit yaw=120
+place Placeable_Figurine_Chicken - at -23.61 20.76 h=12.200 sit yaw=200
+# wing: the trophy room
+place Placeable_TrophyBoard_Large - at -28.10 13.60 h=7.300 sit yaw=180
+place Placeable_SharkTrophy - at -28.80 5.73 h=7.300 sit
+place Placeable_TrophyBoard_Medium - at -27.04 8.71 h=7.300 sit yaw=270
+place Placeable_TrophyBoard_Small - at -27.01 10.37 h=7.400 sit yaw=270
+place Rug_01 - at -28.60 9.20 h=6.100 sit
+place Placeable_Cupboard_Medium - at -27.29 6.60 h=6.100 sit yaw=270
+place Placeable_Figurine_Goat - at -27.32 6.51 h=7.515 sit
+place Armchair_01 - at -29.70 13.44 h=6.100 sit
+# wing: the smoking room
+place Rug_04 - at -23.50 7.90 h=6.100 sit
+place Painting_03 - at -22.60 5.74 h=7.200 sit yaw=180
+place Painting_05 - at -23.60 10.18 h=7.300 sit
+# wing: the lamp room
+place Placeable_Cupboard_Medium - at -23.40 13.61 h=6.100 sit yaw=180
+place Placeable_Lantern_Metal - at -23.70 13.57 h=7.515 sit
+place Placeable_Lantern_Metal - at -23.10 13.57 h=7.515 sit
+place Shelf_Empty_03 - at -23.40 10.41 h=6.100 sit
+place TP_Moontown_Barrel01 - at -20.70 10.90 h=6.100 sit
+place TP_Moontown_Barrel02 - at -21.40 10.85 h=6.100 sit
+place Placeable_Lantern_Metal - at -21.10 13.50 h=6.100 sit
+# wing: the balcony
+place Bench_01 - at -29.40 14.51 h=6.100 sit
+place Placeable_Chair_Wood - at -23.00 14.39 h=6.100 sit
+place LargePlant2 - at -20.72 14.64 h=6.100 sit
+place Painting_Architect - at -27.60 14.12 h=7.000 sit yaw=180
+# wing: the servants' kitchen
+place "VG_DecorationPrefabBase_Stove Variant" - at -24.50 6.50 h=3.100 sit yaw=270
+place "VG_DecorationPrefabBase_BenchWithSink Variant" - at -24.57 8.00 h=3.100 sit yaw=270
+place Placeable_Table_Square - at -23.10 9.00 h=3.100 sit
+place Placeable_Candlestick - at -23.10 8.50 h=3.837 sit
+place Bowl_01 - at -23.00 9.20 h=3.837 sit
+place Placeable_Mug - at -23.27 9.60 h=3.837 sit
+place Placeable_Chair_Stool - at -23.10 10.40 h=3.100 sit
+place Placeable_Chair_Stool - at -23.10 7.60 h=3.100 sit
+place Placeable_Cupboard_Large - at -23.00 13.64 h=3.100 sit yaw=180
+place UT_MarketBasket03 - at -22.40 6.20 h=3.100 sit
+# wing: the coal cellar
+place TP_Moontown_Barrel01 - at -27.50 6.20 h=3.100 sit
+place Crate_Big_01 - at -29.30 9.10 h=3.100 sit yaw=10
+place TangaroaBucket - at -28.50 6.28 h=3.100 sit
+# wing: the crypt
+place Placeable_Candelabra - at -28.70 10.15 h=3.100 sit
+place Placeable_Candelabra - at -29.00 13.60 h=3.100 sit
+place Vases_02 - at -27.30 10.10 h=3.100 sit
+# wing: the lower corridor
+place Placeable_Storage_Medium - at -25.70 6.09 h=3.100 sit
+place TangaroaBucket - at -26.55 6.58 h=3.100 sit
+# wing: the ballroom
+place Placeable_Chair_Wood - at -31.49 16.40 h=3.100 sit yaw=90
+place Placeable_Chair_Wood - at -20.51 16.40 h=3.100 sit yaw=270
+place Placeable_Chair_Wood - at -31.49 19.10 h=3.100 sit yaw=90
+place Placeable_Chair_Wood - at -20.51 19.10 h=3.100 sit yaw=270
+place Placeable_Chair_Wood - at -31.49 22.10 h=3.100 sit yaw=90
+place Placeable_Chair_Wood - at -20.51 22.10 h=3.100 sit yaw=270
+place Placeable_Table_Square - at -30.77 25.00 h=3.100 sit yaw=90
+place Tangaroa_BirthdayKit_OldCake - at -30.77 24.83 h=3.837 sit
+place WBottle_01 - at -30.67 25.40 h=3.837 sit
+place WBottle_02 - at -30.97 25.56 h=3.837 sit
+place Placeable_Candlestick - at -30.47 25.51 h=3.837 sit
+place Placeable_Cupboard_Large - at -20.48 25.10 h=3.100 sit yaw=270
+place Mirror_01 - at -28.58 26.07 h=3.500 sit yaw=180
+place Mirror_02 - at -23.68 26.07 h=3.500 sit yaw=180
+place LargePlant2 - at -20.72 14.64 h=3.100 sit
+place LargePlant2 - at -31.22 14.74 h=3.100 sit
+# wing: the dressing room
+place Placeable_Wardrobe - at -22.05 29.11 h=3.100 sit yaw=180
+place Mirror_01 - at -23.07 27.82 h=3.400 sit yaw=90
+place Placeable_Chair_Stool - at -20.45 27.30 h=3.100 sit yaw=270
+# wing: the garden hall
+place Placeable_Cupboard_Small - at -28.83 28.60 h=3.100 sit yaw=270
+place Placeable_Rug_Rectangle - at -30.40 28.20 h=3.100 sit
+place TangaroaBucket - at -29.00 27.08 h=3.100 sit
+place Painting_01 - at -30.20 29.73 h=4.200 sit yaw=180
+# wing: the musicians' gallery
+place Tangaroa_BallroomKit_GrandPiano - at -29.11 28.11 h=6.100 sit yaw=90
+place Placeable_Chair_Wood - at -24.60 28.91 h=6.100 sit yaw=180
+place Placeable_Chair_Wood - at -23.10 28.81 h=6.100 sit yaw=190
+place Placeable_Candelabra - at -26.20 29.30 h=6.100 sit
+place Rug_02 - at -24.40 28.00 h=6.100 sit yaw=90
 # --- end interiors ---
 # --- monsters (monadd.py) ---
 # (12-26: the island's own birches, a boulder and a bush out of the chest's and the sign's spot)
@@ -2751,6 +4262,40 @@ prop silverbox note.title=The Good Silver
 prop silverbox loot.refill=0
 place Note_Sign crocsign at 26 64 ground yaw=195 sit
 note crocsign The Ninth Guest | He is not on the list. He comes up on this beach every summer when he smells the soup, and he lies like a log until somebody is near.\n\nThe front end BITES. The back end SWEEPS. Stand at his side and keep moving.\n\nHe has the good silver. I have asked for it back. - Hedda Marsh
+# the haunted wing (item 525): u = x+32, v = z-2
+place Creature_Ghost colonel at -29 9.4 h=6.1
+prop colonel creature.count=1
+prop colonel creature.respawn=0
+prop colonel obj.name=Colonel Pyke
+prop colonel on.defeat=signal||colonel\ncount|endings|+1\njournal|Colonel Pyke, Book Twenty-Six|Hit from behind on page four, because the readers had asked for it. This time it was from the front. He seemed very pleased with it.\nmessage||"From the FRONT!" says the Colonel, and comes apart like pipe smoke, from the boots up. "That is all that I ever wanted, sir. GOOD show." One ending.
+place Creature_Ghost pretender at -28.3 11.7 h=3.1
+prop pretender creature.count=1
+prop pretender creature.respawn=0
+prop pretender obj.name=the Pretender
+prop pretender on.defeat=message||"I was only pretending," says the voice, a long way off. This time nobody writes in about it.
+place Creature_StrawMan sixthdummy at -22.7 20.6 h=9.1
+prop sixthdummy creature.count=1
+prop sixthdummy creature.respawn=0
+prop sixthdummy obj.name=the Sixth Dummy
+prop sixthdummy on.defeat=message||Number six. There is a label sewn into the collar: PROPERTY OF NOBODY.
+place Creature_Roach wingroach at -23.6 12.4 h=3.1
+prop wingroach creature.count=3
+prop wingroach creature.respawn=0
+place Creature_Rat wingrats at -29.2 8.6 h=3.1
+prop wingrats creature.count=3
+prop wingrats creature.respawn=0
+place Creature_DuskMoth wingmoths at -26 10 h=13.4
+prop wingmoths creature.count=2
+prop wingmoths creature.respawn=0
+prop wingmoths creature.size=0.6
+place Creature_Banshee greylady at -26 20.6 h=3.1
+prop greylady creature.count=1
+prop greylady creature.respawn=0
+prop greylady obj.name=the Lady of Book Forty
+prop greylady boss.phase=0.5
+prop greylady boss.summon=2
+prop greylady boss.summonKind=Creature_Ghost
+prop greylady on.defeat=signal||lady\nopen|fireback\nshow|The Lady of Book Forty\nlight|group:gwhall|on\nmessage||The scream goes thin, and thinner, and then it is only somebody crying, and then it is only somebody. Behind the cold fire, the wall goes down into the floor.
 # --- end monsters ---
 # hanging rocks
 clear at -61.9 41.9 r=1.2 all only=^SmallRock_01\b

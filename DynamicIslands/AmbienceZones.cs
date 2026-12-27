@@ -28,7 +28,7 @@ namespace DynamicIslands.Editor
 		void OnEnable() { zones.Add(this); Hook(); }
 		void OnDisable() { zones.Remove(this); }
 
-		public static readonly string[] ParticleKinds = { "none", "fireflies", "mist", "snow", "embers", "bubbles", "steam" };
+		public static readonly string[] ParticleKinds = { "none", "fireflies", "mist", "snow", "embers", "bubbles", "steam", "confetti" };
 
 		/// <summary>Sets a zone up from its settings (on a spawned island, or live in the editor).</summary>
 		public void Configure(IDictionary<string, string> p)
@@ -124,6 +124,21 @@ namespace DynamicIslands.Editor
 					grow.enabled = true;
 					grow.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(new Keyframe(0f, 0.5f), new Keyframe(1f, 2.2f)));
 					break;
+				case "confetti":
+					// (12-27: something has been won: bright paper squares tumbling down from over the zone)
+					main.startLifetime = new ParticleSystem.MinMaxCurve(3.5f, 6f); main.startSpeed = 0f; main.maxParticles = 900; main.gravityModifier = 0.09f;
+					main.startSize = new ParticleSystem.MinMaxCurve(0.07f, 0.15f); main.startRotation = new ParticleSystem.MinMaxCurve(0f, 6.28f);
+					var party = new Gradient();
+					party.mode = GradientMode.Fixed;
+					party.SetKeys(new[] { new GradientColorKey(new Color(0.93f, 0.25f, 0.2f), 0.2f), new GradientColorKey(new Color(1f, 0.82f, 0.2f), 0.4f), new GradientColorKey(new Color(0.25f, 0.6f, 0.95f), 0.6f),
+						new GradientColorKey(new Color(0.35f, 0.8f, 0.4f), 0.8f), new GradientColorKey(new Color(0.95f, 0.5f, 0.85f), 1f) }, new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 1f) });
+					main.startColor = new ParticleSystem.MinMaxGradient(party) { mode = ParticleSystemGradientMode.RandomColor };
+					emission.rateOverTime = Mathf.Clamp(area * 1.6f, 30f, 180f);
+					shape.shapeType = ParticleSystemShapeType.Circle; shape.rotation = new Vector3(90, 0, 0); shape.position = new Vector3(0, Mathf.Min(Radius, 6f), 0);
+					noise.enabled = true; noise.strength = 0.5f; noise.frequency = 0.5f;
+					var tumble = ps.rotationOverLifetime;
+					tumble.enabled = true; tumble.z = new ParticleSystem.MinMaxCurve(-4f, 4f);
+					break;
 				case "embers":
 					main.startLifetime = 4f; main.startSpeed = 1f; main.startSize = 0.07f; main.maxParticles = 800; main.gravityModifier = -0.08f;
 					main.startColor = new Color(1f, 0.5f, 0.15f, 1f);
@@ -133,13 +148,20 @@ namespace DynamicIslands.Editor
 					break;
 			}
 			var r = go.GetComponent<ParticleSystemRenderer>();
-			r.sharedMaterial = ParticleMaterial();
+			r.sharedMaterial = kind == "confetti" ? PaperMaterial() : ParticleMaterial();
 			r.shadowCastingMode = ShadowCastingMode.Off;
 			r.receiveShadows = false;
 			ps.Play();
 		}
 
-		static Material particleMaterial;
+		static Material particleMaterial, paperMaterial;
+
+		/// <summary>Confetti: the same shader with a plain square for its picture.</summary>
+		static Material PaperMaterial()
+		{
+			if (paperMaterial == null) paperMaterial = new Material(ParticleMaterial()) { name = "CI_Confetti", mainTexture = Texture2D.whiteTexture };
+			return paperMaterial;
+		}
 
 		/// <summary>A soft round dot, drawn with a shader every Unity build has.</summary>
 		internal static Material ParticleMaterial()

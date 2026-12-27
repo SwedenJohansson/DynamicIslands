@@ -390,4 +390,7 @@ step open|Teo's seed box|1|Free Teo from the seed cage beside silo three (the si
 quest done=Teo is free and on his way to your raft. The next station is the kite meadow: tune the Receiver to 900.
 quest reward=Plank*6;Rope*3;Scrap*4
 
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# garden
+# --- end of the furniture
 save Cirrus Silo Farm

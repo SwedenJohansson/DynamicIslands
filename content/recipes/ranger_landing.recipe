@@ -369,4 +369,12 @@ brush smooth from -49.5 73.8 to -53.5 73.8 r=2.2 s=10 frames=12
 # 1.1 m step: a shelf from the pocket up to it)
 brush flatten at -57.5 70.4 r=1.2 s=20 frames=150 h=0.4
 brush smooth from -56.4 69.5 to -58.6 71.4 r=1.6 s=10 frames=12
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# hut
+place Placeable_Cupboard_Small - at 6.28 70.51 h=2.697 sit yaw=90
+place Placeable_Lantern_Metal - at 6.29 70.38 h=3.619 sit yaw=3
+place TP_Moontown_Barrel01 - at 10.11 69.59 h=2.697 sit yaw=270
+place UT_MarketCrateSmall01 - at 8.14 68.43 h=2.697 sit
+place TangaroaBucket - at 6.30 69.78 h=2.697 sit yaw=90
+# --- end of the furniture
 save Ranger Landing

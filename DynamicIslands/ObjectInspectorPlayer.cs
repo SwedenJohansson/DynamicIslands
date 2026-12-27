@@ -104,6 +104,16 @@ namespace DynamicIslands.Editor
 				Button b = UIKit.Button(prow, ps, () => { Set(target, Islanders.PoseProp, chosen); Refresh(); }, "The islander " + (ps == "stand" ? "stands" : ps == "sit" ? "sits" : ps == "fish" ? "fishes with a rod" : ps == "sleep" ? "lies asleep" : "leans") + " (place it where that fits: on a seat, at the water, against a wall)", -1, 26f, 11);
 				if (ps == pose) UIKit.Primary(b);
 			}
+			// (12-27: a friendly ghost, for a haunted house)
+			RectTransform hrow = UIKit.Row(g, 26f, 3f, "IslanderGhost");
+			UIKit.Size(UIKit.Label(hrow, "Ghost", 13, UIKit.TextMuted).gameObject, 80);
+			bool ghost = ObjectProps.Get(p, Islanders.GhostProp) == "1";
+			foreach (bool on in new[] { false, true })
+			{
+				bool chosen = on;
+				Button b = UIKit.Button(hrow, on ? "yes" : "no", () => { Set(target, Islanders.GhostProp, chosen ? "1" : null); Refresh(); }, on ? "See-through, pale and faintly glowing (seen in a world); it talks as any other" : "An ordinary islander", -1, 26f, 12);
+				if (on == ghost) UIKit.Primary(b);
+			}
 			// QE12: a walking path - names of objects or trigger zones, walked in a loop or there and back
 			InputField path = SurvivorField(g, "Walks to", IslanderWalks.PathOf(p), 26f, "A walking path (empty = it stays): the names of objects or trigger zones on this island, split by commas. It walks from where it stands through them, pausing at each, on the ground. Every player sees it at the same spot. An escort step or a \"move to\" action ends its walking");
 			path.characterLimit = 200;

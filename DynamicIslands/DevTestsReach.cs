@@ -961,7 +961,7 @@ namespace DynamicIslands
 		static bool LidMovedAway(IslandObjectRef ir)
 		{
 			IslandBehaviour b = ir.GetComponent<IslandBehaviour>();
-			return b != null && !b.Loop && (b.Offset != Vector3.zero || b.TurnDegrees != 0f) && (b.Target > 0.01f || b.Current > 0.01f);
+			return b != null && !b.Loop && (b.Offset != Vector3.zero || b.TurnDegrees != 0f || b.TiltDegrees != 0f) && (b.Target > 0.01f || b.Current > 0.01f);
 		}
 
 		/// <summary>"CHECKED BY PLAY (file)" for a target listed as checked by play that the island's play goes to, null when none does (a plain fail)

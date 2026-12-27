@@ -40,6 +40,10 @@ namespace DynamicIslands
 			Check(ref ok, list[0].Shared && !list[1].Shared && list[3].Shared, "shared and personal actions");
 			var door = P(BehaviourProps.Name, "door", BehaviourProps.Turn, "90");
 			Check(ref ok, BehaviourProps.Switches(door) && BehaviourProps.Any(door) && !BehaviourProps.Any(P(ObjectProps.NoteTitle, "x")), "a turning object is a door (opens and closes)");
+			var lid = P(BehaviourProps.Name, "lid", BehaviourProps.Tilt, "90", BehaviourProps.TiltTo, "90", BehaviourProps.Hinge, "1,0,0");
+			Vector3 hinge;
+			Check(ref ok, BehaviourProps.Switches(lid) && (BehaviourProps.Swing(0f, 90f, 90f, 1f) * Vector3.up - Vector3.right).magnitude < 0.001f && (BehaviourProps.Swing(0f, 90f, 0f, 1f) * Vector3.up - Vector3.forward).magnitude < 0.001f
+				&& BehaviourProps.HingeOffset("1,0,-2.5", out hinge) && hinge == new Vector3(1f, 0f, -2.5f) && !BehaviourProps.HingeOffset("gate post", out hinge), "a lid tips its top toward east (90) or north (0), round its hinge");
 			Check(ref ok, BehaviourProps.EventsFor(ContentCatalog.TriggerZone, null).Single().Key == "enter" && BehaviourProps.EventsFor("Loot_Chest", P(ObjectProps.LootItems, "")).Any(e => e.Key == "open") &&
 				BehaviourProps.EventsFor("Creature_Boar", null).Single().Key == "defeat" && BehaviourProps.EventsFor(ContentCatalog.HelperWall, null).Count == 0, "which events each kind of object has");
 			Check(ref ok, Behaviours.SignalKey("Vault") == Behaviours.SignalKey(" vault ") && Behaviours.SignalKey("vault") != Behaviours.SignalKey("vault2"), "signal keys");

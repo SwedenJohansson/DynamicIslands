@@ -413,5 +413,14 @@ loot rdseeds Seed_Mango*2;Seed_Pineapple*2;Seed_Watermelon*2;Seed_Banana*1
 clear at -8.7 32.9 r=2 all body only=Banana
 
 # ground, plants and leaves out of the rooms and off the bridges
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# hut
+place Placeable_Bed_Basic - at -0.83 -13.81 h=1.697 sit yaw=90
+place Placeable_Cupboard_Small - at 1.95 -15.75 h=1.697 sit
+place Placeable_Lantern_Metal - at 2.05 -15.77 h=2.619 sit yaw=3
+# store
+place TP_Shelf02 - at 8.10 44.88 h=2.097 sit yaw=180
+place TangaroaBucket - at 6.26 43.53 h=2.097 sit yaw=90
+# --- end of the furniture
 clearrooms
 save Riverfork Delta

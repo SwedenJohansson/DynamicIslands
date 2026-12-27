@@ -126,6 +126,8 @@ place Placeable_Lantern_Metal - at 0.8 0.8 y=0.25 sit
 pop
 
 # --- The control bunker (north-east of the grid) behind Tangaroa's keycard door: the lockers, the diary -------------
+# (12-27: the hill came in through the back wall, a heap a metre high over the locker's foot)
+brush flatten at 7.2 32.4 r=4.6 s=20 frames=300 h=14
 push at 4 30 h=14
 for fx 0.75 5.25 1.5
 for fz 0.75 3.75 1.5

@@ -383,6 +383,23 @@ clear at 6 37 r=6 all
 clear at -44 42 r=7 all
 clear at 33 29 r=4 all
 clear at 20 72 r=4 all
+brush flatten at 37 -14 r=12.5 s=20 frames=500 h=1.0
+brush smooth at 34.638 -27.393 r=4 s=6 frames=40
+brush smooth at 38.185 -27.548 r=4 s=6 frames=40
+brush smooth at 41.651 -26.78 r=4 s=6 frames=40
+brush smooth at 44.801 -25.14 r=4 s=6 frames=40
+brush smooth at 47.418 -22.742 r=4 s=6 frames=40
+brush smooth at 49.326 -19.748 r=4 s=6 frames=40
+brush smooth at 50.393 -16.362 r=4 s=6 frames=40
+brush smooth at 50.548 -12.815 r=4 s=6 frames=40
+brush smooth at 49.78 -9.349 r=4 s=6 frames=40
+brush smooth at 48.14 -6.199 r=4 s=6 frames=40
+brush smooth at 45.742 -3.582 r=4 s=6 frames=40
+brush smooth at 42.748 -1.674 r=4 s=6 frames=40
+brush smooth at 39.362 -0.607 r=4 s=6 frames=40
+brush smooth at 35.815 -0.452 r=4 s=6 frames=40
+brush flatten at 37 -14 r=10.8 s=20 frames=300 h=1.0
+brush sand at 37 -14 r=16 s=10 frames=60
 # --- the cave the seven slept in: in on the ship side of the hill, out on the far shore ------------------------------------
 dig 33,28 24,36 14,42 8,50 14,60 20,73 r=2 slope=0 as=bedcave
 dig 8,50 1,50 -6,48 r=2.3 slope=0 as=bedden
@@ -416,9 +433,10 @@ call lg_box x=0.002 y=1.475 z=-8.16 w=48.004 h=0.15 d=0.12 al=brass
 call lg_box x=29 y=-1.6 z=-6.5 w=10.748 h=7.8 d=0.36 al=red yaw=-16.699
 call lg_box x=29 y=0.95 z=-6.5 w=10.74 h=12.7 d=0.28 al=white yaw=-16.699
 call lg_box x=29 y=7.95 z=-6.5 w=10.74 h=1.3 d=0.3 al=blue yaw=-16.699
-call lg_box x=37.55 y=-1.6 z=-2.5 w=8.992 h=7.8 d=0.36 al=red yaw=-35.154
-call lg_box x=37.55 y=0.95 z=-2.5 w=8.984 h=12.7 d=0.28 al=white yaw=-35.154
-call lg_box x=37.55 y=7.95 z=-2.5 w=8.984 h=1.3 d=0.3 al=blue yaw=-35.154
+call lg_box x=37.55 y=-2.175 z=-2.5 w=8.984 h=6.65 d=0.36 al=red yaw=-35.154
+call lg_box x=37.55 y=7.935 z=-2.5 w=8.984 h=1.33 d=0.3 al=blue yaw=-35.154
+call lg_box x=37.55 y=1.735 z=-2.5 w=8.992 h=1.13 d=0.36 al=bowrS yaw=-35.154
+call lg_box x=37.55 y=4.225 z=-2.5 w=8.984 h=6.05 d=0.28 al=bowwS yaw=-35.154
 call lg_box x=-6 y=-2.025 z=8 w=60 h=6.95 d=0.3 al=red
 call lg_box x=-3 y=3.025 z=8 w=54 h=3.15 d=0.3 al=white
 call lg_box x=-1 y=5.1 z=8 w=50 h=1 d=0.3 al=white
@@ -447,9 +465,10 @@ call lg_box x=0.002 y=1.475 z=8.16 w=48.004 h=0.15 d=0.12 al=brass
 call lg_box x=29 y=-1.6 z=6.5 w=10.748 h=7.8 d=0.36 al=red yaw=16.699
 call lg_box x=29 y=0.95 z=6.5 w=10.74 h=12.7 d=0.28 al=white yaw=16.699
 call lg_box x=29 y=7.95 z=6.5 w=10.74 h=1.3 d=0.3 al=blue yaw=16.699
-call lg_box x=37.55 y=-1.6 z=2.5 w=8.992 h=7.8 d=0.36 al=red yaw=35.154
-call lg_box x=37.55 y=0.95 z=2.5 w=8.984 h=12.7 d=0.28 al=white yaw=35.154
-call lg_box x=37.55 y=7.95 z=2.5 w=8.984 h=1.3 d=0.3 al=blue yaw=35.154
+call lg_box x=37.55 y=-2.175 z=2.5 w=8.984 h=6.65 d=0.36 al=red yaw=35.154
+call lg_box x=37.55 y=7.935 z=2.5 w=8.984 h=1.33 d=0.3 al=blue yaw=35.154
+call lg_box x=37.55 y=1.735 z=2.5 w=8.992 h=1.13 d=0.36 al=bowrN yaw=35.154
+call lg_box x=37.55 y=4.225 z=2.5 w=8.984 h=6.05 d=0.28 al=bowwN yaw=35.154
 call lg_box x=-11.8 y=-5.35 z=0 w=48.4 h=0.3 d=16 al=red
 call lg_box x=14 y=-5.35 z=-4.75 w=3.2 h=0.3 d=6.5 al=red
 call lg_box x=14 y=-5.35 z=4.75 w=3.2 h=0.3 d=6.5 al=red
@@ -1389,6 +1408,351 @@ place Zone_Trigger shipmark at 0 0 y=6 yaw=0
 prop shipmark obj.name=shipmark
 prop shipmark zone.radius=1
 pop
+# --- the bow: two doors as high as a house, and what lies behind them ------------------------------------------------------
+push at 0 -14 h=0
+place Camera_Point bowhN at 34 5 y=1 yaw=0
+prop bowhN obj.name=bow hinge N
+call lg_box x=35.193 y=4.2 z=3.915 w=0.22 h=5.9 d=0.2 al=bowiN yaw=35.154
+call lg_box x=36.829 y=4.2 z=2.763 w=0.22 h=5.9 d=0.2 al=bowiN yaw=35.154
+prop bowrN obj.name=bow
+prop bowrN beh.turn=-105
+prop bowrN beh.hinge=bow hinge N
+prop bowrN beh.moveTime=7
+prop bowrN beh.moveMode=switch
+prop bowrN beh.rumble=1
+prop bowwN obj.name=bow
+prop bowwN beh.turn=-105
+prop bowwN beh.hinge=bow hinge N
+prop bowwN beh.moveTime=7
+prop bowwN beh.moveMode=switch
+prop bowwN beh.rumble=1
+prop bowiN obj.name=bow
+prop bowiN beh.turn=-105
+prop bowiN beh.hinge=bow hinge N
+prop bowiN beh.moveTime=7
+prop bowiN beh.moveMode=switch
+prop bowiN beh.rumble=1
+place Camera_Point bowhS at 34 -5 y=1 yaw=0
+prop bowhS obj.name=bow hinge S
+call lg_box x=35.193 y=4.2 z=-3.915 w=0.22 h=5.9 d=0.2 al=bowiS yaw=-35.154
+call lg_box x=36.829 y=4.2 z=-2.763 w=0.22 h=5.9 d=0.2 al=bowiS yaw=-35.154
+prop bowrS obj.name=bow
+prop bowrS beh.turn=105
+prop bowrS beh.hinge=bow hinge S
+prop bowrS beh.moveTime=7
+prop bowrS beh.moveMode=switch
+prop bowrS beh.rumble=1
+prop bowwS obj.name=bow
+prop bowwS beh.turn=105
+prop bowwS beh.hinge=bow hinge S
+prop bowwS beh.moveTime=7
+prop bowwS beh.moveMode=switch
+prop bowwS beh.rumble=1
+prop bowiS obj.name=bow
+prop bowiS beh.turn=105
+prop bowiS beh.hinge=bow hinge S
+prop bowiS beh.moveTime=7
+prop bowiS beh.moveMode=switch
+prop bowiS beh.rumble=1
+call lg_box x=24.9 y=1.1 z=0 w=1.5 h=0.2 d=14.61 al=wood
+call lg_box x=26.4 y=1.1 z=0 w=1.5 h=0.2 d=13.71 al=wood
+call lg_box x=27.9 y=1.1 z=0 w=1.5 h=0.2 d=12.81 al=wood
+call lg_box x=29.4 y=1.1 z=0 w=1.5 h=0.2 d=11.91 al=wood
+call lg_box x=30.9 y=1.1 z=0 w=1.5 h=0.2 d=11.01 al=wood
+call lg_box x=32.4 y=1.1 z=0 w=1.5 h=0.2 d=10.11 al=wood
+call lg_box x=33.525 y=1.1 z=0 w=0.75 h=0.2 d=9.66 al=wood
+call lg_box x=34.275 y=1.1 z=0 w=0.75 h=0.2 d=8.671 al=wood
+call lg_box x=35.025 y=1.1 z=0 w=0.75 h=0.2 d=7.6 al=wood
+call lg_box x=35.775 y=1.1 z=0 w=0.75 h=0.2 d=6.529 al=wood
+call lg_box x=36.525 y=1.1 z=0 w=0.75 h=0.2 d=5.457 al=wood
+call lg_box x=37.275 y=1.1 z=0 w=0.75 h=0.2 d=4.386 al=wood
+call lg_box x=38.025 y=1.1 z=0 w=0.75 h=0.2 d=3.314 al=wood
+call lg_box x=38.775 y=1.1 z=0 w=0.75 h=0.2 d=2.243 al=wood
+call lg_box x=39.525 y=1.1 z=0 w=0.75 h=0.2 d=1.171 al=wood
+call lg_box x=40.15 y=1.1 z=0 w=0.5 h=0.2 d=0.457 al=wood
+push at 26 6 y=1.2 yaw=276
+call lg_box x=0 y=0.65 z=0 w=1.3 h=1.3 d=1.3 al=prred
+call lg_box x=0 y=0.655 z=0 w=0.195 h=1.319 d=1.33 al=rbgold
+call lg_box x=0 y=0.655 z=0 w=1.33 h=1.319 d=0.195 al=rbgold
+call lg_box x=-0.195 y=1.417 z=0 w=0.39 h=0.065 d=0.195 al=rbgold roll=28
+call lg_box x=0.195 y=1.417 z=0 w=0.39 h=0.065 d=0.195 al=rbgold roll=-28
+pop
+push at 26 6 y=1.2 yaw=276
+call lg_box x=0.377 y=0.365 z=-0.673 w=0.352 h=0.418 d=0.025 al=prcard
+push at 0.377 -0.69 y=0.196 yaw=0
+call lg_ch_8 x=-0.101 y=0 z=0 c=0.068 d=0.03 al=prnum
+pop
+pop
+push at 26.1 -6 y=1.2 yaw=262
+call lg_box x=0 y=0.55 z=0 w=1.1 h=1.1 d=1.1 al=prblue
+call lg_box x=0 y=0.555 z=0 w=0.165 h=1.119 d=1.13 al=rbwhite
+call lg_box x=0 y=0.555 z=0 w=1.13 h=1.119 d=0.165 al=rbwhite
+call lg_box x=-0.165 y=1.199 z=0 w=0.33 h=0.055 d=0.165 al=rbwhite roll=28
+call lg_box x=0.165 y=1.199 z=0 w=0.33 h=0.055 d=0.165 al=rbwhite roll=-28
+pop
+push at 26.1 -6 y=1.2 yaw=262
+call lg_box x=0.319 y=0.315 z=-0.573 w=0.307 h=0.366 d=0.025 al=prcard
+push at 0.319 -0.59 y=0.172 yaw=0
+call lg_ch_9 x=-0.086 y=0 z=0 c=0.057 d=0.03 al=prnum
+pop
+pop
+push at 26.3 4.1 y=1.2 yaw=274
+call lg_box x=0 y=0.8 z=0 w=1.6 h=1.6 d=1.6 al=pryel
+call lg_box x=0 y=0.805 z=0 w=0.24 h=1.619 d=1.63 al=rbred
+call lg_box x=0 y=0.805 z=0 w=1.63 h=1.619 d=0.24 al=rbred
+call lg_box x=-0.24 y=1.744 z=0 w=0.48 h=0.08 d=0.24 al=rbred roll=28
+call lg_box x=0.24 y=1.744 z=0 w=0.48 h=0.08 d=0.24 al=rbred roll=-28
+pop
+push at 26.3 4.1 y=1.2 yaw=274
+call lg_box x=0.464 y=0.44 z=-0.823 w=0.779 h=0.496 d=0.025 al=prcard
+push at 0.464 -0.84 y=0.232 yaw=0
+call lg_ch_1 x=-0.3 y=0 z=0 c=0.083 d=0.03 al=prnum
+call lg_ch_0 x=0.05 y=0 z=0 c=0.083 d=0.03 al=prnum
+pop
+pop
+push at 26.3 -4 y=1.2 yaw=265
+call lg_box x=0 y=0.75 z=0 w=1.5 h=1.5 d=1.5 al=prgreen
+call lg_box x=0 y=0.755 z=0 w=0.225 h=1.519 d=1.53 al=rbwhite
+call lg_box x=0 y=0.755 z=0 w=1.53 h=1.519 d=0.225 al=rbwhite
+call lg_box x=-0.225 y=1.635 z=0 w=0.45 h=0.075 d=0.225 al=rbwhite roll=28
+call lg_box x=0.225 y=1.635 z=0 w=0.45 h=0.075 d=0.225 al=rbwhite roll=-28
+pop
+push at 26.3 -4 y=1.2 yaw=265
+call lg_box x=0.435 y=0.415 z=-0.772 w=0.734 h=0.47 d=0.025 al=prcard
+push at 0.435 -0.79 y=0.22 yaw=0
+call lg_ch_1 x=-0.281 y=0 z=0 c=0.078 d=0.03 al=prnum
+call lg_ch_1 x=0.047 y=0 z=0 c=0.078 d=0.03 al=prnum
+pop
+pop
+push at 28.7 5.3 y=1.2 yaw=280
+call lg_box x=0 y=0.6 z=0 w=1.2 h=1.2 d=1.2 al=prvio
+call lg_box x=0 y=0.605 z=0 w=0.18 h=1.219 d=1.23 al=rbgold
+call lg_box x=0 y=0.605 z=0 w=1.23 h=1.219 d=0.18 al=rbgold
+call lg_box x=-0.18 y=1.308 z=0 w=0.36 h=0.06 d=0.18 al=rbgold roll=28
+call lg_box x=0.18 y=1.308 z=0 w=0.36 h=0.06 d=0.18 al=rbgold roll=-28
+pop
+push at 28.7 5.3 y=1.2 yaw=280
+call lg_box x=0.348 y=0.34 z=-0.623 w=0.599 h=0.392 d=0.025 al=prcard
+push at 0.348 -0.64 y=0.184 yaw=0
+call lg_ch_1 x=-0.225 y=0 z=0 c=0.062 d=0.03 al=prnum
+call lg_ch_2 x=0.037 y=0 z=0 c=0.062 d=0.03 al=prnum
+pop
+pop
+push at 28.8 -5.2 y=1.2 yaw=263
+call lg_box x=0 y=0.7 z=0 w=1.4 h=1.4 d=1.4 al=prwhite
+call lg_box x=0 y=0.705 z=0 w=0.21 h=1.419 d=1.43 al=rbred
+call lg_box x=0 y=0.705 z=0 w=1.43 h=1.419 d=0.21 al=rbred
+call lg_box x=-0.21 y=1.526 z=0 w=0.42 h=0.07 d=0.21 al=rbred roll=28
+call lg_box x=0.21 y=1.526 z=0 w=0.42 h=0.07 d=0.21 al=rbred roll=-28
+pop
+push at 28.8 -5.2 y=1.2 yaw=263
+call lg_box x=0.406 y=0.39 z=-0.722 w=0.689 h=0.444 d=0.025 al=prcard
+push at 0.406 -0.74 y=0.208 yaw=0
+call lg_ch_1 x=-0.262 y=0 z=0 c=0.073 d=0.03 al=prnum
+call lg_ch_3 x=0.044 y=0 z=0 c=0.073 d=0.03 al=prnum
+pop
+pop
+push at 29 3.4 y=1.2 yaw=282
+call lg_box x=0 y=0.45 z=0 w=0.9 h=0.9 d=0.9 al=prblue
+call lg_box x=0 y=0.456 z=0 w=0.135 h=0.919 d=0.93 al=rbgold
+call lg_box x=0 y=0.456 z=0 w=0.93 h=0.919 d=0.135 al=rbgold
+call lg_box x=-0.135 y=0.981 z=0 w=0.27 h=0.045 d=0.135 al=rbgold roll=28
+call lg_box x=0.135 y=0.981 z=0 w=0.27 h=0.045 d=0.135 al=rbgold roll=-28
+pop
+push at 29 3.4 y=1.2 yaw=282
+call lg_box x=0.261 y=0.265 z=-0.473 w=0.464 h=0.314 d=0.025 al=prcard
+push at 0.261 -0.49 y=0.148 yaw=0
+call lg_ch_1 x=-0.168 y=0 z=0 c=0.047 d=0.03 al=prnum
+call lg_ch_4 x=0.028 y=0 z=0 c=0.047 d=0.03 al=prnum
+pop
+pop
+push at 29 -3.4 y=1.2 yaw=256
+call lg_box x=0 y=0.5 z=0 w=1 h=1 d=1 al=prred
+call lg_box x=0 y=0.505 z=0 w=0.15 h=1.019 d=1.03 al=rbwhite
+call lg_box x=0 y=0.505 z=0 w=1.03 h=1.019 d=0.15 al=rbwhite
+call lg_box x=-0.15 y=1.09 z=0 w=0.3 h=0.05 d=0.15 al=rbwhite roll=28
+call lg_box x=0.15 y=1.09 z=0 w=0.3 h=0.05 d=0.15 al=rbwhite roll=-28
+pop
+push at 29 -3.4 y=1.2 yaw=256
+call lg_box x=0.29 y=0.29 z=-0.522 w=0.509 h=0.34 d=0.025 al=prcard
+push at 0.29 -0.54 y=0.16 yaw=0
+call lg_ch_1 x=-0.187 y=0 z=0 c=0.052 d=0.03 al=prnum
+call lg_ch_5 x=0.031 y=0 z=0 c=0.052 d=0.03 al=prnum
+pop
+pop
+push at 31.3 4.6 y=1.2 yaw=279
+call lg_box x=0 y=0.6 z=0 w=1.2 h=1.2 d=1.2 al=prgreen
+call lg_box x=0 y=0.605 z=0 w=0.18 h=1.219 d=1.23 al=rbred
+call lg_box x=0 y=0.605 z=0 w=1.23 h=1.219 d=0.18 al=rbred
+call lg_box x=-0.18 y=1.308 z=0 w=0.36 h=0.06 d=0.18 al=rbred roll=28
+call lg_box x=0.18 y=1.308 z=0 w=0.36 h=0.06 d=0.18 al=rbred roll=-28
+pop
+push at 31.3 4.6 y=1.2 yaw=279
+call lg_box x=0.348 y=0.34 z=-0.623 w=0.599 h=0.392 d=0.025 al=prcard
+push at 0.348 -0.64 y=0.184 yaw=0
+call lg_ch_1 x=-0.225 y=0 z=0 c=0.062 d=0.03 al=prnum
+call lg_ch_6 x=0.037 y=0 z=0 c=0.062 d=0.03 al=prnum
+pop
+pop
+push at 31.4 -4.5 y=1.2 yaw=259
+call lg_box x=0 y=0.55 z=0 w=1.1 h=1.1 d=1.1 al=pryel
+call lg_box x=0 y=0.555 z=0 w=0.165 h=1.119 d=1.13 al=rbblue
+call lg_box x=0 y=0.555 z=0 w=1.13 h=1.119 d=0.165 al=rbblue
+call lg_box x=-0.165 y=1.199 z=0 w=0.33 h=0.055 d=0.165 al=rbblue roll=28
+call lg_box x=0.165 y=1.199 z=0 w=0.33 h=0.055 d=0.165 al=rbblue roll=-28
+pop
+push at 31.4 -4.5 y=1.2 yaw=259
+call lg_box x=0.319 y=0.315 z=-0.573 w=0.554 h=0.366 d=0.025 al=prcard
+push at 0.319 -0.59 y=0.172 yaw=0
+call lg_ch_1 x=-0.206 y=0 z=0 c=0.057 d=0.03 al=prnum
+call lg_ch_7 x=0.034 y=0 z=0 c=0.057 d=0.03 al=prnum
+pop
+pop
+push at 33.4 3.7 y=1.2 yaw=285
+call lg_box x=0 y=0.4 z=0 w=0.8 h=0.8 d=0.8 al=prwhite
+call lg_box x=0 y=0.406 z=0 w=0.12 h=0.819 d=0.83 al=rbblue
+call lg_box x=0 y=0.406 z=0 w=0.83 h=0.819 d=0.12 al=rbblue
+call lg_box x=-0.12 y=0.872 z=0 w=0.24 h=0.04 d=0.12 al=rbblue roll=28
+call lg_box x=0.12 y=0.872 z=0 w=0.24 h=0.04 d=0.12 al=rbblue roll=-28
+pop
+push at 33.4 3.7 y=1.2 yaw=285
+call lg_box x=0.232 y=0.24 z=-0.423 w=0.419 h=0.288 d=0.025 al=prcard
+push at 0.232 -0.44 y=0.136 yaw=0
+call lg_ch_1 x=-0.15 y=0 z=0 c=0.042 d=0.03 al=prnum
+call lg_ch_8 x=0.025 y=0 z=0 c=0.042 d=0.03 al=prnum
+pop
+pop
+push at 33.5 -3.6 y=1.2 yaw=261
+call lg_box x=0 y=0.45 z=0 w=0.9 h=0.9 d=0.9 al=prvio
+call lg_box x=0 y=0.456 z=0 w=0.135 h=0.919 d=0.93 al=rbgold
+call lg_box x=0 y=0.456 z=0 w=0.93 h=0.919 d=0.135 al=rbgold
+call lg_box x=-0.135 y=0.981 z=0 w=0.27 h=0.045 d=0.135 al=rbgold roll=28
+call lg_box x=0.135 y=0.981 z=0 w=0.27 h=0.045 d=0.135 al=rbgold roll=-28
+pop
+push at 33.5 -3.6 y=1.2 yaw=261
+call lg_box x=0.261 y=0.265 z=-0.473 w=0.464 h=0.314 d=0.025 al=prcard
+push at 0.261 -0.49 y=0.148 yaw=0
+call lg_ch_1 x=-0.168 y=0 z=0 c=0.047 d=0.03 al=prnum
+call lg_ch_9 x=0.028 y=0 z=0 c=0.047 d=0.03 al=prnum
+pop
+pop
+push at 26.3 4.1 y=2.83 yaw=290
+call lg_box x=0 y=0.45 z=0 w=0.9 h=0.9 d=0.9 al=prred
+call lg_box x=0 y=0.456 z=0 w=0.135 h=0.919 d=0.93 al=rbwhite
+call lg_box x=0 y=0.456 z=0 w=0.93 h=0.919 d=0.135 al=rbwhite
+call lg_box x=-0.135 y=0.981 z=0 w=0.27 h=0.045 d=0.135 al=rbwhite roll=28
+call lg_box x=0.135 y=0.981 z=0 w=0.27 h=0.045 d=0.135 al=rbwhite roll=-28
+pop
+push at 26.3 4.1 y=2.83 yaw=290
+call lg_box x=0.261 y=0.265 z=-0.473 w=0.464 h=0.314 d=0.025 al=prcard
+push at 0.261 -0.49 y=0.148 yaw=0
+call lg_ch_2 x=-0.168 y=0 z=0 c=0.047 d=0.03 al=prnum
+call lg_ch_0 x=0.028 y=0 z=0 c=0.047 d=0.03 al=prnum
+pop
+pop
+push at 25.6 0 y=1.2 yaw=270
+call lg_box x=-0.81 y=0.85 z=0 w=0.08 h=1.7 d=1.7 al=prblue
+call lg_box x=0 y=0.468 z=-0.81 w=1.54 h=0.935 d=0.08 al=prblue
+call lg_box x=0.81 y=0.85 z=0 w=0.08 h=1.7 d=1.7 al=prblue
+call lg_box x=0 y=0.85 z=0.81 w=1.54 h=1.7 d=0.08 al=prblue
+call lg_box x=0 y=0.04 z=0 w=1.54 h=0.06 d=1.54 al=rbgold
+pop
+push at 25.6 0 y=1.2 yaw=270
+call lg_box x=0.493 y=0.465 z=-0.873 w=0.824 h=0.522 d=0.025 al=prcard
+push at 0.493 -0.89 y=0.244 yaw=0
+call lg_ch_2 x=-0.318 y=0 z=0 c=0.088 d=0.03 al=prnum
+call lg_ch_1 x=0.053 y=0 z=0 c=0.088 d=0.03 al=prnum
+pop
+pop
+call lg_box x=25.5 y=1.98 z=-1.35 w=0.1 h=1.7 d=1.75 al=prblue roll=14 yaw=0
+call lg_box x=25.57 y=1.98 z=-1.35 w=0.1 h=1.72 d=0.26 al=rbgold roll=14
+call lg_box x=25.6 y=1.285 z=-0.14 w=0.07 h=0.03 d=0.42 al=chalkw2 yaw=28
+call lg_box x=25.6 y=1.285 z=0.17 w=0.07 h=0.03 d=0.42 al=chalkw2 yaw=-28
+call lg_box x=25.7 y=1.285 z=0 w=0.2 h=0.03 d=0.07 al=chalkw2 yaw=0
+call lg_disc x=34.9 y=1.36 z=2.1 d=1.5 t=0.31 al=prred tilt=0 yaw=0
+call lg_disc x=34.9 y=1.68 z=2.1 d=1.25 t=0.31 al=prvio tilt=0 yaw=0
+call lg_disc x=34.9 y=2 z=2.1 d=1 t=0.31 al=pryel tilt=0 yaw=0
+call lg_disc x=34.9 y=2.32 z=2.1 d=0.78 t=0.31 al=prgreen tilt=0 yaw=0
+call lg_disc x=34.9 y=2.64 z=2.1 d=0.56 t=0.31 al=prblue tilt=0 yaw=0
+call lg_disc x=34.9 y=2.95 z=2.1 d=0.2 t=0.4 al=prwhite tilt=0 yaw=0
+push at 35.2 -2.0 y=1.2 yaw=250
+call lg_box x=-0.8 y=0.27 z=-0.26 w=0.44 h=0.09 d=0.09 al=prred roll=-28
+call lg_box x=-0.4 y=0.12 z=-0.26 w=0.44 h=0.09 d=0.09 al=prred roll=-14
+call lg_box x=0 y=0.07 z=-0.26 w=0.44 h=0.09 d=0.09 al=prred roll=0
+call lg_box x=0.4 y=0.12 z=-0.26 w=0.44 h=0.09 d=0.09 al=prred roll=14
+call lg_box x=0.8 y=0.27 z=-0.26 w=0.44 h=0.09 d=0.09 al=prred roll=28
+call lg_box x=-0.42 y=0.48 z=-0.24 w=0.11 h=0.75 d=0.11 al=prwhite roll=-9
+call lg_box x=0.42 y=0.48 z=-0.24 w=0.11 h=0.75 d=0.11 al=prwhite roll=9
+call lg_box x=-0.8 y=0.27 z=0.26 w=0.44 h=0.09 d=0.09 al=prred roll=-28
+call lg_box x=-0.4 y=0.12 z=0.26 w=0.44 h=0.09 d=0.09 al=prred roll=-14
+call lg_box x=0 y=0.07 z=0.26 w=0.44 h=0.09 d=0.09 al=prred roll=0
+call lg_box x=0.4 y=0.12 z=0.26 w=0.44 h=0.09 d=0.09 al=prred roll=14
+call lg_box x=0.8 y=0.27 z=0.26 w=0.44 h=0.09 d=0.09 al=prred roll=28
+call lg_box x=-0.42 y=0.48 z=0.24 w=0.11 h=0.75 d=0.11 al=prwhite roll=-9
+call lg_box x=0.42 y=0.48 z=0.24 w=0.11 h=0.75 d=0.11 al=prwhite roll=9
+call lg_box x=0 y=1 z=0 w=1.24 h=0.4 d=0.48 al=prwhite
+call lg_box x=0.025 y=1.235 z=0 w=0.45 h=0.07 d=0.52 al=prred
+call lg_box x=0.68 y=1.45 z=0 w=0.3 h=0.85 d=0.24 al=prwhite roll=-24
+call lg_box x=0.98 y=1.78 z=0 w=0.6 h=0.28 d=0.23 al=prwhite roll=-18
+call lg_box x=0.55 y=1.55 z=0 w=0.1 h=0.8 d=0.1 al=rbgold roll=-24
+call lg_box x=-0.72 y=0.95 z=0 w=0.12 h=0.6 d=0.12 al=rbgold roll=20
+call lg_box x=1.03 y=1.86 z=-0.12 w=0.06 h=0.06 d=0.01 al=prnum
+call lg_box x=1.03 y=1.86 z=0.12 w=0.06 h=0.06 d=0.01 al=prnum
+pop
+push at 24.2 0 y=4.6 yaw=270
+call lg_ch_F x=-5.499 y=0 z=0 c=0.13 d=0.05 al=name
+call lg_ch_O x=-4.875 y=0 z=0 c=0.13 d=0.05 al=name
+call lg_ch_U x=-4.251 y=0 z=0 c=0.13 d=0.05 al=name
+call lg_ch_R x=-3.627 y=0 z=0 c=0.13 d=0.05 al=name
+call lg_ch_T x=-3.003 y=0 z=0 c=0.13 d=0.05 al=name
+call lg_ch_E x=-2.379 y=0 z=0 c=0.13 d=0.05 al=name
+call lg_ch_E x=-1.755 y=0 z=0 c=0.13 d=0.05 al=name
+call lg_ch_N x=-1.131 y=0 z=0 c=0.13 d=0.05 al=name
+call lg_ch_B x=0.117 y=0 z=0 c=0.13 d=0.05 al=name
+call lg_ch_I x=0.741 y=0 z=0 c=0.13 d=0.05 al=name
+call lg_ch_R x=1.365 y=0 z=0 c=0.13 d=0.05 al=name
+call lg_ch_T x=1.989 y=0 z=0 c=0.13 d=0.05 al=name
+call lg_ch_H x=2.613 y=0 z=0 c=0.13 d=0.05 al=name
+call lg_ch_D x=3.237 y=0 z=0 c=0.13 d=0.05 al=name
+call lg_ch_A x=3.861 y=0 z=0 c=0.13 d=0.05 al=name
+call lg_ch_Y x=4.485 y=0 z=0 c=0.13 d=0.05 al=name
+call lg_ch_S x=5.109 y=0 z=0 c=0.13 d=0.05 al=name
+pop
+place Loot_Chest birthdays at 28.4 0 y=1.2 yaw=270
+place Note_Paper cargoslip at 27.6 -1.15 y=1.34 drop yaw=250
+prop birthdays note.title=Fourteen Birthdays
+prop birthdays loot.refill=0
+loot birthdays TradeToken*4;Battery*1;Wool*4;Glass*6;HealingSalve_Good*2;Cassette_Classical*1
+place Story_Light bowlamp at 24.8 2.4 y=1.2 yaw=0
+place Story_Light bowlamp at 24.8 -2.4 y=1.2 yaw=0
+place Story_Light bowlamp at 31.2 2.5 y=1.2 yaw=0
+place Story_Light bowlamp at 31.2 -2.5 y=1.2 yaw=0
+prop bowlamp obj.name=Lamp
+prop bowlamp light.group=bowroom
+prop bowlamp light.on=0
+place Zone_Atmosphere bowparty at 38 0 y=2 yaw=0
+prop bowparty obj.name=bow party
+prop bowparty beh.hidden=1
+prop bowparty atmo.particles=confetti
+prop bowparty atmo.fogAmount=0
+prop bowparty atmo.lightAmount=0
+prop bowparty zone.radius=6
+place Camera_Point bowcam at 57 3.5 y=7.2 yaw=0
+prop bowcam obj.name=bowcam
+place Zone_Trigger bowmark at 35 0 y=4 yaw=0
+prop bowmark obj.name=bowmark
+prop bowmark zone.radius=1
+pop
+push at 6 37 ground yaw=0
+place Block_Pillar_Wood bowpost at 1.9 -0.9 ground sit sy=0.46
+place TP_CoolingStation_Monitor_Lever bowlever at 1.9 -0.9 ground y=1.12 scale=2 yaw=180
+call lg_box x=1.9 y=0.8 z=-0.9 w=0.24 h=0.12 d=0.24 al=prred
+pop
+prop bowlever obj.name=bowlever
+prop bowlever beh.use=Pull the lever with the red ribbon
+prop bowlever if.use=signal|horn\n!signal|bowopen
+prop bowlever on.use=signal||bowopen\nsound||event:/crafting/horns/viking\ncamera|bowcam|bowmark|11|60\nwait|1.5\nlight|group:bowroom|on\nplaysound||event:/exploring/obstacles/tangaroa/baydoor_slide|1|once\nopen|bow\nwait|5.5\nshow|bow party\nsound||event:/crafting/horns/bugle\nmessage||The whole front of the Meridian swings open, and there are lamps lit in there. Go down and look.\nwait|60\nhide|bow party
+prop bowlever else.use=message||A wire goes from the lever down the hill, all the way to the ship's bow. A label hangs on it: NOT BEFORE THE HORN.
 # --- the gangplank, and a line from the deck to the beach ------------------------------------------------------------------
 push at -27.2 -27.6 h=0
 call lg_box x=0 y=1.45 z=-0.15 w=2 h=0.2 d=12.5 al=plank
@@ -1701,6 +2065,7 @@ note counted We Counted Again | Day 1: seven.\nDay 2: seven.\nDay 3: the prospec
 note dayboard Nine Days | The days are cut in the wood: nine strokes.\n\nUnder them, in much newer chalk: a tenth, and a small bird.
 note stones The Stones | We each built one before the boat took us off. The doctor said that stones stay put if you let them.\n\nSeven for us and one for him.\n\n(Seven have fallen. The eighth stands straight, every stone in its place, and there is no moss on it at all. Somebody keeps building it up again.)
 note casebook Hedda's Casebook | THE CASE OF THE EIGHT TRUNKS\n\nFor anyone who would sooner read the last page first.\n\nGus Harrow is wherever there is a hammock and stones. Ottoline is where the mirrors have been sent to stand in the corner. Alphonse is where the ovens are. Fairweather is where somebody has put labels on the furniture and the furniture is growing.\n\nMirrors that look at you are Marvello. Two of everything is the Drays. One bed and toys for one is Tobias.\n\nAnd I am the one with the string. I have never understood why people find that sinister. It is only how I remember birthdays.\n\nIf you put a trunk down and cannot find it, stand on its brass mark in the baggage room and call it. Quill put wheels under them.
+note cargoslip Bow Hold | THE MERIDIAN. CARGO SLIP.\n\nT. Quill, cabin four. Fourteen parcels. He will not have them in the baggage room with the trunks. They are not luggage, he says. They are birthdays: the eighth to the twenty-first, and would we please keep them in order, and this side up.\n\nHe has paid for the whole bow. I have stopped asking.\n\n(Below it, in fresh pencil:)\n\nI opened two, and then the last one. The last one was empty. I think he had not decided yet.
 note whorocket Who Set Off the Rocket | You put the Drays in the right room. It took me four tries.\n\nI did not expect anybody to pull the horn. I have sat up here three nights and looked at it, and could not. Then somebody does it at once, as if it were a doorbell.\n\nSo I had to answer. It would have been rude not to.\n\nDo not look for me. I am not on this one any more. I only want to see how he ends it.\n\n(It is signed with a small bird, in chalk.)
 prop warmmug obj.name=warmmug
 prop warmmug beh.use=Touch the mug
@@ -1757,9 +2122,30 @@ step open|The Captain's Locker|1|The chest by the side wall of the bridge.
 step signal|horn|1|Pull the ship's horn, on the same bench as the captain's page.
 step signal|ashore|1|Somebody answered from the pine hill. Ride the line from the rail of the top deck, beside the funnels, down to the sand
 step read|Who Set Off the Rocket|1|Somebody answered from the pine hill. From the shore under her bow a path goes along the water and up behind the hill. Look on the edge of the hilltop, where you can see the whole ship.
+step signal|bowopen|1|A lever with a red ribbon stands beside the note, and its wire goes down to the ship. Pull it, and watch her bow
+step open|Fourteen Birthdays|1|The whole bow of the Meridian has opened. Go down the hill, and in through the front of the ship
 quest done=Eight cups and seven names. Someone who was never on the passenger list has been sleeping in cabin four.
 quest reward=Plank*10;Nail*10;Bolt*3;Cooked_Mackerel*2
 # --- paint -----------------------------------------------------------------------------------------------------------------
+call lg_paint al=bowrN c=#8f2f2a
+call lg_paint al=bowrS c=#8f2f2a
+call lg_paint al=bowwN c=#e9e4d6
+call lg_paint al=bowwS c=#e9e4d6
+call lg_paint al=bowiN c=#5c6368
+call lg_paint al=bowiS c=#5c6368
+call lg_paint al=prred c=#c8322b
+call lg_paint al=prblue c=#2c6fa8
+call lg_paint al=pryel c=#e6b32e
+call lg_paint al=prgreen c=#3f8f55
+call lg_paint al=prvio c=#7c4f9a
+call lg_paint al=prwhite c=#f4ecd8
+call lg_paint al=rbgold c=#d9a93a
+call lg_paint al=rbwhite c=#fbf6ea
+call lg_paint al=rbred c=#b3262b
+call lg_paint al=rbblue c=#24508a
+call lg_paint al=prcard c=#fdf8ea
+call lg_paint al=prnum c=#24303c
+call lg_paint al=chalkw2 c=#ffffff
 call lg_paint al=red c=#8f2f2a
 call lg_paint al=white c=#e9e4d6
 call lg_paint al=blue c=#2f4f6e

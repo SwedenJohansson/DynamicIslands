@@ -279,4 +279,23 @@ prop treasure8850 treasure.loot=TitaniumOre*2
 place Creature_Turtle turtles at -6 96 h=-3
 prop turtles creature.count=2
 
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# store
+place TP_Shelf01 - at -78.62 11.56 h=-13.983 sit yaw=270
+place Shelf_Empty_02 - at -81.44 9.19 h=-13.983 sit yaw=90
+place TP_Moontown_Barrel04 - at -81.08 10.44 h=-13.983 sit yaw=90
+place VP_MovingBox01 - at -80.50 9.27 h=-13.983 sit yaw=180
+place TP_Moontown_Barrel02 - at -81.08 8.07 h=-13.983 sit yaw=90
+place TangaroaBucket - at -79.34 12.71 h=-13.983 sit yaw=180
+# store
+place Shelf_Empty_01 - at 2.61 30.06 h=1.097 sit
+place Shelf_Empty_02 - at 3.68 31.22 h=1.097 sit yaw=270
+place UT_CoveredCrate01 - at -3.06 30.86 h=1.097 sit yaw=90
+place TP_Moontown_Barrel04 - at 3.31 34.08 h=1.097 sit yaw=180
+place VP_MovingBox01 - at -3.17 33.77 h=1.097 sit yaw=180
+place TP_Moontown_Barrel03 - at -2.66 34.08 h=1.097 sit yaw=180
+place "Box Small" - at 3.20 33.12 h=1.097 sit yaw=270
+place UT_MarketCrateSmall02 - at 2.17 34.10 h=1.097 sit yaw=180
+place TP_Moontown_Barrel01 - at 1.10 30.41 h=1.097 sit
+# --- end of the furniture
 save Mistlock Causeway

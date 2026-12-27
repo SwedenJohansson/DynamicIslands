@@ -213,7 +213,10 @@ clear at 70 34 r=13.5 all
 clear at 34 -70 r=13.5 all
 # --- the board: forty squares ----------------------------------------------------------------------------------------------
 push at 0 0 h=0
-call lg_box x=0 y=5.84 z=-48 w=9.3 h=0.48 d=5 al=tcream
+call lg_box x=-3.425 y=5.84 z=-48 w=2.45 h=0.48 d=5 al=tcream
+call lg_box x=3.425 y=5.84 z=-48 w=2.45 h=0.48 d=5 al=tcream
+call lg_box x=0 y=5.84 z=-49.75 w=4.4 h=0.48 d=1.5 al=tcream
+call lg_box x=0 y=5.84 z=-45.7 w=4.4 h=0.48 d=0.4 al=tcream
 call lg_box x=-9.6 y=5.84 z=-48 w=9.3 h=0.48 d=5 al=tcream2
 call lg_box x=-9.6 y=6.075 z=-46.65 w=8.9 h=0.05 d=0.9 al=sred
 call lg_box x=-19.2 y=5.84 z=-48 w=9.3 h=0.48 d=5 al=tcream
@@ -4398,7 +4401,7 @@ prop zprompt obj.name=zprompt
 prop zprompt on.look=signal||goforit\nhide|cue7\nhide|Ottoline on the Stage\nshow|The Man at the Back\nlight|group:stage|off\nmessage||A voice comes from the very back, behind the last row, and it is not in the book: "One hundred."
 prop letter obj.name=A Letter
 prop letter on.read=hide|manold\nshow|mannew\nsignal||letterread
-prop chessw on.look=signal||wrenmoved\nshow|The Last Square\nshow|You Are Here\nmessage||The white queen has moved. Three squares, straight into his arms. Under the board somebody has drawn a bird in chalk, and the kettle is still warm. From GO, far below, comes the sound of a lid.
+prop chessw on.look=signal||wrenmoved\nshow|You Are Here\nmessage||The white queen has moved. Three squares, straight into his arms. Under the board somebody has drawn a bird in chalk, and the kettle is still warm. From GO, far below, comes the groan of something very heavy.
 # --- loot ------------------------------------------------------------------------------------------------------------------
 place Loot_Crate rcth at 80 -9.5 ground yaw=20 sit
 place Loot_Crate rcbh at 60 -9 ground yaw=60 sit
@@ -4428,10 +4431,108 @@ loot rcwing Battery*1;Hinge*2;Bolt*2;HealingSalve*2;Arrow_Metal*8;CircuitBoard*1
 prop rcwing note.title=Crate of odds and ends
 loot rchill Raw_Potato*3;Raw_Beet*3;Berries_Red*4;Pineapple*1 pick=3
 prop rchill note.title=Crate of food
+brush flatten at 0 -47.5 r=2.6 s=20 frames=300 h=3.4
 push at 0 0 h=0
-place Loot_Chest lastsq at 0 -47.2 y=6.1 yaw=180
-prop lastsq obj.name=The Last Square
-prop lastsq beh.hidden=1
+place Loot_Chest lastsq at 0 -47.45 y=4.77 yaw=180
+prop lastsq obj.name=gostage
+prop lastsq beh.move=0,1.33,0
+prop lastsq beh.moveTime=3.2
+prop lastsq beh.moveMode=switch
+prop lastsq beh.rumble=1
+call lg_box x=0 y=4.625 z=-47.45 w=4.34 h=0.25 d=3.04 al=gostage
+call lg_box x=0 y=4.758 z=-47.45 w=3 h=0.015 d=1.9 al=gostageg
+call lg_box x=0 y=4.77 z=-47.45 w=2.8 h=0.01 d=1.7 al=gostage
+call lg_box x=-1.9 y=5.125 z=-48.7 w=0.18 h=0.75 d=0.18 al=gostageg
+call lg_box x=-1.9 y=5.64 z=-48.7 w=0.28 h=0.28 d=0.28 al=golamp
+call lg_box x=-1.9 y=5.125 z=-46.2 w=0.18 h=0.75 d=0.18 al=gostageg
+call lg_box x=-1.9 y=5.64 z=-46.2 w=0.28 h=0.28 d=0.28 al=golamp
+call lg_box x=1.9 y=5.125 z=-48.7 w=0.18 h=0.75 d=0.18 al=gostageg
+call lg_box x=1.9 y=5.64 z=-48.7 w=0.28 h=0.28 d=0.28 al=golamp
+call lg_box x=1.9 y=5.125 z=-46.2 w=0.18 h=0.75 d=0.18 al=gostageg
+call lg_box x=1.9 y=5.64 z=-46.2 w=0.28 h=0.28 d=0.28 al=golamp
+prop gostage obj.name=gostage
+prop gostage beh.move=0,1.33,0
+prop gostage beh.moveTime=3.2
+prop gostage beh.moveMode=switch
+prop gostage beh.rumble=1
+prop gostageg obj.name=gostage
+prop gostageg beh.move=0,1.33,0
+prop gostageg beh.moveTime=3.2
+prop gostageg beh.moveMode=switch
+prop gostageg beh.rumble=1
+prop golamp obj.name=gostage
+prop golamp beh.move=0,1.33,0
+prop golamp beh.moveTime=3.2
+prop golamp beh.moveMode=switch
+prop golamp beh.rumble=1
+place Camera_Point gohW at -2.2 -47.45 y=6.08 yaw=0
+prop gohW obj.name=go hinge W
+call lg_box x=-1.105 y=5.99 z=-47.45 w=2.19 h=0.18 d=3.1 al=gohatchW
+call lg_box x=-1.105 y=6.082 z=-48.86 w=2.03 h=0.015 d=0.12 al=gorimW
+call lg_box x=-1.105 y=5.897 z=-48.86 w=2.03 h=0.015 d=0.12 al=gorimW
+call lg_box x=-1.105 y=6.082 z=-46.04 w=2.03 h=0.015 d=0.12 al=gorimW
+call lg_box x=-1.105 y=5.897 z=-46.04 w=2.03 h=0.015 d=0.12 al=gorimW
+call lg_box x=-2.06 y=6.082 z=-47.45 w=0.12 h=0.015 d=2.7 al=gorimW
+call lg_box x=-2.06 y=5.897 z=-47.45 w=0.12 h=0.015 d=2.7 al=gorimW
+call lg_box x=-0.15 y=6.082 z=-47.45 w=0.12 h=0.015 d=2.7 al=gorimW
+call lg_box x=-0.15 y=5.897 z=-47.45 w=0.12 h=0.015 d=2.7 al=gorimW
+prop gohatchW obj.name=gohatch
+prop gohatchW beh.tilt=102
+prop gohatchW beh.tiltTo=270
+prop gohatchW beh.hinge=go hinge W
+prop gohatchW beh.moveTime=2.6
+prop gohatchW beh.moveMode=switch
+prop gohatchW beh.rumble=1
+prop gorimW obj.name=gohatch
+prop gorimW beh.tilt=102
+prop gorimW beh.tiltTo=270
+prop gorimW beh.hinge=go hinge W
+prop gorimW beh.moveTime=2.6
+prop gorimW beh.moveMode=switch
+prop gorimW beh.rumble=1
+place Camera_Point gohE at 2.2 -47.45 y=6.08 yaw=0
+prop gohE obj.name=go hinge E
+call lg_box x=1.105 y=5.99 z=-47.45 w=2.19 h=0.18 d=3.1 al=gohatchE
+call lg_box x=1.105 y=6.082 z=-48.86 w=2.03 h=0.015 d=0.12 al=gorimE
+call lg_box x=1.105 y=5.897 z=-48.86 w=2.03 h=0.015 d=0.12 al=gorimE
+call lg_box x=1.105 y=6.082 z=-46.04 w=2.03 h=0.015 d=0.12 al=gorimE
+call lg_box x=1.105 y=5.897 z=-46.04 w=2.03 h=0.015 d=0.12 al=gorimE
+call lg_box x=0.15 y=6.082 z=-47.45 w=0.12 h=0.015 d=2.7 al=gorimE
+call lg_box x=0.15 y=5.897 z=-47.45 w=0.12 h=0.015 d=2.7 al=gorimE
+call lg_box x=2.06 y=6.082 z=-47.45 w=0.12 h=0.015 d=2.7 al=gorimE
+call lg_box x=2.06 y=5.897 z=-47.45 w=0.12 h=0.015 d=2.7 al=gorimE
+prop gohatchE obj.name=gohatch
+prop gohatchE beh.tilt=102
+prop gohatchE beh.tiltTo=90
+prop gohatchE beh.hinge=go hinge E
+prop gohatchE beh.moveTime=2.6
+prop gohatchE beh.moveMode=switch
+prop gohatchE beh.rumble=1
+prop gorimE obj.name=gohatch
+prop gorimE beh.tilt=102
+prop gorimE beh.tiltTo=90
+prop gorimE beh.hinge=go hinge E
+prop gorimE beh.moveTime=2.6
+prop gorimE beh.moveMode=switch
+prop gorimE beh.rumble=1
+place Story_Light golight at 0 -47.45 y=7.2 yaw=0
+prop golight light.bare=1
+prop golight obj.name=golight
+prop golight light.group=gostage
+prop golight light.on=0
+place Zone_Atmosphere goparty at 0 -47.5 y=6.2 yaw=0
+prop goparty obj.name=goparty
+prop goparty beh.hidden=1
+prop goparty atmo.particles=confetti
+prop goparty atmo.fogAmount=0
+prop goparty atmo.lightAmount=0
+prop goparty zone.radius=6
+place Zone_Trigger gozone at 0 -46 y=6.1 yaw=0
+prop gozone obj.name=gozone
+prop gozone zone.radius=10
+prop gozone zone.repeat=never
+prop gozone if.enter=any\nsignal|wrenmoved\nquest|16
+prop gozone on.enter=signal||goopen\nplaysound||event:/exploring/obstacles/tangaroa/baydoor_slide|1|once\nopen|gohatch\nwait|1.9\nlight|group:gostage|on\nopen|gostage\nwait|3.2\nshow|goparty\nsound||event:/crafting/horns/bugle\nmessage||GO opens. It has been a lid the whole time.\nwait|30\nhide|goparty
 pop
 loot lost story:lgpiece01*1;story:lgpiece02*1;story:lgpiece03*1;story:lgpiece04*1;story:lgpiece05*1;story:lgpiece06*1;story:lgpiece07*1;story:lgpiece08*1;story:lgpiece09*1
 prop lost note.title=Lost Property
@@ -4897,6 +4998,12 @@ prop lm_stage obj.name=Lamp
 prop lm_stage light.group=stage
 prop lm_stage light.on=0
 # --- colours ---------------------------------------------------------------------------------------------------------------
+call lg_paint al=gostage c=#f6efdc
+call lg_paint al=gostageg c=#d9a93a
+call lg_paint al=gohatchW c=#8f1f24
+call lg_paint al=gohatchE c=#8f1f24
+call lg_paint al=gorimW c=#d9a93a
+call lg_paint al=gorimE c=#d9a93a
 call lg_paint al=tcream c=#efe6cc
 call lg_paint al=youb c=#24405e
 call lg_paint al=moonsign c=#3a2c22
@@ -5161,6 +5268,7 @@ call lg_paint al=curR1 c=#86192a
 call lg_paint al=curR2 c=#9a1f2e
 call lg_paint al=curR3 c=#86192a
 call lg_paint al=curR4 c=#9a1f2e
+call lg_paint al=golamp c=#ffdf9a s=glow
 call lg_paint al=lampg c=#ffdf9a s=glow
 call lg_paint al=c9light c=#8ff0dc s=glow
 call lg_paint al=moonin c=#fff0b8 s=glow
@@ -5234,7 +5342,7 @@ step signal|moonup|1|Take the moon down from its hook, ride the line from the ga
 step talk|Barnaby Quill|1|Talk to the man in front of the stage
 step read|A Letter for the Table|1|Read the letter on the kitchen table, on the ground floor of the house
 step look|chess table@kitchen|4|Look at the chess table in the corner of the kitchen
-step open|The Last Square|1|Go down to GO, where the board begins and ends
+step open|The Last Square|1|Something very heavy moved, far below. Go down to GO, where the board begins and ends
 quest done=The last square has your name on it. It says GO. Up in the house two cups are being washed up, and somebody laughs. Two more boards are being laid.
 quest reward=Placeable_TikiPole_Top*1;TitaniumOre*4;TradeToken*5
 quest2 title=Dominoes, Large

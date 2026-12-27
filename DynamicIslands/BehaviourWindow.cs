@@ -312,7 +312,7 @@ namespace DynamicIslands.Editor
 			string mode = !BehaviourProps.Moves(props) ? "none" : ObjectProps.Get(props, BehaviourProps.MoveMode) == "loop" ? "loop" : "switch";
 			RectTransform m = UIKit.Row(g, 28f, 6f, "Mode");
 			UIKit.Size(UIKit.Label(m, "Moves", 13, UIKit.TextMuted).gameObject, 60);
-			Button none = UIKit.Button(m, "No", () => { props.Remove(BehaviourProps.Move); props.Remove(BehaviourProps.Turn); props.Remove(BehaviourProps.MoveMode); props.Remove(BehaviourProps.Carry); Rebuild(); }, "It stays where it is", 60, 26f, 12);
+			Button none = UIKit.Button(m, "No", () => { foreach (string k in new[] { BehaviourProps.Move, BehaviourProps.Turn, BehaviourProps.Tilt, BehaviourProps.TiltTo, BehaviourProps.Hinge, BehaviourProps.Rumble, BehaviourProps.MoveMode, BehaviourProps.Carry }) props.Remove(k); Rebuild(); }, "It stays where it is", 60, 26f, 12);
 			Button sw = UIKit.Button(m, "Opens and closes", () => { EnsureMove(); props.Remove(BehaviourProps.MoveMode); Rebuild(); }, "A door, gate, bridge or lift: actions (or using it) open and close it", 150, 26f, 12);
 			Button loop = UIKit.Button(m, "Back and forth", () => { EnsureMove(); props[BehaviourProps.MoveMode] = "loop"; Rebuild(); }, "Moves to the other pose and back, for ever (a platform, a swinging sign)", 130, 26f, 12);
 			UIKit.SetActive(none, mode == "none");
@@ -346,6 +346,22 @@ namespace DynamicIslands.Editor
 			Field(o, "2", ObjectProps.Get(props, BehaviourProps.MoveTime), 50, "Seconds to get there", v => SetNumber(BehaviourProps.MoveTime, v));
 			UIKit.Size(UIKit.Label(o, "s", 12, UIKit.TextMuted).gameObject, 14);
 			UIKit.Button(o, previewing ? "..." : "Preview", () => StartCoroutine(Preview()), "Show the movement here in the editor (the window steps aside while it plays; Esc stops it)", 90, 26f, 12);
+			// (12-27: a lid, a drawbridge)
+			RectTransform h = UIKit.Row(g, 28f, 6f, "Hinge");
+			UIKit.Size(UIKit.Label(h, "Tips over", 13, UIKit.TextMuted).gameObject, 90);
+			Field(h, "0", ObjectProps.Get(props, BehaviourProps.Tilt), 56, "Degrees it tips over (a drawbridge that comes down: 90, a lid: 100)", v => SetNumber(BehaviourProps.Tilt, v));
+			UIKit.Size(UIKit.Label(h, "\u00B0 toward", 12, UIKit.TextMuted).gameObject, 62);
+			Field(h, "0", ObjectProps.Get(props, BehaviourProps.TiltTo), 56, "The direction its top goes: 0 = north, 90 = east, 180 = south, 270 = west", v => SetNumber(BehaviourProps.TiltTo, v));
+			UIKit.Size(UIKit.Label(h, "\u00B0, hinge", 12, UIKit.TextMuted).gameObject, 62);
+			Field(h, "its own middle", ObjectProps.Get(props, BehaviourProps.Hinge), 170, "The name of an object on this island that it turns and tips round (a post, a bolt, a trigger zone at the edge). Give every piece of a gate, a lid or a bridge the same hinge and they swing as one", v => { if (v.Trim().Length > 0) props[BehaviourProps.Hinge] = v.Trim(); else props.Remove(BehaviourProps.Hinge); });
+			bool heavy = ObjectProps.GetFloat(props, BehaviourProps.Rumble, 0f) > 0f;
+			if (mode == "switch")
+			{
+				Button rumble = UIKit.Button(h, "Rumbles", () => { if (heavy) props.Remove(BehaviourProps.Rumble); else props[BehaviourProps.Rumble] = "1"; Rebuild(); },
+					"Something heavy: the ground shakes for a player near it while it moves, and thuds when it gets there", 84, 26f, 12);
+				UIKit.SetActive(rumble, heavy);
+			}
+			UIKit.Label(h, "", 12);
 		}
 
 		void EnsureMove()
@@ -836,6 +852,18 @@ namespace DynamicIslands.Editor
 			Close();
 		}
 
+		/// <summary>Where the object's hinge is in the editor: the named object's place, x,y,z metres from it, or its own.</summary>
+		Vector3 HingeInEditor(Vector3 own)
+		{
+			string name = ObjectProps.Get(props, BehaviourProps.Hinge).Trim();
+			Vector3 v;
+			if (name.Length == 0) return own;
+			if (BehaviourProps.HingeOffset(name, out v)) return own + v;
+			foreach (EditorGameObject e in UnityEngine.Object.FindObjectsOfType<EditorGameObject>())
+				if (e != null && string.Equals(ObjectProps.Get(e.Props, BehaviourProps.Name).Trim(), name, StringComparison.OrdinalIgnoreCase)) return e.transform.position;
+			return own;
+		}
+
 		/// <summary>Plays the movement once in the editor (open, then back) without changing anything.</summary>
 		IEnumerator Preview()
 		{
@@ -847,14 +875,17 @@ namespace DynamicIslands.Editor
 			Quaternion rot = t.rotation;
 			previewObject = t; previewPos = pos; previewRot = rot;
 			Vector3 off = BehaviourProps.Offset(props);
+			float tilt = ObjectProps.GetFloat(props, BehaviourProps.Tilt, 0f), toward = ObjectProps.GetFloat(props, BehaviourProps.TiltTo, 0f);
+			Vector3 hinge = HingeInEditor(pos);
 			float turn = ObjectProps.GetFloat(props, BehaviourProps.Turn, 0f), time = Mathf.Max(0.1f, ObjectProps.GetFloat(props, BehaviourProps.MoveTime, 2f));
 			stopPreview = false;
 			Uncover(false);
 			for (float phase = 0f; phase < 2f && t != null && !stopPreview; phase += Time.unscaledDeltaTime / time)
 			{
 				float s = Mathf.SmoothStep(0f, 1f, phase < 1f ? phase : 2f - phase);
-				t.position = pos + off * s;
-				t.rotation = Quaternion.Euler(0f, turn * s, 0f) * rot;
+				Quaternion swing = BehaviourProps.Swing(turn, tilt, toward, s);
+				t.position = hinge + swing * (pos - hinge) + off * s;
+				t.rotation = swing * rot;
 				yield return null;
 			}
 			if (t != null) { t.position = pos; t.rotation = rot; }

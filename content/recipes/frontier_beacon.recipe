@@ -345,4 +345,21 @@ quest reward=Plank*6;Rope*3;Scrap*4
 #     BigSharpRock_5 (now buried by the talus) - so rock stood in the waterline of the faces left (rocks=))
 cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
 reseat trees
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# control
+place "VG_DecorationPrefabBase_Desk Variant" - at -22.39 3.03 h=3.560 sit yaw=90.9
+place TP_DeskLamp - at -22.39 3.12 h=4.373 sit yaw=90.9
+place "Balboa_DecorationPrefabBase_ElectronicCloset 2" - at -27.40 2.01 h=3.560 sit yaw=90.9
+place "Balboa_DecorationPrefabBase_ElectronicCloset 3" - at -23.14 3.36 h=3.560 sit yaw=180.9
+place TP_CabinetCharts02 - at -24.29 3.53 h=3.560 sit yaw=180.9
+place "Table Office" - at -24.76 -0.52 h=3.560 sit yaw=90.9
+place Balboa_DecorationPrefabBase_RadioDevice - at -24.74 -0.74 h=4.361 sit yaw=90.9
+place Placeable_Mug - at -24.62 -0.99 h=4.599 sit yaw=90.9
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at -27.95 -4.63 h=3.560 sit yaw=270.9
+place Placeable_BatteryCharger - at -27.38 -4.14 h=3.560 sit yaw=90.9
+place TP_FileBox06 - at -22.43 1.89 h=3.560 sit yaw=270.9
+place Trashcan_01 - at -27.54 1.13 h=3.560 sit yaw=90.9
+place "Balboa_DecorationPrefabBase_Electrical Box 1" - at -22.24 1.33 h=3.560 sit yaw=270.9
+place "VG_DecorationPrefabBase_Clock Variant" - at -22.07 -0.06 h=5.260 sit yaw=90.9
+# --- end of the furniture
 save Frontier Beacon

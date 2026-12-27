@@ -195,4 +195,10 @@ step open|Ship's safe|1|Open the ship's safe inside the sunken stern
 quest done=The Gull's secret is out: she carried parts for the relay stations. Out to sea, from beacon to beacon.
 quest reward=Glass*4;Nail*10
 
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# hut
+place Placeable_Cupboard_Small - at -32.98 28.23 h=16.990 sit yaw=180
+place Placeable_Lantern_Metal - at -32.84 28.23 h=17.911 sit yaw=93
+place UT_MarketBasket01 - at -31.01 26.14 h=16.990 sit yaw=270
+# --- end of the furniture
 save The Stranded Gull

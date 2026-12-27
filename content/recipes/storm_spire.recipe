@@ -487,4 +487,17 @@ prop treasure8856 treasure.loot=TitaniumOre*2
 # (c3 round 3 11-21: CISheetIslands found bare cliff walls at the waterline here, drawn as stretched sheets. Their feet
 #     sloped as rock talus down to 10 m under the sea - a pit or a dive shaft keeps its depth, a narrow one is left open)
 cliffs
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# control
+place Balboa_DecorationPrefabBase_Desk - at 2.49 5.09 h=33.560 sit
+place TP_DeskLamp - at 1.79 5.55 h=34.496 sit yaw=281
+place "Balboa_DecorationPrefabBase_ElectronicCloset 1" - at 3.37 12.97 h=33.560 sit yaw=270
+place "Balboa_DecorationPrefabBase_ElectronicCloset 3" - at 0.72 5.13 h=33.560 sit
+place TP_CabinetCharts02 - at -1.24 4.95 h=33.560 sit
+place TP_FoldingTable_Large - at 0.82 9.24 h=33.560 sit yaw=90
+place Balboa_DecorationPrefabBase_RadioDevice - at 0.82 8.83 h=34.489 sit yaw=90
+place Placeable_Mug - at 1.20 8.81 h=34.489 sit yaw=281
+place "VG_DecorationPrefabBase_BoardWithPapers Variant" - at -0.45 13.39 h=34.560 sit
+place "VG_DecorationPrefabBase_Clock Variant" - at 3.94 12.24 h=35.260 sit yaw=90
+# --- end of the furniture
 save Storm Spire

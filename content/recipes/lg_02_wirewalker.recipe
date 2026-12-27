@@ -1167,16 +1167,257 @@ prop bowmark obj.name=bowmark
 prop bowmark beh.use=Take a bow
 prop bowmark if.use=signal|landed3\n!signal|bowed
 prop bowmark else.use=message||A striped podium with a star on it. You have not earned it yet. Ring the bell on the Ladder Stack and do the whole act.
-prop bowmark on.use=message||You bow.\ncamera|bowcam|bowmark|9|62\nwait|1\nsound||event:/weapons/firework/launch\nwait|0.7\nshow|fx0\nsound||event:/weapons/firework/explode\nwait|0.6\nsound||event:/weapons/firework/launch\nwait|0.7\nshow|fx1\nsound||event:/weapons/firework/explode\nhide|fx0\nwait|0.6\nsound||event:/weapons/firework/launch\nwait|0.7\nshow|fx2\nsound||event:/weapons/firework/explode\nhide|fx1\nwait|0.6\nsound||event:/weapons/firework/launch\nwait|0.7\nshow|fx3\nsound||event:/weapons/firework/explode\nhide|fx2\nwait|0.6\nsound||event:/weapons/firework/launch\nwait|0.7\nshow|fx4\nsound||event:/weapons/firework/explode\nhide|fx3\nwait|0.6\nwait|1.5\nhide|fx4\nhide|calliope\nhide|doll13\nshow|chalkbird\nshow|tophat\nshow|hatchest\nsignal||bowed\nmessage||Not one of the dolls claps. One falls over. You decide to call it a standing ovation. Something has appeared in the ring.
-push at 0 -42.4 h=4
-call lg_disc y=0.06 d=3.2 t=0.1 al=tophat
+prop bowmark on.use=message||You bow.\ncamera|bowcam|bowmark|9|62\nwait|1\nsound||event:/weapons/firework/launch\nwait|0.7\nshow|fx0\nsound||event:/weapons/firework/explode\nwait|0.6\nsound||event:/weapons/firework/launch\nwait|0.7\nshow|fx1\nsound||event:/weapons/firework/explode\nhide|fx0\nwait|0.6\nsound||event:/weapons/firework/launch\nwait|0.7\nshow|fx2\nsound||event:/weapons/firework/explode\nhide|fx1\nwait|0.6\nsound||event:/weapons/firework/launch\nwait|0.7\nshow|fx3\nsound||event:/weapons/firework/explode\nhide|fx2\nwait|0.6\nsound||event:/weapons/firework/launch\nwait|0.7\nshow|fx4\nsound||event:/weapons/firework/explode\nhide|fx3\nwait|0.6\nwait|1.5\nhide|fx4\nhide|calliope\nhide|doll13\nshow|chalkbird\nplaysound||event:/exploring/obstacles/door_explosion|0.6|once\nshow|tophat\nshow|hatchest\nshow|bread\nshow|giftfloor\nshow|giftN\nshow|giftE\nshow|giftW\nshow|giftS\nsignal||bowed\nmessage||Not one of the dolls claps. One falls over. You decide to call it a standing ovation. And in the ring something lands, with a thump that you feel in your knees.
+push at 0 -40 h=4
+call lg_box y=0.05 w=3.3 h=0.1 d=3.3 al=giftfloor
+push at 0 0 y=0 yaw=0
+call lg_box x=-1.280 y=1.55 z=1.54 w=0.640 h=2.9 d=0.12 al=gredN
+call lg_box x=-0.640 y=1.55 z=1.54 w=0.640 h=2.9 d=0.12 al=gwhiteN
+call lg_box x=0.000 y=1.55 z=1.54 w=0.640 h=2.9 d=0.12 al=gredN
+call lg_box x=0.640 y=1.55 z=1.54 w=0.640 h=2.9 d=0.12 al=gwhiteN
+call lg_box x=1.280 y=1.55 z=1.54 w=0.640 h=2.9 d=0.12 al=gredN
+call lg_box x=0 y=1.55 z=1.615 w=0.4 h=2.9 d=0.03 al=ggoldN
+place Camera_Point ghN at 0 1.6 y=0.02
 pop
-push at 0 -43.6 h=4
+prop ghN obj.name=gift hinge N
+prop gredN obj.name=giftN
+prop gredN beh.hidden=1
+prop gredN beh.tilt=90
+prop gredN beh.tiltTo=0
+prop gredN beh.hinge=gift hinge N
+prop gredN beh.moveTime=1.7
+prop gredN beh.moveMode=switch
+prop gredN beh.rumble=0.7
+prop gwhiteN obj.name=giftN
+prop gwhiteN beh.hidden=1
+prop gwhiteN beh.tilt=90
+prop gwhiteN beh.tiltTo=0
+prop gwhiteN beh.hinge=gift hinge N
+prop gwhiteN beh.moveTime=1.7
+prop gwhiteN beh.moveMode=switch
+prop gwhiteN beh.rumble=0.7
+prop ggoldN obj.name=giftN
+prop ggoldN beh.hidden=1
+prop ggoldN beh.tilt=90
+prop ggoldN beh.tiltTo=0
+prop ggoldN beh.hinge=gift hinge N
+prop ggoldN beh.moveTime=1.7
+prop ggoldN beh.moveMode=switch
+prop ggoldN beh.rumble=0.7
+push at 0 0 y=0 yaw=90
+call lg_box x=-1.184 y=1.55 z=1.54 w=0.592 h=2.9 d=0.12 al=gredE
+call lg_box x=-0.592 y=1.55 z=1.54 w=0.592 h=2.9 d=0.12 al=gwhiteE
+call lg_box x=0.000 y=1.55 z=1.54 w=0.592 h=2.9 d=0.12 al=gredE
+call lg_box x=0.592 y=1.55 z=1.54 w=0.592 h=2.9 d=0.12 al=gwhiteE
+call lg_box x=1.184 y=1.55 z=1.54 w=0.592 h=2.9 d=0.12 al=gredE
+call lg_box x=0 y=1.55 z=1.615 w=0.4 h=2.9 d=0.03 al=ggoldE
+place Camera_Point ghE at 0 1.6 y=0.02
+pop
+prop ghE obj.name=gift hinge E
+prop gredE obj.name=giftE
+prop gredE beh.hidden=1
+prop gredE beh.tilt=90
+prop gredE beh.tiltTo=90
+prop gredE beh.hinge=gift hinge E
+prop gredE beh.moveTime=1.7
+prop gredE beh.moveMode=switch
+prop gredE beh.rumble=0.7
+prop gwhiteE obj.name=giftE
+prop gwhiteE beh.hidden=1
+prop gwhiteE beh.tilt=90
+prop gwhiteE beh.tiltTo=90
+prop gwhiteE beh.hinge=gift hinge E
+prop gwhiteE beh.moveTime=1.7
+prop gwhiteE beh.moveMode=switch
+prop gwhiteE beh.rumble=0.7
+prop ggoldE obj.name=giftE
+prop ggoldE beh.hidden=1
+prop ggoldE beh.tilt=90
+prop ggoldE beh.tiltTo=90
+prop ggoldE beh.hinge=gift hinge E
+prop ggoldE beh.moveTime=1.7
+prop ggoldE beh.moveMode=switch
+prop ggoldE beh.rumble=0.7
+push at 0 0 y=0 yaw=180
+call lg_box x=-1.280 y=1.55 z=1.54 w=0.640 h=2.9 d=0.12 al=gredS
+call lg_box x=-0.640 y=1.55 z=1.54 w=0.640 h=2.9 d=0.12 al=gwhiteS
+call lg_box x=0.000 y=1.55 z=1.54 w=0.640 h=2.9 d=0.12 al=gredS
+call lg_box x=0.640 y=1.55 z=1.54 w=0.640 h=2.9 d=0.12 al=gwhiteS
+call lg_box x=1.280 y=1.55 z=1.54 w=0.640 h=2.9 d=0.12 al=gredS
+call lg_box x=0 y=1.55 z=1.615 w=0.4 h=2.9 d=0.03 al=ggoldS
+place Camera_Point ghS at 0 1.6 y=0.02
+pop
+prop ghS obj.name=gift hinge S
+prop gredS obj.name=giftS
+prop gredS beh.hidden=1
+prop gredS beh.tilt=90
+prop gredS beh.tiltTo=180
+prop gredS beh.hinge=gift hinge S
+prop gredS beh.moveTime=1.7
+prop gredS beh.moveMode=switch
+prop gredS beh.rumble=0.7
+prop gwhiteS obj.name=giftS
+prop gwhiteS beh.hidden=1
+prop gwhiteS beh.tilt=90
+prop gwhiteS beh.tiltTo=180
+prop gwhiteS beh.hinge=gift hinge S
+prop gwhiteS beh.moveTime=1.7
+prop gwhiteS beh.moveMode=switch
+prop gwhiteS beh.rumble=0.7
+prop ggoldS obj.name=giftS
+prop ggoldS beh.hidden=1
+prop ggoldS beh.tilt=90
+prop ggoldS beh.tiltTo=180
+prop ggoldS beh.hinge=gift hinge S
+prop ggoldS beh.moveTime=1.7
+prop ggoldS beh.moveMode=switch
+prop ggoldS beh.rumble=0.7
+prop glidS obj.name=giftS
+prop glidS beh.hidden=1
+prop glidS beh.tilt=90
+prop glidS beh.tiltTo=180
+prop glidS beh.hinge=gift hinge S
+prop glidS beh.moveTime=1.7
+prop glidS beh.moveMode=switch
+prop glidS beh.rumble=0.7
+prop gbowS obj.name=giftS
+prop gbowS beh.hidden=1
+prop gbowS beh.tilt=90
+prop gbowS beh.tiltTo=180
+prop gbowS beh.hinge=gift hinge S
+prop gbowS beh.moveTime=1.7
+prop gbowS beh.moveMode=switch
+prop gbowS beh.rumble=0.7
+push at 0 0 y=0 yaw=270
+call lg_box x=-1.184 y=1.55 z=1.54 w=0.592 h=2.9 d=0.12 al=gredW
+call lg_box x=-0.592 y=1.55 z=1.54 w=0.592 h=2.9 d=0.12 al=gwhiteW
+call lg_box x=0.000 y=1.55 z=1.54 w=0.592 h=2.9 d=0.12 al=gredW
+call lg_box x=0.592 y=1.55 z=1.54 w=0.592 h=2.9 d=0.12 al=gwhiteW
+call lg_box x=1.184 y=1.55 z=1.54 w=0.592 h=2.9 d=0.12 al=gredW
+call lg_box x=0 y=1.55 z=1.615 w=0.4 h=2.9 d=0.03 al=ggoldW
+place Camera_Point ghW at 0 1.6 y=0.02
+pop
+prop ghW obj.name=gift hinge W
+prop gredW obj.name=giftW
+prop gredW beh.hidden=1
+prop gredW beh.tilt=90
+prop gredW beh.tiltTo=270
+prop gredW beh.hinge=gift hinge W
+prop gredW beh.moveTime=1.7
+prop gredW beh.moveMode=switch
+prop gredW beh.rumble=0.7
+prop gwhiteW obj.name=giftW
+prop gwhiteW beh.hidden=1
+prop gwhiteW beh.tilt=90
+prop gwhiteW beh.tiltTo=270
+prop gwhiteW beh.hinge=gift hinge W
+prop gwhiteW beh.moveTime=1.7
+prop gwhiteW beh.moveMode=switch
+prop gwhiteW beh.rumble=0.7
+prop ggoldW obj.name=giftW
+prop ggoldW beh.hidden=1
+prop ggoldW beh.tilt=90
+prop ggoldW beh.tiltTo=270
+prop ggoldW beh.hinge=gift hinge W
+prop ggoldW beh.moveTime=1.7
+prop ggoldW beh.moveMode=switch
+prop ggoldW beh.rumble=0.7
+call lg_box y=3.1 w=3.4 h=0.2 d=3.4 al=glidS
+call lg_box y=3.215 w=0.42 h=0.03 d=3.42 al=gbowS
+call lg_box y=3.22 w=3.42 h=0.03 d=0.42 al=gbowS
+call lg_box x=-0.42 y=3.5 w=0.95 h=0.12 d=0.42 al=gbowS roll=-28
+call lg_box x=-0.62 y=3.3 z=0.2 w=0.8 h=0.05 d=0.3 al=gbowS yaw=-24
+call lg_box x=0.42 y=3.5 w=0.95 h=0.12 d=0.42 al=gbowS roll=28
+call lg_box x=0.62 y=3.3 z=0.2 w=0.8 h=0.05 d=0.3 al=gbowS yaw=24
+prop gredN beh.use=Pull the ribbon
+prop gredN if.use=signal|bowed\n!signal|giftopen
+prop gredN on.use=signal||giftopen\nplaysound||event:/exploring/obstacles/door_explosion|0.7|once\nopen|giftN\nwait|0.45\nopen|giftE\nopen|giftW\nwait|0.45\nopen|giftS\nshow|giftparty\nwait|1.9\nshow|bravo0\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo1\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo2\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo3\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo4\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nmessage||Out of the biggest present you have ever been given falls a hat for somebody three metres tall.\nwait|25\nhide|giftparty
+prop gredN else.use=message||BRAVO, says the lid.
+prop gwhiteN beh.use=Pull the ribbon
+prop gwhiteN if.use=signal|bowed\n!signal|giftopen
+prop gwhiteN on.use=signal||giftopen\nplaysound||event:/exploring/obstacles/door_explosion|0.7|once\nopen|giftN\nwait|0.45\nopen|giftE\nopen|giftW\nwait|0.45\nopen|giftS\nshow|giftparty\nwait|1.9\nshow|bravo0\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo1\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo2\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo3\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo4\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nmessage||Out of the biggest present you have ever been given falls a hat for somebody three metres tall.\nwait|25\nhide|giftparty
+prop gwhiteN else.use=message||BRAVO, says the lid.
+prop ggoldN beh.use=Pull the ribbon
+prop ggoldN if.use=signal|bowed\n!signal|giftopen
+prop ggoldN on.use=signal||giftopen\nplaysound||event:/exploring/obstacles/door_explosion|0.7|once\nopen|giftN\nwait|0.45\nopen|giftE\nopen|giftW\nwait|0.45\nopen|giftS\nshow|giftparty\nwait|1.9\nshow|bravo0\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo1\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo2\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo3\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo4\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nmessage||Out of the biggest present you have ever been given falls a hat for somebody three metres tall.\nwait|25\nhide|giftparty
+prop ggoldN else.use=message||BRAVO, says the lid.
+prop gredE beh.use=Pull the ribbon
+prop gredE if.use=signal|bowed\n!signal|giftopen
+prop gredE on.use=signal||giftopen\nplaysound||event:/exploring/obstacles/door_explosion|0.7|once\nopen|giftN\nwait|0.45\nopen|giftE\nopen|giftW\nwait|0.45\nopen|giftS\nshow|giftparty\nwait|1.9\nshow|bravo0\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo1\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo2\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo3\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo4\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nmessage||Out of the biggest present you have ever been given falls a hat for somebody three metres tall.\nwait|25\nhide|giftparty
+prop gredE else.use=message||BRAVO, says the lid.
+prop gwhiteE beh.use=Pull the ribbon
+prop gwhiteE if.use=signal|bowed\n!signal|giftopen
+prop gwhiteE on.use=signal||giftopen\nplaysound||event:/exploring/obstacles/door_explosion|0.7|once\nopen|giftN\nwait|0.45\nopen|giftE\nopen|giftW\nwait|0.45\nopen|giftS\nshow|giftparty\nwait|1.9\nshow|bravo0\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo1\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo2\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo3\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo4\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nmessage||Out of the biggest present you have ever been given falls a hat for somebody three metres tall.\nwait|25\nhide|giftparty
+prop gwhiteE else.use=message||BRAVO, says the lid.
+prop ggoldE beh.use=Pull the ribbon
+prop ggoldE if.use=signal|bowed\n!signal|giftopen
+prop ggoldE on.use=signal||giftopen\nplaysound||event:/exploring/obstacles/door_explosion|0.7|once\nopen|giftN\nwait|0.45\nopen|giftE\nopen|giftW\nwait|0.45\nopen|giftS\nshow|giftparty\nwait|1.9\nshow|bravo0\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo1\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo2\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo3\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo4\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nmessage||Out of the biggest present you have ever been given falls a hat for somebody three metres tall.\nwait|25\nhide|giftparty
+prop ggoldE else.use=message||BRAVO, says the lid.
+prop gredS beh.use=Pull the ribbon
+prop gredS if.use=signal|bowed\n!signal|giftopen
+prop gredS on.use=signal||giftopen\nplaysound||event:/exploring/obstacles/door_explosion|0.7|once\nopen|giftN\nwait|0.45\nopen|giftE\nopen|giftW\nwait|0.45\nopen|giftS\nshow|giftparty\nwait|1.9\nshow|bravo0\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo1\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo2\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo3\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo4\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nmessage||Out of the biggest present you have ever been given falls a hat for somebody three metres tall.\nwait|25\nhide|giftparty
+prop gredS else.use=message||BRAVO, says the lid.
+prop gwhiteS beh.use=Pull the ribbon
+prop gwhiteS if.use=signal|bowed\n!signal|giftopen
+prop gwhiteS on.use=signal||giftopen\nplaysound||event:/exploring/obstacles/door_explosion|0.7|once\nopen|giftN\nwait|0.45\nopen|giftE\nopen|giftW\nwait|0.45\nopen|giftS\nshow|giftparty\nwait|1.9\nshow|bravo0\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo1\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo2\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo3\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo4\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nmessage||Out of the biggest present you have ever been given falls a hat for somebody three metres tall.\nwait|25\nhide|giftparty
+prop gwhiteS else.use=message||BRAVO, says the lid.
+prop ggoldS beh.use=Pull the ribbon
+prop ggoldS if.use=signal|bowed\n!signal|giftopen
+prop ggoldS on.use=signal||giftopen\nplaysound||event:/exploring/obstacles/door_explosion|0.7|once\nopen|giftN\nwait|0.45\nopen|giftE\nopen|giftW\nwait|0.45\nopen|giftS\nshow|giftparty\nwait|1.9\nshow|bravo0\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo1\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo2\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo3\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo4\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nmessage||Out of the biggest present you have ever been given falls a hat for somebody three metres tall.\nwait|25\nhide|giftparty
+prop ggoldS else.use=message||BRAVO, says the lid.
+prop gredW beh.use=Pull the ribbon
+prop gredW if.use=signal|bowed\n!signal|giftopen
+prop gredW on.use=signal||giftopen\nplaysound||event:/exploring/obstacles/door_explosion|0.7|once\nopen|giftN\nwait|0.45\nopen|giftE\nopen|giftW\nwait|0.45\nopen|giftS\nshow|giftparty\nwait|1.9\nshow|bravo0\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo1\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo2\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo3\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo4\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nmessage||Out of the biggest present you have ever been given falls a hat for somebody three metres tall.\nwait|25\nhide|giftparty
+prop gredW else.use=message||BRAVO, says the lid.
+prop gwhiteW beh.use=Pull the ribbon
+prop gwhiteW if.use=signal|bowed\n!signal|giftopen
+prop gwhiteW on.use=signal||giftopen\nplaysound||event:/exploring/obstacles/door_explosion|0.7|once\nopen|giftN\nwait|0.45\nopen|giftE\nopen|giftW\nwait|0.45\nopen|giftS\nshow|giftparty\nwait|1.9\nshow|bravo0\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo1\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo2\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo3\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo4\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nmessage||Out of the biggest present you have ever been given falls a hat for somebody three metres tall.\nwait|25\nhide|giftparty
+prop gwhiteW else.use=message||BRAVO, says the lid.
+prop ggoldW beh.use=Pull the ribbon
+prop ggoldW if.use=signal|bowed\n!signal|giftopen
+prop ggoldW on.use=signal||giftopen\nplaysound||event:/exploring/obstacles/door_explosion|0.7|once\nopen|giftN\nwait|0.45\nopen|giftE\nopen|giftW\nwait|0.45\nopen|giftS\nshow|giftparty\nwait|1.9\nshow|bravo0\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo1\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo2\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo3\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nshow|bravo4\nsound||event:/exploring/obstacles/bicyclebell\nwait|0.3\nmessage||Out of the biggest present you have ever been given falls a hat for somebody three metres tall.\nwait|25\nhide|giftparty
+prop ggoldW else.use=message||BRAVO, says the lid.
+push at 1.300 -4.53 y=2.42 yaw=180
+call lg_ch_B x=0 y=0 z=0 c=0.12 d=0.05 al=bravo0
+pop
+prop bravo0 obj.name=bravo0
+prop bravo0 beh.hidden=1
+push at 0.715 -4.53 y=2.42 yaw=180
+call lg_ch_R x=0 y=0 z=0 c=0.12 d=0.05 al=bravo1
+pop
+prop bravo1 obj.name=bravo1
+prop bravo1 beh.hidden=1
+push at 0.130 -4.53 y=2.42 yaw=180
+call lg_ch_A x=0 y=0 z=0 c=0.12 d=0.05 al=bravo2
+pop
+prop bravo2 obj.name=bravo2
+prop bravo2 beh.hidden=1
+push at -0.455 -4.53 y=2.42 yaw=180
+call lg_ch_V x=0 y=0 z=0 c=0.12 d=0.05 al=bravo3
+pop
+prop bravo3 obj.name=bravo3
+prop bravo3 beh.hidden=1
+push at -1.040 -4.53 y=2.42 yaw=180
+call lg_ch_O x=0 y=0 z=0 c=0.12 d=0.05 al=bravo4
+pop
+prop bravo4 obj.name=bravo4
+prop bravo4 beh.hidden=1
+place Zone_Atmosphere giftparty at 0 0 y=1
+prop giftparty obj.name=giftparty
+prop giftparty beh.hidden=1
+prop giftparty atmo.particles=confetti
+prop giftparty atmo.fogAmount=0
+prop giftparty atmo.lightAmount=0
+prop giftparty zone.radius=5
+pop
+prop giftfloor obj.name=giftfloor
+prop giftfloor beh.hidden=1
+push at 0 -40.5 h=4
 call lg_disc y=1 d=1.7 t=1.9 tilt=90 al=tophat
 call lg_disc y=1 z=-0.75 d=2.6 t=0.12 tilt=90 al=tophat
 call lg_disc y=1 z=-0.62 d=1.78 t=0.3 tilt=90 al=hatband
 pop
-place Loot_Chest hatchest at 0 -41.9 h=4.12 yaw=180
+place Loot_Chest hatchest at 0 -39.05 h=4.12 yaw=180
 prop tophat obj.name=tophat
 prop tophat beh.hidden=1
 prop hatband obj.name=tophat
@@ -1186,7 +1427,9 @@ prop hatchest beh.hidden=1
 prop hatchest note.title=The Top Hat
 prop hatchest loot.refill=0
 loot hatchest story:lgpiece02*1;Blueprint_Recycler*1;CircuitBoard*1
-place Note_Paper bread at 2.1 -41.3 h=4.5 drop
+place Note_Paper bread at 1.1 -39.0 h=4.24 drop
+prop bread obj.name=bread
+prop bread beh.hidden=1
 place Camera_Point sf0 at -70 -10 h=30
 prop sf0 cam.path=showfly
 prop sf0 cam.order=0
@@ -1411,10 +1654,31 @@ step signal|showtime|1|All three lines are up. Climb the Ladder Stack once more 
 step signal|landed2|1|The show: ride the first line to the Bird Stack
 step signal|landed3|1|The show: ride the second line to the Cannon Stack
 step signal|bowed|1|The show: ride the last line down and take your bow on the striped podium by the lagoon
-step open|The Top Hat|1|Open the chest that has appeared in the ring
+step signal|giftopen|1|Something very big has landed in the ring, under the tent. It is striped, and it has a gold ribbon. Pull it
+step open|The Top Hat|1|Open the chest that was inside
 step read|Gone Baking|1|Read the note beside the top hat
 quest done=The show went on. Somebody has already coiled up the good rope, and the next board is the one Barnaby Quill kept putting off.
 quest reward=Rope*10;Scrap*6;Bolt*2;Cooked_Salmon*2
+call lg_paint al=gredN c=#c8221e
+call lg_paint al=gwhiteN c=#fff3d6
+call lg_paint al=ggoldN c=#e0ac2c
+call lg_paint al=gredE c=#c8221e
+call lg_paint al=gwhiteE c=#fff3d6
+call lg_paint al=ggoldE c=#e0ac2c
+call lg_paint al=gredS c=#c8221e
+call lg_paint al=gwhiteS c=#fff3d6
+call lg_paint al=ggoldS c=#e0ac2c
+call lg_paint al=gredW c=#c8221e
+call lg_paint al=gwhiteW c=#fff3d6
+call lg_paint al=ggoldW c=#e0ac2c
+call lg_paint al=glidS c=#fff3d6
+call lg_paint al=gbowS c=#e0ac2c
+call lg_paint al=giftfloor c=#2255b8
+call lg_paint al=bravo0 c=#c8221e
+call lg_paint al=bravo1 c=#c8221e
+call lg_paint al=bravo2 c=#c8221e
+call lg_paint al=bravo3 c=#c8221e
+call lg_paint al=bravo4 c=#c8221e
 call lg_paint al=tred c=#c8221e
 call lg_paint al=twhite c=#fff3d6
 call lg_paint al=tblue c=#2255b8
