@@ -32,6 +32,9 @@ namespace DynamicIslands.Editor
 		/// <summary>The part of a big object's bounds (across, x and z) a bounds-only click must go through.</summary>
 		public const float Loose = 0.6f;
 
+		/// <summary>A skinned part whose box is this many times the object's own shape is a rope gone astray, not what is seen.</summary>
+		public const float RopeBox = 3f;
+
 		/// <summary>Past the first real surface by more than this: hidden behind it.</summary>
 		public const float BehindMargin = 0.3f;
 		/// <summary>A click this close (pixels) to the last one on the same objects selects the next of them.</summary>
@@ -73,6 +76,8 @@ namespace DynamicIslands.Editor
 							else
 							{
 								if (size < 0f) size = SizeOf(o.transform);
+								// (a rope with bones drifts: its box can be 150 m, the rest of the lift lever 2 m - no click on it: 12-27)
+								if (r is SkinnedMeshRenderer && r.bounds.size.magnitude > size * RopeBox + 2f) continue;
 								if (size > BigObject && !TightBounds(r.bounds).IntersectRay(ray)) continue;
 								Add(found, o.transform, d, false, false);
 							}
