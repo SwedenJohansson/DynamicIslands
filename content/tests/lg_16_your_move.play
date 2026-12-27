@@ -1,0 +1,47 @@
+# The Long Game 16, Your Move: up from the beach, the card, the chair, the crate, and the pictures (SPOILER: do not read before playing)
+island Your Move
+offset 0 0
+expect step 0
+expect title Your Move
+picture lg16_arrive 0 4 -52 0 3 0
+picture lg16_above 26 22 -28 0 2 2
+picture lg16_behind -26 14 30 0 3 0
+walk 0 -29 to 0 -24 to 0 -18 to 0 -14 to 1.2 -8 to 1.2 1.6 h=2.6
+use the flagstone
+expect message no 2
+snap lg16_one the flagstone 180 3 1.8
+use the stone
+expect message bird
+snap lg16_bird the stone 180 3.2 0.4
+read A Folded Card
+read In Plain Words
+snap lg16_sign a plain sign 180 2.6 0.4
+# the board before the paint, then the paint
+use the board
+expect message no numbers
+expect hidden the first yellow square
+use the pot of yellow paint
+use the board
+wait 1
+expect shown the first yellow square
+use the first yellow square
+wait 1
+use the second yellow square
+wait 1
+expect shown the third yellow square
+use the third yellow square
+use the salt cellar
+snap lg16_table the board 200 2.6 1.4
+expect step 0
+use a chair
+wait 1
+expect done
+use the other chair
+expect message other side
+open For Whoever Begins
+walk 1.2 1.6 to -2 3 to -5 6.6 h=2.6
+use the tree
+picture lg16_table_tree 5 4.6 -1 -4 3.4 7
+reload island
+expect done
+expect shown the third yellow square

@@ -1,0 +1,215 @@
+# Your Move (12-27): The Long Game, island 16 (extra). White sand, one tree, grass. Landing from -z anywhere on the beach. No monsters, nothing to solve.
+include lib_highwater
+include lib_areas
+include lib_features
+include lib_raft2
+include lib_lg
+include lib_huts
+include lib_sea
+include lib_caves
+include lib_sunken
+new
+gen Trees=0 Bushes=0 Rocks=0 Harvest=0 BeachThings=0
+gen Seed=1616 Radius=30 Height=3 Roughness=0.1 Peaks=0 Shape=0 Style=0 PeakShape=0.3 Cliffs=0 BeachWidth=1
+gen Water=0 SeaRocks=0.2 SeaFinds=0.6 Sunken=0.3 Hostiles=0 Friendly=0 SeaLife=4
+generate
+# --- a low round back of sand, flat round the table, a long gentle beach towards the landing
+brush flatten at 0 0 r=33 s=20 frames=1500 h=1.4
+brush flatten at 0 2 r=19 s=20 frames=1200 h=2.4
+brush flatten at 0 3 r=12 s=20 frames=1000 h=2.6
+brush flatten from -7 -30 to 7 -30 r=6 s=20 frames=350 h=0.35
+brush flatten from -7 -26 to 7 -26 r=6 s=20 frames=350 h=0.7
+brush flatten from -7 -22 to 7 -22 r=6 s=20 frames=350 h=1.1
+brush flatten from -7 -18 to 7 -18 r=6 s=20 frames=350 h=1.6
+brush flatten from -7 -14 to 7 -14 r=6 s=20 frames=350 h=2.0
+brush flatten from -7 -10 to 7 -10 r=6 s=20 frames=350 h=2.3
+brush flatten at 1 3 r=9 s=20 frames=600 h=2.6
+# --- white sand everywhere, grass round the tree and in one tongue to the table
+brush sand at 0 0 r=36 s=12 frames=120
+brush grass at -8 8 r=8 s=10 frames=60
+brush grass at -2 10 r=6 s=10 frames=60
+brush grass at 9 11 r=4 s=10 frames=50
+clear at 0 0 r=38 all
+# --- the flagstone, the table, the tree ------------------------------------------------------------------------------------
+push at 4.5 -23.5 h=1.377 yaw=0
+call lg_box x=0 y=-0.075 z=0 w=0.24 h=2.25 d=0.24 al=grey
+call lg_box x=0 y=0.7 z=0 w=0.26 h=0.16 d=0.26 al=paint1
+call lg_box x=0 y=1.085 z=0 w=0.32 h=0.07 d=0.32 al=grey
+pop
+push at 0 -12.5 h=2.3 yaw=0
+call lg_box x=0 y=-0.14 z=0 w=1.24 h=0.42 d=1.24 al=flag
+call lg_box x=0 y=-.14 z=0 w=1.18 h=.4 d=1.18 al=flag yaw=8
+push at 0 0 y=0.072 yaw=0
+call lg_box x=0 y=0.006 z=0 w=0.13 h=0.012 d=0.65 al=paint1
+call lg_box x=-0.13 y=0.006 z=-0.26 w=0.13 h=0.012 d=0.13 al=paint1
+call lg_box x=-0.13 y=0.006 z=0.13 w=0.13 h=0.012 d=0.13 al=paint1
+call lg_box x=0.13 y=0.006 z=-0.26 w=0.13 h=0.012 d=0.13 al=paint1
+pop
+pop
+push at 1.2 4.0 h=2.6
+call lg_box x=0 y=0.77 z=0 w=1.6 h=0.06 d=1.44 al=table
+call lg_box x=-0.7 y=0.22 z=-0.62 w=0.08 h=1.04 d=0.08 al=table
+call lg_box x=-0.7 y=0.22 z=0.62 w=0.08 h=1.04 d=0.08 al=table
+call lg_box x=0.7 y=0.22 z=-0.62 w=0.08 h=1.04 d=0.08 al=table
+call lg_box x=0.7 y=0.22 z=0.62 w=0.08 h=1.04 d=0.08 al=table
+call lg_box x=0 y=0.68 z=-0.62 w=1.4 h=0.12 d=0.04 al=table
+call lg_box x=0 y=0.68 z=0.62 w=1.4 h=0.12 d=0.04 al=table
+call lg_box x=0 y=0.815 z=0 w=0.72 h=0.03 d=0.72 al=board
+call lg_box x=0 y=0.807 z=0 w=0.8 h=0.015 d=0.8 al=boarde
+place Dinnerchair_01 chaira at -1.076 0 y=0 yaw=270 sit
+place Dinnerchair_01 chairb at 1.076 0 y=0 yaw=90 sit
+call lg_box x=-0.266 y=0.832 z=-0.266 w=0.168 h=0.004 d=0.168 al=sq1
+call lg_box x=-0.086 y=0.832 z=-0.266 w=0.168 h=0.004 d=0.168 al=sq2
+call lg_box x=0.094 y=0.832 z=-0.266 w=0.168 h=0.004 d=0.168 al=sq3
+call lg_box x=0.093 y=0.836 z=-0.27 w=0.058 h=0.004 d=0.06 al=sq3c
+call lg_box x=0.127 y=0.836 z=-0.24 w=0.036 h=0.004 d=0.06 al=sq3c
+call lg_box x=0.114 y=0.836 z=-0.2 w=0.007 h=0.004 d=0.02 al=sq3c
+call lg_box x=0.14 y=0.836 z=-0.2 w=0.007 h=0.004 d=0.02 al=sq3c
+call lg_box x=0.055 y=0.836 z=-0.29 w=0.025 h=0.004 d=0.02 al=sq3c
+call lg_disc x=0.58 y=0.88 z=0.28 d=0.17 t=0.16 al=pot tilt=0 yaw=0
+call lg_box x=0.58 y=0.879 z=0.28 w=0.116 h=0.158 d=0.116 al=pot
+call lg_disc x=0.58 y=0.965 z=0.28 d=0.15 t=0.012 al=potp tilt=0 yaw=0
+call lg_box x=0.51 y=0.89 z=0.362 w=0.02 h=0.12 d=0.005 al=potp
+call lg_box x=.6 y=1.02 z=.27 w=.022 h=.26 d=.022 al=brush roll=-24
+call lg_disc x=0.62 y=0.83 z=-0.3 d=0.05 t=0.06 al=saltg tilt=0 yaw=0
+call lg_disc x=0.62 y=0.868 z=-0.3 d=0.052 t=0.02 al=saltt tilt=0 yaw=0
+call lg_box x=0.62 y=0.83 z=-0.3 w=0.052 h=0.06 d=0.052 al=saltg
+place Note_Paper card at -0.05 0.57 y=0.925 drop yaw=180
+pop
+push at 5.6 5.2 h=2.6
+place Loot_ChestLarge crate at 0.05 0.066 y=0 yaw=215 sit
+pop
+loot crate DI_ChessBoard*1;TitaniumIngot*6;Color_Yellow*10;PaintBrush*1;TradeToken*10;HealingSalve_Good*3
+prop crate note.title=For Whoever Begins
+push at -3.6 -3.2 h=2.6 yaw=0
+call lg_box x=0 y=.45 z=0 w=1.5 h=1.5 d=.34 al=slab roll=3
+call lg_box x=.1 y=.1 z=.12 w=1.9 h=.8 d=.5 al=slab yaw=9
+push at 0 0 y=0
+push at 0 -0.182 y=0.74 yaw=0
+call lg_box x=-0.153 y=0.072 z=0 w=0.306 h=0.045 d=0.03 al=chalkb roll=-28
+call lg_box x=0.153 y=0.072 z=0 w=0.306 h=0.045 d=0.03 al=chalkb roll=28
+call lg_box x=0 y=-0.045 z=0 w=0.045 h=0.18 d=0.03 al=chalkb roll=0
+call lg_box x=0.045 y=-0.135 z=0 w=0.126 h=0.036 d=0.03 al=chalkb roll=0
+pop
+pop
+pop
+place AcaciaTree_Big1 - at -8.5 8.5 ground yaw=40 sit scale=1.1
+push at -8.5 8.5 h=2.6 yaw=0
+call lg_disc x=0 y=0 z=0 d=1.5 t=0.4 al=bark tilt=0 yaw=0
+call lg_disc x=0 y=0.4 z=0 d=1.2 t=0.5 al=bark tilt=0 yaw=0
+call lg_box x=0 y=0.65 z=0 w=0.68 h=1.7 d=0.68 al=bark
+pop
+scatter Pickup_Landmark_Flower_Yellow 8 at -7 8 r=4.5 seed=1620 free=1
+scatter Pickup_Landmark_Flower_White 6 at -4 11 r=4.5 seed=1621 free=1
+scatter Pickup_Landmark_Flower_Red 5 at 8.5 11 r=4.5 seed=1622 free=1
+scatter Pickup_Landmark_Flower_Blue 5 at -11 5 r=4.5 seed=1623 free=1
+push at -5.6 2.2 h=2.6 yaw=0
+place Note_Sign plain at 0 0 y=0 yaw=250 sit
+pop
+# --- light, music, sea -----------------------------------------------------------------------------------------------------
+push at 0 0 h=0
+place Zone_Atmosphere air at 0 0 y=4 yaw=0
+place Zone_Sound music at 1.2 4 y=4 yaw=0
+pop
+call sk_reef x=-22 z=-52 r=12 seed=1631
+call sk_reef x=36 z=-34 r=11 seed=1632
+scatter Loot_SunkenBarrel 3 at 0 0 r=80 seed=1633 wet deep=10 free=1 as=seabarrel
+loot seabarrel TitaniumOre*1;Scrap*4
+prop seabarrel note.title=Sunken barrel
+prop seabarrel loot.refill=3
+place Creature_Dolphin - at 44 -48 h=-2.5
+place Creature_Turtle - at -24 -54 h=-2.5
+place Creature_Turtle - at 34 -36 h=-2.5
+note card A Folded Card | Grandpa made ten. I made four, and he had one that he didn't tell me about. This one has nothing on it. That isn't because we forgot.\n\nYou know how it's done by now. You begin with a place where you were happy, and then you make it a bit too difficult.\n\nBring somebody. It's your move.\n\nWren
+note plain In Plain Words | The islands of this journey were made in the island editor of this mod. You can make your own there.\n\nClick EDITOR in the main menu, and choose the card for an island. You can put your islands in a world plan, and share them with others in the Island Library.
+# --- colours ---------------------------------------------------------------------------------------------------------------
+call lg_paint al=flag c=#c9c3b4
+call lg_paint al=board c=#e0c79a
+call lg_paint al=sq1 c=#f0b820
+call lg_paint al=sq2 c=#f0b820
+call lg_paint al=sq3 c=#f0b820
+call lg_paint al=sq3c c=#33302b
+call lg_paint al=pot c=#8f9698
+call lg_paint al=saltg c=#dfe6e4
+call lg_paint al=saltt c=#9aa0a4
+call lg_paint al=slab c=#7f8380
+call lg_paint al=chalkb c=#f0c53a
+call lg_paint al=bark c=#6b5a48
+call lg_paint al=grey c=#8d857a
+call lg_paint al=table c=#b08d5c
+call lg_paint al=boarde c=#c9ad7c
+call lg_paint al=paint1 c=#f0b820
+call lg_paint al=brush c=#6f563d
+call lg_paint al=potp c=#f0b820 s=glow
+prop flag obj.name=the flagstone
+prop flag beh.use=Look at the stone
+prop flag on.use=message||A flagstone with a 1 on it. The paint is hardly dry. There is no 2. You look round for it all the same.
+prop chaira obj.name=a chair
+prop chaira beh.use=Sit down
+prop chaira on.use=signal||sat\nsound||event:/exploring/utopia/wood_putdown\nmessage||You sit down. It is a good chair, and somebody has sawn a little off one leg, so that it stands quite still in the sand. In front of you lies a board without one single square on it. It is in no hurry.
+prop chairb obj.name=the other chair
+prop chairb beh.use=Sit down
+prop chairb on.use=signal||sat\nsound||event:/exploring/utopia/wood_putdown\nmessage||You sit down on the other side. From here everything looks the same, only the other way round. There is one chair too many for one person, and exactly enough for two.
+prop board obj.name=the board
+prop board beh.use=Look at the board
+prop board if.use=signal|dipped
+prop board on.use=sound||event:/crafting/paint_item\nshow|the first yellow square\nmessage||One yellow square, in the corner, with your thumb in it. So. That is the hard part done.
+prop board else.use=message||Somebody has planed it, and sanded it, and then stopped. No squares, no numbers, no rules. There is a pot of paint on the table beside it.
+prop sq1 obj.name=the first yellow square
+prop sq1 beh.hidden=1
+prop sq1 beh.use=Paint one more
+prop sq1 on.use=sound||event:/crafting/paint_item\nshow|the second yellow square\nmessage||Two. Now it is a path, and people will want to know where it goes.
+prop sq2 obj.name=the second yellow square
+prop sq2 beh.hidden=1
+prop sq2 beh.use=Paint something on it
+prop sq2 on.use=sound||event:/crafting/paint_item\nshow|the third yellow square\nmessage||You had not thought of painting a cat. It turned into one by itself. There is always one.
+prop sq3 obj.name=the third yellow square
+prop sq3 beh.hidden=1
+prop sq3 beh.use=Touch the cat
+prop sq3 on.use=sound||event:/raft/door/door_squeal\nmessage||You ought to have known.
+prop sq3c obj.name=the third yellow square
+prop sq3c beh.hidden=1
+prop sq3c col.mode=none
+prop pot obj.name=the pot of yellow paint
+prop pot beh.use=Dip the brush
+prop pot on.use=signal||dipped\nsound||event:/crafting/paint_item\nmessage||Yellow. It is the only yellow. There is enough in it for sixteen squares, and a door.
+prop potp obj.name=the pot of yellow paint
+prop potp col.mode=none
+prop saltg obj.name=the salt cellar
+prop saltg beh.use=Look at the salt cellar
+prop saltg on.use=message||A salt cellar, in case you should be one short. One never knows.
+prop saltt obj.name=the salt cellar
+prop saltt col.mode=none
+prop card obj.name=the folded card
+prop slab obj.name=the stone
+prop slab beh.use=Look at the bird
+prop slab on.use=message||A bird, in yellow chalk. It is flying the way the wind blows, away from you, and it has been drawn by somebody who was in a good mood and a hurry. Under it is a very small W.
+prop chalkb obj.name=the stone
+prop chalkb col.mode=none
+prop bark obj.name=the tree
+prop bark beh.use=Look up into the tree
+prop bark on.use=message||One branch, on that side, is quite level, and just high enough. There is nothing hanging in it. You catch yourself measuring it with your eyes.
+prop plain obj.name=a plain sign
+prop air obj.name=air
+prop air atmo.fog=#f6e6c4
+prop air atmo.fogAmount=0.08
+prop air atmo.light=#fff0cc
+prop air atmo.lightAmount=0.18
+prop air atmo.particles=none
+prop air zone.radius=50
+prop music obj.name=music
+prop music sound.event=event:/raft/piano
+prop music sound.volume=0.35
+prop music zone.radius=30
+# --- the quest -------------------------------------------------------------------------------------------------------------
+info title=Your Move
+info author=Custom Islands
+info description=A small island of white sand. There is one tree, some grass, and a table with two chairs.
+island on.arrive=weather|calm|30\nmessage||White sand, one tree, some grass. There is a post to tie up to, and a flat stone in the sand, and not much else. It is very quiet, in a friendly way.
+quest title=Your Move
+quest intro=A small island with a table, two chairs, and a folded card.
+step signal|sat|1|Walk up from the beach to the table, and sit down
+quest done=The sea says what it usually says. The board lies there and is empty, and the paint is open. It is your move.
+quest reward=TradeToken*5
+# --- the end
+save Your Move
