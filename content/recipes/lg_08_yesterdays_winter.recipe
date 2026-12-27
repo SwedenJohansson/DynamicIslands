@@ -2687,12 +2687,12 @@ place LargePlant1 - at 24.68 28.18 h=22.100 sit
 place LargePlant2 - at 36.38 18.44 h=22.100 sit
 place LargePlant1 - at 34.48 28.08 h=22.100 sit
 place LargePlant2 - at 24.18 16.44 h=22.100 sit
-place Placeable_Table_Round_Small - at 24.20 24.60 h=22.100 sit
-place Placeable_Chair_Wood - at 23.09 24.70 h=22.100 sit yaw=95
-place Placeable_Chair_Wood - at 24.10 25.71 h=22.100 sit yaw=185
+place Placeable_Table_Round_Small - at 22.70 22.50 h=22.100 sit
+place Placeable_Chair_Wood - at 22.75 21.34 h=22.100 sit yaw=5
+place Placeable_Chair_Wood - at 22.65 23.66 h=22.100 sit yaw=185
 place TangaroaBucket - at 32.60 25.68 h=22.100 sit
 place TangaroaBucket - at 28.00 24.28 h=22.100 sit
-place Bench_01 - at 30.00 29.70 h=22.100 sit yaw=180
+place Bench_01 - at 33.00 19.00 h=22.100 sit yaw=315
 # the engine house
 place Workbench - at 52.45 -50.50 h=4.120 sit yaw=270
 place "VG_DecorationPrefabBase_BoardWithToolOutline Variant" - at 52.80 -51.54 h=5.370 sit yaw=90
