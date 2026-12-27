@@ -149,6 +149,9 @@ namespace DynamicIslands.Editor
 		public static void Open(CustomNote n)
 		{
 			if (n == null) return;
+			// (a chest with a name and no text has nothing to read: it showed a page with "(The page is empty.)" - 293 chests on 40
+			// islands, 12-27; an empty note is still shown, its author sees what is missing)
+			if (n.Text.Trim().Length == 0 && n.GetComponent<LootCrate>() != null) { Told(n); return; }
 			if (instance == null) Build();
 			instance.Show(n);
 		}
@@ -192,6 +195,14 @@ namespace DynamicIslands.Editor
 			canvas.gameObject.SetActive(false);
 		}
 
+		/// <summary>The quest and the note's own events hear that it was read.</summary>
+		static void Told(CustomNote n)
+		{
+			QuestTracker.Event(ContentState.EntryOf(n.transform), "read", n.Title);
+			IslandObjectRef r = n.GetComponentInParent<IslandObjectRef>();
+			if (r != null) Behaviours.Fire(ContentState.EntryOf(n.transform), r.Index, "read", true);
+		}
+
 		void Show(CustomNote n)
 		{
 			note = n;
@@ -203,9 +214,8 @@ namespace DynamicIslands.Editor
 			openedAt = Time.unscaledTime;
 			ModCursor.Take(this);
 			Debug.Log("[CUSTOM ISLANDS] Reading note '" + titleText.text + "'");
-			QuestTracker.Event(ContentState.EntryOf(n.transform), "read", n.Title);
+			Told(n);
 			IslandObjectRef r = n.GetComponentInParent<IslandObjectRef>();
-			if (r != null) Behaviours.Fire(ContentState.EntryOf(n.transform), r.Index, "read", true);
 			// Every note read goes into the crew's book (once): a main story island's onto its tab in Raft's notebook
 			// (QuestBook), a side quest's into the journal
 			IslandWorldState.Entry e = ContentState.EntryOf(n.transform);

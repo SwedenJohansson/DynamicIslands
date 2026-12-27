@@ -27,13 +27,14 @@ clear from 3 -22 to 6 -6 r=2.5
 clear from 6 -6 to 13 11 r=2.5
 clear from 3 -16 to -14 -11 r=2.5
 # --- the tunnel: straight in, then round to the left; the gate in front
-dig -16,-5 -16,6 -21,13 r=1.9 slope=0 as=tun
+dig -16,-6.4 -16,6 -21,13 r=1.9 slope=0 as=tun
 place TP_SeleneEntranceGate gate at -16 -7.6 h=3.2 sit scale=0.7
 place RT_PillarThick - at -18.8 -7.6 h=2.4 sy=0.85
 place RT_PillarThick - at -13.2 -7.6 h=2.4 sy=0.85
 place BigBoulder4_Low - at -20.4 -7 ground sit yaw=30 scale=0.8
 place BigBoulder4_Low - at -11.6 -6.8 ground sit yaw=200 scale=0.8
-place UT_JumpPuzzle_LiftMechanism_Lever lever at -11.4 -10.6 ground sit yaw=180 scale=0.75
+place Block_Pillar_Wood leverpost at -11.4 -11.2 ground sit sy=0.46
+place TP_CoolingStation_Monitor_Lever lever at -11.4 -11.2 ground y=1.12 scale=2 yaw=180
 # --- the keeper's house (3 x 3 cells), its door to the west
 push at 7.75 -4.25 h=4.5
 call floors w=3 d=3 y=0.05
