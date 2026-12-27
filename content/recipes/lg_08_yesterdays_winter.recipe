@@ -969,10 +969,14 @@ call lg_ch_S x=1.913 y=0 z=0 c=0.085 d=0.06 al=signdk
 pop
 call lg_box x=1.3 y=0.56 z=-0.75 w=3.8 h=0.88 d=0.5 al=woodd
 call lg_box x=1.3 y=1.04 z=-0.75 w=4 h=0.08 d=0.7 al=counter
-call lg_box x=0.05 y=1.215 z=-0.75 w=0.9 h=0.27 d=0.5 al=trough
-call lg_box x=1.3 y=1.19 z=-0.775 w=0.4 h=0.22 d=0.35 al=dw
-call lg_box x=1.9 y=1.19 z=-0.775 w=0.4 h=0.22 d=0.35 al=dw
-call lg_box x=2.5 y=1.19 z=-0.775 w=0.4 h=0.22 d=0.35 al=dw
+call lg_box x=0.05 y=1.16 z=-0.75 w=0.9 h=0.16 d=0.5 al=trough
+call lg_disc x=0.05 y=1.22 z=-0.75 d=0.38 t=0.8 al=doughy tilt=90 yaw=90
+call lg_box x=1.3 y=1.135 z=-0.775 w=0.32 h=0.11 d=0.35 al=dw
+call lg_disc x=1.3 y=1.18 z=-0.775 d=0.3 t=0.36 al=dw tilt=90 yaw=0
+call lg_box x=1.9 y=1.135 z=-0.775 w=0.32 h=0.11 d=0.35 al=dw
+call lg_disc x=1.9 y=1.18 z=-0.775 d=0.3 t=0.36 al=dw tilt=90 yaw=0
+call lg_box x=2.5 y=1.135 z=-0.775 w=0.32 h=0.11 d=0.35 al=dw
+call lg_disc x=2.5 y=1.18 z=-0.775 d=0.3 t=0.36 al=dw tilt=90 yaw=0
 place "VG_DecorationPrefabBase_Oven_Tall Variant" - at 2.6 2.4 y=0.12 yaw=0 sit
 place TP_Moontown_SealedCrate01_Clean - at -2.9 2.2 y=0.12 yaw=10
 place Note_Paper orders at 0.75 -0.75 y=1.21 drop yaw=0
@@ -1834,10 +1838,14 @@ push at -6 -27 ground
 call lg_box x=0 y=0.78 z=0 w=2.6 h=0.08 d=1 al=tmcloth
 call lg_box x=-1.1 y=0.37 z=0 w=0.12 h=0.74 d=0.8 al=tmwood
 call lg_box x=1.1 y=0.37 z=0 w=0.12 h=0.74 d=0.8 al=tmwood
-call lg_box x=-0.825 y=0.92 z=0.01 w=0.35 h=0.2 d=0.26 al=tmbread
-call lg_box x=-0.275 y=0.92 z=0.01 w=0.35 h=0.2 d=0.26 al=tmbread
-call lg_box x=0.275 y=0.92 z=0.01 w=0.35 h=0.2 d=0.26 al=tmbread
-call lg_box x=0.825 y=0.92 z=0.01 w=0.35 h=0.2 d=0.26 al=tmbread
+call lg_box x=-0.825 y=0.87 z=0 w=0.29 h=0.1 d=0.26 al=tmbread
+call lg_disc x=-0.825 y=0.91 z=0 d=0.27 t=0.27 al=tmbread tilt=90 yaw=0
+call lg_box x=-0.275 y=0.87 z=0 w=0.29 h=0.1 d=0.26 al=tmbread
+call lg_disc x=-0.275 y=0.91 z=0 d=0.27 t=0.27 al=tmbread tilt=90 yaw=0
+call lg_box x=0.275 y=0.87 z=0 w=0.29 h=0.1 d=0.26 al=tmbread
+call lg_disc x=0.275 y=0.91 z=0 d=0.27 t=0.27 al=tmbread tilt=90 yaw=0
+call lg_box x=0.825 y=0.87 z=0 w=0.29 h=0.1 d=0.26 al=tmbread
+call lg_disc x=0.825 y=0.91 z=0 d=0.27 t=0.27 al=tmbread tilt=90 yaw=0
 pop
 push at 0 0 h=0
 call lg_disc x=-3 y=4.03 z=-44 d=2.6 t=0.05 al=tmpud tilt=0 yaw=0
@@ -2472,7 +2480,8 @@ call lg_paint al=calleaf c=#fbfbf8
 call lg_paint al=calone c=#c8232b
 call lg_paint al=iron c=#30353b
 call lg_paint al=lampwick c=#4c4a40
-call lg_paint al=trough c=#c9a878
+call lg_paint al=trough c=#8a6a45
+call lg_paint al=doughy c=#f1e3c2
 call lg_paint al=dw c=#c98a45
 call lg_paint al=ladlie c=#e8eef2
 call lg_paint al=strawstick c=#d8323a
