@@ -57,8 +57,8 @@ namespace DynamicIslands.Editor
 			{ "DI_RunnerBoots", "" }, { "DI_SpringBoots", "DEF-shin_01_R ItemSpringSinew .2,.17,-.03 0,180,0 .24;DEF-shin_01_L ItemSpringSinew -.2,.17,-.03 0,180,0 .24" },
 			{ "DI_SerpentSuit", "DEF-upper_arm_01_R ItemSerpentScale .235,1.41,-.04 -50,90,0 .22;DEF-upper_arm_01_L ItemSerpentScale -.235,1.41,-.04 -50,-90,0 .22" },
 			{ "DI_EelLamp", "DEF-head ItemGlowOrgan 0,1.81,.055 -70,180,0 .19" },
-			{ "DI_HeadLion", "DEF-head Lion/head 0,1.66,0 0,0,0 .62" }, { "DI_HeadFrosthorn", "DEF-head Frosthorn/head 0,1.68,0 0,0,0 .60" }, { "DI_HeadCrocodile", "DEF-head Crocodile/head 0,1.7,-.02 0,0,0 .60" },
-			{ "DI_HeadSilverback", "DEF-head Gorilla/head 0,1.66,0 0,0,0 .72" }, { "DI_HeadSerpent", "DEF-head SeaSerpent/head-b1 0,1.7,-.02 0,0,0 .45" },
+			{ "DI_HeadLion", "DEF-head Lion/head 0,1.615,-.075 0,0,0 .66,.68,.72" }, { "DI_HeadFrosthorn", "DEF-head Frosthorn/head 0,1.615,-.065 0,0,0 .64,.72,.72" }, { "DI_HeadCrocodile", "DEF-head Crocodile/head 0,1.625,-.03 0,0,0 .76,1,.66" },
+			{ "DI_HeadSilverback", "DEF-head Gorilla/head 0,1.575,-.02 0,0,0 .86,.96,.92" }, { "DI_HeadSerpent", "DEF-head SeaSerpent/head-b1 0,1.6,.01 0,0,0 .59,.70,.50" },
 			{ "DI_BillSword", "- GearBillSword 0,0,0 0,0,0 1" },
 		};
 		/// <summary>Places tried out in the game (dev command CIGearMount).</summary>
