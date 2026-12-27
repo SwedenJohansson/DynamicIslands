@@ -2571,7 +2571,7 @@ prop spoon3 col.mode=box
 prop spoon3 collect.set=Spoons
 prop spoon3 beh.use=Take the spoon
 prop spoon3 on.use=message||Mrs. Marsh uses it as a bookmark.
-place TangaroaKitchen_Spoon2 spoon4 at 10.9 2.2 y=7.48 yaw=70 tilt=90 scale=1.5
+place TangaroaKitchen_Spoon2 spoon4 at 10.1 2.55 y=7.48 yaw=70 tilt=90 scale=1.5
 prop spoon4 obj.name=Spoon 4
 prop spoon4 col.mode=box
 prop spoon4 collect.set=Spoons
