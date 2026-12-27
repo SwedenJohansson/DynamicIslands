@@ -1598,7 +1598,7 @@ namespace DynamicIslands
 					{
 						// (furnish <picture name> <theme> <x> <z> <height> [seed=n] [fill=0.24]: a room furnished there and then, its recipe lines in recipes\furn_<picture name>.txt - DevTestsFurnish.cs)
 						if (t.Length < 6) { Check(ref ok, false, rl.Where + ": furnish <picture name> <theme> <x> <z> <height>"); break; }
-						int fs = 1; float ff = 0.24f;
+						int fs = 1; float ff = 0f;
 						foreach (string x in t.Skip(6)) { if (x.StartsWith("seed=")) fs = int.Parse(x.Substring(5)); if (x.StartsWith("fill=")) ff = F(x.Substring(5)); }
 						bool more = furnishedBefore == t[1]; furnishedBefore = t[1];
 						string fr = "";

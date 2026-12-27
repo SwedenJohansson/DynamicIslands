@@ -239,12 +239,13 @@ namespace DynamicIslands
 				FurnSize s = size(n);
 				return new FurnBox { C = middle, HX = s.Size.x * sc / 2f, HZ = s.Size.z * sc / 2f, Yaw = yaw, Y0 = middle.y, Y1 = middle.y + s.Size.y * sc };
 			};
-			Func<FurnBox, bool, bool, string> bad = (b, hangs, onTop) =>
+			var why = new Dictionary<string, int>();
+			Func<FurnBox, bool, bool, string> bad0 = (b, hangs, onTop) =>
 			{
 				float up = hangs || onTop ? 0.01f : 0.09f;
 				var half = new Vector3(Mathf.Max(0.02f, b.HX - 0.02f), Mathf.Max(0.01f, (b.Y1 - b.Y0 - up) / 2f - 0.01f), Mathf.Max(0.02f, b.HZ - 0.02f));
 				foreach (Collider c in Physics.OverlapBox(new Vector3(b.C.x, (b.Y0 + up + b.Y1) / 2f, b.C.z), half, Quaternion.Euler(0f, b.Yaw, 0f), ~0, QueryTriggerInteraction.Ignore))
-					if (c.transform.IsChildOf(root)) return "in " + (InnerTop(c.transform, holder) ?? c.transform).name;
+					if (c.transform.IsChildOf(root) && (hangs || onTop || !(c is TerrainCollider))) return "in " + (InnerTop(c.transform, holder) ?? c.transform).name;
 				foreach (FurnBox o in boxes) if (!o.Flat && b.Meets(o, 0.03f)) return "in another piece";
 				if (onTop) return null;
 				foreach (Bounds o in others)
@@ -274,6 +275,12 @@ namespace DynamicIslands
 				b.Y1 += low - b.Y0; b.Y0 = low; b.C.y = low;
 				return null;
 			};
+			Func<FurnBox, bool, bool, string> bad = (b, hangs, onTop) =>
+			{
+				string t = bad0(b, hangs, onTop); int c;
+				if (t != null && !onTop) { why.TryGetValue(t, out c); why[t] = c + 1; }
+				return t;
+			};
 			Action<string, FurnBox, float, bool> put = (n, b, sc, flat) =>
 			{
 				FurnSize s = size(n);
@@ -292,9 +299,8 @@ namespace DynamicIslands
 			};
 			var cells = floor.ToList();
 			int pics = 0;
-			Func<FurnItem, bool> againstWall = it =>
+			Func<FurnItem, string, bool> againstWall = (it, n) =>
 			{
-				string n = FurnName(it.Names[rnd.Next(it.Names.Count)]);
 				FurnSize s = size(n); if (s == null) return false;
 				float fr = front(n), sc = it.Scale; bool hangs = it.Kind == "picture";
 				bool side = Mathf.Abs(Mathf.DeltaAngle(fr, 90f)) < 1f || Mathf.Abs(Mathf.DeltaAngle(fr, 270f)) < 1f;
@@ -334,9 +340,8 @@ namespace DynamicIslands
 				FurnTops(it, best, rnd, hit, size, boxOf, bad, put);
 				return true;
 			};
-			Func<FurnItem, bool> inMiddle = it =>
+			Func<FurnItem, string, bool> inMiddle = (it, n) =>
 			{
-				string n = FurnName(it.Names[rnd.Next(it.Names.Count)]);
 				FurnSize s = size(n); if (s == null) return false;
 				float sc = it.Scale, need = Mathf.Max(s.Size.x, s.Size.z) * sc / 2f + (it.Chairs > 0 ? 1.15f : 0.7f);
 				FurnBox best = null; float bestRoom = 0f;
@@ -375,14 +380,27 @@ namespace DynamicIslands
 				return true;
 			};
 			int misses = 0;
-			foreach (FurnItem it in items)
+			// (a hall gets a smaller share of its floor, and the theme more than once)
+			if (fill <= 0f) fill = Mathf.Min(0.24f, 5f / area + 0.06f);
+			for (int pass = 0; pass < 3 && placed.Count < 40; pass++)
 			{
-				bool small = it.Kind == "picture" || it.Kind == "rug";
-				if (!small && used > area * fill) continue;
-				bool ok = it.Kind == "centre" || it.Kind == "rug" ? inMiddle(it) : againstWall(it);
-				if (!ok) misses++;
-				yield return null;
+				if (pass > 0 && (used > area * fill * 0.6f || area < 14f)) break;
+				foreach (FurnItem it in items)
+				{
+					bool small = it.Kind == "picture" || it.Kind == "rug";
+					if (small ? pass > 0 && area < 40f : used > area * fill) continue;
+					bool ok = false;
+					foreach (string n in it.Names.Select(FurnName).OrderBy(q => rnd.Next()).ToList())
+					{
+						ok = it.Kind == "centre" || it.Kind == "rug" ? inMiddle(it, n) : againstWall(it, n);
+						if (ok) break;
+						yield return null;
+					}
+					if (!ok && pass == 0) misses++;
+					yield return null;
+				}
 			}
+			if (misses > 0) Log("  furnish: refused " + string.Join(", ", why.OrderByDescending(q => q.Value).Take(8).Select(q => q.Value + "x " + q.Key).ToArray()));
 
 			// --- the recipe's lines, and a picture from each end
 			string to0 = System.IO.Path.Combine(RecipeFolder, "furn_" + pic + ".txt");
