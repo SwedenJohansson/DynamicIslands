@@ -288,7 +288,7 @@ zipto eczip -35 45
 place Creature_Goat ecgoats at -22.76 69.86 ground
 prop ecgoats creature.count=2
 call dp_sink x=-78 z=-28 d=-18 ex1=-67.65 ez1=-24.28 ex2=-60.12 ez2=-21.58 eh=3.87
-place Airplane ecwreck at -78 -28 ground sit yaw=-19.75 scale=0.6
+place Airplane ecwreck at -78 -28 ground y=-0.25 sit rot=0,0,0 yaw=-65 scale=0.6
 place Loot_Chest ecdivechest at -79.15 -24.8 ground sit yaw=70.25
 call dp_air x=-76.85 z=-31.2 id=ec_air al=ecair msg="Air trapped under the wreck - breathe."
 place Loot_ChestSmall ecdivesecret at -82.71 -29.69 ground sit yaw=-19.75
