@@ -209,7 +209,7 @@ use rupsash
 wait 1
 expect shown rupshut
 expect hidden rupsash
-walk -26 16 to -27.6 16 to -30.8 17.8 h=9.1 below=11
+walk -26 16.4 to -27.6 16.2 to -30.8 17.8 h=9.1 below=11
 # Lady Agatha: the wrong one first
 walk -26 22 to -27.6 22 to -28.4 22 h=9.1 below=11
 use parrot
@@ -270,6 +270,8 @@ expect step 20
 kill Banshee
 wait 6
 expect step 21
+kill Rat
+kill Roach
 expect shown The Lady of Book Forty
 walk -26 20 to -26 24.4 to -26 26.3 to -26 27.6 h=3.1 below=5
 use wtype2
