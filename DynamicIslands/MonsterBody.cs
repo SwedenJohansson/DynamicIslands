@@ -235,7 +235,7 @@ namespace DynamicIslands.Editor
 				Transform t = take.transform; Vector3 size = new Vector3(Mathf.Max(1.2f, look.Mesh.bounds.size.x * 0.8f), Mathf.Max(0.9f, Kind.Height * 0.7f), Mathf.Max(1.4f, Kind.Length)) * Scale, by = t.lossyScale;
 				take.size = new Vector3(size.x / Mathf.Max(0.01f, by.x), size.y / Mathf.Max(0.01f, by.y), size.z / Mathf.Max(0.01f, by.z)); take.center = t.InverseTransformPoint(transform.position + Vector3.up * size.y * 0.5f);
 			}
-			Moves = MonsterMovesOf.Make(Kind.Name, s); Moves.Ground = Kind.Water && !Moves.LiesAlong ? (Func<Vector3, float>)null : GroundAt; Moves.Awake = Awake;
+			Moves = MonsterMovesOf.Make(Kind.Name, s); Moves.Ground = Kind.Water && !Moves.LiesAlong ? (Func<Vector3, float>)null : GroundAt; if (Kind.Water && Moves.LiesAlong) Moves.Under = UnderAt; Moves.Awake = Awake;
 			Dress();
 		}
 
@@ -407,6 +407,21 @@ namespace DynamicIslands.Editor
 			const float grid = 0.35f; float x = w.x / grid, z = w.z / grid; int ix = Mathf.FloorToInt(x), iz = Mathf.FloorToInt(z); x -= ix; z -= iz;
 			float a = Read(ix, iz, grid), b = Read(ix + 1, iz, grid), c = Read(ix, iz + 1, grid), d = Read(ix + 1, iz + 1, grid);
 			return Mathf.Lerp(Mathf.Lerp(a, b, x), Mathf.Lerp(c, d, x), z);
+		}
+
+		/// <summary>The sea bed (or a rock) under one joint of a long body, from its own height: the ground read above goes by the middle of the body, and a slope
+		/// is metres higher at the other end of eight.</summary>
+		float UnderAt(Vector3 w)
+		{
+			if (groundMask == 0) groundMask = (int)LayerMasks.MASK_GroundMask_NonRaft | (int)LayerMasks.MASK_Obstruction | (1 << IslandSpawner.TerrainLayer);
+			float best = -9999f; int n = Physics.RaycastNonAlloc(w + Vector3.up * 1.5f * Scale, Vector3.down, rays, 2.6f * Scale, groundMask, QueryTriggerInteraction.Ignore);
+			for (int i = 0; i < n; i++)
+			{
+				Collider k = rays[i].collider; if (k == null || k.attachedRigidbody != null || rays[i].point.y <= best) continue;
+				if (k.gameObject.layer == hitLayer && k.transform.IsChildOf(transform)) continue;
+				best = rays[i].point.y;
+			}
+			return best;
 		}
 
 		float Read(int x, int z, float grid)

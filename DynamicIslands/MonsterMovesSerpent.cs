@@ -12,7 +12,7 @@ namespace DynamicIslands.Editor
 	{
 		const int Joints = 18; const float Long = 0.40f, Ring = 0.95f;
 		readonly int head, jaw, crown, pL, pR, qL, qR; readonly int[] j = new int[Joints]; readonly Vector3 end = new Vector3(0f, 0f, -7.05f);
-		readonly Vector3[] at = new Vector3[Joints + 1]; readonly Gaze gaze = new Gaze();
+		readonly Vector3[] at = new Vector3[Joints + 1]; readonly float[] under = new float[Joints]; int turn; readonly Gaze gaze = new Gaze();
 		float swim, slow, dive, bank, rise, coil, coiled, whip, leave = 1f; bool begun; Vector3 leftAt; Quaternion leftTurn = Quaternion.identity, rootTurn = Quaternion.identity; Vector3 root;
 
 		public SerpentMoves(MonsterShape s) : base(s, new[]
@@ -130,14 +130,22 @@ namespace DynamicIslands.Editor
 			return 0f;
 		}
 
+		/// <summary>A piece's direction, turned up as far as its end needs to stay over the ground.</summary>
+		Vector3 Over(Vector3 from, Vector3 way, float ground)
+		{
+			float least = (ground - At.y) / Scale + 0.36f, y = from.y + way.y * Long; return y >= least ? way : (way + Vector3.up * ((least - y) / Long)).normalized;
+		}
+
 		protected override void Trunk(float dt)
 		{
 			Quaternion body = Rig.R[head] * Quaternion.Inverse(Rig.Turn[head]); Vector3 last = body * Vector3.back, up = body * Vector3.up; float lie = Dead ? DeadTime : 0f, roll = Dead ? 150f : 0f;
-			float wide = Dead ? 0.62f : Mathf.Lerp(0.42f, 0.60f, Mathf.Clamp01(Speed / 2f)), high = Dead ? 0.05f : 0.15f, drawn = Act == 0 ? Smooth(0.1f, 0.9f, ActTime) * (1f - Smooth(0.95f, 1.15f, ActTime)) : Act == 2 ? Smooth(0.1f, 1.1f, ActTime) * (1f - Smooth(1.15f, 1.35f, ActTime)) : 0f; Vector3 rope = last;
+			float wide = Dead ? 0.62f : Mathf.Lerp(0.42f, 0.60f, Mathf.Clamp01(Speed / 2f)), high = Dead ? 0.05f : 0.15f, drawn = Act == 0 ? Smooth(0.1f, 0.9f, ActTime) * (1f - Smooth(0.95f, 1.15f, ActTime)) : Act == 2 ? Smooth(0.1f, 1.1f, ActTime) * (1f - Smooth(1.15f, 1.35f, ActTime)) : 0f; Vector3 rope = last; turn++;
 			for (int i = 0; i < Joints; i++)
 			{
 				int q = j[i]; Rig.Place(q); Vector3 from = Rig.P[q];
 				if (!begun) at[i + 1] = ToWorld(from + rope * Long);
+				// (every fourth joint a frame looks what is under it)
+				if (Under == null || Dead) under[i] = -9999f; else if (!begun || (turn + i) % 4 == 0) under[i] = Under(at[i + 1]);
 				// where its front went, straightening slowly
 				if (Dead) { float sink = 0.42f * dt * Scale, floor = GroundAt(at[i + 1]) + 0.20f * Scale; at[i + 1].y = Mathf.Max(Mathf.Min(at[i + 1].y, floor), at[i + 1].y - sink); if (at[i + 1].y < floor) at[i + 1].y = Mathf.MoveTowards(at[i + 1].y, floor, sink * 2f); }
 				Vector3 p = ToOwn(at[i + 1]); p = Vector3.Lerp(p, from + rope * Long, Near(Dead ? 0f : Speed > 0.15f ? 0.35f : 0.6f, dt)); Vector3 dir = p - from; dir = dir.sqrMagnitude < 1e-6f ? rope : dir.normalized;
@@ -147,6 +155,8 @@ namespace DynamicIslands.Editor
 				float w = Shape(i, out Vector3 to, out Vector3 want), k = i / (float)(Joints - 1), grow = 0.45f + 0.75f * k;
 				Vector3 shown = dir + (side * (wide * grow * Wave(swim - (i + 1) * 0.112f) + drawn * 0.85f * (1f - k) * Mathf.Cos(i * 1.05f)) + over * (high * Wave(slow - (i + 1) * 0.08f))) * (1f - w); shown = shown.normalized;
 				if (w > 0f) { Vector3 d = to - from; if (d.sqrMagnitude > 1e-5f) shown = Vector3.Slerp(shown, d.normalized, w); }
+				// never through the sand: a rise between its head and its tail lifts what lies over it
+				if (under[i] > -9000f && w < 0.5f) { dir = Over(from, dir, under[i]); shown = Over(from, shown, under[i]); }
 				a = Vector3.Angle(last, shown); if (a > 36f) shown = Vector3.Slerp(last, shown, 36f / a).normalized;
 				at[i + 1] = ToWorld(from + Vector3.Slerp(dir, shown, w).normalized * Long); rope = Vector3.Slerp(dir, shown, w).normalized;
 				// its back stays up (dead: it rolls over, from the head to the tail)

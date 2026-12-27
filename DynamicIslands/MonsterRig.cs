@@ -194,6 +194,8 @@ namespace DynamicIslands.Editor
 
 		// what goes in
 		public Vector3 At; public float Yaw; public float Scale = 1f; public Func<Vector3, float> Ground;
+		/// <summary>What lies right under a point, measured from a little above it; far down when nothing does (a long swimmer's body over the sea bed).</summary>
+		public Func<Vector3, float> Under;
 		public bool HasTarget; public Vector3 Target; public int Act = -1; public float ActTime; public bool Awake = true; public float HurtTime = 9f, DeadTime = -1f;
 		// what comes out, besides the joints
 		public float Glow = 1f; public bool Stepped; public float Time;
