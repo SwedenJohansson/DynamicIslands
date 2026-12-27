@@ -69,8 +69,12 @@ namespace DynamicIslands
 			headBoardWrong.Clear(); string what = args.Length > 0 ? args[0] : "up"; List<Upgrade> heads = HeadBoardHeads(args); AzureSkyHour(12f); yield return EnsureAlive(); KeepAlive(me);
 			var harmony = new Harmony("ci.trophy"); headBoardWas = CuInput("WasPressedThisFrame"); MethodInfo rayed = AccessTools.Method(typeof(TrophyHolder), "OnIsRayed");
 			harmony.Patch(rayed, transpiler: new HarmonyMethod(AccessTools.Method(typeof(DevTests), "HeadBoardKeys")));
+			// (the raft held level: a long one with a wall on it rolled until the player slid off, 12-27)
+			Raft raft = GfRaftOf(); Rigidbody hull = raft != null && Raft_Network.IsHost ? raft.GetComponentInParent<Rigidbody>() ?? raft.GetComponentInChildren<Rigidbody>() : null; bool was = hull != null && hull.isKinematic;
+			if (hull != null) { hull.isKinematic = true; Vector3 at = hull.position; hull.transform.position = new Vector3(at.x, 0f, at.z); hull.transform.rotation = Quaternion.Euler(0f, hull.transform.eulerAngles.y, 0f); yield return new WaitForSeconds(0.5f); }
 			IEnumerator run = what == "up" ? HeadBoardUp(me, heads, args.Contains("pics")) : what == "pics" ? HeadBoardPics(heads) : what == "down" ? HeadBoardDown(me) : what == "apart" ? HeadBoardApart(me) : what == "check" ? HeadBoardLoaded() : what == "guest" ? HeadBoardGuest(me) : null;
 			if (run == null) headBoardWrong.Add("no part " + what); else yield return run;
+			if (hull != null) hull.isKinematic = was;
 			harmony.Unpatch(rayed, HarmonyPatchType.Transpiler, "ci.trophy"); headBoardPress = -1;
 			if (headBoardWrong.Count == 0) Log("PASS: trophy " + what); else Fail("trophy " + what + ": " + string.Join("; ", headBoardWrong.ToArray()));
 		}

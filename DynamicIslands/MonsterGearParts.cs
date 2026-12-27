@@ -62,8 +62,8 @@ namespace DynamicIslands.Editor
 			{ "DI_EelLamp", "DEF-head ItemGlowOrgan 0,1.81,.055 -70,180,0 .19" },
 			{ "DI_HeadLion", "DEF-head Lion/head 0,1.615,-.075 0,0,0 .66,.68,.72;DEF-head GearLionMane 0,1.615,-.075 0,0,0 .66,.68,.72" }, { "DI_HeadFrosthorn", "DEF-head Frosthorn/head 0,1.615,-.065 0,0,0 .64,.72,.72" }, { "DI_HeadCrocodile", "DEF-head Crocodile/head 0,1.625,-.03 0,0,0 .76,1,.66" },
 			{ "DI_HeadSilverback", "DEF-head Gorilla/head 0,1.575,-.02 0,0,0 .86,.96,.92" }, { "DI_HeadSerpent", "DEF-head SeaSerpent/head-b1 0,1.6,.01 0,0,0 .59,.70,.50" },
-			{ "DI_HeadWarhorse", "DEF-head Warhorse/head 0,1.66,-.03 0,0,0 .95,1,1" }, { "DI_HeadToad", "DEF-head GiantToad/head 0,1.715,-.06 0,0,0 .55,.62,.55" }, { "DI_HeadEel", "DEF-head GulperEel/head-b1 0,1.79,-.05 0,0,0 .75,.62,.62" },
-			{ "DI_HeadSwordfish", "DEF-head Swordfish/body-s1 0,1.68,-.05 0,0,0 .6,.75,.55" }, { "DI_HeadSnapvine", "DEF-head Snapvine/head 0,1.66,-.08 0,0,0 .5" }, { "DI_HeadStone", "DEF-head StoneGiant/head 0,1.62,-.05 0,0,0 .62,.55,.6" }, { "DI_HeadStraw", "DEF-head StrawMan/head 0,1.62,-.02 0,0,0 .8" },
+			{ "DI_HeadWarhorse", "DEF-head Warhorse/head 0,1.64,-.06 0,0,0 1.2,1.05,1.1" }, { "DI_HeadToad", "DEF-head GiantToad/head 0,1.66,-.13 0,0,0 .6,.7,.68" }, { "DI_HeadEel", "DEF-head GulperEel/head-b1 0,1.77,-.08 0,0,0 .8,.68,.66" },
+			{ "DI_HeadSwordfish", "DEF-head Swordfish/body-s1 0,1.66,-.2 0,0,0 1.05,.85,.62" }, { "DI_HeadSnapvine", "DEF-head Snapvine/head 0,1.64,-.15 0,0,0 .54" }, { "DI_HeadStone", "DEF-head StoneGiant/head 0,1.62,-.05 0,0,0 .62,.55,.6" }, { "DI_HeadStraw", "DEF-head StrawMan/head 0,1.57,.0 0,0,0 1.12,1.05,1.12" },
 			{ "DI_GhostCloak", "chest GearGhostCloak 0,0,0 0,0,0 1" },
 			{ "DI_BillSword", "- GearBillSword 0,0,0 0,0,0 1" },
 		};

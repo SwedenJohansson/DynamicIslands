@@ -22,7 +22,7 @@ namespace DynamicIslands.Editor
 			{ "DI_HeadLion", "Large Lion/head 0,.03,.2 0,0,0 1.15;GearLionMane 0,.03,.2 0,0,0 1.15" }, { "DI_HeadFrosthorn", "Large Frosthorn/head 0,.05,.2 0,0,0 .95" },
 			{ "DI_HeadCrocodile", "Large Crocodile/head 0,-.02,.26 0,0,0 1.1" }, { "DI_HeadSilverback", "Large Gorilla/head 0,-.06,.37 0,0,0 1.7" }, { "DI_HeadSerpent", "Large SeaSerpent/head-b1 0,.02,.3 0,0,0 .85" },
 			{ "DI_HeadWarhorse", "Large Warhorse/neck2 0,-.1,.16 18,0,0 1.15" }, { "DI_HeadToad", "Medium GiantToad/head -.09,-.02,.235 0,0,0 .9" }, { "DI_HeadEel", "Large GulperEel/head-b1 0,.15,.29 0,0,0 1" },
-			{ "DI_HeadSwordfish", "Medium Swordfish/body-s1 -.17,-.14,.2 -12,32,0 .56" }, { "DI_HeadSnapvine", "Large Snapvine/head 0,-.08,.275 0,0,0 .95" }, { "DI_HeadStone", "Large StoneGiant/head 0,-.2,.29 0,0,0 1.15" },
+			{ "DI_HeadSwordfish", "Medium Swordfish/body-s1 -.14,-.08,.2 -10,52,0 .62" }, { "DI_HeadSnapvine", "Large Snapvine/head 0,-.08,.275 0,0,0 .95" }, { "DI_HeadStone", "Large StoneGiant/head 0,-.2,.29 0,0,0 1.15" },
 			{ "DI_HeadStraw", "Medium StrawMan/head -.09,-.3,.22 10,0,0 .8" },
 		};
 		/// <summary>Places tried out in the game (dev command CIGearBoard).</summary>
