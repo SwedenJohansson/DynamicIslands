@@ -41,7 +41,7 @@ namespace DynamicIslands
 			Network_Player me = RAPI.GetLocalPlayer(); CreatureSpawnPoint lady = monsterEntry.Root.GetComponentsInChildren<CreatureSpawnPoint>(true).First(p => p.Kind != null && p.Kind.Monster != null && p.Kind.Monster.Name == "Banshee");
 			// (the lady's spot is at 16, -1 with its face to the west: from there every other place is known)
 			if (hauntZero != null) UnityEngine.Object.Destroy(hauntZero.gameObject); hauntZero = new GameObject("CIHauntZero").transform; hauntZero.SetParent(HauntRoot, false); hauntZero.rotation = lady.transform.rotation * Quaternion.Euler(0f, 90f, 0f); hauntZero.position = lady.transform.position; hauntZero.position = hauntZero.TransformPoint(new Vector3(-16f, 0f, 1f)) - Vector3.up * 0.02f;
-			for (float w = 0f; w < 40f && MonsterBody.All.Count(b => b != null && b.Kind.Ghostly && !b.Dead) < (args.Contains("check") ? 3 : 4); w += 0.5f) yield return new WaitForSeconds(0.5f);
+			for (float w = 0f; w < 40f && MonsterBody.All.Count(b => b != null && b.Kind.Ghostly && !b.Dead && b.Brain != null && b.Brain.Home != Vector3.zero) < (args.Contains("check") ? 3 : 4); w += 0.5f) yield return new WaitForSeconds(0.5f);
 			Log("  textures: limit " + QualitySettings.masterTextureLimit + ", pixel lights " + QualitySettings.pixelLightCount); Log("HAUNT: " + string.Join(", ", MonsterBody.All.Where(b => b != null && b.Kind.Ghostly).Select(b => b.Kind.Name + " " + hauntZero.InverseTransformPoint(b.transform.position).ToString("F1")).ToArray()));
 			AzureSkyHour(args.Contains("day") ? 12f : 22f);
 			foreach (string part in args.Where(a => a != "nopics" && a != "day"))
@@ -153,10 +153,10 @@ namespace DynamicIslands
 			third.SetThirdPersonModel(true, true); yield return new WaitForSeconds(0.5f); foreach (Renderer r in me.GetComponentsInChildren<Renderer>(true)) r.gameObject.layer = 0;
 			// (as dim as a room with one lamp in it: enough to see the player by)
 			var lamp = new GameObject("CI_FilmLamp").AddComponent<Light>(); lamp.type = LightType.Point; lamp.range = 16f; lamp.intensity = 1.5f; lamp.color = new Color(1f, 0.86f, 0.68f); lamp.shadows = LightShadows.None; lamp.transform.position = HauntAt(11f, 3.6f, 3.4f);
-			Directory.CreateDirectory(dir); filmCuts = new StreamWriter(Path.Combine(dir, "cuts.txt")) { AutoFlush = true }; RecStart(dir, 30, "cam"); recPaused = true; Time.captureFramerate = 0; Coroutine turned = DynamicIslands.instance.StartCoroutine(FilmBody(me)); Vector3 home = g.Brain.Home; int shots = 0;
+			Directory.CreateDirectory(dir); filmCuts = new StreamWriter(Path.Combine(dir, "cuts.txt")) { AutoFlush = true }; RecStart(dir, 30, "cam"); recPaused = true; Time.captureFramerate = 0; Coroutine turned = DynamicIslands.instance.StartCoroutine(FilmBody(me)); int shots = 0;
 			foreach (MonsterBody b in new[] { g, lady })
 			{
-				filmBody = b; MonsterBody other = b == g ? lady : g; other.Brain.OnlyAct = 99; if (b == lady) { g.Brain.MoveTo(home); } else { HauntPut(lady, HauntAt(18.6f, 0f, 4.6f), HauntAt(10f, 0f, 0f)); g.Brain.MoveTo(HauntAt(12.5f, 0f, -1f)); }
+				filmBody = b; MonsterBody other = b == g ? lady : g; other.Brain.OnlyAct = 99; if (b == lady) { g.Brain.MoveTo(null, null); } else { HauntPut(lady, HauntAt(18.6f, 0f, 4.6f), HauntAt(10f, 0f, 0f)); g.Brain.MoveTo(HauntAt(12.5f, 0f, -1f), hauntZero); }
 				foreach (Renderer r in other.GetComponentsInChildren<Renderer>()) if (r.enabled) { r.enabled = false; filmHidden.Add(r); }
 				foreach (MonsterAttack a in b.Kind.Attacks)
 					foreach (bool aside in a.Reach == MonsterReach.Dash || a.Reach == MonsterReach.Arc ? new[] { true, false } : new[] { true })
@@ -197,7 +197,7 @@ namespace DynamicIslands
 		/// <summary>The same moment with one light after the other switched off, and in other mixtures of shine and body: which one colours them.</summary>
 		static IEnumerator HauntTint(Network_Player me)
 		{
-			MonsterBody g = HauntAlias("Ghost", -14f, -3.1f, 0f), lady = HauntAlias("Banshee", 16f, 0f, -1f); if (g == null || lady == null) { MonsterCheck(false, "ghosts not there"); yield break; } Vector3 home = g.Brain.Home; g.Brain.MoveTo(HauntAt(12.5f, 0f, -1f)); HauntStand(me, HauntAt(10f, 0f, 0f), lady.Middle); yield return HauntModel(g); yield return HauntModel(lady);
+			MonsterBody g = HauntAlias("Ghost", -14f, -3.1f, 0f), lady = HauntAlias("Banshee", 16f, 0f, -1f); if (g == null || lady == null) { MonsterCheck(false, "ghosts not there"); yield break; } g.Brain.MoveTo(HauntAt(12.5f, 0f, -1f), hauntZero); HauntStand(me, HauntAt(10f, 0f, 0f), lady.Middle); yield return HauntModel(g); yield return HauntModel(lady);
 			HauntPut(lady, HauntAt(15f, 0f, -1.6f), HauntAt(10f, 0f, 0.6f)); HauntPut(g, HauntAt(13.6f, 0f, 1.3f), HauntAt(10f, 0f, 0.6f)); yield return new WaitForSeconds(0.6f); lady.Brain.Force(1); g.Brain.Force(0); while (g.Act == 0 && g.ActTime < 0.85f) { KeepAlive(me); yield return null; } MonsterClock(0.01f);
 			Light[] suns = UnityEngine.Object.FindObjectsOfType<Light>().Where(l => l.enabled && l.type == LightType.Directional).ToArray(); Log("  suns: " + string.Join(", ", suns.Select(l => l.name + " " + l.color + " x" + l.intensity.ToString("F2") + " " + l.renderMode).ToArray()) + "; sky's light " + RenderSettings.ambientProbe[0, 0].ToString("F3") + "/" + RenderSettings.ambientProbe[1, 0].ToString("F3") + "/" + RenderSettings.ambientProbe[2, 0].ToString("F3"));
 			Vector3 eye = HauntAt(9.9f, 1.7f, 0.9f), look = HauntAt(14f, 1.4f, -0.1f); float body = MonsterGhost.Body, shine = MonsterGhost.Shine;
@@ -207,7 +207,7 @@ namespace DynamicIslands
 				MonsterGhost.Body = n == 4 ? 1f : n == 5 ? 0.6f : n == 6 ? 0.4f : body; MonsterGhost.Shine = n == 4 ? 1f : n == 5 ? 3f : n == 6 ? 3f : shine;
 				yield return new WaitForSecondsRealtime(0.6f); yield return PlayPicture("mon_haunt_tint" + n, eye, look, 0f); MonsterClock(0.01f);
 			}
-			foreach (Light l in suns) l.enabled = true; MonsterGhost.NoAir = false; MonsterGhost.Body = body; MonsterGhost.Shine = shine; MonsterClock(1f); g.Brain.MoveTo(home);
+			foreach (Light l in suns) l.enabled = true; MonsterGhost.NoAir = false; MonsterGhost.Body = body; MonsterGhost.Shine = shine; MonsterClock(1f); g.Brain.MoveTo(null, null);
 		}
 
 		/// <summary>The camera along the hall's wall, turned to the middle of the two.</summary>

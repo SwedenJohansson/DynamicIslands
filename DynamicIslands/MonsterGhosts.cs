@@ -20,8 +20,14 @@ namespace DynamicIslands.Editor
 		Transform around; float within, wallsAt = 2.4f, climbs = Storey; internal float Climbs { get { return climbs; } } float waited, turnOf; bool zoned, foundWall; int aims; static readonly RaycastHit[] through = new RaycastHit[16];
 
 		/// <summary>Where its zone is and how far it goes (tests too).</summary>
-		/// <summary>Tests: another place is its own from now on.</summary>
-		internal void MoveTo(Vector3 at) { Home = at; around = null; body.transform.position = at; }
+		/// <summary>Tests: another place is its own for a while, then its real one again (null; the world may have moved in between).</summary>
+		Transform lentFrom, lentAround; Vector3 lentHome;
+		internal void MoveTo(Vector3? at, Transform fixedTo)
+		{
+			if (at != null) { if (lentFrom == null) { lentFrom = fixedTo; lentHome = fixedTo.InverseTransformPoint(Home); lentAround = around; } Home = at.Value; around = null; }
+			else if (lentFrom != null) { Home = lentFrom.TransformPoint(lentHome); around = lentAround; lentFrom = null; }
+			body.transform.position = Home;
+		}
 		public Vector3 Middle { get { return around != null ? around.position : Home; } }
 		public float Within { get { return within; } }
 
