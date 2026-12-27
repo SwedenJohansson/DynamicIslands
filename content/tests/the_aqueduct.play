@@ -26,7 +26,7 @@ expect step 2
 at -55 -5 h=4
 walk -55 -5 to -30 -28 h=13.6
 walk -30 -28 to -23 -17 h=18
-walk -23 -17 to -13 -15.5 to -18 -15.5 h=18.05
+walk -23 -17 to -20.5 -18.2 to -14.4 -18 to -13.9 -16.5 to -18 -15.5 h=18.05
 zone source
 expect step 3
 open Water-master's box

@@ -3335,7 +3335,7 @@ prop oldclaw creature.respawn=0
 prop oldclaw boss.phase=0.5
 prop oldclaw on.defeat=message||Old Claw folds up like a deck chair. The launch is yours, and what the purser put in it.
 place Creature_GulperEel deepeel at -148 -130 ground y=2
-prop deepeel creature.count=1
+prop deepeel creature.count=2
 place Note_Sign crabsign at -2 -127 ground yaw=117 sit
 note crabsign The Launch | The other half of the ship isn't the only thing that sank here. One of her boats got as far as the west side of this bay, with the purser's strong box in it.\n\nSomething lives under that boat now. Its FRONT is like a safe door. Its BACK is not. When the big claw is stuck in the sand, swim round.\n\nI stopped counting its legs at eight. - Gus
 # --- end monsters ---

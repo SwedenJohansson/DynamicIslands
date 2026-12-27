@@ -76,7 +76,7 @@ wait 3
 zone shaft
 expect step 10
 wait 2
-picture mon_blackwall_1 4.4 -3.5 -36.9 3.0 -8.0 -39.5 aim=Lantern_eel light
+picture mon_blackwall_1 3.3 -3.5 -38.9 3.0 -8.0 -39.5 aim=Lantern_eel light
 expect animals Lantern eel 1
 kill Lantern eel
 expect step 11
