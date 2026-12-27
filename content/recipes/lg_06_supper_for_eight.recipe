@@ -2559,7 +2559,7 @@ step open|The Eighth Guest's Box|1|Follow the passage behind the bottles, out un
 step signal|pagedone|1|Take the last corner back to the desk in the library, and lay it in its place
 step talk|Hedda Smiling|1|Mrs. Marsh has come in. Hear what she has to say
 quest done=The old wing has a light in every window, and there is a waltz coming out of it, the whole of it, right to the end. Mrs. Marsh has put her pen away. In the kitchen the pudding bowl on the cellar stairs is clean.
-quest reward=Placeable_Recipe_VegetableSoup*1;Plank*10;Wool*4;DI_TrophyGhost*1
+quest reward=Placeable_Recipe_VegetableSoup*1;Blueprint_BackpackAdvanced*1;Plank*10;Wool*4;DI_TrophyGhost*1
 clear from -26 5 to -26 27 r=8.5 all only=(?i)tree|pine|birch|fir|bush|log|boulder|rock|flower|stump|berry|melon|mango|pineapple
 # --- the haunted wing: floors, walls, stairs -------------------------------------------------------------------------------
 push at -32 2 h=0
@@ -4311,23 +4311,6 @@ prop greylady boss.summon=2
 prop greylady boss.summonKind=Creature_Ghost
 prop greylady on.defeat=signal||lady\nopen|fireback\nshow|The Lady of Book Forty\nlight|group:gwhall|on\nmessage||The scream goes thin, and thinner, and then it is only somebody crying, and then it is only somebody. Behind the cold fire, the wall goes down into the floor.
 # --- end monsters ---
-# hanging rocks
-clear at -61.9 41.9 r=1.2 all only=^SmallRock_01\b
-clear at -41.8 47.5 r=1.2 all only=^SmallRock_01\b
-clear at 13.2 34.2 r=1.2 all only=^SmallRock_01\b
-clear at 29.9 18.4 r=1.2 all only=^SmallRock_02\b
-clear at -11.6 52.9 r=1.2 all only=^SmallRock_02\b
-clear at -40.2 50.1 r=1.2 all only=^SmallRock_02\b
-clear at -10.6 36.8 r=1.2 all only=^Pickup_Landmark_Rock\b
-clear at 21.1 53.6 r=1.2 all only=^Log\b
-clear at 20.0 56.3 r=1.2 all only=^TreeLog_01\b
-clear at -33.2 32.9 r=1.2 all only=^Log\b
-clear at -26.0 15.0 r=1.2 all only=^TreeLog_02\b
-clear at 9.5 34.7 r=1.2 all only=^TreeLog_02\b
-clear at -63.6 34.2 r=1.2 all only=^Log\b
-clear at 23.2 8.8 r=1.2 all only=^Log\b
-# zipline paths
-clear from -45.5 35.5 to -31.1 -8.7 r=0.6 all body only=Tree(?!Log|_Stump)
 # --- the golden die (dice.py) ---
 push at 1.9 -5.3 h=16.0 yaw=24
 call lg_box x=0 y=0.12 z=0 w=0.24 h=0.24 d=0.24 al=gdie
@@ -4347,11 +4330,11 @@ call lg_disc x=-0.121 y=0.182 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
 call lg_disc x=0.121 y=0.182 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
 call lg_disc x=-0.121 y=0.058 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
 place Story_Light gdiel at 0 0 y=0.6
+prop gdiel light.bare=1
 pop
 call lg_paint al=gdie c=#f2b81e
 call lg_paint al=gdiep c=#5a3208
 prop gdiel light.power=0.4
-prop gdiel light.bare=1
 prop gdiel light.on=1
 prop gdie obj.name=golden die
 prop gdiep obj.name=golden die
@@ -4466,4 +4449,21 @@ call lg_paint al=csaws c=#b0492f
 call lg_paint al=csawn c=#b0492f
 call lg_paint al=cpile c=#a57a4e
 # --- end for two ---
+# hanging rocks
+clear at -61.9 41.9 r=1.2 all only=^SmallRock_01\b
+clear at -41.8 47.5 r=1.2 all only=^SmallRock_01\b
+clear at 13.2 34.2 r=1.2 all only=^SmallRock_01\b
+clear at 29.9 18.4 r=1.2 all only=^SmallRock_02\b
+clear at -11.6 52.9 r=1.2 all only=^SmallRock_02\b
+clear at -40.2 50.1 r=1.2 all only=^SmallRock_02\b
+clear at -10.6 36.8 r=1.2 all only=^Pickup_Landmark_Rock\b
+clear at 21.1 53.6 r=1.2 all only=^Log\b
+clear at 20.0 56.3 r=1.2 all only=^TreeLog_01\b
+clear at -33.2 32.9 r=1.2 all only=^Log\b
+clear at -26.0 15.0 r=1.2 all only=^TreeLog_02\b
+clear at 9.5 34.7 r=1.2 all only=^TreeLog_02\b
+clear at -63.6 34.2 r=1.2 all only=^Log\b
+clear at 23.2 8.8 r=1.2 all only=^Log\b
+# zipline paths
+clear from -45.5 35.5 to -31.1 -8.7 r=0.6 all body only=Tree(?!Log|_Stump)
 save Supper for Eight

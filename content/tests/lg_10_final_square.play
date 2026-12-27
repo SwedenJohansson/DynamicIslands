@@ -202,7 +202,7 @@ expect shown The Man at the Back
 use The Man at the Back
 # the moon and the line
 open The Lamplighter's Chest
-expect item Blueprint_BackpackAdvanced 1
+expect item ZiplineTool 1
 wait 1
 expect step 12
 use moonhook
