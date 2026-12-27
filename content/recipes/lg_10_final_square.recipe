@@ -5974,7 +5974,6 @@ call lg_paint al=tname c=#8f6412
 call lg_paint al=tdesk c=#e9e6dc
 call lg_paint al=liftcar c=#c9ced3
 call lg_paint al=liftrim c=#e0ab2c
-call lg_paint al=tbench c=#8a5a32
 call lg_paint al=topgate c=#c9ced3
 call lg_paint al=lobbyshut c=#c9ced3
 call lg_paint al=qtable c=#6b4a2e

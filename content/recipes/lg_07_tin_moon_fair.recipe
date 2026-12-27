@@ -2896,7 +2896,6 @@ call lg_paint al=tcall c=#ffd24a s=glow
 call lg_paint al=coursebtn c=#ff4a3a s=glow
 call lg_paint al=courseset c=#7cffb0 s=glow
 call lg_paint al=tredball c=#ff3020 s=glow
-call lg_paint al=tmoonball c=#fff0b0 s=glow
 # --- for two: the see-saw scale (only with a friend; nothing needs it) -----------------------------------------------------
 push at 25 -50 ground yaw=90
 call lg_disc x=-1.5 y=0.08 z=0 d=1.7 t=0.16 al=scalepan tilt=0 yaw=0
