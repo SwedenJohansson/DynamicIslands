@@ -27,7 +27,7 @@ clear from 3 -22 to 6 -6 r=2.5
 clear from 6 -6 to 13 11 r=2.5
 clear from 3 -16 to -14 -11 r=2.5
 # --- the tunnel: straight in, then round to the left; the gate in front
-dig -16,-6.4 -16,6 -21,13 r=1.9 slope=0 as=tun
+dig -16,-5.6 -16,6 -21,13 r=1.9 slope=0 as=tun
 place TP_SeleneEntranceGate gate at -16 -7.6 h=3.2 sit scale=0.7
 place RT_PillarThick - at -18.8 -7.6 h=2.4 sy=0.85
 place RT_PillarThick - at -13.2 -7.6 h=2.4 sy=0.85
@@ -82,9 +82,8 @@ place Block_Pillar_Wood - at 3 1.5 y=0
 place Block_Pillar_Wood - at 1.5 3 y=0
 place Block_Pillar_Wood - at 3 3 y=0
 roof 1 1 at 1.5 1.5 y=0 wood
-place Placeable_Lantern_Basic lamp at 2.25 2.25 y=0 sit scale=1.6
-place RT_Floodlight lamplight at 0.75 3.0 y=0 sit yaw=200
-place RT_Spotlight beam at 3.75 3.0 y=0.66
+place Block_Pillar_Wood lampstand at 2.25 2.25 y=0 sy=0.3 sx=2 sz=2
+place Placeable_Lantern_Basic lamp at 2.25 2.25 y=0.73 sit scale=1.5
 pop
 place Block_Floor_Wood lift at 16 12.55 h=5.04 sx=1.5 sz=1.5
 place RT_PillarThick - at 14.55 12.55 h=4.5 sy=1.6 sx=0.5 sz=0.5

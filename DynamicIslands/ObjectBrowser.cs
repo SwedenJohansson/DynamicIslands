@@ -179,7 +179,7 @@ namespace DynamicIslands.Editor
 					bool catMatch = cat.Key.ToLowerInvariant().Contains(q);
 					List<PlaceableCatalog.Entry> hits = cat.Value.Where(e => catMatch || e.Label.ToLowerInvariant().Contains(q) || e.Name.ToLowerInvariant().Contains(q)).ToList();
 					if (hits.Count == 0 || shown >= MaxResults) continue;
-					Header(cat.Key, hits.Count, true, false);
+					Header(cat.Key, hits.Count, true, 0);
 					shown += Tiles(cat.Key, hits.Take(MaxResults - shown).ToList());
 				}
 				if (shown == 0) UIKit.Label(content, "Nothing called \"" + query + "\".", 14, UIKit.TextMuted, TextAnchor.MiddleCenter, FontStyle.Italic);
@@ -190,7 +190,7 @@ namespace DynamicIslands.Editor
 				foreach (var cat in all)
 				{
 					bool isOpen = open.Contains(cat.Key);
-					bool unloaded = cat.Value.Any(e => !e.Loaded);
+					int unloaded = cat.Value.Count(e => !e.Loaded);
 					Header(cat.Key, cat.Value.Count, isOpen, unloaded);
 					if (!isOpen) continue;
 					// Things to gather in groups by the islands they suit (ROADMAP LM11): all of them, under small headings
@@ -222,13 +222,13 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>A category header: click to open or close it (opening loads its island scenes if needed).</summary>
-		void Header(string category, int count, bool isOpen, bool unloaded)
+		void Header(string category, int count, bool isOpen, int unloaded)
 		{
-			Button b = UIKit.Button(content, (isOpen ? "\u25BC  " : "\u25BA  ") + (category == PlaceableCatalog.HarvestableCategory ? "Things to gather" : category), () => Toggle(category), unloaded ? "Objects from Raft's own islands: they load when you open the category" : null, -1, 28f, 13);
+			Button b = UIKit.Button(content, (isOpen ? "\u25BC  " : "\u25BA  ") + (category == PlaceableCatalog.HarvestableCategory ? "Things to gather" : category), () => Toggle(category), unloaded > 0 ? "Objects from Raft's own islands: they load when you open the category" : null, -1, 28f, 13);
 			Text t = UIKit.LabelOf(b);
 			t.alignment = TextAnchor.MiddleLeft;
 			t.fontStyle = FontStyle.Bold;
-			Text n = UIKit.Label(b.transform, count + (unloaded ? "  <color=#a08660>not loaded</color>" : ""), 13, UIKit.TextMuted, TextAnchor.MiddleRight, FontStyle.Normal, "Count");
+			Text n = UIKit.Label(b.transform, count + (unloaded > 0 ? "  <color=#a08660>" + (unloaded < count ? unloaded + " " : "") + "not loaded</color>" : ""), 13, UIKit.TextMuted, TextAnchor.MiddleRight, FontStyle.Normal, "Count");
 			UIKit.Stretch(n.rectTransform, 8, 10, 0, 0);
 			UIKit.Flat(b);
 		}

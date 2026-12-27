@@ -178,7 +178,7 @@ namespace DynamicIslands.Editor
 			if (hints != null)
 			{
 				if (!looted) hints.ShowText("Open the " + Label, CustomNote.InteractKey, 0, 0, true);
-				else if (note != null) hints.ShowText("Read " + (note.Title.Length > 0 ? "\"" + note.Title + "\"" : "the note") + " (the " + Label + " is empty)", CustomNote.InteractKey, 0, 0, true);
+				else if (note != null && note.Text.Trim().Length > 0) hints.ShowText("Read " + (note.Title.Length > 0 ? "\"" + note.Title + "\"" : "the note") + " (the " + Label + " is empty)", CustomNote.InteractKey, 0, 0, true);
 				else hints.ShowText("The " + Label + " is empty", 0, true, 0);
 			}
 			if (!looted && CustomNote.InteractPressed())

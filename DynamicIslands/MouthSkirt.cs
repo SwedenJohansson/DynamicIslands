@@ -105,12 +105,17 @@ namespace DynamicIslands.Editor
 		const float Deep = 0.3f;
 
 		/// <summary>Open passage between the ground's edge and the face found under it: that face is the mouth's own floor, not the rim
-		/// beside the edge. (12-27: a tunnel begun 1.4 m outside a hill had one such point over its mouth, and a spike of ground hung
-		/// from there down to the floor, right across the opening.)</summary>
-		static bool OverOpening(Spot s)
+		/// beside the edge.</summary>
+		static bool OverOpening(Spot s) { return Crosses(s.P, s.P + Vector3.down * s.Depth); }
+
+		/// <summary>The straight line from one place to another goes through open passage. (12-27: at a tunnel begun 1.4 m outside a steep
+		/// hill the slope from the edge over the mouth found its foot on the rim at the mouth's floor, 3 m lower: a spike of ground
+		/// right across the opening.)</summary>
+		static bool Crosses(Vector3 a, Vector3 b)
 		{
-			for (float down = 0.15f; down < s.Depth - 0.1f; down += 0.15f)
-				if (DigTunnel.PassageDistance(s.P + Vector3.down * down) < -0.12f) return true;
+			float far = (b - a).magnitude;
+			for (float on = 0.15f; on < far - 0.1f; on += 0.15f)
+				if (DigTunnel.PassageDistance(Vector3.Lerp(a, b, on / far)) < -0.12f) return true;
 			return false;
 		}
 
@@ -189,7 +194,11 @@ namespace DynamicIslands.Editor
 			foreach (DigTunnel t in tunnels) Under(t, bins, 1);
 			foreach (KeyValuePair<Spot, Spot[]> q in tried)
 				for (int w = 0; w < widths.Length && q.Key.Foot == null; w++)
-					if (q.Value[w * 2].Depth >= 0f && q.Value[w * 2 + 1].Depth >= 0f) q.Key.Foot = q.Value[w * 2].P + Vector3.down * (q.Value[w * 2].Depth + Tuck);
+				{
+					if (q.Value[w * 2].Depth < 0f || q.Value[w * 2 + 1].Depth < 0f) continue;
+					Vector3 foot = q.Value[w * 2].P + Vector3.down * (q.Value[w * 2].Depth + Tuck);
+					if (!Crosses(q.Key.P, foot)) q.Key.Foot = foot;
+				}
 		}
 
 		/// <summary>The highest face of the tunnel (from this part of it on) turned up under each point: how far down it lies (0: at the
@@ -276,6 +285,7 @@ namespace DynamicIslands.Editor
 					// (seen from both sides)
 					tris.AddRange(new[] { k, k + 2, k + 1, k + 1, k + 2, k + 3, k, k + 1, k + 2, k + 1, k + 3, k + 2 });
 					if (p.Foot == null || q.Foot == null || CaveTry.F("skirtslope", 1f) <= 0f) continue;
+					if (Crosses((p.P + q.P) * 0.5f, (p.Foot.Value + q.Foot.Value) * 0.5f)) continue;
 					// (and the slope over the step, lit as the ground it goes on from)
 					k = verts.Count; slopes++;
 					foreach (Spot o in new[] { p, q })

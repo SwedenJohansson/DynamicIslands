@@ -27,7 +27,7 @@ clear from 3 -22 to 6 -6 r=2.5
 clear from 6 -6 to 13 11 r=2.5
 clear from 3 -16 to -14 -11 r=2.5
 # --- the tunnel: straight in, then round to the left; the gate in front
-dig -16,-6.4 -16,6 -21,13 r=1.9 slope=0 as=tun
+dig -16,-5.6 -16,6 -21,13 r=1.9 slope=0 as=tun
 place TP_SeleneEntranceGate gate at -16 -7.6 h=3.2 sit scale=0.7
 place RT_PillarThick - at -18.8 -7.6 h=2.4 sy=0.85
 place RT_PillarThick - at -13.2 -7.6 h=2.4 sy=0.85
@@ -82,9 +82,14 @@ place Block_Pillar_Wood - at 3 1.5 y=0
 place Block_Pillar_Wood - at 1.5 3 y=0
 place Block_Pillar_Wood - at 3 3 y=0
 roof 1 1 at 1.5 1.5 y=0 wood
-place Placeable_Lantern_Basic lamp at 2.25 2.25 y=0 sit scale=1.6
-place RT_Floodlight lamplight at 0.75 3.0 y=0 sit yaw=200
-place RT_Spotlight beam at 3.75 3.0 y=0.66
+place Block_Pillar_Wood lampstand at 2.25 2.25 y=0 sy=0.3 sx=2 sz=2
+place Placeable_Lantern_Basic lamp at 2.25 2.25 y=0.73 sit scale=1.5
+place VP_CoralBulb04 bulb at 2.25 2.25 y=1.25 scale=0.5
+place Story_Light glow1 at 2.25 2.25 y=1.7
+place Story_Light glow2 at -1.6 2.25 y=-3.2
+place Story_Light glow3 at 6.1 2.25 y=-3.2
+place Story_Light glow4 at 2.25 6.1 y=-3.2
+place Story_Light glow5 at 4.6 -1.4 y=-3.2
 pop
 place Block_Floor_Wood lift at 16 12.55 h=5.04 sx=1.5 sz=1.5
 place RT_PillarThick - at 14.55 12.55 h=4.5 sy=1.6 sx=0.5 sz=0.5
@@ -136,11 +141,31 @@ prop lamp beh.use=Light the lamp
 prop lamp if.use=quest|8\ntake|story:lamp-oil|1
 prop lamp on.use=signal||lamp
 prop lamp else.use=message||Not yet. The lamp is lit when it gets dark.
-prop lamplight obj.name=Light
-prop lamplight beh.hidden=1
-prop beam obj.name=Light
-prop beam beh.hidden=1
-prop beam beh.spin=45
+prop bulb skin=glow
+prop bulb tint.color=#ffe9a0
+prop bulb tint.amount=1
+prop bulb obj.name=Light
+prop bulb beh.hidden=1
+prop glow1 light.on=1
+prop glow1 light.bare=1
+prop glow1 obj.name=Light
+prop glow1 beh.hidden=1
+prop glow2 light.on=1
+prop glow2 light.bare=1
+prop glow2 obj.name=Light
+prop glow2 beh.hidden=1
+prop glow3 light.on=1
+prop glow3 light.bare=1
+prop glow3 obj.name=Light
+prop glow3 beh.hidden=1
+prop glow4 light.on=1
+prop glow4 light.bare=1
+prop glow4 obj.name=Light
+prop glow4 beh.hidden=1
+prop glow5 light.on=1
+prop glow5 light.bare=1
+prop glow5 obj.name=Light
+prop glow5 beh.hidden=1
 place Camera_Point cammark at -9 -12 h=17
 prop cammark obj.name=cammark
 prop stall obj.name=Shop
