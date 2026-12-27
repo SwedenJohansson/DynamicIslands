@@ -405,7 +405,36 @@ namespace DynamicIslands
 				MonsterStand(me, b, MonsterNear(b, 3f, 0f)); Stat_Health h = b.Ai.networkEntity.stat_health; float was = h.Value; int landed = b.Landed; for (t = 0f; t < 25f && b != null && b.Landed == landed; t += Time.deltaTime) { yield return null; KeepAlive(me); }
 				int hits = b != null ? b.Landed - landed : 0; for (float w = 0f; w < 2f && h.Value >= was; w += 0.1f) yield return new WaitForSeconds(0.1f); MonsterCheck(hits > 0 && was - h.Value > 1f && was - h.Value < 14f, "the silverback hit this player " + hits + " time(s) and lost " + (was - h.Value).ToString("F1") + " by it");
 			}
-			GearNaked(me); yield return EnsureAlive(); if (monsterWrong.Count == 0) Log("PASS: gear guest"); else Fail("gear guest: " + string.Join("; ", monsterWrong.ToArray()));
+			GearNaked(me); yield return EnsureAlive(); MonsterAway(me); if (monsterWrong.Count == 0) Log("PASS: gear guest"); else Fail("gear guest: " + string.Join("; ", monsterWrong.ToArray()));
+		}
+
+		[ConsoleCommand(name: "CIGearHit", docs: "Dev, world 'CI ...' with the island 'Monster Meadow', either player: what a hit costs this player with nothing on, in Raft's leather and in the shell armour: one of 20 as a monster's is given, then a silverback's own (nothing on and shell)")]
+		public static void GearHitCommand(string[] args) { StartTest(GearHitRoutine()); }
+
+		static IEnumerator GearHitRoutine()
+		{
+			bool there = false; monsterWrong.Clear(); yield return EnsureAlive(); yield return MonsterMeadow(MonsterIsland, x => there = x); if (!there) { Fail("gear hit: the island isn't here"); yield break; }
+			Network_Player me = RAPI.GetLocalPlayer(); Network_Host host = ComponentManager<Network_Host>.Value; string who = Raft_Network.IsHost ? "host" : "joined player"; Stat_Health hp = me.Stats.stat_health, bonus = me.Stats.stat_BonusHealth;
+			string[][] sets = { new string[0], new[] { "Equipment_LeatherHelmet", "Equipment_LeatherChest", "Equipment_LeatherLegs" }, new[] { "DI_ShellHelmet", "DI_ShellArmor", "DI_ShellGreaves" } }; string[] called = { "nothing on", "leather", "shell armour" }; var cost = new float[3]; ArmorHandler guard = me.Stats.armorHandler;
+			MonsterAway(me); yield return new WaitForSeconds(1f); StuddedUnequipAll(me); GearNaked(me); Traverse.Create(guard).Field("totallArmorValue").SetValue(0);
+			for (int i = 0; i < 3; i++)
+			{
+				foreach (string n in sets[i]) GrWear(me, n, true); yield return new WaitForSeconds(1.5f); KeepAlive(me); yield return null; float h0 = hp.Value + bonus.Value;
+				host.DamageEntity(me.Stats, null, 20f, me.FeetPosition + Vector3.up, Vector3.forward, EntityType.Enemy); for (float w = 0f; w < 3f && h0 - hp.Value - bonus.Value < 1f; w += Time.deltaTime) yield return null; cost[i] = h0 - hp.Value - bonus.Value;
+				Log("  " + who + ", " + called[i] + ": a hit of 20 costs " + cost[i].ToString("F1") + " (armour " + guard.ArmorValue + ")"); StuddedUnequipAll(me); yield return new WaitForSeconds(0.6f);
+			}
+			MonsterCheck(Mathf.Abs(cost[0] - 15f) < 1.1f && Mathf.Abs(cost[1] - 10f) < 1.1f && Mathf.Abs(cost[2] - 8f) < 1.1f, who + ": a hit of 20 costs " + string.Join(" / ", cost.Select(c => c.ToString("F1")).ToArray()) + " (wanted on Easy 15 / 10 / 8, as alone)");
+			MonsterKind ape = MonsterKinds.All.First(x => x.Name == "Gorilla"); var part = new float[2];
+			for (int i = 0; i < 2; i++)
+			{
+				yield return MonsterGoSpot(me, ape); MonsterBody b = null; for (float w = 0f; w < 14f && b == null; w += 0.25f) { yield return new WaitForSeconds(0.25f); b = MonsterBody.All.FirstOrDefault(x => x != null && x.Kind == ape && !x.Dead); } if (b == null) { MonsterCheck(false, who + ": no silverback here"); break; }
+				if (i == 1) foreach (string n in sets[2]) GrWear(me, n, true); yield return new WaitForSeconds(0.5f); MonsterStand(me, b, MonsterNear(b, 3f, 0f)); int landed = b.Landed; float h0 = 0f, was = b.Ai.networkEntity.stat_health.Value;
+				for (float t = 0f; t < 25f && b != null && b.Landed == landed; t += Time.deltaTime) { KeepAlive(me); h0 = hp.Value + bonus.Value; yield return null; }
+				for (float w = 0f; w < 2f && h0 - hp.Value - bonus.Value < 1f; w += Time.deltaTime) yield return null; float lost = h0 - hp.Value - bonus.Value, given = MonsterFx.LastDamage; part[i] = given > 0f ? lost / given : 0f; bool hit = b != null && b.Landed > landed; KeepAlive(me); yield return new WaitForSeconds(0.6f);
+				MonsterCheck(hit, who + ", " + (i == 0 ? "nothing on" : "shell armour") + ": the silverback hit for " + given.ToString("F1") + " (" + MonsterFx.LastFrom + "), it cost " + lost.ToString("F1") + " (" + (part[i] * 100f).ToString("F0") + "%); the silverback lost " + (b != null ? (was - b.Ai.networkEntity.stat_health.Value).ToString("F1") : "?")); KeepAlive(me); StuddedUnequipAll(me); GearNaked(me); MonsterAway(me); yield return new WaitForSeconds(2f);
+			}
+			MonsterCheck(part[0] > 0.6f && part[1] > 0.2f && part[1] / part[0] < 0.65f, who + ": in shell armour a silverback's hit costs " + (100f * part[1] / Mathf.Max(0.01f, part[0])).ToString("F0") + "% of what it costs with nothing on");
+			yield return EnsureAlive(); if (monsterWrong.Count == 0) Log("PASS: gear hit"); else Fail("gear hit: " + string.Join("; ", monsterWrong.ToArray()));
 		}
 
 		[ConsoleCommand(name: "CIGearDo", docs: "Dev, two players, either one: 'wear <item>', 'off', 'hold <item>', 'give <item> [n]', 'learn <blueprint>' (host: at a real table)")]

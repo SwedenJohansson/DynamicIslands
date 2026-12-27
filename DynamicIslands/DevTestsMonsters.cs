@@ -293,7 +293,7 @@ namespace DynamicIslands
 			for (int r = 0; r <= 84; r += 7) for (int a = 0; a < 360; a += 20)
 			{
 				Vector3 p = mid + Quaternion.AngleAxis(a, Vector3.up) * Vector3.forward * r; p.y = 40f; p.y = MonsterThing.Ground(p, 1f, 80f); if (p.y > 39f || p.y < 1.2f) continue;
-				float near = MonsterBody.All.Where(b => b != null && !b.Dead).Select(b => Mathf.Min(new Vector2(b.transform.position.x - p.x, b.transform.position.z - p.z).magnitude, new Vector2(b.Brain.Home.x - p.x, b.Brain.Home.z - p.z).magnitude)).DefaultIfEmpty(99f).Min(); if (near > most) { most = near; best = p; }
+				float near = MonsterBody.All.Where(b => b != null && !b.Dead).Select(b => Mathf.Min(new Vector2(b.transform.position.x - p.x, b.transform.position.z - p.z).magnitude, new Vector2((b.Brain != null ? b.Brain.Home : b.transform.position).x - p.x, (b.Brain != null ? b.Brain.Home : b.transform.position).z - p.z).magnitude)).DefaultIfEmpty(99f).Min(); if (near > most) { most = near; best = p; }
 			}
 			if (most > 0f) PlayerMove.To(me, best + Vector3.up * (me.transform.position.y - me.FeetPosition.y + 0.1f), ControllerType.Ground); LookAt(me, me.transform.position * 2f - new Vector3(mid.x, me.transform.position.y, mid.z)); /* (the straw man stands still for anyone who looks at it) */ KeepAlive(me); Log("  the host stands " + most.ToString("F0") + " m from the nearest monster");
 		}
