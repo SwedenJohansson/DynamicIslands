@@ -1,6 +1,6 @@
 # Hailstone Weir: the new monsters of 12-27 (CIPlay hailstone_weir_monsters): made by plays15.py from swap15.json
 island Hailstone Weir
-offset -0.7100 3.3800
+offset 0 0
 weather Calm
 hour 12
 at 67.1 -92.6 h=-4.3

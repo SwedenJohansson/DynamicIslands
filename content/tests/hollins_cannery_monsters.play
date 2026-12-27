@@ -1,6 +1,6 @@
 # Hollins Cannery: the new monsters of 12-27 (CIPlay hollins_cannery_monsters): made by plays15.py from swap15.json
 island Hollins Cannery
-offset 0.0900 1.7100
+offset 0 0
 weather Calm
 hour 12
 at 16.3 -92.3 h=-2.1

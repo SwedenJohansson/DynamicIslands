@@ -1,6 +1,6 @@
 # Marrow Key Museum: the new monsters of 12-27 (CIPlay marrow_key_museum_monsters): made by plays15.py from swap15.json
 island Marrow Key Museum
-offset 0.6800 -2.7700
+offset 0 0
 weather Calm
 hour 12
 at -64.6 83.1 h=-6.3

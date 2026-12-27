@@ -1,6 +1,6 @@
 # Sunstaff Mesa: the new monsters of 12-27 (CIPlay sunstaff_mesa_monsters): made by plays15.py from swap15.json
 island Sunstaff Mesa
-offset 0.4900 -0.8000
+offset 0 0
 weather Calm
 hour 12
 at -3.4 -9.1

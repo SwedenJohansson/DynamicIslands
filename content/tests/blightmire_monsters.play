@@ -1,6 +1,6 @@
 # Blightmire: the new monsters of 12-27 (CIPlay blightmire_monsters): made by plays15.py from swap15.json
 island Blightmire
-offset 1.4400 0.1700
+offset -0.4861 0.0378
 weather Calm
 hour 12
 at 27.4 24.0

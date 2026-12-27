@@ -1,6 +1,6 @@
 # Rookery Stacks: the new monsters of 12-27 (CIPlay rookery_stacks_monsters): made by plays15.py from swap15.json
 island Rookery Stacks
-offset 0.8400 0.9400
+offset 0 0
 weather Calm
 hour 12
 at -6.9 -110.4 h=-5.9

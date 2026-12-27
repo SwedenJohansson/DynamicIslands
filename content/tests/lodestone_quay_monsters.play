@@ -1,6 +1,6 @@
 # Lodestone Quay: the new monsters of 12-27 (CIPlay lodestone_quay_monsters): made by plays15.py from swap15.json
 island Lodestone Quay
-offset 0.5500 0.6400
+offset 0 0
 weather Calm
 hour 12
 at -14.1 63.9

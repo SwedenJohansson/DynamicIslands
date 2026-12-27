@@ -1,6 +1,6 @@
 # Stormworks: the new monsters of 12-27 (CIPlay stormworks_monsters): made by plays15.py from swap15.json
 island Stormworks
-offset -1.3400 -0.8200
+offset 1.3157 -1.5104
 weather Calm
 hour 12
 at -68.6 83.1 h=-5.8

@@ -1,6 +1,6 @@
 # The Drowned Gate: the new monsters of 12-27 (CIPlay drowned_gate_monsters): made by plays15.py from swap15.json
 island The Drowned Gate
-offset -7.3200 2.2700
+offset 0 0
 weather Calm
 hour 12
 at -65.7 -74.3 h=-2.2

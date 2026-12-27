@@ -1,6 +1,6 @@
 # The Array Root: the new monsters of 12-27 (CIPlay array_root_monsters): made by plays15.py from swap15.json
 island The Array Root
-offset 0.4700 -0.6700
+offset 0 0
 weather Calm
 hour 12
 at -28.0 -60.0 h=4.3

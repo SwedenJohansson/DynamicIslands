@@ -1,6 +1,6 @@
 # Pillarbox Pier: the new monsters of 12-27 (CIPlay pillarbox_pier_monsters): made by plays15.py from swap15.json
 island Pillarbox Pier
-offset -0.7400 0.7400
+offset 0 0
 weather Calm
 hour 12
 at 6.3 -113.7 h=-5.5

@@ -1,6 +1,6 @@
 # Glacier Station: the new monsters of 12-27 (CIPlay glacier_station_monsters): made by plays15.py from swap15.json
 island Glacier Station
-offset -1.6200 1.3500
+offset 0 0
 weather Calm
 hour 12
 at 120.9 73.4 h=-2.9

@@ -1,6 +1,6 @@
 # Lumen Shelf: the new monsters of 12-27 (CIPlay lumen_shelf_monsters): made by plays15.py from swap15.json
 island Lumen Shelf
-offset -1.2200 -0.3600
+offset 0 0
 weather Calm
 hour 12
 at -62.3 88.7 h=-3.4

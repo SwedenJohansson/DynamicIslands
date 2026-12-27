@@ -1,6 +1,6 @@
 # Whiteout Reach: the new monsters of 12-27 (CIPlay whiteout_reach_monsters): made by plays15.py from swap15.json
 island Whiteout Reach
-offset 0.8000 -0.0000
+offset 0 0
 weather Calm
 hour 12
 at -30.1 -73.9

@@ -1,6 +1,6 @@
 # Lowstreet: the new monsters of 12-27 (CIPlay lowstreet_monsters): made by plays15.py from swap15.json
 island Lowstreet
-offset 0.7500 7.9000
+offset -0.9889 0.8106
 weather Calm
 hour 12
 at -107.4 36.1 h=-2.9

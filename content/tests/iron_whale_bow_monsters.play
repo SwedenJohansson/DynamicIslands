@@ -1,6 +1,6 @@
 # The Iron Whale - Bow: the new monsters of 12-27 (CIPlay iron_whale_bow_monsters): made by plays15.py from swap15.json
 island The Iron Whale - Bow
-offset 2.9200 -0.8400
+offset 0 0
 weather Calm
 hour 12
 at -96.0 -16.0 h=-2.8

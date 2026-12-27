@@ -1,6 +1,6 @@
 # Colossus of the Strait: the new monsters of 12-27 (CIPlay colossus_of_the_strait_monsters): made by plays15.py from swap15.json
 island Colossus of the Strait
-offset 0.5500 -2.0100
+offset 0 0
 weather Calm
 hour 12
 at -24.0 108.0 h=-3.5

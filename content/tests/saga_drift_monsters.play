@@ -1,6 +1,6 @@
 # Saga Drift: the new monsters of 12-27 (CIPlay saga_drift_monsters): made by plays15.py from swap15.json
 island Saga Drift
-offset 0.1100 -0.1800
+offset 0 0
 weather Calm
 hour 12
 at 38.6 44.9

@@ -1,6 +1,6 @@
 # Signalstack Rock: the new monsters of 12-27 (CIPlay signalstack_rock_monsters): made by plays15.py from swap15.json
 island Signalstack Rock
-offset 1.6000 -2.1300
+offset 0 0
 weather Calm
 hour 12
 at -42.6 9.1

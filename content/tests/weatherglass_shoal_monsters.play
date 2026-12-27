@@ -1,6 +1,6 @@
 # Weatherglass Shoal: the new monsters of 12-27 (CIPlay weatherglass_shoal_monsters): made by plays15.py from swap15.json
 island Weatherglass Shoal
-offset -0.0800 -0.5200
+offset 0 0
 weather Calm
 hour 12
 at 36.6 -59.1 h=-4.2

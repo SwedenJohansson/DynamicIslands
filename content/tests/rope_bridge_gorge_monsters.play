@@ -1,6 +1,6 @@
 # Rope Bridge Gorge: the new monsters of 12-27 (CIPlay rope_bridge_gorge_monsters): made by plays15.py from swap15.json
 island Rope Bridge Gorge
-offset 0.0400 -2.0300
+offset 0 0
 weather Calm
 hour 12
 zone temple_ground

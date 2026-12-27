@@ -1,6 +1,6 @@
 # Rootcellar Deep: the new monsters of 12-27 (CIPlay rootcellar_deep_monsters): made by plays15.py from swap15.json
 island Rootcellar Deep
-offset -0.6600 0.3400
+offset 0 0
 weather Calm
 hour 12
 zone root_cave
