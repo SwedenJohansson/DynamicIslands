@@ -73,6 +73,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   and stairs up. New worlds get it; on a raft you already have, move the Receiver and the antennas one floor up.
 - **Fixed: Preview notebook wasn't a safe place to read** (island makers): the shark ate the small raft under you. No shark
   comes there now, and hunger, thirst and health stay full.
+- **New monsters in the other 15 storylines too** (players): 53 of their islands got some of the new monsters, 67 in all and more
+  than half of them in the sea. Mostly they are extra, sometimes one takes the place of an animal that was there, also where a
+  quest asks you to beat it. So monster gear can be found in every storyline.
 - **New monsters on 48 islands of the library** (players): almost two in three of the islands that had monsters got some
   of the new ones in place of old: giant scorpions round Dunecrown's pyramids, a silverback under the mangoes, a lion
   loose from the circus and another at the crashed plane of Kestrel Strand, giant crabs asleep on Coral Runway, King
