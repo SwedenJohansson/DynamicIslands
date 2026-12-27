@@ -107,6 +107,7 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **The Long Game: big moments on four islands** (players): a giant present falls open in the circus ring on Wirewalker, the
   whole bow of The Meridian Forward swings open, the GO square of The Final Square opens and a stage rises, and a road of lit
   stones comes up out of the sea at the end of Somewhere to Stay. Something waits behind each of them.
+- **Lamp strength** (island makers): a puzzle light shines dim, normal or bright (`light.power`), for gloomy houses and big halls.
 - **The Long Game: the old wing** (players): Mrs. Marsh's house on Supper for Eight has a haunted wing of eighteen rooms: locked doors, five
   ghosts from her crime novels who want a better ending, monsters in the dark, and the lady of the ballroom.
 - **The Long Game: monsters on twelve of its islands** (players): moths by the lamps, snapvines in the green room, a giant

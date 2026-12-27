@@ -2504,7 +2504,8 @@ that switches itself in its own **use** lines is left to them). The state is the
 the world and the same for every player. Each light runs **lit** or **unlit** when it changes; when every light of
 its group is on, each runs **alllit** and the island sends the signal `lights:lamps`. **Looks like: only light** (`light.bare=1`)
 leaves the post out in the world, for a ceiling lamp or a fire you made of other things: the light is where the object stands,
-and only actions switch it. Build the puzzle from these:
+and only actions switch it. **Shines: dim / normal / bright** (`light.power=0.4`, any number from 0.1 to 4) sets how strong it is.
+Build the puzzle from these:
 `light|Lamp 3|toggle` on lamp 1's **use** makes lamps that switch their neighbours too, `light|group:Lamps|off` on a
 lever resets the puzzle, `open|Gate` on **alllit** is the reward, and the checks **light is** / **all lights** gate
 any event. A quest's **Light up** step (6.1; the **▾** lists the island's groups) waits until that many lights of

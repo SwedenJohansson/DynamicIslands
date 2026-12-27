@@ -15,7 +15,7 @@ namespace DynamicIslands.Editor
 	/// </summary>
 	public static class Lights
 	{
-		public const string ObjectName = "Story_Light", GroupProp = "light.group", OnProp = "light.on", BareProp = "light.bare";
+		public const string ObjectName = "Story_Light", GroupProp = "light.group", OnProp = "light.on", BareProp = "light.bare", PowerProp = "light.power";
 		public const string Verb = "light", LightCheck = "light", GroupCheck = "lights", QuestType = "lights";
 		public const string LitEvent = "lit", UnlitEvent = "unlit", AllLitEvent = "alllit", GroupPrefix = "group:";
 		public const string Hint = "a light players switch on and off (use key): its group, \"lit\"/\"unlit\"/\"alllit\" events, the light action and checks make light puzzles";
@@ -28,6 +28,13 @@ namespace DynamicIslands.Editor
 		/// object stands - for a lamp the builder made of other things (a ceiling lamp, a fire). Players can't switch it
 		/// unless it has use lines of its own; actions still do.</summary>
 		public static bool IsBare(string name, IDictionary<string, string> p) { return Is(name) && p != null && ObjectProps.Get(p, BareProp).Trim() == "1"; }
+		/// <summary>How strong it shines (light.power): 1 = as it is, 0.4 = a dim gas lamp, 2 = a floodlight; its reach follows a little.</summary>
+		public static float PowerOf(IDictionary<string, string> p)
+		{
+			string v = p == null ? "" : ObjectProps.Get(p, PowerProp).Trim();
+			float f;
+			return v.Length > 0 && float.TryParse(v, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out f) ? Mathf.Clamp(f, 0.1f, 4f) : 1f;
+		}
 		static bool IsLight(IslandObjectRef r) { return r != null && IsLight(r.ObjectName, r.Props); }
 
 		/// <summary>The signal a group sends when all its lights are on.</summary>
@@ -181,6 +188,8 @@ namespace DynamicIslands.Editor
 				l.shadows = LightShadows.None;
 				lights = new[] { l };
 			}
+			float power = Ref != null ? Lights.PowerOf(Ref.Props) : 1f;
+			if (power != 1f) foreach (Light l in lights) { l.intensity *= power; l.range *= Mathf.Clamp(Mathf.Sqrt(power), 0.6f, 1.6f); }
 			flames = GetComponentsInChildren<ParticleSystem>(true);
 			Transform bt = transform.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == Lights.BulbName);
 			bulb = bt != null ? bt.GetComponent<Renderer>() : null;

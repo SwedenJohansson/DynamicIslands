@@ -3743,30 +3743,38 @@ prop lw_gwlow light.bare=1
 place Story_Light lw_gwtop_b at 3.2 4.5 y=13.8 yaw=0
 place Story_Light lw_gwtop_b at 8.4 20.8 y=13.8 yaw=0
 prop lw_gwtop_b light.bare=1
-prop lw_gwmusic obj.name=Gas lamp
-prop lw_gwmusic light.group=gwmusic
-prop lw_gwmusic light.on=1
-prop lw_gwbath obj.name=Gas lamp
-prop lw_gwbath light.group=gwbath
-prop lw_gwbath light.on=1
 prop lw_gwmid obj.name=Gas lamp
 prop lw_gwmid light.group=gwmid
 prop lw_gwmid light.on=1
-prop lw_gwlow obj.name=Gas lamp
-prop lw_gwlow light.group=gwlow
-prop lw_gwlow light.on=1
-prop lw_gwhall obj.name=Gas lamp
-prop lw_gwhall light.group=gwhall
-prop lw_gwhall light.on=0
+prop lw_gwmid light.power=0.42
 prop lw_gwtop obj.name=Gas lamp
 prop lw_gwtop_b obj.name=Gas lamp
 prop lw_gwtop light.group=gwtop
 prop lw_gwtop_b light.group=gwtop
 prop lw_gwtop light.on=1
 prop lw_gwtop_b light.on=1
+prop lw_gwtop light.power=0.42
+prop lw_gwtop_b light.power=0.42
+prop lw_gwmusic obj.name=Gas lamp
+prop lw_gwmusic light.group=gwmusic
+prop lw_gwmusic light.on=1
+prop lw_gwmusic light.power=0.42
+prop lw_gwbath obj.name=Gas lamp
+prop lw_gwbath light.group=gwbath
+prop lw_gwbath light.on=1
+prop lw_gwbath light.power=0.42
 prop lw_gwstr obj.name=Gas lamp
 prop lw_gwstr light.group=gwstr
 prop lw_gwstr light.on=1
+prop lw_gwstr light.power=0.42
+prop lw_gwlow obj.name=Gas lamp
+prop lw_gwlow light.group=gwlow
+prop lw_gwlow light.on=1
+prop lw_gwlow light.power=0.42
+prop lw_gwhall obj.name=Gas lamp
+prop lw_gwhall light.group=gwhall
+prop lw_gwhall light.on=0
+prop lw_gwhall light.power=1
 place Zone_Atmosphere gwdark at 6 5 y=8 yaw=0
 place Zone_Atmosphere gwdark at 6 14 y=8 yaw=0
 place Zone_Atmosphere gwdark at 6 23 y=8 yaw=0
