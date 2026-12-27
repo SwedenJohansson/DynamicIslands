@@ -175,8 +175,7 @@ step2 set|Coins|3|Find the three gold coins
 quest2 done=Three coins for Finn. He says you can keep them.
 quest2 reward=Scrap*10
 island on.arrive=message||Gulls, a beach, and a lighthouse without a light.
-island on.quest=show|Light
-camera|cammark|Lamp|7|80
+island on.quest=show|Light\ncamera|cammark|Lamp|7|80
 island rules.regrow=3
 rule reward | type:treasure | quest:self | near:self:600:north | A light far out at sea answers. | Treasure
 info title=Gull Point
