@@ -4679,8 +4679,7 @@ it can't move you. (Until 11-24 this was a **SPAWN TO RAFT** button in Raft's ow
 
 ### 9.8 The chessboard
 
-The **Chessboard** is in Raft's own crafting menu, with the chairs and tables, in every world and from the start: 4 planks
-and 2 scrap. Put it on a table (or on the floor) and place chairs at it, facing the board; a stool may stand any way round.
+The **Chessboard** is in Raft's own crafting menu, with the chairs and tables, in every world and from the start: 20 planks, 5 scrap, 5 plastic and 5 stone. Put it on a table (or on the floor) and place chairs at it, facing the board; a stool may stand any way round.
 
 - **To play**, two players sit down at different sides of the board, opposite each other or round a corner. The game opens for both by itself.
   Alone, you only see that it waits for somebody.

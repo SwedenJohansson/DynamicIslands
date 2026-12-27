@@ -13,7 +13,7 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Hunger and thirst** (world setting): in World settings, next to Monster difficulty, food and water can run down 10 % or 5 %
   slower, or 5 to 25 % faster. Raft's own (0 %) is the default. The host can change it in a world (Esc > Custom Islands, or
   `HungerRate`) ([guide 9.2](docs/GUIDE.md#92-world-rules-monster-difficulty-and-build-cost)).
-- **Chess** (players): a **Chessboard** in Raft's crafting menu, in every world, from the start (4 planks, 2 scrap). Put it on a table or the
+- **Chess** (players): a **Chessboard** in Raft's crafting menu, in every world, from the start (20 planks, 5 scrap, 5 plastic, 5 stone). Put it on a table or the
   floor with chairs at it. When two players sit down on different sides, the game opens: real chess, with the moves of a piece shown when
   you click it. Whoever sat first plays white, and the colour belongs to the chair: swap seats and you play the other's pieces.
   **Continue later** keeps the game, also when the world is saved and loaded; **Reset** asks the other player. Four chairs, two games at

@@ -276,14 +276,14 @@ brush flatten at 47.70 9.30 r=2.4 s=20 frames=250 h=2.04
 brush flatten at 48.10 10.40 r=2.4 s=20 frames=250 h=1.62
 brush flatten at 48.50 11.50 r=2.4 s=20 frames=250 h=1.20
 # (540) the ground grid points under the house go down, then those round them back to level
-brush flatten from -5.24 17.74 to 4.53 17.74 r=0.8 s=20 frames=200 h=4.7
-brush flatten from -5.24 15.79 to 4.53 15.79 r=0.8 s=20 frames=200 h=4.7
-brush flatten from -5.24 13.83 to 4.53 13.83 r=0.8 s=20 frames=200 h=4.7
-brush flatten from -5.24 11.88 to 4.53 11.88 r=0.8 s=20 frames=200 h=4.7
-brush flatten from -7.19 9.93 to 6.48 9.93 r=0.8 s=20 frames=200 h=8.98
-brush flatten from -7.19 19.69 to 6.48 19.69 r=0.8 s=20 frames=200 h=8.98
-brush flatten from -7.19 9.93 to -7.19 19.69 r=0.8 s=20 frames=200 h=8.98
-brush flatten from 6.48 9.93 to 6.48 19.69 r=0.8 s=20 frames=200 h=8.98
+brush flatten from -5.24 17.74 to 4.53 17.74 r=2 s=20 frames=200 h=4.7 line
+brush flatten from -5.24 15.79 to 4.53 15.79 r=2 s=20 frames=200 h=4.7 line
+brush flatten from -5.24 13.83 to 4.53 13.83 r=2 s=20 frames=200 h=4.7 line
+brush flatten from -5.24 11.88 to 4.53 11.88 r=2 s=20 frames=200 h=4.7 line
+brush flatten from -7.19 9.93 to 6.48 9.93 r=2 s=20 frames=200 h=8.98 line
+brush flatten from -7.19 19.69 to 6.48 19.69 r=2 s=20 frames=200 h=8.98 line
+brush flatten from -7.19 9.93 to -7.19 19.69 r=2 s=20 frames=200 h=8.98 line
+brush flatten from 6.48 9.93 to 6.48 19.69 r=2 s=20 frames=200 h=8.98 line
 brush sand at 37.50 -2.00 r=1.7 s=10 frames=14
 brush sand at 38.50 -1.30 r=1.7 s=10 frames=14
 brush sand at 39.50 -0.60 r=1.7 s=10 frames=14
@@ -3545,12 +3545,12 @@ prop klmw obj.name=clock lamp w
 prop klmw light.color=#ffd27a
 prop klmw light.power=2
 prop klmw beh.hidden=1
-call lg_box x=0 y=-1.3 z=0.1 w=0.2 h=0.2 d=0.2 al=khand
+call lg_box x=-6 y=1.1 z=10 w=0.2 h=0.2 d=0.2 al=khand
 prop khand obj.name=clock hand
 prop khand beh.move=0,-0.1,0
 prop khand beh.moveTime=0.2
 prop khand beh.moveMode=switch
-call lg_box x=0.5 y=-1.3 z=0.1 w=0.2 h=0.2 d=0.2 al=kside
+call lg_box x=-6 y=1.6 z=10 w=0.2 h=0.2 d=0.2 al=kside
 prop kside obj.name=clock side
 prop kside beh.move=0,-0.1,0
 prop kside beh.moveTime=0.2

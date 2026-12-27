@@ -18,7 +18,7 @@ namespace DynamicIslands.Editor
 	{
 		public const int Index = 29520;
 		public const string Name = "DI_ChessBoard", BaseName = "Placeable_TicTacToe", ModelName = "DI_ChessModel", TurnName = "DI_ChessTurn";
-		public const string Cost = "Plank 4, Scrap 2";
+		public const string Cost = "Plank 20, Scrap 5, Plastic 5, Stone 5";
 		/// <summary>Raft's small table decorations: a surface that takes one of them takes the board too, if it lies flat.</summary>
 		static readonly string[] Likes = { "Placeable_Candlestick", "Placeable_Candelabra", "Placeable_GlassCandle" };
 
