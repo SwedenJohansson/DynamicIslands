@@ -2693,6 +2693,13 @@ place Placeable_Chair_Wood - at 24.10 25.71 h=22.100 sit yaw=185
 place TangaroaBucket - at 32.60 25.68 h=22.100 sit
 place TangaroaBucket - at 28.00 24.28 h=22.100 sit
 place Bench_01 - at 30.00 29.70 h=22.100 sit yaw=180
+# the engine house
+place Workbench - at 52.45 -50.50 h=4.120 sit yaw=270
+place "VG_DecorationPrefabBase_BoardWithToolOutline Variant" - at 52.80 -51.54 h=5.370 sit yaw=90
+place "VG_DecorationPrefabBase_WorkshopStorage_1 Variant" - at 47.18 -49.80 h=4.120 sit yaw=270
+place TP_Moontown_Barrel01 - at 47.60 -51.10 h=4.120 sit
+place TP_Moontown_Barrel02 - at 47.70 -51.90 h=4.120 sit
+place TangaroaBucket - at 52.30 -51.82 h=4.120 sit
 # --- end interiors ---
 # --- monsters (monadd.py) ---
 place Creature_Frosthorn frosthorns at -110 28 ground yaw=90
