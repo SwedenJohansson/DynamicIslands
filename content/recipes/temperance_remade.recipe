@@ -252,6 +252,9 @@ scatter TP_PineTreeSnowy 3 at -74 -22 r=5 seed=26803
 scatter TP_SnowDrift01 6 at 10 -50 r=18 seed=26804
 scatter TP_SnowDrift01 4 at 60 10 r=12 seed=26805
 scatter TP_SnowDrift01 3 at 44 42 r=10 seed=26806
+# (12-27: a drift lay over the floor of the hut at 66 9, and a pine stood through its roof)
+clear at 66 9 r=4.6 all only=SnowDrift
+clear at 66 9 r=5.5 all only=PineTree
 scatter SmallBoulder4 6 at -52 -34 r=16 seed=26807 free=2
 scatter "Pickup_Landmark_Tree_Pine" 3 at 36 -38 r=10 seed=26808 free=4
 scatter "Pickup_Landmark_BerryBush" 3 at 10 -50 r=12 seed=26809 free=3
