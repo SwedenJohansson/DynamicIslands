@@ -77,7 +77,7 @@ namespace DynamicIslands
 					if (!cells.TryGetValue(i, out l)) cells[i] = l = new List<KeyValuePair<Vector3, float>>();
 					l.Add(new KeyValuePair<Vector3, float>(p, r.Value.distance + 0.3f));
 				}
-				if (Time.realtimeSinceStartup - slice > 0.02f) { yield return null; slice = Time.realtimeSinceStartup; }
+				if (Time.realtimeSinceStartup - slice > 0.12f) { yield return null; slice = Time.realtimeSinceStartup; }
 			}
 			// (cells next to each other with no wall between them: a room)
 			var rooms = new List<InnerRoom>();
