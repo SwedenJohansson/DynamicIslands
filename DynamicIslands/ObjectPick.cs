@@ -49,6 +49,7 @@ namespace DynamicIslands.Editor
 				if (hit.collider.GetComponent<Terrain>() != null) { terrainDistance = hit.distance; break; }
 				EditorGameObject owner = hit.collider.GetComponentInParent<EditorGameObject>();
 				if (!SelectionTools.Pickable(owner)) continue;
+				if (FarFromWhatIsSeen(owner.transform, hit.point)) continue;
 				MeshCollider mc = hit.collider as MeshCollider;
 				Add(found, owner.transform, hit.distance, mc != null && !mc.convex, true);
 			}
@@ -84,6 +85,17 @@ namespace DynamicIslands.Editor
 			if (firstSurface < float.MaxValue) list.RemoveAll(c => c.Distance > firstSurface + BehindMargin);
 			foreach (Candidate c in list) c.Size = SizeOf(c.Root);
 			return list.OrderBy(c => !c.Solid && c.Size > BigObject).ThenBy(c => c.Size).ThenBy(c => c.Distance).ToList();
+		}
+
+		/// <summary>A collider hit further than this from what is seen of its object is no click on it.</summary>
+		public const float PastSeen = 1f;
+
+		/// <summary>Whether a point of an object's collider lies away from all its meshes: Utopia's lift lever kept a trigger box
+		/// of tens of metres, and a click on anyone near it took the lever (12-27). False for an object without meshes.</summary>
+		static bool FarFromWhatIsSeen(Transform root, Vector3 point)
+		{
+			Renderer[] rs = PlacementOptions.ShapeRenderers(root.gameObject);
+			return rs.Length > 0 && rs.All(r => r.bounds.SqrDistance(point) > PastSeen * PastSeen);
 		}
 
 		/// <summary>Bounds narrowed to their middle Loose part across (x and z); the full height kept.</summary>

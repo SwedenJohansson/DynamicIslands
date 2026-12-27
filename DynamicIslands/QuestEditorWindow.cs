@@ -432,6 +432,13 @@ namespace DynamicIslands.Editor
 			{ QuestSenseSteps.Dark, "trigger zone name (\u25be)" },
 		};
 
+		/// <summary>A hint without what stands in brackets: the whole one ran over two lines out of the narrow field (12-27); it is in the tooltip.</summary>
+		static string ShortHint(string hint)
+		{
+			int at = hint.IndexOf(" (", StringComparison.Ordinal);
+			return at > 0 ? hint.Substring(0, at) : hint;
+		}
+
 		/// <summary>Takes what was typed into the step rows before they are rebuilt.</summary>
 		void ShowSteps()
 		{
@@ -458,7 +465,7 @@ namespace DynamicIslands.Editor
 				s.Type = v;
 				RedoRow(s);
 			}, 104, "What the player must do. Kinds: " + StepNamesText() + ". Point at one in the list to see what it asks", 28f, 12);
-			InputField target = UIKit.Field(row, TargetHints[s.Type], s.Target, 28f, "Must match a name on the island exactly: \u25BE lists the ones it has");
+			InputField target = UIKit.Field(row, ShortHint(TargetHints[s.Type]), s.Target, 28f, char.ToUpperInvariant(TargetHints[s.Type][0]) + TargetHints[s.Type].Substring(1) + ". Must match a name on the island exactly: \u25BE lists the ones it has");
 			UIKit.Size(target.gameObject, 196, 28);
 			target.onEndEdit.AddListener(v => s.Target = v.Trim());
 			fields.Add(target);
