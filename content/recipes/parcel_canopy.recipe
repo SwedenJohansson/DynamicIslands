@@ -99,7 +99,8 @@ place Reef_Container bag4 at 0.4 31.3 h=8.65 sit yaw=-15 scale=0.15
 place Reef_Container bag5 at 2.2 30.4 h=8.65 sit yaw=50 scale=0.15
 
 # --- The plane on its shelf, the wing torn off below, the tail behind vines, the radio on a crate --------------------
-place Airplane plane at 20 -4 ground sit yaw=35
+# (12-27: rot=0,0,0 - Raft's plane leans 20 degrees by itself and stood half a metre off the ground - and its tail to the vines)
+place Airplane plane at 20 -4 ground y=-0.3 sit rot=0,0,0 yaw=215
 place WingBroken - at 12.5 -10 ground sit yaw=70 tilt=8
 place BackWingBroken - at 15 -13 ground sit yaw=10
 place Zone_Trigger tailzone at 27 3 ground
@@ -109,7 +110,7 @@ place ChoppableVines tailvines3 at 21.5 2.6 ground yaw=-55
 place Loot_Chest cargohold at 28.5 4.5 ground yaw=-55
 place "Box Big" - at 14.5 -2 ground yaw=20
 place Balboa_DecorationPrefabBase_RadioDevice planeradio at 14.5 -2 h=13 drop yaw=20
-place Placeable_Lantern_Metal landinglight at 18.5 -6 h=16 drop
+place Placeable_Lantern_Metal landinglight at 18.5 -6.1 h=16 drop
 
 # --- The silverback in the woods below the terrace ----------------------------------------------------------------
 place Creature_Gorilla warthogs at -8 -18 ground

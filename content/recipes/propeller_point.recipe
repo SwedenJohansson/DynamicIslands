@@ -87,12 +87,12 @@ place Loot_Barrel fueldrum at 16.8 6 ground
 # slope with its broken wing, the cockpit kit by it ========================================================================
 place BackWingBroken - at 34 -11 ground yaw=40
 place PropellerBlade - at 37 -20 drop rot=0,30,90
-place Airplane crashplane at -6 31 h=3.25 sit rot=3,60,2
+place Airplane crashplane at -6 31 h=3.34 sit rot=0,60,0
 place WingBroken - at -0.5 34 ground yaw=110
 place "Box Small" cockpitkit at -10.5 27.5 ground yaw=30
 
 # ===== Under the sea off the east end: the sunken plane, a barrel beside it; Raft's finds in the shallows ================
-place Airplane - at 76 -12 h=-6.15 sit rot=-2,120,3
+place Airplane - at 76 -12 h=-6.03 sit rot=0,120,0
 place Loot_SunkenBarrel sunkbarrel at 72.5 -9 ground
 call shallows r=80 deep=5 n=1
 place Creature_Dolphin dolphins at 84 20 h=-3

@@ -219,7 +219,7 @@ place Airplane - at 5 0 h=-6.6 rot=-8,60,4
 place WingBroken - at 10 -3.5 ground yaw=110
 place "Box Small" cockpitbox at 2.2 2.4 ground yaw=30
 place Zone_Trigger ditchedzone at 5 0 h=-6
-place Airplane - at -5 86 h=-9.2 rot=6,200,-10 scale=1.4
+place Airplane - at -5 86 h=-9.85 rot=6,200,-10 scale=1.4
 place "Box Big" reefplane at -1 83 ground yaw=40
 
 # ===== Nature: palms, bamboo, bushes and rocks on the ring away from the field (Raft's tropical density) ==============

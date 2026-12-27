@@ -441,6 +441,7 @@
     <Compile Include="DevTestsTestStart.cs" />
     <Compile Include="DevTestsCaveTool.cs" />
     <Compile Include="DevTestsCaveSeam.cs" />
+    <Compile Include="DevTestsSwallowed.cs" />
     <Compile Include="DevTestsSeaGrass.cs" />
     <Compile Include="DevTestsDigTunnel.cs" />
     <Compile Include="DevTestsPlayerFeedback.cs" />

@@ -151,7 +151,7 @@ place Zone_Trigger wreckshore at -12 -42 ground
 
 # --- Kett's airship, wrecked in the shallows: the plane's body as the envelope's nose, broken wings standing as ribs, a
 # caravan on its side as the gondola ------------------------------------------------------------------------------------
-place Airplane wreck at -24 -54 ground rot=6,130,12 scale=0.9
+place Airplane wreck at -24 -54 h=-0.35 rot=4,130,6 scale=0.9
 for rz -50 -42 2.6
 place WingBroken ribs at -31 $rz ground rot=0,0,80 scale=1.6
 place WingBroken ribs at -25 $rz ground rot=0,180,80 scale=1.6

@@ -521,6 +521,19 @@ namespace DynamicIslands
 						outw = outw.sqrMagnitude > 0.01f ? outw.normalized : Vector3.forward;
 						yield return CameraShot(sp + outw * 5f + Vector3.up * 1.5f, sp + Vector3.up * 0.5f, CaveShotPre + n + "_buried_" + bi);
 					}
+				// (and the things that only stand in the hill's way - a plane, a wing, a hut: 12-27, item 487)
+				if (m != null)
+				{
+					List<KeyValuePair<string, Vector3>> inHill = SwallowedThings(e.Root.transform, m);
+					Log("    things inside the hill: " + (inHill.Count == 0 ? "none" : inHill.Count + ": " + string.Join("; ", inHill.Take(12).Select(x => x.Key).ToArray())));
+					for (int si = 0; si < Math.Min(3, inHill.Count); si++)
+					{
+						Vector3 sp = inHill[si].Value, outw = sp - m.HillMiddle;
+						outw.y = 0f;
+						outw = outw.sqrMagnitude > 0.01f ? outw.normalized : Vector3.forward;
+						yield return CameraShot(sp + outw * 9f + Vector3.up * 3f, sp, CaveShotPre + n + "_inhill_" + si);
+					}
+				}
 				if (digs.Count > 0) Log("    dug tunnels: " + digs.Count + " (" + string.Join(", ", digs.Select(x => x.Strokes.Count + " stroke(s), " + x.PointCount + " points, " + x.Triangles + " triangles").ToArray()) + ")");
 				if (looks.Count > 0 || digs.Count > 0)
 				{
