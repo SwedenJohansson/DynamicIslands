@@ -2636,25 +2636,7 @@ call lg_box x=-36 y=17.1 z=8.2 w=0.9 h=0.9 d=0.9 al=twhite
 call lg_box x=-36 y=17.9 z=8.2 w=0.8 h=0.7 d=0.8 al=tcase
 place Note_Sign inv2 at -36 7.73 y=16.67 yaw=0
 note inv2 Inventions of Tomorrow | THE MOON (SCALE MODEL). The real one is a little further away.
-call lg_disc x=-36 y=17.68 z=8.2 d=0.227 t=0.042 al=mmoon tilt=0 yaw=0
-call lg_disc x=-36 y=17.72 z=8.2 d=0.33 t=0.042 al=mmoon tilt=0 yaw=0
-call lg_disc x=-36 y=17.76 z=8.2 d=0.392 t=0.042 al=mmoon tilt=0 yaw=0
-call lg_disc x=-36 y=17.8 z=8.2 d=0.431 t=0.042 al=mmoon tilt=0 yaw=0
-call lg_disc x=-36 y=17.84 z=8.2 d=0.453 t=0.042 al=mmoon tilt=0 yaw=0
-call lg_disc x=-36 y=17.88 z=8.2 d=0.46 t=0.042 al=mmoon tilt=0 yaw=0
-call lg_disc x=-36 y=17.92 z=8.2 d=0.453 t=0.042 al=mmoon tilt=0 yaw=0
-call lg_disc x=-36 y=17.96 z=8.2 d=0.431 t=0.042 al=mmoon tilt=0 yaw=0
-call lg_disc x=-36 y=18 z=8.2 d=0.392 t=0.042 al=mmoon tilt=0 yaw=0
-call lg_disc x=-36 y=18.04 z=8.2 d=0.33 t=0.042 al=mmoon tilt=0 yaw=0
-call lg_disc x=-36 y=18.08 z=8.2 d=0.227 t=0.042 al=mmoon tilt=0 yaw=0
-call lg_disc x=-36.07 y=17.94 z=7.987 d=0.1 t=0.02 al=mcrater tilt=90 yaw=0
-call lg_disc x=-35.94 y=17.85 z=7.978 d=0.13 t=0.02 al=mcrater tilt=90 yaw=0
-call lg_disc x=-36.05 y=17.78 z=7.997 d=0.07 t=0.02 al=mcrater tilt=90 yaw=0
-call lg_disc x=-35.9 y=17.97 z=8.011 d=0.06 t=0.02 al=mcrater tilt=90 yaw=0
-call lg_disc x=-35.92 y=17.93 z=8.412 d=0.11 t=0.02 al=mcrater tilt=90 yaw=0
-call lg_disc x=-36.06 y=17.83 z=8.418 d=0.12 t=0.02 al=mcrater tilt=90 yaw=0
-call lg_disc x=-35.98 y=17.75 z=8.391 d=0.06 t=0.02 al=mcrater tilt=90 yaw=0
-call lg_disc x=-36 y=17.61 z=8.2 d=0.2 t=0.1 al=tstick tilt=0 yaw=0
+place Placeable_WorldGlobe mmoon at -36 8.2 y=17.55 yaw=200 sit scale=1.15
 call lg_disc x=-36 y=17.58 z=5 d=0.56 t=0.04 al=that tilt=0 yaw=0
 call lg_disc x=-36 y=17.76 z=5 d=0.34 t=0.34 al=that tilt=0 yaw=0
 call lg_disc x=-36 y=17.65 z=5 d=0.355 t=0.08 al=thatband tilt=0 yaw=0
@@ -2876,14 +2858,12 @@ call lg_paint al=twinb c=#5d93b8
 call lg_paint al=mroad c=#8f9298
 call lg_paint al=mtree c=#3f7f3a
 call lg_paint al=mmoon c=#dcd8c6
-call lg_paint al=mcrater c=#aaa692
 call lg_paint al=tsoilbox c=#f6f5ef
 call lg_paint al=tsoil c=#5a3d25
 call lg_paint al=that c=#1e1f24
 call lg_paint al=thatband c=#b3262e
 call lg_paint al=tumb c=#c8423a
 call lg_paint al=tumb2 c=#f0e6d0
-call lg_paint al=tstick c=#6b4a30
 call lg_paint al=tpath c=#cfcac0
 call lg_paint al=topgate c=#c9ced3
 call lg_paint al=lobbyshut c=#c9ced3
