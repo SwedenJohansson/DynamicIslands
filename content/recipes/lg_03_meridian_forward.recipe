@@ -1208,7 +1208,6 @@ place Loot_Chest tornchest at -29 -5.5 y=-5.2 yaw=30
 place Loot_Barrel tornbarrel at -24 5.5 y=-5.2 yaw=0
 place Loot_Crate torncrate at -32 4 y=-5.2 yaw=50
 place FL_Crate - at -26 -1 y=-4.564 tilt=335.1 yaw=77.7 roll=314.6
-place RT_Pillar - at -33 0 y=-5.2 yaw=0 scale=0.5
 # --- B deck: the saloon ----------------------------------------------------------------------------------------------------
 place VG_LoungeStage - at -21 0 y=4.6 yaw=90
 place Placeable_Piano - at -21.2 1.9 y=5.12 yaw=90
@@ -1928,6 +1927,22 @@ place Creature_SeaTurtle reefturtle at -4 -104 ground y=0.8
 prop reefturtle creature.count=1
 place Creature_StormJelly stormjelly at -48 -108 ground y=2.6
 prop stormjelly creature.count=1
+place Creature_SeaSerpent stowaway at -75 -13 h=-6 yaw=90
+prop stowaway obj.name=the Stowaway
+prop stowaway creature.count=1
+prop stowaway creature.size=1.35
+prop stowaway creature.health=5
+prop stowaway creature.damage=1.3
+prop stowaway creature.respawn=0
+prop stowaway boss.phase=0.5
+prop stowaway boss.speed=1.2
+prop stowaway on.defeat=message||The long shape goes slack and sinks past you, coil after coil. The purser's trunk is not guarded any more.
+place Loot_Chest stowbox at -84 -20 ground yaw=60 sit
+prop stowbox note.title=The Purser's Trunk
+loot stowbox TitaniumIngot*3;CircuitBoard*2;Battery_Advanced*1;HealingSalve_Good*2;TradeToken*5
+prop stowbox loot.refill=0
+place Note_Sign stowsign at -70 -42 ground yaw=350 sit
+note stowsign One Passenger Too Many | She had one more on board than the list says. It came along under the keel, all the way from the deep, and it stayed when the ship did.\n\nStraight out from this sign, down on the flat sand beside her. The purser's trunk lies there too.\n\nIt BITES when you are in front of it. It WHIPS its tail when you are behind it. When it swims a ring round you, get OUT of the ring before it closes.\n\nOnly go if you want the trunk. Nobody on the list is waiting down there.
 # --- end monsters ---
 # hanging rocks
 clear at 15.3 4.6 r=1.2 all only=^SmallRock_02\b
