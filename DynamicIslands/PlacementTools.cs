@@ -278,8 +278,21 @@ namespace DynamicIslands.Editor
 		/// </summary>
 		public static Quaternion PlacedTurn(string name, Quaternion r, bool headingToo = false)
 		{
+			Quaternion stands;
+			if (StandsAs.TryGetValue(name ?? "", out stands)) return stands;
 			return IsPaper(name) ? Quaternion.identity : Straight(r, headingToo);
 		}
+
+		/// <summary>
+		/// Furniture whose copy in Raft's scene lies toppled (Vasagatan's bar stools and chairs, Varuna Point's toilet), or is
+		/// modelled on its back (the office table): the turn it stands on its feet with, facing north. As the scene's copy lay,
+		/// bar stools lay along the bars and toilets on their doors on 11 islands (12-27), and the editor put them down so too.
+		/// </summary>
+		public static readonly Dictionary<string, Quaternion> StandsAs = new Dictionary<string, Quaternion>
+		{
+			{ "VG_LoungeBarStool", Quaternion.identity }, { "VG_LoungeChair", Quaternion.identity }, { "VP_PortableToilet", Quaternion.identity }, { "VP_Spotlight", Quaternion.identity },
+			{ "VG_PoolChair", Quaternion.Euler(90f, 0f, 0f) }, { "Table Office", Quaternion.Euler(-90f, 0f, 0f) }, { "RT_Floodlight_WithoutLightSource", Quaternion.Euler(-90f, 0f, 0f) }
+		};
 
 		/// <summary>A sheet that lies flat unless it is put on a wall.</summary>
 		public static bool IsPaper(string name) { return name == "Note_Paper"; }

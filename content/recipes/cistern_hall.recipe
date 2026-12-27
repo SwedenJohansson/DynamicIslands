@@ -36,6 +36,8 @@ brush flatten at 13 -20 r=10 s=20 frames=400 h=0.4
 # (REACH 10-24: the intake causeway with the ledger and the councillor's office stood in the basin rim)
 brush flatten from 0 -10 to 0 -17 r=3 s=20 frames=200 h=0.3
 brush flatten at -9 -22 r=7 s=20 frames=300 h=0.95
+# (12-27: its west half too: the rim stood 1.6 m up through the floor in the north-west corner, over the drawer)
+brush flatten at -12 -22 r=7 s=20 frames=300 h=0.95
 pop
 # --- DEEP 10-24 terrain: Overflow Tor (south-west, summit 40 m, base r 28), its trail, the drowned settling house (-16 m) ------------
 call hw_mount x=-42 z=-38 b=28 h=40
@@ -89,9 +91,9 @@ pop
 # --- The councillor's office: a storey on legs, its door on the walkway's side ---------------------------------------
 push at -9 -22 h=1
 call hw_penthouse d=8 a=stone r2=RT_WallDoor1 l2=RT_WallWindow1 f2=RT_Wall1 b1=RT_WallWindow1
-place "Table Office" - at -4.5 3 y=0.4 sit yaw=180 tilt=-90
+place "Table Office" - at -4.5 3 y=1.4 sit drop yaw=180 tilt=-90
 place Loot_ChestSmall drawer at -3 3.4 y=0.01 sit yaw=180
-place RT_Clipboard - at -4.5 3 y=0.9 drop
+place RT_Clipboard - at -4.5 3 y=1.8 sit drop
 place Placeable_Lantern_Metal - at -3 0 y=0.1 drop
 pop
 

@@ -172,7 +172,7 @@ push at 4 9 h=33.5
 call rt_storey l2=RT_WallDoor1 f1=RT_WallWindow1 b2=RT_WallWindow1 r2=RT_WallWindow2
 place RT_Floor - at 0 4.5 y=3.05
 place "Table Office" - at -3 3.4 sit tilt=-90
-place RT_RadarScreen - at -2.9 3.8 y=1.4 sit drop yaw=180 scale=0.5
+place RT_RadarScreen - at -2.9 3.8 y=1.4 sit drop yaw=0 scale=0.5
 place Locker stationlocker at -0.55 2.4 sit yaw=270
 place Placeable_Lantern_Metal - at -4.2 3.6 y=1.2 sit drop
 place RT_PillarThick mast at -1.2 -3.2 y=3.05

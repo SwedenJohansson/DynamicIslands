@@ -81,6 +81,7 @@ place VP_Scaffolding_M_Open - at 23.2 -9.65 h={10+$sy} yaw=90
 place VP_Scaffolding_M_Open - at 27.5 -5.5 h={10+$sy}
 next
 place VP_Skylift_Extended - at 33.5 1.5 ground yaw=20
+# (12-27: the toilet stands on their feet - PlacementOptions.StandsAs)
 place VP_PortableToilet - at 34 -11 ground yaw=-90
 # (the bricks on the yard by the north scaffold: at 34 -5 they stood on the yard's east cliff, a 1 m-in-1 m slope, set down
 # at its foot and their middle buried, CIGroundIslands)

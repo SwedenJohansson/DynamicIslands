@@ -368,6 +368,11 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   clear levers on a post.
 - **Office tables stand on their feet** (players and island makers): Raft's office table lies on its side as it comes, and so it did on
   52 of the mod's islands and in the generator's radio rooms, with papers, lamps and radios hanging in the air beside it.
+- **Bar stools, lounge chairs, pool chairs and portable toilets stand on their feet**: they came down lying on their side, on 13 of the mod's
+  islands and when you placed one yourself. Put down in the editor now, they stand, and so do the office table and the floodlight without its lamp.
+  On islands you have made, turn them up with the rotate tool.
+- **Generated radio towers, rigs and lighthouses** (island makers): the office chair stands on its feet, the floodlights shine out instead of
+  straight up, and the radio and the radar screen face the room.
 
 ## 3.6.5 - 2026-12-14
 

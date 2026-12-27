@@ -2282,6 +2282,10 @@ namespace DynamicIslands
 							IslandSettingsUndo.Change(() => { if (value.Length == 0) DynamicIslands.currentIslandProps.Remove(key); else DynamicIslands.currentIslandProps[key] = value; });
 							break;
 						}
+						case "clearrooms":
+							// (clearrooms [max=1.6]: the ground that comes up through rooms' floors let down under them - DevTestsRooms.cs)
+							error = ClearRooms(Options(t.Skip(1)).ContainsKey("max") ? F(Options(t.Skip(1))["max"]) : 1.6f);
+							break;
 						case "brush":
 							error = Brush(t);
 							break;
@@ -4869,6 +4873,8 @@ namespace DynamicIslands
 			// copy found in Raft's scene, e.g. a ladder leaning on a wall; the editor's rotate tool does the same)
 			// (as the placer: standing straight - and facing north, its own axes the world's, so pieces fit by their measures)
 			Quaternion own = opt.ContainsKey("keep") ? go.transform.rotation : PlacementOptions.PlacedTurn(name, go.transform.rotation, true);
+			// (tilt= given: from how it is modelled - the recipes' office tables say tilt=-90 themselves, from before StandsAs)
+			if (opt.ContainsKey("tilt") && PlacementOptions.StandsAs.ContainsKey(name)) own = Quaternion.identity;
 			if (opt.ContainsKey("rot")) { string[] r = opt["rot"].Split(','); own = Quaternion.Euler(F(r[0]), r.Length > 1 ? F(r[1]) : 0f, r.Length > 2 ? F(r[2]) : 0f); }
 			go.transform.rotation = Quaternion.Euler(opt.ContainsKey("tilt") ? F(opt["tilt"]) : 0f, yaw, opt.ContainsKey("roll") ? F(opt["roll"]) : 0f) * own;
 			if (opt.ContainsKey("scale")) go.transform.localScale = go.transform.localScale * Mathf.Clamp(F(opt["scale"]), 0.05f, 20f);

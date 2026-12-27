@@ -52,6 +52,7 @@ place VP_ConcretePipe02 - at 4.5 -11 sit yaw=90
 place VP_SteelBeam02 - at -2 10 sit yaw=10
 place VP_SteelBeam02 - at -2 10.8 y=0.6 sit yaw=14
 place VP_BrickStack01 - at 1 4 sit yaw=40
+# (12-27: the toilet stands on their feet - PlacementOptions.StandsAs)
 place VP_PortableToilet - at -11 -11.5 sit yaw=45
 place VP_Cable_Roll01 - at 3 1 sit
 place VP_RubblePile_Small01 - at 8 11 sit

@@ -1,3 +1,4 @@
+using RaftModLoader;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -14,6 +15,74 @@ namespace DynamicIslands
 	/// </summary>
 	public static partial class DevTests
 	{
+		[ConsoleCommand(name: "CIObjectSheets", docs: "Dev, editor: pictures of the objects named in Mods\\DynamicIslands\\recipes\\objsheet_in.txt (one a line), each as it is modelled, or with 'own' in the turn Raft gives it (as a recipe places it without tilt=), 10 x 6 a sheet: objsheet_<n>.jpg, and objsheet_out.txt with the turn each has in Raft's own scene (which one lies on its side or upside down as it comes - Raft's office table, 12-27)")]
+		public static void ObjectSheetsCommand(string[] args) { StartTest(ObjectSheets(args != null && args.Length > 0 && args[0] == "own")); }
+
+		static IEnumerator ObjectSheets(bool own)
+		{
+			const int W = 10, H = 6, S = 128;
+			yield return PlaceableCatalog.EnsureBuilt();
+			yield return PlaceableCatalog.EnsureIndex();
+			List<string> names = System.IO.File.ReadAllLines(System.IO.Path.Combine(RecipeFolder, "objsheet_in.txt")).Select(l => l.Trim()).Where(l => l.Length > 0).ToList();
+			var lines = new List<string>(); int missing = 0;
+			for (int first = 0; first < names.Count; first += W * H)
+			{
+				List<string> part = names.Skip(first).Take(W * H).ToList();
+				yield return PlaceableCatalog.EnsureLoaded(part);
+				var sheet = new Texture2D(W * S, H * S, TextureFormat.RGB24, false);
+				for (int i = 0; i < part.Count; i++)
+				{
+					GameObject proto = PlaceableCatalog.Get(part[i]);
+					bool ok = proto != null && ObjectThumbnails.DrawTo(part[i], sheet, i % W * S, (H - 1 - i / W) * S, !own);
+					if (!ok) missing++;
+					Vector3 e = proto != null ? proto.transform.localEulerAngles : Vector3.zero;
+					lines.Add((first + i) + "\t" + part[i] + "\t" + (ok ? e.x.ToString("F0") + "," + e.y.ToString("F0") + "," + e.z.ToString("F0") : "missing"));
+					if (i % 6 == 5) yield return null;
+				}
+				sheet.Apply(false);
+				System.IO.File.WriteAllBytes(System.IO.Path.Combine(RecipeFolder, "objsheet_" + (first / (W * H)) + ".jpg"), sheet.EncodeToJPG(90));
+				UnityEngine.Object.Destroy(sheet);
+				System.IO.File.WriteAllLines(System.IO.Path.Combine(RecipeFolder, "objsheet_out.txt"), lines.ToArray());
+			}
+			Log("PASS: object sheets: " + names.Count + " objects, " + missing + " missing");
+		}
+
+		/// <summary>
+		/// The play step "roompics &lt;picture name&gt;" (12-27, item 505: Cistern Hall's office had the basin's rim 1.6 m up through
+		/// its floor): a picture from inside every room - a big floor (RT_Floor) with another one a storey over it - that the
+		/// ground comes up into, from its freest corner to where the ground is highest.
+		/// </summary>
+		static IEnumerator RoomPics(string prefix, Action<int, int> done)
+		{
+			Transform root = playEntry.Root.transform;
+			List<Transform> floors = root.GetComponentsInChildren<Transform>(true).Where(t => t.name == "RT_Floor" && t.parent.name != "RT_Floor" && t.gameObject.activeInHierarchy).ToList();
+			TerrainCollider[] land = root.GetComponentsInChildren<TerrainCollider>();
+			int rooms = 0, n = 0;
+			foreach (Transform f in floors)
+			{
+				if (!floors.Any(o => o != f && new Vector2(o.position.x - f.position.x, o.position.z - f.position.z).magnitude < 1f && o.position.y - f.position.y > 2f && o.position.y - f.position.y < 3.6f)) continue;
+				rooms++;
+				var pts = new List<KeyValuePair<Vector3, float>>();
+				for (int i = 0; i < 8; i++)
+					for (int j = 0; j < 12; j++)
+					{
+						Vector3 p = f.TransformPoint(new Vector3(-0.5f - 5f * i / 7f, 0f, -0.5f - 8f * j / 11f)); float up = 0f;
+						foreach (TerrainCollider c in land) { RaycastHit h; if (c.Raycast(new Ray(p + Vector3.up * 2.85f, Vector3.down), out h, 2.85f)) up = Mathf.Max(up, h.point.y - p.y); }
+						pts.Add(new KeyValuePair<Vector3, float>(p, up));
+					}
+				int over = pts.Count(p => p.Value > 0.1f);
+				if (over < 4) continue;
+				n++;
+				KeyValuePair<Vector3, float> top = pts.OrderByDescending(p => p.Value).First();
+				KeyValuePair<Vector3, float> eye = pts.OrderByDescending(p => (p.Key - top.Key).magnitude - p.Value * 4f).First();
+				Vector3 at = Quaternion.Inverse(root.rotation) * (f.position - playEntry.Position);
+				string file = prefix + "_" + n;
+				Log("  roompics " + file + " floor at " + at.x.ToString("F1") + " " + at.z.ToString("F1") + " h=" + at.y.ToString("F1") + ": ground over " + 100 * over / pts.Count + "% of it, up to " + top.Value.ToString("F2") + " m");
+				yield return PlayPicture(file, eye.Key + Vector3.up * Mathf.Min(2.4f, eye.Value + 1.65f), top.Key + Vector3.up * Mathf.Min(1.4f, top.Value * 0.6f), 8f);
+			}
+			done(rooms, n);
+		}
+
 		static IEnumerator ObjPics(string what, string prefix, float minScale, Action<int, int> done)
 		{
 			int n = 0, loose = 0;

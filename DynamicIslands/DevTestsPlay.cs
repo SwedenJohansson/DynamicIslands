@@ -1594,6 +1594,15 @@ namespace DynamicIslands
 						}
 						break;
 					}
+					case "roompics":
+					{
+						// (roompics <picture name>: a picture from inside every room whose floor the ground comes up through -
+						// DevTestsObjPics.cs, 12-27; how bad it looks is for the eye: it never fails)
+						if (t.Length < 2) { Check(ref ok, false, rl.Where + ": roompics <picture name>"); break; }
+						yield return RoomPics(t[1], (x, y) => Log("roompics " + t[1] + ": " + x + " rooms, " + y + " with ground in them"));
+						checks++;
+						break;
+					}
 					case "objpics":
 					{
 						// (objpics <object> <picture name> [scale=min]: a picture of every such object on the island and what it

@@ -125,6 +125,7 @@ pop
 push at 25 156 h=2.05
 call relay_house
 place VG_LoungeBar1 - at -6.5 -5 sit yaw=90
+# (12-27: the bar stools stand on their feet - PlacementOptions.StandsAs)
 place VG_LoungeBarStool - at -4.8 -6 sit
 place VG_LoungeBarStool - at -4.8 -4 sit
 place Loot_Chest innchest at -9 -8.5 sit yaw=90

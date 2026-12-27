@@ -171,9 +171,10 @@ place Loot_Crate garagecrate at 7 -14 ground yaw=20
 # --- The garden on the villa's seaward side: loungers, a sun shade, a table and chairs, cacti and aloes, two palms; the
 # cooler; the intruders' dogs, and the two that come back ------------------------------------------------------------------
 place "VG_DecorationPrefabBase_WideStationarySunbed Variant" - at -6.5 15 ground
-place VG_PoolChair - at -3.5 15.5 ground
-place VG_PoolChair - at -2 15.5 ground
-place VG_PoolChair - at -0.5 15.5 ground
+# (12-27: the pool chairs stand on their feet - PlacementOptions.StandsAs)
+place VG_PoolChair - at -3.5 15.5 ground sit
+place VG_PoolChair - at -2 15.5 ground sit
+place VG_PoolChair - at -0.5 15.5 ground sit
 place RestaSunshadeGround - at -5 17.8 ground
 place RestaSunshadeGround - at 5 17.5 ground
 place Tangaroa_OutdoorFurniture_Table - at 5 17.5 ground

@@ -65,9 +65,9 @@ next
 push at 0 9 y=20.3
 call rt_storey f2=RT_WallDoor1 l2=RT_WallWindow1 r2=RT_WallWindow1 b1=RT_WallWindow2 b2=RT_WallWindow2
 place "Table Office" - at -3 3.5 sit tilt=-90
-place RT_CommRadio radio at -3.3 3.9 y=1.4 sit drop
+place RT_CommRadio radio at -3.3 3.9 y=1.4 sit drop yaw=180
 place Note_Paper - at -2.3 3.85 y=1.4 sit drop
-place RT_RadarScreen - at -5.45 -0.5 sit yaw=90
+place RT_RadarScreen - at -5.35 -0.5 sit yaw=270
 place Locker radiolocker at -0.6 2.5 sit yaw=270
 place "Chair Office" - at -3 2.7 sit yaw=170
 place RT_RoofLamp - at -3 0 y=2.95

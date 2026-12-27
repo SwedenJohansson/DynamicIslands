@@ -266,7 +266,7 @@ place Creature_PufferFish lupuff at -36 51 ground y=3
 place RT_Floodlight luflood1 at -24 54 ground sit yaw=250
 place Block_Pillar_Wood - at -23 50 ground sit sy=0.46 yaw=270
 place TP_CoolingStation_Monitor_Lever luswitch1 at -23 50 ground y=1.12 scale=2 yaw=270
-place RT_Floodlight_WithoutLightSource luflood2x at -48 55 ground sit yaw=90
+place RT_Floodlight_WithoutLightSource luflood2x at -48 55 ground sit yaw=90 tilt=-90
 place RT_Floodlight luflood2 at -48 55 ground sit yaw=90
 place Loot_ChestSmall lulens1 at -34.8 57 h=-5 sit yaw=0
 place Loot_ChestSmall lulens2 at -37.8 57.5 h=-2 sit yaw=90

@@ -443,6 +443,7 @@
     <Compile Include="DevTestsCaveSeam.cs" />
     <Compile Include="DevTestsBigBoxes.cs" />
     <Compile Include="DevTestsObjPics.cs" />
+    <Compile Include="DevTestsRooms.cs" />
     <Compile Include="DevTestsSwallowed.cs" />
     <Compile Include="DevTestsSeaGrass.cs" />
     <Compile Include="DevTestsDigTunnel.cs" />

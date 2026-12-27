@@ -37,6 +37,7 @@ place VP_BrickStack02 - at -10 3 ground sit yaw=80
 # --- The site office corner: locker, notice, toilet, spotlight, dumpster -------------------------------------------
 place Note_Sign notice at -3 -8 ground sit yaw=180
 place Locker officelocker at -8 -3 ground sit yaw=90
+# (12-27: the toilet stands on their feet - PlacementOptions.StandsAs)
 place VP_PortableToilet - at -9 -6 ground sit yaw=90
 place RT_Floodlight - at 5 -8 ground sit yaw=200
 place VP_Dumpster01 - at 6 -2 ground sit yaw=270

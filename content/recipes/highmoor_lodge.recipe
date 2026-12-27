@@ -194,6 +194,7 @@ roof 5 4 at 0 0 y=0.1 wood
 place VG_LoungeStage - at 3.75 4.6 y=0.1 sit
 place Placeable_Piano - at 5.95 3.45 y=0.61 sit yaw=200
 place Note_Papers page5 at 3.2 4.8 y=0.61 drop yaw=-10 rot=0,0,0
+# (12-27: the lounge chairs stand on their feet - PlacementOptions.StandsAs)
 place VG_LoungeChair - at 1 0.6 y=0.1 sit yaw=10
 place VG_LoungeChair - at 2 0.6 y=0.1 sit yaw=-5
 place VG_LoungeChair - at 5.5 0.6 y=0.1 sit

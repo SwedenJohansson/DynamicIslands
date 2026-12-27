@@ -189,6 +189,11 @@ namespace DynamicIslands.Editor
 			File.Objects.RemoveAll(o => (o.Props == null || o.Props.Count == 0) && new Vector2(o.Position.x - p.x, o.Position.z - p.y).sqrMagnitude < radius * radius);
 		}
 
+		/// <summary>Raft's things modelled lying on their back (their up is their z, their feet at their pivot), and the turn that
+		/// has their front to +z: stood up here. The generator's radio rooms had table and chair on their side, its floodlights
+		/// shone straight up (12-27, items 500 and 503).</summary>
+		internal static readonly Dictionary<string, float> Standing = new Dictionary<string, float> { { "Table Office", 0f }, { "Chair Office", 0f }, { "RT_Floodlight", 180f } };
+
 		public IslandObject Add(string name, Vector3 position, float yaw = 0f, Dictionary<string, string> props = null, float clear = 3f)
 		{
 			var p2 = new Vector2(position.x, position.z);
@@ -201,7 +206,9 @@ namespace DynamicIslands.Editor
 			}
 			if (clear > 0f) Clear(p2, clear);
 			GameObject proto = PlaceableCatalog.Get(name);
-			var o = new IslandObject { Name = name, Position = position, EulerRotation = new Vector3(0, yaw, 0), Scale = proto != null ? proto.transform.localScale : Vector3.one, Props = props, Unscaled = proto == null };
+			float turn;
+			bool standing = Standing.TryGetValue(name, out turn);
+			var o = new IslandObject { Name = name, Position = position, EulerRotation = standing ? new Vector3(-90f, yaw + turn, 0f) : new Vector3(0, yaw, 0), Scale = proto != null ? proto.transform.localScale : Vector3.one, Props = props, Unscaled = proto == null };
 			File.Objects.Add(o);
 			placed.Add(p2);
 			return o;

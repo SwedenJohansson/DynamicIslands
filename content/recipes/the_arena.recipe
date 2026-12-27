@@ -205,7 +205,7 @@ place Balboa_DecorationPrefabBase_Flatscreen - at -3.2 -2.2 y=2 drop
 place Balboa_DecorationPrefabBase_Flatscreen - at -2.4 -2.2 y=2 drop
 place Balboa_DecorationPrefabBase_Flatscreen - at -1.6 -2.2 y=2 drop
 place Note_Paper wardenlog at -2.5 -1.6 y=2 drop yaw=10
-place RT_RadarScreen - at -5.3 4.6 y=0 sit yaw=90
+place RT_RadarScreen - at -5.3 4.6 y=0 sit yaw=270
 place Loot_ChestLarge prizevault at -1 4.4 y=0 sit yaw=-90
 place Zone_Trigger controlroom at -3 3 y=1.5
 macro slab x1 x2 z1 z2

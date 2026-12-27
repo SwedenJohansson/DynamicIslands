@@ -87,6 +87,7 @@ place Note_Book shiftledger at 3.2 0.6 y=0.1 sit yaw=20
 place Bed_Simple - at 1.15 2.2 y=0.1 sit yaw=90
 pop
 place Van_4 - at -10 -19 ground sit yaw=10
+# (12-27: the toilet stands on their feet - PlacementOptions.StandsAs)
 place VP_PortableToilet - at -11 -9 ground sit yaw=250
 place Placeable_Lantern_FireBasket - at -12 -17 ground sit
 

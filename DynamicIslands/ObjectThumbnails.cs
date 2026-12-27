@@ -161,13 +161,29 @@ namespace DynamicIslands.Editor
 			return tex;
 		}
 
-		bool Render(string name)
+		/// <summary>The object's picture in a sheet; level: without the turn Raft gives it (as the generator's things
+		/// stand) into a sheet: CIObjectSheets.</summary>
+		internal static bool DrawTo(string name, Texture2D sheet, int x, int y, bool level)
+		{
+			if (instance == null) instance = new GameObject("CustomIslands_Thumbnails").AddComponent<ObjectThumbnails>();
+			if (!instance.Render(name, level)) return false;
+			RenderTexture previous = RenderTexture.active;
+			RenderTexture.active = work;
+			sheet.ReadPixels(new Rect(0, 0, Size, Size), x, y, false);
+			RenderTexture.active = previous;
+			return true;
+		}
+
+		bool Render(string name, bool level = false)
 		{
 			GameObject go = PlaceableCatalog.Spawn(name, null);
 			if (go == null) return false;
 			try
 			{
 				go.transform.position = Stage;
+				if (level) go.transform.rotation = Quaternion.identity;
+				// (as it is put down: a bar stool's own copy in Raft's scene lies on its side)
+				else if (PlacementOptions.StandsAs.ContainsKey(name)) go.transform.rotation = PlacementOptions.StandsAs[name];
 				foreach (Transform t in go.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = Layer;
 				// The picture shows the full-detail model
 				foreach (LODGroup g in go.GetComponentsInChildren<LODGroup>()) g.ForceLOD(0);

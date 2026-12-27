@@ -150,7 +150,7 @@ place Zone_Atmosphere pitdark at 20 -42 h=-12
 # --- The drowned avenue: street lamps standing in the sea, from the ferry islet past the offices to the Meridian Tower --
 for sx -20 40 12
 place RT_Pillar - at $sx {-22+$sx*0.25} h=-12 sy=4.6
-place RT_Floodlight_WithoutLightSource - at $sx {-22+$sx*0.25} h=1.85 yaw=90
+place RT_Floodlight_WithoutLightSource - at $sx {-22+$sx*0.25} h=1.85 yaw=90 tilt=-90
 next
 
 # --- The north-east islet: palms, a bench, a lamp-post ---------------------------------------------------------------

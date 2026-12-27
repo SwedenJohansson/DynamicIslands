@@ -152,6 +152,7 @@ call floors w=4 d=3 y=0.1
 call corners w=4 d=3
 roof 4 3 at 0 0 y=0.1
 place VG_LoungeBar2 - at 3 3 y=0.1 sit yaw=180
+# (12-27: the bar stools stand on their feet - PlacementOptions.StandsAs)
 place VG_LoungeBarStool - at 2 1.2 y=0.1 sit
 place VG_LoungeBarStool - at 3.6 1.2 y=0.1 sit
 place "Box Small" beachbarbox at 0.8 3.8 y=0.1 sit yaw=20
@@ -179,9 +180,9 @@ pop
 push at 8 -18 h=18.1 yaw=180
 call rt_storey b1=none b2=none f1=none f2=none l1=none l2=none l3=none r1=none r2=none r3=none
 call rt_railing y=0
-place VG_PoolChair - at -2 -2 y=0 drop yaw=90
-place VG_PoolChair - at -2 0 y=0 drop yaw=90
-place VG_PoolChair - at -2 2 y=0 drop yaw=90
+place VG_PoolChair - at -2 -2 y=0 drop sit yaw=90
+place VG_PoolChair - at -2 0 y=0 drop sit yaw=90
+place VG_PoolChair - at -2 2 y=0 drop sit yaw=90
 pop
 place RT_Stair - at 14 -21.75 h=6.1 yaw=90
 place RT_Stair - at 17 -14.25 h=9.1 yaw=270

@@ -59,6 +59,7 @@ place VG_LoungeCouch - at -4.8 3.9 sit yaw=180
 place VG_LoungeCouch - at -2.9 3.9 sit yaw=180
 place VG_LoungeTable table at -4 2.6 sit
 place Note_Paper dnote at -3.8 2.5 y=0.78 sit
+# (12-27: the bar stools stand on their feet - PlacementOptions.StandsAs)
 place VG_LoungeBarStool - at -6.7 0.9 sit
 place VG_LoungeBarStool - at -6.6 2.2 sit
 place "VG_DecorationPrefabBase_WideStationarySunbed Variant" - at -9.5 5.5 sit yaw=60

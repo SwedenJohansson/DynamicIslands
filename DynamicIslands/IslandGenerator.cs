@@ -406,7 +406,7 @@ namespace DynamicIslands.Editor
 		static IslandObject Sit(MapKit k, Frame f, string name, float x, float z, float dy = 0f, float yaw = 0f, Dictionary<string, string> props = null)
 		{
 			Bounds b;
-			return P(k, f, name, x, z, dy - (GenBuildings.Measured(name, out b) ? b.min.y : 0f), yaw, props);
+			return P(k, f, name, x, z, dy - (!MapKit.Standing.ContainsKey(name) && GenBuildings.Measured(name, out b) ? b.min.y : 0f), yaw, props);
 		}
 
 		/// <summary>A frame whose 6 x 9 floor (x -6..0, z -4.5..4.5) has its middle at c.</summary>
@@ -528,14 +528,12 @@ namespace DynamicIslands.Editor
 		/// <summary>A radio room's things on its floor: the radio on its table, a chair, a locker with loot, the radar screen, a lamp.</summary>
 		static void RadioRoom(MapKit k, Frame f, string title)
 		{
-			// (Raft's office table is modelled lying on its side, 12-27: stood up, its feet are at its pivot and its top 0.8 m over
-			// them; as it was the radio hung in the air beside the plate)
-			IslandObject table = P(k, f, "Table Office", -3f, 3.55f);
-			table.EulerRotation = new Vector3(-90f, table.EulerRotation.y, 0f);
-			Sit(k, f, "RT_CommRadio", -3.3f, 3.6f, 0.8f);
+			// (its top 0.8 m over its feet; MapKit.Standing)
+			Sit(k, f, "Table Office", -3f, 3.55f);
+			Sit(k, f, "RT_CommRadio", -3.3f, 3.6f, 0.8f, 180f); // (its front to the room)
 			Sit(k, f, "Chair Office", -3f, 2.6f, 0f, 170f);
 			Sit(k, f, "Locker", -0.6f, 2.5f, 0f, 270f, new Dictionary<string, string> { { ObjectProps.LootItems, MapKit.Loot("Metal") }, { ObjectProps.NoteTitle, title } });
-			Sit(k, f, "RT_RadarScreen", -5.45f, -0.5f, 0f, 90f);
+			Sit(k, f, "RT_RadarScreen", -5.35f, -0.5f, 0f, 270f); // (its front to the room)
 			P(k, f, "RT_RoofLamp", -3f, 0f, 2.95f);
 		}
 
@@ -1126,8 +1124,8 @@ namespace DynamicIslands.Editor
 			if (lighthouse)
 			{
 				Rt(k, "TP_RotatingRedLight", c, y0, -3f, 0f, 13.3f);
-				Rt(k, "RT_Floodlight", c, y0, -1.5f, 3.6f, 13.3f, 180f);
-				Rt(k, "RT_Floodlight", c, y0, -4.5f, 3.6f, 13.3f, 180f);
+				Rt(k, "RT_Floodlight", c, y0, -1.5f, 3.6f, 13.02f, 180f);
+				Rt(k, "RT_Floodlight", c, y0, -4.5f, 3.6f, 13.02f, 180f);
 			}
 			else
 			{

@@ -75,6 +75,7 @@ place VG_LoungeBar2 - at 3.3 3.4 y=0.1 sit
 place VG_LoungeBarShelf - at 3.75 4.3 y=0.6 sit yaw=180
 place Note_Paper memo at 3.75 4.3 y=1.2 drop yaw=8
 place Loot_ChestSmall lockbox at 6.6 3.9 y=0.1 sit yaw=180
+# (12-27: the bar stools stand on their feet - PlacementOptions.StandsAs)
 place VG_LoungeBarStool - at 2.2 1.9 y=0.1 sit
 place VG_LoungeBarStool - at 3.4 1.9 y=0.1 sit
 place VG_LoungeBarStool - at 4.6 1.9 y=0.1 sit

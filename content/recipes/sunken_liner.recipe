@@ -102,6 +102,7 @@ place ReefHuts_Pillar1 - at -17.9 8.5 ground
 place ReefHuts_Pillar1 - at -14.1 8.5 ground
 place ReefHuts_Tarpaulin - at -16 7.5 h=9.45 tilt=4 rot=0,0,0
 place campfire_1 - at -12.5 11.5 ground
+# (12-27: the lounge chairs stand on their feet - PlacementOptions.StandsAs)
 place VG_LoungeChair - at -12 8.8 ground sit y=0.15 yaw=200
 place VG_LoungeChair - at -14 13 ground yaw=150 roll=80
 place Crate_Big_01 - at -16.8 7.2 ground

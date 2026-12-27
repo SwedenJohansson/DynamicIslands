@@ -145,7 +145,7 @@ place "Table Office" harbourdesk at -3 3.4 sit tilt=-90
 place "Chair Office" - at -3 2.5 sit yaw=170
 place Locker harbourlocker at -5.4 3.6 sit yaw=90
 place Note_Book - at -2.4 3.7 y=1.4 sit drop
-place RT_RadarScreen - at -0.5 0 sit yaw=-90
+place RT_RadarScreen - at -0.7 0 sit yaw=90
 place "Box Big" - at -5.3 -3.6 sit yaw=15
 pop
 # (box agent 10-25: at 54.6 -2.4 the pole and notice stood 5 m inside the harbour cliff - moved out onto the deck)

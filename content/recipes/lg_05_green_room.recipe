@@ -1561,6 +1561,7 @@ place Block_HalfWall_Wood - at -0.75 -1.5 y=0.15 yaw=0
 place Block_Wall_Wood - at 0.75 1.5 y=0.1 yaw=0
 place Block_Wall_Wood - at -1.5 0.75 y=0.1 yaw=90
 place Block_HalfWall_Wood - at 0.75 -1.5 y=0.15 yaw=0
+# (12-27: the bar stools stand on their feet - PlacementOptions.StandsAs)
 roof 2 2 at -1.5 -1.5 y=0.1 wood
 place Note_Paper programme at 0.4 -1.5 y=1.46 drop yaw=10
 place Loot_ChestSmall tillbox at -0.9 0.9 y=0.12 yaw=180
