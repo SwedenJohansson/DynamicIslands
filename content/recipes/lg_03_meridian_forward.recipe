@@ -1926,6 +1926,8 @@ place Creature_Swordfish swordfish at -96 -72 ground y=4
 prop swordfish creature.count=1
 place Creature_SeaTurtle reefturtle at -4 -104 ground y=0.8
 prop reefturtle creature.count=1
+place Creature_StormJelly stormjelly at -48 -108 ground y=2.6
+prop stormjelly creature.count=1
 # --- end monsters ---
 # hanging rocks
 clear at 15.3 4.6 r=1.2 all only=^SmallRock_02\b

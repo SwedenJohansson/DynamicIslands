@@ -12,9 +12,14 @@ picture mon03_2 -89.7 +1.6 -68.9 -96.0 +0.8 -72.0 aim=Swordfish light
 at -4.7 -97.0
 wait 4
 picture mon03_3 -4.7 +1.6 -97.0 -4.0 +0.8 -104.0 aim=Great_sea_turtle light
+at -45.7 -101.4
+wait 4
+picture mon03_4 -45.7 +1.6 -101.4 -48.0 +0.8 -108.0 aim=Storm_jelly light
 expect animals Hammer shrimp 1
 expect animals Swordfish 1
 expect animals Great sea turtle 1
+expect animals Storm jelly 1
 kill Hammer shrimp
 kill Swordfish
 kill Great sea turtle
+kill Storm jelly

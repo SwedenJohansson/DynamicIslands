@@ -31,12 +31,14 @@ namespace DynamicIslands
 		}
 
 		static bool gfxLow;
+		/// <summary>Drawn frames while low: every n-th (CIGfx draw n). The game goes on at its full pace in between; pictures and films draw every frame (GfxShotBegin).</summary>
+		static int gfxDraw = 1;
 		static int gfxFps = 30, gfxShotDepth;
 		static GfxState gfxHigh;
 		static bool gfxHooked;
 		const int GfxWidth = 1280, GfxHeight = 720;
 
-		[ConsoleCommand(name: "CIGfx", docs: "Dev, anywhere: graphics for test runs. CIGfx low [fps]: windowed 1280x720, lowest quality, no shadows, lowest water, no AO/AA/volumetric light, frame cap (default 30, 0 = none) - this session only, Settings.rgd keeps the user's values; CIGfx high: the user's values back; CIGfx status. Pictures (play_*.jpg, recipe and library pictures) are taken at the user's quality anyway; CIShot captures the screen as it is")]
+		[ConsoleCommand(name: "CIGfx", docs: "Dev, anywhere: graphics for test runs. CIGfx low [fps]: windowed 1280x720, lowest quality, no shadows, lowest water, no AO/AA/volumetric light, frame cap (default 30, 0 = none) - this session only, Settings.rgd keeps the user's values; CIGfx high: the user's values back; CIGfx status. Pictures (play_*.jpg, recipe and library pictures) are taken at the user's quality anyway; CIShot captures the screen as it is CIGfx draw <n>: while low, draw only every n-th frame (the game keeps its pace; pictures draw every frame)")]
 		public static void GfxCommand(string[] args)
 		{
 			string a = args != null && args.Length > 0 ? args[0].ToLowerInvariant() : "status";
@@ -50,6 +52,14 @@ namespace DynamicIslands
 			{
 				if (gfxLow) GfxRestore(true);
 				Log("GFX high: " + GfxStatus());
+			}
+			else if (a == "draw")
+			{
+				// (user 12-27: more room on the PC for three Rafts. A quarter to a third of a test Raft's work was drawing frames nobody looks at. Not for tests that take
+				// plain screenshots, so off unless asked for)
+				int n; if (args.Length < 2 || !int.TryParse(args[1], out n)) n = 3;
+				gfxDraw = Mathf.Clamp(n, 1, 10); GfxDraw(gfxLow && gfxShotDepth == 0);
+				Log("GFX draws every " + (gfxDraw == 1 ? "frame" : gfxDraw + ". frame") + (gfxLow ? "" : " once graphics are low"));
 			}
 			else Log("GFX " + (gfxLow ? "low" : "high") + ": " + GfxStatus());
 		}
@@ -110,11 +120,14 @@ namespace DynamicIslands
 			GfxWater(true, -1);
 			GfxPost(false, false, false, false);
 			GfxVolumetric(0);
+			GfxDraw(true);
 			if (!screen) return;
 			QualitySettings.vSyncCount = 0;
 			GfxCap();
 			Screen.SetResolution(GfxWidth, GfxHeight, FullScreenMode.Windowed);
 		}
+
+		static void GfxDraw(bool sparing) { UnityEngine.Rendering.OnDemandRendering.renderFrameInterval = sparing ? gfxDraw : 1; }
 
 		/// <summary>The low frame cap. Raft's GameManager.Update puts its own static targetFrameRate (the settings' FPS cap)
 		/// into Application.targetFrameRate every frame: that static is set too (10-20: the cap had stayed at 60).</summary>
@@ -128,6 +141,7 @@ namespace DynamicIslands
 		/// <summary>The user's values back; with <paramref name="screen"/> also their window, vsync and frame cap (and low ends).</summary>
 		static void GfxRestore(bool screen)
 		{
+			GfxDraw(false);
 			GfxState s = gfxHigh;
 			if (s == null) return;
 			QualitySettings.SetQualityLevel(s.quality, screen);
@@ -196,7 +210,7 @@ namespace DynamicIslands
 			string[] names = QualitySettings.names;
 			int q = QualitySettings.GetQualityLevel();
 			return "window " + Screen.width + "x" + Screen.height + " " + Screen.fullScreenMode + ", quality " + q + (q < names.Length ? " " + names[q] : "") +
-				", shadows " + QualitySettings.shadows + ", water " + water + ", vsync " + QualitySettings.vSyncCount + ", fps cap " + Application.targetFrameRate +
+				", shadows " + QualitySettings.shadows + ", water " + water + ", vsync " + QualitySettings.vSyncCount + ", fps cap " + Application.targetFrameRate + ", drawn 1 in " + UnityEngine.Rendering.OnDemandRendering.renderFrameInterval + ", texture limit " + QualitySettings.masterTextureLimit +
 				(gfxHigh != null ? " (user: " + gfxHigh.width + "x" + gfxHigh.height + " " + gfxHigh.mode + ", quality " + gfxHigh.quality + ", water " + gfxHigh.water + ")" : "");
 		}
 

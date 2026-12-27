@@ -6,11 +6,16 @@ hour 12
 at -78.4 -47.1
 wait 4
 picture mon11_1 -85.2 +2.2 -45.6 -92.0 +1 -44.0 aim=Stone_giant light
+at -72.5 4.2
+wait 4
+picture mon11_2 -75.2 +2.2 8.4 -80.0 +1 16.0 aim=Giant_scorpion light
 expect animals Stone giant 1
+expect animals Giant scorpion 2
 walk -66.0 -50.0 to -70.7 -53.1
 read The Heap
 picture mon11_sign -68.8 +2.4 -54.5 -99.0 +1.2 -50.0 light
 kill Stone giant
+kill Giant scorpion
 expect message It sits down, stone by stone
 walk -72.2 -55.2 to -97.2 -50.3
 picture mon11_box -96.0 +1.8 -48.0 -99.0 +0.4 -50.0 light

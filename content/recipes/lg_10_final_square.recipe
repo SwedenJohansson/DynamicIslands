@@ -6038,6 +6038,8 @@ prop blackbox note.title=Mate in One
 prop blackbox loot.refill=0
 place Note_Sign blacksign at -104 -46 ground yaw=73 sit
 note blacksign The Fifth Horse | So this is where he went.\n\nHe has grown since the first island, and he has brought two friends. They do that, if you leave them on the board and nobody plays.\n\nHe strikes with his hooves, and then comes the LEAP: when the ground under you turns red, stand somewhere else. - B.Q.
+place Creature_StrawMan fieldman at 22 -92 ground yaw=0
+prop fieldman creature.count=1
 # --- end monsters ---
 # hanging rocks
 clear at 34.6 138.6 r=1.2 all only=^CaravanIsland_SmallRock_2\b
