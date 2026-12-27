@@ -10,6 +10,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **Hunger and thirst** (world setting): in World settings, next to Monster difficulty, food and water can run down 10 % or 5 %
+  slower, or 5 to 25 % faster. Raft's own (0 %) is the default. The host can change it in a world (Esc > Custom Islands, or
+  `HungerRate`) ([guide 9.2](docs/GUIDE.md#92-world-rules-monster-difficulty-and-build-cost)).
 - **Gates, lids and drawbridges** (island makers): an object that opens and closes can now tip over and swing round a hinge, any other
   object on the island, so all the pieces of a big door, a lid or a bridge move as one. A heavy one can make the ground shake. New
   particles for the moment something is won: confetti ([guide 6.2](docs/GUIDE.md#62-behaviour-and-events)).

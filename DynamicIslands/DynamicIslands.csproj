@@ -422,6 +422,8 @@
     <Compile Include="DevTestsLoad.cs" />
     <Compile Include="NewWorldOptions.cs" />
     <Compile Include="MonsterDifficulty.cs" />
+    <Compile Include="HungerRate.cs" />
+    <Compile Include="DevTestsHungerRate.cs" />
     <Compile Include="WorldRules.cs" />
     <Compile Include="DevTestsDifficulty.cs" />
     <Compile Include="DevTestsHostSettings.cs" />
