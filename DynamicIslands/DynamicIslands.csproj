@@ -202,6 +202,7 @@
     <Compile Include="PiecesWindow.cs" />
     <Compile Include="SelectionTools.cs" />
     <Compile Include="SeaGrass.cs" />
+    <Compile Include="SeaPlants.cs" />
     <Compile Include="ObjectPick.cs" />
     <Compile Include="MyIslandsWindow.cs" />
     <Compile Include="StoryRemakes.cs" />

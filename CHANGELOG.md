@@ -149,6 +149,8 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   The island files are not changed.
 - **Fixed: Small boulders glued to steep cliffs** (players): on some 40 islands, most of them on Star Fort, Shelter Atoll
   and Old Mine Islet, small scattered boulders hung half out in the air from a steep cliff. They are gone now; the island files are not changed.
+- **Fixed: Sea vines that stood out of the water** (players, builders): in shallow water they are now small enough to stay
+  under the surface, in every world and on islands made before, and the generator makes them that size.
 - **Fixed: Ladders in The Long Game that could not be climbed** (players): Raft's ladders are climbed from one side
   only, and some faced the wrong way or had something hanging in front of them. The crow's nest on The Green Room
   (a main quest step), all eight floors and the roof of the glass towers on The Tin Moon Fair and The Final Square,
