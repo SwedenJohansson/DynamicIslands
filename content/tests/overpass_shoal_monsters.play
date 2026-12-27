@@ -1,6 +1,6 @@
 # Overpass Shoal: the new monsters of 12-27 (CIPlay overpass_shoal_monsters): made by plays15.py from swap15.json
 island Overpass Shoal
-offset 0 0
+offset 0.0177 -0.0024
 weather Calm
 hour 12
 at 33.9 65.9
