@@ -637,5 +637,10 @@ clear at -86.07 44.14 r=2.5 all only=Bamboo
 # (11-28 fs2: lib 3.6 sheet still found the sunk house pit's own walls bare round -73 -29 - keep= left them as sheets;
 #     walls= raises no point either, so the dive site stays as built, but stands rock at its bare faces)
 cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low walls=-81,-33,16
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# workshop
+place TP_Moontown_Barrel02 - at 49.12 67.07 h=2.969 sit yaw=180
+place "Box Small" - at 50.68 65.04 h=2.980 sit
+# --- end of the furniture
 clearrooms
 save Bridgeworks Crown

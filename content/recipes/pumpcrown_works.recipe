@@ -415,5 +415,30 @@ call ar_plants_hill x=4 z=62 r=12 seed=6020
 #     over its -16 m floor, and the sunk boat's crate behind a talus bank out of reach: walls= raises no point there, so the
 #     dive site stays as built, and stands rock at its bare faces, as on Bridgeworks Crown and Hookline Stack)
 cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low walls=-68,-38,16
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# workshop
+place "VG_DecorationPrefabBase_Workbench Variant" - at 66.95 -36.08 h=2.060 sit
+place "VG_DecorationPrefabBase_WorkshopStorage_2 Variant" - at 66.67 -44.55 h=2.060 sit yaw=180
+place "VG_DecorationPrefabBase_WorkshopStorage_3 Variant" - at 66.06 -43.13 h=2.060 sit yaw=270
+place Placeable_ResearchTable - at 71.44 -36.50 h=2.060 sit yaw=180
+place TP_Moontown_Barrel01 - at 66.41 -36.84 h=2.060 sit yaw=90
+place Pallet - at 69.06 -36.48 h=2.060 sit yaw=180 scale=0.6
+# derelict
+place Cabinet_01 - at -69.10 -38.10 h=-15.997 sit
+place "VG_DecorationPrefabBase_BenchWithDrawers Variant" - at -66.99 -39.92 h=-15.997 sit yaw=90
+place VP_MovingBox01 - at -68.77 -37.42 h=-15.997 sit yaw=90
+place "Balboa_DecorationPrefabBase_Trash Bag 1" - at -69.16 -35.43 h=-15.988 sit yaw=90
+place "VG_DecorationPrefabBase_Plants_Destroyed_2 Variant" - at -69.10 -39.38 h=-15.997 sit yaw=90
+# engine
+place Balboa_DecorationPrefabBase_Generator - at -2.53 -46.47 h=2.160 sit yaw=90
+place "Balboa_DecorationPrefabBase_ElectronicCloset 1" - at -0.53 -46.86 h=2.160 sit
+place "VG_DecorationPrefabBase_BenchWithDrawers Variant" - at -0.53 -39.02 h=2.160 sit
+place TP_Moontown_Barrel04 - at -1.35 -47.05 h=2.160 sit
+place TP_Moontown_Barrel04 - at -1.93 -38.95 h=2.160 sit yaw=180
+place "VG_DecorationPrefabBase_EmergencyGenerator Variant" - at -2.44 -42.81 h=2.160 sit yaw=90
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 0.78 -38.59 h=2.160 sit
+place TangaroaBucket - at -2.73 -38.85 h=2.160 sit yaw=90
+place Placeable_BatteryCharger - at 0.21 -46.84 h=2.160 sit
+# --- end of the furniture
 clearrooms
 save Pumpcrown Works

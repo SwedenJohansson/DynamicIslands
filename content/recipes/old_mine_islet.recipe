@@ -511,5 +511,17 @@ reseat trees
 clear at 13 9 r=13 only=(?i)Tree
 
 # ground, plants and leaves out of the rooms and off the bridges
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# hut
+place Placeable_Cupboard_Medium - at 62.84 -3.16 h=21.981 sit yaw=90
+place Placeable_Lantern_Metal - at 62.77 -3.50 h=23.395 sit yaw=175
+place UT_MarketBasket01 - at 64.86 -4.99 h=21.981 sit
+# store
+place TP_Shelf01 - at -46.12 -50.08 h=-9.991 sit yaw=315
+place Shelf_Empty_02 - at -47.58 -47.55 h=-9.991 sit yaw=135
+place TP_Moontown_Barrel04 - at -46.45 -46.95 h=-9.991 sit yaw=45
+place VP_MovingBox01 - at -46.86 -48.16 h=-9.991 sit yaw=225
+place TangaroaBucket - at -45.08 -48.79 h=-9.991 sit yaw=315
+# --- end of the furniture
 clearrooms
 save Old Mine Islet

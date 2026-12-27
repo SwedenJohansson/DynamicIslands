@@ -398,4 +398,26 @@ prop jymt zone.message=The top of the rooftop run - a tin is wedged on the last 
 pop
 # --- end of jump course mt ---
 
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# office
+place "VG_DecorationPrefabBase_Desk Variant" - at -6.79 -22.46 h=-12.540 sit yaw=180
+place "VG_DecorationPrefabBase_DeskLamp Variant" - at -6.62 -22.38 h=-11.727 sit yaw=1
+place Placeable_OpenBook - at -7.16 -22.46 h=-11.727 sit yaw=180
+place "VP_DecorationPrefabBase_Bookshelf Filled 2" - at -5.92 -21.38 h=-12.540 sit
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at -11.78 -21.05 h=-12.540 sit yaw=270
+place "VG_DecorationPrefabBase_Billy Variant" - at -5.95 -15.55 h=-12.540 sit yaw=90
+place MediumPlant3 - at -11.37 -21.76 h=-12.540 sit yaw=90
+place Painting_Architect - at -11.79 -22.30 h=-11.040 sit yaw=270
+place "VG_DecorationPrefabBase_Clock Variant" - at -10.73 -13.90 h=-11.040 sit
+place Placeable_Table_Square_Small - at -7.92 -22.25 h=-12.540 sit
+place "VG_DecorationPrefabBase_DeskLamp Variant" - at -7.90 -22.30 h=-11.925 sit yaw=82
+place "VG_DecorationPrefabBase_Clock Variant" - at -5.89 -20.05 h=-11.040 sit yaw=90
+# bunk
+place "VG_DecorationPrefabBase_BunkBed Variant" - at -11.22 -14.93 h=-9.540 sit yaw=180
+place Bed_Simple - at -10.65 -18.52 h=-9.540 sit yaw=90
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at -8.18 -13.93 h=-9.540 sit
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at -7.61 -13.93 h=-9.540 sit
+place Placeable_Rug_Rectangle - at -7.68 -20.25 h=-9.540 sit
+place "VG_DecorationPrefabBase_Clock Variant" - at -11.80 -16.75 h=-8.040 sit yaw=270
+# --- end of the furniture
 save The Drowned Metropolis

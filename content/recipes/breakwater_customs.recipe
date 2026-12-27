@@ -360,5 +360,35 @@ prop bwboar creature.respawn=0
 # (12-24: the generator's bamboo, its ground cut away under it by the den and the shore: it stood in the air)
 clear at -68.9 45.3 r=1.2 all only=^Bamboo_1
 clear at -56.6 43.4 r=1.2 all only=^Bamboo_1
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# office
+place "VG_DecorationPrefabBase_Desk Variant" - at 12.33 -29.24 h=2.060 sit yaw=270
+place "VG_DecorationPrefabBase_DeskLamp Variant" - at 12.30 -29.12 h=2.873 sit yaw=265
+place Placeable_OpenBook - at 12.33 -29.73 h=2.873 sit yaw=270
+place "Table Office" - at 14.88 -31.00 h=2.060 sit
+place Placeable_Bookpile - at 14.78 -31.11 h=2.861 sit yaw=168
+place Placeable_Mug - at 15.29 -31.11 h=2.861 sit yaw=11
+place "VP_DecorationPrefabBase_Bookshelf Filled 1" - at 17.14 -35.21 h=2.060 sit yaw=90
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 12.05 -26.67 h=2.060 sit yaw=270
+place Placeable_Cupboard_Medium - at 17.63 -33.90 h=2.060 sit yaw=270
+place Placeable_Bookpile_Standing - at 17.62 -33.77 h=3.473 sit yaw=261
+place TP_FileBox01 - at 12.29 -34.87 h=2.060 sit
+place TP_FileBox02 - at 12.46 -32.90 h=2.060 sit yaw=90
+place "VG_DecorationPrefabBase_BoardWithPapers Variant" - at 12.07 -32.75 h=3.060 sit yaw=270
+place "VG_DecorationPrefabBase_Clock Variant" - at 17.93 -30.50 h=3.560 sit yaw=90
+# control
+place Balboa_DecorationPrefabBase_Desk - at -2.45 -80.80 h=1.060 sit yaw=90
+place TP_DeskLamp - at -2.35 -81.71 h=1.996 sit yaw=12
+place "Balboa_DecorationPrefabBase_ElectronicCloset 1" - at -2.41 -83.77 h=1.060 sit yaw=90
+place "Balboa_DecorationPrefabBase_ElectronicCloset 3" - at 2.36 -77.65 h=1.060 sit yaw=270
+place TP_CabinetCharts04 - at 2.54 -78.80 h=1.060 sit yaw=270
+place "Table Office" - at -0.37 -77.65 h=1.060 sit
+place "VG_DecorationPrefabBase_OfficeChair Variant" - at -0.79 -76.70 h=1.060 sit yaw=1
+place "VG_DecorationPrefabBase_OfficeChair Variant" - at -0.79 -78.60 h=1.060 sit yaw=180
+place Balboa_DecorationPrefabBase_RadioDevice - at -0.40 -77.62 h=1.861 sit
+place Placeable_Mug - at -0.81 -77.75 h=2.099 sit yaw=172
+place "VG_DecorationPrefabBase_BoardWithPapers Variant" - at -0.62 -75.41 h=2.060 sit
+place "VG_DecorationPrefabBase_Clock Variant" - at 2.93 -83.65 h=2.760 sit yaw=90
+# --- end of the furniture
 clearrooms max=2
 save Breakwater Customs

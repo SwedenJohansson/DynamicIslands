@@ -548,4 +548,9 @@ brush rock from 87 -12.6 to 93 -12.6 r=3 s=10 frames=30
 # (fin 11-28 ab3, the_abyss.play: the raft walk from the east still swam (not grounded, y 0.0) at the deck's edge (foundations 0.13):
 #     a bank of dry ground, 0.1 m over the sea, from 31 to 22.9 east of the raft (z -8 to -2 and past), laid after the cliffs step)
 brush flatten from 31 -5 to 22.9 -5 r=3.8 s=20 frames=700 h=0.1
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# hut
+place Placeable_Cupboard_Medium - at -73.16 8.83 h=29.984 sit yaw=90
+place Placeable_Lantern_Metal - at -73.19 8.55 h=31.397 sit yaw=350
+# --- end of the furniture
 save The Abyss

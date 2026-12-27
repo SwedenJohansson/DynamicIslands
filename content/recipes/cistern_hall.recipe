@@ -565,5 +565,25 @@ clear at 37 -32 r=1.5 all only=(?i)mango
 # (walls=, lib 3.5.1 extra fixes 11-23: the kept walls still showed as bare sheets - no talus there, so the pit keeps its depth, but rock is stood on its faces)
 cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low walls=24,-80,18|6,-58,19
 # ground, plants and leaves out of the rooms and off the bridges
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# engine
+place Balboa_DecorationPrefabBase_Generator - at 7.39 -53.57 h=1.060 sit yaw=270
+place "Balboa_DecorationPrefabBase_ElectronicCloset 1" - at 2.50 -53.52 h=1.060 sit yaw=90
+place "VG_DecorationPrefabBase_EmergencyGenerator Variant" - at 4.60 -54.67 h=1.060 sit
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 3.60 -50.89 h=1.060 sit
+place TangaroaBucket - at 4.15 -51.11 h=1.060 sit yaw=180
+place Placeable_BatteryCharger - at 2.52 -54.26 h=1.060 sit yaw=90
+# lab
+place TP_LaboratoryMachine_Small01 - at -4.61 -50.23 h=1.060 sit
+place TP_CabinetCharts01 - at -9.69 -50.01 h=1.060 sit yaw=90
+place TP_FoldingTable_Large - at -6.98 -46.97 h=1.060 sit yaw=90
+place TP_LabBottle01 - at -7.44 -46.90 h=1.989 sit yaw=6
+place TP_LabBottle03 - at -7.05 -46.86 h=1.989 sit yaw=171
+place TP_LabBottle04 - at -7.02 -47.60 h=1.989 sit yaw=80
+place TP_LaboratoryMachine_Small02 - at -4.68 -43.55 h=1.060 sit yaw=270
+place TP_Shelf01 - at -6.41 -50.67 h=1.060 sit
+place "VG_DecorationPrefabBase_BenchWithSink Variant" - at -9.63 -47.47 h=1.060 sit yaw=270
+place "VG_DecorationPrefabBase_BoardWithPapers Variant" - at -4.21 -45.97 h=1.960 sit yaw=90
+# --- end of the furniture
 clearrooms
 save Cistern Hall

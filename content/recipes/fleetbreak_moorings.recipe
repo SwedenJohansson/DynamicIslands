@@ -451,4 +451,14 @@ brush flatten at 85.43 -7.89 r=2 s=20 frames=30 h=-1.2 line
 brush flatten at 85.43 -5.93 r=2 s=20 frames=30 h=-1.2 line
 brush flatten at 83.47 -7.89 r=2 s=20 frames=30 h=-0.3 line
 brush flatten at 83.47 -5.93 r=2 s=20 frames=30 h=-0.3 line
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# cabin
+place Bed_Simple - at -75.69 24.56 h=-11.987 sit yaw=270
+place "VG_DecorationPrefabBase_Desk Variant" - at -77.15 28.05 h=-11.987 sit yaw=270
+place Placeable_OpenBook - at -77.15 28.31 h=-11.174 sit yaw=270
+place Placeable_Lantern_Metal - at -77.04 27.46 h=-11.174 sit yaw=178
+place "VG_DecorationPrefabBase_Closet Variant" - at -77.43 26.85 h=-11.987 sit yaw=270
+place Painting_05 - at -74.55 27.54 h=-10.837 sit yaw=90
+place "VG_DecorationPrefabBase_Clock Variant" - at -74.54 23.79 h=-10.387 sit yaw=90
+# --- end of the furniture
 save Fleetbreak Moorings

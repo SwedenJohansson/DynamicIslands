@@ -804,4 +804,24 @@ prop ammorats creature.respawn=0
 # (c3z61: the lagoon's channels still sheer walls seen from a raft - 106 faces between two walls the talus leaves open -
 #     so rock stood in their waterline band (rocks=), clear of the wreck and the cave tunnels)
 cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# hut
+place Placeable_Cupboard_Small - at -40.98 11.23 h=10.108 sit yaw=180
+place Placeable_Lantern_Metal - at -40.77 11.25 h=11.030 sit yaw=183
+# camp
+place TP_Moontown_SealedCrate01 - at 59.01 54.92 h=19.985 sit yaw=90
+place Placeable_Lantern_Metal - at 58.98 54.79 h=20.746 sit yaw=349
+# control
+place "VG_DecorationPrefabBase_Desk Variant" - at 6.45 -3.52 h=1.685 sit
+place TP_DeskLamp - at 6.70 -3.52 h=2.498 sit
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 4.66 -3.23 h=1.685 sit
+place Placeable_BatteryCharger - at 7.43 -7.20 h=1.685 sit yaw=270
+place TP_FileBox06 - at 7.42 -4.83 h=1.685 sit yaw=90
+place Balboa_DecorationPrefabBase_Trashcan - at 5.34 -3.39 h=1.685 sit yaw=180
+place "Balboa_DecorationPrefabBase_Electrical Box 1" - at 4.55 -8.63 h=1.685 sit
+place "VG_DecorationPrefabBase_BoardWithPapers Variant" - at 5.55 -8.75 h=2.685 sit yaw=180
+place "VG_DecorationPrefabBase_Clock Variant" - at 3.11 -5.24 h=3.385 sit yaw=270
+place TP_FileBox05 - at 7.52 -5.35 h=1.685 sit yaw=90
+place "Balboa_DecorationPrefabBase_Electrical Box 1" - at 5.30 -8.63 h=1.685 sit
+# --- end of the furniture
 save Shelter Atoll
