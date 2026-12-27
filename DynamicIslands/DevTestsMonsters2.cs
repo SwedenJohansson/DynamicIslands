@@ -13,7 +13,82 @@ namespace DynamicIslands
 	public static partial class DevTests
 	{
 		[ConsoleCommand(name: "CIMonsterBosses", docs: "Dev, world (host, 'CI ...'; needs the island 'Monster Crag' from CIRecipe monster_crag): the monsters that fit as bosses, bigger, tougher and on hills - as CIMonsters, then the boss phase at half health and the attack it brings. CIMonsterBosses [name ...] [nopics] [quick] [deep: the giant crab on the sea floor]. Pictures play_mon_*.jpg")]
-		public static void MonsterBossesCommand(string[] args) { StartTest(MonstersOn("Monster Crag", new[] { "StoneGiant", "GiantCrab", "Lion", "Frosthorn", "Warhorse", "StrawMan", "MantisShrimp", "GiantScorpion", "Gorilla", "Crocodile", "GiantOctopus" }, args ?? new string[0])); }
+		public static void MonsterBossesCommand(string[] args) { StartTest(MonstersOn("Monster Crag", new[] { "StoneGiant", "GiantCrab", "Lion", "Frosthorn", "Warhorse", "StrawMan", "MantisShrimp", "GiantScorpion", "Gorilla", "Crocodile", "GiantOctopus", "SeaSerpent" }, args ?? new string[0])); }
+
+		[ConsoleCommand(name: "CIMonsterDuel", docs: "Dev, world (host, 'CI ...', island 'Monster Meadow', or 'Monster Crag' with 'crag'): a whole fight with one monster left to itself, nobody healed. CIMonsterDuel <name> win (the player swims or runs as a player can, gets out of the way of what it sees coming, hits for 10 every 0.9 s within reach) | lose (stands still and doesn't hit back until down) [crag] [nopics]. Pictures play_mon_<name>_duel_*.jpg from the player's eyes")]
+		public static void MonsterDuelCommand(string[] args) { StartTest(MonsterDuelOn(args ?? new string[0])); }
+
+		static IEnumerator MonsterDuelOn(string[] args)
+		{
+			if (!CvInTestWorld("monster duel")) yield break;
+			if (!Raft_Network.IsHost) { Fail("monster duel: run as the host"); yield break; }
+			MonsterKind k = args.Select(MonsterKinds.Of).FirstOrDefault(x => x != null); if (k == null) { Fail("monster duel: which monster?"); yield break; }
+			bool win = !args.Contains("lose"), pics = !args.Contains("nopics"), there = false; monsterDeep = false; monsterWrong.Clear(); MonsterClock(1f); yield return EnsureAlive();
+			yield return MonsterMeadow(args.Contains("crag") ? MonsterCrag : MonsterIsland, x => there = x); if (!there) yield break;
+			for (float w = 0f; w < 40f && MonsterAt(k.Name) == null; w += 0.5f) yield return new WaitForSeconds(0.5f);
+			MonsterBody b = MonsterAt(k.Name); if (b == null) { Fail("monster duel: no " + k.Name + " there"); yield break; }
+			Network_Player me = RAPI.GetLocalPlayer(); Network_Host host = ComponentManager<Network_Host>.Value; Stat_Health its = b.Ai.networkEntity.stat_health, mine = me.Stats.stat_health; float s = b.Scale; monsterTag = s > 1.2f ? "boss_" : "";
+			foreach (MonsterBody other in MonsterBody.All) if (other != null && other.Brain != null) other.Brain.OnlyAct = other == b ? -1 : 99;
+			MonsterStand(me, b, MonsterOpen(b, 7f * Mathf.Max(1f, s * 0.8f))); LookAt(me, b.Middle); KeepAlive(me);
+			float t = 0f, next = 0f, least = mine.Max, longest = 0f; int hits = 0, act = -1, landed = b.Landed, seen = 0; var used = new int[8]; Vector3 aside = Vector3.zero; bool down = false;
+			for (; t < 300f && b != null && !b.Dead; t += Time.deltaTime)
+			{
+				yield return null; if (b == null || b.Dead) break;
+				// (only what a long test would take: no air, food or water lost; the health is the fight's)
+				float health = mine.Value; KeepAlive(me); mine.Value = health; least = Mathf.Min(least, health);
+				if (health <= 0f || me.PlayerScript.IsDead) { down = true; break; }
+				longest = b.Holding ? Mathf.Max(longest, Time.time - b.HeldAt) : longest;
+				if (b.Act != act) { act = b.Act; aside = Vector3.zero; if (act >= 0 && act < used.Length) used[act]++; }
+				float at = act >= 0 ? b.ActTime : 0f; MonsterAttack a = act >= 0 && act < k.Attacks.Length ? k.Attacks[act] : null;
+				if (pics && act >= 0 && a != null && a.Damage > 0f && (seen & 1 << act) == 0 && at > b.Moves.Acts[act].Hits[0] - 0.12f) { seen |= 1 << act; MonsterClock(0.01f); yield return PlayPicture("mon_" + monsterTag + k.Name + "_duel_" + (win ? "win" : "lose") + act, me.FeetPosition + Vector3.up * 1.6f, b.Middle, MonsterWet(b) ? 14f : 0f); MonsterClock(1f); }
+				if (!win) { LookAt(me, b.Middle); continue; }
+				Vector3 to = b.Middle - (me.FeetPosition + Vector3.up * 0.9f), flat = Vector3.ProjectOnPlane(to, Vector3.up); float near = b.HitBoxDistance(me.FeetPosition + Vector3.up * 1.2f), pace = MonsterWet(b) ? 3f : 5f; Vector3 go = Vector3.zero;
+				if (a != null && a.Damage > 0f && at > 0.37f && at < b.Moves.Acts[act].Hits.Last() + 0.3f && !b.Holding) { if (aside == Vector3.zero) aside = a.Reach == MonsterReach.Ball || a.Reach == MonsterReach.Arc ? -flat.normalized : Vector3.Cross(Vector3.up, flat).normalized * (UnityEngine.Random.value < 0.5f ? -1f : 1f); go = aside; }
+				else if (near > 1.4f && !b.Holding) go = MonsterWet(b) ? to.normalized : flat.normalized;
+				CharacterController c = me.PersonController.controller; if (go != Vector3.zero && c != null && c.enabled) c.Move(go * pace * Time.deltaTime);
+				if (t > next && near < 2.4f && (go != aside || aside == Vector3.zero)) { next = t + 0.9f; hits++; host.DamageEntity(b.Ai.networkEntity, b.transform, 10f, b.Middle, Vector3.up, EntityType.Player); }
+			}
+			if (b == null) { Fail("monster duel: " + k.Name + " is gone"); yield break; }
+			string how = " after " + t.ToString("F0") + " s: " + hits + " hits on it, " + its.Value.ToString("F0") + "/" + its.Max.ToString("F0") + " left; " + (b.Landed - landed) + " hits on the player, whose health went down to " + least.ToString("F0") + "/" + mine.Max.ToString("F0") + "; attacks begun " + string.Join(" ", k.Attacks.Select(x => used[x.Act].ToString()).ToArray()) + (longest > 0f ? "; held for " + longest.ToString("F1") + " s at most" : "");
+			if (win) MonsterCheck(b.Dead && !down, k.Name + ": " + (b.Dead ? "beaten" : down ? "the player went down" : "still alive") + how);
+			else
+			{
+				MonsterCheck(down && !b.Dead, k.Name + ": " + (down ? "the player went down" : "the player is still up") + how);
+				for (float w = 0f; w < 8f && (b.Holding || b.Brain.Now == MonsterBrain.Doing.Attacks); w += 0.25f) yield return new WaitForSeconds(0.25f);
+				MonsterCheck(!b.Holding && b.Brain.Now != MonsterBrain.Doing.Attacks, k.Name + ": leaves a player who is down alone (" + b.Brain.Now + ")"); yield return EnsureAlive(); MonsterCheck(!me.PlayerScript.IsDead && mine.Value > 0f, "the player is up again");
+			}
+			foreach (MonsterBody other in MonsterBody.All) if (other != null && other.Brain != null) other.Brain.OnlyAct = -1;
+			if (monsterWrong.Count == 0) Log("PASS: monster duel"); else Fail("monster duel: " + string.Join("; ", monsterWrong.ToArray()));
+		}
+
+		/// <summary>A coil: whoever is caught can't swim out of it, is squeezed as often as it says, and is free at once when it is hit; one it missed it doesn't hold.</summary>
+		static IEnumerator MonsterCoil(Network_Player me, MonsterBody b, MonsterAttack a, bool pics)
+		{
+			string n = b.Kind.Name; float[] squeezes = b.Moves.Acts[a.Act].Hits; Network_Host host = ComponentManager<Network_Host>.Value;
+			for (int round = 0; round < 2; round++)
+			{
+				b.Brain.OnlyAct = 99; for (float w = 0f; w < 8f && b.Brain.Now == MonsterBrain.Doing.Attacks; w += Time.deltaTime) yield return null;
+				Vector3 feet = MonsterOpen(b, a.To * 0.5f * b.Scale); feet.y = b.Middle.y - 0.9f; MonsterStand(me, b, feet + Vector3.up * (me.transform.position.y - me.FeetPosition.y)); LookAt(me, b.Middle); KeepAlive(me); yield return new WaitForSeconds(0.6f);
+				int old = b.Landed, gone = b.Brain.Attacked[a.Act + 1]; float t0 = Time.time, far = 0f, held = 0f, free = 0f; bool shot = false, own = false, hurt = false; if (!b.Brain.Force(a.Act)) { MonsterCheck(false, n + ": its coil doesn't start"); yield break; }
+				for (; Time.time - t0 < 2.6f / b.Slow && !b.Holding; ) yield return null;
+				MonsterCheck(b.Holding, n + ": coils round a player who stands still"); if (!b.Holding) yield break;
+				float t1 = Time.time;
+				while (b != null && !b.Dead && Time.time - t1 < 8f && (b.Holding || free < 0.5f))
+				{
+					yield return null; if (b.Holding) held = Time.time - t1; else free += Time.deltaTime;
+					// (swims for its life, to the side)
+					CharacterController c = me.PersonController.controller; if (c != null && c.enabled && b.Holding) c.Move(b.Holder.right * 3f * Time.deltaTime); if (b.Holding && held > 0.5f) far = Mathf.Max(far, (me.FeetPosition + Vector3.up * 0.9f - b.Middle).magnitude);
+					if (pics && round == 0 && !shot && held > 1.35f) { shot = true; yield return MonsterPicture(b, "coil", 40f, 3.4f, 0.9f); }
+					if (pics && round == 0 && !own && held > 1.9f) { own = true; Vector3 eye = me.FeetPosition + Vector3.up * 1.6f; MonsterClock(0.01f); yield return PlayPicture("mon_" + monsterTag + n + "_coil_eyes", eye, b.Joint("head"), 14f); MonsterClock(1f); }
+					if (round == 1 && !hurt && held > 0.6f) { hurt = true; host.DamageEntity(b.Ai.networkEntity, b.transform, 5f, b.Middle, Vector3.up, EntityType.Player); t0 = Time.time; }
+				}
+				int got = b.Landed - old; KeepAlive(me);
+				if (round == 0) { MonsterCheck(far < 0.6f * b.Scale + 0.3f, n + ": held for " + held.ToString("F1") + " s, never more than " + far.ToString("F2") + " m from the middle of its coils although the player swam"); MonsterCheck(got == squeezes.Length, n + ": squeezed " + got + " of " + squeezes.Length + " times"); }
+				else MonsterCheck(hurt && held < 1.2f && got == 1, n + ": hit in the ribs it lets go after " + (held - 0.6f).ToString("F2") + " s, " + got + " squeeze(s)");
+				for (float w = 0f; w < 3f && (me.FeetPosition + Vector3.up * 0.9f - b.Middle).magnitude < 2f * b.Scale; w += Time.deltaTime) yield return null;
+				MonsterCheck(b.Brain.Attacked[a.Act + 1] == gone + 1 && (me.FeetPosition + Vector3.up * 0.9f - b.Middle).magnitude >= 1.9f * b.Scale, n + ": lets go and swims off, " + (me.FeetPosition + Vector3.up * 0.9f - b.Middle).magnitude.ToString("F1") + " m away");
+			}
+		}
 
 		/// <summary>A boss (health more than the kind's own): its phase starts at half health, and it uses the attack kept for it.</summary>
 		static IEnumerator MonsterPhase(Network_Player me, MonsterBody b, CreatureSpawnPoint spot)

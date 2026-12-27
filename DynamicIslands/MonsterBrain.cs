@@ -151,6 +151,8 @@ namespace DynamicIslands.Editor
 			if (!begun) Begin();
 			angryUntil = Time.time + 5f; calmSince = Time.time;
 			if (body.Frozen) MonsterNet.SendState(body, MonsterNet.Thawed);
+			// (hit while it winds itself round somebody: it lets go)
+			if (Now == Doing.Attacks && act != null && act.Reach == MonsterReach.Coil && (Time.time - began) * body.Slow > act.GoFrom) { LetGo(); return; }
 			if (Tame) { if (!body.Awake) Wake(); return; }
 			if (Now == Doing.Attacks || (Now == Doing.Follows && Target != null)) return;
 			Network_Player best = null; float near = 45f;
@@ -379,7 +381,7 @@ namespace DynamicIslands.Editor
 		{
 			MonsterMoves m = body.Moves; float t = (Time.time - began) * body.Slow; if (m == null) { Now = Doing.Follows; return; }
 			MonsterAct how = act.Act < m.Acts.Length ? m.Acts[act.Act] : null; if (how == null) { Now = Doing.Follows; return; }
-			float hit = how.Hits.Length > 0 ? how.Hits[0] : how.Length * 0.5f, go = act.Reach == MonsterReach.Dash || act.Reach == MonsterReach.Landing ? act.GoFrom : hit;
+			float hit = how.Hits.Length > 0 ? how.Hits[0] : how.Length * 0.5f, go = act.Reach == MonsterReach.Dash || act.Reach == MonsterReach.Landing || act.Reach == MonsterReach.Coil ? act.GoFrom : hit;
 			Vector3 to = Target != null ? Target.FeetPosition : At + dash;
 			if (act.Reach != MonsterReach.None && t < go - (act.Reach == MonsterReach.Landing ? 0f : act.Locks)) { if (Target != null) Face(to - At, dt, 0.85f); }
 			else if (!aimed)
@@ -392,9 +394,10 @@ namespace DynamicIslands.Editor
 					landing = OnGround && NavMesh.Raycast(At, landing, out h, Filter(Agent)) ? h.position : OnGround && NavMesh.SamplePosition(landing, out h, 2.5f, Filter(Agent)) ? h.position : At; dash = d.sqrMagnitude > 0.01f ? d.normalized : dash;
 				}
 				else if (act.Reach == MonsterReach.Dash && kind.Water && Target != null) dash = (to + Vector3.up * 0.9f - body.Middle).normalized;
+				else if (act.Reach == MonsterReach.Coil && Target != null) { Vector3 d = Vector3.ClampMagnitude(to + Vector3.up * 0.9f - body.Middle, act.To * Reach * 1.1f); landing = At + d; if (d.sqrMagnitude > 0.01f) dash = d.normalized; }
 				if (act.Reach == MonsterReach.Landing || act.Reach == MonsterReach.Throw || act.Reach == MonsterReach.Line) MonsterNet.SendAim(body, act.Reach == MonsterReach.Line ? At + dash * act.Ahead * Reach : landing);
 			}
-			if (aimed && kind.Water && act.Reach == MonsterReach.Dash && t < act.GoTo) Face(dash, dt, 4f); // (the nose into its line before it shoots off: one that hadn't turned yet swam sideways, and its sword stuck out at somebody who had got away)
+			if (aimed && kind.Water && (act.Reach == MonsterReach.Dash || act.Reach == MonsterReach.Coil) && t < act.GoTo) Face(dash, dt, 4f); // (the nose into its line before it shoots off: one that hadn't turned yet swam sideways, and its sword stuck out at somebody who had got away)
 			// (by the clock, not by frames: a slow machine's charge goes as far as a quick one's)
 			float ago = t - Time.deltaTime * body.Slow;
 			if (aimed && act.GoTo > act.GoFrom && t >= act.GoFrom && ago <= act.GoTo)
@@ -404,6 +407,7 @@ namespace DynamicIslands.Editor
 					float q = Mathf.Clamp01((t - act.GoFrom) / (act.GoTo - act.GoFrom)); Vector3 next = Vector3.Lerp(from, landing, q);
 					if (OnGround) { Agent.Move(next - At); } wasLanding = true; Face(dash, dt, 2f);
 				}
+				else if (act.Reach == MonsterReach.Coil) { Vector3 step = Vector3.Lerp(from, landing, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(act.GoFrom, act.GoTo, t))) - At; velocity = Vector3.zero; Glide(step, step.magnitude); }
 				else
 				{
 					// (starts and ends softly; a wall or the end of its ground stops it)
@@ -414,6 +418,8 @@ namespace DynamicIslands.Editor
 			}
 			// (it brakes hard as it begins: one that glides on after a player who backs away can't be got away from)
 			else if (kind.Water) { velocity = Vector3.Lerp(velocity, Vector3.zero, Mathf.Min(1f, dt * 9f)); Swim(At, 0f, dt, false); }
+			// (nobody in its coils, or long enough: it lets go)
+			if (act.Reach == MonsterReach.Coil && (t >= act.Holds || t >= hit + 0.18f && !Caught())) { LetGo(); return; }
 			if (t < how.Length) return;
 			// done: a rest, shorter for a boss in its second phase
 			float pace = (boss ? 0.65f : 1f) * UnityEngine.Random.Range(0.85f, 1.25f); readyAt[act.Act] = Time.time + act.Pause * pace; nextAttack = Time.time + act.Pause * 0.4f * pace; side = -side;
@@ -421,6 +427,16 @@ namespace DynamicIslands.Editor
 			if (kind.Name == "Lion" && act.Act != 2 && ++wound >= (boss ? 5 : 3)) { wound = 0; Launch(kind.Attacks[2]); }
 		}
 		int wound;
+
+		/// <summary>Whether anybody is in its coils, as the host sees it (their own machine decides whether it caught them: a little room for that).</summary>
+		bool Caught() { foreach (Network_Player p in Players.All) if (p != null && p.PlayerScript != null && !p.PlayerScript.IsDead && (p.FeetPosition + Vector3.up * 0.9f - body.Middle).magnitude < act.Radius * Reach + 1.2f) return true; return false; }
+
+		/// <summary>Out of its coils and away: the attack that follows the coil in its list.</summary>
+		void LetGo()
+		{
+			int i = Array.IndexOf(kind.Attacks, act); if (i < 0 || i + 1 >= kind.Attacks.Length) { Now = Doing.Follows; return; }
+			readyAt[act.Act] = Time.time + act.Pause * (boss ? 0.65f : 1f) * UnityEngine.Random.Range(0.85f, 1.25f); Launch(kind.Attacks[i + 1]);
+		}
 		/// <summary>How much of a charge is behind it: quicker over the first sixth, slower over the last quarter.</summary>
 		static float Gone(float q) { return q < 1f / 6f ? 3f * q * q : q < 0.75f ? q - 1f / 12f : 0.7916667f - 2f * (1f - q) * (1f - q); }
 

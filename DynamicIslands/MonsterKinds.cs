@@ -7,8 +7,8 @@ namespace DynamicIslands.Editor
 {
 	/// <summary>What an attack hits: a spot in front, an arc in front, a line that runs ahead over the ground, a ring that runs out
 	/// over the ground (jump over it), everything in the way of a dash, a spot marked beforehand that the monster or its rock lands
-	/// on, a cloud that stays, a ball around it (water), or nothing (a rest).</summary>
-	public enum MonsterReach { Spot, Arc, Line, Ring, Dash, Landing, Throw, Cloud, Ball, None }
+	/// on, a cloud that stays, a ball around it (water), a coil that holds whoever is in it until the monster is hit (water), or nothing (a rest).</summary>
+	public enum MonsterReach { Spot, Arc, Line, Ring, Dash, Landing, Throw, Cloud, Ball, Coil, None }
 
 	/// <summary>One attack's numbers. Distances are in metres at size 1 and grow with the monster; damage is of a player's 100 health
 	/// on Normal. When it hits is in the movement (MonsterMoves: MonsterAct.Hits).</summary>
@@ -28,6 +28,8 @@ namespace DynamicIslands.Editor
 		public float Push, Lift;
 		/// <summary>Only in a boss's second phase.</summary>
 		public bool Boss;
+		/// <summary>A coil: until when it holds on at most. The attack after it in the list is how it lets go.</summary>
+		public float Holds;
 	}
 
 	/// <summary>Something a body may give: from - to of an item, in so many of a hundred bodies.</summary>
@@ -302,6 +304,20 @@ namespace DynamicIslands.Editor
 				},
 				Loot = L("Raw_GenericMeat 2-3", "SeaVine 1-4 65", "Leather 1-2 45", "Raw_Pomfret 1-1 20", "SilverAlgae 1-2 30", "Sand 1-3 30", "Stone 1-2 20", "Raw_Herring 1-1 20", "Scrap 1-2 20", "CopperOre 1-1 12"),
 				Sounds = S("idle", "wildlife/pufferfish/pf_bubble|0.35|0.4", "notice", "wildlife/pufferfish/pf_bubble|0.9|0.45", "hurt", "crafting/hook_impact_reef|0.5|0.8+wildlife/pufferfish/pf_stabbed|0.5|0.5", "die", "wildlife/anglerfish/af_die|0.9|0.6", "act0", "wildlife/pufferfish/pf_bubble|0.9|0.6", "hit0", "wildlife/anglerfish/af_bite|1|0.75", "act1", "wildlife/pufferfish/pf_expand|0.6|0.5", "hit1", "wildlife/shark/shark_splash|0.7|0.7"),
+			},
+			new MonsterKind
+			{
+				Name = "SeaSerpent", Label = "Sea serpent", Water = true, Hint = "eight metres long with a red crest: draws back in bends and bites, races round in a ring and lashes out with its tail; as a boss it coils round you - hit it and it lets go",
+				Length = 8.2f, Height = 1.0f, High = 0.72f, Low = 0.5f, Radius = 0.55f, Health = 95f, Walk = 1.6f, Run = 3.6f, Turn = 105f, Sight = 16f, Leash = 30f,
+				Attacks = new[]
+				{
+					new MonsterAttack { Act = 0, Reach = MonsterReach.Dash, From = 1.8f, To = 5f, Ahead = 0.95f, Radius = 0.6f, Damage = 20f, Pause = 3.2f, Weight = 2f, Locks = 0.35f, GoFrom = 0.95f, GoTo = 1.4f, GoSpeed = 9.5f, Push = 3f },
+					new MonsterAttack { Act = 1, Reach = MonsterReach.Ball, From = 0f, To = 3f, Radius = 2.75f, Damage = 14f, Pause = 5f, Weight = 1.3f, Push = 7f },
+					new MonsterAttack { Act = 2, Reach = MonsterReach.Coil, From = 1.5f, To = 6f, Radius = 1.05f, Damage = 8f, Pause = 11f, Weight = 1.8f, Locks = 0.35f, GoFrom = 1.15f, GoTo = 1.6f, Holds = SerpentMoves.HoldEnds, Boss = true },
+					new MonsterAttack { Act = 3, Reach = MonsterReach.None, Pause = 3f, Weight = 0f, GoFrom = 0.1f, GoTo = 1.1f, GoSpeed = 4f },
+				},
+				Loot = L("Raw_GenericMeat 2-4", "Leather 1-3 60", "SeaVine 1-3 40", "Raw_Mackerel 1-2 30", "Raw_Pomfret 1-2 25", "SilverAlgae 1-2 30", "Scrap 1-3 30", "MetalOre 1-2 22", "CopperOre 1-2 20", "Glass 1-2 15", "TitaniumOre 1-1 6"),
+				Sounds = S("idle", "wildlife/anglerfish/af_swim|0.4|0.5", "notice", "wildlife/bear/bear_roar|0.5|1.45+wildlife/anglerfish/af_swim|0.8|0.6", "hurt", "wildlife/shark/shark_stabbed|0.9|0.75", "die", "wildlife/shark/shark_stabbed|1|0.55+wildlife/anglerfish/af_die|0.7|0.6", "act0", "wildlife/anglerfish/af_swim|1|0.9+wildlife/pufferfish/pf_cloud|0.5|1.3", "hit0", "wildlife/anglerfish/af_bite|1|0.75+wildlife/shark/shark_splash|0.5|0.8", "act1", "wildlife/anglerfish/af_swim|1|0.55", "hit1", "weapons/machete|0.9|0.45+wildlife/shark/shark_splash|0.9|0.6", "act2", "wildlife/bear/bear_roar|0.55|1.3+wildlife/pufferfish/pf_expand|0.8|0.6", "hit2", "wildlife/pufferfish/pf_expand|1|0.5+wildlife/anglerfish/af_swim|0.7|0.5", "act3", "wildlife/anglerfish/af_stabbed|0.9|0.8+wildlife/pufferfish/pf_bubble|1|0.6"),
 			},
 		};
 

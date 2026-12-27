@@ -1693,7 +1693,7 @@ turtle, stingray, dolphin, whale.
   beast a phase that calls 2 more and says "The beast roars in fury". Everyone sees it: the host runs it, and hits from
   any player count.
 
-**The mod's own monsters** (new; marked **NEW** in the browser): nineteen monsters made for Custom Islands, with their own
+**The mod's own monsters** (new; marked **NEW** in the browser): twenty monsters made for Custom Islands, with their own
 models, movements and attacks. They stand between Raft's animals in the lists **Animals: hostile** and **Sea creatures** and have the same settings: herd, health,
 damage, speed, size, respawn, zone, colour, boss phase. Every attack shows before it comes, and every one can be avoided:
 
@@ -1718,19 +1718,21 @@ damage, speed, size, respawn, zone, colour, boss phase. Every attack shows befor
 | **Giant octopus** (water) | throws its arms round you and pulls you in; lets out a cloud of ink that stings | swim back when it spreads its arms, and out of the ink |
 | **Swordfish** (water) | hangs still, then darts straight ahead; slashes with its sword | swim aside when its tail begins to beat; it has little health |
 | **Great sea turtle** (water) | bites; draws in its head and rams | its shell takes half of every hit: go for the head |
+| **Sea serpent** (water) | winds through the water; draws back its head and bites; whips its tail all around; as a boss it coils round you and squeezes | swim aside when the head draws back, away when it curls up; caught in its coils, hit it and it lets go |
 
 **What they drop** is different every time: each has something that is always on it (meat, hide, stone...) and a few more
 things out of a list that fits it. A stone giant gives stone and often ore, a frosthorn hide and wool, a snapvine leaves and
 seeds, a silverback fruit, a giant toad whatever it has swallowed. All players see the same things on the same body.
 
 As a **boss** (size ×1.5 or so, more health, a **boss phase**) the giant crab, lion, frosthorn, stone giant, warhorse, straw man,
-crocodile, giant scorpion, silverback, hammer shrimp and giant octopus fit best; in their boss phase all of them attack faster, and the straw man, the giant
-scorpion, the silverback, the hammer shrimp and the giant octopus get an attack more. Health ×3.5 to ×5 is a
+crocodile, giant scorpion, silverback, hammer shrimp, giant octopus and sea serpent fit best; in their boss phase all of them attack faster, and the straw man, the giant
+scorpion, the silverback, the hammer shrimp, the giant octopus and the sea serpent get an attack more. Health ×3.5 to ×5 is a
 good fight (the stone giant has plenty: at most ×3), damage ×1.25. A bigger one swings slower, so there is still time to get away.
 Walking monsters keep to the land, but a giant crab placed on the sea floor walks there. In a recipe: `place Creature_GiantCrab`,
 `Creature_Lion`, `Creature_Frosthorn`, `Creature_Snapvine`, `Creature_StoneGiant`, `Creature_CaveCrawler`, `Creature_DuskMoth`,
 `Creature_Warhorse`, `Creature_StrawMan`, `Creature_GiantToad`, `Creature_Crocodile`, `Creature_GiantScorpion`, `Creature_Gorilla`,
-`Creature_GulperEel`, `Creature_MantisShrimp`, `Creature_StormJelly`, `Creature_GiantOctopus`, `Creature_Swordfish`, `Creature_SeaTurtle`;
+`Creature_GulperEel`, `Creature_MantisShrimp`, `Creature_StormJelly`, `Creature_GiantOctopus`, `Creature_Swordfish`, `Creature_SeaTurtle`,
+`Creature_SeaSerpent`;
 a **defeat** quest step takes their names as they stand in the table. Players with an older version of the mod see such an island without
 them. In a Peaceful world they walk about and leave players alone, like Raft's animals.
 

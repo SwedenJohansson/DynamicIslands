@@ -27,6 +27,11 @@ namespace DynamicIslands.Editor
 		public bool Struck;
 		/// <summary>Where the front of a charge was the frame before (null: it hasn't begun).</summary>
 		public Vector3? DashAt;
+		/// <summary>It has wound itself round this machine's player, since when.</summary>
+		public bool Holding; public float HeldAt;
+		public bool HurtSince(float when) { return hurtAt > when; }
+		/// <summary>It and a player pass through each other.</summary>
+		public void PassThrough(Collider player) { if (player != null) foreach (Collider c in boxes) if (c != null) Physics.IgnoreCollision(c, player, true); }
 		public float ActTime { get { return Act < 0 ? 0f : (Time.time - ActStart) * Slow; } }
 		/// <summary>A bigger one reaches further and swings slower: as much time to get away.</summary>
 		public float Slow { get { return 1f / Mathf.Sqrt(Mathf.Clamp(Scale, 0.8f, 2.2f)); } }
@@ -36,6 +41,8 @@ namespace DynamicIslands.Editor
 		public int Landed;
 		public Transform Holder { get; private set; }
 		public int HitBoxes { get { return boxes.Count; } }
+		/// <summary>How far this place is from the nearest part of its body.</summary>
+		public float HitBoxDistance(Vector3 p) { float d = float.MaxValue; foreach (Collider c in boxes) if (c != null) d = Mathf.Min(d, (c.ClosestPoint(p) - p).magnitude); return d; }
 		/// <summary>The monster's middle, for effects and for aiming at it.</summary>
 		public Vector3 Middle { get { return transform.position + Vector3.up * Kind.Middle * Scale; } }
 
@@ -206,7 +213,7 @@ namespace DynamicIslands.Editor
 				Transform t = take.transform; Vector3 size = new Vector3(Mathf.Max(1.2f, look.Mesh.bounds.size.x * 0.8f), Mathf.Max(0.9f, Kind.Height * 0.7f), Mathf.Max(1.4f, Kind.Length)) * Scale, by = t.lossyScale;
 				take.size = new Vector3(size.x / Mathf.Max(0.01f, by.x), size.y / Mathf.Max(0.01f, by.y), size.z / Mathf.Max(0.01f, by.z)); take.center = t.InverseTransformPoint(transform.position + Vector3.up * size.y * 0.5f);
 			}
-			Moves = MonsterMovesOf.Make(Kind.Name, s); Moves.Ground = Kind.Water ? (Func<Vector3, float>)null : GroundAt; Moves.Awake = Awake;
+			Moves = MonsterMovesOf.Make(Kind.Name, s); Moves.Ground = Kind.Water && !Moves.LiesAlong ? (Func<Vector3, float>)null : GroundAt; Moves.Awake = Awake;
 			Dress();
 		}
 
@@ -284,7 +291,7 @@ namespace DynamicIslands.Editor
 		/// <summary>An attack begins here (every machine; the host decided it).</summary>
 		public void Play(int act, Vector3 target)
 		{
-			Act = act; ActStart = Time.time; ActTarget = target; hitsDone = 0; Struck = false; DashAt = null; Awake = true; Frozen = false;
+			Act = act; ActStart = Time.time; ActTarget = target; hitsDone = 0; Struck = false; Holding = false; DashAt = null; Awake = true; Frozen = false;
 			MonsterSounds.Play(Kind, "act" + act, transform.position, Scale);
 		}
 
@@ -322,11 +329,17 @@ namespace DynamicIslands.Editor
 
 		void Die()
 		{
-			deadAt = Time.time; Act = -1; Frozen = false; if (Ai != null && Ai.ObjectIndex != lootOf) try { OwnLoot(); } catch { }
+			deadAt = Time.time; Act = -1; Frozen = false; Holding = false; if (Ai != null && Ai.ObjectIndex != lootOf) try { OwnLoot(); } catch { }
 			// (one that was dead already when this player came: lies there, no fall)
 			if (Time.time - born < 1.5f) deadAt = Time.time - 60f; else MonsterSounds.Play(Kind, "die", transform.position, Scale);
 			foreach (Collider c in boxes) c.enabled = false;
 			if (take != null) { take.enabled = true; Vector3 size = Vector3.Scale(take.size, take.transform.lossyScale); take.center = take.transform.InverseTransformPoint(transform.position + Vector3.up * size.y * 0.35f); }
+			// (one much longer than itself lies behind its head, whichever way that is: the box goes over its front half)
+			if (take != null && Kind.Length > 5f)
+			{
+				Transform t = take.transform; Vector3 f = t.InverseTransformDirection(Holder.forward), by = t.lossyScale; float l = Kind.Length * 0.55f * Scale, w = 1.3f * Scale;
+				take.size = new Vector3((w + l * Mathf.Abs(f.x)) / Mathf.Max(0.01f, by.x), w / Mathf.Max(0.01f, by.y), (w + l * Mathf.Abs(f.z)) / Mathf.Max(0.01f, by.z)); take.center = t.InverseTransformPoint(transform.position - Holder.forward * l * 0.3f);
+			}
 		}
 
 		float born; int bornFrame;

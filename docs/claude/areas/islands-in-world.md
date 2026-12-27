@@ -48,6 +48,8 @@ How a saved `.island` file becomes an island in a Raft world, streams in and out
   `CreatureSpawner.IsKind(ai, kind)` or `CreatureKind.Is`, never by `behaviourType`. `CreatureSpawner.Spawn` -> `MonsterGround.Fit` (own NavMesh agent types, two sizes;
   `BuildSeaFloor` for one placed under water) -> `MonsterBody.Put` (hides the carrier, own states 100 `MonsterBrain` and 101 `MonsterDeadState`, loot, health) -> `MonsterNet.Tell`.
   The host's brain sends acts (`MonsterNet.SendAct/SendAim/SendState`); every machine plays them (`MonsterBody.Play`, `MonsterMoves`) and `MonsterFx` decides hits for its own player only.
+  Only the sea serpent holds a player: `MonsterReach.Coil` -> the first hit catches (`MonsterBody.Holding`), `MonsterFx.Hold` keeps the player in the middle on their own
+  machine, the host's brain ends it (`Caught`, `LetGo`: next act in the list) on a miss, when hurt or at `MonsterAttack.Holds`. Its body follows its head's path (`SerpentMoves`).
   Attack times are clip times: `MonsterBody.ActTime` and the brain multiply by `Slow` (bigger = slower). Pictures: `MonsterPictures` (own JPEG reader and DXT1/BC5 packer on
   another thread; Unity's `LoadImage` held the game up for 148 ms), the main thread only loads the packed bytes.
   Loot: `MonsterKinds.RollLoot(kind, ObjectIndex)`, thrown from the animal's network number, so every machine finds the same on it; nothing is sent (`CIMonsterLoot`).

@@ -121,8 +121,10 @@ public class Part {
   public Tube Pipe(V[] p, float[] r, int per = 6, V axis = default, float flat = 1) => Add(new Tube(p, r, per, axis, flat)); public Torus Ring(V c, Q q, float a, float b) => Add(new Torus(c, q, a, b)); public Cyl Rod(V a, V b, float r, float e = .005f) => Add(new Cyl(a, b, r, e));
   public Lathe Turned(V c, Q q, Vector2[] prof, float e = .004f) => Add(new Lathe(c, q, prof, e)); public Slab Plate(V c, Q q, Vector2[] o, float half, float e = .004f) => Add(new Slab(c, q, o, half, e));
   public Part Sym(Func<string, string> bone = null) { Copies.Add(new Copy { Mirror = true, Bone = bone ?? (b => b.EndsWith("L") ? b.Substring(0, b.Length - 1) + "R" : b.Contains("L_") ? b.Replace("L_", "R_") : b) }); return this; }
-  public V Mn, Mx;
-  public void Ready() { Mn = new V(1e9f); Mx = new V(-1e9f); foreach (var p in L) { if (p.Cut) continue; Mn = V.Min(Mn, p.C - new V(p.R)); Mx = V.Max(Mx, p.C + new V(p.R)); } foreach (var p in L) { p.BoneI = Of.JointI(p.Bone); if (p.Bones != null) p.BonesI = p.Bones.Select(Of.JointI).ToArray(); } }
+  public V Mn, Mx; /// <summary>Where a long thin part is, at most (its shapes only know a ball round them: a cube of space for a snake).</summary>
+  public V? Lo, Hi; /// <summary>A thin skin (a fin): lit as the flat side it is, not as the sharp edge its rim would be.</summary>
+  public bool Thin;
+  public void Ready() { Mn = new V(1e9f); Mx = new V(-1e9f); foreach (var p in L) { if (p.Cut) continue; Mn = V.Min(Mn, p.C - new V(p.R)); Mx = V.Max(Mx, p.C + new V(p.R)); } if (Lo.HasValue) Mn = V.Max(Mn, Lo.Value); if (Hi.HasValue) Mx = V.Min(Mx, Hi.Value); foreach (var p in L) { p.BoneI = Of.JointI(p.Bone); if (p.Bones != null) p.BonesI = p.Bones.Select(Of.JointI).ToArray(); } }
   public float Raw(V p) { float d = 1e9f; var l = L; for (int i = 0; i < l.Count; i++) { var s = l[i]; float lb = (p - s.C).Length() - s.R; if (s.Cut) { if (lb > -d + s.K) continue; d = M.SMax(d, -s.D(p), s.K); } else { if (lb > d + s.K) continue; float x = s.D(p); d = d > 1e8f ? x : M.SMin(d, x, s.K); } } return d; }
   public float Eval(V p) { float d = Raw(p); if (Bump != null && d < .2f) d -= Bump(p); return d; }
   public float EvalFine(V p) { float d = Eval(p); if (Fine != null && d < .1f) d -= Fine(p); return d; }
