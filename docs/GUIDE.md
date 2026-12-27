@@ -114,6 +114,7 @@ First: [Three things you can make](#three-things-you-can-make) (island, world pl
    - [9.5 Islands while sailing](#95-islands-while-sailing)
    - [9.6 The level up system](#96-the-level-up-system)
    - [9.7 Spawn to raft: the way out when you are stuck](#97-spawn-to-raft-the-way-out-when-you-are-stuck)
+   - [9.8 The chessboard](#98-the-chessboard)
 10. [Settings files](#10-settings-files)
 11. [Console commands](#11-console-commands)
 12. [Limitations: what can't be changed](#12-limitations-what-cant-be-changed)
@@ -4676,6 +4677,26 @@ is taken to the raft and the quests stay as they are. The button is greyed out w
 or on a zipline. If no raft floor is found at that moment, the box still opens and **Spawn to raft** tells you why
 it can't move you. (Until 11-24 this was a **SPAWN TO RAFT** button in Raft's own Esc menu.)
 
+### 9.8 The chessboard
+
+The **Chessboard** is in Raft's own crafting menu, with the chairs and tables, in every world and from the start: 4 planks
+and 2 scrap. Put it on a table (or on the floor) and place chairs at it, facing the board; a stool may stand any way round.
+
+- **To play**, two players sit down at different sides of the board, opposite each other or round a corner. The game opens for both by itself.
+  Alone, you only see that it waits for somebody.
+- **Whoever sat down first plays white.** The colour belongs to the chair: if you two swap seats, you play the other's pieces.
+- **Click a piece** to see where it may go, then click one of those squares. The window shows whose turn it is, the last move,
+  check, and the pieces taken. All the rules of chess hold: castling, en passant, a pawn that becomes another piece, and a draw
+  when nobody can win, after fifty moves without a capture or a pawn move, or when a position comes back for the third time.
+- **Continue later** (or Esc) closes the window for both and keeps the game. While you both still sit there, a click opens it again;
+  standing up or leaving the game keeps it too. It is saved with the world: sit down on the same two chairs to go on.
+- **Reset** starts over, if the other player says yes. After the end there is **New game**.
+- **More chairs, more games:** each pair of chairs has a game of its own, so four players can play two games at one board. The pieces
+  on the board show the game played on last.
+- **Move or take away one of the two chairs, or the board, and that game is gone.**
+
+`Chess` in the console lists the boards and their games.
+
 ---
 
 
@@ -4843,6 +4864,7 @@ Press **F10** for RML's console.
 | `UpgradeTable` | World | The upgrade research table (option Extra upgrades): what this world has researched and learned there |
 | `RogueShark` / `RogueShark spawn` / `RogueShark giant` | World | The rogue shark (option Rogue shark): alive or not, giant or not, and the day before which none comes / one now, or a giant one now (host) |
 | `Barrels` / `Barrels roll <index> [<to>]` | World | The barrels in the sea now and which are silver or golden (option Silver & golden barrels) / what the barrel with that index is in this world (with `<to>`: the silver and golden ones in the range) |
+| `Chess` | World | The chessboards on the raft and the games kept on them |
 | `BlueprintBarrels` | World (host) | The blueprints left behind on islands the players have been to, and the blue barrels in the sea that carry one |
 | `StormSeas` / `StormSeas break` | World | The weather now, the raft's rocking, the storms counted, the floors broken and the edge foundations (option Storm seas) / (host, for tests) break an edge floor now |
 | `StormDays` / `StormDays roll <from> <to>` | World | Whether today is a storm day, the next one, the weather and the shark's factor (option Storm days) / the storm days between two days |

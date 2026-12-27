@@ -88,6 +88,8 @@ namespace DynamicIslands.Editor
 			public bool Gear;
 			/// <summary>Its own inventory picture (monsters/Icon_i.png) and its own model in the hand and on a grill (monsters/Model.mon).</summary>
 			public string Icon, Model;
+			/// <summary>Its prefab is whole as PrefabSetup made it (the chessboard): no tint, no upgrade parts, no glints.</summary>
+			public bool Plain;
 			/// <summary>Its uses, when not its base's times UsesFactor.</summary>
 			public int Uses;
 			/// <summary>Raft's own model isn't seen, only the mod's.</summary>
@@ -184,7 +186,7 @@ namespace DynamicIslands.Editor
 		/// <summary>The cosmetic rewards (Cosmetics.Defs, PF7): made like the upgrades, but kept out of All and Registered.</summary>
 		public static List<Upgrade> CosmeticItems { get { if (cosmetics == null) { cosmetics = Cosmetics.Defs(); foreach (Upgrade u in cosmetics) { u.Cosmetic = true; Prepare(u); } } return cosmetics; } }
 		/// <summary>The upgrades and the cosmetic rewards.</summary>
-		static IEnumerable<Upgrade> Everything { get { return All.Concat(CosmeticItems).Concat(MonsterGear.Items); } }
+		static IEnumerable<Upgrade> Everything { get { return All.Concat(CosmeticItems).Concat(MonsterGear.Items).Concat(ChessBoard.Items); } }
 		static IEnumerable<Upgrade> Made { get { return Everything.Where(u => u.Item != null); } }
 		public static Upgrade Find(int index) { return all == null ? null : Made.FirstOrDefault(u => u.Index == index); }
 		/// <summary>The made upgrade whose item this is, or null - a quick lookup for the placement checks, which Raft runs
@@ -1782,9 +1784,12 @@ namespace DynamicIslands.Editor
 			done = true;
 			try
 			{
-				ExtraUpgrades.TintAll(gameObject, upgrade.Tint);
-				UpgradeParts.Add(gameObject, upgrade);
-				ExtraUpgrades.Shine(gameObject, upgrade.ShineColor);
+				if (!upgrade.Plain)
+				{
+					ExtraUpgrades.TintAll(gameObject, upgrade.Tint);
+					UpgradeParts.Add(gameObject, upgrade);
+					ExtraUpgrades.Shine(gameObject, upgrade.ShineColor);
+				}
 				if (upgrade.Setup != null) upgrade.Setup(gameObject);
 			}
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [upgrades] " + upgrade.Display + ": " + e.Message); }
