@@ -148,6 +148,9 @@ namespace DynamicIslands
 			var lines = new List<string>();
 			CultureInfo ci = CultureInfo.InvariantCulture;
 			int nr = 0, bare = 0;
+			// (what most of its floor or roof is a part of)
+			Func<InnerRoom, Vector3, string> most = (room, way) => room.Spots.Select(p => hit(p + Vector3.up * 0.3f, way, 9f)).Where(h => h.HasValue).Select(h => h.Value.collider is TerrainCollider || !h.Value.collider.transform.IsChildOf(holder) ? "Ground" : InnerTop(h.Value.collider.transform, holder).name)
+				.GroupBy(n => n).OrderByDescending(g => g.Count()).Select(g => g.Key).FirstOrDefault() ?? "?";
 			foreach (InnerRoom room in rooms.OrderBy(q => q.Filled))
 			{
 				nr++; if (room.Bare) bare++;
@@ -156,7 +159,7 @@ namespace DynamicIslands
 				Vector3 at = here(mid);
 				float x0 = room.Spots.Min(p => here(p).x), x1 = room.Spots.Max(p => here(p).x), z0 = room.Spots.Min(p => here(p).z), z1 = room.Spots.Max(p => here(p).z);
 				lines.Add(string.Format(ci, "{0}\t{1}\t{2:F1} {3:F1} h={4:F2}\tx {5:F1}..{6:F1} z {7:F1}..{8:F1}\t{9:F0} m2, {10:F1} high\t{11} things, {12:F0}%\t{13}", nr, room.Bare ? "BARE" : "ok", at.x, at.z, at.y, x0, x1, z0, z1,
-					room.Area, room.Height, room.Things.Count, room.Filled * 100f, string.Join(", ", room.Things.Keys.GroupBy(t => t.name).OrderByDescending(g => g.Count()).Take(9).Select(g => g.Count() + "x " + g.Key).ToArray())));
+					room.Area, room.Height, room.Things.Count, room.Filled * 100f, string.Join(", ", room.Things.Keys.GroupBy(t => t.name).OrderByDescending(g => g.Count()).Take(9).Select(g => g.Count() + "x " + g.Key).ToArray())) + "\tfloor " + most(room, Vector3.down) + "\troof " + most(room, Vector3.up));
 				if (onlyBare && !room.Bare) continue;
 				// (from the spot farthest from the middle with room to stand, to the one farthest from that)
 				Vector3 eye = room.Spots.OrderByDescending(p => (p - mid).sqrMagnitude - (Physics.CheckSphere(p + Vector3.up * 1.6f, 0.3f, ~0, QueryTriggerInteraction.Ignore) ? 999f : 0f)).First();
