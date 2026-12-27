@@ -169,14 +169,14 @@ place "Box Big" - at 6.5 3 ground sit yaw=-20
 place "VG_DecorationPrefabBase_OfficeChair Variant" - at -0.4 2.7 ground sit yaw=230
 place BikerGuy_Body crewarne at -0.9 3.6 ground sit yaw=70
 place Tangaroa_OfficeKit_OfficeChair - at 0.6 -1.3 ground sit yaw=160
-place "VG_DecorationPrefabBase_OfficeChair Variant" - at 4.1 3 ground sit yaw=200
+place "VG_DecorationPrefabBase_OfficeChair Variant" - at 4.1 3 ground sit yaw=20
 place MechanicGirl_Body crewpia at 4.6 4.1 ground sit yaw=250
 place BikerGuy_Body crewmako at 5 -0.9 ground sit yaw=300
 place Placeable_Table_Basic - at -2.6 6 ground sit yaw=0
 # (11-12 w08: the screen's pivot sits 1.2 m off its body - CIFloating found it beside the table, 0.9 m up in the air; set so the
 # body stands on the table top)
 place RT_RadarScreen - at -2.02 4.96 ground y=0.9 yaw=180 scale=0.5
-place Tangaroa_OfficeKit_OfficeChair - at -2.6 4.9 ground sit yaw=180
+place Tangaroa_OfficeKit_OfficeChair - at -2.6 4.9 ground sit
 place MechanicGirl_Body crewmara at -1.7 4.1 ground sit yaw=20
 place Loot_ChestSmall maraspost at -1.2 6.2 ground sit yaw=180
 prop maraspost obj.name=maraspost

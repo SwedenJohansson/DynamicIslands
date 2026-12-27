@@ -1919,6 +1919,100 @@ prop ned on.choice2=message||Ned: An old man, once a year. He stands at the bow 
 prop ned on.choice3=message||Ned: A boot. From the ship, I think. I put it back. It is not mine to keep.
 prop ned on.choice4=give||Cooked_Mackerel*2\nmessage||Ned: Here. Still warm from the stones. Eat it before the gulls do. And walk soft on the wreck, she is still settling.
 # --- end islanders ---
+# --- interiors (furnish.py) ---
+# the hold: baggage
+place UT_CoveredCrate03 - at -12.20 -13.40 h=-5.200 sit yaw=90
+place VP_StorageCrate01 - at -18.95 -15.90 h=-5.200 sit yaw=90
+place TP_Moontown_SealedCrate03 - at -19.24 -10.60 h=-5.200 sit yaw=90
+place Placeable_Storage_Medium - at -10.00 -21.20 h=-5.200 sit
+place Placeable_Storage_Medium - at -9.95 -21.20 h=-4.645 sit yaw=8
+place Placeable_Storage_Medium - at -9.85 -20.20 h=-5.200 sit yaw=25
+place Placeable_Piano - at -8.09 -14.08 h=-5.200 sit yaw=180
+place Placeable_Clock_Basic - at -6.34 -11.60 h=-5.200 sit yaw=270
+place TP_Moontown_SealedCrate01 - at -11.50 -6.67 h=-5.200 sit yaw=180
+place TP_Moontown_SealedCrate02 - at -14.91 -20.90 h=-5.200 sit yaw=95
+place Reef_Barrel1 - at -19.18 -18.42 h=-5.200 sit
+place Reef_Barrel3 - at -18.22 -18.90 h=-5.200 sit
+# the mail room
+place Placeable_Table_Square - at -5.20 -14.60 h=-5.200 sit
+place TP_FileBox01 - at -5.20 -14.05 h=-4.463 sit yaw=90
+place Placeable_PaperBundle - at -5.20 -14.71 h=-4.463 sit yaw=80
+place TP_FileBox01 - at -5.10 -15.25 h=-4.463 sit yaw=75
+place Placeable_Table_Square - at -1.60 -20.90 h=-5.200 sit yaw=90
+place TP_FileBox05 - at -2.19 -20.84 h=-4.463 sit
+place Placeable_PaperBundle - at -1.45 -20.81 h=-4.463 sit yaw=20
+place Placeable_PaperBundle - at -0.94 -21.00 h=-4.463 sit yaw=345
+place Placeable_Chair_Stool_Small - at -1.50 -19.70 h=-5.200 sit
+place Placeable_Chair_Stool_Small - at -3.90 -14.90 h=-5.200 sit
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 7.82 -13.00 h=-5.200 sit yaw=90
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 7.82 -13.60 h=-5.200 sit yaw=90
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 7.82 -14.20 h=-5.200 sit yaw=90
+place "VG_DecorationPrefabBase_Lockers_Open Variant" - at 7.82 -15.31 h=-5.200 sit yaw=90
+place "Balboa_DecorationPrefabBase_Trash Bag 1" - at 5.20 -21.20 h=-5.200 sit yaw=10
+place "Balboa_DecorationPrefabBase_Trash Bag 1" - at 6.10 -21.10 h=-5.200 sit yaw=80
+place "Balboa_DecorationPrefabBase_Trash Bag 1" - at 5.80 -20.30 h=-5.200 sit yaw=150
+place "Balboa_DecorationPrefabBase_Trash Bag 1" - at 7.10 -20.60 h=-5.200 sit yaw=40
+place Placeable_Cupboard_Medium - at 2.00 -21.50 h=-5.200 sit
+# the strong room
+place VG_Safe - at 10.20 -6.64 h=-5.200 sit yaw=180
+place VG_Safe - at 11.30 -6.64 h=-5.200 sit yaw=180
+place VG_Safe - at 12.40 -6.64 h=-5.200 sit yaw=180
+place TP_Shelf01 - at 15.00 -6.28 h=-5.200 sit yaw=180
+place VP_MetalCrate01 - at 9.70 -16.90 h=-5.200 sit
+place VP_MetalCrate03 - at 9.80 -14.20 h=-5.200 sit yaw=90
+place TP_Moontown_SealedCrate02 - at 17.20 -7.41 h=-5.200 sit
+# C deck: the foyer
+place Carpet_01 - at -19.90 -13.30 h=1.520 sit
+place Table_Coffee_01 - at -20.00 -9.30 h=1.520 sit
+place Armchair_01 - at -22.23 -9.71 h=1.500 sit yaw=260
+place Armchair_01 - at -17.77 -9.70 h=1.500 sit yaw=95
+place Placeable_Table_Round_Small - at -20.00 -13.30 h=1.530 sit
+place Vases_02 - at -20.00 -13.30 h=2.050 sit
+place Regular_Chair - at -18.65 -13.00 h=1.520 sit yaw=180
+place Regular_Chair - at -21.26 -14.08 h=1.520 sit yaw=330
+place Painting_Captain - at -15.90 -6.29 h=2.300 sit
+place Painting_05 - at -24.90 -6.29 h=2.700 sit
+place Placeable_Cupboard_Large - at -15.70 -21.47 h=1.500 sit
+place TP_FileBox01 - at -16.60 -21.44 h=2.133 sit
+place Placeable_Bookpile_Standing - at -15.70 -21.44 h=2.133 sit
+place Placeable_Radio - at -14.88 -21.43 h=2.133 sit
+place Placeable_Storage_Medium - at -13.01 -18.60 h=1.500 sit yaw=90
+place Placeable_Storage_Small - at -13.00 -18.55 h=2.055 sit yaw=95
+place Placeable_Storage_Medium - at -12.90 -20.00 h=1.500 sit yaw=85
+place LargePlant2 - at -12.72 -11.96 h=1.500 sit
+place LargePlant2 - at -26.42 -6.96 h=1.500 sit
+place Placeable_WorldGlobe - at -24.28 -7.00 h=1.500 sit
+# B deck: the saloon
+place "VG_DecorationPrefabBase_Pooltable Variant" - at 15.60 -14.00 h=4.600 sit
+place Armchair_01 - at 18.17 -9.20 h=4.600 sit yaw=270
+place Armchair_01 - at 21.83 -9.20 h=4.600 sit yaw=90
+place Table_Coffee_01 - at 19.60 -19.30 h=4.600 sit
+place VG_LoungeBarStool - at 13.60 -15.60 h=4.600 sit
+place VG_LoungeTable - at -14.90 -11.90 h=4.600 sit
+place Bottles_01 - at -14.75 -11.80 h=5.394 sit
+place PlasticCup_Empty - at -15.10 -12.01 h=5.394 sit
+place VG_LoungeChair - at -13.90 -12.00 h=4.600 sit yaw=270
+place VG_LoungeChair - at -14.80 -10.90 h=4.600 sit yaw=215
+place VG_LoungeTable - at -14.90 -14.30 h=4.600 sit
+place Bottles_01 - at -14.75 -14.20 h=5.394 sit
+place PlasticCup_Empty - at -15.10 -14.41 h=5.394 sit
+place VG_LoungeChair - at -13.90 -14.40 h=4.600 sit yaw=270
+place VG_LoungeChair - at -14.80 -13.30 h=4.600 sit yaw=215
+place VG_LoungeTable - at -14.90 -16.70 h=4.600 sit
+place Bottles_01 - at -14.75 -16.60 h=5.394 sit
+place PlasticCup_Empty - at -15.10 -16.81 h=5.394 sit
+place VG_LoungeChair - at -13.90 -16.80 h=4.600 sit yaw=270
+place VG_LoungeChair - at -14.80 -15.70 h=4.600 sit yaw=215
+# Hedda's hut
+place "VG_DecorationPrefabBase_BoardWithPapers Variant" - at 16.50 52.07 h=15.130 sit yaw=180 scale=0.75
+place Placeable_Rug_Rectangle - at 16.40 49.40 h=14.130 sit
+place Placeable_Cupboard_Medium - at 17.80 50.40 h=14.130 sit yaw=270
+place Placeable_Bookpile_Standing - at 17.76 50.65 h=15.545 sit yaw=270
+place Placeable_Mug - at 17.78 50.10 h=15.545 sit
+place Placeable_Bookpile - at 14.39 49.20 h=14.130 sit yaw=30
+place Placeable_Clock_Basic - at 17.91 49.40 h=14.130 sit yaw=270
+place Placeable_FirewoodRack - at 14.27 48.34 h=14.130 sit
+# --- end interiors ---
 # --- monsters (monadd.py) ---
 place Creature_MantisShrimp hammershrimp at 24 100 ground y=0.6
 prop hammershrimp creature.count=1

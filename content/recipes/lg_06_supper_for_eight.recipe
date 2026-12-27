@@ -2644,6 +2644,69 @@ push at 0 0 h=9
 place "Pickup_Landmark_Scrap 3_Land" - at 11.8 -3.5 y=4.10 drop yaw=178
 pop
 # --- end house piles ---
+# --- interiors (furnish.py) ---
+# manor: the landing
+place Rug_02 - at -8.40 5.20 h=12.820 sit
+place Rug_02 - at 7.40 4.70 h=12.820 sit
+place Painting_05 - at -10.20 7.31 h=13.800 sit
+place Painting_03 - at -4.00 7.31 h=13.850 sit
+place Painting_Architect - at 6.05 7.31 h=13.650 sit
+place Placeable_Cupboard_Large - at -7.00 3.63 h=12.800 sit
+place Placeable_Candlestick - at -7.80 3.66 h=13.433 sit
+place Vases_03 - at -6.90 3.66 h=13.433 sit
+place Placeable_Bookpile_Standing - at -6.15 3.66 h=13.433 sit
+place Placeable_Cupboard_Medium - at -0.60 3.66 h=12.800 sit
+place Vases_01 - at -0.90 3.70 h=14.215 sit
+place Placeable_Clock_Fine - at -0.40 3.70 h=14.215 sit
+place LargePlant2 - at -12.87 6.74 h=12.800 sit
+place Bench_01 - at -6.90 6.85 h=12.800 sit
+place LargePlant2 - at 9.08 6.79 h=12.800 sit
+place Placeable_Cupboard_Small - at 13.12 4.30 h=12.800 sit yaw=270
+place Placeable_Figurine_Goat - at 6.05 6.68 h=12.800 sit yaw=180
+# manor: the attic
+place Placeable_Rug_Rectangle - at -6.20 0.80 h=16.000 sit yaw=40
+place Placeable_Bookpile - at -5.01 0.90 h=16.000 sit yaw=20
+place Placeable_Bookpile - at -4.81 1.71 h=16.000 sit yaw=70
+place Floorlamp_02 - at -7.00 2.30 h=16.000 sit
+place Tangaroa_ArtistKit_Easel1 - at -9.30 2.70 h=16.000 sit yaw=150
+place Tangaroa_ArtistKit_CanvasStack_Blank - at -10.63 3.00 h=16.000 sit yaw=20
+place Tangaroa_ArtistKit_PaintBrushJar - at -9.00 1.99 h=16.000 sit
+place Placeable_Bathtub - at -3.60 -3.60 h=16.000 sit yaw=10
+place Placeable_WorldGlobe - at -2.27 -3.00 h=16.000 sit
+place Placeable_Storage_Medium - at 0.60 -3.40 h=16.000 sit yaw=8
+place Placeable_Storage_Medium - at 0.70 -3.40 h=16.555 sit yaw=354
+place "Box Big" - at 2.10 -3.50 h=16.000 sit yaw=12
+place "Box Small" - at 0.90 -2.30 h=16.000 sit yaw=35
+place Placeable_Clock_Basic - at 2.37 2.87 h=16.000 sit yaw=160
+place Placeable_Figurine_Goat - at 3.63 -3.12 h=16.000 sit yaw=200
+place Vases_02 - at 4.80 -3.30 h=16.000 sit
+place Vases_03 - at 5.30 -2.70 h=16.000 sit
+place Vases_01 - at 4.60 -2.60 h=16.000 sit
+place Placeable_Chair_Wood - at 6.61 3.11 h=16.000 sit yaw=215
+place Placeable_Chair_Wood - at 7.29 2.71 h=16.000 sit yaw=120
+place Placeable_Table_Square_Small - at 8.50 -3.20 h=16.000 sit yaw=90
+place Placeable_TicTacToe - at 8.50 -3.20 h=16.620 sit
+place Placeable_ToyRobot - at 7.40 -3.50 h=16.000 sit yaw=170
+place Crate_Big_02 - at 6.50 -3.70 h=16.000 sit yaw=5
+place Placeable_Figurine_Chicken - at -10.97 -2.38 h=16.000 sit yaw=60
+place "Box Big" - at -12.00 -3.30 h=16.000 sit yaw=95
+place Placeable_Radio - at -10.39 -3.41 h=16.000 sit yaw=30
+# manor: the kitchen
+place Placeable_Cupboard_Small - at 7.55 7.12 h=9.100 sit yaw=180
+place UT_MarketBasket03 - at 5.00 3.00 h=9.100 sit
+place Flowerpot_02 - at 12.90 4.10 h=9.100 sit
+place Placeable_Cupboard_Medium - at 12.99 5.20 h=9.100 sit yaw=270
+place Vases_03 - at 12.95 5.40 h=10.515 sit
+place Bowl_01 - at 12.96 4.90 h=10.515 sit
+# manor: the hall
+place LargePlant2 - at -3.22 -4.56 h=9.100 sit
+place Placeable_Chair_Wood - at 3.11 -3.00 h=9.100 sit yaw=270
+# manor: the cellar
+place Placeable_Table_Square_Small - at -8.90 11.70 h=4.700 sit yaw=90
+place Placeable_Candlestick - at -8.90 11.70 h=5.320 sit
+place Placeable_Chair_Stool - at -9.90 11.60 h=4.700 sit
+place Placeable_Storage_Medium - at -12.61 8.90 h=4.700 sit yaw=90
+# --- end interiors ---
 # --- monsters (monadd.py) ---
 # (12-26: the island's own birches, a boulder and a bush out of the chest's and the sign's spot)
 clear at 13 78 r=2.2 all

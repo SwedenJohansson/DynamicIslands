@@ -182,7 +182,7 @@ place "Counter Left" - at -5 1.5 sit
 place "Counter Mid" - at -4 1.5 sit
 place "Counter Right" - at -3 1.5 sit
 place Table_Common_01 - at -2 -2 sit yaw=90
-place Dinnerchair_01 - at -1 -2 sit yaw=-90
+place Dinnerchair_01 - at -1.15 -2 sit yaw=90
 pop
 place RestaSunshadeGround - at 33 0 ground
 place Tangaroa_OutdoorFurniture_Table - at 33 0 ground

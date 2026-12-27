@@ -2006,6 +2006,62 @@ prop adalowe on.choice2=message||Ada: A visiting boy. T. Quill, three hours and 
 prop adalowe on.choice3=message||Ada: We must have put them there. When we packed up. We must have.
 prop adalowe on.choice4=message||Ada: Be down before the fog, love.
 # --- end islanders ---
+# --- interiors (furnish.py) ---
+# hut: Nell's family
+place Placeable_Bed_Basic - at -14.21 -25.14 h=3.800 sit yaw=90 scale=0.85
+place Placeable_Rug_Round_Small - at -13.10 -23.90 h=3.800 sit yaw=270
+place Placeable_Chair_Basic - at -13.19 -22.80 h=3.800 sit yaw=270
+place Placeable_Chair_Stool_Small - at -15.60 -23.85 h=3.800 sit yaw=270
+place Placeable_Mug - at -15.05 -22.52 h=4.530 sit yaw=270
+place Plate_01 - at -14.05 -22.90 h=4.530 sit yaw=270
+place Vases_02 - at -12.65 -22.00 h=3.800 sit yaw=270
+place Placeable_ToyRobot - at -16.05 -24.25 h=3.800 sit yaw=110
+# hut: the straw mender
+place CaravanWorkbench - at 13.54 -20.66 h=3.800 sit yaw=180
+place "VG_DecorationPrefabBase_Tools_Hammer Variant" - at 13.20 -20.78 h=4.770 sit yaw=130
+place Placeable_PaperBundle - at 13.54 -21.06 h=4.770 sit yaw=105
+place Placeable_Chair_Stool_Small - at 13.50 -21.65 h=3.800 sit yaw=90
+place Placeable_Bed_Basic - at 13.36 -23.57 h=3.800 sit yaw=90 scale=0.85
+place Placeable_FirewoodRack - at 16.03 -22.24 h=3.800 sit yaw=180
+# hut: the piano
+place Placeable_Chair_Basic - at -12.65 4.54 h=3.800 sit
+place Placeable_Chair_Basic - at -13.35 4.54 h=3.800 sit
+place Placeable_Clock_Basic - at -12.60 8.08 h=3.800 sit yaw=180
+place Placeable_Bookpile - at -15.95 5.54 h=3.800 sit yaw=290
+# hut: who kept the record
+place Placeable_Bed_Basic - at -20.86 -13.29 h=3.800 sit scale=0.85
+place Placeable_Cupboard_Small - at -24.07 -15.65 h=3.800 sit yaw=90
+place Placeable_Rug_Round_Small - at -22.35 -13.90 h=3.800 sit yaw=180
+place Placeable_Clock_Basic - at -24.08 -12.75 h=3.800 sit yaw=90
+place Placeable_Mug - at -22.53 -15.65 h=4.510 sit yaw=180
+place Placeable_Bookpile_Standing - at -21.95 -15.76 h=4.510 sit
+# hut: the fog table
+place Placeable_Bed_Basic - at 28.86 -0.66 h=3.800 sit yaw=180 scale=0.85
+place Placeable_Chair_Basic - at 30.80 -0.46 h=3.800 sit
+place Placeable_Chair_Basic - at 29.69 1.00 h=3.800 sit yaw=90
+place Placeable_Cupboard_Small - at 32.07 -1.00 h=3.800 sit yaw=270
+place Placeable_Mug - at 30.48 1.10 h=4.530 sit
+place Plate_01 - at 31.00 0.35 h=4.530 sit
+place Vases_01 - at 31.85 1.95 h=3.800 sit
+# the meeting hut
+place Placeable_Rug_Round_Large - at 11.15 2.30 h=1.600 sit
+place Placeable_Cupboard_Medium - at 9.75 4.62 h=1.600 sit yaw=180
+place Vases_03 - at 9.50 4.57 h=3.015 sit
+place Placeable_Bookpile_Standing - at 10.05 4.58 h=3.015 sit yaw=180
+place Placeable_Shelf_Wood - at 8.43 2.40 h=1.600 sit yaw=90
+place Placeable_Clock_Basic - at 12.40 4.73 h=1.600 sit yaw=180
+place Placeable_Cupboard_Small - at 13.69 0.35 h=1.600 sit yaw=270
+place Placeable_Candlestick - at 13.65 0.35 h=2.515 sit yaw=270
+place Placeable_Chair_Stool - at 13.40 1.45 h=1.600 sit
+place Placeable_FirewoodRack - at 8.54 0.58 h=1.600 sit yaw=90
+# the Pearls' house
+place Placeable_Cupboard_Small - at 64.81 -8.60 h=-9.150 sit yaw=90
+place Placeable_Mug - at 64.88 -8.50 h=-8.235 sit
+place Placeable_Chair_Wood - at 67.11 -10.40 h=-9.150 sit yaw=270
+place Placeable_Clock_Basic - at 67.23 -9.20 h=-9.150 sit yaw=270
+place Placeable_Wardrobe - at 65.27 -7.30 h=-9.150 sit yaw=90
+place Placeable_ToyRobot - at 67.15 -5.60 h=-9.150 sit yaw=200
+# --- end interiors ---
 # --- monsters (monadd.py) ---
 place Creature_StrawMan harvestman at 43 -35 ground yaw=0
 prop harvestman obj.name=the Harvest Man

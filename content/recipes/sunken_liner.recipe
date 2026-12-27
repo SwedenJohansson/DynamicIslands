@@ -146,7 +146,7 @@ place VG_LoungeChair - at 2.2 -2.6 y=0 sit yaw=60
 place VG_LoungeChair - at -1 -3.2 y=0 sit roll=88
 place VG_LoungeChair - at 4.3 -1.2 y=0 sit yaw=-40
 place VG_LoungeBar2 - at 4 3.6 y=0 sit yaw=180
-place Cabinet_01 stewardcab at -5.4 -1 y=0 sit yaw=90
+place Cabinet_01 stewardcab at -5.96 -1 y=0 sit yaw=270
 place Zone_Trigger ballroom at 0 -5.5 y=1
 place Zone_Trigger ballroomair at -4.5 3 y=2.4
 place Zone_Atmosphere ballroombubbles at -4.5 3 y=2.4

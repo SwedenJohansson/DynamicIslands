@@ -80,11 +80,11 @@ push at -1.5 37.5 h=6.3 yaw=270
 call rt_storey f1=RT_WallDoor1 f2=RT_WallWindow2 b1=RT_WallWindowBroken r2=RT_WallWindow2 l2=RT_WallWindow2
 place VP_Whiteboard - at -0.05 2.85 y=1.5 yaw=270
 place Placeable_Cupboard_Small schoolbox at -5.6 -3.5 y=0 yaw=90
-place Dinnerchair_01 - at -2.5 1.5 y=0 yaw=90
-place Dinnerchair_01 - at -2.5 0 y=0 yaw=90
-place Dinnerchair_01 - at -2.5 -1.5 y=0 yaw=90
-place Dinnerchair_01 - at -4 1.5 y=0 yaw=90
-place Dinnerchair_01 - at -4 0 y=0 yaw=90
+place Dinnerchair_01 - at -2.35 1.5 y=0 yaw=270
+place Dinnerchair_01 - at -2.35 0 y=0 yaw=270
+place Dinnerchair_01 - at -2.35 -1.5 y=0 yaw=270
+place Dinnerchair_01 - at -3.85 1.5 y=0 yaw=270
+place Dinnerchair_01 - at -3.85 0 y=0 yaw=270
 pop
 push at -1.5 37.5 h=9.3 yaw=270
 call rt_storey b1=none b2=none f1=none f2=none l1=none l2=none l3=none r1=none r2=none r3=none
@@ -165,8 +165,8 @@ push at -5 -3 h=12 yaw=180
 place BedSmall - at -1.1 -2.6 y=0 yaw=180
 place Bedsidetable_01 flat1 at -2.7 -3.9 y=0 yaw=0
 place Table_Common_01 - at -3 2.5 y=0 yaw=270
-place Dinnerchair_01 - at -4 2 y=0 yaw=90
-place Dinnerchair_01 - at -2 3 y=0 yaw=270
+place Dinnerchair_01 - at -3.85 2 y=0 yaw=270
+place Dinnerchair_01 - at -2.15 3 y=0 yaw=90
 place Tangaroa_BirthdayKit_OldCake - at -3 2.5 y=1.5 drop
 place Tangaroa_BirthdayKit_PartyHat - at -2.8 1.6 y=1.5 drop yaw=210
 place Placeable_Calendar - at -4.5 4.42 y=1.7 yaw=180
@@ -176,7 +176,7 @@ push at -5 -3 h=15 yaw=180
 place BedSmall - at -1.1 -2.6 y=0 yaw=180
 place Drawer_01 flat2 at -0.4 -2 y=0 yaw=270
 place Table_Common_01 - at -3.5 -1 y=0 yaw=180
-place Dinnerchair_01 - at -3.5 -2 y=0 yaw=0
+place Dinnerchair_01 - at -3.5 -1.85 y=0 yaw=180
 place "Balboa_DecorationPrefabBase_Old TV" - at -0.5 4 y=0 yaw=270
 pop
 # --- Block B's ground floor: the company store, its last box ----------------------------------------------------------
@@ -192,7 +192,7 @@ push at 13.2 -3 h=12
 place BedSmall - at -1.1 2.6 y=0 yaw=0
 place Cabinet_01 flat3 at -0.4 -2 y=0 yaw=270
 place Table_Common_01 - at -3.5 -3 y=0 yaw=90
-place Dinnerchair_01 - at -2.5 -3 y=0 yaw=270
+place Dinnerchair_01 - at -2.65 -3 y=0 yaw=90
 pop
 # --- Flat 4 (block B, 15 m): the letter in the wardrobe, the calendar on the wall -------------------------------------
 push at 13.2 -3 h=15

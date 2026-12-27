@@ -144,9 +144,9 @@ place Zone_Trigger recordzone at 0 14 h=5
 push at 14 6 h=4
 call rt_storey a=vaultice l2=RT_WallDoor1
 place RT_Floor vaultice at 0 4.5 y=3
-place Placeable_Fridge - at -4.5 3.65 y=0.01 sit yaw=180
-place Placeable_Fridge - at -3 3.65 y=0.01 sit yaw=180
-place Placeable_Fridge - at -1.5 3.65 y=0.01 sit yaw=180
+place Placeable_Fridge - at -4.5 3.77 y=0.01 sit
+place Placeable_Fridge - at -3 3.77 y=0.01 sit
+place Placeable_Fridge - at -1.5 3.77 y=0.01 sit
 place RT_Pillar - at -1 -2 y=0 sy=0.4
 place TP_Selene_DoorCrankWheel coolcrank at -1 -2 y=1.25 yaw=270
 place Note_Paper keepersentry at -4.5 -3.2 y=0.1 drop yaw=60

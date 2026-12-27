@@ -88,24 +88,24 @@ pop
 
 # (the living room: a sofa and an armchair facing the TV on its bench, a carpet, a floor lamp, a plant by the door)
 place "VG_DecorationPrefabBase_Carpet_Rectangle Variant" - at -3.9 2.5 y=0.02
-place "VG_DecorationPrefabBase_Sofa Variant" - at -3.9 1 y=0 sit
-place "VG_DecorationPrefabBase_Armchair Variant" - at -2.4 2.6 y=0 sit yaw=270
-place "VG_DecorationPrefabBase_TVBench Variant" - at -3.9 4.15 y=0 sit yaw=180
-place "VG_DecorationPrefabBase_TV Variant" - at -3.9 4.15 y=0.6 sit yaw=180
+place "VG_DecorationPrefabBase_Sofa Variant" - at -3.9 1 y=0 sit yaw=180
+place "VG_DecorationPrefabBase_Armchair Variant" - at -2.4 2.6 y=0 sit yaw=90
+place "VG_DecorationPrefabBase_TVBench Variant" - at -3.9 4.15 y=0 sit
+place "VG_DecorationPrefabBase_TV Variant" - at -3.9 4.38 y=0.6 sit
 place "VG_DecorationPrefabBase_FloorLamp Variant" - at -5.5 -3.9 y=0 sit
 place Placeable_TangaroaPlant_4 - at -0.7 -3.8 y=0 sit
 # (the kitchen: the sink bench along the back wall, the stove, the drawer unit with a code part, the fridge, a calendar)
-place TangaroaKitchen_Bench5_Sink - at 5.9 4.4 y=0 sit
-place TangaroaKitchen_StoveOven - at 2.1 4.4 y=0 sit
-place TangaroaKitchen_BenchDrawers_Openable kitchendrawer at 1.3 4.4 y=0 sit
+place TangaroaKitchen_Bench5_Sink - at 2.15 3.67 y=0 sit yaw=180
+place TangaroaKitchen_StoveOven - at 1.35 3.76 y=0 sit yaw=180
+place TangaroaKitchen_BenchDrawers_Openable kitchendrawer at 0.55 3.94 y=0 sit yaw=180
 place TangaroaKitchen_Fridge - at 5.4 -3.7 y=0 sit yaw=270
 place Placeable_Calendar - at 4 4.4 y=1.9 yaw=180
 # (the dinner table in the middle of the kitchen, its four chairs)
 place "VG_DecorationPrefabBase_DinnerTable_Oval Variant" - at 3 0 y=0 sit
-place "VG_DecorationPrefabBase_DinnerChair Variant" - at 2.4 -1.2 y=0 sit
-place "VG_DecorationPrefabBase_DinnerChair Variant" - at 3.6 -1.2 y=0 sit
-place "VG_DecorationPrefabBase_DinnerChair Variant" - at 2.4 1.2 y=0 sit yaw=180
-place "VG_DecorationPrefabBase_DinnerChair Variant" - at 3.6 1.2 y=0 sit yaw=180
+place "VG_DecorationPrefabBase_DinnerChair Variant" - at 2.4 -1.2 y=0 sit yaw=180
+place "VG_DecorationPrefabBase_DinnerChair Variant" - at 3.6 -1.2 y=0 sit yaw=180
+place "VG_DecorationPrefabBase_DinnerChair Variant" - at 2.4 1.2 y=0 sit
+place "VG_DecorationPrefabBase_DinnerChair Variant" - at 3.6 1.2 y=0 sit
 # (Lia's room: her bed, her treasure box at its foot, a toy robot and a doll)
 place BedSmall - at -10.5 2.5 y=0 sit
 place Loot_ChestSmall liabox at -10.5 0.55 y=0 sit yaw=180
@@ -114,7 +114,7 @@ place Balboa_DecorationPrefabBase_Doll_R - at -11.3 -3.7 y=0 sit yaw=30
 # (the study: the big desk and its chair, three bookshelves along the right wall - the middle one rolls 1.5 m back along
 # it and uncovers the safe room's door - and the keypad between the first two)
 place "VG_DecorationPrefabBase_BigOfficeDesk Variant" - at -3.6 10.4 y=0 sit
-place "VG_DecorationPrefabBase_OfficeChair Variant" - at -3.4 11.9 y=0 sit yaw=180
+place "VG_DecorationPrefabBase_OfficeChair Variant" - at -3.4 11.9 y=0 sit
 place "VG_DecorationPrefabBase_Bookshelf Filled 1 Variant" - at -0.08 6.75 y=0 sit
 place "VG_DecorationPrefabBase_Bookshelf Filled 2 Variant" bookshelf at -0.08 9 y=0 sit
 place "VG_DecorationPrefabBase_Bookshelf Filled 3 Variant" - at -0.08 12.6 y=0 sit

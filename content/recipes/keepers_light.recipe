@@ -132,7 +132,7 @@ place Placeable_Table_Basic - at 1.6 1.0 y=0.05 sit yaw=90
 place Placeable_Chair_Wood - at 0.35 1.0 y=0.05 sit yaw=90
 place Placeable_Chair_Wood - at 2.85 1.0 y=0.05 sit yaw=-90
 place Note_Book shalediary at 1.4 1.0 y=0.85 sit drop yaw=10 rot=0,0,0
-place "Balboa_DecorationPrefabBase_Old Stove" - at 3.9 0.6 y=0.05 sit yaw=180
+place "Balboa_DecorationPrefabBase_Old Stove" - at 3.9 0.68 y=0.05 sit
 place Placeable_Cupboard_Medium cupboard at 3.7 4.1 y=0.05 sit yaw=180
 place Placeable_Clock_Basic - at 4.15 3.5 y=0.05 sit yaw=-90
 place Zone_Trigger cottage at 2.25 2.25 y=1

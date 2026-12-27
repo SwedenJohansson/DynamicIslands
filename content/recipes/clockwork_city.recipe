@@ -471,5 +471,75 @@ step open|The founder's vault|1|Open the founder's vault
 quest done=The clock strikes the hour and Horologe winds itself again: cogs turning, figures walking their rounds, shuttles sliding over the water. Teodor Vance's city keeps time - thanks to you.
 quest reward=CopperIngot*3;Bolt*6;Cooked_GenericMeat*3
 
+# --- interiors (furnish.py) ---
+# the harbourmaster
+place VP_DecorationPrefabBase_Desk - at -47.61 -45.60 h=15.050 sit yaw=90
+place Placeable_OpenBook - at -47.61 -45.50 h=15.863 sit yaw=90
+place Placeable_Mug - at -47.53 -46.10 h=15.863 sit
+place Placeable_Chair_Wood - at -46.54 -45.60 h=15.050 sit yaw=270
+place "VG_DecorationPrefabBase_BoardWithPapers Variant" - at -47.89 -45.60 h=16.150 sit yaw=90 scale=0.8
+place Placeable_Clock_Basic - at -45.00 -41.77 h=15.050 sit yaw=180
+place Rug_03 - at -44.60 -46.60 h=15.070 sit
+place "VP_DecorationPrefabBase_Bookshelf Filled 2" - at -42.87 -45.46 h=15.050 sit yaw=270
+place Placeable_Cupboard_Large - at -42.37 -48.90 h=15.050 sit yaw=270
+place LargePlant2 - at -47.22 -48.36 h=15.050 sit
+# the Hall of Hours
+place Carpet_01 - at -3.00 24.60 h=20.070 sit
+place Bench_01 - at -5.60 25.90 h=20.050 sit yaw=180
+place Bench_01 - at -5.60 23.30 h=20.050 sit
+place Bench_01 - at -0.40 25.90 h=20.050 sit yaw=180
+place Bench_01 - at -0.40 23.30 h=20.050 sit
+place Placeable_Clock_Basic - at -7.80 20.79 h=20.050 sit
+place Placeable_Clock_Basic - at -3.90 20.79 h=20.050 sit
+place Placeable_Clock_Basic - at 0.20 20.79 h=20.050 sit
+place LargePlant1 - at -8.08 27.82 h=20.050 sit yaw=90
+place LargePlant2 - at 2.18 28.64 h=20.050 sit
+place Placeable_Cupboard_Large - at 2.63 23.00 h=20.050 sit yaw=270
+place Placeable_Clock_Fine - at 2.59 22.20 h=20.683 sit yaw=270
+place Placeable_Candlestick - at 2.60 23.10 h=20.683 sit
+place Vases_03 - at 2.59 23.90 h=20.683 sit
+# the gearworks
+place Workbench - at 42.90 12.48 h=12.050 sit
+place "VG_DecorationPrefabBase_BoardWithToolOutline Variant" - at 41.86 12.14 h=13.550 sit yaw=180
+place "VG_DecorationPrefabBase_WorkshopStorage_1 Variant" - at 37.90 12.12 h=12.050 sit yaw=180
+place "VG_DecorationPrefabBase_WorkshopStorage_3 Variant" - at 43.70 17.89 h=12.050 sit
+place Placeable_Table_Square_Small - at 38.30 17.39 h=12.050 sit yaw=180
+place cogwheel - at 38.30 17.39 h=12.670 sit yaw=90
+place Placeable_Chair_Stool - at 42.80 13.60 h=12.050 sit yaw=90
+place Reef_Barrel1 - at 39.88 12.98 h=12.050 sit yaw=90
+# the vault of the second gear
+place TP_Shelf01 - at 42.10 31.84 h=12.050 sit yaw=180
+place VG_Safe - at 41.10 26.53 h=12.050 sit
+place VG_Safe - at 42.20 26.53 h=12.050 sit
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 39.30 26.12 h=12.050 sit yaw=180
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 38.75 26.12 h=12.050 sit yaw=180
+place TP_Moontown_SealedCrate01 - at 38.89 31.20 h=12.050 sit yaw=90
+# the undercroft
+place Shelf_Empty_03 - at -25.40 32.89 h=-6.950 sit yaw=180
+place Reef_Barrel1 - at -30.62 27.78 h=-6.950 sit yaw=90
+place Reef_Barrel3 - at -31.70 29.12 h=-6.950 sit yaw=90
+place Placeable_Storage_Medium - at -27.80 32.30 h=-6.950 sit yaw=180
+place Placeable_Clock_Basic - at -25.10 27.28 h=-6.950 sit
+# the observatory
+place VP_DecorationPrefabBase_Desk - at 22.60 -10.40 h=28.050 sit yaw=270
+place Placeable_WorldGlobe - at 22.62 -9.90 h=28.863 sit
+place Placeable_OpenBook - at 22.60 -10.60 h=28.863 sit yaw=270
+place Placeable_Chair_Wood - at 21.64 -10.40 h=28.050 sit yaw=90
+place Rug_04 - at 20.00 -13.20 h=28.070 sit
+place Armchair_01 - at 21.93 -13.21 h=28.050 sit yaw=100
+place Placeable_Bookpile - at 22.39 -14.20 h=28.050 sit yaw=20
+place LargePlant2 - at 17.78 -8.26 h=28.050 sit
+# the founder's vault
+place Placeable_Rug_Rectangle - at 80.00 45.10 h=24.070 sit
+place VG_Safe - at 77.52 46.50 h=24.050 sit yaw=90
+place VG_Safe - at 77.52 45.30 h=24.050 sit yaw=90
+place Placeable_Clock_Basic - at 82.72 46.90 h=24.050 sit yaw=270
+place Placeable_Clock_Basic - at 82.72 45.10 h=24.050 sit yaw=270
+place Placeable_Cupboard_Large - at 82.63 42.10 h=24.050 sit yaw=270
+# the clock room
+place "VG_DecorationPrefabBase_WorkshopStorage_1 Variant" - at 82.88 41.10 h=27.050 sit yaw=90
+place Placeable_Chair_Stool - at 82.00 48.10 h=27.050 sit
+place TangaroaBucket - at 82.40 45.08 h=27.050 sit
+# --- end interiors ---
 clearrooms
 save The Clockwork City

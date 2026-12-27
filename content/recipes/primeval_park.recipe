@@ -214,10 +214,10 @@ place Loot_Crate giftshop at 1.2 -3.6 y=0 sit
 # (the restaurant: two tables, chairs, the kitchen's fridge)
 place Table_Dining_01 - at -3.5 10 y=0 sit
 place Table_Dining_01 - at -3.5 14 y=0 sit
-place Dinnerchair_01 - at -3.5 9 y=0 sit
-place Dinnerchair_01 - at -3.5 11 y=0 sit yaw=180
-place Dinnerchair_01 - at -3.5 13 y=0 sit
-place Dinnerchair_01 - at -3.5 15 y=0 sit yaw=180
+place Dinnerchair_01 - at -3.5 9.15 y=0 sit yaw=180
+place Dinnerchair_01 - at -3.5 10.85 y=0 sit
+place Dinnerchair_01 - at -3.5 13.15 y=0 sit yaw=180
+place Dinnerchair_01 - at -3.5 14.85 y=0 sit
 place TangaroaKitchen_Fridge kitchenfridge at -5.4 12.6 y=0 sit yaw=90
 # (the control room: the console, a server, the park's map - dark till the power comes back - the engineer's report,
 # the ceiling lamps)

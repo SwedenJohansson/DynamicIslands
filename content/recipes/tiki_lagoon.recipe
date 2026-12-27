@@ -175,7 +175,7 @@ loot tlcablebox story:raft-Temperance_ElectricalCable*2;Nail*4
 push at 20 4 h=2
 call stilt_hut y=2.6
 place "VG_DecorationPrefabBase_Desk Variant" - at 2.25 3.9 y=2.6 sit yaw=180
-place "VG_DecorationPrefabBase_OfficeChair Variant" - at 2.25 3.1 y=2.6 sit
+place "VG_DecorationPrefabBase_OfficeChair Variant" - at 2.25 3.1 y=2.6 sit yaw=180
 place VG_Safe mgrsafe at 3.8 3.7 y=2.6 sit yaw=180
 place Loot_Chest staffchest at 0.8 3.6 y=2.6 sit yaw=90
 pop

@@ -203,7 +203,7 @@ place TP_LaboratoryMachine_Small02 - at 97.8 -13 h=-10 yaw=90
 place Shelf_Empty_02 - at 97.1 -19 h=-10 yaw=90
 place TP_LabBottle01 - at 97.4 -18.6 h=-8.6 drop
 place TP_LabBottle03 - at 97.4 -19.4 h=-8.6 drop
-place Cabinet_01 kelpcard at 102.4 -23 h=-10 yaw=270
+place Cabinet_01 kelpcard at 102.96 -23 h=-10 yaw=90
 place Zone_Trigger kelpair at 97.8 -7 h=-7.8
 place Zone_Atmosphere kelpbubbles at 97.8 -7 h=-8.5
 place Zone_Trigger kelpzone at 106 -14 h=-8
@@ -251,7 +251,7 @@ pop
 push at -50 11 h=3.4 yaw=180
 call relay_house
 pop
-place Placeable_Fridge villagefridge at -75.9 4.5 h=3.4 yaw=90
+place Placeable_Fridge villagefridge at -76.02 4.5 h=3.4 yaw=270
 # (Balboa's log house: its porch and door face the green; its floor 4.51 m, a short step up from the porch's ground)
 place Balboa_Shack councilhall at -58 36 h=3.85 yaw=90
 place Placeable_Cupboard_Medium mothcard at -58 32.1 h=4.51 yaw=0

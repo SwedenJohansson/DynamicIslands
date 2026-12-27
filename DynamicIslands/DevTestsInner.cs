@@ -35,6 +35,8 @@ namespace DynamicIslands
 		static IEnumerator InnerPics(string prefix, bool onlyBare, Action<int, int> done)
 		{
 			Transform root = playEntry.Root.transform;
+			// (the island's objects lie under one child of it)
+			Transform holder = root.Find("Objects") ?? root;
 			Renderer[] all = root.GetComponentsInChildren<Renderer>(false).Where(r => r.enabled && !(r is ParticleSystemRenderer)).ToArray();
 			var box = new Bounds(root.position, Vector3.one);
 			foreach (Collider c in root.GetComponentsInChildren<Collider>(false)) if (c.enabled && !c.isTrigger && !(c is TerrainCollider)) box.Encapsulate(c.bounds);
@@ -53,21 +55,24 @@ namespace DynamicIslands
 			for (int i = 0; i < nx * nz; i++)
 			{
 				var from = new Vector3(box.min.x + i % nx * InnerStep, box.max.y + 1f, box.min.z + i / nx * InnerStep);
+				float last = float.MaxValue;
 				for (int k = 0; k < 24 && from.y > box.min.y; k++)
 				{
 					RaycastHit? f = hit(from, Vector3.down, from.y - box.min.y);
 					if (!f.HasValue) break;
 					Vector3 p = f.Value.point;
 					from.y = p.y - 0.06f;
-					if (k == 0 || f.Value.normal.y < 0.8f) continue;
+					// (a slab's own layers count once: the top one)
+					if (k == 0 || f.Value.normal.y < 0.8f || last - p.y < 0.5f) continue;
 					RaycastHit? r = hit(p + Vector3.up * 0.3f, Vector3.up, 9f);
 					if (!r.HasValue || r.Value.distance < 1.6f || r.Value.collider is TerrainCollider) continue;
 					bool roof;
-					if (!roofOf.TryGetValue(r.Value.collider, out roof)) roofOf[r.Value.collider] = roof = !InnerNoRoof.IsMatch(InnerTop(r.Value.collider.transform, root).name);
+					if (!roofOf.TryGetValue(r.Value.collider, out roof)) roofOf[r.Value.collider] = roof = r.Value.collider.transform.IsChildOf(holder) && !InnerNoRoof.IsMatch(InnerTop(r.Value.collider.transform, holder).name);
 					if (!roof) continue;
 					int walls = 0;
 					for (int a = 0; a < 12; a++) if (hit(p + Vector3.up * 1.3f, Quaternion.Euler(0f, a * 30f, 0f) * Vector3.forward, 14f).HasValue) walls++;
-					if (walls < 10) continue;
+					if (walls < 9) continue;
+					last = p.y;
 					List<KeyValuePair<Vector3, float>> l;
 					if (!cells.TryGetValue(i, out l)) cells[i] = l = new List<KeyValuePair<Vector3, float>>();
 					l.Add(new KeyValuePair<Vector3, float>(p, r.Value.distance + 0.3f));
@@ -120,7 +125,8 @@ namespace DynamicIslands
 			foreach (Renderer r in all)
 			{
 				Bounds b = r.bounds;
-				Transform top = InnerTop(r.transform, root);
+				if (!r.transform.IsChildOf(holder)) continue;
+				Transform top = InnerTop(r.transform, holder);
 				if (top == null || InnerNoThing.IsMatch(top.name) || r is LineRenderer) continue;
 				float wide = Mathf.Max(b.size.x, b.size.z), thin = Mathf.Min(b.size.x, b.size.z);
 				if (wide < 0.1f || wide > 5f || (b.size.y < 0.05f && wide > 2.9f)) continue;
