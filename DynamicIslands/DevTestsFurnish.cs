@@ -242,6 +242,7 @@ namespace DynamicIslands
 				return new FurnBox { C = middle, HX = s.Size.x * sc / 2f, HZ = s.Size.z * sc / 2f, Yaw = yaw, Y0 = middle.y, Y1 = middle.y + s.Size.y * sc };
 			};
 			var why = new Dictionary<string, int>();
+			float wayFree = area < 10f ? 0.45f : 0.8f;
 			Func<FurnBox, bool, bool, string> bad0 = (b, hangs, onTop) =>
 			{
 				float up = hangs || onTop ? 0.01f : 0.09f;
@@ -256,7 +257,7 @@ namespace DynamicIslands
 					if (o.max.y > b.Y0 + up && o.min.y < b.Y1 - 0.02f && b.Rim(0f).Any(p => p.x > o.min.x + 0.03f && p.x < o.max.x - 0.03f && p.z > o.min.z + 0.03f && p.z < o.max.z - 0.03f)) return "in the thing " + oo.Key.name;
 				}
 				if (hangs) return null;
-				foreach (Vector3 p in ways) if (b.Far(p) < (area < 10f ? 0.45f : 0.8f)) return "in a way";
+				foreach (Vector3 p in ways) if (b.Far(p) < wayFree) return "in a way";
 				foreach (Vector3 p in keep) if (b.Far(p) < 0.7f) return "before something used";
 				// (on the island's own ground: down to its lowest under the piece, 14 cm of slope at most)
 				float low = 99999f, top = -99999f; bool ground = false;
@@ -393,6 +394,8 @@ namespace DynamicIslands
 				FurnSize s = size(n); if (s == null) return false;
 				Vector3 mid0 = cells.Aggregate(Vector3.zero, (a, b) => a + b.Value) / cells.Count;
 				FurnBox best = null; float bestFar = -1f;
+				// (its open sides are no ways in: the ladder is, and that stays free as a used thing)
+				wayFree = 0.2f;
 				for (int tries = 0; tries < 140; tries++)
 				{
 					Vector3 p = cells[rnd.Next(cells.Count)].Value;
