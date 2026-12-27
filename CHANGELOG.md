@@ -104,6 +104,11 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   Orm's guardian as a real stone giant - and in the sea a giant octopus at three wrecks, lantern eels, storm jellies, a
   swordfish, great sea turtles and the Kraken itself, now with eight arms. The quests, notes and descriptions say so
   too. The islands need this version of the mod.
+- **The Long Game: big moments on four islands** (players): a giant present falls open in the circus ring on Wirewalker, the
+  whole bow of The Meridian Forward swings open, the GO square of The Final Square opens and a stage rises, and a road of lit
+  stones comes up out of the sea at the end of Somewhere to Stay. Something waits behind each of them.
+- **The Long Game: the old wing** (players): Mrs. Marsh's house on Supper for Eight has a haunted wing of eighteen rooms: locked doors, five
+  ghosts from her crime novels who want a better ending, monsters in the dark, and the lady of the ballroom.
 - **The Long Game: monsters on twelve of its islands** (players): moths by the lamps, snapvines in the green room, a giant
   toad in the wine cellar, frosthorns in the snow, storm jellies, swordfish and great sea turtles on the open water. Eleven
   islands have a boss that guards a chest of its own, with a sign that says what it does and how to get away: a warhorse,
