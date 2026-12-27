@@ -85,7 +85,7 @@ namespace DynamicIslands.Editor
 			if (p == null || p.PlayerScript == null || p.PlayerScript.IsDead || p.PersonController == null || p.PersonController.HasRaftAsParent) return false;
 			if (kind.Water) { try { return Helper.IsValidWaterTarget(p); } catch { return p.FeetPosition.y < 0f; } }
 			// (a ghost stays on its storey: whoever is a floor above or below is out of its world)
-			if (kind.Ghostly) return Mathf.Abs(p.FeetPosition.y - At.y) < (kind.KeepsRoom ? 4.5f : 2.3f);
+			if (kind.Ghostly) { float up = p.FeetPosition.y - Home.y; return up > -1.7f && up < (kind.KeepsRoom ? 4.5f : 2.1f); }
 			return Mathf.Abs(p.FeetPosition.y - At.y) < 7f + kind.Height * Reach;
 		}
 

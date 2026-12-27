@@ -16,7 +16,7 @@ namespace DynamicIslands.Editor
 	{
 		public const float GhostRange = 12f;
 		/// <summary>A ghost climbs and sinks at most this far from its spot's floor: stairs' lower half, a dais, not the next storey.</summary>
-		const float Storey = 1.8f;
+		const float Storey = 0.9f;
 		Transform around; float within, wallsAt = 2.4f, waited, turnOf; bool zoned, foundWall; int aims; static readonly RaycastHit[] through = new RaycastHit[16];
 
 		/// <summary>Where its zone is and how far it goes (tests too).</summary>
@@ -33,14 +33,16 @@ namespace DynamicIslands.Editor
 			TriggerZone z = id.Length > 0 && e != null ? CreatureSpawner.ZoneOf(e.Root.GetComponentsInChildren<TriggerZone>(true), p, id) : null;
 			// (its own spot always belongs to it, also where the zone is a doorway some way off)
 			if (z != null) { zoned = true; around = z.transform; within = Mathf.Max(z.Radius, Flat(Home - z.transform.position).magnitude + 0.5f); }
-			float y; if (Floor(At, out y)) { Vector3 at = At; at.y = y; body.transform.position = at; Home.y = y; }
+			// (its storey is the floor under the spot itself: the carrier may have been drawn to walkable ground a storey lower, or to the island's)
+			Vector3 at = At; if (p != null) { float off = at.y - p.transform.position.y; at.y = p.transform.position.y; if (Mathf.Abs(off) > 1.2f && p.Spawned.Count(x => x != null) < 2 && !p.Summoned.Contains(body.Ai)) at = p.transform.position; }
+			float y; if (Floor(at, out y)) at.y = y; body.transform.position = at; Home = at; from = stuckAt = at;
 			// (its walls are felt for over the furniture and over the doors, under the ceiling)
 			RaycastHit up; float roof = Physics.Raycast(Home + Vector3.up * 0.8f, Vector3.up, out up, 6f, LayerMasks.MASK_Obstruction, QueryTriggerInteraction.Ignore) ? up.distance + 0.8f : 6f; wallsAt = Mathf.Clamp(roof - 0.35f, 1.2f, 3.1f);
 		}
 
 		static bool Other(Collider c) { return c == null || c.attachedRigidbody != null || c.GetComponentInParent<Network_Player>() != null || c.GetComponentInParent<AI_NetworkBehaviour>() != null; }
 
-		/// <summary>The floor at a place, a step up or a stair's height down from its own.</summary>
+		/// <summary>The floor at a place: the highest one up to a step over it and less than a storey under it.</summary>
 		bool Floor(Vector3 at, out float y)
 		{
 			y = float.MinValue; int n = Physics.RaycastNonAlloc(at + Vector3.up * 0.6f, Vector3.down, through, 3.1f, Solid, QueryTriggerInteraction.Ignore);
@@ -73,7 +75,7 @@ namespace DynamicIslands.Editor
 				off = Flat(next - Middle);
 			}
 			if (off.magnitude > within) { off = off.normalized * within; next.x = Middle.x + off.x; next.z = Middle.z + off.z; }
-			float y; if (Floor(next, out y)) next.y = Mathf.MoveTowards(at.y, Mathf.Clamp(y, Home.y - Storey, Home.y + Storey), 1.8f * dt);
+			float y; if (Floor(next, out y)) next.y = Mathf.MoveTowards(at.y, y < Home.y - Storey ? Home.y : Mathf.Min(y, Home.y + Storey), 1.8f * dt); else next.y = Mathf.MoveTowards(at.y, Home.y, 1.8f * dt); // (over a stairwell, or outside over nothing, it keeps the height of its own floor)
 			body.transform.position = next;
 		}
 
