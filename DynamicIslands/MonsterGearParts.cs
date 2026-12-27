@@ -210,6 +210,8 @@ namespace DynamicIslands.Editor
 			{
 				Bounds box = BoxOf(o.transform, o); Renderer like = o.GetComponentsInChildren<Renderer>(true).FirstOrDefault(r => !(r is ParticleSystemRenderer));
 				foreach (Renderer r in o.GetComponentsInChildren<Renderer>(true)) r.enabled = false;
+				// (a piece of meat is no longer than a hand can hold: Raft's salmon is a whole fish of 0.95 m)
+				Vector3 big = Vector3.Scale(box.size, o.transform.lossyScale); float most = Mathf.Max(Mathf.Abs(big.x), Mathf.Abs(big.y), Mathf.Abs(big.z)); if (u.CookedOf != null || u.Name.StartsWith("DI_Raw", StringComparison.Ordinal)) box.size *= Mathf.Min(1f, 0.34f / Mathf.Max(0.01f, most));
 				GearPart.Hang(o.transform, u.Model, null, like, box);
 			}
 			else if (MountsOf(u.Name) != null) { u.HideBase = true; Dress(o, u, true); }
