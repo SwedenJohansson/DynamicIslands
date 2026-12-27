@@ -1208,7 +1208,6 @@ place Loot_Chest tornchest at -29 -5.5 y=-5.2 yaw=30
 place Loot_Barrel tornbarrel at -24 5.5 y=-5.2 yaw=0
 place Loot_Crate torncrate at -32 4 y=-5.2 yaw=50
 place FL_Crate - at -26 -1 y=-4.564 tilt=335.1 yaw=77.7 roll=314.6
-place RT_Pillar - at -33 0 y=-5.2 yaw=0 scale=0.5
 # --- B deck: the saloon ----------------------------------------------------------------------------------------------------
 place VG_LoungeStage - at -21 0 y=4.6 yaw=90
 place Placeable_Piano - at -21.2 1.9 y=5.12 yaw=90
