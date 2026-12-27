@@ -90,7 +90,7 @@ namespace DynamicIslands.Editor
 
 		/// <summary>The world's settings (the rules, options, levels on/off, randomizer, islands left out...): a crash doesn't
 		/// take them back to Raft's save - they aren't loot or progress (AU3).</summary>
-		static readonly string[] SettingKeys = { "auto", "monsters", "buildcost", "regrow", "options", "optionsused", "optionseed", "levels", "randomizer", "islandsoff", "raftgap", "rarelooks" };
+		static readonly string[] SettingKeys = { "auto", "monsters", "hungerrate", "buildcost", "regrow", "options", "optionsused", "optionseed", "levels", "randomizer", "islandsoff", "raftgap", "rarelooks" };
 
 		static bool IsSetting(string line)
 		{

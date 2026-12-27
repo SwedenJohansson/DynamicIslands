@@ -3767,13 +3767,14 @@ an explanation. **Raft's own** puts every setting back to plain Raft; **Defaults
 | Group | What it does |
 |---|---|
 | **World rules: monster difficulty** | How tough monsters are in this world: Timid, Normal, Fierce, Savage or Nightmare (see [section 9.2](#92-world-rules-monster-difficulty-and-build-cost)) |
+| **World rules: hunger and thirst** | How fast food and water run down: 10 % slower up to 25 % faster, Raft's own by default (see [section 9.2](#92-world-rules-monster-difficulty-and-build-cost)) |
 | **World rules: build cost** | How many more materials the build menu costs: Raft's own up to +100 %, rounded (never below Raft's own) |
 | **Rare animal looks** | How often cluckers, goats and llamas come with a rare look: Normal (Raft's own), More or Lots, with three new looks per animal (see [section 9.2](#92-world-rules-monster-difficulty-and-build-cost)) |
 | **World randomizer** | A normal Raft world made different: a ▼ list with Off, Light, Normal or Wild (each says what it means), and which parts take part (lit parts are on: click a part to switch it off; see [section 9.3](#93-the-world-randomizer)) |
 | **Extra options** | More ways to play Raft again, for players who know it by heart: each switched **ON** or off with its own button (below) |
 | **Islands while sailing** | Which of your islands (and which kinds of new islands) turn up by chance while you sail in this world: **CHOOSE ISLANDS...** opens the list (below) |
 
-**Raft's own** sets monsters to Normal, the build cost to Raft's own, rare animal looks to Normal, the randomizer to Off and every extra option to
+**Raft's own** sets monsters to Normal, hunger and thirst and the build cost to Raft's own, rare animal looks to Normal, the randomizer to Off and every extra option to
 off, the level up system and the head start raft too (it leaves the islands while sailing and their gap as you chose them, and those two don't count as changed settings: the button can read `Raft's own` while some islands are left out). The line at the bottom of the window sums up what the world will get. Nothing is
 final until you click **Create** in the New Game box.
 
@@ -3799,6 +3800,7 @@ The host can also change every group with a console command (F10):
 | Group | Show it | Change it (host) |
 |---|---|---|
 | Monster difficulty | `Monsters` | `Monsters savage` |
+| Hunger and thirst | `HungerRate` | `HungerRate -5` |
 | Build cost | `BuildCost` | `BuildCost 25` |
 | Rare animal looks | `AnimalLooks` | `AnimalLooks lots` |
 | World randomizer | `Randomizer` | `Randomizer wild`, `Randomizer -alphas +bosses` |
@@ -3812,6 +3814,7 @@ already in the world is taken away. What each one does from the moment it change
 | Setting | In a world already under way |
 |---|---|
 | Monster difficulty | At once, on the next hit - monsters already out too |
+| Hunger and thirst | At once |
 | Build cost | The build menu at once; a block built before gives back what it cost when it was placed |
 | Rare animal looks | Animals that come from now on; an animal already out keeps its look |
 | Regrow days (F10 `RegrowDays`) | Counts from the next time an island loads; an island's own rule still wins |
@@ -3873,6 +3876,14 @@ In Peaceful monsters leave you alone (only Raft's Varuna Point and Utopia bosses
 | Nightmare | Overlapping plates of bone armour with embers glowing under them, and lit red eyes |
 
 It holds for sharks, warthogs, pigs, bears and polar bears, hyenas, rats, screechers, puffer fish, angler fish and roaches.
+
+#### Hunger and thirst
+
+The slider **Hunger and thirst**, under Monster difficulty, sets how fast food and water run down: **10 % or 5 %
+slower**, **Raft's own** (0 %, the default: nothing is changed), or **5, 10, 15, 20 or 25 % faster**. Food and drink
+fill the bars as much as in Raft. With the level up system, the points spent on Hunger and Thirst work on top. It is the
+host's for every player, also players who join later; the host can change it in a world (Esc → Custom Islands, or
+`HungerRate -5`, one of the eight values). At the main menu the command sets the choice for the next new world.
 
 #### Build cost
 
@@ -4735,6 +4746,7 @@ there means plain Raft.
 |---|---|---|---|
 | `monsters` | `timid`, `normal`, `fierce`, `savage`, `nightmare`; `easy`, `moderate`, `hard`, `impossible` or 0-4 are read too | The monster difficulty the next new world starts with | **Monster difficulty** in World settings, when you press **Create**; `Monsters <level>` in the main menu, at once |
 | `rarelooks` | 0-2 (Normal, More, Lots) | How often animals have a rare look in the next new world | **Rare animal looks** in World settings (Create); `AnimalLooks <level>` in the main menu |
+| `hungerrate` | -10, -5, 0, 5 ... 25 | How many % faster (below 0: slower) food and water run down in the next new world | **Hunger and thirst** in World settings (Create); `HungerRate <%>` in the main menu |
 | `buildcost` | 0-100 | How many % more the build menu costs in the next new world | **Build cost** in World settings (Create); `BuildCost <0-100>` in the main menu |
 | `options` | The extra options that are on, separated by commas: `ghostrafts`, `privatestorage`, `longvoyage`, `ironraft`, `sharedxp`, `nightdanger`, `dailyquest`, `rogueshark`, `barrels`, `stormdays`, `traderraft`, `upgrades`, `stormseas`, `ufo`, `glowsea`, `lightning`, `ghostship`, `whalebreach`, `fogbanks`, `kraken`, `fogsight`, `mirrorislands`, `minimap`, `fullerislands` | The extra options the next new world starts with | The option buttons in World settings (Create); `WorldOptions +option -option` in the main menu |
 | `levels` | `on`, `off` | The level up system in the next new world | **Level up system** in World settings (Create); `Levels on` / `Levels off` in the main menu |
@@ -4821,6 +4833,7 @@ Press **F10** for RML's console.
 | `WorldIslands` / `WorldIslands -<island>` / `+<island>` / `all` | World or main menu | Which islands turn up by chance while sailing in this world / leave one out, let it take part again, all of them (host; also `type:<map type>`; at the main menu: the next new world). A player who joined sees the host's list, and changing it says only the host chooses |
 | `WorldIslandsGap` / `WorldIslandsGap <min>-<max>` | World or main menu | How often random islands come: one after every min-max of Raft's own islands met (default 3-6; min 2-20, max 4-50) / change it (host; at the main menu: the next new world) |
 | `Monsters` / `Monsters <level>` | World or main menu | The monster difficulty / change it (host; at the main menu: the next new world). The level is `timid`, `normal`, `fierce`, `savage` or `nightmare`; `easy`, `moderate`, `hard` and `impossible` (the words the levels were first called: they mean timid, fierce, savage and nightmare) and the numbers 0-4 (timid to nightmare) work too; any other word is refused and the five are listed |
+| `HungerRate` / `HungerRate <%>` | World or main menu | Hunger and thirst / change it (host; at the main menu: the next new world): `-10`, `-5`, `0`, `5`, `10`, `15`, `20` or `25` |
 | `BuildCost` / `BuildCost <0-100>` | World or main menu | The build cost / change it (host; at the main menu: the next new world). Any whole number from 0 to 100, with or without `%` (`BuildCost 25%`); the slider in World settings moves in steps of 5 |
 | `AnimalLooks` / `AnimalLooks <level>` | World or main menu | Rare animal looks and the looks tamed per animal / change it (host; at the main menu: the next new world). The level is `Normal`, `More`, `Lots` or 0-2 |
 | `SkipStep` | World (host) | Stuck on a quest? The current quest's step counts as done and the quest moves on (a collect step's story items, through the shown object that gives them when there is one, or a signal step's signal given first, a read, reach or talk step's note, zone or islander set off, an open step's chest opened, a set or light-up step's set or lights done, a counter step's objects used and its count made up; the last step finishes the quest). The same as **Esc > Custom Islands > Skip current quest step**, without the question. No quest under way: "No quest in progress" |

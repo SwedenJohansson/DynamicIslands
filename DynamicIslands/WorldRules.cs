@@ -13,7 +13,7 @@ namespace DynamicIslands.Editor
 {
 	/// <summary>
 	/// The rules a world is created with in Raft's New Game box, the same for every player in it: the monster difficulty
-	/// (MonsterDifficulty) and the build cost (BuildCost). Saved in the world file ("@monsters=", "@buildcost="), sent by the
+	/// (MonsterDifficulty), the build cost (BuildCost) and how fast hunger and thirst go down (HungerRate). Saved in the world file ("@monsters=", "@buildcost="), sent by the
 	/// host to every player who joins (network kind 15: Index = monster level, Count = build cost %) and again when the
 	/// host changes one. A client goes back to Raft's own rules when it joins a world, until the host's arrive.
 	/// The last choices in the New Game box are kept in Mods\DynamicIslands\world_rules.txt.
@@ -61,7 +61,7 @@ namespace DynamicIslands.Editor
 						if (!changes.Keys.Any(c => c.Equals(k, StringComparison.OrdinalIgnoreCase))) values.Add(new KeyValuePair<string, string>(k, line.Substring(eq + 1).Trim()));
 					}
 				values.AddRange(changes);
-				SafeFile.WriteAllLines(DefaultPath, new[] { "# The last choices in the New Game box: monsters=timid|normal|fierce|savage|nightmare, buildcost=0-100 (% more)",
+				SafeFile.WriteAllLines(DefaultPath, new[] { "# The last choices in the New Game box: monsters=timid|normal|fierce|savage|nightmare, buildcost=0-100 (% more), hungerrate=-10..25 (% faster)",
 					"# journalkey=J, statskey=K: the keys of the journal and the stats page in a world (Unity key names; Defaults > Keys)",
 					"# cameralook, cameraspeed, camerazoom, camerapan=1 (x0.1-10), cameradragup=down|up, camerawheel=normal|reversed: the editor camera (Defaults > Editor camera, or the editor's Camera button)" }
 					.Concat(values.Select(kv => kv.Key + "=" + kv.Value)).ToArray());
@@ -85,6 +85,7 @@ namespace DynamicIslands.Editor
 			MonsterDifficulty.Reset(newWorld);
 			BuildCost.Reset(newWorld);
 			BuildCostRefund.Reset(BuildCost.Current);
+			HungerRate.Reset(newWorld);
 			AnimalLooks.Reset(newWorld);
 			if (newWorld) Broadcast();
 		}
@@ -98,12 +99,12 @@ namespace DynamicIslands.Editor
 				if (int.TryParse(value.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out d)) worldRegrow = Mathf.Max(0, d);
 				return true;
 			}
-			return MonsterDifficulty.ReadLine(key, value) || BuildCost.ReadLine(key, value) || BuildCostRefund.ReadLine(key, value) || Survivors.ReadLine(key, value) || AnimalLooks.ReadLine(key, value);
+			return MonsterDifficulty.ReadLine(key, value) || BuildCost.ReadLine(key, value) || BuildCostRefund.ReadLine(key, value) || Survivors.ReadLine(key, value) || AnimalLooks.ReadLine(key, value) || HungerRate.ReadLine(key, value);
 		}
 
 		internal static IEnumerable<string> WriteLines()
 		{
-			IEnumerable<string> lines = MonsterDifficulty.WriteLines().Concat(BuildCost.WriteLines()).Concat(BuildCostRefund.WriteLines()).Concat(Survivors.WriteLines()).Concat(AnimalLooks.WriteLines());
+			IEnumerable<string> lines = MonsterDifficulty.WriteLines().Concat(BuildCost.WriteLines()).Concat(BuildCostRefund.WriteLines()).Concat(Survivors.WriteLines()).Concat(AnimalLooks.WriteLines()).Concat(HungerRate.WriteLines());
 			return worldRegrow >= 0 ? lines.Concat(new[] { "@regrow=" + worldRegrow.ToString(CultureInfo.InvariantCulture) }) : lines;
 		}
 
@@ -132,15 +133,15 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>True when the world file is needed for the rules alone.</summary>
-		internal static bool HasState { get { return Survivors.HasState || MonsterDifficulty.HasState || BuildCost.HasState || BuildCostRefund.HasState || AnimalLooks.HasState || worldRegrow >= 0 && worldRegrow != CustomIslandSpawner.RegrowDays; } }
+		internal static bool HasState { get { return Survivors.HasState || MonsterDifficulty.HasState || BuildCost.HasState || BuildCostRefund.HasState || AnimalLooks.HasState || HungerRate.HasState || worldRegrow >= 0 && worldRegrow != CustomIslandSpawner.RegrowDays; } }
 
-		public static string Describe() { return "monsters " + MonsterDifficulty.Describe(MonsterDifficulty.Current) + ", build cost " + BuildCost.Describe(BuildCost.Current); }
+		public static string Describe() { return "monsters " + MonsterDifficulty.Describe(MonsterDifficulty.Current) + ", build cost " + BuildCost.Describe(BuildCost.Current) + ", hunger and thirst " + HungerRate.Describe(HungerRate.Current); }
 
 		/// <summary>Host -> clients: the world's rules, and the host's spawnpool.txt settings every player must share (Data);
 		/// the rescued survivors (Names, RF3).</summary>
 		internal static IslandNetMessage Message()
 		{
-			return new IslandNetMessage { Kind = IslandNetMessage.WorldRules, Index = MonsterDifficulty.Current, Count = BuildCost.Current, Data = HostSettingsData() + AnimalLooks.Data(), Name = BuildCostRefund.Encode(), Names = Survivors.Encode() };
+			return new IslandNetMessage { Kind = IslandNetMessage.WorldRules, Index = MonsterDifficulty.Current, Count = BuildCost.Current, Data = HostSettingsData() + AnimalLooks.Data() + HungerRate.Data(), Name = BuildCostRefund.Encode(), Names = Survivors.Encode() };
 		}
 
 		internal static void Broadcast()
@@ -166,6 +167,7 @@ namespace DynamicIslands.Editor
 			BuildCost.OnWorldReceived();
 			BuildCostRefund.Reset(0);
 			AnimalLooks.OnWorldReceived();
+			HungerRate.OnWorldReceived();
 			Survivors.Reset();
 			hostKnown = false;
 			worldRegrow = -1;
@@ -220,6 +222,7 @@ namespace DynamicIslands.Editor
 				else if (key == "unload") hostUnload = Mathf.Max(300f, v);
 				else if (key == "regrow") hostRegrow = Mathf.Max(0, Mathf.RoundToInt(v));
 				else if (key == "rdist") hostReceiverDistance = Mathf.Max(0f, v);
+				else if (key == "hunger") HungerRate.FromHost(Mathf.RoundToInt(v));
 				else AnimalLooks.FromHost(key, v); // (rare=, caught=: the rare animal looks)
 			}
 			hostKnown = true;
@@ -562,12 +565,12 @@ namespace DynamicIslands.Editor
 	static class NewWorldRulesBox
 	{
 		public const string PanelName = "CustomIslands_WorldRules";
-		public const float PanelHeight = 248f;
+		public const float PanelHeight = 294f;
 
-		static int? monsterChoice, buildChoice, looksChoice;
+		static int? monsterChoice, hungerChoice, buildChoice, looksChoice;
 		/// <summary>The box shows the remembered choices again (a saved world was loaded after the box was changed).</summary>
-		internal static void Forget() { monsterChoice = buildChoice = looksChoice = null; }
-		static UIKit.SliderRow monsterSlider, buildSlider;
+		internal static void Forget() { monsterChoice = hungerChoice = buildChoice = looksChoice = null; }
+		static UIKit.SliderRow monsterSlider, hungerSlider, buildSlider;
 		static Text monsterDetail, buildDetail, looksDetail;
 		static readonly List<Button> looksButtons = new List<Button>();
 		static readonly List<Text> ticks = new List<Text>();
@@ -577,6 +580,13 @@ namespace DynamicIslands.Editor
 		{
 			get { if (!monsterChoice.HasValue) monsterChoice = MonsterDifficulty.Default; return monsterChoice.Value; }
 			set { monsterChoice = MonsterDifficulty.Clamp(value); Refresh(); }
+		}
+
+		/// <summary>The hunger and thirst percent shown in the box: Raft's own (0) for every new world until it is moved.</summary>
+		public static int HungerPercent
+		{
+			get { return hungerChoice ?? 0; }
+			set { hungerChoice = HungerRate.Clamp(value); Refresh(); }
 		}
 
 		/// <summary>The build cost shown in the box, in % (the last choice until it is moved).</summary>
@@ -593,8 +603,9 @@ namespace DynamicIslands.Editor
 			set { looksChoice = AnimalLooks.Clamp(value); Refresh(); }
 		}
 
-		/// <summary>The sliders (tests move them as a player would); the build cost slider counts steps of 5 %.</summary>
+		/// <summary>The sliders (tests move them as a player would); the hunger and build cost sliders count steps of 5 %.</summary>
 		public static Slider MonsterSlider { get { return monsterSlider != null ? monsterSlider.Slider : null; } }
+		public static Slider HungerSlider { get { return hungerSlider != null ? hungerSlider.Slider : null; } }
 		public static Slider BuildSlider { get { return buildSlider != null ? buildSlider.Slider : null; } }
 		public static string MonsterText { get { return monsterDetail != null ? monsterDetail.text : null; } }
 		public static string BuildText { get { return buildDetail != null ? buildDetail.text : null; } }
@@ -624,7 +635,7 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>
-		/// "World rules" in the World settings window (WorldSettingsWindow): the monster difficulty and the build cost sliders,
+		/// "World rules" in the World settings window (WorldSettingsWindow): the monster difficulty, hunger and thirst, and build cost sliders,
 		/// each with its text. (They sat in the New Game box under Raft's game modes before, which made it taller; the box
 		/// is Raft's own size again.)
 		/// </summary>
@@ -659,6 +670,14 @@ namespace DynamicIslands.Editor
 			}
 			// (two lines: the level's text, and the Peaceful / Creative note after it)
 			monsterDetail = Detail(panel, "MonsterDetail", 32);
+
+			// Hunger and thirst, in steps of 5 % (the value beside the name says slower or faster)
+			RectTransform hgap = UIKit.Rect("HungerGap", panel);
+			UIKit.Size(hgap.gameObject, -1, 4);
+			hungerSlider = UIKit.Slider(panel, "HUNGER AND THIRST", HungerRate.Min / HungerRate.Step, HungerRate.Max / HungerRate.Step, HungerPercent / HungerRate.Step, v => HungerRate.Describe(Mathf.RoundToInt(v) * HungerRate.Step),
+				v => { hungerChoice = HungerRate.Clamp(Mathf.RoundToInt(v) * HungerRate.Step); Refresh(); },
+				"How fast food and water run down in the new world. Raft's own is the normal game", true, HungerRate.HelpText);
+			Heading(hungerSlider);
 
 			// The build cost, in steps of 5 %
 			RectTransform gap = UIKit.Rect("Gap", panel);
@@ -736,6 +755,12 @@ namespace DynamicIslands.Editor
 				for (int i = 0; i < ticks.Count; i++)
 					if (ticks[i] != null) ticks[i].color = i == l ? UIKit.Accent : UIKit.TextMuted;
 			}
+			if (hungerSlider != null && hungerSlider.Slider != null)
+			{
+				int p = HungerPercent, step = p / HungerRate.Step;
+				if (Mathf.RoundToInt(hungerSlider.Slider.value) != step) hungerSlider.Slider.SetValueWithoutNotify(step);
+				hungerSlider.Value.text = HungerRate.Describe(p);
+			}
 			if (buildSlider != null && buildSlider.Slider != null)
 			{
 				int p = BuildPercent, step = Mathf.RoundToInt(p / (float)BuildCost.Step);
@@ -775,11 +800,13 @@ namespace DynamicIslands.Editor
 				int l = NewWorldRulesBox.MonsterLevel, p = NewWorldRulesBox.BuildPercent;
 				MonsterDifficulty.Pending = l;
 				BuildCost.Pending = p;
+				HungerRate.Pending = NewWorldRulesBox.HungerPercent;
+				NewWorldRulesBox.HungerPercent = 0; // (the user 12-27: "make it start on default 0%": every new world starts there, not at the last choice)
 				MonsterDifficulty.SaveDefault(l);
 				BuildCost.SaveDefault(p);
 				AnimalLooks.Pending = NewWorldRulesBox.LooksLevel;
 				AnimalLooks.SaveDefault(NewWorldRulesBox.LooksLevel);
-				Debug.Log("[CUSTOM ISLANDS] Creating a world with the monster difficulty " + MonsterDifficulty.Describe(l) + " and the build cost " + BuildCost.Describe(p));
+				Debug.Log("[CUSTOM ISLANDS] Creating a world with the monster difficulty " + MonsterDifficulty.Describe(l) + ", the build cost " + BuildCost.Describe(p) + " and hunger and thirst " + HungerRate.Describe(HungerRate.Pending ?? 0));
 			}
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] New world rules: " + e); }
 		}

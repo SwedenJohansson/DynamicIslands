@@ -12,7 +12,7 @@ namespace DynamicIslands.Editor
 	/// The world's Custom Islands settings in a running world - a "CUSTOM ISLANDS" button in Raft's pause menu (Esc). The
 	/// same groups as World settings in the New Game box: the world rules (monsters, build cost), the world randomizer,
 	/// the extra options and the level up system, which islands turn up while sailing, and the world's plan and story. The
-	/// host changes them here for every player (the same as the F10 commands Monsters, BuildCost, Randomizer, WorldOptions,
+	/// host changes them here for every player (the same as the F10 commands Monsters, HungerRate, BuildCost, Randomizer, WorldOptions,
 	/// Levels, WorldIslands); other players see the host's settings, read only. Regrow days, the Receiver and the unload
 	/// distance are not here (the user, 2026-10-10): F10 RegrowDays, and Defaults... in the New Game box (spawnpool.txt).
 	/// Compact (the user, 2026-10-10: it was taller than the screen): two columns of small groups, tick-box rows
@@ -41,14 +41,14 @@ namespace DynamicIslands.Editor
 		static List<string> candidates, filledFrom;
 		static string candidatesSig;
 
-		const string DefaultHint = "Point at a setting to read what it does.  The same with F10: Monsters, BuildCost, AnimalLooks, Randomizer, WorldOptions, Levels, RegrowDays, WorldIslands, WorldIslandsGap.";
+		const string DefaultHint = "Point at a setting to read what it does.  The same with F10: Monsters, HungerRate, BuildCost, AnimalLooks, Randomizer, WorldOptions, Levels, RegrowDays, WorldIslands, WorldIslandsGap.";
 
 		#region What a change does in a running world (from the code; GUIDE "Changing settings in a running world")
 
 		/// <summary>Monsters: MonsterDamagePatch scales every hit (MonsterDifficulty.Scale) - nothing is stored on the animals.
 		/// Build cost: BuildCost.Set -> Refresh puts the new amounts on the build menu; BuildCostRefund gives a block back by the
 		/// cost it was placed at.</summary>
-		internal const string RulesMidGame = "Now: monsters at once, on every hit - those already out too. Build cost: the build menu at once; a block built before gives back what it cost then.";
+		internal const string RulesMidGame = "Now: monsters at once, on every hit - those already out too. Hunger and thirst: at once. Build cost: the build menu at once; a block built before gives back what it cost then.";
 		/// <summary>WorldRandomizer.Set: animals looked at again (animalsSeen cleared; a changed one is never changed back), loot
 		/// off puts crates back (RestoreLoot), extras once per island of Raft's (seen), sailing islands from OnSailed on.</summary>
 		internal const string RandomizerMidGame = "Now: colours and alphas for animals not changed yet (changed ones keep their look). Animals, loot and finds for Raft's islands not met yet - islands already looked at keep what they got; loot off puts crates back at once. Oddities, bosses, large: from now on while sailing.";
@@ -200,6 +200,11 @@ namespace DynamicIslands.Editor
 				int level = i;
 				Add("Monsters_" + MonsterDifficulty.Names[i], UIKit.Button(mrow, MonsterDifficulty.Names[i], () => { MonsterDifficulty.Set(level); Refresh(); }, "Monster difficulty - monsters' health and the damage they deal: " + MonsterDifficulty.Describe(level) + ". In this world now: at once, on the next hit.", -1, RowH, 11));
 			}
+			RectTransform hrow = UIKit.Row(rules, RowH, 3f, "HungerRate");
+			UIKit.Size(UIKit.Label(hrow, "Hunger and thirst", 11, UIKit.TextMuted).gameObject, 100);
+			Add("Hunger_Less", UIKit.Button(hrow, "- 5 %", () => { HungerRate.Set(HungerRate.Current - HungerRate.Step); Refresh(); }, "Food and water run down 5 % slower, at once", 60, RowH, 11));
+			Add("Hunger_Value", UIKit.Button(hrow, "", () => { }, "How fast food and water run down in this world, against Raft", -1, RowH, 11));
+			Add("Hunger_More", UIKit.Button(hrow, "+ 5 %", () => { HungerRate.Set(HungerRate.Current + HungerRate.Step); Refresh(); }, "Food and water run down 5 % faster, at once", 60, RowH, 11));
 			RectTransform crow = UIKit.Row(rules, RowH, 3f, "BuildCost");
 			UIKit.Size(UIKit.Label(crow, "Build cost", 11, UIKit.TextMuted).gameObject, 62);
 			Add("BuildCost_Less", UIKit.Button(crow, "- 5 %", () => { BuildCost.Set(Mathf.Max(0, BuildCost.Current - BuildCost.Step)); Refresh(); }, "The build menu costs 5 % less, at once. Blocks built before keep giving back by the cost they were built at", 60, RowH, 11));
@@ -212,7 +217,7 @@ namespace DynamicIslands.Editor
 				int level = i;
 				Add("RareLooks_" + AnimalLooks.Names[i], UIKit.Button(lrow, AnimalLooks.Names[i], () => { AnimalLooks.Set(level); Refresh(); }, "Rare animal looks - how often cluckers, goats and llamas come with a rare look: " + AnimalLooks.DescriptionFor(level) + " In this world now: for animals that come from now on.", -1, RowH, 11));
 			}
-			Note(rules, RulesMidGame, 2);
+			Note(rules, RulesMidGame, 3);
 		}
 
 		static void BuildRandomizer(Transform left)
@@ -456,7 +461,7 @@ namespace DynamicIslands.Editor
 			if (canvas == null || !canvas.gameObject.activeSelf) return;
 			bool host = Host;
 			hostText.text = host ? "you are the host: changes are for every player" : "the host's settings - only the host changes them";
-			foreach (var kv in buttons) kv.Value.interactable = host && kv.Key != "BuildCost_Value";
+			foreach (var kv in buttons) kv.Value.interactable = host && kv.Key != "BuildCost_Value" && kv.Key != "Hunger_Value";
 			RefreshStuck(host);
 			buttons["BackToEditor"].gameObject.SetActive(IslandTest.Testing);
 			buttons["TestKit"].gameObject.SetActive(IslandTest.Testing);
@@ -468,6 +473,7 @@ namespace DynamicIslands.Editor
 			buttons["BackToEditor"].interactable = true;
 			for (int i = 0; i < MonsterDifficulty.Names.Length; i++) UIKit.SetActive(buttons["Monsters_" + MonsterDifficulty.Names[i]], MonsterDifficulty.Current == i);
 			for (int i = 0; i < AnimalLooks.Names.Length; i++) UIKit.SetActive(buttons["RareLooks_" + AnimalLooks.Names[i]], AnimalLooks.Current == i);
+			UIKit.LabelOf(buttons["Hunger_Value"]).text = HungerRate.Describe(HungerRate.Current);
 			UIKit.LabelOf(buttons["BuildCost_Value"]).text = BuildCost.Describe(BuildCost.Current);
 			RandomizerSettings r = WorldRandomizer.Current;
 			for (int i = 0; i < RandomizerSettings.LevelNames.Length; i++) UIKit.SetActive(buttons["Randomizer_" + RandomizerSettings.LevelNames[i]], r.Level == i);
