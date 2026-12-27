@@ -201,4 +201,12 @@ prop ufstorechest loot.refill=0
 note ufstorechest Apple store chest | The Kristens' apple chest at the back of the store, packed in straw the autumn before the lift. A tag in Ida's hand: KEEP CLOSED - THEY BRUISE.
 loot ufstorechest Seed_Mango*2;Rope*1;Plank*3;Nail*4
 
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# camp
+place "Box Small" - at -7.14 45.05 h=29.984 sit
+place Placeable_Lantern_Metal - at -7.07 45.33 h=30.870 sit yaw=89
+place TP_Moontown_Barrel02 - at -9.06 47.08 h=29.984 sit yaw=180
+# garden
+place Placeable_Cropplot_Small - at -9.80 1.95 h=5.097 sit yaw=180
+# --- end of the furniture
 save Upfall Orchard

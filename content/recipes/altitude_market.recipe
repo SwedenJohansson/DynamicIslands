@@ -254,4 +254,15 @@ step collect|story:ballastdrop|1|Pull the ballast release on the crane
 quest done=The stone fell into the market's lower town on the seabed, 30 m down. The Receiver picks up a diving bell there - band 700.
 quest reward=MetalIngot*3;Rope*4
 
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# hut
+place Placeable_Cupboard_Small - at -23.77 39.02 h=29.984 sit yaw=270
+place Placeable_Lantern_Metal - at -23.75 38.75 h=30.905 sit yaw=91
+place TP_Moontown_Barrel01 - at -26.07 41.09 h=29.984 sit yaw=180
+# shop
+place Placeable_Clock_Fine - at 17.15 -39.21 h=6.797 sit yaw=180
+# stilt
+place Placeable_Chair_Stool - at 38.48 -28.27 h=7.297 sit yaw=101
+place TangaroaBucket - at 40.49 -28.02 h=7.297 sit yaw=261.7
+# --- end of the furniture
 save Altitude Market

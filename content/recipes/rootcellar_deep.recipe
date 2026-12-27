@@ -226,5 +226,21 @@ note rcgalchest Upper store crate | The farm's last crate in the upper store, ca
 loot rcgalchest Seed_Pine*2;Seed_Mango*1;Rope*2;Scrap*3
 
 # ground, plants and leaves out of the rooms and off the bridges
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# camp
+place TP_Moontown_SealedCrate01 - at -29.08 39.01 h=28.994 sit
+place Placeable_Lantern_Metal - at -28.92 39.01 h=29.754 sit yaw=3
+place TP_Moontown_Barrel02 - at -31.06 41.08 h=28.995 sit yaw=180
+# store
+place TangaroaBucket - at -9.96 2.20 h=3.097 sit yaw=180
+# cabin
+place Drawer_01 - at 42.45 -31.37 h=2.981 sit yaw=60
+place Placeable_OpenBook - at 42.25 -31.46 h=3.851 sit yaw=60
+place Cabinet_01 - at 41.99 -30.64 h=2.992 sit yaw=60
+place Placeable_Chair_Wood - at 41.46 -30.22 h=2.992 sit yaw=240
+place Placeable_WorldGlobe - at 41.18 -29.68 h=2.992 sit yaw=240
+place Painting_05 - at 40.62 -28.26 h=4.142 sit yaw=60
+place "VG_DecorationPrefabBase_Clock Variant" - at 41.63 -29.99 h=4.592 sit yaw=60
+# --- end of the furniture
 clearrooms
 save Rootcellar Deep

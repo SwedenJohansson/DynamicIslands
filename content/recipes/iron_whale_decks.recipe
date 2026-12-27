@@ -383,5 +383,35 @@ clear at 23.50 -21.47 r=1.5 only=TP_BigRock
 clear at -9.92 16.93 r=1.5 only=TP_BigRock
 clear at 12.77 -21.00 r=1.5 only=TP_BigRock
 
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# engine
+place Balboa_DecorationPrefabBase_Generator - at 0.94 -3.98 h=5.060 sit yaw=0.7
+place "Balboa_DecorationPrefabBase_ElectronicCloset 1" - at 5.36 1.66 h=5.060 sit yaw=270.7
+place TP_Moontown_Barrel04 - at 5.55 0.84 h=5.060 sit yaw=270.7
+place "VG_DecorationPrefabBase_WorkshopStorage_3 Variant" - at 5.91 -3.10 h=5.060 sit yaw=90.7
+place TangaroaBucket - at 5.66 4.19 h=5.060 sit yaw=180.7
+place TangaroaBucket - at 5.69 2.87 h=5.060 sit yaw=270.7
+place Placeable_BatteryCharger - at 5.34 2.40 h=5.060 sit yaw=270.7
+# bunk
+place Bed_Simple - at 4.78 0.81 h=8.060 sit yaw=270
+place Bed_Simple - at 4.78 -0.94 h=8.060 sit yaw=270
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 5.91 -4.13 h=8.060 sit yaw=90
+place "VG_DecorationPrefabBase_Lockers_Open Variant" - at 4.48 -4.41 h=8.060 sit yaw=180
+place BenchTable_01 - at 2.19 -0.96 h=8.060 sit
+place Placeable_Mug - at 2.44 -1.33 h=8.764 sit yaw=271
+place Placeable_OpenBook - at 1.67 -0.88 h=8.763 sit yaw=282
+place Bench_01 - at 2.24 4.01 h=8.060 sit yaw=180
+place "VG_DecorationPrefabBase_Clock Variant" - at 0.07 -2.71 h=9.560 sit yaw=270
+# store
+place "VG_DecorationPrefabBase_WorkshopStorage_2 Variant" - at -3.61 -4.41 h=8.060 sit yaw=180
+place TP_Shelf02 - at -0.13 -1.91 h=8.060 sit yaw=270
+place TP_Moontown_Barrel04 - at -2.62 -3.95 h=8.060 sit
+place "Box Big" - at -5.35 -0.66 h=8.060 sit yaw=90
+place VP_MovingBox04 - at -5.42 -0.61 h=9.114 sit yaw=183
+place TP_Moontown_Barrel02 - at -0.44 -3.09 h=8.060 sit yaw=270
+place "Box Small" - at -5.46 -1.83 h=8.060 sit yaw=90
+place TangaroaBucket - at -5.73 -2.67 h=8.060 sit yaw=90
+place TangaroaBucket - at -0.31 -0.91 h=8.060 sit yaw=270
+# --- end of the furniture
 clearrooms
 save The Iron Whale - Engine Decks

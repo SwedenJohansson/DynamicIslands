@@ -283,4 +283,14 @@ prop smcellarchest loot.refill=0
 note smcellarchest Bonded goods | Market goods held for unpaid dues, each with a tag: STALL 4 - OWES 3 DAYS. STALL 9 - OWES A WEEK. The dues were never paid; the market went down first.
 loot smcellarchest Rope*2;Glass*2;CopperIngot*1;Plastic*3
 
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# camp
+place "Box Small" - at 39.05 30.86 h=33.994 sit yaw=90
+place Placeable_Lantern_Metal - at 38.88 30.83 h=34.880 sit yaw=272
+place TP_Moontown_Barrel02 - at 41.08 28.94 h=33.994 sit yaw=270
+place Placeable_FirewoodRack - at 38.91 29.97 h=33.994 sit yaw=90
+# shop
+place TP_Shelf01 - at 9.19 -48.17 h=2.003 sit yaw=110
+place Placeable_Clock_Fine - at 11.48 -49.73 h=3.705 sit yaw=290
+# --- end of the furniture
 save Sinkmarket Floor

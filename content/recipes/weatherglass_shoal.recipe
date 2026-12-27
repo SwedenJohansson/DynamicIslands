@@ -120,4 +120,10 @@ prop treasure8863 treasure.loot=TitaniumOre*2
 place Creature_Turtle turtles at -21 12 h=-1
 prop turtles creature.count=2
 
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# hut
+place Placeable_Cupboard_Medium - at 23.84 -19.17 h=13.994 sit yaw=90
+place Placeable_Lantern_Metal - at 23.90 -19.24 h=15.407 sit yaw=189
+place TP_Moontown_Barrel01 - at 26.08 -21.07 h=13.985 sit yaw=270
+# --- end of the furniture
 save Weatherglass Shoal

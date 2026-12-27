@@ -480,4 +480,87 @@ clear at 37.46 10.26 r=1.5 only=TP_BigRock
 clear at 39.31 3.75 r=1.5 only=TP_BigRock
 clear at 14.77 8.89 r=1.5 only=TP_BigRock
 
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# lab
+place TP_LaboratoryMachine_Small01 - at -7.17 3.93 h=4.060 sit yaw=180.9
+place TP_CabinetCharts02 - at -3.79 -4.04 h=4.060 sit yaw=0.9
+place TP_LaboratoryMachine_Small02 - at -3.59 4.00 h=4.060 sit yaw=270.9
+place TP_Shelf02 - at -8.90 3.69 h=4.060 sit yaw=90.9
+place "VG_DecorationPrefabBase_BenchWithSink Variant" - at -3.53 2.55 h=4.060 sit yaw=90.9
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at -3.10 -3.35 h=4.060 sit yaw=90.9
+place Balboa_DecorationPrefabBase_ToxicBarrel - at -8.58 1.67 h=4.060 sit yaw=90.9
+place TP_FileBox01 - at -4.75 -4.07 h=4.060 sit yaw=0.9
+place "Balboa_DecorationPrefabBase_ElectronicCloset 3" - at -3.65 -2.61 h=4.060 sit yaw=270.9
+# control
+place Balboa_DecorationPrefabBase_Desk - at 43.36 4.12 h=4.060 sit yaw=1.2
+place TP_DeskLamp - at 42.97 4.33 h=4.996 sit yaw=1.2
+place "Balboa_DecorationPrefabBase_ElectronicCloset 2" - at 42.60 11.97 h=4.060 sit yaw=91.2
+place "Balboa_DecorationPrefabBase_ElectronicCloset 4" - at 47.35 10.73 h=4.060 sit yaw=271.2
+place TP_CabinetCharts02 - at 42.42 10.82 h=4.060 sit yaw=91.2
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 45.07 3.59 h=4.060 sit yaw=181.2
+place Placeable_BatteryCharger - at 42.62 9.82 h=4.060 sit yaw=91.2
+place TP_FileBox06 - at 47.57 12.17 h=4.060 sit yaw=271.2
+place Trashcan_01 - at 46.26 12.00 h=4.060 sit yaw=181.2
+place "Balboa_DecorationPrefabBase_Electrical Box 1" - at 45.53 12.26 h=4.060 sit yaw=181.2
+place "VG_DecorationPrefabBase_Clock Variant" - at 42.03 8.85 h=5.760 sit yaw=271.2
+# store
+place Shelf_Empty_01 - at -45.94 -10.65 h=4.060 sit yaw=91
+place "VG_DecorationPrefabBase_WorkshopStorage_4 Variant" - at -45.94 -17.50 h=4.060 sit yaw=271
+place UT_CoveredCrate01 - at -44.71 -10.23 h=4.060 sit yaw=181
+place TP_Moontown_Barrel01 - at -40.45 -11.18 h=4.060 sit yaw=271
+place VP_MovingBox01 - at -43.37 -17.74 h=4.060 sit yaw=1
+place TP_Moontown_Barrel02 - at -44.24 -18.05 h=4.060 sit yaw=1
+place VP_MovingBox02 - at -42.45 -10.25 h=4.060 sit yaw=181
+place UT_MarketCrateSmall02 - at -41.43 -9.93 h=4.060 sit yaw=181
+place TP_Moontown_Barrel01 - at -40.47 -9.94 h=4.060 sit yaw=181
+place TangaroaBucket - at -43.23 -9.81 h=4.060 sit yaw=181
+# engine
+place Balboa_DecorationPrefabBase_Generator - at 18.83 3.97 h=4.060 sit yaw=180.9
+place "Balboa_DecorationPrefabBase_ElectronicCloset 1" - at 17.02 3.86 h=4.060 sit yaw=180.9
+place "VG_DecorationPrefabBase_Workbench Variant" - at 20.54 -0.05 h=4.060 sit yaw=90.9
+place TP_Moontown_Barrel04 - at 15.42 -4.05 h=4.060 sit yaw=0.9
+place TP_Moontown_Barrel04 - at 16.20 4.05 h=4.060 sit yaw=180.9
+place "VG_DecorationPrefabBase_EmergencyGenerator Variant" - at 20.39 -1.34 h=4.060 sit yaw=270.9
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 20.90 -2.03 h=4.060 sit yaw=90.9
+place TangaroaBucket - at 20.65 -4.19 h=4.060 sit yaw=0.9
+place Placeable_BatteryCharger - at 20.34 -2.51 h=4.060 sit yaw=270.9
+place "VG_DecorationPrefabBase_Workbench Variant" - at 15.41 1.78 h=4.060 sit yaw=270.9
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 17.39 -4.41 h=4.060 sit yaw=180.9
+place TangaroaBucket - at 16.85 -4.19 h=4.060 sit yaw=0.9
+# bunk
+place "VG_DecorationPrefabBase_BunkBed Variant" - at -24.29 36.60 h=4.060 sit yaw=1
+place Bed_Simple - at -24.81 43.66 h=4.060 sit yaw=91
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at -20.36 44.41 h=4.060 sit yaw=1
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at -20.10 42.90 h=4.060 sit yaw=91
+place Placeable_Table_Square_Small - at -23.18 37.44 h=4.060 sit yaw=91
+place Placeable_Mug - at -23.01 37.53 h=4.675 sit yaw=276
+place Bench_01 - at -22.50 44.00 h=4.060 sit yaw=181
+place TP_Moontown_Barrel01 - at -21.03 44.06 h=4.060 sit yaw=181
+place "VG_DecorationPrefabBase_Clock Variant" - at -23.55 44.43 h=5.560 sit yaw=1
+# library
+place "VP_DecorationPrefabBase_Bookshelf Filled 1" - at 3.06 -3.62 h=4.060 sit yaw=181.2
+place "VP_DecorationPrefabBase_Bookshelf Filled 2" - at 8.89 2.55 h=4.060 sit yaw=1.2
+place "VP_DecorationPrefabBase_Bookshelf Filled 3" - at 3.82 4.40 h=4.060 sit yaw=271.2
+place "VP_DecorationPrefabBase_Bookshelf Filled 1" - at 8.14 4.40 h=4.060 sit yaw=271.2
+place Armchair_01 - at 3.50 3.22 h=4.060 sit yaw=271.2
+place Placeable_Clock_Basic - at 7.00 4.25 h=4.060 sit yaw=181.2
+place LargePlant2 - at 3.67 2.23 h=4.060 sit yaw=91.2
+place Painting_Architect - at 3.04 1.20 h=5.210 sit yaw=271.2
+place "VP_DecorationPrefabBase_Bookshelf Filled 1" - at 4.52 -4.39 h=4.060 sit yaw=91.2
+place "VP_DecorationPrefabBase_Bookshelf Filled 2" - at 6.07 -4.39 h=4.060 sit yaw=91.2
+place "VG_DecorationPrefabBase_Armchair Variant" - at 8.52 1.33 h=4.060 sit yaw=91.2
+place Placeable_WorldGlobe - at 4.86 4.16 h=4.060 sit yaw=181.2
+place Painting_Captain - at 8.92 -3.68 h=5.210 sit yaw=91.2
+# garden
+place Placeable_Cropplot_Medium - at -19.91 -3.81 h=4.060 sit yaw=0.9
+place Placeable_Cropplot_Small - at -20.48 3.84 h=4.060 sit yaw=90.9
+place Placeable_Table_Square_Small - at -17.17 -2.23 h=4.060 sit yaw=90.9
+place "VG_DecorationPrefabBase_Pot Variant" - at -17.01 -2.22 h=4.675 sit yaw=192.9
+place SmallPlant1 - at -17.38 -2.14 h=4.675 sit yaw=357.9
+place LargePlant2 - at -15.72 -3.91 h=4.060 sit yaw=270.9
+place TangaroaBucket - at -15.32 4.15 h=4.060 sit yaw=270.9
+place LargePlant2 - at -20.33 1.84 h=4.060 sit yaw=90.9
+place UT_MarketBasket01 - at -16.95 -3.96 h=4.060 sit yaw=0.9
+place TP_Moontown_Barrel01_Clean - at -18.84 4.06 h=4.060 sit yaw=180.9
+# --- end of the furniture
 save The Seed Ark
