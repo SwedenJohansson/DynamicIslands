@@ -219,7 +219,7 @@ place FL_Pillar - at 28 -111 h=-8 rot=80,0,0
 place Placeable_Flag_07 wreckflag at 29.5 -110.5 h=-8 drop
 place Zone_Trigger wreckair at 28 -112 h=-6.5
 place Zone_Atmosphere wreckbubbles at 28 -112 h=-6.5
-place Loot_SunkenBarrel wreckcrate at 21 -118 h=-8 drop
+place Loot_SunkenBarrel wreckcrate at 21 -118 h=-6.4 drop
 place Reef_Buoy wreckmarkbuoy at 31 -115 h=0.1 scale=1.5
 place Zone_Trigger wreckmark at 25 -115 h=0.5
 
