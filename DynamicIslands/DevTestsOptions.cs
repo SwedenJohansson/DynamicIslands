@@ -801,7 +801,10 @@ namespace DynamicIslands
 				bool costOk = cost != null && cost2 != null && cost.Length > 0 && cost2.Length == cost.Length + (u.ExtraCostItem != null ? 1 : 0) + own
 					&& cost.Zip(cost2, (a, b) => a.amount * u.CostFactor + more(a) == b.amount && a.items.SequenceEqual(b.items)).All(x => x)
 					&& also.All(x => cost2.Any(c => c.items != null && c.items.Contains(x.Key) && c.amount >= x.Value));
-				Check(ref ok, costOk, u.Display + ": cost " + ExtraUpgrades.CostText(cost2) + " = " + u.CostFactor + " x " + ExtraUpgrades.CostText(cost) + (u.ExtraCostItem != null ? " + " + u.ExtraCostAmount + " " + u.ExtraCostItem : "") + (u.AlsoCosts != null ? " + " + u.AlsoCosts : ""));
+				// (Raft's fridge has no price: the upgrade names its own)
+				if (u.OwnCost != null) costOk = cost2 != null && ExtraUpgrades.CostText(cost2) == string.Join(", ", u.OwnCost.Split(',').Select(p => p.Trim().Split(' ')).Select(w => w[1] + " " + w[0]).ToArray());
+				if (u.OwnCost != null) Check(ref ok, costOk, u.Display + ": cost " + ExtraUpgrades.CostText(cost2) + ", its own");
+				else Check(ref ok, costOk, u.Display + ": cost " + ExtraUpgrades.CostText(cost2) + " = " + u.CostFactor + " x " + ExtraUpgrades.CostText(cost) + (u.ExtraCostItem != null ? " + " + u.ExtraCostAmount + " " + u.ExtraCostItem : "") + (u.AlsoCosts != null ? " + " + u.AlsoCosts : ""));
 				Check(ref ok, item.settings_Inventory.DisplayName == u.Display && item.settings_Inventory.Sprite != null && item.settings_Inventory.Sprite != baseItem.settings_Inventory.Sprite
 					&& HarmonyLib.Traverse.Create(item.settings_recipe).Field("_hiddenInResearchTable").GetValue<bool>(), u.Display + ": named, own icon, out of the research table");
 				bool learned = baseItem.settings_recipe.Learned;
@@ -1108,10 +1111,11 @@ namespace DynamicIslands
 				if (l == null || r == null) { stat = "no lamp or model on its equipment (lamp " + (l != null) + ", first-person model " + (m != null) + ", third-person model " + (m3 != null) + ", mesh " + (r != null) + ")"; return false; }
 				float r0 = l.range;
 				ExtraUpgrades.WornChanged(a, true);
-				float r1 = l.range; bool tinted = HasTint(r);
+				Func<bool> own = () => new[] { m, m3 }.Where(x => x != null).SelectMany(x => x.GetComponentsInChildren<Renderer>(true)).Any(UpgradeSculpts.Shows);
+				float r1 = l.range; bool tinted = HasTint(r) || own();
 				ExtraUpgrades.WornChanged(a, false);
-				float r2 = l.range; bool plain = !HasTint(r);
-				stat = "lamp range " + r0 + " -> worn " + r1 + " -> off " + r2 + ", model tinted while worn " + tinted + ", plain after " + plain;
+				float r2 = l.range; bool plain = !HasTint(r) && !own();
+				stat = "lamp range " + r0 + " -> worn " + r1 + " -> off " + r2 + ", its own model or colour while worn " + tinted + ", Raft's after " + plain;
 				return r0 > 0f && Mathf.Abs(r1 - r0 * ExtraUpgrades.LightRangeFactor) < 0.001f && Mathf.Abs(r2 - r0) < 0.001f && tinted && plain;
 			}
 			if (a is Equipment_ArmorPiece && b is Equipment_ArmorPiece)
