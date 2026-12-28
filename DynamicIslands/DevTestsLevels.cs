@@ -460,6 +460,9 @@ namespace DynamicIslands
 			if (File.Exists(IslandSpawner.PathFor(LevelIsland))) File.Delete(IslandSpawner.PathFor(LevelIsland));
 		}
 
+		[ConsoleCommand(name: "CILevelNow", docs: "Dev, in game (either player): this player's own level and EXP (LEVELNOW <level> <exp>), to compare two players")]
+		public static void LevelNowCommand() { Log("LEVELNOW " + PlayerLevels.Mine.Level + " " + PlayerLevels.Mine.Xp + " system " + PlayerLevels.On); }
+
 		[ConsoleCommand(name: "CILevelTable", docs: "Dev, in game: every monster Raft has - its health, damage and EXP (Bruce first), and how many kills of it make level 2; checks Bruce is worth " + "120" + " EXP (six times the 20 the levels are measured in)")]
 		public static void LevelTable()
 		{

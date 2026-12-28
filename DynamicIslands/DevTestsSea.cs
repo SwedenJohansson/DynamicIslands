@@ -127,6 +127,7 @@ namespace DynamicIslands
 			if (bow == null) { Log("  (no bow in hand)"); yield break; }
 			Traverse t = Traverse.Create(bow);
 			Item_Base ammo = ItemManager.GetItemByName("Arrow_Stone");
+			if (GrCount(me, "Arrow_Stone") < 1) { Log("  (no arrow in the bag: " + string.Join(", ", me.Inventory.allSlots.Where(x => x != null && !x.IsEmpty).Select(x => x.itemInstance.UniqueName + " " + x.itemInstance.Amount).ToArray()) + ")"); me.Inventory.AddItem("Arrow_Stone", 20); yield return null; Log("  (after 20 more: " + GrCount(me, "Arrow_Stone") + ")"); }
 			t.Field("currentAmmo").SetValue(ammo);
 			var go = (IEnumerator)AccessTools.Method(typeof(ThrowableComponent), "StartThrow").Invoke(bow, new object[] { 0f, 1f });
 			// (as a player does: ahead of a target that moves, by its way over the arrow's flight)
@@ -187,7 +188,7 @@ namespace DynamicIslands
 				WorldOptions.Set(new HashSet<string>(optionsBefore) { WorldOptions.SeaMonsters });
 				if (!KrakenGrowRaft(me, made)) { Fail(name + ": no foundation on the raft"); yield break; }
 				yield return KrakenWait(0.5f);
-				if (how == "arrows") { me.Inventory.AddItem("Arrow_Stone", 20); GrHold(me, "Bow"); }
+				if (how == "arrows") { GrHold(me, "Bow"); me.Inventory.AddItem("Arrow_Stone", 20); } // (the bow first: it goes into the slot in hand, and with an empty hotbar the arrows lay there)
 				if (how == "spear") GrHold(me, "Spear_Plank");
 				SeaMon.TestOpenSea = true; SeaMon.TestCircle = how == "arrows" ? 12f : 4f;
 				if (how == "none") SeaMon.TestHold = 4f;
@@ -551,8 +552,8 @@ namespace DynamicIslands
 			SeaVisitors.Reset(); SeaMon.Reset();
 			try
 			{
-				if (arrows) me.Inventory.AddItem("Arrow_Stone", 20);
 				GrHold(me, arrows ? "Bow" : "Spear_Plank");
+				if (arrows) me.Inventory.AddItem("Arrow_Stone", 20);
 				yield return KrakenWait(0.5f);
 				MeleeWeapon spear = me.GetComponentsInChildren<MeleeWeapon>(false).FirstOrDefault();
 				Check(ref ok, arrows || spear != null, "the weapon in hand");
