@@ -472,7 +472,12 @@ namespace DynamicIslands.Editor
 			return Path.Combine(DynamicIslands.assetpath, islandName + IslandFile.Extension);
 		}
 
-		public static IEnumerable<string> ListSavedIslands()
+		public static IEnumerable<string> ListSavedIslands() { return ListSavedIslands(false); }
+
+		/// <summary>soon: the list as it was last is good enough when the folder changed (the random pool, asked again every few
+		/// seconds: any file written beside the islands, a cache of the mod's too, made it look through them all in one frame) -
+		/// the new one is made on a worker and is there at the next look. Not when the mod itself wrote or removed an island.</summary>
+		internal static IEnumerable<string> ListSavedIslands(bool soon)
 		{
 			if (!Directory.Exists(DynamicIslands.assetpath)) return Enumerable.Empty<string>();
 			// (kept until the folder changes, and 30 s at most: a scan with 1,600 islands took 60 ms - each random island's
@@ -482,17 +487,19 @@ namespace DynamicIslands.Editor
 				System.DateTime changed = Directory.GetLastWriteTimeUtc(DynamicIslands.assetpath);
 				string folder = DynamicIslands.assetpath;
 				System.Func<string[]> scan = () => Directory.GetFiles(folder, "*" + IslandFile.Extension).Select(Path.GetFileNameWithoutExtension).OrderBy(n => n).ToArray();
-				if (savedNames == null || changed != savedChanged)
+				if (savedNames == null || IslandCache.FilesChanged != savedOf || (changed != savedChanged && !soon))
 				{
 					savedNames = scan();
 					savedChanged = changed;
 					savedAt = System.Environment.TickCount;
 					savedScan++;
+					savedOf = IslandCache.FilesChanged;
 				}
-				else if (System.Environment.TickCount - savedAt > 30000)
+				else if (changed != savedChanged || System.Environment.TickCount - savedAt > 30000)
 				{
-					// (no sign of a change: the look every 30 s is made on a worker - 0.24 s of a frame with 2,126 files, CIPerfCount 12-28)
+					// (no sign of an island written here: the look is made on a worker - 0.24 s of a frame with 2,126 files, CIPerfCount 12-28)
 					savedAt = System.Environment.TickCount;
+					savedChanged = changed;
 					int of = ++savedScan;
 					System.Threading.Tasks.Task.Run(() => { try { string[] now = scan(); lock (savedLock) if (of == savedScan) savedNames = now; } catch { } });
 				}
@@ -502,7 +509,7 @@ namespace DynamicIslands.Editor
 
 		static readonly object savedLock = new object();
 		static string[] savedNames;
-		static int savedScan;
+		static int savedScan, savedOf;
 		static System.DateTime savedChanged;
 		static int savedAt;
 

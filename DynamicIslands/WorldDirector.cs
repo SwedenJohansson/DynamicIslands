@@ -1115,6 +1115,8 @@ namespace DynamicIslands.Editor
 		static System.Threading.Tasks.Task<Dictionary<string, long>> listing;
 		static int listingOf, filesChanged, listedOther;
 		static float listingFrom = -100f;
+		/// <summary>Counts the island files the mod wrote, removed or was told of (ForgetFile, Forget).</summary>
+		internal static int FilesChanged { get { return filesChanged; } }
 
 		/// <summary>A listing of the islands' folder that is new enough is here; else one is on its way.</summary>
 		internal static bool FolderListed()
