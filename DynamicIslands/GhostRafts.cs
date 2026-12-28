@@ -13,6 +13,8 @@ namespace DynamicIslands.Editor
 	///   - medium (about 28%): a hut of walls and a roof, a barrel and a box, a captain's note, sometimes a rat or two;
 	///   - large (about 12%): a wide raft with huts, pillars and a lookout, a hoard chest and barrels, guarded by rats on its
 	///     deck and screechers circling above (Raft's stone birds that go for players).
+	/// Each has a ghost aboard (a large one two) that comes when a player boards and never leaves the raft, and one small area
+	/// where a player hears a scream, once (user, 2026-12-27).
 	/// Not within the first 1.5 km of a world; then about one per 3 km, tried every 200 m until there is room ahead.
 	/// </summary>
 	public static class GhostRafts
@@ -167,9 +169,25 @@ namespace DynamicIslands.Editor
 				k.Creature("Rat", flat(w - 3, d - 3), 2 + rnd.Next(2), "Normal", 1f, null, false, deck, 0f);
 				k.Creature("StoneBird", flat(w / 2, d / 2), 1 + rnd.Next(2), "Normal", 1f, null, false, deck + 10f, 0f);
 			}
+			// The dead aboard: they wait for the first player on the deck, and the zone they wait for is all they may roam. (Placed
+			// last and without the raft's own dice: a seed's raft is otherwise the one it always was.)
+			float half = 0.5f * g * Mathf.Sqrt(w * w + d * d);
+			k.Add(ContentCatalog.TriggerZone, at(0, 0) + new Vector3((w - 1) * g / 2f, 0.5f, (d - 1) * g / 2f), 0f, new Dictionary<string, string>
+				{ { ObjectProps.ZoneId, GhostZone }, { ObjectProps.ZoneRadius, ObjectProps.Format(Mathf.Ceil(half + 1f)) } }, 0f);
+			Vector2 hut = flat(w / 2 - 1, d / 2 - 1) + new Vector2(g / 2f, g / 2f);
+			k.Creature("Ghost", size == Small ? flat(w - 1, d - 1) : hut, 1, size == Small ? "Easy" : "Normal", 1f, GhostZone, false, deck, 0f);
+			if (size == Large) k.Creature("Ghost", flat(w - 2, 1), 1, "Normal", 1f, GhostZone, false, deck, 0f);
+			// (the scream: at the bottle, or in the hut with the captain's log. From the planks to over a player's head, and hardly wider)
+			Vector3 scream = size == Small ? at(w - 1 > 1 ? w - 2 : 0, 0) : at(w / 2 - 1, d / 2 - 1) + new Vector3(0.3f, 0f, 0.3f);
+			k.Add(ContentCatalog.ScareZoneName, scream + Vector3.up * 0.9f, 0f, new Dictionary<string, string>
+				{ { ScareZone.PictureProp, "ghost" }, { ScareZone.ScreamOnlyProp, "1" }, { ObjectProps.ZoneRadius, ObjectProps.Format(ScreamRadius) } }, 0f);
 			f.Props[IslandProps.Title] = size == Large ? "Ghost raft (large)" : "Ghost raft";
 			return f;
 		}
+
+		/// <summary>The zone over the whole raft its ghosts wait for and keep to; how far the scream's area reaches.</summary>
+		public const string GhostZone = "ghost raft";
+		public const float ScreamRadius = 1.5f;
 
 		static Dictionary<string, string> Note(string title, string[] texts, System.Random rnd)
 		{

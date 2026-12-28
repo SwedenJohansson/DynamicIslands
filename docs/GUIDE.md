@@ -1287,7 +1287,7 @@ an old camp, and a treasure island in a world, its quest panel saying "Find the 
 | Treasure island | A map in a bottle on the beach leads to the X and a treasure chest |
 | Old camp | An abandoned camp with a notice board and supplies: a good first island of a story |
 | Sunken island, sky island | Under water, with corals, sunken barrels and puffer fish; floating 22-30 m up with a cache |
-| Wreck, ghost raft | No land: an abandoned raft of Raft's own blocks, floating like a real raft (the deck just above the water). A wreck has barrels to loot; a ghost raft is small, medium or large with a note, and the large ones are guarded by rats and screechers ([9.4](#94-extra-options)) |
+| Wreck, ghost raft | No land: an abandoned raft of Raft's own blocks, floating like a real raft (the deck just above the water). A wreck has barrels to loot; a ghost raft is small, medium or large with a note and a ghost aboard, and the large ones are guarded by rats and screechers too ([9.4](#94-extra-options)) |
 | Trader raft | No land: a trader's raft with a hut and three or four stalls that swap basic resources for seeds, a tree seed or a blueprint ([9.4](#trader-raft)) |
 | Ghost ship | No land: a glowing wreck of Raft's blocks (a deck with railings, a cabin, a mast and a torn sail) with four chests of good loot and a crew of ghost rats and screechers ([9.4](#ghost-ship)) |
 | Oddities, boss lair, large island | The world randomizer's islands ([section 9.3](#93-the-world-randomizer)) |
@@ -2056,7 +2056,8 @@ while you are in the zone - for a cave, a mine or a buried room (Old Mine Islet 
 
 For a horror island: **Scare picture (horror)** in "Zones & triggers" is an invisible area, like a zone. A player who walks
 in sees a dark picture over most of their screen (80 %) for one second and hears a scream of two seconds. Select it to choose the **picture** (**Mask**, **Dark
-spirit**, **Demon** or **Ghost**; the panel shows it small) and its **size** (1 to 50 m, 4 m to begin with).
+spirit**, **Demon** or **Ghost**; the panel shows it small) and its **size** (1 to 50 m, 4 m to begin with). With **Scream
+only** the player hears that picture's scream and sees nothing, as on the [ghost rafts](#ghost-rafts).
 
 ![The four scare pictures](images/scare-pictures.jpg)
 *Mask, Dark spirit, Demon and Ghost.*
@@ -2073,7 +2074,7 @@ spirit**, **Demon** or **Ghost**; the panel shows it small) and its **size** (1 
 - **Where to put it:** on a way players must walk, in the dark, round a corner. Not on a ladder, a narrow bridge or beside
   a drop: for that second they can't see where they walk. Two or three on an island are enough.
 - In a recipe: `place Zone_Scare fright at 0 10 h=3`, `prop fright scare.picture=ghost` (`mask`, `spirit`, `demon`, `ghost`),
-  `prop fright zone.radius=2`.
+  `prop fright zone.radius=2`, and for the scream alone `prop fright scare.screamonly=1`.
 - Players with an older version of the mod see nothing there, and get no error.
 
 ---
@@ -4099,6 +4100,10 @@ world, then about one every 3 km. Three sizes:
 | Large | about 1 in 10 | A wide raft with huts, pillars and a lookout, a hoard chest and barrels, guarded by rats on the deck and screechers circling above |
 
 You can walk on their decks (they float like a real raft, the deck just above the water) and loot what is on them.
+**Nobody is aboard, but somebody stayed:** when you step on deck a [ghost](#51-creatures) comes, two on a large one. It can
+hardly be seen until it wails and strikes, and it never leaves its raft (a small raft's is an easy one). And near the bottle, or in
+the hut with the captain's log, something screams at you, once for each player and raft. That scream has no picture; the
+**Scare pictures** switch ([5](#scare-pictures)) turns it off for you too.
 You know one by its leaning pole with a ragged dark flag, a gull's skull on top and a cage light that still burns.
 Every player sees the same ghost raft: the host brings it, as an island of the map type `ghostraft`.
 

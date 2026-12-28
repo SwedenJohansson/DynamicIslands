@@ -81,6 +81,14 @@ namespace DynamicIslands
 			CommandUndoRedo.UndoRedoManager.Undo();
 			yield return null; yield return null;
 			Check(ref ok, ScareZone.PictureOf(zone.Props) == "demon", "scare: undo goes back one picture");
+			foreach (string label in new[] { "Scream only", "Picture and scream", "Scream only" })
+			{
+				Button b = Resources.FindObjectsOfTypeAll<Button>().FirstOrDefault(x => x.gameObject.activeInHierarchy && x.transform.parent != null && x.transform.parent.name == "What" && UIKit.LabelOf(x) != null && UIKit.LabelOf(x).text == label);
+				bool found = b != null;
+				if (found) b.onClick.Invoke();
+				yield return new WaitForSecondsRealtime(0.3f);
+				Check(ref ok, found && ScareZone.ScreamOnlyOf(zone.Props) == (label == "Scream only") && ScareZone.PictureOf(zone.Props) == "demon", "scare: the button '" + label + "' sets that, the picture stays chosen");
+			}
 			PropsCommand.Change(zone, ObjectProps.With(zone.Props, ObjectProps.ZoneRadius, "7"));
 			yield return null; yield return null;
 			Transform sphere = zone.GetComponentsInChildren<Transform>().FirstOrDefault(t => t.name == ContentCatalog.MarkerOnly && t.GetComponent<TextMesh>() == null);
@@ -106,7 +114,7 @@ namespace DynamicIslands
 			yield return new WaitForSecondsRealtime(1f);
 			List<EditorGameObject> back = placed.GetComponentsInChildren<EditorGameObject>().ToList();
 			EditorGameObject z2 = back.FirstOrDefault(e => e.GameObjectName == ContentCatalog.ScareZoneName);
-			Check(ref ok, z2 != null && ScareZone.PictureOf(z2.Props) == "demon" && ScareZone.RadiusOf(z2.Props) == 7f, "scare: opened again it is the demon, 7 m");
+			Check(ref ok, z2 != null && ScareZone.PictureOf(z2.Props) == "demon" && ScareZone.RadiusOf(z2.Props) == 7f && ScareZone.ScreamOnlyOf(z2.Props), "scare: opened again it is the demon, 7 m, its scream only");
 			Check(ref ok, back.Count(e => e.GameObjectName == ContentCatalog.SoundZoneName) == 1, "scare: the real sound zone is still one");
 			try { File.Delete(path); } catch { }
 			if (ok) Log("PASS: scare picture in the editor"); else Fail("scare picture in the editor");

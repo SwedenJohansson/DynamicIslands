@@ -39,7 +39,7 @@ expect shown page four
 read Down the Well
 walk -12 15.2 to -10.8 16.4 to -11.6 17.6 to -18.4 21.2 h=9
 read In the Hen House
-walk 18.8 3.4 to 17.2 6.4 to 15.6 6.2 h=9
+walk 18.8 3.4 to 18.4 6.6 to 17.2 7.3 to 15.6 6.8 h=9
 read In the Hollow Oak
 expect step 1 quest=2
 walk -35.6 10 to -33.8 3.8 to -37.2 3.2 to -42.2 3.6 to -42.8 6.6 h=8.2
@@ -48,7 +48,7 @@ wait 1
 expect step 2 quest=2
 # read again: it does not count twice, and does no harm
 read Behind the Stone Wall
-walk -5 12.9 to 0.3 10.5 h=15.7 below=20
+walk -5 12.9 to 0.3 10.5 h=15.7 below=17.6
 use the last square
 wait 1
 expect message SOMEBODY ELSE BEGINS
