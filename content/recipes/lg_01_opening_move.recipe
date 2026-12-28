@@ -936,7 +936,7 @@ place Note_Sign bendnote at -31.51 14.53 h=9.49 sit yaw=114.8
 place Note_Sign flagnote at 7.01 29.2 ground sit yaw=193.5
 place Note_Sign halfnote at 20.15 -12.35 h=17.62 sit yaw=301.5
 place Note_Sign cheatnote at -15.2 -3.02 h=23.59 sit yaw=78.8
-place Note_Sign snakenote at 6.56 -20.19 h=19.38 sit yaw=342.0
+place Note_Sign snakenote at 6.56 -20.19 h=19.22 sit yaw=342.0
 # --- the notes -----------------------------------------------------------------------------------------------------------------
 note rules The Rules | THE RULES OF OPENING MOVE\n\n1. Roll the red die on the white post.\n2. The red pawn goes as far as the die says. Follow it up the trail.\n3. The square it stops on will want something. Give it that, and the next die wakes up.\n4. Snakes go down. Ladders go up. Neither of them is sorry.\n5. No cheating.\n\n(I have cheated. That is different. I made the game.)\n\n- Barnaby Quill, Maker of Games
 note bendnote The Corner | Wren always ran from here to the next corner with her arms out. She said it was the only square where you could hear your own feet.\n\nShe was five. The pawn was as tall as a house to her. I have made it again at the size she remembers, not the size it was. - B.Q.
@@ -1185,8 +1185,6 @@ prop knightbox loot.refill=0
 place Note_Sign knightsign at 15 30 ground yaw=228 sit
 note knightsign One Knight Too Many | I sent for four horses, to be the knights on the big board. Five came off the boat.\n\nThe fifth is black, and wears armour nobody gave him. When he LEAPS he comes down on the spot you stood on. So don't be there.\n\nYou needn't play it. The way up is behind you. - B.Q.
 # --- end monsters ---
-# zipline paths
-clear from 0.5 -7.0 to 20.5 -50.8 r=0.6 all body only=Tree(?!Log|_Stump)
 # --- the golden die (dice.py) ---
 push at -83.3 -13.6 ground yaw=24
 call lg_box x=0 y=0.12 z=0 w=0.24 h=0.24 d=0.24 al=gdie
@@ -1206,11 +1204,11 @@ call lg_disc x=-0.121 y=0.182 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
 call lg_disc x=0.121 y=0.182 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
 call lg_disc x=-0.121 y=0.058 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
 place Story_Light gdiel at 0 0 y=0.6
+prop gdiel light.bare=1
 pop
 call lg_paint al=gdie c=#f2b81e
 call lg_paint al=gdiep c=#5a3208
 prop gdiel light.power=0.4
-prop gdiel light.bare=1
 prop gdiel light.on=1
 prop gdie obj.name=golden die
 prop gdiep obj.name=golden die
@@ -1221,4 +1219,6 @@ prop gdie if.use=!signal|gdie
 prop gdie on.use=signal||gdie\nhide|golden die\ngive||story:lgdie*1\nsound||event:/ui/click\njournal|Golden Die, VIII|Eight. You may go first today. That is what birthdays are for.\nwait|2.5\nmessage||It is wrapped in a twist of brown paper with VIII on it. Inside the paper it says: "Eight. You may go first today. That is what birthdays are for."
 story lgdie|Golden die|TradeToken|A small golden die, wrapped in brown paper. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
 # --- end golden die ---
+# zipline paths
+clear from 0.5 -7.0 to 20.5 -50.8 r=0.6 all body only=Tree(?!Log|_Stump)
 save Opening Move

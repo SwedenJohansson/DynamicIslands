@@ -115,8 +115,6 @@ call corners w=5 d=4
 roof 5 4 at 0 0 y=0.1 wood
 place "VG_DecorationPrefabBase_Engine Variant" boiler at 2.5 1.8 y=0.1 sit yaw=0
 place RT_Pipe - at 0.3 1.6 y=-1.4 yaw=0
-place RT_PipeDownStraight - at -0.73 2.2 y=2.0
-place RT_PipeDownStraight - at -0.73 2.2 y=4.2
 place Creature_PolarBear bears at 5.5 3.5 y=0.3
 place Creature_SeaSerpent serpent at 20 95 h=-6.5
 prop serpent creature.count=1

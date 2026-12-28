@@ -253,6 +253,7 @@ place Loot_SunkenBarrel sunksprings at -44 -76 h=-2 drop
 
 # --- Raft's finds in the shallows round the stacks (lib_sea) ----------------------------------------------------------------
 call shallows r=139 deep=5 n=2
+clear at 86.3 50.2 r=1 only=^FL_Plank
 
 # ===== Settings, story items, notes, behaviours, quest (20 steps, 4 chapters) =============================================
 info title=The Clockwork City

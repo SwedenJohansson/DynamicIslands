@@ -1,6 +1,6 @@
 # The Long Game 15, The First Square: the whole main quest as a player does it, with the wrong turns (SPOILER: the texts of this play tell the story)
 island The First Square
-offset 0 0
+offset 0.5423 -4.0744
 expect step 0
 expect title The First Square
 expect hidden Signe
