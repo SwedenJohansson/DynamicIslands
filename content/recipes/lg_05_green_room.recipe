@@ -2426,4 +2426,6 @@ clear at 11.8 -44.1 r=1.2 all only=^Log\b
 # zipline paths
 clear from -29.3 -24.6 to -16.1 -6.8 r=0.6 all body only=Tree(?!Log|_Stump)
 clear from 11.9 33.6 to 19.1 7.4 r=0.6 all body only=Tree(?!Log|_Stump)
+# edge trees
+clear at 48.67 -116.77 r=1.5 all only=BigRock_Low1_Sand
 save The Green Room
