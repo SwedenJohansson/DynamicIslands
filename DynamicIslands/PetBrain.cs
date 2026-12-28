@@ -73,7 +73,7 @@ namespace DynamicIslands.Editor
 		{
 			later = false; int r = RadiusStep(radius), h = HeightStep(height); long key = (long)(x + 4096) | (long)(z + 4096) << 13 | (long)(Mathf.RoundToInt(y / 0.2f) + 512) << 26 | (long)r << 37 | (long)h << 40; Known k; float now = Time.time;
 			if (known.TryGetValue(key, out k) && now < k.Until) return k.Good; if (!Budget) { later = true; return false; } left--;
-			if (known.Count > 20000) known.Clear(); k.Good = Stands(new Vector3(x * Cell, y, z * Cell), r * 0.05f, h * 0.2f); k.Until = now + Keep + (key & 7) * 0.3f; known[key] = k; return k.Good;
+			if (known.Count > 60000) known.Clear(); k.Good = Stands(new Vector3(x * Cell, y, z * Cell), r * 0.05f, h * 0.2f); k.Until = now + Keep + (key & 7) * 0.3f; known[key] = k; return k.Good;
 		}
 
 		/// <summary>The nearest good spot to a place on this height: out in rings (all at once, only for one that fell or was put in a wrong place).</summary>
@@ -271,7 +271,7 @@ namespace DynamicIslands.Editor
 			{
 				float t; if (notNow.TryGetValue(f.Thing, out t) && Time.time < t) continue; if (Mathf.Abs(f.At.y - at.y) > 0.75f) continue; float d = (f.At - at).sqrMagnitude; if (d < near) { near = d; best = f; }
 			}
-			if (best == null) return false; food = best; float reach = best.Reach + Mouth; Vector3 to = best.At; Search(to, p => Flat(p - to) < reach + 0.16f && Flat(p - to) > Mathf.Max(0.12f, reach - 0.45f) && !Taken(p, 0.6f), 2600, Do.Look); return true;
+			if (best == null) return false; food = best; float reach = best.Reach + Mouth; Vector3 to = best.At; Search(to, p => Flat(p - to) < reach + 0.16f && Flat(p - to) > Mathf.Max(0.12f, reach - 0.45f) && !Taken(p, 0.6f), 9000, Do.Look); return true;
 		}
 		/// <summary>From its feet to its mouth when its head is down.</summary>
 		float Mouth { get { return b.Kind.Nose * b.Scale; } }
@@ -356,6 +356,9 @@ namespace DynamicIslands.Editor
 			if (!PetFloor.Under(at, 0.3f, 14f, out y)) { if (Save(out spot)) { at = spot; Moved++; PetWorld.Log(b.Kind.Label + " #" + b.Index + ": no floor under it, put at " + at.ToString("F1")); Rest(1f); } return; }
 			fall = Mathf.Min(9f, fall + 9.8f * dt); at.y -= fall * dt; if (at.y > y) return; at.y = y; if (fall > 2f) b.Sound("step"); if (!PetFloor.Stands(at, Radius, Height)) { if (PetFloor.Nearest(at, Radius, Height, 6, out spot)) at = spot; else if (Save(out spot)) { at = spot; Moved++; } } Rest(1f);
 		}
+
+		/// <summary>From anywhere: the raft's floor nearest to it.</summary>
+		internal bool Home(out Vector3 spot) { at = PetBody.Pivot.InverseTransformPoint(b.transform.position); return Save(out spot); }
 
 		/// <summary>The nearest floor of the raft it can stand on.</summary>
 		bool Save(out Vector3 spot)

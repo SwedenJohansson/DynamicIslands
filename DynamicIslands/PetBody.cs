@@ -146,14 +146,28 @@ namespace DynamicIslands.Editor
 		{
 			// (the host: Raft's own walking on the raft is off, PetBrain walks)
 			if (Ai == null) return; Health();
+			if (Raft_Network.IsHost) FromSea();
 			if (Raft_Network.IsHost && OnRaft && Machine != null && Machine.currentState != null) Brain.Tick(Time.deltaTime); else if (Raft_Network.IsHost) Brain.Leave();
+		}
+
+		/// <summary>Points it has left (of PetKinds.Health): the same on every player's machine.</summary>
+		internal float Points { get { Stat_Health h = Ai != null && Ai.networkEntity != null ? Ai.networkEntity.stat_health : null; return h != null ? h.Value : -1f; } }
+		float wet;
+		/// <summary>Host: a tame one that was put down in the sea swims for some seconds and climbs on the raft again, wherever that has sailed.</summary>
+		void FromSea()
+		{
+			if (!Tame || Dead || Carried || Caught || Ai.DomesticState != DomesticStateType.Water || Pivot == null) { wet = 0f; return; }
+			wet += Time.deltaTime; if (wet < 5f) return; wet = 3f; Vector3 spot; if (!Brain.Home(out spot)) return;
+			transform.position = Pivot.TransformPoint(spot); transform.SetParent(Pivot, true); Ai.QuickTameLate(); PetWorld.TellSound(this, "step"); PetWorld.Log("the " + Kind.Label + " #" + Index + " is out of the sea, on the raft at " + spot.ToString("F1"));
 		}
 
 		/// <summary>Its health is the same whatever it is hit with: so many hits.</summary>
 		void Health()
 		{
 			if (healthTries > 6 && Mathf.Approximately(healthFor, Age)) return; Stat_Health h = Ai.networkEntity != null ? Ai.networkEntity.stat_health : null; if (h == null) return;
-			healthTries++; healthFor = Age; if (Mathf.Approximately(h.Max, PetKinds.Health)) return; float part = h.Max > 0f ? Mathf.Clamp01(h.Value / h.Max) : 1f; h.SetMaxValue(PetKinds.Health); if (h.Value > 0f) h.Value = Mathf.Max(1f, part * PetKinds.Health);
+			healthTries++; healthFor = Age; if (Mathf.Approximately(h.Max, PetKinds.Health)) return; 
+			// (never by its share: Raft's save and its message to one who joins carry the points themselves, and give them to a clucker, which has more: each load would weaken it)
+			float max = h.Max, points = h.Value; h.SetMaxValue(PetKinds.Health); if (points > 0f) h.Value = max < PetKinds.Health && points >= max - 0.01f ? PetKinds.Health : Mathf.Min(points, PetKinds.Health);
 		}
 
 		void LateUpdate()

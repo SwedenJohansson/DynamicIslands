@@ -54,7 +54,7 @@ namespace DynamicIslands
 
 		static float PtF(string s, float or) { float f; return float.TryParse(s, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out f) ? f : or; }
 		static List<PetBody> PtAll { get { return PetBody.All.Where(b => b != null && !b.Dead && b.Tame).OrderBy(b => b.Index).ToList(); } }
-		static string PtSay(PetBody b) { PetWorld.Life l = PetWorld.LifeOf(b); return b.Kind.Name + " #" + b.Index + (b.Name != null ? " \"" + b.Name + "\"" : "") + " at " + b.Brain.At.ToString("F2") + " " + b.Brain.Doing + " " + b.Mood + " age " + b.Age.ToString("F2") + (l != null ? " fed " + l.Fed.ToString("F2") + " starved " + l.Starved.ToString("F2") + " pair " + l.Pair.ToString("F2") + " gift " + l.Gift.ToString("F2") : " NO LIFE") + (b.Hungry ? " HUNGRY" : "") + (b.Name != null ? " '" + b.Name + "'" : ""); }
+		static string PtSay(PetBody b) { PetWorld.Life l = PetWorld.LifeOf(b); return b.Kind.Name + " #" + b.Index + (b.Name != null ? " \"" + b.Name + "\"" : "") + " at " + b.Brain.At.ToString("F2") + " " + b.Brain.Doing + " " + b.Mood + " age " + b.Age.ToString("F2") + (l != null ? " fed " + l.Fed.ToString("F2") + " starved " + l.Starved.ToString("F2") + " pair " + l.Pair.ToString("F2") + " gift " + l.Gift.ToString("F2") : " NO LIFE") + (b.Hungry ? " HUNGRY" : "") + " points " + b.Points.ToString("F1") + (b.Name != null ? " '" + b.Name + "'" : ""); }
 
 		/// <summary>The floors of the test raft: 0 = the deck, 1 = the floor above. Where there is good floor there.</summary>
 		static List<Vector3> PtSpots(int floor, float radius, float height)
@@ -116,7 +116,8 @@ namespace DynamicIslands
 
 		static IEnumerator PetsRoutine(string[] a)
 		{
-			if (a.Length > 1 && a[0] == "nomod" && a[1] != "look") { PtNoMod(a[1]); yield break; } if (!CvInTestWorld("pets")) yield break; yield return EnsureAlive(); string part = a.Length > 0 ? a[0] : "list"; Network_Player me = RAPI.GetLocalPlayer(); PetKind k = a.Length > 1 ? PetKinds.Of(a[1]) : null; bool ok = true; float speed = PetWorld.TestSpeed;
+			if (a.Length > 1 && a[0] == "nomod" && a[1] != "look") { PtNoMod(a[1]); yield break; } // (one who joined and never opened a world has no name for the host's)
+			bool joined = LoadSceneManager.IsGameSceneLoaded && !Raft_Network.IsHost && RAPI.GetLocalPlayer() != null && string.IsNullOrEmpty(SaveAndLoad.CurrentGameFileName); if (!joined && !CvInTestWorld("pets")) yield break; yield return EnsureAlive(); string part = a.Length > 0 ? a[0] : "list"; Network_Player me = RAPI.GetLocalPlayer(); PetKind k = a.Length > 1 ? PetKinds.Of(a[1]) : null; bool ok = true; float speed = PetWorld.TestSpeed;
 			switch (part)
 			{
 				case "raft": yield return PtRaft(); break;
@@ -147,6 +148,8 @@ namespace DynamicIslands
 				case "skills": yield return PtSkills(); break;
 				case "nomod": PtNoMod(a.Length > 1 ? a[1] : "look"); break;
 				case "stand": yield return PtStand(); break;
+				case "sea": yield return PtSea(k); break;
+				case "hurt": { PetBody b = PtAll.FirstOrDefault(x => k == null || x.Kind == k); if (b != null) ComponentManager<Network_Host>.Value.DamageEntity(b.Ai.networkEntity, b.transform, 5f, b.Middle, Vector3.up, EntityType.Player, null); yield return new WaitForSeconds(1f); Check(ref ok, b != null && b.Points < PetKinds.Health - 5f, "  hit once: " + (b != null ? PtSay(b) : "none")); Log((ok ? "PASS" : "FAIL") + ": pets hurt"); break; }
 				case "grow": foreach (Cropplot c in PlantManager.allCropplots) foreach (PlantationSlot s in c.GetSlots()) if (s != null && s.plant != null) { s.plant.SetGrowTimer(s.plant.growTimeSec + 1f); s.plant.Complete(); PetLog("PLANT " + s.plant.item.UniqueName + " grown " + s.plant.FullyGrown() + ", takes " + (s.plant.growTimeSec / 60f).ToString("F1") + " min"); } Log("PASS: pets grow"); break;
 				case "many": yield return PtMany(a.Length > 1 ? (int)PtF(a[1], 30f) : 30); break;
 				default: Fail("pets: no part " + part); break;

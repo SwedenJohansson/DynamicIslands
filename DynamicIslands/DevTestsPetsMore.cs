@@ -100,6 +100,18 @@ namespace DynamicIslands
 			h.Value = full; Check(ref ok, got[0] > got[1] + 1f, "  20 s beside a tortoise: health 30 -> " + got[0].ToString("F1") + " %, at the other end of the raft 30 -> " + got[1].ToString("F1") + " %"); Log((ok ? "PASS" : "FAIL") + ": pets near");
 		}
 
+		/// <summary>Put down in the sea beside the raft: it is on the raft again some seconds later, and still tame.</summary>
+		static IEnumerator PtSea(PetKind only)
+		{
+			bool ok = true; foreach (PetKind k in PetKinds.All.Where(q => only == null || q == only))
+			{
+				PetBody b = PtAll.FirstOrDefault(x => x.Kind == k) ?? PtPut(k, 0, k.Index); yield return new WaitForSeconds(1f); if (b == null) { Check(ref ok, false, "  no " + k.Label); continue; }
+				b.transform.SetParent(null, true); b.transform.position = PetBody.Pivot.TransformPoint(new Vector3(-14f, 0f, -14f)); b.Ai.DomesticState = DomesticStateType.Water; yield return new WaitForSeconds(1f); bool out1 = !b.OnRaft; yield return new WaitForEndOfFrame(); PtLook("sea_" + k.Name, b);
+				float t = 1f; for (; t < 15f && !b.OnRaft; t += Time.deltaTime) yield return null; yield return new WaitForSeconds(2f); Check(ref ok, out1 && b != null && b.OnRaft && b.Tame && b.Brain.Running && Mathf.Abs(b.Brain.At.y) < 0.2f, "  a " + k.Label + " put in the sea " + out1 + ", back after " + t.ToString("F1") + " s: " + PtSay(b));
+			}
+			Log((ok ? "PASS" : "FAIL") + ": pets sea");
+		}
+
 		static IEnumerator PtSkills()
 		{
 			foreach (PetBody o in PtAll) PetWorld.Kill(o); yield return new WaitForSeconds(4f); bool ok = true; Network_Player me = RAPI.GetLocalPlayer(); PetWorld.StayFedForTest = true;
@@ -125,21 +137,21 @@ namespace DynamicIslands
 		/// <summary>One line for each animal, tray and thing that lies there, alike on every machine (the test compares them; places a little apart are fine).</summary>
 		static void PtState()
 		{
-			foreach (PetBody b in PetBody.All.Where(x => x != null && !x.Dead && x.Tame).OrderBy(x => x.Index)) { Vector3 at = PetBody.Pivot.InverseTransformPoint(b.Holder.position); PetLog("PET " + b.Kind.Name + " " + b.Index + " name=" + (b.Name ?? "-") + " age=" + b.Age.ToString("F1") + " hungry=" + b.Hungry + " mood=" + b.Mood + " carried=" + b.Carried + " skin=" + (b.Skin != null) + " at " + at.x.ToString("F2") + " " + at.y.ToString("F2") + " " + at.z.ToString("F2")); }
+			foreach (PetBody b in PetBody.All.Where(x => x != null && !x.Dead && x.Tame).OrderBy(x => x.Index)) { Vector3 at = PetBody.Pivot.InverseTransformPoint(b.Holder.position); PetLog("PET " + b.Kind.Name + " " + b.Index + " name=" + (b.Name ?? "-") + " age=" + b.Age.ToString("F1") + " hungry=" + b.Hungry + " mood=" + b.Mood + " carried=" + b.Carried + " points=" + b.Points.ToString("F0") + " skin=" + (b.Skin != null) + " at " + at.x.ToString("F2") + " " + at.y.ToString("F2") + " " + at.z.ToString("F2")); }
 			foreach (PetThing t in PetThing.Trays.Where(x => x != null && x.Placed).OrderBy(x => x.Index)) PetLog("TRAY " + t.Index + " " + PetWorld.Holds(t.Index)); foreach (PetWorld.Laid g in PetWorld.Gifts.OrderBy(x => x.Id)) PetLog("GIFT " + g.Id + " " + g.Item + " shown=" + (g.Shown != null)); foreach (string s in PetWorld.AllSaid) PetLog("SAID " + s); PetWorld.AllSaid.Clear(); Log("PASS: pets state");
 		}
 
 		/// <summary>The joined player: fills a tray, takes what lies there, names one, carries it, puts a basket down, kills one.</summary>
 		static IEnumerator PtGuest(Network_Player me)
 		{
-			bool ok = true; OnRaftCommand(); for (float t = 0f; t < 8f && !me.PersonController.HasRaftAsParent; t += Time.deltaTime) yield return null; Check(ref ok, !Raft_Network.IsHost, "  I have joined");
+			bool ok = true; PetFloor.Clear(); List<Vector3> spots = PtSpots(0, 0.3f, 0.6f); if (spots.Count > 0) { PlayerMove.To(me, PetBody.Pivot.TransformPoint(spots[spots.Count / 2] + Vector3.up * 1.2f)); KeepAlive(me); } for (float t = 0f; t < 8f && !me.PersonController.HasRaftAsParent; t += Time.deltaTime) yield return null; Check(ref ok, !Raft_Network.IsHost && me.PersonController.HasRaftAsParent, "  I have joined and stand on the raft");
 			PetThing tray = PetThing.Trays.FirstOrDefault(t => t != null && t.Placed && t.Meat && PetWorld.Holds(t.Index) <= 6); Check(ref ok, tray != null, "  a meat tray with room");
 			if (tray != null) { me.Inventory.AddItem("Raw_Herring", 5); GrHold(me, "Raw_Herring"); yield return new WaitForSeconds(0.4f); int had = PetWorld.Holds(tray.Index), mine = me.Inventory.GetItemCount("Raw_Herring"); for (int i = 0; i < 3; i++) { tray.UseForTest(); yield return new WaitForSeconds(0.8f); } Check(ref ok, PetWorld.Holds(tray.Index) >= had + 2 && mine - me.Inventory.GetItemCount("Raw_Herring") == 3, "  three herring in the tray: " + had + " -> " + PetWorld.Holds(tray.Index) + ", " + (mine - me.Inventory.GetItemCount("Raw_Herring")) + " gone from my hand"); me.Inventory.RemoveItem("Raw_Herring", me.Inventory.GetItemCount("Raw_Herring")); }
 			PetWorld.Laid gift = PetWorld.Gifts.FirstOrDefault(); if (gift == null) Log("  nothing lies there"); else { string item = gift.Item; int had = me.Inventory.GetItemCount(item), id = gift.Id; PetWorld.Pick(gift); yield return new WaitForSeconds(1.5f); Check(ref ok, me.Inventory.GetItemCount(item) == had + 1 && PetWorld.Gifts.All(g => g.Id != id), "  took a " + item + " that lay there: " + had + " -> " + me.Inventory.GetItemCount(item)); }
 			PetBody dog = PtAll.FirstOrDefault(b => b.Kind.Name == "Dog" && b.Age >= 1f); Check(ref ok, dog != null, "  a dog on the raft");
 			if (dog != null)
 			{
-				PutPlayerNear(dog.transform); dog.Ai.carryScript.OnStartCarry(me); for (float t = 0f; t < 10f && !dog.Carried; t += Time.deltaTime) yield return null; bool up = dog.Carried; dog.Ai.nameTag.SetTextNetworked("Bella"); yield return new WaitForSeconds(2f); yield return new WaitForEndOfFrame(); Camera cam = Camera.main; if (cam != null) PtShot("guest_carries", cam.transform.position, cam.transform.position + cam.transform.forward, cam.fieldOfView); dog.Ai.carryScript.OnStopCarry(me, false); for (float t = 0f; t < 10f && dog.Carried; t += Time.deltaTime) yield return null; yield return new WaitForSeconds(3f);
+				PlayerMove.To(me, PetBody.Pivot.TransformPoint(dog.Brain != null && spots.Count > 0 ? spots.OrderBy(s => (PetBody.Pivot.TransformPoint(s) - dog.transform.position).sqrMagnitude).First() : Vector3.zero) + Vector3.up * 1.2f); for (float t = 0f; t < 6f && !me.PersonController.HasRaftAsParent; t += Time.deltaTime) yield return null; dog.Ai.carryScript.OnStartCarry(me); for (float t = 0f; t < 10f && !dog.Carried; t += Time.deltaTime) yield return null; bool up = dog.Carried; dog.Ai.nameTag.SetTextNetworked("Bella"); yield return new WaitForSeconds(2f); yield return new WaitForEndOfFrame(); Camera cam = Camera.main; if (cam != null) PtShot("guest_carries", cam.transform.position, cam.transform.position + cam.transform.forward, cam.fieldOfView); dog.Ai.carryScript.OnStopCarry(me, false); for (float t = 0f; t < 10f && dog.Carried; t += Time.deltaTime) yield return null; yield return new WaitForSeconds(3f);
 				Check(ref ok, up && !dog.Carried && dog.Ai.DomesticState == DomesticStateType.Raft && dog.Name == "Bella", "  carried the dog " + up + ", put it down " + !dog.Carried + " (" + dog.Ai.DomesticState + "), named it " + dog.Name);
 			}
 			var before = new HashSet<PetBody>(PetBody.All); Item_Base basket = ItemManager.GetItemByName("DI_BasketCat"); Vector3 down = PtSpots(0, 0.3f, 0.5f).OrderBy(s => (PetBody.Pivot.TransformPoint(s) - me.transform.position).sqrMagnitude).Skip(2).First();
