@@ -3885,7 +3885,7 @@ call shallows x=0 z=0 r=70 deep=11 n=4 seed=1444
 place Creature_Dolphin - at 60 -70 h=-2.5
 place Creature_Turtle - at -34 -82 h=-2.5
 place Creature_Turtle - at 38 -80 h=-2.5
-place Creature_Stingray - at -70 -30 h=-2.5
+place Creature_Stingray - at -58 -32 h=-2.5
 clear at -12 50 r=1
 call nest x=-12 z=50 al=wnest14 items=Feather*5;TradeToken*1 msg="A nest beside the bench, and it is not afraid of the bench. Nobody who sits there ever shouts."
 # --- notes, and only the very last of them from Wren -----------------------------------------------------------------------
