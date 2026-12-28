@@ -1195,8 +1195,8 @@ pop
 push at 0 0 h=0
 call lg_box x=22.6 y=6.55 z=-37.15 w=8.8 h=5.3 d=0.5 al=brickw
 call lg_box x=22.6 y=6.55 z=-30.85 w=8.8 h=5.3 d=0.5 al=brickw
-call lg_box x=22.602 y=9.1 z=-34 w=8.804 h=0.2 d=7 al=ceil
-call lg_box x=22.6 y=9.325 z=-34 w=8.8 h=0.25 d=7.2 al=snowcap
+call lg_box x=20.9 y=9.1 z=-34 w=5.4 h=0.2 d=7 al=ceil
+call lg_box x=20.9 y=9.325 z=-34 w=5.4 h=0.25 d=7.2 al=snowcap
 prop wall obj.name=wall
 prop wall2 obj.name=wall
 prop wall3 obj.name=wall
