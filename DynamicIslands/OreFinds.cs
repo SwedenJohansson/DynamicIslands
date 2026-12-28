@@ -131,6 +131,18 @@ namespace DynamicIslands.Editor
 		/// <summary>Tests: another kind's model in its place.</summary>
 		internal void TryLook(int kind) { Kind = kind; if (look != null) DestroyImmediate(look); look = null; next = 0f; Fill(); }
 
+		/// <summary>How the ground lies under a whole lump (0.28 m round its middle), not only under its middle: no edge hangs over a dip.</summary>
+		Vector3 Lie(Vector3 at, Vector3 one)
+		{
+			var p = new Vector3[4]; for (int k = 0; k < 4; k++)
+			{
+				Vector3 from = at + Quaternion.Euler(0f, 90f * k, 0f) * Vector3.forward * 0.28f + Vector3.up * 0.6f; bool found = false;
+				foreach (RaycastHit h in Physics.RaycastAll(from, Vector3.down, 1.2f, ~0, QueryTriggerInteraction.Ignore).OrderBy(x => x.distance)) { if (h.collider.transform.IsChildOf(transform) || h.collider.GetComponentInParent<PickupItem>() != null) continue; p[k] = h.point; found = true; break; }
+				if (!found) return one;
+			}
+			Vector3 n = Vector3.Cross(p[0] - p[2], p[1] - p[3]).normalized; return n.y < 0f ? -n : n;
+		}
+
 		float next;
 		void Update()
 		{
@@ -138,7 +150,7 @@ namespace DynamicIslands.Editor
 			foreach (Renderer r in GetComponentsInChildren<Renderer>(true)) if (r.enabled && !(r is ParticleSystemRenderer)) { r.enabled = false; hidden.Add(r); }
 			look = new GameObject("CI_OreNode") { layer = gameObject.layer }; look.transform.SetParent(transform, false); Vector3 s = transform.lossyScale; look.transform.localScale = new Vector3(1f / Mathf.Max(0.01f, s.x), 1f / Mathf.Max(0.01f, s.y), 1f / Mathf.Max(0.01f, s.z));
 			// (stands up straight on the ground under it, whatever way the lump lay)
-			RaycastHit hit; Vector3 at = transform.position; float turn = (OreFinds.Hash((uint)Kind, (uint)Mathf.RoundToInt(transform.localPosition.x * 10f), 5u) % 360u); foreach (RaycastHit h in Physics.RaycastAll(at + Vector3.up * 1.5f, Vector3.down, 4f, ~0, QueryTriggerInteraction.Ignore).OrderBy(x => x.distance)) { if (h.collider.transform.IsChildOf(transform) || h.collider.GetComponentInParent<PickupItem>() != null) continue; hit = h; if (Mathf.Abs(hit.point.y - at.y) < 1.2f) { at = hit.point; look.transform.rotation = Quaternion.Slerp(Quaternion.identity, Quaternion.FromToRotation(Vector3.up, hit.normal), 0.6f) * Quaternion.Euler(0f, turn, 0f); } break; }
+			RaycastHit hit; Vector3 at = transform.position; float turn = (OreFinds.Hash((uint)Kind, (uint)Mathf.RoundToInt(transform.localPosition.x * 10f), 5u) % 360u); foreach (RaycastHit h in Physics.RaycastAll(at + Vector3.up * 1.5f, Vector3.down, 4f, ~0, QueryTriggerInteraction.Ignore).OrderBy(x => x.distance)) { if (h.collider.transform.IsChildOf(transform) || h.collider.GetComponentInParent<PickupItem>() != null) continue; hit = h; if (Mathf.Abs(hit.point.y - at.y) < 1.2f) { at = hit.point; Vector3 n = Lie(at, hit.normal); float lean = Vector3.Angle(Vector3.up, n); look.transform.rotation = Quaternion.Slerp(Quaternion.identity, Quaternion.FromToRotation(Vector3.up, n), lean > 40f ? 40f / lean : 1f) * Quaternion.Euler(0f, turn, 0f); at -= n * 0.03f; } break; }
 			look.transform.position = at; Renderer made = OreBlock.Hang(look.transform, l, null, gameObject.layer, false); if (Kind <= 1 || Kind == 4) { var b = new MaterialPropertyBlock(); b.SetColor("_EmissionColor", Color.white * (Kind == 1 ? 1.2f : 0.5f)); made.SetPropertyBlock(b); }
 		}
 	}
