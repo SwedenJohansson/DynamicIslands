@@ -423,7 +423,14 @@ namespace DynamicIslands
 							for (float wt = 0f; wt < 60f && !(LoadSceneManager.IsGameSceneLoaded && WorldDirector.WorldHandled); wt += Time.unscaledDeltaTime) yield return null;
 							var left = IslandWorldState.Islands.Where(x => string.Equals(x.HostName, island, StringComparison.OrdinalIgnoreCase)).Select(x => x.Id).ToList();
 							if (left.Count > 0) { Log("  (removed " + left.Count + " copy/copies of '" + island + "' left by an earlier run)"); yield return RemoveIslandsAndWait(left); }
+							Vector3 raftWas = CustomIslandSpawner.RaftPosition ?? Vector3.zero;
 							Vector3? spot = ScSpot(island, 400f, IslandSpawner.ElevationOf(island));  // (a flying island flies here too)
+							// (two players and the raft moved 600 m for it: until the other's raft has followed, as CIPlayGuest bring does)
+							if (Players.All.Length > 1 && Flat((CustomIslandSpawner.RaftPosition ?? raftWas) - raftWas).magnitude > 100f)
+							{
+								yield return new WaitForSecondsRealtime(15f);
+								spot = ScSpot(island, 400f, IslandSpawner.ElevationOf(island));
+							}
 							if (!spot.HasValue) { Fail("play " + name + ": no open sea for '" + island + "'"); yield break; }
 							yield return ScBring(island, spot.Value, made);
 							playEntry = made.LastOrDefault();
