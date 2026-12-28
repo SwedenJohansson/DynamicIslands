@@ -1,6 +1,6 @@
 # The Long Game 15, The First Square: pictures of every view and room, before and after (SPOILER: do not look before playing)
 island The First Square
-offset 0 0
+offset 0.5423 -4.0744
 hour 17
 wait 2
 picture lg15_arrive 0 5 -92 0 9 0
