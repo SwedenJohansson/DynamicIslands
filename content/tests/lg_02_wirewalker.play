@@ -90,6 +90,7 @@ expect step 19
 expect shown giftN
 use giftN
 wait 6
+expect step 20
 expect shown bravo4
 open The Top Hat
 expect step 21
