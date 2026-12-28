@@ -2344,7 +2344,7 @@ namespace DynamicIslands
 		{
 			IslandWorldState.Entry e = IslandWorldState.Islands.Where(i => i.Root != null).OrderBy(i => Flat(i.Root.transform.position - at).sqrMagnitude).FirstOrDefault();
 			Raft raft = ComponentManager<Raft>.Value;
-			string r = raft != null ? " raft=" + raft.transform.position.ToString("F0") + "/" + raft.transform.eulerAngles.ToString("F0") : "";
+			string r = raft != null ? " raft=" + raft.transform.position.ToString("F0") + "/" + raft.transform.eulerAngles.ToString("F0") + " floors=" + HeadStart.Foundations(raft).Count : "";
 			if (e == null) return r;
 			Transform t = e.Root.transform;
 			return " isle=" + t.position.ToString("F1") + "/" + t.eulerAngles.ToString("F0") + (t.parent != null ? " in " + t.parent.name : "") + " list=" + e.Position.ToString("F1") + r;

@@ -20,9 +20,13 @@ namespace DynamicIslands.Editor
 
 		internal static void Reset() { carry.Clear(); }
 
+		/// <summary>Tests: the raft takes no damage at all (CIRaftWhole; the shark eats a small raft nobody guards in under an hour).</summary>
+		internal static bool TestWhole;
+
 		/// <summary>What a bite of this much does to this block (the whole bite when the option is off or for bait).</summary>
 		public static int Scaled(Block block, int damage)
 		{
+			if (TestWhole && block != null && !IsBait(block)) return 0;
 			if (damage <= 0 || block == null || !WorldOptions.On(WorldOptions.IronRaft) || IsBait(block)) return damage;
 			float c;
 			carry.TryGetValue(block, out c);

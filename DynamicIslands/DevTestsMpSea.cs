@@ -16,6 +16,13 @@ namespace DynamicIslands
 		static readonly List<Block> mpsMade = new List<Block>();
 		static int mpsKilled, mpsFloors;
 
+		[ConsoleCommand(name: "CIRaftWhole", docs: "Dev, host: the raft takes no damage from now on (off: as always), for long two-player rounds nobody guards the raft in")]
+		public static void RaftWholeCommand(string[] args)
+		{
+			IronRaft.TestWhole = args == null || args.Length == 0 || args[0].ToLowerInvariant() != "off";
+			Log("PASS: raft whole " + (IronRaft.TestWhole ? "on" : "off") + ", " + StormSeas.Foundations().Count + " floors");
+		}
+
 		[ConsoleCommand(name: "CIRaftGone", docs: "Dev, in a world: CIRaftGone [remove] [seconds=20] - remove (host): every block of the raft is taken away, as sharks can do it; then how high the raft, its pivot and the player are, once a second (either player): what a raft without floors does to who counts as standing on it")]
 		public static void RaftGoneCommand(string[] args) { StartTest(RaftGoneRoutine(args ?? new string[0])); }
 
@@ -220,6 +227,26 @@ namespace DynamicIslands
 			foreach (Block b in mpsMade) { try { if (b != null) BlockCreator.RemoveBlockNetwork(b, null, true); } catch { } }
 			mpsMade.Clear();
 			Log("PASS: mp sea done (" + WorldOptions.Describe() + ")");
+		}
+	}
+
+	/// <summary>Tests: which floor of the raft goes, and what took it (12-28: the raft of the two-player world was gone after
+	/// each round, with the unbreakable raft on). The first 20 only.</summary>
+	[HarmonyLib.HarmonyPatch(typeof(BlockCreator), "RemoveBlock")]
+	static class FloorGonePatch
+	{
+		static int said;
+
+		static void Prefix(Block block)
+		{
+			try
+			{
+				if (block == null || said >= 20 || !block.name.Contains("Foundation")) return;
+				said++;
+				var by = new System.Diagnostics.StackTrace(1, false).GetFrames().Take(9).Select(f => f.GetMethod()).Where(m => m != null).Select(m => (m.DeclaringType != null ? m.DeclaringType.Name + "." : "") + m.Name).ToArray();
+				Debug.Log("[CITEST] FLOOR GONE '" + block.name + "' at " + block.transform.position.ToString("F1") + ", health " + block.health.ToString("F0") + " by " + string.Join(" < ", by));
+			}
+			catch (System.Exception e) { Debug.Log("[CITEST] FLOOR GONE: " + e.Message); }
 		}
 	}
 }
