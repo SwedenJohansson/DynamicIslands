@@ -64,7 +64,7 @@ brush flatten from 102 -15 to 102 15 r=5 s=20 frames=300 h=3.4
 brush flatten from 106 -15 to 106 15 r=5 s=20 frames=300 h=3
 brush flatten from 110 -15 to 110 15 r=5 s=20 frames=300 h=3
 brush flatten from 106 -18 to 126 -18 r=9 s=20 frames=600 h=3
-brush flatten from 106 0 to 126 0 r=12 s=20 frames=600 h=3
+brush flatten from 113 0 to 126 0 r=12 s=20 frames=600 h=3
 brush flatten from 106 18 to 126 18 r=9 s=20 frames=600 h=3
 # --- the chalk quarry: a white hill with a bite out of it
 brush flatten from -8 122 to 12 122 r=31 s=20 frames=600 h=8

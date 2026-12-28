@@ -2181,7 +2181,7 @@ prop seabarrel note.title=Sunken barrel
 # --- notes -----------------------------------------------------------------------------------------------------------------
 # --- the harbour light: the engine house, the street lamps, the beam, the sockets, the light -------------------------------
 push at 22 -53 h=4
-call lg_box x=0 y=-0.14 z=0 w=0.44 h=0.52 d=0.44 al=stonebase
+call lg_box x=0 y=-0.59 z=0 w=0.44 h=1.42 d=0.44 al=stonebase
 call lg_box x=0 y=1.785 z=0 w=0.14 h=3.33 d=0.14 al=lpost
 call lg_box x=0.285 y=3.4 z=0 w=0.67 h=0.08 d=0.08 al=lpost
 call lg_box x=0.55 y=3.15 z=0 w=0.34 h=0.34 d=0.34 al=lhead
@@ -2190,7 +2190,7 @@ call lg_box x=0.55 y=3.35 z=0 w=0.38 h=0.06 d=0.38 al=lpost
 place Story_Light lm_street at 0.55 0 y=2.85 yaw=0
 pop
 push at 31 -53.5 h=4
-call lg_box x=0 y=-0.14 z=0 w=0.44 h=0.52 d=0.44 al=stonebase
+call lg_box x=0 y=-0.59 z=0 w=0.44 h=1.42 d=0.44 al=stonebase
 call lg_box x=0 y=1.785 z=0 w=0.14 h=3.33 d=0.14 al=lpost
 call lg_box x=0.285 y=3.4 z=0 w=0.67 h=0.08 d=0.08 al=lpost
 call lg_box x=0.55 y=3.15 z=0 w=0.34 h=0.34 d=0.34 al=lhead
@@ -2199,7 +2199,7 @@ call lg_box x=0.55 y=3.35 z=0 w=0.38 h=0.06 d=0.38 al=lpost
 place Story_Light lm_street at 0.55 0 y=2.85 yaw=0
 pop
 push at 39 -54.5 h=4
-call lg_box x=0 y=-0.14 z=0 w=0.44 h=0.52 d=0.44 al=stonebase
+call lg_box x=0 y=-0.59 z=0 w=0.44 h=1.42 d=0.44 al=stonebase
 call lg_box x=0 y=1.785 z=0 w=0.14 h=3.33 d=0.14 al=lpost
 call lg_box x=0.285 y=3.4 z=0 w=0.67 h=0.08 d=0.08 al=lpost
 call lg_box x=0.55 y=3.15 z=0 w=0.34 h=0.34 d=0.34 al=lhead
@@ -2208,7 +2208,7 @@ call lg_box x=0.55 y=3.35 z=0 w=0.38 h=0.06 d=0.38 al=lpost
 place Story_Light lm_street at 0.55 0 y=2.85 yaw=0
 pop
 push at 44 -55 h=4
-call lg_box x=0 y=-0.14 z=0 w=0.44 h=0.52 d=0.44 al=stonebase
+call lg_box x=0 y=-0.59 z=0 w=0.44 h=1.42 d=0.44 al=stonebase
 call lg_box x=0 y=1.785 z=0 w=0.14 h=3.33 d=0.14 al=lpost
 call lg_box x=0.285 y=3.4 z=0 w=0.67 h=0.08 d=0.08 al=lpost
 call lg_box x=0.55 y=3.15 z=0 w=0.34 h=0.34 d=0.34 al=lhead
@@ -2217,7 +2217,7 @@ call lg_box x=0.55 y=3.35 z=0 w=0.38 h=0.06 d=0.38 al=lpost
 place Story_Light lm_street at 0.55 0 y=2.85 yaw=0
 pop
 push at 60 -55 h=4
-call lg_box x=0 y=-0.14 z=0 w=0.44 h=0.52 d=0.44 al=stonebase
+call lg_box x=0 y=-0.59 z=0 w=0.44 h=1.42 d=0.44 al=stonebase
 call lg_box x=0 y=1.785 z=0 w=0.14 h=3.33 d=0.14 al=lpost
 call lg_box x=0.285 y=3.4 z=0 w=0.67 h=0.08 d=0.08 al=lpost
 call lg_box x=0.55 y=3.15 z=0 w=0.34 h=0.34 d=0.34 al=lhead
@@ -2226,7 +2226,7 @@ call lg_box x=0.55 y=3.35 z=0 w=0.38 h=0.06 d=0.38 al=lpost
 place Story_Light lm_street at 0.55 0 y=2.85 yaw=0
 pop
 push at 70 -52 h=4
-call lg_box x=0 y=-0.14 z=0 w=0.44 h=0.52 d=0.44 al=stonebase
+call lg_box x=0 y=-0.59 z=0 w=0.44 h=1.42 d=0.44 al=stonebase
 call lg_box x=0 y=1.785 z=0 w=0.14 h=3.33 d=0.14 al=lpost
 call lg_box x=0.285 y=3.4 z=0 w=0.67 h=0.08 d=0.08 al=lpost
 call lg_box x=0.55 y=3.15 z=0 w=0.34 h=0.34 d=0.34 al=lhead
@@ -2745,22 +2745,6 @@ prop bullbox loot.refill=0
 place Note_Sign bullsign at 20 -88 ground yaw=90 sit
 note bullsign Yesterday's Bull | He was here before the harbour was. He has walked the same round on the same day so many times that he has worn a road in it.\n\nWhen he STAMPS, the ice comes up in a LINE. Step to the side of it, not back.\n\nHe has nothing against you. He would only like it to be tomorrow. - Harbour Office
 # --- end monsters ---
-# hanging rocks
-clear at -73.4 95.7 r=1.2 all only=^TP_SmallRock03\b
-clear at 92.1 -51.5 r=1.2 all only=^TP_SmallRock03\b
-clear at 35.8 106.3 r=1.2 all only=^TP_SmallRock03\b
-clear at 50.8 -28.3 r=1.2 all only=^TP_BigRock03\b
-clear at -1.2 21.2 r=1.2 all only=^TP_BigRock03\b
-clear at 94.7 -27.7 r=1.2 all only=^TP_BigRock03\b
-clear at -54.1 85.3 r=1.2 all only=^TP_BigRock03\b
-clear at -46.2 -70.8 r=1.2 all only=^TP_BigRock03\b
-clear at -94.2 79.4 r=1.2 all only=^TP_BigRock02\b
-clear at 49.0 45.7 r=1.2 all only=^Pickup_Landmark_Flower_Blue\b
-# zipline paths
-clear from -22.1 -51.7 to 9.1 -52.0 r=0.6 all body only=Tree(?!Log|_Stump)
-clear from 15.3 4.4 to -0.3 -12.9 r=0.6 all body only=Tree(?!Log|_Stump)
-# edge trees
-clear at 22.07 -16.99 r=1.5 all only=TP_PineTreeSnowy
 # --- the golden die (dice.py) ---
 push at -76.0 -72.0 ground yaw=24
 call lg_box x=0 y=0.12 z=0 w=0.24 h=0.24 d=0.24 al=gdie
@@ -2780,11 +2764,11 @@ call lg_disc x=-0.121 y=0.182 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
 call lg_disc x=0.121 y=0.182 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
 call lg_disc x=-0.121 y=0.058 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
 place Story_Light gdiel at 0 0 y=0.6
+prop gdiel light.bare=1
 pop
 call lg_paint al=gdie c=#f2b81e
 call lg_paint al=gdiep c=#5a3208
 prop gdiel light.power=0.4
-prop gdiel light.bare=1
 prop gdiel light.on=1
 prop gdie obj.name=golden die
 prop gdiep obj.name=golden die
@@ -2815,7 +2799,7 @@ call lg_disc x=-5.67 y=1.16 z=-2.4 d=0.416 t=0.25 al=cbarw tilt=90 yaw=90
 call lg_disc x=-5.43 y=1.18 z=-2.4 d=0.404 t=0.25 al=cbarw tilt=90 yaw=90
 call lg_disc x=-5.19 y=1.2 z=-2.4 d=0.392 t=0.25 al=cbarw tilt=90 yaw=90
 call lg_disc x=-4.95 y=1.22 z=-2.4 d=0.38 t=0.25 al=cbarw tilt=90 yaw=90
-call lg_box x=-6 y=0.575 z=-2.4 w=0.6 h=0.75 d=0.44 al=cspw
+call lg_box x=-6 y=0.577 z=-2.4 w=0.6 h=0.754 d=0.44 al=cspw
 call lg_box x=-6.36 y=1.12 z=-2.4 w=0.08 h=0.2 d=0.2 al=cpullw0
 call lg_box x=-4.6 y=1.22 z=-2.4 w=0.34 h=0.34 d=0.34 al=cballw0 tilt=0 yaw=0
 call lg_box x=-4.6 y=1.22 z=-2.4 w=0.34 h=0.34 d=0.34 al=cballw0 tilt=30 yaw=30
@@ -2850,7 +2834,7 @@ call lg_disc x=-5.67 y=1.16 z=0 d=0.416 t=0.25 al=cbarw tilt=90 yaw=90
 call lg_disc x=-5.43 y=1.18 z=0 d=0.404 t=0.25 al=cbarw tilt=90 yaw=90
 call lg_disc x=-5.19 y=1.2 z=0 d=0.392 t=0.25 al=cbarw tilt=90 yaw=90
 call lg_disc x=-4.95 y=1.22 z=0 d=0.38 t=0.25 al=cbarw tilt=90 yaw=90
-call lg_box x=-6 y=0.575 z=0 w=0.6 h=0.75 d=0.44 al=cspw
+call lg_box x=-6 y=0.577 z=0 w=0.6 h=0.754 d=0.44 al=cspw
 call lg_box x=-6.36 y=1.12 z=0 w=0.08 h=0.2 d=0.2 al=cpullw1
 call lg_box x=-4.6 y=1.22 z=0 w=0.34 h=0.34 d=0.34 al=cballw1 tilt=0 yaw=0
 call lg_box x=-4.6 y=1.22 z=0 w=0.34 h=0.34 d=0.34 al=cballw1 tilt=30 yaw=30
@@ -2885,7 +2869,7 @@ call lg_disc x=-5.67 y=1.16 z=2.4 d=0.416 t=0.25 al=cbarw tilt=90 yaw=90
 call lg_disc x=-5.43 y=1.18 z=2.4 d=0.404 t=0.25 al=cbarw tilt=90 yaw=90
 call lg_disc x=-5.19 y=1.2 z=2.4 d=0.392 t=0.25 al=cbarw tilt=90 yaw=90
 call lg_disc x=-4.95 y=1.22 z=2.4 d=0.38 t=0.25 al=cbarw tilt=90 yaw=90
-call lg_box x=-6 y=0.575 z=2.4 w=0.6 h=0.75 d=0.44 al=cspw
+call lg_box x=-6 y=0.577 z=2.4 w=0.6 h=0.754 d=0.44 al=cspw
 call lg_box x=-6.36 y=1.12 z=2.4 w=0.08 h=0.2 d=0.2 al=cpullw2
 call lg_box x=-4.6 y=1.22 z=2.4 w=0.34 h=0.34 d=0.34 al=cballw2 tilt=0 yaw=0
 call lg_box x=-4.6 y=1.22 z=2.4 w=0.34 h=0.34 d=0.34 al=cballw2 tilt=30 yaw=30
@@ -2931,7 +2915,7 @@ call lg_disc x=5.67 y=1.16 z=-2.4 d=0.416 t=0.25 al=cbare tilt=90 yaw=90
 call lg_disc x=5.43 y=1.18 z=-2.4 d=0.404 t=0.25 al=cbare tilt=90 yaw=90
 call lg_disc x=5.19 y=1.2 z=-2.4 d=0.392 t=0.25 al=cbare tilt=90 yaw=90
 call lg_disc x=4.95 y=1.22 z=-2.4 d=0.38 t=0.25 al=cbare tilt=90 yaw=90
-call lg_box x=6 y=0.575 z=-2.4 w=0.6 h=0.75 d=0.44 al=cspw
+call lg_box x=6 y=0.577 z=-2.4 w=0.6 h=0.754 d=0.44 al=cspw
 call lg_box x=6.36 y=1.12 z=-2.4 w=0.08 h=0.2 d=0.2 al=cpulle0
 call lg_box x=4.6 y=1.22 z=-2.4 w=0.34 h=0.34 d=0.34 al=cballe0 tilt=0 yaw=0
 call lg_box x=4.6 y=1.22 z=-2.4 w=0.34 h=0.34 d=0.34 al=cballe0 tilt=30 yaw=30
@@ -2966,7 +2950,7 @@ call lg_disc x=5.67 y=1.16 z=0 d=0.416 t=0.25 al=cbare tilt=90 yaw=90
 call lg_disc x=5.43 y=1.18 z=0 d=0.404 t=0.25 al=cbare tilt=90 yaw=90
 call lg_disc x=5.19 y=1.2 z=0 d=0.392 t=0.25 al=cbare tilt=90 yaw=90
 call lg_disc x=4.95 y=1.22 z=0 d=0.38 t=0.25 al=cbare tilt=90 yaw=90
-call lg_box x=6 y=0.575 z=0 w=0.6 h=0.75 d=0.44 al=cspw
+call lg_box x=6 y=0.577 z=0 w=0.6 h=0.754 d=0.44 al=cspw
 call lg_box x=6.36 y=1.12 z=0 w=0.08 h=0.2 d=0.2 al=cpulle1
 call lg_box x=4.6 y=1.22 z=0 w=0.34 h=0.34 d=0.34 al=cballe1 tilt=0 yaw=0
 call lg_box x=4.6 y=1.22 z=0 w=0.34 h=0.34 d=0.34 al=cballe1 tilt=30 yaw=30
@@ -3001,7 +2985,7 @@ call lg_disc x=5.67 y=1.16 z=2.4 d=0.416 t=0.25 al=cbare tilt=90 yaw=90
 call lg_disc x=5.43 y=1.18 z=2.4 d=0.404 t=0.25 al=cbare tilt=90 yaw=90
 call lg_disc x=5.19 y=1.2 z=2.4 d=0.392 t=0.25 al=cbare tilt=90 yaw=90
 call lg_disc x=4.95 y=1.22 z=2.4 d=0.38 t=0.25 al=cbare tilt=90 yaw=90
-call lg_box x=6 y=0.575 z=2.4 w=0.6 h=0.75 d=0.44 al=cspw
+call lg_box x=6 y=0.577 z=2.4 w=0.6 h=0.754 d=0.44 al=cspw
 call lg_box x=6.36 y=1.12 z=2.4 w=0.08 h=0.2 d=0.2 al=cpulle2
 call lg_box x=4.6 y=1.22 z=2.4 w=0.34 h=0.34 d=0.34 al=cballe2 tilt=0 yaw=0
 call lg_box x=4.6 y=1.22 z=2.4 w=0.34 h=0.34 d=0.34 al=cballe2 tilt=30 yaw=30
@@ -3099,4 +3083,20 @@ call lg_paint al=csple0 c=#ffffff
 call lg_paint al=csple1 c=#ffffff
 call lg_paint al=csple2 c=#ffffff
 # --- end for two ---
+# hanging rocks
+clear at -73.4 95.7 r=1.2 all only=^TP_SmallRock03\b
+clear at 92.1 -51.5 r=1.2 all only=^TP_SmallRock03\b
+clear at 35.8 106.3 r=1.2 all only=^TP_SmallRock03\b
+clear at 50.8 -28.3 r=1.2 all only=^TP_BigRock03\b
+clear at -1.2 21.2 r=1.2 all only=^TP_BigRock03\b
+clear at 94.7 -27.7 r=1.2 all only=^TP_BigRock03\b
+clear at -54.1 85.3 r=1.2 all only=^TP_BigRock03\b
+clear at -46.2 -70.8 r=1.2 all only=^TP_BigRock03\b
+clear at -94.2 79.4 r=1.2 all only=^TP_BigRock02\b
+clear at 49.0 45.7 r=1.2 all only=^Pickup_Landmark_Flower_Blue\b
+# zipline paths
+clear from -22.1 -51.7 to 9.1 -52.0 r=0.6 all body only=Tree(?!Log|_Stump)
+clear from 15.3 4.4 to -0.3 -12.9 r=0.6 all body only=Tree(?!Log|_Stump)
+# edge trees
+clear at 22.07 -16.99 r=1.5 all only=TP_PineTreeSnowy
 save Yesterday's Winter

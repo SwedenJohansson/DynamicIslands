@@ -866,6 +866,8 @@ prop nest2 loot.refill=0
 loot nest2 Egg*2;Feather*5;Nail*8;Glass*1
 push at 6 30 h=23.12
 call lg_box y=0 z=0 w=0.9 h=0.14 d=11 al=tblue
+call lg_box y=-0.55 z=4.9 w=1.28 h=0.96 d=0.5 al=lgpole
+call lg_box y=-1.1 z=3.7 w=1.28 h=2.06 d=0.4 al=lgpole
 call lg_box y=0.35 x=-0.6 z=4.4 w=0.08 h=0.9 d=2 al=lgpole
 call lg_box y=0.35 x=0.6 z=4.4 w=0.08 h=0.9 d=2 al=lgpole
 pop
