@@ -1130,10 +1130,11 @@ namespace DynamicIslands.Editor
 		/// ground lies outside the caves' rock is given to face (four corners, anticlockwise from above) to be drawn as the hill. Cut finer along
 		/// the rock (SheetPiece). How many cells; 0 in the editor (no CaveGround).
 		/// </summary>
-		public static int TakeSheets(Transform island, System.Action<Vector3, Vector3, Vector3, Vector3> face)
+		/// (12-25: in steps, 0.4-0.65 s at once: over says when the frame's share is used up, done gets how many cells were taken)
+		public static System.Collections.IEnumerator TakeSheets(Transform island, System.Action<Vector3, Vector3, Vector3, Vector3> face, System.Func<bool> over, System.Action<int> done)
 		{
 			CaveGround g = island != null ? island.GetComponentInChildren<CaveGround>(true) : null;
-			if (g == null) return 0;
+			if (g == null) yield break;
 			bool backs = Physics.queriesHitBackfaces;
 			int taken = 0;
 			try
@@ -1163,6 +1164,7 @@ namespace DynamicIslands.Editor
 						for (int z = z0; z < z1; z++)
 							for (int x = x0; x < x1; x++)
 							{
+								if (over()) { bool q = Physics.queriesHitBackfaces; Physics.queriesHitBackfaces = backs; yield return null; if (land == null) yield break; Physics.queriesHitBackfaces = q; }
 								var key = new KeyValuePair<int, int>(land.GetInstanceID(), z * cells + x);
 								if (!solid[z, x])
 								{
@@ -1178,12 +1180,22 @@ namespace DynamicIslands.Editor
 								taken++;
 							}
 					}
-					if (taken > was) data.SetHoles(0, 0, solid);
-					foreach (Vector2Int c in found) SheetOutside(land, o, sx, sz, c.x, c.y, rock, roof, face);
+					if (taken > was)
+					{
+						// (read again: a hole dug while this went on stays)
+						solid = data.GetHoles(0, 0, cells, cells);
+						foreach (Vector2Int c in found) solid[c.y, c.x] = false;
+						data.SetHoles(0, 0, solid);
+					}
+					foreach (Vector2Int c in found)
+					{
+						if (over()) { bool q = Physics.queriesHitBackfaces; Physics.queriesHitBackfaces = backs; yield return null; if (land == null) yield break; Physics.queriesHitBackfaces = q; }
+						SheetOutside(land, o, sx, sz, c.x, c.y, rock, roof, face);
+					}
 				}
 			}
 			finally { Physics.queriesHitBackfaces = backs; }
-			return taken;
+			done(taken);
 		}
 
 		/// <summary>Whether some of a cell's ground stands in the piece's room, clear of its floor and its roof.</summary>

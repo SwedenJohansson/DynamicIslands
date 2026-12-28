@@ -435,9 +435,9 @@ namespace DynamicIslands.Editor
 		{
 			for (float t = 0f; den != null && !den.activeInHierarchy && t < 60f; t += 0.25f) yield return new WaitForSeconds(0.25f);
 			if (den == null || !den.activeInHierarchy) yield break;
-			// (the hill over the caves is built a second after the island: wait for it, it is what covers the wall's top)
+			// (the hill over the caves is built after the island, a little each frame: wait until it is done, it is what covers the wall's top)
 			CaveMountain m = den.transform.parent != null ? den.transform.parent.GetComponent<CaveMountain>() : null;
-			for (float t = 0f; m != null && m.transform.Find(CaveMountain.SkinName) == null && t < 15f; t += 0.25f) yield return new WaitForSeconds(0.25f);
+			for (float t = 0f; m != null && m.Pending && t < 120f; t += 0.25f) yield return new WaitForSeconds(0.25f);
 			yield return null;
 			if (den == null) yield break;
 			try { PlugClip(den); }
@@ -613,12 +613,29 @@ namespace DynamicIslands.Editor
 			// them - walled before the hill, all the cells by the hill passed as open air, and The Abyss's wall came out
 			// different from one load to the next - fix1107)
 			CaveMountain over = den != null ? den.GetComponentInParent<CaveMountain>() : null;
-			for (float t = 0f; over != null && over.Pending && t < 60f; t += 0.25f) yield return new WaitForSeconds(0.25f);
+			for (float t = 0f; over != null && over.Pending && t < 120f; t += 0.25f) yield return new WaitForSeconds(0.25f);
 			if (den == null || !den.activeInHierarchy) yield break;
+			var watch = System.Diagnostics.Stopwatch.StartNew();
+			int cleaned = GC.CollectionCount(0);
+			try { PlugOpening(den, CaveMountain.OverMeasured(den.transform, Room).x); }
+			catch (Exception x) { Debug.LogWarning("[CUSTOM ISLANDS] Walling a den's mouth failed: " + x.Message); yield break; }
+			if (watch.ElapsedMilliseconds > 200) Debug.Log("[CUSTOM ISLANDS] Walling a den's mouth took " + watch.ElapsedMilliseconds + " ms, " + (GC.CollectionCount(0) - cleaned) + " memory clean-up(s) in it");
+			// (its colour a little each frame - 12-25: 0.4 s at once for every den, more for the first)
+			yield return null;
+			IEnumerator tint = TintWallSteps(den, null);
+			int step = 0;
+			while (true) // (to its end though the den goes: it lets its camera and picture go there)
+			{
+				step++;
+				watch.Restart(); cleaned = GC.CollectionCount(0);
+				try { if (!tint.MoveNext()) break; }
+				catch (Exception x) { Debug.LogWarning("[CUSTOM ISLANDS] Colouring a den's wall failed: " + x.Message); break; }
+				if (watch.ElapsedMilliseconds > 200) Debug.Log("[CUSTOM ISLANDS] Colouring a den's wall: step " + step + " took " + watch.ElapsedMilliseconds + " ms, " + (GC.CollectionCount(0) - cleaned) + " memory clean-up(s) in it");
+				yield return null;
+			}
+			if (den == null) yield break;
 			try
 			{
-				PlugOpening(den, CaveMountain.OverMeasured(den.transform, Room).x);
-				TintWall(den, props);
 				// (its outside as the hill over the den, when the hill is already there; else the hill does it once built)
 				CaveMountain hill = den.GetComponentInParent<CaveMountain>();
 				if (hill != null && hill.Skin != null) WallLikeHill(den, hill.Skin);
@@ -654,27 +671,37 @@ namespace DynamicIslands.Editor
 		/// </summary>
 		public static Color TintWall(GameObject den, IDictionary<string, string> props)
 		{
+			Color factor = Color.white;
+			for (IEnumerator e = TintWallSteps(den, f => factor = f); e.MoveNext(); ) { }
+			return factor;
+		}
+
+		/// <summary>TintWall in small steps, one a frame (PlugOpeningLater).</summary>
+		static IEnumerator TintWallSteps(GameObject den, Action<Color> done)
+		{
 			Transform plug = den != null ? den.transform.Find(PlugName) : null;
 			MeshRenderer wr = plug != null ? plug.GetComponent<MeshRenderer>() : null;
-			if (wr == null) return Color.white;
-			Color factor = Color.white, shell, wall = Color.white, after = Color.white;
-			bool matched = LitColour(DenShell(den), out shell) && LitColour(new Renderer[] { wr }, out wall);
-			if (matched)
+			if (wr == null) yield break;
+			Color? shell = null, wall = null;
+			for (IEnumerator e = LitColourSteps(DenShell(den), x => shell = x); e.MoveNext(); ) yield return null;
+			if (shell != null) for (IEnumerator e = LitColourSteps(new Renderer[] { wr }, x => wall = x); e.MoveNext(); ) yield return null;
+			if (wr == null) yield break;
+			Color factor = Color.white;
+			if (shell != null && wall != null)
 			{
 				Func<float, float, float> ratio = (s, r) => Mathf.Clamp(s / Mathf.Max(0.02f, r), 0.1f, 4f);
-				factor = new Color(ratio(shell.r, wall.r), ratio(shell.g, wall.g), ratio(shell.b, wall.b), 1f);
+				factor = new Color(ratio(shell.Value.r, wall.Value.r), ratio(shell.Value.g, wall.Value.g), ratio(shell.Value.b, wall.Value.b), 1f);
 			}
 			if (factor != Color.white)
 			{
-				CaveMountain.TintRockTextures(wr, factor);
-				Transform outT = plug.Find(PlugOutName);
+				for (IEnumerator e = CaveMountain.TintRockSteps(wr, factor); e.MoveNext(); ) yield return null;
+				Transform outT = plug != null ? plug.Find(PlugOutName) : null;
 				MeshRenderer or = outT != null ? outT.GetComponent<MeshRenderer>() : null;
-				if (or != null && or.GetComponent<HillWall>() == null) CaveMountain.TintRockTextures(or, factor);
+				if (or != null && or.GetComponent<HillWall>() == null) CaveMountain.TintRockTextures(or, factor); // (the same copies, made above)
 			}
-			bool reread = matched && LitColour(new Renderer[] { wr }, out after);
-			Debug.Log("[CUSTOM ISLANDS] Den's wall coloured as its shell: " + (matched ? "shell " + shell.ToString("0.00") + ", wall " + wall.ToString("0.00") : "colours not read")
-				+ ", factor " + factor.ToString("0.00") + (reread ? ", wall now " + after.ToString("0.00") : ""));
-			return factor;
+			Debug.Log("[CUSTOM ISLANDS] Den's wall coloured as its shell: " + (shell != null && wall != null ? "shell " + shell.Value.ToString("0.00") + ", wall " + wall.Value.ToString("0.00") : "colours not read")
+				+ ", factor " + factor.ToString("0.00"));
+			if (done != null) done(factor);
 		}
 
 		/// <summary>How far the last WallLikeHill turned its wall's outside faces toward the hill's slope, degrees (log, tests).</summary>
@@ -1089,12 +1116,20 @@ namespace DynamicIslands.Editor
 		/// </summary>
 		public static int FramesLikeHill(GameObject piece, MeshRenderer skin)
 		{
-			if (piece == null || skin == null || skin.sharedMaterial == null) return 0;
+			int done = 0;
+			for (IEnumerator e = FramesLikeHillSteps(piece, skin, () => false, x => done += x); e.MoveNext(); ) { }
+			return done;
+		}
+
+		/// <summary>FramesLikeHill a little each frame: over says when the frame's share is used up, found gets how many frames it drew.</summary>
+		internal static IEnumerator FramesLikeHillSteps(GameObject piece, MeshRenderer skin, Func<bool> over, Action<int> found)
+		{
+			if (piece == null || skin == null || skin.sharedMaterial == null) yield break;
 			int done = 0;
 			liftLand = null; liftSolid = null; // (the ground's holes read fresh: a dig may have cut it since)
-			foreach (Transform c in piece.transform)
+			foreach (Transform c in piece.transform.Cast<Transform>().ToArray())
 			{
-				if (c.name != MouthName) continue;
+				if (c == null || c.name != MouthName) continue;
 				MeshRenderer r = c.GetComponent<MeshRenderer>();
 				MeshFilter mf = c.GetComponent<MeshFilter>();
 				if (r == null || mf == null || mf.sharedMesh == null || r.GetComponent<HillWall>() != null) continue;
@@ -1124,6 +1159,7 @@ namespace DynamicIslands.Editor
 				var laid = new bool[mv.Length];
 				for (int i = 0; i < mv.Length; i++)
 				{
+					if ((i & 15) == 0 && over()) yield return null;
 					Vector3 was = wv[i];
 					wv[i] = OnGround(was, hasN ? c.TransformDirection(mn[i]) : Vector3.zero, wn[i], FrameCover, out gn[i]);
 					laid[i] = gn[i] != Vector3.zero;
@@ -1138,6 +1174,7 @@ namespace DynamicIslands.Editor
 					for (int i = 0; i < mv.Length; i++)
 					{
 						if (!next[i]) continue;
+						if (over()) yield return null;
 						Vector3 back = c.TransformPoint(mv[i]);
 						Vector3 moved = OnGround(back, hasN ? c.TransformDirection(mn[i]) : Vector3.zero, wn[i], FrameCoverNext, out gn[i]);
 						if (gn[i] == Vector3.zero) continue;
@@ -1147,12 +1184,17 @@ namespace DynamicIslands.Editor
 				}
 				// (11-21 cv45: and the ground under its faces let down off them - Sinkmarket's cutting walls 1 cm behind its mouth's
 				// side walls showed through as a dark sawtooth)
+				if (over()) yield return null;
+				var sinking = System.Diagnostics.Stopwatch.StartNew();
 				GroundSunkUnderFrames += SinkGroundUnder(wv, st, up);
+				if (sinking.ElapsedMilliseconds > 200) Debug.Log("[CUSTOM ISLANDS] Letting the ground down under a tunnel's mouth took " + sinking.ElapsedMilliseconds + " ms");
+				if (over()) yield return null;
 				// (11-21 cv47: and any point still just under the ground after that lifted onto it - 12 of Sinkmarket Floor's showed
 				// through its frame, CIFrameSunk)
 				for (int i = 0; i < mv.Length; i++)
 				{
 					float g; Vector3 n;
+					if ((i & 63) == 0 && over()) yield return null;
 					if (!up[i] || !FrameLiftable(wv[i], out g, out n)) continue;
 					wv[i] = OnGround(wv[i], Vector3.zero, Vector3.zero, 0f, out gn[i], FrameOverRelift);
 					FrameRelifted++;
@@ -1162,30 +1204,35 @@ namespace DynamicIslands.Editor
 				// black dashes where it faced away from the light)
 				// (11-21 cv54: which points were tucked kept on the frame - CIFrameSunk and CIFrameRim read them, not guessed again from
 				// the finished mesh: the tuck lowers the rim, and the guess lost 897 of Overpass Shoal's, 1104 of Sinkmarket Floor's)
-				bool[] tucked = TuckRim(wv, st, new bool[mv.Length]);
+				if (over()) yield return null;
+				var tucked = new bool[mv.Length];
+				for (IEnumerator e = TuckRimSteps(wv, st, tucked, over); e.MoveNext(); ) yield return null;
 				// (11-21 cv56: and a point the tuck left just under the ground on a face it turned up lifted onto it, then tucked
 				// again where that makes a rim - 1 of Overpass Shoal's and Sinkmarket Floor's each showed through, CIFrameSunk)
 				// (11-26 islandfix: 6 rounds, the tuck 16 passes, not 3 and 6 - Sinkmarket Floor's hilltop rim still had 0.78 m of
 				// strips 11 cm out with their third point tucked, CIFrameRim; each stops once nothing more moves)
 				for (int round = 0; round < 6; round++)
 				{
+					if (over()) yield return null;
 					bool[] up2 = FrameUpPoints(wv, st);
 					int lifted = 0;
 					for (int i = 0; i < mv.Length; i++)
 					{
 						float g; Vector3 n;
+						if ((i & 63) == 0 && over()) yield return null;
 						if (tucked[i] || !up2[i] || !FrameLiftable(wv[i], out g, out n)) continue;
 						wv[i] = OnGround(wv[i], Vector3.zero, Vector3.zero, 0f, out gn[i], FrameOverRelift);
 						FrameRelifted++; lifted++;
 					}
 					if (lifted == 0) break;
-					TuckRim(wv, st, tucked);
+					for (IEnumerator e = TuckRimSteps(wv, st, tucked, over); e.MoveNext(); ) yield return null;
 				}
 				// (11-28 isl_l: and the ground under the faces turned up let down again - the points lifted onto it after the first
 				// pass laid their faces 1-3 cm over it, 38 rays on Sinkmarket Floor's legs, CIFrameRing; the rim kept under it)
 				// (11-28 smring: not again - the second pass, the rim kept, put the ground back on the faces: 451 rays met it in
 				// Sinkmarket Floor's frame, and its rim stood 15 cm out on 1.23 m, CIFrameRim)
 				// GroundSunkUnderFrames += SinkGroundUnder(wv, st, FrameUpPoints(wv, st), tucked);
+				if (over()) yield return null;
 				var rimOut = new List<bool>(st.Length);
 				var nv =new List<Vector3>(st.Length); var nn = new List<Vector3>(st.Length); var nu = new List<Vector2>(st.Length); var tri = new List<int>(st.Length);
 				for (int t = 0; t + 2 < st.Length; t += 3)
@@ -1236,7 +1283,9 @@ namespace DynamicIslands.Editor
 				DigTunnel.SideRockOnly(r, 0);
 				r.gameObject.AddComponent<HillWall>().Rim = rimOut.ToArray();
 				done++;
+				if (over()) yield return null;
 			}
+			if (skin == null) yield break;
 			// (11-21 cv54: and the open floor's sand skirt let go - the frame drawn as the hill lies over the floor's edge it hid, and
 			// the strip, baked in the ground's look, lay on the frame's rock apron as a flat golden plate, Sinkmarket Floor play_cvp_smo)
 			if (done > 0)
@@ -1279,7 +1328,7 @@ namespace DynamicIslands.Editor
 				}
 				CaveLit.Mark(piece);
 			}
-			return done;
+			found(done);
 		}
 		/// <summary>Mouth frame points lifted onto the ground after SinkGroundUnder (FramesLikeHill), all islands since Raft started.</summary>
 		public static int FrameRelifted;
@@ -1336,8 +1385,10 @@ namespace DynamicIslands.Editor
 						l.Add(t);
 					}
 			}
-			for (int v = 0; v < w.Length; v++)
-				if (up[v] && FrameInSlab(w, st, grid, v)) { up[v] = false; FramePointsInSlab++; }
+			// (every point on its own, only numbers read: on all cores - 12-25, up to 1.4 s a time on Shelter Atoll, up to 7 times a mouth)
+			int inside = 0;
+			System.Threading.Tasks.Parallel.For(0, w.Length, v => { if (up[v] && FrameInSlab(w, st, grid, v)) { up[v] = false; System.Threading.Interlocked.Increment(ref inside); } });
+			FramePointsInSlab += inside;
 			return up;
 		}
 
@@ -1374,10 +1425,10 @@ namespace DynamicIslands.Editor
 				{
 					// (outside the face: the nearest point of its edges, across the ground, within FrameInSlabReach)
 					Vector2 q = new Vector2(p.x, p.z), best = Vector2.zero; float bestD = float.MaxValue;
-					Vector2[] cs = { new Vector2(a.x, a.z), new Vector2(b.x, b.z), new Vector2(c.x, c.z) };
+					Vector2 c0 = new Vector2(a.x, a.z), c1 = new Vector2(b.x, b.z), c2 = new Vector2(c.x, c.z); // (no array: made for millions of faces)
 					for (int e = 0; e < 3; e++)
 					{
-						Vector2 s0 = cs[e], s1 = cs[(e + 1) % 3], d = s1 - s0;
+						Vector2 s0 = e == 0 ? c0 : e == 1 ? c1 : c2, s1 = e == 0 ? c1 : e == 1 ? c2 : c0, d = s1 - s0;
 						float f = d.sqrMagnitude < 1e-10f ? 0f : Mathf.Clamp01(Vector2.Dot(q - s0, d) / d.sqrMagnitude);
 						Vector2 m = s0 + d * f; float dd = (q - m).sqrMagnitude;
 						if (dd < bestD) { bestD = dd; best = m; }
@@ -1439,7 +1490,7 @@ namespace DynamicIslands.Editor
 		/// down into the ground from there, that strip of it stood out of the ground along the frame's edge. Returns which points
 		/// were laid under (and counts them in FrameRimTucked).
 		/// </summary>
-		static bool[] TuckRim(Vector3[] wv, int[] st, bool[] tuck)
+		static IEnumerator TuckRimSteps(Vector3[] wv, int[] st, bool[] tuck, Func<bool> over)
 		{
 			// (11-21 cv56: again until no more - a point laid under turns the faces round it: a side face that lay all over the
 			// ground, or a face turned up beside the rim, then goes on down into it with its other points still 3-6 cm out, and
@@ -1452,6 +1503,7 @@ namespace DynamicIslands.Editor
 				Array.Clear(now, 0, now.Length);
 				for (int t = 0; t + 2 < st.Length; t += 3)
 				{
+					if (t % 48 == 0 && over()) yield return null;
 					if (!FrameAside(wv[st[t]], wv[st[t + 1]], wv[st[t + 2]])) continue;
 					bool solid = true; float low = float.MaxValue;
 					for (int k = 0; k < 3; k++)
@@ -1473,7 +1525,6 @@ namespace DynamicIslands.Editor
 				for (int v = 0; v < wv.Length; v++) if (now[v]) { wv[v].y = to[v]; tuck[v] = true; FrameRimTucked++; more++; }
 				if (more == 0) break;
 			}
-			return tuck;
 		}
 
 		/// <summary>The most passes TuckRim makes (each pass the faces turned by the last one's points).</summary>
@@ -2055,22 +2106,30 @@ namespace DynamicIslands.Editor
 		/// </summary>
 		public static bool LitColour(Renderer[] rs, out Color colour, bool sidesOnly = false, Vector3[] from = null)
 		{
-			colour = Color.white;
+			Color? got = null;
+			for (IEnumerator e = LitColourSteps(rs, x => got = x, sidesOnly, from); e.MoveNext(); ) { }
+			colour = got ?? Color.white;
+			return got != null;
+		}
+
+		/// <summary>LitColour, one side a step; done is given the colour, or not called when it could not be read.</summary>
+		static IEnumerator LitColourSteps(Renderer[] rs, Action<Color> done, bool sidesOnly = false, Vector3[] from = null)
+		{
 			rs = rs != null ? rs.Where(r => r != null).ToArray() : new Renderer[0];
-			if (rs.Length == 0) return false;
+			if (rs.Length == 0) yield break;
 			int layer = -1;
 			for (int i = 31; i >= 8 && layer < 0; i--) if (string.IsNullOrEmpty(LayerMask.LayerToName(i))) layer = i;
-			if (layer < 0) { Debug.Log("[CUSTOM ISLANDS] Lit colour: no free layer"); return false; }
+			if (layer < 0) { Debug.Log("[CUSTOM ISLANDS] Lit colour: no free layer"); yield break; }
 			Bounds b = rs[0].bounds;
 			foreach (Renderer r in rs) b.Encapsulate(r.bounds);
 			float ext = Mathf.Max(0.5f, b.extents.magnitude);
 			const int size = 96;
 			RenderTexture rt = RenderTexture.GetTemporary(size, size, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
-			RenderTexture prev = RenderTexture.active;
 			var read = new Texture2D(size, size, TextureFormat.RGBA32, false);
-			var layers = rs.Select(r => r.gameObject.layer).ToArray();
-			bool fog = RenderSettings.fog;
 			var go = new GameObject("CI lit colour");
+			Color sum = Color.clear;
+			int n = 0;
+			bool ok = true;
 			try
 			{
 				Camera cam = go.AddComponent<Camera>();
@@ -2085,27 +2144,47 @@ namespace DynamicIslands.Editor
 				cam.allowHDR = false;
 				cam.allowMSAA = false;
 				cam.targetTexture = rt;
-				foreach (Renderer r in rs) r.gameObject.layer = layer;
-				RenderSettings.fog = false;
-				Color sum = Color.clear;
-				int n = 0;
 				foreach (Vector3 dir in from != null ? from : sidesOnly ? new[] { Vector3.forward, Vector3.back, Vector3.left, Vector3.right } : new[] { Vector3.forward, Vector3.back, Vector3.left, Vector3.right, Vector3.down })
 				{
-					go.transform.SetPositionAndRotation(b.center - dir * ext * 2f, Quaternion.LookRotation(dir, Mathf.Abs(dir.y) > 0.9f ? Vector3.forward : Vector3.up));
-					cam.Render();
-					RenderTexture.active = rt;
-					read.ReadPixels(new Rect(0, 0, size, size), 0, 0);
-					read.Apply();
-					foreach (Color c in read.GetPixels())
-					{
-						if (c.r > 0.9f && c.g < 0.1f && c.b > 0.9f) continue; // (the key: nothing drawn there)
-						sum += c; n++;
-					}
+					ok = go != null && LitSide(cam, rs, layer, rt, read, b.center - dir * ext * 2f, dir, ref sum, ref n);
+					if (!ok) break;
+					yield return null;
 				}
-				if (n < 50) { Debug.Log("[CUSTOM ISLANDS] Lit colour: only " + n + " pixels drawn"); return false; }
-				colour = sum / n;
-				colour.a = 1f;
-				if (colour.maxColorComponent < 0.01f) { Debug.Log("[CUSTOM ISLANDS] Lit colour: drawn black"); colour = Color.white; return false; }
+			}
+			finally
+			{
+				RenderTexture.ReleaseTemporary(rt);
+				UnityEngine.Object.Destroy(read);
+				if (go != null) UnityEngine.Object.Destroy(go);
+			}
+			if (!ok) yield break;
+			if (n < 50) { Debug.Log("[CUSTOM ISLANDS] Lit colour: only " + n + " pixels drawn"); yield break; }
+			Color colour = sum / n;
+			colour.a = 1f;
+			if (colour.maxColorComponent < 0.01f) { Debug.Log("[CUSTOM ISLANDS] Lit colour: drawn black"); yield break; }
+			done(colour);
+		}
+
+		/// <summary>One side drawn and its pixels added up; the renderers' layers and the fog as they were again after it.</summary>
+		static bool LitSide(Camera cam, Renderer[] rs, int layer, RenderTexture rt, Texture2D read, Vector3 at, Vector3 dir, ref Color sum, ref int n)
+		{
+			RenderTexture prev = RenderTexture.active;
+			var layers = rs.Select(r => r != null ? r.gameObject.layer : 0).ToArray();
+			bool fog = RenderSettings.fog;
+			try
+			{
+				foreach (Renderer r in rs) if (r != null) r.gameObject.layer = layer;
+				RenderSettings.fog = false;
+				cam.transform.SetPositionAndRotation(at, Quaternion.LookRotation(dir, Mathf.Abs(dir.y) > 0.9f ? Vector3.forward : Vector3.up));
+				cam.Render();
+				RenderTexture.active = rt;
+				read.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0);
+				read.Apply();
+				foreach (Color c in read.GetPixels())
+				{
+					if (c.r > 0.9f && c.g < 0.1f && c.b > 0.9f) continue; // (the key: nothing drawn there)
+					sum += c; n++;
+				}
 				return true;
 			}
 			catch (Exception x) { Debug.LogWarning("[CUSTOM ISLANDS] Lit colour could not be read: " + x.Message); return false; }
@@ -2114,9 +2193,6 @@ namespace DynamicIslands.Editor
 				for (int i = 0; i < rs.Length; i++) if (rs[i] != null) rs[i].gameObject.layer = layers[i];
 				RenderSettings.fog = fog;
 				RenderTexture.active = prev;
-				RenderTexture.ReleaseTemporary(rt);
-				UnityEngine.Object.Destroy(read);
-				UnityEngine.Object.Destroy(go);
 			}
 		}
 
