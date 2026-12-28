@@ -15,6 +15,7 @@ namespace DynamicIslands.Editor
 	/// most of the screen for a second, with a scream of two seconds. Each machine watches its own player, so only that player sees and hears it - once per player and
 	/// area, also after the world is loaded again (QuestRewards keeps it per world and player on their own computer). In the
 	/// editor's Test it is ready again on every start.
+	/// It can also be the scream alone (ScreamOnlyProp: the ghost rafts' has no picture).
 	/// In the .island file it is a sound zone without a sound (NameInFile): a version of the mod that doesn't know it loads
 	/// that and does nothing, where an unknown object would tell its players that something is missing.
 	/// </summary>
@@ -22,6 +23,8 @@ namespace DynamicIslands.Editor
 	{
 		/// <summary>Which picture (Pictures); every scare picture area has it, that is how the file tells it from a sound zone.</summary>
 		public const string PictureProp = "scare.picture";
+		/// <summary>"1": the picture's scream is heard, the picture itself isn't shown.</summary>
+		public const string ScreamOnlyProp = "scare.screamonly";
 		public const float DefaultRadius = 4f;
 
 		/// <summary>The pictures: id (also the files scare\id.jpg and scare\id.wav) and the name builders see. Append only: islands hold the id.</summary>
@@ -34,6 +37,7 @@ namespace DynamicIslands.Editor
 		};
 
 		public string Picture = "mask";
+		public bool ScreamOnly;
 		public float Radius = DefaultRadius;
 		/// <summary>Its place on its island in whole metres: the same area when the island's objects are numbered anew.</summary>
 		string place = "";
@@ -71,6 +75,8 @@ namespace DynamicIslands.Editor
 		}
 
 		public static string LabelOf(string id) { return Pictures.Where(k => k.Key == id).Select(k => k.Value).FirstOrDefault() ?? id; }
+
+		public static bool ScreamOnlyOf(IDictionary<string, string> p) { return ObjectProps.GetBool(p, ScreamOnlyProp, false); }
 
 		public static float RadiusOf(IDictionary<string, string> p) { return Mathf.Clamp(ObjectProps.GetFloat(p, ObjectProps.ZoneRadius, DefaultRadius), ObjectProps.MinZoneRadius, ObjectProps.MaxZoneRadius); }
 
@@ -123,8 +129,9 @@ namespace DynamicIslands.Editor
 			Picture = PictureOf(p);
 			if (!asked.Equals(Picture, StringComparison.OrdinalIgnoreCase)) Debug.LogWarning("[CUSTOM ISLANDS] Scare picture '" + asked + "' is not one of this version's: " + Picture + " is shown");
 			Radius = RadiusOf(p);
+			ScreamOnly = ScreamOnlyOf(p);
 			place = string.Join(",", new[] { position.x, position.y, position.z }.Select(v => Mathf.RoundToInt(v).ToString(CultureInfo.InvariantCulture)).ToArray());
-			TextureOf(Picture); // (read now: read as the player walks in, it held the game up just before the fright)
+			if (!ScreamOnly) TextureOf(Picture); // (read now: read as the player walks in, it held the game up just before the fright)
 			ScareScream.Load(Picture);
 		}
 
@@ -141,11 +148,13 @@ namespace DynamicIslands.Editor
 			bool test = IslandTest.Testing;
 			if (!test && QuestRewards.HasSeen(Key)) { seen = true; return; }
 			// (dead, in a menu, reading, or another one on screen: it waits, and comes while the player is still inside)
-			if (ScareScreen.Showing || !ScareScreen.Clear(player) || !ScareScreen.Show(Picture)) return;
+			if (ScareScreen.Showing || !ScareScreen.Clear(player)) return;
+			if (ScreamOnly) { if (ScareScream.Playing) return; ScareScream.Play(Picture); }
+			else if (!ScareScreen.Show(Picture)) return;
 			seen = true;
 			shownAt = Time.realtimeSinceStartup;
 			if (!test) QuestRewards.MarkSeen(Key);
-			Debug.Log("[CUSTOM ISLANDS] Scare picture '" + Picture + "' shown to this player" + (test ? " (test)" : ""));
+			Debug.Log("[CUSTOM ISLANDS] " + (ScreamOnly ? "Scream '" + Picture + "' played" : "Scare picture '" + Picture + "' shown") + " to this player" + (test ? " (test)" : ""));
 			if (Shown != null) try { Shown(this); } catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Scare picture listener: " + e.Message); }
 		}
 
