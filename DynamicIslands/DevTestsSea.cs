@@ -579,7 +579,9 @@ namespace DynamicIslands
 						Vector2 stand = shape.Clamp(SeaFlat(shape, near));
 						stand = Vector2.MoveTowards(stand, shape.Middle, 0.35f);
 						Vector3 aim = new Vector3(near.x, near.y, near.z);
-						float d = (aim - me.CameraTransform.position).magnitude;
+						// (from the eyes of a player standing there, not from where the test left them: the middle of a big raft is out of reach of everything)
+						Vector3 eyes = shape.World(stand, 0f) + Vector3.up * (1.1f + me.CameraTransform.position.y - me.transform.position.y);
+						float d = (aim - eyes).magnitude;
 						if (!arrows)
 						{
 							if (d - near.w > 4.5f) continue;
