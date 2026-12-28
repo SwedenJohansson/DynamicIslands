@@ -1638,12 +1638,12 @@ place Placeable_Mug - at -12.2 7.15 y=0.56 yaw=0
 place Bowl_02 - at -11.62 7.15 y=1.16 yaw=0
 place WBottle_01 - at -11.04 7.15 y=1.76 yaw=0
 place Bowl_01 - at -10.46 7.15 y=0.56 yaw=0
-place Bottles_01 - at -9.88 7.15 y=1.16 yaw=0
+place WBottle_02 - at -9.88 7.15 y=1.16 yaw=0
 place Placeable_Mug - at -9.3 7.15 y=1.76 yaw=0
 place Bowl_02 - at -8.72 7.15 y=0.56 yaw=0
 place WBottle_01 - at -8.14 7.15 y=1.16 yaw=0
 place Bowl_01 - at -7.56 7.15 y=1.76 yaw=0
-place Bottles_01 - at -6.98 7.15 y=0.56 yaw=0
+place WBottle_02 - at -6.98 7.15 y=0.56 yaw=0
 place Loot_ChestSmall preserves at -12.6 6.2 y=0.1 yaw=90
 loot preserves Berries_Red*6;Watermelon*1;Pineapple*1;Mango*2
 prop preserves note.title=Mrs. Marsh's Preserves
