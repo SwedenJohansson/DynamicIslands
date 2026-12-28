@@ -137,6 +137,8 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   round it, a metre and more above the snow. They follow its real shape now.
 - **Fixed: leaning rocks that stood a little in the air** (builders): set down on the ground, a rock with a lean of its own rests
   on its real lowest point, in the editor and in recipes.
+- **Fixed: things on the head start raft could hang a few centimetres over the planks**, more so when the raft was
+  rocking while it was built. Rescued survivors stand right on the planks too.
 - **Fixed: the head start raft's Receiver didn't work** (players): from level 3 up it stood on the deck, where Raft's Receiver
   only shows its height warning. It now stands on a second floor over the back of the raft, with its 3 antennas, a rope fence
   and stairs up. New worlds get it; on a raft you already have, move the Receiver and the antennas one floor up.

@@ -314,18 +314,10 @@ namespace DynamicIslands.Editor
 
 		static Vector2Int CellOf(Vector3 local, Vector3 o) { return new Vector2Int(Mathf.RoundToInt((local.x - o.x) / Cell), Mathf.RoundToInt((local.z - o.z) / Cell)); }
 
-		/// <summary>The foundation's walking surface, in the raft's space (its solid colliders' top; 0.6 above it without).</summary>
-		internal static float FoundationTop(Block f, Raft raft)
-		{
-			float best = float.MinValue;
-			foreach (Collider c in f.GetComponentsInChildren<Collider>())
-			{
-				if (c == null || c.isTrigger || !c.enabled) continue;
-				Vector3 t = raft.transform.InverseTransformPoint(new Vector3(c.bounds.center.x, c.bounds.max.y, c.bounds.center.z));
-				if (t.y > best) best = t.y;
-			}
-			return best > float.MinValue ? best : f.transform.localPosition.y + 0.6f;
-		}
+		/// <summary>Where Raft stands a thing on this foundation, in the raft's space: 1 mm over the block's own pivot (measured on
+		/// things put down by hand, CITrophyHand, 12-29). Not the colliders' box: on a raft that tilts in the waves its top swayed
+		/// up to 6 cm over the planks, and the things hung there.</summary>
+		internal static float FoundationTop(Block f, Raft raft) { return f.transform.localPosition.y + 0.001f; }
 
 		static Block Place(Network_Player player, Item_Base item, Vector3 local, float turn)
 		{

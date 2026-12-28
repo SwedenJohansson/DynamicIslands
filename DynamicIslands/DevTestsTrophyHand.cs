@@ -83,6 +83,7 @@ namespace DynamicIslands
 						realClickFrame = -1; realAim = null; yield return new WaitForSecondsRealtime(0.3f);
 						if (made == null) { TrophyCheck(false, who + ": the click placed nothing (" + found[1] + ")"); into.Reset(); continue; }
 						TrophyCheck(made.buildableItem == item && Mathf.Abs(Mathf.DeltaAngle(made.transform.localEulerAngles.y, a1)) < 1f, who + ": placed, turned as it was held (" + made.transform.localEulerAngles.y.ToString("0") + ")");
+						if (!onTable) Log("  " + who + " stands " + (made.transform.localPosition.y - floors[0].transform.localPosition.y).ToString("F3") + " m over the foundation's pivot (the deck a player walks on: " + (HeadStart.FoundationTop(floors[0], raft) - floors[0].transform.localPosition.y).ToString("F3") + ")");
 						if (onTable) TrophyCheck(made.transform.position.y > table.transform.position.y + 0.3f, who + ": it stands on top");
 						TrophyCheck(me.Inventory.GetItemCount(item.UniqueName) == had, who + ": used up from the hotbar");
 						if (table == null && tableItem != null)
