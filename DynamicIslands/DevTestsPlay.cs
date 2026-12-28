@@ -443,6 +443,8 @@ namespace DynamicIslands
 							if (StoryBook.Count(d.Id) > 0) StoryBook.Take(d.Id, StoryBook.Count(d.Id));
 							if (IsTestWorld() && StoryBook.FoundCount(d.Id) > 0) StoryBook.ForgetForTest(d.Id); // (and its finds: a collect step counts them)
 						}
+						// (and not paid yet: a second way of playing the island in the same world was refused its quest's reward - 12-28)
+						if (!guest && IsTestWorld()) QuestRewards.ForgetIsland(island);
 						// (and empty hands in a test world: after many runs a full inventory took no more loot - 'expect item' failed)
 						if ((guest || (SaveAndLoad.CurrentGameFileName ?? "").StartsWith("CI ")) && me.Inventory != null) { NotePlayBlueprints(me); me.Inventory.Clear(); }
 						// (12-22: and whole again in a test world - the player waits in the sea while the island comes and can drown
