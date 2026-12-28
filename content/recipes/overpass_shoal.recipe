@@ -472,7 +472,6 @@ place Placeable_Chair_Basic - at -58.20 37.85 h=-3.903 sit
 place Trashcan_01 - at -58.86 38.00 h=-3.903 sit
 place TP_FileBox05 - at -62.00 38.02 h=-3.903 sit
 place Shelf_Empty_03 - at -59.79 37.59 h=-3.903 sit
-place Painting_05 - at -62.97 41.86 h=-2.703 sit yaw=270
 # derelict
 place "VG_DecorationPrefabBase_Closet Variant" - at -62.95 37.91 h=-9.903 sit yaw=270
 place Bed_Simple - at -57.77 38.72 h=-9.903 sit
@@ -487,7 +486,6 @@ place Placeable_Chair_Basic - at -61.86 37.85 h=-9.903 sit
 place TP_Moontown_Barrel02 - at -61.25 37.95 h=-9.903 sit
 place VP_MovingBox03 - at -62.47 44.31 h=-9.903 sit yaw=90
 place Shelf_Empty_02 - at -62.95 43.25 h=-9.903 sit yaw=90
-place Painting_05 - at -57.07 41.06 h=-8.703 sit yaw=90
 # derelict
 place "VG_DecorationPrefabBase_Closet Variant" - at -57.09 37.91 h=-6.903 sit yaw=90
 place Bed_Simple - at -61.82 38.27 h=-6.903 sit yaw=90
@@ -500,7 +498,6 @@ place "VG_DecorationPrefabBase_Plants_Destroyed_1 Variant" - at -62.44 44.50 h=-
 place Regular_Chair - at -58.05 37.88 h=-6.903 sit yaw=270
 place TP_FileBox05 - at -59.40 38.02 h=-6.903 sit
 place Shelf_Empty_02 - at -57.09 41.11 h=-6.903 sit yaw=270
-place Painting_05 - at -57.07 44.86 h=-5.703 sit yaw=90
 # --- end of the furniture
 clearrooms
 save Overpass Shoal

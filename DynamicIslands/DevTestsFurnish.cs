@@ -352,7 +352,7 @@ namespace DynamicIslands
 						for (int e = -1; e <= 1 && whole; e++)
 						{
 							RaycastHit? x = hit(p + Vector3.up * h + along * (e * (wide / 2f - 0.04f)), dir, 1.8f);
-							if (!x.HasValue || Vector3.Dot(x.Value.normal, -dir) < 0.94f || thing(x.Value.collider)) { whole = false; break; }
+							if (!x.HasValue || Vector3.Dot(x.Value.normal, -dir) < 0.94f || thing(x.Value.collider) || (hangs && (InnerTop(x.Value.collider.transform, holder) ?? x.Value.collider.transform).name.Contains("Window"))) { whole = false; break; } // (12-28: a wall with a window is one solid box to a ray)
 							nearest = Mathf.Min(nearest, x.Value.distance); farthest = Mathf.Max(farthest, x.Value.distance);
 						}
 					if (!whole || farthest - nearest > (hangs ? 0.04f : 0.12f)) continue;

@@ -520,5 +520,30 @@ quest done=The Director drowned the stations to keep the Stalker from the Common
 quest reward=TitaniumOre*2;Battery*1
 
 # ground, plants and leaves out of the rooms and off the bridges
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# derelict
+place Table_Common_01 - at -65.89 -49.21 h=0.097 sit yaw=90
+place WBottle_01 - at -66.03 -50.06 h=1.001 sit yaw=183
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -66.10 -48.73 h=1.001 sit yaw=101
+place Table_Common_01 - at -66.89 -45.96 h=0.097 sit
+place WBottle_01 - at -66.11 -45.79 h=1.001 sit yaw=260
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -66.69 -46.30 h=1.001 sit yaw=260
+# hut
+# derelict
+place Placeable_Table_Square_Small - at -65.85 -47.46 h=-5.903 sit yaw=95.2
+place WBottle_01 - at -65.89 -47.57 h=-5.288 sit yaw=184.2
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -65.63 -47.50 h=-5.288 sit yaw=355.2
+place Table_Common_01 - at -65.10 -50.29 h=-5.903 sit yaw=95.2
+place WBottle_01 - at -65.17 -50.66 h=-4.999 sit yaw=102.2
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -65.41 -49.74 h=-4.999 sit yaw=84.2
+place Placeable_Table_Square_Small - at -66.82 -47.13 h=-5.903 sit yaw=5.2
+place WBottle_01 - at -66.80 -47.20 h=-5.288 sit yaw=283.2
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -66.75 -46.92 h=-5.288 sit yaw=273.2
+# derelict
+place Table_Common_01 - at -66.59 -50.20 h=-2.903 sit yaw=91.2
+place Placeable_Chair_Basic - at -65.74 -49.77 h=-2.903 sit yaw=273.2
+place WBottle_01 - at -66.67 -50.17 h=-1.999 sit yaw=358.2
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -66.87 -49.75 h=-1.999 sit yaw=193.2
+# --- end of the furniture
 clearrooms
 save Hadal Commons

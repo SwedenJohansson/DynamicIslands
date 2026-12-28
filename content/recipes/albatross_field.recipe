@@ -539,5 +539,47 @@ cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
 # (q1.16/q1.17). Boulders off the way in.)
 clear from 15 -70 to 15 -60 r=3.5 all body only=^(SmallBoulder|BigBoulder)
 
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# engine
+place Balboa_DecorationPrefabBase_Generator - at -36.01 54.93 h=4.410 sit yaw=270
+place "Balboa_DecorationPrefabBase_ElectronicCloset 1" - at -41.15 59.40 h=4.410 sit yaw=180
+place "VG_DecorationPrefabBase_BenchWithDrawers Variant" - at -42.62 59.52 h=4.410 sit
+place Placeable_FuelTank - at -36.30 57.57 h=4.410 sit yaw=270
+place "VG_DecorationPrefabBase_EmergencyGenerator Variant" - at -36.10 59.55 h=4.410 sit yaw=270
+place "VG_DecorationPrefabBase_WorkshopStorage_3 Variant" - at -37.90 54.09 h=4.410 sit yaw=180
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at -38.80 54.09 h=4.410 sit yaw=180
+place Trashcan_01 - at -39.51 54.49 h=4.410 sit
+place Placeable_BatteryCharger - at -42.85 54.65 h=4.410 sit
+# office
+place Placeable_Table_Square_Small - at -10.59 54.16 h=4.410 sit yaw=270
+place "VG_DecorationPrefabBase_DeskLamp Variant" - at -10.88 54.16 h=5.025 sit yaw=171
+place Placeable_Table_Square - at -12.95 49.80 h=4.410 sit yaw=90
+place Placeable_Bookpile - at -13.56 49.62 h=5.147 sit yaw=185
+place Placeable_Mug - at -12.40 49.89 h=5.147 sit yaw=183
+place "VP_DecorationPrefabBase_Bookshelf Filled 1" - at -15.95 53.64 h=4.410 sit yaw=180
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at -11.40 54.41 h=4.410 sit
+place "VG_DecorationPrefabBase_Billy Variant" - at -10.12 46.13 h=4.410 sit yaw=90
+place Placeable_Rug_Rectangle - at -12.45 48.30 h=4.410 sit yaw=90
+place MediumPlant3 - at -12.12 54.00 h=4.410 sit yaw=180
+place TP_FileBox01 - at -14.99 54.07 h=4.410 sit yaw=180
+place TP_FileBox02 - at -14.50 54.00 h=4.410 sit yaw=180
+place "VG_DecorationPrefabBase_BoardWithPapers Variant" - at -15.93 49.05 h=5.410 sit yaw=270
+place "VG_DecorationPrefabBase_Clock Variant" - at -10.06 47.05 h=5.910 sit yaw=90
+# living
+place Placeable_Rug_Round_Large - at -27.05 50.10 h=4.400 sit
+place VG_LoungeTable - at -27.05 50.10 h=4.400 sit yaw=90
+place Placeable_Mug - at -27.10 49.78 h=5.195 sit yaw=272
+place Placeable_Bookpile - at -26.97 50.15 h=5.195 sit yaw=101
+place Painting_Captain - at -30.90 51.35 h=5.550 sit yaw=270
+place Placeable_Rug_Round_Large - at -27.80 45.10 h=4.400 sit yaw=90
+place VG_LoungeTable - at -27.80 45.10 h=4.400 sit
+place Placeable_Mug - at -28.18 44.73 h=5.195 sit yaw=170
+place Placeable_Bookpile - at -27.80 44.93 h=5.195 sit yaw=349
+place VG_LoungeTable - at -25.55 47.35 h=4.400 sit yaw=90
+place Placeable_Mug - at -25.19 47.43 h=5.194 sit yaw=175
+place Placeable_Bookpile - at -25.78 47.06 h=5.194 sit
+place Painting_05 - at -30.90 44.85 h=5.700 sit yaw=270
+place Painting_Captain - at -26.55 52.87 h=5.550 sit
+# --- end of the furniture
 clearrooms
 save Albatross Field

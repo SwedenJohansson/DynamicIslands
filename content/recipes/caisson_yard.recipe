@@ -508,7 +508,6 @@ place Regular_Chair - at -31.98 64.13 h=-3.903 sit yaw=90
 place TP_Moontown_Barrel02 - at -31.32 64.06 h=-3.903 sit yaw=180
 place VP_MovingBox03 - at -32.47 58.58 h=-3.903 sit yaw=90
 place Shelf_Empty_02 - at -30.19 64.41 h=-3.903 sit yaw=180
-place Painting_03 - at -32.97 58.83 h=-2.703 sit yaw=270
 # derelict
 place "VG_DecorationPrefabBase_Closet Variant" - at -32.62 64.41 h=-9.903 sit
 place "VG_DecorationPrefabBase_BenchWithDrawers Variant" - at -31.27 63.99 h=-9.903 sit
@@ -522,7 +521,6 @@ place Regular_Chair - at -32.66 56.89 h=-9.903 sit
 place TP_Moontown_Barrel02 - at -32.59 55.97 h=-9.903 sit yaw=90
 place VP_MovingBox03 - at -32.47 63.21 h=-9.903 sit yaw=90
 place Shelf_Empty_02 - at -32.95 58.60 h=-9.903 sit yaw=90
-place Painting_03 - at -32.97 62.13 h=-8.703 sit yaw=270
 # derelict
 place Cabinet_01 - at -27.43 55.63 h=-6.903 sit yaw=180
 place Bed_Simple - at -32.22 56.72 h=-6.903 sit
@@ -536,6 +534,5 @@ place Regular_Chair - at -27.38 56.52 h=-6.903 sit yaw=180
 place Trashcan_01 - at -28.20 56.00 h=-6.903 sit
 place VP_MovingBox03 - at -28.96 56.07 h=-6.903 sit
 place Shelf_Empty_03 - at -27.09 58.63 h=-6.903 sit yaw=270
-place Painting_03 - at -32.97 63.13 h=-5.703 sit yaw=270
 # --- end of the furniture
 save Caisson Yard
