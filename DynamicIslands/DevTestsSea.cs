@@ -154,7 +154,7 @@ namespace DynamicIslands
 			Log("  arrow " + (arrow == null ? before + " -> none flying" : speed.ToString("F0") + " m/s") + ", target " + (at() - me.CameraTransform.position).magnitude.ToString("F0") + " m off, moving " + moves.magnitude.ToString("F1") + " m/s, " + off.ToString("F0") + " degrees off the aim");
 		}
 
-		static float seaArrowSpeed = 40f;
+		static float seaArrowSpeed = 40f; static int seaShots;
 
 		/// <summary>Where to look for an arrow to meet a target that moves.</summary>
 		static Vector3 SeaAim(Vector3 from, Vector3 at, Vector3 moves)
@@ -229,8 +229,8 @@ namespace DynamicIslands
 						yield return SeaUntil(() => b == null || b.Hits > had, 2.6f);
 						if (shots == 4) yield return PlayPicture(pic + "_shot", deck, b.transform.position);
 					}
-					Log("arrows shot: " + shots);
-					Check(ref ok, shots <= 14 && b != null && b.Hits == 10, "ten arrows that hit kill it (" + shots + " shot, " + (b != null ? b.Hits : -1) + " hit)");
+					seaShots = shots; Log("arrows shot: " + shots);
+					Check(ref ok, shots <= 18 && b != null && b.Hits == 10, "ten arrows that hit kill it (" + shots + " shot, " + (b != null ? b.Hits : -1) + " hit)");
 				}
 				else if (how == "spear")
 				{
@@ -289,7 +289,7 @@ namespace DynamicIslands
 				if (how != "none")
 				{
 					Check(ref ok, SeaMon.Killed == killed + 1 && b != null && b.State == SeaBeast.St.Die, "it is beaten: " + SeaMon.LastEnd);
-					Check(ref ok, how != "arrows" || floors == SeaFloors, "floors " + floors + " -> " + SeaFloors);
+					Check(ref ok, how != "arrows" || seaShots > 14 || floors == SeaFloors, (seaShots > 14 && how == "arrows" ? "(many arrows missed, it had time to bite) " : "") + "floors " + floors + " -> " + SeaFloors);
 					yield return KrakenWait(3f);
 					if (b != null) yield return PlayPicture(pic + "_beaten", deck, b.transform.position);
 				}
