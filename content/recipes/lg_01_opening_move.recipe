@@ -1186,7 +1186,7 @@ place Note_Sign knightsign at 15 30 ground yaw=228 sit
 note knightsign One Knight Too Many | I sent for four horses, to be the knights on the big board. Five came off the boat.\n\nThe fifth is black, and wears armour nobody gave him. When he LEAPS he comes down on the spot you stood on. So don't be there.\n\nYou needn't play it. The way up is behind you. - B.Q.
 # --- end monsters ---
 # --- the golden die (dice.py) ---
-push at -83.3 -13.6 ground yaw=24
+push at -83.3 -13.6 h=2.69 yaw=24
 call lg_box x=0 y=0.12 z=0 w=0.24 h=0.24 d=0.24 al=gdie
 call lg_disc x=0.000 y=0.241 z=0.000 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
 call lg_disc x=-0.062 y=0.241 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0

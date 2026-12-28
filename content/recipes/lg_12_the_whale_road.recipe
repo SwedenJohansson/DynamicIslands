@@ -2786,7 +2786,7 @@ place Creature_Whale whale at 0 184 h=-9 yaw=90
 prop whale creature.count=1
 # --- end monsters ---
 # --- the golden die (dice.py) ---
-push at 4.6 48.6 ground yaw=24
+push at 9.25 51.25 ground yaw=24
 call lg_box x=0 y=0.12 z=0 w=0.24 h=0.24 d=0.24 al=gdie
 call lg_disc x=0.000 y=0.241 z=0.000 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
 call lg_disc x=-0.062 y=0.241 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
