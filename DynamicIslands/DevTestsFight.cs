@@ -16,25 +16,13 @@ namespace DynamicIslands
 		const float FightSees = 0.4f, FightSwing = 1.05f, FightSalveTime = 2.5f;
 		const int FightMisses = 4;
 
-		/// <summary>One salve's health by Raft's own item.</summary>
-		static float FightSalve(string item)
+		/// <summary>What Raft's salve puts on whoever uses it: its own buff, off the hand model (Item_ApplyBuff). Null: none found.</summary>
+		static SO_Buff FightSalve(Network_Player me, string item)
 		{
-			try
-			{
-				Item_Base it = ItemManager.GetItemByName(item);
-				object eat = it != null ? Traverse.Create(it).Field("settings_consumeable").GetValue() : null;
-				if (eat == null) return 0f;
-				Traverse t = Traverse.Create(eat);
-				foreach (string f in new[] { "healthYield", "HealthYield" })
-				{
-					if (t.Field(f).FieldExists()) return t.Field(f).GetValue<float>();
-					if (t.Property(f).PropertyExists()) return t.Property(f).GetValue<float>();
-				}
-				Log("  fight: " + item + " has " + string.Join(" ", eat.GetType().GetFields((System.Reflection.BindingFlags)60).Select(x => x.Name).ToArray()));
-			}
-			catch (Exception e) { Log("  fight: " + item + ": " + e.Message); }
-			return 0f;
+			foreach (Item_ApplyBuff a in me.GetComponentsInChildren<Item_ApplyBuff>(true)) { Item_Base i = Traverse.Create(a).Field("itemToConsume").GetValue<Item_Base>(); if (i != null && i.UniqueName == item && a.buffEffect != null) return a.buffEffect; }
+			Log("  fight: no " + item + " to heal with"); return null;
 		}
+		static float FightHeals(SO_Buff b) { try { return b == null ? 0f : Mathf.Abs(Traverse.Create(b).Property("TotalDotDamage").GetValue<int>()); } catch { return 0f; } }
 
 		/// <summary>fight &lt;weapon&gt; &lt;none|leather|studded&gt; &lt;seconds&gt; [clocks=&lt;object&gt;,&lt;object&gt;] [until=&lt;object shown&gt;]</summary>
 		static IEnumerator PlayFight(Network_Player me, string[] t, Action<bool, string> result)
@@ -49,7 +37,7 @@ namespace DynamicIslands
 			GrHold(me, weapon); yield return new WaitForSeconds(0.8f);
 			MeleeWeapon held = me.GetComponentsInChildren<MeleeWeapon>(false).FirstOrDefault(w => w != null && w.isActiveAndEnabled && Traverse.Create(w).Field("damage").GetValue<int>() > 0);
 			if (held == null) { result(false, "no weapon '" + weapon + "' in the hand"); yield break; }
-			float dmg = Traverse.Create(held).Field("damage").GetValue<int>(), range = Traverse.Create(held).Field("attackRange").GetValue<float>(), salve = FightSalve("HealingSalve_Good");
+			float dmg = Traverse.Create(held).Field("damage").GetValue<int>(), range = Traverse.Create(held).Field("attackRange").GetValue<float>(), salve; SO_Buff balm = FightSalve(me, "HealingSalve_Good"); salve = FightHeals(balm); float salveAt = -99f;
 			Log("  fight: " + weapon + " " + dmg + " a blow, " + range.ToString("F1") + " m, armour " + gear + ", salve +" + salve.ToString("0") + ", runs " + pc.sprintSpeed.ToString("0.0") + " m/s");
 			Network_Host host = ComponentManager<Network_Host>.Value;
 			KeepAlive(me); Stat hp = me.Stats.stat_health; float was = hp.Value, lost = 0f, worst = 0f, start = Time.time, swing = 0f, salved = 0f, heard = 0f, note = Time.time, clockAt = -99f; int hits = 0, blows = 0, salves = 0, dodge = 0, rings = 0, downs = 0, clock = 0; bool miss = false; float seenAct = -1f;
@@ -72,8 +60,8 @@ namespace DynamicIslands
 				calm = 0f;
 				// a salve when it gets low: stands for it, away from them
 				Vector3 at = me.transform.position; MonsterBody first = near[0];
-				if (salved > 0f) { salved -= dt; if (salved <= 0f) { hp.Value = Mathf.Min(hp.Max, hp.Value + Mathf.Max(1f, salve)); was = hp.Value; salves++; } }
-				else if (v < 40f && salve > 0f) salved = FightSalveTime;
+				if (salved > 0f) { salved -= dt; if (salved <= 0f) { me.Stats.buffManager.AddBuff(balm); salveAt = Time.time; salves++; } }
+				else if (v < 60f && balm != null && Time.time - salveAt > balm.BuffDuration * 0.7f) salved = FightSalveTime;
 				// the clock that runs: only then the king can be hurt
 				CreatureSpawnPoint spot = first.Ai.GetComponentInParent<CreatureSpawnPoint>(); MonsterBody king = near.FirstOrDefault(b => FightShielded(b));
 				Vector3 go = Vector3.zero;
