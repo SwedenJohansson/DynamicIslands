@@ -13,7 +13,7 @@ namespace DynamicIslands.Editor
 	///   - Normally the sea's haze (Raft's sky fog) comes HazeFactor (~30 %) closer than in Raft.
 	///   - While this player looks through binoculars the fog lies BinocularsFactor (~20 %) further than Raft's own, through the
 	///     telescope (DI_Telescope) TelescopeFactor (~50 %), through Marine binoculars (DI_MarineBinoculars, an extra upgrade)
-	///     MarineFactor. Marine binoculars also lighten the view at dusk and at night, option or not (LendView: the camera's exposure).
+	///     MarineFactor. Marine binoculars also lighten the view at dusk and at night, option or not (LendView: the picture's exposure, after SkyManager's own).
 	///   - It multiplies the fog distance Raft's sky has right now (its weather's own fog, and a fog bank's), lent just while
 	///     the sky hands its values to the shaders (FogBanksSkyPatch calls Lend/Return around FogBanks'), so Raft's weather
 	///     blending never sees ours and everything is back when the binoculars are lowered. In a fog bank the haze factor
@@ -111,28 +111,28 @@ namespace DynamicIslands.Editor
 			float step = TestInstant ? 100f : Time.unscaledDeltaTime * Speed;
 			if (On) { Target = FactorFor(Looking); Factor = Mathf.MoveTowards(Factor, Target, step); }
 			NightLift = Mathf.MoveTowards(NightLift, Looking == "marine" ? 1f : 0f, step);
-			LendView(NightLift * Darkness * NightStops);
 		}
 
-		/// <summary>The camera's picture brighter by that many stops; 0 = as Raft has it.</summary>
-		static void LendView(float stops)
+		/// <summary>The picture brighter by that many stops (0 = as Raft has it), right after Raft's SkyManager set its own exposure for the
+		/// time of day: it writes it anew every frame, so what is added here is never left behind.</summary>
+		internal static void LendView(PostProcessingProfile profile)
 		{
-			if (stops < 0.01f) { GiveView(); return; }
+			float stops = NightLift * Darkness * NightStops;
+			if (stops < 0.01f || profile == null) { GiveView(); return; }
 			Camera cam = Camera.main; PostProcessingBehaviour view = cam != null ? cam.GetComponent<PostProcessingBehaviour>() : null;
-			if (view == null || view.profile == null) { GiveView(); return; }
-			if (view != lentView || view.profile != lentProfile)
+			ColorGradingModel grading = profile.colorGrading; ColorGradingModel.Settings g = grading.settings;
+			if (lentProfile == null && (!grading.enabled || (view != null && !view.enabled)))
 			{
-				GiveView();
-				lentView = view; lentProfile = view.profile; lentGrading = lentProfile.colorGrading.settings; lentGradingOn = lentProfile.colorGrading.enabled; lentViewOn = view.enabled;
+				// (a player with Raft's post effects off: only the brightness, for as long as the binoculars are up)
+				lentProfile = profile; lentGrading = g; lentGradingOn = grading.enabled; lentView = view; lentViewOn = view != null && view.enabled;
+				if (view != null) view.enabled = true;
+				grading.enabled = true;
 			}
-			ColorGradingModel.Settings g = lentGrading;
-			if (!lentGradingOn) { g = ColorGradingModel.Settings.defaultSettings; g.tonemapping.tonemapper = ColorGradingModel.Tonemapper.None; }
-			g.basic.postExposure += stops;
-			lentProfile.colorGrading.settings = g; lentProfile.colorGrading.enabled = true; if (!view.enabled) view.enabled = true;
-			Stops = stops;
+			if (lentProfile != null && !lentGradingOn) { g = ColorGradingModel.Settings.defaultSettings; g.tonemapping.tonemapper = ColorGradingModel.Tonemapper.None; }
+			g.basic.postExposure += stops; grading.settings = g; Stops = stops;
 		}
 
-		/// <summary>The camera's grading back as Raft had it.</summary>
+		/// <summary>What was lent to a player without post effects back as it was.</summary>
 		static void GiveView()
 		{
 			Stops = 0f;
@@ -205,6 +205,13 @@ namespace DynamicIslands.Editor
 			}
 			foreach (Renderer r in __instance.GetComponentsInChildren<Renderer>(true)) if (UpgradeParts.IsPart(r)) r.enabled = state;
 		}
+	}
+
+	/// <summary>Marine binoculars' night view, after Raft set the picture's own exposure for the time of day.</summary>
+	[HarmonyPatch(typeof(SkyManager), "HandleEnvironmentLight")]
+	static class FogSightExposurePatch
+	{
+		static void Postfix(PostProcessingProfile ___postProcessingProfile) { FogSight.LendView(___postProcessingProfile); }
 	}
 
 	/// <summary>How high Raft's sun stands (Marine binoculars' night view, FogSight).</summary>
