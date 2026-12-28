@@ -2893,6 +2893,11 @@ call lg_ch_W x=0.729 y=0 z=0 c=0.09 d=0.06 al=gold
 call lg_ch_O x=1.161 y=0 z=0 c=0.09 d=0.06 al=gold
 pop
 call lg_box x=0 y=1.05 z=0.84 w=0.32 h=0.3 d=0.12 al=twobell
+call lg_box x=0 y=1.05 z=0.84 w=0.32 h=0.3 d=0.12 al=twobell1
+call lg_box x=-2.725 y=0.285 z=0.55 w=0.55 h=0.67 d=0.5 al=twosack
+call lg_box x=-2.725 y=0.7 z=0.555 w=0.15 h=0.16 d=0.15 al=twosack
+call lg_box x=-1.505 y=0.515 z=0 w=0.55 h=0.67 d=0.5 al=twosackon
+call lg_box x=-1.505 y=0.93 z=0 w=0.15 h=0.16 d=0.16 al=twosackon
 place Zone_Trigger twozone at 0 0 y=0.6 yaw=0
 prop twozone obj.name=twozone
 prop twozone zone.id=twozone
@@ -2907,7 +2912,19 @@ prop twobell col.mode=box
 prop twobell beh.use=Ring the bell together
 prop twobell if.use=players|twozone|2\n!signal|g_two
 prop twobell on.use=signal||g_two\nshow|twobox\nsound||event:/exploring/obstacles/bicyclebell\nmessage||The pointer swings to the middle and stays there. SAME WEIGHT, says the scale, which is polite of it. Something drops down between the pans.
-prop twobell else.use=message||The bell only sounds with two people on the scale. The twins made this one for themselves. It holds nothing that you need.
+prop twobell else.use=message||The bell only sounds when both pans are full. One person on each will do, or one person and the sack of flour.
+prop twobell1 obj.name=twobell alone
+prop twobell1 col.mode=box
+prop twobell1 beh.hidden=1
+prop twobell1 beh.use=Ring the bell
+prop twobell1 if.use=players|twozone|1\n!signal|g_two
+prop twobell1 on.use=signal||g_two\nshow|twobox\nsound||event:/exploring/obstacles/bicyclebell\nmessage||The pointer swings to the middle and stays there. SAME WEIGHT, says the scale, which is polite of it. Something drops down between the pans.
+prop twobell1 else.use=message||It has said what it had to say.
+prop twosack obj.name=sack of flour
+prop twosack beh.use=Heave the sack onto the scale
+prop twosack on.use=hide|sack of flour\nshow|sack on the scale\nhide|twobell\nshow|twobell alone\nsound||event:/exploring/utopia/wood_putdown\nmessage||The sack sits down on the pan like an old aunt. Now there are two of you.
+prop twosackon obj.name=sack on the scale
+prop twosackon beh.hidden=1
 # --- notes -----------------------------------------------------------------------------------------------------------------
 place Note_Sign dip at -54.6 4.6 ground yaw=90 sit
 place Note_Sign birdnote at -47 57.5 ground yaw=60 sit
@@ -2932,7 +2949,7 @@ note dont2 Nothing Here Either | You have come a long way down for nothing.\n\nG
 note dip Lucky Dip | GUS HARROW dug here for a whole month. He was sure that there was gold.\n\nWe did not like to see him go home with nothing. So every night, when he was asleep, we buried something.\n\nFIVE things are still down there. Four are rubbish, and one is a MEDAL.\n\nYou want a metal detector and a shovel. Ours are in the Strongbox, under the hill.
 note birdnote Do Not Argue With the Bird | The white bird lives up here. She drops rocks on people. It is not personal.\n\nShe has been saving up as well: the chest at the back is hers. We have decided to let her think that nobody knows.
 note pennynote Penny Rock | Ring it loudly. He liked to hear it from the gate.\n\nOn a clear night you can see the whole fair from here, and the moon on the wire, and behind that the other moon.\n\nTobias sat here on his last evening. He said that from this place you could not tell which was which. Then he said: "Can you keep it for me till I'm back?"\n\nP. and P.
-note rtwo For Two | One on each pan, and then ring the bell together.\n\nFor everybody who is one person: this is the only thing at the fair that you cannot win. It has nothing in it that you need, we checked.\n\nWe go on it on our birthday. It has always said the same.
+note rtwo For Two | One on each pan, and then ring the bell together.\n\nFor everybody who is one person: put the sack of flour on the other pan. It is very good company, and it always lets you ring.\n\nWe go on it on our birthday. It has always said the same.
 prop lm_cage obj.name=Lamp
 prop lm_cage light.group=cage
 prop lm_cage light.on=1
@@ -3006,6 +3023,9 @@ call lg_paint al=chmk2 c=#ffffff
 call lg_paint al=brass c=#b8862c
 call lg_paint al=scalepan c=#b8862c
 call lg_paint al=twobell c=#e0ab2c
+call lg_paint al=twobell1 c=#e0ab2c
+call lg_paint al=twosack c=#d9cba6
+call lg_paint al=twosackon c=#d9cba6
 call lg_paint al=bet1 c=#4a4f5c
 call lg_paint al=bet2 c=#e8c832
 call lg_paint al=bet3 c=#6d8c3a
@@ -3345,7 +3365,7 @@ place Zone_Trigger csthrow at -3.3 0 y=1.2 yaw=0
 prop csthrow obj.name=the throw
 prop csthrow beh.hidden=1
 prop csthrow zone.radius=1.7
-prop csthrow zone.push=-0.30,1,0,0,13.5
+prop csthrow zone.push=-0.40,1,0,0,18.5
 call lg_box x=5.55 y=0.11 z=3.15 w=1.6 h=0.32 d=0.5 al=csbx
 call lg_box x=5.55 y=0.245 z=2.65 w=1.6 h=0.59 d=0.5 al=csbx
 call lg_box x=5.55 y=0.38 z=2.15 w=1.6 h=0.86 d=0.5 al=csbx
@@ -3360,13 +3380,13 @@ call lg_box x=5.55 y=1.13 z=-1.35 w=1.6 h=2.36 d=0.5 al=csbx
 call lg_box x=3.275 y=5.55 z=0 w=0.45 h=0.7 d=0.5 al=csack
 call lg_box x=3.275 y=5.975 z=0 w=0.15 h=0.15 d=0.16 al=csack
 call lg_box x=3.275 y=6.675 z=0 w=0.07 h=1.25 d=0.06 al=csrope
-call lg_box x=0.05 y=7.4 z=0 w=6.9 h=0.2 d=0.2 al=cspole
+call lg_box x=-0.885 y=7.4 z=-1.6 w=8.13 h=0.2 d=0.2 al=cspole
+call lg_box x=3.28 y=7.4 z=-0.8 w=0.2 h=0.2 d=1.8 al=cspole
 call lg_box x=-5.05 y=3.7 z=-1.6 w=0.2 h=7.6 d=0.2 al=cspole
-call lg_box x=-5.05 y=7.4 z=-0.8 w=0.2 h=0.2 d=1.8 al=cspole
-call lg_box x=-4.225 y=7.4 z=0 w=1.65 h=0.2 d=0.2 al=cspole
-call lg_box x=-2.99 y=4.8 z=0.55 w=0.06 h=5 d=0.06 al=csrope
-call lg_box x=-2.99 y=2.225 z=0.55 w=0.18 h=0.25 d=0.18 al=csgrip
-call lg_box x=-2.99 y=7.27 z=0.275 w=0.06 h=0.06 d=0.55 al=csrope
+call lg_box x=3.28 y=3.6 z=-1.6 w=0.2 h=7.4 d=0.2 al=cspole
+call lg_box x=-2.99 y=4.77 z=-1.05 w=0.06 h=4.94 d=0.06 al=csrope
+call lg_box x=-2.99 y=2.225 z=-1.05 w=0.18 h=0.25 d=0.18 al=csgrip
+call lg_box x=-2.99 y=7.27 z=-1.31 w=0.06 h=0.06 d=0.58 al=csrope
 prop csack obj.name=the sack
 prop csack beh.move=0,-3.3,0
 prop csack beh.moveTime=0.45
@@ -3376,27 +3396,27 @@ prop csgrip beh.use=Let go of the flour sack
 prop csgrip if.use=state|seesaw|closed\nplayers|red end|1
 prop csgrip on.use=message||Keep your knees together...\nwait|1\nopen|the sack\nwait|0.4\nsignal||flown\nopen|seesaw\nsound||event:/exploring/utopia/wood_putdown\nshow|the throw\nwait|1\nhide|the throw\nwait|2.5\nclose|seesaw\nclose|the sack
 prop csgrip else.use=message||First stand on the red end of the plank, and wait until it lies still.
-call lg_box x=-9.15 y=3 z=-1.75 w=0.22 h=6.4 d=0.22 al=cspole
-call lg_box x=-9.15 y=3 z=1.75 w=0.22 h=6.4 d=0.22 al=cspole
-call lg_box x=-5.65 y=3 z=-1.75 w=0.22 h=6.4 d=0.22 al=cspole
-call lg_box x=-5.65 y=3 z=1.75 w=0.22 h=6.4 d=0.22 al=cspole
-call lg_box x=-7.4 y=5.1 z=0 w=3.9 h=0.2 d=3.9 al=csdk
-call lg_box x=-9.25 y=6.1 z=0 w=0.1 h=0.1 d=3.5 al=cspole
-call lg_box x=-7.4 y=6.1 z=-1.8 w=3.5 h=0.1 d=0.1 al=cspole
-call lg_box x=-8.585 y=6.1 z=1.8 w=1.13 h=0.1 d=0.1 al=cspole
-call lg_box x=-8.02 y=5.675 z=1.8 w=0.1 h=0.95 d=0.1 al=cspole
-call lg_box x=-6.215 y=6.1 z=1.8 w=1.13 h=0.1 d=0.1 al=cspole
-call lg_box x=-6.78 y=5.675 z=1.8 w=0.1 h=0.95 d=0.1 al=cspole
-place Loot_Chest csch at -8.5 -0.9 y=5.22 yaw=90
+call lg_box x=-9.9 y=3 z=-1.75 w=0.22 h=6.4 d=0.22 al=cspole
+call lg_box x=-9.9 y=3 z=1.75 w=0.22 h=6.4 d=0.22 al=cspole
+call lg_box x=-6.4 y=3 z=-1.75 w=0.22 h=6.4 d=0.22 al=cspole
+call lg_box x=-6.4 y=3 z=1.75 w=0.22 h=6.4 d=0.22 al=cspole
+call lg_box x=-8.15 y=5.1 z=0 w=3.9 h=0.2 d=3.9 al=csdk
+call lg_box x=-10 y=6.1 z=0 w=0.1 h=0.1 d=3.5 al=cspole
+call lg_box x=-8.15 y=6.1 z=-1.8 w=3.5 h=0.1 d=0.1 al=cspole
+call lg_box x=-9.335 y=6.1 z=1.8 w=1.13 h=0.1 d=0.1 al=cspole
+call lg_box x=-8.77 y=5.675 z=1.8 w=0.1 h=0.95 d=0.1 al=cspole
+call lg_box x=-6.965 y=6.1 z=1.8 w=1.13 h=0.1 d=0.1 al=cspole
+call lg_box x=-7.53 y=5.675 z=1.8 w=0.1 h=0.95 d=0.1 al=cspole
+place Loot_Chest csch at -9.25 -0.9 y=5.22 yaw=90
 loot csch TradeToken*4;TitaniumOre*3;Cooked_Shark*1;Glass*4
 prop csch note.title=What Goes Up
-place Block_Ladder_Tier3 cslad0 at -7.4 2.05 y=2.8 yaw=180
-place Block_Ladder_Tier3 cslad1 at -7.4 2.05 y=0.38 yaw=180
+place Block_Ladder_Tier3 cslad0 at -8.15 2.05 y=2.8 yaw=180
+place Block_Ladder_Tier3 cslad1 at -8.15 2.05 y=0.38 yaw=180
 prop cslad0 obj.name=the ladder down
 prop cslad0 beh.hidden=1
 prop cslad1 obj.name=the ladder down
 prop cslad1 beh.hidden=1
-place Zone_Trigger csup at -7.4 0 y=6 yaw=0
+place Zone_Trigger csup at -8.15 0 y=6 yaw=0
 prop csup zone.id=crows nest
 prop csup zone.radius=2.2
 prop csup on.enter=show|the ladder down
