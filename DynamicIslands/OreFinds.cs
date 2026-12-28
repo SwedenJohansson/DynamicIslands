@@ -128,6 +128,9 @@ namespace DynamicIslands.Editor
 		/// <summary>No ore any more: as Raft made it.</summary>
 		internal void Off() { Set(null); foreach (Renderer r in hidden) if (r != null) r.enabled = true; hidden.Clear(); if (look != null) Destroy(look); All.Remove(this); DestroyImmediate(this); }
 
+		/// <summary>Tests: another kind's model in its place.</summary>
+		internal void TryLook(int kind) { Kind = kind; if (look != null) DestroyImmediate(look); look = null; next = 0f; Fill(); }
+
 		float next;
 		void Update()
 		{

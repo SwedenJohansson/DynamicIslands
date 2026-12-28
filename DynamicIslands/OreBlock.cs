@@ -25,7 +25,7 @@ namespace DynamicIslands.Editor
 		public RareOres.Fuel Fuel { get { if (!fuelKnown) { fuelKnown = true; fuel = RareOres.FuelOf(Item); } return fuel; } }
 		public string Label { get { var u = RareOres.Find(Item); return u != null ? u.Display : Item; } }
 		string Model { get { return Item == "DI_EmeraldWindow" ? "OreWindow" : RareOres.Find(Item).Icon; } }
-		bool Glass { get { return Item == "DI_WeatherGlobe" || Item == "DI_EmeraldWindow"; } }
+		bool Glass { get { return Item == "DI_WeatherGlobe" || Item == "DI_HomingBeacon" || Item == "DI_EmeraldWindow"; } }
 		/// <summary>Tests: whether its model is there; its light.</summary>
 		public bool Shown { get { return shown != null; } }
 		public Light Lamp { get { return lamp; } }

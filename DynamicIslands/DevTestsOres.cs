@@ -251,7 +251,7 @@ namespace DynamicIslands
 				foreach (OreBlock b in all)
 				{
 					if (when == "night" && !new[] { "DI_HomingBeacon", "DI_EmeraldWindow", "DI_MoonLamp", "DI_MoonPath", "DI_WeatherGlobe" }.Contains(b.Item)) continue;
-					Renderer[] rs = b.GetComponentsInChildren<GearPart>(false).Select(x => x.GetComponent<Renderer>()).Concat(b.GetComponentsInChildren<MeshRenderer>(false)).Where(x => x != null && x.enabled).ToArray(); if (rs.Length == 0) continue; Bounds box = rs[0].bounds; foreach (Renderer x in rs) box.Encapsulate(x.bounds);
+					Renderer[] rs = b.GetComponentsInChildren<SkinnedMeshRenderer>(false).Where(x => x != null && x.enabled).ToArray(); if (rs.Length == 0) { MonsterCheck(false, "picture of " + b.Item + ": nothing to see"); continue; } Bounds box = rs[0].bounds; foreach (Renderer x in rs) box.Encapsulate(x.bounds);
 					float far = Mathf.Clamp(box.size.magnitude * 1.25f, 0.9f, 4.5f); Vector3 on = me.transform.position; pictureRides = me.transform; yield return PlayPicture("ore_" + b.Item.Substring(3) + "_" + when, box.center - on + Quaternion.Euler(0f, 35f, 0f) * b.transform.forward * far + Vector3.up * far * 0.4f, box.center - on, 0f); pictureRides = null;
 				}
 				Vector3 mid = Vector3.zero; foreach (OreBlock b in all) mid += b.transform.position / all.Count; Vector3 at = me.transform.position; pictureRides = me.transform; yield return PlayPicture("ore_all_" + when, mid - at + pivot.right * 5.5f + Vector3.up * 3.5f, mid - at, 0f); pictureRides = null;
@@ -308,11 +308,17 @@ namespace DynamicIslands
 		/// <summary>Every island of Raft that is up: which lumps are ore, and one of each kind taken to the end.</summary>
 		static IEnumerator OreFindsHere(Network_Player me)
 		{
-			yield return new WaitForSeconds(2f); int islands = 0, with = 0, odd = 0; foreach (Landmark l in WorldManager.AllLandmarks) { if (l == null || !l.isSpawned || !l.gameObject.activeInHierarchy) continue; islands++; OreNode[] here = l.GetComponentsInChildren<OreNode>(true); if (here.Length > 0) with++; if (here.Length > 2) odd++; Log("  " + l.name + ": " + here.Length + " (" + string.Join(", ", here.Select(n => OreFinds.ItemOf(n.Kind) + " at " + n.transform.position.y.ToString("F0") + " m").ToArray()) + ")"); }
+			yield return new WaitForSeconds(2f); int islands = 0, with = 0, odd = 0; bool looked = false; foreach (Landmark l in WorldManager.AllLandmarks) { if (l == null || !l.isSpawned || !l.gameObject.activeInHierarchy) continue; islands++; OreNode[] here = l.GetComponentsInChildren<OreNode>(true); if (here.Length > 0) with++; if (here.Length > 2) odd++; Log("  " + l.name + ": " + here.Length + " (" + string.Join(", ", here.Select(n => OreFinds.ItemOf(n.Kind) + " at " + n.transform.position.y.ToString("F0") + " m").ToArray()) + ")"); }
 			MonsterCheck(odd == 0, islands + " islands of Raft are up, " + with + " with ore, none with more than two"); foreach (IGrouping<int, OreNode> g in OreNode.All.Where(n => n != null && n.gameObject.activeInHierarchy).GroupBy(n => n.Kind).ToList())
 			{
 				OreNode n = g.First(); PickupItem p = n.GetComponent<PickupItem>(); string item = OreFinds.ItemOf(n.Kind); PlayerMove.To(me, n.transform.position + Vector3.up * 2f, ControllerType.Water); KeepAlive(me); for (float t = 0f; t < 8f && !n.Shown; t += 0.2f) yield return new WaitForSeconds(0.2f); me.Inventory.Clear(); int all = p.yieldHandler.Yield.Count, first = p.yieldHandler.Yield.Count(c => c != null && c.item != null && c.item.UniqueName == item); string name = p.PickupName;
-				me.Inventory.Clear(); GrHold(me, "Hook_Titanium"); yield return CameraShot(n.transform.position + new Vector3(2.2f, 1.6f, 2.2f), n.transform.position + Vector3.up * 0.3f, "ore_node_" + n.Kind); PickupChanneling ch = n.GetComponentInChildren<PickupChanneling>(true); for (int k = 0; k < all && p != null && p.yieldHandler.Yield.Count > 0; k++) { if (ch != null) AccessTools.Method(typeof(PickupChanneling), "RemoveYield").Invoke(ch, new object[] { me }); else { me.PickupScript.PickupItemByType(p, true); break; } yield return null; }
+				me.Inventory.Clear(); GrHold(me, "Hook_Titanium"); int own = n.Kind;
+				if (!looked)
+				{
+					looked = true; MeshRenderer[] green = UnityEngine.Object.FindObjectsOfType<MeshRenderer>().Where(r => r.enabled && !r.transform.IsChildOf(n.transform) && (r.bounds.center - n.transform.position).magnitude < 2.6f && r.bounds.size.magnitude < 4f).ToArray(); foreach (MeshRenderer r in green) r.enabled = false;
+					for (int k = 0; k < 5; k++) { n.TryLook(k); for (float t = 0f; t < 6f && !n.Shown; t += 0.1f) yield return new WaitForSeconds(0.1f); yield return CameraShot(n.transform.position + new Vector3(1.15f, 0.95f, 1.15f), n.transform.position + Vector3.up * 0.25f, "ore_node_" + k); }
+					foreach (MeshRenderer r in green) if (r != null) r.enabled = true; n.TryLook(own); yield return new WaitForSeconds(0.6f);
+				} PickupChanneling ch = n.GetComponentInChildren<PickupChanneling>(true); for (int k = 0; k < all && p != null && p.yieldHandler.Yield.Count > 0; k++) { if (ch != null) AccessTools.Method(typeof(PickupChanneling), "RemoveYield").Invoke(ch, new object[] { me }); else { me.PickupScript.PickupItemByType(p, true); break; } yield return null; }
 				yield return new WaitForSeconds(0.5f); MonsterCheck(n == null || first > 0 && me.Inventory.GetItemCount(item) == first, name + ": gave " + me.Inventory.GetItemCount(item) + " " + item + " (of " + first + ", " + all + " in all)");
 			}
 			KeepAlive(me); OnRaftCommand();
