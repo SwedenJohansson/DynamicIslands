@@ -4149,7 +4149,7 @@ prop dstand6p obj.name=standing 6
 prop dfall6 obj.name=fallen 6
 prop dfall6 beh.hidden=1
 push at 0 0 h=0
-call lg_box x=7.6 y=4.9 z=98.5 w=2.5 h=.36 d=1.3 al=dlost yaw=35
+call lg_box x=7.6 y=4.8 z=98.5 w=2.5 h=.36 d=1.3 al=dlost yaw=35
 prop dlost obj.name=lost domino
 prop dlost beh.use=Pick up the domino
 prop dlost on.use=hide|lost domino\nsignal||gotdomino\nmessage||Double nothing. It is heavier than it looks, and it looks heavy.
