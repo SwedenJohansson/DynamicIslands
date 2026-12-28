@@ -148,13 +148,38 @@ namespace DynamicIslands.Editor
 		static void Strip(GameObject go)
 		{
 			// (scripts first - they need the colliders and bodies - and a few passes for the ones that need each other)
-			for (int pass = 0; pass < 3; pass++)
+			// Unity refuses one that another on the same object needs, and the error it writes takes 0.2 s each: those wait
+			// for the next pass (a copy of the shark took over a second)
+			bool waits = true;
+			for (int pass = 0; pass < 6 && waits; pass++)
+			{
+				waits = pass == 0;
 				foreach (Component c in go.GetComponentsInChildren<Component>(true))
 				{
 					if (c == null || Keep.Any(k => k.IsInstanceOfType(c))) continue;
 					if (pass == 0 && !(c is MonoBehaviour)) continue;
+					if (pass < 5 && Needed(c)) { waits = true; continue; }
 					try { UnityEngine.Object.DestroyImmediate(c); } catch { }
 				}
+			}
+		}
+
+		static readonly Dictionary<Type, Type[]> needs = new Dictionary<Type, Type[]>();
+
+		/// <summary>Whether another component on its object can't be without this one ([RequireComponent]).</summary>
+		static bool Needed(Component c)
+		{
+			foreach (Component other in c.GetComponents<Component>())
+			{
+				if (other == null || other == c) continue;
+				Type t = other.GetType();
+				Type[] list;
+				if (!needs.TryGetValue(t, out list))
+					needs[t] = list = t.GetCustomAttributes(typeof(RequireComponent), true).Cast<RequireComponent>()
+						.SelectMany(r => new[] { r.m_Type0, r.m_Type1, r.m_Type2 }).Where(x => x != null).ToArray();
+				foreach (Type need in list) if (need.IsInstanceOfType(c)) return true;
+			}
+			return false;
 		}
 
 		static ParticleSystem.MinMaxCurve Times(ParticleSystem.MinMaxCurve v, float k)
@@ -183,12 +208,15 @@ namespace DynamicIslands.Editor
 			}
 		}
 
-		internal static GameObject WhalePrefab()
+		internal static GameObject WhalePrefab() { return AnimalPrefab(AI_NetworkBehaviourType.Whale); }
+
+		/// <summary>Raft's own animal of a type, as its host makes them.</summary>
+		internal static GameObject AnimalPrefab(AI_NetworkBehaviourType type)
 		{
 			try
 			{
 				Network_Host_Entities host = ComponentManager<Network_Host_Entities>.Value;
-				AI_NetworkBehaviour b = host != null && host.AINetworkBehaviourPrefabs != null ? host.AINetworkBehaviourPrefabs.FirstOrDefault(x => x != null && x.behaviourType == AI_NetworkBehaviourType.Whale) : null;
+				AI_NetworkBehaviour b = host != null && host.AINetworkBehaviourPrefabs != null ? host.AINetworkBehaviourPrefabs.FirstOrDefault(x => x != null && x.behaviourType == type) : null;
 				return b != null ? b.gameObject : null;
 			}
 			catch { return null; }
@@ -197,15 +225,18 @@ namespace DynamicIslands.Editor
 		/// <summary>The whale's own blowhole particle, found on the copy before its script goes.</summary>
 		internal static ParticleSystem lastBlow;
 
-		static GameObject MakeWhale()
+		static GameObject MakeWhale() { return MakeAnimal(AI_NetworkBehaviourType.Whale); }
+
+		/// <summary>One of Raft's animals as looks only (also the sea monsters' whale and shark: SeaModels.Animal).</summary>
+		internal static GameObject MakeAnimal(AI_NetworkBehaviourType type)
 		{
-			GameObject prefab = WhalePrefab();
+			GameObject prefab = AnimalPrefab(type);
 			if (prefab == null) return null;
 			GameObject go = UnityEngine.Object.Instantiate(prefab, Holder, false);
 			lastBlow = null;
 			try { AI_NetworkBehaviour_Whale w = go.GetComponentInChildren<AI_NetworkBehaviour_Whale>(true); if (w != null) lastBlow = Traverse.Create(w).Field("waterParticle").GetValue<ParticleSystem>(); } catch { }
 			Strip(go);
-			go.name = "Whale (looks only)";
+			go.name = type + " (looks only)";
 			foreach (Animator an in go.GetComponentsInChildren<Animator>(true)) { an.cullingMode = AnimatorCullingMode.AlwaysAnimate; an.applyRootMotion = false; }
 			return go;
 		}
@@ -234,6 +265,20 @@ namespace DynamicIslands.Editor
 		/// <summary>Raft's water splash, k times its size, at a spot on the sea; gone by itself after a while.</summary>
 		internal static GameObject Splash(Vector3 at, float k)
 		{
+			GameObject go = MakeSplash(k);
+			if (go == null) return null;
+			go.transform.SetParent(null, false);
+			go.transform.position = at;
+			go.transform.rotation = Quaternion.identity;
+			go.SetActive(true);
+			foreach (ParticleSystem ps in go.GetComponentsInChildren<ParticleSystem>(true)) { ps.Clear(true); ps.Play(true); }
+			UnityEngine.Object.Destroy(go, 12f);
+			return go;
+		}
+
+		/// <summary>A splash k times Raft's size, not shown yet (under the inactive holder).</summary>
+		internal static GameObject MakeSplash(float k)
+		{
 			GameObject prefab = SplashPrefab();
 			if (prefab == null) return null;
 			GameObject go = LooksOnly(prefab, Holder);
@@ -257,12 +302,6 @@ namespace DynamicIslands.Editor
 				ParticleSystemRenderer r = ps.GetComponent<ParticleSystemRenderer>();
 				if (r != null) r.maxParticleSize = Mathf.Max(r.maxParticleSize, 2f);
 			}
-			go.transform.SetParent(null, false);
-			go.transform.position = at;
-			go.transform.rotation = Quaternion.identity;
-			go.SetActive(true);
-			foreach (ParticleSystem ps in go.GetComponentsInChildren<ParticleSystem>(true)) { ps.Clear(true); ps.Play(true); }
-			UnityEngine.Object.Destroy(go, 12f);
 			return go;
 		}
 

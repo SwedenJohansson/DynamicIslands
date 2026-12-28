@@ -79,6 +79,10 @@ namespace DynamicIslands.Editor
 				case WorldOptions.GlowSea: return "At once: tonight's glow starts or fades within seconds.";
 				case WorldOptions.TraderRaft: return "From now on: the first after 3 km sailed. Off: one afloat stays.";
 				case WorldOptions.Kraken: return "From now on. Off: an arm holding the raft lets go at once.";
+				case WorldOptions.SeaMonsters: return "On: the first in 7-10 days. Off: one out dives away at once, and the days start over.";
+				case WorldOptions.DayLevels: return "On: from the next day 5, 10, 15... No levels for days gone by.";
+				case WorldOptions.Penguins: case WorldOptions.Narwhals: case WorldOptions.FlyingFish: case WorldOptions.Orcas: case WorldOptions.Sailfish: case WorldOptions.Sunfish: case WorldOptions.Otters: case WorldOptions.Serpent:
+					return "On: they take turns with the other sea visitors, one visit every 1-3 days. Off: those here swim off.";
 				case WorldOptions.GhostShip: return "From the next nightfall. Off: a ship out goes at once.";
 				case WorldOptions.Upgrades: return "Off: recipes hidden; built upgrades keep working, learned stay.";
 				case WorldOptions.StormSeas: return "At once: Raft's next weather; a storm blowing rocks harder.";

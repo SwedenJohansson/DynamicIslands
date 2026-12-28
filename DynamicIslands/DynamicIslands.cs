@@ -451,6 +451,12 @@ namespace DynamicIslands
 			catch (Exception e) { TickError("Whale breach", e); }
 			try { Kraken.Tick(); }
 			catch (Exception e) { TickError("Kraken arm", e); }
+			try { SeaMonsters.Tick(); }
+			catch (Exception e) { TickError("Giant sea monsters", e); }
+			try { SeaVisitors.Tick(); }
+			catch (Exception e) { TickError("Penguins, narwhals and flying fish", e); }
+			try { DayLevels.Tick(); }
+			catch (Exception e) { TickError("A level every 5 days", e); }
 			try { LightningStrikes.Tick(); }
 			catch (Exception e) { TickError("Lightning strikes", e); }
 			try { GhostShip.Tick(); }

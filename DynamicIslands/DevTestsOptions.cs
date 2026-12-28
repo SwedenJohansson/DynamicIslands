@@ -82,7 +82,7 @@ namespace DynamicIslands
 			// The options' text
 			HashSet<string> parsed = WorldOptions.Parse("storyorder, nonsense,GHOSTRAFTS;;privatestorage");
 			Check(ref ok, parsed.Count == 3 && parsed.Contains(WorldOptions.StoryOrder) && parsed.Contains(WorldOptions.GhostRafts) && parsed.Contains(WorldOptions.PrivateStorage), "options read from text, unknown ones left out: " + WorldOptions.Describe(parsed));
-			Check(ref ok, WorldOptions.Encode(WorldOptions.All, 42) == "on=blueprints,storyorder,ghostrafts,privatestorage,longvoyage,ironraft,sharedxp,nightdanger,dailyquest,rogueshark,barrels,stormdays,traderraft,upgrades,stormseas,ufo,glowsea,lightning,ghostship,whalebreach,fogbanks,kraken,fogsight,mirrorislands,minimap,fullerislands;seed=42" && WorldOptions.Encode(new string[0], 7) == "on=;seed=7", "options written as text: " + WorldOptions.Encode(WorldOptions.All, 42));
+			Check(ref ok, WorldOptions.Encode(WorldOptions.All, 42) == "on=blueprints,storyorder,ghostrafts,privatestorage,longvoyage,ironraft,sharedxp,nightdanger,dailyquest,rogueshark,barrels,stormdays,traderraft,upgrades,stormseas,ufo,glowsea,lightning,ghostship,whalebreach,fogbanks,kraken,fogsight,mirrorislands,minimap,fullerislands,seamonsters,daylevels,penguins,narwhals,flyingfish,orcas,sailfish,sunfish,otters,seaserpent;seed=42" && WorldOptions.Encode(new string[0], 7) == "on=;seed=7", "options written as text: " + WorldOptions.Encode(WorldOptions.All, 42));
 			// Long voyage: twice as many of Raft's islands between random custom islands (and twice the spacing)
 			{
 				bool was = WorldOptions.Current.Contains(WorldOptions.LongVoyage);
@@ -208,6 +208,17 @@ namespace DynamicIslands
 			RandomizerSettings randBefore = NewWorldOptions.Randomizer.Copy();
 			Screenshot(new[] { "worldsettings" });
 			yield return new WaitForSecondsRealtime(0.6f);
+			// (the last options in the list: scrolled down to)
+			ScrollRect lists = WorldSettingsWindow.Window.GetComponentsInChildren<ScrollRect>(false).FirstOrDefault(r => r.GetComponentsInChildren<RectTransform>(false).Any(t => t.name == "Option_" + WorldOptions.Serpent));
+			if (lists != null)
+			{
+				float at = lists.verticalNormalizedPosition;
+				lists.verticalNormalizedPosition = 0f;
+				yield return null;
+				Screenshot(new[] { "worldsettings_end" });
+				yield return new WaitForSecondsRealtime(0.6f);
+				lists.verticalNormalizedPosition = at;
+			}
 			var wrong = new List<string>();
 			foreach (string o in WorldOptions.Offered)
 			{
@@ -2518,7 +2529,8 @@ namespace DynamicIslands
 				// combinations, 2 s each - ~20 min; with the upgrades option or fuller islands alone it was 1024 and ran past alltests' 25 min, and with
 				// the sea options one by one 32768 (~23 h))
 				string[] sea = { WorldOptions.RogueShark, WorldOptions.Barrels, WorldOptions.StormDays, WorldOptions.TraderRaft, WorldOptions.NightDanger, WorldOptions.Fog, WorldOptions.Kraken, WorldOptions.FogSight, WorldOptions.MirrorIslands, WorldOptions.MinimapOn,
-					WorldOptions.StormSeas, WorldOptions.Ufo, WorldOptions.GlowSea, WorldOptions.Lightning, WorldOptions.GhostShip, WorldOptions.WhaleBreach, WorldOptions.FullerIslands };
+					WorldOptions.StormSeas, WorldOptions.Ufo, WorldOptions.GlowSea, WorldOptions.Lightning, WorldOptions.GhostShip, WorldOptions.WhaleBreach, WorldOptions.FullerIslands,
+					WorldOptions.SeaMonsters, WorldOptions.DayLevels, WorldOptions.Penguins, WorldOptions.Narwhals, WorldOptions.FlyingFish, WorldOptions.Orcas, WorldOptions.Sailfish, WorldOptions.Sunfish, WorldOptions.Otters, WorldOptions.Serpent };
 				string[][] groups = WorldOptions.Offered.Where(o => !sea.Contains(o)).Select(o => new[] { o }).Concat(new[] { sea, WorldOptions.Retired }).ToArray();
 				// (no rogue shark rolled meanwhile: before day 3 there's none)
 				RogueShark.TestDay = 1;

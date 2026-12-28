@@ -10,6 +10,12 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **New: Ten world settings** (players): Giant sea monsters (a 90 m octopus, a whale or a megalodon attacks the raft, first
+  after 7-10 days, later every 5-8; 10 hits kill it, else it takes up to 5 floors), A level every 5 days (with the level
+  up system on), and eight sea visitors that swim by the raft every 1-3 days: Penguins, Narwhals, Flying fish, Orcas,
+  Sailfish, Ocean sunfish, Sea otters and a Sea serpent. The visitors can't be killed; the first hit gives 3 raw shark
+  meat. All are under World settings > Extra options, off by default, and the host can change them in a world. See the
+  guide, section 9.4.
 - **Fixed: Bosses that knocked you out with one slap** (players, thanks for the report from Star Fort): five islands
   (Star Fort, The Great Fen, The Last Kingdom, Primeval Park and Twin Forges) have Raft's mother bear as their boss and
   made her hit twice as hard or more, which is a player's whole health at once. No animal on an island takes more than 60
