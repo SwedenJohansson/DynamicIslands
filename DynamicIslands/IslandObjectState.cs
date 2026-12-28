@@ -177,8 +177,11 @@ namespace DynamicIslands.Editor
 		{
 			if (Time.unscaledTime < nextWatch && Time.unscaledTime >= nextWatch - WatchSeconds) return;
 			nextWatch = Time.unscaledTime + WatchSeconds;
-			// (not with the tests' loopback: it collects what is sent)
+			// (not with the tests' loopback: it collects what is sent.)
 			if (!IslandNetwork.InGame || IslandNetwork.Loopback != null) { seen.Clear(); behind.Clear(); return; }
+			// (nobody else in the game: nobody to tell - every tree and flower of every loaded island was looked at each second
+			// for it. Who joins gets it all with the island list. What a player who just left had used is still caught up)
+			if (IslandNetwork.Alone) { if (behind.Count > 0) CatchUp(); seen.Clear(); return; }
 			CatchUp();
 			foreach (IslandWorldState.Entry gone in seen.Keys.Where(x => x.Root == null || !IslandWorldState.Islands.Contains(x)).ToList()) seen.Remove(gone);
 			foreach (IslandWorldState.Entry e in IslandWorldState.Islands)

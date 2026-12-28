@@ -418,7 +418,11 @@ namespace DynamicIslands.Editor
 		{
 			GameObject tab = GameObject.Find(tabName);
 			if (tab == null) return "(no tab)";
-			Graphic letter = KeyText((RectTransform)tab.transform);
+			return LetterShown(KeyText((RectTransform)tab.transform));
+		}
+
+		static string LetterShown(Graphic letter)
+		{
 			if (letter == null) return "(no letter)";
 			if (!letter.gameObject.activeInHierarchy) return "(letter switched off)";
 			if (!letter.enabled) return "(letter not drawn)";
@@ -430,8 +434,20 @@ namespace DynamicIslands.Editor
 		/// <summary>The key each tab should show now (Tick puts it back if something else changed it).</summary>
 		static void KeepKeys()
 		{
-			if (journal != null && KeyShown(JournalName) != ModKeys.Name(JournalWindow.Key)) SetKey(journal, ModKeys.Name(JournalWindow.Key));
-			if (stats != null && stats.gameObject.activeInHierarchy && KeyShown(StatsName) != ModKeys.Name(PlayerLevels.Key)) SetKey(stats, ModKeys.Name(PlayerLevels.Key));
+			Keep(journal, ref journalLetter, JournalWindow.Key);
+			Keep(stats, ref statsLetter, PlayerLevels.Key);
+		}
+
+		static Graphic journalLetter, statsLetter;
+
+		// (the tab it has, not looked up by name: GameObject.Find by a bare name goes through every object of the scene, big
+		// islands and all, twice a second. A hidden hotbar's tabs are seen to when it shows again)
+		static void Keep(RectTransform tab, ref Graphic letter, KeyCode key)
+		{
+			if (tab == null || !tab.gameObject.activeInHierarchy) return;
+			if (letter == null || !letter.transform.IsChildOf(tab)) letter = KeyText(tab);
+			string name = ModKeys.Name(key);
+			if (LetterShown(letter) != name) SetKey(tab, name);
 		}
 
 		/// <summary>The journal's or stats page's key was changed (ModKeys): the tabs say the new ones.</summary>

@@ -20,6 +20,57 @@ namespace DynamicIslands
 	{
 		const string AlIsland = "cilooks";
 
+		[ConsoleCommand(name: "CIAnimalLooksTwo", docs: "Dev, two players: CIAnimalLooksTwo spawn (host: Rare animal looks on Lots, an island with farm animals next to the raft, kept), CIAnimalLooksTwo (either player: every farm animal's look by its network index, in one LOOKS line to compare; each new look wears its painted coat; pictures shot_two_<host|player>_<animal>.png), CIAnimalLooksTwo end (host)")]
+		public static void AnimalLooksTwoCommand(string[] args) { StartTest(AnimalLooksTwoRoutine(args != null && args.Length > 0 ? args[0] : "")); }
+
+		static IEnumerator AnimalLooksTwoRoutine(string what)
+		{
+			Network_Player player = RAPI.GetLocalPlayer();
+			if (player == null || !CustomIslandSpawner.RaftPosition.HasValue || (what != "" && !Raft_Network.IsHost)) { Fail("animal looks two: in a world, spawn and end as the host"); yield break; }
+			bool ok = true;
+			if (what == "end") { IslandWorldState.Remove(AlIsland); AnimalLooks.Set(AnimalLooks.Normal); Log("PASS: animal looks two end"); yield break; }
+			if (what == "spawn")
+			{
+				yield return PlaceableCatalog.EnsureLoaded(new List<string> { "Creature_Chicken", "Creature_Goat", "Creature_Llama" });
+				AnimalLooks.Set(AnimalLooks.Lots);
+				IslandFile f = ScIsland(AlIsland, "Looks Two");
+				var names = new[] { "Creature_Chicken", "Creature_Goat", "Creature_Llama" };
+				for (int a = 0; a < 3; a++)
+					for (int s = 0; s < 2; s++)
+						f.Objects.Add(ScObj(names[a], ScDry(f, new Vector2(-18f + a * 18f, -8f + s * 16f), 1 + a * 2 + s), ObjectProps.CreatureCount, "8", ObjectProps.CreatureRespawn, "0", BehaviourProps.Name, "T" + a + s));
+				IslandWorldState.Entry e = null;
+				yield return RfSpawn(f, AlIsland, x => e = x);
+				Check(ref ok, e != null, "the island with the animals");
+				if (ok) Log("PASS: animal looks two spawn"); else Fail("animal looks two spawn");
+				yield break;
+			}
+			// (player 2's copy of the island and its animals come a little later)
+			Func<List<AI_NetworkBehaviour_Domestic>> herd = () => UnityEngine.Object.FindObjectsOfType<AI_NetworkBehaviour_Domestic>().Where(d => d != null && d.rareMaterialScript != null && AnimalLooks.AnimalIndex(d.behaviourType) >= 0).OrderBy(d => d.ObjectIndex).ToList();
+			for (float until = Time.realtimeSinceStartup + 40f; herd().Count < 40 && Time.realtimeSinceStartup < until; ) yield return new WaitForSeconds(1f);
+			yield return new WaitForSeconds(2f);
+			for (float until = Time.realtimeSinceStartup + 30f; AnimalLooks.Painting > 0 && Time.realtimeSinceStartup < until; ) yield return null;
+			List<AI_NetworkBehaviour_Domestic> all = herd();
+			var line = new List<string>();
+			int plain = 0, coated = 0;
+			var pictured = new HashSet<int>();
+			foreach (AI_NetworkBehaviour_Domestic d in all)
+			{
+				// (what it really wears, not the number the script keeps)
+				RareMaterial rm = d.rareMaterialScript;
+				Renderer worn = d.GetComponentsInChildren<Renderer>(true).FirstOrDefault(r => r.sharedMaterial != null && rm.randomizer.items.Any(i => i.obj == r.sharedMaterial));
+				int look = worn == null ? 0 : Array.FindIndex(rm.randomizer.items, i => i.obj == worn.sharedMaterial);
+				line.Add(d.ObjectIndex + "=" + look);
+				if (look < 3) continue;
+				Material m = worn.sharedMaterial;
+				if (m.GetTexturePropertyNames().Any(t => m.GetTexture(t) != null && m.GetTexture(t).name.StartsWith("CI_"))) coated++; else plain++;
+				int animal = AnimalLooks.AnimalIndex(d.behaviourType);
+				if (pictured.Add(animal)) yield return ShotOf(player, d.transform, "two_" + (Raft_Network.IsHost ? "host" : "player") + "_" + AnimalLooks.AnimalNames[animal].ToLowerInvariant(), 5f);
+			}
+			for (int i = 0; i < line.Count; i += 24) Log("LOOKS " + (i / 24) + " " + string.Join(" ", line.Skip(i).Take(24).ToArray()));
+			Check(ref ok, all.Count >= 40 && plain == 0 && coated > 0, all.Count + " farm animals, " + coated + " in a painted new coat, " + plain + " without it");
+			if (ok) Log("PASS: animal looks two"); else Fail("animal looks two");
+		}
+
 		[ConsoleCommand(name: "CIAnimalLooksRun", docs: "Dev, world (host): rare animal looks at Normal, More and Lots - 32 of each farm animal spawned per level, the looks counted, the new looks made, tames counted in the journal and the world file; pictures shot_looks_<animal>.png")]
 		public static void AnimalLooksRunCommand(string[] args) { StartTest(AnimalLooksRunRoutine()); }
 
@@ -51,6 +102,9 @@ namespace DynamicIslands
 				yield return RfSpawn(f, AlIsland, x => e = x);
 				if (e == null) { Check(ref ok, false, "the looks island at " + AnimalLooks.Describe(level)); break; }
 				yield return new WaitForSeconds(4f);
+				// (12-25: painted beside the game, on the animals a moment after they came)
+				for (float until = Time.realtimeSinceStartup + 30f; AnimalLooks.Painting > 0 && Time.realtimeSinceStartup < until; ) yield return null;
+				Check(ref ok, AnimalLooks.Painting == 0, "the new looks are painted (" + AnimalLooks.Painted + " animals so far)");
 
 				int newTotal = 0;
 				for (int a = 0; a < 3; a++)
@@ -80,6 +134,14 @@ namespace DynamicIslands
 				if (level < AnimalLooks.Lots) { IslandWorldState.Remove(AlIsland); yield return new WaitForSeconds(2f); }
 			}
 
+			int plain = 0, coated = 0;
+			foreach (AI_NetworkBehaviour_Domestic d in lots.Values.SelectMany(x => x).OfType<AI_NetworkBehaviour_Domestic>().Where(x => x != null && x.rareMaterialScript != null))
+			{
+				if (d.rareMaterialScript.randomizer.lastRandomizedIndex < 3) continue;
+				Material m = d.GetComponentsInChildren<Renderer>(true).Select(r => r.sharedMaterial).FirstOrDefault(x => x != null && x.name.Contains("Material_CI_"));
+				if (m != null && m.GetTexturePropertyNames().Any(t => m.GetTexture(t) != null && m.GetTexture(t).name.StartsWith("CI_"))) coated++; else plain++;
+			}
+			Check(ref ok, plain == 0 && coated > 0, "every animal with a new look wears its painted coat (" + coated + ", without " + plain + ")");
 			// The new looks were made once per animal, none failed
 			var made = Traverse.Create(typeof(AnimalLooks)).Field("made").GetValue() as IDictionary;
 			var failed = Traverse.Create(typeof(AnimalLooks)).Field("failed").GetValue() as ICollection;

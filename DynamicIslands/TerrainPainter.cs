@@ -130,7 +130,7 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>True if Raft's textures for this style were found (otherwise it falls back to tropical).</summary>
-		public static bool HasStyle(int style) { return BuildStyle(style) != null; }
+		public static bool HasStyle(int style) { return Styles[style].Textures.All(raftTextures.ContainsKey); }
 
 		#endregion
 
@@ -145,7 +145,7 @@ namespace DynamicIslands.Editor
 		static Material terrainMaterial;
 
 		/// <summary>True once Raft's own tropical ground textures were borrowed from one of its islands (see PlaceableCatalog).</summary>
-		public static bool HasRaftTextures { get { return BuildStyle(Tropical) != null; } }
+		public static bool HasRaftTextures { get { return HasStyle(Tropical); } }
 
 		/// <summary>
 		/// Remembers the texture layers of a Raft island terrain (and their footstep types) for the styles. Returns true
@@ -166,8 +166,8 @@ namespace DynamicIslands.Editor
 			}
 			if (added > 0)
 			{
-				// Styles may be complete now
-				styleLayers.Clear();
+				// (styles already made stay: a texture once borrowed is never replaced. They were all made again here, for the log
+				// line alone, with the tinted ones painted each time: 0.5 s in one frame - 12-25)
 				Debug.Log("[CUSTOM ISLANDS] Borrowed " + added + " of Raft's ground textures (styles available: " +
 					string.Join(", ", Enumerable.Range(0, Styles.Length).Where(HasStyle).Select(StyleName).ToArray()) + ")");
 			}
@@ -187,7 +187,7 @@ namespace DynamicIslands.Editor
 			TerrainLayer[] cached;
 			if (styleLayers.TryGetValue(style, out cached)) return cached;
 			Style s = Styles[style];
-			if (s.Textures.Any(t => !raftTextures.ContainsKey(t))) return null;
+			if (!HasStyle(style)) return null;
 			var result = new TerrainLayer[LayerCount];
 			var types = new List<SO_TerrainType>();
 			for (int slot = 0; slot < LayerCount; slot++)
@@ -211,7 +211,7 @@ namespace DynamicIslands.Editor
 			return new TerrainLayer
 			{
 				name = name,
-				diffuseTexture = tint == Color.white ? from.diffuseTexture : Tinted(from.diffuseTexture, tint),
+				diffuseTexture = tint == Color.white ? from.diffuseTexture : TintedOnce(from.diffuseTexture, tint),
 				normalMapTexture = from.normalMapTexture,
 				normalScale = 1f,
 				tileSize = new Vector2(tile, tile),
@@ -221,6 +221,31 @@ namespace DynamicIslands.Editor
 		}
 
 		static Material tintMaterial;
+		static readonly Dictionary<KeyValuePair<string, Color>, Texture2D> tinted = new Dictionary<KeyValuePair<string, Color>, Texture2D>();
+
+		static Texture2D TintedOnce(Texture2D source, Color tint)
+		{
+			var key = new KeyValuePair<string, Color>(source.name, tint);
+			Texture2D made;
+			if (!tinted.TryGetValue(key, out made) || made == null) tinted[key] = made = Tinted(source, tint);
+			return made;
+		}
+
+		/// <summary>Paints the styles' tinted textures, one for each step, so the first snowy or volcanic island doesn't wait for them.</summary>
+		internal static IEnumerable<string> PaintAhead()
+		{
+			for (int style = 0; style < Styles.Length; style++)
+			{
+				if (!HasStyle(style)) continue;
+				for (int slot = 0; slot < LayerCount; slot++)
+				{
+					TerrainLayer from = raftTextures[Styles[style].Textures[slot]].Key;
+					if (Styles[style].Tints[slot] == Color.white || from == null || from.diffuseTexture == null) continue;
+					TintedOnce(from.diffuseTexture, Styles[style].Tints[slot]);
+					yield return Styles[style].Name + " ground " + slot;
+				}
+			}
+		}
 
 		/// <summary>
 		/// A darkened / tinted copy of a (non-readable) texture, made on the GPU: blit through a tinting material into a

@@ -217,11 +217,13 @@ namespace DynamicIslands.Editor
 		static readonly HashSet<int> failed = new HashSet<int>();
 
 		/// <summary>Every machine, before Raft reads the animal's looks: the three new ones added (once per animal), and the host's odds set.</summary>
-		internal static void Ensure(RareMaterial rm, AI_NetworkBehaviourType type)
+		/// <param name="worn">An animal wears one of the new ones already (a loaded save, the host's message). Else, with Raft's own odds, none can come and none is made.</param>
+		internal static void Ensure(RareMaterial rm, AI_NetworkBehaviourType type, bool worn)
 		{
 			if (rm == null || rm.randomizer == null || rm.randomizer.items == null) return;
 			Randomizer r = rm.randomizer;
 			if (r.items.Length < 3) return;
+			if (!worn && r.items.Length < Looks && Weights[Clamp(Current)] == null) return;
 			if (r.items.Length < Looks)
 			{
 				int animal = AnimalIndex(type);
@@ -263,24 +265,12 @@ namespace DynamicIslands.Editor
 				string prop = AlbedoProperty(baseMat, r1);
 				Texture tb = baseMat.GetTexture(prop), t1 = r1.GetTexture(prop), t2 = r2.GetTexture(prop);
 				if (tb == null || t1 == null || t2 == null) { failed.Add(animal); Log("No textures to make the " + AnimalNames[animal] + " looks from (" + prop + ")"); return null; }
-				float started = Time.realtimeSinceStartup;
-				int size = Mathf.Min(1024, tb.width);
-				Color[] B = Read(tb, size), R1 = Read(t1, size), R2 = Read(t2, size);
+				// (the animal's own coat until the new ones are painted, a second or two later: painting them here stopped the
+				// game for 6 s at the first animal of its kind. Raft puts the same material on every animal, so all change with it)
 				looks = new Material[3];
-				for (int k = 0; k < 3; k++)
-				{
-					Color[] px = Recolour(animal, k + 3, B, R1, R2, size);
-					var tex = new Texture2D(size, size, TextureFormat.RGBA32, true, false) { name = "CI_" + AnimalNames[animal] + "_" + LookNames[animal][k + 3], wrapMode = tb.wrapMode, filterMode = tb.filterMode, anisoLevel = Mathf.Max(1, tb.anisoLevel) };
-					tex.SetPixels(px);
-					tex.Apply(true, false);
-					tex.Compress(true);
-					tex.Apply(false, true);
-					var m = new Material(baseMat) { name = AnimalNames[animal] + "Material_CI_" + LookNames[animal][k + 3] };
-					m.SetTexture(prop, tex);
-					looks[k] = m;
-				}
+				for (int k = 0; k < 3; k++) looks[k] = new Material(baseMat) { name = AnimalNames[animal] + "Material_CI_" + LookNames[animal][k + 3] };
 				made[animal] = looks;
-				Log("Made the " + AnimalNames[animal] + "'s three new looks (" + prop + ", " + size + " px) in " + ((Time.realtimeSinceStartup - started) * 1000f).ToString("F0", CultureInfo.InvariantCulture) + " ms");
+				DynamicIslands.instance.StartCoroutine(PaintLooks(animal, looks, prop, new[] { tb, t1, t2 }));
 				return looks;
 			}
 			catch (Exception e)
@@ -289,6 +279,66 @@ namespace DynamicIslands.Editor
 				Debug.LogWarning("[CUSTOM ISLANDS] [animal looks] Making the " + AnimalNames[animal] + " looks: " + e);
 				return null;
 			}
+		}
+
+		/// <summary>How many animals' new coats are being painted (tests wait for it), and how many were.</summary>
+		internal static int Painting, Painted;
+
+		/// <summary>The three new coats: Raft's textures read one a frame, the pictures worked out on a thread of their own, put
+		/// on the materials one a frame.</summary>
+		static System.Collections.IEnumerator PaintLooks(int animal, Material[] looks, string prop, Texture[] from)
+		{
+			Painting++;
+			float started = Time.realtimeSinceStartup, most = 0f;
+			int size = Mathf.Min(1024, from[0].width);
+			var read = new Color32[3][];
+			var pictures = new Color32[3][];
+			string problem = null;
+			for (int i = 0; i < 3 && problem == null; i++)
+			{
+				float at = Time.realtimeSinceStartup;
+				try { read[i] = Read(from[i], size); }
+				catch (Exception e) { problem = e.ToString(); }
+				most = Mathf.Max(most, Time.realtimeSinceStartup - at);
+				yield return null;
+			}
+			if (problem == null)
+			{
+				bool done = false;
+				var painter = new System.Threading.Thread(() =>
+				{
+					try { for (int k = 0; k < 3; k++) pictures[k] = Recolour(animal, k + 3, read[0], read[1], read[2], size); }
+					catch (Exception e) { problem = e.ToString(); }
+					System.Threading.Volatile.Write(ref done, true);
+				}) { IsBackground = true, Priority = System.Threading.ThreadPriority.BelowNormal, Name = "CI animal looks" };
+				painter.Start();
+				while (!System.Threading.Volatile.Read(ref done)) yield return null;
+			}
+			for (int k = 0; k < 3 && problem == null; k++)
+			{
+				float at = Time.realtimeSinceStartup;
+				try
+				{
+					if (looks[k] != null && from[0] != null)
+					{
+						Texture tb = from[0];
+						var tex = new Texture2D(size, size, TextureFormat.RGBA32, true, false) { name = "CI_" + AnimalNames[animal] + "_" + LookNames[animal][k + 3], wrapMode = tb.wrapMode, filterMode = tb.filterMode, anisoLevel = Mathf.Max(1, tb.anisoLevel) };
+						tex.SetPixels32(pictures[k]);
+						tex.Apply(true, false);
+						tex.Compress(true);
+						tex.Apply(false, true);
+						looks[k].SetTexture(prop, tex);
+					}
+				}
+				catch (Exception e) { problem = e.ToString(); }
+				pictures[k] = null;
+				most = Mathf.Max(most, Time.realtimeSinceStartup - at);
+				yield return null;
+			}
+			Painting--;
+			if (problem != null) { Debug.LogWarning("[CUSTOM ISLANDS] [animal looks] Painting the " + AnimalNames[animal] + " looks (they keep its usual coat): " + problem); yield break; }
+			Painted++;
+			Log("Painted the " + AnimalNames[animal] + "'s three new looks (" + prop + ", " + size + " px) in " + ((Time.realtimeSinceStartup - started) * 1000f).ToString("F0", CultureInfo.InvariantCulture) + " ms, at most " + (most * 1000f).ToString("F0", CultureInfo.InvariantCulture) + " ms of it in one frame");
 		}
 
 		/// <summary>The texture Raft's rare material swaps (its albedo): the one that differs from the normal material's.</summary>
@@ -303,7 +353,7 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>A copy of a texture's colours (Raft's can't be read: drawn on the graphics card and read back), sRGB as painted.</summary>
-		static Color[] Read(Texture src, int size)
+		static Color32[] Read(Texture src, int size)
 		{
 			RenderTexture rt = RenderTexture.GetTemporary(size, size, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
 			RenderTexture prev = RenderTexture.active;
@@ -314,8 +364,7 @@ namespace DynamicIslands.Editor
 				RenderTexture.active = rt;
 				t = new Texture2D(size, size, TextureFormat.RGBA32, false, false);
 				t.ReadPixels(new Rect(0, 0, size, size), 0, 0, false);
-				t.Apply(false);
-				return t.GetPixels();
+				return t.GetPixels32();
 			}
 			finally
 			{
@@ -331,7 +380,7 @@ namespace DynamicIslands.Editor
 
 		static float Lum(Color c) { return c.r * 0.299f + c.g * 0.587f + c.b * 0.114f; }
 		static float Smooth(float a, float b, float x) { float t = Mathf.Clamp01((x - a) / (b - a)); return t * t * (3f - 2f * t); }
-		static float Diff(Color a, Color b) { return Mathf.Abs(a.r - b.r) + Mathf.Abs(a.g - b.g) + Mathf.Abs(a.b - b.b); }
+		static float Diff(Color32 p, Color32 q) { Color a = p, b = q; return Mathf.Abs(a.r - b.r) + Mathf.Abs(a.g - b.g) + Mathf.Abs(a.b - b.b); }
 
 		static float Hash01(long ix, long iy, long salt)
 		{
@@ -359,6 +408,29 @@ namespace DynamicIslands.Editor
 			float sc = size / 1024f;
 			float[] cells = { 14f * sc, 28f * sc }, radii = { 2.4f * sc, 4.6f * sc };
 			long[] salts = { 0, 10 };
+			// (each cell's oval once, not again for every pixel near it: 9 cells of 2 sizes for each of a million pixels)
+			var ovals = new float[2][];
+			var across = new int[2];
+			for (int layer = 0; layer < 2; layer++)
+			{
+				float cell = cells[layer];
+				int w = across[layer] = (int)Math.Floor((size - 1) / cell) + 3;
+				float[] all = ovals[layer] = new float[w * w * 7];
+				long s = salt + salts[layer];
+				for (int j = 0; j < w * w; j++)
+				{
+					long cx = j % w - 1, cy = j / w - 1;
+					float px = (cx + 0.1f + 0.8f * Hash01(cx, cy, s)) * cell, py = (cy + 0.1f + 0.8f * Hash01(cx, cy, s + 1)) * cell;
+					float keepAt = 0.15f + 0.85f * Smooth(0.3f, 0.7f, VNoise(px / (150f * sc), py / (150f * sc), salt + 7));
+					if (Hash01(cx, cy, s + 5) >= keepAt) continue; // (strength 0: none here)
+					float ang = Hash01(cx, cy, s + 3) * Mathf.PI;
+					all[j * 7] = 0.55f + 0.45f * Hash01(cx, cy, s + 6);
+					all[j * 7 + 1] = px; all[j * 7 + 2] = py;
+					all[j * 7 + 3] = radii[layer] * (0.55f + 0.9f * Hash01(cx, cy, s + 2));
+					all[j * 7 + 4] = Mathf.Cos(ang); all[j * 7 + 5] = Mathf.Sin(ang);
+					all[j * 7 + 6] = 1f + 0.9f * Hash01(cx, cy, s + 4);
+				}
+			}
 			for (int i = 0; i < o.Length; i++)
 			{
 				if (mask[i] <= 0.001f) continue;
@@ -366,21 +438,16 @@ namespace DynamicIslands.Editor
 				float best = 0f;
 				for (int layer = 0; layer < 2; layer++)
 				{
-					float cell = cells[layer], radius = radii[layer];
-					long s = salt + salts[layer];
-					long gx = (long)Math.Floor(x / cell), gy = (long)Math.Floor(y / cell);
-					for (long oy = -1; oy <= 1; oy++)
-						for (long ox = -1; ox <= 1; ox++)
+					int w = across[layer], gx = (int)Math.Floor(x / cells[layer]), gy = (int)Math.Floor(y / cells[layer]);
+					float[] all = ovals[layer];
+					for (int oy = 0; oy <= 2; oy++)
+						for (int ox = 0; ox <= 2; ox++)
 						{
-							long cx = gx + ox, cy = gy + oy;
-							float px = (cx + 0.1f + 0.8f * Hash01(cx, cy, s)) * cell, py = (cy + 0.1f + 0.8f * Hash01(cx, cy, s + 1)) * cell;
-							float keepAt = 0.15f + 0.85f * Smooth(0.3f, 0.7f, VNoise(px / (150f * sc), py / (150f * sc), salt + 7));
-							if (Hash01(cx, cy, s + 5) >= keepAt) continue;
-							float r = radius * (0.55f + 0.9f * Hash01(cx, cy, s + 2));
-							float ang = Hash01(cx, cy, s + 3) * Mathf.PI, asp = 1f + 0.9f * Hash01(cx, cy, s + 4);
-							float strength = 0.55f + 0.45f * Hash01(cx, cy, s + 6);
-							float dx = x - px, dy = y - py, cs = Mathf.Cos(ang), sn = Mathf.Sin(ang);
-							float u = (dx * cs + dy * sn) / r, v = (-dx * sn + dy * cs) * asp / r;
+							int j = ((gy + oy) * w + gx + ox) * 7;
+							float strength = all[j];
+							if (strength <= best) continue;
+							float r = all[j + 3], dx = x - all[j + 1], dy = y - all[j + 2], cs = all[j + 4], sn = all[j + 5];
+							float u = (dx * cs + dy * sn) / r, v = (-dx * sn + dy * cs) * all[j + 6] / r;
 							float k = (1f - Smooth(0.4f, 1f, Mathf.Sqrt(u * u + v * v))) * strength;
 							if (k > best) best = k;
 						}
@@ -390,7 +457,7 @@ namespace DynamicIslands.Editor
 			return o;
 		}
 
-		static float MeanLum(Color[] src, float[] mask)
+		static float MeanLum(Color32[] src, float[] mask)
 		{
 			double sum = 0; int n = 0;
 			for (int i = 0; i < src.Length; i++) if (mask[i] > 0.5f) { sum += Lum(src[i]); n++; }
@@ -398,17 +465,17 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>The colour shaded by the source's own light and dark where mask (its painted detail kept).</summary>
-		static Color[] Paint(Color[] src, float[] mask, Color colour, float keep)
+		static Color32[] Paint(Color32[] src, float[] mask, Color colour, float keep)
 		{
 			double sum = 0; int n = 0;
 			for (int i = 0; i < src.Length; i++) if (mask[i] > 0.5f) { sum += Lum(src[i]); n++; }
 			float mean = n > 0 ? Mathf.Max((float)(sum / n), 0.05f) : 0.5f;
-			var o = new Color[src.Length];
+			var o = new Color32[src.Length];
 			for (int i = 0; i < src.Length; i++)
 			{
 				Color s = src[i];
 				float m = mask[i];
-				if (m <= 0f) { o[i] = s; continue; }
+				if (m <= 0f) { o[i] = src[i]; continue; }
 				float ratio = Mathf.Clamp(1f + (Lum(s) / mean - 1f) * keep, 0.45f, 1.4f);
 				o[i] = new Color(
 					Mathf.Lerp(s.r, Mathf.Clamp01(colour.r * ratio), m),
@@ -419,7 +486,7 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>Gold sheen: towards a warm light gold where the source itself is light (its own value), no dots.</summary>
-		static Color[] Sheen(Color[] src, Color[] img, float[] mask)
+		static Color32[] Sheen(Color32[] src, Color32[] img, float[] mask)
 		{
 			float mean = MeanLum(src, mask);
 			for (int i = 0; i < img.Length; i++)
@@ -435,7 +502,7 @@ namespace DynamicIslands.Editor
 		static float[] Mask(int n, Func<int, float> f) { var m = new float[n]; for (int i = 0; i < n; i++) m[i] = f(i); return m; }
 
 		/// <summary>Look 3, 4 or 5 of an animal from Raft's normal (B) and rare (R1, R2) textures.</summary>
-		internal static Color[] Recolour(int animal, int look, Color[] B, Color[] R1, Color[] R2, int size)
+		internal static Color32[] Recolour(int animal, int look, Color32[] B, Color32[] R1, Color32[] R2, int size)
 		{
 			int n = B.Length;
 			if (animal == 0)
@@ -446,7 +513,7 @@ namespace DynamicIslands.Editor
 				if (look == 4)
 				{
 					// (slate feathers; speckles more on the light feather tips, few round the eye)
-					Color[] o = Paint(B, changed, new Color(0.34f, 0.335f, 0.32f), 0.85f);
+					Color32[] o = Paint(B, changed, new Color(0.34f, 0.335f, 0.32f), 0.85f);
 					float[] d = Speckles(size, 41, changed);
 					float mean = MeanLum(B, changed);
 					var dot = new Color(0.86f, 0.84f, 0.78f);
@@ -457,7 +524,8 @@ namespace DynamicIslands.Editor
 						float head = Smooth(0.1f, 0.24f, Mathf.Sqrt(fx * fx + fy * fy));
 						float light = 0.55f + 0.45f * Smooth(mean - 0.06f, mean + 0.1f, Lum(B[i]));
 						float k = d[i] * changed[i] * light * (0.25f + 0.75f * head);
-						o[i] = new Color(Mathf.Lerp(o[i].r, dot.r, k), Mathf.Lerp(o[i].g, dot.g, k), Mathf.Lerp(o[i].b, dot.b, k), o[i].a);
+						Color was = o[i];
+						o[i] = new Color(Mathf.Lerp(was.r, dot.r, k), Mathf.Lerp(was.g, dot.g, k), Mathf.Lerp(was.b, dot.b, k), was.a);
 					}
 					return o;
 				}
@@ -483,7 +551,7 @@ namespace DynamicIslands.Editor
 			float[] fur = Mask(n, i => Smooth(0.08f, 0.16f, Lum(B[i])));
 			if (look == 3)
 			{
-				float[] patch = Mask(n, i => Smooth(0.15f, 0.21f, R1[i].r - R1[i].g) * fur[i]);
+				float[] patch = Mask(n, i => Smooth(0.15f, 0.21f, (R1[i].r - R1[i].g) / 255f) * fur[i]);
 				return Paint(R1, patch, new Color(0.22f, 0.20f, 0.19f), 0.8f);
 			}
 			if (look == 4) return Paint(B, fur, new Color(0.84f, 0.78f, 0.66f), 0.8f);
@@ -526,7 +594,7 @@ namespace DynamicIslands.Editor
 	{
 		static void Prefix(AI_NetworkBehaviour_Domestic __instance)
 		{
-			try { AnimalLooks.Ensure(__instance.rareMaterialScript, __instance.behaviourType); }
+			try { AnimalLooks.Ensure(__instance.rareMaterialScript, __instance.behaviourType, false); }
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [animal looks] " + e); }
 		}
 	}
@@ -541,7 +609,7 @@ namespace DynamicIslands.Editor
 			try
 			{
 				AI_NetworkBehaviour a = __instance.GetComponentInParent<AI_NetworkBehaviour>();
-				AnimalLooks.Ensure(__instance, a != null ? a.behaviourType : (AI_NetworkBehaviourType)(-1));
+				AnimalLooks.Ensure(__instance, a != null ? a.behaviourType : (AI_NetworkBehaviourType)(-1), true);
 			}
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [animal looks] " + e); }
 		}

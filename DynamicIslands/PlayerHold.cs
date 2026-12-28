@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using HarmonyLib;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -345,13 +346,36 @@ namespace DynamicIslands.Editor
 		}
 	}
 
-	/// <summary>The animals in the scene, looked up at most every 0.5 s and shared (3.6.4): the randomizer's colours, zap spots,
-	/// tinted spawns, the ghost ship, taming and the rogue shark each searched the whole scene on their own timers - 20-180 ms
-	/// each with big islands loaded. An animal gone since is a destroyed object: every user skips null ones.</summary>
+	/// <summary>The animals in the world, made up at most every 0.5 s and shared: the randomizer's colours, zap spots, tinted
+	/// spawns, the ghost ship, taming and the rogue shark ask for them on timers. From Raft's own list of them: every animal
+	/// on every machine is made by Network_Host_Entities.CreateAINetworkBehaviour, which puts it in NetworkIDManager, and its
+	/// OnDestroy takes it out (a search of the whole scene took 20-180 ms with big islands loaded, twice a second in a world
+	/// with the randomizer on). An animal gone since is a destroyed object: every user skips null ones.</summary>
 	public static class Animals
 	{
 		static AI_NetworkBehaviour[] all = new AI_NetworkBehaviour[0];
+		static readonly List<AI_NetworkBehaviour> found = new List<AI_NetworkBehaviour>();
 		static float until = -1f;
+
+		static AI_NetworkBehaviour[] Find()
+		{
+			AI_NetworkBehaviour[] known = NetworkIDManager.GetNetworkdIDs<AI_NetworkBehaviour>();
+			if (known == null) return new AI_NetworkBehaviour[0]; // (no animal made yet)
+			found.Clear();
+			foreach (AI_NetworkBehaviour a in known) if (a != null && a.gameObject.activeInHierarchy) found.Add(a);
+			return found.ToArray();
+		}
+
+		/// <summary>The animal with this object index as Raft knows it now (one just made too), or null.</summary>
+		public static AI_NetworkBehaviour ByIndex(uint index)
+		{
+			AI_NetworkBehaviour a = index != 0 ? NetworkIDManager.GetNetworkIDFromObjectIndex<AI_NetworkBehaviour>(index) : null;
+			return a != null && a.gameObject.activeInHierarchy ? a : null;
+		}
+
+		/// <summary>Tests: the animals from Raft's list now, and as a search of the whole scene finds them.</summary>
+		internal static AI_NetworkBehaviour[] FindNow() { return Find(); }
+		internal static AI_NetworkBehaviour[] FindInScene() { return Object.FindObjectsOfType<AI_NetworkBehaviour>(); }
 
 		public static AI_NetworkBehaviour[] All
 		{
@@ -359,13 +383,48 @@ namespace DynamicIslands.Editor
 			{
 				if (Time.unscaledTime >= until || Time.unscaledTime < until - 1f)
 				{
-					all = Object.FindObjectsOfType<AI_NetworkBehaviour>();
+					all = Find();
 					until = Time.unscaledTime + 0.5f;
 				}
 				return all;
 			}
 		}
 	}
+
+	/// <summary>Raft's objects of one kind (jellyfish, fish schools, bobbers), each noted as it wakes (SeenPatches) - in place
+	/// of a search of the whole scene on a timer. The scene is searched once, at the first use, for those from before the mod
+	/// was loaded. A switched-off one is in the list too: ask activeInHierarchy.</summary>
+	public static class Seen<T> where T : Component
+	{
+		static readonly List<T> all = new List<T>();
+		static bool searched;
+
+		internal static void Add(T one) { if (one != null) all.Add(one); }
+
+		/// <summary>The living ones. Don't keep the list: it is the shared one.</summary>
+		public static List<T> All
+		{
+			get
+			{
+				if (!searched)
+				{
+					searched = true;
+					foreach (T one in Object.FindObjectsOfType<T>()) if (!all.Contains(one)) all.Add(one);
+				}
+				for (int i = all.Count - 1; i >= 0; i--) if (all[i] == null) { all[i] = all[all.Count - 1]; all.RemoveAt(all.Count - 1); }
+				return all;
+			}
+		}
+	}
+
+	[HarmonyPatch(typeof(JellyFish), "Awake")]
+	static class SeenJellyFish { static void Postfix(JellyFish __instance) { Seen<JellyFish>.Add(__instance); } }
+
+	[HarmonyPatch(typeof(FishSchool), "Awake")]
+	static class SeenFishSchool { static void Postfix(FishSchool __instance) { Seen<FishSchool>.Add(__instance); } }
+
+	[HarmonyPatch(typeof(Bobber), "Awake")]
+	static class SeenBobber { static void Postfix(Bobber __instance) { Seen<Bobber>.Add(__instance); } }
 
 	/// <summary>
 	/// Host: where each player stands on a custom island (relative to it), seen every second and kept in the world's

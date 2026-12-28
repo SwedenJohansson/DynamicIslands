@@ -882,7 +882,10 @@ namespace DynamicIslands.Editor
 		/// <summary>The host's list as a message (Data: "group\tname\t1|0" lines).</summary>
 		internal static IslandNetMessage Message()
 		{
-			return new IslandNetMessage { Kind = IslandNetMessage.QuestCount, Data = Text(CountHere()) };
+			List<Quest> quests = CountHere();
+			// (still counting: a part would show "ALL DONE" - Tick sends everyone the whole count, this player too)
+			if (!Complete) { lastSent = null; return null; }
+			return new IslandNetMessage { Kind = IslandNetMessage.QuestCount, Data = Text(quests) };
 		}
 
 		static string Text(List<Quest> quests) { return string.Join("\n", quests.Select(q => Clean(q.Group) + "\t" + Clean(q.Name) + "\t" + (q.Done ? "1" : "0")).ToArray()); }
@@ -904,7 +907,7 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>A player's world was left or another came: the host's count goes until the next arrives.</summary>
-		internal static void Reset() { fromHost = null; lastSent = null; }
+		internal static void Reset() { fromHost = null; lastSent = null; latest = null; }
 
 		/// <summary>Host, every few seconds: the count sent to everyone when it changed.</summary>
 		public static void Tick()
@@ -912,17 +915,35 @@ namespace DynamicIslands.Editor
 			if (Time.unscaledTime < nextCount) return;
 			nextCount = Time.unscaledTime + 5f;
 			if (!LoadSceneManager.IsGameSceneLoaded) { Reset(); return; }
+			// (what the count and the first look at the islands' sizes read from their files, kept for the next session)
+			IslandCache.SaveNotBefore();
 			if (!Raft_Network.IsHost) return;
-			string text = Text(CountHere());
+			latest = CountHere();
+			latestAt = Time.unscaledTime;
+			if (!Complete) { latest = null; return; }
+			IslandCache.ReadPagesAhead();
+			string text = Text(latest);
 			if (text == lastSent) return;
 			lastSent = text;
 			IslandNetwork.SendToEveryone(new IslandNetMessage { Kind = IslandNetMessage.QuestCount, Data = text });
 		}
 
+		/// <summary>False while the islands that can still come aren't all counted: their files are being read (once, after an
+		/// update of the mod or a library install; a few seconds).</summary>
+		internal static bool Complete { get; private set; }
+		/// <summary>The last count (All) was this machine's own and not complete yet.</summary>
+		internal static bool Counting { get { return (Raft_Network.IsHost || fromHost == null) && !Complete; } }
+		static List<Quest> latest;
+		static float latestAt;
+
+		/// <summary>The count as Tick made it, a few seconds old at most (null: none that new).</summary>
+		internal static List<Quest> Latest { get { return latest != null && Time.unscaledTime - latestAt < 6f && Time.unscaledTime >= latestAt ? latest : null; } }
+
 		/// <summary>This machine's own count (the host's, the one it sends).</summary>
 		internal static List<Quest> CountHere()
 		{
 			var list = new List<Quest>();
+			Complete = true;
 			var counted = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 			WorldPlan plan = WorldDirector.Plan;
 			if (StoryChain.Active && StoryChain.Steps.Count > 0)
@@ -947,23 +968,24 @@ namespace DynamicIslands.Editor
 					if (counted.Contains(r.WhatArg)) continue;
 					List<IslandWorldState.Entry> at = WorldDirector.Refs(r.Id, null);
 					if (at.Count == 0) at = WorldDirector.Refs(r.WhatArg, null);
-					IslandQuest q = IslandQuest.From(at.Count > 0 ? IslandCache.PropsOf(at[0]) : IslandCache.Props(r.WhatArg));
-					if (q.Steps.Count == 0) continue;
+					int steps = (at.Count > 0 ? IslandCache.QuestLineOf(at[0]) : IslandCache.QuestLineOf(r.WhatArg)).Steps;
+					if (steps == 0) continue;
 					counted.Add(r.WhatArg);
 					if (at.Count > 0) counted.Add(at[0].HostName);
 					// (a copy spawned by hand (F10 SpawnIsland before 10-31) whose quest was done counts: player 10-30)
 					list.Add(new Quest { Name = NameOf(at, r, r.Id), Group = r.Beside ? PlanStory : PlanIslands, Done = at.Concat(IslandWorldState.Islands.Where(x =>
-						string.IsNullOrEmpty(x.Rule) && string.Equals(x.HostName ?? x.Name, r.WhatArg, StringComparison.OrdinalIgnoreCase))).Any(e => QuestTracker.StepOf(e) >= q.Steps.Count) });
+						string.IsNullOrEmpty(x.Rule) && string.Equals(x.HostName ?? x.Name, r.WhatArg, StringComparison.OrdinalIgnoreCase))).Any(e => QuestTracker.StepOf(e) >= steps) });
 				}
+			ILookup<string, IslandWorldState.Entry> byName = IslandWorldState.Islands.ToLookup(x => x.HostName, StringComparer.OrdinalIgnoreCase);
 			// Every other island with a quest that has come
 			foreach (IslandWorldState.Entry e in IslandWorldState.Islands)
 			{
 				if (e.Failed || counted.Contains(e.HostName)) continue;
-				IslandQuest q = IslandQuest.From(IslandCache.PropsOf(e));
-				if (q.Steps.Count == 0) continue;
+				IslandCache.QuestLine q = IslandCache.QuestLineOf(e);
+				if (q.Steps == 0) continue;
 				counted.Add(e.HostName);
-				List<IslandWorldState.Entry> same = IslandWorldState.Islands.Where(x => x.HostName.Equals(e.HostName, StringComparison.OrdinalIgnoreCase)).ToList();
-				list.Add(new Quest { Name = Behaviours.IslandTitle(e) + (q.Title.Length > 0 ? " \u2013 " + q.Title : ""), Group = same.Any(QuestBook.IsMainIsland) ? PlanStory : Met, Done = same.Any(x => QuestTracker.StepOf(x) >= q.Steps.Count) });
+				List<IslandWorldState.Entry> same = byName[e.HostName].ToList();
+				list.Add(new Quest { Name = Behaviours.IslandTitle(e) + (q.Quest.Length > 0 ? " \u2013 " + q.Quest : ""), Group = same.Any(QuestBook.IsMainIsland) ? PlanStory : Met, Done = same.Any(x => QuestTracker.StepOf(x) >= q.Steps) });
 			}
 			// The islands this world takes part with while sailing that have a quest and haven't come yet (ROADMAP CT9 - the user,
 			// 2026-10-06: 47 islands ticked, the journal said 1/12: only the plan's and the islands that had come were counted)
@@ -974,20 +996,25 @@ namespace DynamicIslands.Editor
 				var mainTitles = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 				foreach (IntroRule r in StoryChain.BookRules.Where(x => x.What == "island" && x.WhatArg.Length > 0))
 				{
-					string t;
+					string t = IslandCache.QuestLineOf(r.WhatArg).Title;
 					mainTitles.Add(r.WhatArg);
-					if (IslandCache.Props(r.WhatArg).TryGetValue(IslandProps.Title, out t) && !string.IsNullOrEmpty(t)) mainTitles.Add(t);
+					if (t.Length > 0) mainTitles.Add(t);
 				}
-				foreach (string name in StillToCome())
+				var here = new HashSet<string>(IslandWorldState.Islands.Select(x => x.Name), StringComparer.OrdinalIgnoreCase);
+				bool read = IslandCache.PoolReady();
+				List<string> toCome = StillToCome();
+				Complete = read && IslandCache.LinesReady(toCome);
+				foreach (string name in Complete ? toCome : new List<string>())
 				{
-					if (counted.Contains(name) || IslandWorldState.Islands.Any(x => x.Name.Equals(name, StringComparison.OrdinalIgnoreCase))) continue;
-					IslandQuest q = IslandQuest.From(IslandCache.Props(name));
-					if (q.Steps.Count == 0) continue;
+					if (counted.Contains(name) || here.Contains(name)) continue;
+					// (the quest line kept on disk: the whole file of every island that can come was read here, all in one go
+					// seconds after the world had loaded)
+					IslandCache.QuestLine q = IslandCache.QuestLineOf(name);
+					if (q.Steps == 0) continue;
 					counted.Add(name);
-					string title;
-					IslandCache.Props(name).TryGetValue(IslandProps.Title, out title);
-					if (mainTitles.Contains(string.IsNullOrEmpty(title) ? name : title)) continue;
-					list.Add(new Quest { Name = (string.IsNullOrEmpty(title) ? name : title) + (q.Title.Length > 0 ? " – " + q.Title : ""), Group = ToCome });
+					string title = q.Title.Length > 0 ? q.Title : name;
+					if (mainTitles.Contains(title)) continue;
+					list.Add(new Quest { Name = title + (q.Quest.Length > 0 ? " – " + q.Quest : ""), Group = ToCome });
 				}
 			}
 			// The islands' further quests (ROADMAP LM4), each on its own line
@@ -995,8 +1022,9 @@ namespace DynamicIslands.Editor
 			foreach (IslandWorldState.Entry e in IslandWorldState.Islands)
 			{
 				if (e.Failed || !further.Add(e.HostName)) continue;
-				int count = QuestTracker.QuestsOf(e);
-				List<IslandWorldState.Entry> same = IslandWorldState.Islands.Where(x => x.HostName.Equals(e.HostName, StringComparison.OrdinalIgnoreCase)).ToList();
+				int count = IslandCache.QuestLineOf(e).Quests;
+				if (count < 2) continue;
+				List<IslandWorldState.Entry> same = byName[e.HostName].ToList();
 				for (int n = 1; n < count; n++)
 				{
 					IslandQuest q = QuestTracker.QuestOf(e, n);
@@ -1015,6 +1043,8 @@ namespace DynamicIslands.Editor
 		internal static List<string> StillToCome()
 		{
 			if (Time.unscaledTime - toComeAt < 10f) return toCome;
+			// (the files it asks being read: none yet)
+			if (!IslandCache.PoolReady()) return new List<string>();
 			toComeAt = Time.unscaledTime;
 			return toCome = CustomIslandSpawner.Pool(true).Select(p => p.Key).Where(n => n != CustomIslandSpawner.GeneratedEntry && !n.StartsWith(CustomIslandSpawner.TypePrefix, StringComparison.OrdinalIgnoreCase)).ToList();
 		}
@@ -1026,7 +1056,8 @@ namespace DynamicIslands.Editor
 		{
 			WorldPlan plan = WorldDirector.Plan;
 			if (!Raft_Network.IsHost || !CustomIslandSpawner.Enabled || (plan != null && !plan.Random)) return new List<string>();
-			return StillToCome().Where(n => !IslandWorldState.Islands.Any(x => x.Name.Equals(n, StringComparison.OrdinalIgnoreCase))).ToList();
+			var here = new HashSet<string>(IslandWorldState.Islands.Select(x => x.Name), StringComparer.OrdinalIgnoreCase);
+			return StillToCome().Where(n => !here.Contains(n)).ToList();
 		}
 
 		/// <summary>Dev tests: the next StillToCome reads the pool again.</summary>
@@ -1037,15 +1068,13 @@ namespace DynamicIslands.Editor
 		{
 			if (at.Count > 0)
 			{
-				IslandQuest q = IslandQuest.From(IslandCache.PropsOf(at[0]));
-				return Behaviours.IslandTitle(at[0]) + (q.Title.Length > 0 ? " \u2013 " + q.Title : "");
+				string quest = IslandCache.QuestLineOf(at[0]).Quest;
+				return Behaviours.IslandTitle(at[0]) + (quest.Length > 0 ? " \u2013 " + quest : "");
 			}
 			if (r != null && r.What == "island" && r.WhatArg.Length > 0)
 			{
-				Dictionary<string, string> props = IslandCache.Props(r.WhatArg);
-				string title = ObjectProps.Get(props, IslandProps.Title);
-				IslandQuest q = IslandQuest.From(props);
-				return (title.Length > 0 ? title : r.WhatArg) + (q.Title.Length > 0 ? " \u2013 " + q.Title : "");
+				IslandCache.QuestLine q = IslandCache.QuestLineOf(r.WhatArg);
+				return (q.Title.Length > 0 ? q.Title : r.WhatArg) + (q.Quest.Length > 0 ? " \u2013 " + q.Quest : "");
 			}
 			return r != null && r.Label.Length > 0 ? r.Label : "'" + id + "'";
 		}
@@ -1075,10 +1104,9 @@ namespace DynamicIslands.Editor
 	/// </summary>
 	public static class NoteCount
 	{
-		public static void Count(out int found, out int total)
+		/// <summary>The islands whose notes count: the island's name as the journal's page keys have it -> its file.</summary>
+		internal static Dictionary<string, string> Islands()
 		{
-			found = total = 0;
-			// (island name as the journal's page keys have it -> its file)
 			var islands = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 			foreach (IslandWorldState.Entry e in IslandWorldState.Islands)
 				if (!e.Failed && !islands.ContainsKey(e.HostName)) islands[e.HostName] = e.Name;
@@ -1087,10 +1115,17 @@ namespace DynamicIslands.Editor
 				if (r.What == "island" && r.WhatArg.Length > 0 && !islands.ContainsKey(r.WhatArg)) islands[r.WhatArg] = r.WhatArg;
 			foreach (string name in QuestCount.TickedToCome())   // (CA31)
 				if (!islands.ContainsKey(name)) islands[name] = name;
+			return islands;
+		}
+
+		public static void Count(out int found, out int total)
+		{
+			found = total = 0;
+			Dictionary<string, string> islands = Islands();
 			// (by island name: a note found on any copy of the island - AU41 page keys)
 			var pages = new HashSet<string>(StoryBook.Pages.Select(p => StoryBook.PlainKey(p.Key)), StringComparer.OrdinalIgnoreCase);
 			foreach (KeyValuePair<string, string> island in islands)
-				foreach (int n in IslandCache.NotesOf(island.Value))
+				foreach (int n in IslandCache.PagesOf(island.Value).Notes)
 				{
 					total++;
 					if (pages.Contains("note:" + island.Key + ":" + n)) found++;
@@ -1108,7 +1143,7 @@ namespace DynamicIslands.Editor
 			IslandWorldState.Entry e = IslandWorldState.Islands.FirstOrDefault(x => !x.Failed && x.HostName.Equals(hostName, StringComparison.OrdinalIgnoreCase));
 			if (e == null) return false;
 			var pages = new HashSet<string>(StoryBook.Pages.Select(p => StoryBook.PlainKey(p.Key)), StringComparer.OrdinalIgnoreCase);
-			foreach (int n in IslandCache.NotesOf(e.Name))
+			foreach (int n in IslandCache.PagesOf(e.Name).Notes)
 			{
 				total++;
 				if (pages.Contains("note:" + e.HostName + ":" + n)) found++;
@@ -1138,6 +1173,8 @@ namespace DynamicIslands.Editor
 		{
 			public string Name, Help;
 			public int Done, Total;
+			/// <summary>Not all counted yet: islands' files are being read (IslandCache.ReadAhead).</summary>
+			public bool Counting;
 			public int Percent { get { return QuestCount.Percent(Done, Total); } }
 		}
 
@@ -1147,7 +1184,8 @@ namespace DynamicIslands.Editor
 			var rows = new List<Row>();
 			int done, total;
 			QuestCount.Count(QuestCount.All(), out done, out total);
-			rows.Add(new Row { Name = "Quests", Done = done, Total = total, Help = "The custom islands' quests done, of all this world has: the world plan's islands with a quest (counted from the start, also before they come) and every other island with a quest that has come. Raft's own story isn't counted. Click the bar at the top for the list." });
+			bool counting = QuestCount.Counting, reading = counting || !IslandCache.PagesReady(NoteCount.Islands().Values);
+			rows.Add(new Row { Name = "Quests", Counting = counting, Done = done, Total = total, Help = "The custom islands' quests done, of all this world has: the world plan's islands with a quest (counted from the start, also before they come) and every other island with a quest that has come. Raft's own story isn't counted. Click the bar at the top for the list." });
 			// The islands: in the world (not Raft's islands' extras) and the plan's saved islands still to come
 			var islands = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 			int reached = 0;
@@ -1163,32 +1201,49 @@ namespace DynamicIslands.Editor
 			// (and the saved islands ticked for this world's sailing still to come - CA31: a world with ~50 ticked showed 3/19)
 			foreach (string name in QuestCount.TickedToCome())
 				if (!islands.ContainsKey(name)) islands[name] = name;
-			rows.Add(new Row { Name = "Islands reached", Done = reached, Total = islands.Count, Help = "Custom islands someone of the crew has set foot on, of the custom islands in this world, the ones its plan will still bring and the saved islands ticked for this world that can still turn up while sailing. Brand-new generated islands add to it as they come. Raft's own islands aren't counted." });
+			rows.Add(new Row { Name = "Islands reached", Counting = counting, Done = reached, Total = islands.Count, Help = "Custom islands someone of the crew has set foot on, of the custom islands in this world, the ones its plan will still bring and the saved islands ticked for this world that can still turn up while sailing. Brand-new generated islands add to it as they come. Raft's own islands aren't counted." });
 			int nf, nt;
-			NoteCount.Count(out nf, out nt);
-			rows.Add(new Row { Name = "Notes found", Done = nf, Total = nt, Help = "Notes read (by anyone of the crew) of the notes with a text on those islands. Each island's line under Quest Pages says how many of its own you have found." });
+			nf = nt = 0;
+			if (!reading) NoteCount.Count(out nf, out nt);
+			rows.Add(new Row { Name = "Notes found", Counting = reading, Done = nf, Total = nt, Help = "Notes read (by anyone of the crew) of the notes with a text on those islands. Each island's line under Quest Pages says how many of its own you have found." });
 			// Story items: every one those islands give, found - also used up since
 			var found = new HashSet<string>(StoryBook.FoundIds, StringComparer.OrdinalIgnoreCase);
 			var items = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 			foreach (KeyValuePair<string, string> island in islands)
 			{
+				if (reading) break;
 				IslandWorldState.Entry e = IslandWorldState.Islands.FirstOrDefault(x => x.HostName.Equals(island.Key, StringComparison.OrdinalIgnoreCase));
-				foreach (StoryItemDef d in StoryItems.Of(e != null ? IslandCache.PropsOf(e) : IslandCache.Props(island.Value))) if (d.Id.Length > 0) items.Add(d.Id);
+				// (one that stands: its own settings; else its file's)
+				if (e != null && e.Root != null) { foreach (StoryItemDef d in StoryItems.Of(IslandCache.PropsOf(e))) if (d.Id.Length > 0) items.Add(d.Id); }
+				else items.UnionWith(IslandCache.PagesOf(e != null ? e.Name : island.Value).Items);
 			}
-			rows.Add(new Row { Name = "Story items found", Done = items.Count(found.Contains), Total = items.Count, Help = "Story items found (keys, map pieces, logs...) of those the islands have - one used up since (a key a door took) still counts as found." });
+			rows.Add(new Row { Name = "Story items found", Counting = reading, Done = items.Count(found.Contains), Total = items.Count, Help = "Story items found (keys, map pieces, logs...) of those the islands have - one used up since (a key a door took) still counts as found." });
 			// Journal pages: the islands' notes and the pages their events write (by island name: found on any copy - AU41)
 			var pages = new HashSet<string>(StoryBook.Pages.Select(p => StoryBook.PlainKey(p.Key)), StringComparer.OrdinalIgnoreCase);
 			int pt = 0, pf = 0;
 			foreach (KeyValuePair<string, string> island in islands)
 			{
+				if (reading) break;
 				string file = IslandWorldState.Islands.Where(x => x.HostName.Equals(island.Key, StringComparison.OrdinalIgnoreCase)).Select(x => x.Name).FirstOrDefault() ?? island.Value;
-				foreach (int n in IslandCache.NotesOf(file)) { pt++; if (pages.Contains("note:" + island.Key + ":" + n)) pf++; }
-				foreach (string ev in IslandCache.EventPagesOf(file)) { pt++; if (pages.Contains("act:" + island.Key + ":" + ev)) pf++; }
+				IslandCache.Pages gives = IslandCache.PagesOf(file);
+				foreach (int n in gives.Notes) { pt++; if (pages.Contains("note:" + island.Key + ":" + n)) pf++; }
+				foreach (string ev in gives.Events) { pt++; if (pages.Contains("act:" + island.Key + ":" + ev)) pf++; }
 			}
-			rows.Add(new Row { Name = "Journal pages", Done = pf, Total = pt, Help = "The pages all the islands can give: their notes, and the pages their events write when something happens - a side quest's in this journal, a main story island's in Raft's notebook (" + ModKeys.RaftNotebookName + "). (The frequencies a plan gives out aren't counted here.)" });
+			rows.Add(new Row { Name = "Journal pages", Counting = reading, Done = pf, Total = pt, Help = "The pages all the islands can give: their notes, and the pages their events write when something happens - a side quest's in this journal, a main story island's in Raft's notebook (" + ModKeys.RaftNotebookName + "). (The frequencies a plan gives out aren't counted here.)" });
 			int sd = rows.Sum(r => r.Done), st = rows.Sum(r => r.Total);
-			rows.Add(new Row { Name = "Overall", Done = sd, Total = st, Help = "All of it together: quests, islands, notes, story items and pages done of all there is." });
+			rows.Add(new Row { Name = "Overall", Counting = reading, Done = sd, Total = st, Help = "All of it together: quests, islands, notes, story items and pages done of all there is." });
 			return rows;
+		}
+
+		/// <summary>Dev tests: waits until everything the rows count has been read.</summary>
+		internal static void ReadNow()
+		{
+			for (int i = 0; i < 1500; i++)
+			{
+				QuestCount.CountHere();
+				if (QuestCount.Complete && IslandCache.PagesReady(NoteCount.Islands().Values)) return;
+				System.Threading.Thread.Sleep(10);
+			}
 		}
 	}
 
@@ -1211,7 +1266,12 @@ namespace DynamicIslands.Editor
 		{
 			if (Time.unscaledTime < next) return;
 			next = Time.unscaledTime + CheckSeconds;
-			try { Check(QuestCount.All()); }
+			try
+			{
+				List<QuestCount.Quest> quests = QuestCount.Latest ?? QuestCount.All();
+				// (not on a count still being made: 90 % of a part would show the banner for good)
+				if (QuestCount.Complete) Check(quests);
+			}
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [quests] " + e.Message); }
 		}
 
@@ -1622,8 +1682,8 @@ namespace DynamicIslands.Editor
 			List<QuestCount.Quest> quests = QuestCount.All();
 			int done, total;
 			QuestCount.Count(quests, out done, out total);
-			UIKit.LabelOf(questButton).text = total == 0 ? "QUESTS: NONE YET" : "QUESTS  " + done + " / " + total + "  \u00B7  " + QuestCount.Percent(done, total) + "%" + (done == total ? "  \u00B7  ALL DONE" : "");
-			questFill.anchorMax = new Vector2(total == 0 ? 0f : (float)done / total, 1f);
+			UIKit.LabelOf(questButton).text = QuestCount.Counting ? "QUESTS  \u00B7  COUNTING..." : total == 0 ? "QUESTS: NONE YET" : "QUESTS  " + done + " / " + total + "  \u00B7  " + QuestCount.Percent(done, total) + "%" + (done == total ? "  \u00B7  ALL DONE" : "");
+			questFill.anchorMax = new Vector2(total == 0 || QuestCount.Counting ? 0f : (float)done / total, 1f);
 			NoteRefresh();
 			DailyRefresh();
 			if (shownKey == QuestsKey) readText.text = QuestList(quests);
@@ -1652,7 +1712,7 @@ namespace DynamicIslands.Editor
 			for (int i = 0; i < rows.Count && i < progressText.Count; i++)
 			{
 				WorldProgress.Row r = rows[i];
-				progressText[i].text = "<color=#f7cc6b>" + r.Name + "</color>  " + (r.Total == 0 ? "-" : r.Done + "/" + r.Total + (r.Name == "Quests" || r.Name == "Overall" ? "  \u00B7  " + r.Percent + "%" : ""));
+				progressText[i].text = "<color=#f7cc6b>" + r.Name + "</color>  " + (r.Counting ? "..." : r.Total == 0 ? "-" : r.Done + "/" + r.Total + (r.Name == "Quests" || r.Name == "Overall" ? "  \u00B7  " + r.Percent + "%" : ""));
 			}
 		}
 
@@ -1691,7 +1751,7 @@ namespace DynamicIslands.Editor
 			readIcon.enabled = false;
 			RefreshTakeOut();
 			List<QuestCount.Quest> quests = QuestCount.All();
-			readTitle.text = "Quests: " + QuestCount.Summary(quests).Replace(" quests done", " done");
+			readTitle.text = "Quests: " + (QuestCount.Counting ? "counting..." : QuestCount.Summary(quests)).Replace(" quests done", " done");
 			readText.text = QuestList(quests);
 			RefreshSelection();
 		}

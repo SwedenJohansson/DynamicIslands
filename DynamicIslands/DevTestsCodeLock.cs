@@ -239,6 +239,7 @@ namespace DynamicIslands
 				List<string> expected = CustomIslandSpawner.Pool(true).Select(p => p.Key)
 					.Where(n => IslandSpawner.ListSavedIslands().Contains(n) && IslandQuest.From(IslandCache.Props(n)).Steps.Count > 0
 						&& !IslandWorldState.Islands.Any(e => e.Name.Equals(n, StringComparison.OrdinalIgnoreCase) || e.HostName.Equals(n, StringComparison.OrdinalIgnoreCase))).ToList();
+				WorldProgress.ReadNow();
 				List<QuestCount.Quest> quests = QuestCount.All();
 				int toCome = quests.Count(q => q.Group == QuestCount.ToCome);
 				int done, total;

@@ -189,6 +189,30 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   The island files are not changed.
 - **Fixed: Small boulders glued to steep cliffs** (players): on some 40 islands, most of them on Star Fort, Shelter Atoll
   and Old Mine Islet, small scattered boulders hung half out in the air from a steep cliff. They are gone now; the island files are not changed.
+- **Less lag in worlds with islands:** another pass over what the mod does by itself while you play.
+  - Playing alone, the mod no longer packs the whole saved world for other players at every save. With other players
+    in the game it packs it beside the game instead of stopping it.
+  - The first seconds in a world: the mod no longer reads every island that could still come, and the size of every
+    island of the world, from their full files. It keeps what it needs in two small files.
+  - The first clucker, goat or llama of a session no longer stops the game for several seconds: its rare looks are
+    painted beside the game, and only in worlds that have them (Rare animal looks on More or Lots).
+  - A player who joins a world with many islands no longer stands still for seconds while the mod looks for the islands'
+    files, or again every half minute until they have all come.
+  - Taking pieces from Raft's own islands for a custom island is spread over many frames. The first island that needed
+    pieces from one of Raft's big islands stopped the game for up to 2.6 seconds. So is the list of Raft's objects, made
+    once when the first custom island comes near (over 1 second at once before, 9 for a joining player in one test). The ground
+    textures of snowy and volcanic islands are painted once there, not several times.
+  - A host sends the island files a player lacks a few at a time, the nearest islands first. With many missing they
+    were all sent at once, faster than the connection took them: over half of the parts got lost, they were sent again
+    and again, and the islands came late or never.
+  - Joining the same world again after leaving in the middle of a download asks for the missing islands at once, not
+    after half a minute.
+  - Every few seconds: the quest count, the islands waited for, the world plans' islands and the hotbar's key tabs
+    are looked up without going through everything again.
+  - Every frame: islanders, escorts, dug tunnels and quest steps with a zone cost far less, and an island that is
+    loading no longer makes the others be looked through again.
+  - Memory: an island left behind gives back its ground, its animals' walking maps and its cave hills' rock. Before,
+    each visit left them in memory until the game was closed.
 - **Fixed: Sea vines that stood out of the water** (players, builders): in shallow water they are now small enough to stay
   under the surface, in every world and on islands made before, and the generator makes them that size.
 - **Fixed: Ladders in The Drowned Gambit that could not be climbed** (players): Raft's ladders are climbed from one side
@@ -493,7 +517,7 @@ the same fault are fixed with it.
 ## 3.6.4 - 2026-12-12
 
 - **Fewer micro stutters in worlds with many islands:** the mod's per-frame work spiked every half second or so (a
-  profile showed it taking most of the frame time in a 12 s window). It no longer searches every loaded island's
+  tester's profile showed it adding up to 12 s). It no longer searches every loaded island's
   objects, every player and every island file on disk on each of those ticks: what it found is kept until an island's
   objects change, island files are looked at again every 15 s in a world (still 2 s in the editor; a library install
   or Tidy up is seen at once) and the players list is shared. The largest spike - 25 to 180 ms twice a second on the

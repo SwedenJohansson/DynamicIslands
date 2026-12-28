@@ -124,7 +124,7 @@ namespace DynamicIslands.Editor
 			Vector3 rp0 = r.transform.position;
 			islands.Clear();
 			IList<IslandWorldState.Entry> all = IslandWorldState.Islands;
-			for (int k = 0; k < all.Count; k++)
+			for (int k = 0; show && k < all.Count; k++) // (not shown: Raft draws its receivers every frame, also switched off)
 			{
 				IslandWorldState.Entry e = all[k];
 				// (not one an earlier plan of this world brought: only this plan's islands - receiver1109)

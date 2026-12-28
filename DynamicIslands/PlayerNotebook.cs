@@ -230,8 +230,11 @@ namespace DynamicIslands.Editor
 
 		bool Typing { get { return (titleField != null && titleField.isFocused) || (textField != null && textField.isFocused); } }
 
-		/// <summary>While open Raft's own controls (walking, hotbar, notebook keys) do nothing: the keys are for typing (NotebookInputBlock).</summary>
-		public static bool HoldsInput { get { return IsOpen; } }
+		/// <summary>While open Raft's own controls (walking, hotbar, notebook keys) do nothing: the keys are for typing (NotebookInputBlock).
+		/// Raft asks at every key it looks at, many times a frame: a plain flag, set as the window comes and goes.</summary>
+		public static bool HoldsInput { get { return holds; } }
+		static bool holds;
+		void OnEnable() { holds = true; }
 
 		public static void Open()
 		{
@@ -326,7 +329,7 @@ namespace DynamicIslands.Editor
 			catch { }
 		}
 
-		void OnDisable() { Hold(false); }
+		void OnDisable() { holds = false; Hold(false); }
 
 		void Update()
 		{

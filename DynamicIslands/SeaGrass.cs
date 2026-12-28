@@ -64,6 +64,10 @@ namespace DynamicIslands.Editor
 		{
 			ProbeSource = raft;
 			if (template != null) return;
+			// (Unity logs "only implemented in editor" four times here, harmless, each with a stack trace of its own code: looking
+			// those up stopped the game for 1.1 s; most likely also player 2's 9 s, in a sandbox. Without the traces while the copy is made - 12-25)
+			StackTraceLogType traces = Application.GetStackTraceLogType(LogType.Error);
+			Application.SetStackTraceLogType(LogType.Error, StackTraceLogType.None);
 			try
 			{
 				TerrainData d = UnityEngine.Object.Instantiate(raft);
@@ -83,6 +87,7 @@ namespace DynamicIslands.Editor
 				template = d;
 			}
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Sea grass: no terrain copy: " + e.Message); }
+			finally { Application.SetStackTraceLogType(LogType.Error, traces); }
 		}
 
 		/// <summary>Dev probe (CIGrassProbe): the Raft terrain the template was copied from.</summary>

@@ -43,10 +43,18 @@ namespace DynamicIslands.Editor
 		public static void AfterRaftSave(string worldFolder)
 		{
 			if (!Raft_Network.IsHost || worldFolder == null || SaveAndLoad.WorldGuid == Guid.Empty) return;
-			try { SafeFile.WriteAllLines(Path.Combine(worldFolder, MarkerFile), new[] { SaveAndLoad.WorldGuid.ToString() }); }
+			try { Mark(Path.Combine(worldFolder, MarkerFile), SaveAndLoad.WorldGuid.ToString()); }
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Could not mark Raft's world folder with its id: " + e.Message); }
-			// (a frame later: Raft's save is complete on disk by then)
-			if (IslandNetwork.InGame && DynamicIslands.instance != null) DynamicIslands.instance.StartCoroutine(SendNextFrame());
+			// (a frame later: Raft's save is complete on disk by then; nobody else here: the whole save was read, packed and cut
+			// into parts for no one at every save)
+			if (IslandNetwork.InGame && !IslandNetwork.Alone && DynamicIslands.instance != null) DynamicIslands.instance.StartCoroutine(SendNextFrame());
+		}
+
+		/// <summary>The world folder's id file, written only when it isn't right already (every save wrote it again).</summary>
+		static void Mark(string file, string guid)
+		{
+			if (System.IO.File.Exists(file) && System.IO.File.ReadAllText(file).Trim() == guid) return;
+			SafeFile.WriteAllLines(file, new[] { guid });
 		}
 
 		static IEnumerator SendNextFrame()
@@ -62,49 +70,63 @@ namespace DynamicIslands.Editor
 			string world = WorldCopy.RaftWorldFolder;
 			string save = world != null ? LatestSave(world) : null;
 			if (save == null) return;
-			byte[] packed;
-			try { packed = Pack(Path.GetFileName(world), save); }
-			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Could not pack the world's save to send: " + e.Message); return; }
-			if (packed.Length > MaxBytes)
-			{
-				Debug.LogWarning("[CUSTOM ISLANDS] The world's save is too big to send to the players (" + packed.Length + " bytes)");
-				if (!toldTooBig) { toldTooBig = true; DynamicIslands.Notify("This world's save is too big (" + (packed.Length >> 20) + " MB, over " + (MaxBytes >> 20) + " MB) to send to the players: whoever hosts it next needs a copy of the save folder", true, 8); }
-				return;
-			}
-			// (a newer save to everyone stops one still going out to everyone: the players want the newest only)
-			int gen = to.HasValue ? sendGeneration : ++sendGeneration;
-			DynamicIslands.instance.StartCoroutine(SendParts(SaveAndLoad.WorldGuid.ToString(), Path.GetFileName(save), packed, to, gen));
+			DynamicIslands.instance.StartCoroutine(PackAndSend(world, save, to, to.HasValue ? 0 : ++packs));
 		}
 
-		static int sendSerial;
-
-		static IEnumerator SendParts(string guid, string saveName, byte[] packed, Network_UserId? to, int gen)
+		/// <summary>Packs the save on a worker thread (a big world's took the game's thread long enough to feel, at every save),
+		/// then sends the parts. Its files are read here, not there: Raft renames this folder at its next save, and that
+		/// fails while a file in it is open.</summary>
+		static IEnumerator PackAndSend(string world, string save, Network_UserId? to, int pack)
 		{
-			string text = Convert.ToBase64String(packed);
+			string guid = SaveAndLoad.WorldGuid.ToString();
+			string text = null;
+			int size = 0;
+			List<KeyValuePair<string, byte[]>> files;
+			try { files = FilesOf(save); }
+			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Could not read the world's save to send: " + e.Message); yield break; }
+			var packing = System.Threading.Tasks.Task.Run(() =>
+			{
+				byte[] packed = Pack(Path.GetFileName(world), Path.GetFileName(save), files);
+				size = packed.Length;
+				if (size <= MaxBytes) text = Convert.ToBase64String(packed);
+			});
+			while (!packing.IsCompleted) yield return null;
+			if (packing.IsFaulted) { Debug.LogWarning("[CUSTOM ISLANDS] Could not pack the world's save to send: " + packing.Exception.GetBaseException().Message); yield break; }
+			// (left, or another world meanwhile: this save is no one's any more)
+			if (!Raft_Network.IsHost || !IslandNetwork.InGame || SaveAndLoad.WorldGuid.ToString() != guid) yield break;
+			if (size > MaxBytes)
+			{
+				Debug.LogWarning("[CUSTOM ISLANDS] The world's save is too big to send to the players (" + size + " bytes)");
+				if (!toldTooBig) { toldTooBig = true; DynamicIslands.Notify("This world's save is too big (" + (size >> 20) + " MB, over " + (MaxBytes >> 20) + " MB) to send to the players: whoever hosts it next needs a copy of the save folder", true, 8); }
+				yield break;
+			}
+			// (a newer save to everyone stops one still going out to everyone: the players want the newest only - once it is
+			// packed, so one that couldn't be read or is too big stops nothing. An older one packed late isn't sent)
+			if (!to.HasValue) { if (pack < packSent) yield break; packSent = pack; sendGeneration++; }
+			DynamicIslands.instance.StartCoroutine(SendParts(guid, Path.GetFileName(save), text, size, to, sendGeneration));
+		}
+
+		static int sendSerial, packs, packSent;
+
+		static IEnumerator SendParts(string guid, string saveName, string text, int size, Network_UserId? to, int gen)
+		{
 			int count = Mathf.Max(1, (text.Length + ChunkChars - 1) / ChunkChars);
-			float started = Time.realtimeSinceStartup, waitedFrom = -1f;
-			bool stalled = false;
+			float started = Time.realtimeSinceStartup;
 			// (each send its own id: the save folder's name is the same "-Latest" every time, and a send to one player who
 			// joined and a newer one to everyone at the same time filled one buffer with parts of both)
-			string id = saveName + "#" + (++sendSerial) + "." + packed.Length;
+			string id = saveName + "#" + (++sendSerial) + "." + size;
 			for (int i = 0; i < count; i++)
 			{
 				// (the budget all transfers share, ahead of island files; never more than Steam's queue to the player holds)
-				while (!IslandNetwork.MaySend(to, true, stalled))
-				{
-					if (waitedFrom < 0f) waitedFrom = Time.realtimeSinceStartup;
-					else if (Time.realtimeSinceStartup - waitedFrom > IslandNetwork.StallSeconds) stalled = true;
-					yield return null;
-				}
-				waitedFrom = -1f;
+				while (!IslandNetwork.MaySend(to, true)) yield return null;
 				if (!to.HasValue && gen != sendGeneration) yield break;
 				if (!Raft_Network.IsHost) yield break;
 				var msg = new IslandNetMessage { Name = guid, Hash = id, Index = i, Count = count, Data = text.Substring(i * ChunkChars, Mathf.Min(ChunkChars, text.Length - i * ChunkChars)) };
 				try { IslandNetwork.SendWorldSave(msg, to); }
 				catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [net] Sending the world's save, part " + i + ": " + e.Message); }
 			}
-			LastSent = saveName + ", " + packed.Length + " bytes";
-			Debug.Log("[CUSTOM ISLANDS] [net] Sent the world's save " + saveName + " (" + packed.Length + " bytes, " + count + " parts in " + (Time.realtimeSinceStartup - started).ToString("F1") + " s) to " + (to.HasValue ? to.Value.ToString() : "every player"));
+			LastSent = saveName + ", " + size + " bytes";
+			Debug.Log("[CUSTOM ISLANDS] [net] Sent the world's save " + saveName + " (" + size + " bytes, " + count + " parts in " + (Time.realtimeSinceStartup - started).ToString("F1") + " s) to " + (to.HasValue ? to.Value.ToString() : "every player"));
 		}
 
 		/// <summary>Raft's newest save folder of a world folder (&lt;date&gt;-Latest), or null.</summary>
@@ -116,9 +138,17 @@ namespace DynamicIslands.Editor
 
 		/// <summary>The pack: magic, world name, save folder name, then each file (path relative to the save folder with "/",
 		/// length, bytes), all deflated after the magic.</summary>
-		public static byte[] Pack(string worldName, string saveFolder)
+		public static byte[] Pack(string worldName, string saveFolder) { return Pack(worldName, Path.GetFileName(saveFolder), FilesOf(saveFolder)); }
+
+		/// <summary>A save folder's files: path in the folder (with "/") and bytes.</summary>
+		static List<KeyValuePair<string, byte[]>> FilesOf(string saveFolder)
 		{
-			string[] files = Directory.GetFiles(saveFolder, "*", SearchOption.AllDirectories).Where(f => !Path.GetFileName(f).Equals(ReceivedFile, StringComparison.OrdinalIgnoreCase)).ToArray();
+			return Directory.GetFiles(saveFolder, "*", SearchOption.AllDirectories).Where(f => !Path.GetFileName(f).Equals(ReceivedFile, StringComparison.OrdinalIgnoreCase))
+				.Select(f => new KeyValuePair<string, byte[]>(f.Substring(saveFolder.Length).TrimStart('\\', '/').Replace('\\', '/'), System.IO.File.ReadAllBytes(f))).ToList();
+		}
+
+		static byte[] Pack(string worldName, string saveName, List<KeyValuePair<string, byte[]>> files)
+		{
 			using (var ms = new MemoryStream())
 			{
 				using (var head = new BinaryWriter(ms, System.Text.Encoding.UTF8, true)) head.Write(Magic);
@@ -126,14 +156,13 @@ namespace DynamicIslands.Editor
 				using (var w = new BinaryWriter(deflate))
 				{
 					w.Write(worldName);
-					w.Write(Path.GetFileName(saveFolder));
-					w.Write(files.Length);
-					foreach (string f in files)
+					w.Write(saveName);
+					w.Write(files.Count);
+					foreach (KeyValuePair<string, byte[]> f in files)
 					{
-						byte[] bytes = System.IO.File.ReadAllBytes(f);
-						w.Write(f.Substring(saveFolder.Length).TrimStart('\\', '/').Replace('\\', '/'));
-						w.Write(bytes.Length);
-						w.Write(bytes);
+						w.Write(f.Key);
+						w.Write(f.Value.Length);
+						w.Write(f.Value);
 					}
 				}
 				return ms.ToArray();

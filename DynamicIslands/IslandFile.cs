@@ -548,7 +548,17 @@ namespace DynamicIslands.Editor
 		public static Dictionary<string, string> LoadProps(string path)
 		{
 			SafeFile.Recover(path);
-			using (var file = File.OpenRead(path))
+			using (var file = File.OpenRead(path)) return PropsOf(file, path);
+		}
+
+		/// <summary>For a worker thread, as LoadOffThread: the settings only, nothing recovered or deleted.</summary>
+		public static Dictionary<string, string> LoadPropsOffThread(string path)
+		{
+			using (var m = new MemoryStream(File.ReadAllBytes(path))) return PropsOf(m, path);
+		}
+
+		static Dictionary<string, string> PropsOf(Stream file, string path)
+		{
 			{
 				var header = new BinaryReader(file);
 				if (header.ReadUInt32() != Magic) throw new InvalidDataException(path + " is not a Custom Islands .island file");

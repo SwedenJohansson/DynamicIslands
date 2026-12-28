@@ -198,6 +198,8 @@ namespace DynamicIslands.Editor
 		static readonly HashSet<string> toldRefused = new HashSet<string>();
 		static bool toldNoList;
 		static float nextFileCheck;
+		/// <summary>When a part of any island file last came.</summary>
+		static float lastPartAt = -100f;
 		const float FileRetrySeconds = 30f, SlowSyncSeconds = 30f;
 		// Host: content hash per island name, with the file size and time it was computed for (kept in hashcache.txt between
 		// sessions - HashOf)
@@ -209,6 +211,22 @@ namespace DynamicIslands.Editor
 
 		/// <summary>In a world with the network: messages go out (or to the tests' loopback).</summary>
 		public static bool InGame { get { return InMultiplayerGame || Loopback != null; } }
+
+		/// <summary>Host with nobody else in the game (InGame is true then too): what would go to every player goes to nobody,
+		/// so it needn't be made. A player who joins later gets it all with the island list. False when not sure.</summary>
+		public static bool Alone
+		{
+			get
+			{
+				if (Loopback != null || !Raft_Network.IsHost) return false;
+				Raft_Network network = ComponentManager<Raft_Network>.Value;
+				if (network == null || network.remoteUsers == null) return false;
+				Network_Player me = RAPI.GetLocalPlayer();
+				if (me == null) return false;
+				foreach (Network_UserId id in network.remoteUsers.Keys) if (id.Id != me.steamID.Id) return false;
+				return true;
+			}
+		}
 
 		// Client: the host's world has arrived (Raft_Network.OnWorldReceivedLate), so the raft is where the host's
 		// is. Island offsets are relative to the raft: before this they would land around the scene's origin. Seen in
@@ -243,6 +261,9 @@ namespace DynamicIslands.Editor
 			synced = false;
 			syncTries = 0;
 			nextSyncTry = 0;
+			// (files asked for in an earlier join and never come were not asked for here until half a minute had passed; the parts
+			// that came are kept)
+			requested.Clear(); requestedAt.Clear(); toldWaiting.Clear(); toTell.Clear();
 			hostToldVersion = false;
 			// (a notice from an earlier world is not about this host - and the same one must be shown again here)
 			VersionNotice = null;
@@ -262,7 +283,7 @@ namespace DynamicIslands.Editor
 			incoming.Clear();
 			requested.Clear();
 			requestedAt.Clear();
-			toldWaiting.Clear();
+			toldWaiting.Clear(); toTell.Clear();
 			toldNoList = false;
 			wanted.Clear();
 			nextWantedAsk = 0f;
@@ -1234,7 +1255,11 @@ namespace DynamicIslands.Editor
 			}
 			// (only once the whole list was taken: a single new island that came first no longer stops the asking, and a list
 			// that failed half way is asked for again)
-			if (msg.FullList) synced = true;
+			if (msg.FullList)
+			{
+				synced = true;
+				IslandCache.WarmUpLater(IslandWorldState.Islands.Where(e => e.Root == null && !e.WaitingForFile).Select(e => e.Name));
+			}
 			Log("Host sent " + n + " island(s)" + (msg.FullList ? " (full list)" : "") + ", " + added + " new" + (skipped > 0 ? ", " + skipped + " left out (incomplete)" : "")
 				+ "; measured from " + (raft == raftNow.Value ? "the raft here" : "the host's raft, " + (raft - raftNow.Value).magnitude.ToString("0.00") + " m from here"));
 		}
@@ -1258,14 +1283,14 @@ namespace DynamicIslands.Editor
 			try
 			{
 				// (by its content too: the name alone found the damaged copy itself - COV14)
-				string same = Directory.GetFiles(DynamicIslands.assetpath, "*_" + hash + IslandFile.Extension)
-					.FirstOrDefault(f => HashOf(Path.GetFileNameWithoutExtension(f)) == hash);
+				string same = DownloadsWith(hash).FirstOrDefault(f => HashOf(f) == hash);
 				if (same != null)
 				{
-					File.Copy(same, IslandSpawner.PathFor(downloaded), true);
+					File.Copy(IslandSpawner.PathFor(same), IslandSpawner.PathFor(downloaded), true);
+					Downloaded(downloaded, hash);
 					IslandCache.ForgetFile(IslandSpawner.PathFor(downloaded)); // (not "missing" for 2 s more - AU41)
 					entry.Name = downloaded;
-					Log("Island file '" + entry.HostName + "' is the same as " + Path.GetFileName(same) + ": copied (" + hash + ")");
+					Log("Island file '" + entry.HostName + "' is the same as " + same + IslandFile.Extension + ": copied (" + hash + ")");
 					return;
 				}
 			}
@@ -1279,6 +1304,38 @@ namespace DynamicIslands.Editor
 				Log("Asking the host for island file '" + entry.HostName + "' (" + hash + ")");
 				SendToHost(new IslandNetMessage { Kind = IslandNetMessage.FileRequest, Name = entry.HostName, Hash = hash });
 			}
+		}
+
+		static Dictionary<string, List<string>> downloads;
+		static float downloadsAt;
+
+		/// <summary>The downloaded copies (name_hash) with this content by their names, from one look through the folder (30 s
+		/// old at most, what comes meanwhile added). Before, the folder was gone through for each island waited for: a player
+		/// joining a world of 150 islands stood still for 3-4 s, and again every half minute until their files had come.</summary>
+		internal static List<string> DownloadsWith(string hash)
+		{
+			if (downloads == null || Time.unscaledTime - downloadsAt > 30f || Time.unscaledTime < downloadsAt)
+			{
+				downloads = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+				downloadsAt = Time.unscaledTime;
+				foreach (string f in Directory.GetFiles(DynamicIslands.assetpath, "*_*" + IslandFile.Extension))
+				{
+					string name = Path.GetFileNameWithoutExtension(f);
+					int i = name.LastIndexOf('_');
+					if (name.Length - i - 1 == 12) Downloaded(name, name.Substring(i + 1));
+				}
+			}
+			List<string> names;
+			return downloads.TryGetValue(hash, out names) ? names.ToList() : new List<string>();
+		}
+
+		/// <summary>A copy with this content was saved.</summary>
+		static void Downloaded(string name, string hash)
+		{
+			if (downloads == null) return;
+			List<string> names;
+			if (!downloads.TryGetValue(hash, out names)) downloads[hash] = names = new List<string>();
+			if (!names.Contains(name, StringComparer.OrdinalIgnoreCase)) names.Add(name);
 		}
 
 		/// <summary>Dev tests: accept chunks for this hash as if we had asked for it.</summary>
@@ -1339,7 +1396,7 @@ namespace DynamicIslands.Editor
 			parts[msg.Index] = msg.Data;
 			// (the wait for a retry starts again with every chunk: a big file over a slow line was asked for again every 30 s
 			// from the first request and never finished - AU14)
-			requestedAt[msg.Hash] = Time.unscaledTime;
+			requestedAt[msg.Hash] = lastPartAt = Time.unscaledTime;
 			if (parts.Any(p => p == null)) return;
 
 			incoming.Remove(msg.Hash);
@@ -1354,6 +1411,7 @@ namespace DynamicIslands.Editor
 			string name = DownloadName(msg.Name, msg.Hash);
 			Directory.CreateDirectory(DynamicIslands.assetpath);
 			SafeFile.WriteAllBytes(IslandSpawner.PathFor(name), bytes);
+			Downloaded(name, msg.Hash);
 			IslandCache.ForgetFile(IslandSpawner.PathFor(name)); // (not "missing" for 2 s more - AU41)
 			CustomIslandSpawner.ForgetSize(name); // (a damaged copy read before it was fetched again kept its size as unreadable - COV14)
 			Log("Received island file '" + msg.Name + "' (" + bytes.Length + " bytes), saved as " + name + IslandFile.Extension);
@@ -1486,29 +1544,42 @@ namespace DynamicIslands.Editor
 			return byHash.TryGetValue(hash, out names) ? names : new List<string>();
 		}
 
+		static readonly List<string> toTell = new List<string>();
+		/// <summary>In the middle of asking again: the first answers don't stop the rest.</summary>
+		static bool retrying;
+
 		/// <summary>
 		/// Client: an island file asked for that hasn't come in 30 s (the message lost, the host busy, the file missing on the
 		/// host) is asked for again; the player is told once which island is waited for. Before, it waited for good.
 		/// </summary>
 		static void RetryLateFiles()
 		{
+			// (the host sends a few files at a time: while parts of others come, the rest wait for their turn there)
+			if (!retrying && Loopback == null && Time.unscaledTime - lastPartAt < 10f && Time.unscaledTime >= lastPartAt) return;
+			var watch = System.Diagnostics.Stopwatch.StartNew();
 			foreach (var e in IslandWorldState.Islands.Where(x => x.WaitingForFile && !string.IsNullOrEmpty(x.Hash)).ToList())
 			{
 				float at;
 				if (!requestedAt.TryGetValue(e.Hash, out at) || Time.unscaledTime - at < FileRetrySeconds) continue;
-				if (toldWaiting.Add(e.Hash)) DynamicIslands.Notify("Waiting for the island '" + e.HostName + "' from the host - still asking", true);
+				// (many at once - a big world, a slow line: some a frame)
+				if (watch.ElapsedMilliseconds >= 3) { nextFileCheck = Time.unscaledTime; retrying = true; return; }
+				if (toldWaiting.Add(e.Hash)) toTell.Add(e.HostName);
 				Log("Island file '" + e.HostName + "' (" + e.Hash + ") hasn't come: asking again (keeping the " + (incoming.ContainsKey(e.Hash) ? incoming[e.Hash].Count(x => x != null) : 0) + " parts that came)");
 				requested.Remove(e.Hash);
 				// (the parts that came are kept: the host's next sending fills in the rest - AU14)
 				RetryWaiting(e.Hash);
 			}
+			retrying = false;
+			// (one note for all of them, not one each)
+			if (toTell.Count > 0) DynamicIslands.Notify(toTell.Count == 1 ? "Waiting for the island '" + toTell[0] + "' from the host - still asking" : "Waiting for " + toTell.Count + " islands from the host - still asking", true);
+			toTell.Clear();
 		}
 
 		/// <summary>Client: asks the host for everything again (the Resync command).</summary>
 		public static void Resync()
 		{
 			synced = false; syncTries = 0; nextSyncTry = 0; toldNoList = false;
-			requested.Clear(); requestedAt.Clear(); incoming.Clear(); toldWaiting.Clear();
+			requested.Clear(); requestedAt.Clear(); incoming.Clear(); toldWaiting.Clear(); toTell.Clear();
 			Log("Resync: asking the host for its islands again");
 		}
 
@@ -1549,8 +1620,7 @@ namespace DynamicIslands.Editor
 			// (only stalled ones are forgotten: clearing them all at 64 let a player asking again get a second copy)
 			if (sending.Count >= 64) foreach (string old in sending.Where(kv => Time.realtimeSinceStartup - kv.Value >= SendingSeconds).Select(kv => kv.Key).ToList()) sending.Remove(old);
 			sending[key] = Time.realtimeSinceStartup;
-			byte[] bytes = File.ReadAllBytes(path);
-			System.Collections.IEnumerator send = SendChunks(name, hash, bytes, to, key);
+			System.Collections.IEnumerator send = SendChunks(name, hash, path, to, key);
 			if (Loopback != null) { while (send.MoveNext()) { } } // (tests: the loopback takes every chunk at once)
 			else if (DynamicIslands.instance != null) DynamicIslands.instance.StartCoroutine(send);
 		}
@@ -1563,21 +1633,23 @@ namespace DynamicIslands.Editor
 		/// a slow connection dropped messages of).</summary>
 		internal const int ChunksPerFrame = 6;
 
-		/// <summary>No more parts go to a player while Steam still has this much to send them.</summary>
+		/// <summary>No more parts go to a player while PlayFab (it carries Raft's messages in a game, not Steam) still has this much to send them.</summary>
 		internal const int QueuedBytesMax = 256 * 1024;
-		/// <summary>A wait for Steam's queue longer than this: the line is taken as dead and the gate no longer holds the send.</summary>
-		internal const float StallSeconds = 30f;
+		/// <summary>The queue to a player exactly as full for this long: its count is taken as wrong and holds nothing back for a while.</summary>
+		const float StallSeconds = 30f;
+		/// <summary>Per player: how full the queue was, since when, when last looked at; and until when it holds nothing back.</summary>
+		static readonly Dictionary<ulong, float[]> queueSeen = new Dictionary<ulong, float[]>();
 		static int budgetFrame = -1, budgetUsed;
-		static float urgentUntil;
+		static float urgentUntil, nextBlind;
 
 		/// <summary>
 		/// Host: whether one more part of a transfer (an island file, the world's copy, Raft's save) may go out now. All
-		/// transfers share one budget of ChunksPerFrame a frame, and none goes to a player Steam still has QueuedBytesMax for.
+		/// transfers share one budget of ChunksPerFrame a frame, and none goes to a player PlayFab still has QueuedBytesMax for.
 		/// Each file used to send 6 a frame on its own: a player asking for 28 islands at once got ~13 MB in two seconds, Steam
 		/// dropped what didn't fit, and the last files - and the world's copy behind them - never came (X5, IM43 11-25).
 		/// The world's copy and save (urgent) go first: island files wait while one of those is waiting.
 		/// </summary>
-		internal static bool MaySend(Network_UserId? to, bool urgent, bool ignoreQueue)
+		internal static bool MaySend(Network_UserId? to, bool urgent)
 		{
 			if (Loopback != null) return true;
 			float now = Time.realtimeSinceStartup;
@@ -1585,57 +1657,181 @@ namespace DynamicIslands.Editor
 			else if (now < urgentUntil) return false;
 			if (Time.frameCount != budgetFrame) { budgetFrame = Time.frameCount; budgetUsed = 0; }
 			if (budgetUsed >= ChunksPerFrame) return false;
-			if (!ignoreQueue && QueuedBytes(to) > QueuedBytesMax) return false;
+			int queued = QueuedBytes(to);
+			if (queued > QueuedBytesMax && !Stuck(to, queued, now)) return false;
+			// (the queue can't be read: one part now and then, about 100 KB a second)
+			if (queued < 0) { if (now < nextBlind) return false; nextBlind = now + 0.04f; }
 			budgetUsed++;
 			return true;
 		}
 
-		/// <summary>The bytes Steam still has to send to a player (no player: the most of any); 0 when not on line.</summary>
+		/// <summary>Whether the queue really stands still. (Each file used to count its own wait, for its turn too: with 90 files
+		/// asked for at once every one had waited 30 s and sent on past the limit - parts were lost, each file was asked for
+		/// and sent again: 104 MB for 8 whole files in 2 minutes, the world's save stuck behind them. Two players, 12-25)</summary>
+		static bool Stuck(Network_UserId? to, int queued, float now)
+		{
+			ulong id = to.HasValue ? to.Value.Id : 0;
+			float[] seen;
+			if (!queueSeen.TryGetValue(id, out seen)) queueSeen[id] = seen = new float[] { -1f, now, now, -1f };
+			if (now < seen[3]) return true;
+			if (seen[0] != queued || now - seen[2] > 5f) { seen[0] = queued; seen[1] = now; }
+			seen[2] = now;
+			if (now - seen[1] <= StallSeconds) return false;
+			Log("The queue to " + (to.HasValue ? to.Value.ToString() : "the players") + " hasn't moved in " + StallSeconds + " s: sending on");
+			seen[3] = now + StallSeconds;
+			return true;
+		}
+
+		/// <summary>An island file going to a player, or waiting for its turn.</summary>
+		class Transfer { public Network_UserId To; public string Name; public bool Active, Dropped; public float Seen; }
+		static readonly List<Transfer> transfers = new List<Transfer>();
+		/// <summary>Files on their way to one player at the same time; the others wait, the nearest to the raft next.</summary>
+		internal const int FilesAtOnce = 3;
+		static int turnFrame = -1;
+		static Transfer turn;
+		static readonly Dictionary<ulong, int> goingTo = new Dictionary<ulong, int>();
+
+		/// <summary>Whether this file starts now: one a frame. (All asked for at once went out a part each in turn: none was
+		/// whole before the last.)</summary>
+		static bool MyTurn(Transfer t)
+		{
+			if (Loopback != null) return true;
+			t.Seen = Time.realtimeSinceStartup;
+			if (t.Dropped) { t.Dropped = false; transfers.Add(t); }
+			if (Time.frameCount != turnFrame)
+			{
+				turnFrame = Time.frameCount;
+				turn = null;
+				// (one whose send was cut off; after a long standstill the others are back on the list as they ask again)
+				foreach (Transfer x in transfers) x.Dropped = t.Seen - x.Seen > 10f;
+				transfers.RemoveAll(x => x.Dropped);
+				goingTo.Clear();
+				foreach (Transfer x in transfers) if (x.Active) { int n; goingTo.TryGetValue(x.To.Id, out n); goingTo[x.To.Id] = n + 1; }
+				Dictionary<string, float> far = null;
+				float best = 0f;
+				foreach (Transfer x in transfers)
+				{
+					int n;
+					if (x.Active || (goingTo.TryGetValue(x.To.Id, out n) && n >= FilesAtOnce)) continue;
+					if (far == null) far = DistancesFromRaft();
+					float d;
+					if (!far.TryGetValue(x.Name, out d)) d = float.MaxValue;
+					if (turn == null || d < best) { turn = x; best = d; }
+				}
+			}
+			return turn == t;
+		}
+
+		/// <summary>The world's islands by name: how far the nearest of each is from the raft.</summary>
+		static Dictionary<string, float> DistancesFromRaft()
+		{
+			var far = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase);
+			Vector3? raft = CustomIslandSpawner.RaftPosition;
+			if (!raft.HasValue) return far;
+			foreach (IslandWorldState.Entry e in IslandWorldState.Islands)
+			{
+				if (e.HostName == null) continue;
+				float d = Vector3.Distance(e.Position, raft.Value), had;
+				if (!far.TryGetValue(e.HostName, out had) || d < had) far[e.HostName] = d;
+			}
+			return far;
+		}
+
+		/// <summary>The player a file goes to is still in the game.</summary>
+		static bool StillHere(Network_UserId to)
+		{
+			if (Loopback != null) return true;
+			if (!InMultiplayerGame) return false;
+			if (!Raft_Network.IsHost) return true;
+			Raft_Network network = ComponentManager<Raft_Network>.Value;
+			if (network == null || network.remoteUsers == null) return false;
+			foreach (Network_UserId id in network.remoteUsers.Keys) if (id.Id == to.Id) return true;
+			return false;
+		}
+
+		/// <summary>The bytes PlayFab still has to send to a player (no player: the most of any); 0 when not on line, -1 when it
+		/// can't be read. (Steam's own count was read until 12-25: always 0, Raft uses Steam for the first handshake only. With
+		/// nothing holding the host back PlayFab's queue ran full and took no more: over half of the parts were lost.)</summary>
 		internal static int QueuedBytes(Network_UserId? to)
 		{
 			if (Loopback != null || !InMultiplayerGame) return 0;
 			try
 			{
-				if (to.HasValue) return QueuedFor(to.Value.Id);
+				if (to.HasValue) return QueuedFor(to.Value);
 				Raft_Network network = ComponentManager<Raft_Network>.Value;
 				if (network == null || network.remoteUsers == null) return 0;
 				int most = 0;
-				foreach (Network_UserId id in network.remoteUsers.Keys) most = Math.Max(most, QueuedFor(id.Id));
+				foreach (Network_UserId id in network.remoteUsers.Keys) { int q = QueuedFor(id); if (q < 0) return -1; most = Math.Max(most, q); }
 				return most;
 			}
-			catch { return 0; }
-		}
-
-		static int QueuedFor(ulong id)
-		{
-			P2PSessionState_t state;
-			return SteamNetworking.GetP2PSessionState(new CSteamID(id), out state) ? state.m_nBytesQueuedForSend : 0;
-		}
-
-		static System.Collections.IEnumerator SendChunks(string name, string hash, byte[] bytes, Network_UserId to, string key)
-		{
-			int count = Mathf.Max(1, (bytes.Length + ChunkBytes - 1) / ChunkBytes);
-			float started = Time.realtimeSinceStartup, waitedFrom = -1f;
-			bool stalled = false;
-			for (int i = 0; i < count; i++)
+			catch (Exception e)
 			{
-				// (its turn: the shared budget, Steam's queue to the player; while waiting it still counts as being sent)
-				while (!MaySend(to, false, stalled))
-				{
-					float now = Time.realtimeSinceStartup;
-					if (waitedFrom < 0f) waitedFrom = now;
-					else if (now - waitedFrom > StallSeconds && !stalled) { stalled = true; Log("Island file '" + name + "': Steam's queue to " + to + " hasn't moved in " + StallSeconds + " s: sending on"); }
-					sending[key] = now;
-					yield return null;
-				}
-				waitedFrom = -1f;
-				sending[key] = Time.realtimeSinceStartup;
-				int len = Mathf.Min(ChunkBytes, bytes.Length - i * ChunkBytes);
-				try { SendToPlayer(new IslandNetMessage { Kind = IslandNetMessage.FileChunk, Name = name, Hash = hash, Index = i, Count = count, Data = Convert.ToBase64String(bytes, i * ChunkBytes, len) }, to); }
-				catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [net] Sending '" + name + "' chunk " + i + ": " + e.Message); }
+				if (!toldNoQueue) { toldNoQueue = true; Debug.LogWarning("[CUSTOM ISLANDS] [net] PlayFab's queue can't be read, files go slowly: " + e.Message); }
+				return -1;
 			}
-			sending.Remove(key);
-			Log("Sent island file '" + name + "' (" + bytes.Length + " bytes, " + count + " chunks in " + (Time.realtimeSinceStartup - started).ToString("F1") + " s) to " + to);
+		}
+
+		static bool toldNoQueue;
+		static readonly PartyCSharpSDK.PARTY_ENDPOINT_STATISTIC[] queueStatistics =
+		{
+			PartyCSharpSDK.PARTY_ENDPOINT_STATISTIC.PARTY_ENDPOINT_STATISTIC_CURRENTLY_QUEUED_SEND_MESSAGE_BYTES,
+			PartyCSharpSDK.PARTY_ENDPOINT_STATISTIC.PARTY_ENDPOINT_STATISTIC_CURRENTLY_ACTIVE_SEND_MESSAGE_BYTES
+		};
+		static readonly System.Reflection.FieldInfo ownEndpoint = HarmonyLib.AccessTools.Field(typeof(PlayFab.Party.PlayFabMultiplayerManager), "_localEndPointHandle");
+		static readonly System.Reflection.FieldInfo playerEndpoint = HarmonyLib.AccessTools.Field(typeof(PlayFab.Party.PlayFabPlayer), "_endPointHandle");
+		static readonly System.Reflection.MethodInfo playerOf = HarmonyLib.AccessTools.Method(typeof(Raft_Network), "GetPlayFabPlayerFromNetworkId");
+
+		static int QueuedFor(Network_UserId id)
+		{
+			object player = playerOf.Invoke(playerOf.IsStatic ? null : ComponentManager<Raft_Network>.Value, new object[] { id });
+			if (player == null) return 0; // (gone)
+			var from = (PartyCSharpSDK.PARTY_ENDPOINT_HANDLE)ownEndpoint.GetValue(PlayFab.Party.PlayFabMultiplayerManager.Get());
+			var to = (PartyCSharpSDK.PARTY_ENDPOINT_HANDLE)playerEndpoint.GetValue(player);
+			ulong[] bytes;
+			uint error = PartyCSharpSDK.SDK.PartyEndpointGetEndpointStatistics(from, new[] { to }, queueStatistics, out bytes);
+			if (error != 0 || bytes == null || bytes.Length < 2) throw new Exception("PlayFab's answer " + error);
+			return (int)Math.Min(int.MaxValue, bytes[0] + bytes[1]);
+		}
+
+		static System.Collections.IEnumerator SendChunks(string name, string hash, string path, Network_UserId to, string key)
+		{
+			var me = new Transfer { To = to, Name = name, Seen = Time.realtimeSinceStartup };
+			transfers.Add(me);
+			try
+			{
+				// (while it waits it still counts as being sent)
+				while (!MyTurn(me))
+				{
+					sending[key] = Time.realtimeSinceStartup;
+					yield return null;
+					if (!StillHere(to)) yield break;
+				}
+				me.Active = true;
+				byte[] bytes = null;
+				try { bytes = File.ReadAllBytes(path); }
+				catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [net] Reading '" + name + "' to send it: " + e.Message); }
+				if (bytes == null) yield break;
+				int count = Mathf.Max(1, (bytes.Length + ChunkBytes - 1) / ChunkBytes);
+				float started = Time.realtimeSinceStartup;
+				int fullest = 0;
+				for (int i = 0; i < count; i++)
+				{
+					// (the shared budget, Steam's queue to the player)
+					while (!MaySend(to, false))
+					{
+						sending[key] = me.Seen = Time.realtimeSinceStartup;
+						yield return null;
+						if (!StillHere(to)) yield break;
+					}
+					sending[key] = me.Seen = Time.realtimeSinceStartup;
+					fullest = Math.Max(fullest, QueuedBytes(to));
+					int len = Mathf.Min(ChunkBytes, bytes.Length - i * ChunkBytes);
+					try { SendToPlayer(new IslandNetMessage { Kind = IslandNetMessage.FileChunk, Name = name, Hash = hash, Index = i, Count = count, Data = Convert.ToBase64String(bytes, i * ChunkBytes, len) }, to); }
+					catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [net] Sending '" + name + "' chunk " + i + ": " + e.Message); }
+				}
+				Log("Sent island file '" + name + "' (" + bytes.Length + " bytes, " + count + " chunks in " + (Time.realtimeSinceStartup - started).ToString("F1") + " s, at most " + fullest / 1024 + " KB waiting to go) to " + to);
+			}
+			finally { sending.Remove(key); transfers.Remove(me); }
 		}
 
 		#endregion

@@ -217,6 +217,7 @@ namespace DynamicIslands.Editor
 		public static IEnumerable<string> HarvestableNames { get { return harvestables.Keys; } }
 		static GameObject container;
 		static bool building;
+		internal static bool IsBuilding { get { return building; } }
 
 		public static bool IsBuilt { get { return !building && container != null && prototypes.Count > 0; } }
 		/// <summary>While the core objects load (EnsureBuilt): how many of Raft's island scenes are read, of how many (the editor's loading box).</summary>
@@ -433,59 +434,42 @@ namespace DynamicIslands.Editor
 			BuildDone = 0;
 			BuildTotal = Sources.Length;
 
+			// (in a world a little each frame, out of a scene switched off: one of these steps stopped the game for 1.1 s. In the
+			// menu and the editor, behind their progress line, all at once)
+			var pace = new Pace { On = LoadSceneManager.IsGameSceneLoaded };
 			foreach (Source source in Sources)
 			{
-				var opened = new OpenedScene();
-				yield return OpenScene(source.Scene, opened, source.Hide);
-				BuildDone++;
-				if (!opened.Scene.IsValid()) continue;
-				Scene scene = opened.Scene;
-
 				int before = prototypes.Count;
-				foreach (Transform root in Roots(scene, source))
+				for (int tries = 0; tries < 3; tries++)
 				{
-					foreach (KeyValuePair<string, Transform> pick in Pick(root))
+					var opened = new OpenedScene();
+					yield return OpenScene(source.Scene, opened, source.Hide || pace.On);
+					if (tries == 0) BuildDone++;
+					if (!opened.Scene.IsValid()) break;
+					// (Raft's own copy of the scene, borrowed, too: in a world Raft has all its islands loaded, so it is nearly
+					// always that one. Things in it may go away meanwhile: looked at below and in Pick)
+					pace.Restart();
+					int left = 0;
+					bool whole = true;
+					IEnumerator take = TakeFrom(source, opened.Scene, whitelist, pace, n => left = n);
+					while (true)
 					{
-						string name = pick.Key;
-						bool second = source.Include2 != null && source.Include2.IsMatch(name);
-						bool byDefault = second || (source.Include == null ? !excluded.IsMatch(name) : source.Include.IsMatch(name)); // trees come in as harvestables
-						if (byDefault) gen.Add(name);
-						if (prototypes.ContainsKey(name)) continue;
-						bool wanted = whitelist != null ? whitelist.Contains(name) : byDefault;
-						if (!wanted) { skipped++; continue; }
-						Add(name, pick.Value, second ? source.Category2 : source.Category, false);
-						core.Add(name);
-						// Clutter stays spawnable (islands saved with it still work) but is left out of the editor's list
-						if (whitelist == null && clutter.IsMatch(name)) hidden.Add(name);
+						// (the world was left in the middle: the scene is gone, read again)
+						if (!opened.Scene.isLoaded) { whole = false; break; }
+						if (!take.MoveNext()) break;
+						yield return take.Current;
 					}
+					if (whole) { skipped += left; yield return CloseScene(opened); break; }
+					quietScenes.Remove(source.Scene);
+					Debug.Log("[CUSTOM ISLANDS] " + source.Scene + " went away while it was read: once more");
 				}
-
-				if (source.Harvest)
-					foreach (Transform t in AllTransforms(scene))
-					{
-						string hn = CleanName(t.name);
-						if (!IsGatherName(hn) || harvestables.ContainsKey(hn)) continue;
-						if (HarvestableObjects.IsMatch(hn)) gen.Add(hn);
-						if (whitelist != null && !whitelist.Contains(hn)) continue;
-						AddHarvestable(hn, t);
-						// (the more recent ones aren't core: the generator's islands stay as they were - LM11)
-						if (HarvestableObjects.IsMatch(hn)) core.Add(hn);
-					}
-
-				// Ground textures (and footstep sounds) for the island styles
-				foreach (Terrain t in scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Terrain>(true)))
-					if (t.terrainData != null)
-					{
-						TerrainPainter.UseRaftTextures(t.terrainData.terrainLayers, t.GetComponent<TerrainIdentifier>());
-						SeaGrass.Learn(t.terrainData); // (Raft's short sea grass, PF-D3)
-					}
-
 				Debug.Log("[CUSTOM ISLANDS] " + source.Scene + ": " + (prototypes.Count - before) + " objects");
-				yield return CloseScene(opened);
 			}
+			pace.Restart();
 
-			AddRaftBuildables(whitelist);
+			yield return AddRaftBuildables(whitelist, pace);
 			AddSnowyPine(whitelist);
+			if (pace.Due("the snowy pine")) yield return null;
 			// (Raft's seaweed with the things to gather: its pickup gives seaweed - LM11)
 			if (prototypes.ContainsKey(Seaweed)) categories[Seaweed] = HarvestableCategory;
 
@@ -507,16 +491,97 @@ namespace DynamicIslands.Editor
 				catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Could not write " + GeneratedListPath + ": " + e.Message); }
 			}
 
+			if (pace.Due("the list")) yield return null;
 			ReadIndex();
+			if (pace.Due("the index")) yield return null;
 
 			try { ContentCatalog.Register(); }
 			catch (Exception e) { Debug.LogError("[CUSTOM ISLANDS] Could not add creatures and notes: " + e); }
+			if (pace.Due("creatures and notes")) yield return null;
+			pace.Restart();
+			foreach (string painted in TerrainPainter.PaintAhead())
+				if (pace.Due(painted)) { yield return null; pace.Restart(); }
 
 			Debug.Log("[CUSTOM ISLANDS] Object catalog ready: " + prototypes.Count + " objects (" + string.Join(", ", ByCategory().Select(c => c.Value.Count + " " + c.Key.ToLower()).ToArray()) +
 				(whitelist != null ? ", from placeables.txt" : ", " + skipped + " fragments/story items/pickups left out") + ")" +
 				(TerrainPainter.HasRaftTextures ? ", using Raft's terrain textures" : "") +
-				"; " + index.Count + " more objects of Raft's islands load when needed" + (IndexIsCurrent ? "" : " (the object index needs a scan: the main menu or the editor makes it)"));
+				"; " + index.Count + " more objects of Raft's islands load when needed" + (IndexIsCurrent ? "" : " (the object index needs a scan: the main menu or the editor makes it)") +
+				(pace.On ? "; made in " + pace.Frames + " steps, the longest " + pace.Longest + " ms (" + pace.LongestAt + ")" : ""));
 			RaiseChanged();
+		}
+
+		/// <summary>Whether a long step stops for a frame: after 10 ms, in a world only.</summary>
+		class Pace
+		{
+			public bool On;
+			public int Frames = 1;
+			public long Longest;
+			public string LongestAt = "";
+			readonly System.Diagnostics.Stopwatch watch = System.Diagnostics.Stopwatch.StartNew();
+			public void Restart() { watch.Reset(); watch.Start(); }
+			public bool Due(string at)
+			{
+				long ms = watch.ElapsedMilliseconds;
+				if (ms > Longest) { Longest = ms; LongestAt = at; }
+				if (!On || ms < 10) return false;
+				Frames++;
+				Restart();
+				return true;
+			}
+		}
+
+		/// <summary>Build: takes one scene's objects, things to gather and ground textures.</summary>
+		static IEnumerator TakeFrom(Source source, Scene scene, HashSet<string> whitelist, Pace pace, Action<int> leftOut)
+		{
+			int skipped = 0;
+			foreach (Transform root in Roots(scene, source))
+			{
+				foreach (KeyValuePair<string, Transform> pick in Pick(root))
+				{
+					// (a frame between two objects: Restart after it, the frame itself isn't ours)
+					if (pace.Due(source.Scene)) { yield return null; pace.Restart(); }
+					if (pick.Value == null) continue; // (gone meanwhile)
+					string name = pick.Key;
+					bool second = source.Include2 != null && source.Include2.IsMatch(name);
+					bool byDefault = second || (source.Include == null ? !excluded.IsMatch(name) : source.Include.IsMatch(name)); // trees come in as harvestables
+					if (byDefault) gen.Add(name);
+					if (prototypes.ContainsKey(name)) continue;
+					bool wanted = whitelist != null ? whitelist.Contains(name) : byDefault;
+					if (!wanted) { skipped++; continue; }
+					Add(name, pick.Value, second ? source.Category2 : source.Category, false);
+					core.Add(name);
+					// Clutter stays spawnable (islands saved with it still work) but is left out of the editor's list
+					if (whitelist == null && clutter.IsMatch(name)) hidden.Add(name);
+				}
+			}
+
+			if (source.Harvest)
+				foreach (Transform t in AllTransforms(scene))
+				{
+					if (pace.Due(source.Scene + ", things to gather")) { yield return null; pace.Restart(); }
+					if (t == null) continue; // (gone meanwhile)
+					string hn = CleanName(t.name);
+					if (!IsGatherName(hn) || harvestables.ContainsKey(hn)) continue;
+					if (HarvestableObjects.IsMatch(hn)) gen.Add(hn);
+					if (whitelist != null && !whitelist.Contains(hn)) continue;
+					AddHarvestable(hn, t);
+					// (the clone of a switched-off scene's root would stay switched off)
+					if (t.parent == null) harvestables[hn].SetActive(true);
+					// (the more recent ones aren't core: the generator's islands stay as they were - LM11)
+					if (HarvestableObjects.IsMatch(hn)) core.Add(hn);
+				}
+
+			// Ground textures (and footstep sounds) for the island styles
+			foreach (Terrain t in scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Terrain>(true)))
+				if (t != null && t.terrainData != null)
+				{
+					if (pace.Due(source.Scene + ", ground")) { yield return null; pace.Restart(); }
+					TerrainPainter.UseRaftTextures(t.terrainData.terrainLayers, t.GetComponent<TerrainIdentifier>());
+					if (pace.Due(source.Scene + ", ground textures")) { yield return null; pace.Restart(); }
+					if (t != null) SeaGrass.Learn(t.terrainData); // (Raft's short sea grass, PF-D3)
+				}
+			pace.Due(source.Scene + ", the last");
+			leftOut(skipped);
 		}
 
 		static void Add(string name, Transform source, string category, bool stripScripts)
@@ -838,43 +903,49 @@ namespace DynamicIslands.Editor
 		/// Taken from the block prefabs of Raft's buildable items; their scripts are removed (Raft's block logic
 		/// expects to be on the player's raft), the models and colliders stay so they can be walked on.
 		/// </summary>
-		static void AddRaftBuildables(HashSet<string> whitelist)
+		static void AddRaftBuildable(Item_Base item, HashSet<string> whitelist)
 		{
-			int before = prototypes.Count;
+			if (item == null || string.IsNullOrEmpty(item.UniqueName) || item.settings_buildable == null) return;
+			if (prototypes.ContainsKey(item.UniqueName) || (whitelist != null && !whitelist.Contains(item.UniqueName))) return;
+			Block[] blocks;
+			try { blocks = item.settings_buildable.GetBlockPrefabs(); } catch { return; }
+			Block prefab = blocks != null ? blocks.FirstOrDefault(b => b != null) : null;
+			if (prefab == null || prefab.GetComponentInChildren<Renderer>(true) == null) return;
+
+			GameObject clone = UnityEngine.Object.Instantiate(prefab.gameObject, container.transform);
+			clone.name = item.UniqueName;
+			clone.transform.localPosition = Vector3.zero;
+			clone.transform.localRotation = Quaternion.identity;
+			StripScripts(clone);
+			// Raft's "Block" layer is only walkable as part of the player's raft; as island scenery they go on the
+			// terrain's layer, so players walk on them, the editor can stack them, and a raft stops against them
+			foreach (Transform t in clone.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = IslandSpawner.TerrainLayer;
+			OpenDoorway(clone);
+			KeepVisibleFarAway(clone);
+			prototypes.Add(item.UniqueName, clone);
+			core.Add(item.UniqueName);
+			bool block = item.UniqueName.StartsWith("Block_");
+			categories[item.UniqueName] = block ? RaftBlocksCategory : BuildablesCategory;
 			try
 			{
-				foreach (Item_Base item in ItemManager.GetAllItems())
-				{
-					if (item == null || string.IsNullOrEmpty(item.UniqueName) || item.settings_buildable == null) continue;
-					if (prototypes.ContainsKey(item.UniqueName) || (whitelist != null && !whitelist.Contains(item.UniqueName))) continue;
-					Block[] blocks;
-					try { blocks = item.settings_buildable.GetBlockPrefabs(); } catch { continue; }
-					Block prefab = blocks != null ? blocks.FirstOrDefault(b => b != null) : null;
-					if (prefab == null || prefab.GetComponentInChildren<Renderer>(true) == null) continue;
-
-					GameObject clone = UnityEngine.Object.Instantiate(prefab.gameObject, container.transform);
-					clone.name = item.UniqueName;
-					clone.transform.localPosition = Vector3.zero;
-					clone.transform.localRotation = Quaternion.identity;
-					StripScripts(clone);
-					// Raft's "Block" layer is only walkable as part of the player's raft; as island scenery they go on the
-					// terrain's layer, so players walk on them, the editor can stack them, and a raft stops against them
-					foreach (Transform t in clone.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = IslandSpawner.TerrainLayer;
-					OpenDoorway(clone);
-					KeepVisibleFarAway(clone);
-					prototypes.Add(item.UniqueName, clone);
-					core.Add(item.UniqueName);
-					bool block = item.UniqueName.StartsWith("Block_");
-					categories[item.UniqueName] = block ? RaftBlocksCategory : BuildablesCategory;
-					try
-					{
-						string display = item.settings_Inventory != null ? item.settings_Inventory.DisplayName : null;
-						if (!block && !string.IsNullOrEmpty(display) && !display.StartsWith("#")) labels[item.UniqueName] = display.Trim();
-					}
-					catch { }
-				}
+				string display = item.settings_Inventory != null ? item.settings_Inventory.DisplayName : null;
+				if (!block && !string.IsNullOrEmpty(display) && !display.StartsWith("#")) labels[item.UniqueName] = display.Trim();
 			}
+			catch { }
+		}
+
+		static IEnumerator AddRaftBuildables(HashSet<string> whitelist, Pace pace)
+		{
+			int before = prototypes.Count;
+			Item_Base[] items = new Item_Base[0];
+			try { items = ItemManager.GetAllItems().ToArray(); }
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Could not add Raft's buildable items: " + e.Message); }
+			foreach (Item_Base item in items)
+			{
+				try { AddRaftBuildable(item, whitelist); }
+				catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Could not add Raft's buildable item: " + e.Message); }
+				if (pace.Due("Raft's buildable items")) { yield return null; pace.Restart(); }
+			}
 			Debug.Log("[CUSTOM ISLANDS] Raft buildable items: " + (prototypes.Count - before) + " objects (" +
 				prototypes.Keys.Count(n => CategoryOf(n) == RaftBlocksCategory) + " building blocks, " + prototypes.Keys.Count(n => CategoryOf(n) == BuildablesCategory) + " other buildables)");
 		}
@@ -1024,7 +1095,7 @@ namespace DynamicIslands.Editor
 
 		static IEnumerable<Transform> AllTransforms(Scene scene)
 		{
-			return scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Transform>(true));
+			return scene.GetRootGameObjects().Where(g => g != null).SelectMany(g => g.GetComponentsInChildren<Transform>(true));
 		}
 
 		/// <summary>
@@ -1347,8 +1418,16 @@ namespace DynamicIslands.Editor
 			finally { menuScan = null; }
 		}
 
+		/// <summary>How many frames a walk took, and the longest of its steps (CIPerf can't time Walk: Harmony can't patch it).</summary>
+		class Steps
+		{
+			public int Count;
+			public long Longest;
+			public void Add(long ms) { Count++; Longest = Math.Max(Longest, ms); }
+		}
+
 		/// <summary>Runs take on each item, a few milliseconds a frame when gentle, else all at once.</summary>
-		static IEnumerator Walk<T>(IEnumerable<T> items, Action<T> take, bool gentle, string sceneName)
+		static IEnumerator Walk<T>(IEnumerable<T> items, Action<T> take, bool gentle, string sceneName, Steps steps = null)
 		{
 			var watch = System.Diagnostics.Stopwatch.StartNew();
 			IEnumerator<T> it;
@@ -1360,10 +1439,15 @@ namespace DynamicIslands.Editor
 				{
 					one.Reset(); one.Start();
 					long moved = 0;
-					try { if (!it.MoveNext()) yield break; moved = one.ElapsedMilliseconds; take(it.Current); }
+					try { if (!it.MoveNext()) { if (steps != null) steps.Add(watch.ElapsedMilliseconds); yield break; } moved = one.ElapsedMilliseconds; take(it.Current); }
 					catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Scanning " + sceneName + ": " + e.Message); yield break; }
 					if (one.ElapsedMilliseconds > 100) Debug.Log("[CUSTOM ISLANDS] Object index: " + sceneName + " - one step " + one.ElapsedMilliseconds + " ms (next " + moved + " ms) at " + it.Current);
-					if (gentle && watch.ElapsedMilliseconds >= 15) { yield return null; watch.Reset(); watch.Start(); }
+					if (gentle && watch.ElapsedMilliseconds >= 15)
+					{
+						if (steps != null) steps.Add(watch.ElapsedMilliseconds);
+						yield return null;
+						watch.Reset(); watch.Start();
+					}
 				}
 		}
 
@@ -1618,28 +1702,43 @@ namespace DynamicIslands.Editor
 			if (wanted.Count == 0) { result.Ok = true; yield break; }
 			if (LoadSceneManager.IsGameSceneLoaded)
 				Debug.Log("[CUSTOM ISLANDS] Loading Raft's " + sceneName + " scene for a moment to take " + wanted.Count + " objects an island uses");
-			var opened = new OpenedScene();
-			yield return OpenScene(sceneName, opened, true);
-			if (!opened.Scene.IsValid()) yield break;
-			int before = prototypes.Count;
-			foreach (KeyValuePair<string, Transform> pick in PickAll(opened.Scene))
+			int before = prototypes.Count, swaps = sceneSwaps;
+			bool whole = false;
+			var steps = new Steps();
+			for (int tries = 0; tries < 3; tries++)
 			{
-				if (!wanted.Contains(pick.Key) || prototypes.ContainsKey(pick.Key)) continue;
-				Add(pick.Key, pick.Value, index[pick.Key].Category, !Working.IsMatch(pick.Key));
-				// Picked from a switched-off scene: the clone of a scene root would stay switched off
-				prototypes[pick.Key].SetActive(true);
-				if (index[pick.Key].Hidden) hidden.Add(pick.Key);
+				var opened = new OpenedScene();
+				yield return OpenScene(sceneName, opened, true);
+				if (!opened.Scene.IsValid()) yield break;
+				// (a big scene of Raft's read at once stopped the game for up to 2.6 s: a little each frame, and only the pieces
+				// wanted are looked at closely. In Raft's own copy too, borrowed: in a world Raft has all its islands loaded, so it
+				// is nearly always that one - 12-25)
+				yield return Walk(PickAll(opened.Scene, true), pick =>
+				{
+					if (pick.Key == null || !wanted.Contains(pick.Key) || prototypes.ContainsKey(pick.Key) || !IsPlaceable(pick.Value, pick.Key)) return;
+					Add(pick.Key, pick.Value, index[pick.Key].Category, !Working.IsMatch(pick.Key));
+					// Picked from a switched-off scene: the clone of a scene root would stay switched off
+					prototypes[pick.Key].SetActive(true);
+					if (index[pick.Key].Hidden) hidden.Add(pick.Key);
+				}, true, sceneName, steps);
+				if (opened.Scene.isLoaded) yield return Walk(AllTransforms(opened.Scene), t =>
+				{
+					if (t == null) return; // (gone meanwhile)
+					string hn = CleanName(t.name);
+					if (!wanted.Contains(hn) || prototypes.ContainsKey(hn) || !IsGatherName(hn)) return;
+					AddHarvestable(hn, t);
+					harvestables[hn].SetActive(true);
+				}, true, sceneName, steps);
+				whole = opened.Scene.isLoaded;
+				if (whole) { yield return CloseScene(opened); break; }
+				// (Raft took the scene away while it was read: what is still missing from it once more. The player left the world:
+				// again when an island needs it - LoadScene)
+				quietScenes.Remove(sceneName);
+				if (sceneSwaps != swaps) break;
+				Debug.Log("[CUSTOM ISLANDS] " + sceneName + " went away while it was read: once more");
 			}
-			foreach (Transform t in AllTransforms(opened.Scene))
-			{
-				string hn = CleanName(t.name);
-				if (!wanted.Contains(hn) || prototypes.ContainsKey(hn) || !IsGatherName(hn)) continue;
-				AddHarvestable(hn, t);
-				harvestables[hn].SetActive(true);
-			}
-			Debug.Log("[CUSTOM ISLANDS] " + sceneName + ": loaded " + (prototypes.Count - before) + " of " + wanted.Count + " objects");
-			result.Ok = prototypes.Count > before; // (none taken: the scene emptied under us - tried again)
-			yield return CloseScene(opened);
+			Debug.Log("[CUSTOM ISLANDS] " + sceneName + ": loaded " + (prototypes.Count - before) + " of " + wanted.Count + " objects in " + steps.Count + " steps, the longest " + steps.Longest + " ms");
+			result.Ok = whole && prototypes.Count > before; // (none taken: the scene emptied under us - tried again)
 		}
 
 		/// <summary>
@@ -1652,6 +1751,7 @@ namespace DynamicIslands.Editor
 		{
 			foreach (GameObject root in scene.GetRootGameObjects())
 			{
+				if (root == null) continue; // (read over many frames: gone meanwhile)
 				// A scene root that renders something is an object itself
 				if (root.GetComponent<Renderer>() != null || root.GetComponent<LODGroup>() != null)
 				{
@@ -1661,12 +1761,14 @@ namespace DynamicIslands.Editor
 				}
 				foreach (KeyValuePair<string, Transform> pick in Pick(root.transform, paced))
 					if (paced || IsPlaceable(pick.Value, pick.Key)) yield return pick;
+				if (root == null) continue;
 				// Raft's trading post is one object too (its hut, register and radio): RaftStore puts it to work
 				foreach (TradingPost tp in root.GetComponentsInChildren<TradingPost>(true))
-					yield return new KeyValuePair<string, Transform>(RaftStore.ObjectName, tp.transform);
+					if (tp != null) yield return new KeyValuePair<string, Transform>(RaftStore.ObjectName, tp.transform);
+				if (root == null) continue;
 				// and so is Raft's vending machine (its buttons, hatch and animator): RaftVending puts it to work
 				foreach (VendingMachine vm in root.GetComponentsInChildren<VendingMachine>(true))
-					yield return new KeyValuePair<string, Transform>(RaftVending.ObjectName, vm.transform);
+					if (vm != null) yield return new KeyValuePair<string, Transform>(RaftVending.ObjectName, vm.transform);
 			}
 		}
 
@@ -1730,7 +1832,7 @@ namespace DynamicIslands.Editor
 
 		static IEnumerable<Transform> Roots(Scene scene, Source source)
 		{
-			if (source.Root == null) return scene.GetRootGameObjects().Select(g => g.transform);
+			if (source.Root == null) return scene.GetRootGameObjects().Where(g => g != null).Select(g => g.transform);
 			Transform root = FindInScene(scene, source.Root);
 			if (root == null) Debug.LogError("[CUSTOM ISLANDS] '" + source.Root + "' not found in " + source.Scene + " - Raft may have changed the scene.");
 			return root != null ? new[] { root } : new Transform[0];
@@ -1749,6 +1851,7 @@ namespace DynamicIslands.Editor
 			{
 				Transform t = stack.Pop();
 				if (paced && ++seen % 200 == 0) yield return default(KeyValuePair<string, Transform>);
+				if (t == null) continue; // (read over many frames: gone meanwhile)
 				// (a quest item pickup is one object, its model inside it: QuestItemPickups)
 				if (QuestItemPickups.IsModel(CleanName(t.name))) { yield return new KeyValuePair<string, Transform>(CleanName(t.name), t); continue; }
 				if (t.GetComponent<Renderer>() != null || t.GetComponent<LODGroup>() != null)
@@ -1756,8 +1859,9 @@ namespace DynamicIslands.Editor
 					yield return new KeyValuePair<string, Transform>(IsTreeModel(t) ? TreeName(t.parent.name) : CleanName(t.name), t);
 					// (G10, 2026-10-24: quest item pickups lying inside a rendered object - Vasagatan's keys and bolt cutters on
 					// its furniture, Utopia's keys - are objects of their own too)
+					if (t == null) continue;
 					foreach (Transform q in t.GetComponentsInChildren<Transform>(true))
-						if (q != t && QuestItemPickups.IsModel(CleanName(q.name)) && (q.parent == null || !QuestItemPickups.IsModel(CleanName(q.parent.name))))
+						if (q != null && q != t && QuestItemPickups.IsModel(CleanName(q.name)) && (q.parent == null || !QuestItemPickups.IsModel(CleanName(q.parent.name))))
 							yield return new KeyValuePair<string, Transform>(CleanName(q.name), q);
 					continue;
 				}
