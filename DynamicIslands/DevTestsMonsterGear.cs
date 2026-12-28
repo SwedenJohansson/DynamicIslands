@@ -275,6 +275,13 @@ namespace DynamicIslands
 			if (monsterWrong.Count == 0) Log("PASS: gear thorns"); else Fail("gear thorns: " + string.Join("; ", monsterWrong.ToArray()));
 		}
 
+		[ConsoleCommand(name: "CIGearCharacter", docs: "Dev, main menu, only in a test copy of Raft: the player is Raft's character <0-5> in the next world that loads (its clothes meshes differ, see MonsterGearParts.Skeleton); not saved by this command")]
+		public static void GearCharacterCommand(string[] args)
+		{
+			int n; Settings s = ComponentManager<Settings>.Value; if (s == null || args == null || args.Length < 1 || !int.TryParse(args[0], out n) || n < 0 || n >= CharacterManager.SO_Characters.Count) { Log("FAIL: gear character: 0 to " + (CharacterManager.SO_Characters.Count - 1)); return; }
+			int was = s.Current.character.ModelIndex; s.Current.character.ModelIndex = n; Log("PASS: gear character " + was + " -> " + n + " (" + CharacterManager.SO_Characters[n].name + ")");
+		}
+
 		[ConsoleCommand(name: "CIGearPics", docs: "Dev, world 'CI ...' (host): pictures of the player (third person) wearing each piece from the front, the side and behind, and holding the sword and the meats: play_gear_<name>_<side>.jpg. Names: only those")]
 		public static void GearPicsCommand(string[] args) { StartTest(GearPicsRoutine(args ?? new string[0])); }
 

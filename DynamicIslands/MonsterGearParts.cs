@@ -87,6 +87,25 @@ namespace DynamicIslands.Editor
 		/// <summary>Raft's player lies in its meshes with z up and -y to the front.</summary>
 		static readonly Matrix4x4 Rest = Matrix4x4.Rotate(Quaternion.LookRotation(Vector3.down, Vector3.forward));
 
+		/// <summary>Those bones in that rest pose (bind poses of Raft's leather chest, rows 0-2). The six characters share one skeleton, but not every clothes mesh lies like this one:
+		/// the Scientist's leather helmet has its middle on the ground, flippers and air tanks lie turned or eight times as large. So no other mesh is asked for these.</summary>
+		static readonly Dictionary<string, string> Skeleton = new Dictionary<string, string>
+		{
+			{ "DEF-head", "0,0.02533,-0.99968,1.53691,1,0,0,0,0,-0.99968,-0.02533,0.05403" },
+			{ "DEF-upper_arm_01_R", "-0.76171,-0.06803,0.64434,-0.75045,-0.6421,-0.05374,-0.76474,1.13825,0.08665,-0.99623,-0.00275,0.03317" },
+			{ "DEF-upper_arm_01_L", "0.76171,-0.06803,0.64434,-0.75045,-0.6421,0.05374,0.76474,-1.13825,-0.08665,-0.99623,-0.00275,0.03317" },
+			{ "DEF-forearm_01_R", "-0.83412,0.15561,0.52918,-0.39282,-0.5346,0.00818,-0.84507,1.19899,-0.13583,-0.98778,0.07636,0.00601" },
+			{ "DEF-forearm_01_L", "0.83412,0.15561,0.52918,-0.39282,-0.5346,-0.00818,0.84507,-1.19899,0.13583,-0.98778,0.07636,0.00601" },
+			{ "DEF-shin_01_R", "-0.14357,-0.07868,0.98651,-0.48659,0.9872,0.05851,0.14834,-0.24176,-0.0694,0.99518,0.06927,-0.04605" },
+			{ "DEF-shin_01_L", "0.14357,-0.07868,0.98651,-0.48659,0.9872,-0.05851,-0.14834,0.24176,0.0694,0.99518,0.06927,-0.04605" },
+		};
+		static readonly Dictionary<string, Matrix4x4> binds = new Dictionary<string, Matrix4x4>();
+		static bool BindOf(string bone, out Matrix4x4 m)
+		{
+			if (binds.TryGetValue(bone, out m)) return true; string s; if (!Skeleton.TryGetValue(bone, out s)) return false;
+			float[] f = Nums(s); m = Matrix4x4.identity; for (int i = 0; i < 12; i++) m[i / 4, i % 4] = f[i]; binds[bone] = m; return true;
+		}
+
 		static readonly Dictionary<int, List<Renderer>> hidden = new Dictionary<int, List<Renderer>>();
 		/// <summary>What hangs for a model: mostly on the player's own bones, not under the model itself.</summary>
 		static readonly Dictionary<int, List<GearPart>> hung = new Dictionary<int, List<GearPart>>();
@@ -112,8 +131,9 @@ namespace DynamicIslands.Editor
 				if (w[0] != "-")
 				{
 					int i = -1; SkinnedMeshRenderer s = skins.FirstOrDefault(x => (i = Array.FindIndex(x.bones, b => b != null && b.name == w[0])) >= 0);
-					if (s == null) { bone = BoneNear(root, w[0]); if (bone == null) { Warn(u.Name + ": no bone " + w[0] + " in " + root.name); continue; } place = RestOf(bone) * Rest * place; }
-					else { bone = s.bones[i]; like = s; place = s.sharedMesh.bindposes[i] * Rest * place; }
+					if (s == null) { bone = BoneNear(root, w[0]); if (bone == null) { Warn(u.Name + ": no bone " + w[0] + " in " + root.name); continue; } }
+					else { bone = s.bones[i]; like = s; }
+					Matrix4x4 bind; if (!BindOf(w[0], out bind)) bind = s != null ? s.sharedMesh.bindposes[i] : RestOf(bone); place = bind * Rest * place;
 				}
 				GearPart p = GearPart.Hang(bone, model[0], model.Length > 1 ? model[1] : null, like);
 				p.transform.localPosition = place.GetColumn(3); p.transform.localRotation = Quaternion.LookRotation(place.GetColumn(2), place.GetColumn(1)); p.transform.localScale = place.lossyScale; now.Add(p); n++;
