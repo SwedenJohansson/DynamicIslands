@@ -75,9 +75,10 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   fridge) and a deep cupboard, both with half as many slots again,
   a spring anchor, a blazing fire basket, a cosy simple bed, an iron scarecrow (never wears out), a sharp axe, a flint axe
   and a weighted hook. Learned at the upgrade research table like the others.
-- **Every extra upgrade has 3D parts of its own** (players): until now an upgrade was Raft's model in another colour.
-  All of them, the earlier ones and the upgrade research table too, now have new parts built onto them, so you can tell
-  them by their shape. Their icons have two small arrowheads in the corner.
+- **Every extra upgrade has a 3D model of its own** (players): until now an upgrade was Raft's model in another colour.
+  All 77 of them, the earlier ones, the studded leather armour and the upgrade research table too, are now whole new models
+  made for them, with their own icons. They work as before: same place on the grid, same slots, and lids, doors, wheels and
+  sails still move. The deep metal detector's lamps light up one by one as you come closer.
 - **The World settings show in the world** (players): what a setting changes now has a look of its own.
   - **Monster difficulty:** on **Fierce** the animals that fight you have scars, on **Savage** bone spikes, on
     **Nightmare** armour of bone with embers under it and lit eyes. Sharks, warthogs, pigs, bears, hyenas, rats,

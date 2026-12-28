@@ -626,7 +626,7 @@ It counts in every world except those of the plan No custom islands.
   supplies; each level more stations, storages, item nets and supplies, up to level 10: 11 x 18 with 6 smelters, 19
   storages of everything up to Tangaroa (no titanium) and 51 nets. Stations stand in the middle, nets in the water
   round the edges. Built once by the host (`HeadStart`).
-- **Extra upgrades:** better versions of Raft's things to craft, strongly tinted with glints round them and 3D parts of their own (metal corners, a magnet, exhaust pipes), next to the thing they improve once they are
+- **Extra upgrades:** better versions of Raft's things to craft, each with a whole 3D model and icon of its own, next to the thing they improve once they are
   learned at the **upgrade research table** (a violet research table of their own, four times the cost, separate research): large battery (2x charge), titanium grill and blast furnace (cook 2x as fast), reinforced storage (1.5x
   slots), wide net (2x as wide), large fuel and water tanks (2x), greenhouse plot (waters itself), turbo engine (2x
   strength, 1.5x speed), large wind turbine (2x charge), comfy bed (heals 2x as fast, respawn at 75%), magnet hook (pulls
@@ -1076,6 +1076,9 @@ The editor scene and the gizmo shaders come from a separate Unity 2021.3.45 proj
 | `TrophySpecs.cs` | What each trophy is: item, name, text, size, moving joints, glow and light. No game code: the sculpting tool (`tools/monsters`, command `trophy`) compiles it too |
 | `DevTestsTrophies.cs` | Dev builds: `CITrophies`, `CITrophiesLoaded` |
 | `ExtraUpgrades.cs` | Extra option Extra upgrades: the upgrade items (copies of Raft's items and blocks with better stats), their recipes, every machine's battery slot taking the large battery, hand models and equipment for the hand-held and worn ones |
+| `UpgradeSculpts.cs` | The upgrades' own whole models, shown in place of Raft's on placed blocks, hand models and worn models; Raft's objects, colliders and moving parts stay. The detector's lamps |
+| `UpgradeSculptSpecs.cs` | Which model each upgrade has and what of it is shown on which of Raft's objects. No game code: the sculpting tool (`tools/monsters`, command `upgrade`) compiles it too |
+| `DevTestsUpgradeModels.cs` | Dev builds: `CIUpgradeModels` |
 | `UpgradeParts.cs` | The upgrades' own 3D parts put on their models: placed blocks, hand models, worn models (only while worn), the large battery; their materials |
 | `UpgradePartsMesh.cs` | Makes the meshes of those parts from short text lists (boxes, pipes, gears, coils, crystals), without calls into Unity's engine so the lists can be previewed outside Raft |
 | `UpgradePartsSpecs.cs` | The part list of every upgrade, and the part materials |

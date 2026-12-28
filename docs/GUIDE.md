@@ -4176,13 +4176,13 @@ again. Every player sees the same trader with the same offers: the host brings i
 
 #### Extra upgrades
 
-Better versions of Raft's own things to craft. Each one has a strong tint of its own, a few slow **glints** in that
-colour round it (a worn one while it is worn) and **parts of its own** built onto it: iron corners and a lock on the
-reinforced storages, a magnet on the magnet hook, a second blade on the lumber axe, exhaust pipes on the turbo engine.
-So an upgrade is told from its base at a glance; its icon has two small **arrowheads** in the corner. The titanium
-spear is a pale, almost white metal instead of a strong colour, and the newer ones, from the deep metal detector on,
-are a darker shade. One held in the hand is also a little bigger (built
-ones keep their size, so they still fit on the grid next to other pieces). It sits in the crafting menu next to
+Better versions of Raft's own things to craft. Every one has a **whole model of its own**, sculpted for it in Raft's
+painted style: the reinforced storage is a riveted iron-bound cupboard, the magnet hook carries a real magnet, the turbo
+engine has its own block with exhaust pipes, the studded leather is a different set of armour. So an upgrade is told from
+its base at a glance, placed, in the hand, worn and as an icon. They take the same room as the thing they improve: the same
+place on the grid, the same slots for fuel, batteries, food and plants. Lids, doors, wheels and sails move as Raft's do,
+and the lamps on the deep metal detector light up one by one as you come closer to something buried. One held in the hand is
+a little bigger (built ones keep their size, so they still fit next to other pieces). It sits in the crafting menu next to
 the thing it improves (the **base**), once it is learned at the **upgrade research table** (below):
 
 ![The upgrade research table and some upgrades for the raft](images/upgrades-raft.jpg)
