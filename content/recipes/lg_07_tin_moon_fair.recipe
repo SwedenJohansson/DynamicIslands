@@ -2877,6 +2877,7 @@ call lg_paint al=coursebtn c=#ff4a3a s=glow
 call lg_paint al=courseset c=#7cffb0 s=glow
 call lg_paint al=tredball c=#ff3020 s=glow
 # --- for two: the see-saw scale (only with a friend; nothing needs it) -----------------------------------------------------
+clear at 25 -50 r=3.4 all
 push at 25 -50 ground yaw=90
 call lg_disc x=-1.5 y=0.08 z=0 d=1.7 t=0.16 al=scalepan tilt=0 yaw=0
 call lg_box x=-1.5 y=0.17 z=0 w=0.1 h=0.02 d=1 al=gold
@@ -2905,6 +2906,8 @@ prop twozone zone.radius=2.6
 place Loot_ChestSmall twobox at 0 0.1 y=0 yaw=180 sit
 prop twobox obj.name=twobox
 prop twobox beh.hidden=1
+prop twobox note.title=Same Weight
+loot twobox TradeToken*2;CopperOre*4;Cooked_Shark*1
 pop
 place Note_Sign rtwo at 23.6 -53 ground yaw=90 sit
 prop twobell obj.name=twobell
@@ -2913,7 +2916,7 @@ prop twobell beh.use=Ring the bell together
 prop twobell if.use=players|twozone|2\n!signal|g_two
 prop twobell on.use=signal||g_two\nshow|twobox\nsound||event:/exploring/obstacles/bicyclebell\nmessage||The pointer swings to the middle and stays there. SAME WEIGHT, says the scale, which is polite of it. Something drops down between the pans.
 prop twobell else.use=message||The bell only sounds when both pans are full. One person on each will do, or one person and the sack of flour.
-prop twobell1 obj.name=twobell alone
+prop twobell1 obj.name=flour bell
 prop twobell1 col.mode=box
 prop twobell1 beh.hidden=1
 prop twobell1 beh.use=Ring the bell
@@ -2922,7 +2925,7 @@ prop twobell1 on.use=signal||g_two\nshow|twobox\nsound||event:/exploring/obstacl
 prop twobell1 else.use=message||It has said what it had to say.
 prop twosack obj.name=sack of flour
 prop twosack beh.use=Heave the sack onto the scale
-prop twosack on.use=hide|sack of flour\nshow|sack on the scale\nhide|twobell\nshow|twobell alone\nsound||event:/exploring/utopia/wood_putdown\nmessage||The sack sits down on the pan like an old aunt. Now there are two of you.
+prop twosack on.use=hide|sack of flour\nshow|sack on the scale\nhide|twobell\nshow|flour bell\nsound||event:/exploring/utopia/wood_putdown\nmessage||The sack sits down on the pan like an old aunt. Now there are two of you.
 prop twosackon obj.name=sack on the scale
 prop twosackon beh.hidden=1
 # --- notes -----------------------------------------------------------------------------------------------------------------
