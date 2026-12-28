@@ -3083,6 +3083,11 @@ call lg_paint al=csple0 c=#ffffff
 call lg_paint al=csple1 c=#ffffff
 call lg_paint al=csple2 c=#ffffff
 # --- end for two ---
+# --- the new animals (pets.py) ---
+place Creature_Penguin petpenguin at 39.0 73.0 ground yaw=40
+place Creature_Penguin petpenguin at 5.0 53.0 ground yaw=150
+prop petpenguin creature.count=2
+# --- end new animals ---
 # hanging rocks
 clear at -73.4 95.7 r=1.2 all only=^TP_SmallRock03\b
 clear at 92.1 -51.5 r=1.2 all only=^TP_SmallRock03\b

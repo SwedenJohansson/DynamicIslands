@@ -3256,23 +3256,6 @@ prop lionbox loot.refill=0
 place Note_Sign lionsign at -61 -1 ground yaw=68 sit
 note lionsign LOST: ONE LION | Real. Big mane, bad manners. Answers to LEOPOLD. Walked out of his cage on Tuesday with a child's hat and the whole of Monday's takings.\n\nHe runs STRAIGHT and he can't turn. After a few goes he stands and PANTS - then is the time.\n\nDo not feed him. He has eaten. - Tin Moon Fair, Animals
 # --- end monsters ---
-# hanging rocks
-clear at -84.0 31.5 r=1.2 all only=^CaravanIsland_SmallRock_2\b
-clear at -28.1 44.9 r=1.2 all only=^CaravanIsland_SmallRock_3\b
-clear at -50.0 70.1 r=1.2 all only=^CaravanIsland_BrownGrass\b
-clear at -56.4 69.2 r=1.2 all only=^CaravanIsland_GreenGrass\b
-clear at -101.8 26.1 r=1.2 all only=^Pickup_Landmark_Rock\b
-clear at -56.1 41.3 r=1.2 all only=^CaravanIsland_YellowGrass\b
-clear at -51.7 40.2 r=1.2 all only=^CaravanIsland_BrownGrass\b
-clear at -56.1 65.5 r=1.2 all only=^SmallBushyTree_1\b
-clear at -61.7 61.6 r=1.2 all only=^CaravanIsland_BrownGrass\b
-clear at -60.1 63.4 r=1.2 all only=^CaravanIsland_BrownGrass\b
-clear at 89.2 -14.7 r=1.2 all only=^Log\b
-# zipline paths
-clear from 53.8 -8.5 to 64.2 -51.1 r=0.6 all body only=Tree(?!Log|_Stump)
-clear from 59.1 -59.1 to 34.1 -71.4 r=0.6 all body only=Tree(?!Log|_Stump)
-# edge trees
-clear at -103.55 18.01 r=1.5 all only=SmallBushyTree
 # --- the golden die (dice.py) ---
 push at -35.4 7.45 h=21.99 yaw=24
 call lg_box x=0 y=0.12 z=0 w=0.24 h=0.24 d=0.24 al=gdie
@@ -3292,11 +3275,11 @@ call lg_disc x=-0.121 y=0.182 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
 call lg_disc x=0.121 y=0.182 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
 call lg_disc x=-0.121 y=0.058 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
 place Story_Light gdiel at 0 0 y=0.6
+prop gdiel light.bare=1
 pop
 call lg_paint al=gdie c=#f2b81e
 call lg_paint al=gdiep c=#5a3208
 prop gdiel light.power=0.4
-prop gdiel light.bare=1
 prop gdiel light.on=1
 prop gdie obj.name=golden die
 prop gdiep obj.name=golden die
@@ -3417,4 +3400,26 @@ call lg_paint al=cspole c=#7a5a3a
 call lg_paint al=csgrip c=#c8372d
 call lg_paint al=csdk c=#a57a4e
 # --- end for two ---
+# --- the new animals (pets.py) ---
+place Creature_Piglet petpiglet at 61 -19 ground yaw=40
+place Creature_Piglet petpiglet at 49 11 ground yaw=150
+prop petpiglet creature.count=2
+# --- end new animals ---
+# hanging rocks
+clear at -84.0 31.5 r=1.2 all only=^CaravanIsland_SmallRock_2\b
+clear at -28.1 44.9 r=1.2 all only=^CaravanIsland_SmallRock_3\b
+clear at -50.0 70.1 r=1.2 all only=^CaravanIsland_BrownGrass\b
+clear at -56.4 69.2 r=1.2 all only=^CaravanIsland_GreenGrass\b
+clear at -101.8 26.1 r=1.2 all only=^Pickup_Landmark_Rock\b
+clear at -56.1 41.3 r=1.2 all only=^CaravanIsland_YellowGrass\b
+clear at -51.7 40.2 r=1.2 all only=^CaravanIsland_BrownGrass\b
+clear at -56.1 65.5 r=1.2 all only=^SmallBushyTree_1\b
+clear at -61.7 61.6 r=1.2 all only=^CaravanIsland_BrownGrass\b
+clear at -60.1 63.4 r=1.2 all only=^CaravanIsland_BrownGrass\b
+clear at 89.2 -14.7 r=1.2 all only=^Log\b
+# zipline paths
+clear from 53.8 -8.5 to 64.2 -51.1 r=0.6 all body only=Tree(?!Log|_Stump)
+clear from 59.1 -59.1 to 34.1 -71.4 r=0.6 all body only=Tree(?!Log|_Stump)
+# edge trees
+clear at -103.55 18.01 r=1.5 all only=SmallBushyTree
 save The Tin Moon Fair

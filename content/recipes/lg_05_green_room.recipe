@@ -2405,6 +2405,10 @@ prop gdie if.use=!signal|gdie
 prop gdie on.use=signal||gdie\nhide|golden die\ngive||story:lgdie*1\nsound||event:/ui/click\njournal|Golden Die, XII|Twelve. Your grandfather cheats with dice. He thinks that nobody knows. Let him think it.\nwait|2.5\nmessage||It is wrapped in a twist of brown paper with XII on it. Inside the paper it says: "Twelve. Your grandfather cheats with dice. He thinks that nobody knows. Let him think it."
 story lgdie|Golden die|TradeToken|A small golden die, wrapped in brown paper. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
 # --- end golden die ---
+# --- the new animals (pets.py) ---
+place Creature_Raccoon petraccoon at -23.0 -9.0 ground yaw=40
+place Creature_Raccoon petraccoon at 63.0 -45.0 ground yaw=150
+# --- end new animals ---
 # hanging rocks
 clear at -1.6 64.2 r=1.2 all only=^SmallRock_02\b
 clear at -16.9 64.4 r=1.2 all only=^SmallRock_01\b

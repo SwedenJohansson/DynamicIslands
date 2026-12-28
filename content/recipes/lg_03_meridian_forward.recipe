@@ -2472,6 +2472,10 @@ prop gdie if.use=!signal|gdie
 prop gdie on.use=signal||gdie\nhide|golden die\ngive||story:lgdie*1\nsound||event:/ui/click\njournal|Golden Die, X|Ten. Now you have used up all your fingers. From here on you will have to count on other people.\nwait|2.5\nmessage||It is wrapped in a twist of brown paper with X on it. Inside the paper it says: "Ten. Now you have used up all your fingers. From here on you will have to count on other people."
 story lgdie|Golden die|TradeToken|A small golden die, wrapped in brown paper. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
 # --- end golden die ---
+# --- the new animals (pets.py) ---
+place Creature_Cat petcat at 29.0 -45.0 ground yaw=40
+place Creature_Cat petcat at 29.0 13.0 ground yaw=150
+# --- end new animals ---
 # hanging rocks
 clear at 15.3 4.6 r=1.2 all only=^SmallRock_02\b
 clear at -28.2 45.1 r=1.2 all only=^SmallRock_02\b

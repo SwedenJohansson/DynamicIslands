@@ -1219,6 +1219,11 @@ prop gdie if.use=!signal|gdie
 prop gdie on.use=signal||gdie\nhide|golden die\ngive||story:lgdie*1\nsound||event:/ui/click\njournal|Golden Die, VIII|Eight. You may go first today. That is what birthdays are for.\nwait|2.5\nmessage||It is wrapped in a twist of brown paper with VIII on it. Inside the paper it says: "Eight. You may go first today. That is what birthdays are for."
 story lgdie|Golden die|TradeToken|A small golden die, wrapped in brown paper. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
 # --- end golden die ---
+# --- the new animals (pets.py) ---
+place Creature_Rabbit petrabbit at -19 -47 ground yaw=40
+place Creature_Rabbit petrabbit at -49 -3 ground yaw=150
+prop petrabbit creature.count=2
+# --- end new animals ---
 # zipline paths
 clear from 0.5 -7.0 to 20.5 -50.8 r=0.6 all body only=Tree(?!Log|_Stump)
 save Opening Move

@@ -1896,6 +1896,10 @@ prop gdie if.use=!signal|gdie
 prop gdie on.use=signal||gdie\nhide|golden die\ngive||story:lgdie*1\nsound||event:/ui/click\njournal|Golden Die, IX|Nine. If somebody lets you win, say thank you. Then win once more, without help.\nwait|2.5\nmessage||It is wrapped in a twist of brown paper with IX on it. Inside the paper it says: "Nine. If somebody lets you win, say thank you. Then win once more, without help."
 story lgdie|Golden die|TradeToken|A small golden die, wrapped in brown paper. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
 # --- end golden die ---
+# --- the new animals (pets.py) ---
+place Creature_Parrot petparrot at 23.0 -25.0 ground yaw=40
+place Creature_Parrot petparrot at 31.0 -3.0 ground yaw=150
+# --- end new animals ---
 # hanging rocks
 clear at 7.0 29.2 r=1.2 all only=^SmallBoulder2\b
 clear at -21.4 -30.0 r=1.2 all only=^Bush2\b

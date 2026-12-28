@@ -2093,20 +2093,6 @@ note harvestsign The Field | We set him up for the crows. That was the last thin
 place Creature_DuskMoth fieldmoths at 31 -32 ground yaw=0
 prop fieldmoths creature.count=2
 # --- end monsters ---
-# hanging rocks
-clear at 74.1 -20.8 r=1.2 all only=^SmallRock_01\b
-clear at -25.7 43.0 r=1.2 all only=^SmallRock_01\b
-clear at -22.7 47.0 r=1.2 all only=^SmallRock_01\b
-clear at 75.3 5.5 r=1.2 all only=^SmallRock_01\b
-clear at 4.9 71.9 r=1.2 all only=^SmallRock_01\b
-clear at 7.5 69.7 r=1.2 all only=^SmallRock_01\b
-clear at 69.5 6.1 r=1.2 all only=^Pickup_Landmark_Flower_White\b
-clear at 51.6 -2.0 r=1.2 all only=^TreeLog_01\b
-clear at 13.5 63.6 r=1.2 all only=^Log\b
-# zipline paths
-clear from -5.3 34.1 to -7.3 6.5 r=0.6 all body only=Tree(?!Log|_Stump)
-# edge trees
-clear at -0.3 30.2 r=1.5 all only=DeadTree3
 # --- the golden die (dice.py) ---
 push at 48.7 -8.0 ground yaw=24
 call lg_box x=0 y=0.12 z=0 w=0.24 h=0.24 d=0.24 al=gdie
@@ -2126,11 +2112,11 @@ call lg_disc x=-0.121 y=0.182 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
 call lg_disc x=0.121 y=0.182 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
 call lg_disc x=-0.121 y=0.058 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
 place Story_Light gdiel at 0 0 y=0.6
+prop gdiel light.bare=1
 pop
 call lg_paint al=gdie c=#f2b81e
 call lg_paint al=gdiep c=#5a3208
 prop gdiel light.power=0.4
-prop gdiel light.bare=1
 prop gdiel light.on=1
 prop gdie obj.name=golden die
 prop gdiep obj.name=golden die
@@ -2141,4 +2127,22 @@ prop gdie if.use=!signal|gdie
 prop gdie on.use=signal||gdie\nhide|golden die\ngive||story:lgdie*1\nsound||event:/ui/click\njournal|Golden Die, XI|Eleven. One is allowed to be bad at something and go on with it. I have played the violin for years. Ask Grandpa. No, don't ask him.\nwait|2.5\nmessage||It is wrapped in a twist of brown paper with XI on it. Inside the paper it says: "Eleven. One is allowed to be bad at something and go on with it. I have played the violin for years. Ask Grandpa. No, don't ask him."
 story lgdie|Golden die|TradeToken|A small golden die, wrapped in brown paper. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
 # --- end golden die ---
+# --- the new animals (pets.py) ---
+place Creature_Dog petdog at -37.0 -35.0 ground yaw=40
+place Creature_Dog petdog at 41.0 1.0 ground yaw=150
+# --- end new animals ---
+# hanging rocks
+clear at 74.1 -20.8 r=1.2 all only=^SmallRock_01\b
+clear at -25.7 43.0 r=1.2 all only=^SmallRock_01\b
+clear at -22.7 47.0 r=1.2 all only=^SmallRock_01\b
+clear at 75.3 5.5 r=1.2 all only=^SmallRock_01\b
+clear at 4.9 71.9 r=1.2 all only=^SmallRock_01\b
+clear at 7.5 69.7 r=1.2 all only=^SmallRock_01\b
+clear at 69.5 6.1 r=1.2 all only=^Pickup_Landmark_Flower_White\b
+clear at 51.6 -2.0 r=1.2 all only=^TreeLog_01\b
+clear at 13.5 63.6 r=1.2 all only=^Log\b
+# zipline paths
+clear from -5.3 34.1 to -7.3 6.5 r=0.6 all body only=Tree(?!Log|_Stump)
+# edge trees
+clear at -0.3 30.2 r=1.5 all only=DeadTree3
 save Hush
