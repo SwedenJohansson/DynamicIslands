@@ -501,7 +501,7 @@ namespace DynamicIslands.Editor
 					savedAt = System.Environment.TickCount;
 					savedChanged = changed;
 					int of = ++savedScan;
-					System.Threading.Tasks.Task.Run(() => { try { string[] now = scan(); lock (savedLock) if (of == savedScan) savedNames = now; } catch { } });
+					System.Threading.Tasks.Task.Run(() => { try { string[] now = scan(); lock (savedLock) if (of == savedScan && !now.SequenceEqual(savedNames)) savedNames = now; } catch { } });
 				}
 				return savedNames;
 			}

@@ -753,6 +753,10 @@ namespace DynamicIslands.Editor
 		/// <summary>Where the last look at the pool spent its time (ms), for the log line of a slow quest count.</summary>
 		internal static string PoolTook = "";
 
+		static IEnumerable<string> poolNames;
+		static HashSet<string> poolOfPlans, poolAll;
+		static List<string> poolSaved;
+
 		static List<KeyValuePair<string, float>> PoolNow(bool forWorld)
 		{
 			var result = new List<KeyValuePair<string, float>>();
@@ -765,9 +769,19 @@ namespace DynamicIslands.Editor
 			HashSet<string> ofPlans = AllPlansIslandNames();
 			double plansAt = watch.Elapsed.TotalMilliseconds;
 			// (the islands folder read once: a pool line by name looked at it again each time - 0.2 s a pick, US1)
-			var all = new HashSet<string>(IslandSpawner.ListSavedIslands(true), StringComparer.OrdinalIgnoreCase);
-			var saved = IslandSpawner.ListSavedIslands(true).Where(n => !IslandNetwork.IsDownloadName(n) && !n.StartsWith(GeneratedPrefix, StringComparison.OrdinalIgnoreCase) &&
-				!n.StartsWith(WorldRandomizer.ExtrasPrefix, StringComparison.OrdinalIgnoreCase) && !ofPlans.Contains(n)).ToList();
+			// (12-28: and the names gone through only when the list or the plans' islands are others than last time - which of 2,126
+			// are downloaded copies was asked of the disk anew every 10 s, 65-105 ms in one frame)
+			IEnumerable<string> names = IslandSpawner.ListSavedIslands(true);
+			if (poolSaved == null || !ReferenceEquals(names, poolNames) || !ReferenceEquals(ofPlans, poolOfPlans))
+			{
+				poolAll = new HashSet<string>(names, StringComparer.OrdinalIgnoreCase);
+				poolSaved = names.Where(n => !IslandNetwork.IsDownloadName(n) && !n.StartsWith(GeneratedPrefix, StringComparison.OrdinalIgnoreCase) &&
+					!n.StartsWith(WorldRandomizer.ExtrasPrefix, StringComparison.OrdinalIgnoreCase) && !ofPlans.Contains(n)).ToList();
+				poolNames = names;
+				poolOfPlans = ofPlans;
+			}
+			HashSet<string> all = poolAll;
+			List<string> saved = poolSaved;
 			double namesAt = watch.Elapsed.TotalMilliseconds;
 			var listed = new HashSet<string>(poolLines.Where(p => p.Key != "*").Select(p => p.Key), StringComparer.OrdinalIgnoreCase);
 			var taken = new HashSet<string>(StringComparer.OrdinalIgnoreCase);

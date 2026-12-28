@@ -39,7 +39,7 @@ namespace DynamicIslands
 				Transform pivot = SingletonGeneric<GameManager>.Singleton.lockedPivot;
 				float y = pivot != null ? pivot.position.y : raft.transform.position.y;
 				low = Mathf.Min(low, y); high = Mathf.Max(high, y);
-				Log("RAFTGONE blocks " + BlockCreator.GetPlacedBlocks().Count(b => b != null && b.transform.IsChildOf(raft.transform)) + ", raft " + raft.transform.position.ToString("F1") + ", pivot " + (pivot != null ? pivot.position.ToString("F1") + " tilt " + Vector3.Angle(pivot.up, Vector3.up).ToString("F1") : "none") +
+				Log("RAFTGONE blocks " + raft.GetComponentsInChildren<Block>(false).Length + ", raft " + raft.transform.position.ToString("F1") + ", pivot " + (pivot != null ? pivot.position.ToString("F1") + " tilt " + Vector3.Angle(pivot.up, Vector3.up).ToString("F1") : "none") +
 					", player " + (me != null ? me.transform.position.ToString("F1") + " under " + (me.transform.parent != null ? me.transform.parent.name : "nothing") + ", " + me.PersonController.controllerType : "none"));
 				yield return new WaitForSecondsRealtime(1f);
 			}
