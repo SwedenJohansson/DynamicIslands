@@ -289,6 +289,142 @@ namespace DynamicIslands
 			return mesh.vertexCount + " corners, triangles " + parts + ", sum " + sum.ToString("x8");
 		}
 
+		[ConsoleCommand(name: "CIHillSums", docs: "Dev, in a world: once every cave hill is made, its skin, its dens' walls, its tunnels' mouth frames and its island's ground in numbers, to compare two builds or two ways of making it (CICaveTry atonce 1: the hill in one frame)")]
+		public static void HillSumsCommand(string[] args) { StartTest(HillSums()); }
+
+		[ConsoleCommand(name: "CIHillSame", docs: "Dev, host, in a world: an island with caves put on exactly the same spot four times, its hill made at once, at once, a little each frame, a little each frame; each time CIHillSums' numbers: the same hill, walls and ground every time? CIHillSame <island> [x z: that spot, to compare two builds]")]
+		public static void HillSameCommand(string[] args) { int n = args.Length; float x = 0f, z = 0f; bool at = n > 2 && float.TryParse(args[n - 2], out x) && float.TryParse(args[n - 1], out z); StartTest(HillSame(string.Join(" ", args.Take(at ? n - 2 : n).ToArray()), at ? new Vector3(x, 0f, z) : (Vector3?)null)); }
+
+		static IEnumerator HillSame(string name, Vector3? at)
+		{
+			Raft raft = UnityEngine.Object.FindObjectOfType<Raft>();
+			Vector3 spot = (raft != null ? raft.transform.position : Vector3.zero) + new Vector3(300f, 0f, 150f);
+			if (at != null) spot = at.Value;
+			spot = new Vector3(Mathf.Round(spot.x), Editor.IslandSpawner.ElevationOf(name), Mathf.Round(spot.z));
+			var sums = new List<string>();
+			for (int k = 0; k < 4; k++)
+			{
+				Editor.CaveTry.Set("atonce", k < 2 ? 1f : 0f);
+				worstFrame = 0f; worstNow = true;
+				DynamicIslands.instance.StartCoroutine(WorstFrame());
+				var before = new HashSet<int>(Editor.IslandWorldState.Islands.Select(e => e.Id));
+				yield return DynamicIslands.instance.StartCoroutine(DynamicIslands.instance.SpawnIslandFile(name, spot, true));
+				Editor.IslandWorldState.Entry it = null;
+				for (float until = Time.realtimeSinceStartup + 30f; Time.realtimeSinceStartup < until && (it == null || it.Root == null); )
+				{
+					it = Editor.IslandWorldState.Islands.FirstOrDefault(e => !before.Contains(e.Id));
+					yield return null;
+				}
+				if (it == null || it.Root == null) { Log("FAIL: hill same: '" + name + "' did not come"); Editor.CaveTry.Clear(); yield break; }
+				hillSum = "";
+				yield return HillSums(false);
+				worstNow = false;
+				sums.Add(hillSum);
+				Log("HILLSAME " + name + " " + (k < 2 ? "at once" : "a little each frame") + " at " + spot.ToString("F0") + ", longest frame " + (worstFrame * 1000f).ToString("0") + " ms: " + hillSum);
+				yield return RemoveIslandsAndWait(new List<int> { it.Id }, 5f);
+				yield return new WaitForSecondsRealtime(1f);
+			}
+			Editor.CaveTry.Clear();
+			Log((sums.Distinct().Count() == 1 ? "PASS" : "FAIL") + ": hill same: " + name + ": at once twice " + (sums[0] == sums[1] ? "the same" : "DIFFERENT") + ", a little each frame twice " + (sums[2] == sums[3] ? "the same" : "DIFFERENT") + ", one against the other " + (sums[0] == sums[2] ? "the same" : "DIFFERENT"));
+		}
+
+		static string hillSum = "";
+		static float worstFrame;
+		static bool worstNow;
+
+		/// <summary>The longest frame from an island's coming until its hill, walls and looks are done (HillSums stops it before it counts).</summary>
+		static IEnumerator WorstFrame()
+		{
+			yield return null;
+			while (worstNow) { yield return null; if (worstNow) worstFrame = Mathf.Max(worstFrame, Time.unscaledDeltaTime); }
+		}
+
+		static IEnumerator HillSums(bool verdict = true)
+		{
+			float from = Time.realtimeSinceStartup;
+			Func<bool> busy = () => UnityEngine.Object.FindObjectsOfType<Editor.CaveMountain>().Any(m => m.Pending) || Editor.DigTunnel.BakesLeft > 0;
+			while (busy() && Time.realtimeSinceStartup - from < 60f) yield return null;
+			bool ok = !busy();
+			Log("hills made after " + (Time.realtimeSinceStartup - from).ToString("0.0") + " s more");
+			// (the dens' walls come after the hill, their outside cut and coloured a step a frame after that: counted once nothing of them has
+			// changed for 5 s - 12-25: 2 s at a time, and a memory clean-up of 0.7 s in it had a wall counted before its outside was cut)
+			string was = null; float since = Time.realtimeSinceStartup;
+			for (float until = since + 40f; Time.realtimeSinceStartup < until && Time.realtimeSinceStartup - since < 5f; )
+			{
+				string now = string.Join(" ", UnityEngine.Object.FindObjectsOfType<Editor.CaveMountain>().SelectMany(m => m.GetComponentsInChildren<MeshFilter>(true))
+					.Where(f => f.sharedMesh != null && (f.name == Editor.CaveTool.PlugName || f.name == Editor.CaveTool.PlugOutName || f.name == Editor.CaveTool.MouthName))
+					.Select(f => f.GetInstanceID() + ":" + f.sharedMesh.GetInstanceID() + ":" + f.sharedMesh.vertexCount));
+				if (now != was) { was = now; since = Time.realtimeSinceStartup; }
+				yield return new WaitForSecondsRealtime(0.25f);
+			}
+			worstNow = false;
+			foreach (Editor.CaveMountain m in UnityEngine.Object.FindObjectsOfType<Editor.CaveMountain>())
+			{
+				string isl = m.transform.root.name.Replace("CustomIsland_", "");
+				foreach (string name in new[] { Editor.CaveMountain.SkinName, Editor.CaveTool.PlugName, Editor.CaveTool.PlugOutName, Editor.CaveTool.MouthName })
+				{
+					uint sum = 2166136261; int n = 0, corners = 0, faces = 0; Vector3 mean = Vector3.zero;
+					foreach (MeshFilter f in m.GetComponentsInChildren<MeshFilter>(true))
+					{
+						if (f.name != name || f.sharedMesh == null || !f.sharedMesh.isReadable) continue;
+						n++;
+						int[] tri = f.sharedMesh.triangles;
+						foreach (Vector3 v in f.sharedMesh.vertices)
+						{
+							Vector3 w = f.transform.TransformPoint(v) - m.transform.position;
+							mean += w; corners++;
+							sum = (sum ^ (uint)Mathf.RoundToInt(w.x * 100f)) * 16777619; sum = (sum ^ (uint)Mathf.RoundToInt(w.y * 100f)) * 16777619; sum = (sum ^ (uint)Mathf.RoundToInt(w.z * 100f)) * 16777619;
+						}
+						faces += tri.Length / 3;
+						foreach (int k in tri) sum = (sum ^ (uint)k) * 16777619;
+						foreach (Material mt in f.GetComponent<MeshRenderer>().sharedMaterials) foreach (char ch in mt != null ? mt.name : "none") sum = (sum ^ ch) * 16777619;
+					}
+					if (n > 0) Log("HILL " + isl + " " + name + ": " + n + " meshes, " + corners + " corners, " + faces + " faces, mean " + (mean / Mathf.Max(1, corners)).ToString("F3") + ", sum " + sum.ToString("x8"));
+					if (n > 0) hillSum += name.Replace("Cave", "") + " " + sum.ToString("x8") + " ";
+				}
+				foreach (Terrain t in (m.transform.parent != null ? m.transform.parent : m.transform).GetComponentsInChildren<Terrain>())
+				{
+					int r = t.terrainData.heightmapResolution, hr = t.terrainData.holesResolution;
+					double all = 0; int cut = 0;
+					foreach (float h in t.terrainData.GetHeights(0, 0, r, r)) all += h;
+					foreach (bool g in t.terrainData.GetHoles(0, 0, hr, hr)) if (!g) cut++;
+					Log("HILL " + isl + " ground: heights " + all.ToString("F4") + ", " + cut + " cells cut");
+					hillSum += "ground " + all.ToString("F4") + "/" + cut;
+				}
+				yield return null;
+			}
+			if (!ok) hillSum += " NOT DONE";
+			if (verdict) Log((ok ? "PASS" : "FAIL") + ": hill sums");
+		}
+
+		[ConsoleCommand(name: "CIGcWait", docs: "Dev, anywhere: how long the game waits for a memory clean-up while threads of the mod work, at low and at normal priority in turn (12-25: a clean-up has to stop them first). CIGcWait [threads, 3]")]
+		public static void GcWaitCommand(string[] args) { int n; StartTest(GcWait(args.Length > 0 && int.TryParse(args[0], out n) ? Mathf.Clamp(n, 1, 6) : 3)); }
+
+		static IEnumerator GcWait(int threads)
+		{
+			for (int round = 0; round < 6; round++)
+			{
+				bool low = round % 2 == 0;
+				bool stop = false;
+				for (int k = 0; k < threads; k++)
+					new System.Threading.Thread(() => { double x = 1; while (!System.Threading.Volatile.Read(ref stop)) x = Math.Sqrt(x + 1); })
+						{ IsBackground = true, Priority = low ? System.Threading.ThreadPriority.BelowNormal : System.Threading.ThreadPriority.Normal, Name = "CI gc wait" }.Start();
+				yield return new WaitForSecondsRealtime(0.5f);
+				var ms = new List<double>();
+				for (int i = 0; i < 12; i++)
+				{
+					var w = System.Diagnostics.Stopwatch.StartNew();
+					GC.Collect();
+					ms.Add(w.Elapsed.TotalMilliseconds);
+					yield return null;
+				}
+				System.Threading.Volatile.Write(ref stop, true);
+				Log("GCWAIT " + (low ? "low" : "normal") + " priority, " + threads + " threads: longest " + ms.Max().ToString("0") + " ms, average " + ms.Average().ToString("0") + " ms");
+				yield return new WaitForSecondsRealtime(0.2f);
+			}
+			Log("PASS: gc wait measured");
+		}
+
 		[ConsoleCommand(name: "CITunnelLooks", docs: "Dev, in a world: once the ground's looks are baked, every third pixel of each dug mouth's and cave strip's own look written to a folder, to compare two builds. CITunnelLooks <folder>")]
 		public static void TunnelLooksCommand(string[] args) { StartTest(TunnelLooks(string.Join(" ", args))); }
 

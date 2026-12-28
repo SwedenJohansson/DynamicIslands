@@ -172,14 +172,23 @@ namespace DynamicIslands.Editor
 			if (scaled.TryGetValue(key, out got)) return got;
 			scaled[key] = null;
 			int size = Mathf.Clamp(Mathf.NextPowerOfTwo(Mathf.Max(src.width, src.height)), 32, 1024);
+			var watch = System.Diagnostics.Stopwatch.StartNew();
 			Texture2D c = Readable(src, size);
+			long read = watch.ElapsedMilliseconds;
 			if (c == null) return null;
 			Color32[] px = c.GetPixels32();
+			long taken = watch.ElapsedMilliseconds;
 			float fr = Mathf.Clamp(factor.r, 0f, 4f), fg = Mathf.Clamp(factor.g, 0f, 4f), fb = Mathf.Clamp(factor.b, 0f, 4f);
-			for (int i = 0; i < px.Length; i++) { Color32 p = px[i]; px[i] = new Color32((byte)Mathf.Min(255f, p.r * fr), (byte)Mathf.Min(255f, p.g * fg), (byte)Mathf.Min(255f, p.b * fb), p.a); }
+			// (a table for each colour: a million pixels, each multiplied and clamped, took most of it)
+			var tr = new byte[256]; var tg = new byte[256]; var tb = new byte[256];
+			for (int v = 0; v < 256; v++) { tr[v] = (byte)Mathf.Min(255f, v * fr); tg[v] = (byte)Mathf.Min(255f, v * fg); tb[v] = (byte)Mathf.Min(255f, v * fb); }
+			for (int i = 0; i < px.Length; i++) { Color32 p = px[i]; px[i] = new Color32(tr[p.r], tg[p.g], tb[p.b], p.a); }
+			long coloured = watch.ElapsedMilliseconds;
 			got = new Texture2D(size, size, TextureFormat.RGBA32, true) { name = src.name + (tag ?? " (tinted)"), wrapMode = src.wrapMode, filterMode = FilterMode.Trilinear, anisoLevel = 4 };
 			got.SetPixels32(px);
 			got.Apply(true, true);
+			long all = watch.ElapsedMilliseconds;
+			if (all > 200) Debug.Log("[CUSTOM ISLANDS] Tinting " + src.name + " took " + all + " ms: read " + read + ", its pixels " + (taken - read) + ", coloured " + (coloured - taken) + ", sent " + (all - coloured));
 			scaled[key] = got;
 			return got;
 		}
@@ -1351,7 +1360,7 @@ namespace DynamicIslands.Editor
 				Prepare();
 				left = threads;
 				for (int k = 0; k < threads; k++)
-					new System.Threading.Thread(Work) { IsBackground = true, Priority = System.Threading.ThreadPriority.BelowNormal, Name = "CI ground look" }.Start();
+					new System.Threading.Thread(Work) { IsBackground = true, Priority = CaveTry.On("lowthreads") ? System.Threading.ThreadPriority.BelowNormal : System.Threading.ThreadPriority.Normal, Name = "CI ground look" }.Start();
 			}
 
 			/// <summary>Mixes now, the caller waiting for it.</summary>

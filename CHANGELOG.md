@@ -204,6 +204,8 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
     textures of snowy and volcanic islands are painted once there, not several times.
   - An island with a dug tunnel no longer stops the game for 6 to 13 seconds for each of its tunnels as it comes near:
     the ground's look round the tunnel's mouths is painted beside the game. The tunnel's rock is as it was.
+  - The rock hill over an island's caves is made a little each frame while nobody is near, and so is the colour of a bear
+    den's wall. The hill took 0.5 to 7 seconds at once, longest on Shelter Atoll. Hills, walls and ground are as they were.
   - A host sends the island files a player lacks a few at a time, the nearest islands first. With many missing they
     were all sent at once, faster than the connection took them: over half of the parts got lost, they were sent again
     and again, and the islands came late or never.
