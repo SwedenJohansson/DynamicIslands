@@ -3371,7 +3371,10 @@ call lg_box x=-5.65 y=3 z=1.75 w=0.22 h=6.4 d=0.22 al=cspole
 call lg_box x=-7.4 y=5.1 z=0 w=3.9 h=0.2 d=3.9 al=csdk
 call lg_box x=-9.25 y=6.1 z=0 w=0.1 h=0.1 d=3.5 al=cspole
 call lg_box x=-7.4 y=6.1 z=-1.8 w=3.5 h=0.1 d=0.1 al=cspole
-call lg_box x=-7.4 y=6.1 z=1.8 w=3.5 h=0.1 d=0.1 al=cspole
+call lg_box x=-8.585 y=6.1 z=1.8 w=1.13 h=0.1 d=0.1 al=cspole
+call lg_box x=-8.02 y=5.675 z=1.8 w=0.1 h=0.95 d=0.1 al=cspole
+call lg_box x=-6.215 y=6.1 z=1.8 w=1.13 h=0.1 d=0.1 al=cspole
+call lg_box x=-6.78 y=5.675 z=1.8 w=0.1 h=0.95 d=0.1 al=cspole
 place Loot_Chest csch at -8.5 -0.9 y=5.22 yaw=90
 loot csch TradeToken*4;TitaniumOre*3;Cooked_Shark*1;Glass*4
 prop csch note.title=What Goes Up
