@@ -295,17 +295,19 @@ namespace DynamicIslands
 			AzureSkyHour(11f); GearNaked(me); third.SetThirdPersonModel(true, true); yield return new WaitForSeconds(0.5f); int n = 0, bad = 0; var sets = MonsterGear.Items.Where(u => u.Worn != null || u.Held != null).Select(u => new[] { u.Name }).ToList(); sets.Insert(0, new[] { "DI_ShellHelmet", "DI_ShellArmor", "DI_ShellGreaves" });
 			// (Raft's own, to compare the size)
 			sets.AddRange(new[] { "Raw_Shark", "Raw_Drumstick", "Raw_Salmon", "Raw_GenericMeat" }.Select(x => new[] { x }));
+			// ("ores": the rare ores' things, alone)
+			if (args.Contains("ores")) { sets = RareOres.Items.Where(u => u.Worn != null || u.Held != null || (u.Model != null && u.Model.StartsWith("Item", StringComparison.Ordinal))).Select(u => new[] { u.Name }).ToList(); args = args.Where(a => a != "ores").ToArray(); }
 			foreach (string[] set in sets.Where(s => args.Length == 0 || (s.Length > 1 ? args.Contains("ShellSet") : args.Any(a => s[0] == "DI_" + a || s[0] == a))))
 			{
-				Upgrade u = MonsterGear.Find(set[0]); bool worn = u != null && u.Worn != null; KeepAlive(me); OnRaftCommand(); yield return null;
+				Upgrade u = MonsterGear.Find(set[0]) ?? RareOres.Find(set[0]); bool worn = u != null && u.Worn != null; KeepAlive(me); OnRaftCommand(); yield return null;
 				if (worn) foreach (string s in set) GrWear(me, s, true); else GrHold(me, set[0]);
 				bool whole = worn && u.Name.StartsWith("DI_Head", StringComparison.Ordinal); float asked = Time.realtimeSinceStartup;
 				if (whole && !MonsterGearParts.Here(u) && me.currentModel.CurrentHairStyle == HairStyle.Bald) { bad++; Log("  WRONG " + u.Name + ": no hair, and no head yet"); }
 				while (Time.realtimeSinceStartup - asked < 20f && me.GetComponentsInChildren<GearPart>(false).Any(p => !p.Shown)) yield return null;
 				if (Time.realtimeSinceStartup - asked > 0.1f) Log("  (" + set[0] + ": its models were there after " + (Time.realtimeSinceStartup - asked).ToString("0.0") + " s)");
 				yield return new WaitForSeconds(worn ? 0.8f : 1.4f); foreach (Renderer r in me.GetComponentsInChildren<Renderer>(true)) r.gameObject.layer = 0; yield return null;
-				string tag = set.Length > 1 ? "ShellSet" : u != null ? u.Name.Replace("DI_", "") : "Raft_" + set[0]; Vector3 fwd = Vector3.ProjectOnPlane(me.transform.forward, Vector3.up).normalized, feet = me.FeetPosition; bool head = tag.StartsWith("Head", StringComparison.Ordinal) || tag.EndsWith("Helmet", StringComparison.Ordinal) || tag == "EelLamp", low = tag.EndsWith("Boots", StringComparison.Ordinal) || tag.EndsWith("Greaves", StringComparison.Ordinal);
-				Vector3 look = feet + Vector3.up * (head ? 1.65f : low ? 0.45f : worn ? 1.0f : 1.25f); float far = head ? 1.3f : low ? 1.4f : worn ? 2.5f : 1.7f;
+				string tag = set.Length > 1 ? "ShellSet" : u != null ? u.Name.Replace("DI_", "") : "Raft_" + set[0]; Vector3 fwd = Vector3.ProjectOnPlane(me.transform.forward, Vector3.up).normalized, feet = me.FeetPosition; bool head = tag.StartsWith("Head", StringComparison.Ordinal) || tag.EndsWith("Helmet", StringComparison.Ordinal) || tag == "EelLamp" || tag == "ClearGoggles", low = tag.EndsWith("Boots", StringComparison.Ordinal) || tag.EndsWith("Greaves", StringComparison.Ordinal);
+				Vector3 look = feet + Vector3.up * (head ? 1.65f : low ? 0.45f : tag == "PearlNecklace" ? 1.4f : worn ? 1.0f : 1.25f); float far = head || tag == "PearlNecklace" ? 1.3f : low ? 1.4f : worn ? 2.5f : 1.7f;
 				foreach (KeyValuePair<string, float> side in new Dictionary<string, float> { { "front", 25f }, { "side", 85f }, { "back", 165f } })
 				{
 					if (!worn && side.Key == "back") continue;

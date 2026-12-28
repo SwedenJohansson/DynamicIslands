@@ -56,8 +56,9 @@ namespace DynamicIslands.Editor
 		{
 			return new Upgrade { Index = FirstIndex + i, Name = name, BaseName = from, Display = display, Tint = White, ShineColor = White, Icon = icon, Description = text, Gear = true, Plain = true, CostFactor = 0, OwnCost = "" };
 		}
-		static Upgrade Raw(int i, string name, string display, string text) { return It(i, name, "MetalOre", display, "Item" + name.Substring(3), text); }
-		static Upgrade Stuff(int i, string name, string display, string text) { return It(i, name, "Leather", display, "Item" + name.Substring(3), text); }
+		static Upgrade Seen(Upgrade u) { u.Model = u.Icon; u.HideBase = true; return u; }
+		static Upgrade Raw(int i, string name, string display, string text) { return Seen(It(i, name, "MetalOre", display, "Item" + name.Substring(3), text)); }
+		static Upgrade Stuff(int i, string name, string display, string text) { return Seen(It(i, name, "Leather", display, "Item" + name.Substring(3), text)); }
 
 		/// <summary>Something made: its cost, where it stands in the crafting menu, how many at once.</summary>
 		static Upgrade Made(int i, string name, string from, string display, string model, string cost, CraftingCategory menu, int makes, string text)
@@ -74,7 +75,7 @@ namespace DynamicIslands.Editor
 		/// <summary>A thing for the hand: Raft holds it like a drumstick (OreHand does the rest). Used up after so many uses, or one of a stack each time.</summary>
 		static Upgrade Hand(int i, string name, string display, string model, string cost, int makes, int uses, string text)
 		{
-			Upgrade u = Made(i, name, "Raw_Drumstick", display, model, cost, CraftingCategory.Tools, makes, text); u.Uses = uses; u.Model = model; u.HideBase = true; u.Held = o => OreHand.Put(o, name);
+			Upgrade u = Made(i, name, "Raw_Drumstick", display, model, cost, CraftingCategory.Tools, makes, text); u.Uses = uses; u.HideBase = true; u.Held = o => OreHand.Put(o, name);
 			var menu = u.Finish; u.Finish = item => { menu(item); NoFood(item); Traverse.Create(item.settings_Inventory).Field("stackSize").SetValue(uses > 1 ? 1 : 20); Traverse s = Traverse.Create(item.settings_usable); s.Field("consumeUseAmount").SetValue(0); s.Field("animationOnUse").SetValue(name == "DI_MoonFlare" ? PlayerAnimation.Trigger_Plant : PlayerAnimation.None); s.Field("allowHoldButton").SetValue(false); s.Field("useButtonCooldown").SetValue(0.6f); }; return u;
 		}
 		/// <summary>The drumstick's own ways off it: neither eaten nor cooked.</summary>

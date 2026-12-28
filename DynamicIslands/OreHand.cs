@@ -14,8 +14,10 @@ namespace DynamicIslands.Editor
 	/// </summary>
 	public sealed class OreHand : MonoBehaviour
 	{
-		/// <summary>How each lies in the hand: place, turn (degrees) and size, in the drumstick's own space.</summary>
-		internal static readonly Dictionary<string, string> Poses = new Dictionary<string, string>();
+		/// <summary>How each lies in the hand, from the middle of the fist: place (m), turn (degrees) and size; the others lie along the fist. The models are four
+		/// times as large as the things, their X runs along the fist.</summary>
+		internal static readonly Dictionary<string, string> Poses = new Dictionary<string, string> { { "DI_TreasureCompass", ".057,-.028,0 -45,90,180 .25" }, { "DI_AmberCollar", "0,.08,0 -90,0,0 .25" } };
+		Bounds stick;
 		public string Item; Network_Player player; readonly Dictionary<string, Transform> joints = new Dictionary<string, Transform>(); Renderer look; float used; public Transform Needle { get { Transform t; return joints.TryGetValue("needle", out t) ? t : null; } } public bool Shown { get { return look != null; } }
 
 		#region On the hand model
@@ -23,7 +25,7 @@ namespace DynamicIslands.Editor
 		/// <summary>The copy of the drumstick's hand model becomes this thing.</summary>
 		internal static void Put(GameObject o, string name)
 		{
-			foreach (ConsumeComponent c in o.GetComponentsInChildren<ConsumeComponent>(true)) DestroyImmediate(c); foreach (Renderer r in o.GetComponentsInChildren<Renderer>(true)) r.enabled = false; OreHand h = o.GetComponent<OreHand>(); if (h == null) h = o.AddComponent<OreHand>(); h.Item = name;
+			foreach (ConsumeComponent c in o.GetComponentsInChildren<ConsumeComponent>(true)) DestroyImmediate(c); foreach (Renderer r in o.GetComponentsInChildren<Renderer>(true)) r.enabled = false; OreHand h = o.GetComponent<OreHand>(); if (h == null) h = o.AddComponent<OreHand>(); h.Item = name; h.stick = MonsterGearParts.BoxOf(o.transform, o);
 		}
 		void OnEnable() { nextLook = 0f; }
 		float nextLook;
@@ -34,8 +36,10 @@ namespace DynamicIslands.Editor
 		void Show()
 		{
 			var u = RareOres.Find(Item); MonsterLooks.Look l = MonsterLooks.Want(u.Icon, true); if (!l.Ready || l.Mesh == null) return; Renderer like = GetComponentsInChildren<Renderer>(true).FirstOrDefault(r => !(r is ParticleSystemRenderer)); int layer = like != null ? like.gameObject.layer : gameObject.layer;
-			var g = new GameObject("CI_Held") { layer = layer }; g.transform.SetParent(transform, false); string p; float[] v = null; if (Poses.TryGetValue(Item, out p)) v = p.Split(' ').SelectMany(MonsterGearParts.Nums).ToArray();
-			if (v != null && v.Length >= 7) { g.transform.localPosition = new Vector3(v[0], v[1], v[2]); g.transform.localRotation = Quaternion.Euler(v[3], v[4], v[5]); g.transform.localScale = Vector3.one * v[6]; } look = OreBlock.Hang(g.transform, l, joints, layer, false);
+			var g = new GameObject("CI_Held") { layer = layer }; g.transform.SetParent(transform, false); string p; if (!Poses.TryGetValue(Item, out p)) p = "0,0,0 0,0,0 .25"; float[] v = p.Split(' ').SelectMany(MonsterGearParts.Nums).ToArray();
+			// (the drumstick's own long side is the fist's; the hand is a little before its middle, away from the meat)
+			Vector3 s = stick.size, big = transform.lossyScale; float one = 1f / Mathf.Max(0.001f, Mathf.Abs(big.x)), far = Mathf.Max(s.x, s.y, s.z); Quaternion along = far == s.x ? Quaternion.identity : far == s.z ? Quaternion.Euler(0f, 90f, 0f) : Quaternion.Euler(0f, 0f, 90f);
+			g.transform.localPosition = stick.center + along * new Vector3(-0.15f * far, 0f, 0f) + along * new Vector3(v[0], v[1], v[2]) * one; g.transform.localRotation = along * Quaternion.Euler(v[3], v[4], v[5]); g.transform.localScale = Vector3.one * v[6] * one; look = OreBlock.Hang(g.transform, l, joints, layer, false);
 		}
 
 		#endregion
@@ -175,7 +179,15 @@ namespace DynamicIslands.Editor
 			if (shot != null) return shot; if (store == null) { store = new GameObject("CI_OreArrows"); store.SetActive(false); DontDestroyOnLoad(store); } shot = Instantiate(like, store.transform, false); shot.name = "DI_ObsidianArrow"; Look(shot); Arrow a = shot.GetComponentInChildren<Arrow>(true); if (a != null) { Traverse d = Traverse.Create(a).Field("damage"); d.SetValue(d.GetValue<float>() * ArrowHarder); }
 			PickupItem p = shot.GetComponentInChildren<PickupItem>(true); if (p != null) { if (p.itemInstance != null) p.itemInstance = new ItemInstance(mine, 1, mine.MaxUses); if (p.yieldHandler != null) p.gameObject.AddComponent<OreArrow>().Kept = p.yieldHandler; } return shot;
 		}
-		static void Look(GameObject o) { Renderer[] all = o.GetComponentsInChildren<Renderer>(true).Where(r => r is MeshRenderer || r is SkinnedMeshRenderer).ToArray(); if (all.Length == 0) return; Bounds b = MonsterGearParts.BoxOf(o.transform, o); foreach (Renderer r in all) r.enabled = false; GearPart.Hang(o.transform, "OreArrow", null, all[0], b); }
+		/// <summary>Our arrow in the place of Raft's: that one's mesh lies along Z with its point to -Z, ours (0.96 m) with its point to +Z.</summary>
+		static void Look(GameObject o)
+		{
+			Renderer[] all = o.GetComponentsInChildren<Renderer>(true).Where(r => r is MeshRenderer || r is SkinnedMeshRenderer).ToArray(); if (all.Length == 0) return; Renderer like = null; Bounds b = new Bounds();
+			foreach (Renderer r in all) { MeshFilter f = r.GetComponent<MeshFilter>(); SkinnedMeshRenderer k = r as SkinnedMeshRenderer; Mesh m = k != null ? k.sharedMesh : f != null ? f.sharedMesh : null; r.enabled = false; if (m != null && (like == null || m.bounds.size.z > b.size.z)) { like = r; b = m.bounds; } } if (like == null) return;
+			GearPart p = GearPart.Hang(like.transform, "OreArrow", null, like); p.transform.localPosition = b.center; p.transform.localRotation = Quaternion.Euler(0f, 180f, 0f); p.transform.localScale = Vector3.one * Mathf.Clamp(b.size.z / 0.96f, 0.05f, 20f); ArrowBox = b.center.ToString("F2") + " " + b.size.ToString("F2");
+		}
+		/// <summary>Tests: Raft's arrow.</summary>
+		public static string ArrowBox = "";
 
 		/// <summary>It has hit something: mostly it breaks, the same on every machine (by its number).</summary>
 		internal static void Hit(Arrow a)
