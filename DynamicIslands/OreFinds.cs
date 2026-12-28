@@ -40,6 +40,8 @@ namespace DynamicIslands.Editor
 		internal static void Reset() { foreach (OreNode n in OreNode.All.ToList()) if (n != null) n.Off(); done.Clear(); StormDay = -1; }
 
 		internal static uint Hash(uint a, uint b, uint salt) { uint h = 2166136261u ^ (uint)WorldOptions.Seed * 2654435761u; foreach (uint x in new[] { a, b, salt }) { h ^= x * 2246822519u; h = (h << 13) | (h >> 19); h = h * 5 + 3864292196u; } h ^= h >> 16; h *= 2246822507u; h ^= h >> 13; h *= 3266489909u; return h ^ (h >> 16); }
+		/// <summary>Tests: what lump number n would be.</summary>
+		internal static int KindOf(uint n) { return KindBy(Hash(n, 3u, 3u)); }
 		static int KindBy(uint h) { int r = (int)(h % 100u); for (int i = 0; i < shares.Length; i++) { if (r < shares[i]) return i; r -= shares[i]; } return 0; }
 
 		/// <summary>Raft's own islands, twice a second those that have come.</summary>

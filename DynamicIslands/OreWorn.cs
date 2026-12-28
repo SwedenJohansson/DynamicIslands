@@ -39,7 +39,7 @@ namespace DynamicIslands.Editor
 			try
 			{
 				var param = UltimateWater.WaterMaterials.ColorParameter.AbsorptionColor; if (on && sea == null) { sea = RaftSkySea.Sea != null ? RaftSkySea.Sea : UnityEngine.Object.FindObjectOfType<UltimateWater.Water>(); clear = false; } if (sea == null || sea.Materials == null || on == clear) return;
-				if (on) { own = sea.Materials.GetParameterValue(param); sea.Materials.GetParameterOverride(param).Value = new Vector4(own.x * Clear, own.y * Clear, own.z * Clear, own.w); } else sea.Materials.ResetParameter(param); clear = on;
+				if (on) { own = sea.Materials.GetParameterValue(param); sea.Materials.GetParameterOverride(param).Value = new Vector4(own.x * Clear, own.y * Clear, own.z * Clear, own.w); } else { sea.Materials.GetParameterOverride(param).Value = own; sea.Materials.ResetParameter(param); } clear = on;
 			}
 			catch (Exception e) { if (!warned) { warned = true; RareOres.Warn("goggles: " + e.Message); } }
 		}
@@ -54,11 +54,13 @@ namespace DynamicIslands.Editor
 	/// save the places they stand at, the figurehead only makes the bites rarer.</summary>
 	public static class OreSharks
 	{
-		public const float SpikesReach = 1.7f, SpikesHurt = 15f, Notices = 0.5f, Follows = 7f;
+		public const float SpikesReach = 1.7f, SpikesHurt = 15f, Notices = 0.5f, Follows = 7f, Rests = 12f; static float restsTill;
+		/// <summary>It has just given up on somebody with a necklace: for a while it doesn't look at such a player at all.</summary>
+		internal static float Sees { get { return Time.time < restsTill ? 0f : Notices; } }
 		static AI_State_Attack_Block_Shark lets; static AI_StateMachine_Shark after; static float since; static OreWorld.Thing figure;
 		/// <summary>Tests: how many bites the spikes stopped.</summary>
-		public static int Stopped;
-		internal static void Reset() { lets = null; after = null; figure = null; }
+		public static int Stopped, GaveUp;
+		internal static void Reset() { lets = null; after = null; figure = null; restsTill = 0f; }
 		internal static void Tick() { figure = OreWorld.Things.FirstOrDefault(t => t.Item == "DI_RaftFigurehead" && t.Works && t.Body != null); }
 		/// <summary>Twice as long between two looks for something to bite.</summary>
 		internal static float Wait { get { return figure != null && figure.Works ? 2f : 1f; } }
@@ -66,7 +68,7 @@ namespace DynamicIslands.Editor
 		/// <summary>It starts to bite this block.</summary>
 		internal static void Bites(AI_State_Attack_Block_Shark s, Block b)
 		{
-			if (!Raft_Network.IsHost || b == null) return; if (figure != null && figure.Works) OreWorld.Use(figure, 1f); OreWorld.Thing t = OreWorld.Near("DI_SharkSpikes", b.transform.position, SpikesReach); if (t == null) return; OreWorld.Use(t, 1f); Stopped++; lets = s;
+			if (!Raft_Network.IsHost || b == null || b.buildableItem != null && b.buildableItem.UniqueName.IndexOf("Bait", StringComparison.OrdinalIgnoreCase) >= 0) return; if (figure != null && figure.Works) OreWorld.Use(figure, 1f); OreWorld.Thing t = OreWorld.Near("DI_SharkSpikes", b.transform.position, SpikesReach); if (t == null) return; OreWorld.Use(t, 1f); Stopped++; lets = s;
 		}
 		internal static bool Letting(AI_State_Attack_Block_Shark s) { return lets != null && lets == s; }
 		/// <summary>The frame after: it is hurt and dives away (its state can't be changed while it enters the bite).</summary>
@@ -81,7 +83,7 @@ namespace DynamicIslands.Editor
 		internal static void Chases(AI_State_Attack_Entity_Shark s)
 		{
 			AI_StateMachine_Shark m = s.stateMachineShark; Network_Player p = m != null ? m.targetToAttack : null; if (!OreWorn.Wears(p)) { if (after == m) after = null; return; }
-			if (after != m) { after = m; since = Time.time; return; } if (Time.time - since < Follows) return; after = null; if (s.circulationState != null) m.ChangeState(s.circulationState);
+			if (after != m) { after = m; since = Time.time; return; } if (Time.time - since < Follows) return; after = null; restsTill = Time.time + Rests; GaveUp++; if (s.circulationState != null) m.ChangeState(s.circulationState);
 		}
 	}
 
@@ -99,7 +101,7 @@ namespace DynamicIslands.Editor
 	{
 		static void Prefix(AI_State_Circulate_Shark __instance, out float __state)
 		{
-			__state = -1f; if (!Raft_Network.IsHost) return; try { Traverse f = Traverse.Create(__instance).Field("playerDistance"); if (!f.FieldExists()) return; float d = f.GetValue<float>(); Network_Player p = Helper.ClosestPlayerInWaterToPoint(__instance.transform.position, d, false); if (OreWorn.Wears(p)) { __state = d; f.SetValue(d * OreSharks.Notices); } } catch (Exception e) { if (!warned) { warned = true; RareOres.Warn("shark notices: " + e.Message); } }
+			__state = -1f; if (!Raft_Network.IsHost) return; try { Traverse f = Traverse.Create(__instance).Field("playerDistance"); if (!f.FieldExists()) return; float d = f.GetValue<float>(); Network_Player p = Helper.ClosestPlayerInWaterToPoint(__instance.transform.position, d, false); if (OreWorn.Wears(p)) { __state = d; f.SetValue(d * OreSharks.Sees); } } catch (Exception e) { if (!warned) { warned = true; RareOres.Warn("shark notices: " + e.Message); } }
 		}
 		static bool warned;
 		static Exception Finalizer(Exception __exception, AI_State_Circulate_Shark __instance, float __state) { if (__state >= 0f) Traverse.Create(__instance).Field("playerDistance").SetValue(__state); return __exception; }
