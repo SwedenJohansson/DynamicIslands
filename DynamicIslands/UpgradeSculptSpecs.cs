@@ -121,7 +121,7 @@ namespace DynamicIslands.Editor
 			// what is worn, and the battery
 			{ "DI_SwiftFlippers", "UpSwiftFlippers: .~=DEF-foot_L+DEF-toe_L+DEF-foot_R+DEF-toe_R; view .3,1,.8" },
 			{ "DI_LargeAirTank", "UpLargeAirTank: .~=DEF-head; view -.4,.35,1" },
-			{ "DI_BrightHeadLight", "UpBrightHeadLight: .=tool; view -.6,.35,1" },
+			{ "DI_BrightHeadLight", "UpBrightHeadLight: .=tool; view -.5,-.75,.8" },
 			{ "DI_Floodlight", "UpFloodlight: .=tool; view .6,.35,1" },
 			{ "DI_LargeBattery", "UpLargeBattery: .=tool; view -.8,.5,-1" },
 			// (Raft's leather lies on its back: turned)

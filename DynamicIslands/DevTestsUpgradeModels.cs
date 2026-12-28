@@ -69,7 +69,7 @@ namespace DynamicIslands
 			return string.Join(" ", o.GetComponentsInChildren<Collider>(true).Where(c => c.GetComponentsInParent<Transform>(true).All(t => !UpgradeParts.IsPart(t))).Select(c =>
 			{
 				var b = c as BoxCollider; Vector3 at = to.MultiplyPoint3x4(c.transform.TransformPoint(b != null ? b.center : Vector3.zero));
-				return c.GetType().Name + (b != null ? b.size.ToString("F2") : "") + at.ToString("F1");
+				return c.GetType().Name + (b != null ? b.size.ToString("F2") : "") + (Mathf.Round(at.x * 5f) / 5f + 0f).ToString("F1") + "," + (Mathf.Round(at.y * 5f) / 5f + 0f).ToString("F1") + "," + (Mathf.Round(at.z * 5f) / 5f + 0f).ToString("F1");
 			}).OrderBy(x => x, StringComparer.Ordinal).ToArray());
 		}
 
@@ -149,14 +149,14 @@ namespace DynamicIslands
 			var run = new UsRun { Player = player, Spot = CustomIslandSpawner.RaftPosition.Value + new Vector3(0f, 26f, 0f) }; List<ExtraUpgrades.Upgrade> worn = UmoWornUps(); usHour = 12f;
 			foreach (string set in new[] { "clothes", "DI_BrightHeadLight", "DI_Floodlight" })
 			{
-				bool lamp = set != "clothes"; float wide = lamp ? 0.6f : 1.3f; ExtraUpgrades.Upgrade[] ups = worn.Where(u => lamp ? u.Name == set : u.Name != "DI_BrightHeadLight" && u.Name != "DI_Floodlight").ToArray(); var heads = new List<Vector3>();
+				var bodies = new List<SkinnedMeshRenderer>(); bool lamp = set != "clothes"; float wide = lamp ? 0.6f : 1.3f; ExtraUpgrades.Upgrade[] ups = worn.Where(u => lamp ? u.Name == set : u.Name != "DI_BrightHeadLight" && u.Name != "DI_Floodlight").ToArray(); var heads = new List<Vector3>();
 				for (int i = 0; i < who.Length; i++)
 				{
 					GameObject[] two = new GameObject[2];
 					for (int k = 0; k < 2; k++)
 					{
 						GameObject g = UnityEngine.Object.Instantiate(who[i].gameObject, run.Spot + new Vector3((i - (who.Length - 1) * 0.5f) * wide, k * (lamp ? 0.6f : 2.1f), k * (lamp ? 0.7f : 0f)), Quaternion.Euler(0f, 180f, 0f)); run.Objs.Add(g); two[k] = g; g.name = "US_figure"; CharacterModelModifications c = g.GetComponent<CharacterModelModifications>();
-						try { if (c.fullBodyMesh != null) { c.fullBodyMesh.gameObject.SetActive(true); c.fullBodyMesh.enabled = true; } if (c.armMesh != null) c.armMesh.gameObject.SetActive(false); if (k == 0) heads.Add(c.headBone.position); UnityEngine.Object.DestroyImmediate(c); } catch (Exception e) { Log("  (" + who[i].name + ": " + e.Message + ")"); }
+						try { if (c.fullBodyMesh != null) { c.fullBodyMesh.gameObject.SetActive(true); c.fullBodyMesh.enabled = true; } if (c.armMesh != null) c.armMesh.gameObject.SetActive(false); if (k == 0) { heads.Add(c.headBone.position); bodies.Add(c.fullBodyMesh); } foreach (ThirdPerson tp in g.GetComponentsInChildren<ThirdPerson>(true)) UnityEngine.Object.DestroyImmediate(tp); UnityEngine.Object.DestroyImmediate(c); } catch (Exception e) { Log("  (" + who[i].name + ": " + e.Message + ")"); }
 						g.SetActive(true);
 					}
 					foreach (ExtraUpgrades.Upgrade u in ups)
@@ -164,7 +164,21 @@ namespace DynamicIslands
 						Equipment e = UsEquipment(player, u.Item); string name = e != null ? Traverse.Create(e).Field("remoteModelName").GetValue<string>() : null; var at = new GameObject[2];
 						for (int k = 0; k < 2; k++) { Transform t = two[k].GetComponentsInChildren<Transform>(true).FirstOrDefault(x => x.name == name); if (t == null) continue; at[k] = t.gameObject; for (Transform x = t; x != null; x = x.parent) x.gameObject.SetActive(true); foreach (Renderer r in t.GetComponentsInChildren<Renderer>(true)) r.enabled = true; }
 						if (at[0] == null || at[1] == null) { Log("  (" + who[i].name + " has no " + name + ")"); continue; }
-						UpgradeSculpts.Put(at[0], u, true); yield return null; string what; bool good = UmoFits(u, at[0], at[1], out what); Check(ref ok, good, who[i].name + ", " + u.Display + ": " + what); if (good) fits++;
+						UpgradeSculpts.Put(at[0], u, true); yield return null; string what; bool good = UmoFits(u, at[0], at[1], out what);
+						// (does the body show through? What it would take is tried and written out for the table)
+						SkinnedMeshRenderer mine = at[0].GetComponent<SkinnedMeshRenderer>(), hers = at[1].GetComponent<SkinnedMeshRenderer>();
+						if (!lamp && mine != null && hers != null && u.Name.StartsWith("DI_Studded", StringComparison.Ordinal) && u.Name != "DI_StuddedHelmet" && bodies.Count > i && bodies[i] != null)
+						{
+							var tried = new Dictionary<string, float>();
+							for (int turn = 0; turn < 3; turn++)
+							{
+								int more = 0; foreach (KeyValuePair<string, float> n in UmoThick(bodies[i], mine, hers.sharedMesh)) { float was; if (!UpgradeSculptBodies.Thick.TryGetValue(n.Key, out was)) was = 1f; if (n.Value > 1.015f) { UpgradeSculptBodies.Thick[n.Key] = tried[n.Key] = Mathf.Min(1.45f, was * n.Value); more++; } }
+								if (more == 0) break; UpgradeSculpts.Restore(at[0]); UpgradeSculpts.Refit(hers.sharedMesh); UpgradeSculpts.Put(at[0], u, true); yield return null; if (turn == 2) Log("  (still showing through after three)");
+							}
+							if (tried.Count > 0) Log("THICK " + string.Join(" ", tried.Select(t => "{ \"" + t.Key + "\", " + t.Value.ToString("F2", System.Globalization.CultureInfo.InvariantCulture) + "f },").ToArray()));
+							what += ", body showing through at " + tried.Count + " bones before";
+						}
+						Check(ref ok, good, who[i].name + ", " + u.Display + ": " + what); if (good) fits++;
 					}
 				}
 				yield return null; yield return null;
@@ -176,6 +190,21 @@ namespace DynamicIslands
 				foreach (GameObject g in run.Objs) if (g != null) foreach (Renderer r in g.GetComponentsInChildren<Renderer>(true)) r.enabled = false; UsRemove(run); yield return null;
 			}
 			if (ok && run.Fails == 0) Log("PASS: upgrade models figures (" + who.Length + " characters, " + fits + " fits, " + run.Shots + " pictures)"); else Fail("upgrade models figures");
+		}
+
+		/// <summary>How much wider ours should be round each bone so the body under it doesn't show: round the bone in 16 directions, every 2 cm along it, the furthest of the body against the furthest of ours.</summary>
+		static Dictionary<string, float> UmoThick(SkinnedMeshRenderer body, SkinnedMeshRenderer ours, Mesh raft)
+		{
+			var need = new Dictionary<string, float>(); Mesh a = new Mesh(), b = new Mesh(); body.BakeMesh(a, true); ours.BakeMesh(b, true); Matrix4x4 ta = body.transform.localToWorldMatrix, tb = ours.transform.localToWorldMatrix; Vector3[] pa = a.vertices.Select(p => ta.MultiplyPoint3x4(p)).ToArray(), pb = b.vertices.Select(p => tb.MultiplyPoint3x4(p)).ToArray(); BoneWeight[] w = ours.sharedMesh.boneWeights; Transform[] bones = ours.bones; const int Round = 16; const float Step = 0.02f;
+			foreach (int no in w.Select(x => x.boneIndex0).Distinct().ToArray())
+			{
+				Transform bone = bones[no]; if (bone == null || bone.name.Contains("foot") || bone.name.Contains("toe")) continue; Vector3 at = bone.position, y = bone.up, x = bone.right, z = bone.forward; var mine = new Dictionary<int, float>(); var under = new Dictionary<int, float>();
+				Func<Vector3, KeyValuePair<int, float>> bin = p => { Vector3 d = p - at; float t = Vector3.Dot(d, y), u = Vector3.Dot(d, x), v = Vector3.Dot(d, z); return new KeyValuePair<int, float>(Mathf.FloorToInt(t / Step) * Round + Mathf.FloorToInt((Mathf.Atan2(v, u) / (2f * Mathf.PI) + 0.5f) * (Round - 0.001f)), Mathf.Sqrt(u * u + v * v)); };
+				for (int i = 0; i < pb.Length && i < w.Length; i++) { if (w[i].boneIndex0 != no || w[i].weight0 < 0.5f) continue; var k = bin(pb[i]); float r; if (!mine.TryGetValue(k.Key, out r) || k.Value > r) mine[k.Key] = k.Value; }
+				foreach (Vector3 p in pa) { var k = bin(p); float r; if (k.Value < 0.17f && mine.ContainsKey(k.Key) && (!under.TryGetValue(k.Key, out r) || k.Value > r)) under[k.Key] = k.Value; }
+				float[] by = under.Where(k => mine[k.Key] > 0.02f && k.Value < mine[k.Key] * 1.6f).Select(k => (k.Value + 0.002f) / mine[k.Key]).OrderBy(k => k).ToArray(); if (by.Length < 3) continue; float much = by[(int)((by.Length - 1) * 0.92f)]; string key = UpgradeSculptBodies.KeyOf(raft, bone.name); float had; if (!need.TryGetValue(key, out had) || much > had) need[key] = much;
+			}
+			UnityEngine.Object.Destroy(a); UnityEngine.Object.Destroy(b); return need;
 		}
 
 		static IEnumerator UmoState()

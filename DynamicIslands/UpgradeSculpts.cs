@@ -149,6 +149,9 @@ namespace DynamicIslands.Editor
 			m.vertices = points; m.normals = normals; m.tangents = tangents; m.RecalculateBounds();
 		}
 
+		/// <summary>For the tests: what was made to follow this mesh of Raft's is made anew.</summary>
+		internal static void Refit(Mesh raft) { foreach (string k in meshes.Keys.Where(k => k.EndsWith("|" + raft.GetInstanceID(), StringComparison.Ordinal)).ToArray()) meshes.Remove(k); }
+
 		static void Turn(Mesh m, Matrix4x4 by)
 		{
 			Vector3[] p = m.vertices, n = m.normals; Vector4[] t = m.tangents;
