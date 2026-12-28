@@ -2098,7 +2098,7 @@ place Creature_DuskMoth fieldmoths at 31 -32 ground yaw=0
 prop fieldmoths creature.count=2
 # --- end monsters ---
 # --- the golden die (dice.py) ---
-push at 49.08 -19.64 ground yaw=24
+push at 23.25 -19.88 ground yaw=24
 call lg_box x=0 y=0.12 z=0 w=0.24 h=0.24 d=0.24 al=gdie
 call lg_disc x=0.000 y=0.241 z=0.000 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
 call lg_disc x=-0.062 y=0.241 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
