@@ -475,6 +475,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   On islands you have made, turn them up with the rotate tool.
 - **Generated radio towers, rigs and lighthouses** (island makers): the office chair stands on its feet, the floodlights shine out instead of
   straight up, and the radio and the radar screen face the room.
+- **Fix: thrown about on an island far from the raft.** Now and then Raft still counted a player on an island as standing on the raft.
+  With the raft adrift far away, every sway of it lifted the player or dropped them through the ground, most often seen by the second
+  player. A player well away from the raft is now never tied to it.
 
 ## 3.6.5 - 2026-12-14
 

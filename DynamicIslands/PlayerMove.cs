@@ -106,6 +106,38 @@ namespace DynamicIslands.Editor
 		/// <summary>Times a player on island ground was taken off the raft (tests).</summary>
 		public static int Kept { get; private set; }
 
+		/// <summary>Times a player far from the raft was kept or taken off it (tests).</summary>
+		public static int KeptFar { get; private set; }
+		static float saidAt = -100f;
+
+		/// <summary>Whether this spot is well outside the raft: nobody there stands on it, whatever is under their feet. A raft
+		/// adrift 1 km off that sways 1-7 degrees swings its child 20-130 m up and down, through any ground (12-28, two players).</summary>
+		internal static bool FarFromRaft(Vector3 at, Transform pivot)
+		{
+			if (pivot == null) return false;
+			Vector3 d = at - pivot.position;
+			float reach = CustomIslandSpawner.RaftRadius + 60f;
+			return d.x * d.x + d.z * d.z > reach * reach;
+		}
+
+		static void SayFar(PersonController pc, Collider on)
+		{
+			KeptFar++;
+			if (Time.unscaledTime - saidAt < 10f) return;
+			saidAt = Time.unscaledTime;
+			Transform t = on != null ? on.transform : null;
+			Debug.Log("[CUSTOM ISLANDS] The player is far from the raft and stays off it: " + (t == null ? "nothing under them" : "over '" + t.name + "' of '" + t.root.name + "', layer " + LayerMask.LayerToName(t.gameObject.layer)) + ", " + pc.controllerType);
+		}
+
+		/// <summary>Still a child of the raft far from it (Raft looks at the ground only while the player walks, not while they
+		/// swim): let go, where they are.</summary>
+		internal static void LetGoFar(PersonController pc)
+		{
+			if (!pc.HasRaftAsParent || !FarFromRaft(pc.transform.position, pc.transform.parent)) return;
+			pc.transform.SetParent(null, true);
+			SayFar(pc, null);
+		}
+
 		static bool Prepare()
 		{
 			// (a Raft update that renames these fails the patch on its own - PatchHealth tells the player - and Raft's step stays)
@@ -121,7 +153,9 @@ namespace DynamicIslands.Editor
 				Collider c = groundHit.collider;
 				if (c == null || lockedPivot(__instance) == null) return true;
 				if (c != last) { last = c; lastOnIsland = c.GetComponentInParent<IslandInfoTag>() != null; }
-				if (!lastOnIsland) return true;
+				bool far = !lastOnIsland && FarFromRaft(__instance.transform.position, lockedPivot(__instance));
+				if (!lastOnIsland && !far) return true;
+				if (far) SayFar(__instance, c);
 				if (groundHit.distance < 0.4f && resetTimer(__instance) <= 0f && (__instance.terrainRaycaster == null || !__instance.terrainRaycaster.IsCurrentTerrainIDUsingCustomFriction()))
 				{
 					__instance.externalVelocity.x = 0f;
@@ -140,6 +174,19 @@ namespace DynamicIslands.Editor
 				if (!warned) { warned = true; Debug.LogWarning("[CUSTOM ISLANDS] Island ground under the player: " + e.Message); }
 				return true;
 			}
+		}
+	}
+
+	/// <summary>A player far from the raft is let go of it at every frame (IslandGroundParentPatch.LetGoFar).</summary>
+	[HarmonyLib.HarmonyPatch(typeof(PersonController), "Update")]
+	static class FarFromRaftPatch
+	{
+		static bool warned;
+
+		static void Prefix(PersonController __instance)
+		{
+			try { if (__instance.HasRaftAsParent) { Network_Player me = RAPI.GetLocalPlayer(); if (me != null && me.PersonController == __instance) IslandGroundParentPatch.LetGoFar(__instance); } }
+			catch (System.Exception e) { if (!warned) { warned = true; Debug.LogWarning("[CUSTOM ISLANDS] A player far from the raft: " + e.Message); } }
 		}
 	}
 
