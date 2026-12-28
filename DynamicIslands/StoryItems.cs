@@ -954,6 +954,7 @@ namespace DynamicIslands.Editor
 		/// <summary>This machine's own count (the host's, the one it sends).</summary>
 		/// <summary>Where the last count's time went: the story, the islands that came, those to come, the further quests (the log).</summary>
 		internal static string Laps = "";
+		static string toComeLaps = "";
 
 		internal static List<Quest> CountHere()
 		{
@@ -1021,9 +1022,13 @@ namespace DynamicIslands.Editor
 					if (t.Length > 0) mainTitles.Add(t);
 				}
 				var here = new HashSet<string>(IslandWorldState.Islands.Select(x => x.Name), StringComparer.OrdinalIgnoreCase);
+				long titles = lap.ElapsedMilliseconds;
 				bool read = IslandCache.PoolReady();
+				long pool = lap.ElapsedMilliseconds;
 				List<string> toCome = StillToCome();
+				long still = lap.ElapsedMilliseconds;
 				Complete = read && IslandCache.LinesReady(toCome);
+				toComeLaps = "titles " + titles + ", pool " + (pool - titles) + ", which " + (still - pool) + ", known " + (lap.ElapsedMilliseconds - still);
 				foreach (string name in Complete ? toCome : new List<string>())
 				{
 					if (counted.Contains(name) || here.Contains(name)) continue;
@@ -1059,7 +1064,7 @@ namespace DynamicIslands.Editor
 				if (lap.ElapsedMilliseconds - before > slowest) { slowest = lap.ElapsedMilliseconds - before; slow = e.Name + (e.Root != null ? " (here)" : " (gone)"); }
 			}
 			took[3] = lap.ElapsedMilliseconds;
-			Laps = "story " + took[0] + ", came " + took[1] + ", to come " + took[2] + ", further " + took[3] + (slow.Length > 0 ? " (" + slow + " " + slowest + ")" : "");
+			Laps = "story " + took[0] + ", came " + took[1] + ", to come " + took[2] + (took[2] > 40 ? " [" + toComeLaps + "]" : "") + ", further " + took[3] + (slow.Length > 0 ? " (" + slow + " " + slowest + ")" : "");
 			return list;
 		}
 

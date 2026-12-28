@@ -931,7 +931,7 @@ namespace DynamicIslands.Editor
 			}
 		}
 
-		static readonly ReadAhead linesAhead = new ReadAhead(8, 0, (path, version) =>
+		static readonly ReadAhead linesAhead = new ReadAhead(0, 0, (path, version) => // (12-28: none left to the count itself - one big storyline island read there stopped the game for half a second)
 		{
 			Dictionary<string, string> props = IslandFile.LoadPropsOffThread(path);
 			return new[] { LineText(props, version), ObjectProps.Get(props, IslandProps.NotBeforeKm) };
@@ -1226,8 +1226,10 @@ namespace DynamicIslands.Editor
 				bool told = unread.TryGetValue(name, out failed) && failed.Key == time;
 				if (told && Time.unscaledTime - failed.Value < 30f && Time.unscaledTime >= failed.Value) return "";
 				string v;
+				var watch = System.Diagnostics.Stopwatch.StartNew();
 				try { v = read(path); unread.Remove(name); }
 				catch { unread[name] = new KeyValuePair<DateTime, float>(time, Time.unscaledTime); if (told) return ""; throw; }
+				if (watch.ElapsedMilliseconds > 40) Debug.Log("[CUSTOM ISLANDS] " + what + " '" + name + "' read in the game's own frame: " + watch.ElapsedMilliseconds + " ms (" + (known ? "the file is another than last time" : "never read before") + ")");
 				kept[name] = new KeyValuePair<long, string>(t, v);
 				dirty = true;
 				return v;
