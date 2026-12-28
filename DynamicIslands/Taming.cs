@@ -423,6 +423,17 @@ namespace DynamicIslands.Editor
 			RePen();
 		}
 
+		/// <summary>Host: an animal moved to a place. Its agent holds on to where it was (a changed transform snaps back): it is
+		/// warped, onto its own kind's NavMesh. False: no way for it to walk there.</summary>
+		static bool Put(AI_NetworkBehaviour ai, Vector3 at)
+		{
+			UnityEngine.AI.NavMeshAgent g = ai.GetComponentInChildren<UnityEngine.AI.NavMeshAgent>();
+			if (g == null || !g.enabled) { ai.transform.position = at + Vector3.up * 0.05f; return true; }
+			UnityEngine.AI.NavMeshHit h;
+			if (!UnityEngine.AI.NavMesh.SamplePosition(at, out h, 1.5f, new UnityEngine.AI.NavMeshQueryFilter { agentTypeID = g.agentTypeID, areaMask = UnityEngine.AI.NavMesh.AllAreas })) return false;
+			return g.Warp(h.position);
+		}
+
 		/// <summary>Host: an animal walks straight at its player, so rocks or a fence can hold it (12-28: a goat between three
 		/// boulders never came out). One that is well behind and got nowhere for some seconds comes on where the player walked.</summary>
 		static void Unstick(AI_NetworkBehaviour ai, Tamed t, Network_Player pl)
@@ -442,7 +453,7 @@ namespace DynamicIslands.Editor
 			{
 				float d = Flat(t.Trail[i] - me).magnitude;
 				if (d < 3f || d > 8f || d > away - 1f || Mathf.Abs(t.Trail[i].y - me.y) > 4f) continue;
-				ai.transform.position = t.Trail[i] + Vector3.up * 0.05f;
+				if (!Put(ai, t.Trail[i])) continue;
 				Freed++;
 				Debug.Log("[CUSTOM ISLANDS] Taming: a tamed animal of '" + t.E.HostName + "' got nowhere " + away.ToString("F1") + " m behind its player: it comes on along their way");
 				break;
@@ -492,7 +503,7 @@ namespace DynamicIslands.Editor
 								Vector3 at = pen.transform.position + new Vector3(UnityEngine.Random.Range(-0.6f, 0.6f), 0f, UnityEngine.Random.Range(-0.6f, 0.6f));
 								float gy;
 								if (IslanderWalks.Ground(ai.transform, at, pen.transform.position.y + 1f, out gy)) at.y = gy + 0.05f;
-								ai.transform.position = at;
+								if (!Put(ai, at)) ai.transform.position = at;
 								Steer(t, pen.transform.position, Mathf.Max(0.5f, pen.Radius - 1f));
 								Debug.Log("[CUSTOM ISLANDS] Taming: a penned " + s.Value.Kind.Label + " of '" + e.HostName + "' back in '" + penName + "'");
 							}

@@ -1149,7 +1149,7 @@ namespace DynamicIslands
 							if (leg >= way.Count) break;
 							Vector3 goal = way[leg];
 							Vector3 dir = goal - me.transform.position; dir.y = 0f;
-							Vector3 next = dir.magnitude < 4.5f ? new Vector3(goal.x, 0f, goal.z) : me.transform.position + dir.normalized * 3.5f;
+							Vector3 next = dir.magnitude < 4.5f ? new Vector3(goal.x, me.transform.position.y, goal.z) : me.transform.position + dir.normalized * 3.5f;
 							MovePlayerTo(next);
 							KeepAlive(me);
 							yield return new WaitForSeconds(1.2f);
