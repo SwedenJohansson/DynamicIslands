@@ -289,7 +289,7 @@ namespace DynamicIslands
 				if (how != "none")
 				{
 					Check(ref ok, SeaMon.Killed == killed + 1 && b != null && b.State == SeaBeast.St.Die, "it is beaten: " + SeaMon.LastEnd);
-					Check(ref ok, how != "arrows" || seaShots > 14 || floors == SeaFloors, (seaShots > 14 && how == "arrows" ? "(many arrows missed, it had time to bite) " : "") + "floors " + floors + " -> " + SeaFloors);
+					Check(ref ok, how != "arrows" || floors - SeaFloors <= (seaShots > 10 ? 2 : 0), "floors " + floors + " -> " + SeaFloors + (how == "arrows" ? " (none when every arrow hits, one bite at most when some miss)" : ""));
 					yield return KrakenWait(3f);
 					if (b != null) yield return PlayPicture(pic + "_beaten", deck, b.transform.position);
 				}
