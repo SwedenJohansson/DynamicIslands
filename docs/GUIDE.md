@@ -1805,7 +1805,7 @@ a tortoise and a piglet. On an island they are wild and harmless.
    reward): put the basket down on the raft and the animal climbs out. It is tame at once. While you carry it you can give it a name, as Raft does.
 2. **Let it walk.** It needs no fence and no leash. It walks where there is floor at the height it stands on, and never over the edge, into a
    hole, on stairs or a ladder, so animals on different floors stay there. Take the floor away under one and it drops to the floor below, or steps to
-   the nearest floor. At night they sleep.
+   the nearest floor. Put one down in the water and it climbs back on the raft after a few seconds. At night they sleep.
 3. **Feed it.** Build a **meat tray** or a **greens tray** (4 planks, 4 plastic, 2 nails, known from the start, under food and water), take food in your hand and use
    the tray: it holds ten pieces. The meat tray takes any meat or fish, raw or cooked, the monsters' too. The greens tray takes
    vegetables, fruit and mushrooms. Rabbits, ducks and piglets eat grown grass from Raft's grass plots instead, like goats and llamas. Grass grows back in five minutes, so one plot feeds about four of them. An animal eats about once a day and
