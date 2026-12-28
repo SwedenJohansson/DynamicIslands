@@ -2399,7 +2399,7 @@ namespace DynamicIslands
 				//  command started no test" and the runner's next CIMainMenu left the world under CIOneSidedIslands - its last
 				//  77 islands found "no open sea". Running: never "idle" - the test's own name when it set none)
 				string what = runningTests > 0 ? (hbWhat != "idle" ? hbWhat : "test " + RunningTestName()) : "idle";
-				Log("HB " + what.Replace(' ', '_') + " step=" + hbStep + " prog=" + hbProg + " pos=" + pos + " hp=" + hp + " dead=" + (dead ? 1 : 0) + (pl != null && pl.transform.parent != null ? " parent=" + pl.transform.parent.name.Replace(' ', '_') : "") + (pl != null ? " " + MoveState(pl) : ""));
+				Log("HB " + what.Replace(' ', '_') + " step=" + hbStep + " prog=" + hbProg + " pos=" + pos + " hp=" + hp + " dead=" + (dead ? 1 : 0) + (pl != null && pl.transform.parent != null ? " parent=" + pl.transform.parent.name.Replace(' ', '_') : "") + (pl != null ? " " + MoveState(pl) + string.Join("", Players.All.Where(o => o != null && o != pl).Select(o => " friend=" + o.transform.position.ToString("F1") + (Players.Down(o) ? "down" : "") + (o.transform.parent != null ? " in " + o.transform.parent.name.Replace(' ', '_') : "")).ToArray()) : ""));
 				if (jumpWatch == null && DynamicIslands.instance != null) jumpWatch = DynamicIslands.instance.StartCoroutine(JumpWatch());
 				// (PQ11 10-28: the box's player starved on its drifting raft while it stood idle for half an hour, and the next
 				// play's results came from a dead player. Idle in a world: kept fed and well. Dead: a FAIL line, then up again)

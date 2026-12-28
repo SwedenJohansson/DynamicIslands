@@ -197,6 +197,8 @@ namespace DynamicIslands.Editor
 			return null;
 		}
 
+		/// <summary>Tests: how far each player was from the zone at the last such check (two or more online).</summary>
+		public static string LastCount = "";
 		/// <summary>The check "players|zone|N": at least N living players (fewer when fewer are online) stand in the zone. N
 		/// empty: the zone's own co-op number (1 without one).</summary>
 		public static bool PlayersHold(IslandWorldState.Entry e, int index, ObjCheck c)
@@ -207,6 +209,7 @@ namespace DynamicIslands.Editor
 			if (int.TryParse((c.Arg ?? "").Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out n) && n > 0) set = Mathf.Min(n, MaxPlayers);
 			else set = CoopOf(z.Props, out set, out hold) ? set : 1;
 			List<Network_Player> players = LivingPlayers();
+			LastCount = players.Count > 1 ? c.Target + ": " + string.Join(", ", players.Select(p => (p.IsLocalPlayer ? "me " : "friend ") + p.transform.position.ToString("F1") + " " + Vector3.Distance(p.transform.position, z.transform.position).ToString("F2") + " m").ToArray()) + " of " + z.Radius.ToString("F2") : "";
 			return Count(z, players) >= Need(set, Online(players));
 		}
 

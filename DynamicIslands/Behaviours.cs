@@ -1250,7 +1250,7 @@ namespace DynamicIslands.Editor
 		static void Otherwise(IslandWorldState.Entry e, int index, string ev, bool localPlayer)
 		{
 			string otherwise = ev.TrimEnd('!') + "!";
-			Debug.Log("[CUSTOM ISLANDS] '" + ev + "' on '" + e.HostName + "': not yet (" + LastFailedCheck + ")");
+			Debug.Log("[CUSTOM ISLANDS] '" + ev + "' on '" + e.HostName + "': not yet (" + LastFailedCheck + ")" + (GapWorld.LastCount.Length > 0 ? ", " + GapWorld.LastCount : ""));
 			Run(e, index, otherwise, ActionsOf(e, index, otherwise), localPlayer);
 			if (Fired != null) try { Fired(e.Id, index, otherwise); } catch { }
 			// (a story item only another island gives, the crew without one: a spare - SpareKeys, xitem 12-03)
