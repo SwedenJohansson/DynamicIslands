@@ -4530,4 +4530,6 @@ push at 0 12 h=9 yaw=0
 place "Pickup_Landmark_Scrap 2_Land" - at 1.2 4.5 y=3.80 drop yaw=8
 pop
 # --- end house piles ---
+# edge trees
+clear at -0.78 -67.39 r=1.5 all only=BigBoulder2_Low
 save The First Square
