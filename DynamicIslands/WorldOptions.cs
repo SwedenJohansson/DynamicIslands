@@ -39,14 +39,18 @@ namespace DynamicIslands.Editor
 	///     The per-PC Minimap box can still hide it on one PC. Pings work either way.
 	///   - mirrorislands: about one random custom island in three comes mirrored left to right (MirrorIslands). Never quest, plan or story islands.
 	///   - fullerislands: islands generated while sailing come fuller, with at most one lone hostile and one friendly animal (IslandGenerator.Fuller, PF-D1).
+	///   - seamonsters: every 7-10 days, later 5-8, a giant octopus, whale or megalodon attacks the raft; 10 hits kill it, else it takes up to 5 floors (SeaMonsters).
+	///   - daylevels: with the level up system on, every player goes up a level every 5 days (DayLevels).
+	///   - penguins, narwhals, flyingfish, orcas, sailfish, sunfish, otters, seaserpent: every 1-3 days some of one kind come by the raft; can't be
+	///     killed, the first hit gives 3 raw shark meat (SeaVisitors).
 	/// Saved in the world file ("@options=", "@optionseed=" - the seed every shuffle of the world comes from), sent by the host
 	/// to every player who joins and when they change (network kind 17: Data = "on=a,b;seed=n", Name = the private
 	/// storages' builders). The last choice in the box is kept in world_rules.txt ("options=").
 	/// </summary>
 	public static class WorldOptions
 	{
-		public const string Blueprints = "blueprints", StoryOrder = "storyorder", GhostRafts = "ghostrafts", PrivateStorage = "privatestorage", LongVoyage = "longvoyage", IronRaft = "ironraft", SharedXp = "sharedxp", NightDanger = "nightdanger", DailyQuest = "dailyquest", RogueShark = "rogueshark", Barrels = "barrels", StormDays = "stormdays", TraderRaft = "traderraft", Upgrades = "upgrades", StormSeas = "stormseas", Ufo = "ufo", GlowSea = "glowsea", Lightning = "lightning", GhostShip = "ghostship", WhaleBreach = "whalebreach", Fog = "fogbanks", Kraken = "kraken", FogSight = "fogsight", MirrorIslands = "mirrorislands", MinimapOn = "minimap", FullerIslands = "fullerislands";
-		public static readonly string[] All = { Blueprints, StoryOrder, GhostRafts, PrivateStorage, LongVoyage, IronRaft, SharedXp, NightDanger, DailyQuest, RogueShark, Barrels, StormDays, TraderRaft, Upgrades, StormSeas, Ufo, GlowSea, Lightning, GhostShip, WhaleBreach, Fog, Kraken, FogSight, MirrorIslands, MinimapOn, FullerIslands };
+		public const string Blueprints = "blueprints", StoryOrder = "storyorder", GhostRafts = "ghostrafts", PrivateStorage = "privatestorage", LongVoyage = "longvoyage", IronRaft = "ironraft", SharedXp = "sharedxp", NightDanger = "nightdanger", DailyQuest = "dailyquest", RogueShark = "rogueshark", Barrels = "barrels", StormDays = "stormdays", TraderRaft = "traderraft", Upgrades = "upgrades", StormSeas = "stormseas", Ufo = "ufo", GlowSea = "glowsea", Lightning = "lightning", GhostShip = "ghostship", WhaleBreach = "whalebreach", Fog = "fogbanks", Kraken = "kraken", FogSight = "fogsight", MirrorIslands = "mirrorislands", MinimapOn = "minimap", FullerIslands = "fullerislands", SeaMonsters = "seamonsters", DayLevels = "daylevels", Penguins = "penguins", Narwhals = "narwhals", FlyingFish = "flyingfish", Orcas = "orcas", Sailfish = "sailfish", Sunfish = "sunfish", Otters = "otters", Serpent = "seaserpent";
+		public static readonly string[] All = { Blueprints, StoryOrder, GhostRafts, PrivateStorage, LongVoyage, IronRaft, SharedXp, NightDanger, DailyQuest, RogueShark, Barrels, StormDays, TraderRaft, Upgrades, StormSeas, Ufo, GlowSea, Lightning, GhostShip, WhaleBreach, Fog, Kraken, FogSight, MirrorIslands, MinimapOn, FullerIslands, SeaMonsters, DayLevels, Penguins, Narwhals, FlyingFish, Orcas, Sailfish, Sunfish, Otters, Serpent };
 		/// <summary>
 		/// Options no longer offered (the user, 2026-10-09): not in the New Game box, left out of the remembered choice, and in
 		/// World settings only while a world still has them on (so the host can switch them off). A world that has one on keeps it.
@@ -54,7 +58,7 @@ namespace DynamicIslands.Editor
 		public static readonly string[] Retired = { Blueprints, StoryOrder };
 		public static bool IsRetired(string option) { return Array.IndexOf(Retired, option) >= 0; }
 		public static string[] Offered { get { return All.Where(o => !IsRetired(o)).ToArray(); } }
-		public static readonly string[] Labels = { "Scrambled blueprints", "Story islands in a new order", "Ghost rafts", "Private storages", "Long voyage", "Iron raft", "Shared EXP", "Night is dangerous", "Daily quest", "Rogue shark", "Silver & golden barrels", "Storm days", "Trader raft", "Extra upgrades", "Storm seas", "UFO sightings", "Bioluminescent sea", "Lightning strikes", "Ghost ship", "Whale breach", "Fog banks", "Kraken arm", "Binoculars see through fog", "Mirrored islands", "Island minimap", "Fuller random islands" };
+		public static readonly string[] Labels = { "Scrambled blueprints", "Story islands in a new order", "Ghost rafts", "Private storages", "Long voyage", "Iron raft", "Shared EXP", "Night is dangerous", "Daily quest", "Rogue shark", "Silver & golden barrels", "Storm days", "Trader raft", "Extra upgrades", "Storm seas", "UFO sightings", "Bioluminescent sea", "Lightning strikes", "Ghost ship", "Whale breach", "Fog banks", "Kraken arm", "Binoculars see through fog", "Mirrored islands", "Island minimap", "Fuller random islands", "Giant sea monsters", "A level every 5 days", "Penguins", "Narwhals", "Flying fish", "Orcas", "Sailfish", "Ocean sunfish", "Sea otters", "Sea serpent" };
 		public static readonly string[] Hints =
 		{
 			"The blueprints lying on Raft's story islands are found on other story islands than usual. What the story needs (the steering wheel, the engine and its fuel, the machete) is never moved: the story can always be finished.",
@@ -83,6 +87,16 @@ namespace DynamicIslands.Editor
 			"About one random custom island in three comes mirrored left to right: its land, paint and everything on it, so islands you know look new. Which ones is fixed for the world (from its seed and the island's name), the same for every player. Islands with a quest, plan and story islands, and islands with moving parts, events or zip lines are never mirrored. Looks only: what was taken or used on an island stays so.",
 			"Near an island a small map of it sits in the top-right corner of the screen: you, the other players, quest markers and the builder's map markers. M hides the map and shows it again; + and - zoom. It never covers the screen. Each player can still hide it for good with the Minimap box in Defaults... Off: no map at all. Pings (G) work either way.",
 			"Islands generated while sailing come fuller: plants, rocks and things to gather as thick as on Raft's own islands, more on the sea floor around them, one or two of Raft's features, now and then a ruin or a hut, and at most one hostile animal (on about 7 islands in 10) and one friendly animal (about 1 in 2), each alone and never coming back once killed or caught. Fixed by the world's seed: the same on every PC. Islands already made stay as they are.",
+			"A giant octopus, a giant whale or a megalodon as big as a ship comes for the raft: the first after 7-10 days, the second 6-9 days later, then every 5-8 days. It comes by day, in open sea, and you see it surface a good way off. 10 hits of any player kill it - arrows, spears, any weapon. If not, it attacks three times and tears up to 5 floors loose, with what stands on them, and is gone. It always leaves you at least 4 floors.",
+			"With the level up system on: every 5 days (day 5, 10, 15...) every player goes up a level, also those who aren't playing that day. With the level up system off it does nothing.",
+			"One of the sea visitors you switch on comes by every 1-3 days, by day and in open sea. Penguins swim around the raft for a few minutes, paddling and leaping through the waves. They can't be killed: the first hit you land on one in a visit gives you 3 raw shark meat, and that is all.",
+			"One of the sea visitors you switch on comes by every 1-3 days, by day and in open sea. Two to four narwhals, the whales with the long tusk, swim along with the raft. Now and then one stands up in the water. They can't be killed: the first hit you land on one in a visit gives you 3 raw shark meat, and that is all.",
+			"One of the sea visitors you switch on comes by every 1-3 days, by day and in open sea. Schools of flying fish burst out of the sea beside the raft and glide low over the waves. They can't be killed: the first hit you land on one in a visit gives you 3 raw shark meat, and that is all.",
+			"One of the sea visitors you switch on comes by every 1-3 days, by day and in open sea. Three or four orcas swim along with the raft, their tall fins out of the water, and leap. They can't be killed: the first hit you land on one in a visit gives you 3 raw shark meat, and that is all. They leave you alone.",
+			"One of the sea visitors you switch on comes by every 1-3 days, by day and in open sea. A few sailfish race around the raft with their blue sails up, leaping. They can't be killed: the first hit you land on one in a visit gives you 3 raw shark meat, and that is all.",
+			"One of the sea visitors you switch on comes by every 1-3 days, by day and in open sea. Two or three ocean sunfish, round and as tall as you, drift by with a fin in the air and lie down on the water to sun themselves. They can't be killed: the first hit you land on one in a visit gives you 3 raw shark meat, and that is all.",
+			"One of the sea visitors you switch on comes by every 1-3 days, by day and in open sea. Sea otters float past on their backs, a shell on the belly, and roll over now and then. They can't be killed: the first hit you land on one in a visit gives you 3 raw shark meat, and that is all.",
+			"One of the sea visitors you switch on comes by every 1-3 days, by day and in open sea. A friendly sea serpent, head high and its humps behind it, swims around the raft and looks at you. They can't be killed: the first hit you land on one in a visit gives you 3 raw shark meat, and that is all.",
 		};
 
 		/// <summary>
@@ -117,6 +131,16 @@ namespace DynamicIslands.Editor
 			"About one random custom island in three comes mirrored, so known islands look new. Never quest, plan or story islands.",
 			"A small island map in the top-right corner near an island. M hides and shows it.",
 			"Islands generated while sailing come fuller: more plants, finds and sea floor, at most one lone hostile and one friendly animal.",
+			"Every 5-10 days a huge octopus, whale or megalodon attacks the raft. 10 hits kill it, or it takes up to 5 floors.",
+			"With the level up system on: every player goes up a level every 5 days.",
+			"Every 1-3 days a sea visitor: penguins swim and leap around the raft. The first hit gives 3 shark meat.",
+			"Every 1-3 days a sea visitor: narwhals with long tusks swim along. The first hit gives 3 shark meat.",
+			"Every 1-3 days a sea visitor: flying fish glide over the waves. The first hit gives 3 shark meat.",
+			"Every 1-3 days a sea visitor: orcas with tall fins swim along and leap. The first hit gives 3 shark meat.",
+			"Every 1-3 days a sea visitor: sailfish race around the raft, leaping. The first hit gives 3 shark meat.",
+			"Every 1-3 days a sea visitor: big round sunfish drift by. The first hit gives 3 shark meat.",
+			"Every 1-3 days a sea visitor: sea otters float past on their backs. The first hit gives 3 shark meat.",
+			"Every 1-3 days a sea visitor: a friendly sea serpent swims by. The first hit gives 3 shark meat.",
 		};
 
 		/// <summary>The current world's options (clients get the host's).</summary>
@@ -228,6 +252,9 @@ namespace DynamicIslands.Editor
 			ResetStep("WhaleBreach.Reset", () => global::DynamicIslands.Editor.WhaleBreach.Reset());
 			ResetStep("Kraken.Reset", () => global::DynamicIslands.Editor.Kraken.Reset());
 			ResetStep("OptionLooks.Reset", () => OptionLooks.Reset());
+			ResetStep("SeaMonsters.Reset", () => global::DynamicIslands.Editor.SeaMonsters.Reset());
+			ResetStep("SeaVisitors.Reset", () => global::DynamicIslands.Editor.SeaVisitors.Reset());
+			ResetStep("DayLevels.Reset", () => global::DynamicIslands.Editor.DayLevels.Reset());
 			ResetStep("FogSight.Reset", () => global::DynamicIslands.Editor.FogSight.Reset());
 			ResetStep("GhostShip.Reset", () => global::DynamicIslands.Editor.GhostShip.Reset());
 			ResetStep("GlowSea.Reset", () => global::DynamicIslands.Editor.GlowSea.Reset());
@@ -256,7 +283,7 @@ namespace DynamicIslands.Editor
 				case "optionsused": used = true; return true;
 				case "optionseed": int.TryParse(value.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out Seed); Notify(); return true;
 			}
-			return global::DynamicIslands.Editor.ChessGames.ReadLine(key, value) || global::DynamicIslands.Editor.PetWorld.ReadLine(key, value) || global::DynamicIslands.Editor.HeadStart.ReadLine(key, value) || global::DynamicIslands.Editor.PrivateStorage.ReadLine(key, value) || global::DynamicIslands.Editor.GhostRafts.ReadLine(key, value) || global::DynamicIslands.Editor.DailyQuest.ReadLine(key, value) || global::DynamicIslands.Editor.RogueShark.ReadLine(key, value) || global::DynamicIslands.Editor.TraderRaft.ReadLine(key, value) || global::DynamicIslands.Editor.UpgradeTable.ReadLine(key, value) || global::DynamicIslands.Editor.StormSeas.ReadLine(key, value) || global::DynamicIslands.Editor.ExtraUpgrades.ReadIndexLine(key, value) || global::DynamicIslands.Editor.BlueprintBarrels.ReadLine(key, value);
+			return global::DynamicIslands.Editor.SeaMonsters.ReadLine(key, value) || global::DynamicIslands.Editor.DayLevels.ReadLine(key, value) || global::DynamicIslands.Editor.SeaVisitors.ReadLine(key, value) || global::DynamicIslands.Editor.ChessGames.ReadLine(key, value) || global::DynamicIslands.Editor.PetWorld.ReadLine(key, value) || global::DynamicIslands.Editor.HeadStart.ReadLine(key, value) || global::DynamicIslands.Editor.PrivateStorage.ReadLine(key, value) || global::DynamicIslands.Editor.GhostRafts.ReadLine(key, value) || global::DynamicIslands.Editor.DailyQuest.ReadLine(key, value) || global::DynamicIslands.Editor.RogueShark.ReadLine(key, value) || global::DynamicIslands.Editor.TraderRaft.ReadLine(key, value) || global::DynamicIslands.Editor.UpgradeTable.ReadLine(key, value) || global::DynamicIslands.Editor.StormSeas.ReadLine(key, value) || global::DynamicIslands.Editor.ExtraUpgrades.ReadIndexLine(key, value) || global::DynamicIslands.Editor.BlueprintBarrels.ReadLine(key, value);
 		}
 
 		internal static IEnumerable<string> WriteLines()
@@ -282,6 +309,9 @@ namespace DynamicIslands.Editor
 			foreach (string l in global::DynamicIslands.Editor.BlueprintBarrels.WriteLines()) yield return l;
 			foreach (string l in global::DynamicIslands.Editor.ChessGames.WriteLines()) yield return l;
 			foreach (string l in global::DynamicIslands.Editor.PetWorld.WriteLines()) yield return l;
+			foreach (string l in global::DynamicIslands.Editor.SeaMonsters.WriteLines()) yield return l;
+			foreach (string l in global::DynamicIslands.Editor.DayLevels.WriteLines()) yield return l;
+			foreach (string l in global::DynamicIslands.Editor.SeaVisitors.WriteLines()) yield return l;
 		}
 
 		internal static bool HasState { get { return Current.Count > 0 || used || global::DynamicIslands.Editor.ChessGames.HasState || global::DynamicIslands.Editor.PetWorld.HasState || global::DynamicIslands.Editor.BlueprintBarrels.HasState || global::DynamicIslands.Editor.PrivateStorage.HasState || global::DynamicIslands.Editor.HeadStart.HasState || global::DynamicIslands.Editor.ExtraUpgrades.HasIndexState; } }
@@ -363,6 +393,9 @@ namespace DynamicIslands.Editor
 			ResetStep("WhaleBreach.Reset", () => global::DynamicIslands.Editor.WhaleBreach.Reset());
 			ResetStep("Kraken.Reset", () => global::DynamicIslands.Editor.Kraken.Reset());
 			ResetStep("OptionLooks.Reset", () => OptionLooks.Reset());
+			ResetStep("SeaMonsters.Reset", () => global::DynamicIslands.Editor.SeaMonsters.Reset());
+			ResetStep("SeaVisitors.Reset", () => global::DynamicIslands.Editor.SeaVisitors.Reset());
+			ResetStep("DayLevels.Reset", () => global::DynamicIslands.Editor.DayLevels.Reset());
 			ResetStep("FogSight.Reset", () => global::DynamicIslands.Editor.FogSight.Reset());
 			ResetStep("GhostShip.Reset", () => global::DynamicIslands.Editor.GhostShip.Reset());
 			ResetStep("GlowSea.Reset", () => global::DynamicIslands.Editor.GlowSea.Reset());
@@ -408,7 +441,7 @@ namespace DynamicIslands.Editor
 			IslandWorldState.Save();
 		}
 
-		[ConsoleCommand(name: "WorldOptions", docs: "The world's options (chosen in the New Game box's World settings): WorldOptions = what this world has; WorldOptions +option / -option (ghostrafts, privatestorage, longvoyage, ironraft, sharedxp, nightdanger, dailyquest, rogueshark, barrels, stormdays, traderraft, upgrades, stormseas, ufo, glowsea, lightning, ghostship, whalebreach, fogbanks, kraken, fogsight, mirrorislands, minimap, fullerislands) = change them for this world (host), or at the main menu for the next new world")]
+		[ConsoleCommand(name: "WorldOptions", docs: "The world's options (chosen in the New Game box's World settings): WorldOptions = what this world has; WorldOptions +option / -option (ghostrafts, privatestorage, longvoyage, ironraft, sharedxp, nightdanger, dailyquest, rogueshark, barrels, stormdays, traderraft, upgrades, stormseas, ufo, glowsea, lightning, ghostship, whalebreach, fogbanks, kraken, fogsight, mirrorislands, minimap, fullerislands, seamonsters, daylevels, penguins, narwhals, flyingfish, orcas, sailfish, sunfish, otters, seaserpent) = change them for this world (host), or at the main menu for the next new world")]
 		public static void WorldOptionsCommand(string[] args)
 		{
 			if (args != null && args.Length > 0 && !LoadSceneManager.IsGameSceneLoaded)

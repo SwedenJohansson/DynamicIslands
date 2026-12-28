@@ -175,7 +175,7 @@ namespace DynamicIslands.Editor
 
 		/// <summary>Why the raft is too near land for an arm, or null in open sea: within NearLand m of a custom island's land
 		/// or of one of Raft's islands (its chunk point's footprint; drifting raft wrecks don't count).</summary>
-		public static string NearIsland()
+		public static string NearIsland(float more = 0f)
 		{
 			Vector3? raft = CustomIslandSpawner.RaftPosition;
 			if (!raft.HasValue) return null;
@@ -186,7 +186,7 @@ namespace DynamicIslands.Editor
 				if (e.Failed || WorldRandomizer.IsExtras(e)) continue; // (extras sit on Raft's islands: their chunk points below)
 				float land = CustomIslandSpawner.LandRadius(e.Name);
 				float d = Flat(p - e.Position);
-				if (d < (land > 0f ? land : 150f) + NearLand) return "custom island '" + e.Name + "' " + d.ToString("F0") + " m away";
+				if (d < (land > 0f ? land : 150f) + NearLand + more) return "custom island '" + e.Name + "' " + d.ToString("F0") + " m away";
 			}
 			ChunkManager cm = ComponentManager<ChunkManager>.Value;
 			if (cm != null)
@@ -195,7 +195,7 @@ namespace DynamicIslands.Editor
 				{
 					if (cp.rule != null && cp.rule.name.IndexOf("FloatingRaft", StringComparison.OrdinalIgnoreCase) >= 0) continue;
 					float d = Flat(p - cp.worldPosition);
-					if (d < (cp.rule != null ? cp.rule.collisionOverlapRadius : 150f) + NearLand) return "Raft's " + (cp.rule != null ? cp.rule.name : "island") + " " + d.ToString("F0") + " m away";
+					if (d < (cp.rule != null ? cp.rule.collisionOverlapRadius : 150f) + NearLand + more) return "Raft's " + (cp.rule != null ? cp.rule.name : "island") + " " + d.ToString("F0") + " m away";
 				}
 			}
 			return null;
@@ -413,7 +413,7 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>Raft's own sounds, read from its prefabs.</summary>
-		static class Sounds
+		internal static class Sounds
 		{
 			// (kept: every sound looked through all loaded objects; found again once destroyed - audit 10-30)
 			static UnityEngine.Object whale, shark;

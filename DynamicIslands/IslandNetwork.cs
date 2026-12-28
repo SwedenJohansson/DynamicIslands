@@ -133,6 +133,14 @@ namespace DynamicIslands.Editor
 		public const int WorldNewId = 42;
 		/// <summary>The raft's own animals (PetWorld). Host -> players: "all" (animals|trays|what lies there), "pet", "mood", "sound", "tray", "gifts", "say", "putok", "got"; player -> host: "put" (food in a tray), "take" (picks something up). An older version ignores it.</summary>
 		public const int Pets = 43;
+		/// <summary>Both ways: the world option Giant sea monsters (SeaMonsters). Host -> everyone: Name "come" (Index = its number, Count = hits so far,
+		/// Data = "kind;seed;hits needed", Offsets = { share of the way around the raft, metres out, bites so far or -1 } - a joiner's Data also ";state;side", its
+		/// Offsets also { x, z } in the raft's space and the floor it comes for), "attack" (Data = "floor;side", Offsets = the floor's place), "bite" (Count = floors; Raft's own block removal takes them), "hits"
+		/// (Count), "dead", "leave" (Count = floors taken, -1 = no banner). Player -> host: "hit". An older version ignores it.</summary>
+		public const int SeaMonster = 45;
+		/// <summary>Host -> everyone: the world options for sea visitors, Penguins to Sea serpent (SeaVisitors): some come by. Name = the option, Data = the
+		/// visit's seed, Count = 1 when brought by the command. The meat for a hit is each player's own. An older version ignores it.</summary>
+		public const int SeaVisitors = 44;
 		public int Kind;
 
 		// Islands: one entry per island. Offsets are x,z per island relative to the host's raft, so a world shift
@@ -752,7 +760,7 @@ namespace DynamicIslands.Editor
 			IslandNetMessage.StormSeas, IslandNetMessage.WhaleBreach, IslandNetMessage.VendingHatch, IslandNetMessage.StoryChain,
 			IslandNetMessage.QuestCount, IslandNetMessage.CreatureSpots, IslandNetMessage.Announce,
 			// (only the host sends these too: a modified peer moved every player or ran the ending credits and cutscenes - sweep 11-14)
-			IslandNetMessage.PlayerPlace, IslandNetMessage.Moment };
+			IslandNetMessage.PlayerPlace, IslandNetMessage.Moment, IslandNetMessage.SeaVisitors };
 
 		/// <summary>Kinds both ways (a player asks the host, the host answers or tells everyone): the host takes them from anyone,
 		/// a player only from the host - nothing is ever sent player to player (a modified peer granted itself claims, set the
@@ -760,7 +768,7 @@ namespace DynamicIslands.Editor
 		/// quests: the quest code's own checks.)</summary>
 		internal static readonly HashSet<int> FromHostOnPlayers = new HashSet<int> {
 			IslandNetMessage.Claim, IslandNetMessage.Kraken, IslandNetMessage.Mech, IslandNetMessage.Story, IslandNetMessage.Levels,
-			IslandNetMessage.UpgradeTable, IslandNetMessage.BlueprintBarrel, IslandNetMessage.Chess };
+			IslandNetMessage.UpgradeTable, IslandNetMessage.BlueprintBarrel, IslandNetMessage.Chess, IslandNetMessage.SeaMonster };
 
 		/// <summary>Tests: how many host-only messages from someone else a player dropped.</summary>
 		internal static int DroppedNotFromHost;
@@ -835,6 +843,7 @@ namespace DynamicIslands.Editor
 							// animals for Raft's while their spots hadn't come yet)
 							JoinPart("randomizer", () => WorldRandomizer.Message(), to);
 							JoinPart("kraken arm", () => global::DynamicIslands.Editor.Kraken.Message(), to);
+							JoinPart("sea monster", () => global::DynamicIslands.Editor.SeaMonsters.Message(), to);
 							JoinPart("carried pieces", () => MechFeatures.HeldMessage(), to);
 							// (after the list: the island it names is in the player's list then)
 							JoinPart("player's place", () => PlayerPlaces.PlaceMessage(to.Id), to);
@@ -975,6 +984,12 @@ namespace DynamicIslands.Editor
 						break;
 					case IslandNetMessage.Kraken:
 						global::DynamicIslands.Editor.Kraken.OnMessage(msg);
+						break;
+					case IslandNetMessage.SeaMonster:
+						global::DynamicIslands.Editor.SeaMonsters.OnMessage(msg);
+						break;
+					case IslandNetMessage.SeaVisitors:
+						global::DynamicIslands.Editor.SeaVisitors.OnMessage(msg);
 						break;
 					case IslandNetMessage.WhaleBreach:
 						global::DynamicIslands.Editor.WhaleBreach.OnMessage(msg);

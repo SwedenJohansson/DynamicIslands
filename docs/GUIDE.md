@@ -3831,7 +3831,8 @@ a world where they are all left alone plays as plain Raft plus your islands.
 - **World randomizer** (9.3): a normal Raft world made different every time: colours, alphas, finds, odd islands, bosses.
 - **Extra options** (9.4): ghost rafts, private storages, long voyage, iron raft, shared EXP, night is dangerous, daily
   quest, rogue shark, silver & golden barrels, storm days, bioluminescent sea, storm seas, trader raft, extra upgrades,
-  UFO sightings, lightning strikes, a ghost ship, fog banks, whale breach, kraken arm and a head start raft (older worlds
+  UFO sightings, lightning strikes, a ghost ship, fog banks, whale breach, kraken arm, giant sea monsters, a level every
+  5 days, eight kinds of sea visitors (penguins to a sea serpent) and a head start raft (older worlds
   may still have scrambled blueprints or the story islands in a new order on).
 - **Islands while sailing** (9.5): which of your islands a world may meet.
 - **The level up system** (9.6): EXP and stat points - a switch in the window (a world option: islands don't turn it on).
@@ -3920,6 +3921,9 @@ already in the world is taken away. What each one does from the moment it change
 | Fog banks | A bank due now rolls in (fading); off, the fog lifts within about half a minute |
 | Whale breach | The first breach a few minutes later; off, a whale already breaching finishes its leap |
 | Kraken arm | From now on (the next day or storm with one); off, an arm holding the raft lets go at once |
+| Giant sea monsters | The first attack 7-10 days later; off, one that is attacking leaves |
+| A level every 5 days | From the next fifth day; days that passed are not made up for |
+| Penguins, Narwhals, Flying fish, Orcas, Sailfish, Ocean sunfish, Sea otters, Sea serpent | The first visit 1-3 days later; off, those here swim off |
 | Binoculars see through fog | At once (the haze eases in over a second); off: Raft's own fog |
 | Mirrored islands | Islands that spawn from now on (one already in the world changes when it comes back into view); off: they spawn as made |
 | Island minimap | At once: the corner map shows for every player near an island (if the player's own Minimap box is on); off: it is gone and its keys do nothing |
@@ -4571,6 +4575,59 @@ sea, a jagged **bolt** with a few forks stands from the clouds to the water for 
   everyone; a sea bolt hits the same spot next to the raft on every machine. Switched on in a running world, the next
   storm (or the one blowing now) can have bolts. Nothing is saved.
 
+#### Giant sea monsters
+
+Now and then a **giant octopus** (90 m), a **giant whale** (84 m) or a **megalodon** (60 m) attacks the raft.
+
+![The giant octopus lays its arms on a raft of 25 floors](images/world-sea-octopus.jpg)
+
+- **When:** the first attack comes 7-10 days after the option came on, the second 6-9 days later, then every 5-8 days
+  for ever. The three take turns in a random order, never the same twice in a row. Only by day and in open sea: at night
+  or with the raft at an island it waits.
+- **The attack:** it surfaces 95-150 m away, swims around the raft and comes for a floor on the edge three times. It
+  stays there about 8 seconds, within a spear's reach, before it bites. The octopus lays the tips of its arms on the
+  deck: hit those with a spear, or its head with arrows.
+- **Fight it:** **10 hits** by any players kill it: spears and other melee weapons, arrows, thrown stones. The hits are
+  shown at the top of the screen.
+- **If it lives:** it takes 2, 2 and 1 floors (5 in all, with what stands on them), then dives away. It always leaves at
+  least 4 floors, and the raft in one piece. It never hurts players.
+- The next attack day is saved with the world. Leaving the world during an attack counts as that attack being over.
+- `SeaMonster` (F10) shows the state and the next day; `SeaMonster bring` (or `bring octopus`, `whale`, `megalodon`)
+  brings one now and `SeaMonster away` sends it away (host).
+
+#### A level every 5 days
+
+With the [level up system](#96-the-level-up-system) on, every player goes up **one level** on day 5, 10, 15 and so on,
+also players of that world who are away that day. With the level up system off nothing happens, and days that passed are
+not made up for later.
+
+#### Sea visitors
+
+Eight options, each with its own button, for company at sea. They come by the raft as Raft's own dolphins and turtles do:
+
+- **Penguins:** 5-8 paddle and leap around the raft.
+- **Narwhals:** 2-4 swim along, and now and then one stands up in the water with its tusk in the air.
+- **Flying fish:** schools burst out of the water and glide low over the waves.
+- **Orcas:** 3-4 with their tall fins out of the water; now and then one leaps. They leave you and the raft alone.
+- **Sailfish:** 3-5 race around the raft with their blue sails up, leaping.
+- **Ocean sunfish:** 2-3 of these big round fish drift by with a fin in the air, and lie down flat to sun themselves.
+- **Sea otters:** 4-6 float past on their backs with a shell on the belly, and roll over now and then.
+- **Sea serpent:** one, friendly, with its head high and its humps behind it. It looks at you.
+
+**When:** one visit every **1-3 days**, of one of the kinds that are on, never the same kind twice in a row while others
+are on too. The first comes 1-3 days after an option came on. Only by day and in open sea: at night, with the raft at an
+island or with a sea monster out, a visit that is due waits. They stay two to three minutes (flying fish about a minute
+and a half), come close to the raft every half minute, and swim off by themselves. If the raft nears an island, they
+swim off sooner.
+
+**Hitting one:** they can't be hurt or killed. The first hit you land in a visit, with a spear, another melee weapon, an
+arrow or a stone, gives you **3 raw shark meat**, and the animal ducks under for a moment. More hits in that visit give
+nothing, whichever of them you hit. Each player can get the 3 once per visit.
+
+Every player sees the same visits. The time to the next one is saved with the world. `SeaLife` (F10) shows what is on
+and when the next visit comes, `SeaLife penguins` (or `narwhals`, `flyingfish`, `orcas`, `sailfish`, `sunfish`,
+`otters`, `seaserpent`) brings some now (host) and `SeaLife away` sends those here off (on your own screen).
+
 #### Head start raft
 
 The world starts on a bigger raft that is already set up, to skip the first hours - up to level 10, about what 20 hours
@@ -4855,7 +4912,7 @@ there means plain Raft.
 | `rarelooks` | 0-2 (Normal, More, Lots) | How often animals have a rare look in the next new world | **Rare animal looks** in World settings (Create); `AnimalLooks <level>` in the main menu |
 | `hungerrate` | -10, -5, 0, 5 ... 25 | How many % faster (below 0: slower) food and water run down in the next new world | **Hunger and thirst** in World settings (Create); `HungerRate <%>` in the main menu |
 | `buildcost` | 0-100 | How many % more the build menu costs in the next new world | **Build cost** in World settings (Create); `BuildCost <0-100>` in the main menu |
-| `options` | The extra options that are on, separated by commas: `ghostrafts`, `privatestorage`, `longvoyage`, `ironraft`, `sharedxp`, `nightdanger`, `dailyquest`, `rogueshark`, `barrels`, `stormdays`, `traderraft`, `upgrades`, `stormseas`, `ufo`, `glowsea`, `lightning`, `ghostship`, `whalebreach`, `fogbanks`, `kraken`, `fogsight`, `mirrorislands`, `minimap`, `fullerislands` | The extra options the next new world starts with | The option buttons in World settings (Create); `WorldOptions +option -option` in the main menu |
+| `options` | The extra options that are on, separated by commas: `ghostrafts`, `privatestorage`, `longvoyage`, `ironraft`, `sharedxp`, `nightdanger`, `dailyquest`, `rogueshark`, `barrels`, `stormdays`, `traderraft`, `upgrades`, `stormseas`, `ufo`, `glowsea`, `lightning`, `ghostship`, `whalebreach`, `fogbanks`, `kraken`, `fogsight`, `mirrorislands`, `minimap`, `fullerislands`, `seamonsters`, `daylevels`, `penguins`, `narwhals`, `flyingfish`, `orcas`, `sailfish`, `sunfish`, `otters`, `seaserpent` | The extra options the next new world starts with | The option buttons in World settings (Create); `WorldOptions +option -option` in the main menu |
 | `levels` | `on`, `off` | The level up system in the next new world | **Level up system** in World settings (Create); `Levels on` / `Levels off` in the main menu |
 | `headstart` | 0-10 | The head start raft's level in the next new world (0 = none) | **Head start raft** in World settings (Create); `HeadStart <0-10>` in the main menu |
 | `islandsoff` | Island names separated by a vertical bar; also `type:<map type>` and `<generated>` | The islands left out of the next new world's islands while sailing | **CHOOSE ISLANDS...** in World settings (Create); `WorldIslands -<island>`, `+<island>`, `all` in the main menu |
@@ -4933,7 +4990,7 @@ Press **F10** for RML's console.
 | `WorldPlan` / `WorldPlan <name>` | World | The world's plan and its rules / give it another plan (host; the last plan's islands leave the Receiver). A player who joined sees the host's plan, which of its rules are done and the story chain; trying to change it says only the host can |
 | `StoryChain` | World | The world's story chain: Raft's story islands and the plan's own in order, what is unlocked and done, and the plan islands' Receiver frequencies |
 | `Randomizer` / `Randomizer <off/light/normal/wild> [-part] [+part]` | World | What the randomizer does here / change it (host) |
-| `WorldOptions` / `WorldOptions +option -option` | World or main menu | The world's World settings / change them (host; at the main menu: the next new world). Options: `ghostrafts`, `privatestorage`, `longvoyage`, `ironraft`, `sharedxp`, `nightdanger`, `dailyquest`, `rogueshark`, `barrels`, `stormdays`, `traderraft`, `upgrades`, `stormseas`, `ufo`, `glowsea`, `lightning`, `ghostship`, `whalebreach`, `fogbanks`, `kraken`, `fogsight`, `mirrorislands`, `minimap`, `fullerislands` ([9.4](#94-extra-options)) |
+| `WorldOptions` / `WorldOptions +option -option` | World or main menu | The world's World settings / change them (host; at the main menu: the next new world). Options: `ghostrafts`, `privatestorage`, `longvoyage`, `ironraft`, `sharedxp`, `nightdanger`, `dailyquest`, `rogueshark`, `barrels`, `stormdays`, `traderraft`, `upgrades`, `stormseas`, `ufo`, `glowsea`, `lightning`, `ghostship`, `whalebreach`, `fogbanks`, `kraken`, `fogsight`, `mirrorislands`, `minimap`, `fullerislands`, `seamonsters`, `daylevels`, `penguins`, `narwhals`, `flyingfish`, `orcas`, `sailfish`, `sunfish`, `otters`, `seaserpent` ([9.4](#94-extra-options)) |
 | `HeadStart` / `HeadStart 0-10` | World or main menu | The head start raft: this world's level and the next new world's / at the main menu choose the level for the next new world (0 = off) |
 | `Levels` / `Levels on` / `Levels off` | World or main menu | The level up system in this world / switch it (host; off keeps everyone's levels; at the main menu: for the next new world) |
 | `Resync` | World, joined player | Ask the host for its custom islands again (the list, and any island file that hasn't come) |
@@ -4957,6 +5014,8 @@ Press **F10** for RML's console.
 | `GlowSea` / `GlowSea roll <from> <to>` | World | Whether tonight glows, the next glowing night, the glow and the fishing wait's factor (option Bioluminescent sea) / the glowing nights between two days |
 | `GhostShip` / `GhostShip roll <from> <to>` / `GhostShip bring` / `GhostShip sink` | World | Whether a ghost ship is out and the next night with one (option Ghost ship) / the nights with one / one beside the raft now / sink it now (host) |
 | `Kraken` / `Kraken bring` / `Kraken away` / `Kraken tear` | World | Whether a kraken arm holds the raft, its hits and the next days with one (option Kraken arm) / an arm grabs an edge floor now / it goes now / it tears now (host) |
+| `SeaMonster` / `SeaMonster bring [octopus\|whale\|megalodon]` / `SeaMonster away` | World | The state and the next attack day (option Giant sea monsters) / one attacks now / it leaves (host) |
+| `SeaLife` / `SeaLife penguins\|narwhals\|flyingfish\|orcas\|sailfish\|sunfish\|otters\|seaserpent` / `SeaLife away` | World | Which visitors are on and when the next come / some come now (host) / those here go, on this screen |
 | `FogBanks` / `FogBanks roll <from> <to>` | World | Whether fog is in now, how far you see and the next fog bank (option Fog banks) / the fog banks between two days, with their hours |
 | `FogSight` | World | What this player looks through and how far the sky's fog is now (option Binoculars see through fog) |
 | `Cosmetics` / `Cosmetics give` | World | The cosmetic hats and trophies and whether each is there; `give`: one of each for you |

@@ -776,6 +776,9 @@ namespace DynamicIslands.Editor
 				case "levels": // host -> everyone: every player's level
 					if (!Raft_Network.IsHost) ReadLevelList(msg.Data);
 					break;
+				case "days": // host -> a player: the levels for 5 more days (Index = the day, Count = the EXP it takes)
+					if (!Raft_Network.IsHost) DayLevelUp(msg.Index, msg.Count);
+					break;
 				case "gain": // host -> the player who hit: the EXP their hit was worth (Index = the monster, FullList = it was the kill)
 					if (Raft_Network.IsHost || !On) break;
 					Network_Entity hit = null;
@@ -801,6 +804,52 @@ namespace DynamicIslands.Editor
 			rec.Xp = (int)Math.Min(int.MaxValue, (long)rec.Xp + amount);
 			if (rec.Level != levelBefore) levelsDirty = true;
 		}
+
+		/// <summary>
+		/// Host, the world option A level every 5 days: every player of this world goes up this many levels - the records of
+		/// those away too, and players here without one yet. Each keeps the EXP they had into their level.
+		/// </summary>
+		internal static void GiveDayLevels(int day, int levels)
+		{
+			if (!Raft_Network.IsHost || !On || levels <= 0) return;
+			var here = new HashSet<ulong>();
+			foreach (Network_Player p in UnityEngine.Object.FindObjectsOfType<Network_Player>())
+			{
+				ulong id;
+				try { id = p != null ? p.steamID.Id : 0UL; } catch { id = 0UL; }
+				if (id != 0UL && id != LocalId) here.Add(id);
+			}
+			foreach (ulong id in here.Union(records.Keys.Where(k => k != LocalId)).ToList())
+			{
+				LevelRecord r;
+				int gain = DayGain(records.TryGetValue(id, out r) ? r.Level : 1, levels);
+				// (the host's own count first: the player's next record isn't put right then)
+				CreditXp(id, gain);
+				if (here.Contains(id)) IslandNetwork.SendLevels(new IslandNetMessage { Name = "days", Index = day, Count = gain }, new Network_UserId(id));
+			}
+			if (Mine != null) DayLevelUp(day, DayGain(Mine.Level, levels));
+			Debug.Log("[CUSTOM ISLANDS] Levels: day " + day + " gives everyone " + levels + " level(s) (" + here.Count + " other player(s) here)");
+		}
+
+		/// <summary>The EXP that takes a level so many levels further.</summary>
+		internal static int DayGain(int level, int levels)
+		{
+			int gain = 0;
+			for (int i = 0; i < levels; i++) gain += LevelRules.XpFor(level + i);
+			return gain;
+		}
+
+		static void DayLevelUp(int day, int amount)
+		{
+			if (!On || Mine == null || amount <= 0) return;
+			int before = Mine.Level;
+			GiveXp(amount, null);
+			int points = LevelRules.PointsAt(Mine.Level) - LevelRules.PointsAt(before);
+			LevelHud.Announce("LEVEL " + Mine.Level + "!", "Day " + day + ": a level for getting this far." + (points > 0 ? " +" + points + " stat points. Click here, or press " + Key + ", to spend them" : ""), true);
+		}
+
+		/// <summary>Tests: a made-up player's record away again.</summary>
+		internal static void ForgetForTests(ulong id) { records.Remove(id); }
 
 		/// <summary>Host: the record of a player (tests).</summary>
 		public static LevelRecord RecordOf(ulong id) { LevelRecord r; return records.TryGetValue(id, out r) ? r : null; }

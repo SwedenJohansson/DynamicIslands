@@ -324,6 +324,13 @@
     <Compile Include="Kraken.cs" />
     <Compile Include="KrakenLooks.cs" />
     <Compile Include="KrakenMesh.cs" />
+    <Compile Include="SeaModels.cs" />
+    <Compile Include="SeaMonsters.cs" />
+    <Compile Include="SeaVisitors.cs" />
+    <Compile Include="SeaCreatures.cs" />
+    <Compile Include="DayLevels.cs" />
+    <Compile Include="DevTestsSea.cs" />
+    <Compile Include="DevTestsMpSea.cs" />
     <Compile Include="DevTestsKraken.cs" />
     <Compile Include="DevTestsMpKraken.cs" />
     <Compile Include="DevTestsUfo.cs" />
