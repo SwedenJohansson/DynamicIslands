@@ -405,5 +405,37 @@ prop bsrootair zone.message=The root room. The dome's old mushroom farm - and ai
 cliffs at -49 69.5 r=9 rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
 cliffs at -14.5 83 r=10 rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
 # ground, plants and leaves out of the rooms and off the bridges
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# camp
+place Placeable_Bed_Basic - at -23.70 -65.25 h=20.485 sit yaw=270
+# derelict
+place Placeable_Table_Square_Small - at -67.19 -31.11 h=-1.903 sit yaw=86.7
+place WBottle_01 - at -67.46 -31.10 h=-1.288 sit yaw=268.7
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -67.05 -31.07 h=-1.288 sit yaw=76.7
+place Placeable_Table_Square_Small - at -66.65 -27.33 h=-1.903 sit yaw=356.7
+place WBottle_01 - at -66.73 -27.49 h=-1.288 sit yaw=4.7
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -66.67 -27.21 h=-1.288 sit yaw=277.7
+place Placeable_Table_Square_Small - at -66.77 -29.59 h=-1.903 sit yaw=86.7
+place WBottle_01 - at -67.14 -29.72 h=-1.288 sit yaw=357.7
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -66.54 -29.58 h=-1.288 sit yaw=347.7
+# derelict
+place Table_Common_01 - at -65.55 -31.75 h=-7.903 sit yaw=356.9
+place WBottle_01 - at -65.82 -31.59 h=-6.999 sit yaw=86.9
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -65.78 -31.90 h=-6.999 sit yaw=262.9
+place Table_Common_01 - at -66.73 -28.56 h=-7.903 sit yaw=86.9
+place WBottle_01 - at -67.13 -27.65 h=-6.999 sit yaw=180.9
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -66.65 -29.32 h=-6.999 sit yaw=263.9
+place Placeable_Table_Square_Small - at -64.48 -28.44 h=-7.986 sit yaw=86.9
+place WBottle_01 - at -64.47 -28.40 h=-7.371 sit yaw=175.9
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -64.73 -28.42 h=-7.371 sit yaw=259.9
+# derelict
+place Table_Common_01 - at -65.64 -31.88 h=-4.903 sit yaw=86.6
+place WBottle_01 - at -65.55 -31.99 h=-3.999 sit yaw=347.6
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -65.98 -31.17 h=-3.999 sit yaw=269.6
+place Placeable_Table_Square_Small - at -66.09 -28.65 h=-4.903 sit yaw=86.6
+place Placeable_Chair_Basic - at -66.05 -29.19 h=-4.903 sit yaw=356.6
+place WBottle_01 - at -66.10 -28.66 h=-4.288 sit yaw=256.6
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -66.36 -28.71 h=-4.288 sit yaw=259.6
+# --- end of the furniture
 clearrooms
 save Biome Seven

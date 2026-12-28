@@ -353,4 +353,17 @@ cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low walls=-8,56,13
 #     south-east rim; hidden after the cliffs step. finsk3: CIFloating reports from the land centre with the cave cut,
 #     about 0.8 m off this recipe's, so the clear missed it - it stands at -1.49 49.62; above= keeps the rock under it)
 clear at -1.49 49.62 r=1 all only=BigBoulder4_Low above=2.2
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# hut
+# control
+place "VG_DecorationPrefabBase_Desk Variant" - at 8.65 -0.05 h=18.197 sit yaw=90
+place TP_DeskLamp - at 8.65 -0.18 h=19.010 sit yaw=90
+place TP_CabinetCharts04 - at 4.93 1.39 h=18.197 sit yaw=90
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 6.17 3.44 h=18.197 sit
+place Placeable_BatteryCharger - at 6.66 2.87 h=18.197 sit yaw=180
+place TP_FileBox05 - at 5.00 0.41 h=18.197 sit yaw=90
+place Balboa_DecorationPrefabBase_Trashcan - at 8.78 2.02 h=18.197 sit yaw=270
+place "Balboa_DecorationPrefabBase_Electrical Box 1" - at 8.74 1.13 h=18.197 sit yaw=270
+place "VG_DecorationPrefabBase_Clock Variant" - at 4.58 0.30 h=19.897 sit yaw=270
+# --- end of the furniture
 save Skyhook Mast

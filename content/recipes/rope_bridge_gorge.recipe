@@ -198,4 +198,15 @@ quest reward=TradeToken*4;Cooked_GenericMeat*2;Rope*3
 call treasure x=0 z=0 r=46 n=1 seed=8853
 prop treasure8853 treasure.loot=TitaniumOre*2
 
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# camp
+# bunk
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 38.84 42.07 h=-8.984 sit yaw=180
+place "VG_DecorationPrefabBase_Lockers_Open Variant" - at 38.56 41.66 h=-8.984 sit yaw=270
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 39.41 42.07 h=-8.984 sit yaw=180
+place "VG_DecorationPrefabBase_Clock Variant" - at 41.41 44.40 h=-7.509 sit yaw=90
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at 38.56 43.07 h=-8.987 sit yaw=270
+place "VG_DecorationPrefabBase_Lockers_Open Variant" - at 38.56 40.61 h=-8.984 sit yaw=270
+place TP_Moontown_Barrel01 - at 38.91 43.73 h=-8.987 sit yaw=90
+# --- end of the furniture
 save Rope Bridge Gorge

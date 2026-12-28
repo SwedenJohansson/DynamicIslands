@@ -563,4 +563,34 @@ quest reward=TitaniumOre*2;Battery*2
 # (lib 3.5.1 minor fixes 11-23: the second den still seen through from beside its mouth - 1 look from -72.3 32.2, 4.5 m
 #     up, east into the rock's back 18 m on - a big boulder on that very spot, as at Shelter Atoll's mouth, RF2)
 place SmallBoulder3 - at -72.1 32.3 ground y=-0.3 sit scale=1.7 yaw=60
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# derelict
+place Placeable_Table_Square_Small - at -49.63 -61.63 h=-4.903 sit yaw=86.4
+place WBottle_01 - at -49.87 -61.67 h=-4.288 sit yaw=344.4
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -49.52 -61.57 h=-4.288 sit yaw=8.4
+place Placeable_Table_Square_Small - at -48.93 -64.84 h=-4.903 sit yaw=356.4
+place WBottle_01 - at -48.97 -65.02 h=-4.288 sit yaw=179.4
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -48.90 -64.54 h=-4.288 sit yaw=175.4
+# derelict
+place Table_Common_01 - at -49.86 -61.64 h=-7.903 sit yaw=88.4
+place WBottle_01 - at -49.64 -61.05 h=-6.999 sit yaw=100.4
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -49.90 -62.41 h=-6.999 sit yaw=98.4
+place Placeable_Table_Square_Small - at -48.55 -63.86 h=-7.903 sit yaw=358.4
+place WBottle_01 - at -48.61 -63.56 h=-7.288 sit yaw=176.4
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -48.51 -63.94 h=-7.288 sit yaw=81.4
+place Placeable_Table_Square_Small - at -50.55 -64.16 h=-7.903 sit yaw=358.4
+place WBottle_01 - at -50.45 -64.22 h=-7.288 sit yaw=257.4
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -50.56 -63.83 h=-7.288 sit yaw=262.4
+# derelict
+place Table_Common_01 - at -50.09 -61.39 h=-13.903 sit yaw=0.9
+place WBottle_01 - at -50.25 -61.42 h=-12.999 sit yaw=281.9
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -49.87 -61.28 h=-12.999 sit yaw=83.9
+place Table_Common_01 - at -49.38 -64.15 h=-13.903 sit yaw=90.9
+place WBottle_01 - at -49.54 -63.75 h=-12.999 sit yaw=258.9
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -49.48 -64.46 h=-12.999 sit yaw=258.9
+place Placeable_Table_Square_Small - at -51.30 -59.12 h=-13.903 sit yaw=90.9
+place WBottle_01 - at -51.33 -59.07 h=-13.288 sit yaw=176.9
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -51.57 -59.09 h=-13.288 sit yaw=264.9
+# derelict
+# --- end of the furniture
 save Sealkeeper Spire

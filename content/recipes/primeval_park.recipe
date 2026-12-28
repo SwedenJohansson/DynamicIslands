@@ -883,5 +883,15 @@ clear from -86 -28 to -86 -18 r=3.5 all body only=^(SmallBoulder|BigBoulder)
 # (12-24: the generator's bamboo, its ground cut away under it by the den and the shore: it stood in the air)
 clear at -101 -25.6 r=1.2 all only=^Bamboo_1
 # ground, plants and leaves out of the rooms and off the bridges
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# workshop
+place Placeable_Table_Square - at -31.42 8.85 h=7.050 sit yaw=90
+place "VG_DecorationPrefabBase_Tools_Saw2 Variant" - at -31.80 8.62 h=7.787 sit yaw=178
+place "VG_DecorationPrefabBase_Tools_Screwdriver Variant" - at -30.80 8.75 h=7.787 sit yaw=181
+place Placeable_Table_Square - at -30.92 11.35 h=7.050 sit
+place Placeable_Chair_Stool - at -30.03 10.93 h=7.050 sit yaw=269
+place "VG_DecorationPrefabBase_Tools_Saw2 Variant" - at -30.63 12.08 h=7.787 sit yaw=99
+place "VG_DecorationPrefabBase_Tools_Screwdriver Variant" - at -31.18 11.74 h=7.787 sit yaw=267
+# --- end of the furniture
 clearrooms
 save Primeval Park

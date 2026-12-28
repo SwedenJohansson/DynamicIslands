@@ -346,4 +346,18 @@ quest reward=Scrap*8;Plastic*6;Nail*12
 call treasure x=0 z=0 r=39 n=1 seed=8857
 prop treasure8857 treasure.loot=TitaniumOre*2
 
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# lab
+place TP_LaboratoryMachine_Small03 - at -25.51 16.51 h=0.910 sit yaw=270
+place TP_CabinetCharts01 - at -25.46 23.13 h=0.910 sit yaw=270
+place MetalTable_01 - at -28.05 20.75 h=0.910 sit
+place TP_LaboratoryMachine_Small02 - at -25.52 24.42 h=0.910 sit yaw=180
+place TP_Shelf01 - at -29.57 24.87 h=0.910 sit yaw=180
+place "VG_DecorationPrefabBase_BenchWithSink Variant" - at -26.96 24.49 h=0.910 sit
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at -30.67 16.09 h=0.910 sit yaw=180
+place Balboa_DecorationPrefabBase_ToxicBarrel - at -30.58 16.84 h=0.910 sit yaw=90
+place TP_FileBox01 - at -25.43 21.33 h=0.910 sit yaw=270
+place "Balboa_DecorationPrefabBase_ElectronicCloset 3" - at -25.64 17.37 h=0.910 sit yaw=270
+place "VG_DecorationPrefabBase_BoardWithPapers Variant" - at -30.93 18.50 h=1.810 sit yaw=270
+# --- end of the furniture
 save Sun Atoll

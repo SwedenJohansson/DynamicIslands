@@ -494,4 +494,48 @@ clear at -0.44 15.67 r=1.0 only=BigBoulder1_Low all
 clear at 16.79 14.35 r=1.2 only=^Antenna_pole below=-4 all
 clear at 24.39 19.37 r=1.5 only=^Antenna_pole below=-4 all
 clear at -12.47 7.39 r=1.0 only=^Pickup_Landmark_Rock_2_Land below=-1 all
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# derelict
+place Cabinet_01 - at -32.61 64.38 h=-3.903 sit
+place Bed_Simple - at -28.22 56.32 h=-3.903 sit yaw=270
+place VP_MovingBox01 - at -32.47 56.26 h=-3.903 sit
+place "Balboa_DecorationPrefabBase_Trash Bag 1" - at -32.67 63.40 h=-3.903 sit yaw=90
+place Placeable_Table_Square_Small - at -30.09 60.07 h=-3.903 sit
+place WBottle_01 - at -30.08 60.37 h=-3.288 sit yaw=356
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -30.09 60.07 h=-3.288 sit yaw=94
+place "VG_DecorationPrefabBase_Plants_Destroyed_1 Variant" - at -31.03 56.10 h=-3.903 sit
+place Regular_Chair - at -31.98 64.13 h=-3.903 sit yaw=90
+place TP_Moontown_Barrel02 - at -31.32 64.06 h=-3.903 sit yaw=180
+place VP_MovingBox03 - at -32.47 58.58 h=-3.903 sit yaw=90
+place Shelf_Empty_02 - at -30.19 64.41 h=-3.903 sit yaw=180
+place Painting_03 - at -32.97 58.83 h=-2.703 sit yaw=270
+# derelict
+place "VG_DecorationPrefabBase_Closet Variant" - at -32.62 64.41 h=-9.903 sit
+place "VG_DecorationPrefabBase_BenchWithDrawers Variant" - at -31.27 63.99 h=-9.903 sit
+place VP_MovingBox01 - at -29.72 63.75 h=-9.903 sit yaw=180
+place "Balboa_DecorationPrefabBase_Trash Bag 1" - at -27.45 55.87 h=-9.903 sit
+place Table_Common_01 - at -29.69 58.63 h=-9.903 sit yaw=90
+place WBottle_01 - at -30.05 58.48 h=-8.999 sit yaw=274
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -29.47 57.84 h=-8.999 sit yaw=268
+place "VG_DecorationPrefabBase_Plants_Destroyed_2 Variant" - at -27.43 60.75 h=-9.903 sit yaw=270
+place Regular_Chair - at -32.66 56.89 h=-9.903 sit
+place TP_Moontown_Barrel02 - at -32.59 55.97 h=-9.903 sit yaw=90
+place VP_MovingBox03 - at -32.47 63.21 h=-9.903 sit yaw=90
+place Shelf_Empty_02 - at -32.95 58.60 h=-9.903 sit yaw=90
+place Painting_03 - at -32.97 62.13 h=-8.703 sit yaw=270
+# derelict
+place Cabinet_01 - at -27.43 55.63 h=-6.903 sit yaw=180
+place Bed_Simple - at -32.22 56.72 h=-6.903 sit
+place VP_MovingBox01 - at -32.43 63.75 h=-6.903 sit yaw=180
+place "Balboa_DecorationPrefabBase_Trash Bag 2" - at -31.56 64.12 h=-6.903 sit yaw=180
+place Table_Common_01 - at -29.84 58.13 h=-6.903 sit yaw=90
+place WBottle_01 - at -29.68 58.52 h=-5.999 sit yaw=268
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -30.04 58.50 h=-5.999 sit yaw=354
+place "VG_DecorationPrefabBase_Plants_Destroyed_1 Variant" - at -32.44 62.11 h=-6.903 sit yaw=90
+place Regular_Chair - at -27.38 56.52 h=-6.903 sit yaw=180
+place Trashcan_01 - at -28.20 56.00 h=-6.903 sit
+place VP_MovingBox03 - at -28.96 56.07 h=-6.903 sit
+place Shelf_Empty_03 - at -27.09 58.63 h=-6.903 sit yaw=270
+place Painting_03 - at -32.97 63.13 h=-5.703 sit yaw=270
+# --- end of the furniture
 save Caisson Yard

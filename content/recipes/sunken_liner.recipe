@@ -468,4 +468,23 @@ clear at 12.45 76.95 r=1.5 only=Pickup_Landmark_Sand all
 # (c3z46: still there - that clear used the report's point, from the land centre; the recipe's is that plus the save's
 # offset (-4.57 -4.06))
 clear at 11.95 69.28 r=2 all only=^TP_PineTreeSnowy
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# derelict
+place "VG_DecorationPrefabBase_Closet Variant" - at 11.41 -27.76 h=-23.890 sit yaw=90
+place "VG_DecorationPrefabBase_BenchWithDrawers Variant" - at 10.98 -29.11 h=-23.890 sit yaw=90
+place "Balboa_DecorationPrefabBase_Trash Bag 1" - at 4.42 -26.33 h=-23.890 sit yaw=180
+place Table_Common_01 - at 5.92 -28.65 h=-23.890 sit
+place WBottle_01 - at 5.69 -28.74 h=-22.986 sit yaw=2
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at 6.73 -28.72 h=-22.986 sit yaw=278
+place Painting_05 - at 3.42 -31.92 h=-22.690 sit yaw=180
+place Placeable_Table_Square_Small - at 7.92 -30.41 h=-23.890 sit
+place WBottle_01 - at 7.89 -30.27 h=-23.275 sit yaw=170
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at 7.96 -30.61 h=-23.275 sit yaw=355
+place Painting_05 - at 10.42 -31.92 h=-22.690 sit yaw=180
+place Placeable_Table_Square_Small - at 4.17 -30.41 h=-23.890 sit
+place WBottle_01 - at 4.09 -30.69 h=-23.275 sit yaw=266
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at 4.21 -30.08 h=-23.275 sit yaw=81
+place Placeable_Chair_Basic - at 3.42 -26.30 h=-23.890 sit yaw=180
+place Painting_05 - at 3.42 -26.03 h=-22.690 sit
+# --- end of the furniture
 save The Sunken Liner

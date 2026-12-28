@@ -340,4 +340,17 @@ clear at -1.75 -5.50 r=1.5 all only=CaravanIsland_YellowGrass
 clear at 2.11 -9.84 r=1.5 all only=CaravanIsland_YellowGrass
 clear at 25.98 -10.80 r=1.5 all only=CaravanIsland_YellowGrass
 clear at -0.86 -10.51 r=1.5 all only=CaravanIsland_YellowGrass
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# hut
+place Placeable_Cupboard_Small - at 31.25 2.16 h=6.097 sit yaw=180
+place Placeable_Lantern_Metal - at 31.16 2.09 h=7.019 sit yaw=101
+place TP_Moontown_Barrel01 - at 31.51 -1.36 h=6.097 sit yaw=270
+place UT_MarketCrateSmall01 - at 30.26 2.01 h=6.097 sit yaw=180
+place Placeable_Cupboard_Medium - at 28.84 2.02 h=6.097 sit yaw=180
+place Placeable_Lantern_Metal - at 28.86 2.09 h=7.510 sit yaw=272
+# hut
+place Placeable_Bed_Basic - at 17.31 -0.67 h=6.097 sit
+place Placeable_Cupboard_Medium - at 15.90 2.11 h=6.097 sit yaw=180
+place Placeable_Lantern_Metal - at 16.19 2.19 h=7.510 sit yaw=4
+# --- end of the furniture
 save Embers Isle

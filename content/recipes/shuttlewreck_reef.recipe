@@ -210,4 +210,37 @@ step read|Shuttle timetable|1|Climb the rock to the timetable on its top
 quest done=All fourteen walked to the Caisson Yard - but Milo's whale, Mo, is missing. Somebody promised him it would come back.
 quest reward=CopperIngot*2;Battery*1
 
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# derelict
+place Table_Common_01 - at 27.75 -31.75 h=-5.903 sit yaw=45
+place WBottle_01 - at 27.26 -31.30 h=-4.999 sit yaw=316
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at 27.83 -31.58 h=-4.999 sit yaw=47
+place Table_Common_01 - at 29.16 -34.22 h=-5.981 sit yaw=135
+place Placeable_Chair_Basic - at 30.07 -34.51 h=-5.903 sit yaw=316
+place WBottle_01 - at 29.30 -34.55 h=-5.076 sit yaw=315
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at 29.52 -33.91 h=-5.076 sit yaw=222
+place Placeable_Table_Square_Small - at 26.69 -29.27 h=-5.903 sit yaw=135
+place WBottle_01 - at 26.56 -29.05 h=-5.288 sit yaw=326
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at 26.78 -29.33 h=-5.288 sit yaw=132
+# workshop
+place "VG_DecorationPrefabBase_BenchWithDrawers Variant" - at -1.76 4.92 h=1.997 sit yaw=270
+place Placeable_ResearchTable - at -1.42 -0.84 h=1.997 sit yaw=90
+place Placeable_Table_Square - at -0.03 -2.83 h=1.997 sit
+place "VG_DecorationPrefabBase_Tools_Saw2 Variant" - at -0.15 -3.07 h=2.734 sit yaw=12
+place "VG_DecorationPrefabBase_Tools_Screwdriver Variant" - at 0.07 -2.54 h=2.734 sit yaw=5
+place TP_Moontown_SealedCrate01 - at -1.75 3.38 h=1.997 sit yaw=90
+place TangaroaBucket - at -1.04 5.72 h=1.997 sit yaw=180
+place "VG_DecorationPrefabBase_EmergencyGenerator Variant" - at -1.67 -3.07 h=1.997 sit yaw=90
+# derelict
+place Placeable_Table_Square_Small - at 26.97 -32.64 h=-2.903 sit yaw=44.2
+place Placeable_Chair_Basic - at 27.36 -33.02 h=-2.903 sit yaw=315.2
+place WBottle_01 - at 27.19 -32.57 h=-2.288 sit yaw=215.2
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at 26.74 -32.82 h=-2.288 sit yaw=309.2
+place Placeable_Table_Square_Small - at 27.85 -32.10 h=-2.903 sit yaw=134.2
+place WBottle_01 - at 28.17 -32.30 h=-2.288 sit yaw=212.2
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at 27.76 -32.01 h=-2.288 sit yaw=310.2
+place Placeable_Table_Square_Small - at 27.18 -34.94 h=-2.903 sit yaw=134.2
+place WBottle_01 - at 27.28 -35.15 h=-2.288 sit yaw=306.2
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at 27.12 -34.92 h=-2.288 sit yaw=46.2
+# --- end of the furniture
 save Shuttlewreck Reef

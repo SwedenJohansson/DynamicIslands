@@ -423,5 +423,32 @@ quest reward=TradeToken*8;CopperIngot*4;Rope*4
 #     as on Caisson Yard; a pit or a dive shaft keeps its depth)
 cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
 # ground, plants and leaves out of the rooms and off the bridges
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# ruin
+place Vases_02 - at -2.40 9.30 h=3.197 sit
+place Placeable_Candlestick - at -3.40 17.76 h=3.197 sit yaw=180 scale=1.4
+place Vases_01 - at -1.90 17.83 h=3.197 sit yaw=180
+place UT_MarketBasket01 - at -3.24 9.50 h=3.197 sit
+place Carpet_04 - at -0.65 13.00 h=3.197 sit yaw=90
+place Placeable_Candlestick - at -1.28 17.80 h=3.197 sit yaw=180 scale=1.4
+place Vases_01 - at -4.15 9.16 h=3.197 sit
+place UT_EndRoom_Pot03 - at -4.82 9.69 h=3.197 sit scale=0.7
+place Vases_02 - at 2.35 17.70 h=3.197 sit yaw=180
+place Vases_02 - at 1.83 17.70 h=3.197 sit yaw=180
+place Placeable_Candlestick - at 3.60 0.20 h=3.197 sit scale=1.4
+place Vases_03 - at -3.15 0.32 h=3.197 sit
+place UT_MarketBasket01 - at 3.35 9.50 h=3.197 sit
+place Carpet_04 - at 0.60 11.75 h=3.197 sit
+place Placeable_Candlestick - at -3.86 0.20 h=3.197 sit scale=1.4
+place Vases_01 - at -2.15 17.83 h=3.197 sit yaw=180
+place UT_EndRoom_Pot02 - at 3.15 17.38 h=3.197 sit yaw=180 scale=0.7
+place Vases_02 - at -4.15 -0.30 h=3.197 sit yaw=180
+place Placeable_Candlestick - at 3.60 8.80 h=3.197 sit yaw=180 scale=1.4
+place Vases_01 - at -2.40 17.83 h=3.197 sit yaw=180
+place UT_MarketBasket01 - at 3.60 -0.51 h=3.197 sit yaw=180
+place Rug_03 - at 0.60 12.75 h=3.197 sit
+place Placeable_Candlestick - at 4.60 0.20 h=3.197 sit scale=1.4
+place Vases_01 - at -3.76 -0.17 h=3.197 sit yaw=180
+# --- end of the furniture
 clearrooms
 save Sandsunk Necropolis

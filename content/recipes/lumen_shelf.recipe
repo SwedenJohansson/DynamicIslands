@@ -430,4 +430,47 @@ prop lugalair zone.message=The fitters' gallery under the survey rock. Their lam
 #     sheets - sloped as rock talus to 10 m under the sea, and rock stood in the waterline at the faces still bare (rocks=),
 #     as on Caisson Yard; a pit or a dive shaft keeps its depth)
 cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# hut
+place Bed_Simple - at 19.55 -12.19 h=0.197 sit yaw=180
+place Placeable_Cupboard_Small - at 23.04 -13.48 h=0.197 sit yaw=270
+place Placeable_Lantern_Metal - at 23.02 -13.59 h=1.119 sit yaw=80
+# derelict
+place Placeable_Table_Square_Small - at -35.61 61.36 h=-1.903 sit yaw=357.8
+place WBottle_01 - at -35.60 61.18 h=-1.288 sit yaw=259.8
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -35.61 61.47 h=-1.288 sit yaw=350.8
+place Placeable_Table_Square_Small - at -35.32 60.12 h=-1.903 sit yaw=87.8
+place Placeable_Chair_Basic - at -35.30 59.57 h=-1.903 sit yaw=355.8
+place WBottle_01 - at -35.26 60.04 h=-1.288 sit yaw=185.8
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -34.98 60.19 h=-1.288 sit yaw=84.8
+# derelict
+place Placeable_Table_Square_Small - at -35.78 60.07 h=-7.903 sit yaw=1.5
+place WBottle_01 - at -35.83 60.22 h=-7.288 sit yaw=2.5
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -35.80 59.76 h=-7.288 sit yaw=94.5
+place Placeable_Table_Square_Small - at -35.57 58.57 h=-7.903 sit yaw=91.5
+place WBottle_01 - at -35.66 58.61 h=-7.288 sit yaw=283.5
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -35.25 58.52 h=-7.288 sit yaw=280.5
+place Table_Common_01 - at -36.48 62.09 h=-7.986 sit yaw=1.5
+place WBottle_01 - at -37.14 62.06 h=-7.082 sit yaw=86.5
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -35.88 61.77 h=-7.082 sit yaw=276.5
+# living
+place Carpet_04 - at -36.30 58.68 h=1.097 sit yaw=90
+place VG_LoungeTable - at -36.30 58.68 h=1.097 sit
+place Placeable_Mug - at -36.16 58.37 h=1.891 sit yaw=4
+place Placeable_Bookpile - at -36.52 58.84 h=1.891 sit yaw=259
+place Placeable_Rug_Round_Large - at -36.80 61.93 h=1.097 sit
+place VG_LoungeTable - at -36.80 61.93 h=1.097 sit
+place Placeable_Mug - at -36.41 62.17 h=1.891 sit yaw=11
+place Placeable_Bookpile - at -36.90 61.74 h=1.891 sit yaw=192
+place VG_LoungeTable - at -34.55 57.93 h=1.097 sit
+place Placeable_Mug - at -34.39 57.67 h=1.891 sit yaw=179
+place Placeable_Bookpile - at -34.67 58.22 h=1.891 sit yaw=168
+# derelict
+place Placeable_Table_Square_Small - at -36.99 62.93 h=-4.903 sit yaw=355.2
+place WBottle_01 - at -36.87 62.77 h=-4.288 sit yaw=170.2
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -37.05 63.15 h=-4.288 sit yaw=277.2
+place Placeable_Table_Square_Small - at -35.61 58.53 h=-4.903 sit yaw=355.2
+place WBottle_01 - at -35.53 58.41 h=-4.288 sit yaw=276.2
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -35.65 58.85 h=-4.288 sit yaw=91.2
+# --- end of the furniture
 save Lumen Shelf

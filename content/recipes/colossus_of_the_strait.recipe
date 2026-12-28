@@ -364,4 +364,19 @@ prop treasure8808 treasure.loot=TitaniumOre*3
 # (two generator stones left in the air by the shore shaping - taken out, 10-25)
 clear at 73.04 49.1 r=1 only=SmallRock
 clear at -17.74 69.76 r=1 only=SmallRock
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# workshop
+place "VG_DecorationPrefabBase_BenchWithDrawers Variant" - at -11.51 -3.42 h=18.047 sit yaw=270
+place "VG_DecorationPrefabBase_WorkshopStorage_1 Variant" - at -11.32 4.43 h=18.047 sit
+place "VG_DecorationPrefabBase_WorkshopStorage_4 Variant" - at -10.16 -4.44 h=18.047 sit yaw=180
+place Placeable_ResearchTable - at -5.61 3.63 h=18.047 sit yaw=180
+place Placeable_Table_Square - at -2.35 0.42 h=18.047 sit yaw=90
+place "VG_DecorationPrefabBase_Tools_Saw2 Variant" - at -3.29 0.35 h=18.784 sit yaw=6
+place "VG_DecorationPrefabBase_Tools_Screwdriver Variant" - at -1.60 0.51 h=18.784 sit yaw=275
+place TP_Moontown_Barrel02 - at -11.58 -2.01 h=18.047 sit yaw=90
+place Pallet - at -9.50 -2.23 h=18.068 sit scale=0.6
+place "Box Small" - at -10.14 3.95 h=18.047 sit yaw=180
+place TangaroaBucket - at -7.50 -2.72 h=18.068 sit yaw=270
+place "VG_DecorationPrefabBase_EmergencyGenerator Variant" - at -11.42 3.24 h=18.047 sit yaw=90
+# --- end of the furniture
 save Colossus of the Strait

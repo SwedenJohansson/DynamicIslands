@@ -458,5 +458,49 @@ clear at 40 43 r=7 all only=(?i)^(bigboulder|smallboulder|caravanisland_smallroc
 island reach.byplay=op_culvert;Flood store;op_dair;Depot chest;Depot foreman's note
 
 # ground, plants and leaves out of the rooms and off the bridges
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# derelict
+place "VG_DecorationPrefabBase_Closet Variant" - at -62.95 37.91 h=-3.903 sit yaw=270
+place "VG_DecorationPrefabBase_BenchWithDrawers Variant" - at -57.52 38.61 h=-3.903 sit yaw=90
+place VP_MovingBox02 - at -57.74 40.11 h=-3.903 sit yaw=270
+place "Balboa_DecorationPrefabBase_Trash Bag 1" - at -57.37 41.01 h=-3.903 sit yaw=270
+place Placeable_Table_Square_Small - at -60.21 42.86 h=-3.903 sit
+place WBottle_01 - at -60.27 42.70 h=-3.288 sit yaw=282
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -60.26 42.97 h=-3.288 sit yaw=180
+place "VG_DecorationPrefabBase_Plants_Destroyed_1 Variant" - at -62.44 45.50 h=-3.903 sit yaw=90
+place Placeable_Chair_Basic - at -58.20 37.85 h=-3.903 sit
+place Trashcan_01 - at -58.86 38.00 h=-3.903 sit
+place TP_FileBox05 - at -62.00 38.02 h=-3.903 sit
+place Shelf_Empty_03 - at -59.79 37.59 h=-3.903 sit
+place Painting_05 - at -62.97 41.86 h=-2.703 sit yaw=270
+# derelict
+place "VG_DecorationPrefabBase_Closet Variant" - at -62.95 37.91 h=-9.903 sit yaw=270
+place Bed_Simple - at -57.77 38.72 h=-9.903 sit
+place VP_MovingBox02 - at -62.44 45.76 h=-9.903 sit yaw=180
+place "Balboa_DecorationPrefabBase_Trash Bag 1" - at -61.58 46.13 h=-9.903 sit yaw=180
+place Table_Common_01 - at -59.86 42.06 h=-9.903 sit yaw=90
+place Placeable_Chair_Basic - at -59.01 42.50 h=-9.903 sit yaw=271
+place WBottle_01 - at -59.71 42.11 h=-8.999 sit yaw=170
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -59.64 41.64 h=-8.999 sit yaw=93
+place "VG_DecorationPrefabBase_Plants_Destroyed_1 Variant" - at -58.00 45.91 h=-9.978 sit yaw=180
+place Placeable_Chair_Basic - at -61.86 37.85 h=-9.903 sit
+place TP_Moontown_Barrel02 - at -61.25 37.95 h=-9.903 sit
+place VP_MovingBox03 - at -62.47 44.31 h=-9.903 sit yaw=90
+place Shelf_Empty_02 - at -62.95 43.25 h=-9.903 sit yaw=90
+place Painting_05 - at -57.07 41.06 h=-8.703 sit yaw=90
+# derelict
+place "VG_DecorationPrefabBase_Closet Variant" - at -57.09 37.91 h=-6.903 sit yaw=90
+place Bed_Simple - at -61.82 38.27 h=-6.903 sit yaw=90
+place VP_MovingBox02 - at -62.29 45.94 h=-6.903 sit yaw=90
+place "Balboa_DecorationPrefabBase_Trash Bag 1" - at -57.37 38.61 h=-6.903 sit yaw=270
+place Placeable_Table_Square_Small - at -59.86 42.61 h=-6.903 sit yaw=90
+place WBottle_01 - at -60.21 42.59 h=-6.288 sit yaw=267
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -59.96 42.57 h=-6.288 sit yaw=91
+place "VG_DecorationPrefabBase_Plants_Destroyed_1 Variant" - at -62.44 44.50 h=-6.903 sit yaw=90
+place Regular_Chair - at -58.05 37.88 h=-6.903 sit yaw=270
+place TP_FileBox05 - at -59.40 38.02 h=-6.903 sit
+place Shelf_Empty_02 - at -57.09 41.11 h=-6.903 sit yaw=270
+place Painting_05 - at -57.07 44.86 h=-5.703 sit yaw=90
+# --- end of the furniture
 clearrooms
 save Overpass Shoal
