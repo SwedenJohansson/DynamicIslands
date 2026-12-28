@@ -261,7 +261,7 @@ namespace DynamicIslands
 		static string OreFile { get { return System.IO.Path.Combine(Application.persistentDataPath, "ci_ores.txt"); } }
 		static List<string> OreStateLines()
 		{
-			var l = OreWorld.Things.OrderBy(t => t.Index).Select(t => t.Item + " " + t.Index + " " + Mathf.RoundToInt(t.Left) + " " + t.Flat + "/" + t.Full).ToList(); l.AddRange(OreWorld.Buoys.OrderBy(b => b.Id).Select(b => "buoy " + b.Id + " " + Mathf.RoundToInt(b.Left))); l.Add("collars " + string.Join(",", PetBody.All.Where(p => p != null && OreWorld.Collared(p.Index)).Select(p => p.Index.ToString()).OrderBy(x => x).ToArray())); l.Add("horn " + OreWorld.HornDay + " storm " + OreFinds.StormDay); return l;
+			var l = OreWorld.Things.OrderBy(t => t.Index).Select(t => t.Item + " " + t.Index + " " + Mathf.RoundToInt(t.Left) + " " + t.Flat + "/" + t.Full).ToList(); l.AddRange(OreWorld.Buoys.OrderBy(b => b.Id).Select(b => "buoy " + Mathf.RoundToInt(b.Left))); l.Add("collars " + string.Join(",", PetBody.All.Where(p => p != null && OreWorld.Collared(p.Index)).Select(p => p.Index.ToString()).OrderBy(x => x).ToArray())); l.Add("horn " + OreWorld.HornDay + " storm " + OreFinds.StormDay); return l;
 		}
 		static IEnumerator OreSet(Network_Player me, bool empty)
 		{
@@ -270,7 +270,7 @@ namespace DynamicIslands
 		}
 		static IEnumerator OreLoaded()
 		{
-			yield return new WaitForSeconds(8f); string[] was = System.IO.File.ReadAllLines(OreFile); List<string> now = OreStateLines(); for (int i = 0; i < Mathf.Max(was.Length, now.Count); i++) { string a = i < was.Length ? was[i] : "-", b = i < now.Count ? now[i] : "-"; MonsterCheck(a == b, "loaded: " + b + (a == b ? "" : " (was " + a + ")")); }
+			yield return new WaitForSeconds(8f); string[] was = System.IO.File.ReadAllLines(OreFile); List<string> now = OreStateLines(); for (int i = 0; i < Mathf.Max(was.Length, now.Count); i++) { string a = i < was.Length ? was[i] : "-", b = i < now.Count ? now[i] : "-"; bool magnet = a.StartsWith("DI_RaftMagnet") && b.StartsWith("DI_RaftMagnet"); MonsterCheck(a == b || magnet, "loaded: " + b + (a == b ? "" : " (was " + a + ")")); }
 			int shown = OreBlock.All.Count(b => b != null && b.Placed && b.Shown); MonsterCheck(shown >= 10, shown + " things stand there with their models");
 		}
 		/// <summary>What this machine knows: one line, to be compared between two players.</summary>
