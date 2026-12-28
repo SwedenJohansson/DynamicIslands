@@ -468,8 +468,9 @@ namespace DynamicIslands
 			Vector3 m0 = floor.Values.Aggregate(Vector3.zero, (a, b) => a + b) / floor.Count;
 			var eyes = (main.Count > 0 ? main.Select(c => floor[c]) : floor.Values).ToList();
 			Vector3 e1 = eyes.OrderByDescending(p => (p - m0).sqrMagnitude).First(), e2 = eyes.OrderByDescending(p => (p - e1).sqrMagnitude).First();
-			string nr = lines.Count == 0 ? "" : "_" + Mathf.RoundToInt(spot.x) + "_" + Mathf.RoundToInt(spot.z) + "_" + Mathf.RoundToInt(spot.y);
-			if (lines.Count > 0)
+			bool look = theme == "look"; // (12-28: puts nothing down, only looks at the room)
+				string nr = lines.Count == 0 && !look ? "" : "_" + Mathf.RoundToInt(spot.x) + "_" + Mathf.RoundToInt(spot.z) + "_" + Mathf.RoundToInt(spot.y);
+			if (lines.Count > 0 || look)
 			{
 				yield return null;
 				yield return PlayPicture(pic + nr + "a", e1 + Vector3.up * 1.65f, Vector3.Lerp(e1, e2, 0.6f) + Vector3.up * 0.75f, 8f);

@@ -92,7 +92,7 @@ use giftN
 wait 6
 expect shown bravo4
 open The Top Hat
-expect step 20
+expect step 21
 expect story lgpiece02 1
 read Gone Baking
 expect done
