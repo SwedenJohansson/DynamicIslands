@@ -932,7 +932,7 @@ namespace DynamicIslands.Editor
 			if (!Complete) latest = null; else IslandCache.ReadPagesAhead();
 			// (a count that stops the game: which part of it, in a player's log too)
 			if (watch.Elapsed.TotalMilliseconds > 80) Debug.Log("[CUSTOM ISLANDS] Counting the quests took " + watch.Elapsed.TotalMilliseconds.ToString("F0") + " ms: caches written " + saved.ToString("F0") + ", files asked " + (asked - saved).ToString("F0") +
-				", counted " + (counted - asked).ToString("F0") + " (" + (toComeTook > 1 ? "islands to come " + toComeTook.ToString("F0") + ": " + CustomIslandSpawner.PoolTook : "list kept") + "), pages " + (watch.Elapsed.TotalMilliseconds - counted).ToString("F0") + (Complete ? "" : ", not all read yet") + (GC.CollectionCount(0) != cleared ? ", with the game's memory cleared meanwhile (" + (GC.GetTotalMemory(false) / 1048576L) + " MB in use)" : ""));
+				", counted " + (counted - asked).ToString("F0") + " (" + (toComeTook > 1 ? "islands to come " + toComeTook.ToString("F0") + ": " + CustomIslandSpawner.PoolTook : "list kept") + "; " + Laps + "), pages " + (watch.Elapsed.TotalMilliseconds - counted).ToString("F0") + (Complete ? "" : ", not all read yet") + (GC.CollectionCount(0) != cleared ? ", with the game's memory cleared meanwhile (" + (GC.GetTotalMemory(false) / 1048576L) + " MB in use)" : ""));
 			if (!Complete) return;
 			string text = Text(latest);
 			if (text == lastSent) return;
@@ -952,10 +952,16 @@ namespace DynamicIslands.Editor
 		internal static List<Quest> Latest { get { return latest != null && Time.unscaledTime - latestAt < 6f && Time.unscaledTime >= latestAt ? latest : null; } }
 
 		/// <summary>This machine's own count (the host's, the one it sends).</summary>
+		/// <summary>Where the last count's time went: the story, the islands that came, those to come, the further quests (the log).</summary>
+		internal static string Laps = "";
+
 		internal static List<Quest> CountHere()
 		{
 			var list = new List<Quest>();
 			Complete = true;
+			var lap = System.Diagnostics.Stopwatch.StartNew();
+			var took = new long[4];
+			long slowest = 0; string slow = "";
 			var counted = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 			WorldPlan plan = WorldDirector.Plan;
 			if (StoryChain.Active && StoryChain.Steps.Count > 0)
@@ -988,6 +994,7 @@ namespace DynamicIslands.Editor
 					list.Add(new Quest { Name = NameOf(at, r, r.Id), Group = r.Beside ? PlanStory : PlanIslands, Done = at.Concat(IslandWorldState.Islands.Where(x =>
 						string.IsNullOrEmpty(x.Rule) && string.Equals(x.HostName ?? x.Name, r.WhatArg, StringComparison.OrdinalIgnoreCase))).Any(e => QuestTracker.StepOf(e) >= steps) });
 				}
+			took[0] = lap.ElapsedMilliseconds; lap.Restart();
 			ILookup<string, IslandWorldState.Entry> byName = IslandWorldState.Islands.ToLookup(x => x.HostName, StringComparer.OrdinalIgnoreCase);
 			// Every other island with a quest that has come
 			foreach (IslandWorldState.Entry e in IslandWorldState.Islands)
@@ -999,6 +1006,7 @@ namespace DynamicIslands.Editor
 				List<IslandWorldState.Entry> same = byName[e.HostName].ToList();
 				list.Add(new Quest { Name = Behaviours.IslandTitle(e) + (q.Quest.Length > 0 ? " \u2013 " + q.Quest : ""), Group = same.Any(QuestBook.IsMainIsland) ? PlanStory : Met, Done = same.Any(x => QuestTracker.StepOf(x) >= q.Steps) });
 			}
+			took[1] = lap.ElapsedMilliseconds; lap.Restart();
 			// The islands this world takes part with while sailing that have a quest and haven't come yet (ROADMAP CT9 - the user,
 			// 2026-10-06: 47 islands ticked, the journal said 1/12: only the plan's and the islands that had come were counted)
 			if (CustomIslandSpawner.Enabled && (plan == null || plan.Random))
@@ -1029,6 +1037,7 @@ namespace DynamicIslands.Editor
 					list.Add(new Quest { Name = title + (q.Quest.Length > 0 ? " – " + q.Quest : ""), Group = ToCome });
 				}
 			}
+			took[2] = lap.ElapsedMilliseconds; lap.Restart();
 			// The islands' further quests (ROADMAP LM4), each on its own line
 			var further = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 			foreach (IslandWorldState.Entry e in IslandWorldState.Islands)
@@ -1038,6 +1047,7 @@ namespace DynamicIslands.Editor
 				if (count < 2) continue;
 				// (read ahead while the island is still here; one that isn't: counted once its file has been read, a moment later)
 				if (!IslandCache.InfoReady(e.Name) && e.Root == null) { Complete = false; continue; }
+				long before = lap.ElapsedMilliseconds;
 				List<IslandWorldState.Entry> same = byName[e.HostName].ToList();
 				for (int n = 1; n < count; n++)
 				{
@@ -1046,7 +1056,10 @@ namespace DynamicIslands.Editor
 					int qn = n;
 					list.Add(new Quest { Name = Behaviours.IslandTitle(e) + " \u2013 " + (q.Title.Length > 0 ? q.Title : "quest " + (n + 1)), Group = same.Any(QuestBook.IsMainIsland) ? PlanStory : Met, Done = same.Any(x => QuestTracker.IsDone(x, qn)) });
 				}
+				if (lap.ElapsedMilliseconds - before > slowest) { slowest = lap.ElapsedMilliseconds - before; slow = e.Name + (e.Root != null ? " (here)" : " (gone)"); }
 			}
+			took[3] = lap.ElapsedMilliseconds;
+			Laps = "story " + took[0] + ", came " + took[1] + ", to come " + took[2] + ", further " + took[3] + (slow.Length > 0 ? " (" + slow + " " + slowest + ")" : "");
 			return list;
 		}
 
