@@ -557,6 +557,57 @@ namespace DynamicIslands.Editor
 		/// (3.6.4 stutters). Library installs and Tidy up call Forget, so their files are seen at once.</summary>
 		static float Recheck { get { return DynamicIslands.InEditor() ? 2f : 15f; } }
 
+		/// <summary>What is kept of an island file (also made on a worker: InfoReady).</summary>
+		static Info Made(IslandFile f, DateTime t)
+		{
+			var info = new Info { Time = t, Props = f.Props, Zones = f.Objects.Where(o => o.Name == ContentCatalog.TriggerZone).Select(o => ObjectProps.Get(o.Props, ObjectProps.ZoneId)).ToList() };
+			info.Signals = f.Objects.Select(o => o.Props).Concat(new[] { f.Props }).Where(p => p != null)
+				.SelectMany(p => p.Where(kv => kv.Key.StartsWith(BehaviourProps.EventPrefix) || kv.Key.StartsWith(BehaviourProps.ElsePrefix)))
+				.SelectMany(kv => ObjAction.ParseLines(kv.Value)).Where(a => a.Verb == "signal" && a.Arg.Trim().Length > 0)
+				.Select(a => a.Arg.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+			info.Notes = NotesIn(f);
+			info.NoteTexts = info.Notes.ToDictionary(i => i, i => new KeyValuePair<string, string>(ObjectProps.Get(f.Objects[i].Props, ObjectProps.NoteTitle).Trim(), ObjectProps.Get(f.Objects[i].Props, ObjectProps.NoteText).Trim()));
+			info.EventPages = EventPagesIn(f);
+			// (and what those pages say: the quest book's preview shows them)
+			Func<int, IDictionary<string, string>, IEnumerable<KeyValuePair<string, string>>> journalText = (i, p) => p == null ? Enumerable.Empty<KeyValuePair<string, string>>() : p
+				.Where(kv => kv.Key.StartsWith(BehaviourProps.EventPrefix) || kv.Key.StartsWith(BehaviourProps.ElsePrefix))
+				.SelectMany(kv => ObjAction.ParseLines(kv.Value)).Where(a => a.Verb == "journal" && a.Target.Length > 0)
+				.Select(a => new KeyValuePair<string, string>(i + ":" + a.Target, (a.Arg ?? "").Replace("\\n", "\n")));
+			info.EventPageTexts = new Dictionary<string, string>();
+			foreach (KeyValuePair<string, string> kv in Enumerable.Range(0, f.Objects.Count).SelectMany(i => journalText(i, f.Objects[i].Props)).Concat(journalText(Behaviours.IslandIndex, f.Props)))
+				if (!info.EventPageTexts.ContainsKey(kv.Key)) info.EventPageTexts[kv.Key] = kv.Value;
+			info.Needs = StoryNeeds.FromFile(f);
+			return info;
+		}
+
+		static readonly Dictionary<string, System.Threading.Tasks.Task<Info>> coming = new Dictionary<string, System.Threading.Tasks.Task<Info>>(StringComparer.OrdinalIgnoreCase);
+
+		/// <summary>Whether what is kept of this island's file is there: not yet - it is read on a worker, two files at a time.
+		/// The quest count asked each island's further quests, and the file of one just left behind was read whole in that
+		/// frame (0.4-1.2 s for a big storyline island, 12-28). A missing or broken file counts as there: Get says so.</summary>
+		internal static bool InfoReady(string name)
+		{
+			if (string.IsNullOrEmpty(name)) return true;
+			System.Threading.Tasks.Task<Info> t;
+			if (coming.TryGetValue(name, out t))
+			{
+				if (!t.IsCompleted) return false;
+				coming.Remove(name);
+				// (Get still looks at the file's time first: it may have been saved meanwhile)
+				if (t.Status == System.Threading.Tasks.TaskStatus.RanToCompletion && t.Result != null && !cache.ContainsKey(name)) { t.Result.CheckedAt = -100f; cache[name] = t.Result; }
+				return true;
+			}
+			if (cache.ContainsKey(name) || none.ContainsKey(name) || broken.ContainsKey(name)) return true;
+			if (coming.Count >= 2) return false;
+			string path = IslandSpawner.PathFor(name);
+			coming[name] = System.Threading.Tasks.Task.Run(() =>
+			{
+				try { DateTime at = File.GetLastWriteTimeUtc(path); return File.Exists(path) ? Made(IslandFile.LoadOffThread(path), at) : null; }
+				catch { return null; }
+			});
+			return false;
+		}
+
 		static Info Get(string name)
 		{
 			if (string.IsNullOrEmpty(name)) return null;
@@ -580,23 +631,7 @@ namespace DynamicIslands.Editor
 				IslandFile f;
 				try { f = IslandFile.Load(path); }
 				catch (Exception e) { broken[name] = t; none[name] = Time.unscaledTime; Debug.LogWarning("[CUSTOM ISLANDS] Could not read island '" + name + "' (not read again until it changes): " + e.Message); return null; }
-				info = new Info { Time = t, Props = f.Props, Zones = f.Objects.Where(o => o.Name == ContentCatalog.TriggerZone).Select(o => ObjectProps.Get(o.Props, ObjectProps.ZoneId)).ToList() };
-				info.Signals = f.Objects.Select(o => o.Props).Concat(new[] { f.Props }).Where(p => p != null)
-					.SelectMany(p => p.Where(kv => kv.Key.StartsWith(BehaviourProps.EventPrefix) || kv.Key.StartsWith(BehaviourProps.ElsePrefix)))
-					.SelectMany(kv => ObjAction.ParseLines(kv.Value)).Where(a => a.Verb == "signal" && a.Arg.Trim().Length > 0)
-					.Select(a => a.Arg.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
-				info.Notes = NotesIn(f);
-				info.NoteTexts = info.Notes.ToDictionary(i => i, i => new KeyValuePair<string, string>(ObjectProps.Get(f.Objects[i].Props, ObjectProps.NoteTitle).Trim(), ObjectProps.Get(f.Objects[i].Props, ObjectProps.NoteText).Trim()));
-				info.EventPages = EventPagesIn(f);
-				// (and what those pages say: the quest book's preview shows them)
-				Func<int, IDictionary<string, string>, IEnumerable<KeyValuePair<string, string>>> journalText = (i, p) => p == null ? Enumerable.Empty<KeyValuePair<string, string>>() : p
-					.Where(kv => kv.Key.StartsWith(BehaviourProps.EventPrefix) || kv.Key.StartsWith(BehaviourProps.ElsePrefix))
-					.SelectMany(kv => ObjAction.ParseLines(kv.Value)).Where(a => a.Verb == "journal" && a.Target.Length > 0)
-					.Select(a => new KeyValuePair<string, string>(i + ":" + a.Target, (a.Arg ?? "").Replace("\\n", "\n")));
-				info.EventPageTexts = new Dictionary<string, string>();
-				foreach (KeyValuePair<string, string> kv in Enumerable.Range(0, f.Objects.Count).SelectMany(i => journalText(i, f.Objects[i].Props)).Concat(journalText(Behaviours.IslandIndex, f.Props)))
-					if (!info.EventPageTexts.ContainsKey(kv.Key)) info.EventPageTexts[kv.Key] = kv.Value;
-				info.Needs = StoryNeeds.FromFile(f);
+				info = Made(f, t);
 				info.CheckedAt = Time.unscaledTime;
 				cache[name] = info;
 				return info;

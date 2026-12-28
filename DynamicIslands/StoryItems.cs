@@ -1035,6 +1035,8 @@ namespace DynamicIslands.Editor
 				if (e.Failed || !further.Add(e.HostName)) continue;
 				int count = IslandCache.QuestLineOf(e).Quests;
 				if (count < 2) continue;
+				// (read ahead while the island is still here; one that isn't: counted once its file has been read, a moment later)
+				if (!IslandCache.InfoReady(e.Name) && e.Root == null) { Complete = false; continue; }
 				List<IslandWorldState.Entry> same = byName[e.HostName].ToList();
 				for (int n = 1; n < count; n++)
 				{
