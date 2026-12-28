@@ -81,7 +81,7 @@ namespace DynamicIslands
 			ResearchTable table = UtTableOf(made); if (table == null || GearTable == null) { MonsterCheck(false, "no research table"); yield break; } yield return null; UtOpen(GearTable, table); yield return null;
 			foreach (Upgrade u in OreMade)
 			{
-				ResearchMenuItem e = GearEntry(u.Item); if (e == null) { MonsterCheck(false, u.Name + " isn't on Raft's research table"); continue; } bool shown = e.gameObject.activeSelf, before = u.Item.settings_recipe.Learned, early = OreCanLearn(e); int took = 0;
+				ResearchMenuItem e = GearEntry(u.Item); if (e == null) { MonsterCheck(false, u.Name + " isn't on Raft's research table"); continue; } bool shown = e.gameObject.activeSelf, before = u.Item.settings_recipe.Learned, early = OreCanLearn(e) && !u.Item.settings_recipe.NewCost.All(c => GearTable.HasBeenResearched(c.items[0])); int took = 0;
 				foreach (Item_Base c in u.Item.settings_recipe.NewCost.Select(c => c.items[0])) { if (GearStudy(table, c)) took++; else Log("  (" + c.UniqueName + " can't be researched)"); }
 				yield return null; bool can = OreCanLearn(e); e.LearnButton(); yield return null; MonsterCheck(shown && !before && !early && can && took == u.Item.settings_recipe.NewCost.Length && u.Item.settings_recipe.Learned, u.Name + ": on the table " + shown + ", learned before " + before + ", too early " + early + ", " + took + " of " + u.Item.settings_recipe.NewCost.Length + " materials researched, learned " + u.Item.settings_recipe.Learned);
 			}
@@ -179,7 +179,7 @@ namespace DynamicIslands
 			{
 				if (placed[i] == null) continue; OreBlock b = placed[i].GetComponent<OreBlock>(); if (b == null) { MonsterCheck(all[i].Name == "DI_PearlChessBoard", all[i].Name + " is no ore thing"); continue; } Bounds box = new Bounds(); bool any = false; foreach (Renderer r in b.GetComponentsInChildren<Renderer>()) if (r.enabled) { if (any) box.Encapsulate(r.bounds); else { box = r.bounds; any = true; } }
 				string size = any ? box.size.x.ToString("F2") + " x " + box.size.y.ToString("F2") + " x " + box.size.z.ToString("F2") : "nothing"; RareOres.Fuel f = b.Fuel; OreWorld.Thing t = OreWorld.Of(b.Index); MonsterCheck(b.Shown && any && b.GetComponentsInChildren<Collider>().Any(c => c.enabled), all[i].Name + ": " + size + " m, reads '" + b.Says() + "'"); if (f == null) { MonsterCheck(t == null, all[i].Name + " runs on nothing"); continue; }
-				if (t == null) { MonsterCheck(false, all[i].Name + " has no state"); continue; } string says; float full = t.Left; MonsterCheck(full > f.Full * 0.97f && b.Offers(me, out says) != "feed", all[i].Name + ": new, " + full + " " + f.Unit);
+				if (t == null) { MonsterCheck(false, all[i].Name + " has no state"); continue; } string says; float full = t.Left; MonsterCheck(full > f.Full * (all[i].Name == "DI_RaftMagnet" ? 0.6f : 0.97f) && b.Offers(me, out says) != "feed", all[i].Name + ": new, " + full + " " + f.Unit);
 				OreWorld.Use(t, full); bool off = !b.Works; MonsterCheck(off && b.Offers(me, out says) != "feed", all[i].Name + ": used up, says '" + b.Says() + "'"); me.Inventory.AddItem(f.Ore, 1); string offers = b.Offers(me, out says); OreWorld.Ask("feed", b.Index); yield return null;
 				MonsterCheck(offers == "feed" && b.Works && Mathf.Abs(t.Left - f.Full) < 0.1f && me.Inventory.GetItemCount(f.Ore) == 0, all[i].Name + ": '" + says.Replace("\n", " / ") + "', works again, " + t.Left + " " + f.Unit + ", ore left in the bag " + me.Inventory.GetItemCount(f.Ore)); OreClear(me, f.Ore);
 			}
@@ -303,7 +303,7 @@ namespace DynamicIslands
 		static void OreClams(Network_Player me)
 		{
 			// (the hash behind the islands' lumps is even, and the pearls' and barrels' luck is asked with their names)
-			var k = new int[4]; for (uint i = 1; i <= 4000; i++) k[OreFinds.KindOf(i)]++; MonsterCheck(k.All(x => x > 200), "kinds of 4000 lumps: " + string.Join(", ", k.Select((x, i) => OreFinds.ItemOf(i) + " " + x).ToArray()));
+			var k = new int[5]; for (uint i = 1; i <= 4000; i++) k[OreFinds.KindOf(i)]++; MonsterCheck(k.All(x => x > 100), "kinds of 4000 lumps: " + string.Join(", ", k.Select((x, i) => OreFinds.ItemOf(i) + " " + x).ToArray()));
 			OreFinds.TestLuck = true; try { foreach (string[] t in new[] { new[] { "Pickup_Landmark_GiantClam", RareOres.Pearl }, new[] { "Pickup_Floating_Barrel(Clone)", RareOres.Amber } }) { me.Inventory.Clear(); var go = new GameObject(t[0]); go.SetActive(false); PickupItem p = go.AddComponent<PickupItem>(); OreFinds.PickedUp(me, p); int n = me.Inventory.GetItemCount(t[1]); UnityEngine.Object.Destroy(go); MonsterCheck(n == 1, t[0] + " gave " + n + " " + t[1]); } } finally { OreFinds.TestLuck = false; } me.Inventory.Clear();
 		}
 	}

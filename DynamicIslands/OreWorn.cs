@@ -111,14 +111,16 @@ namespace DynamicIslands.Editor
 	/// counts what it has brought in. One works at a time: the oldest.</summary>
 	public static class OreMagnet
 	{
-		public const float Reach = 12f, Pull = 0.9f, Counts = 3.2f; internal static uint Working; static float look; static Transform at; static readonly HashSet<uint> brought = new HashSet<uint>(); static readonly List<Transform> near = new List<Transform>(); static OreWorld.Thing thing;
+		public const float Reach = 12f, Pull = 0.9f, Counts = 3.2f, Carry = 2.2f; static Vector3 was; internal static uint Working; static float look; static Transform at; static readonly HashSet<uint> brought = new HashSet<uint>(); static readonly List<Transform> near = new List<Transform>(); static OreWorld.Thing thing;
 		/// <summary>Tests: what it moves now.</summary>
 		public static int Moving { get { return near.Count; } }
 		internal static void Reset() { Working = 0; at = null; brought.Clear(); near.Clear(); thing = null; }
 		internal static void Tick()
 		{
-			if (Time.time >= look) { look = Time.time + 0.4f; Look(); } if (at == null || near.Count == 0) return; Vector3 to = at.position; float step = Pull * Mathf.Min(Time.deltaTime, 0.1f);
-			foreach (Transform t in near) { if (t == null) continue; Vector3 d = to - t.position; d.y = 0f; float l = d.magnitude; if (l < 1.2f) continue; t.position += d / l * Mathf.Min(step * Mathf.Lerp(1f, 0.45f, l / Reach), l); }
+			if (Time.time >= look) { look = Time.time + 0.4f; Look(); } if (at == null) return; Vector3 to = at.position, along = to - was; was = to; if (near.Count == 0) return;
+			// (what it has hold of also comes along with the raft, or a drifting raft leaves it behind; not at full sail)
+			along.y = 0f; along = along.sqrMagnitude > 9f ? Vector3.zero : Vector3.ClampMagnitude(along, Carry * Mathf.Min(Time.deltaTime, 0.1f)); float step = Pull * Mathf.Min(Time.deltaTime, 0.1f);
+			foreach (Transform t in near) { if (t == null) continue; Vector3 d = to - t.position; d.y = 0f; float l = d.magnitude; if (l < Reach) t.position += along; if (l < 1.2f) continue; t.position += d / l * Mathf.Min(step * Mathf.Lerp(1f, 0.45f, l / Reach), l); }
 		}
 		static void Look()
 		{
