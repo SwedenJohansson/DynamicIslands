@@ -215,7 +215,7 @@ namespace DynamicIslands
 		}
 
 		/// <summary>How far round a bone belongs to an arm or a leg (0: neither).</summary>
-		static float UmoLimb(string bone) { return bone.StartsWith("DEF-upper_arm", StringComparison.Ordinal) || bone.StartsWith("DEF-forearm", StringComparison.Ordinal) ? 0.1f : bone.StartsWith("DEF-thigh_02", StringComparison.Ordinal) || bone.StartsWith("DEF-shin", StringComparison.Ordinal) || bone.StartsWith("DEF-foot", StringComparison.Ordinal) || bone.StartsWith("DEF-toe", StringComparison.Ordinal) ? 0.14f : 0f; }
+		static float UmoLimb(string bone) { return bone.StartsWith("DEF-upper_arm", StringComparison.Ordinal) || bone.StartsWith("DEF-forearm", StringComparison.Ordinal) ? 0.1f : bone.StartsWith("DEF-thigh_02", StringComparison.Ordinal) || bone.StartsWith("DEF-shin", StringComparison.Ordinal) || bone.StartsWith("DEF-foot", StringComparison.Ordinal) || bone.StartsWith("DEF-toe", StringComparison.Ordinal) ? 0.12f : 0f; }
 
 		/// <summary>A bent mesh as it stands now, in the world.</summary>
 		static int[] UmoSkin(SkinnedMeshRenderer r, out Vector3[] points) { var m = new Mesh(); r.BakeMesh(m, true); Matrix4x4 to = r.transform.localToWorldMatrix; points = m.vertices.Select(p => to.MultiplyPoint3x4(p)).ToArray(); int[] t = m.triangles; UnityEngine.Object.Destroy(m); return t; }
@@ -223,7 +223,7 @@ namespace DynamicIslands
 		/// <summary>How far a surface reaches round a bone: its triangles sampled every 6 mm, the furthest in each direction and stretch.</summary>
 		static string UmoShape(Vector3[] p, int[] tris, Transform bone, float limit)
 		{
-			const int R = UpgradeSculptBodies.Round, A = UpgradeSculptBodies.Along; var far = new float[R * A]; Vector3 at = bone.position, x = bone.right, y = bone.up, z = bone.forward; float reach = limit + UpgradeSculptBodies.From + UpgradeSculptBodies.Step * A + 0.1f;
+			const int R = UpgradeSculptBodies.Round, A = UpgradeSculptBodies.Along; var far = new float[R * A]; Vector3 at = bone.position, x = bone.up, y = bone.right, z = bone.forward; float reach = limit + UpgradeSculptBodies.From + UpgradeSculptBodies.Step * A + 0.1f;
 			for (int i = 0; i < tris.Length; i += 3)
 			{
 				Vector3 a = p[tris[i]] - at, b = p[tris[i + 1]] - at, c = p[tris[i + 2]] - at; if (a.sqrMagnitude > reach * reach && b.sqrMagnitude > reach * reach && c.sqrMagnitude > reach * reach) continue;

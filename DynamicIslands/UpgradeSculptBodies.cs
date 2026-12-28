@@ -24,8 +24,8 @@ namespace DynamicIslands.Editor
 		};
 
 		// ---- how far everybody's arms and legs reach round their bones: ours is pushed out where somebody's reach further than hers
-		public const int Round = 16, Along = 12; public const float From = -0.08f, Step = 0.03f, Unit = 0.0025f; const string Digits = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
-		/// <summary>"Whose|bone": the furthest skin or cloth in each direction round the bone (16), every 3 cm along it (12), in steps of 2.5 mm; 0 = nothing there. CIUpgradeModels measure sets and writes them.</summary>
+		public const int Round = 16, Along = 16; public const float From = -0.30f, Step = 0.03f, Unit = 0.0025f; const string Digits = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+		/// <summary>"Whose|bone": the furthest skin or cloth in each direction round the bone (16), every 3 cm along it (16; an arm or a leg runs along its bone's X, not its Y), in steps of 2.5 mm; 0 = nothing there. CIUpgradeModels measure sets and writes them.</summary>
 		public static readonly Dictionary<string, string> Shapes = UpgradeSculptShapes.All;
 		/// <summary>Whose clothes a mesh is: the end of its name (Armor_Leather_Boots_Scientist).</summary>
 		public static string Whose(Mesh raft) { string n = raft.name.Replace(" Instance", ""); return n.Substring(n.LastIndexOf('_') + 1); }
@@ -93,7 +93,7 @@ namespace DynamicIslands.Editor
 			for (int i = 0; i < carry.Length && b.Bones.Count > 1; i++)
 			{
 				Transform bone = no[i] >= 0 && no[i] < bones.Length ? bones[no[i]] : null; string h, t2; if (bone == null || no[i] >= bind.Length || !Shapes.TryGetValue("Female|" + bone.name, out h) || !Shapes.TryGetValue(whose + "|" + bone.name, out t2) || whose == "Female") continue;
-				Matrix4x4 lies = bind[no[i]].inverse; limbs[i] = new Limb { At = lies.MultiplyPoint3x4(Vector3.zero), X = lies.MultiplyVector(Vector3.right).normalized, Y = lies.MultiplyVector(Vector3.up).normalized, Z = lies.MultiplyVector(Vector3.forward).normalized, Hers = h, Theirs = Wider(t2) }; same = false;
+				Matrix4x4 lies = bind[no[i]].inverse; limbs[i] = new Limb { At = lies.MultiplyPoint3x4(Vector3.zero), X = lies.MultiplyVector(Vector3.up).normalized, Y = lies.MultiplyVector(Vector3.right).normalized, Z = lies.MultiplyVector(Vector3.forward).normalized, Hers = h, Theirs = Wider(t2) }; same = false;
 			}
 			foreach (Matrix4x4 c in carry) for (int e = 0; e < 16; e++) if (Mathf.Abs(c[e] - Matrix4x4.identity[e]) > 0.001f) same = false;
 			// (her box carried over: how much larger than that is this one? Never smaller: the body under it is not)
