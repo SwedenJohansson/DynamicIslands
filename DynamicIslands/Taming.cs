@@ -431,7 +431,13 @@ namespace DynamicIslands.Editor
 			if (g == null || !g.enabled) { ai.transform.position = at + Vector3.up * 0.05f; return true; }
 			UnityEngine.AI.NavMeshHit h;
 			if (!UnityEngine.AI.NavMesh.SamplePosition(at, out h, 1.5f, new UnityEngine.AI.NavMeshQueryFilter { agentTypeID = g.agentTypeID, areaMask = UnityEngine.AI.NavMesh.AllAreas })) return false;
-			return g.Warp(h.position);
+			// (12-28: on Supper for Eight a warp said yes five times and the goat stood where it was: switched off and on, the agent
+			// starts from the new place)
+			g.enabled = false;
+			ai.transform.position = h.position;
+			g.enabled = true;
+			g.Warp(h.position);
+			return Flat(ai.transform.position - h.position).magnitude < 1f;
 		}
 
 		/// <summary>Host: an animal walks straight at its player, so rocks or a fence can hold it (12-28: a goat between three
@@ -455,6 +461,7 @@ namespace DynamicIslands.Editor
 				if (d < 3f || d > 8f || d > away - 1f || Mathf.Abs(t.Trail[i].y - me.y) > 4f) continue;
 				if (!Put(ai, t.Trail[i])) continue;
 				Freed++;
+				Debug.Log("[CUSTOM ISLANDS] Taming: from " + a.ToString("F1") + " to " + ai.transform.position.ToString("F1"));
 				Debug.Log("[CUSTOM ISLANDS] Taming: a tamed animal of '" + t.E.HostName + "' got nowhere " + away.ToString("F1") + " m behind its player: it comes on along their way");
 				break;
 			}
