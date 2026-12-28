@@ -493,6 +493,8 @@ namespace DynamicIslands
 			catch (Exception e) { TickError("Blueprint barrels", e); }
 			try { Editor.ChessGames.Tick(); }
 			catch (Exception e) { TickError("Chess", e); }
+			try { Editor.PetWorld.Tick(); }
+			catch (Exception e) { TickError("Animals of the raft", e); }
 			try { WorldRandomizer.Tick(); ScrambledBlueprints.Tick(); }
 			catch (Exception e) { TickError("World randomizer", e); }
 			try { Editor.ExtraUpgrades.Tick(); }

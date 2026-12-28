@@ -1796,6 +1796,50 @@ Walking monsters keep to the land, but a giant crab placed on the sea floor walk
 a **defeat** quest step takes their names as they stand in the table. Players with an older version of the mod see such an island without
 them. In a Peaceful world they walk about and leave players alone, like Raft's animals.
 
+#### Animals that live on your raft
+
+Ten animals (new; under **NEW** in the browser) can live on the raft: a dog, a cat, a rabbit, a duck, a parrot, a raccoon, a penguin, an otter,
+a tortoise and a piglet. On an island they are wild and harmless.
+
+1. **Get one.** Catch it with Raft's net launcher, carry it to the raft and put it down, like a goat. Or find one in a **basket** (a chest or a
+   reward): put the basket down on the raft and the animal climbs out. It is tame at once. While you carry it you can give it a name, as Raft does.
+2. **Let it walk.** It needs no fence and no leash. It walks where there is floor at the height it stands on, and never over the edge, into a
+   hole, on stairs or a ladder, so animals on different floors stay there. Take the floor away under one and it drops to the floor below, or steps to
+   the nearest floor. At night they sleep.
+3. **Feed it.** Build a **meat tray** or a **greens tray** (4 planks, 4 plastic, 2 nails, known from the start, under food and water), take food in your hand and use
+   the tray: it holds ten pieces. The meat tray takes any meat or fish, raw or cooked, the monsters' too. The greens tray takes
+   vegetables, fruit and mushrooms. Rabbits, ducks and piglets eat grown grass from Raft's grass plots instead, like goats and llamas. Grass grows back in five minutes, so one plot feeds about four of them. An animal eats about once a day and
+   looks only on its own floor.
+
+**A hungry animal** has a sign with its food over it, gives nothing and has no young. A day later it dies. You are told when it
+gets hungry and again before it dies. No time passes for them while the world is closed.
+
+A world with such animals opens without the mod too: chickens stand in their places, and the trays and baskets are gone.
+
+| Animal | Eats from | While it is fed | When it is killed |
+|---|---|---|---|
+| **Dog** | meat tray | Your hunger and thirst rise slowly, up to half, within 4 m of it. Barks at monsters and wild beasts that come near | 1 leather |
+| **Cat** | meat tray | Gulls leave the crops within 8 m of it alone. A small raw fish now and then | 1 leather |
+| **Rabbit** | grass plot | Has young twice as fast as the others | 2 raw meat, 1 leather |
+| **Duck** | grass plot | An egg or a feather about every day | 1 raw meat, 2 feathers |
+| **Parrot** | greens tray | Calls when the shark comes for the raft, a few seconds before it bites. A feather now and then | 2 feathers |
+| **Raccoon** | both trays | Every few hours a plank, plastic, a palm leaf or scrap | 1 leather |
+| **Penguin** | meat tray | A raw fish a day | 1 raw meat |
+| **Otter** | meat tray | Seaweed, now and then a giant clam | 1 leather |
+| **Tortoise** | greens tray | Your health rises slowly within 4 m of it | 1 raw meat |
+| **Piglet** | grass plot | Dirt, now and then a mushroom | 3 raw meat |
+
+What they bring lies on the floor beside them; at most three things of one kind of animal lie there, then it waits until you pick one up. Two dogs do no more than one.
+
+**Young:** two fed, grown animals of a kind on the same floor have a young one after about two days (rabbits one). It is half as big and grown a day later. None
+are born when there are eight of the kind or thirty animals in all on the raft; you can still catch more. Too many? Three hits with any weapon kill one.
+
+For island makers: a wild one is placed like any creature, in a recipe `place Creature_Dog`, `Creature_Cat`, `Creature_Rabbit`, `Creature_Duck`, `Creature_Parrot`,
+`Creature_Raccoon`, `Creature_Penguin`, `Creature_Otter`, `Creature_Tortoise`, `Creature_Piglet`. The baskets are items (`DI_BasketDog` and so on) for chests, trades and
+quest rewards. Give players a net launcher before the first one they should catch.
+
+#### Placing creatures
+
 **Angler fish swim rounds** around their spot, through the open water near it (in Raft they follow a route of their
 island's; here the mod lays one out in a ring around the spot, clear of the ground and of objects). Give them room:
 a spot a few metres from walls and the sea floor, in water deeper than they are long.
@@ -4937,7 +4981,7 @@ planned to change.
 - **Raft's own Join World list is empty** in this Raft version: join friends through Steam ("Join Game").
 - **Levels, the place a player stood and private storages belong to a Steam account**: Raft knows players by their
   Steam id. A player who comes back with another Steam account starts over there.
-- **Raft has no pets**: "catchable" animals are Raft's domestic ones (chicken, goat, llama), caught with the net launcher.
+- **Catchable animals** are Raft's domestic ones (chicken, goat, llama) and the mod's ten for the raft (5.1), caught with the net launcher.
 - **Story items live with the crew, not in Raft's inventory** (in the journal, or for the main story in Raft's
   notebook's Found items, which the mod builds again each time - nothing of it is in Raft's save). Raft's items are a
   fixed list; a new item would break the save for anyone who opens the world without the mod.

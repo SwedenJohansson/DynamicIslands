@@ -1,0 +1,158 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using HarmonyLib;
+using RaftModLoader;
+using UnityEngine;
+using DynamicIslands.Editor;
+
+namespace DynamicIslands
+{
+	/// <summary>More of CIPets: caught on an island, carried and named; the night; what the cat, the parrot and the dog do.</summary>
+	public static partial class DevTests
+	{
+		const string PetIsland = "Animal Meadow";
+
+		/// <summary>Each kind on the island: wild and strolling, netted, carried, named, put down on the raft: tame, at home there, with its name.</summary>
+		static IEnumerator PtCatch(Network_Player me, PetKind only)
+		{
+			bool here = false; yield return MonsterMeadow(PetIsland, b => here = b); if (!here) yield break; IslandWorldState.Entry e = monsterEntry; bool ok = true; yield return new WaitForSeconds(2f);
+			foreach (PetKind k in PetKinds.All)
+			{
+				if (!k.Made || only != null && k != only) continue; PetBody b = PetBody.All.FirstOrDefault(x => x != null && !x.Dead && !x.Tame && x.Kind == k); if (b == null) { Check(ref ok, false, "  no wild " + k.Label + " on the island"); continue; }
+				PutPlayerNear(b.transform, 3f); yield return new WaitForSeconds(1f); for (float t = 0f; t < 30f && b != null && (b.Holder == null || b.Skin == null); t += Time.deltaTime) yield return null; if (b == null || b.Holder == null) { Check(ref ok, false, "  the wild " + k.Label + " got no model"); continue; } Vector3 from = b.transform.position; float far = 0f, high = 0f, top = 0f; string moods = ""; Vector3 last = from; float since = 0f; for (float t = 0f; t < 12f; t += Time.deltaTime) { yield return null; if (b == null) break; since += Time.deltaTime; if (since >= 0.5f) { top = Mathf.Max(top, (b.transform.position - last).magnitude / since); last = b.transform.position; since = 0f; } far = Mathf.Max(far, (b.transform.position - from).magnitude); high = Mathf.Max(high, Mathf.Abs(b.Holder.position.y - b.transform.position.y)); if (!moods.Contains(b.Mood.ToString())) moods += (moods.Length > 0 ? ", " : "") + b.Mood; }
+				if (b == null) { Check(ref ok, false, "  the wild " + k.Label + " is gone"); continue; } yield return new WaitForEndOfFrame(); PtLook("wild_" + k.Name, b);
+				if (b.Ai.captureScript == null || !b.Ai.captureScript.IsCapturable) { Check(ref ok, false, "  the " + k.Label + " can't be caught"); continue; }
+				b.Ai.captureScript.IsCaptured = true; yield return new WaitForSeconds(1.5f); bool caught = b != null && b.Caught; yield return new WaitForEndOfFrame(); if (b != null) PtLook("net_" + k.Name, b);
+				if (b == null) { Check(ref ok, false, "  the " + k.Label + " is gone in the net"); continue; }
+				PutPlayerNear(b.transform); b.Ai.carryScript.OnStartCarry(me); for (float t = 0f; t < 10f && b != null && !b.Carried; t += Time.deltaTime) yield return null; bool carried = b != null && b.Carried; yield return new WaitForSeconds(1f); if (b == null) { Check(ref ok, false, "  the " + k.Label + " is gone when carried"); continue; }
+				float off = (b.Holder.position - me.transform.position).magnitude; string name = k.Name == "Dog" ? "Rex" : k.Name + "y"; b.Ai.nameTag.SetTextNetworked(name); yield return new WaitForEndOfFrame(); Camera cam = Camera.main; if (cam != null) PtShot("carry_" + k.Name, cam.transform.position, cam.transform.position + cam.transform.forward, cam.fieldOfView);
+				PetFloor.Clear(); List<Vector3> spots = PtSpots(0, 0.3f, 0.6f); if (spots.Count > 0) { PlayerMove.To(me, PetBody.Pivot.TransformPoint(spots[(k.Index * 5 + 2) % spots.Count] + Vector3.up * 1.2f)); KeepAlive(me); } for (float t = 0f; t < 8f && !me.PersonController.HasRaftAsParent; t += Time.deltaTime) yield return null; bool stood = me.PersonController.HasRaftAsParent; yield return new WaitForSeconds(1.5f);
+				bool kept = b != null && b.Carried; if (b != null) b.Ai.carryScript.OnStopCarry(me, false); for (float t = 0f; t < 12f && b != null && !b.OnRaft; t += Time.deltaTime) yield return null; yield return new WaitForSeconds(2f); if (b == null) { Check(ref ok, false, "  the " + k.Label + " is gone after it was put down"); continue; }
+				Check(ref ok, (far > 0.2f || k.Name == "Tortoise") && top < k.Run * 1.5f + 0.2f, "  the wild " + k.Label + " strolls " + far.ToString("F1") + " m in 12 s, at most " + top.ToString("F1") + " m/s (its own running: " + k.Run.ToString("F1") + "; " + moods + "), its body " + high.ToString("F2") + " m from where Raft has it"); Check(ref ok, caught && carried && kept && off < 2.5f, "  netted " + caught + ", carried " + carried + " " + off.ToString("F1") + " m from me, all the way " + kept);
+				Check(ref ok, b.OnRaft && b.Tame && PetWorld.LifeOf(b) != null && b.Name == name && Mathf.Abs(b.Brain.At.y) < 0.2f, "  on the raft " + b.OnRaft + (stood ? "" : " (I don't stand on it)") + ", tame " + b.Tame + ", called \"" + b.Called + "\", " + PtSay(b)); yield return new WaitForEndOfFrame(); PtLook("home_" + k.Name, b); PutPlayerNear(e.Root.transform);
+			}
+			OnRaftCommand(); Log((ok ? "PASS" : "FAIL") + ": pets catch");
+		}
+
+		static void PtLook(string file, PetBody b)
+		{
+			float big = Mathf.Max(b.Kind.Length, b.Kind.Height) * b.Scale; Vector3 at = b.Holder.position + Vector3.up * b.Kind.Height * 0.6f * b.Scale; PtShot(file, at + b.Holder.rotation * new Vector3(0.75f, 0f, 1f).normalized * (big * 1.7f + 0.5f) + Vector3.up * (big * 0.6f + 0.1f), at + Vector3.up * 0.1f, 45f);
+		}
+
+		/// <summary>At night they lie down where they are; in the morning they walk again.</summary>
+		static IEnumerator PtNight()
+		{
+			bool ok = true; float? keep = GapBehaviours.TestHour; try
+			{
+				PetWorld.StayFedForTest = true; GapBehaviours.TestHour = 23.5f; for (float t = 0f; t < 60f && PtAll.Any(b => b.Mood != PetMood.Sleep); t += Time.deltaTime) yield return null; yield return new WaitForSeconds(3f); Check(ref ok, PtAll.All(b => b.Mood == PetMood.Sleep), "  asleep: " + PtAll.Count(b => b.Mood == PetMood.Sleep) + " of " + PtAll.Count);
+				List<PetBody> lie = PtAll; int lap = 0; for (int i = 0; i < lie.Count; i++) for (int j = 0; j < i; j++) if ((lie[i].Brain.At - lie[j].Brain.At).magnitude < lie[i].Kind.Radius + lie[j].Kind.Radius) lap++; Check(ref ok, lap == 0, "  each on its own spot" + (lap > 0 ? ": " + lap + " pairs are not" : ""));
+				foreach (PetBody b in PtAll) { yield return new WaitForEndOfFrame(); if (b != null) PtLook("sleep_" + b.Kind.Name + "_" + b.Index, b); }
+				GapBehaviours.TestHour = 9f; for (float t = 0f; t < 30f && PtAll.Any(b => b.Mood == PetMood.Sleep); t += Time.deltaTime) yield return null; Check(ref ok, PtAll.All(b => b.Mood != PetMood.Sleep), "  awake in the morning: " + PtAll.Count(b => b.Mood != PetMood.Sleep) + " of " + PtAll.Count);
+			}
+			finally { GapBehaviours.TestHour = keep; PetWorld.StayFedForTest = false; }
+			Log((ok ? "PASS" : "FAIL") + ": pets night");
+		}
+
+		/// <summary>The cat and the gulls, the parrot and the shark, the dog and a wild boar; hungry ones do nothing.</summary>
+		static readonly List<Item_Base> ptGone = new List<Item_Base>();
+		/// <summary>on: Raft forgets all the mod's items and animals, so the next world loads as it does without the mod (don't save it!); off: they are back; look: what stands on the raft.</summary>
+		static void PtNoMod(string what)
+		{
+			bool ok = true; List<Item_Base> items = HarmonyLib.Traverse.Create(typeof(ItemManager)).Field("allAvailableItems").GetValue<List<Item_Base>>();
+			if (what == "on") { ptGone.AddRange(items.Where(i => i != null && i.UniqueName.StartsWith("DI_"))); items.RemoveAll(i => ptGone.Contains(i)); PetWorld.Unknown = true; Log("  " + ptGone.Count + " items taken away"); }
+			else if (what == "off") { items.AddRange(ptGone.Where(i => !items.Contains(i))); ptGone.Clear(); PetWorld.Unknown = false; Log("  " + items.Count(i => i != null && i.UniqueName.StartsWith("DI_")) + " items back"); }
+			else
+			{
+				AI_NetworkBehaviour_Domestic[] all = UnityEngine.Object.FindObjectsOfType<AI_NetworkBehaviour_Domestic>().Where(x => x.transform.IsChildOf(PetBody.Pivot)).ToArray();
+				foreach (AI_NetworkBehaviour_Domestic x in all) Log("  on the raft: " + x.GetType().Name.Replace("AI_NetworkBehaviour_", "") + " #" + x.ObjectIndex + (PetBody.Of(x) != null ? " " + PetBody.Of(x).Kind.Name : "") + " at " + PetBody.Pivot.InverseTransformPoint(x.transform.position).ToString("F2"));
+				Check(ref ok, all.Length > 0, "  " + all.Length + " animals, " + PetBody.All.Count(b => b != null) + " of them ours, " + BlockCreator.GetPlacedBlocks().Count(b => b != null && b.buildableItem != null && b.buildableItem.UniqueName.StartsWith("DI_")) + " of our blocks of " + BlockCreator.GetPlacedBlocks().Count);
+			}
+			Log((ok ? "PASS" : "FAIL") + ": pets nomod " + what);
+		}
+
+		/// <summary>The grazers on the grass plots: how high they stand over what one sees there, and a picture of each.</summary>
+		static IEnumerator PtStand()
+		{
+			bool ok = true; string[] who = { "Rabbit", "Piglet", "Duck" }; Vector3[] at = { new Vector3(6f, 0f, -1.5f), new Vector3(6f, 0f, 1.5f), new Vector3(6f, 0f, 6f) };
+			for (int i = 0; i < who.Length; i++)
+			{
+				PetBody b = PetWorld.Spawn(PetKinds.Of(who[i]), at[i], 90f, 1f, 0.6f); if (b == null) { Check(ref ok, false, "  no " + who[i]); continue; }
+				for (float t = 0f; t < 20f && (b.Holder == null || b.Skin == null); t += Time.deltaTime) yield return null; yield return new WaitForSeconds(0.3f);
+				Vector3 p = PetBody.Pivot.TransformPoint(b.Brain.At); string s = "";
+				foreach (RaycastHit h in Physics.RaycastAll(p + Vector3.up * 0.6f, Vector3.down, 1.2f, ~0, QueryTriggerInteraction.Collide).OrderBy(x => x.distance)) if (!h.collider.transform.IsChildOf(b.transform)) s += ", " + h.collider.name + (h.collider.isTrigger ? " (trigger)" : "") + " " + LayerMask.LayerToName(h.collider.gameObject.layer) + " " + (h.point.y - p.y).ToString("0.000");
+				Log("  " + PtSay(b) + ": under it" + s); Vector3 right = PetBody.Pivot.right, fore = PetBody.Pivot.forward;
+				PtShot("stand_" + who[i], p + right * 0.5f - fore * 1.5f + Vector3.up * 0.35f, p + Vector3.up * 0.12f, 40f); yield return new WaitForSeconds(0.5f);
+			}
+			Log((ok ? "PASS" : "FAIL") + ": pets stand");
+		}
+
+		/// <summary>Beside a tortoise health rises, slowly; far from it not by the tortoise.</summary>
+		static IEnumerator PtHeal(Network_Player me)
+		{
+			bool ok = true; PetBody b = PtAll.FirstOrDefault(x => x.Kind.Name == "Tortoise") ?? PtPut(PetKinds.Of("Tortoise"), 0, 3); yield return new WaitForSeconds(1f); Stat h = me.Stats.stat_health; float full = h.Value, max = h.Max; float[] got = new float[2];
+			for (int i = 0; i < 2; i++)
+			{
+				h.Value = max * 0.3f; float end = Time.time + 20f; while (Time.time < end && b != null) { me.transform.position = i == 0 ? b.Middle + Vector3.up : PetBody.Pivot.TransformPoint(b.Brain.At.x > 1.5f ? new Vector3(-3f, 1.2f, b.Brain.At.z > 1.5f ? -3f : 7f) : new Vector3(7f, 1.2f, b.Brain.At.z > 1.5f ? -3f : 7f)); yield return null; }
+				got[i] = h.Value / max * 100f;
+			}
+			h.Value = full; Check(ref ok, got[0] > got[1] + 1f, "  20 s beside a tortoise: health 30 -> " + got[0].ToString("F1") + " %, at the other end of the raft 30 -> " + got[1].ToString("F1") + " %"); Log((ok ? "PASS" : "FAIL") + ": pets near");
+		}
+
+		static IEnumerator PtSkills()
+		{
+			foreach (PetBody o in PtAll) PetWorld.Kill(o); yield return new WaitForSeconds(4f); bool ok = true; Network_Player me = RAPI.GetLocalPlayer(); PetWorld.StayFedForTest = true;
+			try
+			{
+				Cropplot plot = PlantManager.allCropplots.FirstOrDefault(c => c != null && c.ContainsCrops && c.transform.IsChildOf(PetBody.Pivot)); Seagull gull = Resources.FindObjectsOfTypeAll<Seagull>().FirstOrDefault(); var ask = AccessTools.Method(typeof(Seagull), "PlayerIsWithinVicinity"); Check(ref ok, plot != null && gull != null && ask != null, "  a plot with a crop, and a gull to ask");
+				if (plot != null && gull != null && ask != null)
+				{
+					Vector3 crop = plot.transform.position, mine = me.transform.position; Func<bool> shy = () => (bool)ask.Invoke(gull, new object[] { crop, 0.5f }); bool none = shy(); List<Vector3> near = PtSpots(0, 0.2f, 0.5f).OrderBy(p => (PetBody.Pivot.TransformPoint(p) - crop).sqrMagnitude).ToList(); PetBody cat = near.Count == 0 ? null : PetWorld.Spawn(PetKinds.Of("Cat"), near[0], 0f, 1f, 0.9f); yield return new WaitForSeconds(2.5f);
+					bool with = cat != null && shy(); if (cat != null) PetWorld.Kill(cat); yield return new WaitForSeconds(4f); PetBody away = near.Count == 0 ? null : PetWorld.Spawn(PetKinds.Of("Cat"), near[near.Count - 1], 0f, 1f, 0.9f); yield return new WaitForSeconds(1.5f); float dist = away == null ? 0f : (away.transform.position - crop).magnitude; bool faraway = away != null && shy(); if (away != null) PetWorld.Kill(away);
+					Check(ref ok, !none && with && !(faraway && dist > PetSkills.CatKeeps), "  gulls keep off the crop: without a cat " + none + ", with a cat beside it " + with + ", with a cat " + dist.ToString("F1") + " m away " + faraway + "; kept off " + PetSkills.GullsKept);
+				}
+				AI_StateMachine_Shark shark = UnityEngine.Object.FindObjectOfType<AI_StateMachine_Shark>(); PetBody parrot = PtPut(PetKinds.Of("Parrot"), 0, 3, 1f, 0.9f); yield return new WaitForSeconds(2.5f); int calls = PetSkills.Calls; PetWorld.AllSaid.Clear(); if (shark != null) { try { shark.ChangeState(shark.biteRaftState); } catch (Exception e) { Log("  shark: " + e.Message); } } yield return new WaitForSeconds(2f);
+				Check(ref ok, shark != null && parrot != null && PetSkills.Calls == calls + 1 && PetWorld.AllSaid.Any(s => s.Contains("the shark is coming")), "  the shark goes for the raft, the parrot calls: \"" + string.Join(" / ", PetWorld.AllSaid.ToArray()) + "\"");
+				if (shark != null) { AI_State_Attack_Block_Shark bite = shark.biteRaftState as AI_State_Attack_Block_Shark; float t0 = Time.time; while (bite != null && Time.time - t0 < 40f && shark.currentState == bite && !bite.isBitingRaft) yield return null; Log("  " + (bite != null && bite.isBitingRaft ? "it bites " + (Time.time - t0 + 2f).ToString("F1") + " s after the call" : "it didn't bite in " + (Time.time - t0).ToString("F0") + " s")); }
+				PetBody dog = PtPut(PetKinds.Of("Dog"), 0, 5, 1f, 0.9f); yield return new WaitForSeconds(5f); int barks = PetSkills.Barks; float quiet = PetSkills.Barks; Network_Host_Entities host = ComponentManager<Network_Host_Entities>.Value; Vector3 w = PetBody.Pivot.TransformPoint(PtSpots(0, 0.3f, 0.6f).Last()); AI_NetworkBehaviour boar = null; try { boar = host.CreateAINetworkBehaviour(AI_NetworkBehaviourType.Boar, w, 1f, SaveAndLoad.GetUniqueObjectIndex(), SaveAndLoad.GetUniqueObjectIndex(), null); } catch (Exception e) { Log("  boar: " + e.Message); }
+				yield return new WaitForSeconds(6f); Check(ref ok, dog != null && boar != null && PetSkills.Barks > barks, "  a boar comes on the raft: the dog barks (" + (PetSkills.Barks - barks) + " times), sound " + MonsterSounds.Last); if (boar != null) ComponentManager<Network_Host>.Value.DamageEntity(boar.networkEntity, boar.transform, 9999f, boar.transform.position, Vector3.up, EntityType.Player, null);
+			}
+			finally { PetWorld.StayFedForTest = false; }
+			Log((ok ? "PASS" : "FAIL") + ": pets skills");
+		}
+
+		/// <summary>One line for each animal, tray and thing that lies there, alike on every machine (the test compares them; places a little apart are fine).</summary>
+		static void PtState()
+		{
+			foreach (PetBody b in PetBody.All.Where(x => x != null && !x.Dead && x.Tame).OrderBy(x => x.Index)) { Vector3 at = PetBody.Pivot.InverseTransformPoint(b.Holder.position); PetLog("PET " + b.Kind.Name + " " + b.Index + " name=" + (b.Name ?? "-") + " age=" + b.Age.ToString("F1") + " hungry=" + b.Hungry + " mood=" + b.Mood + " carried=" + b.Carried + " skin=" + (b.Skin != null) + " at " + at.x.ToString("F2") + " " + at.y.ToString("F2") + " " + at.z.ToString("F2")); }
+			foreach (PetThing t in PetThing.Trays.Where(x => x != null && x.Placed).OrderBy(x => x.Index)) PetLog("TRAY " + t.Index + " " + PetWorld.Holds(t.Index)); foreach (PetWorld.Laid g in PetWorld.Gifts.OrderBy(x => x.Id)) PetLog("GIFT " + g.Id + " " + g.Item + " shown=" + (g.Shown != null)); foreach (string s in PetWorld.AllSaid) PetLog("SAID " + s); PetWorld.AllSaid.Clear(); Log("PASS: pets state");
+		}
+
+		/// <summary>The joined player: fills a tray, takes what lies there, names one, carries it, puts a basket down, kills one.</summary>
+		static IEnumerator PtGuest(Network_Player me)
+		{
+			bool ok = true; OnRaftCommand(); for (float t = 0f; t < 8f && !me.PersonController.HasRaftAsParent; t += Time.deltaTime) yield return null; Check(ref ok, !Raft_Network.IsHost, "  I have joined");
+			PetThing tray = PetThing.Trays.FirstOrDefault(t => t != null && t.Placed && t.Meat && PetWorld.Holds(t.Index) <= 6); Check(ref ok, tray != null, "  a meat tray with room");
+			if (tray != null) { me.Inventory.AddItem("Raw_Herring", 5); GrHold(me, "Raw_Herring"); yield return new WaitForSeconds(0.4f); int had = PetWorld.Holds(tray.Index), mine = me.Inventory.GetItemCount("Raw_Herring"); for (int i = 0; i < 3; i++) { tray.UseForTest(); yield return new WaitForSeconds(0.8f); } Check(ref ok, PetWorld.Holds(tray.Index) >= had + 2 && mine - me.Inventory.GetItemCount("Raw_Herring") == 3, "  three herring in the tray: " + had + " -> " + PetWorld.Holds(tray.Index) + ", " + (mine - me.Inventory.GetItemCount("Raw_Herring")) + " gone from my hand"); me.Inventory.RemoveItem("Raw_Herring", me.Inventory.GetItemCount("Raw_Herring")); }
+			PetWorld.Laid gift = PetWorld.Gifts.FirstOrDefault(); if (gift == null) Log("  nothing lies there"); else { string item = gift.Item; int had = me.Inventory.GetItemCount(item), id = gift.Id; PetWorld.Pick(gift); yield return new WaitForSeconds(1.5f); Check(ref ok, me.Inventory.GetItemCount(item) == had + 1 && PetWorld.Gifts.All(g => g.Id != id), "  took a " + item + " that lay there: " + had + " -> " + me.Inventory.GetItemCount(item)); }
+			PetBody dog = PtAll.FirstOrDefault(b => b.Kind.Name == "Dog" && b.Age >= 1f); Check(ref ok, dog != null, "  a dog on the raft");
+			if (dog != null)
+			{
+				PutPlayerNear(dog.transform); dog.Ai.carryScript.OnStartCarry(me); for (float t = 0f; t < 10f && !dog.Carried; t += Time.deltaTime) yield return null; bool up = dog.Carried; dog.Ai.nameTag.SetTextNetworked("Bella"); yield return new WaitForSeconds(2f); yield return new WaitForEndOfFrame(); Camera cam = Camera.main; if (cam != null) PtShot("guest_carries", cam.transform.position, cam.transform.position + cam.transform.forward, cam.fieldOfView); dog.Ai.carryScript.OnStopCarry(me, false); for (float t = 0f; t < 10f && dog.Carried; t += Time.deltaTime) yield return null; yield return new WaitForSeconds(3f);
+				Check(ref ok, up && !dog.Carried && dog.Ai.DomesticState == DomesticStateType.Raft && dog.Name == "Bella", "  carried the dog " + up + ", put it down " + !dog.Carried + " (" + dog.Ai.DomesticState + "), named it " + dog.Name);
+			}
+			var before = new HashSet<PetBody>(PetBody.All); Item_Base basket = ItemManager.GetItemByName("DI_BasketCat"); Vector3 down = PtSpots(0, 0.3f, 0.5f).OrderBy(s => (PetBody.Pivot.TransformPoint(s) - me.transform.position).sqrMagnitude).Skip(2).First();
+			// (as Raft's own building does for one who joined: the host makes the block)
+			me.SendP2P(new Message_BlockCreator_PlaceBlock(Messages.BlockCreator_PlaceBlock, me.BlockCreator, basket.UniqueIndex, 0, 0, 0, down, Vector3.zero, -1, DPS.Floor), Steamworks.EP2PSend.k_EP2PSendReliable, NetworkChannel.Channel_Game); yield return new WaitForSeconds(4f); PetBody cat = PetBody.All.FirstOrDefault(b => b != null && !before.Contains(b)); bool left = BlockCreator.GetPlacedBlocks().Any(b => b != null && b.buildableItem == basket); Check(ref ok, cat != null && cat.Kind.Name == "Cat" && cat.Tame && !left, "  a cat climbs out of the basket I put down: " + (cat != null ? cat.Kind.Name + " #" + cat.Index + ", tame " + cat.Tame : "no cat") + (left ? ", the basket is STILL there" : ""));
+			PetBody rabbit = PtAll.FirstOrDefault(b => b.Kind.Name == "Rabbit"); Check(ref ok, rabbit != null, "  a rabbit on the raft"); if (rabbit != null) { int hits = 0; while (rabbit != null && !rabbit.Dead && hits < 8) { hits++; ComponentManager<Network_Host>.Value.DamageEntity(rabbit.Ai.networkEntity, rabbit.transform, 10f, rabbit.Middle, Vector3.up, EntityType.Player, null); yield return new WaitForSeconds(1f); } yield return new WaitForSeconds(5f); Check(ref ok, hits >= PetKinds.Hits && hits <= PetKinds.Hits + 1 && rabbit == null && PetWorld.Gifts.Any(g => g.Item == "Raw_GenericMeat"), "  the rabbit dead after " + hits + " hits, gone " + (rabbit == null) + ", its meat lies there " + PetWorld.Gifts.Count(g => g.Item == "Raw_GenericMeat")); }
+			foreach (PetBody b in PtAll) { yield return new WaitForEndOfFrame(); if (b != null) PtLook("guest_" + b.Kind.Name + "_" + b.Index, b); } Log((ok ? "PASS" : "FAIL") + ": pets guest");
+		}
+
+		/// <summary>Every sound of every kind is one of Raft's and plays.</summary>
+		static void PtSounds()
+		{
+			bool ok = true; foreach (PetKind k in PetKinds.All) foreach (var s in k.Sounds) { int was = MonsterSounds.Played; MonsterSounds.Play(s.Value, RAPI.GetLocalPlayer().transform.position + Vector3.up, 1f); if (MonsterSounds.Played == was) { ok = false; Log("  WRONG: " + k.Name + " " + s.Key + " " + s.Value); } } Log((ok ? "PASS" : "FAIL") + ": pets sounds (" + PetKinds.All.Sum(k => k.Sounds.Count) + ")");
+		}
+	}
+}

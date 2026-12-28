@@ -10,6 +10,11 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **Animals for your raft** (players and island makers): a dog, a cat, a rabbit, a duck, a parrot, a raccoon, a penguin, an otter, a tortoise and a
+  piglet. Catch one with the net launcher or find it in a basket, and it lives on the raft: walks about on its own floor and never falls
+  into the sea, eats from a **meat tray**, a **greens tray** or a grass plot, sleeps at night, has young, and helps in its own way. Rest beside
+  the dog, let the cat keep gulls off the crops, hear the parrot call before the shark bites. Forget to feed one and it dies
+  ([guide 5.1](docs/GUIDE.md#animals-that-live-on-your-raft)).
 - **Telescope and Marine binoculars** (fix, players): the upgrade's stars no longer hang before your eyes while you look through them.
   Marine binoculars now lighten dusk and night in every world, as their text says, not only with **Binoculars see through fog** on,
   and by more than before.

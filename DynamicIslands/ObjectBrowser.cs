@@ -296,9 +296,9 @@ namespace DynamicIslands.Editor
 				tt.resizeTextForBestFit = true; tt.resizeTextMinSize = 7; tt.resizeTextMaxSize = 9;
 			}
 
-			// (the mod's own monsters: new in this version)
+			// (the mod's own monsters and animals: new in this version)
 			ContentCatalog.CreatureKind creature = ContentCatalog.CreatureOf(e.Name);
-			if (creature != null && creature.Monster != null)
+			if (creature != null && creature.Own != null)
 			{
 				RectTransform tag = UIKit.Rect("NewTag", pic);
 				tag.anchorMin = tag.anchorMax = tag.pivot = new Vector2(1, 1); tag.sizeDelta = new Vector2(30, 14); tag.anchoredPosition = new Vector2(2, 2);

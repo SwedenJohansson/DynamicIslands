@@ -1,0 +1,19 @@
+# Test island (not library content): the ten animals that can live on the raft, wild, on a small quiet meadow.
+# Its test: CIPets catch (DevTestsPetsMore.cs).
+new
+gen Seed=41 Radius=46 Height=5 Shape=0 Style=0 SeaFloor=0 Shelf=0.45
+gen Trees=0.05 Bushes=0.2 Rocks=0.04 BeachThings=0 Harvest=0 Hostiles=0 Friendly=0 SeaLife=0 Loot=0
+gen Water=0 SeaRocks=0 SeaFinds=0 Sunken=0
+generate
+place Creature_Dog Dog at 0 0 y=0.1
+place Creature_Cat Cat at 10 0 y=0.1 yaw=90
+place Creature_Rabbit Rabbit at 8 8 y=0.1 yaw=45
+place Creature_Duck Duck at 0 11 y=0.1
+place Creature_Parrot Parrot at -8 8 y=0.1 yaw=300
+place Creature_Raccoon Raccoon at -11 0 y=0.1 yaw=270
+place Creature_Penguin Penguin at -8 -8 y=0.1 yaw=200
+place Creature_Otter Otter at 0 -11 y=0.1 yaw=180
+place Creature_Tortoise Tortoise at 8 -8 y=0.1 yaw=120
+place Creature_Piglet Piglet at 5 -3 y=0.1 yaw=100
+info title=Animal Meadow
+save Animal Meadow

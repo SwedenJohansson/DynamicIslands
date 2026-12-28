@@ -162,7 +162,7 @@ namespace DynamicIslands.Editor
 		/// <summary>Host: an animal was tamed (Raft's Captured).</summary>
 		internal static void OnCaptured(AI_NetworkBehaviour_Domestic a)
 		{
-			if (a == null || !Raft_Network.IsHost) return;
+			if (a == null || !Raft_Network.IsHost || PetBody.Of(a) != null) return;
 			int animal = AnimalIndex(a.behaviourType);
 			if (animal < 0 || a.rareMaterialScript == null || a.rareMaterialScript.randomizer == null) return;
 			int look = (int)a.rareMaterialScript.randomizer.lastRandomizedIndex;

@@ -35,21 +35,21 @@ namespace DynamicIslands
 			done(monsterEntry != null);
 		}
 
-		[ConsoleCommand(name: "CIMonsterStatues", docs: "Dev, editor (island 'Monster Meadow' open, e.g. after CIRecipe monster_meadow): every monster placed there shows its model with its colours, not the stand-in shape, and the object list's tiles have their pictures; a picture of each: shot_statue_<name>.png")]
-		public static void MonsterStatuesCommand() { StartTest(MonsterStatuesOn()); }
+		[ConsoleCommand(name: "CIMonsterStatues", docs: "Dev, editor (island 'Monster Meadow' open, e.g. after CIRecipe monster_meadow; pets = the raft's animals, after CIRecipe pet_meadow): every monster placed there shows its model with its colours, not the stand-in shape, and the object list's tiles have their pictures; a picture of each: shot_statue_<name>.png")]
+		public static void MonsterStatuesCommand(string[] args) { StartTest(MonsterStatuesOn(args != null && args.Contains("pets") ? PetKinds.All.Where(k => k.Made).Select(k => k.Name) : MonsterKinds.All.Select(k => k.Name))); }
 
-		static IEnumerator MonsterStatuesOn()
+		static IEnumerator MonsterStatuesOn(IEnumerable<string> names)
 		{
 			yield return WaitForEditor(false); monsterWrong.Clear(); float began = Time.realtimeSinceStartup;
 			GameObject placed = GameObject.Find("PlacedObjects"); if (placed == null) { Fail("monster statues: no island open in the editor"); yield break; }
-			foreach (MonsterKind k in MonsterKinds.All)
+			foreach (string k in names)
 			{
-				MonsterStatue s = placed.GetComponentsInChildren<MonsterStatue>().FirstOrDefault(x => x.Monster == k.Name); if (s == null) { MonsterCheck(false, k.Name + ": not on the island"); continue; }
+				MonsterStatue s = placed.GetComponentsInChildren<MonsterStatue>().FirstOrDefault(x => x.Monster == k); if (s == null) { MonsterCheck(false, k + ": not on the island"); continue; }
 				for (float w = 0f; w < 40f && !s.Shown; w += Time.unscaledDeltaTime) yield return null;
 				Transform model = s.transform.Find("Model"); MeshRenderer r = model != null ? model.GetComponent<MeshRenderer>() : null;
-				MonsterCheck(r != null && r.sharedMaterial != null && r.sharedMaterial.mainTexture != null, k.Name + ": its model stands there, with its colours"); if (r == null) continue;
+				MonsterCheck(r != null && r.sharedMaterial != null && r.sharedMaterial.mainTexture != null, k + ": its model stands there, with its colours"); if (r == null) continue;
 				float size = r.bounds.extents.magnitude; Vector3 look = r.bounds.center, from = look + (s.transform.forward * 1.0f + s.transform.right * 0.7f).normalized * size * 2.1f + Vector3.up * size * 0.5f;
-				yield return CameraShot(from, look, "statue_" + k.Name);
+				yield return CameraShot(from, look, "statue_" + k);
 			}
 			Log("longest step of loading a model: " + MonsterLooks.LongestStep.ToString("F0") + " ms (" + MonsterLooks.LongestWhat + "), all there after " + (Time.realtimeSinceStartup - began).ToString("F0") + " s");
 			if (monsterWrong.Count == 0) Log("PASS: monster statues"); else Fail("monster statues: " + string.Join("; ", monsterWrong.ToArray()));
