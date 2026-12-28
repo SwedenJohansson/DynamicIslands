@@ -2563,24 +2563,24 @@ call lg_box x=1.4 y=-1.01 z=-0.935 w=0.18 h=0.22 d=4.13 al=beamw
 call lg_box x=1.72 y=-1.01 z=1.21 w=5.46 h=0.22 d=0.16 al=beamw
 call lg_box x=-1.1 y=-2.51 z=1.15 w=0.22 h=2.78 d=0.22 al=gpost
 call lg_box x=-1.1 y=-2.38 z=1.15 w=0.23 h=0.2 d=0.23 al=gworn
-call lg_box x=-1.21 y=-2.954 z=1.135 w=0.01 h=0.012 d=0.13 al=chalkb
-push at -1.212 1 y=-2.98 yaw=90
+call lg_box x=-1.21 y=-2.954 z=1.18 w=0.01 h=0.012 d=0.11 al=chalkb
+push at -1.212 1.08 y=-2.98 yaw=90
 call lg_ch_3 x=-0.018 y=0 z=0 c=0.012 d=0.01 al=chalkb
 pop
-call lg_box x=-1.21 y=-2.874 z=1.135 w=0.01 h=0.012 d=0.13 al=chalkb
-push at -1.212 1 y=-2.9 yaw=90
+call lg_box x=-1.21 y=-2.874 z=1.18 w=0.01 h=0.012 d=0.11 al=chalkb
+push at -1.212 1.08 y=-2.9 yaw=90
 call lg_ch_4 x=-0.018 y=0 z=0 c=0.012 d=0.01 al=chalkb
 pop
-call lg_box x=-1.21 y=-2.804 z=1.135 w=0.01 h=0.012 d=0.13 al=chalkb
-push at -1.212 1 y=-2.83 yaw=90
+call lg_box x=-1.21 y=-2.804 z=1.18 w=0.01 h=0.012 d=0.11 al=chalkb
+push at -1.212 1.08 y=-2.83 yaw=90
 call lg_ch_5 x=-0.018 y=0 z=0 c=0.012 d=0.01 al=chalkb
 pop
-call lg_box x=-1.21 y=-2.734 z=1.135 w=0.01 h=0.012 d=0.13 al=chalkb
-push at -1.212 1 y=-2.76 yaw=90
+call lg_box x=-1.21 y=-2.734 z=1.18 w=0.01 h=0.012 d=0.11 al=chalkb
+push at -1.212 1.08 y=-2.76 yaw=90
 call lg_ch_6 x=-0.018 y=0 z=0 c=0.012 d=0.01 al=chalkb
 pop
-call lg_box x=-1.21 y=-2.674 z=1.135 w=0.01 h=0.012 d=0.13 al=chalkb
-push at -1.212 1 y=-2.7 yaw=90
+call lg_box x=-1.21 y=-2.674 z=1.18 w=0.01 h=0.012 d=0.11 al=chalkb
+push at -1.212 1.08 y=-2.7 yaw=90
 call lg_ch_7 x=-0.018 y=0 z=0 c=0.012 d=0.01 al=chalkb
 pop
 prop gworn obj.name=the post
