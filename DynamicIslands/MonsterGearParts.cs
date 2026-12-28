@@ -53,7 +53,7 @@ namespace DynamicIslands.Editor
 		/// Bone "chest": the one that carries the ribs, found by where it is. Held: bone "-" is the hand model itself.</summary>
 		static readonly Dictionary<string, string> Mounts = new Dictionary<string, string>
 		{
-			{ "DI_ShellHelmet", "DEF-head ItemShellPlate 0,1.655,-.012 -10,0,0 .235,.50,.275" },
+			{ "DI_ShellHelmet", "DEF-head ItemShellPlate 0,1.660,-.002 -10,0,0 .240,.50,.305" },
 			{ "DI_ShellArmor", "DEF-upper_arm_01_R ItemShellPlate .225,1.415,-.04 0,180,48 .20,.24,.20;DEF-upper_arm_01_L ItemShellPlate -.225,1.415,-.04 0,180,-48 .20,.24,.20;" +
 				"DEF-forearm_01_R ItemShellPlate .345,1.21,-.085 60,140,20 .11,.12,.15;DEF-forearm_01_L ItemShellPlate -.345,1.21,-.085 60,-140,-20 .11,.12,.15" },
 			{ "DI_ShellGreaves", "DEF-shin_01_R ItemShellPlate .175,.315,-.005 -84,180,0 .135,.17,.29;DEF-shin_01_L ItemShellPlate -.175,.315,-.005 -84,180,0 .135,.17,.29" },
