@@ -194,7 +194,7 @@ expect hidden dollone
 use studydoor
 wait 3
 expect message smells of ink
-walk -26 24 to -26 26.3 to -24 26.3 to -22.4 26 h=9.1 below=11
+work walk -26 24 to -26 26.3 to -24 26.3 to -22.4 26 h=9.1 below=11
 read Names That I Never Used
 read About Book Forty
 use The Stranger pick 2
@@ -239,7 +239,7 @@ expect step 19
 use stairdoor
 wait 3
 expect message AT LAST, sir
-walk -26 10.7 to -27.6 10.7 to -28.6 12.7 to -31 12.8 to -31 10 to -31 7.6 to -29 6.9 h=6.1 below=11
+work walk -26 10.7 to -27.6 10.7 to -28.6 12.7 to -31 12.8 to -31 10 to -31 7.6 to -29 6.9 h=6.1 below=11
 kill Ghost
 wait 3
 expect step 20
