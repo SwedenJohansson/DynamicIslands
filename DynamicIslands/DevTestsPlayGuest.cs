@@ -31,7 +31,15 @@ namespace DynamicIslands
 				guestHostEntry = null;
 				var left = IslandWorldState.Islands.Where(x => string.Equals(x.HostName, island, StringComparison.OrdinalIgnoreCase)).Select(x => x.Id).ToList();
 				if (left.Count > 0) yield return RemoveIslandsAndWait(left);
+				Vector3 raftWas = CustomIslandSpawner.RaftPosition ?? Vector3.zero, shiftWas = IslandWorldState.ShiftedBy;
 				Vector3? spot = ScSpot(island, 400f, IslandSpawner.ElevationOf(island));
+				// (the raft was moved 600 m on for it: until player 2's has followed - an island sent before that stood 600 m off
+				// there, with its animals beside the host's - lg_09_side and lg_10_side, 12-28. Then the spot again: the world may have shifted)
+				if (Flat((CustomIslandSpawner.RaftPosition ?? raftWas) - raftWas).magnitude > 100f || IslandWorldState.ShiftedBy != shiftWas)
+				{
+					yield return new WaitForSecondsRealtime(15f);
+					spot = ScSpot(island, 400f, IslandSpawner.ElevationOf(island));
+				}
 				if (!spot.HasValue) { Fail("play guest: no open sea for '" + island + "'"); yield break; }
 				var made = new List<IslandWorldState.Entry>();
 				yield return ScBring(island, spot.Value, made);
