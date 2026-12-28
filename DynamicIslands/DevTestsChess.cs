@@ -43,7 +43,7 @@ namespace DynamicIslands
 			// ---- the item and its recipe
 			ItemInstance_Recipe r = item.settings_recipe;
 			ChessCheck(r.CanCraft && r.LearnedFromBeginning && r.CraftingCategory == CraftingCategory.Decorations, "known from the start, in the menu under " + r.CraftingCategory);
-			ChessCheck(r.NewCost != null && r.NewCost.Length == 2, "costs " + string.Join(", ", (r.NewCost ?? new CostMultiple[0]).Select(c => c.amount + " " + c.items[0].UniqueName).ToArray()));
+			ChessCheck(r.NewCost != null && string.Join(", ", r.NewCost.Select(c => c.items[0].UniqueName + " " + c.amount).ToArray()) == ChessBoard.Cost, "costs " + string.Join(", ", (r.NewCost ?? new CostMultiple[0]).Select(c => c.amount + " " + c.items[0].UniqueName).ToArray()));
 			ChessCheck(item.settings_Inventory.Sprite != null && item.settings_Inventory.Sprite.texture.width == 256, "its own icon");
 			var given = new List<string>();
 			foreach (CostMultiple c in r.NewCost) { me.Inventory.AddItem(c.items[0].UniqueName, c.amount); given.Add(c.items[0].UniqueName); }
@@ -59,7 +59,9 @@ namespace DynamicIslands
 				Item_Base table = ItemManager.GetItemByName(t);
 				Block p = table != null && table.settings_buildable != null ? table.settings_buildable.GetBlockPrefab(DPS.Default) : null;
 				if (p == null) { ChessLog("(Raft has no " + t + ")"); continue; }
-				BlockQuad[] quads = p.GetComponentsInChildren<BlockQuad>(true);
+				// (a table keeps its colliders and its top in a prefab of their own, put up while a player is near)
+				var top = Traverse.Create(p).Field("colliderPrefab").GetValue<GameObject>();
+				BlockQuad[] quads = p.GetComponentsInChildren<BlockQuad>(true).Concat(top != null ? top.GetComponentsInChildren<BlockQuad>(true) : new BlockQuad[0]).ToArray();
 				ChessCheck(quads.Any(q => q.AcceptsBlock(item, Vector3.up)), t + " takes it (" + quads.Count(q => q.AcceptsBlock(item, Vector3.up)) + " of " + quads.Length + " surfaces)");
 				ChessCheck(!quads.Any(q => q.AcceptsBlock(item, Vector3.right)), t + ": never on its side");
 			}

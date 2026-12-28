@@ -63,8 +63,9 @@ namespace DynamicIslands.Editor
 				if (files.Any(f => f == null || f.Length == 0)) { l.Failed = true; Debug.LogError("[CUSTOM ISLANDS] " + name + " has no model in the mod"); continue; }
 				MonsterKind of = MonsterKinds.All.FirstOrDefault(k => k.Name == name); bool glass = name.StartsWith("Trophy", StringComparison.Ordinal) && name.EndsWith("Clear", StringComparison.Ordinal), ghostly = (glass || (of != null && of.Ghostly)) && SystemInfo.SupportsTextureFormat(TextureFormat.DXT5);
 				Worked w = null; Exception wrong = null; bool done = false;
-				ThreadPool.QueueUserWorkItem(_ => { try { w = Work(files, ghostly); } catch (Exception e) { wrong = e; } done = true; });
+				float from = Time.realtimeSinceStartup; ThreadPool.QueueUserWorkItem(_ => { try { w = Work(files, ghostly); } catch (Exception e) { wrong = e; } done = true; });
 				while (!done) yield return null;
+				if (Time.realtimeSinceStartup - from > 3f) Debug.Log("[CUSTOM ISLANDS] " + name + "'s pictures took " + (Time.realtimeSinceStartup - from).ToString("0.0") + " s to unpack (a busy computer)");
 				if (w == null) { l.Failed = true; Debug.LogError("[CUSTOM ISLANDS] The monster " + name + "'s model can't be read: " + wrong); continue; }
 				l.Shape = w.Shape; l.Boxes = w.Boxes;
 				Timed(name + " mesh", () => l.Mesh = MeshOf(name, w.Shape)); yield return null;

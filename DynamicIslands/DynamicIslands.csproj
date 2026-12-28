@@ -338,6 +338,7 @@
     <Compile Include="TrophySpecs.cs" />
     <Compile Include="DevTestsTrophies.cs" />
     <Compile Include="DevTestsTrophyHand.cs" />
+    <Compile Include="DevTestsSecrets.cs" />
     <Compile Include="MirrorIslands.cs" />
     <Compile Include="DevTestsMirror.cs" />
     <Compile Include="ExtraUpgrades.cs" />

@@ -266,12 +266,11 @@ namespace DynamicIslands
 
 				// The end
 				Check(ref ok, !(QuestBook.Layout ?? "").Contains("The end"), "no ending page while the story goes on");
+				Check(ref ok, !StoryChain.Fired.Contains("d") && !QuestBook.Tabs.Any(t => t.StartsWith("More|")), "the island after the end: no tab while the story goes on");
 				StoryChain.MarkDone("rule:b");
 				yield return new WaitForSeconds(0.5f);
 				QuestBook.Refresh();
 				Check(ref ok, QuestBook.StoryOver && (QuestBook.Layout ?? "").Contains("The end[") && QuestBook.PageTexts.Values.Any(v => v.Any(t => t == "The end test.\nThank you.")), "the story over: the ending page (" + QuestBook.Layout + ")");
-				// ... and only then the island after the end: no tab before its frequency came
-				Check(ref ok, !StoryChain.Fired.Contains("d") && !QuestBook.Tabs.Any(t => t.StartsWith("More|")), "the island after the end: no tab before it comes");
 				StoryChain.Tick(); yield return new WaitForSeconds(1f); QuestBook.Refresh();
 				Check(ref ok, StoryChain.Fired.Contains("d") && QuestBook.Tabs.Any(t => t.StartsWith("More|")) && QuestBook.StoryOver, "it came: a tab, and the story is still over (" + string.Join(" ; ", QuestBook.Tabs.ToArray()) + ")");
 

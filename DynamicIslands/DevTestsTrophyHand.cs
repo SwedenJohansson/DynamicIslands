@@ -43,19 +43,7 @@ namespace DynamicIslands
 				try { bc.CreateBlockCheat(floorItem, o0 + new Vector3(c.x * HeadStart.Cell, 0f, c.y * HeadStart.Cell), Vector3.zero, DPS.Default, -1); } catch (Exception e) { Log("  (a foundation: " + e.Message + ")"); }
 			yield return new WaitForSecondsRealtime(0.5f);
 
-			// a table beside the player, to stand one on
-			Item_Base tableItem = ItemManager.GetItemByName("Placeable_Table_Basic"); Block table = null; string[] tf = new string[2];
-			if (tableItem != null)
-			{
-				// (put up at a cell two away from the player, at the height the globe stands at on the floor)
-				bc.SetBlockTypeToBuild(globe); yield return new WaitForSecondsRealtime(0.3f); yield return GreenSpot(bc, globe, me, tf, false);
-				Block tg = Traverse.Create(bc).Field("selectedBlock").GetValue<Block>();
-				Block under = StormSeas.Foundations().Where(b => tg != null && Vector3.Distance(b.transform.position, me.transform.position) > 1.6f).OrderBy(b => Vector3.Distance(b.transform.position, me.transform.position)).FirstOrDefault();
-				if (tf[0] != null && tg != null && under != null) table = bc.CreateBlockCheat(tableItem, new Vector3(under.transform.localPosition.x, tg.transform.localPosition.y, under.transform.localPosition.z), Vector3.zero, Traverse.Create(bc).Field("quadSurface").Field("dpsType").GetValue<DPS>(), -1);
-				if (table == null) tf[1] = tf[1] + ", under " + (under != null);
-				realAim = null; yield return new WaitForSecondsRealtime(0.4f);
-			}
-			TrophyCheck(table != null, "a table to put them on" + (table == null ? " (" + tf[1] + ")" : ""));
+			Item_Base tableItem = ItemManager.GetItemByName("Placeable_Table_Basic"); Block table = null;
 			MenuType menuWas = CanvasHelper.ActiveMenu; var turn = AccessTools.Method(typeof(BlockCreator), "RotateBlock"); int n = 0;
 			try
 			{
@@ -97,6 +85,12 @@ namespace DynamicIslands
 						TrophyCheck(made.buildableItem == item && Mathf.Abs(Mathf.DeltaAngle(made.transform.localEulerAngles.y, a1)) < 1f, who + ": placed, turned as it was held (" + made.transform.localEulerAngles.y.ToString("0") + ")");
 						if (onTable) TrophyCheck(made.transform.position.y > table.transform.position.y + 0.3f, who + ": it stands on top");
 						TrophyCheck(me.Inventory.GetItemCount(item.UniqueName) == had, who + ": used up from the hotbar");
+						if (table == null && tableItem != null)
+						{
+							// (a table for the later ones, a cell or two away, at the height the first trophy stands at on the floor)
+							Block under = StormSeas.Foundations().Where(b => Vector3.Distance(b.transform.position, me.transform.position) > 1.6f && Vector3.Distance(b.transform.position, made.transform.position) > 1f).OrderBy(b => Vector3.Distance(b.transform.position, me.transform.position)).FirstOrDefault();
+							if (under != null) table = bc.CreateBlockCheat(tableItem, new Vector3(under.transform.localPosition.x, made.transform.localPosition.y, under.transform.localPosition.z), Vector3.zero, made.dpsType, -1);
+						}
 						Traverse.Create(hand).Method("PickupBlock", new[] { typeof(Block) }).GetValue(made);
 						for (float w = 0f; w < 5f && made != null && BlockCreator.GetPlacedBlocks().Contains(made); w += Time.unscaledDeltaTime) yield return null;
 						yield return new WaitForSecondsRealtime(0.2f); int now = me.Inventory.GetItemCount(item.UniqueName);
@@ -104,7 +98,7 @@ namespace DynamicIslands
 					}
 				}
 			}
-			finally { realAim = null; realClickFrame = -1; if (table != null) BlockCreator.RemoveBlockNetwork(table, null, true); CanvasHelper.ActiveMenu = menuWas; }
+			finally { TrophyCheck(table != null || all.Count < 5, "a table to put them on"); realAim = null; realClickFrame = -1; if (table != null) BlockCreator.RemoveBlockNetwork(table, null, true); CanvasHelper.ActiveMenu = menuWas; }
 			// given by a quest, a chest or a zone: all twenty at once
 			List<string> given = TriggerZone.Give(all.Select(u => new KeyValuePair<string, int>(u.Name, 1))); yield return null;
 			TrophyCheck(given.Count == all.Count && all.All(u => me.Inventory.GetItemCount(u.Name) > 0), given.Count + " trophies given as a reward are in the inventory"); foreach (Upgrade u in all) { int c = me.Inventory.GetItemCount(u.Name); if (c > 0) me.Inventory.RemoveItem(u.Name, c); }

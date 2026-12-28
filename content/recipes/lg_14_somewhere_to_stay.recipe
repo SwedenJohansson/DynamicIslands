@@ -728,7 +728,10 @@ prop mybed obj.name=your bed
 prop mybed beh.use=Sit on the bed
 prop mybed on.use=heal\nmessage||It is just hard enough. Under the pillow lies a twig of pine, so that it will smell of somewhere you have been.
 push at 1.5 -0.5 y=5.95 yaw=90
-call lg_ch_Y x=-0.389 y=0 z=0 c=0.035 d=0.03 al=doort
+call lg_box x=-0.336 y=0.035 z=0 w=0.035 h=0.07 d=0.03 al=doort
+call lg_box x=-0.336 y=0.088 z=0 w=0.105 h=0.035 d=0.03 al=doort
+call lg_box x=-0.371 y=0.14 z=0 w=0.035 h=0.07 d=0.03 al=doort
+call lg_box x=-0.301 y=0.14 z=0 w=0.035 h=0.07 d=0.03 al=doort
 call lg_ch_O x=-0.221 y=0 z=0 c=0.035 d=0.03 al=doort
 call lg_ch_U x=-0.052 y=0 z=0 c=0.035 d=0.03 al=doort
 call lg_ch_R x=0.115 y=0 z=0 c=0.035 d=0.03 al=doort
@@ -760,11 +763,17 @@ place Candle_03 - at -6.6 5.4 y=4.3 yaw=0
 push at -1.5 2.8 y=5.95 yaw=270
 call lg_ch_A x=-0.556 y=0 z=0 c=0.035 d=0.03 al=doort
 call lg_ch_N x=-0.388 y=0 z=0 c=0.035 d=0.03 al=doort
-call lg_ch_Y x=-0.22 y=0 z=0 c=0.035 d=0.03 al=doort
+call lg_box x=-0.168 y=0.035 z=0 w=0.035 h=0.07 d=0.03 al=doort
+call lg_box x=-0.168 y=0.088 z=0 w=0.105 h=0.035 d=0.03 al=doort
+call lg_box x=-0.203 y=0.14 z=0 w=0.035 h=0.07 d=0.03 al=doort
+call lg_box x=-0.133 y=0.14 z=0 w=0.035 h=0.07 d=0.03 al=doort
 call lg_ch_B x=-0.052 y=0 z=0 c=0.035 d=0.03 al=doort
 call lg_ch_O x=0.116 y=0 z=0 c=0.035 d=0.03 al=doort
 call lg_ch_D x=0.284 y=0 z=0 c=0.035 d=0.03 al=doort
-call lg_ch_Y x=0.452 y=0 z=0 c=0.035 d=0.03 al=doort
+call lg_box x=0.504 y=0.035 z=0 w=0.035 h=0.07 d=0.03 al=doort
+call lg_box x=0.504 y=0.088 z=0 w=0.105 h=0.035 d=0.03 al=doort
+call lg_box x=0.469 y=0.14 z=0 w=0.035 h=0.07 d=0.03 al=doort
+call lg_box x=0.539 y=0.14 z=0 w=0.035 h=0.07 d=0.03 al=doort
 pop
 place Placeable_Cupboard_Small - at -1.3 -4.9 y=3.5 yaw=90
 place Flowerpot_03 - at 1.2 -5.4 y=3.5 yaw=0
@@ -1330,7 +1339,10 @@ place Loot_Crate rcwork at 1.4 -2.2 y=0.12 yaw=20
 place Story_Light lm_house_b at 0 0 y=3 yaw=0
 prop lm_house_b light.bare=1
 push at 0 2.94 y=2.9 yaw=0
-call lg_ch_Y x=-1.035 y=0 z=0 c=0.05 d=0.05 al=doort
+call lg_box x=-0.96 y=0.05 z=0 w=0.05 h=0.1 d=0.05 al=doort
+call lg_box x=-0.96 y=0.125 z=0 w=0.15 h=0.05 d=0.05 al=doort
+call lg_box x=-1.01 y=0.2 z=0 w=0.05 h=0.1 d=0.05 al=doort
+call lg_box x=-0.91 y=0.2 z=0 w=0.05 h=0.1 d=0.05 al=doort
 call lg_ch_O x=-0.795 y=0 z=0 c=0.05 d=0.05 al=doort
 call lg_ch_U x=-0.555 y=0 z=0 c=0.05 d=0.05 al=doort
 call lg_ch_R x=-0.315 y=0 z=0 c=0.05 d=0.05 al=doort
@@ -2547,28 +2559,29 @@ call lg_box x=-0.325 y=-2.4 z=-3.1 w=9.55 h=3 d=0.2 al=gwall
 call lg_box x=-0.325 y=-2.4 z=2.75 w=9.55 h=3 d=0.2 al=gwall
 call lg_box x=-3.6 y=-1.01 z=-0.175 w=0.18 h=0.22 d=5.65 al=beamw
 call lg_box x=-1.1 y=-1.01 z=-0.175 w=0.18 h=0.22 d=5.65 al=beamw
-call lg_box x=1.4 y=-1.01 z=-0.175 w=0.18 h=0.22 d=5.65 al=beamw
+call lg_box x=1.4 y=-1.01 z=-0.935 w=0.18 h=0.22 d=4.13 al=beamw
+call lg_box x=1.72 y=-1.01 z=1.21 w=5.46 h=0.22 d=0.16 al=beamw
 call lg_box x=-1.1 y=-2.51 z=1.15 w=0.22 h=2.78 d=0.22 al=gpost
 call lg_box x=-1.1 y=-2.38 z=1.15 w=0.23 h=0.2 d=0.23 al=gworn
-call lg_box x=-1.21 y=-2.954 z=1.135 w=0.01 h=0.012 d=0.13 al=chalkb
-push at -1.212 1 y=-2.98 yaw=90
-call lg_ch_3 x=-0.018 y=0 z=0 c=0.012 d=0.01 al=chalkb
+call lg_box x=-1.21 y=-2.954 z=1.18 w=0.01 h=0.012 d=0.11 al=chalkb
+push at -1.212 1.08 y=-2.976 yaw=90
+call lg_ch_3 x=-0.013 y=0 z=0 c=0.009 d=0.01 al=chalkb
 pop
-call lg_box x=-1.21 y=-2.874 z=1.135 w=0.01 h=0.012 d=0.13 al=chalkb
-push at -1.212 1 y=-2.9 yaw=90
-call lg_ch_4 x=-0.018 y=0 z=0 c=0.012 d=0.01 al=chalkb
+call lg_box x=-1.21 y=-2.874 z=1.18 w=0.01 h=0.012 d=0.11 al=chalkb
+push at -1.212 1.08 y=-2.896 yaw=90
+call lg_ch_4 x=-0.013 y=0 z=0 c=0.009 d=0.01 al=chalkb
 pop
-call lg_box x=-1.21 y=-2.804 z=1.135 w=0.01 h=0.012 d=0.13 al=chalkb
-push at -1.212 1 y=-2.83 yaw=90
-call lg_ch_5 x=-0.018 y=0 z=0 c=0.012 d=0.01 al=chalkb
+call lg_box x=-1.21 y=-2.804 z=1.18 w=0.01 h=0.012 d=0.11 al=chalkb
+push at -1.212 1.08 y=-2.826 yaw=90
+call lg_ch_5 x=-0.013 y=0 z=0 c=0.009 d=0.01 al=chalkb
 pop
-call lg_box x=-1.21 y=-2.734 z=1.135 w=0.01 h=0.012 d=0.13 al=chalkb
-push at -1.212 1 y=-2.76 yaw=90
-call lg_ch_6 x=-0.018 y=0 z=0 c=0.012 d=0.01 al=chalkb
+call lg_box x=-1.21 y=-2.734 z=1.18 w=0.01 h=0.012 d=0.11 al=chalkb
+push at -1.212 1.08 y=-2.756 yaw=90
+call lg_ch_6 x=-0.013 y=0 z=0 c=0.009 d=0.01 al=chalkb
 pop
-call lg_box x=-1.21 y=-2.674 z=1.135 w=0.01 h=0.012 d=0.13 al=chalkb
-push at -1.212 1 y=-2.7 yaw=90
-call lg_ch_7 x=-0.018 y=0 z=0 c=0.012 d=0.01 al=chalkb
+call lg_box x=-1.21 y=-2.674 z=1.18 w=0.01 h=0.012 d=0.11 al=chalkb
+push at -1.212 1.08 y=-2.696 yaw=90
+call lg_ch_7 x=-0.013 y=0 z=0 c=0.009 d=0.01 al=chalkb
 pop
 prop gworn obj.name=the post
 prop gworn beh.use=Put your forehead against the post and count
@@ -3294,7 +3307,14 @@ prop hshade beh.hidden=1
 prop hshade col.mode=none
 pop
 push at 1.3 -15.75 ground yaw=0
-call lg_box x=0 y=0.85 z=0 w=1.24 h=1.14 d=0.06 al=hcloth
+call lg_box x=-0.542 y=0.85 z=0.011 w=0.155 h=1.14 d=0.034 al=hcloth
+call lg_box x=-0.388 y=0.85 z=-0.011 w=0.155 h=1.14 d=0.034 al=hcloth
+call lg_box x=-0.233 y=0.85 z=0.011 w=0.155 h=1.14 d=0.034 al=hcloth
+call lg_box x=-0.078 y=0.85 z=-0.011 w=0.155 h=1.14 d=0.034 al=hcloth
+call lg_box x=0.077 y=0.85 z=0.011 w=0.155 h=1.14 d=0.034 al=hcloth
+call lg_box x=0.233 y=0.85 z=-0.011 w=0.155 h=1.14 d=0.034 al=hcloth
+call lg_box x=0.387 y=0.85 z=0.011 w=0.155 h=1.14 d=0.034 al=hcloth
+call lg_box x=0.542 y=0.85 z=-0.011 w=0.155 h=1.14 d=0.034 al=hcloth
 pop
 prop hcloth obj.name=hid Marvello
 prop hcloth beh.hidden=1
@@ -3313,9 +3333,11 @@ prop hlabel beh.hidden=1
 prop hlabel col.mode=none
 pop
 push at 19 -11 h=6.8 yaw=0
-call lg_box x=-6.93 y=1.315 z=0 w=0.34 h=0.03 d=0.34 al=hnap
-call lg_box x=-7.11 y=1.215 z=0 w=0.02 h=0.23 d=0.34 al=hnap
-call lg_box x=-6.75 y=1.24 z=0 w=0.02 h=0.18 d=0.34 al=hnap
+call lg_box x=-7.17 y=1.48 z=0 w=0.38 h=0.02 d=0.38 al=hnap
+call lg_box x=-6.973 y=1.365 z=0 w=0.015 h=0.25 d=0.38 al=hnap
+call lg_box x=-7.367 y=1.38 z=0 w=0.015 h=0.22 d=0.38 al=hnap
+call lg_box x=-7.17 y=1.39 z=0.198 w=0.38 h=0.2 d=0.015 al=hnap
+call lg_box x=-7.17 y=1.375 z=-0.198 w=0.38 h=0.23 d=0.015 al=hnap
 pop
 prop hnap obj.name=hid Barnaby
 prop hnap beh.hidden=1
@@ -3608,27 +3630,42 @@ prop keyes beh.turn=180
 prop keyes beh.hinge=king axis
 prop keyes beh.moveTime=9
 prop keyes beh.moveMode=switch
-push at -10 0 yaw=35
-call lg_box x=-0.99 y=1.11 z=0 w=0.42 h=2.18 d=2.2 al=kfall
-call lg_box x=-0.53 y=1.085 z=0 w=0.42 h=2.13 d=2.14 al=kfall
-call lg_box x=-0.07 y=1.06 z=0 w=0.42 h=2.08 d=2.08 al=kfall
-call lg_box x=0.39 y=1.035 z=0 w=0.42 h=2.03 d=2.02 al=kfall
-call lg_box x=0.85 y=1.01 z=0 w=0.42 h=1.98 d=1.96 al=kfall
-call lg_box x=1.31 y=0.985 z=0 w=0.42 h=1.93 d=1.9 al=kfall
-call lg_box x=1.77 y=0.96 z=0 w=0.42 h=1.88 d=1.84 al=kfall
-call lg_box x=2.23 y=0.935 z=0 w=0.42 h=1.83 d=1.78 al=kfall
-call lg_box x=2.69 y=0.91 z=0 w=0.42 h=1.78 d=1.72 al=kfall
-call lg_box x=3.15 y=0.885 z=0 w=0.42 h=1.73 d=1.66 al=kfall
-call lg_box x=3.61 y=0.86 z=0 w=0.42 h=1.68 d=1.6 al=kfall
-call lg_box x=4.07 y=0.835 z=0 w=0.42 h=1.63 d=1.54 al=kfall
-call lg_box x=4.53 y=0.81 z=0 w=0.42 h=1.58 d=1.48 al=kfall
-call lg_box x=4.99 y=0.785 z=0 w=0.42 h=1.53 d=1.42 al=kfall
-call lg_box x=5.75 y=1.075 z=0 w=0.5 h=2.05 d=2.4 al=kfallg
-pop
+call lg_disc x=-21.2 y=2.35 z=-5.6 d=5.4 t=0.7 al=kfall tilt=98 yaw=0
+call lg_disc x=-21.2 y=2.273 z=-5.055 d=4.6 t=0.5 al=kfall tilt=98 yaw=0
+call lg_disc x=-21.2 y=2.218 z=-4.659 d=4.9 t=0.3 al=kfall tilt=98 yaw=0
+call lg_disc x=-21.2 y=2.162 z=-4.263 d=3.5 t=0.46 al=kfall tilt=98 yaw=0
+call lg_disc x=-21.2 y=2.104 z=-3.847 d=3.37 t=0.46 al=kfall tilt=98 yaw=0
+call lg_disc x=-21.2 y=2.045 z=-3.431 d=3.24 t=0.46 al=kfall tilt=98 yaw=0
+call lg_disc x=-21.2 y=1.987 z=-3.015 d=3.11 t=0.46 al=kfall tilt=98 yaw=0
+call lg_disc x=-21.2 y=1.928 z=-2.599 d=2.98 t=0.46 al=kfall tilt=98 yaw=0
+call lg_disc x=-21.2 y=1.87 z=-2.184 d=2.85 t=0.46 al=kfall tilt=98 yaw=0
+call lg_disc x=-21.2 y=1.811 z=-1.768 d=2.72 t=0.46 al=kfall tilt=98 yaw=0
+call lg_disc x=-21.2 y=1.753 z=-1.352 d=2.59 t=0.46 al=kfall tilt=98 yaw=0
+call lg_disc x=-21.2 y=1.694 z=-0.936 d=2.46 t=0.46 al=kfall tilt=98 yaw=0
+call lg_disc x=-21.2 y=1.636 z=-0.52 d=2.33 t=0.46 al=kfall tilt=98 yaw=0
+call lg_disc x=-21.2 y=1.578 z=-0.104 d=2.2 t=0.46 al=kfall tilt=98 yaw=0
+call lg_disc x=-21.2 y=1.519 z=0.312 d=2.07 t=0.46 al=kfall tilt=98 yaw=0
+call lg_disc x=-21.2 y=1.459 z=0.738 d=3.3 t=0.3 al=kfall tilt=98 yaw=0
+call lg_disc x=-21.2 y=1.418 z=1.035 d=2.7 t=0.3 al=kfall tilt=98 yaw=0
+call lg_disc x=-21.2 y=1.376 z=1.332 d=2.3 t=0.3 al=kfall tilt=98 yaw=0
+call lg_disc x=-21.2 y=1.327 z=1.678 d=2.05 t=0.34 al=kfall tilt=98 yaw=0
+call lg_disc x=-21.2 y=1.283 z=1.995 d=2.29 t=0.34 al=kfall tilt=98 yaw=0
+call lg_disc x=-21.2 y=1.238 z=2.312 d=2.53 t=0.34 al=kfall tilt=98 yaw=0
+call lg_disc x=-21.2 y=1.193 z=2.629 d=2.77 t=0.34 al=kfall tilt=98 yaw=0
+call lg_disc x=-21.2 y=1.139 z=3.015 d=2.9 t=0.22 al=kfallg tilt=98 yaw=0
+call lg_disc x=-21.2 y=1.111 z=3.213 d=1.7 t=0.2 al=kfall tilt=98 yaw=0
+call lg_disc x=-21.2 y=1.007 z=3.956 d=0.36 t=1.5 al=kfallg tilt=98 yaw=0
+call lg_disc x=-21.2 y=1 z=4.006 d=0.34 t=1.15 al=kfallg tilt=90 yaw=90
+call lg_box x=-21.2 y=2.166 z=2.425 w=1.44 h=0.46 d=0.25 al=kfallf
+call lg_box x=-21.2 y=2.297 z=1.95 w=0.3 h=0.64 d=0.6 al=kfallf
+call lg_box x=-21.62 y=2.171 z=2.11 w=0.4 h=0.36 d=0.08 al=kfallf
+call lg_box x=-20.78 y=2.171 z=2.11 w=0.4 h=0.36 d=0.08 al=kfallf
 prop kfall obj.name=the fallen king
 prop kfall beh.hidden=1
 prop kfallg obj.name=the fallen king
 prop kfallg beh.hidden=1
+prop kfallf obj.name=the fallen king
+prop kfallf beh.hidden=1
 place Loot_ChestLarge kcrown at -13.4 -1.5 y=0.1 yaw=90
 prop kcrown obj.name=the kings crown
 prop kcrown if.open=signal|kingdown
@@ -3655,7 +3692,6 @@ pop
 place Creature_StrawMan kpawna at -98 -29 h=2.5 yaw=90
 prop kpawna obj.name=black pawns
 prop kpawna beh.hidden=1
-prop kpawna creature.zone=the board
 prop kpawna creature.respawn=0
 prop kpawna tint.color=#17171d
 prop kpawna tint.amount=0.78
@@ -3666,7 +3702,6 @@ prop kpawna creature.size=1.1
 place Creature_StrawMan kpawnb at -98 -7 h=2.5 yaw=90
 prop kpawnb obj.name=black pawns
 prop kpawnb beh.hidden=1
-prop kpawnb creature.zone=the board
 prop kpawnb creature.respawn=0
 prop kpawnb tint.color=#17171d
 prop kpawnb tint.amount=0.78
@@ -3677,7 +3712,6 @@ prop kpawnb creature.size=1.1
 place Creature_Warhorse kknight at -96 -24 h=2.5 yaw=90
 prop kknight obj.name=black pieces
 prop kknight beh.hidden=1
-prop kknight creature.zone=the board
 prop kknight creature.respawn=0
 prop kknight tint.color=#17171d
 prop kknight tint.amount=0.78
@@ -3688,7 +3722,6 @@ prop kknight creature.size=1.2
 place Creature_DuskMoth kbishop at -96 -12 h=2.5 yaw=90
 prop kbishop obj.name=black pieces
 prop kbishop beh.hidden=1
-prop kbishop creature.zone=the board
 prop kbishop creature.respawn=0
 prop kbishop tint.color=#17171d
 prop kbishop tint.amount=0.78
@@ -3699,7 +3732,6 @@ prop kbishop creature.size=1.6
 place Creature_StoneGiant kboss at -101 -18 h=2.5 yaw=90
 prop kboss obj.name=the Black King
 prop kboss beh.hidden=1
-prop kboss creature.zone=the board
 prop kboss creature.respawn=0
 prop kboss tint.color=#17171d
 prop kboss tint.amount=0.78
@@ -3744,7 +3776,7 @@ prop kbtne else.use=message||It ticks, but it is not this one's turn.
 prop kbtnw if.use=signal|piecesdown\n!signal|kingdown\nstate|clock hand|closed\nstate|clock side|open
 prop kbtnw on.use=sound||event:/ui/click\nclose|clock side\nopen|clock hand\nhide|clock lamp w\nmessage||HIS time is running. Now!\nwait|18\nclose|clock hand\nshow|clock lamp e\nsound||event:/ui/click\nmessage||Your time. The lamp is on the other clock.
 prop kbtnw else.use=message||It ticks, but it is not this one's turn.
-prop kboss on.defeat=signal||kingdown\nstopsound|king music\nhide|clock lamp e\nhide|clock lamp w\nshow|the fallen king\nsound||event:/wildlife/boss/boss_rumble\nmessage||The king lies down. He does it slowly, and by himself, as one does when one has understood the position. Under his foot there was a box.
+prop kboss on.defeat=signal||kingdown\nstopsound|king music\nhide|clock lamp e\nhide|clock lamp w\nshow|the fallen king\nsound||event:/wildlife/boss/boss_rumble\nmessage||Behind the board the king lies down in the sand. He does it slowly, and by himself, as one does when one has understood the position. Where he stood there is a box.
 pop
 # --- five stones, and a sign -----------------------------------------------------------------------------------------------
 push at -52.20 -15.00 h=0
@@ -3795,6 +3827,7 @@ call lg_paint al=kcore c=#1d1d24
 call lg_paint al=kfront c=#2c2c36
 call lg_paint al=kgold c=#b8933c
 call lg_paint al=kfall c=#1d1d24
+call lg_paint al=kfallf c=#34343f
 call lg_paint al=kfallg c=#b8933c
 call lg_paint al=kstep c=#6d6a63
 call lg_paint al=keyes c=#ff9a3c a=1.6 s=glow
@@ -4252,4 +4285,5 @@ clear at 30.4 -1.1 r=1.2 all only=^Log\b
 clear from 0.1 4.1 to 1.9 -63.5 r=0.6 all body only=Tree(?!Log|_Stump)
 # edge trees
 clear at -14.9 38.25 r=1.5 all only=Bamboo
+clear at -12.7 21.7 r=1.5 all only=BigPalm
 save Somewhere to Stay

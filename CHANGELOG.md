@@ -16,8 +16,7 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   the dog, let the cat keep gulls off the crops, hear the parrot call before the shark bites. Forget to feed one and it dies
   ([guide 5.1](docs/GUIDE.md#animals-that-live-on-your-raft)).
 - **Telescope and Marine binoculars** (fix, players): the upgrade's stars no longer hang before your eyes while you look through them.
-  Marine binoculars now lighten dusk and night in every world, as their text says, not only with **Binoculars see through fog** on,
-  and by more than before.
+  And Marine binoculars now really lighten dusk and night, as their text says, in every world: before, nothing got lighter.
 - **Hunger and thirst** (world setting): in World settings, next to Monster difficulty, food and water can run down 10 % or 5 %
   slower, or 5 to 25 % faster. Raft's own (0 %) is the default. The host can change it in a world (Esc > Custom Islands, or
   `HungerRate`) ([guide 9.2](docs/GUIDE.md#92-world-rules-monster-difficulty-and-build-cost)).
