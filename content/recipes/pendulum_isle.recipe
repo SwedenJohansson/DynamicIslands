@@ -108,8 +108,9 @@ place RT_PillarThick frame at -2.5 -1 ground
 place RT_PillarThick frame at -2.5 1 ground
 place RT_PillarThick frame at 2.5 -1 ground
 place RT_PillarThick frame at 2.5 1 ground
-place RT_Pillar beam at 0 -1 ground y=6.1 rot=0,0,90 sy=1.8
-place RT_Pillar beam at 0 1 ground y=6.1 rot=0,0,90 sy=1.8
+place RT_Pillar beam at 2.7 -1 ground y=6.1 rot=0,0,90 sy=1.8
+place RT_Pillar beam at 2.7 1 ground y=6.1 rot=0,0,90 sy=1.8
+place RT_Pillar beam at 0 -1.1 ground y=6.2 rot=90,0,0 sy=0.74
 place RT_Pillar chain at 0 -0.2 ground y=2.6 sy=1.17
 place RT_Pillar chain at 0 0.2 ground y=2.6 sy=1.17
 place "Box Big" cradle at 0 0 ground sit

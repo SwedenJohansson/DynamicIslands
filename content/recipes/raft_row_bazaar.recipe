@@ -95,23 +95,23 @@ place Placeable_Lantern_Metal - at -3 0 y=0.1 drop
 pop
 
 # --- Stalls on the market's deck --------------------------------------------------------------------------------------
-push at -7.5 47.5 h=1.05
+push at -7.5 47.5 h=0.35
 call hw_stall w=2 d=2
 place Loot_ChestSmall drawer at 1.5 2 y=0.1 sit
 pop
-push at -1.5 47.5 h=1.05
+push at -1.5 47.5 h=0.35
 call hw_stall w=2 d=2
 place Pickup_Landmark_MarketGood_Banana_CrateSmall01 - at 1.5 1.5 y=0.1 sit
 pop
-push at 4.5 47.5 h=1.05
+push at 4.5 47.5 h=0.35
 call hw_stall w=2 d=2
 place "Box Small" - at 1 1.5 y=0.1 sit
 pop
-push at -7.5 53.5 h=1.05
+push at -7.5 53.5 h=0.35
 call hw_stall w=2 d=2
 place Pickup_Landmark_MarketGood_Banana_Basket01 - at 1.5 1.5 y=0.1 sit
 pop
-push at 4.5 53.5 h=1.05
+push at 4.5 53.5 h=0.35
 call hw_stall w=2 d=2
 place Note_Sign shortage at 1.5 0.4 y=0.1 sit
 pop
