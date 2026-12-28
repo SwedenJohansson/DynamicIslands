@@ -1815,6 +1815,7 @@ a tortoise and a piglet. On an island they are wild and harmless.
 gets hungry and again before it dies. No time passes for them while the world is closed.
 
 A world with such animals opens without the mod too: chickens stand in their places, and the trays and baskets are gone.
+With the mod back, the chickens are the animals again; trays you must build anew if the world was saved without the mod.
 
 | Animal | Eats from | While it is fed | When it is killed |
 |---|---|---|---|

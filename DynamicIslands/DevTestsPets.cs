@@ -125,7 +125,7 @@ namespace DynamicIslands
 				case "put":
 				{
 					int n = a.Length > 2 ? (int)PtF(a[2], 1f) : 1, floor = a.Length > 3 ? (int)PtF(a[3], 0f) : 0; bool every = k == null; for (int i = 0; i < (every ? PetKinds.All.Length : n); i++) { if (every) k = PetKinds.All[i]; PetBody b = PtPut(k, floor, i + PtAll.Count); Check(ref ok, b != null, "  a " + k.Label + (b != null ? " #" + b.Index : " (none)")); yield return null; }
-					yield return new WaitForSeconds(1.5f); foreach (PetBody b in PtAll) Check(ref ok, b.OnRaft && b.Brain.Running && b.Skin != null, "  " + PtSay(b)); Log((ok ? "PASS" : "FAIL") + ": pets put"); break;
+					float since = Time.realtimeSinceStartup; while (PtAll.Any(b => b.Skin == null) && Time.realtimeSinceStartup - since < 30f) yield return null; Log("  all have their model after " + (Time.realtimeSinceStartup - since).ToString("F1") + " s"); yield return new WaitForSeconds(1.5f); foreach (PetBody b in PtAll) Check(ref ok, b.OnRaft && b.Brain.Running && b.Skin != null, "  " + PtSay(b)); Log((ok ? "PASS" : "FAIL") + ": pets put"); break;
 				}
 				case "walk": yield return PtWalk(a.Length > 1 ? PtF(a[1], 60f) : 60f, a.Length > 2 ? PtF(a[2], 1f) : 1f, a.Contains("sail")); break;
 				case "clear": foreach (PetBody b in PtAll) PtKill(me, b); yield return new WaitForSeconds(4f); foreach (PetWorld.Laid g in PetWorld.Gifts.ToList()) PetWorld.Pick(g); Check(ref ok, PtAll.Count == 0, "none left on the raft (" + PtAll.Count + ")"); Log((ok ? "PASS" : "FAIL") + ": pets clear"); break;
@@ -172,10 +172,10 @@ namespace DynamicIslands
 		{
 			// on the deck with nothing to eat: hungry after its time, warned, dead a day later
 			foreach (PetBody o in PtAll) PetWorld.Kill(o); yield return new WaitForSeconds(4f);
-			bool ok = true; PetBody b = PtPut(k, 0, 5, 1f, 0.05f); if (b == null) { Fail("pets hungry: none made"); yield break; } PetWorld.AllSaid.Clear(); var hold = PetThing.Trays.Where(t => t != null && t.Placed).ToDictionary(t => t.Index, t => PetWorld.Holds(t.Index)); PetWorld.Said = ""; PetWorld.EmptyForTest = true; PetWorld.TestSpeed = 60f; float t0 = Time.time, hungry = -1f, warned = -1f, dead = -1f; string first = null, second = null;
+			bool ok = true; PetBody b = PtPut(k, 0, 5, 1f, 0.05f); if (b == null) { Fail("pets hungry: none made"); yield break; } if (k.Name != "Cat") b.Ai.nameTag.SetTextNetworked(k.Label + "y"); PetWorld.AllSaid.Clear(); var hold = PetThing.Trays.Where(t => t != null && t.Placed).ToDictionary(t => t.Index, t => PetWorld.Holds(t.Index)); PetWorld.Said = ""; PetWorld.EmptyForTest = true; PetWorld.TestSpeed = 60f; float t0 = Time.time, hungry = -1f, warned = -1f, dead = -1f; bool shot = false; string first = null, second = null;
 			while (Time.time - t0 < 90f && dead < 0f)
 			{
-				yield return null; if (b == null || b.Dead) { dead = Time.time - t0; break; } if (b.Hungry && hungry < 0f) hungry = Time.time - t0; if (first == null) first = PetWorld.AllSaid.FirstOrDefault(s => s.Contains("is hungry")); if (second == null) { second = PetWorld.AllSaid.FirstOrDefault(s => s.Contains("will soon die")); if (second != null) warned = Time.time - t0; }
+				yield return null; if (b == null || b.Dead) { dead = Time.time - t0; break; } if (b.Hungry && hungry < 0f) hungry = Time.time - t0; if (hungry > 0f && !shot && Time.time - t0 > hungry + 3f) { shot = true; yield return new WaitForEndOfFrame(); if (b != null) PtLook("hungry_" + b.Kind.Name, b); } if (first == null) first = PetWorld.AllSaid.FirstOrDefault(s => s.Contains("is hungry")); if (second == null) { second = PetWorld.AllSaid.FirstOrDefault(s => s.Contains("will soon die")); if (second != null) warned = Time.time - t0; }
 			}
 			PetWorld.EmptyForTest = false; PetWorld.TestSpeed = 1f; yield return new WaitForSeconds(0.5f); Check(ref ok, hungry > 0f && first != null, "  hungry after " + hungry.ToString("F1") + " s: \"" + first + "\""); Check(ref ok, warned > hungry && second != null, "  warned after " + warned.ToString("F1") + " s: \"" + second + "\""); Check(ref ok, dead > warned && PetWorld.AllSaid.Count == 3 && PetWorld.Said.Contains("died of hunger"), "  dead after " + dead.ToString("F1") + " s: \"" + PetWorld.Said + "\""); Log((ok ? "PASS" : "FAIL") + ": pets hungry");
 		}

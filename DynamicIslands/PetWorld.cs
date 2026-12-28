@@ -30,7 +30,7 @@ namespace DynamicIslands.Editor
 
 		internal static void Reset()
 		{
-			lives.Clear(); trays.Clear(); known.Clear(); foreach (Laid g in laid) if (g.Shown != null) UnityEngine.Object.Destroy(g.Shown.gameObject); laid.Clear(); nextLaid = 1; lastHour = -1f; owed = 0f; hungryNow.Clear(); dyingNow.Clear(); PetFloor.Clear(); PetSkills.Reset();
+			lives.Clear(); trays.Clear(); known.Clear(); asWas.Clear(); foreach (Laid g in laid) if (g.Shown != null) UnityEngine.Object.Destroy(g.Shown.gameObject); laid.Clear(); nextLaid = 1; lastHour = -1f; owed = 0f; hungryNow.Clear(); dyingNow.Clear(); PetFloor.Clear(); PetSkills.Reset();
 		}
 
 		#region Saved with the world
@@ -38,11 +38,11 @@ namespace DynamicIslands.Editor
 		static string N(float f) { return f.ToString("0.###", Inv); }
 		static float F(string s) { float f; return float.TryParse(s, NumberStyles.Float, Inv, out f) ? f : 0f; }
 
-		/// <summary>Tests: loads a world as Raft does without the mod: nobody knows the animals.</summary>
-		internal static bool Unknown;
+		/// <summary>Tests: loads a world as Raft does without the mod: nobody knows the animals, and our lines stay in the file as they were.</summary>
+		internal static bool Unknown; static readonly List<string> asWas = new List<string>();
 		internal static bool ReadLine(string key, string value)
 		{
-			if (Unknown) return key == "pet" || key == "tray" || key == "gift";
+			if (Unknown) { bool ours = key == "pet" || key == "tray" || key == "gift"; if (ours) asWas.Add("@" + key + "=" + value); return ours; }
 			string[] f = (value ?? "").Trim().Split(':'); uint i;
 			switch (key)
 			{
@@ -59,11 +59,11 @@ namespace DynamicIslands.Editor
 
 		internal static IEnumerable<string> WriteLines()
 		{
-			var l = new List<string>(); if (!Raft_Network.IsHost) return l;
+			var l = new List<string>(); if (!Raft_Network.IsHost) return l; if (Unknown) return asWas;
 			foreach (Life x in lives.Values) l.Add("@pet=" + string.Join(":", new[] { x.Index.ToString(Inv), x.Kind.Name, N(x.Age), N(x.Fed), N(x.Starved), N(x.Pair), N(x.Gift) }));
 			foreach (KeyValuePair<uint, int> t in trays) if (t.Value > 0) l.Add("@tray=" + t.Key.ToString(Inv) + ":" + t.Value); foreach (Laid g in laid) l.Add("@gift=" + Line(g)); return l;
 		}
-		internal static bool HasState { get { return lives.Count > 0 || trays.Values.Any(v => v > 0) || laid.Count > 0; } }
+		internal static bool HasState { get { return asWas.Count > 0 || lives.Count > 0 || trays.Values.Any(v => v > 0) || laid.Count > 0; } }
 
 		#endregion
 

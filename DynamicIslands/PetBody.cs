@@ -214,11 +214,12 @@ namespace DynamicIslands.Editor
 			if (!sign.activeSelf) sign.SetActive(true); if (Camera.main != null) SignTo(Camera.main.transform.position);
 		}
 		/// <summary>The sign turns to the eye that looks (and to the camera of a test picture).</summary>
+		float signSize = 0.27f;
 		internal void SignTo(Vector3 eye)
 		{
 			if (sign == null || !sign.activeSelf || Holder == null) return;
-			Vector3 at = Holder.position + Vector3.up * (Kind.Height * Scale + 0.34f + 0.02f * Mathf.Sin(Time.time * 2.2f)); sign.transform.position = at; sign.transform.rotation = Quaternion.LookRotation(at - eye, Vector3.up);
-			float s = 0.30f * Mathf.Clamp((at - eye).magnitude / 6f, 1f, 2.2f) / Mathf.Max(0.01f, transform.lossyScale.x); sign.transform.localScale = new Vector3(s, s, s);
+			signSize = 0.27f * Mathf.Clamp((Holder.position - eye).magnitude / 6f, 1f, 2.2f); Vector3 at = Holder.position + Vector3.up * (Kind.Height * Scale + 0.06f + 0.5f * signSize + 0.015f * Mathf.Sin(Time.time * 2.2f)); sign.transform.position = at; sign.transform.rotation = Quaternion.LookRotation(at - eye, Vector3.up);
+			float s = signSize / Mathf.Max(0.01f, transform.lossyScale.x); sign.transform.localScale = new Vector3(s, s, s);
 		}
 
 		/// <summary>Raft's own name for it, over its back and turned to the one who looks.</summary>
@@ -228,7 +229,7 @@ namespace DynamicIslands.Editor
 		}
 		internal void TagTo(Vector3 eye)
 		{
-			if (tag == null || Holder == null || !tag.gameObject.activeInHierarchy) return; float over = Kind.Height * Scale + (Hungry ? 0.62f : 0.16f);
+			if (tag == null || Holder == null || !tag.gameObject.activeInHierarchy) return; float over = Kind.Height * Scale + (Hungry ? signSize + 0.18f : 0.16f);
 			Vector3 at = Holder.position + Vector3.up * over; tag.rotation = Quaternion.LookRotation(at - eye, Vector3.up) * tagTurn; if (text == null) FindText(); tag.position = at; if (text != null) { Vector3 off = at - text.position; tag.position += off; }
 		}
 		static bool said; Transform text; MeshRenderer textShows; Quaternion tagTurn = Quaternion.identity;
@@ -322,7 +323,7 @@ namespace DynamicIslands.Editor
 			var f = new GameObject("Food"); f.transform.SetParent(go.transform, false); f.transform.localPosition = new Vector3(0f, 0.06f, -0.02f); f.transform.localScale = new Vector3(0.62f, 0.62f, 1f); MeshFilter shape = f.AddComponent<MeshFilter>(); Material m; Sprite s = null; Mesh card;
 			if (!foods.TryGetValue(k.Eats, out m) || m == null)
 			{
-				Item_Base i = (k.Eats & PetDiet.Grass) != 0 ? ItemManager.GetItemByName("Seed_Grass") ?? ItemManager.GetItemByName("Placeable_Cropplot_Grass") : PetItems.Tray((k.Eats & PetDiet.Meat) != 0); if (i != null && i.settings_Inventory != null) s = i.settings_Inventory.Sprite;
+				Item_Base i = (k.Eats & PetDiet.Grass) != 0 ? ItemManager.GetItemByName("Placeable_Cropplot_Grass") : PetItems.Tray((k.Eats & PetDiet.Meat) != 0); if (i != null && i.settings_Inventory != null) s = i.settings_Inventory.Sprite;
 				foods[k.Eats] = m = Look(s != null ? s.texture : Texture2D.whiteTexture, 3011); if (s != null) { Rect r = s.textureRect; Texture t = s.texture; cards[k.Eats] = Card(new Rect(r.x / t.width, r.y / t.height, r.width / t.width, r.height / t.height)); }
 			}
 			shape.sharedMesh = cards.TryGetValue(k.Eats, out card) && card != null ? card : Quad; Renderer fr = f.AddComponent<MeshRenderer>(); Plain(fr, m); return go;
