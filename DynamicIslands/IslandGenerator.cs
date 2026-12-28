@@ -3333,6 +3333,7 @@ namespace DynamicIslands.Editor
 					// Ice at the shore stays as Raft has it, flat at the waterline)
 					Vector3 lean = Vector3.up;
 					bool flat = kind.IndexOf("Ice", StringComparison.OrdinalIgnoreCase) < 0 && LiesFlat(kind, scale, ground, x, z0, out lean);
+					bool along = !flat && LiesAlong(kind, objectSize * scale, yaw, ground, x, z0, ref lean); // (a sunken container: along its slope)
 					if (flat && Vector3.Angle(Vector3.up, lean) > 20f) continue; // (lean down: the ground under its rim isn't level enough)
 					// (ice: not where the beach under its mesh's middle rises well over its pivot's - kept out of that sand it stood
 					// 1.6 m over the shore at its pivot, CIGenMatrix; Raft lays shore ice on gentle beaches)
@@ -3351,10 +3352,12 @@ namespace DynamicIslands.Editor
 					// (ice at the shore lies flat at the waterline as Raft has it: down to the lowest ground under it but no lower than
 					// the sea - set at the ground under its middle, its low side stood in the air over a sloping beach)
 					if (kind.IndexOf("Ice", StringComparison.OrdinalIgnoreCase) >= 0) y = Mathf.Min(h, Mathf.Max(y, Sea));
-					if (measured != null && measured.Above < -0.2f && measured.Size > 0.5f) y += Mathf.Max(measured.Above / measured.Size, -0.6f) * objectSize * scale;
+					if (along) y = AlongHeight(objectSize * scale, yaw, ground, x, z0) - 0.35f;
+					else if (measured != null && measured.Above < -0.2f && measured.Size > 0.5f) y += Mathf.Max(measured.Above / measured.Size, -0.6f) * objectSize * scale;
 					// (never out of sight - but not ice, which keeps to the waterline: its mesh hangs 7 m under its pivot, and kept a
 					// third of its height up it stood 2.5 m over the shore, CIGenMatrix)
-					if (!flat && kind.IndexOf("Ice", StringComparison.OrdinalIgnoreCase) < 0) y = Mathf.Max(y, LowestShowing(kind, scale, ground.Surface(x, z0), 0.35f));
+					if (along) { }
+					else if (!flat && kind.IndexOf("Ice", StringComparison.OrdinalIgnoreCase) < 0) y = Mathf.Max(y, LowestShowing(kind, scale, ground.Surface(x, z0), 0.35f));
 					// (ice: only its top kept out of the ground - at the waterline on a beach whose middle is higher the sand rose over
 					// it, up to 1.9 m, CIGroundTypes; by the ground at its mesh's middle too, which lies off its pivot: by the pivot's
 					// alone the sand there still rose up to 0.8 m over it)
@@ -3647,6 +3650,30 @@ namespace DynamicIslands.Editor
 			Bounds b;
 			if (proto == null || !PlaceableCatalog.LocalBounds(name, out b)) return Vector3.zero;
 			return Quaternion.Euler(0f, yaw, 0f) * (Vector3.Scale(b.center, proto.transform.localScale) * scale);
+		}
+
+		/// <summary>A sunken container (Raft's Reef_Container, 8 m long) lies along the slope under it: set level, one end hung up to
+		/// 5 m over the sea floor and the other lay under it (130 of 603 on our islands, 12-28). lean: the ground's up there, by the
+		/// ground under its ends and its sides, never steeper than 50 degrees.</summary>
+		static bool LiesAlong(string name, float size, float yaw, Ground ground, float x, float z, ref Vector3 lean)
+		{
+			if (name != "Reef_Container") return false;
+			Quaternion q = Quaternion.Euler(0f, yaw, 0f);
+			Vector3 f = q * Vector3.forward, r = q * Vector3.right;
+			float half = size * 0.45f, side = size * 0.15f;
+			float a = (ground.Surface(x + f.x * half, z + f.z * half) - ground.Surface(x - f.x * half, z - f.z * half)) / (2f * half);
+			float b = (ground.Surface(x + r.x * side, z + r.z * side) - ground.Surface(x - r.x * side, z - r.z * side)) / (2f * side);
+			Vector3 g = f * a + r * b;
+			g = Vector3.ClampMagnitude(g, 1.19f);
+			lean = new Vector3(-g.x, 1f, -g.z).normalized;
+			return true;
+		}
+
+		/// <summary>The ground's height under such a container: the mean of its middle's and its two ends'.</summary>
+		static float AlongHeight(float size, float yaw, Ground ground, float x, float z)
+		{
+			Vector3 f = Quaternion.Euler(0f, yaw, 0f) * Vector3.forward * (size * 0.45f);
+			return (ground.Surface(x, z) * 2f + ground.Surface(x + f.x, z + f.z) + ground.Surface(x - f.x, z - f.z)) / 4f;
 		}
 
 		/// <summary>

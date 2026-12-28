@@ -456,7 +456,6 @@ call lg_box x=-12.877 y=14.942 z=13.78 w=2.646 h=0.8 d=0.8 al=bone yaw=-27.458 r
 call lg_box x=-12.319 y=12.513 z=13.9 w=2.69 h=0.75 d=0.75 al=bone yaw=-7.721 roll=-69.392
 call lg_box x=-11.129 y=10.253 z=14.02 w=2.774 h=0.7 d=0.7 al=bone yaw=-4.593 roll=-55.07
 call lg_box x=-9.369 y=8.277 z=14.14 w=2.88 h=0.65 d=0.65 al=bone yaw=-3.39 roll=-41.672
-call lg_box x=-7.129 y=6.686 z=14.26 w=2.985 h=0.6 d=0.6 al=bone yaw=-2.799 roll=-29.222
 call lg_box x=2.99 y=26.313 z=13.06 w=4.507 h=1.1 d=1.1 al=bone yaw=-1.645 roll=-10.493
 call lg_box x=6.36 y=25.312 z=13.18 w=3.013 h=1.05 d=1.05 al=bone yaw=-2.682 roll=-25.557
 call lg_box x=8.726 y=23.858 z=13.3 w=2.913 h=1 d=1 al=bone yaw=-3.165 roll=-37.746
@@ -467,7 +466,6 @@ call lg_box x=12.877 y=14.942 z=13.78 w=2.646 h=0.8 d=0.8 al=bone yaw=-152.542 r
 call lg_box x=12.319 y=12.513 z=13.9 w=2.69 h=0.75 d=0.75 al=bone yaw=-172.279 roll=-69.392
 call lg_box x=11.129 y=10.253 z=14.02 w=2.774 h=0.7 d=0.7 al=bone yaw=-175.407 roll=-55.07
 call lg_box x=9.369 y=8.277 z=14.14 w=2.88 h=0.65 d=0.65 al=bone yaw=-176.61 roll=-41.672
-call lg_box x=7.129 y=6.686 z=14.26 w=2.985 h=0.6 d=0.6 al=bone yaw=-177.201 roll=-29.222
 call lg_box x=-2.99 y=25.313 z=18.06 w=4.507 h=1.1 d=1.1 al=bone yaw=-178.355 roll=-10.493
 call lg_box x=-6.36 y=24.312 z=18.18 w=3.013 h=1.05 d=1.05 al=bone yaw=-177.318 roll=-25.557
 call lg_box x=-8.726 y=22.858 z=18.3 w=2.913 h=1 d=1 al=bone yaw=-176.835 roll=-37.746
@@ -717,8 +715,6 @@ pop
 place Story_Light lm_gully at 6.6 20.6 ground yaw=0
 # --- the skull -------------------------------------------------------------------------------------------------------------
 push at 0 0 h=0
-call lg_box x=6.782 y=8.869 z=45.6 w=3.97 h=0.75 d=2 al=skull yaw=-180 roll=86.401
-call lg_box x=6.32 y=12.48 z=45.6 w=3.764 h=0.75 d=2 al=skull yaw=-180 roll=78.807
 call lg_box x=5.427 y=15.717 z=45.6 w=3.377 h=0.75 d=2 al=skull yaw=-180 roll=69.869
 call lg_box x=4.165 y=18.361 z=45.6 w=2.866 h=0.75 d=2 al=skull yaw=-180 roll=58.095
 call lg_box x=2.618 y=20.23 z=45.6 w=2.335 h=0.75 d=2 al=skull yaw=-180 roll=40.927
@@ -727,9 +723,6 @@ call lg_box x=-0.893 y=21.198 z=45.6 w=1.964 h=0.75 d=2 al=skull yaw=-180 roll=-
 call lg_box x=-2.618 y=20.23 z=45.6 w=2.335 h=0.75 d=2 al=skull yaw=-180 roll=-40.927
 call lg_box x=-4.165 y=18.361 z=45.6 w=2.866 h=0.75 d=2 al=skull yaw=-180 roll=-58.095
 call lg_box x=-5.427 y=15.717 z=45.6 w=3.377 h=0.75 d=2 al=skull yaw=-180 roll=-69.869
-call lg_box x=-6.32 y=12.48 z=45.6 w=3.764 h=0.75 d=2 al=skull yaw=-180 roll=-78.807
-call lg_box x=-6.782 y=8.869 z=45.6 w=3.97 h=0.75 d=2 al=skull yaw=-180 roll=-86.401
-call lg_box x=6.782 y=8.953 z=47.4 w=4.147 h=0.75 d=2 al=skull yaw=-180 roll=86.555
 call lg_box x=6.32 y=12.725 z=47.4 w=3.926 h=0.75 d=2 al=skull yaw=-180 roll=79.275
 call lg_box x=4.165 y=18.869 z=47.4 w=2.959 h=0.75 d=2 al=skull yaw=-180 roll=59.209
 call lg_box x=2.618 y=20.822 z=47.4 w=2.38 h=0.75 d=2 al=skull yaw=-180 roll=42.172
@@ -738,7 +731,6 @@ call lg_box x=-0.893 y=21.833 z=47.4 w=1.97 h=0.75 d=2 al=skull yaw=-180 roll=-1
 call lg_box x=-2.618 y=20.822 z=47.4 w=2.38 h=0.75 d=2 al=skull yaw=-180 roll=-42.172
 call lg_box x=-4.165 y=18.869 z=47.4 w=2.959 h=0.75 d=2 al=skull yaw=-180 roll=-59.209
 call lg_box x=-6.32 y=12.725 z=47.4 w=3.926 h=0.75 d=2 al=skull yaw=-180 roll=-79.275
-call lg_box x=-6.782 y=8.953 z=47.4 w=4.147 h=0.75 d=2 al=skull yaw=-180 roll=-86.555
 call lg_box x=6.782 y=9.001 z=49.2 w=4.249 h=0.75 d=2 al=skull yaw=-180 roll=86.637
 call lg_box x=6.32 y=12.865 z=49.2 w=4.019 h=0.75 d=2 al=skull yaw=-180 roll=79.525
 call lg_box x=4.165 y=19.16 z=49.2 w=3.013 h=0.75 d=2 al=skull yaw=-180 roll=59.814
@@ -786,13 +778,11 @@ call lg_box x=-6.782 y=8.69 z=54.6 w=3.592 h=0.75 d=2 al=skull yaw=-180 roll=-86
 call lg_box x=-3.4 y=13.678 z=45.1 w=1 h=11.356 d=0.8 al=skull
 call lg_box x=-4.3 y=13.053 z=45.1 w=1 h=10.105 d=0.8 al=skull
 call lg_box x=-5.2 y=12.167 z=45.1 w=1 h=8.334 d=0.8 al=skull
-call lg_box x=-6.1 y=10.818 z=45.1 w=1 h=5.637 d=0.8 al=skull
 call lg_disc x=-6.4 y=14.8 z=49.3 d=3.4 t=0.5 al=bone2 tilt=90 yaw=90
 call lg_disc x=-6.5 y=14.8 z=49.3 d=2.6 t=0.7 al=dark tilt=90 yaw=90
 call lg_box x=3.4 y=13.678 z=45.1 w=1 h=11.356 d=0.8 al=skull
 call lg_box x=4.3 y=13.053 z=45.1 w=1 h=10.105 d=0.8 al=skull
 call lg_box x=5.2 y=12.167 z=45.1 w=1 h=8.334 d=0.8 al=skull
-call lg_box x=6.1 y=10.818 z=45.1 w=1 h=5.637 d=0.8 al=skull
 call lg_disc x=6.4 y=14.8 z=49.3 d=3.4 t=0.5 al=bone2 tilt=90 yaw=90
 call lg_disc x=6.5 y=14.8 z=49.3 d=2.6 t=0.7 al=dark tilt=90 yaw=90
 call lg_box x=0 y=19.7 z=45.1 w=6 h=2.2 d=0.8 al=skull
@@ -2382,10 +2372,8 @@ call lg_box x=-50.200 y=-5.287 z=43.400 w=0.2 h=10.225 d=0.2 al=frame
 call lg_box x=-50.200 y=4.938 z=43.400 w=0.2 h=10.225 d=0.2 al=frame
 call lg_box x=-50.200 y=-5.287 z=45.600 w=0.2 h=10.225 d=0.2 al=frame
 call lg_box x=-50.200 y=4.938 z=45.600 w=0.2 h=10.225 d=0.2 al=frame
-call lg_box x=-46.600 y=-5.287 z=43.400 w=0.2 h=10.225 d=0.2 al=frame
-call lg_box x=-46.600 y=4.938 z=43.400 w=0.2 h=10.225 d=0.2 al=frame
-call lg_box x=-46.600 y=-5.287 z=45.600 w=0.2 h=10.225 d=0.2 al=frame
-call lg_box x=-46.600 y=4.938 z=45.600 w=0.2 h=10.225 d=0.2 al=frame
+call lg_box x=-46.6 y=5.025 z=43.4 w=0.2 h=10.05 d=0.2 al=frame
+call lg_box x=-46.6 y=5.025 z=45.6 w=0.2 h=10.05 d=0.2 al=frame
 call lg_box x=-46.7 y=11.14 z=43.3 w=7.4 h=0.08 d=0.08 al=frame
 call lg_box x=-50.3 y=10.625 z=43.3 w=0.1 h=1.05 d=0.1 al=frame
 call lg_box x=-48 y=10.625 z=43.3 w=0.1 h=1.05 d=0.1 al=frame
@@ -2756,13 +2744,18 @@ brush flatten from -32.58 31.56 to -34.88 31.56 r=1.2 s=20 frames=300 h=7.85
 # Marit's cabin
 place Placeable_Rug_Round_Small - at -34.60 -87.30 h=2.080 sit
 place Placeable_Bookpile - at -31.21 -86.20 h=2.060 sit yaw=30
+clear at -118.81 18.11 r=2 all only=^Reef_Container
+clear at -113.8 -76.9 r=5 all
+brush flatten from -118.04 -72.66 to -109.56 -81.14 r=3 s=20 frames=300 h=-6.38 line
+place Reef_Container sunkbox1c at -113.8 -76.9 h=-6.43 yaw=135
 # container: A Whaler's Freight
-place Loot_ChestSmall sunkbox1 at -120.23 15.88 h=-13.339 sit yaw=210
+place Loot_ChestSmall sunkbox1 at -113.13 -78.06 h=-6.260 sit yaw=135
 loot sunkbox1 Titanium*2;Scrap*8;Leather*3;Rope*4
 prop sunkbox1 note.title=A Whaler's Freight
 prop sunkbox1 loot.refill=0
-place TP_Moontown_SealedCrate01 - at -120.00 14.67 h=-13.339 sit yaw=42
-place TP_Moontown_Barrel01 - at -121.29 15.43 h=-13.339 sit yaw=30
+place TP_Moontown_SealedCrate01 - at -113.80 -76.19 h=-6.260 sit yaw=147
+place TP_Moontown_Barrel01 - at -115.25 -76.23 h=-6.260 sit yaw=135
+place Placeable_Storage_Medium - at -115.11 -74.95 h=-6.260 sit yaw=215
 # --- end interiors ---
 # --- monsters (monadd.py) ---
 place Creature_StormJelly stormjellies at -48 -120 ground y=2.6

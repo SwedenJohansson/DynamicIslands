@@ -3230,11 +3230,18 @@ place TP_Selene_ComputerRoom_Server01 - at -31.18 6.60 h=34.650 sit yaw=270
 place "VG_DecorationPrefabBase_SmallFridge Variant" - at -41.57 7.70 h=34.650 sit yaw=270
 place Placeable_Clock_Fine - at -30.45 5.30 h=34.650 sit yaw=270
 place LargePlant2 - at -30.95 4.18 h=34.650 sit yaw=270
+clear at -126.41 -97.66 r=2 all only=^Reef_Container
+clear at -126.4 -85.7 r=5 all
+brush flatten from -126.40 -91.70 to -126.40 -79.70 r=3 s=20 frames=300 h=-9.28 line
+place Reef_Container sunkbox1c at -126.4 -85.7 h=-9.33 yaw=0
 # container: Fair Goods, Never Collected
-place Loot_ChestSmall sunkbox1 at -127.14 -95.38 h=-9.943 sit yaw=352
+place Loot_ChestSmall sunkbox1 at -126.05 -84.40 h=-9.160 sit
 loot sunkbox1 Battery*1;Scrap*6;Bolt*3;Plastic*8
 prop sunkbox1 note.title=Fair Goods, Never Collected
 prop sunkbox1 loot.refill=0
+place TP_Moontown_SealedCrate01 - at -126.90 -86.21 h=-9.160 sit yaw=12
+place TP_Moontown_Barrel01 - at -125.85 -87.20 h=-9.160 sit
+place Placeable_Storage_Medium - at -126.85 -88.00 h=-9.160 sit yaw=80
 # --- end interiors ---
 # --- monsters (monadd.py) ---
 place Creature_Lion tinlion at -86 -8 ground yaw=70

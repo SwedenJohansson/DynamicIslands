@@ -4062,12 +4062,18 @@ place Placeable_Table_Square_Small - at -8.90 11.70 h=4.700 sit yaw=90
 place Placeable_Candlestick - at -8.90 11.70 h=5.320 sit
 place Placeable_Chair_Stool - at -9.00 10.90 h=4.700 sit
 place Placeable_Storage_Medium - at -12.61 8.90 h=4.700 sit yaw=90
+clear at 97.39 41.79 r=2 all only=^Reef_Container
+clear at 91.4 81.8 r=5 all
+brush flatten from 88.40 87.00 to 94.40 76.60 r=3 s=20 frames=300 h=-7.48 line
+place Reef_Container sunkbox1c at 91.4 81.8 h=-7.53 yaw=150
 # container: Deep Freight
-place Loot_ChestSmall sunkbox1 at 99.70 44.65 h=-19.414 sit yaw=32
+place Loot_ChestSmall sunkbox1 at 91.74 80.50 h=-7.360 sit yaw=150
 loot sunkbox1 Titanium*2;Scrap*8;CopperOre*4;Glass*2
 prop sunkbox1 note.title=Deep Freight
 prop sunkbox1 loot.refill=0
-place TP_Moontown_SealedCrate01 - at 99.40 43.35 h=-19.414 sit yaw=44
+place TP_Moontown_SealedCrate01 - at 91.58 82.49 h=-7.360 sit yaw=162
+place TP_Moontown_Barrel01 - at 90.17 82.82 h=-7.360 sit yaw=150
+place Placeable_Storage_Medium - at 90.64 84.02 h=-7.360 sit yaw=230
 # wing: the vestibule
 place Placeable_Wardrobe - at -24.05 2.89 h=9.100 sit
 place Mirror_02 - at -23.78 6.59 h=9.400 sit yaw=180

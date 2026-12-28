@@ -2323,11 +2323,18 @@ place Placeable_Chair_Wood - at 103.63 -58.35 h=-9.050 sit yaw=100
 place Shelf_Empty_03 - at 104.60 -61.56 h=-9.050 sit yaw=300
 place Placeable_Bookpile - at 101.62 -61.56 h=-9.050 sit yaw=120
 place Placeable_Bookpile - at 103.62 -62.72 h=-9.050 sit yaw=240
+clear at 46.46 -118.64 r=2 all only=^Reef_Container
+clear at 32.5 -112.6 r=5 all
+brush flatten from 26.50 -112.60 to 38.50 -112.60 r=3 s=20 frames=300 h=-6.58 line
+place Reef_Container sunkbox1c at 32.5 -112.6 h=-6.63 yaw=90
 # container: Costumes, Water Damaged
-place Loot_ChestSmall sunkbox1 at 44.40 -120.34 h=-9.437 sit yaw=239
+place Loot_ChestSmall sunkbox1 at 33.80 -112.95 h=-6.460 sit yaw=90
 loot sunkbox1 Bolt*3;Scrap*6;Hinge*2;Feather*6
 prop sunkbox1 note.title=Costumes, Water Damaged
 prop sunkbox1 loot.refill=0
+place TP_Moontown_SealedCrate01 - at 31.99 -112.10 h=-6.460 sit yaw=102
+place TP_Moontown_Barrel01 - at 31.00 -113.15 h=-6.460 sit yaw=90
+place Placeable_Storage_Medium - at 30.20 -112.15 h=-6.460 sit yaw=170
 # --- end interiors ---
 clearrooms
 # --- house piles (houseloot.py) ---

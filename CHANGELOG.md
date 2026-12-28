@@ -203,6 +203,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   Caves' caves, which its last tunnel strokes had taken away, are back.
 - **Fixed: Huts whose walls hung over their floor** (players): on Opening Move and 31 older islands, some huts, halls
   and sheds had their walls and furniture 15 cm above the floor. They stand on it now.
+- **Fixed: Sunken containers that hung in the water** (players and builders): on a steep sea floor the generator set
+  a shipping container down level, with one end metres over the ground and the other under it. It lies along its
+  slope now. (Islands already saved keep theirs until they are generated again.)
 - **Fixed: Chests nobody could reach** (players): the clam digger's chest on Hush stood on the sea floor under the
   pier, with two planks of the pier gone. The chests of the sunken ships on Wirewalker, The Quiet Table, Ringstone
   Hill and Longpier Haven were inside the hull. They now lie beside it.

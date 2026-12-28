@@ -2065,11 +2065,18 @@ place Placeable_Chair_Wood - at 67.11 -10.40 h=-9.150 sit yaw=270
 place Placeable_Clock_Basic - at 67.23 -9.20 h=-9.150 sit yaw=270
 place Placeable_Wardrobe - at 65.27 -7.30 h=-9.150 sit yaw=90
 place Placeable_ToyRobot - at 67.15 -5.60 h=-9.150 sit yaw=200
+clear at -124.52 11.73 r=2 all only=^Reef_Container
+clear at -108.5 -32.3 r=5 all
+brush flatten from -108.50 -38.30 to -108.50 -26.30 r=3 s=20 frames=300 h=-6.68 line
+place Reef_Container sunkbox1c at -108.5 -32.3 h=-6.73 yaw=0
 # container: Lost Freight
-place Loot_ChestSmall sunkbox1 at -126.00 14.23 h=-10.576 sit yaw=338
+place Loot_ChestSmall sunkbox1 at -108.15 -31.00 h=-6.560 sit
 loot sunkbox1 Scrap*6;Plastic*10;Rope*3;CopperOre*3;DI_TrophyStorm*1
 prop sunkbox1 note.title=Lost Freight
 prop sunkbox1 loot.refill=0
+place TP_Moontown_SealedCrate01 - at -109.00 -32.81 h=-6.560 sit yaw=12
+place TP_Moontown_Barrel01 - at -107.95 -33.80 h=-6.560 sit
+place Placeable_Storage_Medium - at -108.95 -34.60 h=-6.560 sit yaw=80
 # --- end interiors ---
 # --- monsters (monadd.py) ---
 place Creature_StrawMan harvestman at 43 -35 ground yaw=0
