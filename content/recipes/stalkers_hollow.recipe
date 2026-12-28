@@ -465,5 +465,34 @@ quest reward=TitaniumOre*3;Battery*2;MetalIngot*4
 #     as on Caisson Yard; a pit or a dive shaft keeps its depth)
 cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
 # ground, plants and leaves out of the rooms and off the bridges
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# derelict
+place Table_Common_01 - at -50.20 -76.01 h=-2.903 sit yaw=45
+place WBottle_01 - at -50.37 -76.35 h=-1.999 sit yaw=141
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -50.09 -76.26 h=-1.999 sit yaw=215
+place Placeable_Table_Square_Small - at -49.66 -73.01 h=-2.903 sit yaw=45
+place WBottle_01 - at -49.45 -72.89 h=-2.288 sit yaw=134
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -49.86 -73.27 h=-2.288 sit yaw=310
+# hut
+# derelict
+place Table_Common_01 - at -49.86 -73.98 h=-5.903 sit yaw=317
+place Placeable_Chair_Basic - at -50.76 -73.66 h=-5.903 sit yaw=139
+place WBottle_01 - at -50.21 -74.84 h=-4.999 sit yaw=55
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -49.55 -74.13 h=-4.999 sit yaw=225
+place Placeable_Table_Square_Small - at -50.48 -71.48 h=-5.903 sit yaw=47
+place Placeable_Chair_Basic - at -50.11 -71.88 h=-5.984 sit yaw=315
+place WBottle_01 - at -50.60 -71.49 h=-5.288 sit yaw=128
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -50.37 -71.30 h=-5.288 sit yaw=54
+place Placeable_Table_Square_Small - at -50.49 -76.96 h=-5.903 sit yaw=47
+place Placeable_Chair_Basic - at -50.12 -77.36 h=-5.903 sit yaw=316
+place WBottle_01 - at -50.37 -76.90 h=-5.288 sit yaw=311
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -50.71 -77.18 h=-5.288 sit yaw=46
+# hut
+place Placeable_Cupboard_Small - at 12.52 -1.23 h=-0.003 sit
+place Placeable_Lantern_Metal - at 12.34 -1.17 h=0.919 sit yaw=93
+place UT_MarketBasket01 - at 14.50 0.86 h=-0.003 sit yaw=270
+place UT_MarketBasket02 - at 13.28 0.99 h=-0.121 sit yaw=180
+# store
+# --- end of the furniture
 clearrooms
 save The Stalker's Hollow

@@ -461,5 +461,29 @@ place Block_Wall_Tier3 lining at 8.65 2.53 h=-0.42
 prop lining tint.color=#5b6266
 prop lining tint.amount=0.45
 # ground, plants and leaves out of the rooms and off the bridges
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# derelict
+# derelict
+place Placeable_Table_Square_Small - at -48.16 54.90 h=-11.903 sit yaw=90
+place Placeable_Chair_Basic - at -48.16 54.35 h=-11.903 sit
+place WBottle_01 - at -48.35 54.81 h=-11.288 sit yaw=277
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -48.06 54.91 h=-11.288 sit yaw=79
+place Placeable_Table_Square_Small - at -46.91 54.64 h=-11.903 sit
+place WBottle_01 - at -46.97 54.92 h=-11.288 sit yaw=264
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -46.86 54.31 h=-11.288 sit yaw=10
+place Table_Common_01 - at -48.91 56.39 h=-11.903 sit yaw=90
+place WBottle_01 - at -49.11 55.51 h=-10.999 sit yaw=177
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -49.16 56.58 h=-10.999 sit yaw=349
+# derelict
+place Placeable_Table_Square_Small - at -47.81 53.15 h=-8.903 sit yaw=90
+place WBottle_01 - at -48.08 53.05 h=-8.288 sit yaw=8
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -47.73 53.14 h=-8.288 sit yaw=281
+place Table_Common_01 - at -47.31 55.14 h=-8.903 sit yaw=90
+place WBottle_01 - at -47.59 54.22 h=-7.999 sit yaw=273
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -47.36 54.74 h=-7.999 sit yaw=274
+place Placeable_Table_Square_Small - at -47.06 51.65 h=-8.903 sit yaw=90
+place WBottle_01 - at -47.17 51.60 h=-8.288 sit yaw=171
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -46.81 51.59 h=-8.288 sit yaw=268
+# --- end of the furniture
 clearrooms
 save Thalassa Mooring
