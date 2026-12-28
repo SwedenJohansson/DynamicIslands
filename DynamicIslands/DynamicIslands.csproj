@@ -299,6 +299,13 @@
     <Compile Include="PetBody.cs" />
     <Compile Include="PetBrain.cs" />
     <Compile Include="PetWorld.cs" />
+    <Compile Include="RareOres.cs" />
+    <Compile Include="OreBlock.cs" />
+    <Compile Include="OreWorld.cs" />
+    <Compile Include="OreForces.cs" />
+    <Compile Include="OreFinds.cs" />
+    <Compile Include="OreWorn.cs" />
+    <Compile Include="OreHand.cs" />
     <Compile Include="PetSkills.cs" />
     <Compile Include="ChessGames.cs" />
     <Compile Include="ChessWindow.cs" />

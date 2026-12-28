@@ -16,6 +16,8 @@ namespace DynamicIslands.Editor
 		/// <summary>A square's side, how high the field's top lies, and the whole board's size (that of Raft's tic-tac-toe, whose colliders it has).</summary>
 		public const float Square = 0.066f, Top = 0.042f, SizeX = 0.75f, SizeZ = 0.64f;
 		public const string LightWood = "#f0d9a8/wood", DarkWood = "#38221a/wood";
+		/// <summary>The pearl board's materials (RareOres): mother-of-pearl, black pearl, and the pale and dark squares.</summary>
+		internal const string PearlLight = "#efe6dc/steel", PearlDark = "#3a3350/steel", PearlSand = "#d8cdbf/steel", PearlSlate = "#6b6f86/steel", PearlRim = "#4a3324/darkwood";
 		const string Rim = "#7a4d2b/wood", RimEnd = "#5d3820/wood", LightSquare = "#dcbb82/wood", DarkSquare = "#8b5630/wood", Nail = "brass", Rope = "rope";
 
 		static string F(float v) { return v.ToString("0.####", CultureInfo.InvariantCulture); }

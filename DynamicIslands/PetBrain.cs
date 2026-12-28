@@ -174,7 +174,7 @@ namespace DynamicIslands.Editor
 		float Radius { get { return b.Kind.Radius * b.Scale; } }
 		float Height { get { return b.Kind.Height * b.Scale; } }
 
-		public void Leave() { if (!running) return; running = false; search = null; path = null; food = null; now = Do.None; b.Mood = PetMood.Stand; }
+		public void Leave() { if (!running) return; running = false; called = false; search = null; path = null; food = null; now = Do.None; b.Mood = PetMood.Stand; }
 
 		void Begin()
 		{
@@ -192,7 +192,7 @@ namespace DynamicIslands.Editor
 		void Rest(float time) { now = Do.Idle; until = Time.time + time; Mood(PetMood.Stand); search = null; path = null; food = null; }
 		void Mood(PetMood m) { if (b.Mood == m) return; b.Mood = m; PetWorld.TellMood(b); }
 
-		public void Hurt(Vector3 from) { fleeUntil = Time.time + 3.5f; if (running && now != Do.Fall) { food = null; Search(null, null, 140, Do.Look); } }
+		public void Hurt(Vector3 from) { called = false; fleeUntil = Time.time + 3.5f; if (running && now != Do.Fall) { food = null; Search(null, null, 140, Do.Look); } }
 
 		/// <summary>It turns to what it hears.</summary>
 		public void Alarm(Vector3 world)
@@ -200,6 +200,14 @@ namespace DynamicIslands.Editor
 			Transform pivot = PetBody.Pivot; if (!running || pivot == null || food != null || now == Do.Fall || now == Do.Eat || Time.time < fleeUntil) return; Vector3 v = pivot.InverseTransformPoint(world) - at; v.y = 0f; if (v.sqrMagnitude < 0.01f) return;
 			Mood(PetMood.Stand); search = null; path = null; wantYaw = Mathf.Atan2(v.x, v.z) * Mathf.Rad2Deg; then = Do.Idle; now = Do.Turn;
 		}
+
+		/// <summary>Called (the amber bell): it walks up to this place on its floor, whatever it was doing. False: another floor, or it can't now.</summary>
+		public bool Come(Vector3 local)
+		{
+			if (!running || now == Do.Fall || Time.time < fleeUntil || Mathf.Abs(local.y - at.y) > 0.9f || Flat(local - at) < 1.2f) return false; food = null; called = true; Vector3 to = new Vector3(local.x, at.y, local.z);
+			Search(to, p => Flat(p - to) < 1.7f && Flat(p - to) > 0.7f && !Taken(p), 9000, Do.Look); return true;
+		}
+		bool called;
 
 		public void Tick(float dt)
 		{
@@ -282,6 +290,7 @@ namespace DynamicIslands.Editor
 		void Looking()
 		{
 			if (search == null) { Rest(1f); return; } search.Step(); if (!search.Done) return; PetSearch s = search; search = null;
+			if (called) { called = false; if (s.Path != null) Go(s.Path); else Rest(1f); return; }
 			if (food != null)
 			{
 				if (s.Path == null) { NoWay++; notNow[food.Thing] = Time.time + 25f; food = null; Rest(0.5f); return; } Go(s.Path); return;

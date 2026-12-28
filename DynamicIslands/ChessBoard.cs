@@ -39,7 +39,7 @@ namespace DynamicIslands.Editor
 			}
 		}
 		public static Item_Base Item { get { return items != null ? items[0].Item : null; } }
-		public static bool Is(Item_Base item) { return item != null && items != null && ReferenceEquals(item, items[0].Item); }
+		public static bool Is(Item_Base item) { return item != null && ((items != null && ReferenceEquals(item, items[0].Item)) || (item.UniqueName == "DI_PearlChessBoard" && ReferenceEquals(item, RareOres.Item("DI_PearlChessBoard")))); }
 
 		/// <summary>In the crafting menu's decorations (where Raft's chairs and tables are), known from the start: never at a research
 		/// table. It takes no paint.</summary>
@@ -126,6 +126,25 @@ namespace DynamicIslands.Editor
 			}
 			if (go.GetComponent<ChessBoardBlock>() == null) go.AddComponent<ChessBoardBlock>();
 		}
+
+		/// <summary>The same board in pearl (RareOres): the pieces of mother-of-pearl and black pearl, the squares paler and darker. A piece's place in the list keeps
+		/// its material whatever shape a position gives it, so only the materials differ.</summary>
+		internal static void BuildPearl(GameObject go)
+		{
+			Build(go);
+			Material light = Paint(ChessArt.PearlLight), dark = Paint(ChessArt.PearlDark), sand = Paint(ChessArt.PearlSand), slate = Paint(ChessArt.PearlSlate), rim = Paint(ChessArt.PearlRim);
+			foreach (MeshRenderer r in go.GetComponentsInChildren<MeshRenderer>(true))
+			{
+				Material[] m = r.sharedMaterials; bool w = r.name.Length > 1 && r.name[0] == 'W' && char.IsDigit(r.name[1]), b = r.name.Length > 1 && r.name[0] == 'B' && char.IsDigit(r.name[1]);
+				if (m.Length == 0) continue;
+				if (w || b) for (int i = 0; i < m.Length; i++) m[i] = (i == 0) == w ? light : dark;
+				else if (r.name == "Field") { m[0] = slate; if (m.Length > 1) m[1] = sand; }
+				else if (r.name == "Frame") m[0] = rim;
+				else continue;
+				r.sharedMaterials = m;
+			}
+		}
+		static Material Paint(string look) { Material[] m; UpgradeParts.MeshOf("box 0,0,0 0.01,0.01,0.01 m=" + look, out m); return m[0]; }
 
 		internal static Mesh PieceMesh(int kind, bool white) { Material[] mats; return UpgradeParts.MeshOf(ChessArt.Piece(kind, white), out mats); }
 

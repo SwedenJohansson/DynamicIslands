@@ -78,7 +78,7 @@ namespace DynamicIslands.Editor
 		internal static void Fetch()
 		{
 			Network_Player me = RAPI.GetLocalPlayer(); if (me == null || me.Inventory == null) return;
-			foreach (Upgrade u in MonsterGear.Items) if (u.Worn != null && u.Item != null && me.Inventory.GetItemCount(u.Item) > 0) foreach (string m in ModelsOf(u)) MonsterLooks.Want(m);
+			foreach (Upgrade u in MonsterGear.Items.Concat(RareOres.Items)) if (u.Worn != null && u.Item != null && me.Inventory.GetItemCount(u.Item) > 0) foreach (string m in ModelsOf(u)) MonsterLooks.Want(m);
 			UpgradeSculpts.Fetch(me);
 		}
 
@@ -292,6 +292,11 @@ namespace DynamicIslands.Editor
 		{
 			var list = Traverse.Create(slot).Field("itemConnections").GetValue<List<CookItemConnection>>();
 			if (list == null || list.Count == 0) return;
+			foreach (string[] m in RareOres.Melts)
+			{
+				Item_Base raw = RareOres.Item(m[0]); if (raw == null || list.Any(c => c != null && c.cookableItem == raw)) continue; CookItemConnection like = list.FirstOrDefault(c => c != null && c.cookableItem != null && c.cookableItem.UniqueName == "MetalOre"); if (like == null) break;
+				list.Add(new CookItemConnection { name = m[0], cookableItem = raw, rawItem = Twin(like.rawItem, "Item" + m[0].Substring(3)), cookedItem = Twin(like.cookedItem, "Item" + m[1].Substring(3)) });
+			}
 			foreach (Upgrade raw in MonsterGear.Items)
 			{
 				if (raw.Model == null || raw.Item == null || raw.Base == null || !raw.Name.StartsWith("DI_Raw", StringComparison.Ordinal) || list.Any(c => c != null && c.cookableItem == raw.Item)) continue;

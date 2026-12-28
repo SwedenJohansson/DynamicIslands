@@ -111,10 +111,10 @@ namespace DynamicIslands.Editor
 		static void Live(Life l, float days)
 		{
 			PetBody b = l.Body; if (b == null || b.Dead) return;
-			if (l.Age < 1f) { l.Age = Mathf.Min(1f, l.Age + days / PetKinds.GrowsIn); if (l.Age >= 1f || Mathf.Abs(l.Age - b.Age) > 0.04f) { b.Age = l.Age; TellPet(b); } }
+			if (l.Age < 1f) { l.Age = Mathf.Min(1f, l.Age + days / PetKinds.GrowsIn * OreWorld.Growth(b.transform.position)); if (l.Age >= 1f) OreWorld.Grown(b.transform.position); if (l.Age >= 1f || Mathf.Abs(l.Age - b.Age) > 0.04f) { b.Age = l.Age; TellPet(b); } }
 			// (hunger and what it gives only on the raft: one in a net, in somebody's arms or on an island waits)
 			if (!b.OnRaft || !Feeds) return; bool was = l.Hungry;
-			if (StayFedForTest) l.Fed = 1f; else if (l.Fed > 0f) l.Fed -= days / PetKinds.HungryAfter; else l.Starved += days;
+			if (StayFedForTest) l.Fed = 1f; else if (l.Fed > 0f) l.Fed -= days / PetKinds.HungryAfter * OreWorld.Hunger(l.Index); else l.Starved += days;
 			if (l.Hungry != was) { b.Hungry = l.Hungry; TellPet(b); }
 			if (l.Hungry)
 			{
@@ -122,6 +122,12 @@ namespace DynamicIslands.Editor
 				if (l.Starved >= PetKinds.DiesAfter) { Say(b.Called + " has died of hunger."); Kill(b); } return;
 			}
 			if (l.Age >= 1f && l.Kind.Gives.Length > 0 && l.Kind.GivesDays > 0f) { l.Gift -= days; if (l.Gift <= 0f && !Night(b)) { if (Lay(b)) l.Gift = l.Kind.GivesDays * UnityEngine.Random.Range(0.85f, 1.15f); else l.Gift = 0.02f; } }
+		}
+		/// <summary>Host: amber balm on an animal: full, well, and no longer starving. False when it needs nothing.</summary>
+		internal static bool Tend(uint index)
+		{
+			Life l; if (!lives.TryGetValue(index, out l) || l.Body == null || l.Body.Dead) return false; Network_Entity e = l.Body.Ai != null ? l.Body.Ai.networkEntity : null; bool hurt = e != null && e.stat_health != null && e.stat_health.Value < e.stat_health.Max * 0.98f; if (!hurt && l.Fed > 0.7f) return false;
+			if (hurt) e.stat_health.Value = e.stat_health.Max; l.Fed = 1f; l.Starved = 0f; l.Told = l.Warned = false; if (l.Body.Hungry) { l.Body.Hungry = false; TellPet(l.Body); } return true;
 		}
 		static bool Night(PetBody b) { return b.Mood == PetMood.Sleep; }
 

@@ -231,7 +231,7 @@ namespace DynamicIslands.Editor
 	{
 		static void Postfix(Pickup __instance, PickupItem item)
 		{
-			try { Network_Player by = Traverse.Create(__instance).Field("playerNetwork").GetValue<Network_Player>(); BlueprintBarrels.PickedUp(by, item); GoldenBarrels.PickedUp(by, item); }
+			try { Network_Player by = Traverse.Create(__instance).Field("playerNetwork").GetValue<Network_Player>(); BlueprintBarrels.PickedUp(by, item); GoldenBarrels.PickedUp(by, item); OreFinds.PickedUp(by, item); }
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [barrels] " + e.Message); }
 		}
 	}

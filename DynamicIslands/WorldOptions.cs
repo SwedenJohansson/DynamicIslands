@@ -49,8 +49,8 @@ namespace DynamicIslands.Editor
 	/// </summary>
 	public static class WorldOptions
 	{
-		public const string Blueprints = "blueprints", StoryOrder = "storyorder", GhostRafts = "ghostrafts", PrivateStorage = "privatestorage", LongVoyage = "longvoyage", IronRaft = "ironraft", SharedXp = "sharedxp", NightDanger = "nightdanger", DailyQuest = "dailyquest", RogueShark = "rogueshark", Barrels = "barrels", StormDays = "stormdays", TraderRaft = "traderraft", Upgrades = "upgrades", StormSeas = "stormseas", Ufo = "ufo", GlowSea = "glowsea", Lightning = "lightning", GhostShip = "ghostship", WhaleBreach = "whalebreach", Fog = "fogbanks", Kraken = "kraken", FogSight = "fogsight", MirrorIslands = "mirrorislands", MinimapOn = "minimap", FullerIslands = "fullerislands", SeaMonsters = "seamonsters", DayLevels = "daylevels", Penguins = "penguins", Narwhals = "narwhals", FlyingFish = "flyingfish", Orcas = "orcas", Sailfish = "sailfish", Sunfish = "sunfish", Otters = "otters", Serpent = "seaserpent";
-		public static readonly string[] All = { Blueprints, StoryOrder, GhostRafts, PrivateStorage, LongVoyage, IronRaft, SharedXp, NightDanger, DailyQuest, RogueShark, Barrels, StormDays, TraderRaft, Upgrades, StormSeas, Ufo, GlowSea, Lightning, GhostShip, WhaleBreach, Fog, Kraken, FogSight, MirrorIslands, MinimapOn, FullerIslands, SeaMonsters, DayLevels, Penguins, Narwhals, FlyingFish, Orcas, Sailfish, Sunfish, Otters, Serpent };
+		public const string Blueprints = "blueprints", StoryOrder = "storyorder", GhostRafts = "ghostrafts", PrivateStorage = "privatestorage", LongVoyage = "longvoyage", IronRaft = "ironraft", SharedXp = "sharedxp", NightDanger = "nightdanger", DailyQuest = "dailyquest", RogueShark = "rogueshark", Barrels = "barrels", StormDays = "stormdays", TraderRaft = "traderraft", Upgrades = "upgrades", StormSeas = "stormseas", Ufo = "ufo", GlowSea = "glowsea", Lightning = "lightning", GhostShip = "ghostship", WhaleBreach = "whalebreach", Fog = "fogbanks", Kraken = "kraken", FogSight = "fogsight", MirrorIslands = "mirrorislands", MinimapOn = "minimap", FullerIslands = "fullerislands", SeaMonsters = "seamonsters", DayLevels = "daylevels", Penguins = "penguins", Narwhals = "narwhals", FlyingFish = "flyingfish", Orcas = "orcas", Sailfish = "sailfish", Sunfish = "sunfish", Otters = "otters", Serpent = "seaserpent", NoOres = "norareores";
+		public static readonly string[] All = { Blueprints, StoryOrder, GhostRafts, PrivateStorage, LongVoyage, IronRaft, SharedXp, NightDanger, DailyQuest, RogueShark, Barrels, StormDays, TraderRaft, Upgrades, StormSeas, Ufo, GlowSea, Lightning, GhostShip, WhaleBreach, Fog, Kraken, FogSight, MirrorIslands, MinimapOn, FullerIslands, SeaMonsters, DayLevels, Penguins, Narwhals, FlyingFish, Orcas, Sailfish, Sunfish, Otters, Serpent, NoOres };
 		/// <summary>
 		/// Options no longer offered (the user, 2026-10-09): not in the New Game box, left out of the remembered choice, and in
 		/// World settings only while a world still has them on (so the host can switch them off). A world that has one on keeps it.
@@ -58,7 +58,7 @@ namespace DynamicIslands.Editor
 		public static readonly string[] Retired = { Blueprints, StoryOrder };
 		public static bool IsRetired(string option) { return Array.IndexOf(Retired, option) >= 0; }
 		public static string[] Offered { get { return All.Where(o => !IsRetired(o)).ToArray(); } }
-		public static readonly string[] Labels = { "Scrambled blueprints", "Story islands in a new order", "Ghost rafts", "Private storages", "Long voyage", "Iron raft", "Shared EXP", "Night is dangerous", "Daily quest", "Rogue shark", "Silver & golden barrels", "Storm days", "Trader raft", "Extra upgrades", "Storm seas", "UFO sightings", "Bioluminescent sea", "Lightning strikes", "Ghost ship", "Whale breach", "Fog banks", "Kraken arm", "Binoculars see through fog", "Mirrored islands", "Island minimap", "Fuller random islands", "Giant sea monsters", "A level every 5 days", "Penguins", "Narwhals", "Flying fish", "Orcas", "Sailfish", "Ocean sunfish", "Sea otters", "Sea serpent" };
+		public static readonly string[] Labels = { "Scrambled blueprints", "Story islands in a new order", "Ghost rafts", "Private storages", "Long voyage", "Iron raft", "Shared EXP", "Night is dangerous", "Daily quest", "Rogue shark", "Silver & golden barrels", "Storm days", "Trader raft", "Extra upgrades", "Storm seas", "UFO sightings", "Bioluminescent sea", "Lightning strikes", "Ghost ship", "Whale breach", "Fog banks", "Kraken arm", "Binoculars see through fog", "Mirrored islands", "Island minimap", "Fuller random islands", "Giant sea monsters", "A level every 5 days", "Penguins", "Narwhals", "Flying fish", "Orcas", "Sailfish", "Ocean sunfish", "Sea otters", "Sea serpent", "No rare ores" };
 		public static readonly string[] Hints =
 		{
 			"The blueprints lying on Raft's story islands are found on other story islands than usual. What the story needs (the steering wheel, the engine and its fuel, the machete) is never moved: the story can always be finished.",
@@ -97,6 +97,7 @@ namespace DynamicIslands.Editor
 			"One of the sea visitors you switch on comes by every 1-3 days, by day and in open sea. Two or three ocean sunfish, round and as tall as you, drift by with a fin in the air and lie down on the water to sun themselves. They can't be killed: the first hit you land on one in a visit gives you 3 raw shark meat, and that is all.",
 			"One of the sea visitors you switch on comes by every 1-3 days, by day and in open sea. Sea otters float past on their backs, a shell on the belly, and roll over now and then. They can't be killed: the first hit you land on one in a visit gives you 3 raw shark meat, and that is all.",
 			"One of the sea visitors you switch on comes by every 1-3 days, by day and in open sea. A friendly sea serpent, head high and its humps behind it, swims around the raft and looks at you. They can't be killed: the first hit you land on one in a visit gives you 3 raw shark meat, and that is all.",
+			"Leaves the rare ores off the sea floor: no emerald, moonstone, obsidian or star iron among the ore lumps, no black pearls in giant clams, and no amber after a storm. What was found or made before keeps working.",
 		};
 
 		/// <summary>
@@ -266,6 +267,7 @@ namespace DynamicIslands.Editor
 			ResetStep("ScrambledBlueprints.Reset", () => ScrambledBlueprints.Reset());
 			ResetStep("ChessGames.Reset", () => global::DynamicIslands.Editor.ChessGames.Reset());
 			ResetStep("PetWorld.Reset", () => global::DynamicIslands.Editor.PetWorld.Reset());
+			ResetStep("OreWorld.Reset", () => global::DynamicIslands.Editor.OreWorld.Reset());
 			ResetStep("BlueprintBarrels.Reset", () => { global::DynamicIslands.Editor.BlueprintBarrels.Reset(); global::DynamicIslands.Editor.MonsterGear.Reset(); });
 			ResetStep("GhostRafts.Reset", () => global::DynamicIslands.Editor.GhostRafts.Reset());
 			ResetStep("LightningStrikes.Reset", () => global::DynamicIslands.Editor.LightningStrikes.Reset());
@@ -283,7 +285,7 @@ namespace DynamicIslands.Editor
 				case "optionsused": used = true; return true;
 				case "optionseed": int.TryParse(value.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out Seed); Notify(); return true;
 			}
-			return global::DynamicIslands.Editor.SeaMonsters.ReadLine(key, value) || global::DynamicIslands.Editor.DayLevels.ReadLine(key, value) || global::DynamicIslands.Editor.SeaVisitors.ReadLine(key, value) || global::DynamicIslands.Editor.ChessGames.ReadLine(key, value) || global::DynamicIslands.Editor.PetWorld.ReadLine(key, value) || global::DynamicIslands.Editor.HeadStart.ReadLine(key, value) || global::DynamicIslands.Editor.PrivateStorage.ReadLine(key, value) || global::DynamicIslands.Editor.GhostRafts.ReadLine(key, value) || global::DynamicIslands.Editor.DailyQuest.ReadLine(key, value) || global::DynamicIslands.Editor.RogueShark.ReadLine(key, value) || global::DynamicIslands.Editor.TraderRaft.ReadLine(key, value) || global::DynamicIslands.Editor.UpgradeTable.ReadLine(key, value) || global::DynamicIslands.Editor.StormSeas.ReadLine(key, value) || global::DynamicIslands.Editor.ExtraUpgrades.ReadIndexLine(key, value) || global::DynamicIslands.Editor.BlueprintBarrels.ReadLine(key, value);
+			return global::DynamicIslands.Editor.SeaMonsters.ReadLine(key, value) || global::DynamicIslands.Editor.DayLevels.ReadLine(key, value) || global::DynamicIslands.Editor.SeaVisitors.ReadLine(key, value) || global::DynamicIslands.Editor.ChessGames.ReadLine(key, value) || global::DynamicIslands.Editor.PetWorld.ReadLine(key, value) || global::DynamicIslands.Editor.OreWorld.ReadLine(key, value) || global::DynamicIslands.Editor.HeadStart.ReadLine(key, value) || global::DynamicIslands.Editor.PrivateStorage.ReadLine(key, value) || global::DynamicIslands.Editor.GhostRafts.ReadLine(key, value) || global::DynamicIslands.Editor.DailyQuest.ReadLine(key, value) || global::DynamicIslands.Editor.RogueShark.ReadLine(key, value) || global::DynamicIslands.Editor.TraderRaft.ReadLine(key, value) || global::DynamicIslands.Editor.UpgradeTable.ReadLine(key, value) || global::DynamicIslands.Editor.StormSeas.ReadLine(key, value) || global::DynamicIslands.Editor.ExtraUpgrades.ReadIndexLine(key, value) || global::DynamicIslands.Editor.BlueprintBarrels.ReadLine(key, value);
 		}
 
 		internal static IEnumerable<string> WriteLines()
@@ -309,12 +311,13 @@ namespace DynamicIslands.Editor
 			foreach (string l in global::DynamicIslands.Editor.BlueprintBarrels.WriteLines()) yield return l;
 			foreach (string l in global::DynamicIslands.Editor.ChessGames.WriteLines()) yield return l;
 			foreach (string l in global::DynamicIslands.Editor.PetWorld.WriteLines()) yield return l;
+			foreach (string l in global::DynamicIslands.Editor.OreWorld.WriteLines()) yield return l;
 			foreach (string l in global::DynamicIslands.Editor.SeaMonsters.WriteLines()) yield return l;
 			foreach (string l in global::DynamicIslands.Editor.DayLevels.WriteLines()) yield return l;
 			foreach (string l in global::DynamicIslands.Editor.SeaVisitors.WriteLines()) yield return l;
 		}
 
-		internal static bool HasState { get { return Current.Count > 0 || used || global::DynamicIslands.Editor.ChessGames.HasState || global::DynamicIslands.Editor.PetWorld.HasState || global::DynamicIslands.Editor.BlueprintBarrels.HasState || global::DynamicIslands.Editor.PrivateStorage.HasState || global::DynamicIslands.Editor.HeadStart.HasState || global::DynamicIslands.Editor.ExtraUpgrades.HasIndexState; } }
+		internal static bool HasState { get { return Current.Count > 0 || used || global::DynamicIslands.Editor.ChessGames.HasState || global::DynamicIslands.Editor.PetWorld.HasState || global::DynamicIslands.Editor.OreWorld.HasState || global::DynamicIslands.Editor.BlueprintBarrels.HasState || global::DynamicIslands.Editor.PrivateStorage.HasState || global::DynamicIslands.Editor.HeadStart.HasState || global::DynamicIslands.Editor.ExtraUpgrades.HasIndexState; } }
 
 		#endregion
 
@@ -364,6 +367,7 @@ namespace DynamicIslands.Editor
 			ScrambledBlueprints.Reset();
 			global::DynamicIslands.Editor.ChessGames.Reset();
 			global::DynamicIslands.Editor.PetWorld.Reset();
+			global::DynamicIslands.Editor.OreWorld.Reset();
 			global::DynamicIslands.Editor.BlueprintBarrels.Reset();
 			global::DynamicIslands.Editor.MonsterGear.Reset();
 			global::DynamicIslands.Editor.UpgradeTable.Reset();
@@ -407,6 +411,7 @@ namespace DynamicIslands.Editor
 			ResetStep("ScrambledBlueprints.Reset", () => ScrambledBlueprints.Reset());
 			ResetStep("ChessGames.Reset", () => global::DynamicIslands.Editor.ChessGames.Reset());
 			ResetStep("PetWorld.Reset", () => global::DynamicIslands.Editor.PetWorld.Reset());
+			ResetStep("OreWorld.Reset", () => global::DynamicIslands.Editor.OreWorld.Reset());
 			ResetStep("BlueprintBarrels.Reset", () => { global::DynamicIslands.Editor.BlueprintBarrels.Reset(); global::DynamicIslands.Editor.MonsterGear.Reset(); });
 			ResetStep("UpgradeTable.Reset", () => global::DynamicIslands.Editor.UpgradeTable.Reset());
 			// (only counters the host uses: a player who hosts later starts at 0 - review 10-30. UfoSightings and FogBanks are
@@ -441,7 +446,7 @@ namespace DynamicIslands.Editor
 			IslandWorldState.Save();
 		}
 
-		[ConsoleCommand(name: "WorldOptions", docs: "The world's options (chosen in the New Game box's World settings): WorldOptions = what this world has; WorldOptions +option / -option (ghostrafts, privatestorage, longvoyage, ironraft, sharedxp, nightdanger, dailyquest, rogueshark, barrels, stormdays, traderraft, upgrades, stormseas, ufo, glowsea, lightning, ghostship, whalebreach, fogbanks, kraken, fogsight, mirrorislands, minimap, fullerislands, seamonsters, daylevels, penguins, narwhals, flyingfish, orcas, sailfish, sunfish, otters, seaserpent) = change them for this world (host), or at the main menu for the next new world")]
+		[ConsoleCommand(name: "WorldOptions", docs: "The world's options (chosen in the New Game box's World settings): WorldOptions = what this world has; WorldOptions +option / -option (ghostrafts, privatestorage, longvoyage, ironraft, sharedxp, nightdanger, dailyquest, rogueshark, barrels, stormdays, traderraft, upgrades, stormseas, ufo, glowsea, lightning, ghostship, whalebreach, fogbanks, kraken, fogsight, mirrorislands, minimap, fullerislands, seamonsters, daylevels, penguins, narwhals, flyingfish, orcas, sailfish, sunfish, otters, seaserpent, norareores) = change them for this world (host), or at the main menu for the next new world")]
 		public static void WorldOptionsCommand(string[] args)
 		{
 			if (args != null && args.Length > 0 && !LoadSceneManager.IsGameSceneLoaded)

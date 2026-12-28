@@ -291,7 +291,7 @@ namespace DynamicIslands.Editor
 			if (stat == LevelRules.Run) return Wears("DI_RunnerBoots") ? RunFactor : 1f;
 			if (stat == LevelRules.Jump) return Wears("DI_SpringBoots") ? JumpFactor : 1f;
 			if (stat == LevelRules.Swim) return Wears("DI_SerpentSuit") ? SwimFactor : 1f;
-			if (stat == LevelRules.Oxygen) return Wears("DI_SerpentSuit") ? BreathFactor : 1f;
+			if (stat == LevelRules.Oxygen) return (Wears("DI_SerpentSuit") ? BreathFactor : 1f) * (Wears(OreWorn.Bracelet) ? OreWorn.Breath : 1f);
 			return 1f;
 		}
 

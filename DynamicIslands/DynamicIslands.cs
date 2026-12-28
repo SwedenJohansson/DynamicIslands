@@ -501,6 +501,7 @@ namespace DynamicIslands
 			catch (Exception e) { TickError("Blueprint barrels", e); }
 			try { Editor.ChessGames.Tick(); }
 			catch (Exception e) { TickError("Chess", e); }
+			try { Editor.OreWorld.Tick(); } catch (Exception e) { TickError("the ore things", e); }
 			try { Editor.PetWorld.Tick(); }
 			catch (Exception e) { TickError("Animals of the raft", e); }
 			try { WorldRandomizer.Tick(); ScrambledBlueprints.Tick(); }
@@ -1411,6 +1412,7 @@ namespace DynamicIslands
 					IslandSpawner.RegisterNetworkIds(root, entry.Id);
 					StableIds.CheckPickups(island, root, position.y > IslandSpawner.FlyingThreshold);
 					IslandObjectState.Apply(entry, IslandRules.RegrowDays(entry));
+					try { Editor.OreFinds.Ready(entry); } catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [ores] " + entry.Name + ": " + e); }
 					BoulderRest.OnIslandReady(root); // (small boulders glued to a cliff taken away)
 					CaveRest.OnIslandReady(root); // (notes, lamps and chests under a bear cave's floor lifted onto it)
 					PaperRest.OnIslandReady(root); // (notes that stand on their edge laid down on their table, before anything on it is hidden)

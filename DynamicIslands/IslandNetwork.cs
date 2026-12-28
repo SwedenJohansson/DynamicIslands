@@ -133,6 +133,9 @@ namespace DynamicIslands.Editor
 		public const int WorldNewId = 42;
 		/// <summary>The raft's own animals (PetWorld). Host -> players: "all" (animals|trays|what lies there), "pet", "mood", "sound", "tray", "gifts", "say", "putok", "got"; player -> host: "put" (food in a tray), "take" (picks something up). An older version ignores it.</summary>
 		public const int Pets = 43;
+		/// <summary>The rare ores' things (OreWorld). Host -> players: "all" (things|buoys|collars|storm day), "thing", "gone", "buoys", "collars", "storm" (Count = the day), "ok" (the answer to one
+		/// player), "fx" (something to see or hear); player -> host: "ask" (Data = "what|details", Index = the block, animal or buoy). An older version ignores it.</summary>
+		public const int Ores = 46;
 		/// <summary>Both ways: the world option Giant sea monsters (SeaMonsters). Host -> everyone: Name "come" (Index = its number, Count = hits so far,
 		/// Data = "kind;seed;hits needed", Offsets = { share of the way around the raft, metres out, bites so far or -1 } - a joiner's Data also ";state;side", its
 		/// Offsets also { x, z } in the raft's space and the floor it comes for), "attack" (Data = "floor;side", Offsets = the floor's place), "bite" (Count = floors; Raft's own block removal takes them), "hits"
@@ -854,6 +857,7 @@ namespace DynamicIslands.Editor
 							JoinPart("upgrade table", () => global::DynamicIslands.Editor.UpgradeTable.Message(), to);
 							JoinPart("blueprint barrels", () => global::DynamicIslands.Editor.BlueprintBarrels.Message(), to);
 							JoinPart("animals of the raft", () => global::DynamicIslands.Editor.PetWorld.Message(), to);
+							JoinPart("ore things", () => global::DynamicIslands.Editor.OreWorld.Message(), to);
 							JoinPart("chess games", () => global::DynamicIslands.Editor.ChessGames.Message(), to);
 							JoinPart("rogue shark", () => global::DynamicIslands.Editor.RogueShark.Message("state"), to);
 							JoinPart("story chain", () => global::DynamicIslands.Editor.StoryChain.Message(), to);
@@ -1035,6 +1039,9 @@ namespace DynamicIslands.Editor
 						break;
 					case IslandNetMessage.Pets:
 						global::DynamicIslands.Editor.PetWorld.OnMessage(msg, from);
+						break;
+					case IslandNetMessage.Ores:
+						global::DynamicIslands.Editor.OreWorld.OnMessage(msg, from);
 						break;
 					case IslandNetMessage.Chess:
 						global::DynamicIslands.Editor.ChessGames.OnMessage(msg, from);
