@@ -19,8 +19,9 @@ namespace DynamicIslands
 		/// <summary>What Raft's salve puts on whoever uses it: its own buff, off the hand model (Item_ApplyBuff). Null: none found.</summary>
 		static SO_Buff FightSalve(Network_Player me, string item)
 		{
-			foreach (Item_ApplyBuff a in me.GetComponentsInChildren<Item_ApplyBuff>(true)) { Item_Base i = Traverse.Create(a).Field("itemToConsume").GetValue<Item_Base>(); if (i != null && i.UniqueName == item && a.buffEffect != null) return a.buffEffect; }
-			Log("  fight: no " + item + " to heal with"); return null;
+			// (Raft keeps the salves' hand models apart from the player until they are first held)
+			Item_ApplyBuff[] all = me.GetComponentsInChildren<Item_ApplyBuff>(true).Concat(Resources.FindObjectsOfTypeAll<Item_ApplyBuff>()).ToArray(); foreach (Item_ApplyBuff a in all) { Item_Base i = Traverse.Create(a).Field("itemToConsume").GetValue<Item_Base>(); if (i != null && i.UniqueName == item && a.buffEffect != null) return a.buffEffect; }
+			Log("  fight: no " + item + " to heal with, only " + string.Join(", ", all.Select(x => { Item_Base i = Traverse.Create(x).Field("itemToConsume").GetValue<Item_Base>(); return x.name + "/" + (i != null ? i.UniqueName : "-") + "/" + (x.buffEffect != null ? "buff" : "-"); }).Distinct().ToArray())); return null;
 		}
 		static float FightHeals(SO_Buff b) { try { return b == null ? 0f : Mathf.Abs(Traverse.Create(b).Property("TotalDotDamage").GetValue<int>()); } catch { return 0f; } }
 
