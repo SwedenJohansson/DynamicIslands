@@ -918,6 +918,7 @@ namespace DynamicIslands.Editor
 			if (!LoadSceneManager.IsGameSceneLoaded) { Reset(); return; }
 			// (what the count and the first look at the islands' sizes read from their files, kept for the next session)
 			var watch = System.Diagnostics.Stopwatch.StartNew();
+			int cleared = GC.CollectionCount(0);
 			IslandCache.SaveNotBefore();
 			double saved = watch.Elapsed.TotalMilliseconds;
 			if (!Raft_Network.IsHost) return;
@@ -931,7 +932,7 @@ namespace DynamicIslands.Editor
 			if (!Complete) latest = null; else IslandCache.ReadPagesAhead();
 			// (a count that stops the game: which part of it, in a player's log too)
 			if (watch.Elapsed.TotalMilliseconds > 80) Debug.Log("[CUSTOM ISLANDS] Counting the quests took " + watch.Elapsed.TotalMilliseconds.ToString("F0") + " ms: caches written " + saved.ToString("F0") + ", files asked " + (asked - saved).ToString("F0") +
-				", counted " + (counted - asked).ToString("F0") + " (" + (toComeTook > 1 ? "islands to come " + toComeTook.ToString("F0") + ": " + CustomIslandSpawner.PoolTook : "list kept") + "), pages " + (watch.Elapsed.TotalMilliseconds - counted).ToString("F0") + (Complete ? "" : ", not all read yet"));
+				", counted " + (counted - asked).ToString("F0") + " (" + (toComeTook > 1 ? "islands to come " + toComeTook.ToString("F0") + ": " + CustomIslandSpawner.PoolTook : "list kept") + "), pages " + (watch.Elapsed.TotalMilliseconds - counted).ToString("F0") + (Complete ? "" : ", not all read yet") + (GC.CollectionCount(0) != cleared ? ", with the game's memory cleared meanwhile (" + (GC.GetTotalMemory(false) / 1048576L) + " MB in use)" : ""));
 			if (!Complete) return;
 			string text = Text(latest);
 			if (text == lastSent) return;
