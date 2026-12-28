@@ -10,6 +10,11 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **Rare ores from the sea floor** (players): emerald, moonstone, obsidian and star iron lie among the lumps round the islands, black pearls hide in giant clams,
+  and a storm stirs up amber. Melt them, research them at Raft's own research table and make 27 new things: a compass that points to chests, a
+  harpoon on a line, a horn that calls friends from the sea, a magnet for the raft, an anvil that repairs your tools, spikes and a figurehead against the shark. They wear
+  out or run on their ore, so there is always a reason to dive again. In every world, also old ones; the option **No rare ores** leaves them out
+  ([guide 9.9](docs/GUIDE.md#99-rare-ores-from-the-sea-floor)).
 - **Animals for your raft** (players and island makers): a dog, a cat, a rabbit, a duck, a parrot, a raccoon, a penguin, an otter, a tortoise and a
   piglet. Catch one with the net launcher or find it in a basket, and it lives on the raft: walks about on its own floor and never falls
   into the sea, eats from a **meat tray**, a **greens tray** or a grass plot, sleeps at night, has young, and helps in its own way. Rest beside

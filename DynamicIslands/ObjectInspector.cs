@@ -167,6 +167,7 @@ namespace DynamicIslands.Editor
 				}
 				if (target.GameObjectName.StartsWith("ZiplinePath", System.StringComparison.Ordinal)) ZiplineGroup(target);
 				if (Survivors.IsCage(target.GameObjectName)) SurvivorGroup(target);
+				if (OreFinds.IsLump(target.GameObjectName)) OreGroup(target);
 				PlayerGroup(target);
 			}
 			GapGroup(target, kind);
@@ -243,6 +244,13 @@ namespace DynamicIslands.Editor
 			RectTransform g = UIKit.Group(root, "Raft's tools");
 			string tools = string.Join(f.Any ? " or the " : " and the ", f.Tools.Select(RaftFeatures.LabelOf).ToArray());
 			UIKit.Label(g, (f.Advisory ? "Players will want the " : "Players need the ") + tools + " here (" + f.Label + "). Give it on this island or one met before it: the plan's Check warns when no island does.", 12, UIKit.TextMuted).name = "ToolsHint";
+		}
+
+		static void OreGroup(EditorGameObject target)
+		{
+			RectTransform g = UIKit.Group(root, "Rare ore"); string now = ObjectProps.Get(target.Props, OreFinds.Prop); string[] show = { "by chance", "emerald", "moonstone", "obsidian", "star iron", "amber", "never" }, words = { null, "emerald", "moonstone", "obsidian", "stariron", "amber", "none" };
+			string[] hints = { "In a world one or two of the island's deep lumps become a rare ore, unless one here is chosen", "Always rough emerald", "Always rough moonstone", "Always raw obsidian", "Always star iron", "Always amber", "Stays what it is" };
+			RectTransform row = null; for (int i = 0; i < words.Length; i++) { if (i % 4 == 0) row = UIKit.Row(g, 26f, 4f, "Ore" + i / 4); string w = words[i]; Button b = UIKit.Button(row, show[i], () => { Set(target, OreFinds.Prop, w); Refresh(); }, hints[i], -1, 26f, 12); if (w == null ? now.Length == 0 : string.Equals(now, w, System.StringComparison.OrdinalIgnoreCase)) UIKit.Primary(b); }
 		}
 
 		static void ZiplineGroup(EditorGameObject target)

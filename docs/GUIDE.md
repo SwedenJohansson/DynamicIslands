@@ -115,6 +115,7 @@ First: [Three things you can make](#three-things-you-can-make) (island, world pl
    - [9.6 The level up system](#96-the-level-up-system)
    - [9.7 Spawn to raft: the way out when you are stuck](#97-spawn-to-raft-the-way-out-when-you-are-stuck)
    - [9.8 The chessboard](#98-the-chessboard)
+   - [9.9 Rare ores from the sea floor](#99-rare-ores-from-the-sea-floor)
 10. [Settings files](#10-settings-files)
 11. [Console commands](#11-console-commands)
 12. [Limitations: what can't be changed](#12-limitations-what-cant-be-changed)
@@ -3927,6 +3928,7 @@ already in the world is taken away. What each one does from the moment it change
 | A level every 5 days | From the next fifth day; days that passed are not made up for |
 | Penguins, Narwhals, Flying fish, Orcas, Sailfish, Ocean sunfish, Sea otters, Sea serpent | The first visit 1-3 days later; off, those here swim off |
 | Binoculars see through fog | At once (the haze eases in over a second); off: Raft's own fog |
+| No rare ores | On: the lumps are what Raft made them again; off: at once at the islands near you |
 | Mirrored islands | Islands that spawn from now on (one already in the world changes when it comes back into view); off: they spawn as made |
 | Island minimap | At once: the corner map shows for every player near an island (if the player's own Minimap box is on); off: it is gone and its keys do nothing |
 | Fuller random islands | Islands generated from now on; ones already generated stay as they are |
@@ -4501,6 +4503,10 @@ islands show up later - until you **raise binoculars** (right mouse button with 
   research table once the binoculars are known. Without this option they zoom like the telescope and still lighten the night.
 - `FogSight` (F10) shows what you look through and how far the fog is now.
 
+#### No rare ores
+
+The sea floor has no [rare ores](#99-rare-ores-from-the-sea-floor), clams no pearls and barrels no amber. Off by default: every world has them.
+
 #### Mirrored islands
 
 About **one random custom island in three** comes **mirrored left to right**: its land, its paint and everything on it,
@@ -4841,6 +4847,62 @@ The **Chessboard** is in Raft's own crafting menu, with the chairs and tables, i
 - **Move or take away one of the two chairs, or the board, and that game is gone.**
 
 `Chess` in the console lists the boards and their games.
+
+### 9.9 Rare ores from the sea floor
+
+Among the lumps of ore, sand and scrap round an island lie one or two that are something rarer. They are at Raft's own islands and at custom ones, in
+every world, also one you started long ago. You take them with the hook, as any other lump. A lump that an island's quest asks for is never one.
+
+| Ore | Where | In the smelter |
+|---|---|---|
+| **Rough emerald** | on the sea floor, green in the rock | an **Emerald** |
+| **Rough moonstone** | on the sea floor, glows a little | a **Moonstone** |
+| **Raw obsidian** | on the sea floor, black glass | **Obsidian glass** |
+| **Star iron** | on the sea floor, the rarest; one to a lump | two **Star iron ingots** |
+| **Black pearl** | in about one giant clam of four | - |
+| **Amber** | in some barrels, on the day a storm ends and the day after | - |
+
+**What to do with them:** put them on Raft's own **research table** (the raw ones melted first), like anything else. When all the materials of a thing have
+been researched, you can learn it there and make it in the crafting menu. **Nearly everything is used up.** Things in the hand and on the body wear out,
+and things that stand on the raft run on their ore: look at one to read how long it lasts, and press E with a new piece in your bag when it
+needs one. Take one down and it keeps what it had.
+
+| Made of | Thing | What it does | Lasts |
+|---|---|---|---|
+| Emerald | **Treasure compass** | in the hand, its needle points to the nearest chest nobody has opened, up to 60 m away | 10 minutes of pointing |
+| | **Homing beacon** | a green light up into the sky, seen from far away | 10 days an emerald |
+| | **Emerald lure** | keep it with you: fishing brings rare fish much more often | 10 catches |
+| | **Emerald window** | a wall with green glass | for good |
+| Moonstone | **Moon lamp** | lights up by itself at night | 20 nights a moonstone |
+| | **Moon flare** (3) | throw it into the water: it sinks and lights up the sea floor | 3 minutes |
+| | **Moon path** (4) | glowing stones to put in a floor | for good |
+| | **Moon buoy** | put it on the sea to find a place again; it can be picked up | 20 nights a moonstone |
+| Obsidian | **Obsidian arrow** (6) | hits harder than a titanium arrow | most break |
+| | **Skinning knife** | one more of what you take off an animal | 40 uses |
+| | **Harpoon** | a spear; the right mouse button throws it 20 m on a line, and it brings back what it touches | 120 uses |
+| | **Shark spikes** | a shark that bites the raft near them hurts itself and lets go | 4 bites a piece of glass |
+| Black pearl | **Pearl necklace** | sharks notice you later and give up sooner | 10 minutes near sharks |
+| | **Pearl horn** | on the raft, once a day: friends from the sea come and swim along | 10 calls |
+| | **Diver's bracelet** | your breath lasts half as long again; worn in place of an air bottle | 15 minutes under water |
+| | **Pearl chessboard** | the [chessboard](#98-the-chessboard) with pieces of pearl | for good |
+| Amber | **Amber collar** | one of your [animals](#animals-that-live-on-your-raft) gets hungry only half as fast | 20 days |
+| | **Amber bell** | your animals on the same floor of the raft come to you | 40 rings |
+| | **Warm nest** | young animals within 4 m grow up twice as fast | 4 young ones a piece |
+| | **Amber balm** (2) | 40 health in a minute, or a sick animal well and full again | used up |
+| Star iron | **Raft magnet** | slowly pulls what floats within 12 m to the raft; one works at a time | 100 things an ingot |
+| | **Repair anvil** | makes a worn tool, weapon or thing you wear like new, for 3 scrap and a metal ingot | 10 repairs an ingot |
+| | **Lightning mast** | put batteries in it: lightning in a storm charges them | 6 strikes an ingot |
+| | **Weather globe** | shows the weather that comes next | 20 days an ingot |
+| Two or more | **Clear-sight goggles** | you see much further under water | 20 minutes under water |
+| | **Raft figurehead** | sharks bite the raft only half as often | 20 bites an emerald |
+| | **Sea king's trident** | as strong as a titanium sword, reaches further, and hits what lives in the sea half as hard again | 300 hits |
+
+- **Playing together:** everybody finds the same ores in the same places, and what one takes is gone for all. The nearest working thing helps
+  everybody on the raft.
+- **Without them:** the extra option **No rare ores** ([9.4](#94-extra-options)) leaves them out of a world. What somebody already has keeps working.
+- **Island makers:** click a lump of ore, sand, clay, stone or scrap in the editor and choose under **Rare ore** what it is in a world: *by chance* (the default),
+  one ore always, or *never*. As soon as one lump of an island is chosen by you, the others there stay what they are. In a recipe it is `prop <alias> ore=emerald`
+  (`moonstone`, `obsidian`, `stariron`, `amber`, `none`). The ores and everything made of them can also lie in chests ([5.3](#53-chests-and-loot)).
 
 ---
 
