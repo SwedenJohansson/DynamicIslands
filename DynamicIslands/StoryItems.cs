@@ -870,6 +870,7 @@ namespace DynamicIslands.Editor
 		static List<Quest> fromHost;
 		static string lastSent;
 		static float nextCount;
+		static int waited;
 
 		/// <summary>Every custom quest of this world, in order: the plan's islands in the story, the plan's other islands, the
 		/// rest - the host's list on a player's machine (ROADMAP CW3), this machine's own count on the host.</summary>
@@ -918,6 +919,9 @@ namespace DynamicIslands.Editor
 			// (what the count and the first look at the islands' sizes read from their files, kept for the next session)
 			IslandCache.SaveNotBefore();
 			if (!Raft_Network.IsHost) return;
+			// (the files' times are being listed on a worker: the count a moment later, not each file asked in this frame - 5 s at most)
+			if (!IslandCache.FolderListed() && waited < 20) { waited++; nextCount = Time.unscaledTime + 0.25f; return; }
+			waited = 0;
 			latest = CountHere();
 			latestAt = Time.unscaledTime;
 			if (!Complete) { latest = null; return; }

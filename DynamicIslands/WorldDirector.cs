@@ -620,7 +620,7 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>Forgets what was read (files were installed or removed).</summary>
-		public static void Forget() { cache.Clear(); none.Clear(); notBeforeAt.Clear(); linesAt.Clear(); sizesAt.Clear(); pagesAt.Clear(); rulesAt.Clear(); times = null; poolRead = pagesRead = false; linesAhead.Again(); pagesAhead.Again(); CustomIslandSpawner.RecheckPlans(); IslandSummaries.Recheck(); }
+		public static void Forget() { filesChanged++; cache.Clear(); none.Clear(); notBeforeAt.Clear(); linesAt.Clear(); sizesAt.Clear(); pagesAt.Clear(); rulesAt.Clear(); times = null; poolRead = pagesRead = false; linesAhead.Again(); pagesAhead.Again(); CustomIslandSpawner.RecheckPlans(); IslandSummaries.Recheck(); }
 
 		#region Rules, kept on disk (ROADMAP P6)
 
@@ -1093,7 +1093,7 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>The size is asked of the file's time again next time (it was just written).</summary>
-		internal static void RecheckSize(string name) { sizesAt.Remove(name); }
+		internal static void RecheckSize(string name) { filesChanged++; sizesAt.Remove(name); }
 
 		/// <summary>An island file's settings: those already read when the file is as it was then, else only they are read.</summary>
 		static Dictionary<string, string> PropsIn(string name, string path)
@@ -1103,6 +1103,54 @@ namespace DynamicIslands.Editor
 		}
 
 		static readonly Dictionary<string, KeyValuePair<DateTime, float>> unread = new Dictionary<string, KeyValuePair<DateTime, float>>(StringComparer.OrdinalIgnoreCase);
+
+		#region The files' times, listed on a worker
+
+		// Every 15 s the quest count, the pool and the sizes looked at each island file again, one by one: 2,126 files in the
+		// frame of the count stopped the game for 0.2 to 0.9 s (CIPerf, 2026-12-28). One listing of the folder on a worker
+		// thread says it for all of them; only a file it shows changed is asked itself.
+		sealed class Listing { public Dictionary<string, long> Times; public int Of; public float At; }
+		static Listing listed;
+		static System.Threading.Tasks.Task<Dictionary<string, long>> listing;
+		static int listingOf, filesChanged;
+		static float listingFrom = -100f;
+
+		/// <summary>A listing of the islands' folder that is new enough is here; else one is on its way.</summary>
+		internal static bool FolderListed()
+		{
+			float now = Time.unscaledTime;
+			if (listing != null && listing.IsCompleted)
+			{
+				if (!listing.IsFaulted && listing.Result != null) listed = new Listing { Times = listing.Result, Of = listingOf, At = listingFrom };
+				listing = null;
+			}
+			bool good = listed != null && listed.Of == filesChanged && now - listed.At < Recheck + 10f && now >= listed.At;
+			if (listing == null && (!good || now - listed.At > Recheck * 0.5f) && (now - listingFrom > 1f || now < listingFrom))
+			{
+				string folder = DynamicIslands.assetpath, pattern = "*" + IslandFile.Extension;
+				listingOf = filesChanged; listingFrom = now;
+				listing = System.Threading.Tasks.Task.Run(() =>
+				{
+					try
+					{
+						var found = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
+						foreach (FileInfo f in new DirectoryInfo(folder).EnumerateFiles(pattern)) found[Path.GetFileNameWithoutExtension(f.Name)] = f.LastWriteTimeUtc.Ticks;
+						return found;
+					}
+					catch { return null; }
+				});
+			}
+			return good;
+		}
+
+		/// <summary>An island file's time by the last listing (0: not known by it, ask the file).</summary>
+		static long FolderSays(string name)
+		{
+			long t;
+			return FolderListed() && listed.Times.TryGetValue(name, out t) ? t : 0L;
+		}
+
+		#endregion
 
 		/// <summary>One value of an island's file kept on disk (LoadKept/SaveKept), looked up again only when the file changed.</summary>
 		static string Kept(string name, Dictionary<string, KeyValuePair<long, string>> kept, Dictionary<string, float> keptAt, ref bool dirty, Func<string, string> read, string what)
@@ -1116,6 +1164,8 @@ namespace DynamicIslands.Editor
 			try
 			{
 				string path = IslandSpawner.PathFor(name);
+				// (unchanged by the folder's last listing: the file itself isn't asked)
+				if (known && FolderSays(name) == had.Key) { keptAt[name] = Time.unscaledTime; return had.Value; }
 				if (!File.Exists(path)) return "";
 				DateTime time = File.GetLastWriteTimeUtc(path);
 				long t = time.Ticks;
@@ -1169,7 +1219,7 @@ namespace DynamicIslands.Editor
 		/// <summary>Forgets one island file (it was just saved: read it again next time, not after the 2 s wait).</summary>
 		public static void ForgetFile(string path)
 		{
-			try { string name = System.IO.Path.GetFileNameWithoutExtension(path); cache.Remove(name); none.Remove(name); notBeforeAt.Remove(name); linesAt.Remove(name); sizesAt.Remove(name); pagesAt.Remove(name); rulesAt.Remove(name); times = null; CustomIslandSpawner.RecheckPlans(); IslandSummaries.Forget(name); } catch { }
+			try { filesChanged++; string name = System.IO.Path.GetFileNameWithoutExtension(path); cache.Remove(name); none.Remove(name); notBeforeAt.Remove(name); linesAt.Remove(name); sizesAt.Remove(name); pagesAt.Remove(name); rulesAt.Remove(name); times = null; CustomIslandSpawner.RecheckPlans(); IslandSummaries.Forget(name); } catch { }
 		}
 
 		/// <summary>The island's own settings (empty if the file is missing).</summary>

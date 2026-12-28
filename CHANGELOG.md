@@ -194,6 +194,8 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
     in the game it packs it beside the game instead of stopping it.
   - The first seconds in a world: the mod no longer reads every island that could still come, and the size of every
     island of the world, from their full files. It keeps what it needs in two small files.
+  - With very many saved islands the game no longer stops for a moment every 15 seconds: the mod looks at the islands'
+    folder beside the game, not at each file by itself.
   - The first clucker, goat or llama of a session no longer stops the game for several seconds: its rare looks are
     painted beside the game, and only in worlds that have them (Rare animal looks on More or Lots).
   - A player who joins a world with many islands no longer stands still for seconds while the mod looks for the islands'
