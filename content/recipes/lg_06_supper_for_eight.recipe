@@ -107,6 +107,7 @@ brush flatten at 34 -46 r=9 s=20 frames=400 h=3
 brush flatten from 22.3 49.3 to 24 49.3 r=2 s=20 frames=300 h=0.95 line
 brush flatten from 22.3 50.8 to 24 50.8 r=2 s=20 frames=300 h=0.95 line
 brush flatten at -13.5 4.4 r=2 s=20 frames=300 h=4.3 line
+brush flatten from -14 2 to -12 2 r=2 s=20 frames=300 h=4.4 line
 # --- the paths -------------------------------------------------------------------------------------------------------------
 brush flatten at 0 -50 r=3.8 s=20 frames=250 h=3.5
 brush flatten at 0 -47.6 r=3.8 s=20 frames=250 h=4
