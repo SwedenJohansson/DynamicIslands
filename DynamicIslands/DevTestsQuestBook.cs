@@ -196,7 +196,9 @@ namespace DynamicIslands
 				WorldPlan plan = WorldPlan.Parse("CI quest book", "story = off\nstoryending = The end test.\\nThank you.\n" +
 					"rule = a | type:camp | start | receiver:300 | | Camp A | first | visit | Alpha Camp | 9 | Hello\\nworld\n" +
 					"rule = b | type:sandbar | start | receiver:400 | | Bar | after:a | visit\n" +
-					"rule = c | type:sandbar | start | receiver:400 | | Side\n");
+					"rule = c | type:sandbar | start | receiver:400 | | Side\n" +
+					"rule = d | type:sandbar | start | receiver:400:extra=yes | | More | after:b | visit\n");
+				Check(ref ok, plan.Rules.Count == 4 && plan.Rules[3].Extra && !plan.Rules[1].Extra && WorldPlan.Parse("again", plan.ToText()).Rules[3].Extra, "\"the story is over without this island\" is read and written");
 				StoryChain.FromPlan(plan);
 				StoryChain.Tick(); StoryChain.OnTuned(StoryChain.TypeOfRule("a")); // (its coordinates found at the start: a player tunes to them)
 				yield return WaitFor(() => IslandWorldState.Islands.Any(e => e.Rule == "a"), 60f);
@@ -268,6 +270,10 @@ namespace DynamicIslands
 				yield return new WaitForSeconds(0.5f);
 				QuestBook.Refresh();
 				Check(ref ok, QuestBook.StoryOver && (QuestBook.Layout ?? "").Contains("The end[") && QuestBook.PageTexts.Values.Any(v => v.Any(t => t == "The end test.\nThank you.")), "the story over: the ending page (" + QuestBook.Layout + ")");
+				// ... and only then the island after the end: no tab before its frequency came
+				Check(ref ok, !StoryChain.Fired.Contains("d") && !QuestBook.Tabs.Any(t => t.StartsWith("More|")), "the island after the end: no tab before it comes");
+				StoryChain.Tick(); yield return new WaitForSeconds(1f); QuestBook.Refresh();
+				Check(ref ok, StoryChain.Fired.Contains("d") && QuestBook.Tabs.Any(t => t.StartsWith("More|")) && QuestBook.StoryOver, "it came: a tab, and the story is still over (" + string.Join(" ; ", QuestBook.Tabs.ToArray()) + ")");
 
 				// The world file read back: the same book
 				string layoutBefore = QuestBook.Layout, tabsBefore = string.Join(";", QuestBook.Tabs.ToArray());

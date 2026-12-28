@@ -279,6 +279,8 @@ expect message BOOK FORTY, LAST CHAPTER
 use The Lady of Book Forty pick 1
 wait 2
 expect done
+wait 1
+expect item Blueprint_BackpackAdvanced 1
 expect shown wlit
 expect hidden wglass
 expect shown Mr. Lark

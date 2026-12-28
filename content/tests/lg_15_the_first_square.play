@@ -1,0 +1,248 @@
+# The Long Game 15, The First Square: the whole main quest as a player does it, with the wrong turns (SPOILER: the texts of this play tell the story)
+island The First Square
+offset 0 0
+expect step 0
+expect title The First Square
+expect hidden Signe
+expect hidden Linnea
+expect hidden the attic ladder
+expect hidden evening
+expect shown cold sitting
+expect shown lava
+# up from the jetty to the gate
+walk 0 -54 to 0 -51 to 0 -44 to 0 -36 to 0 -28 to 0 -20 to 0 -16 h=9
+use Barnaby Quill pick 1
+use Wren pick 1
+wait 1
+expect step 1
+# out of turn: doors, the bell of the house, flowers
+use front door
+expect message HOP
+use the red flower
+expect story lgflower 0
+use the rules
+# hopscotch: a cat first, then from the beginning
+walk 0 -16 to 0 -12 h=9
+zone hop1
+wait 1
+zone hop2
+wait 1
+expect shown lit 2
+zone cat4
+wait 1
+expect message MRRAOW
+expect hidden lit 2
+expect shown hop 1
+expect step 1
+zone hop1
+wait 1
+zone hop2
+wait 1
+zone hop3
+wait 1
+zone hop5
+wait 1
+zone hop6
+wait 1
+zone hop7
+wait 1
+zone hop9
+wait 1
+zone hop10
+wait 2
+expect message TEN
+expect step 2
+# indoors; the floor is lava
+walk 0 -2 to 0 4 to 0 7 h=9.3 below=12
+use kitchen door
+expect message Not yet
+use dining room door
+expect message Not yet
+walk 0 7.4 to -2.2 7.5 h=9.3 below=12
+zone lava
+wait 1
+expect message cinder
+expect step 2
+use the bell
+wait 2
+expect step 3
+expect hidden lava
+expect hidden cold sitting
+expect hidden cold kitchen
+expect shown warm kitchen
+expect shown Signe
+# the kitchen, and the cellar under it
+walk 0 7.4 to 0.3 14.1 to 1.3 14.9 to 2.9 15.6 h=9.3 below=12
+use Signe pick 1
+wait 2
+expect step 4
+expect shown Alma
+walk 2.9 15.6 to 3.1 13.9 to 3.8 13.5 to 5.4 13.5 to 5.4 12.7 to 4.7 12.6 to 1.5 12.6 to 1 13.1 to 1.5 13.6 to 3.3 14.4 h=6.1 below=8.9
+# the tray: a wrong answer first
+walk 2.9 15.6 to 0.8 14.6 to 0.3 10.5 to 1.1 8.4 to 2.3 8 to 3.8 7 to 5.6 7.1 h=9.3 below=12
+use Alma pick 1
+use tray full 1
+wait 3
+expect hidden tray thimble
+fire choice1 tray asked 1
+wait 3
+expect message Again
+expect shown tray full 1
+expect shown tray thimble
+expect step 4
+use tray full 1
+wait 3
+fire choice2 tray asked 1
+wait 3
+expect shown tray full 2
+use tray full 2
+wait 3
+expect hidden tray boat
+expect hidden tray die
+# left in the middle of the game, and back
+reload island
+expect hidden tray boat
+expect step 4
+fire choice1 tray asked 2
+wait 3
+use tray full 3
+wait 3
+expect shown tray egg
+expect hidden tray key
+fire choice3 tray asked 3
+wait 2
+expect step 5
+expect story lgnokey 1
+expect shown warm dining
+expect hidden cold dining
+# the stairs: one that tells, then the way a careful player lands
+walk 5.6 7.1 to 3 7.2 to 1.7 8.3 to 0.8 8.7 to 0.3 14.8 to 0.9 17.1 h=9.3 below=12
+zone creak3
+wait 1
+expect message VOICE
+zone creak7
+wait 1
+expect message VOICE
+expect step 5
+at -1.725 17.15 h=11.4
+walk -1.725 17.15 to -2.15 17.15 h=10.5 below=13
+at -3.525 17.15 h=12.2
+walk -3.525 17.15 to -5 17.15 to -7.2 17 h=12.5 below=15.2
+zone landing
+wait 2
+expect step 6
+expect shown warm upstairs
+expect hidden creaks
+expect shown Linnea
+expect shown Tobias
+# the rooms upstairs
+walk -7.2 17 to -6.7 15.9 to -0.4 15.2 to 0.1 14.3 to 0.9 9.4 h=12.5 below=15.2
+use Linnea pick 1
+wait 1
+expect step 7
+walk 0.9 9.4 to -0.1 14.9 to -1.8 15.2 to -3.7 15 to -4.3 9.5 h=12.5 below=15.2
+walk 0.9 9.4 to 0.1 14.2 to 0.1 14.9 to 1.8 15.2 to 3.9 15 to 5 12.3 to 6.3 10.8 to 6.6 9.5 h=12.5 below=15.2
+use Tobias
+wait 1
+expect step 8
+expect shown Wren by the Stones
+expect shown Barnaby at the Wall
+expect hidden Barnaby Quill
+walk 6.6 9.5 to 5.5 12.7 to 4 14.4 to 3.8 15.1 to -6.1 15.7 to -7.1 16.3 to -6.6 17 to 0.9 17.1 h=9.3 below=15.2
+# four flowers, four stones; the stones and Wren once too early
+walk 0 2.4 to -4 0.2 to -11.6 -7.4 h=9
+use Elias's stone
+expect hidden flower for Elias
+use Wren by the Stones hidden 1
+use the red flower
+use the white flower
+use the blue flower
+use the yellow flower
+wait 1
+expect story lgflower 4
+expect step 9
+walk -14.4 -2.2 to -32.4 7 to -35.6 10 h=8.2
+use Elias's stone
+use Signe's stone
+use Tobias's stone
+use Linnea's stone
+wait 1
+expect story lgflower 0
+expect step 10
+expect shown flower for Linnea
+use Alma's bench
+use Wren by the Stones pick 1
+wait 14
+expect step 11
+expect shown the attic ladder
+expect hidden hatch
+# the attic
+walk -7.2 17 to -6.7 15.9 to 1.6 15.9 to 2.7 16.8 to 7.3 16.8 to 7.3 16 h=12.5 below=15.2
+walk 7.3 16 to 2.4 16 h=15.7 below=20
+zone attic
+wait 1
+expect step 12
+walk 2.4 16 to -4.4 13.5 to -5 12.9 h=15.7 below=20
+use the salt cellar
+wait 1
+expect message SALT CELLAR
+expect step 13
+expect shown warmer
+# warmer, colder
+zone warmH
+wait 1
+expect message Colder
+zone warmM
+wait 1
+expect message WARM
+walk 0 2.4 to 21 3.4 to 21 4 h=9
+use the big swing
+wait 6
+expect story lgking 1
+expect step 14
+expect shown under the seat
+expect hidden warmer
+expect shown Barnaby at the Oak
+# once more the whole island away and back, with the find in the bag
+reload island
+expect story lgking 1
+expect step 14
+use Barnaby at the Oak
+wait 1
+expect step 15
+walk 2.4 16 to -4.4 13.5 to -5 12.9 h=15.7 below=20
+use the salt cellar
+wait 24
+expect step 16
+expect story lgking 0
+expect shown the black king
+expect hidden the salt cellar
+expect shown evening
+expect hidden golden
+expect shown Signe in the Doorway
+expect shown Barnaby at the Board
+use Elias pick 1
+wait 1
+expect step 17
+use Barnaby at the Board
+wait 14
+expect step 18
+expect shown the pawn, after
+expect hidden the pawn, before
+expect shown Wren with the Chalk
+# the board by the kitchen door
+walk 0 7.4 to 0 14.5 to -1.2 15.7 h=9.3 below=12
+use Wren with the Chalk
+wait 4
+expect shown your mark
+expect done
+use Signe in the Doorway pick 1
+use Alma in the Doorway
+use Linnea on the Landing
+use Tobias in the Doorway
+use Elias, Thinking
+use Barnaby, Waiting
+reload island
+expect done
+expect shown evening
+expect shown your mark

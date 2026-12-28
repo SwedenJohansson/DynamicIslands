@@ -58,9 +58,15 @@ namespace DynamicIslands
 		/// <summary>The player stands before the board, looks at it and presses the use key once.</summary>
 		static IEnumerator HeadBoardUse(Network_Player me, TrophyHolder h)
 		{
-			Transform b = h.GetComponentInParent<Block>().transform; BoxCollider touch = h.GetComponent<BoxCollider>(); Vector3 look = touch != null ? h.transform.TransformPoint(touch.center) : b.position;
-			Vector3 feet = look + b.forward * 1.9f; feet.y = b.position.y - 1.35f; HauntStand(me, feet, look); yield return new WaitForSeconds(0.35f); LookAt(me, look); yield return new WaitForSeconds(0.25f);
-			headBoardPress = Time.frameCount + 1; yield return new WaitForSeconds(0.4f);
+			Transform b = h.GetComponentInParent<Block>().transform; BoxCollider touch = h.GetComponent<BoxCollider>(); Func<Vector3> look = () => touch != null ? h.transform.TransformPoint(touch.center) : b.position, feet = () => { Vector3 f = look() + b.forward * 1.9f; f.y = b.position.y - 1.35f; return f; };
+			// (the raft sails on meanwhile: aimed at where the board was, the joined player took the head beside it down, 12-27)
+			HauntStand(me, feet(), look()); bool pressed = false;
+			for (float t = 0f; t < 1.1f; t += Time.deltaTime)
+			{
+				if (Vector3.ProjectOnPlane(me.FeetPosition - feet(), Vector3.up).magnitude > 0.7f) HauntStand(me, feet(), look()); else LookAt(me, look());
+				if (!pressed && t > 0.6f) { pressed = true; headBoardPress = Time.frameCount + 1; }
+				yield return null;
+			}
 		}
 
 		static IEnumerator HeadBoardRoutine(string[] args)
@@ -149,7 +155,7 @@ namespace DynamicIslands
 			if (Raft_Network.IsHost) { headBoardWrong.Add("run it on the joined player"); yield break; }
 			foreach (TrophyHolder h in HeadBoardAll().Where(x => x.IsOccupied).Take(2).ToList())
 			{
-				Item_Base i = h.GetCurrentItem(); HeadBoardRoom(me); yield return HeadBoardUse(me, h); for (float t = 0f; t < 5f && h.IsOccupied; t += 0.1f) yield return new WaitForSeconds(0.1f);
+				Item_Base i = h.GetCurrentItem(); if (i == null) { HeadBoardCheck(false, "another board was emptied: " + HeadBoardList()); yield break; } HeadBoardRoom(me); yield return HeadBoardUse(me, h); for (float t = 0f; t < 5f && h.IsOccupied; t += 0.1f) yield return new WaitForSeconds(0.1f);
 				HeadBoardCheck(!h.IsOccupied && me.Inventory.GetItemCount(i.UniqueName) == 1, i.UniqueName + " taken down by the joined player: " + HeadBoardSeen(h) + ", in the bag " + me.Inventory.GetItemCount(i.UniqueName));
 				if (h.IsOccupied || !HeadBoardHold(me, i)) { HeadBoardTell(me, h); continue; }
 				yield return HeadBoardUse(me, h); for (float t = 0f; t < 8f && HeadBoardSeen(h) != i.UniqueName + " shows " + i.UniqueName; t += 0.1f) yield return new WaitForSeconds(0.1f);

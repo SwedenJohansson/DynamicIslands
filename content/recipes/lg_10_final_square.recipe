@@ -4553,7 +4553,7 @@ prop lost loot.refill=0
 loot cupboard Blueprint_TitaniumTools*1;TitaniumOre*2;Bolt*4
 prop cupboard note.title=The Workshop Cupboard
 prop cupboard loot.refill=0
-loot lampbox ZiplineTool*1;Rope*2;Blueprint_BackpackAdvanced*1;HealingSalve_Good*1
+loot lampbox ZiplineTool*1;Rope*2;TitaniumOre*2;HealingSalve_Good*1
 prop lampbox note.title=The Lamplighter's Chest
 prop lampbox loot.refill=0
 loot lastsq Blueprint_ZiplineToolElectric*1;TitaniumOre*4;Battery*2;TradeToken*5
@@ -6293,19 +6293,6 @@ note blacksign The Fifth Horse | So this is where he went.\n\nHe has grown since
 place Creature_StrawMan fieldman at 22 -92 ground yaw=0
 prop fieldman creature.count=1
 # --- end monsters ---
-# hanging rocks
-clear at 34.6 138.6 r=1.2 all only=^CaravanIsland_SmallRock_2\b
-clear at 29.4 142.0 r=1.2 all only=^CaravanIsland_SmallRock_2\b
-clear at -6.3 149.8 r=1.2 all only=^CaravanIsland_SmallRock_1\b
-clear at 31.1 113.4 r=1.2 all only=^CaravanIsland_SmallRock_2\b
-clear at -1.4 124.7 r=1.2 all only=^CaravanIsland_BrownGrass\b
-clear at 1.1 143.6 r=1.2 all only=^Log\b
-clear at 36.5 116.6 r=1.2 all only=^Log\b
-clear at 40.2 120.1 r=1.2 all only=^Log\b
-clear at 64.1 -40.3 r=1.2 all only=^Log\b
-clear at -25.8 120.6 r=1.2 all only=^Log\b
-# zipline paths
-clear from 11.0 0.0 to 114.5 0.0 r=0.6 all body only=Tree(?!Log|_Stump)
 # --- the golden die (dice.py) ---
 push at 9.0 107.0 ground yaw=24
 call lg_box x=0 y=0.12 z=0 w=0.24 h=0.24 d=0.24 al=gdie
@@ -6325,11 +6312,11 @@ call lg_disc x=-0.121 y=0.182 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
 call lg_disc x=0.121 y=0.182 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
 call lg_disc x=-0.121 y=0.058 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
 place Story_Light gdiel at 0 0 y=0.6
+prop gdiel light.bare=1
 pop
 call lg_paint al=gdie c=#f2b81e
 call lg_paint al=gdiep c=#5a3208
 prop gdiel light.power=0.4
-prop gdiel light.bare=1
 prop gdiel light.on=1
 prop gdie obj.name=golden die
 prop gdiep obj.name=golden die
@@ -6340,4 +6327,17 @@ prop gdie if.use=!signal|gdie
 prop gdie on.use=signal||gdie\nhide|golden die\ngive||story:lgdie*1\nsound||event:/ui/click\njournal|Golden Die, XVII|Seventeen. If you have to go, then go. Leave a lamp on, so that you can find the way when you have finished going.\nwait|2.5\nmessage||It is wrapped in a twist of brown paper with XVII on it. Inside the paper it says: "Seventeen. If you have to go, then go. Leave a lamp on, so that you can find the way when you have finished going."
 story lgdie|Golden die|TradeToken|A small golden die, wrapped in brown paper. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
 # --- end golden die ---
+# hanging rocks
+clear at 34.6 138.6 r=1.2 all only=^CaravanIsland_SmallRock_2\b
+clear at 29.4 142.0 r=1.2 all only=^CaravanIsland_SmallRock_2\b
+clear at -6.3 149.8 r=1.2 all only=^CaravanIsland_SmallRock_1\b
+clear at 31.1 113.4 r=1.2 all only=^CaravanIsland_SmallRock_2\b
+clear at -1.4 124.7 r=1.2 all only=^CaravanIsland_BrownGrass\b
+clear at 1.1 143.6 r=1.2 all only=^Log\b
+clear at 36.5 116.6 r=1.2 all only=^Log\b
+clear at 40.2 120.1 r=1.2 all only=^Log\b
+clear at 64.1 -40.3 r=1.2 all only=^Log\b
+clear at -25.8 120.6 r=1.2 all only=^Log\b
+# zipline paths
+clear from 11.0 0.0 to 114.5 0.0 r=0.6 all body only=Tree(?!Log|_Stump)
 save The Final Square

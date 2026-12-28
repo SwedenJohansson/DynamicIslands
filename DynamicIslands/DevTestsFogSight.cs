@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+using HarmonyLib;
 using DynamicIslands.Editor;
 using RaftModLoader;
 using UnityEngine;
@@ -88,6 +90,32 @@ namespace DynamicIslands
 				SetHour(12f);
 				yield return new WaitForSeconds(1.5f);
 				Check(ref ok, FogSight.Factor == 1f && Mathf.Abs(FogSight.ShownDistance - FogSight.RaftDistance) < 1f, "option off: Raft's fog back (" + FogSight.ShownDistance.ToString("F0") + ")");
+
+				// ... but Marine binoculars lighten the night in every world, and by day nothing changes
+				set.Remove(WorldOptions.FogSight); WorldOptions.Set(set); FogSight.TestInstant = true; FogSight.TestLook = "";
+				yield return new WaitForSeconds(1f); float day = RenderSettings.ambientIntensity; FogSight.TestLook = "marine"; yield return new WaitForSeconds(1f);
+				Check(ref ok, Mathf.Abs(RenderSettings.ambientIntensity - day) < 0.05f, "option off, by day: Raft's own light (" + day.ToString("F2") + " -> " + RenderSettings.ambientIntensity.ToString("F2") + ")");
+				SetHour(0.5f); FogSight.TestLook = ""; yield return new WaitForSeconds(2f); dark = RenderSettings.ambientIntensity; Shot("binoculars_night_eyes"); yield return new WaitForSeconds(0.6f);
+				FogSight.TestLook = "marine"; yield return new WaitForSeconds(1f); lit = RenderSettings.ambientIntensity; Shot("binoculars_night_marine"); yield return new WaitForSeconds(0.6f);
+				Check(ref ok, lit > dark * 2f && Mathf.Abs(FogSight.ShownDistance - FogSight.RaftDistance) < 1f, "option off, at night: lighter all the same, Raft's own fog (ambient " + dark.ToString("F2") + " -> " + lit.ToString("F2") + ")");
+				FogSight.TestLook = null; SetHour(12f);
+
+				// Raised for real: neither glints nor parts of the upgrade before the eyes, lowered both are back
+				Network_Player me = RAPI.GetLocalPlayer(); Hotbar bar = Traverse.Create(me.Inventory).Field("hotbar").GetValue<Hotbar>(); Slot into = me.Inventory.allSlots[0]; ItemInstance was = into.itemInstance;
+				foreach (string name in new[] { ExtraUpgrades.TelescopeName, ExtraUpgrades.MarineName })
+				{
+					Item_Base item = ItemManager.GetItemByName(name); into.SetItem(new ItemInstance(item, 1, item.MaxUses)); bar.SetSelectedSlotIndex(0); bar.ReselectCurrentSlot(); yield return new WaitForSeconds(1.5f);
+					Binoculars held = me.GetComponentsInChildren<Binoculars>(false).FirstOrDefault(); if (held == null) { Check(ref ok, false, name + ": held"); continue; }
+					Transform t = held.transform; Transform glints = null; for (int i = 0; i < 4 && t != null && glints == null; i++, t = t.parent) glints = t.Find(ExtraUpgrades.ShineName);
+					List<Renderer> extra = held.GetComponentsInChildren<Renderer>(true).Where(x => UpgradeParts.IsPart(x)).ToList(); if (glints != null) extra.AddRange(glints.GetComponentsInChildren<Renderer>(true));
+					var state = HarmonyLib.AccessTools.Method(typeof(Binoculars), "SetRenderState");
+					Check(ref ok, extra.Count > 1 && glints != null && extra.All(x => x.enabled), name + " in the hand: " + extra.Count + " parts and glints, all shown");
+					state.Invoke(held, new object[] { false }); yield return new WaitForSeconds(0.5f);
+					Check(ref ok, extra.All(x => !x.enabled), name + " raised: none of them before the eyes"); Shot("binoculars_raised_" + name); yield return new WaitForSeconds(0.6f);
+					state.Invoke(held, new object[] { true }); yield return new WaitForSeconds(0.5f);
+					Check(ref ok, extra.All(x => x.enabled), name + " lowered: all back");
+				}
+				into.SetItem(was); bar.ReselectCurrentSlot();
 			}
 			finally { FogSight.Reset(); FogBanks.Reset(); WorldOptions.Set(optionsBefore); }
 			if (ok) Log("PASS: fog sight"); else Fail("fog sight");
