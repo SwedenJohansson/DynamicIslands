@@ -14,11 +14,12 @@ namespace DynamicIslands
 	/// <summary>Dev tests of the rare ores (RareOres and Ore*.cs): from the sea floor to the worn-out thing.</summary>
 	public static partial class DevTests
 	{
-		[ConsoleCommand(name: "CIOres", docs: "Dev, world 'CI ...' (host): rare ores, one part or more: items, smelt (each raw ore in a real smelter), learn (at Raft's research table), make (Raft's crafting menu, exact cost), hold (hand things used till they are gone), place (all placed things: model, fuel, fed again, taken down and put up), wear, shark, finds (Raft's islands near the raft), clams")]
+		[ConsoleCommand(name: "CIOres", docs: "Dev, world 'CI ...' (host): rare ores, one part or more: items, smelt (each raw ore in a real smelter), learn (at Raft's research table), make (Raft's crafting menu, exact cost), hold (hand things used till they are gone), place (all placed things: model, fuel, fed again, taken down and put up), wear, shark, finds (Raft's islands near the raft), clams; by name only: set (after place: gives everything a state to save; with empty: all used up), then CISave, CILoadWorld and loaded; two players: guest (on the joined one, after set empty), state (either one: what it knows)")]
 		public static void OresCommand(string[] args) { StartTest(OresRoutine(args ?? new string[0])); }
 
 		static IEnumerator OresRoutine(string[] args)
 		{
+			if (args.Contains("guest")) { yield return OreGuest(); yield break; } if (args.Contains("state")) { OreState(); yield break; }
 			if (!CvInTestWorld("rare ores") || !Raft_Network.IsHost) { Fail("rare ores: host, in a test world"); yield break; }
 			monsterWrong.Clear(); yield return EnsureAlive(); Network_Player me = RAPI.GetLocalPlayer(); Func<string, bool> asked = p => args.Length == 0 || args.Contains(p);
 			if (asked("items")) OreItems();
@@ -31,6 +32,8 @@ namespace DynamicIslands
 			if (asked("shark")) yield return OreShark(me);
 			if (asked("finds")) yield return OreFindsHere(me);
 			if (asked("clams")) OreClams(me);
+			if (args.Contains("set")) yield return OreSet(me, args.Contains("empty"));
+			if (args.Contains("loaded")) yield return OreLoaded();
 			if (monsterWrong.Count == 0) Log("PASS: rare ores " + string.Join(" ", args)); else Fail("rare ores: " + string.Join("; ", monsterWrong.ToArray()));
 		}
 
@@ -235,6 +238,43 @@ namespace DynamicIslands
 				float was = me.Stats.stat_oxygen.Value, from = Time.time; Slot_Equip g = GearSlot(me, OreWorn.Goggles); int u0 = g != null ? g.itemInstance.Uses : 0; while (Time.time - from < 8f) { me.transform.position = new Vector3(me.transform.position.x, deep.y, me.transform.position.z); yield return null; } lost[k] = (was - me.Stats.stat_oxygen.Value) / (Time.time - from); if (k == 1) { clear = OreWorn.SeesClear; worn = u0 - (g != null && !g.IsEmpty ? g.itemInstance.Uses : 0); }
 			}
 			KeepAlive(me); OnRaftCommand(); yield return new WaitForSeconds(1.5f); float longer = lost[1] > 0f ? lost[0] / lost[1] : 0f; MonsterCheck(Mathf.Abs(longer - OreWorn.Breath) < 0.03f, "breath lasts x" + longer.ToString("F3") + " with the bracelet"); MonsterCheck(clear && worn >= 7 && worn <= 9 && !OreWorn.SeesClear, "goggles: clear under water " + clear + ", " + worn + " uses in 8 s, off again on the raft " + !OreWorn.SeesClear); foreach (string n in new[] { OreWorn.Bracelet, OreWorn.Goggles }) GrWear(me, n, false);
+		}
+
+		static string OreFile { get { return System.IO.Path.Combine(Application.persistentDataPath, "ci_ores.txt"); } }
+		static List<string> OreStateLines()
+		{
+			var l = OreWorld.Things.OrderBy(t => t.Index).Select(t => t.Item + " " + t.Index + " " + Mathf.RoundToInt(t.Left) + " " + t.Flat + "/" + t.Full).ToList(); l.AddRange(OreWorld.Buoys.OrderBy(b => b.Id).Select(b => "buoy " + b.Id + " " + Mathf.RoundToInt(b.Left))); l.Add("collars " + string.Join(",", PetBody.All.Where(p => p != null && OreWorld.Collared(p.Index)).Select(p => p.Index.ToString()).OrderBy(x => x).ToArray())); l.Add("horn " + OreWorld.HornDay + " storm " + OreFinds.StormDay); return l;
+		}
+		static IEnumerator OreSet(Network_Player me, bool empty)
+		{
+			yield return new WaitForSeconds(1f); int i = 0; foreach (OreWorld.Thing t in OreWorld.Things.ToList()) { RareOres.Fuel f = RareOres.FuelOf(t.Item); if (f == null) continue; t.Left = empty ? 0f : f.Full * (0.3f + 0.07f * (i++ % 8)); if (t.Item == "DI_LightningMast") { t.Flat = 1; t.Full = 1; } OreWorld.TellThing(t); }
+			if (!empty && OreWorld.Buoys.Count == 0) { me.Inventory.AddItem("DI_MoonBuoy", 1); OreWorld.Ask("buoy", 0, OreWorld.Txt(CustomIslandSpawner.RaftPosition.Value + new Vector3(25f, 0f, 10f))); } OreFinds.StormOver(); OreWorld.HornDay = empty ? -1 : OreWorld.Today; yield return null; List<string> l = OreStateLines(); System.IO.File.WriteAllLines(OreFile, l.ToArray()); MonsterCheck(l.Count > 10, "set: " + string.Join("; ", l.ToArray()));
+		}
+		static IEnumerator OreLoaded()
+		{
+			yield return new WaitForSeconds(8f); string[] was = System.IO.File.ReadAllLines(OreFile); List<string> now = OreStateLines(); for (int i = 0; i < Mathf.Max(was.Length, now.Count); i++) { string a = i < was.Length ? was[i] : "-", b = i < now.Count ? now[i] : "-"; MonsterCheck(a == b, "loaded: " + b + (a == b ? "" : " (was " + a + ")")); }
+			int shown = OreBlock.All.Count(b => b != null && b.Placed && b.Shown); MonsterCheck(shown >= 10, shown + " things stand there with their models");
+		}
+		/// <summary>What this machine knows: one line, to be compared between two players.</summary>
+		static void OreState() { Log("ORES " + string.Join("; ", OreStateLines().Where(x => !x.StartsWith("horn")).ToArray()) + "; nodes " + string.Join(",", OreNode.All.Where(n => n != null && n.gameObject.activeInHierarchy).Select(n => { PickupItem_Networked p = n.GetComponentInParent<PickupItem_Networked>(); return (p != null ? p.ObjectIndex.ToString() : "?") + ":" + n.Kind + ":" + n.GetComponent<PickupItem>().yieldHandler.Yield.Count; }).OrderBy(x => x).ToArray())); Log("PASS: rare ores state"); }
+
+		/// <summary>The joined player: everything asked of the host.</summary>
+		static IEnumerator OreGuest()
+		{
+			monsterWrong.Clear(); Network_Player me = RAPI.GetLocalPlayer(); KeepAlive(me); Transform pivot = PetBody.Pivot; string on = OreWorld.Txt(pivot.InverseTransformPoint(me.transform.position)); Vector3 at = me.transform.position;
+			foreach (OreBlock b in OreBlock.All.Where(x => x != null && x.Placed && x.Fuel != null).ToList())
+			{
+				OreClear(me, b.Fuel.Ore); me.Inventory.AddItem(b.Fuel.Ore, 1); string says, can = b.Offers(me, out says); OreWorld.LastAnswer = ""; OreWorld.Ask("feed", b.Index); for (float t = 0f; t < 4f && (OreWorld.LastAnswer == "" || !b.Works); t += 0.1f) yield return new WaitForSeconds(0.1f);
+				MonsterCheck(b.Shown && can == "feed" && OreWorld.LastAnswer == "feed yes" && b.Works && me.Inventory.GetItemCount(b.Fuel.Ore) == 0, "guest: " + b.Item + " fed: " + can + ", " + OreWorld.LastAnswer + ", works " + b.Works + ", ore left " + me.Inventory.GetItemCount(b.Fuel.Ore));
+			}
+			OreBlock anvil = OreBlock.All.FirstOrDefault(b => b != null && b.Item == "DI_RepairAnvil"); if (anvil != null) { me.Inventory.Clear(); GrHold(me, "Hook_Titanium"); yield return new WaitForSeconds(0.4f); me.Inventory.GetSelectedHotbarItem().Uses = 5; me.Inventory.AddItem("Scrap", 3); me.Inventory.AddItem("MetalIngot", 1); OreWorld.Ask("repair", anvil.Index); yield return new WaitForSeconds(1.5f); ItemInstance h = me.Inventory.GetSelectedHotbarItem(); MonsterCheck(h != null && h.Uses == h.baseItem.MaxUses && me.Inventory.GetItemCount("Scrap") == 0, "guest: repaired, " + (h != null ? h.Uses : -1)); }
+			foreach (string[] q in new[] { new[] { "DI_PearlHorn", "horn", on }, new[] { "DI_AmberBell", "bell", on }, new[] { "DI_MoonFlare", "flare", OreWorld.Txt(at + Vector3.up) + ";1,2,1" }, new[] { "DI_MoonBuoy", "buoy", OreWorld.Txt(at + new Vector3(20f, -at.y, 0f)) } })
+			{
+				me.Inventory.Clear(); GrHold(me, q[0]); yield return new WaitForSeconds(0.5f); int uses = me.Inventory.GetSelectedHotbarItem().Uses, max = RareOres.Find(q[0]).Uses; OreWorld.LastAnswer = ""; OreWorld.Ask(q[1], 0, q[2]); for (float t = 0f; t < 4f && OreWorld.LastAnswer == ""; t += 0.1f) yield return new WaitForSeconds(0.1f); yield return new WaitForSeconds(0.3f); int n = me.Inventory.GetItemCount(q[0]), left = n > 0 ? me.Inventory.GetSelectedHotbarItem().Uses : 0;
+				MonsterCheck(OreWorld.LastAnswer == q[1] + " yes" && (max > 1 ? n == 1 && left == uses - 1 : n == 0), "guest: " + q[1] + ": " + OreWorld.LastAnswer + ", " + n + " left, uses " + uses + " -> " + left);
+			}
+			MonsterCheck(OreWorld.Buoys.Count > 0 && OreFlare.All.Count > 0, "guest: sees " + OreWorld.Buoys.Count + " buoy(s), " + OreFlare.All.Count + " flare(s)"); foreach (string n in new[] { OreWorn.Necklace, OreWorn.Bracelet }) MonsterCheck(GrWear(me, n, true), "guest: wears " + n); yield return new WaitForSeconds(3f);
+			if (monsterWrong.Count == 0) Log("PASS: rare ores guest"); else Fail("rare ores guest: " + string.Join("; ", monsterWrong.ToArray()));
 		}
 
 		static int OreHealth(Block b) { return b != null ? Traverse.Create(b).Field("health").GetValue<int>() : -1; }
