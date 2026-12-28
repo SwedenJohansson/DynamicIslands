@@ -108,6 +108,9 @@ namespace DynamicIslands.Editor
 		{
 			if (p.Node == ".") return root.transform;
 			int n = p.Nth; foreach (Transform t in root.GetComponentsInChildren<Transform>(true)) if (t.name == p.Node && t != root.transform && !UpgradeParts.IsPart(t) && (t.GetComponent<MeshRenderer>() != null || t.GetComponent<SkinnedMeshRenderer>() != null) && n-- == 0) return t;
+			// (a placed anchor hangs on the raft, no longer on its block)
+			Anchor_Stationary a = root.GetComponentInChildren<Anchor_Stationary>(true); Rigidbody body = a != null ? Traverse.Create(a).Field("anchorBody").GetValue<Rigidbody>() : null;
+			if (body != null && !body.transform.IsChildOf(root.transform)) foreach (MeshRenderer r in body.GetComponentsInChildren<MeshRenderer>(true)) if (r.name == p.Node && !UpgradeParts.IsPart(r.transform)) return r.transform;
 			return null;
 		}
 
@@ -281,6 +284,8 @@ namespace DynamicIslands.Editor
 			m.boneWeights = w; m.bindposes = on.sharedMesh.bindposes; if (at != null) IntoMesh(m, s, bones, no, at);
 			// (some of Raft's clothes lie on their back in their own space)
 			if (at == null && p.Groups.Length > 0 && p.Groups[0].Turn.Any(x => x != 0f)) { float[] q = p.Groups[0].Turn, o = p.Groups[0].At; Turn(m, Matrix4x4.TRS(new Vector3(o[0], o[1], o[2]), Quaternion.Euler(q[0], q[1], q[2]), Vector3.one)); }
+			// (and each character has clothes of its own)
+			if (at == null) UpgradeSculptBodies.Fit(l.Name, m, s, bones, no, on.sharedMesh);
 			if (p.Groups.Length > 0) { var mine = new HashSet<int>(p.Groups.SelectMany(g => g.Joints).Select(j => Array.IndexOf(s.Joints, j))); var tris = new List<int>(); for (int t = 0; t < s.Triangles.Length; t += 3) if (mine.Contains(Most(s, s.Triangles[t]))) { tris.Add(s.Triangles[t]); tris.Add(s.Triangles[t + 1]); tris.Add(s.Triangles[t + 2]); } m.SetTriangles(tris, 0); }
 			meshes[key] = m; return m;
 		}
@@ -290,7 +295,8 @@ namespace DynamicIslands.Editor
 	public sealed class DetectorLamps : MonoBehaviour
 	{
 		static readonly int Lights = Shader.PropertyToID("_Lights"); static float[] steps; static MaterialPropertyBlock block;
-		Renderer from, host; Renderer[] lamps; int lit = -1;
+		// (kept when Raft copies the model)
+		[SerializeField] Renderer from; [SerializeField] Renderer host; [SerializeField] Renderer[] lamps; int lit = -1;
 		/// <summary>How many are lit now.</summary>
 		public int Lit { get { return Math.Max(0, lit); } }
 		internal static void On(Renderer host, List<Renderer> lamps)
@@ -300,9 +306,21 @@ namespace DynamicIslands.Editor
 		}
 		void LateUpdate()
 		{
-			if (from == null || host == null) return; if (block == null) block = new MaterialPropertyBlock(); from.GetPropertyBlock(block); float v = block.GetFloat(Lights); int n = 0; for (int i = 0; i < steps.Length; i++) if (v >= steps[i] - 0.0001f) n = i;
+			if (from == null || host == null || lamps == null) return; if (steps == null) steps = Traverse.Create(typeof(MetalDetector)).Field("lampThresholds").GetValue<float[]>() ?? new float[0]; if (block == null) block = new MaterialPropertyBlock(); from.GetPropertyBlock(block); float v = block.GetFloat(Lights); int n = 0; for (int i = 0; i < steps.Length; i++) if (v >= steps[i] - 0.0001f) n = i;
 			bool seen = host.enabled && !host.forceRenderingOff; int layer = host.gameObject.layer; lit = n;
 			for (int i = 0; i < lamps.Length; i++) { Renderer r = lamps[i]; if (r == null) continue; bool on = seen && i < n; if (r.enabled != on) r.enabled = on; if (r.gameObject.layer != layer) r.gameObject.layer = layer; }
+		}
+	}
+
+	/// <summary>Raft picks a grass plot's mesh by the plots beside it, each time one of them comes or goes: ours is put back.</summary>
+	[HarmonyPatch(typeof(BitmaskTile), "AssignMeshesFromConnection")]
+	static class UpgradeSculptTilePatch
+	{
+		static void Postfix(BitmaskTile __instance)
+		{
+			UpgradeBlock b = __instance != null ? __instance.GetComponentInParent<UpgradeBlock>() : null; if (b == null || b.Upgrade == null) return;
+			try { UpgradeSculpts.Put(b.gameObject, b.Upgrade); }
+			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [upgrade models] Tile: " + e.Message); }
 		}
 	}
 

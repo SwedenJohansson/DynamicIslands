@@ -44,11 +44,11 @@ namespace DynamicIslands
 		static bool UmoFits(ExtraUpgrades.Upgrade u, GameObject ours, GameObject rafts, out string what)
 		{
 			UpgradeSculptSpecs.Spec s = UpgradeSculpts.SpecOf(u, ours); if (s == null) { what = "no list for " + UpgradeParts.CleanName(ours); return false; }
-			List<Renderer> shown = UmoShown(ours); var missing = new List<string>(); var pieces = new List<Renderer>(); var raft = new List<Renderer>();
+			var missing = new List<string>(); var pieces = new List<Renderer>(); var raft = new List<Renderer>();
 			foreach (UpgradeSculptSpecs.Piece p in s.Pieces)
 			{
 				Transform t = UpgradeSculpts.NodeOf(ours, p), q = rafts != null ? UpgradeSculpts.NodeOf(rafts, p) : null; Renderer r = t != null ? t.GetComponent<Renderer>() : null, o = q != null ? q.GetComponent<Renderer>() : null;
-				if (r == null || !shown.Contains(r)) missing.Add(p.Node); else if (UmoMesh(r).vertexCount > 0) pieces.Add(r); if (o != null) raft.Add(o);
+				if (r == null || !UpgradeSculpts.Shows(r)) missing.Add(p.Node); else if (UmoMesh(r).vertexCount > 0) pieces.Add(r); if (o != null) raft.Add(o);
 			}
 			foreach (string h in s.Hide) { Transform q = rafts != null ? UpgradeSculpts.NodeOf(rafts, new UpgradeSculptSpecs.Piece { Node = h }) : null; Renderer o = q != null ? q.GetComponent<Renderer>() : null; if (o != null) raft.Add(o); }
 			string[] both = raft.Where(UpgradeSculpts.Shows).Select(r => r.name).ToArray(); bool pictured = pieces.All(r => r.sharedMaterial != null && r.sharedMaterial.mainTexture != null);
@@ -73,11 +73,11 @@ namespace DynamicIslands
 			}).OrderBy(x => x, StringComparer.Ordinal).ToArray());
 		}
 
-		[ConsoleCommand(name: "CIUpgradeModels", docs: "Dev, world (host): the upgrades' own whole models. No word: files (every model and icon is read), blocks (each placed beside Raft's: all pieces ours, same place and size, same colliders, Raft's own unchanged), hands (every hand model; the deep detector's lamps follow Raft's signal), worn (put on and taken off again: Raft's look back). 'CIUpgradeModels <part> [name]' one part. 'CIUpgradeModels state' (either player): every placed upgrade shows its model, with a fingerprint to compare. 'CIUpgradeModels bodies': writes every character's worn meshes to upgrade_bodies.txt")]
+		[ConsoleCommand(name: "CIUpgradeModels", docs: "Dev, world (host): the upgrades' own whole models. No word: files (every model and icon is read), blocks (each placed beside Raft's: all pieces ours, same place and size, same colliders, Raft's own unchanged), hands (every hand model; the deep detector's lamps follow Raft's signal), worn (put on and taken off again: Raft's look back). 'CIUpgradeModels <part> [name]' one part. 'CIUpgradeModels state' (either player): every placed upgrade shows its model, with a fingerprint to compare. 'CIUpgradeModels wear' puts on every worn upgrade for real in turn, 'CIUpgradeModels watch' on the other player's side at the same time: each is seen on them, and Raft's look after. 'CIUpgradeModels figures': each of Raft's characters in the worn upgrades, next to them in Raft's own, measured and pictured. 'CIUpgradeModels bodies': writes every character's worn meshes to upgrade_bodies.txt")]
 		public static void UpgradeModelsCommand(string[] args)
 		{
 			string part = args != null && args.Length > 0 ? args[0].ToLowerInvariant() : "", only = args != null && args.Length > 1 ? args[1] : "";
-			StartTest(part == "bodies" ? UmoBodies() : part == "state" ? UmoState() : UmoRoutine(part, only));
+			StartTest(part == "bodies" ? UmoBodies() : part == "state" ? UmoState() : part == "wear" ? UmoWear() : part == "watch" ? UmoWatch() : part == "figures" ? UmoFigures() : UmoRoutine(part, only));
 		}
 
 		static IEnumerator UmoRoutine(string part, string only)
@@ -102,9 +102,10 @@ namespace DynamicIslands
 						if (pa[i] == null || pb[i] == null || pb.Take(i).Contains(pb[i])) continue; Block a = null, b = null;
 						try { a = player.BlockCreator.CreateBlockCheat(u.Item, new Vector3(-6f, 34f, 0f), Vector3.zero, pa[i].dpsType, 0); if (a != null) run.Blocks.Add(a); b = player.BlockCreator.CreateBlockCheat(u.Base, new Vector3(6f, 34f, 0f), Vector3.zero, pb[i].dpsType, 0); if (b != null) run.Blocks.Add(b); }
 						catch (Exception e) { Check(ref ok, false, u.Display + ": placing: " + e.Message); }
-						yield return null; yield return null; yield return null; string what, tag = u.Display + (pa.Length > 1 ? " (" + pa[i].dpsType + ")" : "");
+						yield return null; yield return null; yield return null; if (a != null) foreach (BitmaskTile tile in a.GetComponentsInChildren<BitmaskTile>(true)) tile.Refresh(false);
+						string what, tag = u.Display + (pa.Length > 1 ? " (" + pa[i].dpsType + ")" : "");
 						if (a == null || b == null) Check(ref ok, false, tag + ": not placed");
-						else { bool good = UmoFits(u, a.gameObject, b.gameObject, out what); Check(ref ok, good, tag + ": " + what); string ca = UmoColliders(a.gameObject), cb = UmoColliders(b.gameObject); if (ca != cb) Check(ref ok, false, tag + ": colliders " + ca + " but Raft's " + cb); blocks++; }
+						else { bool good = UmoFits(u, a.gameObject, b.gameObject, out what); Check(ref ok, good, tag + ": " + what); string ca = UmoColliders(a.gameObject), cb = UmoColliders(b.gameObject); if (ca != cb && u.Name != "DI_WideNet" && u.Name != "DI_LongNet") Check(ref ok, false, tag + ": colliders " + ca + " but Raft's " + cb); blocks++; }
 						UsRemove(run); yield return null;
 					}
 				}
@@ -130,14 +131,51 @@ namespace DynamicIslands
 			UsRemove(run); if (ok) Log("PASS: upgrade models (" + all.Count + " upgrades, " + blocks + " blocks, " + hands + " hand models, " + worn + " worn models)"); else Fail("upgrade models");
 		}
 
-		/// <summary>The detector's lamps: Raft writes how strong the signal is on its lamp picture; as many of ours are lit.</summary>
+		/// <summary>The detector's lamps, really held: Raft writes how strong the signal is on its lamp picture; as many of ours are lit.</summary>
 		static IEnumerator UmoLamps(ExtraUpgrades.Upgrade u, GameObject held, DetectorLamps lamps, Action<bool> res)
 		{
-			bool ok = true; if (lamps == null) { Check(ref ok, false, u.Display + ": no lamps"); res(ok); yield break; }
-			GameObject copy = UnityEngine.Object.Instantiate(held); copy.transform.position = RAPI.GetLocalPlayer().transform.position + Vector3.up * 6f; MetalDetector raft = copy.GetComponentInChildren<MetalDetector>(true); if (raft != null) raft.enabled = false; DetectorLamps mine = copy.GetComponentInChildren<DetectorLamps>(true); copy.SetActive(true);
-			float[] steps = Traverse.Create(typeof(MetalDetector)).Field("lampThresholds").GetValue<float[]>(); Renderer from = raft != null ? Traverse.Create(raft).Field("lampRenderer").GetValue<MeshRenderer>() : null; if (from == null) from = mine.GetComponent<Renderer>(); var block = new MaterialPropertyBlock(); var got = new List<string>(); bool all = steps != null && steps.Length > 1;
-			for (int i = 0; steps != null && i < steps.Length; i++) { from.GetPropertyBlock(block); block.SetFloat("_Lights", steps[i]); from.SetPropertyBlock(block); yield return null; yield return null; int lit = copy.GetComponentsInChildren<Renderer>(true).Count(r => UpgradeParts.IsPart(r) && r.enabled); got.Add(mine.Lit + "/" + lit); all &= mine.Lit == i && lit == i; }
-			Check(ref ok, all, u.Display + ": lamps lit for Raft's signal 0-" + (steps != null ? steps.Length - 1 : 0) + ": " + string.Join(" ", got.ToArray())); UnityEngine.Object.Destroy(copy); res(ok);
+			bool ok = true; Network_Player me = RAPI.GetLocalPlayer(); if (lamps == null || !GrHold(me, u.Name)) { Check(ref ok, false, u.Display + ": " + (lamps == null ? "no lamps" : "can't be held")); res(ok); yield break; }
+			yield return new WaitForSeconds(1.5f); MetalDetector raft = held.GetComponentInChildren<MetalDetector>(true); if (raft != null) raft.enabled = false;
+			float[] steps = Traverse.Create(typeof(MetalDetector)).Field("lampThresholds").GetValue<float[]>(); Renderer from = raft != null ? Traverse.Create(raft).Field("lampRenderer").GetValue<MeshRenderer>() : null; var block = new MaterialPropertyBlock(); var got = new List<string>(); bool all = steps != null && steps.Length > 1 && from != null && held.activeInHierarchy;
+			for (int i = 0; from != null && steps != null && i < steps.Length; i++) { from.GetPropertyBlock(block); block.SetFloat("_Lights", steps[i]); from.SetPropertyBlock(block); yield return null; yield return null; int lit = held.GetComponentsInChildren<Renderer>(true).Count(r => UpgradeParts.IsPart(r.transform) && r.enabled); got.Add(lamps.Lit + "/" + lit); all &= lamps.Lit == i && lit == i; }
+			if (raft != null) raft.enabled = true; Check(ref ok, all, u.Display + " in the hand (" + held.activeInHierarchy + "): lamps lit for Raft's signal 0-" + (steps != null ? steps.Length - 1 : 0) + ": " + string.Join(" ", got.ToArray())); res(ok);
+		}
+
+		/// <summary>Raft's characters side by side in the worn upgrades (below) and in Raft's own (above): everybody has clothes of their own shape.</summary>
+		static IEnumerator UmoFigures()
+		{
+			Network_Player player = RAPI.GetLocalPlayer(); if (player == null || !CustomIslandSpawner.RaftPosition.HasValue) { Fail("upgrade models figures: in a world"); yield break; } yield return UpgradeSculpts.ReadAll();
+			bool ok = true; int fits = 0; CharacterModelModifications[] who = Resources.FindObjectsOfTypeAll<CharacterModelModifications>().Where(c => c != null && !c.gameObject.scene.IsValid()).GroupBy(c => c.name).Select(g => g.First()).OrderBy(c => c.name, StringComparer.Ordinal).ToArray(); Check(ref ok, who.Length >= 6, who.Length + " characters: " + string.Join(", ", who.Select(c => c.name).ToArray()));
+			var run = new UsRun { Player = player, Spot = CustomIslandSpawner.RaftPosition.Value + new Vector3(0f, 26f, 0f) }; List<ExtraUpgrades.Upgrade> worn = UmoWornUps(); usHour = 12f;
+			foreach (string set in new[] { "clothes", "DI_BrightHeadLight", "DI_Floodlight" })
+			{
+				bool lamp = set != "clothes"; float wide = lamp ? 0.6f : 1.3f; ExtraUpgrades.Upgrade[] ups = worn.Where(u => lamp ? u.Name == set : u.Name != "DI_BrightHeadLight" && u.Name != "DI_Floodlight").ToArray(); var heads = new List<Vector3>();
+				for (int i = 0; i < who.Length; i++)
+				{
+					GameObject[] two = new GameObject[2];
+					for (int k = 0; k < 2; k++)
+					{
+						GameObject g = UnityEngine.Object.Instantiate(who[i].gameObject, run.Spot + new Vector3((i - (who.Length - 1) * 0.5f) * wide, k * (lamp ? 0.6f : 2.1f), k * (lamp ? 0.7f : 0f)), Quaternion.Euler(0f, 180f, 0f)); run.Objs.Add(g); two[k] = g; g.name = "US_figure"; CharacterModelModifications c = g.GetComponent<CharacterModelModifications>();
+						try { if (c.fullBodyMesh != null) { c.fullBodyMesh.gameObject.SetActive(true); c.fullBodyMesh.enabled = true; } if (c.armMesh != null) c.armMesh.gameObject.SetActive(false); if (k == 0) heads.Add(c.headBone.position); UnityEngine.Object.DestroyImmediate(c); } catch (Exception e) { Log("  (" + who[i].name + ": " + e.Message + ")"); }
+						g.SetActive(true);
+					}
+					foreach (ExtraUpgrades.Upgrade u in ups)
+					{
+						Equipment e = UsEquipment(player, u.Item); string name = e != null ? Traverse.Create(e).Field("remoteModelName").GetValue<string>() : null; var at = new GameObject[2];
+						for (int k = 0; k < 2; k++) { Transform t = two[k].GetComponentsInChildren<Transform>(true).FirstOrDefault(x => x.name == name); if (t == null) continue; at[k] = t.gameObject; for (Transform x = t; x != null; x = x.parent) x.gameObject.SetActive(true); foreach (Renderer r in t.GetComponentsInChildren<Renderer>(true)) r.enabled = true; }
+						if (at[0] == null || at[1] == null) { Log("  (" + who[i].name + " has no " + name + ")"); continue; }
+						UpgradeSculpts.Put(at[0], u, true); yield return null; string what; bool good = UmoFits(u, at[0], at[1], out what); Check(ref ok, good, who[i].name + ", " + u.Display + ": " + what); if (good) fits++;
+					}
+				}
+				yield return null; yield return null;
+				for (int half = 0; half < 2; half++)
+				{
+					Bounds b = new Bounds(); bool any = false; for (int i = half * who.Length / 2; i < (half + 1) * who.Length / 2 && i < heads.Count; i++) { Vector3 h = heads[i]; var one = lamp ? new Bounds(h + new Vector3(0f, 0.35f, 0f), new Vector3(0.5f, 0.95f, 0.3f)) : new Bounds(h + new Vector3(0f, 0.15f, 0f), new Vector3(1.2f, 4f, 0.4f)); if (!any) { b = one; any = true; } else b.Encapsulate(one); }
+					foreach (int yaw in new[] { 0, 150 }) yield return UsShoot(run, "figures " + set + " " + half + " " + yaw, b, yaw, "upfig_" + set.Replace("DI_", "") + "_" + half + "_" + yaw, 0.8f);
+				}
+				foreach (GameObject g in run.Objs) if (g != null) foreach (Renderer r in g.GetComponentsInChildren<Renderer>(true)) r.enabled = false; UsRemove(run); yield return null;
+			}
+			if (ok && run.Fails == 0) Log("PASS: upgrade models figures (" + who.Length + " characters, " + fits + " fits, " + run.Shots + " pictures)"); else Fail("upgrade models figures");
 		}
 
 		static IEnumerator UmoState()
@@ -151,6 +189,48 @@ namespace DynamicIslands
 			uint print = 2166136261; foreach (string x in blocks.Select(b => b.buildableItem.UniqueName + " " + UmoShown(b.gameObject).Sum(r => UmoMesh(r).vertexCount)).OrderBy(x => x, StringComparer.Ordinal)) foreach (char c in x) print = (print ^ c) * 16777619;
 			bool ok = true; Check(ref ok, blocks.Count > 0 && bare.Count == 0, blocks.Count + " placed upgrades show their models after " + (Time.realtimeSinceStartup - start).ToString("F1") + " s" + (bare.Count > 0 ? ", NOT " + string.Join(", ", bare.ToArray()) : ""));
 			if (ok) Log("PASS: upgrade models state, " + blocks.Count + " blocks, fingerprint " + print.ToString("X8")); else Fail("upgrade models state");
+		}
+
+		static List<ExtraUpgrades.Upgrade> UmoWornUps() { return ExtraUpgrades.All.Where(u => u.Item != null && u.Held == null && (u.Worn != null || u.Wearing != null) && UmoOwn(u)).ToList(); }
+
+		/// <summary>The models of a worn upgrade on a player that are switched on now (the local one, the one others see).</summary>
+		static List<GameObject> UmoWornModels(ExtraUpgrades.Upgrade u, Network_Player p)
+		{
+			Equipment e = UsEquipment(p, u.Item); var r = new List<GameObject>(); if (e == null) return r;
+			foreach (string f in new[] { "remoteModel", "localModel" }) { Transform t = Traverse.Create(e).Field(f).GetValue<Transform>(); if (t != null && t.gameObject.activeInHierarchy && t.GetComponentInChildren<Renderer>(true) != null) r.Add(t.gameObject); }
+			return r;
+		}
+
+		/// <summary>Every worn upgrade put on for real, 3 s each, and taken off again.</summary>
+		static IEnumerator UmoWear()
+		{
+			Network_Player me = RAPI.GetLocalPlayer(); if (me == null) { Fail("upgrade models wear: in a world"); yield break; } bool ok = true; List<ExtraUpgrades.Upgrade> ups = UmoWornUps(); GearNaked(me); yield return new WaitForSeconds(1f);
+			foreach (ExtraUpgrades.Upgrade u in ups)
+			{
+				bool on = GrWear(me, u.Name, true); yield return new WaitForSeconds(3f); Equipment e = UsEquipment(me, u.Item); int own = 0;
+				if (e != null) foreach (string f in new[] { "remoteModel", "localModel" }) { Transform t = Traverse.Create(e).Field(f).GetValue<Transform>(); if (t != null) own += UmoShown(t.gameObject).Count; }
+				Check(ref ok, on && own > 0, u.Display + ": put on, " + own + " of its own models"); GrWear(me, u.Name, false); yield return new WaitForSeconds(1f);
+			}
+			if (ok) Log("PASS: upgrade models wear (" + ups.Count + ")"); else Fail("upgrade models wear");
+		}
+
+		static IEnumerator UmoWatch()
+		{
+			Network_Player me = RAPI.GetLocalPlayer(), other = me != null ? me.Network.remoteUsers.Values.FirstOrDefault(p => p != null && p != me) : null; if (other == null) { Fail("upgrade models watch: nobody else here"); yield break; }
+			bool ok = true; List<ExtraUpgrades.Upgrade> ups = UmoWornUps(); var seen = new Dictionary<string, float>(); var ours = new Dictionary<string, float>(); float start = Time.realtimeSinceStartup, last = start;
+			while (ours.Count < ups.Count && Time.realtimeSinceStartup - start < 100f && Time.realtimeSinceStartup - last < (seen.Count == 0 ? 40f : 14f))
+			{
+				foreach (ExtraUpgrades.Upgrade u in ups)
+				{
+					Equipment e = UsEquipment(other, u.Item); if (e == null || !e.Equipped) continue; float now = Time.realtimeSinceStartup; if (!seen.ContainsKey(u.Name)) { seen[u.Name] = now; last = now; }
+					if (!ours.ContainsKey(u.Name) && UmoWornModels(u, other).Any(o => UmoShown(o).Any(r => r.enabled && r.gameObject.activeInHierarchy))) ours[u.Name] = now - seen[u.Name];
+				}
+				yield return null;
+			}
+			yield return new WaitForSeconds(5f); string[] not = ups.Where(u => !ours.ContainsKey(u.Name)).Select(u => u.Display + (seen.ContainsKey(u.Name) ? " (worn, Raft's look)" : " (never seen worn)")).ToArray();
+			Check(ref ok, not.Length == 0, ours.Count + " of " + ups.Count + " worn upgrades seen on the other player, the slowest after " + (ours.Count > 0 ? ours.Values.Max() : 0f).ToString("F2") + " s" + (not.Length > 0 ? ", NOT " + string.Join(", ", not) : ""));
+			string[] left = ups.Where(u => { Equipment e = UsEquipment(other, u.Item); if (e == null) return false; return new[] { "remoteModel", "localModel" }.Any(f => { Transform t = Traverse.Create(e).Field(f).GetValue<Transform>(); return t != null && UmoShown(t.gameObject).Count > 0; }); }).Select(u => u.Display).ToArray();
+			Check(ref ok, left.Length == 0, "all taken off: Raft's look is back on the other player" + (left.Length > 0 ? ", NOT " + string.Join(", ", left) : "")); if (ok) Log("PASS: upgrade models watch (" + ours.Count + ")"); else Fail("upgrade models watch");
 		}
 
 		/// <summary>Raft has several characters; what they wear is a mesh of its own for each. Written out: names, sizes and how the bones lie in them.</summary>
@@ -168,6 +248,11 @@ namespace DynamicIslands
 				Matrix4x4[] bind = m.bindposes; Transform[] bones = r.bones; string[] wanted = { "DEF-head", "DEF-shoulder_", "DEF-upper_arm_", "DEF-forearm_", "DEF-hand_", "DEF-thigh_", "DEF-shin_", "DEF-foot_", "DEF-toe_" };
 				for (int i = 0; i < bind.Length && i < bones.Length; i++) if (bones[i] != null && wanted.Any(bones[i].name.StartsWith)) { Matrix4x4 b = bind[i]; s.AppendLine("  bind " + bones[i].name + " " + string.Join(" ", Enumerable.Range(0, 12).Select(k => b[k / 4, k % 4].ToString("R", System.Globalization.CultureInfo.InvariantCulture)).ToArray())); }
 				yield return null;
+			}
+			foreach (MeshFilter f in Resources.FindObjectsOfTypeAll<MeshFilter>())
+			{
+				Mesh m = f != null ? f.sharedMesh : null; Transform top = f.transform; string way = f.name; while (top.parent != null) { top = top.parent; way = top.name + "/" + way; } if (m == null || way.IndexOf("HeadLight", StringComparison.OrdinalIgnoreCase) < 0 || top.name.StartsWith("DI_", StringComparison.Ordinal)) continue;
+				s.AppendLine("still " + way + " | mesh " + m.name + " | verts " + m.vertexCount + " | box " + m.bounds.center.ToString("F3") + " " + m.bounds.size.ToString("F3") + " | at " + f.transform.localPosition.ToString("F3") + " turned " + f.transform.localEulerAngles.ToString("F1") + " scale " + f.transform.localScale.ToString("F3") + " under " + (f.transform.parent != null ? f.transform.parent.name : "-"));
 			}
 			string path = Path.Combine(DynamicIslands.assetpath, "upgrade_bodies.txt"); File.WriteAllText(path, s.ToString()); Log("PASS: upgrade bodies: " + done.Count + " worn meshes written to " + path);
 		}

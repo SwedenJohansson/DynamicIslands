@@ -130,9 +130,10 @@ namespace DynamicIslands
 		/// <summary>One picture of a box from the front (the camera yaw degrees round), 2 m away at the least, slightly above, all of the box in frame; waits until the file is there.</summary>
 		static IEnumerator UsShoot(UsRun run, string label, Bounds all, float yaw, string shotName, float minDist)
 		{
+			if (usHour != 12f) shotName += "_night";
 			string path = UsPath(shotName);
 			try { if (File.Exists(path)) File.Delete(path); } catch { }
-			UsSetHour(12f);
+			UsSetHour(usHour);
 			Quaternion q = Quaternion.Euler(0f, yaw, 0f);
 			Vector3 right = q * Vector3.right, fwd = q * Vector3.forward;
 			Vector3 size = all.size;
@@ -212,6 +213,8 @@ namespace DynamicIslands
 						if (!pb.isEmpty) to[i].SetPropertyBlock(pb, j);
 					}
 				}
+				// (a hook's script looks for the player who throws it: none here)
+				foreach (Throwable t in cl.GetComponentsInChildren<Throwable>(true)) t.enabled = false;
 				var bakedAt = new List<Transform>();
 				for (int i = 0; i < from.Length && i < to.Length; i++)
 				{
@@ -396,7 +399,7 @@ namespace DynamicIslands
 					yield return new WaitForSeconds(0.2f);
 				}
 			}
-			finally { UsRemove(run); if (hour0 >= 0f) UsSetHour(hour0); }
+			finally { UsRemove(run); usHour = 12f; if (hour0 >= 0f) UsSetHour(hour0); }
 			if (run.Fails == 0 && run.Shots > 0) Log("PASS: upgrade shots (" + run.Shots + " pictures of " + list.Count + " craftables)");
 			else Fail("upgrade shots: " + run.Fails + " failed, " + run.Shots + " pictures");
 		}
