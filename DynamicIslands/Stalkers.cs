@@ -7,7 +7,7 @@ using UnityEngine;
 namespace DynamicIslands.Editor
 {
 	/// <summary>
-	/// Things that come closer while nobody looks (The Long Game's horror islands, 2026-12-16):
+	/// Things that come closer while nobody looks (The Drowned Gambit's horror islands, 2026-12-16):
 	///   beh.stalk=spots|seconds|catch|hop|turn   each time the count ends (every "seconds", 15) the object stands at another of the
 	///                                     spots with that name (hand-placed markers, at most "hop" metres on, 12), nearer to the
 	///                                     nearest player and facing them - but never while a player can see it or the spot. It is

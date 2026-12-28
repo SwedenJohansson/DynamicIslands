@@ -77,7 +77,7 @@ plan save
 - `rnd` is seeded from the top file's name, so a recipe gives the same numbers every run. `scatter` without `seed=` draws
   from the same generator.
 - A `set` inside a `for` body or a macro call stays inside it. Nesting deeper than 40 is an error.
-- Shared macro files: `lib_huts`, `lib_rt`, `lib_sea`, `lib_relay`, `lib_selene`, `lib_features`, `lib_caves`, `lib_lg` (The Long Game: painted boxes, discs, letters, `nest`, `wildhive`).
+- Shared macro files: `lib_huts`, `lib_rt`, `lib_sea`, `lib_relay`, `lib_selene`, `lib_features`, `lib_caves`, `lib_lg` (The Drowned Gambit: painted boxes, discs, letters, `nest`, `wildhive`).
 - `lib_caves` (G6 cave kits, look-checked once in Raft: inside and out by day and night, the X7 probes, host + box):
   `call kit_st x z yaw len [slope] [end=room|open] [size]` a straight cave (cave tool); `call kit_uw x z yaw len [slope]`
   an underwater straight cave climbing to a dry room; `call kit_dig x z yaw len [flat] [r] [slope] [room]` a dug tunnel

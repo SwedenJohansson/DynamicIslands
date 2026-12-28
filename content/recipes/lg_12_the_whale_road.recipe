@@ -1,4 +1,4 @@
-# The Whale Road (12-16): The Long Game, island 12 of 14. A folk tale: the skeleton of a whale far too large lies over the island, tail on the
+# The Whale Road (12-16): The Drowned Gambit, island 12 of 14. A folk tale: the skeleton of a whale far too large lies over the island, tail on the
 # south beach, skull in the lagoon, and the path goes through her. The reef in the lagoon is asleep under five old nets. The second whale of the
 # tale lies in the pool in the west, and breathes.
 # Landing (0,-98) h 1.8, Marit (-30,-84), ridge z -14 h 24, gully (0,18) h 8, neck (0,40) h 15, skull z 40..74, lagoon (0,94) -10, pool (-64,44) -10.
@@ -2825,7 +2825,7 @@ prop gdie on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||ev
 prop gdiep beh.use=Pick up the golden key
 prop gdiep if.use=!signal|gdie
 prop gdiep on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||event:/ui/click\njournal|Golden Key, XIX|Nineteen. When you have lost something, look first in the place where you were last happy. It isn't always there. But then you are there.\nwait|2.5\nmessage||A twist of brown paper is tied to it, with XIX on the outside. Inside the paper it says: "Nineteen. When you have lost something, look first in the place where you were last happy. It isn't always there. But then you are there."
-story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
+story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Drowned Gambit hides one.|of=14
 # --- end golden key ---
 # --- the new animals (pets.py) ---
 place Creature_Tortoise pettortoise at -63.0 -13.0 ground yaw=40

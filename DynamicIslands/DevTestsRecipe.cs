@@ -2320,7 +2320,7 @@ namespace DynamicIslands
 								return td.GetAlphamaps(ax, az, 1, 1)[0, 0, onLayer] >= 0.5f;
 							};
 							Transform root = GameObject.Find("PlacedObjects").transform;
-							// A dug tunnel, and what lies in it, stays when the hill over it is cleared (The Long Game 7 lost all its caves to the
+							// A dug tunnel, and what lies in it, stays when the hill over it is cleared (The Drowned Gambit 7 lost all its caves to the
 							// clearing of its hilltop, 2026-12-16); only= still reaches them.
 							// (the generator's big rocks are sunk deep too, but their tops stand out: those go, or a boulder stands on the
 							// trail that was cleared - Glacier Station and Crane Yard, 12-26)
@@ -2818,7 +2818,7 @@ namespace DynamicIslands
 								Log("  " + covered.Count + " plants, rocks, corals or finds under the ground (buried by the recipe's strokes) left out");
 							}
 							// (and pick-ups strewn on a cliff face no player gets near: a watermelon half in Star Fort's bare cliff, a heap of
-							// sand on it, 8 on The Long Game's islands and 140 on 67 of the library's, 12-25)
+							// sand on it, 8 on The Drowned Gambit's islands and 140 on 67 of the library's, 12-25)
 							var onCliff = CliffPickups(seaY);
 							if (onCliff.Count > 0)
 							{
@@ -4759,7 +4759,7 @@ namespace DynamicIslands
 		}
 
 		// Something without a collider of its own can hold a piece all the same: a pillow on Raft's bed, a wild hive on a tree
-		// trunk (The Long Game, 12-16). It counts only when it stands on something itself; a tree's wide crown holds only hives.
+		// trunk (The Drowned Gambit, 12-16). It counts only when it stands on something itself; a tree's wide crown holds only hives.
 		static bool RestsOnBare(EditorGameObject e, string name, Bounds whole, List<EditorGameObject> placed)
 		{
 			bool hive = name.IndexOf("Beehive", StringComparison.OrdinalIgnoreCase) >= 0;

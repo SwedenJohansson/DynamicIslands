@@ -8,7 +8,7 @@ using UnityEngine;
 namespace DynamicIslands
 {
 	/// <summary>
-	/// Quest zones a player can really stand in (2026-12-21, The Long Game): a play's "zone X" puts the player in the zone, so a
+	/// Quest zones a player can really stand in (2026-12-21, The Drowned Gambit): a play's "zone X" puts the player in the zone, so a
 	/// zone at the wrong height was never seen - Opening Move's "snake's belly" sat on the hill top over the tunnel and a player up
 	/// there got the step, while one walking the tunnel never would have. Each zone with an id: a floor a player stands on (feet
 	/// inside the sphere, 1.6 m free above) somewhere in it, or water it reaches (a swimmer gets there).

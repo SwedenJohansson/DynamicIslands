@@ -1,7 +1,7 @@
-# Play test of the plan 'The Long Game' (CIPlay plan_long_game, in a test world 'CI ...'): a main story in place of
+# Play test of the plan 'The Drowned Gambit' (CIPlay plan_long_game, in a test world 'CI ...'): a main story in place of
 # Raft's - each island's frequency comes when the quest before it is done, it is tuned to on the Receiver and played to
 # its end with its own test. The four later ones come 10, 10, 10-20 and 10 days after the one before.
-plan The Long Game
+plan The Drowned Gambit
 tune opening
 include lg_01_opening_move.play
 tune wirewalker

@@ -1,4 +1,4 @@
-# lib_lg: pieces of The Long Game (the grand chapter, 12-15): painted boxes, letters and numbers built of them, dice,
+# lib_lg: pieces of The Drowned Gambit (the grand chapter, 12-15): painted boxes, letters and numbers built of them, dice,
 # numbered squares, plank ladders up a slope. Letters and pips were written by a script (3 x 5 cells, joined runs).
 #
 # lg_box: a smooth box w x h x d m, its MIDDLE at x y z of the frame (Apartment_Ext_Cube stretched), alias al, colour c

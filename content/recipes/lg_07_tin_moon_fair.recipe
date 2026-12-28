@@ -1,4 +1,4 @@
-# The Tin Moon Fair (12-16): The Long Game, island 7 of 14. LOUD DESERT FUNFAIR: Pim and Posy Dray's six games, six different ways to win a
+# The Tin Moon Fair (12-16): The Drowned Gambit, island 7 of 14. LOUD DESERT FUNFAIR: Pim and Posy Dray's six games, six different ways to win a
 # ticket, then one bet with all six on a race where the right horse is the last one (a tin hen). Landmark: a rocket of old caravans on the
 # mesa with a tin moon on a wire over it. Surprise: the rocket really goes, and takes the moon with it.
 # Midway z -70..-24 (cups, band, strongman, claw crane), plank (-38,-30), maze (40,-36), coaster tower (54,-4) -> Penny Rock (66,-58) ->
@@ -3300,7 +3300,7 @@ prop gdie on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||ev
 prop gdiep beh.use=Pick up the golden key
 prop gdiep if.use=!signal|gdie
 prop gdiep on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||event:/ui/click\njournal|Golden Key, XIV|Fourteen. Nobody has laughed at you half as much as you think. I have asked round.\nwait|2.5\nmessage||A twist of brown paper is tied to it, with XIV on the outside. Inside the paper it says: "Fourteen. Nobody has laughed at you half as much as you think. I have asked round."
-story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
+story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Drowned Gambit hides one.|of=14
 # --- end golden key ---
 # --- for two (coop.py) ---
 clear at 39 -13 r=8 all

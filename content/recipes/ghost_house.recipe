@@ -1,4 +1,4 @@
-# Test island (not library content): a house for the mod's two ghosts, in the sizes of the manor's haunted wing in The Long Game - rooms of 4 x 4 m under
+# Test island (not library content): a house for the mod's two ghosts, in the sizes of the manor's haunted wing in The Drowned Gambit - rooms of 4 x 4 m under
 # 2.8 m ceilings, doorways 1.4 x 2.2 m, a passage of 1.8 m, box walls and floors, two storeys on a deck three metres over the ground, a stairwell, and a hall of
 # 12 x 12.5 x 5.8 m for the banshee. Its tests: CIHaunt, CIHauntGuest (DevTestsHaunt.cs).
 include lib_lg

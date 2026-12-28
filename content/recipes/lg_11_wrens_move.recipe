@@ -1,4 +1,4 @@
-# Wren's Move (12-16): The Long Game, island 11 of 14, the first of the later ones. One house on a black stone foot far too tall for it, on a
+# Wren's Move (12-16): The Drowned Gambit, island 11 of 14, the first of the later ones. One house on a black stone foot far too tall for it, on a
 # volcano: cellar under cellar, rooms that change while you are below, and a race down the terraces against somebody you never see.
 # Landing (0,-98) h 1.8, boathouse = finish (-38,-90), terrace 2 z -60 h 10, terrace 1 z -30 h 18 (lava pool (-14,-27)), plateau (0,18) h 30 with
 # the house (0,20), floors at 30.2 33.9 37.6 41.3 45.2, peak (0,76) h 56. Road: east up, west up, east up. Lava tube (16,-11) to (8,-50).
@@ -3094,7 +3094,7 @@ prop gdie on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||ev
 prop gdiep beh.use=Pick up the golden key
 prop gdiep if.use=!signal|gdie
 prop gdiep on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||event:/ui/click\njournal|Golden Key, XVIII|Eighteen. Nobody is grown up. One gets longer, and then one has to pay for the window oneself.\nwait|2.5\nmessage||A twist of brown paper is tied to it, with XVIII on the outside. Inside the paper it says: "Eighteen. Nobody is grown up. One gets longer, and then one has to pay for the window oneself."
-story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
+story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Drowned Gambit hides one.|of=14
 # --- end golden key ---
 # hanging rocks
 clear at 64.1 -7.2 r=1.2 all only=^CaravanIsland_SmallRock_2\b

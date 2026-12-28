@@ -1,4 +1,4 @@
-# Wirewalker (12-16): The Long Game, island 2 of 14. Three striped sea stacks round a lagoon that serves as circus ring and
+# Wirewalker (12-16): The Drowned Gambit, island 2 of 14. Three striped sea stacks round a lagoon that serves as circus ring and
 # net; the wirewalker has run off to bake bread, so you rig the three lines and do the act, for an audience of straw dolls.
 # Landmark: the three stacks with their banded tents. Gives the Zipline Tool and Base early, to use on every later island.
 # Stacks: Ladder Stack (-40,14) top 28, Bird Stack (6,48) top 23, Cannon Stack (46,6) top 17; the ring tent at (0,-40) h 4.
@@ -1902,7 +1902,7 @@ prop gdie on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||ev
 prop gdiep beh.use=Pick up the golden key
 prop gdiep if.use=!signal|gdie
 prop gdiep on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||event:/ui/click\njournal|Golden Key, IX|Nine. If somebody lets you win, say thank you. Then win once more, without help.\nwait|2.5\nmessage||A twist of brown paper is tied to it, with IX on the outside. Inside the paper it says: "Nine. If somebody lets you win, say thank you. Then win once more, without help."
-story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
+story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Drowned Gambit hides one.|of=14
 # --- end golden key ---
 # --- the new animals (pets.py) ---
 place Creature_Parrot petparrot at 23.0 -25.0 ground yaw=40

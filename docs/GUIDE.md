@@ -136,7 +136,7 @@ First: [Three things you can make](#three-things-you-can-make) (island, world pl
      [15.16 A whole storyline: The City That Never Sank](#1516-a-whole-storyline-the-city-that-never-sank) ·
      [15.17 A whole storyline: The Sunken Kingdom](#1517-a-whole-storyline-the-sunken-kingdom) ·
      [15.18 A whole storyline: The End of the Ocean](#1518-a-whole-storyline-the-end-of-the-ocean) ·
-     [15.19 A whole storyline: The Long Game](#1519-a-whole-storyline-the-long-game)
+     [15.19 A whole storyline: The Drowned Gambit](#1519-a-whole-storyline-the-drowned-gambit)
 16. [Learn from the islands](#16-learn-from-the-islands)
    - [16.1 Opening any island in the editor](#161-opening-any-island-in-the-editor) · [16.2 Looking around](#162-looking-around) ·
      [16.3 Two small islands with many features](#163-two-small-islands-with-many-features) · [16.4 Every feature, and an island to look at](#164-every-feature-and-an-island-to-look-at)
@@ -1901,24 +1901,24 @@ shark trophy in a chest. Worlds keep them like Raft's own items (worn, in chests
 
 **Trophies for the raft.** Twenty small things with models of their own, half a metre to a metre high, to put on the raft's floor
 or on a table and look at. Many of them move, and some light up at night. Like the cosmetic rewards they are never crafted or
-learned. *The Long Game* gives fourteen, one for each island a player finishes, and six more are hidden on islands:
+learned. *The Drowned Gambit* gives fourteen, one for each island a player finishes, and six more are hidden on islands:
 
 | Trophy | What it looks like | How you get it |
 |---|---|---|
-| The snake's ladder (`DI_TrophyLadder`) | A green snake wound round a small golden ladder | The Long Game, for finishing an island |
-| The tightrope walker (`DI_TrophyWalker`) | A little man with a long pole on a rope; he sways | The Long Game, for finishing an island |
-| Liner in a bottle (`DI_TrophyLiner`) | An ocean liner in a bottle, rolling on its own waves | The Long Game, for finishing an island |
-| The straw man who counts (`DI_TrophyStraw`) | A straw man keeping count on a slate | The Long Game, for finishing an island |
-| The smallest theatre (`DI_TrophyStage`) | A tiny theatre with a red curtain and an onion on the stage; lit at night | The Long Game, for finishing an island |
-| Ghost in a jar (`DI_TrophyGhost`) | A pale ghost floating in a corked jar; glows | The Long Game, for finishing an island |
-| The tin moon (`DI_TrophyMoon`) | A riveted moon of tin on a chain, a star beside it; glows at night | The Long Game, for finishing an island |
-| Yesterday's snow globe (`DI_TrophyGlobe`) | A cabin in a glass globe where it always snows; its windows light up at night | The Long Game, for finishing an island |
-| The deep lamp (`DI_TrophyHelmet`) | An old diver's helmet with a lamp inside | The Long Game, for finishing an island |
-| The last pawn (`DI_TrophyPawn`) | A big red pawn on a round game board that slowly turns | The Long Game, for finishing an island |
-| The white queen (`DI_TrophyQueen`) | A white chess queen between two burning candles | The Long Game, for finishing an island |
-| The whale's tail (`DI_TrophyWhale`) | A whale's tail that beats in a barrel of sea water | The Long Game, for finishing an island |
-| The quiet table (`DI_TrophyTea`) | A small table laid for tea; the cup steams | The Long Game, for finishing an island |
-| Somewhere to stay (`DI_TrophyHouse`) | A white house with a red roof, its chimney smoking; lit at night | The Long Game, for finishing an island |
+| The snake's ladder (`DI_TrophyLadder`) | A green snake wound round a small golden ladder | The Drowned Gambit, for finishing an island |
+| The tightrope walker (`DI_TrophyWalker`) | A little man with a long pole on a rope; he sways | The Drowned Gambit, for finishing an island |
+| Liner in a bottle (`DI_TrophyLiner`) | An ocean liner in a bottle, rolling on its own waves | The Drowned Gambit, for finishing an island |
+| The straw man who counts (`DI_TrophyStraw`) | A straw man keeping count on a slate | The Drowned Gambit, for finishing an island |
+| The smallest theatre (`DI_TrophyStage`) | A tiny theatre with a red curtain and an onion on the stage; lit at night | The Drowned Gambit, for finishing an island |
+| Ghost in a jar (`DI_TrophyGhost`) | A pale ghost floating in a corked jar; glows | The Drowned Gambit, for finishing an island |
+| The tin moon (`DI_TrophyMoon`) | A riveted moon of tin on a chain, a star beside it; glows at night | The Drowned Gambit, for finishing an island |
+| Yesterday's snow globe (`DI_TrophyGlobe`) | A cabin in a glass globe where it always snows; its windows light up at night | The Drowned Gambit, for finishing an island |
+| The deep lamp (`DI_TrophyHelmet`) | An old diver's helmet with a lamp inside | The Drowned Gambit, for finishing an island |
+| The last pawn (`DI_TrophyPawn`) | A big red pawn on a round game board that slowly turns | The Drowned Gambit, for finishing an island |
+| The white queen (`DI_TrophyQueen`) | A white chess queen between two burning candles | The Drowned Gambit, for finishing an island |
+| The whale's tail (`DI_TrophyWhale`) | A whale's tail that beats in a barrel of sea water | The Drowned Gambit, for finishing an island |
+| The quiet table (`DI_TrophyTea`) | A small table laid for tea; the cup steams | The Drowned Gambit, for finishing an island |
+| Somewhere to stay (`DI_TrophyHouse`) | A white house with a red roof, its chimney smoking; lit at night | The Drowned Gambit, for finishing an island |
 | The clockwork gull (`DI_TrophyGull`) | A wooden gull on a clockwork box that beats its wings | Hidden on an island |
 | Storm in a bottle (`DI_TrophyStorm`) | A cloud over a rough little sea in a bottle; it flashes at night | Hidden on an island |
 | The music box (`DI_TrophyDancer`) | A dancer turning in a music box: press **E** for a tune | Hidden on an island |
@@ -6076,9 +6076,9 @@ llamas wool, and chickens on Beacon Saddle and the Current Locks eggs. Its quest
 To learn from it: open Engine Court and look at its three choice levers - each gives a story item, and the Command Well
 checks them with `if.use=has|story:...` on its three consoles: only the one for your choice works.
 
-### 15.19 A whole storyline: The Long Game
+### 15.19 A whole storyline: The Drowned Gambit
 
-**The Long Game** is a plan of fourteen islands in place of Raft's own story (Raft's story off, random islands on, the
+**The Drowned Gambit** is a plan of fourteen islands in place of Raft's own story (Raft's story off, random islands on, the
 chain on the Receiver, 500 to 1400). Barnaby Quill, who made board games, built a treasure hunt across the sea for his
 granddaughter Wren: every island is one game, with its own look and its own tone - a board-game hill, a circus, a
 horror fog, a farce, a whodunit, a funfair, a frozen town, a mine that ends under water and the board itself. Ten islands

@@ -1,4 +1,4 @@
-# The Quiet Table (12-16): The Long Game, island 13 of 14. Goodbye. A low green meadow with one tree and a laid table in the middle, and round it
+# The Quiet Table (12-16): The Drowned Gambit, island 13 of 14. Goodbye. A low green meadow with one tree and a laid table in the middle, and round it
 # ten small places, one for each island of the hunt. Somebody has moved everything one place on. The last note of the story lies here.
 # Landing (0,-88) h 1.8, the table (0,0) h 9.5, nine places at r 50 in a ring (gap in front), the cave and the last square on the hill (54,-54).
 include lib_highwater
@@ -2525,7 +2525,7 @@ prop gdie on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||ev
 prop gdiep beh.use=Pick up the golden key
 prop gdiep if.use=!signal|gdie
 prop gdiep on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||event:/ui/click\njournal|Golden Key, XX|Twenty. One doesn't have to finish everything. I have never in my life got to the bottom of a jar of mustard.\nwait|2.5\nmessage||A twist of brown paper is tied to it, with XX on the outside. Inside the paper it says: "Twenty. One doesn't have to finish everything. I have never in my life got to the bottom of a jar of mustard."
-story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
+story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Drowned Gambit hides one.|of=14
 # --- end golden key ---
 # hanging rocks
 clear at 83.5 -52.1 r=1.2 all only=^SmallRock_02\b

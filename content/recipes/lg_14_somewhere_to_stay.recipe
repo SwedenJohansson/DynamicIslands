@@ -1,4 +1,4 @@
-# Somewhere to Stay (12-20): The Long Game, island 14 of 14. Home. A small warm island with a house, a garden, hens, hives, goats, a trading post, a
+# Somewhere to Stay (12-20): The Drowned Gambit, island 14 of 14. Home. A small warm island with a house, a garden, hens, hives, goats, a trading post, a
 # workshop and a store cave. No notes (Wren has promised). When the lamp in the window is lit, everybody from the hunt comes to supper.
 # Landing at the jetty (0,-56), house (0,16) ground h 9, store cave in the hill behind it (0,43), supper lawn (18,-10), hen yard (-17,-10).
 include lib_highwater
@@ -4333,7 +4333,7 @@ prop gdie on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||ev
 prop gdiep beh.use=Pick up the golden key
 prop gdiep if.use=!signal|gdie
 prop gdiep on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||event:/ui/click\njournal|Golden Key, XXI|Twenty-one. This one isn't a present. None of them were. They all belong to one lock, and somebody will have kept a place for them.\nwait|2.5\nmessage||A twist of brown paper is tied to it, with XXI on the outside. Inside the paper it says: "Twenty-one. This one isn't a present. None of them were. They all belong to one lock, and somebody will have kept a place for them."
-story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
+story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Drowned Gambit hides one.|of=14
 # --- end golden key ---
 # --- the new animals (pets.py) ---
 place Creature_Dog petdog at -3.0 -11.0 ground yaw=40

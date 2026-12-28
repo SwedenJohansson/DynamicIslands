@@ -1,4 +1,4 @@
-# The Deep Count (12-16): The Long Game, island 9 of 14. HORROR, then UNDER WATER, and the heart of the story: Gus Harrow roofed over what he
+# The Deep Count (12-16): The Drowned Gambit, island 9 of 14. HORROR, then UNDER WATER, and the heart of the story: Gus Harrow roofed over what he
 # found in a pit in a red mesa, so that nobody would know. Four levels by lift, line and wagon, and something at the bottom that counts.
 # Landing (0,-140), Gus's camp (12,-70), the road (78,-44) -> (-8,-6), the shed over the pit, rim 26. Pit: west shelf h 18 (x -30..-18), east
 # shelf h 10 (x 19..35), north shelf h 3 (z 50..62), pool x -18..18, z 10..50, floor -10. The aft half of the Meridian lies in the pool.
@@ -3497,7 +3497,7 @@ prop gdie on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||ev
 prop gdiep beh.use=Pick up the golden key
 prop gdiep if.use=!signal|gdie
 prop gdiep on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||event:/ui/click\njournal|Golden Key, XVI|Sixteen. You may borrow the boat. Bring it back. Bring yourself back as well, and that first.\nwait|2.5\nmessage||A twist of brown paper is tied to it, with XVI on the outside. Inside the paper it says: "Sixteen. You may borrow the boat. Bring it back. Bring yourself back as well, and that first."
-story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
+story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Drowned Gambit hides one.|of=14
 # --- end golden key ---
 # --- the new animals (pets.py) ---
 place Creature_Otter petotter at -13.0 -55.0 ground yaw=40

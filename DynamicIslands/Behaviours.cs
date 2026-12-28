@@ -137,7 +137,7 @@ namespace DynamicIslands.Editor
 				if (ObjectProps.IsLoot(objectName, p)) list.Add(new KeyValuePair<string, string>("open", "it is opened (with checks: its loot stays locked until they pass)"));
 				if (!ObjectProps.IsNote(objectName, p) && !ObjectProps.IsLoot(objectName, p)) list.Add(new KeyValuePair<string, string>("use", "a player uses it (" + ObjectProps.Get(p, Use, "needs \"Players can use it\"") + ")"));
 				if (ObjectProps.Get(p, LaserBeam.Prop).Length == 0) list.Add(new KeyValuePair<string, string>(LaserBeam.Event, "a laser beam reaches it (a laser emitter's beam, maybe by way of mirrors)"));
-				// (the Long Game 12-16; not in ObjectEvents: their saved numbers are full, so nothing after a "wait" here outlives an unload)
+				// (The Drowned Gambit 12-16; not in ObjectEvents: their saved numbers are full, so nothing after a "wait" here outlives an unload)
 				if (ObjectProps.Get(p, Name).Length > 0) list.Add(new KeyValuePair<string, string>(QuestSenseSteps.Event, "a \"Look at\" (or stand still, in the dark) quest step with it is done"));
 			}
 			PlayerFeatures.Events(list, objectName, p);

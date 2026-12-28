@@ -1,4 +1,4 @@
-# Supper for Eight (12-16): The Long Game, island 6 of 14. COSY WHODUNIT with living suspects: Hedda Marsh's supper table in her
+# Supper for Eight (12-16): The Drowned Gambit, island 6 of 14. COSY WHODUNIT with living suspects: Hedda Marsh's supper table in her
 # manor, a page missing from a ship's log, and seven guests who all lie about eight o'clock. All of them tore it. Landmark: the manor
 # with its lit windows and two tall chimneys on the terrace. Surprise: the clock strikes eight, the lights go out, somebody eats the
 # eighth guest's soup. Then down into the wine cellar, through the hill and out at the lake.
@@ -4360,7 +4360,7 @@ prop gdie on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||ev
 prop gdiep beh.use=Pick up the golden key
 prop gdiep if.use=!signal|gdie
 prop gdiep on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||event:/ui/click\njournal|Golden Key, XIII|Thirteen. If you don't want to talk to anybody today, then that is a kind of talking too. I am in the kitchen.\nwait|2.5\nmessage||A twist of brown paper is tied to it, with XIII on the outside. Inside the paper it says: "Thirteen. If you don't want to talk to anybody today, then that is a kind of talking too. I am in the kitchen."
-story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
+story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Drowned Gambit hides one.|of=14
 # --- end golden key ---
 # --- for two (coop.py) ---
 clear at 35.1 12.6 r=4 all

@@ -1,4 +1,4 @@
-# Yesterday's Winter (12-16): The Long Game, island 8. A SNOWBOUND HARBOUR TOWN that has lived the 14th of January for nineteen years, because
+# Yesterday's Winter (12-16): The Drowned Gambit, island 8. A SNOWBOUND HARBOUR TOWN that has lived the 14th of January for nineteen years, because
 # The Great Marvello made one day vanish. Landmark: the clock tower over the square; behind it, on the hill, the magician's glass dome, green inside.
 # Ring the bell and the town is at another hour (morning, noon, night: groups of things shown and hidden). Make the whole street happy in ONE day,
 # then learn how he hides things, and do it to him. Surprises: the wall you walked past ten times is not there; on the third morning somebody
@@ -2785,7 +2785,7 @@ prop gdie on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||ev
 prop gdiep beh.use=Pick up the golden key
 prop gdiep if.use=!signal|gdie
 prop gdiep on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||event:/ui/click\njournal|Golden Key, XV|Fifteen. Find somebody to be quiet with. They are harder to find than the ones who can talk.\nwait|2.5\nmessage||A twist of brown paper is tied to it, with XV on the outside. Inside the paper it says: "Fifteen. Find somebody to be quiet with. They are harder to find than the ones who can talk."
-story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
+story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Drowned Gambit hides one.|of=14
 # --- end golden key ---
 # --- for two (coop.py) ---
 clear at 38.5 -29 r=8.6 all

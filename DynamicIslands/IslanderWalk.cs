@@ -334,7 +334,7 @@ namespace DynamicIslands.Editor
 				.OrderBy(x => (x.transform.position - transform.position).sqrMagnitude).FirstOrDefault();
 			if (p == null) { State = "wait"; return; }
 			// (12-25: the player stands in the zone: she walks on into it instead of stopping FollowDistance short of them. A zone
-			// not much wider than that - The Long Game's supper table, r 2.6 - had her standing just outside, the step never done)
+			// not much wider than that - The Drowned Gambit's supper table, r 2.6 - had her standing just outside, the step never done)
 			bool intoZone = z != null && IslanderWalks.Inside(z, p.transform.position);
 			Vector3 to = Flat((intoZone ? z.transform.position : p.transform.position) - transform.position);
 			float d = to.magnitude, keep = intoZone ? 0.2f : IslanderWalks.FollowDistance;

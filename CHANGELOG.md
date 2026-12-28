@@ -26,7 +26,7 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   **Continue later** keeps the game, also when the world is saved and loaded; **Reset** asks the other player. Four chairs, two games at
   once ([guide 9.8](docs/GUIDE.md#98-the-chessboard)).
 - **Trophies for your raft**: twenty new things to put on the raft and look at, such as a tin moon that glows at night, a ghost in a jar
-  and a music box that plays. You get one for each island you finish in The Long Game, and six more are hidden on islands
+  and a music box that plays. You get one for each island you finish in The Drowned Gambit, and six more are hidden on islands
   ([the list](docs/GUIDE.md#53-chests-and-loot)).
 - **Gates, lids and drawbridges** (island makers): an object that opens and closes can now tip over and swing round a hinge, any other
   object on the island, so all the pieces of a big door, a lid or a bridge move as one. A heavy one can make the ground shake. New
@@ -137,13 +137,13 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   Orm's guardian as a real stone giant - and in the sea a giant octopus at three wrecks, lantern eels, storm jellies, a
   swordfish, great sea turtles and the Kraken itself, now with eight arms. The quests, notes and descriptions say so
   too. The islands need this version of the mod.
-- **The Long Game: big moments on four islands** (players): a giant present falls open in the circus ring on Wirewalker, the
+- **The Drowned Gambit: big moments on four islands** (players): a giant present falls open in the circus ring on Wirewalker, the
   whole bow of The Meridian Forward swings open, the GO square of The Final Square opens and a stage rises, and a road of lit
   stones comes up out of the sea at the end of Somewhere to Stay. Something waits behind each of them.
 - **Lamp strength** (island makers): a puzzle light shines dim, normal or bright (`light.power`), for gloomy houses and big halls.
-- **The Long Game: the old wing** (players): Mrs. Marsh's house on Supper for Eight has a haunted wing of eighteen rooms: locked doors, five
+- **The Drowned Gambit: the old wing** (players): Mrs. Marsh's house on Supper for Eight has a haunted wing of eighteen rooms: locked doors, five
   ghosts from her crime novels who want a better ending, monsters in the dark, and the lady of the ballroom.
-- **The Long Game: monsters on twelve of its islands** (players): moths by the lamps, snapvines in the green room, a giant
+- **The Drowned Gambit: monsters on twelve of its islands** (players): moths by the lamps, snapvines in the green room, a giant
   toad in the wine cellar, frosthorns in the snow, storm jellies, swordfish and great sea turtles on the open water. Eleven
   islands have a boss that guards a chest of its own, with a sign that says what it does and how to get away: a warhorse,
   the Stagehand (a scorpion), the Harvest Man, the Understudy (a silverback), the Ninth Guest (a crocodile), Leopold the
@@ -159,7 +159,7 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Fixed: dark caves looked pale** (players, builders): a dug tunnel with a dark Colour still shone grey with the sky's light, and the
   rocks at its mouth kept their brown. A black lava tunnel is black now.
 - **Fixed: a blue patch in the back of a bear cave** (players): ground was drawn where the island has a hole. The game stores the holes in the ground compressed and lost some of them; the mod keeps them as cut now, wherever it cuts the ground (caves, tunnels, flying islands).
-- **The Long Game: its three horror islands** (Hush, The Deep Count and Wren's Move) have one or two scare pictures each.
+- **The Drowned Gambit: its three horror islands** (Hush, The Deep Count and Wren's Move) have one or two scare pictures each.
 - **Fixed: Bosses that knocked you out with one slap** (players, thanks for the report from Star Fort): five islands
   (Star Fort, The Great Fen, The Last Kingdom, Primeval Park and Twin Forges) have Raft's mother bear as their boss and
   made her hit twice as hard or more, which is a player's whole health at once. No animal on an island takes more than 60
@@ -185,13 +185,13 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   and Old Mine Islet, small scattered boulders hung half out in the air from a steep cliff. They are gone now; the island files are not changed.
 - **Fixed: Sea vines that stood out of the water** (players, builders): in shallow water they are now small enough to stay
   under the surface, in every world and on islands made before, and the generator makes them that size.
-- **Fixed: Ladders in The Long Game that could not be climbed** (players): Raft's ladders are climbed from one side
+- **Fixed: Ladders in The Drowned Gambit that could not be climbed** (players): Raft's ladders are climbed from one side
   only, and some faced the wrong way or had something hanging in front of them. The crow's nest on The Green Room
   (a main quest step), all eight floors and the roof of the glass towers on The Tin Moon Fair and The Final Square,
   and the pool ladder on The Whale Road can be climbed now. The stair handrail in Supper for Eight no longer blocks
   the way upstairs, and the sugar lumps up to the giant cup on The Green Room make an easy stair. Its lake has a
   beach behind the painted ship too: most of its banks were too steep to climb out of the water.
-- **Fixed: Things that hung in the air in The Long Game** (players): the cook's landing crate on Supper for Eight stood
+- **Fixed: Things that hung in the air in The Drowned Gambit** (players): the cook's landing crate on Supper for Eight stood
   a metre over the jetty. The lanterns of the happy night, the star lamps of the one man band, the stage camera, the
   crane's slab, two big signs on The Final Square and some smaller pieces had nothing to hold them. They now have
   posts, cords, boards or brackets. The market stall roof on The Quiet Table leans the right way.
@@ -213,7 +213,7 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Fixed: Chests nobody could reach** (players): the clam digger's chest on Hush stood on the sea floor under the
   pier, with two planks of the pier gone. The chests of the sunken ships on Wirewalker, The Quiet Table, Ringstone
   Hill and Longpier Haven were inside the hull. They now lie beside it.
-- **Fixed: Signs in mirror writing or in the colour of the wall in The Long Game** (players): the names over the doors
+- **Fixed: Signs in mirror writing or in the colour of the wall in The Drowned Gambit** (players): the names over the doors
   and the shelf numbers on Somewhere to Stay and a sign on The Final Square read right. Door names, shop signs, the
   tower names and the brass number plates on The Deep Count stand out from what is behind them, the numbers of the
   three stage ropes on The Green Room are on the ropes' grips, and the cake ship's name on The Final Square is on
@@ -272,7 +272,7 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Fixed: An escorted islander could stop just outside the place to bring her to** (players): she keeps 2.5 m
   behind you, so with you standing at a small zone she stood outside it and the step was not done (Marit and the
   supper table on Somewhere to Stay, seen with the step skips test). Once you stand in the zone she walks on into it.
-- **The Long Game: people on the first islands** (players): Opening Move, Wirewalker, The Meridian Forward, Hush
+- **The Drowned Gambit: people on the first islands** (players): Opening Move, Wirewalker, The Meridian Forward, Hush
   and Wren's Move had nobody to talk to. Seven islanders now live there or come back: they tell a little more of
   the story, give a hint for the island's game, and Hal the rigger and Ned the fisherman each give rope or fish the
   first time you ask (the answer is gone after).
@@ -283,9 +283,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Fixed: A second player's next press was ignored for 4 seconds** (players): in a game with friends, using something that
   sends a signal (a loose plank, a lever) barred it for the friend for 4 seconds, even when the host had answered at once.
   It is barred only until the host's answer is there.
-- **Fixed: Stairs that needed a jump in The Long Game** (players): the steps outside the white tower on The Final Square
+- **Fixed: Stairs that needed a jump in The Drowned Gambit** (players): the steps outside the white tower on The Final Square
   were 45-57 cm high and those of The Quiet Table's zipline tower 50 cm; Raft walks up 30 cm. They are 24 and 27 cm now.
-- **Fixed: Floodlights hung in the air** (players): the dive floodlights by the underwater sites of five Long Game
+- **Fixed: Floodlights hung in the air** (players): the dive floodlights by the underwater sites of five Drowned Gambit
   islands, the two Lumen Shelf floodlights and the work lights of Hollowpick Quarry and Pallet Point had their
   lamp head about a metre over the ground, tilted, with no stand under it. They are now floodlights that stand on
   the ground.
@@ -337,27 +337,27 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Fixed: the rats' cellar in Hush was dug down to the sea** (players): the tunnel from the sign behind the village
   dived to the waterline, so its floor was 3 m under the rats and the Rats' Share chest, which hung in the air. It
   now runs level into the hill, as the other cellars do.
-- **Two white towers in The Long Game** (players): the Moonshot Tower in Tomorrow Town (The Tin Moon Fair) and
+- **Two white towers in The Drowned Gambit** (players): the Moonshot Tower in Tomorrow Town (The Tin Moon Fair) and
   the Quill Games building on The Final Square. Each has a working lift, eight floors of rooms with loot to
   search, and a quest step inside: the course card for the rocket, and the telescope on the roof that shows the
   whole board.
-- **Sunken places to dive to in The Long Game** (players): a supply boat off Wirewalker, the prompter's drowned
+- **Sunken places to dive to in The Drowned Gambit** (players): a supply boat off Wirewalker, the prompter's drowned
   cottage off The Green Room, a small submarine off Wren's Move, the night ferry off The Quiet Table and an old
   house off Somewhere to Stay. About nine metres down, each with a chest of materials and coins, sunken barrels, an
   air pocket, glowing bottles, a note and fish round it; a note on the nearest beach points the way.
-- **More to find in The Long Game's houses** (players): as in Raft's own houses, rooms with a roof over them now
+- **More to find in The Drowned Gambit's houses** (players): as in Raft's own houses, rooms with a roof over them now
   have piles of planks, scrap or plastic to pick up beside the furniture (up to ten on an island), and about half
   of the chests on the first six islands hold a few trade coins as well.
-- **Fixed: no sea creatures around most story islands** (players): 164 islands outside The Long Game asked for
+- **Fixed: no sea creatures around most story islands** (players): 164 islands outside The Drowned Gambit asked for
   their fish, turtles and rays with a fraction (`SeaLife=0.3`), which the generator reads as a whole number and so
-  dropped. They now ask for 2 to 4 spots each, as The Long Game does.
+  dropped. They now ask for 2 to 4 spots each, as The Drowned Gambit does.
 - **Fixed: pieces missing from islands after going back to the main menu** (players): the mod borrows some of
   Raft's pieces (the Tangaroa ones, as its outer walls) by opening that story island's scene for a moment. If the
   player left the world while it was open, the scene counted as done though nothing was taken, and every island
   using those pieces came without them until Raft was restarted. A load cut short is now tried again, and a
   load cut short by going to the menu, the editor or a world no longer counts toward the three tries (three of
   those in a row still left the pieces missing, and the editor said "isn't an object the editor has").
-- **More to do in The Long Game** (players): a Specimens side quest on The Deep Count (a note by Ione's, a rod
+- **More to do in The Drowned Gambit** (players): a Specimens side quest on The Deep Count (a note by Ione's, a rod
   and bait in the chest beside it: catch two fish), The Pool Box by Yesterday's Winter's hot pool (pay three planks,
   as the house rules say), and Marit waiting at her boat at dusk on The Whale Road for the last word. Berry bushes,
   silver algae and sea life on more islands; aviator glasses in Mr Quill's desk and a small snowy pine in a garden
@@ -365,11 +365,11 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Computers with small tests.** An object with `term.tests` opens a screen of minigames (repeat the lights, sums,
   stop the marker, a digit code, card pairs). Each test passed stays passed for everyone and runs the object's
   **solved** event, so a quest can ask for "any three of five": one player does them all, or each player one.
-- **New storyline: The Long Game** (in the library, recommended): fourteen islands, one treasure hunt by a maker of
+- **New storyline: The Drowned Gambit** (in the library, recommended): fourteen islands, one treasure hunt by a maker of
   board games for his granddaughter - every island a game of its own, ten main ones and four that come days later. The
   zipline comes on the first island; caves have loot chests; there is an arcade computer, a giant polar bear and two
   hard optional caves with a boss each (best with two players).
-- **The Long Game polished** (players): every island walked and pictured again. No more floating trees, rocks or
+- **The Drowned Gambit polished** (players): every island walked and pictured again. No more floating trees, rocks or
   hives; Wren's Move's stair to the first tower has no step standing proud of the ground, and its lava tube no longer
   breaks out of the cliff under the zipline (it was a trench with open sides); exit ramps out of the pits on The Whale
   Road and Somewhere to Stay; judges, piano and tower pieces set where they can be reached. On Yesterday's Winter
@@ -377,7 +377,7 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   rocks round the snowman are gone, and the ice cutter's chest is by the lookout, not on the walled mesa.
   On Wirewalker the rope fence on the long ladder's top no longer shuts the walk to the bird stack and the cannon,
   and the north beach barrel and crate are out of the boulders.
-- **The Long Game: nine new side quests** (players): For the One Who Counts (Hush) and Chowder for Eight (Supper for
+- **The Drowned Gambit: nine new side quests** (players): For the One Who Counts (Hush) and Chowder for Eight (Supper for
   Eight) want giant clams from the sea and the lake bed; Behind the Vines (Tin Moon Fair), The Harbour Light (Yesterday's
   Winter, an engine house and a beam on the east point), Fire in the Hole (The Deep Count, a powder shed and a plunger,
   and a spotlight that dazzles the angler fish), The Rigging Yard and The Prop Store (The Final Square), Off the Air

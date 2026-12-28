@@ -1,4 +1,4 @@
-# Opening Move (12-16): The Long Game, island 1 of 14. A whole hill is a game of snakes and ladders: a spiral trail of 24
+# Opening Move (12-16): The Drowned Gambit, island 1 of 14. A whole hill is a game of snakes and ladders: a spiral trail of 24
 # squares up to a giant red die on the top, a giant red pawn that moves as you roll, the snake's inside as a slide through
 # the hill, and Barnaby Quill's workshop at its tail. Twist: his dice are loaded - every roll was always going to be that.
 # Landmark: the red die on the hilltop. Gives Headlight, Recycler and Canteen.
@@ -1225,7 +1225,7 @@ prop gdie on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||ev
 prop gdiep beh.use=Pick up the golden key
 prop gdiep if.use=!signal|gdie
 prop gdiep on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||event:/ui/click\njournal|Golden Key, VIII|Eight. You may go first today. That is what birthdays are for.\nwait|2.5\nmessage||A twist of brown paper is tied to it, with VIII on the outside. Inside the paper it says: "Eight. You may go first today. That is what birthdays are for."
-story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
+story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Drowned Gambit hides one.|of=14
 # --- end golden key ---
 # --- the new animals (pets.py) ---
 place Creature_Rabbit petrabbit at -19 -47 ground yaw=40

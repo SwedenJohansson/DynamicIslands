@@ -1,4 +1,4 @@
-# The Green Room (12-16): The Long Game, island 5 of 14. COMEDY: an overgrown open-air theatre whose company never came. The player
+# The Green Room (12-16): The Drowned Gambit, island 5 of 14. COMEDY: an overgrown open-air theatre whose company never came. The player
 # plays every part of a three-act farce: the right hat worn, the right business done, the curtain hauled up for each act. The last
 # line of the play has never been spoken. Landmark: the giant lantern on the hill behind the stage.
 # Front of house (0,-55) h 5, over the rim (0,-40) h 7.6, the stalls slope down to h 3.4, stage deck 5.2 at z 3..20.5, hill (0,48) top 15,
@@ -2411,7 +2411,7 @@ prop gdie on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||ev
 prop gdiep beh.use=Pick up the golden key
 prop gdiep if.use=!signal|gdie
 prop gdiep on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||event:/ui/click\njournal|Golden Key, XII|Twelve. Your grandfather cheats with dice. He thinks that nobody knows. Let him think it.\nwait|2.5\nmessage||A twist of brown paper is tied to it, with XII on the outside. Inside the paper it says: "Twelve. Your grandfather cheats with dice. He thinks that nobody knows. Let him think it."
-story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
+story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Drowned Gambit hides one.|of=14
 # --- end golden key ---
 # --- the new animals (pets.py) ---
 place Creature_Raccoon petraccoon at -23.0 -9.0 ground yaw=40

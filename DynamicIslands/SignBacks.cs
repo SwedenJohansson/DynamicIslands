@@ -6,7 +6,7 @@ namespace DynamicIslands.Editor
 {
 	/// <summary>
 	/// Raft's wooden sign (Note_Sign) has its paper and its title on one side only (its own -z), so who walks up from the other
-	/// side meets a bare board on a post: about a third of the signs on The Long Game's islands stood that way (12-26), and
+	/// side meets a bare board on a post: about a third of the signs on The Drowned Gambit's islands stood that way (12-26), and
 	/// there are signs on 146 older recipes. Every readable sign gets its written face on both sides: a second copy of the
 	/// boards, the paper and the title, turned round the post. Not where something stands against its back (a wall): it would
 	/// stick into it, and nobody reads it from there.

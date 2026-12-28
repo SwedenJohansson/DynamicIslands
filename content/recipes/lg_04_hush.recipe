@@ -1,4 +1,4 @@
-# Hush (12-16): The Long Game, island 4 of 14. HORROR: hide and seek in the fog. Six dolls hide in an empty village on posts, a
+# Hush (12-16): The Drowned Gambit, island 4 of 14. HORROR: hide and seek in the fog. Six dolls hide in an empty village on posts, a
 # drowned house, a black mangrove and the root cellars; five straw men walk whenever nobody looks at them (beh.stalk), and the giant
 # one on the hill, the Counter, turns a little more towards you for every doll you find. Landmark: the Counter on his hill.
 # Safe and always lit: the Counting Porch (0,-50), the square (0,-8), and a lamp before the mangrove, the cellar and the hill.
@@ -2137,7 +2137,7 @@ prop gdie on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||ev
 prop gdiep beh.use=Pick up the golden key
 prop gdiep if.use=!signal|gdie
 prop gdiep on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||event:/ui/click\njournal|Golden Key, XI|Eleven. One is allowed to be bad at something and go on with it. I have played the violin for years. Ask Grandpa. No, don't ask him.\nwait|2.5\nmessage||A twist of brown paper is tied to it, with XI on the outside. Inside the paper it says: "Eleven. One is allowed to be bad at something and go on with it. I have played the violin for years. Ask Grandpa. No, don't ask him."
-story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
+story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Drowned Gambit hides one.|of=14
 # --- end golden key ---
 # --- the new animals (pets.py) ---
 place Creature_Dog petdog at -37.0 -35.0 ground yaw=40

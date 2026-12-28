@@ -10,7 +10,7 @@ namespace DynamicIslands.Editor
 {
 	/// <summary>
 	/// The twenty raft trophies (what each is: TrophySpecs; how they are sculpted: tools/monsters, "sculpt trophy"): things a player gets
-	/// for finishing an island of The Long Game (the first fourteen) or finds hidden on one (the last six), and puts on the raft to look at.
+	/// for finishing an island of The Drowned Gambit (the first fourteen) or finds hidden on one (the last six), and puts on the raft to look at.
 	/// Each is a copy of Raft's world globe (so Raft places it on floors, foundations and tables, picks it up again and saves it), made by
 	/// ExtraUpgrades like the Cosmetics - never crafted, learned or shown at a table - with its own model instead of the globe's.
 	///   - Item indexes 29500-29519 (TrophySpecs.FirstIndex); they must never change.

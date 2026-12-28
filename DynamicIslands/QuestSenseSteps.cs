@@ -7,7 +7,7 @@ using UnityEngine;
 namespace DynamicIslands.Editor
 {
 	/// <summary>
-	/// Quest step kinds of the Long Game (12-16) about what one player does with eyes, feet and light:
+	/// Quest step kinds of The Drowned Gambit (12-16) about what one player does with eyes, feet and light:
 	///   - "look" ("Look at"): target = object (obj.name), or object@zone to stand in; count = seconds the view is kept on it.
 	///   - "still" ("Stand still"): target = a trigger zone; count = seconds without moving (looking around is fine).
 	///   - "dark" ("Stay in the dark"): target = a trigger zone; count = seconds in it with no headlight worn.

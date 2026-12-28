@@ -1,4 +1,4 @@
-# The Final Square (12-16): The Long Game, island 10 of 14, the end of the main story. A whole island laid out as the board: forty squares
+# The Final Square (12-16): The Drowned Gambit, island 10 of 14, the end of the main story. A whole island laid out as the board: forty squares
 # you walk on, a garden for each of the nine islands before, Quill's house on the hill in the middle and the Lantern Players' last show.
 # Landing (0,-150), GO (0,-48), board half side 48 at h 6, house hill top h 18 (stairs from the south), cave mouth (0,28), quarry (0,112),
 # orchard (-104,8), theatre from the gate (60,0) down to the stage (x 109..128) at h 4.4. The line goes from the top lantern room to the stage.
@@ -6332,7 +6332,7 @@ prop gdie on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||ev
 prop gdiep beh.use=Pick up the golden key
 prop gdiep if.use=!signal|gdie
 prop gdiep on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||event:/ui/click\njournal|Golden Key, XVII|Seventeen. If you have to go, then go. Leave a lamp on, so that you can find the way when you have finished going.\nwait|2.5\nmessage||A twist of brown paper is tied to it, with XVII on the outside. Inside the paper it says: "Seventeen. If you have to go, then go. Leave a lamp on, so that you can find the way when you have finished going."
-story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
+story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Drowned Gambit hides one.|of=14
 # --- end golden key ---
 # hanging rocks
 clear at 34.6 138.6 r=1.2 all only=^CaravanIsland_SmallRock_2\b
