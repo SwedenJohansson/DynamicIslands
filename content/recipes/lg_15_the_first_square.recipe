@@ -1128,9 +1128,9 @@ call lg_disc x=3.45 y=2.15 z=5.72 d=0.14 t=0.04 al=jarL tilt=0 yaw=0
 call lg_disc x=3.8 y=2.04 z=5.72 d=0.15 t=0.18 al=jarB tilt=0 yaw=0
 call lg_disc x=3.8 y=2.15 z=5.72 d=0.14 t=0.04 al=jarL tilt=0 yaw=0
 place "VG_DecorationPrefabBase_DinnerTable_Oval Variant" - at 4.75 3.15 y=0.3 yaw=0 sit
-place Regular_Chair - at 4.1 2.195 y=0.3 yaw=270 sit
-place Regular_Chair - at 5.4 2.195 y=0.3 yaw=270 sit
-place Regular_Chair - at 6.355 3.15 y=0.3 yaw=180 sit
+place Regular_Chair - at 4.1 2.465 y=0.3 yaw=270 sit
+place Regular_Chair - at 5.4 2.465 y=0.3 yaw=270 sit
+place Regular_Chair - at 6.105 3.15 y=0.3 yaw=180 sit
 call lg_box x=4.75 y=1.042 z=3.15 w=2.6 h=0.085 d=1.7 al=sheetkitchen
 place Vases_01 warmkit at 4.75 3.15 y=1.065 yaw=0 sit
 place Plate_01 warmkit at 4.1 2.7 y=1.065 yaw=0 sit
