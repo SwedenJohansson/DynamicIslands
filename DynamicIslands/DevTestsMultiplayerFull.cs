@@ -180,6 +180,9 @@ namespace DynamicIslands
 		/// <summary>The animals near an island's creature spots of a kind (every machine: Raft shows the host's animals to everyone).</summary>
 		/// (Hostile animals chase players far from their spot: anything of the spots' kinds on or near the island counts;
 		/// "Warthog 1.4" also asks for that size, to tell two spots of one kind apart.)
+		/// <summary>The mod's own monster an animal is on this machine (it wears one of Raft's animals), or null: a lion is no warthog.</summary>
+		static MonsterKind MonsterOf(AI_NetworkBehaviour a) { MonsterBody b = MonsterBody.Of(a); return b != null ? b.Kind : null; }
+
 		static List<AI_NetworkBehaviour> AnimalsOf(IslandWorldState.Entry e, string kind, float margin = 60f)
 		{
 			string[] k = (kind ?? "").Split(' ');
@@ -194,7 +197,7 @@ namespace DynamicIslands
 			// (a boss phase's summons too - CIRfBossPhaseMp's host saw the beast but not its 2 summons, 2026-10-18)
 			HashSet<AI_NetworkBehaviour> own = new HashSet<AI_NetworkBehaviour>(spots.SelectMany(p => p.Spawned.Concat(p.Summoned)).Where(a => a != null));
 			bool byOwn = Raft_Network.IsHost && own.Count > 0;
-			return UnityEngine.Object.FindObjectsOfType<AI_NetworkBehaviour>().Where(a => a != null && (!byOwn || own.Contains(a)) && spots.Any(p => p.Kind.Type == a.behaviourType) &&
+			return UnityEngine.Object.FindObjectsOfType<AI_NetworkBehaviour>().Where(a => a != null && (!byOwn || own.Contains(a)) && spots.Any(p => p.Kind.Type == a.behaviourType && p.Kind.Monster == MonsterOf(a)) &&
 					FlatDistance(a.transform.position, e.Position) < reach && (!bySize || Mathf.Abs(a.transform.localScale.x - size) < 0.05f))
 				.OrderBy(a => a.transform.position.x).ToList();
 		}
@@ -219,7 +222,7 @@ namespace DynamicIslands
 					if (tint == "#FFFFFF") tint = "none"; // (white = untinted)
 				}
 				Network_Entity ne = a.networkEntity;
-				Log("Creature " + a.behaviourType + ": " + (ne == null ? "no entity" : ne.IsDead ? "dead" : "alive") + ", health " + (ne != null && ne.stat_health != null ? ne.stat_health.Value.ToString("F0") + "/" + ne.stat_health.Max.ToString("F0") : "?") +
+				Log("Creature " + a.behaviourType + (MonsterOf(a) != null ? "-" + MonsterOf(a).Name : "") + ": " + (ne == null ? "no entity" : ne.IsDead ? "dead" : "alive") + ", health " + (ne != null && ne.stat_health != null ? ne.stat_health.Value.ToString("F0") + "/" + ne.stat_health.Max.ToString("F0") : "?") +
 					", size " + a.transform.localScale.x.ToString("F2") + ", tint " + tint + ", id " + a.ObjectIndex + ", at " + (a.transform.position - e.Position).ToString("F0"));
 			}
 			Log("Creatures near '" + e.HostName + "': " + all.Count(a => a.networkEntity == null || !a.networkEntity.IsDead) + " alive (" + (Raft_Network.IsHost ? "host" : "client") + ")");
