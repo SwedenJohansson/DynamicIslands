@@ -2322,6 +2322,49 @@ namespace DynamicIslands
 			if (runningRuns.Count == 0) return "running";
 			return TestName(runningRuns[runningRuns.Keys.Max()].Key);
 		}
+		static Coroutine jumpWatch;
+
+		/// <summary>How Raft holds the player just now: walking or swimming, how deep its water sensor (the camera's) says they
+		/// are, on the ground, the push up or down.</summary>
+		static string MoveState(Network_Player pl)
+		{
+			try
+			{
+				PersonController pc = pl.PersonController;
+				if (pc == null) return "";
+				Camera cam = Camera.main;
+				return "type=" + pc.controllerType + " sub=" + pc.SubmersionState + " ground=" + (pc.controller != null && pc.controller.isGrounded ? 1 : 0) + " up=" + pc.externalVelocity.y.ToString("F1", System.Globalization.CultureInfo.InvariantCulture) +
+					" cam=" + (cam != null ? cam.transform.position.y.ToString("F1", System.Globalization.CultureInfo.InvariantCulture) : "-");
+			}
+			catch (Exception e) { return "state:" + e.GetType().Name; }
+		}
+
+		/// <summary>12-28: player 2 went 10-60 m up and down on islands 7-9 and 13 of the storyline. Each frame the player goes more
+		/// than 1.5 m up or down without being moved sideways, or swims above the sea, is logged (once a second): JUMP.</summary>
+		static IEnumerator JumpWatch()
+		{
+			Vector3 was = Vector3.zero;
+			float said = -100f, swims = 0f;
+			for (; ; )
+			{
+				yield return null;
+				Network_Player pl = null;
+				try { pl = LoadSceneManager.IsGameSceneLoaded ? RAPI.GetLocalPlayer() : null; } catch { }
+				if (pl == null || runningTests <= 0) { was = Vector3.zero; swims = 0f; continue; }
+				Vector3 at = pl.transform.position;
+				float up = at.y - was.y, side = Flat(at - was).magnitude;
+				swims = pl.PersonController != null && pl.PersonController.controllerType == ControllerType.Water && at.y > 2.5f ? swims + Time.unscaledDeltaTime : 0f;
+				bool jump = was != Vector3.zero && Mathf.Abs(up) > 1.5f && side < 3f;
+				if ((jump || swims > 0.5f) && Time.unscaledTime - said > 1f)
+				{
+					said = Time.unscaledTime;
+					Transform on = pl.transform.parent;
+					Log("JUMP " + (jump ? "" : "swims in the air ") + "from " + was.ToString("F1") + " to " + at.ToString("F1") + ", frame " + (Time.unscaledDeltaTime * 1000f).ToString("F0") + " ms, parent " + (on != null ? on.name + " " + on.position.ToString("F1") + " turned " + on.eulerAngles.ToString("F0") : "none") + ", " + MoveState(pl));
+				}
+				was = at;
+			}
+		}
+
 		static IEnumerator HeartbeatLoop()
 		{
 			while (true)
@@ -2345,7 +2388,8 @@ namespace DynamicIslands
 				//  command started no test" and the runner's next CIMainMenu left the world under CIOneSidedIslands - its last
 				//  77 islands found "no open sea". Running: never "idle" - the test's own name when it set none)
 				string what = runningTests > 0 ? (hbWhat != "idle" ? hbWhat : "test " + RunningTestName()) : "idle";
-				Log("HB " + what.Replace(' ', '_') + " step=" + hbStep + " prog=" + hbProg + " pos=" + pos + " hp=" + hp + " dead=" + (dead ? 1 : 0) + (pl != null && pl.transform.parent != null ? " parent=" + pl.transform.parent.name.Replace(' ', '_') : ""));
+				Log("HB " + what.Replace(' ', '_') + " step=" + hbStep + " prog=" + hbProg + " pos=" + pos + " hp=" + hp + " dead=" + (dead ? 1 : 0) + (pl != null && pl.transform.parent != null ? " parent=" + pl.transform.parent.name.Replace(' ', '_') : "") + (pl != null ? " " + MoveState(pl) : ""));
+				if (jumpWatch == null && DynamicIslands.instance != null) jumpWatch = DynamicIslands.instance.StartCoroutine(JumpWatch());
 				// (PQ11 10-28: the box's player starved on its drifting raft while it stood idle for half an hour, and the next
 				// play's results came from a dead player. Idle in a world: kept fed and well. Dead: a FAIL line, then up again)
 				if (pl != null && dead)
