@@ -1176,9 +1176,9 @@ namespace DynamicIslands.Editor
 			if (known && keptAt.TryGetValue(name, out at) && Time.unscaledTime - at < Recheck && Time.unscaledTime >= at) return had.Value;
 			try
 			{
-				string path = IslandSpawner.PathFor(name);
 				// (unchanged by the folder's last listing: the file itself isn't asked)
 				if (known && FolderSays(name) == had.Key) { keptAt[name] = Time.unscaledTime; return had.Value; }
+				string path = IslandSpawner.PathFor(name);
 				if (!File.Exists(path)) return "";
 				DateTime time = File.GetLastWriteTimeUtc(path);
 				long t = time.Ticks;

@@ -748,19 +748,27 @@ namespace DynamicIslands.Editor
 		/// The islands taking part and their weights, with "*" expanded to every saved island not listed. forWorld: leave out
 		/// what this world left out (WorldIslands - chosen in the New Game box); without it, the whole pool (the list shown there).
 		/// </summary>
-		public static List<KeyValuePair<string, float>> Pool(bool forWorld = true)
+		public static List<KeyValuePair<string, float>> Pool(bool forWorld = true) { return PoolNow(forWorld); }
+
+		/// <summary>Where the last look at the pool spent its time (ms), for the log line of a slow quest count.</summary>
+		internal static string PoolTook = "";
+
+		static List<KeyValuePair<string, float>> PoolNow(bool forWorld)
 		{
 			var result = new List<KeyValuePair<string, float>>();
+			var watch = System.Diagnostics.Stopwatch.StartNew();
 			// Copies downloaded from a multiplayer host (<name>_<hash>) and islands generated while sailing (gen-...,
 			// which live on in their worlds) only join the pool when listed by name
 			// (also never: the world randomizer's extras (rnd-...), which belong to one of Raft's islands in one world; and the
 			// islands any world plan brings, even when listed by name - they only come in their own plans: a plan's island that
 			// turned up by chance in another world was out of its story - the user, 2026-10-06)
 			HashSet<string> ofPlans = AllPlansIslandNames();
+			double plansAt = watch.Elapsed.TotalMilliseconds;
 			// (the islands folder read once: a pool line by name looked at it again each time - 0.2 s a pick, US1)
 			var all = new HashSet<string>(IslandSpawner.ListSavedIslands(true), StringComparer.OrdinalIgnoreCase);
 			var saved = IslandSpawner.ListSavedIslands(true).Where(n => !IslandNetwork.IsDownloadName(n) && !n.StartsWith(GeneratedPrefix, StringComparison.OrdinalIgnoreCase) &&
 				!n.StartsWith(WorldRandomizer.ExtrasPrefix, StringComparison.OrdinalIgnoreCase) && !ofPlans.Contains(n)).ToList();
+			double namesAt = watch.Elapsed.TotalMilliseconds;
 			var listed = new HashSet<string>(poolLines.Where(p => p.Key != "*").Select(p => p.Key), StringComparer.OrdinalIgnoreCase);
 			var taken = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 			foreach (var p in poolLines)
@@ -778,12 +786,17 @@ namespace DynamicIslands.Editor
 					result.Add(p);
 			}
 			if (GeneratedWeight > 0f) result.Add(new KeyValuePair<string, float>(GeneratedEntry, GeneratedWeight));
+			double linesAt = watch.Elapsed.TotalMilliseconds;
 			HashSet<string> planned = forWorld ? PlanIslandNames() : new HashSet<string>();
 			// (the world's islands by name, once: each name looked through all of them - 40 ms with 150 islands, US1)
 			ILookup<string, IslandWorldState.Entry> inWorld = forWorld ? IslandWorldState.Islands.ToLookup(e => e.HostName ?? e.Name ?? "", StringComparer.OrdinalIgnoreCase) : null;
+			double worldAt = watch.Elapsed.TotalMilliseconds;
 			var pool = result.Where(p => p.Value > 0f && (!forWorld || (WorldIslands.TakesPart(p.Key) && !planned.Contains(p.Key) && !NotAgain(p.Key, inWorld[p.Key]) && !TooEarly(p.Key)))).ToList();
+			double pickedAt = watch.Elapsed.TotalMilliseconds;
 			if (forWorld) AddOpenStoryIslands(pool);
 			IslandCache.SaveNotBefore();
+			PoolTook = "plans " + plansAt.ToString("F0") + ", names " + (namesAt - plansAt).ToString("F0") + ", lines " + (linesAt - namesAt).ToString("F0") + ", this world " + (worldAt - linesAt).ToString("F0") +
+				", each of " + result.Count + " " + (pickedAt - worldAt).ToString("F0") + ", kept " + (watch.Elapsed.TotalMilliseconds - pickedAt).ToString("F0");
 			return pool;
 		}
 
