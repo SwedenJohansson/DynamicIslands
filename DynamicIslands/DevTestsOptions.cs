@@ -578,6 +578,7 @@ namespace DynamicIslands
 
 		static IEnumerator UpgradeTableRoutine()
 		{
+			yield return UpgradeSculpts.ReadAll();
 			Network_Player player = RAPI.GetLocalPlayer();
 			var inv = ComponentManager<Inventory_ResearchTable>.Value;
 			if (player == null || inv == null || !CustomIslandSpawner.RaftPosition.HasValue || !Raft_Network.IsHost) { Fail("upgrade table: host, in a world"); yield break; }
@@ -761,6 +762,7 @@ namespace DynamicIslands
 
 		static IEnumerator UpgradesRoutine(string only)
 		{
+			yield return UpgradeSculpts.ReadAll();
 			Network_Player player = RAPI.GetLocalPlayer();
 			if (player == null || !CustomIslandSpawner.RaftPosition.HasValue || !Raft_Network.IsHost) { Fail("upgrades: host, in a world"); yield break; }
 			bool ok = true;

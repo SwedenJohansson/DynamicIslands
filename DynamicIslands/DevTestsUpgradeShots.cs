@@ -361,30 +361,34 @@ namespace DynamicIslands
 
 		#region CIUpgradeShots
 
-		[ConsoleCommand(name: "CIUpgradeShots", docs: "Dev, world (host): for every craftable of the world option Extra upgrades (the upgrades, the upgrade research table, the large battery) one picture shot_up_<Name>.png (<Name> without DI_) of the Raft base item on the left and the upgrade on the right, 1.5 widths apart, floating over the raft, in midday light, no HUD: placeables as blocks; hand-held and worn ones as copies of their world/hand models (the mod's tint on the upgrade); the large battery in the slots of two identical machines (shot_up_LargeBattery.png and the slots close up, _slot); worn head lights also equipped (shot_up_<Name>_held_base.png / _held_up.png). Logs '[CITEST] SHOT up <Name> <file>' per picture. CIUpgradeShots [name filter] [yaw=<degrees to turn the camera round the pieces, default 0: looking along +Z>]. Built and hand-held upgrades must have their glints (one playing DI_UpgradeShine, none on the base). 'close': also shot_up_<Name>_close.png, the upgrade alone from near")]
+		[ConsoleCommand(name: "CIUpgradeShots", docs: "Dev, world (host; the word night: at 23 instead of noon): for every craftable of the world option Extra upgrades (the upgrades, the upgrade research table, the large battery) one picture shot_up_<Name>.png (<Name> without DI_) of the Raft base item on the left and the upgrade on the right, 1.5 widths apart, floating over the raft, in midday light, no HUD: placeables as blocks; hand-held and worn ones as copies of their world/hand models (the mod's tint on the upgrade); the large battery in the slots of two identical machines (shot_up_LargeBattery.png and the slots close up, _slot); worn head lights also equipped (shot_up_<Name>_held_base.png / _held_up.png). Logs '[CITEST] SHOT up <Name> <file>' per picture. CIUpgradeShots [name filter] [yaw=<degrees to turn the camera round the pieces, default 0: looking along +Z>]. Built and hand-held upgrades must have their glints (one playing DI_UpgradeShine, none on the base). 'close': also shot_up_<Name>_close.png, the upgrade alone from near")]
 		public static void UpgradeShotsCommand(string[] args)
 		{
 			string filter; float yaw; bool flag;
 			bool close = (args ?? new string[0]).Any(a => a.Equals("close", StringComparison.OrdinalIgnoreCase));
-			UsArgs((args ?? new string[0]).Where(a => !a.Equals("close", StringComparison.OrdinalIgnoreCase)).ToArray(), out filter, out yaw, out flag);
+			usHour = (args ?? new string[0]).Any(a => a.Equals("night", StringComparison.OrdinalIgnoreCase)) ? 23f : 12f;
+			UsArgs((args ?? new string[0]).Where(a => !a.Equals("close", StringComparison.OrdinalIgnoreCase) && !a.Equals("night", StringComparison.OrdinalIgnoreCase)).ToArray(), out filter, out yaw, out flag);
 			StartTest(UpgradeShotsRoutine(filter, yaw, close));
 		}
+
+		static float usHour = 12f;
 
 		static IEnumerator UpgradeShotsRoutine(string filter, float yaw, bool close)
 		{
 			Network_Player player = RAPI.GetLocalPlayer();
 			if (player == null || !CustomIslandSpawner.RaftPosition.HasValue || !Raft_Network.IsHost) { Fail("upgrade shots: host, in a world"); yield break; }
+			yield return UpgradeSculpts.ReadAll();
 			var run = new UsRun { Player = player, Spot = CustomIslandSpawner.RaftPosition.Value + new Vector3(0f, 22f, 0f), Yaw = yaw, Close = close };
 			List<ExtraUpgrades.Upgrade> list = ExtraUpgrades.All.Where(u => UsMatch(u, filter)).ToList();
 			if (list.Count == 0) { Fail("upgrade shots: no upgrade matches '" + filter + "'"); yield break; }
 			float hour0 = UsGetHour();
-			Log("upgrade shots: " + list.Count + " craftables, spot " + run.Spot.ToString("F1") + ", camera yaw " + yaw + ", hour " + hour0.ToString("F1") + " -> 12");
+			Log("upgrade shots: " + list.Count + " craftables, spot " + run.Spot.ToString("F1") + ", camera yaw " + yaw + ", hour " + hour0.ToString("F1") + " -> " + usHour);
 			try
 			{
 				foreach (ExtraUpgrades.Upgrade u in list)
 				{
 					if (u.Item == null || u.Base == null) { run.Fails++; Fail("upgrade shots: " + UsName(u) + ": not registered (Raft has no " + u.BaseName + "?)"); continue; }
-					UsSetHour(12f);
+					UsSetHour(usHour);
 					if (u.Name == ExtraUpgrades.LargeBatteryName) yield return UsBatteryShots(run, u);
 					else if (u.Held != null || u.Worn != null || u.Wearing != null) yield return UsModelShots(run, u);
 					else yield return UsBlockShots(run, u);
@@ -407,7 +411,7 @@ namespace DynamicIslands
 			yield return null; yield return null; yield return null;
 			Bounds ba, bb;
 			if (!UsBounds(a.gameObject, out ba) || !UsBounds(b.gameObject, out bb)) { run.Fails++; Fail("upgrade shots: " + n + ": a placed block has no visible mesh"); yield break; }
-			if (b.GetComponent<UpgradeBlock>() != null) UsGlintCheck(run, n, a.gameObject, b.gameObject);
+			if (b.GetComponent<UpgradeBlock>() != null && !UmoOwn(u)) UsGlintCheck(run, n, a.gameObject, b.gameObject);
 			Bounds all = UsArrange(a.gameObject, ba, b.gameObject, bb, run.Spot, run.Yaw);
 			yield return UsShoot(run, n, all, run.Yaw, "up_" + n, 2f);
 			yield return UsCloseShot(run, n, b.gameObject);
@@ -429,9 +433,10 @@ namespace DynamicIslands
 			GameObject a = sa != null ? UsClone(sa, "US_base_" + n, null) : null;
 			// (a held upgrade's copy keeps its own look; a worn one shares the base's model: copied with the look it has while worn)
 			bool shared = sb != null && u.Held == null;
-			if (shared) { ExtraUpgrades.Untint(sb); ExtraUpgrades.TintAll(sb, u.Tint, u.Whiten); UpgradeParts.Add(sb, u); ExtraUpgrades.Shine(sb, u.ShineColor); }
+			if (shared && UmoOwn(u)) UpgradeSculpts.Put(sb, u, true);
+			else if (shared) { ExtraUpgrades.Untint(sb); ExtraUpgrades.TintAll(sb, u.Tint, u.Whiten); UpgradeParts.Add(sb, u); ExtraUpgrades.Shine(sb, u.ShineColor); }
 			GameObject b = sb != null ? UsClone(sb, "US_up_" + n, null) : null;
-			if (shared) ExtraUpgrades.Untint(sb);
+			if (shared) { ExtraUpgrades.Untint(sb); UpgradeSculpts.Restore(sb); }
 			if (wear != null) { try { UsTakeOff(wear); } catch { } }
 			if (sa == null || sb == null) { run.Fails++; Fail("upgrade shots: " + n + ": no model to copy (" + (sa == null ? u.BaseName : u.Name) + ")"); yield break; }
 			if (a != null) run.Objs.Add(a);
@@ -444,7 +449,7 @@ namespace DynamicIslands
 			Log("  (" + n + ": copied from " + sa.name + ": " + string.Join(", ", sa.GetComponentsInChildren<Renderer>(true).Select(r => r.GetType().Name + " " + r.name + " scale " + r.transform.lossyScale.ToString("F3") + (r.enabled ? "" : " off") + (r.gameObject.activeInHierarchy ? "" : " hidden")).ToArray()) + ")");
 			Log("  (" + n + ": models " + ba.size.ToString("F2") + " and " + bb.size.ToString("F2") + ")");
 			if (Mathf.Max(ba.size.x, ba.size.y, ba.size.z) < 0.05f || Mathf.Max(bb.size.x, bb.size.y, bb.size.z) < 0.05f) { run.Fails++; Fail("upgrade shots: " + n + ": the model copy is too small to see (under 5 cm)"); yield break; }
-			if (u.Held != null) UsGlintCheck(run, n, a, b);
+			if (u.Held != null && !UmoOwn(u)) UsGlintCheck(run, n, a, b);
 			Bounds all = UsArrange(a, ba, b, bb, run.Spot, run.Yaw);
 			yield return UsShoot(run, n, all, run.Yaw, "up_" + n, 1.2f);
 			if (u.Held != null) yield return UsCloseShot(run, n, b);
@@ -472,7 +477,7 @@ namespace DynamicIslands
 			// (Raft may hide one of the two worn models: glints on a hidden one start when it shows)
 			int glints = UsWornGlints(e, false);
 			Log("  (" + n + " " + tag + " worn: " + glints + " glint system(s), " + UsWornGlints(e, true) + " playing; " + UsWornModels(e) + ")");
-			if (tag == "up" && glints == 0) { run.Fails++; Fail("upgrade shots: " + n + ": no glints while the upgrade is worn"); }
+			if (tag == "up" && glints == 0 && !UmoOwn(u)) { run.Fails++; Fail("upgrade shots: " + n + ": no glints while the upgrade is worn"); }
 			if (tag == "base" && UsWornGlints(e, false) > 0) { run.Fails++; Fail("upgrade shots: " + n + ": the base item has glints while worn"); }
 			Bounds b = new Bounds();
 			bool found = false;

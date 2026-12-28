@@ -72,6 +72,17 @@ namespace DynamicIslands.Editor
 			foreach (ExtraUpgrades.Upgrade u in ExtraUpgrades.All.Where(x => x.Item != null && (x.Held != null || x.Worn != null))) { string m = ModelOf(u); if (m != null && !MonsterLooks.Loaded(m) && me.Inventory.GetItemCount(u.Item) > 0) MonsterLooks.Want(m, true); }
 		}
 
+		/// <summary>The files of all models.</summary>
+		internal static IEnumerable<string> Models() { return UpgradeSculptSpecs.All.Keys.Select(k => { int at = k.IndexOf('@'); return UpgradeSculptSpecs.Of(at < 0 ? k : k.Substring(0, at), at < 0 ? "" : k.Substring(at + 1)); }).Where(s => s != null).SelectMany(s => s.Clear ? new[] { s.Model, s.Model + "Clear" } : new[] { s.Model }).Distinct(); }
+
+		/// <summary>For the tests: reads every model now; what waits for its own (also a hand model nobody holds) shows it after this.</summary>
+		internal static IEnumerator ReadAll()
+		{
+			string[] all = Models().ToArray(); foreach (string m in all) MonsterLooks.Want(m, true);
+			float until = Time.realtimeSinceStartup + 60f; while (Time.realtimeSinceStartup < until && all.Any(m => !MonsterLooks.Want(m, true).Ready && !MonsterLooks.Want(m, true).Failed)) yield return null;
+			foreach (Wait w in waiting.ToArray()) if (w.Root != null && MonsterLooks.Loaded(w.S.Model) && (!w.S.Clear || MonsterLooks.Loaded(w.S.Model + "Clear"))) { waiting.Remove(w); try { Swap(w.Root, w.S, w.Keep); } catch (Exception e) { Warn(w.U.Display + ": " + e); } }
+		}
+
 		static IEnumerator Waiting()
 		{
 			while (waiting.Count > 0)
@@ -93,7 +104,7 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>Raft's object of a piece: only what shows a model counts (Raft's charger, engine and electric purifier sit in an empty object of the same name).</summary>
-		static Transform NodeOf(GameObject root, Piece p)
+		internal static Transform NodeOf(GameObject root, Piece p)
 		{
 			if (p.Node == ".") return root.transform;
 			int n = p.Nth; foreach (Transform t in root.GetComponentsInChildren<Transform>(true)) if (t.name == p.Node && t != root.transform && !UpgradeParts.IsPart(t) && (t.GetComponent<MeshRenderer>() != null || t.GetComponent<SkinnedMeshRenderer>() != null) && n-- == 0) return t;

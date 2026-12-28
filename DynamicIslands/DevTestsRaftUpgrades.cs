@@ -44,6 +44,7 @@ namespace DynamicIslands
 			int parts = UpPartCount(b.gameObject);
 			ParticleSystem ps = glints != null ? glints.GetComponent<ParticleSystem>() : null;
 			float box = ps != null ? ps.shape.scale.magnitude : 0f;
+			UpgradeBlock own = b.GetComponent<UpgradeBlock>(); if (own != null && own.Upgrade != null && UmoOwn(own.Upgrade)) { what = "a whole model of its own on " + UmoShown(b.gameObject).Count + " objects"; return UmoShown(b.gameObject).Count > 0; }
 			what = tinted + " tinted renderers, glints " + (glints != null) + " in a box of " + box.ToString("F1") + " m, own 3D parts " + parts;
 			return tinted > 0 && glints != null && box < ExtraUpgrades.BigBox && parts > 0;
 		}
@@ -58,6 +59,7 @@ namespace DynamicIslands
 
 		static IEnumerator RaftUpgradesRoutine(string only)
 		{
+			yield return UpgradeSculpts.ReadAll();
 			Network_Player player = RAPI.GetLocalPlayer();
 			Item_Base tableItem = ExtraUpgrades.TableItem;
 			if (player == null || !CustomIslandSpawner.RaftPosition.HasValue || !Raft_Network.IsHost || tableItem == null) { Fail("raft upgrades: host, in a world"); yield break; }
@@ -132,6 +134,7 @@ namespace DynamicIslands
 
 		static IEnumerator RaftUpgradesPartRoutine(string part)
 		{
+			yield return UpgradeSculpts.ReadAll();
 			Network_Player player = RAPI.GetLocalPlayer();
 			if (player == null || !CustomIslandSpawner.RaftPosition.HasValue) { Fail("raft upgrades " + part + ": in a world"); yield break; }
 			List<ExtraUpgrades.Upgrade> ups = RupList(null);

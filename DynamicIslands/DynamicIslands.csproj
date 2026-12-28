@@ -406,6 +406,7 @@
     <Compile Include="DevTestsChoiceTiming.cs" />
     <Compile Include="DevTestsLevels.cs" />
     <Compile Include="DevTestsLevelsMore.cs" />
+    <Compile Include="DevTestsUpgradeModels.cs" />
     <Compile Include="DevTestsUpgradeShots.cs" />
     <Compile Include="DevTestsModels.cs" />
     <Compile Include="DevTestsOptionLooks.cs" />

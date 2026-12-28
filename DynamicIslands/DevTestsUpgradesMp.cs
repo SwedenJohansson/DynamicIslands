@@ -122,7 +122,7 @@ namespace DynamicIslands
 		{
 			Network_Player other = player.Network.remoteUsers.Values.FirstOrDefault(p => p != null && p != player);
 			if (other == null) { Fail(who + "nobody else to watch"); res[0] = false; yield break; }
-			var seen = new HashSet<string>(); var bare = new HashSet<string>();
+			var seen = new HashSet<string>(); var bare = new HashSet<string>(); var umFirst = new Dictionary<string, float>();
 			float start = Time.realtimeSinceStartup, last = start;
 			int furthest = -1;
 			player.StartCoroutine(UmFrameTimes("watch " + UtRole));
@@ -133,6 +133,9 @@ namespace DynamicIslands
 					if (seen.Contains(u.Display)) continue;
 					GameObject model = CuHandModel(other, u.Name);
 					if (model == null || !model.activeInHierarchy) continue;
+					// (its model is read when it is first seen: a short while with Raft's look is fine)
+					float since; if (!umFirst.TryGetValue(u.Display, out since)) umFirst[u.Display] = since = Time.realtimeSinceStartup;
+					if (UpPartCount(model) == 0 && Time.realtimeSinceStartup - since < 1f) continue;
 					seen.Add(u.Display); last = Time.realtimeSinceStartup;
 					if (UpPartCount(model) == 0) bare.Add(u.Display);
 					// (next to this loop: a picture must not make it miss the next tool)

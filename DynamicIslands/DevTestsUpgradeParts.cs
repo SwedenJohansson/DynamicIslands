@@ -70,7 +70,7 @@ namespace DynamicIslands
 		static int UpPartCount(GameObject root)
 		{
 			if (root == null) return 0;
-			return root.GetComponentsInChildren<Renderer>(true).Count(r => UpgradeParts.IsPart(r) && r.enabled && r.sharedMaterials.Length > 0 && r.sharedMaterials.All(m => m != null)
+			return root.GetComponentsInChildren<Renderer>(true).Count(r => (UpgradeParts.IsPart(r) || UpgradeSculpts.Shows(r)) && r.enabled && r.sharedMaterials.Length > 0 && r.sharedMaterials.All(m => m != null)
 				&& (r is SkinnedMeshRenderer ? ((SkinnedMeshRenderer)r).sharedMesh : r.GetComponent<MeshFilter>().sharedMesh) != null);
 		}
 
