@@ -2822,6 +2822,8 @@ place Zone_Trigger chitw0 at 6.6 -2.4 y=1 yaw=0
 prop chitw0 obj.name=hit w0
 prop chitw0 beh.hidden=1
 prop chitw0 zone.radius=1.0
+prop chitw0 zone.repeat=1
+prop chitw0 zone.pause=1
 prop chitw0 zone.push=1,0.25,0,0,7
 prop chitw0 on.enter=count|hits on east|+1\nmessage||SPLAT! Right in the scarf.
 call lg_box x=6.6 y=0.06 z=-2.4 w=0.7 h=0.08 d=0.7 al=csplw0
@@ -2857,6 +2859,8 @@ place Zone_Trigger chitw1 at 6.6 0 y=1 yaw=0
 prop chitw1 obj.name=hit w1
 prop chitw1 beh.hidden=1
 prop chitw1 zone.radius=1.0
+prop chitw1 zone.repeat=1
+prop chitw1 zone.pause=1
 prop chitw1 zone.push=1,0.25,0,0,7
 prop chitw1 on.enter=count|hits on east|+1\nmessage||SPLAT! Right in the scarf.
 call lg_box x=6.6 y=0.06 z=0 w=0.7 h=0.08 d=0.7 al=csplw1
@@ -2892,6 +2896,8 @@ place Zone_Trigger chitw2 at 6.6 2.4 y=1 yaw=0
 prop chitw2 obj.name=hit w2
 prop chitw2 beh.hidden=1
 prop chitw2 zone.radius=1.0
+prop chitw2 zone.repeat=1
+prop chitw2 zone.pause=1
 prop chitw2 zone.push=1,0.25,0,0,7
 prop chitw2 on.enter=count|hits on east|+1\nmessage||SPLAT! Right in the scarf.
 call lg_box x=6.6 y=0.06 z=2.4 w=0.7 h=0.08 d=0.7 al=csplw2
@@ -2938,6 +2944,8 @@ place Zone_Trigger chite0 at -6.6 -2.4 y=1 yaw=0
 prop chite0 obj.name=hit e0
 prop chite0 beh.hidden=1
 prop chite0 zone.radius=1.0
+prop chite0 zone.repeat=1
+prop chite0 zone.pause=1
 prop chite0 zone.push=-1,0.25,0,0,7
 prop chite0 on.enter=count|hits on west|+1\nmessage||SPLAT! Right in the scarf.
 call lg_box x=-6.6 y=0.06 z=-2.4 w=0.7 h=0.08 d=0.7 al=csple0
@@ -2973,6 +2981,8 @@ place Zone_Trigger chite1 at -6.6 0 y=1 yaw=0
 prop chite1 obj.name=hit e1
 prop chite1 beh.hidden=1
 prop chite1 zone.radius=1.0
+prop chite1 zone.repeat=1
+prop chite1 zone.pause=1
 prop chite1 zone.push=-1,0.25,0,0,7
 prop chite1 on.enter=count|hits on west|+1\nmessage||SPLAT! Right in the scarf.
 call lg_box x=-6.6 y=0.06 z=0 w=0.7 h=0.08 d=0.7 al=csple1
@@ -3008,6 +3018,8 @@ place Zone_Trigger chite2 at -6.6 2.4 y=1 yaw=0
 prop chite2 obj.name=hit e2
 prop chite2 beh.hidden=1
 prop chite2 zone.radius=1.0
+prop chite2 zone.repeat=1
+prop chite2 zone.pause=1
 prop chite2 zone.push=-1,0.25,0,0,7
 prop chite2 on.enter=count|hits on west|+1\nmessage||SPLAT! Right in the scarf.
 call lg_box x=-6.6 y=0.06 z=2.4 w=0.7 h=0.08 d=0.7 al=csple2

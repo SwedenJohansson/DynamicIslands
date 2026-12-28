@@ -58,6 +58,14 @@ namespace DynamicIslands.Editor
 		}
 		const float RepeatCooldown = 30f;
 
+		/// <summary>Seconds before a zone that fires every time can fire again (ObjectProps.ZonePause): half a minute was too
+		/// long for a target hit again and again (12-28, the snowball duel).</summary>
+		public static float PauseOf(IDictionary<string, string> p) { return Mathf.Clamp(ObjectProps.GetFloat(p, ObjectProps.ZonePause, RepeatCooldown), 0.5f, 3600f); }
+
+		/// <summary>Hidden (or its island gone): nobody stands in it. Shown again around a player, that is a new arrival - before, a
+		/// zone shown for a moment at a time reached the same player only once (12-28: the second snowball never hit).</summary>
+		void OnDisable() { inside = false; if (Push != null) Push.Inside = false; }
+
 		public string Id = "", Message = "";
 		public float Radius = 6f;
 		public bool Repeats;
@@ -226,7 +234,7 @@ namespace DynamicIslands.Editor
 			IslandObjectRef r = GetComponent<IslandObjectRef>();
 			IslandWorldState.Entry entry = ContentState.EntryOf(transform);
 			if (r != null && !Behaviours.Allows(entry, r.Index, "enter")) return;
-			cooldownUntil = Time.time + RepeatCooldown;
+			cooldownUntil = Time.time + PauseOf(Props);
 			if (!reachCounted) { reachCounted = true; QuestTracker.Event(entry, "reach", Id); } // (passed just above)
 
 			if (Message.Length > 0) { IslandInfo.ShowMessage(Message); StoryBook.AddMessagePage(entry, Message); } // (PQ8: kept in the journal)

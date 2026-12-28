@@ -549,10 +549,22 @@ namespace DynamicIslands.Editor
 			bool repeats = ObjectProps.Repeats(p), onceEver = ObjectProps.Get(p, ObjectProps.ZoneRepeat) == ObjectProps.ZoneOnceEver;
 			Button once = UIKit.Button(fires, "Once", () => { Set(target, ObjectProps.ZoneRepeat, null); Refresh(); }, "Once, for the first player - and ready again after the island's regrow days (like loot)", -1, 26f, 12);
 			Button ever = UIKit.Button(fires, "Once ever", () => { Set(target, ObjectProps.ZoneRepeat, ObjectProps.ZoneOnceEver); Refresh(); }, "Once in the world, never again - for the story: an ambush, a bridge shown", -1, 26f, 12);
-			Button every = UIKit.Button(fires, "Every time", () => { Set(target, ObjectProps.ZoneRepeat, "1"); Refresh(); }, "Each time a player walks in (at most every half minute)", -1, 26f, 12);
+			Button every = UIKit.Button(fires, "Every time", () => { Set(target, ObjectProps.ZoneRepeat, "1"); Refresh(); }, "Each time a player walks in (at most every half minute, or as chosen below)", -1, 26f, 12);
 			UIKit.SetActive(once, !repeats && !onceEver);
 			UIKit.SetActive(ever, onceEver);
 			UIKit.SetActive(every, repeats);
+			if (repeats)
+			{
+				RectTransform again = UIKit.Row(g, 26f, 4f, "FiresAgain");
+				UIKit.Size(UIKit.Label(again, "Again", 13, UIKit.TextMuted).gameObject, 44);
+				float pause = TriggerZone.PauseOf(p);
+				foreach (float sec in new[] { 1f, 5f, 30f, 120f })
+				{
+					float s = sec;
+					Button b = UIKit.Button(again, s < 60f ? s.ToString("F0") + " s" : (s / 60f).ToString("F0") + " min", () => { Set(target, ObjectProps.ZonePause, s == 30f ? null : s.ToString("F0", System.Globalization.CultureInfo.InvariantCulture)); Refresh(); }, "Can fire again after " + s.ToString("F0") + " seconds" + (s == 30f ? " (as before)" : ""), -1, 26f, 12);
+					UIKit.SetActive(b, Mathf.Abs(pause - s) < 0.01f);
+				}
+			}
 
 			// (an air pocket: a diver breathes inside it, as in Raft's air pockets under Caravan Town)
 			RectTransform air = UIKit.Row(g, 26f, 4f, "Air");

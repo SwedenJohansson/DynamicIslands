@@ -62,6 +62,8 @@ namespace DynamicIslands.Editor
 		/// <summary>"1": an air pocket - a player inside the zone breathes (breath back to full), as in Raft's own air pockets
 		/// under Caravan Town (theirs are scripts, which copies of Raft's objects don't keep).</summary>
 		public const string ZoneAir = "zone.air";
+		/// <summary>A zone that fires every time: how many seconds before it can fire again (0.5 to 3600, default 30).</summary>
+		public const string ZonePause = "zone.pause";
 		public const float MinZoneRadius = 1f, MaxZoneRadius = 50f;
 
 		/// <summary>Atmosphere zones: fog colour and thickness, light tint and strength, particles (AtmosphereZone.ParticleKinds).</summary>

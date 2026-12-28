@@ -1970,7 +1970,9 @@ recipe: `vending [alias] at x z ground`. Every library storyline has one on a st
 A **trigger zone** ("Zones & triggers") is an invisible sphere. When a player walks in it shows your **message**,
 **gives items**, and wakes the creatures that wait for it. **Fires:** **Once** (for the first player - and ready again
 after the island's regrow days, like loot), **Once ever** (never again in that world: for the story - an ambush, a
-bridge shown) or **Every time** (each time a player walks in, at most every half minute). A zone's **story items**
+bridge shown) or **Every time** (each time a player walks in, at most every half minute; **Again** under it sets 1 s,
+5 s, 30 s or 2 min instead; in a recipe `zone.pause=<seconds>`). A zone that is hidden and shown again counts a player
+who still stands there as walking in anew: a target that is on for a moment at a time. A zone's **story items**
 (its loot, or a "give items" action on its enter event) come once per world, whichever is chosen: ready again or
 firing every time, it gives its other loot again but not the story's key or log. Zones are 1 to 50 m in radius. A trigger zone's name can be 24 characters long, its message 200.
 

@@ -461,6 +461,19 @@ namespace DynamicIslands
 					case "stand":
 						yield return StandRoutine(playEntry.Root);
 						break;
+					case "track":
+					{
+						// track <seconds>: the player's own way, every 0.2 s in the test's coordinates, feet above the sea (a throw, a fall)
+						float hi = float.MinValue; var way = new System.Text.StringBuilder(); float next = 0f;
+						for (float s = 0f; s < F(t[1]); s += Time.deltaTime)
+						{
+							Vector3 f = ReachFeet(me) - playEntry.Position; hi = Mathf.Max(hi, f.y);
+							if (s >= next) { next += 0.2f; way.Append(" ").Append((f.x + playOffset.x).ToString("F1")).Append(",").Append((f.z + playOffset.y).ToString("F1")).Append(" h").Append(f.y.ToString("F1")); }
+							hbProg++; yield return null;
+						}
+						Log("  the player's way:" + way + " (highest " + hi.ToString("F2") + ")");
+						break;
+					}
 					case "at":
 					{
 						Vector3 p = PlayPoint(F(t[1]), F(t[2]));
@@ -2058,6 +2071,16 @@ namespace DynamicIslands
 					Network_Player me = RAPI.GetLocalPlayer();
 					float hh = me != null ? me.transform.position.y - playEntry.Position.y : -99f;
 					Check(ref ok, Mathf.Abs(hh - F(t[2])) < 1.2f, "the player " + hh.ToString("F2") + " m above the sea (expected " + t[2] + ")");
+					break;
+				}
+				case "me":
+				{
+					// expect me x z r [h=]: the player themself is within r of there, their feet about that high above the sea
+					// ('stand' only looks at what is there: a seesaw that threw nobody passed, 12-28)
+					Vector3 p = PlayPoint(F(t[2]), F(t[3])), feet = ReachFeet(RAPI.GetLocalPlayer());
+					var o = Options(t.Skip(5));
+					float off = ScFlat(feet, p), high = feet.y - playEntry.Position.y;
+					Check(ref ok, off <= F(t[4]) && (!o.ContainsKey("h") || Mathf.Abs(high - F(o["h"])) < 0.8f), "the player is at " + t[2] + "," + t[3] + ": " + off.ToString("F1") + " m from it, feet " + high.ToString("F2") + " m above the sea");
 					break;
 				}
 				case "stand":

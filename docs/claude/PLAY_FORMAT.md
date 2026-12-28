@@ -117,6 +117,7 @@ expect message isn't whole
 | `empty` | | In a `CI ` world or one `CINewWorld` made this session: the player's inventory emptied (its blueprints noted first), as a player makes room before a chest whose loot would drop for a full bag. |
 | `storespot` | `[x z] [count] [size]` | Logs up to `count` (6) clear squares of `size` m (8) on the island's own ground for a Raft store, nearest to x z first, as ready `store - at X Z ground` lines: level within 0.6 m, at least 1 m above the sea, nothing of the island in the square up to 5 m high (`DevTests.StoreSpots` in `DevTestsStore.cs`). |
 | `where` | `<name>` | Logs where the island's objects whose name starts with it are, in test coordinates, and their solid colliders' x and z extent. |
+| `track` | `<seconds>` | Logs the player's own way every 0.2 s (a throw, a fall) and the highest point. |
 | `surface` | `<x0> <z0> <x1> <z1> [step] [paint]` | Logs the top surface's height on a grid (`step` m, 4), one `surface z=` line per row from z1 down, x0 to x1 left to right, in the island frame (as `expect stand`). Shows where a den's dome really lies before a pit or dig goes near it. `paint`: each height also names the strongest ground texture there and its weight (`h/<texture>:<w>`) - a pale patch in a picture, paint or light. |
 | `hide` / `show` | `<name>` | Turns off (or on) the island's renderers on objects of that exact name (`<name>/`: and everything under them) - which piece draws an odd look in a picture. |
 | `picture` | `<file> <x> <h> <z> <lx> <lh> <lz> [aim=<label>] [light[=m]]` | A 1280x720 picture with Raft's camera to `recipes\play_<file>.jpg`. Heights above `Position.y`, or `+h` above what is below. Logs three `FRAME top/mid/low:` lines: the first solid thing (parent/name and metres) through 5 points across each row of the frame - to name a piece seen in a shot. `aim=`: turned to the middle of that label's living animals within 30 m (they move). A name with a space gets an underscore (`aim=Cave_crawler`). `light`: a spot light from the camera along the look (range m, default 25), as a flashlight in a dark tunnel. |
@@ -143,6 +144,7 @@ expect message isn't whole
 | `expect animalsinside <label> <n>` | n of the live animals of that label stand under something solid (a cave's rock: a collider within 12 m over them); ones under open sky are logged with their place. |
 | `expect animalsmoved <label> <m>` | One of them got at least m metres from its own place at the last `expect animals` of that label (the furthest it went, sampled every 0.2 s - a rat that ran off and came back counts). |
 | `expect height <h>` | The player is within 1.2 m of h above `Position.y`. |
+| `expect me <x> <z> <r> [h=<h>]` | The player themself is within r m of the point (feet within 0.8 m of h above the sea). `stand` only looks at what is there. |
 | `expect stand <x> <z> h=<h> [below=<m>]` | What is at the point is within 0.6 m of h above `Position.y`. |
 | `expect spinsown <name>` | The object turns about its own up axis. |
 | `expect chain <rule\|Raft story island> [done\|unlocked\|locked]` | Its place in the story chain (default `done`), allowing up to 15 s. |

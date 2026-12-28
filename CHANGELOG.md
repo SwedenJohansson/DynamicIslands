@@ -15,6 +15,8 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   into the sea, eats from a **meat tray**, a **greens tray** or a grass plot, sleeps at night, has young, and helps in its own way. Rest beside
   the dog, let the cat keep gulls off the crops, hear the parrot call before the shark bites. Forget to feed one and it dies
   ([guide 5.1](docs/GUIDE.md#animals-that-live-on-your-raft)).
+- **Zones that fire again sooner** (island makers): a trigger zone that fires every time can do so again after 1 s, 5 s, 30 s or 2 min. It was
+  always half a minute.
 - **A wounded friend still counts** (players): after enough small wounds a living friend was taken for dead on the other computers. A place that needs two
   players no longer saw them, and a boss healed while they fought it alone.
 - **The sea stays the sea in a storm** (fix, players): when Raft's own wave calculation stopped with an error, the waves of a storm grew for
