@@ -332,6 +332,7 @@
     <Compile Include="DayLevels.cs" />
     <Compile Include="DevTestsSea.cs" />
     <Compile Include="DevTestsMpSea.cs" />
+    <Compile Include="DevTestsWaves.cs" />
     <Compile Include="DevTestsKraken.cs" />
     <Compile Include="DevTestsMpKraken.cs" />
     <Compile Include="DevTestsUfo.cs" />
