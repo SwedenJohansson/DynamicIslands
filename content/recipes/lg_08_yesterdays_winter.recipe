@@ -2780,8 +2780,8 @@ prop gdie on.use=signal||gdie\nhide|golden die\ngive||story:lgdie*1\nsound||even
 story lgdie|Golden die|TradeToken|A small golden die, wrapped in brown paper. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
 # --- end golden die ---
 # --- for two (coop.py) ---
-clear at 43 -29 r=8.6 all
-push at 43 -29 ground
+clear at 38.5 -29 r=8.6 all
+push at 38.5 -29 ground
 call lg_box x=-5.6 y=0.575 z=-3.6 w=0.6 h=1.35 d=1.2 al=csn
 call lg_box x=-5.6 y=0.425 z=-2.4 w=0.6 h=1.05 d=1.2 al=csn
 call lg_box x=-5.6 y=0.575 z=-1.2 w=0.6 h=1.35 d=1.2 al=csn
@@ -3052,7 +3052,7 @@ prop cprz note.title=For Cold Fingers
 prop cprz if.open=any\nsignal|snowed\ncount|hits on east|>=3\ncount|hits on west|>=3
 prop cprz else.open=message||FOR COLD FINGERS, it says on the lid. Yours are still warm. Three hits, or ten balls from the snowman.
 pop
-call hw_note x=33.8 z=-33.6 yaw=40 al=cnote8
+call hw_note x=29.299999999999997 z=-33.6 yaw=40 al=cnote8
 note cnote8 The Snow War of January the 14th | IT HAS BEEN GOING ON SINCE THIS MORNING.\n\nThree guns on each side. Each one shoots straight ahead. The ball needs about a second, so if you SEE it, you can still step aside.\n\nNobody has won so far. Nobody has wanted to.\n\nNobody to play with? Ring the bell. HE always has time.\nThe children of the Lower Street
 call lg_paint al=csn c=#f2f7fb
 call lg_paint al=cspw c=#6b4a30

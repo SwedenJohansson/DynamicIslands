@@ -134,13 +134,13 @@ brush sand at -70 -34 r=10 s=10 frames=60
 brush sand at 34 70 r=10 s=10 frames=60
 brush rock at -34 -70 r=9 s=10 frames=60
 # (531) the hollow under GO for the stage: the ground grid points under the hole, then those round it at the square's level
-brush flatten from -2.82 -45.64 to 3.04 -45.64 r=0.8 s=20 frames=160 h=3.2
-brush flatten from -2.82 -47.6 to 3.04 -47.6 r=0.8 s=20 frames=160 h=3.2
-brush flatten from -2.82 -49.54 to 3.04 -49.54 r=0.8 s=20 frames=160 h=3.2
-brush flatten from -4.78 -43.69 to 4.99 -43.69 r=0.8 s=20 frames=160 h=5.98
-brush flatten from -4.78 -51.5 to 4.99 -51.5 r=0.8 s=20 frames=160 h=5.98
-brush flatten from -4.78 -51.5 to -4.78 -43.69 r=0.8 s=20 frames=160 h=5.98
-brush flatten from 4.99 -51.5 to 4.99 -43.69 r=0.8 s=20 frames=160 h=5.98
+brush flatten from -2.82 -45.64 to 3.04 -45.64 r=0.8 s=20 frames=160 h=3.2 line
+brush flatten from -2.82 -47.6 to 3.04 -47.6 r=0.8 s=20 frames=160 h=3.2 line
+brush flatten from -2.82 -49.54 to 3.04 -49.54 r=0.8 s=20 frames=160 h=3.2 line
+brush flatten from -4.78 -43.69 to 4.99 -43.69 r=0.8 s=20 frames=160 h=5.98 line
+brush flatten from -4.78 -51.5 to 4.99 -51.5 r=0.8 s=20 frames=160 h=5.98 line
+brush flatten from -4.78 -51.5 to -4.78 -43.69 r=0.8 s=20 frames=160 h=5.98 line
+brush flatten from 4.99 -51.5 to 4.99 -43.69 r=0.8 s=20 frames=160 h=5.98 line
 posts off
 # --- the cave under the house ----------------------------------------------------------------------------------------------
 dig 0,31 0,20 0,9 r=2.2 slope=0 as=under1
@@ -230,7 +230,6 @@ call lg_box x=2.26 y=4.9 z=-47.45 w=0.12 h=1.4 d=3.34 al=gopit
 call lg_box x=0 y=4.9 z=-49.06 w=4.4 h=1.4 d=0.12 al=gopit
 call lg_box x=0 y=4.9 z=-45.84 w=4.4 h=1.4 d=0.12 al=gopit
 call lg_box x=4.575 y=5.35 z=-47.675 w=0.15 h=0.5 d=7.45 al=tcream
-call lg_box x=-4.575 y=5.35 z=-47.675 w=0.15 h=0.5 d=7.45 al=tcream
 call lg_box x=-9.6 y=5.84 z=-48 w=9.3 h=0.48 d=5 al=tcream2
 call lg_box x=-9.6 y=6.075 z=-46.65 w=8.9 h=0.05 d=0.9 al=sred
 call lg_box x=-19.2 y=5.84 z=-48 w=9.3 h=0.48 d=5 al=tcream
@@ -4150,7 +4149,7 @@ prop dstand6p obj.name=standing 6
 prop dfall6 obj.name=fallen 6
 prop dfall6 beh.hidden=1
 push at 0 0 h=0
-call lg_box x=9.4 y=4.7 z=98.5 w=2.5 h=.36 d=1.3 al=dlost yaw=35
+call lg_box x=7.6 y=4.9 z=98.5 w=2.5 h=.36 d=1.3 al=dlost yaw=35
 prop dlost obj.name=lost domino
 prop dlost beh.use=Pick up the domino
 prop dlost on.use=hide|lost domino\nsignal||gotdomino\nmessage||Double nothing. It is heavier than it looks, and it looks heavy.
@@ -4179,7 +4178,7 @@ call lg_box x=8 y=4.95 z=106 w=2.4 h=.9 d=1.6 al=card yaw=20
 call lg_box x=10 y=4.8 z=103.4 w=1.4 h=.6 d=1.4 al=card2 yaw=50
 call lg_box x=-9.9 y=4.85 z=105.6 w=1.9 h=.7 d=1.9 al=card yaw=15
 pop
-push at -6 94.5 h=4.5 yaw=30
+push at -4.6 94.5 h=4.8 yaw=30
 call lg_box x=0 y=0.6 z=0 w=1.2 h=1.2 d=1.2 al=dice
 call lg_box x=-0.288 y=0.312 z=-0.597 w=0.22 h=0.22 d=0.03 al=pip
 call lg_box x=-0.288 y=0.312 z=0.597 w=0.22 h=0.22 d=0.03 al=pip
@@ -4197,7 +4196,7 @@ call lg_box x=0.597 y=0.312 z=0 w=0.03 h=0.22 d=0.22 al=pip
 call lg_box x=-0.597 y=0.888 z=0 w=0.03 h=0.22 d=0.22 al=pip
 call lg_box x=0.597 y=0.888 z=0 w=0.03 h=0.22 d=0.22 al=pip
 pop
-push at 6.5 94 h=4.5 yaw=12
+push at 5.6 94 h=4.8 yaw=12
 call lg_box x=0 y=0.5 z=0 w=1 h=1 d=1 al=dice
 call lg_box x=-0.24 y=0.26 z=-0.497 w=0.22 h=0.22 d=0.03 al=pip
 call lg_box x=-0.24 y=0.26 z=0.497 w=0.22 h=0.22 d=0.03 al=pip
