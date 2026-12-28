@@ -1051,20 +1051,24 @@ namespace DynamicIslands.Editor
 			Vector3 lo = land.transform.position, size = land.terrainData.size;
 			var uv = verts.Select(v => new Vector2((v.x - lo.x) / size.x, (v.z - lo.z) / size.z)).ToList();
 			float u0 = uv.Min(q => q.x), u1 = uv.Max(q => q.x), v0 = uv.Min(q => q.y), v1 = uv.Max(q => q.y);
-			Material look = null;
 			// (under the sea, Raft's rock: the baked look is a plain Unity shader the water's fog never reaches - a bright yellow
 			// strip and sheet down an underwater tunnel's floor, Sinkmarket Floor sm_cave_out 11-19)
 			bool underSea = verts.Average(v => v.y) < SkirtSea;
-			if (!underSea)
-			try { look = DigTunnel.BakedGround(land, Rect.MinMaxRect(u0, v0, Mathf.Max(u1, u0 + 1e-4f), Mathf.Max(v1, v0 + 1e-4f)), ref look); }
-			catch (Exception ex) { Debug.LogWarning("[CUSTOM ISLANDS] Skirt " + cave.name + ": the ground's look - " + ex.Message); look = null; }
-			if (look != null) mesh.SetUVs(0, uv);
-			else mesh.SetUVs(0, verts.Select(v => new Vector2(v.x, v.z) / 14f).ToList());
+			mesh.SetUVs(0, verts.Select(v => new Vector2(v.x, v.z) / 14f).ToList());
 			mesh.RecalculateBounds();
 			go.AddComponent<MeshFilter>().sharedMesh = mesh;
 			var mr = go.AddComponent<MeshRenderer>();
-			mr.sharedMaterial = look ?? rockLook.sharedMaterial;
+			mr.sharedMaterial = rockLook.sharedMaterial;
 			mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+			// (baked beside the game: in Raft's rock until then - 12-25, half a second a strip, the game standing still)
+			if (!underSea)
+				DigTunnel.BakeLater(mr, land, Rect.MinMaxRect(u0, v0, Mathf.Max(u1, u0 + 1e-4f), Mathf.Max(v1, v0 + 1e-4f)), false, b =>
+				{
+					Material look = null;
+					if (b == null || DigTunnel.Finish(b, ref look) == null) return;
+					mesh.SetUVs(0, uv);
+					mr.sharedMaterial = look;
+				});
 			Debug.Log("[CUSTOM ISLANDS] Skirt " + cave.name + ": " + strips + " pieces over its open floor's edge" + (SkirtClimbed > climbed0 ? ", " + (SkirtClimbed - climbed0) + " row(s) up a wall of sand left out" : ""));
 		}
 
