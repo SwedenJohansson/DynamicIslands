@@ -2565,7 +2565,8 @@ island's creature spots and lead them into a trigger zone. It works with goats, 
 goat spot, or write a creature spot's own name. A player holds the animal's food in hand (the creature spot's **Tame
 with** in its Creature group; by default a raw beet for chickens and a raw potato for goats and llamas) within 3 m of
 one for a second: it eats one and follows that player. Without the food in hand a hint says what it wants. A tamed
-animal walks behind its player, and waits where it is when they are more than 30 m away or leave the island. In the
+animal walks behind its player, and waits where it is when they are more than 30 m away or leave the island. One that is
+held by rocks or a fence for 8 seconds comes on along the way its player walked. In the
 zone it stays penned and counts for the step; up to 8 a spot are remembered in the world (saved, sent to joiners), and
 penned animals are back in their pen after a reload. When the step is no longer the current one, tamed animals that
 were not penned go back to roaming. The host decides who tamed what; every player can feed.

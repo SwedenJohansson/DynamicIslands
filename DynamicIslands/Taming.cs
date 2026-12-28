@@ -19,8 +19,8 @@ namespace DynamicIslands.Editor
 		public const string QuestType = "tame", FoodProp = "tame.food";
 		/// <summary>Penned animals: KeyBase + slot * 0x10000 + creature spot object (slot 0..MaxPen-1; in StableIds.IndexBases).</summary>
 		public const int KeyBase = 0x7D00000, MaxPen = 8;
-		public const float FeedDistance = 3f, FeedSeconds = 1f, LoseDistance = 30f, FollowGap = 1.6f;
-		internal static int Fed, Penned, Refused, Released;
+		public const float FeedDistance = 3f, FeedSeconds = 1f, LoseDistance = 30f, FollowGap = 1.6f, StuckSeconds = 8f, StuckAway = 5f;
+		internal static int Fed, Penned, Refused, Released, Freed;
 
 		public static IEnumerable<int> KeyBases { get { return Enumerable.Range(0, MaxPen).Select(i => KeyBase + i * 0x10000); } }
 
@@ -267,6 +267,7 @@ namespace DynamicIslands.Editor
 		{
 			public IslandWorldState.Entry E; public int Spot; public ulong Owner; public string Pen; public bool Penned; public string Target;
 			public AI_State_CirculateSpawn St; public Vector3 Home; public float Radius, RadiusMin, PlayerDistance;
+			public readonly List<Vector3> Trail = new List<Vector3>(); public Vector3 Anchor; public float AnchorAt;
 		}
 
 		static readonly Dictionary<AI_NetworkBehaviour, Tamed> tamed = new Dictionary<AI_NetworkBehaviour, Tamed>();
@@ -410,6 +411,8 @@ namespace DynamicIslands.Editor
 					continue;
 				}
 				// (on its own side of the player, a gap away: it trails them whichever way they look)
+				Unstick(ai, t, pl);
+				a = ai.transform.position;
 				Vector3 side = Flat(a - pl.transform.position);
 				if (side.sqrMagnitude < 0.01f) side = -Flat(pl.transform.forward);
 				Vector3 to = pl.transform.position + side.normalized * FollowGap;
@@ -418,6 +421,34 @@ namespace DynamicIslands.Editor
 				Steer(t, to, 0.8f);
 			}
 			RePen();
+		}
+
+		/// <summary>Host: an animal walks straight at its player, so rocks or a fence can hold it (12-28: a goat between three
+		/// boulders never came out). One that is well behind and got nowhere for some seconds comes on where the player walked.</summary>
+		static void Unstick(AI_NetworkBehaviour ai, Tamed t, Network_Player pl)
+		{
+			Vector3 me = pl.transform.position, a = ai.transform.position;
+			float gy;
+			if (!pl.transform.ParentedToRaft() && (t.Trail.Count == 0 || (t.Trail[t.Trail.Count - 1] - me).sqrMagnitude > 2f)
+				&& IslanderWalks.Ground(ai.transform, me, me.y, out gy) && Mathf.Abs(gy - me.y) < 1.2f)
+			{
+				t.Trail.Add(new Vector3(me.x, gy, me.z));
+				if (t.Trail.Count > 40) t.Trail.RemoveAt(0);
+			}
+			float away = Flat(a - me).magnitude;
+			if (t.AnchorAt == 0f || away < StuckAway || Flat(a - t.Anchor).magnitude > 2.5f) { t.Anchor = a; t.AnchorAt = Time.time; return; }
+			if (Time.time - t.AnchorAt < StuckSeconds) return;
+			for (int i = t.Trail.Count - 1; i >= 0; i--)
+			{
+				float d = Flat(t.Trail[i] - me).magnitude;
+				if (d < 3f || d > 8f || d > away - 1f || Mathf.Abs(t.Trail[i].y - me.y) > 4f) continue;
+				ai.transform.position = t.Trail[i] + Vector3.up * 0.05f;
+				Freed++;
+				Debug.Log("[CUSTOM ISLANDS] Taming: a tamed animal of '" + t.E.HostName + "' got nowhere " + away.ToString("F1") + " m behind its player: it comes on along their way");
+				break;
+			}
+			t.Anchor = ai.transform.position;
+			t.AnchorAt = Time.time;
 		}
 
 		static float nextRePen;

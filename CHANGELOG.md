@@ -48,6 +48,8 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   pieces moved each wall by the ground at its own foot, so walls sank out of line and left a gap under the ceiling. Now a house goes up or
   down in one piece, with its roof and what stands on its floors, when the ground changes the same under all of it; else it stays
   where it is. Eight islands of the library had such gaps: Lowstreet, Wreckers' Cove, Riverfork Delta and more. They are closed.
+- **Goats that get stuck** (fix, players): a goat, chicken or llama you lead to its pen could be held behind a rock for good; now it
+  comes on along the way you walked.
 - **Tidier houses and bridges** (players): on some sixty islands of the library ground lay over a room's floor or over the planks of a bridge,
   and palms and leaves grew through walls. All of that is gone. Some doors that stood without a wall round them got a frame,
   signs no longer hang over windows, and no tree stands in a tent, a van or an igloo any more. Stoves, fridges and cupboards
