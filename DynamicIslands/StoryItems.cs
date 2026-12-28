@@ -917,15 +917,22 @@ namespace DynamicIslands.Editor
 			nextCount = Time.unscaledTime + 5f;
 			if (!LoadSceneManager.IsGameSceneLoaded) { Reset(); return; }
 			// (what the count and the first look at the islands' sizes read from their files, kept for the next session)
+			var watch = System.Diagnostics.Stopwatch.StartNew();
 			IslandCache.SaveNotBefore();
+			double saved = watch.Elapsed.TotalMilliseconds;
 			if (!Raft_Network.IsHost) return;
 			// (the files' times are being listed on a worker: the count a moment later, not each file asked in this frame - 5 s at most)
 			if (!IslandCache.FolderListed() && waited < 20) { waited++; nextCount = Time.unscaledTime + 0.25f; return; }
 			waited = 0;
+			double asked = watch.Elapsed.TotalMilliseconds;
 			latest = CountHere();
+			double counted = watch.Elapsed.TotalMilliseconds;
 			latestAt = Time.unscaledTime;
-			if (!Complete) { latest = null; return; }
-			IslandCache.ReadPagesAhead();
+			if (!Complete) latest = null; else IslandCache.ReadPagesAhead();
+			// (a count that stops the game: which part of it, in a player's log too)
+			if (watch.Elapsed.TotalMilliseconds > 80) Debug.Log("[CUSTOM ISLANDS] Counting the quests took " + watch.Elapsed.TotalMilliseconds.ToString("F0") + " ms: caches written " + saved.ToString("F0") + ", files asked " + (asked - saved).ToString("F0") +
+				", counted " + (counted - asked).ToString("F0") + " (" + (toComeTook > 1 ? "islands to come " + toComeTook.ToString("F0") : "list kept") + "), pages " + (watch.Elapsed.TotalMilliseconds - counted).ToString("F0") + (Complete ? "" : ", not all read yet"));
+			if (!Complete) return;
 			string text = Text(latest);
 			if (text == lastSent) return;
 			lastSent = text;
@@ -1046,7 +1053,14 @@ namespace DynamicIslands.Editor
 		/// <summary>The saved islands of this world's random pool (looked at again every 10 s at most: Pool reads the folder).</summary>
 		internal static List<string> StillToCome()
 		{
-			if (Time.unscaledTime - toComeAt < 10f) return toCome;
+			if (Time.unscaledTime - toComeAt < 10f) { toComeTook = 0; return toCome; }
+			var watch = System.Diagnostics.Stopwatch.StartNew();
+			try { return ToComeNow(); } finally { toComeTook = watch.Elapsed.TotalMilliseconds; }
+		}
+		static double toComeTook;
+
+		static List<string> ToComeNow()
+		{
 			// (the files it asks being read: none yet)
 			if (!IslandCache.PoolReady()) return new List<string>();
 			toComeAt = Time.unscaledTime;

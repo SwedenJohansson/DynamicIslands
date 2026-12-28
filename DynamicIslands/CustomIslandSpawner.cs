@@ -758,8 +758,8 @@ namespace DynamicIslands.Editor
 			// turned up by chance in another world was out of its story - the user, 2026-10-06)
 			HashSet<string> ofPlans = AllPlansIslandNames();
 			// (the islands folder read once: a pool line by name looked at it again each time - 0.2 s a pick, US1)
-			var all = new HashSet<string>(IslandSpawner.ListSavedIslands(forWorld), StringComparer.OrdinalIgnoreCase);
-			var saved = IslandSpawner.ListSavedIslands(forWorld).Where(n => !IslandNetwork.IsDownloadName(n) && !n.StartsWith(GeneratedPrefix, StringComparison.OrdinalIgnoreCase) &&
+			var all = new HashSet<string>(IslandSpawner.ListSavedIslands(true), StringComparer.OrdinalIgnoreCase);
+			var saved = IslandSpawner.ListSavedIslands(true).Where(n => !IslandNetwork.IsDownloadName(n) && !n.StartsWith(GeneratedPrefix, StringComparison.OrdinalIgnoreCase) &&
 				!n.StartsWith(WorldRandomizer.ExtrasPrefix, StringComparison.OrdinalIgnoreCase) && !ofPlans.Contains(n)).ToList();
 			var listed = new HashSet<string>(poolLines.Where(p => p.Key != "*").Select(p => p.Key), StringComparer.OrdinalIgnoreCase);
 			var taken = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
