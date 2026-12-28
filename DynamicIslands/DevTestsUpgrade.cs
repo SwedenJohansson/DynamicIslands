@@ -217,7 +217,10 @@ namespace DynamicIslands
 							asked += "; there: " + string.Join(", ", BlockCreator.GetPlacedBlocks().Where(x => x != null && x.buildableItem != null && (x.transform.position - at).sqrMagnitude < 2.25f).Select(x => x.buildableItem.UniqueName + " " + (x.transform.position - at).magnitude.ToString("F2") + " m").Take(12).ToArray());
 							if (again[0] != baseErr.ToString() && again[0] == upErr.ToString()) baseErr = again[0];
 						}
-						Check(ref ok, accepts && upErr != null && upErr.ToString() == baseErr.ToString(), tag + ", " + u.Display + ": the raft surface takes it (" + accepts + "), build check " + upErr + " (base " + baseErr + ")" + asked);
+						// (a trophy has a box of its own size (Trophies.Prefab): on a crowded spot it may fit where its base doesn't, or the other way round)
+						bool crowded = baseErr.ToString().StartsWith("PositionOccupied", StringComparison.Ordinal) || (upErr != null && upErr.ToString().StartsWith("PositionOccupied", StringComparison.Ordinal));
+						bool alike = upErr != null && (upErr.ToString() == baseErr.ToString() || (u.Trophy != null && crowded));
+						Check(ref ok, accepts && alike, tag + ", " + u.Display + ": the raft surface takes it (" + accepts + "), build check " + upErr + " (base " + baseErr + ")" + asked);
 						Block b = bc.CreateBlockCheat(u.Item, pivot.InverseTransformPoint(at), Vector3.zero, DPS.Default, 0);
 						yield return null;
 						UpgradeBlock ub = b != null ? b.GetComponent<UpgradeBlock>() : null;
