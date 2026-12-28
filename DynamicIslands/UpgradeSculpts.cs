@@ -135,6 +135,13 @@ namespace DynamicIslands.Editor
 			m.vertices = points; m.normals = normals; m.tangents = tangents; m.RecalculateBounds();
 		}
 
+		static void Turn(Mesh m, Matrix4x4 by)
+		{
+			Vector3[] p = m.vertices, n = m.normals; Vector4[] t = m.tangents;
+			for (int i = 0; i < p.Length; i++) { p[i] = by.MultiplyPoint3x4(p[i]); n[i] = by.MultiplyVector(n[i]); Vector3 a = by.MultiplyVector(t[i]); t[i] = new Vector4(a.x, a.y, a.z, t[i].w); }
+			m.vertices = p; m.normals = n; m.tangents = t; m.RecalculateBounds();
+		}
+
 		static void Swap(GameObject root, Spec s, bool keep)
 		{
 			MonsterLooks.Look l = MonsterLooks.Want(s.Model, true), c = s.Clear ? MonsterLooks.Want(s.Model + "Clear", true) : null; if (!l.Ready || l.Mesh == null) return;
@@ -150,6 +157,7 @@ namespace DynamicIslands.Editor
 				else { Mesh m = Cut(l, p, key); if (m == null) continue; t.GetComponent<MeshFilter>().sharedMesh = m; }
 				Dress(r, l.Material, placing);
 				if (c != null && c.Ready && c.Mesh != null && !p.Bent && p.Groups.Any(g => g.Joints.Any(j => Array.IndexOf(c.Shape.Joints, j) >= 0))) done.Add(Glass(t, r, Cut(c, p, key + "|clear"), c.Material, root));
+				if (!p.Bent && Array.IndexOf(l.Shape.Joints, "lamp1") >= 0) DetectorLamps.On(r, LampsOf(l, s, key, t, r));
 			}
 			foreach (string h in s.Hide) { Transform t = NodeOf(root, new Piece { Node = h }); Renderer r = t != null ? t.GetComponent<Renderer>() : null; if (r != null) r.forceRenderingOff = true; }
 			Far(root, done); Block b = root.GetComponent<Block>(); if (b != null && (b.currentColorA != null || b.currentColorB != null)) Wash(b);
@@ -185,6 +193,18 @@ namespace DynamicIslands.Editor
 			// (Raft doesn't colour what has this tag while it is placed: clear stays clear)
 			try { go.tag = "OccupyingComponentExclude"; } catch (UnityException) { }
 			go.AddComponent<MeshFilter>().sharedMesh = mesh; MeshRenderer r = go.AddComponent<MeshRenderer>(); r.sharedMaterial = m; r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; r.receiveShadows = false; return r;
+		}
+
+		/// <summary>A row of lamps ("lamp1", "lamp2"...), each a small model of its own, dark until something lights them.</summary>
+		static List<Renderer> LampsOf(MonsterLooks.Look l, Spec s, string key, Transform t, Renderer like)
+		{
+			var lamps = new List<Renderer>();
+			for (int n = 1; Array.IndexOf(l.Shape.Joints, "lamp" + n) >= 0; n++)
+			{
+				string own = key + "|lamp" + n; rest[own] = rest[key]; Mesh m = Cut(l, new Piece { Node = "lamp" + n, Groups = new[] { new UpgradeSculptSpecs.Group { Joints = new[] { "lamp" + n } } } }, own);
+				if (m == null) continue; Renderer r = Glass(t, like, m, l.Material, null); r.enabled = false; lamps.Add(r);
+			}
+			return lamps;
 		}
 
 		/// <summary>From afar Raft shows a simpler model of its own: ours there too.</summary>
@@ -248,8 +268,30 @@ namespace DynamicIslands.Editor
 			m = UnityEngine.Object.Instantiate(l.Mesh); m.name = MeshName + l.Name + "/" + on.name; m.hideFlags = HideFlags.DontUnloadUnusedAsset; var w = new BoneWeight[s.Points.Length];
 			for (int v = 0; v < w.Length; v++) w[v] = new BoneWeight { boneIndex0 = no[s.Bones[4 * v]], boneIndex1 = no[s.Bones[4 * v + 1]], boneIndex2 = no[s.Bones[4 * v + 2]], boneIndex3 = no[s.Bones[4 * v + 3]], weight0 = s.Weights[4 * v], weight1 = s.Weights[4 * v + 1], weight2 = s.Weights[4 * v + 2], weight3 = s.Weights[4 * v + 3] };
 			m.boneWeights = w; m.bindposes = on.sharedMesh.bindposes; if (at != null) IntoMesh(m, s, bones, no, at);
+			// (some of Raft's clothes lie on their back in their own space)
+			if (at == null && p.Groups.Length > 0 && p.Groups[0].Turn.Any(x => x != 0f)) { float[] q = p.Groups[0].Turn, o = p.Groups[0].At; Turn(m, Matrix4x4.TRS(new Vector3(o[0], o[1], o[2]), Quaternion.Euler(q[0], q[1], q[2]), Vector3.one)); }
 			if (p.Groups.Length > 0) { var mine = new HashSet<int>(p.Groups.SelectMany(g => g.Joints).Select(j => Array.IndexOf(s.Joints, j))); var tris = new List<int>(); for (int t = 0; t < s.Triangles.Length; t += 3) if (mine.Contains(Most(s, s.Triangles[t]))) { tris.Add(s.Triangles[t]); tris.Add(s.Triangles[t + 1]); tris.Add(s.Triangles[t + 2]); } m.SetTriangles(tris, 0); }
 			meshes[key] = m; return m;
+		}
+	}
+
+	/// <summary>The deep detector's lamps: as many are lit as Raft lights on its own detector (it tells its shader so on the lamp picture; ours reads that).</summary>
+	public sealed class DetectorLamps : MonoBehaviour
+	{
+		static readonly int Lights = Shader.PropertyToID("_Lights"); static float[] steps; static MaterialPropertyBlock block;
+		Renderer from, host; Renderer[] lamps; int lit = -1;
+		/// <summary>How many are lit now.</summary>
+		public int Lit { get { return Math.Max(0, lit); } }
+		internal static void On(Renderer host, List<Renderer> lamps)
+		{
+			if (lamps.Count == 0) return; if (steps == null) steps = Traverse.Create(typeof(MetalDetector)).Field("lampThresholds").GetValue<float[]>() ?? new float[0];
+			var d = host.gameObject.AddComponent<DetectorLamps>(); d.host = host; d.lamps = lamps.ToArray(); MetalDetector raft = host.GetComponentInParent<MetalDetector>(); Renderer own = raft != null ? Traverse.Create(raft).Field("lampRenderer").GetValue<MeshRenderer>() : null; d.from = own != null ? own : host;
+		}
+		void LateUpdate()
+		{
+			if (from == null || host == null) return; if (block == null) block = new MaterialPropertyBlock(); from.GetPropertyBlock(block); float v = block.GetFloat(Lights); int n = 0; for (int i = 0; i < steps.Length; i++) if (v >= steps[i] - 0.0001f) n = i;
+			bool seen = host.enabled && !host.forceRenderingOff; int layer = host.gameObject.layer; lit = n;
+			for (int i = 0; i < lamps.Length; i++) { Renderer r = lamps[i]; if (r == null) continue; bool on = seen && i < n; if (r.enabled != on) r.enabled = on; if (r.gameObject.layer != layer) r.gameObject.layer = layer; }
 		}
 	}
 
