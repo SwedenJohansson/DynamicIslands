@@ -86,7 +86,7 @@ namespace DynamicIslands.Editor
 
 		static bool Dead(Network_Player p)
 		{
-			return (p.PlayerScript != null && p.PlayerScript.IsDead) || (p.Stats != null && (p.Stats.IsDead || (p.Stats.stat_health != null && p.Stats.stat_health.Value <= 0f)));
+			return Players.Down(p);
 		}
 
 		/// <summary>The user's rule (11-04): need = the set number, but never more than the players online - with 1 online, 1

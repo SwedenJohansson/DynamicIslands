@@ -805,7 +805,7 @@ namespace DynamicIslands.Editor
 				{
 					foreach (Network_Player p in Players())
 					{
-						if (p == null || p.Stats == null || p.Stats.IsDead) continue;
+						if (p == null || global::DynamicIslands.Editor.Players.Down(p)) continue;
 						Vector3 d = p.transform.position - from; d.y = 0f;
 						if (d.magnitude < bestD) { bestD = d.magnitude; best = p; }
 					}

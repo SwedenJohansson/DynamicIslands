@@ -102,7 +102,7 @@ namespace DynamicIslands.Editor
 			int id = p.GetInstanceID();
 			AI_NetworkBehaviour hurt = p.Spawned.FirstOrDefault(ai => ai != null && ai.networkEntity != null && ai.networkEntity.stat_health != null &&
 				ai.networkEntity.stat_health.Value > 0f && ai.networkEntity.stat_health.Value < ai.networkEntity.stat_health.Max);
-			bool near = hurt != null && Players.All.Any(pl => pl != null && pl.Stats != null && !pl.Stats.IsDead && (pl.transform.position - hurt.transform.position).sqrMagnitude < HealNear * HealNear);
+			bool near = hurt != null && Players.All.Any(pl => pl != null && !Players.Down(pl) && (pl.transform.position - hurt.transform.position).sqrMagnitude < HealNear * HealNear);
 			float since;
 			if (hurt == null || near) { leftAlone.Remove(id); return; }
 			if (!leftAlone.TryGetValue(id, out since)) { leftAlone[id] = Time.time; return; }

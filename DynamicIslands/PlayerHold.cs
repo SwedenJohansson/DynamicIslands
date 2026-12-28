@@ -329,6 +329,16 @@ namespace DynamicIslands.Editor
 			return list.ToArray();
 		}
 
+		/// <summary>A player who is down. Another machine's player only by Raft's own word (its death is told to everyone): their
+		/// health as counted here only ever goes down - Raft tells the others every wound but no healing - so after enough wounds
+		/// a living friend looked dead: not counted in a co-op zone, and a boss healed while they fought it (12-28).</summary>
+		public static bool Down(Network_Player p)
+		{
+			if (p == null) return true;
+			if (p.PlayerScript != null && p.PlayerScript.IsDead) return true;
+			return p.IsLocalPlayer && p.Stats != null && (p.Stats.IsDead || (p.Stats.stat_health != null && p.Stats.stat_health.Value <= 0f));
+		}
+
 		/// <summary>Tests: the players as the old scene-wide search finds them.</summary>
 		internal static Network_Player[] FindInScene() { return Object.FindObjectsOfType<Network_Player>(); }
 

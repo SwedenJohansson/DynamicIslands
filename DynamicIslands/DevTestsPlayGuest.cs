@@ -24,6 +24,25 @@ namespace DynamicIslands
 		{
 			string what = a.Length > 0 ? a[0] : "", island = string.Join(" ", a.Skip(1).ToArray());
 			if (!SmInTestWorld()) { Fail("play guest: in a test world 'CI ...'"); yield break; }
+			if (what == "wounded")
+			{
+				// (12-28: Raft tells no one that a player healed, so a friend's health as counted here goes to 0 while they live)
+				bool well = true; int others = 0;
+				foreach (Network_Player p in Players.All)
+				{
+					if (p == null || p.IsLocalPlayer || p.Stats == null || p.Stats.stat_health == null) continue;
+					others++;
+					float was = p.Stats.stat_health.Value;
+					Log("  the friend's health as counted here: " + was.ToString("F0") + " of " + p.Stats.stat_health.Max.ToString("F0") + ", down by Raft's own word: " + (p.PlayerScript != null && p.PlayerScript.IsDead));
+					p.Stats.stat_health.Value = 0f;
+					bool counted = GapWorld.LivingPlayers().Contains(p), down = Players.Down(p);
+					p.Stats.stat_health.Value = p.Stats.stat_health.Max;
+					Check(ref well, counted && !down, "a living friend whose health was counted down to 0 here still counts as a living player");
+				}
+				Check(ref well, others > 0, others + " other player(s) in the world");
+				if (well) Log("PASS: play guest wounded"); else Fail("play guest wounded");
+				yield break;
+			}
 			if (what == "bring" && Raft_Network.IsHost)
 			{
 				for (float wt = 0f; wt < 60f && !WorldDirector.WorldHandled; wt += Time.unscaledDeltaTime) yield return null;
