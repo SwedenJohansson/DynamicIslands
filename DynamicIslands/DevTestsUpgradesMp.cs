@@ -135,7 +135,7 @@ namespace DynamicIslands
 					if (model == null || !model.activeInHierarchy) continue;
 					// (its model is read when it is first seen: a short while with Raft's look is fine)
 					float since; if (!umFirst.TryGetValue(u.Display, out since)) umFirst[u.Display] = since = Time.realtimeSinceStartup;
-					if (UpPartCount(model) == 0 && Time.realtimeSinceStartup - since < 1f) continue;
+					if (UpPartCount(model) == 0 && Time.realtimeSinceStartup - since < 2f) continue;
 					seen.Add(u.Display); last = Time.realtimeSinceStartup;
 					if (UpPartCount(model) == 0) bare.Add(u.Display);
 					// (next to this loop: a picture must not make it miss the next tool)
@@ -402,7 +402,9 @@ namespace DynamicIslands
 			}
 			else if (part == "check" || part == "check2")
 			{
-				yield return new WaitForSeconds(2.5f);
+				// (each shows Raft's look until its model is read: all of them within a while)
+				float asked = Time.realtimeSinceStartup; while (Time.realtimeSinceStartup - asked < 15f && blocks.Any(u => { Block b = GupBlocks(u).FirstOrDefault(); return b != null && UpPartCount(b.gameObject) == 0; })) yield return new WaitForSeconds(0.25f);
+				Log("  (" + who + "all models there after " + (Time.realtimeSinceStartup - asked).ToString("F1") + " s)"); yield return new WaitForSeconds(2.5f);
 				int good = 0;
 				foreach (ExtraUpgrades.Upgrade u in blocks)
 				{

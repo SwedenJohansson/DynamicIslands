@@ -61,6 +61,8 @@ namespace DynamicIslands.Editor
 			if (MonsterLooks.Loaded(s.Model) && (!s.Clear || MonsterLooks.Loaded(s.Model + "Clear"))) { Swap(root, s, keep); return true; }
 			// (a hand model lies ready long before it is held: its files are read when it is, or when the player carries one)
 			waiting.Add(new Wait { Root = root, U = u, S = s, Keep = keep });
+			// (what is worn is read as soon as it is put on, also where nobody sees it just now: on yourself)
+			if (keep) { MonsterLooks.Want(s.Model, true); if (s.Clear) MonsterLooks.Want(s.Model + "Clear", true); }
 			if (!running && DynamicIslands.instance != null) { running = true; DynamicIslands.instance.StartCoroutine(Waiting()); }
 			return true;
 		}
@@ -90,7 +92,7 @@ namespace DynamicIslands.Editor
 				for (int i = waiting.Count - 1; i >= 0; i--)
 				{
 					Wait w = waiting[i]; if (w.Root == null) { waiting.RemoveAt(i); continue; }
-					if (!w.Root.activeInHierarchy) continue;
+					if (!w.Root.activeInHierarchy && !w.Keep) continue;
 					MonsterLooks.Look l = MonsterLooks.Want(w.S.Model, true), c = w.S.Clear ? MonsterLooks.Want(w.S.Model + "Clear", true) : null;
 					if (l.Failed) { waiting.RemoveAt(i); Warn(w.U.Display + " keeps Raft's look: its model can't be read"); continue; }
 					if (!l.Ready || l.Mesh == null || (c != null && !c.Ready && !c.Failed)) continue;
@@ -177,7 +179,24 @@ namespace DynamicIslands.Editor
 				if (!p.Bent && Array.IndexOf(l.Shape.Joints, "lamp1") >= 0) DetectorLamps.On(r, LampsOf(l, s, key, t, r));
 			}
 			foreach (string h in s.Hide) { Transform t = NodeOf(root, new Piece { Node = h }); Renderer r = t != null ? t.GetComponent<Renderer>() : null; if (r != null) r.forceRenderingOff = true; }
-			Far(root, done); Block b = root.GetComponent<Block>(); if (b != null && (b.currentColorA != null || b.currentColorB != null)) Wash(b);
+			Foundation(root, l, s); Far(root, done); Block b = root.GetComponent<Block>(); if (b != null && (b.currentColorA != null || b.currentColorB != null)) Wash(b);
+		}
+
+		const string Armour = "armour";
+		/// <summary>A net is a foundation: Raft keeps two looks of it (plain and reinforced with the hammer) and puts one of them on when it is reinforced and
+		/// when a world is loaded or joined, and it may have broken ones for the damage a shark did. All of them are ours, the reinforced one with its steel plates.</summary>
+		static void Foundation(GameObject root, MonsterLooks.Look l, Spec s)
+		{
+			Block_Foundation f = root.GetComponent<Block_Foundation>(); if (f == null || Array.IndexOf(l.Shape.Joints, Armour) < 0) return; Traverse has = Traverse.Create(f); MeshFilter shows = has.Field("meshFilter").GetValue<MeshFilter>(); if (shows == null) return;
+			for (int i = 0; i < s.Pieces.Length; i++)
+			{
+				Piece p = s.Pieces[i]; Transform t = NodeOf(root, p); if (t == null || t != shows.transform) continue; string key = s.Key + "|" + i; Mesh plain = Cut(l, p, key);
+				Mesh steel = Cut(l, new Piece { Node = p.Node, Nth = p.Nth, Groups = p.Groups.Select(g => new UpgradeSculptSpecs.Group { Joints = g.Joints.Concat(new[] { Armour }).ToArray(), At = g.At, Turn = g.Turn, Size = g.Size }).ToArray() }, key + "|" + Armour); if (plain == null || steel == null) return;
+				has.Field("defaultMesh").SetValue(plain); has.Field("armoredMesh").SetValue(steel); has.Field("defaultMaterial").SetValue(l.Material); has.Field("armoredMaterial").SetValue(l.Material); shows.sharedMesh = f.Reinforced ? steel : plain;
+				Block_DamageVisual hurt = root.GetComponentInChildren<Block_DamageVisual>(true); Array looks = hurt != null ? Traverse.Create(hurt).Field("damageConnections").GetValue() as Array : null; if (looks == null || Traverse.Create(hurt).Field("meshFilter").GetValue<MeshFilter>() != shows) return;
+				for (int k = 0; k < looks.Length; k++) { object c = looks.GetValue(k); if (c == null) continue; Traverse.Create(c).Field("mesh").SetValue(plain); looks.SetValue(c, k); }
+				return;
+			}
 		}
 
 		/// <summary>Our material on it; where Raft shows it green or red just now (while it is placed), it is what comes after that.</summary>
@@ -249,7 +268,7 @@ namespace DynamicIslands.Editor
 		/// <summary>The part of a model that hangs on some of its joints, in the space of Raft's object that shows it. Made once.</summary>
 		static Mesh Cut(MonsterLooks.Look l, Piece p, string key)
 		{
-			Mesh had; if (meshes.TryGetValue(key, out had) && had != null) return had; Matrix4x4 to; if (!rest.TryGetValue(key.Replace("|clear", ""), out to)) return null;
+			Mesh had; if (meshes.TryGetValue(key, out had) && had != null) return had; Matrix4x4 to; if (!rest.TryGetValue(key.Replace("|clear", "").Replace("|" + Armour, ""), out to)) return null;
 			MonsterShape s = l.Shape; bool flip = to.determinant < 0f; var tris = new List<int>(); var points = new List<Vector3>(); var normals = new List<Vector3>(); var tangents = new List<Vector4>(); var uv = new List<Vector2>();
 			foreach (UpgradeSculptSpecs.Group g in p.Groups)
 			{

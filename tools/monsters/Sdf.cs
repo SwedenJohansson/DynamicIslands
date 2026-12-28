@@ -112,7 +112,8 @@ public class Copy { public bool Mirror; public Q Turn = Q.Identity; public V Mov
   public V To(V p) { if (Mirror) p.X = -p.X; return M.Rot(Turn, p * Scale) + Move; } public V Dir(V n) { if (Mirror) n.X = -n.X; return M.Rot(Turn, n); } public V Back(V p) { p = M.Rot(Q.Inverse(Turn), p - Move) / Scale; if (Mirror) p.X = -p.X; return p; } }
 
 public class Part {
-  public string Name; public List<Prim> L = new List<Prim>(); public float Voxel = .02f; public int Tris = 1000; public float SkinSoft = .03f, ColSoft = .006f, Texels = 1; public bool Original = true;
+  /// <summary>Shown only now and then (a net's armour): it throws no shade on the rest.</summary>
+  public bool Apart; public string Name; public List<Prim> L = new List<Prim>(); public float Voxel = .02f; public int Tris = 1000; public float SkinSoft = .03f, ColSoft = .006f, Texels = 1; public bool Original = true;
   public Func<V, float> Bump, Fine; public Func<V, (string, float)[]> SkinBy; public Func<V, float> Care; public List<Copy> Copies = new List<Copy>(); public Model Of;
   string bone; Paint paint; float k = .02f; string[] bones;
   public Part On(string b) { bone = b; bones = null; return this; } public Part Along(params string[] b) { bones = b; bone = b[0]; return this; } public Part With(Paint p) { paint = p; return this; } public Part Blend(float b) { k = b; return this; }
@@ -151,7 +152,7 @@ public class Model {
   public string NameOf(int j) => j >= 1000 ? tmp[j - 1000] : J[j].Name;
   public void Bone(string name, string parent, V p) => J.Add(new Joint { Name = name, Parent = parent, P = p }); public V At(string n) => J[JointI(n)].P;
   public Part Part(string name, float voxel, int tris, float skin = .03f) { var p = new Part { Name = name, Voxel = voxel, Tris = (int)(tris * Few), SkinSoft = skin, Of = this }; Parts.Add(p); return p; }
-  public float Near(V p) { float d = 1e9f; foreach (var a in Parts) { if (a.Original) d = MathF.Min(d, Bounded(a, p, d)); foreach (var c in a.Copies) d = MathF.Min(d, Bounded(a, c.Back(p), d / c.Scale) * c.Scale); } return d; }
+  public float Near(V p) { float d = 1e9f; foreach (var a in Parts) { if (a.Apart) continue; if (a.Original) d = MathF.Min(d, Bounded(a, p, d)); foreach (var c in a.Copies) d = MathF.Min(d, Bounded(a, c.Back(p), d / c.Scale) * c.Scale); } return d; }
   static float Bounded(Part a, V p, float best) { V q = V.Max(V.Max(a.Mn - p, p - a.Mx), V.Zero); float l = q.Length(); return l > best ? 1e9f : l > .6f ? l + .02f : a.Eval(p); }
 }
 }

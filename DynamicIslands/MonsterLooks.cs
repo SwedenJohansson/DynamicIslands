@@ -44,7 +44,7 @@ namespace DynamicIslands.Editor
 			if (looks.TryGetValue(name, out l) && !(l.Ready && l.Mesh == null)) { if (first && !l.Ready && !l.Begun && !soon.Contains(l)) soon.Enqueue(l); return l; }
 			l = looks[name] = new Look { Name = name };
 			(first ? soon : queue).Enqueue(l);
-			if (!running && DynamicIslands.instance != null) { running = true; DynamicIslands.instance.StartCoroutine(Load()); }
+			if (running < Several && DynamicIslands.instance != null) { running++; DynamicIslands.instance.StartCoroutine(Load()); }
 			return l;
 		}
 
@@ -52,7 +52,8 @@ namespace DynamicIslands.Editor
 		public static bool Loaded(string name) { Look l; return looks.TryGetValue(name, out l) && l.Ready && l.Mesh != null; }
 
 		static readonly Queue<Look> queue = new Queue<Look>(), soon = new Queue<Look>();
-		static bool running;
+		/// <summary>So many are read side by side (each does its heavy part on another thread): a raft full of upgrades showed them one by one for half a minute.</summary>
+		const int Several = 4; static int running;
 
 		static IEnumerator Load()
 		{
@@ -79,7 +80,7 @@ namespace DynamicIslands.Editor
 				l.Ready = true;
 				yield return null;
 			}
-			running = false;
+			running--;
 		}
 
 		/// <summary>A trophy's glass or steam (Trophies): seen through as its picture says, its far side too, and drawn after the sea.</summary>

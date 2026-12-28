@@ -32,6 +32,16 @@ namespace DynamicIslands.Editor
 		public static char Digit(float r) { return Digits[Mathf.Clamp(Mathf.RoundToInt(r / Unit), 1, Digits.Length - 1)]; }
 
 		/// <summary>How far that shape reaches at a place (the angle in turns, the way along in metres), between its four neighbours; -1: nothing there.</summary>
+		/// <summary>Where somebody is wider than her, ours stands off so much more (loose cloth has folds between the places measured).</summary>
+		public static float Margin = 0.008f;
+
+		/// <summary>The same shape with every place as wide as halfway to a wider neighbour.</summary>
+		static string Wider(string shape)
+		{
+			var o = new char[shape.Length]; for (int t = 0; t < Along; t++) for (int a = 0; a < Round; a++) { int at = t * Round + a, r = Digits.IndexOf(shape[at]), most = r; if (r > 0) foreach (int n in new[] { t * Round + (a + 1) % Round, t * Round + (a + Round - 1) % Round, t > 0 ? at - Round : at, t < Along - 1 ? at + Round : at }) most = Mathf.Max(most, (r + Digits.IndexOf(shape[n]) + 1) / 2); o[at] = Digits[most]; }
+			return new string(o);
+		}
+
 		static float Reach(string shape, float turn, float along)
 		{
 			float a = turn * Round - 0.5f, t = Mathf.Clamp((along - From) / Step - 0.5f, 0f, Along - 1.001f); int a0 = Mathf.FloorToInt(a), t0 = Mathf.FloorToInt(t); float fa = a - a0, ft = t - t0, sum = 0f, all = 0f;
@@ -46,7 +56,7 @@ namespace DynamicIslands.Editor
 			Vector3 d = p - l.At; float along = Vector3.Dot(d, l.Y), x = Vector3.Dot(d, l.X), z = Vector3.Dot(d, l.Z), r = Mathf.Sqrt(x * x + z * z); if (r < 0.002f) return Vector3.zero;
 			float turn = Mathf.Atan2(z, x) / (2f * Mathf.PI) + 0.5f, hers = Reach(l.Hers, turn, along), theirs = Reach(l.Theirs, turn, along); if (hers < 0f || theirs <= hers) return Vector3.zero;
 			// (what lies close moves the whole way, what stands off already less: never through each other)
-			float more = Mathf.Min(0.05f, theirs - hers + 0.001f), fade = Mathf.Max(0.015f, 2f * more); return (l.X * x + l.Z * z) * (more * Mathf.Exp(-Mathf.Max(0f, r - hers) / fade) / r);
+			float more = Mathf.Min(0.06f, theirs - hers + Margin * Mathf.Clamp01((theirs - hers) / 0.006f)), fade = Mathf.Max(0.015f, 2f * more); return (l.X * x + l.Z * z) * (more * Mathf.Exp(-Mathf.Max(0f, r - hers) / fade) / r);
 		}
 
 		/// <summary>How much larger than hers a mesh may be for ours to grow with it.</summary>
@@ -83,7 +93,7 @@ namespace DynamicIslands.Editor
 			for (int i = 0; i < carry.Length && b.Bones.Count > 1; i++)
 			{
 				Transform bone = no[i] >= 0 && no[i] < bones.Length ? bones[no[i]] : null; string h, t2; if (bone == null || no[i] >= bind.Length || !Shapes.TryGetValue("Female|" + bone.name, out h) || !Shapes.TryGetValue(whose + "|" + bone.name, out t2) || whose == "Female") continue;
-				Matrix4x4 lies = bind[no[i]].inverse; limbs[i] = new Limb { At = lies.MultiplyPoint3x4(Vector3.zero), X = lies.MultiplyVector(Vector3.right).normalized, Y = lies.MultiplyVector(Vector3.up).normalized, Z = lies.MultiplyVector(Vector3.forward).normalized, Hers = h, Theirs = t2 }; same = false;
+				Matrix4x4 lies = bind[no[i]].inverse; limbs[i] = new Limb { At = lies.MultiplyPoint3x4(Vector3.zero), X = lies.MultiplyVector(Vector3.right).normalized, Y = lies.MultiplyVector(Vector3.up).normalized, Z = lies.MultiplyVector(Vector3.forward).normalized, Hers = h, Theirs = Wider(t2) }; same = false;
 			}
 			foreach (Matrix4x4 c in carry) for (int e = 0; e < 16; e++) if (Mathf.Abs(c[e] - Matrix4x4.identity[e]) > 0.001f) same = false;
 			// (her box carried over: how much larger than that is this one? Never smaller: the body under it is not)

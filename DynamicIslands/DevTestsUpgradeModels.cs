@@ -77,7 +77,7 @@ namespace DynamicIslands
 		public static void UpgradeModelsCommand(string[] args)
 		{
 			string part = args != null && args.Length > 0 ? args[0].ToLowerInvariant() : "", only = args != null && args.Length > 1 ? args[1] : "";
-			StartTest(part == "bodies" ? UmoBodies() : part == "state" ? UmoState() : part == "wear" ? UmoWear() : part == "watch" ? UmoWatch() : part == "figures" || part == "measure" ? UmoFigures(part == "measure") : UmoRoutine(part, only));
+			StartTest(part == "bodies" ? UmoBodies() : part == "state" || part == "reinforce" ? UmoState(part == "reinforce") : part == "wear" ? UmoWear() : part == "watch" ? UmoWatch() : part == "figures" || part == "measure" ? UmoFigures(part == "measure") : UmoRoutine(part, only));
 		}
 
 		static IEnumerator UmoRoutine(string part, string only)
@@ -106,6 +106,7 @@ namespace DynamicIslands
 						string what, tag = u.Display + (pa.Length > 1 ? " (" + pa[i].dpsType + ")" : "");
 						if (a == null || b == null) Check(ref ok, false, tag + ": not placed");
 						else { bool good = UmoFits(u, a.gameObject, b.gameObject, out what); Check(ref ok, good, tag + ": " + what); string ca = UmoColliders(a.gameObject), cb = UmoColliders(b.gameObject); if (ca != cb && u.Name != "DI_WideNet" && u.Name != "DI_LongNet") Check(ref ok, false, tag + ": colliders " + ca + " but Raft's " + cb); blocks++; }
+						if (a is Block_Foundation) yield return UmoSteel(u.Display, a, x => ok &= x);
 						UsRemove(run); yield return null;
 					}
 				}
@@ -129,6 +130,14 @@ namespace DynamicIslands
 					}
 				}
 			UsRemove(run); if (ok) Log("PASS: upgrade models (" + all.Count + " upgrades, " + blocks + " blocks, " + hands + " hand models, " + worn + " worn models)"); else Fail("upgrade models");
+		}
+
+		/// <summary>A net is a foundation: reinforced it shows our steel plates, plain again and damaged it is still ours.</summary>
+		static IEnumerator UmoSteel(string name, Block net, Action<bool> res)
+		{
+			bool ok = true; Func<Mesh> now = () => { Renderer r = UmoShown(net.gameObject).FirstOrDefault(); return r != null ? UmoMesh(r) : null; }; Mesh plain = now(); net.Reinforced = true; yield return null; Mesh steel = now(); net.Reinforced = false; yield return null; Mesh back = now();
+			Block_DamageVisual hurt = net.GetComponentInChildren<Block_DamageVisual>(true); Array looks = hurt != null ? Traverse.Create(hurt).Field("damageConnections").GetValue() as Array : null; int raft = 0; if (looks != null) foreach (object c in looks) { Mesh m = c != null ? Traverse.Create(c).Field("mesh").GetValue<Mesh>() : null; if (m != null && m != plain) raft++; }
+			Check(ref ok, plain != null && steel != null && steel != plain && steel.vertexCount > plain.vertexCount && back == plain && raft == 0, name + ": reinforced it shows its steel (" + (plain != null ? plain.vertexCount : 0) + " points, then " + (steel != null ? steel.vertexCount : 0) + "), plain again " + (back == plain) + "; looks for damage " + (looks != null ? looks.Length : 0) + ", Raft's among them " + raft); res(ok);
 		}
 
 		/// <summary>The detector's lamps, really held: Raft writes how strong the signal is on its lamp picture; as many of ours are lit.</summary>
@@ -179,7 +188,16 @@ namespace DynamicIslands
 						UpgradeSculpts.Put(at[0], u, true); yield return null; string what; bool good = UmoFits(u, at[0], at[1], out what);
 						// (does the body show through?)
 						SkinnedMeshRenderer mine = at[0].GetComponent<SkinnedMeshRenderer>(), hers = at[1].GetComponent<SkinnedMeshRenderer>();
-						if (!lamp && mine != null && hers != null && (u.Name == "DI_StuddedArmor" || u.Name == "DI_StuddedGreaves") && bodies.Count > i && bodies[i] != null) { float much = UmoThrough(bodies[i], mine); through[UpgradeSculptBodies.Whose(hers.sharedMesh) + " " + u.Name] = much; what += ", the body in front of it at " + (much * 100f).ToString("F0") + "% of the places"; }
+						if (!lamp && mine != null && hers != null && (u.Name == "DI_StuddedArmor" || u.Name == "DI_StuddedGreaves") && bodies.Count > i && bodies[i] != null)
+						{
+							float much = UmoThrough(bodies[i], mine); string whose = UpgradeSculptBodies.Whose(hers.sharedMesh); through[whose + " " + u.Name] = much; what += ", the body in front of it at " + (much * 100f).ToString("F0") + "% of the places";
+							// (which margin would be best: tried and put back)
+							if (measure && whose != "Female")
+							{
+								float had = UpgradeSculptBodies.Margin; var tried = new List<string>(); foreach (float m in new[] { 0f, 0.004f, 0.008f, 0.012f, 0.018f, had }) { UpgradeSculptBodies.Margin = m; UpgradeSculpts.Restore(at[0]); UpgradeSculpts.Refit(hers.sharedMesh); UpgradeSculpts.Put(at[0], u, true); yield return null; tried.Add((m * 1000f).ToString("F0") + " mm " + (UmoThrough(bodies[i], mine) * 100f).ToString("F1") + "%"); }
+								Log("  MARGIN " + whose + " " + u.Name + ": " + string.Join(", ", tried.ToArray()));
+							}
+						}
 						Check(ref ok, good, who[i].name + ", " + u.Display + ": " + what); if (good) fits++;
 					}
 				}
@@ -232,8 +250,9 @@ namespace DynamicIslands
 		}
 		static int UmoRank(char c) { return c <= '9' ? c - '0' : c <= 'Z' ? c - 'A' + 10 : c - 'a' + 36; }
 
-		static IEnumerator UmoState()
+		static IEnumerator UmoState(bool steel)
 		{
+			if (steel) foreach (Block b in BlockCreator.GetPlacedBlocks().Where(b => b is Block_Foundation && b.GetComponent<UpgradeBlock>() != null)) b.Reinforced = true;
 			float start = Time.realtimeSinceStartup; List<Block> blocks = null; var bare = new List<string>();
 			while (Time.realtimeSinceStartup - start < 20f)
 			{
@@ -241,7 +260,8 @@ namespace DynamicIslands
 				bare = blocks.Where(b => UmoShown(b.gameObject).Count == 0).Select(b => b.GetComponent<UpgradeBlock>().Upgrade.Display).ToList(); if (blocks.Count > 0 && bare.Count == 0) break; yield return new WaitForSeconds(0.25f);
 			}
 			uint print = 2166136261; foreach (string x in blocks.Select(b => b.buildableItem.UniqueName + " " + UmoShown(b.gameObject).Sum(r => UmoMesh(r).vertexCount)).OrderBy(x => x, StringComparer.Ordinal)) foreach (char c in x) print = (print ^ c) * 16777619;
-			bool ok = true; Check(ref ok, blocks.Count > 0 && bare.Count == 0, blocks.Count + " placed upgrades show their models after " + (Time.realtimeSinceStartup - start).ToString("F1") + " s" + (bare.Count > 0 ? ", NOT " + string.Join(", ", bare.ToArray()) : ""));
+			Block[] nets = blocks.Where(b => b is Block_Foundation).ToArray(); if (nets.Length > 0) Log("  (" + nets.Length + " nets, " + nets.Count(b => b.Reinforced) + " reinforced)");
+			bool ok = true; Check(ref ok, nets.All(b => { Mesh w = Traverse.Create(b).Field(b.Reinforced ? "armoredMesh" : "defaultMesh").GetValue<Mesh>(); return w != null && UmoShown(b.gameObject).Any(r => UmoMesh(r) == w); }), "nets as reinforced as they are"); Check(ref ok, blocks.Count > 0 && bare.Count == 0, blocks.Count + " placed upgrades show their models after " + (Time.realtimeSinceStartup - start).ToString("F1") + " s" + (bare.Count > 0 ? ", NOT " + string.Join(", ", bare.ToArray()) : ""));
 			if (ok) Log("PASS: upgrade models state, " + blocks.Count + " blocks, fingerprint " + print.ToString("X8")); else Fail("upgrade models state");
 		}
 
@@ -261,9 +281,9 @@ namespace DynamicIslands
 			Network_Player me = RAPI.GetLocalPlayer(); if (me == null) { Fail("upgrade models wear: in a world"); yield break; } bool ok = true; List<ExtraUpgrades.Upgrade> ups = UmoWornUps(); GearNaked(me); yield return new WaitForSeconds(1f);
 			foreach (ExtraUpgrades.Upgrade u in ups)
 			{
-				bool on = GrWear(me, u.Name, true); yield return new WaitForSeconds(3f); Equipment e = UsEquipment(me, u.Item); int own = 0;
-				if (e != null) foreach (string f in new[] { "remoteModel", "localModel" }) { Transform t = Traverse.Create(e).Field(f).GetValue<Transform>(); if (t != null) own += UmoShown(t.gameObject).Count; }
-				Check(ref ok, on && own > 0, u.Display + ": put on, " + own + " of its own models"); GrWear(me, u.Name, false); yield return new WaitForSeconds(1f);
+				bool on = GrWear(me, u.Name, true); float since = Time.realtimeSinceStartup, took = -1f; Equipment e = UsEquipment(me, u.Item); int own = 0;
+				while (Time.realtimeSinceStartup - since < 3f) { yield return null; own = 0; if (e != null) foreach (string f in new[] { "remoteModel", "localModel" }) { Transform t = Traverse.Create(e).Field(f).GetValue<Transform>(); if (t != null) own += UmoShown(t.gameObject).Count; } if (own > 0 && took < 0f) took = Time.realtimeSinceStartup - since; }
+				Check(ref ok, on && own > 0, u.Display + ": put on, " + own + " of its own models, the first after " + took.ToString("F2") + " s"); GrWear(me, u.Name, false); yield return new WaitForSeconds(1f);
 			}
 			if (ok) Log("PASS: upgrade models wear (" + ups.Count + ")"); else Fail("upgrade models wear");
 		}
