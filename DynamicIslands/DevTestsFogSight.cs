@@ -14,6 +14,13 @@ namespace DynamicIslands
 		[ConsoleCommand(name: "CIFogSight", docs: "Dev, in game (host): Binoculars see through fog (PF9). Checks the factors, the Marine binoculars upgrade and that plan steps count it as binoculars, then in the world: the haze closer, binoculars/telescope/marine further, a fog bank kept, the night lift with Marine binoculars, and Raft's fog back with the option off.")]
 		public static void FogSightCommand(string[] args) { StartTest(FogSightRoutine()); }
 
+		static IEnumerator SeenRoutine(Action<float> result)
+		{
+			yield return new WaitForEndOfFrame();
+			var t = new Texture2D(Screen.width / 2, Screen.height / 2, TextureFormat.RGB24, false); t.ReadPixels(new Rect(Screen.width / 4, Screen.height / 3, t.width, t.height), 0, 0); t.Apply();
+			Color32[] px = t.GetPixels32(); double sum = 0; for (int i = 0; i < px.Length; i += 7) sum += px[i].r + px[i].g + px[i].b; UnityEngine.Object.Destroy(t); result((float)(sum / (px.Length / 7 + 1) / 3.0));
+		}
+
 		static IEnumerator FogSightRoutine()
 		{
 			bool ok = true;
@@ -33,6 +40,8 @@ namespace DynamicIslands
 			yield return new WaitForSeconds(1.5f);
 			if (Camera.main == null || Camera.main.transform.position.y < -0.6f) { Fail("fog sight: the camera is under water"); yield break; }
 			var optionsBefore = new HashSet<string>(WorldOptions.Current);
+			// (how bright the picture really is: the middle of the screen, without the hotbar)
+			float seen = 0f; Func<IEnumerator> look1 = null; look1 = () => SeenRoutine(v => seen = v);
 			try
 			{
 				FogBanks.Reset();
@@ -76,14 +85,14 @@ namespace DynamicIslands
 				SetHour(0.5f);
 				FogSight.TestLook = "binoculars";
 				yield return new WaitForSeconds(2f);
-				float dark = RenderSettings.ambientIntensity;
+				yield return look1(); float dark = seen;
 				FogSight.TestLook = "marine";
 				yield return new WaitForSeconds(1f);
-				float lit = RenderSettings.ambientIntensity;
-				Check(ref ok, FogSight.NightLift > 0.99f && (dark >= FogSight.NightAmbient || lit > dark + 0.05f), "Marine binoculars lighten the night (ambient " + dark.ToString("F2") + " -> " + lit.ToString("F2") + ")");
+				yield return look1(); float lit = seen;
+				Check(ref ok, FogSight.NightLift > 0.99f && lit > dark * 1.7f, "Marine binoculars lighten the night (picture " + dark.ToString("F2") + " -> " + lit.ToString("F2") + ")");
 				FogSight.TestLook = "";
 				yield return new WaitForSeconds(1f);
-				Check(ref ok, FogSight.NightLift == 0f && Mathf.Abs(RenderSettings.ambientIntensity - dark) < 0.05f, "lowered: Raft's own night light (" + RenderSettings.ambientIntensity.ToString("F2") + ")");
+				yield return look1(); Check(ref ok, FogSight.NightLift == 0f && FogSight.Stops == 0f && Mathf.Abs(seen - dark) < dark * 0.3f, "lowered: Raft's own night (" + seen.ToString("F2") + ")");
 
 				// Option off: everything back
 				WorldOptions.Set(optionsBefore);
@@ -93,11 +102,12 @@ namespace DynamicIslands
 
 				// ... but Marine binoculars lighten the night in every world, and by day nothing changes
 				set.Remove(WorldOptions.FogSight); WorldOptions.Set(set); FogSight.TestInstant = true; FogSight.TestLook = "";
-				yield return new WaitForSeconds(1f); float day = RenderSettings.ambientIntensity; FogSight.TestLook = "marine"; yield return new WaitForSeconds(1f);
-				Check(ref ok, Mathf.Abs(RenderSettings.ambientIntensity - day) < 0.05f, "option off, by day: Raft's own light (" + day.ToString("F2") + " -> " + RenderSettings.ambientIntensity.ToString("F2") + ")");
-				SetHour(0.5f); FogSight.TestLook = ""; yield return new WaitForSeconds(2f); dark = RenderSettings.ambientIntensity; Shot("binoculars_night_eyes"); yield return new WaitForSeconds(0.6f);
-				FogSight.TestLook = "marine"; yield return new WaitForSeconds(1f); lit = RenderSettings.ambientIntensity; Shot("binoculars_night_marine"); yield return new WaitForSeconds(0.6f);
-				Check(ref ok, lit > dark * 2f && Mathf.Abs(FogSight.ShownDistance - FogSight.RaftDistance) < 1f, "option off, at night: lighter all the same, Raft's own fog (ambient " + dark.ToString("F2") + " -> " + lit.ToString("F2") + ")");
+				yield return new WaitForSeconds(1f); yield return look1(); float day = seen; FogSight.TestLook = "marine"; yield return new WaitForSeconds(1f); yield return look1();
+				Check(ref ok, FogSight.Stops == 0f && Mathf.Abs(seen - day) < day * 0.15f, "option off, by day: Raft's own light (" + day.ToString("F2") + " -> " + seen.ToString("F2") + ")");
+				SetHour(0.5f); FogSight.TestLook = ""; yield return new WaitForSeconds(2f); yield return look1(); dark = seen; Shot("binoculars_night_eyes"); yield return new WaitForSeconds(0.6f);
+				FogSight.TestLook = "marine"; yield return new WaitForSeconds(1f); yield return look1(); lit = seen; Shot("binoculars_night_marine"); yield return new WaitForSeconds(0.6f);
+				Check(ref ok, lit > dark * 1.7f && Mathf.Abs(FogSight.ShownDistance - FogSight.RaftDistance) < 1f, "option off, at night: lighter all the same, Raft's own fog (picture " + dark.ToString("F2") + " -> " + lit.ToString("F2") + ")");
+				foreach (float h in new[] { 18.5f, 19.5f, 20.5f, 5.5f, 6.5f }) { SetHour(h); yield return new WaitForSeconds(0.7f); Log("  hour " + h + ": sun " + FogSight.Sun.ToString("F2") + ", " + FogSight.Stops.ToString("F1") + " stops brighter"); }
 				FogSight.TestLook = null; SetHour(12f);
 
 				// Raised for real: neither glints nor parts of the upgrade before the eyes, lowered both are back

@@ -3,6 +3,7 @@ using System.Globalization;
 using HarmonyLib;
 using RaftModLoader;
 using UnityEngine;
+using UnityEngine.PostProcessing;
 using UnityEngine.AzureSky;
 
 namespace DynamicIslands.Editor
@@ -12,7 +13,7 @@ namespace DynamicIslands.Editor
 	///   - Normally the sea's haze (Raft's sky fog) comes HazeFactor (~30 %) closer than in Raft.
 	///   - While this player looks through binoculars the fog lies BinocularsFactor (~20 %) further than Raft's own, through the
 	///     telescope (DI_Telescope) TelescopeFactor (~50 %), through Marine binoculars (DI_MarineBinoculars, an extra upgrade)
-	///     MarineFactor. Marine binoculars also lighten the view at dusk and at night (MarineNight: Raft's ambient light lifted).
+	///     MarineFactor. Marine binoculars also lighten the view at dusk and at night, option or not (LendView: the camera's exposure).
 	///   - It multiplies the fog distance Raft's sky has right now (its weather's own fog, and a fog bank's), lent just while
 	///     the sky hands its values to the shaders (FogBanksSkyPatch calls Lend/Return around FogBanks'), so Raft's weather
 	///     blending never sees ours and everything is back when the binoculars are lowered. In a fog bank the haze factor
@@ -24,9 +25,10 @@ namespace DynamicIslands.Editor
 	public static class FogSight
 	{
 		public const float HazeFactor = 0.7f, BinocularsFactor = 1.2f, TelescopeFactor = 1.5f, MarineFactor = 1.8f, Speed = 3f;
-		/// <summary>Raft's ambient light below NightAmbient is dusk or night; Marine binoculars raised lift it to NightLit (by how
-		/// dark it is), the sky's exposure by NightExposure. In every world: the option is only about the fog.</summary>
-		public const float NightAmbient = 1f, NightLit = 2f, NightExposure = 1.8f;
+		/// <summary>Marine binoculars raised at dusk and at night: the whole picture that many stops (EV) brighter at full dark, in
+		/// every world (the option is only about the fog). The camera's own colour grading does it: Raft's ambient light is at
+		/// Unity's most (8) day and night, so lifting that (PF9) never showed.</summary>
+		public const float NightStops = 2.2f, DuskSun = 0.12f, NightSun = -0.08f;
 
 		/// <summary>The factor on Raft's fog distance now (eased), and the one it moves to.</summary>
 		public static float Factor { get; private set; } = 1f;
@@ -43,12 +45,18 @@ namespace DynamicIslands.Editor
 		internal static string TestLook;
 		internal static bool TestInstant;
 
-		static float lentDistance, lentExposure;
+		static float lentDistance;
 		static bool lent;
+		static PostProcessingBehaviour lentView; static PostProcessingProfile lentProfile; static ColorGradingModel.Settings lentGrading; static bool lentGradingOn, lentViewOn;
+		/// <summary>How high Raft's sun stands (1 = overhead, below 0 = set), and how dark that makes it: 0 by day, 1 at night.</summary>
+		internal static float Sun = 1f;
+		public static float Darkness { get { return Mathf.InverseLerp(DuskSun, NightSun, Sun); } }
+		/// <summary>The stops lent to the camera now (tests).</summary>
+		public static float Stops { get; private set; }
 
 		public static bool On { get { return WorldOptions.On(WorldOptions.FogSight); } }
 
-		public static void Reset() { TestLook = null; TestInstant = false; Factor = 1f; Target = 1f; NightLift = 0f; Looking = ""; lent = false; }
+		public static void Reset() { TestLook = null; TestInstant = false; Factor = 1f; Target = 1f; NightLift = 0f; Looking = ""; lent = false; GiveView(); }
 
 		/// <summary>The factor for what is looked through (the option on).</summary>
 		public static float FactorFor(string look)
@@ -103,6 +111,34 @@ namespace DynamicIslands.Editor
 			float step = TestInstant ? 100f : Time.unscaledDeltaTime * Speed;
 			if (On) { Target = FactorFor(Looking); Factor = Mathf.MoveTowards(Factor, Target, step); }
 			NightLift = Mathf.MoveTowards(NightLift, Looking == "marine" ? 1f : 0f, step);
+			LendView(NightLift * Darkness * NightStops);
+		}
+
+		/// <summary>The camera's picture brighter by that many stops; 0 = as Raft has it.</summary>
+		static void LendView(float stops)
+		{
+			if (stops < 0.01f) { GiveView(); return; }
+			Camera cam = Camera.main; PostProcessingBehaviour view = cam != null ? cam.GetComponent<PostProcessingBehaviour>() : null;
+			if (view == null || view.profile == null) { GiveView(); return; }
+			if (view != lentView || view.profile != lentProfile)
+			{
+				GiveView();
+				lentView = view; lentProfile = view.profile; lentGrading = lentProfile.colorGrading.settings; lentGradingOn = lentProfile.colorGrading.enabled; lentViewOn = view.enabled;
+			}
+			ColorGradingModel.Settings g = lentGrading;
+			if (!lentGradingOn) { g = ColorGradingModel.Settings.defaultSettings; g.tonemapping.tonemapper = ColorGradingModel.Tonemapper.None; }
+			g.basic.postExposure += stops;
+			lentProfile.colorGrading.settings = g; lentProfile.colorGrading.enabled = true; if (!view.enabled) view.enabled = true;
+			Stops = stops;
+		}
+
+		/// <summary>The camera's grading back as Raft had it.</summary>
+		static void GiveView()
+		{
+			Stops = 0f;
+			if (lentProfile != null) { lentProfile.colorGrading.settings = lentGrading; lentProfile.colorGrading.enabled = lentGradingOn; }
+			if (lentView != null) lentView.enabled = lentViewOn;
+			lentView = null; lentProfile = null;
 		}
 
 		static bool Underwater
@@ -122,13 +158,10 @@ namespace DynamicIslands.Editor
 			ShownDistance = s.fogDistance;
 			if (Underwater) return;
 			float f = On ? WithBank(Factor, FogBanks.Weight) : 1f;
-			bool dark = NightLift > 0.001f;
-			if (Mathf.Abs(f - 1f) < 0.001f && !dark) return;
+			if (Mathf.Abs(f - 1f) < 0.001f) return;
 			lent = true;
 			lentDistance = s.fogDistance;
-			lentExposure = s.exposure;
 			s.fogDistance = Mathf.Max(1f, s.fogDistance * f);
-			if (dark) s.exposure = s.exposure * Mathf.Lerp(1f, NightExposure, NightLift * Darkness(s));
 			ShownDistance = s.fogDistance;
 		}
 
@@ -138,18 +171,6 @@ namespace DynamicIslands.Editor
 			if (!lent) return;
 			lent = false;
 			s.fogDistance = lentDistance;
-			s.exposure = lentExposure;
-		}
-
-		/// <summary>How dark Raft's light is now: 0 by day, 1 at night (from its ambient intensity).</summary>
-		static float Darkness(AzureSkyController s) { return Mathf.InverseLerp(NightAmbient, NightAmbient * 0.25f, s.ambientIntensity); }
-
-		/// <summary>FogSightNightPatch, after Raft's sky set the ambient light this frame: lifted with Marine binoculars.</summary>
-		internal static void LiftNight(AzureSkyController s)
-		{
-			if (NightLift <= 0.001f) return;
-			float now = RenderSettings.ambientIntensity;
-			if (now < NightAmbient) RenderSettings.ambientIntensity = Mathf.Lerp(now, NightLit, NightLift * Darkness(s));
 		}
 
 		[ConsoleCommand(name: "FogSight", docs: "The world option Binoculars see through fog: FogSight = what this player looks through and the fog now; FogSight test none|binoculars|telescope|marine|auto = look through that on this machine (auto = what the player really does) - tests")]
@@ -163,7 +184,7 @@ namespace DynamicIslands.Editor
 			}
 			Debug.Log("[CUSTOM ISLANDS] Fog sight: " + (On ? "on" : "off") + ", looking " + (Looking == "" ? "with the eyes" : "through " + Looking) +
 				", factor " + Factor.ToString("0.00", CultureInfo.InvariantCulture) + " (to " + Target.ToString("0.00", CultureInfo.InvariantCulture) + ")" +
-				", night lift " + NightLift.ToString("0.00", CultureInfo.InvariantCulture) +
+				", night lift " + NightLift.ToString("0.00", CultureInfo.InvariantCulture) + ", sun " + Sun.ToString("0.00", CultureInfo.InvariantCulture) + ", " + Stops.ToString("0.0", CultureInfo.InvariantCulture) + " stops brighter" +
 				", sky fog distance " + RaftDistance.ToString("0", CultureInfo.InvariantCulture) + " -> " + ShownDistance.ToString("0", CultureInfo.InvariantCulture) +
 				(FogBanks.Weight > 0.001f ? ", in a fog bank (" + FogBanks.Weight.ToString("0.00", CultureInfo.InvariantCulture) + ")" : ""));
 		}
@@ -186,16 +207,10 @@ namespace DynamicIslands.Editor
 		}
 	}
 
-	/// <summary>Marine binoculars lift Raft's ambient light at night (see FogSight).</summary>
+	/// <summary>How high Raft's sun stands (Marine binoculars' night view, FogSight).</summary>
 	[HarmonyPatch(typeof(AzureSkyController), "Update")]
 	static class FogSightNightPatch
 	{
-		static bool warned;
-
-		static void Postfix(AzureSkyController __instance)
-		{
-			try { FogSight.LiftNight(__instance); }
-			catch (Exception e) { if (!warned) { warned = true; Debug.LogWarning("[CUSTOM ISLANDS] Fog sight night light: " + e.Message); } }
-		}
+		static void Postfix(AzureSkyController __instance) { if (__instance.sunTransform != null) FogSight.Sun = -__instance.sunTransform.forward.y; }
 	}
 }
