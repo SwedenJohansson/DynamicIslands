@@ -4889,7 +4889,7 @@ needs one. Take one down and it keeps what it had.
 | | **Amber bell** | your animals on the same floor of the raft come to you | 40 rings |
 | | **Warm nest** | young animals within 4 m grow up twice as fast | 4 young ones a piece |
 | | **Amber balm** (2) | 40 health in a minute, or a sick animal well and full again | used up |
-| Star iron | **Raft magnet** | slowly pulls what floats within 12 m to the raft; one works at a time | 100 things an ingot |
+| Star iron | **Raft magnet** | slowly pulls what floats within 12 m to the raft; one works at a time | 500 things an ingot |
 | | **Repair anvil** | makes a worn tool, weapon or thing you wear like new, for 3 scrap and a metal ingot | 10 repairs an ingot |
 | | **Lightning mast** | put batteries in it: lightning in a storm charges them | 6 strikes an ingot |
 | | **Weather globe** | shows the weather that comes next | 20 days an ingot |

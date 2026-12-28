@@ -30,7 +30,7 @@ namespace DynamicIslands.Editor
 		public static readonly Fuel[] Fuels =
 		{
 			new Fuel("DI_HomingBeacon", "DI_Emerald", "an emerald", 10f, "days", true), new Fuel("DI_MoonLamp", "DI_Moonstone", "a moonstone", 20f, "nights", true), new Fuel("DI_MoonBuoy", "DI_Moonstone", "a moonstone", 20f, "nights", true),
-			new Fuel("DI_SharkSpikes", "DI_Obsidian", "obsidian glass", 4f, "bites", false), new Fuel("DI_WarmNest", "DI_Amber", "amber", 4f, "young", false), new Fuel("DI_RaftMagnet", "DI_StarIronIngot", "a star iron ingot", 100f, "things", false),
+			new Fuel("DI_SharkSpikes", "DI_Obsidian", "obsidian glass", 4f, "bites", false), new Fuel("DI_WarmNest", "DI_Amber", "amber", 4f, "young", false), new Fuel("DI_RaftMagnet", "DI_StarIronIngot", "a star iron ingot", 500f, "things", false),
 			new Fuel("DI_RepairAnvil", "DI_StarIronIngot", "a star iron ingot", 10f, "repairs", false), new Fuel("DI_LightningMast", "DI_StarIronIngot", "a star iron ingot", 6f, "strikes", false), new Fuel("DI_WeatherGlobe", "DI_StarIronIngot", "a star iron ingot", 20f, "days", true),
 			new Fuel("DI_RaftFigurehead", "DI_Emerald", "an emerald", 20f, "bites", false),
 		};
@@ -133,7 +133,7 @@ namespace DynamicIslands.Editor
 			l.Add(Hand(27, "DI_AmberBell", "Amber bell", "OreBell", "DI_Amber 1, CopperIngot 2, Rope 1", 1, 40, "Ring it and your animals on the same floor of the raft come to you."));
 			l.Add(Placed(28, "DI_WarmNest", "Warm nest", "OreNest", new Vector3(0.9f, 0.3f, 0.9f), "DI_Amber 2, Thatch 10, Plank 4, Feather 6", Other, 1, "Young animals within 4 m of it grow up twice as fast. After 4 of them it needs another piece of amber."));
 			l.Add(Hand(29, "DI_AmberBalm", "Amber balm", "OreBalm", "DI_Amber 1, HoneyComb 1, VineGoo 1", 2, 1, "Heals you slowly, 40 health in a minute; or use it on an animal to make it well and full."));
-			l.Add(Placed(30, "DI_RaftMagnet", "Raft magnet", "OreMagnet", new Vector3(0.8f, 1.4f, 0.8f), "DI_StarIronIngot 3, CopperIngot 6, CircuitBoard 2", Other, 1, "Slowly pulls what floats within 12 m to the raft. One works at a time. After 100 things it needs another star iron ingot."));
+			l.Add(Placed(30, "DI_RaftMagnet", "Raft magnet", "OreMagnet", new Vector3(0.8f, 1.4f, 0.8f), "DI_StarIronIngot 3, CopperIngot 6, CircuitBoard 2", Other, 1, "Slowly pulls what floats within 12 m to the raft. One works at a time. After 500 things it needs another star iron ingot."));
 			l.Add(Placed(31, "DI_RepairAnvil", "Repair anvil", "OreAnvil", new Vector3(0.7f, 0.75f, 0.45f), "DI_StarIronIngot 2, MetalIngot 6, Plank 10", Other, 1, "Makes the worn thing in your hand, or the most worn one you wear, like new for 3 scrap and a metal ingot. After 10 repairs it needs another star iron ingot."));
 			l.Add(Placed(32, "DI_LightningMast", "Lightning mast", "OreMast", new Vector3(0.6f, 3.2f, 0.6f), "DI_StarIronIngot 2, CopperIngot 4, CircuitBoard 1, Plank 8", Other, 1, "Put up to two batteries in it: in a storm lightning strikes the mast and charges one each time. After 6 strikes it needs another star iron ingot."));
 			l.Add(Placed(33, "DI_WeatherGlobe", "Weather globe", "OreGlobe", new Vector3(0.4f, 0.5f, 0.4f), "DI_StarIronIngot 1, Glass 4, CopperIngot 2", Way, 1, "Shows the weather that comes next. Works for 20 days, then needs another star iron ingot."));

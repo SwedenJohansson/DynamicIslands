@@ -14,7 +14,7 @@ namespace DynamicIslands
 	/// <summary>Dev tests of the rare ores (RareOres and Ore*.cs): from the sea floor to the worn-out thing.</summary>
 	public static partial class DevTests
 	{
-		[ConsoleCommand(name: "CIOres", docs: "Dev, world 'CI ...' (host): rare ores, one part or more: items, smelt (each raw ore in a real smelter), learn (at Raft's research table), make (Raft's crafting menu, exact cost), hold (hand things used till they are gone), place (all placed things: model, fuel, fed again, taken down and put up), wear, shark, finds (Raft's islands near the raft), clams; by name only: set (after place: gives everything a state to save; with empty: all used up), then CISave, CILoadWorld and loaded; two players: guest (on the joined one, after set empty), state (either one: what it knows)")]
+		[ConsoleCommand(name: "CIOres", docs: "Dev, world 'CI ...' (host): rare ores, one part or more: items, smelt (each raw ore in a real smelter), learn (at Raft's research table), make (Raft's crafting menu, exact cost), hold (hand things used till they are gone), place (all placed things: model, fuel, fed again, taken down and put up), wear, shark, finds (Raft's islands near the raft), clams; by name only: look (after place: pictures), set (after place: gives everything a state to save; with empty: all used up), then CISave, CILoadWorld and loaded; two players: guest (on the joined one, after set empty), state (either one: what it knows)")]
 		public static void OresCommand(string[] args) { StartTest(OresRoutine(args ?? new string[0])); }
 
 		static IEnumerator OresRoutine(string[] args)
@@ -32,6 +32,7 @@ namespace DynamicIslands
 			if (asked("shark")) yield return OreShark(me);
 			if (asked("finds")) yield return OreFindsHere(me);
 			if (asked("clams")) OreClams(me);
+			if (args.Contains("look")) yield return OreLooks(me);
 			if (args.Contains("set")) yield return OreSet(me, args.Contains("empty"));
 			if (args.Contains("loaded")) yield return OreLoaded();
 			if (monsterWrong.Count == 0) Log("PASS: rare ores " + string.Join(" ", args)); else Fail("rare ores: " + string.Join("; ", monsterWrong.ToArray()));
@@ -240,6 +241,23 @@ namespace DynamicIslands
 			KeepAlive(me); OnRaftCommand(); yield return new WaitForSeconds(1.5f); float longer = lost[1] > 0f ? lost[0] / lost[1] : 0f; MonsterCheck(Mathf.Abs(longer - OreWorn.Breath) < 0.03f, "breath lasts x" + longer.ToString("F3") + " with the bracelet"); MonsterCheck(clear && worn >= 7 && worn <= 9 && !OreWorn.SeesClear, "goggles: clear under water " + clear + ", " + worn + " uses in 8 s, off again on the raft " + !OreWorn.SeesClear); foreach (string n in new[] { OreWorn.Bracelet, OreWorn.Goggles }) GrWear(me, n, false);
 		}
 
+		/// <summary>Pictures of all that stands on the raft: each by day, those that shine by night, all together: play_ore_*.jpg.</summary>
+		static IEnumerator OreLooks(Network_Player me)
+		{
+			OnRaftCommand(); yield return null; List<OreBlock> all = OreBlock.All.Where(b => b != null && b.Placed && b.Shown).GroupBy(b => b.Item).Select(g => g.First()).ToList(); Transform pivot = PetBody.Pivot;
+			foreach (string when in new[] { "day", "night" })
+			{
+				AzureSkyHour(when == "day" ? 11f : 23.5f); yield return new WaitForSeconds(1.5f);
+				foreach (OreBlock b in all)
+				{
+					if (when == "night" && !new[] { "DI_HomingBeacon", "DI_EmeraldWindow", "DI_MoonLamp", "DI_MoonPath", "DI_WeatherGlobe" }.Contains(b.Item)) continue;
+					Renderer[] rs = b.GetComponentsInChildren<GearPart>(false).Select(x => x.GetComponent<Renderer>()).Concat(b.GetComponentsInChildren<MeshRenderer>(false)).Where(x => x != null && x.enabled).ToArray(); if (rs.Length == 0) continue; Bounds box = rs[0].bounds; foreach (Renderer x in rs) box.Encapsulate(x.bounds);
+					float far = Mathf.Clamp(box.size.magnitude * 1.25f, 0.9f, 4.5f); Vector3 on = me.transform.position; pictureRides = me.transform; yield return PlayPicture("ore_" + b.Item.Substring(3) + "_" + when, box.center - on + Quaternion.Euler(0f, 35f, 0f) * b.transform.forward * far + Vector3.up * far * 0.4f, box.center - on, 0f); pictureRides = null;
+				}
+				Vector3 mid = Vector3.zero; foreach (OreBlock b in all) mid += b.transform.position / all.Count; Vector3 at = me.transform.position; pictureRides = me.transform; yield return PlayPicture("ore_all_" + when, mid - at + pivot.right * 5.5f + Vector3.up * 3.5f, mid - at, 0f); pictureRides = null;
+			}
+			AzureSkyHour(11f); MonsterCheck(all.Count >= 11, "pictures of " + all.Count + " things");
+		}
 		static string OreFile { get { return System.IO.Path.Combine(Application.persistentDataPath, "ci_ores.txt"); } }
 		static List<string> OreStateLines()
 		{
