@@ -92,11 +92,11 @@ namespace DynamicIslands.Editor
 			running = false;
 		}
 
-		/// <summary>Raft's object of a piece.</summary>
+		/// <summary>Raft's object of a piece: only what shows a model counts (Raft's charger, engine and electric purifier sit in an empty object of the same name).</summary>
 		static Transform NodeOf(GameObject root, Piece p)
 		{
 			if (p.Node == ".") return root.transform;
-			int n = p.Nth; foreach (Transform t in root.GetComponentsInChildren<Transform>(true)) if (t.name == p.Node && t != root.transform && !UpgradeParts.IsPart(t) && n-- == 0) return t;
+			int n = p.Nth; foreach (Transform t in root.GetComponentsInChildren<Transform>(true)) if (t.name == p.Node && t != root.transform && !UpgradeParts.IsPart(t) && (t.GetComponent<MeshRenderer>() != null || t.GetComponent<SkinnedMeshRenderer>() != null) && n-- == 0) return t;
 			return null;
 		}
 
@@ -104,10 +104,35 @@ namespace DynamicIslands.Editor
 		{
 			for (int i = 0; i < s.Pieces.Length; i++)
 			{
-				string key = s.Key + "|" + i; if (s.Pieces[i].Bent || rest.ContainsKey(key)) continue;
+				string key = s.Key + "|" + i; if (rest.ContainsKey(key) || bends.ContainsKey(key)) continue;
 				Transform t = NodeOf(root, s.Pieces[i]); if (t == null) { Warn(s.Key + ": no " + s.Pieces[i].Node + " in " + root.name); continue; }
+				if (s.Pieces[i].Bent) { if (s.Pieces[i].Posed || root.GetComponent<Block>() != null) LearnBend(root, t.GetComponent<SkinnedMeshRenderer>(), key); continue; }
 				rest[key] = t.worldToLocalMatrix * root.transform.localToWorldMatrix;
 			}
+		}
+
+		/// <summary>Where Raft's bones carry the points of a bent mesh while a block stands still, bone by bone: the mesh may lie turned, moved or far bigger in its file (its battery charger, its engine). What is worn or held is sculpted where the mesh has it, except where the list says ~^ (the bow, whose mesh is tiny).</summary>
+		static readonly Dictionary<string, Dictionary<string, Matrix4x4>> bends = new Dictionary<string, Dictionary<string, Matrix4x4>>();
+		static void LearnBend(GameObject root, SkinnedMeshRenderer k, string key)
+		{
+			if (k == null || k.sharedMesh == null) return; Matrix4x4[] bind = k.sharedMesh.bindposes; Transform[] bones = k.bones; var at = new Dictionary<string, Matrix4x4>();
+			for (int i = 0; i < bones.Length && i < bind.Length; i++) if (bones[i] != null) at[bones[i].name] = root.transform.worldToLocalMatrix * bones[i].localToWorldMatrix * bind[i];
+			if (at.Count > 0) bends[key] = at;
+		}
+
+		/// <summary>Our points put where that mesh has them, so Raft's bones bring them back to where they were sculpted.</summary>
+		static void IntoMesh(Mesh m, MonsterShape s, Transform[] bones, int[] no, Dictionary<string, Matrix4x4> at)
+		{
+			int n = s.Points.Length; var points = new Vector3[n]; var normals = new Vector3[n]; var tangents = new Vector4[n]; Matrix4x4 one;
+			for (int v = 0; v < n; v++)
+			{
+				Matrix4x4 sum = Matrix4x4.zero; float all = 0f;
+				for (int k = 0; k < 4; k++) { float w = s.Weights[4 * v + k]; Transform b = bones[no[s.Bones[4 * v + k]]]; if (w <= 0f || b == null || !at.TryGetValue(b.name, out one)) continue; all += w; for (int e = 0; e < 16; e++) sum[e] += w * one[e]; }
+				if (all <= 0f) sum = Matrix4x4.identity; else for (int e = 0; e < 16; e++) sum[e] /= all;
+				Matrix4x4 back = sum.inverse; points[v] = back.MultiplyPoint3x4(s.Points[v]); normals[v] = sum.transpose.MultiplyVector(s.Normals[v]).normalized;
+				Vector3 a = back.MultiplyVector(new Vector3(s.Tangents[4 * v], s.Tangents[4 * v + 1], s.Tangents[4 * v + 2])).normalized; tangents[v] = new Vector4(a.x, a.y, a.z, s.Tangents[4 * v + 3]);
+			}
+			m.vertices = points; m.normals = normals; m.tangents = tangents; m.RecalculateBounds();
 		}
 
 		static void Swap(GameObject root, Spec s, bool keep)
@@ -217,14 +242,14 @@ namespace DynamicIslands.Editor
 		/// <summary>A whole model that follows the bones of one Raft bends: our joints carry their names. (The hand model and the one others see may number them differently: a mesh for each.)</summary>
 		static Mesh Bent(MonsterLooks.Look l, Piece p, SkinnedMeshRenderer on, string key)
 		{
-			if (on.sharedMesh == null) return null; key += "|" + on.sharedMesh.GetInstanceID(); Mesh m; if (meshes.TryGetValue(key, out m) && m != null) return m;
+			Dictionary<string, Matrix4x4> at; bends.TryGetValue(key, out at); if (on.sharedMesh == null) return null; key += "|" + on.sharedMesh.GetInstanceID(); Mesh m; if (meshes.TryGetValue(key, out m) && m != null) return m;
 			MonsterShape s = l.Shape; Transform[] bones = on.bones; int[] no = s.Joints.Select(j => Array.FindIndex(bones, b => b != null && b.name == j)).ToArray(); int any = no.FirstOrDefault(x => x >= 0);
 			for (int i = 0; i < no.Length; i++) if (no[i] < 0) { if (s.Joints[i] != "root") Warn(l.Name + ": Raft's " + on.name + " has no bone " + s.Joints[i]); int up = s.Parents[i]; no[i] = up >= 0 && up < i ? no[up] : any; }
 			m = UnityEngine.Object.Instantiate(l.Mesh); m.name = MeshName + l.Name + "/" + on.name; m.hideFlags = HideFlags.DontUnloadUnusedAsset; var w = new BoneWeight[s.Points.Length];
 			for (int v = 0; v < w.Length; v++) w[v] = new BoneWeight { boneIndex0 = no[s.Bones[4 * v]], boneIndex1 = no[s.Bones[4 * v + 1]], boneIndex2 = no[s.Bones[4 * v + 2]], boneIndex3 = no[s.Bones[4 * v + 3]], weight0 = s.Weights[4 * v], weight1 = s.Weights[4 * v + 1], weight2 = s.Weights[4 * v + 2], weight3 = s.Weights[4 * v + 3] };
-			m.boneWeights = w; m.bindposes = on.sharedMesh.bindposes;
+			m.boneWeights = w; m.bindposes = on.sharedMesh.bindposes; if (at != null) IntoMesh(m, s, bones, no, at);
 			if (p.Groups.Length > 0) { var mine = new HashSet<int>(p.Groups.SelectMany(g => g.Joints).Select(j => Array.IndexOf(s.Joints, j))); var tris = new List<int>(); for (int t = 0; t < s.Triangles.Length; t += 3) if (mine.Contains(Most(s, s.Triangles[t]))) { tris.Add(s.Triangles[t]); tris.Add(s.Triangles[t + 1]); tris.Add(s.Triangles[t + 2]); } m.SetTriangles(tris, 0); }
-			 meshes[key] = m; return m;
+			meshes[key] = m; return m;
 		}
 	}
 

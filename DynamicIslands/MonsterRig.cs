@@ -19,7 +19,7 @@ namespace DynamicIslands.Editor
 		{
 			using (var r = new BinaryReader(s))
 			{
-				if (r.ReadByte() != 1) throw new InvalidDataException("not a monster file this version knows");
+				int kind = r.ReadByte(); if (kind != 1 && kind != 2) throw new InvalidDataException("not a monster file this version knows");
 				var m = new MonsterShape(); int n = r.ReadByte();
 				m.Joints = new string[n]; m.Parents = new int[n]; m.Binds = new Vector3[n];
 				for (int i = 0; i < n; i++)
@@ -30,6 +30,7 @@ namespace DynamicIslands.Editor
 				int c = r.ReadUInt16();
 				m.Min = new Vector3(r.ReadSingle(), r.ReadSingle(), r.ReadSingle()); m.Size = new Vector3(r.ReadSingle(), r.ReadSingle(), r.ReadSingle());
 				m.Points = new Vector3[c]; m.Normals = new Vector3[c]; m.Tangents = new float[4 * c]; m.Uv = new float[2 * c]; m.Bones = new byte[4 * c]; m.Weights = new float[4 * c];
+				if (kind == 2) { m.Read2(r, c); return m; }
 				for (int a = 0; a < 3; a++)
 				{
 					ushort u = 0; float lo = m.Min[a], k = m.Size[a] / 65535f;
@@ -49,6 +50,34 @@ namespace DynamicIslands.Editor
 				for (int i = 0; i < m.Triangles.Length; i++) m.Triangles[i] = p += r.ReadInt16();
 				return m;
 			}
+		}
+
+		/// <summary>The second kind of file (the upgrades' models, tools/monsters Bake.Tight): neighbours follow each other, numbers as steps with low and high bytes apart, normals in two bytes, tangents in one.</summary>
+		void Read2(BinaryReader r, int c)
+		{
+			for (int a = 0; a < 3; a++) { int[] q = Steps(r, c); float k = Size[a] / 16383f; for (int i = 0; i < c; i++) Points[i][a] = Min[a] + k * q[i]; }
+			for (int a = 0; a < 2; a++) { int[] q = Steps(r, c); for (int i = 0; i < c; i++) Uv[2 * i + a] = q[i] / 8191f; }
+			byte[] nx = r.ReadBytes(c), ny = r.ReadBytes(c), turn = r.ReadBytes(c); byte x = 0, y = 0;
+			for (int i = 0; i < c; i++)
+			{
+				x += nx[i]; y += ny[i]; Vector3 n = Unfold(x / 127f - 1f, y / 127f - 1f), a = Vector3.Cross(n, Mathf.Abs(n.y) < .9f ? new Vector3(0f, 1f, 0f) : new Vector3(1f, 0f, 0f)).normalized, b = Vector3.Cross(n, a);
+				float g = (turn[i] >> 1) / 128f * 2f * Mathf.PI; Vector3 t = a * Mathf.Cos(g) + b * Mathf.Sin(g); Normals[i] = n; Tangents[4 * i] = t.x; Tangents[4 * i + 1] = t.y; Tangents[4 * i + 2] = t.z; Tangents[4 * i + 3] = (turn[i] & 1) == 1 ? -1f : 1f;
+			}
+			for (int k = 0; k < 4; k++) { byte[] q = r.ReadBytes(c); for (int i = 0; i < c; i++) Bones[4 * i + k] = q[i]; }
+			for (int k = 0; k < 4; k++) { byte[] q = r.ReadBytes(c); for (int i = 0; i < c; i++) Weights[4 * i + k] = q[i]; }
+			for (int i = 0; i < c; i++) { float sum = Mathf.Max(1f, Weights[4 * i] + Weights[4 * i + 1] + Weights[4 * i + 2] + Weights[4 * i + 3]); for (int k = 0; k < 4; k++) Weights[4 * i + k] /= sum; }
+			int count = r.ReadInt32(), next = 0; byte[] lo = r.ReadBytes(count), hi = r.ReadBytes(count); Triangles = new int[count];
+			for (int i = 0; i < count; i++) { int d = lo[i] | hi[i] << 8; Triangles[i] = next - d; if (d == 0) next++; }
+		}
+
+		static int[] Steps(BinaryReader r, int c)
+		{
+			byte[] lo = r.ReadBytes(c), hi = r.ReadBytes(c); var q = new int[c]; int at = 0; for (int i = 0; i < c; i++) { int z = lo[i] | hi[i] << 8; q[i] = at += (z >> 1) ^ -(z & 1); } return q;
+		}
+
+		static Vector3 Unfold(float x, float y)
+		{
+			float z = 1f - Mathf.Abs(x) - Mathf.Abs(y); if (z < 0f) { float a = (1f - Mathf.Abs(y)) * (x < 0f ? -1f : 1f), b = (1f - Mathf.Abs(x)) * (y < 0f ? -1f : 1f); x = a; y = b; } return new Vector3(x, y, z).normalized;
 		}
 	}
 

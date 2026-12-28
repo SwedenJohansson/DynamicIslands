@@ -13,7 +13,7 @@ namespace DynamicIslands.Editor
 	/// A line: "Model[+]: node=joint[+joint][@x,y,z[/rx,ry,rz[/size]]][&joint...]; ...; -node; view x,y,z"
 	///   node: an object of Raft's block or hand model, "." its root, "name#1" the second of that name; joint: the piece of ours
 	///   shown there, sculpted where it belongs in the whole model, or moved by @ (more of them, moved otherwise, after &); "node~": a model Raft bends, ours follows the
-	///   same bones (our joints carry their names); "-node": not shown at all; view: where the icon is seen from.
+	///   same bones (our joints carry their names) and is sculpted where Raft's mesh has it, "node~^" where it stands when still; "-node": not shown at all; view: where the icon is seen from.
 	///   "Model+" has a see-through second model (ModelClear) with the same joints: glass.
 	/// The key is the item's name, or "name@Raft's model" where Raft has several (floor, wall, ceiling).
 	/// </summary>
@@ -22,7 +22,7 @@ namespace DynamicIslands.Editor
 		public sealed class Piece
 		{
 			/// <summary>Raft's object, and which of those with this name.</summary>
-			public string Node; public int Nth; public bool Bent; public Group[] Groups = new Group[0];
+			public string Node; public int Nth; public bool Bent, Posed; public Group[] Groups = new Group[0];
 		}
 
 		/// <summary>What of ours is shown there, and how far it is moved, turned (degrees) and scaled from where it was sculpted.</summary>
@@ -77,6 +77,24 @@ namespace DynamicIslands.Editor
 			{ "DI_SpringAnchor", "UpSpringAnchor: model (anchor stand)=stand; model (anchor stand handle)=wheel; model (anchor)=anchor; view .8,.35,1" },
 			{ "DI_WinchAnchor", "UpWinchAnchor: model (anchor stand)=stand; model (anchor stand handle)=crank; model (anchor)=anchor; view .8,.3,1" },
 			{ "DI_StormSail", "UpStormSail: Sail_Base=base; Sail_Sail~=Root+BottomSail+MiddleSail; view .5,.15,1" },
+			{ "DI_QuickGrill@Placeable_CookingStand_Food_One_Floor", "UpQuickGrill: model=floor" },
+			{ "DI_QuickGrill@Placeable_CookingStand_Food_One_Wall", "UpQuickGrill: model=wall@-3,0,0; view -.55,.3,-1" },
+			{ "DI_InductionGrill", "UpInductionGrill: ElectricGrill=body" },
+			{ "DI_TitaniumGrill", "UpTitaniumGrill: Bottom=bottom; Shaft=shaft; Top=lid; view -.8,.45,-.8" },
+			{ "DI_BlastFurnace", "UpBlastFurnace: model=body" },
+			{ "DI_ArcFurnace", "UpArcFurnace: Smelter2=body; Hatch=hatch; Hatch#1=hatch@1.306,0,0; Hatch#2=hatch@.653,0,0" },
+			{ "DI_SteelPot", "UpSteelPot: CookingPot_Bench=bench; CookingPot_Lid=lid; view -1,.45,.6" },
+			{ "DI_FastJuicer", "UpFastJuicer: Juicer_Bench=bench; Juicer_Container=container; Juicer_Motor=motor; Juicer_Propeller=prop; view -1,.4,.7" },
+			{ "DI_FastRecycler", "UpFastRecycler: Recycler=body; Recycler_CogWheels=gears; Recycler_Flap=flap; Recycler_Smasher=press; view -1,.45,.7" },
+			{ "DI_RapidCharger", "UpRapidCharger: BatteryCharger~=Root+Cylinder1+Cylinder2+ExhaustPipes+Wheel1+Wheel2+Arm; view -.9,.45,-1" },
+			{ "DI_FastRefiner", "UpFastRefiner: BiofuelExtractor=body; view -.6,.5,1" },
+			{ "DI_IndustrialRefiner", "UpIndustrialRefiner: BiofuelExtractor2=body; BiofuelExtractor2_Hose=hose; BiofuelExtractor2_Latch=door; BiofuelExtractor2Socket=socket; view .35,.4,1" },
+			{ "DI_QuickPurifier", "UpQuickPurifier: Purifier1.001=body; view 1,.45,-.7" },
+			{ "DI_RapidPurifier", "UpRapidPurifier: model_wood=body; view .7,.55,1" },
+			{ "DI_TwinPumpPurifier", "UpTwinPumpPurifier: ElectricPurifier~=Root+Tube1+Tube2+Tube3+Tube4+Tube5+Vaccum+Hose1+Hose2+Hose3+Hose4+TubeEnd; view -.3,.35,1" },
+			{ "DI_TurboEngine", "UpTurboEngine: Engine~=Bone+Barrel+Exhaust1+Exhaust2+Exhaust3; EngineLeverOnOff=onoff; EngineLeverDirection=direction; EngineWheel=wheel; view 1,.35,.75" },
+			{ "DI_LargeWindTurbine", "UpLargeWindTurbine: Windmill=tower; WindMill_Top=top; WindMill_Blades=blades; view .6,.12,1" },
+			{ "DI_UpgradeResearchTable", "UpUpgradeResearchTable: Table=table; view -1,.45,.6" },
 		};
 
 		static readonly Dictionary<string, Spec> read = new Dictionary<string, Spec>();
@@ -102,6 +120,7 @@ namespace DynamicIslands.Editor
 				if (part[0] == '-') { hide.Add(part.Substring(1)); continue; }
 				if (part.StartsWith("view ", StringComparison.Ordinal)) { r.View = Nums(part.Substring(5)); continue; }
 				string[] w = part.Split('='); var p = new Piece { Node = w[0].Trim() };
+				if (p.Node.EndsWith("~^", StringComparison.Ordinal)) { p.Posed = true; p.Node = p.Node.TrimEnd('^'); }
 				if (p.Node.EndsWith("~", StringComparison.Ordinal)) { p.Bent = true; p.Node = p.Node.TrimEnd('~'); }
 				int n = p.Node.LastIndexOf('#'); if (n > 0) { p.Nth = int.Parse(p.Node.Substring(n + 1)); p.Node = p.Node.Substring(0, n); }
 				if (w.Length > 1) p.Groups = w[1].Split('&').Select(k =>
