@@ -169,7 +169,7 @@ namespace DynamicIslands.Editor
 			for (int i = 0; i < s.Pieces.Length; i++)
 			{
 				Piece p = s.Pieces[i]; Transform t = NodeOf(root, p); if (t == null) continue; string key = s.Key + "|" + i;
-				Renderer r = p.Bent ? (Renderer)t.GetComponent<SkinnedMeshRenderer>() : t.GetComponent<MeshRenderer>(); if (r == null) { Warn(s.Key + ": " + p.Node + " shows nothing"); continue; }
+				Renderer r = p.Bent ? (Renderer)t.GetComponent<SkinnedMeshRenderer>() : t.GetComponent<MeshRenderer>(); if (r == null) { if (p.Node != ".") Warn(s.Key + ": " + p.Node + " shows nothing"); continue; } // (a head light on yourself is only its light)
 				done.Add(r); if (Shows(r)) continue;
 				if (was != null) was.Add(new Was { R = r, Mesh = MeshOf(r), Materials = r.sharedMaterials });
 				if (p.Bent) { var k = (SkinnedMeshRenderer)r; Mesh m = Bent(l, p, k, key); if (m == null) continue; k.sharedMesh = m; }

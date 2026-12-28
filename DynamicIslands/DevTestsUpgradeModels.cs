@@ -275,14 +275,14 @@ namespace DynamicIslands
 			return r;
 		}
 
-		/// <summary>Every worn upgrade put on for real, 3 s each, and taken off again.</summary>
+		/// <summary>Every worn upgrade put on for real, 5 s each (a busy computer took 3 s to unpack one), and taken off again.</summary>
 		static IEnumerator UmoWear()
 		{
 			Network_Player me = RAPI.GetLocalPlayer(); if (me == null) { Fail("upgrade models wear: in a world"); yield break; } bool ok = true; List<ExtraUpgrades.Upgrade> ups = UmoWornUps(); GearNaked(me); yield return new WaitForSeconds(1f);
 			foreach (ExtraUpgrades.Upgrade u in ups)
 			{
 				bool on = GrWear(me, u.Name, true); float since = Time.realtimeSinceStartup, took = -1f; Equipment e = UsEquipment(me, u.Item); int own = 0;
-				while (Time.realtimeSinceStartup - since < 3f) { yield return null; own = 0; if (e != null) foreach (string f in new[] { "remoteModel", "localModel" }) { Transform t = Traverse.Create(e).Field(f).GetValue<Transform>(); if (t != null) own += UmoShown(t.gameObject).Count; } if (own > 0 && took < 0f) took = Time.realtimeSinceStartup - since; }
+				while (Time.realtimeSinceStartup - since < 5f) { yield return null; own = 0; if (e != null) foreach (string f in new[] { "remoteModel", "localModel" }) { Transform t = Traverse.Create(e).Field(f).GetValue<Transform>(); if (t != null) own += UmoShown(t.gameObject).Count; } if (own > 0 && took < 0f) took = Time.realtimeSinceStartup - since; }
 				Check(ref ok, on && own > 0, u.Display + ": put on, " + own + " of its own models, the first after " + took.ToString("F2") + " s"); GrWear(me, u.Name, false); yield return new WaitForSeconds(1f);
 			}
 			if (ok) Log("PASS: upgrade models wear (" + ups.Count + ")"); else Fail("upgrade models wear");
@@ -292,7 +292,7 @@ namespace DynamicIslands
 		{
 			Network_Player me = RAPI.GetLocalPlayer(), other = me != null ? me.Network.remoteUsers.Values.FirstOrDefault(p => p != null && p != me) : null; if (other == null) { Fail("upgrade models watch: nobody else here"); yield break; }
 			bool ok = true; List<ExtraUpgrades.Upgrade> ups = UmoWornUps(); var seen = new Dictionary<string, float>(); var ours = new Dictionary<string, float>(); float start = Time.realtimeSinceStartup, last = start;
-			while (ours.Count < ups.Count && Time.realtimeSinceStartup - start < 100f && Time.realtimeSinceStartup - last < (seen.Count == 0 ? 40f : 14f))
+			while (ours.Count < ups.Count && Time.realtimeSinceStartup - start < 120f && Time.realtimeSinceStartup - last < (seen.Count == 0 ? 40f : 14f))
 			{
 				foreach (ExtraUpgrades.Upgrade u in ups)
 				{

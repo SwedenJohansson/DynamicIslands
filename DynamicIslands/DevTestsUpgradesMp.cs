@@ -168,7 +168,9 @@ namespace DynamicIslands
 				Vector3 mid = Vector3.zero;
 				Func<List<Block>> floors = () => StormSeas.Foundations().Where(b => b != null).ToList();
 				foreach (Block b in floors()) mid += b.transform.localPosition / floors().Count;
-				Func<List<Block>> outer = () => floors().OrderByDescending(b => (b.transform.localPosition - mid).sqrMagnitude).ToList();
+				// (one with nothing on it or over it first: under a food tray or a net an axe can't count)
+				Func<Block, bool> covered = f => BlockCreator.GetPlacedBlocks().Any(x => x != null && x != f && !(x is Block_Foundation) && Mathf.Abs(x.transform.localPosition.x - f.transform.localPosition.x) < 1.6f && Mathf.Abs(x.transform.localPosition.z - f.transform.localPosition.z) < 1.6f);
+				Func<List<Block>> outer = () => floors().OrderBy(b => covered(b) ? 1 : 0).ThenByDescending(b => (b.transform.localPosition - mid).sqrMagnitude).ToList();
 				PlayerMove.To(player, outer().Last().transform.position + Vector3.up * 1.2f);
 
 				var not = new List<string>();
@@ -219,6 +221,7 @@ namespace DynamicIslands
 					float took = Time.realtimeSinceStartup - t0;
 					if (!times.ContainsKey(item)) times[item] = new List<float>();
 					times[item].Add(took);
+					if (counted < 0f) Log("  " + item + " never counted; before it: " + string.Join(", ", Physics.RaycastAll(player.CameraTransform.position, player.CameraTransform.forward, 6f).OrderBy(h => h.distance).Take(5).Select(h => { Block hb = h.collider.GetComponentInParent<Block>(); return h.collider.name + " (" + LayerMask.LayerToName(h.collider.gameObject.layer) + ", " + h.distance.ToString("F1") + " m" + (hb != null ? ", " + (hb == floor ? "THE floor" : hb.name) : "") + ")"; }).ToArray()));
 					Log("  " + item + ": timer from " + counted.ToString("F2") + " s, back to 0 at " + hit.ToString("F2") + " s (" + again + " times before that), floor gone at " + took.ToString("F2") + " s, longest frame " + (longest * 1000f).ToString("F0") + " ms");
 					CuSet(false);
 					yield return CuWait(0.5f);
