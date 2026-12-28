@@ -2334,9 +2334,20 @@ namespace DynamicIslands
 				if (pc == null) return "";
 				Camera cam = Camera.main;
 				return "type=" + pc.controllerType + " sub=" + pc.SubmersionState + " ground=" + (pc.controller != null && pc.controller.isGrounded ? 1 : 0) + " up=" + pc.externalVelocity.y.ToString("F1", System.Globalization.CultureInfo.InvariantCulture) +
-					" cam=" + (cam != null ? cam.transform.position.y.ToString("F1", System.Globalization.CultureInfo.InvariantCulture) : "-");
+					" cam=" + (cam != null ? cam.transform.position.y.ToString("F1", System.Globalization.CultureInfo.InvariantCulture) : "-") + IslandState(pl.transform.position);
 			}
 			catch (Exception e) { return "state:" + e.GetType().Name; }
+		}
+
+		/// <summary>The nearest custom island's own place and turn, where the world's list says it is, and the raft's.</summary>
+		static string IslandState(Vector3 at)
+		{
+			IslandWorldState.Entry e = IslandWorldState.Islands.Where(i => i.Root != null).OrderBy(i => Flat(i.Root.transform.position - at).sqrMagnitude).FirstOrDefault();
+			Raft raft = ComponentManager<Raft>.Value;
+			string r = raft != null ? " raft=" + raft.transform.position.ToString("F0") + "/" + raft.transform.eulerAngles.ToString("F0") : "";
+			if (e == null) return r;
+			Transform t = e.Root.transform;
+			return " isle=" + t.position.ToString("F1") + "/" + t.eulerAngles.ToString("F0") + (t.parent != null ? " in " + t.parent.name : "") + " list=" + e.Position.ToString("F1") + r;
 		}
 
 		/// <summary>12-28: player 2 went 10-60 m up and down on islands 7-9 and 13 of the storyline. Each frame the player goes more
