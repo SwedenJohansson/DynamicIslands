@@ -508,7 +508,9 @@ namespace DynamicIslands.Editor
 			}
 			Terrain land = Land();
 			groundLook = GroundLook(land);
+			var watch = System.Diagnostics.Stopwatch.StartNew();
 			Mesh mesh = BuildMesh(land);
+			long made = watch.ElapsedMilliseconds;
 			GameObject rock = rockT != null ? rockT.gameObject : null;
 			if (rock == null)
 			{
@@ -525,10 +527,12 @@ namespace DynamicIslands.Editor
 			mc.sharedMesh = null;
 			mc.sharedMesh = mesh;
 			mc.enabled = true;
+			long hit = watch.ElapsedMilliseconds;
 			mr.shadowCastingMode = ShadowCastingMode.TwoSided;
 			mr.receiveShadows = true;
 			skinLand = land;
 			Skin(mr, land);
+			if (watch.ElapsedMilliseconds > 100) Debug.Log("[CUSTOM ISLANDS] Dug tunnel of " + PointCount + " points: rock " + made + " ms, collider " + (hit - made) + " ms, look " + (watch.ElapsedMilliseconds - hit) + " ms");
 			if (RockMaterial() == rockFallback && !rockLoading && !PlaceableCatalog.IsLoaded(CaveTool.Tunnel) && PlaceableCatalog.IsIndexed(CaveTool.Tunnel))
 				StartCoroutine(LoadRock());
 		}
@@ -833,17 +837,37 @@ namespace DynamicIslands.Editor
 				if (world)
 				{
 					topRect = TopRect(mesh, Openings, land);
-					bakedLimit = ReadLimit();
-					ground = BakedGround(land, topRect, ref bakedTop, true);
+					ground = land.terrainData.terrainLayers.Length > 0 ? bakedTop ?? mr.sharedMaterials[0] : null;
 					if (ground == null) { if (!toldDeferred) Debug.Log("[CUSTOM ISLANDS] Dug tunnel's rim: the ground has no layers to bake; its top stays rock"); toldDeferred = true; return; }
 				}
 				Material[] mats = mr.sharedMaterials;
 				mr.sharedMaterials = new[] { mats[0], mats[1], ground };
-				if (world) LayTop(mr, ground);
-				RimTop = world ? "the ground's baked (" + ground.shader.name + ", " + bakedTop.mainTexture.width + "x" + bakedTop.mainTexture.height + ", " + BakedLook(bakedTop) + ")" : "the ground's own (" + ground.shader.name + ")";
+				if (world && bakedTop != null) LayTop(mr, bakedTop);
+				if (world) BakeTop(land);
+				RimTop = world ? "the ground's, being baked" : "the ground's own (" + ground.shader.name + ")";
 				Dressed(land);
 			}
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Dug tunnel's rim: " + e.Message); }
+		}
+
+		/// <summary>In a world: the rim's top gets the ground's look as soon as it is baked, beside the game.</summary>
+		void BakeTop(Terrain land)
+		{
+			BakeLater(this, land, topRect, true, b =>
+			{
+				Transform r = transform.Find(RockName);
+				MeshRenderer mr = r != null ? r.GetComponent<MeshRenderer>() : null;
+				Material[] mats = mr != null ? mr.sharedMaterials : null;
+				if (mats == null || mats.Length < 3) { if (b != null) b.DropTextures(); return; }
+				if (b == null) { if (bakedTop == null) RimTop = ""; return; } // (it stays rock)
+				bakedLimit = b.Limit;
+				mats[2] = Finish(b, ref bakedTop);
+				if (mats[2] == null) { RimTop = ""; return; }
+				mr.sharedMaterials = mats;
+				LayTop(mr, bakedTop);
+				RimTop = "the ground's baked (" + bakedTop.shader.name + ", " + bakedTop.mainTexture.width + "x" + bakedTop.mainTexture.height + ", " + BakedLook(bakedTop) + ")";
+				Dressed(land);
+			});
 		}
 
 		/// <summary>Moves the rim's faces (part 1) to a third part of their own, with their own corners, and lays those corners
@@ -1193,99 +1217,309 @@ namespace DynamicIslands.Editor
 		/// </summary>
 		internal static Material BakedGround(Terrain land, Rect r, ref Material mat, bool normals = false)
 		{
-			TerrainData td = land != null ? land.terrainData : null;
-			TerrainLayer[] layers = td != null ? td.terrainLayers : null;
-			if (layers == null || layers.Length == 0 || r.width <= 0f || r.height <= 0f) return null;
-			Vector3 size = td.size;
-			int tw = Mathf.Clamp(Mathf.CeilToInt(r.width * size.x * BakePerMetre), 16, BakeMax), th = Mathf.Clamp(Mathf.CeilToInt(r.height * size.z * BakePerMetre), 16, BakeMax);
-			int ar = td.alphamapResolution;
-			int ax0 = Mathf.Clamp(Mathf.FloorToInt(r.xMin * ar - 1f), 0, ar - 1), az0 = Mathf.Clamp(Mathf.FloorToInt(r.yMin * ar - 1f), 0, ar - 1);
-			int ax1 = Mathf.Clamp(Mathf.CeilToInt(r.xMax * ar + 1f), ax0 + 1, ar), az1 = Mathf.Clamp(Mathf.CeilToInt(r.yMax * ar + 1f), az0 + 1, ar);
-			float[,,] w = td.GetAlphamaps(ax0, az0, ax1 - ax0, az1 - az0);
-			int nl = Mathf.Min(layers.Length, w.GetLength(2));
-			var pix = new Color32[nl][];
-			var pw = new int[nl];
-			var ph = new int[nl];
-			// (the layers' normal maps, read as stored - not as colours)
-			var npix = new Color32[nl][];
-			var nw = new int[nl];
-			var nh = new int[nl];
-			bool anyNormal = false;
-			// (the bumped look's shader; without it - Raft's build has none - the normal maps' relief is baked into the colour)
-			// (MF1, 11-24: first the ground's own terrain shader, the baked mix its one layer - lit pixel by pixel through the baked
-			// normal map as the ground is through its layers' - TerrainLit)
-			Shader terrainLit = normals && (TestLook == 0 || TestLook == 5) ? TerrainLit(land) : null;
-			Shader bumped = !normals || terrainLit != null ? null : TestLook == 1 ? Shader.Find("Standard") : TestLook == 2 ? null : BumpedShader();
-			for (int l = 0; l < nl; l++)
+			Bake b = Bake.Begin(land, r, normals);
+			if (b == null) return null;
+			for (int l = 0; l < b.Layers.Length; l++) { b.ReadLayer(l, false); b.ReadLayer(l, true); }
+			b.MixNow();
+			return Finish(b, ref mat);
+		}
+
+		/// <summary>
+		/// One bake of BakedGround: what it needs is taken from Unity first (Begin, ReadLayer), then the pixels are mixed from
+		/// plain arrays, which any thread can do (12-25: a dug mouth's 2048 x 2048 pixels took 6-13 s, the game standing still, for
+		/// every tunnel of an island near the raft - and again for each tunnel that another one joined).
+		/// </summary>
+		internal sealed class Bake
+		{
+			internal struct Layer { public bool Used, HasNormal; public Texture Diffuse, Normal; public Vector2 Offset, Tile; public float Smooth, Metallic, NormalScale; public Color32[] Pix, NPix; public int W, H, NW, NH; }
+
+			public Rect R;
+			public Vector3 Size;
+			public int W, H, Ar, Ax0, Az0, Wx, Wz, Limit;
+			/// <summary>The splat map's weights there: z, x, layer.</summary>
+			public float[] Weights;
+			public Layer[] Layers;
+			public bool AnyNormal;
+			public Shader Lit, Bumped;
+			public Color32[] Out, Nrm;
+			public double Metal, MetalW;
+			public Texture Tex, NTex;
+			/// <summary>Set from outside: the result isn't wanted any more.</summary>
+			public volatile bool Stop;
+			public volatile Exception Error;
+			int next, left;
+			public bool Done { get { return System.Threading.Volatile.Read(ref left) == 0; } }
+
+			/// <summary>Null when the ground has no layers.</summary>
+			internal static Bake Begin(Terrain land, Rect r, bool normals)
 			{
-				TerrainLayer tl = layers[l];
-				Texture d = tl != null ? tl.diffuseTexture : null;
-				if (d == null) continue;
-				int want = Mathf.Clamp(Mathf.NextPowerOfTwo(Mathf.CeilToInt(Mathf.Max(tl.tileSize.x, tl.tileSize.y) * BakePerMetre)), 32, Mathf.Min(BakeMax, Mathf.Max(d.width, d.height)));
-				Texture2D c = Readable(d, want);
-				if (c == null) continue;
-				pix[l] = c.GetPixels32(); pw[l] = c.width; ph[l] = c.height;
-				// (without a bumped shader the normal maps still count: their relief is shaded into the colour - Relief)
-				Texture nm = normals ? tl.normalMapTexture : null;
-				if (nm == null) continue;
-				int wantN = Mathf.Clamp(Mathf.NextPowerOfTwo(Mathf.CeilToInt(Mathf.Max(tl.tileSize.x, tl.tileSize.y) * BakePerMetre)), 32, Mathf.Min(BakeMax, Mathf.Max(nm.width, nm.height)));
-				Texture2D cn = Readable(nm, wantN, true);
-				if (cn == null) continue;
-				npix[l] = cn.GetPixels32(); nw[l] = cn.width; nh[l] = cn.height;
-				anyNormal = true;
-			}
-			var outPix = new Color32[tw * th];
-			Color32[] outNrm = anyNormal ? new Color32[tw * th] : null;
-			// (terrain lit: the layers' smoothness goes in the alpha - the terrain's Standard shader takes it from there - and
-			// their mean metallic on the material)
-			double metal = 0, metalW = 0;
-			int wz = w.GetLength(0), wx = w.GetLength(1);
-			for (int j = 0; j < th; j++)
-				for (int i = 0; i < tw; i++)
+				TerrainData td = land != null ? land.terrainData : null;
+				TerrainLayer[] layers = td != null ? td.terrainLayers : null;
+				if (layers == null || layers.Length == 0 || r.width <= 0f || r.height <= 0f) return null;
+				var b = new Bake { R = r, Size = td.size, Limit = ReadLimit() };
+				b.W = Mathf.Clamp(Mathf.CeilToInt(r.width * b.Size.x * BakePerMetre), 16, BakeMax); b.H = Mathf.Clamp(Mathf.CeilToInt(r.height * b.Size.z * BakePerMetre), 16, BakeMax);
+				int ar = b.Ar = td.alphamapResolution;
+				b.Ax0 = Mathf.Clamp(Mathf.FloorToInt(r.xMin * ar - 1f), 0, ar - 1); b.Az0 = Mathf.Clamp(Mathf.FloorToInt(r.yMin * ar - 1f), 0, ar - 1);
+				int ax1 = Mathf.Clamp(Mathf.CeilToInt(r.xMax * ar + 1f), b.Ax0 + 1, ar), az1 = Mathf.Clamp(Mathf.CeilToInt(r.yMax * ar + 1f), b.Az0 + 1, ar);
+				float[,,] w = td.GetAlphamaps(b.Ax0, b.Az0, ax1 - b.Ax0, az1 - b.Az0);
+				b.Wz = w.GetLength(0); b.Wx = w.GetLength(1);
+				int nl = w.GetLength(2);
+				b.Weights = new float[w.Length];
+				Buffer.BlockCopy(w, 0, b.Weights, 0, w.Length * sizeof(float));
+				b.Layers = new Layer[nl];
+				// (the bumped look's shader; without it - Raft's build has none - the normal maps' relief is baked into the colour)
+				// (MF1, 11-24: first the ground's own terrain shader, the baked mix its one layer - lit pixel by pixel through the baked
+				// normal map as the ground is through its layers' - TerrainLit)
+				b.Lit = normals && (TestLook == 0 || TestLook == 5) ? TerrainLit(land) : null;
+				b.Bumped = !normals || b.Lit != null ? null : TestLook == 1 ? Shader.Find("Standard") : TestLook == 2 ? null : BumpedShader();
+				for (int l = 0; l < nl && l < layers.Length; l++)
 				{
-					float u = r.xMin + (i + 0.5f) / tw * r.width, v = r.yMin + (j + 0.5f) / th * r.height;
+					TerrainLayer tl = layers[l];
+					if (tl == null || tl.diffuseTexture == null) continue;
+					var y = new Layer { Diffuse = tl.diffuseTexture, Offset = tl.tileOffset, Tile = tl.tileSize, Smooth = Mathf.Clamp01(tl.smoothness), Metallic = tl.metallic, NormalScale = tl.normalScale };
+					// (without a bumped shader the normal maps still count: their relief is shaded into the colour - Relief)
+					y.Normal = normals ? tl.normalMapTexture : null;
+					y.HasNormal = y.Normal != null;
+					if (y.HasNormal) b.AnyNormal = true;
+					// (a layer not painted there at all isn't read: 16 MB each, twice)
+					for (int k = l; k < b.Weights.Length && !y.Used; k += nl) y.Used = b.Weights[k] > 0.001f;
+					b.Layers[l] = y;
+				}
+				return b;
+			}
+
+			/// <summary>Reads one layer's texture, or its normal map. Returns whether there was one to read.</summary>
+			internal bool ReadLayer(int l, bool normal)
+			{
+				Layer y = Layers[l];
+				Texture from = normal ? y.Normal : y.Diffuse;
+				if (!y.Used || from == null || (normal && y.Pix == null)) return false;
+				int want = Mathf.Clamp(Mathf.NextPowerOfTwo(Mathf.CeilToInt(Mathf.Max(y.Tile.x, y.Tile.y) * BakePerMetre)), 32, Mathf.Min(BakeMax, Mathf.Max(from.width, from.height)));
+				// (the layers' normal maps are read as stored - not as colours)
+				Texture2D c = Readable(from, want, normal);
+				if (c == null) return true;
+				Color32[] pix;
+				if (!pixels.TryGetValue(c, out pix)) { pix = c.GetPixels32(); if (keepPixels) pixels[c] = pix; }
+				if (normal) { y.NPix = pix; y.NW = c.width; y.NH = c.height; } else { y.Pix = pix; y.W = c.width; y.H = c.height; }
+				Layers[l] = y;
+				return true;
+			}
+
+			/// <summary>The layers' pixels, kept from one bake to the next of the same ground while there are more to come (BakeLater).</summary>
+			internal static readonly Dictionary<Texture2D, Color32[]> pixels = new Dictionary<Texture2D, Color32[]>();
+			internal static bool keepPixels;
+
+			/// <summary>Mixes on threads of their own, behind the game (Done, then Error).</summary>
+			internal void Start(int threads)
+			{
+				Prepare();
+				left = threads;
+				for (int k = 0; k < threads; k++)
+					new System.Threading.Thread(Work) { IsBackground = true, Priority = System.Threading.ThreadPriority.BelowNormal, Name = "CI ground look" }.Start();
+			}
+
+			/// <summary>Mixes now, the caller waiting for it.</summary>
+			internal void MixNow()
+			{
+				Prepare();
+				int more = Threads();
+				left = more + 1;
+				for (int k = 0; k < more; k++) new System.Threading.Thread(Work) { IsBackground = true, Name = "CI ground look" }.Start();
+				Work();
+				while (!Done) System.Threading.Thread.Sleep(0);
+				if (Error != null) throw new Exception(Error.Message, Error);
+			}
+
+			internal static int Threads() { return Mathf.Clamp(Environment.ProcessorCount / 2 - 1, 1, 4); }
+
+			void Work()
+			{
+				double metal = 0, metalW = 0;
+				try { for (int j; !Stop && Error == null && (j = System.Threading.Interlocked.Increment(ref next) - 1) < H; ) Row(j, ref metal, ref metalW); }
+				catch (Exception e) { Error = e; }
+				finally { lock (this) { Metal += metal; MetalW += metalW; } System.Threading.Interlocked.Decrement(ref left); }
+			}
+
+			// (what every row, or every column, has in common - worked out for each pixel before, most of its time)
+			int[] colX0, colX1;
+			float[] colTx;
+			int[][] colP, colQ;
+
+			void Prepare()
+			{
+				Out = new Color32[W * H];
+				Nrm = AnyNormal ? new Color32[W * H] : null;
+				next = 0; Metal = MetalW = 0;
+				colX0 = new int[W]; colX1 = new int[W]; colTx = new float[W];
+				colP = new int[Layers.Length][]; colQ = new int[Layers.Length][];
+				for (int l = 0; l < Layers.Length; l++) { if (Layers[l].Pix != null) colP[l] = new int[W]; if (Layers[l].NPix != null) colQ[l] = new int[W]; }
+				for (int i = 0; i < W; i++)
+				{
+					float u = R.xMin + (i + 0.5f) / W * R.width;
 					// (the splat map's weights there, bilinear between its texels' centres)
-					float fx = Mathf.Clamp(u * ar - 0.5f - ax0, 0f, wx - 1), fz = Mathf.Clamp(v * ar - 0.5f - az0, 0f, wz - 1);
-					int x0 = Mathf.Min((int)fx, wx - 1), z0 = Mathf.Min((int)fz, wz - 1), x1 = Mathf.Min(x0 + 1, wx - 1), z1 = Mathf.Min(z0 + 1, wz - 1);
-					float tx = fx - x0, tz = fz - z0;
-					float cr = 0f, cg = 0f, cb = 0f, ca = 0f, sum = 0f;
-					float nx = 0f, ny = 0f, nz = 0f;
-					float lx = u * size.x, lz = v * size.z;
+					float fx = Mathf.Clamp(u * Ar - 0.5f - Ax0, 0f, Wx - 1);
+					colX0[i] = Mathf.Min((int)fx, Wx - 1); colX1[i] = Mathf.Min(colX0[i] + 1, Wx - 1); colTx[i] = fx - colX0[i];
+					for (int l = 0; l < Layers.Length; l++)
+					{
+						if (colP[l] == null) continue;
+						float su = (u * Size.x + Layers[l].Offset.x) / Mathf.Max(0.01f, Layers[l].Tile.x);
+						colP[l][i] = Wrap(su, Layers[l].W);
+						if (colQ[l] != null) colQ[l][i] = Wrap(su, Layers[l].NW);
+					}
+				}
+			}
+
+			static int Wrap(float s, int n) { return ((int)Mathf.Floor(s * n) % n + n) % n; }
+
+			void Row(int j, ref double metal, ref double metalW)
+			{
+				int nl = Layers.Length;
+				float v = R.yMin + (j + 0.5f) / H * R.height;
+				float fz = Mathf.Clamp(v * Ar - 0.5f - Az0, 0f, Wz - 1);
+				int z0 = Mathf.Min((int)fz, Wz - 1), z1 = Mathf.Min(z0 + 1, Wz - 1);
+				float tz = fz - z0;
+				int row0 = z0 * Wx * nl, row1 = z1 * Wx * nl;
+				var rowP = new int[nl]; var rowQ = new int[nl];
+				for (int l = 0; l < nl; l++)
+				{
+					if (Layers[l].Pix == null) continue;
+					float sv = (v * Size.z + Layers[l].Offset.y) / Mathf.Max(0.01f, Layers[l].Tile.y);
+					rowP[l] = Wrap(sv, Layers[l].H) * Layers[l].W;
+					if (Layers[l].NPix != null) rowQ[l] = Wrap(sv, Layers[l].NH) * Layers[l].NW;
+				}
+				bool lit = Lit != null, bumps = Nrm != null;
+				for (int i = 0; i < W; i++)
+				{
+					int a = colX0[i] * nl, b = colX1[i] * nl;
+					float tx = colTx[i], cr = 0f, cg = 0f, cb = 0f, ca = 0f, sum = 0f, nx = 0f, ny = 0f, nz = 0f;
 					for (int l = 0; l < nl; l++)
 					{
-						if (pix[l] == null) continue;
-						float wt = Mathf.Lerp(Mathf.Lerp(w[z0, x0, l], w[z0, x1, l], tx), Mathf.Lerp(w[z1, x0, l], w[z1, x1, l], tx), tz);
+						Color32[] pix = Layers[l].Pix;
+						if (pix == null) continue;
+						float w0 = Weights[row0 + a + l], w1 = Weights[row1 + a + l];
+						w0 += (Weights[row0 + b + l] - w0) * tx; w1 += (Weights[row1 + b + l] - w1) * tx;
+						float wt = w0 + (w1 - w0) * tz;
 						if (wt <= 0.001f) continue;
-						TerrainLayer tl = layers[l];
-						float su = (lx + tl.tileOffset.x) / Mathf.Max(0.01f, tl.tileSize.x), sv = (lz + tl.tileOffset.y) / Mathf.Max(0.01f, tl.tileSize.y);
-						int px = ((int)Mathf.Floor(su * pw[l]) % pw[l] + pw[l]) % pw[l], py = ((int)Mathf.Floor(sv * ph[l]) % ph[l] + ph[l]) % ph[l];
-						Color32 c = pix[l][py * pw[l] + px];
+						Color32 c = pix[rowP[l] + colP[l][i]];
 						cr += c.r * wt; cg += c.g * wt; cb += c.b * wt; sum += wt;
-						if (terrainLit != null) { ca += c.a * Mathf.Clamp01(tl.smoothness) * wt; metal += tl.metallic * wt; metalW += wt; }
-						if (outNrm == null) continue;
+						if (lit) { ca += c.a * Layers[l].Smooth * wt; metal += Layers[l].Metallic * wt; metalW += wt; }
+						if (!bumps) continue;
 						// (as the terrain's shader mixes them: each unpacked - x from red times alpha, the DXT5nm way or plain -
 						// scaled by the layer's normal scale, weighted; a layer without one counts as flat)
-						if (npix[l] == null) { nz += wt; continue; }
-						int qx = ((int)Mathf.Floor(su * nw[l]) % nw[l] + nw[l]) % nw[l], qy = ((int)Mathf.Floor(sv * nh[l]) % nh[l] + nh[l]) % nh[l];
-						Color32 q = npix[l][qy * nw[l] + qx];
-						float ex = (q.r * q.a / 65025f * 2f - 1f) * tl.normalScale, ey = (q.g / 255f * 2f - 1f) * tl.normalScale;
-						float ez = Mathf.Sqrt(Mathf.Max(0f, 1f - Mathf.Clamp01(ex * ex + ey * ey)));
-						nx += ex * wt; ny += ey * wt; nz += ez * wt;
+						Color32[] npix = Layers[l].NPix;
+						if (npix == null) { nz += wt; continue; }
+						Color32 q = npix[rowQ[l] + colQ[l][i]];
+						float ex = (q.r * q.a / 65025f * 2f - 1f) * Layers[l].NormalScale, ey = (q.g / 255f * 2f - 1f) * Layers[l].NormalScale;
+						float e2 = ex * ex + ey * ey;
+						nx += ex * wt; ny += ey * wt; if (e2 < 1f) nz += (float)Math.Sqrt(1f - e2) * wt;
 					}
-					if (sum <= 0f) { outPix[j * tw + i] = new Color32(128, 128, 128, 255); if (outNrm != null) outNrm[j * tw + i] = new Color32(128, 128, 255, 255); continue; }
-					outPix[j * tw + i] = new Color32((byte)Mathf.Clamp(cr / sum, 0f, 255f), (byte)Mathf.Clamp(cg / sum, 0f, 255f), (byte)Mathf.Clamp(cb / sum, 0f, 255f), terrainLit != null ? (byte)Mathf.Clamp(ca / sum, 0f, 255f) : (byte)255);
-					if (outNrm == null) continue;
-					float len = Mathf.Sqrt(nx * nx + ny * ny + nz * nz);
-					if (len < 1e-5f) { outNrm[j * tw + i] = new Color32(128, 128, 255, 255); continue; }
-					nx /= len; ny /= len; nz /= len;
-					outNrm[j * tw + i] = new Color32((byte)Mathf.Clamp(nx * 127.5f + 127.5f, 0f, 255f), (byte)Mathf.Clamp(ny * 127.5f + 127.5f, 0f, 255f), (byte)Mathf.Clamp(nz * 127.5f + 127.5f, 0f, 255f), 255);
+					int o = j * W + i;
+					if (sum <= 0f) { Out[o] = new Color32(128, 128, 128, 255); if (bumps) Nrm[o] = new Color32(128, 128, 255, 255); continue; }
+					Out[o] = new Color32(Byte(cr / sum), Byte(cg / sum), Byte(cb / sum), lit ? Byte(ca / sum) : (byte)255);
+					if (!bumps) continue;
+					float len = (float)Math.Sqrt(nx * nx + ny * ny + nz * nz);
+					if (len < 1e-5f) { Nrm[o] = new Color32(128, 128, 255, 255); continue; }
+					Nrm[o] = new Color32(Byte(nx / len * 127.5f + 127.5f), Byte(ny / len * 127.5f + 127.5f), Byte(nz / len * 127.5f + 127.5f), 255);
 				}
-			// (no bumped shader in the game: the normal maps' relief shaded into the colour instead, the top on plain diffuse)
-			if (TestLook == 5) outNrm = null;
-			bool relief = terrainLit == null && bumped == null && outNrm != null;
-			if (relief) { Relief(outPix, outNrm, TestLook == 2); outNrm = null; }
-			Texture tex = Upload(outPix, tw, th, relief ? ReliefName : "DigTunnelGroundBaked", false);
-			Texture ntex = outNrm != null ? Upload(outNrm, tw, th, "DigTunnelGroundBakedNormal", true) : null;
+			}
+
+			static byte Byte(float x) { return x <= 0f ? (byte)0 : x >= 255f ? (byte)255 : (byte)x; }
+
+			/// <summary>The mixed colours to the graphics card (first), then the mixed normal map (second): each a step of its own.</summary>
+			internal void Send(bool second)
+			{
+				// (no bumped shader in the game: the normal maps' relief shaded into the colour instead, the top on plain diffuse)
+				if (!second)
+				{
+					if (TestLook == 5) Nrm = null;
+					bool relief = Lit == null && Bumped == null && Nrm != null;
+					if (relief) { Relief(Out, Nrm, TestLook == 2); Nrm = null; }
+					Tex = Upload(Out, W, H, relief ? ReliefName : "DigTunnelGroundBaked", false);
+					Out = null;
+				}
+				else if (Nrm != null) { NTex = Upload(Nrm, W, H, "DigTunnelGroundBakedNormal", true); Nrm = null; }
+			}
+
+			internal void DropTextures()
+			{
+				if (Tex != null) Destroy(Tex);
+				if (NTex != null) Destroy(NTex);
+				Tex = NTex = null;
+			}
+		}
+
+		sealed class BakeWish { public UnityEngine.Object Owner; public Terrain Land; public Rect R; public bool Normals, Dropped; public Action<Bake> Done; public bool Gone { get { return Dropped || Owner == null || Land == null; } } }
+		static readonly List<BakeWish> wishes = new List<BakeWish>();
+		static BakeWish baking;
+		static bool bakeRuns;
+		/// <summary>How many bakes are still to come, the one being made too (tests, and pictures of an island just made).</summary>
+		internal static int BakesLeft { get { return wishes.Count + (baking != null ? 1 : 0); } }
+
+		/// <summary>
+		/// Bakes the ground's look beside the game, one at a time, and hands it over (Finish makes its material); null: no
+		/// layers, or it failed. A new wish of the same owner takes the place of its earlier one; an owner or ground gone in the
+		/// meantime (the island left behind) is passed over.
+		/// </summary>
+		internal static void BakeLater(UnityEngine.Object owner, Terrain land, Rect r, bool normals, Action<Bake> done)
+		{
+			foreach (BakeWish w in wishes) if (w.Owner == owner) w.Dropped = true;
+			if (baking != null && baking.Owner == owner) baking.Dropped = true;
+			wishes.RemoveAll(w => w.Gone);
+			wishes.Add(new BakeWish { Owner = owner, Land = land, R = r, Normals = normals, Done = done });
+			if (!bakeRuns) { bakeRuns = true; DynamicIslands.instance.StartCoroutine(BakeAll()); }
+		}
+
+		static IEnumerator BakeAll()
+		{
+			Terrain last = null;
+			try
+			{
+				yield return null; // (the island made to its end first: its paint and its caves' ground)
+				while (wishes.Count > 0)
+				{
+					BakeWish w = baking = wishes[0];
+					wishes.RemoveAt(0);
+					if (w.Gone) continue;
+					if (w.Land != last) Bake.pixels.Clear();
+					last = w.Land;
+					Bake.keepPixels = wishes.Count > 0;
+					Bake b = null;
+					bool ok = Step(() => b = Bake.Begin(w.Land, w.R, w.Normals)) && b != null;
+					for (int l = 0; ok && !w.Gone && l < b.Layers.Length; l++)
+						for (int k = 0; ok && !w.Gone && k < 2; k++)
+						{
+							bool read = false;
+							ok = Step(() => read = b.ReadLayer(l, k == 1));
+							if (read) yield return null;
+						}
+					if (ok && !w.Gone) ok = Step(() => b.Start(Bake.Threads()));
+					while (ok && !b.Done) { if (w.Gone) b.Stop = true; yield return null; }
+					if (w.Gone) continue;
+					if (ok && b.Error != null) { Debug.LogWarning("[CUSTOM ISLANDS] The ground's look: " + b.Error.Message); ok = false; }
+					if (ok) { ok = Step(() => b.Send(false)); yield return null; }
+					if (ok && !w.Gone) { ok = Step(() => b.Send(true)); yield return null; }
+					if (w.Gone || !ok) { if (b != null) b.DropTextures(); }
+					if (w.Gone) continue;
+					Step(() => w.Done(ok ? b : null));
+				}
+			}
+			finally { baking = null; bakeRuns = false; Bake.pixels.Clear(); Bake.keepPixels = false; }
+		}
+
+		static bool Step(Action what)
+		{
+			try { what(); return true; }
+			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] The ground's look: " + e.Message); return false; }
+		}
+
+		/// <summary>The material of a mixed bake (mat: made once, its textures replaced).</summary>
+		internal static Material Finish(Bake b, ref Material mat)
+		{
+			if (b.Tex == null) { b.Send(false); b.Send(true); }
+			Shader terrainLit = b.Lit, bumped = b.Bumped;
+			Texture tex = b.Tex, ntex = b.NTex;
+			Rect r = b.R;
+			double metal = b.Metal, metalW = b.MetalW;
 			// (made for the other look - with or without normals: made again)
 			if (mat != null && ((terrainLit != null) != (mat.name == TerrainLitName) || (terrainLit != null ? mat.shader != terrainLit : (ntex != null) != mat.HasProperty("_BumpMap")))) { DropBaked(mat); mat = null; }
 			if (mat == null && terrainLit != null) mat = new Material(terrainLit) { name = TerrainLitName };
@@ -1651,12 +1885,14 @@ namespace DynamicIslands.Editor
 				// (or the texture limit came down since the top was baked: baked again from the sharper textures)
 				bool sharper = !editor && bakedTop != null && bakedLimit > ReadLimit();
 				if (want0 == lookControl && wantS == lookSplat && !sharper) return;
-				if (!editor) bakedLimit = ReadLimit();
-				Material ground = editor ? GroundMaterial(skinLand) : BakedGround(skinLand, topRect, ref bakedTop, true);
-				if (ground == null) return;
-				mats[2] = ground;
-				mr.sharedMaterials = mats;
-				if (!editor) LayTop(mr, ground);
+				if (!editor) { bakedLimit = ReadLimit(); BakeTop(skinLand); }
+				else
+				{
+					Material ground = GroundMaterial(skinLand);
+					if (ground == null) return;
+					mats[2] = ground;
+					mr.sharedMaterials = mats;
+				}
 				Dressed(skinLand);
 				if (sharper) { if (!toldSharper) Debug.Log("[CUSTOM ISLANDS] Dug tunnel's rim: the texture limit came down - its top baked again from the sharper textures"); toldSharper = true; }
 				else { if (!toldLookBack) Debug.Log("[CUSTOM ISLANDS] Dug tunnel's rim: the ground's paint changed after the rim was made - its top takes it again"); toldLookBack = true; }
@@ -1972,6 +2208,17 @@ namespace DynamicIslands.Editor
 		/// The lining: the surface (surface nets over a grid) of the rock - within Shell of the passage, outside it, and under the
 		/// ground by Under - toward the passage and the ground over it. Its outer face, buried in the hill, is left out.
 		/// </summary>
+		/// <summary>Tests: the rock worked out on one core, to compare.</summary>
+		internal static bool OneCore;
+
+		/// <summary>Tests: this tunnel's rock worked out anew, the mesh the caller's to destroy.</summary>
+		internal Mesh BuildForTest(bool oneCore)
+		{
+			OneCore = oneCore;
+			try { return BuildMesh(skinLand); }
+			finally { OneCore = false; }
+		}
+
 		Mesh BuildMesh(Terrain land)
 		{
 			float rMax = 0f;
@@ -2027,13 +2274,18 @@ namespace DynamicIslands.Editor
 			for (int i = 0; i < N; i++) dist[i] = float.MaxValue;
 
 			// (each segment fills the points around it: the passage's distance, nearest segment's floor and radius)
-			for (int si = 0; si < segs.Count; si++)
+			Action<int, int, Action<int>> each = (from, to, what) => { if (OneCore) for (int k = from; k < to; k++) what(k); else System.Threading.Tasks.Parallel.For(from, to, what); };
+			// (a layer of the grid each, on all the cores: numbers only, nothing of Unity's; the segments in order in each, so the
+			// same as one after the other)
+			each(0, nz, z =>
 			{
-				Seg g = segs[si];
-				int x0 = Mathf.Max(0, Mathf.FloorToInt((g.Min.x - o.x) / h)), x1 = Mathf.Min(nx - 1, Mathf.CeilToInt((g.Max.x - o.x) / h));
-				int y0 = Mathf.Max(0, Mathf.FloorToInt((g.Min.y - o.y) / h)), y1 = Mathf.Min(ny - 1, Mathf.CeilToInt((g.Max.y - o.y) / h));
-				int z0 = Mathf.Max(0, Mathf.FloorToInt((g.Min.z - o.z) / h)), z1 = Mathf.Min(nz - 1, Mathf.CeilToInt((g.Max.z - o.z) / h));
-				for (int z = z0; z <= z1; z++)
+				for (int si = 0; si < segs.Count; si++)
+				{
+					Seg g = segs[si];
+					int z0 = Mathf.Max(0, Mathf.FloorToInt((g.Min.z - o.z) / h)), z1 = Mathf.Min(nz - 1, Mathf.CeilToInt((g.Max.z - o.z) / h));
+					if (z < z0 || z > z1) continue;
+					int x0 = Mathf.Max(0, Mathf.FloorToInt((g.Min.x - o.x) / h)), x1 = Mathf.Min(nx - 1, Mathf.CeilToInt((g.Max.x - o.x) / h));
+					int y0 = Mathf.Max(0, Mathf.FloorToInt((g.Min.y - o.y) / h)), y1 = Mathf.Min(ny - 1, Mathf.CeilToInt((g.Max.y - o.y) / h));
 					for (int y = y0; y <= y1; y++)
 					{
 						int row = y * sy + z * sz;
@@ -2046,7 +2298,8 @@ namespace DynamicIslands.Editor
 							if (d < dist[i]) { dist[i] = d; floorAt[i] = f; radAt[i] = r; }
 						}
 					}
-			}
+				}
+			});
 
 			// (the rock's field: below 0 rock; and which air is the hill's own, past the rock's outside)
 			var top = new float[nx * nz]; // the rock's top (object space y), per column when upright
@@ -2224,7 +2477,8 @@ namespace DynamicIslands.Editor
 			var field = new float[N];
 			var outer = new bool[N];
 			var passage = new bool[N];
-			for (int z = 0; z < nz; z++)
+			Action<int> layer = z =>
+			{
 				for (int y = 0; y < ny; y++)
 					for (int x = 0; x < nx; x++)
 					{
@@ -2263,8 +2517,19 @@ namespace DynamicIslands.Editor
 						if (e > m) m = e;
 						field[i] = m;
 						outer[i] = c > 0f && e <= 0f; // (past the rock's outside, under its top: the hill's own, never seen)
-						if (joined.Count > 0 && m < JoinGap / sY)
+					}
+			};
+			// (upright: numbers only, on all the cores - Unity's noise may be asked from any thread; tilted it asks the ground)
+			if (upright) each(0, nz, layer);
+			else for (int z = 0; z < nz; z++) layer(z);
+			if (joined.Count > 0)
+				for (int z = 0; z < nz; z++)
+					for (int y = 0; y < ny; y++)
+						for (int x = 0; x < nx; x++)
 						{
+							int i = x + y * sy + z * sz;
+							if (!(field[i] < JoinGap / sY)) continue;
+							var p = new Vector3(o.x + x * h, o.y + y * h, o.z + z * h);
 							Vector3 w = transform.TransformPoint(p);
 							for (int j = 0; j < joined.Count; j++)
 							{
@@ -2275,7 +2540,6 @@ namespace DynamicIslands.Editor
 								if (d2 < 0f && -d2 > field[i]) { field[i] = -d2; passage[i] = true; outer[i] = false; }
 							}
 						}
-					}
 			dist = null; floorAt = null; radAt = null;
 
 			// (the passage's air out in the open, over the ground's own height - in front of a steep face, where the dig starts

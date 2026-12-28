@@ -32,6 +32,8 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
     pieces from one of Raft's big islands stopped the game for up to 2.6 seconds. So is the list of Raft's objects, made
     once when the first custom island comes near (over 1 second at once before, 9 for a joining player in one test). The ground
     textures of snowy and volcanic islands are painted once there, not several times.
+  - An island with a dug tunnel no longer stops the game for 6 to 13 seconds for each of its tunnels as it comes near:
+    the ground's look round the tunnel's mouths is painted beside the game. The tunnel's rock is as it was.
   - A host sends the island files a player lacks a few at a time, the nearest islands first. With many missing they
     were all sent at once, faster than the connection took them: over half of the parts got lost, they were sent again
     and again, and the islands came late or never.

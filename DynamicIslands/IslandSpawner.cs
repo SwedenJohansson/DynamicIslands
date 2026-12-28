@@ -554,8 +554,11 @@ namespace DynamicIslands.Editor
 			for (int index = 0; index < island.Objects.Count; index++)
 			{
 				if (parent == null) yield break; // (removed meanwhile)
+				double from = clock.Elapsed.TotalMilliseconds;
 				try { SpawnOne(island, index, parent, false, skipUnderwater, c); }
 				catch (System.Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Object " + index + " of '" + island.Name + "': " + e.Message); }
+				// (one object that stops the game: said in the log, a player's log then names it)
+				if (clock.Elapsed.TotalMilliseconds - from > 100) Debug.Log("[CUSTOM ISLANDS] '" + island.Name + "': object " + index + " (" + island.Objects[index].Name + ") took " + (clock.Elapsed.TotalMilliseconds - from).ToString("F0") + " ms");
 				if (clock.Elapsed.TotalMilliseconds > budgetMs) { yield return null; clock.Reset(); clock.Start(); }
 			}
 			done(c.missing);

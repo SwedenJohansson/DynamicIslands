@@ -1370,6 +1370,7 @@ namespace DynamicIslands
 			int wasLevel = QualitySettings.GetQualityLevel(); ShadowQuality wasShadows = QualitySettings.shadows;
 			if (setLow) { QualitySettings.SetQualityLevel(0, false); QualitySettings.shadows = ShadowQuality.Disable; }
 			yield return new WaitForSecondsRealtime(2.5f);
+			while (DigTunnel.BakesLeft > 0) yield return null; // (the tops' looks, baked beside the game)
 			bool ok = true;
 			int n = 0, measured = 0;
 			Shader unlit = Shader.Find("Unlit/Color") ?? Shader.Find("Hidden/Internal-Colored");

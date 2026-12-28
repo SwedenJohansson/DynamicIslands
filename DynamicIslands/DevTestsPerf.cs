@@ -257,5 +257,74 @@ namespace DynamicIslands
 			Log("perfsame: alone in the game: " + Editor.IslandNetwork.Alone + ", freed so far " + Editor.IslandSpawner.Freed);
 			if (ok) Log("PASS: perfsame"); else Fail("perfsame");
 		}
+
+		[ConsoleCommand(name: "CITunnelSums", docs: "Dev, in a world: every dug tunnel's rock in numbers (corners, triangles by part, a sum over them), to compare two builds")]
+		public static void TunnelSumsCommand(string[] args)
+		{
+			bool ok = true;
+			foreach (Editor.DigTunnel t in UnityEngine.Object.FindObjectsOfType<Editor.DigTunnel>())
+			{
+				MeshFilter mf = t.GetComponentsInChildren<MeshFilter>(true).FirstOrDefault(m => m.name == Editor.DigTunnel.RockName);
+				Mesh mesh = mf != null ? mf.sharedMesh : null;
+				if (mesh == null || !mesh.isReadable) { Log("TUNNEL " + t.transform.root.name + ": " + (mesh == null ? "no rock" : "not readable")); continue; }
+				// (and worked out anew on one core and on all: the same rock)
+				Mesh one = t.BuildForTest(true), all = t.BuildForTest(false);
+				string a = MeshSum(one), b = MeshSum(all);
+				UnityEngine.Object.Destroy(one); UnityEngine.Object.Destroy(all);
+				if (a != b) ok = false;
+				Log("TUNNEL " + t.transform.root.name + " points " + t.PointCount + ": " + MeshSum(mesh) + (a == b ? "; one core and all the same" : "; BAD: one core " + a + ", all " + b));
+			}
+			Log(ok ? "PASS: tunnel sums" : "FAIL: tunnel sums");
+		}
+
+		static string MeshSum(Mesh mesh)
+		{
+			uint sum = 2166136261;
+			Action<float> add = v => { sum = (sum ^ (uint)Mathf.RoundToInt(v * 1000f)) * 16777619; };
+			foreach (Vector3 v in mesh.vertices) { add(v.x); add(v.y); add(v.z); }
+			foreach (Vector3 v in mesh.normals) { add(v.x); add(v.y); add(v.z); }
+			foreach (Vector2 v in mesh.uv) { add(v.x); add(v.y); }
+			string parts = "";
+			for (int i = 0; i < mesh.subMeshCount; i++) { int[] tris = mesh.GetTriangles(i); parts += (i > 0 ? "+" : "") + tris.Length / 3; foreach (int k in tris) sum = (sum ^ (uint)k) * 16777619; }
+			return mesh.vertexCount + " corners, triangles " + parts + ", sum " + sum.ToString("x8");
+		}
+
+		[ConsoleCommand(name: "CITunnelLooks", docs: "Dev, in a world: once the ground's looks are baked, every third pixel of each dug mouth's and cave strip's own look written to a folder, to compare two builds. CITunnelLooks <folder>")]
+		public static void TunnelLooksCommand(string[] args) { StartTest(TunnelLooks(string.Join(" ", args))); }
+
+		static IEnumerator TunnelLooks(string folder)
+		{
+			float from = Time.realtimeSinceStartup;
+			while (Editor.DigTunnel.BakesLeft > 0 && Time.realtimeSinceStartup - from < 60f) yield return null;
+			Log("looks baked after " + (Time.realtimeSinceStartup - from).ToString("0.0") + " s more, " + Editor.DigTunnel.BakesLeft + " left");
+			int n = 0;
+			foreach (MeshRenderer r in UnityEngine.Object.FindObjectsOfType<MeshRenderer>())
+			{
+				bool strip = r.name == Editor.CaveGround.SkirtName, rock = r.name == Editor.DigTunnel.RockName && r.sharedMaterials.Length > 2;
+				if (!strip && !rock) continue;
+				Material m = r.sharedMaterials[strip ? 0 : 2];
+				var t = r.GetComponentInParent<Editor.DigTunnel>();
+				string name = r.transform.root.name.Replace("CustomIsland_", "") + (strip ? " strip " + r.transform.parent.name : " tunnel " + t.PointCount);
+				Texture tex = m != null ? m.mainTexture : null, bumps = m != null && !strip ? m.GetTexture("_Normal0") : null;
+				Log("LOOK " + name + ": " + (m != null ? m.name + " on " + m.shader.name : "none") + ", " + (tex != null ? tex.name + " " + tex.width + "x" + tex.height : "no texture") + (t != null ? "; " + t.RimTop : ""));
+				if (tex is RenderTexture) { Dump((RenderTexture)tex, System.IO.Path.Combine(folder, name + " colour")); n++; }
+				if (bumps is RenderTexture) { Dump((RenderTexture)bumps, System.IO.Path.Combine(folder, name + " bumps")); n++; }
+				yield return null;
+			}
+			Log((Editor.DigTunnel.BakesLeft == 0 ? "PASS" : "FAIL") + ": tunnel looks, " + n + " pictures");
+		}
+
+		static void Dump(RenderTexture rt, string file)
+		{
+			RenderTexture was = RenderTexture.active;
+			var t = new Texture2D(rt.width, rt.height, TextureFormat.RGBA32, false, !rt.sRGB);
+			RenderTexture.active = rt;
+			t.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0);
+			RenderTexture.active = was;
+			Color32[] px = t.GetPixels32();
+			UnityEngine.Object.Destroy(t);
+			using (var f = new System.IO.BinaryWriter(System.IO.File.Create(file + " " + rt.width + "x" + rt.height + ".raw")))
+				for (int y = 0; y < rt.height; y += 3) for (int x = 0; x < rt.width; x += 3) { Color32 c = px[y * rt.width + x]; f.Write(c.r); f.Write(c.g); f.Write(c.b); f.Write(c.a); }
+		}
 	}
 }
