@@ -23,13 +23,31 @@ namespace DynamicIslands.Editor
 			{ "UpStuddedGreaves", "0 -0.017 0.298 | 0.681 0.303 0.613 | DEF-thigh_02_L 0.100135 -0.0367719 0.994294 -0.707771 0.992812 -0.0621415 -0.102284 0.218861 0.0655481 0.997389 0.030285 -0.0264998 | DEF-shin_01_L 0.14357 -0.0786804 0.986507 -0.486585 0.987204 -0.0585136 -0.148338 0.241759 0.0693954 0.99518 0.0692728 -0.0460522 | DEF-shin_02_L 0.14357 -0.0786804 0.986507 -0.276176 0.894279 -0.41662 -0.163376 0.241943 0.423853 0.905669 0.0105481 0.0450737 | DEF-foot_L 0.318804 0.800435 0.507609 -0.0245637 0.935204 -0.352738 -0.0311317 0.233948 0.154134 0.484643 -0.861025 0.097767 | DEF-toe_L 0.286206 0.957963 -0.019769 0.152726 -0.958168 0.286145 -0.00588693 -0.24461 1.73372e-05 0.0206269 0.999787 -0.0194635 | DEF-thigh_02_R -0.100135 -0.0367719 0.994294 -0.707771 0.992812 0.0621418 0.102284 -0.218861 -0.0655484 0.997388 0.0302849 -0.0264997 | DEF-shin_01_R -0.14357 -0.0786804 0.986507 -0.486585 0.987204 0.0585139 0.148338 -0.241759 -0.0693957 0.99518 0.0692727 -0.0460521 | DEF-shin_02_R -0.14357 -0.0786804 0.986508 -0.276176 0.894279 0.41662 0.163376 -0.241943 -0.423853 0.905668 0.0105481 0.0450738 | DEF-foot_R -0.318803 0.800435 0.507609 -0.0245637 0.935204 0.352738 0.0311313 -0.233948 -0.154134 0.484643 -0.861025 0.0977671 | DEF-toe_R -0.286206 0.957963 -0.019769 0.152726 -0.958168 -0.286145 0.0058875 0.24461 -1.67962e-05 0.0206271 0.999787 -0.0194637" },
 		};
 
-		/// <summary>Some have thicker arms and legs or wider trousers: how much ours widens round a bone there ("Raft's mesh|bone", a pair of bones without its side). Measured by CIUpgradeModels figures.</summary>
-		public static readonly Dictionary<string, float> Thick = new Dictionary<string, float>
-		{
-		};
+		// ---- how far everybody's arms and legs reach round their bones: ours is pushed out where somebody's reach further than hers
+		public const int Round = 16, Along = 12; public const float From = -0.08f, Step = 0.03f, Unit = 0.0025f; const string Digits = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+		/// <summary>"Whose|bone": the furthest skin or cloth in each direction round the bone (16), every 3 cm along it (12), in steps of 2.5 mm; 0 = nothing there. CIUpgradeModels measure sets and writes them.</summary>
+		public static readonly Dictionary<string, string> Shapes = UpgradeSculptShapes.All;
+		/// <summary>Whose clothes a mesh is: the end of its name (Armor_Leather_Boots_Scientist).</summary>
+		public static string Whose(Mesh raft) { string n = raft.name.Replace(" Instance", ""); return n.Substring(n.LastIndexOf('_') + 1); }
+		public static char Digit(float r) { return Digits[Mathf.Clamp(Mathf.RoundToInt(r / Unit), 1, Digits.Length - 1)]; }
 
-		/// <summary>The table's key for a bone.</summary>
-		public static string KeyOf(Mesh raft, string bone) { return raft.name.Replace(" Instance", "") + "|" + (bone.EndsWith("_L", StringComparison.Ordinal) || bone.EndsWith("_R", StringComparison.Ordinal) ? bone.Substring(0, bone.Length - 2) : bone); }
+		/// <summary>How far that shape reaches at a place (the angle in turns, the way along in metres), between its four neighbours; -1: nothing there.</summary>
+		static float Reach(string shape, float turn, float along)
+		{
+			float a = turn * Round - 0.5f, t = Mathf.Clamp((along - From) / Step - 0.5f, 0f, Along - 1.001f); int a0 = Mathf.FloorToInt(a), t0 = Mathf.FloorToInt(t); float fa = a - a0, ft = t - t0, sum = 0f, all = 0f;
+			for (int i = 0; i < 4; i++) { int r = Digits.IndexOf(shape[(t0 + i / 2) * Round + ((a0 + i % 2) % Round + Round) % Round]); float w = (i % 2 == 0 ? 1f - fa : fa) * (i / 2 == 0 ? 1f - ft : ft); if (r > 0) { sum += w * r * Unit; all += w; } }
+			return all > 0.05f ? sum / all : -1f;
+		}
+
+		/// <summary>One bone of who wears it: where it lies in the mesh, her shape round it and theirs.</summary>
+		sealed class Limb { public Vector3 At, X, Y, Z; public string Hers, Theirs; }
+		static Vector3 Push(Limb l, Vector3 p)
+		{
+			Vector3 d = p - l.At; float along = Vector3.Dot(d, l.Y), x = Vector3.Dot(d, l.X), z = Vector3.Dot(d, l.Z), r = Mathf.Sqrt(x * x + z * z); if (r < 0.002f) return Vector3.zero;
+			float turn = Mathf.Atan2(z, x) / (2f * Mathf.PI) + 0.5f, hers = Reach(l.Hers, turn, along), theirs = Reach(l.Theirs, turn, along); if (hers < 0f || theirs <= hers) return Vector3.zero;
+			// (what lies close moves the whole way, what stands off already less: never through each other)
+			float more = Mathf.Min(0.05f, theirs - hers + 0.001f), fade = Mathf.Max(0.015f, 2f * more); return (l.X * x + l.Z * z) * (more * Mathf.Exp(-Mathf.Max(0f, r - hers) / fade) / r);
+		}
 
 		/// <summary>How much larger than hers a mesh may be for ours to grow with it.</summary>
 		const float Most = 1.25f;
@@ -60,12 +78,12 @@ namespace DynamicIslands.Editor
 				Transform bone = no[i] >= 0 && no[i] < bones.Length ? bones[no[i]] : null; if (bone == null || no[i] >= bind.Length || !b.Bones.TryGetValue(bone.name, out hers)) { carry[i] = Matrix4x4.identity; if (bone != null && b.Bones.TryGetValue(b.First, out hers)) { int f = Array.FindIndex(bones, x => x != null && x.name == b.First); if (f >= 0 && f < bind.Length) carry[i] = bind[f].inverse * hers; } continue; }
 				carry[i] = bind[no[i]].inverse * hers; if (bone.name == b.First) first = carry[i];
 			}
-			// (round a bone, along none: its own y runs along it)
-			for (int i = 0; i < carry.Length; i++)
+			// (arms and legs: her shape round each bone against theirs)
+			var limbs = new Limb[carry.Length]; string whose = Whose(raft);
+			for (int i = 0; i < carry.Length && b.Bones.Count > 1; i++)
 			{
-				Transform bone = no[i] >= 0 && no[i] < bones.Length ? bones[no[i]] : null; float g; if (bone == null || no[i] >= bind.Length || !Thick.TryGetValue(KeyOf(raft, bone.name), out g) || Mathf.Abs(g - 1f) < 0.001f) continue;
-				Matrix4x4 lies = bind[no[i]].inverse; Vector3 at = lies.MultiplyPoint3x4(Vector3.zero), y = lies.MultiplyVector(Vector3.up).normalized; Matrix4x4 wide = Matrix4x4.identity; for (int r = 0; r < 3; r++) for (int k = 0; k < 3; k++) wide[r, k] = (r == k ? g : 0f) + (1f - g) * y[r] * y[k];
-				carry[i] = Matrix4x4.Translate(at) * wide * Matrix4x4.Translate(-at) * carry[i];
+				Transform bone = no[i] >= 0 && no[i] < bones.Length ? bones[no[i]] : null; string h, t2; if (bone == null || no[i] >= bind.Length || !Shapes.TryGetValue("Female|" + bone.name, out h) || !Shapes.TryGetValue(whose + "|" + bone.name, out t2) || whose == "Female") continue;
+				Matrix4x4 lies = bind[no[i]].inverse; limbs[i] = new Limb { At = lies.MultiplyPoint3x4(Vector3.zero), X = lies.MultiplyVector(Vector3.right).normalized, Y = lies.MultiplyVector(Vector3.up).normalized, Z = lies.MultiplyVector(Vector3.forward).normalized, Hers = h, Theirs = t2 }; same = false;
 			}
 			foreach (Matrix4x4 c in carry) for (int e = 0; e < 16; e++) if (Mathf.Abs(c[e] - Matrix4x4.identity[e]) > 0.001f) same = false;
 			// (her box carried over: how much larger than that is this one? Never smaller: the body under it is not)
@@ -78,6 +96,7 @@ namespace DynamicIslands.Editor
 				Matrix4x4 sum = Matrix4x4.zero; float all = 0f; for (int k = 0; k < 4; k++) { float w = s.Weights[4 * v + k]; if (w <= 0f) continue; Matrix4x4 c = carry[s.Bones[4 * v + k]]; all += w; for (int e = 0; e < 16; e++) sum[e] += w * c[e]; }
 				if (all <= 0f) continue; for (int e = 0; e < 16; e++) sum[e] /= all;
 				p[v] = box.center + move + Vector3.Scale(sum.MultiplyPoint3x4(p[v]) - box.center, grow); Vector3 a = sum.inverse.transpose.MultiplyVector(n[v]); n[v] = new Vector3(a.x / grow.x, a.y / grow.y, a.z / grow.z).normalized;
+				Vector3 push = Vector3.zero; for (int k = 0; k < 4; k++) { float w = s.Weights[4 * v + k]; Limb l = limbs[s.Bones[4 * v + k]]; if (w > 0f && l != null) push += w / all * Push(l, p[v]); } p[v] += push;
 				Vector3 g = Vector3.Scale(sum.MultiplyVector(t[v]), grow).normalized; t[v] = new Vector4(g.x, g.y, g.z, t[v].w);
 			}
 			m.vertices = p; m.normals = n; m.tangents = t; m.RecalculateBounds();

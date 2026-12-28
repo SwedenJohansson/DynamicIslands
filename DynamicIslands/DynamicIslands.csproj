@@ -328,6 +328,7 @@
     <Compile Include="UpgradeSculpts.cs" />
     <Compile Include="UpgradeSculptSpecs.cs" />
     <Compile Include="UpgradeSculptBodies.cs" />
+    <Compile Include="UpgradeSculptShapes.cs" />
     <Compile Include="DevTestsTrophies.cs" />
     <Compile Include="DevTestsTrophyHand.cs" />
     <Compile Include="MirrorIslands.cs" />
