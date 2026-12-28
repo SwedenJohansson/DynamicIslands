@@ -1163,8 +1163,8 @@ place Story_Light lm_kitchen at 2.4 4.9 y=2.3 yaw=0
 prop lm_kitchen light.bare=1
 place CaravanWorkbench cbench at 4.45 3.008 y=-2.9 yaw=270 sit
 place "VG_DecorationPrefabBase_Stool Variant" - at 3.6 3 y=-2.9 yaw=0 sit
-place Placeable_Shelf_Wood - at 2.199 3.95 y=-2.9 yaw=180 sit
-place TP_Moontown_Barrel01_Clean - at 0.85 3.75 y=-2.9 yaw=0 sit
+place Placeable_Shelf_Wood - at 2.359 3.95 y=-2.9 yaw=180 sit
+place TP_Moontown_Barrel01_Clean - at 0.7 3.72 y=-2.9 yaw=0 sit
 place Placeable_FirewoodRack - at 0.736 2.932 y=-2.9 yaw=90 sit
 call lg_box x=4.965 y=-0.95 z=2.9 w=0.05 h=0.4 d=2.3 al=wreckb
 push at 4.925 2.9 y=-1.07 yaw=90
