@@ -653,7 +653,7 @@ push at 0 0 h=0
 call lg_box x=17.695 y=6.62 z=51.042 w=.12 h=.16 d=17.031 al=iron yaw=-56.31 tilt=25.89
 call lg_box x=18.305 y=6.62 z=51.958 w=.12 h=.16 d=17.031 al=iron yaw=-56.31 tilt=25.89
 call lg_box x=24 y=9.97 z=47.5 w=1.7 h=.14 d=.3 al=beam yaw=-56.31 tilt=25.89
-call lg_box x=23 y=9.387 z=48.167 w=1.7 h=.14 d=.3 al=beam yaw=-56.31 tilt=25.89
+call lg_box x=22.5 y=9.095 z=48.5 w=1.7 h=.14 d=.3 al=beam yaw=-56.31 tilt=25.89
 call lg_box x=22 y=8.803 z=48.833 w=1.7 h=.14 d=.3 al=beam yaw=-56.31 tilt=25.89
 call lg_box x=21 y=8.22 z=49.5 w=1.7 h=.14 d=.3 al=beam yaw=-56.31 tilt=25.89
 call lg_box x=20 y=7.637 z=50.167 w=1.7 h=.14 d=.3 al=beam yaw=-56.31 tilt=25.89
