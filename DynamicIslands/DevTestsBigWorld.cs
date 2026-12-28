@@ -162,6 +162,7 @@ namespace DynamicIslands
 			double scan = parts.Elapsed.TotalMilliseconds / 20;
 			var at = typeof(CustomIslandSpawner).GetField("allPlansAt", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
 			if (at != null) at.SetValue(null, -100f);
+			CustomIslandSpawner.RecheckPlans();
 			parts.Reset(); parts.Start(); CustomIslandSpawner.AllPlansIslandNames(); double plansCold = parts.Elapsed.TotalMilliseconds;
 			Log("the pool's pick in parts (ms): folder scan " + scan.ToString("F1") + ", all plans' islands (cold) " + plansCold.ToString("F1") + ", pool " + poolAll.ToString("F1") + ", plans' islands " + planned.ToString("F1") + ", not again " + notAgain.ToString("F1") + ", too early " + tooEarly.ToString("F1"));
 			Check(ref ok, sw.ElapsedMilliseconds / 20.0 < 20.0, "the pool's pick " + (sw.ElapsedMilliseconds / 20.0).ToString("F1") + " ms (under 20)");

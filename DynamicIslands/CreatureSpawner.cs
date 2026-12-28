@@ -124,7 +124,7 @@ namespace DynamicIslands.Editor
 			if (spotOf.Count > 4096)
 			{
 				// (animals long gone: only those still in the world are kept)
-				var live = new HashSet<uint>(UnityEngine.Object.FindObjectsOfType<AI_NetworkBehaviour>().Where(a => a != null).Select(a => a.ObjectIndex));
+				var live = new HashSet<uint>(Animals.FindNow().Where(a => a != null).Select(a => a.ObjectIndex));
 				foreach (uint gone in spotOf.Keys.Where(k => !live.Contains(k)).ToList()) spotOf.Remove(gone);
 			}
 		}
@@ -245,6 +245,7 @@ namespace DynamicIslands.Editor
 		{
 			Network_Host_Entities host = null;
 			for (float t = 0; t < 30f && (host = HostEntities) == null; t += 0.5f) yield return new WaitForSeconds(0.5f);
+			if (root == null) yield break; // (the world was left while it waited)
 			if (host == null) { Debug.LogWarning("[CUSTOM ISLANDS] Raft's creature manager is missing: no creatures on '" + entry.HostName + "'"); yield break; }
 			ContentCatalog.CacheModels(host.AINetworkBehaviourPrefabs);
 
@@ -316,6 +317,10 @@ namespace DynamicIslands.Editor
 				w.Key.RecordedAlive = here;
 				w.Key.Strayed = 0;
 				spawned += here;
+				// (a spot a frame: an island's animals all made in one stopped the game for a moment as it arrived. Spots still
+				// to come are marked Spawning)
+				yield return null;
+				if (root == null || entry.Root != root || !Raft_Network.IsHost) yield break;
 			}
 			Debug.Log("[CUSTOM ISLANDS] '" + entry.HostName + "': " + spawned + " creature(s) spawned at " + wanted.Count + " spawn point(s)");
 		}
@@ -1372,7 +1377,7 @@ namespace DynamicIslands.Editor
 		{
 			if (Raft_Network.IsHost || max <= 0f) return;
 			AI_NetworkBehaviour ai = null;
-			try { ai = UnityEngine.Object.FindObjectsOfType<AI_NetworkBehaviour>().FirstOrDefault(a => a != null && a.ObjectIndex == index); } catch { }
+			try { ai = Animals.ByIndex(index); } catch { }
 			if (ai != null && SetHostHealth(ai, max, value)) { exactHealth.Remove(index); return; }
 			if (exactHealth.Count > 256)
 				foreach (uint old in exactHealth.Where(kv => Time.realtimeSinceStartup - kv.Value[2] >= ExactHealthSeconds).Select(kv => kv.Key).ToList()) exactHealth.Remove(old);

@@ -368,7 +368,6 @@ namespace DynamicIslands.Editor
 
 		static void RepelTick()
 		{
-			List<JellyFish> jellies = null;
 			foreach (IslandObjectRef light in lights)
 			{
 				if (light == null || !light.gameObject.activeInHierarchy) continue;
@@ -391,10 +390,9 @@ namespace DynamicIslands.Editor
 					}
 				}
 				// (Raft's jellyfish swim off when scared, as from Raft's own lights)
-				if (jellies == null) jellies = UnityEngine.Object.FindObjectsOfType<JellyFish>().ToList();
-				foreach (JellyFish j in jellies)
+				foreach (JellyFish j in Seen<JellyFish>.All)
 				{
-					if (j == null || (j.transform.position - c).sqrMagnitude > r * r) continue;
+					if (j == null || !j.gameObject.activeInHierarchy || (j.transform.position - c).sqrMagnitude > r * r) continue;
 					try
 					{
 						if (jellyScared == null) jellyScared = typeof(JellyFish).GetField("scared", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);

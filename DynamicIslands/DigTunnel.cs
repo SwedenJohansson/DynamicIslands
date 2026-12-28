@@ -99,7 +99,11 @@ namespace DynamicIslands.Editor
 				DigTunnel t = live[i];
 				if (t == null || !t.isActiveAndEnabled || t.ownMesh == null) continue;
 				float sY = Mathf.Abs(t.transform.lossyScale.y) > 1e-4f ? Mathf.Abs(t.transform.lossyScale.y) : 1f;
-				if (t.Distance(t.transform.InverseTransformPoint(world)) * sY >= 0f) continue;
+				// (well outside its rock: not in its passage. Asked every frame of every tunnel there is, and the way through
+				// it is worked out anew for the exact answer)
+				Vector3 local = t.transform.InverseTransformPoint(world);
+				if (t.ownMesh.bounds.SqrDistance(local) > 4f) continue;
+				if (t.Distance(local) * sY >= 0f) continue;
 				float near = float.MaxValue;
 				var at = new Vector2(world.x, world.z);
 				for (int k = 0; k < t.Openings.Count; k++) near = Mathf.Min(near, (t.Openings[k] - at).sqrMagnitude);
@@ -210,15 +214,32 @@ namespace DynamicIslands.Editor
 		public static void LightLinings(SphericalHarmonicsL2 deep, SphericalHarmonicsL2 open)
 		{
 			if (live.Count == 0 || DynamicIslands.InEditor() || LiningLightOff) return;
+			// (as good as the same light as when they were last lit: they keep it. Set anew twice a second all the same - the
+			// rock's skin and the hill beside it come and go by themselves)
+			bool same = Time.unscaledTime - litAt < 0.5f && Time.unscaledTime >= litAt && darkened.Count == litDarkened && Near(deep, litDeep) && Near(open, litOpen);
+			if (!same) { litRound++; litAt = Time.unscaledTime; litDeep = deep; litOpen = open; litDarkened = darkened.Count; }
 			for (int i = 0; i < live.Count; i++)
 			{
 				DigTunnel t = live[i];
-				if (t == null || !t.isActiveAndEnabled) continue;
+				if (t == null || !t.isActiveAndEnabled || t.litIn == litRound) continue;
+				t.litIn = litRound;
 				try { t.LightLining(deep, open); }
 				catch (Exception e) { if (!toldLight) Debug.LogWarning("[CUSTOM ISLANDS] Dug tunnel's light: " + e.Message); toldLight = true; }
 			}
 		}
 		static bool toldLight;
+		static float litAt = -100f;
+		static int litRound, litDarkened;
+		static SphericalHarmonicsL2 litDeep, litOpen;
+		[NonSerialized] int litIn;
+		/// <summary>Its rock was dressed anew: lit again at the next frame drawn.</summary>
+		internal void LightAgain() { litIn = 0; }
+
+		static bool Near(SphericalHarmonicsL2 a, SphericalHarmonicsL2 b)
+		{
+			for (int c = 0; c < 3; c++) for (int k = 0; k < 9; k++) if (Mathf.Abs(a[c, k] - b[c, k]) > 0.002f) return false;
+			return true;
+		}
 		/// <summary>Dev probes: leave the linings' light alone.</summary>
 		public static bool LiningLightOff;
 
@@ -576,6 +597,7 @@ namespace DynamicIslands.Editor
 			SideRockOnly(mr, 1);
 			GroundTop(mr, land);
 			MatchSkin(mr); // (after SplitTop: what it leaves in part 1 is the rim beside the hill's skin)
+			LightAgain(); // (its light was in the blocks just cleared)
 		}
 
 		/// <summary>Texture pairs of Raft's top/side rock shader: the top one is drawn on faces turned up.</summary>

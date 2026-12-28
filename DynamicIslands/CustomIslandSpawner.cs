@@ -253,7 +253,7 @@ namespace DynamicIslands.Editor
 			{
 				// (to the land's edge, not its centre: a player at the edge of a big island dropped into the sea when the
 				// centre was further away than the unload distance)
-				float edge = e.WaitingForFile ? 0f : Mathf.Max(0f, LandRadius(e.Name));
+				float edge = e.WaitingForFile || (e.Root == null && IslandCache.BeingRead(e.Name)) ? 0f : Mathf.Max(0f, LandRadius(e.Name));
 				float d = TestRaftFarAway ? float.PositiveInfinity : Mathf.Max(0f, Flat(e.Position - raftPos).magnitude - edge);
 				if (!TestPlayersFarAway) foreach (Vector3 pp in players) d = Mathf.Min(d, Mathf.Max(0f, Flat(e.Position - pp).magnitude - edge));
 				// The randomizer's extras on one of Raft's islands are there only while Raft's island is
@@ -703,9 +703,9 @@ namespace DynamicIslands.Editor
 				if (!File.Exists(path)) r = -1f;
 				else
 				{
-					IslandFile file = IslandFile.Load(path);
-					r = IslandSpawner.LandRadius(file);
-					elevationCache[name] = file.Elevation;
+					// (kept on disk: a world's first look read every one of its islands' whole files for this)
+					float up;
+					if (IslandCache.SizeOf(name, out r, out up)) elevationCache[name] = up; else r = -1f;
 				}
 			}
 			catch (Exception ex) { Debug.LogWarning("[CUSTOM ISLANDS] Could not read island '" + name + "': " + ex.Message); r = -1; }
@@ -719,7 +719,7 @@ namespace DynamicIslands.Editor
 		static readonly Dictionary<string, float> elevationCache = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase);
 
 		/// <summary>An island file written again: its size read from it anew.</summary>
-		internal static void ForgetSize(string name) { radiusCache.Remove(name); elevationCache.Remove(name); radiusFailedAt.Remove(name); }
+		internal static void ForgetSize(string name) { radiusCache.Remove(name); elevationCache.Remove(name); radiusFailedAt.Remove(name); IslandCache.RecheckSize(name); }
 
 		/// <summary>Placing an island whose file doesn't exist yet (being generated): its size until then.</summary>
 		internal static void CacheSize(string name, float radius, float elevation)
@@ -740,6 +740,9 @@ namespace DynamicIslands.Editor
 		#endregion
 
 		#region Pool (spawnpool.txt)
+
+		/// <summary>A pool entry that is a saved island (not one made new from a map type).</summary>
+		internal static bool IsSavedName(string entry) { return entry != GeneratedEntry && !entry.StartsWith(TypePrefix, StringComparison.OrdinalIgnoreCase); }
 
 		/// <summary>
 		/// The islands taking part and their weights, with "*" expanded to every saved island not listed. forWorld: leave out
@@ -832,7 +835,10 @@ namespace DynamicIslands.Editor
 		}
 
 		static HashSet<string> allPlans;
-		static float allPlansAt = -100f;
+		static float allPlansAt = -100f, allPlansReadAt = -100f;
+		static string allPlansOf;
+		/// <summary>An island file changed: the plans' islands are looked at in full at the next look (10 s at most).</summary>
+		internal static void RecheckPlans() { allPlansOf = null; }
 
 		/// <summary>
 		/// Every island the saved world plans bring by name, and the islands those islands' own rules bring (looked at again
@@ -841,6 +847,12 @@ namespace DynamicIslands.Editor
 		public static HashSet<string> AllPlansIslandNames()
 		{
 			if (allPlans != null && Time.unscaledTime - allPlansAt < 10f) return allPlans;
+			// (the same plan files as last time: their islands are too - every plan was read and cut up anew every 10 s. The
+			// islands' own rules are asked again once a minute)
+			string files = null;
+			try { files = string.Join("|", WorldPlan.All().Where(p => !WorldPlan.IsBuiltIn(p)).Select(p => p + ":" + System.IO.File.GetLastWriteTimeUtc(WorldPlan.PathFor(p)).Ticks).ToArray()); }
+			catch { }
+			if (allPlans != null && files != null && files == allPlansOf && Time.unscaledTime - allPlansReadAt < 60f) { allPlansAt = Time.unscaledTime; return allPlans; }
 			var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 			Action<IEnumerable<IntroRule>, Queue<string>> take = (rules, next) =>
 			{
@@ -852,6 +864,7 @@ namespace DynamicIslands.Editor
 					foreach (string n in found) if (names.Add(n)) next.Enqueue(n);
 				}
 			};
+			bool whole = true; // (a plan that couldn't be read just now: looked at again after 10 s, as before)
 			try
 			{
 				var queue = new Queue<string>();
@@ -859,14 +872,15 @@ namespace DynamicIslands.Editor
 				{
 					if (WorldPlan.IsBuiltIn(p)) continue;
 					WorldPlan plan = WorldPlan.Load(p);
-					if (plan != null) take(plan.Rules, queue);
+					if (plan != null) take(plan.Rules, queue); else whole = false;
 				}
 				// (islands that bring other islands: those come with the plan too)
 				for (int guard = 0; queue.Count > 0 && guard < 2000; guard++) take(IslandCache.RulesOf(queue.Dequeue()), queue);
 			}
-			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Looking for the world plans' islands: " + e.Message); }
+			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Looking for the world plans' islands: " + e.Message); whole = false; }
 			allPlans = names;
-			allPlansAt = Time.unscaledTime;
+			allPlansAt = allPlansReadAt = Time.unscaledTime;
+			allPlansOf = whole ? files : null;
 			return names;
 		}
 
@@ -935,7 +949,7 @@ namespace DynamicIslands.Editor
 		{
 			// (a loaded one from its settings; else from a cache kept on disk, as TooEarly: a new session's first pick read every
 			// finished island's whole file)
-			return e.Root != null ? IslandQuest.From(IslandCache.PropsOf(e)).Steps.Count > 0 : IslandCache.HasQuestSteps(e.Name);
+			return e.Root != null ? IslandQuest.Shared(IslandCache.PropsOf(e)).Steps.Count > 0 : IslandCache.HasQuestSteps(e.Name);
 		}
 
 		/// <summary>Dev tests: the next pick, instead of a random one.</summary>

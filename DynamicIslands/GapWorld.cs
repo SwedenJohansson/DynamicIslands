@@ -187,8 +187,9 @@ namespace DynamicIslands.Editor
 		{
 			if (e == null || e.Root == null) return null;
 			target = (target ?? "").Trim();
-			foreach (TriggerZone z in e.Root.GetComponentsInChildren<TriggerZone>(true))
+			foreach (TriggerZone z in Behaviours.ChildCache<TriggerZone>.Of(e.Root))
 			{
+				if (z == null) continue;
 				IslandObjectRef r = z.GetComponent<IslandObjectRef>();
 				if (target.Length == 0) { if (r != null && r.Index == index) return z; continue; }
 				if (z.Id.Trim().Equals(target, StringComparison.OrdinalIgnoreCase) || (r != null && r.Name.Trim().Equals(target, StringComparison.OrdinalIgnoreCase))) return z;

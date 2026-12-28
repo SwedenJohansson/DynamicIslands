@@ -101,7 +101,8 @@ namespace DynamicIslands.Editor
 			try
 			{
 				if (!Raft_Network.IsHost || !WorldCopy.InRaftSave || !LoadSceneManager.IsGameSceneLoaded || !CustomIslandSpawner.RaftPosition.HasValue) return;
-				if (UnityEngine.Object.FindObjectsOfType<Block>().Length == 0) return; // (the raft's blocks aren't known yet)
+				List<Block> blocks = BlockCreator.GetPlacedBlocks();
+				if (blocks == null || blocks.Count == 0) return; // (the raft's blocks aren't known yet)
 				var there = new HashSet<uint>(Resources.FindObjectsOfTypeAll<Storage_Small>().Where(s => s != null).Select(s => s.ObjectIndex));
 				List<uint> gone = builders.Keys.Where(k => !there.Contains(k)).ToList();
 				if (gone.Count == 0) return;

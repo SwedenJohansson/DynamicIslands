@@ -411,9 +411,9 @@ namespace DynamicIslands.Editor
 		void ScanFish()
 		{
 			fishSystems.RemoveAll(s => s == null);
-			foreach (FishSchool school in FindObjectsOfType<FishSchool>())
+			foreach (FishSchool school in Seen<FishSchool>.All)
 			{
-				if (school == null || Flat(school.transform.position - centre).magnitude > Radius + 30f) continue;
+				if (school == null || !school.gameObject.activeInHierarchy || Flat(school.transform.position - centre).magnitude > Radius + 30f) continue;
 				foreach (ParticleSystem ps in school.GetComponentsInChildren<ParticleSystem>())
 				{
 					if (fishSystems.Contains(ps)) continue;
@@ -467,7 +467,7 @@ namespace DynamicIslands.Editor
 		void ScanBobbers()
 		{
 			bobbers.Clear();
-			foreach (Bobber b in FindObjectsOfType<Bobber>())
+			foreach (Bobber b in Seen<Bobber>.All)
 				if (b != null && b.gameObject.activeInHierarchy && Flat(b.transform.position - centre).magnitude < Radius + 40f) bobbers.Add(b);
 		}
 

@@ -4555,6 +4555,7 @@ Other files:
 | `testkit.txt` | Whether the editor's **Test** gives the starter kit (**Kit: On/Off**, [4.9](#49-trying-the-island-in-a-world-test)) |
 | `errors.txt` | The errors the mod noticed, to attach to a report ([14](#14-reporting-a-problem)) |
 | `notbeforecache.txt` | The islands' "not before" distances, kept so random islands are picked fast (made again if you delete it) |
+| `questlinecache.txt`, `sizecache1.txt` | Each saved island's title, quest and size, so a world starts without reading every island file (made again if you delete them) |
 | `deleted\` | Islands you deleted in the editor (move one back to get it back; a saved world that needs one gets it back by itself, [4.7](#47-saving-and-sharing)); in its own folders: unsaved editor work thrown away (`autosave\`), generator presets (`presets\`), object groups and stamps (`groups\`, `stamps\`), world plans (`plans\`), the old copies **Give my worlds this version** set aside (`kept versions\`) and half-written files (`unfinished\`) |
 | `worlds\removed\` | The files of worlds deleted in Raft, moved here by **Tidy up** ([4.7](#47-saving-and-sharing)) |
 | `catalog_index.txt`, `placeables*.txt` | Where the editor finds Raft's objects. After a Raft update the main menu makes it again in the background (under a minute; the log says what it did) |

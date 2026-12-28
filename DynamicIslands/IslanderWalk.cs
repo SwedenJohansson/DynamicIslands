@@ -84,7 +84,10 @@ namespace DynamicIslands.Editor
 		internal static TriggerZone ZoneOf(IslandWorldState.Entry e, string id)
 		{
 			if (e == null || e.Root == null || string.IsNullOrEmpty(id)) return null;
-			return e.Root.GetComponentsInChildren<TriggerZone>(true).FirstOrDefault(z => string.Equals(z.Id, id, StringComparison.OrdinalIgnoreCase));
+			// (the island's zones as kept: an escort asked every frame, and each time the whole island was walked for them)
+			foreach (TriggerZone z in Behaviours.ChildCache<TriggerZone>.Of(e.Root))
+				if (z != null && string.Equals(z.Id, id, StringComparison.OrdinalIgnoreCase)) return z;
+			return null;
 		}
 
 		internal static bool Inside(TriggerZone z, Vector3 p)
@@ -330,8 +333,14 @@ namespace DynamicIslands.Editor
 				State = "arrived";
 				return;
 			}
-			Network_Player p = Players.All.Where(x => x != null)
-				.OrderBy(x => (x.transform.position - transform.position).sqrMagnitude).FirstOrDefault();
+			Network_Player p = null;
+			float nearest = float.MaxValue;
+			foreach (Network_Player x in Players.All)
+			{
+				if (x == null) continue;
+				float sq = (x.transform.position - transform.position).sqrMagnitude;
+				if (sq < nearest) { nearest = sq; p = x; }
+			}
 			if (p == null) { State = "wait"; return; }
 			// (12-25: the player stands in the zone: she walks on into it instead of stopping FollowDistance short of them. A zone
 			// not much wider than that - The Long Game's supper table, r 2.6 - had her standing just outside, the step never done)
@@ -450,13 +459,35 @@ namespace DynamicIslands.Editor
 			bool moving = v > 0.15f;
 			try
 			{
-				foreach (AnimatorControllerParameter par in anim.parameters)
-				{
-					if (par.type == AnimatorControllerParameterType.Float && (par.name == "Velocity" || par.name == "VelocityZ" || par.name == "Speed" || par.name == "MoveSpeed" || par.name == "Forward" || par.name == "Vertical")) anim.SetFloat(par.name, v);
-					else if (par.type == AnimatorControllerParameterType.Bool && (par.name == "Moving" || par.name == "Walk" || par.name == "Walking" || par.name == "IsMoving" || par.name == "Grounded" || par.name == "OnGround")) anim.SetBool(par.name, par.name.IndexOf("round", StringComparison.Ordinal) >= 0 || moving);
-				}
+				if (moveParams == null || paramsOf != anim.runtimeAnimatorController) FindParams();
+				if (moveParams == null) return;
+				foreach (int id in moveParams) anim.SetFloat(id, v);
+				foreach (int id in movingParams) anim.SetBool(id, moving);
+				foreach (int id in groundParams) anim.SetBool(id, true);
 			}
-			catch { anim = null; }
+			catch { anim = null; moveParams = null; }
+		}
+
+		// (the animator's move parameters by number, found once: anim.parameters makes a new list with new names each time it is
+		// asked, and every islander asked every frame)
+		int[] moveParams, movingParams, groundParams;
+		RuntimeAnimatorController paramsOf;
+
+		void FindParams()
+		{
+			moveParams = null;
+			if (!anim.isInitialized) return;
+			var move = new List<int>(); var walks = new List<int>(); var ground = new List<int>();
+			foreach (AnimatorControllerParameter par in anim.parameters)
+			{
+				string n = par.name;
+				if (par.type == AnimatorControllerParameterType.Float && (n == "Velocity" || n == "VelocityZ" || n == "Speed" || n == "MoveSpeed" || n == "Forward" || n == "Vertical")) move.Add(par.nameHash);
+				else if (par.type == AnimatorControllerParameterType.Bool && (n == "Moving" || n == "Walk" || n == "Walking" || n == "IsMoving")) walks.Add(par.nameHash);
+				else if (par.type == AnimatorControllerParameterType.Bool && (n == "Grounded" || n == "OnGround")) ground.Add(par.nameHash);
+			}
+			movingParams = walks.ToArray(); groundParams = ground.ToArray();
+			paramsOf = anim.runtimeAnimatorController;
+			moveParams = move.ToArray();
 		}
 
 		/// <summary>Tests: the animator's parameter names.</summary>

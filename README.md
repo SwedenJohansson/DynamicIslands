@@ -236,6 +236,7 @@ Island files and settings live in `<Raft>\Mods\DynamicIslands\`:
 | `worlds\<world id>-<player id>.rewards` | Which quest rewards this player has had, or is still owed, in each world |
 | `rulescache.txt` | The island rules of every saved island, kept so the plan editor needn't read every island file again (safe to delete) |
 | `notbeforecache.txt` | Each saved island's "not before" distance, kept so random islands are picked without reading every island file (safe to delete) |
+| `questlinecache.txt`, `sizecache1.txt` | Each saved island's quest line (steps, quests, title, quest title) and its land's radius and elevation, for the quest count and streaming (safe to delete; `questcache.txt` of 3.6.5 and older is no longer used) |
 | `maptypes\<name>.maptype` | Your own map types as text (land, height, content lines; a help header explains them); `ExportMapType` writes a built-in one to start from |
 | `raft_*.txt`, `island_thumbs\`, `island_heights\` | Measurements of Raft's islands the generator uses (they come with the mod; a copy here is read first) |
 

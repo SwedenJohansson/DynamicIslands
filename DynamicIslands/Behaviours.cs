@@ -274,7 +274,7 @@ namespace DynamicIslands.Editor
 		public string ObjectName = "";
 		public Dictionary<string, string> Props = new Dictionary<string, string>();
 		public string Name { get { return ObjectProps.Get(Props, BehaviourProps.Name); } }
-		void Awake() { Behaviours.RefsMade++; }
+		void Awake() { Behaviours.RefMade(transform); }
 	}
 
 	/// <summary>
@@ -551,7 +551,7 @@ namespace DynamicIslands.Editor
 			r.Index = index;
 			r.ObjectName = objectName;
 			r.Props = new Dictionary<string, string>(props);
-			RefsMade++; // (an inactive object's Awake waits for it to show)
+			RefMade(go.transform); // (an inactive object's Awake waits for it to show)
 			PlayerFeatures.Attach(go, r);
 			if (!BehaviourProps.Any(props)) return;
 			if (ObjectProps.GetFloat(props, BehaviourProps.Spin, 0f) != 0f || ObjectProps.GetFloat(props, BehaviourProps.Bob, 0f) != 0f || BehaviourProps.Moves(props))
@@ -675,14 +675,32 @@ namespace DynamicIslands.Editor
 		/// again only when an object was added under it, taken away, or given its settings - RefsOf walked the island's
 		/// whole hierarchy on every call, many times a second (the lures, the minimap, the gap features; 3.6.4 stutters).</summary>
 		static readonly Dictionary<GameObject, KeyValuePair<long, IslandObjectRef[]>> refsOf = new Dictionary<GameObject, KeyValuePair<long, IslandObjectRef[]>>();
-		/// <summary>Bumped each time an object gets its ref (Attach, or any AddComponent: IslandObjectRef.Awake).</summary>
-		internal static int RefsMade;
+		/// <summary>How many objects got their ref (Attach, or any AddComponent: IslandObjectRef.Awake), by the scene root they
+		/// are under: one count for all had every loaded island walked again at each object that streamed in on another.</summary>
+		static readonly Dictionary<int, int> refsMade = new Dictionary<int, int>();
+
+		internal static void RefMade(Transform t)
+		{
+			// (not under anything yet: the island's hierarchy grows when it is put there, which counts by itself)
+			if (t.parent == null && t.childCount == 0) return;
+			int root = t.root.GetInstanceID(), n;
+			refsMade.TryGetValue(root, out n);
+			refsMade[root] = n + 1;
+		}
+
+		/// <summary>Changes when an object is added under the root's hierarchy, taken away or given its ref.</summary>
+		static long ShapeOf(GameObject root)
+		{
+			int n;
+			refsMade.TryGetValue(root.transform.root.GetInstanceID(), out n);
+			return ((long)n << 32) | (uint)root.transform.hierarchyCount;
+		}
 
 		internal static IslandObjectRef[] RefArray(IslandWorldState.Entry e)
 		{
 			if (e == null || e.Root == null) return new IslandObjectRef[0];
 			GameObject root = e.Root;
-			long shape = ((long)RefsMade << 32) | (uint)root.transform.hierarchyCount;
+			long shape = ShapeOf(root);
 			KeyValuePair<long, IslandObjectRef[]> c;
 			if (refsOf.TryGetValue(root, out c) && c.Key == shape) return c.Value;
 			if (c.Value == null) foreach (GameObject gone in refsOf.Keys.Where(k => k == null).ToList()) refsOf.Remove(gone);
@@ -699,7 +717,7 @@ namespace DynamicIslands.Editor
 			internal static T[] Of(GameObject root)
 			{
 				if (root == null) return new T[0];
-				long shape = ((long)RefsMade << 32) | (uint)root.transform.hierarchyCount;
+				long shape = ShapeOf(root);
 				KeyValuePair<long, T[]> c;
 				if (of.TryGetValue(root, out c) && c.Key == shape) return c.Value;
 				if (c.Value == null) foreach (GameObject gone in of.Keys.Where(k => k == null).ToList()) of.Remove(gone);
@@ -1762,7 +1780,7 @@ namespace DynamicIslands.Editor
 		/// <summary>The island's name as players see it (its title, or the file name).</summary>
 		public static string IslandTitle(IslandWorldState.Entry e)
 		{
-			string t = ObjectProps.Get(IslandCache.PropsOf(e), IslandProps.Title);
+			string t = IslandCache.QuestLineOf(e).Title;
 			return t.Length > 0 ? t : e.Label.Length > 0 ? e.Label : WorldRandomizer.Readable(e.HostName);
 		}
 

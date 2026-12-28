@@ -60,7 +60,54 @@ namespace DynamicIslands.Editor
 				catch (System.Exception) { } // never registered
 			}
 			SpawnedRoots.Remove(root);
+			try { if (DynamicIslands.instance != null) DynamicIslands.instance.StartCoroutine(FreeLater(MadeFor(root))); }
+			catch (System.Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Freeing the island's memory: " + e.Message); }
 			Object.Destroy(root);
+		}
+
+		/// <summary>The name of a terrain data made here (one begun as a copy of Raft's has SeaGrass's).</summary>
+		const string LandName = "CI_Land";
+		/// <summary>Tests: how many things of unloaded islands were freed.</summary>
+		internal static int Freed;
+
+		/// <summary>What was made for this one island and nothing else uses: its ground's terrain data, its animals' walking
+		/// maps, its cave hills' skins, its flying underside and coast. Unity keeps such things when the island's objects go, so every
+		/// island that came and went left its ground in memory until the game was closed. Never a mesh, texture or
+		/// terrain of Raft's or one that islands share: only what is named here.</summary>
+		static List<Object> MadeFor(GameObject root)
+		{
+			var made = new List<Object>();
+			Transform land = root.transform.Find("Terrain");
+			Terrain ground = land != null ? land.GetComponent<Terrain>() : null;
+			if (ground != null && ground.terrainData != null && (ground.terrainData.name == LandName || SeaGrass.CutsOut(ground.terrainData)))
+			{
+				TerrainPainter.ForgetGrassLine(ground);
+				made.Add(ground.terrainData);
+			}
+			foreach (UnityEngine.AI.NavMeshSurface s in root.GetComponents<UnityEngine.AI.NavMeshSurface>())
+				if (s.navMeshData != null) made.Add(s.navMeshData);
+			// (the hill's collider has its own, one-sided)
+			foreach (Mesh m in root.GetComponentsInChildren<MeshFilter>(true).Select(f => f.sharedMesh).Concat(root.GetComponentsInChildren<MeshCollider>(true).Select(c => c.sharedMesh)))
+			{
+				if (m != null && (m.name == "CI_FlyingUnderside" || m.name == "CI_FlyingCoast" || m.name.StartsWith(CaveMountain.SkinName, System.StringComparison.Ordinal) || m.name == CaveGround.SkirtName) && !made.Contains(m)) made.Add(m);
+			}
+			return made;
+		}
+
+		static System.Collections.IEnumerator FreeLater(List<Object> made)
+		{
+			if (made.Count == 0) yield break;
+			// (well after the island's objects are gone: work on a worker thread or spread over frames may still end)
+			yield return new WaitForSecondsRealtime(10f);
+			foreach (Object o in made)
+			{
+				if (o == null) continue;
+				var walk = o as UnityEngine.AI.NavMeshData;
+				if (walk != null) UnityEngine.AI.NavMeshBuilder.Cancel(walk);
+				Object.Destroy(o);
+				Freed++;
+				yield return null; // (one a frame)
+			}
 		}
 
 		#region Elevation (flying and underwater islands)
@@ -454,6 +501,7 @@ namespace DynamicIslands.Editor
 		{
 			// (a terrain with sea grass starts as a copy of Raft's, which draws the tufts cut out - SeaGrass.NewTerrainData)
 			var data = grass ? SeaGrass.NewTerrainData() : new TerrainData();
+			if (!SeaGrass.CutsOut(data)) data.name = LandName; // (ours: FreeLater)
 			// Resolution must be set before size (setting resolution rescales size)
 			data.heightmapResolution = heightmapResolution;
 			data.size = size;

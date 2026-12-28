@@ -157,6 +157,8 @@ namespace DynamicIslands.Editor
 		{
 			if (!LoadSceneManager.IsGameSceneLoaded || !Raft_Network.IsHost || !IslandWorldState.ForThisWorld) return;
 			float now = Time.unscaledTime;
+			HashSet<int> before = null;
+			var placed = new List<KeyValuePair<Vector3, Vector3>>(); // where, and how it lay
 			for (int i = saved.Count - 1; i >= 0; i--)
 			{
 				Saved s = saved[i];
@@ -171,18 +173,26 @@ namespace DynamicIslands.Editor
 				Item_Base b = ItemManager.GetItemByName(s.Item);
 				if (b == null) { Debug.LogWarning("[CUSTOM ISLANDS] A dropped item on '" + e.Name + "' is no item here: " + s.Item); continue; }
 				Vector3 at = e.Position + s.Offset;
-				var before = new HashSet<int>(UnityEngine.Object.FindObjectsOfType<PickupItem>().Select(p => p.GetInstanceID()));
-				Helper.DropItem(new ItemInstance(b, s.Amount, s.Uses, s.Exclusive ?? ""), at + Vector3.up * 0.2f, Vector3.zero, false);
-				// (Raft throws a dropped item up a little: this one lies where it lay)
-				foreach (PickupItem p in UnityEngine.Object.FindObjectsOfType<PickupItem>())
-				{
-					if (p == null || before.Contains(p.GetInstanceID())) continue;
-					p.transform.eulerAngles = s.Euler;
-					Rigidbody rb = p.GetComponent<Rigidbody>();
-					if (rb != null) { rb.velocity = Vector3.zero; rb.angularVelocity = Vector3.zero; }
-				}
+				// (looked through the scene once for all of them, not twice for each: a world with many had a long stop here)
+				if (before == null) before = new HashSet<int>(UnityEngine.Object.FindObjectsOfType<PickupItem>().Select(p => p.GetInstanceID()));
+				try { Helper.DropItem(new ItemInstance(b, s.Amount, s.Uses, s.Exclusive ?? ""), at + Vector3.up * 0.2f, Vector3.zero, false); }
+				catch (Exception ex) { Debug.LogWarning("[CUSTOM ISLANDS] Dropping " + s.Item + " again on '" + e.Name + "': " + ex.Message); continue; }
+				placed.Add(new KeyValuePair<Vector3, Vector3>(at + Vector3.up * 0.2f, s.Euler));
 				SavedPlaced++;
 				Debug.Log("[CUSTOM ISLANDS] A dropped item (" + s.Item + ") from the save lies on '" + e.Name + "' again");
+			}
+			if (placed.Count == 0) return;
+			// (Raft throws a dropped item up a little: these lie where they lay. Each new one is the one put nearest to it)
+			foreach (PickupItem p in UnityEngine.Object.FindObjectsOfType<PickupItem>())
+			{
+				if (p == null || before.Contains(p.GetInstanceID()) || placed.Count == 0) continue;
+				int k = 0;
+				for (int j = 1; j < placed.Count; j++)
+					if ((placed[j].Key - p.transform.position).sqrMagnitude < (placed[k].Key - p.transform.position).sqrMagnitude) k = j;
+				p.transform.eulerAngles = placed[k].Value;
+				placed.RemoveAt(k);
+				Rigidbody rb = p.GetComponent<Rigidbody>();
+				if (rb != null) { rb.velocity = Vector3.zero; rb.angularVelocity = Vector3.zero; }
 			}
 		}
 
@@ -207,12 +217,12 @@ namespace DynamicIslands.Editor
 		/// <summary>Dropped items lying free in the world (not on the raft); with inactiveToo also switched-off ones.</summary>
 		static IEnumerable<PickupItem> Dropped(bool inactiveToo = false)
 		{
-			Raft raft = UnityEngine.Object.FindObjectOfType<Raft>();
+			Raft raft = ComponentManager<Raft>.Value ?? UnityEngine.Object.FindObjectOfType<Raft>();
 			Transform raftT = raft != null ? raft.transform : null;
 			// (FindObjectsOfType never finds switched-off objects: inactiveToo asks Unity for all of them, the scene's only -
 			// a dropped item switched off far away was left out of the world file - sweep 11-14)
 			IEnumerable<PickupItem> all = inactiveToo
-				? Resources.FindObjectsOfTypeAll<PickupItem>().Where(x => x != null && x.gameObject.scene.IsValid() && x.gameObject.hideFlags == HideFlags.None)
+				? Resources.FindObjectsOfTypeAll<PickupItem>().Where(x => x != null && x.isDropped && x.gameObject.scene.IsValid() && x.gameObject.hideFlags == HideFlags.None)
 				: (IEnumerable<PickupItem>)UnityEngine.Object.FindObjectsOfType<PickupItem>();
 			foreach (PickupItem p in all)
 			{

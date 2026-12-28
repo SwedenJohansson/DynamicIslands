@@ -86,11 +86,39 @@ namespace DynamicIslands.Editor
 		public static int CountIn(IDictionary<string, string> props)
 		{
 			int n = 1;
-			for (int i = 1; i < MaxQuests; i++) if (ObjectProps.Get(props, Key(KeySteps, i)).Trim().Length > 0) n = i + 1;
+			for (int i = 1; i < MaxQuests; i++) if (!string.IsNullOrWhiteSpace(RawOf(props, KeySteps, i))) n = i + 1;
 			return n;
 		}
 
 		public static IslandQuest From(IDictionary<string, string> props) { return From(props, 0); }
+
+		sealed class Parsed { public string Title, Intro, Steps, Reward, Done, Timers; public IslandQuest Quest; }
+		static readonly System.Runtime.CompilerServices.ConditionalWeakTable<object, Parsed[]> parsed = new System.Runtime.CompilerServices.ConditionalWeakTable<object, Parsed[]>();
+		// (asked on worker threads too: IslandCache.LinesReady)
+		static readonly System.Collections.Concurrent.ConcurrentDictionary<string, string[]> keys = new System.Collections.Concurrent.ConcurrentDictionary<string, string[]>();
+
+		static string RawOf(IDictionary<string, string> props, string key, int n)
+		{
+			string[] all;
+			if (!keys.TryGetValue(key, out all)) keys[key] = all = Enumerable.Range(0, MaxQuests).Select(i => Key(key, i)).ToArray();
+			return ObjectProps.Get(props, all[n]);
+		}
+
+		/// <summary>Quest n of the settings, for looking at only (never change what it returns: everyone who asks gets the same
+		/// one): read from its texts once, and again only when one of them was changed. A world's timers ask for every
+		/// island's quests several times a second, each time all the texts were cut up and cleaned anew.</summary>
+		public static IslandQuest Shared(IDictionary<string, string> props, int n = 0)
+		{
+			if (props == null || n < 0 || n >= MaxQuests) return From(props, n);
+			Parsed[] of = parsed.GetValue(props, k => new Parsed[MaxQuests]);
+			string title = RawOf(props, KeyTitle, n), intro = RawOf(props, KeyIntro, n), steps = RawOf(props, KeySteps, n),
+				reward = RawOf(props, KeyReward, n), done = RawOf(props, KeyDone, n), timers = RawOf(props, KeyTimers, n);
+			Parsed p = of[n];
+			if (p == null || !ReferenceEquals(p.Title, title) || !ReferenceEquals(p.Intro, intro) || !ReferenceEquals(p.Steps, steps) ||
+				!ReferenceEquals(p.Reward, reward) || !ReferenceEquals(p.Done, done) || !ReferenceEquals(p.Timers, timers))
+				of[n] = p = new Parsed { Title = title, Intro = intro, Steps = steps, Reward = reward, Done = done, Timers = timers, Quest = From(props, n) };
+			return p.Quest;
+		}
 
 		/// <summary>
 		/// Quest n of the island's settings. Its texts are made plain for showing (an island's "&lt;size=300&gt;" title covered
@@ -178,7 +206,7 @@ namespace DynamicIslands.Editor
 		/// <summary>The island's quest n (0 = the main quest).</summary>
 		public static IslandQuest QuestOf(IslandWorldState.Entry e, int n)
 		{
-			return e != null ? IslandQuest.From(IslandCache.PropsOf(e), n) : new IslandQuest();
+			return e != null ? IslandQuest.Shared(IslandCache.PropsOf(e), n) : new IslandQuest();
 		}
 
 		/// <summary>How many quests the island has (ROADMAP LM4).</summary>

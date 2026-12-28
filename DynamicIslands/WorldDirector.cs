@@ -574,12 +574,9 @@ namespace DynamicIslands.Editor
 					.SelectMany(p => p.Where(kv => kv.Key.StartsWith(BehaviourProps.EventPrefix) || kv.Key.StartsWith(BehaviourProps.ElsePrefix)))
 					.SelectMany(kv => ObjAction.ParseLines(kv.Value)).Where(a => a.Verb == "signal" && a.Arg.Trim().Length > 0)
 					.Select(a => a.Arg.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
-				info.Notes = Enumerable.Range(0, f.Objects.Count).Where(i => ObjectProps.IsNote(f.Objects[i].Name, f.Objects[i].Props) && ObjectProps.Get(f.Objects[i].Props, ObjectProps.NoteText).Trim().Length > 0).ToList();
+				info.Notes = NotesIn(f);
 				info.NoteTexts = info.Notes.ToDictionary(i => i, i => new KeyValuePair<string, string>(ObjectProps.Get(f.Objects[i].Props, ObjectProps.NoteTitle).Trim(), ObjectProps.Get(f.Objects[i].Props, ObjectProps.NoteText).Trim()));
-				Func<int, IDictionary<string, string>, IEnumerable<string>> journal = (i, p) => p == null ? Enumerable.Empty<string>() : p
-					.Where(kv => kv.Key.StartsWith(BehaviourProps.EventPrefix) || kv.Key.StartsWith(BehaviourProps.ElsePrefix))
-					.SelectMany(kv => ObjAction.ParseLines(kv.Value)).Where(a => a.Verb == "journal" && a.Target.Length > 0).Select(a => i + ":" + a.Target);
-				info.EventPages = Enumerable.Range(0, f.Objects.Count).SelectMany(i => journal(i, f.Objects[i].Props)).Concat(journal(Behaviours.IslandIndex, f.Props)).Distinct().ToList();
+				info.EventPages = EventPagesIn(f);
 				// (and what those pages say: the quest book's preview shows them)
 				Func<int, IDictionary<string, string>, IEnumerable<KeyValuePair<string, string>>> journalText = (i, p) => p == null ? Enumerable.Empty<KeyValuePair<string, string>>() : p
 					.Where(kv => kv.Key.StartsWith(BehaviourProps.EventPrefix) || kv.Key.StartsWith(BehaviourProps.ElsePrefix))
@@ -596,8 +593,23 @@ namespace DynamicIslands.Editor
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Could not read island '" + name + "': " + e.Message); return null; }
 		}
 
+		/// <summary>An island's notes with a text, by object number.</summary>
+		static List<int> NotesIn(IslandFile f)
+		{
+			return Enumerable.Range(0, f.Objects.Count).Where(i => ObjectProps.IsNote(f.Objects[i].Name, f.Objects[i].Props) && ObjectProps.Get(f.Objects[i].Props, ObjectProps.NoteText).Trim().Length > 0).ToList();
+		}
+
+		/// <summary>The journal pages an island's events write ("object number:title").</summary>
+		static List<string> EventPagesIn(IslandFile f)
+		{
+			Func<int, IDictionary<string, string>, IEnumerable<string>> journal = (i, p) => p == null ? Enumerable.Empty<string>() : p
+				.Where(kv => kv.Key.StartsWith(BehaviourProps.EventPrefix) || kv.Key.StartsWith(BehaviourProps.ElsePrefix))
+				.SelectMany(kv => ObjAction.ParseLines(kv.Value)).Where(a => a.Verb == "journal" && a.Target.Length > 0).Select(a => i + ":" + a.Target);
+			return Enumerable.Range(0, f.Objects.Count).SelectMany(i => journal(i, f.Objects[i].Props)).Concat(journal(Behaviours.IslandIndex, f.Props)).Distinct().ToList();
+		}
+
 		/// <summary>Forgets what was read (files were installed or removed).</summary>
-		public static void Forget() { cache.Clear(); none.Clear(); notBeforeAt.Clear(); questsAt.Clear(); rulesAt.Clear(); IslandSummaries.Recheck(); }
+		public static void Forget() { cache.Clear(); none.Clear(); notBeforeAt.Clear(); linesAt.Clear(); sizesAt.Clear(); pagesAt.Clear(); rulesAt.Clear(); times = null; poolRead = pagesRead = false; linesAhead.Again(); pagesAhead.Again(); CustomIslandSpawner.RecheckPlans(); IslandSummaries.Recheck(); }
 
 		#region Rules, kept on disk (ROADMAP P6)
 
@@ -695,31 +707,394 @@ namespace DynamicIslands.Editor
 		static bool notBeforeDirty;
 		static string NotBeforePath { get { return Path.Combine(DynamicIslands.assetpath, "notbeforecache.txt"); } }
 
-		// name -> (file time, has a quest with steps "1" or ""): NotAgain asks it of every finished world island on a pick -
-		// each read the whole file on a new session's first pick (1.6 s with 150 islands, mphostswap -big 11-25)
-		static Dictionary<string, KeyValuePair<long, string>> quests;
-		static readonly Dictionary<string, float> questsAt = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase);
-		static bool questsDirty;
-		static string QuestsPath { get { return Path.Combine(DynamicIslands.assetpath, "questcache.txt"); } }
+		// name -> (file time, its quest line: steps, quests, title, quest title - QuestLine). NotAgain asks it of every
+		// finished world island on a pick - each read the whole file on a new session's first pick (1.6 s with 150 islands,
+		// mphostswap -big 11-25) - and the quest count of every island that can still come, seconds after a world loaded
+		static Dictionary<string, KeyValuePair<long, string>> lines;
+		static readonly Dictionary<string, float> linesAt = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase);
+		static bool linesDirty;
+		static string LinesPath { get { return Path.Combine(DynamicIslands.assetpath, "questlinecache.txt"); } }
+
+		// name -> (file time, its land's radius and elevation): the first look at a world's islands read each whole file for
+		// them. The number in front is the way they are measured (IslandSpawner.LandRadius): another way, another number
+		static Dictionary<string, KeyValuePair<long, string>> sizes;
+		static readonly Dictionary<string, float> sizesAt = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase);
+		static bool sizesDirty;
+		static float keepAgainAt = -100f;
+		static string SizesPath { get { return Path.Combine(DynamicIslands.assetpath, "sizecache1.txt"); } }
 
 		/// <summary>An island's "not before" setting (IslandProps.NotBeforeKm; "" when it has none or the file is missing),
 		/// read from the file only when it changed since last time.</summary>
 		public static string NotBeforeKm(string name)
 		{
 			if (notBefore == null) notBefore = LoadKept(NotBeforePath);
-			return Kept(name, notBefore, notBeforeAt, ref notBeforeDirty, i => ObjectProps.Get(i.Props, IslandProps.NotBeforeKm), "'Not before'");
+			return Kept(name, notBefore, notBeforeAt, ref notBeforeDirty, path => ObjectProps.Get(PropsIn(name, path), IslandProps.NotBeforeKm), "'Not before'");
 		}
 
 		/// <summary>Whether the island's file has a main quest (steps), read from the file only when it changed since last time
 		/// (false when the file is missing).</summary>
 		public static bool HasQuestSteps(string name)
 		{
-			if (quests == null) quests = LoadKept(QuestsPath);
-			return Kept(name, quests, questsAt, ref questsDirty, i => IslandQuest.From(i.Props).Steps.Count > 0 ? "1" : "", "Quest of") == "1";
+			return QuestLineOf(name).Steps > 0;
 		}
 
+		/// <summary>What the quest count and lists show of an island: its main quest's steps (0: none), how many quests it has,
+		/// its title as set and its main quest's title ("" when none).</summary>
+		internal sealed class QuestLine { public int Steps, Quests = 1; public string Title = "", Quest = ""; }
+
+		static readonly QuestLine noLine = new QuestLine();
+		static readonly Dictionary<string, KeyValuePair<string, QuestLine>> linesRead = new Dictionary<string, KeyValuePair<string, QuestLine>>(StringComparer.OrdinalIgnoreCase);
+
+		/// <summary>An island file's quest line, read from the file only when it changed since last time (an empty one when the
+		/// file is missing).</summary>
+		internal static QuestLine QuestLineOf(string name)
+		{
+			if (string.IsNullOrEmpty(name)) return noLine;
+			LoadLines();
+			string version = LibraryPack.ModVersion;
+			string text = Kept(name, lines, linesAt, ref linesDirty, path => LineText(PropsIn(name, path), version), "Quest of");
+			KeyValuePair<string, QuestLine> had;
+			if (linesRead.TryGetValue(name, out had) && ReferenceEquals(had.Key, text)) return had.Value;
+			string[] p = text.Split('\t');
+			int steps, quests;
+			QuestLine line = p.Length == 5 && int.TryParse(p[0], out steps) && int.TryParse(p[1], out quests)
+				? new QuestLine { Steps = steps, Quests = quests, Title = p[2], Quest = p[3] } : noLine;
+			linesRead[name] = new KeyValuePair<string, QuestLine>(text, line);
+			return line;
+		}
+
+		static void LoadLines() { if (lines == null) lines = LoadOfVersion(LinesPath); }
+
+		/// <summary>A cache kept on disk whose texts end with the mod's version: another version may read an island otherwise
+		/// (a kind of quest step it knows and that one didn't), so what it kept is read anew.</summary>
+		static Dictionary<string, KeyValuePair<long, string>> LoadOfVersion(string path)
+		{
+			Dictionary<string, KeyValuePair<long, string>> kept = LoadKept(path);
+			foreach (string old in kept.Where(kv => !kv.Value.Value.EndsWith("\t" + LibraryPack.ModVersion, StringComparison.Ordinal)).Select(kv => kv.Key).ToList()) kept.Remove(old);
+			return kept;
+		}
+
+		static string LineText(Dictionary<string, string> props, string version)
+		{
+			IslandQuest q = IslandQuest.From(props);
+			return q.Steps.Count + "\t" + IslandQuest.CountIn(props) + "\t" + ObjectProps.Get(props, IslandProps.Title).Replace('\t', ' ') + "\t" + q.Title.Replace('\t', ' ') + "\t" + version;
+		}
+
+		#region Read ahead on a worker thread
+
+		// name -> its file's time, from one look at the folder (null: look again - files were installed, saved or removed)
+		static Dictionary<string, long> times;
+
+		static Dictionary<string, long> Times()
+		{
+			if (times != null) return times;
+			times = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
+			try
+			{
+				foreach (FileInfo f in new DirectoryInfo(DynamicIslands.assetpath).GetFiles("*" + IslandFile.Extension))
+					times[Path.GetFileNameWithoutExtension(f.Name)] = f.LastWriteTimeUtc.Ticks;
+			}
+			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Looking at the islands' files: " + e.Message); }
+			return times;
+		}
+
+		/// <summary>The names one of these caches doesn't have, or has of an older file.</summary>
+		static List<string> Missing(IEnumerable<string> names, params Dictionary<string, KeyValuePair<long, string>>[] kept)
+		{
+			Dictionary<string, long> now = Times();
+			return names.Where(n => !string.IsNullOrEmpty(n)).Distinct(StringComparer.OrdinalIgnoreCase).Where(n =>
+			{
+				long t;
+				bool known = now.TryGetValue(n, out t);
+				foreach (Dictionary<string, KeyValuePair<long, string>> k in kept)
+				{
+					KeyValuePair<long, string> had;
+					if (!k.TryGetValue(n, out had) || (known && had.Key != t)) return true;
+				}
+				return false;
+			}).ToList();
+		}
+
+		/// <summary>Reads on a worker thread what caches kept on disk don't have yet: many islands at once (a new version of
+		/// the mod, a library just installed or updated) froze the game for seconds.</summary>
+		sealed class ReadAhead
+		{
+			sealed class Read { public string Name; public long Had, Time; public string[] Texts; }
+
+			readonly int few, pause;
+			readonly Func<string, string, string[]> read;
+			// (each tried once until files change: what can't be read is left to the usual way, which says why)
+			readonly HashSet<string> tried = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+			System.Threading.Tasks.Task<List<Read>> task;
+
+			/// <summary>few: that many are left to the usual way. pause: ms between two files. read: (path, the mod's version)
+			/// to one text for each of the caches - on the worker thread, so nothing of Unity's in it.</summary>
+			public ReadAhead(int few, int pause, Func<string, string, string[]> read) { this.few = few; this.pause = pause; this.read = read; }
+
+			public void Again() { tried.Clear(); }
+
+			static long TimeIn(Dictionary<string, KeyValuePair<long, string>> kept, string name)
+			{
+				KeyValuePair<long, string> had;
+				return kept.TryGetValue(name, out had) ? had.Key : 0L;
+			}
+
+			/// <summary>Whether these islands are in the caches; false until the worker has read them.</summary>
+			public bool Ready(IEnumerable<string> names, Action changed, params Dictionary<string, KeyValuePair<long, string>>[] kept)
+			{
+				if (task != null)
+				{
+					if (!task.IsCompleted) return false;
+					if (!task.IsFaulted)
+						foreach (Read r in task.Result)
+						{
+							tried.Remove(r.Name);
+							// (read on the main thread meanwhile: that one is as new or newer)
+							if (TimeIn(kept[0], r.Name) != r.Had) continue;
+							for (int i = 0; i < kept.Length; i++) kept[i][r.Name] = new KeyValuePair<long, string>(r.Time, r.Texts[i]);
+							if (times != null) times[r.Name] = r.Time;
+							changed();
+						}
+					task = null;
+				}
+				List<string> missing = Missing(names, kept).Where(n => !tried.Contains(n)).ToList();
+				if (missing.Count <= few) return true;
+				tried.UnionWith(missing);
+				string version = LibraryPack.ModVersion;
+				List<Read> todo = missing.Select(n => new Read { Name = n, Had = TimeIn(kept[0], n) }).ToList();
+				List<string> paths = missing.Select(n => IslandSpawner.PathFor(n)).ToList();
+				task = System.Threading.Tasks.Task.Run(() =>
+				{
+					var done = new List<Read>();
+					for (int i = 0; i < todo.Count; i++)
+					{
+						try
+						{
+							if (!File.Exists(paths[i])) continue;
+							todo[i].Time = File.GetLastWriteTimeUtc(paths[i]).Ticks;
+							todo[i].Texts = read(paths[i], version);
+							done.Add(todo[i]);
+						}
+						catch { }
+						if (pause > 0) System.Threading.Thread.Sleep(pause);
+					}
+					return done;
+				});
+				return false;
+			}
+		}
+
+		static readonly ReadAhead linesAhead = new ReadAhead(8, 0, (path, version) =>
+		{
+			Dictionary<string, string> props = IslandFile.LoadPropsOffThread(path);
+			return new[] { LineText(props, version), ObjectProps.Get(props, IslandProps.NotBeforeKm) };
+		});
+		static readonly ReadAhead pagesAhead = new ReadAhead(2, 5, (path, version) => new[] { PageText(IslandFile.LoadOffThread(path), version) });
+
+		/// <summary>Whether these islands' quest lines (and "not before") are known. Many that aren't yet are read on a worker
+		/// thread: false until they are here. A few are left to QuestLineOf.</summary>
+		internal static bool LinesReady(IEnumerable<string> names)
+		{
+			LoadLines();
+			if (notBefore == null) notBefore = LoadKept(NotBeforePath);
+			return linesAhead.Ready(names, () => linesDirty = notBeforeDirty = true, lines, notBefore);
+		}
+
+		static bool poolRead, pagesRead;
+
+		/// <summary>The same of every saved island the random pool can have: before it is asked which can come (Pool asks each
+		/// its "not before", and the quest of those finished).</summary>
+		internal static bool PoolReady()
+		{
+			return poolRead || (poolRead = LinesReady(CustomIslandSpawner.Pool(false).Select(p => p.Key).Where(CustomIslandSpawner.IsSavedName)));
+		}
+
+		/// <summary>Whether these islands' notes, pages and story items are known (PagesOf), as LinesReady.</summary>
+		internal static bool PagesReady(IEnumerable<string> names)
+		{
+			LoadPages();
+			return pagesAhead.Ready(names, () => pagesDirty = true, pages);
+		}
+
+		/// <summary>Host, once the quests are counted: what the journal's Progress panel counts is read before it is opened.</summary>
+		internal static void ReadPagesAhead() { if (!pagesRead) pagesRead = PagesReady(NoteCount.Islands().Values); }
+
+		#endregion
+
+		// name -> (file time, what it gives the journal - Pages): the Progress panel counts them of every island that can still
+		// come, and read each whole file for it the first time the journal opened
+		static Dictionary<string, KeyValuePair<long, string>> pages;
+		static readonly Dictionary<string, float> pagesAt = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase);
+		static readonly Dictionary<string, KeyValuePair<string, Pages>> pagesSplit = new Dictionary<string, KeyValuePair<string, Pages>>(StringComparer.OrdinalIgnoreCase);
+		static bool pagesDirty;
+		static string PagesPath { get { return Path.Combine(DynamicIslands.assetpath, "pagecache.txt"); } }
+
+		/// <summary>What an island gives the journal: its notes with a text (object numbers), the pages its events write
+		/// ("object number:title") and its story items' ids.</summary>
+		internal sealed class Pages { public List<int> Notes = new List<int>(); public List<string> Events = new List<string>(), Items = new List<string>(); }
+
+		static readonly Pages noPages = new Pages();
+
+		static void LoadPages() { if (pages == null) pages = LoadOfVersion(PagesPath); }
+
+		static string PageText(IslandFile f, string version) { return PageText(NotesIn(f), EventPagesIn(f), f.Props, version); }
+
+		static string PageText(List<int> notes, List<string> events, Dictionary<string, string> props, string version)
+		{
+			return string.Join(",", notes.Select(n => n.ToString(CultureInfo.InvariantCulture)).ToArray()) + "\u0002" + string.Join("\u0001", events.ToArray()) + "\u0002" +
+				string.Join("\u0001", StoryItems.Of(props).Select(d => d.Id).Where(id => id.Length > 0).ToArray()) + "\u0002\t" + version;
+		}
+
+		/// <summary>An island file's notes, event pages and story items, read from it only when it changed since last time (none
+		/// when the file is missing).</summary>
+		internal static Pages PagesOf(string name)
+		{
+			if (string.IsNullOrEmpty(name)) return noPages;
+			LoadPages();
+			string text = Kept(name, pages, pagesAt, ref pagesDirty, path =>
+			{
+				Info i;
+				return cache.TryGetValue(name, out i) && i.Time == File.GetLastWriteTimeUtc(path) ? PageText(i.Notes, i.EventPages, i.Props, LibraryPack.ModVersion) : PageText(IslandFile.Load(path), LibraryPack.ModVersion);
+			}, "Pages of");
+			KeyValuePair<string, Pages> had;
+			if (pagesSplit.TryGetValue(name, out had) && ReferenceEquals(had.Key, text)) return had.Value;
+			string[] p = text.Split('\u0002');
+			Pages of = p.Length != 4 ? noPages : new Pages
+			{
+				Notes = p[0].Split(',').Where(s => s.Length > 0).Select(s => int.Parse(s, CultureInfo.InvariantCulture)).ToList(),
+				Events = p[1].Split('\u0001').Where(s => s.Length > 0).ToList(),
+				Items = p[2].Split('\u0001').Where(s => s.Length > 0).ToList()
+			};
+			pagesSplit[name] = new KeyValuePair<string, Pages>(text, of);
+			return of;
+		}
+
+		/// <summary>A world's island's quest line: from the spawned island if it's loaded, else its file's.</summary>
+		internal static QuestLine QuestLineOf(IslandWorldState.Entry e)
+		{
+			IslandSettings s = e != null && e.Root != null ? e.Root.GetComponent<IslandSettings>() : null;
+			if (s == null) return QuestLineOf(e != null ? e.Name : null);
+			IslandQuest q = IslandQuest.Shared(s.Props);
+			return new QuestLine { Steps = q.Steps.Count, Quests = IslandQuest.CountIn(s.Props), Title = ObjectProps.Get(s.Props, IslandProps.Title), Quest = q.Title };
+		}
+
+		/// <summary>An island file's land radius and elevation, read from it only when it changed since last time. False: the
+		/// file is missing or can't be read.</summary>
+		internal static bool SizeOf(string name, out float radius, out float elevation)
+		{
+			if (sizes == null) sizes = LoadKept(SizesPath);
+			string[] p = Kept(name, sizes, sizesAt, ref sizesDirty, path => SizeText(IslandFile.Load(path)), "Size of").Split('\t');
+			radius = elevation = 0f;
+			return p.Length == 2 && float.TryParse(p[0], NumberStyles.Float, CultureInfo.InvariantCulture, out radius) &&
+				float.TryParse(p[1], NumberStyles.Float, CultureInfo.InvariantCulture, out elevation);
+		}
+
+		static string SizeText(IslandFile f)
+		{
+			return IslandSpawner.LandRadius(f).ToString("R", CultureInfo.InvariantCulture) + "\t" + f.Elevation.ToString("R", CultureInfo.InvariantCulture);
+		}
+
+		/// <summary>While a world loads, behind the loading screen: the quest lines and sizes of its islands that aren't known
+		/// yet (once, the first time after an update of the mod), some files at a time - the world's first seconds ask for
+		/// every one of them.</summary>
+		internal static void WarmUp(IEnumerable<string> names)
+		{
+			try
+			{
+				LoadLines();
+				if (sizes == null) sizes = LoadKept(SizesPath);
+				List<KeyValuePair<string, string>> files = Missing(names, lines, sizes).Select(n => new KeyValuePair<string, string>(n, IslandSpawner.PathFor(n))).ToList();
+				if (files.Count < 2) return;
+				var watch = System.Diagnostics.Stopwatch.StartNew();
+				Keep(ReadFiles(files, LibraryPack.ModVersion), watch);
+			}
+			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Reading this world's islands ahead: " + e.Message); }
+		}
+
+		static readonly HashSet<string> beingRead = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+		/// <summary>The island's size is being read in the background (WarmUpLater): not asked for until it is there.</summary>
+		internal static bool BeingRead(string name) { return beingRead.Count > 0 && name != null && beingRead.Contains(name); }
+
+		/// <summary>A player who joined: the same for the host's islands this PC has, while the game goes on - the first look for
+		/// islands near the raft read each one's whole file, 4 s of standing still in a world of 150 islands.</summary>
+		internal static void WarmUpLater(IEnumerable<string> names)
+		{
+			try
+			{
+				LoadLines();
+				if (sizes == null) sizes = LoadKept(SizesPath);
+				List<KeyValuePair<string, string>> files = Missing(names, lines, sizes).Select(n => new KeyValuePair<string, string>(n, IslandSpawner.PathFor(n))).ToList();
+				if (files.Count < 2 || DynamicIslands.instance == null) return;
+				DynamicIslands.instance.StartCoroutine(ReadLater(files));
+			}
+			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Reading the host's islands ahead: " + e.Message); }
+		}
+
+		static System.Collections.IEnumerator ReadLater(List<KeyValuePair<string, string>> files)
+		{
+			var watch = System.Diagnostics.Stopwatch.StartNew();
+			string version = LibraryPack.ModVersion;
+			foreach (var f in files) beingRead.Add(f.Key);
+			// (one at a time on a quiet thread, and not while the list of Raft's objects is made: four at once held the game up)
+			var read = new System.Collections.Concurrent.ConcurrentQueue<KeyValuePair<string, KeyValuePair<long, string[]>>>();
+			foreach (var f in files)
+			{
+				while (PlaceableCatalog.IsBuilding) yield return null;
+				var one = f;
+				var reading = new System.Threading.Thread(() => ReadFile(one, version, read)) { IsBackground = true, Priority = System.Threading.ThreadPriority.BelowNormal, Name = "Custom Islands: island sizes" };
+				reading.Start();
+				while (reading.IsAlive) yield return null;
+			}
+			foreach (var f in files) beingRead.Remove(f.Key);
+			Keep(read, watch);
+		}
+
+		/// <summary>Any thread: the islands' quest lines and sizes, some files at a time.</summary>
+		static System.Collections.Concurrent.ConcurrentQueue<KeyValuePair<string, KeyValuePair<long, string[]>>> ReadFiles(List<KeyValuePair<string, string>> files, string version)
+		{
+			var read = new System.Collections.Concurrent.ConcurrentQueue<KeyValuePair<string, KeyValuePair<long, string[]>>>();
+			System.Threading.Tasks.Parallel.ForEach(files, new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = Mathf.Clamp(Environment.ProcessorCount - 1, 1, 4) }, f => ReadFile(f, version, read));
+			return read;
+		}
+
+		static void ReadFile(KeyValuePair<string, string> f, string version, System.Collections.Concurrent.ConcurrentQueue<KeyValuePair<string, KeyValuePair<long, string[]>>> read)
+		{
+			// (one that can't be read is left to the usual way, which says why)
+			try
+			{
+				if (!File.Exists(f.Value)) return;
+				long t = File.GetLastWriteTimeUtc(f.Value).Ticks;
+				IslandFile island = IslandFile.LoadOffThread(f.Value);
+				read.Enqueue(new KeyValuePair<string, KeyValuePair<long, string[]>>(f.Key, new KeyValuePair<long, string[]>(t, new[] { LineText(island.Props, version), SizeText(island) })));
+			}
+			catch { }
+		}
+
+		static void Keep(System.Collections.Concurrent.ConcurrentQueue<KeyValuePair<string, KeyValuePair<long, string[]>>> read, System.Diagnostics.Stopwatch watch)
+		{
+			foreach (var r in read)
+			{
+				lines[r.Key] = new KeyValuePair<long, string>(r.Value.Key, r.Value.Value[0]);
+				sizes[r.Key] = new KeyValuePair<long, string>(r.Value.Key, r.Value.Value[1]);
+				linesDirty = sizesDirty = true;
+			}
+			Debug.Log("[CUSTOM ISLANDS] Quests and sizes of " + read.Count + " island(s) read ahead (" + watch.ElapsedMilliseconds + " ms; once after an update)");
+		}
+
+		/// <summary>The size is asked of the file's time again next time (it was just written).</summary>
+		internal static void RecheckSize(string name) { sizesAt.Remove(name); }
+
+		/// <summary>An island file's settings: those already read when the file is as it was then, else only they are read.</summary>
+		static Dictionary<string, string> PropsIn(string name, string path)
+		{
+			Info i;
+			return cache.TryGetValue(name, out i) && i.Time == File.GetLastWriteTimeUtc(path) ? i.Props : IslandFile.LoadProps(path);
+		}
+
+		static readonly Dictionary<string, KeyValuePair<DateTime, float>> unread = new Dictionary<string, KeyValuePair<DateTime, float>>(StringComparer.OrdinalIgnoreCase);
+
 		/// <summary>One value of an island's file kept on disk (LoadKept/SaveKept), looked up again only when the file changed.</summary>
-		static string Kept(string name, Dictionary<string, KeyValuePair<long, string>> kept, Dictionary<string, float> keptAt, ref bool dirty, Func<Info, string> value, string what)
+		static string Kept(string name, Dictionary<string, KeyValuePair<long, string>> kept, Dictionary<string, float> keptAt, ref bool dirty, Func<string, string> read, string what)
 		{
 			if (string.IsNullOrEmpty(name)) return "";
 			KeyValuePair<long, string> had;
@@ -731,12 +1106,19 @@ namespace DynamicIslands.Editor
 			{
 				string path = IslandSpawner.PathFor(name);
 				if (!File.Exists(path)) return "";
-				long t = File.GetLastWriteTimeUtc(path).Ticks;
+				DateTime time = File.GetLastWriteTimeUtc(path);
+				long t = time.Ticks;
+				if (times != null) times[name] = t;
 				keptAt[name] = Time.unscaledTime;
 				if (known && had.Key == t) return had.Value;
-				Info read = Get(name);
-				if (read == null) return "";
-				string v = value(read);
+				// (a file that couldn't be read is tried again after half a minute - it may only have been in use, a download just
+				// ending - but told about once until it changes)
+				KeyValuePair<DateTime, float> failed;
+				bool told = unread.TryGetValue(name, out failed) && failed.Key == time;
+				if (told && Time.unscaledTime - failed.Value < 30f && Time.unscaledTime >= failed.Value) return "";
+				string v;
+				try { v = read(path); unread.Remove(name); }
+				catch { unread[name] = new KeyValuePair<DateTime, float>(time, Time.unscaledTime); if (told) return ""; throw; }
 				kept[name] = new KeyValuePair<long, string>(t, v);
 				dirty = true;
 				return v;
@@ -747,15 +1129,27 @@ namespace DynamicIslands.Editor
 		/// <summary>Writes what NotBeforeKm and HasQuestSteps read since (after a pick from the pool).</summary>
 		public static void SaveNotBefore()
 		{
+			// (a file that can't be written now - read-only, held by another game: tried again after a minute, not at every look)
+			if (Time.unscaledTime < keepAgainAt && Time.unscaledTime > keepAgainAt - 61f) return;
 			if (notBefore != null && notBeforeDirty)
 			{
 				try { SaveKept(NotBeforePath, notBefore); notBeforeDirty = false; }
-				catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Writing notbeforecache.txt: " + e.Message); }
+				catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Writing notbeforecache.txt: " + e.Message); keepAgainAt = Time.unscaledTime + 60f; }
 			}
-			if (quests != null && questsDirty)
+			if (lines != null && linesDirty)
 			{
-				try { SaveKept(QuestsPath, quests); questsDirty = false; }
-				catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Writing questcache.txt: " + e.Message); }
+				try { SaveKept(LinesPath, lines); linesDirty = false; }
+				catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Writing questlinecache.txt: " + e.Message); keepAgainAt = Time.unscaledTime + 60f; }
+			}
+			if (pages != null && pagesDirty)
+			{
+				try { SaveKept(PagesPath, pages); pagesDirty = false; }
+				catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Writing pagecache.txt: " + e.Message); keepAgainAt = Time.unscaledTime + 60f; }
+			}
+			if (sizes != null && sizesDirty)
+			{
+				try { SaveKept(SizesPath, sizes); sizesDirty = false; }
+				catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Writing sizecache1.txt: " + e.Message); keepAgainAt = Time.unscaledTime + 60f; }
 			}
 		}
 
@@ -764,7 +1158,7 @@ namespace DynamicIslands.Editor
 		/// <summary>Forgets one island file (it was just saved: read it again next time, not after the 2 s wait).</summary>
 		public static void ForgetFile(string path)
 		{
-			try { string name = System.IO.Path.GetFileNameWithoutExtension(path); cache.Remove(name); none.Remove(name); notBeforeAt.Remove(name); rulesAt.Remove(name); IslandSummaries.Forget(name); } catch { }
+			try { string name = System.IO.Path.GetFileNameWithoutExtension(path); cache.Remove(name); none.Remove(name); notBeforeAt.Remove(name); linesAt.Remove(name); sizesAt.Remove(name); pagesAt.Remove(name); rulesAt.Remove(name); times = null; CustomIslandSpawner.RecheckPlans(); IslandSummaries.Forget(name); } catch { }
 		}
 
 		/// <summary>The island's own settings (empty if the file is missing).</summary>
@@ -2061,6 +2455,14 @@ namespace DynamicIslands.Editor
 			if (SaveAndLoad.WorldGuid != clocksFor) { awaySince.Clear(); clocksFor = SaveAndLoad.WorldGuid; }
 			// (game time: a paused game doesn't bring islands back)
 			float now = Time.time;
+			// (what is waited for, once for the whole look: each island went through every island's rules anew)
+			try { waiting = WaitingNow(); Look(raft.Value, now); }
+			finally { waiting = null; }
+		}
+
+		static void Look(Vector3 raftAt, float now)
+		{
+			Vector3? raft = raftAt;
 			foreach (IslandWorldState.Entry e in IslandWorldState.Islands.ToList())
 			{
 				string why = Why(e);
@@ -2125,8 +2527,9 @@ namespace DynamicIslands.Editor
 			// (a main story island sailed past before anyone set foot on it: not begun, so it never came back and the story
 			// stopped there - questdeepA 11-14. It comes back until done, like a begun one)
 			if (brought != null && brought.MainStory && !Finished(e)) return "quest";
-			int steps = IslandQuest.From(IslandCache.PropsOf(e)).Steps.Count, step = QuestTracker.StepOf(e);
+			int step = QuestTracker.StepOf(e);
 			bool begun = e.State.ContainsKey(WorldDirector.VisitKey) || step > 0;
+			int steps = begun ? IslandCache.QuestLineOf(e).Steps : 0;
 			// (a side quest begun and not done too: its rewards are only there - code audit 2026-10-30)
 			if ((steps == 0 || step >= steps || !begun) && !QuestTracker.SideQuestOpen(e)) return null;
 			// (a main story island with no frequency of its own: back until its quests are done, no cap - after 3 returns the
@@ -2148,7 +2551,7 @@ namespace DynamicIslands.Editor
 			// 2026-11-08 "They should be able to come back randomly until the side quests are finished" - from 10-30 only
 			// while Returns < MaxReturns)
 			if (QuestTracker.SideQuestOpen(e)) return false;
-			int steps = IslandQuest.From(IslandCache.PropsOf(e)).Steps.Count;
+			int steps = IslandCache.QuestLineOf(e).Steps;
 			if (steps > 0) return QuestTracker.StepOf(e) >= steps;
 			return e.State.ContainsKey(WorldDirector.VisitKey);
 		}
@@ -2204,9 +2607,14 @@ namespace DynamicIslands.Editor
 		static readonly Dictionary<int, float> needsAt = new Dictionary<int, float>();
 		static readonly Dictionary<int, string> needsOf = new Dictionary<int, string>();
 
-		/// <summary>Whether a rule that hasn't fired yet waits for something to happen on this island.</summary>
-		static bool Awaited(IslandWorldState.Entry e)
+		/// <summary>A rule that hasn't fired yet and the islands it waits for something on (Rule null: the Receiver chain's next
+		/// island comes after them).</summary>
+		struct Waiting { public IntroRule Rule; public List<IslandWorldState.Entry> On; }
+		static List<Waiting> waiting;
+
+		static List<Waiting> WaitingNow()
 		{
+			var list = new List<Waiting>();
 			if (WorldDirector.Plan != null)
 				foreach (IntroRule r in WorldDirector.Plan.Rules)
 				{
@@ -2214,24 +2622,54 @@ namespace DynamicIslands.Editor
 					{
 						// (the Receiver chain: an island the next one comes after, until the chain counts it done)
 						string after = r.StoryPlace.Substring(6).Trim();
-						if (StoryOrder.Parse(after) == ChunkPointType.None && WorldDirector.Refs(after, null).Contains(e) && !StoryChain.Done.Contains(StoryChain.RuleKey(e.Rule))) return true;
+						if (StoryOrder.Parse(after) == ChunkPointType.None) list.Add(new Waiting { On = WorldDirector.Refs(after, null) });
 						continue;
 					}
-					if (!WorldDirector.Done.Contains(r.Id) && !r.Special && WaitsFor(r, null, e)) return true;
+					if (!WorldDirector.Done.Contains(r.Id) && !r.Special && Waits(r)) list.Add(new Waiting { Rule = r, On = WorldDirector.Refs(r.WhenRef, null) });
 				}
 			foreach (IslandWorldState.Entry owner in IslandWorldState.Islands)
 			{
 				List<IntroRule> rules = WorldDirector.RulesOf(owner);
 				for (int i = 0; i < rules.Count; i++)
-					if (!owner.State.ContainsKey(WorldDirector.RuleKeyBase + i) && WaitsFor(rules[i], owner, e)) return true;
+					if (Waits(rules[i]) && !owner.State.ContainsKey(WorldDirector.RuleKeyBase + i)) list.Add(new Waiting { Rule = rules[i], On = WorldDirector.Refs(rules[i].WhenRef, owner) });
+			}
+			list.RemoveAll(w => w.On.Count == 0);
+			return list;
+		}
+
+		/// <summary>Tests: waited for, the way it was asked before (each island through every rule).</summary>
+		internal static bool AwaitedSlow(IslandWorldState.Entry e)
+		{
+			Func<IntroRule, IslandWorldState.Entry, bool> waits = (r, owner) => Waits(r) && WorldDirector.Refs(r.WhenRef, owner).Contains(e) && !WorldDirector.Happened(r, e);
+			if (WorldDirector.Plan != null)
+				foreach (IntroRule r in WorldDirector.Plan.Rules)
+				{
+					if (r.StoryPlace.StartsWith("after:", StringComparison.OrdinalIgnoreCase))
+					{
+						string after = r.StoryPlace.Substring(6).Trim();
+						if (StoryOrder.Parse(after) == ChunkPointType.None && WorldDirector.Refs(after, null).Contains(e) && !StoryChain.Done.Contains(StoryChain.RuleKey(e.Rule))) return true;
+						continue;
+					}
+					if (!WorldDirector.Done.Contains(r.Id) && !r.Special && waits(r, null)) return true;
+				}
+			foreach (IslandWorldState.Entry owner in IslandWorldState.Islands)
+			{
+				List<IntroRule> rules = WorldDirector.RulesOf(owner);
+				for (int i = 0; i < rules.Count; i++)
+					if (!owner.State.ContainsKey(WorldDirector.RuleKeyBase + i) && waits(rules[i], owner)) return true;
 			}
 			return false;
 		}
+		internal static bool AwaitedNow(IslandWorldState.Entry e) { return Awaited(e); }
 
-		static bool WaitsFor(IntroRule r, IslandWorldState.Entry owner, IslandWorldState.Entry e)
+		static bool Waits(IntroRule r) { return r.When == "quest" || r.When == "step" || r.When == "zone" || r.When == "visit" || r.When == "signal"; }
+
+		/// <summary>Whether a rule that hasn't fired yet waits for something to happen on this island.</summary>
+		static bool Awaited(IslandWorldState.Entry e)
 		{
-			if (r.When != "quest" && r.When != "step" && r.When != "zone" && r.When != "visit" && r.When != "signal") return false;
-			return WorldDirector.Refs(r.WhenRef, owner).Contains(e) && !WorldDirector.Happened(r, e);
+			foreach (Waiting w in waiting ?? WaitingNow())
+				if (w.On.Contains(e) && (w.Rule == null ? !StoryChain.Done.Contains(StoryChain.RuleKey(e.Rule)) : !WorldDirector.Happened(w.Rule, e))) return true;
+			return false;
 		}
 
 		/// <summary>Moves the island to a free spot ahead of the raft and tells everyone. False: no room there yet.</summary>

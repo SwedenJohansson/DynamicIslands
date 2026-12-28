@@ -172,11 +172,12 @@ namespace DynamicIslands
 		[ConsoleCommand(name: "CILook", docs: "Dev: renders spawned custom islands from a temporary camera to Mods\\DynamicIslands\\view_<island>.png")]
 		public static void RenderIslandViews(string[] args)
 		{
-			StartTest(RenderViews(args != null && args.Contains("low")));
+			StartTest(RenderViews(args != null && args.Contains("low"), args != null && args.Contains("near")));
 		}
 
 		/// <param name="low">film from below the hilltop (to see flying islands' undersides); files get a number per island</param>
-		static IEnumerator RenderViews(bool low = false)
+		/// <param name="near">the ground from close by, turned with the island, and each ground texture's average colour</param>
+		static IEnumerator RenderViews(bool low = false, bool near = false)
 		{
 			int n = 0;
 			yield return new WaitForEndOfFrame();
@@ -197,6 +198,27 @@ namespace DynamicIslands
 				cam.farClipPlane = 3000f;
 				cam.transform.position = low ? new Vector3(centre.x, 4f, centre.z - 330f) : centre + new Vector3(0, 40f, -180f);
 				cam.transform.LookAt(low ? new Vector3(centre.x, centre.y * 0.55f, centre.z) : centre);
+				if (near)
+				{
+					cam.transform.position = centre + root.transform.rotation * new Vector3(0, 14f, -26f);
+					cam.transform.LookAt(centre);
+					foreach (TerrainLayer l in terrain.terrainData.terrainLayers)
+					{
+						if (l == null || l.diffuseTexture == null) { Log("GROUND " + root.name + ": no texture"); continue; }
+						RenderTexture small = RenderTexture.GetTemporary(256, 256, 0, RenderTextureFormat.ARGB32);
+						Graphics.Blit(l.diffuseTexture, small);
+						RenderTexture.active = small;
+						var read = new Texture2D(256, 256, TextureFormat.RGBA32, false);
+						read.ReadPixels(new Rect(0, 0, 256, 256), 0, 0);
+						read.Apply();
+						RenderTexture.active = null;
+						Color32[] px = read.GetPixels32();
+						Log("GROUND " + root.name + ": " + l.name + " " + l.diffuseTexture.name + " " + l.diffuseTexture.width + "x" + l.diffuseTexture.height + " mips " + l.diffuseTexture.mipmapCount
+							+ " tile " + l.tileSize.x + " normal " + (l.normalMapTexture != null ? l.normalMapTexture.name : "-") + " colour " + px.Average(c => c.r).ToString("F1") + " " + px.Average(c => c.g).ToString("F1") + " " + px.Average(c => c.b).ToString("F1"));
+						RenderTexture.ReleaseTemporary(small);
+						UnityEngine.Object.Destroy(read);
+					}
+				}
 				var rt = new RenderTexture(1280, 720, 24);
 				cam.targetTexture = rt;
 				cam.Render();
@@ -207,7 +229,7 @@ namespace DynamicIslands
 				tex.Apply();
 				RenderTexture.active = null;
 
-				string file = Path.GetFullPath(Path.Combine(DynamicIslands.assetpath, "view_" + root.name.Substring("CustomIsland_".Length) + "_" + (++n) + ".png"));
+				string file = Path.GetFullPath(Path.Combine(DynamicIslands.assetpath, (near ? "near_" : "view_") + root.name.Substring("CustomIsland_".Length) + "_" + (++n) + ".png"));
 				File.WriteAllBytes(file, tex.EncodeToPNG());
 				Log("Rendered view to " + file);
 

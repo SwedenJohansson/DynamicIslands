@@ -309,7 +309,7 @@ namespace DynamicIslands.Editor
 				Debug.LogError("[CUSTOM ISLANDS] Reading the world's custom islands (" + FilePath + ") failed: " + e);
 				DynamicIslands.Notify("This world's custom islands couldn't be read (see the log, F10): nothing of them is saved until it loads again", true);
 			}
-			if (fileLines == null) { WorldRules.OnWorldRead(); WorldDirector.OnWorldLoaded(); HeadStart.OnWorldRead(); return; }
+			if (fileLines == null) { WorldRules.OnWorldRead(); WorldDirector.OnWorldLoaded(); HeadStart.OnWorldRead(); WarmUpPlan(); return; }
 			var foreign = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 			foreach (string line in fileLines)
 			try
@@ -365,12 +365,21 @@ namespace DynamicIslands.Editor
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Could not read a line of " + FilePath + " (left as it is): " + line + " - " + e.Message); keptLines.Add(line); }
 			Debug.Log("[CUSTOM ISLANDS] World '" + SaveAndLoad.CurrentGameFileName + "' has " + islands.Count + " custom island(s); automatic islands " +
 				(CustomIslandSpawner.Enabled ? "on" : "off"));
+			ResetStep("IslandCache.WarmUp", () => IslandCache.WarmUp(islands.Select(e => e.Name)));
 			TriggerZone.MarkOldStoryLoot(islands);
 			StoryChain.OnWorldRead();
 			WorldRules.OnWorldRead();
 			WorldDirector.OnWorldLoaded();
 			HeadStart.OnWorldRead();
+			WarmUpPlan();
 			MissingIslandsCheck.OnWorldRead(islands);
+		}
+
+		/// <summary>The islands the world's plan and story still bring: the quest count asks for each of them at once.</summary>
+		static void WarmUpPlan()
+		{
+			ResetStep("IslandCache.WarmUp (plan)", () => IslandCache.WarmUp((WorldDirector.Plan != null ? WorldDirector.Plan.Rules : new List<IntroRule>()).Concat(StoryChain.Rules)
+				.Where(r => r.What == "island").Select(r => r.WhatArg).ToList()));
 		}
 	}
 

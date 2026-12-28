@@ -449,6 +449,7 @@ namespace DynamicIslands
 
 			// Reading a note puts it in the journal; the journal window
 			int notesFound0, notesTotal0, notesFound1, notesTotal1;
+			WorldProgress.ReadNow();
 			NoteCount.Count(out notesFound0, out notesTotal0);
 			CustomNote note = obj(noteIdx) != null ? obj(noteIdx).GetComponentInChildren<CustomNote>(true) : null;
 			NoteReader.Open(note);
