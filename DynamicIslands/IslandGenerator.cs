@@ -3333,7 +3333,6 @@ namespace DynamicIslands.Editor
 					// Ice at the shore stays as Raft has it, flat at the waterline)
 					Vector3 lean = Vector3.up;
 					bool flat = kind.IndexOf("Ice", StringComparison.OrdinalIgnoreCase) < 0 && LiesFlat(kind, scale, ground, x, z0, out lean);
-					bool along = !flat && LiesAlong(kind, objectSize * scale, yaw, ground, x, z0, ref lean); // (a sunken container: along its slope)
 					if (flat && Vector3.Angle(Vector3.up, lean) > 20f) continue; // (lean down: the ground under its rim isn't level enough)
 					// (ice: not where the beach under its mesh's middle rises well over its pivot's - kept out of that sand it stood
 					// 1.6 m over the shore at its pivot, CIGenMatrix; Raft lays shore ice on gentle beaches)
@@ -3352,12 +3351,10 @@ namespace DynamicIslands.Editor
 					// (ice at the shore lies flat at the waterline as Raft has it: down to the lowest ground under it but no lower than
 					// the sea - set at the ground under its middle, its low side stood in the air over a sloping beach)
 					if (kind.IndexOf("Ice", StringComparison.OrdinalIgnoreCase) >= 0) y = Mathf.Min(h, Mathf.Max(y, Sea));
-					if (along) y = AlongHeight(objectSize * scale, yaw, ground, x, z0) + 0.17f * objectSize * scale * lean.y - 0.45f; // (its pivot is its middle, not its floor)
-					else if (measured != null && measured.Above < -0.2f && measured.Size > 0.5f) y += Mathf.Max(measured.Above / measured.Size, -0.6f) * objectSize * scale;
+					if (measured != null && measured.Above < -0.2f && measured.Size > 0.5f) y += Mathf.Max(measured.Above / measured.Size, -0.6f) * objectSize * scale;
 					// (never out of sight - but not ice, which keeps to the waterline: its mesh hangs 7 m under its pivot, and kept a
 					// third of its height up it stood 2.5 m over the shore, CIGenMatrix)
-					if (along) { }
-					else if (!flat && kind.IndexOf("Ice", StringComparison.OrdinalIgnoreCase) < 0) y = Mathf.Max(y, LowestShowing(kind, scale, ground.Surface(x, z0), 0.35f));
+					if (!flat && kind.IndexOf("Ice", StringComparison.OrdinalIgnoreCase) < 0) y = Mathf.Max(y, LowestShowing(kind, scale, ground.Surface(x, z0), 0.35f));
 					// (ice: only its top kept out of the ground - at the waterline on a beach whose middle is higher the sand rose over
 					// it, up to 1.9 m, CIGroundTypes; by the ground at its mesh's middle too, which lies off its pivot: by the pivot's
 					// alone the sand there still rose up to 0.8 m over it)
@@ -3807,6 +3804,12 @@ namespace DynamicIslands.Editor
 						y = Mathf.Max(y, LowestShowing(t.Name, scale, ground.Surface(x, z), pickup ? 0.5f : 0.35f)); // (never out of sight: a find half)
 						float yaw = (float)r.NextDouble() * 360f;
 						Vector3 euler = cat == CatSeaRocks ? new Vector3(((float)r.NextDouble() - 0.5f) * 16f, yaw, ((float)r.NextDouble() - 0.5f) * 16f) : new Vector3(0f, yaw, 0f);
+						Vector3 up = Vector3.up;
+						if (LiesAlong(t.Name, actual, yaw, ground, x, z, ref up)) // (a sunken container; its pivot is its middle, not its floor)
+						{
+							y = AlongHeight(actual, yaw, ground, x, z) + 0.17f * actual * up.y - 0.45f;
+							euler = (Quaternion.FromToRotation(Vector3.up, up) * Quaternion.Euler(0f, yaw, 0f)).eulerAngles;
+						}
 						owners.Add(new IslandObject { Name = t.Name, Position = new Vector3(x, y, z), EulerRotation = euler, Scale = proto.transform.localScale * scale });
 						cats.Add(cat);
 						return true;
