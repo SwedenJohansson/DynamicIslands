@@ -5,7 +5,8 @@ expect step 0
 expect title The Final Square
 expect hidden Barnaby Quill
 expect hidden skyline
-expect hidden The Last Square
+# (the last square's chest lies under the trapdoor since 12-27: what comes with it is hidden)
+expect hidden goparty
 expect hidden A Letter
 walk 0 -134 to 0 -118 to 0 -100 to 0 -84 to 0 -66 to 0 -57 to 0 -50 h=7.2
 read House Rules
