@@ -4177,8 +4177,9 @@ again. Every player sees the same trader with the same offers: the host brings i
 #### Extra upgrades
 
 Better versions of Raft's own things to craft. Every one has a **whole model of its own**, sculpted for it in Raft's
-painted style: the reinforced storage is a riveted iron-bound cupboard, the magnet hook carries a real magnet, the turbo
-engine has its own block with exhaust pipes, the studded leather is a different set of armour. So an upgrade is told from
+painted style: the reinforced storage is a tall cupboard of oak and steel with a wheel to shut it, the magnet hook
+carries a wound electromagnet, the turbo engine has a red block with flames and three exhaust stacks, the studded leather is
+a different set of armour. So an upgrade is told from
 its base at a glance, placed, in the hand, worn and as an icon. They take the same room as the thing they improve: the same
 place on the grid, the same slots for fuel, batteries, food and plants. Lids, doors, wheels and sails move as Raft's do,
 and the lamps on the deep metal detector light up one by one as you come closer to something buried. One held in the hand is
