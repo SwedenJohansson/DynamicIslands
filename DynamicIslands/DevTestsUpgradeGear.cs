@@ -20,6 +20,7 @@ namespace DynamicIslands
 
 		static IEnumerator UpgradesGearRoutine(string only)
 		{
+			yield return UpgradeSculpts.ReadAll();
 			Network_Player player; Inventory_ResearchTable inv; Item_Base table, raftTable;
 			if (!UtReady("upgrades gear", out player, out inv, out table, out raftTable)) yield break;
 			bool ok = true;
@@ -222,14 +223,16 @@ namespace DynamicIslands
 				GameObject model = m3 != null ? m3.gameObject : m != null ? m.gameObject : null;
 				if (model == null) { look = tints + ", no worn model"; return false; }
 				ExtraUpgrades.WornChanged(a, true);
-				int on = GearTintedCount(model); bool glOn = GearGlints(model);
+				int on = GearTintedCount(model), whole = UmoShown(model).Count; bool glOn = GearGlints(model);
 				ExtraUpgrades.WornChanged(a, false);
 				int off = GearTintedCount(model); bool glOff = GearGlints(model);
+				if (UmoOwn(u)) { look = "a whole model of its own while worn on " + whole + " objects, " + UmoShown(model).Count + " after; own icon " + icon; return icon && whole > 0 && UmoShown(model).Count == 0; }
 				look = tints + ", worn model: tinted renderers " + on + " / glints " + glOn + " while worn, " + off + " / " + glOff + " after";
 				return dark && icon && on > 0 && glOn && off == 0;
 			}
 			GameObject ha, hb;
 			if (!GearHand(u, player, out ha, out hb)) { look = tints + ", no hand model"; return false; }
+			if (UmoOwn(u)) { look = "a whole model of its own in the hand on " + UmoShown(ha).Count + " objects, Raft's own " + UmoShown(hb).Count + "; own icon " + icon; return icon && UmoShown(ha).Count > 0 && UmoShown(hb).Count == 0; }
 			int ta = GearTintedCount(ha), tb = GearTintedCount(hb);
 			bool ga = GearGlints(ha), gb = GearGlints(hb);
 			int pa = UpPartCount(ha), pb = UpPartCount(hb);

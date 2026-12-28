@@ -44,7 +44,7 @@ namespace DynamicIslands.Editor
 			if (looks.TryGetValue(name, out l) && !(l.Ready && l.Mesh == null)) { if (first && !l.Ready && !l.Begun && !soon.Contains(l)) soon.Enqueue(l); return l; }
 			l = looks[name] = new Look { Name = name };
 			(first ? soon : queue).Enqueue(l);
-			if (!running && DynamicIslands.instance != null) { running = true; DynamicIslands.instance.StartCoroutine(Load()); }
+			if (running < Several && DynamicIslands.instance != null) { running++; DynamicIslands.instance.StartCoroutine(Load()); }
 			return l;
 		}
 
@@ -52,7 +52,8 @@ namespace DynamicIslands.Editor
 		public static bool Loaded(string name) { Look l; return looks.TryGetValue(name, out l) && l.Ready && l.Mesh != null; }
 
 		static readonly Queue<Look> queue = new Queue<Look>(), soon = new Queue<Look>();
-		static bool running;
+		/// <summary>So many are read side by side (each does its heavy part on another thread): a raft full of upgrades showed them one by one for half a minute.</summary>
+		const int Several = 4; static int running;
 
 		static IEnumerator Load()
 		{
@@ -61,7 +62,7 @@ namespace DynamicIslands.Editor
 				Look l = (soon.Count > 0 ? soon : queue).Dequeue(); if (l.Begun) continue; l.Begun = true; string name = l.Name; var files = new byte[4][]; string[] ends = { ".mon", "_c.jpg", "_n.jpg", "_m.jpg" };
 				for (int i = 0; i < files.Length; i++) { int n = i; Timed(name + ends[n] + " read", () => files[n] = RaftIslands.ModFile(Folder + "/" + name + ends[n])); yield return null; }
 				if (files.Any(f => f == null || f.Length == 0)) { l.Failed = true; Debug.LogError("[CUSTOM ISLANDS] " + name + " has no model in the mod"); continue; }
-				MonsterKind of = MonsterKinds.All.FirstOrDefault(k => k.Name == name); bool glass = name.StartsWith("Trophy", StringComparison.Ordinal) && name.EndsWith("Clear", StringComparison.Ordinal), ghostly = (glass || (of != null && of.Ghostly)) && SystemInfo.SupportsTextureFormat(TextureFormat.DXT5);
+				MonsterKind of = MonsterKinds.All.FirstOrDefault(k => k.Name == name); bool glass = (name.StartsWith("Trophy", StringComparison.Ordinal) || name.StartsWith("Up", StringComparison.Ordinal)) && name.EndsWith("Clear", StringComparison.Ordinal), ghostly = (glass || (of != null && of.Ghostly)) && SystemInfo.SupportsTextureFormat(TextureFormat.DXT5);
 				Worked w = null; Exception wrong = null; bool done = false;
 				float from = Time.realtimeSinceStartup; ThreadPool.QueueUserWorkItem(_ => { try { w = Work(files, ghostly); } catch (Exception e) { wrong = e; } done = true; });
 				while (!done) yield return null;
@@ -80,7 +81,7 @@ namespace DynamicIslands.Editor
 				l.Ready = true;
 				yield return null;
 			}
-			running = false;
+			running--;
 		}
 
 		/// <summary>A trophy's glass or steam (Trophies): seen through as its picture says, its far side too, and drawn after the sea.</summary>

@@ -122,7 +122,7 @@ namespace DynamicIslands
 		{
 			Network_Player other = player.Network.remoteUsers.Values.FirstOrDefault(p => p != null && p != player);
 			if (other == null) { Fail(who + "nobody else to watch"); res[0] = false; yield break; }
-			var seen = new HashSet<string>(); var bare = new HashSet<string>();
+			var seen = new HashSet<string>(); var bare = new HashSet<string>(); var umFirst = new Dictionary<string, float>();
 			float start = Time.realtimeSinceStartup, last = start;
 			int furthest = -1;
 			player.StartCoroutine(UmFrameTimes("watch " + UtRole));
@@ -133,6 +133,9 @@ namespace DynamicIslands
 					if (seen.Contains(u.Display)) continue;
 					GameObject model = CuHandModel(other, u.Name);
 					if (model == null || !model.activeInHierarchy) continue;
+					// (its model is read when it is first seen: a short while with Raft's look is fine)
+					float since; if (!umFirst.TryGetValue(u.Display, out since)) umFirst[u.Display] = since = Time.realtimeSinceStartup;
+					if (UpPartCount(model) == 0 && Time.realtimeSinceStartup - since < 2f) continue;
 					seen.Add(u.Display); last = Time.realtimeSinceStartup;
 					if (UpPartCount(model) == 0) bare.Add(u.Display);
 					// (next to this loop: a picture must not make it miss the next tool)
@@ -165,7 +168,9 @@ namespace DynamicIslands
 				Vector3 mid = Vector3.zero;
 				Func<List<Block>> floors = () => StormSeas.Foundations().Where(b => b != null).ToList();
 				foreach (Block b in floors()) mid += b.transform.localPosition / floors().Count;
-				Func<List<Block>> outer = () => floors().OrderByDescending(b => (b.transform.localPosition - mid).sqrMagnitude).ToList();
+				// (one with nothing on it or over it first: under a food tray or a net an axe can't count)
+				Func<Block, bool> covered = f => BlockCreator.GetPlacedBlocks().Any(x => x != null && x != f && !(x is Block_Foundation) && Mathf.Abs(x.transform.localPosition.x - f.transform.localPosition.x) < 1.6f && Mathf.Abs(x.transform.localPosition.z - f.transform.localPosition.z) < 1.6f);
+				Func<List<Block>> outer = () => floors().OrderBy(b => covered(b) ? 1 : 0).ThenByDescending(b => (b.transform.localPosition - mid).sqrMagnitude).ToList();
 				PlayerMove.To(player, outer().Last().transform.position + Vector3.up * 1.2f);
 
 				var not = new List<string>();
@@ -216,6 +221,7 @@ namespace DynamicIslands
 					float took = Time.realtimeSinceStartup - t0;
 					if (!times.ContainsKey(item)) times[item] = new List<float>();
 					times[item].Add(took);
+					if (counted < 0f) Log("  " + item + " never counted; before it: " + string.Join(", ", Physics.RaycastAll(player.CameraTransform.position, player.CameraTransform.forward, 6f).OrderBy(h => h.distance).Take(5).Select(h => { Block hb = h.collider.GetComponentInParent<Block>(); return h.collider.name + " (" + LayerMask.LayerToName(h.collider.gameObject.layer) + ", " + h.distance.ToString("F1") + " m" + (hb != null ? ", " + (hb == floor ? "THE floor" : hb.name) : "") + ")"; }).ToArray()));
 					Log("  " + item + ": timer from " + counted.ToString("F2") + " s, back to 0 at " + hit.ToString("F2") + " s (" + again + " times before that), floor gone at " + took.ToString("F2") + " s, longest frame " + (longest * 1000f).ToString("F0") + " ms");
 					CuSet(false);
 					yield return CuWait(0.5f);
@@ -399,7 +405,9 @@ namespace DynamicIslands
 			}
 			else if (part == "check" || part == "check2")
 			{
-				yield return new WaitForSeconds(2.5f);
+				// (each shows Raft's look until its model is read: all of them within a while)
+				float asked = Time.realtimeSinceStartup; while (Time.realtimeSinceStartup - asked < 15f && blocks.Any(u => { Block b = GupBlocks(u).FirstOrDefault(); return b != null && UpPartCount(b.gameObject) == 0; })) yield return new WaitForSeconds(0.25f);
+				Log("  (" + who + "all models there after " + (Time.realtimeSinceStartup - asked).ToString("F1") + " s)"); yield return new WaitForSeconds(2.5f);
 				int good = 0;
 				foreach (ExtraUpgrades.Upgrade u in blocks)
 				{

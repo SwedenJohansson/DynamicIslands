@@ -686,7 +686,8 @@ namespace DynamicIslands.Editor
 			inv.LocalizationTerm = "";
 			inv.DisplayName = u.Display;
 			inv.Description = u.Description;
-			inv.Sprite = (u.Icon != null ? MonsterGearParts.Icon(u.Icon, baseItem.settings_Inventory.Sprite != null ? baseItem.settings_Inventory.Sprite.pixelsPerUnit : 100f) : null) ?? TintedSprite(baseItem.settings_Inventory.Sprite, u.Tint, u.Name, u.Cosmetic || u.Gear ? (Color?)null : u.ShineColor) ?? baseItem.settings_Inventory.Sprite;
+			string icon = u.Icon ?? UpgradeSculpts.IconOf(u);
+			inv.Sprite = (icon != null ? MonsterGearParts.Icon(icon, baseItem.settings_Inventory.Sprite != null ? baseItem.settings_Inventory.Sprite.pixelsPerUnit : 100f) : null) ?? TintedSprite(baseItem.settings_Inventory.Sprite, u.Tint, u.Name, u.Cosmetic || u.Gear ? (Color?)null : u.ShineColor) ?? baseItem.settings_Inventory.Sprite;
 			item.settings_Inventory = inv;
 
 			ItemInstance_Recipe recipe = baseItem.settings_recipe.Clone();
@@ -771,6 +772,7 @@ namespace DynamicIslands.Editor
 			if (u.PrefabSetup != null)
 				try { u.PrefabSetup(c.gameObject); }
 				catch (Exception e) { Warn(u.Display + " prefab: " + e.Message); }
+			UpgradeSculpts.Prefab(c.gameObject, u);
 			return c;
 		}
 
@@ -1371,8 +1373,9 @@ namespace DynamicIslands.Editor
 				Transform m = t.Field(f).GetValue<Transform>();
 				if (m == null) continue;
 				if (u != null && on && u.Gear) { Untint(m.gameObject); if (!u.HideBase && c != Color.white) TintAll(m.gameObject, c, u.Whiten); }
-				else if (u != null && on) { Untint(m.gameObject); TintAll(m.gameObject, c, u.Whiten); UpgradeParts.Add(m.gameObject, u); Shine(m.gameObject, u.ShineColor); }
-				else Untint(m.gameObject);
+				else if (u != null && on && UpgradeSculpts.SpecOf(u, m.gameObject) != null) { Untint(m.gameObject); UpgradeSculpts.Restore(m.gameObject); UpgradeSculpts.Put(m.gameObject, u, true); }
+				else if (u != null && on) { UpgradeSculpts.Restore(m.gameObject); Untint(m.gameObject); TintAll(m.gameObject, c, u.Whiten); UpgradeParts.Add(m.gameObject, u); Shine(m.gameObject, u.ShineColor); }
+				else { UpgradeSculpts.Restore(m.gameObject); Untint(m.gameObject); }
 				MonsterGearParts.Dress(m.gameObject, u != null && u.Gear ? u : null, on);
 			}
 			if (u != null && u.Gear) MonsterGear.Changed(u, e, on);
@@ -1394,7 +1397,7 @@ namespace DynamicIslands.Editor
 				if (b == null) { Warn(u + ": the player has no hand model of " + u.BaseName); continue; }
 				GameObject o = UnityEngine.Object.Instantiate(b.obj, b.obj.transform.parent, false);
 				o.name = b.obj.name + "_" + u.Name;
-				try { if (u.Gear) MonsterGearParts.InHand(o, u); else { TintAll(o, u.Tint, u.Whiten); UpgradeParts.Add(o, u); o.transform.localScale *= HeldGrow; Shine(o, u.ShineColor); } u.Held(o); }
+				try { if (u.Gear) MonsterGearParts.InHand(o, u); else if (UpgradeSculpts.Put(o, u)) o.transform.localScale *= HeldGrow; else { TintAll(o, u.Tint, u.Whiten); UpgradeParts.Add(o, u); o.transform.localScale *= HeldGrow; Shine(o, u.ShineColor); } u.Held(o); }
 				catch (Exception e) { Warn(u + ": " + e.Message); }
 				list.Add(new ItemConnection { name = u.Name, inventoryItem = u.Item, obj = o, objs = b.objs });
 				int n = CopyAnimationEvents(c, b.obj, o);
@@ -1786,7 +1789,7 @@ namespace DynamicIslands.Editor
 			done = true;
 			try
 			{
-				if (!upgrade.Plain && upgrade.Trophy == null)
+				if (!upgrade.Plain && upgrade.Trophy == null && !UpgradeSculpts.Put(gameObject, upgrade))
 				{
 					ExtraUpgrades.TintAll(gameObject, upgrade.Tint);
 					UpgradeParts.Add(gameObject, upgrade);

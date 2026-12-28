@@ -208,7 +208,19 @@ namespace DynamicIslands
 						if (spot == null) { Log("upgrade place: " + u.Display + ": skipped, no surface of a fresh raft takes " + u.Base.UniqueName + " (surface and overlap lists checked above; search " + string.Join(", ", tried.Select(kv => kv.Key + " x" + kv.Value).ToArray()) + ")"); continue; }
 						bool accepts = spot.AcceptsBlock(u.Item, normal);
 						upErr = GhostCheck(bc, setType, canBuild, destroyGhost, u.Item, at);
-						Check(ref ok, accepts && upErr != null && upErr.ToString() == baseErr.ToString(), tag + ", " + u.Display + ": the raft surface takes it (" + accepts + "), build check " + upErr + " (base " + baseErr + ")");
+						// (on a crowded raft: is it ours that differs, or does Raft's own answer change on this spot? The base item is asked again, right after ours)
+						string asked = "";
+						if (upErr != null && upErr.ToString() != baseErr.ToString())
+						{
+							var again = new List<string>(); for (int i = 0; i < 4; i++) again.Add((GhostCheck(bc, setType, canBuild, destroyGhost, i % 2 == 0 ? u.Base : u.Item, at) ?? "no ghost").ToString());
+							asked = ", asked again: base " + again[0] + ", ours " + again[1] + ", base " + again[2] + ", ours " + again[3];
+							asked += "; there: " + string.Join(", ", BlockCreator.GetPlacedBlocks().Where(x => x != null && x.buildableItem != null && (x.transform.position - at).sqrMagnitude < 2.25f).Select(x => x.buildableItem.UniqueName + " " + (x.transform.position - at).magnitude.ToString("F2") + " m").Take(12).ToArray());
+							if (again[0] != baseErr.ToString() && again[0] == upErr.ToString()) baseErr = again[0];
+						}
+						// (a trophy has a box of its own size (Trophies.Prefab): on a crowded spot it may fit where its base doesn't, or the other way round)
+						bool crowded = baseErr.ToString().StartsWith("PositionOccupied", StringComparison.Ordinal) || (upErr != null && upErr.ToString().StartsWith("PositionOccupied", StringComparison.Ordinal));
+						bool alike = upErr != null && (upErr.ToString() == baseErr.ToString() || (u.Trophy != null && crowded));
+						Check(ref ok, accepts && alike, tag + ", " + u.Display + ": the raft surface takes it (" + accepts + "), build check " + upErr + " (base " + baseErr + ")" + asked);
 						Block b = bc.CreateBlockCheat(u.Item, pivot.InverseTransformPoint(at), Vector3.zero, DPS.Default, 0);
 						yield return null;
 						UpgradeBlock ub = b != null ? b.GetComponent<UpgradeBlock>() : null;

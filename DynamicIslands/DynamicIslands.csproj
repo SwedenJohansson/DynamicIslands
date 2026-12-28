@@ -336,6 +336,10 @@
     <Compile Include="DevTestsCosmetics.cs" />
     <Compile Include="Trophies.cs" />
     <Compile Include="TrophySpecs.cs" />
+    <Compile Include="UpgradeSculpts.cs" />
+    <Compile Include="UpgradeSculptSpecs.cs" />
+    <Compile Include="UpgradeSculptBodies.cs" />
+    <Compile Include="UpgradeSculptShapes.cs" />
     <Compile Include="DevTestsTrophies.cs" />
     <Compile Include="DevTestsTrophyHand.cs" />
     <Compile Include="DevTestsSecrets.cs" />
@@ -416,6 +420,7 @@
     <Compile Include="DevTestsChoiceTiming.cs" />
     <Compile Include="DevTestsLevels.cs" />
     <Compile Include="DevTestsLevelsMore.cs" />
+    <Compile Include="DevTestsUpgradeModels.cs" />
     <Compile Include="DevTestsUpgradeShots.cs" />
     <Compile Include="DevTestsModels.cs" />
     <Compile Include="DevTestsOptionLooks.cs" />

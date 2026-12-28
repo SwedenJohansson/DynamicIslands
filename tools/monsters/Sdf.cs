@@ -112,7 +112,8 @@ public class Copy { public bool Mirror; public Q Turn = Q.Identity; public V Mov
   public V To(V p) { if (Mirror) p.X = -p.X; return M.Rot(Turn, p * Scale) + Move; } public V Dir(V n) { if (Mirror) n.X = -n.X; return M.Rot(Turn, n); } public V Back(V p) { p = M.Rot(Q.Inverse(Turn), p - Move) / Scale; if (Mirror) p.X = -p.X; return p; } }
 
 public class Part {
-  public string Name; public List<Prim> L = new List<Prim>(); public float Voxel = .02f; public int Tris = 1000; public float SkinSoft = .03f, ColSoft = .006f, Texels = 1; public bool Original = true;
+  /// <summary>Shown only now and then (a net's armour): it throws no shade on the rest.</summary>
+  public bool Apart; public string Name; public List<Prim> L = new List<Prim>(); public float Voxel = .02f; public int Tris = 1000; public float SkinSoft = .03f, ColSoft = .006f, Texels = 1; public bool Original = true;
   public Func<V, float> Bump, Fine; public Func<V, (string, float)[]> SkinBy; public Func<V, float> Care; public List<Copy> Copies = new List<Copy>(); public Model Of;
   string bone; Paint paint; float k = .02f; string[] bones;
   public Part On(string b) { bone = b; bones = null; return this; } public Part Along(params string[] b) { bones = b; bone = b[0]; return this; } public Part With(Paint p) { paint = p; return this; } public Part Blend(float b) { k = b; return this; }
@@ -142,15 +143,16 @@ public class Part {
 }
 public class Joint { public string Name, Parent; public V P; }
 public class Model {
-  public string Name; /// <summary>Drawn see-through (Paint.FadeAt).</summary>
+  public string Name; /// <summary>Its parts' triangles times this.</summary>
+  public float Few = 1; /// <summary>Drawn see-through (Paint.FadeAt).</summary>
   public bool Ghost; public int Tex = 1024; public List<Joint> J = new List<Joint>(); public List<Part> Parts = new List<Part>(); public float Height = 1, Top = 1.06f, Low = .74f, /* how much of the light from above and in front is painted in: for what is drawn without its bumps */ Relief = 0, Edge = .16f, Cavity = .42f, Brush = .1f; public V Shade = M.Hex(0x3a2f4a), Light = M.Hex(0xfff1d0); public float AoFar = .35f;
   readonly List<string> tmp = new List<string>();
   /// <summary>A joint's number; a sculpted limb's own joints (with #) are 1000 and up, until its copies name them.</summary>
   public int JointI(string n) { if (n.Contains("#")) lock (tmp) { int k = tmp.IndexOf(n); if (k < 0) { k = tmp.Count; tmp.Add(n); } return 1000 + k; } int i = J.FindIndex(j => j.Name == n); if (i < 0) throw new Exception(Name + ": no joint " + n); return i; }
   public string NameOf(int j) => j >= 1000 ? tmp[j - 1000] : J[j].Name;
   public void Bone(string name, string parent, V p) => J.Add(new Joint { Name = name, Parent = parent, P = p }); public V At(string n) => J[JointI(n)].P;
-  public Part Part(string name, float voxel, int tris, float skin = .03f) { var p = new Part { Name = name, Voxel = voxel, Tris = tris, SkinSoft = skin, Of = this }; Parts.Add(p); return p; }
-  public float Near(V p) { float d = 1e9f; foreach (var a in Parts) { if (a.Original) d = MathF.Min(d, Bounded(a, p, d)); foreach (var c in a.Copies) d = MathF.Min(d, Bounded(a, c.Back(p), d / c.Scale) * c.Scale); } return d; }
+  public Part Part(string name, float voxel, int tris, float skin = .03f) { var p = new Part { Name = name, Voxel = voxel, Tris = (int)(tris * Few), SkinSoft = skin, Of = this }; Parts.Add(p); return p; }
+  public float Near(V p) { float d = 1e9f; foreach (var a in Parts) { if (a.Apart) continue; if (a.Original) d = MathF.Min(d, Bounded(a, p, d)); foreach (var c in a.Copies) d = MathF.Min(d, Bounded(a, c.Back(p), d / c.Scale) * c.Scale); } return d; }
   static float Bounded(Part a, V p, float best) { V q = V.Max(V.Max(a.Mn - p, p - a.Mx), V.Zero); float l = q.Length(); return l > best ? 1e9f : l > .6f ? l + .02f : a.Eval(p); }
 }
 }

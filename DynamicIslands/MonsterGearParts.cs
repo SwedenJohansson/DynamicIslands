@@ -79,6 +79,7 @@ namespace DynamicIslands.Editor
 		{
 			Network_Player me = RAPI.GetLocalPlayer(); if (me == null || me.Inventory == null) return;
 			foreach (Upgrade u in MonsterGear.Items) if (u.Worn != null && u.Item != null && me.Inventory.GetItemCount(u.Item) > 0) foreach (string m in ModelsOf(u)) MonsterLooks.Want(m);
+			UpgradeSculpts.Fetch(me);
 		}
 
 		static void Warn(string msg) { Debug.LogWarning("[CUSTOM ISLANDS] [monster gear] " + msg); }
