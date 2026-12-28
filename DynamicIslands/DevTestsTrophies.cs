@@ -73,7 +73,9 @@ namespace DynamicIslands
 				try { b = me.BlockCreator.CreateBlockCheat(all[i].Item, at, new Vector3(0f, i < 10 ? 180f : 0f, 0f), DPS.Default, 0); } catch (Exception e) { Log("  (" + all[i].Name + ": " + e.Message + ")"); }
 				placed.Add(b); TrophyCheck(b != null, all[i].Name + " placed");
 			}
-			for (float w = 0f; w < 120f && placed.Any(b => b != null && !TrophyThere(b)); w += Time.unscaledDeltaTime) yield return null;
+			// (one after the other, each unpacked beside the game: waited for as long as another one comes within a minute)
+			float t0 = Time.realtimeSinceStartup, last = t0; for (int there = -1, now; (now = placed.Count(b => b != null && TrophyThere(b))) < placed.Count(b => b != null) && Time.realtimeSinceStartup - last < 60f;) { if (now != there) { there = now; last = Time.realtimeSinceStartup; } yield return null; }
+			Log("  their models came in " + (Time.realtimeSinceStartup - t0).ToString("0.0") + " s");
 			for (int i = 0; i < 20; i++) if (placed[i] != null) TrophyLook(all[i], placed[i]);
 			File.WriteAllLines(TrophyFile, placed.Select((b, i) => b == null ? all[i].Name : all[i].Name + "|" + string.Join("|", new[] { b.transform.localPosition.x, b.transform.localPosition.y, b.transform.localPosition.z, b.transform.localEulerAngles.y }.Select(v => v.ToString("0.000", CultureInfo.InvariantCulture)).ToArray())).ToArray());
 
