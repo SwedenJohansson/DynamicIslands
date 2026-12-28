@@ -647,8 +647,9 @@ namespace DynamicIslands.Editor
 				// (the file's time looked at again at most every 2 s, as Get does: the director asks it of every island each tick)
 				if (known && rulesAt.TryGetValue(name, out at) && Time.unscaledTime - at < Recheck && Time.unscaledTime >= at)
 					return WorldDirector.RulesFromProps(new Dictionary<string, string> { { WorldDirector.IslandRulesKey, had.Value } });
-				if (fileTicks <= 0 && !File.Exists(path)) return new List<IntroRule>();
-				long t = fileTicks > 0 ? fileTicks : File.GetLastWriteTimeUtc(path).Ticks;
+				long t = fileTicks > 0 ? fileTicks : known && FolderSays(name) == had.Key ? had.Key : 0L;
+				if (t <= 0 && !File.Exists(path)) return new List<IntroRule>();
+				if (t <= 0) t = File.GetLastWriteTimeUtc(path).Ticks;
 				rulesAt[name] = Time.unscaledTime;
 				string text;
 				if (known && had.Key == t) text = had.Value;
@@ -1112,7 +1113,7 @@ namespace DynamicIslands.Editor
 		sealed class Listing { public Dictionary<string, long> Times; public int Of; public float At; }
 		static Listing listed;
 		static System.Threading.Tasks.Task<Dictionary<string, long>> listing;
-		static int listingOf, filesChanged;
+		static int listingOf, filesChanged, listedOther;
 		static float listingFrom = -100f;
 
 		/// <summary>A listing of the islands' folder that is new enough is here; else one is on its way.</summary>
@@ -1121,13 +1122,19 @@ namespace DynamicIslands.Editor
 			float now = Time.unscaledTime;
 			if (listing != null && listing.IsCompleted)
 			{
-				if (!listing.IsFaulted && listing.Result != null) listed = new Listing { Times = listing.Result, Of = listingOf, At = listingFrom };
+				if (!listing.IsFaulted && listing.Result != null)
+				{
+					// (the same dictionary back: nothing changed since the last listing)
+					if (listed == null || !ReferenceEquals(listed.Times, listing.Result)) listedOther++;
+					listed = new Listing { Times = listing.Result, Of = listingOf, At = listingFrom };
+				}
 				listing = null;
 			}
 			bool good = listed != null && listed.Of == filesChanged && now - listed.At < Recheck + 10f && now >= listed.At;
 			if (listing == null && (!good || now - listed.At > Recheck * 0.5f) && (now - listingFrom > 1f || now < listingFrom))
 			{
 				string folder = DynamicIslands.assetpath, pattern = "*" + IslandFile.Extension;
+				Dictionary<string, long> last = listed != null ? listed.Times : null;
 				listingOf = filesChanged; listingFrom = now;
 				listing = System.Threading.Tasks.Task.Run(() =>
 				{
@@ -1135,13 +1142,17 @@ namespace DynamicIslands.Editor
 					{
 						var found = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
 						foreach (FileInfo f in new DirectoryInfo(folder).EnumerateFiles(pattern)) found[Path.GetFileNameWithoutExtension(f.Name)] = f.LastWriteTimeUtc.Ticks;
-						return found;
+						long was;
+						return last != null && last.Count == found.Count && found.All(f => last.TryGetValue(f.Key, out was) && was == f.Value) ? last : found;
 					}
 					catch { return null; }
 				});
 			}
 			return good;
 		}
+
+		/// <summary>A number that stays while no island file is written, added or removed (0: not known now).</summary>
+		internal static long FolderStamp { get { return FolderListed() ? ((long)filesChanged << 32) + listedOther : 0L; } }
 
 		/// <summary>An island file's time by the last listing (0: not known by it, ask the file).</summary>
 		static long FolderSays(string name)

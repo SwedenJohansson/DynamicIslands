@@ -837,6 +837,7 @@ namespace DynamicIslands.Editor
 		static HashSet<string> allPlans;
 		static float allPlansAt = -100f, allPlansReadAt = -100f;
 		static string allPlansOf;
+		static long allPlansStamp;
 		/// <summary>An island file changed: the plans' islands are looked at in full at the next look (10 s at most).</summary>
 		internal static void RecheckPlans() { allPlansOf = null; }
 
@@ -849,10 +850,12 @@ namespace DynamicIslands.Editor
 			if (allPlans != null && Time.unscaledTime - allPlansAt < 10f) return allPlans;
 			// (the same plan files as last time: their islands are too - every plan was read and cut up anew every 10 s. The
 			// islands' own rules are asked again once a minute)
+			// (12-28: not even then while no island file changed - 30 plans and their islands took 0.3 s of a frame each minute)
+			long stamp = IslandCache.FolderStamp;
 			string files = null;
 			try { files = string.Join("|", WorldPlan.All().Where(p => !WorldPlan.IsBuiltIn(p)).Select(p => p + ":" + System.IO.File.GetLastWriteTimeUtc(WorldPlan.PathFor(p)).Ticks).ToArray()); }
 			catch { }
-			if (allPlans != null && files != null && files == allPlansOf && Time.unscaledTime - allPlansReadAt < 60f) { allPlansAt = Time.unscaledTime; return allPlans; }
+			if (allPlans != null && files != null && files == allPlansOf && (Time.unscaledTime - allPlansReadAt < 60f || (stamp != 0L && stamp == allPlansStamp))) { allPlansAt = Time.unscaledTime; return allPlans; }
 			var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 			Action<IEnumerable<IntroRule>, Queue<string>> take = (rules, next) =>
 			{
@@ -881,6 +884,7 @@ namespace DynamicIslands.Editor
 			allPlans = names;
 			allPlansAt = allPlansReadAt = Time.unscaledTime;
 			allPlansOf = whole ? files : null;
+			allPlansStamp = stamp;
 			return names;
 		}
 

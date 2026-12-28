@@ -194,6 +194,45 @@ namespace DynamicIslands
 			Log("PASS: perf");
 		}
 
+		[ConsoleCommand(name: "CIPerfCount", docs: "Dev, host, in a world: CIPerfCount [n=13] - the parts of the quest count (QuestCount.Tick) by themselves, n times 5 s apart as the game does it: the longest and the sum of each in ms.")]
+		public static void PerfCountCommand(string[] args) { StartTest(PerfCountRoutine(args != null && args.Length > 0 ? int.Parse(args[0]) : 13)); }
+
+		static IEnumerator PerfCountRoutine(int rounds)
+		{
+			var parts = new List<KeyValuePair<string, Action>>
+			{
+				new KeyValuePair<string, Action>("SaveNotBefore", Editor.IslandCache.SaveNotBefore),
+				new KeyValuePair<string, Action>("FolderListed", () => Editor.IslandCache.FolderListed()),
+				new KeyValuePair<string, Action>("ListSavedIslands", () => Editor.IslandSpawner.ListSavedIslands().Count()),
+				new KeyValuePair<string, Action>("AllPlansIslandNames", () => Editor.CustomIslandSpawner.AllPlansIslandNames()),
+				new KeyValuePair<string, Action>("PlanIslandNames", () => Editor.CustomIslandSpawner.PlanIslandNames()),
+				new KeyValuePair<string, Action>("Pool(false)", () => Editor.CustomIslandSpawner.Pool(false)),
+				new KeyValuePair<string, Action>("NotBeforeKm", () => { foreach (var p in Editor.CustomIslandSpawner.Pool(false)) Editor.CustomIslandSpawner.TooEarly(p.Key); }),
+				new KeyValuePair<string, Action>("Pool(true)", () => Editor.CustomIslandSpawner.Pool(true)),
+				new KeyValuePair<string, Action>("StillToCome", () => Editor.QuestCount.StillToCome()),
+				new KeyValuePair<string, Action>("LinesReady", () => Editor.IslandCache.LinesReady(Editor.QuestCount.StillToCome())),
+				new KeyValuePair<string, Action>("QuestLineOf", () => { foreach (string n in Editor.QuestCount.StillToCome()) Editor.IslandCache.QuestLineOf(n); }),
+				new KeyValuePair<string, Action>("CountHere", () => Editor.QuestCount.CountHere()),
+				new KeyValuePair<string, Action>("ReadPagesAhead", Editor.IslandCache.ReadPagesAhead),
+			};
+			var longest = new double[parts.Count]; var sum = new double[parts.Count];
+			for (int round = 0; round < rounds; round++)
+			{
+				for (int i = 0; i < parts.Count; i++)
+				{
+					var watch = System.Diagnostics.Stopwatch.StartNew();
+					try { parts[i].Value(); } catch (Exception e) { Log(parts[i].Key + ": " + e.Message); }
+					double ms = watch.Elapsed.TotalMilliseconds;
+					longest[i] = Math.Max(longest[i], ms); sum[i] += ms;
+					if (ms > 20) Log("  round " + round + ": " + parts[i].Key + " " + ms.ToString("F0") + " ms");
+					yield return null;
+				}
+				yield return new WaitForSecondsRealtime(5f);
+			}
+			for (int i = 0; i < parts.Count; i++) Log("PERFCOUNT " + parts[i].Key.PadRight(22) + " longest " + longest[i].ToString("F1") + " ms, sum " + sum[i].ToString("F1") + " ms");
+			Log("PASS: the count's parts, " + Editor.QuestCount.StillToCome().Count + " islands still to come");
+		}
+
 		[ConsoleCommand(name: "CIPerfSame", docs: "Dev, in a world: CIPerfSame [islands, 60] - what the mod keeps to save time (animals, quest lines, sizes, parsed quests, waited-for islands) is the same as looked up the long way")]
 		public static void PerfSameCommand(string[] args) { StartTest(PerfSameRoutine(args ?? new string[0])); }
 
