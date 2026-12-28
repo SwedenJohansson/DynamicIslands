@@ -1,4 +1,4 @@
-# Test island (not library content): the mod's twenty monsters, each on its own ground, far enough apart that only one minds the player.
+# Test island (not library content): the mod's twenty monsters and its two ghosts, each on its own ground, far enough apart that only one minds the player.
 # Its tests: CIMonsters (DevTestsMonsters.cs).
 new
 gen Seed=77 Radius=112 Height=9 Shape=0 Style=0 SeaFloor=0 Shelf=0.45
@@ -18,6 +18,8 @@ place Creature_GiantToad GiantToad at -32 38 y=0.1 yaw=140
 place Creature_Crocodile Crocodile at 29 80 y=0.1 yaw=200
 place Creature_GiantScorpion GiantScorpion at 55 -65 y=0.1 yaw=320
 place Creature_Gorilla Gorilla at -84 -15 y=0.1 yaw=80
+place Creature_Ghost Ghost at -45 70 y=0.1 yaw=150
+place Creature_Banshee Banshee at 84 -25 y=0.1 yaw=280
 place Creature_GulperEel GulperEel at 50 138 h=-4.5
 place Creature_MantisShrimp MantisShrimp at 94 -112 h=-4.5
 place Creature_StormJelly StormJelly at -144 -25 h=-4.5

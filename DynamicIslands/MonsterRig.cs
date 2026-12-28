@@ -171,6 +171,7 @@ namespace DynamicIslands.Editor
 	{
 		public int Hip, Knee, Foot = -1, Group; public Vector3 Sole; // the foot's point on the ground, as sculpted
 		public float Phase, Lift = 0.12f; public int Carry = -1; public float Weight = 1f, Free; // Carry: the joint it goes along with; Free: let go by the pose, 0..1
+		public Vector3 Home; // how far from there it likes to stand now (sitting), own size
 		public Vector3 At, From; public bool Up; public float Air; // in the world; Air 0..1 through the step
 		public float Slack; // how far the ground was out of reach, for the checks
 	}
@@ -382,7 +383,7 @@ namespace DynamicIslands.Editor
 			Quaternion spin = Quaternion.AngleAxis(Mathf.Clamp(Turning * (cycle * 0.29f), -40f, 40f), Vector3.up);
 			foreach (MonsterLeg l in legs)
 			{
-				Vector3 sole = l.Sole; if (l.Carry >= 0) { sole = Rig.P[l.Carry] + Quaternion.AngleAxis(Rig.R[l.Carry].eulerAngles.y, Vector3.up) * (l.Sole - Rig.Bind[l.Carry]); sole.y = l.Sole.y; }
+				Vector3 sole = l.Sole + l.Home; if (l.Carry >= 0) { sole = Rig.P[l.Carry] + Quaternion.AngleAxis(Rig.R[l.Carry].eulerAngles.y, Vector3.up) * (l.Sole - Rig.Bind[l.Carry]); sole.y = l.Sole.y; }
 				Vector3 home = ToWorld(sole), ahead = At + spin * (home - At) + v * (cycle * (1f - SwingPart) * 0.5f);
 				if (!l.Up && !Dead)
 				{

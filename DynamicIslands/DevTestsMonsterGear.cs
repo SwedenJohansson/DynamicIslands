@@ -275,6 +275,13 @@ namespace DynamicIslands
 			if (monsterWrong.Count == 0) Log("PASS: gear thorns"); else Fail("gear thorns: " + string.Join("; ", monsterWrong.ToArray()));
 		}
 
+		[ConsoleCommand(name: "CIGearCharacter", docs: "Dev, main menu, only in a test copy of Raft: the player is Raft's character <0-5> in the next world that loads (its clothes meshes differ, see MonsterGearParts.Skeleton); not saved by this command")]
+		public static void GearCharacterCommand(string[] args)
+		{
+			int n; Settings s = ComponentManager<Settings>.Value; if (s == null || args == null || args.Length < 1 || !int.TryParse(args[0], out n) || n < 0 || n >= CharacterManager.SO_Characters.Count) { Log("FAIL: gear character: 0 to " + (CharacterManager.SO_Characters.Count - 1)); return; }
+			int was = s.Current.character.ModelIndex; s.Current.character.ModelIndex = n; Log("PASS: gear character " + was + " -> " + n + " (" + CharacterManager.SO_Characters[n].name + ")");
+		}
+
 		[ConsoleCommand(name: "CIGearPics", docs: "Dev, world 'CI ...' (host): pictures of the player (third person) wearing each piece from the front, the side and behind, and holding the sword and the meats: play_gear_<name>_<side>.jpg. Names: only those")]
 		public static void GearPicsCommand(string[] args) { StartTest(GearPicsRoutine(args ?? new string[0])); }
 
@@ -322,6 +329,28 @@ namespace DynamicIslands
 				RenderTexture.active = to; t.ReadPixels(new Rect(0, 0, 1280, 720), 0, 0); t.Apply(); System.IO.File.WriteAllBytes(System.IO.Path.Combine(RecipeFolder, "play_" + file + ".jpg"), t.EncodeToJPG(88)); Log("PICTURE " + file + (hand == null ? " (no hand camera)" : ""));
 			}
 			finally { RenderTexture.active = was; RenderTexture.ReleaseTemporary(to); UnityEngine.Object.Destroy(t); }
+		}
+
+		[ConsoleCommand(name: "CIGearBoards", docs: "Dev: Raft's trophy boards: what each shows for which item, where and how large (in the board's own space), and its own box")]
+		public static void GearBoardsCommand()
+		{
+			foreach (string size in new[] { "Small", "Medium", "Large" })
+			{
+				Item_Base item = ItemManager.GetItemByName("Placeable_TrophyBoard_" + size); Block prefab = item != null && item.settings_buildable != null ? item.settings_buildable.GetBlockPrefab(0) : null;
+				TrophyHolder h = prefab != null ? prefab.GetComponentInChildren<TrophyHolder>(true) : null; ItemObjectEnabler e = h != null ? Traverse.Create(h).Field("itemObjectEnabler").GetValue<ItemObjectEnabler>() : null;
+				if (e == null) { Log("  " + size + ": no board (" + (item != null) + ", " + (prefab != null) + ", " + (h != null) + ")"); continue; }
+				Transform root = prefab.transform; var list = Traverse.Create(e).Field("itemConnections").GetValue<ItemModelConnection[]>(); BoxCollider box = h.GetComponent<BoxCollider>();
+				Log("  BOARD " + size + " item " + item.UniqueIndex + " holder '" + h.name + "' at " + root.InverseTransformPoint(h.transform.position).ToString("F3") + " turn " + (Quaternion.Inverse(root.rotation) * h.transform.rotation).eulerAngles.ToString("F0") + " scale " + h.transform.lossyScale.ToString("F2") + " touch " + (box != null ? box.center.ToString("F2") + " " + box.size.ToString("F2") : "-"));
+				foreach (MeshFilter f in prefab.GetComponentsInChildren<MeshFilter>(true).Where(f => f.sharedMesh != null && !list.Any(c => c != null && c.model != null && f.transform.IsChildOf(c.model.transform)))) Log("    own '" + f.name + "' " + GearBoardBox(root, new[] { f }));
+				foreach (ItemModelConnection c in list.Where(c => c != null)) Log("    " + (c.item != null ? c.item.UniqueName : "-") + " '" + (c.model != null ? c.model.name + "' turn " + (Quaternion.Inverse(root.rotation) * c.model.transform.rotation).eulerAngles.ToString("F0") + " " + GearBoardBox(root, c.model.GetComponentsInChildren<MeshFilter>(true)) : "-'"));
+			}
+			Log("PASS: gear boards");
+		}
+		static string GearBoardBox(Transform root, MeshFilter[] of)
+		{
+			bool any = false; var b = new Bounds();
+			foreach (MeshFilter f in of) { if (f.sharedMesh == null) continue; Bounds m = f.sharedMesh.bounds; Matrix4x4 to = root.worldToLocalMatrix * f.transform.localToWorldMatrix; for (int i = 0; i < 8; i++) { Vector3 p = to.MultiplyPoint3x4(m.center + Vector3.Scale(m.extents, new Vector3((i & 1) * 2 - 1, (i & 2) - 1, (i & 4) / 2 - 1))); if (!any) { b = new Bounds(p, Vector3.zero); any = true; } else b.Encapsulate(p); } }
+			return any ? "from " + b.min.ToString("F2") + " to " + b.max.ToString("F2") : "nothing";
 		}
 
 		[ConsoleCommand(name: "CIGearMount", docs: "Dev, world: tries another place for a worn piece's models: CIGearMount <item> \"bone model x,y,z rx,ry,rz scale;...\" (as MonsterGearParts.Mounts); no places: the ones it has")]

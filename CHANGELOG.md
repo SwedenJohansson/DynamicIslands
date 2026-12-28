@@ -10,6 +10,11 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **Animals for your raft** (players and island makers): a dog, a cat, a rabbit, a duck, a parrot, a raccoon, a penguin, an otter, a tortoise and a
+  piglet. Catch one with the net launcher or find it in a basket, and it lives on the raft: walks about on its own floor and never falls
+  into the sea, eats from a **meat tray**, a **greens tray** or a grass plot, sleeps at night, has young, and helps in its own way. Rest beside
+  the dog, let the cat keep gulls off the crops, hear the parrot call before the shark bites. Forget to feed one and it dies
+  ([guide 5.1](docs/GUIDE.md#animals-that-live-on-your-raft)).
 - **Telescope and Marine binoculars** (fix, players): the upgrade's stars no longer hang before your eyes while you look through them.
   And Marine binoculars now really lighten dusk and night, as their text says, in every world: before, nothing got lighter.
 - **Hunger and thirst** (world setting): in World settings, next to Monster difficulty, food and water can run down 10 % or 5 %
@@ -59,8 +64,8 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Monster gear** (players): the new monsters leave materials that nothing else gives, and a blueprint on the first one you beat. Study
   it at Raft's own research table and make shell armour (the whole set hurts whatever hits you), runner's boots (10 % faster), spring
   boots (10 % higher), an eel lamp that needs no battery, batteries from storm gel, a long bill sword or a serpent suit (swims 10 %
-  faster, breath 10 % longer). Everything wears out with use, as in Raft. Also six new meats to cook, and the heads of five monsters
-  to wear. In a world without some of these monsters, or with one that never comes back, a rare barrel brings their things ([guide 5.1](docs/GUIDE.md#51-creatures)).
+  faster, breath 10 % longer). Everything wears out with use, as in Raft. Also six new meats to cook, and the heads of twelve monsters
+  to wear, or to hang on the wall: they go on Raft's own trophy boards. In a world without some of these monsters, or with one that never comes back, a rare barrel brings their things ([guide 5.1](docs/GUIDE.md#51-creatures)).
 - **Blueprints can't be missed any more** (players and island makers): when the raft has sailed on from an island and a
   blueprint of it was never found, a **blue barrel** with a rolled drawing on it drifts by with it some minutes later. If it
   gets past you another comes, until somebody has the blueprint. For every island, in all storylines and in your own

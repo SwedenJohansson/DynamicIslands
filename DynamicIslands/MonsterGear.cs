@@ -20,14 +20,15 @@ namespace DynamicIslands.Editor
 	///     and a second recipe for Raft's battery (GelBattery is swapped for a real Battery the moment it is made).
 	///   - six meats, raw and cooked: copies of Raft's meats that every grill takes (Grill).
 	///   - five heads to wear, now and then from a monster and always from a boss.
-	///   - the ghosts' cloth and its cloak, which came later (12-27): 29580-29582.
+	///   - the ghosts' cloth and its cloak, which came later (12-27): 29580-29582;
+	///   - seven more heads (12-27): 29583-29589. Every head also hangs on one of Raft's trophy boards (MonsterGearBoards).
 	/// Models and pictures: tools/monsters Models/Gear.cs (monsters/*.mon, *_i.png). Worn pieces hang on the bones of Raft's own
 	/// player model (Mounts, in its rest pose: metres, the face to -Z).
-	/// Item indexes 29540-29599 (29583 on are free; ExtraUpgrades.ClashBase begins at 29600): fixed for ever, worlds save them.
+	/// Item indexes 29540-29599 (29590 on are free; ExtraUpgrades.ClashBase begins at 29600): fixed for ever, worlds save them.
 	/// </summary>
 	public static class MonsterGear
 	{
-		public const int FirstIndex = 29540, Count = 43;
+		public const int FirstIndex = 29540, Count = 50;
 		public const float RunFactor = 1.10f, JumpFactor = 1.10f, SwimFactor = 1.10f, BreathFactor = 1.10f;
 		/// <summary>What anything that hits a player in the whole shell armour takes itself.</summary>
 		public const float ThornDamage = 5f;
@@ -64,6 +65,7 @@ namespace DynamicIslands.Editor
 		static readonly Dictionary<string, string> Heads = new Dictionary<string, string>
 		{
 			{ "Lion", "DI_HeadLion" }, { "Frosthorn", "DI_HeadFrosthorn" }, { "Crocodile", "DI_HeadCrocodile" }, { "Gorilla", "DI_HeadSilverback" }, { "SeaSerpent", "DI_HeadSerpent" },
+			{ "Warhorse", "DI_HeadWarhorse" }, { "GiantToad", "DI_HeadToad" }, { "GulperEel", "DI_HeadEel" }, { "Swordfish", "DI_HeadSwordfish" }, { "Snapvine", "DI_HeadSnapvine" }, { "StoneGiant", "DI_HeadStone" }, { "StrawMan", "DI_HeadStraw" },
 		};
 
 		static void Log(string msg) { Debug.Log("[CUSTOM ISLANDS] [monster gear] " + msg); }
@@ -121,12 +123,14 @@ namespace DynamicIslands.Editor
 
 			Head(l, 35, "DI_HeadLion", "Lion's mane", "The mane and jaws of a lion."); Head(l, 36, "DI_HeadFrosthorn", "Frosthorn head", "The horns of a frosthorn."); Head(l, 37, "DI_HeadCrocodile", "Crocodile head", "The jaws of a crocodile.");
 			Head(l, 38, "DI_HeadSilverback", "Silverback head", "The scowl of a silverback."); Head(l, 39, "DI_HeadSerpent", "Sea serpent head", "The crest and teeth of a sea serpent.");
+			Head(l, 43, "DI_HeadWarhorse", "Warhorse head", "A warhorse in its armour."); Head(l, 44, "DI_HeadToad", "Giant toad head", "The wide grin of a giant toad."); Head(l, 45, "DI_HeadEel", "Gulper eel head", "All mouth, and most of that is teeth.");
+			Head(l, 46, "DI_HeadSwordfish", "Swordfish head", "The front half of a swordfish, sword and all."); Head(l, 47, "DI_HeadSnapvine", "Snapvine head", "A snapvine's jaws. They don't snap any more."); Head(l, 48, "DI_HeadStone", "Stone giant head", "The heavy brow of a stone giant."); Head(l, 49, "DI_HeadStraw", "Straw man's head", "A straw man's grin, and the hat that goes with it.");
 			return l;
 		}
 
 		static void Head(List<Upgrade> l, int i, string name, string display, string text)
 		{
-			Upgrade u = It(i, name, "Hat_Fishing", display, White, name.Replace("DI_", "Gear"), text + " Worn on the head; just for looks."); u.Worn = NoHair; u.HideBase = true; l.Add(u);
+			Upgrade u = It(i, name, "Hat_Fishing", display, White, name.Replace("DI_", "Gear"), text + " Hangs on a trophy board, or is worn on the head; just for looks."); u.Worn = NoHair; u.HideBase = true; l.Add(u);
 		}
 
 		static void Food(List<Upgrade> l, int i, string name, string display, string rawBase, float filling)

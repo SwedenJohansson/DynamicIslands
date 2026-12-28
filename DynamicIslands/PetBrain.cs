@@ -1,0 +1,415 @@
+using System;
+using System.Collections.Generic;
+using HarmonyLib;
+using UnityEngine;
+
+namespace DynamicIslands.Editor
+{
+	/// <summary>
+	/// The raft's floors as an animal may walk on them. A spot is good when a floor lies under it at the height of the floor it walks on, all round as far as
+	/// its body needs, and nothing stands in the way: so no edge, hole, stair, ladder, wall or closed door. All in the raft's own space, however it sails.
+	/// </summary>
+	public static class PetFloor
+	{
+		/// <summary>Four spots to a floor piece's side: one lies in the middle of every doorway.</summary>
+		public const float Cell = 0.375f;
+		const float Same = 0.10f, Keep = 9f; const int PerFrame = 26;
+		struct Known { public bool Good; public float Until; }
+		static readonly Dictionary<long, Known> known = new Dictionary<long, Known>(); static readonly RaycastHit[] hits = new RaycastHit[24]; static readonly Collider[] over = new Collider[24];
+		static int frame = -1, left, floors, solids;
+		/// <summary>Tests: how many spots were looked at.</summary>
+		public static int Looks;
+
+		static void Masks() { if (floors != 0) return; floors = (int)LayerMasks.MASK_GroundMask & ~(1 << LayerMask.NameToLayer("RemotePlayer")) & ~(1 << LayerMask.NameToLayer("Tree")); solids = floors | (int)LayerMasks.MASK_Obstruction; }
+		public static bool Budget { get { if (frame != Time.frameCount) { frame = Time.frameCount; left = PerFrame; } return left > 0; } }
+		public static void Clear() { known.Clear(); }
+
+		static bool Raft(Collider c, Transform pivot) { return c != null && c.transform.IsChildOf(pivot); }
+
+		/// <summary>The raft's floor under a point (in the raft's space), from so far above it to so far below; the highest there is. Between two floor pieces,
+		/// where a ray slips through, there is floor when it is on both sides, a hand's width apart.</summary>
+		public static bool Under(Vector3 at, float up, float down, out float y)
+		{
+			if (Ray(at, up, down, out y)) return true;
+			for (int i = 0; i < 4; i++) { Vector3 off = (i == 0 ? new Vector3(1f, 0f, 0f) : i == 1 ? new Vector3(0f, 0f, 1f) : i == 2 ? new Vector3(0.7f, 0f, 0.7f) : new Vector3(0.7f, 0f, -0.7f)) * 0.06f; float a, b; if (Ray(at + off, up, down, out a) && Ray(at - off, up, down, out b) && Mathf.Abs(a - b) < Same) { y = Mathf.Max(a, b); return true; } }
+			return false;
+		}
+		static bool Ray(Vector3 at, float up, float down, out float y)
+		{
+			Masks(); y = 0f; Transform pivot = PetBody.Pivot; if (pivot == null) return false; float best = float.MaxValue; bool found = false;
+			int n = Physics.RaycastNonAlloc(pivot.TransformPoint(at + Vector3.up * up), -pivot.up, hits, up + down, floors, QueryTriggerInteraction.Ignore);
+			for (int i = 0; i < n; i++) if (hits[i].distance < best && hits[i].distance > 0f && Vector3.Dot(hits[i].normal, pivot.up) > 0.98f && Raft(hits[i].collider, pivot)) { best = hits[i].distance; found = true; y = pivot.InverseTransformPoint(hits[i].point).y; }
+			return found;
+		}
+
+		/// <summary>May an animal so wide and so high stand here (at = on the floor's own height)?</summary>
+		public static bool Stands(Vector3 at, float radius, float height)
+		{
+			Looks++; float y; if (!Under(at, 0.32f, 0.32f + Same, out y) || Mathf.Abs(y - at.y) > Same) return false;
+			for (int i = 0; i < 8; i++) { float a = i * Mathf.PI / 4f; if (!Under(at + new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * radius, 0.32f, 0.32f + Same, out y) || Mathf.Abs(y - at.y) > Same) return false; }
+			return Free(at, radius, height);
+		}
+
+		/// <summary>Nothing of the raft in the way of its body there.</summary>
+		public static bool Free(Vector3 at, float radius, float height)
+		{
+			Masks(); Transform pivot = PetBody.Pivot; float low = 0.13f + radius, high = Mathf.Max(low, height - radius); int n = Physics.OverlapCapsuleNonAlloc(pivot.TransformPoint(at + Vector3.up * low), pivot.TransformPoint(at + Vector3.up * high), radius, over, solids, QueryTriggerInteraction.Ignore);
+			for (int i = 0; i < n; i++) { Collider c = over[i]; if (c == null || c.attachedRigidbody != null && !c.attachedRigidbody.isKinematic || c.GetComponentInParent<AI_NetworkBehaviour>() != null || c.GetComponentInParent<Network_Player>() != null || c.GetComponentInParent<PickupItem>() != null) continue; return false; }
+			return true;
+		}
+
+		/// <summary>How far it is free to that side at the height of its head (at most so far).</summary>
+		public static float Room(Vector3 at, float yaw, float height, float far)
+		{
+			Masks(); Transform pivot = PetBody.Pivot; RaycastHit h; Vector3 dir = pivot.rotation * (Quaternion.Euler(0f, yaw, 0f) * Vector3.forward);
+			return Physics.Raycast(pivot.TransformPoint(at + Vector3.up * height), dir, out h, far, solids, QueryTriggerInteraction.Ignore) ? h.distance : far;
+		}
+
+		static int RadiusStep(float r) { return Mathf.Clamp(Mathf.CeilToInt(r / 0.05f - 0.01f), 1, 7); }
+		static int HeightStep(float h) { return Mathf.Clamp(Mathf.CeilToInt(h / 0.2f - 0.01f), 1, 7); }
+
+		/// <summary>The same for a spot of the grid, kept for some seconds. False with later = true: not looked at yet, this frame has looked at enough.</summary>
+		public static bool Good(int x, int z, float y, float radius, float height, out bool later)
+		{
+			later = false; int r = RadiusStep(radius), h = HeightStep(height); long key = (long)(x + 4096) | (long)(z + 4096) << 13 | (long)(Mathf.RoundToInt(y / 0.2f) + 512) << 26 | (long)r << 37 | (long)h << 40; Known k; float now = Time.time;
+			if (known.TryGetValue(key, out k) && now < k.Until) return k.Good; if (!Budget) { later = true; return false; } left--;
+			if (known.Count > 60000) known.Clear(); k.Good = Stands(new Vector3(x * Cell, y, z * Cell), r * 0.05f, h * 0.2f); k.Until = now + Keep + (key & 7) * 0.3f; known[key] = k; return k.Good;
+		}
+
+		/// <summary>The nearest good spot to a place on this height: out in rings (all at once, only for one that fell or was put in a wrong place).</summary>
+		public static bool Nearest(Vector3 at, float radius, float height, int rings, out Vector3 spot)
+		{
+			int cx = Mathf.RoundToInt(at.x / Cell), cz = Mathf.RoundToInt(at.z / Cell); spot = at; float r = RadiusStep(radius) * 0.05f, h = HeightStep(height) * 0.2f;
+			for (int ring = 0; ring <= rings; ring++)
+			{
+				float best = float.MaxValue; for (int x = -ring; x <= ring; x++) for (int z = -ring; z <= ring; z++)
+				{
+					if (Mathf.Max(Mathf.Abs(x), Mathf.Abs(z)) != ring) continue; var p = new Vector3((cx + x) * Cell, at.y, (cz + z) * Cell); float d = (p - at).sqrMagnitude; if (d >= best || !Stands(p, r, h)) continue; best = d; spot = p;
+				}
+				if (best < float.MaxValue) return true;
+			}
+			return false;
+		}
+	}
+
+	/// <summary>Looks for a way over one floor, some spots every frame.</summary>
+	public sealed class PetSearch
+	{
+		struct Node { public int X, Z, From; public float Cost; public bool Closed; }
+		readonly List<Node> nodes = new List<Node>(); readonly Dictionary<long, int> at = new Dictionary<long, int>(); readonly List<KeyValuePair<float, int>> heap = new List<KeyValuePair<float, int>>();
+		readonly float y, radius, height; readonly Func<Vector3, bool> goal; readonly Vector3? to; readonly int most; int closed;
+		public bool Done { get; private set; }
+		/// <summary>Null: no way there.</summary>
+		public List<Vector3> Path { get; private set; }
+
+		/// <summary>goal null: it only looks round (Pick then chooses a spot it has found).</summary>
+		public PetSearch(Vector3 from, float radius, float height, Vector3? to, Func<Vector3, bool> goal, int most)
+		{
+			y = from.y; this.radius = radius; this.height = height; this.goal = goal; this.to = to; this.most = most; Add(Mathf.RoundToInt(from.x / PetFloor.Cell), Mathf.RoundToInt(from.z / PetFloor.Cell), -1, 0f);
+		}
+		static long Key(int x, int z) { return ((long)x << 32) ^ (uint)z; }
+		Vector3 P(Node n) { return new Vector3(n.X * PetFloor.Cell, y, n.Z * PetFloor.Cell); }
+		void Add(int x, int z, int from, float cost)
+		{
+			int i; if (at.TryGetValue(Key(x, z), out i)) { Node o = nodes[i]; if (o.Closed || o.Cost <= cost) return; o.Cost = cost; o.From = from; nodes[i] = o; } else { i = nodes.Count; at[Key(x, z)] = i; nodes.Add(new Node { X = x, Z = z, From = from, Cost = cost }); }
+			Push(cost + (to.HasValue ? Mathf.Max(0f, new Vector2(to.Value.x - x * PetFloor.Cell, to.Value.z - z * PetFloor.Cell).magnitude / PetFloor.Cell - 1f) : 0f), i);
+		}
+		void Push(float k, int v) { heap.Add(new KeyValuePair<float, int>(k, v)); int i = heap.Count - 1; while (i > 0) { int p = (i - 1) / 2; if (heap[p].Key <= heap[i].Key) break; var t = heap[p]; heap[p] = heap[i]; heap[i] = t; i = p; } }
+		int Pop()
+		{
+			int v = heap[0].Value, l = heap.Count - 1; heap[0] = heap[l]; heap.RemoveAt(l); int i = 0;
+			while (true) { int a = 2 * i + 1, b = a + 1, m = i; if (a < l && heap[a].Key < heap[m].Key) m = a; if (b < l && heap[b].Key < heap[m].Key) m = b; if (m == i) break; var t = heap[m]; heap[m] = heap[i]; heap[i] = t; i = m; }
+			return v;
+		}
+
+		static readonly int[] DX = { 1, -1, 0, 0, 1, 1, -1, -1 }, DZ = { 0, 0, 1, -1, 1, -1, 1, -1 };
+
+		public void Step()
+		{
+			for (int turns = 0; turns < 60 && !Done; turns++)
+			{
+				if (heap.Count == 0 || closed >= most) { Done = true; return; }
+				int i = heap[0].Value; Node n = nodes[i]; if (n.Closed) { Pop(); continue; }
+				// (the spot it stands on counts as good: it may have been hemmed in)
+				var good = new bool[4]; for (int d = 0; d < 4; d++) { bool later; good[d] = PetFloor.Good(n.X + DX[d], n.Z + DZ[d], y, radius, height, out later); if (later) return; }
+				var slant = new bool[4]; for (int d = 0; d < 4; d++) { if (!good[DX[d + 4] > 0 ? 0 : 1] || !good[DZ[d + 4] > 0 ? 2 : 3]) continue; bool later; slant[d] = PetFloor.Good(n.X + DX[d + 4], n.Z + DZ[d + 4], y, radius, height, out later); if (later) return; }
+				Pop(); n.Closed = true; nodes[i] = n; closed++;
+				if (goal != null && goal(P(n))) { Path = Way(i); Done = true; return; }
+				for (int d = 0; d < 4; d++) { if (good[d]) Add(n.X + DX[d], n.Z + DZ[d], i, n.Cost + 1f); if (slant[d]) Add(n.X + DX[d + 4], n.Z + DZ[d + 4], i, n.Cost + 1.414f); }
+			}
+		}
+
+		List<Vector3> Way(int i) { var l = new List<Vector3>(); for (; i >= 0; i = nodes[i].From) l.Add(P(nodes[i])); l.Reverse(); return l; }
+
+		/// <summary>One of the spots found, by how much each is wanted (0: not at all).</summary>
+		public List<Vector3> Pick(Func<Vector3, float> want)
+		{
+			float all = 0f; int pick = -1; for (int i = 0; i < nodes.Count; i++) { if (!nodes[i].Closed) continue; float w = want(P(nodes[i])); if (w <= 0f) continue; all += w; if (UnityEngine.Random.value * all < w) pick = i; }
+			return pick < 0 ? null : Way(pick);
+		}
+		public int Found { get { return closed; } }
+	}
+
+	/// <summary>Something to eat on the raft for one animal: a tray with food in it, or grown grass.</summary>
+	public sealed class PetFood
+	{
+		/// <summary>Where it is (in the raft's space), and how far from its middle an animal's mouth can be.</summary>
+		public Vector3 At; public float Reach; public Func<bool> There; public Func<bool> Take; public object Thing;
+	}
+
+	/// <summary>What an animal does on the raft (the host's machine; the others see where it is and its mood).</summary>
+	public sealed class PetBrain
+	{
+		enum Do { None, Idle, Sit, Sleep, Look, Go, Turn, Eat, Fall }
+		readonly PetBody b; Do now; bool running; float yaw, speed, until, nextFloor, fall, wantYaw, sinceCheck, nextFood, fleeUntil; Vector3 at; PetSearch search; List<Vector3> path; int leg; Vector3 aim; PetFood food; Do then;
+		readonly Dictionary<object, float> notNow = new Dictionary<object, float>();
+		public PetBrain(PetBody body) { b = body; }
+		/// <summary>Where it stands, in the raft's space.</summary>
+		public Vector3 At { get { return at; } }
+		public bool Running { get { return running; } }
+		public string Doing { get { return now + (now == Do.Go ? " " + leg + "/" + (path != null ? path.Count : 0) : ""); } }
+		/// <summary>Tests: how often it fell, was put on another floor, and found no way.</summary>
+		public int Falls, Moved, NoWay, Walks; public float Far;
+
+		float Radius { get { return b.Kind.Radius * b.Scale; } }
+		float Height { get { return b.Kind.Height * b.Scale; } }
+
+		public void Leave() { if (!running) return; running = false; search = null; path = null; food = null; now = Do.None; b.Mood = PetMood.Stand; }
+
+		void Begin()
+		{
+			Transform pivot = PetBody.Pivot; running = true; b.transform.SetParent(pivot, true); at = pivot.InverseTransformPoint(b.transform.position); yaw = b.Move != null && b.Move.model != null ? (Quaternion.Inverse(pivot.rotation) * b.Move.model.rotation).eulerAngles.y : 0f;
+			try { b.Move.SetMovementType(MovementType.None); b.Move.useGravity = false; } catch { }
+			speed = fall = 0f; nextFloor = 0f; notNow.Clear(); float y; if (PetFloor.Under(at, 0.9f, 0.6f, out y)) { at.y = y; Settle(); } else Fall();
+		}
+
+		/// <summary>On its floor: from here on, if this spot is no good, from the nearest one that is.</summary>
+		void Settle()
+		{
+			Vector3 spot; if (!PetFloor.Stands(at, Radius, Height) && PetFloor.Nearest(at, Radius, Height, 5, out spot)) at = spot; Rest(UnityEngine.Random.Range(0.6f, 1.6f));
+		}
+
+		void Rest(float time) { now = Do.Idle; until = Time.time + time; Mood(PetMood.Stand); search = null; path = null; food = null; }
+		void Mood(PetMood m) { if (b.Mood == m) return; b.Mood = m; PetWorld.TellMood(b); }
+
+		public void Hurt(Vector3 from) { fleeUntil = Time.time + 3.5f; if (running && now != Do.Fall) { food = null; Search(null, null, 140, Do.Look); } }
+
+		/// <summary>It turns to what it hears.</summary>
+		public void Alarm(Vector3 world)
+		{
+			Transform pivot = PetBody.Pivot; if (!running || pivot == null || food != null || now == Do.Fall || now == Do.Eat || Time.time < fleeUntil) return; Vector3 v = pivot.InverseTransformPoint(world) - at; v.y = 0f; if (v.sqrMagnitude < 0.01f) return;
+			Mood(PetMood.Stand); search = null; path = null; wantYaw = Mathf.Atan2(v.x, v.z) * Mathf.Rad2Deg; then = Do.Idle; now = Do.Turn;
+		}
+
+		public void Tick(float dt)
+		{
+			Transform pivot = PetBody.Pivot; if (pivot == null || dt <= 0f) return; if (!running) Begin(); dt = Mathf.Min(dt, 0.1f);
+			if (b.transform.parent != pivot) b.transform.SetParent(pivot, true);
+			if (now != Do.Fall && Time.time > nextFloor) { nextFloor = Time.time + 0.35f; float y; if (!PetFloor.Under(at, 0.3f, 0.45f, out y)) Fall(); else if (Mathf.Abs(y - at.y) > 0.004f && Mathf.Abs(y - at.y) < 0.12f) at.y = y; }
+			switch (now)
+			{
+				case Do.Fall: Falling(dt); break;
+				case Do.Idle: if (Time.time > until) Next(); break;
+				case Do.Sit: if (Time.time > until || Wants()) Next(); break;
+				case Do.Sleep: if (!Night || Wants() || Time.time < fleeUntil) { if (Time.time > until) Next(); } else until = Time.time + UnityEngine.Random.Range(0f, 25f); break;
+				case Do.Look: Looking(); break;
+				case Do.Go: Going(dt); break;
+				case Do.Turn: if (Face(wantYaw, dt)) Turned(); break;
+				case Do.Eat: Eating(); break;
+			}
+			if (now != Do.Go) speed = 0f; Transform t = b.transform; t.localPosition = at; t.localRotation = Quaternion.identity; if (b.Move != null && b.Move.model != null) b.Move.model.rotation = pivot.rotation * Quaternion.Euler(0f, yaw, 0f);
+		}
+
+		public static bool Night { get { float h = GapBehaviours.Hour; return h >= 21.5f || h >= 0f && h < 5.5f; } }
+		bool Wants() { return Time.time > nextFood && PetWorld.WantsFood(b); }
+
+		#region What next
+
+		void Next()
+		{
+			if (Time.time < fleeUntil) { Search(null, null, 140, Do.Look); return; }
+			if (Wants() && Food()) return; nextFood = PetWorld.WantsFood(b) && Time.time > nextFood ? Time.time + 6f : nextFood;
+			if (Night) { until = Time.time + UnityEngine.Random.Range(0f, 20f); if (now == Do.Idle && UnityEngine.Random.value < 0.7f || now == Do.Sit) { Settled(Do.Sleep); return; } }
+			float r = UnityEngine.Random.value; if (r < 0.22f) { Rest(UnityEngine.Random.Range(2f, 6f)); return; } if (r < 0.40f && now != Do.Sit) { Settled(Do.Sit); return; } Search(null, null, 170, Do.Look);
+		}
+
+		/// <summary>How much room it takes standing or lying: another keeps out of it.</summary>
+		float Wide { get { return Mathf.Max(b.Kind.Radius, b.Kind.Length * 0.40f) * b.Scale; } }
+		/// <summary>Another animal stands or lies there, or is on its way to that very spot.</summary>
+		bool Taken(Vector3 p, float share = 1f)
+		{
+			foreach (PetBody o in PetBody.All)
+			{
+				if (o == b || o == null || o.Dead || !o.Brain.running) continue; float far = (Wide + o.Brain.Wide) * share; far *= far; if (Mathf.Abs(o.Brain.at.y - p.y) < 0.5f && (o.Brain.at - p).sqrMagnitude < far) return true;
+				List<Vector3> way = o.Brain.now == Do.Go ? o.Brain.path : null; if (way != null && way.Count > 0 && (way[way.Count - 1] - p).sqrMagnitude < far) return true;
+			}
+			return false;
+		}
+		int moved;
+
+		/// <summary>Sits or lies down where it is, its nose not in a wall and not on another animal.</summary>
+		void Settled(Do what)
+		{
+			if (Taken(at) && moved < 4) { moved++; Search(null, null, 170, Do.Look); return; } moved = 0;
+			then = what; wantYaw = yaw; float need = (b.Kind.Nose + 0.12f) * b.Scale; if (PetFloor.Room(at, yaw, Height * 0.55f, need) < need - 0.01f) { float best = -1f; for (int i = 0; i < 8; i++) { float y = yaw + i * 45f, room = PetFloor.Room(at, y, Height * 0.55f, need * 1.5f); if (room > best + 0.05f) { best = room; wantYaw = y; } } }
+			now = Do.Turn;
+		}
+		void Turned()
+		{
+			switch (then)
+			{
+				case Do.Sit: now = Do.Sit; until = Time.time + UnityEngine.Random.Range(6f, 18f); Mood(PetMood.Sit); break;
+				case Do.Sleep: now = Do.Sleep; until = Time.time + 20f; Mood(PetMood.Sleep); break;
+				case Do.Eat: now = Do.Eat; until = Time.time + 3.6f; Mood(PetMood.Eat); break;
+				default: Rest(UnityEngine.Random.Range(1.5f, 5f)); break;
+			}
+		}
+
+		bool Food()
+		{
+			PetFood best = null; float near = float.MaxValue; foreach (PetFood f in PetWorld.FoodFor(b))
+			{
+				float t; if (notNow.TryGetValue(f.Thing, out t) && Time.time < t) continue; if (Mathf.Abs(f.At.y - at.y) > 0.75f) continue; float d = (f.At - at).sqrMagnitude; if (d < near) { near = d; best = f; }
+			}
+			if (best == null) return false; food = best; float reach = best.Reach + Mouth; Vector3 to = best.At; Search(to, p => Flat(p - to) < reach + 0.16f && Flat(p - to) > Mathf.Max(0.12f, reach - 0.45f) && !Taken(p, 0.6f), 9000, Do.Look); return true;
+		}
+		/// <summary>From its feet to its mouth when its head is down.</summary>
+		float Mouth { get { return b.Kind.Nose * b.Scale; } }
+		static float Flat(Vector3 v) { v.y = 0f; return v.magnitude; }
+
+		void Search(Vector3? to, Func<Vector3, bool> goal, int most, Do next) { path = null; search = new PetSearch(at, Radius, Height, to, goal, most); now = next; Mood(PetMood.Stand); }
+
+		void Looking()
+		{
+			if (search == null) { Rest(1f); return; } search.Step(); if (!search.Done) return; PetSearch s = search; search = null;
+			if (food != null)
+			{
+				if (s.Path == null) { NoWay++; notNow[food.Thing] = Time.time + 25f; food = null; Rest(0.5f); return; } Go(s.Path); return;
+			}
+			bool flee = Time.time < fleeUntil; Vector3? friend = null; if (!flee && !Night && UnityEngine.Random.value < 0.3f) friend = Friend();
+			List<Vector3> way = s.Pick(p =>
+			{
+				float d = Flat(p - at); if (d < (flee ? 2f : 0.6f)) return 0f; if (Taken(p)) return 0f;
+				if (friend.HasValue) { float f = Flat(p - friend.Value); return f < 0.6f ? 0f : 1f / (0.3f + f * f * f); }
+				return flee ? d * d : Mathf.Min(d, 3f) * (d > 6f ? 0.3f : 1f);
+			});
+			if (way == null) { Rest(UnityEngine.Random.Range(2f, 5f)); return; } Go(way);
+		}
+
+		/// <summary>A player on this floor near it: it likes to go there.</summary>
+		Vector3? Friend()
+		{
+			Transform pivot = PetBody.Pivot; foreach (Network_Player p in Players.All) { if (p == null || p.transform.parent != pivot) continue; Vector3 l = pivot.InverseTransformPoint(p.transform.position); if (Mathf.Abs(l.y - 0.9f - at.y) < 0.8f && Flat(l - at) < 9f && Flat(l - at) > 1.6f) return l; } return null;
+		}
+
+		#endregion
+
+		#region Walking
+
+		void Go(List<Vector3> way) { path = way; leg = 0; now = Do.Go; Walks++; sinceCheck = 0f; NextLeg(); }
+
+		/// <summary>The next spot of the way to walk straight to: as far along it as there is good floor all the way.</summary>
+		bool NextLeg()
+		{
+			if (path == null || leg >= path.Count) return false; int to = leg; foreach (int far in new[] { 8, 5, 3 }) { int j = Mathf.Min(path.Count - 1, leg + far); if (j <= leg) continue; if (Straight(path[j])) { to = j; break; } }
+			aim = path[to]; leg = to + 1; return true;
+		}
+		bool Straight(Vector3 to) { Vector3 v = to - at; float l = Flat(v); int n = Mathf.CeilToInt(l / 0.24f); if (n > 14) return false; for (int i = 1; i <= n; i++) if (!PetFloor.Stands(at + v * ((float)i / n), Radius, Height)) return false; return true; }
+
+		bool Face(float want, float dt) { float d = Mathf.DeltaAngle(yaw, want); yaw = Mathf.MoveTowardsAngle(yaw, want, b.Kind.Turn * dt * Mathf.Clamp(Mathf.Abs(d) / 40f, 0.25f, 1f)); return Mathf.Abs(Mathf.DeltaAngle(yaw, want)) < 2f; }
+
+		void Going(float dt)
+		{
+			Vector3 v = aim - at; v.y = 0f; float left = v.magnitude; bool flee = Time.time < fleeUntil, end = path == null || leg >= path.Count;
+			if (left < 0.03f || !end && left < 0.10f) { if (NextLeg()) return; Arrived(); return; }
+			float want = Mathf.Atan2(v.x, v.z) * Mathf.Rad2Deg, off = Mathf.Abs(Mathf.DeltaAngle(yaw, want)); Face(want, dt);
+			float most = (flee ? b.Kind.Run : b.Kind.Walk * (food != null ? 1.25f : 1f)) * Mathf.Sqrt(b.Scale), go = off > 65f ? 0f : off > 25f ? most * 0.45f : most; if (end) go = Mathf.Min(go, 0.12f + left * 2.4f);
+			speed = Mathf.MoveTowards(speed, go, dt * (go < speed ? 6f : 2.6f)); float step = Mathf.Min(speed * dt, left); sinceCheck -= step;
+			// the next step only where there is floor now: somebody may have taken it away or put something there since
+			if (sinceCheck <= 0f) { sinceCheck = 0.16f; Vector3 ahead = at + v / left * Mathf.Min(left, 0.26f); if (!PetFloor.Stands(ahead, Radius, Height) && PetFloor.Stands(at, Radius, Height)) { PetFloor.Clear(); PetFood f = food; Rest(0.3f); if (f != null) notNow[f.Thing] = Time.time + 2f; return; } }
+			at += v / left * step; Far += step;
+		}
+
+		void Arrived()
+		{
+			if (food == null) { if (Time.time < fleeUntil) { Search(null, null, 140, Do.Look); return; } Settled(UnityEngine.Random.value < 0.3f && !Night ? Do.Sit : Do.Idle); return; }
+			// the last bit: its mouth over the food
+			Vector3 v = food.At - at; v.y = 0f; float left = v.magnitude; if (left > 0.05f) { Vector3 stand = food.At - v / left * (food.Reach * 0.55f + Mouth); stand.y = at.y; if (Flat(stand - at) > 0.04f && Flat(stand - at) < 0.6f && path != null && path.Count > 0 && Straight(stand)) { path = null; aim = stand; leg = 0; return; } }
+			then = Do.Eat; wantYaw = left > 0.02f ? Mathf.Atan2(v.x, v.z) * Mathf.Rad2Deg : yaw; now = Do.Turn;
+		}
+
+		void Eating()
+		{
+			if (food == null || !food.There()) { Rest(0.5f); return; } if (Time.time < until) return; PetFood f = food; if (f.Take()) PetWorld.Ate(b); else notNow[f.Thing] = Time.time + 5f; nextFood = Time.time + 2f; Rest(UnityEngine.Random.Range(1f, 3f));
+		}
+
+		#endregion
+
+		#region No floor under it any more
+
+		void Fall() { now = Do.Fall; Falls++; fall = 0f; search = null; path = null; food = null; Mood(PetMood.Stand); }
+
+		void Falling(float dt)
+		{
+			float y; Vector3 spot;
+			// a floor below it: it falls there. None: it is put on the nearest floor there is, never in the sea
+			if (!PetFloor.Under(at, 0.3f, 14f, out y)) { if (Save(out spot)) { at = spot; Moved++; PetWorld.Log(b.Kind.Label + " #" + b.Index + ": no floor under it, put at " + at.ToString("F1")); Rest(1f); } return; }
+			fall = Mathf.Min(9f, fall + 9.8f * dt); at.y -= fall * dt; if (at.y > y) return; at.y = y; if (fall > 2f) b.Sound("step"); if (!PetFloor.Stands(at, Radius, Height)) { if (PetFloor.Nearest(at, Radius, Height, 6, out spot)) at = spot; else if (Save(out spot)) { at = spot; Moved++; } } Rest(1f);
+		}
+
+		/// <summary>From anywhere: the raft's floor nearest to it.</summary>
+		internal bool Home(out Vector3 spot) { at = PetBody.Pivot.InverseTransformPoint(b.transform.position); return Save(out spot); }
+
+		/// <summary>The nearest floor of the raft it can stand on.</summary>
+		bool Save(out Vector3 spot)
+		{
+			spot = at; Transform pivot = PetBody.Pivot; bool half = false; Block f = null; try { f = BlockCreator.ClosestWalkableFloorToPosition(pivot.TransformPoint(at), false, ref half); } catch { } if (f == null) return false;
+			Vector3 p = pivot.InverseTransformPoint(f.transform.position); float y; if (PetFloor.Under(p, 1.6f, 0.6f, out y)) { p.y = y; if (PetFloor.Nearest(p, Radius, Height, 8, out spot)) return true; }
+			// (that floor is full of things: any other)
+			foreach (Block o in BlockCreator.GetPlacedBlocks()) { if (o == null || o.buildableItem == null || !(Block.IsBlockIndexFoundation(o.buildableItem.UniqueIndex) || Block.IsBlockIndexFloor(o.buildableItem.UniqueIndex))) continue; p = pivot.InverseTransformPoint(o.transform.position); if (!PetFloor.Under(p, 0.4f, 0.4f, out y)) continue; p.y = y; if (PetFloor.Nearest(p, Radius, Height, 2, out spot)) return true; }
+			return false;
+		}
+
+		#endregion
+	}
+
+	/// <summary>Raft's own walking on the raft: not for ours (PetBrain walks). Its movement is off, so nothing pushes it about.</summary>
+	[HarmonyPatch(typeof(AI_State_Domestic_Walk), "UpdateState")]
+	static class PetWalkPatch
+	{
+		static bool Prefix(AI_State_Domestic_Walk __instance) { return PetBody.All.Count == 0 || __instance.GetComponentInParent<PetBody>() == null; }
+	}
+	[HarmonyPatch(typeof(AI_State_Domestic_Walk), "EnterState")]
+	static class PetWalkStartPatch
+	{
+		static void Postfix(AI_State_Domestic_Walk __instance) { if (PetBody.All.Count == 0) return; PetBody b = __instance.GetComponentInParent<PetBody>(); if (b != null && b.Move != null) try { b.Move.SetMovementType(MovementType.None); } catch { } }
+	}
+
+	/// <summary>Raft's hunger (only grass, and nothing ever dies of it): not for ours (PetWorld).</summary>
+	[HarmonyPatch(typeof(AI_NetworkBehaviour_Domestic), "HandleHunger")]
+	static class PetHungerPatch
+	{
+		static bool Prefix(AI_NetworkBehaviour_Domestic __instance)
+		{
+			if (PetBody.All.Count == 0) return true; PetBody b = PetBody.Of(__instance); if (b == null) return true; __instance.HungerTimer = b.Hungry ? 0f : 600f; var c = __instance as AI_NetworkBehaviour_Chicken; if (c != null) c.EggTimer = 9999f; return false;
+		}
+	}
+
+	/// <summary>A hit on one of ours: any weapon counts the same, so many hits kill it.</summary>
+	[HarmonyPatch(typeof(Network_Host), "DamageEntity")]
+	static class PetTakesPatch
+	{
+		static void Prefix(Network_Entity entity, ref float damage, EntityType damageInflictorEntityType)
+		{
+			try { if (PetBody.All.Count == 0 || entity == null || damage <= 0f || damageInflictorEntityType != EntityType.Player) return; PetBody b = PetBody.Of(entity); if (b != null && damage < 900f) damage = PetKinds.Health / PetKinds.Hits + 0.1f; }
+			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] A hit on an animal: " + e.Message); }
+		}
+	}
+
+	/// <summary>Its death isn't a clucker's: no cry of one, no count for one.</summary>
+	[HarmonyPatch(typeof(AI_StateMachine_Animal), "OnDeath")]
+	static class PetDeathPatch
+	{
+		static bool Prefix(AI_StateMachine_Animal __instance) { return PetBody.All.Count == 0 || PetBody.Of(__instance.networkBehaviour) == null; }
+	}
+}

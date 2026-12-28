@@ -44,9 +44,13 @@ namespace DynamicIslands.Editor
 			public Movement Moves;
 			/// <summary>One of the mod's own monsters (Type is then only the Raft animal that carries it); null: a Raft animal.</summary>
 			public MonsterKind Monster;
-			public string Name { get { return CreaturePrefix + (Monster != null ? Monster.Name : Type.ToString()); } }
+			/// <summary>One of the mod's own animals for the raft (PetKinds; Type is the clucker that carries it unseen); null: not one.</summary>
+			public PetKind Pet;
+			/// <summary>One with a model of the mod's own (a monster, an animal for the raft): the model's name, else null.</summary>
+			public string Own { get { return Monster != null ? Monster.Name : Pet != null ? Pet.Name : null; } }
+			public string Name { get { return CreaturePrefix + (Monster != null ? Monster.Name : Pet != null ? Pet.Name : Type.ToString()); } }
 			/// <summary>Whether this kind is that Raft animal itself (a monster never is, though one carries it).</summary>
-			public bool Is(AI_NetworkBehaviourType type) { return Monster == null && Type == type; }
+			public bool Is(AI_NetworkBehaviourType type) { return Monster == null && Pet == null && Type == type; }
 		}
 
 		static CreatureKind K(AI_NetworkBehaviourType type, string label, string category, float length, float height, string hint, Movement moves = Movement.Land)
@@ -81,7 +85,7 @@ namespace DynamicIslands.Editor
 			K(AI_NetworkBehaviourType.Stingray, "Stingray", SeaCategory, 1.5f, 0.3f, "glides over the sea floor", Movement.Water),
 			K(AI_NetworkBehaviourType.Dolphin, "Dolphin", SeaCategory, 2.2f, 0.8f, "swims around", Movement.Water),
 			K(AI_NetworkBehaviourType.Whale, "Whale", SeaCategory, 12f, 4f, "a huge, harmless whale", Movement.Water),
-		}.Concat(MonsterKinds.All.Select(m => new CreatureKind { Type = AI_NetworkBehaviourType.Boar, Monster = m, Label = m.Label, Category = m.Water ? SeaCategory : HostileCategory, Length = m.Length, Height = m.Height, Hint = m.Hint, Moves = m.Moves })).ToArray();
+		}.Concat(MonsterKinds.All.Select(m => new CreatureKind { Type = AI_NetworkBehaviourType.Boar, Monster = m, Label = m.Label, Category = m.Water ? SeaCategory : HostileCategory, Length = m.Length, Height = m.Height, Hint = m.Hint, Moves = m.Moves })).Concat(PetKinds.All.Where(p => p.Made).Select(p => new CreatureKind { Type = PetKinds.Carrier, Pet = p, Label = p.Label, Category = CatchableCategory, Length = p.Length, Height = p.Height, Hint = p.Hint, Moves = Movement.Land })).ToArray();
 
 		static readonly Dictionary<string, CreatureKind> byName = Creatures.ToDictionary(c => c.Name);
 
@@ -365,7 +369,7 @@ namespace DynamicIslands.Editor
 
 		static GameObject BuildPrototype(CreatureKind k)
 		{
-			if (k.Monster != null) return BuildMonster(k);
+			if (k.Own != null) return BuildMonster(k);
 			GameObject model, proto;
 			if (models.TryGetValue(k.Type, out model) && model != null)
 			{
@@ -385,13 +389,13 @@ namespace DynamicIslands.Editor
 			return proto;
 		}
 
-		/// <summary>One of the mod's own monsters in the editor: a marker until its model is loaded (MonsterStatue changes it then).</summary>
+		/// <summary>One of the mod's own monsters or animals in the editor: a marker until its model is loaded (MonsterStatue changes it then).</summary>
 		static GameObject BuildMonster(CreatureKind k)
 		{
 			GameObject proto = BuildMarker(k);
 			proto.transform.localPosition = Vector3.zero;
 			AddLabel(proto.transform, k.Label, k.Height + 0.5f);
-			MonsterStatue s = proto.AddComponent<MonsterStatue>(); s.Monster = k.Monster.Name; s.Show(false);
+			MonsterStatue s = proto.AddComponent<MonsterStatue>(); s.Monster = k.Own; s.Show(false);
 			return proto;
 		}
 
@@ -399,11 +403,11 @@ namespace DynamicIslands.Editor
 		public static void LoadMonsters()
 		{
 			if (DynamicIslands.instance == null) return;
-			DynamicIslands.instance.StartCoroutine(MonsterLooks.LoadAll(m =>
+			DynamicIslands.instance.StartCoroutine(MonsterLooks.LoadAll(name =>
 			{
-				GameObject proto = PlaceableCatalog.Get(CreaturePrefix + m.Name);
+				GameObject proto = PlaceableCatalog.Get(CreaturePrefix + name);
 				MonsterStatue s = proto != null ? proto.GetComponent<MonsterStatue>() : null;
-				if (s != null && !s.Shown) { s.Show(true); ObjectThumbnails.Forget(CreaturePrefix + m.Name); }
+				if (s != null && !s.Shown) { s.Show(true); ObjectThumbnails.Forget(CreaturePrefix + name); }
 			}));
 		}
 
@@ -453,7 +457,7 @@ namespace DynamicIslands.Editor
 			foreach (CreatureKind k in Creatures)
 			{
 				GameObject current = PlaceableCatalog.Get(k.Name);
-				if (k.Monster != null || current == null || !models.ContainsKey(k.Type) || current.transform.Find("Marker") == null) continue;
+				if (k.Own != null || current == null || !models.ContainsKey(k.Type) || current.transform.Find("Marker") == null) continue;
 				PlaceableCatalog.AddCustom(k.Name, BuildPrototype(k), k.Category, k.Label);
 				UnityEngine.Object.Destroy(current);
 				ObjectThumbnails.Forget(k.Name);

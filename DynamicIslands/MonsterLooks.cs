@@ -199,18 +199,18 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>Editor: loads all the models, then puts them into the object list in the markers' places.</summary>
-		public static IEnumerator LoadAll(Action<MonsterKind> each)
+		public static IEnumerator LoadAll(Action<string> each)
 		{
-			foreach (MonsterKind k in MonsterKinds.All)
+			foreach (string k in MonsterKinds.All.Select(x => x.Name).Concat(PetKinds.All.Where(x => x.Made).Select(x => x.Name)))
 			{
 				Look l = Want(k);
 				while (!l.Ready && !l.Failed) yield return null;
-				if (l.Ready && each != null) try { each(k); } catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] The picture of the " + k.Label + ": " + e.Message); }
+				if (l.Ready && each != null) try { each(k); } catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] The picture of the " + k + ": " + e.Message); }
 			}
 		}
 	}
 
-	/// <summary>A monster standing still, for the editor: takes its marker's place once the model is loaded.</summary>
+	/// <summary>A monster, or an animal for the raft, standing still, for the editor: takes its marker's place once the model is loaded.</summary>
 	public sealed class MonsterStatue : MonoBehaviour
 	{
 		public string Monster;
@@ -220,9 +220,9 @@ namespace DynamicIslands.Editor
 		/// <summary>Puts the model in the marker's place, if it is loaded (load: asks for it). True: nothing more to do.</summary>
 		public bool Show(bool load)
 		{
-			MonsterKind k = MonsterKinds.Of(Monster); if (k == null || Shown) return true;
-			if (!load && !MonsterLooks.Loaded(k.Name)) return false;
-			MonsterLooks.Look l = MonsterLooks.Want(k); if (!l.Ready) return l.Failed;
+			if (Shown || MonsterKinds.Of(Monster) == null && PetKinds.Of(Monster) == null) return true;
+			if (!load && !MonsterLooks.Loaded(Monster)) return false;
+			MonsterLooks.Look l = MonsterLooks.Want(Monster); if (!l.Ready) return l.Failed;
 			Transform marker = transform.Find("Marker"); if (marker != null) { marker.gameObject.SetActive(false); marker.name = "Gone"; if (Application.isPlaying) Destroy(marker.gameObject); }
 			var go = new GameObject("Model"); go.layer = gameObject.layer; go.transform.SetParent(transform, false); go.AddComponent<MeshFilter>().sharedMesh = l.Mesh; l.PutOn(go.AddComponent<MeshRenderer>());
 			BoxCollider box = go.AddComponent<BoxCollider>(); box.center = l.Mesh.bounds.center; box.size = l.Mesh.bounds.size;

@@ -92,7 +92,9 @@ namespace DynamicIslands.Editor
 		{
 			if (ai == null || kind == null) return false;
 			MonsterBody b = MonsterBody.Of(ai);
-			return kind.Monster != null ? b != null && b.Kind == kind.Monster : b == null && ai.behaviourType == kind.Type;
+			PetBody pet = PetBody.Of(ai);
+			if (kind.Pet != null) return pet != null && pet.Kind == kind.Pet;
+			return kind.Monster != null ? b != null && b.Kind == kind.Monster : b == null && pet == null && ai.behaviourType == kind.Type;
 		}
 
 		/// <summary>A player: the host says which spot each island animal belongs to (since 2026-10-06); else, as before,
@@ -408,6 +410,7 @@ namespace DynamicIslands.Editor
 			return Mathf.Clamp(s.Yield, 0, count);
 		}
 
+		internal static AI_NetworkBehaviour PrefabForTest(Network_Host_Entities host, AI_NetworkBehaviourType type) { return Prefab(host, type); }
 		static AI_NetworkBehaviour Prefab(Network_Host_Entities host, AI_NetworkBehaviourType type)
 		{
 			AI_NetworkBehaviour[] list = host.AINetworkBehaviourPrefabs;
@@ -515,7 +518,7 @@ namespace DynamicIslands.Editor
 
 				float scale = -1f;
 				try { scale = prefab.localScaleInterval.GetRandomValue(); } catch { }
-				if (scale <= 0f || kind.Monster != null) scale = 1f;
+				if (scale <= 0f || kind.Monster != null || kind.Pet != null) scale = 1f;
 				scale *= ObjectProps.Size(props);
 
 				AI_NetworkBehaviour ai = host.CreateAINetworkBehaviour(kind.Type, pos, scale, SaveAndLoad.GetUniqueObjectIndex(), SaveAndLoad.GetUniqueObjectIndex(), spawner);
@@ -530,6 +533,7 @@ namespace DynamicIslands.Editor
 					MonsterGround.Fit(ai, kind.Monster, scale);
 					MonsterBody.Put(ai, kind.Monster, kind.Monster.Wakes <= 0f);
 				}
+				if (kind.Pet != null) PetBody.Put(ai, kind.Pet);
 				ApplyStats(ai, props);
 				ObjectProps.ApplyTint(ai.gameObject, props);
 
@@ -542,6 +546,7 @@ namespace DynamicIslands.Editor
 					IslandNetMessage spots = SpotsMessage(ai);
 					if (spots != null) IslandNetwork.SendToEveryone(spots);
 					if (kind.Monster != null) MonsterNet.Tell(MonsterBody.Of(ai));
+					if (kind.Pet != null) PetWorld.TellPet(PetBody.Of(ai));
 					var msg = new Message_CreateAINetworkBehaviour(Messages.CreateAINetworkBehaviour, network.NetworkIDManager, host.ObjectIndex, pos, ai, null);
 					network.RPC(msg, Target.Other, Steamworks.EP2PSend.k_EP2PSendReliable, NetworkChannel.Channel_Game);
 				}
@@ -691,6 +696,9 @@ namespace DynamicIslands.Editor
 			if (monster == null && !Mathf.Approximately(dmg, 1f)) { ScaleDamage(ai.gameObject, dmg, raftBites); OwnStone(ai, dmg); }
 			if (!Mathf.Approximately(spd, 1f))
 				foreach (AI_Movement m in ai.GetComponentsInChildren<AI_Movement>(true)) speed[m] = spd;
+			// (an animal for the raft, wild: Raft moves it as the chicken that carries it, which runs 6 m/s - a tortoise too)
+			PetBody pet = PetBody.Of(ai);
+			if (pet != null) foreach (AI_Movement m in ai.GetComponentsInChildren<AI_Movement>(true)) speed[m] = Mathf.Clamp(spd * pet.Kind.Run * 1.1f / 6f, 0.05f, 4f);
 		}
 
 		/// <summary>Raft's own maximum health of animals whose health was changed (the automated tests compare with it).</summary>
@@ -1317,7 +1325,7 @@ namespace DynamicIslands.Editor
 			string tg = IslandQuest.Clean(target).Replace(" ", "").Replace("_", "").ToLowerInvariant();
 			if (tg.StartsWith("creature")) tg = tg.Substring(8);
 			if (tg.Length == 0) return true;
-			foreach (string name in new[] { kind.Label, kind.Monster != null ? kind.Monster.Name : kind.Type.ToString() })
+			foreach (string name in new[] { kind.Label, kind.Monster != null ? kind.Monster.Name : kind.Pet != null ? kind.Pet.Name : kind.Type.ToString() })
 			{
 				string k = (name ?? "").Replace(" ", "").Replace("_", "").ToLowerInvariant();
 				if (k.Length > 0 && (tg == k || tg == k + "s" || tg + "s" == k)) return true;
@@ -1534,6 +1542,7 @@ namespace DynamicIslands.Editor
 					foreach (uint old in sentHealth.Where(kv => Time.realtimeSinceStartup - kv.Value.Value >= SentHealthSeconds).Select(kv => kv.Key).ToList()) sentHealth.Remove(old);
 				sentHealth[m.behaviourObjectIndex] = new KeyValuePair<float, float>(m.entityHealth, Time.realtimeSinceStartup);
 				MonsterNet.Attach(m.behaviourObjectIndex);
+				PetWorld.TryKnown(m.behaviourObjectIndex);
 			}
 			catch { }
 		}

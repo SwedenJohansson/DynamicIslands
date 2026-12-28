@@ -16,7 +16,7 @@ namespace DynamicIslands
 		const string MonsterIsland = "Monster Meadow", MonsterCrag = "Monster Crag";
 		static IslandWorldState.Entry monsterEntry;
 
-		[ConsoleCommand(name: "CIMonsters", docs: "Dev, world (host, 'CI ...'; needs the island 'Monster Meadow' from CIRecipe monster_meadow): the mod's monsters one after another - carried by a hidden animal, the model on, health, strolls on the ground, notices, every attack hits a player who stands still and misses one who steps aside in time, hurt, death, loot. CIMonsters [name ...] [nopics] [quick: no dodging] [dodge: only the dodging, five times per attack]. Pictures play_mon_*.jpg")]
+		[ConsoleCommand(name: "CIMonsters", docs: "Dev, world (host, 'CI ...'; needs the island 'Monster Meadow' from CIRecipe monster_meadow): the mod's monsters one after another - carried by a hidden animal, the model on, health, strolls on the ground, notices, every attack hits a player who stands still and misses one who steps aside in time, hurt, death, loot. CIMonsters [name ...] [nopics] [quick: no dodging] [dodge: only the dodging, five times per attack] [slow: at 6 frames a second]. Pictures play_mon_*.jpg")]
 		public static void MonstersCommand(string[] args) { StartTest(MonstersOn(MonsterIsland, MonsterKinds.All.Select(k => k.Name).ToArray(), args ?? new string[0])); }
 
 		static IEnumerator MonsterMeadow(string island, Action<bool> done)
@@ -35,21 +35,21 @@ namespace DynamicIslands
 			done(monsterEntry != null);
 		}
 
-		[ConsoleCommand(name: "CIMonsterStatues", docs: "Dev, editor (island 'Monster Meadow' open, e.g. after CIRecipe monster_meadow): every monster placed there shows its model with its colours, not the stand-in shape, and the object list's tiles have their pictures; a picture of each: shot_statue_<name>.png")]
-		public static void MonsterStatuesCommand() { StartTest(MonsterStatuesOn()); }
+		[ConsoleCommand(name: "CIMonsterStatues", docs: "Dev, editor (island 'Monster Meadow' open, e.g. after CIRecipe monster_meadow; pets = the raft's animals, after CIRecipe pet_meadow): every monster placed there shows its model with its colours, not the stand-in shape, and the object list's tiles have their pictures; a picture of each: shot_statue_<name>.png")]
+		public static void MonsterStatuesCommand(string[] args) { StartTest(MonsterStatuesOn(args != null && args.Contains("pets") ? PetKinds.All.Where(k => k.Made).Select(k => k.Name) : MonsterKinds.All.Select(k => k.Name))); }
 
-		static IEnumerator MonsterStatuesOn()
+		static IEnumerator MonsterStatuesOn(IEnumerable<string> names)
 		{
 			yield return WaitForEditor(false); monsterWrong.Clear(); float began = Time.realtimeSinceStartup;
 			GameObject placed = GameObject.Find("PlacedObjects"); if (placed == null) { Fail("monster statues: no island open in the editor"); yield break; }
-			foreach (MonsterKind k in MonsterKinds.All)
+			foreach (string k in names)
 			{
-				MonsterStatue s = placed.GetComponentsInChildren<MonsterStatue>().FirstOrDefault(x => x.Monster == k.Name); if (s == null) { MonsterCheck(false, k.Name + ": not on the island"); continue; }
+				MonsterStatue s = placed.GetComponentsInChildren<MonsterStatue>().FirstOrDefault(x => x.Monster == k); if (s == null) { MonsterCheck(false, k + ": not on the island"); continue; }
 				for (float w = 0f; w < 40f && !s.Shown; w += Time.unscaledDeltaTime) yield return null;
 				Transform model = s.transform.Find("Model"); MeshRenderer r = model != null ? model.GetComponent<MeshRenderer>() : null;
-				MonsterCheck(r != null && r.sharedMaterial != null && r.sharedMaterial.mainTexture != null, k.Name + ": its model stands there, with its colours"); if (r == null) continue;
+				MonsterCheck(r != null && r.sharedMaterial != null && r.sharedMaterial.mainTexture != null, k + ": its model stands there, with its colours"); if (r == null) continue;
 				float size = r.bounds.extents.magnitude; Vector3 look = r.bounds.center, from = look + (s.transform.forward * 1.0f + s.transform.right * 0.7f).normalized * size * 2.1f + Vector3.up * size * 0.5f;
-				yield return CameraShot(from, look, "statue_" + k.Name);
+				yield return CameraShot(from, look, "statue_" + k);
 			}
 			Log("longest step of loading a model: " + MonsterLooks.LongestStep.ToString("F0") + " ms (" + MonsterLooks.LongestWhat + "), all there after " + (Time.realtimeSinceStartup - began).ToString("F0") + " s");
 			if (monsterWrong.Count == 0) Log("PASS: monster statues"); else Fail("monster statues: " + string.Join("; ", monsterWrong.ToArray()));
@@ -118,6 +118,15 @@ namespace DynamicIslands
 			Time.timeScale = speed; GameManager g = SingletonGeneric<GameManager>.Singleton; if (g != null && g.water != null) g.water.Time = speed < 1f ? Time.time : -1f;
 		}
 
+		/// <summary>'slow': 6 frames a second, as on a machine that stutters (Raft's own static is set too: it puts that one into Unity's every frame).</summary>
+		static void MonsterSlow(bool on)
+		{
+			if (on == monsterSlow) return; monsterSlow = on;
+			if (on) { monsterCap = GameManager.targetFrameRate; monsterSync = QualitySettings.vSyncCount; QualitySettings.vSyncCount = 0; GameManager.targetFrameRate = Application.targetFrameRate = 6; }
+			else { QualitySettings.vSyncCount = monsterSync; GameManager.targetFrameRate = Application.targetFrameRate = monsterCap; }
+		}
+		static bool monsterSlow; static int monsterCap, monsterSync;
+
 		/// <summary>A picture with one of Raft's characters (1.8 m tall) standing beside it: how big it is.</summary>
 		static IEnumerator MonsterBeside(MonsterBody b)
 		{
@@ -143,6 +152,7 @@ namespace DynamicIslands
 			// (the animals come some seconds after the island: its walking ground is made first)
 			for (float w = 0f; w < 40f && names.Any(n => MonsterAt(n) == null); w += 0.5f) yield return new WaitForSeconds(0.5f);
 			Log("MONSTERS on '" + island + "': " + MonsterBody.All.Count + " of " + all.Length + " after " + (Time.realtimeSinceStartup - began).ToString("F0") + " s; longest step of loading a model " + MonsterLooks.LongestStep.ToString("F0") + " ms (" + MonsterLooks.LongestWhat + ")");
+			MonsterSlow(args.Contains("slow"));
 			foreach (string name in names)
 			{
 				int before = monsterWrong.Count; MonsterBody b = MonsterAt(name); if (b == null) { MonsterCheck(false, name + ": not there"); continue; }
@@ -152,6 +162,7 @@ namespace DynamicIslands
 				yield return EnsureAlive();
 			}
 			Log("longest step of loading a model: " + MonsterLooks.LongestStep.ToString("F0") + " ms (" + MonsterLooks.LongestWhat + "); sounds played " + MonsterSounds.Played);
+			MonsterSlow(false);
 			if (monsterWrong.Count == 0 && passed == names.Count) Log("PASS: monsters (" + passed + ") in " + (Time.realtimeSinceStartup - began).ToString("F0") + " s"); else Fail("monsters: " + string.Join("; ", monsterWrong.ToArray()));
 		}
 

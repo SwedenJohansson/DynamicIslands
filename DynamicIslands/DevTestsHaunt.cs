@@ -15,7 +15,7 @@ namespace DynamicIslands
 	{
 		const string HauntHouse = "Ghost House";
 
-		[ConsoleCommand(name: "CIHaunt", docs: "Dev, world (host, 'CI ...'; needs the island 'Ghost House' from CIRecipe ghost_house): the two ghosts indoors, in rooms of 4 x 4 m built of boxes. CIHaunt look (how they are drawn, pictures) | hits (each attack at a player who stands still) | dodge (five times each at one who gets out of the way) | rooms (left to itself in its room and upstairs) | walls (nothing goes through a wall, either way) | zone | fight (one beaten, what is left of it) | boss (her second half, the two she calls, what she leaves) | cloak (from how far one is noticed with and without it, how it wears; pictures of it worn) | mark, then save and load, check (one ghost beaten stays beaten, the rest are back on their storey). Several at once: CIHaunt hits dodge. nopics: no pictures")]
+		[ConsoleCommand(name: "CIHaunt", docs: "Dev, world (host, 'CI ...'; needs the island 'Ghost House' from CIRecipe ghost_house): the two ghosts indoors, in rooms of 4 x 4 m built of boxes. CIHaunt look (how they are drawn, pictures) | hits (each attack at a player who stands still) | dodge (five times each at one who gets out of the way) | rooms (left to itself in its room and upstairs) | walls (nothing goes through a wall, either way) | zone | fight (one beaten, what is left of it) | boss (her second half, the two she calls, what she leaves) | cloak (from how far one is noticed with and without it, how it wears; pictures of it worn) | mark, then save and load, check (one ghost beaten stays beaten, the rest are back on their storey). Several at once: CIHaunt hits dodge. nopics: no pictures; slow: at 6 frames a second")]
 		public static void HauntCommand(string[] args) { StartTest(HauntOn(args ?? new string[0])); }
 
 		static Transform HauntRoot { get { return monsterEntry.Root.transform; } }
@@ -44,7 +44,8 @@ namespace DynamicIslands
 			for (float w = 0f; w < 40f && MonsterBody.All.Count(b => b != null && b.Kind.Ghostly && !b.Dead && b.Brain != null && b.Brain.Home != Vector3.zero) < (args.Contains("check") ? 3 : 4); w += 0.5f) yield return new WaitForSeconds(0.5f);
 			Log("  textures: limit " + QualitySettings.masterTextureLimit + ", pixel lights " + QualitySettings.pixelLightCount); Log("HAUNT: " + string.Join(", ", MonsterBody.All.Where(b => b != null && b.Kind.Ghostly).Select(b => b.Kind.Name + " " + hauntZero.InverseTransformPoint(b.transform.position).ToString("F1")).ToArray()));
 			AzureSkyHour(args.Contains("day") ? 12f : 22f);
-			foreach (string part in args.Where(a => a != "nopics" && a != "day"))
+			MonsterSlow(args.Contains("slow"));
+			foreach (string part in args.Where(a => a != "nopics" && a != "day" && a != "slow"))
 			{
 				int before = monsterWrong.Count; HauntHold(null); yield return EnsureAlive(); Log("HAUNT " + part);
 				switch (part)
@@ -68,7 +69,7 @@ namespace DynamicIslands
 				Log("HAUNT " + part + (monsterWrong.Count == before ? ": good" : ": " + (monsterWrong.Count - before) + " thing(s) wrong"));
 			}
 			foreach (MonsterBody b in MonsterBody.All) if (b != null && b.Brain != null) b.Brain.OnlyAct = -1;
-			if (monsterWrong.Count == 0) Log("PASS: haunt " + string.Join(" ", args)); else Fail("haunt: " + string.Join("; ", monsterWrong.ToArray()));
+			MonsterSlow(false); if (monsterWrong.Count == 0) Log("PASS: haunt " + string.Join(" ", args)); else Fail("haunt: " + string.Join("; ", monsterWrong.ToArray()));
 		}
 
 		/// <summary>All keep still but this one.</summary>
@@ -375,7 +376,7 @@ namespace DynamicIslands
 		static IEnumerator HauntCheck(Network_Player me)
 		{
 			yield return new WaitForSeconds(4f); MonsterCheck(HauntAlias("Ghost", -4.4f, 0f, -0.8f) == null, "the ghost beaten before the save stays beaten"); MonsterBody up = HauntAlias("Ghost", 3.1f, 3f, 1.4f), lady = HauntAlias("Banshee", 16f, 0f, -1f), out4 = HauntAlias("Ghost", -14f, -3.1f, 0f);
-			MonsterCheck(up != null && Mathf.Abs(up.transform.position.y - HauntAt(0f, 3f, 0f).y) < 0.4f, "the ghost upstairs is back upstairs: " + (up != null ? (up.transform.position.y - HauntAt(0f, 0f, 0f).y).ToString("F2") + " m up" : "not there")); MonsterCheck(out4 != null, "the ghost outside is back");
+			MonsterCheck(up != null && Mathf.Abs(up.transform.position.y - HauntAt(0f, 3f, 0f).y) < up.Brain.Climbs + 0.05f, "the ghost upstairs is back upstairs: " + (up != null ? (up.transform.position.y - HauntAt(0f, 0f, 0f).y).ToString("F2") + " m up" : "not there")); MonsterCheck(out4 != null, "the ghost outside is back");
 			if (lady != null) { HauntStand(me, HauntAt(10.5f, 0f, 0f), lady.Middle); yield return HauntModel(lady); Stat_Health h = lady.Ai.networkEntity.stat_health; MonsterCheck(lady.Skin != null && Mathf.Abs(h.Max - 480f) < 1f, "the banshee is back, health " + h.Value.ToString("F0") + "/" + h.Max.ToString("F0")); } else MonsterCheck(false, "the banshee is gone after loading");
 		}
 

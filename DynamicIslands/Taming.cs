@@ -36,6 +36,18 @@ namespace DynamicIslands.Editor
 			}
 		}
 
+		/// <summary>The same for an animal of the editor's list: the raft's own ones like what they eat.</summary>
+		public static string DefaultFood(ContentCatalog.CreatureKind k)
+		{
+			return k == null || k.Pet == null ? DefaultFood(k != null ? k.Type : AI_NetworkBehaviourType.Goat) : (k.Pet.Eats & PetDiet.Meat) != 0 ? "Raw_Herring" : k.Pet.Name == "Piglet" ? "Raw_Potato" : "Raw_Beet";
+		}
+
+		public static string FoodOf(IDictionary<string, string> p, ContentCatalog.CreatureKind k)
+		{
+			string f = ObjectProps.Get(p, FoodProp).Trim();
+			return f.Length > 0 ? f : DefaultFood(k);
+		}
+
 		public static string FoodOf(IDictionary<string, string> p, AI_NetworkBehaviourType t)
 		{
 			string f = ObjectProps.Get(p, FoodProp).Trim();
@@ -46,6 +58,7 @@ namespace DynamicIslands.Editor
 		public static bool KindIs(ContentCatalog.CreatureKind k, string who)
 		{
 			if (k == null || string.IsNullOrEmpty(who)) return false;
+			if (k.Pet != null) return k.Label.Equals(who, StringComparison.OrdinalIgnoreCase); // (not the clucker that carries it)
 			return k.Label.Equals(who, StringComparison.OrdinalIgnoreCase) || k.Type.ToString().Equals(who, StringComparison.OrdinalIgnoreCase)
 				|| (k.Type == AI_NetworkBehaviourType.Chicken && who.Equals("Clucker", StringComparison.OrdinalIgnoreCase));
 		}
@@ -165,7 +178,7 @@ namespace DynamicIslands.Editor
 					{
 						AI_NetworkBehaviour ai = NearestAnimal(s.Value, me);
 						if (ai == null) { Why = "no " + who + " within " + FeedDistance + " m (" + s.Value.Spawned.Count + " spawned)"; continue; }
-						string food = FoodOf(s.Key.Props, s.Value.Kind.Type);
+						string food = FoodOf(s.Key.Props, s.Value.Kind);
 						ItemInstance inHand = p.Inventory.GetSelectedHotbarItem();
 						if (inHand == null || inHand.UniqueName != food)
 						{
@@ -233,7 +246,7 @@ namespace DynamicIslands.Editor
 			else
 			{
 				if (Time.time - nearbyAt > 1f) { nearbyAt = Time.time; nearby = Animals.All; }
-				pool = nearby.Where(a => a != null && a.behaviourType == s.Kind.Type);
+				pool = nearby.Where(a => CreatureSpawner.IsKind(a, s.Kind));
 			}
 			AI_NetworkBehaviour best = null;
 			float bd = FeedDistance;

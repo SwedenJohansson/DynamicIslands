@@ -131,6 +131,8 @@ namespace DynamicIslands.Editor
 		/// <summary>Host -> a joiner: the world got a new id when it loaded without one (WorldIdRepair), Name = the id. The joiner's
 		/// fresh start there gets its own no-id inventory back (WorldIdRepair.OnNewIdFromHost). An older version ignores it.</summary>
 		public const int WorldNewId = 42;
+		/// <summary>The raft's own animals (PetWorld). Host -> players: "all" (animals|trays|what lies there), "pet", "mood", "sound", "tray", "gifts", "say", "putok", "got"; player -> host: "put" (food in a tray), "take" (picks something up). An older version ignores it.</summary>
+		public const int Pets = 43;
 		public int Kind;
 
 		// Islands: one entry per island. Offsets are x,z per island relative to the host's raft, so a world shift
@@ -822,6 +824,7 @@ namespace DynamicIslands.Editor
 							JoinPart("upgrade numbers", () => global::DynamicIslands.Editor.UpgradeTable.IndexMessage(), to);
 							JoinPart("upgrade table", () => global::DynamicIslands.Editor.UpgradeTable.Message(), to);
 							JoinPart("blueprint barrels", () => global::DynamicIslands.Editor.BlueprintBarrels.Message(), to);
+							JoinPart("animals of the raft", () => global::DynamicIslands.Editor.PetWorld.Message(), to);
 							JoinPart("chess games", () => global::DynamicIslands.Editor.ChessGames.Message(), to);
 							JoinPart("rogue shark", () => global::DynamicIslands.Editor.RogueShark.Message("state"), to);
 							JoinPart("story chain", () => global::DynamicIslands.Editor.StoryChain.Message(), to);
@@ -993,6 +996,9 @@ namespace DynamicIslands.Editor
 						break;
 					case IslandNetMessage.BlueprintBarrel:
 						global::DynamicIslands.Editor.BlueprintBarrels.OnMessage(msg, from);
+						break;
+					case IslandNetMessage.Pets:
+						global::DynamicIslands.Editor.PetWorld.OnMessage(msg, from);
 						break;
 					case IslandNetMessage.Chess:
 						global::DynamicIslands.Editor.ChessGames.OnMessage(msg, from);

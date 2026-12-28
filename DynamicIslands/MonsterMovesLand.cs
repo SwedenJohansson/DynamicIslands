@@ -33,7 +33,7 @@ namespace DynamicIslands.Editor
 				case "Ghost": return new GhostMoves(s);
 				case "Banshee": return new BansheeMoves(s);
 			}
-			throw new ArgumentException("no such monster: " + name);
+			return PetMoves.Make(name, s);
 		}
 	}
 
