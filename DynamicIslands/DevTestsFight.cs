@@ -20,6 +20,7 @@ namespace DynamicIslands
 		static SO_Buff FightSalve(Network_Player me, string item)
 		{
 			// (Raft keeps the salves' hand models apart from the player until they are first held)
+			foreach (Item_HealingSalve s in me.GetComponentsInChildren<Item_HealingSalve>(true).Concat(Resources.FindObjectsOfTypeAll<Item_HealingSalve>())) { Item_Base i = Traverse.Create(s).Field("healingItemToConsume").GetValue<Item_Base>(); if (i != null && i.UniqueName == item && s.healEffect != null) return s.healEffect; }
 			Item_ApplyBuff[] all = me.GetComponentsInChildren<Item_ApplyBuff>(true).Concat(Resources.FindObjectsOfTypeAll<Item_ApplyBuff>()).ToArray(); foreach (Item_ApplyBuff a in all) { Item_Base i = Traverse.Create(a).Field("itemToConsume").GetValue<Item_Base>(); if (i != null && i.UniqueName == item && a.buffEffect != null) return a.buffEffect; }
 			Log("  fight: no " + item + " to heal with, only " + string.Join(", ", all.Select(x => { Item_Base i = Traverse.Create(x).Field("itemToConsume").GetValue<Item_Base>(); return x.name + "/" + (i != null ? i.UniqueName : "-") + "/" + (x.buffEffect != null ? "buff" : "-"); }).Distinct().ToArray())); return null;
 		}
@@ -41,6 +42,7 @@ namespace DynamicIslands
 			float dmg = Traverse.Create(held).Field("damage").GetValue<int>(), range = Traverse.Create(held).Field("attackRange").GetValue<float>(), salve; SO_Buff balm = FightSalve(me, "HealingSalve_Good"); salve = FightHeals(balm); float salveAt = -99f;
 			Log("  fight: " + weapon + " " + dmg + " a blow, " + range.ToString("F1") + " m, armour " + gear + ", salve +" + salve.ToString("0") + ", runs " + pc.sprintSpeed.ToString("0.0") + " m/s");
 			Network_Host host = ComponentManager<Network_Host>.Value;
+			var by = new Dictionary<string, int>(); MonsterFx.Blow = (who, d) => { int c; string k = who + " (" + d.ToString("0") + ")"; by.TryGetValue(k, out c); by[k] = c + 1; };
 			KeepAlive(me); Stat hp = me.Stats.stat_health; float was = hp.Value, lost = 0f, worst = 0f, start = Time.time, swing = 0f, salved = 0f, heard = 0f, note = Time.time, clockAt = -99f; int hits = 0, blows = 0, salves = 0, dodge = 0, rings = 0, downs = 0, clock = 0; bool miss = false; float seenAct = -1f;
 			var seen = new HashSet<MonsterBody>(); var fallen = new List<string>(); float least = 100f; Vector3 side = Vector3.right; string left = ""; float calm = 0f;
 			while (Time.time - start < max)
@@ -88,6 +90,7 @@ namespace DynamicIslands
 				// (over the edge into the water: back to the last floor, as a player climbs out)
 				if (ReachFeet(me).y < 0.2f) { heard += dt; if (heard > 3f) { heard = 0f; MonsterStand(me, first, MonsterOpen(first, 5f)); } } else heard = 0f;
 			}
+			MonsterFx.Blow = null; Log("  fight: struck by " + string.Join(", ", by.OrderByDescending(x => x.Value).Select(x => x.Key + " x" + x.Value).ToArray()));
 			bool won = left.Length == 0 && downs == 0;
 			Log("  fight over after " + (Time.time - start).ToString("0") + " s: " + blows + " blows, " + hits + " hits taken, " + lost.ToString("0") + " health lost (the worst " + worst.ToString("0") + ", lowest " + least.ToString("0") + "), " + salves + " salves, " + rings + " clocks, fell " + downs + " time(s); beaten: " + string.Join(", ", fallen.ToArray()) + (left.Length > 0 ? "; still there: " + left : ""));
 			StuddedUnequipAll(me); KeepAlive(me);
