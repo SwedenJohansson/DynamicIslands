@@ -33,7 +33,23 @@ namespace DynamicIslands
 			if (level >= 0) GfxWater(false, level);
 			var names = (Traverse.Create(blend).Field("_Profiles").GetValue() as IEnumerable ?? new object[0]).Cast<UnityEngine.Object>().Select(p => p != null ? p.name : "-").ToArray();
 			Log("WAVES quality " + UltimateWater.WaterQualitySettings.Instance.GetQualityLevel() + ", profiles " + string.Join(", ", names));
+			var tasks = UltimateWater.Internal.WaterAsynchronousTasks.Instance;
+			Traverse tt = Traverse.Create(tasks);
+			bool kill = args.Contains("kill");
+			WaveThread.TestOff = args.Contains("nofix");
+			int restarts = WaveThread.Restarts;
 			WavesWeather(want);
+			if (kill)
+			{
+				// (a tile without its sea: the thread throws on it and ends, as on an error of its own)
+				yield return new WaitForSeconds(20f);
+				var list = (List<UltimateWater.Internal.WaterTileSpectrum>)tt.Field("_FFTSpectra").GetValue();
+				var bad = (UltimateWater.Internal.WaterTileSpectrum)System.Runtime.Serialization.FormatterServices.GetUninitializedObject(typeof(UltimateWater.Internal.WaterTileSpectrum));
+				lock (list) list.Add(bad);
+				yield return new WaitForSeconds(0.5f);
+				lock (list) list.Remove(bad);
+				Log("WAVES the thread was ended on purpose: " + (tt.Field("_ThreadException").GetValue() ?? "no error kept (started again " + (WaveThread.Restarts - restarts) + " times)").ToString().Split('\n')[0]);
+			}
 			float t0 = Time.time, worst = 0f;
 			for (float next = 0f; Time.time - t0 <= secs; next += 10f)
 			{
@@ -52,9 +68,20 @@ namespace DynamicIslands
 				Log("WAVES " + want + " " + (Time.time - t0).ToString("F0") + " s: water " + lo.ToString("F1") + " to " + hi.ToString("F1") + " m, raft y " + r.y.ToString("F1") +
 					", weights " + (weights != null ? string.Join(" ", weights.Select(v => v.ToString("F2")).ToArray()) : "?") + ", rough " + WaterRoughnessManager.Roughness.ToString("F2") +
 					", wind " + ww.Property("WindSpeed").GetValue() + ", spread " + sr.Property("StdDev").GetValue() + ", most " + ww.Property("MaxVerticalDisplacement").GetValue() +
-					", offset " + Traverse.Create(w).Property("SurfaceOffset").GetValue() + ", scale " + Traverse.Create(w).Property("UniformWaterScale").GetValue() + ", time " + w.Time.ToString("F0"));
+					", offset " + Traverse.Create(w).Property("SurfaceOffset").GetValue() + ", scale " + Traverse.Create(w).Property("UniformWaterScale").GetValue() + ", time " + w.Time.ToString("F0") + WavesTiles(tt, w.Time));
 			}
-			Log((worst <= 8f ? "PASS" : "FAIL") + ": waves " + want + ": at most " + worst.ToString("F1") + " m in " + secs.ToString("F0") + " s (8 allowed)");
+			WaveThread.TestOff = false;
+			Log((worst <= 8f ? "PASS" : "FAIL") + ": waves " + want + ": at most " + worst.ToString("F1") + " m in " + secs.ToString("F0") + " s (8 allowed), wave thread started again " + (WaveThread.Restarts - restarts) + " times");
+		}
+
+		/// <summary>The tiles whose waves the thread makes: how old the newest result is, and the thread's error.</summary>
+		static string WavesTiles(Traverse tasks, float now)
+		{
+			var list = tasks.Field("_FFTSpectra").GetValue() as List<UltimateWater.Internal.WaterTileSpectrum>;
+			if (list == null) return "";
+			string s; lock (list) s = string.Join(" ", list.Where(t => t != null && t.ResultsTiming != null).Select(t => (now - t.ResultsTiming.Max()).ToString("F1")).ToArray());
+			object e = tasks.Field("_ThreadException").GetValue();
+			return ", tiles by the thread: " + (s.Length > 0 ? "newest result " + s + " s old" : "none") + (e != null ? ", THREAD ENDED: " + e.ToString().Replace("\r", "").Replace('\n', '|') : "");
 		}
 
 		static void WavesWeather(string want)

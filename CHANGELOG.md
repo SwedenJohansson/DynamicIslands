@@ -15,6 +15,11 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   into the sea, eats from a **meat tray**, a **greens tray** or a grass plot, sleeps at night, has young, and helps in its own way. Rest beside
   the dog, let the cat keep gulls off the crops, hear the parrot call before the shark bites. Forget to feed one and it dies
   ([guide 5.1](docs/GUIDE.md#animals-that-live-on-your-raft)).
+- **The sea stays the sea in a storm** (fix, players): when Raft's own wave calculation stopped with an error, the waves of a storm grew for
+  as long as the game ran, until the raft and everyone in the water went tens of metres up and down. It is started again now, and the waves
+  have a limit.
+- **Shorter stops with many islands** (fix, players): in worlds with over a thousand saved islands the game stopped for seconds each time the quests
+  were counted; the count keeps what has not changed.
 - **Telescope and Marine binoculars** (fix, players): the upgrade's stars no longer hang before your eyes while you look through them.
   And Marine binoculars now really lighten dusk and night, as their text says, in every world: before, nothing got lighter.
 - **Hunger and thirst** (world setting): in World settings, next to Monster difficulty, food and water can run down 10 % or 5 %
