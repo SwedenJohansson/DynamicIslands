@@ -16,7 +16,7 @@ namespace DynamicIslands.Editor
 	{
 		/// <summary>How each lies in the hand, from the middle of the fist: place (m), turn (degrees) and size; the others lie along the fist. The models are four
 		/// times as large as the things, their X runs along the fist.</summary>
-		internal static readonly Dictionary<string, string> Poses = new Dictionary<string, string> { { "DI_TreasureCompass", ".057,-.028,0 -45,90,180 .25" }, { "DI_AmberCollar", "0,.08,0 -90,0,0 .25" } };
+		internal static readonly Dictionary<string, string> Poses = new Dictionary<string, string> { { "DI_TreasureCompass", ".115,-.03,0 -45,90,180 .25" }, { "DI_MoonBuoy", "-.06,0,0 0,0,-90 .25" }, { "DI_AmberCollar", ".075,0,0 0,0,-90 .25" } };
 		Bounds stick;
 		public string Item; Network_Player player; readonly Dictionary<string, Transform> joints = new Dictionary<string, Transform>(); Renderer look; float used; public Transform Needle { get { Transform t; return joints.TryGetValue("needle", out t) ? t : null; } } public bool Shown { get { return look != null; } }
 
@@ -36,7 +36,7 @@ namespace DynamicIslands.Editor
 		void Show()
 		{
 			var u = RareOres.Find(Item); MonsterLooks.Look l = MonsterLooks.Want(u.Icon, true); if (!l.Ready || l.Mesh == null) return; Renderer like = GetComponentsInChildren<Renderer>(true).FirstOrDefault(r => !(r is ParticleSystemRenderer)); int layer = like != null ? like.gameObject.layer : gameObject.layer;
-			var g = new GameObject("CI_Held") { layer = layer }; g.transform.SetParent(transform, false); string p; if (!Poses.TryGetValue(Item, out p)) p = "0,0,0 0,0,0 .25"; float[] v = p.Split(' ').SelectMany(MonsterGearParts.Nums).ToArray();
+			var g = new GameObject("CI_Held") { layer = layer }; g.transform.SetParent(transform, false); string p; if (!MonsterGearParts.Tried.TryGetValue(Item, out p) && !Poses.TryGetValue(Item, out p)) p = "0,0,0 0,0,0 .25"; float[] v = p.Split(' ').SelectMany(MonsterGearParts.Nums).ToArray();
 			// (the drumstick's own long side is the fist's; the hand is a little before its middle, away from the meat)
 			Vector3 s = stick.size, big = transform.lossyScale; float one = 1f / Mathf.Max(0.001f, Mathf.Abs(big.x)), far = Mathf.Max(s.x, s.y, s.z); Quaternion along = far == s.x ? Quaternion.identity : far == s.z ? Quaternion.Euler(0f, 90f, 0f) : Quaternion.Euler(0f, 0f, 90f);
 			g.transform.localPosition = stick.center + along * new Vector3(-0.15f * far, 0f, 0f) + along * new Vector3(v[0], v[1], v[2]) * one; g.transform.localRotation = along * Quaternion.Euler(v[3], v[4], v[5]); g.transform.localScale = Vector3.one * v[6] * one; look = OreBlock.Hang(g.transform, l, joints, layer, false);
