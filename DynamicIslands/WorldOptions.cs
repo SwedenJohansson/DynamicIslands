@@ -142,6 +142,7 @@ namespace DynamicIslands.Editor
 			"Every 1-3 days a sea visitor: big round sunfish drift by. The first hit gives 3 shark meat.",
 			"Every 1-3 days a sea visitor: sea otters float past on their backs. The first hit gives 3 shark meat.",
 			"Every 1-3 days a sea visitor: a friendly sea serpent swims by. The first hit gives 3 shark meat.",
+			"The sea floor has no emerald, moonstone, obsidian or star iron, clams no pearls, barrels no amber.",
 		};
 
 		/// <summary>The current world's options (clients get the host's).</summary>

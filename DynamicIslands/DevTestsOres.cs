@@ -39,6 +39,7 @@ namespace DynamicIslands
 
 		static void OreItems()
 		{
+			MonsterCheck(new[] { WorldOptions.Labels, WorldOptions.Hints, WorldOptions.Shorts }.All(l => l.Length == WorldOptions.All.Length), "the option has its texts");
 			MonsterCheck(RareOres.Items.Count == RareOres.Count && RareOres.Items.Select(u => u.Index).Distinct().Count() == RareOres.Count, RareOres.Items.Count + " items, each its own index"); List<Item_Base> all = ItemManager.GetAllItems();
 			foreach (Upgrade u in RareOres.Items)
 			{
@@ -77,12 +78,15 @@ namespace DynamicIslands
 			ResearchTable table = UtTableOf(made); if (table == null || GearTable == null) { MonsterCheck(false, "no research table"); yield break; } yield return null; UtOpen(GearTable, table); yield return null;
 			foreach (Upgrade u in OreMade)
 			{
-				ResearchMenuItem e = GearEntry(u.Item); if (e == null) { MonsterCheck(false, u.Name + " isn't on Raft's research table"); continue; } bool shown = e.gameObject.activeSelf, before = u.Item.settings_recipe.Learned; e.LearnButton(); yield return null; bool early = u.Item.settings_recipe.Learned && !before; int took = 0;
+				ResearchMenuItem e = GearEntry(u.Item); if (e == null) { MonsterCheck(false, u.Name + " isn't on Raft's research table"); continue; } bool shown = e.gameObject.activeSelf, before = u.Item.settings_recipe.Learned, early = OreCanLearn(e); int took = 0;
 				foreach (Item_Base c in u.Item.settings_recipe.NewCost.Select(c => c.items[0])) { if (GearStudy(table, c)) took++; else Log("  (" + c.UniqueName + " can't be researched)"); }
-				yield return null; e.LearnButton(); yield return null; MonsterCheck(shown && !before && !early && took == u.Item.settings_recipe.NewCost.Length && u.Item.settings_recipe.Learned, u.Name + ": on the table " + shown + ", learned before " + before + ", too early " + early + ", " + took + " of " + u.Item.settings_recipe.NewCost.Length + " materials researched, learned " + u.Item.settings_recipe.Learned);
+				yield return null; bool can = OreCanLearn(e); e.LearnButton(); yield return null; MonsterCheck(shown && !before && !early && can && took == u.Item.settings_recipe.NewCost.Length && u.Item.settings_recipe.Learned, u.Name + ": on the table " + shown + ", learned before " + before + ", too early " + early + ", " + took + " of " + u.Item.settings_recipe.NewCost.Length + " materials researched, learned " + u.Item.settings_recipe.Learned);
 			}
 			foreach (string[] m in RareOres.Melts) MonsterCheck(GearEntry(ItemManager.GetItemByName(m[0])) == null, m[0] + " is nothing to learn"); UtEsc(); yield return null; if (made != null) try { BlockCreator.RemoveBlock(made, null, false); } catch (Exception e) { Log("  (table away: " + e.Message + ")"); }
 		}
+
+		/// <summary>Raft shows the Learn button once every material has been researched.</summary>
+		static bool OreCanLearn(ResearchMenuItem e) { UnityEngine.UI.Button b = Traverse.Create(e).Field("learnButton").GetValue<UnityEngine.UI.Button>(); return b != null && b.gameObject.activeSelf; }
 
 		static void OreMake(Network_Player me)
 		{
