@@ -892,8 +892,8 @@ call lg_ch_R x=-0.045 y=0 z=0 c=0.011 d=0.012 al=pencil
 call lg_ch_E x=0.01 y=0 z=0 c=0.011 d=0.012 al=pencil
 call lg_ch_N x=0.066 y=0 z=0 c=0.011 d=0.012 al=pencil
 pop
-call lg_box x=1.362 y=1.607 z=3.87 w=0.015 h=0.014 d=0.42 al=pencil
-push at 1.36 3.87 y=1.625 yaw=90
+call lg_box x=1.362 y=1.617 z=3.87 w=0.015 h=0.014 d=0.42 al=pencil
+push at 1.36 3.87 y=1.635 yaw=90
 call lg_ch_B x=-0.183 y=0 z=0 c=0.011 d=0.012 al=pencil
 call lg_ch_A x=-0.128 y=0 z=0 c=0.011 d=0.012 al=pencil
 call lg_ch_R x=-0.072 y=0 z=0 c=0.011 d=0.012 al=pencil
@@ -905,8 +905,8 @@ call lg_box x=0.166 y=0.029 z=0 w=0.035 h=0.011 d=0.012 al=pencil
 call lg_box x=0.154 y=0.046 z=0 w=0.011 h=0.023 d=0.012 al=pencil
 call lg_box x=0.177 y=0.046 z=0 w=0.011 h=0.023 d=0.012 al=pencil
 pop
-call lg_box x=1.362 y=1.537 z=3.87 w=0.015 h=0.014 d=0.42 al=pencil
-push at 1.36 3.87 y=1.555 yaw=90
+call lg_box x=1.362 y=1.517 z=3.87 w=0.015 h=0.014 d=0.42 al=pencil
+push at 1.36 3.87 y=1.535 yaw=90
 call lg_ch_T x=-0.155 y=0 z=0 c=0.011 d=0.012 al=pencil
 call lg_ch_O x=-0.1 y=0 z=0 c=0.011 d=0.012 al=pencil
 call lg_ch_B x=-0.045 y=0 z=0 c=0.011 d=0.012 al=pencil
