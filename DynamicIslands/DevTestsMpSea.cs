@@ -16,6 +16,36 @@ namespace DynamicIslands
 		static readonly List<Block> mpsMade = new List<Block>();
 		static int mpsKilled, mpsFloors;
 
+		[ConsoleCommand(name: "CIRaftGone", docs: "Dev, in a world: CIRaftGone [remove] [seconds=20] - remove (host): every block of the raft is taken away, as sharks can do it; then how high the raft, its pivot and the player are, once a second (either player): what a raft without floors does to who counts as standing on it")]
+		public static void RaftGoneCommand(string[] args) { StartTest(RaftGoneRoutine(args ?? new string[0])); }
+
+		static IEnumerator RaftGoneRoutine(string[] args)
+		{
+			Raft raft = ComponentManager<Raft>.Value;
+			if (raft == null) { Fail("raft gone: no raft"); yield break; }
+			int seconds = 20;
+			foreach (string a in args) { int n; if (int.TryParse(a, out n)) seconds = n; }
+			if (args.Contains("remove"))
+			{
+				// (what stands on others first, the floors last)
+				List<Block> all = BlockCreator.GetPlacedBlocks().Where(b => b != null && b.transform.IsChildOf(raft.transform)).OrderByDescending(b => b.transform.position.y).ToList();
+				foreach (Block b in all) { try { if (b != null) BlockCreator.RemoveBlockNetwork(b, null, true); } catch (Exception e) { Log("  (a block: " + e.Message + ")"); } }
+				yield return new WaitForSecondsRealtime(1f);
+			}
+			float low = float.MaxValue, high = float.MinValue;
+			for (int i = 0; i < seconds; i++)
+			{
+				Network_Player me = RAPI.GetLocalPlayer();
+				Transform pivot = SingletonGeneric<GameManager>.Singleton.lockedPivot;
+				float y = pivot != null ? pivot.position.y : raft.transform.position.y;
+				low = Mathf.Min(low, y); high = Mathf.Max(high, y);
+				Log("RAFTGONE blocks " + BlockCreator.GetPlacedBlocks().Count(b => b != null && b.transform.IsChildOf(raft.transform)) + ", raft " + raft.transform.position.ToString("F1") + ", pivot " + (pivot != null ? pivot.position.ToString("F1") + " tilt " + Vector3.Angle(pivot.up, Vector3.up).ToString("F1") : "none") +
+					", player " + (me != null ? me.transform.position.ToString("F1") + " under " + (me.transform.parent != null ? me.transform.parent.name : "nothing") + ", " + me.PersonController.controllerType : "none"));
+				yield return new WaitForSecondsRealtime(1f);
+			}
+			Log("PASS: raft gone: the pivot between " + low.ToString("F1") + " and " + high.ToString("F1") + " m");
+		}
+
 		[ConsoleCommand(name: "CIMpSea", docs: "Dev, two players: the sea monsters and visitors in multiplayer - CIMpSea bring <octopus|whale|megalodon> [hold seconds] (host: options on, raft 5x5, one comes; MPSEA SIG), holds (either: it holds a floor; MPSEA HOLD, the same on both), rejoin (player 2 while it holds: a join reply brings it back holding the same floor), hit (player 2: ten strikes kill it), beaten (host: counted), left (either: it took its floors and left; MPSEA FLOORS), floors (host, after that: five fewer, the same ones; MPSEA FLOORS), visit <which> (host), seen <which> (player 2: the same kind and number), meat (either: the first hit gives 3 shark meat, the second none), done (host)")]
 		public static void MpSeaCommand(string[] args)
 		{
