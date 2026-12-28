@@ -161,13 +161,15 @@ namespace DynamicIslands
 			foreach (string set in new[] { "clothes", "DI_BrightHeadLight", "DI_Floodlight" })
 			{
 				var bodies = new List<SkinnedMeshRenderer>(); bool lamp = set != "clothes"; float wide = lamp ? 0.6f : 1.3f; ExtraUpgrades.Upgrade[] ups = worn.Where(u => lamp ? u.Name == set : u.Name != "DI_BrightHeadLight" && u.Name != "DI_Floodlight").ToArray(); var heads = new List<Vector3>();
+				// (the hair as Raft has it under what is on the head: Equipment_Helmet and Equipment_Hat change it when they are put on)
+				HairStyle? hair = ups.Select(u => UmoHair(UsEquipment(player, u.Item))).FirstOrDefault(h => h.HasValue); Log("  (" + set + ": hair " + (hair.HasValue ? hair.Value.ToString() : "as it is") + ")");
 				for (int i = 0; i < who.Length; i++)
 				{
 					GameObject[] two = new GameObject[2];
 					for (int k = 0; k < 2; k++)
 					{
 						GameObject g = UnityEngine.Object.Instantiate(who[i].gameObject, run.Spot + new Vector3((i - (who.Length - 1) * 0.5f) * wide, k * (lamp ? 0.6f : 2.1f), k * (lamp ? 0.7f : 0f)), Quaternion.Euler(0f, 180f, 0f)); run.Objs.Add(g); two[k] = g; g.name = "US_figure"; CharacterModelModifications c = g.GetComponent<CharacterModelModifications>();
-						try { if (c.fullBodyMesh != null) { c.fullBodyMesh.gameObject.SetActive(true); c.fullBodyMesh.enabled = true; } if (c.armMesh != null) c.armMesh.gameObject.SetActive(false); if (k == 0) { heads.Add(c.headBone.position); bodies.Add(c.fullBodyMesh); } foreach (ThirdPerson tp in g.GetComponentsInChildren<ThirdPerson>(true)) UnityEngine.Object.DestroyImmediate(tp); UnityEngine.Object.DestroyImmediate(c); } catch (Exception e) { Log("  (" + who[i].name + ": " + e.Message + ")"); }
+						try { if (c.fullBodyMesh != null) { c.fullBodyMesh.gameObject.SetActive(true); c.fullBodyMesh.enabled = true; } if (c.armMesh != null) c.armMesh.gameObject.SetActive(false); if (hair.HasValue) { HairStyleConnection[] styles = Traverse.Create(c).Field("hairStyles").GetValue<HairStyleConnection[]>(); if (!styles.Any(h => h.hairStyle == hair.Value)) Log("  (" + who[i].name + " has no hair " + hair.Value + ")"); foreach (HairStyleConnection h in styles) h.SetState(false); foreach (HairStyleConnection h in styles.Where(h => h.hairStyle == hair.Value)) h.SetState(true); } if (k == 0) { heads.Add(c.headBone.position); bodies.Add(c.fullBodyMesh); } foreach (ThirdPerson tp in g.GetComponentsInChildren<ThirdPerson>(true)) UnityEngine.Object.DestroyImmediate(tp); UnityEngine.Object.DestroyImmediate(c); } catch (Exception e) { Log("  (" + who[i].name + ": " + e.Message + ")"); }
 						g.SetActive(true);
 					}
 					if (measure && !lamp && bodies.Count > i && bodies[i] != null)
@@ -213,6 +215,9 @@ namespace DynamicIslands
 			if (measure) { string path = Path.Combine(DynamicIslands.assetpath, "upgrade_shapes.txt"); File.WriteAllText(path, string.Join("\r\n", UpgradeSculptBodies.Shapes.OrderBy(s => s.Key, StringComparer.Ordinal).Select(s => "\t\t\t{ \"" + s.Key + "\", \"" + s.Value + "\" },").ToArray())); Log("  (" + UpgradeSculptBodies.Shapes.Count + " shapes written to " + path + ")"); }
 			if (ok && run.Fails == 0) Log("PASS: upgrade models figures (" + who.Length + " characters, " + fits + " fits, " + run.Shots + " pictures)"); else Fail("upgrade models figures");
 		}
+
+		/// <summary>The hair Raft gives a player who puts this on (null: it leaves the hair alone).</summary>
+		static HairStyle? UmoHair(Equipment e) { return e is Equipment_Helmet || e is Equipment_Hat ? Traverse.Create(e).Field("hairStyle").GetValue<HairStyle>() : (HairStyle?)null; }
 
 		/// <summary>How far round a bone belongs to an arm or a leg (0: neither).</summary>
 		static float UmoLimb(string bone) { return bone.StartsWith("DEF-upper_arm", StringComparison.Ordinal) || bone.StartsWith("DEF-forearm", StringComparison.Ordinal) ? 0.1f : bone.StartsWith("DEF-thigh_02", StringComparison.Ordinal) || bone.StartsWith("DEF-shin", StringComparison.Ordinal) || bone.StartsWith("DEF-foot", StringComparison.Ordinal) || bone.StartsWith("DEF-toe", StringComparison.Ordinal) ? 0.12f : 0f; }
@@ -283,7 +288,10 @@ namespace DynamicIslands
 			{
 				bool on = GrWear(me, u.Name, true); float since = Time.realtimeSinceStartup, took = -1f; Equipment e = UsEquipment(me, u.Item); int own = 0;
 				while (Time.realtimeSinceStartup - since < 5f) { yield return null; own = 0; if (e != null) foreach (string f in new[] { "remoteModel", "localModel" }) { Transform t = Traverse.Create(e).Field(f).GetValue<Transform>(); if (t != null) own += UmoShown(t.gameObject).Count; } if (own > 0 && took < 0f) took = Time.realtimeSinceStartup - since; }
-				Check(ref ok, on && own > 0, u.Display + ": put on, " + own + " of its own models, the first after " + took.ToString("F2") + " s"); GrWear(me, u.Name, false); yield return new WaitForSeconds(1f);
+				Check(ref ok, on && own > 0, u.Display + ": put on, " + own + " of its own models, the first after " + took.ToString("F2") + " s");
+				HairStyle under = me.currentModel.CurrentHairStyle; bool head = UmoHair(e).HasValue; GrWear(me, u.Name, false);
+				// (the same hair under it as under Raft's own)
+				if (head) { yield return new WaitForSeconds(0.5f); HairStyle bare = me.currentModel.CurrentHairStyle; GrWear(me, u.Base.UniqueName, true); yield return new WaitForSeconds(0.5f); HairStyle raft = me.currentModel.CurrentHairStyle; GrWear(me, u.Base.UniqueName, false); Check(ref ok, under == raft, u.Display + ": hair " + under + " under it, " + raft + " under Raft's " + u.Base.UniqueName + ", " + bare + " without"); } yield return new WaitForSeconds(1f);
 			}
 			if (ok) Log("PASS: upgrade models wear (" + ups.Count + ")"); else Fail("upgrade models wear");
 		}
