@@ -383,4 +383,6 @@ clear at 7.92 -24.33 r=0.8 all only=BigPalm4
 #     sheets - sloped as rock talus to 10 m under the sea, and rock stood in the waterline at the faces still bare (rocks=),
 #     as on Caisson Yard; a pit or a dive shaft keeps its depth)
 cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
+# rocks that came up through a room's floor (12-28, item 587)
+clear at -28.69 -11.32 r=0.5 all only=^SmallBoulder3
 save Signal Rock

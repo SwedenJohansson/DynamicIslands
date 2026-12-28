@@ -339,4 +339,6 @@ quest reward=Glass*4;Plank*6;Nail*12
 call treasure x=0 z=0 r=34 n=1 seed=8859
 prop treasure8859 treasure.loot=TitaniumOre*2
 
+# rocks that came up through a room's floor (12-28, item 587)
+clear at 4.99 -20.93 r=0.5 all only=^CaravanIsland_SmallRock_2
 save The Safe Room

@@ -3119,4 +3119,6 @@ clear at 111.1 -28.5 r=1.2 all only=^Pickup_Landmark_Rock\b
 # zipline paths
 clear from 4.4 -15.4 to 19.6 -31.0 r=0.6 all body only=Tree(?!Log|_Stump)
 clear from -11.1 -78.4 to -27.9 -87.3 r=0.6 all body only=Tree(?!Log|_Stump)
+# edge trees
+clear at -41.77 -89.95 r=1.5 all only=CaravanIsland_SmallRock_1
 save Wren's Move

@@ -4488,4 +4488,6 @@ clear at -63.6 34.2 r=1.2 all only=^Log\b
 clear at 23.2 8.8 r=1.2 all only=^Log\b
 # zipline paths
 clear from -45.5 35.5 to -31.1 -8.7 r=0.6 all body only=Tree(?!Log|_Stump)
+# edge trees
+clear at -51.24 -5.92 r=1.5 all only=SmallRock_02
 save Supper for Eight

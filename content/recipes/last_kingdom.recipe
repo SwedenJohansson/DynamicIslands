@@ -808,4 +808,9 @@ quest reward=TitaniumIngot*3;MetalIngot*6;Cooked_GenericMeat*4;Rope*6
 
 # ground, plants and leaves out of the rooms and off the bridges
 clearrooms
+# rocks that came up through a room's floor (12-28, item 587)
+clear at -43.98 -80.3 r=0.5 all only=^BigRock_2
+clear at 26.32 135.61 r=0.5 all only=^SmallRock_01
+clear at -55.08 -67.02 r=0.5 all only=^SmallRock_02
+clear at -23.87 -81.9 r=0.5 all only=^SmallRock_03
 save The Last Kingdom

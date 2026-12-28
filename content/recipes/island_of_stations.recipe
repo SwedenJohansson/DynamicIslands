@@ -753,4 +753,6 @@ place MetalTable_01 - at 99.09 -18.12 h=-9.940 sit yaw=90.9
 place TP_LaboratoryMachine_Small02 - at 101.44 -8.91 h=-9.940 sit yaw=90.9
 # --- end of the furniture
 clearrooms
+# rocks that came up through a room's floor (12-28, item 587)
+clear at 37.93 -53.17 r=0.5 all only=^SmallRock_01
 save The Island of Stations

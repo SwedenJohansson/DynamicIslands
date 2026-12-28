@@ -318,4 +318,8 @@ quest done=The Titan blooms, red as a sunset, filling the Great House with its s
 quest reward=Seed_Flower_Red*3;Mango*3;Rope*2
 
 clearrooms
+# rocks that came up through a room's floor (12-28, item 587)
+clear at 47.7 15.05 r=0.5 all only=^SmallRock_02
+clear at 15.85 -47.96 r=0.5 all only=^SmallRock_01
+clear at 37.78 29.95 r=0.5 all only=^SmallRock_01
 save Glasshouse Gardens

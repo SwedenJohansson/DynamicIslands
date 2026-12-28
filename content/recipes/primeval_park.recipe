@@ -894,4 +894,6 @@ place "VG_DecorationPrefabBase_Tools_Saw2 Variant" - at -30.63 12.08 h=7.787 sit
 place "VG_DecorationPrefabBase_Tools_Screwdriver Variant" - at -31.18 11.74 h=7.787 sit yaw=267
 # --- end of the furniture
 clearrooms
+# rocks that came up through a room's floor (12-28, item 587)
+clear at -7.82 4.76 r=0.5 all only=^SmallBoulder1
 save Primeval Park

@@ -563,4 +563,8 @@ place LargePlant2 - at -20.33 1.84 h=4.060 sit yaw=90.9
 place UT_MarketBasket01 - at -16.95 -3.96 h=4.060 sit yaw=0.9
 place TP_Moontown_Barrel01_Clean - at -18.84 4.06 h=4.060 sit yaw=180.9
 # --- end of the furniture
+# rocks that came up through a room's floor (12-28, item 587)
+clear at 41.56 -1.07 r=0.5 all only=^TP_BigRock03
+clear at 37.09 -6.29 r=0.5 all only=^TP_BigRock03
+clear at -21.56 20.05 r=0.5 all only=^TP_BigRock03
 save The Seed Ark

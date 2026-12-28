@@ -707,4 +707,6 @@ place "VG_DecorationPrefabBase_Clock Variant" - at 6.09 -1.66 h=29.747 sit yaw=2
 place "VG_DecorationPrefabBase_Clock Variant" - at 14.91 0.59 h=29.747 sit yaw=90
 # --- end of the furniture
 clearrooms
+# rocks that came up through a room's floor (12-28, item 587)
+clear at -16.07 6.54 r=0.5 all only=^TP_BigRock02
 save The Rain Engine

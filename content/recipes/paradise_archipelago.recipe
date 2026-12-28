@@ -694,4 +694,6 @@ quest reward=TitaniumIngot*4;Battery*4;MetalIngot*10
 
 # ground, plants and leaves out of the rooms and off the bridges
 clearrooms
+# rocks that came up through a room's floor (12-28, item 587)
+clear at 4.84 -5.88 r=0.5 all only=^SmallBoulder3
 save Paradise Archipelago

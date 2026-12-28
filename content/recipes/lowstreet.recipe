@@ -515,4 +515,7 @@ place VP_MovingBox03 - at -8.47 -57.82 h=-19.940 sit yaw=90
 place "VG_DecorationPrefabBase_BoardWithPapers Variant" - at -3.11 -55.40 h=-18.940 sit yaw=90
 place "VG_DecorationPrefabBase_Clock Variant" - at -3.31 -53.57 h=-18.440 sit
 # --- end of the furniture
+# rocks that came up through a room's floor (12-28, item 587)
+clear at -3.17 -91.52 r=0.5 all only=^SmallBoulder3
+clear at 16.15 -79.26 r=0.5 all only=^SmallBoulder1
 save Lowstreet

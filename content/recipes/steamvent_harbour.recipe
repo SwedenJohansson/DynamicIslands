@@ -467,4 +467,6 @@ place TangaroaBucket - at -12.15 -35.49 h=3.097 sit yaw=180
 place Placeable_Bed_Basic - at -20.95 -19.02 h=3.097 sit
 # --- end of the furniture
 clearrooms max=2.4
+# rocks that came up through a room's floor (12-28, item 587)
+clear at 18.65 10.29 r=0.5 all only=^TP_BigRock04
 save Steamvent Harbour

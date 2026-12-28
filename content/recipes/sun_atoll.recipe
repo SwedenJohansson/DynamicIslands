@@ -360,4 +360,6 @@ place TP_FileBox01 - at -25.43 21.33 h=0.910 sit yaw=270
 place "Balboa_DecorationPrefabBase_ElectronicCloset 3" - at -25.64 17.37 h=0.910 sit yaw=270
 place "VG_DecorationPrefabBase_BoardWithPapers Variant" - at -30.93 18.50 h=1.810 sit yaw=270
 # --- end of the furniture
+# rocks that came up through a room's floor (12-28, item 587)
+clear at -27.0 -0.28 r=0.5 all only=^CaravanIsland_SmallRock_1
 save Sun Atoll

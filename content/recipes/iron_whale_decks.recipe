@@ -414,4 +414,6 @@ place TangaroaBucket - at -5.73 -2.67 h=8.060 sit yaw=90
 place TangaroaBucket - at -0.31 -0.91 h=8.060 sit yaw=270
 # --- end of the furniture
 clearrooms
+# rocks that came up through a room's floor (12-28, item 587)
+clear at -6.91 -15.89 r=0.5 all only=^TP_BigRock03
 save The Iron Whale - Engine Decks

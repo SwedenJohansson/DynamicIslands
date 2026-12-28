@@ -482,4 +482,6 @@ place TP_Moontown_Barrel03_Clean - at 4.79 35.56 h=3.660 sit yaw=180.6
 place TP_FileBox01 - at 0.43 27.44 h=3.660 sit yaw=90.6
 place "Balboa_DecorationPrefabBase_ElectronicCloset 3" - at 0.64 31.59 h=3.660 sit yaw=90.6
 # --- end of the furniture
+# rocks that came up through a room's floor (12-28, item 587)
+clear at 2.95 42.92 r=0.5 all only=^CaravanIsland_SmallRock_1
 save Cinderfall

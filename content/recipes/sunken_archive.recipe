@@ -301,4 +301,6 @@ place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -5.48 -12.97 h=-1.586 sit 
 place Placeable_Chair_Basic - at -2.30 -14.43 h=-2.490 sit yaw=270
 place Painting_03 - at -6.11 -7.57 h=-1.290 sit
 # --- end of the furniture
+# rocks that came up through a room's floor (12-28, item 587)
+clear at 5.04 10.57 r=0.5 all only=^SmallBoulder3
 save The Sunken Archive
