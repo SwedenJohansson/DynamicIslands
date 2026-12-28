@@ -61,6 +61,22 @@ namespace DynamicIslands.Editor
 			{ "DI_IronScarecrow", "UpIronScarecrow: model=body; model_Scarecrow_Head=head; model_Scarecrow_LeftArm=armL; model_Scarecrow_RightArm=armR; view -1,.25,.45" },
 			{ "DI_SturdyScarecrow", "UpSturdyScarecrow: model=body; view -1,.25,.45" },
 			{ "DI_BusyBeehive", "UpBusyBeehive: Beehive=hive" },
+			{ "DI_GreenhousePlot", "UpGreenhouse+: tree_cropplot=large; view .5,.18,1" },
+			{ "DI_GreenhouseBed", "UpGreenhouseBox+: _model=bed@-5,0,0" },
+			{ "DI_GreenhouseBox@Placeable_Cropplot_Small_Floor", "UpGreenhouseBox+: _model=box@-8,0,0" },
+			{ "DI_GreenhouseBox@Placeable_Cropplot_Small_Wall", "UpGreenhouseBox+: _model=wallbox@-11,0,0; view -.55,.4,-1" },
+			{ "DI_GreenhouseBox@Placeable_Cropplot_Small_Ceiling", "UpGreenhouseBox: _model=basket@-14,0,0" },
+			{ "DI_AdvancedGreenhouse", "UpAdvancedGreenhouse: tree_cropplot=large; view .5,.18,1" },
+			{ "DI_AdvancedGreenhouseBed", "UpAdvancedGreenhouseBox: _model=bed@-5,0,0" },
+			{ "DI_AdvancedGreenhouseBox@Placeable_Cropplot_Small_Floor_Tier3", "UpAdvancedGreenhouseBox: _model=box@-8,0,0" },
+			{ "DI_AdvancedGreenhouseBox@Placeable_Cropplot_Small_Wall_Tier3", "UpAdvancedGreenhouseBox: _model=wallbox@-11,0,0; view -.55,.4,-1" },
+			{ "DI_EvergreenGrass", "UpEvergreenGrass: GrassPlotModel=body" },
+			{ "DI_WideSprinkler", "UpWideSprinkler: Sprinkler=body; view .7,.35,1" },
+			{ "DI_LongNet", "UpLongNet: _model=body; view .9,.35,.7" },
+			{ "DI_WideNet", "UpWideNet: _model=body; view .9,.35,.7" },
+			{ "DI_SpringAnchor", "UpSpringAnchor: model (anchor stand)=stand; model (anchor stand handle)=wheel; model (anchor)=anchor; view .8,.35,1" },
+			{ "DI_WinchAnchor", "UpWinchAnchor: model (anchor stand)=stand; model (anchor stand handle)=crank; model (anchor)=anchor; view .8,.3,1" },
+			{ "DI_StormSail", "UpStormSail: Sail_Base=base; Sail_Sail~=Root+BottomSail+MiddleSail; view .5,.15,1" },
 		};
 
 		static readonly Dictionary<string, Spec> read = new Dictionary<string, Spec>();
@@ -73,6 +89,9 @@ namespace DynamicIslands.Editor
 		}
 
 		static float[] Nums(string s) { return s.Split(',').Select(n => float.Parse(n, CultureInfo.InvariantCulture)).ToArray(); }
+
+		/// <summary>An upgrade's own icon (some upgrades share a model, never the icon): its file is this + "_i.png".</summary>
+		public static string Icon(string upgrade) { return "Up" + (upgrade.StartsWith("DI_", StringComparison.Ordinal) ? upgrade.Substring(3) : upgrade); }
 
 		public static Spec Read(string key, string s)
 		{

@@ -36,7 +36,10 @@ namespace DynamicIslands.Editor
 		public static Spec SpecOf(ExtraUpgrades.Upgrade u, GameObject root) { return u == null || root == null ? null : UpgradeSculptSpecs.Of(u.Name, UpgradeParts.CleanName(root)); }
 
 		/// <summary>The name of an upgrade's own icon (monsters/Name_i.png), or null.</summary>
-		public static string IconOf(ExtraUpgrades.Upgrade u)
+		public static string IconOf(ExtraUpgrades.Upgrade u) { return ModelOf(u) == null ? null : UpgradeSculptSpecs.Icon(u.Name); }
+
+		/// <summary>The model an upgrade wears, null when it has none of its own.</summary>
+		static string ModelOf(ExtraUpgrades.Upgrade u)
 		{
 			string key = UpgradeSculptSpecs.All.Keys.FirstOrDefault(k => k == u.Name || k.StartsWith(u.Name + "@", StringComparison.Ordinal));
 			return key == null ? null : UpgradeSculptSpecs.Read(key, UpgradeSculptSpecs.All[key]).Model;
@@ -66,7 +69,7 @@ namespace DynamicIslands.Editor
 		internal static void Fetch(Network_Player me)
 		{
 			if (me == null || me.Inventory == null) return;
-			foreach (ExtraUpgrades.Upgrade u in ExtraUpgrades.All.Where(x => x.Item != null && (x.Held != null || x.Worn != null))) { string m = IconOf(u); if (m != null && !MonsterLooks.Loaded(m) && me.Inventory.GetItemCount(u.Item) > 0) MonsterLooks.Want(m, true); }
+			foreach (ExtraUpgrades.Upgrade u in ExtraUpgrades.All.Where(x => x.Item != null && (x.Held != null || x.Worn != null))) { string m = ModelOf(u); if (m != null && !MonsterLooks.Loaded(m) && me.Inventory.GetItemCount(u.Item) > 0) MonsterLooks.Want(m, true); }
 		}
 
 		static IEnumerator Waiting()
@@ -118,7 +121,7 @@ namespace DynamicIslands.Editor
 				Renderer r = p.Bent ? (Renderer)t.GetComponent<SkinnedMeshRenderer>() : t.GetComponent<MeshRenderer>(); if (r == null) { Warn(s.Key + ": " + p.Node + " shows nothing"); continue; }
 				done.Add(r); if (Shows(r)) continue;
 				if (was != null) was.Add(new Was { R = r, Mesh = MeshOf(r), Materials = r.sharedMaterials });
-				if (p.Bent) { var k = (SkinnedMeshRenderer)r; Mesh m = Bent(l, k, key); if (m == null) continue; k.sharedMesh = m; }
+				if (p.Bent) { var k = (SkinnedMeshRenderer)r; Mesh m = Bent(l, p, k, key); if (m == null) continue; k.sharedMesh = m; }
 				else { Mesh m = Cut(l, p, key); if (m == null) continue; t.GetComponent<MeshFilter>().sharedMesh = m; }
 				Dress(r, l.Material, placing);
 				if (c != null && c.Ready && c.Mesh != null && !p.Bent && p.Groups.Any(g => g.Joints.Any(j => Array.IndexOf(c.Shape.Joints, j) >= 0))) done.Add(Glass(t, r, Cut(c, p, key + "|clear"), c.Material, root));
@@ -212,14 +215,16 @@ namespace DynamicIslands.Editor
 		static int Most(MonsterShape s, int v) { int best = 0; for (int k = 1; k < 4; k++) if (s.Weights[4 * v + k] > s.Weights[4 * v + best]) best = k; return s.Bones[4 * v + best]; }
 
 		/// <summary>A whole model that follows the bones of one Raft bends: our joints carry their names. (The hand model and the one others see may number them differently: a mesh for each.)</summary>
-		static Mesh Bent(MonsterLooks.Look l, SkinnedMeshRenderer on, string key)
+		static Mesh Bent(MonsterLooks.Look l, Piece p, SkinnedMeshRenderer on, string key)
 		{
 			if (on.sharedMesh == null) return null; key += "|" + on.sharedMesh.GetInstanceID(); Mesh m; if (meshes.TryGetValue(key, out m) && m != null) return m;
 			MonsterShape s = l.Shape; Transform[] bones = on.bones; int[] no = s.Joints.Select(j => Array.FindIndex(bones, b => b != null && b.name == j)).ToArray(); int any = no.FirstOrDefault(x => x >= 0);
 			for (int i = 0; i < no.Length; i++) if (no[i] < 0) { if (s.Joints[i] != "root") Warn(l.Name + ": Raft's " + on.name + " has no bone " + s.Joints[i]); int up = s.Parents[i]; no[i] = up >= 0 && up < i ? no[up] : any; }
 			m = UnityEngine.Object.Instantiate(l.Mesh); m.name = MeshName + l.Name + "/" + on.name; m.hideFlags = HideFlags.DontUnloadUnusedAsset; var w = new BoneWeight[s.Points.Length];
 			for (int v = 0; v < w.Length; v++) w[v] = new BoneWeight { boneIndex0 = no[s.Bones[4 * v]], boneIndex1 = no[s.Bones[4 * v + 1]], boneIndex2 = no[s.Bones[4 * v + 2]], boneIndex3 = no[s.Bones[4 * v + 3]], weight0 = s.Weights[4 * v], weight1 = s.Weights[4 * v + 1], weight2 = s.Weights[4 * v + 2], weight3 = s.Weights[4 * v + 3] };
-			m.boneWeights = w; m.bindposes = on.sharedMesh.bindposes; meshes[key] = m; return m;
+			m.boneWeights = w; m.bindposes = on.sharedMesh.bindposes;
+			if (p.Groups.Length > 0) { var mine = new HashSet<int>(p.Groups.SelectMany(g => g.Joints).Select(j => Array.IndexOf(s.Joints, j))); var tris = new List<int>(); for (int t = 0; t < s.Triangles.Length; t += 3) if (mine.Contains(Most(s, s.Triangles[t]))) { tris.Add(s.Triangles[t]); tris.Add(s.Triangles[t + 1]); tris.Add(s.Triangles[t + 2]); } m.SetTriangles(tris, 0); }
+			 meshes[key] = m; return m;
 		}
 	}
 
