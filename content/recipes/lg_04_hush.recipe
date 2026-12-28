@@ -2068,7 +2068,7 @@ place Placeable_ToyRobot - at 67.15 -5.60 h=-9.150 sit yaw=200
 clear at -124.52 11.73 r=2 all only=^Reef_Container
 clear at -108.5 -32.3 r=5 all
 brush flatten from -108.50 -38.30 to -108.50 -26.30 r=3 s=20 frames=300 h=-6.68 line
-place Reef_Container sunkbox1c at -108.5 -32.3 h=-6.73 yaw=0
+place Reef_Container sunkbox1c at -108.5 -32.3 h=-5.41 yaw=0
 # container: Lost Freight
 place Loot_ChestSmall sunkbox1 at -108.15 -31.00 h=-6.560 sit
 loot sunkbox1 Scrap*6;Plastic*10;Rope*3;CopperOre*3;DI_TrophyStorm*1

@@ -2747,7 +2747,7 @@ place Placeable_Bookpile - at -31.21 -86.20 h=2.060 sit yaw=30
 clear at -118.81 18.11 r=2 all only=^Reef_Container
 clear at -113.8 -76.9 r=5 all
 brush flatten from -118.04 -72.66 to -109.56 -81.14 r=3 s=20 frames=300 h=-6.38 line
-place Reef_Container sunkbox1c at -113.8 -76.9 h=-6.43 yaw=135
+place Reef_Container sunkbox1c at -113.8 -76.9 h=-5.11 yaw=135
 # container: A Whaler's Freight
 place Loot_ChestSmall sunkbox1 at -113.13 -78.06 h=-6.260 sit yaw=135
 loot sunkbox1 Titanium*2;Scrap*8;Leather*3;Rope*4

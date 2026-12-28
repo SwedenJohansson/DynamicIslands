@@ -3233,7 +3233,7 @@ place LargePlant2 - at -30.95 4.18 h=34.650 sit yaw=270
 clear at -126.41 -97.66 r=2 all only=^Reef_Container
 clear at -126.4 -85.7 r=5 all
 brush flatten from -126.40 -91.70 to -126.40 -79.70 r=3 s=20 frames=300 h=-9.28 line
-place Reef_Container sunkbox1c at -126.4 -85.7 h=-9.33 yaw=0
+place Reef_Container sunkbox1c at -126.4 -85.7 h=-8.01 yaw=0
 # container: Fair Goods, Never Collected
 place Loot_ChestSmall sunkbox1 at -126.05 -84.40 h=-9.160 sit
 loot sunkbox1 Battery*1;Scrap*6;Bolt*3;Plastic*8

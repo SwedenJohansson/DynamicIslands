@@ -3352,7 +3352,7 @@ namespace DynamicIslands.Editor
 					// (ice at the shore lies flat at the waterline as Raft has it: down to the lowest ground under it but no lower than
 					// the sea - set at the ground under its middle, its low side stood in the air over a sloping beach)
 					if (kind.IndexOf("Ice", StringComparison.OrdinalIgnoreCase) >= 0) y = Mathf.Min(h, Mathf.Max(y, Sea));
-					if (along) y = AlongHeight(objectSize * scale, yaw, ground, x, z0) - 0.35f;
+					if (along) y = AlongHeight(objectSize * scale, yaw, ground, x, z0) + 0.17f * objectSize * scale * lean.y - 0.45f; // (its pivot is its middle, not its floor)
 					else if (measured != null && measured.Above < -0.2f && measured.Size > 0.5f) y += Mathf.Max(measured.Above / measured.Size, -0.6f) * objectSize * scale;
 					// (never out of sight - but not ice, which keeps to the waterline: its mesh hangs 7 m under its pivot, and kept a
 					// third of its height up it stood 2.5 m over the shore, CIGenMatrix)

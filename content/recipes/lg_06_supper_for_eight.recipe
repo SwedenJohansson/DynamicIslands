@@ -4065,7 +4065,7 @@ place Placeable_Storage_Medium - at -12.61 8.90 h=4.700 sit yaw=90
 clear at 97.39 41.79 r=2 all only=^Reef_Container
 clear at 91.4 81.8 r=5 all
 brush flatten from 88.40 87.00 to 94.40 76.60 r=3 s=20 frames=300 h=-7.48 line
-place Reef_Container sunkbox1c at 91.4 81.8 h=-7.53 yaw=150
+place Reef_Container sunkbox1c at 91.4 81.8 h=-6.21 yaw=150
 # container: Deep Freight
 place Loot_ChestSmall sunkbox1 at 91.74 80.50 h=-7.360 sit yaw=150
 loot sunkbox1 Titanium*2;Scrap*8;CopperOre*4;Glass*2

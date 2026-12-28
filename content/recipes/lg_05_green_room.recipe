@@ -2326,7 +2326,7 @@ place Placeable_Bookpile - at 103.62 -62.72 h=-9.050 sit yaw=240
 clear at 46.46 -118.64 r=2 all only=^Reef_Container
 clear at 32.5 -112.6 r=5 all
 brush flatten from 26.50 -112.60 to 38.50 -112.60 r=3 s=20 frames=300 h=-6.58 line
-place Reef_Container sunkbox1c at 32.5 -112.6 h=-6.63 yaw=90
+place Reef_Container sunkbox1c at 32.5 -112.6 h=-5.30 yaw=90
 # container: Costumes, Water Damaged
 place Loot_ChestSmall sunkbox1 at 33.80 -112.95 h=-6.460 sit yaw=90
 loot sunkbox1 Bolt*3;Scrap*6;Hinge*2;Feather*6

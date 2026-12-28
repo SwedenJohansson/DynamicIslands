@@ -3422,7 +3422,7 @@ place UT_CoveredCrate02 - at 42.10 32.40 ground sit yaw=90
 clear at -16.79 204.51 r=2 all only=^Reef_Container
 clear at -54.8 176.5 r=5 all
 brush flatten from -60.00 173.50 to -49.60 179.50 r=3 s=20 frames=300 h=-7.48 line
-place Reef_Container sunkbox1c at -54.8 176.5 h=-7.53 yaw=60
+place Reef_Container sunkbox1c at -54.8 176.5 h=-6.21 yaw=60
 # container: Cargo of the Meridian
 place Loot_ChestSmall sunkbox1 at -53.50 176.84 h=-7.360 sit yaw=60
 loot sunkbox1 Titanium*3;Scrap*8;CircuitBoard*1;Rope*3
