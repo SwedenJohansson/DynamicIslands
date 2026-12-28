@@ -463,6 +463,15 @@ namespace DynamicIslands
 					case "stand":
 						yield return StandRoutine(playEntry.Root);
 						break;
+					case "fight":
+					{
+						// fight <weapon> <none|leather|studded> <seconds> [clocks=<object>,<object>] [until=<object shown>]: one stand-in
+						// player fights every monster near until none is left (DevTestsFight.cs)
+						bool won = false; string how = "";
+						yield return PlayFight(me, t, (w, h) => { won = w; how = h; });
+						Check(ref ok, won, "the fight: " + how);
+						break;
+					}
 					case "track":
 					{
 						// track <seconds>: the player's own way, every 0.2 s in the test's coordinates, feet above the sea (a throw, a fall)
