@@ -723,14 +723,12 @@ call lg_box x=-0.893 y=21.198 z=45.6 w=1.964 h=0.75 d=2 al=skull yaw=-180 roll=-
 call lg_box x=-2.618 y=20.23 z=45.6 w=2.335 h=0.75 d=2 al=skull yaw=-180 roll=-40.927
 call lg_box x=-4.165 y=18.361 z=45.6 w=2.866 h=0.75 d=2 al=skull yaw=-180 roll=-58.095
 call lg_box x=-5.427 y=15.717 z=45.6 w=3.377 h=0.75 d=2 al=skull yaw=-180 roll=-69.869
-call lg_box x=6.32 y=12.725 z=47.4 w=3.926 h=0.75 d=2 al=skull yaw=-180 roll=79.275
 call lg_box x=4.165 y=18.869 z=47.4 w=2.959 h=0.75 d=2 al=skull yaw=-180 roll=59.209
 call lg_box x=2.618 y=20.822 z=47.4 w=2.38 h=0.75 d=2 al=skull yaw=-180 roll=42.172
 call lg_box x=0.893 y=21.833 z=47.4 w=1.97 h=0.75 d=2 al=skull yaw=-180 roll=16.062
 call lg_box x=-0.893 y=21.833 z=47.4 w=1.97 h=0.75 d=2 al=skull yaw=-180 roll=-16.062
 call lg_box x=-2.618 y=20.822 z=47.4 w=2.38 h=0.75 d=2 al=skull yaw=-180 roll=-42.172
 call lg_box x=-4.165 y=18.869 z=47.4 w=2.959 h=0.75 d=2 al=skull yaw=-180 roll=-59.209
-call lg_box x=-6.32 y=12.725 z=47.4 w=3.926 h=0.75 d=2 al=skull yaw=-180 roll=-79.275
 call lg_box x=6.782 y=9.001 z=49.2 w=4.249 h=0.75 d=2 al=skull yaw=-180 roll=86.637
 call lg_box x=6.32 y=12.865 z=49.2 w=4.019 h=0.75 d=2 al=skull yaw=-180 roll=79.525
 call lg_box x=4.165 y=19.16 z=49.2 w=3.013 h=0.75 d=2 al=skull yaw=-180 roll=59.814
