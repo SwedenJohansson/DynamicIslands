@@ -2757,13 +2757,12 @@ brush flatten from -32.58 31.56 to -34.88 31.56 r=1.2 s=20 frames=300 h=7.85
 place Placeable_Rug_Round_Small - at -34.60 -87.30 h=2.080 sit
 place Placeable_Bookpile - at -31.21 -86.20 h=2.060 sit yaw=30
 # container: A Whaler's Freight
-place Loot_ChestSmall sunkbox1 at -118.98 17.01 h=-13.339 sit yaw=300
+place Loot_ChestSmall sunkbox1 at -120.23 15.88 h=-13.339 sit yaw=210
 loot sunkbox1 Titanium*2;Scrap*8;Leather*3;Rope*4
 prop sunkbox1 note.title=A Whaler's Freight
 prop sunkbox1 loot.refill=0
-place TP_Moontown_SealedCrate01 - at -118.62 19.59 h=-13.339 sit yaw=42
-place TP_Moontown_Barrel01 - at -117.17 19.69 h=-13.339 sit yaw=30
-place Placeable_Storage_Medium - at -120.53 16.18 h=-13.339 sit yaw=110
+place TP_Moontown_SealedCrate01 - at -120.00 14.67 h=-13.339 sit yaw=42
+place TP_Moontown_Barrel01 - at -121.29 15.43 h=-13.339 sit yaw=30
 # --- end interiors ---
 # --- monsters (monadd.py) ---
 place Creature_StormJelly stormjellies at -48 -120 ground y=2.6

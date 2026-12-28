@@ -3231,13 +3231,10 @@ place "VG_DecorationPrefabBase_SmallFridge Variant" - at -41.57 7.70 h=34.650 si
 place Placeable_Clock_Fine - at -30.45 5.30 h=34.650 sit yaw=270
 place LargePlant2 - at -30.95 4.18 h=34.650 sit yaw=270
 # container: Fair Goods, Never Collected
-place Loot_ChestSmall sunkbox1 at -125.98 -98.43 h=-11.063 sit yaw=262
+place Loot_ChestSmall sunkbox1 at -127.14 -95.38 h=-9.943 sit yaw=352
 loot sunkbox1 Battery*1;Scrap*6;Bolt*3;Plastic*8
 prop sunkbox1 note.title=Fair Goods, Never Collected
 prop sunkbox1 loot.refill=0
-place TP_Moontown_SealedCrate01 - at -127.01 -96.65 h=-11.063 sit yaw=4
-place TP_Moontown_Barrel01 - at -126.16 -95.88 h=-11.063 sit yaw=352
-place Placeable_Storage_Medium - at -126.54 -99.70 h=-11.063 sit yaw=72
 # --- end interiors ---
 # --- monsters (monadd.py) ---
 place Creature_Lion tinlion at -86 -8 ground yaw=70
