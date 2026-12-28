@@ -1,0 +1,20 @@
+# The Drowned Gambit 14: the monsters (CIPlay lg_14_monsters): made by monplays.py from the recipe's monster lines
+island Somewhere to Stay
+offset -15.7868 -5.9409
+weather Calm
+hour 12
+at 44.6 4.6
+wait 4
+picture mon14_1 44.6 +1.6 4.6 49.0 +0.8 10.0 aim=Giant_crab light
+at -40.1 -19.8
+wait 4
+picture mon14_2 -42.6 +2.2 -24.2 -47.0 +1 -32.0 aim=Giant_scorpion light
+at 20.5 -40.3
+wait 4
+picture mon14_3 27.2 +2.2 -42.2 34.0 +1 -44.0 aim=Crocodile light
+expect animals Giant crab 1
+expect animals Giant scorpion 2
+expect animals Crocodile 1
+kill Giant crab
+kill Giant scorpion
+kill Crocodile

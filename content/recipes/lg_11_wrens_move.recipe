@@ -3053,6 +3053,31 @@ prop rockscorpions creature.count=2
 # (two mango trees grew through the broken walls, item 512)
 clear at 21.1 -66.9 r=0.7 all only=^Pickup_Landmark_Tree_Mango
 clear at 22.3 -67.9 r=0.7 all only=^Pickup_Landmark_Tree_Mango
+# (12-28 harder) the last six islands get more monsters, off the quests' ways
+place Creature_Lion ashlions at 67 -41 ground yaw=270
+prop ashlions creature.count=2
+place Creature_Gorilla terraceape at -38 -5 ground yaw=0
+prop terraceape creature.count=1
+place Creature_GiantToad shoretoads at 31 -107 ground yaw=0
+prop shoretoads creature.count=2
+place Creature_DuskMoth ashmoths at 22 43 ground yaw=180
+prop ashmoths creature.count=2
+prop bear11 creature.health=1.3
+prop bear11 creature.damage=1.15
+prop hyenas creature.health=1.3
+prop hyenas creature.damage=1.15
+prop rookfish creature.health=1.3
+prop rookfish creature.damage=1.15
+prop rockscorpions creature.health=1.3
+prop rockscorpions creature.damage=1.15
+prop ashlions creature.health=1.3
+prop ashlions creature.damage=1.15
+prop terraceape creature.health=1.3
+prop terraceape creature.damage=1.15
+prop shoretoads creature.health=1.3
+prop shoretoads creature.damage=1.15
+prop ashmoths creature.health=1.3
+prop ashmoths creature.damage=1.15
 # --- end monsters ---
 # --- the golden key (dice.py) ---
 push at -43.6 -90.0 ground yaw=24

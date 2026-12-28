@@ -2485,6 +2485,41 @@ prop ferryfish creature.count=2
 scatter "Pickup_Landmark_SilverAlgae" 2 at -79.7 -95 r=10 seed=13350 wet free=1.5
 call hw_note x=-54 z=-64.3 yaw=40 al=ferryshore
 note ferryshore Pencil on the chart | FERRY, sunk. Off the south-west beach, a good swim out.\n\nThe lights are still on down there, somehow. Something with teeth likes them.
+# --- monsters (monadd.py) ---
+# (12-28 harder) the last six islands get more monsters, off the quests' ways
+place Creature_GiantScorpion southscorpion at 16 -65 ground yaw=0
+prop southscorpion creature.count=1
+place Creature_Lion eastlion at 67 25 ground yaw=270
+prop eastlion creature.count=1
+place Creature_GiantToad westtoads at -35 -53 ground yaw=20
+prop westtoads creature.count=2
+place Creature_Warhorse lostknights at 28 25 ground yaw=200
+prop lostknights creature.count=2
+place Creature_DuskMoth hillmoths at -17 7 ground yaw=90
+prop hillmoths creature.count=2
+place Creature_StoneGiant lostrook at -14 79 ground yaw=180
+prop lostrook creature.count=1
+place Creature_GiantCrab southcrab at 4 -104 ground yaw=0
+prop southcrab creature.count=1
+prop ray13 creature.health=1.4
+prop ray13 creature.damage=1.2
+prop ferryfish creature.health=1.4
+prop ferryfish creature.damage=1.2
+prop southscorpion creature.health=1.4
+prop southscorpion creature.damage=1.2
+prop eastlion creature.health=1.4
+prop eastlion creature.damage=1.2
+prop westtoads creature.health=1.4
+prop westtoads creature.damage=1.2
+prop lostknights creature.health=1.4
+prop lostknights creature.damage=1.2
+prop hillmoths creature.health=1.4
+prop hillmoths creature.damage=1.2
+prop lostrook creature.health=1.4
+prop lostrook creature.damage=1.2
+prop southcrab creature.health=1.4
+prop southcrab creature.damage=1.2
+# --- end monsters ---
 # --- the golden key (dice.py) ---
 push at -56.71 37.94 ground yaw=24
 call lg_box x=0.0000 y=0.0400 z=0.0000 w=0.3 h=0.16 d=0.2 al=gdiep

@@ -1,0 +1,40 @@
+# The Drowned Gambit 13: the monsters (CIPlay lg_13_monsters): made by monplays.py from the recipe's monster lines
+island The Quiet Table
+offset 1.1363 -2.5539
+weather Calm
+hour 12
+at 2.6 -60.8
+wait 4
+picture mon13_1 9.3 +2.2 -62.9 16.0 +1 -65.0 aim=Giant_scorpion light
+at 56.4 15.8
+wait 4
+picture mon13_2 61.7 +2.2 20.4 67.0 +1 25.0 aim=Lion light
+at -26.9 -41.6
+wait 4
+picture mon13_3 -29.8 +2.2 -45.6 -35.0 +1 -53.0 aim=Giant_toad light
+at 40.0 17.8
+wait 4
+picture mon13_4 35.7 +2.2 20.4 28.0 +1 25.0 aim=Warhorse light
+at -5.1 -0.3
+wait 4
+picture mon13_5 -9.3 +2.2 2.3 -17.0 +1 7.0 aim=Dusk_moth light
+at -7.1 66.8
+wait 4
+picture mon13_6 -10.6 +2.2 72.9 -14.0 +1 79.0 aim=Stone_giant light
+at 2.3 -97.2
+wait 4
+picture mon13_7 2.3 +1.6 -97.2 4.0 +0.8 -104.0 aim=Giant_crab light
+expect animals Giant scorpion 1
+expect animals Lion 1
+expect animals Giant toad 2
+expect animals Warhorse 2
+expect animals Dusk moth 2
+expect animals Stone giant 1
+expect animals Giant crab 1
+kill Giant scorpion
+kill Lion
+kill Giant toad
+kill Warhorse
+kill Dusk moth
+kill Stone giant
+kill Giant crab

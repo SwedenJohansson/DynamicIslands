@@ -6291,6 +6291,33 @@ place Note_Sign blacksign at -104 -46 ground yaw=73 sit
 note blacksign The Fifth Horse | So this is where he went.\n\nHe has grown since the first island, and he has brought two friends. They do that, if you leave them on the board and nobody plays.\n\nHe strikes with his hooves, and then comes the LEAP: when the ground under you turns red, stand somewhere else. - B.Q.
 place Creature_StrawMan fieldman at 22 -92 ground yaw=0
 prop fieldman creature.count=1
+# (12-28 harder) the last six islands get more monsters, off the quests' ways
+place Creature_Lion squarelions at -74 52 ground yaw=140
+prop squarelions creature.count=2
+place Creature_GiantToad greytoads at 22 -32 ground yaw=0
+prop greytoads creature.count=2
+place Creature_DuskMoth squaremoths at -20 31 ground yaw=0
+prop squaremoths creature.count=2
+place Creature_StoneGiant greyrook at -38 -92 ground yaw=20
+prop greyrook creature.count=1
+prop tunnelrats creature.health=1.2
+prop tunnelrats creature.damage=1.1
+prop hyenas creature.health=1.2
+prop hyenas creature.damage=1.1
+prop yardbot creature.health=1.2
+prop yardbot creature.damage=1.1
+prop whiteknights creature.health=1.2
+prop whiteknights creature.damage=1.1
+prop fieldman creature.health=1.2
+prop fieldman creature.damage=1.1
+prop squarelions creature.health=1.2
+prop squarelions creature.damage=1.1
+prop greytoads creature.health=1.2
+prop greytoads creature.damage=1.1
+prop squaremoths creature.health=1.2
+prop squaremoths creature.damage=1.1
+prop greyrook creature.health=1.2
+prop greyrook creature.damage=1.1
 # --- end monsters ---
 # --- the golden key (dice.py) ---
 push at 9.0 107.0 ground yaw=24

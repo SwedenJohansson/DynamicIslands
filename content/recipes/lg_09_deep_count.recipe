@@ -3456,6 +3456,27 @@ place Creature_GulperEel deepeel at -148 -130 ground y=2
 prop deepeel creature.count=2
 place Note_Sign crabsign at -2 -127 ground yaw=117 sit
 note crabsign The Launch | The other half of the ship isn't the only thing that sank here. One of her boats got as far as the west side of this bay, with the purser's strong box in it.\n\nSomething lives under that boat now. Its FRONT is like a safe door. Its BACK is not. When the big claw is stuck in the sand, swim round.\n\nI stopped counting its legs at eight. - Gus
+# (12-28 harder) the last six islands get more monsters, off the quests' ways
+place Creature_Lion cliffcat at -20 -26 ground yaw=0
+prop cliffcat creature.count=1
+place Creature_GiantToad pittoads at -23 -62 ground yaw=30
+prop pittoads creature.count=2
+place Creature_GiantScorpion shorescorpion at -26 100 ground yaw=180
+prop shorescorpion creature.count=1
+prop roach2 creature.health=1.15
+prop roach2 creature.damage=1.05
+prop crawlers1 creature.health=1.15
+prop crawlers1 creature.damage=1.05
+prop crawlers2 creature.health=1.15
+prop crawlers2 creature.damage=1.05
+prop deepeel creature.health=1.15
+prop deepeel creature.damage=1.05
+prop cliffcat creature.health=1.15
+prop cliffcat creature.damage=1.05
+prop pittoads creature.health=1.15
+prop pittoads creature.damage=1.05
+prop shorescorpion creature.health=1.15
+prop shorescorpion creature.damage=1.05
 # --- end monsters ---
 # --- the golden key (dice.py) ---
 push at -34.8 63.9 ground yaw=24

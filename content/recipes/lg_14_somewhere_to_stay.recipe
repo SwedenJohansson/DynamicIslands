@@ -4293,6 +4293,23 @@ place Placeable_Clock_Basic - at -74.35 41.53 h=-9.050 sit yaw=30
 place Placeable_Wardrobe - at -71.68 42.25 h=-9.050 sit yaw=210
 place Placeable_ToyRobot - at -71.20 39.80 h=-9.050 sit yaw=320
 # --- end interiors ---
+# --- monsters (monadd.py) ---
+# (12-28 harder) the last six islands get more monsters, off the quests' ways
+place Creature_GiantCrab homecrab at 49 10 ground yaw=270
+prop homecrab creature.count=1
+place Creature_GiantScorpion homescorpions at -47 -32 ground yaw=40
+prop homescorpions creature.count=2
+place Creature_Crocodile homecroc at 34 -44 ground yaw=0
+prop homecroc creature.count=1
+prop oldhousefish creature.health=1.5
+prop oldhousefish creature.damage=1.25
+prop homecrab creature.health=1.5
+prop homecrab creature.damage=1.25
+prop homescorpions creature.health=1.5
+prop homescorpions creature.damage=1.25
+prop homecroc creature.health=1.5
+prop homecroc creature.damage=1.25
+# --- end monsters ---
 # --- the golden key (dice.py) ---
 push at -19.05 -13.1 h=7.5 yaw=24
 call lg_box x=0.0000 y=0.0400 z=0.0000 w=0.3 h=0.16 d=0.2 al=gdiep

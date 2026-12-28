@@ -2784,6 +2784,41 @@ place Creature_GiantCrab beachcrab at 34 61 ground yaw=0
 prop beachcrab creature.count=1
 place Creature_Whale whale at 0 184 h=-9 yaw=90
 prop whale creature.count=1
+# (12-28 harder) the last six islands get more monsters, off the quests' ways
+place Creature_Crocodile dunecroc at 55 -62 ground yaw=200
+prop dunecroc creature.count=1
+place Creature_Gorilla ridgeape at -29 -35 ground yaw=0
+prop ridgeape creature.count=1
+place Creature_GiantToad hilltoads at 25 16 ground yaw=0
+prop hilltoads creature.count=2
+place Creature_DuskMoth ridgemoths at 37 -35 ground yaw=0
+prop ridgemoths creature.count=2
+place Creature_GiantScorpion sandscorpion at -41 -74 ground yaw=0
+prop sandscorpion creature.count=1
+prop ray12 creature.health=1.35
+prop ray12 creature.damage=1.15
+prop puf12 creature.health=1.35
+prop puf12 creature.damage=1.15
+prop stormjellies creature.health=1.35
+prop stormjellies creature.damage=1.15
+prop reefshrimp creature.health=1.35
+prop reefshrimp creature.damage=1.15
+prop swordfish creature.health=1.35
+prop swordfish creature.damage=1.15
+prop reefturtle creature.health=1.35
+prop reefturtle creature.damage=1.15
+prop beachcrab creature.health=1.35
+prop beachcrab creature.damage=1.15
+prop dunecroc creature.health=1.35
+prop dunecroc creature.damage=1.15
+prop ridgeape creature.health=1.35
+prop ridgeape creature.damage=1.15
+prop hilltoads creature.health=1.35
+prop hilltoads creature.damage=1.15
+prop ridgemoths creature.health=1.35
+prop ridgemoths creature.damage=1.15
+prop sandscorpion creature.health=1.35
+prop sandscorpion creature.damage=1.15
 # --- end monsters ---
 # --- the golden key (dice.py) ---
 push at 9.25 51.25 ground yaw=24

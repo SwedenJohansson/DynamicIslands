@@ -9,13 +9,33 @@ picture mon11_1 -85.2 +2.2 -45.6 -92.0 +1 -44.0 aim=Stone_giant light
 at -72.5 4.2
 wait 4
 picture mon11_2 -75.2 +2.2 8.4 -80.0 +1 16.0 aim=Giant_scorpion light
+at 62.2 -54.1
+wait 4
+picture mon11_3 63.9 +2.2 -49.4 67.0 +1 -41.0 aim=Lion light
+at -39.3 -18.9
+wait 4
+picture mon11_4 -38.7 +2.2 -12.0 -38.0 +1 -5.0 aim=Silverback light
+at 27.4 -93.5
+wait 4
+picture mon11_5 28.7 +2.2 -98.3 31.0 +1 -107.0 aim=Giant_toad light
+at 13.0 32.3
+wait 4
+picture mon11_6 16.2 +2.2 36.1 22.0 +1 43.0 aim=Dusk_moth light
 expect animals Stone giant 1
 expect animals Giant scorpion 2
+expect animals Lion 2
+expect animals Silverback 1
+expect animals Giant toad 2
+expect animals Dusk moth 2
 walk -66.0 -50.0 to -70.7 -53.1
 read The Heap
 picture mon11_sign -68.8 +2.4 -54.5 -99.0 +1.2 -50.0 light
 kill Stone giant
 kill Giant scorpion
+kill Lion
+kill Silverback
+kill Giant toad
+kill Dusk moth
 expect message It sits down, stone by stone
 walk -72.2 -55.2 to -97.2 -50.3
 picture mon11_box -96.0 +1.8 -48.0 -99.0 +0.4 -50.0 light
