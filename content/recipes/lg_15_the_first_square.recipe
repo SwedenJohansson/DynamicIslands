@@ -79,13 +79,15 @@ brush smooth from 28 -47 to 48 -47 r=8 s=8 frames=120
 # --- the root cellar: a shoulder over the mouth, level ground before it
 brush flatten at 25.5 10 r=5.5 s=20 frames=400 h=9
 # --- the ground grid points under the kitchen go down, then those round them back to level
-brush flatten from .62 15.79 to 4.53 15.79 r=0.8 s=20 frames=200 h=4.7
-brush flatten from .62 13.83 to 4.53 13.83 r=0.8 s=20 frames=200 h=4.7
-brush flatten from .62 11.88 to 4.53 11.88 r=0.8 s=20 frames=200 h=4.7
-brush flatten from -1.33 9.93 to 6.48 9.93 r=0.8 s=20 frames=200 h=8.98
-brush flatten from -1.33 17.74 to 6.48 17.74 r=0.8 s=20 frames=200 h=8.98
-brush flatten from -1.33 9.93 to -1.33 17.74 r=0.8 s=20 frames=200 h=8.98
-brush flatten from 6.48 9.93 to 6.48 17.74 r=0.8 s=20 frames=200 h=8.98
+brush flatten from .3 15.84 to 5.4 15.84 r=2 s=20 frames=300 h=4.4 line
+brush flatten from .3 14.86 to 5.4 14.86 r=2 s=20 frames=300 h=4.4 line
+brush flatten from .3 13.88 to 5.4 13.88 r=2 s=20 frames=300 h=4.4 line
+brush flatten from .3 12.9 to 5.4 12.9 r=2 s=20 frames=300 h=4.4 line
+brush flatten from .3 11.93 to 5.4 11.93 r=2 s=20 frames=300 h=4.4 line
+brush flatten from -3.1 8 to 8.7 8 r=2 s=20 frames=400 h=9 line
+brush flatten from -3.1 19.2 to 8.7 19.2 r=2 s=20 frames=400 h=9 line
+brush flatten from -3.1 8 to -3.1 19.2 r=2 s=20 frames=400 h=9 line
+brush flatten from 8.7 8 to 8.7 19.2 r=2 s=20 frames=400 h=9 line
 # --- the paint
 brush sand from -24 -52 to 24 -52 r=8 s=10 frames=60
 brush sand from 0 -52 to 0 -14 r=2 s=10 frames=60

@@ -140,7 +140,7 @@ walk -7.2 17 to -6.7 15.9 to -0.4 15.2 to 0.1 14.3 to 0.9 9.4 h=12.5 below=15.2
 use Linnea pick 1
 wait 1
 expect step 7
-walk 0.9 9.4 to -0.1 14.9 to -1.8 15.2 to -3.7 15 to -4.3 9.5 h=12.5 below=15.2
+walk 0.9 9.4 to -0.1 14.9 to -1.8 15.2 to -4.1 15.3 to -3.85 14 to -3.9 13 to -4.3 9.5 h=12.5 below=15.2
 walk 0.9 9.4 to 0.1 14.2 to 0.1 14.9 to 1.8 15.2 to 3.9 15 to 5 12.3 to 6.3 10.8 to 6.6 9.5 h=12.5 below=15.2
 use Tobias
 wait 1
@@ -178,11 +178,11 @@ expect shown the attic ladder
 expect hidden hatch
 # the attic
 walk -7.2 17 to -6.7 15.9 to 1.6 15.9 to 2.7 16.8 to 7.3 16.8 to 7.3 16 h=12.5 below=15.2
-walk 7.3 16 to 2.4 16 h=15.7 below=20
+walk 7.3 16 to 2.4 16 h=15.7 below=15.2
 zone attic
 wait 1
 expect step 12
-walk 2.4 16 to -4.4 13.5 to -5 12.9 h=15.7 below=20
+walk 2.4 16 to -4.4 13.5 to -5 12.9 h=15.7 below=17.6
 use the salt cellar
 wait 1
 expect message SALT CELLAR
@@ -210,7 +210,7 @@ expect step 14
 use Barnaby at the Oak
 wait 1
 expect step 15
-walk 2.4 16 to -4.4 13.5 to -5 12.9 h=15.7 below=20
+walk 2.4 16 to -4.4 13.5 to -5 12.9 h=15.7 below=17.6
 use the salt cellar
 wait 24
 expect step 16
