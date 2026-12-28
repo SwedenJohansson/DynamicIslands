@@ -4186,11 +4186,11 @@ and the lamps on the deep metal detector light up one by one as you come closer 
 a little bigger (built ones keep their size, so they still fit next to other pieces). It sits in the crafting menu next to
 the thing it improves (the **base**), once it is learned at the **upgrade research table** (below):
 
-![The upgrade research table and some upgrades for the raft](images/upgrades-raft.jpg)
+![The upgrade research table and some upgrades for the raft, each beside what it improves](images/upgrades-raft.jpg)
 
-![More upgrades for the raft: storm sail, busy beehive, greenhouse box, big fridge and others](images/upgrades-more.jpg)
+![More upgrades for the raft (Raft's own on the left, the upgrade on the right)](images/upgrades-more.jpg)
 
-![Some upgraded tools and weapons](images/upgrades-gear.jpg)
+![Some upgraded tools, weapons and things to wear, as their icons show them](images/upgrades-gear.jpg)
 
 | Upgrade | What it is | Cost | Base |
 |---|---|---|---|
