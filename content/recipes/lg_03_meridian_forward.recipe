@@ -915,14 +915,14 @@ place Bedsidetable_01 - at 6.45 -2.4 y=1.53 yaw=0
 place Plate_01 - at 6.45 -2.4 y=2.35 yaw=0
 place Plate_01 - at 6.45 -2.4 y=2.38 yaw=0
 place Plate_01 - at 6.45 -2.4 y=2.41 yaw=0
-place Bottles_01 - at 6.25 -4.8 y=1.53 yaw=0
-place Bottles_01 - at 6.4 -4.8 y=1.53 yaw=0
-place Bottles_01 - at 6.55 -4.8 y=1.53 yaw=0
-place Bottles_01 - at 6.7 -4.8 y=1.53 yaw=0
+place WBottle_02 - at 6.25 -4.8 y=1.53 yaw=0
+place WBottle_01 - at 6.42 -4.8 y=1.53 yaw=0
+place WBottle_02 - at 6.59 -4.8 y=1.53 yaw=0
+place WBottle_01 - at 6.76 -4.8 y=1.53 yaw=0
 call lg_box x=2.2 y=3.1 z=-3.4 w=0.2 h=0.05 d=1.8 al=oak
-place Bottles_01 - at 2.22 -2.8 y=3.13 yaw=0
-place Bottles_01 - at 2.22 -3.3 y=3.13 yaw=0
-place Bottles_01 - at 2.22 -3.8 y=3.13 yaw=0
+place WBottle_01 - at 2.22 -2.8 y=3.13 yaw=0
+place WBottle_02 - at 2.22 -3.3 y=3.13 yaw=0
+place WBottle_01 - at 2.22 -3.8 y=3.13 yaw=0
 place BedSmall - at 8.05 -6.15 y=1.53 yaw=180
 place Bedsidetable_01 - at 9.6 -7.1 y=1.53 yaw=0
 place Placeable_Mug warmmug at 9.65 -7.05 y=2.35 yaw=30
@@ -1241,10 +1241,10 @@ place VG_LoungeBarStool - at -3.5 -4.4 y=4.6 yaw=0
 place VG_LoungeBarStool - at -1.2 -4.4 y=4.6 yaw=0
 place VG_LoungeBarStool - at 1.2 -4.4 y=4.6 yaw=0
 place VG_LoungeBarStool - at 3.5 -4.4 y=4.6 yaw=0
-place Bottles_01 - at -2.6 -5.5 y=5.8 yaw=0
-place Bottles_01 - at -2.3 -5.5 y=5.8 yaw=0
-place Bottles_01 - at 0.4 -5.5 y=5.8 yaw=0
-place Bottles_01 - at 2.9 -5.5 y=5.8 yaw=0
+place WBottle_02 - at -2.6 -5.5 y=5.8 yaw=0
+place WBottle_01 - at -2.3 -5.5 y=5.8 yaw=0
+place WBottle_02 - at 0.4 -5.5 y=5.8 yaw=0
+place WBottle_01 - at 2.9 -5.5 y=5.8 yaw=0
 place Placeable_Mug - at 1.6 -5.4 y=5.8 yaw=40
 call lg_box x=8 y=5.35 z=0 w=5.2 h=0.1 d=1.6 al=cloth
 call lg_box x=6 y=4.95 z=0 w=0.3 h=0.7 d=0.3 al=oak
@@ -2380,17 +2380,17 @@ place Armchair_01 - at 21.83 -9.20 h=4.600 sit yaw=90
 place Table_Coffee_01 - at 19.60 -19.30 h=4.600 sit
 place VG_LoungeBarStool - at 13.60 -15.60 h=4.600 sit
 place VG_LoungeTable - at -14.90 -11.90 h=4.600 sit
-place Bottles_01 - at -14.75 -11.80 h=5.394 sit
+place WBottle_01 - at -14.75 -11.80 h=5.394 sit
 place PlasticCup_Empty - at -15.10 -12.01 h=5.394 sit
 place VG_LoungeChair - at -13.90 -12.00 h=4.600 sit yaw=270
 place VG_LoungeChair - at -14.80 -10.90 h=4.600 sit yaw=215
 place VG_LoungeTable - at -14.90 -14.30 h=4.600 sit
-place Bottles_01 - at -14.75 -14.20 h=5.394 sit
+place WBottle_01 - at -14.75 -14.20 h=5.394 sit
 place PlasticCup_Empty - at -15.10 -14.41 h=5.394 sit
 place VG_LoungeChair - at -13.90 -14.40 h=4.600 sit yaw=270
 place VG_LoungeChair - at -14.80 -13.30 h=4.600 sit yaw=215
 place VG_LoungeTable - at -14.90 -16.70 h=4.600 sit
-place Bottles_01 - at -14.75 -16.60 h=5.394 sit
+place WBottle_02 - at -14.75 -16.60 h=5.394 sit
 place PlasticCup_Empty - at -15.10 -16.81 h=5.394 sit
 place VG_LoungeChair - at -13.90 -16.80 h=4.600 sit yaw=270
 place VG_LoungeChair - at -14.80 -15.70 h=4.600 sit yaw=215
