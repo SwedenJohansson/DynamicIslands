@@ -4258,7 +4258,7 @@ the thing it improves (the **base**), once it is learned at the **upgrade resear
 | **Wide net** | An advanced collection net that catches from a **twice as wide** area and holds **twice as many** items | 2x the advanced net | Advanced collection net |
 | **Large fuel tank** | A fuel tank that holds **twice as much** fuel | 2x the fuel tank | Fuel tank |
 | **Large water tank** | A water tank that holds **twice as much** water | 2x the water tank | Water tank |
-| **Greenhouse plot** | A large crop plot that **waters itself**: its plants never go dry | 2x the large crop plot | Large crop plot |
+| **Greenhouse plot** | A large crop plot that **waters itself**: its plants never go dry | 2x the large crop plot, 1 circuit board and 15 plastic | Large crop plot |
 | **Turbo engine** | An engine that pushes **twice the weight** and drives the raft **half again as fast**, but burns fuel faster (a fuel lasts 60% as long) | 2x the engine | Engine |
 | **Large wind turbine** | A wind turbine that charges batteries **twice as fast** | 2x the wind turbine | Wind turbine |
 | **Comfy bed** | Sleeping heals **twice as fast** and makes you half as hungry and thirsty; you wake up from death with **75%** health, food and water instead of 50% | 2x the bed | Bed |
@@ -4277,7 +4277,7 @@ the thing it improves (the **base**), once it is learned at the **upgrade resear
 | **Steel pot** | A cooking pot that **cooks twice as fast** | 2x the cooking pot | Cooking pot |
 | **Fast juicer** | A juicer that **makes juice twice as fast** | 2x the juicer | Juicer |
 | **Titanium machete** | A machete that **hits half again as hard** - creatures too, like Raft's machete - and still cuts vines and harvests; it lasts twice as long | 2x the machete + 2 titanium ingots | Machete |
-| **Sturdy scarecrow** | An advanced scarecrow that **never wears out** | 2x the advanced scarecrow | Advanced scarecrow |
+| **Sturdy scarecrow** | An advanced scarecrow that **never wears out** | 2x the advanced scarecrow and 3 metal ingots | Advanced scarecrow |
 | **Master hammer** | A building hammer that **repairs twice as much per swing**; it lasts twice as long | 2x the building hammer | Building hammer |
 | **Longbow** | A bow that **draws half again as fast and shoots half again as far**; it lasts twice as long | 2x the bow | Bow |
 | **Bright head light** | A head light that lights **twice as far** and half again as bright; it lasts twice as long | 2x the head light | Head light |
@@ -4301,8 +4301,8 @@ the thing it improves (the **base**), once it is learned at the **upgrade resear
 | **Induction grill** | An electric grill that **cooks twice as fast** | 2x the electric grill | Electric grill |
 | **Arc furnace** | An electric smelter that **smelts twice as fast** | 2x the electric smelter | Electric smelter |
 | **Long net** | A simple collection net that catches from a **twice as wide** area and holds **twice as many** items | 2x the simple net | Simple collection net |
-| **Greenhouse bed** | A medium crop plot that **waters itself**: its plants never go dry | 2x the medium crop plot | Medium crop plot |
-| **Advanced greenhouse** | An advanced large crop plot that **waters itself** | 2x the advanced large crop plot | Advanced large crop plot |
+| **Greenhouse bed** | A medium crop plot that **waters itself**: its plants never go dry | 2x the medium crop plot, 1 circuit board and 10 plastic | Medium crop plot |
+| **Advanced greenhouse** | An advanced large crop plot that **waters itself** | 2x the advanced large crop plot, 1 circuit board and 15 plastic | Advanced large crop plot |
 | **Comfy hammock** | Sleeping heals **twice as fast** and makes you half as hungry and thirsty; you wake up from death with **75%** health, food and water | 2x the hammock | Hammock |
 | **Winch anchor** | An advanced stationary anchor that **drops and weighs twice as fast** | 2x the advanced stationary anchor | Advanced stationary anchor |
 | **Roaring fireplace** | A fireplace that lights **twice as far** and half again as bright | 2x the fireplace | Fireplace |
@@ -4316,17 +4316,17 @@ the thing it improves (the **base**), once it is learned at the **upgrade resear
 | **Industrial biofuel refiner** | An advanced biofuel refiner that works **twice as fast** | 2x the advanced biofuel refiner | Advanced biofuel refiner |
 | **Wide sprinkler** | A sprinkler that also waters crop plots up to **twice as far** away; each plot takes water and charge as usual | 2x the sprinkler | Sprinkler |
 | **Busy beehive** | A beehive whose bees make honey **twice as fast** (it needs flowers near it like Raft's) | 2x the beehive | Beehive |
-| **Storm sail** | A sail that steers like Raft's, and while it is open the raft **drifts 40% faster**; two open ones make it 80%, more add nothing. With engines running the engines set the speed | 2x the sail | Sail |
-| **Greenhouse box** | A small crop plot that **waters itself**: its plant never goes dry | 2x the small crop plot | Small crop plot |
-| **Advanced greenhouse box** | An advanced small crop plot that **waters itself** | 2x the advanced small crop plot | Advanced small crop plot |
-| **Advanced greenhouse bed** | An advanced medium crop plot that **waters itself** | 2x the advanced medium crop plot | Advanced medium crop plot |
-| **Evergreen grass plot** | A grass plot that **waters itself**: its grass never goes dry | 2x the grass plot | Grass plot |
+| **Storm sail** | A sail that steers like Raft's, and while it is open the raft **drifts 25% faster**; two open ones make it 50%, more add nothing. With engines running the engines set the speed | 2x the sail | Sail |
+| **Greenhouse box** | A small crop plot that **waters itself**: its plant never goes dry | 2x the small crop plot, 1 circuit board and 5 plastic | Small crop plot |
+| **Advanced greenhouse box** | An advanced small crop plot that **waters itself** | 2x the advanced small crop plot, 1 circuit board and 5 plastic | Advanced small crop plot |
+| **Advanced greenhouse bed** | An advanced medium crop plot that **waters itself** | 2x the advanced medium crop plot, 1 circuit board and 10 plastic | Advanced medium crop plot |
+| **Evergreen grass plot** | A grass plot that **waters itself**: its grass never goes dry | 2x the grass plot, 1 circuit board and 10 plastic | Grass plot |
 | **Big fridge** | **A fridge you can build**, which Raft has no recipe for, with **half as many slots** again | 20 plastic, 8 metal ingots, 4 hinges, 2 circuit boards | Fridge |
 | **Deep cupboard** | A large cupboard with **half as many slots again** | 2x the large cupboard | Large cupboard |
 | **Spring anchor** | A stationary anchor that **drops and weighs twice as fast** | 2x the stationary anchor | Stationary anchor |
 | **Blazing fire basket** | A fire basket that lights **twice as far** and half again as bright | 2x the fire basket | Fire basket |
 | **Cosy simple bed** | A simple bed in which sleeping heals **twice as fast** and makes you half as hungry and thirsty; you wake up from death with **75%** health, food and water | 2x the simple bed | Simple bed |
-| **Iron scarecrow** | A simple scarecrow that **never wears out**: seagulls can't peck it to pieces | 2x the scarecrow | Scarecrow |
+| **Iron scarecrow** | A simple scarecrow that **never wears out**: seagulls can't peck it to pieces | 2x the scarecrow and 3 metal ingots | Scarecrow |
 
 They are Raft's own machines and tools with new parts and a colour of their own (worn ones only while they are worn), so
 they work, fit and are picked up like the thing they improve. Every player sees the same parts. A removed reinforced

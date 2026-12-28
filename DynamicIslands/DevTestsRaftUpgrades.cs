@@ -236,7 +236,7 @@ namespace DynamicIslands
 			if (n > 0 && bad == 0) Log("PASS: upgrade list (" + n + " items)"); else Fail("upgrade list: " + bad + " of " + n + " without a cost or research");
 		}
 
-		[ConsoleCommand(name: "CIUpgradesThird", docs: "Dev, world (host): what the storm sail and the wide sprinkler of 12-25 do. Storm sails: none, one, two and three open -> the raft's drift speed 1, 1.4, 1.8 and 1.8 times Raft's, back to Raft's when they are closed or gone; Raft's own sail changes nothing. Wide sprinkler: a thirsty plot 3.4 m away is watered by it and not by Raft's sprinkler, one 6 m away by neither, each watering costs water and charge. Everything put back")]
+		[ConsoleCommand(name: "CIUpgradesThird", docs: "Dev, world (host): what the storm sail and the wide sprinkler of 12-25 do. Storm sails: none, one, two and three open -> the raft's drift speed 1, 1.25, 1.5 and 1.5 times Raft's, back to Raft's when they are closed or gone; Raft's own sail changes nothing. Wide sprinkler: a thirsty plot 3.4 m away is watered by it and not by Raft's sprinkler, one 6 m away by neither, each watering costs water and charge. Everything put back")]
 		public static void UpgradesThirdCommand(string[] args) { StartTest(UpgradesThirdRoutine()); }
 
 		static IEnumerator UpgradesThirdRoutine()

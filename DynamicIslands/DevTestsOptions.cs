@@ -783,9 +783,14 @@ namespace DynamicIslands
 				Check(ref ok, item != null && baseItem != null && ItemManager.GetItemByIndex(u.Index) == item && item.UniqueName == u.Name, u.Display + ": registered (index " + u.Index + ")");
 				if (item == null || baseItem == null) continue;
 				CostMultiple[] cost = baseItem.settings_recipe.NewCost, cost2 = item.settings_recipe.NewCost;
-				bool costOk = cost != null && cost2 != null && cost.Length > 0 && cost2.Length == cost.Length + (u.ExtraCostItem != null ? 1 : 0)
-					&& cost.Zip(cost2, (a, b) => a.amount * u.CostFactor == b.amount && a.items.SequenceEqual(b.items)).All(x => x);
-				Check(ref ok, costOk, u.Display + ": cost " + ExtraUpgrades.CostText(cost2) + " = " + u.CostFactor + " x " + ExtraUpgrades.CostText(cost) + (u.ExtraCostItem != null ? " + " + u.ExtraCostAmount + " " + u.ExtraCostItem : ""));
+				// (12-28: AlsoCosts comes on top of what the recipe asks for, or as a cost of its own)
+				var also = ExtraUpgrades.AlsoCostsOf(u);
+				Func<CostMultiple, int> more = c => c.items != null && c.items.Length == 1 ? also.Where(x => x.Key == c.items[0]).Sum(x => x.Value) : 0;
+				int own = also.Count(x => cost == null || !cost.Any(c => c.items != null && c.items.Length == 1 && c.items[0] == x.Key));
+				bool costOk = cost != null && cost2 != null && cost.Length > 0 && cost2.Length == cost.Length + (u.ExtraCostItem != null ? 1 : 0) + own
+					&& cost.Zip(cost2, (a, b) => a.amount * u.CostFactor + more(a) == b.amount && a.items.SequenceEqual(b.items)).All(x => x)
+					&& also.All(x => cost2.Any(c => c.items != null && c.items.Contains(x.Key) && c.amount >= x.Value));
+				Check(ref ok, costOk, u.Display + ": cost " + ExtraUpgrades.CostText(cost2) + " = " + u.CostFactor + " x " + ExtraUpgrades.CostText(cost) + (u.ExtraCostItem != null ? " + " + u.ExtraCostAmount + " " + u.ExtraCostItem : "") + (u.AlsoCosts != null ? " + " + u.AlsoCosts : ""));
 				Check(ref ok, item.settings_Inventory.DisplayName == u.Display && item.settings_Inventory.Sprite != null && item.settings_Inventory.Sprite != baseItem.settings_Inventory.Sprite
 					&& HarmonyLib.Traverse.Create(item.settings_recipe).Field("_hiddenInResearchTable").GetValue<bool>(), u.Display + ": named, own icon, out of the research table");
 				bool learned = baseItem.settings_recipe.Learned;

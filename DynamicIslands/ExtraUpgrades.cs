@@ -63,6 +63,8 @@ namespace DynamicIslands.Editor
 			/// place in the crafting menu it takes.</summary>
 			public string OwnCost, MenuLike;
 			public int ExtraCostAmount;
+			/// <summary>More of the cost, "Item amount, Item amount": added to what the recipe already asks for (12-28, balance).</summary>
+			public string AlsoCosts;
 			/// <summary>How many times the base item's uses (a battery's charge) it has.</summary>
 			public int UsesFactor = 1;
 			/// <summary>Sets a placed block's better stats (its root object), before Raft's Start code reads them.</summary>
@@ -170,7 +172,7 @@ namespace DynamicIslands.Editor
 		/// above or below it; the wide sprinkler SprinklerRangeFactor times as far.</summary>
 		public const float SprinklerRange = 2.1f, SprinklerHeight = 1.21f, SprinklerRangeFactor = 2f;
 		/// <summary>Storm sail: each open one makes the raft drift this much faster, counted up to StormSailsMax of them.</summary>
-		public const float StormSailBoost = 0.4f;
+		public const float StormSailBoost = 0.25f;
 		public const int StormSailsMax = 2;
 
 		static List<Upgrade> all;
@@ -235,7 +237,7 @@ namespace DynamicIslands.Editor
 					Setup = BigTanks,
 					Description = "A fuel tank that holds twice as much fuel." },
 				new Upgrade { Index = 29417, Name = "DI_GreenhousePlot", BaseName = "Placeable_Cropplot_Large", Display = "Greenhouse plot", Tint = new Color(0.6f, 1f, 0.6f),
-					Every = WaterPlot,
+					Every = WaterPlot, AlsoCosts = "CircuitBoard 1, Plastic 15",
 					Description = "A large crop plot that waters itself: its plants never go dry." },
 				new Upgrade { Index = 29418, Name = "DI_TurboEngine", BaseName = "Placeable_MotorWheel", Display = "Turbo engine", Tint = new Color(1f, 0.5f, 0.45f),
 					Setup = Turbo,
@@ -295,7 +297,7 @@ namespace DynamicIslands.Editor
 					ExtraCostItem = "TitaniumIngot", ExtraCostAmount = 2, Held = StrongWeapon,
 					Description = "A machete with a titanium blade: hits half again as hard and lasts twice as long." },
 				new Upgrade { Index = 29437, Name = "DI_SturdyScarecrow", BaseName = "Placeable_Scarecrow_Advanced", Display = "Sturdy scarecrow", Tint = new Color(0.95f, 0.8f, 0.4f),
-					Setup = SturdyScarecrow,
+					Setup = SturdyScarecrow, AlsoCosts = "MetalIngot 3",
 					Description = "An advanced scarecrow that never wears out." },
 				new Upgrade { Index = 29438, Name = "DI_MasterHammer", BaseName = "Hammer", Display = "Master hammer", Tint = new Color(0.85f, 0.55f, 0.35f), UsesFactor = 2,
 					Held = MasterHammer,
@@ -382,10 +384,10 @@ namespace DynamicIslands.Editor
 					Setup = WideNet,
 					Description = "A simple collection net that catches from twice as wide an area and holds twice as many items." },
 				new Upgrade { Index = 29476, Name = "DI_GreenhouseBed", BaseName = "Placeable_Cropplot_Medium", Display = "Greenhouse bed", Tint = new Color(0.45f, 0.95f, 0.4f), Dark = true,
-					Every = WaterPlot,
+					Every = WaterPlot, AlsoCosts = "CircuitBoard 1, Plastic 10",
 					Description = "A medium crop plot that waters itself: its plants never go dry." },
 				new Upgrade { Index = 29477, Name = "DI_AdvancedGreenhouse", BaseName = "Placeable_Cropplot_Large_Tier3", Display = "Advanced greenhouse", Tint = new Color(0.7f, 1f, 0.35f), Dark = true,
-					Every = WaterPlot,
+					Every = WaterPlot, AlsoCosts = "CircuitBoard 1, Plastic 15",
 					Description = "An advanced large crop plot that waters itself: its plants never go dry." },
 				new Upgrade { Index = 29478, Name = "DI_ComfyHammock", BaseName = "Placeable_Bed_Hammock", Display = "Comfy hammock", Tint = new Color(1f, 0.5f, 0.75f), Dark = true,
 					Setup = ComfyBed,
@@ -420,18 +422,18 @@ namespace DynamicIslands.Editor
 					Description = "A beehive whose bees make honey twice as fast." },
 				new Upgrade { Index = 29488, Name = "DI_StormSail", BaseName = "Placeable_Sail", Display = "Storm sail", Tint = new Color(1f, 0.35f, 0.35f), Dark = true,
 					Setup = SailAsIs,
-					Description = "A sail for strong winds: while it is open the raft drifts 40% faster (two of them: 80%)." },
+					Description = "A sail for strong winds: while it is open the raft drifts 25% faster (two of them: 50%)." },
 				new Upgrade { Index = 29489, Name = "DI_GreenhouseBox", BaseName = "Placeable_Cropplot_Small", Display = "Greenhouse box", Tint = new Color(0.5f, 1f, 0.55f), Dark = true,
-					Every = WaterPlot,
+					Every = WaterPlot, AlsoCosts = "CircuitBoard 1, Plastic 5",
 					Description = "A small crop plot that waters itself: its plant never goes dry." },
 				new Upgrade { Index = 29490, Name = "DI_AdvancedGreenhouseBox", BaseName = "Placeable_Cropplot_Small_Tier3", Display = "Advanced greenhouse box", Tint = new Color(0.3f, 0.9f, 0.65f), Dark = true,
-					Every = WaterPlot,
+					Every = WaterPlot, AlsoCosts = "CircuitBoard 1, Plastic 5",
 					Description = "An advanced small crop plot that waters itself: its plant never goes dry." },
 				new Upgrade { Index = 29491, Name = "DI_AdvancedGreenhouseBed", BaseName = "Placeable_Cropplot_Medium_Tier3", Display = "Advanced greenhouse bed", Tint = new Color(0.8f, 1f, 0.3f), Dark = true,
-					Every = WaterPlot,
+					Every = WaterPlot, AlsoCosts = "CircuitBoard 1, Plastic 10",
 					Description = "An advanced medium crop plot that waters itself: its plants never go dry." },
 				new Upgrade { Index = 29492, Name = "DI_EvergreenGrass", BaseName = "Placeable_Cropplot_Grass", Display = "Evergreen grass plot", Tint = new Color(0.35f, 1f, 0.45f), Dark = true,
-					Every = WaterPlot,
+					Every = WaterPlot, AlsoCosts = "CircuitBoard 1, Plastic 10",
 					Description = "A grass plot that waters itself: its grass never goes dry." },
 				new Upgrade { Index = 29493, Name = "DI_BigFridge", BaseName = "Placeable_Fridge", Display = "Big fridge", Tint = new Color(0.6f, 0.85f, 1f), Dark = true,
 					OwnCost = "Plastic 20, MetalIngot 8, Hinge 4, CircuitBoard 2", MenuLike = "Placeable_Storage_Large",
@@ -450,7 +452,7 @@ namespace DynamicIslands.Editor
 					Setup = ComfyBed,
 					Description = "A simple bed with a soft mattress: sleeping in it heals twice as fast and makes you half as hungry and thirsty; you wake up from death with 75% health, food and water." },
 				new Upgrade { Index = 29498, Name = "DI_IronScarecrow", BaseName = "Placeable_Scarecrow", Display = "Iron scarecrow", Tint = new Color(0.7f, 0.8f, 0.95f), Dark = true,
-					Setup = SturdyScarecrow,
+					Setup = SturdyScarecrow, AlsoCosts = "MetalIngot 3",
 					Description = "A simple scarecrow on an iron frame that seagulls can't peck to pieces." },
 			};
 		}
@@ -651,6 +653,20 @@ namespace DynamicIslands.Editor
 
 		#endregion
 
+		/// <summary>An upgrade's AlsoCosts as Raft's items and amounts.</summary>
+		internal static List<KeyValuePair<Item_Base, int>> AlsoCostsOf(Upgrade u)
+		{
+			var all = new List<KeyValuePair<Item_Base, int>>();
+			foreach (string part in (u.AlsoCosts ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+			{
+				string[] w = part.Trim().Split(' ');
+				Item_Base thing = ItemManager.GetItemByName(w[0]);
+				if (thing != null) all.Add(new KeyValuePair<Item_Base, int>(thing, int.Parse(w[1])));
+				else Log(u.Name + ": no item '" + w[0] + "' for its cost");
+			}
+			return all;
+		}
+
 		/// <summary>Once a session, in a world: tells the player which upgrades had to move or are missing (AUDIT 11-09 #8).</summary>
 		static void TellClashes()
 		{
@@ -707,6 +723,12 @@ namespace DynamicIslands.Editor
 			{
 				Item_Base extra = ItemManager.GetItemByName(u.ExtraCostItem);
 				if (extra != null) cost.Add(new CostMultiple(new[] { extra }, u.ExtraCostAmount));
+			}
+			foreach (KeyValuePair<Item_Base, int> also in AlsoCostsOf(u))
+			{
+				int at = cost.FindIndex(c => c.items != null && c.items.Length == 1 && c.items[0] == also.Key);
+				if (at >= 0) cost[at] = new CostMultiple(cost[at].items, cost[at].amount + also.Value);
+				else cost.Add(new CostMultiple(new[] { also.Key }, also.Value));
 			}
 			recipe.NewCost = cost.ToArray();
 			Traverse t = Traverse.Create(recipe);
