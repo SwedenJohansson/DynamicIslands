@@ -266,4 +266,15 @@ step kill|Hyena|3|Deal with the Syndicate's hyenas outside
 quest done=Kett's journal is yours. Its first page: a mesa with a sundial on top - and a call sign, 800 on the Receiver.
 quest reward=Rope*4;Nail*10;Plank*6
 
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# camp
+place TP_FileBox05 - at 40.34 37.00 h=23.993 sit
+# hut
+place Placeable_Cupboard_Small - at -63.23 52.52 h=-9.991 sit yaw=90
+place Placeable_Lantern_Metal - at -63.25 52.76 h=-9.069 sit yaw=272
+place TP_Moontown_Barrel01 - at -63.06 51.59 h=-9.991 sit yaw=180
+place UT_MarketCrateSmall01 - at -63.09 54.41 h=-9.991 sit yaw=90
+place Placeable_FirewoodRack - at -63.08 53.36 h=-9.991 sit yaw=90
+place "Box Small" - at -62.95 50.41 h=-9.991 sit yaw=90
+# --- end of the furniture
 save Marrow Key Museum

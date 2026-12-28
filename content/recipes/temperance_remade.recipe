@@ -389,4 +389,18 @@ clear at -29.3 -24.1 r=1.2 all only=^Loot_
 #     sheets - sloped as rock talus to 10 m under the sea, and rock stood in the waterline at the faces still bare (rocks=),
 #     as on Caisson Yard; a pit or a dive shaft keeps its depth)
 cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# lab
+place TP_LaboratoryMachine_Small03 - at 3.35 18.37 h=9.000 sit yaw=270.6
+place TP_CabinetCharts02 - at 2.19 20.40 h=9.000 sit yaw=180.6
+place MetalTable_01 - at -1.70 18.68 h=9.000 sit yaw=0.6
+place TP_LaboratoryMachine_Small02 - at 1.05 20.27 h=9.000 sit yaw=180.6
+place TP_Shelf02 - at -0.09 20.71 h=9.000 sit yaw=180.6
+place "VG_DecorationPrefabBase_BenchWithSink Variant" - at -3.93 20.34 h=9.000 sit yaw=0.6
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at -5.24 20.76 h=9.000 sit yaw=0.6
+place Balboa_DecorationPrefabBase_ToxicBarrel - at 3.40 17.92 h=9.000 sit yaw=270.6
+place TP_FileBox02 - at -1.44 20.35 h=9.000 sit yaw=180.6
+place "Balboa_DecorationPrefabBase_ElectronicCloset 1" - at -5.97 20.22 h=9.000 sit yaw=180.6
+place "VG_DecorationPrefabBase_BoardWithPapers Variant" - at 1.02 15.26 h=9.900 sit yaw=180.6
+# --- end of the furniture
 save Temperance Remade

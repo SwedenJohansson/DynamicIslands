@@ -485,4 +485,13 @@ prop puffers creature.count=2
 #     sheets - sloped as rock talus to 10 m under the sea, and rock stood in the waterline at the faces still bare (rocks=),
 #     as on Caisson Yard; a pit or a dive shaft keeps its depth)
 cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# bunk
+place BenchTable_01 - at -29.66 -11.97 h=2.197 sit
+place Placeable_Mug - at -29.27 -11.51 h=2.900 sit yaw=271
+place Placeable_OpenBook - at -30.06 -12.31 h=2.900 sit yaw=274
+place "VG_DecorationPrefabBase_Clock Variant" - at -26.09 -12.47 h=3.697 sit yaw=90
+# store
+# engine
+# --- end of the furniture
 save The Fogworks

@@ -478,5 +478,32 @@ clear at 4.20 -47.26 r=0.5 all body only=SmallBoulder2
 clear at 7.73 -44.01 r=0.5 all body only=SmallBoulder2
 
 # ground, plants and leaves out of the rooms and off the bridges
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# office
+place Placeable_Table_Square_Small - at -2.33 25.92 h=15.610 sit yaw=180
+place "VG_DecorationPrefabBase_DeskLamp Variant" - at -2.35 25.92 h=16.225 sit
+place Placeable_Table_Square - at -5.10 21.24 h=15.610 sit yaw=90
+place Placeable_Bookpile - at -5.37 21.22 h=16.347 sit yaw=174
+place Placeable_Mug - at -5.93 20.92 h=16.347 sit yaw=168
+place "VP_DecorationPrefabBase_Bookshelf Filled 1" - at -7.95 25.64 h=15.610 sit yaw=180
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at -2.85 26.41 h=15.610 sit
+place "VG_DecorationPrefabBase_Billy Variant" - at -7.91 18.14 h=15.610 sit yaw=270
+place Placeable_Bookpile_Standing - at -7.65 18.07 h=18.121 sit yaw=99
+place Placeable_Rug_Rectangle - at -5.10 23.49 h=15.610 sit
+place LargePlant2 - at -6.71 25.80 h=15.610 sit yaw=180
+place TP_FileBox01 - at -2.42 17.84 h=15.610 sit yaw=270
+place TP_FileBox02 - at -7.54 18.94 h=15.610 sit yaw=90
+place "VG_DecorationPrefabBase_BoardWithPapers Variant" - at -4.10 17.62 h=16.610 sit yaw=180
+place "VG_DecorationPrefabBase_Clock Variant" - at -2.06 19.99 h=17.110 sit yaw=90
+# store
+place Shelf_Empty_01 - at 23.90 2.33 h=2.260 sit yaw=270.9
+place "VG_DecorationPrefabBase_WorkshopStorage_4 Variant" - at 23.02 -5.39 h=2.260 sit yaw=180.9
+place TP_Moontown_Barrel01 - at 20.13 3.06 h=2.260 sit yaw=180.9
+place "Box Big" - at 23.31 0.66 h=2.260 sit yaw=270.9
+place VP_MovingBox04 - at 23.35 0.66 h=3.314 sit yaw=8.9
+place TP_Moontown_Barrel03 - at 21.80 -5.06 h=2.260 sit yaw=0.9
+place TangaroaBucket - at 22.48 3.19 h=2.260 sit yaw=180.9
+place TangaroaBucket - at 23.69 -3.84 h=2.260 sit yaw=270.9
+# --- end of the furniture
 clearrooms max=2.6
 save Tangaroa Remade

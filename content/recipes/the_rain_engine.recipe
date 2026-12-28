@@ -693,5 +693,18 @@ call treasure x=0 z=0 r=48 n=1 seed=8827
 prop treasure8827 treasure.loot=TitaniumOre*3
 
 # ground, plants and leaves out of the rooms and off the bridges
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# control
+place "Table Office" - at 8.62 -0.66 h=28.047 sit yaw=90
+place Balboa_DecorationPrefabBase_RadioDevice - at 8.65 -0.50 h=28.848 sit yaw=90
+place Placeable_Mug - at 8.86 -1.37 h=28.848 sit yaw=97
+place "VG_DecorationPrefabBase_Clock Variant" - at 10.87 -3.91 h=29.747 sit yaw=180
+place "Table Office" - at 11.37 -1.91 h=28.047 sit
+place "VG_DecorationPrefabBase_OfficeChair Variant" - at 10.95 -2.87 h=28.047 sit yaw=179
+place Balboa_DecorationPrefabBase_RadioDevice - at 11.04 -1.89 h=28.848 sit
+place Placeable_Mug - at 11.30 -1.85 h=29.086 sit yaw=96
+place "VG_DecorationPrefabBase_Clock Variant" - at 6.09 -1.66 h=29.747 sit yaw=270
+place "VG_DecorationPrefabBase_Clock Variant" - at 14.91 0.59 h=29.747 sit yaw=90
+# --- end of the furniture
 clearrooms
 save The Rain Engine

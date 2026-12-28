@@ -416,4 +416,31 @@ clear at 44.77 -35.44 r=0.5 all body only=SmallBoulder2
 #     sheets - sloped as rock talus to 10 m under the sea, and rock stood in the waterline at the faces still bare (rocks=),
 #     as on Caisson Yard; a pit or a dive shaft keeps its depth)
 cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# store
+place TP_Shelf01 - at -19.84 34.85 h=3.587 sit yaw=251.5
+place "VG_DecorationPrefabBase_WorkshopStorage_4 Variant" - at -19.08 32.71 h=3.587 sit yaw=71.5
+place TP_Moontown_TarpCrate01 - at -21.34 35.06 h=3.587 sit yaw=161.5
+place TP_Moontown_Barrel01 - at -32.03 31.83 h=3.587 sit yaw=71.5
+place "Box Big" - at -24.42 34.14 h=3.587 sit yaw=161.5
+place VP_MovingBox04 - at -24.40 34.12 h=4.641 sit yaw=335.5
+place TP_Moontown_Barrel02 - at -25.42 34.06 h=3.587 sit yaw=161.5
+place "Box Small" - at -23.35 34.62 h=3.587 sit yaw=161.5
+place UT_MarketStackBox01 - at -30.16 26.65 h=3.587 sit yaw=71.5
+place TP_Moontown_SealedCrate03 - at -30.59 32.09 h=3.587 sit yaw=161.5
+place TP_Moontown_Barrel01 - at -30.76 28.03 h=3.587 sit yaw=71.5
+place UT_MarketBasket02 - at -29.80 25.45 h=3.587 sit yaw=71.5
+# workshop
+place "VG_DecorationPrefabBase_Workbench Variant" - at 6.77 44.29 h=3.587 sit yaw=71.5
+place "VG_DecorationPrefabBase_WorkshopStorage_1 Variant" - at -5.23 40.56 h=3.587 sit yaw=251.5
+place "VG_DecorationPrefabBase_WorkshopStorage_4 Variant" - at 5.28 44.73 h=3.587 sit yaw=341.5
+place CaravanWorkbench - at 7.24 42.66 h=3.587 sit yaw=251.5
+place TP_FoldingTable_Large - at 2.92 39.58 h=3.587 sit yaw=341.5
+place "VG_DecorationPrefabBase_Tools_Saw2 Variant" - at 3.19 39.25 h=4.516 sit yaw=240.5
+place "VG_DecorationPrefabBase_Tools_Screwdriver Variant" - at 3.67 40.09 h=4.516 sit yaw=64.5
+place TP_Moontown_Barrel01 - at -4.58 39.73 h=3.587 sit yaw=71.5
+place Pallet - at -3.25 41.07 h=3.587 sit yaw=161.5 scale=0.6
+place Placeable_FirewoodRack - at -1.86 41.96 h=3.587 sit yaw=161.5
+place "VG_DecorationPrefabBase_EmergencyGenerator Variant" - at -1.14 42.03 h=3.587 sit yaw=161.5
+# --- end of the furniture
 save Varuna Point Remade

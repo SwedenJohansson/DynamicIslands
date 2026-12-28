@@ -328,4 +328,21 @@ clear at 9.98 39.65 r=1.5 only=BigSharpRock
 
 clear at 30.77 -9.81 r=1.5 only=BigSharpRock
 
+# --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# camp
+# hut
+place Placeable_Cupboard_Medium - at -26.84 8.08 h=12.489 sit yaw=270
+place Placeable_Lantern_Metal - at -26.79 8.32 h=13.903 sit yaw=90
+place TP_Moontown_Barrel01 - at -29.09 7.85 h=12.423 sit yaw=90
+place TangaroaBucket - at -29.21 8.48 h=12.417 sit yaw=90
+# hut
+place Placeable_Cupboard_Medium - at -49.16 61.33 h=-9.991 sit yaw=90
+place Placeable_Lantern_Metal - at -49.11 61.08 h=-8.578 sit yaw=263
+place TP_Moontown_Barrel01 - at -46.93 64.59 h=-9.991 sit yaw=180
+place UT_MarketCrateSmall01 - at -46.91 63.69 h=-9.991 sit yaw=270
+place Placeable_FirewoodRack - at -49.09 62.44 h=-9.991 sit yaw=90
+place Placeable_Cupboard_Small - at -46.77 61.85 h=-9.991 sit yaw=270
+place Placeable_Lantern_Metal - at -46.79 61.86 h=-9.069 sit yaw=359
+place TangaroaBucket - at -48.42 62.29 h=-9.991 sit
+# --- end of the furniture
 save Sunstaff Mesa
