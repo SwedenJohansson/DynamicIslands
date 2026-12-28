@@ -2775,41 +2775,97 @@ place Zone_Trigger below at 2.2 -0.4 y=-2.9 yaw=0
 prop below obj.name=below
 prop below zone.id=below
 prop below zone.radius=2.6
-call lg_box x=6.625 y=1.282 z=-5.185 w=0.04 h=0.04 d=0.04 al=gdice
-call lg_box x=6.625 y=1.263 z=-5.185 w=0.042 h=0.002 d=0.042 al=gsq
-call lg_box x=6.775 y=1.282 z=-5.185 w=0.04 h=0.04 d=0.04 al=gdice
-call lg_box x=6.775 y=1.263 z=-5.185 w=0.042 h=0.002 d=0.042 al=gsq
-call lg_box x=6.625 y=1.282 z=-5.13 w=0.04 h=0.04 d=0.04 al=gdice
-call lg_box x=6.625 y=1.263 z=-5.13 w=0.042 h=0.002 d=0.042 al=gsq
-call lg_box x=6.775 y=1.282 z=-5.13 w=0.04 h=0.04 d=0.04 al=gdice
-call lg_box x=6.775 y=1.263 z=-5.13 w=0.042 h=0.002 d=0.042 al=gsq
-call lg_box x=6.625 y=1.282 z=-5.075 w=0.04 h=0.04 d=0.04 al=gdice
-call lg_box x=6.625 y=1.263 z=-5.075 w=0.042 h=0.002 d=0.042 al=gsq
-call lg_box x=6.775 y=1.282 z=-5.075 w=0.04 h=0.04 d=0.04 al=gdice
-call lg_box x=6.775 y=1.263 z=-5.075 w=0.042 h=0.002 d=0.042 al=gsq
-call lg_box x=6.625 y=1.282 z=-5.02 w=0.04 h=0.04 d=0.04 al=gdice
-call lg_box x=6.625 y=1.263 z=-5.02 w=0.042 h=0.002 d=0.042 al=gsq
-call lg_box x=6.775 y=1.282 z=-5.02 w=0.04 h=0.04 d=0.04 al=gdice
-call lg_box x=6.775 y=1.263 z=-5.02 w=0.042 h=0.002 d=0.042 al=gsq
-call lg_box x=6.625 y=1.282 z=-4.965 w=0.04 h=0.04 d=0.04 al=gdice
-call lg_box x=6.625 y=1.263 z=-4.965 w=0.042 h=0.002 d=0.042 al=gsq
-call lg_box x=6.775 y=1.282 z=-4.965 w=0.04 h=0.04 d=0.04 al=gdice
-call lg_box x=6.775 y=1.263 z=-4.965 w=0.042 h=0.002 d=0.042 al=gsq
-call lg_box x=6.625 y=1.282 z=-4.91 w=0.04 h=0.04 d=0.04 al=gdice
-call lg_box x=6.625 y=1.263 z=-4.91 w=0.042 h=0.002 d=0.042 al=gsq
-call lg_box x=6.775 y=1.282 z=-4.91 w=0.04 h=0.04 d=0.04 al=gdice
-call lg_box x=6.775 y=1.263 z=-4.91 w=0.042 h=0.002 d=0.042 al=gsq
-call lg_box x=6.625 y=1.282 z=-4.855 w=0.04 h=0.04 d=0.04 al=gdice
-call lg_box x=6.625 y=1.263 z=-4.855 w=0.042 h=0.002 d=0.042 al=gsq
-call lg_box x=6.775 y=1.282 z=-4.855 w=0.04 h=0.04 d=0.04 al=gdice
-call lg_box x=6.775 y=1.263 z=-4.855 w=0.042 h=0.002 d=0.042 al=gsq
-prop gdice obj.name=the golden dice
+call lg_box x=6.625 y=1.263 z=-5.185 w=0.012 h=0.002 d=0.032 al=gsq
+call lg_box x=6.625 y=1.273 z=-5.185 w=0.008 h=0.022 d=0.008 al=gdice
+call lg_box x=6.625 y=1.287 z=-5.185 w=0.006 h=0.006 d=0.032 al=gdice
+call lg_box x=6.625 y=1.311 z=-5.185 w=0.006 h=0.006 d=0.032 al=gdice
+call lg_box x=6.625 y=1.299 z=-5.198 w=0.006 h=0.018 d=0.006 al=gdice
+call lg_box x=6.625 y=1.299 z=-5.172 w=0.006 h=0.018 d=0.006 al=gdice
+call lg_box x=6.775 y=1.263 z=-5.185 w=0.012 h=0.002 d=0.032 al=gsq
+call lg_box x=6.775 y=1.273 z=-5.185 w=0.008 h=0.022 d=0.008 al=gdice
+call lg_box x=6.775 y=1.287 z=-5.185 w=0.006 h=0.006 d=0.032 al=gdice
+call lg_box x=6.775 y=1.311 z=-5.185 w=0.006 h=0.006 d=0.032 al=gdice
+call lg_box x=6.775 y=1.299 z=-5.198 w=0.006 h=0.018 d=0.006 al=gdice
+call lg_box x=6.775 y=1.299 z=-5.172 w=0.006 h=0.018 d=0.006 al=gdice
+call lg_box x=6.625 y=1.263 z=-5.13 w=0.012 h=0.002 d=0.032 al=gsq
+call lg_box x=6.625 y=1.273 z=-5.13 w=0.008 h=0.022 d=0.008 al=gdice
+call lg_box x=6.625 y=1.287 z=-5.13 w=0.006 h=0.006 d=0.032 al=gdice
+call lg_box x=6.625 y=1.311 z=-5.13 w=0.006 h=0.006 d=0.032 al=gdice
+call lg_box x=6.625 y=1.299 z=-5.143 w=0.006 h=0.018 d=0.006 al=gdice
+call lg_box x=6.625 y=1.299 z=-5.117 w=0.006 h=0.018 d=0.006 al=gdice
+call lg_box x=6.775 y=1.263 z=-5.13 w=0.012 h=0.002 d=0.032 al=gsq
+call lg_box x=6.775 y=1.273 z=-5.13 w=0.008 h=0.022 d=0.008 al=gdice
+call lg_box x=6.775 y=1.287 z=-5.13 w=0.006 h=0.006 d=0.032 al=gdice
+call lg_box x=6.775 y=1.311 z=-5.13 w=0.006 h=0.006 d=0.032 al=gdice
+call lg_box x=6.775 y=1.299 z=-5.143 w=0.006 h=0.018 d=0.006 al=gdice
+call lg_box x=6.775 y=1.299 z=-5.117 w=0.006 h=0.018 d=0.006 al=gdice
+call lg_box x=6.625 y=1.263 z=-5.075 w=0.012 h=0.002 d=0.032 al=gsq
+call lg_box x=6.625 y=1.273 z=-5.075 w=0.008 h=0.022 d=0.008 al=gdice
+call lg_box x=6.625 y=1.287 z=-5.075 w=0.006 h=0.006 d=0.032 al=gdice
+call lg_box x=6.625 y=1.311 z=-5.075 w=0.006 h=0.006 d=0.032 al=gdice
+call lg_box x=6.625 y=1.299 z=-5.088 w=0.006 h=0.018 d=0.006 al=gdice
+call lg_box x=6.625 y=1.299 z=-5.062 w=0.006 h=0.018 d=0.006 al=gdice
+call lg_box x=6.775 y=1.263 z=-5.075 w=0.012 h=0.002 d=0.032 al=gsq
+call lg_box x=6.775 y=1.273 z=-5.075 w=0.008 h=0.022 d=0.008 al=gdice
+call lg_box x=6.775 y=1.287 z=-5.075 w=0.006 h=0.006 d=0.032 al=gdice
+call lg_box x=6.775 y=1.311 z=-5.075 w=0.006 h=0.006 d=0.032 al=gdice
+call lg_box x=6.775 y=1.299 z=-5.088 w=0.006 h=0.018 d=0.006 al=gdice
+call lg_box x=6.775 y=1.299 z=-5.062 w=0.006 h=0.018 d=0.006 al=gdice
+call lg_box x=6.625 y=1.263 z=-5.02 w=0.012 h=0.002 d=0.032 al=gsq
+call lg_box x=6.625 y=1.273 z=-5.02 w=0.008 h=0.022 d=0.008 al=gdice
+call lg_box x=6.625 y=1.287 z=-5.02 w=0.006 h=0.006 d=0.032 al=gdice
+call lg_box x=6.625 y=1.311 z=-5.02 w=0.006 h=0.006 d=0.032 al=gdice
+call lg_box x=6.625 y=1.299 z=-5.033 w=0.006 h=0.018 d=0.006 al=gdice
+call lg_box x=6.625 y=1.299 z=-5.007 w=0.006 h=0.018 d=0.006 al=gdice
+call lg_box x=6.775 y=1.263 z=-5.02 w=0.012 h=0.002 d=0.032 al=gsq
+call lg_box x=6.775 y=1.273 z=-5.02 w=0.008 h=0.022 d=0.008 al=gdice
+call lg_box x=6.775 y=1.287 z=-5.02 w=0.006 h=0.006 d=0.032 al=gdice
+call lg_box x=6.775 y=1.311 z=-5.02 w=0.006 h=0.006 d=0.032 al=gdice
+call lg_box x=6.775 y=1.299 z=-5.033 w=0.006 h=0.018 d=0.006 al=gdice
+call lg_box x=6.775 y=1.299 z=-5.007 w=0.006 h=0.018 d=0.006 al=gdice
+call lg_box x=6.625 y=1.263 z=-4.965 w=0.012 h=0.002 d=0.032 al=gsq
+call lg_box x=6.625 y=1.273 z=-4.965 w=0.008 h=0.022 d=0.008 al=gdice
+call lg_box x=6.625 y=1.287 z=-4.965 w=0.006 h=0.006 d=0.032 al=gdice
+call lg_box x=6.625 y=1.311 z=-4.965 w=0.006 h=0.006 d=0.032 al=gdice
+call lg_box x=6.625 y=1.299 z=-4.978 w=0.006 h=0.018 d=0.006 al=gdice
+call lg_box x=6.625 y=1.299 z=-4.952 w=0.006 h=0.018 d=0.006 al=gdice
+call lg_box x=6.775 y=1.263 z=-4.965 w=0.012 h=0.002 d=0.032 al=gsq
+call lg_box x=6.775 y=1.273 z=-4.965 w=0.008 h=0.022 d=0.008 al=gdice
+call lg_box x=6.775 y=1.287 z=-4.965 w=0.006 h=0.006 d=0.032 al=gdice
+call lg_box x=6.775 y=1.311 z=-4.965 w=0.006 h=0.006 d=0.032 al=gdice
+call lg_box x=6.775 y=1.299 z=-4.978 w=0.006 h=0.018 d=0.006 al=gdice
+call lg_box x=6.775 y=1.299 z=-4.952 w=0.006 h=0.018 d=0.006 al=gdice
+call lg_box x=6.625 y=1.263 z=-4.91 w=0.012 h=0.002 d=0.032 al=gsq
+call lg_box x=6.625 y=1.273 z=-4.91 w=0.008 h=0.022 d=0.008 al=gdice
+call lg_box x=6.625 y=1.287 z=-4.91 w=0.006 h=0.006 d=0.032 al=gdice
+call lg_box x=6.625 y=1.311 z=-4.91 w=0.006 h=0.006 d=0.032 al=gdice
+call lg_box x=6.625 y=1.299 z=-4.923 w=0.006 h=0.018 d=0.006 al=gdice
+call lg_box x=6.625 y=1.299 z=-4.897 w=0.006 h=0.018 d=0.006 al=gdice
+call lg_box x=6.775 y=1.263 z=-4.91 w=0.012 h=0.002 d=0.032 al=gsq
+call lg_box x=6.775 y=1.273 z=-4.91 w=0.008 h=0.022 d=0.008 al=gdice
+call lg_box x=6.775 y=1.287 z=-4.91 w=0.006 h=0.006 d=0.032 al=gdice
+call lg_box x=6.775 y=1.311 z=-4.91 w=0.006 h=0.006 d=0.032 al=gdice
+call lg_box x=6.775 y=1.299 z=-4.923 w=0.006 h=0.018 d=0.006 al=gdice
+call lg_box x=6.775 y=1.299 z=-4.897 w=0.006 h=0.018 d=0.006 al=gdice
+call lg_box x=6.625 y=1.263 z=-4.855 w=0.012 h=0.002 d=0.032 al=gsq
+call lg_box x=6.625 y=1.273 z=-4.855 w=0.008 h=0.022 d=0.008 al=gdice
+call lg_box x=6.625 y=1.287 z=-4.855 w=0.006 h=0.006 d=0.032 al=gdice
+call lg_box x=6.625 y=1.311 z=-4.855 w=0.006 h=0.006 d=0.032 al=gdice
+call lg_box x=6.625 y=1.299 z=-4.868 w=0.006 h=0.018 d=0.006 al=gdice
+call lg_box x=6.625 y=1.299 z=-4.842 w=0.006 h=0.018 d=0.006 al=gdice
+call lg_box x=6.775 y=1.263 z=-4.855 w=0.012 h=0.002 d=0.032 al=gsq
+call lg_box x=6.775 y=1.273 z=-4.855 w=0.008 h=0.022 d=0.008 al=gdice
+call lg_box x=6.775 y=1.287 z=-4.855 w=0.006 h=0.006 d=0.032 al=gdice
+call lg_box x=6.775 y=1.311 z=-4.855 w=0.006 h=0.006 d=0.032 al=gdice
+call lg_box x=6.775 y=1.299 z=-4.868 w=0.006 h=0.018 d=0.006 al=gdice
+call lg_box x=6.775 y=1.299 z=-4.842 w=0.006 h=0.018 d=0.006 al=gdice
+prop gdice obj.name=the golden keys
 prop gdice beh.hidden=1
 prop gdice col.mode=none
 prop sp14 beh.use=Look at the empty place
-prop sp14 if.use=take|story:lgdie|14
-prop sp14 on.use=signal||dice14\nshow|the golden dice\nsound||event:/exploring/utopia/wood_putdown\nmessage||They fit. The last one goes down with a small click, and something under the floor answers, a long way down.\nwait|2\nlight|group:below|on\nplaysound||event:/exploring/obstacles/tangaroa/baydoor_slide|0.5|once|near\nopen|board 1\nwait|0.3\nopen|board 2\nwait|0.3\nopen|board 3\nwait|0.3\nopen|board 4\nwait|0.3\nopen|board 5\nwait|0.3\nopen|board 6\nwait|0.3\nopen|board 7\nwait|0.3\nopen|board 8\nwait|0.3\nopen|board 9\nwait|0.3\nopen|board 10\nwait|0.3\nopen|board 11\nwait|0.3\nopen|board 12\nwait|0.3\nopen|board 13\nwait|0.3\nopen|board 14\nwait|0.3
-prop sp14 else.use=message||Nothing stands here yet. An old brass plate has been let into the wood, all the same, with fourteen small square hollows in it. Each of them would hold something about as large as a sugar lump.
+prop sp14 if.use=take|story:lgkey14|14
+prop sp14 on.use=signal||dice14\nshow|the golden keys\nsound||event:/exploring/utopia/wood_putdown\nmessage||They fit. The last one turns with a small click, and something under the floor answers, a long way down.\nwait|2\nlight|group:below|on\nplaysound||event:/exploring/obstacles/tangaroa/baydoor_slide|0.5|once|near\nopen|board 1\nwait|0.3\nopen|board 2\nwait|0.3\nopen|board 3\nwait|0.3\nopen|board 4\nwait|0.3\nopen|board 5\nwait|0.3\nopen|board 6\nwait|0.3\nopen|board 7\nwait|0.3\nopen|board 8\nwait|0.3\nopen|board 9\nwait|0.3\nopen|board 10\nwait|0.3\nopen|board 11\nwait|0.3\nopen|board 12\nwait|0.3\nopen|board 13\nwait|0.3\nopen|board 14\nwait|0.3
+prop sp14 else.use=message||Nothing stands here yet. An old brass plate has been let into the wood, all the same, with fourteen small keyholes in it, in two rows. Not one of them has its key.
 place Story_Islander h_wren at 1.6 5.1 y=0.3 yaw=180
 prop h_wren obj.name=hid Wren
 prop h_wren islander.character=Maya
@@ -4237,40 +4293,48 @@ place Placeable_Clock_Basic - at -74.35 41.53 h=-9.050 sit yaw=30
 place Placeable_Wardrobe - at -71.68 42.25 h=-9.050 sit yaw=210
 place Placeable_ToyRobot - at -71.20 39.80 h=-9.050 sit yaw=320
 # --- end interiors ---
-# --- the golden die (dice.py) ---
+# --- the golden key (dice.py) ---
 push at -19.05 -13.1 h=7.5 yaw=24
-call lg_box x=0 y=0.12 z=0 w=0.24 h=0.24 d=0.24 al=gdie
-call lg_disc x=0.000 y=0.241 z=0.000 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
-call lg_disc x=-0.062 y=0.241 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
-call lg_disc x=0.062 y=0.241 z=0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
-call lg_disc x=-0.062 y=0.241 z=0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
-call lg_disc x=0.062 y=0.241 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
-call lg_disc x=0.000 y=0.120 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
-call lg_disc x=0.000 y=0.120 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
-call lg_disc x=-0.062 y=0.058 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
-call lg_disc x=-0.062 y=0.182 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
-call lg_disc x=0.062 y=0.182 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
-call lg_disc x=0.062 y=0.058 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
-call lg_disc x=0.121 y=0.058 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
-call lg_disc x=-0.121 y=0.182 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
-call lg_disc x=0.121 y=0.182 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
-call lg_disc x=-0.121 y=0.058 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+call lg_box x=0.0000 y=0.0400 z=0.0000 w=0.3 h=0.16 d=0.2 al=gdiep
+call lg_box x=0.0000 y=0.0400 z=0.0000 w=0.303 h=0.16599999999999998 d=0.014 al=gdies
+call lg_box x=0.0200 y=0.0400 z=0.0000 w=0.014 h=0.16449999999999998 d=0.203 al=gdies
+call lg_box x=-0.0650 y=0.1360 z=0.0000 w=0.036 h=0.028 d=0.022 al=gdie yaw=90
+call lg_box x=-0.0745 y=0.1360 z=0.0294 w=0.036 h=0.028 d=0.022 al=gdie yaw=54
+call lg_box x=-0.0995 y=0.1360 z=0.0476 w=0.036 h=0.028 d=0.022 al=gdie yaw=18
+call lg_box x=-0.1305 y=0.1360 z=0.0476 w=0.036 h=0.028 d=0.022 al=gdie yaw=-18
+call lg_box x=-0.1555 y=0.1360 z=0.0294 w=0.036 h=0.028 d=0.022 al=gdie yaw=-54
+call lg_box x=-0.1650 y=0.1360 z=0.0000 w=0.036 h=0.028 d=0.022 al=gdie yaw=-90
+call lg_box x=-0.1555 y=0.1360 z=-0.0294 w=0.036 h=0.028 d=0.022 al=gdie yaw=-126
+call lg_box x=-0.1305 y=0.1360 z=-0.0476 w=0.036 h=0.028 d=0.022 al=gdie yaw=-162
+call lg_box x=-0.0995 y=0.1360 z=-0.0476 w=0.036 h=0.028 d=0.022 al=gdie yaw=-198
+call lg_box x=-0.0745 y=0.1360 z=-0.0294 w=0.036 h=0.028 d=0.022 al=gdie yaw=-234
+call lg_box x=-0.0520 y=0.1360 z=0.0000 w=0.014 h=0.036 d=0.044 al=gdie
+call lg_box x=0.0580 y=0.1360 z=0.0000 w=0.22 h=0.024 d=0.024 al=gdie
+call lg_box x=-0.0300 y=0.1360 z=0.0000 w=0.01 h=0.032 d=0.036 al=gdie
+call lg_box x=0.1520 y=0.1360 z=0.0340 w=0.022 h=0.022 d=0.052 al=gdie
+call lg_box x=0.1120 y=0.1360 z=0.0280 w=0.022 h=0.022 d=0.04 al=gdie
+call lg_box x=0.1320 y=0.1360 z=0.0200 w=0.03 h=0.022 d=0.02 al=gdie
 place Story_Light gdiel at 0 0 y=0.6
 prop gdiel light.bare=1
 pop
 call lg_paint al=gdie c=#f2b81e
-call lg_paint al=gdiep c=#5a3208
+call lg_paint al=gdiep c=#a77d4c
+call lg_paint al=gdies c=#efe4c8
 prop gdiel light.power=0.4
 prop gdiel light.on=1
-prop gdie obj.name=golden die
-prop gdiep obj.name=golden die
-prop gdiel obj.name=golden die
-prop gdiep col.mode=none
-prop gdie beh.use=Pick up the golden die
+prop gdie obj.name=golden key
+prop gdiep obj.name=golden key
+prop gdies obj.name=golden key
+prop gdiel obj.name=golden key
+prop gdies col.mode=none
+prop gdie beh.use=Pick up the golden key
 prop gdie if.use=!signal|gdie
-prop gdie on.use=signal||gdie\nhide|golden die\ngive||story:lgdie*1\nsound||event:/ui/click\njournal|Golden Die, XXI|Twenty-one. This one isn't a present, it is a key. All of them are. Somebody will have kept a place for them.\nwait|2.5\nmessage||It is wrapped in a twist of brown paper with XXI on it. Inside the paper it says: "Twenty-one. This one isn't a present, it is a key. All of them are. Somebody will have kept a place for them."
-story lgdie|Golden die|TradeToken|A small golden die, wrapped in brown paper. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
-# --- end golden die ---
+prop gdie on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||event:/ui/click\njournal|Golden Key, XXI|Twenty-one. This one isn't a present. None of them were. They all belong to one lock, and somebody will have kept a place for them.\nwait|2.5\nmessage||A twist of brown paper is tied to it, with XXI on the outside. Inside the paper it says: "Twenty-one. This one isn't a present. None of them were. They all belong to one lock, and somebody will have kept a place for them."
+prop gdiep beh.use=Pick up the golden key
+prop gdiep if.use=!signal|gdie
+prop gdiep on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||event:/ui/click\njournal|Golden Key, XXI|Twenty-one. This one isn't a present. None of them were. They all belong to one lock, and somebody will have kept a place for them.\nwait|2.5\nmessage||A twist of brown paper is tied to it, with XXI on the outside. Inside the paper it says: "Twenty-one. This one isn't a present. None of them were. They all belong to one lock, and somebody will have kept a place for them."
+story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
+# --- end golden key ---
 # --- the new animals (pets.py) ---
 place Creature_Dog petdog at -3.0 -11.0 ground yaw=40
 place Creature_Cat petcat at -4.8 -12.9 ground yaw=40

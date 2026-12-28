@@ -3230,7 +3230,7 @@ prop g_wreno obj.name=Wren at the Oak
 prop g_wreno islander.character=Maya
 prop g_wreno islander.pose=stand
 prop g_wreno beh.hidden=1
-prop g_wreno talk.text="He hid it where he had been happiest," says Wren, and holds on to the rope. "And Grandad looked everywhere else. For sixty years. He even wrote it on a DIE."\n---\n"Go on up. I'll see to it that he gets there."
+prop g_wreno talk.text="He hid it where he had been happiest," says Wren, and holds on to the rope. "And Grandad looked everywhere else. For sixty years. He even wrote it down, and tied it to a KEY."\n---\n"Go on up. I'll see to it that he gets there."
 pop
 push at 0 12 h=9 yaw=0
 place Story_Islander g_sig at 3.35 4.55 y=0.3 yaw=200

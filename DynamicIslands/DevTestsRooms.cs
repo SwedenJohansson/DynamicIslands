@@ -22,7 +22,7 @@ namespace DynamicIslands
 		const float RoomUnder = 0.12f;
 		static readonly Regex RoomStray = new Regex(@"^(?!Placeable_|Pickup_Landmark_Loot|PlantationDoor|Flowerpot).*(Tree|Bush|Fern|Palm|Banana|Bamboo|Monstera|Grass|Flower|Boulder|Rock|Cactus|Reed)");
 		static readonly Regex RoomLeaves = new Regex("Bush|Fern|Banana|Monstera|Grass|Flower|Reed");
-		static readonly Regex RoomPart = new Regex(@"^(RT_(Floor|Wall|Fence|Pillar|Stair|Railing|Roof|Crossbeam)|Block_|Zone_|LandmarkLadder|ZiplinePath)");
+		static readonly Regex RoomPart = new Regex(@"^(RT_(Floor|Wall|Fence|Pillar|Stair|Railing|Roof|Crossbeam)|Relay_(Floor|Wall|Roof|Trim|beam|support|stairs|wall)|Block_|Zone_|LandmarkLadder|ZiplinePath)");
 
 		/// <summary>A floor piece with something over it, and its own rectangle (its top is its pivot).</summary>
 		class Plate
@@ -53,10 +53,10 @@ namespace DynamicIslands
 		}
 
 		/// <summary>The rooms' floors, by building: an RT_Floor with another a storey over it, a wooden floor with a roof or floor over
-		/// it and a wall by it; floors at one height beside each other are one room.</summary>
+		/// it and a wall by it, a station house's deck with its roof and walls; floors at one height beside each other are one room.</summary>
 		static List<List<Plate>> RoomPlates(IEnumerable<KeyValuePair<string, Transform>> objects)
 		{
-			List<KeyValuePair<string, Transform>> all = objects.Where(o => o.Key.StartsWith("RT_") || o.Key.StartsWith("Block_")).ToList();
+			List<KeyValuePair<string, Transform>> all = objects.Where(o => o.Key.StartsWith("RT_") || o.Key.StartsWith("Block_") || o.Key.StartsWith("Relay_")).ToList();
 			Func<Transform, Vector2> flat = t => new Vector2(t.position.x, t.position.z);
 			List<Transform> metal = all.Where(o => o.Key == "RT_Floor" && o.Value.up.y > 0.99f).Select(o => o.Value).ToList();
 			List<Transform> walls = all.Where(o => o.Key.Contains("Wall")).Select(o => o.Value).ToList();
@@ -71,6 +71,15 @@ namespace DynamicIslands
 				var plate = new Plate { T = kv.Value, X0 = -0.75f, X1 = 0.75f, Z0 = -0.75f, Z1 = 0.75f };
 				bool roof = over.Any(o => o.y - p.y > 1.7f && o.y - p.y < 4.6f && plate.Outside(o.x, o.z) < 1f) || metal.Any(o => o.position.y - p.y > 1.7f && o.position.y - p.y < 4.6f && new Plate { T = o, X0 = -3.005f, X1 = 0f, Z0 = -3f, Z1 = 0f }.Outside(p.x, p.z) <= 0f);
 				if (roof && walls.Any(w => Mathf.Abs(w.position.y - p.y) < 1f && (flat(w) - new Vector2(p.x, p.z)).magnitude < 5f)) plates.Add(plate);
+			}
+			// (the red station houses, 12-28: Sundown Canyons had a hillside in its hotel; their deck is 3.489 m square before its scale)
+			List<Vector3> relayRoofs = all.Where(o => o.Key == "Relay_Roof_Mid" || o.Key == "Relay_Roof_End").Select(o => o.Value.position).ToList();
+			foreach (KeyValuePair<string, Transform> kv in all)
+			{
+				if (kv.Key != "Relay_Floor_deck" || kv.Value.up.y < 0.99f) continue;
+				var plate = new Plate { T = kv.Value, X0 = -3.489f, X1 = 0f, Z0 = -3.489f, Z1 = 0f }; Vector3 c = plate.Centre;
+				if (relayRoofs.Any(o => o.y - c.y > 2f && o.y - c.y < 7f && (new Vector2(o.x, o.z) - new Vector2(c.x, c.z)).magnitude < 6f)
+					&& all.Any(w => w.Key.StartsWith("Relay_Wall") && Mathf.Abs(w.Value.position.y - c.y) < 1f && (flat(w.Value) - new Vector2(c.x, c.z)).magnitude < 5f)) plates.Add(plate);
 			}
 			var houses = new List<List<Plate>>();
 			var free = new List<Plate>(plates);

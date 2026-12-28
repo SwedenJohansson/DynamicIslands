@@ -368,4 +368,5 @@ place Regular_Chair - at 59.15 -39.96 h=-13.983 sit yaw=180
 place TP_Moontown_Barrel02 - at 59.08 -40.84 h=-13.983 sit yaw=270
 place Painting_05 - at 57.30 -39.10 h=-12.783 sit
 # --- end of the furniture
+clearrooms
 save Scrapyard Haven

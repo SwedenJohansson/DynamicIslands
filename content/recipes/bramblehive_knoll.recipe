@@ -212,4 +212,5 @@ step open|Bee-mother's chest|1|Set the mead in the bee-mother's chest, the way B
 quest done=The first mead is in the bee-mother's chest and the hill hums a little louder. Bram's custom holds for another year.
 quest reward=Jar_Honey*2;Rope*3;Plank*6
 
+clearrooms
 save Bramblehive Knoll

@@ -386,4 +386,5 @@ place Placeable_Cupboard_Small - at -0.98 67.24 h=23.989 sit yaw=180
 place Placeable_Lantern_Metal - at -1.15 67.23 h=24.911 sit yaw=358
 place UT_MarketBasket01 - at 0.99 65.15 h=23.996 sit yaw=270
 # --- end of the furniture
+clearrooms
 save Radio Tower Remade

@@ -1076,4 +1076,5 @@ place BigBoulder4_Low - at 8 -64.6 h=0 rot=0,0,0 sx=0.6 sy=1.68 sz=1.2
 place BigBoulder4_Low - at 0.8 -86.4 h=0.65 rot=0,0,0 sx=0.8 sy=1.83 sz=1.2
 place BigBoulder4_Low - at 4.6 -88.3 h=0 rot=0,0,0 sx=0.55 sy=1.68 sz=1
 cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low walls=5,-75,15
+clearrooms
 save Sundown Canyons

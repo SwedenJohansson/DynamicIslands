@@ -696,4 +696,5 @@ place SmallBoulder3 - at -39.3 -19.9 h=3.0 sit centred sx=0.5 sy=0.5 sz=1.6
 #     length; kept, harmless. A slab between the spot and Deco2's back, 2.8 x 0.9 m, foot 3.9 m, top 7.3 m: wholly between the
 #     check's 1.5 m rows (z -22.66 and -21.16, 0.3 m clear of each), so no place to stand on it; the looks meet its face)
 place SmallBoulder3 - at -39.5 -21.9 h=3.9 sit centred sx=0.8 sy=0.77 sz=0.25
+clearrooms
 save Ironreef Caverns

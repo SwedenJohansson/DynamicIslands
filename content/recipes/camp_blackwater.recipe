@@ -508,4 +508,5 @@ quest reward=Plank*8;Rope*4;Raw_Salmon*3
 
 # (12-24: the generator's bamboo, its ground cut away under it by the den and the shore: it stood in the air)
 clear at 5.9 -66 r=1.2 all only=^Bamboo_1
+clearrooms max=3
 save Camp Blackwater

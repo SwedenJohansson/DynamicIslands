@@ -2438,40 +2438,48 @@ prop stowbox loot.refill=0
 place Note_Sign stowsign at -70 -42 ground yaw=350 sit
 note stowsign One Passenger Too Many | She had one more on board than the list says. It came along under the keel, all the way from the deep, and it stayed when the ship did.\n\nStraight out from this sign, down on the flat sand beside her. The purser's trunk lies there too.\n\nIt BITES when you are in front of it. It WHIPS its tail when you are behind it. When it swims a ring round you, get OUT of the ring before it closes.\n\nOnly go if you want the trunk. Nobody on the list is waiting down there.
 # --- end monsters ---
-# --- the golden die (dice.py) ---
+# --- the golden key (dice.py) ---
 push at 68.5 12.0 h=2.74 yaw=24
-call lg_box x=0 y=0.12 z=0 w=0.24 h=0.24 d=0.24 al=gdie
-call lg_disc x=0.000 y=0.241 z=0.000 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
-call lg_disc x=-0.062 y=0.241 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
-call lg_disc x=0.062 y=0.241 z=0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
-call lg_disc x=-0.062 y=0.241 z=0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
-call lg_disc x=0.062 y=0.241 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=0 yaw=0
-call lg_disc x=0.000 y=0.120 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
-call lg_disc x=0.000 y=0.120 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
-call lg_disc x=-0.062 y=0.058 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
-call lg_disc x=-0.062 y=0.182 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
-call lg_disc x=0.062 y=0.182 z=-0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
-call lg_disc x=0.062 y=0.058 z=0.121 d=0.046 t=0.008 al=gdiep tilt=90 yaw=0
-call lg_disc x=0.121 y=0.058 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
-call lg_disc x=-0.121 y=0.182 z=-0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
-call lg_disc x=0.121 y=0.182 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
-call lg_disc x=-0.121 y=0.058 z=0.062 d=0.046 t=0.008 al=gdiep tilt=90 yaw=90
+call lg_box x=0.0000 y=0.0400 z=0.0000 w=0.3 h=0.16 d=0.2 al=gdiep
+call lg_box x=0.0000 y=0.0400 z=0.0000 w=0.303 h=0.16599999999999998 d=0.014 al=gdies
+call lg_box x=0.0200 y=0.0400 z=0.0000 w=0.014 h=0.16449999999999998 d=0.203 al=gdies
+call lg_box x=-0.0650 y=0.1360 z=0.0000 w=0.036 h=0.028 d=0.022 al=gdie yaw=90
+call lg_box x=-0.0745 y=0.1360 z=0.0294 w=0.036 h=0.028 d=0.022 al=gdie yaw=54
+call lg_box x=-0.0995 y=0.1360 z=0.0476 w=0.036 h=0.028 d=0.022 al=gdie yaw=18
+call lg_box x=-0.1305 y=0.1360 z=0.0476 w=0.036 h=0.028 d=0.022 al=gdie yaw=-18
+call lg_box x=-0.1555 y=0.1360 z=0.0294 w=0.036 h=0.028 d=0.022 al=gdie yaw=-54
+call lg_box x=-0.1650 y=0.1360 z=0.0000 w=0.036 h=0.028 d=0.022 al=gdie yaw=-90
+call lg_box x=-0.1555 y=0.1360 z=-0.0294 w=0.036 h=0.028 d=0.022 al=gdie yaw=-126
+call lg_box x=-0.1305 y=0.1360 z=-0.0476 w=0.036 h=0.028 d=0.022 al=gdie yaw=-162
+call lg_box x=-0.0995 y=0.1360 z=-0.0476 w=0.036 h=0.028 d=0.022 al=gdie yaw=-198
+call lg_box x=-0.0745 y=0.1360 z=-0.0294 w=0.036 h=0.028 d=0.022 al=gdie yaw=-234
+call lg_box x=-0.0520 y=0.1360 z=0.0000 w=0.014 h=0.036 d=0.044 al=gdie
+call lg_box x=0.0580 y=0.1360 z=0.0000 w=0.22 h=0.024 d=0.024 al=gdie
+call lg_box x=-0.0300 y=0.1360 z=0.0000 w=0.01 h=0.032 d=0.036 al=gdie
+call lg_box x=0.1520 y=0.1360 z=0.0340 w=0.022 h=0.022 d=0.052 al=gdie
+call lg_box x=0.1120 y=0.1360 z=0.0280 w=0.022 h=0.022 d=0.04 al=gdie
+call lg_box x=0.1320 y=0.1360 z=0.0200 w=0.03 h=0.022 d=0.02 al=gdie
 place Story_Light gdiel at 0 0 y=0.6
 prop gdiel light.bare=1
 pop
 call lg_paint al=gdie c=#f2b81e
-call lg_paint al=gdiep c=#5a3208
+call lg_paint al=gdiep c=#a77d4c
+call lg_paint al=gdies c=#efe4c8
 prop gdiel light.power=0.4
 prop gdiel light.on=1
-prop gdie obj.name=golden die
-prop gdiep obj.name=golden die
-prop gdiel obj.name=golden die
-prop gdiep col.mode=none
-prop gdie beh.use=Pick up the golden die
+prop gdie obj.name=golden key
+prop gdiep obj.name=golden key
+prop gdies obj.name=golden key
+prop gdiel obj.name=golden key
+prop gdies col.mode=none
+prop gdie beh.use=Pick up the golden key
 prop gdie if.use=!signal|gdie
-prop gdie on.use=signal||gdie\nhide|golden die\ngive||story:lgdie*1\nsound||event:/ui/click\njournal|Golden Die, X|Ten. Now you have used up all your fingers. From here on you will have to count on other people.\nwait|2.5\nmessage||It is wrapped in a twist of brown paper with X on it. Inside the paper it says: "Ten. Now you have used up all your fingers. From here on you will have to count on other people."
-story lgdie|Golden die|TradeToken|A small golden die, wrapped in brown paper. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
-# --- end golden die ---
+prop gdie on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||event:/ui/click\njournal|Golden Key, X|Ten. Now you have used up all your fingers. From here on you will have to count on other people.\nwait|2.5\nmessage||A twist of brown paper is tied to it, with X on the outside. Inside the paper it says: "Ten. Now you have used up all your fingers. From here on you will have to count on other people."
+prop gdiep beh.use=Pick up the golden key
+prop gdiep if.use=!signal|gdie
+prop gdiep on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||event:/ui/click\njournal|Golden Key, X|Ten. Now you have used up all your fingers. From here on you will have to count on other people.\nwait|2.5\nmessage||A twist of brown paper is tied to it, with X on the outside. Inside the paper it says: "Ten. Now you have used up all your fingers. From here on you will have to count on other people."
+story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Long Game hides one.|of=14
+# --- end golden key ---
 # --- the new animals (pets.py) ---
 place Creature_Cat petcat at 29.0 -45.0 ground yaw=40
 place Creature_Cat petcat at 29.0 13.0 ground yaw=150

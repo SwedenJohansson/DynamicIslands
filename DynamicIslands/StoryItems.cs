@@ -23,7 +23,7 @@ namespace DynamicIslands.Editor
 		/// </summary>
 		public string RaftItem = "";
 		const string RaftField = "raft=", SetField = "of=";
-		/// <summary>12-27: one of a set found all over the story ("of=14": every island hides one of the fourteen golden dice):
+		/// <summary>12-27: one of a set found all over the story ("of=14": every island hides one of the fourteen golden keys):
 		/// finding one says "5 of 14", and once one is found the quest book's page of every island says whether its own is. 0: not one of a set.</summary>
 		public int Of;
 

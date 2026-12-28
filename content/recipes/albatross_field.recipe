@@ -539,4 +539,5 @@ cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
 # (q1.16/q1.17). Boulders off the way in.)
 clear from 15 -70 to 15 -60 r=3.5 all body only=^(SmallBoulder|BigBoulder)
 
+clearrooms
 save Albatross Field

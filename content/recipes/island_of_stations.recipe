@@ -631,4 +631,5 @@ prop treasure8810 treasure.loot=TitaniumOre*3
 # SILVER 10-26 ground fixes: rocks the new terrain left floating (or buried) taken away, each by its spot and name
 clear at 27.6 39.3 r=1.5 all only=^SmallRock_01
 
+clearrooms
 save The Island of Stations
