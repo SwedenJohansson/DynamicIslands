@@ -106,8 +106,10 @@ walk -9 19 to -15 32 to -13 46 to -6 58 to 4 62 to 8 55
 walk 8 55 to 8 44 to 7 39
 read Who Set Off the Rocket
 wait 1
+expect step 15
 use bowlever
 wait 14
+expect step 16
 open Fourteen Birthdays
 wait 1
 expect done
