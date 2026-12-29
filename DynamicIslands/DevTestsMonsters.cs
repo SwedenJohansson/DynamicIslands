@@ -283,6 +283,10 @@ namespace DynamicIslands
 				Vector3 home = b.Brain.Home - b.transform.position; home.y = 0f;
 				return home.magnitude > 8f ? b.transform.position + home.normalized * far : MonsterNear(b, far, 0f);
 			}
+			// (a ghost has no agent, but walls all the same: only a place it can see, nearer by if there is none - the stand-in stood behind a wall, 12-29)
+			if (b.Ai.GetComponentInChildren<UnityEngine.AI.NavMeshAgent>() == null)
+				foreach (float r in new[] { far, far * 0.6f, 1.6f }) foreach (float a in new[] { 0f, 30f, -30f, 60f, -60f, 90f, -90f, 130f, -130f, 180f })
+				{ Vector3 p = MonsterNear(b, r, a); if (Helper.HasClearVision(b.Middle, p + Vector3.up * 0.9f, LayerMasks.MASK_Obstruction, r)) return p; }
 			foreach (float a in new[] { 0f, 30f, -30f, 60f, -60f, 90f, -90f, 130f, -130f, 180f })
 			{
 				Vector3 p = MonsterNear(b, far, a); UnityEngine.AI.NavMeshHit h; UnityEngine.AI.NavMeshAgent g = b.Ai.GetComponentInChildren<UnityEngine.AI.NavMeshAgent>(); if (g == null) return p;

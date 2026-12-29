@@ -84,6 +84,7 @@ namespace DynamicIslands
 				{
 					MonsterBody b = aim ?? king; float far = b.HitBoxDistance(me.CameraTransform.position); Vector3 look = b.Middle; LookAt(me, look);
 					if (far > range * 0.85f) go = Flat(b.transform.position - at).normalized;
+					else if (now - swing > 12f && now - stuckAt < 0.1f && !b.HitBoxesAreOn) { swing = now; Log("  fight: " + b.Kind.Label + " out of sight for 12 s, a place that sees it"); MonsterStand(me, b, MonsterOpen(b, 4f)); }
 					else if (now - swing > FightSwing && b != king && b.HitBoxesAreOn) { swing = now; host.DamageEntity(b.Ai.networkEntity, b.transform, dmg, b.Middle, Vector3.up, EntityType.Player); blows++; }
 				}
 				// (against a wall or in a corner: round it, a longer way each time, and after five tries over it - a player jumps, or walks round)
