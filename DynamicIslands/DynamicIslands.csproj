@@ -305,8 +305,11 @@
     <Compile Include="OreForces.cs" />
     <Compile Include="OreFinds.cs" />
     <Compile Include="OreWorn.cs" />
+    <Compile Include="OreTools.cs" />
+    <Compile Include="CraftRows.cs" />
     <Compile Include="OreHand.cs" />
     <Compile Include="DevTestsOres.cs" />
+    <Compile Include="DevTestsOreTools.cs" />
     <Compile Include="PetSkills.cs" />
     <Compile Include="ChessGames.cs" />
     <Compile Include="ChessWindow.cs" />

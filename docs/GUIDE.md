@@ -4898,6 +4898,23 @@ needs one. Take one down and it keeps what it had.
 | | **Raft figurehead** | sharks bite the raft only half as often | 20 bites an emerald |
 | | **Sea king's trident** | as strong as a titanium sword, reaches further, and hits what lives in the sea half as hard again | 300 hits |
 
+**The deep-sea tools** are Raft's own tools made of a rare ore, the step after titanium. In the crafting menu each stands in the row of the tool it
+comes from, and they wear out like every tool.
+
+| Made of | Tool | Better in | Lasts |
+|---|---|---|---|
+| Star iron | **Star iron hook** | pulls in and picks up faster than any other hook | 3 times a titanium hook |
+| | **Star iron axe** | every fourth chop at a tree gives one thing more; takes building pieces apart twice as fast | 3 times a titanium axe |
+| Obsidian | **Obsidian machete** | hits three quarters harder than a machete | only 0.6 times a machete: it is glass |
+| Black pearl | **Pearl flippers** | more than twice the extra speed of flippers | 2 times flippers |
+| | **Pearl air tank** | your air lasts more than twice as long as with an oxygen bottle | 2 times an oxygen bottle |
+| Moonstone | **Moonstone head light** | a far, pale blue light without a battery; wears out only at night | 3 times a head light |
+| | **Moonstone shovel** | while you hold it, treasure buried within 10 m glows through the ground | 2 times a shovel |
+| Emerald | **Emerald fishing rod** | fish bite sooner and rare ones come more often; an emerald lure adds to it | 2 times a metal rod |
+| | **Emerald detector** | beeps twice as often and, within 25 m, says what is buried and how far away | 2 times a metal detector |
+| Amber | **Amber shears** | every second time you get one more wool | 2 times shears |
+| | **Amber net launcher** | shoots its net much further and is ready again sooner | 2 times a net launcher |
+
 - **Playing together:** everybody finds the same ores in the same places, and what one takes is gone for all. The nearest working thing helps
   everybody on the raft.
 - **Without them:** the extra option **No rare ores** ([9.4](#94-extra-options)) leaves them out of a world. What somebody already has keeps working.

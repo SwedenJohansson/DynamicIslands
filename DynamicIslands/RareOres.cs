@@ -18,7 +18,7 @@ namespace DynamicIslands.Editor
 	/// </summary>
 	public static class RareOres
 	{
-		public const int FirstIndex = 29300, Count = 37;
+		public const int FirstIndex = 29300, Count = 48;
 		public const string Pearl = "DI_BlackPearl", Amber = "DI_Amber";
 
 		/// <summary>What a placed thing runs on: a full load of it is <see cref="Full"/> (days, nights, repairs, bites...), which one Ore gives.</summary>
@@ -96,6 +96,14 @@ namespace DynamicIslands.Editor
 			Upgrade u = Made(i, name, Trophies.BaseName, display, model, cost, menu, makes, text); u.PrefabSetup = go => OreBlock.Stand(go, name, box); return u;
 		}
 
+		/// <summary>One of Raft's own tools made of an ore (OreTools): in its row of the crafting menu, with a whole model of its own (UpgradeSculptSpecs); uses = times Raft's.</summary>
+		static Upgrade Tool(int i, string name, string from, string display, string cost, CraftingCategory menu, float uses, string text, Action<GameObject> held)
+		{
+			Upgrade u = It(i, name, from, display, null, text); u.OwnCost = cost; u.Held = held; u.Sculpted = true; u.UsesTimes = uses;
+			u.Finish = item => { Item_Base like = ItemManager.GetItemByName(from); ItemInstance_Recipe b = like != null ? like.settings_recipe : null; /* (u.Base is set only later) */ string row = b != null ? b.SubCategory : ""; int order = b != null ? b.SubCategoryOrder : 0; Menu(item, b != null ? b.CraftingCategory : menu, 1); Traverse r = Traverse.Create(item.settings_recipe); r.Field("subCategory").SetValue(row ?? ""); r.Field("subCatergoryOrder").SetValue(order + 50); };
+			return u;
+		}
+
 		static List<Upgrade> Defs()
 		{
 			const CraftingCategory Tools = CraftingCategory.Tools, Other = CraftingCategory.Other, Decor = CraftingCategory.Decorations, Way = CraftingCategory.Navigation, Arms = CraftingCategory.Weapons;
@@ -140,6 +148,19 @@ namespace DynamicIslands.Editor
 			l.Add(Worn(34, "DI_ClearGoggles", "Clear-sight goggles", "OreGoggles", EquipSlotType.Head, "DI_Moonstone 2, DI_BlackPearl 1, Glass 2, Leather 1", 1200, "You see much further under water, by day and by night. They wear out under water."));
 			l.Add(Placed(35, "DI_RaftFigurehead", "Raft figurehead", "OreFigurehead", new Vector3(0.7f, 1.6f, 1.1f), "DI_Emerald 2, DI_Obsidian 2, Plank 12", Decor, 1, "A dragon for the front of the raft. Sharks bite the raft only half as often. After 20 bites it kept away it needs another emerald."));
 			u = Made(36, "DI_SeaTrident", "Spear_Scrap", "Sea king's trident", "OreTrident", "DI_StarIronIngot 2, DI_BlackPearl 1, TitaniumIngot 2, Leather 2", Arms, 1, "Hits as hard as a titanium sword, from further away, and half as hard again at anything that lives in the sea."); u.Uses = 300; u.Held = OreHand.Trident; l.Add(u);
+			// (the deep-sea tools, 12-29: Raft's own tool with another look and one thing better - OreTools.cs)
+			const CraftingCategory Gears = CraftingCategory.Equipment;
+			l.Add(Tool(37, OreTools.Hook, "Hook_Titanium", "Star iron hook", "DI_StarIronIngot 2, TitaniumIngot 2, Plank 4, Rope 4, Bolt 1", Tools, 3f, "A hook of iron from the sky: it pulls in and picks up faster than any other, and lasts three times as long as a titanium hook.", OreTools.HookHeld));
+			l.Add(Tool(38, OreTools.Axe, "Axe_Titanium", "Star iron axe", "DI_StarIronIngot 2, TitaniumIngot 2, Plank 8, Rope 2, Bolt 2", Tools, 3f, "Every fourth chop at a tree gives one thing more. It takes building pieces apart twice as fast and lasts three times as long as a titanium axe.", OreTools.AxeHeld));
+			l.Add(Tool(39, OreTools.Machete, "Machete", "Obsidian machete", "DI_Obsidian 3, MetalIngot 2, Rope 2, Leather 1", Arms, 0.6f, "The sharpest blade there is, but glass: it hits three quarters harder than a machete and breaks sooner.", OreTools.MacheteHeld));
+			u = Tool(40, OreTools.Flippers, "Flipper", "Pearl flippers", "DI_BlackPearl 1, Plastic 12, SeaVine 8, VineGoo 6", Gears, 2f, "They add more than twice the speed that flippers add, and last twice as long.", null); u.Worn = OreTools.FlippersWorn; l.Add(u);
+			u = Tool(41, OreTools.Tank, "OxygenBottle", "Pearl air tank", "DI_BlackPearl 2, CopperIngot 3, Plastic 8, VineGoo 5", Gears, 2f, "The pearl makes your air last more than twice as long as an oxygen bottle does. It lasts twice as long, too.", null); u.Worn = OreTools.TankWorn; l.Add(u);
+			u = Tool(42, OreTools.HeadLight, "HeadLight", "Moonstone head light", "DI_Moonstone 2, CopperIngot 1, Rope 2, Leather 1", Gears, 3f, "Shines far with a pale blue light, without a battery. The stone rests in daylight, so it wears out only at night.", null); u.Wearing = OreTools.MoonLight; l.Add(u);
+			l.Add(Tool(43, OreTools.Shovel, "Shovel", "Moonstone shovel", "DI_Moonstone 1, MetalIngot 2, Plank 6, Bolt 1", Tools, 2f, "Hold it, and treasure buried within 10 m of you glows through the ground.", OreTools.ShovelHeld));
+			l.Add(Tool(44, OreTools.Rod, "FishingRod_Metal", "Emerald fishing rod", "DI_Emerald 1, Plank 4, Rope 8, Bolt 1", Tools, 2f, "Fish see the green stone: they bite sooner, and rare ones come more often. An emerald lure makes it better still.", OreTools.RodHeld));
+			l.Add(Tool(45, OreTools.Detector, "MetalDetector", "Emerald detector", "DI_Emerald 2, CopperIngot 2, CircuitBoard 1, Plank 2", Tools, 2f, "Beeps twice as often, and within 25 m it tells you what is buried and how far away.", OreTools.DetectorHeld));
+			l.Add(Tool(46, OreTools.Shears, "Shear", "Amber shears", "DI_Amber 1, MetalIngot 2, Hinge 1", Tools, 2f, "The warm amber keeps the animal calm: every second time you get twice as much.", o => { }));
+			l.Add(Tool(47, OreTools.NetLauncher, "NetGun", "Amber net launcher", "DI_Amber 2, MetalIngot 2, Plank 4, Rope 2, Bolt 2", Arms, 2f, "Shoots its net much further than the net launcher and is ready again sooner.", OreTools.NetHeld));
 			return l;
 		}
 

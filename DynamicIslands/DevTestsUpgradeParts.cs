@@ -110,7 +110,7 @@ namespace DynamicIslands
 			string dir = Path.Combine(DynamicIslands.assetpath, "geo");
 			Directory.CreateDirectory(dir);
 			int files = 0, bad = 0;
-			foreach (ExtraUpgrades.Upgrade u in ExtraUpgrades.All.Where(x => x.Item != null && x.Base != null && UsMatch(x, filter)))
+			foreach (ExtraUpgrades.Upgrade u in ExtraUpgrades.All.Concat(Cosmetics.All).Concat(MonsterGear.Items.Where(x => x.Worn != null)).Distinct().Where(x => x.Item != null && x.Base != null && UsMatch(x, filter)))
 			{
 				int i = 0;
 				List<KeyValuePair<string, GameObject>> models;
@@ -126,6 +126,9 @@ namespace DynamicIslands
 					catch (Exception e) { bad++; Log("  " + u.Name + " " + kv.Value.name + ": " + e); }
 				}
 			}
+			// (the six characters, for what is worn)
+			if (filter == null) foreach (CharacterModelModifications c in Resources.FindObjectsOfTypeAll<CharacterModelModifications>().Where(x => x != null && !x.gameObject.scene.IsValid()).GroupBy(x => x.name).Select(g => g.First()))
+				try { File.WriteAllText(Path.Combine(dir, "Body_" + UpgradeParts.CleanName(c.gameObject).Replace(' ', '-') + ".txt"), UpDump(null, c.gameObject, dir)); files++; } catch (Exception e) { bad++; Log("  body " + c.name + ": " + e.Message); }
 			if (bad == 0 && files > 0) Log("PASS: upgrade geometry (" + files + " files in " + dir + ")"); else Fail("upgrade geometry: " + bad + " failed, " + files + " files");
 		}
 

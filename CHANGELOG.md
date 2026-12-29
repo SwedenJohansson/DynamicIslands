@@ -13,8 +13,12 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Rare ores from the sea floor** (players): emerald, moonstone, obsidian and star iron lie among the lumps round the islands, black pearls hide in giant clams,
   and a storm stirs up amber. Melt them, research them at Raft's own research table and make 27 new things: a compass that points to chests, a
   harpoon on a line, a horn that calls friends from the sea, a magnet for the raft, an anvil that repairs your tools, spikes and a figurehead against the shark. They wear
-  out or run on their ore, so there is always a reason to dive again. In every world, also old ones; the option **No rare ores** leaves them out
+  out or run on their ore, so there is always a reason to dive again. And eleven **deep-sea tools**, Raft's own tools one step after titanium: a hook and an axe of
+  star iron, a machete of obsidian, flippers and an air tank with black pearls, a head light and a shovel with moonstone, a fishing rod and a metal
+  detector with emeralds, shears and a net launcher with amber. In every world, also old ones; the option **No rare ores** leaves them out
   ([guide 9.9](docs/GUIDE.md#99-rare-ores-from-the-sea-floor)).
+- **A tidier crafting menu** (players): upgraded tools stand in the row of the tool they come from, what the monsters give has a row of its own, and no
+  row gets so long that the recipe beside it leaves the screen.
 - **Animals for your raft** (players and island makers): a dog, a cat, a rabbit, a duck, a parrot, a raccoon, a penguin, an otter, a tortoise and a
   piglet. Catch one with the net launcher or find it in a basket, and it lives on the raft: walks about on its own floor and never falls
   into the sea, eats from a **meat tray**, a **greens tray** or a grass plot, sleeps at night, has young, and helps in its own way. Rest beside

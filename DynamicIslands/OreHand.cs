@@ -151,7 +151,7 @@ namespace DynamicIslands.Editor
 		/// <summary>This machine's player pulls a fish in: with a lure in the bag the best of three draws, out of the better rod's sea.</summary>
 		internal static void Fished(FishingBaitHandler h, ref Item_Base got)
 		{
-			if (drawing) return; Network_Player me = RAPI.GetLocalPlayer(); if (me == null || me.Inventory.GetItemCount("DI_EmeraldLure") <= 0) return; drawing = true; try { Item_Base best = got; for (int i = 0; i < 2; i++) { Item_Base x = h.GetRandomItemFromCurrentBaitPool(true); if (Worth(x) > Worth(best)) best = x; } if (best != got) Rare++; got = best; } finally { drawing = false; } Spend("DI_EmeraldLure");
+			if (drawing) return; Network_Player me = RAPI.GetLocalPlayer(); if (me == null) return; bool lure = me.Inventory.GetItemCount("DI_EmeraldLure") > 0; int draws = (lure ? 2 : 0) + OreTools.RodDraws(me); if (draws == 0) return; drawing = true; try { Item_Base best = got; for (int i = 0; i < draws; i++) { Item_Base x = h.GetRandomItemFromCurrentBaitPool(true); if (Worth(x) > Worth(best)) best = x; } if (best != got) Rare++; got = best; } finally { drawing = false; } if (lure) Spend("DI_EmeraldLure");
 		}
 		internal static int Worth(Item_Base i) { if (i == null) return -2; int k = Array.IndexOf(fish, i.UniqueName); return k >= 0 ? k : ItemKinds(i) ? 3 : -1; }
 		/// <summary>Not a fish of the list but something to eat: another mod's or a new fish of Raft's.</summary>

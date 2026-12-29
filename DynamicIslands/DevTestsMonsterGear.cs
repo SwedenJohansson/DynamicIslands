@@ -296,10 +296,10 @@ namespace DynamicIslands
 			// (Raft's own, to compare the size)
 			sets.AddRange(new[] { "Raw_Shark", "Raw_Drumstick", "Raw_Salmon", "Raw_GenericMeat" }.Select(x => new[] { x }));
 			// ("ores": the rare ores' things, alone)
-			if (args.Contains("ores")) { sets = RareOres.Items.Where(u => u.Worn != null || u.Held != null || (u.Model != null && u.Model.StartsWith("Item", StringComparison.Ordinal))).Select(u => new[] { u.Name }).ToList(); args = args.Where(a => a != "ores").ToArray(); }
+			if (args.Contains("ores")) { sets = RareOres.Items.Where(u => u.Worn != null || u.Held != null || u.Sculpted || (u.Model != null && u.Model.StartsWith("Item", StringComparison.Ordinal))).Select(u => new[] { u.Name }).ToList(); args = args.Where(a => a != "ores").ToArray(); }
 			foreach (string[] set in sets.Where(s => args.Length == 0 || (s.Length > 1 ? args.Contains("ShellSet") : args.Any(a => s[0] == "DI_" + a || s[0] == a))))
 			{
-				Upgrade u = MonsterGear.Find(set[0]) ?? RareOres.Find(set[0]); bool worn = u != null && u.Worn != null; KeepAlive(me); OnRaftCommand(); yield return null;
+				Upgrade u = MonsterGear.Find(set[0]) ?? RareOres.Find(set[0]); bool worn = u != null && (u.Worn != null || u.Wearing != null); KeepAlive(me); OnRaftCommand(); yield return null;
 				if (worn) foreach (string s in set) GrWear(me, s, true); else GrHold(me, set[0]);
 				bool whole = worn && u.Name.StartsWith("DI_Head", StringComparison.Ordinal); float asked = Time.realtimeSinceStartup;
 				if (whole && !MonsterGearParts.Here(u) && me.currentModel.CurrentHairStyle == HairStyle.Bald) { bad++; Log("  WRONG " + u.Name + ": no hair, and no head yet"); }

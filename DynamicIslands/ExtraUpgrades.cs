@@ -90,12 +90,16 @@ namespace DynamicIslands.Editor
 			public TrophySpecs.Spec Trophy;
 			/// <summary>What the monsters drop and what is made of it (MonsterGear): not at the upgrade table, no badge and no glints.</summary>
 			public bool Gear;
+			/// <summary>Gear with a whole model in the place of Raft's, as the upgrades have (the deep-sea tools, UpgradeSculptSpecs).</summary>
+			public bool Sculpted;
 			/// <summary>Its own inventory picture (monsters/Icon_i.png) and its own model in the hand and on a grill (monsters/Model.mon).</summary>
 			public string Icon, Model;
 			/// <summary>Its prefab is whole as PrefabSetup made it (the chessboard): no tint, no upgrade parts, no glints.</summary>
 			public bool Plain;
 			/// <summary>Its uses, when not its base's times UsesFactor.</summary>
 			public int Uses;
+			/// <summary>Its uses as so many times its base's, when UsesFactor's whole numbers don't do (0 = UsesFactor).</summary>
+			public float UsesTimes;
 			/// <summary>Raft's own model isn't seen, only the mod's.</summary>
 			public bool HideBase;
 			/// <summary>A cooked meat: made from what Raft makes of this raw one.</summary>
@@ -697,7 +701,7 @@ namespace DynamicIslands.Editor
 
 			Item_Base item = ScriptableObject.Instantiate(baseItem);
 			item.name = u.Name;
-			item.Initialize(u.Index, u.Name, u.Uses > 0 ? u.Uses : baseItem.MaxUses * u.UsesFactor);
+			item.Initialize(u.Index, u.Name, u.Uses > 0 ? u.Uses : u.UsesTimes > 0f ? Mathf.Max(1, Mathf.RoundToInt(baseItem.MaxUses * u.UsesTimes)) : baseItem.MaxUses * u.UsesFactor);
 
 			ItemInstance_Inventory inv = baseItem.settings_Inventory.Clone();
 			inv.LocalizationTerm = "";
@@ -884,11 +888,14 @@ namespace DynamicIslands.Editor
 			return cost == null ? "-" : string.Join(", ", cost.Select(c => c.amount + " " + string.Join("/", (c.items ?? new Item_Base[0]).Where(i => i != null).Select(i => i.UniqueName).ToArray())).ToArray());
 		}
 
+		/// <summary>Tests: every upgrade counts as learned (the crafting menu at its fullest).</summary>
+		internal static bool TestAllLearned;
+
 		/// <summary>Whether an upgrade can be crafted in this world now: the option on and the upgrade learned at the upgrade
 		/// research table (the table itself: from the start).</summary>
 		public static bool Craftable(Upgrade u)
 		{
-			return u != null && u.Item != null && u.Base != null && WorldOptions.On(WorldOptions.Upgrades) && (u.Table || UpgradeTable.IsLearned(u));
+			return u != null && u.Item != null && u.Base != null && WorldOptions.On(WorldOptions.Upgrades) && (u.Table || TestAllLearned || UpgradeTable.IsLearned(u));
 		}
 
 		static float baseMaxSpeed = -1f;
@@ -1395,11 +1402,11 @@ namespace DynamicIslands.Editor
 			{
 				Transform m = t.Field(f).GetValue<Transform>();
 				if (m == null) continue;
-				if (u != null && on && u.Gear) { Untint(m.gameObject); if (!u.HideBase && c != Color.white) TintAll(m.gameObject, c, u.Whiten); }
+				if (u != null && on && u.Gear && !u.Sculpted) { Untint(m.gameObject); if (!u.HideBase && c != Color.white) TintAll(m.gameObject, c, u.Whiten); }
 				else if (u != null && on && UpgradeSculpts.SpecOf(u, m.gameObject) != null) { Untint(m.gameObject); UpgradeSculpts.Restore(m.gameObject); UpgradeSculpts.Put(m.gameObject, u, true); }
 				else if (u != null && on) { UpgradeSculpts.Restore(m.gameObject); Untint(m.gameObject); TintAll(m.gameObject, c, u.Whiten); UpgradeParts.Add(m.gameObject, u); Shine(m.gameObject, u.ShineColor); }
 				else { UpgradeSculpts.Restore(m.gameObject); Untint(m.gameObject); }
-				MonsterGearParts.Dress(m.gameObject, u != null && u.Gear ? u : null, on);
+				MonsterGearParts.Dress(m.gameObject, u != null && u.Gear && !u.Sculpted ? u : null, on);
 			}
 			if (u != null && u.Gear) { MonsterGear.Changed(u, e, on); OreWorn.Changed(u, e, on); }
 			if (u != null && u.Wearing != null) u.Wearing(e, on);
@@ -1420,7 +1427,7 @@ namespace DynamicIslands.Editor
 				if (b == null) { Warn(u + ": the player has no hand model of " + u.BaseName); continue; }
 				GameObject o = UnityEngine.Object.Instantiate(b.obj, b.obj.transform.parent, false);
 				o.name = b.obj.name + "_" + u.Name;
-				try { if (u.Gear) MonsterGearParts.InHand(o, u); else if (UpgradeSculpts.Put(o, u)) o.transform.localScale *= HeldGrow; else { TintAll(o, u.Tint, u.Whiten); UpgradeParts.Add(o, u); o.transform.localScale *= HeldGrow; Shine(o, u.ShineColor); } u.Held(o); }
+				try { if (u.Gear && !u.Sculpted) MonsterGearParts.InHand(o, u); else if (UpgradeSculpts.Put(o, u)) o.transform.localScale *= HeldGrow; else { TintAll(o, u.Tint, u.Whiten); UpgradeParts.Add(o, u); o.transform.localScale *= HeldGrow; Shine(o, u.ShineColor); } u.Held(o); }
 				catch (Exception e) { Warn(u + ": " + e.Message); }
 				list.Add(new ItemConnection { name = u.Name, inventoryItem = u.Item, obj = o, objs = b.objs });
 				int n = CopyAnimationEvents(c, b.obj, o);
