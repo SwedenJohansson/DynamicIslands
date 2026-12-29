@@ -18,6 +18,22 @@ namespace DynamicIslands
 		const string PropsIsland = "ciprops", CreatureIsland = "cicreature";
 
 		/// <summary>Long test runs starve the test player (and warthogs bite): fill them up, and respawn them if they're down.</summary>
+		/// <summary>A friend whose test player died and was set up again by EnsureAlive: that is their own game's doing only (Raft's
+		/// own respawn button tells the others, and empties the bag), so here they stayed down and no zone counted them (the
+		/// seesaw, 12-28). Up again here, unless they fell less than 8 s ago.</summary>
+		static void FriendsUp()
+		{
+			foreach (Network_Player o in Players.All)
+			{
+				if (o == null || o.IsLocalPlayer || o.PlayerScript == null) continue; float t;
+				if (!o.PlayerScript.IsDead) { friendDown.Remove(o.steamID.Id); continue; }
+				if (!friendDown.TryGetValue(o.steamID.Id, out t)) { friendDown[o.steamID.Id] = Time.time; continue; }
+				if (Time.time - t < 8f) continue;
+				friendDown.Remove(o.steamID.Id); o.PlayerScript.IsDead = false; Log("(the friend is up again here too)");
+			}
+		}
+		static readonly Dictionary<ulong, float> friendDown = new Dictionary<ulong, float>();
+
 		static IEnumerator EnsureAlive()
 		{
 			Network_Player player = RAPI.GetLocalPlayer();
