@@ -107,7 +107,7 @@ expect message isn't whole
 | `arrive` | `<rule>` | Waits up to 90 s for the island a plan rule brings by itself (brought; it may not be loaded yet - `island` takes the player there); it is played next. |
 | `sail` | `<km>` | Adds that many km to `WorldDirector.Sailed` (for a plan's km rules). |
 | `expect` | see below | A check. |
-| `wait` | `[s]` | Waits s seconds (default 1). |
+| `wait` | `[s]` | Waits s seconds (default 1). Before an `expect` it is only the longest it may take: it ends as soon as the check is right. For a full wait (a chain of events must run out), put it after the last `expect`. |
 | `hour` | `<h>` | Time of day (`AzureSkyHour`). |
 | `day` | `<n>` or `+<n>` | Raft's day counter set, or moved on by n days (a plan's `later:10` islands). |
 | `weather` | `[name]` | Raft's weather whose name contains the text, set at once (`PlayWeather`); with no name or no match, logs the weathers. |
