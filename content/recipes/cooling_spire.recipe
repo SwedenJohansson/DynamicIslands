@@ -90,19 +90,19 @@ prop spire tint.color=#c9d0d6
 prop spire tint.amount=0.55
 # (G2 10-30: the outside stairs laid as one climb round the spire - the old three hung in the air and ran into its walls
 # (pictures g2_cs2). RT_Stair's pivot is its low end, its high end 7.5 m along local -x, 1.5 m wide along local +z,
-# 2.9 m rise at sy=0.68. 1: up the east wall going north to the second storey's open east side, a landing there;
+# 3 m rise at its own height (12-29: at sy=0.68, as first laid, only 2: a metre short of each floor). 1: up the east wall going north to the second storey's open east side, a landing there;
 # 2: up the north wall going west past the third storey's open back; a landing at the north-west corner; 3: up
 # the west wall going south to the roof's open west side)
 # (G2 10-30 (2): reach - the walker stuck at the first stair's foot, sunk 1 m in the path's slope (a step too high),
 # and the first landing ended where the second stair began. The climb moved 2.5 m north, its foot on the 3 m yard;
 # the first landing deep enough to hold the second stair's foot)
-place RT_Stair spirestair at 7.55 -2.32 h=3.05 yaw=90 sy=0.68
+place RT_Stair spirestair at 7.55 -2.32 h=3.05 yaw=90 sy=0.98
 # (G2 10-31: reach - the second stair's foot lay at the first landing's east edge, so only its side could be stepped
 # onto: the landing 1.55 m wider to the east, a player walking round onto the stair's foot end-on)
 place RT_Floor spirestair at 10.6 8.3 h=6 sx=0.523 sz=0.356
-place RT_Stair spirestair at 9.02 6.8 h=6 yaw=0 sy=0.68
+place RT_Stair spirestair at 9.02 6.8 h=6 yaw=0
 place RT_Floor spirestair at 1.55 8.3 h=9 sx=0.278 sz=0.328
-place RT_Stair spirestair at 1.38 5.42 h=9 yaw=270 sy=0.68
+place RT_Stair spirestair at 1.38 5.42 h=9 yaw=270
 # (G2 10-31: reach - the third stair ended beside the roof with nothing at its top: a landing level with the roof
 # beyond its top end, the roof's open west side next to it, on two posts from the yard)
 place RT_Floor spirestair at 1.43 -2.0 h=12 sx=0.257 sz=0.178

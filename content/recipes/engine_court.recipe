@@ -194,7 +194,8 @@ store courtshop at -16 0 ground
 place Placeable_Anchor_Stationary - at -19 -3 ground sit
 
 # --- The well stair: down the north side of the court to the sea, where the Command Well opens -------------------------
-place RT_Stair wellstair at 0 37 ground y=-3 yaw=180 sy=0.68
+# (12-29: it lay wholly under the ground; now down the hollow, its foot at the bottom)
+place RT_Stair wellstair at 0.75 42.8 h=1.2 yaw=270 sy=0.9
 call tzone x=0 z=41 al=wellzone id=well_stair r=4 msg="The well stair. Under the calm water, beyond the court, a shaft goes straight down - lit."
 
 # --- Planters, the sand garden, the treasure, a reef ring in the calm water ----------------------------------------------

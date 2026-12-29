@@ -4,14 +4,15 @@
 # the ground in iron beams. Air pockets come from lib_gravity (include lib_huts and lib_gravity too).
 #
 # ringwave: the Ringwave inlaid flat on the ground round x z: a ring of 12 iron beams of radius r and three waves across
-# it (each four beams in a zigzag), all under the alias al (one tint line per island)
+# it (each four beams in a zigzag), all under the alias al (one tint line per island). 12-29: each beam now ends where the
+# next begins (the ring's lay along the tangent, so they stuck out like a saw's teeth, and the waves' ends didn't meet)
 macro ringwave x=0 z=0 r=6 al=ringwave y=0
 for a 0 330 30
-place RT_Beam $al at {$x+$r*sin($a)} {$z+$r*cos($a)} ground y={0.02+$y} yaw={$a} sx={0.0873*$r}
+place RT_Beam $al at {$x+$r*sin($a)} {$z+$r*cos($a)} ground y={0.02+$y} yaw={$a-15} sx={0.0873*$r}
 next
 for w -1 1 1
 for s 0 3 1
-place RT_Beam $al at {$x+(-0.675+0.45*$s)*$r} {$z+$w*$r/3} ground y={0.03+$y} yaw={15-30*($s-2*floor($s/2))} sx={0.075*$r}
+place RT_Beam $al at {$x+(-0.45+0.45*$s)*$r} {$z+$w*$r/3+(0.1206*($s-2*floor($s/2))-0.06)*$r} ground y={0.03+$y} yaw={15-30*($s-2*floor($s/2))} sx={0.0777*$r}
 next
 next
 end
