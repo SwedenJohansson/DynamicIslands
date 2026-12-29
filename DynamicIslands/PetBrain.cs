@@ -191,7 +191,18 @@ namespace DynamicIslands.Editor
 		/// <summary>On its floor: from here on, if this spot is no good, from the nearest one that is.</summary>
 		void Settle()
 		{
-			Vector3 spot; if (!PetFloor.Stands(at, Radius, Height) && PetFloor.Nearest(at, Radius, Height, 5, out spot)) at = spot; Rest(UnityEngine.Random.Range(0.6f, 1.6f));
+			Vector3 spot; if (!OffThings() && !PetFloor.Stands(at, Radius, Height) && PetFloor.Nearest(at, Radius, Height, 5, out spot)) at = spot; Rest(UnityEngine.Random.Range(0.6f, 1.6f));
+		}
+
+		/// <summary>On top of a bed or a tray (12-29: a young one born over its parents' nest, one set down there): no way leads down from it, so it stands on the floor beside it.</summary>
+		bool OffThings()
+		{
+			for (int i = 0; i < PetThing.Beds.Count + PetThing.Trays.Count; i++)
+			{
+				PetThing t = i < PetThing.Beds.Count ? PetThing.Beds[i] : PetThing.Trays[i - PetThing.Beds.Count]; if (t == null || !t.Placed) continue; Vector3 floor = t.Floor, spot; float up = at.y - floor.y;
+				if (up < 0.03f || up > 0.8f || t.Gap(at) > 0.12f) continue; PetFloor.Clear(); if (!PetFloor.Nearest(new Vector3(at.x, floor.y, at.z), Radius, Height, 6, out spot)) continue; at = spot; return true;
+			}
+			return false;
 		}
 
 		void Rest(float time) { now = Do.Idle; until = Time.time + time; Mood(PetMood.Stand); search = null; path = null; food = null; bed = null; }
@@ -427,7 +438,7 @@ namespace DynamicIslands.Editor
 			float y; Vector3 spot;
 			// a floor below it: it falls there. None: it is put on the nearest floor there is, never in the sea
 			if (!PetFloor.Under(at, 0.3f, 14f, out y)) { if (Save(out spot)) { at = spot; Moved++; PetWorld.Log(b.Kind.Label + " #" + b.Index + ": no floor under it, put at " + at.ToString("F1")); Rest(1f); } return; }
-			fall = Mathf.Min(9f, fall + 9.8f * dt); at.y -= fall * dt; if (at.y > y) return; at.y = y; if (fall > 2f) b.Sound("step"); if (!PetFloor.Stands(at, Radius, Height)) { if (PetFloor.Nearest(at, Radius, Height, 6, out spot)) at = spot; else if (Save(out spot)) { at = spot; Moved++; } } Rest(1f);
+			fall = Mathf.Min(9f, fall + 9.8f * dt); at.y -= fall * dt; if (at.y > y) return; at.y = y; if (fall > 2f) b.Sound("step"); if (!OffThings() && !PetFloor.Stands(at, Radius, Height)) { if (PetFloor.Nearest(at, Radius, Height, 6, out spot)) at = spot; else if (Save(out spot)) { at = spot; Moved++; } } Rest(1f);
 		}
 
 		/// <summary>From anywhere: the raft's floor nearest to it.</summary>
