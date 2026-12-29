@@ -1523,6 +1523,7 @@ namespace DynamicIslands
 						// reload [island] (12-20, quests across a log out): the world saved, left for the main menu and loaded
 						// again (a player who stops and comes back later), then the play goes on where it was. With "island":
 						// only the island unloaded and loaded again (out of reach and back). Only in a test world.
+						if (!Raft_Network.IsHost) { Log("  (reload left out: a player who joined can't load the world again)"); break; }
 						if (!IsTestWorld()) { Fail("play " + name + ", " + rl.Where + ": reload only in a test world 'CI ...'"); yield break; }
 						// (12-23: a last word quest=<k> names the quest that must stay at its step - the main quest of Hush moved on by
 						// itself when the player came back near its porch; every quest of the island is also checked not to lose a step)
