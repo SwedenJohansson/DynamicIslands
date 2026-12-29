@@ -74,7 +74,11 @@ expect hidden ta_lampchest
 use Line lamp 1
 wait 1
 expect shown ta_lampchest
+run CIClearInventory
+wait 1
 open Signe's tool roll
+wait 3
+expect item DI_StarIronIngot 2
 zone ta_hill
 expect step 17
 open Storm watch mast deck box
