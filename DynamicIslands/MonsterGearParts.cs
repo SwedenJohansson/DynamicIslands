@@ -35,10 +35,10 @@ namespace DynamicIslands.Editor
 		{
 			// (a copy Unity made of one, as an arrow that is shot: its own parts, and the model if it had not come yet when the first was made)
 			if (filter == null) { filter = GetComponent<MeshFilter>(); skin = GetComponent<MeshRenderer>(); if (filter == null || skin == null) return; }
-			if (Shown || Model == null) return;
+			if (Shown || string.IsNullOrEmpty(Model)) return;
 			if (look == null || (look.Ready && look.Mesh == null)) look = MonsterLooks.Want(Model, true);
 			if (look.Failed || !look.Ready || look.Mesh == null) return;
-			filter.sharedMesh = Cut == null ? look.Mesh : MonsterGearParts.CutOf(look, Cut); skin.sharedMaterial = look.Material;
+			filter.sharedMesh = string.IsNullOrEmpty(Cut) ? look.Mesh : MonsterGearParts.CutOf(look, Cut); skin.sharedMaterial = look.Material;
 			if (Back.HasValue && filter.sharedMesh != null) filter.sharedMesh = MonsterGearBoards.Flat(filter.sharedMesh, transform, Back.Value);
 			if (!Fit.HasValue || filter.sharedMesh == null) return;
 			Bounds b = Fit.Value, m = filter.sharedMesh.bounds; float s = Mathf.Max(b.size.x, b.size.y, b.size.z) / Mathf.Max(0.01f, Mathf.Max(m.size.x, m.size.y, m.size.z));
