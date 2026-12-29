@@ -463,6 +463,13 @@ namespace DynamicIslands
 					case "stand":
 						yield return StandRoutine(playEntry.Root);
 						break;
+					case "ores":
+					{
+						// ores <name>: the island's own ore lumps - two, shown, on the ground, reached and hooked up, a picture of each (DevTestsOres.cs)
+						monsterWrong.Clear(); yield return OreIsle(me, t.Length > 1 ? t[1] : "isle");
+						Check(ref ok, monsterWrong.Count == 0, "the ore lumps: " + string.Join("; ", monsterWrong.ToArray()));
+						break;
+					}
 					case "fight":
 					{
 						// fight <weapon> <none|leather|studded> <seconds> [clocks=<object>,<object>] [until=<object shown>]: one stand-in

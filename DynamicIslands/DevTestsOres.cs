@@ -324,6 +324,23 @@ namespace DynamicIslands
 			KeepAlive(me); OnRaftCommand();
 		}
 
+		/// <summary>The lumps of the built island that is up (in a play: ores &lt;name&gt;): two, each shown, on the ground, with water over it a player can come through, a picture of each, and each gives its ore to the hook.</summary>
+		static IEnumerator OreIsle(Network_Player me, string name)
+		{
+			OreNode[] here = OreNode.All.Where(n => n != null && n.gameObject.activeInHierarchy && n.Asked).ToArray(); MonsterCheck(here.Length == 2, name + ": " + here.Length + " lumps asked for by the island"); int at = 0;
+			foreach (OreNode n in here)
+			{
+				at++; string ore = OreFinds.ItemOf(n.Kind); PickupItem p = n.GetComponent<PickupItem>(); PlayerMove.To(me, n.transform.position + Vector3.up * 2.2f, ControllerType.Water); KeepAlive(me); for (float t = 0f; t < 10f && !n.Shown; t += 0.2f) yield return new WaitForSeconds(0.2f);
+				Transform look = n.transform.Find("CI_OreNode"); MonsterCheck(look != null, name + " lump " + at + ": " + ore + " shown"); if (look == null) continue; Vector3 c = look.position; Func<RaycastHit, bool> other = h => !h.collider.transform.IsChildOf(n.transform) && !h.collider.transform.IsChildOf(me.transform) && h.collider.GetComponentInParent<Network_Entity>() == null;
+				RaycastHit[] under = Physics.RaycastAll(c + Vector3.up * 0.3f, Vector3.down, 3f, ~0, QueryTriggerInteraction.Ignore).Where(other).OrderBy(h => h.distance).ToArray(); float gap = under.Length > 0 ? under[0].distance - 0.3f : 9f; RaycastHit[] over = Physics.SphereCastAll(c + Vector3.up * 0.9f, 0.35f, Vector3.up, 3f, ~0, QueryTriggerInteraction.Ignore).Where(other).ToArray();
+				MonsterCheck(gap > -0.15f && gap < 0.12f, name + " lump " + at + ": " + gap.ToString("F2") + " m over " + (under.Length > 0 ? under[0].collider.name : "nothing")); MonsterCheck(over.Length == 0, name + " lump " + at + ": open water over it" + (over.Length > 0 ? ", not: " + over[0].collider.name : "")); MonsterCheck(c.y < -1f, name + " lump " + at + ": " + (-c.y).ToString("F1") + " m down");
+				Vector3 eye = c + new Vector3(1.6f, 1.2f, 1.6f); for (int k = 0; k < 8; k++) { Vector3 e = c + Quaternion.Euler(0f, 45f * k + 20f, 0f) * new Vector3(0f, 1.2f, 2.1f); if (Physics.OverlapSphere(e, 0.35f, ~0, QueryTriggerInteraction.Ignore).Length == 0 && !Physics.RaycastAll(e, c + Vector3.up * 0.3f - e, 2f, ~0, QueryTriggerInteraction.Ignore).Any(other)) { eye = e; break; } }
+				yield return CameraShot(eye, c + Vector3.up * 0.2f, "lump_" + name + "_" + at); me.Inventory.Clear(); GrHold(me, "Hook_Titanium"); int all = p.yieldHandler.Yield.Count; PickupChanneling ch = n.GetComponentInChildren<PickupChanneling>(true); for (int k = 0; k < all && ch != null && p != null && p.yieldHandler.Yield.Count > 0; k++) { AccessTools.Method(typeof(PickupChanneling), "RemoveYield").Invoke(ch, new object[] { me }); yield return null; }
+				yield return new WaitForSeconds(0.4f); MonsterCheck(me.Inventory.GetItemCount(ore) > 0, name + " lump " + at + " gave " + me.Inventory.GetItemCount(ore) + " " + ore);
+			}
+			KeepAlive(me);
+		}
+
 		static void OreClams(Network_Player me)
 		{
 			// (the hash behind the islands' lumps is even, and the pearls' and barrels' luck is asked with their names)
