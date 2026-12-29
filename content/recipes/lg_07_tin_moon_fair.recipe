@@ -3362,6 +3362,8 @@ place Zone_Trigger cshigh at 3.3 0 y=2 yaw=0
 prop cshigh obj.name=green end
 prop cshigh zone.id=green end
 prop cshigh zone.radius=0.95
+prop cshigh zone.repeat=1
+prop cshigh zone.pause=3
 prop cshigh if.enter=players|red end|1\nstate|seesaw|closed
 prop cshigh on.enter=signal||flown\nopen|seesaw\nsound||event:/exploring/utopia/wood_putdown\nshow|the throw\nwait|1\nhide|the throw\nwait|2.5\nclose|seesaw
 place Zone_Trigger csthrow at -3.3 0 y=1.2 yaw=0
