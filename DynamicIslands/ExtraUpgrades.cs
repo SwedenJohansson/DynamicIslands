@@ -1402,11 +1402,11 @@ namespace DynamicIslands.Editor
 			{
 				Transform m = t.Field(f).GetValue<Transform>();
 				if (m == null) continue;
-				if (u != null && on && u.Gear && !u.Sculpted) { Untint(m.gameObject); if (!u.HideBase && c != Color.white) TintAll(m.gameObject, c, u.Whiten); }
+				if (u != null && on && u.Gear && !UpgradeSculpts.Has(u)) { Untint(m.gameObject); if (!u.HideBase && c != Color.white) TintAll(m.gameObject, c, u.Whiten); }
 				else if (u != null && on && UpgradeSculpts.SpecOf(u, m.gameObject) != null) { Untint(m.gameObject); UpgradeSculpts.Restore(m.gameObject); UpgradeSculpts.Put(m.gameObject, u, true); }
 				else if (u != null && on) { UpgradeSculpts.Restore(m.gameObject); Untint(m.gameObject); TintAll(m.gameObject, c, u.Whiten); UpgradeParts.Add(m.gameObject, u); Shine(m.gameObject, u.ShineColor); }
 				else { UpgradeSculpts.Restore(m.gameObject); Untint(m.gameObject); }
-				MonsterGearParts.Dress(m.gameObject, u != null && u.Gear && !u.Sculpted ? u : null, on);
+				MonsterGearParts.Dress(m.gameObject, u != null && u.Gear && !UpgradeSculpts.Has(u) ? u : null, on);
 			}
 			if (u != null && u.Gear) { MonsterGear.Changed(u, e, on); OreWorn.Changed(u, e, on); }
 			if (u != null && u.Wearing != null) u.Wearing(e, on);
@@ -1427,7 +1427,7 @@ namespace DynamicIslands.Editor
 				if (b == null) { Warn(u + ": the player has no hand model of " + u.BaseName); continue; }
 				GameObject o = UnityEngine.Object.Instantiate(b.obj, b.obj.transform.parent, false);
 				o.name = b.obj.name + "_" + u.Name;
-				try { if (u.Gear && !u.Sculpted) MonsterGearParts.InHand(o, u); else if (UpgradeSculpts.Put(o, u)) o.transform.localScale *= HeldGrow; else { TintAll(o, u.Tint, u.Whiten); UpgradeParts.Add(o, u); o.transform.localScale *= HeldGrow; Shine(o, u.ShineColor); } u.Held(o); }
+				try { if (u.Gear && !UpgradeSculpts.Has(u)) MonsterGearParts.InHand(o, u); else if (UpgradeSculpts.Put(o, u)) o.transform.localScale *= HeldGrow; else { TintAll(o, u.Tint, u.Whiten); UpgradeParts.Add(o, u); o.transform.localScale *= HeldGrow; Shine(o, u.ShineColor); } u.Held(o); }
 				catch (Exception e) { Warn(u + ": " + e.Message); }
 				list.Add(new ItemConnection { name = u.Name, inventoryItem = u.Item, obj = o, objs = b.objs });
 				int n = CopyAnimationEvents(c, b.obj, o);

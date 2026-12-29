@@ -35,6 +35,9 @@ namespace DynamicIslands.Editor
 
 		public static Spec SpecOf(ExtraUpgrades.Upgrade u, GameObject root) { return u == null || root == null ? null : UpgradeSculptSpecs.Of(u.Name, UpgradeParts.CleanName(root)); }
 
+		/// <summary>It has a whole model of its own (monster gear without one is dressed with parts: MonsterGearParts).</summary>
+		public static bool Has(ExtraUpgrades.Upgrade u) { return ModelOf(u) != null; }
+
 		/// <summary>The name of an upgrade's own icon (monsters/Name_i.png), or null.</summary>
 		public static string IconOf(ExtraUpgrades.Upgrade u) { return ModelOf(u) == null ? null : UpgradeSculptSpecs.Icon(u.Name); }
 

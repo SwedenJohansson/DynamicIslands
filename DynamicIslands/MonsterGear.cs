@@ -111,7 +111,7 @@ namespace DynamicIslands.Editor
 			Upgrade r = Made(17, "DI_RunnerBoots", "Equipment_LeatherLegs", "Runner's boots", Hide, "DI_ThickHide 3, Leather 1, Rope 2", 900, "Run 10% faster. They wear out as you run."); r.Worn = NoArmor; l.Add(r);
 			Upgrade s = Made(18, "DI_SpringBoots", "Equipment_LeatherLegs", "Spring boots", Toad, "DI_SpringSinew 2, Leather 2, Bolt 2", 300, "Jump 10% higher. They wear out as you jump."); s.Worn = NoArmor; l.Add(s);
 			Upgrade e = Made(19, "DI_EelLamp", "HeadLight", "Eel lamp", Teal, "DI_GlowOrgan 1, Leather 1, Rope 2, Scrap 2", 0, "A head light that needs no battery. It shines less than Raft's own, and fades with use."); e.Worn = AsItIs; e.Wearing = EelLight; l.Add(e);
-			Upgrade b = Made(20, "DI_GelBattery", "Battery", "Battery (storm gel)", new Color(0.72f, 0.6f, 1f), "DI_StormGel 1, CopperIngot 1, Plastic 2", 0, "An ordinary battery, made with storm gel."); l.Add(b);
+			Upgrade b = Made(20, "DI_GelBattery", "Battery", "Battery (storm gel)", new Color(0.72f, 0.6f, 1f), "DI_StormGel 1, CopperIngot 1, Plastic 2", 0, "An ordinary battery, made with storm gel."); b.Icon = "ItemGelBattery"; l.Add(b);
 			Upgrade w = Made(21, "DI_BillSword", "Spear_Scrap", "Bill sword", White, "DI_SwordBill 1, MetalIngot 1, Leather 1, Rope 2", 0, "A long thrusting sword: it hits as hard as a titanium sword, from further away."); w.Icon = "GearBillSword"; w.Held = BillSword; l.Add(w);
 			Upgrade t = Made(22, "DI_SerpentSuit", "Equipment_LeatherChest", "Serpent suit", Teal, "DI_SerpentScale 3, Leather 2, Rope 3", 900, "Swim 10% faster, and your breath lasts 10% longer. It wears out as you swim."); t.Worn = NoArmor; l.Add(t);
 

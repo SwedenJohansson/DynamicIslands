@@ -65,9 +65,12 @@ namespace DynamicIslands.Editor
 		sealed class Body { public Bounds Box; public Dictionary<string, Matrix4x4> Bones = new Dictionary<string, Matrix4x4>(); public string First; }
 		static readonly Dictionary<string, Body> read = new Dictionary<string, Body>();
 
+		/// <summary>Sculpted in the same mesh of hers as that one (what lies on the chest and back goes with the arms).</summary>
+		static readonly Dictionary<string, string> Like = new Dictionary<string, string> { { "GearShellHelmet", "UpStuddedHelmet" }, { "GearShellArmor", "UpStuddedArmor" }, { "GearSerpentSuit", "UpStuddedArmor" }, { "GearShellGreaves", "UpStuddedGreaves" }, { "GearRunnerBoots", "UpStuddedGreaves" }, { "GearSpringBoots", "UpStuddedGreaves" }, { "OrePearlFlippers", "UpSwiftFlippers" }, { "OrePearlTank", "UpLargeAirTank" } };
+
 		static Body Of(string model)
 		{
-			Body b; string s; if (read.TryGetValue(model, out b)) return b; if (!Sculpted.TryGetValue(model, out s)) return read[model] = null;
+			Body b; string s, like; if (read.TryGetValue(model, out b)) return b; if (!Sculpted.TryGetValue(Like.TryGetValue(model, out like) ? like : model, out s)) return read[model] = null;
 			string[] part = s.Split('|'); Func<string, float[]> nums = x => x.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries).Select(y => float.Parse(y, NumberStyles.Float, CultureInfo.InvariantCulture)).ToArray();
 			float[] c = nums(part[0]), z = nums(part[1]); b = new Body { Box = new Bounds(new Vector3(c[0], c[1], c[2]), new Vector3(z[0], z[1], z[2])) };
 			for (int i = 2; i < part.Length; i++)
