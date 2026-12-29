@@ -3104,9 +3104,9 @@ call lg_paint al=csple1 c=#ffffff
 call lg_paint al=csple2 c=#ffffff
 # --- end for two ---
 # --- rare ores (ores.py) ---
-scatter "Pickup_Landmark_Iron 1" 1 at 0 0 r=150 seed=7680 wet from=2 deep=14 free=2 as=orelump1
+scatter "Pickup_Landmark_Iron 1" 1 at 0 0 r=150 seed=7680 wet from=2 deep=14 free=2 gap=1.8 as=orelump1
 prop orelump1 ore=moonstone
-scatter "Pickup_Landmark_Iron 2" 1 at 0 0 r=150 seed=7681 wet from=2 deep=14 free=2 as=orelump2
+scatter "Pickup_Landmark_Iron 2" 1 at 0 0 r=150 seed=7681 wet from=2 deep=14 free=2 gap=1.8 as=orelump2
 prop orelump2 ore=emerald
 # --- end rare ores ---
 # --- the new animals (pets.py) ---

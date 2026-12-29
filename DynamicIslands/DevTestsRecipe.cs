@@ -2439,7 +2439,7 @@ namespace DynamicIslands
 							Func<float, float, bool> scatterPut = (px, pz) =>
 							{
 								var o = new Dictionary<string, string>(opt, StringComparer.OrdinalIgnoreCase);
-								o.Remove("deep"); o.Remove("from"); o.Remove("level"); o.Remove("free"); o.Remove("as");
+								o.Remove("deep"); o.Remove("from"); o.Remove("gap"); o.Remove("level"); o.Remove("free"); o.Remove("as");
 								o["yaw"] = opt.ContainsKey("yaw") ? opt["yaw"] : Num(rnd.NextDouble() * 360);
 								o["scale"] = Num(s0 + rnd.NextDouble() * (s1 - s0));
 								o.Remove("r"); o.Remove("seed");
@@ -2493,6 +2493,8 @@ namespace DynamicIslands
 								// buildings, the paths' props and the quest's objects: the user, 2026-10-05)
 								if (opt.ContainsKey("free") && Physics.OverlapSphere(new Vector3(w.x, ground + 1f, w.y), F(opt["free"]), ~0, QueryTriggerInteraction.Ignore)
 									.Any(c => c.GetComponentInParent<EditorGameObject>() != null)) continue;
+								// (gap=: its middle that far from the middle of everything there, also what only has a trigger to pick it up by: 12-29, an ore stood in a stone)
+								if (opt.ContainsKey("gap") && UnityEngine.Object.FindObjectsOfType<EditorGameObject>().Any(e => new Vector2(e.transform.position.x - w.x, e.transform.position.z - w.y).magnitude < F(opt["gap"]) && Mathf.Abs(e.transform.position.y - ground) < 3f)) continue;
 								// (a chest only on level ground: set down at the lowest ground under it, on a slope its uphill half was in the
 								// earth - Thornwood's vine cache, 12-14 Long Voyage playtest; the editor's Scatter row checks the same)
 								if (!opt.ContainsKey("wet") && t[1].StartsWith("Loot_Chest", StringComparison.OrdinalIgnoreCase) && GroundSpreadAround(w.x, w.y, 0.7f) > ScatterTool.ChestLevel)
