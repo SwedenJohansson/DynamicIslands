@@ -54,7 +54,7 @@ namespace DynamicIslands
 				if (me.PlayerScript.IsDead || v <= 0f) { downs++; Log("  fight: the player fell after " + (now - start).ToString("0") + " s"); yield return EnsureAlive(); KeepAlive(me); GrHold(me, weapon); was = hp.Value; if (downs >= 3) break; continue; }
 				if (me.Stats.stat_hunger != null && me.Stats.stat_thirst != null) { me.Stats.stat_hunger.Normal.Value = me.Stats.stat_hunger.Normal.Max; me.Stats.stat_thirst.Normal.Value = me.Stats.stat_thirst.Normal.Max; }
 				foreach (MonsterBody b in MonsterBody.All) if (b != null && b.Dead && seen.Remove(b)) fallen.Add(b.Kind.Label + " " + (now - start).ToString("0") + " s");
-				MonsterBody[] near = MonsterBody.All.Where(b => b != null && !b.Dead && b.isActiveAndEnabled && b.Ai != null && b.Ai.networkEntity != null && (b.transform.position - me.transform.position).magnitude < 60f).OrderBy(b => b.HitBoxDistance(me.transform.position)).ToArray();
+				MonsterBody[] near = MonsterBody.All.Where(b => b != null && !b.Dead && b.isActiveAndEnabled && b.Ai != null && b.Ai.networkEntity != null && (b.transform.position - me.transform.position).magnitude < (b.Ai.networkEntity.stat_health.Max >= 300f ? 160f : 60f)).OrderBy(b => b.HitBoxDistance(me.transform.position)).ToArray();
 				foreach (MonsterBody b in near) seen.Add(b);
 				if (until.Length > 0) { IslandObjectRef u = ScObjOf(playEntry, until); if (u != null && u.gameObject.activeInHierarchy) { left = ""; break; } }
 				left = string.Join(", ", near.Select(b => b.Kind.Label + " " + b.Ai.networkEntity.stat_health.Value.ToString("0")).ToArray());
