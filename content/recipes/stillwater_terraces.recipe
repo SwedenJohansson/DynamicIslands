@@ -91,12 +91,12 @@ call paddy zc=-6 h=11
 # (st_a from the fourth on: the altar terrace's west end falls away to the sea)
 # (not the seventh and eleventh: x 1.6 sits on the path's ramp, x 14.4 on the terrace's falling east end)
 for i 3 5
-place TangaroaFounderStatue st_a at {-17.6+3.2*$i} 5 ground sit yaw=180 scale=0.4
+place TangaroaFounderStatue st_a at {-17.6+3.2*$i} 6.1 ground sit yaw=180 scale=0.4
 next
 for i 7 9
-place TangaroaFounderStatue st_a at {-17.6+3.2*$i} 5 ground sit yaw=180 scale=0.4
+place TangaroaFounderStatue st_a at {-17.6+3.2*$i} 6.1 ground sit yaw=180 scale=0.4
 next
-place TangaroaFounderStatue st_a at 17.6 5 ground sit yaw=180 scale=0.4
+place TangaroaFounderStatue st_a at 17.6 6.1 ground sit yaw=180 scale=0.4
 for i 0 11
 place TangaroaFounderStatue st_b at {-17.6+3.2*$i} -1 ground sit yaw=180 scale=0.4
 place TangaroaFounderStatue st_c at {-17.6+3.2*$i} -17 ground sit yaw=0 scale=0.4
@@ -212,8 +212,10 @@ prop offeringbox loot.refill=0
 prop offeringbox if.open=quest|14\nhas|story:shrinekey|1
 prop offeringbox else.open=message||The offering box is locked. The monk's confession says its key went up to the abbot's hermitage on Hermit's Peak.
 
-prop paddywater tint.color=#55715a
-prop paddywater tint.amount=0.8
+# (12-29: Raft's floors take no tint - the water was bare planks; glass skin shows it)
+prop paddywater skin=glass
+prop paddywater tint.color=#3d7f86
+prop paddywater tint.amount=0.62
 
 prop st_a obj.name=st_a
 prop st_b obj.name=st_b

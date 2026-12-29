@@ -101,13 +101,19 @@ pop
 # --- The hydrotherapy house north of the wings: the basin of murky water, the drain crank, Doctor Vell's cabinet ------
 push at -5 6 h=6
 call shed w=5 d=4 door=1
-for wx 3 4.5 1.5
-for wz 2.25 3.75 1.5
-place Block_Floor_Tier3 basinwater at $wx $wz y=0.32
-next
-next
-prop basinwater tint.color=#2f5a5c
-prop basinwater tint.amount=0.75
+place Block_Floor_Tier3 basinwater at 3.75 3 y=0.32 sx=2 sz=2
+# (12-29: Raft's floors take no tint: glass skin shows the water)
+prop basinwater skin=glass
+prop basinwater tint.color=#2f6a6e
+prop basinwater tint.amount=0.62
+# its stone rim: without it the water lay on the floor like a sheet
+place Apartment_Ext_Cube basinrim at 3.75 1.42 y=0.32 sx=1.079 sy=0.43 sz=0.190
+place Apartment_Ext_Cube basinrim at 3.75 4.58 y=0.32 sx=1.079 sy=0.43 sz=0.190
+place Apartment_Ext_Cube basinrim at 2.16 3 y=0.32 sx=0.058 sy=0.43 sz=3.153
+place Apartment_Ext_Cube basinrim at 5.34 3 y=0.32 sx=0.058 sy=0.43 sz=3.153
+prop basinrim skin=paint
+prop basinrim tint.color=#8d9490
+prop basinrim tint.amount=1
 place WaterPipe_Long_2 drainpipes at 6.6 1 y=0.3 sit drop yaw=90
 place TP_Selene_DoorCrankWheel crank at 0.5 3 y=1.4 yaw=90
 place Loot_Chest vellcabinet at 6.6 5.2 y=0.6 sit drop yaw=180
