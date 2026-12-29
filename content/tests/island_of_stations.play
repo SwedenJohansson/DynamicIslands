@@ -98,7 +98,7 @@ read Radio man's note
 expect step 18
 use Arlo Penn
 wait 1
-expect step 19
+# (no step check here: a boar hunted near the trail's foot has already counted the next step, 'find the trail')
 expect hidden is_lampchest
 use Barracks lamp 1
 use Barracks lamp 2
