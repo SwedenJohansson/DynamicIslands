@@ -33,6 +33,7 @@ namespace DynamicIslands
 			if (asked("finds")) yield return OreFindsHere(me);
 			if (asked("clams")) OreClams(me);
 			if (args.Contains("look")) yield return OreLooks(me);
+			if (args.Contains("shots")) yield return OreShots(me);
 			if (args.Contains("set")) yield return OreSet(me, args.Contains("empty"));
 			if (args.Contains("loaded")) yield return OreLoaded();
 			if (monsterWrong.Count == 0) Log("PASS: rare ores " + string.Join(" ", args)); else Fail("rare ores: " + string.Join("; ", monsterWrong.ToArray()));
@@ -326,6 +327,27 @@ namespace DynamicIslands
 
 		/// <summary>The lumps of the built island that is up (in a play: ores &lt;name&gt;): two, each shown, on the ground, with water over it a player can come through, a picture of each, and each gives its ore to the hook.</summary>
 		static void OptionsOn(bool none) { var set = new HashSet<string>(WorldOptions.Current); if (none) set.Add(WorldOptions.NoOres); else set.Remove(WorldOptions.NoOres); WorldOptions.Set(set); }
+		/// <summary>Pictures: the emerald window between two of Raft's walls, and the obsidian arrow next to a titanium one, in the bow and as it flies.</summary>
+		static IEnumerator OreShots(Network_Player me)
+		{
+			OnRaftCommand(); AzureSkyHour(11f); yield return new WaitForSeconds(1f); List<Block> floors = StormSeas.Foundations(); if (floors.Count == 0) { MonsterCheck(false, "the raft has no foundation"); yield break; }
+			Vector3 o = floors[0].transform.localPosition; float top = HeadStart.FoundationTop(floors[0], UnityEngine.Object.FindObjectOfType<Raft>()); Vector2Int from = TrophyDeck(new HashSet<Vector2Int>(floors.Select(b => StormSeas.CellOf(b.transform.localPosition, o)))); Item_Base floor = ItemManager.GetItemByName("Block_Foundation"); Transform pivot = PetBody.Pivot;
+			for (int z = 0; z < 2; z++) for (int x = 0; x < 3; x++) try { me.BlockCreator.CreateBlockCheat(floor, o + new Vector3((from.x + x) * HeadStart.Cell, 0f, (from.y + z) * HeadStart.Cell), Vector3.zero, DPS.Default, -1); } catch (Exception e) { Log("  (a foundation: " + e.Message + ")"); }
+			yield return new WaitForSeconds(0.5f); var walls = new List<Block>(); string[] what = { "Block_Wall_Wood", "DI_EmeraldWindow", "Block_Wall_Window_Tier3" };
+			for (int x = 0; x < 3; x++) { Block b = null; try { b = me.BlockCreator.CreateBlockCheat(ItemManager.GetItemByName(what[x]), new Vector3(o.x + (from.x + x) * HeadStart.Cell, top, o.z + (from.y + 0.5f) * HeadStart.Cell), Vector3.zero, DPS.Default, -1); } catch (Exception e) { Log("  (" + what[x] + ": " + e.Message + ")"); } MonsterCheck(b != null, what[x] + " put up in the wall"); if (b != null) walls.Add(b); }
+			yield return new WaitForSeconds(2f); if (walls.Count == 3) { Vector3 mid = walls[1].transform.position + Vector3.up * 1.1f; foreach (string side in new[] { "front", "back" }) { Vector3 on = me.transform.position; pictureRides = me.transform; yield return PlayPicture("ore_wall_" + side, mid - on + pivot.forward * (side == "front" ? 4.2f : -4.2f) + pivot.right * 1.4f + Vector3.up * 0.6f, mid - on, 0f); pictureRides = null; } }
+			me.Inventory.Clear(); GrHold(me, "Bow"); me.Inventory.AddItem("DI_ObsidianArrow", 5); yield return new WaitForSeconds(1.5f); ThrowableComponent t = me.GetComponentsInChildren<ThrowableComponent>(false).FirstOrDefault(); if (t == null) { MonsterCheck(false, "no bow in the hand"); yield break; }
+			var list = Traverse.Create(Traverse.Create(t).Field("throwablePrefabs").GetValue<ItemObjectEnabler>()).Field("itemConnections").GetValue<ItemModelConnection[]>(); var shown = new List<GameObject>(); Vector3 at = me.transform.position + pivot.forward * 1.5f + Vector3.up * 4f;
+			foreach (string n in new[] { "DI_ObsidianArrow", "Arrow_Titanium" })
+			{
+				ItemModelConnection k = list.FirstOrDefault(x => x.item != null && x.item.UniqueName == n); MonsterCheck(k != null && k.model != null, n + " is one of the bow's arrows"); if (k == null || k.model == null) continue;
+				GameObject g = UnityEngine.Object.Instantiate(k.model, at + pivot.right * 0.25f * shown.Count, Quaternion.LookRotation(pivot.right)); foreach (MonoBehaviour m in g.GetComponentsInChildren<MonoBehaviour>(true)) m.enabled = false; foreach (Rigidbody r in g.GetComponentsInChildren<Rigidbody>(true)) r.isKinematic = true; g.SetActive(true); g.transform.position = at + Vector3.up * 0.25f * shown.Count; shown.Add(g);
+				Renderer[] rs = g.GetComponentsInChildren<Renderer>(false).Where(x => x.enabled).ToArray(); MonsterCheck(rs.Length > 0, n + " flies as " + string.Join(",", rs.Select(x => x.name).ToArray()));
+			}
+			if (shown.Count > 0) { Vector3 on = me.transform.position; pictureRides = me.transform; yield return PlayPicture("ore_arrows", at - on + pivot.forward * 1.1f + Vector3.up * 0.3f, at - on + Vector3.up * 0.12f, 0f); pictureRides = null; }
+			foreach (GameObject g in shown) UnityEngine.Object.Destroy(g); me.Inventory.Clear();
+		}
+
 		static IEnumerator OreIsle(Network_Player me, string name)
 		{
 			OreNode[] here = OreNode.All.Where(n => n != null && n.gameObject.activeInHierarchy && n.Asked).ToArray(); MonsterCheck(here.Length == 2, name + ": " + here.Length + " lumps asked for by the island"); int at = 0;
