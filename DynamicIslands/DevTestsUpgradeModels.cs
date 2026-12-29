@@ -84,7 +84,7 @@ namespace DynamicIslands
 		{
 			Network_Player player = RAPI.GetLocalPlayer(); if (player == null || !CustomIslandSpawner.RaftPosition.HasValue || !Raft_Network.IsHost) { Fail("upgrade models: host, in a world"); yield break; }
 			bool ok = true; float start = Time.realtimeSinceStartup; yield return UpgradeSculpts.ReadAll(); Log("upgrade models: all read in " + (Time.realtimeSinceStartup - start).ToString("F1") + " s");
-			List<ExtraUpgrades.Upgrade> all = ExtraUpgrades.All.Where(u => u.Item != null && u.Base != null && UsMatch(u, only)).ToList(); int blocks = 0, hands = 0, worn = 0;
+			List<ExtraUpgrades.Upgrade> all = UmoAll().Where(u => u.Item != null && u.Base != null && UsMatch(u, only)).ToList(); int blocks = 0, hands = 0, worn = 0;
 			if (part == "" || part == "files")
 			{
 				string[] without = all.Where(u => !UmoOwn(u)).Select(u => u.Name).ToArray(); Check(ref ok, without.Length == 0, all.Count + " upgrades with a model of their own" + (without.Length > 0 ? ", NOT " + string.Join(", ", without) : ""));
@@ -270,7 +270,9 @@ namespace DynamicIslands
 			if (ok) Log("PASS: upgrade models state, " + blocks.Count + " blocks, fingerprint " + print.ToString("X8")); else Fail("upgrade models state");
 		}
 
-		static List<ExtraUpgrades.Upgrade> UmoWornUps() { return ExtraUpgrades.All.Where(u => u.Item != null && u.Held == null && (u.Worn != null || u.Wearing != null) && UmoOwn(u)).ToList(); }
+		/// <summary>The upgrades, and everything else of ours with a whole model in the place of Raft's: monster gear, reward hats and trophies, deep-sea tools.</summary>
+		static IEnumerable<ExtraUpgrades.Upgrade> UmoAll() { return ExtraUpgrades.All.Concat(Cosmetics.All).Concat(MonsterGear.Items).Concat(RareOres.Items).Where(u => ExtraUpgrades.All.Contains(u) || UpgradeSculpts.Has(u)).Distinct(); }
+		static List<ExtraUpgrades.Upgrade> UmoWornUps() { return UmoAll().Where(u => u.Item != null && u.Held == null && (u.Worn != null || u.Wearing != null) && UmoOwn(u)).ToList(); }
 
 		/// <summary>The models of a worn upgrade on a player that are switched on now (the local one, the one others see).</summary>
 		static List<GameObject> UmoWornModels(ExtraUpgrades.Upgrade u, Network_Player p)
