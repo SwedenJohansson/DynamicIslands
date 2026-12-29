@@ -58,7 +58,12 @@ prop gate obj.name=gate
 for ux -41.8 42.2 6
 place RT_Floor walk at $ux -9.18 ground y=6 sz=0.25
 next
-place RT_Stair walkstair at 16.2 -5.28 ground sit yaw=180 sy=1.36
+# (12-29: one stair ended 1.3 m under the walk and 2 m from it; now two, one after the other along its inner edge)
+place RT_Stair walkstair at 10.09 -7.64 h=2.05 yaw=180
+place RT_Stair walkstair at 17.59 -7.64 h=5.05 yaw=180
+place RT_Pillar walk at 17.5 -7.76 h=2.05
+place RT_Pillar walk at 24.98 -7.76 h=2.05
+place RT_Pillar walk at 24.98 -7.76 h=5.05
 prop walk tint.color=#4e5358
 prop walk tint.amount=0.6
 place QuestItemPickup_Tangaroa_Token - at -11.8 -9.88 ground y=7 drop
