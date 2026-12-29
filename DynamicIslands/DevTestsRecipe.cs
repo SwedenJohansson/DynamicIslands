@@ -2073,7 +2073,7 @@ namespace DynamicIslands
 			recipeScattered.Clear();
 			recipeNoPosts = false;
 			recipeReseat = true;
-			leftOutBuried = 0;
+			leftOutBuried = 0; terraineditor.Standing.Clear(); terraineditor.Kept = 0; terraineditor.KeptMost = 0f;
 			lateFloors.Clear();
 			CaveTool.KeptBuilding = 0;
 			CaveTool.KeptBuildingNames.Clear();
@@ -3005,6 +3005,8 @@ namespace DynamicIslands
 			}
 			EditorUI.RefreshIsland();
 			recipePassed = true;
+			if (terraineditor.Kept > 0) Log("  houses kept at their height under a stroke: " + terraineditor.Kept + " time(s), up to " + terraineditor.KeptMost.ToString("F2") + " m");
+			terraineditor.Standing.Clear();
 			Log("PASS: recipe " + name + " (" + steps + " steps, " + placed + " objects placed, " + (leftOutBuried > 0 ? leftOutBuried + " left out under the ground, " : "") + (Time.realtimeSinceStartup - started).ToString("F0") + " s" + (RecipeSaved != null ? ", saved '" + RecipeSaved + "'" : "") + ")");
 		}
 
@@ -4974,6 +4976,7 @@ namespace DynamicIslands
 			if (ownCollider != null) ownCollider.enabled = true;
 			// CB1: a recipe object starts as decoration; one given an alias gets the Ready pieces' settings (ReadyDefaults)
 			result = EditorGameObject.Attach(go, name, ObjectProps.Defaults(name, false));
+			if (opt.ContainsKey("h") || (TopFrame.HasFloor && !opt.ContainsKey("ground"))) terraineditor.Standing.Add(result);
 			recipePlaced.Add(go);
 			CommandUndoRedo.UndoRedoManager.Insert(new ObjectVisibilityCommand(new[] { go }, true));
 			return null;

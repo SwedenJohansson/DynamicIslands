@@ -306,6 +306,9 @@ namespace DynamicIslands
 		static readonly Regex HousePart = new Regex("^(RT_(Floor|Wall|Pillar)|Block_(?!Wall_Fence))"), HouseFloor = new Regex("^(RT_Floor|Block_Floor|Block_Foundation)"),
 			HouseWall = new Regex("^(RT_Wall|Block_Wall_(?!Fence))");
 
+		internal static readonly HashSet<EditorGameObject> Standing = new HashSet<EditorGameObject>();
+		internal static int Kept; internal static float KeptMost;
+
 		static bool HouseBox(EditorGameObject e, out Bounds b)
 		{
 			b = default(Bounds);
@@ -325,6 +328,7 @@ namespace DynamicIslands
 		/// piece went by the ground at its own foot before: a stroke along Wreckers' Cove's lantern house set four of its walls
 		/// 0.1-0.3 m down, open under the ceiling, and Lowstreet's shops 0.75 m (12-27).
 		/// </summary>
+		/// <param name="all">With Standing: pieces a recipe set at a height of their own (h=, or in a push with a floor). A house of them stays there: the strokes after it make the ground fit it, and Lowstreet's shops went 0.75 m down with the sand dug out of their doors (12-29).</param>
 		static List<KeyValuePair<EditorGameObject, float>> HousesTogether(EditorGameObject[] all, List<KeyValuePair<EditorGameObject, float>> follow, Func<Vector3, float> was, Func<Vector3, float, bool> stood, float landY)
 		{
 			if (!follow.Any(f => HouseWall.IsMatch(f.Key.GameObjectName ?? "") || HouseFloor.IsMatch(f.Key.GameObjectName ?? ""))) return follow;
@@ -356,6 +360,7 @@ namespace DynamicIslands
 				}
 				ground.Sort();
 				float by = ground.Count > 0 && ground[ground.Count - 1] - ground[0] <= 0.3f ? ground[ground.Count / 2] : 0f;
+				if (Mathf.Abs(by) >= 0.02f && house.Any(h => Standing.Contains(parts[h].Key))) { Kept++; KeptMost = Mathf.Max(KeptMost, Mathf.Abs(by)); by = 0f; }
 				foreach (int h in house) with[parts[h].Key] = by;
 				foreach (EditorGameObject e in all)
 				{
