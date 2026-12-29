@@ -19,6 +19,8 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   ([guide 9.9](docs/GUIDE.md#99-rare-ores-from-the-sea-floor)).
 - **A tidier crafting menu** (players): upgraded tools stand in the row of the tool they come from, what the monsters give has a row of its own, and no
   row gets so long that the recipe beside it leaves the screen.
+- **No more look-alikes** (players): the armour, boots, suit and lamp made of what monsters drop, and the reward hats and trophies, were Raft's own
+  things in another colour. Each has a 3D model and a picture of its own now, and long tools can be seen in the crafting menu.
 - **Animals for your raft** (players and island makers): a dog, a cat, a rabbit, a duck, a parrot, a raccoon, a penguin, an otter, a tortoise and a
   piglet. Catch one with the net launcher or find it in a basket, and it lives on the raft: walks about on its own floor and never falls
   into the sea, eats from a **meat tray**, a **greens tray** or a grass plot, sleeps at night, has young, and helps in its own way. Rest beside

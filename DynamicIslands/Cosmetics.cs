@@ -47,10 +47,10 @@ namespace DynamicIslands.Editor
 		{
 			return new List<ExtraUpgrades.Upgrade>
 			{
-				Wear(0, AdmiralHat, "Hat_Captain", "Admiral's hat", Gold, "A golden captain's hat, given for a quest well done. Worn on the head; just for looks."),
-				Wear(1, CorsairHat, "Hat_Pirate", "Corsair's hat", Crimson, "A crimson pirate hat from a quest reward. Worn on the head; just for looks."),
-				Wear(2, ExplorerHat, "Hat_Fishing", "Explorer's hat", Jade, "A jade explorer's hat from a quest reward. Worn on the head; just for looks."),
-				Wear(3, ChieftainMask, "Hat_Tiki", "Chieftain's mask", Amber, "An amber tiki mask from a quest reward. Worn on the head; just for looks."),
+				Wear(0, AdmiralHat, "Hat_Captain", "Admiral's hat", Gold, "A blue and gold hat with a white plume, given for a quest well done. Worn on the head; just for looks."),
+				Wear(1, CorsairHat, "Hat_Pirate", "Corsair's hat", Crimson, "A crimson pirate hat with a skull and a black feather, a quest reward. Worn on the head; just for looks."),
+				Wear(2, ExplorerHat, "Hat_Fishing", "Explorer's hat", Jade, "A sun hat with goggles and a jade green scarf, a quest reward. Worn on the head; just for looks."),
+				Wear(3, ChieftainMask, "Hat_Tiki", "Chieftain's mask", Amber, "An amber mask with a crown of feathers, a quest reward. Worn on the head; just for looks."),
 				Place(4, GoldenShark, "Placeable_SharkTrophy", "Golden shark trophy", Gold, false, "A golden shark trophy, a quest reward. Place it on the raft to show it off."),
 				Place(5, SilverRhino, "Placeable_RhinoSharkTrophy", "Silver rhino shark trophy", Silver, true, "A silver rhino shark trophy, a quest reward. Place it on the raft to show it off."),
 				Place(6, JadeTiki, "Placeable_TikiPole_Complete", "Jade tiki pole", Jade, false, "A jade tiki pole, a quest reward. Place it on the raft to show it off."),

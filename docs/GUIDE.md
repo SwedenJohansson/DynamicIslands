@@ -1885,17 +1885,17 @@ quickly; it fills up again after 3 days, or never.*
 
 **Cosmetic rewards.** The mod adds hats and trophies that are only for looks and only come from your islands: chests,
 quest rewards and "give" actions hand them out (they are never crafted or learned, whatever the world settings). They
-are copies of Raft's own hats and trophies in a colour of their own, so they look at home on the raft:
+have 3D models of their own, made to look at home on the raft:
 
-| Item | Made from | What it is |
+| Item | How it looks | What it is |
 |---|---|---|
-| Admiral's hat (`DI_HatAdmiral`) | Captain's hat, gold | Worn on the head |
-| Corsair's hat (`DI_HatCorsair`) | Pirate hat, crimson | Worn on the head |
-| Explorer's hat (`DI_HatExplorer`) | Fishing hat, jade | Worn on the head |
-| Chieftain's mask (`DI_HatChieftain`) | Tiki mask, amber | Worn on the head |
-| Golden shark trophy (`DI_TrophyGoldenShark`) | Shark trophy, gold | Placed on the raft |
-| Silver rhino shark trophy (`DI_TrophySilverRhino`) | Rhino shark trophy, silver | Placed on the raft |
-| Jade tiki pole (`DI_TrophyJadeTiki`) | Tiki pole, jade | Placed on the raft |
+| Admiral's hat (`DI_HatAdmiral`) | Blue and gold, with a white plume | Worn on the head |
+| Corsair's hat (`DI_HatCorsair`) | Crimson, with a skull and a black feather | Worn on the head |
+| Explorer's hat (`DI_HatExplorer`) | A sun hat with goggles and a jade green scarf | Worn on the head |
+| Chieftain's mask (`DI_HatChieftain`) | Carved amber, with a crown of feathers | Worn on the head |
+| Golden shark trophy (`DI_TrophyGoldenShark`) | A golden shark: leaping from a wave on the floor, on a shield on the wall | Placed on the raft |
+| Silver rhino shark trophy (`DI_TrophySilverRhino`) | A silver rhino shark: on a rock, on a shield or hanging in chains | Placed on the raft |
+| Jade tiki pole (`DI_TrophyJadeTiki`) | Three carved faces of jade, one on top of the other | Placed on the raft |
 
 They are in **Add items...** like any item, and the loot preset **Cosmetics** puts the Admiral's hat and the Golden
 shark trophy in a chest. Worlds keep them like Raft's own items (worn, in chests, placed).
