@@ -1763,7 +1763,7 @@ namespace DynamicIslands.Editor
 				Graphics.Blit(src, rt, mat);
 				RenderTexture previous = RenderTexture.active;
 				RenderTexture.active = rt;
-				var tex = new Texture2D((int)r.width, (int)r.height, TextureFormat.RGBA32, false) { name = name + "_Icon" };
+				var tex = new Texture2D((int)r.width, (int)r.height, TextureFormat.RGBA32, false) { name = name + "_Tinted" };
 				tex.ReadPixels(new Rect(r.x, r.y, r.width, r.height), 0, 0);
 				if (badge.HasValue) Badge(tex, badge.Value);
 				tex.Apply(false, true);
