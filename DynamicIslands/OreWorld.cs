@@ -169,15 +169,15 @@ namespace DynamicIslands.Editor
 				case "flatin": ok = t != null && t.Flat + t.Full < 2; if (ok) { t.Flat++; Tell(t); } break;
 				case "fullin": ok = t != null && t.Flat + t.Full < 2; if (ok) { t.Full++; Tell(t); } break;
 				case "out": ok = t != null && t.Flat + t.Full > 0; if (ok) { bool full = t.Full > 0; if (full) t.Full--; else t.Flat--; Tell(t); more = full ? "full" : "flat"; } break;
-				case "horn": ok = HornDay != Today; more = ok ? OreForces.Call() : "The sea has heard the horn today. Try again tomorrow."; ok = more == null; if (ok) { HornDay = Today; Send("fx", "horn:" + data, 0, 0); if (who != Me) OreFx.Play("horn:" + data); } break;
-				case "bell": OreForces.Bell(Vec(data)); Send("fx", "bell:" + data, 0, 0); if (who != Me) OreFx.Play("bell:" + data); ok = true; break;
+				case "horn": ok = HornDay != Today; more = ok ? OreForces.Call() : "The sea has heard the horn today. Try again tomorrow."; ok = more == null; if (ok) { HornDay = Today; Everyone("horn:" + data, who); } break;
+				case "bell": OreForces.Bell(Vec(data)); Everyone("bell:" + data, who); ok = true; break;
 				case "collar": ok = PetBody.All.Any(p => p != null && p.Index == index && p.Tame) && !collars.ContainsKey(index); if (ok) { collars[index] = CollarDays; SendCollars(); } break;
 				case "tend": ok = PetWorld.Tend(index); break;
 				case "buoy": { var b = new Buoy { Id = nextBuoy++, At = Vec(data), Left = RareOres.FuelOf("DI_MoonBuoy").Full }; int at = spent.FindIndex(s => s.Key == "DI_MoonBuoy"); if (at >= 0) { b.Left = spent[at].Value; spent.RemoveAt(at); } buoys.Add(b); SendBuoys(); ok = true; break; }
 				case "buoyup": { Buoy b = buoys.FirstOrDefault(x => x.Id == (int)index); ok = b != null; if (ok) { Drop(b); if (b.Left < 19.5f) spent.Add(new KeyValuePair<string, float>("DI_MoonBuoy", b.Left)); SendBuoys(); } break; }
 				case "buoyfeed": { Buoy b = buoys.FirstOrDefault(x => x.Id == (int)index); ok = b != null && b.Left < 10f; if (ok) { b.Left = 20f; SendBuoys(); } break; }
-				case "flare": Send("fx", "flare:" + data, 0, 0); if (who != Me) OreFx.Play("flare:" + data); ok = true; break;
-				case "harpoon": Send("fx", "harpoon:" + data, 0, 0); if (who != Me) OreFx.Play("harpoon:" + data); ok = true; break;
+				case "flare": Everyone("flare:" + data, who); ok = true; break;
+				case "harpoon": Everyone("harpoon:" + data, who); ok = true; break;
 			}
 			if (who == Me) Done(what, index, ok, more, data); else Send("ok", string.Join("|", new[] { who.ToString(Inv), what, ok ? "1" : "0", more ?? "", data }), unchecked((int)index), 0);
 		}
@@ -214,6 +214,8 @@ namespace DynamicIslands.Editor
 		#region Messages
 
 		internal static void Send(string name, string data, int index, int count) { if (Raft_Network.IsHost) IslandNetwork.SendToEveryone(new IslandNetMessage { Kind = IslandNetMessage.Ores, Name = name, Data = data, Index = index, Count = count }); }
+		/// <summary>What all see and hear, but for the one who did it: that machine plays it itself with the host's answer (Done).</summary>
+		static void Everyone(string fx, ulong who) { Send("fx", who.ToString(Inv) + "|" + fx, 0, 0); if (who != Me) OreFx.Play(fx); }
 		static void Tell(Thing t) { t.Told = t.Left; Send("thing", Line(t), 0, 0); }
 		internal static void TellThing(Thing t) { Tell(t); }
 		static string BuoyLines() { return string.Join(";", buoys.Select(b => b.Id.ToString(Inv) + ":" + N(b.At.x) + ":" + N(b.At.y) + ":" + N(b.At.z) + ":" + N(b.Left)).ToArray()); }
@@ -241,7 +243,7 @@ namespace DynamicIslands.Editor
 				case "sky": OreForces.NextSky = string.IsNullOrEmpty(m.Data) ? null : m.Data; break;
 				case "ok": string[] a = (m.Data ?? "").Split(new[] { '|' }, 5); if (a.Length > 4 && a[0] == Me.ToString(Inv)) Done(a[1], unchecked((uint)m.Index), a[2] == "1", a[3], a[4]); break;
 				// (the one who asked plays it with the answer)
-				case "fx": OreFx.Play(m.Data, true); break;
+				case "fx": { int cut = m.Data.IndexOf('|'); if (cut > 0 && m.Data.Substring(0, cut) != Me.ToString(Inv)) OreFx.Play(m.Data.Substring(cut + 1), true); break; }
 			}
 		}
 		static void Learn(string s) { Thing t = Parse((s ?? "").Split(':')); if (t != null) things[t.Index] = t; }
