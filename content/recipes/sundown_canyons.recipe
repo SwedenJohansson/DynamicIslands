@@ -228,11 +228,18 @@ push at -93.5 -20 h=6.05 yaw=90
 call rt_storey b1=none b2=none f1=none f2=none l1=none l2=none l3=none r1=none r2=none r3=none
 pop
 place "Counter Left" - at -105 -16.6 h=3 yaw=0
-place "Counter Mid" teller at -104 -16.6 h=3 yaw=0
+place "Counter Mid" - at -104 -16.6 h=3 yaw=0
 place "Counter Right" - at -103 -16.6 h=3 yaw=0
+# (12-29: a counter is hollow from behind, so where it stands free a second row stands back to back with it)
+place "Counter Left" - at -103 -16.6 h=3 yaw=180
+place "Counter Mid" teller at -104 -16.6 h=3 yaw=180
+place "Counter Right" - at -105 -16.6 h=3 yaw=180
 place "VG_DecorationPrefabBase_Desk Variant" - at -104 -14.6 h=4 drop yaw=180
 place Note_Paper managerletter at -104 -14.6 h=5 drop yaw=-10
-place Loot_ChestLarge bankvault at -90.6 -17 h=3 yaw=270
+# (12-29: the mine cave's rock came through the vault's back corner: an inner back wall 1.5 m before it, all moved with it)
+place RT_Wall1 - at -90.5 -17 h=3.05 yaw=90
+place RT_Wall1 - at -90.5 -20 h=3.05 yaw=90
+place Loot_ChestLarge bankvault at -92.1 -17 h=3 yaw=270
 place Zone_Trigger bankzone at -102 -17.5 h=4.5
 
 # --- The water tower on four legs, the windmill -------------------------------------------------------------------------
@@ -1119,18 +1126,18 @@ place "VG_DecorationPrefabBase_BoardWithPapers Variant" - at -133.36 -11.16 h=4.
 # shop
 place "VG_DecorationPrefabBase_WorkshopStorage_1 Variant" - at -98.09 -19.30 h=3.110 sit yaw=90
 place Shelf_Empty_02 - at -97.91 -19.17 h=3.110 sit yaw=90
-place Placeable_Cupboard_Large - at -90.49 -14.30 h=3.110 sit yaw=180
-place Bottles_01 - at -91.60 -14.42 h=3.110 sit yaw=274
-place Bowl_02 - at -90.06 -14.28 h=3.748 sit yaw=182
-place Vases_03 - at -91.18 -14.33 h=3.748 sit yaw=2
-place UT_MarketStackBox01 - at -94.13 -16.91 h=3.110 sit
+place Placeable_Cupboard_Large - at -91.99 -14.30 h=3.110 sit yaw=180
+place Bottles_01 - at -93.10 -14.42 h=3.110 sit yaw=274
+place Bowl_02 - at -91.56 -14.28 h=3.748 sit yaw=182
+place Vases_03 - at -92.68 -14.33 h=3.748 sit yaw=2
+place UT_MarketStackBox01 - at -95.20 -19.20 h=3.110 sit
 place UT_MarketBasket01 - at -102.53 -14.49 h=3.110 sit yaw=180
 place UT_MarketCrateSmall03 - at -96.38 -14.38 h=3.110 sit yaw=180
 place UT_MarketBasket02 - at -105.40 -14.49 h=3.110 sit yaw=180
 place TP_Moontown_Barrel01_Clean - at -97.12 -19.56 h=3.110 sit
 place TP_Moontown_SealedCrate01_Clean - at -98.53 -18.17 h=3.110 sit yaw=270
 place LargePlant2 - at -99.44 -19.29 h=3.110 sit
-place Placeable_Clock_Fine - at -89.19 -16.16 h=4.810 sit yaw=270
+place Placeable_Clock_Fine - at -90.69 -16.16 h=4.810 sit yaw=270
 # store
 place Shelf_Empty_01 - at -127.83 4.42 h=3.097 sit yaw=180
 place Shelf_Empty_02 - at -123.82 4.42 h=3.020 sit yaw=180

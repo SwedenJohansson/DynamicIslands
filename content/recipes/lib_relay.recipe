@@ -27,7 +27,12 @@ place Relay_Wall_support - at -10.467 0
 place Relay_Wall_support - at -3.489 -10.467
 place Relay_Wall_support - at -10.467 -10.467
 place Relay_Roof_End - at -6.978 0.2 y=4.49
-place Relay_Roof_Mid - at -6.978 -3.46 y=4.49
+# (12-29: the middle at its own length left slits of 6 and 17 cm to the ends, so it's 8 % longer and 1.5 cm under them.
+# An end's planked triangle shows from outside only - from the room it was open sky - so a second end, flattened to 11 cm
+# and turned round, stands inside each)
+place Relay_Roof_Mid - at -6.978 -3.363 y=4.475 sz=1.085
+place Relay_Roof_End - at -6.978 -0.06 y=4.475 yaw=180 sz=0.03
+place Relay_Roof_End - at -6.978 -10.407 y=4.475 sz=0.03
 place Relay_Roof_End - at -6.978 -10.67 y=4.49 yaw=180
 line Relay_Fence_wood from 0 -10.467 to 0 0 step=1.825 y=0
 line Relay_Fence_wood from -3.489 0 to 0 0 step=1.825 y=0
