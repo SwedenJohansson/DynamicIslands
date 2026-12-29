@@ -179,7 +179,7 @@ namespace DynamicIslands.Editor
 			if (shot != null) return shot; if (store == null) { store = new GameObject("CI_OreArrows"); store.SetActive(false); DontDestroyOnLoad(store); } shot = Instantiate(like, store.transform, false); shot.name = "DI_ObsidianArrow"; Look(shot); Arrow a = shot.GetComponentInChildren<Arrow>(true); if (a != null) { Traverse d = Traverse.Create(a).Field("damage"); d.SetValue(d.GetValue<float>() * ArrowHarder); }
 			PickupItem p = shot.GetComponentInChildren<PickupItem>(true); if (p != null) { if (p.itemInstance != null) p.itemInstance = new ItemInstance(mine, 1, mine.MaxUses); if (p.yieldHandler != null) p.gameObject.AddComponent<OreArrow>().Kept = p.yieldHandler; } return shot;
 		}
-		/// <summary>Our arrow (0.96 m, its point to +Z) in the place of Raft's, along that one's longest side: in the hand Raft's mesh lies along Z with its point to -Z, the one that flies along another side, its point where the arrow flies.</summary>
+		/// <summary>Our arrow (0.96 m, its point to +Z) in the place of Raft's, along that one's longest side: Raft's mesh lies along Y with its point to +Y, on the string as in flight (12-29; where another one lies otherwise, its point goes where the arrow flies).</summary>
 		static float Long(Vector3 v) { return Mathf.Max(v.x, v.y, v.z); }
 		static void Look(GameObject o)
 		{
