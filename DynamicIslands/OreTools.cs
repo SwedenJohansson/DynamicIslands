@@ -126,7 +126,7 @@ namespace DynamicIslands.Editor
 	public sealed class OreGlow : MonoBehaviour
 	{
 		const int Most = 3; const float High = 1.5f, Wide = 0.55f;
-		Network_Player player; float next; readonly List<TreasurePoint> near = new List<TreasurePoint>(); readonly List<GameObject> glows = new List<GameObject>(); static Mesh strip; static Material paint;
+		Network_Player player; float next; readonly List<TreasurePoint> near = new List<TreasurePoint>(); readonly List<GameObject> glows = new List<GameObject>(); static Mesh strip, star; static Material paint; const int Stars = 7;
 		public int Shown { get { return glows.Count(g => g != null && g.activeSelf); } }
 		void Update()
 		{
@@ -143,22 +143,27 @@ namespace DynamicIslands.Editor
 				if (near[i] == null || glows[i] == null) { if (glows[i] != null) glows[i].SetActive(false); continue; } Transform g = glows[i].transform; g.position = near[i].transform.position; if (c == null) continue; Vector3 d = c.transform.position - g.position; d.y = 0f; if (d.sqrMagnitude > 0.01f) g.rotation = Quaternion.LookRotation(-d.normalized, Vector3.up);
 				// (stronger the nearer, breathing slowly)
 				float a = Mathf.Clamp01(1.15f - d.magnitude / OreTools.GlowNear) * (0.75f + 0.25f * Mathf.Sin(Time.time * 2.2f + i)); glows[i].GetComponent<MeshRenderer>().material.color = new Color(1f, 1f, 1f, a); Light l = glows[i].GetComponent<Light>(); if (l != null) l.intensity = 1.6f * a;
+				// (sparks that rise out of the ground, turn and go out: white, so they are seen on grass at noon too)
+				for (int k = 0; k < Stars && k < g.childCount; k++) { float t = Mathf.Repeat(Time.time * 0.32f + k * 0.37f, 1f), size = 0.13f * Mathf.Sin(Mathf.PI * t) * (0.7f + 0.3f * Mathf.Sin(Time.time * 9f + k * 2f)) * (1f + 0.25f * (k % 3)); Transform w = g.GetChild(k); w.localPosition = new Vector3(Mathf.Sin(k * 2.4f + t) * 0.42f, 0.05f + t * 1.35f, Mathf.Cos(k * 1.7f) * 0.15f - 0.05f); w.localRotation = Quaternion.Euler(0f, 0f, k * 25f + Time.time * 35f); w.localScale = Vector3.one * size; }
 			}
 		}
 		void OnDisable() { foreach (GameObject g in glows) if (g != null) g.SetActive(false); next = 0f; }
 		void OnDestroy() { foreach (GameObject g in glows) if (g != null) Destroy(g); }
 
-		/// <summary>A soft upright shimmer that starts in the ground, with a light.</summary>
+		/// <summary>A soft blue shimmer that rises from the ground with sparks in it, and a light.</summary>
 		static GameObject Make()
 		{
 			if (strip == null)
 			{
-				strip = new Mesh { name = "CI_OreGlow", hideFlags = HideFlags.HideAndDontSave }; Color a = new Color(0.62f, 0.85f, 1f, 0.75f), n = new Color(0.62f, 0.85f, 1f, 0f); const int K = 6; var v = new List<Vector3>(); var col = new List<Color>(); var t = new List<int>();
-				for (int r = 0; r <= K; r++) { float y = r / (float)K, s = Mathf.Sin(Mathf.PI * Mathf.Clamp01(0.18f + 0.82f * y)); foreach (int x in new[] { -1, 0, 1 }) { v.Add(new Vector3(x * Wide * (0.45f + 0.55f * s), -0.15f + y * High, 0f)); col.Add(x == 0 ? Color.Lerp(n, a, s * (1f - 0.6f * y)) : n); } }
+				strip = new Mesh { name = "CI_OreGlow", hideFlags = HideFlags.HideAndDontSave }; Color a = new Color(0.22f, 0.58f, 1f, 0.6f), n = new Color(0.22f, 0.58f, 1f, 0f); const int K = 12; var v = new List<Vector3>(); var col = new List<Color>(); var t = new List<int>();
+				for (int r = 0; r <= K; r++) { float y = r / (float)K; foreach (int x in new[] { -1, 0, 1 }) { v.Add(new Vector3(x * Wide * (1f - 0.55f * y), -0.05f + y * High, 0f)); col.Add(x == 0 ? Color.Lerp(n, a, Mathf.Clamp01(y * 5f) * (1f - y) * (1f - y)) : n); } }
 				for (int r = 0; r < K; r++) for (int x = 0; x < 2; x++) { int i = r * 3 + x; t.AddRange(new[] { i, i + 3, i + 1, i + 1, i + 3, i + 4 }); } strip.SetVertices(v); strip.SetColors(col); strip.SetTriangles(t, 0); strip.RecalculateBounds();
+				star = new Mesh { name = "CI_OreSpark", hideFlags = HideFlags.HideAndDontSave }; v.Clear(); col.Clear(); t.Clear(); v.Add(Vector3.zero); col.Add(Color.white);
+				for (int k = 0; k < 8; k++) { float w = k * Mathf.PI / 4f; v.Add(new Vector3(Mathf.Cos(w), Mathf.Sin(w), 0f) * (k % 2 == 0 ? 1f : 0.24f)); col.Add(k % 2 == 0 ? new Color(0.45f, 0.8f, 1f, 0.7f) : new Color(0.75f, 0.92f, 1f, 1f)); t.AddRange(new[] { 0, 1 + (k + 1) % 8, 1 + k }); } star.SetVertices(v); star.SetColors(col); star.SetTriangles(t, 0); star.RecalculateBounds();
 				paint = new Material(Shader.Find("Sprites/Default")) { renderQueue = UpgradeParts.OverSea, hideFlags = HideFlags.HideAndDontSave };
 			}
-			var g = new GameObject("CI_OreGlow"); g.AddComponent<MeshFilter>().sharedMesh = strip; MeshRenderer mr = g.AddComponent<MeshRenderer>(); mr.sharedMaterial = paint; mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; mr.receiveShadows = false;
+			var g = new GameObject("CI_OreGlow"); g.AddComponent<MeshFilter>().sharedMesh = strip; MeshRenderer mr = g.AddComponent<MeshRenderer>(); mr.sharedMaterial = paint; mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; mr.receiveShadows = false; Material own = mr.material;
+			for (int k = 0; k < Stars; k++) { var w = new GameObject("spark"); w.transform.SetParent(g.transform, false); w.transform.localScale = Vector3.zero; w.AddComponent<MeshFilter>().sharedMesh = star; MeshRenderer wr = w.AddComponent<MeshRenderer>(); wr.sharedMaterial = own; wr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; wr.receiveShadows = false; }
 			Light l = g.AddComponent<Light>(); l.type = LightType.Point; l.color = new Color(0.62f, 0.85f, 1f); l.range = 3f; l.shadows = LightShadows.None; return g;
 		}
 	}
