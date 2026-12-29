@@ -907,7 +907,7 @@ prop domchest obj.name=domchest
 prop domchest beh.hidden=1
 prop domchest loot.refill=0
 prop domchest note.title=Domino Prize
-loot domchest Scrap*5;Nail*8;Cooked_Salmon*2;Glass*2;TradeToken*2
+loot domchest Scrap*5;Nail*8;Cooked_Salmon*2;Glass*2;TradeToken*2;DI_Emerald*1
 call hw_note x=59.8 z=-31.5 yaw=40 al=domnote
 # --- the chess table by the shore, half a game on it (finished on the Final Square, island 10) -------------------------------
 place Placeable_Table_Square_Tall chesst at -44 -44 ground sit
@@ -1227,6 +1227,12 @@ prop gdiep if.use=!signal|gdie
 prop gdiep on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||event:/ui/click\njournal|Golden Key, VIII|Eight. You may go first today. That is what birthdays are for.\nwait|2.5\nmessage||A twist of brown paper is tied to it, with VIII on the outside. Inside the paper it says: "Eight. You may go first today. That is what birthdays are for."
 story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Drowned Gambit hides one.|of=14
 # --- end golden key ---
+# --- rare ores (ores.py) ---
+scatter Pickup_Landmark_Iron 1 at 0 0 r=120 seed=7610 wet deep=14 free=2 as=orelump1
+prop orelump1 ore=emerald
+scatter Pickup_Landmark_Iron 1 at 0 0 r=120 seed=7611 wet deep=14 free=2 as=orelump2
+prop orelump2 ore=emerald
+# --- end rare ores ---
 # --- the new animals (pets.py) ---
 place Creature_Rabbit petrabbit at -19 -47 ground yaw=40
 place Creature_Rabbit petrabbit at -49 -3 ground yaw=150

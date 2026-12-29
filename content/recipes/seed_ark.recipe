@@ -266,7 +266,7 @@ prop dvan tint.color=#8a9aa6
 prop dvan tint.amount=0.5
 place Loot_ChestSmall dwreckchest at -10.1 -35.5 ground sit yaw=137
 note dwreckchest Frozen chest | Frozen to the runner: wool, rope and a tin of nails.
-loot dwreckchest Wool*3;Rope*2;Nail*8
+loot dwreckchest Wool*3;Rope*2;Nail*8;DI_AmberBalm*2
 prop dwreckchest loot.refill=0
 # (ground check 10-30: the hatch came down on a slope at 41 -26.7, its top 0.6 m under the ground - the ground there
 # levelled first, so the hatch lands on the flat; levelling after it only carried the hatch down with the ground)

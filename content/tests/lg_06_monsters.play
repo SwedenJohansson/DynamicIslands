@@ -12,9 +12,9 @@ picture mon06_2 17.0 +2.2 77.1 22.0 +1 82.0 aim=Crocodile light
 at -24.0 9.7 h=6.1
 wait 4
 picture mon06_3 -24.0 7.8 9.7 -29.0 6.9 9.4 aim=Ghost light
-at -31.0 7.6 h=3.1
+at -24.6 8.6 h=3.1
 wait 4
-picture mon06_4 -31.0 4.8 7.6 -28.3 3.9 11.7 aim=Ghost light
+picture mon06_4 -24.6 4.8 8.6 -28.3 3.9 11.7 aim=Ghost light
 at -26.0 24.4 h=9.1
 wait 4
 picture mon06_5 -26.0 10.8 24.4 -22.7 9.9 20.6 aim=Straw_man light

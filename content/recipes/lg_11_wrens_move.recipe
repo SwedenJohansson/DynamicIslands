@@ -2324,7 +2324,7 @@ prop cel3box loot.refill=0
 loot hatbox Hat_Pilot*1;TradeToken*2
 prop hatbox note.title=Hat box
 prop hatbox loot.refill=0
-loot letters TradeToken*2;Feather*6;Glass*2
+loot letters TradeToken*2;Feather*6;Glass*2;DI_AmberBalm*2
 prop letters note.title=Returned to sender
 prop letters loot.refill=0
 loot mamabox Leather*5;Wool*3;HealingSalve_Good*1;TradeToken*2
@@ -3121,6 +3121,12 @@ prop gdiep if.use=!signal|gdie
 prop gdiep on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||event:/ui/click\njournal|Golden Key, XVIII|Eighteen. Nobody is grown up. One gets longer, and then one has to pay for the window oneself.\nwait|2.5\nmessage||A twist of brown paper is tied to it, with XVIII on the outside. Inside the paper it says: "Eighteen. Nobody is grown up. One gets longer, and then one has to pay for the window oneself."
 story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Drowned Gambit hides one.|of=14
 # --- end golden key ---
+# --- rare ores (ores.py) ---
+scatter Pickup_Landmark_Iron 1 at 0 0 r=120 seed=7710 wet deep=14 free=2 as=orelump1
+prop orelump1 ore=obsidian
+scatter Pickup_Landmark_Iron 1 at 0 0 r=120 seed=7711 wet deep=14 free=2 as=orelump2
+prop orelump2 ore=stariron
+# --- end rare ores ---
 # hanging rocks
 clear at 64.1 -7.2 r=1.2 all only=^CaravanIsland_SmallRock_2\b
 clear at -71.0 18.6 r=1.2 all only=^CaravanIsland_SmallRock_2\b

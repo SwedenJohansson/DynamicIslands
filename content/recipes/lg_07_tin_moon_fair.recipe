@@ -2612,7 +2612,7 @@ call lg_box x=-41.1 y=8.125 z=3.8 w=1 h=0.95 d=1.6 al=tdesk
 place Placeable_MajorTom coffeepot at -41.1 3.6 y=8.6 yaw=60
 place Drawer_01 officedrawer at -33 11.7 y=7.65 yaw=0
 note officedrawer Office Memo | TO ALL STAFF OF TOMORROW\n\nThe rocket on the hill will be pointed at the moon on Fair Day, from MISSION CONTROL on floor seven.\nThe course card is to be kept in the model room on floor four, NOT in the lift, NOT in anybody's hat.\n\nWhen the day comes, whoever has the card puts it in the slot on the desk and presses the red button. That is all. Do not press anything else. There is nothing else, but do not press it.\n\n- T. Quill, Director of Tomorrow
-loot officedrawer TradeToken*2;Battery*1;CircuitBoard*1;Bolt*2
+loot officedrawer TradeToken*2;Battery*1;CircuitBoard*1;Bolt*2;DI_Moonstone*2
 prop officedrawer loot.refill=0
 place BedDouble tbed at -33.5 11.7 y=12.15 yaw=0
 place Bedsidetable_01 tbside at -31.4 11.3 y=12.15 yaw=0
@@ -3438,6 +3438,12 @@ call lg_paint al=cspole c=#7a5a3a
 call lg_paint al=csgrip c=#c8372d
 call lg_paint al=csdk c=#a57a4e
 # --- end for two ---
+# --- rare ores (ores.py) ---
+scatter Pickup_Landmark_Iron 1 at 0 0 r=120 seed=7670 wet deep=14 free=2 as=orelump1
+prop orelump1 ore=moonstone
+scatter Pickup_Landmark_Iron 1 at 0 0 r=120 seed=7671 wet deep=14 free=2 as=orelump2
+prop orelump2 ore=moonstone
+# --- end rare ores ---
 # --- the new animals (pets.py) ---
 place Creature_Piglet petpiglet at 61 -19 ground yaw=40
 place Creature_Piglet petpiglet at 49 11 ground yaw=150

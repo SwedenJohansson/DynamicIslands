@@ -2367,7 +2367,7 @@ place Placeable_BeeHive wildhive at -71 22 ground yaw=80 sit
 place Creature_BugSwarm_Bee bees at -69.5 23 ground y=1.4
 prop bees creature.count=1
 place Loot_ChestSmall beebox at -73 24.5 ground yaw=100 sit
-loot beebox HoneyComb*4;Jar_Honey*2
+loot beebox HoneyComb*4;Jar_Honey*2;DI_Amber*2
 prop beebox note.title=The Beekeeper's Box
 prop beebox loot.refill=0
 # --- end monsters ---
@@ -2413,6 +2413,12 @@ prop gdiep if.use=!signal|gdie
 prop gdiep on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||event:/ui/click\njournal|Golden Key, XII|Twelve. Your grandfather cheats with dice. He thinks that nobody knows. Let him think it.\nwait|2.5\nmessage||A twist of brown paper is tied to it, with XII on the outside. Inside the paper it says: "Twelve. Your grandfather cheats with dice. He thinks that nobody knows. Let him think it."
 story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Drowned Gambit hides one.|of=14
 # --- end golden key ---
+# --- rare ores (ores.py) ---
+scatter Pickup_Landmark_Iron 1 at 0 0 r=120 seed=7650 wet deep=14 free=2 as=orelump1
+prop orelump1 ore=emerald
+scatter Pickup_Landmark_Iron 1 at 0 0 r=120 seed=7651 wet deep=14 free=2 as=orelump2
+prop orelump2 ore=obsidian
+# --- end rare ores ---
 # --- the new animals (pets.py) ---
 place Creature_Raccoon petraccoon at -23.0 -9.0 ground yaw=40
 place Creature_Raccoon petraccoon at 63.0 -45.0 ground yaw=150

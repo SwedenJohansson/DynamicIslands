@@ -6040,7 +6040,7 @@ loot q_store1 Scrap*4;Plastic*3;Glass*2
 prop q_store1 note.title=Stores: odds and ends
 prop q_store1 loot.refill=0
 place Loot_Crate q_store2 at -33 10.6 y=25.65 yaw=46
-loot q_store2 TradeToken*3;Battery*1
+loot q_store2 TradeToken*3;Battery*1;DI_StarIronIngot*1
 prop q_store2 note.title=Stores: prize money
 prop q_store2 loot.refill=0
 place Loot_Crate q_store3 at -31.4 10.6 y=25.65 yaw=69
@@ -6361,6 +6361,12 @@ prop gdiep if.use=!signal|gdie
 prop gdiep on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||event:/ui/click\njournal|Golden Key, XVII|Seventeen. If you have to go, then go. Leave a lamp on, so that you can find the way when you have finished going.\nwait|2.5\nmessage||A twist of brown paper is tied to it, with XVII on the outside. Inside the paper it says: "Seventeen. If you have to go, then go. Leave a lamp on, so that you can find the way when you have finished going."
 story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Drowned Gambit hides one.|of=14
 # --- end golden key ---
+# --- rare ores (ores.py) ---
+scatter Pickup_Landmark_Iron 1 at 0 0 r=120 seed=7700 wet deep=14 free=2 as=orelump1
+prop orelump1 ore=emerald
+scatter Pickup_Landmark_Iron 1 at 0 0 r=120 seed=7701 wet deep=14 free=2 as=orelump2
+prop orelump2 ore=stariron
+# --- end rare ores ---
 # hanging rocks
 clear at 34.6 138.6 r=1.2 all only=^CaravanIsland_SmallRock_2\b
 clear at 29.4 142.0 r=1.2 all only=^CaravanIsland_SmallRock_2\b

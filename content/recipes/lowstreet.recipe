@@ -324,7 +324,7 @@ note lampshop Lamp shop | The lamp shop's safe: the advanced headlight's plans.
 note diner Diner | The diner's kitchen locker: the steering wheel's plans, a menu, a jar of salt.
 note toybox Toy box at No. 14 | A child's toy box on the Penns' table.
 prop toybox on.open=message||The box is empty: only a tram-shaped dent in the felt, and a label in a child's capitals - PIP'S TRAM. DO NOT TUCH. Somebody took it out in a hurry.
-loot toybox Plastic*2;Rope*1
+loot toybox Plastic*2;Rope*1;DI_Emerald*1
 prop toybox loot.refill=0
 note storeoffice Floor manager's office | The floor manager's desk, under the fallen floor: the cage key on its ring.
 loot projectorbox Blueprint_MotorWheel*1;MetalIngot*2;Plastic*2;BioFuel*4

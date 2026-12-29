@@ -221,7 +221,7 @@ place Loot_ChestSmall wcseacavechest at -52.9 -66.9 h=5.5 drop yaw=225
 prop wcseacavechest obj.name=wcseacavechest
 prop wcseacavechest loot.refill=0
 note wcseacavechest Wreckers' sea chest | The wreckers' own chest, kept out of the longhouse share: ship's brass, a sextant with a cracked mirror, rope and a purse of tokens.
-loot wcseacavechest TradeToken*3;CopperIngot*2;Rope*3;Glass*2
+loot wcseacavechest TradeToken*3;CopperIngot*2;Rope*3;Glass*2;DI_BlackPearl*2
 # (b) the land way under the Crown
 # (11-17 w15E) the floors had come out 9.9 / 7.6 / 5.7 (mouth / passage / room: three strokes, each pressed at its own
 # ground and let down till rock was over it - the short mouth stroke on the Crown's slope, the wide room under a thin

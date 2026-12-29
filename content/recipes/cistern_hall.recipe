@@ -157,7 +157,7 @@ prop dvan tint.color=#6b4a32
 prop dvan tint.amount=0.5
 place Loot_ChestSmall dwreckchest at 32.9 -9.7 ground sit yaw=117
 note dwreckchest Salvage chest | A salvager's chest: copper, bolts and a coil of rope.
-loot dwreckchest CopperIngot*2;Bolt*2;Rope*2
+loot dwreckchest CopperIngot*2;Bolt*2;Rope*2;DI_Emerald*1
 prop dwreckchest loot.refill=0
 call hatchcache x=12.7 z=36.9 r=4 seed=13791 alias=dhatch chest=dhatchchest items=MetalIngot*2;CopperIngot*2;Bolt*3
 call treasure x=-18.9 z=-34.1 r=6 n=1 seed=13792

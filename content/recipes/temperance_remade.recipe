@@ -287,7 +287,7 @@ loot whalercrate story:cavekey*1;Rope*2;Scrap*2
 prop whalercrate loot.refill=0
 call hw_zone x=-50 z=-35 al=icecavez id=icecave r=4 msg="A cave in the crags, its mouth half drifted shut - an iron-bound chest inside, locked."
 note icecavebox Whalers' chest | The whalers' iron-bound chest, kept in the cave out of the weather: their share of the last good season.
-loot icecavebox TitaniumIngot*1;TitaniumOre*2;CopperIngot*2;Leather*2
+loot icecavebox TitaniumIngot*1;TitaniumOre*2;CopperIngot*2;Leather*2;DI_Moonstone*2
 prop icecavebox loot.refill=0
 prop icecavebox if.open=has|story:cavekey|1
 prop icecavebox else.open=message||Locked - an iron lock, old as the whalers. The fisherman's log said where their key went.

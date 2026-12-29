@@ -2778,7 +2778,7 @@ prop battbox loot.refill=0
 loot vanebox Mystery_Package*1;TradeToken*2
 prop vanebox note.title=Property of Miss Vane
 prop vanebox loot.refill=0
-loot anchbox Hinge*4;MetalIngot*5;TitaniumOre*2
+loot anchbox Hinge*4;MetalIngot*5;TitaniumOre*2;DI_StarIronIngot*1
 prop anchbox note.title=The boatswain's chest
 prop anchbox loot.refill=0
 loot pumpbox TitaniumOre*2;TradeToken*2;VineGoo*3
@@ -3520,6 +3520,12 @@ prop gdiep if.use=!signal|gdie
 prop gdiep on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||event:/ui/click\njournal|Golden Key, XVI|Sixteen. You may borrow the boat. Bring it back. Bring yourself back as well, and that first.\nwait|2.5\nmessage||A twist of brown paper is tied to it, with XVI on the outside. Inside the paper it says: "Sixteen. You may borrow the boat. Bring it back. Bring yourself back as well, and that first."
 story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Drowned Gambit hides one.|of=14
 # --- end golden key ---
+# --- rare ores (ores.py) ---
+scatter Pickup_Landmark_Iron 1 at 0 0 r=120 seed=7690 wet deep=14 free=2 as=orelump1
+prop orelump1 ore=obsidian
+scatter Pickup_Landmark_Iron 1 at 0 0 r=120 seed=7691 wet deep=14 free=2 as=orelump2
+prop orelump2 ore=obsidian
+# --- end rare ores ---
 # --- the new animals (pets.py) ---
 place Creature_Otter petotter at -13.0 -55.0 ground yaw=40
 place Creature_Otter petotter at 7.0 -53.0 ground yaw=150

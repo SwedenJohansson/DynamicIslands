@@ -491,7 +491,7 @@ note yachtchest Planner's cabin chest | Vera's cabin chest: charts, a pair of su
 loot yachtchest story:crewkey*1;Hat_Glasses_Aviator*1;Rope*2
 prop yachtchest loot.refill=0
 note crewlocker Crew's locker | The crew's locker: five sets of overalls, radios with dead batteries, and the plan of the job pinned inside the door.
-loot crewlocker Battery*1;Rope*3;Plastic*3
+loot crewlocker Battery*1;Rope*3;Plastic*3;DI_MoonFlare*3
 prop crewlocker loot.refill=0
 prop crewlocker if.open=quest|4\nhas|story:crewkey|1
 prop crewlocker else.open=message||The crew's locker is padlocked. The planner's briefing said the key is in her cabin chest.

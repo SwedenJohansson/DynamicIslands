@@ -269,7 +269,7 @@ prop hwmaya on.choice1=journal|Weirkeeper Maya's page|The Isobar Club ordered it
 prop hwmaya on.choice2=hide|hwculvertgate\nmessage||Maya leans on the old wheel and the culvert gate under the pool grinds up. Below the weir the water drops away.
 prop hwmaya on.choice3=message||Maya pulls her hood up. Stay dry. Nobody has managed it yet.
 note hwgaugechest Gauge store | The weirkeeper's dry store at the top of the spill culvert: the spare gauge glass, rope, and a tin of bolts.
-loot hwgaugechest Glass*2;Rope*2;Bolt*3;TitaniumOre*1
+loot hwgaugechest Glass*2;Rope*2;Bolt*3;TitaniumOre*1;DI_StarIronLump*1
 # RAIN 10-26: rocks left hanging by the new hills
 clear at -26.2 20 r=2 only=BigRock_2
 clear at -35.9 -24.15 r=1.5 only=SmallRock_03

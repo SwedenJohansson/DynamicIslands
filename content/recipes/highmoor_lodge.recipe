@@ -386,7 +386,7 @@ loot pantry Cooked_GenericMeat*2;Raw_Potato*3;Jar_Honey*1
 prop pantry loot.refill=0
 loot jettybox Rope*3;Plank*5;Nail*6
 prop jettybox loot.refill=0
-loot shedbox Bolt*3;Scrap*3;BioFuel*1
+loot shedbox Bolt*3;Scrap*3;BioFuel*1;DI_Amber*2
 prop shedbox loot.refill=0
 loot sunkbarrel Scrap*3;MetalOre*2;Plastic*2
 prop sunkbarrel loot.refill=0

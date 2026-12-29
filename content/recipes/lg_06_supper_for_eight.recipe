@@ -4280,7 +4280,7 @@ prop ninthguest creature.respawn=0
 prop ninthguest boss.phase=0.5
 prop ninthguest on.defeat=message||The Ninth Guest shuts his mouth at last. It took eight people, one soup and you.
 place Loot_Chest silverbox at 13 78 ground yaw=150 sit
-loot silverbox TitaniumIngot*2;CircuitBoard*2;Battery_Advanced*1;HealingSalve_Good*2;TradeToken*4
+loot silverbox TitaniumIngot*2;CircuitBoard*2;Battery_Advanced*1;HealingSalve_Good*2;TradeToken*4;DI_Obsidian*2
 prop silverbox note.title=The Good Silver
 prop silverbox loot.refill=0
 place Note_Sign crocsign at 26 64 ground yaw=195 sit
@@ -4466,6 +4466,12 @@ call lg_paint al=csaws c=#b0492f
 call lg_paint al=csawn c=#b0492f
 call lg_paint al=cpile c=#a57a4e
 # --- end for two ---
+# --- rare ores (ores.py) ---
+scatter Pickup_Landmark_Iron 1 at 0 0 r=120 seed=7660 wet deep=14 free=2 as=orelump1
+prop orelump1 ore=obsidian
+scatter Pickup_Landmark_Iron 1 at 0 0 r=120 seed=7661 wet deep=14 free=2 as=orelump2
+prop orelump2 ore=moonstone
+# --- end rare ores ---
 # --- the new animals (pets.py) ---
 place Creature_Duck petduck at 31.0 -83.0 ground yaw=40
 place Creature_Duck petduck at 1.0 -87.0 ground yaw=150

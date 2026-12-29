@@ -2151,7 +2151,7 @@ prop linebox loot.refill=0
 loot mistbox TradeToken*3;Wool*4;HealingSalve_Good*1
 prop mistbox note.title=What the fog was sitting on
 prop mistbox loot.refill=0
-loot winterbox Battery*1;Leather*3;CopperIngot*3
+loot winterbox Battery*1;Leather*3;CopperIngot*3;DI_Emerald*1
 prop winterbox note.title=Put by for the winter
 prop winterbox loot.refill=0
 scatter "Pickup_Landmark_Iron 1" 5 at 58 -30 r=8 seed=1401 free=1
@@ -2562,6 +2562,12 @@ prop gdiep if.use=!signal|gdie
 prop gdiep on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||event:/ui/click\njournal|Golden Key, XX|Twenty. One doesn't have to finish everything. I have never in my life got to the bottom of a jar of mustard.\nwait|2.5\nmessage||A twist of brown paper is tied to it, with XX on the outside. Inside the paper it says: "Twenty. One doesn't have to finish everything. I have never in my life got to the bottom of a jar of mustard."
 story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Drowned Gambit hides one.|of=14
 # --- end golden key ---
+# --- rare ores (ores.py) ---
+scatter Pickup_Landmark_Iron 1 at 0 0 r=120 seed=7730 wet deep=14 free=2 as=orelump1
+prop orelump1 ore=moonstone
+scatter Pickup_Landmark_Iron 1 at 0 0 r=120 seed=7731 wet deep=14 free=2 as=orelump2
+prop orelump2 ore=stariron
+# --- end rare ores ---
 # hanging rocks
 clear at 83.5 -52.1 r=1.2 all only=^SmallRock_02\b
 clear at 49.2 -66.8 r=1.2 all only=^SmallRock_02\b

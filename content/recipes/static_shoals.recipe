@@ -167,7 +167,7 @@ prop spottercrate note.title=Spotter plane's crate
 story teovoice|Teo's voice|Placeable_Reciever|Teo's voice on the net house radio: the drop by the spotter plane, and the Engine's pull to the south.
 prop spottercrate if.open=has|story:raft-Vasagatan_BoltCutter|1
 prop spottercrate else.open=message||The spotter crate is chained to the wing. Bolt cutters would get through the chain.
-loot spottercrate TitaniumOre*2;Battery*1;Rope*3
+loot spottercrate TitaniumOre*2;Battery*1;Rope*3;DI_StarIronIngot*2
 prop spottercrate loot.refill=0
 
 # --- Story pass (10-24 storyfix): a DARK MAZE instead of the tower and the pit - the Fleet's cable store, a stone block

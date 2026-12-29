@@ -2136,7 +2136,7 @@ prop towerbox loot.refill=0
 loot colbox Placeable_Recipe_StrawberryColada*1;Placeable_Recipe_SimpleSmoothie*1;TradeToken*2
 prop colbox note.title=From the Management
 prop colbox loot.refill=0
-loot hotelbox Placeable_Recipe_HeartyStew*1;Cassette_Elevator*1;Wool*4;Leather*2;Placeable_Painting_Tangaroa_1*1;Placeable_Painting_Tangaroa_2*1
+loot hotelbox Placeable_Recipe_HeartyStew*1;Cassette_Elevator*1;Wool*4;Leather*2;Placeable_Painting_Tangaroa_1*1;Placeable_Painting_Tangaroa_2*1;DI_Amber*1
 prop hotelbox note.title=Lost property, Hotel
 prop hotelbox loot.refill=0
 loot cavebox TitaniumOre*2;Battery*1;HealingSalve*2
@@ -3103,6 +3103,12 @@ call lg_paint al=csple0 c=#ffffff
 call lg_paint al=csple1 c=#ffffff
 call lg_paint al=csple2 c=#ffffff
 # --- end for two ---
+# --- rare ores (ores.py) ---
+scatter Pickup_Landmark_Iron 1 at 0 0 r=120 seed=7680 wet deep=14 free=2 as=orelump1
+prop orelump1 ore=stariron
+scatter Pickup_Landmark_Iron 1 at 0 0 r=120 seed=7681 wet deep=14 free=2 as=orelump2
+prop orelump2 ore=moonstone
+# --- end rare ores ---
 # --- the new animals (pets.py) ---
 place Creature_Penguin petpenguin at 39.0 73.0 ground yaw=40
 place Creature_Penguin petpenguin at 5.0 53.0 ground yaw=150

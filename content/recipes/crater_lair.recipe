@@ -400,7 +400,7 @@ prop chiefsafe loot.refill=0
 prop chiefsafe if.open=has|story:keycard|1
 prop chiefsafe else.open=message||A card reader blinks red on the safe's door. The memo said his keycard went into the pet's pool.
 note hangarcrate Hangar crate | A crate of parts for the seaplane: bolts, steel, wire.
-loot hangarcrate Bolt*4;MetalIngot*2;Scrap*4
+loot hangarcrate Bolt*4;MetalIngot*2;Scrap*4;DI_Obsidian*3
 prop hangarcrate loot.refill=0
 note stafflocker Staff locker | A staff locker, left in a hurry: a jacket, bandages, a half-eaten sandwich.
 loot stafflocker HealingSalve*2;Leather*2;Rope*2

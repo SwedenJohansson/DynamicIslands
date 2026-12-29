@@ -116,7 +116,7 @@ note offerings Offerings on the altar | Shells, metal, things washed up from the
 loot offerings MetalIngot*2;CopperIngot*2;TradeToken*2;Feather*3
 prop offerings loot.refill=0
 note cavechest Chest in the south cave | Somebody's hoard, kept away from the village.
-loot cavechest Scrap*4;Nail*12;Bolt*2;Plank*6
+loot cavechest Scrap*4;Nail*12;Bolt*2;Plank*6;DI_RawObsidian*2
 prop cavechest loot.refill=0
 
 # ground, plants and leaves out of the rooms and off the bridges

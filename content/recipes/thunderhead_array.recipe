@@ -395,7 +395,7 @@ note ta_rewnote Earthing log | The switch drops and the hum of the rods goes qui
 note ta_rewchest Earthing switch reward | What the earthing switch kept.
 loot ta_rewchest CopperIngot*3;Battery*1;TradeToken*2
 note ta_lampchest Signe's tool roll | Signe's tool roll: insulated pliers, copper wire, and her pay.
-loot ta_lampchest CopperIngot*2;Battery*1;TradeToken*2
+loot ta_lampchest CopperIngot*2;Battery*1;TradeToken*2;DI_StarIronIngot*2
 note ta_setchest Glass case | A glass case for the fulgurites - lightning glass from the sand - and the linesmen's kitty.
 loot ta_setchest Glass*3;CopperIngot*2;TradeToken*2
 note ta_planecrate Weather plane's crate | The weather plane's crate: copper wire, a barometer, flares.

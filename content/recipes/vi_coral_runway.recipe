@@ -141,7 +141,7 @@ prop hangarlocker loot.refill=0
 prop hangarlocker obj.name=hangarlocker
 prop hangarlocker beh.hidden=1
 note loftchest Pilot's chest in the loft | The pilot's things under the hangar roof: a logbook, a leather jacket, and goods flown in and never sold.
-loot loftchest Leather*2;MetalIngot*2;CopperIngot*2;Glass*2
+loot loftchest Leather*2;MetalIngot*2;CopperIngot*2;Glass*2;DI_BlackPearl*1
 prop loftchest loot.refill=0
 
 prop runwaygen obj.name=runwaygen

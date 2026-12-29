@@ -340,7 +340,7 @@ prop mgrstrongbox loot.refill=0
 prop mgrstrongbox if.open=has|story:payroll|1\nsignal|spiked
 prop mgrstrongbox else.open=message||His strongbox. Its key went down with the Skua - and the diary asks one thing first: spike the cannon.
 note quaybarrel Barrel under the quay | A barrel under the quay: nails, rivets, a broken harpoon head.
-loot quaybarrel Nail*10;Scrap*3;MetalOre*2
+loot quaybarrel Nail*10;Scrap*3;MetalOre*2;DI_Amber*2
 prop quaybarrel loot.refill=0
 note barrackslocker Barracks locker | A whaler's locker: oilskins, a knitted hat, a tin of tobacco.
 loot barrackslocker Wool*3;Leather*2;Rope*2

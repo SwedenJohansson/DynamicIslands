@@ -3932,7 +3932,7 @@ prop treasureQ treasure.loot=TitaniumOre*3;TradeToken*2;Placeable_Figurine_Chick
 # 12-24: a bamboo clump half over a slope
 clear at 18.7 3.5 r=0.6 all only=^Bamboo_1\b
 scatter Loot_SunkenBarrel 5 at 0 0 r=120 seed=1441 wet deep=10 free=1 as=seabarrel
-loot seabarrel TitaniumOre*1;Scrap*4
+loot seabarrel TitaniumOre*1;Scrap*4;DI_StarIronLump*1
 prop seabarrel note.title=Sunken barrel
 prop seabarrel loot.refill=3
 call sk_reef x=-30 z=-78 r=14 seed=1442
@@ -4352,6 +4352,12 @@ prop gdiep if.use=!signal|gdie
 prop gdiep on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||event:/ui/click\njournal|Golden Key, XXI|Twenty-one. This one isn't a present. None of them were. They all belong to one lock, and somebody will have kept a place for them.\nwait|2.5\nmessage||A twist of brown paper is tied to it, with XXI on the outside. Inside the paper it says: "Twenty-one. This one isn't a present. None of them were. They all belong to one lock, and somebody will have kept a place for them."
 story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Drowned Gambit hides one.|of=14
 # --- end golden key ---
+# --- rare ores (ores.py) ---
+scatter Pickup_Landmark_Iron 1 at 0 0 r=120 seed=7740 wet deep=14 free=2 as=orelump1
+prop orelump1 ore=stariron
+scatter Pickup_Landmark_Iron 1 at 0 0 r=120 seed=7741 wet deep=14 free=2 as=orelump2
+prop orelump2 ore=emerald
+# --- end rare ores ---
 # --- the new animals (pets.py) ---
 place Creature_Dog petdog at -3.0 -11.0 ground yaw=40
 place Creature_Cat petcat at -4.8 -12.9 ground yaw=40

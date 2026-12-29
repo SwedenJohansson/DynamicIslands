@@ -196,7 +196,7 @@ note annexchest Annex roof chest | A maintenance chest on the annex roof, left f
 loot annexchest MetalIngot*2;CopperIngot*2;Rope*3;Glass*2
 prop annexchest loot.refill=0
 note wreckchest Wreck's chest | The sunken boat's chest, its lid swollen with salt.
-loot wreckchest Scrap*4;Plastic*6;Nail*8
+loot wreckchest Scrap*4;Plastic*6;Nail*8;DI_StarIronIngot*1
 prop wreckchest loot.refill=0
 note campnote Ring camp note | THE RING - CAMP 2\n\nWe walked the old ring road round the city. Every street goes down into the water, like stairs nobody comes back up.\nFrom the high rubble you can see the beacon blink. Teo the caretaker rowed out with eggs for us twice. He says the beacon calls the Commons home. Danni says it calls something else, and that nobody should sleep on the side that faces the trench.\nWe stopped counting the drowned towers at forty. Danni counts the nights the teal light comes instead. Nine so far. We move camp to the far side of the ring tomorrow, and Teo can keep his eggs.
 prop viewzone zone.id=spirecrest_view

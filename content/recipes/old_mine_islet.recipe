@@ -142,7 +142,7 @@ loot jcom Plank*6;Rope*3;MetalIngot*1
 prop jcom loot.refill=0
 place Loot_ChestSmall jbom at 1.30 3.21 h=11.00 sit yaw=0
 note jbom Slag stack prize | A tin hidden on the last stack - a tipper's winnings.
-loot jbom MetalIngot*2;CopperIngot*2;TitaniumIngot*1
+loot jbom MetalIngot*2;CopperIngot*2;TitaniumIngot*1;DI_Obsidian*2
 prop jbom loot.refill=0
 place Zone_Trigger jyom at 1.30 3.21 h=12.00
 prop jyom zone.id=jump_om_finale

@@ -169,7 +169,7 @@ prop cellarhatch else.use=message||The cellar hatch is bolted from below. The sm
 story cellarpin|Cellar bolt drawn|MetalIngot|The storm cellar's bolt is drawn: the lever by the ore cave dropped it.
 prop orecavechest if.open=has|story:raft-Tangaroa_KeyCard|1
 prop orecavechest else.open=message||The ore chest has a card slot stamped CONCORD. A keycard would open it.
-loot orecavechest MetalOre*4;CopperOre*3;Bolt*2;TitaniumOre*3
+loot orecavechest MetalOre*4;CopperOre*3;Bolt*2;TitaniumOre*3;DI_RawObsidian*2
 
 # --- Deep (10-24, SL14 DEEP 1-HOUR PASS): the climb - a 36 m scaffold tower on its pad beside a raised peak, a plank
 # bridge from landing 3 to the summit, the top locker, a stash on landing 2, a cairn and buried tin on the peak; the
