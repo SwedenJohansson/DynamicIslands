@@ -150,6 +150,8 @@ zone getaway
 expect step 28
 read The crew's last postcard
 expect step 29
+run CIClearInventory
+wait 1
 open Crew's strongbox
 expect item Blueprint_ZiplineBase 1
 expect done
