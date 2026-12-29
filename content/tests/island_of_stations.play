@@ -82,7 +82,7 @@ expect step 15
 # Station Lantern on the north hill: up the hill, in through its door; the ladder up the front to the roof and the
 # telescope; the file box, the crate
 walk -14 46 to -10 51 to -9.5 53.5 h=14.05
-walk -9.5 53.5 to -9.5 57 to -8 59.5 h=14.05 below=16
+walk -9.5 53.5 to -9.5 56.6 to -8.6 57.6 h=14.05 below=16
 climb -7 55.35 h=14.05
 walk -7.5 56.5 to -7.5 58 h=17.05 below=19
 zone stationlantern
