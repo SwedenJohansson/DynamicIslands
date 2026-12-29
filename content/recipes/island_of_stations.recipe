@@ -329,8 +329,8 @@ place "VG_DecorationPrefabBase_BunkBed Variant" - at -7.7 -2.0 y=0 yaw=90
 place "VG_DecorationPrefabBase_BunkBed Variant" - at -7.7 0.8 y=0 yaw=90
 # (the vault: the Initiative's strongbox, the emergency release lever)
 place Loot_ChestLarge vault at 8.2 0 y=0 yaw=270
-place Block_Pillar_Wood - at 8.4 2.2 y=2.13 sy=0.46 yaw=270
-place TP_CoolingStation_Monitor_Lever releaselever at 8.4 2.2 y=3.25 scale=2 yaw=270
+place Block_Pillar_Wood - at 8.4 2.2 y=0.02 sy=0.46 yaw=270
+place TP_CoolingStation_Monitor_Lever releaselever at 8.4 2.2 y=1.14 scale=2 yaw=270
 place Zone_Trigger vaultroom at 6 0 y=1.5
 pop
 

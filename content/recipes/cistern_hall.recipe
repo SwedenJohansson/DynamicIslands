@@ -585,5 +585,5 @@ place TP_Shelf01 - at -6.41 -50.67 h=1.060 sit
 place "VG_DecorationPrefabBase_BenchWithSink Variant" - at -9.63 -47.47 h=1.060 sit yaw=270
 place "VG_DecorationPrefabBase_BoardWithPapers Variant" - at -4.21 -45.97 h=1.960 sit yaw=90
 # --- end of the furniture
-clearrooms
+clearrooms max=2.6
 save Cistern Hall

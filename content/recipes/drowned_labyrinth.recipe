@@ -94,8 +94,8 @@ place MayorsChest cache at -30 -12 h=-17.6 drop yaw=90
 place Note_Paper leaderslate at -29.2 -10.6 h=-18.4 drop yaw=60
 place AirPocket_2 airbellrock at -31 -7.5 h=-14.5 scale=0.6
 place Zone_Trigger airbell2 at -31 -7.5 h=-13.5
-place Block_Pillar_Wood - at -26.6 -6.6 h=-16.7 sy=0.46 yaw=90
-place TP_CoolingStation_Monitor_Lever tidelever at -26.6 -6.6 h=-15.58 scale=2 yaw=90
+place Block_Pillar_Wood - at -26.6 -6.6 h=-18.77 sy=0.46 yaw=90
+place TP_CoolingStation_Monitor_Lever tidelever at -26.6 -6.6 h=-17.65 scale=2 yaw=90
 place Creature_AnglerFish hallguard at -17 -10.5 h=-16
 place Zone_Trigger hall at -17 -10.5 h=-16
 
