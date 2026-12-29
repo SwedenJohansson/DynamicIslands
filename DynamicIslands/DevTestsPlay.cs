@@ -2061,7 +2061,7 @@ namespace DynamicIslands
 					{
 						bool roof = false;
 						foreach (RaycastHit h in Physics.RaycastAll(a.transform.position + Vector3.up * 0.3f, Vector3.up, 12f, ~0, QueryTriggerInteraction.Ignore))
-							if (!h.collider.transform.IsChildOf(a.transform)) { roof = true; break; }
+							if (!h.collider.transform.IsChildOf(a.transform) && h.collider.GetComponentInParent<Network_Player>() == null && h.collider.GetComponentInParent<AI_NetworkBehaviour>() == null) { roof = true; break; } // (12-29: Thornwood's boars at the player's feet had the player for a roof)
 						if (roof) inside++;
 						else Log("  " + label + " with open sky over it at " + (a.transform.position - playEntry.Position + new Vector3(playOffset.x, 0f, playOffset.y)).ToString("F1"));
 					}
