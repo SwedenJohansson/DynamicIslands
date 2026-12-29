@@ -33,6 +33,8 @@ namespace DynamicIslands.Editor
 
 		void Update()
 		{
+			// (a copy Unity made of one, as an arrow that is shot: its own parts, and the model if it had not come yet when the first was made)
+			if (filter == null) { filter = GetComponent<MeshFilter>(); skin = GetComponent<MeshRenderer>(); if (filter == null || skin == null) return; }
 			if (Shown || Model == null) return;
 			if (look == null || (look.Ready && look.Mesh == null)) look = MonsterLooks.Want(Model, true);
 			if (look.Failed || !look.Ready || look.Mesh == null) return;
