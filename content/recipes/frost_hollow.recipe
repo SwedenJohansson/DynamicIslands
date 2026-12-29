@@ -117,6 +117,11 @@ clear at -23 19 r=3.5 only=(?i)boulder|rock|tree|bush|palm|bamboo
 # 9.5 m room top - seen through from inside. The ground over it raised first)
 brush flatten at -32 2 r=5 s=20 frames=300 h=12
 brush smooth at -32 2 r=7 s=5 frames=40
+# (12-29: a dug room's roof stood out of the hill, open to the sky: the ground over it raised first)
+brush flatten at -30 8 r=4 s=20 frames=300 h=10.8
+brush smooth at -30 8 r=6 s=4 frames=30
+brush flatten at -32.5 1 r=4.5 s=20 frames=300 h=11
+brush smooth at -32.5 1 r=6 s=3 frames=15
 call kit_sys x=-23 z=10 yaw=270 side=1 len=14 bend=6 branch=8 blen=3 gap=9 in2=10 r=1.75 roomr=3 dirt=0 mush=2 stone=3 vines=0 titanium=1 as=fhhollow
 prop fhhollow cave.rock=plain
 place Note_Sign fhhollowsign at -16 14 ground yaw=270
@@ -169,7 +174,9 @@ prop storestash note.title=Under the hatch
 prop storestash beh.hidden=1
 loot storestash Wool*2;Rope*2;Bolt*2;MetalIngot*1
 scatter TP_SnowDrift01 3 at 2 -44 r=11 seed=32057
-call treasure x=9 z=-48 r=12 n=1 seed=32054 kind=0
+# (12-29: by hand - the scatter laid it on the cliff's edge under water, or found no spot at all)
+place Treasure_Buried treasure32054 at 9 -41 ground
+prop treasure32054 treasure.kind=0
 prop treasure32054 treasure.loot=CopperIngot*2;MetalIngot*2;Glass*2
 
 info title=Frost Hollow

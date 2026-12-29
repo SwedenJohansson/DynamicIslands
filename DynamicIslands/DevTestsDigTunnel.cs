@@ -1342,7 +1342,24 @@ namespace DynamicIslands
 			else Log("PASS: dug tunnels " + tuns.Count + ", " + seen + " points over the cut ground, the rock within " + max.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + " m of the ground (" + opening + " in the opening left out)");
 		}
 
-		[ConsoleCommand(name: "CIMouthSlits", docs: "Dev, in a world: the slits between the ground's cut edge and a dug tunnel's rim, closed by MouthSkirt (12-26): each tunnel's edge points, those with a slit, the widest and where (metres from its island). off / on: the skirts hidden or drawn, for a picture before and after")]
+		/// <summary>What each tunnel's top wears as a picture is taken, asked of nothing but the objects (CICaveTry bakelog 1).</summary>
+		static void LogBakes(string name)
+		{
+			Log("  bakelog picture " + name + ": frame " + Time.frameCount + ", limit " + QualitySettings.masterTextureLimit + ", bakes to come " + DigTunnel.BakesLeft);
+			foreach (DigTunnel d in UnityEngine.Object.FindObjectsOfType<DigTunnel>())
+			{
+				Transform t = d.transform.Find(DigTunnel.RockName); MeshRenderer r = t != null ? t.GetComponent<MeshRenderer>() : null;
+				Material[] ms = r != null ? r.sharedMaterials : null;
+				if (ms == null || ms.Length < 3 || ms[2] == null) { Log("    " + d.transform.position.ToString("F0") + " no top (" + (ms == null ? -1 : ms.Length) + ")"); continue; }
+				var b = new MaterialPropertyBlock(); r.GetPropertyBlock(b, 2);
+				Texture own = b.GetTexture("_Splat0"), main = ms[2].mainTexture; string mean = null;
+				if (own != null) DigTunnel.MeanOf.TryGetValue(own.GetInstanceID(), out mean);
+				Texture control = b.GetTexture("_Control"); var rt = own as RenderTexture;
+				Log("    " + d.transform.position.ToString("F0") + " " + ms[2].name + " on " + ms[2].shader.name + ", block empty " + b.isEmpty + ", splat " + (own == null ? "NONE" : own.GetInstanceID() + " " + own.width + (rt != null && !rt.IsCreated() ? " NOT CREATED" : "")) + (own != main ? " (material has another)" : "") + ", control " + (control == null ? "NONE" : control.name) + ", baked as " + (mean ?? "?") + "; " + d.RimTop);
+			}
+		}
+
+				[ConsoleCommand(name: "CIMouthSlits", docs: "Dev, in a world: the slits between the ground's cut edge and a dug tunnel's rim, closed by MouthSkirt (12-26): each tunnel's edge points, those with a slit, the widest and where (metres from its island). off / on: the skirts hidden or drawn, for a picture before and after")]
 		public static void MouthSlitsCommand(string[] args)
 		{
 			if (args != null && args.Length > 0) MouthSkirt.Hidden = args[0] == "off";

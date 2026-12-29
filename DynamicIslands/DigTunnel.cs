@@ -878,11 +878,11 @@ namespace DynamicIslands.Editor
 			{
 				Material ground = world ? null : GroundMaterial(land);
 				if (!world && ground == null) { if (!toldNoGround) Debug.Log("[CUSTOM ISLANDS] Dug tunnel's rim: the ground's shader (" + (land.materialTemplate != null ? land.materialTemplate.shader.name : "built-in") + ") is not a terrain shader; its top stays rock"); toldNoGround = true; return; }
-				if (!SplitTop(mesh, mr.transform, land, Openings)) return;
+				if (!SplitTop(mesh, mr.transform, land, Openings, EntrancesOf(land), NeighbourTops())) return;
 				if (world)
 				{
 					topRect = TopRect(mesh, Openings, land);
-					ground = land.terrainData.terrainLayers.Length > 0 ? bakedTop ?? mr.sharedMaterials[0] : null;
+					ground = land.terrainData.terrainLayers.Length > 0 ? bakedTop ?? CoarseTop(land) ?? mr.sharedMaterials[0] : null;
 					if (ground == null) { if (!toldDeferred) Debug.Log("[CUSTOM ISLANDS] Dug tunnel's rim: the ground has no layers to bake; its top stays rock"); toldDeferred = true; return; }
 				}
 				Material[] mats = mr.sharedMaterials;
@@ -894,6 +894,25 @@ namespace DynamicIslands.Editor
 			}
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Dug tunnel's rim: " + e.Message); }
 		}
+
+		/// <summary>The ground's look at CoarsePerMetre, mixed at once (a few ms), worn till the sharp one is baked: with several caves
+		/// that takes seconds, and the top wore the lining's bare material meanwhile - Raft's blue ice, as if the sea were painted on
+		/// the ground round the mouth (12-29, The Stalker's Hollow, Frost Hollow). Null: it couldn't be made.</summary>
+		Material CoarseTop(Terrain land)
+		{
+			try
+			{
+				Bake b = Bake.Begin(land, topRect, true, CoarsePerMetre);
+				if (b == null) return null;
+				b.AnyNormal = false;
+				for (int l = 0; l < b.Layers.Length; l++) b.ReadLayer(l, false);
+				b.MixNow();
+				bakedLimit = 0; // (the sharp one is on its way: not asked for again)
+				return Finish(b, ref bakedTop);
+			}
+			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] The ground's look, coarse: " + e.Message); return null; }
+		}
+		const float CoarsePerMetre = 8f;
 
 		/// <summary>In a world: the rim's top gets the ground's look as soon as it is baked, beside the game.</summary>
 		void BakeTop(Terrain land)
@@ -910,6 +929,8 @@ namespace DynamicIslands.Editor
 				if (mats[2] == null) { RimTop = ""; return; }
 				mr.sharedMaterials = mats;
 				LayTop(mr, bakedTop);
+				// (12-29: the skirt at once too: it kept the old top, its texture gone, till its next look a second on - bright blue or black strips)
+				if (Skirt != null) { Skirt.Dress(); LightAgain(); }
 				RimTop = "the ground's baked (" + bakedTop.shader.name + ", " + bakedTop.mainTexture.width + "x" + bakedTop.mainTexture.height + ", " + BakedLook(bakedTop) + ")";
 				Dressed(land);
 			});
@@ -918,7 +939,7 @@ namespace DynamicIslands.Editor
 		/// <summary>Moves the rim's faces (part 1) to a third part of their own, with their own corners, and lays those corners
 		/// on the ground's splat map (uv: where they are over the terrain, 0..1), lit as the ground there - all but the faces
 		/// beside a cave hill's skin (NearHillSkin), which keep the hill's rock. False when there are none.</summary>
-		static bool SplitTop(Mesh mesh, Transform at, Terrain land, List<Vector2> cut = null)
+		static bool SplitTop(Mesh mesh, Transform at, Terrain land, List<Vector2> cut = null, List<Vector4> entrances = null, List<Vector3> others = null)
 		{
 			var verts = new List<Vector3>();
 			var norms = new List<Vector3>();
@@ -965,6 +986,14 @@ namespace DynamicIslands.Editor
 					}
 				}
 				lining = keep;
+				var rimRock = new List<int>();
+				var roofs = new Dictionary<int, float>();
+				Func<int, float> roof = land != null && land.terrainData != null && norms.Count == verts.Count && uvs.Count == verts.Count ? RoofBorder(verts, at, land, roofs) : null;
+				if (roof != null)
+				{
+					roofs = RoofValues(verts, rim, at, land, roof, entrances);
+					rim = CutAlong(verts, norms, uvs, tans, rim, i => roofs[i], roofs);
+				}
 				for (int i = 0; i + 2 < rim.Count; i += 3)
 				{
 					// (every face fills the ground's cut cells in the ground's place - 11-11: by their own normals and slope, the
@@ -974,7 +1003,7 @@ namespace DynamicIslands.Editor
 					// above and lit by the ground's normals, matches; the hill's rock never did. Only beside a cave hill's skin the rim
 					// keeps the hill's rock)
 					Vector3 wa = at.TransformPoint(verts[rim[i]]), wb = at.TransformPoint(verts[rim[i + 1]]), wc = at.TransformPoint(verts[rim[i + 2]]);
-					if (InnerRoof(land, wa, wb, wc)) { lining.Add(rim[i]); lining.Add(rim[i + 1]); lining.Add(rim[i + 2]); continue; }
+					if (roof != null && roofs[rim[i]] + roofs[rim[i + 1]] + roofs[rim[i + 2]] > 0f) { rimRock.Add(rim[i]); rimRock.Add(rim[i + 1]); rimRock.Add(rim[i + 2]); continue; }
 					bool up = nearSkin == null || !nearSkin((wa + wb + wc) / 3f);
 					if (!up) { side.Add(rim[i]); side.Add(rim[i + 1]); side.Add(rim[i + 2]); continue; }
 					for (int e = 0; e < 3; e++)
@@ -993,6 +1022,13 @@ namespace DynamicIslands.Editor
 					}
 				}
 				if (top.Count == 0) return false;
+				if (norms.Count == verts.Count && uvs.Count == verts.Count)
+				{
+					// (the rim's own rock too: over a passage's flank the rim is two skins, one under the ground and one on it)
+					lining.AddRange(rimRock);
+					lining = CloseBehind(verts, norms, uvs, tans, lining, top, at, others);
+				}
+				else lining.AddRange(rimRock);
 				if (verts.Count > 65000) mesh.indexFormat = IndexFormat.UInt32;
 				mesh.SetVertices(verts);
 				mesh.SetNormals(norms);
@@ -1031,16 +1067,111 @@ namespace DynamicIslands.Editor
 			return tops.Count > 0;
 		}
 
-		/// <summary>A face of the passage's roof seen from inside, under the ground on all sides: 12-29, where the ground over a room is
-		/// thin (under about a metre) its cut cells' rock wore the ground's look on both sides, a ceiling of white snow over
-		/// Stormworks' drain room. It stays the lining's rock; the first metre of a mouth's arch keeps the ground's look.</summary>
-		static bool InnerRoof(Terrain land, Vector3 a, Vector3 b, Vector3 c)
+		/// <summary>Which way the ground looks at a place (world), straight up where there is none.</summary>
+		static Vector3 GroundNormal(Terrain land, Vector3 w)
 		{
-			if (land == null || land.terrainData == null) return false;
-			Vector3 n = Vector3.Cross(b - a, c - a), mid = (a + b + c) / 3f;
-			if (n.sqrMagnitude < 1e-10f || n.normalized.y > -0.3f || GroundY(land, mid) < mid.y + 0.15f) return false;
-			for (int i = 0; i < 8; i++) { float w = i * Mathf.PI / 4f; if (GroundY(land, mid + new Vector3(Mathf.Cos(w), 0f, Mathf.Sin(w))) < mid.y - 0.3f) return false; }
-			return true;
+			TerrainData td = land.terrainData; Vector3 o = land.transform.position, size = td.size;
+			return size.x <= 0f || size.z <= 0f ? Vector3.up : td.GetInterpolatedNormal((w.x - o.x) / size.x, (w.z - o.z) / size.z);
+		}
+
+		/// <summary>A face of the rim inside the passage, under the ground on all sides: 12-29, where the ground over a room is
+		/// thin (under about a metre) its cut cells' rock wore the ground's look on both sides, a ceiling of white snow over
+		/// Stormworks' drain room. It stays the lining's rock; the first metre of a mouth's arch keeps the ground's look.
+		/// Over 0 = such a roof, by corner (12-29 b: decided face by face, its border ran in teeth: the faces are cut along it).</summary>
+		static Func<int, float> RoofBorder(List<Vector3> verts, Transform at, Terrain land, Dictionary<int, float> known)
+		{
+			return i =>
+			{
+				float f;
+				if (known.TryGetValue(i, out f)) return f;
+				// (by where it is only, not by its tilt: the rim's corners have their own face's, and the border jumped from face to face)
+				Vector3 w = at.TransformPoint(verts[i]);
+				f = GroundY(land, w) - w.y - 0.15f;
+				for (int k = 0; k < 8 && f > -1f; k++) { float a = k * Mathf.PI / 4f; f = Mathf.Min(f, GroundY(land, w + new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a))) - w.y + 0.3f); }
+				if (Mathf.Abs(f) < 0.01f) f = 0f;
+				return known[i] = f;
+			};
+		}
+
+		/// <summary>Where the rim is the passage's roof and walls, seen from inside (over 0, by corner): under the ground (roof) and
+		/// looking into the hill, not out of it as the ground there does. (12-29: out on a slope or a cliff the rim lies a little under
+		/// the ground it stands in for, and came out in dark, ragged rock beside the mouth.) Close by an entrance, whose arch and flanks
+		/// turn from the one to the other, only what plainly looks in. How the faces look is evened out over the corners they share:
+		/// decided face by face, the border ran in teeth and stars.</summary>
+		static Dictionary<int, float> RoofValues(List<Vector3> verts, List<int> rim, Transform at, Terrain land, Func<int, float> roof, List<Vector4> entrances)
+		{
+			// (the corners by where they are, as each face has its own)
+			var ids = new Dictionary<Vector3Int, int>();
+			var spot = new int[rim.Count];
+			for (int i = 0; i < rim.Count; i++)
+			{
+				Vector3Int q = Vector3Int.RoundToInt(verts[rim[i]] * 200f);
+				if (!ids.TryGetValue(q, out spot[i])) ids[q] = spot[i] = ids.Count;
+			}
+			var sum = new float[ids.Count];
+			var weight = new float[ids.Count];
+			for (int i = 0; i + 2 < rim.Count; i += 3)
+			{
+				Vector3 a = at.TransformPoint(verts[rim[i]]), b = at.TransformPoint(verts[rim[i + 1]]), c = at.TransformPoint(verts[rim[i + 2]]), mid = (a + b + c) / 3f;
+				Vector3 n = Vector3.Cross(b - a, c - a);
+				float area = n.magnitude, from = float.MaxValue;
+				if (area < 1e-6f) continue;
+				if (entrances != null) for (int k = 0; k < entrances.Count; k++) from = Mathf.Min(from, (mid - (Vector3)entrances[k]).magnitude - entrances[k].w);
+				float f = Mathf.Lerp(-0.4f, 0.2f, (from - 2.5f) / 2f) - Vector3.Dot(n / area, GroundNormal(land, mid));
+				for (int e = 0; e < 3; e++) { sum[spot[i + e]] += f * area; weight[spot[i + e]] += area; }
+			}
+			var look = new float[ids.Count];
+			for (int k = 0; k < look.Length; k++) look[k] = weight[k] > 0f ? sum[k] / weight[k] : -1f;
+			for (int round = 0; round < 3; round++)
+			{
+				Array.Clear(sum, 0, sum.Length);
+				Array.Clear(weight, 0, weight.Length);
+				for (int i = 0; i + 2 < rim.Count; i += 3)
+					for (int e = 0; e < 3; e++)
+					{
+						int u = spot[i + e], v = spot[i + (e + 1) % 3];
+						sum[u] += look[v]; weight[u] += 1f;
+						sum[v] += look[u]; weight[v] += 1f;
+					}
+				for (int k = 0; k < look.Length; k++) if (weight[k] > 0f) look[k] = 0.5f * (look[k] + sum[k] / weight[k]);
+			}
+			var value = new Dictionary<int, float>(rim.Count);
+			for (int i = 0; i < rim.Count; i++)
+			{
+				float f = Mathf.Min(roof(rim[i]), look[spot[i]]);
+				value[rim[i]] = Mathf.Abs(f) < 0.01f ? 0f : f;
+			}
+			return value;
+		}
+
+		/// <summary>The way in at each open end (world; w the radius): points from the end inward till the ground has closed over the passage.</summary>
+		List<Vector4> EntrancesOf(Terrain land)
+		{
+			var got = new List<Vector4>();
+			if (land == null) return got;
+			float scale = Mathf.Abs(transform.lossyScale.y);
+			foreach (Vector4 e in OpenEnds(land))
+				foreach (List<Point> st in Strokes)
+				{
+					if (st.Count < 2) continue;
+					bool first = (st[0].Centre - (Vector3)e).sqrMagnitude < 1e-4f, last = (st[st.Count - 1].Centre - (Vector3)e).sqrMagnitude < 1e-4f;
+					if (!first && !last) continue;
+					bool closed = false;
+					for (int k = 0; k + 1 < st.Count && !closed; k++)
+					{
+						Point a = first ? st[k] : st[st.Count - 1 - k], c = first ? st[k + 1] : st[st.Count - 2 - k];
+						int steps = Mathf.Max(1, Mathf.CeilToInt((c.Centre - a.Centre).magnitude * scale / 0.5f));
+						for (int j = 0; j <= steps && !closed; j++)
+						{
+							float t = (float)j / steps, r = Mathf.Lerp(a.R, c.R, t);
+							Vector3 w = transform.TransformPoint(Vector3.Lerp(a.Centre, c.Centre, t));
+							got.Add(new Vector4(w.x, w.y, w.z, r * scale));
+							closed = GroundY(land, w) > w.y + r * scale + 0.2f;
+						}
+					}
+					break;
+				}
+			return got;
 		}
 
 		/// <summary>How far under the ground (m) the lining's floor at a mouth still takes the ground's look (OpenLining).</summary>
@@ -1073,6 +1204,145 @@ namespace DynamicIslands.Editor
 				if (Mathf.Abs(f) < 0.01f) f = 0f;
 				return inside[i] = f;
 			};
+			return CutAlong(verts, norms, uvs, tans, lining, at0, inside);
+		}
+
+		/// <summary>The rim's tops of the caves this one runs into, as they are now (world, three corners a face); null: none.</summary>
+		List<Vector3> NeighbourTops()
+		{
+			List<Vector3> got = null;
+			foreach (DigTunnel t in Neighbours())
+			{
+				Transform r = t.transform.Find(RockName);
+				MeshFilter mf = r != null ? r.GetComponent<MeshFilter>() : null;
+				Mesh m = mf != null ? mf.sharedMesh : null;
+				if (m == null || m.subMeshCount < 3) continue;
+				Vector3[] v = m.vertices;
+				if (got == null) got = new List<Vector3>();
+				foreach (int i in m.GetTriangles(2)) got.Add(r.TransformPoint(v[i]));
+			}
+			return got;
+		}
+
+		/// <summary>The lining this close (m) to the rim's top, facing the same way, wears the ground's look too.</summary>
+		const float CloseBy = 0.35f;
+
+		/// <summary>In a mouth's arch the lining and the rim's top lie a few centimetres apart and cross each other: where the lining came
+		/// out in front it was a loose dark patch or a ragged edge in the hillside (12-29, Pneumatic Heights). Its faces within CloseBy of
+		/// the top, cut along that border, go over to the top; what is left of the lining comes back.</summary>
+		static List<int> CloseBehind(List<Vector3> verts, List<Vector3> norms, List<Vector2> uvs, List<Vector4> tans, List<int> lining, List<int> top, Transform at, List<Vector3> others)
+		{
+			// (the top's faces by where they lie, each in every cell it may be close to)
+			const float Cell = 0.5f;
+			// (and the neighbours' tops: where two caves meet in one mouth, the one's rock stuck out of the other's)
+			int own = top.Count / 3, faces = own + (others != null ? others.Count / 3 : 0);
+			var ta = new Vector3[faces]; var tb = new Vector3[faces]; var tc = new Vector3[faces]; var tn = new Vector3[faces];
+			var cells = new Dictionary<Vector3Int, List<int>>();
+			for (int f = 0; f < faces; f++)
+			{
+				int o = (f - own) * 3;
+				Vector3 a = ta[f] = f < own ? at.TransformPoint(verts[top[f * 3]]) : others[o], b = tb[f] = f < own ? at.TransformPoint(verts[top[f * 3 + 1]]) : others[o + 1], c = tc[f] = f < own ? at.TransformPoint(verts[top[f * 3 + 2]]) : others[o + 2];
+				tn[f] = Vector3.Cross(b - a, c - a).normalized;
+				if (tn[f] == Vector3.zero) continue;
+				Vector3Int lo = Vector3Int.FloorToInt((Vector3.Min(a, Vector3.Min(b, c)) - Vector3.one * CloseBy) / Cell), hi = Vector3Int.FloorToInt((Vector3.Max(a, Vector3.Max(b, c)) + Vector3.one * CloseBy) / Cell);
+				for (int x = lo.x; x <= hi.x; x++) for (int y = lo.y; y <= hi.y; y++) for (int z = lo.z; z <= hi.z; z++)
+				{
+					var q = new Vector3Int(x, y, z); List<int> l;
+					if (!cells.TryGetValue(q, out l)) cells[q] = l = new List<int>();
+					l.Add(f);
+				}
+			}
+			// (the lining's corners by where they are, with the way its faces look there)
+			var ids = new Dictionary<Vector3Int, int>();
+			var spot = new int[lining.Count];
+			for (int i = 0; i < lining.Count; i++)
+			{
+				Vector3Int q = Vector3Int.RoundToInt(verts[lining[i]] * 200f);
+				if (!ids.TryGetValue(q, out spot[i])) ids[q] = spot[i] = ids.Count;
+			}
+			var place = new Vector3[ids.Count]; var facing = new Vector3[ids.Count];
+			for (int i = 0; i + 2 < lining.Count; i += 3)
+			{
+				Vector3 a = at.TransformPoint(verts[lining[i]]), b = at.TransformPoint(verts[lining[i + 1]]), c = at.TransformPoint(verts[lining[i + 2]]), n = Vector3.Cross(b - a, c - a);
+				place[spot[i]] = a; place[spot[i + 1]] = b; place[spot[i + 2]] = c;
+				facing[spot[i]] += n; facing[spot[i + 1]] += n; facing[spot[i + 2]] += n;
+			}
+			bool any = false;
+			var close = new float[place.Length];
+			for (int k = 0; k < place.Length; k++)
+			{
+				close[k] = -CloseBy;
+				List<int> l;
+				if (!cells.TryGetValue(Vector3Int.FloorToInt(place[k] / Cell), out l)) continue;
+				Vector3 n = facing[k].normalized;
+				foreach (int f in l)
+				{
+					// (fading as it turns away: a yes or no there ran in teeth)
+					float turn = (Vector3.Dot(n, tn[f]) - 0.2f) * CloseBy * 2.5f;
+					if (turn > close[k]) close[k] = Mathf.Max(close[k], Mathf.Min(turn, CloseBy - Mathf.Sqrt(NearestOn(place[k], ta[f], tb[f], tc[f]))));
+				}
+				any |= close[k] > 0f;
+			}
+			if (!any) return lining;
+			// (evened out over the corners beside each, as RoofValues)
+			var sum = new float[close.Length]; var weight = new float[close.Length];
+			for (int round = 0; round < 2; round++)
+			{
+				Array.Clear(sum, 0, sum.Length);
+				Array.Clear(weight, 0, weight.Length);
+				for (int i = 0; i + 2 < lining.Count; i += 3)
+					for (int e = 0; e < 3; e++)
+					{
+						int u = spot[i + e], v = spot[i + (e + 1) % 3];
+						sum[u] += close[v]; weight[u] += 1f;
+						sum[v] += close[u]; weight[v] += 1f;
+					}
+				for (int k = 0; k < close.Length; k++) if (weight[k] > 0f) close[k] = 0.5f * (close[k] + sum[k] / weight[k]);
+			}
+			for (int k = 0; k < close.Length; k++) if (Mathf.Abs(close[k]) < 0.005f) close[k] = 0f;
+			var value = new Dictionary<int, float>(lining.Count);
+			for (int i = 0; i < lining.Count; i++) value[lining[i]] = close[spot[i]];
+			lining = CutAlong(verts, norms, uvs, tans, lining, i => value[i], value);
+			var left = new List<int>(lining.Count);
+			var copy = new Dictionary<int, int>();
+			for (int i = 0; i + 2 < lining.Count; i += 3)
+			{
+				if (value[lining[i]] + value[lining[i + 1]] + value[lining[i + 2]] <= 0f) { left.Add(lining[i]); left.Add(lining[i + 1]); left.Add(lining[i + 2]); continue; }
+				for (int e = 0; e < 3; e++)
+				{
+					int v = lining[i + e], to;
+					if (!copy.TryGetValue(v, out to))
+					{
+						copy[v] = to = verts.Count;
+						verts.Add(verts[v]); norms.Add(norms[v]); uvs.Add(uvs[v]);
+						if (tans.Count > 0) tans.Add(tans[v]);
+					}
+					top.Add(to);
+				}
+			}
+			return left;
+		}
+
+		/// <summary>How far (squared) a point is from a triangle.</summary>
+		static float NearestOn(Vector3 p, Vector3 a, Vector3 b, Vector3 c)
+		{
+			Vector3 n = Vector3.Cross(b - a, c - a);
+			if (Vector3.Dot(Vector3.Cross(b - a, p - a), n) >= 0f && Vector3.Dot(Vector3.Cross(c - b, p - b), n) >= 0f && Vector3.Dot(Vector3.Cross(a - c, p - c), n) >= 0f)
+			{
+				float d = Vector3.Dot(p - a, n);
+				return d * d / Mathf.Max(1e-12f, n.sqrMagnitude);
+			}
+			return Mathf.Min(NearestOn(p, a, b), Mathf.Min(NearestOn(p, b, c), NearestOn(p, c, a)));
+		}
+		static float NearestOn(Vector3 p, Vector3 a, Vector3 b)
+		{
+			Vector3 d = b - a;
+			return (a + d * Mathf.Clamp01(Vector3.Dot(p - a, d) / Mathf.Max(1e-12f, d.sqrMagnitude)) - p).sqrMagnitude;
+		}
+
+		/// <summary>Faces cut in two where a value of their corners (at0) goes through 0: a border without teeth.</summary>
+		static List<int> CutAlong(List<Vector3> verts, List<Vector3> norms, List<Vector2> uvs, List<Vector4> tans, List<int> lining, Func<int, float> at0, Dictionary<int, float> inside)
+		{
 			var cuts = new Dictionary<long, int>();
 			Func<int, int, int> split = (a, b) =>
 			{
@@ -1298,6 +1568,7 @@ namespace DynamicIslands.Editor
 			public float[] Weights;
 			public Layer[] Layers;
 			public bool AnyNormal;
+			public float PerMetre;
 			public Shader Lit, Bumped;
 			public Color32[] Out, Nrm;
 			public double Metal, MetalW;
@@ -1309,13 +1580,13 @@ namespace DynamicIslands.Editor
 			public bool Done { get { return System.Threading.Volatile.Read(ref left) == 0; } }
 
 			/// <summary>Null when the ground has no layers.</summary>
-			internal static Bake Begin(Terrain land, Rect r, bool normals)
+			internal static Bake Begin(Terrain land, Rect r, bool normals, float perMetre = BakePerMetre)
 			{
 				TerrainData td = land != null ? land.terrainData : null;
 				TerrainLayer[] layers = td != null ? td.terrainLayers : null;
 				if (layers == null || layers.Length == 0 || r.width <= 0f || r.height <= 0f) return null;
-				var b = new Bake { R = r, Size = td.size, Limit = ReadLimit() };
-				b.W = Mathf.Clamp(Mathf.CeilToInt(r.width * b.Size.x * BakePerMetre), 16, BakeMax); b.H = Mathf.Clamp(Mathf.CeilToInt(r.height * b.Size.z * BakePerMetre), 16, BakeMax);
+				var b = new Bake { R = r, Size = td.size, Limit = ReadLimit(), PerMetre = perMetre };
+				b.W = Mathf.Clamp(Mathf.CeilToInt(r.width * b.Size.x * perMetre), 16, BakeMax); b.H = Mathf.Clamp(Mathf.CeilToInt(r.height * b.Size.z * perMetre), 16, BakeMax);
 				int ar = b.Ar = td.alphamapResolution;
 				b.Ax0 = Mathf.Clamp(Mathf.FloorToInt(r.xMin * ar - 1f), 0, ar - 1); b.Az0 = Mathf.Clamp(Mathf.FloorToInt(r.yMin * ar - 1f), 0, ar - 1);
 				int ax1 = Mathf.Clamp(Mathf.CeilToInt(r.xMax * ar + 1f), b.Ax0 + 1, ar), az1 = Mathf.Clamp(Mathf.CeilToInt(r.yMax * ar + 1f), b.Az0 + 1, ar);
@@ -1352,7 +1623,7 @@ namespace DynamicIslands.Editor
 				Layer y = Layers[l];
 				Texture from = normal ? y.Normal : y.Diffuse;
 				if (!y.Used || from == null || (normal && y.Pix == null)) return false;
-				int want = Mathf.Clamp(Mathf.NextPowerOfTwo(Mathf.CeilToInt(Mathf.Max(y.Tile.x, y.Tile.y) * BakePerMetre)), 32, Mathf.Min(BakeMax, Mathf.Max(from.width, from.height)));
+				int want = Mathf.Clamp(Mathf.NextPowerOfTwo(Mathf.CeilToInt(Mathf.Max(y.Tile.x, y.Tile.y) * PerMetre)), 32, Mathf.Min(BakeMax, Mathf.Max(from.width, from.height)));
 				// (the layers' normal maps are read as stored - not as colours)
 				Texture2D c = Readable(from, want, normal);
 				if (c == null) return true;
@@ -1492,7 +1763,9 @@ namespace DynamicIslands.Editor
 					if (TestLook == 5) Nrm = null;
 					bool relief = Lit == null && Bumped == null && Nrm != null;
 					if (relief) { Relief(Out, Nrm, TestLook == 2); Nrm = null; }
+					string mean = BakeLog ? Mean(Out) : null;
 					Tex = Upload(Out, W, H, relief ? ReliefName : "DigTunnelGroundBaked", false);
+					if (BakeLog) { MeanOf[Tex.GetInstanceID()] = mean; Debug.Log("[CITEST]   bakelog baked " + Tex.GetInstanceID() + " " + W + "x" + H + ", limit " + Limit + ", frame " + Time.frameCount + ": " + mean); }
 					Out = null;
 				}
 				else if (Nrm != null) { NTex = Upload(Nrm, W, H, "DigTunnelGroundBakedNormal", true); Nrm = null; }
@@ -1841,6 +2114,17 @@ namespace DynamicIslands.Editor
 			return "readable copies " + n + " (" + (b >> 20) + " MB)";
 		}
 
+		/// <summary>Tests (CICaveTry bakelog 1): each bake's mean colours in the log, worked out from its own pixels (nothing asked of the graphics card).</summary>
+		internal static bool BakeLog { get { return CaveTry.F("bakelog", 0f) > 0f; } }
+		internal static readonly Dictionary<int, string> MeanOf = new Dictionary<int, string>();
+		internal static string Mean(Color32[] px)
+		{
+			if (px == null || px.Length == 0) return "none";
+			long r = 0, g = 0, b = 0; int n = 0;
+			for (int i = 0; i < px.Length; i += 7) { r += px[i].r; g += px[i].g; b += px[i].b; n++; }
+			return r / n + " " + g / n + " " + b / n + (b > r + 30 * n && b > g ? " BLUE" : "");
+		}
+
 		static int ReadLimit() { return Mathf.Clamp(QualitySettings.masterTextureLimit, 0, 7); }
 
 		/// <summary>A copy of a texture the mod can read, size x size: drawn into a RenderTexture (halved step by step, so
@@ -1874,6 +2158,7 @@ namespace DynamicIslands.Editor
 				got.ReadPixels(new Rect(0, 0, size, size), 0, 0);
 				got.Apply();
 				cache[key] = got;
+				if (BakeLog) Debug.Log("[CITEST]   bakelog read " + src.name + " to " + size + (linear ? " normal" : "") + ", limit " + ReadLimit() + ", frame " + Time.frameCount + ": " + Mean(got.GetPixels32()));
 				return got;
 			}
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Dug tunnel's rim: the ground's layer couldn't be read (" + e.Message + ")"); return null; }

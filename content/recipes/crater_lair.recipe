@@ -305,6 +305,12 @@ brush smooth at 6 -33 r=6 s=6 frames=20
 brush smooth at -10 -33 r=6 s=6 frames=20
 clear at 6 -30 r=3.5 only=(?i)boulder|rock|tree|bush|palm|bamboo
 clear at -10 -30 r=3.5 only=(?i)boulder|rock|tree|bush|palm|bamboo
+# (12-29: a dug room's roof stood out of the hill, open to the sky: the ground over it raised first)
+brush flatten at 7 -21.5 r=4.5 s=20 frames=300 h=10.5
+brush flatten at 15.5 -20.5 r=6.5 s=20 frames=300 h=12.8
+brush flatten at 19.5 -19.8 r=6 s=20 frames=300 h=12.6
+brush smooth at 13 -21 r=12 s=3 frames=12
+clear at 13 -21 r=10 only=(?i)boulder|rock|tree|bush|palm|bamboo
 call kit_sys x=6 z=-30 yaw=0 side=-1 len=18 bend=10 branch=9 blen=8 gap=16 in2=14 r=1.75 roomr=3.5 dirt=0 mush=0 stone=3 vines=0 titanium=1 as=clhalls
 prop clhalls cave.rock=plain
 place Note_Sign clhallsign at 13 -37 ground yaw=330

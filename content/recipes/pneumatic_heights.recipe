@@ -235,10 +235,16 @@ clear at 57 2 r=21 all only=(?i)boulder|tree|bush|palm|bamboo|mango
 # Necropolis gallery, so the ground lies over the tube's shell)
 brush flatten at 48.8 -5.2 r=2.6 s=20 frames=80 h=15
 brush smooth at 48.8 -5.2 r=4 s=4 frames=20
-dig 37,2 51,2 51,-4 r=1.75 as=phtubes
+# (12-29: the hill lay only a hand over a dug room's roof here: raised a little first)
+brush flatten at 44.7 4.8 r=2.6 s=20 frames=200 h=11.8
+brush flatten at 43.7 5.8 r=3.4 s=20 frames=300 h=12.4
+brush smooth at 44 5.4 r=4.5 s=3 frames=8
+clear at 44.2 5.4 r=4.5 only=(?i)boulder|rock|tree|bush|palm|bamboo
+# (12-29: in by the one mouth and out by the other in one stroke: as two digs that met, each one's rock came through the
+# other's skin in dark, ragged patches at both mouths)
+dig 37,2 51,2 51,-4 46,-6 37,-6 r=1.75 as=phtubes
 dig 47,2 47,5
 dig 47,5 50,9 r=3.2
-dig 37,-6 46,-6 51,-4 r=1.75 as=phtubes
 caveloot phtubes dirt=0 mush=2 stone=2 vines=0 titanium=1 light=0
 prop phtubes cave.rock=plain
 # 11-12 user: mixed cave monsters - a bear has made the sorting room its den (this world: bear here, rats under Parcel

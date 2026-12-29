@@ -384,6 +384,10 @@ clear at -12.26 -6.72 r=0.8 all only=Tree_Palm
 # goes through, and the tunnel went through the outer rock of the den and of the Bee Hall - both caves had lost their rock)
 clear from 14.5 43.5 to 16 39.5 r=2.4 body only=^(?!.*(Boulder|Rock|Cliff|Stone)).*$
 clear from 43 23.8 to 37 23.8 r=2.4 body only=^(?!.*(Boulder|Rock|Cliff|Stone)).*$
+# (12-29: the hill lay only a hand over a dug room's roof here: raised a little first)
+brush flatten at 23.8 27.9 r=2.6 s=20 frames=200 h=17.4
+brush smooth at 24 28 r=4 s=4 frames=20
+clear at 23.8 27.9 r=3.5 only=(?i)boulder|rock|tree|bush|palm|bamboo
 dig 16,39.5 17,33 18,29 r=1.75 slope=-2 as=rwroot
 dig 18,29 21.5,27.5 r=3.2 as=rwroot
 dig 37,23.8 33,23.6 29,23.5 r=1.75 slope=0 as=rwroot

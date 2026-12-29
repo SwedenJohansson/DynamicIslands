@@ -177,6 +177,12 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Fixed: sand and clay stuck in a cliff** (players): a heap on a slope lies along it now, and one on a wall slides down to its foot. Before, only its edge stuck out. Works on every island.
 - **Fixed: thin black cracks beside a dug tunnel's mouth** (players, builders): in a steep wall the ground's edge round the mouth stood a
   little over the mouth's own rock, and the slit showed the inside of the hill. It is closed now, in the ground's own colours.
+- **Fixed: blue ground round a cave mouth** (players): for the first seconds on an island with several dug caves, the ground beside a
+  mouth could be bright blue with a pattern like water. It has the ground's colours at once now, and gets sharp a moment later.
+- **Fixed: holes and grass in cave ceilings** (players, builders): the roof of a dug room close under the ground showed jagged
+  patches of grass from inside, and a few rooms came out of the hillside (Balboa Remade, Cistern Hall, Crater Lair, Frost Hollow).
+- **Fixed: dark, ragged patches in cave mouths** (players, builders): where two dug caves met, each one's rock came through the
+  other's ground a little (Pneumatic Heights).
 - **Fixed: a black, jagged ring in a cave mouth** (players, builders): the rock round the opening threw its shadow on its own inside.
   Thin black lines on the hillside beside a mouth, the shadow of a small step in the ground, are gone too.
 - **Fixed: dark caves looked pale** (players, builders): a dug tunnel with a dark Colour still shone grey with the sky's light, and the

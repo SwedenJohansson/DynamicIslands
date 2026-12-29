@@ -2504,6 +2504,7 @@ namespace DynamicIslands
 				}
 				pic = RenderCam(cam, 1280, 720).EncodeToJPG(88);
 				LogFrameHits(cam);
+				if (DigTunnel.BakeLog) LogBakes(file);
 				if (pictureCost) LogPictureCost(cam, file);
 			}
 			finally

@@ -321,7 +321,7 @@ namespace DynamicIslands.Editor
 
 		/// <summary>The rim top's material and what its renderer was given for it (its textures, its light): kept the same, as those are
 		/// set again when the ground's paint or the texture limit changes.</summary>
-		void Dress()
+		internal void Dress()
 		{
 			if (own == null) return;
 			if (rock == null)
