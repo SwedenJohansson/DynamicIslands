@@ -55,6 +55,7 @@ open Whaler's crate
 expect story cavekey 1
 open Whalers' chest
 expect item TitaniumIngot 1
+expect item DI_Moonstone 2
 
 # Back down to the station: in through its entrance hall; the inner doors shut while the reactor is dead
 walk -3.4 -3.9 to -0.7 1.3 to 3.7 6.7 to 8 12 h=9.6

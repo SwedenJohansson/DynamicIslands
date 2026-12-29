@@ -270,7 +270,7 @@ namespace DynamicIslands
 
 		// ---- act as this player ----
 
-		[ConsoleCommand(name: "CIGPStory", docs: "Dev, in game (either player): the crew's story items: CIGPStory give|take card|cable <n> (card = Tangaroa keycard, cable = electrical cable); shared with the other player")]
+		[ConsoleCommand(name: "CIGPStory", docs: "Dev, in game (either player): the crew's story items: CIGPStory give|take card|cable|raft-<item> <n> (card = Tangaroa keycard, cable = electrical cable); shared with the other player")]
 		public static void GpStoryCommand(string[] args) { StartTest(GpStoryRoutine(args)); }
 
 		static IEnumerator GpStoryRoutine(string[] args)
@@ -278,7 +278,7 @@ namespace DynamicIslands
 			if (args == null || args.Length < 2) { Fail("CIGPStory give|take card|cable <n>"); yield break; }
 			int n = 1;
 			if (args.Length > 2) int.TryParse(args[2], out n);
-			string id = StoryItems.Ref(ReadyPieces.ItemOf(args[1] == "card" ? "PlantationDoor" : "UT_ElectricCableHub01"));
+			string id = args[1].StartsWith("raft-", StringComparison.Ordinal) ? args[1] : StoryItems.Ref(ReadyPieces.ItemOf(args[1] == "card" ? "PlantationDoor" : "UT_ElectricCableHub01"));
 			if (args[0] == "give") StoryBook.Give(id, n); else StoryBook.Take(id, n);
 			yield return new WaitForSeconds(1f);
 			Log("GP story " + args[1] + " " + StoryBook.Count(id) + " (" + GpRole + ")");

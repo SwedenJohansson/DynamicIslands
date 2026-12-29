@@ -34,7 +34,9 @@ expect story crewkey 1
 expect step 4
 walk -53.8 -80 to -53.8 -74 to -53.8 -71.3 to -58 -71.3 h=2.55 below=5
 open Crew's locker
+wait 3
 expect step 5
+expect item DI_MoonFlare 3
 open Beach bar box
 open Marina floor barrel
 
