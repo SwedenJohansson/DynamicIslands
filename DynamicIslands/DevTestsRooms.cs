@@ -211,7 +211,9 @@ namespace DynamicIslands
 			// of rock, the user 12-27: covered planks with free ones on both sides of the hump; a way that ends on the land is left)
 			var ways = new List<Plate>();
 			foreach (EditorGameObject o in placed)
-				if ((o.GameObjectName == "Block_Floor_Wood" || o.GameObjectName == "Block_Floor_Tier3") && o.gameObject.activeInHierarchy && o.transform.up.y > 0.7f && o.transform.position.y > tp.y + DynamicIslands.EditorWaterLevel - 0.5f)
+				if ((o.GameObjectName == "Block_Floor_Wood" || o.GameObjectName == "Block_Floor_Tier3") && o.gameObject.activeInHierarchy && o.transform.up.y > 0.7f && o.transform.position.y > tp.y + DynamicIslands.EditorWaterLevel - 0.5f
+					// (a piece widened both ways is a painted plate, not a deck: Stillwater Terraces' paddies had the ramp beside them dug away, 12-29)
+					&& !(Mathf.Abs(o.transform.lossyScale.x) > 1.6f && Mathf.Abs(o.transform.lossyScale.z) > 1.6f))
 					ways.Add(new Plate { T = o.transform, X0 = -0.75f, X1 = 0.75f, Z0 = -0.75f, Z1 = 0.75f });
 			var cells = new Dictionary<long, List<Vector4>>();
 			Func<float, float, long> cell = (x, z) => ((long)Mathf.FloorToInt(x / 2f) << 32) ^ (uint)Mathf.FloorToInt(z / 2f);

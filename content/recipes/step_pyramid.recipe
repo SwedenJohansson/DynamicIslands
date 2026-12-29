@@ -489,8 +489,9 @@ prop spspikes zone.pulse=2,3
 prop spspikes zone.hazardMsg=Stone stakes stab up through the floor slabs and sink back. The priests' trap still works - time it, or find their lever.
 place Note_Sign spspikewarn at 20.5 -34.8 h=5 drop yaw=270
 note spspikewarn (a carving over the passage) | Robber, the floor bites. Only the priests' hand at the hall's end can stay it.
-place Block_Pillar_Wood - at 11.5 -37.2 h=5 drop sy=0.46 yaw=90
-place TP_CoolingStation_Monitor_Lever splever at 11.5 -37.2 h=5.89 scale=2 yaw=90
+# (12-29: at 11.5 -37.2 the post stuck out of the wall, its foot 0.8 m over the floor; 10 -37.8 is flat floor, 3.8)
+place Block_Pillar_Wood - at 10 -37.8 h=3.83 sy=0.46 yaw=90
+place TP_CoolingStation_Monitor_Lever splever at 10 -37.8 h=4.95 scale=2 yaw=90
 prop splever obj.name=splever
 prop splever beh.use=Pull the priests' lever
 prop splever on.use=hide|spspikes\nhide|spspike\nmessage||The stone lever grinds over. Under the robbers' way something heavy drops into place, and the stakes stay down.
