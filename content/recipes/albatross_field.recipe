@@ -215,7 +215,7 @@ prop rubble tint.color=#c8b898
 prop rubble tint.amount=0.5
 
 # ===== Under water: the fighter ditched in the lagoon, 8 m down; the bomber on the outer reef, 12 m down ===============
-place Airplane - at 5 0 h=-6.6 rot=-8,60,4
+place Airplane - at 5 0 h=-6.6 sit rot=0,60,0
 place WingBroken - at 10 -3.5 ground yaw=110
 place "Box Small" cockpitbox at 2.2 2.4 ground yaw=30
 place Zone_Trigger ditchedzone at 5 0 h=-6
