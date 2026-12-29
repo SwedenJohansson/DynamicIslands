@@ -71,7 +71,15 @@ place Loot_Chest weatherchest at -1 3 y=0.01 sit yaw=180
 place Placeable_Table_Basic - at -4 3 y=0.01 sit
 place Note_Paper worksnote2 at -4 3 y=1.1 drop yaw=30
 pop
-place RT_Stair roofstair at 7.64 -3.09 ground sit yaw=0 sy=0.68
+# (12-29: it stood end-on to the wall and its upper 4 m hung in the smelter hall; now up along the east wall to a landing
+# beside the weather room's open bay)
+place RT_Stair roofstair at 5.79 5.91 h=8.05 yaw=270 sy=0.68
+place RT_Floor hall at 5.79 -1.59 h=11.05 sx=0.275 sz=0.333
+place RT_Pillar hall at 5.7 -4.5 h=8.05
+place RT_Pillar hall at 5.7 -1.7 h=8.05
+place RT_Fence - at 5.74 -4.59 h=11.05 yaw=90
+place RT_Fence - at 5.74 -3.09 h=11.05 yaw=90
+place RT_Fence - at 5.74 -4.56 h=11.05 yaw=0
 prop hall tint.color=#4a4440
 prop hall tint.amount=0.55
 call tzone x=0 z=-15.67 al=hallzone id=smelter_hall r=4 msg="The smelter hall. Cold now - but the iron inside still smells of fire."
