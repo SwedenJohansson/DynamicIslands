@@ -4506,6 +4506,7 @@ islands show up later - until you **raise binoculars** (right mouse button with 
 #### No rare ores
 
 The sea floor has no [rare ores](#99-rare-ores-from-the-sea-floor), clams no pearls and barrels no amber. Off by default: every world has them.
+One thing stays: a lump of ore on a custom island whose own quest asks for that ore.
 
 #### Mirrored islands
 

@@ -325,9 +325,13 @@ namespace DynamicIslands
 		}
 
 		/// <summary>The lumps of the built island that is up (in a play: ores &lt;name&gt;): two, each shown, on the ground, with water over it a player can come through, a picture of each, and each gives its ore to the hook.</summary>
+		static void OptionsOn(bool none) { var set = new HashSet<string>(WorldOptions.Current); if (none) set.Add(WorldOptions.NoOres); else set.Remove(WorldOptions.NoOres); WorldOptions.Set(set); }
 		static IEnumerator OreIsle(Network_Player me, string name)
 		{
 			OreNode[] here = OreNode.All.Where(n => n != null && n.gameObject.activeInHierarchy && n.Asked).ToArray(); MonsterCheck(here.Length == 2, name + ": " + here.Length + " lumps asked for by the island"); int at = 0;
+			// ("No rare ores": both are what Raft made them again, and ore once more without it)
+			OptionsOn(true); for (float t = 0f; t < 6f && OreNode.All.Any(n => n != null && n.gameObject.activeInHierarchy); t += 0.25f) yield return new WaitForSeconds(0.25f); MonsterCheck(!OreNode.All.Any(n => n != null && n.gameObject.activeInHierarchy), name + ": no ore with 'No rare ores'");
+			OptionsOn(false); for (float t = 0f; t < 6f && OreNode.All.Count(n => n != null && n.gameObject.activeInHierarchy && n.Asked) < 2; t += 0.25f) yield return new WaitForSeconds(0.25f); here = OreNode.All.Where(n => n != null && n.gameObject.activeInHierarchy && n.Asked).ToArray(); MonsterCheck(here.Length == 2, name + ": " + here.Length + " lumps again without it");
 			foreach (OreNode n in here)
 			{
 				at++; string ore = OreFinds.ItemOf(n.Kind); PickupItem p = n.GetComponent<PickupItem>(); PlayerMove.To(me, n.transform.position + Vector3.up * 2.2f, ControllerType.Water); KeepAlive(me); for (float t = 0f; t < 10f && !n.Shown; t += 0.2f) yield return new WaitForSeconds(0.2f);

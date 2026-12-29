@@ -47,7 +47,7 @@ namespace DynamicIslands.Editor
 		/// <summary>Raft's own islands, twice a second those that have come.</summary>
 		internal static void Tick()
 		{
-			if (Time.time < next) return; next = Time.time + 0.5f; bool on = On; if (on != wasOn) { wasOn = on; if (!on) foreach (OreNode n in OreNode.All.ToList()) if (n != null && !n.Asked) n.Off(); done.Clear(); if (on) foreach (IslandWorldState.Entry e in IslandWorldState.Islands) if (e.Root != null) Ready(e); } if (!on) return;
+			if (Time.time < next) return; next = Time.time + 0.5f; bool on = On; if (on != wasOn) { wasOn = on; if (!on) foreach (OreNode n in OreNode.All.ToList()) if (n != null && !n.Needed) n.Off(); done.Clear(); if (on) foreach (IslandWorldState.Entry e in IslandWorldState.Islands) if (e.Root != null) Ready(e); } if (!on) return;
 			IEnumerable<Landmark> all = WorldManager.AllLandmarks; if (all == null) return; int budget = 2;
 			foreach (Landmark l in all)
 			{
@@ -72,7 +72,10 @@ namespace DynamicIslands.Editor
 			foreach (PickupItem_Networked pn in e.Root.GetComponentsInChildren<PickupItem_Networked>(true))
 			{
 				IslandObjectRef r = pn.GetComponentInParent<IslandObjectRef>(); string name = r != null ? r.ObjectName : PlaceableCatalog.CleanName(pn.name); if (!IsLump(name)) continue; string say = r != null ? ObjectProps.Get(r.Props, Prop) : "";
-				if (say.Length > 0) { int k = Array.IndexOf(Words, say.Trim().ToLowerInvariant()); if (k >= 0 && pn.GetComponent<OreNode>() == null) OreNode.Put(pn.gameObject, k, true); any = any || k >= 0; continue; }
+				if (say.Length > 0) { int k = Array.IndexOf(Words, say.Trim().ToLowerInvariant()); any = any || k >= 0; if (k < 0 || pn.GetComponent<OreNode>() != null) continue;
+					// ("No rare ores" goes for the ones a builder chose too, but not where the island's own quest asks for that ore)
+					if (wanted == null) wanted = Wanted(e); bool need = wanted.Contains(ItemOf(k)); if (!On && !need) continue; OreNode made = OreNode.Put(pn.gameObject, k, true); if (made != null) made.Needed = need; continue;
+				}
 				if (!On || pn.GetComponent<OreNode>() != null || pn.transform.position.y > sea) continue;
 				// (one that means something on its island - it has a name, or does something - stays what it is, and so do things a quest there asks for)
 				if (r != null && r.Props.Keys.Any(k => k.StartsWith("obj.", StringComparison.Ordinal) || k.StartsWith("on.", StringComparison.Ordinal) || k.StartsWith("beh.", StringComparison.Ordinal))) continue;
@@ -105,7 +108,7 @@ namespace DynamicIslands.Editor
 	public sealed class OreNode : MonoBehaviour
 	{
 		public static readonly List<OreNode> All = new List<OreNode>();
-		public int Kind; public bool Asked; YieldHandler from; readonly List<Renderer> hidden = new List<Renderer>(); GameObject look;
+		public int Kind; public bool Asked, Needed; YieldHandler from; readonly List<Renderer> hidden = new List<Renderer>(); GameObject look;
 		public bool Shown { get { return look != null; } }
 		static readonly AccessTools.FieldRef<YieldHandler, List<Cost>> yieldOf = AccessTools.FieldRefAccess<YieldHandler, List<Cost>>("yield");
 
