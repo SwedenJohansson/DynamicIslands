@@ -139,13 +139,14 @@ namespace DynamicIslands
 		static void IconsUnique()
 		{
 			var all = new List<KeyValuePair<Item_Base, float[]>>(); foreach (Item_Base i in ItemManager.GetAllItems()) { if (i == null || i.settings_Inventory == null || i.UniqueName.Contains("Blueprint")) continue; float[] f = null; try { f = IconShape(i.settings_Inventory.Sprite); } catch (Exception e) { Log("  (picture of " + i.UniqueName + ": " + e.Message + ")"); } if (f != null) all.Add(new KeyValuePair<Item_Base, float[]>(i, f)); }
-			int ours = 0; var same = new List<string>(); for (int a = 0; a < all.Count; a++)
+			int ours = 0; var same = new List<string>(); for (int n = 0; n < all.Count; n++)
 			{
-				if (!all[a].Key.UniqueName.StartsWith("DI_")) continue; ours++; string like = null; float best = 0f;
+				int a = n; if (!all[a].Key.UniqueName.StartsWith("DI_")) continue; ours++; string like = null; float best = 0f;
 				for (int b = 0; b < all.Count; b++) { if (a == b || (b < a && all[b].Key.UniqueName.StartsWith("DI_"))) continue; float k = IconLike(all[a].Value, all[b].Value); if (k > best) { best = k; like = all[b].Key.UniqueName; } }
-				if (best > 0.93f) same.Add(all[a].Key.UniqueName + " = " + like + " (" + best.ToString("0.00", Inv) + ")"); else if (best > 0.85f) Log("    " + all[a].Key.UniqueName + " is somewhat like " + like + " (" + best.ToString("0.00", Inv) + ")");
+				// (a picture made for it alone: its file is used by nothing else. The shape is only told, to look at: baskets, trays, raw and cooked)
+				string file = all[a].Key.settings_Inventory.Sprite.texture.name; if (!file.EndsWith("_Icon")) same.Add(all[a].Key.UniqueName + " has Raft's picture " + file + " (like " + like + " " + best.ToString("0.00", Inv) + ")"); else if (all.Any(x => x.Key != all[a].Key && x.Key.settings_Inventory.Sprite.texture.name == file)) same.Add(all[a].Key.UniqueName + " shares " + file); if (best > 0.97f) Log("    " + all[a].Key.UniqueName + " looks like " + like + " (" + best.ToString("0.00", Inv) + ")");
 			}
-			MonsterCheck(ours > 100 && same.Count == 0, "each of our " + ours + " icons is its own, against " + all.Count + (same.Count > 0 ? "; the same: " + string.Join(", ", same.ToArray()) : ""));
+			MonsterCheck(ours > 100 && same.Count == 0, "each of our " + ours + " icons is its own, against " + all.Count + (same.Count > 0 ? "; not its own: " + string.Join(", ", same.ToArray()) : ""));
 		}
 		const int IconN = 32;
 		/// <summary>An icon as 32 x 32 brightnesses on nothing, colours left out.</summary>

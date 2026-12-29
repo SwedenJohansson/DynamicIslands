@@ -145,7 +145,7 @@ namespace DynamicIslands
 				for (Transform p = t; p != null && p != root.transform; p = p.parent) if (!p.gameObject.activeSelf) shown = false;
 				Renderer r = t.GetComponent<Renderer>();
 				Vector3 at = root.transform.InverseTransformPoint(t.position);
-				s.AppendLine("node " + (t == root.transform ? "." : t.name) + " | parent " + (t == root.transform || t.parent == root.transform ? "." : t.parent.name) + " | at " + UpF(at.x) + "," + UpF(at.y) + "," + UpF(at.z) + (shown ? "" : " | hidden") + (r != null ? " | " + r.GetType().Name + (r.enabled ? "" : " off") : "") + (t.GetComponent<Animator>() != null || t.GetComponent<Animation>() != null ? " | animated" : ""));
+				s.AppendLine("node " + (t == root.transform ? "." : t.name) + " | parent " + (t == root.transform || t.parent == root.transform ? "." : t.parent.name) + " | at " + UpF(at.x) + "," + UpF(at.y) + "," + UpF(at.z) + (r != null ? " | own " + UpF(t.localPosition.x) + "," + UpF(t.localPosition.y) + "," + UpF(t.localPosition.z) + "/" + UpF(t.localEulerAngles.x) + "," + UpF(t.localEulerAngles.y) + "," + UpF(t.localEulerAngles.z) + "/" + UpF(t.lossyScale.x) + "," + UpF(t.lossyScale.y) + "," + UpF(t.lossyScale.z) : "") + (shown ? "" : " | hidden") + (r != null ? " | " + r.GetType().Name + (r.enabled ? "" : " off") : "") + (t.GetComponent<Animator>() != null || t.GetComponent<Animation>() != null ? " | animated" : ""));
 				SkinnedMeshRenderer sk = r as SkinnedMeshRenderer;
 				MeshFilter mf = r is MeshRenderer ? t.GetComponent<MeshFilter>() : null;
 				Mesh m = sk != null ? sk.sharedMesh : mf != null ? mf.sharedMesh : null;
@@ -261,6 +261,14 @@ namespace DynamicIslands
 			var data = new byte[m.vertexBufferCount][]; var stride = new int[m.vertexBufferCount];
 			for (int k = 0; k < data.Length; k++)
 				using (GraphicsBuffer b = m.GetVertexBuffer(k)) { stride[k] = b.stride; data[k] = UpFetch(b); }
+			// (a mesh never drawn may not be on the card yet: drawn once into nothing, then asked again)
+			if (data.All(d => d.All(x => x == 0)))
+			{
+				RenderTexture was = RenderTexture.active, rt = RenderTexture.GetTemporary(16, 16, 16); RenderTexture.active = rt; var paint = new Material(Shader.Find("Hidden/Internal-Colored")); paint.SetPass(0); for (int k = 0; k < m.subMeshCount; k++) Graphics.DrawMeshNow(m, Matrix4x4.identity, k);
+				GL.Flush(); RenderTexture.active = was; RenderTexture.ReleaseTemporary(rt); UnityEngine.Object.DestroyImmediate(paint);
+				for (int k = 0; k < data.Length; k++) using (GraphicsBuffer b = m.GetVertexBuffer(k)) data[k] = UpFetch(b);
+				Log("  (" + m.name + " drawn once: " + (data.Any(d => d.Any(x => x != 0)) ? "now there" : "still nothing") + ")");
+			}
 			int n = m.vertexCount;
 			Func<VertexAttribute, int, float[]> read = (a, want) =>
 			{
