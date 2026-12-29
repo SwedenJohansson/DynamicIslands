@@ -44,7 +44,7 @@ namespace DynamicIslands
 			Network_Host host = ComponentManager<Network_Host>.Value;
 			var by = new Dictionary<string, int>(); MonsterFx.Blow = (who, d) => { int c; string k = who + " (" + d.ToString("0") + ")"; by.TryGetValue(k, out c); by[k] = c + 1; };
 			KeepAlive(me); Stat hp = me.Stats.stat_health; float was = hp.Value, lost = 0f, worst = 0f, start = Time.time, swing = 0f, salved = 0f, heard = 0f, note = Time.time, clockAt = -99f; int hits = 0, blows = 0, salves = 0, dodge = 0, rings = 0, downs = 0, clock = 0; bool miss = false; float seenAct = -1f;
-			var seen = new HashSet<MonsterBody>(); var fallen = new List<string>(); float least = 100f; Vector3 side = Vector3.right; string left = ""; float calm = 0f;
+			var seen = new HashSet<MonsterBody>(); var fallen = new List<string>(); float least = 100f; Vector3 side = Vector3.right; string left = ""; float calm = 0f, stuckAt = Time.time, roundUntil = 0f; int stuck = 0; Vector3 stuckFrom = Vector3.zero, round = Vector3.zero;
 			while (Time.time - start < max)
 			{
 				yield return null; hbProg++; float dt = Time.deltaTime, now = Time.time;
@@ -86,7 +86,18 @@ namespace DynamicIslands
 					if (far > range * 0.85f) go = Flat(b.transform.position - at).normalized;
 					else if (now - swing > FightSwing && b != king) { swing = now; host.DamageEntity(b.Ai.networkEntity, b.transform, dmg, b.Middle, Vector3.up, EntityType.Player); blows++; }
 				}
-				if (go != Vector3.zero) cc.Move(go * pc.sprintSpeed * dt);
+				// (against a wall or in a corner: round it, a longer way each time, and after five tries over it - a player jumps, or walks round)
+				if (go != Vector3.zero)
+				{
+					if (now < roundUntil) go = round; else if (now - stuckAt > 0.8f)
+					{
+						if (Flat(at - stuckFrom).magnitude < 0.5f) { stuck++; round = Quaternion.Euler(0f, (stuck % 2 == 0 ? 1f : -1f) * (70f + 20f * (stuck % 4)), 0f) * go; roundUntil = now + 0.5f + 0.3f * stuck; if (stuck > 5) { stuck = 0; roundUntil = 0f; Log("  fight: stuck at " + at.ToString("F1") + ", set beside " + first.Kind.Label); MonsterStand(me, first, MonsterOpen(first, 5f)); } }
+						else if (stuck > 0 && now > roundUntil + 3f) stuck = 0;
+						stuckAt = now; stuckFrom = at;
+					}
+					cc.Move(go * pc.sprintSpeed * dt);
+				}
+				else { stuckAt = now; stuckFrom = at; }
 				// (over the edge into the water: back to the last floor, as a player climbs out)
 				if (ReachFeet(me).y < 0.2f) { heard += dt; if (heard > 3f) { heard = 0f; MonsterStand(me, first, MonsterOpen(first, 5f)); } } else heard = 0f;
 			}

@@ -115,8 +115,10 @@ use Pim Dray pick 1
 use the empty chair
 use Wren pick 1
 wait 2
+expect step 9
 fire enter roadzone
 wait 22
+expect step 10
 open The Fifteenth Square
 wait 2
 expect done
