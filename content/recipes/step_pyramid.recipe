@@ -490,7 +490,7 @@ prop spspikes zone.hazardMsg=Stone stakes stab up through the floor slabs and si
 place Note_Sign spspikewarn at 20.5 -34.8 h=5 drop yaw=270
 note spspikewarn (a carving over the passage) | Robber, the floor bites. Only the priests' hand at the hall's end can stay it.
 place Block_Pillar_Wood - at 11.5 -37.2 h=5 drop sy=0.46 yaw=90
-place TP_CoolingStation_Monitor_Lever splever at 11.5 -37.2 h=6.12 scale=2 yaw=90
+place TP_CoolingStation_Monitor_Lever splever at 11.5 -37.2 h=5.89 scale=2 yaw=90
 prop splever obj.name=splever
 prop splever beh.use=Pull the priests' lever
 prop splever on.use=hide|spspikes\nhide|spspike\nmessage||The stone lever grinds over. Under the robbers' way something heavy drops into place, and the stakes stay down.
