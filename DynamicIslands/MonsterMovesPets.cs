@@ -46,8 +46,8 @@ namespace DynamicIslands.Editor
 				case "Dog": return new PawsMoves(s) { Stride = 0.62f, Wag = 1f, EatNeck = 52f, EatHead = 6f };
 				case "Cat": return new PawsMoves(s) { Stride = 0.40f, Curl = 1f, EatNeck = 46f, EatHead = 14f };
 				case "Rabbit": return new PawsMoves(s) { Stride = 0.34f, Hop = 1f, EatNeck = 30f, EatHead = 14f };
-				case "Raccoon": return new PawsMoves(s) { Stride = 0.40f, Curl = 1f, EatNeck = 40f, EatHead = 10f };
-				case "Otter": return new PawsMoves(s) { Stride = 0.36f, Curl = 1f, EatNeck = 44f, EatHead = 6f };
+				case "Raccoon": return new PawsMoves(s) { Stride = 0.40f, Curl = 1f, EatNeck = 40f, EatHead = 10f, TailDown = 14f };
+				case "Otter": return new PawsMoves(s) { Stride = 0.36f, Curl = 1f, EatNeck = 44f, EatHead = 6f, TailDown = -6f };
 				case "Piglet": return new PawsMoves(s) { Stride = 0.40f, EatNeck = 38f, EatHead = 10f };
 				case "Tortoise": return new ShellMoves(s);
 				case "Duck": return new BirdMoves(s) { Stride = 0.24f, Waddle = 8f, Bob = 7f, Lean = 16f, EatNeck = 62f, EatNeck2 = 34f, EatHead = 2f };
@@ -62,7 +62,7 @@ namespace DynamicIslands.Editor
 	public sealed class PawsMoves : PetMoves
 	{
 		/// <summary>How long its step is, how much it hops (0 walks, 1 a rabbit), wags, curls up; how far its head goes down to eat.</summary>
-		public float Stride = 0.5f, Hop, Wag, Curl, EatNeck = 45f, EatHead = 12f;
+		public float Stride = 0.5f, Hop, Wag, Curl, EatNeck = 45f, EatHead = 12f, TailDown = 38f;
 		readonly int hips, chest, neck, head, jaw, earL, earR; readonly int[] front, back; readonly Gaze gaze = new Gaze(); readonly Hanging tail; readonly MonsterLeg[] legs; readonly int tail1; readonly float hip, trunk, belly, rump; float run, look, lookAt, nod; bool begun;
 
 		public PawsMoves(MonsterShape s) : base(s,
@@ -90,11 +90,17 @@ namespace DynamicIslands.Editor
 			Rig.Add(hips, -rise + Hop * go * 9f * Wave(run + 0.2f) - 6f * fast * (1f - Hop) * Wave(run), 2f * go * (1f - Hop) * Wave(run), 2.5f * go * (1f - Hop) * Wave(run)); Rig.Add(chest, 0.25f * rise + 0.8f * breath + 6f * fast * Wave(run) + 13f * eat, -3f * go * (1f - Hop) * Wave(run), -2f * go * (1f - Hop) * Wave(run + 0.1f));
 			// (sitting, its front paws stand under its shoulders and the hind ones under its belly)
 			legs[1].Home = legs[3].Home = new Vector3(0f, 0f, -(trunk * (1f - Mathf.Cos(rise * Mathf.Deg2Rad)) + 0.2f * hip * sit)); legs[0].Home = legs[2].Home = new Vector3(0f, 0f, 0.10f * hip * sit);
-			if (tail1 >= 0) Rig.Add(tail1, 0.9f * rise - 12f * lie, 0f, 0f);
+			// (asleep it lies curled on one haunch: the back bent to a side, the front paws laid out under its chin, the hind ones drawn up beside it)
+			if (lie > 0f)
+			{
+				float bend = Curl > 0f ? 1f : Hop > 0f ? 0.35f : 0.8f; Rig.Add(hips, 0f, -20f * bend * lie, 16f * bend * lie); Rig.Add(chest, 2f * lie, 38f * bend * lie, -10f * bend * lie);
+				legs[1].Home += new Vector3(0.45f * bend, 0f, 0.62f) * (hip * lie); legs[3].Home += new Vector3(0.75f * bend, 0f, 0.50f) * (hip * lie); legs[0].Home += new Vector3(0.05f, 0f, 0.62f) * (hip * lie); legs[2].Home += new Vector3(0.50f * bend, 0f, 0.75f) * (hip * lie);
+			}
+			if (tail1 >= 0) Rig.Add(tail1, 0.9f * rise - TailDown * lie, 30f * lie, 0f);
 			// the head: at somebody near, about it now and then, into the food, on its paws
 			bool had = HasTarget; if (eat > 0.05f || lie > 0.05f) HasTarget = false; Look(gaze, dt, 62f, 34f, Rig.Bind[head], neck, head); HasTarget = had;
 			if (Time > lookAt) { lookAt = Time + 2.2f + 3f * Mathf.Abs(Mathf.Sin(Time * 7.7f)); look = HasTarget ? 0f : 34f * Mathf.Sin(Time * 3.1f); } nod = Mathf.Lerp(nod, look * (1f - eat) * (1f - lie) * (1f - fast), Near(3f, dt));
-			float chew = eat * Wave(Time * 2.4f), side = Curl > 0f ? 1f : 0.55f; Rig.Add(neck, 0.55f * rise + 3f * go * Wave(run * 2f) + EatNeck * eat + 4f * eat * Wave(Time * 0.7f) + 24f * lie, nod * 0.5f + 34f * side * lie, 0f); Rig.Add(head, 0.2f * rise - 2f * go + EatHead * eat + 3f * chew + 16f * lie, nod * 0.5f + 26f * side * lie, 10f * lie);
+			float chew = eat * Wave(Time * 2.4f), side = Curl > 0f ? 1f : 0.55f; Rig.Add(neck, 0.55f * rise + 3f * go * Wave(run * 2f) + EatNeck * eat + 4f * eat * Wave(Time * 0.7f) + (Hop > 0f ? 24f : 36f) * lie, nod * 0.5f + 34f * side * lie, 0f); Rig.Add(head, 0.2f * rise - 2f * go + EatHead * eat + 3f * chew + (Hop > 0f ? 16f : 8f) * lie, nod * 0.5f + 26f * side * lie, 10f * lie);
 			Rig.Add(jaw, 1f + 9f * eat * Mathf.Max(0f, Wave(Time * 2.4f + 0.25f)) + (Wag > 0f ? 9f * (1f - lie) * (1f - eat) * Mathf.Clamp01(Glad + fast) * (0.7f + 0.3f * Wave(Time * 2.2f)) : 0f), 0f, 0f);
 			float ears = -14f * fast - (Hop > 0f ? Mathf.Max(118f * lie, 72f * eat) : 10f * lie); Rig.Add(earL, ears, 20f * Twitch(4.1f, 0f), 0f); Rig.Add(earR, ears, -20f * Twitch(5.3f, 1.7f), 0f);
 			Eyes(Dead ? Smooth(0.5f, 0.8f, DeadTime) : Mood == PetMood.Sleep ? Smooth(0.7f, 1f, Sleeps) : 0f, dt);
@@ -106,7 +112,7 @@ namespace DynamicIslands.Editor
 		protected override void After(float dt)
 		{
 			if (tail == null || (Dead && DeadTime > 0.6f)) return; float wag = Wag * Glad * (1f - Sleeps), sleep = S(Sleeps);
-			tail.Pull = new Vector3(0f, -3f * sleep, 0f); Vector3 right = Facing * Vector3.right;
+			tail.Pull = new Vector3(0f, -(TailDown > 20f ? 9f : 3f) * sleep, 0f); Vector3 right = Facing * Vector3.right;
 			tail.Swing(this, dt, i => right * ((i + 1) * (wag * 5.5f * Wave(Time * 2.8f - i * 0.05f) + (1f - wag) * 0.7f * (1f - sleep) * Wave(Time * 0.30f - i * 0.12f)) + (Curl > 0f ? 30f : 9f) * sleep));
 		}
 	}

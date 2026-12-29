@@ -77,6 +77,9 @@ namespace DynamicIslands.Editor
 			foreach (ExtraUpgrades.Upgrade u in ExtraUpgrades.All.Concat(Cosmetics.All).Concat(MonsterGear.Items).Concat(RareOres.Items).Where(x => x.Item != null && (x.Held != null || x.Worn != null || x.Wearing != null))) { string m = ModelOf(u); if (m != null && !MonsterLooks.Loaded(m) && me.Inventory.GetItemCount(u.Item) > 0) MonsterLooks.Want(m, true); }
 		}
 
+		/// <summary>For the tests: whether an upgrade's own model is read (or it has none).</summary>
+		internal static bool Here(ExtraUpgrades.Upgrade u) { string m = u != null ? ModelOf(u) : null; return m == null || MonsterLooks.Loaded(m); }
+
 		/// <summary>The files of all models.</summary>
 		internal static IEnumerable<string> Models() { return UpgradeSculptSpecs.All.Keys.Select(k => { int at = k.IndexOf('@'); return UpgradeSculptSpecs.Of(at < 0 ? k : k.Substring(0, at), at < 0 ? "" : k.Substring(at + 1)); }).Where(s => s != null).SelectMany(s => s.Clear ? new[] { s.Model, s.Model + "Clear" } : new[] { s.Model }).Distinct(); }
 
