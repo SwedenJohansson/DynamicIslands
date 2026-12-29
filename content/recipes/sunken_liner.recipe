@@ -82,6 +82,8 @@ brush flatten from 1 -29 to 13 -29 r=5.5 s=20 frames=200 h=-24
 brush flatten from 3 -17 to 14 -17 r=5 s=20 frames=150 h=-16
 # (R 10-31, REACH: a level patch for the ship's stores crate on the bank)
 brush flatten at 11 -22.5 r=1.4 s=20 frames=150 h=-16
+# (12-29: after it, as that patch reaches 3 m out: the bank came through the purser's office's north-east corner, 2 m up its wall)
+brush flatten from 8 -26.8 to 12.5 -26.8 r=2.2 s=20 frames=300 h=-24
 brush flatten at -14 10 r=6 s=20 frames=80 h=6.5
 # (a ramp up to the camp from the low path in the north-east: the camp's pad stood 3 m over it)
 brush flatten at -8.5 17.3 r=1.8 s=20 frames=150 h=4.4

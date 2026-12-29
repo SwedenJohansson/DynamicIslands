@@ -484,6 +484,15 @@ place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -47.36 54.74 h=-7.999 sit 
 place Placeable_Table_Square_Small - at -47.06 51.65 h=-8.903 sit yaw=90
 place WBottle_01 - at -47.17 51.60 h=-8.288 sit yaw=171
 place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -46.81 51.59 h=-8.288 sit yaw=268
+# (12-29: the floor above stood empty)
+place "VG_DecorationPrefabBase_Closet Variant" - at -45.15 53.75 h=-5.903 sit yaw=90
+place "VG_DecorationPrefabBase_BenchWithDrawers Variant" - at -45.55 51.40 h=-5.903 sit yaw=90
+place TP_Moontown_SealedCrate01_Clean - at -50.05 50.70 h=-5.903 sit yaw=90
+place UT_MarketCrateSmall03 - at -50.10 52.30 h=-5.903 sit yaw=90
+place TP_Moontown_Barrel01_Clean - at -50.20 57.45 h=-5.903 sit
+place Placeable_Table_Square_Small - at -48.70 54.75 h=-5.903 sit yaw=90
+place WBottle_01 - at -48.80 54.60 h=-5.288 sit yaw=40
+place Placeable_Chair_Basic - at -47.90 54.75 h=-5.903 sit yaw=270
 # --- end of the furniture
 clearrooms
 save Thalassa Mooring

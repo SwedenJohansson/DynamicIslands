@@ -302,7 +302,7 @@ namespace DynamicIslands
 		{
 			Network_Player me = RAPI.GetLocalPlayer(), other = me != null ? me.Network.remoteUsers.Values.FirstOrDefault(p => p != null && p != me) : null; if (other == null) { Fail("upgrade models watch: nobody else here"); yield break; }
 			bool ok = true; List<ExtraUpgrades.Upgrade> ups = UmoWornUps(); var seen = new Dictionary<string, float>(); var ours = new Dictionary<string, float>(); float start = Time.realtimeSinceStartup, last = start;
-			while (ours.Count < ups.Count && Time.realtimeSinceStartup - start < 120f && Time.realtimeSinceStartup - last < (seen.Count == 0 ? 40f : 14f))
+			while (ours.Count < ups.Count && Time.realtimeSinceStartup - start < 40f + 9f * ups.Count && Time.realtimeSinceStartup - last < (seen.Count == 0 ? 40f : 14f))
 			{
 				foreach (ExtraUpgrades.Upgrade u in ups)
 				{
