@@ -341,9 +341,10 @@ namespace DynamicIslands
 			foreach (string n in new[] { "DI_ObsidianArrow", "Arrow_Titanium" })
 			{
 				ItemModelConnection k = list.FirstOrDefault(x => x.item != null && x.item.UniqueName == n); MonsterCheck(k != null && k.model != null, n + " is one of the bow's arrows"); if (k == null || k.model == null) continue;
-				GameObject g = UnityEngine.Object.Instantiate(k.model, at + pivot.right * 0.25f * shown.Count, Quaternion.LookRotation(pivot.right)); foreach (MonoBehaviour m in g.GetComponentsInChildren<MonoBehaviour>(true)) m.enabled = false; foreach (Rigidbody r in g.GetComponentsInChildren<Rigidbody>(true)) r.isKinematic = true; g.SetActive(true); g.transform.position = at + Vector3.up * 0.25f * shown.Count; shown.Add(g);
+				GameObject g = UnityEngine.Object.Instantiate(k.model, at + pivot.right * 0.25f * shown.Count, Quaternion.LookRotation(pivot.right)); foreach (MonoBehaviour m in g.GetComponentsInChildren<MonoBehaviour>(true)) if (!(m is GearPart)) m.enabled = false; foreach (Rigidbody r in g.GetComponentsInChildren<Rigidbody>(true)) r.isKinematic = true; g.SetActive(true); g.transform.position = at + Vector3.up * 0.25f * shown.Count; shown.Add(g);
 				Renderer[] rs = g.GetComponentsInChildren<Renderer>(false).Where(x => x.enabled).ToArray(); MonsterCheck(rs.Length > 0, n + " flies as " + string.Join(",", rs.Select(x => x.name).ToArray()));
 			}
+			yield return new WaitForSeconds(3f); foreach (GameObject g in shown) foreach (Renderer r in g.GetComponentsInChildren<Renderer>(false)) Log("  " + g.name + " " + r.name + " " + r.GetType().Name + (r.enabled ? "" : " off") + " " + r.bounds.size.ToString("F2") + " at " + (r.bounds.center - at).ToString("F2"));
 			if (shown.Count > 0) { Vector3 on = me.transform.position; pictureRides = me.transform; yield return PlayPicture("ore_arrows", at - on + pivot.forward * 1.1f + Vector3.up * 0.3f, at - on + Vector3.up * 0.12f, 0f); pictureRides = null; }
 			foreach (GameObject g in shown) UnityEngine.Object.Destroy(g); me.Inventory.Clear();
 		}
