@@ -2434,7 +2434,7 @@ prop divebox loot.refill=0
 loot cavebox TitaniumOre*3;TradeToken*2;HealingSalve_Good*1
 prop cavebox note.title=A box at the back of the bone cave
 prop cavebox loot.refill=0
-loot headbox TradeToken*3;Feather*6;CopperIngot*2;DI_BlackPearl*2
+loot headbox TradeToken*3;Feather*6;CopperIngot*2;DI_BlackPearl*3
 prop headbox note.title=Where she kept her thoughts
 prop headbox loot.refill=0
 loot airbox TitaniumOre*4;Battery*1;TradeToken*1
@@ -2867,6 +2867,8 @@ scatter "Pickup_Landmark_Iron 1" 1 at 0 0 r=185 seed=7720 wet from=2 level=0.8 d
 prop orelump1 ore=emerald
 scatter "Pickup_Landmark_Iron 2" 1 at 0 0 r=185 seed=7721 wet from=2 level=0.8 deep=14 free=2 as=orelump2
 prop orelump2 ore=obsidian
+scatter "Pickup_Landmark_Iron 1" 1 at 0 0 r=185 seed=7722 wet from=2 level=0.8 deep=14 free=2 as=orelump3
+prop orelump3 ore=stariron
 # --- end rare ores ---
 # --- the new animals (pets.py) ---
 place Creature_Tortoise pettortoise at -63.0 -13.0 ground yaw=40

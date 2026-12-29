@@ -2151,7 +2151,7 @@ prop linebox loot.refill=0
 loot mistbox TradeToken*3;Wool*4;HealingSalve_Good*1
 prop mistbox note.title=What the fog was sitting on
 prop mistbox loot.refill=0
-loot winterbox Battery*1;Leather*3;CopperIngot*3;DI_Emerald*1
+loot winterbox Battery*1;Leather*3;CopperIngot*3;DI_Emerald*2
 prop winterbox note.title=Put by for the winter
 prop winterbox loot.refill=0
 scatter "Pickup_Landmark_Iron 1" 5 at 58 -30 r=8 seed=1401 free=1
@@ -2567,6 +2567,8 @@ scatter "Pickup_Landmark_Iron 1" 1 at 0 0 r=165 seed=7730 wet from=2 level=0.8 d
 prop orelump1 ore=moonstone
 scatter "Pickup_Landmark_Iron 2" 1 at 0 0 r=165 seed=7731 wet from=2 level=0.8 deep=14 free=2 as=orelump2
 prop orelump2 ore=stariron
+scatter "Pickup_Landmark_Iron 1" 1 at 0 0 r=165 seed=7732 wet from=2 level=0.8 deep=14 free=2 as=orelump3
+prop orelump3 ore=emerald
 # --- end rare ores ---
 # hanging rocks
 clear at 83.5 -52.1 r=1.2 all only=^SmallRock_02\b

@@ -2778,7 +2778,7 @@ prop battbox loot.refill=0
 loot vanebox Mystery_Package*1;TradeToken*2
 prop vanebox note.title=Property of Miss Vane
 prop vanebox loot.refill=0
-loot anchbox Hinge*4;MetalIngot*5;TitaniumOre*2;DI_StarIronIngot*1
+loot anchbox Hinge*4;MetalIngot*5;TitaniumOre*2;DI_BlackPearl*2
 prop anchbox note.title=The boatswain's chest
 prop anchbox loot.refill=0
 loot pumpbox TitaniumOre*2;TradeToken*2;VineGoo*3
@@ -3524,7 +3524,9 @@ story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied 
 scatter "Pickup_Landmark_Iron 1" 1 at 0 0 r=150 seed=7690 wet from=2 level=0.8 deep=14 free=2 as=orelump1
 prop orelump1 ore=obsidian
 scatter "Pickup_Landmark_Iron 2" 1 at 0 0 r=150 seed=7691 wet from=2 level=0.8 deep=14 free=2 as=orelump2
-prop orelump2 ore=obsidian
+prop orelump2 ore=moonstone
+scatter "Pickup_Landmark_Iron 1" 1 at 0 0 r=150 seed=7692 wet from=2 level=0.8 deep=14 free=2 as=orelump3
+prop orelump3 ore=stariron
 # --- end rare ores ---
 # --- the new animals (pets.py) ---
 place Creature_Otter petotter at -13.0 -55.0 ground yaw=40

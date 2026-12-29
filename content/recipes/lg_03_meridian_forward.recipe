@@ -2095,7 +2095,7 @@ loot huttin Battery*1;Rope*2;Cooked_Salmon*1
 loot cavechest CopperIngot*3;MetalIngot*2;Leather*1;TradeToken*1
 loot campcrate Plank*8;Nail*8;Cooked_Herring*2;TradeToken*2
 loot sunkb Plastic*4;Scrap*3;TradeToken*2
-loot boatchest Glass*2;Bolt*2;Rope*3;DI_MoonFlare*2
+loot boatchest Glass*2;Bolt*2;Rope*3
 story lg3key|Captain's Key|quest:Vasagatan_GreenKey|The key to the bridge of the Meridian. It hung in the strongbox, under water, for nineteen years.
 story lgpiece03|Brass Candlestick|Placeable_Candlestick|The game piece of The Meridian, Forward. It stood on the captain's table. Somebody has polished it since.
 prop lm_deckA obj.name=Ship Lamp
@@ -2482,9 +2482,7 @@ story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied 
 # --- end golden key ---
 # --- rare ores (ores.py) ---
 scatter "Pickup_Landmark_Iron 1" 1 at 0 0 r=120 seed=7630 wet deep=14 free=2 as=orelump1
-prop orelump1 ore=moonstone
-scatter "Pickup_Landmark_Iron 2" 1 at 0 0 r=120 seed=7631 wet deep=14 free=2 as=orelump2
-prop orelump2 ore=emerald
+prop orelump1 ore=nowhere
 # --- end rare ores ---
 # --- the new animals (pets.py) ---
 place Creature_Cat petcat at 29.0 -45.0 ground yaw=40

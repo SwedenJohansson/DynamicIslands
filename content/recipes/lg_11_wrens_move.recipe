@@ -3126,6 +3126,8 @@ scatter "Pickup_Landmark_Iron 1" 1 at 0 0 r=185 seed=7710 wet from=2 level=0.8 d
 prop orelump1 ore=obsidian
 scatter "Pickup_Landmark_Iron 2" 1 at 0 0 r=185 seed=7711 wet from=2 level=0.8 deep=14 free=2 as=orelump2
 prop orelump2 ore=stariron
+scatter "Pickup_Landmark_Iron 1" 1 at 0 0 r=185 seed=7712 wet from=2 level=0.8 deep=14 free=2 as=orelump3
+prop orelump3 ore=moonstone
 # --- end rare ores ---
 # hanging rocks
 clear at 64.1 -7.2 r=1.2 all only=^CaravanIsland_SmallRock_2\b

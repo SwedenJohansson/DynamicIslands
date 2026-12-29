@@ -248,8 +248,8 @@ namespace DynamicIslands.Editor
 
 		static void OreGroup(EditorGameObject target)
 		{
-			RectTransform g = UIKit.Group(root, "Rare ore"); string now = ObjectProps.Get(target.Props, OreFinds.Prop); string[] show = { "by chance", "emerald", "moonstone", "obsidian", "star iron", "amber", "never" }, words = { null, "emerald", "moonstone", "obsidian", "stariron", "amber", "none" };
-			string[] hints = { "In a world one or two of the island's deep lumps become a rare ore, unless one here is chosen", "Always rough emerald", "Always rough moonstone", "Always raw obsidian", "Always star iron", "Always amber", "Stays what it is" };
+			RectTransform g = UIKit.Group(root, "Rare ore"); string now = ObjectProps.Get(target.Props, OreFinds.Prop); string[] show = { "by chance", "emerald", "moonstone", "obsidian", "star iron", "amber", "never", "none on this island" }, words = { null, "emerald", "moonstone", "obsidian", "stariron", "amber", "none", OreFinds.Nowhere };
+			string[] hints = { "In a world one or two of the island's deep lumps become a rare ore, unless one here is chosen", "Always rough emerald", "Always rough moonstone", "Always raw obsidian", "Always star iron", "Always amber", "Stays what it is", "No lump of this island turns into a rare ore by chance; those you choose still do" };
 			RectTransform row = null; for (int i = 0; i < words.Length; i++) { if (i % 4 == 0) row = UIKit.Row(g, 26f, 4f, "Ore" + i / 4); string w = words[i]; Button b = UIKit.Button(row, show[i], () => { Set(target, OreFinds.Prop, w); Refresh(); }, hints[i], -1, 26f, 12); if (w == null ? now.Length == 0 : string.Equals(now, w, System.StringComparison.OrdinalIgnoreCase)) UIKit.Primary(b); }
 		}
 

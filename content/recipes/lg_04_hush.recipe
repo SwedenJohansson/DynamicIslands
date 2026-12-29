@@ -1579,7 +1579,7 @@ prop sunkdoor beh.moveTime=2
 prop sunkdoor beh.moveMode=switch
 prop sunkdoor if.use=state|sunkdoor|closed
 prop sunkdoor on.use=sound||event:/raft/door/door_squeal\nopen|sunkdoor
-loot sunkchest Scrap*4;Glass*3;Bolt*2;CopperOre*3;DI_BlackPearl*1
+loot sunkchest Scrap*4;Glass*3;Bolt*2;CopperOre*3;DI_Emerald*1
 place SeaVine3_klump - at 61 -13 ground yaw=20 scale=0.8
 place SeaVine3_klump - at 71 -3 ground yaw=110 scale=0.7
 place SeaVine3_klump - at 70.5 -14 ground yaw=200 scale=0.9
@@ -2141,9 +2141,9 @@ story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied 
 # --- end golden key ---
 # --- rare ores (ores.py) ---
 scatter "Pickup_Landmark_Iron 1" 1 at 0 0 r=120 seed=7640 wet from=2 deep=14 free=2 as=orelump1
-prop orelump1 ore=moonstone
+prop orelump1 ore=obsidian
 scatter "Pickup_Landmark_Iron 2" 1 at 0 0 r=120 seed=7641 wet from=2 deep=14 free=2 as=orelump2
-prop orelump2 ore=obsidian
+prop orelump2 ore=emerald
 # --- end rare ores ---
 # --- the new animals (pets.py) ---
 place Creature_Dog petdog at -37.0 -35.0 ground yaw=40

@@ -19,7 +19,8 @@ namespace DynamicIslands.Editor
 	public static class OreFinds
 	{
 		/// <summary>The object property, its words, the item each gives, the model on the sea floor, its name, how often (of all).</summary>
-		public const string Prop = "ore";
+		public const string Prop = "ore"; /// <summary>On any lump: no ore comes by chance on this island (early islands of a storyline); lumps chosen by the builder still do.</summary>
+		public const string Nowhere = "nowhere";
 		public static readonly string[] Words = { "emerald", "moonstone", "obsidian", "stariron", "amber" };
 		static readonly string[] items = { "DI_RoughEmerald", "DI_RoughMoonstone", "DI_RawObsidian", "DI_StarIronLump", "DI_Amber" }, models = { "NodeEmerald", "NodeMoonstone", "NodeObsidian", "NodeStarIron", "NodeAmber" }, names = { "Emerald crystals", "Moonstone", "Obsidian", "Star iron", "Amber" };
 		static readonly int[] shares = { 30, 28, 22, 14, 6 };
@@ -72,7 +73,7 @@ namespace DynamicIslands.Editor
 			foreach (PickupItem_Networked pn in e.Root.GetComponentsInChildren<PickupItem_Networked>(true))
 			{
 				IslandObjectRef r = pn.GetComponentInParent<IslandObjectRef>(); string name = r != null ? r.ObjectName : PlaceableCatalog.CleanName(pn.name); if (!IsLump(name)) continue; string say = r != null ? ObjectProps.Get(r.Props, Prop) : "";
-				if (say.Length > 0) { int k = Array.IndexOf(Words, say.Trim().ToLowerInvariant()); any = any || k >= 0; if (k < 0 || pn.GetComponent<OreNode>() != null) continue;
+				if (say.Length > 0) { int k = Array.IndexOf(Words, say.Trim().ToLowerInvariant()); any = any || k >= 0 || string.Equals(say.Trim(), Nowhere, StringComparison.OrdinalIgnoreCase); if (k < 0 || pn.GetComponent<OreNode>() != null) continue;
 					// ("No rare ores" goes for the ones a builder chose too, but not where the island's own quest asks for that ore)
 					if (wanted == null) wanted = Wanted(e); bool need = wanted.Contains(ItemOf(k)); if (!On && !need) continue; OreNode made = OreNode.Put(pn.gameObject, k, true); if (made != null) made.Needed = need; continue;
 				}

@@ -4919,7 +4919,7 @@ comes from, and they wear out like every tool.
   everybody on the raft.
 - **Without them:** the extra option **No rare ores** ([9.4](#94-extra-options)) leaves them out of a world. What somebody already has keeps working.
 - **Island makers:** click a lump of ore, sand, clay, stone or scrap in the editor and choose under **Rare ore** what it is in a world: *by chance* (the default),
-  one ore always, or *never*. As soon as one lump of an island is chosen by you, the others there stay what they are. In a recipe it is `prop <alias> ore=emerald`
+  one ore always, or *never*. As soon as one lump of an island is chosen by you, the others there stay what they are. *None on this island* (on any one lump) keeps the whole island free of chance finds, for the first islands of a storyline. In a recipe it is `prop <alias> ore=emerald`
   (`moonstone`, `obsidian`, `stariron`, `amber`, `none`). The ores and everything made of them can also lie in chests ([5.3](#53-chests-and-loot)).
 
 ---

@@ -468,7 +468,7 @@ brush grass at 46 6 r=6.5 s=10 frames=30
 dig -17,48 -10,48 -3.5,48 6,48 r=1.9 slope=0 as=birdcave
 dig -2.81,44.44 -3.45,47.07 -3.33,49.77 -2.46,52.33 -0.90,54.53 1.22,56.21 3.73,57.23 6.42,57.49 9.08,56.99 11.49,55.76 13.45,53.90 14.81,51.56 15.45,48.93 15.33,46.23 14.46,43.67 12.90,41.47 10.78,39.79 8.27,38.77 5.58,38.51 2.92,39.01 0.51,40.24 -1.45,42.10 -2.81,44.44 r=1.8 slope=-18 as=birdspiral
 caveloot birdcave dirt=0 mush=0 stone=0 vines=0 chest=birdtin chestat=0.6
-loot birdtin Feather*4;Rope*3;Berries_Red*3;Seed_Flower_Red*1;Placeable_Recipe_CoconutBeat*1;TradeToken*3;DI_EmeraldLure*1
+loot birdtin Feather*4;Rope*3;Berries_Red*3;Seed_Flower_Red*1;Placeable_Recipe_CoconutBeat*1;TradeToken*3
 prop birdtin note.title=The Nesting Tin
 prop birdtin loot.refill=0
 dig 6,48 6,0.3,48 shaft r=1.7 as=blowhole
@@ -1906,9 +1906,7 @@ story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied 
 # --- end golden key ---
 # --- rare ores (ores.py) ---
 scatter "Pickup_Landmark_Iron 1" 1 at 0 0 r=120 seed=7620 wet deep=14 free=2 as=orelump1
-prop orelump1 ore=emerald
-scatter "Pickup_Landmark_Iron 2" 1 at 0 0 r=120 seed=7621 wet deep=14 free=2 as=orelump2
-prop orelump2 ore=obsidian
+prop orelump1 ore=nowhere
 # --- end rare ores ---
 # --- the new animals (pets.py) ---
 place Creature_Parrot petparrot at 23.0 -25.0 ground yaw=40
