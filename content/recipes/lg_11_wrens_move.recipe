@@ -3122,9 +3122,9 @@ prop gdiep on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||e
 story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Drowned Gambit hides one.|of=14
 # --- end golden key ---
 # --- rare ores (ores.py) ---
-scatter "Pickup_Landmark_Iron 1" 1 at 0 0 r=185 seed=7710 wet from=2 deep=14 free=2 as=orelump1
+scatter "Pickup_Landmark_Iron 1" 1 at 0 0 r=185 seed=7710 wet from=2 level=0.8 deep=14 free=2 as=orelump1
 prop orelump1 ore=obsidian
-scatter "Pickup_Landmark_Iron 2" 1 at 0 0 r=185 seed=7711 wet from=2 deep=14 free=2 as=orelump2
+scatter "Pickup_Landmark_Iron 2" 1 at 0 0 r=185 seed=7711 wet from=2 level=0.8 deep=14 free=2 as=orelump2
 prop orelump2 ore=stariron
 # --- end rare ores ---
 # hanging rocks
