@@ -130,10 +130,11 @@ prop ringwave tint.color=#c8a040
 prop ringwave tint.amount=0.6
 
 # --- The three great rings, their lamps, the lights a reactivation turns on, the turned-back ring ------------------------
-place UT_WaterChallengeWheel1 rings at -4 -3.5 ground sit scale=1.4 yaw=20
-place UT_WaterChallengeWheel2 ring2 at 0 -4.5 ground sit scale=1.4 yaw=0
-place UT_WaterChallengeWheel2 ring2rev at 0 -4.5 ground sit scale=1.4 yaw=180
-place UT_WaterChallengeWheel3 rings at 4 -3.5 ground sit scale=1.4 yaw=-20
+# (12-29: 10-13 m across they lay over each other and out through the dome's walls; about 4 m each now)
+place UT_WaterChallengeWheel1 rings at -4 -3.5 ground sit sx=0.42 sy=1 sz=0.42 yaw=20
+place UT_WaterChallengeWheel2 ring2 at 0 -4.5 ground sit sx=0.46 sy=1 sz=0.46 yaw=0
+place UT_WaterChallengeWheel2 ring2rev at 0 -4.5 ground sit sx=0.46 sy=1 sz=0.46 yaw=180
+place UT_WaterChallengeWheel3 rings at 4 -3.5 ground sit sx=0.56 sy=1 sz=0.56 yaw=-20
 prop rings tint.color=#8a7a5a
 prop rings tint.amount=0.5
 prop ring2 obj.name=ring2
@@ -143,17 +144,16 @@ prop ring2rev obj.name=ring2rev
 prop ring2rev beh.hidden=1
 prop ring2rev tint.color=#a08a5a
 prop ring2rev tint.amount=0.5
-place Placeable_Lantern_Metal ringlamps at -6 -6 ground sit
+place Placeable_Lantern_Metal ringlamps at -5.2 -5.2 ground sit
 place Placeable_Lantern_Metal ringlamps at 0 -7.2 ground sit
-place Placeable_Lantern_Metal ringlamps at 6 -6 ground sit
+place Placeable_Lantern_Metal ringlamps at 5.2 -5.2 ground sit
 prop ringlamps obj.name=ringlamps
 place TP_RotatingRedLight ringlights at -4 -1.6 ground sit
 place TP_RotatingRedLight ringlights at 0 -2.6 ground sit
 place TP_RotatingRedLight ringlights at 4 -1.6 ground sit
 prop ringlights obj.name=ringlights
 prop ringlights beh.hidden=1
-place RT_Beam - at -6 -1 ground y=3 yaw=60 sx=1.6
-place RT_Beam - at 6 -1 ground y=3 yaw=-60 sx=1.6
+# (12-29: two long beams that hung loose 3 m up here and ran out through the dome's walls are gone)
 
 # --- The command desk, the crew's names, the last crew's log, the mushroom store -----------------------------------------
 place Placeable_Table_Basic - at 3 2 ground sit yaw=180
