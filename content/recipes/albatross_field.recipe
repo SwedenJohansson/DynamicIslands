@@ -93,7 +93,7 @@ place VP_Spotlight_LightBulb lamp1light at -50 -36 h=6.2 drop
 place VP_Spotlight_LightBulb lamp2light at -50 -12 h=6.2 drop
 place VP_Spotlight_LightBulb lamp3light at -50 12 h=6.2 drop
 place VP_Spotlight_LightBulb lamp4light at -50 36 h=6.2 drop
-place Placeable_Flag_05 - at -62.5 28 ground yaw=90
+place Placeable_Flag_05 - at -62.5 28 ground y=-0.45 yaw=90
 place Zone_Trigger strip at -55 -24 h=5.5
 
 # ===== The hangars at the runway's south end: Caravan's great roof on its pillars, rusted; a wrecked fighter, the bench,
