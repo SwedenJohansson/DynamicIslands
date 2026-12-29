@@ -974,6 +974,7 @@ namespace DynamicIslands.Editor
 					// above and lit by the ground's normals, matches; the hill's rock never did. Only beside a cave hill's skin the rim
 					// keeps the hill's rock)
 					Vector3 wa = at.TransformPoint(verts[rim[i]]), wb = at.TransformPoint(verts[rim[i + 1]]), wc = at.TransformPoint(verts[rim[i + 2]]);
+					if (InnerRoof(land, wa, wb, wc)) { lining.Add(rim[i]); lining.Add(rim[i + 1]); lining.Add(rim[i + 2]); continue; }
 					bool up = nearSkin == null || !nearSkin((wa + wb + wc) / 3f);
 					if (!up) { side.Add(rim[i]); side.Add(rim[i + 1]); side.Add(rim[i + 2]); continue; }
 					for (int e = 0; e < 3; e++)
@@ -1028,6 +1029,18 @@ namespace DynamicIslands.Editor
 			if (norms.Count == verts.Count) mesh.SetNormals(norms);
 			if (tans.Count == verts.Count) mesh.SetTangents(tans);
 			return tops.Count > 0;
+		}
+
+		/// <summary>A face of the passage's roof seen from inside, under the ground on all sides: 12-29, where the ground over a room is
+		/// thin (under about a metre) its cut cells' rock wore the ground's look on both sides, a ceiling of white snow over
+		/// Stormworks' drain room. It stays the lining's rock; the first metre of a mouth's arch keeps the ground's look.</summary>
+		static bool InnerRoof(Terrain land, Vector3 a, Vector3 b, Vector3 c)
+		{
+			if (land == null || land.terrainData == null) return false;
+			Vector3 n = Vector3.Cross(b - a, c - a), mid = (a + b + c) / 3f;
+			if (n.sqrMagnitude < 1e-10f || n.normalized.y > -0.3f || GroundY(land, mid) < mid.y + 0.15f) return false;
+			for (int i = 0; i < 8; i++) { float w = i * Mathf.PI / 4f; if (GroundY(land, mid + new Vector3(Mathf.Cos(w), 0f, Mathf.Sin(w))) < mid.y - 0.3f) return false; }
+			return true;
 		}
 
 		/// <summary>How far under the ground (m) the lining's floor at a mouth still takes the ground's look (OpenLining).</summary>

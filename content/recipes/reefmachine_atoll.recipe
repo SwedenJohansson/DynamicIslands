@@ -61,9 +61,9 @@ for fz -9.7 8.3 6
 for fx -8.69 9.31 6
 place RT_PillarThick frames at $fx $fz ground
 next
-place RT_Beam framebeams at -5.69 $fz h=0.5
-place RT_Beam framebeams at 0.31 $fz h=0.5
-place RT_Beam framebeams at 6.31 $fz h=0.5
+place RT_Beam framebeams at -2.69 $fz h=0.5
+place RT_Beam framebeams at 3.31 $fz h=0.5
+place RT_Beam framebeams at 9.31 $fz h=0.5
 next
 prop frames tint.color=#5a4636
 prop frames tint.amount=0.55

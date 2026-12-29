@@ -88,9 +88,10 @@ place RT_Wall1 housing at -6 1.5 yaw=90
 place RT_Wall1 housing at 6 -4.5 yaw=90
 place RT_Wall1 housing at 6 -1.5 yaw=90
 place RT_Wall1 housing at 6 1.5 yaw=90
-place UT_WaterChallengeWheel1 enginerings at -3 0 y=0.1 yaw=90
-place UT_WaterChallengeWheel2 enginerings at 0 0 y=0.1 yaw=90
-place UT_WaterChallengeWheel3 enginerings at 3 0 y=0.1 yaw=90
+# (12-29: 7-9 m across they lay over each other and out through the housing's walls; 3.6 m each now, clear of the levers)
+place UT_WaterChallengeWheel1 enginerings at -3.9 -0.9 y=0.1 yaw=90 sx=0.386 sy=1 sz=0.386
+place UT_WaterChallengeWheel2 enginerings at 0 -0.9 y=0.1 yaw=90 sx=0.427 sy=1 sz=0.427
+place UT_WaterChallengeWheel3 enginerings at 3.9 -0.9 y=0.1 yaw=90 sx=0.52 sy=1 sz=0.52
 place Note_Sign enginestatus at -4.5 -3.8 y=0.1 sit yaw=0
 place Note_Sign threeways at 0 -3.8 y=0.1 sit yaw=0
 place "Box Small" - at 4.5 -3.4 y=0.1 sit yaw=10
