@@ -149,6 +149,8 @@ namespace DynamicIslands
 				case "nomod": PtNoMod(a.Length > 1 ? a[1] : "look"); break;
 				case "stand": yield return PtStand(); break;
 				case "beds": if (a.Contains("loaded")) yield return PtBedsLoaded(); else yield return PtBedsRoutine(!a.Contains("nopics")); break;
+				case "hour": GapBehaviours.TestHour = a.Length > 1 && a[1] != "off" ? PtF(a[1], 23.5f) : (float?)null; Log("PASS: pets hour"); break; // (two players: the host makes it night for them)
+				case "bedlook": yield return PtBedLook(); break;
 				case "sea": yield return PtSea(k); break;
 				case "hurt": { PetBody b = PtAll.FirstOrDefault(x => k == null || x.Kind == k); if (b != null) ComponentManager<Network_Host>.Value.DamageEntity(b.Ai.networkEntity, b.transform, 5f, b.Middle, Vector3.up, EntityType.Player, null); yield return new WaitForSeconds(1f); Check(ref ok, b != null && b.Points < PetKinds.Health - 5f, "  hit once: " + (b != null ? PtSay(b) : "none")); Log((ok ? "PASS" : "FAIL") + ": pets hurt"); break; }
 				case "grow": foreach (Cropplot c in PlantManager.allCropplots) foreach (PlantationSlot s in c.GetSlots()) if (s != null && s.plant != null) { s.plant.SetGrowTimer(s.plant.growTimeSec + 1f); s.plant.Complete(); PetLog("PLANT " + s.plant.item.UniqueName + " grown " + s.plant.FullyGrown() + ", takes " + (s.plant.growTimeSec / 60f).ToString("F1") + " min"); } Log("PASS: pets grow"); break;

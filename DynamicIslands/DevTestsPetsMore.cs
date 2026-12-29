@@ -138,7 +138,7 @@ namespace DynamicIslands
 		static void PtState()
 		{
 			foreach (PetBody b in PetBody.All.Where(x => x != null && !x.Dead && x.Tame).OrderBy(x => x.Index)) { Vector3 at = PetBody.Pivot.InverseTransformPoint(b.Holder.position); PetLog("PET " + b.Kind.Name + " " + b.Index + " name=" + (b.Name ?? "-") + " age=" + b.Age.ToString("F1") + " hungry=" + b.Hungry + " mood=" + b.Mood + " carried=" + b.Carried + " points=" + b.Points.ToString("F0") + " skin=" + (b.Skin != null) + " at " + at.x.ToString("F2") + " " + at.y.ToString("F2") + " " + at.z.ToString("F2")); }
-			foreach (PetThing t in PetThing.Trays.Where(x => x != null && x.Placed).OrderBy(x => x.Index)) PetLog("TRAY " + t.Index + " " + PetWorld.Holds(t.Index)); foreach (PetWorld.Laid g in PetWorld.Gifts.OrderBy(x => x.Id)) PetLog("GIFT " + g.Id + " " + g.Item + " shown=" + (g.Shown != null)); foreach (string s in PetWorld.AllSaid) PetLog("SAID " + s); PetWorld.AllSaid.Clear(); Log("PASS: pets state");
+			foreach (PetThing t in PetThing.Trays.Where(x => x != null && x.Placed).OrderBy(x => x.Index)) PetLog("TRAY " + t.Index + " " + PetWorld.Holds(t.Index)); foreach (PetThing t in PetThing.Beds.Where(x => x != null && x.Placed).OrderBy(x => x.Index)) PetLog("BED " + t.Index + " " + PetWorld.OwnerOf(t.Index) + " " + PetWorld.BedSays(t).Replace("\n", " ")); foreach (PetWorld.Laid g in PetWorld.Gifts.OrderBy(x => x.Id)) PetLog("GIFT " + g.Id + " " + g.Item + " shown=" + (g.Shown != null)); foreach (string s in PetWorld.AllSaid) PetLog("SAID " + s); PetWorld.AllSaid.Clear(); Log("PASS: pets state");
 		}
 
 		/// <summary>The joined player: fills a tray, takes what lies there, names one, carries it, puts a basket down, kills one.</summary>
@@ -192,6 +192,19 @@ namespace DynamicIslands
 			}
 			finally { GapBehaviours.TestHour = keep; PetWorld.StayFedForTest = false; PetWorld.TestSpeed = 1f; }
 			Log((ok ? "PASS" : "FAIL") + ": pets beds");
+		}
+
+		/// <summary>On any machine, also the joined player's: every bed that is somebody's has its animal lying asleep in it, as seen here. Pictures bed2_<Kind>.</summary>
+		static IEnumerator PtBedLook()
+		{
+			bool ok = true; int own = 0; for (float t = 0f; t < 25f && PtAll.Any(b => b.Skin == null); t += Time.deltaTime) yield return null;
+			foreach (PetThing t in PetThing.Beds.Where(x => x != null && x.Placed).OrderBy(x => x.Index).ToList())
+			{
+				uint who = PetWorld.OwnerOf(t.Index); if (who == 0) continue; own++; PetBody b = PetBody.All.FirstOrDefault(x => x != null && x.Index == who); if (b == null) { Check(ref ok, false, "  " + t.Label + " #" + t.Index + ": its animal " + who + " isn't here"); continue; }
+				Vector3 at = PetBody.Pivot.InverseTransformPoint(b.Holder.position); float off = (at - t.Rest).magnitude; Check(ref ok, b.Mood == PetMood.Sleep && off < 0.06f, "  " + t.Label + " #" + t.Index + ": " + b.Kind.Label + " " + b.Mood + ", " + off.ToString("F2") + " m from its middle; says \"" + PetWorld.BedSays(t) + "\"");
+				if (own <= 8) { AzureSkyHour(11f); yield return null; Vector3 p = b.Holder.position; float far = b.Kind.Length > 0.6f ? 1.5f : 1.15f; PtShot("bed2_" + b.Kind.Name, p + new Vector3(far * 0.7f, far * 0.75f, -far * 0.7f), p + Vector3.up * 0.12f, 50f); }
+			}
+			Check(ref ok, own >= 5, "  beds with an animal: " + own); Log((ok ? "PASS" : "FAIL") + ": pets bedlook");
 		}
 
 		/// <summary>After CISave and CILoadWorld: every bed has its animal again, and those that lay in one lie there.</summary>
