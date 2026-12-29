@@ -117,8 +117,10 @@ use Wren pick 1
 wait 2
 expect step 9
 fire enter roadzone
-wait 22
+wait 2
 expect step 10
+# (after the check: a wait before an "expect" ends as soon as the check is right)
+wait 22
 open The Fifteenth Square
 wait 2
 expect done
