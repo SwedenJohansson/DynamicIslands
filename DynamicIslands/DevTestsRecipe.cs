@@ -2767,6 +2767,7 @@ namespace DynamicIslands
 							string island = Rest(line, 1).Trim();
 							string why = FileNames.IslandProblem(island);
 							if (why != null) { error = why; break; }
+							WallCorners();
 							// (the ziplines zipto aimed: their ropes over the land as it ends up - ZipClearGround)
 							// (over the cave hill a world builds over the island's cave pieces, made now to measure against - 11-21 c3z9)
 							// (a far end set on the ground before a later step raised it - the cliffs talus under Caisson Yard's crane line

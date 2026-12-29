@@ -584,7 +584,7 @@ place TP_LabBottle04 - at -7.38 -46.64 h=1.989 sit yaw=80
 place TP_LaboratoryMachine_Small02 - at -5.04 -42.59 h=1.060 sit yaw=270
 place TP_Shelf01 - at -6.77 -49.71 h=1.060 sit
 place "VG_DecorationPrefabBase_BenchWithSink Variant" - at -9.99 -46.51 h=1.060 sit yaw=270
-place "VG_DecorationPrefabBase_BoardWithPapers Variant" - at -4.57 -45.01 h=1.960 sit yaw=90
+place "VG_DecorationPrefabBase_BoardWithPapers Variant" - at -5.96 -40.93 h=1.960 sit
 # --- end of the furniture
 clearrooms max=2.6
 save Cistern Hall

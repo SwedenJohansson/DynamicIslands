@@ -146,6 +146,60 @@ namespace DynamicIslands
 			}
 		}
 
+		static readonly Regex CornerWall = new Regex(@"^RT_Wall(1|Door1|Door2|Window1|Window2|WindowBroken|WindowBroken1)$");
+
+		/// <summary>The open corners of Raft's metal houses closed: an RT wall is hollow and has no end, so where two meet at a
+		/// corner one looked in between them from outside - Raft's own towers have a slim RT_Pillar there. One is set at every
+		/// corner without a pillar, as high as the wall, in its tint; walls with a behaviour or a name (a gate that slides, a
+		/// wall a quest hides) are left alone. Runs in every recipe's "save" (Raft Row Bazaar, 2026-12-29).</summary>
+		static void WallCorners()
+		{
+			GameObject rootGo = GameObject.Find("PlacedObjects");
+			if (rootGo == null) return;
+			var ends = new List<KeyValuePair<Vector3, EditorGameObject>>(); var pillars = new List<Vector3>();
+			foreach (EditorGameObject o in PlacedEditorObjects())
+			{
+				if (o == null || !o.gameObject.activeInHierarchy) continue;
+				string on = o.GameObjectName ?? "";
+				if (on.Contains("Pillar")) { pillars.Add(o.transform.position); continue; }
+				if (!CornerWall.IsMatch(on) || o.transform.localScale.y < 0.5f) continue;
+				if (o.Props != null && o.Props.Any(kv => (kv.Key.StartsWith("beh.") || kv.Key.StartsWith("on.") || kv.Key == "obj.name") && !string.IsNullOrEmpty(kv.Value) && kv.Value != "0")) continue;
+				ends.Add(new KeyValuePair<Vector3, EditorGameObject>(o.transform.position, o));
+				ends.Add(new KeyValuePair<Vector3, EditorGameObject>(o.transform.TransformPoint(-3f, 0f, 0f), o));
+			}
+			int made = 0;
+			for (int i = 0; i < ends.Count; i++)
+				for (int j = i + 1; j < ends.Count; j++)
+				{
+					Transform a = ends[i].Value.transform, b = ends[j].Value.transform;
+					Vector3 pa = ends[i].Key, pb = ends[j].Key;
+					if (a == b || Mathf.Abs(pa.x - pb.x) > 0.25f || Mathf.Abs(pa.z - pb.z) > 0.25f || Mathf.Abs(pa.y - pb.y) > 0.3f) continue;
+					if (Vector3.Angle(a.up, b.up) > 3f) continue;
+					float turn = Vector3.Angle(a.right, b.right);
+					if (turn < 30f || turn > 150f) continue;
+					Vector3 at = (pa + pb) * 0.5f;
+					if (pillars.Any(p => Mathf.Abs(p.x - at.x) < 0.35f && Mathf.Abs(p.z - at.z) < 0.35f && Mathf.Abs(p.y - at.y) < 1f)) continue;
+					if (!ObjectLimit.Allow(1)) return;
+					GameObject go = PlaceableCatalog.Spawn("RT_Pillar", rootGo.transform);
+					if (go == null) return;
+					EditorGameObject wall = ends[i].Value;
+					go.transform.rotation = a.rotation * Quaternion.Inverse(PlacementOptions.PlacedTurn(wall.GameObjectName, Quaternion.identity, true)) * PlacementOptions.PlacedTurn("RT_Pillar", go.transform.rotation, true);
+					go.transform.position = at;
+					go.transform.localScale = Vector3.Scale(go.transform.localScale, new Vector3(1f, Mathf.Max(a.localScale.y, b.localScale.y), 1f));
+					Collider own = go.GetComponent<Collider>();
+					if (own != null) own.enabled = true;
+					Dictionary<string, string> props = ObjectProps.Defaults("RT_Pillar", false);
+					foreach (string k in new[] { ObjectProps.TintColor, ObjectProps.TintAmount, ObjectProps.Skin }) { string v; if (wall.Props != null && wall.Props.TryGetValue(k, out v)) props[k] = v; }
+					EditorGameObject e = EditorGameObject.Attach(go, "RT_Pillar", props);
+					ObjectProps.ApplyInEditor(go, e.Props);
+					terraineditor.Standing.Add(e);
+					recipePlaced.Add(go);
+					CommandUndoRedo.UndoRedoManager.Insert(new ObjectVisibilityCommand(new[] { go }, true));
+					pillars.Add(at); made++;
+				}
+			if (made > 0) Log("  " + made + " corner(s) of metal walls closed with a pillar");
+		}
+
 		static string ClearRooms(float most)
 		{
 			Terrain land = terraineditor.terrain;
