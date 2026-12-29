@@ -2477,7 +2477,7 @@ namespace DynamicIslands
 								return true;
 							};
 							var uneven = new List<Vector3>();
-							for (int k = 0; k < want * (t[1].StartsWith("Loot_Chest", StringComparison.OrdinalIgnoreCase) ? 100 : 25) && made < want; k++)
+							for (int k = 0; k < Math.Max(want * (t[1].StartsWith("Loot_Chest", StringComparison.OrdinalIgnoreCase) ? 100 : 25), opt.ContainsKey("as") ? 500 : 0) && made < want; k++) // (one the recipe names is needed further on)
 							{
 								double ang = rnd.NextDouble() * Math.PI * 2, dist = Math.Sqrt(rnd.NextDouble()) * r;
 								float px = cx + (float)(Math.Cos(ang) * dist), pz = cz + (float)(Math.Sin(ang) * dist);
