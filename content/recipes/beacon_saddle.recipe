@@ -43,11 +43,12 @@ place RT_PillarThick towerlegs at $lx $lz ground
 place RT_PillarThick towerlegs at $lx $lz ground y=6
 next
 next
+# (12-29: a beam's pivot is its end, it runs toward -x, or +z at yaw 90; laid by its middle they stuck out past the legs)
 for by 3 9 6
-place RT_Beam towerbeams at -1.22 6.9 ground y=$by sx=0.45
-place RT_Beam towerbeams at -1.22 9.5 ground y=$by sx=0.45
-place RT_Beam towerbeams at -2.52 8.2 ground y=$by sx=0.45 yaw=90
-place RT_Beam towerbeams at 0.08 8.2 ground y=$by sx=0.45 yaw=90
+place RT_Beam towerbeams at 0.13 6.9 ground y=$by sx=0.45
+place RT_Beam towerbeams at 0.13 9.5 ground y=$by sx=0.45
+place RT_Beam towerbeams at -2.52 6.85 ground y=$by sx=0.45 yaw=90
+place RT_Beam towerbeams at 0.08 6.85 ground y=$by sx=0.45 yaw=90
 next
 place RT_Floor - at 0.28 9.7 ground y=12 sx=0.5 sz=0.33
 place Antenna_pole - at -1.22 8.2 ground y=12.2 sy=0.6
@@ -58,7 +59,7 @@ prop towerlegs tint.amount=0.5
 prop towerbeams tint.color=#6b5a4a
 prop towerbeams tint.amount=0.5
 place Loot_Chest towerchest at -1.22 8.2 ground sit yaw=180
-call ringwave x=-1.22 z=8.2 r=6 al=ringwave
+call ringwave x=-1.22 z=8.2 r=4.8 al=ringwave
 prop ringwave tint.color=#8a8577
 prop ringwave tint.amount=0.6
 call loopsound x=-1.22 z=8.2 al=pulsesound ev=event:/exploring/temperence/selene/cryotube_engine r=26 vol=0.45 h=6
