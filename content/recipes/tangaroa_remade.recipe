@@ -178,9 +178,13 @@ push at 36 7.5 h=2.2
 call rt_storey f2=RT_WallDoor1 f1=RT_WallWindow2 l2=RT_WallWindow1 r2=RT_WallWindow1
 place RT_Floor - at 0 4.5 y=3.05
 place TangaroaStoreSign_ChisBurgers - at -3 -4.2 y=3.1
-place "Counter Left" - at -5 1.5 sit
+place "Counter Right" - at -5 1.5 sit
 place "Counter Mid" - at -4 1.5 sit
-place "Counter Right" - at -3 1.5 sit
+place "Counter Left" - at -3 1.5 sit
+# (12-29: a counter is hollow from behind, so where it stands free a second row stands back to back with it)
+place "Counter Right" - at -3 1.5 sit yaw=180
+place "Counter Mid" - at -4 1.5 sit yaw=180
+place "Counter Left" - at -5 1.5 sit yaw=180
 place Table_Common_01 - at -2 -2 sit yaw=90
 place Dinnerchair_01 - at -1.15 -2 sit yaw=90
 pop

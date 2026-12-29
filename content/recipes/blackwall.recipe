@@ -148,9 +148,13 @@ place RT_Stair_Broken - at -6.6 -7 h=9 yaw=90
 # --- Block A's ground floor: the post office - the counter, the sorting rack, the postmistress's drawer; the rats in
 # the mail sacks (in block A's turned frame) ---------------------------------------------------------------------------
 push at -5 -3 h=9 yaw=180
-place "Counter Mid" - at -3 1.5 y=0 yaw=270
+place "Counter Left" - at -3 1.5 y=0 yaw=270
 place "Counter Mid" - at -3 0.5 y=0 yaw=270
-place "Counter Mid" - at -3 -0.5 y=0 yaw=270
+place "Counter Right" - at -3 -0.5 y=0 yaw=270
+# (12-29: a counter is hollow from behind, so where it stands free a second row stands back to back with it)
+place "Counter Right" - at -3 1.5 y=0 yaw=90
+place "Counter Mid" - at -3 0.5 y=0 yaw=90
+place "Counter Left" - at -3 -0.5 y=0 yaw=90
 place TP_CabinetCharts02 sortingrack at -0.5 1 y=0 yaw=270
 place TP_Drawer pmdrawer at -1 -2.6 y=0 yaw=270
 place Placeable_PaperBundle - at -3 0.5 y=1.6 drop
@@ -181,8 +185,10 @@ place "Balboa_DecorationPrefabBase_Old TV" - at -0.5 4 y=0 yaw=270
 pop
 # --- Block B's ground floor: the company store, its last box ----------------------------------------------------------
 push at 13.2 -3 h=9
-place "Counter Mid" - at -3 -1 y=0 yaw=270
-place "Counter Mid" - at -3 0 y=0 yaw=270
+place "Counter Right" - at -3 -1 y=0 yaw=270
+place "Counter Left" - at -3 0 y=0 yaw=270
+place "Counter Left" - at -3 -1 y=0 yaw=90
+place "Counter Right" - at -3 0 y=0 yaw=90
 place Shelf_Empty_02 - at -0.5 -3.15 y=0 yaw=270
 place Shelf_Empty_02 - at -0.5 -5.12 y=0 yaw=270
 place "Box Small" storebox at -1.5 3.5 y=0.1 sit yaw=10

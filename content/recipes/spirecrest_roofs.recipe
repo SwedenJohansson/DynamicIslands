@@ -776,6 +776,6 @@ place Bottles_01 - at -13.68 -4.12 h=2.698 sit yaw=98
 place Placeable_Cupboard_Medium - at -12.70 4.13 h=2.060 sit yaw=180
 place Placeable_Lantern_Metal - at -12.34 4.09 h=3.473 sit yaw=85
 place Placeable_Clock_Basic - at -17.66 4.25 h=2.060 sit yaw=180
-place "Counter Mid" - at -17.43 -4.41 h=2.060 sit
+place "Counter Left" - at -17.43 -4.41 h=2.060 sit
 # --- end of the furniture
 save Spirecrest Roofs

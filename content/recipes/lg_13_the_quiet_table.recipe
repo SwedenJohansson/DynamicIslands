@@ -777,13 +777,13 @@ prop rpawn beh.use=Take the red pawn
 prop rpawn on.use=hide|small red pawn\nsignal||gotpawn\nsound||event:/ui/click\nmessage||A red pawn. It ought to be on a board with numbers on it. There is one, along the path: nine little places lie round this hill, and in every one of them something is missing.
 place Note_Paper paper0 at 0.5 0.68 y=0.892 drop yaw=20
 prop paper0 obj.name=paper 0
-place Note_Paper paper1 at 0.84 0.66 y=0.892 drop yaw=340
+place Note_Paper paper1 at 0.66 0.48 y=0.892 drop yaw=340
 prop paper1 obj.name=paper 1
 prop paper1 beh.hidden=1
-place Note_Paper paper2 at 0.84 -0.3 y=0.892 drop yaw=12
+place Note_Paper paper2 at 0.7 -0.03 y=0.892 drop yaw=12
 prop paper2 obj.name=paper 2
 prop paper2 beh.hidden=1
-place Note_Paper paper3 at 0.84 -0.72 y=0.892 drop yaw=352
+place Note_Paper paper3 at 0.66 -0.54 y=0.892 drop yaw=352
 prop paper3 obj.name=paper 3
 prop paper3 beh.hidden=1
 push at 0 1.6 y=0 yaw=180

@@ -1181,7 +1181,7 @@ place Loot_Chest cchest at 3.4 1.45 y=-2.9 yaw=0 sit
 loot cchest TitaniumIngot*2;Bolt*6;Hinge*4;Nail*20;Plank*20;Placeable_Temperance_Painting_2*1
 prop cchest note.title=The Carpenter's Chest
 prop cchest loot.refill=0
-place Note_Paper plan at 4.4 3.35 y=-1.795 drop yaw=280
+place Note_Paper plan at 4.4 3.35 y=-1.72 drop yaw=280
 place Story_Light lm_cellar at 2.6 2.6 y=-0.6 yaw=0
 prop lm_cellar light.bare=1
 place Placeable_Lantern_Metal - at 4.5 2.45 y=-1.93 yaw=0 sit

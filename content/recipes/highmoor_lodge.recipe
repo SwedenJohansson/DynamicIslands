@@ -128,7 +128,11 @@ roof 6 4 at 0 0 y=2.52 wood
 place "Counter Left" - at 6 3.4 y=0.1 sit yaw=180
 place "Counter Mid" - at 7 3.4 y=0.1 sit yaw=180
 place "Counter Right" - at 8 3.4 y=0.1 sit yaw=180
-place Note_Book ledger at 7 3.75 y=1.17 drop yaw=8 rot=0,0,0
+# (12-29: a counter is hollow from behind, so where it stands free a second row stands back to back with it)
+place "Counter Left" - at 8 3.4 y=0.1 sit
+place "Counter Mid" - at 7 3.4 y=0.1 sit
+place "Counter Right" - at 6 3.4 y=0.1 sit
+place Note_Book ledger at 7 3.75 y=1.35 drop yaw=8 rot=0,0,0
 place "VG_DecorationPrefabBase_Clock Variant" - at 7 5.88 y=1.6 yaw=180
 place Placeable_Rug_Rectangle - at 5.25 1.6 y=0.1 yaw=90
 place Placeable_Lantern_Fireplace - at 3.75 0.45 y=0.1 sit
@@ -137,7 +141,7 @@ place "VG_DecorationPrefabBase_Armchair Variant" - at 1.7 0.9 y=0.1 sit yaw=110
 place Placeable_Table_Basic - at 3.4 4.6 y=0.1 sit yaw=90
 place Tangaroa_OfficeKit_Keyboard - at 3.4 4.4 y=0.84 drop yaw=0
 place Note_Papers page1 at 3.0 4.9 y=0.84 drop yaw=20 rot=0,0,0
-place Note_Papers page2 at 8.3 3.6 y=1.17 drop yaw=-30 rot=0,0,0
+place Note_Papers page2 at 8.3 3.6 y=1.35 drop yaw=-30 rot=0,0,0
 # (upstairs: room 9 on the right behind the partition - the bed with page three, the wardrobe; a guest room on the left)
 place Placeable_Bed_Wood - at 7.5 4.6 y=2.52 sit yaw=90
 place Note_Papers page3 at 7.4 4.5 y=3.1 drop yaw=40 rot=0,0,0

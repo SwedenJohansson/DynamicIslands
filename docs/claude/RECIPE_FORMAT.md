@@ -260,6 +260,11 @@ plan already open.
   `IslandSpawner.LandCentre` reads the file; Gravewell Shaft's plays stood 2.8 m off before, 11-20). Put that
   `offset` line in the island's `.play` tests (see `PLAY_FORMAT.md`) whenever the recipe's land changes.
 
+- One-sided pieces (12-29): `Counter Left/Mid/Right` are hollow from behind and their end panels face outwards only with
+  Left at the counter's local +x end and Right at -x; a counter standing free needs a second row, turned 180, at the same
+  pivots. `Relay_Roof_End`'s planked triangle shows from outside only: `lib_relay`'s house has a second, flattened end inside.
+- A `drop` that starts at or under a table's top falls to the floor: start it 5 cm or more above.
+
 ## Helpers for writing recipes
 
 `CIMeasureObjects` (writes `recipes\objects_<category>.txt`), `CIMeasureResources` (writes `raft_resources.txt`: every resource, animal and shop on each of Raft's own islands), `CIHeightMap`, `CISeaSpots`, `CIProfile`, `CIBoundsOf`,

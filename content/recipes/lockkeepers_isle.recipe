@@ -84,7 +84,7 @@ place Creature_Goat goats at -10 -12 ground
 
 # ===== The lookout (island rules, the island it brings): a bench, the third log page, the signs =======================
 place Bench_01 - at 0 15 ground sit
-place Note_Papers log3 at 0.6 15 h=3.6 drop yaw=-20
+place Note_Papers log3 at 0.6 15 h=4.2 drop yaw=-20
 place Loot_ChestSmall seachest at -1.6 16.4 ground sit yaw=160
 place Placeable_Flag_03 - at 2.4 16.6 ground sit yaw=200
 place SmallBoulder1 - at 4.5 17.5 ground scale=0.3 yaw=80

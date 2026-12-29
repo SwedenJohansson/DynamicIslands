@@ -96,7 +96,11 @@ place Zone_Atmosphere lagoondark at 0 4 h=-6
 push at 50 4 h=6.1 yaw=90
 call rt_storey f1=RT_WallDoor1 f2=RT_WallWindow1 l2=RT_WallWindow1 r2=RT_WallWindow1 b1=RT_WallWindow1
 place RT_Floor - at 0 4.5 y=3
-place "Counter Mid" counter at -3 -1 y=0 sit yaw=180
+place "Counter Left" counter at -3.5 -1 y=0 sit yaw=180
+place "Counter Right" - at -2.5 -1 y=0 sit yaw=180
+# (12-29: a counter is hollow from behind, so where it stands free a second row stands back to back with it)
+place "Counter Left" - at -2.5 -1 y=0 sit
+place "Counter Right" - at -3.5 -1 y=0 sit
 place TP_LaserControlPanel_lever - at -5.92 2 y=0.9 yaw=90
 place TP_LaserControlPanel_lever - at -5.92 2.8 y=0.9 yaw=90
 place TP_LaserControlPanel_lever - at -5.92 3.6 y=0.9 yaw=90

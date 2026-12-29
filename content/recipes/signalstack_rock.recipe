@@ -65,9 +65,9 @@ next
 call corners w=3 d=2 y=0.1
 roof 3 2 at 0 0 y=0.1 wood
 place Placeable_Table_Basic - at 3.4 2.2 y=0.1 sit yaw=90
-place Note_Paper relaylog at 3.2 1.8 y=0.1 drop yaw=20
-place Note_Paper chart1 at 3.6 2.6 y=0.1 drop yaw=80
-place Note_Paper qslcard at 2.9 2.6 y=0.1 drop yaw=120
+place Note_Paper relaylog at 3.2 1.8 y=1.1 drop yaw=20
+place Note_Paper chart1 at 3.6 2.6 y=1.1 drop yaw=80
+place Note_Paper qslcard at 2.9 2.6 y=1.1 drop yaw=120
 place Loot_Chest relaydesk at 1.2 2.4 y=0.1 sit yaw=180
 place Placeable_Lantern_Metal - at 3.6 2.6 y=0.1 drop
 pop
