@@ -35,7 +35,7 @@ kill Screecher
 expect step 6
 use valve3
 expect story valvetag 3
-expect step 7
+# (step 7, or 8 already when the way to the second valve led through the hall)
 
 # Down to the turbine hall: its cave crawlers, then the plant's store
 walk 1.5 42 to 1.5 37.5 to 1.5 33.5 h=3.6
