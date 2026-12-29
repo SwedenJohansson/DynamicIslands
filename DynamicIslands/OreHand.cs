@@ -179,12 +179,16 @@ namespace DynamicIslands.Editor
 			if (shot != null) return shot; if (store == null) { store = new GameObject("CI_OreArrows"); store.SetActive(false); DontDestroyOnLoad(store); } shot = Instantiate(like, store.transform, false); shot.name = "DI_ObsidianArrow"; Look(shot); Arrow a = shot.GetComponentInChildren<Arrow>(true); if (a != null) { Traverse d = Traverse.Create(a).Field("damage"); d.SetValue(d.GetValue<float>() * ArrowHarder); }
 			PickupItem p = shot.GetComponentInChildren<PickupItem>(true); if (p != null) { if (p.itemInstance != null) p.itemInstance = new ItemInstance(mine, 1, mine.MaxUses); if (p.yieldHandler != null) p.gameObject.AddComponent<OreArrow>().Kept = p.yieldHandler; } return shot;
 		}
-		/// <summary>Our arrow in the place of Raft's: that one's mesh lies along Z with its point to -Z, ours (0.96 m) with its point to +Z.</summary>
+		/// <summary>Our arrow (0.96 m, its point to +Z) in the place of Raft's, along that one's longest side: in the hand Raft's mesh lies along Z with its point to -Z, the one that flies along another side, its point where the arrow flies.</summary>
+		static float Long(Vector3 v) { return Mathf.Max(v.x, v.y, v.z); }
 		static void Look(GameObject o)
 		{
 			Renderer[] all = o.GetComponentsInChildren<Renderer>(true).Where(r => r is MeshRenderer || r is SkinnedMeshRenderer).ToArray(); if (all.Length == 0) return; Renderer like = null; Bounds b = new Bounds();
-			foreach (Renderer r in all) { MeshFilter f = r.GetComponent<MeshFilter>(); SkinnedMeshRenderer k = r as SkinnedMeshRenderer; Mesh m = k != null ? k.sharedMesh : f != null ? f.sharedMesh : null; r.enabled = false; if (m != null && (like == null || m.bounds.size.z > b.size.z)) { like = r; b = m.bounds; } } if (like == null) return;
-			GearPart p = GearPart.Hang(like.transform, "OreArrow", null, like); p.transform.localPosition = b.center; p.transform.localRotation = Quaternion.Euler(0f, 180f, 0f); p.transform.localScale = Vector3.one * Mathf.Clamp(b.size.z / 0.96f, 0.05f, 20f); ArrowBox = b.center.ToString("F2") + " " + b.size.ToString("F2");
+			foreach (Renderer r in all) { MeshFilter f = r.GetComponent<MeshFilter>(); SkinnedMeshRenderer k = r as SkinnedMeshRenderer; Mesh m = k != null ? k.sharedMesh : f != null ? f.sharedMesh : null; r.enabled = false; if (m != null && (like == null || Long(m.bounds.size) > Long(b.size))) { like = r; b = m.bounds; } } if (like == null) return;
+			GearPart p = GearPart.Hang(like.transform, "OreArrow", null, like); Vector3 s = b.size, to = like.transform.InverseTransformDirection(o.transform.forward); float length = Long(s);
+			bool flies = o.GetComponentInChildren<Arrow>(true) != null;
+			Vector3 point = s.z >= length ? (flies && to.z > 0f ? Vector3.forward : Vector3.back) : s.y >= length ? new Vector3(0f, to.y < 0f ? -1f : 1f, 0f) : new Vector3(to.x < 0f ? -1f : 1f, 0f, 0f);
+			p.transform.localPosition = b.center; p.transform.localRotation = Quaternion.LookRotation(point, Mathf.Abs(point.y) > 0.5f ? Vector3.forward : Vector3.up); p.transform.localScale = Vector3.one * Mathf.Clamp(length / 0.96f, 0.05f, 20f); ArrowBox += o.name + " " + like.name + " " + b.center.ToString("F2") + " " + s.ToString("F2") + " flies to " + to.ToString("F2") + "; ";
 		}
 		/// <summary>Tests: Raft's arrow.</summary>
 		public static string ArrowBox = "";
