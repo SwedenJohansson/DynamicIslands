@@ -78,6 +78,7 @@ call loopsound x=0.31 z=-0.7 al=intakesound ev=event:/raft/engine/waterwheel r=2
 call tzone x=-1.01 z=34.01 al=framezone id=frame_row r=5 msg="Rows of iron frames standing in the lagoon, coral grown all over them. The water round them is pulling - slowly, all one way."
 call notebox x=-5.5 z=38.5 yaw=160 al=teoreef
 place Note_Sign frameplate at 0.49 36.51 ground sit yaw=180
+clear at -4.01 37.01 r=2.4 only=(?i)bush|tree|palm|boulder|rock|flower
 call ringwave x=-4.01 z=37.01 r=2 al=ringwave y=0.15
 prop ringwave tint.color=#8a8577
 prop ringwave tint.amount=0.6

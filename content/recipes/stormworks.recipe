@@ -73,7 +73,7 @@ place Note_Paper worksnote2 at -4 3 y=1.1 drop yaw=30
 pop
 # (12-29: it stood end-on to the wall and its upper 4 m hung in the smelter hall; now up along the east wall to a landing
 # beside the weather room's open bay)
-place RT_Stair roofstair at 5.79 5.91 h=8.05 yaw=270 sy=0.68
+place RT_Stair roofstair at 5.79 5.91 h=8.05 yaw=270
 place RT_Floor hall at 5.79 -1.59 h=11.05 sx=0.275 sz=0.333
 place RT_Pillar hall at 5.7 -4.5 h=8.05
 place RT_Pillar hall at 5.7 -1.7 h=8.05
@@ -211,17 +211,19 @@ call dp_hazard x=-56 z=17 al=sw_dark kind=dark r=4 dmg=1 msg="Pitch dark in the 
 # cavecheck: the hall and its quest things are over the hill to the west, 14 m and more.
 brush smooth at 38 -12 r=4 s=8 frames=60
 brush smooth at 38 -26 r=4 s=8 frames=60
+# (12-29) a big rock of the island's own hung out over the hall's yard from the edge of the ridge
+clear at 9 -13.4 r=3 only=(?i)rock
 clear at 38 -12 r=3 only=(?i)boulder|rock|tree|bush
 clear at 38 -26 r=3 only=(?i)boulder|rock|tree|bush
-call kit_sys x=38 z=-12 yaw=270 side=-1 len=20 bend=8 branch=16 blen=4 gap=14 in2=14 r=1.75 roomr=3 dirt=3 mush=3 stone=0 vines=1 titanium=0 as=swdrain
+call kit_sys x=38 z=-12 yaw=270 side=-1 len=20 bend=8 branch=14 blen=4 gap=14 in2=14 r=1.75 roomr=2.5 dirt=3 mush=3 stone=0 vines=1 titanium=0 as=swdrain
 prop swdrain cave.rock=plain
 # (11-13 cavemix, TODO 0f: the world's caves hold rats, a boar, a bear or nothing, so nobody can guess what is inside)
-# two rats in the side drain's silt chamber (22,-8 to 20,-2, r=3; floor ~9.9), 10 m and more from the grate pit outside
+# two rats in the side drain's silt chamber (24,-8 to 22,-2, r=2.5; floor ~9.9; 12-29: 2 m further in and smaller: it broke out of the cliff by the hall; 3 m in, its roof was too thin), 10 m and more from the grate pit outside
 # cavecheck inside swratA swratB
-place Creature_Rat swratA at 21.2 -4 h=10.2
+place Creature_Rat swratA at 23.2 -4 h=10.2
 prop swratA creature.count=1
 prop swratA creature.respawn=0
-place Creature_Rat swratB at 21.8 -6.5 h=10.2
+place Creature_Rat swratB at 23.8 -6.5 h=10.2
 prop swratB creature.count=1
 prop swratB creature.respawn=0
 # the grate pit (1 m deep, the ground round it about 6)
