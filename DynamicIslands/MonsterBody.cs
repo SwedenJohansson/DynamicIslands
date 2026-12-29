@@ -49,7 +49,12 @@ namespace DynamicIslands.Editor
 		public Transform Holder { get; private set; }
 		public int HitBoxes { get { return boxes.Count; } }
 		/// <summary>How far this place is from the nearest part of its body.</summary>
-		public float HitBoxDistance(Vector3 p) { float d = float.MaxValue; foreach (Collider c in boxes) if (c != null) d = Mathf.Min(d, (c.ClosestPoint(p) - p).magnitude); return d; }
+		public float HitBoxDistance(Vector3 p)
+		{
+			// (a hit box that is off answers with the asked place itself: a ghost out of sight was 0 m from everybody, 12-29)
+			float d = float.MaxValue; foreach (Collider c in boxes) if (c != null && c.enabled) d = Mathf.Min(d, (c.ClosestPoint(p) - p).magnitude);
+			return d < float.MaxValue ? d : Mathf.Max(0f, (Middle - p).magnitude - Kind.Radius * Scale);
+		}
 		/// <summary>The monster's middle, for effects and for aiming at it.</summary>
 		public Vector3 Middle { get { return transform.position + Vector3.up * Kind.Middle * Scale; } }
 

@@ -365,7 +365,7 @@ namespace DynamicIslands.Editor
 			foreach (AI_NetworkBehaviour a in UnityEngine.Object.FindObjectsOfType<AI_NetworkBehaviour>())
 			{
 				if (a == null || a.networkEntity == null || a.networkEntity.IsDead || !LevelRules.IsMonster(a.behaviourType)) continue;
-				MonsterBody body = a.GetComponentInChildren<MonsterBody>(); float d = body != null ? body.HitBoxDistance(at) : Vector3.Distance(a.transform.position, at) - 1f;
+				MonsterBody body = a.GetComponentInChildren<MonsterBody>(); if (body != null && !body.HitBoxesAreOn) continue; float d = body != null ? body.HitBoxDistance(at) : Vector3.Distance(a.transform.position, at) - 1f;
 				if (d < best) { best = d; near = a; }
 			}
 			if (near == null) return;
