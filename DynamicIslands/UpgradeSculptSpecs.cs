@@ -148,6 +148,7 @@ namespace DynamicIslands.Editor
 			{ "DI_SpringBoots", "GearSpringBoots: .~=DEF-shin_01_L+DEF-shin_02_L+DEF-foot_L+DEF-toe_L+DEF-shin_01_R+DEF-shin_02_R+DEF-foot_R+DEF-toe_R@0,0,0/90,0,0; view -1,.2,.35" },
 			{ "DI_SerpentSuit", "GearSerpentSuit: .~=DEF-upper_arm_01_L+DEF-upper_arm_02_L+DEF-forearm_01_L+DEF-forearm_02_L+DEF-upper_arm_01_R+DEF-upper_arm_02_R+DEF-forearm_01_R+DEF-forearm_02_R+DEF-chest+DEF-spine@0,0,0/90,0,0; view -.95,.22,.60" },
 			{ "DI_EelLamp", "GearEelLamp: .=tool; view -.5,-.75,.8" },
+			{ "DI_BillSword", "GearBillSword: .=tool; view -1,.1,.15" },
 			{ "DI_HatAdmiral", "CosAdmiralHat: .=tool@0.0031,-1.7097,-0.0542/1.55,0,0/1.0154; view -.5,.25,1" },
 			{ "DI_HatCorsair", "CosCorsairHat: .=tool@0.0019,-1.9149,-0.2427/7.70,0,0/1.1592; view .5,.3,1" },
 			{ "DI_HatExplorer", "CosExplorerHat: .=tool@-0.0012,-1.7976,-0.2872/9.60,0,0/1.0900; view -.6,.3,1" },

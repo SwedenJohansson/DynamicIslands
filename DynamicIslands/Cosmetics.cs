@@ -39,7 +39,7 @@ namespace DynamicIslands.Editor
 
 		static ExtraUpgrades.Upgrade Place(int i, string name, string baseName, string display, Color tint, bool whiten, string text)
 		{
-			return new ExtraUpgrades.Upgrade { Index = FirstIndex + i, Name = name, BaseName = baseName, Display = display, Tint = tint, Whiten = whiten, CostFactor = 1, Description = text };
+			return new ExtraUpgrades.Upgrade { Index = FirstIndex + i, Name = name, BaseName = baseName, Display = display, Tint = tint, Whiten = whiten, CostFactor = 1, Description = text, Setup = go => { if (go.GetComponent<TrophyFit>() == null) go.AddComponent<TrophyFit>(); } };
 		}
 
 		/// <summary>The cosmetic items (ExtraUpgrades.CosmeticItems makes them once and marks them Cosmetic).</summary>
@@ -69,6 +69,32 @@ namespace DynamicIslands.Editor
 				Debug.Log("[CUSTOM ISLANDS] Cosmetic " + u.Name + " (" + u.Index + "): " + u.Display + " from " + u.BaseName + (u.Item != null ? "" : " - NOT registered"));
 			if (args != null && args.Length > 0 && args[0] == "give")
 				Debug.Log("[CUSTOM ISLANDS] Cosmetics given: " + string.Join(", ", TriggerZone.Give(All.Where(u => u.Item != null).Select(u => new KeyValuePair<string, int>(u.Name, 1))).ToArray()));
+		}
+	}
+
+	/// <summary>A reward trophy's own model is smaller than Raft's (the rhino shark by half): what one bumps into is made as large as what one sees.</summary>
+	public sealed class TrophyFit : MonoBehaviour
+	{
+		float next, until; public bool Done { get; private set; }
+		void Start() { until = Time.time + 90f; }
+		void Update()
+		{
+			if (Done || Time.time < next) return; next = Time.time + 0.5f; if (Time.time > until) { enabled = false; return; }
+			Renderer[] ours = GetComponentsInChildren<Renderer>(true).Where(UpgradeSculpts.Shows).ToArray(); if (ours.Length == 0) return; Done = true; enabled = false;
+			try
+			{
+				Bounds box = new Bounds(); bool any = false; Matrix4x4 to = transform.worldToLocalMatrix;
+				foreach (Renderer r in ours)
+				{
+					var k = r as SkinnedMeshRenderer; Bounds b; Matrix4x4 at = r.transform.localToWorldMatrix; Mesh baked = null; if (k != null) { baked = new Mesh(); k.BakeMesh(baked, true); baked.RecalculateBounds(); b = baked.bounds; if (baked.vertexCount == 0) { Destroy(baked); continue; } } else b = r.GetComponent<MeshFilter>().sharedMesh.bounds;
+					for (int i = 0; i < 8; i++) { Vector3 p = to.MultiplyPoint3x4(at.MultiplyPoint3x4(b.center + Vector3.Scale(b.extents, new Vector3((i & 1) * 2 - 1, (i & 2) - 1, (i & 4) / 2 - 1)))); if (!any) { box = new Bounds(p, Vector3.zero); any = true; } else box.Encapsulate(p); } if (baked != null) Destroy(baked);
+				}
+				BoxCollider[] raft = GetComponentsInChildren<BoxCollider>(true).Where(c => c.name.StartsWith("BlockCollider", StringComparison.Ordinal)).ToArray(); if (!any || raft.Length == 0) return;
+				// (a little inside what is seen; the others of Raft's shrink into it)
+				box.size = Vector3.Scale(box.size, new Vector3(0.86f, 0.94f, 0.86f));
+				for (int i = 0; i < raft.Length; i++) { Transform c = raft[i].transform; c.rotation = transform.rotation; c.position = transform.TransformPoint(box.center); Vector3 s = c.lossyScale; raft[i].center = Vector3.zero; raft[i].size = i > 0 ? Vector3.one * 0.05f : new Vector3(box.size.x / Mathf.Max(0.001f, Mathf.Abs(s.x)), box.size.y / Mathf.Max(0.001f, Mathf.Abs(s.y)), box.size.z / Mathf.Max(0.001f, Mathf.Abs(s.z))); }
+			}
+			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] A trophy's box: " + e.Message); }
 		}
 	}
 }

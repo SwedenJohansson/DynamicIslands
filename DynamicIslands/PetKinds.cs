@@ -19,6 +19,9 @@ namespace DynamicIslands.Editor
 		Greens = 4,
 	}
 
+	/// <summary>Where an animal of the raft likes to sleep (user 2026-12-29).</summary>
+	public enum PetBedKind { Cushion, Straw, Perch }
+
 	/// <summary>One of the mod's own animals for the raft (user 2026-12-27): caught or let out of a basket, fed, bred.</summary>
 	public sealed class PetKind
 	{
@@ -40,6 +43,7 @@ namespace DynamicIslands.Editor
 		public KeyValuePair<string, int>[] Gives = new KeyValuePair<string, int>[0]; public float GivesDays;
 		/// <summary>Raft's sounds: idle, eat, hurt, die, step, each "event|volume|pitch".</summary>
 		public Dictionary<string, string> Sounds = new Dictionary<string, string>();
+		public PetBedKind Bed { get { return Name == "Parrot" ? PetBedKind.Perch : Name == "Rabbit" || Name == "Duck" || Name == "Piglet" ? PetBedKind.Straw : PetBedKind.Cushion; } }
 		public string BasketName { get { return "DI_Basket" + Name; } }
 		public Upgrade Basket { get { return PetItems.Items.FirstOrDefault(u => u.Name == BasketName); } }
 	}
@@ -71,6 +75,8 @@ namespace DynamicIslands.Editor
 		public const int Hits = 3;
 		/// <summary>A tray holds so many portions; a piece of food is one, and so is a meal.</summary>
 		public const int TrayHolds = 10;
+		/// <summary>One that has slept in a bed of its own: a day long it stays fed longer, brings things and grows so many times as fast, and does its owner so much more good.</summary>
+		public const float RestedGain = 1.25f;
 		public const float Health = 30f;
 		#endregion
 
@@ -130,13 +136,17 @@ namespace DynamicIslands.Editor
 
 	/// <summary>
 	/// Their items: the two trays (cheap, in Raft's crafting menu from the start of every world) and a basket for each kind, which is only found or given:
-	/// put on the raft, the animal climbs out of it. Item indexes 29521-29532, fixed for ever (29533-29539 are kept free for more).
+	/// put on the raft, the animal climbs out of it. Then the three beds.
+	/// Item indexes 29521-29535, fixed for ever (29536-29539 are kept free for more).
 	/// </summary>
 	public static class PetItems
 	{
 		public const int First = 29521;
 		public const string TrayMeat = "DI_TrayMeat", TrayGreens = "DI_TrayGreens", BaseName = Trophies.BaseName;
 		public const string TrayCost = "Plank 4, Plastic 4, Nail 2";
+		public const string BedCushion = "DI_BedCushion", BedStraw = "DI_BedStraw", BedPerch = "DI_BedPerch";
+		/// <summary>How high over the floor an animal lies or stands in each bed, and each bed's size.</summary>
+		public static readonly float[] BedHigh = { 0.10f, 0.07f, 0.62f }; public static readonly Vector3[] BedBox = { new Vector3(0.74f, 0.20f, 1.02f), new Vector3(0.78f, 0.17f, 0.78f), new Vector3(0.42f, 0.62f, 0.42f) };
 		static readonly Vector3 TrayBox = new Vector3(0.62f, 0.16f, 0.36f), BasketBox = new Vector3(0.56f, 0.42f, 0.42f);
 
 		static List<Upgrade> items;
@@ -148,35 +158,42 @@ namespace DynamicIslands.Editor
 				if (items != null) return items;
 				items = new List<Upgrade>
 				{
-					Item(0, TrayMeat, "Meat tray", "Food for dogs, cats, penguins, otters and raccoons on the raft. Hold any meat or fish and use the tray to fill it: it takes ten pieces.", TrayBox, true),
-					Item(1, TrayGreens, "Greens tray", "Food for parrots, tortoises and raccoons on the raft. Hold a vegetable, fruit or mushroom and use the tray to fill it: it takes ten pieces.", TrayBox, true),
+					Item(0, TrayMeat, "Meat tray", "Food for dogs, cats, penguins, otters and raccoons on the raft. Hold any meat or fish and use the tray to fill it: it takes ten pieces.", TrayBox, TrayCost),
+					Item(1, TrayGreens, "Greens tray", "Food for parrots, tortoises and raccoons on the raft. Hold a vegetable, fruit or mushroom and use the tray to fill it: it takes ten pieces.", TrayBox, TrayCost),
 				};
 				foreach (PetKind k in PetKinds.All.Where(x => x.Made))
-					items.Add(Item(2 + k.Index, k.BasketName, k.Label + " in a basket", "Put the basket down on the raft and the " + k.Label.ToLowerInvariant() + " climbs out. It eats " + Food(k) + ".", BasketBox, false));
+					items.Add(Item(2 + k.Index, k.BasketName, k.Label + " in a basket", "Put the basket down on the raft and the " + k.Label.ToLowerInvariant() + " climbs out. It eats " + Food(k) + ".", BasketBox, null));
+				items.Add(Item(12, BedCushion, "Cushion basket", "A bed for one dog, cat, raccoon, otter, penguin or tortoise on the raft. " + BedText, BedBox[0], "Plank 4, Thatch 6, Rope 2"));
+				items.Add(Item(13, BedStraw, "Straw nest", "A bed for one rabbit, duck or piglet on the raft. " + BedText, BedBox[1], "Plank 2, Thatch 8, Rope 2"));
+				items.Add(Item(14, BedPerch, "Perch", "A place to sleep for one parrot on the raft. " + BedText, BedBox[2], "Plank 4, Rope 2, Nail 2"));
 				return items;
 			}
 		}
+
+		const string BedText = "It sleeps there at night and does a quarter better the next day. Two of a kind have young only when a bed is free on their floor.";
+		public static string BedName(PetBedKind b) { return b == PetBedKind.Cushion ? "cushion basket" : b == PetBedKind.Straw ? "straw nest" : "perch"; }
+		public static bool IsBed(string item) { return item == BedCushion || item == BedStraw || item == BedPerch; }
 
 		public static string Food(PetKind k)
 		{
 			return k.Eats == PetDiet.Grass ? "grass from grass plots, as goats and llamas do" : k.Eats == PetDiet.Meat ? "from the meat tray" : k.Eats == PetDiet.Greens ? "from the greens tray" : "from the meat tray and the greens tray";
 		}
 
-		static Upgrade Item(int at, string name, string display, string text, Vector3 box, bool made)
+		static Upgrade Item(int at, string name, string display, string text, Vector3 box, string cost)
 		{
 			return new Upgrade { Index = First + at, Name = name, BaseName = BaseName, Display = display, Description = text, Tint = Color.white, ShineColor = Color.white, Gear = true, Plain = true, Icon = "Item" + name.Substring(3),
-				CostFactor = 0, OwnCost = made ? TrayCost : null, PrefabSetup = go => Stand(go, name, box), Finish = i => Finish(i, made) };
+				CostFactor = 0, OwnCost = cost, PrefabSetup = go => Stand(go, name, box), Finish = i => Finish(i, cost != null) };
 		}
 
 		public static Item_Base Tray(bool meat) { Upgrade u = Items[meat ? 0 : 1]; return u.Item; }
 		public static PetKind InBasket(Item_Base item) { return item == null || !item.UniqueName.StartsWith("DI_Basket", StringComparison.Ordinal) ? null : PetKinds.Of(item.UniqueName.Substring(9)); }
 
-		/// <summary>The trays: in the crafting menu beside Raft's food things, known from the start. The baskets: never made. None of them takes paint.</summary>
+		/// <summary>The trays and beds: a row of their own in the crafting menu beside Raft's food things, known from the start. The baskets: never made. None of them takes paint.</summary>
 		static void Finish(Item_Base item, bool made)
 		{
 			Traverse r = Traverse.Create(item.settings_recipe);
 			r.Field("craftingCategory").SetValue(made ? CraftingCategory.FoodWater : CraftingCategory.Nothing);
-			r.Field("subCategory").SetValue(""); r.Field("subCatergoryOrder").SetValue(0);
+			r.Field("subCategory").SetValue(made ? CraftRows.Own + "For your animals" : ""); r.Field("subCatergoryOrder").SetValue(0);
 			r.Field("learnedFromBeginning").SetValue(made); r.Field("learnedViaBlueprint").SetValue(false); r.Field("amountToCraft").SetValue(1);
 			item.settings_recipe.Learned = made;
 			if (item.settings_buildable != null) Traverse.Create(item.settings_buildable).Field("primaryPaintAxis").SetValue(Axis.None);

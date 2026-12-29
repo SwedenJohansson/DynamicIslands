@@ -24,7 +24,8 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Animals for your raft** (players and island makers): a dog, a cat, a rabbit, a duck, a parrot, a raccoon, a penguin, an otter, a tortoise and a
   piglet. Catch one with the net launcher or find it in a basket, and it lives on the raft: walks about on its own floor and never falls
   into the sea, eats from a **meat tray**, a **greens tray** or a grass plot, sleeps at night, has young, and helps in its own way. Rest beside
-  the dog, let the cat keep gulls off the crops, hear the parrot call before the shark bites. Forget to feed one and it dies
+  the dog, let the cat keep gulls off the crops, hear the parrot call before the shark bites. Give each a bed of its own (a **cushion
+  basket**, a **straw nest** or a **perch**): it sleeps there, helps a quarter better the next day and can have young. Forget to feed one and it dies
   ([guide 5.1](docs/GUIDE.md#animals-that-live-on-your-raft)).
 - **Zones that fire again sooner** (island makers): a trigger zone that fires every time can do so again after 1 s, 5 s, 30 s or 2 min. It was
   always half a minute.

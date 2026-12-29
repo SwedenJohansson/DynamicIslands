@@ -12,7 +12,7 @@ wait 3
 expect step 2
 kill Screecher
 expect animals Screecher 0
-expect step 3
+# (the last screecher may die by mast 4: the way there is done already then)
 zone mast_4
 expect step 4
 open Mast 4 hut

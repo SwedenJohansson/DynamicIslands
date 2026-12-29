@@ -6,35 +6,45 @@ using UnityEngine;
 
 namespace DynamicIslands.Editor
 {
-	/// <summary>A tray or a basket on its block, also on the one that shows where it will stand: its model, put there when its files are read. A tray is filled
+	/// <summary>A tray, a bed or a basket on its block, also on the one that shows where it will stand: its model, put there when its files are read. A tray is filled
 	/// from the hand and shows each portion in it; a basket that was put down lets its animal out (the host).</summary>
 	public sealed class PetThing : MonoBehaviour, IRaycastable
 	{
-		public static readonly List<PetThing> Trays = new List<PetThing>();
+		public static readonly List<PetThing> Trays = new List<PetThing>(), Beds = new List<PetThing>();
 		/// <summary>The item's name (Raft copies the block, and these with it).</summary>
 		public string Item; public int Layer;
 
 		Block block; Transform[] pieces; bool shown, failed, ready; int seen = -1; float since = -1f, wait;
 		public bool Meat { get { return Item == PetItems.TrayMeat; } }
 		bool IsTray { get { return Meat || Item == PetItems.TrayGreens; } }
+		public bool IsBed { get { return PetItems.IsBed(Item); } }
+		public PetBedKind Bed { get { return Item == PetItems.BedCushion ? PetBedKind.Cushion : Item == PetItems.BedStraw ? PetBedKind.Straw : PetBedKind.Perch; } }
 		public bool Placed { get { return block != null && block.hasBeenPlaced; } }
 		public uint Index { get { return block != null ? block.ObjectIndex : 0u; } }
-		public string Label { get { return Meat ? "Meat tray" : "Greens tray"; } }
+		public string Label { get { return IsBed ? (Bed == PetBedKind.Cushion ? "Cushion basket" : Bed == PetBedKind.Straw ? "Straw nest" : "Perch") : Meat ? "Meat tray" : "Greens tray"; } }
 
-		void OnEnable() { if (IsTray && !Trays.Contains(this)) Trays.Add(this); }
-		void OnDisable() { Trays.Remove(this); }
-		void OnDestroy() { Trays.Remove(this); }
+		void OnEnable() { if (IsTray && !Trays.Contains(this)) Trays.Add(this); if (IsBed && !Beds.Contains(this)) Beds.Add(this); }
+		void OnDisable() { Trays.Remove(this); Beds.Remove(this); }
+		void OnDestroy() { Trays.Remove(this); Beds.Remove(this); }
+
+		/// <summary>Where an animal lies in it, in the raft's space.</summary>
+		public Vector3 Rest { get { return PetBody.Pivot.InverseTransformPoint(transform.TransformPoint(Vector3.up * PetItems.BedHigh[(int)Bed])); } }
+		/// <summary>The floor it stands on, in the raft's space.</summary>
+		public Vector3 Floor { get { return PetBody.Pivot.InverseTransformPoint(transform.position); } }
+		public float Turned { get { return (Quaternion.Inverse(PetBody.Pivot.rotation) * transform.rotation).eulerAngles.y; } }
+		/// <summary>How far a spot on its floor is from its side.</summary>
+		public float Gap(Vector3 local) { Vector3 q = transform.InverseTransformPoint(PetBody.Pivot.TransformPoint(local)), b = PetItems.BedBox[(int)Bed] / 2f; return new Vector2(Mathf.Max(0f, Mathf.Abs(q.x) - b.x), Mathf.Max(0f, Mathf.Abs(q.z) - b.z)).magnitude; }
 
 		void Update()
 		{
 			if (failed) return; if (!shown) { Show(); return; } if (block == null) block = GetComponent<Block>(); if (!Placed) return;
-			if (!IsTray)
+			if (!IsTray && !IsBed)
 			{
 				// (a moment on the floor first, and not while a world still loads)
 				if (!Raft_Network.IsHost || Index == 0) return; if (since < 0f) { since = Time.time; return; } if (Time.time - since < 0.8f) return; failed = true; PetKind k = PetKinds.Of(Item.Substring(9)); if (k != null) PetWorld.Open(block, k); return;
 			}
 			if (!ready) { ready = true; OnEnable(); try { GameObject h = CustomNote.InteractHolder(gameObject); h.GetComponent<RaycastInteractable>().AddRaycastables(new IRaycastable[] { this }); } catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] " + Label + " can't be used: " + e.Message); } }
-			int n = PetWorld.Holds(Index); if (n != seen) { seen = n; Fill(n); }
+			if (IsBed) return; int n = PetWorld.Holds(Index); if (n != seen) { seen = n; Fill(n); }
 		}
 
 		/// <summary>So many of its ten pieces lie in it.</summary>
@@ -42,7 +52,7 @@ namespace DynamicIslands.Editor
 
 		void Show()
 		{
-			MonsterLooks.Look l = MonsterLooks.Want(IsTray ? "ItemTray" + (Meat ? "Meat" : "Greens") : "ItemBasket", true); if (l.Failed) { failed = true; Debug.LogError("[CUSTOM ISLANDS] " + Item + " has no model"); return; } if (!l.Ready) return; shown = true;
+			MonsterLooks.Look l = MonsterLooks.Want(IsTray || IsBed ? "Item" + Item.Substring(3) : "ItemBasket", true); if (l.Failed) { failed = true; Debug.LogError("[CUSTOM ISLANDS] " + Item + " has no model"); return; } if (!l.Ready) return; shown = true;
 			var go = new GameObject("CI_" + Item) { layer = Layer }; go.transform.SetParent(transform, false); MonsterShape s = l.Shape; var bones = new Transform[s.Joints.Length]; pieces = new Transform[PetKinds.TrayHolds];
 			for (int i = 0; i < bones.Length; i++)
 			{
@@ -54,7 +64,7 @@ namespace DynamicIslands.Editor
 
 		void IRaycastable.OnIsRayed()
 		{
-			DisplayTextManager hints = CustomNote.Hints; Network_Player me = RAPI.GetLocalPlayer(); if (hints == null || me == null || !Placed) return; int n = PetWorld.Holds(Index); string holds = Label + ": " + n + " of " + PetKinds.TrayHolds; ItemInstance h = me.Inventory.GetSelectedHotbarItem(); Item_Base i = h != null ? h.baseItem : null;
+			DisplayTextManager hints = CustomNote.Hints; Network_Player me = RAPI.GetLocalPlayer(); if (hints == null || me == null || !Placed) return; if (IsBed) { hints.ShowText(PetWorld.BedSays(this), 0, true, 0); return; } int n = PetWorld.Holds(Index); string holds = Label + ": " + n + " of " + PetKinds.TrayHolds; ItemInstance h = me.Inventory.GetSelectedHotbarItem(); Item_Base i = h != null ? h.baseItem : null;
 			if (n >= PetKinds.TrayHolds) { hints.ShowText(holds + " - full", 0, true, 0); return; }
 			if (!PetWorld.Fits(i, Meat)) { hints.ShowText(holds + (Meat ? " - hold meat or fish to put it in" : " - hold vegetables, fruit or mushrooms to put them in"), 0, true, 0); return; }
 			hints.ShowText("Put in " + i.settings_Inventory.DisplayName + " (" + n + " of " + PetKinds.TrayHolds + ")", CustomNote.InteractKey, 0, 0, true); if (!CustomNote.InteractPressed() || Time.time < wait) return; wait = Time.time + 0.25f; PetWorld.Put(this, i);

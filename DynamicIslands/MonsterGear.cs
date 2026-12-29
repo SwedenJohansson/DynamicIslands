@@ -112,7 +112,7 @@ namespace DynamicIslands.Editor
 			Upgrade s = Made(18, "DI_SpringBoots", "Equipment_LeatherLegs", "Spring boots", Toad, "DI_SpringSinew 2, Leather 2, Bolt 2", 300, "Jump 10% higher. They wear out as you jump."); s.Worn = NoArmor; l.Add(s);
 			Upgrade e = Made(19, "DI_EelLamp", "HeadLight", "Eel lamp", Teal, "DI_GlowOrgan 1, Leather 1, Rope 2, Scrap 2", 0, "A head light that needs no battery. It shines less than Raft's own, and fades with use."); e.Worn = AsItIs; e.Wearing = EelLight; l.Add(e);
 			Upgrade b = Made(20, "DI_GelBattery", "Battery", "Battery (storm gel)", new Color(0.72f, 0.6f, 1f), "DI_StormGel 1, CopperIngot 1, Plastic 2", 0, "An ordinary battery, made with storm gel."); b.Icon = "ItemGelBattery"; l.Add(b);
-			Upgrade w = Made(21, "DI_BillSword", "Spear_Scrap", "Bill sword", White, "DI_SwordBill 1, MetalIngot 1, Leather 1, Rope 2", 0, "A long thrusting sword: it hits as hard as a titanium sword, from further away."); w.Icon = "GearBillSword"; w.Held = BillSword; l.Add(w);
+			Upgrade w = Made(21, "DI_BillSword", "Machete", "Bill sword", White, "DI_SwordBill 1, MetalIngot 1, Leather 1, Rope 2", 0, "A short, heavy blade: it hits as hard as a titanium sword, and clears brush as a machete does."); w.Icon = "GearBillSword"; w.Held = BillSword; l.Add(w);
 			Upgrade t = Made(22, "DI_SerpentSuit", "Equipment_LeatherChest", "Serpent suit", Teal, "DI_SerpentScale 3, Leather 2, Rope 3", 900, "Swim 10% faster, and your breath lasts 10% longer. It wears out as you swim."); t.Worn = NoArmor; l.Add(t);
 
 			l.Add(It(40, "DI_GhostCloth", "Leather", "Ghost cloth", White, "ItemGhostCloth", "Cold, thin cloth from a ghost's shroud. Hold it up and you see less of what is behind it - and of yourself."));
@@ -399,15 +399,15 @@ namespace DynamicIslands.Editor
 		internal static UseItemController Hands;
 		static void BillSword(GameObject o)
 		{
-			// (as hard as Raft's titanium sword, half again as far; the thrust is the metal spear's)
+			// (as hard and as far as Raft's titanium sword; the swing, and what it cuts, is the machete's)
 			UseItemController c = Hands;
 			List<ItemConnection> all = c != null ? Traverse.Create(c).Field("allConnections").GetValue<List<ItemConnection>>() : null;
 			ItemConnection sword = all != null ? all.FirstOrDefault(k => k != null && k.inventoryItem != null && k.obj != null && k.inventoryItem.UniqueName == "Sword_Titanium") : null;
 			MeleeWeapon has = o.GetComponentInChildren<MeleeWeapon>(true), like = sword != null ? sword.obj.GetComponentInChildren<MeleeWeapon>(true) : null;
 			if (has == null || like == null) { Warn("the bill sword has no weapon to copy (" + (has == null ? "it is none itself; " : "") + (c == null ? "no hands; " : "") + (sword == null ? "no titanium sword" : "") + ")"); return; }
 			Traverse a = Traverse.Create(has), b = Traverse.Create(like); float reach = b.Field("attackRange").GetValue<float>(), own = a.Field("attackRange").GetValue<float>();
-			a.Field("damage").SetValue(b.Field("damage").GetValue<int>()); a.Field("attackRange").SetValue(Mathf.Max(own, reach * 1.5f));
-			Log("Bill sword: damage " + a.Field("damage").GetValue<int>() + ", reach " + Mathf.Max(own, reach * 1.5f).ToString("0.0") + " m (titanium sword " + reach.ToString("0.0") + ", metal spear " + own.ToString("0.0") + ")");
+			a.Field("damage").SetValue(b.Field("damage").GetValue<int>()); a.Field("attackRange").SetValue(Mathf.Max(own, reach)); has.attackMask = has.attackMask.value | like.attackMask.value;
+			Log("Bill sword: damage " + a.Field("damage").GetValue<int>() + ", reach " + Mathf.Max(own, reach).ToString("0.0") + " m (titanium sword " + reach.ToString("0.0") + ", machete " + own.ToString("0.0") + ")");
 		}
 		static void FoodInHand(GameObject o) { }
 

@@ -74,7 +74,7 @@ namespace DynamicIslands.Editor
 		internal static void Fetch(Network_Player me)
 		{
 			if (me == null || me.Inventory == null) return;
-			foreach (ExtraUpgrades.Upgrade u in ExtraUpgrades.All.Where(x => x.Item != null && (x.Held != null || x.Worn != null))) { string m = ModelOf(u); if (m != null && !MonsterLooks.Loaded(m) && me.Inventory.GetItemCount(u.Item) > 0) MonsterLooks.Want(m, true); }
+			foreach (ExtraUpgrades.Upgrade u in ExtraUpgrades.All.Concat(Cosmetics.All).Concat(MonsterGear.Items).Concat(RareOres.Items).Where(x => x.Item != null && (x.Held != null || x.Worn != null || x.Wearing != null))) { string m = ModelOf(u); if (m != null && !MonsterLooks.Loaded(m) && me.Inventory.GetItemCount(u.Item) > 0) MonsterLooks.Want(m, true); }
 		}
 
 		/// <summary>The files of all models.</summary>

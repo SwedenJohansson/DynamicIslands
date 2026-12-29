@@ -16,7 +16,9 @@ namespace DynamicIslands.Editor
 		/// <summary>Host: one tame animal. Days are Raft's.</summary>
 		public sealed class Life
 		{
-			public uint Index; public PetKind Kind; public float Age = 1f, Fed = 0.6f, Starved, Pair, Gift; public PetBody Body; public bool Told, Warned; public float Lost;
+			public uint Index; public PetKind Kind; public float Age = 1f, Fed = 0.6f, Starved, Pair, Gift; public PetBody Body;
+			/// <summary>Its bed (the block's number, 0: none), whether it has found the way there, and how much of a day it is still well rested.</summary>
+			public uint Bed; public bool BedFound; public float BedLost, Rested; public bool Told, Warned; public float Lost;
 			public bool Hungry { get { return Fed <= 0f; } }
 		}
 		/// <summary>Something an animal has laid down on the raft.</summary>
@@ -30,7 +32,7 @@ namespace DynamicIslands.Editor
 
 		internal static void Reset()
 		{
-			lives.Clear(); trays.Clear(); known.Clear(); asWas.Clear(); foreach (Laid g in laid) if (g.Shown != null) UnityEngine.Object.Destroy(g.Shown.gameObject); laid.Clear(); nextLaid = 1; lastHour = -1f; owed = 0f; hungryNow.Clear(); dyingNow.Clear(); PetFloor.Clear(); PetSkills.Reset();
+			lives.Clear(); trays.Clear(); known.Clear(); asWas.Clear(); foreach (Laid g in laid) if (g.Shown != null) UnityEngine.Object.Destroy(g.Shown.gameObject); laid.Clear(); nextLaid = 1; lastHour = -1f; owed = 0f; hungryNow.Clear(); dyingNow.Clear(); PetFloor.Clear(); owners.Clear(); bedsSent = ""; wasNight = null; toldBeds.Clear(); PetSkills.Reset();
 		}
 
 		#region Saved with the world
@@ -48,7 +50,7 @@ namespace DynamicIslands.Editor
 			{
 				case "pet":
 					PetKind k = f.Length > 6 ? PetKinds.Of(f[1]) : null; if (k == null || !uint.TryParse(f[0], out i)) { Debug.LogWarning("[CUSTOM ISLANDS] [pets] A saved animal can't be read: " + value); return true; }
-					lives[i] = new Life { Index = i, Kind = k, Age = Mathf.Clamp01(F(f[2])), Fed = F(f[3]), Starved = F(f[4]), Pair = F(f[5]), Gift = F(f[6]) }; lives[i].Told = lives[i].Hungry; lives[i].Warned = lives[i].Starved > PetKinds.DiesAfter - PetKinds.LastWarning; return true;
+					lives[i] = new Life { Index = i, Kind = k, Age = Mathf.Clamp01(F(f[2])), Fed = F(f[3]), Starved = F(f[4]), Pair = F(f[5]), Gift = F(f[6]) }; if (f.Length > 9) { uint bed; if (uint.TryParse(f[7], out bed)) lives[i].Bed = bed; lives[i].BedFound = f[8] == "1"; lives[i].Rested = Mathf.Clamp01(F(f[9])); } lives[i].Told = lives[i].Hungry; lives[i].Warned = lives[i].Starved > PetKinds.DiesAfter - PetKinds.LastWarning; return true;
 				case "tray": if (f.Length > 1 && uint.TryParse(f[0], out i)) trays[i] = Mathf.Clamp((int)F(f[1]), 0, PetKinds.TrayHolds); return true;
 				case "gift": Laid g = Parse(f); if (g != null) { laid.Add(g); nextLaid = Mathf.Max(nextLaid, g.Id + 1); } return true;
 			}
@@ -60,7 +62,7 @@ namespace DynamicIslands.Editor
 		internal static IEnumerable<string> WriteLines()
 		{
 			var l = new List<string>(); if (!Raft_Network.IsHost) return l; if (Unknown) return asWas;
-			foreach (Life x in lives.Values) l.Add("@pet=" + string.Join(":", new[] { x.Index.ToString(Inv), x.Kind.Name, N(x.Age), N(x.Fed), N(x.Starved), N(x.Pair), N(x.Gift) }));
+			foreach (Life x in lives.Values) l.Add("@pet=" + string.Join(":", new[] { x.Index.ToString(Inv), x.Kind.Name, N(x.Age), N(x.Fed), N(x.Starved), N(x.Pair), N(x.Gift), x.Bed.ToString(Inv), x.BedFound ? "1" : "0", N(x.Rested) }));
 			foreach (KeyValuePair<uint, int> t in trays) if (t.Value > 0) l.Add("@tray=" + t.Key.ToString(Inv) + ":" + t.Value); foreach (Laid g in laid) l.Add("@gift=" + Line(g)); return l;
 		}
 		internal static bool HasState { get { return asWas.Count > 0 || lives.Count > 0 || trays.Values.Any(v => v > 0) || laid.Count > 0; } }
@@ -91,7 +93,7 @@ namespace DynamicIslands.Editor
 			if (Time.time > nextEffect) { nextEffect = Time.time + 0.5f; Near(0.5f); }
 			if (!Raft_Network.IsHost) { TryKnown(); return; }
 			if (!InWorld) { lastHour = -1f; return; } owed += Days(Time.deltaTime); if (Time.time < next) return; next = Time.time + 0.5f; float days = owed; owed = 0f;
-			Attach(); foreach (Life l in lives.Values.ToList()) { try { Live(l, days); } catch (Exception e) { Debug.LogError("[CUSTOM ISLANDS] [pets] " + l.Kind.Label + " #" + l.Index + ": " + e); } }
+			Attach(); try { Beds(); } catch (Exception e) { Debug.LogError("[CUSTOM ISLANDS] [pets] beds: " + e); } foreach (Life l in lives.Values.ToList()) { try { Live(l, days); } catch (Exception e) { Debug.LogError("[CUSTOM ISLANDS] [pets] " + l.Kind.Label + " #" + l.Index + ": " + e); } }
 			try { Young(days); } catch (Exception e) { Debug.LogError("[CUSTOM ISLANDS] [pets] young: " + e); } Tell(); ShowGifts();
 			try { PetSkills.Tick(); } catch (Exception e) { Debug.LogError("[CUSTOM ISLANDS] [pets] skills: " + e); }
 		}
@@ -102,7 +104,7 @@ namespace DynamicIslands.Editor
 			foreach (Life l in lives.Values.ToList())
 			{
 				if (l.Body != null) { l.Lost = 0f; continue; } AI_NetworkBehaviour ai = null; try { ai = NetworkIDManager.GetNetworkIDFromObjectIndex<AI_NetworkBehaviour>(l.Index); } catch { }
-				if (ai != null && ai.behaviourType == PetKinds.Carrier) { l.Body = PetBody.Put(ai, l.Kind, l.Age); if (l.Body != null) { l.Body.Hungry = l.Hungry; TellPet(l.Body); continue; } }
+				if (ai != null && ai.behaviourType == PetKinds.Carrier) { l.Body = PetBody.Put(ai, l.Kind, l.Age); if (l.Body != null) { l.Body.Hungry = l.Hungry; l.Body.Rested = l.Rested > 0f; TellPet(l.Body); continue; } }
 				l.Lost += 0.5f; if (l.Lost > 40f) { lives.Remove(l.Index); Log("the " + l.Kind.Label + " #" + l.Index + " is gone from the world"); }
 			}
 			foreach (PetBody b in PetBody.All.ToList()) if (b != null && b.Tame && !b.Dead && b.Index != 0 && !lives.ContainsKey(b.Index)) { lives[b.Index] = new Life { Index = b.Index, Kind = b.Kind, Body = b, Age = b.Age, Gift = b.Kind.GivesDays }; Log("a " + b.Kind.Label + " #" + b.Index + " is tame"); }
@@ -110,18 +112,18 @@ namespace DynamicIslands.Editor
 
 		static void Live(Life l, float days)
 		{
-			PetBody b = l.Body; if (b == null || b.Dead) return;
-			if (l.Age < 1f) { l.Age = Mathf.Min(1f, l.Age + days / PetKinds.GrowsIn * OreWorld.Growth(b.transform.position)); if (l.Age >= 1f) OreWorld.Grown(b.transform.position); if (l.Age >= 1f || Mathf.Abs(l.Age - b.Age) > 0.04f) { b.Age = l.Age; TellPet(b); } }
+			PetBody b = l.Body; if (b == null || b.Dead) return; if (l.Rested > 0f) l.Rested = Mathf.Max(0f, l.Rested - days); float well = l.Rested > 0f ? PetKinds.RestedGain : 1f; if (b.Rested != l.Rested > 0f) { b.Rested = l.Rested > 0f; TellPet(b); }
+			if (l.Age < 1f) { l.Age = Mathf.Min(1f, l.Age + days / PetKinds.GrowsIn * well * OreWorld.Growth(b.transform.position)); if (l.Age >= 1f) OreWorld.Grown(b.transform.position); if (l.Age >= 1f || Mathf.Abs(l.Age - b.Age) > 0.04f) { b.Age = l.Age; TellPet(b); } }
 			// (hunger and what it gives only on the raft: one in a net, in somebody's arms or on an island waits)
 			if (!b.OnRaft || !Feeds) return; bool was = l.Hungry;
-			if (StayFedForTest) l.Fed = 1f; else if (l.Fed > 0f) l.Fed -= days / PetKinds.HungryAfter * OreWorld.Hunger(l.Index); else l.Starved += days;
+			if (StayFedForTest) l.Fed = 1f; else if (l.Fed > 0f) l.Fed -= days / PetKinds.HungryAfter / well * OreWorld.Hunger(l.Index); else l.Starved += days;
 			if (l.Hungry != was) { b.Hungry = l.Hungry; TellPet(b); }
 			if (l.Hungry)
 			{
 				if (!l.Told) { l.Told = true; hungryNow.Add(b); } if (!l.Warned && l.Starved > PetKinds.DiesAfter - PetKinds.LastWarning) { l.Warned = true; dyingNow.Add(b); }
 				if (l.Starved >= PetKinds.DiesAfter) { Say(b.Called + " has died of hunger."); Kill(b); } return;
 			}
-			if (l.Age >= 1f && l.Kind.Gives.Length > 0 && l.Kind.GivesDays > 0f) { l.Gift -= days; if (l.Gift <= 0f && !Night(b)) { if (Lay(b)) l.Gift = l.Kind.GivesDays * UnityEngine.Random.Range(0.85f, 1.15f); else l.Gift = 0.02f; } }
+			if (l.Age >= 1f && l.Kind.Gives.Length > 0 && l.Kind.GivesDays > 0f) { l.Gift -= days * well; if (l.Gift <= 0f && !Night(b)) { if (Lay(b)) l.Gift = l.Kind.GivesDays * UnityEngine.Random.Range(0.85f, 1.15f); else l.Gift = 0.02f; } }
 		}
 		/// <summary>Host: amber balm on an animal: full, well, and no longer starving. False when it needs nothing.</summary>
 		internal static bool Tend(uint index)
@@ -192,9 +194,11 @@ namespace DynamicIslands.Editor
 				List<Life> ready = lives.Values.Where(l => l.Kind == k && l.Age >= 1f && !l.Hungry && l.Body != null && l.Body.OnRaft && l.Body.Brain.Running).OrderBy(l => l.Index).ToList(); if (ready.Count < 2) continue;
 				while (ready.Count > 1)
 				{
-					Life a = ready[0]; ready.RemoveAt(0); Life o = ready.FirstOrDefault(x => Mathf.Abs(x.Body.Brain.At.y - a.Body.Brain.At.y) < 0.3f); if (o == null) continue; ready.Remove(o);
+					Life a = ready[0]; ready.RemoveAt(0); Life o = ready.FirstOrDefault(x => Mathf.Abs(x.Body.Brain.FloorY - a.Body.Brain.FloorY) < 0.3f); if (o == null) continue; ready.Remove(o);
 					a.Pair += days; o.Pair = 0f; if (a.Pair < k.YoungDays) continue; if (Count(k) >= PetKinds.MostOfAKind || Count(null) >= PetKinds.MostInAll) { a.Pair = k.YoungDays; continue; }
-					a.Pair = 0f; Vector3 at = Vector3.Lerp(a.Body.Brain.At, o.Body.Brain.At, 0.15f); at.y = a.Body.Brain.At.y; PetBody y = Spawn(k, at, a.Body.transform.eulerAngles.y, 0f, 0.8f); if (y != null) { Log("a young " + k.Label + " #" + y.Index); Say("A young " + k.Label.ToLowerInvariant() + " was born on your raft."); }
+					// (a bed of its own for the young one: 12-29)
+					PetThing bed = FreeBed(k, a.Body.Brain.FloorY, a.Body.Brain.At, null); if (bed == null) { a.Pair = k.YoungDays; if (toldBeds.Add(k.Name)) Say("Your " + k.Plural + " will have a young one when there is a free " + PetItems.BedName(k.Bed) + " on their floor."); continue; }
+					a.Pair = 0f; Vector3 at = Vector3.Lerp(a.Body.Brain.At, o.Body.Brain.At, 0.15f); at.y = a.Body.Brain.FloorY; PetBody y = Spawn(k, at, a.Body.transform.eulerAngles.y, 0f, 0.8f); if (y != null) { lives[y.Index].Bed = bed.Index; Log("a young " + k.Label + " #" + y.Index); Say("A young " + k.Label.ToLowerInvariant() + " was born on your raft."); }
 				}
 			}
 		}
@@ -214,6 +218,51 @@ namespace DynamicIslands.Editor
 		{
 			Transform pivot = PetBody.Pivot; if (pivot == null || basket == null) return; Vector3 at = pivot.InverseTransformPoint(basket.transform.position); float turn = basket.transform.eulerAngles.y; BlockCreator.RemoveBlockNetwork(basket, null, false);
 			PetFloor.Clear(); PetBody b = Spawn(k, at, turn, 1f, 0.6f); if (b != null) Log("a " + k.Label + " #" + b.Index + " climbs out of its basket at " + at.ToString("F1"));
+		}
+
+		#endregion
+
+		#region Beds
+
+		/// <summary>Which bed is whose (bed, animal): every machine. The host's lives say it.</summary>
+		static readonly Dictionary<uint, uint> owners = new Dictionary<uint, uint>(); static string bedsSent = ""; static bool? wasNight; static readonly HashSet<string> toldBeds = new HashSet<string>();
+		public static uint OwnerOf(uint bed) { uint p; return owners.TryGetValue(bed, out p) ? p : 0u; }
+		static string BedLines() { return string.Join(";", owners.OrderBy(o => o.Key).Select(o => o.Key.ToString(Inv) + ":" + o.Value.ToString(Inv)).ToArray()); }
+		static void TakeBeds(string data) { owners.Clear(); foreach (string s in (data ?? "").Split(';')) { string[] f = s.Split(':'); uint b, p; if (f.Length > 1 && uint.TryParse(f[0], out b) && uint.TryParse(f[1], out p)) owners[b] = p; } }
+
+		static PetThing BedOf(uint bed) { if (bed != 0) foreach (PetThing t in PetThing.Beds) if (t != null && t.Placed && t.Index == bed) return t; return null; }
+		/// <summary>The animal's own bed, when it stands there.</summary>
+		internal static PetThing BedOf(PetBody b) { Life l = LifeOf(b); return l != null ? BedOf(l.Bed) : null; }
+		static bool OnFloor(PetThing t, float y) { return t.transform.IsChildOf(PetBody.Pivot) && Mathf.Abs(t.Floor.y - y) < 0.6f; }
+
+		/// <summary>The nearest bed for its kind on that floor that is nobody's.</summary>
+		static PetThing FreeBed(PetKind k, float floor, Vector3 at, PetBrain not)
+		{
+			PetThing best = null; float near = float.MaxValue; foreach (PetThing t in PetThing.Beds) { if (t == null || !t.Placed || t.Index == 0 || t.Bed != k.Bed || !OnFloor(t, floor) || lives.Values.Any(l => l.Bed == t.Index) || not != null && !not.WouldTry(t)) continue; float d = (t.Floor - at).sqrMagnitude; if (d < near) { near = d; best = t; } } return best;
+		}
+
+		/// <summary>Host, twice a second: an animal without a bed takes a free one of its floor, one whose bed is gone or on another floor gives it up; in the morning all with a bed are well rested.</summary>
+		static void Beds()
+		{
+			bool night = PetBrain.Night, morning = wasNight == true && !night; wasNight = night;
+			foreach (Life l in lives.Values)
+			{
+				if (l.Body == null || l.Body.Dead) continue; if (!l.Body.OnRaft || !l.Body.Brain.Running) { if (l.Bed != 0 && l.Body.Carried) l.BedFound = false; continue; } PetThing t = BedOf(l.Bed);
+				if (l.Bed != 0) { if (t == null) { l.BedLost += 0.5f; if (l.BedLost > 6f) Drop(l); } else { l.BedLost = 0f; if (!OnFloor(t, l.Body.Brain.FloorY)) Drop(l); } }
+				if (l.Bed == 0 && PetThing.Beds.Count > 0 && (t = FreeBed(l.Kind, l.Body.Brain.FloorY, l.Body.Brain.At, l.Body.Brain)) != null) { l.Bed = t.Index; l.BedFound = false; l.BedLost = 0f; l.Body.Brain.TryBed(); Log("the " + l.Kind.Label + " #" + l.Index + " takes the " + t.Label.ToLowerInvariant() + " #" + t.Index); }
+				if (morning && l.Bed != 0 && l.BedFound) l.Rested = 1f;
+			}
+			owners.Clear(); foreach (Life l in lives.Values) if (l.Bed != 0) owners[l.Bed] = l.Index; string now = BedLines(); if (now != bedsSent) { bedsSent = now; Send("beds", now, 0, 0); }
+		}
+		static void Drop(Life l) { l.Bed = 0; l.BedFound = false; l.BedLost = 0f; }
+		/// <summary>Its way to its bed: found, or there is none (the bed is free for another).</summary>
+		internal static void WayToBed(PetBody b, bool found) { Life l = LifeOf(b); if (l == null) return; if (found) l.BedFound = true; else Drop(l); }
+
+		/// <summary>What a bed says to who looks at it.</summary>
+		internal static string BedSays(PetThing t)
+		{
+			PetBody b = Find(OwnerOf(t.Index)); if (b != null) return t.Label + ": " + (b.Called.StartsWith("Your ", StringComparison.Ordinal) ? "your " + b.Called.Substring(5) : b.Called) + " sleeps here" + (b.Rested ? " (well rested)" : "");
+			return t.Label + ": free - for a " + string.Join(", ", PetKinds.All.Where(k => k.Bed == t.Bed && k.Made).Select(k => k.Label.ToLowerInvariant()).ToArray()) + " on this floor";
 		}
 
 		#endregion
@@ -302,9 +351,9 @@ namespace DynamicIslands.Editor
 		/// <summary>Near a dog hunger and thirst rise slowly to half, near a tortoise health rises slowly; several do no more than one.</summary>
 		static void Near(float dt)
 		{
-			if (PetBody.All.Count == 0) return; Network_Player me = null; try { me = RAPI.GetLocalPlayer(); } catch { } if (me == null || me.Stats == null || me.PlayerScript == null || me.PlayerScript.IsDead) return; bool dog = false, tortoise = false; Vector3 p = me.transform.position;
-			foreach (PetBody b in PetBody.All) { if (b == null || b.Hungry || !b.OnRaft || (b.Middle - p).sqrMagnitude > 16f) continue; if (b.Kind.Name == "Dog") dog = true; else if (b.Kind.Name == "Tortoise") tortoise = true; }
-			if (dog) { Rise(me.Stats.stat_hunger.Normal, 0.5f, dt); Rise(me.Stats.stat_thirst.Normal, 0.5f, dt); } if (tortoise) Rise(me.Stats.stat_health, 1f, dt);
+			if (PetBody.All.Count == 0) return; Network_Player me = null; try { me = RAPI.GetLocalPlayer(); } catch { } if (me == null || me.Stats == null || me.PlayerScript == null || me.PlayerScript.IsDead) return; float dog = 0f, tortoise = 0f; Vector3 p = me.transform.position;
+			foreach (PetBody b in PetBody.All) { if (b == null || b.Hungry || !b.OnRaft || (b.Middle - p).sqrMagnitude > 16f) continue; float well = b.Rested ? PetKinds.RestedGain : 1f; if (b.Kind.Name == "Dog") dog = Mathf.Max(dog, well); else if (b.Kind.Name == "Tortoise") tortoise = Mathf.Max(tortoise, well); }
+			if (dog > 0f) { Rise(me.Stats.stat_hunger.Normal, 0.5f, dt * dog); Rise(me.Stats.stat_thirst.Normal, 0.5f, dt * dog); } if (tortoise > 0f) Rise(me.Stats.stat_health, 1f, dt * tortoise);
 		}
 		/// <summary>A hundredth of it in four seconds.</summary>
 		static void Rise(Stat s, float to, float dt) { if (s != null && s.Value < s.Max * to && s.Value > 0f) s.Value = Mathf.Min(s.Max * to, s.Value + s.Max * 0.0025f * dt); }
@@ -314,7 +363,7 @@ namespace DynamicIslands.Editor
 		#region Messages
 
 		static readonly Dictionary<uint, string[]> known = new Dictionary<uint, string[]>(); static float nextTry;
-		static string One(PetBody b) { return string.Join(":", new[] { b.Index.ToString(Inv), b.Kind.Name, N(b.Age), b.Hungry ? "1" : "0", ((int)b.Mood).ToString(Inv) }); }
+		static string One(PetBody b) { return string.Join(":", new[] { b.Index.ToString(Inv), b.Kind.Name, N(b.Age), b.Hungry ? "1" : "0", ((int)b.Mood).ToString(Inv), b.Rested ? "1" : "0" }); }
 		static void Send(string name, string data, int index, int count) { if (Raft_Network.IsHost) IslandNetwork.SendToEveryone(new IslandNetMessage { Kind = IslandNetMessage.Pets, Name = name, Data = data, Index = index, Count = count }); }
 		internal static void TellPet(PetBody b) { if (b != null && b.Index != 0) Send("pet", One(b), 0, 0); }
 		internal static void TellMood(PetBody b) { if (b != null && b.Index != 0) Send("mood", b.Index.ToString(Inv), 0, (int)b.Mood); }
@@ -325,7 +374,7 @@ namespace DynamicIslands.Editor
 		internal static IslandNetMessage Message()
 		{
 			if (PetBody.All.Count == 0 && !HasState) return null;
-			return new IslandNetMessage { Kind = IslandNetMessage.Pets, Name = "all", Data = string.Join(";", PetBody.All.Where(b => b != null && b.Index != 0).Select(One).ToArray()) + "|" + string.Join(";", trays.Where(t => t.Value > 0).Select(t => t.Key.ToString(Inv) + ":" + t.Value).ToArray()) + "|" + GiftLines() };
+			return new IslandNetMessage { Kind = IslandNetMessage.Pets, Name = "all", Data = string.Join(";", PetBody.All.Where(b => b != null && b.Index != 0).Select(One).ToArray()) + "|" + string.Join(";", trays.Where(t => t.Value > 0).Select(t => t.Key.ToString(Inv) + ":" + t.Value).ToArray()) + "|" + GiftLines() + "|" + BedLines() };
 		}
 
 		internal static void OnMessage(IslandNetMessage m, Network_UserId from)
@@ -334,12 +383,13 @@ namespace DynamicIslands.Editor
 			string[] f; uint i;
 			switch (m.Name)
 			{
-				case "all": string[] p = (m.Data ?? "").Split('|'); foreach (string s in p[0].Split(';')) Learn(s); trays.Clear(); if (p.Length > 1) foreach (string s in p[1].Split(';')) { f = s.Split(':'); if (f.Length > 1 && uint.TryParse(f[0], out i)) trays[i] = (int)F(f[1]); } if (p.Length > 2) TakeGifts(p[2]); break;
+				case "all": string[] p = (m.Data ?? "").Split('|'); foreach (string s in p[0].Split(';')) Learn(s); trays.Clear(); if (p.Length > 1) foreach (string s in p[1].Split(';')) { f = s.Split(':'); if (f.Length > 1 && uint.TryParse(f[0], out i)) trays[i] = (int)F(f[1]); } if (p.Length > 2) TakeGifts(p[2]); if (p.Length > 3) TakeBeds(p[3]); break;
 				case "pet": Learn(m.Data); break;
 				case "mood": if (uint.TryParse(m.Data, out i)) { PetBody b = Find(i); if (b != null) b.Mood = (PetMood)Mathf.Clamp(m.Count, 0, 5); else if (known.TryGetValue(i, out f)) f[4] = m.Count.ToString(Inv); } break;
 				case "sound": f = (m.Data ?? "").Split(':'); if (f.Length > 1 && uint.TryParse(f[0], out i)) { PetBody b = Find(i); if (b != null) b.Sound(f[1]); } break;
 				case "tray": trays[unchecked((uint)m.Index)] = m.Count; break;
 				case "gifts": TakeGifts(m.Data); break;
+				case "beds": TakeBeds(m.Data); break;
 				case "say": Said = m.Data; AllSaid.Add(m.Data); if (AllSaid.Count > 60) AllSaid.RemoveAt(0); DynamicIslands.Notify(m.Data, false, 7); break;
 				case "putok": f = (m.Data ?? "").Split(':'); if (f.Length > 1 && f[1] == Me.ToString(Inv)) TakeFromHand(f[0]); break;
 				case "got": f = (m.Data ?? "").Split(':'); if (f.Length > 1 && f[1] == Me.ToString(Inv)) Got(f[0]); break;
@@ -357,7 +407,7 @@ namespace DynamicIslands.Editor
 		{
 			string[] f; if (Raft_Network.IsHost || !known.TryGetValue(i, out f)) return false; PetBody b = Find(i);
 			if (b == null) { AI_NetworkBehaviour ai = null; try { ai = NetworkIDManager.GetNetworkIDFromObjectIndex<AI_NetworkBehaviour>(i); } catch { } if (ai == null) return false; PetKind k = PetKinds.Of(f[1]); if (k == null) { Debug.LogWarning("[CUSTOM ISLANDS] [pets] The host has an animal this version doesn't know: " + f[1]); known.Remove(i); return false; } b = PetBody.Put(ai, k, F(f[2])); if (b == null) return false; }
-			b.Age = F(f[2]); b.Hungry = f[3] == "1"; b.Mood = (PetMood)Mathf.Clamp((int)F(f[4]), 0, 5); known.Remove(i); return true;
+			b.Age = F(f[2]); b.Hungry = f[3] == "1"; b.Rested = f.Length > 5 && f[5] == "1"; b.Mood = (PetMood)Mathf.Clamp((int)F(f[4]), 0, 5); known.Remove(i); return true;
 		}
 		static void TryKnown() { if (known.Count > 0 && Time.time > nextTry) { nextTry = Time.time + 0.5f; foreach (uint i in known.Keys.ToList()) TryKnown(i); } if (laid.Count > 0) ShowGifts(); }
 

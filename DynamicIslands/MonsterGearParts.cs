@@ -67,7 +67,6 @@ namespace DynamicIslands.Editor
 			{ "DI_HeadWarhorse", "DEF-head Warhorse/head 0,1.64,-.06 0,0,0 1.2,1.05,1.1" }, { "DI_HeadToad", "DEF-head GiantToad/head 0,1.66,-.13 0,0,0 .6,.7,.68" }, { "DI_HeadEel", "DEF-head GulperEel/head-b1 0,1.77,-.08 0,0,0 .8,.68,.66" },
 			{ "DI_HeadSwordfish", "DEF-head Swordfish/body-s1 0,1.66,-.2 0,0,0 1.05,.85,.62" }, { "DI_HeadSnapvine", "DEF-head Snapvine/head 0,1.64,-.15 0,0,0 .54" }, { "DI_HeadStone", "DEF-head StoneGiant/head 0,1.62,-.05 0,0,0 .62,.55,.6" }, { "DI_HeadStraw", "DEF-head StrawMan/head 0,1.57,.0 0,0,0 1.12,1.05,1.12" },
 			{ "DI_GhostCloak", "chest GearGhostCloak 0,0,0 0,0,0 1" },
-			{ "DI_BillSword", "- GearBillSword 0,0,0 0,0,0 1" },
 			// (rare ores)
 			{ "DI_SkinningKnife", "- OreKnife 0,0,0 0,0,0 1" }, { "DI_Harpoon", "- OreHarpoon 0,0,0 0,0,0 1" }, { "DI_SeaTrident", "- OreTrident 0,0,0 0,0,0 1" },
 			{ "DI_PearlNecklace", "chest OreNecklace 0,0,0 0,0,0 1" }, { "DI_ClearGoggles", "DEF-head OreGoggles 0,0,0 0,0,0 1" }, { "DI_DiversBracelet", "DEF-forearm_01_L OreBracelet -.468,1.123,-.028 -58.1,-79.4,180 1.08" },

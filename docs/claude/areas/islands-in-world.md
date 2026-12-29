@@ -59,7 +59,7 @@ How a saved `.island` file becomes an island in a Raft world, streams in and out
   `MonsterGhost.Way(a, b)` is the line of sight (both ways) that every hit asks on the player's own machine; hit boxes are off while unseen. `GhostSkin.Try` picks the see-through shader
   variant Raft has (log: "The ghosts are drawn with"). Loot falls on the player's side of a wall (`LayDown`). Cloak: `MonsterGear.Unseen(player)`, asked by the host's brains only.
   Test house: recipe `ghost_house`, `CIHaunt look|hits|dodge|rooms|walls|zone|fight|boss`.
-- The raft's animals (12-28): `PetKinds.All` (numbers, limits, `Ready` = how many kinds are out), items 29521-29532, message 43. Carrier = Raft's Clucker (`PetKinds.Carrier`): the net, carrying,
+- The raft's animals (12-28): `PetKinds.All` (numbers, limits, `Ready` = how many kinds are out), items 29521-29532 (trays, baskets) and 29533-29535 (beds: `PetKind.Bed`, `PetItems.BedHigh` = where it lies, owners in `PetWorld` "Beds", saved in the pet line), message 43. Carrier = Raft's Clucker (`PetKinds.Carrier`): the net, carrying,
   the name tag and its place in the save are Raft's; age, hunger, trays and gifts are our lines (`pet`/`tray`/`gift`, `PetWorld`). Raft saves no dropped items: gifts are our own pickups.
   On the raft `PetBrain` moves it in `lockedPivot` space, not Raft's agent. `PetFloor.Under` must accept the seam between two foundations (rays fall through it). Tests: `CIPets <part>`
   (`DevTestsPets.cs`, `DevTestsPetsMore.cs`; `raft` builds the two-floor test raft; `catch` needs `CIRecipe pet_meadow`). Models: `tools/monsters/Models/Pets*.cs`, `sculpt.sh basket <Kind>` = the item picture.

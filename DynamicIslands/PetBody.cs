@@ -26,6 +26,8 @@ namespace DynamicIslands.Editor
 		/// <summary>0 just born, 1 grown.</summary>
 		public float Age = 1f;
 		public bool Hungry;
+		/// <summary>It has slept in its own bed.</summary>
+		public bool Rested;
 		/// <summary>What it does on the raft (the host decides).</summary>
 		public PetMood Mood = PetMood.Stand;
 

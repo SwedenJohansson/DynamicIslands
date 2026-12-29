@@ -160,12 +160,17 @@ namespace DynamicIslands.Editor
 	/// <summary>What an animal does on the raft (the host's machine; the others see where it is and its mood).</summary>
 	public sealed class PetBrain
 	{
-		enum Do { None, Idle, Sit, Sleep, Look, Go, Turn, Eat, Fall }
+		enum Do { None, Idle, Sit, Sleep, Look, Go, Turn, Eat, Fall, Hop }
 		readonly PetBody b; Do now; bool running; float yaw, speed, until, nextFloor, fall, wantYaw, sinceCheck, nextFood, fleeUntil; Vector3 at; PetSearch search; List<Vector3> path; int leg; Vector3 aim; PetFood food; Do then;
 		readonly Dictionary<object, float> notNow = new Dictionary<object, float>();
+		// (its bed: the one it goes to, the one it lies in, and the hop in or out)
+		PetThing bed, inBed; Do bedThen; bool tryBed; Vector3 hopFrom, hopTo, before; Vector3? comeTo; float hopAt, hopFor, hopArc;
 		public PetBrain(PetBody body) { b = body; }
 		/// <summary>Where it stands, in the raft's space.</summary>
 		public Vector3 At { get { return at; } }
+		/// <summary>The height of the floor it lives on, also while it lies in its bed.</summary>
+		public float FloorY { get { return inBed != null ? inBed.Floor.y : now == Do.Hop ? Mathf.Min(hopFrom.y, hopTo.y) : at.y; } }
+		public PetThing InBed { get { return inBed; } }
 		public bool Running { get { return running; } }
 		public string Doing { get { return now + (now == Do.Go ? " " + leg + "/" + (path != null ? path.Count : 0) : ""); } }
 		/// <summary>Tests: how often it fell, was put on another floor, and found no way.</summary>
@@ -174,13 +179,13 @@ namespace DynamicIslands.Editor
 		float Radius { get { return b.Kind.Radius * b.Scale; } }
 		float Height { get { return b.Kind.Height * b.Scale; } }
 
-		public void Leave() { if (!running) return; running = false; called = false; search = null; path = null; food = null; now = Do.None; b.Mood = PetMood.Stand; }
+		public void Leave() { if (!running) return; running = false; called = false; search = null; path = null; food = null; bed = inBed = null; comeTo = null; now = Do.None; b.Mood = PetMood.Stand; }
 
 		void Begin()
 		{
 			Transform pivot = PetBody.Pivot; running = true; b.transform.SetParent(pivot, true); at = pivot.InverseTransformPoint(b.transform.position); yaw = b.Move != null && b.Move.model != null ? (Quaternion.Inverse(pivot.rotation) * b.Move.model.rotation).eulerAngles.y : 0f;
 			try { b.Move.SetMovementType(MovementType.None); b.Move.useGravity = false; } catch { }
-			speed = fall = 0f; nextFloor = 0f; notNow.Clear(); float y; if (PetFloor.Under(at, 0.9f, 0.6f, out y)) { at.y = y; Settle(); } else Fall();
+			speed = fall = 0f; nextFloor = 0f; notNow.Clear(); inBed = bed = null; if (Lies()) return; float y; if (PetFloor.Under(at, 0.9f, 0.6f, out y)) { at.y = y; Settle(); } else Fall();
 		}
 
 		/// <summary>On its floor: from here on, if this spot is no good, from the nearest one that is.</summary>
@@ -189,22 +194,22 @@ namespace DynamicIslands.Editor
 			Vector3 spot; if (!PetFloor.Stands(at, Radius, Height) && PetFloor.Nearest(at, Radius, Height, 5, out spot)) at = spot; Rest(UnityEngine.Random.Range(0.6f, 1.6f));
 		}
 
-		void Rest(float time) { now = Do.Idle; until = Time.time + time; Mood(PetMood.Stand); search = null; path = null; food = null; }
+		void Rest(float time) { now = Do.Idle; until = Time.time + time; Mood(PetMood.Stand); search = null; path = null; food = null; bed = null; }
 		void Mood(PetMood m) { if (b.Mood == m) return; b.Mood = m; PetWorld.TellMood(b); }
 
-		public void Hurt(Vector3 from) { called = false; fleeUntil = Time.time + 3.5f; if (running && now != Do.Fall) { food = null; Search(null, null, 140, Do.Look); } }
+		public void Hurt(Vector3 from) { called = false; fleeUntil = Time.time + 3.5f; if (running && now != Do.Fall && now != Do.Hop) { food = null; bed = null; if (inBed != null) { GetOut(); return; } Search(null, null, 140, Do.Look); } }
 
 		/// <summary>It turns to what it hears.</summary>
 		public void Alarm(Vector3 world)
 		{
-			Transform pivot = PetBody.Pivot; if (!running || pivot == null || food != null || now == Do.Fall || now == Do.Eat || Time.time < fleeUntil) return; Vector3 v = pivot.InverseTransformPoint(world) - at; v.y = 0f; if (v.sqrMagnitude < 0.01f) return;
+			Transform pivot = PetBody.Pivot; if (!running || pivot == null || food != null || bed != null || inBed != null || now == Do.Fall || now == Do.Hop || now == Do.Eat || Time.time < fleeUntil) return; Vector3 v = pivot.InverseTransformPoint(world) - at; v.y = 0f; if (v.sqrMagnitude < 0.01f) return;
 			Mood(PetMood.Stand); search = null; path = null; wantYaw = Mathf.Atan2(v.x, v.z) * Mathf.Rad2Deg; then = Do.Idle; now = Do.Turn;
 		}
 
 		/// <summary>Called (the amber bell): it walks up to this place on its floor, whatever it was doing. False: another floor, or it can't now.</summary>
 		public bool Come(Vector3 local)
 		{
-			if (!running || now == Do.Fall || Time.time < fleeUntil || Mathf.Abs(local.y - at.y) > 0.9f || Flat(local - at) < 1.2f) return false; food = null; called = true; Vector3 to = new Vector3(local.x, at.y, local.z);
+			if (!running || now == Do.Fall || now == Do.Hop || Time.time < fleeUntil || Mathf.Abs(local.y - FloorY) > 0.9f || Flat(local - at) < 1.2f) return false; food = null; bed = null; if (inBed != null) { comeTo = local; GetOut(); return true; } called = true; Vector3 to = new Vector3(local.x, at.y, local.z);
 			Search(to, p => Flat(p - to) < 1.7f && Flat(p - to) > 0.7f && !Taken(p), 9000, Do.Look); return true;
 		}
 		bool called;
@@ -213,7 +218,8 @@ namespace DynamicIslands.Editor
 		{
 			Transform pivot = PetBody.Pivot; if (pivot == null || dt <= 0f) return; if (!running) Begin(); dt = Mathf.Min(dt, 0.1f);
 			if (b.transform.parent != pivot) b.transform.SetParent(pivot, true);
-			if (now != Do.Fall && Time.time > nextFloor) { nextFloor = Time.time + 0.35f; float y; if (!PetFloor.Under(at, 0.3f, 0.45f, out y)) Fall(); else if (Mathf.Abs(y - at.y) > 0.004f && Mathf.Abs(y - at.y) < 0.12f) at.y = y; }
+			if (inBed != null && !inBed.Placed) { inBed = null; Fall(); }
+			if (now != Do.Fall && now != Do.Hop && inBed == null && Time.time > nextFloor && !Lies()) { nextFloor = Time.time + 0.35f; float y; if (!PetFloor.Under(at, 0.3f, 0.45f, out y)) Fall(); else if (Mathf.Abs(y - at.y) > 0.004f && Mathf.Abs(y - at.y) < 0.12f) at.y = y; }
 			switch (now)
 			{
 				case Do.Fall: Falling(dt); break;
@@ -224,6 +230,7 @@ namespace DynamicIslands.Editor
 				case Do.Go: Going(dt); break;
 				case Do.Turn: if (Face(wantYaw, dt)) Turned(); break;
 				case Do.Eat: Eating(); break;
+				case Do.Hop: Hopping(dt); break;
 			}
 			if (now != Do.Go) speed = 0f; Transform t = b.transform; t.localPosition = at; t.localRotation = Quaternion.identity; if (b.Move != null && b.Move.model != null) b.Move.model.rotation = pivot.rotation * Quaternion.Euler(0f, yaw, 0f);
 		}
@@ -235,10 +242,16 @@ namespace DynamicIslands.Editor
 
 		void Next()
 		{
+			if (inBed != null)
+			{
+				if (Time.time < fleeUntil || Wants() && Meals()) { GetOut(); return; } if (Wants()) nextFood = Time.time + 6f;
+				if (Night) { until = Time.time + 20f; Settled(Do.Sleep); return; } if (now == Do.Sleep || UnityEngine.Random.value < 0.6f) GetOut(); else Settled(Do.Sit); return;
+			}
 			if (Time.time < fleeUntil) { Search(null, null, 140, Do.Look); return; }
 			if (Wants() && Food()) return; nextFood = PetWorld.WantsFood(b) && Time.time > nextFood ? Time.time + 6f : nextFood;
+			if ((Night || tryBed) && GoToBed(Night ? Do.Sleep : Do.Sit)) return;
 			if (Night) { until = Time.time + UnityEngine.Random.Range(0f, 20f); if (now == Do.Idle && UnityEngine.Random.value < 0.7f || now == Do.Sit) { Settled(Do.Sleep); return; } }
-			float r = UnityEngine.Random.value; if (r < 0.22f) { Rest(UnityEngine.Random.Range(2f, 6f)); return; } if (r < 0.40f && now != Do.Sit) { Settled(Do.Sit); return; } Search(null, null, 170, Do.Look);
+			float r = UnityEngine.Random.value; if (r < 0.22f) { Rest(UnityEngine.Random.Range(2f, 6f)); return; } if (r < 0.40f && now != Do.Sit) { if (UnityEngine.Random.value < 0.6f && GoToBed(UnityEngine.Random.value < 0.5f ? Do.Sleep : Do.Sit)) return; Settled(Do.Sit); return; } Search(null, null, 170, Do.Look);
 		}
 
 		/// <summary>How much room it takes standing or lying: another keeps out of it.</summary>
@@ -258,6 +271,7 @@ namespace DynamicIslands.Editor
 		/// <summary>Sits or lies down where it is, its nose not in a wall and not on another animal.</summary>
 		void Settled(Do what)
 		{
+			if (inBed != null) { then = what; wantYaw = yaw; now = Do.Turn; return; }
 			if (Taken(at) && moved < 4) { moved++; Search(null, null, 170, Do.Look); return; } moved = 0;
 			then = what; wantYaw = yaw; float need = (b.Kind.Nose + 0.12f) * b.Scale; if (PetFloor.Room(at, yaw, Height * 0.55f, need) < need - 0.01f) { float best = -1f; for (int i = 0; i < 8; i++) { float y = yaw + i * 45f, room = PetFloor.Room(at, y, Height * 0.55f, need * 1.5f); if (room > best + 0.05f) { best = room; wantYaw = y; } } }
 			now = Do.Turn;
@@ -272,6 +286,51 @@ namespace DynamicIslands.Editor
 				default: Rest(UnityEngine.Random.Range(1.5f, 5f)); break;
 			}
 		}
+
+		#region Its bed
+
+		/// <summary>Not one it found no way to a while ago.</summary>
+		internal bool WouldTry(PetThing t) { float u; return !notNow.TryGetValue(t, out u) || Time.time > u; }
+		/// <summary>It has just been given one: it goes and tries it.</summary>
+		internal void TryBed() { tryBed = true; }
+
+		bool GoToBed(Do what)
+		{
+			PetThing t = PetWorld.BedOf(b); if (t == null || !WouldTry(t) || Mathf.Abs(t.Floor.y - at.y) > 0.6f) return false; tryBed = false; bedThen = what; float room = Radius + 0.42f; Search(t.Floor, p => t.Placed && t.Gap(p) < room && !Taken(p, 0.6f), 9000, Do.Look); bed = t; return true;
+		}
+
+		/// <summary>It lies in its bed already (a world was loaded): it stays there.</summary>
+		bool Lies()
+		{
+			PetThing t = PetWorld.BedOf(b); if (t == null || bed != null) return false; Vector3 r = t.Rest; if (Flat(r - at) > 0.12f || Mathf.Abs(r.y - at.y) > 0.25f) return false; Rest(UnityEngine.Random.Range(0.6f, 1.6f)); at = r; inBed = t; before = r; PetWorld.WayToBed(b, true); return true;
+		}
+
+		void Hop(Vector3 to, bool jumps)
+		{
+			hopFrom = at; hopTo = to; hopAt = Time.time; float far = Flat(to - at); hopFor = jumps ? Mathf.Max(0.42f, far / 1.7f) : Mathf.Max(0.8f, far / (b.Kind.Walk * 1.2f)); hopArc = jumps ? 0.10f + Mathf.Abs(to.y - at.y) * 0.25f : 0f;
+			search = null; path = null; food = null; Mood(PetMood.Stand); now = Do.Hop;
+		}
+		/// <summary>A tortoise climbs in, all others hop (the parrot flutters up to its perch).</summary>
+		bool Jumps { get { return b.Kind.Walk > 0.3f; } }
+
+		void GetOut()
+		{
+			Vector3 spot, floor = inBed.Floor; bed = null; PetFloor.Clear(); if (Flat(before - floor) > 0.1f && PetFloor.Stands(before, Radius, Height) && !Taken(before, 0.6f)) spot = before; else if (!PetFloor.Nearest(new Vector3(at.x, floor.y, at.z), Radius, Height, 5, out spot)) { comeTo = null; Rest(4f); return; }
+			inBed = null; Hop(spot, Jumps);
+		}
+
+		void Hopping(float dt)
+		{
+			Vector3 v = hopTo - hopFrom; v.y = 0f; if (v.sqrMagnitude > 0.001f) yaw = Mathf.MoveTowardsAngle(yaw, Mathf.Atan2(v.x, v.z) * Mathf.Rad2Deg, b.Kind.Turn * 1.6f * dt);
+			if (bed != null && !bed.Placed) { bed = null; Fall(); return; } float k = Mathf.Clamp01((Time.time - hopAt) / hopFor); at = Vector3.Lerp(hopFrom, hopTo, k) + Vector3.up * hopArc * 4f * k * (1f - k); if (k < 1f) return; at = hopTo;
+			if (bed != null) { inBed = bed; bed = null; before = hopFrom; float along = inBed.Turned; wantYaw = inBed.Bed == PetBedKind.Straw ? yaw : Mathf.Abs(Mathf.DeltaAngle(yaw, along)) < 90f ? along : along + 180f; then = bedThen; now = Do.Turn; return; }
+			b.Sound("step"); nextFloor = 0f; if (comeTo.HasValue) { Vector3 to = comeTo.Value; comeTo = null; Rest(0.2f); if (Come(to)) return; } Rest(Time.time < fleeUntil ? 0f : 0.3f);
+		}
+
+		#endregion
+
+		/// <summary>Something to eat lies on its floor that it hasn't tried in vain just now.</summary>
+		bool Meals() { float y = FloorY, t; foreach (PetFood f in PetWorld.FoodFor(b)) if (Mathf.Abs(f.At.y - y) < 0.75f && !(notNow.TryGetValue(f.Thing, out t) && Time.time < t)) return true; return false; }
 
 		bool Food()
 		{
@@ -291,6 +350,10 @@ namespace DynamicIslands.Editor
 		{
 			if (search == null) { Rest(1f); return; } search.Step(); if (!search.Done) return; PetSearch s = search; search = null;
 			if (called) { called = false; if (s.Path != null) Go(s.Path); else Rest(1f); return; }
+			if (bed != null)
+			{
+				if (s.Path == null) { NoWay++; notNow[bed] = Time.time + 60f; PetWorld.WayToBed(b, false); bed = null; Rest(0.5f); return; } PetWorld.WayToBed(b, true); Go(s.Path); return;
+			}
 			if (food != null)
 			{
 				if (s.Path == null) { NoWay++; notNow[food.Thing] = Time.time + 25f; food = null; Rest(0.5f); return; } Go(s.Path); return;
@@ -341,6 +404,7 @@ namespace DynamicIslands.Editor
 
 		void Arrived()
 		{
+			if (bed != null) { Hop(bed.Rest, Jumps); return; }
 			if (food == null) { if (Time.time < fleeUntil) { Search(null, null, 140, Do.Look); return; } Settled(UnityEngine.Random.value < 0.3f && !Night ? Do.Sit : Do.Idle); return; }
 			// the last bit: its mouth over the food
 			Vector3 v = food.At - at; v.y = 0f; float left = v.magnitude; if (left > 0.05f) { Vector3 stand = food.At - v / left * (food.Reach * 0.55f + Mouth); stand.y = at.y; if (Flat(stand - at) > 0.04f && Flat(stand - at) < 0.6f && path != null && path.Count > 0 && Straight(stand)) { path = null; aim = stand; leg = 0; return; } }
@@ -356,7 +420,7 @@ namespace DynamicIslands.Editor
 
 		#region No floor under it any more
 
-		void Fall() { now = Do.Fall; Falls++; fall = 0f; search = null; path = null; food = null; Mood(PetMood.Stand); }
+		void Fall() { now = Do.Fall; Falls++; fall = 0f; comeTo = null; search = null; path = null; food = null; bed = inBed = null; Mood(PetMood.Stand); }
 
 		void Falling(float dt)
 		{

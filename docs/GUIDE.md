@@ -1752,7 +1752,7 @@ Fourteen of the monsters also carry a **material** that nothing else in the sea 
 | **Spring sinew** | giant toad | **Spring boots:** you jump 10 % higher |
 | **Glow organ** | lantern eel | **Eel lamp:** a head light that needs no battery. It shines less than Raft's own |
 | **Storm gel** | storm jelly | An ordinary **battery**, out of storm gel, copper and plastic. Raft's own recipe stays as it is |
-| **Sword bill** | swordfish | **Bill sword:** hits as hard as the titanium sword, from half again as far |
+| **Sword bill** | swordfish | **Bill sword:** as short as a machete, hits as hard as the titanium sword and clears brush too |
 | **Serpent scale** | sea serpent | **Serpent suit:** you swim 10 % faster and your breath lasts 10 % longer |
 | **Ghost cloth** | ghost (about every second one), banshee (always 3) | **Ghost cloak:** monsters on land notice you only from half as far. It works on the mod's own monsters, not on Raft's animals |
 
@@ -1806,17 +1806,28 @@ a tortoise and a piglet. On an island they are wild and harmless.
    reward): put the basket down on the raft and the animal climbs out. It is tame at once. While you carry it you can give it a name, as Raft does.
 2. **Let it walk.** It needs no fence and no leash. It walks where there is floor at the height it stands on, and never over the edge, into a
    hole, on stairs or a ladder, so animals on different floors stay there. Take the floor away under one and it drops to the floor below, or steps to
-   the nearest floor. Put one down in the water and it climbs back on the raft after a few seconds. At night they sleep.
+   the nearest floor. Put one down in the water and it climbs back on the raft after a few seconds. At night they sleep, in a bed of their own if they have one.
 3. **Feed it.** Build a **meat tray** or a **greens tray** (4 planks, 4 plastic, 2 nails, known from the start, under food and water), take food in your hand and use
    the tray: it holds ten pieces. The meat tray takes any meat or fish, raw or cooked, the monsters' too. The greens tray takes
    vegetables, fruit and mushrooms. Rabbits, ducks and piglets eat grown grass from Raft's grass plots instead, like goats and llamas. Grass grows back in five minutes, so one plot feeds about four of them. An animal eats about once a day and
    looks only on its own floor.
+4. **Give it a bed.** One bed is for one animal, on the floor where it lives. The animal picks a free one by itself, tries it at once, sleeps in it
+   at night and naps there by day. Look at a bed to see whose it is. All three are known from the start, under food and water.
+
+   | Bed | For | Costs |
+   |---|---|---|
+   | **Cushion basket** | dog, cat, raccoon, penguin, otter, tortoise | 4 planks, 6 palm leaves, 2 rope |
+   | **Straw nest** | rabbit, duck, piglet | 2 planks, 8 palm leaves, 2 rope |
+   | **Perch** | parrot | 4 planks, 2 rope, 2 nails |
+
+   An animal that slept in its bed is **well rested** the next day: it gets hungry later, brings its things sooner and the young grow faster,
+   about a quarter each, and a dog or tortoise helps you a quarter more. Without a bed it sleeps on the floor and misses only that.
 
 **A hungry animal** has a sign with its food over it, gives nothing and has no young. A day later it dies. You are told when it
 gets hungry and again before it dies. No time passes for them while the world is closed.
 
-A world with such animals opens without the mod too: chickens stand in their places, and the trays and baskets are gone.
-With the mod back, the chickens are the animals again; trays you must build anew if the world was saved without the mod.
+A world with such animals opens without the mod too: chickens stand in their places, and the trays, beds and baskets are gone.
+With the mod back, the chickens are the animals again; trays and beds you must build anew if the world was saved without the mod.
 
 | Animal | Eats from | While it is fed | When it is killed |
 |---|---|---|---|
@@ -1833,7 +1844,8 @@ With the mod back, the chickens are the animals again; trays you must build anew
 
 What they bring lies on the floor beside them; at most three things of one kind of animal lie there, then it waits until you pick one up. Two dogs do no more than one.
 
-**Young:** two fed, grown animals of a kind on the same floor have a young one after about two days (rabbits one). It is half as big and grown a day later. None
+**Young:** two fed, grown animals of a kind on the same floor have a young one after about two days (rabbits one), if there is a **free bed** for it on that
+floor. It is half as big and grown a day later. None
 are born when there are eight of the kind or thirty animals in all on the raft; you can still catch more. Too many? Three hits with any weapon kill one.
 
 For island makers: a wild one is placed like any creature, in a recipe `place Creature_Dog`, `Creature_Cat`, `Creature_Rabbit`, `Creature_Duck`, `Creature_Parrot`,

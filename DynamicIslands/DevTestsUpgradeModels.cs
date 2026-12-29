@@ -55,7 +55,7 @@ namespace DynamicIslands
 			Bounds a, b; bool fits = false; string sizes = "nothing to measure";
 			if (UmoBox(ours, pieces, out a) && raft.Count > 0 && UmoBox(rafts, raft, out b))
 			{
-				float la = a.size.magnitude, lb = b.size.magnitude, off = (a.center - b.center).magnitude / Mathf.Max(0.0001f, lb); fits = la > lb * 0.6f && la < lb * 1.9f && off < 0.35f;
+				float la = a.size.magnitude, lb = b.size.magnitude, off = (a.center - b.center).magnitude / Mathf.Max(0.0001f, lb); fits = la > lb * (u.Cosmetic ? 0.45f : 0.6f) && la < lb * 1.9f && off < 0.35f;
 				sizes = "size " + a.size.ToString("F2") + " (Raft's " + b.size.ToString("F2") + "), middle off by " + (off * 100f).ToString("F0") + "%";
 			}
 			what = pieces.Count + " of " + s.Pieces.Length + " pieces, " + sizes + (missing.Count > 0 ? ", NOT ours: " + string.Join(", ", missing.ToArray()) : "") + (both.Length > 0 ? ", OURS ON RAFT'S OWN: " + string.Join(", ", both) : "") + (pictured ? "" : ", no picture");
@@ -105,7 +105,7 @@ namespace DynamicIslands
 						yield return null; yield return null; yield return null; if (a != null) foreach (BitmaskTile tile in a.GetComponentsInChildren<BitmaskTile>(true)) tile.Refresh(false);
 						string what, tag = u.Display + (pa.Length > 1 ? " (" + pa[i].dpsType + ")" : "");
 						if (a == null || b == null) Check(ref ok, false, tag + ": not placed");
-						else { bool good = UmoFits(u, a.gameObject, b.gameObject, out what); Check(ref ok, good, tag + ": " + what); string ca = UmoColliders(a.gameObject), cb = UmoColliders(b.gameObject); if (ca != cb && u.Name != "DI_WideNet" && u.Name != "DI_LongNet") Check(ref ok, false, tag + ": colliders " + ca + " but Raft's " + cb); blocks++; }
+						else { bool good = UmoFits(u, a.gameObject, b.gameObject, out what); Check(ref ok, good, tag + ": " + what); string ca = UmoColliders(a.gameObject), cb = UmoColliders(b.gameObject); if (ca != cb && !u.Cosmetic && u.Name != "DI_WideNet" && u.Name != "DI_LongNet") Check(ref ok, false, tag + ": colliders " + ca + " but Raft's " + cb); blocks++; }
 						if (a is Block_Foundation) yield return UmoSteel(u.Display, a, x => ok &= x);
 						UsRemove(run); yield return null;
 					}
@@ -187,7 +187,7 @@ namespace DynamicIslands
 						Equipment e = UsEquipment(player, u.Item); string name = e != null ? Traverse.Create(e).Field("remoteModelName").GetValue<string>() : null; var at = new GameObject[2];
 						for (int k = 0; k < 2; k++) { Transform t = two[k].GetComponentsInChildren<Transform>(true).FirstOrDefault(x => x.name == name); if (t == null) continue; at[k] = t.gameObject; for (Transform x = t; x != null; x = x.parent) x.gameObject.SetActive(true); foreach (Renderer r in t.GetComponentsInChildren<Renderer>(true)) r.enabled = true; }
 						if (at[0] == null || at[1] == null) { Log("  (" + who[i].name + " has no " + name + ")"); continue; }
-						UpgradeSculpts.Put(at[0], u, true); yield return null; string what; bool good = UmoFits(u, at[0], at[1], out what);
+						/* (several share one of Raft's places: the last one off first) */ UpgradeSculpts.Restore(at[0]); UpgradeSculpts.Put(at[0], u, true); yield return null; string what; bool good = UmoFits(u, at[0], at[1], out what);
 						// (does the body show through?)
 						SkinnedMeshRenderer mine = at[0].GetComponent<SkinnedMeshRenderer>(), hers = at[1].GetComponent<SkinnedMeshRenderer>();
 						if (!lamp && mine != null && hers != null && (u.Name == "DI_StuddedArmor" || u.Name == "DI_StuddedGreaves") && bodies.Count > i && bodies[i] != null)

@@ -234,7 +234,7 @@ namespace DynamicIslands
 		static IEnumerator GfxAgain()
 		{
 			yield return null; yield return null;
-			if (gfxLow && gfxShotDepth == 0) { GfxApplyLow(false); QualitySettings.vSyncCount = 0; GfxCap(); }
+			if (gfxLow && gfxShotDepth == 0 && !gfxStays) { GfxApplyLow(false); QualitySettings.vSyncCount = 0; GfxCap(); }
 		}
 
 		static void GfxSavePostfix(RGD_Settings settings)
@@ -255,14 +255,22 @@ namespace DynamicIslands
 		static bool GfxShotBegin()
 		{
 			if (!gfxLow || gfxHigh == null) return false;
-			if (gfxShotDepth++ == 0) GfxRestore(false);
+			if (gfxShotDepth++ == 0 && !gfxStays) GfxRestore(false);
 			return true;
 		}
 
 		static void GfxShotEnd(bool began)
 		{
 			if (!began) return;
-			if (gfxShotDepth > 0 && --gfxShotDepth == 0 && gfxLow) GfxApplyLow(false);
+			if (gfxShotDepth > 0 && --gfxShotDepth == 0 && gfxLow) { gfxShotAt = Time.realtimeSinceStartup; if (!gfxStays) { gfxStays = true; DynamicIslands.instance.StartCoroutine(GfxShotLow()); } }
+		}
+
+		/// <summary>Pictures come in rows: each switch reads all textures anew, and what the driver keeps of the old ones filled 20 GB in 90 pictures (12-29). Low again only when none came for 5 s.</summary>
+		static bool gfxStays; static float gfxShotAt;
+		static IEnumerator GfxShotLow()
+		{
+			while (gfxLow && (gfxShotDepth > 0 || Time.realtimeSinceStartup - gfxShotAt < 5f)) yield return null;
+			gfxStays = false; if (gfxLow) GfxApplyLow(false);
 		}
 
 		#endregion

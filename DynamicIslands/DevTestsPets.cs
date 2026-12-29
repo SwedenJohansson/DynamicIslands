@@ -148,6 +148,7 @@ namespace DynamicIslands
 				case "skills": yield return PtSkills(); break;
 				case "nomod": PtNoMod(a.Length > 1 ? a[1] : "look"); break;
 				case "stand": yield return PtStand(); break;
+				case "beds": if (a.Contains("loaded")) yield return PtBedsLoaded(); else yield return PtBedsRoutine(!a.Contains("nopics")); break;
 				case "sea": yield return PtSea(k); break;
 				case "hurt": { PetBody b = PtAll.FirstOrDefault(x => k == null || x.Kind == k); if (b != null) ComponentManager<Network_Host>.Value.DamageEntity(b.Ai.networkEntity, b.transform, 5f, b.Middle, Vector3.up, EntityType.Player, null); yield return new WaitForSeconds(1f); Check(ref ok, b != null && b.Points < PetKinds.Health - 5f, "  hit once: " + (b != null ? PtSay(b) : "none")); Log((ok ? "PASS" : "FAIL") + ": pets hurt"); break; }
 				case "grow": foreach (Cropplot c in PlantManager.allCropplots) foreach (PlantationSlot s in c.GetSlots()) if (s != null && s.plant != null) { s.plant.SetGrowTimer(s.plant.growTimeSec + 1f); s.plant.Complete(); PetLog("PLANT " + s.plant.item.UniqueName + " grown " + s.plant.FullyGrown() + ", takes " + (s.plant.growTimeSec / 60f).ToString("F1") + " min"); } Log("PASS: pets grow"); break;
@@ -186,7 +187,7 @@ namespace DynamicIslands
 		static IEnumerator PtYoung(PetKind k)
 		{
 			foreach (PetBody o in PtAll) PetWorld.Kill(o); yield return new WaitForSeconds(4f);
-			bool ok = true; for (int i = 0; i < 2; i++) { PtPut(k, 0, i * 3); yield return null; } PetWorld.StayFedForTest = true; PetWorld.TestSpeed = 60f; float t0 = Time.time; int n = 0; var when = new List<string>(); float small = 1f; PetBody young = null; float grown = -1f, born = -1f;
+			bool ok = true; for (int i = 0; i < 2; i++) { PtPut(k, 0, i * 3); yield return null; } for (int i = 0; i < 8; i++) { PtBed(k.Bed, -1.5f + (i % 4) * 1.5f, i < 4 ? 0f : -1.5f, 0f); yield return null; } PetWorld.StayFedForTest = true; PetWorld.TestSpeed = 60f; float t0 = Time.time; int n = 0; var when = new List<string>(); float small = 1f; PetBody young = null; float grown = -1f, born = -1f;
 			while (Time.time - t0 < 420f / 2f) { yield return null; int c = PetWorld.Count(k); if (c > n) { n = c; when.Add(c + " at " + (Time.time - t0).ToString("F0") + " s"); if (c == 3) { young = PetBody.All.Where(b => b != null && b.Kind == k).OrderBy(b => b.Age).First(); small = young.Scale; born = Time.time; } } if (young != null && grown < 0f && young.Age >= 1f) grown = Time.time - born; if (n >= PetKinds.MostOfAKind && Time.time - t0 > 100f) break; }
 			yield return new WaitForSeconds(20f); int at = PetWorld.Count(k); PetWorld.TestSpeed = 1f; PetWorld.StayFedForTest = false; Log("  " + string.Join(", ", when.ToArray())); Check(ref ok, small < 0.6f && grown > 0f, "  the first young was " + small.ToString("F2") + " of its size, grown after " + grown.ToString("F0") + " s"); Check(ref ok, at == PetKinds.MostOfAKind, "  " + at + " of them, no more than " + PetKinds.MostOfAKind); Log((ok ? "PASS" : "FAIL") + ": pets young");
 		}
