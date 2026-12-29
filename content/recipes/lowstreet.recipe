@@ -466,54 +466,55 @@ clear at 35 49 r=4 body
 # (GROUND 10-31 G1: a palm's foot 0.55 m over the ground at 39.5 13 - taken out)
 clear at 39.55 13.01 r=0.6 all only=Tree_Palm
 # --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# (12-29: all pieces moved by -0.36 -2.03: they were measured on a build whose land centre was another; furnshift.py)
 # derelict
-place "VG_DecorationPrefabBase_Closet Variant" - at 2.91 -79.43 h=-19.940 sit yaw=90.9
-place Bed_Simple - at 1.48 -80.23 h=-19.940 sit yaw=180.9
-place VP_MovingBox02 - at -2.43 -79.75 h=-19.940 sit yaw=180.9
-place "Balboa_DecorationPrefabBase_Trash Bag 1" - at 2.63 -80.12 h=-19.940 sit yaw=270.9
-place Table_Common_01 - at -0.13 -81.44 h=-19.940 sit yaw=90.9
-place WBottle_01 - at 0.21 -82.21 h=-19.036 sit yaw=86.9
-place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -0.29 -81.87 h=-19.036 sit yaw=171.9
-place "VG_DecorationPrefabBase_Plants_Destroyed_1 Variant" - at -0.13 -79.60 h=-19.940 sit yaw=180.9
-place Painting_03 - at -2.96 -87.15 h=-18.740 sit yaw=270.9
+place "VG_DecorationPrefabBase_Closet Variant" - at 2.55 -81.46 h=-19.940 sit yaw=90.9
+place Bed_Simple - at 1.12 -82.26 h=-19.940 sit yaw=180.9
+place VP_MovingBox02 - at -2.79 -81.78 h=-19.940 sit yaw=180.9
+place "Balboa_DecorationPrefabBase_Trash Bag 1" - at 2.27 -82.15 h=-19.940 sit yaw=270.9
+place Table_Common_01 - at -0.49 -83.47 h=-19.940 sit yaw=90.9
+place WBottle_01 - at -0.15 -84.24 h=-19.036 sit yaw=86.9
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -0.65 -83.90 h=-19.036 sit yaw=171.9
+place "VG_DecorationPrefabBase_Plants_Destroyed_1 Variant" - at -0.49 -81.63 h=-19.940 sit yaw=180.9
+place Painting_03 - at -3.32 -89.18 h=-18.740 sit yaw=270.9
 # derelict
-place "VG_DecorationPrefabBase_Closet Variant" - at -23.94 -56.78 h=-19.940 sit yaw=270.8
-place Bed_Simple - at -21.73 -54.73 h=-19.940 sit yaw=180.8
-place VP_MovingBox01 - at -23.28 -55.49 h=-19.940 sit yaw=90.8
-place "Balboa_DecorationPrefabBase_Trash Bag 1" - at -18.37 -59.33 h=-19.940 sit yaw=270.8
-place Placeable_Table_Square_Small - at -20.56 -57.80 h=-19.940 sit yaw=0.8
-place WBottle_01 - at -20.48 -57.61 h=-19.325 sit yaw=273.8
-place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -20.61 -58.03 h=-19.325 sit yaw=276.8
-place Placeable_Chair_Basic - at -23.69 -53.76 h=-19.940 sit yaw=90.8
-place TP_Moontown_Barrel02 - at -18.45 -58.29 h=-19.940 sit yaw=270.8
-place Shelf_Empty_03 - at -20.07 -53.60 h=-19.940 sit yaw=180.8
-place Painting_03 - at -18.08 -59.34 h=-18.740 sit yaw=90.8
+place "VG_DecorationPrefabBase_Closet Variant" - at -24.30 -58.81 h=-19.940 sit yaw=270.8
+place Bed_Simple - at -22.09 -56.76 h=-19.940 sit yaw=180.8
+place VP_MovingBox01 - at -23.64 -57.52 h=-19.940 sit yaw=90.8
+place "Balboa_DecorationPrefabBase_Trash Bag 1" - at -18.73 -61.36 h=-19.940 sit yaw=270.8
+place Placeable_Table_Square_Small - at -20.92 -59.83 h=-19.940 sit yaw=0.8
+place WBottle_01 - at -20.84 -59.64 h=-19.325 sit yaw=273.8
+place "Balboa_DecorationPrefabBase_PaperTrash 1" - at -20.97 -60.06 h=-19.325 sit yaw=276.8
+place Placeable_Chair_Basic - at -24.05 -55.79 h=-19.940 sit yaw=90.8
+place TP_Moontown_Barrel02 - at -18.81 -60.32 h=-19.940 sit yaw=270.8
+place Shelf_Empty_03 - at -20.43 -55.63 h=-19.940 sit yaw=180.8
+place Painting_03 - at -18.44 -61.37 h=-18.740 sit yaw=90.8
 # store
-place Shelf_Empty_01 - at 26.91 -56.03 h=-19.940 sit yaw=270
-place "VG_DecorationPrefabBase_WorkshopStorage_4 Variant" - at 21.94 -53.59 h=-19.940 sit
-place TP_Moontown_Barrel01 - at 21.40 -56.40 h=-19.940 sit yaw=90
-place TP_Moontown_SealedCrate01 - at 21.49 -57.29 h=-19.940 sit yaw=90
-place TP_Moontown_Barrel02 - at 26.56 -60.10 h=-19.940 sit yaw=270
-place VP_MovingBox02 - at 26.26 -57.62 h=-19.940 sit yaw=270
-place UT_MarketCrateSmall02 - at 26.58 -58.64 h=-19.940 sit yaw=270
-place TP_Moontown_Barrel01 - at 23.69 -53.94 h=-19.940 sit yaw=180
-place UT_MarketBasket02 - at 21.49 -59.60 h=-19.940 sit yaw=90
+place Shelf_Empty_01 - at 26.55 -58.06 h=-19.940 sit yaw=270
+place "VG_DecorationPrefabBase_WorkshopStorage_4 Variant" - at 21.58 -55.62 h=-19.940 sit
+place TP_Moontown_Barrel01 - at 21.04 -58.43 h=-19.940 sit yaw=90
+place TP_Moontown_SealedCrate01 - at 21.13 -59.32 h=-19.940 sit yaw=90
+place TP_Moontown_Barrel02 - at 26.20 -62.13 h=-19.940 sit yaw=270
+place VP_MovingBox02 - at 25.90 -59.65 h=-19.940 sit yaw=270
+place UT_MarketCrateSmall02 - at 26.22 -60.67 h=-19.940 sit yaw=270
+place TP_Moontown_Barrel01 - at 23.33 -55.97 h=-19.940 sit yaw=180
+place UT_MarketBasket02 - at 21.13 -61.63 h=-19.940 sit yaw=90
 # office
-place "VG_DecorationPrefabBase_Desk Variant" - at -8.07 -53.87 h=-19.940 sit
-place "VG_DecorationPrefabBase_DeskLamp Variant" - at -7.95 -53.88 h=-19.127 sit yaw=350
-place Placeable_OpenBook - at -8.50 -53.87 h=-19.127 sit
-place "Table Office" - at -6.06 -59.40 h=-19.940 sit
-place Placeable_Bookpile - at -5.74 -59.40 h=-19.139 sit yaw=272
-place Placeable_Mug - at -6.12 -59.16 h=-19.139 sit yaw=102
-place "VP_DecorationPrefabBase_Bookshelf Filled 2" - at -6.41 -53.59 h=-19.940 sit yaw=270
-place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at -8.95 -56.11 h=-19.940 sit yaw=270
-place "VG_DecorationPrefabBase_Billy Variant" - at -8.91 -56.95 h=-19.940 sit yaw=270
-place Placeable_Rug_Rectangle - at -5.06 -56.90 h=-19.940 sit
-place MediumPlant3 - at -8.54 -54.62 h=-19.940 sit yaw=90
-place TP_FileBox01 - at -3.33 -53.93 h=-19.940 sit yaw=180
-place VP_MovingBox03 - at -8.47 -57.82 h=-19.940 sit yaw=90
-place "VG_DecorationPrefabBase_BoardWithPapers Variant" - at -3.11 -55.40 h=-18.940 sit yaw=90
-place "VG_DecorationPrefabBase_Clock Variant" - at -3.31 -53.57 h=-18.440 sit
+place "VG_DecorationPrefabBase_Desk Variant" - at -8.43 -55.90 h=-19.940 sit
+place "VG_DecorationPrefabBase_DeskLamp Variant" - at -8.31 -55.91 h=-19.127 sit yaw=350
+place Placeable_OpenBook - at -8.86 -55.90 h=-19.127 sit
+place "Table Office" - at -6.42 -61.43 h=-19.940 sit
+place Placeable_Bookpile - at -6.10 -61.43 h=-19.139 sit yaw=272
+place Placeable_Mug - at -6.48 -61.19 h=-19.139 sit yaw=102
+place "VP_DecorationPrefabBase_Bookshelf Filled 2" - at -6.77 -55.62 h=-19.940 sit yaw=270
+place "VG_DecorationPrefabBase_Lockers_Closed Variant" - at -9.31 -58.14 h=-19.940 sit yaw=270
+place "VG_DecorationPrefabBase_Billy Variant" - at -9.27 -58.98 h=-19.940 sit yaw=270
+place Placeable_Rug_Rectangle - at -5.42 -58.93 h=-19.940 sit
+place MediumPlant3 - at -8.90 -56.65 h=-19.940 sit yaw=90
+place TP_FileBox01 - at -3.69 -55.96 h=-19.940 sit yaw=180
+place VP_MovingBox03 - at -8.83 -59.85 h=-19.940 sit yaw=90
+place "VG_DecorationPrefabBase_BoardWithPapers Variant" - at -3.47 -57.43 h=-18.940 sit yaw=90
+place "VG_DecorationPrefabBase_Clock Variant" - at -3.67 -55.60 h=-18.440 sit
 # --- end of the furniture
 # rocks that came up through a room's floor (12-28, item 587)
 clear at -3.17 -91.52 r=0.5 all only=^SmallBoulder3

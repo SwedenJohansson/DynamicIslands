@@ -493,41 +493,42 @@ prop rbjohnny on.choice3=hide|rbbackdoor\nshow|rbstrongchest\nmessage||Johnny sl
 # (walls=, lib 3.5.1 extra fixes 11-23: the kept walls still showed as bare sheets - no talus there, so the pit keeps its depth, but rock is stood on its faces)
 cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low walls=-78,-14,17
 # --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
+# (12-29: all pieces moved by -1.48 -0.18: they were measured on a build whose land centre was another; furnshift.py)
 # living
-place Sofa_01 - at 18.71 56.53 h=2.660 sit
-place Carpet_04 - at 20.42 50.98 h=2.660 sit
-place VG_LoungeTable - at 20.42 50.98 h=2.660 sit yaw=90
-place Placeable_Mug - at 20.78 50.73 h=3.454 sit yaw=276
-place Placeable_Bookpile - at 20.18 51.11 h=3.454 sit yaw=1
-place "VG_DecorationPrefabBase_TVBench Variant" - at 22.40 56.38 h=2.660 sit
-place Armchair_01 - at 17.97 55.11 h=2.660 sit yaw=270
-place "VP_DecorationPrefabBase_Bookshelf Filled 2" - at 17.52 48.54 h=2.660 sit yaw=180
-place Placeable_Clock_Basic - at 18.52 47.93 h=2.660 sit
-place LargePlant2 - at 18.14 49.85 h=2.660 sit yaw=90
-place "VG_DecorationPrefabBase_Billy Variant" - at 17.56 54.07 h=2.660 sit yaw=270
-place Painting_05 - at 19.92 47.75 h=3.960 sit yaw=180
-place Painting_Architect - at 23.40 54.23 h=3.810 sit yaw=90
+place Sofa_01 - at 17.23 56.35 h=2.660 sit
+place Carpet_04 - at 18.95 50.80 h=2.660 sit
+place VG_LoungeTable - at 18.95 50.80 h=2.660 sit yaw=90
+place Placeable_Mug - at 19.30 50.55 h=3.454 sit yaw=276
+place Placeable_Bookpile - at 18.70 50.93 h=3.454 sit yaw=1
+place "VG_DecorationPrefabBase_TVBench Variant" - at 20.92 56.20 h=2.660 sit
+place Armchair_01 - at 16.49 54.93 h=2.660 sit yaw=270
+place "VP_DecorationPrefabBase_Bookshelf Filled 2" - at 16.04 48.36 h=2.660 sit yaw=180
+place Placeable_Clock_Basic - at 17.04 47.75 h=2.660 sit
+place LargePlant2 - at 16.66 49.67 h=2.660 sit yaw=90
+place "VG_DecorationPrefabBase_Billy Variant" - at 16.08 53.89 h=2.660 sit yaw=270
+place Painting_05 - at 18.45 47.57 h=3.960 sit yaw=180
+place Painting_Architect - at 21.92 54.05 h=3.810 sit yaw=90
 # store
-place TP_Shelf01 - at -78.62 -12.44 h=-11.987 sit yaw=270
-place TP_Shelf02 - at -81.39 -14.78 h=-11.987 sit yaw=90
-place TP_Moontown_Barrel04 - at -81.07 -13.58 h=-11.987 sit
-place "Box Big" - at -79.17 -15.32 h=-11.987 sit yaw=270
-place VP_MovingBox04 - at -79.22 -15.37 h=-10.933 sit yaw=78
-place TP_Moontown_Barrel02 - at -78.93 -14.35 h=-11.987 sit yaw=270
+place TP_Shelf01 - at -80.09 -12.62 h=-11.987 sit yaw=270
+place TP_Shelf02 - at -82.86 -14.96 h=-11.987 sit yaw=90
+place TP_Moontown_Barrel04 - at -82.54 -13.76 h=-11.987 sit
+place "Box Big" - at -80.64 -15.50 h=-11.987 sit yaw=270
+place VP_MovingBox04 - at -80.69 -15.55 h=-10.933 sit yaw=78
+place TP_Moontown_Barrel02 - at -80.41 -14.53 h=-11.987 sit yaw=270
 # shop
-place TP_Shelf01 - at 13.53 77.44 h=1.060 sit
-place Shelf_Empty_01 - at 9.05 85.14 h=1.060 sit yaw=90
-place Placeable_Cupboard_Large - at 14.65 84.81 h=1.060 sit yaw=270
-place Bottles_01 - at 14.66 85.71 h=1.698 sit yaw=3
-place Bowl_02 - at 14.64 84.52 h=1.698 sit yaw=268
-place Vases_03 - at 14.63 84.07 h=1.698 sit yaw=94
-place UT_MarketStackBox01 - at 12.23 81.18 h=1.060 sit
-place UT_MarketBasket03_Banana - at 11.76 77.74 h=1.060 sit
-place UT_MarketCrateSmall03 - at 14.57 78.32 h=1.060 sit yaw=270
-place UT_MarketBasket02 - at 14.46 81.18 h=1.060 sit yaw=270
-place TP_Moontown_SealedCrate01_Clean - at 12.22 85.77 h=1.060 sit yaw=180
-place LargePlant2 - at 14.29 79.23 h=1.060 sit yaw=270
-place Placeable_Clock_Fine - at 11.47 77.49 h=2.760 sit
+place TP_Shelf01 - at 12.05 77.26 h=1.060 sit
+place Shelf_Empty_01 - at 7.58 84.96 h=1.060 sit yaw=90
+place Placeable_Cupboard_Large - at 13.18 84.63 h=1.060 sit yaw=270
+place Bottles_01 - at 13.19 85.53 h=1.698 sit yaw=3
+place Bowl_02 - at 13.17 84.34 h=1.698 sit yaw=268
+place Vases_03 - at 13.16 83.89 h=1.698 sit yaw=94
+place UT_MarketStackBox01 - at 10.76 81.00 h=1.060 sit
+place UT_MarketBasket03_Banana - at 10.29 77.56 h=1.060 sit
+place UT_MarketCrateSmall03 - at 13.10 78.14 h=1.060 sit yaw=270
+place UT_MarketBasket02 - at 12.99 81.00 h=1.060 sit yaw=270
+place TP_Moontown_SealedCrate01_Clean - at 10.75 85.59 h=1.060 sit yaw=180
+place LargePlant2 - at 12.81 79.05 h=1.060 sit yaw=270
+place Placeable_Clock_Fine - at 10.00 77.31 h=2.760 sit
 # --- end of the furniture
 clearrooms
 # rocks that came up through a room's floor (12-28, item 587)
