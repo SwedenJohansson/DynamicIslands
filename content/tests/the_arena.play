@@ -125,8 +125,11 @@ use ta_piece5
 wait 2
 expect shown ta_setchest
 open Tribute chest
+# (12-29: the bag was full by now and the last plans fell on the ground)
+run CIClearInventory
+wait 1
 open Prize vault
-wait 2
+wait 3
 expect item Blueprint_MotorWheel 1
 expect item Blueprint_SteeringWheel 1
 expect done

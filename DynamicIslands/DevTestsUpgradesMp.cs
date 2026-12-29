@@ -485,7 +485,7 @@ namespace DynamicIslands
 			{
 				// (CIUMp hold <name,name> <seconds each> by one player, CIUMp watch <name,name> [nopics] by the other; no names: every hand tool)
 				List<ExtraUpgrades.Upgrade> gear = all.Where(u => u.Held != null).ToList();
-				if (more.Length > 0 && more[0].StartsWith("DI_")) gear = more[0].Split(',').Select(n => gear.FirstOrDefault(u => u.Name == n)).ToList();
+				if (more.Length > 0 && more[0].StartsWith("DI_")) gear = more[0].Split(',').Select(n => gear.FirstOrDefault(u => u.Name == n) ?? UmoAll().FirstOrDefault(u => u.Name == n && u.Item != null)).ToList(); // (the deep-sea tools by name too)
 				if (gear.Contains(null)) { Fail("upgrades mp " + part + ": no such hand tool in " + more[0]); yield break; }
 				var r = new bool[] { true };
 				if (part == "watch") yield return UmWatch(player, gear, who, r, !more.Contains("nopics"));
