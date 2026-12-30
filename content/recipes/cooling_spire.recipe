@@ -194,6 +194,8 @@ call notebox x=-5.5 z=-72.5 yaw=20 al=pumpmenlog
 call ar_plane x=52 z=-16 h=3 yaw=20 al=waterplane crate=watercrate
 call notebox x=48.5 z=-21.5 yaw=70 al=waterplanelog
 # vine cache placed by hand (scatter found no spot in run25): the chest behind Raft's choppable vines, machete
+# (item 636: level ground for it)
+brush flatten at -56 -56 r=2.4 s=40 frames=300
 place Loot_Chest vinechest14491 at -56 -56 ground sit yaw=0
 prop vinechest14491 obj.name=vinechest14491
 prop vinechest14491 note.title=Behind the vines

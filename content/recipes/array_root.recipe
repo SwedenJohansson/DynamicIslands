@@ -87,6 +87,8 @@ place Zone_Trigger pitzone at 0 0 ground y=1
 place Creature_AnglerFish rootguard at 0 0 ground y=3
 place RT_Pillar - at 5 -5 ground sy=0.4
 place TP_CoolingStation_Monitor_Lever rootcutoff at 5 -5 ground y=1.2 scale=2 yaw=225
+# (item 636: level ground for it)
+brush flatten at -5 -5 r=2.4 s=40 frames=300
 place Loot_ChestLarge rootvault at -5 -5 ground sit yaw=45
 place "Box Small" - at -6.5 -3.8 ground sit
 place Note_Paper apology at -6.5 -3.8 ground y=1.6 drop yaw=30

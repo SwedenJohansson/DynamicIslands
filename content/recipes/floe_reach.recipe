@@ -46,6 +46,8 @@ place "Box Small" campbox at -38 -27 ground sit yaw=30
 brush flatten at -40 -36 r=2.4 s=40 frames=300
 place Placeable_Table_Basic - at -40 -36 ground sit
 place Note_Paper thanks at -40 -36 h=4.2 drop yaw=15
+# (item 636: level ground for it)
+brush flatten at -43.5 -37 r=2.4 s=40 frames=300
 place Loot_ChestLarge strongroom at -43.5 -37 ground sit yaw=0
 place Zone_Trigger camp at -40 -30 y=1.5
 place Creature_Goat goats at -48 -40 ground

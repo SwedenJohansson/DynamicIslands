@@ -100,6 +100,8 @@ for tz -2 -26 -3
 place Block_HorizontalPillar_Wood - at 6.2 $tz ground y=0.05
 place Block_HorizontalPillar_Wood - at 7.8 $tz ground y=0.05
 next
+# (item 636: level ground for it)
+brush flatten at 9 -24 r=2.4 s=40 frames=300
 place TP_Moontown_SealedCrate01 - at 9 -24 ground sit yaw=20
 
 # --- The lookout on four posts: the firework's plans, a view to the north ------------------------------------------

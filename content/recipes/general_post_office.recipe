@@ -192,6 +192,8 @@ place Zone_Trigger archivezone at 4.5 2.5 y=0.8
 place Creature_Rat rats at 6 3.5 y=0.4
 pop
 place Survivor_Cage arvidcage at 6.5 14 ground yaw=270
+# (item 636: level ground for it)
+brush flatten at 6.8 11.2 r=2.4 s=40 frames=300
 place Loot_ChestSmall arvidbag at 6.8 11.2 ground sit yaw=0
 place Claw_ControlBoard claw at 5.5 20.5 ground sit yaw=270
 place Loot_Chest lettercrate at 1.5 21 ground sit yaw=180

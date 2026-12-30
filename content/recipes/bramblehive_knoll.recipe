@@ -43,6 +43,8 @@ next
 brush flatten at 0 0 r=3.8 s=20 frames=40 h=12
 brush flatten from -4 35 to 10 35 r=7 s=20 frames=60 h=2.7
 call dabs 0 30 2.7 0 22 4.5
+# (item 622: the mound reached the relay house floor in one corner)
+brush flatten at 1 34.5 r=6 s=30 frames=250 h=2.5
 call dabs 22 0 4.5 13 0 7
 call dabs 0 -15 7 0 -7 9.5
 call dabs -9 0 9.5 -2.5 0 12 n=6 r=2.2

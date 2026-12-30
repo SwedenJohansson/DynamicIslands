@@ -112,6 +112,8 @@ prop cage tint.amount=0.5
 prop cagegate tint.color=#4a5560
 prop cagegate tint.amount=0.5
 prop cagegate obj.name=cagegate
+# (item 636: level ground for it)
+brush flatten at 40.97 2.19 r=2.4 s=40 frames=300
 place Loot_Crate cagecrate at 40.97 2.19 ground sit yaw=30
 call tzone x=39.97 z=1.69 al=cagezone id=cage r=2 msg="Inside the intake cage. The water that stood here is gone; the floor is slick and full of shells."
 place Note_Paper keeperlog at 39.2 1 ground drop yaw=30

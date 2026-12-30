@@ -91,6 +91,10 @@ place ReefHuts_Pillar3 - at $jx -49.35 h=-5 sy=1.2
 place ReefHuts_Pillar3 - at $jx -50.65 h=-5 sy=1.2
 next
 place Loot_SunkenBarrel sunkbarrel at 113 -53 h=-1.4 drop
+# (item 636: the ground half a metre over the guardhouse floor, the floor lay buried)
+brush flatten from 89 -45 to 89 -39 r=4.6 s=30 frames=250 h=1.88
+brush flatten at 89 -39 r=4.6 s=30 frames=250 h=1.88
+brush flatten at 89 -45 r=4.6 s=30 frames=250 h=1.88
 push at 92 -42 h=2
 call rt_storey f1=RT_WallDoor1 r2=RT_WallWindow1
 place RT_Floor - at 0 4.5 y=3

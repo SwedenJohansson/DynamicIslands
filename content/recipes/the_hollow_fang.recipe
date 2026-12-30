@@ -112,6 +112,8 @@ prop stoneposts tint.color=#8d8474
 # --- Trial 3, the Leap: the chasm, the invisible bridge over it (an invisible ramp, flattened), the lion's head stone
 # at the lip, the bag of sand in a chest, the sand trail that shows the bridge ------------------------------------------
 place Note_Sign leaptablet at 2.6 -12 ground sit yaw=180
+# (item 636: level ground for it)
+brush flatten at -2.6 -12 r=2.4 s=40 frames=300
 place Loot_ChestSmall sandchest at -2.6 -12 ground sit yaw=160
 place TangaroaFounderStatue lionhead at 1.8 -13 ground sit scale=0.32 yaw=200
 place Zone_Trigger leaplip at 0 -11.4 ground

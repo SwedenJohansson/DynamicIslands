@@ -104,6 +104,8 @@ place "Pickup_Landmark_Iron 3" - at 22.5 3.5 ground sit
 place "Box Small" - at 23 6 ground sit
 place "Box Small" - at 23.8 6.8 ground sit
 place Placeable_Cropplot_Medium - at 8 16 ground sit
+# (item 636: level ground for it)
+brush flatten at 11.5 16 r=2.4 s=40 frames=300
 place Placeable_Cropplot_Medium - at 11.5 16 ground sit
 place Placeable_Cropplot_Medium - at 15 16 ground sit
 place Loot_ChestSmall potatobox at 6 18.5 ground sit yaw=90

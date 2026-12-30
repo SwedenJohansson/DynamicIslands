@@ -70,6 +70,8 @@ pop
 # ===== The boat sunk in the bay, her chest by her; puffers =============================================================
 call wreck x=22 z=-64 yaw=50 roll=14 tilt=4 sink=2.8 al=bayboat seed=7791 where=wet
 clear at 25.98 -67.19 r=1.8 all only=Coral
+# (item 636: level ground for it)
+brush flatten at 25.98 -67.19 r=2.4 s=40 frames=300
 place Loot_ChestSmall wreckchest at 25.98 -67.19 ground sit yaw=140
 place Creature_MantisShrimp shrimp at 26 -59 ground y=0.6
 prop shrimp creature.count=1

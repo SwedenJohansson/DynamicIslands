@@ -99,6 +99,8 @@ place Balboa_DecorationPrefabBase_SimpleTent tents at -28 -46 ground sit yaw=210
 brush flatten at -27 -38 r=3.2 s=40 frames=300
 place Balboa_DecorationPrefabBase_SimpleTent tents at -27 -38 ground sit yaw=250
 place campfire_1 - at -31 -42 ground
+# (item 636: level ground for it)
+brush flatten at -26 -43 r=2.4 s=40 frames=300
 place Loot_Chest caravanchest at -26 -43 ground sit yaw=270
 place Note_Book caravanledger at -29 -44.5 ground sit yaw=40
 call ni8air x=-38 z=-38 h=1.5 al=oasisair fog=#c8d8b0 fa=0.08 light=#fff0c0 la=0.15 parts=fireflies r=14

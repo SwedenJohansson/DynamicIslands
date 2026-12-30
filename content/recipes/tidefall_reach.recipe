@@ -94,6 +94,8 @@ call wreck x=-45 z=-62 yaw=60 roll=14 tilt=4 sink=2.8 seed=7875 al=wreckwest
 call wreck x=46 z=-66 yaw=200 roll=-14 tilt=4 sink=2.8 seed=7878 al=wreckeast
 place Loot_SunkenBarrel wreckbarrel at 40 -62 ground
 place RT_PlasticBoat - at 5 -21 h=0.15 yaw=10
+# (item 636: level ground for it)
+brush flatten at -3 -16 r=2.4 s=40 frames=300
 place Note_Sign streetsign at -3 -16 ground yaw=180
 call shallows r=105 deep=5 n=1 seed=7881
 

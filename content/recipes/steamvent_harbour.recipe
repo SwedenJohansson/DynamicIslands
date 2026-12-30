@@ -128,6 +128,8 @@ clear from 0 -22 to 0 -38 r=6
 # --- The quay: the harbour master's notice, bollards, crates ----------------------------------------------------------
 place Zone_Trigger quayzone at 0 -38 ground y=1
 place Note_Sign notice at 3 -35 ground sit yaw=200
+# (item 636: level ground for it)
+brush flatten at -4 -39 r=2.4 s=40 frames=300
 place TP_Moontown_SealedCrate02 - at -4 -39 ground sit yaw=10
 place Reef_Barrel2 - at -3 -36.5 ground sit tilt=308.5 yaw=188.5 roll=188.5
 place Reef_Barrel2 - at 4.5 -40 ground sit tilt=308.5 yaw=188.5 roll=188.5
@@ -226,6 +228,8 @@ pop
 brush flatten from -12 14 to -12 17.5 r=2.5 s=20 frames=150 h=3
 brush smooth from -12 13 to -12 18.5 r=4 s=6 frames=30
 place Placeable_Cropplot_Medium - at -12 14 ground sit
+# (item 636: level ground for it)
+brush flatten at -12 17.5 r=2.4 s=40 frames=300
 place Placeable_Cropplot_Medium - at -12 17.5 ground sit
 call dirt x=-12 z=20 r=4 n=2 seed=12321
 

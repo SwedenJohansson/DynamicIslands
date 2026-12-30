@@ -245,6 +245,8 @@ prop dvan tint.amount=0.5
 brush smooth at -30.5 40 r=3 s=8 frames=60
 clear at -29.5 40.5 r=4.5 body
 # (REACH 11-27 sk6: still 4.2 m short after that, from the same spot (-33.5 38.1) - the chest brought out to it, west of the wreck)
+# (item 636: level ground for it)
+brush flatten at -34.2 39.6 r=2.4 s=40 frames=300
 place Loot_ChestSmall dwreckchest at -34.2 39.6 ground sit yaw=197
 note dwreckchest Wreck's chest | A small chest from the wreck, its lid swollen shut by the salt: line, nails and scrap.
 loot dwreckchest Rope*3;Nail*8;Scrap*3

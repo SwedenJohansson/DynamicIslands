@@ -215,6 +215,8 @@ note dnote Ice survey, sheet 4 | ICE SURVEY, SHEET 4 - E. NORD, ICE PILOT\n\nPre
 place BoatStranded dvan at -13.7 -39.7 ground yaw=57
 prop dvan tint.color=#5a6670
 prop dvan tint.amount=0.5
+# (item 636: level ground for it)
+brush flatten at -17.7 -36.7 r=2.4 s=40 frames=300
 place Loot_ChestSmall dwreckchest at -17.7 -36.7 ground sit yaw=357
 note dwreckchest Driver's box | Under the driver's seat: bolts, glass, a scrap of leather.
 loot dwreckchest Bolt*2;Glass*2;Leather*2

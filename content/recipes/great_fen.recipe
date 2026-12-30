@@ -53,6 +53,9 @@ brush flatten at -85 70 r=16 s=20 frames=300 h=1.5
 brush flatten from -85 70 to -55.14 38.15 r=3 s=20 frames=200 h=1
 brush flatten from -57.88 41.07 to -66.08 49.82 r=6 s=20 frames=200 h=1
 brush flatten at 72 72 r=5.5 s=20 frames=300 h=-7
+# (item 622: the ground a step under the relay houses' floors; the veranda's planks lay in the grass and were left out)
+brush flatten at 43.8 -127.2 r=8.5 s=30 frames=300 h=1.25
+brush flatten at -10 -10 r=8.5 s=30 frames=300 h=1.25
 for a 0 315 45
 brush flatten at {75+6.5*cos($a)} {6+6.5*sin($a)} r=3.5 s=20 frames=300 h=-1.5
 next

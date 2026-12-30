@@ -230,6 +230,8 @@ prop swratB creature.respawn=0
 brush flatten from 46 -17 to 51 -17 r=2 s=20 frames=200 h=5
 # (11-12 w08: a big rock of the island's own stood on the west end of the south plank - cleared off the pit and its planks)
 clear from 44 -17 to 53 -17 r=3.5 only=(?i)boulder|rock|tree|bush
+# (item 636: level ground for it)
+brush flatten at 44 -17.5 r=2.4 s=40 frames=300
 place Note_Sign swpitwarn at 44 -17.5 ground sit yaw=90
 note swpitwarn DANGER - DRAIN PIT | The grate over the storm drain rusted through. There are stakes in the silt under it. Keep to the planks along the rims.\n- Works foreman
 place Block_Floor_Wood - at 46.25 -14.9 ground drop yaw=0

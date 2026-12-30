@@ -128,6 +128,8 @@ prop gateair zone.air=1
 prop gateair zone.message=An air pocket trapped under the gate's lip. Breathe.
 prop gatebub atmo.particles=bubbles
 prop gatebub zone.radius=3
+# (item 636: level ground for it)
+brush flatten at 0.8 -12 r=2.4 s=40 frames=300
 place Loot_Chest basinchest at 0.8 -12 ground sit yaw=270
 
 # --- Lock 2 and the bear's den on the way to lock 3 ---------------------------------------------------------------------

@@ -113,6 +113,8 @@ scatter TP_SnowDrift01 4 at 20 10 r=10 seed=72
 
 # --- In the bay north-west of the village: the snowmobile that went through the ice (3 m down), the third drum by it ---
 place TP_SnowVehicle02 sunksled at -32 52 ground tilt=10 yaw=40
+# (item 636: level ground for it)
+brush flatten at -34 50 r=2.4 s=40 frames=300
 place Loot_Crate cable3 at -34 50 ground yaw=60
 
 # --- RAFT REMADE 10-26 (1-hour pass): the island grows to Raft's size by land added round it (the ridge, the village,

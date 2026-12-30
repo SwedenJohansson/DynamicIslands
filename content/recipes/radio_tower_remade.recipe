@@ -105,6 +105,8 @@ prop cage beh.use=
 prop cage if.use=
 prop cage else.use=
 prop cage on.use=
+# (item 636: level ground for it)
+brush flatten at -13 -33 r=2.4 s=40 frames=300
 place Loot_Chest cagebox at -13 -33 ground sit yaw=30
 
 # --- RAFT REMADE 10-26 (1-hour pass): the rock grows to Raft's size by land added round it (the old rock, tower, dock

@@ -41,6 +41,11 @@ brush flatten from -12 176 to 10 176 r=3 s=20 frames=200 h=1
 brush flatten at -67 100 r=9 s=20 frames=300 h=3
 brush flatten at -78 125 r=14 s=20 frames=300 h=2.5
 brush flatten at -60 145 r=12 s=20 frames=300 h=2.5
+# (item 622: the ground a step under the relay houses' floors; the veranda's planks lay in the grass and were left out)
+brush flatten at 19.8 165.8 r=8.5 s=30 frames=300 h=1.75
+brush flatten at 19.8 150.8 r=8.5 s=30 frames=300 h=1.75
+brush flatten at -67.2 100.8 r=8.5 s=30 frames=300 h=2.75
+brush flatten at -53.2 140.8 r=8.5 s=30 frames=300 h=2.25
 brush flatten from -36 112 to -14 108 r=5 s=20 frames=300 h=4
 brush flatten at -8 106 r=6 s=20 frames=300 h=5
 brush flatten at 2 98 r=10 s=20 frames=300 h=7
