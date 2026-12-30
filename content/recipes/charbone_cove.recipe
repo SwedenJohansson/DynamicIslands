@@ -58,6 +58,8 @@ place Placeable_TikiPole_Complete - at 5 10 ground sit yaw=-130
 place Placeable_SharkTrophy - at -11 -2 ground sit yaw=50
 place Placeable_SharkTrophy - at 3 -2 ground sit yaw=-50
 place Balboa_DecorationPrefabBase_SimpleTent - at -10.5 6 ground sit yaw=90
+# (item 636: level ground for it)
+brush flatten at 2 12.5 r=3.2 s=40 frames=300
 place Balboa_DecorationPrefabBase_SimpleTent - at 2 12.5 ground sit yaw=190
 place UT_DogCage_Medium02 - at -6 12 ground sit yaw=180
 place UT_DogCage_Medium02 - at -2.5 12.5 ground sit yaw=170

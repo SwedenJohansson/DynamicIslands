@@ -206,6 +206,8 @@ call snowfall x=4 z=0 r=55 al=snow
 
 # --- DISCOVERIES 10-24 (optional, no quest needs them): camp + note; BoatStranded + chest; hatch with a chest; buried treasure; viewpoint ---
 place campfire_1 - at 13.7 39.7 ground sit
+# (item 636: level ground for it)
+brush flatten at 16.7 41.7 r=3.2 s=40 frames=300
 place Balboa_DecorationPrefabBase_SimpleTent - at 16.7 41.7 ground sit yaw=297
 place "Box Small" - at 11.7 42.2 ground sit
 place Note_Paper dnote at 11.7 42.2 ground y=1.6 drop yaw=20

@@ -99,7 +99,11 @@ place TP_Selene_Int_Room_Bars tidegate at 0.1 0.5 h=-16.45 sx=1.32
 place Zone_Trigger exit at 4.16 9 h=-14
 
 # ===== The divers' camp on the largest islet (round -9.6 16, 11 m across, its top ~5 m) =================================
+# (item 636: level ground for it)
+brush flatten at -13 20 r=3.2 s=40 frames=300
 place Balboa_DecorationPrefabBase_SimpleTent - at -13 20 ground yaw=150
+# (item 636: level ground for it)
+brush flatten at -6.5 21 r=3.2 s=40 frames=300
 place Balboa_DecorationPrefabBase_SimpleTent - at -6.5 21 ground yaw=200
 # (the chart table's mesh lies 12.6 m off its pivot (x0.6): the pivot north of the camp, the table by the tents)
 place MapTable plan at -9.6 25.05 h=4.9 scale=0.6

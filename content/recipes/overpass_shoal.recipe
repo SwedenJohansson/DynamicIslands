@@ -282,6 +282,8 @@ place Loot_ChestSmall opglove2 at -53 -32 ground sit yaw=200
 place Loot_ChestSmall opglove3 at -74 -14 ground sit yaw=60
 place Loot_ChestSmall opglove4 at -66 -17 ground sit yaw=120
 place Loot_ChestSmall opglove5 at -77 -27 ground sit yaw=250
+# (item 636: level ground for it)
+brush flatten at -46 30 r=2.4 s=40 frames=300
 place Placeable_Table_Basic opbench at -46 30 ground sit yaw=30
 place Placeable_Lantern_Metal - at -44.5 31.5 ground sit
 

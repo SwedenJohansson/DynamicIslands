@@ -109,6 +109,8 @@ zipto domezip 26 42
 
 # --- The meadow: the expedition sign; Oda's camp to the east with her farewell -----------------------------------
 place Note_Sign expedition at 0 31 ground sit yaw=180
+# (item 636: level ground for it)
+brush flatten at 21 36 r=2.4 s=40 frames=300
 place campfire_1 - at 21 36 ground sit
 place Crate_Big_01 - at 25 39 ground sit yaw=30
 place Note_Sign farewell at 22 40.5 ground sit yaw=200

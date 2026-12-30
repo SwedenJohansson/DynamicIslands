@@ -113,6 +113,8 @@ place Balboa_DecorationPrefabBase_Generator - at 21.5 5.4 sit yaw=10
 place Balboa_DecorationPrefabBase_ToxicBarrel - at 23.4 5.5 sit
 place "Balboa_DecorationPrefabBase_Trash Bag 2" - at 16.5 -6 sit
 place Balboa_DecorationPrefabBase_SimpleTent - at 26.5 7.6 sit yaw=200
+# (item 636: level ground for it)
+brush flatten at 21 7.6 r=2.4 s=40 frames=300
 place campfire_1 - at 21 7.6 sit
 # (on the camp's flat: at 22.1 8 it lay on the bank's edge, set down at its low side and its middle under the slope,
 # CIGroundIslands)

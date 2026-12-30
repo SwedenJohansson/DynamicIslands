@@ -61,6 +61,8 @@ brush auto at 0 73 r=16 s=10 frames=25
 clear at 0 73 r=15
 call ab_ruin x=-10 z=74 h=3 yaw=0 w=3 d=2 al=campruin
 call ab_ruin x=7 z=77 h=3 yaw=0 w=2 d=2 al=campruin
+# (item 636: level ground for it)
+brush flatten at -5 79 r=3.2 s=40 frames=300
 place Balboa_DecorationPrefabBase_SimpleTent - at -5 79 ground sit yaw=180
 place campfire_1 - at 3 68 ground sit
 place Crate_Big_01 - at -4.5 69 ground sit yaw=15

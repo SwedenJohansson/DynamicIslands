@@ -98,6 +98,8 @@ place Loot_ChestSmall gunner3 at 16 -53 ground sit yaw=-10
 # --- The flagship Sovereign on the trench's lip (21 m): her snapped mast and flag lying in the sand; the admiral's chest
 place BoatStranded sovereign at 52 -44 ground sit yaw=65 tilt=6 scale=1.5
 place BoatLandmark_Flag - at 44 -38.5 ground rot=0,40,84
+# (item 636: level ground for it)
+brush flatten at 47 -50.5 r=2.4 s=40 frames=300
 place MayorsChest seachest at 47 -50.5 ground sit yaw=200
 # --- The squadron's debris along the wake: masts, planks, crates, barrels, kelp; two barrels to open ------------------
 place FL_Pillar - at -57 -50 h=-8.6 rot=88,20,0 scale=2

@@ -45,6 +45,8 @@ call shelter w=2 d=2 y=0.1
 place Loot_ChestSmall stash at 1.5 2.2 y=0.1 sit yaw=180
 place "Box Small" - at 0.7 0.8 y=0.1 sit
 pop
+# (item 636: level ground for it)
+brush flatten at -9 7 r=2.4 s=40 frames=300
 place campfire_1 - at -9 7 ground sit
 place Reef_Barrel1 - at -15 6 ground sit
 

@@ -28,6 +28,8 @@ clear from -16 -40 to 36 -40 r=12
 # --- The camp on the west islet: three tents, the cook stove, two snowmobiles, crates, the captain's order on its board, a
 # supply box; the command tent's table with the captain's thanks (hidden till she is free) and the crew's pay chest; goats
 # that came with the ship; pines --------------------------------------------------------------------------------------------
+# (item 636: level ground for it)
+brush flatten at -44 -26 r=3.2 s=40 frames=300
 place Balboa_DecorationPrefabBase_SimpleTent - at -44 -26 ground sit yaw=20
 # (item 636: a level spot for the tent)
 brush flatten at -36 -25 r=2.8 s=40 frames=300
@@ -40,6 +42,8 @@ place TP_Moontown_SealedCrate01 - at -34 -30 ground sit yaw=10
 place TP_Moontown_SealedCrate01 - at -34 -31.2 ground sit yaw=-5
 place Note_Board order at -37 -32 ground yaw=90
 place "Box Small" campbox at -38 -27 ground sit yaw=30
+# (item 636: level ground for it)
+brush flatten at -40 -36 r=2.4 s=40 frames=300
 place Placeable_Table_Basic - at -40 -36 ground sit
 place Note_Paper thanks at -40 -36 h=4.2 drop yaw=15
 place Loot_ChestLarge strongroom at -43.5 -37 ground sit yaw=0

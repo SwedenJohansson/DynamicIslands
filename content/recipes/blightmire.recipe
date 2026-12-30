@@ -174,6 +174,8 @@ place TP_CoolingStation_Monitor_Lever bogpump at 47.5 31.5 ground y=1.12 scale=2
 scatter Pickup_Landmark_Flower_Black 6 at 56 40 r=8 seed=11290 free=1.5
 # the burner beacon on the hummock: the fuel lights it, a fire every drowned island can see
 place "Box Big" beacon at -2 -53 ground sit yaw=20
+# (item 636: level ground for it)
+brush flatten at -0.6 -51.6 r=2.4 s=40 frames=300
 place campfire_1 beaconfire at -0.6 -51.6 ground sit
 call ni8cave x=30 z=-70 h=2 yaw=0 al=bmcavecave
 place Loot_ChestSmall bmcavecavebox at 27.5 -65 h=3.6 drop yaw=20

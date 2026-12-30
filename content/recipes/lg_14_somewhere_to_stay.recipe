@@ -1616,6 +1616,7 @@ place Loot_Crate rcpost at 9.8 -35 ground yaw=30 sit
 place Loot_Barrel - at 21 -38 ground yaw=0 sit
 place Loot_Barrel - at 21.6 -36.8 ground yaw=40 sit
 # --- small things to find --------------------------------------------------------------------------------------------------
+brush flatten at -27 -30 r=2.6 s=40 frames=300
 place Placeable_Bed_Hammock hammock at -27 -30 ground yaw=60 sit
 prop hammock beh.use=Lie down for a moment
 prop hammock on.use=heal\nmessage||You look at the sky for a while. Nothing is written on it.
