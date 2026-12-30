@@ -323,6 +323,7 @@ prop sealcache beh.hidden=1
 note sealcache Sealers' cache | The sealers' cache, pushed up out of the floor when the plug came down: what the Network kept for the day it was closed for good.
 loot sealcache TitaniumIngot*3;Battery*2;CopperIngot*2
 prop sealcache loot.refill=0
+prop gate obj.name=gate
 prop gate if.use=signal|hollowgate
 prop gate else.use=message||Barred from inside. The seal valve opens it - if the Spire chose RESTORE.
 # --- DEEP 1-HOUR (10-24): story items, notes and checks
