@@ -54,6 +54,8 @@ brush flatten at 26 98 r=11 s=20 frames=300 h=10
 brush flatten at -30 45 r=5 s=20 frames=300 h=8
 brush flatten at -75 5 r=20 s=20 frames=400 h=-3
 brush flatten at -75 5 r=11 s=20 frames=400 h=-9
+# (the drowned chapel's metal floor lay 5 cm under the sea floor and was left out)
+brush flatten at -75 5 r=8.5 s=30 frames=300 h=-9.2
 brush flatten at -55 12 r=4 s=20 frames=200 h=1
 brush flatten at -63 -14 r=4 s=20 frames=200 h=2
 brush flatten from -40 -50 to -16 -50 r=12 s=20 frames=400 h=40
