@@ -150,6 +150,8 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Fixed: daylight under the walls** (players): the floors on The Rain Engine, The Kite Meadow, Cirrus Silo Farm,
   Thunderhead Array and Rope Bridge Gorge reach the walls now. Star Fort's north barracks no longer stand inside the
   rampart, and a ramp leads out of its powder magazine. Keeper's Light: the rope bridge's last plank had sunk.
+- **Fixed: steep banks at the end of piers and walkways** (players) on seven islands, Tide Farm first: the beach had been
+  dug away under the planks, and nobody got up from the pier.
 - **Fixed: caves you could not walk into** (players): before a cave whose floor lies level with the ground outside, the ground
   was dug down so far that the edge of the cave's floor was too steep to climb (the bunker on Geiger Isle).
 - **Fixed: animals walking in the air** (players): over a snowdrift, an ice shore or a low, wide rock they walked on the box

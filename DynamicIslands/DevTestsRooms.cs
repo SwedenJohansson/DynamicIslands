@@ -280,9 +280,43 @@ namespace DynamicIslands
 					var v = new Vector4(p.x, p.y, p.z, over); l.Add(v);
 					if (over > 0.1f && over < most) covered.Add(new KeyValuePair<Plate, Vector4>(w, v));
 				}
-			var humps = new HashSet<Plate>(); float hump = 0f; string humpAt = "";
-			foreach (KeyValuePair<Plate, Vector4> kv in covered)
+			// (each covered patch by itself: free planks must lie on opposite sides of its middle. Seen from one point alone the two corners
+			// of a pier's end on a beach did as well: Tide Farm's beach was dug away under its pier, 12-30)
+			var patch = new int[covered.Count]; var across = new List<bool>();
+			for (int i = 0; i < covered.Count; i++)
 			{
+				if (patch[i] != 0) continue;
+				var of = new List<int> { i }; patch[i] = across.Count + 1; Vector2 mid = Vector2.zero;
+				for (int n = 0; n < of.Count; n++)
+				{
+					Vector4 a = covered[of[n]].Value; mid += new Vector2(a.x, a.z);
+					for (int j = 0; j < covered.Count; j++)
+					{
+						Vector4 c = covered[j].Value;
+						if (patch[j] == 0 && Mathf.Abs(c.x - a.x) < 0.6f && Mathf.Abs(c.z - a.z) < 0.6f && Mathf.Abs(c.y - a.y) < 0.8f) { patch[j] = across.Count + 1; of.Add(j); }
+					}
+				}
+				mid /= of.Count;
+				var round = new HashSet<int>();
+				foreach (int m in of)
+				{
+					Vector4 a = covered[m].Value;
+					for (int u = -1; u <= 1; u++)
+						for (int v = -1; v <= 1; v++)
+						{
+							List<Vector4> l;
+							if (!cells.TryGetValue(cell(a.x + 2f * u, a.z + 2f * v), out l)) continue;
+							foreach (Vector4 q in l)
+								if (q.w < -0.02f && Mathf.Abs(q.x - a.x) < 1f && Mathf.Abs(q.z - a.z) < 1f && Mathf.Abs(q.y - a.y) < 0.8f) round.Add(Mathf.RoundToInt(Mathf.Atan2(q.z - mid.y, q.x - mid.x) * Mathf.Rad2Deg));
+						}
+				}
+				across.Add(round.Any(f => round.Any(g => Mathf.Abs(Mathf.DeltaAngle(f, g)) > 168f)));
+			}
+			var humps = new HashSet<Plate>(); float hump = 0f; string humpAt = "";
+			for (int at = 0; at < covered.Count; at++)
+			{
+				KeyValuePair<Plate, Vector4> kv = covered[at];
+				if (!across[patch[at] - 1]) continue;
 				if (humps.Contains(kv.Key) && kv.Value.w <= hump) continue;
 				var dirs = new List<float>();
 				for (int i = -1; i <= 1; i++)
