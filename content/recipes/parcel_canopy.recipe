@@ -108,6 +108,8 @@ place ChoppableVines tailvines1 at 23.5 0.5 ground yaw=-55
 place ChoppableVines tailvines2 at 26 -1.5 ground yaw=-55
 place ChoppableVines tailvines3 at 21.5 2.6 ground yaw=-55
 place Loot_Chest cargohold at 28.5 4.5 ground yaw=-55
+# (item 636: level ground for it)
+brush flatten at 14.5 -2 r=2.4 s=40 frames=300
 place "Box Big" - at 14.5 -2 ground yaw=20
 place Balboa_DecorationPrefabBase_RadioDevice planeradio at 14.5 -2 h=13 drop yaw=20
 place Placeable_Lantern_Metal landinglight at 18.5 -6.1 h=16 drop

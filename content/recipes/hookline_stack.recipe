@@ -491,5 +491,8 @@ place TP_Shelf01 - at 71.96 -21.90 h=-15.997 sit yaw=270
 place TP_Shelf02 - at 71.96 -25.68 h=-15.997 sit yaw=270
 place TP_Moontown_TarpCrate01 - at 69.84 -24.42 h=-15.997 sit yaw=90
 # --- end of the furniture
+# (item 636: the bank had come up to 70 cm over the floor in the west half of the sorting office, its open side)
+brush flatten at -1.5 -0.5 r=5 s=40 frames=300 h=1.88
+brush flatten at -1.5 4 r=5 s=40 frames=300 h=1.88
 clearrooms
 save Hookline Stack

@@ -165,6 +165,8 @@ place "Box Small" lookoutbox at 11.8 -5.4 h=9 sit yaw=30
 # --- The wreck of the Gilded Skull on her side in the cove's mouth, the navigator's chart chest by her torn side, a sunken
 # barrel, her planks and a crate on the sand; puffer fish round her ------------------------------------------------------
 place BoatStranded wreck at 0 50 ground yaw=180 roll=-25
+# (item 636: level ground for it)
+brush flatten at 4.6 48 r=2.4 s=40 frames=300
 place "Box Big" navchest at 4.6 48 ground yaw=20
 place Loot_SunkenBarrel rumbarrel at -4.2 46 h=-5 sit drop rot=0,0,0
 place FL_Plank3 - at 3.6 44.6 ground yaw=40

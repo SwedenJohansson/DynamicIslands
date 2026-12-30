@@ -98,6 +98,8 @@ call hatchcache x=10 z=0 r=6 seed=362 alias=gullhatch chest=gullstash items=Rope
 prop gullhatch on.use=hide|\nshow|gullstash\nmessage||The Gull's lazarette hatch, washed up and dug in. Someone stowed their things under it.
 
 # --- The yacht's stern on the reef slope (south-east, 8 to 13 m down): engine, lockers, a container, the safe ------
+# (item 636: a shelf in the steep slope: "sit" took its lowest point, the engine lay 4 m under the sand and the lockers were left out)
+brush flatten at 16 -29.5 r=5.5 s=40 frames=400 h=-8
 place Reef_Container - at 13 -26 sit tilt=12 yaw=40
 place "VG_DecorationPrefabBase_Engine Variant" - at 16.5 -29 sit roll=18 yaw=10
 place "VG_DecorationPrefabBase_Engine_EndPart Variant" - at 18.5 -30.5 sit roll=-30 yaw=100

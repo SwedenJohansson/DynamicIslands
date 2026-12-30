@@ -69,6 +69,8 @@ pop
 # the sandbar: palms, what the sea brought ashore
 place "Pickup_Landmark_Tree_Palm 2" - at -31.2 -21.2
 place "Pickup_Landmark_Tree_Palm 4" - at -21.4 -28.3
+# (item 636: level ground for it)
+brush flatten at -30.4 -28.4 r=2.4 s=40 frames=300
 place "Box Small" - at -30.4 -28.4 yaw=20
 place Reef_Barrel4 - at -29.4 -29.0
 place Reef_Barrel5 - at -32.2 -24.6 tilt=85 yaw=10
@@ -114,6 +116,8 @@ place PropellerBlade - at -23.65 -47.87 ground rot=90,240,0 scale=2.5
 place Reef_Container - at -31.5 -42.5 ground yaw=65
 place Reef_Barrel1 - at -25 -33.5 ground
 place Reef_Barrel3 - at -22.8 -34.6 ground tilt=80 yaw=40
+# (item 636: level ground for it)
+brush flatten at -27.6 -34.2 r=2.4 s=40 frames=300
 place "Box Small" - at -27.6 -34.2 ground yaw=30
 place "VG_DecorationPrefabBase_WoodenBoxes_TallRect Variant" - at -30 -37.5 ground yaw=15
 place Loot_SunkenBarrel - at -29.5 -46 ground

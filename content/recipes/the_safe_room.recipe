@@ -216,8 +216,10 @@ place Zone_Trigger shaftfoot at 1.5 34 y=0.3
 place Zone_Trigger boathouse at 0.5 38 y=1
 
 # --- In the bay below the cliff: the intruders' speedboat on its side, their tool box, scrap spilled round it ----------
+# (item 636: the tool box lay buried in the slope)
+brush flatten at -11 51 r=3.4 s=40 frames=300 h=-4.2
 place RT_PlasticBoat - at -12 52 h=-4.2 sit yaw=60 roll=75
-place "Box Small" thievesbox at -10.4 50.6 h=-4.2 sit yaw=20
+place "Box Small" thievesbox at -10.4 50.6 y=0 yaw=20
 place "Pickup_Landmark_Scrap 1_OceanBottom" - at -13.5 50.4 ground
 place "Pickup_Landmark_Scrap 1_OceanBottom" - at -10.8 53.8 ground
 

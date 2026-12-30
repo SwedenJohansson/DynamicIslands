@@ -192,6 +192,8 @@ place RT_Pillar - at 22 -53 ground sy=0.4
 place TP_Selene_DoorCrankWheel valve3 at 22 -53 ground y=1.25 yaw=90
 place Creature_Rat rats3 at 23.5 -54 ground y=0.3
 call fz_hazard x=22 z=-53 al=miasma3 kind=miasma r=3 dmg=2 safe=suit msg="Gas hisses out round the valve - the pumps' old coolant, rotten. A suit from the cabinet would keep it off."
+# (item 636: level ground for it)
+brush flatten at 30 -44 r=2.4 s=40 frames=300
 place "Box Big" suitbox1 at 30 -44 ground sit yaw=270
 place "Box Big" suitbox2 at 14 -44.5 ground sit yaw=90
 call treasure x=22 z=-46 r=6 n=1 seed=13151

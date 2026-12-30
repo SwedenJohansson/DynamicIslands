@@ -62,6 +62,8 @@ pop
 
 # ===== The north landing: the welcome board, a box ======================================================================
 place Note_Board welcome at 3 37.5 ground yaw=0
+# (item 636: level ground for it)
+brush flatten at 5.5 35 r=2.4 s=40 frames=300
 place "Box Small" landingbox at 5.5 35 ground sit yaw=30
 
 # ===== Palms round the ring =============================================================================================

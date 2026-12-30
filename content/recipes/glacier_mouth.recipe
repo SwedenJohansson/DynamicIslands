@@ -93,6 +93,8 @@ place Balboa_DecorationPrefabBase_SimpleTent - at 4 -14 ground sit yaw=-20
 place Balboa_DecorationPrefabBase_SimpleTent leadertent at 6 4 ground sit yaw=200
 place Loot_Chest leaderchest at 6.8 2.6 ground sit yaw=180
 # (REACH 10-28: the note dropped before the box stood there and ended inside it - the box first now)
+# (item 636: level ground for it)
+brush flatten at -1 -12 r=2.4 s=40 frames=300
 place "Box Big" - at -1 -12 ground sit yaw=30
 place Note_Paper orders at -1 -12 ground y=1.4 drop yaw=30
 # STORY 10-24: Orrin's abandoned sledge (its box and his note) and the Warden's tape by the leader's tent
