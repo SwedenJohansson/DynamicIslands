@@ -226,7 +226,8 @@ clear at -34.5 27.3 r=3
 # (11-08 w02: the shaft first rose to a landing on the hillside - it came up in a 1 m pit wedged between the cliff and
 # the dome's hill, a bare dig slab round it, no way on; now it rises inside, into the descent's long leg)
 # the core room first: a fixed depth (floor = ground 14.38 - 12.88 = 1.5 m)
-dig -21.5,-12.88,3 -21.5,13.8 r=3.0 slope=0 as=rootdeep
+# (12-30: the den's hill raises the ground here to 22.28 m while the island is built, the room came out 8 m too high)
+dig -21.5,-20.78,3 -21.5,13.8 r=3.0 slope=0 as=rootdeep
 # the shaft's foot and the acid cut, level off the room's floor
 dig -21.5,12 -16.6,14 r=1.8 slope=0 as=rootdeep
 dig -21.5,5.5 -27,3.5 r=1.8 slope=0 as=rootdeep

@@ -117,7 +117,8 @@ place Block_Floor_Wood lowered1 at 32.25 0.75 y=5
 place Block_Floor_Wood lowered1 at 33.75 0.75 y=5
 place RT_Wall1 raised1 at 35 -0.75 y=5 yaw=90
 place RT_Wall1 raised1 at 35 -0.75 y=8 yaw=90
-place ReefHuts_Pillar3 - at 35 0.1 y=0 sy=1.04place ReefHuts_Pillar3 - at 35 1.4 y=0 sy=1.04
+place ReefHuts_Pillar3 - at 35 0.1 y=0 sy=1.04
+place ReefHuts_Pillar3 - at 35 1.4 y=0 sy=1.04
 place Zone_Trigger bridge1 at 37 0.75 y=6.5
 pop
 # (2: the Eel Bridge, from Eelmarsh)
@@ -132,7 +133,8 @@ place Block_Floor_Wood lowered2 at 32.25 0.75 y=5
 place Block_Floor_Wood lowered2 at 33.75 0.75 y=5
 place RT_Wall1 raised2 at 35 -0.75 y=5 yaw=90
 place RT_Wall1 raised2 at 35 -0.75 y=8 yaw=90
-place ReefHuts_Pillar3 - at 35 0.1 y=0 sy=1.04place ReefHuts_Pillar3 - at 35 1.4 y=0 sy=1.04
+place ReefHuts_Pillar3 - at 35 0.1 y=0 sy=1.04
+place ReefHuts_Pillar3 - at 35 1.4 y=0 sy=1.04
 place Zone_Trigger bridge2 at 37 0.75 y=6.5
 pop
 # (3: the Wisp Bridge, from Mothwick)
@@ -147,7 +149,8 @@ place Block_Floor_Wood lowered3 at 32.25 0.75 y=5
 place Block_Floor_Wood lowered3 at 33.75 0.75 y=5
 place RT_Wall1 raised3 at 35 -0.75 y=5 yaw=90
 place RT_Wall1 raised3 at 35 -0.75 y=8 yaw=90
-place ReefHuts_Pillar3 - at 35 0.1 y=0 sy=1.04place ReefHuts_Pillar3 - at 35 1.4 y=0 sy=1.04
+place ReefHuts_Pillar3 - at 35 0.1 y=0 sy=1.04
+place ReefHuts_Pillar3 - at 35 1.4 y=0 sy=1.04
 place Zone_Trigger bridge3 at 37 0.75 y=6.5
 pop
 # (4: the Turf Bridge, from Turfholm)
@@ -162,7 +165,8 @@ place Block_Floor_Wood lowered4 at 32.25 0.75 y=5
 place Block_Floor_Wood lowered4 at 33.75 0.75 y=5
 place RT_Wall1 raised4 at 35 -0.75 y=5 yaw=90
 place RT_Wall1 raised4 at 35 -0.75 y=8 yaw=90
-place ReefHuts_Pillar3 - at 35 0.1 y=0 sy=1.04place ReefHuts_Pillar3 - at 35 1.4 y=0 sy=1.04
+place ReefHuts_Pillar3 - at 35 0.1 y=0 sy=1.04
+place ReefHuts_Pillar3 - at 35 1.4 y=0 sy=1.04
 place Zone_Trigger bridge4 at 37 0.75 y=6.5
 pop
 # (5: the Heron Bridge, from Heronsby)
@@ -177,7 +181,8 @@ place Block_Floor_Wood lowered5 at 32.25 0.75 y=5
 place Block_Floor_Wood lowered5 at 33.75 0.75 y=5
 place RT_Wall1 raised5 at 35 -0.75 y=5 yaw=90
 place RT_Wall1 raised5 at 35 -0.75 y=8 yaw=90
-place ReefHuts_Pillar3 - at 35 0.1 y=0 sy=1.04place ReefHuts_Pillar3 - at 35 1.4 y=0 sy=1.04
+place ReefHuts_Pillar3 - at 35 0.1 y=0 sy=1.04
+place ReefHuts_Pillar3 - at 35 1.4 y=0 sy=1.04
 place Zone_Trigger bridge5 at 37 0.75 y=6.5
 pop
 # (6: the Mill Bridge, from Willowbend)
@@ -192,7 +197,8 @@ place Block_Floor_Wood lowered6 at 32.25 0.75 y=5
 place Block_Floor_Wood lowered6 at 33.75 0.75 y=5
 place RT_Wall1 raised6 at 35 -0.75 y=5 yaw=90
 place RT_Wall1 raised6 at 35 -0.75 y=8 yaw=90
-place ReefHuts_Pillar3 - at 35 0.1 y=0 sy=1.04place ReefHuts_Pillar3 - at 35 1.4 y=0 sy=1.04
+place ReefHuts_Pillar3 - at 35 0.1 y=0 sy=1.04
+place ReefHuts_Pillar3 - at 35 1.4 y=0 sy=1.04
 place Zone_Trigger bridge6 at 37 0.75 y=6.5
 pop
 # (7: the Still Bridge, from Stillwater)
@@ -207,7 +213,8 @@ place Block_Floor_Wood lowered7 at 32.25 0.75 y=5
 place Block_Floor_Wood lowered7 at 33.75 0.75 y=5
 place RT_Wall1 raised7 at 35 -0.75 y=5 yaw=90
 place RT_Wall1 raised7 at 35 -0.75 y=8 yaw=90
-place ReefHuts_Pillar3 - at 35 0.1 y=0 sy=1.04place ReefHuts_Pillar3 - at 35 1.4 y=0 sy=1.04
+place ReefHuts_Pillar3 - at 35 0.1 y=0 sy=1.04
+place ReefHuts_Pillar3 - at 35 1.4 y=0 sy=1.04
 place Zone_Trigger bridge7 at 37 0.75 y=6.5
 pop
 
