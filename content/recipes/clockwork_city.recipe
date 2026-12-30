@@ -36,6 +36,10 @@ brush flatten at -3 24 r=9 s=20 frames=300 h=20
 brush flatten at 20 -12 r=7 s=20 frames=300 h=28
 brush flatten at 80 40 r=8 s=20 frames=300 h=24
 brush flatten at 80 46 r=6 s=20 frames=300 h=24
+# (item 636: the platforms' edges rose over the shuttle levers and the dish)
+brush flatten at 6.9 32 r=2.8 s=40 frames=300 h=20
+brush flatten at -13 31.5 r=2.8 s=40 frames=300 h=20
+brush flatten at 24.4 -17.7 r=2.8 s=40 frames=300 h=28
 brush flatten at -28 30 r=6 s=20 frames=300 h=-7
 brush sand at -3 36 r=7 s=20 frames=20
 clear at -45 -50 r=11

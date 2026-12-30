@@ -82,7 +82,9 @@ place CaravanIsland_SmallRock_1 - at 12.8 -18.4 ground yaw=70
 for c 0 3 1
 place SmallBoulder3 - at {7.6+0.5*$c} {-13.6+0.3*$c} ground scale=0.3 yaw={$c*70}
 next
-place "Box Small" knollbox at 8.2 -12.8 ground sit yaw=20
+# (item 636: level ground for it)
+brush flatten at 8.2 -12.8 r=2.4 s=40 frames=300
+place "Box Small" knollbox at 8.2 -12.8 y=0 yaw=20
 
 # ===== The flat islet: the survey tower - four posts stacked four high at a 3 m square, a deck with plank rails, a
 # ladder up its south side on a fifth post; the theodolite; piece III on the rail (hidden until the plate is read); a crate and a box ==
