@@ -16,14 +16,16 @@ namespace DynamicIslands.Editor
 	public class CustomNote : MonoBehaviour, IRaycastable
 	{
 		public string Title = "", Text = "";
+		/// <summary>The fish dish it tells of (note.dish; its recipe is part of the text already).</summary>
+		public FishDishes.Dish Dish;
 
 		/// <summary>Makes a spawned island object readable (its collider for Raft's interaction is added as a child).</summary>
 		public static CustomNote Attach(GameObject go, IDictionary<string, string> props)
 		{
 			GameObject holder = InteractHolder(go);
 			CustomNote note = holder.AddComponent<CustomNote>();
-			note.Title = ObjectProps.Get(props, ObjectProps.NoteTitle, "");
-			note.Text = ObjectProps.Get(props, ObjectProps.NoteText, "");
+			note.Title = FishDishes.NoteTitle(props);
+			note.Text = FishDishes.NoteText(props); note.Dish = FishDishes.OfNote(props);
 			return note;
 		}
 
@@ -215,6 +217,7 @@ namespace DynamicIslands.Editor
 			ModCursor.Take(this);
 			Debug.Log("[CUSTOM ISLANDS] Reading note '" + titleText.text + "'");
 			Told(n);
+			FishDishes.Read(n.Dish);
 			IslandObjectRef r = n.GetComponentInParent<IslandObjectRef>();
 			// Every note read goes into the crew's book (once): a main story island's onto its tab in Raft's notebook
 			// (QuestBook), a side quest's into the journal

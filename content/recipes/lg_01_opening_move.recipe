@@ -1238,6 +1238,10 @@ note freightslip Freight Slip 1 | PIPIT, freight and errands. Skipper: Henny Lun
 place "Box Small" - at -61.04 10.36 h=4.65 yaw=10
 place Note_Paper milo1 at -61.04 10.36 h=5.95 drop yaw=25
 note milo1 Not Lost Property | This one isn't lost. I put it here on purpose.\n\nIt's a town. The mushrooms had nowhere to live except outside.\n\nIt is in the small chest at the end. You can have it if you like it. If you don't like it, please put it back and don't tell anybody.\n\n- M.
+place "Box Small" - at 24 52 ground sit yaw=185
+place Note_Paper dishnote at 24 52 ground y=1.6 drop yaw=200
+note dishnote Paid in Kind: Fish Cakes | To the freight boat, instead of the four coins that I owe you:\n\nThis is what I make when the catch is small. The trick is not to tell anybody how small.\n\n- The one who paints the ladders
+prop dishnote note.dish=FishCakes
 # --- end things to find ---
 # --- the new animals (pets.py) ---
 place Creature_Rabbit petrabbit at -19 -47 ground yaw=40

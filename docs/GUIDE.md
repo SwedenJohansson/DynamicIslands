@@ -116,6 +116,10 @@ First: [Three things you can make](#three-things-you-can-make) (island, world pl
    - [9.7 Spawn to raft: the way out when you are stuck](#97-spawn-to-raft-the-way-out-when-you-are-stuck)
    - [9.8 The chessboard](#98-the-chessboard)
    - [9.9 Rare ores from the sea floor](#99-rare-ores-from-the-sea-floor)
+   - [9.10 Nineteen more fish](#910-nineteen-more-fish)
+   - [9.11 Aquariums](#911-aquariums)
+   - [9.12 Fish dishes](#912-fish-dishes)
+   - [9.13 Water balloons and cream pies](#913-water-balloons-and-cream-pies)
 10. [Settings files](#10-settings-files)
 11. [Console commands](#11-console-commands)
 12. [Limitations: what can't be changed](#12-limitations-what-cant-be-changed)
@@ -373,7 +377,9 @@ The builder of an island can give it much more than land (see [section 5](#5-mak
 - **Buried treasure:** nothing shows above the ground. Raft's **metal detector** beeps as you come near, and three
   digs with the **shovel** bring up the chest. Once dug up it is gone for every player until the regrow days.
 - **A Raft store or a vending machine:** a trading post on an island is a real store (press **E**: Raft's goods for
-  trash cubes and trade coins, and any of Raft's story blueprints you missed). Tangaroa's vending machine sells
+  trash cubes and trade coins, and any of Raft's story blueprints you missed). There, and at Raft's own trading posts on
+  its big islands, you also find **new goods** that Raft doesn't have, find out yourself which, and under **Things you
+  missed** what you have sailed away from without finding it. Tangaroa's vending machine sells
   Tangaroa's plants for its tokens. Both keep their stock with the world, the same for every player
   ([5.3](#53-chests-and-loot)).
 - **Blueprints you left behind come after you:** when you have sailed on from an island and one of its blueprints was
@@ -485,6 +491,8 @@ Tab, Space, Backspace and mouse buttons are passed over). Raft's **Reset Keybind
 
 **What's in it**
 
+- **Three pages:** the buttons **Pages and items**, **Fish records** and **Fish dishes** at the top. The rest of this list is the first one; the fish book is in
+  [9.10](#910-nineteen-more-fish), the ten meals of fish in [9.12](#912-fish-dishes), and both are there in every world. The journal opens on the page you looked at last.
 - **Story items** (top left): keys, map pieces, logs... that the islands' builders made. Each shows its picture and
   name, with **×2**, **×3**... when the crew has more than one. Past eight, the list scrolls (the mouse wheel or its bar). Click one to see its picture and description on the
   paper. They come from chests, trigger zones, quest rewards and island events; a message tells you ("Story item: Old
@@ -1804,7 +1812,7 @@ Ten animals (new; under **NEW** in the browser) can live on the raft: a dog, a c
 a tortoise and a piglet. On an island they are wild and harmless.
 
 1. **Get one.** Catch it with Raft's net launcher, carry it to the raft and put it down, like a goat. Or find one in a **basket** (a chest or a
-   reward): put the basket down on the raft and the animal climbs out. It is tame at once. While you carry it you can give it a name, as Raft does.
+   reward): put the basket down on the raft and the animal climbs out. It is tame at once.
 2. **Let it walk.** It needs no fence and no leash. It walks where there is floor at the height it stands on, and never over the edge, into a
    hole, on stairs or a ladder, so animals on different floors stay there. Take the floor away under one and it drops to the floor below, or steps to
    the nearest floor. Put one down in the water and it climbs back on the raft after a few seconds. At night they sleep, in a bed of their own if they have one.
@@ -1823,9 +1831,15 @@ a tortoise and a piglet. On an island they are wild and harmless.
 
    An animal that slept in its bed is **well rested** the next day: it gets hungry later, brings its things sooner and the young grow faster,
    about a quarter each, and a dog or tortoise helps you a quarter more. Without a bed it sleeps on the floor and misses only that.
+5. **Give it a name.** A tame animal wears Raft's own name tag round its neck, empty at first. Pick the animal up and press the key Raft shows for
+   renaming (**R**, unless you have changed it), as with a clucker, goat or llama; write up to ten letters and press Enter. The name stands on the tag, over the animal when you look
+   at it, and in the messages ("Rex the dog is hungry"). Every player can name them and sees the names, and they are saved with the world.
+   An empty name takes it away again.
 
 **A hungry animal** has a sign with its food over it, gives nothing and has no young. A day later it dies. You are told when it
 gets hungry and again before it dies. No time passes for them while the world is closed.
+What an animal gives or leaves lies on the floor beside it, also when it was in its bed. Build something there, or take
+the floor away, and it is moved to the nearest free floor.
 
 A world with such animals opens without the mod too: chickens stand in their places, and the trays, beds and baskets are gone.
 With the mod back, the chickens are the animals again; trays and beds you must build anew if the world was saved without the mod.
@@ -1877,6 +1891,8 @@ starting Raft:
 *The note editor: the title, the text (Enter starts a new line), and a preview of the paper players will see.*
 
 **A note can unlock a Receiver frequency** (3.4): in the note editor, **Reading it unlocks** picks one of Raft's story islands (Radio Tower .. Utopia). The first time anyone reads the note, that island's frequency is unlocked for every player, exactly as finding Raft's own note there would (the notebook shows the note, the Receiver gets the frequency, the story order and a plan's story chain see it as usual). Any event can do it too: the action **unlock frequency** (`frequency|Vasagatan|`).
+
+**A note can tell a recipe** (next version): **Fish dish** in the object panel's Note group picks one of the ten [fish dishes](#912-fish-dishes). What goes in the pot is written under your own text by itself, so it is always right (a note without text or title gets both: "Recipe: Cod chowder"). In a world with that island the dish stands as "?" in the journal's page Fish dishes until someone reads the note. Such a note is an extra: the pot makes the dish without it too, so a quest should not need it.
 
 ### 5.3 Chests and loot
 
@@ -1977,6 +1993,28 @@ yet (6 trash cubes each, one each), so a missed blueprint can always be had late
 the player already has. Each store keeps its own stock: what is sold is saved with the world and is the same for every
 player (buying together works: a joined player's purchase goes through the host). Put it on the ground (**Ground**), on
 a flat open spot with room in front of the counter. In an island recipe: `store [alias] at x z ground`.
+
+**What the mod adds to every trading post.** Raft's own posts on its big islands and the ones on our islands sell the
+same additions, in the same window, below Raft's goods:
+
+- **New goods**, spread over the three reputation tiers and paid in trash cubes and trade coins. They can only be bought,
+  never crafted. Go and see what there is. (Island makers find them in the item picker, for a chest.)
+- **Things you missed**, under a heading of their own, one of each. A thing that lies on an island of your world is
+  offered once the raft has been there and has sailed on without it, after the same wait as the blue barrels below; so
+  the shop never gives anything away before its island. A thing that lies on no island of your world is offered from
+  the start, once your reputation is high enough. As soon as somebody has it, carries it, keeps it in a storage or has
+  put it on the raft, it is off the list for everyone.
+
+| What can be missed | Tier | Price |
+|---|---|---|
+| Raft's story blueprints left behind on an island (the large backpack, for example) | 2 (our own stores: 1, always) | 6 trash cubes |
+| The blueprints the mod's monsters carry (shell armour, runner boots and so on) | 2 or 3 | 6 trash cubes |
+| Recipes of the [fish dishes](#912-fish-dishes) whose note nobody has read; bought, it is in the journal | 2 | 3 trash cubes |
+| The ten decorations from the caves | 3 | 4 trash cubes and 4 trade coins |
+| Trophies that lie hidden on islands | 3 | 5 trash cubes and 5 trade coins |
+
+Never for sale: keys, quest items, notes, and what is given for finishing an island. The console command
+`TradingPostGoods` lists what is offered now.
 
 **Blueprints left behind (blue barrels).** Every blueprint an island gives comes back if the players miss it: nothing
 has to be set, it works for every island in a world. The raft must have been away from the island (more than 350 m from
@@ -2188,7 +2226,7 @@ Raft's (`Rope`, a cooked food's name; empty = anything made); what was made befo
 
 **Catch fish** asks for a number of fish pulled out with Raft's fishing rod while the step is active, by a player
 fishing within 300 m of the island (from its shore or a raft moored off it). The **▾** lists the fish Raft's rod catches
-(`Raw_Pomfret`, `Raw_Mackerel`...); empty = any fish (not the other things the rod brings up, such as a candle). Fish caught before the step came don't count. The plan checker
+(`Raw_Pomfret`, `Raw_Mackerel`..., and the [new ones](#910-nineteen-more-fish), `DI_Raw_Cod`...); empty = any fish (not the other things the rod brings up, such as a candle). Fish caught before the step came don't count. The plan checker
 warns when the item is not one of the rod's fish.
 
 **Gather / harvest** asks for a number of one of Raft's items that came into a player's inventory on the island while
@@ -4903,7 +4941,7 @@ needs one. Take one down and it keeps what it had.
 |---|---|---|---|
 | Emerald | **Treasure compass** | in the hand, its needle points to the nearest chest nobody has opened, up to 60 m away | 10 minutes of pointing |
 | | **Homing beacon** | a green light up into the sky, seen from far away | 10 days an emerald |
-| | **Emerald lure** | keep it with you: fishing brings rare fish much more often | 10 catches |
+| | **Emerald lure** | keep it with you: fishing brings Raft's big fish much more often | 10 catches |
 | | **Emerald window** | a wall with green glass | for good |
 | Moonstone | **Moon lamp** | lights up by itself at night | 20 nights a moonstone |
 | | **Moon flare** (3) | throw it into the water: it sinks and lights up the sea floor | 3 minutes |
@@ -4941,7 +4979,7 @@ comes from, and they wear out like every tool.
 | | **Pearl air tank** | your air lasts more than twice as long as with an oxygen bottle | 2 times an oxygen bottle |
 | Moonstone | **Moonstone head light** | a far, pale blue light without a battery; wears out only at night | 3 times a head light |
 | | **Moonstone shovel** | while you hold it, treasure buried within 10 m glows through the ground | 2 times a shovel |
-| Emerald | **Emerald fishing rod** | fish bite sooner and rare ones come more often; an emerald lure adds to it | 2 times a metal rod |
+| Emerald | **Emerald fishing rod** | fish bite sooner and Raft's big ones come more often; an emerald lure adds to it | 2 times a metal rod |
 | | **Emerald detector** | beeps twice as often and, within 25 m, says what is buried and how far away | 2 times a metal detector |
 | Amber | **Amber shears** | every second time you get one more wool | 2 times shears |
 | | **Amber net launcher** | shoots its net much further and is ready again sooner | 2 times a net launcher |
@@ -4952,6 +4990,132 @@ comes from, and they wear out like every tool.
 - **Island makers:** click a lump of ore, sand, clay, stone or scrap in the editor and choose under **Rare ore** what it is in a world: *by chance* (the default),
   one ore always, or *never*. As soon as one lump of an island is chosen by you, the others there stay what they are. *None on this island* (on any one lump) keeps the whole island free of chance finds, for the first islands of a storyline. In a recipe it is `prop <alias> ore=emerald`
   (`moonstone`, `obsidian`, `stariron`, `amber`, `none`). The ores and everything made of them can also lie in chests ([5.3](#53-chests-and-loot)).
+
+### 9.10 Nineteen more fish
+
+Raft's fishing rod brings up six kinds of fish. With the mod there are nineteen more, in every world: ten common ones, four large ones, and five that are rarer and better the
+rarer they are. You catch them with any of Raft's rods, without bait, and they work as Raft's own fish do: eat them raw if you must, grill them for much more.
+
+| Fish | Of the fish you pull up | Grilled | Raw | Likes |
+|---|---|---|---|---|
+| **Moonfish** | 0.1 % (1 in 1000) | 3 bites of 65, each with 40 extra on top and 15 thirst quenched | 25 | Night |
+| **Swordfish** | 1.5 % | 3 bites of 42, each with 5 extra on top | 22 | Night |
+| **Bluefin tuna** | 2 % | 3 bites of 50, each with 10 extra on top | 22 | Storms |
+| **Grouper** | 3.5 % | 3 bites of 35 | 20 | Near islands |
+| **Mahi-mahi** | 3.5 % | 3 bites of 32 | 20 | The open sea |
+| **Barracuda** | 3 % | 3 bites of 30 | 20 | Dawn and dusk |
+| **Red lionfish** | 3 % | 2 bites of 50 | 17 | Near islands |
+| **Parrotfish** | 3.5 % | 45 | 16 | Near islands |
+| **Zebra perch** | 4 % | 40 | 15 | |
+| **Cod**, **Red snapper**, **Sea bass** | 3.5 % each | 34, 33, 32 | 15 | Cod: rain and big waves |
+| **Haddock**, **Flounder** | 3.5 % each | 30, 28 | 14 | Haddock: rain and big waves. Flounder: near islands |
+| **Garfish**, **Mullet** | 3.5 % each | 26, 25 | 13 | Garfish: dawn and dusk |
+| **Butterfish**, **Sardine**, **Anchovy** | 3.5 % each | 23, 21, 18 | 12, 12, 11 | Sardine and anchovy: the open sea |
+
+The numbers are hunger. Raft's own, to compare: herring and pomfret 20, mackerel and tilapia 35, salmon and catfish 3 bites of 30. Raw fish makes you thirsty, as in Raft.
+The other 41 % of the fish are Raft's own.
+
+**When they bite.** The percentages are the average over a voyage. A fish that likes something bites two and a half times as often then, and less often the rest of the
+time, so that in the end you catch about as many of it:
+
+| Likes | When | Then | Else |
+|---|---|---|---|
+| Night | 20:00 to 4:00 on Raft's clock, a third of the time | x 2.5 | x 0.25 |
+| Storms | Raft's rain and rough snow, and the storms of the world options, about a sixth of the time | x 2.5 | x 0.7 |
+| Near islands | The raft lies at an island, or within about 80 m of its land | x 2.5 | x 0.35 |
+| Dawn and dusk | 3:00 to 6:00 and 18:00 to 21:00 | x 2.5 | x 0.5 |
+| Rain and big waves | Rain, storms, big waves and fog, a third of the time | x 2 | x 0.45 |
+| The open sea | No island near | x 1.3 | x 0.3 |
+
+So a moonfish is one fish in 400 at night and one in 4000 by day. However much they all like it, at least a fifth of the fish stay Raft's own.
+
+- **Grills:** the large ones (tuna, swordfish, grouper, mahi-mahi, barracuda and moonfish) take three places on one of the larger grills, as Raft's salmon does; all the others fit on the simple grill too.
+- **More uses:** in a cooking pot a small one (sardine, anchovy, butterfish, zebra perch) stands for a herring, a large one for a salmon, and the rest for a mackerel.
+  There are ten meals of their own too ([9.12](#912-fish-dishes)).
+  The biofuel extractor takes them raw, they hang on Raft's small and medium trophy boards, and the animals on your raft eat them.
+- **Better rods and the emerald lure** find more of Raft's best fish; a new fish then only takes the place of one that is no better than itself. The chance of a moonfish or a tuna stays the same with every rod.
+- **With bait** on the hook only Raft's trophy fish bite, as before.
+- **Quests:** a step *Catch fish* counts the new ones too, and its list has them. While a quest near you asks for one of Raft's own fish, that one is never swapped for a new one.
+
+**Fish records**
+
+Every fish you pull up with the rod, Raft's six and the nineteen new ones, has a weight: a sardine up to 0.2 kg, a cod up to 45 kg, a bluefin tuna from 60 to 450 kg, a swordfish up to 500 kg. Most are
+small, the big ones are rare. A message tells you the weight ("Cod, 3.2 kg"), the first of a kind ("First cod: 3.2 kg"), and when you beat your own biggest ("New record!").
+
+The journal (**J**) has a page **Fish records** with all 25 kinds: what each likes, how many you have caught, your biggest, and the biggest of this world with the name of who
+caught it and the day. A kind nobody has caught yet is a dark shape. Beside it stand the world's players: how many of the 25 kinds each has caught, how many fish, and how many of
+the world's records they hold.
+
+- **Together:** each player has their own row. When someone beats the biggest of a kind in the world, everyone gets a line with the name and the weight.
+- **Kept with the world:** the records are saved when Raft saves, stay when a friend leaves and comes back, and go along when another player hosts the world next time.
+- Only fish from the rod count. The weight isn't kept on the fish in your bag: a big one feeds you no more than a small one.
+
+### 9.11 Aquariums
+
+Fish you have caught can swim on your raft. Three tanks stand in Raft's crafting menu with the decorations, in every world and from the start:
+
+| Tank | Costs | Room | Which fish |
+|---|---|---|---|
+| **Fish bowl** | 4 glass, 1 metal ingot, 2 plastic, 1 sand | 2 places | The smallest: herring, pomfret, zebra perch, sardine, anchovy, butterfish |
+| **Aquarium** | 8 glass, 3 metal ingots, 4 planks, 4 bolts, 2 sand | 5 places | Every fish that takes one place on a grill |
+| **Large aquarium** | 16 glass, 6 metal ingots, 8 planks, 8 bolts, 1 circuit board, 4 sand | 10 places | All of them. The big ones take more room: salmon, catfish and grouper 2 places, bluefin tuna, moonfish, mahi-mahi, barracuda and swordfish 3 |
+
+The bowl and the aquarium stand on a floor, a table or a shelf, the large one only on a floor.
+
+- **Put a fish in:** hold a raw fish, look at the tank and press **E**. That very kind swims inside, each in its own way: small ones are quick, big ones calm, and now and
+  then one rests. Big fish are shown smaller than life, so they have room to turn.
+- **Take one out:** look at a fish with something else in your hand and press **E**. You get it back raw, as fresh as it went in, ready for the grill. If you look at none of them,
+  the last one you put in comes out.
+- **The tank tells you** how many of its places are taken, and why a fish can't go in: too full, or too small for that kind.
+- **Feeding is up to you.** Fish in a tank never die and never go bad. Hold berries, another fruit, a vegetable or a mushroom and press **E**: they come up and eat. They are full for
+  about half a day.
+- **Young ones:** if two grown fish of one kind have been fed for two days in all and there is a free place, a young one is born. It grows up in two days, and only then can it be
+  taken out. Tuna, moonfish and swordfish have no young in a tank. The rod is still the quicker way to a meal.
+- **At night** the tanks glow softly, enough to use them as lamps.
+- **Take the tank down** with the axe and all its fish are in your bag, the young ones too (what doesn't fit lies beside you). If a shark or a storm takes the floor away, the fish lie on the raft.
+- **With friends:** everybody sees the same fish and may feed them, put some in and take some out. When two reach for the same fish, one of you gets it. It is all kept with the world.
+
+### 9.12 Fish dishes
+
+Ten meals of the new fish for Raft's cooking pot, in every world and from the start. They work as Raft's own: put four things in a pot (the small one, or any larger one), light it, and take the
+meal out with a **clay bowl** in your hand. What you put in where makes no difference.
+
+| Dish | In the pot | Seconds | Hunger + bonus | Thirst | Portions |
+|---|---|---|---|---|---|
+| **Fish cakes** | 2 of sardine, anchovy, butterfish, zebra perch; potato; egg | 60 | 40 + 50 | - | 1 |
+| **Cod chowder** | 2 of cod, haddock; 2 potatoes | 60 | 45 + 50 | - | 1 |
+| **Snapper soup** | 2 of red snapper, parrotfish; beet; cave mushroom | 90 | 45 + 60 | - | 1 |
+| **Garfish salad** | 2 of garfish, mullet; silver algae; mango or pineapple | 60 | 40 + 50 | 10 | 1 |
+| **Fried flounder** | 2 of flounder, sea bass; cave mushroom; egg | 90 | 50 + 60 | - | 1 |
+| **Grouper pie** | grouper; potato; egg; cave mushroom | 90 | 60 + 70 | - | 1 |
+| **Coconut mahi-mahi** | mahi-mahi; coconut; mango or pineapple; potato or beet | 90 | 55 + 65 | 10 | 1 |
+| **Fisherman's stew** | barracuda or red lionfish; potato or beet; cave mushroom; silver algae | 90 | 50 + 70 | - | 1 |
+| **Captain's steak** | bluefin tuna or swordfish; potato; mango or pineapple; red berries | 120 | 55 + 65 | 5 | 2 |
+| **Moonfish feast** | moonfish; mango or pineapple; egg; red berries | 120 | 70 + 85 | 20 | 3 |
+
+- **The bonus** is Raft's own, as after its soups and meals (a simple fish stew gives 40 + 45, a shark dinner 45 + 70, a BBQ 65 + 75): it is used up first, and as long as it lasts you don't get hungry.
+  There are no other effects.
+- **Portions:** a steak feeds two and a feast three. Each portion takes one clay bowl.
+- **Raft's own recipes stay as they are**, with its fish and with the new ones in their place. Only exactly these four things make one of these dishes.
+
+**Fish dishes in the journal.** The third page of the journal (**J**) shows the ten with their picture, what goes in and what they give. In a world whose islands have **recipe notes**, the dishes of those notes
+stand there as "?" at first ("Find its recipe on an island."). When anyone reads the note, or cooks the dish without it, everybody in the world knows it from then on; that is saved with the world, and a friend who
+joins later knows it too. The pot never asks: it makes every dish whether the page shows it or not, as it does with Raft's own recipes. To put such notes on your islands, see [5.2](#52-notes-and-signs).
+
+### 9.13 Water balloons and cream pies
+
+Two things to throw at each other, in every world and known from the start: Raft's crafting menu > **Tools**, the row **To throw**. They hurt nobody and break nothing.
+
+| | Costs | Makes | |
+|---|---|---|---|
+| **Water balloon** | 3 plastic, 1 seaweed | 6 | Red, blue or yellow, by chance |
+| **Cream pie** | 1 egg, 1 coconut, 1 scrap | 3 | Not for eating |
+
+- **Throw:** take one in your hand, hold the **use button** (left mouse button) and let go. The longer you hold it, the farther it flies; the ring in the middle of the screen shows how far. A pie is heavier than a balloon.
+- **Hit a friend** and he gets a small push, never any damage. A balloon leaves him dripping, with drops on his screen for three seconds. A pie leaves cream on his face for ten seconds, for everybody to see, and some round the edges of his own screen; he can still see where he is going.
+- **The push is only a shove.** Many hits in a row hardly push harder than one. Close to the edge it may still be enough for a bath, but a fall after it doesn't hurt. Whoever sits, sleeps, climbs, steers or has a window open stays where he is.
+- **Everything else** only gets wet or creamy for some seconds. Animals don't mind. A balloon that bursts on a **crop plot** waters it.
+- You can't throw under water.
 
 ---
 
@@ -5122,6 +5286,7 @@ Press **F10** for RML's console.
 | `RogueShark` / `RogueShark spawn` / `RogueShark giant` | World | The rogue shark (option Rogue shark): alive or not, giant or not, and the day before which none comes / one now, or a giant one now (host) |
 | `Barrels` / `Barrels roll <index> [<to>]` | World | The barrels in the sea now and which are silver or golden (option Silver & golden barrels) / what the barrel with that index is in this world (with `<to>`: the silver and golden ones in the range) |
 | `Chess` | World | The chessboards on the raft and the games kept on them |
+| `TradingPostGoods` | World | Which missed things the trading posts offer now, and which were found |
 | `BlueprintBarrels` | World (host) | The blueprints left behind on islands the players have been to, and the blue barrels in the sea that carry one |
 | `StormSeas` / `StormSeas break` | World | The weather now, the raft's rocking, the storms counted, the floors broken and the edge foundations (option Storm seas) / (host, for tests) break an edge floor now |
 | `StormDays` / `StormDays roll <from> <to>` | World | Whether today is a storm day, the next one, the weather and the shark's factor (option Storm days) / the storm days between two days |

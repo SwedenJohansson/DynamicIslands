@@ -62,7 +62,7 @@ namespace DynamicIslands.Editor
 				Look l = (soon.Count > 0 ? soon : queue).Dequeue(); if (l.Begun) continue; l.Begun = true; string name = l.Name; var files = new byte[4][]; string[] ends = { ".mon", "_c.jpg", "_n.jpg", "_m.jpg" };
 				for (int i = 0; i < files.Length; i++) { int n = i; Timed(name + ends[n] + " read", () => files[n] = RaftIslands.ModFile(Folder + "/" + name + ends[n])); yield return null; }
 				if (files.Any(f => f == null || f.Length == 0)) { l.Failed = true; Debug.LogError("[CUSTOM ISLANDS] " + name + " has no model in the mod"); continue; }
-				MonsterKind of = MonsterKinds.All.FirstOrDefault(k => k.Name == name); bool glass = (name.StartsWith("Trophy", StringComparison.Ordinal) || name.StartsWith("Decor", StringComparison.Ordinal) || name.StartsWith("Up", StringComparison.Ordinal)) && name.EndsWith("Clear", StringComparison.Ordinal), ghostly = (glass || (of != null && of.Ghostly)) && SystemInfo.SupportsTextureFormat(TextureFormat.DXT5);
+				MonsterKind of = MonsterKinds.All.FirstOrDefault(k => k.Name == name); bool glass = (name.StartsWith("Trophy", StringComparison.Ordinal) || name.StartsWith("Decor", StringComparison.Ordinal) || name.StartsWith("Up", StringComparison.Ordinal) || name.StartsWith("Aqua", StringComparison.Ordinal) || name.StartsWith("Shop", StringComparison.Ordinal)) && name.EndsWith("Clear", StringComparison.Ordinal), ghostly = (glass || (of != null && of.Ghostly)) && SystemInfo.SupportsTextureFormat(TextureFormat.DXT5);
 				Worked w = null; Exception wrong = null; bool done = false;
 				float from = Time.realtimeSinceStartup; ThreadPool.QueueUserWorkItem(_ => { try { w = Work(files, ghostly); } catch (Exception e) { wrong = e; } done = true; });
 				while (!done) yield return null;

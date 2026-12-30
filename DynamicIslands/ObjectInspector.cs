@@ -478,6 +478,11 @@ namespace DynamicIslands.Editor
 			Text pt = UIKit.Label(g, preview, 12, UIKit.TextColor, TextAnchor.UpperLeft, FontStyle.Normal, "Preview");
 			pt.verticalOverflow = VerticalWrapMode.Truncate;
 			UIKit.Size(pt.gameObject, -1, 48);
+			RectTransform dish = UIKit.Row(g, UIKit.RowHeight, 4f);
+			UIKit.Size(UIKit.Label(dish, "Fish dish", 12, UIKit.TextMuted).gameObject, 70);
+			FishDishes.Dish tells = FishDishes.OfNote(p);
+			DropList.Make(dish, "Drop_NoteDish", FishDishes.Options(), tells != null ? tells.Name : "", v => Set(target, ObjectProps.NoteDish, v, ""), 150,
+				"The note tells how to cook one of the fish dishes: its recipe is added under your text, and whoever reads it makes the dish known to all players of the world (the journal's page Fish dishes)");
 			RectTransform row = UIKit.Row(g, UIKit.RowHeight, 4f);
 			Button edit = UIKit.Button(row, "Edit note...", () => NoteEditorWindow.Open(target), "Write the note's text in a big window, with a preview");
 			UIKit.SetActive(edit, true);
@@ -485,7 +490,7 @@ namespace DynamicIslands.Editor
 				UIKit.Button(row, "Remove", () =>
 				{
 					Dictionary<string, string> np = ObjectProps.With(target.Props, ObjectProps.NoteTitle, null);
-					PropsCommand.Change(target, ObjectProps.With(np, ObjectProps.NoteText, null));
+					PropsCommand.Change(target, ObjectProps.With(ObjectProps.With(np, ObjectProps.NoteText, null), ObjectProps.NoteDish, null));
 					Refresh();
 				}, "This object is no longer readable", 80);
 		}

@@ -20,6 +20,8 @@ namespace DynamicIslands.Editor
 		public const string CreatureCount = "creature.count", CreatureHealth = "creature.health", CreatureDamage = "creature.damage",
 			CreatureSpeed = "creature.speed", CreatureSize = "creature.size", CreatureRespawn = "creature.respawn";
 		public const string NoteTitle = "note.title", NoteText = "note.text";
+		/// <summary>A note that tells of one of the ten fish dishes (FishDishes.All: its Name, e.g. CodChowder): its recipe is added under the text, and reading it makes the dish known in the world.</summary>
+		public const string NoteDish = "note.dish";
 		public const string TintColor = "tint.color", TintAmount = "tint.amount";
 		/// <summary>"rock": the object's rock textures swapped for Raft's brown island rock (the cave tool's tunnels, whose
 		/// icy rock shader has no colour to tint). "paint" / "glow": one plain painted / shining surface in the tint colour (PaintSkin).</summary>
@@ -123,7 +125,7 @@ namespace DynamicIslands.Editor
 
 		public static bool IsNote(string name, IDictionary<string, string> props)
 		{
-			return ContentCatalog.IsNoteObject(name) || (props != null && (props.ContainsKey(NoteTitle) || props.ContainsKey(NoteText)));
+			return ContentCatalog.IsNoteObject(name) || (props != null && (props.ContainsKey(NoteTitle) || props.ContainsKey(NoteText) || props.ContainsKey(NoteDish)));
 		}
 
 		#region Typed access

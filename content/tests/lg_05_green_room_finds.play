@@ -10,4 +10,8 @@ wait 3
 expect item DI_DecorFossil 1
 read Freight Slip 5
 read Older than My Aunt
+read Paid in Kind: Garfish Salad
+expect page Freight Slip 5
+expect page Older than My Aunt
+expect page Paid in Kind: Garfish Salad
 expect step 0

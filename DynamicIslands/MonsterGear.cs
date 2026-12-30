@@ -212,7 +212,7 @@ namespace DynamicIslands.Editor
 			return m == null || ItemManager.GetItemByName(m.Blueprint) == null || BlueprintSteps.Has(m.Blueprint) || Shown(m.Blueprint) ? null : m.Blueprint;
 		}
 		/// <summary>Whether the research table shows all this blueprint teaches already.</summary>
-		static bool Shown(string blueprint)
+		internal static bool Shown(string blueprint)
 		{
 			Inventory_ResearchTable t = ComponentManager<Inventory_ResearchTable>.Value; Item_Base i = ItemManager.GetItemByName(blueprint);
 			return t != null && i != null && t.GetMenuItems() != null && t.GetMenuItems().Count > 0 && !t.CanResearchBlueprint(i);

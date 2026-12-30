@@ -545,6 +545,10 @@ namespace DynamicIslands.Editor
 			public Dictionary<string, string> EventPageTexts;
 			/// <summary>The story items its checks and survivor cages need (T8 guard, StoryNeeds).</summary>
 			public List<StoryNeeds.Need> Needs;
+			/// <summary>The fish dishes its notes tell of (note.dish).</summary>
+			public List<string> Dishes;
+			/// <summary>The trophies, cave decorations and creatures on it (what a trading post offers of it later: ShopGoods).</summary>
+			public List<string> Finds;
 		}
 
 		static readonly Dictionary<string, Info> cache = new Dictionary<string, Info>(StringComparer.OrdinalIgnoreCase);
@@ -566,7 +570,7 @@ namespace DynamicIslands.Editor
 				.SelectMany(kv => ObjAction.ParseLines(kv.Value)).Where(a => a.Verb == "signal" && a.Arg.Trim().Length > 0)
 				.Select(a => a.Arg.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
 			info.Notes = NotesIn(f);
-			info.NoteTexts = info.Notes.ToDictionary(i => i, i => new KeyValuePair<string, string>(ObjectProps.Get(f.Objects[i].Props, ObjectProps.NoteTitle).Trim(), ObjectProps.Get(f.Objects[i].Props, ObjectProps.NoteText).Trim()));
+			info.NoteTexts = info.Notes.ToDictionary(i => i, i => new KeyValuePair<string, string>(FishDishes.NoteTitle(f.Objects[i].Props).Trim(), FishDishes.NoteText(f.Objects[i].Props).Trim()));
 			info.EventPages = EventPagesIn(f);
 			// (and what those pages say: the quest book's preview shows them)
 			Func<int, IDictionary<string, string>, IEnumerable<KeyValuePair<string, string>>> journalText = (i, p) => p == null ? Enumerable.Empty<KeyValuePair<string, string>>() : p
@@ -577,6 +581,8 @@ namespace DynamicIslands.Editor
 			foreach (KeyValuePair<string, string> kv in Enumerable.Range(0, f.Objects.Count).SelectMany(i => journalText(i, f.Objects[i].Props)).Concat(journalText(Behaviours.IslandIndex, f.Props)))
 				if (!info.EventPageTexts.ContainsKey(kv.Key)) info.EventPageTexts[kv.Key] = kv.Value;
 			info.Needs = StoryNeeds.FromFile(f);
+			info.Dishes = FishDishes.In(f);
+			info.Finds = ShopGoods.In(f);
 			return info;
 		}
 
@@ -642,7 +648,7 @@ namespace DynamicIslands.Editor
 		/// <summary>An island's notes with a text, by object number.</summary>
 		static List<int> NotesIn(IslandFile f)
 		{
-			return Enumerable.Range(0, f.Objects.Count).Where(i => ObjectProps.IsNote(f.Objects[i].Name, f.Objects[i].Props) && ObjectProps.Get(f.Objects[i].Props, ObjectProps.NoteText).Trim().Length > 0).ToList();
+			return Enumerable.Range(0, f.Objects.Count).Where(i => ObjectProps.IsNote(f.Objects[i].Name, f.Objects[i].Props) && FishDishes.NoteText(f.Objects[i].Props).Trim().Length > 0).ToList();
 		}
 
 		/// <summary>The journal pages an island's events write ("object number:title").</summary>
@@ -1304,6 +1310,10 @@ namespace DynamicIslands.Editor
 
 		/// <summary>The island's notes' titles and texts by object number (empty if the file is missing).</summary>
 		public static Dictionary<int, KeyValuePair<string, string>> NoteTextsOf(string name) { Info i = Get(name); return i != null && i.NoteTexts != null ? i.NoteTexts : new Dictionary<int, KeyValuePair<string, string>>(); }
+
+		/// <summary>The fish dishes the island's notes tell of (empty if none or the file is missing).</summary>
+		internal static List<string> FindsOf(string name) { Info i = Get(name); return i != null && i.Finds != null ? i.Finds : new List<string>(); }
+		internal static List<string> DishesOf(string name) { Info i = Get(name); return i != null && i.Dishes != null ? i.Dishes : new List<string>(); }
 
 		/// <summary>The quest of a saved island (an empty one if the file is missing).</summary>
 		public static IslandQuest QuestOfFile(string name) { return IslandQuest.From(Props(name)); }

@@ -176,7 +176,8 @@ namespace DynamicIslands.Editor
 				if (to.magnitude >= near || s.Looks != Vector3.zero && Vector3.Angle(Flat(s.Looks), to) > Turned) continue;
 				near = to.magnitude; best = b;
 			}
-			return best;
+			// (a board of three in a row that is nearer is the one they play on)
+			return best != null && ThreeGames.Nearer(s, near) ? null : best;
 		}
 
 		/// <summary>How far round the board two players sit from each other (180 = opposite).</summary>

@@ -151,6 +151,7 @@ expect message isn't whole
 | `expect stand <x> <z> h=<h> [below=<m>]` | What is at the point is within 0.6 m of h above `Position.y`. |
 | `expect spinsown <name>` | The object turns about its own up axis. |
 | `expect chain <rule\|Raft story island> [done\|unlocked\|locked]` | Its place in the story chain (default `done`), allowing up to 15 s. |
+| `expect page <title>` | The note read is in the crew's book: Raft's notebook on a main story island, the journal else. |
 | `expect quests <n> [sidetrips]` | The journal's quest count: the plan's story islands with `n` done, allowing up to 15 s; `sidetrips` also checks the plan's other islands are counted before they come. |
 
 ## Pass and fail in the log

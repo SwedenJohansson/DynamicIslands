@@ -6,11 +6,11 @@ expect step 0
 kill Dusk moth
 kill Rat
 # eastway
-walk 14 42 to 19 47 to 19.5 53.5 to 14 59.2
-walk 14 59.2 to 19.5 53.5 to 19 47 to 14 42
+walk 14 42 to 19 47 to 19.5 53.5 to 14 59.2 below=6.7
+walk 14 59.2 to 19.5 53.5 to 19 47 to 14 42 below=6.7
 # backway
-walk 1 50 to 1 56 to 1.25 58
-walk 1.25 58 to 1 56 to 1 50
+walk 1 50 to 1 56 to 1.25 58 below=6.7
+walk 1.25 58 to 1 56 to 1 50 below=6.7
 run CIClearInventory
 wait 1
 openat 1.6 59.5
@@ -19,4 +19,7 @@ expect item DI_DecorDrip 1
 read Freight Slip 3
 read Drip
 read Where I Go to Be Angry
+expect page Freight Slip 3
+expect page Drip
+expect page Where I Go to Be Angry
 expect step 0

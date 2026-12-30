@@ -4,4 +4,7 @@ offset -0.1416 -1.6398
 hour 10
 expect step 0
 read Freight Slip 6
+read Paid in Kind: Grouper Pie
+expect page Freight Slip 6
+expect page Paid in Kind: Grouper Pie
 expect step 0

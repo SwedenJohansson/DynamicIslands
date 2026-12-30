@@ -4530,6 +4530,11 @@ push at 0 12 h=9 yaw=0
 place "Pickup_Landmark_Scrap 2_Land" - at 1.2 4.5 y=3.80 drop yaw=8
 pop
 # --- end house piles ---
+# --- the trading post (stores.py) ---
+brush flatten at 15 -43 r=5 s=40 frames=300
+clear at 15 -43 r=4.5
+store tradepost at 15 -43 y=0 yaw=180
+# --- end trading post ---
 # edge trees
 clear at -0.78 -67.39 r=1.5 all only=BigBoulder2_Low
 save The First Square

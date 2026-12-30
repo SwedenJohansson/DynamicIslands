@@ -4,4 +4,7 @@ offset -2.0467 0.4453
 hour 10
 expect step 0
 read Freight Slip 4
+read Paid in Kind: Fried Flounder
+expect page Freight Slip 4
+expect page Paid in Kind: Fried Flounder
 expect step 0

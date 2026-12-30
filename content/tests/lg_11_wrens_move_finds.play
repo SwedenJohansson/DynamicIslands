@@ -6,11 +6,11 @@ expect step 0
 kill Cave crawler
 kill Hyena
 # ashloop
-walk -5 80.4 to 6 81 to 12 74 to 5 67.5 to -6 67 to -10.4 74.5
-walk -10.4 74.5 to -6 67 to 5 67.5 to 12 74 to 6 81 to -5 80.4
+walk -5 80.4 to 6 81 to 12 74 to 5 67.5 to -6 67 to -10.4 74.5 below=5
+walk -10.4 74.5 to -6 67 to 5 67.5 to 12 74 to 6 81 to -5 80.4 below=5
 # emberway
-walk -25 73.4 to -22 67 to -19.25 65.25
-walk -19.25 65.25 to -22 67 to -25 73.4
+walk -25 73.4 to -22 67 to -19.25 65.25 below=5
+walk -19.25 65.25 to -22 67 to -25 73.4 below=5
 run CIClearInventory
 wait 1
 openat -17 63.9
@@ -18,4 +18,8 @@ wait 3
 expect item DI_DecorDragon 1
 read Freight Slip 11
 read Please Don't Wake Him
+read Paid in Kind: Captain's Steak
+expect page Freight Slip 11
+expect page Please Don't Wake Him
+expect page Paid in Kind: Captain's Steak
 expect step 0

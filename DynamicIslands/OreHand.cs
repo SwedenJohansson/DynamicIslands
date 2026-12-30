@@ -147,11 +147,13 @@ namespace DynamicIslands.Editor
 
 		#region The lure
 
-		static readonly string[] fish = { "Raw_Herring", "Raw_Pomfret", "Raw_Mackerel", "Raw_Tilapia", "Raw_Catfish", "Raw_Salmon" }; static bool drawing;
+		static readonly string[] fish = { "Raw_Herring", "Raw_Pomfret", "Raw_Mackerel", "Raw_Tilapia", "Raw_Catfish", "Raw_Salmon" }; static bool drawing; internal static bool Drawing { get { return drawing; } }
+		/// <summary>How often this machine's player draws besides the first time: a lure in the bag, the better rod.</summary>
+		internal static int Draws() { Network_Player me = RAPI.GetLocalPlayer(); return me == null ? 0 : (me.Inventory.GetItemCount("DI_EmeraldLure") > 0 ? 2 : 0) + OreTools.RodDraws(me); }
 		/// <summary>This machine's player pulls a fish in: with a lure in the bag the best of three draws, out of the better rod's sea.</summary>
 		internal static void Fished(FishingBaitHandler h, ref Item_Base got)
 		{
-			if (drawing) return; Network_Player me = RAPI.GetLocalPlayer(); if (me == null) return; bool lure = me.Inventory.GetItemCount("DI_EmeraldLure") > 0; int draws = (lure ? 2 : 0) + OreTools.RodDraws(me); if (draws == 0) return; drawing = true; try { Item_Base best = got; for (int i = 0; i < draws; i++) { Item_Base x = h.GetRandomItemFromCurrentBaitPool(true); if (Worth(x) > Worth(best)) best = x; } if (best != got) Rare++; got = best; } finally { drawing = false; } if (lure) Spend("DI_EmeraldLure");
+			if (drawing) return; Network_Player me = RAPI.GetLocalPlayer(); if (me == null) return; bool lure = me.Inventory.GetItemCount("DI_EmeraldLure") > 0; int draws = Draws(); if (draws == 0) return; drawing = true; try { Item_Base best = got; for (int i = 0; i < draws; i++) { Item_Base x = h.GetRandomItemFromCurrentBaitPool(true); if (Worth(x) > Worth(best)) best = x; } if (best != got) Rare++; got = best; } finally { drawing = false; } if (lure) Spend("DI_EmeraldLure");
 		}
 		internal static int Worth(Item_Base i) { if (i == null) return -2; int k = Array.IndexOf(fish, i.UniqueName); return k >= 0 ? k : ItemKinds(i) ? 3 : -1; }
 		/// <summary>Not a fish of the list but something to eat: another mod's or a new fish of Raft's.</summary>
@@ -246,7 +248,17 @@ namespace DynamicIslands.Editor
 	[HarmonyPatch(typeof(PickupChanneling), "RemoveYield")]
 	static class OreKnifeSkins { static void Prefix(PickupChanneling __instance, Network_Player __0) { try { OreHand.Skinned(__instance, __0); } catch (Exception e) { RareOres.Warn("knife: " + e.Message); } } }
 	[HarmonyPatch(typeof(FishingBaitHandler), "GetRandomItemFromCurrentBaitPool")]
-	static class OreLureFishes { static void Postfix(FishingBaitHandler __instance, ref Item_Base __result) { try { OreHand.Fished(__instance, ref __result); } catch (Exception e) { RareOres.Warn("lure: " + e.Message); } } }
+	static class OreLureFishes
+	{
+		static void Postfix(FishingBaitHandler __instance, ref Item_Base __result)
+		{
+			if (OreHand.Drawing) return; // (one of the lure's own draws)
+			bool more = false;
+			try { more = OreHand.Draws() > 0; OreHand.Fished(__instance, ref __result); } catch (Exception e) { RareOres.Warn("lure: " + e.Message); }
+			// (and once for the whole catch: one of the new fish instead?)
+			try { __result = NewFish.Roll(__result, more); } catch (Exception e) { RareOres.Warn("new fish: " + e.Message); }
+		}
+	}
 	[HarmonyPatch(typeof(ThrowableComponent_Bow), "Start")]
 	static class OreBow { static void Prefix(ThrowableComponent_Bow __instance) { try { OreHand.Bow(__instance); } catch (Exception e) { RareOres.Warn("bow: " + e.Message); } } }
 	[HarmonyPatch(typeof(Arrow), "HandleCollision")]

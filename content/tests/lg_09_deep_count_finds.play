@@ -8,11 +8,11 @@ kill Dusk moth
 kill Giant scorpion
 kill Roach
 # southloop
-walk 69 27.4 to 72 18 to 64 13.5 to 43 14 to 43 22.8
-walk 43 22.8 to 43 14 to 64 13.5 to 72 18 to 69 27.4
+walk 69 27.4 to 72 18 to 64 13.5 to 43 14 to 43 22.8 below=12.5
+walk 43 22.8 to 43 14 to 64 13.5 to 72 18 to 69 27.4 below=12.5
 # northway
-walk 71 41.6 to 70 51 to 59 54.5 to 54.5 54.25
-walk 54.5 54.25 to 59 54.5 to 70 51 to 71 41.6
+walk 71 41.6 to 70 51 to 59 54.5 to 54.5 54.25 below=12.5
+walk 54.5 54.25 to 59 54.5 to 70 51 to 71 41.6 below=12.5
 run CIClearInventory
 wait 1
 openat 50.8 54
@@ -24,4 +24,10 @@ read Freight Slip 9
 read One Wagon, Small
 read Lights Out, Please
 read Wrong Way, Also
+read Paid in Kind: Fisherman's Stew
+expect page Freight Slip 9
+expect page One Wagon, Small
+expect page Lights Out, Please
+expect page Wrong Way, Also
+expect page Paid in Kind: Fisherman's Stew
 expect step 0

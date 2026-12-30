@@ -51,6 +51,9 @@ namespace DynamicIslands.Editor
 		static string carrySent = "";
 		static bool readOne;
 		static List<string> lost = new List<string>();
+		/// <summary>Host: whether the raft left this island of ours long enough ago (ShopGoods).</summary>
+		static readonly HashSet<int> behind = new HashSet<int>();
+		internal static bool Behind(int island) { return behind.Contains(island); }
 		static float nextTick, nextBarrel;
 
 		static void Log(string msg) { Debug.Log("[CUSTOM ISLANDS] [blueprint barrels] " + msg); }
@@ -58,7 +61,7 @@ namespace DynamicIslands.Editor
 
 		internal static void Reset()
 		{
-			seen.Clear(); near.Clear(); taken.Clear(); marked.Clear(); given.Clear(); dressed.Clear(); onIsland.Clear(); carried.Clear(); told.Clear(); carrySent = ""; lost = new List<string>(); nextTick = nextBarrel = 0f;
+			seen.Clear(); near.Clear(); taken.Clear(); marked.Clear(); given.Clear(); dressed.Clear(); onIsland.Clear(); carried.Clear(); told.Clear(); behind.Clear(); carrySent = ""; lost = new List<string>(); nextTick = nextBarrel = 0f;
 		}
 
 		internal static bool ReadLine(string key, string value)
@@ -136,8 +139,9 @@ namespace DynamicIslands.Editor
 			{
 				if (e.Excluded || e.Failed || !e.State.ContainsKey(WorldDirector.VisitKey)) continue;
 				float r = CustomIslandSpawner.LandRadius(e.Name);
+				behind.Remove(e.Id);
 				if (r < 0f || !Left("i" + e.Id, new Vector2(at.x - e.Position.x, at.z - e.Position.z).magnitude < r + Beyond, ReturningIslands.Finished(e) ? 1f : 5f)) continue;
-				found.AddRange(Of(e.Name));
+				behind.Add(e.Id); found.AddRange(Of(e.Name));
 			}
 			if (StoryChain.Active)
 			{
@@ -247,7 +251,8 @@ namespace DynamicIslands.Editor
 			int c = n.IndexOf(':'); return c > 0 ? n.Substring(c + 1).Trim() : n;
 		}
 
-		static void Taken(string bp) { taken[bp] = Time.time; lost.Remove(bp); }
+		/// <summary>Somebody got it out of a barrel or at a trading post: not missed for a while, whatever becomes of it.</summary>
+		internal static void Taken(string bp) { taken[bp] = Time.time; lost.Remove(bp); }
 
 		internal static void OnMessage(IslandNetMessage msg, Network_UserId from)
 		{

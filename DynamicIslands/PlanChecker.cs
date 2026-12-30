@@ -118,7 +118,7 @@ namespace DynamicIslands.Editor
 				{
 					x.NoteCount++;
 					string t = IslandQuest.Clean(ObjectProps.Get(p, ObjectProps.NoteTitle)); if (t.Length > 0) x.Notes.Add(t);
-					if (ObjectProps.Get(p, ObjectProps.NoteText).Trim().Length > 0) x.PageCount++;
+					if (FishDishes.NoteText(p).Trim().Length > 0) x.PageCount++;
 				}
 				if (ObjectProps.IsLoot(o.Name, p))
 				{

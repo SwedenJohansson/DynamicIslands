@@ -10,6 +10,31 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **New goods in the trading post** (players): Raft's trading posts, on its big islands and on ours, sell some things Raft doesn't have, for trash cubes and trade coins. Find out yourself which.
+- **Missed something? The trading post has it** (players): under **Things you missed** the store lists what lies on an island you have sailed away from: blueprints (the large backpack's too), recipes of
+  the fish dishes, decorations from the caves and hidden trophies. One of each, and only what nobody in your world has found. Never before you have been to its island. What lies on none of your islands
+  is there from the second or third reputation tier on ([guide 5.3](docs/GUIDE.md#53-chests-and-loot)).
+- **Water balloons and cream pies** (players): two harmless things to throw at each other, in Raft's crafting menu from the start (Tools, the row "To throw"). Hold the button to throw farther. Who is
+  hit gets a splash or a face full of cream and a small push, never any damage. A balloon also waters a crop plot ([guide 9.13](docs/GUIDE.md#913-water-balloons-and-cream-pies)).
+- **Fish dishes** (players): ten new meals for Raft's cooking pots, made of the new fish: fish cakes, cod chowder, snapper soup, garfish salad, fried flounder, grouper pie, coconut mahi-mahi,
+  fisherman's stew, captain's steak (two portions) and moonfish feast (three). They give Raft's own meal bonus: until it is used up you don't get hungry. The journal (J) has a page **Fish dishes** with
+  what goes in; where islands have recipe notes, a dish is "?" there until someone finds its note ([guide 9.12](docs/GUIDE.md#912-fish-dishes)).
+- **Recipe notes** (island makers): a note can tell of one of the ten dishes (**Fish dish** in its Note group); the ingredients are written under your text by themselves ([guide 5.2](docs/GUIDE.md#52-notes-and-signs)).
+- **Aquariums** (players): three glass tanks for the raft, in Raft's crafting menu: a fish bowl, a framed aquarium and a large one with a sunken wreck. Hold a raw fish and press E, and that very
+  kind swims inside; take it out again whenever you like. Big fish such as salmon and tuna need the large one. Feed them if you want: they never die, and a well fed pair may have a young one.
+  They glow at night. Your friends see the same fish, and it is all kept with the world ([guide 9.11](docs/GUIDE.md#911-aquariums)).
+- **Fish records** (players): every fish you pull up with the rod now has a weight, and the journal (J) has a page **Fish records**: the 25 kinds, how many you have caught, your
+  biggest, and the biggest of this world with who caught it and when, so you can compete with your friends. It is kept with the world, also for friends who aren't in the game and when
+  another player hosts it. Beat your own biggest and it says "New record!"; beat the world's and everyone hears it.
+- **Fish that like certain times** (players): the moonfish bites best at night, the tuna in storms, lionfish, parrotfish and flounder near islands, garfish at dawn and dusk, cod and haddock in
+  rain and big waves, sardines and anchovies on the open sea. Over a voyage each comes about as often as before ([guide 9.10](docs/GUIDE.md#910-nineteen-more-fish)).
+- **Name tags for your animals** (players): the raft's ten animals now wear Raft's own name tag round their neck, each in its size. Pick one up and press Raft's key for
+  renaming (R), as with a clucker; the name stands on the tag and in the messages, and over the animal while you look at it (before, it hung there all the time)
+  ([guide 5.1](docs/GUIDE.md#animals-that-live-on-your-raft)).
+- **Nineteen more fish** (players): Raft's fishing rod now also brings up sardines, anchovies, cod, haddock, sea bass, red snappers, flounders, mullets, garfish and butterfish,
+  four large ones that take three places on a grill and give three good bites (mahi-mahi, grouper, barracuda and swordfish),
+  and five special ones: zebra perch, parrotfish, red lionfish, bluefin tuna (2 % of the fish) and the moonfish, one fish in 1000 and a feast. Each has its own look raw and
+  grilled and its own worth as food; they go on Raft's grills, in its cooking pots, biofuel extractor and trophy boards, and count for quests ([guide 9.10](docs/GUIDE.md#910-nineteen-more-fish)).
 - **Rare ores from the sea floor** (players): emerald, moonstone, obsidian and star iron lie among the lumps round the islands, black pearls hide in giant clams,
   and a storm stirs up amber. Melt them, research them at Raft's own research table and make 27 new things: a compass that points to chests, a
   harpoon on a line, a horn that calls friends from the sea, a magnet for the raft, an anvil that repairs your tools, spikes and a figurehead against the shark. They wear

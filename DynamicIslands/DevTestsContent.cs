@@ -2259,6 +2259,18 @@ namespace DynamicIslands
 		[System.Runtime.InteropServices.DllImport("kernel32.dll")] static extern System.IntPtr GetCurrentProcess();
 		[System.Runtime.InteropServices.DllImport("kernel32.dll")] static extern bool K32GetProcessMemoryInfo(System.IntPtr process, ref ProcessMemoryCounters counters, uint cb);
 
+		/// <summary>All memory this Raft holds, swapped out or not (bytes; -1: not known).</summary>
+		static long Committed()
+		{
+			try
+			{
+				var c = new ProcessMemoryCounters { cb = (uint)System.Runtime.InteropServices.Marshal.SizeOf(typeof(ProcessMemoryCounters)) };
+				if (K32GetProcessMemoryInfo(GetCurrentProcess(), ref c, c.cb)) return (long)c.PagefileUsage.ToUInt64();
+			}
+			catch (System.Exception) { }
+			return -1;
+		}
+
 		static long WorkingSet()
 		{
 			try

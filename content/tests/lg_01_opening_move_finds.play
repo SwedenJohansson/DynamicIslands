@@ -10,4 +10,8 @@ wait 3
 expect item DI_DecorMushroom 1
 read Freight Slip 1
 read Not Lost Property
+read Paid in Kind: Fish Cakes
+expect page Freight Slip 1
+expect page Not Lost Property
+expect page Paid in Kind: Fish Cakes
 expect step 0

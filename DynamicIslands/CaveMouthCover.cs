@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -28,11 +29,17 @@ namespace DynamicIslands.Editor
 		const float JumpLeast = 0.3f, JumpMost = 6f;
 		/// <summary>The cover lies this far (m) behind the wall's and the skin's own faces where it goes on under them.</summary>
 		const float Under = 0.06f;
+		/// <summary>How far (m) in front of the den's own wall it lies, and how far its edge goes back into the way in: the wall itself is
+		/// never seen from outside. Lit by the hill's whole slope it stood as a pale jagged ring round the arch, in the hill's shade most
+		/// of all (12-30, The Iron Whale - Engine Decks).</summary>
+		const float Over = 0.1f, IntoWay = 0.3f;
 
 		/// <summary>A step in the rock at least this deep (m) between two neighbours runs out as a slope of SlopeOut m of depth per m aside or down (not up: there the hill goes back by itself).</summary>
 		const float StepFrom = 0.2f, SlopeOut = 0.9f;
-		/// <summary>How much deeper (m per m from the arch's edge) the slope may stand out in front of the wall by the way in.</summary>
-		const float ByWayIn = 1.3f;
+		/// <summary>How far out (m per m from the arch's edge) the rock may stand in front of the wall by the way in: steep, so the opening keeps the arch's shape.</summary>
+		const float ByWayIn = 9f;
+		/// <summary>How many times the rock over a step is evened out with its neighbours.</summary>
+		const int SoftRounds = 7;
 
 		/// <summary>How many times the light's directions are evened out with their neighbours'.</summary>
 		const int LightRounds = 24;
@@ -140,6 +147,31 @@ namespace DynamicIslands.Editor
 			};
 		}
 
+		/// <summary>An upright face of the hill's skin (its triangles between two upright lines). (FinsInWay)</summary>
+		sealed class Strip { public Vector2 A, B; public float Foot = float.MaxValue, Top = float.MinValue, Wide; public Vector3 Mid; public List<Vector2Int> Faces = new List<Vector2Int>(); }
+
+		static void Upright(Vector3 a, Vector3 b, Vector3 e, int sub, int f, float s, Vector2 mid, Vector2 half, Dictionary<Vector4, Strip> strips, Dictionary<Vector2, List<Strip>> lines)
+		{
+			if (Mathf.Abs((a.x + b.x + e.x) / 3f - mid.x) > half.x * 2.2f || Mathf.Abs((a.z + b.z + e.z) / 3f - CaveTool.WallPlane) > 4f / s) return;
+			Func<Vector3, Vector2> line = p => new Vector2(Mathf.Round(p.x * s * 50f), Mathf.Round(p.z * s * 50f));
+			Vector2 la = line(a), lb = line(b), le = line(e);
+			// (upright: two of its corners on one line)
+			Vector2 one = la == lb || la == le ? la : lb == le ? lb : Vector2.positiveInfinity;
+			if (float.IsInfinity(one.x)) return;
+			Vector2 two = la != one ? la : lb != one ? lb : le;
+			if (two == one) return;
+			if (two.x < one.x || two.x == one.x && two.y < one.y) { Vector2 w = one; one = two; two = w; }
+			var key = new Vector4(one.x, one.y, two.x, two.y);
+			Strip r;
+			if (!strips.TryGetValue(key, out r))
+			{
+				strips[key] = r = new Strip { A = one, B = two, Wide = (two - one).magnitude / (s * 50f), Mid = (a + b + e) / 3f };
+				foreach (Vector2 l in new[] { one, two }) { List<Strip> at; if (!lines.TryGetValue(l, out at)) lines[l] = at = new List<Strip>(); at.Add(r); }
+			}
+			r.Foot = Mathf.Min(r.Foot, Mathf.Min(a.y, Mathf.Min(b.y, e.y))); r.Top = Mathf.Max(r.Top, Mathf.Max(a.y, Mathf.Max(b.y, e.y)));
+			r.Faces.Add(new Vector2Int(sub, f));
+		}
+
 		/// <summary>The faces of the hill's skin that stand on edge in the way in (the last Build took them out). (log, tests)</summary>
 		public static int FinsSeen;
 
@@ -148,56 +180,139 @@ namespace DynamicIslands.Editor
 		/// seen as a dark board across the arch (12-30, The Iron Whale - Engine Decks). Counted, and taken out of the skin: the whole
 		/// face, for what is left over the arch would hang there as a fin. Not the ground at the mouth's foot.
 		/// </summary>
+		internal static bool ListStrips; // (tests: every narrow upright strip by the arch in the log)
 		public static int FinsInWay(GameObject den, MeshRenderer skin, bool takeOut)
 		{
+			int fins = 0;
+			for (IEnumerator e = FinSteps(den, skin, takeOut, false, n => fins = n); e.MoveNext(); ) { }
+			return fins;
+		}
+
+		/// <summary>Waits for work done beside the game: a frame at a time, or (not later) here and now.</summary>
+		static bool Wait(Task t, bool later)
+		{
+			if (!later && !t.IsCompleted) t.Wait();
+			if (t.IsCompleted && t.IsFaulted) throw t.Exception.InnerException ?? t.Exception;
+			return !t.IsCompleted;
+		}
+
+		/// <summary>FinsInWay, the counting and the collider's baking beside the game (12-31: they took 0.1-0.2 s in one frame).</summary>
+		static IEnumerator FinSteps(GameObject den, MeshRenderer skin, bool takeOut, bool later, Action<int> done)
+		{
+			done(0);
 			Transform plug = den != null ? den.transform.Find(CaveTool.PlugName) : null;
 			MeshFilter mf = skin != null ? skin.GetComponent<MeshFilter>() : null;
 			Mesh mesh = mf != null ? mf.sharedMesh : null;
-			if (plug == null || mesh == null || !mesh.isReadable) return 0;
+			if (plug == null || mesh == null || !mesh.isReadable) yield break;
 			float s = Mathf.Max(0.1f, plug.lossyScale.x);
-			Vector2 mid = CaveTool.WayInMiddle, half = CaveTool.WayInHalf;
-			float near = CaveTool.WallPlane + 0.1f / s, far = CaveTool.WallPlane + 4f / s, foot = mid.y - half.y + 0.5f / s;
 			Matrix4x4 to = plug.worldToLocalMatrix * skin.transform.localToWorldMatrix;
-			Vector3[] v = mesh.vertices;
-			for (int i = 0; i < v.Length; i++) v[i] = to.MultiplyPoint3x4(v[i]);
-			int fins = 0;
-			for (int sub = 0; sub < mesh.subMeshCount; sub++)
+			Vector3[] corners = mesh.vertices;
+			var tris = new int[mesh.subMeshCount][];
+			for (int sub = 0; sub < tris.Length; sub++) tris[sub] = mesh.GetTriangles(sub);
+			HashSet<Vector2Int> ribbons = null;
+			Task find = Task.Run(() => ribbons = FinFaces(corners, tris, to, s));
+			while (Wait(find, later)) yield return null;
+			int fins = ribbons.Count;
+			if (fins == 0 || !takeOut) { done(fins); yield break; }
+			if (mesh == null || skin == null) yield break;
+			for (int sub = 0; sub < tris.Length; sub++)
 			{
-				int[] t = mesh.GetTriangles(sub);
-				List<int> keep = null;
+				var out1 = new HashSet<int>(ribbons.Where(g => g.x == sub).Select(g => g.y));
+				if (out1.Count == 0) continue;
+				var keep = new List<int>(tris[sub].Length);
+				for (int f = 0; f + 2 < tris[sub].Length; f += 3) if (!out1.Contains(f)) { keep.Add(tris[sub][f]); keep.Add(tris[sub][f + 1]); keep.Add(tris[sub][f + 2]); }
+				mesh.SetTriangles(keep, sub);
+			}
+			if (later) yield return null;
+			if (mesh == null || skin == null) yield break;
+			MeshCollider col = skin.GetComponent<MeshCollider>();
+			if (col != null)
+			{
+				int id = mesh.GetInstanceID();
+				Task bake = Task.Run(() => Physics.BakeMesh(id, false));
+				while (Wait(bake, later)) yield return null;
+				if (col == null || mesh == null) yield break;
+				col.sharedMesh = null; col.sharedMesh = mesh;
+			}
+			Debug.Log("[CUSTOM ISLANDS] Den's mouth: " + fins + " face(s) of the hill hung in the way in: taken out");
+			done(fins);
+		}
+
+		/// <summary>The faces FinsInWay is about (sub mesh, first corner), from the skin's own net. Touches nothing of Unity's: runs beside the game.</summary>
+		static HashSet<Vector2Int> FinFaces(Vector3[] v, int[][] tris, Matrix4x4 to, float s)
+		{
+			Vector2 mid = CaveTool.WayInMiddle, half = CaveTool.WayInHalf;
+			// (from inside the way in on: what was left of the sheet at The Iron Whale stood right at the wall's plane, 12-30)
+			float near = CaveTool.WallPlane - 3f / s, far = CaveTool.WallPlane + 4f / s, foot = mid.y - half.y + 0.5f / s;
+			for (int i = 0; i < v.Length; i++) v[i] = to.MultiplyPoint3x4(v[i]);
+			// (every face on edge in front of the arch: those in the way in, and the rest of the same sheet, farther out or up to where it hangs from)
+			float farAll = CaveTool.WallPlane + 9f / s, top = mid.y + half.y + 4f / s;
+			var faces = new List<int[]>(); // sub, first corner
+			var normals = new List<Vector3>();
+			var at = new Dictionary<Vector3Int, List<int>>();
+			var open = new Queue<int>();
+			var strips = new Dictionary<Vector4, Strip>(); // (upright faces by the two lines they stand on)
+			var lines = new Dictionary<Vector2, List<Strip>>();
+			for (int sub = 0; sub < tris.Length; sub++)
+			{
+				int[] t = tris[sub];
 				for (int f = 0; f + 2 < t.Length; f += 3)
 				{
 					Vector3 a = v[t[f]], b = v[t[f + 1]], e = v[t[f + 2]];
+					Upright(a, b, e, sub, f, s, mid, half, strips, lines);
+					if (Mathf.Min(a.z, Mathf.Min(b.z, e.z)) >= farAll || Mathf.Max(a.z, Mathf.Max(b.z, e.z)) <= near
+						|| Mathf.Min(a.x, Mathf.Min(b.x, e.x)) >= mid.x + half.x || Mathf.Max(a.x, Mathf.Max(b.x, e.x)) <= mid.x - half.x
+						|| Mathf.Min(a.y, Mathf.Min(b.y, e.y)) >= top || Mathf.Max(a.y, Mathf.Max(b.y, e.y)) <= foot) continue;
+					Vector3 n = Vector3.Cross(b - a, e - a).normalized;
+					if (Mathf.Abs(n.y) >= 0.5f) continue;
 					bool fin = false;
-					if (Mathf.Min(a.z, Mathf.Min(b.z, e.z)) < far && Mathf.Max(a.z, Mathf.Max(b.z, e.z)) > near
-						&& Mathf.Min(a.x, Mathf.Min(b.x, e.x)) < mid.x + half.x && Mathf.Max(a.x, Mathf.Max(b.x, e.x)) > mid.x - half.x
-						&& Mathf.Min(a.y, Mathf.Min(b.y, e.y)) < mid.y + half.y && Mathf.Max(a.y, Mathf.Max(b.y, e.y)) > foot)
+					for (int i = 0; i <= 12 && !fin; i++)
+						for (int k = 0; k <= 12 - i && !fin; k++)
+						{
+							Vector3 p = a + (b - a) * (i / 12f) + (e - a) * (k / 12f);
+							fin = p.z > near && p.z < far && p.y > foot && CaveTool.WayInQ(p.x, p.y) < 0.9f;
+						}
+					int id = faces.Count;
+					faces.Add(new[] { sub, f }); normals.Add(n);
+					for (int i = 0; i < 3; i++)
 					{
-						Vector3 n = Vector3.Cross(b - a, e - a).normalized;
-						if (Mathf.Abs(n.y) < 0.5f)
-							for (int i = 0; i <= 12 && !fin; i++)
-								for (int k = 0; k <= 12 - i && !fin; k++)
-								{
-									Vector3 p = a + (b - a) * (i / 12f) + (e - a) * (k / 12f);
-									fin = p.z > near && p.z < far && p.y > foot && CaveTool.WayInQ(p.x, p.y) < 0.9f;
-								}
+						Vector3Int c = Vector3Int.RoundToInt(v[t[f + i]] * s * 50f);
+						List<int> l; if (!at.TryGetValue(c, out l)) at[c] = l = new List<int>();
+						l.Add(id);
 					}
-					if (fin)
-					{
-						fins++;
-						if (takeOut && keep == null) { keep = new List<int>(t.Length); for (int i = 0; i < f; i++) keep.Add(t[i]); }
-					}
-					else if (keep != null) { keep.Add(t[f]); keep.Add(t[f + 1]); keep.Add(t[f + 2]); }
+					if (fin) open.Enqueue(id);
 				}
-				if (keep != null) mesh.SetTriangles(keep, sub);
 			}
-			if (fins > 0 && takeOut)
+			var gone = new HashSet<int>(open);
+			while (open.Count > 0)
 			{
-				MeshCollider col = skin.GetComponent<MeshCollider>();
-				if (col != null) { col.sharedMesh = null; col.sharedMesh = mesh; }
-				Debug.Log("[CUSTOM ISLANDS] Den's mouth: " + fins + " face(s) of the hill hung in the way in: taken out");
+				int id = open.Dequeue();
+				for (int i = 0; i < 3; i++)
+					foreach (int o in at[Vector3Int.RoundToInt(v[tris[faces[id][0]][faces[id][1] + i]] * s * 50f)])
+						if (Mathf.Abs(Vector3.Dot(normals[o], normals[id])) > 0.85f && gone.Add(o)) open.Enqueue(o);
 			}
-			return fins;
+			// (and a narrow strip hanging by the way in, lower than what is beside it on both its sides: a pale ribbon down the wall
+			// right of the same arch. The cover closes what may show behind it)
+			var ribbons = new HashSet<Vector2Int>();
+			foreach (Strip r in strips.Values)
+			{
+				if (ListStrips && r.Wide * s < 0.4f && (r.Top - r.Foot) * s > 0.4f && r.Mid.z > CaveTool.WallPlane - 3f / s && r.Mid.z < CaveTool.WallPlane + 2f / s && CaveTool.WayInQ(r.Mid.x, mid.y) < 2.2f)
+					Debug.Log("[CITEST]   strip at " + ((r.Mid.x - mid.x) * s).ToString("0.00") + " across, " + ((r.Mid.z - CaveTool.WallPlane) * s).ToString("0.00") + " out, " + (r.Wide * s).ToString("0.00") + " wide, from "
+						+ ((r.Foot - mid.y + half.y) * s).ToString("0.00") + " to " + ((r.Top - mid.y + half.y) * s).ToString("0.00") + " over the arch's foot (the arch " + (half.x * s).ToString("0.0") + " x " + (2f * half.y * s).ToString("0.0")
+						+ "); beside it: " + string.Join(", ", lines[r.A].Concat(lines[r.B]).Where(o => o != r).Select(o => ((o.Mid.x - mid.x) * s).ToString("0.00") + "/" + ((o.Mid.z - CaveTool.WallPlane) * s).ToString("0.00") + " " + ((o.Foot - mid.y + half.y) * s).ToString("0.00") + ".." + ((o.Top - mid.y + half.y) * s).ToString("0.00")).ToArray()));
+				if (r.Wide * s > 0.3f || (r.Top - r.Foot) * s < 0.6f || r.Foot < mid.y - half.y + 1f / s || r.Foot > mid.y + half.y - 0.5f / s) continue;
+				// (all of the ribbon: the strips side by side that end as high as this one, 12-30: two of them held each other up)
+				var run = new List<Strip> { r };
+				for (int i = 0; i < run.Count && run.Count < 9; i++)
+					foreach (Strip o in lines[run[i].A].Concat(lines[run[i].B]))
+						if (!run.Contains(o) && Mathf.Abs(o.Foot - run[i].Foot) < 0.4f / s && o.Top > run[i].Foot) run.Add(o);
+				if (run.Count >= 9 || run.Sum(o => o.Wide) * s > 0.8f) continue;
+				if (r.Mid.z < CaveTool.WallPlane - 3f / s || r.Mid.z > CaveTool.WallPlane + 1f / s || CaveTool.WayInQ(r.Mid.x, r.Foot) > 1.8f) continue;
+				if (run.Any(q => lines[q.A].Concat(lines[q.B]).Any(o => !run.Contains(o) && o.Foot < q.Foot && o.Top > q.Foot))) continue;
+				foreach (Strip q in run) foreach (Vector2Int f in q.Faces) ribbons.Add(f);
+			}
+			foreach (int g in gone) ribbons.Add(new Vector2Int(faces[g][0], faces[g][1]));
+			return ribbons;
 		}
 
 		/// <summary>
@@ -218,6 +333,7 @@ namespace DynamicIslands.Editor
 			busy = true;
 			int faces = -1, frames = 0;
 			long spent = 0, longest = 0;
+			string at = ""; // (what the longest frame ended in)
 			var watch = new System.Diagnostics.Stopwatch();
 			IEnumerator e = Steps(den, skin, SliceMs, f => faces = f);
 			while (true)
@@ -226,18 +342,20 @@ namespace DynamicIslands.Editor
 				bool more = false;
 				try { more = e.MoveNext(); }
 				catch (Exception x) { Debug.LogWarning("[CUSTOM ISLANDS] Covering the gaps by a den's mouth failed: " + x.Message); }
-				spent += watch.ElapsedMilliseconds; longest = Math.Max(longest, watch.ElapsedMilliseconds); frames++;
+				spent += watch.ElapsedMilliseconds; frames++;
+				if (watch.ElapsedMilliseconds > longest) { longest = watch.ElapsedMilliseconds; at = Doing; }
 				if (!more) break;
 				yield return null;
 			}
 			(e as IDisposable)?.Dispose();
 			busy = false;
 			if (faces >= 0) Debug.Log("[CUSTOM ISLANDS] Den's mouth: " + HolesSeen + " look(s) into the hill, " + GapsSeen + " gap(s), " + faces + " faces of rock laid over them, "
-				+ AreaLaid.ToString("0.0") + " m2, " + spent + " ms in " + frames + " frames, the longest " + longest);
+				+ AreaLaid.ToString("0.0") + " m2, " + spent + " ms in " + frames + " frames, the longest " + longest + " (" + at + ")");
 			if (den != null) CaveLit.Mark(den);
 		}
 
 		static bool busy;
+		static string Doing = "";
 		const long SliceMs = 3;
 
 		static IEnumerator Steps(GameObject den, MeshRenderer skin, long sliceMs, Action<int> done)
@@ -248,15 +366,25 @@ namespace DynamicIslands.Editor
 			MeshCollider skinCol = skin != null ? skin.GetComponent<MeshCollider>() : null;
 			if (plug == null || skinCol == null) { done(0); yield break; }
 			Transform old = plug.Find(Name);
-			if (old != null) UnityEngine.Object.DestroyImmediate(old.gameObject);
+			if (old != null)
+			{
+				MeshFilter net = old.GetComponent<MeshFilter>();
+				if (net != null && net.sharedMesh != null && net.sharedMesh.name == Name) UnityEngine.Object.Destroy(net.sharedMesh);
+				UnityEngine.Object.DestroyImmediate(old.gameObject);
+			}
 			var made = new List<GameObject>();
 			try
 			{
-				FinsSeen = FinsInWay(den, skin, true);
+				bool later = sliceMs != long.MaxValue;
+				Doing = "the faces in the way in";
+				for (IEnumerator fin = FinSteps(den, skin, true, later, n => FinsSeen = n); fin.MoveNext(); ) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				Doing = "what stands round the mouth";
 				Look l = LookOf(den, skinCol, made);
 				if (l == null) { done(0); yield break; }
 				Physics.SyncTransforms();
+				if (later) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				Doing = "the looks and the shape";
 				float s = l.Size, c = Step / s;
 				Vector2 mid = CaveTool.WayInMiddle, half = CaveTool.WayInHalf;
 				float zf = CaveTool.WallPlane;
@@ -265,6 +393,7 @@ namespace DynamicIslands.Editor
 				var seen = new Seen[nx, ny];
 				var d = new float[nx, ny]; // (depth, the wall's own units: along its way out, 0 at its plane)
 				var norm = new Vector3[nx, ny];
+				var wall = new bool[nx, ny]; // (the look met the den's own wall)
 				var least = new float[nx, ny]; // (over a hole: in front of the den's shell seen in it)
 				Vector3 outward = plug.forward;
 				for (int i = 0; i < nx; i++)
@@ -280,7 +409,7 @@ namespace DynamicIslands.Editor
 						float back = Clear(l, plug.TransformPoint(new Vector3(px, py, zf)), outward, out inRock);
 						if (back < 0.5f) { seen[i, k] = Seen.Ground; continue; }
 						seen[i, k] = See(l, plug.TransformPoint(new Vector3(px, py, zf + back / s)), -outward, back + Behind, out h, out at);
-						if (seen[i, k] == Seen.Rock) { d[i, k] = (back - at - Under) / s; if (h.collider == skinCol) norm[i, k] = h.normal; } // (the wall's own faces lean into the way in: lit by them the cover drew a dark ring round the arch)
+						if (seen[i, k] == Seen.Rock) { d[i, k] = (back - at - Under) / s; if (h.collider == skinCol) norm[i, k] = h.normal; else wall[i, k] = true; } // (the wall's own faces lean into the way in: lit by them the cover drew a dark ring round the arch)
 						if (seen[i, k] == Seen.Hole) { HolesSeen++; if (at < back + Behind) least[i, k] = (back - at + Under) / s; }
 					}
 				// (a gap between two neighbours: both rock, at different depths, and from the one behind toward the one in front no rock's face between)
@@ -321,25 +450,25 @@ namespace DynamicIslands.Editor
 						if (i + 1 < nx && (step(i, k, i + 1, k) || gap(i, k, i + 1, k))) { GapsSeen++; mark(i, k); mark(i, k - 1); }
 						if (k + 1 < ny && (d[i, k + 1] > d[i, k] && step(i, k, i, k + 1) || gap(i, k, i, k + 1))) { GapsSeen++; mark(i, k); mark(i - 1, k); }
 					}
-				// (where the rock steps back aside of a point or under it - the points the slopes run out from)
-				var edge = new Dictionary<int, float>();
+				// (where the rock steps back aside of a point or under it: how far out the front of each step stands, there and one square on,
+				// for the step's own side stands anywhere between the two looks)
+				var front = new float[nx, ny]; var from = new List<int>();
+				for (int i = 0; i < nx; i++) for (int k = 0; k < ny; k++) front[i, k] = float.NegativeInfinity;
 				for (int i = 0; i < nx; i++)
 					for (int k = 0; k < ny; k++)
 					{
 						if (seen[i, k] != Seen.Rock) continue;
-						Func<int, int, bool> back = (a, b) =>
+						for (int e = 0; e < 3; e++)
 						{
-							if (a < 0 || b < 0 || a >= nx || b >= ny) return false;
-							if (seen[a, b] == Seen.Hole) return true;
-							float j = (d[i, k] - d[a, b]) * s;
-							return seen[a, b] == Seen.Rock && j > StepFrom && j < JumpMost;
-						};
-						// (the slope begins one square on, as far out as the edge itself and a finger more: begun at the edge the outermost bit
-						// of the step's own face stood bare beside it, still a black sliver)
-						foreach (int f in new[] { back(i - 1, k) ? (i - 1) * ny + k : -1, back(i + 1, k) ? (i + 1) * ny + k : -1, back(i, k - 1) ? i * ny + k - 1 : -1 })
-							if (f >= 0) { float e = d[i, k] + (Under + 0.02f) / s, had; if (!edge.TryGetValue(f, out had) || e > had) edge[f] = e; }
+							int a = i + (e == 0 ? -1 : e == 1 ? 1 : 0), b = k - (e == 2 ? 1 : 0);
+							if (a < 0 || b < 0 || a >= nx) continue;
+							float j = seen[a, b] == Seen.Hole ? 1f : seen[a, b] == Seen.Rock ? (d[i, k] - d[a, b]) * s : 0f;
+							if (j <= StepFrom || j >= JumpMost) continue;
+							float f = d[i, k] + (Under + 0.03f) / s;
+							front[i, k] = Mathf.Max(front[i, k], f); front[a, b] = Mathf.Max(front[a, b], f);
+							from.Add(i * ny + k); from.Add(a * ny + b);
+						}
 					}
-				if (HolesSeen + GapsSeen + edge.Count == 0) { done(0); yield break; }
 				// (over a hole and by the ground: the depth runs evenly between the rock round it)
 				var free = new List<int>();
 				for (int i = 0; i < nx; i++)
@@ -365,12 +494,11 @@ namespace DynamicIslands.Editor
 					}
 					if (most < 0.004f) break;
 				}
-				// (the slopes: from each step's front edge the depth falls SlopeOut per m aside and down, until it meets the rock behind;
-				// by the way in no farther out than its distance from the arch allows, so the way in stays as wide as it was)
-				var slope = new float[nx, ny];
-				for (int i = 0; i < nx; i++) for (int k = 0; k < ny; k++) slope[i, k] = float.NegativeInfinity;
-				var open = new Queue<int>();
-				foreach (var f in edge) if (!float.IsNaN(d[f.Key / ny, f.Key % ny])) { slope[f.Key / ny, f.Key % ny] = f.Value; open.Enqueue(f.Key); }
+				// (one soft face of rock over all of it, 12-30: from each step's front the depth falls SlopeOut per m aside and down until it meets
+				// the rock behind; by the way in it goes steeply back to the arch's edge, so the opening is cut to the arch's own shape. Before,
+				// the hill's ledge over the arch stood out as a dead straight beam, with sharp bits under it)
+				var slope = (float[,])front.Clone();
+				var open = new Queue<int>(from);
 				float fall = SlopeOut * c;
 				while (open.Count > 0)
 				{
@@ -378,24 +506,193 @@ namespace DynamicIslands.Editor
 					for (int e = 0; e < 5; e++)
 					{
 						int a = i + (e == 0 || e == 3 ? 1 : e == 1 || e == 4 ? -1 : 0), b = k + (e >= 2 ? -1 : 0);
-						if (a < 0 || b < 0 || a >= nx || seen[a, b] == Seen.WayIn || seen[a, b] == Seen.Sky || seen[a, b] == Seen.Ground || float.IsNaN(d[a, b])) continue; // (not out over the ground: there it lay as loose boards beside the way in)
+						if (a < 0 || b < 0 || a >= nx || seen[a, b] != Seen.Rock && seen[a, b] != Seen.Hole || float.IsNaN(d[a, b])) continue; // (not out over the ground: there it lay as loose boards beside the way in)
 						float to = slope[i, k] - fall * (e >= 3 ? 1.414f : 1f);
 						if (to <= d[a, b] || to <= slope[a, b] + 0.0005f) continue;
 						slope[a, b] = to;
 						open.Enqueue(a * ny + b);
 					}
 				}
+				var before = new float[nx, ny]; // (as far out as it would lie without the arch: the mapping goes on from there, folded in)
+				var far = new float[nx, ny]; // (squares from the nearest one moved)
 				for (int i = 0; i < nx; i++)
 					for (int k = 0; k < ny; k++)
 					{
+						before[i, k] = d[i, k]; far[i, k] = 99f;
 						if (float.IsNaN(d[i, k]) || !(slope[i, k] > d[i, k])) continue;
 						float px = x0 + i * c, py = y0 + k * c;
-						float away = Mathf.Max(0f, CaveTool.WayInQ(px, py) - 1.05f) * half.x; // (from the arch's edge, about)
-						float to = Mathf.Min(slope[i, k], d[i, k] + away * ByWayIn);
-						if ((to - d[i, k]) * s < 0.12f) continue;
+						float to = !float.IsNegativeInfinity(front[i, k]) ? slope[i, k] : Mathf.Min(slope[i, k], d[i, k] + Mathf.Max(0f, CaveTool.WayInQ(px, py) - 1f) * half.x * ByWayIn);
+						before[i, k] = slope[i, k];
+						if ((to - d[i, k]) * s > 0.05f) far[i, k] = 0f;
 						d[i, k] = to;
+					}
+				for (int round = 0; round < 2; round++) // (there and back: how far every square is from a moved one)
+					for (int n = 0; n < nx * ny; n++)
+					{
+						int m = round == 0 ? n : nx * ny - 1 - n, i = m / ny, k = m % ny, g = round == 0 ? -1 : 1;
+						for (int e = 0; e < 4; e++)
+						{
+							int a = i + (e < 3 ? g : 0), b = k + (e == 0 ? -1 : e == 1 ? 0 : e == 2 ? 1 : g);
+							if (a >= 0 && b >= 0 && a < nx && b < ny) far[i, k] = Mathf.Min(far[i, k], far[a, b] + (a != i && b != k ? 1.414f : 1f));
+						}
+					}
+				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				var share = new float[nx, ny]; var floor = new float[nx, ny]; var some = new List<int>();
+				for (int i = 0; i < nx; i++)
+					for (int k = 0; k < ny; k++)
+					{
+						floor[i, k] = float.NegativeInfinity;
+						if (seen[i, k] != Seen.Rock && seen[i, k] != Seen.Hole || float.IsNaN(d[i, k])) continue;
+						float w = share[i, k] = Mathf.Clamp01(1f - (far[i, k] - 2f) / 5f);
+						if (w <= 0f) continue;
+						// (over the hill's own face near the step, and going in under it farther off)
+						if (seen[i, k] == Seen.Rock) floor[i, k] = first[i, k] + Mathf.Lerp(-0.08f, Under + 0.03f, w / 0.6f) / s;
+						floor[i, k] = Mathf.Max(floor[i, k], front[i, k]);
+						if (seen[i, k] == Seen.Hole) floor[i, k] = Mathf.Max(floor[i, k], least[i, k] + 0.06f / s); // (evened out it sank behind the den's own shell: brown bits of it high on the hill, 12-30)
+						d[i, k] = Mathf.Max(d[i, k], floor[i, k]);
+						some.Add(i * ny + k);
 						for (int a = -1; a <= 0; a++) for (int b = -1; b <= 0; b++) mark(i + a, k + b);
 					}
+				// (a narrow fold of the hill between two looks stood out through it: a light line down the rock with its dark shadow beside
+				// it, 12-30. The hill's own net is gone over, and the cover lifted over what still looks out)
+				if (some.Count > 0)
+				{
+					Vector3[] sv = skinCol.sharedMesh.vertices; int[] st = skinCol.sharedMesh.triangles;
+					for (int j = 0; j < sv.Length; j++)
+					{
+						if (j % 4000 == 0 && slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+						Vector3 lp = plug.InverseTransformPoint(skin.transform.TransformPoint(sv[j])); sv[j] = new Vector3((lp.x - x0) / c, (lp.y - y0) / c, lp.z - zf);
+					}
+					Action<Vector3> lift = q =>
+					{
+						int i = Mathf.FloorToInt(q.x), k = Mathf.FloorToInt(q.y); if (i < 0 || k < 0 || i + 1 >= nx || k + 1 >= ny) return;
+						float within = 1f, at0 = 0f, u = q.x - i, w = q.y - k;
+						for (int e = 0; e < 4; e++)
+						{
+							int a = i + e % 2, b = k + e / 2; if (float.IsNaN(d[a, b]) || seen[a, b] == Seen.WayIn) return;
+							within = Mathf.Min(within, share[a, b]); at0 += d[a, b] * (e % 2 == 1 ? u : 1f - u) * (e / 2 == 1 ? w : 1f - w);
+						}
+						float out0 = (q.z - at0) * s; if (within < 0.45f || out0 <= -0.02f || out0 > 0.45f) return;
+						for (int e = 0; e < 4; e++) { int a = i + e % 2, b = k + e / 2; d[a, b] += (out0 + 0.04f) / s; floor[a, b] = Mathf.Max(floor[a, b], d[a, b]); }
+					};
+					for (int j = 0; j + 2 < st.Length; j += 3)
+					{
+						if (j % 3000 == 0 && slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+						for (int e = 0; e < 3; e++)
+						{
+							Vector3 p0 = sv[st[j + e]], p1 = sv[st[j + (e + 1) % 3]];
+							if (p0.x < 0f && p1.x < 0f || p0.y < 0f && p1.y < 0f || p0.x > nx && p1.x > nx || p0.y > ny && p1.y > ny) continue;
+							int parts = Mathf.Clamp(Mathf.CeilToInt(new Vector2(p1.x - p0.x, p1.y - p0.y).magnitude * 2f), 1, 24);
+							for (int o = 0; o < parts; o++) lift(Vector3.Lerp(p0, p1, o / (float)parts));
+						}
+					}
+				}
+				for (int round = 0; round < SoftRounds; round++)
+				{
+					if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+					var was = (float[,])d.Clone();
+					foreach (int f in some)
+					{
+						int i = f / ny, k = f % ny, n = 0; float sum = 0f;
+						for (int a = Mathf.Max(0, i - 1); a <= Mathf.Min(nx - 1, i + 1); a++)
+							for (int b = Mathf.Max(0, k - 1); b <= Mathf.Min(ny - 1, k + 1); b++)
+								if (seen[a, b] != Seen.WayIn && !float.IsNaN(was[a, b])) { sum += was[a, b]; n++; }
+						if (n > 0) d[i, k] = Mathf.Max(Mathf.Lerp(was[i, k], sum / n, share[i, k] * 0.75f), floor[i, k]);
+					}
+				}
+				// (over all of the den's own wall, up to the arch's edge: the points in the way in next to it move out onto that edge)
+				var edgeAt = new Vector2[nx, ny]; var onEdge = new bool[nx, ny];
+				for (int i = 0; i < nx; i++)
+					for (int k = 0; k < ny; k++)
+					{
+						if (k % 8 == 0) if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+						if (!wall[i, k]) continue;
+						d[i, k] = Mathf.Max(d[i, k], first[i, k] + (Under + Over) / s);
+						for (int a = -1; a <= 0; a++) for (int b = -1; b <= 0; b++) mark(i + a, k + b);
+						for (int a = Mathf.Max(0, i - 1); a <= Mathf.Min(nx - 1, i + 1); a++)
+							for (int b = Mathf.Max(0, k - 1); b <= Mathf.Min(ny - 1, k + 1); b++)
+							{
+								if (seen[a, b] != Seen.WayIn || onEdge[a, b]) continue;
+								float px = x0 + a * c - mid.x, py = y0 + b * c - mid.y, q = CaveTool.WayInQ(px + mid.x, py + mid.y);
+								if (q < 0.3f) continue;
+								onEdge[a, b] = true; before[a, b] = Mathf.Max(before[i, k], d[i, k]); share[a, b] = share[i, k]; edgeAt[a, b] = mid + new Vector2(px, py) * (0.995f / q);
+								Vector2 by = mid + new Vector2(px, py) * (1.03f / q);
+								RaycastHit h; float at; bool inRock;
+								float back = Clear(l, plug.TransformPoint(new Vector3(by.x, by.y, zf)), outward, out inRock);
+								d[a, b] = back >= 0.5f && See(l, plug.TransformPoint(new Vector3(by.x, by.y, zf + back / s)), -outward, back + Behind, out h, out at) == Seen.Rock && Mathf.Abs((back - at) / s - first[i, k]) * s < 0.8f
+									? (back - at + Over) / s : first[i, k] + (Under + Over) / s;
+							}
+					}
+				// (the brow's rim, where the rock drops away behind the next look: cut by the looks' squares it ran in stairs, and where the hill's
+				// own ledge ends, dead straight. Evened out along itself, and over the arch hanging a little lower here than there)
+				var shift = new Vector2[nx, ny]; var rim = new List<int>(); var isRim = new bool[nx, ny];
+				foreach (int f in some)
+				{
+					int i = f / ny, k = f % ny; bool drop = false, level = false;
+					for (int e = 0; e < 4; e++)
+					{
+						int a = i + (e == 0 ? 1 : e == 1 ? -1 : 0), b = k + (e == 2 ? 1 : e == 3 ? -1 : 0);
+						if (a < 0 || b < 0 || a >= nx || b >= ny || float.IsNaN(d[a, b])) continue;
+						if ((d[i, k] - d[a, b]) * s > 0.7f) drop = true; else level = true;
+					}
+					if (drop && level && !onEdge[i, k]) { rim.Add(f); isRim[i, k] = true; }
+				}
+				for (int round = 0; round < 4; round++)
+				{
+					var was = (Vector2[,])shift.Clone();
+					foreach (int f in rim)
+					{
+						int i = f / ny, k = f % ny, n = 1; Vector2 sum = was[i, k];
+						for (int a = Mathf.Max(0, i - 1); a <= Mathf.Min(nx - 1, i + 1); a++)
+							for (int b = Mathf.Max(0, k - 1); b <= Mathf.Min(ny - 1, k + 1); b++)
+								if ((a != i || b != k) && isRim[a, b] && Mathf.Abs(d[a, b] - d[i, k]) * s < 0.7f) { sum += new Vector2(a - i, b - k) + was[a, b]; n++; }
+						shift[i, k] = Vector2.ClampMagnitude(sum / n, 0.75f);
+					}
+				}
+				foreach (int f in rim)
+				{
+					int i = f / ny, k = f % ny;
+					float up = Mathf.Clamp01((y0 + k * c - mid.y) / half.y - 0.35f) * 1.6f;
+					shift[i, k].y -= up * 0.7f * Mathf.Clamp01(Mathf.PerlinNoise(i * 0.17f + 5.3f, 1.7f) * 1.5f - 0.25f);
+				}
+				// (the rock beside the rim goes along, less and less: the rim moved alone folded over it, dark spikes all round the arch, 12-30)
+				var near2 = new HashSet<int>(rim);
+				for (int ring = 0; ring < 6; ring++)
+				{
+					var next = new List<int>();
+					foreach (int f in near2)
+						for (int a = Mathf.Max(0, f / ny - 1); a <= Mathf.Min(nx - 1, f / ny + 1); a++)
+							for (int b = Mathf.Max(0, f % ny - 1); b <= Mathf.Min(ny - 1, f % ny + 1); b++)
+								if (!near2.Contains(a * ny + b) && !float.IsNaN(d[a, b]) && !onEdge[a, b]) next.Add(a * ny + b);
+					foreach (int f in next)
+					{
+						int i = f / ny, k = f % ny, n = 0; Vector2 sum = Vector2.zero;
+						for (int a = Mathf.Max(0, i - 1); a <= Mathf.Min(nx - 1, i + 1); a++)
+							for (int b = Mathf.Max(0, k - 1); b <= Mathf.Min(ny - 1, k + 1); b++)
+								if (near2.Contains(a * ny + b)) { sum += shift[a, b]; n++; }
+
+						shift[i, k] = n > 0 ? sum / n * (ring == 0 ? 1f : 0.8f) : Vector2.zero;
+					}
+					foreach (int f in next) near2.Add(f);
+				}
+				// (and never so far that a square of the net turns over: there it goes back towards where it was)
+				Func<int, int, Vector2> flat = (i, k) => onEdge[i, k] ? new Vector2((edgeAt[i, k].x - x0) / c, (edgeAt[i, k].y - y0) / c) : new Vector2(i, k) + shift[i, k];
+				Func<Vector2, Vector2, Vector2, float> area2 = (u, v, w) => (v.x - u.x) * (w.y - u.y) - (v.y - u.y) * (w.x - u.x);
+				for (int round = 0; round < 24; round++)
+				{
+					var less = new HashSet<int>();
+					foreach (int f in near2)
+						for (int a = f / ny - 1; a <= f / ny; a++)
+							for (int b = f % ny - 1; b <= f % ny; b++)
+							{
+								if (a < 0 || b < 0 || a + 1 >= nx || b + 1 >= ny) continue;
+								if (float.IsNaN(d[a, b]) || float.IsNaN(d[a + 1, b]) || float.IsNaN(d[a, b + 1]) || float.IsNaN(d[a + 1, b + 1])) { if (round == 0) less.Add(f); continue; }
+								Vector2 p0 = flat(a, b), p1 = flat(a + 1, b), p2 = flat(a + 1, b + 1), p3 = flat(a, b + 1);
+								if (Mathf.Min(Mathf.Min(area2(p0, p1, p2), area2(p1, p2, p3)), Mathf.Min(area2(p2, p3, p0), area2(p3, p0, p1))) < 0.3f) less.Add(f);
+							}
+					if (less.Count == 0) break;
+					foreach (int f in less) shift[f / ny, f % ny] *= round > 16 ? 0f : 0.7f;
+				}
 				if (KeepMap)
 				{
 					var map = new System.Text.StringBuilder();
@@ -425,30 +722,58 @@ namespace DynamicIslands.Editor
 						}
 					norm = even;
 				}
+				// (where it was made soft, half by its own shape: dark under the brow, as rock is)
+				Func<int, int, float> dep = (i, k) => i < 0 || k < 0 || i >= nx || k >= ny || seen[i, k] == Seen.WayIn ? float.NaN : d[i, k];
+				Func<float, float, float, float> rise = (lo, at0, hi) => Mathf.Clamp(float.IsNaN(lo) ? (float.IsNaN(hi) ? 0f : hi - at0) : float.IsNaN(hi) ? at0 - lo : (hi - lo) * 0.5f, -3f * c, 3f * c) / c;
+				var light = new Vector3[nx, ny];
+				for (int i = 0; i < nx; i++)
+					for (int k = 0; k < ny; k++)
+					{
+						Vector3 near = norm[i, k]; light[i, k] = near;
+						if (share[i, k] <= 0f || float.IsNaN(d[i, k])) continue;
+						Vector3 own = onEdge[i, k] ? new Vector3(mid.x - edgeAt[i, k].x, mid.y - edgeAt[i, k].y, 0f).normalized * 0.6f + new Vector3(0f, 0f, 0.8f)
+							: new Vector3(-rise(dep(i - 1, k), d[i, k], dep(i + 1, k)), -rise(dep(i, k - 1), d[i, k], dep(i, k + 1)), 1f);
+						own = plug.TransformDirection(own.normalized);
+						light[i, k] = near.sqrMagnitude > 1e-6f ? Vector3.Slerp(near.normalized, own, 0.55f * share[i, k]) : own;
+					}
 				var verts = new List<Vector3>(); var norms = new List<Vector3>(); var uvs = new List<Vector2>(); var tris = new List<int>();
 				Transform skT = skin.transform;
+				Doing = "the net";
 				Vector2[] off = CaveTool.SkinUvOffsets(skinCol.sharedMesh);
-				Func<int, int, Vector3> at3 = (i, k) => plug.TransformPoint(new Vector3(x0 + i * c, y0 + k * c, zf + d[i, k]));
+				if (later) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				Func<int, int, Vector3> at3 = (i, k) => plug.TransformPoint(onEdge[i, k] ? new Vector3(edgeAt[i, k].x, edgeAt[i, k].y, zf + d[i, k]) : new Vector3(x0 + (i + shift[i, k].x) * c, y0 + (k + shift[i, k].y) * c, zf + d[i, k]));
+				var hem = new List<int[]>(); // (its edge round the arch)
 				Action<int, int, int, int, int, int> tri = (i0, k0, i1, k1, i2, k2) =>
 				{
 					if (float.IsNaN(d[i0, k0]) || float.IsNaN(d[i1, k1]) || float.IsNaN(d[i2, k2])) return;
+					int edges = (onEdge[i0, k0] ? 1 : 0) + (onEdge[i1, k1] ? 1 : 0) + (onEdge[i2, k2] ? 1 : 0);
+					if (edges == 3) return;
+					if (edges == 2) hem.Add(!onEdge[i0, k0] ? new[] { i1, k1, i2, k2 } : !onEdge[i1, k1] ? new[] { i2, k2, i0, k0 } : new[] { i0, k0, i1, k1 });
 					Vector3 a = at3(i0, k0), b = at3(i1, k1), e = at3(i2, k2), fn = Vector3.Cross(b - a, e - a);
 					AreaLaid += fn.magnitude * 0.5f;
 					fn = fn.normalized;
 					if (Vector3.Dot(fn, outward) < 0f) { Vector3 w = b; b = e; e = w; fn = -fn; int x = i1; i1 = i2; i2 = x; x = k1; k1 = k2; k2 = x; }
 					// (mapped as the skin: from the side the face looks at most, in the skin's own metres)
-					Vector3 ln = skT.InverseTransformDirection(fn);
+					// (by the way the rock here faces, not each little face by itself: the ones under the ledge were mapped from above, and
+					// lay as pale triangles round the arch, 12-30)
+					Vector3 all = norm[i0, k0] + norm[i1, k1] + norm[i2, k2], ln = skT.InverseTransformDirection(all.sqrMagnitude > 1e-4f ? all : fn);
 					float ax = Mathf.Abs(ln.x), ay = Mathf.Abs(ln.y), az = Mathf.Abs(ln.z);
 					int side = ay >= ax && ay >= az ? 1 : ax >= az ? 0 : 2;
+					float deep = 0f; // (folded in by the arch: always as seen from out in front)
+					foreach (int[] v in new[] { new[] { i0, k0 }, new[] { i1, k1 }, new[] { i2, k2 } }) deep = Mathf.Max(deep, (before[v[0], v[1]] - d[v[0], v[1]]) * s);
+					if (deep > 0.3f) { Vector3 lo = skT.InverseTransformDirection(outward); side = Mathf.Abs(lo.x) >= Mathf.Abs(lo.z) ? 0 : 2; }
 					int[] ii = { i0, i1, i2 }, kk = { k0, k1, k2 };
 					Vector3[] p = { a, b, e };
 					for (int j = 0; j < 3; j++)
 					{
-						Vector3 near = norm[ii[j], kk[j]];
+						Vector3 near = light[ii[j], kk[j]];
+						// (folded in by the arch: the mapping runs on round the brow, not drawn out along it)
+						float inward = Mathf.Max(0f, before[ii[j], kk[j]] - d[ii[j], kk[j]]); Vector3 on = Vector3.zero;
+						if (inward > 0f) { Vector2 way = onEdge[ii[j], kk[j]] ? edgeAt[ii[j], kk[j]] - mid : new Vector2(x0 + ii[j] * c, y0 + kk[j] * c) - mid; on = plug.TransformVector(new Vector3(-way.x, -way.y, 0f).normalized * inward); }
 						tris.Add(verts.Count);
 						verts.Add(plug.InverseTransformPoint(p[j]));
 						norms.Add(plug.InverseTransformDirection(near.sqrMagnitude > 1e-6f ? (fn * 0.15f + near.normalized).normalized : fn).normalized);
-						uvs.Add(CaveTool.SkinSideUv(side, skT.InverseTransformPoint(p[j])) + off[side]);
+						uvs.Add(CaveTool.SkinSideUv(side, skT.InverseTransformPoint(p[j] + on)) + off[side]);
 					}
 				};
 				for (int i = 0; i < nx - 1; i++)
@@ -460,11 +785,35 @@ namespace DynamicIslands.Editor
 						if ((i + k) % 2 == 0) { tri(i, k, i + 1, k, i + 1, k + 1); tri(i, k, i + 1, k + 1, i, k + 1); }
 						else { tri(i, k, i + 1, k, i, k + 1); tri(i + 1, k, i + 1, k + 1, i, k + 1); }
 					}
+				// (and from that edge back into the way in, so nothing is seen between it and the wall behind)
+				foreach (int[] one in hem)
+				{
+					int[] m = one; Vector3 a = at3(m[0], m[1]), b = at3(m[2], m[3]), back = -outward * IntoWay;
+					Vector3 fn = Vector3.Cross(b - a, back).normalized, to = plug.TransformPoint(new Vector3(mid.x, mid.y, zf)) - (a + b) * 0.5f;
+					if (Vector3.Dot(fn, to) < 0f) { Vector3 w = a; a = b; b = w; fn = -fn; m = new[] { m[2], m[3], m[0], m[1] }; }
+					Vector3 ln = skT.InverseTransformDirection(fn);
+					float ax = Mathf.Abs(ln.x), ay = Mathf.Abs(ln.y), az = Mathf.Abs(ln.z);
+					int side = ay >= ax && ay >= az ? 1 : ax >= az ? 0 : 2;
+					Vector3 na = light[m[0], m[1]], nb = light[m[2], m[3]];
+					foreach (KeyValuePair<Vector3, Vector3> v in new[] { new KeyValuePair<Vector3, Vector3>(a, na), new KeyValuePair<Vector3, Vector3>(b, nb), new KeyValuePair<Vector3, Vector3>(b + back, nb), new KeyValuePair<Vector3, Vector3>(a, na), new KeyValuePair<Vector3, Vector3>(b + back, nb), new KeyValuePair<Vector3, Vector3>(a + back, na) })
+					{
+						tris.Add(verts.Count);
+						verts.Add(plug.InverseTransformPoint(v.Key));
+						norms.Add(plug.InverseTransformDirection(v.Value.sqrMagnitude > 1e-6f ? (fn * 0.5f + v.Value.normalized).normalized : fn).normalized);
+						uvs.Add(CaveTool.SkinSideUv(side, skT.InverseTransformPoint(v.Key)) + off[side]);
+					}
+				}
 				if (tris.Count == 0) { done(0); yield break; }
 				var mesh = new Mesh { name = Name };
 				if (verts.Count > 65000) mesh.indexFormat = IndexFormat.UInt32;
 				mesh.SetVertices(verts); mesh.SetNormals(norms); mesh.SetUVs(0, uvs); mesh.SetTriangles(tris, 0);
 				mesh.RecalculateBounds();
+				Doing = "the collider";
+				int baked = mesh.GetInstanceID();
+				Task bake = Task.Run(() => Physics.BakeMesh(baked, false));
+				while (Wait(bake, later)) yield return null;
+				if (den == null || plug == null || skin == null) { UnityEngine.Object.Destroy(mesh); yield break; }
+				Doing = "putting it up";
 				var go = new GameObject(Name) { layer = plug.gameObject.layer };
 				go.transform.SetParent(plug, false);
 				go.AddComponent<MeshFilter>().sharedMesh = mesh;

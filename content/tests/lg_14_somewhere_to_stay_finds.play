@@ -4,4 +4,5 @@ offset -15.7868 -5.9409
 hour 10
 expect step 0
 read Freight Slip 14
+expect page Freight Slip 14
 expect step 0

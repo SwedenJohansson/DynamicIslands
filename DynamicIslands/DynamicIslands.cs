@@ -499,9 +499,16 @@ namespace DynamicIslands
 			catch (Exception e) { TickError("Hotbar key tabs", e); }
 			try { MonsterGear.Tick(); BlueprintBarrels.Tick(); }
 			catch (Exception e) { TickError("Blueprint barrels", e); }
+			try { Editor.ShopGoods.Tick(); }
+			catch (Exception e) { TickError("ShopGoods", e); }
 			try { Editor.ChessGames.Tick(); }
 			catch (Exception e) { TickError("Chess", e); }
 			try { Editor.OreWorld.Tick(); } catch (Exception e) { TickError("the ore things", e); }
+			try { Editor.FishDishes.Tick(); } catch (Exception e) { TickError("the fish dishes", e); }
+			try { Editor.AquaWorld.Tick(); } catch (Exception e) { TickError("the aquariums", e); }
+			try { Editor.OldComputers.Tick(); } catch (Exception e) { TickError("the old computers", e); }
+			try { Editor.PzWorld.Tick(); } catch (Exception e) { TickError("the computer's games", e); }
+			try { Editor.Throwing.Tick(); } catch (Exception e) { TickError("what is thrown", e); }
 			try { Editor.PetWorld.Tick(); }
 			catch (Exception e) { TickError("Animals of the raft", e); }
 			try { WorldRandomizer.Tick(); ScrambledBlueprints.Tick(); }

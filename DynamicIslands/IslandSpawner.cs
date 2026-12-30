@@ -87,11 +87,20 @@ namespace DynamicIslands.Editor
 			foreach (UnityEngine.AI.NavMeshSurface s in root.GetComponents<UnityEngine.AI.NavMeshSurface>())
 				if (s.navMeshData != null) made.Add(s.navMeshData);
 			// (the hill's collider has its own, one-sided)
+			var seen = new HashSet<Mesh>();
 			foreach (Mesh m in root.GetComponentsInChildren<MeshFilter>(true).Select(f => f.sharedMesh).Concat(root.GetComponentsInChildren<MeshCollider>(true).Select(c => c.sharedMesh)))
 			{
-				if (m != null && (m.name == "CI_FlyingUnderside" || m.name == "CI_FlyingCoast" || m.name.StartsWith(CaveMountain.SkinName, System.StringComparison.Ordinal) || m.name == CaveGround.SkirtName) && !made.Contains(m)) made.Add(m);
+				if (m != null && (m.name == "CI_FlyingUnderside" || m.name == "CI_FlyingCoast" || m.name.StartsWith(CaveMountain.SkinName, System.StringComparison.Ordinal) || m.name == CaveGround.SkirtName || CaveNet(m.name)) && seen.Add(m)) made.Add(m);
 			}
 			return made;
+		}
+
+		/// <summary>A net made for one cave of one island (its front wall and that wall's outside, dark sleeve and collider, the rock over
+		/// its mouth, the joints of dug tunnels): 12-31, these stayed in memory with every island that went.</summary>
+		static bool CaveNet(string name)
+		{
+			return name.StartsWith(CaveTool.PlugName, System.StringComparison.Ordinal) || name.StartsWith(CaveTool.MouthName, System.StringComparison.Ordinal)
+				|| name == CaveTool.JoinName;
 		}
 
 		static System.Collections.IEnumerator FreeLater(List<Object> made)

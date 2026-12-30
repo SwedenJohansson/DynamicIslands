@@ -4,13 +4,13 @@ offset -0.0187 0.0226
 hour 10
 expect step 0
 kill Cave crawler
-kill Polar bear
+kill Dusk moth
 # frostwest
-walk 28.5 19.5 to 23.5 25.5 to 21 26.75
-walk 21 26.75 to 23.5 25.5 to 28.5 19.5
+walk 28.5 19.5 to 23.5 25.5 to 21 26.75 below=6.5
+walk 21 26.75 to 23.5 25.5 to 28.5 19.5 below=6.5
 # frosteast
-walk 31.5 19.7 to 38 22.5 to 41.5 16 to 40 7 to 37.5 2 to 33 2
-walk 33 2 to 37.5 2 to 40 7 to 41.5 16 to 38 22.5 to 31.5 19.7
+walk 31.5 19.7 to 38 22.5 to 41.5 16 to 40 7 to 37.5 2 to 33 2 below=6.5
+walk 33 2 to 37.5 2 to 40 7 to 41.5 16 to 38 22.5 to 31.5 19.7 below=6.5
 run CIClearInventory
 wait 1
 openat 18.8 27.8
@@ -19,4 +19,9 @@ expect item DI_DecorKnight 1
 read Freight Slip 8
 read Half a Horse
 read Wages in Kind
+read Paid in Kind: Cod Chowder
+expect page Freight Slip 8
+expect page Half a Horse
+expect page Wages in Kind
+expect page Paid in Kind: Cod Chowder
 expect step 0

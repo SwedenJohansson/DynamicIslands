@@ -313,8 +313,24 @@ namespace DynamicIslands.Editor
 
 		static List<string> fishNames;
 
-		/// <summary>A fish ("any fish" steps): Raft's raw fish (Raw_...) and trophy fish, not the other things its rod brings up.</summary>
-		internal static bool IsFish(string item) { return item != null && (item.StartsWith("Raw_", StringComparison.OrdinalIgnoreCase) || item.StartsWith("TrophyFish_", StringComparison.OrdinalIgnoreCase)); }
+		/// <summary>A fish ("any fish" steps): Raft's raw fish (Raw_...), trophy fish and the new ones (NewFish), not the other things its rod brings up.</summary>
+		internal static bool IsFish(string item) { return item != null && (item.StartsWith("Raw_", StringComparison.OrdinalIgnoreCase) || item.StartsWith("TrophyFish_", StringComparison.OrdinalIgnoreCase) || NewFish.RawOf(item) != null); }
+
+		/// <summary>Whether a quest near this player waits for just this fish now (then none of the new ones takes its place).</summary>
+		internal static bool FishWanted(string item)
+		{
+			foreach (IslandWorldState.Entry e in IslandWorldState.Islands)
+			{
+				if (e.Root == null) continue;
+				for (int n = 0, quests = QuestTracker.QuestsOf(e); n < quests; n++)
+				{
+					IslandQuest q = QuestTracker.QuestOf(e, n);
+					int step = QuestTracker.StepOf(e, n);
+					if (q.Exists && step < q.Steps.Count && q.Steps[step].Type == Fish && item.Equals(q.Steps[step].Target.Trim(), StringComparison.OrdinalIgnoreCase) && QuestTracker.Near(e, CraftReach)) return true;
+				}
+			}
+			return false;
+		}
 
 		/// <summary>The fish Raft's rod catches (its bait pools), or a fixed list while none is loaded.</summary>
 		public static List<string> FishNames()
@@ -344,7 +360,7 @@ namespace DynamicIslands.Editor
 				}
 			}
 			catch (Exception ex) { Debug.LogWarning("[CUSTOM ISLANDS] [quest fish] " + ex.Message); }
-			if (names.Count > 0) { fishNames = names; return names; }
+			if (names.Count > 0) { names.AddRange(NewFish.RawNames); fishNames = names; return names; }
 			return new List<string> { "Raw_Pomfret", "Raw_Mackerel", "Raw_Herring", "Raw_Tilapia", "Raw_Catfish", "Raw_Salmon" };
 		}
 
@@ -551,7 +567,9 @@ namespace DynamicIslands.Editor
 			{
 				Network_Player p = Traverse.Create(__instance).Field("playerNetwork").GetValue<Network_Player>();
 				for (Transform t = __instance.transform; p == null && t != null; t = t.parent) p = t.GetComponent<Network_Player>();
-				if (got != null && p != null && p.IsLocalPlayer) QuestSteps.Caught(got.UniqueName, 1);
+				if (got == null || p == null || !p.IsLocalPlayer) return;
+				QuestSteps.Caught(got.UniqueName, 1);
+				FishRecords.Caught(got.UniqueName);
 			}
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [quest fish] " + e.Message); }
 		}
@@ -561,6 +579,8 @@ namespace DynamicIslands.Editor
 	[HarmonyPatch(typeof(FishingBaitHandler), "GetRandomItemFromCurrentBaitPool")]
 	static class QuestStepsFishPool
 	{
+		// (last: what the lure and the new fish made of it)
+		[HarmonyPriority(Priority.Last)]
 		static void Postfix(Item_Base __result) { if (QuestStepsFish.pulling && __result != null) QuestStepsFish.pulled = __result; }
 	}
 

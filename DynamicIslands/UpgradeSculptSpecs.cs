@@ -150,6 +150,7 @@ namespace DynamicIslands.Editor
 			{ "DI_EelLamp", "GearEelLamp: .=tool; view -.5,-.75,.8" },
 			{ "DI_BillSword", "GearBillSword: .=tool; view -1,.1,.15" },
 			{ "DI_HatAdmiral", "CosAdmiralHat: .=tool@0.0031,-1.7097,-0.0542/1.55,0,0/1.0154; view -.5,.25,1" },
+			{ "DI_PirateHat", "ShopPirateHat: .=tool@0.0019,-1.9149,-0.2427/7.70,0,0/1.1592; view .5,.3,1" },
 			{ "DI_HatCorsair", "CosCorsairHat: .=tool@0.0019,-1.9149,-0.2427/7.70,0,0/1.1592; view .5,.3,1" },
 			{ "DI_HatExplorer", "CosExplorerHat: .=tool@-0.0012,-1.7976,-0.2872/9.60,0,0/1.0900; view -.6,.3,1" },
 			{ "DI_HatChieftain", "CosChieftainMask: .=tool@0,-1.5654,-.0813/-1.45,0,0/.9705; view -.45,.12,1" },

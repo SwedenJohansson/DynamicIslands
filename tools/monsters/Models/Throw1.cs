@@ -1,0 +1,60 @@
+using System; using System.Collections.Generic; using System.Linq; using System.Numerics;
+using V = System.Numerics.Vector3; using Q = System.Numerics.Quaternion; using static Sculpt.M;
+namespace Sculpt {
+/// <summary>Harmless throwing (Throwing.cs): a water balloon (four times as big as it is, pale: the game gives it one of three colours), a cream pie (five times, in the place of Raft's clay
+/// plate as the dishes are), the splat it leaves (twice) and the cream on a face (where it sits in the player's rest pose, metres from the ground between its feet).</summary>
+public static partial class Models {
+  /// <summary>Full of water: round and heavy at one end (up here), drawn out to its neck at y -.40; the rolled rim under the knot at -.50.</summary>
+  static void Rubber(Model m, V at, Q q, float s, int a, int b, int dark, int tris) { Q i = Q.Inverse(q); V L(V p) => Rot(i, p - at) / s; V W(V p) => at + Rot(q, p * s);
+    var pa = new Paint(a, b, .86f, 0, 2.2f) { Pattern = (p, n, c) => { V l = L(p); float g = MathF.Atan2(l.X, l.Z); c = Mix(c, Hex(dark), .65f * Smooth(-.20f, -.42f, l.Y)); c = Mix(c, Hex(dark), .40f * Smooth(-.24f, -.36f, l.Y) * Smooth(.2f, .9f, MathF.Sin(g * 9 + 2 * Noise(l * 7)))); c = Mix(c, new V(1), .55f * Smooth(.052f, .030f, (v((l.X + .13f) * .75f, l.Y - .13f, l.Z > 0 ? 0 : 1)).Length())); return Mix(c, new V(1), .16f * Smooth(.35f, .95f, V.Dot(n, Rot(q, V.UnitY)))); } };
+    var o = Bit(m, "skin", "root", .0125f * s, tris, pa, .02f * s); o.Blend(.16f * s); o.Ball(at, v(.300f, .275f, .300f) * s, q); o.Ball(W(v(0, -.150f, 0)), v(.185f, .175f, .185f) * s, q); o.Blend(.10f * s).Limb(W(v(0, -.27f, 0)), W(v(0, -.42f, 0)), .070f * s, .030f * s); o.Bump = p => { V l = L(p); float g = MathF.Atan2(l.X, l.Z); return s * (.0045f * MathF.Sin(g * 9 + 2 * Noise(l * 7)) * Smooth(-.22f, -.37f, l.Y) + .006f * Noise(l * 3.1f)); };
+    var k = Bit(m, "knot", "root", .0080f * s, tris / 3, new Paint(dark, a, .6f, 0, 9), .012f * s); k.Add(new Torus(W(v(.004f, -.418f, 0)), q * Eul(10, 0, 6), .030f * s, .021f * s)); k.Add(new Torus(W(v(-.004f, -.436f, .006f)), q * Eul(-34, 20, 8), .026f * s, .016f * s)); k.Turned(W(v(0, -.505f, 0)), q * Eul(6, 0, -5), Poly.Of(0, .06f * s, .016f * s, .055f * s, .026f * s, .030f * s, .050f * s, .004f * s, .044f * s, -.004f * s, 0, .020f * s), .004f * s); k.Add(new Torus(W(v(-.003f, -.505f, .002f)), q * Eul(6, 0, -5), .050f * s, .0095f * s)); }
+  public static Model ThrowBalloon() { var m = Thing("ThrowBalloon", 0x9a9aa4); m.Low = .80f; m.AoFar = .1f; Rubber(m, V.Zero, Q.Identity, 1, 0xe4e4e4, 0xf2f2f2, 0xb4b4b4, 1000); return m; }
+  /// <summary>Only for the picture in the bag: one of each colour.</summary>
+  public static Model ItemWaterBalloon() { var m = Thing("ItemWaterBalloon", 0x3a2f4a); m.Tex = 1024;
+    Rubber(m, v(.02f, .02f, .26f), Eul(14, 0, 152), 1.02f, 0xd8261e, 0xee4030, 0x8e1210, 900); Rubber(m, v(-.36f, .22f, -.10f), Eul(-10, 0, 218), .94f, 0x1f62d8, 0x3a86f0, 0x123c92, 900); Rubber(m, v(.36f, .28f, -.16f), Eul(-6, 0, 140), .90f, 0xf2b21a, 0xffcf3a, 0xb47408, 900); return m; }
+
+  // ---- The pie ----
+  static Paint Cream(float s = 1) => new Paint(0xf6ead2, 0xfffaf0, .48f, 0, 4 * s) { Pattern = (p, n, c) => Mix(c, Hex(0xe2cfae), .45f * Smooth(.1f, .7f, Noise(p * 9 * s)) * Smooth(.5f, -.3f, n.Y)) };
+  /// <summary>A dollop squeezed out of a bag: ridges that turn to a point.</summary>
+  static void Dollop(Part p, V at, float r, float h, float turn, Q? lean = null) { Q q = lean ?? Q.Identity, i = Q.Inverse(q); p.Add(new Own(at + Rot(q, v(0, h * .4f, 0)), MathF.Max(r, h) * 1.25f, w => { V l = Rot(i, w - at); float t = Clamp01(l.Y / h), rr = r * MathF.Pow(MathF.Max(1 - t, 0), .62f) * (1 + .12f * MathF.Sin(t * 3.1f)), a = MathF.Atan2(l.X, l.Z), d = MathF.Sqrt(l.X * l.X + l.Z * l.Z); rr *= 1 + .13f * MathF.Cos(6 * (a + turn + 1.9f * t)); return SMax(SMax((d - rr) * .62f, -l.Y - r * .25f, .01f), l.Y - h, .012f); })); }
+  static void Cherry(Model m, V at, float r, V stalk) { var b = Bit(m, "cherry", "root", r * .11f, 420, new Paint(0xb00c1c, 0xd82030, .92f, 0, 6) { Pattern = (p, n, c) => { V l = (p - at) / r; c = Mix(c, Hex(0x5c0410), .7f * Smooth(.30f, .10f, (l - v(0, .92f, 0)).Length())); return Mix(c, Hex(0xffc4c0), .85f * Smooth(.26f, .14f, (l - v(-.42f, .62f, .62f)).Length())); } }, r * .06f); b.Ball(at, v(r, r * .94f, r)); b.Add(new Ell(at + v(0, r * 1.02f, 0), v(r * .26f, r * .20f, r * .26f), Q.Identity), true);
+    if (stalk != V.Zero) { var s = Bit(m, "stalk", "root", r * .10f, 200, new Paint(0x5a6a1e, 0x86923a, .3f, 0, 12), .002f); V a = at + v(0, r * .72f, 0); s.Pipe(new[] { a, a + stalk * .45f + v(-r * .15f, 0, 0), a + stalk }, Rad(r * .10f, r * .085f, r * .16f), 6); } }
+  /// <summary>A crimped tin (its rim at y .07, .60 from the middle), a golden crust, a heap of whipped cream with a cherry on it.</summary>
+  public static Model ThrowPie() { var m = Thing("ThrowPie", 0x4a3a30); m.Low = .80f; m.AoFar = .12f; m.Tex = 1024;
+    var tin = Bit(m, "tin", "root", .0135f, 1100, new Paint(0xa9adb0, 0xc9ccce, .62f, .72f, 5) { Pattern = (p, n, c) => Mix(Mix(c, Hex(0x74797c), .6f * Smooth(.15f, .6f, Noise(p * v(5, 14, 5)))), Hex(0x8c5a34), .35f * Smooth(.45f, .7f, Noise(p * 6 + v(3, 1, 8)))) }, .008f);
+    tin.Turned(V.Zero, Q.Identity, Poly.Of(0, -.130f, .400f, -.130f, .425f, -.118f, .560f, .052f, .625f, .058f, .632f, .070f, .622f, .080f, .545f, .076f, .405f, -.100f, 0, -.105f), .006f); tin.Bump = p => { float r = MathF.Sqrt(p.X * p.X + p.Z * p.Z); return .0085f * MathF.Cos(MathF.Atan2(p.X, p.Z) * 26) * Smooth(.42f, .56f, r); };
+    var cr = Bit(m, "crust", "root", .0130f, 1000, new Paint(0xc98436, 0xe6ad5c, .28f, 0, 5) { Pattern = (p, n, c) => Mix(Mix(c, Hex(0x8a4c18), .65f * Smooth(.10f, .6f, Fbm(p * 9, 3)) * Smooth(-.2f, .6f, n.Y)), Hex(0xf4cc86), .5f * Smooth(.3f, .7f, Noise(p * 21))) }, .02f);
+    cr.Turned(V.Zero, Q.Identity, Poly.Of(0, -.09f, .41f, -.09f, .53f, .060f, .50f, .085f, 0, .070f), .008f); for (int i = 0; i < 22; i++) { float a = i * 2 * Pi / 22; V c = v(MathF.Sin(a) * .535f, .092f, MathF.Cos(a) * .535f); cr.Ball(c, v(.064f, .036f, .050f), Eul(0, a * 180 / Pi + 32, 12)); } cr.Bump = p => .006f * Fbm(p * 14, 2);
+    var w = Bit(m, "cream", "root", .0125f, 2600, Cream(), .035f); w.Ball(v(0, .095f, 0), v(.485f, .115f, .485f)); for (int i = 0; i < 9; i++) { float a = i * 2 * Pi / 9 + .2f; Dollop(w, v(MathF.Sin(a) * .375f, .125f, MathF.Cos(a) * .375f), .108f, .165f, i * 1.3f, Eul(8 * MathF.Cos(a), 0, -8 * MathF.Sin(a))); } for (int i = 0; i < 5; i++) { float a = i * 2 * Pi / 5; Dollop(w, v(MathF.Sin(a) * .185f, .180f, MathF.Cos(a) * .185f), .112f, .170f, i * 2.1f); } Dollop(w, v(0, .215f, 0), .150f, .150f, .4f); w.Bump = p => .005f * Noise(p * 11);
+    Cherry(m, v(.005f, .402f, .010f), .088f, v(.07f, .17f, .03f));
+    var ch = Bit(m, "flakes", "root", .0075f, 420, new Paint(0x3c2010, 0x5e3820, .45f, 0, 9), .001f); for (int i = 0; i < 15; i++) { float a = i * 2.399f, r = .13f + .021f * i; V c = v(MathF.Sin(a) * r, 0, MathF.Cos(a) * r); float y = .50f; while (y > .05f && w.Eval(v(c.X, y, c.Z)) > .002f) y -= .004f; ch.Block(v(c.X, y + .001f, c.Z), v(.036f, .0055f, .012f), Eul(Hash(i, 1, 1) * 30 - 15, Hash(i, 2, 1) * 360, Hash(i, 3, 1) * 30 - 15), .003f); }
+    return m; }
+
+  /// <summary>What is left of one on a floor or a wall: a star of cream with drops round it, crumbs and the cherry. Lies on y 0, half a unit to each side (twice as big as it is).</summary>
+  public static Model ThrowSplat() { var m = Thing("ThrowSplat", 0x5a4a3a); m.Low = .86f; m.AoFar = .08f;
+    var c = Bit(m, "cream", "root", .0125f, 1900, Cream(1.3f), .05f); c.Ball(v(0, -.005f, 0), v(.23f, .075f, .215f)); c.Ball(v(.08f, .02f, -.05f), v(.12f, .07f, .10f)); c.Ball(v(-.09f, .015f, .06f), v(.11f, .065f, .12f));
+    float[] len = { .47f, .33f, .42f, .36f, .49f, .31f, .44f, .35f, .40f, .30f, .46f }; for (int i = 0; i < len.Length; i++) { float a = i * 2 * Pi / len.Length + .22f * MathF.Sin(i * 5.1f), l = len[i]; V d = v(MathF.Sin(a), 0, MathF.Cos(a)), s = v(d.Z, 0, -d.X) * (.03f * MathF.Sin(i * 3.3f)); c.Pipe(new[] { d * .12f + v(0, .01f, 0), d * (l * .62f) + s + v(0, .004f, 0), d * (l - .035f) + v(0, .006f, 0) }, Rad(.085f, .034f, .026f), 5); c.Ball(d * (l - .02f), v(.043f, .030f, .043f)); }
+    c.Bump = p => .012f * Noise(p * 8) + .005f * Noise(p * 23); c.Add(new Box(v(0, -.30f, 0), v(1, .30f, 1), Q.Identity, 0), true);
+    var dr = Bit(m, "drops", "root", .0085f, 420, Cream(1.3f), .004f); for (int i = 0; i < 11; i++) { float a = i * 2.399f + .5f, r = .40f + .10f * Hash(i, 4, 2), s = .014f + .016f * Hash(i, 5, 2); dr.Ball(v(MathF.Sin(a) * r, 0, MathF.Cos(a) * r), v(s, s * .62f, s)); }
+    var k = Bit(m, "crumbs", "root", .0080f, 420, new Paint(0xc07a30, 0xe0a656, .25f, 0, 9), .001f); for (int i = 0; i < 9; i++) { float a = i * 2.399f + 1.1f, r = .07f + .033f * i; k.Add(new Boulder(v(MathF.Sin(a) * r, r < .2f ? .076f : .034f, MathF.Cos(a) * r), v(.026f, .016f, .021f), Eul(20 * MathF.Sin(i), i * 77, 12), 40 + i, 9, .004f)); }
+    Cherry(m, v(.10f, .105f, .07f), .044f, V.Zero); return m; }
+
+  /// <summary>Cream on a face: over brow, nose, cheeks and chin, the eyes wiped free. Bone DEF-head, at 0, turn 0, size 1.</summary>
+  public static Model ThrowFace() { var m = Thing("ThrowFace", 0x6a5a4a); m.Tex = 512; m.Low = .88f; m.AoFar = .02f;
+    // a place on the head: degrees to the side and up from between the eyes, how far off the skin
+    V At(float side, float up, float off) { float a = side * Pi / 180, e = up * Pi / 180; V d = v(MathF.Sin(a) * MathF.Cos(e), MathF.Sin(e), MathF.Cos(a) * MathF.Cos(e)); float k = MathF.Pow(MathF.Pow(MathF.Abs(d.X) / .105f, 2.5f) + MathF.Pow(MathF.Abs(d.Y) / .125f, 2.5f) + MathF.Pow(MathF.Abs(d.Z) / .100f, 2.5f), -1 / 2.5f); return v(0, 1.600f, 0) + d * (k + off); }
+    var c = Bit(m, "cream", "root", .0029f, 2700, Cream(2.4f), .013f); void Lump(float side, float up, float r, float off = .002f) { V p = At(side, up, off), d = V.Normalize(p - v(0, 1.6f, 0)); c.Ball(p, v(r, r * .62f, r), Up(d)); }
+    // the middle: brow, both cheeks, mouth
+    foreach (var (x, y, r) in new[] { (0f, 24f, .034f), (-22f, 27f, .029f), (21f, 29f, .027f), (6f, 38f, .027f), (-33f, -13f, .031f), (32f, -11f, .030f), (-13f, -17f, .028f), (13f, -19f, .028f), (0f, -33f, .031f), (-24f, -32f, .025f), (22f, -34f, .024f), (0f, 3f, .021f), (-44f, 6f, .020f), (45f, 9f, .019f) }) Lump(x, y, r);
+    // what flew outwards
+    foreach (var (x, y, x2, y2, r) in new[] { (-28f, 32f, -45f, 46f, .013f), (4f, 42f, 10f, 60f, .015f), (28f, 34f, 52f, 46f, .012f), (44f, 8f, 62f, 13f, .013f), (36f, -14f, 60f, -20f, .014f), (-46f, 6f, -63f, 4f, .012f), (-37f, -16f, -58f, -28f, .014f) }) { V a = At(x, y, .002f), b = At((x + x2) / 2, (y + y2) / 2, .002f), e = At(x2, y2, .003f); c.Pipe(new[] { a, b, e }, Rad(r * 1.35f, r * .74f, r * .34f), 5); }
+    // what runs down
+    foreach (var (x, y, l, r) in new[] { (-30f, -34f, .042f, .0105f), (9f, -42f, .036f, .0095f), (27f, -36f, .024f, .0080f) }) { V a = At(x, y, .006f), b = a + v(0, -l, -.004f); c.Limb(a, b, r, r * .62f); c.Ball(b, v(r * .84f, r * 1.05f, r * .84f)); }
+    // the heap on the nose, turned to a point
+    Dollop(c, v(.002f, 1.572f, .104f), .036f, .062f, .5f, Up(v(.10f, -.16f, 1)));
+    c.Bump = p => .0022f * Noise(p * 34); foreach (float s in new[] { -1f, 1f }) c.Add(new Ell(v(s * .0385f, 1.6070f, .112f), v(.0195f + .002f * s, .0145f - .001f * s, .060f), Eul(0, s * 10, s * 8)), true); c.Add(new Box(v(0, 1.6f, -.11f), v(.3f, .3f, .10f), Q.Identity, 0), true);
+    var k = Bit(m, "crumbs", "root", .0014f, 260, new Paint(0xc07a30, 0xe0a656, .25f, 0, 60), .0004f); int n = 0; foreach (var (x, y) in new[] { (-34f, -12f), (31f, -15f), (-12f, 31f), (18f, 36f), (-6f, -34f), (40f, 7f) }) { V d = V.Normalize(At(x, y, 0) - v(0, 1.6f, 0)); float o = .035f; while (o > 0 && c.Eval(At(x, y, o)) > 0) o -= .0005f; k.Add(new Boulder(At(x, y, o + .001f), v(.0052f, .0034f, .0043f), Up(d) * Eul(0, n * 77, 12), 60 + n++, 9, .0008f)); }
+    return m; }
+}
+}

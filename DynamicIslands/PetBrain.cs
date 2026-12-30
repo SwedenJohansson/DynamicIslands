@@ -28,17 +28,24 @@ namespace DynamicIslands.Editor
 
 		/// <summary>The raft's floor under a point (in the raft's space), from so far above it to so far below; the highest there is. Between two floor pieces,
 		/// where a ray slips through, there is floor when it is on both sides, a hand's width apart.</summary>
-		public static bool Under(Vector3 at, float up, float down, out float y)
+		public static bool Under(Vector3 at, float up, float down, out float y) { return Under(at, up, down, out y, false); }
+		/// <summary>bare: the top of a bed, a tray (the collider of each is a plain box, higher than what is drawn there) or a plot (a grass plot is a flat box of 5 cm) is no floor.</summary>
+		public static bool Under(Vector3 at, float up, float down, out float y, bool bare)
 		{
-			if (Ray(at, up, down, out y)) return true;
-			for (int i = 0; i < 4; i++) { Vector3 off = (i == 0 ? new Vector3(1f, 0f, 0f) : i == 1 ? new Vector3(0f, 0f, 1f) : i == 2 ? new Vector3(0.7f, 0f, 0.7f) : new Vector3(0.7f, 0f, -0.7f)) * 0.06f; float a, b; if (Ray(at + off, up, down, out a) && Ray(at - off, up, down, out b) && Mathf.Abs(a - b) < Same) { y = Mathf.Max(a, b); return true; } }
+			if (Ray(at, up, down, out y, bare)) return true;
+			for (int i = 0; i < 4; i++) { Vector3 off = (i == 0 ? new Vector3(1f, 0f, 0f) : i == 1 ? new Vector3(0f, 0f, 1f) : i == 2 ? new Vector3(0.7f, 0f, 0.7f) : new Vector3(0.7f, 0f, -0.7f)) * 0.06f; float a, b; if (Ray(at + off, up, down, out a, bare) && Ray(at - off, up, down, out b, bare) && Mathf.Abs(a - b) < Same) { y = Mathf.Max(a, b); return true; } }
 			return false;
 		}
-		static bool Ray(Vector3 at, float up, float down, out float y)
+		static bool NoFloor(Collider c) { return c.GetComponentInParent<PetThing>() != null || c.GetComponentInParent<Cropplot>() != null; }
+		/// <summary>An animal, a player or a dropped thing on the raft is no floor, however flat its box is.</summary>
+		static bool Moving(Collider c) { return c.GetComponentInParent<Block>() == null && (c.attachedRigidbody != null && !c.attachedRigidbody.isKinematic || c.GetComponentInParent<AI_NetworkBehaviour>() != null || c.GetComponentInParent<Network_Player>() != null || c.GetComponentInParent<PickupItem>() != null); }
+		/// <summary>Tests: what the last floor found belongs to.</summary>
+		internal static Collider Found;
+		static bool Ray(Vector3 at, float up, float down, out float y, bool bare)
 		{
 			Masks(); y = 0f; Transform pivot = PetBody.Pivot; if (pivot == null) return false; float best = float.MaxValue; bool found = false;
 			int n = Physics.RaycastNonAlloc(pivot.TransformPoint(at + Vector3.up * up), -pivot.up, hits, up + down, floors, QueryTriggerInteraction.Ignore);
-			for (int i = 0; i < n; i++) if (hits[i].distance < best && hits[i].distance > 0f && Vector3.Dot(hits[i].normal, pivot.up) > 0.98f && Raft(hits[i].collider, pivot)) { best = hits[i].distance; found = true; y = pivot.InverseTransformPoint(hits[i].point).y; }
+			for (int i = 0; i < n; i++) if (hits[i].distance < best && hits[i].distance > 0f && Vector3.Dot(hits[i].normal, pivot.up) > 0.98f && Raft(hits[i].collider, pivot) && !Moving(hits[i].collider) && !(bare && NoFloor(hits[i].collider))) { best = hits[i].distance; found = true; Found = hits[i].collider; y = pivot.InverseTransformPoint(hits[i].point).y; }
 			return found;
 		}
 
@@ -58,11 +65,30 @@ namespace DynamicIslands.Editor
 			return true;
 		}
 
+		/// <summary>Can a thing of this size lie here? Level floor under all of it (y: its height), and nothing of the raft in it from "from" over the floor up.</summary>
+		public static bool Lies(Vector3 at, float yaw, Vector3 size, float from, out float y)
+		{
+			y = at.y; Quaternion turn = Quaternion.Euler(0f, yaw, 0f); float top = float.MinValue, low = float.MaxValue, h;
+			for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) { if (!Under(at + turn * new Vector3(x * size.x * 0.45f, 0f, z * size.z * 0.45f), Same, 2f * Same, out h, true)) return false; top = Mathf.Max(top, h); low = Mathf.Min(low, h); if (top - low > 0.025f) return false; }
+			y = top; Transform pivot = PetBody.Pivot; float high = Mathf.Max(0.05f, size.y - from); int n = Physics.OverlapBoxNonAlloc(pivot.TransformPoint(new Vector3(at.x, y + from + high / 2f, at.z)), new Vector3(size.x, high, size.z) / 2f, over, pivot.rotation * turn, solids, QueryTriggerInteraction.Ignore);
+			for (int i = 0; i < n; i++) { Collider c = over[i]; if (c == null || c.attachedRigidbody != null && !c.attachedRigidbody.isKinematic || c.GetComponentInParent<AI_NetworkBehaviour>() != null || c.GetComponentInParent<Network_Player>() != null || c.GetComponentInParent<PickupItem>() != null) continue; Block b = c.GetComponentInParent<Block>(); if (b != null && !b.hasBeenPlaced) continue; return false; }
+			// (the box begins over "from", so what is lower is looked for from above, all over its outline and a little beyond: 3 cm apart, the corners and edges too. A plot's edge or a rim under a part of it, or a bed: no.)
+			float wx = size.x + 0.01f, wz = size.z + 0.01f; int nx = Mathf.Max(1, Mathf.CeilToInt(wx / 0.03f)), nz = Mathf.Max(1, Mathf.CeilToInt(wz / 0.03f));
+			for (int x = 0; x <= nx; x++) for (int z = 0; z <= nz; z++) { if (!Ray(at + turn * new Vector3(((float)x / nx - 0.5f) * wx, 0f, ((float)z / nz - 0.5f) * wz), 0.16f, 0.16f + Same, out h, false)) continue; if (NoFloor(Found) || h > low + 0.025f) return false; }
+			return true;
+		}
+
 		/// <summary>How far it is free to that side at the height of its head (at most so far).</summary>
 		public static float Room(Vector3 at, float yaw, float height, float far)
 		{
 			Masks(); Transform pivot = PetBody.Pivot; RaycastHit h; Vector3 dir = pivot.rotation * (Quaternion.Euler(0f, yaw, 0f) * Vector3.forward);
 			return Physics.Raycast(pivot.TransformPoint(at + Vector3.up * height), dir, out h, far, solids, QueryTriggerInteraction.Ignore) ? h.distance : far;
+		}
+
+		/// <summary>Can it walk straight from one spot to the other, both on this height? (The other counts, the one it stands on doesn't.)</summary>
+		public static bool Straight(Vector3 from, Vector3 to, float radius, float height)
+		{
+			Vector3 v = to - from; v.y = 0f; int n = Mathf.Max(1, Mathf.CeilToInt(v.magnitude / 0.10f)); for (int i = 1; i <= n; i++) if (!Stands(from + v * ((float)i / n), radius, height)) return false; return true;
 		}
 
 		static int RadiusStep(float r) { return Mathf.Clamp(Mathf.CeilToInt(r / 0.05f - 0.01f), 1, 7); }
@@ -97,15 +123,22 @@ namespace DynamicIslands.Editor
 	{
 		struct Node { public int X, Z, From; public float Cost; public bool Closed; }
 		readonly List<Node> nodes = new List<Node>(); readonly Dictionary<long, int> at = new Dictionary<long, int>(); readonly List<KeyValuePair<float, int>> heap = new List<KeyValuePair<float, int>>();
-		readonly float y, radius, height; readonly Func<Vector3, bool> goal; readonly Vector3? to; readonly int most; int closed;
+		readonly float y, radius, height; readonly Func<Vector3, bool> goal; readonly Vector3? to; readonly int most; int closed; readonly Func<int, int, int, int, bool> shut;
+		/// <summary>It stands on good floor, but between things: no spot of the grid can be reached from there.</summary>
+		public bool Hemmed { get; private set; }
 		public bool Done { get; private set; }
 		/// <summary>Null: no way there.</summary>
 		public List<Vector3> Path { get; private set; }
 
 		/// <summary>goal null: it only looks round (Pick then chooses a spot it has found).</summary>
-		public PetSearch(Vector3 from, float radius, float height, Vector3? to, Func<Vector3, bool> goal, int most)
+		public PetSearch(Vector3 from, float radius, float height, Vector3? to, Func<Vector3, bool> goal, int most, Func<int, int, int, int, bool> shut = null)
 		{
-			y = from.y; this.radius = radius; this.height = height; this.goal = goal; this.to = to; this.most = most; Add(Mathf.RoundToInt(from.x / PetFloor.Cell), Mathf.RoundToInt(from.z / PetFloor.Cell), -1, 0f);
+			this.shut = shut;
+			y = from.y; this.radius = radius; this.height = height; this.goal = goal; this.to = to; this.most = most; int mx = Mathf.RoundToInt(from.x / PetFloor.Cell), mz = Mathf.RoundToInt(from.z / PetFloor.Cell);
+			// (it begins on the spots round it that it can really walk to: one set down beside a post had its nearest spot behind the post, and tried to get there for ever, 12-30)
+			if (Mathf.Abs(from.x - mx * PetFloor.Cell) < 0.03f && Mathf.Abs(from.z - mz * PetFloor.Cell) < 0.03f || !PetFloor.Stands(from, radius, height)) { Add(mx, mz, -1, 0f); return; }
+			int fx = Mathf.FloorToInt(from.x / PetFloor.Cell), fz = Mathf.FloorToInt(from.z / PetFloor.Cell); for (int i = 0; i < 4; i++) { int x = fx + (i & 1), z = fz + (i >> 1); if (shut != null && shut(x, z, x, z)) continue; var p = new Vector3(x * PetFloor.Cell, y, z * PetFloor.Cell); if (PetFloor.Straight(from, p, radius, height)) Add(x, z, -1, new Vector2(p.x - from.x, p.z - from.z).magnitude / PetFloor.Cell); }
+			Hemmed = nodes.Count == 0;
 		}
 		static long Key(int x, int z) { return ((long)x << 32) ^ (uint)z; }
 		Vector3 P(Node n) { return new Vector3(n.X * PetFloor.Cell, y, n.Z * PetFloor.Cell); }
@@ -135,7 +168,7 @@ namespace DynamicIslands.Editor
 				var slant = new bool[4]; for (int d = 0; d < 4; d++) { if (!good[DX[d + 4] > 0 ? 0 : 1] || !good[DZ[d + 4] > 0 ? 2 : 3]) continue; bool later; slant[d] = PetFloor.Good(n.X + DX[d + 4], n.Z + DZ[d + 4], y, radius, height, out later); if (later) return; }
 				Pop(); n.Closed = true; nodes[i] = n; closed++;
 				if (goal != null && goal(P(n))) { Path = Way(i); Done = true; return; }
-				for (int d = 0; d < 4; d++) { if (good[d]) Add(n.X + DX[d], n.Z + DZ[d], i, n.Cost + 1f); if (slant[d]) Add(n.X + DX[d + 4], n.Z + DZ[d + 4], i, n.Cost + 1.414f); }
+				for (int d = 0; d < 4; d++) { if (good[d] && !(shut != null && shut(n.X, n.Z, n.X + DX[d], n.Z + DZ[d]))) Add(n.X + DX[d], n.Z + DZ[d], i, n.Cost + 1f); if (slant[d] && !(shut != null && shut(n.X, n.Z, n.X + DX[d + 4], n.Z + DZ[d + 4]))) Add(n.X + DX[d + 4], n.Z + DZ[d + 4], i, n.Cost + 1.414f); }
 			}
 		}
 
@@ -173,8 +206,8 @@ namespace DynamicIslands.Editor
 		public PetThing InBed { get { return inBed; } }
 		public bool Running { get { return running; } }
 		public string Doing { get { return now + (now == Do.Go ? " " + leg + "/" + (path != null ? path.Count : 0) : ""); } }
-		/// <summary>Tests: how often it fell, was put on another floor, and found no way.</summary>
-		public int Falls, Moved, NoWay, Walks; public float Far;
+		/// <summary>Tests: how often it fell, was put on another floor, found no way, and found something in its way.</summary>
+		public int Falls, Moved, NoWay, Walks, Blocked; public float Far;
 
 		float Radius { get { return b.Kind.Radius * b.Scale; } }
 		float Height { get { return b.Kind.Height * b.Scale; } }
@@ -185,7 +218,7 @@ namespace DynamicIslands.Editor
 		{
 			Transform pivot = PetBody.Pivot; running = true; b.transform.SetParent(pivot, true); at = pivot.InverseTransformPoint(b.transform.position); yaw = b.Move != null && b.Move.model != null ? (Quaternion.Inverse(pivot.rotation) * b.Move.model.rotation).eulerAngles.y : 0f;
 			try { b.Move.SetMovementType(MovementType.None); b.Move.useGravity = false; } catch { }
-			speed = fall = 0f; nextFloor = 0f; notNow.Clear(); inBed = bed = null; if (Lies()) return; float y; if (PetFloor.Under(at, 0.9f, 0.6f, out y)) { at.y = y; Settle(); } else Fall();
+			speed = fall = 0f; nextFloor = 0f; notNow.Clear(); shut.Clear(); inBed = bed = null; if (Lies()) return; float y; if (PetFloor.Under(at, 0.9f, 0.6f, out y)) { at.y = y; Settle(); } else Fall();
 		}
 
 		/// <summary>On its floor: from here on, if this spot is no good, from the nearest one that is.</summary>
@@ -236,7 +269,7 @@ namespace DynamicIslands.Editor
 				case Do.Fall: Falling(dt); break;
 				case Do.Idle: if (Time.time > until) Next(); break;
 				case Do.Sit: if (Time.time > until || Wants()) Next(); break;
-				case Do.Sleep: if (!Night || Wants() || Time.time < fleeUntil) { if (Time.time > until) Next(); } else until = Time.time + UnityEngine.Random.Range(0f, 25f); break;
+				case Do.Sleep: if (Night && tryBed && inBed == null && BedNow()) { Next(); break; } if (!Night || Wants() || Time.time < fleeUntil) { if (Time.time > until) Next(); } else until = Time.time + UnityEngine.Random.Range(0f, 25f); break;
 				case Do.Look: Looking(); break;
 				case Do.Go: Going(dt); break;
 				case Do.Turn: if (Face(wantYaw, dt)) Turned(); break;
@@ -305,6 +338,10 @@ namespace DynamicIslands.Editor
 		/// <summary>It has just been given one: it goes and tries it.</summary>
 		internal void TryBed() { tryBed = true; }
 
+		/// <summary>Asleep on the floor, and there is a bed for it (again) that it can try: it gets up for it. After each try in vain it waits longer.</summary>
+		bool BedNow() { PetThing t = PetWorld.BedOf(b); return t != null && WouldTry(t) && Mathf.Abs(t.Floor.y - at.y) <= 0.6f; }
+		int bedFails;
+
 		bool GoToBed(Do what)
 		{
 			PetThing t = PetWorld.BedOf(b); if (t == null || !WouldTry(t) || Mathf.Abs(t.Floor.y - at.y) > 0.6f) return false; tryBed = false; bedThen = what; float room = Radius + 0.42f; Search(t.Floor, p => t.Placed && t.Gap(p) < room && !Taken(p, 0.6f), 9000, Do.Look); bed = t; return true;
@@ -334,7 +371,7 @@ namespace DynamicIslands.Editor
 		{
 			Vector3 v = hopTo - hopFrom; v.y = 0f; if (v.sqrMagnitude > 0.001f) yaw = Mathf.MoveTowardsAngle(yaw, Mathf.Atan2(v.x, v.z) * Mathf.Rad2Deg, b.Kind.Turn * 1.6f * dt);
 			if (bed != null && !bed.Placed) { bed = null; Fall(); return; } float k = Mathf.Clamp01((Time.time - hopAt) / hopFor); at = Vector3.Lerp(hopFrom, hopTo, k) + Vector3.up * hopArc * 4f * k * (1f - k); if (k < 1f) return; at = hopTo;
-			if (bed != null) { inBed = bed; bed = null; before = hopFrom; float along = inBed.Turned; wantYaw = inBed.Bed == PetBedKind.Straw ? yaw : Mathf.Abs(Mathf.DeltaAngle(yaw, along)) < 90f ? along : along + 180f; then = bedThen; now = Do.Turn; return; }
+			if (bed != null) { inBed = bed; bed = null; bedFails = 0; before = hopFrom; float along = inBed.Turned; wantYaw = inBed.Bed == PetBedKind.Straw ? yaw : Mathf.Abs(Mathf.DeltaAngle(yaw, along)) < 90f ? along : along + 180f; then = bedThen; now = Do.Turn; return; }
 			b.Sound("step"); nextFloor = 0f; if (comeTo.HasValue) { Vector3 to = comeTo.Value; comeTo = null; Rest(0.2f); if (Come(to)) return; } Rest(Time.time < fleeUntil ? 0f : 0.3f);
 		}
 
@@ -355,15 +392,16 @@ namespace DynamicIslands.Editor
 		float Mouth { get { return b.Kind.Nose * b.Scale; } }
 		static float Flat(Vector3 v) { v.y = 0f; return v.magnitude; }
 
-		void Search(Vector3? to, Func<Vector3, bool> goal, int most, Do next) { path = null; search = new PetSearch(at, Radius, Height, to, goal, most); now = next; Mood(PetMood.Stand); }
+		void Search(Vector3? to, Func<Vector3, bool> goal, int most, Do next) { path = null; search = new PetSearch(at, Radius, Height, to, goal, most, Shut); now = next; Mood(PetMood.Stand); }
 
 		void Looking()
 		{
 			if (search == null) { Rest(1f); return; } search.Step(); if (!search.Done) return; PetSearch s = search; search = null;
+			if (s.Hemmed) { Vector3 out_; PetFloor.Clear(); if (PetFloor.Nearest(at, Radius, Height, 5, out out_)) { called = false; bool sleepy = bed != null; food = null; bed = null; if (sleepy) tryBed = true; Hop(out_, Jumps); return; } }
 			if (called) { called = false; if (s.Path != null) Go(s.Path); else Rest(1f); return; }
 			if (bed != null)
 			{
-				if (s.Path == null) { NoWay++; notNow[bed] = Time.time + 60f; PetWorld.WayToBed(b, false); bed = null; Rest(0.5f); return; } PetWorld.WayToBed(b, true); Go(s.Path); return;
+				if (s.Path == null) { NoWay++; notNow[bed] = Time.time + 60f * (1 << Mathf.Min(2, bedFails++)); PetWorld.WayToBed(b, false); bed = null; Rest(0.5f); return; } PetWorld.WayToBed(b, true); Go(s.Path); return;
 			}
 			if (food != null)
 			{
@@ -394,10 +432,24 @@ namespace DynamicIslands.Editor
 		/// <summary>The next spot of the way to walk straight to: as far along it as there is good floor all the way.</summary>
 		bool NextLeg()
 		{
-			if (path == null || leg >= path.Count) return false; int to = leg; foreach (int far in new[] { 8, 5, 3 }) { int j = Mathf.Min(path.Count - 1, leg + far); if (j <= leg) continue; if (Straight(path[j])) { to = j; break; } }
+			if (path == null || leg >= path.Count) return false; from = leg - 1; int to = leg; foreach (int far in new[] { 8, 5, 3 }) { int j = Mathf.Min(path.Count - 1, leg + far); if (j <= leg) continue; if (Straight(path[j])) { to = j; break; } }
 			aim = path[to]; leg = to + 1; return true;
 		}
-		bool Straight(Vector3 to) { Vector3 v = to - at; float l = Flat(v); int n = Mathf.CeilToInt(l / 0.24f); if (n > 14) return false; for (int i = 1; i <= n; i++) if (!PetFloor.Stands(at + v * ((float)i / n), Radius, Height)) return false; return true; }
+		bool Straight(Vector3 to) { return Flat(to - at) <= 3.36f && PetFloor.Straight(at, to, Radius, Height); }
+
+		// (between two good spots there can be a thin thing neither of them touches. What was in the way is remembered for a while, so that the next way goes round it)
+		int from; readonly Dictionary<long, float> shut = new Dictionary<long, float>();
+		static long Link(int x, int z, int x2, int z2) { long a = (x + 4096L) * 8192L + z + 4096L, c = (x2 + 4096L) * 8192L + z2 + 4096L; return a < c ? a * 67108864L + c : c * 67108864L + a; }
+		bool Shut(int x, int z, int x2, int z2) { float u; return shut.Count > 0 && shut.TryGetValue(Link(x, z, x2, z2), out u) && Time.time < u; }
+		void Remember(Vector3 where)
+		{
+			if (path == null || leg < 1 || leg > path.Count) return; if (shut.Count > 200) shut.Clear(); float near = float.MaxValue; long link = 0; Func<float, int> cell = v => Mathf.RoundToInt(v / PetFloor.Cell);
+			for (int i = Mathf.Max(0, from); i < leg; i++)
+			{
+				Vector3 q = path[i]; bool first = i == 0 && from < 0; if (i == 0 && !first) continue; Vector3 p = first ? q : path[i - 1]; if (!first && i <= from) continue; float d = Flat((p + q) * 0.5f - where); if (d < near) { near = d; link = Link(cell(p.x), cell(p.z), cell(q.x), cell(q.z)); }
+			}
+			if (link != 0) shut[link] = Time.time + 40f;
+		}
 
 		bool Face(float want, float dt) { float d = Mathf.DeltaAngle(yaw, want); yaw = Mathf.MoveTowardsAngle(yaw, want, b.Kind.Turn * dt * Mathf.Clamp(Mathf.Abs(d) / 40f, 0.25f, 1f)); return Mathf.Abs(Mathf.DeltaAngle(yaw, want)) < 2f; }
 
@@ -409,7 +461,7 @@ namespace DynamicIslands.Editor
 			float most = (flee ? b.Kind.Run : b.Kind.Walk * (food != null ? 1.25f : 1f)) * Mathf.Sqrt(b.Scale), go = off > 65f ? 0f : off > 25f ? most * 0.45f : most; if (end) go = Mathf.Min(go, 0.12f + left * 2.4f);
 			speed = Mathf.MoveTowards(speed, go, dt * (go < speed ? 6f : 2.6f)); float step = Mathf.Min(speed * dt, left); sinceCheck -= step;
 			// the next step only where there is floor now: somebody may have taken it away or put something there since
-			if (sinceCheck <= 0f) { sinceCheck = 0.16f; Vector3 ahead = at + v / left * Mathf.Min(left, 0.26f); if (!PetFloor.Stands(ahead, Radius, Height) && PetFloor.Stands(at, Radius, Height)) { PetFloor.Clear(); PetFood f = food; Rest(0.3f); if (f != null) notNow[f.Thing] = Time.time + 2f; return; } }
+			if (sinceCheck <= 0f) { sinceCheck = 0.16f; Vector3 ahead = at + v / left * Mathf.Min(left, 0.26f); if (!PetFloor.Stands(ahead, Radius, Height) && PetFloor.Stands(at, Radius, Height)) { PetFloor.Clear(); Blocked++; Remember(ahead); PetFood f = food; bool sleepy = bed != null; Rest(0.3f); if (f != null) notNow[f.Thing] = Time.time + 2f; if (sleepy) tryBed = true; return; } }
 			at += v / left * step; Far += step;
 		}
 

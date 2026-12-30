@@ -143,13 +143,20 @@ namespace DynamicIslands
 
 		static IEnumerator Track(IEnumerator e, int id)
 		{
-			while (true)
+			// (its steps' own steps are run here too, not handed to Unity: an exception in one of those ended it without a word, and the
+			// Raft stood idle until the runner's time was up, 12-30)
+			var steps = new Stack<IEnumerator>();
+			steps.Push(e);
+			while (steps.Count > 0)
 			{
 				bool more;
-				try { more = e.MoveNext(); }
-				catch (Exception ex) { Fail("exception: " + ex.Message); Debug.LogException(ex); more = false; }
-				if (!more) break;
-				yield return e.Current;
+				try { more = steps.Peek().MoveNext(); }
+				catch (Exception ex) { Fail("exception: " + ex.Message); Debug.LogException(ex); break; }
+				if (!more) { steps.Pop(); continue; }
+				object now = steps.Peek().Current;
+				var inner = now as IEnumerator;
+				if (inner != null && !(now is CustomYieldInstruction)) { steps.Push(inner); continue; }
+				yield return now;
 			}
 			if (exclusiveTest == e) { exclusiveTest = null; exclusiveRun = null; }
 			runningIds.Remove(id);

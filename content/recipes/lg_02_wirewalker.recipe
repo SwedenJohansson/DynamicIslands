@@ -593,7 +593,7 @@ prop birdchalk beh.hidden=1
 prop birdseat beh.use=Look at the empty seat
 prop birdseat on.use=message||The thirteenth guest has gone. On the box where it stood somebody has drawn a little bird, in fresh chalk.
 call r2_islander x=-5.6 z=-33.6 yaw=160 al=bim nm="Old Bim" pose=stand
-place Loot_Chest kit at 3.4 -36.2 h=4 sit yaw=200
+place Loot_Chest kit at 4.6 -35.4 ground sit yaw=215
 prop kit obj.name=kit
 prop kit note.title=The Wirewalker's Kit
 prop kit loot.refill=0
@@ -1915,6 +1915,10 @@ note freightslip Freight Slip 2 | PIPIT, freight and errands.\n\nTo the tent: st
 place "Box Small" - at -7 49.15 h=4.55 yaw=155
 place Note_Paper milo1 at -7 49.15 h=5.85 drop yaw=170
 note milo1 He Is Not Asleep | I sat here so long that they forgot about me. There were about two hundred. One of them hung lower than the others and looked at me the whole time.\n\nSo I made that one.\n\nHe's in the chest further in. Hang him the wrong way up. I mean the right way.\n\n- M.
+place "Box Small" - at 19.5 -60.5 ground sit yaw=5
+place Note_Paper dishnote at 19.5 -60.5 ground y=1.6 drop yaw=20
+note dishnote Paid in Kind: Snapper Soup | To the freight boat. We were paid in applause again, so here is a soup.\n\nIt is as red as the tent. If somebody asks, it was meant to be.\n\n- The kitchen wagon
+prop dishnote note.dish=SnapperSoup
 # --- end things to find ---
 # --- the new animals (pets.py) ---
 place Creature_Parrot petparrot at 23.0 -25.0 ground yaw=40

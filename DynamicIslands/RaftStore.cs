@@ -154,7 +154,7 @@ namespace DynamicIslands
 		}
 	}
 
-	/// <summary>The store window lists what this player may want: Raft's goods, and only the story blueprints they lack.</summary>
+	/// <summary>The store window lists what this player may want: Raft's goods, only the story blueprints they lack, and what they missed (ShopGoods; in Raft's own posts too).</summary>
 	[HarmonyPatch(typeof(TradingPostUI), "Open")]
 	static class RaftStoreOpenPatch
 	{
@@ -163,12 +163,19 @@ namespace DynamicIslands
 			__state = null;
 			try
 			{
-				RaftStore s = tradingPost != null ? tradingPost.GetComponentInParent<RaftStore>() : null;
-				if (s == null) return;
+				if (tradingPost == null) return;
+				RaftStore s = tradingPost.GetComponentInParent<RaftStore>();
+				List<SO_TradingPost_Buyable.Instance> shown = ShopGoods.Shown(s != null ? s.Shown() : tradingPost.buyableItems);
 				__state = tradingPost.buyableItems;
-				tradingPost.buyableItems = s.Shown();
+				tradingPost.buyableItems = shown;
 			}
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [store] Opening the store window: " + e.Message); }
+		}
+
+		static void Postfix(TradingPostUI __instance, TradingPost tradingPost)
+		{
+			try { if (tradingPost != null) ShopGoods.Dress(__instance, tradingPost.buyableItems); }
+			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [trading post] The window: " + e.Message); }
 		}
 
 		// (a Finalizer, not a Postfix: the full list goes back also when Raft's Open throws)

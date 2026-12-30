@@ -1187,8 +1187,10 @@ namespace DynamicIslands.Editor
 				{
 					if (!on[i, k] || !on[i + 1, k] || !on[i, k + 1] || !on[i + 1, k + 1]) continue;
 					Vector3 a = P(i, k), c = P(i + 1, k), d = P(i + 1, k + 1), e = P(i, k + 1);
-					Vector3 n = Vector3.Cross(e - a, c - a).normalized;
-					Quad(verts, norms, uvs, tris, origin, a, e, d, c, n, true, new[] { gn[i, k], gn[i, k + 1], gn[i + 1, k + 1], gn[i + 1, k] }, true);
+					// (its front is up, whatever its tilt: by the direction at its first corner, a steep square twisted enough for its far
+					// corner to face the other way was wound inside out and lit from inside the hill - black triangles standing on the
+					// hill's steep sides as a crack, Shuttlewreck Reef 12-30)
+					Quad(verts, norms, uvs, tris, origin, a, e, d, c, Vector3.up, true, new[] { gn[i, k], gn[i, k + 1], gn[i + 1, k + 1], gn[i + 1, k] }, true);
 				}
 			if (DiagFlips + DiagKept > 0) Debug.Log("[CUSTOM ISLANDS] Cave skin squares split along their level diagonal: " + DiagFlips + " (" + DiagKept + " kept on the other: it folds them less)");
 			// Walls where the surface is cut off: down to the ground; at a way in, only a skirt under its floor
@@ -1215,7 +1217,7 @@ namespace DynamicIslands.Editor
 			// (steep ground standing across a room: taken out, the part of it outside the rock a piece of the hill)
 			int faces0 = tris.Count, sheets = 0;
 			for (IEnumerator e = CaveGround.TakeSheets(transform, (s0, s1, s2, s3) =>
-				Quad(verts, norms, uvs, tris, origin, s0, s1, s2, s3, Vector3.Cross(s1 - s0, s3 - s0).normalized, false), ShareUsed, x => sheets = x); e.MoveNext(); ) yield return null;
+				Quad(verts, norms, uvs, tris, origin, s0, s1, s2, s3, Vector3.Cross(s2 - s0, s3 - s1).normalized, false), ShareUsed, x => sheets = x); e.MoveNext(); ) yield return null;
 			if (sheets > 0) Debug.Log("[CUSTOM ISLANDS] Cave mountain: " + sheets + " steep ground cell(s) standing in the caves' rooms taken out, " + (tris.Count - faces0) / 3 + " faces of them outside the rock kept");
 			if (ShareUsed()) yield return null; at = "faces";
 			PassagesOpened = 0;
@@ -1248,7 +1250,7 @@ namespace DynamicIslands.Editor
 				GameObject rock = PlaceableCatalog.Get("BigRock_1");
 				rockLook = rock != null ? rock.GetComponentInChildren<MeshRenderer>(true) : null;
 			}
-			mr.sharedMaterial = rockLook != null && rockLook.sharedMaterial != null ? rockLook.sharedMaterial : look.sharedMaterial;
+			mr.sharedMaterial = SeamlessRock.For(rockLook != null && rockLook.sharedMaterial != null ? rockLook.sharedMaterial : look.sharedMaterial);
 			mr.shadowCastingMode = look.shadowCastingMode;
 			mr.receiveShadows = look.receiveShadows;
 			skin.AddComponent<MeshCollider>().sharedMesh = mesh;
@@ -1256,6 +1258,8 @@ namespace DynamicIslands.Editor
 			// Balboa its steep faces showed bright blue and patterned, on a mine's mound and through the gaps of a den's back;
 			// user 11-06, Old Mine Islet. The piece's own backs were lit so already; the hill wasn't)
 			CaveLit.Mark(skin);
+			// (its rock without lines first, 12-31: the tint is a copy of it. Not when built all at once: no frame goes by there)
+			for (int w = 0, f = -1; w < 600 && f != Time.frameCount && !SeamlessRock.Ready(mr.sharedMaterial); w++) { f = Time.frameCount; yield return null; if (this == null || mr == null) yield break; }
 			// (tinted as its caves are: a dark den under an untinted orange hill showed where the one ended and the other began -
 			// the first tinted cave's tint, multiplied into the island's rock as ApplyTint does - RK15)
 			// (Raft's own island rock - CaravanIslandRocks - has no colour to tint: it then stays as it is; the den's rock material
@@ -2724,7 +2728,8 @@ namespace DynamicIslands.Editor
 			{
 				Vector3 nn = side == 0 ? n : -n;
 				// (a-b-c-d winds so that n is its front; the back side winds the other way)
-				Vector3 f = Vector3.Cross(b - a, c - a);
+				// (by its two diagonals: a twisted square's halves can face different ways)
+				Vector3 f = Vector3.Cross(c - a, d - b);
 				bool front = Vector3.Dot(f, nn) > 0f;
 				foreach (int[] h in halves)
 				{

@@ -49,7 +49,7 @@ namespace DynamicIslands
 			foreach (Transform x in t) PetParts(x, deep + 1);
 		}
 
-		[ConsoleCommand(name: "CIPets", docs: "Dev, in a test world 'CI ...': the raft's animals. CIPets raft | map | put <Kind> <n> [floor] | walk <seconds> [times as fast] [sail] | eat | hungry | young | limit | kill | floor | basket <Kind> | many <n> | list | clear | look <Kind> <name> | say")]
+		[ConsoleCommand(name: "CIPets", docs: "Dev, in a test world 'CI ...': the raft's animals. CIPets raft | map | put <Kind> <n> [floor] | walk <seconds> [times as fast] [sail] | eat | hungry | young | limit | kill | floor | basket <Kind> | many <n> | list | clear | ways | laid [here] | names [loaded|joined|guest <name>|is <name>] | look <Kind> <name> | say")]
 		public static void PetsCommand(string[] args) { StartTest(PetsRoutine(args ?? new string[0])); }
 
 		static float PtF(string s, float or) { float f; return float.TryParse(s, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out f) ? f : or; }
@@ -154,6 +154,9 @@ namespace DynamicIslands
 				case "sea": yield return PtSea(k); break;
 				case "hurt": { PetBody b = PtAll.FirstOrDefault(x => k == null || x.Kind == k); if (b != null) ComponentManager<Network_Host>.Value.DamageEntity(b.Ai.networkEntity, b.transform, 5f, b.Middle, Vector3.up, EntityType.Player, null); yield return new WaitForSeconds(1f); Check(ref ok, b != null && b.Points < PetKinds.Health - 5f, "  hit once: " + (b != null ? PtSay(b) : "none")); Log((ok ? "PASS" : "FAIL") + ": pets hurt"); break; }
 				case "grow": foreach (Cropplot c in PlantManager.allCropplots) foreach (PlantationSlot s in c.GetSlots()) if (s != null && s.plant != null) { s.plant.SetGrowTimer(s.plant.growTimeSec + 1f); s.plant.Complete(); PetLog("PLANT " + s.plant.item.UniqueName + " grown " + s.plant.FullyGrown() + ", takes " + (s.plant.growTimeSec / 60f).ToString("F1") + " min"); } Log("PASS: pets grow"); break;
+				case "names": yield return PtNamesPart(me, a); break;
+				case "laid": yield return PtGuarded(a.Length > 1 && a[1] == "here" ? PtLaidHere() : PtLaid(), "pets laid"); break;
+				case "ways": yield return PtGuarded(PtWays(), "pets ways"); break;
 				case "many": yield return PtMany(a.Length > 1 ? (int)PtF(a[1], 30f) : 30); break;
 				default: Fail("pets: no part " + part); break;
 			}
@@ -201,8 +204,12 @@ namespace DynamicIslands
 			{
 				if (!k.Made) continue; foreach (PetWorld.Laid g in PetWorld.Gifts.ToList()) PetWorld.Pick(g); PetBody b = PtPut(k, 0, 4); if (b == null) { ok = false; continue; } yield return new WaitForSeconds(2.2f); int hits = 0; uint index = b.Index; while (b != null && !b.Dead && hits < 8) { hits++; ComponentManager<Network_Host>.Value.DamageEntity(b.Ai.networkEntity, b.transform, 10f, b.Middle, Vector3.up, EntityType.Player, null); yield return new WaitForSeconds(0.4f); }
 				yield return new WaitForSeconds(0.3f); string lies = string.Join(", ", PetWorld.Gifts.Where(g => g.Kind.Length == 0).GroupBy(g => g.Item).Select(g => g.Count() + " " + g.Key).OrderBy(s => s).ToArray()), want = string.Join(", ", k.Leaves.Select(x => x.Value + " " + x.Key).OrderBy(s => s).ToArray()); Check(ref ok, hits == PetKinds.Hits && lies == want, "  " + k.Label + ": dead after " + hits + " hits, leaves " + lies + (lies == want ? "" : " (wanted " + want + ")"));
-				yield return new WaitForSeconds(3.5f); Check(ref ok, b == null && !PetWorld.Lives.Any(l => l.Index == index), "  its body is gone"); var had = k.Leaves.ToDictionary(x => x.Key, x => me.Inventory.GetItemCount(x.Key)); foreach (PetWorld.Laid g in PetWorld.Gifts.ToList()) PetWorld.Pick(g); Check(ref ok, k.Leaves.All(x => me.Inventory.GetItemCount(x.Key) == had[x.Key] + x.Value), "  all of it taken");
+				yield return new WaitForSeconds(3.5f); Check(ref ok, b == null && !PetWorld.Lives.Any(l => l.Index == index), "  its body is gone" + (b != null ? " (STILL THERE, " + (b.Machine != null && b.Machine.currentState != null ? b.Machine.currentState.GetType().Name : "no state") + ", on the raft " + b.OnRaft + ")" : "")); var had = k.Leaves.ToDictionary(x => x.Key, x => me.Inventory.GetItemCount(x.Key)); // (another animal may have laid down one of the same meanwhile: a parrot's feather)
+				var there = k.Leaves.ToDictionary(x => x.Key, x => PetWorld.Gifts.Count(g => g.Item == x.Key)); foreach (PetWorld.Laid g in PetWorld.Gifts.ToList()) PetWorld.Pick(g); string got = string.Join(", ", k.Leaves.Select(x => (me.Inventory.GetItemCount(x.Key) - had[x.Key]) + " of " + there[x.Key] + " " + x.Key).ToArray());
+				Check(ref ok, k.Leaves.All(x => there[x.Key] >= x.Value && me.Inventory.GetItemCount(x.Key) == had[x.Key] + there[x.Key]), "  all of it taken (" + got + ")");
 			}
+			// (what the last one leaves stays: for CISave, CILoadWorld, CIPets laid here)
+			PetBody left = PtPut(PetKinds.Of("Rabbit"), 0, 4); yield return new WaitForSeconds(2.2f); if (left != null) PetWorld.Kill(left); yield return new WaitForSeconds(4f); Check(ref ok, PetWorld.Gifts.Count > 0, "  " + PetWorld.Gifts.Count + " things left lying for CIPets laid here"); ok &= PtLies("what the last one left");
 			Log((ok ? "PASS" : "FAIL") + ": pets kill");
 		}
 
@@ -232,7 +239,7 @@ namespace DynamicIslands
 		{
 			bool ok = true; foreach (PetWorld.Laid g in PetWorld.Gifts.ToList()) PetWorld.Pick(g); List<PetKind> kinds = PetKinds.All.Where(q => q.Made && q.Gives.Length > 0 && (only == null || q == only)).ToList(); foreach (PetKind k in kinds) if (PetWorld.Count(k) == 0) { PtPut(k, 0, 6); yield return null; }
 			PetWorld.StayFedForTest = true; float? hour = GapBehaviours.TestHour; GapBehaviours.TestHour = 12f; PetWorld.TestSpeed = 60f; float most = kinds.Max(q => q.GivesDays) * 1.15f; for (float t = 0f; t < (most * PetKinds.MostGifts + 1.5f) * 20f && kinds.Any(q => PetWorld.Gifts.Count(g => g.Kind == q.Name) < PetKinds.MostGifts); t += Time.deltaTime) yield return null; yield return new WaitForSeconds(most * 22f); GapBehaviours.TestHour = hour; PetWorld.TestSpeed = 1f; PetWorld.StayFedForTest = false; foreach (PetKind k in kinds) { int n = PetWorld.Gifts.Count(g => g.Kind == k.Name); Check(ref ok, n == PetKinds.MostGifts, "  " + k.Label + ": " + n + " lie there (" + string.Join(", ", PetWorld.Gifts.Where(g => g.Kind == k.Name).Select(g => g.Item).ToArray()) + ")"); }
-			Check(ref ok, PetWorld.Gifts.All(g => g.Shown != null && g.Shown.GetComponentInChildren<MeshRenderer>() != null), "  all of them can be seen"); Log((ok ? "PASS" : "FAIL") + ": pets gifts");
+			Check(ref ok, PetWorld.Gifts.All(g => g.Shown != null && g.Shown.GetComponentInChildren<MeshRenderer>() != null), "  all of them can be seen"); ok &= PtLies("what they gave"); Log((ok ? "PASS" : "FAIL") + ": pets gifts");
 		}
 
 		/// <summary>Beside a dog hunger and thirst rise, to half and no further.</summary>

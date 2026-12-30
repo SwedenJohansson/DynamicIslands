@@ -41,11 +41,14 @@ namespace DynamicIslands.Editor
 			public Vector3 LightAt;
 			/// <summary>Plays a tune when used (the music box).</summary>
 			public bool Tune;
-			Move[] moves;
+			/// <summary>What happens when it is used (ShopUse): "sing", "wind", "ask"; and how its joints move meanwhile, on top of Moves.</summary>
+			public string Use = "", UseMoves = "";
+			Move[] moves, used;
 			public Move[] Moving { get { return moves ?? (moves = Parse(Moves)); } }
+			public Move[] Using { get { return used ?? (used = Parse(UseMoves)); } }
 		}
 
-		public enum How { Turn, Sway, Bob, Beat, Puff, Breathe, Open, Drop, Ring, Whiff }
+		public enum How { Turn, Sway, Bob, Beat, Puff, Breathe, Open, Drop, Ring, Whiff, Hold, Dip, Gone }
 
 		/// <summary>One movement of one joint:
 		///   turn axis degrees-a-second        round and round
@@ -58,6 +61,9 @@ namespace DynamicIslands.Editor
 		///   drop axis distance seconds phase  a drop: grows, lets go, falls, is gone (0.70 of the way), begins again
 		///   ring axis distance seconds phase  a ring in the water: spreads, sinks that far, is gone, begins again
 		///   whiff axis distance seconds phase a puff, but only in the first third of the time
+		///   hold axis degrees                 turned that far, and stays so
+		///   gone                              not there (the board's pieces in its picture)
+		///   dip axis degrees seconds phase    swings a little, more and more, then bows that far and drinks, and up again
 		/// The axis is x, y, z or three numbers with commas; the phase (0 to 1) may be left out.</summary>
 		public sealed class Move { public string Joint; public How How; public Vector3 Axis; public float Amount, Seconds = 1f, Phase; }
 
@@ -85,6 +91,8 @@ namespace DynamicIslands.Editor
 			return l.ToArray();
 		}
 
+		static float Ease(float t) { t = Mathf.Clamp01(t); return t * t * (3f - 2f * t); }
+
 		/// <summary>What a movement does to its joint at a time: turned, moved along its axis (model units), made larger.</summary>
 		public static void At(Move m, float time, out Quaternion turn, out Vector3 off, out float size)
 		{
@@ -101,9 +109,37 @@ namespace DynamicIslands.Editor
 				case How.Drop: { float u = a / (2f * Mathf.PI), f = Mathf.Clamp01((u - 0.55f) / 0.15f); off = m.Axis * (m.Amount * f * f); size = u < 0.70f ? Mathf.Clamp01(u / 0.45f) : 0f; break; }
 				case How.Ring: { float u = Mathf.Clamp01(a / (2f * Mathf.PI) / 0.45f); off = m.Axis * (m.Amount * u * u); size = u < 1f ? 0.20f + 0.80f * Mathf.Sqrt(u) : 0f; break; }
 				case How.Whiff: { float u = Mathf.Clamp01(a / (2f * Mathf.PI) / 0.36f); off = m.Axis * (m.Amount * u); size = u < 1f ? Mathf.Clamp01(1.25f * Mathf.Sin(Mathf.PI * Mathf.Sqrt(u))) : 0f; break; }
+				case How.Gone: size = 0f; break;
+				case How.Hold: turn = Quaternion.AngleAxis(m.Amount, m.Axis); break;
+				case How.Dip: { float u = a / (2f * Mathf.PI), d = u < 0.66f ? 0.02f + 0.13f * (u / 0.66f) * Mathf.Sin(u * 55f) : u < 0.76f ? Ease((u - 0.66f) / 0.10f) : u < 0.88f ? 1f - 0.03f * Mathf.Sin((u - 0.76f) * 26f) : u < 0.95f ? 1f - 1.14f * Ease((u - 0.88f) / 0.07f) : -0.14f + 0.16f * Ease((u - 0.95f) / 0.05f); turn = Quaternion.AngleAxis(m.Amount * d, m.Axis); break; }
 				case How.Puff: { float u = a / (2f * Mathf.PI); off = m.Axis * (m.Amount * u); size = Mathf.Clamp01(1.25f * Mathf.Sin(Mathf.PI * Mathf.Sqrt(u))); break; }
 			}
 		}
+
+		/// <summary>Goods of the trading post (ShopGoods; item indexes from ShopFirst on, fixed for ever). Not in All: they are no trophies.</summary>
+		public const int ShopFirst = 29383;
+		public static readonly Spec[] Shop =
+		{
+			new Spec { Name = "DI_ShopLavaLamp", Model = "ShopLavaLamp", Display = "Lava lamp", Text = "Nobody has ever seen what it does when it is finished.", Clear = true, GlowDay = 0.75f, Moves = "bloba bob y .150 13; bloba breathe - .10 5; blobb bob y .185 17 .35; blobb breathe - .14 6.5; blobc bob y .165 10.5 .65; blobc breathe - .12 4.4; blobd bob y .200 20 .12; blobe bob y .150 8.5 .5", Glow = "pulse", LightColor = 0xff7a50, LightRange = 3.2f, LightPower = 0.95f, LightAt = new Vector3(0f, 0.42f, 0f), Middle = new Vector3(0f, 0.352f, 0f), Size = new Vector3(0.297f, 0.710f, 0.297f) },
+			new Spec { Name = "DI_ShopSingingFish", Model = "ShopSingingFish", Display = "The singing haddock", Text = "It knows one song. It is very proud of it.", Scale = 0.75f, Use = "sing", UseMoves = "head hold y -24; head sway y 9 .78; tail hold y 12; tail sway y 20 .39; jaw sway z -13 .39 .2; jaw hold z -10", Middle = new Vector3(0f, 0.278f, -0.023f), Size = new Vector3(0.708f, 0.556f, 0.343f) },
+			new Spec { Name = "DI_ShopMirrorBall", Model = "ShopMirrorBall", Display = "Mirror ball", Text = "Every raft is a dance floor, if you are careful near the edges.", Scale = 0.85f, GlowDay = 0.12f, GlowNight = 0.9f, Moves = "rope sway z 1.6 4.1; rope sway x 1.2 5.3; ball turn y 34", Glow = "disco", LightColor = 0xffffff, LightRange = 5f, LightPower = 1.0f, LightAt = new Vector3(0.06f, 0.40f, 0.26f), Middle = new Vector3(-0.012f, 0.427f, -0.002f), Size = new Vector3(0.499f, 0.863f, 0.369f) },
+			new Spec { Name = "DI_ShopTinRobot", Model = "ShopTinRobot", Display = "The tin deckhand", Text = "Wind him up and he marches. He has never asked where to.", Scale = 0.6f, GlowDay = 0.35f, Moves = "head sway y 6 7", Use = "wind", UseMoves = "robot sway z 6 .8; robot sway y 5 .8 .25; legl bob y .022 .8 0; legr bob y .022 .8 .5; arml sway x 32 .8 0; armr sway x 32 .8 .5; key turn z -150; head sway y 16 1.6", LightColor = 0xffc860, LightRange = 1.8f, LightPower = 0.5f, LightAt = new Vector3(0f, 0.48f, 0.22f), Middle = new Vector3(0f, 0.299f, -0.021f), Size = new Vector3(0.335f, 0.597f, 0.263f) },
+			new Spec { Name = "DI_ShopThirstyBird", Model = "ShopThirstyBird", Display = "The thirsty puffin", Text = "One more sip and then he is really going home.", Scale = 0.65f, Clear = true, GlowDay = 0.9f, GlowNight = 0.7f, Moves = "bird dip x 93 11 .42", Middle = new Vector3(0f, 0.334f, 0.084f), Size = new Vector3(0.204f, 0.672f, 0.445f) },
+			new Spec { Name = "DI_ShopClam", Model = "ShopClam", Display = "Madame Clam", Text = "She sees all, knows most, and closes at sunset.", Scale = 0.75f, GlowDay = 0.55f, GlowNight = 0.75f, Moves = "lid sway x 1.6 4.7; pearl breathe - .03 3.1", Use = "ask", UseMoves = "lid hold x -34; pearl bob y .014 2.2", Glow = "pulse", LightColor = 0xb48cff, LightRange = 2.6f, LightPower = 0.8f, LightAt = new Vector3(0f, 0.34f, 0.30f), Middle = new Vector3(0.006f, 0.314f, 0f), Size = new Vector3(0.485f, 0.628f, 0.492f) },
+		};
+
+		/// <summary>The board of three in a row (ThreeInARow): its model, box and picture. Its pieces are joints: star0-8 and shell0-8; Moves are those its picture leaves out.</summary>
+		public static readonly Spec Board = new Spec { Name = "DI_ThreeInARow", Model = "ShopThreeBoard", Display = "Three in a row", Scale = 0.75f, Moves = "star1 gone y 0; star2 gone y 0; star3 gone y 0; star6 gone y 0; star7 gone y 0; star8 gone y 0; shell0 gone y 0; shell1 gone y 0; shell4 gone y 0; shell5 gone y 0; shell6 gone y 0; shell7 gone y 0", Middle = new Vector3(0f, 0.030f, 0f), Size = new Vector3(0.435f, 0.084f, 0.435f) };
+
+		/// <summary>Two keepsakes a world gives once and nobody sells or finds (PzWorld; item indexes there, fixed for ever). Not in All, not in Shop.</summary>
+		public static readonly Spec[] Keep =
+		{
+			new Spec { Name = "DI_KeepOne", Model = "KeepOne", Display = "The book-keeper", Text = "In brass, with her cap on. She would like you to know that the cap is a size too small.", Scale = 0.95f, GlowDay = 0.32f, GlowNight = 0.5f, Moves = "body breathe - .012 4.2; arm sway z 5 3.4; key sway z 9 3.4 .2", LightColor = 0xffd070, LightRange = 2.2f, LightPower = 0.5f, LightAt = new Vector3(0f, 0.5f, 0.35f), Middle = new Vector3(0.026f, 0.294f, 0.001f), Size = new Vector3(0.566f, 0.596f, 0.516f) },
+			new Spec { Name = "DI_KeepTwo", Model = "KeepTwo", Display = "The chest of twenty locks", Text = "All twenty are open. She still counts them every evening.", Scale = 1f, GlowDay = 0.55f, Glow = "pulse", Moves = "lid sway x 1.4 5.2; pearl breathe - .035 3.1; pearl bob y .008 4.3; arm sway z 7 3.7; arm sway x 5 5.1 .3", LightColor = 0xffc860, LightRange = 3.4f, LightPower = 1f, LightAt = new Vector3(0f, 0.55f, 0.1f), Middle = new Vector3(0f, 0.312f, 0.002f), Size = new Vector3(0.624f, 0.623f, 0.508f) },
+		};
+
+		/// <summary>One of All, of Shop or of Keep, or the board, by its item's name, or null.</summary>
+		public static Spec Find(string name) { foreach (Spec s in All) if (s.Name == name) return s; foreach (Spec s in Shop) if (s.Name == name) return s; foreach (Spec s in Keep) if (s.Name == name) return s; return name == Board.Name ? Board : null; }
 
 		public static readonly Spec[] All =
 		{

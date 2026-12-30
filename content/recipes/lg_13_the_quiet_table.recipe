@@ -2574,7 +2574,16 @@ prop orelump3 ore=emerald
 place "Box Small" - at -11 28 ground sit yaw=5
 place Note_Paper freightslip at -11 28 ground y=1.6 drop yaw=20
 note freightslip Freight Slip 13 | PIPIT, freight and errands.\n\nTo the island with the table: one tablecloth.\n\nThat was the whole order. I have carried a red die as big as a house over that sea, and it never felt as heavy.\n\nWe stayed and had our sandwiches on the beach, the boy and I. Nobody said anything, and it was one of our better talks. - H.L.
+place "Box Small" - at 36 -44 ground sit yaw=145
+place Note_Paper dishnote at 36 -44 ground y=1.6 drop yaw=160
+note dishnote Paid in Kind: Moonfish Feast | To whoever comes by here with a boat and too few people in it:\n\nI caught one once, in all my years. I didn't sell it. I went round and knocked on doors instead, until there were three of us.\n\nMake it if you ever get one. And knock on the doors first.\n\n- H.L.
+prop dishnote note.dish=MoonfishFeast
 # --- end things to find ---
+# --- the trading post (stores.py) ---
+brush flatten at 23 -85 r=5 s=40 frames=300
+clear at 23 -85 r=3.5
+store tradepost at 23 -85 y=0 yaw=263
+# --- end trading post ---
 # hanging rocks
 clear at 83.5 -52.1 r=1.2 all only=^SmallRock_02\b
 clear at 49.2 -66.8 r=1.2 all only=^SmallRock_02\b

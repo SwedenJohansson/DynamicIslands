@@ -39,6 +39,13 @@ namespace DynamicIslands.Editor
 			return l;
 		}
 
+		/// <summary>An item with a model of its own on the globe's block, that isn't one of the trophies (the trading post's goods, ShopGoods).</summary>
+		internal static ExtraUpgrades.Upgrade Like(int index, TrophySpecs.Spec s, string text, Action<GameObject> more)
+		{
+			return new ExtraUpgrades.Upgrade { Index = index, Name = s.Name, BaseName = BaseName, Display = s.Display, Description = text, Tint = Color.white, ShineColor = Color.white, Whiten = true, CostFactor = 1, Icon = s.Model, Trophy = s, Cosmetic = true,
+				PrefabSetup = go => { Prefab(go, s); if (more != null) more(go); }, Finish = NoPaint };
+		}
+
 		public static IEnumerable<ExtraUpgrades.Upgrade> All { get { return ExtraUpgrades.CosmeticItems.Where(u => u.Trophy != null); } }
 
 		/// <summary>The globe off the block, its box round ours. (The same box: the block and its overlap check know it.)</summary>
@@ -78,11 +85,11 @@ namespace DynamicIslands.Editor
 		const float Awake40 = 40f;
 		static readonly int Emission = Shader.PropertyToID("_EmissionColor");
 
-		sealed class Part { public Transform T; public Vector3 Rest; public TrophySpecs.Move[] Moves; }
+		sealed class Part { public Transform T; public Vector3 Rest; public TrophySpecs.Move[] Moves, Used; }
 
-		TrophySpecs.Spec spec; Part[] parts; Renderer[] shown; MaterialPropertyBlock mine; Block block; Light lamp; bool failed, near = true, night; float level, was = -1f, look, seed;
+		TrophySpecs.Spec spec; Part[] parts; Renderer[] shown; MaterialPropertyBlock mine; Block block; Light lamp; bool failed, near = true, night; float level, was = -1f, look, seed; ShopUse use;
 
-		public TrophySpecs.Spec Spec { get { return spec ?? (spec = TrophySpecs.All.FirstOrDefault(s => s.Name == Trophy)); } }
+		public TrophySpecs.Spec Spec { get { return spec ?? (spec = TrophySpecs.Find(Trophy)); } }
 		/// <summary>What is shown, or null while it isn't there yet (tests).</summary>
 		public Renderer[] Shown { get { return shown; } }
 		public Light Lamp { get { return lamp; } }
@@ -100,16 +107,18 @@ namespace DynamicIslands.Editor
 				if (lit && lamp == null) lamp = MakeLamp(); if (lamp != null && lamp.enabled != lit) lamp.enabled = lit;
 			}
 			if (!near) return;
-			t += seed; for (int i = 0; i < parts.Length; i++) Put(parts[i], t);
+			float used = use != null ? use.Weight : 0f; t += seed; for (int i = 0; i < parts.Length; i++) Put(parts[i], t, used, use != null ? use.Since : 0f);
 			level = Mathf.MoveTowards(level, night ? spec.GlowNight : spec.GlowDay, Time.deltaTime * 0.5f); float live = Life(t), glow = level * live;
 			if (Mathf.Abs(glow - was) > 0.012f) { was = glow; var e = new Color(1.6f * glow, 1.6f * glow, 1.6f * glow); for (int i = 0; i < shown.Length; i++) { shown[i].GetPropertyBlock(mine); mine.SetColor(Emission, e); shown[i].SetPropertyBlock(mine); } }
-			if (lamp != null && lamp.enabled) lamp.intensity = spec.LightPower * live;
+			if (lamp != null && lamp.enabled) { lamp.intensity = spec.LightPower * live; if (disco) Dance(t); }
 		}
 
-		static void Put(Part p, float time)
+		static void Put(Part p, float time, float used, float since)
 		{
 			Quaternion turn = Quaternion.identity; Vector3 at = p.Rest; float size = 1f;
 			for (int i = 0; i < p.Moves.Length; i++) { Quaternion q; Vector3 off; float k; TrophySpecs.At(p.Moves[i], time, out q, out off, out k); turn = q * turn; at += off; size *= k; }
+			// (being used: its other movements come over these, and go again)
+			if (used > 0f) for (int i = 0; i < p.Used.Length; i++) { Quaternion q; Vector3 off; float k; TrophySpecs.At(p.Used[i], since, out q, out off, out k); turn = Quaternion.Slerp(Quaternion.identity, q, used) * turn; at += off * used; size *= Mathf.Lerp(1f, k, used); }
 			p.T.localPosition = at; p.T.localRotation = turn; p.T.localScale = new Vector3(size, size, size);
 		}
 
@@ -139,8 +148,9 @@ namespace DynamicIslands.Editor
 			Vector3 p = transform.localPosition; seed = Mathf.Repeat(p.x * 3.7f + p.y * 5.1f + p.z * 7.3f + 100f, 40f); block = GetComponent<Block>(); mine = new MaterialPropertyBlock();
 			var root = new GameObject("Trophy"); root.layer = Layer; root.transform.SetParent(transform, false); root.transform.localScale = Vector3.one * spec.Scale;
 			var moved = new List<Part>(); var made = new List<Renderer> { Hang(root.transform, body, moved, false) }; if (clear != null && clear.Ready && clear.Mesh != null && SystemInfo.SupportsTextureFormat(TextureFormat.DXT5)) made.Add(Hang(root.transform, clear, moved, true));
-			parts = moved.ToArray(); foreach (Part x in parts) Put(x, seed); night = NightDanger.IsNight; level = night ? spec.GlowNight : spec.GlowDay; shown = made.ToArray(); Known();
+			parts = moved.ToArray(); foreach (Part x in parts) Put(x, seed, 0f, 0f); night = NightDanger.IsNight; level = night ? spec.GlowNight : spec.GlowDay; shown = made.ToArray(); Known();
 			if (spec.Tune && block != null) gameObject.AddComponent<MusicBox>();
+			if (spec.Use != "" && block != null) use = GetComponent<ShopUse>() ?? gameObject.AddComponent<ShopUse>(); disco = spec.Glow == "disco";
 		}
 
 		Renderer Hang(Transform root, MonsterLooks.Look l, List<Part> moved, bool clear)
@@ -149,7 +159,9 @@ namespace DynamicIslands.Editor
 			for (int i = 0; i < bones.Length; i++)
 			{
 				var j = new GameObject(s.Joints[i]); j.layer = Layer; bones[i] = j.transform; int up = s.Parents[i]; bones[i].SetParent(up < 0 ? go.transform : bones[up], false); bones[i].localPosition = up < 0 ? s.Binds[i] : s.Binds[i] - s.Binds[up];
-				TrophySpecs.Move[] m = spec.Moving.Where(x => x.Joint == s.Joints[i]).ToArray(); if (m.Length > 0) moved.Add(new Part { T = bones[i], Rest = bones[i].localPosition, Moves = m });
+				// (the pieces of three in a row are put by their board: ThreeBlock)
+				if (spec == TrophySpecs.Board) continue;
+				TrophySpecs.Move[] m = spec.Moving.Where(x => x.Joint == s.Joints[i]).ToArray(), u = spec.Using.Where(x => x.Joint == s.Joints[i]).ToArray(); if (m.Length + u.Length > 0) moved.Add(new Part { T = bones[i], Rest = bones[i].localPosition, Moves = m, Used = u });
 			}
 			SkinnedMeshRenderer r = go.AddComponent<SkinnedMeshRenderer>(); r.sharedMesh = l.Mesh; r.bones = bones; r.rootBone = go.transform; r.quality = SkinQuality.Bone2; r.updateWhenOffscreen = false; r.skinnedMotionVectors = false;
 			Bounds b = l.Mesh.bounds; float most = 0.05f; foreach (TrophySpecs.Move m in spec.Moving) if (m.How == TrophySpecs.How.Puff || m.How == TrophySpecs.How.Whiff) most = Mathf.Max(most, m.Amount + 0.05f); b.Expand(2f * (clear ? most : 0.10f)); r.localBounds = b;
@@ -166,8 +178,35 @@ namespace DynamicIslands.Editor
 		Light MakeLamp()
 		{
 			var go = new GameObject("Light"); go.transform.SetParent(transform, false); go.transform.localPosition = spec.LightAt; Light l = go.AddComponent<Light>(); int c = spec.LightColor;
-			l.type = LightType.Point; l.color = new Color32((byte)(c >> 16), (byte)(c >> 8), (byte)c, 255); l.range = spec.LightRange; l.intensity = spec.LightPower; l.shadows = LightShadows.None; l.bounceIntensity = 0f; return l;
+			l.type = LightType.Point; l.color = new Color32((byte)(c >> 16), (byte)(c >> 8), (byte)c, 255); l.range = spec.LightRange; l.intensity = spec.LightPower; l.shadows = LightShadows.None; l.bounceIntensity = 0f; if (disco) l.cookie = Spots(); return l;
 		}
+
+		#region The mirror ball's light
+
+		bool disco; static Cubemap spots;
+		/// <summary>The colours go round, and the spots with the ball.</summary>
+		void Dance(float t) { lamp.color = Color.HSVToRGB(Mathf.Repeat(t * 0.045f, 1f), 0.45f, 1f); lamp.transform.localRotation = Quaternion.Euler(0f, t * 17f % 360f, 0f); }
+
+		/// <summary>What the ball throws round: some light everywhere, and in it bright round spots in rows (made once).</summary>
+		static Cubemap Spots()
+		{
+			if (spots != null) return spots;
+			const int N = 64; spots = new Cubemap(N, TextureFormat.RGBA32, false) { name = "DI_MirrorSpots", hideFlags = HideFlags.DontUnloadUnusedAsset, filterMode = FilterMode.Bilinear }; var px = new Color[N * N];
+			for (int f = 0; f < 6; f++)
+			{
+				for (int y = 0; y < N; y++) for (int x = 0; x < N; x++)
+				{
+					float a = (x + 0.5f) / N * 2f - 1f, b = 1f - (y + 0.5f) / N * 2f; Vector3 d = f == 0 ? new Vector3(1f, b, -a) : f == 1 ? new Vector3(-1f, b, a) : f == 2 ? new Vector3(a, 1f, -b) : f == 3 ? new Vector3(a, -1f, b) : f == 4 ? new Vector3(a, b, 1f) : new Vector3(-a, b, -1f); d.Normalize();
+					const float Row = 13f; float up = Mathf.Asin(d.y) * Mathf.Rad2Deg, row = Mathf.Round(up / Row), round = Mathf.Cos(row * Row * Mathf.Deg2Rad); int many = Mathf.Max(1, Mathf.RoundToInt(20f * round)); float on = 360f / many;
+					float at = Mathf.Repeat(Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg + row * 47f, 360f), side = (at / on - Mathf.Round(at / on)) * on * round, high = up - row * Row, far = Mathf.Sqrt(side * side + high * high);
+					float s = 0.22f + 0.78f * Mathf.Clamp01((4.6f - far) / 1.6f); px[y * N + x] = new Color(s, s, s, s);
+				}
+				spots.SetPixels(px, (CubemapFace)f);
+			}
+			spots.Apply(false); return spots;
+		}
+
+		#endregion
 	}
 
 	/// <summary>The music box: used, it plays a short waltz on Raft's own piano, high up. Only the one who used it hears it.</summary>

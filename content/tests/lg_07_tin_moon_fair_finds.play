@@ -6,11 +6,11 @@ expect step 0
 kill Cave crawler
 kill Rat
 # pennyway
-walk 2 56 to 10 57 to 18 52 to 16.5 44 to 9 41 to 0 42
-walk 0 42 to 9 41 to 16.5 44 to 18 52 to 10 57 to 2 56
+walk 2 56 to 10 57 to 18 52 to 16.5 44 to 9 41 to 0 42 below=5.5
+walk 0 42 to 9 41 to 16.5 44 to 18 52 to 10 57 to 2 56 below=5.5
 # sootway
-walk 0 66 to -8 67 to -11.25 66.25
-walk -11.25 66.25 to -8 67 to 0 66
+walk 0 66 to -8 67 to -11.25 66.25 below=5.5
+walk -11.25 66.25 to -8 67 to 0 66 below=5.5
 run CIClearInventory
 wait 1
 openat -13.8 65.6
@@ -19,4 +19,9 @@ expect item DI_DecorSkull 1
 read Freight Slip 7
 read Three Candles
 read Penny Way
+read Paid in Kind: Coconut Mahi-Mahi
+expect page Freight Slip 7
+expect page Three Candles
+expect page Penny Way
+expect page Paid in Kind: Coconut Mahi-Mahi
 expect step 0

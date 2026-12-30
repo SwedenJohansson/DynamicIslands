@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace DynamicIslands.Editor
 {
@@ -79,11 +80,14 @@ namespace DynamicIslands.Editor
 	public sealed class PetGift : MonoBehaviour, IRaycastable
 	{
 		public PetWorld.Laid Thing; float wait;
+		/// <summary>How much room it takes as it lies there (before its turn).</summary>
+		public Vector3 Size = new Vector3(0.3f, 0.3f, 0.3f);
+		public void At() { transform.localPosition = Thing.At; transform.localRotation = Quaternion.Euler(0f, Thing.Turn, 0f); }
 
 		public static PetGift Make(PetWorld.Laid g)
 		{
 			Transform pivot = PetBody.Pivot; var go = new GameObject("CI_PetGift_" + g.Item); go.transform.SetParent(pivot, false); go.transform.localPosition = g.At; go.transform.localRotation = Quaternion.Euler(0f, g.Turn, 0f); PetGift p = go.AddComponent<PetGift>(); p.Thing = g;
-			Item_Base item = ItemManager.GetItemByName(g.Item); try { ItemModels.Put(go.transform, item, 0.30f); } catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [pets] " + g.Item + " can't be shown: " + e.Message); }
+			Item_Base item = ItemManager.GetItemByName(g.Item); try { if (ItemModels.Put(go.transform, item, 0.30f)) p.Size = ItemModels.Size; } catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [pets] " + g.Item + " can't be shown: " + e.Message); }
 			var h = new GameObject("Take") { layer = LayerMask.NameToLayer("RaycastInteractable") }; h.transform.SetParent(go.transform, false); var b = h.AddComponent<BoxCollider>(); b.isTrigger = true; b.center = new Vector3(0f, 0.11f, 0f); b.size = new Vector3(0.36f, 0.24f, 0.36f); h.AddComponent<RaycastInteractable>().AddRaycastables(new IRaycastable[] { p }); return p;
 		}
 		void IRaycastable.OnIsRayed()
@@ -100,22 +104,44 @@ namespace DynamicIslands.Editor
 	{
 		/// <summary>Tests: where the last one came from.</summary>
 		public static string Last = "";
+		/// <summary>The size of the last one as it lies.</summary>
+		public static Vector3 Size;
+		static readonly Dictionary<Mesh, Vector3[]> points = new Dictionary<Mesh, Vector3[]>();
+
+		/// <summary>A mesh's points, from the graphics card where Raft keeps them only there; if that fails the corners of its box.</summary>
+		internal static Vector3[] Points(Mesh m)
+		{
+			Vector3[] p; if (points.TryGetValue(m, out p)) return p;
+			try
+			{
+				if (m.isReadable) p = m.vertices; else if (m.HasVertexAttribute(VertexAttribute.Position) && m.GetVertexAttributeFormat(VertexAttribute.Position) == VertexAttributeFormat.Float32 && m.GetVertexAttributeDimension(VertexAttribute.Position) >= 3)
+				{
+					int n = m.vertexCount, from = m.GetVertexAttributeOffset(VertexAttribute.Position); using (GraphicsBuffer b = m.GetVertexBuffer(m.GetVertexAttributeStream(VertexAttribute.Position))) { int stride = b.stride; var raw = new byte[b.count * stride]; b.GetData(raw); var q = new Vector3[n]; Bounds box = m.bounds; box.Expand(box.size.magnitude * 0.02f + 0.001f); bool good = true; for (int i = 0; i < n; i++) { q[i] = new Vector3(BitConverter.ToSingle(raw, i * stride + from), BitConverter.ToSingle(raw, i * stride + from + 4), BitConverter.ToSingle(raw, i * stride + from + 8)); if (!box.Contains(q[i])) { good = false; break; } } if (good) p = q; }
+				}
+			}
+			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [pets] the points of " + m.name + " can't be read: " + e.Message); }
+			if (p == null || p.Length == 0) { p = new Vector3[8]; for (int i = 0; i < 8; i++) p[i] = m.bounds.center + Vector3.Scale(m.bounds.extents, new Vector3((i & 1) * 2 - 1, (i & 2) - 1, (i & 4) / 2 - 1)); } points[m] = p; return p;
+		}
+		static Bounds Box(List<Vector3> l, Quaternion turn) { var b = new Bounds(turn * l[0], Vector3.zero); foreach (Vector3 v in l) b.Encapsulate(turn * v); return b; }
+		static float Bulk(Bounds b) { return (b.size.x + 0.001f) * (b.size.y + 0.001f) * (b.size.z + 0.001f); }
 
 		public static bool Put(Transform on, Item_Base item, float size)
 		{
+			if (NewFish.Lay(on, item, size)) { Last = "fish"; NewFish.Kind fish = NewFish.Of(item.UniqueName); float s = Mathf.Min(size, fish.Length); Size = new Vector3(s * 0.6f, Mathf.Max(0.02f, fish.Half * 2f * s), s); return true; }
 			GameObject from = InHand(item); Last = "hand"; if (from == null || !Any(from)) { from = null; Block b = item != null && item.settings_buildable != null ? item.settings_buildable.GetBlockPrefab(0) : null; if (b != null && Any(b.gameObject)) { from = b.gameObject; Last = "block"; } }
 			if (from == null) { from = Traverse.Create(typeof(PickupObjectManager)).Field("dropboxPrefabStatic").GetValue<GameObject>(); Last = "sack"; if (from == null || !Any(from)) { Last = "none"; return false; } }
-			var root = new GameObject("Model"); root.transform.SetParent(on, false); Matrix4x4 back = from.transform.worldToLocalMatrix; bool first = true; Bounds all = new Bounds();
+			var root = new GameObject("Model"); root.transform.SetParent(on, false); Matrix4x4 back = from.transform.worldToLocalMatrix; var all = new List<Vector3>(); Quaternion main = Quaternion.identity; float most = 0f;
 			foreach (Renderer r in from.GetComponentsInChildren<Renderer>(true))
 			{
 				Mesh m = MeshOf(r); if (m == null || !Shown(r.transform, from.transform)) continue; var g = new GameObject(r.name); g.transform.SetParent(root.transform, false); Matrix4x4 at = back * r.transform.localToWorldMatrix; g.transform.localPosition = at.GetColumn(3); g.transform.localRotation = at.rotation; g.transform.localScale = at.lossyScale;
 				g.AddComponent<MeshFilter>().sharedMesh = m; var mr = g.AddComponent<MeshRenderer>(); mr.sharedMaterials = r.sharedMaterials;
-				for (int i = 0; i < 8; i++) { Vector3 c = at.MultiplyPoint3x4(m.bounds.center + Vector3.Scale(m.bounds.extents, new Vector3((i & 1) * 2 - 1, (i & 2) - 1, (i & 4) / 2 - 1))); if (first) { all = new Bounds(c, Vector3.zero); first = false; } else all.Encapsulate(c); }
+				foreach (Vector3 v in Points(m)) all.Add(at.MultiplyPoint3x4(v)); float bulk = Bulk(new Bounds(Vector3.zero, Vector3.Scale(m.bounds.size, at.lossyScale))); if (Mathf.Abs(bulk) > most) { most = Mathf.Abs(bulk); main = at.rotation; }
 			}
-			if (first) { Last = "none"; UnityEngine.Object.Destroy(root); return false; }
-			// on its flattest side
-			Vector3 e = all.size; Quaternion lie = e.x < e.y && e.x < e.z ? Quaternion.Euler(0f, 0f, 90f) : e.z < e.y && e.z < e.x ? Quaternion.Euler(90f, 0f, 0f) : Quaternion.identity; float big = Mathf.Max(e.x, Mathf.Max(e.y, e.z)), k = big > 0.0001f ? Mathf.Min(size / big, big < 0.12f ? 1.6f : size / big) : 1f, low = Mathf.Min(e.x, Mathf.Min(e.y, e.z)) * 0.5f * k;
-			root.transform.localRotation = lie; root.transform.localScale = Vector3.one * k; root.transform.localPosition = lie * (-all.center * k) + Vector3.up * (low + 0.004f); return true;
+			if (all.Count == 0) { Last = "none"; UnityEngine.Object.Destroy(root); return false; }
+			// on its flattest side; one that is held at a slant in the hand lies by its own sides, not by the hand's
+			Quaternion own = Quaternion.identity; Bounds round = Box(all, own), other = Box(all, Quaternion.Inverse(main)); if (Bulk(other) < Bulk(round) * 0.97f) { own = Quaternion.Inverse(main); round = other; }
+			Vector3 e = round.size; Quaternion lie = e.x < e.y && e.x < e.z ? Quaternion.Euler(0f, 0f, 90f) : e.z < e.y && e.z < e.x ? Quaternion.Euler(90f, 0f, 0f) : Quaternion.identity; float big = Mathf.Max(e.x, Mathf.Max(e.y, e.z)), k = big > 0.0001f ? Mathf.Min(size / big, big < 0.12f ? 1.6f : size / big) : 1f, low = Mathf.Min(e.x, Mathf.Min(e.y, e.z)) * 0.5f * k;
+			root.transform.localRotation = lie * own; root.transform.localScale = Vector3.one * k; root.transform.localPosition = lie * (-round.center * k) + Vector3.up * (low + 0.004f); Vector3 s2 = lie * e * k; Size = new Vector3(Mathf.Abs(s2.x), Mathf.Abs(s2.y), Mathf.Abs(s2.z)); return true;
 		}
 
 		static bool Any(GameObject g) { return g.GetComponentsInChildren<Renderer>(true).Any(r => MeshOf(r) != null && Shown(r.transform, g.transform)); }

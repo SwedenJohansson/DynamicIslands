@@ -3547,6 +3547,10 @@ note milo2 Lights Out, Please | Put your lamp out. Wait until you have counted t
 place "Box Small" - at 70.9 21.5 h=10 yaw=285
 place Note_Paper waynote1 at 70.9 21.5 h=11.3 drop yaw=300
 note waynote1 Wrong Way, Also | Dug this one because of a feeling.\n\nFollowed the feeling round to the left, and then left again, for three weeks. Broke through at the end and found a warm lamp, a hammock and my own sandwich.\n\nThe feeling was homesickness. No silver in it.\n\nG. Harrow
+place "Box Small" - at 21 -74 ground sit yaw=45
+place Note_Paper dishnote at 21 -74 ground y=1.6 drop yaw=60
+note dishnote Paid in Kind: Fisherman's Stew | To the freight boat, for lamps:\n\nIt says fisherman, but it was miners who made it up. It uses whatever tried to eat you on the way here. After a double shift that feels fair.\n\n- The canteen
+prop dishnote note.dish=FishermansStew
 place Loot_ChestSmall cartbox at 50.8 54 h=10 yaw=90
 loot cartbox DI_DecorCart*1;TitaniumOre*4;MetalOre*4
 prop cartbox note.title=Something Wrapped in Straw

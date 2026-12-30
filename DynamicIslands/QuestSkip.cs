@@ -599,6 +599,7 @@ namespace DynamicIslands.Editor
 				if (e.State.ContainsKey(Behaviours.DoneBase + index)) return false;
 				CustomNote n = r.GetComponentInChildren<CustomNote>(true);
 				Behaviours.Fire(e, index, "read", true);
+				if (n != null) FishDishes.Read(n.Dish);
 				if (n != null && n.Text.Trim().Length > 0)
 					StoryBook.AddPage("note:" + StoryBook.PageIsland(e) + ":" + index, n.Title.Length > 0 ? n.Title : "Note", n.Text, Behaviours.IslandTitle(e));
 			}

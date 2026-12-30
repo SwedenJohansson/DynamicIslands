@@ -7,13 +7,13 @@ at 13.2 32.1
 wait 4
 picture mon01_1 17.6 +2.2 37.6 22.0 +1 43.0 aim=Warhorse light
 expect animals Warhorse 1
-walk 11.0 29.5 to 13.4 29.8
+walk 17.4 26.0 to 16.7 26.9
 read One Knight Too Many
-picture mon01_sign 13.6 +2.4 28.0 27.0 +1.2 47.0 light
+picture mon01_sign 14.5 +2.4 25.9 27.0 +1.2 47.0 light
 kill Warhorse
 expect message The horse goes down on his
-walk 14.0 30.7 to 26.0 45.5
+walk 14.8 28.8 to 26.1 45.5
 picture mon01_box 30.0 +1.8 49.0 27.0 +0.4 47.0 light
 openat 27.0 47.0
 expect item Feather 6
-walk 26.0 45.5 to 20.0 48.0 to -10.0 52.0 to -8.0 53.0
+walk 26.1 45.5 to 20.0 48.0 to -10.0 52.0 to -8.0 53.0

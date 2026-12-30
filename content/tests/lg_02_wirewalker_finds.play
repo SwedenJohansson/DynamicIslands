@@ -10,4 +10,8 @@ wait 3
 expect item DI_DecorBat 1
 read Freight Slip 2
 read He Is Not Asleep
+read Paid in Kind: Snapper Soup
+expect page Freight Slip 2
+expect page He Is Not Asleep
+expect page Paid in Kind: Snapper Soup
 expect step 0

@@ -125,8 +125,9 @@ namespace DynamicIslands
 			TrophyCheck(b.itemToReturnOnDestroy == u.Item, u.Name + ": picked up, it comes back");
 			bool steam = u.Trophy.Moving.Any(x => x.How == TrophySpecs.How.Puff || x.How == TrophySpecs.How.Whiff); Bounds model = ((SkinnedMeshRenderer)m.Shown[0]).sharedMesh.bounds; if (!steam) foreach (Renderer r in m.Shown) model.Encapsulate(((SkinnedMeshRenderer)r).sharedMesh.bounds); Vector3 size = model.size * u.Trophy.Scale;
 			AdvancedCollision hold = b.GetComponentInChildren<AdvancedCollision>(); BoxCollider box = hold != null ? hold.GetComponent<BoxCollider>() : null; Vector3 has = box != null ? Vector3.Scale(box.size, box.transform.lossyScale) : Vector3.zero;
-			bool fits = true; for (int a = 0; a < 3; a++) fits &= Mathf.Abs(has[a] - size[a]) <= 0.3f * size[a]; Vector3 off = box != null ? b.transform.InverseTransformPoint(box.transform.TransformPoint(box.center)) - model.center * u.Trophy.Scale : Vector3.one;
-			TrophyCheck(fits && off.magnitude < 0.1f, u.Name + ": box " + has.ToString("F2") + ", model " + size.ToString("F2") + ", " + (off.magnitude * 100f).ToString("0") + " cm apart");
+			// (the box begins a few centimetres up, off what it stands on (Trophies.Prefab): a flat thing's is much lower than the thing, its top must be right)
+			bool fits = true; for (int a = 0; a < 3; a++) fits &= Mathf.Abs(has[a] - size[a]) <= Mathf.Max(0.3f * size[a], a == 1 ? 0.045f : 0f); Vector3 off = box != null ? b.transform.InverseTransformPoint(box.transform.TransformPoint(box.center)) - model.center * u.Trophy.Scale : Vector3.one;
+			float top = off.y + (has.y - size.y) / 2f; TrophyCheck(fits && off.magnitude < 0.1f && Mathf.Abs(top) <= Mathf.Max(0.03f, 0.15f * size.y), u.Name + ": box " + has.ToString("F2") + ", model " + size.ToString("F2") + ", " + (off.magnitude * 100f).ToString("0") + " cm apart, its top " + (top * 100f).ToString("0.0") + " cm above the model's");
 		}
 
 		/// <summary>Three of a row from near by, as shot_name.png. They ride on the raft: where the camera goes is worked out at the end of the frame.</summary>

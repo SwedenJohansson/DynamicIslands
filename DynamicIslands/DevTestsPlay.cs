@@ -421,6 +421,17 @@ namespace DynamicIslands
 							// (11-09 w03: a play started the moment a new world was ready brought its island before the director's
 							// new-world start, which cleared the world's islands - "didn't come". It waits for that start first)
 							for (float wt = 0f; wt < 60f && !(LoadSceneManager.IsGameSceneLoaded && WorldDirector.WorldHandled); wt += Time.unscaledDeltaTime) yield return null;
+							// (look plays, eight islands in a row: the ones before are taken away - they all stayed, and the Raft grew to 10 GB, 12-31)
+							if (name.StartsWith("zz_den_", StringComparison.Ordinal))
+							{
+								var others = IslandWorldState.Islands.Where(x => !string.Equals(x.HostName, island, StringComparison.OrdinalIgnoreCase)).Select(x => x.Id).ToList();
+								if (others.Count > 0) { yield return RemoveIslandsAndWait(others); yield return new WaitForSecondsRealtime(12f); }
+								long was = Committed();
+								yield return Resources.UnloadUnusedAssets();
+								GC.Collect();
+								yield return null;
+								Log("  memory: " + (was >> 20) + " MB, " + (Committed() >> 20) + " after what nothing uses was given back; " + others.Count + " island(s) taken away, " + IslandSpawner.Freed + " thing(s) freed so far");
+							}
 							var left = IslandWorldState.Islands.Where(x => string.Equals(x.HostName, island, StringComparison.OrdinalIgnoreCase)).Select(x => x.Id).ToList();
 							if (left.Count > 0) { Log("  (removed " + left.Count + " copy/copies of '" + island + "' left by an earlier run)"); yield return RemoveIslandsAndWait(left); }
 							Vector3 raftWas = CustomIslandSpawner.RaftPosition ?? Vector3.zero;
@@ -2012,6 +2023,13 @@ namespace DynamicIslands
 					Network_Player p = RAPI.GetLocalPlayer();
 					int have = p != null && p.Inventory != null ? p.Inventory.GetItemCount(t[2]) : 0;
 					Check(ref ok, have >= (int)F(t[3]), "the player has " + t[2] + " x" + have + " (at least " + t[3] + ")");
+					break;
+				}
+				case "page":
+				{
+					// expect page <title>: the note read stands in the crew's book (Raft's notebook on a main story island, the journal else)
+					string want = Rest(line, 2).Trim();
+					Check(ref ok, StoryBook.Pages.Any(x => want.Equals((x.Title ?? "").Trim(), StringComparison.OrdinalIgnoreCase)), "the crew's book has the note '" + want + "' (" + StoryBook.Pages.Count + " pages)");
 					break;
 				}
 				case "animals":

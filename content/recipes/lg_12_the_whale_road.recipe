@@ -2880,6 +2880,12 @@ place "Box Small" - at 50.3 -8.9 h=24 yaw=10
 place Note_Paper milo1 at 50.3 -8.9 h=25.3 drop yaw=25
 note milo1 Whoever You Were | There used to be a picture on this wall, before the sea air got it. Little people in a boat, and a whale, and a hand. The hand was the size of mine. I was twelve.\n\nI've painted it again as well as I remember it. It's in the chest at the back.\n\nI hope that you don't mind. I hope that you'd have liked my aunt's boat.\n\n- Milo Lund
 # --- end things to find ---
+# --- the trading post (stores.py) ---
+brush flatten at 17 -89 r=5 s=40 frames=300
+clear at 17 -89 r=3.5
+clear at 12.9 -91.2 r=3.5
+store tradepost at 17 -89 y=0 yaw=242
+# --- end trading post ---
 # --- the new animals (pets.py) ---
 place Creature_Tortoise pettortoise at -63.0 -13.0 ground yaw=40
 place Creature_Tortoise pettortoise at -37.0 15.0 ground yaw=150

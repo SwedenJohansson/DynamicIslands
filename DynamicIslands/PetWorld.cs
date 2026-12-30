@@ -22,7 +22,7 @@ namespace DynamicIslands.Editor
 			public bool Hungry { get { return Fed <= 0f; } }
 		}
 		/// <summary>Something an animal has laid down on the raft.</summary>
-		public sealed class Laid { public int Id; public string Item, Kind; public Vector3 At; public float Turn; public PetGift Shown; }
+		public sealed class Laid { public int Id; public string Item, Kind; public Vector3 At; public float Turn; public PetGift Shown; internal int Bad; internal float Later; }
 
 		static readonly Dictionary<uint, Life> lives = new Dictionary<uint, Life>(); static readonly Dictionary<uint, int> trays = new Dictionary<uint, int>(); static readonly List<Laid> laid = new List<Laid>(); static int nextLaid = 1;
 		public static IEnumerable<Life> Lives { get { return lives.Values; } }
@@ -32,7 +32,7 @@ namespace DynamicIslands.Editor
 
 		internal static void Reset()
 		{
-			lives.Clear(); trays.Clear(); known.Clear(); asWas.Clear(); foreach (Laid g in laid) if (g.Shown != null) UnityEngine.Object.Destroy(g.Shown.gameObject); laid.Clear(); nextLaid = 1; lastHour = -1f; owed = 0f; hungryNow.Clear(); dyingNow.Clear(); PetFloor.Clear(); owners.Clear(); bedsSent = ""; wasNight = null; toldBeds.Clear(); PetSkills.Reset();
+			lives.Clear(); trays.Clear(); known.Clear(); asWas.Clear(); foreach (Laid g in laid) if (g.Shown != null) UnityEngine.Object.Destroy(g.Shown.gameObject); laid.Clear(); nextLaid = 1; inWorld = nextLies = 0f; lastHour = -1f; owed = 0f; hungryNow.Clear(); dyingNow.Clear(); PetFloor.Clear(); owners.Clear(); bedsSent = ""; wasNight = null; toldBeds.Clear(); PetSkills.Reset();
 		}
 
 		#region Saved with the world
@@ -92,9 +92,10 @@ namespace DynamicIslands.Editor
 		{
 			if (Time.time > nextEffect) { nextEffect = Time.time + 0.5f; Near(0.5f); }
 			if (!Raft_Network.IsHost) { TryKnown(); return; }
-			if (!InWorld) { lastHour = -1f; return; } owed += Days(Time.deltaTime); if (Time.time < next) return; next = Time.time + 0.5f; float days = owed; owed = 0f;
+			if (!InWorld) { lastHour = -1f; inWorld = 0f; return; } owed += Days(Time.deltaTime); if (Time.time < next) return; next = Time.time + 0.5f; float days = owed; owed = 0f;
 			Attach(); try { Beds(); } catch (Exception e) { Debug.LogError("[CUSTOM ISLANDS] [pets] beds: " + e); } foreach (Life l in lives.Values.ToList()) { try { Live(l, days); } catch (Exception e) { Debug.LogError("[CUSTOM ISLANDS] [pets] " + l.Kind.Label + " #" + l.Index + ": " + e); } }
 			try { Young(days); } catch (Exception e) { Debug.LogError("[CUSTOM ISLANDS] [pets] young: " + e); } Tell(); ShowGifts();
+			try { Settle(); } catch (Exception e) { nextLies = Time.time + 30f; Debug.LogError("[CUSTOM ISLANDS] [pets] what lies there: " + e); }
 			try { PetSkills.Tick(); } catch (Exception e) { Debug.LogError("[CUSTOM ISLANDS] [pets] skills: " + e); }
 		}
 
@@ -107,7 +108,7 @@ namespace DynamicIslands.Editor
 				if (ai != null && ai.behaviourType == PetKinds.Carrier) { l.Body = PetBody.Put(ai, l.Kind, l.Age); if (l.Body != null) { l.Body.Hungry = l.Hungry; l.Body.Rested = l.Rested > 0f; TellPet(l.Body); continue; } }
 				l.Lost += 0.5f; if (l.Lost > 40f) { lives.Remove(l.Index); Log("the " + l.Kind.Label + " #" + l.Index + " is gone from the world"); }
 			}
-			foreach (PetBody b in PetBody.All.ToList()) if (b != null && b.Tame && !b.Dead && b.Index != 0 && !lives.ContainsKey(b.Index)) { lives[b.Index] = new Life { Index = b.Index, Kind = b.Kind, Body = b, Age = b.Age, Gift = b.Kind.GivesDays }; Log("a " + b.Kind.Label + " #" + b.Index + " is tame"); }
+			foreach (PetBody b in PetBody.All.ToList()) if (b != null && b.Tame && !b.Dead && !(b.Ai.networkEntity != null && b.Ai.networkEntity.IsDead) && b.Index != 0 && !lives.ContainsKey(b.Index)) { lives[b.Index] = new Life { Index = b.Index, Kind = b.Kind, Body = b, Age = b.Age, Gift = b.Kind.GivesDays }; Log("a " + b.Kind.Label + " #" + b.Index + " is tame"); }
 		}
 
 		static void Live(Life l, float days)
@@ -198,7 +199,7 @@ namespace DynamicIslands.Editor
 					a.Pair += days; o.Pair = 0f; if (a.Pair < k.YoungDays) continue; if (Count(k) >= PetKinds.MostOfAKind || Count(null) >= PetKinds.MostInAll) { a.Pair = k.YoungDays; continue; }
 					// (a bed of its own for the young one: 12-29)
 					PetThing bed = FreeBed(k, a.Body.Brain.FloorY, a.Body.Brain.At, null); if (bed == null) { a.Pair = k.YoungDays; if (toldBeds.Add(k.Name)) Say("Your " + k.Plural + " will have a young one when there is a free " + PetItems.BedName(k.Bed) + " on their floor."); continue; }
-					a.Pair = 0f; Vector3 at = Vector3.Lerp(a.Body.Brain.At, o.Body.Brain.At, 0.15f); at.y = a.Body.Brain.FloorY; PetBody y = Spawn(k, at, a.Body.transform.eulerAngles.y, 0f, 0.8f); if (y != null) { lives[y.Index].Bed = bed.Index; Log("a young " + k.Label + " #" + y.Index); Say("A young " + k.Label.ToLowerInvariant() + " was born on your raft."); }
+					a.Pair = 0f; Vector3 at = Vector3.Lerp(a.Body.Brain.At, o.Body.Brain.At, 0.15f); at.y = a.Body.Brain.FloorY; PetBody y = Spawn(k, at, a.Body.transform.eulerAngles.y, 0f, 0.8f); if (y != null) { lives[y.Index].Bed = bed.Index; Log("a young " + k.Label + " #" + y.Index); Say(a.Body.Name == null && o.Body.Name == null ? "A young " + k.Label.ToLowerInvariant() + " was born on your raft." : a.Body.Called + " and " + Low(o.Body.Called) + " have had a young one."); }
 				}
 			}
 		}
@@ -335,10 +336,53 @@ namespace DynamicIslands.Editor
 			if (laid.Count(g => g.Kind == b.Kind.Name) >= PetKinds.MostGifts) return false; int all = b.Kind.Gives.Sum(g => g.Value), r = UnityEngine.Random.Range(0, all); string item = null; foreach (KeyValuePair<string, int> g in b.Kind.Gives) { if (r < g.Value) { item = g.Key; break; } r -= g.Value; }
 			if (ItemManager.GetItemByName(item) == null) { Debug.LogWarning("[CUSTOM ISLANDS] [pets] Raft has no item " + item); return true; } float a = UnityEngine.Random.Range(0f, 6.28f); Vector3 at = b.Brain.At + new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * (b.Kind.Radius + 0.12f); Put(b, item, at, false); Log("the " + b.Kind.Label + " #" + b.Index + " lays down " + item); return true;
 		}
-		static void Put(PetBody b, string item, Vector3 at, bool left) { float y; if (PetFloor.Under(at, 0.3f, 0.4f, out y)) at.y = y; else at = b.Brain.At; laid.Add(new Laid { Id = nextLaid++, Item = item, Kind = left ? "" : b.Kind.Name, At = at, Turn = UnityEngine.Random.Range(0f, 360f) }); SendGifts(); ShowGifts(); }
+		static void Put(PetBody b, string item, Vector3 at, bool left)
+		{
+			// (the floor under the animal itself: it may lie in a bed, or be on its way in or out)
+			float y; if (PetFloor.Under(b.Brain.At, 0.1f, 14f, out y, true)) at.y = y; var g = new Laid { Id = nextLaid++, Item = item, Kind = left ? "" : b.Kind.Name, At = at, Turn = UnityEngine.Random.Range(0f, 360f) }; laid.Add(g); ShowGifts(); Vector3 to; if (g.Shown != null && Spot(g, at, out to)) { g.At = to; g.Shown.At(); } SendGifts();
+		}
 
-		/// <summary>Each lies on the raft for everybody; one whose floor is gone lies on the floor below, or is gone.</summary>
-		static void ShowGifts() { if (PetBody.Pivot == null) return; foreach (Laid g in laid) if (g.Shown == null) g.Shown = PetGift.Make(g); }
+		static float Wide(Laid g) { Vector3 s = g.Shown != null ? g.Shown.Size : new Vector3(0.3f, 0.3f, 0.3f); return new Vector2(s.x, s.z).magnitude / 2f; }
+		static float High(Laid g) { return g.Shown != null ? g.Shown.Size.y : 0.3f; }
+		static bool Touch(Laid g, Vector3 at, Laid o) { return o != g && Flat(o.At - at) < Wide(g) + Wide(o) - 0.02f && at.y < o.At.y + High(o) - 0.02f && o.At.y < at.y + High(g) - 0.02f; }
+		static float Flat(Vector3 v) { return new Vector2(v.x, v.z).magnitude; }
+
+		/// <summary>Where a thing can lie, nearest to a place on a floor: level floor under all of it, nothing of the raft and no other thing in it. No room: on another thing. No floor: on the floor below, or the nearest there is.</summary>
+		static bool Spot(Laid g, Vector3 near, out Vector3 to)
+		{
+			float y; to = near; if (Round(g, near, out to)) return true; if (PetFloor.Under(near, 0.1f, 14f, out y, true) && near.y - y > 0.05f && Round(g, new Vector3(near.x, y, near.z), out to)) return true;
+			var floors = new List<Vector3>(); foreach (Block o in BlockCreator.GetPlacedBlocks()) { if (o == null || o.buildableItem == null || !(Block.IsBlockIndexFoundation(o.buildableItem.UniqueIndex) || Block.IsBlockIndexFloor(o.buildableItem.UniqueIndex))) continue; Vector3 p = PetBody.Pivot.InverseTransformPoint(o.transform.position); if (PetFloor.Under(p, 0.4f, 0.4f, out y, true)) floors.Add(new Vector3(p.x, y, p.z)); }
+			floors.Sort((a, b) => (a - near).sqrMagnitude.CompareTo((b - near).sqrMagnitude)); foreach (Vector3 p in floors.Take(60)) if (Free(g, p, 0.03f, out to)) return true;
+			// (a raft full of things: on top of what lies there)
+			foreach (Vector3 p in floors.Take(20)) { if (!PetFloor.Lies(p, g.Turn, g.Shown.Size, 0.03f, out y)) continue; to = new Vector3(p.x, y, p.z); for (int i = 0; i < 12; i++) { Laid under = null; foreach (Laid o in laid) if (Touch(g, to, o)) under = o; if (under == null) return true; to.y = under.At.y + High(under); } }
+			return false;
+		}
+		static bool Free(Laid g, Vector3 p, float from, out Vector3 to) { float y; to = p; if (laid.Any(o => Touch(g, p, o)) || !PetFloor.Lies(p, g.Turn, g.Shown.Size, from, out y)) return false; to.y = y; return !laid.Any(o => Touch(g, new Vector3(p.x, y, p.z), o)); }
+		static bool Round(Laid g, Vector3 near, out Vector3 to)
+		{
+			// (second: floors with a rim or a step on them)
+			to = near; foreach (float from in new[] { 0.03f, 0.13f }) for (int ring = 0; ring <= 14; ring++) { int n = ring == 0 ? 1 : 4 + ring * 2; for (int i = 0; i < n; i++) { float a = (i + ring * 0.38f) * Mathf.PI * 2f / n; if (Free(g, near + new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * (ring * 0.15f), from, out to)) return true; } }
+			return false;
+		}
+
+		/// <summary>Does it lie well where it is? (On the floor or on another thing, and neither in anything nor in the air.)</summary>
+		static bool LiesWell(Laid g)
+		{
+			float y; if (laid.Any(o => Touch(g, g.At, o))) return false; if (PetFloor.Lies(g.At, g.Turn, g.Shown.Size, 0.13f, out y)) { if (Mathf.Abs(y - g.At.y) < 0.02f) return true; } return laid.Any(o => o != g && Flat(o.At - g.At) < Wide(g) + Wide(o) - 0.02f && Mathf.Abs(o.At.y + High(o) - g.At.y) < 0.02f);
+		}
+
+		static float inWorld, nextLies; static int lookAt;
+		/// <summary>Host, twice a second, one thing at a time: the floor may be gone, something may have been built there, or a world from before 12-30 has it hanging over a bed. Then it is laid anew. (Three looks: not while the raft is still being built up or something is only held there.)</summary>
+		static void Settle()
+		{
+			inWorld += 0.5f; if (inWorld < 8f || laid.Count == 0 || Time.time < nextLies) return; Laid g = laid.FirstOrDefault(x => x.Bad > 0 && Time.time > x.Later) ?? laid[lookAt++ % laid.Count]; if (g.Shown == null || Time.time < g.Later) return; if (LiesWell(g)) { g.Bad = 0; return; } if (++g.Bad < 3) return; g.Bad = 0;
+			Vector3 to, from = g.At; float y; if (PetFloor.Under(from, 0.1f, 1.2f, out y, true)) from.y = y; if (!Spot(g, from, out to)) { g.Later = Time.time + 30f; return; } Log("the " + g.Item + " that lay at " + g.At.ToString("F2") + " lies at " + to.ToString("F2") + " now"); g.At = to; g.Shown.At(); SendGifts();
+		}
+		/// <summary>Tests: all of it away.</summary>
+		internal static void ClearLaid() { foreach (Laid g in laid.ToList()) Gone(g); SendGifts(); }
+
+		/// <summary>Each lies on the raft for everybody; one whose floor is gone is laid on the floor below (Settle).</summary>
+		static void ShowGifts() { if (!InWorld) return; foreach (Laid g in laid) if (g.Shown == null) g.Shown = PetGift.Make(g); }
 		internal static void Pick(Laid g) { if (Raft_Network.IsHost) Picked(g.Id, Me); else IslandNetwork.SendToTheHost(new IslandNetMessage { Kind = IslandNetMessage.Pets, Name = "take", Index = g.Id }); }
 		static void Picked(int id, ulong player) { Laid g = laid.FirstOrDefault(x => x.Id == id); if (g == null) return; Gone(g); SendGifts(); if (player == Me) Got(g.Item); else Send("got", g.Item + ":" + player.ToString(Inv), 0, 0); }
 		static void Gone(Laid g) { laid.Remove(g); if (g.Shown != null) UnityEngine.Object.Destroy(g.Shown.gameObject); }
@@ -399,7 +443,7 @@ namespace DynamicIslands.Editor
 		static void Learn(string s) { string[] f = (s ?? "").Split(':'); uint i; if (f.Length < 5 || !uint.TryParse(f[0], out i)) return; known[i] = f; TryKnown(i); }
 		static void TakeGifts(string data)
 		{
-			List<Laid> now = (data ?? "").Split(';').Select(s => Parse(s.Split(':'))).Where(g => g != null).ToList(); foreach (Laid g in laid.ToList()) if (!now.Any(n => n.Id == g.Id)) Gone(g); foreach (Laid n in now) if (!laid.Any(g => g.Id == n.Id)) laid.Add(n); ShowGifts();
+			List<Laid> now = (data ?? "").Split(';').Select(s => Parse(s.Split(':'))).Where(g => g != null).ToList(); foreach (Laid g in laid.ToList()) if (!now.Any(n => n.Id == g.Id)) Gone(g); foreach (Laid n in now) { Laid had = laid.FirstOrDefault(g => g.Id == n.Id); if (had == null) laid.Add(n); else if (had.At != n.At || had.Turn != n.Turn) { had.At = n.At; had.Turn = n.Turn; if (had.Shown != null) had.Shown.At(); } } ShowGifts();
 		}
 
 		/// <summary>A player: the animal's looks, once both Raft's animal and the host's word are here (either comes first).</summary>

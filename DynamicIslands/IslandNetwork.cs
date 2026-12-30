@@ -116,6 +116,10 @@ namespace DynamicIslands.Editor
 		/// <summary>The chessboards (ChessGames). Player -> host: Name "move" (Hash = the move, Index = how many were made before), "later", "open", "reset", "yes", "no", "new",
 		/// Data = the game's id. Host -> everyone: "game" (Data = the game as it is now), "gone" (its id); "all" to a player who joins. An older version ignores it.</summary>
 		public const int Chess = 53;
+		/// <summary>The mod's goods and what comes with them (ShopGoods, ShopUse, ThreeGames), by Name. Player -> host: "have" (Data = the findable things they carry), "use"
+		/// (Index = the block, Count = the answer), "3..." (three in a row: Data = the game, Index = the square, Count = pieces before). Host -> players: "now" (Data = the
+		/// missed things on offer), "gone" (one isn't sold any more), "use", "3game" (one game), "all" (a player who joins: the offers, then a game a line).</summary>
+		public const int Shop = 54;
 		/// <summary>Both ways: quest mechanics (MechFeatures). Player -> host: Name "carry" (Ids = island, object: pick it up), "drop" (Offsets = x, y, z, yaw
 		/// where it was put down, in its parent's space). Host -> everyone: "held" (Data = the holder's id), "refused" (Data = the asker), "at" (put down there),
 		/// "move" (Offsets = x, y, z, yaw, seconds: a moveto), "collapse" (Ids = island, objects...; Offsets[0] = seconds), "heldlist" (to a joiner: Data =
@@ -136,6 +140,18 @@ namespace DynamicIslands.Editor
 		/// <summary>The rare ores' things (OreWorld). Host -> players: "all" (things|buoys|collars|storm day), "thing", "gone", "buoys", "collars", "storm" (Count = the day), "ok" (the answer to one
 		/// player), "fx" (something to see or hear); player -> host: "ask" (Data = "what|details", Index = the block, animal or buoy). An older version ignores it.</summary>
 		public const int Ores = 46;
+		/// <summary>The fish book (FishRecords). Player -> host: Name "catch" (Data = the kind, Offsets[0] = kilograms). Host -> everyone: "one" (Data = that player's line, Hash = the kind,
+		/// Offsets[0] = kilograms, Index = 1: the biggest of this world, a line for the others); "all" (every line) to a player who joins. An older version ignores it.</summary>
+		public const int FishRecords = 47;
+		/// <summary>The aquariums (AquaWorld). Player -> host: "ask" (Hash = the wish's own number, Index = the tank's block, Count = the fish, Data = in|feed|out + "|" + item), "got" (Hash: it has the fish).
+		/// Host -> everyone: "all", "tank" (their lines, as in the world's file), "gone" (Index), "ok" (Hash, Data = "" yes, else why not), "give" (Hash, Data = player|item: that fish is for that player).</summary>
+		public const int Aquarium = 48;
+		/// <summary>The old computers (OldComputers), by Name; Index = the block, 0 = the world's own. Player -> host: "open", "close" (Count 1: shut down), "set" (Hash = the part, Data = its line), "score" (Hash = the list, Count),
+		/// "keep" (Hash = the key, Data), "tell" (Hash = the program, Data), "give" (Data = a document, Count 1: the wallpaper too), "hang" (Index = a pixel frame, Hash = the computer, Count = the document). Host -> players: "user" (Data = who sits there, Count 1: lit), "set" (Count 1: a refused one put right), "gone", "kept", "tell" (Data = name, new line, text), "frame" (Hash = computer.document, Data = the picture), "bare", "wipe" (a player who joins: everything follows).</summary>
+		public const int OldComputer = 55;
+		/// <summary>Water balloons and cream pies (Throwing). Player -> host -> everyone: Name "fly" (Index = the thrower's own number, Count = pie|colour|aboard|dry in bits, Data = the thrower,
+		/// Offsets = place and speed, in the raft's space when aboard), "burst" (Count also what it hit, Data = "thrower|hit player", Offsets = place, normal, way). An older version ignores it.</summary>
+		public const int Throw = 56;
 		/// <summary>Both ways: the world option Giant sea monsters (SeaMonsters). Host -> everyone: Name "come" (Index = its number, Count = hits so far,
 		/// Data = "kind;seed;hits needed", Offsets = { share of the way around the raft, metres out, bites so far or -1 } - a joiner's Data also ";state;side", its
 		/// Offsets also { x, z } in the raft's space and the floor it comes for), "attack" (Data = "floor;side", Offsets = the floor's place), "bite" (Count = floors; Raft's own block removal takes them), "hits"
@@ -506,6 +522,37 @@ namespace DynamicIslands.Editor
 			else if (InMultiplayerGame || Loopback != null) SendToHost(msg);
 		}
 
+		/// <summary>The trading post's goods: the host to one player or everyone; a player to the host.</summary>
+		public static void SendShop(IslandNetMessage msg, Network_UserId? to)
+		{
+			msg.Kind = IslandNetMessage.Shop;
+			if (Raft_Network.IsHost) { if (to.HasValue) SendToPlayer(msg, to.Value); else SendToClients(msg); }
+			else if (InMultiplayerGame || Loopback != null) SendToHost(msg);
+		}
+
+		/// <summary>The old computers: the host to one player or everyone; a player to the host.</summary>
+		public static void SendOldComputer(IslandNetMessage msg, Network_UserId? to)
+		{
+			if (Raft_Network.IsHost) { if (to.HasValue) SendToPlayer(msg, to.Value); else SendToClients(msg); }
+			else if (InMultiplayerGame || Loopback != null) SendToHost(msg);
+		}
+
+		/// <summary>What is thrown for fun: the host to everyone; a player to the host.</summary>
+		public static void SendThrow(IslandNetMessage msg, Network_UserId? to)
+		{
+			msg.Kind = IslandNetMessage.Throw;
+			if (Raft_Network.IsHost) { if (to.HasValue) SendToPlayer(msg, to.Value); else SendToClients(msg); }
+			else if (InMultiplayerGame || Loopback != null) SendToHost(msg);
+		}
+
+		/// <summary>The fish book: the host to one player or everyone; a player to the host.</summary>
+		public static void SendFishRecords(IslandNetMessage msg, Network_UserId? to)
+		{
+			msg.Kind = IslandNetMessage.FishRecords;
+			if (Raft_Network.IsHost) { if (to.HasValue) SendToPlayer(msg, to.Value); else SendToClients(msg); }
+			else if (InMultiplayerGame || Loopback != null) SendToHost(msg);
+		}
+
 		public static void SendUpgradeTable(IslandNetMessage msg, Network_UserId? to)
 		{
 			msg.Kind = IslandNetMessage.UpgradeTable;
@@ -792,7 +839,7 @@ namespace DynamicIslands.Editor
 		/// quests: the quest code's own checks.)</summary>
 		internal static readonly HashSet<int> FromHostOnPlayers = new HashSet<int> {
 			IslandNetMessage.Claim, IslandNetMessage.Kraken, IslandNetMessage.Mech, IslandNetMessage.Story, IslandNetMessage.Levels,
-			IslandNetMessage.UpgradeTable, IslandNetMessage.BlueprintBarrel, IslandNetMessage.Chess, IslandNetMessage.SeaMonster };
+			IslandNetMessage.UpgradeTable, IslandNetMessage.BlueprintBarrel, IslandNetMessage.Chess, IslandNetMessage.Shop, IslandNetMessage.SeaMonster, IslandNetMessage.FishRecords, IslandNetMessage.Aquarium, IslandNetMessage.Throw, IslandNetMessage.OldComputer };
 
 		/// <summary>Tests: how many host-only messages from someone else a player dropped.</summary>
 		internal static int DroppedNotFromHost;
@@ -858,6 +905,10 @@ namespace DynamicIslands.Editor
 							JoinPart("blueprint barrels", () => global::DynamicIslands.Editor.BlueprintBarrels.Message(), to);
 							JoinPart("animals of the raft", () => global::DynamicIslands.Editor.PetWorld.Message(), to);
 							JoinPart("ore things", () => global::DynamicIslands.Editor.OreWorld.Message(), to);
+							JoinPart("fish records", () => global::DynamicIslands.Editor.FishRecords.Message(), to);
+							JoinPart("aquariums", () => global::DynamicIslands.Editor.AquaWorld.Message(), to);
+							JoinPart("old computers", () => { global::DynamicIslands.Editor.OldComputers.TellNew(to); return null; }, to);
+							JoinPart("trading post goods", () => global::DynamicIslands.Editor.ShopGoods.Message(), to);
 							JoinPart("chess games", () => global::DynamicIslands.Editor.ChessGames.Message(), to);
 							JoinPart("rogue shark", () => global::DynamicIslands.Editor.RogueShark.Message("state"), to);
 							JoinPart("story chain", () => global::DynamicIslands.Editor.StoryChain.Message(), to);
@@ -1042,6 +1093,21 @@ namespace DynamicIslands.Editor
 						break;
 					case IslandNetMessage.Ores:
 						global::DynamicIslands.Editor.OreWorld.OnMessage(msg, from);
+						break;
+					case IslandNetMessage.Throw:
+						global::DynamicIslands.Editor.Throwing.OnMessage(msg, from);
+						break;
+					case IslandNetMessage.FishRecords:
+						global::DynamicIslands.Editor.FishRecords.OnMessage(msg, from);
+						break;
+					case IslandNetMessage.OldComputer:
+						global::DynamicIslands.Editor.OldComputers.OnMessage(msg, from);
+						break;
+					case IslandNetMessage.Aquarium:
+						global::DynamicIslands.Editor.AquaWorld.OnMessage(msg, from);
+						break;
+					case IslandNetMessage.Shop:
+						global::DynamicIslands.Editor.ShopGoods.OnMessage(msg, from);
 						break;
 					case IslandNetMessage.Chess:
 						global::DynamicIslands.Editor.ChessGames.OnMessage(msg, from);

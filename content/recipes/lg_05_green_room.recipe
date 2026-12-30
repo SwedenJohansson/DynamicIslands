@@ -2426,6 +2426,10 @@ note freightslip Freight Slip 5 | PIPIT, freight and errands.\n\nTo the theatre:
 place "Box Small" - at -43.8 48.3 h=4 yaw=285
 place Note_Paper milo1 at -43.8 48.3 h=5.3 drop yaw=300
 note milo1 Older than My Aunt | I split a stone to see what was in it, and there was somebody in it.\n\nMy aunt says that nothing lasts. I am going to show her this. No, I'm not. I'm going to leave it here, in the chest at the back, behind the pigs, and think about showing her.\n\n- M.
+place "Box Small" - at 43.5 37 ground sit yaw=225
+place Note_Paper dishnote at 43.5 37 ground y=1.6 drop yaw=240
+note dishnote Paid in Kind: Garfish Salad | To the freight boat, for one curtain, carried carefully:\n\nWe serve this in the interval. It can be eaten standing up, in the dark, without a sound, by somebody who has to go on in four minutes.\n\n- The bar
+prop dishnote note.dish=GarfishSalad
 # --- end things to find ---
 # --- the new animals (pets.py) ---
 place Creature_Raccoon petraccoon at -23.0 -9.0 ground yaw=40

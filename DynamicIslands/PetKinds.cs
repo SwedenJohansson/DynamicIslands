@@ -137,7 +137,7 @@ namespace DynamicIslands.Editor
 	/// <summary>
 	/// Their items: the two trays (cheap, in Raft's crafting menu from the start of every world) and a basket for each kind, which is only found or given:
 	/// put on the raft, the animal climbs out of it. Then the three beds.
-	/// Item indexes 29521-29535, fixed for ever (29536-29539 are kept free for more).
+	/// Item indexes 29521-29535, fixed for ever (29536-29538 are the trading post's: ShopGoods; 29539 is OldComputerFrame).
 	/// </summary>
 	public static class PetItems
 	{

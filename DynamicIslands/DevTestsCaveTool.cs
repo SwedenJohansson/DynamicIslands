@@ -1290,13 +1290,59 @@ namespace DynamicIslands
 			else if (lookBad == 0) Log("PASS: mouth frames " + frames.Count + ", no ground standing inside the ring (" + bad + " ray(s)), their pieces' rock flat and rock all over");
 		}
 
+		/// <summary>Looks straight into a den's way in, 5 cm apart, that meet an upright face of the hill hanging in it (12-30, The Iron Whale - Engine
+		/// Decks: a strip 16 cm wide right at the wall's plane); by the hill's collider, not by what CaveMouthCover takes out.</summary>
+		static int HangsInWay(Transform den, MeshRenderer skin)
+		{
+			Transform plug = den.Find(CaveTool.PlugName);
+			MeshCollider col = skin != null ? skin.GetComponent<MeshCollider>() : null;
+			if (plug == null || col == null || !col.enabled) return 0;
+			float s = Mathf.Max(0.1f, plug.lossyScale.x); Vector2 mid = CaveTool.WayInMiddle, half = CaveTool.WayInHalf;
+			int count = 0; Vector3 at = Vector3.zero;
+			for (float x = mid.x - half.x; x <= mid.x + half.x; x += 0.05f / s)
+				for (float y = mid.y - half.y + 1.2f / s; y <= mid.y + half.y; y += 0.25f / s)
+				{
+					if (CaveTool.WayInQ(x, y) > 0.9f) continue;
+					RaycastHit h;
+					if (!col.Raycast(new Ray(plug.TransformPoint(new Vector3(x, y, CaveTool.WallPlane + 4f / s)), -plug.forward), out h, 7f) || Mathf.Abs(h.normal.y) > 0.5f) continue;
+					if (count++ == 0) at = h.point;
+				}
+			if (count > 0) Log("  a strip of the hill hangs in the way in of the den at " + den.position.ToString("0") + ": " + count + " look(s), first at " + (at - den.position).ToString("0.0") + " from it");
+			return count;
+		}
+
+		/// <summary>The hill's faces whose corners' directions all point behind them: drawn black (12-30, Shuttlewreck Reef). The biggest one's place logged.</summary>
+		static int SkinInsideOut(MeshRenderer skin, CaveMountain hill)
+		{
+			MeshFilter mf = skin.GetComponent<MeshFilter>();
+			Mesh m = mf != null ? mf.sharedMesh : null;
+			if (m == null || !m.isReadable) return 0;
+			Vector3[] v = m.vertices, n = m.normals; int[] t = m.triangles;
+			int count = 0; float most = 0f; Vector3 at = Vector3.zero;
+			for (int f = 0; f + 2 < t.Length; f += 3)
+			{
+				Vector3 c = Vector3.Cross(v[t[f + 1]] - v[t[f]], v[t[f + 2]] - v[t[f]]); float area = c.magnitude * 0.5f;
+				if (area < 0.05f) continue;
+				c = c.normalized;
+				if (Vector3.Dot(c, n[t[f]]) > -0.3f || Vector3.Dot(c, n[t[f + 1]]) > -0.3f || Vector3.Dot(c, n[t[f + 2]]) > -0.3f) continue;
+				Vector3 mid = skin.transform.TransformPoint((v[t[f]] + v[t[f + 1]] + v[t[f + 2]]) / 3f);
+				if (Terrain.activeTerrains.Any(l => l.terrainData != null && mid.x > l.transform.position.x && mid.z > l.transform.position.z && mid.x < l.transform.position.x + l.terrainData.size.x
+					&& mid.z < l.transform.position.z + l.terrainData.size.z && l.SampleHeight(mid) + l.transform.position.y > mid.y + 0.2f)) continue; // (under the ground)
+				count++;
+				if (area > most) { most = area; at = mid; }
+			}
+			if (count > 0) Log("  " + count + " face(s) of the hill lit from the inside, the biggest " + most.ToString("0.0") + " m2 at " + (at - hill.transform.position).ToString("0.0"));
+			return count;
+		}
+
 		[ConsoleCommand(name: "CIDenHoles", docs: "Dev, in a world: every loaded lone den's mouth looked at straight on and from 35 degrees to both sides, 0.25 m apart: no look may go into the hill beside or over the arch (CaveMouthCover lays rock there). Says how many did before the cover.")]
 		public static void DenHolesCommand(string[] args)
 		{
-			int dens = 0, bad = 0, before = 0;
+			int dens = 0, bad = 0, before = 0, inside = 0, hangs = 0; CaveMouthCover.ListStrips = args != null && args.Contains("strips");
 			foreach (CaveMountain hill in UnityEngine.Object.FindObjectsOfType<CaveMountain>())
 			{
 				if (hill.Skin == null) continue;
+				inside += SkinInsideOut(hill.Skin, hill);
 				IslandWorldState.Entry e = IslandWorldState.Islands.FirstOrDefault(x => x.Root != null && hill.transform.IsChildOf(x.Root.transform));
 				foreach (Transform den in hill.GetComponentsInChildren<Transform>().Where(t => t.Find(CaveTool.PlugName) != null && t.Find(CaveTool.PlugName).Find(CaveTool.PlugOutName) != null).ToArray())
 				{
@@ -1317,8 +1363,11 @@ namespace DynamicIslands
 						if (n > (turn == 0f ? 0 : 6)) bad++;
 					}
 					Log("  den at " + den.position.ToString("0") + ": looks into the hill " + said);
+					hangs += HangsInWay(den, hill.Skin) + CaveMouthCover.FinsInWay(den.gameObject, hill.Skin, false);
 				}
 			}
+			if (inside > 0) Fail("hill faces: " + inside + " face(s) of the hill are lit from the inside (black)");
+			if (hangs > 0) Fail("hill strips: " + hangs + " look(s) meet a strip of the hill hanging in or beside a den's way in");
 			if (dens == 0) Fail("den holes: no walled lone den here");
 			else if (bad > 0) Fail("den holes: " + bad + " look(s) of " + dens + " den(s) still go into the hill (" + before + " before the cover)");
 			else Log("PASS: den holes: none by " + dens + " den mouth(s) (" + before + " before the cover)");
@@ -1762,6 +1811,18 @@ namespace DynamicIslands
 			int px = Mathf.Clamp(Mathf.RoundToInt(at.x * W), P, W - P - 1), py = Mathf.Clamp(Mathf.RoundToInt((1f - at.y) * H), P, H - P - 1);
 			var cands = Object.FindObjectsOfType<Renderer>().Where(r => r.enabled && r.gameObject.activeInHierarchy && !r.forceRenderingOff && !(r is ParticleSystemRenderer)
 				&& r.GetComponentInParent<Network_Player>() == null && r.bounds.IntersectRay(mid)).ToList();
+			// (12-30: and what may throw its shadow there: all between the nearest face met and the sun)
+			Light sun = Object.FindObjectsOfType<Light>().Where(x => x.type == LightType.Directional && x.isActiveAndEnabled).OrderByDescending(x => x.intensity).FirstOrDefault();
+			float met = 80f; foreach (Renderer r in cands) met = Mathf.Min(met, RayMeshDistance(r, mid));
+			if (sun != null && met < 80f)
+			{
+				Ray up = new Ray(mid.GetPoint(met - 0.02f), -sun.transform.forward);
+				foreach (Renderer r in Object.FindObjectsOfType<Renderer>().Where(r => r.enabled && r.gameObject.activeInHierarchy && !(r is ParticleSystemRenderer) && r.GetComponentInParent<Network_Player>() == null && r.bounds.IntersectRay(up)).ToList())
+				{
+					if (!cands.Contains(r) && !r.forceRenderingOff) cands.Add(r); float f = RayMeshDistance(r, up), bk = RayMeshDistance(r, up, true);
+					if (Mathf.Min(f, bk) < 60f) Log("  toward the sun: " + r.name + " " + Mathf.Min(f, bk).ToString("0.00") + " m off" + (f < bk ? " (its front)" : " (its back)") + ", casts " + r.shadowCastingMode);
+				}
+			}
 			Vector3 oldPos = cam.transform.position; Quaternion oldRot = cam.transform.rotation; RenderTexture oldRt = cam.targetTexture;
 			var rt = new RenderTexture(W, H, 24, RenderTextureFormat.ARGB32);
 			var tex = new Texture2D(2 * P + 1, 2 * P + 1, TextureFormat.RGB24, false);

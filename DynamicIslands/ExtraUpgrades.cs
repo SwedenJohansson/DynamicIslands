@@ -194,7 +194,7 @@ namespace DynamicIslands.Editor
 		/// <summary>The cosmetic rewards (Cosmetics.Defs, PF7) and the raft trophies (Trophies.Defs): made like the upgrades, but kept out of All and Registered.</summary>
 		public static List<Upgrade> CosmeticItems { get { if (cosmetics == null) { cosmetics = Cosmetics.Defs().Concat(Trophies.Defs()).ToList(); foreach (Upgrade u in cosmetics) { u.Cosmetic = true; Prepare(u); } } return cosmetics; } }
 		/// <summary>The upgrades and the cosmetic rewards.</summary>
-		static IEnumerable<Upgrade> Everything { get { return All.Concat(CosmeticItems).Concat(MonsterGear.Items).Concat(ChessBoard.Items).Concat(PetItems.Items).Concat(RareOres.Items); } }
+		static IEnumerable<Upgrade> Everything { get { return All.Concat(CosmeticItems).Concat(MonsterGear.Items).Concat(ChessBoard.Items).Concat(PetItems.Items).Concat(RareOres.Items).Concat(NewFish.Items).Concat(FishDishes.Items).Concat(Aquarium.Items).Concat(Throwing.Items).Concat(ShopGoods.Items).Concat(OldComputer.Items).Concat(PzWorld.Items); } }
 		static IEnumerable<Upgrade> Made { get { return Everything.Where(u => u.Item != null); } }
 		public static Upgrade Find(int index) { return all == null ? null : Made.FirstOrDefault(u => u.Index == index); }
 		/// <summary>The made upgrade whose item this is, or null - a quick lookup for the placement checks, which Raft runs
@@ -479,6 +479,7 @@ namespace DynamicIslands.Editor
 			}
 			try { MonsterGear.Link(); } catch (Exception e) { Warn("monster gear: " + e.Message); }
 			try { RareOres.Link(); } catch (Exception e) { Warn("rare ores: " + e.Message); }
+			try { NewFish.Link(); FishDishes.Link(); } catch (Exception e) { Warn("new fish: " + e.Message); }
 			// BlockCreator fills its static list of buildable items once; a world opened before this needs them added.
 			var buildables = Traverse.Create(typeof(BlockCreator)).Field("buildableItems").GetValue<List<Item_Base>>();
 			if (buildables != null && buildables.Count > 0)

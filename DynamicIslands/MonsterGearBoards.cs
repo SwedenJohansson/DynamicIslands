@@ -49,6 +49,8 @@ namespace DynamicIslands.Editor
 				if (more == null) more = has.ToList(); more.Add(new ItemModelConnection { item = head.Item, model = model });
 			}
 			if (more != null) field.SetValue(more.ToArray());
+			// (and the new fish, where it takes those of Raft's they are like)
+			NewFish.Shows(shows, holder.transform.forward);
 		}
 
 		/// <summary>How far out of the wall a board's plate still covers what is in it: a neck, a crest or the brim of a hat ends there, not behind the wall.</summary>

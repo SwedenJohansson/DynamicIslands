@@ -148,6 +148,14 @@ namespace DynamicIslands.Editor
 			return n;
 		}
 
+		/// <summary>A player's head bone, what turns a place in the rest pose (metres from the ground between its feet) into the bone's own space, and what is drawn on it.</summary>
+		internal static bool Head(Network_Player p, out Transform bone, out Matrix4x4 rest, out Renderer like)
+		{
+			bone = null; like = null; Matrix4x4 bind; BindOf("DEF-head", out bind); rest = bind * Rest;
+			foreach (SkinnedMeshRenderer s in p.GetComponentsInChildren<SkinnedMeshRenderer>()) { if (!s.enabled || s.sharedMesh == null) continue; Transform b = s.bones.FirstOrDefault(x => x != null && x.name == "DEF-head"); if (b != null) { bone = b; like = s; return true; } }
+			bone = BoneNear(p.gameObject, "DEF-head"); return bone != null;
+		}
+
 		/// <summary>The bone of the player's back that begins highest under the arms (in the rest pose, on the middle line, below 1.38 m).</summary>
 		static string Chest(SkinnedMeshRenderer[] skins)
 		{
@@ -280,6 +288,7 @@ namespace DynamicIslands.Editor
 		/// <summary>A hand-held piece (a copy of its base's hand model): its own model instead of Raft's.</summary>
 		internal static void InHand(GameObject o, Upgrade u)
 		{
+			if (NewFish.InHand(o, u) || FishDishes.InHand(o, u)) return;
 			if (u.Model != null)
 			{
 				Bounds box = BoxOf(o.transform, o); Renderer like = o.GetComponentsInChildren<Renderer>(true).FirstOrDefault(r => !(r is ParticleSystemRenderer));
@@ -317,12 +326,12 @@ namespace DynamicIslands.Editor
 			return go;
 		}
 
-		/// <summary>A picture made with the model (monsters/Name_i.png) as an inventory icon.</summary>
-		internal static Sprite Icon(string name, float perUnit)
+		/// <summary>A picture made with the model (monsters/Name_i.png) as an inventory icon. sharp: for one drawn big, without the smaller copies that Raft's low texture settings would show instead.</summary>
+		internal static Sprite Icon(string name, float perUnit, bool sharp = false)
 		{
 			byte[] png = RaftIslands.ModFile(MonsterLooks.Folder + "/" + name + "_i.png");
 			if (png == null || png.Length == 0) { Warn("no picture " + name); return null; }
-			var t = new Texture2D(2, 2, TextureFormat.RGBA32, true) { name = name + "_Icon", wrapMode = TextureWrapMode.Clamp };
+			var t = new Texture2D(2, 2, TextureFormat.RGBA32, !sharp) { name = name + "_Icon", wrapMode = TextureWrapMode.Clamp };
 			if (!t.LoadImage(png, true)) { Warn("the picture " + name + " can't be read"); return null; }
 			return Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(0.5f, 0.5f), perUnit);
 		}

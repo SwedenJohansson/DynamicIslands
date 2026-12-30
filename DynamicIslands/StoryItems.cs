@@ -1345,6 +1345,8 @@ namespace DynamicIslands.Editor
 
 		static readonly Color Ink = UIKit.ParchmentInk;
 
+		/// <summary>The journal's three pages: the story's items and notes, the fish book (FishPage) and the fish dishes (DishPage).</summary>
+		RectTransform storyBody; FishPage fishPage; DishPage dishPage; Button storyTab, fishTab, dishTab;
 		RectTransform itemGrid, pageList;
 		Text countText, readTitle, readText, emptyItems, emptyPages;
 		Image readIcon;
@@ -1383,6 +1385,18 @@ namespace DynamicIslands.Editor
 
 		public static void Close() { if (instance != null) instance.Hide(); }
 
+		/// <summary>One of the journal's pages (it opens again on the one looked at last).</summary>
+		internal static void ShowFish(bool fish) { ShowTab(fish ? 1 : 0); }
+		/// <summary>0: pages and items, 1: fish records, 2: fish dishes.</summary>
+		internal static void ShowTab(int tab)
+		{
+			if (instance == null) Build();
+			instance.storyBody.gameObject.SetActive(tab == 0); instance.fishPage.gameObject.SetActive(tab == 1); instance.dishPage.gameObject.SetActive(tab == 2);
+			UIKit.SetActive(instance.storyTab, tab == 0); UIKit.SetActive(instance.fishTab, tab == 1); UIKit.SetActive(instance.dishTab, tab == 2);
+		}
+		internal static DishPage Dishes { get { return instance != null ? instance.dishPage : null; } }
+		internal static FishPage Fish { get { return instance != null ? instance.fishPage : null; } }
+
 		static void Build()
 		{
 			Canvas canvas = UIKit.CreateCanvas("CustomIslands_Journal", 490);
@@ -1394,8 +1408,11 @@ namespace DynamicIslands.Editor
 			UIKit.Anchor(panel, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(980, 620));
 			RectTransform head = UIKit.Row(panel, 34f, 8f, "Head");
 			UIKit.Label(head, "JOURNAL", 22, UIKit.Accent, TextAnchor.MiddleLeft, FontStyle.Bold);
+			instance.storyTab = UIKit.Button(head, "Pages and items", () => ShowFish(false), "The story items you carry, the notes you have read, the quests and the world's progress", 136, 30, 14);
+			instance.fishTab = UIKit.Button(head, "Fish records", () => ShowFish(true), "Every kind of fish the fishing rod can catch: how many you caught, your biggest, and the biggest of this world with who caught it", 110, 30, 14);
+			instance.dishTab = UIKit.Button(head, "Fish dishes", () => ShowTab(2), "The ten meals of fish for the cooking pot: what goes in and what they give", 104, 30, 14);
 			// (the world's quests done: Raft's story islands, the plan's and every other island's with a quest - click for the list)
-			instance.questButton = UIKit.Button(head, "", () => instance.ShowQuests(), "The custom islands' quests done in this world: the world plan's islands with quests (counted from the start) and every other island with a quest that has come - not Raft's own story. Click for the list.", 360, 30, 14);
+			instance.questButton = UIKit.Button(head, "", () => { ShowFish(false); instance.ShowQuests(); }, "The custom islands' quests done in this world: the world plan's islands with quests (counted from the start) and every other island with a quest that has come - not Raft's own story. Click for the list.", 280, 30, 14);
 			RectTransform fill = UIKit.Rect("Fill", instance.questButton.transform);
 			fill.SetAsFirstSibling();
 			fill.anchorMin = new Vector2(0f, 0f); fill.anchorMax = new Vector2(0f, 1f);
@@ -1404,12 +1421,13 @@ namespace DynamicIslands.Editor
 			fillImage.color = new Color(UIKit.Good.r, UIKit.Good.g, UIKit.Good.b, 0.55f);
 			fillImage.raycastTarget = false;
 			instance.questFill = fill;
-			instance.countText = UIKit.Label(head, "", 13, UIKit.TextMuted, TextAnchor.MiddleRight);
+			UIKit.Size(UIKit.Rect("Space", head).gameObject, 0, 30, 1f);
 			// (PF1: the player's own notebook, beside the journal)
 			UIKit.Button(head, "My notebook", PlayerNotebookWindow.Open, "Your own notebook: pages you write yourself, kept on this computer with this world (" + ModKeys.Name(ModKeys.NotebookKey.Key) + ")", 150, 30, 14);
 			UIKit.Separator(panel);
 
 			RectTransform body = UIKit.Row(panel, 490f, 14f, "Body");
+			instance.storyBody = body;
 			// Left: items and pages
 			RectTransform left = UIKit.Rect("Left", body);
 			UIKit.Size(left.gameObject, 400);
@@ -1431,13 +1449,15 @@ namespace DynamicIslands.Editor
 
 			// (each island under it is its quest line: "Quest Pages", the user, 2026-10-03; the object keeps its name)
 			RectTransform pagesGroup = UIKit.Group(left, "Quest Pages", "Group_Pages");
-			UIKit.Size(pagesGroup.gameObject, -1, 268);
+			UIKit.Size(pagesGroup.gameObject, -1, 244);
 			RectTransform pageBox = UIKit.Rect("PageBox", pagesGroup);
-			UIKit.Size(pageBox.gameObject, -1, 230);
+			UIKit.Size(pageBox.gameObject, -1, 206);
 			ScrollRect s2;
 			instance.pageList = UIKit.ScrollList(pageBox, out s2, 4f);
 			UIKit.Stretch((RectTransform)s2.transform);
 			instance.emptyPages = UIKit.Label(instance.pageList, "<i>Notes you read on the islands are written down here.</i>", 13, UIKit.TextMuted);
+			// (under the lists: the head has no room beside three tabs)
+			instance.countText = UIKit.Label(left, "", 12, UIKit.TextMuted, TextAnchor.MiddleLeft, FontStyle.Normal, "Count"); UIKit.Size(instance.countText.gameObject, -1, 16);
 
 			// Right: the page (or item) on paper
 			// Right: the world's progress (the user, 2026-10-03), and under it the page (or item) on paper
@@ -1518,6 +1538,10 @@ namespace DynamicIslands.Editor
 			foreach (Text t in new[] { dailyHead, instance.dailyText }) { Shadow sh = t.GetComponent<Shadow>(); if (sh != null) Destroy(sh); }
 			instance.dailyBlock = daily;
 			instance.dailyFill = dailyFill;
+
+			instance.fishPage = FishPage.Make(panel);
+			instance.dishPage = DishPage.Make(panel);
+			ShowFish(false);
 
 			RectTransform bottom = UIKit.Row(panel, 34f, 8f, "Bottom");
 			UIKit.Label(bottom, "J or Esc to close", 13, UIKit.TextMuted, TextAnchor.MiddleLeft, FontStyle.Italic);

@@ -10,4 +10,6 @@ wait 3
 expect item DI_DecorPainting 1
 read Freight Slip 12
 read Whoever You Were
+expect page Freight Slip 12
+expect page Whoever You Were
 expect step 0

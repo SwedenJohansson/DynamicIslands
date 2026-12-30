@@ -2149,6 +2149,10 @@ prop orelump2 ore=emerald
 place "Box Small" - at -8 -71 ground sit yaw=5
 place Note_Paper freightslip at -8 -71 ground y=1.6 drop yaw=20
 note freightslip Freight Slip 4 | PIPIT, freight and errands.\n\nTo the village: hats, old, forty. Coats, old, forty. Straw.\n\nNo people live there. I put it all on the jetty, as it says on the order, and rowed back backwards so that I could keep an eye on it.\n\nMilo wanted to go and look in the cellars. I said no. It is the only time that I have ever said no to him, and he looked relieved. - H.L.
+place "Box Small" - at 45 -44 ground sit yaw=315
+place Note_Paper dishnote at 45 -44 ground y=1.6 drop yaw=330
+note dishnote Paid in Kind: Fried Flounder | Left on the jetty for the freight boat.\n\nThere is nobody here to cook for, so I cook for one, and I don't talk while I do it. You can hear when it is done.\n\n- (no name)
+prop dishnote note.dish=FriedFlounder
 # --- end things to find ---
 # --- the new animals (pets.py) ---
 place Creature_Dog petdog at -37.0 -35.0 ground yaw=40

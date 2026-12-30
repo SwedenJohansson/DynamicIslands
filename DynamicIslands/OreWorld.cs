@@ -116,7 +116,7 @@ namespace DynamicIslands.Editor
 		static void Gone(Thing t)
 		{
 			things.Remove(t.Index); RareOres.Fuel f = RareOres.FuelOf(t.Item); if (f != null && t.Left < f.Full * 0.98f) { spent.Add(new KeyValuePair<string, float>(t.Item, t.Left)); if (spent.Count > 40) spent.RemoveAt(0); }
-			Item_Base battery = ItemManager.GetItemByName("Battery"); if (battery != null && t.Last != Vector3.zero) for (int i = 0; i < t.Flat + t.Full; i++) Helper.DropItem(new ItemInstance(battery, 1, i < t.Full ? battery.MaxUses : 1), t.Last + Vector3.up * 0.6f, Vector3.up * 0.3f, false);
+			Item_Base battery = ItemManager.GetItemByName("Battery"); if (battery != null && t.Last != Vector3.zero) for (int i = 0; i < t.Flat + t.Full; i++) Helper.DropItem(new ItemInstance(battery, 1, i < t.Full ? battery.MaxUses : 1), t.Last + Vector3.up * 0.6f, Vector3.up * 0.3f, true);
 			Send("gone", "", unchecked((int)t.Index), 0); RareOres.Log(t.Item + " #" + t.Index + " is gone, " + N(t.Left) + " left");
 		}
 

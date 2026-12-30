@@ -3124,6 +3124,10 @@ note milo1 Half a Horse | I started this one on a day that had a lot of time in 
 place "Box Small" - at 40.7 19.6 h=4 yaw=235
 place Note_Paper waynote1 at 40.7 19.6 h=5.3 drop yaw=250
 note waynote1 Wages in Kind | To the next stagehand:\n\nHe pays well, but he pays yesterday. Get it in writing, and get the date in writing, and then look at the date again.\n\nThe long way round here is colder than the pool but nobody asks you to hold a rabbit.\n\n(The scratching isn't rats. I wish it was.)
+place "Box Small" - at 34.5 -54.5 ground sit yaw=285
+place Note_Paper dishnote at 34.5 -54.5 ground y=1.6 drop yaw=300
+note dishnote Paid in Kind: Cod Chowder | To the freight boat:\n\nYou said that it was good soup. You said it four times, on the same day, and each time I was just as pleased.\n\nHere is how I make it, so that you can have it on some other day too.\n\n- The soup lady
+prop dishnote note.dish=CodChowder
 place Loot_ChestSmall horsebox at 18.8 27.8 h=4 yaw=117
 loot horsebox DI_DecorKnight*1;Glass*4;HealingSalve_Good*2
 prop horsebox note.title=Something Wrapped in Straw
@@ -3131,11 +3135,16 @@ prop horsebox loot.refill=0
 place Placeable_Lantern_Metal - at 19.9 25.6 h=4
 place Creature_CaveCrawler coldcrawler at 40.6 11 h=4.4
 prop coldcrawler creature.count=1
-place Creature_PolarBear frostbear at 20.8 27 h=4.4
-prop frostbear creature.count=1
+place Creature_DuskMoth frostmoths at 20.8 27 h=4.4
+prop frostmoths creature.count=2
 caveloot frosteast dirt=1 mush=1 stone=2 vines=0 titanium=1
 caveloot frostroom dirt=0 mush=0 stone=2 vines=0 titanium=2
 # --- end things to find ---
+# --- the trading post (stores.py) ---
+brush flatten at -13 -93 r=5 s=40 frames=300
+clear at -13 -93 r=3.5
+store tradepost at -13 -93 y=0 yaw=107
+# --- end trading post ---
 # --- the new animals (pets.py) ---
 place Creature_Penguin petpenguin at 39.0 73.0 ground yaw=40
 place Creature_Penguin petpenguin at 5.0 53.0 ground yaw=150

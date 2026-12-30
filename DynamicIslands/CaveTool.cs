@@ -1982,7 +1982,7 @@ namespace DynamicIslands.Editor
 			[NonSerialized] Renderer sleeve;
 			/// <summary>The sleeve: from SleeveLead out from the arch's inner edge to SleeveLength in, SleeveSize of the arch; shown
 			/// for a camera ShowFrom out from that edge.</summary>
-			const float SleeveLead = 0.05f, SleeveLength = 3f, SleeveSize = 0.96f, ShowFrom = 0.8f;
+			const float SleeveLead = 0.05f, SleeveLength = 3f, SleeveSize = 0.96f, SleeveCollar = 1.1f, ShowFrom = 0.8f;
 			/// <summary>Its rings' depths in (0 at the arch) and the shade of each part between them, then the end's.</summary>
 			/// (11-09: Rings rings, each a tiny step darker - five, then nine, read as stepped bands just inside the arch's rim, r41)
 			const int Rings = 24;
@@ -2051,6 +2051,15 @@ namespace DynamicIslands.Editor
 						if (a0.y <= fy + 1e-4f && b0.y <= fy + 1e-4f) continue;
 						tri(parts[ri], a0, b0, b1);
 						tri(parts[ri], a0, b1, a1);
+					}
+					// (and a collar from its front out into the wall: the arch is a hand wider than the sleeve, and from low down the den's
+					// lit inside, roots and leaves, showed all round the arch between them, 12-30)
+					Vector3 oa = rings[0][sg], ob = rings[0][sn];
+					if (oa.y > fy + 1e-4f || ob.y > fy + 1e-4f)
+					{
+						Func<Vector3, Vector3> wide = v => new Vector3(cx + (v.x - cx) * SleeveCollar, Mathf.Max(cy + (v.y - cy) * SleeveCollar, fy), v.z);
+						tri(parts[0], oa, wide(oa), wide(ob));
+						tri(parts[0], oa, wide(ob), ob);
 					}
 					// (the end: a fan from the middle)
 					Vector3[] end = rings[RingIn.Length - 1];

@@ -20,6 +20,7 @@
     <Compile Include="..\..\DynamicIslands\MonsterMoves*.cs" />
     <Compile Include="..\..\DynamicIslands\MonsterPictures.cs" />
     <Compile Include="..\..\DynamicIslands\TrophySpecs.cs" />
+    <Compile Include="..\..\DynamicIslands\AquaSpecs.cs" />
     <Compile Include="..\..\DynamicIslands\UpgradeSculptSpecs.cs" />
   </ItemGroup>
 </Project>

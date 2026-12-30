@@ -44,7 +44,8 @@ public class Paint { public V A, B; public float Gloss = .25f, Metal, Glow, Scal
   public Func<V, V, float> GlowAt; /// <summary>A ghost's: how see-through it is here, 0 to 1 (kept where the metal is: ghosts have none).</summary>
   public Func<V, V, float> FadeAt;
   public Paint(int a, int b, float gloss = .25f, float metal = 0, float scale = 3) { A = M.Hex(a); B = M.Hex(b); Gloss = gloss; Metal = metal; Scale = scale; } }
-public abstract class Prim {
+public abstract class Prim { /// <summary>Half its real size along x, y and z, where that is less than the ball round it (used by a Model that is Tight).</summary>
+  public V? Ext;
   public string Bone; public int BoneI; public Paint P; public float K; public bool Cut; public V C; public float R; public Q Inv = Q.Identity; public string[] Bones; public int[] BonesI;
   public abstract float D(V p);
   /// <summary>Place along the shape, 0..1 (a tube's bones).</summary>
@@ -52,21 +53,21 @@ public abstract class Prim {
 }
 public class Ell : Prim { V r, r2, c; float mn; public Ell(V c, V r, Q q) { C = c; this.c = c; this.r = r; r2 = r * r; mn = MathF.Min(r.X, MathF.Min(r.Y, r.Z)); R = MathF.Max(r.X, MathF.Max(r.Y, r.Z)); Inv = Q.Inverse(q); }
   public override float D(V p) { p = M.Rot(Inv, p - c); float k0 = (p / r).Length(), k1 = (p / r2).Length(); return k0 < 1e-3f ? -mn : k0 * (k0 - 1) / k1; } }
-public class Cone : Prim { V a, ba; float r1, r2, l2, rr, a2, il2; public V A0, B0; public Cone(V a, V b, float r1, float r2) { this.a = a; A0 = a; B0 = b; ba = b - a; this.r1 = r1; this.r2 = r2; l2 = V.Dot(ba, ba); rr = r1 - r2; a2 = l2 - rr * rr; il2 = 1 / l2; C = (a + b) / 2; R = ba.Length() / 2 + MathF.Max(r1, r2); }
+public class Cone : Prim { V a, ba; float r1, r2, l2, rr, a2, il2; public V A0, B0; public Cone(V a, V b, float r1, float r2) { this.a = a; A0 = a; B0 = b; ba = b - a; this.r1 = r1; this.r2 = r2; l2 = V.Dot(ba, ba); rr = r1 - r2; a2 = l2 - rr * rr; il2 = 1 / l2; C = (a + b) / 2; R = ba.Length() / 2 + MathF.Max(r1, r2); Ext = V.Abs(ba) / 2 + new V(MathF.Max(r1, r2)); }
   public override float D(V p) { V pa = p - a; float y = V.Dot(pa, ba), z = y - l2; V q = pa * l2 - ba * y; float x2 = V.Dot(q, q), y2 = y * y * l2, z2 = z * z * l2, k = MathF.Sign(rr) * rr * rr * x2;
     if (MathF.Sign(z) * a2 * z2 > k) return MathF.Sqrt(x2 + z2) * il2 - r2; if (MathF.Sign(y) * a2 * y2 < k) return MathF.Sqrt(x2 + y2) * il2 - r1; return (MathF.Sqrt(x2 * a2 * il2) + y * rr) * il2 - r1; }
   public override float Along(V p) => M.Clamp01(V.Dot(p - a, ba) * il2); }
-public class Box : Prim { V h, c; float r; public float TaperX, TaperZ, Bend; public Box(V c, V h, Q q, float r) { C = c; this.c = c; this.h = h - new V(r); this.r = r; R = h.Length() * 1.3f; Inv = Q.Inverse(q); }
+public class Box : Prim { V h, c; float r; public float TaperX, TaperZ, Bend; public Box(V c, V h, Q q, float r) { C = c; this.c = c; this.h = h - new V(r); this.r = r; R = h.Length() * 1.3f; Inv = Q.Inverse(q); Ext = V.Abs(M.Rot(q, V.UnitX)) * h.X + V.Abs(M.Rot(q, V.UnitY)) * h.Y + V.Abs(M.Rot(q, V.UnitZ)) * h.Z; }
   public override float D(V p) { p = M.Rot(Inv, p - c); float s = 1; if (Bend != 0) p.Y += Bend * p.X * p.X; if (TaperX != 0 || TaperZ != 0) { float t = Math.Clamp(p.Y / (h.Y + r), -1.15f, 1.15f); float sx = 1 + TaperX * t, sz = 1 + TaperZ * t; p.X /= sx; p.Z /= sz; s = MathF.Min(1, MathF.Min(sx, sz)); } V q = V.Abs(p) - h; return (V.Max(q, V.Zero).Length() + MathF.Min(MathF.Max(q.X, MathF.Max(q.Y, q.Z)), 0) - r) * s; } }
 public class Torus : Prim { V c; float a, b; public float Flat = 1; public Torus(V c, Q q, float a, float b) { C = c; this.c = c; this.a = a; this.b = b; R = a + b; Inv = Q.Inverse(q); }
   public override float D(V p) { p = M.Rot(Inv, p - c); float x = MathF.Sqrt(p.X * p.X + p.Z * p.Z) - a; return MathF.Sqrt(x * x + p.Y * p.Y) - b; } }
-public class Cyl : Prim { V c; float r, h, e; public Cyl(V a, V b, float r, float e) { c = (a + b) / 2; C = c; h = (b - a).Length() / 2 - e; this.r = r - e; this.e = e; R = MathF.Sqrt((h + e) * (h + e) + r * r); Inv = Q.Inverse(M.Up(b - a)); }
+public class Cyl : Prim { V c; float r, h, e; public Cyl(V a, V b, float r, float e) { c = (a + b) / 2; C = c; h = (b - a).Length() / 2 - e; this.r = r - e; this.e = e; R = MathF.Sqrt((h + e) * (h + e) + r * r); Inv = Q.Inverse(M.Up(b - a)); Ext = V.Abs(b - a) / 2 + new V(r); }
   public override float D(V p) { p = M.Rot(Inv, p - c); float x = MathF.Sqrt(p.X * p.X + p.Z * p.Z) - r, y = MathF.Abs(p.Y) - h; float ox = MathF.Max(x, 0), oy = MathF.Max(y, 0); return MathF.Min(MathF.Max(x, y), 0) + MathF.Sqrt(ox * ox + oy * oy) - e; } }
 /// <summary>A bent tube through points with a radius at each; Flat squeezes it along an axis.</summary>
 public class Tube : Prim { V[] p; float[] r; float[] ts; V axis; float flat = 1; V ctr; public Tube(V[] pts, float[] rad, int per = 6, V axis = default, float flat = 1) {
     int n = pts.Length; var P = new List<V>(); var Rr = new List<float>(); for (int i = 0; i < n - 1; i++) { V a = pts[Math.Max(0, i - 1)], b = pts[i], c = pts[i + 1], d = pts[Math.Min(n - 1, i + 2)]; if (i == 0) a = b * 2 - c; if (i == n - 2) d = c * 2 - b; for (int k = 0; k < per; k++) { float t = k / (float)per, t2 = t * t, t3 = t2 * t; P.Add(.5f * ((2 * b) + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (3 * b - a - 3 * c + d) * t3)); float u = t * t * (3 - 2 * t); Rr.Add(M.Lerp(rad[i], rad[i + 1], (t + u) / 2)); } }
     P.Add(pts[n - 1]); Rr.Add(rad[n - 1]); p = P.ToArray(); r = Rr.ToArray(); this.flat = flat; V mn = p[0], mx = p[0]; foreach (var q in p) { mn = V.Min(mn, q); mx = V.Max(mx, q); } ctr = (mn + mx) / 2; C = ctr; if (flat != 1) { this.axis = V.Normalize(axis); for (int i = 0; i < p.Length; i++) p[i] += this.axis * (V.Dot(p[i] - ctr, this.axis) * (1 / flat - 1)); }
-    R = (mx - mn).Length() / 2 + r.Max(); }
+    R = (mx - mn).Length() / 2 + r.Max(); Ext = (mx - mn) / 2 + new V(r.Max()); }
   public override float D(V q) => Near(q, out _);
   float Near(V q, out float at) { if (flat != 1) q += axis * (V.Dot(q - ctr, axis) * (1 / flat - 1)); float best = 1e9f; at = 0; int n = p.Length - 1; for (int i = 0; i < n; i++) { V ba = p[i + 1] - p[i], pa = q - p[i]; float h = M.Clamp01(V.Dot(pa, ba) / V.Dot(ba, ba)); float d = (pa - ba * h).Length() - (r[i] + (r[i + 1] - r[i]) * h); if (d < best) { best = d; at = (i + h) / n; } } return best * (flat < 1 ? flat : 1); }
   public override float Along(V q) { Near(q, out float a); return a; }
@@ -126,7 +127,7 @@ public class Part {
   public V Mn, Mx; /// <summary>Where a long thin part is, at most (its shapes only know a ball round them: a cube of space for a snake).</summary>
   public V? Lo, Hi; /// <summary>A thin skin (a fin): lit as the flat side it is, not as the sharp edge its rim would be.</summary>
   public bool Thin;
-  public void Ready() { Mn = new V(1e9f); Mx = new V(-1e9f); foreach (var p in L) { if (p.Cut) continue; Mn = V.Min(Mn, p.C - new V(p.R)); Mx = V.Max(Mx, p.C + new V(p.R)); } if (Lo.HasValue) Mn = V.Max(Mn, Lo.Value); if (Hi.HasValue) Mx = V.Min(Mx, Hi.Value); foreach (var p in L) { p.BoneI = Of.JointI(p.Bone); if (p.Bones != null) p.BonesI = p.Bones.Select(Of.JointI).ToArray(); } }
+  public void Ready() { Mn = new V(1e9f); Mx = new V(-1e9f); foreach (var p in L) { if (p.Cut) continue; V e = Of.Tight && p.Ext.HasValue ? p.Ext.Value + new V(Of.Slack) : new V(p.R); Mn = V.Min(Mn, p.C - e); Mx = V.Max(Mx, p.C + e); } if (Lo.HasValue) Mn = V.Max(Mn, Lo.Value); if (Hi.HasValue) Mx = V.Min(Mx, Hi.Value); foreach (var p in L) { p.BoneI = Of.JointI(p.Bone); if (p.Bones != null) p.BonesI = p.Bones.Select(Of.JointI).ToArray(); } }
   public float Raw(V p) { float d = 1e9f; var l = L; for (int i = 0; i < l.Count; i++) { var s = l[i]; float lb = (p - s.C).Length() - s.R; if (s.Cut) { if (lb > -d + s.K) continue; d = M.SMax(d, -s.D(p), s.K); } else { if (lb > d + s.K) continue; float x = s.D(p); d = d > 1e8f ? x : M.SMin(d, x, s.K); } } return d; }
   public float Eval(V p) { float d = Raw(p); if (Bump != null && d < .2f) d -= Bump(p); return d; }
   public float EvalFine(V p) { float d = Eval(p); if (Fine != null && d < .1f) d -= Fine(p); return d; }
@@ -145,7 +146,8 @@ public class Joint { public string Name, Parent; public V P; }
 public class Model {
   public string Name; /// <summary>Its parts' triangles times this.</summary>
   public float Few = 1; /// <summary>Drawn see-through (Paint.FadeAt).</summary>
-  public bool Ghost; public int Tex = 1024; public List<Joint> J = new List<Joint>(); public List<Part> Parts = new List<Part>(); public float Height = 1, Top = 1.06f, Low = .74f, /* how much of the light from above and in front is painted in: for what is drawn without its bumps */ Relief = 0, Edge = .16f, Cavity = .42f, Brush = .1f; public V Shade = M.Hex(0x3a2f4a), Light = M.Hex(0xfff1d0); public float AoFar = .35f;
+  public bool Ghost; /// <summary>Its parts' space is as big as their shapes, not the ball round each: for long thin planks (nothing in it may be tapered or bent). Slack: how much a Bump adds at most.</summary>
+  public bool Tight; public float Slack = .008f; public int Tex = 1024; public List<Joint> J = new List<Joint>(); public List<Part> Parts = new List<Part>(); public float Height = 1, Top = 1.06f, Low = .74f, /* how much of the light from above and in front is painted in: for what is drawn without its bumps */ Relief = 0, Edge = .16f, Cavity = .42f, Brush = .1f; public V Shade = M.Hex(0x3a2f4a), Light = M.Hex(0xfff1d0); public float AoFar = .35f;
   readonly List<string> tmp = new List<string>();
   /// <summary>A joint's number; a sculpted limb's own joints (with #) are 1000 and up, until its copies name them.</summary>
   public int JointI(string n) { if (n.Contains("#")) lock (tmp) { int k = tmp.IndexOf(n); if (k < 0) { k = tmp.Count; tmp.Add(n); } return 1000 + k; } int i = J.FindIndex(j => j.Name == n); if (i < 0) throw new Exception(Name + ": no joint " + n); return i; }

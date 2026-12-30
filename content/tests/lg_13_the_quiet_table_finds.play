@@ -4,4 +4,7 @@ offset 1.1363 -2.5539
 hour 10
 expect step 0
 read Freight Slip 13
+read Paid in Kind: Moonfish Feast
+expect page Freight Slip 13
+expect page Paid in Kind: Moonfish Feast
 expect step 0

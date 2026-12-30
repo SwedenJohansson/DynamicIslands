@@ -30,6 +30,8 @@ namespace DynamicIslands.Editor
 		public bool Rested;
 		/// <summary>What it does on the raft (the host decides).</summary>
 		public PetMood Mood = PetMood.Stand;
+		/// <summary>Tests: it stays in this one, where it is.</summary>
+		internal PetMood? MoodForTest;
 
 		public uint Index { get { return Ai != null ? Ai.ObjectIndex : 0u; } }
 		public bool Grown { get { return Age >= 1f; } }
@@ -43,12 +45,14 @@ namespace DynamicIslands.Editor
 		public bool OnRaft { get { return Ai != null && !Dead && Ai.DomesticState == DomesticStateType.Raft && !Carried && !Caught; } }
 		public static Transform Pivot { get { GameManager g = SingletonGeneric<GameManager>.Singleton; return g != null ? g.lockedPivot : null; } }
 		public Vector3 Middle { get { return (Holder != null ? Holder.position : transform.position) + Vector3.up * Kind.Height * 0.55f * Scale; } }
-		public string Name { get { try { string n = Ai != null && Ai.nameTag != null ? Ai.nameTag.GetText() : null; return string.IsNullOrEmpty(n) ? null : n.Trim(); } catch { return null; } } }
+		/// <summary>What a player has called it (Raft's name tag), made safe to show; null: nothing yet.</summary>
+		public string Name { get { try { string n = Ai != null && Ai.nameTag != null ? Ai.nameTag.GetText() : null; if (string.IsNullOrEmpty(n)) return null; if (n != rawName) { rawName = n; cleanName = PetNames.Clean(n, PetNames.Most(Ai.nameTag)); if (cleanName.Length == 0) cleanName = null; } return cleanName; } catch { return null; } } }
+		string rawName, cleanName; public PetTag Tag { get; private set; }
 		/// <summary>"Your dog", or "Rex the dog".</summary>
 		public string Called { get { string n = Name; return n == null ? "Your " + Kind.Label.ToLowerInvariant() : n + " the " + Kind.Label.ToLowerInvariant(); } }
 
 		MonsterLooks.Look look; Transform[] bones; Transform net, tag, carryBox; readonly List<Collider> boxes = new List<Collider>(); GameObject sign; Renderer signFace;
-		float hurtAt = -99f, deadAt = -1f, yaw, nextIdle, nextStep, wait, born, boxFor = -1f, healthFor = -1f; bool inRaft, placed, gone; Vector3 lastAt; int healthTries; Collider take;
+		float hurtAt = -99f, deadAt = -1f, yaw, nextIdle, nextStep, wait, born, boxFor = -1f, healthFor = -1f; bool inRaft, placed, gone, removed; Vector3 lastAt; int healthTries; Collider take;
 
 		public static PetBody Of(AI_NetworkBehaviour ai) { return ai != null ? ai.GetComponent<PetBody>() : null; }
 		public static PetBody Of(Network_Entity e) { return e == null ? null : e.GetComponentInParent<PetBody>(); }
@@ -101,7 +105,8 @@ namespace DynamicIslands.Editor
 			// its cries are not our animal's, and it doesn't bleed
 			m.Field("playDamageFromAnimation").SetValue(true); m.Field("takeDamageParticleName").SetValue("");
 			var dead = new GameObject("CI_PetDead"); dead.transform.SetParent(transform, false); var d = dead.AddComponent<PetDeadState>(); d.stateIndex = PetDeadState.Index; d.IsFearlessInState = true; d.Body = this; Machine.deadState = d; Machine.damageTakenState = null;
-			if (tag != null) tag.SetParent(transform, true);
+			// (Raft's tag waits unseen for our model's neck; a name from before we knew the animal is made safe too)
+			if (tag != null) { tag.SetParent(transform, true); tag.localScale = Vector3.one * 0.0001f; string n0 = Ai.nameTag.GetText(); if (!string.IsNullOrEmpty(n0)) Ai.nameTag.SetText(PetNames.Clean(n0, PetNames.Most(Ai.nameTag)), false); }
 		}
 
 		/// <summary>The boxes to pick it up by and the net it is caught in are as big as it is.</summary>
@@ -136,7 +141,7 @@ namespace DynamicIslands.Editor
 				var h = new GameObject("Hit"); h.layer = layer; h.transform.SetParent(bones[x.Key], false); var c = h.AddComponent<BoxCollider>(); c.center = x.Value.center; c.size = x.Value.size; boxes.Add(c);
 				if (Ai.networkEntity != null) h.AddComponent<Network_Entity_Redirect>().entity = Ai.networkEntity;
 			}
-			Moves = PetMoves.Make(Kind.Name, s); Moves.Ground = GroundAt; Moves.Awake = true; Tint(); placed = false;
+			Moves = PetMoves.Make(Kind.Name, s); Moves.Ground = GroundAt; Moves.Awake = true; Tint(); Tag = PetTag.Make(this, tag, s); placed = false;
 		}
 
 		/// <summary>The builder's colour of its spot on an island.</summary>
@@ -148,8 +153,10 @@ namespace DynamicIslands.Editor
 		{
 			// (the host: Raft's own walking on the raft is off, PetBrain walks)
 			if (Ai == null) return; Health();
+			// (its body goes away from here, not from the dead state: Raft may put a dead animal in another state, when the floor under it goes for one, and then it would lie there for good)
+			if (Dead && !removed && Raft_Network.IsHost && Time.time - deadAt > PetDeadState.Lies + 0.4f) { removed = true; NetworkIDManager.SendIDBehaviourDead(Index, typeof(AI_NetworkBehaviour), true); return; }
 			if (Raft_Network.IsHost) FromSea();
-			if (Raft_Network.IsHost && OnRaft && Machine != null && Machine.currentState != null) Brain.Tick(Time.deltaTime); else if (Raft_Network.IsHost) Brain.Leave();
+			if (Raft_Network.IsHost && OnRaft && Machine != null && Machine.currentState != null) { if (!MoodForTest.HasValue) Brain.Tick(Time.deltaTime); } else if (Raft_Network.IsHost) Brain.Leave();
 		}
 
 		/// <summary>Points it has left (of PetKinds.Health): the same on every player's machine.</summary>
@@ -177,18 +184,19 @@ namespace DynamicIslands.Editor
 			if (Ai == null || Kind == null) return; if (Moves == null) { if (!look.Ready) { if (look.Failed) look = MonsterLooks.Want(Kind.Name, true); return; } Build(); }
 			bool dead = Ai.networkEntity != null && Ai.networkEntity.IsDead; if (dead && deadAt < 0f) Die(); Fit();
 			float dt = Time.deltaTime; if (dt <= 0f) return; Transform pivot = Pivot; bool raft = pivot != null && transform.parent == pivot && !Carried; float scale = Scale, own = Ai.transform.lossyScale.x; Holder.localScale = Vector3.one * (scale / Mathf.Max(0.01f, own));
-			PetMood mood = dead ? PetMood.Stand : Carried ? PetMood.Held : Caught ? PetMood.Down : raft ? Mood : PetMood.Stand;
+			PetMood mood = dead ? PetMood.Stand : Carried ? PetMood.Held : Caught ? PetMood.Down : raft ? MoodForTest ?? Mood : PetMood.Stand;
 			Vector3 at; Quaternion turn;
 			if (Carried) Hold(out at, out turn, scale); else { if (!dead) yaw = Heading(); at = transform.position; turn = Quaternion.AngleAxis(yaw, Vector3.up); if (!dead && Ai.DomesticState == DomesticStateType.Water) at += Vector3.down * Mathf.Max(0f, Kind.Height * 0.62f * scale - 0.18f); }
 			Holder.position = at; Holder.rotation = turn;
 			// the space it walks in: the raft's own while it is on it, so that the raft's sailing and turning is no walking
 			Vector3 mine = raft ? pivot.InverseTransformPoint(at) : at; float way = raft ? (Quaternion.Inverse(pivot.rotation) * turn).eulerAngles.y : turn.eulerAngles.y;
 			if (raft != inRaft || !placed) { if (placed) Moves.Moved(mine - lastAt); inRaft = raft; placed = true; ground.Clear(); } lastAt = mine;
-			Sign(); Tag();
+			Sign(); Named();
 			Camera cam = Camera.main; float far = cam != null ? (cam.transform.position - at).sqrMagnitude : 0f; bool seen = Skin.isVisible; wait += dt;
 			float every = far > 14400f ? 0.25f : far > 3600f ? 0.066f : !seen && far > 100f ? 0.1f : 0f; if (wait < every) return; dt = Mathf.Min(wait, 0.1f); wait = 0f;
 			Moves.At = mine; Moves.Yaw = way; Moves.Scale = scale; Moves.Mood = mood; Moves.HurtTime = Time.time - hurtAt; Moves.DeadTime = deadAt < 0f ? -1f : Time.time - deadAt; Look(raft, pivot);
 			Moves.Step(dt); MonsterRig rig = Moves.Rig; for (int i = 0; i < bones.Length; i++) { bones[i].localPosition = rig.P[i]; bones[i].localRotation = rig.R[i]; }
+			if (Tag != null) Tag.Step(rig, dt, Carried);
 			if (dead) { if (!gone && Time.time - deadAt > PetDeadState.Lies) Puff(); return; }
 			if (Moves.Stepped && far < 400f && Time.time > nextStep) { nextStep = Time.time + 0.14f; Sound("step"); }
 			if (Time.time > nextIdle) { nextIdle = Time.time + UnityEngine.Random.Range(14f, 40f) * (Hungry ? 0.5f : 1f); if (mood != PetMood.Sleep && far < 900f) Sound(Hungry ? "hungry" : "idle"); }
@@ -238,25 +246,12 @@ namespace DynamicIslands.Editor
 			float s = signSize / Mathf.Max(0.01f, transform.lossyScale.x); sign.transform.localScale = new Vector3(s, s, s);
 		}
 
-		/// <summary>Raft's own name for it, over its back and turned to the one who looks.</summary>
-		void Tag()
+		/// <summary>Raft's tag on its neck from the day it is tame, and its name over it while this player looks at it.</summary>
+		void Named()
 		{
-			if (tag == null || !tag.gameObject.activeInHierarchy) return; if (text == null) FindText(); if (textShows != null) textShows.enabled = Name != null; if (Camera.main != null) TagTo(Camera.main.transform.position);
+			if (tag == null || Tag == null) return; bool on = Tame && !Dead; if (on && !tag.gameObject.activeSelf) Ai.SetNameTagEnabled(true); if (Camera.main != null) TagTo(Camera.main.transform.position);
 		}
-		internal void TagTo(Vector3 eye)
-		{
-			if (tag == null || Holder == null || !tag.gameObject.activeInHierarchy) return; float over = Kind.Height * Scale + (Hungry ? signSize + 0.18f : 0.16f);
-			Vector3 at = Holder.position + Vector3.up * over; tag.rotation = Quaternion.LookRotation(at - eye, Vector3.up) * tagTurn; if (text == null) FindText(); tag.position = at; if (text != null) { Vector3 off = at - text.position; tag.position += off; }
-		}
-		static bool said; Transform text; MeshRenderer textShows; Quaternion tagTurn = Quaternion.identity;
-		/// <summary>Raft's collar with its plate stays away; the name itself is written over the animal, once it has one.</summary>
-		void FindText()
-		{
-			var t = tag.GetComponentInChildren<TMPro.TextMeshPro>(true); if (t == null) return; text = t.transform; tagTurn = Quaternion.Inverse(Quaternion.Inverse(tag.rotation) * text.rotation); foreach (MeshRenderer r in tag.GetComponentsInChildren<MeshRenderer>(true)) if (r.transform != text) r.enabled = false; textShows = text.GetComponent<MeshRenderer>();
-			// (Raft's letters here take the light, and the sky made them blue on a blue sea: the plain letters)
-			try { Material m = t.fontMaterial; Shader plain = Shader.Find("TextMeshPro/Distance Field") ?? Shader.Find("TextMeshPro/Mobile/Distance Field"); if (plain != null && m.shader != plain) { if (!said) { said = true; Debug.Log("[CUSTOM ISLANDS] [pets] name letters: " + m.shader.name + " -> " + plain.name); } m.shader = plain; } if (m.HasProperty("_FaceColor")) m.SetColor("_FaceColor", Color.white); } catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [pets] name letters: " + e.Message); }
-			t.color = new Color(1f, 0.96f, 0.86f); t.outlineColor = new Color32(40, 28, 20, 255); t.outlineWidth = 0.22f; text.localScale *= 1.5f;
-		}
+		internal void TagTo(Vector3 eye) { if (Tag != null && Holder != null) Tag.Over(!Dead && Tame && PetNames.Looked == this, eye, Kind.Height * Scale + (Hungry ? signSize + 0.18f : 0.16f)); }
 
 		#endregion
 
@@ -272,7 +267,7 @@ namespace DynamicIslands.Editor
 
 		void Die()
 		{
-			deadAt = Time.time; if (Time.time - born < 1.5f) deadAt = Time.time - 10f; else Sound("die"); foreach (Collider c in boxes) c.enabled = false; if (carryBox != null) foreach (Collider c in carryBox.GetComponents<Collider>()) c.enabled = false; if (tag != null) tag.gameObject.SetActive(false);
+			deadAt = Time.time; if (Time.time - born < 1.5f) deadAt = Time.time - 10f; else Sound("die"); foreach (Collider c in boxes) c.enabled = false; if (carryBox != null) foreach (Collider c in carryBox.GetComponents<Collider>()) c.enabled = false; if (tag != null) tag.gameObject.SetActive(false); if (Tag != null) Tag.Hide();
 			if (net != null) net.gameObject.SetActive(false);
 		}
 
@@ -308,18 +303,13 @@ namespace DynamicIslands.Editor
 	public sealed class PetDeadState : AI_State
 	{
 		public const uint Index = 102; public const float Lies = 1.7f;
-		public PetBody Body; float since = -1f; bool told;
+		public PetBody Body;
 		public override void EnterState()
 		{
-			base.EnterState(); if (!Raft_Network.IsHost || Body == null) return; since = Time.time; told = false;
+			base.EnterState(); if (!Raft_Network.IsHost || Body == null) return;
 			try { if (Body.Ai.carryScript != null && Body.Carried) Body.Ai.carryScript.OnStopCarry(Body.Ai.carryScript.carryingPlayer, false); } catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] A dead animal in somebody's arms: " + e.Message); }
 			try { stateMachine.movement.SetMovementType(MovementType.None); } catch { }
 			PetWorld.Died(Body);
-		}
-		public override void UpdateState()
-		{
-			base.UpdateState(); if (told || since < 0f || !Raft_Network.IsHost || Time.time - since < Lies + 0.4f) return; told = true;
-			NetworkIDManager.SendIDBehaviourDead(Body.Index, typeof(AI_NetworkBehaviour), false);
 		}
 	}
 

@@ -3463,6 +3463,10 @@ note milo1 Three Candles | Everybody screams in the ghost train, so it can't be 
 place "Box Small" - at 18.2 48 h=3 yaw=250
 place Note_Paper waynote1 at 18.2 48 h=4.3 drop yaw=265
 note waynote1 Penny Way | TOLL ROAD. ONE PENNY.\n\nThis tunnel was dug by P. and P. Dray, aged nine and nine, with one spade, in one summer, to get out of paying at the gate.\n\nThen we noticed that it comes out inside the fair, behind the gate, next to our father.\n\nThe toll is for the spade.
+place "Box Small" - at 52.5 -13 ground sit yaw=265
+place Note_Paper dishnote at 52.5 -13 ground y=1.6 drop yaw=280
+note dishnote Paid in Kind: Coconut Mahi-Mahi | To the freight boat, for the bulbs:\n\nWe used to sell this at the fair as A TASTE OF THE SEA, five steps from the sea. We never had a queue like it.\n\n- Stall 9
+prop dishnote note.dish=CoconutMahi
 place Loot_ChestSmall candlebox at -13.8 65.6 h=3 yaw=90
 loot candlebox DI_DecorSkull*1;ExplosivePowder*2;TradeToken*3
 prop candlebox note.title=Something Wrapped in Straw
@@ -3475,6 +3479,12 @@ prop sootcrawler creature.count=1
 caveloot pennyway dirt=1 mush=2 stone=2 vines=0
 caveloot sootroom dirt=0 mush=1 stone=2 vines=0 titanium=1
 # --- end things to find ---
+# --- the trading post (stores.py) ---
+place Loot_ChestSmall cubebox at 69.6 29.6 ground sit yaw=200
+loot cubebox Trashcube*3
+prop cubebox note.title=Pressed and tied
+prop cubebox loot.refill=0
+# --- end trading post ---
 # --- the new animals (pets.py) ---
 place Creature_Piglet petpiglet at 61 -19 ground yaw=40
 place Creature_Piglet petpiglet at 49 11 ground yaw=150

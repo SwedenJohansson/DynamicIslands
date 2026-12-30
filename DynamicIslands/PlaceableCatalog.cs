@@ -938,7 +938,7 @@ namespace DynamicIslands.Editor
 		{
 			int before = prototypes.Count;
 			Item_Base[] items = new Item_Base[0];
-			try { items = ItemManager.GetAllItems().ToArray(); }
+			try { items = ItemManager.GetAllItems().Where(i => !PzWorld.Hidden(i)).ToArray(); }
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Could not add Raft's buildable items: " + e.Message); }
 			foreach (Item_Base item in items)
 			{

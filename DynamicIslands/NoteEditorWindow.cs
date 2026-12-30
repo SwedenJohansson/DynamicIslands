@@ -116,7 +116,9 @@ namespace DynamicIslands.Editor
 		void UpdatePreview()
 		{
 			previewTitle.text = titleField.text.Trim().Length > 0 ? titleField.text.Trim() : "Note";
-			previewText.text = textField.text.Length > 0 ? textField.text : "(The page is empty.)";
+			// (a recipe chosen in the inspector is read under the text)
+			string read = FishDishes.WithRecipe(textField.text, target != null ? FishDishes.OfNote(target.Props) : null);
+			previewText.text = read.Length > 0 ? read : "(The page is empty.)";
 			countText.text = textField.text.Length + " / " + MaxText;
 		}
 
