@@ -93,10 +93,12 @@ place Zone_Sound stormsound at 0 8 h=16
 place Creature_StoneBird screechers at 0 14 h=26
 
 # --- The generator hall (north-west of the grid): three generators along its back wall, the hall chest --------------
+# (12-30: the hill stood in this hall's back corner too)
+brush flatten at -8.8 32.4 r=4.6 s=20 frames=300 h=14
 push at -12 30 h=14
 for fx 0.75 5.25 1.5
 for fz 0.75 3.75 1.5
-place Block_Floor_Tier3 - at $fx $fz y=0.05
+place Block_Floor_Tier3 - at $fx $fz y=0.2
 next
 next
 place Block_Wall_Tier3 - at 0.75 0 y=0.2
@@ -118,11 +120,11 @@ place Block_Pillar_Tier3 - at 6 0 y=0.2
 place Block_Pillar_Tier3 - at 0 4.5 y=0.2
 place Block_Pillar_Tier3 - at 6 4.5 y=0.2
 roof 4 3 at 0 0 y=0.2
-place Balboa_DecorationPrefabBase_Generator gen1 at 1.2 3.7 y=0.25 sit yaw=0
-place Balboa_DecorationPrefabBase_Generator gen2 at 3 3.7 y=0.25 sit yaw=0
-place Balboa_DecorationPrefabBase_Generator gen3 at 4.8 3.7 y=0.25 sit yaw=0
-place Loot_Chest hallchest at 5.2 1 y=0.25 sit yaw=270
-place Placeable_Lantern_Metal - at 0.8 0.8 y=0.25 sit
+place Balboa_DecorationPrefabBase_Generator gen1 at 1.2 3.7 y=0.21 sit yaw=0
+place Balboa_DecorationPrefabBase_Generator gen2 at 3 3.7 y=0.21 sit yaw=0
+place Balboa_DecorationPrefabBase_Generator gen3 at 4.8 3.7 y=0.21 sit yaw=0
+place Loot_Chest hallchest at 5.2 1 y=0.21 sit yaw=270
+place Placeable_Lantern_Metal - at 0.8 0.8 y=0.21 sit
 pop
 
 # --- The control bunker (north-east of the grid) behind Tangaroa's keycard door: the lockers, the diary -------------
@@ -131,7 +133,7 @@ brush flatten at 7.2 32.4 r=4.6 s=20 frames=300 h=14
 push at 4 30 h=14
 for fx 0.75 5.25 1.5
 for fz 0.75 3.75 1.5
-place Block_Floor_Tier3 - at $fx $fz y=0.05
+place Block_Floor_Tier3 - at $fx $fz y=0.2
 next
 next
 place Block_Wall_Tier3 - at 0.75 0 y=0.2
@@ -153,10 +155,10 @@ place Block_Pillar_Tier3 - at 6 0 y=0.2
 place Block_Pillar_Tier3 - at 0 4.5 y=0.2
 place Block_Pillar_Tier3 - at 6 4.5 y=0.2
 roof 4 3 at 0 0 y=0.2
-place Locker bunkerlockers at 5.3 2.25 y=0.06 sit yaw=270
-place "Box Big" - at 1.2 3.6 y=0.06 sit
+place Locker bunkerlockers at 5.3 2.25 y=0.21 sit yaw=270
+place "Box Big" - at 1.2 3.6 y=0.21 sit
 place Note_Paper ingriddiary at 1.2 3.6 y=2 sit drop yaw=15
-place Placeable_Lantern_Metal - at 4.8 3.9 y=0.06 sit
+place Placeable_Lantern_Metal - at 4.8 3.9 y=0.21 sit
 pop
 place Zone_Trigger bunkerzone at 7 32.5 h=15
 

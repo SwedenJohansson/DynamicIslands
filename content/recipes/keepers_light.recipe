@@ -33,6 +33,11 @@ generate
 # The stacks: the landing stack B (x 12..20, z 4..12, 7.7 m, already level), the cottage stack D (x 0.3..8.1, z -7.6..0.2,
 # its top lowered from 14 to 9.8 m), the light stack C (x 12..20, z 21.7..33.4, 8.5 m); wild stacks A (-8 17), E (-18 -16)
 # and F (-6 -30)
+# (the sea cave first: see its chapter below)
+brush flatten at 30 20 r=6 s=20 frames=60 h=-5
+brush smooth at 30 20 r=9 s=6 frames=20
+call kit_uw x=30 z=20 yaw=45 len=29.1 slope=12 size=0.7 dirt=0 mush=0 stone=2 vines=0 titanium=0 light=0 as=klseacave
+prop klseacave cave.rock=plain
 brush flatten from 0.320 -7.641 to 0.320 -1.781 r=1.9 s=20 frames=60 h=9.8 line
 brush flatten from 2.274 -7.641 to 2.274 0.172 r=1.9 s=20 frames=60 h=9.8 line
 brush flatten from 4.227 -7.641 to 4.227 0.172 r=1.9 s=20 frames=60 h=9.8 line
@@ -298,10 +303,8 @@ where goats
 # (w14F) found sea floor -4..-5 at 30 20 just east of the light stack. Now the mouth is there, the way in north-east (yaw 45):
 # 4 pieces (+6 m) as Tiki Lagoon's, den floor ~1, its middle ~58.3 48.3 on a new sea stack (sea floor -25 under it) - 35 m
 # and more from the lamp, horn, locker and diary, 48 m from the dolphins. Zone h 4, chest 4 m on and 1.5 m right of the middle.
-brush flatten at 30 20 r=6 s=20 frames=60 h=-5
-brush smooth at 30 20 r=9 s=6 frames=20
-call kit_uw x=30 z=20 yaw=45 len=29.1 slope=12 size=0.7 dirt=0 mush=0 stone=2 vines=0 titanium=0 light=0 as=klseacave
-prop klseacave cave.rock=plain
+# (12-30: the two strokes and the cave itself stand before the stacks are levelled, above: laid here they pulled the light
+# stack's edge down 0.4 m and the rope bridge's last plank with it)
 # cavecheck inside klseacaveair klseacavechest
 place Zone_Trigger klseacaveair at 58.3 48.3 h=4
 prop klseacaveair obj.name=klseacaveair

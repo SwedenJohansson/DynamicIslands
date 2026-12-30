@@ -63,7 +63,7 @@ prop bridgeposts tint.color=#6b4f32
 push at 20 -3 h=4
 for fx 0.75 5.25 1.5
 for fz 0.75 5.25 1.5
-place Block_Floor_Tier3 porchfloor at $fx $fz y=0.05
+place Block_Floor_Tier3 porchfloor at $fx $fz y=0.2
 place Block_Floor_Tier3 porchroof at $fx $fz y=4.05
 next
 next
@@ -74,7 +74,7 @@ for px 0 6 3
 place Block_Pillar_Tier3 porchpillars at $px 0 y=0.2 sy=1.5
 place Block_Pillar_Tier3 porchpillars at $px 6 y=0.2 sy=1.5
 next
-place Loot_Chest offering at 4.6 3 y=0.25 sit yaw=270
+place Loot_Chest offering at 4.6 3 y=0.21 sit yaw=270
 place Balboa_DecorationPrefabBase_Doll_R idols at -1.2 -0.6 y=0 ground sit scale=2.4 yaw=270
 place Balboa_DecorationPrefabBase_Doll_R idols at -1.2 6.6 y=0 ground sit scale=2.4 yaw=270
 place Placeable_Lantern_Metal idollamps at -1.6 -1.6 y=0 ground sit

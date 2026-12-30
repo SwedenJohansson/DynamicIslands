@@ -66,7 +66,7 @@ place Placeable_Lantern_Metal - at 5.6 8.2 ground sit
 push at -24 -17 h=3
 for fx 0.75 3.75 1.5
 for fz 0.75 2.25 1.5
-place Block_Floor_Tier3 - at $fx $fz y=0.05
+place Block_Floor_Tier3 - at $fx $fz y=0.2
 next
 next
 place Block_Wall_Wood - at 0.75 3 y=0.2

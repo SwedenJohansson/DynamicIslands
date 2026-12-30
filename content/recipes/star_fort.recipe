@@ -54,7 +54,11 @@ brush flatten at -37 0 r=7 s=20 frames=300 h=32
 for i 0 8 1
 brush flatten at {-22+-1.12*$i} {0+0*$i} r=2.5 s=20 frames=150 h={28+0.5*$i}
 next
-brush flatten from -5 -3 to -5 3 r=5 s=20 frames=400 h=24.5
+brush flatten from -5 -3.6 to -5 3.6 r=5 s=20 frames=400 h=24.36
+# (12-30: the way down and up again is a ramp; the two ladders stood in and on the sand)
+for i 0 7 1
+brush flatten at -5 {-6.4-0.9*$i} r=1.6 s=20 frames=150 h={24.4+0.47*$i}
+next
 for i 0 10 1
 brush flatten at {27+2.8*$i} {-21-2.4*$i} r=3 s=20 frames=150 h={28-1.4*$i}
 next
@@ -62,7 +66,7 @@ for i 0 10 1
 brush flatten at {55+2.6*$i} {-45-0.3*$i} r=3 s=20 frames=150 h={14-1.1*$i}
 next
 brush flatten at 89 -45 r=7 s=20 frames=200 h=2
-brush flatten at 5 -84 r=6 s=20 frames=300 h=-5
+brush flatten at 5 -84 r=6 s=20 frames=300 h=-5.12
 brush sand from -15 0 to 25 0 r=16 s=20 frames=20
 clear at 5 0 r=30
 clear at 5 45 r=8
@@ -108,12 +112,13 @@ place UT_MainEntranceDoor fortgate at 23 -18 h=27.6 yaw=-45
 place Note_Sign order at 27.5 -19.5 ground sit yaw=135
 place TP_SeleneEntranceKeyPanel_Base gatelock at 26 -23.5 ground sit yaw=135
 
-# --- The parade ground: the zone inside the gate (the hyenas come over the north bank), a well, the barracks along the
-# west curtain (two radio tower rooms, bunks, a box), hens, the cook house's fire and barrel ------------------------------
+# --- The parade ground: the zone inside the gate (the hyenas come over the north bank), a well, the barracks (one by the
+# west curtain, one east of the keep; two radio tower rooms, bunks, a box), hens, the cook house's fire and barrel ------------------------------
 place Zone_Trigger parade at 15 -10 h=29.5
 place Creature_Hyena wave1 at 14 -2 h=28.3
 place Well - at -4 12 ground sit
-push at -16 9 h=28.05
+# (12-30: at -16 9 the rampart stood in this one, its roof and two walls missing; now in the yard east of the keep)
+push at 17 10 h=28.05
 call rt_storey r2=RT_WallDoor1 l2=RT_WallWindow1
 place RT_Floor - at 0 4.5 y=3
 place "VG_DecorationPrefabBase_BunkBed Variant" - at -4.8 -2.5 sit yaw=90
@@ -201,8 +206,6 @@ place Zone_Trigger magazine at -3 0 y=1.5
 place Zone_Atmosphere magazinedark at -3 0 y=2
 pop
 place TP_SeleneEntranceKeyPanel_Base magazinelock at -3.2 -6.2 ground sit yaw=180
-place Block_Ladder - at -5 -9.6 h=24.5
-place Block_Ladder - at -5 -9.6 h=26.92
 
 # --- The sea-cave store at the south cliff's foot: a pool, a Selene cell sunk in it with the sealed cask, air under its
 # ceiling --------------------------------------------------------------------------------------------------------------------
@@ -243,10 +246,10 @@ scatter "Pickup_Landmark_WatermelonLandmark" 6 at 0 0 r=83.3 seed=4290 free=3
 scatter "Pickup_Landmark_PineappleLandmark" 6 at 0 0 r=83.3 seed=4300 free=3
 
 # --- Raft's story machinery (lib_features; the user, 2026-10-06: every Raft feature on at least one island): the
-# quartermaster kept the north barracks as his strongroom behind one of Tangaroa's keycard doors (in its doorway at -16 9,
+# quartermaster kept the north barracks as his strongroom behind one of Tangaroa's keycard doors (in its doorway at 17 10,
 # the floor 28.05 m) - his keycard dropped out on the glacis; a hatch on the parade ground over the garrison's hidden stores
-call keydoor x=-16 z=8.72 h=28.05 yaw=90 alias=qmdoor vault=qmvault vx=-18 vz=7.2 vh=28.05 vyaw=270 items=TradeToken*6;MetalIngot*3;Bolt*4 kx=40 kz=36 kr=14 seed=3101 keychest=qmsatchel keytitle="Quartermaster's satchel" keyitems=Rope*2;Leather*1
-call hatchcache x=14 z=8 r=5 seed=3102 alias=storehatch chest=storehatchchest items=Cooked_GenericMeat*3;PlasticBottle_Water*2;Rope*2
+call keydoor x=17 z=9.72 h=28.05 yaw=90 alias=qmdoor vault=qmvault vx=15 vz=8.2 vh=28.05 vyaw=270 items=TradeToken*6;MetalIngot*3;Bolt*4 kx=40 kz=36 kr=14 seed=3101 keychest=qmsatchel keytitle="Quartermaster's satchel" keyitems=Rope*2;Leather*1
+call hatchcache x=16 z=-6 r=4 seed=3102 alias=storehatch chest=storehatchchest items=Cooked_GenericMeat*3;PlasticBottle_Water*2;Rope*2
 # --- Raft's finds in the shallows round the island (lib_sea; keep this after the terrain and building lines) ------------
 call shallows r=139 deep=5 n=2
 

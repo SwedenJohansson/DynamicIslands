@@ -5,7 +5,7 @@
 # 11-17 w14F: the cave moved (see the recipe's 11-17 FIX) - swim in under water to where the tunnel leaves the sea,
 # walk the dry rest (as tiki_lagoon_cave); in-cave pictures at absolute heights.
 island Keeper's Light keep
-offset 35.0665 26.946
+offset 34.7059 26.4569
 hour 11
 weather Calm
 
