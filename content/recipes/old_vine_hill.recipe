@@ -77,8 +77,10 @@ scatter Pickup_Landmark_BerryBush 1 at 12 29 r=4 seed=702
 scatter Pickup_Landmark_BerryBush 1 at -14 -31 r=4 seed=703
 place Note_Sign labelsunrise at 21 31 ground sit yaw=90
 place Note_Sign labelchapel at 19 26 ground sit yaw=90
-place Pillar_04 - at 3 26 ground sit
-place Placeable_Candlestick - at 3 26 y=3 drop
+# (item 636: the candle on top of its post)
+brush flatten at 3 26 r=2.4 s=40 frames=300
+place Pillar_04 - at 3 26 y=0
+place Placeable_Candlestick - at 3 26 y=1.43
 place Note_Sign labelstony at -23.5 -33 ground sit yaw=270
 place SmallBoulder2 - at -22 -36 ground scale=0.5 yaw=10
 place SmallBoulder3 - at -8 -36 ground scale=0.5 yaw=70

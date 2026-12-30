@@ -267,12 +267,16 @@ call stilt_hut w3=ReefHuts_Wall3
 pop
 place Zone_Trigger mothwick at 75 -10 y=1.5
 place Note_Board wisprhyme at 75 -4 ground yaw=180
-place Pillar_04 - at 64 8 ground
-place Placeable_HonkHorn_1 hornreed at 64 8 y=1.5 drop
-place Pillar_04 - at 75 17 ground
-place Placeable_HonkHorn_2 hornheron at 75 17 y=1.5 drop
-place Pillar_04 - at 86 8 ground
-place Placeable_HonkHorn_3 hornwillow at 86 8 y=1.5 drop
+# (item 636: the horns stand on top of their posts, on level ground)
+brush flatten at 64 8 r=2.4 s=40 frames=300
+place Pillar_04 - at 64 8 y=0
+place Placeable_HonkHorn_1 hornreed at 64 8 y=1.43
+brush flatten at 75 17 r=2.4 s=40 frames=300
+place Pillar_04 - at 75 17 y=0
+place Placeable_HonkHorn_2 hornheron at 75 17 y=1.43
+brush flatten at 86 8 r=2.4 s=40 frames=300
+place Pillar_04 - at 86 8 y=0
+place Placeable_HonkHorn_3 hornwillow at 86 8 y=1.43
 place UT_LightBottle03 wisplight at 75 6 ground y=-0.4 roll=180
 place Zone_Atmosphere wispglow at 75 6 y=2
 place Zone_Trigger wisp at 75 6 y=1

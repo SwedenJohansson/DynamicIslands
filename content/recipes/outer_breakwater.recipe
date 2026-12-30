@@ -211,11 +211,15 @@ call tzone x=22.14 z=-48.7 al=obrim id=ob_rim r=5 msg="The storm pit's rim, beyo
 call treasure x=20.48 z=-45.06 r=12 n=1 seed=14942
 prop treasure14942 treasure.loot=MetalIngot*2;CopperIngot*2;Bolt*2
 # the counterweight scales on the hill above the wall stair (M35 with M37 carry + a stack zone; optional)
-place TangaroaBucket ob_weight1 at -55 -28 ground sit
+# (item 636: a level spot for it - it lay in the sand)
+brush flatten at -55 -28 r=2.4 s=40 frames=300
+place TangaroaBucket ob_weight1 at -55 -28 y=0
 prop ob_weight1 obj.name=Counterweight
 prop ob_weight1 beh.use=Pick up the counterweight
 prop ob_weight1 on.use=carry|
-place TangaroaBucket ob_weight2 at 21.9 -55.4 ground sit
+# (item 636: a level spot for it - it lay in the sand)
+brush flatten at 21.9 -55.4 r=2.4 s=40 frames=300
+place TangaroaBucket ob_weight2 at 21.9 -55.4 y=0
 prop ob_weight2 obj.name=Counterweight
 prop ob_weight2 beh.use=Pick up the counterweight
 prop ob_weight2 on.use=carry|

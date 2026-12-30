@@ -302,10 +302,11 @@ place LeafCoral_1 glowgrowth at 3 -28 ground y=2.2 drop scale=2.2
 place campfire_1 embers at -3 -19 ground y=2.2 drop
 place campfire_1 embers at 4 -23 ground y=2.2 drop
 place campfire_1 embers at 0 -14 ground y=2.2 drop
-place RT_Pillar - at -2 -20 ground sit sy=0.6
-place TP_Selene_DoorCrankWheel coreburn at -2 -20 y=1.3 drop
-place RT_Pillar - at 3.5 -22 ground sit sy=0.6
-place TP_Selene_DoorCrankWheel coreopen at 3.5 -22 y=1.3 drop
+place RT_Pillar - at -2 -20 ground y=2.2 drop sy=0.6
+# (item 636: the wheels sit on the front of their posts; dropped they fell to the floor)
+place TP_Selene_DoorCrankWheel coreburn at -2 -19.75 h=26 yaw=0
+place RT_Pillar - at 3.5 -22 ground y=2.2 drop sy=0.6
+place TP_Selene_DoorCrankWheel coreopen at 3.5 -21.75 h=26 yaw=0
 place Note_Sign coreburnnote at -3.6 -12 ground y=2.2 drop yaw=90
 place Note_Sign coreopennote at 5.2 -12 ground y=2.2 drop yaw=270
 place "Box Small" heartseed at 1 -21 ground y=2.2 drop yaw=15
@@ -315,10 +316,10 @@ place "Pickup_Landmark_Copper 1" - at -5 -24 ground sit
 place Zone_Atmosphere domeair at 1.2 -18 y=4
 # REDO 10-24: the dome was too dark - Oda's expedition left fire baskets burning along the walls
 # (box agent 10-25: three baskets and two corals sat on the dome's curved wall 1-4 m up - moved in to the flat floor; Oda's locker 2 m in from the camp's sloped edge, where it was buried)
-place Placeable_Lantern_FireBasket - at -2.5 -11 ground sit
-place Placeable_Lantern_FireBasket firebasket1 at 3.5 -13 ground sit
+place Placeable_Lantern_FireBasket - at -2.5 -11 ground y=2.2 drop
+place Placeable_Lantern_FireBasket firebasket1 at 3.5 -13 ground y=2.2 drop
 # (c3z37 11-21: firebasket2 stood on the dome's curved wall, 2 of its 4 corners over the drop - 1.4 m in towards the dome's middle)
-place Placeable_Lantern_FireBasket firebasket2 at -4.4 -22.2 ground sit
+place Placeable_Lantern_FireBasket firebasket2 at -4.4 -22.2 ground y=2.2 drop
 place Placeable_Lantern_FireBasket - at 5 -18.5 ground y=2.2 drop
 # STORY 10-24 (finale set-piece): a camera marker by the dome's way in; a purple coral wall behind the oldest root that
 #     shakes and falls when the root wakes - behind it Teodor's tape recorder on a box (the chain's twist)

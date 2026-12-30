@@ -62,7 +62,9 @@ place "Chair Office" - at 2.25 2.3 y=1.3 sit drop yaw=0
 place Placeable_Shelf_Small_Basic - at 0.9 1.6 y=1.3 sit drop yaw=90
 place Zone_Trigger firsthutzone at 2.25 1.5 y=0.8
 pop
-place "VG_DecorationPrefabBase_EmergencyGenerator Variant" generator at -35.6 -4.6 ground sit yaw=0
+# (item 636: a level spot, it stood deep in the slope)
+brush flatten at -35.6 -4.6 r=2.4 s=40 frames=300
+place "VG_DecorationPrefabBase_EmergencyGenerator Variant" generator at -35.6 -4.6 y=0 yaw=0
 
 # --- The line: a pole on every stack, a zipline from each to the next, downhill west to east ---------------------------
 macro pole x=0 z=1.6
