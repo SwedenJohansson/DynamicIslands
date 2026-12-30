@@ -104,7 +104,9 @@ scatter TP_BigRock02 7 at 0 0 r=70 seed=8760 free=6 ground y=-2
 scatter TP_BigRock03 4 at 10 0 r=50 seed=8759 free=6 ground y=-2
 place TP_IcePillar01 - at 60 -10 ground sit yaw=30
 place TP_IcePillar02 - at -60 -6 ground sit yaw=120
-place TP_Igloo_Small_1 - at 30 50 ground sit yaw=200
+# (item 636: snow came up by its door)
+brush flatten at 30 50 r=8.5 s=40 frames=300 h=4.8
+place TP_Igloo_Small_1 - at 30 50 h=4.86 yaw=200
 # (pines stood in its wall, item 512)
 clear at 30 50 r=8 only=Pine all
 scatter "Pickup_Landmark_Tree_Pine" 4 at -20 20 r=48 seed=8755 free=6

@@ -99,6 +99,8 @@ place TP_Telescope - at 1 1 sit yaw=120
 scatter TP_PineTreeSnowy 4 at -10 10 r=8 seed=51
 scatter TP_SmallRock03 2 at 8 16 r=6 seed=52
 scatter TP_SnowDrift01 5 at 6 -6 r=14 seed=53
+# (two of them reached into the first igloo by its door)
+clear at 14.4 3.9 r=2 only=TP_SnowDrift01 all
 
 # --- 11-12 (w15 prep): the ice hollows (plan 15 row: SYS ice hollows, 3 ST + DIG; mushrooms 2, stone 3, titanium 1). DONE
 # AS: one dug system (kit_sys: three tunnels, two mouths, plain rock) - no ST pieces (the island is small and its land all
