@@ -55,10 +55,10 @@ place CaravanRocketDebris_Top1 - at 31 18 ground sit yaw=300 scale=4
 place CaravanRocketDebris_Exhaust - at 16 4 ground sit yaw=10 scale=4
 place CaravanRocketDebris_Body1 - at 50 -20 ground sit yaw=45 scale=3
 place TP_SeleneReactor_Water_Radiated glowpool at 19 15 h=3.3 scale=0.3
-place UT_LightBottle01 - at 15 13 ground sit
-place UT_LightBottle03 - at 22 19.5 ground sit
-place UT_LightBottle01 - at 18 20 ground sit
-place UT_LightBottle03 - at 14.5 17 ground sit
+place UT_LightBottle01 - at 15 13 ground sit roll=180
+place UT_LightBottle03 - at 22 19.5 ground sit roll=180
+place UT_LightBottle01 - at 18 20 ground sit roll=180
+place UT_LightBottle03 - at 14.5 17 ground sit roll=180
 call ni8air x=25 z=10 h=4 al=crashglow fog=#1a3a24 fa=0.2 light=#80ffa0 la=0.35 parts=fireflies r=22
 place Zone_Sound crashhum at 25 10 h=3
 prop crashhum sound.event=event:/amb/wreck_creaks

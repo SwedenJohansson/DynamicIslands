@@ -252,8 +252,10 @@ call relay_house
 place Placeable_TrophyBoard_Large - at -9.5 -5 sit yaw=90 scale=1.5
 place Loot_ChestLarge trophy at -8 -8.2 sit yaw=90
 place Note_Sign engraving at -8.5 -2.5 sit yaw=90
-place Placeable_StringLight_Horizontal celebration at -1.7 -0.3 sit
-place Placeable_StringLight_Horizontal celebration at -1.7 -10.2 sit
+# (12-30, item 635: the strings lay on the veranda's floor; they hang on the house wall now)
+place Placeable_StringLight_Horizontal celebration at -3.4 -1.75 y=3.25 yaw=90
+place Placeable_StringLight_Horizontal celebration at -3.4 -5.23 y=3.25 yaw=90
+place Placeable_StringLight_Horizontal celebration at -3.4 -8.72 y=3.25 yaw=90
 place Placeable_Streamer celebration at -0.5 -5 sit
 pop
 place Zone_Trigger clubhouse at -38 61 y=1.5

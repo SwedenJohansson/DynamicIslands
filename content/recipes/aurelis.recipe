@@ -111,7 +111,7 @@ next
 place Pillar_04 - at -26 13.4 ground sit
 place Pillar_04 - at -26 10.6 ground sit
 place Loot_ChestSmall crystal1box at -26 12 ground sit yaw=90
-place UT_LightBottle02 - at -24.6 12 ground sit
+place UT_LightBottle02 - at -24.6 12 ground sit roll=180
 
 # --- The canal across the 18 m terrace east, Temperance's stone bridge over it, the second crystal's box on its floor
 # under the bridge; puffer fish in the canal -----------------------------------------------------------------------------

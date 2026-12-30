@@ -184,7 +184,7 @@ pop
 # Spark Bluff with storm watch mast on it, Basalt Cave, the ruined house where Signe Lund waits (four lamps round it: a puzzle), a crashed plane,
 # a jump course, five fulgurites about the island (a set), and at the hub the earthing switch that wants the storm meter and the earth spike
 call hw_zone x=-36 z=52 al=ta_hillz id=ta_hill r=8 h=1 msg="Spark Bluff. The whole island below you."
-call hw_mast x=-40 z=52 h0=7 lv=6 a=ta_mast chest=ta_topchest top=RT_Spotlight
+call hw_mast x=-40 z=52 h0=7 lv=6 a=ta_mast chest=ta_topchest top=RT_Floodlight topyaw=0
 call ar_cave x=48 z=54 h=7 yaw=180 al=ta_caverock chest=ta_cavechest
 call hw_zone x=49 z=45 al=ta_cavez id=ta_cave r=4 h=1 msg="Basalt Cave. Water drips somewhere in the dark."
 call ar_ruin x=62 z=-30 h=7 yaw=0 w=3 d=2 al=ta_ruin

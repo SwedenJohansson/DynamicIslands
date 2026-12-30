@@ -64,7 +64,7 @@ place Block_Ladder roofladder at -6.35 -0.75 y=-1.4 yaw=90
 place Block_Ladder roofladder at -6.35 -0.75 y=-4.2 yaw=90
 place Placeable_WindTurbine - at -3 1.5 y=0.05 sit
 place Loot_Chest projectorbox at -4.8 -3.4 y=0.05 sit
-place RT_Spotlight - at -0.8 -3.6 y=0.05 sit yaw=160
+place RT_Floodlight - at -0.8 -3.6 y=0.05 sit yaw=340
 pop
 
 # --- The tram: a row of vans on the street, the stop's board -----------------------------------------------------------

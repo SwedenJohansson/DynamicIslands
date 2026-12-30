@@ -28,24 +28,17 @@ clear from 4.16 6 to 4.16 12 r=5
 # (the camp's ground on the largest islet cleared)
 clear at -8.5 16 r=7.5
 
-# ===== The labyrinth (the tunnels' pivots 18.5 m down, their floors at 19) =============================================
-# (the mouth tunnel south from the buoy's hole to the first fork; the first fork; its dead end to the east; the second
-# fork face to face with the first, west of it; the tide gate's tunnel north from the second fork; the Hall of Columns
-# west of the second fork)
-place TP_UnderwaterCaveTunnel_Straight tunnels at 14 4.15 h=-18.5
-place TP_UnderwaterCaveTunnel_CrossT tunnels at 14 -6 h=-18.5
-place TP_UnderwaterCaveTunnel_Straight tunnels at 32.15 -7.53 h=-18.5 yaw=90
-place TP_UnderwaterCaveTunnel_CrossT tunnels at 1.16 -6 h=-18.5
-place TP_UnderwaterCaveTunnel_Straight tunnels at 1.16 4.15 h=-18.5
-place BalboaCave_Bear tunnels at -18.26 -11.6 h=-14.45 yaw=90
+# ===== The labyrinth, dug (floors at 19.2; till 12-30 Raft's own tunnel pieces, with the empty space under the island
+# showing at every joint) =================================================================================================
+# (the mouth tunnel south from the buoy's hole to the first fork and on west through the second fork to the Hall of
+# Columns; the first fork's dead end to the east; the tide gate's tunnel from its own hole south to the second fork)
+dig 17,8 17,-10.5 4.16,-10.5 -7,-10.5 r=3 slope=0 as=tunnels
+dig 17,-10.5 31.5,-10.5 r=2.6 slope=0 as=tunnels
+dig 4.16,8 4.16,-10.5 r=3 slope=0 as=tunnels
+dig -6,-10.5 -34.5,-10.5 r=5 slope=0 as=tunnels
 prop tunnels tint.color=#6a5a48
 prop tunnels tint.amount=0.8
-# (the dead end walled up at its far end with fallen blocks of stone - the radio tower's ground blocks, tinted: rocks
-# under the ground are taken out when the island saves; the dark water and the drone of the labyrinth)
-place RT_GroundPillar deadendwall at 32.8 -10.5 h=-16.4 sx=1.5 sz=1.5 yaw=8
-place RT_GroundPillar deadendwall at 32.6 -10.6 h=-14.9 sx=1.5 sy=0.5 sz=1.5 yaw=-6
-prop deadendwall tint.color=#5a4c3e
-prop deadendwall tint.amount=0.85
+# (the dark water and the drone of the labyrinth)
 place Zone_Atmosphere mazedark at 17 0 h=-17
 place Zone_Atmosphere mazedark at 17 -10.5 h=-17
 place Zone_Atmosphere mazedark at 4.16 -10.5 h=-17
@@ -64,18 +57,18 @@ place Creature_PufferFish puffers at 18 -11 h=-17.5
 place "Box Small" deadendbox at 30.4 -10.4 h=-18 drop yaw=80
 
 # ===== The guideline's lamps along the right way (hidden until the reel is tied off at the mouth) =======================
-place UT_LightBottle01 guidelamps at 16.2 0.5 h=-16.95
-place UT_LightBottle02 guidelamps at 15.0 -9.4 h=-17.6
-place UT_LightBottle03 guidelamps at 6.5 -11.6 h=-17.6
-place UT_LightBottle01 guidelamps at -1.2 -9.6 h=-17.6
-place UT_LightBottle02 guidelamps at -10 -10.8 h=-17.1
+place UT_LightBottle01 guidelamps at 16.2 0.5 h=-19.2 sit roll=180
+place UT_LightBottle02 guidelamps at 15.0 -9.4 h=-19.2 sit roll=180
+place UT_LightBottle03 guidelamps at 6.5 -11.6 h=-19.2 sit roll=180
+place UT_LightBottle01 guidelamps at -1.2 -9.6 h=-19.2 sit roll=180
+place UT_LightBottle02 guidelamps at -10 -10.8 h=-19.2 sit roll=180
 
 # ===== The second fork: the air bell under its roof ======================================================================
 place AirPocket_1 airbellrock at 4.16 -10.5 h=-16.6 scale=0.6
 place Zone_Trigger airbell at 4.16 -10.5 h=-15
 place Zone_Atmosphere airbellbubbles at 4.16 -10.5 h=-15.5
 
-# ===== The Hall of Columns (the bear cave, floor ~18.8 m down, x -34..-2): columns, the trader's strongbox on a ledge, the
+# ===== The Hall of Columns (floor 19.2 m down, x -33..-7): columns, the trader's strongbox on a ledge, the
 # leader's last slate, an air pocket by the far wall, the tide gate's lever by the far column, the angler ===============
 # (stone columns: the radio tower's ground blocks (pivot on top) stretched tall and tinted sand - the sea's own stone pillars under the
 # ground are taken out when the island saves; the strongbox on a low block by the far wall)
@@ -94,15 +87,15 @@ place MayorsChest cache at -30 -12 h=-17.6 drop yaw=90
 place Note_Paper leaderslate at -29.2 -10.6 h=-18.4 drop yaw=60
 place AirPocket_2 airbellrock at -31 -7.5 h=-14.5 scale=0.6
 place Zone_Trigger airbell2 at -31 -7.5 h=-13.5
-place Block_Pillar_Wood - at -26.6 -6.6 h=-18.77 sy=0.46 yaw=90
-place TP_CoolingStation_Monitor_Lever tidelever at -26.6 -6.6 h=-17.65 scale=2 yaw=90
+place Block_Pillar_Wood - at -26.6 -7 h=-19.2 sy=0.46 yaw=90
+place TP_CoolingStation_Monitor_Lever tidelever at -26.6 -7 h=-18.08 scale=2 yaw=90
 place Creature_AnglerFish hallguard at -17 -10.5 h=-16
 place Zone_Trigger hall at -17 -10.5 h=-16
 
 # ===== The tide gate: bars across the gate tunnel's north end (they sink into the floor when the lever is pulled); the
 # way out up the hole beyond it (its zone hidden until the lever) ======================================================
-place TP_Selene_Int_Room_Bars tidegate at 1.5 5.0 h=-19.2
-place TP_Selene_Int_Room_Bars tidegate at 1.5 5.0 h=-16.45
+place TP_Selene_Int_Room_Bars tidegate at 0.1 0.5 h=-19.2 sx=1.32
+place TP_Selene_Int_Room_Bars tidegate at 0.1 0.5 h=-16.45 sx=1.32
 place Zone_Trigger exit at 4.16 9 h=-14
 
 # ===== The divers' camp on the largest islet (round -9.6 16, 11 m across, its top ~5 m) =================================
@@ -121,11 +114,11 @@ place Crate_Big_01 - at -12.2 15.4 ground yaw=20
 place Placeable_Lantern_Metal - at -12.2 15.4 h=6.5 drop
 place Placeable_Flag_01 - at -9 11 ground yaw=60
 # (the cairn for the leader: three stones and a wooden marker, looking out over the hole in the reef)
-place SmallBoulder4 - at -2.4 11.4 ground scale=0.4 yaw=10
-place SmallBoulder4 - at -1.8 10.8 ground scale=0.35 yaw=80
-place SmallBoulder4 - at -2.2 10.6 ground scale=0.3 yaw=200
+place SmallBoulder4 - at -2.4 11.4 ground sit scale=0.4 yaw=10
+place SmallBoulder4 - at -1.8 10.8 ground sit scale=0.35 yaw=80
+place SmallBoulder4 - at -2.2 10.6 ground sit scale=0.3 yaw=200
 place Placeable_Sign - at -2.1 11 ground yaw=120
-place RT_PlasticBoat - at 1.4 18 h=0.15 yaw=30
+place RT_PlasticBoat - at 3.6 18.5 h=0.15 yaw=30
 place "Box Small" campcrate at -11.6 18 ground yaw=40
 place Zone_Trigger camp at -9.6 16 h=6
 

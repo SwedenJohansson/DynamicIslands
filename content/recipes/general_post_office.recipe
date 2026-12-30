@@ -223,7 +223,7 @@ pop
 # a jump course, a maze, five registered seals about the island (a set), and at the hub the square fountain that wants the fountain valve and the fountain spout
 call hw_zone x=-21.57 z=48.49 al=qg_trailz id=qg_trail r=5 msg="The trail up Postmaster's Hill starts here - round and up."
 call hw_zone x=-48 z=54 al=qg_summitz id=qg_summit r=8 h=1 msg="The top of Postmaster's Hill. The whole island below you."
-call hw_mast x=-51 z=56 h0=24 lv=5 a=qg_mast chest=qg_topchest top=RT_Spotlight
+call hw_mast x=-51 z=56 h0=24 lv=5 a=qg_mast chest=qg_topchest top=RT_Floodlight topyaw=0
 place ZiplinePath_Landmark qg_zip at -44.8 51.4 h=25.35
 zipto qg_zip -2.87 45.22
 place Creature_Goat qg_goats at -17.57 51.49 ground

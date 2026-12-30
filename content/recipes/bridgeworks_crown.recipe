@@ -91,7 +91,7 @@ pop
 push at -9 25 h=1
 call hw_roof d=12 a=crown rm=none
 call hw_bridge n=4 y=0
-place RT_Spotlight - at -5 3.5 y=0.05 sit yaw=30
+place RT_Floodlight - at -5 3.5 y=0.05 sit yaw=210
 place Placeable_Flag_01 - at -5.5 -3.8 y=0.05 sit
 place Loot_ChestSmall rec_crane at -3 -3.6 y=0.05 sit yaw=0
 place Note_Board authdemand at -5.9 0 y=1.2 yaw=90
@@ -257,7 +257,7 @@ call hw_zone x=-74 z=28 al=bc_summitz id=bc_summit r=8 h=1 msg="The top of Crown
 # under the corner still falls 1.1 m. A buried wall under each of the two, its top at the mast's foot: they stand on it)
 place Block_Wall_Tier3 bc_mast at -75.18 33 h=47.58
 place Block_Wall_Tier3 bc_mast at -74.43 32.25 h=47.58 yaw=90
-call hw_mast x=-75.93 z=31.5 h0=50 lv=12 a=bc_mast chest=bc_topchest top=RT_Spotlight
+call hw_mast x=-75.93 z=31.5 h0=50 lv=12 a=bc_mast chest=bc_topchest top=RT_Floodlight topyaw=0
 place ZiplinePath_Landmark bc_zip at -69.69 24.88 h=51.35
 # (c3 round 8, 11-21 c3z44: 1.08 m into the ground at -71.9 20.2, h=48: the line left the summit 2.5 m from
 # hw_mount's centre and crossed its plateau's edge 7-10 m out. Its floor now stands 7 m out toward the far end, past

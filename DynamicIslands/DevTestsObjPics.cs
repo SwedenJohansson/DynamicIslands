@@ -80,6 +80,56 @@ namespace DynamicIslands
 			done(rooms, n);
 		}
 
+		/// <summary>
+		/// The play step "sunk [share=0.35]" (12-30, item 636: The Rootcore's hall has a floor of its own over the ground, and a
+		/// sign and three campfires stood on the ground under it): every object of the play's island, shown or hidden, that a
+		/// floor, a cave's floor or the ground covers from above. One in a tunnel or under a table has something to see over it
+		/// (a ray up from its middle meets that), one in the ground has not: a floor is solid from above only.
+		/// </summary>
+		static void Sunk(float share)
+		{
+			Transform root = playEntry.Root.transform;
+			int n = 0, sunk = 0;
+			Physics.SyncTransforms();
+			foreach (Transform box in root.Cast<Transform>().Where(t => t.name == "Objects"))
+				foreach (Transform o in box)
+				{
+					Vector3 lo = Vector3.one * 1e6f, hi = -lo;
+					foreach (MeshFilter f in o.GetComponentsInChildren<MeshFilter>(true))
+					{
+						if (f.sharedMesh == null || f.GetComponent<MeshRenderer>() == null) continue;
+						Bounds m = f.sharedMesh.bounds;
+						for (int i = 0; i < 8; i++)
+						{
+							Vector3 c = f.transform.TransformPoint(m.center + Vector3.Scale(m.extents, new Vector3((i & 1) * 2 - 1, (i & 2) - 1, (i & 4) / 2 - 1)));
+							lo = Vector3.Min(lo, c); hi = Vector3.Max(hi, c);
+						}
+					}
+					Vector3 size = hi - lo, mid = (lo + hi) * 0.5f;
+					if (size.x < 0f || size.y > 3.2f || size.x > 5f || size.z > 5f) continue;
+					n++;
+					int over = 0; float deep = 0f; string by = "";
+					for (int k = 0; k < 5; k++)
+					{
+						Vector3 at = mid + new Vector3(k == 1 ? size.x * 0.3f : k == 2 ? -size.x * 0.3f : 0f, 0f, k == 3 ? size.z * 0.3f : k == 4 ? -size.z * 0.3f : 0f);
+						RaycastHit top = Physics.RaycastAll(new Vector3(at.x, hi.y + 3f, at.z), Vector3.down, 3f + size.y, ~0, QueryTriggerInteraction.Ignore)
+							.Where(h => h.collider.transform.IsChildOf(root) && !h.collider.transform.IsChildOf(o) && h.normal.y > 0.3f && h.point.y > lo.y + size.y * share)
+							.OrderBy(h => h.point.y).FirstOrDefault();
+						if (top.collider == null) continue;
+						if (top.point.y > at.y && Physics.RaycastAll(at, Vector3.up, top.point.y - at.y - 0.02f, ~0, QueryTriggerInteraction.Ignore).Any(h => h.collider.transform.IsChildOf(root) && !h.collider.transform.IsChildOf(o))) continue;
+						over++; deep = Mathf.Max(deep, top.point.y - lo.y);
+						Transform t = top.collider.transform; while (t.parent != null && t.parent != box && t.parent != root) t = t.parent;
+						by = t.name;
+					}
+					if (over < 3) continue;
+					sunk++;
+					IslandObjectRef set = o.GetComponent<IslandObjectRef>();
+					Vector3 p = Quaternion.Inverse(root.rotation) * (mid - playEntry.Position);
+					Log("  SUNK " + playEntry.Root.name.Replace("CustomIsland_", "") + ": " + o.name + " " + (set == null || string.IsNullOrEmpty(set.Name) ? "-" : set.Name) + (o.gameObject.activeInHierarchy ? "" : " (hidden)") + " at " + p.x.ToString("F1") + " " + p.z.ToString("F1") + " h=" + p.y.ToString("F1") + ": " + deep.ToString("F2") + " of " + size.y.ToString("F2") + " m under " + by + " (" + over + " of 5)");
+				}
+			Log("sunk: " + n + " objects of " + playEntry.Root.name.Replace("CustomIsland_", "") + ", " + sunk + " under a floor or the ground");
+		}
+
 		static IEnumerator ObjPics(string what, string prefix, float minScale, Action<int, int> done)
 		{
 			int n = 0, loose = 0;

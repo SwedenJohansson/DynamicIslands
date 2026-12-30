@@ -233,7 +233,7 @@ call shallows r=126 deep=6 n=3
 # a jump course, five shift tokens about the island (a set), and at the hub the fog horn that wants the fog lamp lens and the fog-line valve key
 call hw_zone x=-22.05 z=38.03 al=fw_trailz id=fw_trail r=5 msg="The trail up Smoke Hill starts here - round and up."
 call hw_zone x=-44 z=50 al=fw_summitz id=fw_summit r=8 h=1 msg="The top of Smoke Hill. The whole island below you."
-call hw_mast x=-47 z=52 h0=20 lv=6 a=fw_mast chest=fw_topchest top=RT_Spotlight
+call hw_mast x=-47 z=52 h0=20 lv=6 a=fw_mast chest=fw_topchest top=RT_Floodlight topyaw=0
 place ZiplinePath_Landmark fw_zip at -40.8 47.4 h=21.35
 zipto fw_zip -2.27 28.87
 place Creature_Goat fw_goats at -18.05 41.03 ground

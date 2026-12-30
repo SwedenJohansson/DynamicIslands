@@ -27,6 +27,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   the dog, let the cat keep gulls off the crops, hear the parrot call before the shark bites. Give each a bed of its own (a **cushion
   basket**, a **straw nest** or a **perch**): it sleeps there, helps a quarter better the next day and can have young. Forget to feed one and it dies
   ([guide 5.1](docs/GUIDE.md#animals-that-live-on-your-raft)).
+- **Lights, celebrations and caves put right** (library islands): lamps made for a ceiling no longer lie on floors and in lamp masts (14 islands), bottle lights
+  float on a line instead of lying flat, and what appears when a story ends - torches, banners, camp fires, a flower - stands where you can see it on
+  The Last Kingdom, The Rootcore and Heart of Fire. The Drowned Labyrinth is one closed cave now; you could look out under the island at its joints.
 - **Zones that fire again sooner** (island makers): a trigger zone that fires every time can do so again after 1 s, 5 s, 30 s or 2 min. It was
   always half a minute.
 - **A wounded friend still counts** (players): after enough small wounds a living friend was taken for dead on the other computers. A place that needs two

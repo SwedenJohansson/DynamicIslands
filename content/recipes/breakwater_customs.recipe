@@ -69,7 +69,7 @@ place Loot_Chest radiodesk at -1.3 -3.4 y=0.01 sit
 place Note_Board entryrules at -5.9 3 y=1.2 yaw=90
 place Placeable_Lantern_Metal - at -3 0 y=0.1 drop
 place Zone_Trigger customszone at -3 2 y=0.1
-place RT_Spotlight - at -0.6 -4 y=3.05 sit yaw=200
+place RT_Floodlight - at -0.6 -4 y=3.05 sit yaw=20
 place Placeable_Flag_01 - at -5.5 -4 y=3.05 sit
 pop
 
@@ -86,7 +86,7 @@ place RT_Floor concrete at 0 4.5 y=3
 call rt_railing y=3
 place Loot_Chest towerlocker at -1.2 3.5 y=0.01 sit yaw=180
 place "Table Office" - at -4.8 3 y=0.01 sit yaw=180 tilt=-90
-place RT_Spotlight - at -3 0 y=3.05 sit yaw=160
+place RT_Floodlight - at -3 0 y=3.05 sit yaw=340
 place Antenna_pole - at -5 3.5 y=3.05 sit
 pop
 place Note_Sign towersign at 10.5 -12 ground sit yaw=200

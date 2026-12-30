@@ -1670,6 +1670,10 @@ namespace DynamicIslands
 						checks++;
 						break;
 					}
+					case "sunk": // (sunk [share=0.35]: what a floor or the ground covers - DevTestsObjPics.cs, 12-30; it never fails)
+						Sunk(opt.ContainsKey("share") ? F(opt["share"]) : 0.35f);
+						checks++;
+						break;
 					case "objpics":
 					{
 						// (objpics <object> <picture name> [scale=min]: a picture of every such object on the island and what it

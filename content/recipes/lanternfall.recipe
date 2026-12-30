@@ -144,9 +144,12 @@ place Placeable_Firework - at 3.4 -20.8 ground y=0.74 sit
 for a 0 315 45
 place Placeable_Firework fireworks at {3+5.8*cos($a)} {-17+5.8*sin($a)} ground
 next
-place Placeable_StringLight_Horizontal festlights at -0.4 6.5 h=1.85
-place Placeable_StringLight_Horizontal festlights at 0.9 9.5 h=1.85
-place Placeable_StringLight_Horizontal festlights at -0.4 12.5 h=1.85
+# (12-30, item 635: the pier's strings hung in the air; each between two posts now, over your head)
+for pz 6.5 12.5 3
+place Block_Pillar_Wood - at -0.4 $pz h=0.85 sy=1.05
+place Block_Pillar_Wood - at 1 $pz h=0.85 sy=1.05
+place Placeable_StringLight_Horizontal festlights at 0.3 $pz h=3.3
+next
 place Placeable_StringLight_Horizontal festlights at -0.75 -17.7 h=18.6 yaw=90
 place Placeable_StringLight_Horizontal festlights at 6.75 -17.7 h=18.6 yaw=90
 place Placeable_StringLight_Horizontal festlights at -15.5 4.2 ground y=2.6

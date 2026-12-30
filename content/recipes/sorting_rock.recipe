@@ -102,7 +102,7 @@ pop
 # a jump course, a maze, five parcel labels about the island (a set), and at the hub the parcel crane that wants the crane hook and the crane chain
 call hw_zone x=-19.37 z=29.33 al=qr_trailz id=qr_trail r=5 msg="The trail up Quarry Crag starts here - round and up."
 call hw_zone x=-38 z=46 al=qr_summitz id=qr_summit r=8 h=1 msg="The top of Quarry Crag. The whole island below you."
-call hw_mast x=-41 z=48 h0=22 lv=5 a=qr_mast chest=qr_topchest top=RT_Spotlight
+call hw_mast x=-41 z=48 h0=22 lv=5 a=qr_mast chest=qr_topchest top=RT_Floodlight topyaw=0
 place ZiplinePath_Landmark qr_zip at -34.8 43.4 h=23.35
 zipto qr_zip -1.47 16
 place Creature_Goat qr_goats at -15.37 32.33 ground

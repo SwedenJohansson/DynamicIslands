@@ -173,9 +173,9 @@ place "Pickup_Landmark_Scrap 2_OceanBottom" - at 8 -15.5 ground
 place "Pickup_Landmark_Scrap 3_OceanBottom" - at 12 -18.5 ground
 place "Pickup_Landmark_Rock 1" - at 6 -17 ground
 place "Pickup_Landmark_Rock 2" - at 10 -21 ground
-place UT_LightBottle01 - at 8 -14 h=-16 sit
-place UT_LightBottle02 - at 10.5 -19.5 ground
-place UT_LightBottle03 - at 7 -22 ground
+place UT_LightBottle01 - at 8 -14 h=-16 sit roll=180
+place UT_LightBottle02 - at 10.5 -19.5 ground sit roll=180
+place UT_LightBottle03 - at 7 -22 ground sit roll=180
 
 # --- The stern on its bed at the trench's deep south end, rolled on its side; the deep's two lamps waiting in it; the
 # purser's office fallen beside it (one of the radio tower's rooms, broken windows): his desk, file boxes, the safe, the

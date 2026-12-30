@@ -76,8 +76,8 @@ place Loot_Chest offeringchest at 1.6 -52.4 h=-8 sit yaw=0
 place UT_EndRoom_Pot02 - at -2 -48 h=-8 sit
 place Pillar_01 - at 9 -47 ground rot=0,20,88
 place Pillar_01 - at -8 -57 ground rot=0,-35,90
-place UT_LightBottle01 - at -3 -53 h=-8 sit
-place UT_LightBottle03 - at 3 -47 h=-8 sit
+place UT_LightBottle01 - at -3 -53 h=-8 sit roll=180
+place UT_LightBottle03 - at 3 -47 h=-8 sit roll=180
 call ni8air x=0 z=-50 h=-5 al=townwater fog=#1a3a4a fa=0.15 light=#60c0ff la=0.3 parts=bubbles r=26
 place Zone_Sound townsound at 0 -50 h=-5
 prop townsound sound.event=event:/amb/underwater

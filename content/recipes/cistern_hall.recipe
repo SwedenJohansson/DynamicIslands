@@ -138,7 +138,7 @@ place "Pickup_Landmark_Sand" - at 4 8 ground sit
 place "Pickup_Landmark_Sand" - at 6 10 ground sit
 place "Pickup_Landmark_Sand" - at 3 12 ground sit
 place Antenna_pole - at 8 18 ground sit
-place RT_Spotlight - at 9 15 ground sit yaw=200
+place RT_Floodlight - at 9 15 ground sit yaw=20
 call treasure x=0 z=10 r=8 n=1 seed=13051
 prop treasure13051 treasure.loot=TitaniumOre*3
 scatter "Pickup_Landmark_Tree_Palm 1" 2 at -14 6 r=10 seed=13703 free=3

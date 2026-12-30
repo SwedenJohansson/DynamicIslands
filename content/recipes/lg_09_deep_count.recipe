@@ -2837,7 +2837,7 @@ place Creature_Turtle tur9 at 170 -50 h=-4
 caveloot deadend1 dirt=1 mush=2 stone=1 vines=0
 caveloot deadend2 dirt=1 mush=2 stone=1 vines=0
 prop seabarrel note.title=Sunken barrel
-place RT_Spotlight - at -30 4 ground yaw=30 sit
+place RT_Floodlight - at -30 4 ground yaw=210 sit
 place RT_Floodlight - at 38.5 10 ground yaw=250 sit
 place Zone_Sound snd0 at 0 30 h=-4
 prop snd0 obj.name=snd0
@@ -2867,10 +2867,11 @@ prop snd4 zone.radius=14
 # --- notes -----------------------------------------------------------------------------------------------------------------
 # --- the spotlight on the north shelf: dazzles the angler fish so that she can be hurt -------------------------------------
 push at 9 51.5 ground yaw=0
-call lg_box x=0 y=0.95 z=0 w=0.18 h=1.9 d=0.18 al=spostc
-call lg_box x=0 y=0.08 z=0 w=0.9 h=0.16 d=0.9 al=spostc
-place RT_Spotlight spotlight at 0 0 y=1.95 yaw=0 sit scale=3
-place Story_Light lm_spot at 0 -0.9 y=2 yaw=0
+call lg_box x=0.95 y=1.82 z=0 w=0.18 h=3.64 d=0.18 al=spostc
+call lg_box x=0.95 y=0.08 z=0 w=0.7 h=0.16 d=0.7 al=spostc
+call lg_box x=0.42 y=3.57 z=0 w=1.24 h=0.14 d=0.18 al=spostc
+place RT_Spotlight spotlight at 0 0 y=3.5 yaw=0 scale=2
+place Story_Light lm_spot at 0 -0.9 y=2.3 yaw=0
 prop lm_spot light.bare=1
 pop
 prop lm_spot obj.name=Lamp

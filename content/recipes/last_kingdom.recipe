@@ -416,18 +416,24 @@ place LandmarkLadder_6m - at -21.3 -42.8 h=46.05 yaw=90
 
 # ===== CHAPTER 6 - THE CORONATION (hidden till the crown is on the throne) ================================================
 for f 0 4 1
-place Placeable_Flag_02 coronation at {-44+1.5*$f} -38 h=46.05 drop
-place Placeable_Flag_07 coronation at {-44+1.5*$f} -62 h=46.05 drop
+place Placeable_Flag_02 coronation at {-45.4+1.2*$f} -38 h=46.6 drop
+place Placeable_Flag_07 coronation at {-45.4+1.2*$f} -62 h=46.6 drop
 next
 for g 0 4 1
-place Placeable_Streamer coronation at {-38+4*$g} -42 h=40 drop
-place Placeable_StringLight_Horizontal coronation at {-38+4*$g} -58 h=40.1 drop
+place Placeable_Streamer coronation at {-38.5+4*$g} -42 h=40.7 drop
 place Placeable_Streamer coronation at {0+5*$g} 162 ground sit
-place Placeable_StringLight_Horizontal coronation at {-8+4*$g} 175 h=1.05 drop
+place Placeable_Lantern_Basic coronation at {-12+4*$g} 175 h=2.5 drop
 next
+# (12-30, item 635: string lights lay buried in the court and on the quay; torches now, in the open court)
+place Placeable_Lantern_Basic coronation at -39.5 -47 h=41 drop
+place Placeable_Lantern_Basic coronation at -28.5 -47.5 h=41 drop
+place Placeable_Lantern_Basic coronation at -23.5 -47.5 h=41 drop
+# (the fire baskets stood in the rooms on the court's south side, one in the kitchen's bench)
+place Placeable_Lantern_FireBasket coronation at -39 -52 h=41 drop
+place Placeable_Lantern_FireBasket coronation at -30.5 -51.7 h=41 drop
+place Placeable_Lantern_FireBasket coronation at -25.5 -51.7 h=41 drop
 for b 0 2 1
 place Placeable_Lantern_FireBasket coronation at {-38+6*$b} -39 h=40 drop
-place Placeable_Lantern_FireBasket coronation at {-38+6*$b} -56 h=40 drop
 next
 place Zone_Sound coronationmusic at -30 -50 h=44
 place Zone_Atmosphere coronationglow at -30 -50 h=46

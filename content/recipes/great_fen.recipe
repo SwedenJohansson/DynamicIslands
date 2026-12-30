@@ -56,7 +56,10 @@ brush flatten at 72 72 r=5.5 s=20 frames=300 h=-7
 for a 0 315 45
 brush flatten at {75+6.5*cos($a)} {6+6.5*sin($a)} r=3.5 s=20 frames=300 h=-1.5
 next
-brush flatten at 75 6 r=2.5 s=20 frames=200 h=0.8
+# (12-30: a slope up to the islet; it was a square block with steep sides)
+brush flatten at 75 6 r=5 s=20 frames=200 h=-0.5
+brush flatten at 75 6 r=3.6 s=20 frames=200 h=0.4
+brush flatten at 75 6 r=2.2 s=20 frames=200 h=1
 brush flatten at 84 -94 r=6 s=20 frames=200 h=0.3
 for a 0 315 45
 brush flatten at {-75+11*cos($a)} {-125+11*sin($a)} r=5 s=20 frames=300 h=-2
@@ -270,7 +273,7 @@ place Pillar_04 - at 75 17 ground
 place Placeable_HonkHorn_2 hornheron at 75 17 y=1.5 drop
 place Pillar_04 - at 86 8 ground
 place Placeable_HonkHorn_3 hornwillow at 86 8 y=1.5 drop
-place UT_LightBottle03 wisplight at 75 6 ground sit
+place UT_LightBottle03 wisplight at 75 6 ground y=-0.4 roll=180
 place Zone_Atmosphere wispglow at 75 6 y=2
 place Zone_Trigger wisp at 75 6 y=1
 

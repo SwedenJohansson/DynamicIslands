@@ -252,7 +252,7 @@ place Placeable_Flower_Hibiscus green at -23.0 93.4 ground yaw=249
 place VP_RubblePile_Small03 ash at -25.7 114.6 ground yaw=221
 place Placeable_Flower_Hibiscus green at -23.2 116.1 ground yaw=129
 place DeadTree_TreeStumps_1 ash at 7.8 90.2 ground yaw=272
-place Pickup_Landmark_Flower_Red green at 10.3 91.7 ground yaw=90
+place Pickup_Landmark_Flower_Red green at 14.5 88.8 ground y=0.15 yaw=90
 place DeadTree_TreeStumps_1 ash at -55.4 -95.6 ground yaw=134
 place Pickup_Landmark_Flower_Yellow green at -52.9 -94.1 ground yaw=347
 place DeadTree_TreeStumps_1 ash at -48.2 43.9 ground yaw=313

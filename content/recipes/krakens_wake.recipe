@@ -147,12 +147,12 @@ place Note_Board gunnerlog at 61.5 -10 h=5 yaw=200
 place Zone_Trigger battery at 65 -10 h=6.5
 
 # ===== The trench: the brood's eggs glowing on its floor; the Kraken and its brood, hidden until the gun is armed =====
-place UT_LightBottle03 - at 78 -31 h=-30 sit
-place UT_LightBottle03 - at 79.5 -30 h=-30 sit yaw=40
-place UT_LightBottle03 - at 77 -29.5 h=-30 sit yaw=-30
-place UT_LightBottle03 - at 80.5 -32 h=-30 sit yaw=80
-place UT_LightBottle03 - at 78.5 -33 h=-30 sit yaw=10
-place UT_LightBottle03 - at 76.5 -32 h=-30 sit yaw=-70
+place UT_LightBottle03 - at 78 -31 h=-30 sit roll=180
+place UT_LightBottle03 - at 79.5 -30 h=-30 sit roll=180 yaw=40
+place UT_LightBottle03 - at 77 -29.5 h=-30 sit roll=180 yaw=-30
+place UT_LightBottle03 - at 80.5 -32 h=-30 sit roll=180 yaw=80
+place UT_LightBottle03 - at 78.5 -33 h=-30 sit roll=180 yaw=10
+place UT_LightBottle03 - at 76.5 -32 h=-30 sit roll=180 yaw=-70
 place Creature_GiantOctopus kraken at 84 -30 h=-24
 place Creature_GiantOctopus brood at 88 -34 h=-27
 place Zone_Trigger lair at 72 -34 h=-18

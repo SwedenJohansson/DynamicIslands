@@ -174,7 +174,7 @@ prop pcrootsz zone.message=Under the canopy roots. Pale roots hang from the roof
 # a jump course, five air mail stamps about the island (a set), and at the hub the airstrip pump that wants the pump valve and the pump handle
 call hw_zone x=-19.85 z=44.92 al=qc_trailz id=qc_trail r=5 msg="The trail up Parrot Peak starts here - round and up."
 call hw_zone x=-40 z=56 al=qc_summitz id=qc_summit r=8 h=1 msg="The top of Parrot Peak. The whole island below you."
-call hw_mast x=-43 z=58 h0=22 lv=5 a=qc_mast chest=qc_topchest top=RT_Spotlight
+call hw_mast x=-43 z=58 h0=22 lv=5 a=qc_mast chest=qc_topchest top=RT_Floodlight topyaw=0
 place ZiplinePath_Landmark qc_zip at -36.8 53.4 h=23.35
 zipto qc_zip -2.26 36.89
 place Creature_Goat qc_goats at -15.85 47.92 ground
