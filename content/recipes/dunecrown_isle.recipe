@@ -93,11 +93,11 @@ next
 scatter Banana_Bush_1 3 at -38 -38 r=14 seed=7830 free=3
 scatter Monstera_1 3 at -38 -38 r=14 seed=7831 free=3
 # (item 636: level ground for it)
-brush flatten at -28 -46 r=3.2 s=40 frames=300
-place Balboa_DecorationPrefabBase_SimpleTent tents at -28 -46 ground sit yaw=210
+brush flatten at -28 -46 r=4.2 s=40 frames=300
+place Balboa_DecorationPrefabBase_SimpleTent tents at -28 -46 y=0 yaw=210
 # (item 636: level ground for it)
-brush flatten at -27 -38 r=3.2 s=40 frames=300
-place Balboa_DecorationPrefabBase_SimpleTent tents at -27 -38 ground sit yaw=250
+brush flatten at -27 -38 r=4.2 s=40 frames=300
+place Balboa_DecorationPrefabBase_SimpleTent tents at -27 -38 y=0 yaw=250
 place campfire_1 - at -31 -42 ground
 # (item 636: level ground for it)
 brush flatten at -26 -43 r=2.4 s=40 frames=300

@@ -39,8 +39,8 @@ place Placeable_Lantern_Metal - at -3 3 ground sit
 place Loot_ChestSmall crewchest at -9 1 ground sit yaw=80
 loot crewchest Plank*4;Rope*2;Nail*4
 # (item 636: level ground for it)
-brush flatten at -10 -6 r=3.2 s=40 frames=300
-place Balboa_DecorationPrefabBase_SimpleTent - at -10 -6 ground sit yaw=40
+brush flatten at -10 -6 r=4.2 s=40 frames=300
+place Balboa_DecorationPrefabBase_SimpleTent - at -10 -6 y=0 yaw=40
 
 # --- The stumps of the last cut and the forest round it -------------------------------------------------------------
 place Tree_Stump - at -1 6 ground sit

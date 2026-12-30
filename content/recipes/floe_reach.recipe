@@ -29,8 +29,8 @@ clear from -16 -40 to 36 -40 r=12
 # supply box; the command tent's table with the captain's thanks (hidden till she is free) and the crew's pay chest; goats
 # that came with the ship; pines --------------------------------------------------------------------------------------------
 # (item 636: level ground for it)
-brush flatten at -44 -26 r=3.2 s=40 frames=300
-place Balboa_DecorationPrefabBase_SimpleTent - at -44 -26 ground sit yaw=20
+brush flatten at -44 -26 r=4.2 s=40 frames=300
+place Balboa_DecorationPrefabBase_SimpleTent - at -44 -26 y=0 yaw=20
 # (item 636: a level spot for the tent)
 brush flatten at -36 -25 r=2.8 s=40 frames=300
 place Balboa_DecorationPrefabBase_SimpleTent - at -36 -25 y=0 yaw=-20

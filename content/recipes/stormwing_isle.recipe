@@ -64,7 +64,8 @@ place WingBroken - at -36.5 -17.5 drop rot=0,20,170
 place PropellerBlade - at -39.5 -1.5 drop rot=0,30,90
 # (SKYREACH 12-09: both lay 3 m down the strip's east end, on its slope over the drop where nobody could stand by them;
 # now by the strip's east end on its south side, where the ground is gentle, off the plane's path down the middle)
-place Loot_ChestSmall pilotchest at 24.5 -10 ground sit yaw=250
+brush flatten at 24 -9.7 r=2.6 s=40 frames=300
+place Loot_ChestSmall pilotchest at 24.5 -10 y=0 yaw=250
 place Note_Paper flightlog at 23.4 -9.4 ground sit yaw=40
 place Note_Sign stripsign at -26 -0.6 ground yaw=180
 

@@ -100,11 +100,11 @@ place Zone_Trigger exit at 4.16 9 h=-14
 
 # ===== The divers' camp on the largest islet (round -9.6 16, 11 m across, its top ~5 m) =================================
 # (item 636: level ground for it)
-brush flatten at -13 20 r=3.2 s=40 frames=300
-place Balboa_DecorationPrefabBase_SimpleTent - at -13 20 ground yaw=150
+brush flatten at -13 20 r=4.2 s=40 frames=300 h=3.3
+place Balboa_DecorationPrefabBase_SimpleTent - at -13 20 y=0 yaw=150
 # (item 636: level ground for it)
-brush flatten at -6.5 21 r=3.2 s=40 frames=300
-place Balboa_DecorationPrefabBase_SimpleTent - at -6.5 21 ground yaw=200
+brush flatten at -6.5 21 r=4.2 s=40 frames=300 h=3.3
+place Balboa_DecorationPrefabBase_SimpleTent - at -6.5 21 y=0 yaw=200
 # (the chart table's mesh lies 12.6 m off its pivot (x0.6): the pivot north of the camp, the table by the tents)
 place MapTable plan at -9.6 25.05 h=4.9 scale=0.6
 place Locker divelocker at -4.6 16.6 ground yaw=-90

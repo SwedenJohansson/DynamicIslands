@@ -2239,7 +2239,7 @@ loot beechest Jar_Bee*4;Jar_Honey*1;TradeToken*2
 prop beechest note.title=The Beekeeper's Tin
 prop beechest loot.refill=1
 # --- Mr. Harrow's claim ----------------------------------------------------------------------------------------------------
-brush flatten at -50.4 43 r=3.2 s=40 frames=300
+brush flatten at -50.4 43 r=4.2 s=40 frames=300
 place Balboa_DecorationPrefabBase_SimpleTent - at -50.4 43 ground yaw=60 sit
 place Placeable_Flag_01 - at -45.6 44.4 ground yaw=0 sit
 place campfire_1 - at -47.6 40.6 ground yaw=0 sit
@@ -2360,7 +2360,7 @@ prop ione on.choice1=journal|Ione Fairweather, at eight o'clock|"In the glasshou
 prop ione if.choice2=signal|dry\n!signal|donefairweather
 prop ione on.choice2=signal||donefairweather\ncount|scraps|+1\nshow|scrapfairweather\njournal|Ione Fairweather tells the truth|"I forgot to water them. I have never forgotten in my life. I was in the library, reading about a man who went to help with a door. He had asked me for a cutting once, for a window box, for his little girl. I had it in my pocket the whole time that we were in the boat. I tore the piece off to have something else to hold."\nmessage||"I have never forgotten them in my life," she says. The piece of paper that she gives you has been pressed, like a flower. It lies on the desk in the library now.
 prop ione else.choice2=message||"Eleven jugs. Every evening. The book says so." There is nothing more to be had from her about it. The glasshouse is another matter, if you have not been there.
-brush flatten at -23.2 43.6 r=3.2 s=40 frames=300
+brush flatten at -23.2 43.6 r=4.2 s=40 frames=300
 place Balboa_DecorationPrefabBase_SimpleTent - at -23.2 43.6 ground yaw=120 sit
 place campfire_1 - at -20.2 45.2 ground yaw=0 sit
 place TreeLog_02 - at -21.4 46.6 ground yaw=20 sit
