@@ -87,9 +87,9 @@ clear at 55.2 9.6 r=1.2 all only=^Loot_
 # --- The market in the inlet (1.6 m), round the lift's foot: crates, the ledger, the toll notice on a post, the
 # caravan flag ----------------------------------------------------------------------------------
 place Crate_Big_02 - at -9.2 -3.9 ground yaw=-10
-place Crate_Big_01 ledgerbox at -8.4 -2.2 ground yaw=15
-place Note_Paper ledger at -8.4 -2.2 h=4 sit drop yaw=70
-place Candle_01 - at -8.8 -1.9 h=4 sit drop
+# (item 636: the ledger lay in the cliff, its own crate too: it lies on the crate beside it now)
+place Note_Paper ledger at -9.2 -3.9 h=2.1 drop yaw=70
+place Candle_01 - at -9.7 -3.8 h=2.1 drop
 place Relay_Fence_pole - at -10.3 -5.6 ground
 place Note_Paper tollnotice at -10.3 -5.6 y=1.1 drop
 place PulauKafilahFlag - at -17.6 -4.6 ground
@@ -173,8 +173,10 @@ place Creature_Hyena hyenas at 0 2 ground
 place Creature_StoneBird_Caravan whitebird at 3 -1 y=6 ground
 
 # --- In the bay south of the market: a trailer sunk on its side, the diver's crate by it, an air pocket ----------------
+# (item 636: the crate with the crank lay wholly in the bank: a level bed under the water for both)
+brush flatten at -21 -12.8 r=4 s=40 frames=400 h=-1.7
 place Caravan_Blue_01 sunktrailer at -22.5 -13.5 ground roll=85 yaw=30
-place "Box Small" divecrate at -19.8 -12 ground yaw=40
+place "Box Small" divecrate at -19.8 -12 y=0 yaw=40
 place Zone_Trigger airpocket at -21 -13 ground y=1
 
 # --- RAFT REMADE 10-26 (1-hour pass): Caravan Town is Raft's own size already (Raft's Caravan Island, remade from its

@@ -30,6 +30,7 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Lights, celebrations and caves put right** (library islands): lamps made for a ceiling no longer lie on floors and in lamp masts (14 islands), bottle lights
   float on a line instead of lying flat, and what appears when a story ends - torches, banners, camp fires, a flower - stands where you can see it on
   The Last Kingdom, The Rootcore and Heart of Fire. The Drowned Labyrinth is one closed cave now; you could look out under the island at its joints.
+- **Hadal Commons and Caravan Town**: the Commons' great doors stand at the town's level with the strongroom's chest behind them (it stood 25 m away); Caravan Town's diver's crate and market ledger, both wanted by its quest, no longer lie in the bank and the cliff.
 - **The Sunken Kingdom's ring emblem** (Hadal Commons, Shuttlewreck Reef, The Stalker's Hollow) is a closed ring with three waves in it: its curved pipes had been joined in the wrong place and formed a hooked cross.
 - **Cave hills keep off buildings**: the hill the mod builds over a cave no longer covers walls, tents, wagons and camps beside it; two mazes lay half under one.
 - **Nothing you need lies buried** (library islands): chests, notes, set pieces, coins and camp fires that had sunk into a slope or under the floor of a

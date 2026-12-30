@@ -226,7 +226,7 @@ loot dunecavechest Glass*2;Bolt*2;Scrap*3;Rope*1;TitaniumOre*2
 call dp_ground tx=32 tz=-64 hb=4.2 sx=37.81 sz=-75.63 hs=25.8
 call dp_tower ox=28.98 oz=-62.99 hb=4.2 yaw=63.43 al=cstower top=cstop stash=csstash zal=cstopzone zid=cs_top msg="The top of the ice tower. The spire's steam leans south below you, towards the Engine."
 call tzone x=36.24 z=-72.5 al=cssummit id=cs_summit r=4 msg="The frost peak beside the ice tower." h=1
-call notebox x=40.94 z=-74.06 yaw=153.43 al=cscairn
+call notebox x=39.6 z=-74.73 yaw=153.43 al=cscairn
 call treasure x=36.02 z=-76.52 r=1.5 n=1 seed=14971
 prop treasure14971 treasure.loot=TitaniumOre*2;Battery*1
 # (G2 10-30: pivot moved so the near end's floor sits on the tower's deck, between the lantern and the ladder hole)

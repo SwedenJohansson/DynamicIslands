@@ -180,8 +180,12 @@ next
 pop
 prop hcposts tint.color=#3d4146
 prop hcposts tint.amount=0.6
-place UT_MainEntranceDoor greatdoors at 0 -13 ground sit yaw=0
-call ringwave x=0 z=-13.6 h=7.5 yaw=0 s=2 al=ringwave
+# (item 639: the doors stood on the cliff's top, half over the drop: a cut at the town's level, the strongroom behind them)
+brush flatten from 0 -9 to 0 -17.5 r=4 s=40 frames=500 h=0
+brush flatten at 0 -17 r=4 s=40 frames=400 h=0
+brush flatten at 0 -13 r=4 s=40 frames=400 h=0
+place UT_MainEntranceDoor greatdoors at 0 -13 h=-0.3 yaw=0
+call ringwave x=0 z=-13.6 h=3 yaw=0 s=2 al=ringwave
 place Zone_Trigger doorszone at 0 -9 h=2
 place Placeable_Lantern_Metal doorcam at 0 -1 h=1.2 drop
 
@@ -259,7 +263,8 @@ place Loot_Chest lodgechest at 68.6 58.8 ground sit yaw=200
 place Loot_ChestSmall trenchchest at 62 -58 ground sit yaw=40
 place RT_Pillar - at 55 51 ground sy=0.4
 place TP_CoolingStation_Monitor_Lever doorlever at 55 51 ground y=1.2 scale=2 yaw=220
-place Loot_Chest strongroom at 0 -16.5 ground sit yaw=0
+# (item 639: it stood 25 m beside the doors: the town is laid out round 24.8 0)
+place Loot_Chest strongroom at 24.8 -16 h=0.5 drop yaw=0
 place Zone_Trigger hctrenchdark at 62 -58 ground y=1
 
 # --- DEEP 1-HOUR (10-24): the trench spire (47.5 m from the floor - the highest climb under the sea) and the scavenger's hideout in the south-west pit behind a gauntlet of traps
