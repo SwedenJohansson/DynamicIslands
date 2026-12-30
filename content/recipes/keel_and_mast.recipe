@@ -123,7 +123,9 @@ place Zone_Trigger afloat at -23 -13.5 h=4.5
 
 # ===== The second plank on the east beach among the drift; the drying rack in the west woods (the third plank, the bear,
 # berries); the mast spar on the bay's floor, its anchor and a sunk tool chest =============================================
-place Placeable_DetailPlank plank2 at 10 -50 ground sit yaw=40
+# (item 636: a level spot for it - only a corner showed over the sand)
+brush flatten at 10 -50 r=2.4 s=40 frames=300
+place Placeable_DetailPlank plank2 at 10 -50 y=0.02 yaw=40
 place Log - at 12 -47 ground yaw=80
 place TreeLog_02 - at 8 -53 ground yaw=20
 push at -67.5 0.5 h=6
