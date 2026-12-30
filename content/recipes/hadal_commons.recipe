@@ -302,7 +302,9 @@ brush flatten at -8 59.2 r=3.2 s=20 frames=300 h=43.3
 brush flatten at -8 57.9 r=3.2 s=20 frames=300 h=42.6
 brush flatten at -8 56.6 r=3.2 s=20 frames=300 h=41.9
 clear from -8 67 to -8 56.6 r=4.2 body
-place Loot_ChestSmall hcledge at -24.1 74 ground sit yaw=40
+# (item 636: a real ledge for it - it stood half in the wall)
+brush flatten at -24.1 74 r=2.4 s=40 frames=300
+place Loot_ChestSmall hcledge at -24.1 74 y=0 yaw=40
 place SmallRock_02 - at -7 76 ground sit scale=0.5
 place SmallRock_02 - at -7 76 ground y=0.35 sit scale=0.32 yaw=40
 call treasure x=-9.5 z=76 r=12 n=1 seed=24711

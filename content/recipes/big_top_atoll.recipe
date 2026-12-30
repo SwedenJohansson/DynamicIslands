@@ -24,6 +24,8 @@ next
 brush smooth from -36 -37 to 36 -37 r=3 s=10 frames=12
 brush smooth from -34 -51.5 to 34 -51.5 r=3 s=10 frames=12
 brush sand from -32 -44 to 32 -44 r=7 s=20 frames=20
+# (item 636: the bank out of the big top's north bench)
+brush flatten at -10 -38 r=2.4 s=30 frames=240 h=2.5
 brush flatten at 44 -6 r=2.5 s=20 frames=80 h=4
 brush flatten at 44 6 r=2.5 s=20 frames=80 h=4
 brush flatten at 28 0 r=5 s=20 frames=150 h=-6
@@ -56,8 +58,11 @@ place Zone_Sound calliope at -10 -44 y=3
 # --- The wagons in a circle east of the big top round their fire pit (the strongman's with his box, the cook's with her
 # barrel); the menagerie wagon at the east end, its chest beside it ------------------------------------------------------
 place Caravan_Blue_01 - at 21 -44 ground sit yaw=90
-place Caravan_Green_01 - at 17.5 -37.9 ground sit yaw=30
-place Caravan_Yellow_01 - at 10.5 -37.9 ground sit yaw=-30
+# (item 636: the two by the bank stood 2 m in it)
+brush flatten at 17.5 -39.7 r=3 s=40 frames=300 h=2.5
+brush flatten at 10.5 -39.7 r=3 s=40 frames=300 h=2.5
+place Caravan_Green_01 - at 17.5 -39.9 y=0 yaw=30
+place Caravan_Yellow_01 - at 10.5 -39.9 y=0 yaw=-30
 place Caravan_Green_02 - at 7 -44 ground sit yaw=-90
 place Caravan_Yellow_01 - at 10.5 -50.1 ground sit yaw=210
 place Caravan_Blue_01 - at 17.5 -50.1 ground sit yaw=150
@@ -108,7 +113,7 @@ place Zone_Trigger trapeze at 44.9 -6 h=18
 
 # --- The lagoon: Mirela's trunk on the floor west of the rig; a sunk prop crate; the circus's dolphins;
 # palms on the ring; the heat -----------------------------------------------------------------------------------------------
-place Loot_ChestLarge trunk at 28 0 h=-6 sit yaw=60
+place Loot_ChestLarge trunk at 28 0 ground sit yaw=60
 place Loot_SunkenBarrel propcrate at -12 8 h=-1 drop
 place Creature_Dolphin dolphins at 0 0 h=-2
 scatter "Pickup_Landmark_Tree_Palm 2" 1 at 10 46 r=4 seed=801

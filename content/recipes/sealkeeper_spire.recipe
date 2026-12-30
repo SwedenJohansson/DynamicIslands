@@ -345,7 +345,9 @@ place Zone_Trigger sksummit at 44 -66 h=41.73
 # (10-26: the near floor, 5.7 m west and 1.3 m under the object, hung in the air off the tower and then inside it: now on the deck's south-east cell, 44.75 -66.75)
 place ZiplinePath_Landmark skzip at 50.47 -67.72 h=42.03 yaw=0
 zipto skzip 22 -33
-place Loot_ChestSmall skledge at 33.82 -55.82 ground sit yaw=40
+# (item 636: a real ledge for it - it stood half in the wall)
+brush flatten at 33.82 -55.82 r=2.4 s=40 frames=300
+place Loot_ChestSmall skledge at 33.82 -55.82 y=0 yaw=40
 place SmallRock_02 - at 22.31 -58.92 ground sit scale=0.5
 call treasure x=19.81 z=-58.92 r=12 n=1 seed=24811
 prop treasure24811 treasure.loot=TitaniumOre*3;MetalIngot*2

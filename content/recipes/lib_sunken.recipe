@@ -48,21 +48,29 @@ prop $zal zone.id=$id
 prop $zal zone.radius=4
 end
 #
-# ringwave: the Pelagic Network's sign, a ring cut by three wavy lines, built upright of tinted water pipes (four big
+# ringwave: the Pelagic Network's sign, a ring with three wavy lines in it, built upright of tinted water pipes (four big
 # curves for the ring, 2 m across times s/2; three zigzag lines of short pipes across it), standing at x z h facing yaw;
-# al: one alias for all its pipes (tinted rust red here)
+# al: one alias for all its pipes (tinted rust red here). A quarter curve starts at its pivot along +x and bends up round a
+# point 0.905 above it: each one's pivot is on the ring, a quarter further round (12-30: all four stood at the ring's
+# middle - no ring but a hooked cross)
 macro ringwave x=0 z=0 h=0 yaw=0 s=2 al=ringwave
 push at $x $z h={$h+$s} yaw=$yaw
-place WaterPipe_BigCurve_1 $al at 0 0 y=0 rot=0,0,0 scale=$s
-place WaterPipe_BigCurve_1 $al at 0 0 y=0 rot=0,0,90 scale=$s
-place WaterPipe_BigCurve_1 $al at 0 0 y=0 rot=0,0,180 scale=$s
-place WaterPipe_BigCurve_1 $al at 0 0 y=0 rot=0,0,270 scale=$s
-for wy -0.45 0.25 0.35
-place WaterPipe_Short_1 $al at {-0.87*$s} 0 y={$wy*$s} rot=0,0,30 scale={$s/2}
-place WaterPipe_Short_1 $al at {-0.433*$s} 0 y={($wy+0.25)*$s} rot=0,0,-30 scale={$s/2}
-place WaterPipe_Short_1 $al at 0 0 y={$wy*$s} rot=0,0,30 scale={$s/2}
-place WaterPipe_Short_1 $al at {0.433*$s} 0 y={($wy+0.25)*$s} rot=0,0,-30 scale={$s/2}
-next
+place WaterPipe_BigCurve_1 $al at 0 0 y={-0.905*$s} rot=0,0,0 scale=$s
+place WaterPipe_BigCurve_1 $al at {0.905*$s} 0 y=0 rot=0,0,90 scale=$s
+place WaterPipe_BigCurve_1 $al at 0 0 y={0.905*$s} rot=0,0,180 scale=$s
+place WaterPipe_BigCurve_1 $al at {-0.905*$s} 0 y=0 rot=0,0,270 scale=$s
+place WaterPipe_Short_1 $al at {-0.755*$s} 0 y={-0.500*$s} rot=0,0,30 scale={0.436*$s}
+place WaterPipe_Short_1 $al at {-0.378*$s} 0 y={-0.282*$s} rot=0,0,-30 scale={0.436*$s}
+place WaterPipe_Short_1 $al at {0.000*$s} 0 y={-0.500*$s} rot=0,0,30 scale={0.436*$s}
+place WaterPipe_Short_1 $al at {0.378*$s} 0 y={-0.282*$s} rot=0,0,-30 scale={0.436*$s}
+place WaterPipe_Short_1 $al at {-0.897*$s} 0 y={-0.120*$s} rot=0,0,30 scale={0.518*$s}
+place WaterPipe_Short_1 $al at {-0.449*$s} 0 y={0.139*$s} rot=0,0,-30 scale={0.518*$s}
+place WaterPipe_Short_1 $al at {0.000*$s} 0 y={-0.120*$s} rot=0,0,30 scale={0.518*$s}
+place WaterPipe_Short_1 $al at {0.448*$s} 0 y={0.139*$s} rot=0,0,-30 scale={0.518*$s}
+place WaterPipe_Short_1 $al at {-0.860*$s} 0 y={0.280*$s} rot=0,0,30 scale={0.497*$s}
+place WaterPipe_Short_1 $al at {-0.430*$s} 0 y={0.528*$s} rot=0,0,-30 scale={0.497*$s}
+place WaterPipe_Short_1 $al at {0.000*$s} 0 y={0.280*$s} rot=0,0,30 scale={0.497*$s}
+place WaterPipe_Short_1 $al at {0.430*$s} 0 y={0.528*$s} rot=0,0,-30 scale={0.497*$s}
 pop
 prop $al tint.color=#8a2a1c
 prop $al tint.amount=0.7

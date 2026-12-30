@@ -240,7 +240,9 @@ place Zone_Trigger thsummit at 54 -36 h=39.28
 place ZiplinePath_Landmark thzip at 51.2 -33.8 ground
 zipfrom thzip 51.2 -33.8 ground
 zipto thzip 27 -18
-place Loot_ChestSmall thledge at 43.82 -25.82 ground sit yaw=40
+# (item 636: a real ledge for it - it stood half in the wall)
+brush flatten at 43.82 -25.82 r=2.4 s=40 frames=300
+place Loot_ChestSmall thledge at 43.82 -25.82 y=0 yaw=40
 place SmallRock_02 - at 31.45 -38.77 ground sit scale=0.5
 place SmallRock_02 - at 31.45 -38.77 ground y=0.6 sit scale=0.32 yaw=40
 call treasure x=28.95 z=-38.77 r=12 n=1 seed=24411

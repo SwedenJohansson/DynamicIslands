@@ -171,7 +171,9 @@ call sk_zone x=24 z=-47 al=op_cave id=op_cave r=4 msg="A cave under the rock -a 
 call sk_ruin x=66 z=50 h=3 al=op_ruin
 call sk_notebox x=68.5 z=45.5 yaw=10 al=op_ruinnote
 call sk_wreck x=-66 z=-24 h=3 yaw=30 v=Caravan_Blue_01 al=op_wreck crate=op_wreckcrate scale=1
-place Caravan_Yellow_01 - at -72 -30 ground sit yaw=100
+# (item 636: a level spot - it stood 1.4 m in the slope)
+brush flatten at -72 -30 r=3 s=40 frames=300
+place Caravan_Yellow_01 - at -72 -30 y=0 yaw=100
 place Caravan_Green_01 - at -59 -32 ground sit yaw=200
 place Caravan_Green_02 - at -78 -20 ground sit yaw=60
 call sk_notebox x=-60 z=-28 yaw=70 al=op_wrecknote
@@ -249,7 +251,9 @@ zipto opzip 30 -21
 # (REACH 10-30 G1: the cache stood 3 m up a sheer bit of Toll Hill's side over the last ledge anyone stands on - it is
 # now on that ledge, against the rock)
 # (11-26 islandfix, CIReach: that ledge was no longer reached (no spot to use it from) - the cache is at the hill's foot)
-place Loot_ChestSmall opledge at 37.4 -33.4 ground sit yaw=260
+# (item 636: a real ledge for it - it stood half in the wall)
+brush flatten at 37.4 -33.4 r=2.4 s=40 frames=300
+place Loot_ChestSmall opledge at 37.4 -33.4 y=0 yaw=260
 place SmallRock_02 - at 39.49 -44.02 ground sit scale=0.5
 place SmallRock_02 - at 39.49 -44.02 ground y=0.6 sit scale=0.32 yaw=40
 call treasure x=36.99 z=-44.02 r=12 n=1 seed=24111

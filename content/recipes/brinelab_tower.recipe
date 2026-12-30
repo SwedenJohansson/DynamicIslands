@@ -253,7 +253,9 @@ place Note_Paper blsumnote at 24.75 65.25 h=38.84 drop yaw=20
 place Zone_Trigger blsummit at 24 66 h=39.73
 place ZiplinePath_Landmark blzip at 23.25 65.25 h=38.73 yaw=0
 zipto blzip 12 33
-place Loot_ChestSmall blledge at 13.82 76.18 ground sit yaw=40
+# (item 636: a real ledge for it - it stood in the wall)
+brush flatten at 13.82 76.18 r=2.4 s=40 frames=300
+place Loot_ChestSmall blledge at 13.82 76.18 y=0 yaw=40
 place SmallRock_02 - at 35.13 42.32 ground sit scale=0.5
 place SmallRock_02 - at 35.13 42.32 ground y=0.3 sit scale=0.32 yaw=40
 call treasure x=32.63 z=42.32 r=12 n=1 seed=24211

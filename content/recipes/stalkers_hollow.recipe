@@ -25,6 +25,8 @@ elevation -40
 brush flatten at 0 0 r=16 s=20 frames=260 h=0
 brush flatten at -22 0 r=6 s=25 frames=260 h=8
 brush flatten at 15 13 r=4 s=25 frames=200 h=0
+# (item 636: the ridge between the arena and the gate, 3-4 m high, hid the gate from the valve)
+brush flatten from 8 7 to 14 12 r=3.4 s=25 frames=400 h=0
 # the alcoves' floors (the arena flatten fades out at their back walls)
 brush flatten at 0 13.5 r=4 s=25 frames=200 h=0
 brush flatten at 13.5 0 r=4 s=25 frames=200 h=0
@@ -94,7 +96,7 @@ place Zone_Trigger valvezone at 0 0 h=2.5
 place Zone_Trigger arenazone at 0 0 h=3
 
 # --- The Network gate under the Ringwave: shut bars (gone on RESTORE), a stone plug (dropped on SEAL) --------------------
-place UT_MainEntranceDoor gate at 15 13 ground yaw=225
+place UT_MainEntranceDoor gate at 15 13 ground y=-1.4 yaw=225
 call ringwave x=15.6 z=13.6 h=7.5 yaw=225 s=2 al=gatewave
 place Block_Wall_Fence_Rope gatebars at 13.9 11.9 ground yaw=135 sx=2
 prop gatebars tint.color=#3a3a3a
