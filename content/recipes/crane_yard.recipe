@@ -98,7 +98,9 @@ place LandmarkLadder_6m pierladder at 19 -3.15 h=-1.2 rot=0,0,0 yaw=180
 # --- The flooded lower deck: three crates with the spotlight's parts, steel and rubble, angler fish ------------------
 place Loot_Crate partA at 26 -7 sit tilt=15 yaw=30
 place Loot_Crate partB at 30.5 4.5 sit tilt=-20 yaw=80
-place Loot_Crate partC at 33 -1.5 sit tilt=10 yaw=140
+# (item 636: a level bed on the slope for it)
+brush flatten at 33 -1.5 r=2.4 s=40 frames=300
+place Loot_Crate partC at 33 -1.5 y=0 tilt=10 yaw=140
 place VP_SteelBeam02 - at 28 -3 sit tilt=20 yaw=70
 place VP_SteelBeam01 - at 31 1 sit tilt=-30 yaw=10
 place VP_RubblePile_Medium01 - at 29 -1 sit

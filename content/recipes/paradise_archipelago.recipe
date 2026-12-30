@@ -316,7 +316,7 @@ place RT_Stair - at -42 38 h=3.1 yaw=0
 place UT_Generator01 - at 43 -81 h=4.9 scale=0.6
 place Generator - at 49 -75 ground yaw=90
 place Generator - at 49.5 -78 ground yaw=90
-place UT_ElectricCableHub01 - at 46 -82.5 ground
+place UT_ElectricCableHub01 - at 46 -82.5 y=0.92
 place UT_ElectricCableHub02 - at 47 -73 ground
 # (its high end on the islet by the hub, its low end down in the sea towards the casino - it rises 16.35 m over 28.8 m; 2026-10-23)
 place UT_ElectricCable01 - at 17.7 -87.7 h=-13.7 yaw=89.6

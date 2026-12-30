@@ -54,7 +54,7 @@ place RT_PillarThick masts at $x $z ground y=6
 place Antenna_pole - at $x $z ground y=12 sy=0.6
 place RT_SatteliteDisc - at $x $z ground y=10 yaw=$yaw scale=0.45
 place TP_RotatingRedLight - at $x $z ground y=12.6
-place UT_ElectricCableHub01 - at {$x+1} $z ground sit scale=0.6
+place UT_ElectricCableHub01 - at {$x+1} $z y=0.55 scale=0.6
 end
 call mast x=-14 z=2 yaw=200
 call mast x=-4 z=-14 yaw=160

@@ -171,9 +171,13 @@ place "Box Big" svsuits at 18.5 0 ground sit yaw=90
 prop svsuits obj.name=svsuits
 prop svsuits beh.use=Put on a works acid suit
 prop svsuits on.use=suit||180\nmessage||A rubber works suit with a hood and gauntlets - three minutes before the fumes find the seams.
-place Note_Sign svsignA at 15.5 8 ground yaw=270
+# (item 636: level ground for it - it stood half in the slope)
+brush flatten at 15.5 8 r=2.4 s=40 frames=300
+place Note_Sign svsignA at 15.5 8 y=0 yaw=270
 note svsignA DIGGINGS PATH - VENT POOL | The pool on the path is acid since the vent woke. Go round it on the shelf, or take a suit from the box. - Works manager
-place Note_Sign svsignB at 15.5 -8 ground yaw=270
+# (item 636: level ground for it - it stood half in the slope)
+brush flatten at 15.5 -8 r=2.4 s=40 frames=300
+place Note_Sign svsignB at 15.5 -8 y=0 yaw=270
 note svsignB SAMPLERS' PATH - VENT POOL | Acid in the pool on the path. Round it on the shelf, or suit up first. - Works manager
 
 # ===== Settings, story items, notes, behaviours, quest (5 steps) ==========================================================

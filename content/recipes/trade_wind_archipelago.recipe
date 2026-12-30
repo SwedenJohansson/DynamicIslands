@@ -194,7 +194,9 @@ place TangaroaBucket - at -2 -2 sit
 place UT_MarketBasket02 - at -1.5 -8.5 sit
 place "Pickup_Landmark_Scrap 1_Land" - at -6.5 -6 y=0.3 drop yaw=300
 pop
-place Note_Sign fishwife at 112 132.6 ground yaw=180
+# (item 636: level ground for it - it stood half in the slope)
+brush flatten at 112 132.6 r=2.4 s=40 frames=300
+place Note_Sign fishwife at 112 132.6 y=0 yaw=180
 place Loot_ChestSmall fishwifebox at 113 137 h=2.05 drop yaw=270
 place Zone_Trigger fishmarket at 107 140 h=3.5
 place Creature_Rat marketrats at 107 140 h=2.2

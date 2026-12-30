@@ -313,7 +313,7 @@ brush smooth at 13 -21 r=12 s=3 frames=12
 clear at 13 -21 r=10 only=(?i)boulder|rock|tree|bush|palm|bamboo
 call kit_sys x=6 z=-30 yaw=0 side=-1 len=18 bend=10 branch=9 blen=8 gap=16 in2=14 r=1.75 roomr=3.5 dirt=0 mush=0 stone=3 vines=0 titanium=1 as=clhalls
 prop clhalls cave.rock=plain
-place Note_Sign clhallsign at 13 -37 ground yaw=330
+place Note_Sign clhallsign at 8.8 -33.6 y=0 yaw=30
 note clhallsign LAIR - LOWER HALLS | Authorised staff only. Coolant vat room: suits ON. Service way: trap live unless the shut-off is down. The Chief's pet is loose in the main hall. - Operations
 # cavecheck inside clbear clhallz clvatpool clvatacid clvatlocker clvatsuits clvatwarn clspike clspikes clspikewarn cllever
 place Creature_Bear clbear at -3 -12 h=5.3

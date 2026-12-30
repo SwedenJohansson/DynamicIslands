@@ -81,7 +81,9 @@ place Loot_Barrel nailbarrel at -9.5 8.5 ground sit
 call crankcache x=-7.5 z=0 yaw=90 alias=yardwinch sig=kmwinch chest=winchcrate cx=-9.5 cz=-1.8 cyaw=0 items=Plank*4;Nail*8;Rope*2 title="Timber crate"
 prop yardwinch on.use=message||The winch drum turns with a long groan, the chock lets go - and a crate slides down off the timber stack.\nsignal||kmwinch\nshow|winchcrate
 place Creature_Chicken hens at -34 9 ground
-place Note_Board rhyme at -28 -3 ground yaw=180
+# (item 636: level ground for it - it stood half in the slope)
+brush flatten at -28 -3 r=2.4 s=40 frames=300
+place Note_Board rhyme at -28 -3 y=0 yaw=180
 place Note_Sign nameboard at -18 -10 ground yaw=200
 place Zone_Trigger yard at -24 7 h=3
 
