@@ -212,7 +212,7 @@ place Placeable_Chair_Basic - at 77 -8.5 ground sit yaw=200
 call r2_lamp x=71 z=-5 al=ss_lamp1 nm="Met lamp 1" grp="Met lamps" on=1
 call r2_lamp x=77 z=2 al=ss_lamp2 nm="Met lamp 2" grp="Met lamps" on=0
 call r2_lamp x=84 z=-5 al=ss_lamp3 nm="Met lamp 3" grp="Met lamps" on=0
-call r2_lamp x=77 z=-12 al=ss_lamp4 nm="Met lamp 4" grp="Met lamps" on=1
+call r2_lamp x=79.2 z=-10 al=ss_lamp4 nm="Met lamp 4" grp="Met lamps" on=1
 prop ss_lamp1 on.use=light|Met lamp 2|toggle
 prop ss_lamp2 on.use=light|Met lamp 3|toggle
 prop ss_lamp3 on.use=light|Met lamp 4|toggle
@@ -344,7 +344,7 @@ call hw_zone x=-13.5 z=-91 al=ss_mazez id=ss_maze r=3 msg="The storm maze. Find 
 call r2_piece x=30 z=-30 al=ss_piece1 set="Storm glasses"
 call r2_piece x=16 z=58 al=ss_piece2 set="Storm glasses"
 # ss_piece3 is placed after the storm cellar (its hill raises the ground here)
-call r2_piece x=44 z=-52 al=ss_piece4 set="Storm glasses"
+call r2_piece x=20 z=-43 al=ss_piece4 set="Storm glasses"
 call r2_piece x=-52 z=-46 al=ss_piece5 set="Storm glasses"
 prop ss_piece1 on.set=show|ss_setchest\nmessage||All five storm glasses found.
 call r2_hidden x=-33 z=-18 al=ss_setchest kind=Loot_Chest

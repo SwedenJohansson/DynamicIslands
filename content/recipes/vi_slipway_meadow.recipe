@@ -58,7 +58,8 @@ place TreeLog_02 - at -2 -16 ground sit yaw=0
 place Van_5 - at 10 -4 ground sit yaw=160
 # (a tree stood in it, item 512)
 clear at 11.2 -5.7 r=1.5 only=Palm
-place Caravan_Yellow_01 - at 12 -13 ground sit yaw=0
+# (item 636: at 12 -13 half of it stood in the hillside)
+place Caravan_Yellow_01 - at 6.5 -13 ground sit yaw=0
 place Bench_01 - at 9 -16 ground sit yaw=180
 place campfire_1 - at 9 -19 ground sit
 

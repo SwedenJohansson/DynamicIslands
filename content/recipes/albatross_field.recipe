@@ -186,8 +186,8 @@ place "Box Small" messbox at -1.4 61.6 ground yaw=20
 
 # ===== The fuel dump on the eastern islet: stacks of drums, two still full, a no-smoking sign ==========================
 for i 0 4
-place Balboa_DecorationPrefabBase_ToxicBarrel fueldrums at {53+0.8*$i} -2.2 ground
-place Balboa_DecorationPrefabBase_ToxicBarrel fueldrums at {53+0.8*$i} -1.4 ground
+place Balboa_DecorationPrefabBase_ToxicBarrel fueldrums at {53+0.8*$i} -2.2 ground sit
+place Balboa_DecorationPrefabBase_ToxicBarrel fueldrums at {53+0.8*$i} -1.4 ground sit
 next
 place Loot_Barrel drum1 at 58.4 1.6 ground
 place Loot_Barrel drum2 at 59.6 2.8 ground
@@ -504,6 +504,7 @@ clear at 56.4 15.2 r=1.5 all only=^SmallBoulder1
 clear at 61.7 -3.6 r=1.5 all only=^SmallBoulder1
 clear at 58.3 -1.9 r=1.5 all only=^SmallBoulder1
 clear at 34.5 47.2 r=1.5 all only=^SmallBoulder1
+clear at 81 -33.5 r=1.5 all only=^BigBoulder1
 clear at 36.7 54.2 r=1.5 all only=^SmallBoulder1
 clear at 30.9 56.6 r=1.5 all only=^SmallBoulder1
 clear at 39.4 50.6 r=1.5 all only=^SmallBoulder1

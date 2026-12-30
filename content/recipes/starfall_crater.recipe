@@ -37,6 +37,9 @@ brush lower from 46 $gz to 70 $gz r=2.2 s=20 frames=14
 next
 brush rock at 2 28 r=24 s=20 frames=20
 clear at 2 28 r=26
+# (item 636: the camp's ledge a little wider on its west side - two tents and the generator stood on its edge, down in the slope)
+brush flatten at -1.9 -7.4 r=2.8 s=40 frames=300 h=14
+brush flatten at 5.9 -7.4 r=2.8 s=40 frames=300 h=14
 clear at 2 -6 r=9
 clear from 2 -1 to -18 8 r=3
 clear from -18 8 to -8 11.8 r=3
@@ -46,18 +49,18 @@ clear from 46 21 to 70 21 r=3
 
 # --- The camp on the south rim: three tents, the lab table with its instruments and Sato's notes, the generator, the
 # radio mast with its dish, the instrument crate (the tongs), a food box; the telescope aimed down at the star; the llamas
-place Balboa_DecorationPrefabBase_SimpleTent - at -3 -9 ground sit yaw=20
-place Balboa_DecorationPrefabBase_SimpleTent - at 7 -10 ground sit yaw=-15
+place Balboa_DecorationPrefabBase_SimpleTent - at -1.9 -7.4 y=0 yaw=20
+place Balboa_DecorationPrefabBase_SimpleTent - at 5.9 -7.4 y=0 yaw=-15
 place Balboa_DecorationPrefabBase_SimpleTent - at 2 -5.5 ground sit yaw=0
 place TP_FoldingTable_Large labtable at 2 -4 ground sit yaw=0
 place TP_LaboratoryMachine_Small01 - at 1.2 -4 y=0.93 drop
 place TP_Laptop01 - at 2.6 -4 y=0.93 drop yaw=170
 place Note_Book fieldnotes at 3.3 -4 y=0.93 drop yaw=20
-place Balboa_DecorationPrefabBase_Generator - at -4 -4 ground sit yaw=90
+place Balboa_DecorationPrefabBase_Generator - at -1.4 -3 ground sit yaw=90
 place Antenna_pole - at -6 -6 ground sit
 place Antenna_dish - at -6 -6 y=6.2 yaw=200
 place Loot_Crate instruments at 5.5 -5 ground sit yaw=10
-place "Box Small" foodbox at -1.5 -7 ground sit yaw=30
+place "Box Small" foodbox at 5 -2.6 ground sit yaw=30
 place TP_Telescope - at 6 -1.5 ground sit scale=0.4 yaw=0
 place Zone_Trigger camp at 2 -6 y=1.5
 place Creature_Llama llamas at 0 -14 ground
@@ -67,12 +70,13 @@ place Creature_Llama llamas at 0 -14 ground
 # round the islet, three on the star's crown (dropped onto it after it is placed, below) -----------------------------------
 macro frag name x z
 place SmallBoulder1 $name at $x $z ground sit scale=0.4
-place UT_LightBottle03 $name at $x $z ground sit scale=0.3
+# (item 636: the bottle stood inside the boulder - dropped onto it, standing on its cap)
+place UT_LightBottle03 $name at $x $z ground y=3 drop scale=0.3 roll=180
 end
 # (one on the star's crown: dropped onto the rock)
 macro fragtop name x z
 place SmallBoulder1 $name at $x $z h=12 drop scale=0.4
-place UT_LightBottle03 $name at $x $z h=12.5 drop scale=0.3
+place UT_LightBottle03 $name at $x $z h=12.5 drop scale=0.3 roll=180
 end
 call frag frag1 0 58
 call frag frag2 -20 30
@@ -109,10 +113,10 @@ place Zone_Sound craterhush at 2 28 h=4
 # east face that slide apart, the niche behind them with Sato's clipboard and the star's heart; the ladder up its south
 # face to the crown; the cradle - a ring of stones round a hollow - at its foot -------------------------------------------
 place BigRock_1 star at 2 28 h=2 centred sit scale=0.2
-place UT_LightBottle01 starveins at 0.5 25 h=10 drop scale=0.6 yaw=10
-place UT_LightBottle01 starveins at -1.5 28 h=10 drop scale=0.6 yaw=90
-place UT_LightBottle01 starveins at 1 31 h=10 drop scale=0.6 yaw=170
-place UT_LightBottle01 starveins at 4.5 30 h=10 drop scale=0.6 yaw=250
+place UT_LightBottle01 starveins at 0.5 25 h=10 drop scale=0.6 roll=180 yaw=10
+place UT_LightBottle01 starveins at -1.5 28 h=10 drop scale=0.6 roll=180 yaw=90
+place UT_LightBottle01 starveins at 1 31 h=10 drop scale=0.6 roll=180 yaw=170
+place UT_LightBottle01 starveins at 4.5 30 h=10 drop scale=0.6 roll=180 yaw=250
 place TP_BigRock03 starleft at 9.4 26.5 h=2 centred sit scale=0.2
 place TP_BigRock03 starright at 9.4 29.5 h=2 centred sit scale=0.2 yaw=180
 place Loot_ChestLarge heart at 8.2 28 h=2 sit yaw=270

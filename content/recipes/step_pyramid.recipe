@@ -121,8 +121,12 @@ clear at -24 46 r=9
 
 # --- The base camp on the lowland at the causeway's foot: two tents, the chart table with the field notes, crates and a
 # lantern, the camp box, the explorers' boat on the beach ------------------------------------------------------------------
-place Balboa_DecorationPrefabBase_SimpleTent - at -27 49 ground yaw=160
-place Balboa_DecorationPrefabBase_SimpleTent - at -20 49.5 ground yaw=200
+# (item 636: a level spot for the tent)
+brush flatten at -27 49 r=2.8 s=40 frames=300
+place Balboa_DecorationPrefabBase_SimpleTent - at -27 49 y=0 yaw=160
+# (item 636: a level spot for the tent)
+brush flatten at -20 49.5 r=2.8 s=40 frames=300
+place Balboa_DecorationPrefabBase_SimpleTent - at -20 49.5 y=0 yaw=200
 place MapTable - at -24 45 ground centred scale=0.6
 place Note_Book fieldnotes at -24 45 h=6 drop yaw=10 rot=0,0,0
 place Crate_Big_01 - at -21 44 ground yaw=30

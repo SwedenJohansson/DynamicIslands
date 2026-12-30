@@ -133,7 +133,11 @@ place Zone_Sound creaks at -24 -40 h=-8
 # lantern by the tent's door. At -39.4 -16.2 the tent reached over the west drop and was set down at its foot, buried
 # 1.5 m; the rack and the crate stood on the south and west drops, buried - CIGroundIslands. The walk up from the
 # lagoon ends at -36.6 -17.6: kept clear)
+# (item 636: a level spot for the tent)
+brush flatten at -37.55 -16.3 r=2.8 s=40 frames=300
 place Balboa_DecorationPrefabBase_SimpleTent tent1 at -37.55 -16.3 yaw=90 scale=0.75
+# (item 636: a level spot for the tent)
+brush flatten at -37.6 -13.9 r=2.8 s=40 frames=300
 place Balboa_DecorationPrefabBase_SimpleTent tent2 at -37.6 -13.9 yaw=175
 place campfire_1 - at -37.4 -18.8
 place Firewood_1 - at -36.4 -19.4

@@ -96,7 +96,8 @@ next
 for i 7 9
 place TangaroaFounderStatue st_a at {-17.6+3.2*$i} 6.1 ground sit yaw=180 scale=0.4
 next
-place TangaroaFounderStatue st_a at 17.6 6.1 ground sit yaw=180 scale=0.4
+# (item 636: at 17.6 6.1 it lay buried in the terrace's east bank)
+place TangaroaFounderStatue st_a at 14.6 8.1 ground sit yaw=180 scale=0.4
 for i 0 11
 place TangaroaFounderStatue st_b at {-17.6+3.2*$i} -1 ground sit yaw=180 scale=0.4
 place TangaroaFounderStatue st_c at {-17.6+3.2*$i} -17 ground sit yaw=0 scale=0.4

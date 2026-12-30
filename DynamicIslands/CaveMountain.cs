@@ -593,7 +593,7 @@ namespace DynamicIslands.Editor
 								if (!float.IsInfinity(terr) && cb.min.y > terr + StandOff && cb.size.y < ThinUp && h.collider.GetComponentInParent<DigTunnel>() == null) continue;
 								// (nor a tree: a palm's collider 2.6 m over the terrain was taken for the ground under a lone den's cheek, which
 								// rose with it and stood 2 m over the real ground in front of Ranger's Rest's den, c3z46/c3z53)
-								if (TreeCollider(h.collider)) continue;
+								if (TreeCollider(h.collider) || VehicleCollider(h.collider)) continue;
 								// (12-15: nor an object's collision box, its whole bounds as one block: a vine curtain's stood 5 m over the slope
 								// beside its tunnel's way in, the hill's corner there went up to it and stuck out of the ground as a dark spike,
 								// Gannet Cliff)
@@ -851,7 +851,8 @@ namespace DynamicIslands.Editor
 			// already - a roof, a ledge, the cliff over Frostgold's pool - is left alone)
 			keepCap = null;
 			if (ShareUsed()) yield return null; at = "hollows";
-			KeepHollows(KeepPoints(), cover, corridor, own, ground, height, x0, z0, nx, nz);
+			var keepHere = KeepPoints(); keepHere.AddRange(KeepBuilt());
+			KeepHollows(keepHere, cover, corridor, own, ground, height, x0, z0, nx, nz);
 			// (out past an open end with no rock of its own and no other hill there: none - the rounding had spread the hill
 			// on over it again; a face down to the ground stands at the cut)
 			if (ShareUsed()) yield return null; at = "cuts";
@@ -1668,6 +1669,14 @@ namespace DynamicIslands.Editor
 			Transform t = c.transform.parent;
 			return t != null && TreeName.IsMatch(t.name); // (its object only - not the island above it, "Pinewood ...")
 		}
+		/// <summary>A caravan's or a van's: not ground either (12-30: the hill's foot 20 m off climbed Caravan Rest's yellow caravan,
+		/// a heap of sand round its sides and nothing round that).</summary>
+		bool VehicleCollider(Collider c)
+		{
+			Transform t = c.transform;
+			while (t.parent != null && t.parent != transform) t = t.parent;
+			return t.parent == transform && (t.name.StartsWith("Caravan_", System.StringComparison.Ordinal) || t.name.StartsWith("Van_", System.StringComparison.Ordinal));
+		}
 		internal const float LoneEdgeStep = 4.5f; // (c3z47: m a sunk edge cell may lie under a neighbour past the arch's height - under CICaveGapsLook's LoneSheerMax 5)
 		internal const float LoneEdgeRise = 1.2f, LoneEdgeBand = 8f; // (how steeply a lone den's skin may rise off its edge, and how far past LoneRun that holds)
 		internal const float LoneSlot = 0.3f, LoneSide = 1.2f, LoneFall = 1.7f, LoneRun = 14f, LoneEdge = 2f, LoneSink = 1.5f, LoneDive = 2.5f;
@@ -1704,7 +1713,7 @@ namespace DynamicIslands.Editor
 		const float DomePad = 4f;
 
 		/// <summary>A thing of the island's own a dry dome must not bury (KeepPoints): where, what (log) and how far off its foot.</summary>
-		internal struct Keep { public Vector3 Pos; public string What; public float Clear; }
+		internal struct Keep { public Vector3 Pos; public string What; public float Clear; public bool Built; }
 		/// <summary>KeepClear: m a dome's foot stays off a chest or an animal's spot (a zone: its radius, KeepClear to KeepZone);
 		/// KeepBury: m of dome over a thing that counts as burying it; KeepUnder: a thing this far under the ground there is under
 		/// something else (a tunnel, a roof) and not the dome's; KeepLeast: the smallest reach a dome is shrunk to (m).</summary>
@@ -1723,6 +1732,22 @@ namespace DynamicIslands.Editor
 				list.Add(new Keep { Pos = c.transform.position, What = "animals " + c.name, Clear = KeepClear });
 			foreach (IslandObjectRef r in GetComponentsInChildren<IslandObjectRef>(true))
 				if (ObjectProps.IsLoot(r.ObjectName, r.Props)) list.Add(new Keep { Pos = r.transform.position, What = "chest " + (string.IsNullOrEmpty(r.Name) ? r.ObjectName : r.Name), Clear = KeepClear });
+			return list;
+		}
+
+		/// <summary>KeepBuilt: what a builder puts up on the open ground - walls, floors, tents, wagons, fires, crates.</summary>
+		static readonly System.Text.RegularExpressions.Regex Built = new System.Text.RegularExpressions.Regex(
+			"^(Block_|RT_(Wall|Floor|Fence|Stair)|Relay_(Wall|Floor)|Caravan|VendingMachine|campfire|UT_DogCage|Box |VP_Wagon|Balboa_DecorationPrefabBase_SimpleTent|Placeable_|Story_(Light|Islander|Collectible)|Note_)");
+		internal const float KeepBuiltClear = 1.5f;
+
+		/// <summary>The island's buildings and camps (12-30): a cave's hill dips round these too where they stand out past the
+		/// caves - Cirrus Silo Farm's hedge maze and Shelter Atoll's wooden one lay half under the hill of the cave next to them,
+		/// Charbone Cove's tent and cages, a caravan. Only for KeepHollows: no dry dome shrinks for a fence.</summary>
+		List<Keep> KeepBuilt()
+		{
+			var list = new List<Keep>();
+			foreach (Transform o in transform) // (by their names: a wall without settings has no IslandObjectRef)
+				if (o.gameObject.activeSelf && Built.IsMatch(o.name)) list.Add(new Keep { Pos = o.position, What = o.name, Clear = KeepBuiltClear, Built = true });
 			return list;
 		}
 
@@ -1754,12 +1779,13 @@ namespace DynamicIslands.Editor
 					for (int a = Mathf.Max(i - rr, 0); a <= Mathf.Min(i + rr, nx - 1); a++)
 						for (int c = Mathf.Max(k - rr, 0); c <= Mathf.Min(k + rr, nz - 1); c++) nearRoof[a, c] = true;
 				}
+			int builtHollows = 0;
 			foreach (Keep kp in keep)
 			{
 				int i = Mathf.RoundToInt((kp.Pos.x - x0) / Cell), k = Mathf.RoundToInt((kp.Pos.z - z0) / Cell);
 				if (i < 0 || k < 0 || i >= nx || k >= nz) continue;
-				if (!float.IsNaN(cover[i, k]) || !float.IsNaN(corridor[i, k]) || own[i, k] >= 0) { Debug.Log("[CUSTOM ISLANDS] Cave mountain: no hollow round " + kp.What + ": in a cave"); continue; } // (in a cave: its own)
-				if (!float.IsInfinity(ground[i, k]) && ground[i, k] > kp.Pos.y + KeepUnder) { Debug.Log("[CUSTOM ISLANDS] Cave mountain: no hollow round " + kp.What + " (y " + kp.Pos.y.ToString("0.0") + "): ground " + ground[i, k].ToString("0.0")); continue; } // (under something else already)
+				if (!float.IsNaN(cover[i, k]) || !float.IsNaN(corridor[i, k]) || own[i, k] >= 0) { if (!kp.Built) Debug.Log("[CUSTOM ISLANDS] Cave mountain: no hollow round " + kp.What + ": in a cave"); continue; } // (in a cave: its own)
+				if (!float.IsInfinity(ground[i, k]) && ground[i, k] > kp.Pos.y + KeepUnder) { if (!kp.Built) Debug.Log("[CUSTOM ISLANDS] Cave mountain: no hollow round " + kp.What + " (y " + kp.Pos.y.ToString("0.0") + "): ground " + ground[i, k].ToString("0.0")); continue; } // (under something else already)
 				// (nor in the water: a pool under falls, a fish's spot under a ledge - the rock over them is meant)
 				if (kp.Pos.y < SeaLevel + 0.5f) continue;
 				// (the highest hill within 2 cells: the skin's triangles lean on its neighbours - Current Locks' vine chest's own cell
@@ -1767,9 +1793,9 @@ namespace DynamicIslands.Editor
 				float hill = float.NegativeInfinity;
 				for (int a = Mathf.Max(i - 2, 0); a <= Mathf.Min(i + 2, nx - 1); a++)
 					for (int c = Mathf.Max(k - 2, 0); c <= Mathf.Min(k + 2, nz - 1); c++) hill = Mathf.Max(hill, height[a, c]);
-				if (!(hill > kp.Pos.y + KeepBury)) { Debug.Log("[CUSTOM ISLANDS] Cave mountain: no hollow round " + kp.What + " (y " + kp.Pos.y.ToString("0.0") + "): hill " + hill.ToString("0.0") + " there"); continue; }
+				if (!(hill > kp.Pos.y + (kp.Built ? 0.5f : KeepBury))) { if (!kp.Built) Debug.Log("[CUSTOM ISLANDS] Cave mountain: no hollow round " + kp.What + " (y " + kp.Pos.y.ToString("0.0") + "): hill " + hill.ToString("0.0") + " there"); continue; }
 				// (nor under a roof of its own: an air pocket in a kit's room, a shed - a hollow over it opened the room to the sky)
-				if (!OpenAbove(kp.Pos)) { Debug.Log("[CUSTOM ISLANDS] Cave mountain: no hollow round " + kp.What + ": a roof over it"); continue; }
+				if (!OpenAbove(kp.Pos, kp.Built)) { if (!kp.Built) Debug.Log("[CUSTOM ISLANDS] Cave mountain: no hollow round " + kp.What + ": a roof over it"); continue; }
 				float floor = Mathf.Min(kp.Pos.y, float.IsInfinity(ground[i, k]) ? kp.Pos.y : ground[i, k]) - 0.3f;
 				int r = Mathf.CeilToInt((kp.Clear + (hill - floor) / KeepSlope) / Cell) + 1;
 				int low = 0, kept = 0;
@@ -1783,18 +1809,26 @@ namespace DynamicIslands.Editor
 						if (!(keepCap[a, c] <= cap)) keepCap[a, c] = cap;
 						if (height[a, c] > cap) { height[a, c] = cap; low++; }
 					}
-				KeepHollowsMade++;
-				Debug.Log("[CUSTOM ISLANDS] Cave mountain: hollow opened round " + kp.What + " at " + kp.Pos.x.ToString("0") + " " + kp.Pos.z.ToString("0") + " r " + (r * Cell).ToString("0") + " (y " + kp.Pos.y.ToString("0.0") + ", hill " + hill.ToString("0.0") + "): " + low + " cells lowered, " + kept + " kept by a cave piece");
+				KeepHollowsMade++; if (kp.Built) builtHollows++;
+				if (!kp.Built) Debug.Log("[CUSTOM ISLANDS] Cave mountain: hollow opened round " + kp.What + " at " + kp.Pos.x.ToString("0") + " " + kp.Pos.z.ToString("0") + " r " + (r * Cell).ToString("0") + " (y " + kp.Pos.y.ToString("0.0") + ", hill " + hill.ToString("0.0") + "): " + low + " cells lowered, " + kept + " kept by a cave piece");
 			}
+			if (builtHollows > 0) Debug.Log("[CUSTOM ISLANDS] Cave mountain: dips round " + builtHollows + " parts of buildings and camps");
 		}
 
-		/// <summary>Nothing over <p> but this mountain's own skin and trees (KeepHollows).</summary>
-		bool OpenAbove(Vector3 p)
+		/// <summary>Nothing over <p> but this mountain's own skin and trees, for a building's part (built) its own building too (KeepHollows).</summary>
+		bool OpenAbove(Vector3 p, bool built = false)
 		{
 			foreach (RaycastHit h in Physics.RaycastAll(p + Vector3.up * 0.3f, Vector3.up, 60f, ~0, QueryTriggerInteraction.Ignore))
 			{
 				if (skin != null && h.collider.transform.IsChildOf(skin.transform)) continue;
 				if (TreeCollider(h.collider) || h.collider.GetComponentInParent<Network_Player>() != null) continue;
+				if (built)
+				{
+					// (a tent's own cloth, a house's own upper wall and roof)
+					Transform part = h.collider.transform;
+					while (part.parent != null && part.parent != transform) part = part.parent;
+					if (part.parent == transform && Built.IsMatch(part.name)) continue;
+				}
 				return false;
 			}
 			return true;

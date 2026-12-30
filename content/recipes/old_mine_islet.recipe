@@ -267,7 +267,9 @@ place Zone_Sound minesound at 2 -19.4 h=6
 # --- The yard in front: the miner's locker, the notice, a tent and a fire, the spoil heap ------------------------
 place "Balboa_DecorationPrefabBase_SmallLocker" locker at 22.4 -13.2 sit yaw=270
 place Note_Sign notice at 22.5 -24.5 yaw=60
-place Balboa_DecorationPrefabBase_SimpleTent - at 25 -7.5 sit yaw=200
+# (item 636: a level spot for the tent)
+brush flatten at 25 -7.5 r=2.8 s=40 frames=300
+place Balboa_DecorationPrefabBase_SimpleTent - at 25 -7.5 y=0 yaw=200
 place campfire_1 - at 22 -8.2 sit
 # (c3z40: its 11 m base stood 0.78 m over the ground falling away at its south-west end - set 0.5 m into the yard)
 place VP_RubblePile_Medium02 - at 27 -17 sit y=-0.5 yaw=40
@@ -337,7 +339,7 @@ call ab_piece x=-55 z=-17 al=tally1 set="Lamp tallies" nm="Lamp tally 1"
 call ab_piece x=76 z=4 al=tally2 set="Lamp tallies" nm="Lamp tally 2"
 call ab_piece x=75.5 z=34 al=tally3 set="Lamp tallies" nm="Lamp tally 3"
 call ab_piece x=45 z=-38 al=tally4 set="Lamp tallies" nm="Lamp tally 4"
-call ab_piece x=-62 z=-40 al=tally5 set="Lamp tallies" nm="Lamp tally 5"
+call ab_piece x=-57 z=-42 al=tally5 set="Lamp tallies" nm="Lamp tally 5"
 prop tally1 on.set=give||TitaniumIngot*1;CopperIngot*2\nmessage||All five lamp tallies. Every man of the last shift is counted now.
 # The assay plane, the ore barge and Grey's second claim: what's in them
 note assaycrate Assay plane's crate | The assayer's crate: sample bags, a scale, a flask of acid - and the company's best samples, never flown out.

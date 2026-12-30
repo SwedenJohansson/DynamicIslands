@@ -181,7 +181,9 @@ place BoatStranded - at 26 -28 ground yaw=35
 place Loot_ChestSmall wreckchest at 22 -24 ground sit yaw=200
 scatter "Pickup_Landmark_Scrap 1_OceanBottom" 3 at 26 -28 r=6 seed=10112 free=1
 place campfire_1 - at 4 63 ground sit
-place Balboa_DecorationPrefabBase_SimpleTent - at 7 65 ground sit yaw=200
+# (item 636: a level spot for the tent)
+brush flatten at 7 65 r=2.8 s=40 frames=300
+place Balboa_DecorationPrefabBase_SimpleTent - at 7 65 y=0 yaw=200
 place "Box Small" - at 2 65.5 ground sit
 place Note_Paper campnote at 2 65.5 ground y=1.6 drop yaw=20
 # (11-26 REACH sc3: the van stood in a fold of the slope - the hill over it on one side, the van's flank across the
@@ -778,4 +780,6 @@ place Placeable_Lantern_Metal - at -12.34 4.09 h=3.473 sit yaw=85
 place Placeable_Clock_Basic - at -17.66 4.25 h=2.060 sit yaw=180
 place "Counter Left" - at -17.43 -4.41 h=2.060 sit
 # --- end of the furniture
+# (item 636: a boulder on the mast shed's power box)
+clear at -5.0 -65.0 r=2.4 all only=^SmallBoulder2
 save Spirecrest Roofs

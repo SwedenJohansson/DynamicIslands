@@ -200,6 +200,8 @@ call hut w=3 d=3 y=0.1
 place Loot_Chest boilerhouse at 3.7 3.8 y=0.1 sit yaw=180
 place Placeable_Lantern_Metal - at 1 3.9 y=0.1 drop
 pop
+# (item 636: it lay in the snow bank behind the house but for a hand of its top)
+brush flatten at -24.5 4 r=1.5 s=40 frames=240 h=3
 place "VG_DecorationPrefabBase_EmergencyGenerator Variant" - at -24.5 4 ground sit yaw=90
 place UT_Generator01 - at -15.5 8 ground sit yaw=200
 

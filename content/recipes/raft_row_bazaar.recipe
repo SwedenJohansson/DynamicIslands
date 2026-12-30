@@ -532,6 +532,6 @@ place Placeable_Clock_Fine - at 10.00 77.31 h=2.760 sit
 # --- end of the furniture
 clearrooms
 # rocks that came up through a room's floor (12-28, item 587)
-clear at 20.0 34.42 r=0.5 all only=^SmallBoulder3
+clear at 20.0 34.42 r=2.2 all only=^SmallBoulder3
 clear at 19.77 41.93 r=0.5 all only=^SmallBoulder4
 save Raft Row Bazaar

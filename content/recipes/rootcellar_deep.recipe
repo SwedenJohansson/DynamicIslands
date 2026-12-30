@@ -219,7 +219,7 @@ prop rcgalair zone.repeat=1
 prop rcgalair zone.air=1
 prop rcgalair zone.message=The upper store, up the ramp: the last of the farm's air, held under the rock since the drowning. Breathe.
 # cavecheck inside rcgalair rcgalchest
-place Loot_ChestSmall rcgalchest at -21.9 45.9 h=7 drop yaw=240
+place Loot_ChestSmall rcgalchest at -20.7 44.7 h=7 drop yaw=240
 prop rcgalchest obj.name=rcgalchest
 prop rcgalchest loot.refill=0
 note rcgalchest Upper store crate | The farm's last crate in the upper store, carried up the ramp when the water came into the cellars. Chalked on the lid: SEED - FOR THE OTHER HALF.

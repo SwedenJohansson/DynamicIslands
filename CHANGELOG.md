@@ -30,6 +30,9 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Lights, celebrations and caves put right** (library islands): lamps made for a ceiling no longer lie on floors and in lamp masts (14 islands), bottle lights
   float on a line instead of lying flat, and what appears when a story ends - torches, banners, camp fires, a flower - stands where you can see it on
   The Last Kingdom, The Rootcore and Heart of Fire. The Drowned Labyrinth is one closed cave now; you could look out under the island at its joints.
+- **Cave hills keep off buildings**: the hill the mod builds over a cave no longer covers walls, tents, wagons and camps beside it; two mazes lay half under one.
+- **Nothing you need lies buried** (library islands): chests, notes, set pieces, coins and camp fires that had sunk into a slope or under the floor of a
+  cave are up on the ground, and what stood inside a boulder has come out of it. A few hidden set pieces could not be seen at all before.
 - **Zones that fire again sooner** (island makers): a trigger zone that fires every time can do so again after 1 s, 5 s, 30 s or 2 min. It was
   always half a minute.
 - **A wounded friend still counts** (players): after enough small wounds a living friend was taken for dead on the other computers. A place that needs two

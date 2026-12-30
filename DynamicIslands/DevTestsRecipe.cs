@@ -2069,7 +2069,7 @@ namespace DynamicIslands
 			RecipeObjects.Clear();
 			recipeGroups.Clear();
 			recipeCaves.Clear();
-			recipePlaced.Clear();
+			recipePlaced.Clear(); heightGiven.Clear();
 			recipeScattered.Clear();
 			recipeNoPosts = false;
 			recipeReseat = true;
@@ -2839,6 +2839,8 @@ namespace DynamicIslands
 							// (and loose rocks in the air set down, things buried in the ground set up on it - what the ground check would
 							// call floating rocks and buried things: SettleAtSave, 11-21)
 							SettleAtSave(seaY);
+							LiftOntoCaveFloors();
+							LiftWhatOneReachesFor(seaY);
 							if (!recipeNoPosts) StandPosts();
 							// (actions and checks that name an object nothing is called: Rig Seventeen's lever looked at three valves
 							// with no obj.name and could never pass, the review 2026-10-10)
@@ -4524,6 +4526,9 @@ namespace DynamicIslands
 			return b;
 		}
 
+		/// <summary>Posts and beams SettleAtSave leaves out when they are wholly in the ground.</summary>
+		static readonly Regex BuriedPost = new Regex("^(RT_Pillar|RT_GroundPillar|RT_Beam|Relay_support_beam|ReefHuts_Pillar|Block_Pillar)");
+
 		/// <summary>
 		/// The save's last grounding step (11-21): what the ground check would call a floating rock or a buried thing, set right
 		/// in the editor. A loose rock or boulder whose underside is over what is under it (RockFloats) goes down till most of
@@ -4541,10 +4546,11 @@ namespace DynamicIslands
 			// (the ground as the world will have it - the caves' rooms cut - and a thing in a cave piece's room left alone: the
 			// land under a den's floor is not its ground. Old Mine Islet's rails, carts and crates on its den's 4.25 m floor were
 			// set up 1.8-2.6 m onto the land the editor had not cut yet, and floated in the world, c3z40 11-21)
+			float[,] before = land.terrainData.GetHeights(0, 0, land.terrainData.heightmapResolution, land.terrainData.heightmapResolution);
 			CaveGround.EditorCatchUp(land);
 			Physics.SyncTransforms();
 			Func<Vector3, bool> inRoom = CaveGround.EditorRoomTest();
-			var lowered = new List<string>(); var lifted = new List<string>(); var hide = new List<GameObject>();
+			var lowered = new List<string>(); var lifted = new List<string>(); var hide = new List<GameObject>(); var hidePosts = new List<GameObject>();
 			int inRooms = 0;
 			foreach (EditorGameObject e in placed.transform.GetComponentsInChildren<EditorGameObject>())
 			{
@@ -4594,14 +4600,199 @@ namespace DynamicIslands
 				float under = ground - whole.max.y;
 				if (under <= 0.05f || whole.max.y <= sea - 1f || under > 2.5f || InDugPassage(whole)) continue;
 				if (inRoom(whole.center) || inRoom(new Vector3(b.center.x, b.min.y + 0.1f, b.center.z)) || inRoom(new Vector3(b.center.x, whole.max.y - 0.05f, b.center.z))) { inRooms++; continue; }
+				// (nor a shape something is built of - a drum or a slab stretched to a log, a step, a rail: raised, it left what it
+				// belongs to, The Whale Road's ramp's joint 1.2 m over it, 12-30)
+				Vector3 os = o.localScale;
+				if ((n == "Carriable_Barrel_Model" || n == "Apartment_Ext_Cube") && Mathf.Max(Mathf.Abs(os.x - os.y), Mathf.Abs(os.y - os.z)) > 0.05f) continue;
+				// (a post or a beam wholly in the ground holds nothing one sees: left out, not stood up on it - Stormworks' and
+				// Reefmachine Atoll's 6 m pillars went up through their decks, Coral Observatory's beam hung 4 m over its drop, 12-30)
+				if (BuriedPost.IsMatch(n) && (e.Props == null || e.Props.Count == 0)) { hidePosts.Add(e.gameObject); continue; }
 				o.position += Vector3.up * (ground - b.min.y);
-				lifted.Add(at + " (" + Num(ground - b.min.y) + " m)");
+				Vector3 lp = b.center - land.transform.position; int hr = land.terrainData.heightmapResolution;
+				int hx = Mathf.RoundToInt(lp.x / land.terrainData.size.x * (hr - 1)), hz = Mathf.RoundToInt(lp.z / land.terrainData.size.z * (hr - 1));
+				lifted.Add(at + " (" + Num(ground - b.min.y) + " m; ground " + Num(ground) + ", before the caves' cut " + Num(before[hz, hx] * land.terrainData.size.y + land.transform.position.y) +
+					", now " + Num(land.terrainData.GetHeight(hx, hz) + land.transform.position.y) + ")");
+			}
+			if (hidePosts.Count > 0)
+			{
+				CommandUndoRedo.UndoRedoManager.Execute(new ObjectVisibilityCommand(hidePosts, false));
+				Log("  " + hidePosts.Count + " posts and beams wholly in the ground left out");
 			}
 			if (hide.Count > 0) CommandUndoRedo.UndoRedoManager.Execute(new ObjectVisibilityCommand(hide, false));
 			if (lowered.Count + hide.Count > 0) Log("  " + lowered.Count + " rocks in the air set down on what is under them" + (lowered.Count > 0 ? ": " + string.Join("; ", lowered.Take(12).ToArray()) : "") + (hide.Count > 0 ? "; " + hide.Count + " left out (too far up to set down)" : ""));
 			if (lifted.Count > 0) Log("  " + lifted.Count + " things under the ground set up on it: " + string.Join("; ", lifted.Take(12).ToArray()));
 			if (inRooms > 0) Log("  " + inRooms + " things under the land but in a cave piece's room left on its floor");
 			Physics.SyncTransforms();
+		}
+
+		static readonly Regex NotLoose = new Regex(@"^(Block_|RT_(?!PowerBox)|Relay_|Reef_|Zone_|Creature_|Pickup_|AirPocket|Beam|VP_Spike|TP_Selene_Int|CameraP|Camera_P)|Pillar|Wall|Floor|Ladder|Fence|Rail|Door|Stair|Cave|Tunnel|Rock|Boulder|Stalag|Icicle|Coral|Post|Pipe|Vine|Ivy|Root|Hatch|Elevator|Zipline|Waterfall|Lava|Mist|Fog", RegexOptions.IgnoreCase);
+
+		/// <summary>
+		/// What stands in one of Raft's own cave pieces, up onto its floor: the floor lies over the land it is set on, so "sit" and
+		/// "ground" put a thing on the land under it - The Rootcore's signs and camp fires, Rootweave's fuse box and lab chest were
+		/// 0.4-1.1 m in the floor (item 636, 2026-12-30). Building pieces, rocks and rails stay as they were laid; what has a move
+		/// of its own (a gate that rises out of the floor) too. What stands on a lifted thing goes along.
+		/// </summary>
+		static void LiftOntoCaveFloors()
+		{
+			GameObject placed = GameObject.Find("PlacedObjects");
+			if (placed == null) return;
+			EditorGameObject[] all = placed.transform.GetComponentsInChildren<EditorGameObject>().Where(e => e != null && e.gameObject.activeInHierarchy).ToArray();
+			if (!all.Any(e => (e.GameObjectName ?? "").IndexOf("Cave", StringComparison.OrdinalIgnoreCase) >= 0)) return;
+			Physics.SyncTransforms();
+			Func<Collider, bool> cave = c =>
+			{
+				EditorGameObject eg = c.GetComponentInParent<EditorGameObject>();
+				string cn = eg != null ? eg.GameObjectName ?? "" : "";
+				return (cn.IndexOf("Cave", StringComparison.OrdinalIgnoreCase) >= 0 || cn.IndexOf("UnderwaterCave", StringComparison.OrdinalIgnoreCase) >= 0) && cn.IndexOf("Vines", StringComparison.OrdinalIgnoreCase) < 0;
+			};
+			var boxes = new Dictionary<EditorGameObject, Bounds>();
+			foreach (EditorGameObject e in all)
+			{
+				Renderer[] rs = e.GetComponentsInChildren<Renderer>(false).Where(q => q is MeshRenderer && q.enabled && q.name != ContentCatalog.MarkerOnly).ToArray();
+				if (rs.Length == 0) continue;
+				Bounds w = rs[0].bounds;
+				foreach (Renderer q in rs) w.Encapsulate(q.bounds);
+				boxes[e] = w;
+			}
+			var up = new Dictionary<EditorGameObject, float>();
+			foreach (KeyValuePair<EditorGameObject, Bounds> kv in boxes)
+			{
+				Bounds b = kv.Value; string n = (kv.Key.GameObjectName ?? "").Replace("(Clone)", "").Trim(), move;
+				if (NotLoose.IsMatch(n) || b.size.y > 3.5f || b.size.x > 6f || b.size.z > 6f || (kv.Key.Props != null && kv.Key.Props.TryGetValue("beh.move", out move) && !string.IsNullOrEmpty(move))) continue;
+				var deep = new List<float>();
+				for (int k = 0; k < 5; k++)
+				{
+					var from = new Vector3(b.center.x + (k == 1 ? 0.3f : k == 2 ? -0.3f : 0f) * b.size.x, b.max.y + 0.8f, b.center.z + (k == 3 ? 0.3f : k == 4 ? -0.3f : 0f) * b.size.z);
+					RaycastHit? roof = null, floor = null;
+					foreach (RaycastHit h in Physics.RaycastAll(from, Vector3.up, 16f, ~0, QueryTriggerInteraction.Ignore)) if (cave(h.collider) && (!roof.HasValue || h.distance < roof.Value.distance)) roof = h;
+					if (!roof.HasValue || roof.Value.normal.y > -0.1f) continue;
+					foreach (RaycastHit h in Physics.RaycastAll(from, Vector3.down, 0.8f + b.size.y, ~0, QueryTriggerInteraction.Ignore)) if (cave(h.collider) && (!floor.HasValue || h.distance < floor.Value.distance)) floor = h;
+					if (floor.HasValue && floor.Value.normal.y > 0.4f) deep.Add(floor.Value.point.y - b.min.y);
+				}
+				if (deep.Count < 3) continue;
+				deep.Sort();
+				float by = deep[deep.Count / 2];
+				if (by > Mathf.Max(0.1f, 0.12f * b.size.y)) up[kv.Key] = by;
+			}
+			var said = new List<string>();
+			foreach (KeyValuePair<EditorGameObject, float> kv in up)
+			{
+				Bounds b = boxes[kv.Key];
+				foreach (KeyValuePair<EditorGameObject, Bounds> on in boxes)
+					if (on.Key != kv.Key && !up.ContainsKey(on.Key) && Mathf.Abs(on.Value.min.y - b.max.y) < 0.15f && on.Value.size.x <= b.size.x * 1.2f && on.Value.size.z <= b.size.z * 1.2f &&
+						Mathf.Abs(on.Value.center.x - b.center.x) < b.extents.x && Mathf.Abs(on.Value.center.z - b.center.z) < b.extents.z) on.Key.transform.position += Vector3.up * kv.Value;
+				kv.Key.transform.position += Vector3.up * kv.Value;
+				said.Add((kv.Key.GameObjectName ?? "") + " at " + Num(b.center.x) + " " + Num(b.center.z) + " (" + Num(kv.Value) + " m)");
+			}
+			Physics.SyncTransforms();
+			if (said.Count > 0) Log("  lifted out of the ground, onto a cave's floor, " + said.Count + ": " + string.Join("; ", said.ToArray()));
+		}
+
+		/// <summary>What the recipe put at a height of its own (h=, y=): a cellar's chest is under the land on purpose.</summary>
+		static readonly HashSet<GameObject> heightGiven = new HashSet<GameObject>();
+		static readonly Regex Reached = new Regex(@"^(Loot_(?!WildHive)|Note_|Story_Collectible|Story_Islander|QuestItemPickup_|Box (Small|Big)|MayorsChest|VG_Safe|Locker$|campfire_1|Balboa_DecorationPrefabBase_(SimpleTent|SmallLocker|Desk|Trash)|UT_DogCage|TangaroaBucket$|Placeable_(Lantern_Metal|Table_Basic|Chair_Basic)|Crate_Big|VP_Wagon|TP_LaserControlPanel|TP_SeleneEntranceKeyPanel|RT_Floodlight$|UT_MarketBasket|TangaroaFounderStatue|Placeable_DetailPlank|TangaroaHatchRoom_Hatch$)");
+
+		/// <summary>
+		/// What a player reaches for - chests, notes, set pieces, tokens - and that was meant to stand on the ground, up out of it
+		/// when half or more of its height is under it at its middle: on a steep edge Place's lowest ground under the base is
+		/// lower than a small piece is high (The Rain Engine's fifth shell lay 0.56 m in a mesa's rim), and a later stroke raises the
+		/// ground over what stands there. On a slope too steep for its base it goes to the nearest level, free ground within
+		/// 6 m. What stands on it goes along (a lamp on a crate). Item 636, the "sunk" round of 2026-12-30.
+		/// </summary>
+		static void LiftWhatOneReachesFor(float sea)
+		{
+			Terrain land = terraineditor.terrain;
+			GameObject placed = GameObject.Find("PlacedObjects");
+			if (land == null || placed == null) return;
+			Physics.SyncTransforms();
+			Func<Vector3, bool> inRoom = CaveGround.EditorRoomTest();
+			var said = new List<string>(); var none = new List<GameObject>();
+			EditorGameObject[] all = placed.transform.GetComponentsInChildren<EditorGameObject>().Where(e => e != null && e.gameObject.activeInHierarchy).ToArray();
+			Func<EditorGameObject, Bounds?> box = e =>
+			{
+				Renderer[] rs = e.GetComponentsInChildren<Renderer>(false).Where(q => q is MeshRenderer && q.enabled && q.name != ContentCatalog.MarkerOnly).ToArray();
+				if (rs.Length == 0) return null;
+				Bounds w = rs[0].bounds;
+				foreach (Renderer q in rs) w.Encapsulate(q.bounds);
+				return w;
+			};
+			foreach (EditorGameObject e in all)
+			{
+				string n = (e.GameObjectName ?? e.name).Replace("(Clone)", "").Trim();
+				if (!Reached.IsMatch(n) || ContentCatalog.IsTreasure(n) || heightGiven.Contains(e.gameObject)) continue;
+				Bounds? own = box(e);
+				if (!own.HasValue) continue;
+				Bounds b = own.Value;
+				float ground = GroundY(b.center.x, b.center.z), deep = ground - b.min.y;
+				if (deep < (n.StartsWith("Note_") ? 0.35f : 0.5f) * b.size.y || deep > b.size.y + 6f || InDugPassage(b) || inRoom(b.center) || inRoom(new Vector3(b.center.x, b.min.y + 0.1f, b.center.z)) || InPlacedCave(b.center)) continue;
+				// (how much the ground goes up and down under its base)
+				Func<float, float, float> uneven = (x, z) =>
+				{
+					float lo = 1e6f, hi = -1e6f;
+					for (int k = 0; k < 9; k++)
+					{
+						float g = GroundY(x + (k % 3 - 1) * b.extents.x, z + (k / 3 - 1) * b.extents.z);
+						lo = Mathf.Min(lo, g); hi = Mathf.Max(hi, g);
+					}
+					return hi - lo;
+				};
+				Vector3 to = new Vector3(b.center.x, ground, b.center.z);
+				// (a hatch lies over its own hole: straight up, all of its lid over the ground - eleven of them were under the grass)
+				if (n == "TangaroaHatchRoom_Hatch")
+				{
+					float hi = ground;
+					for (int k = 0; k < 9; k++) hi = Mathf.Max(hi, GroundY(b.center.x + (k % 3 - 1) * b.extents.x, b.center.z + (k / 3 - 1) * b.extents.z));
+					float by = Mathf.Min(hi, ground + 0.25f) - 0.04f - b.min.y;
+					if (by > 0f) { e.transform.position += Vector3.up * by; said.Add(n + " at " + Num(b.center.x) + " " + Num(b.center.z) + " (" + Num(by) + " m)"); }
+					continue;
+				}
+				float least = uneven(to.x, to.z), allow = Mathf.Clamp(0.35f * b.size.y, 0.15f, 0.35f);
+				if (least > allow)
+				{
+					float best = 1e6f;
+					for (int ring = 1; ring <= 12; ring++)
+						for (int k = 0; k < 16; k++)
+						{
+							float x = b.center.x + Mathf.Sin(k * Mathf.PI / 8f) * ring * 0.5f, z = b.center.z + Mathf.Cos(k * Mathf.PI / 8f) * ring * 0.5f;
+							float g = GroundY(x, z), u = uneven(x, z);
+							if (u > allow || Mathf.Abs(g - ground) > 3f || (g > sea) != (ground > sea)) continue;
+							float cost = ring * 0.5f + Mathf.Abs(g - ground) + u;
+							if (cost >= best) continue;
+							Vector3 room = new Vector3(b.extents.x + 0.1f, b.extents.y * 0.9f, b.extents.z + 0.1f);
+							if (Physics.OverlapBox(new Vector3(x, g + b.extents.y * 1.2f + allow, z), room, Quaternion.identity, ~0, QueryTriggerInteraction.Ignore)
+								.Any(c => !(c is TerrainCollider) && !c.transform.IsChildOf(e.transform))) continue;
+							best = cost; to = new Vector3(x, g, z);
+						}
+					// (a wall of rock, nowhere to stand - the sea generator's box on Triangulation Rocks' undersea cliff: left out when
+					// it is nothing of the island's story, else named in the log)
+					if (best > 1e5f)
+					{
+						bool plain = e.Props == null || !e.Props.Any(kv => (kv.Key == "obj.name" || kv.Key.StartsWith("note.") || kv.Key.StartsWith("on.") || kv.Key.StartsWith("beh.") || kv.Key.StartsWith("collect.")) &&
+							!string.IsNullOrEmpty(kv.Value) && kv.Value != "0");
+						if (plain && deep < 0.85f * b.size.y) { Log("  deep in the slope, no level ground near it: " + n + " at " + Num(b.center.x) + " " + Num(b.center.z)); continue; }
+						Log("  " + (plain ? "left out" : "WARNING: under the ground") + ", no level ground near it: " + n + " at " + Num(b.center.x) + " " + Num(b.center.z));
+						if (plain) none.Add(e.gameObject);
+						continue;
+					}
+				}
+				Vector3 move = to - new Vector3(b.center.x, b.min.y, b.center.z);
+				foreach (EditorGameObject on in all)
+				{
+					if (on == e || heightGiven.Contains(on.gameObject) == false && Reached.IsMatch(on.GameObjectName ?? "")) continue;
+					Bounds? ob = box(on);
+					if (!ob.HasValue || Mathf.Abs(ob.Value.min.y - b.max.y) > 0.15f || ob.Value.size.x > b.size.x * 1.2f || ob.Value.size.z > b.size.z * 1.2f ||
+						Mathf.Abs(ob.Value.center.x - b.center.x) > b.extents.x || Mathf.Abs(ob.Value.center.z - b.center.z) > b.extents.z) continue;
+					on.transform.position += move;
+				}
+				e.transform.position += move;
+				Physics.SyncTransforms();
+				float side = new Vector2(move.x, move.z).magnitude;
+				said.Add(n + " at " + Num(b.center.x) + " " + Num(b.center.z) + " (" + Num(move.y) + " m" + (side > 0.01f ? ", " + Num(side) + " m aside" : "") + ")");
+			}
+			heightGiven.Clear();
+			if (none.Count > 0) CommandUndoRedo.UndoRedoManager.Execute(new ObjectVisibilityCommand(none, false));
+			if (said.Count > 0) Log("  lifted out of the ground, " + said.Count + " things one reaches for: " + string.Join("; ", said.ToArray()));
 		}
 
 		/// <summary>What BuriedWhole kept only because its middle is in a dug passage (its top in the rock): the save logs them.</summary>
@@ -4956,6 +5147,7 @@ namespace DynamicIslands
 			bool onGround = !opt.ContainsKey("h") && !opt.ContainsKey("y") && (!TopFrame.HasFloor || opt.ContainsKey("ground"));
 			// (set down on the lowest ground under it, a small thing on a steep slope can be under the ground whole - Ranger's
 			// Rest's firewood: on the ground at its middle instead)
+			if (!onGround) heightGiven.Add(go);
 			if (onGround && BuriedWhole(go))
 			{
 				Renderer[] rs = PlacementOptions.ShapeRenderers(go);

@@ -64,7 +64,9 @@ clear from -50 22 to -57 22 r=3
 # --- The expedition camp on the west rim: two tents, the chart table with the archaeologist's journal, the dive locker,
 # a compressor, the camp box; the boat on the lagoon shore below ---------------------------------------------------------
 place Balboa_DecorationPrefabBase_SimpleTent - at -60 25 ground yaw=90
-place Balboa_DecorationPrefabBase_SimpleTent - at -59 31 ground yaw=80
+# (item 636: a level spot for the tent)
+brush flatten at -59 31 r=2.8 s=40 frames=300
+place Balboa_DecorationPrefabBase_SimpleTent - at -59 31 y=0 yaw=80
 place Placeable_Table_Basic - at -56 22 ground sit
 place Note_Book journal at -56 22 y=1.2 drop yaw=20
 place Locker divelocker at -54 25.5 ground sit yaw=180
