@@ -344,6 +344,8 @@ call ab_hidden x=17 z=-64 al=expcache
 note expcache Expedition's cache | The expedition's cache on the cove's bank: their pay and the spare kit, never collected.
 loot expcache TitaniumIngot*1;MetalIngot*3;Battery*2;TradeToken*2
 # Dive tags: five tags of the expedition's divers, lost about the island (a set: a secret)
+# (item 636: a level spot, the piece lay half in the slope)
+brush flatten at 12 70 r=2.4 s=40 frames=300
 call ab_piece x=12 z=70 al=dtag1 set="Dive tags" nm="Dive tag 1"
 call ab_piece x=-62 z=-24 al=dtag2 set="Dive tags" nm="Dive tag 2"
 call ab_piece x=30 z=-84 al=dtag3 set="Dive tags" nm="Dive tag 3"
@@ -352,6 +354,8 @@ call ab_piece x=30 z=-84 al=dtag3 set="Dive tags" nm="Dive tag 3"
 place Story_Collectible dtag4 at 62 20 ground sit y=0.3
 prop dtag4 collect.set=Dive tags
 prop dtag4 obj.name=Dive tag 4
+# (item 636: a level spot, the piece lay half in the slope)
+brush flatten at 30 70 r=2.4 s=40 frames=300
 call ab_piece x=30 z=70 al=dtag5 set="Dive tags" nm="Dive tag 5"
 prop dtag1 on.set=give||TitaniumIngot*1;OxygenBottle*1\nmessage||All five dive tags. Every diver of the expedition is remembered.
 # The lava tube: its chest and zone

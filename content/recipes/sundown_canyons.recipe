@@ -737,6 +737,8 @@ call hw_note x=-33.6 z=46.2 yaw=-25 al=sc_hint
 call ss_piece x=53 z=-67 al=sc_piece1 set="Sheriff stars"
 call ss_piece x=-61 z=-58 al=sc_piece2 set="Sheriff stars"
 call ss_piece x=74 z=41 al=sc_piece3 set="Sheriff stars"
+# (item 636: a level spot, the piece lay half in the slope)
+brush flatten at 14 17 r=2.4 s=40 frames=300
 call ss_piece x=14 z=17 al=sc_piece4 set="Sheriff stars"
 call ss_piece x=-82 z=5 al=sc_piece5 set="Sheriff stars"
 prop sc_piece1 on.set=show|sc_setchest\nmessage||All five sheriff stars found.

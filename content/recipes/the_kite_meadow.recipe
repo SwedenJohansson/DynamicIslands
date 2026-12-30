@@ -213,6 +213,8 @@ call hw_zone x=58 z=2 al=km_jumpz id=km_jumps r=6 h=1 msg="Stone stacks, one hig
 call rn_piece x=-36 z=32 al=km_piece1 set="Kite tails"
 call rn_piece x=-50 z=-37 al=km_piece2 set="Kite tails"
 call rn_piece x=48 z=28 al=km_piece3 set="Kite tails"
+# (item 636: a level spot, the piece lay half in the slope)
+brush flatten at 44 4 r=2.4 s=40 frames=300
 call rn_piece x=44 z=4 al=km_piece4 set="Kite tails"
 call rn_piece x=72 z=-24 al=km_piece5 set="Kite tails"
 prop km_piece1 on.set=show|km_setchest\nmessage||All five kite tails found.

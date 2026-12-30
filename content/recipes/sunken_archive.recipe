@@ -168,6 +168,8 @@ pop
 call hw_zone x=52 z=44 al=sa_jumpz id=sa_jumps r=6 h=1 msg="Stone stacks, one higher than the next. Something at the top."
 call r2_piece x=-43 z=28 al=sa_piece1 set="Bookplates"
 call r2_piece x=40 z=-26 al=sa_piece2 set="Bookplates"
+# (item 636: a level spot, the piece lay half in the slope)
+brush flatten at 8 58 r=2.4 s=40 frames=300
 call r2_piece x=8 z=58 al=sa_piece3 set="Bookplates"
 call r2_piece x=62 z=-2 al=sa_piece4 set="Bookplates"
 call r2_piece x=-56 z=-46 al=sa_piece5 set="Bookplates"

@@ -331,6 +331,8 @@ call hw_note x=86.4 z=-33.8 yaw=-25 al=af_hint
 # (moved from -58 47, where it lay 3 m under the ground at the runway's soft north edge, PQ11 10-27)
 call ss_piece x=-61 z=30 al=af_piece1 set="Pilot wings"
 call ss_piece x=-28 z=-64 al=af_piece2 set="Pilot wings"
+# (item 636: a level spot, the piece lay half in the slope)
+brush flatten at 38 59 r=2.4 s=40 frames=300
 call ss_piece x=38 z=59 al=af_piece3 set="Pilot wings"
 call ss_piece x=-61 z=-13 al=af_piece4 set="Pilot wings"
 call ss_piece x=26 z=-46 al=af_piece5 set="Pilot wings"

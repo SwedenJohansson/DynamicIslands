@@ -285,6 +285,8 @@ prop qd_maze tint.color=#4e6b3a
 prop qd_maze tint.amount=0.55
 prop qd_mazechest loot.refill=0
 call hw_zone x=40.5 z=-65 al=qd_mazez id=qd_maze r=3 msg="A maze of old walls. Somewhere in the middle, a box."
+# (item 636: a level spot, the piece lay half in the slope)
+brush flatten at -22 18 r=2.4 s=40 frames=300
 call lp_piece x=-22 z=18 al=qd_piece1 set="Lost postcards"
 call lp_piece x=-48 z=-19 al=qd_piece2 set="Lost postcards"
 call lp_piece x=40 z=18 al=qd_piece3 set="Lost postcards"

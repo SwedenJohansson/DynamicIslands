@@ -413,6 +413,8 @@ call hw_note x=90.4 z=-5.8 yaw=-25 al=sp_hint
 call ss_piece x=-55 z=-10 al=sp_piece1 set="Jade beads"
 call ss_piece x=5 z=56 al=sp_piece2 set="Jade beads"
 call ss_piece x=17 z=-55 al=sp_piece3 set="Jade beads"
+# (item 636: a level spot, the piece lay half in the slope)
+brush flatten at 35 14 r=2.4 s=40 frames=300
 call ss_piece x=35 z=14 al=sp_piece4 set="Jade beads"
 call ss_piece x=-43 z=41 al=sp_piece5 set="Jade beads"
 prop sp_piece1 on.set=show|sp_setchest\nmessage||All five jade beads found.

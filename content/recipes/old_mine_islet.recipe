@@ -336,6 +336,8 @@ place Note_Paper caldernote at -87 3.5 ground y=1.1 drop yaw=30
 call hw_zone x=-84 z=6 al=camp1z id=expeditioncamp r=7 msg="Tents of good canvas, newer than anything on the island. A flag: THE ABYSS EXPEDITION."
 # Lamp tallies: five tin tags of the shift's lamps, lost about the island (a set: a secret)
 call ab_piece x=-55 z=-17 al=tally1 set="Lamp tallies" nm="Lamp tally 1"
+# (item 636: a level spot, the piece lay half in the slope)
+brush flatten at 76 4 r=2.4 s=40 frames=300
 call ab_piece x=76 z=4 al=tally2 set="Lamp tallies" nm="Lamp tally 2"
 call ab_piece x=75.5 z=34 al=tally3 set="Lamp tallies" nm="Lamp tally 3"
 call ab_piece x=45 z=-38 al=tally4 set="Lamp tallies" nm="Lamp tally 4"

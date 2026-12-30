@@ -239,6 +239,8 @@ loot cavebox TitaniumOre*2;CopperIngot*2;Bolt*3
 prop cavebox loot.refill=0
 call hw_zone x=-40 z=-80 al=cavez id=hiddencave r=4 msg="A cave in a rock by the beach - a strongbox at the back."
 # Ranger badges: five of the rangers' badges, lost round the island (a set)
+# (item 636: a level spot, the piece lay half in the slope)
+brush flatten at 95 -20 r=2.4 s=40 frames=300
 call rr_piece x=95 z=-20 al=badge1 set="Ranger badges" nm="Ranger badge 1"
 call rr_piece x=-30 z=-80 al=badge2 set="Ranger badges" nm="Ranger badge 2"
 call rr_piece x=40 z=-70 al=badge3 set="Ranger badges" nm="Ranger badge 3"

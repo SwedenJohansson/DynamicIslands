@@ -285,6 +285,8 @@ loot keepertin CopperIngot*2;MetalIngot*2;Battery*1;TradeToken*2
 call rr_piece x=6 z=47 al=qsl1 set="QSL cards" nm="QSL card 1"
 call rr_piece x=52 z=40 al=qsl2 set="QSL cards" nm="QSL card 2"
 call rr_piece x=-48 z=42 al=qsl3 set="QSL cards" nm="QSL card 3"
+# (item 636: a level spot, the piece lay half in the slope)
+brush flatten at 56 -12 r=2.4 s=40 frames=300
 call rr_piece x=56 z=-12 al=qsl4 set="QSL cards" nm="QSL card 4"
 call rr_piece x=-70 z=14 al=qsl5 set="QSL cards" nm="QSL card 5"
 prop qsl1 on.set=give||TitaniumIngot*1;CopperIngot*2\nmessage||All five QSL cards: ships from a dozen seas once answered this tower.

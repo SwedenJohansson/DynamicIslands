@@ -261,8 +261,12 @@ call hw_zone x=-88 z=2 al=cavez id=smugglerscave r=4 msg="A cave in a rock out o
 # Toll tokens: five of the mayor's brass toll tokens, dropped round the island (a set)
 call rr_piece x=-90 z=-6 al=toll1 set="Toll tokens" nm="Toll token 1"
 call rr_piece x=-40 z=60 al=toll2 set="Toll tokens" nm="Toll token 2"
+# (item 636: a level spot, the piece lay half in the slope)
+brush flatten at 20 40 r=2.4 s=40 frames=300
 call rr_piece x=20 z=40 al=toll3 set="Toll tokens" nm="Toll token 3"
 call rr_piece x=50 z=-10 al=toll4 set="Toll tokens" nm="Toll token 4"
+# (item 636: a level spot, the piece lay half in the slope)
+brush flatten at -70 -30 r=2.4 s=40 frames=300
 call rr_piece x=-70 z=-30 al=toll5 set="Toll tokens" nm="Toll token 5"
 prop toll1 on.set=give||TitaniumIngot*1;CopperIngot*2\nmessage||All five toll tokens: the mayor's brass, back where it came from - yours.
 # The drovers' lanterns by their camp: all three lit shows the drovers' tin

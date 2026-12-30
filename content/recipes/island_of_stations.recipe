@@ -425,6 +425,8 @@ call hw_machine x=-51 z=-69 yaw=-45 al=is_machine nm="Broadcast desk" obj=TP_Coo
 call hw_note x=-53.6 z=-67.8 yaw=-25 al=is_hint
 call ss_piece x=71 z=47 al=is_piece1 set="Initiative badges"
 call ss_piece x=-55 z=65 al=is_piece2 set="Initiative badges"
+# (item 636: a level spot, the piece lay half in the slope)
+brush flatten at 56 -64 r=2.4 s=40 frames=300
 call ss_piece x=56 z=-64 al=is_piece3 set="Initiative badges"
 call ss_piece x=-22 z=2 al=is_piece4 set="Initiative badges"
 call ss_piece x=11 z=74 al=is_piece5 set="Initiative badges"
