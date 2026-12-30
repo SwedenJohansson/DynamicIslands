@@ -350,7 +350,7 @@ call r2_piece x=12 z=-72 al=hh_piece3 set="Net floats"
 call r2_piece x=30 z=56 al=hh_piece4 set="Net floats"
 call r2_piece x=-30 z=58 al=hh_piece5 set="Net floats"
 prop hh_piece1 on.set=show|hh_setchest\nmessage||All five net floats found.
-call r2_hidden x=71 z=39 al=hh_setchest kind=Loot_Chest
+call r2_hidden x=69.3 z=34.5 al=hh_setchest kind=Loot_Chest
 call treasure x=58 z=-30 r=5 n=1 seed=26978 kind=0
 prop treasure26978 treasure.loot=CopperOre*2;MetalOre*2;TradeToken*1
 call ar_plants_hill x=84 z=-4 r=18 seed=26991

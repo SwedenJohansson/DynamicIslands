@@ -234,8 +234,8 @@ place Loot_ChestSmall lulocker at -5.25 -65.25 h=35.2 drop yaw=180
 place Note_Paper lusumnote at -5.25 -66.75 h=35.08 drop yaw=20
 place Zone_Trigger lusummit at -6 -66 h=35.98
 # (item 636: a level spot on the slope for the chest)
-brush flatten at -18.1 -66 r=1.4 s=40 frames=240
-place Loot_ChestSmall luledge at -18.1 -66 ground sit yaw=40
+brush flatten at -18.1 -66 r=2.4 s=40 frames=300
+place Loot_ChestSmall luledge at -18.1 -66 y=0 yaw=40
 place SmallRock_02 - at -1 -64 ground sit scale=0.5
 call treasure x=-3.5 z=-64 r=12 n=1 seed=24511
 prop treasure24511 treasure.loot=MetalIngot*2;CopperIngot*2;Bolt*2
