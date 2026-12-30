@@ -44,14 +44,15 @@ place Zone_Trigger landing at 0 -33 h=1.8
 # ===== The keeper's hut: his note on the board by the door, a table with the second log page ==========================
 place Balboa_Shack keepershut at -10 6 h=2.65
 place Note_Sign keepersnote at -5 1 ground sit yaw=180
-place Placeable_Table_Basic - at -4 9 ground sit yaw=90
-place Note_Paper letter at -4 9 h=4.1 drop yaw=25
-place Placeable_Lantern_Metal - at -4 9.6 h=4.1 drop
+# (on the hut's own floor, 0.66 over its foot: on the ground the table stood in the floor and through the wall)
+place Placeable_Table_Basic - at -5.4 8.4 h=3.31 yaw=90
+place Note_Paper letter at -5.4 8.4 h=4.4 drop yaw=25
+place Placeable_Lantern_Metal - at -4.8 8.5 h=4.4 drop
 place campfire_1 - at -6 -2.5 ground
 place Firewood_1 - at -7.6 -3.4 ground sit yaw=80
 place Bench_01 - at -6 -0.6 ground sit yaw=0
-place Crate_Big_01 - at -14.6 3 ground sit yaw=10
-place Loot_Barrel hutbarrel at -14.4 8.4 ground sit
+place Crate_Big_01 - at -16 3 ground sit yaw=80
+place Loot_Barrel hutbarrel at -15.6 8.4 ground sit
 
 # ===== The strongbox shed: four walls with a door, the keypad by the door inside, the strongbox (shown by the code) ====
 push at 5 2 h=3

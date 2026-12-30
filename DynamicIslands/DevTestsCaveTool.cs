@@ -1290,6 +1290,40 @@ namespace DynamicIslands
 			else if (lookBad == 0) Log("PASS: mouth frames " + frames.Count + ", no ground standing inside the ring (" + bad + " ray(s)), their pieces' rock flat and rock all over");
 		}
 
+		[ConsoleCommand(name: "CIDenHoles", docs: "Dev, in a world: every loaded lone den's mouth looked at straight on and from 35 degrees to both sides, 0.25 m apart: no look may go into the hill beside or over the arch (CaveMouthCover lays rock there). Says how many did before the cover.")]
+		public static void DenHolesCommand(string[] args)
+		{
+			int dens = 0, bad = 0, before = 0;
+			foreach (CaveMountain hill in UnityEngine.Object.FindObjectsOfType<CaveMountain>())
+			{
+				if (hill.Skin == null) continue;
+				IslandWorldState.Entry e = IslandWorldState.Islands.FirstOrDefault(x => x.Root != null && hill.transform.IsChildOf(x.Root.transform));
+				foreach (Transform den in hill.GetComponentsInChildren<Transform>().Where(t => t.Find(CaveTool.PlugName) != null && t.Find(CaveTool.PlugName).Find(CaveTool.PlugOutName) != null).ToArray())
+				{
+					dens++;
+					CaveMouthCover.KeepMap = true; CaveMouthCover.LastMap = null;
+					int faces = CaveMouthCover.Build(den.gameObject, hill.Skin);
+					CaveMouthCover.KeepMap = false;
+					if (CaveMouthCover.LastMap != null) File.WriteAllText(Path.Combine(DynamicIslands.assetpath, "denmap_" + (e != null ? e.HostName : "x") + "_" + dens + ".txt"), CaveMouthCover.LastMap);
+					Log("  cover laid anew: " + faces + " faces, " + CaveMouthCover.HolesSeen + " looks into the hill, " + CaveMouthCover.GapsSeen + " steps and gaps");
+					string said = "";
+					int all = 0;
+					foreach (float turn in new[] { 0f, -35f, 35f })
+					{
+						int looks; Vector3 at, was;
+						int b = CaveMouthCover.Holes(den.gameObject, hill.Skin, turn, false, out looks, out was), n = CaveMouthCover.Holes(den.gameObject, hill.Skin, turn, true, out looks, out at);
+						said += (said == "" ? "" : ", ") + turn.ToString("0") + " deg " + b + " -> " + n + " of " + looks + (n > 0 ? " (at " + at.ToString("0.0") + ")" : "");
+						all += Mathf.Max(0, n); before += Mathf.Max(0, b);
+						if (n > (turn == 0f ? 0 : 6)) bad++;
+					}
+					Log("  den at " + den.position.ToString("0") + ": looks into the hill " + said);
+				}
+			}
+			if (dens == 0) Fail("den holes: no walled lone den here");
+			else if (bad > 0) Fail("den holes: " + bad + " look(s) of " + dens + " den(s) still go into the hill (" + before + " before the cover)");
+			else Log("PASS: den holes: none by " + dens + " den mouth(s) (" + before + " before the cover)");
+		}
+
 		[ConsoleCommand(name: "CIDenWallLook", docs: "Dev, in a world: each lone den wall's outside drawn as the hill (CaveTool.WallLikeHill) on a loaded island, pictured from 8 m or more out in front of the den (shot_denlook_<n>.png): the pixels it draws (seen changing when it is hidden) against the hill's skin round them (rays meet the skin first, within 8 px) - mean brightness within 14 (of 255) and at most 30% of its pixels darker than the skin's darkest tenth: a dark panel with two spikes round Gravewell Shaft's den mouth while CIDenWalls and CIDenWallSlope passed, 11-21 cv40. CIDenWallLook <island>")]
 		public static void DenWallLookCommand(string[] args)
 		{

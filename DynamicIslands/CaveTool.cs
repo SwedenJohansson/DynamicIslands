@@ -736,7 +736,7 @@ namespace DynamicIslands.Editor
 			return bestErr < 0.02f ? best : -1;
 		}
 
-		static Vector2 SkinSideUv(int k, Vector3 p) => (k == 1 ? new Vector2(p.x, p.z) : k == 0 ? new Vector2(p.z, p.y) : new Vector2(p.x, p.y)) / 14f;
+		internal static Vector2 SkinSideUv(int k, Vector3 p) => (k == 1 ? new Vector2(p.x, p.z) : k == 0 ? new Vector2(p.z, p.y) : new Vector2(p.x, p.y)) / 14f;
 		/// <summary>Over how far from the arch's rim (m, across the wall) the wall's points come onto the skin's surface (WallLikeHill).</summary>
 		const float WallFlushFade = 1.2f;
 		/// <summary>How far from the arch's rim (m) the wall's outside stays exactly where it was, to meet the way in's sleeve (WallLikeHill).</summary>
@@ -1099,6 +1099,8 @@ namespace DynamicIslands.Editor
 				for (int i = 0; i < sr.sharedMaterials.Length; i++)
 					sr.SetPropertyBlock(i < CaveVeil.Dark.Length ? Darker(sr, skin.sharedMaterial, CaveVeil.Dark[i]) : block, i);
 			}
+			// (12-30: and rock over the gaps left between the wall and the hill's edge - you looked into the hill through them)
+			DynamicIslands.instance.StartCoroutine(CaveMouthCover.BuildLater(den, skin));
 			CaveLit.Mark(den);
 			Debug.Log("[CUSTOM ISLANDS] Den's wall outside drawn as the hill: " + skin.sharedMaterial.name + ", its faces turned " + WallTiltSeen.ToString("0") + " deg up the hill's slope");
 			return true;
@@ -2196,6 +2198,47 @@ namespace DynamicIslands.Editor
 			}
 		}
 
+		/// <summary>A lone den's way in in its wall's own space: the arch's middle and half sizes, a superellipse of WayInPower.</summary>
+		internal static Vector2 WayInMiddle { get { return new Vector2(RoomMouth.x, RoomMouth.y + (HoleUp - HoleBelow) * 0.5f); } }
+		internal static Vector2 WayInHalf { get { return new Vector2(HoleHalf * 1.2f, (HoleUp + HoleBelow) * 0.5f * 1.15f); } }
+		const float WayInPower = 2.2f;
+		/// <summary>The wall's plane (its own z) where it is drawn.</summary>
+		internal const float WallPlane = 15.99f - 2f + PlugForward;
+
+		static float WayInNoise(float dx, float dy)
+		{
+			float ang = Mathf.Atan2(dy, dx);
+			// (and a finer, ragged edge on it, so its sides aren't smooth curves - the oldmine wall's ragged arch, 11-06 merge; round
+			// the angle's circle, no seam at its left)
+			return 1f + 0.1f * Mathf.PerlinNoise(1.3f * Mathf.Cos(ang) + 7.7f, 1.3f * Mathf.Sin(ang) + 2.9f)
+				+ 0.03f * Mathf.PerlinNoise(2.7f * Mathf.Cos(ang) + 23.1f, 2.7f * Mathf.Sin(ang) + 14.3f);
+		}
+
+		/// <summary>How far out of the arch a point of the wall's plane is: 1 on its edge, under 1 in the way in.</summary>
+		internal static float WayInQ(float px, float py)
+		{
+			Vector2 m = WayInMiddle, half = WayInHalf;
+			float dx = px - m.x, dy = py - m.y, s = WayInNoise(dx, dy);
+			return Mathf.Pow(Mathf.Pow(Mathf.Abs(dx) / (half.x * s), WayInPower) + Mathf.Pow(Mathf.Abs(dy) / (half.y * s), WayInPower), 1f / WayInPower);
+		}
+
+		/// <summary>The hill's skin's texture offset for each side it is mapped from (SkinSide), from its own triangles.</summary>
+		internal static Vector2[] SkinUvOffsets(Mesh m)
+		{
+			var off = new Vector2[3];
+			if (m == null || !m.isReadable) return off;
+			Vector3[] v = m.vertices; Vector2[] u = m.uv; int[] t = m.triangles;
+			if (u.Length != v.Length) return off;
+			var have = new bool[3];
+			for (int i = 0; i + 2 < t.Length && !(have[0] && have[1] && have[2]); i += 3)
+			{
+				Vector2 o;
+				int side = SkinSide(v[t[i]], v[t[i + 1]], v[t[i + 2]], u[t[i]], u[t[i + 1]], u[t[i + 2]], out o);
+				if (side >= 0 && !have[side]) { have[side] = true; off[side] = o; }
+			}
+			return off;
+		}
+
 		public static void PlugOpening(GameObject den, float size = 1f)
 		{
 			if (den == null) return;
@@ -2252,22 +2295,11 @@ namespace DynamicIslands.Editor
 			// flat panel read as a texture board stuck on the hill, Shelter Atoll's ammo cave from the sea, 11-06 review. The
 			// arch is a superellipse a bit wider than the passage, its edge pushed out by noise round it, so the passage stays clear)
 			// (11-08 user: Raft's own notched den rim showed round the arch - the arch now tighter, so the wall's rock covers it)
-			float hcx = mx, hcy = (hy0 + hy1) * 0.5f, ha = HoleHalf * 1.2f, hb = (hy1 - hy0) * 0.5f * 1.15f;
-			const float hp = 2.2f;
-			Func<float, float, float> archNoise = (dx, dy) =>
-			{
-				float ang = Mathf.Atan2(dy, dx);
-				// (and a finer, ragged edge on it, so its sides aren't smooth curves - the oldmine wall's ragged arch, 11-06 merge; round
-				// the angle's circle, no seam at its left)
-				return 1f + 0.1f * Mathf.PerlinNoise(1.3f * Mathf.Cos(ang) + 7.7f, 1.3f * Mathf.Sin(ang) + 2.9f)
-					+ 0.03f * Mathf.PerlinNoise(2.7f * Mathf.Cos(ang) + 23.1f, 2.7f * Mathf.Sin(ang) + 14.3f);
-			};
+			float hcx = WayInMiddle.x, hcy = WayInMiddle.y, ha = WayInHalf.x, hb = WayInHalf.y;
+			const float hp = WayInPower;
+			Func<float, float, float> archNoise = WayInNoise;
 			// (how far out of the arch a point is: 1 on its edge, under 1 inside)
-			Func<float, float, float> archQ = (px, py) =>
-			{
-				float dx = px - hcx, dy = py - hcy, s = archNoise(dx, dy);
-				return Mathf.Pow(Mathf.Pow(Mathf.Abs(dx) / (ha * s), hp) + Mathf.Pow(Mathf.Abs(dy) / (hb * s), hp), 1f / hp);
-			};
+			Func<float, float, float> archQ = WayInQ;
 			// (rock relief: a flat board with the den's texture at 20 m drew as a smooth marbled blue-white sheet beside
 			// The Abyss's acid path, 11-05. Each corner is pushed in or out by coarse noise, so the wall reads as rock. And
 			// the wall leans back into the den round the way in (PlugFunnel): a funnel of rock, as a dug tunnel's mouth, its

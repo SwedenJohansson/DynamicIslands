@@ -8,8 +8,8 @@
 # Scutes" (14 steps, four trials of four kinds).
 #
 # Built by the recipe player (CIRecipe shellback) through the editor's own operations. Points: the plain round the dome
-# at about 3 m; the tail beach on the south at 0 -82; the Sea shrine at -64 -62 (on the shore), its cave (Balboa's bear
-# cave, scale 0.6) on the sea floor at -88 -86, its floor -11 m, its mouth to the north-east at about -81 -79; the Wing
+# at about 3 m; the tail beach on the south at 0 -82; the Sea shrine at -64 -62 (on the shore), its cave (dug in
+# under the shore rocks: its mouth on the sea floor at -79 -77, its chamber at -68 -66, floor about -10.5 m); the Wing
 # shrine at -50 50 (2.6 m); the pass over the neck ridge - a ramp from -9 47 (3.5 m) up to 9 50 (10.5 m), the ridge top
 # to 16 50, a ramp down to 31 44 (3.3 m); the ridge path north from 13 52 to the head's terrace at 13 76 (10.5 m), the
 # temple's court x 8.5..17.5, z 72.5..81.5, its gate on the south side at 13 72.5, the altar at 13 69.5; the Sky shrine's
@@ -41,7 +41,6 @@ brush flatten from 56 42.5 to 60 42.5 r=2.2 s=20 frames=100 h=14.5
 brush flatten from 56 38.5 to 60 38.5 r=2.2 s=20 frames=100 h=8
 call dabs 22 -68 2.7 40 -57 10.9 n=14
 brush flatten at 62 -50 r=8 s=20 frames=60 h=10.9
-brush flatten at -88 -86 r=12 s=20 frames=80 h=-11.4
 brush rock at 58 44 r=6 s=20 frames=30
 brush flatten at -64 -62 r=3.5 s=20 frames=60 h=1.2
 brush flatten at -50 50 r=7.5 s=20 frames=60 h=2.6
@@ -83,11 +82,15 @@ place Block_Pillar_Wood - at 1.5 1.5 y=0
 roof 1 1 at 0 0 y=0
 pop
 place Zone_Trigger diveshrine at -64 -62 h=2
-place BalboaCave_Bear seacavehill at -88 -86 h=-8.27 yaw=45 scale=0.6
-place Loot_ChestSmall seachest at -92.2 -90.2 h=-10.9 yaw=45
-place Zone_Trigger seaair at -91.4 -89.4 h=-7.2
-place Zone_Atmosphere seabubbles at -91.4 -89.4 h=-7.2
-place Zone_Atmosphere seacave at -89 -87 h=-8
+# (12-30: a tunnel dug in under the shore rocks and down to a chamber; before it Balboa's bear den stood in a pit of the sea
+# floor, its hill ending 5 m over the floor)
+clear at -79 -77 r=5
+dig -79,-77 -70.5,-68.5 r=1.9 slope=-22 as=seacavehill
+dig -70.5,-68.5 -66.3,-64.3 r=3.5 as=seacaveroom
+place Loot_ChestSmall seachest at -67.6 -65.6 h=-9 drop yaw=225
+place Zone_Trigger seaair at -69 -67 h=-8.4
+place Zone_Atmosphere seabubbles at -69 -67 h=-8.4
+place Zone_Atmosphere seacave at -70.5 -68.5 h=-9
 
 # ===== The Wing shrine on the north-west plain: a thatched hut in a pen of planks, the keepers' net basket by the gate,
 # the keeper-box on the hut's step; the sacred hens loose in the trees round it ===========================================
@@ -268,7 +271,7 @@ prop seacave atmo.fog=#0e3a30
 prop seacave atmo.fogAmount=0.45
 prop seacave atmo.light=#3a9a80
 prop seacave atmo.lightAmount=0.35
-prop seacave zone.radius=12
+prop seacave zone.radius=7
 prop climbshrine zone.id=climbshrine
 prop climbshrine zone.radius=6
 prop climbshrine zone.message=The Sky shrine: two posts at the foot of a needle of rock, ladders going up and up.

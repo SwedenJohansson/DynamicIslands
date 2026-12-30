@@ -45,7 +45,7 @@ place Pickup_Landmark_WatermelonLandmark - at $fx 23 ground
 place Pickup_Landmark_BerryBush - at {$fx+2} 26 ground
 next
 place Placeable_Scarecrow - at -20 21.5 ground yaw=180
-place Placeable_Scarecrow - at -16 25 ground yaw=150
+place Placeable_Scarecrow - at -16 20.5 ground yaw=150
 place Placeable_Scarecrow - at -24 24.5 ground yaw=200
 place RT_WindMill - at 20 16 ground sit yaw=200
 place "Box Small" millbox at 18.5 18 ground sit yaw=10

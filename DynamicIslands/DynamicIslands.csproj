@@ -99,6 +99,7 @@
     <Compile Include="CaveGround.cs" />
     <Compile Include="CaveMountain.cs" />
     <Compile Include="CaveTool.cs" />
+    <Compile Include="CaveMouthCover.cs" />
     <Compile Include="RockNets.cs" />
     <Compile Include="CustomIslandSpawner.cs" />
     <Compile Include="DigTunnel.cs" />

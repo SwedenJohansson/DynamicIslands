@@ -531,6 +531,8 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Fix: thrown about on an island far from the raft.** Now and then Raft still counted a player on an island as standing on the raft.
   With the raft adrift far away, every sway of it lifted the player or dropped them through the ground, most often seen by the second
   player. A player well away from the raft is now never tied to it.
+- **Bear caves close up with their hill** (players): the torn edges above a cave's mouth and the dark gaps and steps beside it, between the cave and the hill
+  over it, are laid over with the hill's own rock. It happens in the game, so islands made earlier have it too.
 
 ## 3.6.5 - 2026-12-14
 
