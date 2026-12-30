@@ -234,6 +234,8 @@ prop quarrydigger tint.color=#8a7a50
 prop quarrydigger tint.amount=0.4
 place Loot_Crate quarrycrate at 31.5 48 ground sit yaw=60
 call fz_zone x=26 z=47 al=quarryzone id=quarry r=6 msg="Orrin's quarry. The excavator stopped mid-bite; his boot prints go on up the ridge."
+# (item 636: the ridge's top level enough for the cairn, its chest and the letter - they lay half in the slope)
+brush flatten at 36.3 60 r=3.5 s=30 frames=300
 call fz_cairn x=36 z=60 al=rimtower chest=rimcache zal=rimzone zid=rim_top msg="The rim of the quarry ridge, and Orrin's cairn. Far off on the white: a ship's bow on a ridge of ice. Orrin watched her from here."
 place Note_Paper wardenletter at 35.4 61.2 ground y=0.05 drop yaw=40
 # the bear cave (N): its mouth south to the camp, Orrin's trail mark inside, a brown bear in it

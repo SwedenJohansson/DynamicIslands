@@ -44,5 +44,5 @@ expect unhurt
 # back in by the mouth to the room, then out the descent again
 walk -31 27.5 to -29 27 to -22 26.7 to -15.8 26.1 to -14.1 14 to -14 -1.5 to -19.5 1.8 to -21 6
 # (11-11 w02fix: along the descent's middle round its corner at -14,-3 - cut short at -16.5,-0.8 it stuck on the wall)
-walk -21 6 to -20.5 2.5 to -17.2 -0.3 to -14.4 -2.6 to -14 0 to -14 4 to -14.1 14 to -15.8 26.1 to -22 26.7 to -29 27 to -31 27.5 below=20
+walk -21 6 to -19.5 1.8 to -17 0.2 to -14 -1.5 to -14 1.5 to -14 4 to -14.1 14 to -15.8 26.1 to -22 26.7 to -29 27 to -31 27.5 below=20
 expect unhurt

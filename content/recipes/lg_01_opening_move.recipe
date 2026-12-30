@@ -1182,7 +1182,7 @@ place Loot_Chest knightbox at 27 47 ground yaw=225 sit
 loot knightbox Feather*6;Arrow_Metal*6;HealingSalve*2;Scrap*4;TradeToken*2
 prop knightbox note.title=The Knight's Square
 prop knightbox loot.refill=0
-place Note_Sign knightsign at 15 30 ground yaw=228 sit
+place Note_Sign knightsign at 15.8 28.2 y=0 yaw=228
 note knightsign One Knight Too Many | I sent for four horses, to be the knights on the big board. Five came off the boat.\n\nThe fifth is black, and wears armour nobody gave him. When he LEAPS he comes down on the spot you stood on. So don't be there.\n\nYou needn't play it. The way up is behind you. - B.Q.
 # --- end monsters ---
 # --- the golden key (dice.py) ---
@@ -1228,7 +1228,7 @@ prop gdiep on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||e
 story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Drowned Gambit hides one.|of=14
 # --- end golden key ---
 # --- rare ores (ores.py) ---
-scatter "Pickup_Landmark_Iron 1" 1 at 0 0 r=120 seed=7610 wet deep=14 free=2 as=orelump1
+scatter "Pickup_Landmark_Iron 1" 1 at 0 0 r=120 seed=7610 wet deep=14 free=2 gap=1.8 as=orelump1
 prop orelump1 ore=nowhere
 # --- end rare ores ---
 # --- the new animals (pets.py) ---
