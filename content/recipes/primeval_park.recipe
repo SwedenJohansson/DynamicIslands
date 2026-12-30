@@ -225,8 +225,8 @@ place VG_ControlBoard - at 3 12.1 y=0 sit scale=0.5 yaw=180
 place TP_Selene_ComputerRoom_Server01 - at 5.1 6.5 y=0 sit yaw=270
 place Placeable_Table_Basic - at 1.5 7 y=0 sit
 place Note_Papers engreport at 1.5 7 y=2 drop yaw=15
-place RadiationMap_Off mapoff at 0.1 9 y=1.6
-place RadiationMap_On mapon at 0.1 9 y=1.6
+place RadiationMap_Off mapoff at 0.1 9 y=1.6 yaw=180
+place RadiationMap_On mapon at 0.1 9 y=1.6 yaw=180
 place Stairwell_CeilingLamp parklights at 3 9 y=2.98
 place Stairwell_CeilingLamp parklights at -3 0 y=2.98
 pop

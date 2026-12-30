@@ -6020,10 +6020,11 @@ place Loot_Box q_workbox at -40.2 2.2 y=16.65 yaw=90
 note q_workbox Workshop Bin | OFFCUTS. For the next game. There is always a next game.
 loot q_workbox MetalIngot*3;CopperIngot*2;Hinge*2;Bolt*3;Plank*4
 prop q_workbox loot.refill=0
-place TangaroaKitchen_BenchCabinet1_Openable q_kit0 at -37.75 11.7 y=21.15 yaw=0
-place TangaroaKitchen_BenchCabinet1_Openable q_kit1 at -37 11.7 y=21.15 yaw=0
-place TangaroaKitchen_BenchCabinet1_Openable q_kit2 at -36.25 11.7 y=21.15 yaw=0
-place TangaroaKitchen_BenchCabinet1_Openable q_kit3 at -35.5 11.7 y=21.15 yaw=0
+place TangaroaKitchen_Bench4 q_kit0 at -38.5 10.943 y=21.15 yaw=180
+place TangaroaKitchen_BenchCabinet1 q_kit1 at -38.5 10.943 y=21.15 yaw=180
+place TangaroaKitchen_BenchDrawers q_kit2 at -37.75 10.943 y=21.15 yaw=180
+place TangaroaKitchen_BenchCabinet2 q_kit3 at -37 10.943 y=21.15 yaw=180
+place TangaroaKitchen_BenchFrontBlank q_kit4 at -36.25 10.943 y=21.15 yaw=180
 call lg_box x=-33.5 y=21.54 z=6 w=3 h=0.78 d=2 al=tdesk
 place Armchair_01 q_cchair0 at -33.5 4.2 y=21.15 yaw=180
 place Armchair_01 q_cchair1 at -33.5 7.8 y=21.15 yaw=0

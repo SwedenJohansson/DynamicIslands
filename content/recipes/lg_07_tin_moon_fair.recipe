@@ -2617,9 +2617,11 @@ prop officedrawer loot.refill=0
 place BedDouble tbed at -33.5 11.7 y=12.15 yaw=0
 place Bedsidetable_01 tbside at -31.4 11.3 y=12.15 yaw=0
 place Sofa_01 tsofa at -41.7 4.6 y=12.15 yaw=270
-place TangaroaKitchen_BenchCabinet1_Openable tkit0 at -37.75 11.7 y=12.15 yaw=0
-place TangaroaKitchen_BenchCabinet1_Openable tkit1 at -37 11.7 y=12.15 yaw=0
-place TangaroaKitchen_BenchCabinet1_Openable tkit2 at -36.25 11.7 y=12.15 yaw=0
+place TangaroaKitchen_Bench4 tkit0 at -38.5 10.943 y=12.15 yaw=180
+place TangaroaKitchen_BenchCabinet1 tkit1 at -38.5 10.943 y=12.15 yaw=180
+place TangaroaKitchen_BenchDrawers tkit2 at -37.75 10.943 y=12.15 yaw=180
+place TangaroaKitchen_BenchCabinet2 tkit3 at -37 10.943 y=12.15 yaw=180
+place TangaroaKitchen_BenchFrontBlank tkit4 at -36.25 10.943 y=12.15 yaw=180
 place Drawer_01 homedrawer at -30.3 7 y=12.15 yaw=90
 note homedrawer The Butler\'s Note | The Home of Tomorrow cooks for you, cleans for you and sings you to sleep.\n\nIt does none of those things at the moment. The butler has gone to watch the race.\nThere is a little something in the drawer for the visitor.\n\n- The Butler (out)
 loot homedrawer Watermelon*1;Banana*2;HealingSalve*1
@@ -3152,10 +3154,10 @@ push at 0 0 h=0
 place "Pickup_Landmark_Scrap 3_Land" - at -33.5 10.7 y=7.95 drop yaw=65
 pop
 push at 0 0 h=0
-place "Pickup_Landmark_Scrap 3_Land" - at -38.2 10.7 y=12.45 drop yaw=141
+place Pickup_Landmark_Plastic3_Land - at -38.2 9.9 y=12.45 drop yaw=125
 pop
 push at 0 0 h=0
-place "Pickup_Landmark_Scrap 2_Land" - at -37.0 10.6 y=12.45 drop yaw=194
+place "Pickup_Landmark_Scrap 1_Land" - at -36.8 9.7 y=12.45 drop yaw=27
 pop
 push at 0 0 h=0
 place Pickup_Landmark_Plank_Land - at -32.2 6.8 y=12.45 drop yaw=242

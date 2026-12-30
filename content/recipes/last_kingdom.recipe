@@ -54,6 +54,10 @@ brush flatten at -63 -14 r=4 s=20 frames=200 h=2
 brush flatten from -40 -50 to -16 -50 r=12 s=20 frames=400 h=40
 brush flatten at -43 -40 r=6 s=20 frames=300 h=40
 brush flatten at -43 -60 r=6 s=20 frames=300 h=40
+# (12-30: the hill off the kitchens' south side - it buried both rooms' walls there whole, so they were left out)
+brush flatten from -36 -61.5 to -27 -61.5 r=3 s=20 frames=300 h=40
+brush flatten from -29 -61.5 to -19 -61.5 r=3 s=20 frames=300 h=40
+brush flatten at -20 -59.5 r=3 s=20 frames=200 h=40
 brush flatten from -33 -42 to -33 -45 r=4 s=20 frames=300 h=35
 # (the vault's north corners: the pit above misses them and the hill came through its walls)
 brush flatten at -35 -39 r=2 s=20 frames=300 h=35
@@ -148,8 +152,8 @@ pop
 push at -4 168 h=2.05
 call rt_storey f1=RT_WallDoor1 r1=none r2=none r3=none
 place RT_Floor - at 0 4.5 y=3
-place Crate_Big_01 - at -5 3 sit
-place Crate_Big_01 - at -5 1.4 sit yaw=10
+place Crate_Big_01 - at -4.65 3 sit
+place Crate_Big_01 - at -4.6 1.4 sit yaw=10
 place Loot_Barrel warehousebarrel at -1 3.5 sit
 place Zone_Trigger warehouse at -3 0 y=1.5
 place Creature_Rat_Tangaroa warehouserats at -3 1 y=0.2
@@ -160,7 +164,7 @@ place RT_Floor - at 0 4.5 y=3
 place Crate_Small_02 - at -2 3.5 sit
 place Pallet - at -4 3.3 sit
 pop
-place Well - at 18 146 ground sit
+place Well - at 18 143.3 ground sit
 place VP_Wagon02 - at 13.85 165 ground sit yaw=30
 
 # --- The toll bridge over the river west of the town: planks on posts with rails, the toll gate at its town end (a hinged
@@ -345,6 +349,11 @@ call rt_storey b1=RT_WallDoor1 r1=none r2=none r3=none
 place RT_Floor - at 0 4.5 y=3
 place TangaroaKitchen_StoveOven - at -5 0 sit yaw=90
 place TangaroaKitchen_Bench4 - at -2 0.5 sit
+place TangaroaKitchen_BenchCabinet1 - at -2 0.5 sit
+place TangaroaKitchen_BenchDrawers - at -2.75 0.5 sit
+place TangaroaKitchen_BenchCabinet2 - at -3.5 0.5 sit
+place TangaroaKitchen_BenchFrontBlank - at -4.25 0.5 sit
+place TangaroaKitchen_BenchFrontBlank - at -4.768 0.04 sit yaw=180
 place "Box Small" pantrybox at -5.3 3.5 sit yaw=20
 place Zone_Trigger kitchens at -3 0 y=1.5
 place Creature_Rat kitchenrats at -2.5 1 y=0.2

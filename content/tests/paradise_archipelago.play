@@ -43,7 +43,7 @@ open Marina floor barrel
 # Chapter 2 - over the boardwalk to the hotel key; up to the hotel; the roaches in its kitchen; room 304; the service box
 walk -52 -63 to -49 -57.5 to -46 -52.5 h=2.45
 walk -44.95 -52.16 to -32.3 -42.8 to -19.64 -33.41 h=2.6
-walk -19.6 -33.4 to -8 -26 to 4 -16 to 16.5 -12 h=6
+walk -19.6 -33.4 to -8 -26 to 3.5 -16 to 5.5 -11.8 to 16.5 -11.8 h=6
 walk 17.1 -12.5 to 16.5 -15 to 12 -15 h=6.1 below=8
 zone hotel
 expect step 6

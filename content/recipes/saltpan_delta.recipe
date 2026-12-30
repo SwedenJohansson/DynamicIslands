@@ -100,7 +100,7 @@ place Block_Roof_Straight_Wood - at 0.75 0 y=2.55 yaw=180
 place Block_Roof_Straight_Wood - at 2.25 0 y=2.55 yaw=180
 place Block_Roof_Straight_Wood - at 0.75 3 y=2.55
 place Block_Roof_Straight_Wood - at 2.25 3 y=2.55
-place Crate_Big_01 - at 1 2.4 y=0.2 sit
+place Crate_Big_01 - at 1.42 2.4 y=0.2 sit
 place "Box Small" storebox at 0.7 0.7 y=0.2 sit yaw=20
 pop
 place Zone_Trigger saltstore at -37.5 3.5 h=2.5

@@ -138,6 +138,15 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Clearer story cards** (island makers): in a world plan, a later card of the Main story line now says that its island waits for the
   one before it, instead of "at once, as soon as a new world begins".
 - **Fixed: The Iron Graveyard's crane note and the Wreckers' chest can be reached** - the ladder now goes all the way up to the crane's deck, and the ring of stakes has a way in. (players)
+- **Fixed: furniture you could look straight through from behind** (players and builders): Raft's shop counters, kitchen
+  benches, whiteboards, signs, control desks, a stage and some 60 more pieces have no back, because they were made to stand
+  against a wall. Standing free on an island they now have one, on your own islands too.
+  Raft's kitchen stove has sides and the windmill's foot a back plate.
+- **Fixed: furniture in the wrong place on ten islands** (players): on Overpass Shoal, Steamvent Harbour, Hookline Stack and
+  Rookery Stacks it stood beside its room, on Paradise Archipelago, The Last Kingdom, Saltpan Delta, The Sunken Liner, The
+  Frontier and Sundown Canyons single pieces went through a wall. Highmoor Lodge's kitchen floor no longer climbs the hill.
+- **Fixed: a hill inside the house** (players): Tangaroa Remade's pump house and The Last Kingdom's kitchens had earth
+  where a wall belongs.
 - **Fixed: caves you could not walk into** (players): before a cave whose floor lies level with the ground outside, the ground
   was dug down so far that the edge of the cave's floor was too steep to climb (the bunker on Geiger Isle).
 - **Fixed: animals walking in the air** (players): over a snowdrift, an ice shore or a low, wide rock they walked on the box

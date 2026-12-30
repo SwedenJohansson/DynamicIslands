@@ -188,6 +188,55 @@ namespace DynamicIslands
 		}
 
 		static IEnumerator ChessLook() { ChessGames.LookNow(); yield return null; yield return null; }
+		static string ChessKeepFile { get { return System.IO.Path.Combine(System.IO.Path.GetDirectoryName(IslandSpawner.PathFor("x")), "ci_chess_keep.txt"); } }
+
+		[ConsoleCommand(name: "CIChessKeep", docs: "Dev, world 'CI ...' (host): a game of chess kept over a real save, quit and load: 'CIChessKeep make' starts one, plays five moves and leaves the table; after saving and loading the world 'CIChessKeep check' sits the two down again.")]
+		public static void ChessKeepCommand(string[] args) { StartTest(ChessKeepRoutine(args != null && args.Length > 0 ? args[0] : "")); }
+
+		static IEnumerator ChessKeepRoutine(string what)
+		{
+			chessWrong.Clear();
+			if (!CvInTestWorld("chess keep") || !Raft_Network.IsHost || what != "make" && what != "check") { Log("FAIL: chess kept: host, in a test world, make or check"); yield break; }
+			yield return EnsureAlive();
+			Network_Player me = RAPI.GetLocalPlayer();
+			ulong my = me.steamID.Id;
+			if (what == "make")
+			{
+				chessPut.Clear();
+				Block board = ChessTable(me, new Vector3(0f, 14f, 0f));
+				Chair mine = board != null ? ChessChair(me, board, "Placeable_Chair_Basic", 0f) : null, theirs = board != null ? ChessChair(me, board, "Placeable_Chair_Basic", 180f) : null;
+				yield return new WaitForSecondsRealtime(0.6f);
+				if (mine == null || theirs == null) { Log("FAIL: chess kept: no table, board or chairs"); yield break; }
+				ChessSitAs(my, mine); yield return ChessLook(); ChessSitAs(ChessGhost, theirs); yield return ChessLook();
+				ChessGames.Table g = ChessGames.MyGame;
+				if (g == null) { ChessGames.Simulated.Clear(); Log("FAIL: chess kept: no game began"); yield break; }
+				yield return ChessMine("e2e4", g); yield return ChessGhostMoves("e7e5", g); yield return ChessMine("g1f3", g); yield return ChessGhostMoves("b8c6", g); yield return ChessMine("f1b5", g);
+				// (nobody presses 'Continue later': both just leave the table)
+				ChessGames.Simulated.Clear(); yield return ChessLook();
+				string moves = string.Join(" ", g.Play.Moves.Select(m => m.ToString()).ToArray());
+				System.IO.File.WriteAllLines(ChessKeepFile, new[] { g.Id, moves, g.White, g.Black });
+				chessPut.Clear(); // (they stay for the save)
+				bool ok = chessWrong.Count == 0 && g.Play.Moves.Count == 5 && !ChessWindow.IsOpen && ChessGames.All.Contains(g);
+				Log((ok ? "PASS" : "FAIL") + ": chess kept: a game of " + g.Play.Moves.Count + " moves (" + moves + "), both left the table, the game stays " + string.Join("; ", chessWrong.ToArray()));
+				yield break;
+			}
+			string[] kept = System.IO.File.ReadAllLines(ChessKeepFile);
+			yield return new WaitForSecondsRealtime(3f);
+			ChessGames.Table k = ChessGames.All.FirstOrDefault(x => x.Id == kept[0]);
+			string now = k != null ? string.Join(" ", k.Play.Moves.Select(m => m.ToString()).ToArray()) : "none";
+			Chair white = k != null && k.WhiteChair != null ? k.WhiteChair.GetComponentInChildren<Chair>(true) : null, black = k != null && k.BlackChair != null ? k.BlackChair.GetComponentInChildren<Chair>(true) : null;
+			ChessBoardBlock on = k != null && k.BoardBlock != null ? k.BoardBlock.GetComponent<ChessBoardBlock>() : null;
+			if (k == null || white == null || black == null || on == null) { Log("FAIL: chess kept: after loading: game " + (k != null) + ", chairs " + (white != null) + " " + (black != null) + ", board " + (on != null)); yield break; }
+			bool stands = now == kept[1] && k.White == kept[2] && k.Black == kept[3] && on.Game == k.Id && on.Moves == 5;
+			// (this time the other one sits down first: the colours stay with the chairs)
+			ChessSitAs(ChessGhost, black); yield return ChessLook(); ChessSitAs(my, white); yield return ChessLook();
+			bool goes = ChessGames.MyGame == k && ChessWindow.IsOpen && ChessWindow.PlaysWhite;
+			yield return ChessGhostMoves("a7a6", k); yield return ChessMine("b5a4", k);
+			bool on7 = k.Play.Moves.Count == 7;
+			ChessGames.Do("later"); yield return ChessLook(); ChessGames.Simulated.Clear();
+			Log((stands && goes && on7 && chessWrong.Count == 0 ? "PASS" : "FAIL") + ": chess kept: after a real save, quit and load: moves " + now + ", on the board " + stands + ", goes on with the same colours " + goes + ", two more moves " + on7 + " " + string.Join("; ", chessWrong.ToArray()));
+		}
+
 		static void ChessSitAs(ulong player, Chair on) { ChessGames.Simulated[player] = new KeyValuePair<Chair, int>(on, 0); }
 		static IEnumerator ChessMine(string move, ChessGames.Table g)
 		{

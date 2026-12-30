@@ -299,7 +299,7 @@ place Block_Wall_Wood - at 4.5 3.75 y=0.1 yaw=90
 call corners w=3 d=3
 roof 3 3 at 0 0 y=0.1
 place "Box Big" farmstore at 2.25 0.8 y=0.1 sit yaw=180
-place Crate_Big_01 - at 0.9 0.9 y=0.1 sit yaw=10
+place Crate_Big_01 - at 1.45 0.9 y=0.1 sit yaw=10
 place Crate_Small_02 - at 3.7 0.8 y=0.1 sit yaw=-20
 place Reef_Barrel5 - at 3.8 3.6 y=0.1 sit
 place Pickup_Landmark_Plank_Land - at 1.2 2.7 y=0.4 drop yaw=145

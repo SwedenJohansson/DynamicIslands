@@ -485,9 +485,9 @@ cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low walls=71,-23,16
 # ground, plants and leaves out of the rooms and off the bridges
 # --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
 # store
-place TP_Shelf01 - at 71.39 -20.44 h=-15.997 sit yaw=270
-place TP_Shelf02 - at 71.39 -24.22 h=-15.997 sit yaw=270
-place TP_Moontown_TarpCrate01 - at 69.27 -22.96 h=-15.997 sit yaw=90
+place TP_Shelf01 - at 71.96 -21.90 h=-15.997 sit yaw=270
+place TP_Shelf02 - at 71.96 -25.68 h=-15.997 sit yaw=270
+place TP_Moontown_TarpCrate01 - at 69.84 -24.42 h=-15.997 sit yaw=90
 # --- end of the furniture
 clearrooms
 save Hookline Stack

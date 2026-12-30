@@ -83,6 +83,10 @@ push at 27 12 h=0.5
 call rt_legs d=12
 call rt_storey l2=RT_WallWindow1 l3=RT_WallWindow1 b1=RT_WallWindow2 b2=RT_WallWindow2
 place TangaroaKitchen_Bench4 - at -5.4 0 sit yaw=90
+place TangaroaKitchen_BenchCabinet1 - at -5.4 0 sit yaw=90
+place TangaroaKitchen_BenchDrawers - at -5.4 0.75 sit yaw=90
+place TangaroaKitchen_BenchCabinet2 - at -5.4 1.5 sit yaw=90
+place TangaroaKitchen_BenchFrontBlank - at -5.4 2.25 sit yaw=90
 # (in the corner, inside the walls: at -1 3.9 its back went 30 cm through the back wall, off the floor, CIGroundIslands)
 place "VG_DecorationPrefabBase_Refrigerator Variant" - at -1.1 4.38 sit
 place Table_Common_01 - at -2.5 -1 sit

@@ -42,9 +42,18 @@ end
 
 # --- Terrain: a pad on the hill's north shelf (3.4 m) for the lodge, its wings and the boiler house, cut into the hill's
 # flank behind them; the west lowland levelled at 4.5 m for the maze; the drive's slope down to the jetty eased -----------
+# (12-30: the wine cellar's cave first - laid after the lodge its hill lifted the kitchen wing's ground up to 1.3 m)
+clear at 15 10 r=3.5 only=(?i)boulder|rock|tree|bush|palm|bamboo
+clear at 30.6 1 r=13 all only=(?i)boulder|tree|bush|palm|bamboo
+call kit_st x=15 z=10 yaw=120 len=7.3 slope=0 end=room size=0.7 hill=1 dirt=2 mush=2 stone=0 vines=0 as=hlcellar
+prop hlcellar cave.rock=plain
+prop hlcellar cave.dome=14
 brush flatten from -9 31 to 12 31 r=5 s=20 frames=80 h=3.4
 brush flatten from -9 26 to 12 26 r=5 s=20 frames=80 h=3.4
 brush flatten from -9 21.5 to 12 21.5 r=4.5 s=20 frames=100 h=3.4
+# (12-30: the drag loses force at its end - the kitchen wing at 4..10 22..27 gets strokes of its own)
+brush flatten at 7 22.5 r=5 s=20 frames=300 h=3.4
+brush flatten at 11 23.5 r=5 s=20 frames=300 h=3.4
 brush flatten from -41 -12 to -11 -12 r=6 s=20 frames=100 h=4.5
 brush flatten from -41 -4 to -11 -4 r=6 s=20 frames=100 h=4.5
 brush flatten from -41 4 to -11 4 r=6 s=20 frames=100 h=4.5
@@ -133,7 +142,7 @@ place "Counter Left" - at 8 3.4 y=0.1 sit
 place "Counter Mid" - at 7 3.4 y=0.1 sit
 place "Counter Right" - at 6 3.4 y=0.1 sit
 place Note_Book ledger at 7 3.75 y=1.35 drop yaw=8 rot=0,0,0
-place "VG_DecorationPrefabBase_Clock Variant" - at 7 5.88 y=1.6 yaw=180
+place "VG_DecorationPrefabBase_Clock Variant" - at 7 5.91 y=1.6 yaw=0
 place Placeable_Rug_Rectangle - at 5.25 1.6 y=0.1 yaw=90
 place Placeable_Lantern_Fireplace - at 3.75 0.45 y=0.1 sit
 place "VG_DecorationPrefabBase_Armchair Variant" - at 2.6 1.8 y=0.1 sit yaw=140
@@ -166,10 +175,15 @@ place Block_Wall_Tier3 - at 6 0.75 y=0.1 yaw=90
 place Block_Wall_Tier3 - at 6 3.75 y=0.1 yaw=90
 call corners w=4 d=3
 roof 4 3 at 0 0 y=0.1 wood
-place TangaroaKitchen_Bench5 - at 4.6 4.4 y=0.1 sit
-place "VG_DecorationPrefabBase_Stove Variant" - at 0.6 3.8 y=0.1 sit yaw=270
+place TangaroaKitchen_Bench5 - at 0.84 3.66 y=0.1 yaw=180
+place TangaroaKitchen_BenchCabinet1 - at 0.84 3.66 y=0.1 yaw=180
+place TangaroaKitchen_BenchDrawers - at 1.59 3.66 y=0.1 yaw=180
+place TangaroaKitchen_BenchCabinet2 - at 2.34 3.66 y=0.1 yaw=180
+place TangaroaKitchen_BenchCabinet1 - at 3.09 3.66 y=0.1 yaw=180
+place TangaroaKitchen_BenchDrawers - at 3.84 3.66 y=0.1 yaw=180
+place "VG_DecorationPrefabBase_Stove Variant" - at 5.4 3.88 y=0.1 yaw=0
 place Placeable_Cupboard_Large pantry at 0.4 1.5 y=0.1 sit yaw=90
-place Note_Papers page4 at 3.2 4.05 y=1.12 drop yaw=15 rot=0,0,0
+place Note_Papers page4 at 3.2 4.05 y=1.3 drop yaw=15 rot=0,0,0
 place Creature_Rat kitchenrats at 3 2 y=0.3
 place "Pickup_Landmark_Scrap 3_Land" - at 2.2 3.1 y=0.4 drop yaw=240
 place Pickup_Landmark_Plank_Land - at 4.6 1.3 y=0.4 drop yaw=5
@@ -340,11 +354,7 @@ call shallows r=60 deep=5
 # dome off the lodge. 11-12 user: mixed cave monsters - a boar has got in among the casks (the lodge already has the maze's
 # polar bear and the kitchen rats). HEIGHTS guessed: the mouth on the natural ground ~4-6 m (the yard is 3.4), so the den
 # floor ~5 m; the boar at 5.3 dropped, the zone 6.5.
-clear at 15 10 r=3.5 only=(?i)boulder|rock|tree|bush|palm|bamboo
-clear at 30.6 1 r=13 all only=(?i)boulder|tree|bush|palm|bamboo
-call kit_st x=15 z=10 yaw=120 len=7.3 slope=0 end=room size=0.7 hill=1 dirt=2 mush=2 stone=0 vines=0 as=hlcellar
-prop hlcellar cave.rock=plain
-prop hlcellar cave.dome=14
+# (12-30: the cave itself is laid before the lodge's pad, see there)
 place Note_Sign hlcellarsign at 7 4 ground yaw=60
 note hlcellarsign WINE CELLAR | Staff only. Mind the step. Keep the door shut - the boar from the woods has been in once already. - the Steward
 # cavecheck inside hlcellarz

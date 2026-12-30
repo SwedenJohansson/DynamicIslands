@@ -86,7 +86,7 @@ namespace DynamicIslands
 			Transform root = playEntry.Root.transform;
 			// (by the object's own name in the world: only a thing with settings has an IslandObjectRef - a plain table has none)
 			string name2 = what.Replace('_', ' ');
-			Func<Transform, bool> named = t => string.Equals(t.name, what, StringComparison.OrdinalIgnoreCase) || string.Equals(t.name, name2, StringComparison.OrdinalIgnoreCase);
+			Func<Transform, bool> named = t => string.Equals(t.name, what, StringComparison.OrdinalIgnoreCase) || string.Equals(t.name.Replace('_', ' '), name2, StringComparison.OrdinalIgnoreCase);
 			List<Transform> all = root.GetComponentsInChildren<Transform>(true).Where(t => named(t) && !named(t.parent) && t.lossyScale.y >= minScale).ToList();
 			foreach (Transform o in all)
 			{

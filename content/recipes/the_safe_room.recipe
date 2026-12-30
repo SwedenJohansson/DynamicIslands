@@ -96,8 +96,13 @@ place "VG_DecorationPrefabBase_FloorLamp Variant" - at -5.5 -3.9 y=0 sit
 place Placeable_TangaroaPlant_4 - at -0.7 -3.8 y=0 sit
 # (the kitchen: the sink bench along the back wall, the stove, the drawer unit with a code part, the fridge, a calendar)
 place TangaroaKitchen_Bench5_Sink - at 2.15 3.67 y=0 sit yaw=180
+place TangaroaKitchen_BenchCabinet1 - at 2.15 3.67 y=0 sit yaw=180
+place TangaroaKitchen_BenchDrawers - at 2.9 3.67 y=0 sit yaw=180
+place TangaroaKitchen_BenchCabinet2 - at 3.65 3.67 y=0 sit yaw=180
+place TangaroaKitchen_BenchCabinet1 - at 4.4 3.67 y=0 sit yaw=180
+place TangaroaKitchen_BenchDrawers - at 5.15 3.67 y=0 sit yaw=180
 place TangaroaKitchen_StoveOven - at 1.35 3.76 y=0 sit yaw=180
-place TangaroaKitchen_BenchDrawers_Openable kitchendrawer at 0.55 3.94 y=0 sit yaw=180
+place Drawer_01 kitchendrawer at 0.83 3.96 y=0 sit yaw=180
 place TangaroaKitchen_Fridge - at 5.4 -3.7 y=0 sit yaw=270
 place Placeable_Calendar - at 4 4.4 y=1.9 yaw=180
 # (the dinner table in the middle of the kitchen, its four chairs)

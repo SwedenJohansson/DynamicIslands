@@ -198,6 +198,8 @@ place QuestItemPickup_Tangaroa_Token - at 36 -4 ground
 place QuestItemPickup_Tangaroa_Token - at 28 -12 ground
 place TangaroaBench - at 40 -9.5 ground yaw=0
 place TangaroaBench - at 30 -9.5 ground yaw=0
+# (12-30: the hill out of the room before it stands - it filled its west half to the ceiling, the west wall left out as buried)
+brush flatten from 20 -4.5 to 20 2.5 r=3.5 s=20 frames=300 h=2
 push at 24 -1 h=2.2
 call rt_storey r2=RT_WallDoor1 r1=RT_WallWindowBroken1 r3=RT_Wall1
 place RT_Floor - at 0 4.5 y=3.05
@@ -509,5 +511,5 @@ place TP_Moontown_Barrel03 - at 21.80 -5.06 h=2.260 sit yaw=0.9
 place TangaroaBucket - at 22.48 3.19 h=2.260 sit yaw=180.9
 place TangaroaBucket - at 23.69 -3.84 h=2.260 sit yaw=270.9
 # --- end of the furniture
-clearrooms max=2.6
+clearrooms max=3.4
 save Tangaroa Remade

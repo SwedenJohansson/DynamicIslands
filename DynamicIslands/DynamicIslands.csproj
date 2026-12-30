@@ -498,6 +498,7 @@
     <Compile Include="DevTestsCaveTool.cs" />
     <Compile Include="DevTestsCaveSeam.cs" />
     <Compile Include="DevTestsBigBoxes.cs" />
+    <Compile Include="DevTestsOpenSides.cs" />
     <Compile Include="DevTestsObjPics.cs" />
     <Compile Include="DevTestsRooms.cs" />
     <Compile Include="DevTestsFurnish.cs" />

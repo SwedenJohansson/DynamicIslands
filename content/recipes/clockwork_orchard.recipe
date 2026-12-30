@@ -99,7 +99,7 @@ call rt_storey l2=RT_WallWindow1 r2=RT_WallWindow1 f2=none
 place RT_Wall1 workshopdoor at 0 -4.5 y=0
 place Workbench - at -1.5 3.6 y=0 sit yaw=0
 place Loot_ChestLarge strongbox at -4.5 3.6 y=0 sit yaw=180
-place "VG_DecorationPrefabBase_Clock Variant" - at -3 4.42 y=1.8 yaw=180
+place "VG_DecorationPrefabBase_Clock Variant" - at -3 4.42 y=1.8 yaw=0
 place UT_HookRoom_Lift_Cogwheel - at -5.4 -1 y=0 sit yaw=90 scale=0.8
 place UT_DrawBridgeMechanism_Cogwheel01 - at -1.5 3.6 y=1 sit scale=1.8
 place Zone_Trigger workshop at -3 1 y=1.5
