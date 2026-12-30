@@ -2840,6 +2840,7 @@ namespace DynamicIslands
 							// call floating rocks and buried things: SettleAtSave, 11-21)
 							SettleAtSave(seaY);
 							LiftOntoCaveFloors();
+							LiftRugs();
 							LiftWhatOneReachesFor(seaY);
 							if (!recipeNoPosts) StandPosts();
 							// (actions and checks that name an object nothing is called: Rig Seventeen's lever looked at three valves
@@ -4687,6 +4688,50 @@ namespace DynamicIslands
 			}
 			Physics.SyncTransforms();
 			if (said.Count > 0) Log("  lifted out of the ground, onto a cave's floor, " + said.Count + ": " + string.Join("; ", said.ToArray()));
+		}
+
+		static readonly Regex RugName = new Regex(@"(^|_)(Rug|Carpet)_");
+		static readonly Regex FloorName = new Regex(@"Floor|Foundation|Ext_Cube|Deck|deck|Platform");
+		/// <summary>
+		/// A rug that lies inside a floor, up onto it: "sit" and h= put it on the floor's own height, the boards' top is 4-11 cm
+		/// over that on Raft's decks - 15 rugs on 9 islands nobody could see (item 636, 2026-12-30).
+		/// </summary>
+		static void LiftRugs()
+		{
+			GameObject placed = GameObject.Find("PlacedObjects");
+			if (placed == null) return;
+			Physics.SyncTransforms();
+			var said = new List<string>();
+			foreach (EditorGameObject e in placed.transform.GetComponentsInChildren<EditorGameObject>())
+			{
+				if (e == null || !e.gameObject.activeInHierarchy || !RugName.IsMatch(e.GameObjectName ?? "") || Vector3.Angle(e.transform.up, Vector3.up) > 5f) continue;
+				Renderer[] rs = e.GetComponentsInChildren<Renderer>(false).Where(q => q is MeshRenderer && q.enabled && q.name != ContentCatalog.MarkerOnly).ToArray();
+				if (rs.Length == 0) continue;
+				Bounds b = rs[0].bounds;
+				foreach (Renderer q in rs) b.Encapsulate(q.bounds);
+				if (b.size.y > 0.12f) continue;
+				var tops = new List<float>();
+				for (int k = 0; k < 5; k++)
+				{
+					var from = new Vector3(b.center.x + (k == 1 ? 0.3f : k == 2 ? -0.3f : 0f) * b.size.x, b.max.y + 0.15f, b.center.z + (k == 3 ? 0.3f : k == 4 ? -0.3f : 0f) * b.size.z);
+					float top = float.NegativeInfinity;
+					foreach (RaycastHit h in Physics.RaycastAll(from, Vector3.down, 0.3f + b.size.y, ~0, QueryTriggerInteraction.Ignore))
+					{
+						EditorGameObject eg = h.collider.GetComponentInParent<EditorGameObject>();
+						if (eg != null && eg != e && h.normal.y > 0.95f && FloorName.IsMatch(eg.GameObjectName ?? "")) top = Mathf.Max(top, h.point.y);
+					}
+					if (!float.IsNegativeInfinity(top)) tops.Add(top);
+				}
+				if (tops.Count < 4) continue;
+				tops.Sort();
+				float floor = tops[tops.Count / 2];
+				if (floor < b.max.y - 0.005f) continue;
+				float by = floor + (b.size.y < 0.02f ? 0.012f : 0f) - b.min.y;
+				e.transform.position += Vector3.up * by;
+				said.Add(e.GameObjectName + " at " + Num(b.center.x) + " " + Num(b.center.z) + " (" + Num(by) + " m)");
+			}
+			Physics.SyncTransforms();
+			if (said.Count > 0) Log("  rugs lifted out of the floor, " + said.Count + ": " + string.Join("; ", said.ToArray()));
 		}
 
 		/// <summary>What the recipe put at a height of its own (h=, y=): a cellar's chest is under the land on purpose.</summary>

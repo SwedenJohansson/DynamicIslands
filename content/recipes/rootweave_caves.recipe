@@ -71,8 +71,8 @@ pop
 # --- The hilltop: the survey team's wind turbine and its mast box -----------------------------------------------------
 place Placeable_WindTurbine turbine at 24 10 ground sit
 # (item 636: a level spot on the slope for the box - it lay in the hill)
-brush flatten at 26.5 12 r=1.4 s=40 frames=240 h=30.4
-place Loot_Crate mastbox at 26.5 12 ground sit yaw=40
+brush flatten at 26.5 12 r=2 s=40 frames=240
+place Loot_Crate mastbox at 26.5 12 y=0 yaw=40
 
 # --- The Bee Hall: a vine cave in a rock hump on the east flank, wild hives inside, flowers at its mouth ---------------
 # (10-29 (e) redesign: the old Balboa vine cave sat in a trench dug into the flank - the trench opened the hill to the sky

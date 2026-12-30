@@ -172,7 +172,9 @@ call sk_notebox x=6 z=-88 yaw=70 al=sh_wrecknote
 call stonelamp x=30 z=-30 al=shlamp1
 call stonelamp x=42 z=-42 al=shlamp2
 call crankcache x=60 z=-60 yaw=225 alias=ventcrank sig=ventvalve chest=ventbox cx=66 cz=-62 cyaw=30 items=TitaniumIngot*2;MetalIngot*2;Bolt*3 title="Vent box"
-place Loot_Chest gatecache at 17.8 15.8 ground sit yaw=225
+# (item 636: room behind the gate for its cache - it lay 5 m inside the wall, then stood up on top of it)
+brush flatten at 17 15 r=2.4 s=40 frames=300 h=0
+place Loot_Chest gatecache at 16.8 14.8 y=0 yaw=225
 place Loot_Chest sealcache at -14.5 9 ground sit yaw=110
 place Zone_Trigger shtrenchdark at 62 -61 ground y=1
 
@@ -190,6 +192,8 @@ brush flatten at 37.5 78 r=1.8 s=20 frames=200 h=40.4
 brush flatten at 39 78 r=1.8 s=20 frames=200 h=41.2
 brush flatten at 40.3 78 r=1.6 s=20 frames=200 h=42
 brush smooth at 37.2 78 r=4 s=4 frames=20
+# (item 636: a real shelf for the watcher's cache - on the bare wall it lay 5 m inside the rock)
+brush flatten at 30 81.5 r=2.6 s=40 frames=300 h=32
 call sk_pit x=-50 z=-74 h0=-6
 # (11-12 w03b: was a bear den (sk_cave x=86 z=-16 yaw=0) whose mouth reach could not get to; now a dug cave in a knoll,
 # the mouth north to the open floor, started 1.4 m out from the knoll's foot)
@@ -212,7 +216,7 @@ call ladtowerout x=44 z=80 h0=42.5 lv=3 a=shtower
 place Loot_ChestSmall shlocker at 43.25 80.75 h=50.2 drop yaw=180
 place Note_Paper shsumnote at 43.25 79.25 h=50.08 drop yaw=20
 place Zone_Trigger shsummit at 44 80 h=50.98
-place Loot_ChestSmall shledge at 30.8 80 ground sit yaw=40
+place Loot_ChestSmall shledge at 30 81.5 y=0 yaw=40
 place SmallRock_02 - at 49 82 ground sit scale=0.5
 call treasure x=46.5 z=82 r=12 n=1 seed=24911
 prop treasure24911 treasure.loot=TitaniumOre*3;CopperOre*2
