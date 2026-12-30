@@ -1,0 +1,13 @@
+# Wirewalker: the notes and finds that no quest asks for
+island Wirewalker
+offset 1.9882 1.6382
+hour 10
+expect step 0
+run CIClearInventory
+wait 1
+open What the Bird Took
+wait 3
+expect item DI_DecorBat 1
+read Freight Slip 2
+read He Is Not Asleep
+expect step 0

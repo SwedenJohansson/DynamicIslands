@@ -59,6 +59,11 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Trophies for your raft**: twenty new things to put on the raft and look at, such as a tin moon that glows at night, a ghost in a jar
   and a music box that plays. You get one for each island you finish in The Drowned Gambit, and six more are hidden on islands
   ([the list](docs/GUIDE.md#53-chests-and-loot)).
+- **Caves with several ways inside** on five islands of The Drowned Gambit: rounds and side rooms to explore, with different monsters in
+  different ways.
+- **Extra notes on The Drowned Gambit's islands** that no quest asks for: a small story of their own, kept in the notebook when read.
+- **Ten decorations hidden in caves**: a sleeping bat, a mushroom town, a miner's cart, a stone that snores and six more to find and put on your
+  raft; island makers get the loot preset **Decorations** ([the list](docs/GUIDE.md#53-chests-and-loot)).
 - **Gates, lids and drawbridges** (island makers): an object that opens and closes can now tip over and swing round a hinge, any other
   object on the island, so all the pieces of a big door, a lid or a bridge move as one. A heavy one can make the ground shake. New
   particles for the moment something is won: confetti ([guide 6.2](docs/GUIDE.md#62-behaviour-and-events)).

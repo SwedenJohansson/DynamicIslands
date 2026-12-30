@@ -1,0 +1,7 @@
+# Supper for Eight: the notes and finds that no quest asks for
+island Supper for Eight
+offset -0.1416 -1.6398
+hour 10
+expect step 0
+read Freight Slip 6
+expect step 0

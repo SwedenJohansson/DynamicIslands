@@ -1,0 +1,13 @@
+# The Green Room: the notes and finds that no quest asks for
+island The Green Room
+offset 1.6756 0.0198
+hour 10
+expect step 0
+run CIClearInventory
+wait 1
+open What the Boars Kept
+wait 3
+expect item DI_DecorFossil 1
+read Freight Slip 5
+read Older than My Aunt
+expect step 0

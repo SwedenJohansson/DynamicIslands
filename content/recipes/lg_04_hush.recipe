@@ -2145,6 +2145,11 @@ prop orelump1 ore=obsidian
 scatter "Pickup_Landmark_Iron 2" 1 at 0 0 r=120 seed=7641 wet from=2 deep=14 free=2 gap=1.8 as=orelump2
 prop orelump2 ore=emerald
 # --- end rare ores ---
+# --- things to find (explore.py) ---
+place "Box Small" - at -8 -71 ground sit yaw=5
+place Note_Paper freightslip at -8 -71 ground y=1.6 drop yaw=20
+note freightslip Freight Slip 4 | PIPIT, freight and errands.\n\nTo the village: hats, old, forty. Coats, old, forty. Straw.\n\nNo people live there. I put it all on the jetty, as it says on the order, and rowed back backwards so that I could keep an eye on it.\n\nMilo wanted to go and look in the cellars. I said no. It is the only time that I have ever said no to him, and he looked relieved. - H.L.
+# --- end things to find ---
 # --- the new animals (pets.py) ---
 place Creature_Dog petdog at -37.0 -35.0 ground yaw=40
 place Creature_Dog petdog at 41.0 1.0 ground yaw=150

@@ -10,19 +10,22 @@ namespace DynamicIslands.Editor
 {
 	/// <summary>
 	/// The twenty raft trophies (what each is: TrophySpecs; how they are sculpted: tools/monsters, "sculpt trophy"): things a player gets
-	/// for finishing an island of The Drowned Gambit (the first fourteen) or finds hidden on one (the last six), and puts on the raft to look at.
+	/// for finishing an island of The Drowned Gambit (the first fourteen) or finds hidden on one (the last six), and puts on the raft to look at;
+	/// and the ten decorations hidden in caves (DI_Decor...), which are the same in everything but their name, indexes and loot preset.
 	/// Each is a copy of Raft's world globe (so Raft places it on floors, foundations and tables, picks it up again and saves it), made by
 	/// ExtraUpgrades like the Cosmetics - never crafted, learned or shown at a table - with its own model instead of the globe's.
-	///   - Item indexes 29500-29519 (TrophySpecs.FirstIndex); they must never change.
+	///   - Item indexes 29500-29519 and 29590-29599 (TrophySpecs.IndexOf); they must never change.
 	///   - Only looks: nothing is sent between players, nothing but Raft's own block is saved.
 	/// </summary>
 	public static class Trophies
 	{
 		public const string BaseName = "Placeable_WorldGlobe";
-		/// <summary>How many of them (the first) are given for finishing islands; the rest lie hidden.</summary>
+		/// <summary>How many of them (the first) are given for finishing islands; the other trophies lie hidden.</summary>
 		public const int Earned = 14;
 		/// <summary>The chest loot preset (ContentCatalog.LootPresets): the hidden ones.</summary>
-		public static readonly string[] PresetLoot = TrophySpecs.All.Skip(Earned).Select(s => s.Name + "*1").ToArray();
+		public static readonly string[] PresetLoot = TrophySpecs.All.Take(TrophySpecs.Trophies).Skip(Earned).Select(s => s.Name + "*1").ToArray();
+		/// <summary>The chest loot preset Decorations: the ten from the caves.</summary>
+		public static readonly string[] PresetDecor = TrophySpecs.All.Skip(TrophySpecs.Trophies).Select(s => s.Name + "*1").ToArray();
 
 		internal static List<ExtraUpgrades.Upgrade> Defs()
 		{
@@ -30,7 +33,7 @@ namespace DynamicIslands.Editor
 			for (int i = 0; i < TrophySpecs.All.Length; i++)
 			{
 				TrophySpecs.Spec s = TrophySpecs.All[i];
-				l.Add(new ExtraUpgrades.Upgrade { Index = TrophySpecs.FirstIndex + i, Name = s.Name, BaseName = BaseName, Display = s.Display, Description = s.Text + (s.Tune ? " Place it on the raft and use it for a tune." : " Place it on the raft."),
+				l.Add(new ExtraUpgrades.Upgrade { Index = TrophySpecs.IndexOf(i), Name = s.Name, BaseName = BaseName, Display = s.Display, Description = s.Text + (s.Tune ? " Place it on the raft and use it for a tune." : " Place it on the raft."),
 					Tint = Color.white, Whiten = true, CostFactor = 1, Icon = s.Model, Trophy = s, PrefabSetup = go => Prefab(go, s), Finish = NoPaint });
 			}
 			return l;
@@ -58,7 +61,7 @@ namespace DynamicIslands.Editor
 		/// <summary>Their paint is in their own pictures: a brush would only waste the player's.</summary>
 		static void NoPaint(Item_Base i) { if (i.settings_buildable != null) Traverse.Create(i.settings_buildable).Field("primaryPaintAxis").SetValue(Axis.None); }
 
-		[ConsoleCommand(name: "Trophies", docs: "The twenty raft trophies: Trophies = the list and whether each is registered; Trophies give = one of each to this player - tests")]
+		[ConsoleCommand(name: "Trophies", docs: "The twenty raft trophies and the ten cave decorations: Trophies = the list and whether each is registered; Trophies give = one of each to this player - tests")]
 		public static void TrophiesCommand(string[] args)
 		{
 			foreach (ExtraUpgrades.Upgrade u in All) Debug.Log("[CUSTOM ISLANDS] Trophy " + u.Name + " (" + u.Index + "): " + u.Display + (u.Item != null ? "" : " - NOT registered"));
@@ -149,7 +152,7 @@ namespace DynamicIslands.Editor
 				TrophySpecs.Move[] m = spec.Moving.Where(x => x.Joint == s.Joints[i]).ToArray(); if (m.Length > 0) moved.Add(new Part { T = bones[i], Rest = bones[i].localPosition, Moves = m });
 			}
 			SkinnedMeshRenderer r = go.AddComponent<SkinnedMeshRenderer>(); r.sharedMesh = l.Mesh; r.bones = bones; r.rootBone = go.transform; r.quality = SkinQuality.Bone2; r.updateWhenOffscreen = false; r.skinnedMotionVectors = false;
-			Bounds b = l.Mesh.bounds; float most = 0.05f; foreach (TrophySpecs.Move m in spec.Moving) if (m.How == TrophySpecs.How.Puff) most = Mathf.Max(most, m.Amount + 0.05f); b.Expand(2f * (clear ? most : 0.10f)); r.localBounds = b;
+			Bounds b = l.Mesh.bounds; float most = 0.05f; foreach (TrophySpecs.Move m in spec.Moving) if (m.How == TrophySpecs.How.Puff || m.How == TrophySpecs.How.Whiff) most = Mathf.Max(most, m.Amount + 0.05f); b.Expand(2f * (clear ? most : 0.10f)); r.localBounds = b;
 			r.sharedMaterial = l.Material; r.shadowCastingMode = clear ? UnityEngine.Rendering.ShadowCastingMode.Off : UnityEngine.Rendering.ShadowCastingMode.On; r.receiveShadows = !clear; return r;
 		}
 

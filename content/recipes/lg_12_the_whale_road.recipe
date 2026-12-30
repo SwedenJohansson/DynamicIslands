@@ -2433,7 +2433,7 @@ prop fishbox loot.refill=0
 loot divebox Flipper*1;OxygenBottle*1
 prop divebox note.title=For Going Down
 prop divebox loot.refill=0
-loot cavebox TitaniumOre*3;TradeToken*2;HealingSalve_Good*1
+loot cavebox DI_DecorPainting*1;TitaniumOre*3;TradeToken*2;HealingSalve_Good*1
 prop cavebox note.title=A box at the back of the bone cave
 prop cavebox loot.refill=0
 loot headbox TradeToken*3;Feather*6;CopperIngot*2;DI_BlackPearl*3
@@ -2872,6 +2872,14 @@ prop orelump2 ore=obsidian
 scatter "Pickup_Landmark_Iron 1" 1 at 0 0 r=185 seed=7722 wet from=2 level=0.8 deep=14 free=2 gap=1.8 as=orelump3
 prop orelump3 ore=stariron
 # --- end rare ores ---
+# --- things to find (explore.py) ---
+place "Box Small" - at 28 31 ground sit yaw=5
+place Note_Paper freightslip at 28 31 ground y=1.6 drop yaw=20
+note freightslip Freight Slip 12 | PIPIT, freight and errands.\n\nNothing to deliver. We were passing and he asked me to stop.\n\nHe had seen something in a cave here when he was small, on the wall, and wanted to know if it was as good as he remembered. He was away for four hours.\n\nIt was better, he said. Then he said that whoever made it never signed it, and that he had been wrong about that for years, or right, he couldn't decide. - H.L.
+place "Box Small" - at 50.3 -8.9 h=24 yaw=10
+place Note_Paper milo1 at 50.3 -8.9 h=25.3 drop yaw=25
+note milo1 Whoever You Were | There used to be a picture on this wall, before the sea air got it. Little people in a boat, and a whale, and a hand. The hand was the size of mine. I was twelve.\n\nI've painted it again as well as I remember it. It's in the chest at the back.\n\nI hope that you don't mind. I hope that you'd have liked my aunt's boat.\n\n- Milo Lund
+# --- end things to find ---
 # --- the new animals (pets.py) ---
 place Creature_Tortoise pettortoise at -63.0 -13.0 ground yaw=40
 place Creature_Tortoise pettortoise at -37.0 15.0 ground yaw=150

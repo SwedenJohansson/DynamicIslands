@@ -86,7 +86,7 @@ namespace DynamicIslands.Editor
 			/// <summary>A cosmetic reward (Cosmetics, PF7): never crafted or learned, not in Registered; only quest chests and
 			/// rewards hand it out.</summary>
 			public bool Cosmetic;
-			/// <summary>One of the raft trophies (Trophies), a Cosmetic with a model of its own: no tint, no parts, no glints.</summary>
+			/// <summary>One of the raft trophies or cave decorations (Trophies), a Cosmetic with a model of its own: no tint, no parts, no glints.</summary>
 			public TrophySpecs.Spec Trophy;
 			/// <summary>What the monsters drop and what is made of it (MonsterGear): not at the upgrade table, no badge and no glints.</summary>
 			public bool Gear;

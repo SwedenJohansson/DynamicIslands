@@ -4476,6 +4476,11 @@ prop orelump1 ore=obsidian
 scatter "Pickup_Landmark_Iron 2" 1 at 0 0 r=120 seed=7661 wet from=2 level=0.8 deep=14 free=2 gap=1.8 as=orelump2
 prop orelump2 ore=moonstone
 # --- end rare ores ---
+# --- things to find (explore.py) ---
+place "Box Small" - at 28 -11 ground sit yaw=5
+place Note_Paper freightslip at 28 -11 ground y=1.6 drop yaw=20
+note freightslip Freight Slip 6 | PIPIT, freight and errands.\n\nTo the manor: eight chairs, eight plates, eight of everything. Wine, which arrived. Cheese, which did not.\n\nI have stopped asking about the bat. But I leave the broken crates on deck now instead of burning them, and good wire on top, as if by accident.\n\nThey are gone by morning. We both think that we are being very clever. - H.L.
+# --- end things to find ---
 # --- the new animals (pets.py) ---
 place Creature_Duck petduck at 31.0 -83.0 ground yaw=40
 place Creature_Duck petduck at 1.0 -87.0 ground yaw=150

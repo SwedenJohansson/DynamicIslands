@@ -6370,6 +6370,11 @@ prop orelump2 ore=stariron
 scatter "Pickup_Landmark_Iron 1" 1 at 0 0 r=195 seed=7702 wet from=2 level=0.8 deep=14 free=2 gap=1.8 as=orelump3
 prop orelump3 ore=amber
 # --- end rare ores ---
+# --- things to find (explore.py) ---
+place "Box Small" - at 43 -63 ground sit yaw=5
+place Note_Paper freightslip at 43 -63 ground y=1.6 drop yaw=20
+note freightslip Freight Slip 10 | PIPIT, freight and errands. Nineteenth year.\n\nTo Mr. Quill: one box of chalk, one tin of biscuits, no signature needed.\n\nHe came down to the jetty himself and thanked me for all of it, one thing after the other. He remembered every crate. Then he said: and thank the boy.\n\nI have never said a word to him about the boy. - H.L.
+# --- end things to find ---
 # hanging rocks
 clear at 34.6 138.6 r=1.2 all only=^CaravanIsland_SmallRock_2\b
 clear at 29.4 142.0 r=1.2 all only=^CaravanIsland_SmallRock_2\b

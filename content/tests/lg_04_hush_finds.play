@@ -1,0 +1,7 @@
+# Hush: the notes and finds that no quest asks for
+island Hush
+offset -2.0467 0.4453
+hour 10
+expect step 0
+read Freight Slip 4
+expect step 0

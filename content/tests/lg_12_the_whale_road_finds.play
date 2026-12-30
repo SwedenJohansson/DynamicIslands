@@ -1,0 +1,13 @@
+# The Whale Road: the notes and finds that no quest asks for
+island The Whale Road
+offset 1.4193 -10.8446
+hour 10
+expect step 0
+run CIClearInventory
+wait 1
+open A box at the back of the bone cave
+wait 3
+expect item DI_DecorPainting 1
+read Freight Slip 12
+read Whoever You Were
+expect step 0

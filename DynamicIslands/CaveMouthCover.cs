@@ -140,6 +140,66 @@ namespace DynamicIslands.Editor
 			};
 		}
 
+		/// <summary>The faces of the hill's skin that stand on edge in the way in (the last Build took them out). (log, tests)</summary>
+		public static int FinsSeen;
+
+		/// <summary>
+		/// Faces of the hill's skin that hang in the way in itself, up to 4 m out from the wall: a strip of a step's side left there by itself,
+		/// seen as a dark board across the arch (12-30, The Iron Whale - Engine Decks). Counted, and taken out of the skin: the whole
+		/// face, for what is left over the arch would hang there as a fin. Not the ground at the mouth's foot.
+		/// </summary>
+		public static int FinsInWay(GameObject den, MeshRenderer skin, bool takeOut)
+		{
+			Transform plug = den != null ? den.transform.Find(CaveTool.PlugName) : null;
+			MeshFilter mf = skin != null ? skin.GetComponent<MeshFilter>() : null;
+			Mesh mesh = mf != null ? mf.sharedMesh : null;
+			if (plug == null || mesh == null || !mesh.isReadable) return 0;
+			float s = Mathf.Max(0.1f, plug.lossyScale.x);
+			Vector2 mid = CaveTool.WayInMiddle, half = CaveTool.WayInHalf;
+			float near = CaveTool.WallPlane + 0.1f / s, far = CaveTool.WallPlane + 4f / s, foot = mid.y - half.y + 0.5f / s;
+			Matrix4x4 to = plug.worldToLocalMatrix * skin.transform.localToWorldMatrix;
+			Vector3[] v = mesh.vertices;
+			for (int i = 0; i < v.Length; i++) v[i] = to.MultiplyPoint3x4(v[i]);
+			int fins = 0;
+			for (int sub = 0; sub < mesh.subMeshCount; sub++)
+			{
+				int[] t = mesh.GetTriangles(sub);
+				List<int> keep = null;
+				for (int f = 0; f + 2 < t.Length; f += 3)
+				{
+					Vector3 a = v[t[f]], b = v[t[f + 1]], e = v[t[f + 2]];
+					bool fin = false;
+					if (Mathf.Min(a.z, Mathf.Min(b.z, e.z)) < far && Mathf.Max(a.z, Mathf.Max(b.z, e.z)) > near
+						&& Mathf.Min(a.x, Mathf.Min(b.x, e.x)) < mid.x + half.x && Mathf.Max(a.x, Mathf.Max(b.x, e.x)) > mid.x - half.x
+						&& Mathf.Min(a.y, Mathf.Min(b.y, e.y)) < mid.y + half.y && Mathf.Max(a.y, Mathf.Max(b.y, e.y)) > foot)
+					{
+						Vector3 n = Vector3.Cross(b - a, e - a).normalized;
+						if (Mathf.Abs(n.y) < 0.5f)
+							for (int i = 0; i <= 12 && !fin; i++)
+								for (int k = 0; k <= 12 - i && !fin; k++)
+								{
+									Vector3 p = a + (b - a) * (i / 12f) + (e - a) * (k / 12f);
+									fin = p.z > near && p.z < far && p.y > foot && CaveTool.WayInQ(p.x, p.y) < 0.9f;
+								}
+					}
+					if (fin)
+					{
+						fins++;
+						if (takeOut && keep == null) { keep = new List<int>(t.Length); for (int i = 0; i < f; i++) keep.Add(t[i]); }
+					}
+					else if (keep != null) { keep.Add(t[f]); keep.Add(t[f + 1]); keep.Add(t[f + 2]); }
+				}
+				if (keep != null) mesh.SetTriangles(keep, sub);
+			}
+			if (fins > 0 && takeOut)
+			{
+				MeshCollider col = skin.GetComponent<MeshCollider>();
+				if (col != null) { col.sharedMesh = null; col.sharedMesh = mesh; }
+				Debug.Log("[CUSTOM ISLANDS] Den's mouth: " + fins + " face(s) of the hill hung in the way in: taken out");
+			}
+			return fins;
+		}
+
 		/// <summary>
 		/// Lays the cover over a walled lone den's mouth, its wall already drawn as the hill (WallLikeHill). Laid anew when there is one.
 		/// Returns its faces, 0: nothing to cover.
@@ -192,6 +252,8 @@ namespace DynamicIslands.Editor
 			var made = new List<GameObject>();
 			try
 			{
+				FinsSeen = FinsInWay(den, skin, true);
+				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 				Look l = LookOf(den, skinCol, made);
 				if (l == null) { done(0); yield break; }
 				Physics.SyncTransforms();

@@ -632,7 +632,7 @@ prop lostchest loot.refill=0
 prop lostsmall note.title=Lost Socks and Others
 prop lostsmall loot.refill=0
 loot lostchest Scrap*6;Plastic*8;Bolt*2;VineGoo*2;TradeToken*1;DI_TrophyGull*1
-loot lostsmall Thatch*8;Rope*3;Seed_Flower_Red*2;Feather*4;TradeToken*2
+loot lostsmall DI_DecorMushroom*1;Thatch*8;Rope*3;Seed_Flower_Red*2;Feather*4;TradeToken*2
 # --- the domino walk (east beach): push the first one --------------------------------------------------------------------
 push at 62.00 -30.00 yaw=27.7
 call lg_box y=1.05 w=1.1 h=2.2 d=0.28 al=domA0
@@ -1231,6 +1231,14 @@ story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied 
 scatter "Pickup_Landmark_Iron 1" 1 at 0 0 r=120 seed=7610 wet deep=14 free=2 gap=1.8 as=orelump1
 prop orelump1 ore=nowhere
 # --- end rare ores ---
+# --- things to find (explore.py) ---
+place "Box Small" - at 43 -17 ground sit yaw=5
+place Note_Paper freightslip at 43 -17 ground y=1.6 drop yaw=20
+note freightslip Freight Slip 1 | PIPIT, freight and errands. Skipper: Henny Lund.\n\nTo Mr. B. Quill: one die, red, larger than my wheelhouse. Sixteen signs. Ladders, assorted, several of which don't lead anywhere, which he says is correct.\n\nI asked what it was all for. A birthday, he said.\n\nMy nephew Milo gets socks.
+place "Box Small" - at -61.04 10.36 h=4.65 yaw=10
+place Note_Paper milo1 at -61.04 10.36 h=5.95 drop yaw=25
+note milo1 Not Lost Property | This one isn't lost. I put it here on purpose.\n\nIt's a town. The mushrooms had nowhere to live except outside.\n\nIt is in the small chest at the end. You can have it if you like it. If you don't like it, please put it back and don't tell anybody.\n\n- M.
+# --- end things to find ---
 # --- the new animals (pets.py) ---
 place Creature_Rabbit petrabbit at -19 -47 ground yaw=40
 place Creature_Rabbit petrabbit at -49 -3 ground yaw=150

@@ -128,6 +128,11 @@ posts off
 dig 19.5,-34 24,-34 30,-33 37,-24 36,-6 31,8 r=1.9 slope=0 as=drain
 dig 31,6 30,12 30,23 r=3.4 slope=0 as=icecave
 dig 30,14 24,13.5 20.5,13 r=2.6 slope=0 as=poolroom
+# --- more ways inside (explore.py) ---
+dig 28.5,19.5 23.5,25.5 r=2 slope=0 as=frostwest
+dig 23.5,25.5 18.5,28 r=3 slope=0 as=frostroom
+dig 31.5,19.7 38,22.5 41.5,16 40,7 37.5,2 33,2 r=2 slope=0 as=frosteast
+# --- end more ways ---
 dig 30,20 30,0.3,20 shaft r=2.1 as=shaft
 dig -61,-56 -56,-57 -46,-60 -42,-69 -41.4,-74.5 r=2.1 slope=0 as=bearcave
 dig -46,-60 -44,-62 r=3 slope=0 as=bearden
@@ -3109,6 +3114,28 @@ prop orelump1 ore=moonstone
 scatter "Pickup_Landmark_Iron 2" 1 at 0 0 r=150 seed=7681 wet from=2 deep=14 free=2 gap=1.8 as=orelump2
 prop orelump2 ore=emerald
 # --- end rare ores ---
+# --- things to find (explore.py) ---
+place "Box Small" - at -53 -101 ground sit yaw=5
+place Note_Paper freightslip at -53 -101 ground y=1.6 drop yaw=20
+note freightslip Freight Slip 8 | PIPIT, freight and errands.\n\nTo the town: bells, small. Snow, artificial, thirty sacks, to a place where it snows.\n\nI signed for it in the morning, had soup, and somebody asked me to sign for it. I signed. There was soup again. Good soup.\n\nMilo says that he had all the time in the world to finish something, and for once I believe a boy who says that. - H.L.
+place "Box Small" - at 21.35 28.5 h=4 yaw=195
+place Note_Paper milo1 at 21.35 28.5 h=5.3 drop yaw=210
+note milo1 Half a Horse | I started this one on a day that had a lot of time in it.\n\nEvery evening I thought: tomorrow I'll do the other half. And then I looked at it, and he looked as if he was on his way out by himself. So I stopped helping.\n\nI think that it's finished. It's the first time I have thought that.\n\n- M.
+place "Box Small" - at 40.7 19.6 h=4 yaw=235
+place Note_Paper waynote1 at 40.7 19.6 h=5.3 drop yaw=250
+note waynote1 Wages in Kind | To the next stagehand:\n\nHe pays well, but he pays yesterday. Get it in writing, and get the date in writing, and then look at the date again.\n\nThe long way round here is colder than the pool but nobody asks you to hold a rabbit.\n\n(The scratching isn't rats. I wish it was.)
+place Loot_ChestSmall horsebox at 18.8 27.8 h=4 yaw=117
+loot horsebox DI_DecorKnight*1;Glass*4;HealingSalve_Good*2
+prop horsebox note.title=Something Wrapped in Straw
+prop horsebox loot.refill=0
+place Placeable_Lantern_Metal - at 19.9 25.6 h=4
+place Creature_CaveCrawler coldcrawler at 40.6 11 h=4.4
+prop coldcrawler creature.count=1
+place Creature_PolarBear frostbear at 20.8 27 h=4.4
+prop frostbear creature.count=1
+caveloot frosteast dirt=1 mush=1 stone=2 vines=0 titanium=1
+caveloot frostroom dirt=0 mush=0 stone=2 vines=0 titanium=2
+# --- end things to find ---
 # --- the new animals (pets.py) ---
 place Creature_Penguin petpenguin at 39.0 73.0 ground yaw=40
 place Creature_Penguin petpenguin at 5.0 53.0 ground yaw=150

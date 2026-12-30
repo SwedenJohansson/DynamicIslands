@@ -24,7 +24,7 @@ namespace DynamicIslands.Editor
 	///   - seven more heads (12-27): 29583-29589. Every head also hangs on one of Raft's trophy boards (MonsterGearBoards).
 	/// Models and pictures: tools/monsters Models/Gear.cs (monsters/*.mon, *_i.png). Worn pieces hang on the bones of Raft's own
 	/// player model (Mounts, in its rest pose: metres, the face to -Z).
-	/// Item indexes 29540-29599 (29590 on are free; ExtraUpgrades.ClashBase begins at 29600): fixed for ever, worlds save them.
+	/// Item indexes 29540-29589 (all taken; 29590-29599 are the cave decorations, TrophySpecs; ExtraUpgrades.ClashBase begins at 29600): fixed for ever, worlds save them.
 	/// </summary>
 	public static class MonsterGear
 	{

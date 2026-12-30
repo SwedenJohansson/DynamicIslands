@@ -403,6 +403,11 @@ brush sand at 37 -14 r=16 s=10 frames=60
 # --- the cave the seven slept in: in on the ship side of the hill, out on the far shore ------------------------------------
 dig 33,28 24,36 14,42 8,50 14,60 20,73 r=2 slope=0 as=bedcave
 dig 8,50 1,50 -6,48 r=2.3 slope=0 as=bedden
+# --- more ways inside (explore.py) ---
+dig 14,42 19,47 19.5,53.5 14,59.2 r=1.9 slope=0 as=eastway
+dig 1,50 1,56 r=1.9 slope=0 as=backway
+dig 1,56 1.5,60 r=2.6 slope=0 as=backroom
+# --- end more ways ---
 # --- the Meridian, forward half: the hull ----------------------------------------------------------------------------------
 push at 0 -14 h=0
 call lg_box x=-6 y=-2.025 z=-8 w=60 h=6.95 d=0.3 al=red
@@ -2481,9 +2486,31 @@ prop gdiep on.use=signal||gdie\nhide|golden key\ngive||story:lgkey14*1\nsound||e
 story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied to it. There are fourteen of them, and every one of the fourteen islands of The Drowned Gambit hides one.|of=14
 # --- end golden key ---
 # --- rare ores (ores.py) ---
-scatter "Pickup_Landmark_Iron 1" 1 at 0 0 r=120 seed=7630 wet deep=14 free=2 as=orelump1
+scatter "Pickup_Landmark_Iron 1" 1 at 0 0 r=120 seed=7630 wet deep=14 free=2 gap=1.8 as=orelump1
 prop orelump1 ore=nowhere
 # --- end rare ores ---
+# --- things to find (explore.py) ---
+place "Box Small" - at -23 -62 ground sit yaw=5
+place Note_Paper freightslip at -23 -62 ground y=1.6 drop yaw=20
+note freightslip Freight Slip 3 | PIPIT, freight and errands.\n\nTo the wreck: glass for the wheelhouse, paint, two hundred brass screws. He is mending a ship that will never sail again. I have had customers who made less sense, but they paid later.\n\nNobody talks on this run. Even the gulls keep it down.\n\nSome of my packing straw is missing, and a good chisel. - H.L.
+place "Box Small" - at -0.5 58.5 h=4.2 yaw=120
+place Note_Paper milo1 at -0.5 58.5 h=5.5 drop yaw=135
+note milo1 Drip | There's a place in here where it drips. I counted. It is always the same time between two drops, even when nobody is counting. I checked, by pretending not to.\n\nThis is the only clock I know that doesn't make people hurry.\n\n- M.
+place "Box Small" - at 20.35 50.3 h=4.2 yaw=250
+place Note_Paper waynote1 at 20.35 50.3 h=5.5 drop yaw=265
+note waynote1 Where I Go to Be Angry | To anybody who finds me in here: I am looking for mushrooms.\n\nI'm not looking for mushrooms. I come here to shout at the soup, where the soup can't hear it and the children can't either. Then I go back and I say that it is delicious.\n\nThis passage goes round and comes out where it began. So does the shouting.\n\nA. Bisque, cook
+place Loot_ChestSmall dripbox at 1.6 59.5 h=4.2 yaw=180
+loot dripbox DI_DecorDrip*1;Copper*2;Rope*4
+prop dripbox note.title=Something Wrapped in Straw
+prop dripbox loot.refill=0
+place Placeable_Lantern_Metal - at 2.9 57.8 h=4.2
+place Creature_Rat wayrats at 19.3 51.5 h=4.6
+prop wayrats creature.count=2
+place Creature_DuskMoth waymoths at 1.2 57.6 h=4.6
+prop waymoths creature.count=2
+caveloot eastway dirt=1 mush=2 stone=2 vines=0 titanium=0
+caveloot backroom dirt=0 mush=2 stone=1 vines=0
+# --- end things to find ---
 # --- the new animals (pets.py) ---
 place Creature_Cat petcat at 29.0 -45.0 ground yaw=40
 place Creature_Cat petcat at 29.0 13.0 ground yaw=150

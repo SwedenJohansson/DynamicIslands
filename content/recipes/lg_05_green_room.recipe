@@ -2078,7 +2078,7 @@ prop royalchest loot.refill=0
 loot tillbox Trashcube*6;Scrap*4
 prop tillbox note.title=Tonight's Takings
 prop tillbox loot.refill=0
-loot denchest Leather*4;Cooked_GenericMeat*2;MetalOre*4;Arrow_Stone*8;TradeToken*3
+loot denchest DI_DecorFossil*1;Leather*4;Cooked_GenericMeat*2;MetalOre*4;Arrow_Stone*8;TradeToken*3
 prop denchest note.title=What the Boars Kept
 prop denchest loot.refill=0
 loot propbarrel VineGoo*3;Nail*8
@@ -2419,6 +2419,14 @@ prop orelump1 ore=emerald
 scatter "Pickup_Landmark_Iron 2" 1 at 0 0 r=120 seed=7651 wet deep=14 free=2 gap=1.8 as=orelump2
 prop orelump2 ore=obsidian
 # --- end rare ores ---
+# --- things to find (explore.py) ---
+place "Box Small" - at -32 16 ground sit yaw=5
+place Note_Paper freightslip at -32 16 ground y=1.6 drop yaw=20
+note freightslip Freight Slip 5 | PIPIT, freight and errands.\n\nTo the theatre: curtain, red, eleven metres. Thunder, one sheet of. A rope marked DO NOT PULL.\n\nI found out where the straw goes. There was a small bat under the boy's pillow, made of scraps from my own crates, and so well made that I said good evening to it.\n\nI told him that he ought to show people. He went the colour of the curtain. - H.L.
+place "Box Small" - at -43.8 48.3 h=4 yaw=285
+place Note_Paper milo1 at -43.8 48.3 h=5.3 drop yaw=300
+note milo1 Older than My Aunt | I split a stone to see what was in it, and there was somebody in it.\n\nMy aunt says that nothing lasts. I am going to show her this. No, I'm not. I'm going to leave it here, in the chest at the back, behind the pigs, and think about showing her.\n\n- M.
+# --- end things to find ---
 # --- the new animals (pets.py) ---
 place Creature_Raccoon petraccoon at -23.0 -9.0 ground yaw=40
 place Creature_Raccoon petraccoon at 63.0 -45.0 ground yaw=150

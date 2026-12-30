@@ -1942,6 +1942,24 @@ learned. *The Drowned Gambit* gives fourteen, one for each island a player finis
 
 Island makers can give any of them too: they are in **Add items...**, and the loot preset **Trophies** puts the six hidden ones in a chest.
 
+**Decorations from the caves.** Ten more of the same kind, made to lie hidden where few people look. They are never crafted or learned
+either: only chests, quest rewards and "give" actions hand them out.
+
+| Decoration | What it looks like |
+|---|---|
+| The upside-down lodger (`DI_DecorBat`) | A small bat hanging from a crooked branch; now and then it opens its wings |
+| Mushroom town (`DI_DecorMushroom`) | Cave mushrooms with doors and round windows, which light up at night |
+| The last load (`DI_DecorCart`) | A miner's cart heaped with ore, rolling to and fro on a short piece of rail |
+| Old Bear's birthday (`DI_DecorSkull`) | The skull of a cave bear with three burning candles on it |
+| The stone fish (`DI_DecorFossil`) | A split stone on a stand, with the bones of a fish and an ammonite standing out of it |
+| The drip clock (`DI_DecorDrip`) | A stone basin under a rock arch; a drop falls into it again and again |
+| The oldest postcard (`DI_DecorPainting`) | A stone with an old painting of a whale and a boat, a small torch burning beside it |
+| The stone that snores (`DI_DecorDragon`) | A little stone dragon asleep, moss on its back; it breathes, and sometimes it smokes |
+| The unfinished knight (`DI_DecorKnight`) | A chess knight half carved out of a rough crystal, the tools still beside it; glows softly at night |
+| Glow-worm curtain (`DI_DecorWorms`) | Swaying threads of beads under a rock arch, dim by day and bright blue-green at night |
+
+They are in **Add items...** too (type *decor*), and the loot preset **Decorations** puts all ten in a chest: take out those you don't want.
+
 **The abandoned raft crate.** "Loot & chests" also has Raft's own **Abandoned raft crate**: the box you grab on the
 small abandoned rafts that drift by in Raft. In a world it works as there: a player takes it whole (look at it, **E**) and
 gets a handful of random items from Raft's own loot for those rafts - now and then a cooking recipe or a mystery package.

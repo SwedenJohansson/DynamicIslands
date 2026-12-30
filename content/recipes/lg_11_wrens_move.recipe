@@ -2241,6 +2241,11 @@ dig -37.5,71.8 -34,72 -28,72.6 -22,74.4 -17,77 r=2.2 slope=0 as=kilnway
 dig -17,77 -11,78.6 -4,80.6 r=4.2 slope=0 as=kilnhall
 dig -10,78.6 -9.6,84.6 r=4.2 slope=0 as=kilnhall
 dig -10,78.6 -10.4,73.4 r=4.2 slope=0 as=kilnhall
+# --- more ways inside (explore.py) ---
+dig -5,80.4 6,81 12,74 5,67.5 -6,67 -10.4,74.5 r=2.1 slope=0 as=ashloop
+dig -25,73.4 -22,67 r=2 slope=0 as=emberway
+dig -22,67 -16.5,63.5 r=2.8 slope=0 as=emberroom
+# --- end more ways ---
 caveloot kilnway dirt=0 mush=1 stone=2 vines=0 titanium=1
 caveloot kilnhall dirt=0 mush=0 stone=2 vines=0 titanium=3 chest=kilnbox
 prop kilnway tint.color=#33292B
@@ -3129,6 +3134,25 @@ prop orelump2 ore=stariron
 scatter "Pickup_Landmark_Iron 1" 1 at 0 0 r=185 seed=7712 wet from=2 level=0.8 deep=14 free=2 gap=1.8 as=orelump3
 prop orelump3 ore=moonstone
 # --- end rare ores ---
+# --- things to find (explore.py) ---
+place "Box Small" - at -83 -26 ground sit yaw=5
+place Note_Paper freightslip at -83 -26 ground y=1.6 drop yaw=20
+note freightslip Freight Slip 11 | PIPIT, freight and errands.\n\nNew customer. Pays in advance, writes nothing, draws a bird where the name goes. Doors, eleven. Only the doors.\n\nMilo is thirty now and as tall as the mast. He still goes off when we unload, and I still count the straw.\n\nI left the lantern burning for him. It is not a nice hill to come down in the dark. - H.L.
+place "Box Small" - at -18.4 66.5 h=2.5 yaw=200
+place Note_Paper milo1 at -18.4 66.5 h=3.8 drop yaw=215
+note milo1 Please Don't Wake Him | It is warm in here because of the mountain. There is one stone by the wall that is warmer than the others. I sat with my back against it a whole afternoon, and I will swear that it breathed out.\n\nI didn't tell my aunt. She worries.\n\nHere is a small one. It's all right to dust him.\n\n- M. (Milo Lund. I'm practising.)
+place Loot_ChestSmall snorebox at -17 63.9 h=2.5 yaw=302
+loot snorebox DI_DecorDragon*1;TitaniumOre*3;HealingSalve_Good*2
+prop snorebox note.title=Something Wrapped in Straw
+prop snorebox loot.refill=0
+place Placeable_Lantern_Metal - at -20.3 64.1 h=2.5
+place Creature_CaveCrawler ashcrawlers at 9 77.6 h=2.9
+prop ashcrawlers creature.count=2
+place Creature_Hyena emberhyena at -19.6 65.4 h=2.9
+prop emberhyena creature.count=1
+caveloot ashloop dirt=0 mush=1 stone=2 vines=0 titanium=2
+caveloot emberroom dirt=0 mush=0 stone=2 vines=0 titanium=1
+# --- end things to find ---
 # hanging rocks
 clear at 64.1 -7.2 r=1.2 all only=^CaravanIsland_SmallRock_2\b
 clear at -71.0 18.6 r=1.2 all only=^CaravanIsland_SmallRock_2\b

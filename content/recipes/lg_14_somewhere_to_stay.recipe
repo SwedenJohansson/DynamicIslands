@@ -4361,6 +4361,11 @@ prop orelump2 ore=stariron
 scatter "Pickup_Landmark_Iron 1" 1 at 0 0 r=120 seed=7742 wet deep=14 free=2 gap=1.8 as=orelump3
 prop orelump3 ore=emerald
 # --- end rare ores ---
+# --- things to find (explore.py) ---
+place "Box Small" - at 37 25 ground sit yaw=5
+place Note_Paper freightslip at 37 25 ground y=1.6 drop yaw=20
+note freightslip Freight Slip 14 | PIPIT. The last one in the book.\n\nThe boat has a new sign on her: LUND AND NEPHEW. Freight, errands, and small things made to order. He painted it himself. He signed it, too, in the corner, so small that you need to know where to look.\n\nThere were ten of them, he says, all in caves. If one of them stands on your raft: put it where people can see it.\n\nHe won't ask you to. So I am. - Henny Lund
+# --- end things to find ---
 # --- the new animals (pets.py) ---
 place Creature_Dog petdog at -3.0 -11.0 ground yaw=40
 place Creature_Cat petcat at -4.8 -12.9 ground yaw=40

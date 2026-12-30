@@ -1,0 +1,22 @@
+# The Tin Moon Fair: the notes and finds that no quest asks for, and the ways inside the cave walked on foot
+island The Tin Moon Fair
+offset 0 0
+hour 10
+expect step 0
+kill Cave crawler
+kill Rat
+# pennyway
+walk 2 56 to 10 57 to 18 52 to 16.5 44 to 9 41 to 0 42
+walk 0 42 to 9 41 to 16.5 44 to 18 52 to 10 57 to 2 56
+# sootway
+walk 0 66 to -8 67 to -11.25 66.25
+walk -11.25 66.25 to -8 67 to 0 66
+run CIClearInventory
+wait 1
+openat -13.8 65.6
+wait 3
+expect item DI_DecorSkull 1
+read Freight Slip 7
+read Three Candles
+read Penny Way
+expect step 0

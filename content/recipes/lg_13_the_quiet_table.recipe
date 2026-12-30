@@ -2570,6 +2570,11 @@ prop orelump2 ore=stariron
 scatter "Pickup_Landmark_Iron 1" 1 at 0 0 r=165 seed=7732 wet from=2 level=0.8 deep=14 free=2 gap=1.8 as=orelump3
 prop orelump3 ore=emerald
 # --- end rare ores ---
+# --- things to find (explore.py) ---
+place "Box Small" - at -11 28 ground sit yaw=5
+place Note_Paper freightslip at -11 28 ground y=1.6 drop yaw=20
+note freightslip Freight Slip 13 | PIPIT, freight and errands.\n\nTo the island with the table: one tablecloth.\n\nThat was the whole order. I have carried a red die as big as a house over that sea, and it never felt as heavy.\n\nWe stayed and had our sandwiches on the beach, the boy and I. Nobody said anything, and it was one of our better talks. - H.L.
+# --- end things to find ---
 # hanging rocks
 clear at 83.5 -52.1 r=1.2 all only=^SmallRock_02\b
 clear at 49.2 -66.8 r=1.2 all only=^SmallRock_02\b

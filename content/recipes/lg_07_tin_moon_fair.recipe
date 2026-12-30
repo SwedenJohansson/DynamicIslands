@@ -127,6 +127,11 @@ dig 0,20 0,30 0,42 0,53 r=1.8 slope=0 as=southway
 dig 0,51.5 0,54 2,56 r=3.4 slope=0 as=stillroom
 dig -32,57 -26,57 -14,56.5 -3,56 r=1.8 slope=0 as=westway
 dig 0,53 0,60 0,72 0,84 0,92 r=1.8 slope=0 as=northway
+# --- more ways inside (explore.py) ---
+dig 2,56 10,57 18,52 16.5,44 9,41 0,42 r=1.8 slope=0 as=pennyway
+dig 0,66 -8,67 r=1.8 slope=0 as=sootway
+dig -8,67 -14.5,65.5 r=2.7 slope=0 as=sootroom
+# --- end more ways ---
 caveloot southway dirt=2 mush=2 stone=2 vines=0 chest=lostfound
 loot lostfound ExplosiveGoo*1;Bolt*3;Mango*2
 prop lostfound note.title=Lost and Found
@@ -3448,6 +3453,28 @@ prop orelump1 ore=moonstone
 scatter "Pickup_Landmark_Iron 2" 1 at 0 0 r=120 seed=7671 wet from=2 level=0.8 deep=14 free=2 gap=1.8 as=orelump2
 prop orelump2 ore=moonstone
 # --- end rare ores ---
+# --- things to find (explore.py) ---
+place "Box Small" - at 25 -68 ground sit yaw=5
+place Note_Paper freightslip at 25 -68 ground y=1.6 drop yaw=20
+note freightslip Freight Slip 7 | PIPIT, freight and errands.\n\nTo the fair: bulbs, four hundred. Tin, a great deal of. Fireworks, which I kept away from the stove myself.\n\nMilo won a goldfish and gave it back to the pond. Then he asked me whether a thing still counts if nobody knows who made it.\n\nI said that I would think about it. I am still thinking. That was twenty-two words, by the way. - H.L.
+place "Box Small" - at -12.4 67.4 h=3 yaw=165
+place Note_Paper milo1 at -12.4 67.4 h=4.3 drop yaw=180
+note milo1 Three Candles | Everybody screams in the ghost train, so it can't be very frightening. They were laughing.\n\nI wanted to make something that is frightening for one second and then nice for the rest of the evening. It needs to be dark. That's why it is in here.\n\nIt was a very old bear. I asked first.\n\n- M.
+place "Box Small" - at 18.2 48 h=3 yaw=250
+place Note_Paper waynote1 at 18.2 48 h=4.3 drop yaw=265
+note waynote1 Penny Way | TOLL ROAD. ONE PENNY.\n\nThis tunnel was dug by P. and P. Dray, aged nine and nine, with one spade, in one summer, to get out of paying at the gate.\n\nThen we noticed that it comes out inside the fair, behind the gate, next to our father.\n\nThe toll is for the spade.
+place Loot_ChestSmall candlebox at -13.8 65.6 h=3 yaw=90
+loot candlebox DI_DecorSkull*1;ExplosivePowder*2;TradeToken*3
+prop candlebox note.title=Something Wrapped in Straw
+prop candlebox loot.refill=0
+place Placeable_Lantern_Metal - at -12 64.4 h=3
+place Creature_Rat wayrats at 12 42.4 h=3.4
+prop wayrats creature.count=2
+place Creature_CaveCrawler sootcrawler at -10.8 66.3 h=3.4
+prop sootcrawler creature.count=1
+caveloot pennyway dirt=1 mush=2 stone=2 vines=0
+caveloot sootroom dirt=0 mush=1 stone=2 vines=0 titanium=1
+# --- end things to find ---
 # --- the new animals (pets.py) ---
 place Creature_Piglet petpiglet at 61 -19 ground yaw=40
 place Creature_Piglet petpiglet at 49 11 ground yaw=150

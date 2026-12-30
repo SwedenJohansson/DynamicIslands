@@ -258,6 +258,8 @@ namespace DynamicIslands.Editor
 			new KeyValuePair<string, string[]>("Cosmetics", Cosmetics.PresetLoot),
 			// the raft trophies that no storyline gives (Trophies)
 			new KeyValuePair<string, string[]>("Trophies", Trophies.PresetLoot),
+			// the ten small wonders hidden in caves (Trophies)
+			new KeyValuePair<string, string[]>("Decorations", Trophies.PresetDecor),
 		};
 
 		/// <summary>The loot of a preset: its candidates that exist in this version of Raft.</summary>

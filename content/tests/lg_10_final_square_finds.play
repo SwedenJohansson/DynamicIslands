@@ -1,0 +1,7 @@
+# The Final Square: the notes and finds that no quest asks for
+island The Final Square
+offset 0 0
+hour 10
+expect step 0
+read Freight Slip 10
+expect step 0

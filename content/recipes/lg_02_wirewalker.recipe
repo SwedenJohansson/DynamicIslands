@@ -796,7 +796,7 @@ prop nestchest obj.name=nestchest
 prop nestchest note.title=What the Bird Took
 prop nestchest loot.refill=0
 prop nestchest on.open=hide|nestlid\nshow|nestwind\nplaysound||event:/exploring/obstacles/door_explosion|0.4|once|near\nmessage||The chest was sitting on the draught. WHOOMP. Far above, a wooden lid leaves for the mainland. Step into the wind.
-loot nestchest story:lg2hook*1;Scrap*5;Glass*2;Feather*6;CopperOre*2;TradeToken*1
+loot nestchest DI_DecorBat*1;story:lg2hook*1;Scrap*5;Glass*2;Feather*6;CopperOre*2;TradeToken*1
 place Zone_Trigger wind0 at 6 48 h=5.6
 prop wind0 obj.name=nestwind
 prop wind0 beh.hidden=1
@@ -1908,6 +1908,14 @@ story lgkey14|Golden key|Key|An old golden key with a scrap of brown paper tied 
 scatter "Pickup_Landmark_Iron 1" 1 at 0 0 r=120 seed=7620 wet deep=14 free=2 gap=1.8 as=orelump1
 prop orelump1 ore=nowhere
 # --- end rare ores ---
+# --- things to find (explore.py) ---
+place "Box Small" - at 34 -14 ground sit yaw=5
+place Note_Paper freightslip at 34 -14 ground y=1.6 drop yaw=20
+note freightslip Freight Slip 2 | PIPIT, freight and errands.\n\nTo the tent: striped canvas, nine bales. One top hat, in its own crate, with straw round it and holes in the lid. I did not ask about the holes.\n\nMilo came along this time. His school has closed for the winter, or for Milo, the letter was not clear. He is eleven and says about four words a day.\n\nHe was gone the whole time we unloaded, and came back with bird on his jacket. - H.L.
+place "Box Small" - at -7 49.15 h=4.55 yaw=155
+place Note_Paper milo1 at -7 49.15 h=5.85 drop yaw=170
+note milo1 He Is Not Asleep | I sat here so long that they forgot about me. There were about two hundred. One of them hung lower than the others and looked at me the whole time.\n\nSo I made that one.\n\nHe's in the chest further in. Hang him the wrong way up. I mean the right way.\n\n- M.
+# --- end things to find ---
 # --- the new animals (pets.py) ---
 place Creature_Parrot petparrot at 23.0 -25.0 ground yaw=40
 place Creature_Parrot petparrot at 31.0 -3.0 ground yaw=150

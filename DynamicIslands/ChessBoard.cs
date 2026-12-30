@@ -12,7 +12,7 @@ namespace DynamicIslands.Editor
 	/// whatever its settings. Made and saved as the extra upgrades are (ExtraUpgrades.Make) from Raft's tic-tac-toe, which lies on
 	/// tables and floors too: its colliders and its block, without its buttons and model. Own model: ChessArt.
 	/// The games played on it: ChessGames (who sits where, the host's side, messages, saving) and ChessWindow.
-	/// Item index 29520, fixed for ever (29500-29519 are the trophies', 29540-29599 the monster gear's, 29600 on for clashes).
+	/// Item index 29520, fixed for ever (29500-29519 are the trophies', 29540-29589 the monster gear's, 29590-29599 the cave decorations', 29600 on for clashes).
 	/// </summary>
 	public static class ChessBoard
 	{

@@ -1,0 +1,7 @@
+# The Quiet Table: the notes and finds that no quest asks for
+island The Quiet Table
+offset 1.1363 -2.5539
+hour 10
+expect step 0
+read Freight Slip 13
+expect step 0

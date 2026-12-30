@@ -6,15 +6,18 @@ using UnityEngine;
 namespace DynamicIslands.Editor
 {
 	/// <summary>
-	/// The twenty trophies' own numbers: what each is called, its model (monsters/Trophy*.mon, made by tools/monsters
-	/// Models/Trophies*.cs), its box, how its joints move and its light. Plain arithmetic, no calls into Unity's engine: the
+	/// The twenty trophies' and the ten cave decorations' own numbers: what each is called, its model (monsters/Trophy*.mon and
+	/// Decor*.mon, made by tools/monsters Models/Trophies*.cs and Decor*.cs), its box, how its joints move and its light. Plain arithmetic, no calls into Unity's engine: the
 	/// sculpting program reads the same list for its pictures and icons.
 	/// </summary>
 	public static class TrophySpecs
 	{
-		/// <summary>Item indexes 29500-29519, in the order of All: fixed for ever, worlds save them (29470-29499 are the raft
-		/// upgrades, 29520-29539 are free, 29540-29599 the monster gear, 29600 on are ExtraUpgrades.ClashBase's).</summary>
-		public const int FirstIndex = 29500;
+		/// <summary>Item indexes 29500-29519 for the trophies and 29590-29599 for the decorations, in the order of All: fixed for ever,
+		/// worlds save them (29470-29499 are the raft upgrades, 29520-29539 the chessboard and the animals, 29540-29589 the monster gear,
+		/// 29600 on are ExtraUpgrades.ClashBase's). Both runs are full: a new thing needs a run of its own.</summary>
+		public const int FirstIndex = 29500, Trophies = 20, FirstDecor = 29590;
+		/// <summary>The item index of the i-th of All.</summary>
+		public static int IndexOf(int i) { return i < Trophies ? FirstIndex + i : FirstDecor + i - Trophies; }
 
 		public sealed class Spec
 		{
@@ -42,7 +45,7 @@ namespace DynamicIslands.Editor
 			public Move[] Moving { get { return moves ?? (moves = Parse(Moves)); } }
 		}
 
-		public enum How { Turn, Sway, Bob, Beat, Puff, Breathe }
+		public enum How { Turn, Sway, Bob, Beat, Puff, Breathe, Open, Drop, Ring, Whiff }
 
 		/// <summary>One movement of one joint:
 		///   turn axis degrees-a-second        round and round
@@ -51,6 +54,10 @@ namespace DynamicIslands.Editor
 		///   bob axis distance seconds phase   to and fro along the axis (model units)
 		///   breathe - share seconds phase     a little larger and smaller
 		///   puff axis distance seconds phase  steam: grows, drifts along the axis, is gone, begins again
+		///   open axis degrees seconds phase   now and then turned that far and back again, with a flutter
+		///   drop axis distance seconds phase  a drop: grows, lets go, falls, is gone (0.70 of the way), begins again
+		///   ring axis distance seconds phase  a ring in the water: spreads, sinks that far, is gone, begins again
+		///   whiff axis distance seconds phase a puff, but only in the first third of the time
 		/// The axis is x, y, z or three numbers with commas; the phase (0 to 1) may be left out.</summary>
 		public sealed class Move { public string Joint; public How How; public Vector3 Axis; public float Amount, Seconds = 1f, Phase; }
 
@@ -90,6 +97,10 @@ namespace DynamicIslands.Editor
 				case How.Beat: turn = Quaternion.AngleAxis(m.Amount * (Mathf.Sin(a) + 0.28f * Mathf.Sin(2f * a)), m.Axis); break;
 				case How.Bob: off = m.Axis * (m.Amount * Mathf.Sin(a)); break;
 				case How.Breathe: size = 1f + m.Amount * Mathf.Sin(a); break;
+				case How.Open: { float u = a / (2f * Mathf.PI) / 0.26f, s = u < 1f ? Mathf.Sin(Mathf.PI * u) : 0f; turn = Quaternion.AngleAxis(m.Amount * s * s * (1f + 0.16f * Mathf.Sin(u * 25f)), m.Axis); break; }
+				case How.Drop: { float u = a / (2f * Mathf.PI), f = Mathf.Clamp01((u - 0.55f) / 0.15f); off = m.Axis * (m.Amount * f * f); size = u < 0.70f ? Mathf.Clamp01(u / 0.45f) : 0f; break; }
+				case How.Ring: { float u = Mathf.Clamp01(a / (2f * Mathf.PI) / 0.45f); off = m.Axis * (m.Amount * u * u); size = u < 1f ? 0.20f + 0.80f * Mathf.Sqrt(u) : 0f; break; }
+				case How.Whiff: { float u = Mathf.Clamp01(a / (2f * Mathf.PI) / 0.36f); off = m.Axis * (m.Amount * u); size = u < 1f ? Mathf.Clamp01(1.25f * Mathf.Sin(Mathf.PI * Mathf.Sqrt(u))) : 0f; break; }
 				case How.Puff: { float u = a / (2f * Mathf.PI); off = m.Axis * (m.Amount * u); size = Mathf.Clamp01(1.25f * Mathf.Sin(Mathf.PI * Mathf.Sqrt(u))); break; }
 			}
 		}
@@ -117,6 +128,17 @@ namespace DynamicIslands.Editor
 			new Spec { Name = "DI_TrophyArm", Model = "TrophyArm", Display = "The buoy that lost", Text = "The buoy held out for almost a minute.", Scale = 0.75f, Moves = "tip sway z 9 2.9; tip sway x 7 4.3", LightColor = 0xffd070, LightRange = 2f, LightPower = 0.55f, LightAt = new Vector3(0.08f, 0.6f, 0.05f), Middle = new Vector3(0.030f, 0.305f, 0.005f), Size = new Vector3(0.535f, 0.719f, 0.463f) },
 			new Spec { Name = "DI_TrophyVolcano", Model = "TrophyVolcano", Display = "A very small volcano", Text = "It has been about to erupt for as long as anyone can remember.", Clear = true, GlowDay = 0.55f, Moves = "palmaa sway z 6 3.7; palmaa sway x 4 4.9; palmbb sway z 6 3.3 .4; palmbb sway x 4 4.4; puff0 puff .2,1,0 .30 6 0; puff1 puff .2,1,0 .30 6 .25; puff2 puff .2,1,0 .30 6 .5; puff3 puff .2,1,0 .30 6 .75", Glow = "pulse", LightColor = 0xff7830, LightRange = 2.8f, LightPower = 0.8f, LightAt = new Vector3(0f, 0.36f, 0.24f), Middle = new Vector3(-0.002f, 0.201f, 0f), Size = new Vector3(0.572f, 0.408f, 0.565f) },
 			new Spec { Name = "DI_TrophyGeode", Model = "TrophyGeode", Display = "The night geode", Text = "A grey stone all day. At night it remembers what it is.", Scale = 0.85f, GlowDay = 0.1f, Glow = "pulse", LightColor = 0xa070ff, LightRange = 3f, LightPower = 0.9f, LightAt = new Vector3(0f, 0.32f, 0.26f), Middle = new Vector3(0f, 0.269f, -0.013f), Size = new Vector3(0.632f, 0.547f, 0.476f) },
+			// hidden in caves (indexes 29590-29599): the loot preset Decorations
+			new Spec { Name = "DI_DecorBat", Model = "DecorBat", Display = "The upside-down lodger", Text = "He pays his rent in moths, and always exactly on time.", Scale = 0.75f, Moves = "bat sway z 4 3.8; bat sway x 2.5 5.1; wingL open y 30 6.3; wingR open y -30 6.3; head sway y 9 7.7; earL open z -14 4.1 .4; earR open z 14 5.3 .7", Middle = new Vector3(-0.058f, 0.375f, 0.001f), Size = new Vector3(0.616f, 0.754f, 0.378f) },
+			new Spec { Name = "DI_DecorMushroom", Model = "DecorMushroom", Display = "Mushroom town", Text = "Population nine. Ten, when the snail is at home.", Scale = 0.75f, GlowDay = 0.12f, Moves = "capa sway z 1.6 5.3; capb sway z 2.2 4.3 .3; capc sway z 2.6 3.7 .6; lamp sway z 9 2.6; snail bob x .030 23", LightColor = 0xffc468, LightRange = 2.8f, LightPower = 0.85f, LightAt = new Vector3(0f, 0.22f, 0.30f), Middle = new Vector3(-0.006f, 0.312f, -0.015f), Size = new Vector3(0.659f, 0.630f, 0.548f) },
+			new Spec { Name = "DI_DecorCart", Model = "DecorCart", Display = "The last load", Text = "It has been leaving for years, but it keeps coming back for something.", Scale = 0.8f, GlowDay = 0.15f, Moves = "cart bob x .055 5.2; wheela sway z -50.8 5.2; wheelb sway z -50.8 5.2; lamp sway z 9 2.6", Glow = "candle", LightColor = 0xffc060, LightRange = 2.8f, LightPower = 0.8f, LightAt = new Vector3(0.28f, 0.30f, 0.16f), Middle = new Vector3(0.001f, 0.359f, 0.001f), Size = new Vector3(0.785f, 0.744f, 0.428f) },
+			new Spec { Name = "DI_DecorSkull", Model = "DecorSkull", Display = "Old Bear's birthday", Text = "He is far too old for so few candles, and far too polite to say so.", Scale = 0.75f, GlowDay = 0.8f, Moves = "flamea sway z 7 1.3; flamea breathe - .13 .8; flameb sway z 7 1.1 .3; flameb breathe - .13 .7 .5; flamec sway z 7 1.2 .6; flamec breathe - .13 .75 .2", Glow = "candle", LightColor = 0xffb050, LightRange = 3.2f, LightPower = 0.9f, LightAt = new Vector3(0f, 0.68f, 0.14f), Middle = new Vector3(-0.003f, 0.347f, -0.001f), Size = new Vector3(0.577f, 0.700f, 0.519f) },
+			new Spec { Name = "DI_DecorFossil", Model = "DecorFossil", Display = "The stone fish", Text = "It has been holding its breath for a very long time.", Middle = new Vector3(0f, 0.300f, 0.016f), Size = new Vector3(0.540f, 0.600f, 0.227f) },
+			new Spec { Name = "DI_DecorDrip", Model = "DecorDrip", Display = "The drip clock", Text = "Always on time, though it has never said which time.", Scale = 0.8f, GlowDay = 0.1f, GlowNight = 0.8f, Moves = "drop drop y -.215 3.4 .62; ringa breathe - .07 3.4; ringb ring y -.012 3.4 .92", LightColor = 0x70c8ff, LightRange = 2.2f, LightPower = 0.5f, LightAt = new Vector3(0f, 0.34f, 0.10f), Middle = new Vector3(-0.003f, 0.395f, 0.027f), Size = new Vector3(0.755f, 0.805f, 0.454f) },
+			new Spec { Name = "DI_DecorPainting", Model = "DecorPainting", Display = "The oldest postcard", Text = "Weather fine, whale large, wish you were here.", Scale = 0.75f, GlowDay = 0.7f, Moves = "flame sway z 7 1.2; flame sway x 5 .9; flame breathe - .12 .7; flamein sway z 9 .8; flamein breathe - .15 .5", Glow = "candle", LightColor = 0xffa040, LightRange = 3.2f, LightPower = 0.95f, LightAt = new Vector3(0.24f, 0.46f, 0.22f), Middle = new Vector3(-0.023f, 0.347f, 0.022f), Size = new Vector3(0.647f, 0.698f, 0.481f) },
+			new Spec { Name = "DI_DecorDragon", Model = "DecorDragon", Display = "The stone that snores", Text = "A perfectly ordinary stone. Please keep your voice down all the same.", Scale = 0.8f, Clear = true, Moves = "body breathe - .022 4.6; head bob y .007 4.6 .05; tail sway y 2.5 9.2; puff0 whiff -.5,1,.5 .22 9.2 .10; puff1 whiff -.5,1,.45 .18 9.2 .04", Middle = new Vector3(0.003f, 0.162f, 0.005f), Size = new Vector3(0.709f, 0.332f, 0.676f) },
+			new Spec { Name = "DI_DecorKnight", Model = "DecorKnight", Display = "The unfinished knight", Text = "The sculptor only went out for lunch. The knight is being very patient about it.", Scale = 0.75f, GlowDay = 0.1f, GlowNight = 0.75f, Glow = "pulse", LightColor = 0xff90a8, LightRange = 2.6f, LightPower = 0.7f, LightAt = new Vector3(0f, 0.42f, 0.26f), Middle = new Vector3(0.002f, 0.345f, 0.005f), Size = new Vector3(0.555f, 0.698f, 0.449f) },
+			new Spec { Name = "DI_DecorWorms", Model = "DecorWorms", Display = "Glow-worm curtain", Text = "Best hung somewhere dark. The worms would like it known that they are not beads.", Scale = 0.75f, GlowDay = 0.12f, Moves = "t0 sway z 5 3.6 0.0; t0 sway x 3 4.9 0.0; t1 sway z 4 4.1 0.13; t1 sway x 4 5.6 0.29; t2 sway z 6 3.3 0.26; t2 sway x 3.5 4.3 0.58; t3 sway z 5 4.6 0.39; t3 sway x 3 4.9 0.87; t4 sway z 4.5 3.6 0.52; t4 sway x 4 5.6 0.16; t5 sway z 5 4.1 0.65; t5 sway x 3.5 4.3 0.45; t6 sway z 4 3.3 0.78; t6 sway x 3 4.9 0.74; t7 sway z 6 4.6 0.91; t7 sway x 4 5.6 0.03; t8 sway z 5 3.6 0.04; t8 sway x 3.5 4.3 0.32; t9 sway z 4.5 4.1 0.17; t9 sway x 3 4.9 0.61; t10 sway z 5 3.3 0.3; t10 sway x 4 5.6 0.9; t11 sway z 4 4.6 0.43; t11 sway x 3.5 4.3 0.19; t12 sway z 6 3.6 0.56; t12 sway x 3 4.9 0.48", Glow = "pulse", LightColor = 0x50f0d0, LightRange = 3.2f, LightPower = 0.95f, LightAt = new Vector3(0f, 0.30f, 0.08f), Middle = new Vector3(0.002f, 0.327f, 0.003f), Size = new Vector3(0.827f, 0.685f, 0.396f) },
 		};
 	}
 }

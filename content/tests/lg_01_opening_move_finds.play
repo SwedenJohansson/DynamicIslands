@@ -1,0 +1,13 @@
+# Opening Move: the notes and finds that no quest asks for
+island Opening Move
+offset 0 0
+hour 10
+expect step 0
+run CIClearInventory
+wait 1
+open Lost Socks and Others
+wait 3
+expect item DI_DecorMushroom 1
+read Freight Slip 1
+read Not Lost Property
+expect step 0
