@@ -1675,7 +1675,7 @@ namespace DynamicIslands.Editor
 		{
 			Transform t = c.transform;
 			while (t.parent != null && t.parent != transform) t = t.parent;
-			return t.parent == transform && (t.name.StartsWith("Caravan_", System.StringComparison.Ordinal) || t.name.StartsWith("Van_", System.StringComparison.Ordinal));
+			return t.parent == transform && (t.name.StartsWith("Caravan_", System.StringComparison.Ordinal) || t.name.StartsWith("Van_", System.StringComparison.Ordinal) || HouseClear(t.name) > 0f);
 		}
 		internal const float LoneEdgeStep = 4.5f; // (c3z47: m a sunk edge cell may lie under a neighbour past the arch's height - under CICaveGapsLook's LoneSheerMax 5)
 		internal const float LoneEdgeRise = 1.2f, LoneEdgeBand = 8f; // (how steeply a lone den's skin may rise off its edge, and how far past LoneRun that holds)
@@ -1740,6 +1740,20 @@ namespace DynamicIslands.Editor
 			"^(Block_|RT_(Wall|Floor|Fence|Stair)|Relay_(Wall|Floor)|Caravan|VendingMachine|campfire|UT_DogCage|Box |VP_Wagon|Balboa_DecorationPrefabBase_SimpleTent|Placeable_|Story_(Light|Islander|Collectible)|Note_)");
 		internal const float KeepBuiltClear = 1.5f;
 
+		/// <summary>Raft's ready-made buildings and vehicles, one object each: m round the pivot the hill keeps off (half its length
+		/// and a step), 0 = none of them. (12-30: the ice cave's hill reached 30 m over to Frost Hollow's igloo and stood in its room.)</summary>
+		static float HouseClear(string n)
+		{
+			if (n.StartsWith("TP_Igloo_Large", System.StringComparison.Ordinal)) return 12f;
+			if (n.StartsWith("TP_Igloo_Medium", System.StringComparison.Ordinal)) return 10.5f;
+			if (n.StartsWith("TP_Igloo_", System.StringComparison.Ordinal) || n.StartsWith("Balboa_Shack", System.StringComparison.Ordinal) || n.StartsWith("Varuna BreakRoomBuilding", System.StringComparison.Ordinal)) return 8f;
+			if (n.StartsWith("SnowmobileShedMesh", System.StringComparison.Ordinal)) return 6f;
+			if (n.StartsWith("Van", System.StringComparison.Ordinal) && n.Length > 3 && (n[3] == '_' || char.IsDigit(n[3])) || n.StartsWith("TP_ElectricalBuilding", System.StringComparison.Ordinal)) return 4.5f;
+			if (n.StartsWith("TP_SnowVehicle", System.StringComparison.Ordinal) || n.StartsWith("Reef_Container", System.StringComparison.Ordinal) || n.StartsWith("VP_Dumpster", System.StringComparison.Ordinal)
+				|| n.StartsWith("VP_MetalCrate", System.StringComparison.Ordinal) || n.StartsWith("VP_PortableToilet", System.StringComparison.Ordinal) || n.StartsWith("VP_Forklift", System.StringComparison.Ordinal)) return 3f;
+			return 0f;
+		}
+
 		/// <summary>The island's buildings and camps (12-30): a cave's hill dips round these too where they stand out past the
 		/// caves - Cirrus Silo Farm's hedge maze and Shelter Atoll's wooden one lay half under the hill of the cave next to them,
 		/// Charbone Cove's tent and cages, a caravan. Only for KeepHollows: no dry dome shrinks for a fence.</summary>
@@ -1747,7 +1761,11 @@ namespace DynamicIslands.Editor
 		{
 			var list = new List<Keep>();
 			foreach (Transform o in transform) // (by their names: a wall without settings has no IslandObjectRef)
-				if (o.gameObject.activeSelf && Built.IsMatch(o.name)) list.Add(new Keep { Pos = o.position, What = o.name, Clear = KeepBuiltClear, Built = true });
+			{
+				if (!o.gameObject.activeSelf) continue;
+				float house = HouseClear(o.name);
+				if (house > 0f || Built.IsMatch(o.name)) list.Add(new Keep { Pos = o.position, What = o.name, Clear = Mathf.Max(house, KeepBuiltClear), Built = true });
+			}
 			return list;
 		}
 
@@ -1827,7 +1845,7 @@ namespace DynamicIslands.Editor
 					// (a tent's own cloth, a house's own upper wall and roof)
 					Transform part = h.collider.transform;
 					while (part.parent != null && part.parent != transform) part = part.parent;
-					if (part.parent == transform && Built.IsMatch(part.name)) continue;
+					if (part.parent == transform && (Built.IsMatch(part.name) || HouseClear(part.name) > 0f)) continue;
 				}
 				return false;
 			}

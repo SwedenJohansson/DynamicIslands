@@ -90,9 +90,16 @@ place TP_SnowDrift02 - at -2 -4 ground sit
 
 # --- The station village on the east shore: domes (dark until the reactor runs), crates and barrels, the radio mast, the station log -------
 clear at 75 -10 r=22
-place TP_Igloo_Large_1 dome at 81 -1 centred sit yaw=200
-place TP_Igloo_Medium_1 - at 90 14 centred sit yaw=150
-place TP_Igloo_Small_1 - at 89 -26 centred sit yaw=-30
+# (item 636: "sit" sank it to the lowest ground under its edge, the room full of snow: a level pad, its floor just over it)
+brush flatten at 81 -1 r=13 s=40 frames=300 h=3.4
+brush smooth at 81 -1 r=15 s=4 frames=10
+brush flatten at 81 -1 r=12.5 s=40 frames=300 h=3.4
+place TP_Igloo_Large_1 dome at 81 -1 centred h=3.45 yaw=200
+clear at 90 14 r=11 only=Rock
+brush flatten at 90 14 r=11 s=40 frames=300 h=2.4
+place TP_Igloo_Medium_1 - at 90 14 centred h=2.45 yaw=150
+brush flatten at 89 -26 r=8.5 s=40 frames=300 h=2.8
+place TP_Igloo_Small_1 - at 89 -26 centred h=2.85 yaw=-30
 place TP_TelephoneAntenna mast at 60 12 centred sit
 place Note_Board stationlog at 70 -12 ground yaw=80
 place Loot_Crate toolcrate at 72.5 -17 ground sit yaw=10

@@ -185,7 +185,8 @@ pop
 
 # --- The moon on the hilltop: Temperance's dome house tinted pale silver, the booth inside (the console, screens, the
 # director's journal); the back lot behind it - prop crates, a spare "sun", the set's guard dogs ------------------------
-place TP_Igloo_Small_1 moondome at -4 2 h=12.5 sit
+# (item 636: the bare igloo - the furnished one's own dining table stood in the console)
+place TP_Igloo_Small moondome at -4 2 h=12.5 sit
 place VG_ControlBoard console at -4 3.5 h=12.6 sit scale=0.45
 place Placeable_Table_Basic - at -4 5.4 h=12.6 sit
 place Balboa_DecorationPrefabBase_Flatscreen - at -4.8 5.4 h=14 drop

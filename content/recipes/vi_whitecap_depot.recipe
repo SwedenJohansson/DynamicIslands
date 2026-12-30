@@ -71,12 +71,14 @@ place Placeable_Lantern_FireBasket - at 2 -2 ground sit
 place Zone_Trigger depotyard at 0 -4 ground y=1
 
 # ===== The igloo camp: Maren's sled and her box, her note, the frosthorn ======================================================================
-place TP_Igloo_Small_1 - at 25 -23 ground sit yaw=220
+# (item 636: "sit" sank it to the lowest ground under its edge, the room full of snow: a level pad, its floor just over it)
+brush flatten at 25 -23 r=8.5 s=40 frames=300 h=2.7
+place TP_Igloo_Small_1 - at 25 -23 h=2.75 yaw=220
 place TP_SnowVehicle02 marensled at 19 -16 ground sit yaw=130
 place Loot_Chest marenbox at 21 -18 ground sit yaw=300
-place Note_Paper marennote at 24 -19 ground sit yaw=40
+place Note_Paper marennote at 18.1 -24.6 ground sit yaw=40
 place Zone_Trigger igloocamp at 23 -21 ground y=1
-place TP_Moontown_Barrel04 - at 20 -20 ground sit
+place TP_Moontown_Barrel04 - at 18.6 -19.4 ground sit
 place TP_SnowDrift03 - at 27 -18 ground sit yaw=60
 place Creature_Frosthorn frosthorn at 22.3 -29.4 ground
 prop frosthorn creature.count=1

@@ -850,7 +850,7 @@ namespace DynamicIslands.Editor
 			bool antenna = k.Ground(top) > k.Sea + 3f && k.IsFree(top, 10f);
 			if (antenna) { k.Clear(top, 5f); Foot(k, new Frame(top, 0f, k.Ground(top)), "TP_TelephoneAntenna_NoQuestItem", 0f, 0f, Rf(r, 0f, 360f)); }
 			Vector2? flat = FindR(k, r, k.Mid, s.Radius * 0.7f, (above, slope) => above > 2f && slope < 8f, 20f);
-			if (flat.HasValue) { k.Clear(flat.Value, 12f); Stand(k, "TP_Igloo_Large_1", flat.Value, Rf(r, 0f, 360f), 0.3f); }
+			if (flat.HasValue) { k.Clear(flat.Value, 12f); Stand(k, "TP_Igloo_Large_1", flat.Value, Rf(r, 0f, 360f), 0f); }
 			return "Temperance's " + put + " big rock(s)" + (antenna ? ", the antenna on the top" : "") + (flat.HasValue ? ", a large igloo" : "");
 		}
 

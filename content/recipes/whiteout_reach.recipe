@@ -51,8 +51,11 @@ clear at 37 31 r=8
 # --- The camp: the mess dome, the commander's dome, the boiler house between them, the snowmobile shed with its
 # snow vehicles, the store (Raft's wooden walls under a wooden roof) ---------------------------------------------------
 # (the domes in the shelf's level middle, their doors to the boiler house: on its sloping edge their legs showed)
-place TP_Igloo_Small messdome at 4 36 ground
-place TP_Igloo_Small_1 commandersdome at 24 37 ground
+# (item 636: "sit" sank it to the lowest ground under its edge, the room full of snow: a level pad, its floor just over it)
+brush flatten at 4 36 r=8 s=40 frames=300 h=11.5
+brush flatten at 24 37 r=8 s=40 frames=300 h=11.5
+place TP_Igloo_Small messdome at 4 36 h=11.55
+place TP_Igloo_Small_1 commandersdome at 24 37 h=11.55
 place TP_ElectricalBuilding boiler at 14 26.5 ground yaw=180
 place Table_Common_01 - at 3 35.5 ground yaw=90
 place Note_Paper commandersorder at 3 35.5 h=13.4 sit drop yaw=15

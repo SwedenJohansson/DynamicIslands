@@ -37,8 +37,11 @@ clear at -2 18 r=8
 brush smooth at 2 -40 r=18 s=5 frames=30
 
 # --- The village: two Moontown igloo houses ---------------------------------------------------------------------
-place TP_Igloo_Small_1 igloo1 at 17 9 yaw=180
-place TP_Igloo_Small_2 igloo2 at 17 -9 yaw=0
+# (item 636: "sit" sank it to the lowest ground under its edge, the room full of snow: a level pad, its floor just over it)
+brush flatten at 17 9 r=8.5 s=40 frames=300 h=2.9
+place TP_Igloo_Small_1 igloo1 at 17 9 h=2.95 yaw=180
+brush flatten at 17 -9 r=8.5 s=40 frames=300 h=2.9
+place TP_Igloo_Small_2 igloo2 at 17 -9 h=2.95 yaw=0
 place TP_Moontown_SealedCrate02_Clean - at 23 1.5 sit yaw=20
 place Note_Papers researchlog at 23 1.5 y=1.6 sit drop yaw=20
 place TP_Moontown_TarpCrate02_Clean - at 23.5 -2 sit yaw=-10
