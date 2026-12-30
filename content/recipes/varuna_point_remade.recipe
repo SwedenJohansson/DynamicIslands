@@ -82,7 +82,7 @@ place VP_Scaffolding_M_Open - at 27.5 -5.5 h={10+$sy}
 next
 place VP_Skylift_Extended - at 33.5 1.5 ground yaw=20
 # (12-27: the toilet stands on their feet - PlacementOptions.StandsAs)
-place VP_PortableToilet - at 34 -11 ground yaw=-90
+place VP_PortableToilet - at 37.4 -11 y=0 yaw=-90
 # (the bricks on the yard by the north scaffold: at 34 -5 they stood on the yard's east cliff, a 1 m-in-1 m slope, set down
 # at its foot and their middle buried, CIGroundIslands)
 place VP_BrickStack01 - at 27.4 -3 ground yaw=0
@@ -97,13 +97,15 @@ place Note_Paper foremanslog at 13.3 -2.6 h=12 sit drop yaw=80
 # stood up to 0.79 m over the slope under its tracks - the ground check, IG2, 2026-10-12)
 place VP_Excavator - at 4.5 3 h=10.05 sit yaw=-80
 place VP_Forklift - at 10 4 ground yaw=80
-place VP_Dumpster01 - at -1 -3 ground yaw=90
+# (item 636: out of the slope)
+brush flatten at -1 -3 r=3.6 s=40 frames=300 h=10
+place VP_Dumpster01 - at -0.6 -2.8 y=0 yaw=90
 place VP_ConcretePipe01 - at 18 -12 ground yaw=90
 place VP_ConcretePipe02 - at 20.8 -13 ground yaw=80
 place VP_SteelBeam02 - at 19.5 -8.5 ground yaw=5
 place VP_SteelBeam02 - at 19.5 -8.5 y=0.65 ground yaw=8
 place VP_StorageCrate02 - at 0 -11 ground yaw=10
-place VP_MetalCrate01 - at -0.5 -7.5 ground yaw=-5
+place VP_MetalCrate01 - at -3.4 -8.6 y=0 yaw=-5
 # (the rubble under the excavator's bucket, half size, on the yard at the hill's foot: at -3 4, full size, it lay on the
 # hillside, set down at the foot and its middle 2 m under the hill, CIGroundIslands)
 place Zone_Trigger site at 14 -1 h=11.2
@@ -117,7 +119,8 @@ place "Box Small" partcrate4 at 16 -30 ground yaw=10
 
 # --- The deep under the point, north of the tower: the foreman's strongbox where the storm threw it - and its keeper ---
 # (box agent 10-25: at 12 29 the point is now land 3 m up - the box sat 14 m in it; the deep is off the north shore, 14 m down)
-place VG_Safe strongbox at 18 70 ground sit yaw=180
+brush flatten at 18 70 r=2.6 s=40 frames=300
+place VG_Safe strongbox at 18 70 y=0 yaw=180
 place Zone_Trigger deep at 18 70 ground y=2
 place Creature_AnglerFish angler at 18 74 ground y=3
 # (agent Q 10-30, REACH: no way back out of the sea by the deep - the shore over it is a 2 m bank; a sandy slope up

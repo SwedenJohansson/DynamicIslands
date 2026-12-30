@@ -36,6 +36,13 @@ brush raise at 0 -5 r=55 s=20 frames=18
 brush raise at -8 -10 r=28 s=20 frames=10
 brush rock at -6 -8 r=30 s=10 frames=40
 brush rock from -6 -8 to 10 -40 r=12 s=10 frames=30
+# (item 636: the hill stood inside the log house)
+brush flatten at 71.70 -16.00 r=3.6 s=40 frames=300 h=2.6
+brush flatten at 71.70 -12.00 r=3.6 s=40 frames=300 h=2.6
+brush flatten at 75.60 -16.00 r=3.6 s=40 frames=300 h=2.6
+brush flatten at 75.60 -12.00 r=3.6 s=40 frames=300 h=2.6
+brush flatten at 79.40 -16.00 r=3.6 s=40 frames=300 h=2.6
+brush flatten at 79.40 -12.00 r=3.6 s=40 frames=300 h=2.6
 
 # --- The mining camp on the east beach: levelled, cleared ------------------------------------------------------------
 brush flatten at 80 -2 r=14 s=20 frames=40
