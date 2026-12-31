@@ -637,6 +637,8 @@ namespace DynamicIslands
 						yield return new WaitForSeconds(0.5f);
 						Behaviours.Fire(playEntry, piece.Index, "use", true);
 						yield return new WaitForSeconds(0.5f);
+						// (the joined player: the host answers, and while it saves its world that takes a second or two)
+						for (float cT = 0f; cT < 6f && !MechFeatures.CarryingLocal; cT += Time.unscaledDeltaTime) yield return null;
 						Check(ref ok, MechFeatures.CarryingLocal, "the player carries '" + cName + "'");
 						if (!MechFeatures.CarryingLocal) break;
 						// the player's own turn is kept (Raft's mouse look sets it again each frame): the place to stand follows from it
@@ -676,6 +678,7 @@ namespace DynamicIslands
 						PlayerMove.To(cMe, cStand);
 						yield return new WaitForSeconds(0.7f);
 						MechFeatures.DropMine();
+						for (float cT = 0f; cT < 6f && MechFeatures.CarryingLocal; cT += Time.unscaledDeltaTime) yield return null;
 						yield return new WaitForSeconds(0.7f);
 						Vector3 cd = piece.transform.position - cTo;
 						Check(ref ok, !MechFeatures.CarryingLocal && new Vector2(cd.x, cd.z).magnitude < 2f, "'" + cName + "' put down by " + t[to + 1] + " " + t[to + 2] + " ("

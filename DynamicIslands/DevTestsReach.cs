@@ -1196,7 +1196,7 @@ namespace DynamicIslands
 					{
 						string gate;
 						if (ir.Props.Keys.Count(k => k.StartsWith("if.")) != 1 || !ir.Props.TryGetValue("if.use", out gate)) continue;
-						var gm = System.Text.RegularExpressions.Regex.Match((gate ?? "").Trim(), @"^has\|story:([A-Za-z0-9_-]+)(\|\d+)?$");
+						var gm = System.Text.RegularExpressions.Regex.Match((gate ?? "").Trim(), @"^(?:has|take)\|story:([A-Za-z0-9_-]+)(\|\d+)?$");
 						if (!gm.Success || !given.Contains(gm.Groups[1].Value)) continue;
 						storyGated = true;
 					}
@@ -1341,8 +1341,22 @@ namespace DynamicIslands
 				}
 			}
 			// under water: 1 m cells with room for a swimmer, where something of the island lies below the surface
+			// (12-31: only within 6 m of a piece that reaches under the surface; over bare sea floor there is nothing to swim round,
+			// so the floor is joined to the surface over it by one line - Wirewalker's 380 x 430 m of sea floor made 4.9 million
+			// swim cells, 20 minutes of a check whose targets all lie within a few metres of a piece)
 			float vc = 1f;
 			int vstep = Mathf.Max(1, Mathf.RoundToInt(vc / g.Cell));
+			var pieceNear = new bool[g.NX, g.NZ];
+			foreach (Collider pc in e.Root.GetComponentsInChildren<Collider>(false))
+			{
+				if (!pc.enabled || pc.isTrigger || pc is TerrainCollider || (mask & (1 << pc.gameObject.layer)) == 0) continue;
+				Bounds pb = pc.bounds;
+				if (pb.min.y > RSea + 0.5f) continue;
+				int i0 = Mathf.Max(0, Mathf.FloorToInt((pb.min.x - 6f - g.X0) / g.Cell)), i1 = Mathf.Min(g.NX - 1, Mathf.CeilToInt((pb.max.x + 6f - g.X0) / g.Cell));
+				int j0 = Mathf.Max(0, Mathf.FloorToInt((pb.min.z - 6f - g.Z0) / g.Cell)), j1 = Mathf.Min(g.NZ - 1, Mathf.CeilToInt((pb.max.z + 6f - g.Z0) / g.Cell));
+				for (int a = i0; a <= i1; a++) for (int c = j0; c <= j1; c++) pieceNear[a, c] = true;
+			}
+			int bareColumns = 0;
 			for (int i = 0; i < g.NX; i += vstep)
 			{
 				for (int j = 0; j < g.NZ; j += vstep)
@@ -1354,6 +1368,24 @@ namespace DynamicIslands
 						if (underCols.Contains((i + a) * g.NZ + j + c) && lowest.TryGetValue((i + a) * g.NZ + j + c, out lo)) deep = Mathf.Min(deep, lo);
 					}
 					if (deep == float.MaxValue) continue;
+					bool byPiece = false;
+					for (int a = 0; a < vstep; a++) for (int c = 0; c < vstep; c++) if (i + a < g.NX && j + c < g.NZ && pieceNear[i + a, j + c]) byPiece = true;
+					if (!byPiece)
+					{
+						bareColumns++;
+						for (int a = 0; a < vstep; a++) for (int c = 0; c < vstep; c++)
+						{
+							List<int> bare = g.At(i + a, j + c);
+							if (bare == null) continue;
+							int onTop = -1;
+							foreach (int b in bare) if (g.Kind[b] == 1) onTop = b;
+							if (onTop < 0) continue;
+							foreach (int b in bare)
+								if (g.Kind[b] == 0 && g.Pos[b].y < RSea - 0.5f && !Between(g.Pos[onTop], g.Pos[b] + Vector3.up * 0.9f, mask)) { g.Link(onTop, b); g.Link(b, onTop); }
+						}
+						if (++work % 64 == 0 && slice.ElapsedMilliseconds >= 25) { hbProg++; yield return null; slice.Reset(); slice.Start(); }
+						continue;
+					}
 					float x = g.X0 + (i + vstep * 0.5f) * g.Cell, z = g.Z0 + (j + vstep * 0.5f) * g.Cell;
 					for (int k = 0; ; k++)
 					{
@@ -1366,7 +1398,7 @@ namespace DynamicIslands
 					}
 				}
 			}
-			Log("  reach grid '" + name + "': " + g.NX + "x" + g.NZ + " cells of " + g.Cell.ToString("F2") + " m, " + g.Pos.Count + " spots (" + sw.ElapsedMilliseconds + " ms)");
+			Log("  reach grid '" + name + "': " + g.NX + "x" + g.NZ + " cells of " + g.Cell.ToString("F2") + " m, " + g.Pos.Count + " spots, " + g.Vox.Count + " of them under water, " + bareColumns + " columns of bare sea floor (" + sw.ElapsedMilliseconds + " ms)");
 
 			// (each slice moves the heartbeat's prog on: Biome Seven's grid and links took over 20 min on box3, the heartbeat read
 			// step=0 prog=0 all that time and the runner called it stalled and stopped the phase, bugfix 11-26 s6t)
@@ -1577,12 +1609,19 @@ namespace DynamicIslands
 			// there", 12-22 sweep. Every standing spot within 3 m of the near end's floor links to the standing spot nearest the
 			// far end, at most 6 m under it - the walker is put there, as at a teleport)
 			{
-				int zl = 0, zs = 0;
-				foreach (MeshPath_Zipline_Landmark line in e.Root.GetComponentsInChildren<MeshPath_Zipline_Landmark>(false))
+				// (a line the quest shows later - Wirewalker's three, each let out by its winch - counts too: shown for a moment to
+				// read its ends, and hidden again; its ride is the play's zipride, 12-31)
+				int zl = 0, zs = 0, zHidden = 0;
+				foreach (MeshPath_Zipline_Landmark line in e.Root.GetComponentsInChildren<MeshPath_Zipline_Landmark>(true))
 				{
 					Vector3 zn, zf;
-					if (!ZiplineEnds.Ends(line.gameObject, null, Vector3.zero, out zn, out zf)) continue;
-					Vector3 start = ZiplineEnds.NearFloor(line.gameObject) ?? zn;
+					var zShown = new List<GameObject>();
+					for (Transform zt = line.transform; zt != null && zt != e.Root.transform; zt = zt.parent) if (!zt.gameObject.activeSelf) { zt.gameObject.SetActive(true); zShown.Add(zt.gameObject); }
+					bool zEnds; Vector3 start;
+					try { zEnds = ZiplineEnds.Ends(line.gameObject, null, Vector3.zero, out zn, out zf); start = zEnds ? ZiplineEnds.NearFloor(line.gameObject) ?? zn : Vector3.zero; }
+					finally { foreach (GameObject zg in zShown) zg.SetActive(false); }
+					if (!zEnds) continue;
+					if (zShown.Count > 0) zHidden++;
 					int dst = -1; float best = 99f;
 					foreach (int k in NearNodes(g, new Bounds(zf + Vector3.down * 3f, new Vector3(1f, 6f, 1f)), 3f))
 					{
@@ -1596,7 +1635,7 @@ namespace DynamicIslands
 						if (k != dst && g.Kind[k] == 0 && Mathf.Abs(g.Pos[k].y - start.y) < 2f) { g.Link(k, dst); g.Tele.Add(ReachGrid.TeleKey(k, dst)); zs++; }
 					if (zs > n0) zl++;
 				}
-				if (zl > 0) report.Add("REACH " + name + " | ziplines | - | NOTE " + zl + " line(s) ridden near end to far end: " + zs + " hook-on spots");
+				if (zl > 0) report.Add("REACH " + name + " | ziplines | - | NOTE " + zl + " line(s) ridden near end to far end: " + zs + " hook-on spots" + (zHidden > 0 ? "; " + zHidden + " of them shown later by the quest" : ""));
 			}
 			// where the open sea is: the grid's edge
 			var sea = new List<int>();

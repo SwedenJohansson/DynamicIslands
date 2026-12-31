@@ -1417,6 +1417,60 @@ namespace DynamicIslands
 			Log("  caught a " + (animal != null ? animal.behaviourType + ", spawner " + (animal.connectedSpawner != null ? "still" : "none") : "?"));
 		}
 
+		/// <summary>How high an animal's feet are over the ground (or floor) under it; a point under the ground reads negative.</summary>
+		static float CatchOverGround(AI_NetworkBehaviour a)
+		{
+			RaycastHit h;
+			Vector3 p = a.transform.position;
+			float best = float.MinValue;
+			Vector3 from = p + Vector3.up * 40f;
+			for (int i = 0; i < 12 && Physics.Raycast(from, Vector3.down, out h, 120f, 1 << IslandSpawner.TerrainLayer, QueryTriggerInteraction.Ignore); i++)
+			{
+				if (h.collider is TerrainCollider) return p.y - h.point.y;
+				if (h.point.y <= p.y + 0.6f && best == float.MinValue) best = h.point.y;
+				from = h.point + Vector3.down * 0.05f;
+			}
+			return best == float.MinValue ? -99f : p.y - best;
+		}
+
+		[ConsoleCommand(name: "CICatchDrop", docs: "Dev, in game (either player), 12-31: an animal of an island is netted, carried and put down where it was: it must stay on the ground (llama Bramble lay 5 m under it on the joined player's game). CICatchDrop <island> <kind>; CICatchDrop look <island> <kind> = only the heights, on the other game")]
+		public static void CatchDropCommand(string[] args)
+		{
+			bool look = args.Length > 0 && args[0] == "look";
+			if (look) args = args.Skip(1).ToArray();
+			if (args.Length < 2) { Fail("CICatchDrop [look] <island> <kind>"); return; }
+			string kind = args[args.Length - 1];
+			IslandWorldState.Entry e = LoadedIsland(args.Take(args.Length - 1).ToArray());
+			if (e != null) StartTest(CatchDropRoutine(e, kind, look));
+		}
+
+		static IEnumerator CatchDropRoutine(IslandWorldState.Entry e, string kind, bool look)
+		{
+			Func<List<AI_NetworkBehaviour_Domestic>> near = () => UnityEngine.Object.FindObjectsOfType<AI_NetworkBehaviour_Domestic>().Where(x => x != null && x.behaviourType.ToString().Equals(kind, StringComparison.OrdinalIgnoreCase)
+				&& new Vector2(x.transform.position.x - e.Position.x, x.transform.position.z - e.Position.z).magnitude < CustomIslandSpawner.LandRadius(e.Name) + 60f).ToList();
+			List<AI_NetworkBehaviour_Domestic> all = near();
+			if (all.Count == 0) { Fail("catch drop: no " + kind + " at " + e.HostName); yield break; }
+			bool ok = true;
+			if (look)
+			{
+				foreach (AI_NetworkBehaviour_Domestic a in all) { float o = CatchOverGround(a); Check(ref ok, o > -0.5f && o < 1.5f, "the " + kind + " " + a.ObjectIndex + " stands on the ground here (" + o.ToString("F2") + " m over it)"); }
+				if (ok) Log("PASS: catch drop look"); else Fail("catch drop look");
+				yield break;
+			}
+			AI_NetworkBehaviour_Domestic an = all.FirstOrDefault(x => x.captureScript != null && x.captureScript.IsCapturable) ?? all[0];
+			Log("  before: " + CatchOverGround(an).ToString("F2") + " m over the ground");
+			yield return ScCarryHome(an, false);
+			for (int s = 0; s <= 20 && an != null; s += 4)
+			{
+				float o = CatchOverGround(an);
+				Log("  " + s + " s after it was put down: " + o.ToString("F2") + " m over the ground, at " + (an.transform.position - e.Position).ToString("F1") + ", gravity " + (an.movement != null && an.movement.useGravity) + ", carried " + (an.carryScript != null && an.carryScript.IsBeingCarried)
+					+ ", parent " + (an.transform.parent != null ? an.transform.parent.name : "none"));
+				if (s == 20) Check(ref ok, o > -0.5f && o < 1.5f, "the " + kind + " put down stays on the ground (" + o.ToString("F2") + " m over it)");
+				yield return new WaitForSeconds(4f);
+			}
+			if (ok) Log("PASS: catch drop " + kind); else Fail("catch drop " + kind);
+		}
+
 		static IEnumerator ScCatchCheckRoutine()
 		{
 			yield return new WaitForSeconds(5f);
