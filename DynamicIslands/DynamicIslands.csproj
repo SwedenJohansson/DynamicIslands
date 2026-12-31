@@ -274,6 +274,7 @@
     <Compile Include="ObjectInspectorMech.cs" />
     <Compile Include="ObjectInspectorTrade.cs" />
     <Compile Include="WorldDirector.cs" />
+    <Compile Include="AnimalDrop.cs" />
     <Compile Include="AnimalLooks.cs" />
     <Compile Include="WorldRandomizer.cs" />
     <Compile Include="WorldOptions.cs" />

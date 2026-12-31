@@ -1396,6 +1396,7 @@ namespace DynamicIslands
 		}
 
 		/// <summary>Nets an animal and carries it: to the raft (home) or puts it down where it is.</summary>
+		static float catchLow;
 		static IEnumerator ScCarryHome(AI_NetworkBehaviour_Domestic animal, bool home)
 		{
 			if (animal == null) yield break;
@@ -1411,6 +1412,7 @@ namespace DynamicIslands
 			for (float t = 0; animal != null && animal.carryScript != null && !animal.carryScript.IsBeingCarried && t < 10f; t += 0.25f) yield return new WaitForSeconds(0.25f);
 			if (home) { OnRaftCommand(); yield return new WaitForSeconds(1.5f); }
 			else yield return new WaitForSeconds(1f);
+			if (catchLow > 0f) player.transform.position += Vector3.down * catchLow;
 			if (animal != null && animal.carryScript != null && animal.carryScript.OnStopCarry != null) animal.carryScript.OnStopCarry(player, false);
 			for (float t = 0; animal != null && animal.carryScript != null && animal.carryScript.IsBeingCarried && t < 10f; t += 0.25f) yield return new WaitForSeconds(0.25f);
 			yield return new WaitForSeconds(1f);
@@ -1433,11 +1435,12 @@ namespace DynamicIslands
 			return best == float.MinValue ? -99f : p.y - best;
 		}
 
-		[ConsoleCommand(name: "CICatchDrop", docs: "Dev, in game (either player), 12-31: an animal of an island is netted, carried and put down where it was: it must stay on the ground (llama Bramble lay 5 m under it on the joined player's game). CICatchDrop <island> <kind>; CICatchDrop look <island> <kind> = only the heights, on the other game")]
+		[ConsoleCommand(name: "CICatchDrop", docs: "Dev, in game (either player), 12-31: an animal of an island is netted, carried and put down where it was: it must stay on the ground (llama Bramble lay 5 m under it on the joined player's game). CICatchDrop <island> <kind>; CICatchDrop low <island> <kind> = its carrier 15 cm lower; CICatchDrop look <island> <kind> = only the heights, on the other game")]
 		public static void CatchDropCommand(string[] args)
 		{
 			bool look = args.Length > 0 && args[0] == "look";
-			if (look) args = args.Skip(1).ToArray();
+			catchLow = args.Length > 0 && args[0] == "low" ? 0.15f : 0f; // (low: the carrier 15 cm lower as they put it down, as a friend's body can be on the host's game)
+			if (look || catchLow > 0f) args = args.Skip(1).ToArray();
 			if (args.Length < 2) { Fail("CICatchDrop [look] <island> <kind>"); return; }
 			string kind = args[args.Length - 1];
 			IslandWorldState.Entry e = LoadedIsland(args.Take(args.Length - 1).ToArray());

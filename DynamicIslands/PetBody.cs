@@ -173,9 +173,9 @@ namespace DynamicIslands.Editor
 			transform.position = Pivot.TransformPoint(spot); transform.SetParent(Pivot, true); Ai.QuickTameLate(); PetWorld.TellSound(this, "step"); PetWorld.Log("the " + Kind.Label + " #" + Index + " is out of the sea, on the raft at " + spot.ToString("F1"));
 		}
 		float astray;
-		/// <summary>Host: a tame one that Raft takes for one on an island though it stands on the raft. Raft asks the player who puts it down, not the animal: one who stands on an
-		/// aquarium, a table or a chest isn't "on the raft", so the animal was left to the world, nobody led it, and the raft sailed off from under it. Within a second or so it
-		/// is on the raft's floor. Also one put down just over the edge. On an island it stays where it was put.</summary>
+		/// <summary>Host: a tame one that Raft takes for one on an island though it stands on the raft. Raft asks the player who puts it down, not the animal: one who stands on the
+		/// rim of a thing (his middle beside it, his feet too high over the deck for Raft's 1 m ray) isn't "on the raft", so the animal was left to the world, nobody led it, and
+		/// the raft sailed off from under it. Within a second or so it is on the raft's floor. Also one put down just over the edge. On an island it stays where it was put.</summary>
 		void Astray()
 		{
 			if (!Tame || Dead || Carried || Caught || Ai.DomesticState != DomesticStateType.Landmark || Pivot == null) { astray = 0f; return; }

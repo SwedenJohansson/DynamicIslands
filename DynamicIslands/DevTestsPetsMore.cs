@@ -38,7 +38,7 @@ namespace DynamicIslands
 
 		static void PtLook(string file, PetBody b)
 		{
-			float big = Mathf.Max(b.Kind.Length, b.Kind.Height) * b.Scale; Vector3 at = b.Holder.position + Vector3.up * b.Kind.Height * 0.6f * b.Scale; PtShot(file, at + b.Holder.rotation * new Vector3(0.75f, 0f, 1f).normalized * (big * 1.7f + 0.5f) + Vector3.up * (big * 0.6f + 0.1f), at + Vector3.up * 0.1f, 45f);
+			if (b == null || b.Holder == null) { Log("  (no picture " + file + ": it has no model yet)"); return; } float big = Mathf.Max(b.Kind.Length, b.Kind.Height) * b.Scale; Vector3 at = b.Holder.position + Vector3.up * b.Kind.Height * 0.6f * b.Scale; PtShot(file, at + b.Holder.rotation * new Vector3(0.75f, 0f, 1f).normalized * (big * 1.7f + 0.5f) + Vector3.up * (big * 0.6f + 0.1f), at + Vector3.up * 0.1f, 45f);
 		}
 
 		/// <summary>At night they lie down where they are; in the morning they walk again.</summary>
@@ -105,7 +105,7 @@ namespace DynamicIslands
 		{
 			bool ok = true; foreach (PetKind k in PetKinds.All.Where(q => only == null || q == only))
 			{
-				PetBody b = PtAll.FirstOrDefault(x => x.Kind == k) ?? PtPut(k, 0, k.Index); yield return new WaitForSeconds(1f); if (b == null) { Check(ref ok, false, "  no " + k.Label); continue; }
+				PetBody b = PtAll.FirstOrDefault(x => x.Kind == k) ?? PtPut(k, 0, k.Index); if (b == null) { Check(ref ok, false, "  no " + k.Label); continue; } for (float w = 0f; w < 30f && b.Skin == null; w += Time.deltaTime) yield return null; yield return new WaitForSeconds(1f); // (its model may still be unpacked)
 				b.transform.SetParent(null, true); b.transform.position = PetBody.Pivot.TransformPoint(new Vector3(-14f, 0f, -14f)); b.Ai.DomesticState = DomesticStateType.Water; yield return new WaitForSeconds(1f); bool out1 = !b.OnRaft; yield return new WaitForEndOfFrame(); PtLook("sea_" + k.Name, b);
 				float t = 1f; for (; t < 15f && !b.OnRaft; t += Time.deltaTime) yield return null; yield return new WaitForSeconds(2f); Check(ref ok, out1 && b != null && b.OnRaft && b.Tame && b.Brain.Running && Mathf.Abs(b.Brain.At.y) < 0.2f, "  a " + k.Label + " put in the sea " + out1 + ", back after " + t.ToString("F1") + " s: " + PtSay(b));
 			}
@@ -161,6 +161,22 @@ namespace DynamicIslands
 			foreach (PetBody b in PtAll) { yield return new WaitForEndOfFrame(); if (b != null) PtLook("guest_" + b.Kind.Name + "_" + b.Index, b); } Log((ok ? "PASS" : "FAIL") + ": pets guest");
 		}
 
+		/// <summary>One put down on good floor within so many metres of a place (the raft may have a big deck elsewhere).</summary>
+		static PetBody PtPutNear(PetKind k, int n, Vector3 at, float far) { List<Vector3> s = PtSpots(0, k.Radius, k.Height).Where(p => (p - at).magnitude < far).ToList(); return s.Count == 0 ? PtPut(k, 0, n) : PetWorld.Spawn(k, s[(n * 7 + 3) % s.Count], n * 77f, 1f, 0.6f); }
+		/// <summary>Night: until all sleep, those with a bed in it; as long as the slowest needs for its way (a tortoise walks 16 cm a second). Says every 30 s who is still up.</summary>
+		static IEnumerator PtToBed()
+		{
+			float most = 100f, next = 0f; Func<PetBody, bool> up = b => b.Mood != PetMood.Sleep || PetWorld.BedOf(b) != b.Brain.InBed;
+			for (float t = 0f; t < most && PtAll.Any(up); t += Time.deltaTime)
+			{
+				if (t >= next)
+				{
+					foreach (PetBody b in PtAll.Where(up)) { PetThing bed = PetWorld.BedOf(b); float far = bed != null ? (bed.Floor - b.Brain.At).magnitude : 0f; most = Mathf.Min(400f, Mathf.Max(most, t + 60f + 1.7f * far / (b.Kind.Walk * Mathf.Sqrt(b.Scale)))); if (t > 1f) Log("  up after " + t.ToString("F0") + " s: " + PtSay(b) + (bed != null ? ", " + far.ToString("F1") + " m from its bed" : ", no bed") + ", no way " + b.Brain.NoWay + ", in its way " + b.Brain.Blocked + ", " + (1f / Mathf.Max(0.001f, Time.smoothDeltaTime)).ToString("F0") + " frames a second"); }
+					next = t + 30f;
+				}
+				yield return null;
+			}
+		}
 		static PetThing PtBed(PetBedKind k, float x, float z, float yaw) { Block b = GfBlock(k == PetBedKind.Cushion ? PetItems.BedCushion : k == PetBedKind.Straw ? PetItems.BedStraw : PetItems.BedPerch, new Vector3(x, 0f, z), yaw); return b != null ? b.GetComponent<PetThing>() : null; }
 		static string PtBeds() { return string.Join(", ", PetThing.Beds.Where(t => t != null && t.Placed).OrderBy(t => t.Index).Select(t => t.Label + " #" + t.Index + " of " + PetWorld.OwnerOf(t.Index)).ToArray()); }
 
@@ -170,11 +186,11 @@ namespace DynamicIslands
 			bool ok = true; float? keep = GapBehaviours.TestHour; foreach (PetBody o in PtAll) PetWorld.Kill(o); yield return new WaitForSeconds(4f); PetWorld.StayFedForTest = true; GapBehaviours.TestHour = 12f; PetWorld.TestSpeed = 1f;
 			try
 			{
-				string[] who = { "Dog", "Cat", "Tortoise", "Penguin", "Rabbit", "Duck", "Parrot", "Dog" }; var all = new List<PetBody>(); for (int i = 0; i < who.Length; i++) { all.Add(PtPut(PetKinds.Of(who[i]), 0, i)); yield return null; } for (float t = 0f; t < 25f && all.Any(b => b == null || b.Skin == null); t += Time.deltaTime) yield return null;
+				string[] who = { "Dog", "Cat", "Tortoise", "Penguin", "Rabbit", "Duck", "Parrot", "Dog" }; var all = new List<PetBody>(); for (int i = 0; i < who.Length; i++) { all.Add(PtPutNear(PetKinds.Of(who[i]), i, new Vector3(0.75f, 0f, -0.75f), 7f)); yield return null; } for (float t = 0f; t < 25f && all.Any(b => b == null || b.Skin == null); t += Time.deltaTime) yield return null;
 				var beds = new List<PetThing>(); for (int i = 0; i < 4; i++) { beds.Add(PtBed(PetBedKind.Cushion, -1.5f + i * 1.5f, 0f, i * 90f)); yield return null; } beds.Add(PtBed(PetBedKind.Straw, 0f, -1.5f, 0f)); beds.Add(PtBed(PetBedKind.Straw, 1.5f, -1.5f, 30f)); beds.Add(PtBed(PetBedKind.Perch, 3f, -1.5f, 200f)); PetFloor.Clear(); Check(ref ok, beds.All(t => t != null), "  seven beds on the raft");
-				yield return new WaitForSeconds(3f); Log("  " + PtBeds()); Check(ref ok, beds.All(t => PetWorld.OwnerOf(t.Index) != 0) && beds.Select(t => PetWorld.OwnerOf(t.Index)).Distinct().Count() == 7, "  each bed has an animal of its own"); Check(ref ok, beds.All(t => { PetBody b = PtAll.FirstOrDefault(x => x.Index == PetWorld.OwnerOf(t.Index)); return b != null && b.Kind.Bed == t.Bed; }), "  each the right kind"); PetBody without = all.FirstOrDefault(b => b != null && PetThing.Beds.All(t => PetWorld.OwnerOf(t.Index) != b.Index)); Check(ref ok, without != null && without.Kind.Bed == PetBedKind.Cushion, "  one of eight has none: " + (without != null ? without.Kind.Name : "-")); Log("  a bed says: \"" + PetWorld.BedSays(beds[0]) + "\"");
+				for (float t = 0f; t < 30f && beds.Any(x => x != null && (!x.Placed || PetWorld.OwnerOf(x.Index) == 0)); t += Time.deltaTime) yield return null; yield return new WaitForSeconds(3f); Log("  " + PtBeds()); Check(ref ok, beds.All(t => PetWorld.OwnerOf(t.Index) != 0) && beds.Select(t => PetWorld.OwnerOf(t.Index)).Distinct().Count() == 7, "  each bed has an animal of its own"); Check(ref ok, beds.All(t => { PetBody b = PtAll.FirstOrDefault(x => x.Index == PetWorld.OwnerOf(t.Index)); return b != null && b.Kind.Bed == t.Bed; }), "  each the right kind"); PetBody without = all.FirstOrDefault(b => b != null && PetThing.Beds.All(t => PetWorld.OwnerOf(t.Index) != b.Index)); Check(ref ok, without != null && without.Kind.Bed == PetBedKind.Cushion, "  one of eight has none: " + (without != null ? without.Kind.Name : "-")); Log("  a bed says: \"" + PetWorld.BedSays(beds[0]) + "\"");
 				var tried = new HashSet<uint>(); for (float t = 0f; t < 90f && tried.Count < 7; t += Time.deltaTime) { foreach (PetBody b in PtAll) if (b.Brain.InBed != null) tried.Add(b.Index); yield return null; } Check(ref ok, tried.Count >= 6, "  by day " + tried.Count + " of 7 have tried theirs");
-				GapBehaviours.TestHour = 23.5f; float t0 = Time.time; for (float t = 0f; t < 100f && PtAll.Any(b => b.Mood != PetMood.Sleep || b.Brain.InBed == null && b != without); t += Time.deltaTime) yield return null; yield return new WaitForSeconds(2f);
+				GapBehaviours.TestHour = 23.5f; float t0 = Time.time; yield return PtToBed(); yield return new WaitForSeconds(2f);
 				foreach (PetBody b in PtAll) { PetThing t = b.Brain.InBed; Vector3 at = b.Brain.At; bool good = b == without ? t == null && b.Mood == PetMood.Sleep : t != null && b.Mood == PetMood.Sleep && PetWorld.OwnerOf(t.Index) == b.Index && (at - t.Rest).magnitude < 0.02f; Check(ref ok, good, "  night: " + PtSay(b) + (t != null ? " in the " + t.Label + " #" + t.Index + ", " + (at - t.Rest).magnitude.ToString("F2") + " m from its middle" : " in no bed")); }
 				Log("  all asleep after " + (Time.time - t0).ToString("F0") + " s"); if (pics) foreach (PetBody b in PtAll) { Vector3 p = PetBody.Pivot.TransformPoint(b.Brain.At); GapBehaviours.TestHour = 23.5f; AzureSkyHour(11f); yield return null; float far = b.Kind.Length > 0.6f ? 1.5f : 1.15f; PtShot("bed_" + b.Kind.Name + (b == without ? "_none" : ""), p + (PetBody.Pivot.right * 0.8f - PetBody.Pivot.forward * 0.6f).normalized * far + Vector3.up * far * 0.55f, p + Vector3.up * 0.1f, 40f); yield return new WaitForSeconds(0.4f); }
 				// (saved and read again: whose bed, and that it knows the way)

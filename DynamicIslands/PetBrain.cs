@@ -45,6 +45,12 @@ namespace DynamicIslands.Editor
 		/// <summary>The floor under a point as Under finds it, but through all that only stands on it.</summary>
 		public static bool Built(Vector3 at, float up, float down, out float y)
 		{
+			if (BuiltRay(at, up, down, out y)) return true; // (and as Under: between two floor pieces a ray slips through)
+			for (int i = 0; i < 4; i++) { Vector3 off = (i == 0 ? new Vector3(1f, 0f, 0f) : i == 1 ? new Vector3(0f, 0f, 1f) : i == 2 ? new Vector3(0.7f, 0f, 0.7f) : new Vector3(0.7f, 0f, -0.7f)) * 0.06f; float a, b; if (BuiltRay(at + off, up, down, out a) && BuiltRay(at - off, up, down, out b) && Mathf.Abs(a - b) < Same) { y = Mathf.Max(a, b); return true; } }
+			return false;
+		}
+		static bool BuiltRay(Vector3 at, float up, float down, out float y)
+		{
 			Masks(); y = 0f; Transform pivot = PetBody.Pivot; if (pivot == null) return false; float best = float.MaxValue; int n = Physics.RaycastNonAlloc(pivot.TransformPoint(at + Vector3.up * up), -pivot.up, hits, up + down, floors, QueryTriggerInteraction.Ignore);
 			for (int i = 0; i < n; i++) if (hits[i].distance < best && hits[i].distance > 0f && Vector3.Dot(hits[i].normal, pivot.up) > 0.98f && Raft(hits[i].collider, pivot) && !Moving(hits[i].collider) && !NoFloor(hits[i].collider) && !Thing(hits[i].collider)) { best = hits[i].distance; y = pivot.InverseTransformPoint(hits[i].point).y; }
 			return best < float.MaxValue;
