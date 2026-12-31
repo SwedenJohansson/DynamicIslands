@@ -494,4 +494,7 @@ prop treasure8846 treasure.loot=TitaniumOre*2
 
 # ground, plants and leaves out of the rooms and off the bridges
 clearrooms
+# (12-31, item 675: boulders before the torn edge of the rock beside the cellar's mouth)
+place SmallBoulder3 - at 16.1 14.0 h=11.3 yaw=110
+place SmallRock_01 - at 13.2 5.9 h=11.0 yaw=70
 save Highmoor Lodge

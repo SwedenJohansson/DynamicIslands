@@ -35,7 +35,7 @@ namespace DynamicIslands
 		// (speedups 11-19: counts IDLE lines, so a command file that started no test - a setter, a fail-fast, a typo - still
 		//  ends with one IDLE and ci.ps1 -done stops at once instead of waiting out its timeout: 8.4 h in 5 days)
 		static int idleSerial;
-		static void LogIdle() { idleSerial++; Log("IDLE (all tests done)"); }
+		static void LogIdle() { idleSerial++; if (playPace > 1f) Time.timeScale = 1f; Log("IDLE (all tests done)"); }
 		static Coroutine StartTest(IEnumerator e)
 		{
 			if (exclusiveTest != null && exclusiveTest != e) StopExclusive();

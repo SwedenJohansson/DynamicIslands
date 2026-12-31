@@ -339,4 +339,7 @@ place TP_Moontown_Barrel02 - at 1.01 -2.58 h=3.197 sit
 place TP_Moontown_Barrel01 - at 3.32 -2.58 h=3.197 sit
 place TangaroaBucket - at 2.00 1.22 h=3.197 sit yaw=180
 # --- end of the furniture
+# (12-31, item 675: boulders before the torn edge of the rock beside the cellar's mouth)
+place SmallBoulder3 - at 67.8 18.5 h=3.1 yaw=40
+place SmallRock_01 - at 64.4 26.4 h=2.8 yaw=10
 save Hollins Cannery

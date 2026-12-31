@@ -14,6 +14,8 @@ wait 3
 expect item Machete 1
 
 island Wreckers' Cove
+# (a second island in a 'CI' world empties the bag)
+give Machete 1
 offset -6.4468 -8.611
 hour 11
 weather Calm

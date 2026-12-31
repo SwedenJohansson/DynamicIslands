@@ -94,7 +94,7 @@ place RT_Beam - at 28.9 33 h=4.05 yaw=90
 place VP_Wagon01 ore1 at 27.5 36 h=4.05 sit yaw=10
 place VP_Wagon01 ore2 at 29.5 32.5 h=4.05 sit yaw=-5
 place VP_Wagon01 ore3 at 28 29 h=4.05 sit yaw=20
-place Placeable_Lantern_Metal - at 32.5 40 ground sit
+place Placeable_Lantern_Metal - at 32.5 43.5 ground sit
 place Zone_Atmosphere aditdark at 29 32 h=6
 
 # --- The Bellows, Kessa's forge on the south-west peak's shoulder (open to the saddle): the furnace and its fire (hidden),

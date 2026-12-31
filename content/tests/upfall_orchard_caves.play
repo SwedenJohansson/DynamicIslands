@@ -10,6 +10,8 @@ wait 3
 expect item Machete 1
 
 island Upfall Orchard
+# (a second island in a 'CI' world empties the bag)
+give Machete 1
 offset 0 0
 hour 11
 weather Calm

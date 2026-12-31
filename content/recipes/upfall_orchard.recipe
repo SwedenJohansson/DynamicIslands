@@ -209,4 +209,6 @@ place TP_Moontown_Barrel02 - at -9.06 47.08 h=29.984 sit yaw=180
 # garden
 place Placeable_Cropplot_Small - at -9.80 1.95 h=5.097 sit yaw=180
 # --- end of the furniture
+# (12-31, item 675: boulders before the torn edge of the rock beside the cellar's mouth)
+place SmallBoulder3 - at -17.5 -19.7 h=8.2 yaw=200
 save Upfall Orchard

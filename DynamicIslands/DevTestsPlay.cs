@@ -46,6 +46,43 @@ namespace DynamicIslands
 			StartTest(PlayRoutine(string.Join(" ", args)));
 		}
 
+		/// <summary>How fast a play's own time runs (CIPace; 1 = as in the game): the test round walks, opens doors and waits for timers
+		/// faster. What takes real time - an island coming in, a picture - always runs at 1, and a play that fails is
+		/// done again at 1 by the list's runner before it counts.</summary>
+		static float playPace = 1f;
+		static float paceFrom;
+		/// <summary>The steps that may run faster: the player's own doings and the island's behaviours.</summary>
+		static readonly HashSet<string> PlayPaceVerbs = new HashSet<string> { "at", "walk", "swim", "climb", "climbdown", "climbup", "zone", "read", "open", "openat", "use", "code", "term", "give", "takeall", "empty", "kill", "expect", "fire", "reach", "wear", "unwear", "hide", "show", "offset", "log" };
+
+		/// <summary>The time scale for the play's line li. A wait takes the pace of what it waits for: 1 before a picture.</summary>
+		static float PlayPaceAt(List<RLine> lines, int li, string verb)
+		{
+			if (playPace <= 1f || ComponentManager<Raft_Network>.Value.remoteUsers.Count > 1) return 1f;
+			// (the island's rock, animals and their ground are still being made: real time)
+			if (Time.realtimeSinceStartup - paceFrom < 12f) return 1f;
+			for (int k = li; k < lines.Count && (verb == "wait" || verb == "log" || verb == "at"); k++) verb = Tokens(lines[k].Text.Trim())[0].ToLowerInvariant();
+			return verb == "wait" || verb == "at" || PlayPaceVerbs.Contains(verb) ? playPace : 1f;
+		}
+
+		[ConsoleCommand(name: "CIPace", docs: "Dev: how fast the time runs in plays (CIPace 3; 1 = as in the game; pictures and loading always 1). 'CIPace 3 clear' also takes away the islands an earlier play kept, for the next play in the same world.")]
+		public static void PaceCommand(string[] args)
+		{
+			float p;
+			if (args != null && args.Length > 0 && float.TryParse(args[0], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out p)) playPace = Mathf.Clamp(p, 1f, 5f);
+			Time.timeScale = 1f;
+			if (args == null || !args.Contains("clear")) { Log("PASS: pace " + playPace); return; }
+			StartTest(PaceClear());
+		}
+
+		static IEnumerator PaceClear()
+		{
+			var left = IslandWorldState.Islands.Select(e => e.Id).ToList();
+			OnRaftCommand();
+			if (left.Count > 0) yield return RemoveIslandsAndWait(left);
+			playEntry = null;
+			Log("PASS: pace " + playPace + ", " + left.Count + " island(s) taken away");
+		}
+
 		static IslandWorldState.Entry playEntry;
 		static readonly Dictionary<string, List<Vector3>> animalsSeen = new Dictionary<string, List<Vector3>>();
 
@@ -363,6 +400,8 @@ namespace DynamicIslands
 				var opt = Options(t.Skip(1));
 				bool plainExpect = verb == "expect" && PlayPlainExpect(rl);
 				bool okBefore = ok;
+				if (verb == "island") paceFrom = Time.realtimeSinceStartup;
+				Time.timeScale = PlayPaceAt(lines, li, verb);
 				// (12-24, mode guest: what a use does on player 2's game comes after the host's answer; a second use before it is left out;
 				// not before a wait: the play's own timing, The Tin Moon Fair's needle)
 				if (guest && verb != "wait" && owed > 0f && li > 0 && lines[li - 1].Text.TrimStart().StartsWith("use ", StringComparison.OrdinalIgnoreCase)) owed += 1f;
@@ -2194,7 +2233,10 @@ namespace DynamicIslands
 					d.y = 0f;
 					Vector3 dir = d.normalized;
 					Look(player, Quaternion.LookRotation(dir).eulerAngles.y, 0f);
-					cc.Move(dir * pc.normalSpeed * Time.deltaTime);
+					// (at a faster pace or few frames: in steps of 0.25 m at most, as a player's own frames; not past the point)
+					float stride = playPace > 1f ? Mathf.Min(pc.normalSpeed * Time.deltaTime, d.magnitude) : pc.normalSpeed * Time.deltaTime;
+					int strides = playPace > 1f ? Mathf.Max(1, Mathf.CeilToInt(stride / 0.25f)) : 1;
+					for (int st = 0; st < strides; st++) cc.Move(dir * (stride / strides) + (st > 0 && cc.isGrounded ? Vector3.down * 0.05f : Vector3.zero));
 					Vector3 now = player.transform.position;
 					stuck = ScFlat(now, last) < pc.normalSpeed * Time.deltaTime * 0.3f ? stuck + Time.deltaTime : 0f;
 					last = now;
