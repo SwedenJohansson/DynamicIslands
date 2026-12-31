@@ -1,0 +1,18 @@
+# Glacier Mouth, the crevasse on foot (CIPlay glacier_mouth_crevasse, 12-31): over the snow onto the ice, it gives way, down through the
+# water to the snowcat's box, back and up the ladder. (The pit was filled again by the den beside it and its box lay in the ground; the
+# quest's own test opens the box wherever it is.)
+island Glacier Mouth
+offset -0.8856 0.1515
+weather Calm
+expect shown icelid
+wait 25
+picture gm_crev_lid -42 9 10 -53 3 0
+walk -50 16 to -50 1 h=4
+wait 8
+expect hidden icelid
+expect shown icerubble
+picture gm_crev_open -42 9 10 -53 1 0
+swim -50 0 -1 to -50 0 -8.5 to -58 1.5 -8.5 to -60.5 5 -9
+picture gm_crev_cat -57 -6.5 1.5 -64 -9.5 3.5 light=14
+swim -60.5 5 -9 to -58 1.5 -8.5 to -50 0 -8.5 to -50 0 -1
+climbup -50 -2.8

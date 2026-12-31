@@ -167,51 +167,53 @@ call fz_cairn x=-44 z=52 al=surveycairn chest=mastchest zal=mastzone zid=glacier
 call fz_note x=-45.6 z=53.6 yaw=200 al=surveylog
 call fz_zone x=-32 z=38 al=icefallzone id=icefall r=6 msg="The foot of the Icefall. Blue ice in steps, and on the top a cairn of stones, the survey team's flag on it."
 call treasure x=-22 z=56 r=10 n=1 seed=12895
-# the crevasse cave (west, its mouth north) and the survey snowcat 12 m down in the flooded crevasse
+# the crevasse cave (west, its mouth north) and on the path to it the survey snowcat 11 m down in the flooded crevasse
 call ar_cave x=-56 z=-36 h=7 yaw=0 al=crevrock chest=crevchest
 call icetint al=crevrock
-call fz_dive x=-66 z=-18 d=12 r=6 yaw=0 obj=Van_4 al=snowcat chest=snowcatbox aid=snowair aal=snowairz abub=snowairb cx=0 cz=3.2 ax=-3 az=-3.5
-brush flatten at -57 -20 r=3.8 s=20 frames=400 h=-12
-brush flatten from -57 -20 to -66 -18 r=2.5 s=20 frames=300 h=-12
-call fz_hazard x=-62 z=-19 al=crevdeep kind=deep r=6 dmg=2 safe=wears|OxygenBottle* y=6 msg="The crevasse water is deadly cold this deep. Get to the snowcat's air pocket - or bring an oxygen bottle."
-# the way out: ladders up the crevasse's south wall
-for k 0 7 1
-place Block_Ladder crevladder at -57 -22.8 h={-12+2.42*$k} yaw=0
-place Block_Pillar_Wood crevladder at -57 -23 h={-12+2.42*$k}
+# (12-31: the whole crevasse on the snowfield 20 m north of where it was: right before the den's mouth the ground a den lays before it
+# (0.3 m per m, some 14 m out) filled it again - no pit, the snowcat on the snow and its box 4 m in the ground, the quest not to be
+# finished. A steep crack in firm, level snow: under the ice at its east end, the snowcat in its wide west end, one ladder out - it
+# no longer bars the way to the cave)
+clear at -56 1 r=16 all only=TP_BigRock|TP_SnowDrift|TP_Pine|CaravanIsland|TP_SmallRock
+brush flatten at -56 1 r=17 s=20 frames=300 h=3.4
+brush flatten at -63 2 r=7 s=20 frames=400 h=-11.1
+brush flatten at -50 0 r=3.8 s=20 frames=400 h=-11.1
+brush flatten from -50 0 to -63 2 r=3 s=20 frames=300 h=-11.1
+brush seabed at -63 2 r=7 s=10 frames=20
+place Van_4 snowcat at -63 2 ground sit
+prop snowcat tint.color=#4a4a50
+prop snowcat tint.amount=0.4
+place Loot_Chest snowcatbox at -62.5 5.4 h=-9 drop yaw=30
+prop snowcatbox loot.refill=0
+call airpocket x=-65.8 z=-2 id=snowair al=snowairz bub=snowairb
+call fz_hazard x=-59 z=1 al=crevdeep kind=deep r=6 dmg=2 safe=wears|OxygenBottle* y=6 msg="The crevasse water is deadly cold this deep. Get to the snowcat's air pocket - or bring an oxygen bottle."
+# the way out: a ladder up the crevasse's south wall
+for k 0 5 1
+place Block_Ladder crevladder at -50 -2.8 h={-11.35+2.42*$k} yaw=0
+place Block_Pillar_Wood crevladder at -50 -3 h={-11.35+2.42*$k}
 next
-# (REACH 10-28: the south ladder's top is on the cave side and the way back to the path crosses the hole the lid left -
-# crevasse, snowcat and cave were a trap: a second ladder up the north wall, back to the path the player came by)
-# (REACH 10-28: at -16.4 the wall's foot filled the ladder's front - nothing could take hold from below; 0.6 m out)
-# (REACH 10-28 (2): at -17 still no hold from below (front blocked) - the ground flattened first, wider, the ladder 0.6 m further out)
-brush flatten at -57 -18.4 r=1.6 s=20 frames=300 h=-12
-for k 0 7 1
-place Block_Ladder crevladder at -57 -17.6 h={-12+2.42*$k} yaw=180
-next
-# (GROUND 10-30 G1: the posts behind ladder pieces 4-6 stood buried whole in the north wall's rock - left out there)
-for k 0 3 1
-place Block_Pillar_Wood crevladder at -57 -17.4 h={-12+2.42*$k}
-next
-# (c3z34 11-21: the top post, under the plank, stood buried whole in the rim (top 0.09 m under) - left out too; the plank
-# lies on the rim)
-# (REACH 10-29: now held from below, but its top stood 0.6 m off the rim - a plank on the pillar bridges top and rim)
-place Block_Floor_Wood crevtop at -57 -16.9 h=7.35 sx=1 sz=1.2
-# the ice lid (it gives way: the collapse action, M19, since ce82976) and the rubble it leaves at the bottom
-for lx -60.5 -53.5 3.5
-for lz -23.5 -16.5 3.5
-place SmallRock_02 icelid at $lx $lz h=7.1 sx=1.4 sy=0.3 sz=1
+# the ice over it (it gives way: the collapse action, M19, since ce82976) and the rubble it leaves at the bottom
+for lx -53.4 -46.6 3.4
+for lz -3.4 3.4 3.4
+place Apartment_Ext_Cube icelid at $lx $lz h=3.2 sx=3.42 sy=0.25 sz=3.42
 next
 next
-call icetint al=icelid
+prop icelid skin=glass
+prop icelid tint.color=#cfe6f5
+prop icelid tint.amount=0.85
 prop icelid obj.name=icelid
-place SmallRock_02 icerubble at -58.5 -18.5 ground yaw=30
-place SmallRock_02 icerubble at -55.5 -19 ground yaw=110
-place SmallRock_02 icerubble at -57 -17.2 ground yaw=200
+# (one wide drift over its straight edges: a snow bridge)
+place TP_SnowDrift01 icesnow at -49 0 h=3.36 yaw=0 sx=2.6 sy=0.35 sz=2.7
+prop icesnow obj.name=icelid
+place SmallRock_02 icerubble at -51.5 1.5 ground yaw=30
+place SmallRock_02 icerubble at -48.5 1 ground yaw=110
+place SmallRock_02 icerubble at -50 -1.2 ground yaw=200
 call icetint al=icerubble
 prop icerubble obj.name=icerubble
 prop icerubble beh.hidden=1
-place Placeable_Lantern_Metal crevcam at -57 -11 ground y=1.1 drop
+place Placeable_Lantern_Metal crevcam at -50 9 ground y=1.1 drop
 prop crevcam obj.name=crevcam
-place Zone_Trigger crevzone at -57 -20 h=8.4
+place Zone_Trigger crevzone at -50 0 h=4.4
 prop crevzone zone.id=crevasse
 prop crevzone zone.radius=3
 prop crevzone zone.repeat=never
@@ -233,7 +235,7 @@ loot dwreckchest Wool*3;Rope*2;Nail*8
 prop dwreckchest loot.refill=0
 call hatchcache x=18.9 z=34.1 r=15 seed=12891 alias=dhatch chest=dhatchchest items=MetalIngot*2;Wool*3;Bolt*2
 call vinecache x=34.1 z=-18.9 r=15 seed=12893 chest=dvinechest vines=dvines items=Rope*3;Wool*2;Bolt*3
-call treasure x=-39 z=-0.7 r=15 n=1 seed=12892
+call treasure x=-34 z=-12 r=12 n=1 seed=12892
 prop treasure12892 treasure.loot=TitaniumOre*2;MetalOre*2
 place Zone_Trigger dview at -0.3 15 ground
 prop dview zone.id=glacier_mouth_view
@@ -299,7 +301,7 @@ note surveylog Survey log | SURVEY LOG (wedged under the cairn)\n\nThe Icefall i
 note mastchest Survey cairn chest | The survey team's chest by the cairn: frozen instruments, spare line.
 loot mastchest Rope*3;CopperIngot*2;Glass*2
 prop mastchest loot.refill=0
-note snowcatbox Survey snowcat's box | The snowcat's box, 12 m down: the survey key on a cord.
+note snowcatbox Survey snowcat's box | The snowcat's box, 11 m down: the survey key on a cord.
 loot snowcatbox story:surveykey*1;MetalIngot*2;Battery*1
 prop snowcatbox if.open=quest|10
 prop snowcatbox else.open=message||The snowcat's box is frozen shut. The survey team's trail comes first - their log tells of the crevasse cave.
@@ -392,7 +394,7 @@ step blueprint|Blueprint_BackpackAdvanced|1|Take the advanced backpack's plans f
 step reach|icefall|1|The cave mouth chest has the survey team's lock. Go to the Icefall, the tallest ice of the glacier
 step reach|glacier_top|1|Climb the Icefall on foot to the survey team's cairn on its top
 step read|Survey log|1|Read the survey log under the cairn
-step reach|crevasse|1|Walk the path through the crevasse cave
+step reach|crevasse|1|Walk the path to the crevasse cave, over the ice
 step collect|story:surveykey|1|Dive to the survey snowcat and take the key from its box
 step read|Carving note|1|Go to the Ringwave on the ice wall and read the note under it
 step blueprint|Blueprint_ZiplineToolElectric|1|Take the electric zipline tool's plans from the cave mouth chest

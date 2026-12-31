@@ -77,8 +77,8 @@ place UT_EndRoom_Pot02 - at 38 -21 h=5.2 drop yaw=60
 place UT_MarketBasket01 - at 37.5 -18 h=5.2 drop
 place Loot_ChestLarge tombchest at 35.5 -19.5 h=5.2 drop yaw=0
 place Note_Paper tombtablet at 33 -18.5 h=4.9 drop yaw=30
-place Placeable_Lantern_FireBasket - at 30 -7 ground sit
-place Placeable_Lantern_FireBasket - at 38 -7 ground sit
+place Placeable_Lantern_FireBasket - at 30.3 -4.8 ground sit
+place Placeable_Lantern_FireBasket - at 37.7 -4.8 ground sit
 place Zone_Sound tombair at 35 -20 h=5
 prop tombair sound.event=event:/amb/cave
 prop tombair sound.volume=0.3
