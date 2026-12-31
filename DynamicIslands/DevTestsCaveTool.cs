@@ -1336,7 +1336,7 @@ namespace DynamicIslands
 		}
 
 		[ConsoleCommand(name: "CISeamless", docs: "Dev: the cave hills' rock without lines (SeamlessRock) on or off, for the islands that come from now on: CISeamless off|on")]
-		public static void SeamlessCommand(string[] args) { if (args != null && args.Contains("arch")) { CaveMouthCover.ToArch = !args.Contains("off"); Log("  laid up to the arch: " + CaveMouthCover.ToArch); return; } if (args != null && args.Contains("around")) { CaveMouthCover.AsAround = !args.Contains("off"); Log("  lit as the rock around: " + (CaveMouthCover.AsAround ? "on" : "off")); return; } if (args != null && args.Contains("hang")) { CaveMouthCover.Hangs = args.Contains("off"); Log("  no rock hanging over: " + (CaveMouthCover.Hangs ? "off" : "on")); return; } SeamlessRock.AsRafts = args != null && args.Contains("off"); Log("  rock without lines: " + (SeamlessRock.AsRafts ? "off" : "on")); }
+		public static void SeamlessCommand(string[] args) { if (args != null && args.Contains("lean")) { CaveMouthCover.WallLeans = !args.Contains("off"); Log("  leaning out: " + CaveMouthCover.WallLeans); return; } if (args != null && args.Contains("clear")) { CaveMouthCover.KeepsClear = !args.Contains("off"); Log("  clear of things: " + CaveMouthCover.KeepsClear); return; } if (args != null && args.Contains("arch")) { CaveMouthCover.ToArch = !args.Contains("off"); Log("  laid up to the arch: " + CaveMouthCover.ToArch); return; } if (args != null && args.Contains("around")) { CaveMouthCover.AsAround = !args.Contains("off"); Log("  lit as the rock around: " + (CaveMouthCover.AsAround ? "on" : "off")); return; } if (args != null && args.Contains("hang")) { CaveMouthCover.Hangs = args.Contains("off"); Log("  no rock hanging over: " + (CaveMouthCover.Hangs ? "off" : "on")); return; } SeamlessRock.AsRafts = args != null && args.Contains("off"); Log("  rock without lines: " + (SeamlessRock.AsRafts ? "off" : "on")); }
 
 		[ConsoleCommand(name: "CIDenHoles", docs: "Dev, in a world: every loaded lone den's mouth looked at straight on and from 35 degrees to both sides, 0.25 m apart: no look may go into the hill beside or over the arch (CaveMouthCover lays rock there). Says how many did before the cover.")]
 		public static void DenHolesCommand(string[] args)
@@ -1355,7 +1355,7 @@ namespace DynamicIslands
 					CaveMouthCover.KeepMap = true; CaveMouthCover.LastMap = null;
 					int faces = CaveMouthCover.Build(den.gameObject, hill.Skin);
 					CaveMouthCover.KeepMap = false;
-					if (CaveMouthCover.LastMap != null) File.WriteAllText(Path.Combine(DynamicIslands.assetpath, "denmap_" + (e != null ? e.HostName : "x") + "_" + dens + ".txt"), CaveMouthCover.LastMap);
+					if (CaveMouthCover.LastMap != null) File.WriteAllText(Path.Combine(DynamicIslands.assetpath, "denmap_" + (e != null ? e.HostName : "x") + "_" + dens + ".txt"), CaveMouthCover.LastMap + "@ " + den.position.x.ToString("0.00") + " " + den.position.z.ToString("0.00") + "\n");
 					Log("  cover laid anew: " + faces + " faces, " + CaveMouthCover.HolesSeen + " looks into the hill, " + CaveMouthCover.GapsSeen + " steps and gaps");
 					string said = "";
 					int all = 0;

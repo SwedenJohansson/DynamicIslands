@@ -38,6 +38,11 @@ namespace DynamicIslands.Editor
 		const float StepFrom = 0.2f, SlopeOut = 0.9f;
 		/// <summary>How far (m per m) the rock may go back downward under what stands over it.</summary>
 		const float HangDown = 0.04f;
+		/// <summary>How far the rock over and next to the way in leans out per metre down (the hills beside it lean about 0.3).</summary>
+		const float LeanDown = 0.25f;
+		/// <summary>... and at most this far (m) out in front of the rock on both its sides at the same height: under a sheer cliff it stood out as a
+		/// 3 m thick block round the arch, Ironreef Caverns 12-31.</summary>
+		internal static float LeanMost = 0.4f;
 		/// <summary>Tests: the hollows under the ledges left as they were (to compare).</summary>
 		internal static bool Hangs;
 		/// <summary>How far out (m per m from the arch's edge) the rock may stand in front of the wall by the way in: steep, so the opening keeps the arch's shape.</summary>
@@ -51,6 +56,8 @@ namespace DynamicIslands.Editor
 		internal static bool AsAround = true;
 		/// <summary>The hill's own rock is laid over up to the arch's edge too, not only the den's wall: the hill ends there in the stairs of its strips (12-31).</summary>
 		internal static bool ToArch = true;
+		/// <summary>Tests: false = the cover stands as sheer over the den's own wall as that wall does.</summary>
+		internal static bool WallLeans = true;
 
 		/// <summary>For every square: the mean direction of the hill's rock round it that the cover leaves as it is (none near: zero).</summary>
 		static Vector3[,] Around(Vector3[,] norm, float[,] share, int nx, int ny)
@@ -157,6 +164,56 @@ namespace DynamicIslands.Editor
 			return clear;
 		}
 
+		/// <summary>What grows or lies about by itself: rock may close over it.</summary>
+		static readonly System.Text.RegularExpressions.Regex Wild = new System.Text.RegularExpressions.Regex(
+			"Cave|Grass|Bush|Fern|Flower|Rock|Boulder|Vine|Ivy|Coral|Tree|Palm|Pine|Monstera|Mushroom|Weed|Dirt|Terrain|Pickup|Leaf|Plant|Reed|Creature|Kelp|Tunnel|Dig", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+		/// <summary>How far out the cover may come at each of its squares for the island's own things (12-31): behind each of them, and past its
+		/// sides as much farther as it is away. Ironreef Caverns' timber frame stood with its posts in the new rock, and a note on Balboa
+		/// Remade lay 4 m inside it. null = nothing stands there.</summary>
+		static float[,] KeptClear(Transform plug, GameObject den, float s, float x0, float y0, float c, int nx, int ny)
+		{
+			CaveMountain hill = den.GetComponentInParent<CaveMountain>();
+			if (hill == null) return null;
+			float[,] cap = null;
+			foreach (Transform o in hill.transform)
+			{
+				if (!o.gameObject.activeSelf || den.transform.IsChildOf(o) || Wild.IsMatch(o.name)) continue;
+				Vector3 p = plug.InverseTransformPoint(o.position);
+				if (Mathf.Abs(p.x - x0 - nx * c * 0.5f) > 30f / s || p.z < CaveTool.WallPlane - 15f / s || p.z > CaveTool.WallPlane + 30f / s) continue;
+				Vector3 lo = Vector3.one * float.MaxValue, hi = Vector3.one * float.MinValue;
+				foreach (MeshFilter mf in o.GetComponentsInChildren<MeshFilter>(false))
+				{
+					Renderer r = mf.GetComponent<Renderer>();
+					if (mf.sharedMesh == null || r == null || !r.enabled) continue;
+					Bounds b = mf.sharedMesh.bounds;
+					for (int e = 0; e < 8; e++)
+					{
+						Vector3 q = plug.InverseTransformPoint(mf.transform.TransformPoint(b.center + Vector3.Scale(b.extents, new Vector3((e & 1) * 2 - 1, (e & 2) - 1, (e & 4) / 2 - 1))));
+						lo = Vector3.Min(lo, q); hi = Vector3.Max(hi, q);
+					}
+				}
+				// (in front of the den's wall, as most of it: not what stands in the cave)
+				if (lo.x > hi.x || hi.y < y0 || lo.y > y0 + ny * c) continue;
+				if ((lo.z + hi.z) * 0.5f < CaveTool.WallPlane - 0.3f / s) continue; // (a hollow round a frame right at the wall was a ragged hole over the arch, Ironreef Caverns)
+				float back = lo.z - CaveTool.WallPlane - 0.1f / s;
+				if (cap == null) { cap = new float[nx, ny]; for (int i = 0; i < nx; i++) for (int k = 0; k < ny; k++) cap[i, k] = float.MaxValue; }
+				for (int i = 0; i < nx; i++)
+				{
+					float px = x0 + i * c, dx = Mathf.Max(0f, Mathf.Max(lo.x - px, px - hi.x) - 0.2f / s);
+					for (int k = 0; k < ny; k++)
+					{
+						float py = y0 + k * c, dy = Mathf.Max(0f, Mathf.Max(lo.y - py, py - hi.y) - 0.2f / s);
+						cap[i, k] = Mathf.Min(cap[i, k], back + Mathf.Sqrt(dx * dx + dy * dy));
+					}
+				}
+			}
+			return cap;
+		}
+
+		/// <summary>Tests: false = the cover closes over what stands before the hill.</summary>
+		internal static bool KeepsClear = true;
+
 		static Look LookOf(GameObject den, Collider skin, List<GameObject> made)
 		{
 			Transform plug = den.transform.Find(CaveTool.PlugName);
@@ -244,7 +301,11 @@ namespace DynamicIslands.Editor
 			var tris = new int[mesh.subMeshCount][];
 			for (int sub = 0; sub < tris.Length; sub++) tris[sub] = mesh.GetTriangles(sub);
 			HashSet<Vector2Int> ribbons = null; Trim trim = null;
-			Vector3[] wayUp = takeOut ? mesh.normals : null; Vector4[] along = takeOut ? mesh.tangents : null; Vector2[] uv = takeOut ? mesh.uv : null; Color32[] tint = takeOut ? mesh.colors32 : null;
+			// (read and written over some frames: all at once it took 0.1 s of one)
+			if (later) { yield return null; if (mesh == null || skin == null) yield break; }
+			Vector3[] wayUp = takeOut ? mesh.normals : null; Vector4[] along = takeOut ? mesh.tangents : null;
+			if (later) { yield return null; if (mesh == null || skin == null) yield break; }
+			Vector2[] uv = takeOut ? mesh.uv : null; Color32[] tint = takeOut ? mesh.colors32 : null;
 			Vector3[] own = takeOut ? (Vector3[])corners.Clone() : null;
 			Task find = Task.Run(() => { ribbons = FinFaces(corners, tris, to, s); if (takeOut && ToArch) trim = Trim.ToTheArch(corners, tris, ribbons, s, own, wayUp, along, uv, tint); });
 			while (Wait(find, later)) yield return null;
@@ -255,11 +316,15 @@ namespace DynamicIslands.Editor
 			{
 				if (trim.At.Count > 65000) mesh.indexFormat = IndexFormat.UInt32;
 				mesh.SetVertices(trim.At);
+				// (the new corners belong to no face until the faces are set, last)
+				if (later) { yield return null; if (mesh == null || skin == null) yield break; }
 				if (trim.Up != null) mesh.SetNormals(trim.Up);
 				if (trim.Along != null) mesh.SetTangents(trim.Along);
+				if (later) { yield return null; if (mesh == null || skin == null) yield break; }
 				if (trim.Uv != null) mesh.SetUVs(0, trim.Uv);
 				if (trim.Tint != null) mesh.SetColors(trim.Tint);
 				tris = trim.Tris; ribbons = new HashSet<Vector2Int>();
+				if (later) { yield return null; if (mesh == null || skin == null) yield break; }
 				for (int sub = 0; sub < tris.Length; sub++) mesh.SetTriangles(tris[sub], sub);
 				Debug.Log("[CUSTOM ISLANDS] Den's mouth: " + trim.Faces + " face(s) of the hill cut along its arch");
 			}
@@ -660,6 +725,42 @@ namespace DynamicIslands.Editor
 					if (most < 0.004f) break;
 				}
 				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				if (ToArch && WallLeans)
+				{
+					Doing = "the den's wall leans";
+					// (over the den's own wall the cover leans back with the hill on both its sides: that wall stands sheer from 4 m over the arch to
+					// the ground, and with the sun high it lay in shade between lit rock - a dark panel with straight sides round the opening,
+					// Brinelab Tower, Canopy Stair 12-31. The arch's edge comes out with it, the way in's sides reach back)
+					var leans = new List<int>();
+					for (int k = 0; k < ny; k++)
+					{
+						int l0 = -1;
+						for (int i = 0; i < nx; i++)
+						{
+							bool own = wall[i, k] || seen[i, k] == Seen.WayIn;
+							if (own || float.IsNaN(d[i, k])) { if (!own) l0 = -1; continue; }
+							if (l0 >= 0 && i - l0 > 1)
+								for (int a = l0 + 1; a < i; a++)
+									if (wall[a, k] && !float.IsNaN(d[a, k])) { d[a, k] = Mathf.Max(d[a, k], Mathf.Lerp(d[l0, k], d[i, k], (a - l0) / (float)(i - l0))); leans.Add(a * ny + k); }
+							l0 = i;
+						}
+					}
+					for (int round = 0; round < 60 && leans.Count > 0; round++)
+					{
+						if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+						foreach (int f in leans)
+						{
+							int i = f / ny, k = f % ny, n = 0; float sum = 0f;
+							for (int e = 0; e < 4; e++)
+							{
+								int a = i + (e == 0 ? 1 : e == 1 ? -1 : 0), b = k + (e == 2 ? 1 : e == 3 ? -1 : 0);
+								if (a < 0 || b < 0 || a >= nx || b >= ny || float.IsNaN(d[a, b])) continue;
+								sum += d[a, b]; n++;
+							}
+							if (n > 0) d[i, k] = Mathf.Max(sum / n, first[i, k]);
+						}
+					}
+				}
 				Doing = "one soft face";
 				// (one soft face of rock over all of it, 12-30: from each step's front the depth falls SlopeOut per m aside and down until it meets
 				// the rock behind; by the way in it goes steeply back to the arch's edge, so the opening is cut to the arch's own shape. Before,
@@ -687,18 +788,37 @@ namespace DynamicIslands.Editor
 				// From the top down each square stands out about as far as the one over it; to the sides it falls off as before; beside the
 				// way in it goes on into the ground)
 				var low = new bool[nx, ny];
+				int leftBy = Mathf.Clamp(Mathf.RoundToInt((mid.x - half.x * 2.6f - x0) / c), 0, nx - 1), rightBy = Mathf.Clamp(Mathf.RoundToInt((mid.x + half.x * 2.6f - x0) / c), 0, nx - 1);
+				var bySide = new Vector2[ny]; // (the rock's depth there on both sides, height by height; in the ground as over it)
+				for (int k = ny - 1; k >= 0; k--)
+				{
+					Func<int, float, float> depth = (i, over) => float.IsNaN(d[i, k]) || seen[i, k] != Seen.Rock && seen[i, k] != Seen.Hole ? over : Mathf.Max(d[i, k], slope[i, k]);
+					Vector2 above = k + 1 < ny ? bySide[k + 1] : new Vector2(float.NegativeInfinity, float.NegativeInfinity);
+					bySide[k] = new Vector2(depth(leftBy, above.x), depth(rightBy, above.y));
+				}
+				Func<int, int, float, float> leant = (i, k, over) => // (the depth below one that stands at <over>)
+				{
+					float sheer = over - HangDown * c;
+					if (!WallLeans || !ToArch) return sheer;
+					float most = Mathf.Lerp(bySide[k].x, bySide[k].y, Mathf.InverseLerp(leftBy, rightBy, i)) + LeanMost / s;
+					if (float.IsNaN(most)) return sheer;
+					float w = 1f - Mathf.SmoothStep(0f, 1f, (Mathf.Abs(x0 + i * c - mid.x) / half.x - 1.2f) / 1.4f);
+					return Mathf.Max(sheer, Mathf.Min(over + LeanDown * w * c, most));
+				};
 				if (!Hangs)
 				{
 					for (int i = 0; i < nx; i++)
 					{
 						bool beside = Mathf.Abs(x0 + i * c - mid.x) > half.x * 1.15f; int deep0 = 0;
+						// (over and next to the way in it even leans out on its way down, as the hill beside it does: sheer under a bulge it still
+						// lay in shade around noon, between lit rock - Brinelab Tower, Gannet Cliff 12-31)
 						for (int k = ny - 2; k >= 0; k--)
 						{
 							if (float.IsNaN(d[i, k + 1]) || float.IsNaN(d[i, k]) || seen[i, k] == Seen.WayIn || seen[i, k + 1] == Seen.WayIn) { deep0 = 0; continue; }
 							bool rock = seen[i, k] == Seen.Rock || seen[i, k] == Seen.Hole;
 							if (!rock && (seen[i, k] != Seen.Ground || !beside || ++deep0 > 5)) continue;
 							if (rock) deep0 = 0;
-							float to = Mathf.Max(d[i, k + 1], slope[i, k + 1]) - HangDown * c;
+							float to = leant(i, k, Mathf.Max(d[i, k + 1], slope[i, k + 1]));
 							if (to <= Mathf.Max(d[i, k], slope[i, k]) + 0.02f) continue;
 							if (!rock && !(slope[i, k + 1] > d[i, k + 1])) continue;
 							slope[i, k] = to;
@@ -719,6 +839,19 @@ namespace DynamicIslands.Editor
 						}
 					}
 				}
+				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				Doing = "clear of what stands there";
+				float[,] kept = KeepsClear ? KeptClear(plug, den, s, x0, y0, c, nx, ny) : null;
+				Func<int, int, float> most0 = (i, k) => kept == null ? float.MaxValue
+					: Mathf.Max(kept[i, k], seen[i, k] == Seen.Rock && !float.IsNaN(first[i, k]) ? first[i, k] : seen[i, k] == Seen.Hole ? least[i, k] : float.NegativeInfinity);
+				if (kept != null)
+					for (int i = 0; i < nx; i++)
+						for (int k = 0; k < ny; k++)
+						{
+							if (float.IsNaN(d[i, k])) continue;
+							float m = most0(i, k);
+							d[i, k] = Mathf.Min(d[i, k], m); slope[i, k] = Mathf.Min(slope[i, k], m); front[i, k] = Mathf.Min(front[i, k], m);
+						}
 				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 				Doing = "how far from the moved ones";
 				var before = new float[nx, ny]; // (as far out as it would lie without the arch: the mapping goes on from there, folded in)
@@ -989,6 +1122,10 @@ namespace DynamicIslands.Editor
 				// squares, a cliff at every step - the ragged dark edge round every bear cave, 12-31. The edge comes out to that rock, and from it
 				// the hem goes in as far as the edge lay)
 				Doing = "the arch's edge";
+				if (kept != null) // (evened out since, the hollow round a thing had closed over it again: Balboa Remade's note, 0.9 m in the rock)
+					for (int i = 0; i < nx; i++)
+						for (int k = 0; k < ny; k++)
+							if (!onEdge[i, k] && !float.IsNaN(d[i, k])) d[i, k] = Mathf.Min(d[i, k], most0(i, k));
 				var deepEdge = (float[,])d.Clone();
 				if (ToArch)
 				{
@@ -996,7 +1133,7 @@ namespace DynamicIslands.Editor
 					for (int i = 0; i < nx; i++)
 						for (int k = ny - 2; k >= 0; k--)
 							if (wall[i, k] && !onEdge[i, k] && !onEdge[i, k + 1] && !low[i, k] && !float.IsNaN(d[i, k]) && !float.IsNaN(d[i, k + 1]) && seen[i, k + 1] == Seen.Rock)
-							{ d[i, k] = Mathf.Max(d[i, k], d[i, k + 1] - HangDown * c); before[i, k] = Mathf.Max(before[i, k], d[i, k]); }
+							{ d[i, k] = Mathf.Max(d[i, k], Mathf.Min(leant(i, k, d[i, k + 1]), most0(i, k))); before[i, k] = Mathf.Max(before[i, k], d[i, k]); }
 					var edge = new List<int>();
 					for (int i = 0; i < nx; i++) for (int k = 0; k < ny; k++) if (onEdge[i, k] && !float.IsNaN(d[i, k])) edge.Add(i * ny + k);
 					edge.Sort((a, b) => { Vector2 u = edgeAt[a / ny, a % ny] - mid, w = edgeAt[b / ny, b % ny] - mid; return Mathf.Atan2(u.x, u.y).CompareTo(Mathf.Atan2(w.x, w.y)); });
@@ -1035,6 +1172,7 @@ namespace DynamicIslands.Editor
 					for (int o = 0; o < edge.Count; o++)
 					{
 						int i = edge[o] / ny, k = edge[o] % ny;
+						if (kept != null) at[o] = Mathf.Min(at[o], kept[i, k]);
 						if (float.IsNaN(at[o]) || at[o] <= d[i, k]) continue;
 						d[i, k] = at[o]; before[i, k] = at[o];
 					}

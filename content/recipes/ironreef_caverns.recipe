@@ -66,9 +66,9 @@ place BalboaCave_Bear irongatecave at 1.2 -18.4 y=5.2 scale=1.15
 # skin over the shoulder road, the gully and tunnel mouth A (fo11/fx1b: walks stuck on CaveSkin) - fo2 11-19
 prop irongatecave cave.foot=wet
 # the timbered portal at the mouth, rails along the floor, ore carts, lanterns on crates, veins of iron and copper
-place Relay_support_beam_wood - at -4.2 -1 rot=0,0,-90 sx=0.75
-place Relay_support_beam_wood - at 6.6 -1 rot=0,0,-90 sx=0.75
-place Relay_support_beam_wood - at 6.6 -1 y=7 rot=0,0,0 sx=1.15
+place Relay_support_beam_wood - at -4.2 1 rot=0,0,-90 sx=0.75
+place Relay_support_beam_wood - at 6.6 1 rot=0,0,-90 sx=0.75
+place Relay_support_beam_wood - at 6.6 1 y=7 rot=0,0,0 sx=1.15
 for rz -28.5 -1 3.5
 place Beam_Long_01 - at 0.5 $rz y=-0.04 rot=0,0,0 yaw=90
 place Beam_Long_01 - at 1.5 $rz y=-0.04 rot=0,0,0 yaw=90

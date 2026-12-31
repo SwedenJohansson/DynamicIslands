@@ -75,8 +75,8 @@ place VP_Cable_Floor01 - at 5 21.5 ground yaw=20
 place Locker engineerslocker at -2.5 17.5 ground yaw=90
 place Crate_Big_01 - at 7.5 16 ground yaw=15
 # (the captain's safe, carried off the ferry onto the bank - the stranded boat's cabin can't be walked into)
-# (item 636: level ground for it)
-brush flatten at -1.5 23 r=2.4 s=40 frames=300
+# (item 636: level ground for it, as low as the path beside it: at the bank's height it had filled the path 2 m high)
+brush flatten at -1.5 23 r=2.4 s=40 frames=300 h=1.4
 place VG_Safe captainssafe at -1.5 23 y=0 yaw=90
 place Zone_Trigger ferry at 2 18 h=2.6
 
