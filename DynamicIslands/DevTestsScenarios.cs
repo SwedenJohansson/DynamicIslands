@@ -1425,6 +1425,9 @@ namespace DynamicIslands
 			RaycastHit h;
 			Vector3 p = a.transform.position;
 			float best = float.MinValue;
+			// (walked into a dug tunnel: its floor is under it, the hill over it is not its ground - the same llama in The Tin
+			// Moon Fair's south way, 12-31)
+			if (Physics.Raycast(p + Vector3.up * 0.6f, Vector3.down, out h, 1.2f, ~0, QueryTriggerInteraction.Ignore) && !h.transform.IsChildOf(a.transform) && DigTunnel.InPassage(p + Vector3.up * 0.8f)) return p.y - h.point.y;
 			Vector3 from = p + Vector3.up * 40f;
 			for (int i = 0; i < 12 && Physics.Raycast(from, Vector3.down, out h, 120f, 1 << IslandSpawner.TerrainLayer, QueryTriggerInteraction.Ignore); i++)
 			{
