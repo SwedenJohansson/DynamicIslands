@@ -761,6 +761,7 @@ namespace DynamicIslands
 					Vector3 d = tun.transform.TransformPoint(rel) - player.transform.position; d.y = 0f;
 					Vector3 dirW = d.normalized;
 					Look(player, Quaternion.LookRotation(dirW).eulerAngles.y, 0f);
+					StandFall(pc);
 					cc.Move(dirW * pc.normalSpeed * Time.deltaTime);
 					Vector3 now = player.transform.position;
 					stuck = ScFlat(now, last) < pc.normalSpeed * Time.deltaTime * 0.3f ? stuck + Time.deltaTime : 0f;

@@ -49,6 +49,7 @@ namespace DynamicIslands
 		static void GfStep(Network_Player me, Vector3 dir, float speed)
 		{
 			CharacterController c = me.PersonController.controller; Vector3 v = dir * speed * Time.deltaTime;
+			if (c != null && c.enabled && me.PersonController.controllerType == ControllerType.Ground) StandFall(me.PersonController);
 			if (c != null && c.enabled) c.Move(v); else me.transform.position += v;
 		}
 

@@ -428,6 +428,7 @@ namespace DynamicIslands
 				KeepAlive(me);
 				Vector3 dir = target - now; dir.y = 0f; dir.Normalize();
 				Look(me, Quaternion.LookRotation(dir).eulerAngles.y, 0f);
+				StandFall(pc);
 				cc.Move(dir * pc.normalSpeed * Time.deltaTime);
 				yield return null;
 				Vector3 moved = me.transform.position;

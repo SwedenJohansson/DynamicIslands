@@ -2198,6 +2198,25 @@ namespace DynamicIslands
 			return f != null && (bool)f.GetValue(pc);
 		}
 
+		static float standY;
+		static int standFrame;
+
+		/// <summary>
+		/// Called each frame before a test's own level Move: that Move leaves the controller "not grounded", so Raft's gravity
+		/// piles up (20 m/s more each second) under a walker who stands on a floor all the time - after 2.5 s it pulled at 50 m/s,
+		/// and in a 60 ms frame (two games on one computer) the walker went through two 30 cm floors (12-31, a two-player play).
+		/// A real player's walk never gets there: standing, his fall speed starts over. Kept at 6 m/s: enough to follow stairs.
+		/// </summary>
+		static void StandFall(PersonController pc)
+		{
+			float y = pc.controller.transform.position.y, v = pc.externalVelocity.y;
+			// (grounded by Raft's own Move just now, or not come down as that speed would have taken him)
+			bool held = pc.controller.isGrounded || (standFrame == Time.frameCount - 1 && standY - y < -v * Time.deltaTime * 0.5f);
+			standY = y;
+			standFrame = Time.frameCount;
+			if (held && v < -6f) pc.externalVelocity.y = -6f;
+		}
+
 		/// <summary>
 		/// Walks the player through points with Raft's own CharacterController at walking speed (as BringIn does, without
 		/// jumps): stairs and ramps the controller steps up, walls and gaps stop it. Each point must be reached (within
@@ -2239,6 +2258,7 @@ namespace DynamicIslands
 					d.y = 0f;
 					Vector3 dir = d.normalized;
 					Look(player, Quaternion.LookRotation(dir).eulerAngles.y, 0f);
+					StandFall(pc);
 					// (at a faster pace or few frames: in steps of 0.25 m at most, as a player's own frames; not past the point)
 					float stride = playPace > 1f ? Mathf.Min(pc.normalSpeed * Time.deltaTime, d.magnitude) : pc.normalSpeed * Time.deltaTime;
 					int strides = playPace > 1f ? Mathf.Max(1, Mathf.CeilToInt(stride / 0.25f)) : 1;
@@ -2286,6 +2306,7 @@ namespace DynamicIslands
 							for (float t = 0f; t < 0.6f; t += Time.deltaTime)
 							{
 								KeepAlive(player);
+								StandFall(pc);
 								cc.Move(side * pc.normalSpeed * Time.deltaTime);
 								yield return null;
 							}
