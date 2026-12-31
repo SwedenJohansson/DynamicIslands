@@ -25,7 +25,7 @@ namespace DynamicIslands.Editor
 
 		#region Built once
 
-		const int EdgeX = 26, EdgeTop = 18, EdgeBottom = 32;
+		const int EdgeX = PcLayout.EdgeX, EdgeTop = PcLayout.EdgeTop, EdgeBottom = PcLayout.EdgeBottom;
 		static void Build()
 		{
 			Canvas c = UIKit.CreateCanvas("CustomIslands_OldComputer", 505); DontDestroyOnLoad(c.gameObject); CanvasScaler s = c.GetComponent<CanvasScaler>(); if (s != null) { s.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize; s.scaleFactor = 1f; } c.pixelPerfect = false;
@@ -45,15 +45,14 @@ namespace DynamicIslands.Editor
 		/// <summary>As large as fits in whole times; on a small screen smaller than twice, then softly from a doubled picture.</summary>
 		void Lay()
 		{
-			wideThen = Screen.width; highThen = Screen.height; float k = Mathf.Min(wideThen / (float)PcOs.W, highThen / (PcOs.H + 28f)); times = Mathf.FloorToInt(k + .001f); scale = times >= 2 ? times : Mathf.Max(.5f, k);
+			wideThen = Screen.width; highThen = Screen.height; PcLayout l = PcLayout.For(wideThen, highThen); times = l.Times; scale = l.Scale;
 			if (times < 2) { if (twice == null) twice = new RenderTexture(PcOs.W * 2, PcOs.H * 2, 0, RenderTextureFormat.ARGB32) { filterMode = FilterMode.Bilinear, name = "CI_ComputerTwice" }; screen.texture = twice; Graphics.Blit(picture, twice); } else screen.texture = picture;
-			float w = Mathf.Round(PcOs.W * scale), h = Mathf.Round(PcOs.H * scale), x = Mathf.Round((wideThen - w) / 2f), low = Mathf.Max(0f, highThen - h), y = Mathf.Round(Mathf.Min(low / 2f + 7f * scale, Mathf.Max(low - EdgeTop * scale, low / 2f))); place = new Rect(x, y, w, h);
+			float x = l.X, y = l.Y, w = l.W, h = l.H; place = new Rect(x, y, w, h);
 			Put(screen, x, y, w, h); Put(edge, x - EdgeX * scale, y - EdgeBottom * scale, edgePicture.width * scale, edgePicture.height * scale); shownHand = "?";
-			// (in the dark beside the case; where there is no room for that, on the case's own lower edge: never over the glass)
-			float right = wideThen - (x + w + EdgeX * scale), edgeH = Mathf.Min(y, EdgeBottom * scale); bool beside = right >= 80f; hint.color = beside ? new Color(1f, 1f, 1f, .7f) : new Color(.23f, .2f, .16f, 1f); hint.alignment = beside ? TextAnchor.LowerRight : TextAnchor.MiddleRight; hint.fontSize = beside ? 15 : Mathf.Clamp((int)(edgeH * .6f), 9, 15);
-			RectTransform hr = hint.rectTransform; hr.anchorMin = hr.anchorMax = hr.pivot = new Vector2(1f, 0f); hr.anchoredPosition = beside ? new Vector2(-10f, 10f) : new Vector2(-Mathf.Max(8f, right + 8f), y - edgeH); hr.sizeDelta = beside ? new Vector2(Mathf.Min(right - 20f, 260f), 90f) : new Vector2(300f, edgeH); HintClear = beside ? wideThen - 10f - hr.sizeDelta.x >= x + w + EdgeX * scale : edgeH >= 9f;
+			hint.text = l.Short ? "Esc: step away" : "Esc: step away from the computer"; hint.fontSize = l.Font; hint.color = l.Hint == PcLayout.Where.OnCase ? new Color(.12f, .1f, .07f, 1f) : new Color(1f, 1f, 1f, .8f); hint.alignment = l.Hint == PcLayout.Where.Beside ? TextAnchor.LowerRight : l.Hint == PcLayout.Where.Below ? TextAnchor.UpperRight : TextAnchor.MiddleCenter;
+			RectTransform hr = hint.rectTransform; hr.anchorMin = hr.anchorMax = hr.pivot = Vector2.zero; hr.anchoredPosition = new Vector2(l.HintX, l.HintY); hr.sizeDelta = new Vector2(l.HintW, l.HintH); HintClear = hint.preferredHeight <= l.HintH + 2f && (l.Hint == PcLayout.Where.Beside || hint.preferredWidth <= l.HintW);
 		}
-		/// <summary>Tests: the line about Esc lies over neither the glass nor half the case.</summary>
+		/// <summary>Tests: the line about Esc fits its place, and PcLayout gives it one where nothing else is.</summary>
 		internal static bool HintClear;
 		static void Put(RawImage i, float x, float y, float w, float h) { RectTransform r = i.rectTransform; r.anchorMin = r.anchorMax = Vector2.zero; r.pivot = Vector2.zero; r.anchoredPosition = new Vector2(x, y); r.sizeDelta = new Vector2(w, h); }
 

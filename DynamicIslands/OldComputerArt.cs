@@ -3,6 +3,23 @@ using System.Collections.Generic;
 
 namespace DynamicIslands.Editor
 {
+	/// <summary>Where the glass and the line about Esc stand in a window of any shape (dots of the window, from its lower left corner).</summary>
+	public sealed class PcLayout
+	{
+		public const int EdgeX = 26, EdgeTop = 18, EdgeBottom = 32; public enum Where { Beside, Below, OnCase }
+		public int Times, Font = 15; public float Scale, X, Y, W, H, HintX, HintY, HintW, HintH; public Where Hint; public bool Short;
+		public static PcLayout For(int wide, int high)
+		{
+			var l = new PcLayout(); float k = Math.Min(wide / (float)PcOs.W, high / (PcOs.H + 28f)); l.Times = (int)Math.Floor(k + .001f); float s = l.Scale = l.Times >= 2 ? l.Times : Math.Max(.5f, k);
+			l.W = (float)Math.Round(PcOs.W * s); l.H = (float)Math.Round(PcOs.H * s); l.X = (float)Math.Round((wide - l.W) / 2f); float low = Math.Max(0f, high - l.H); l.Y = (float)Math.Round(Math.Min(low / 2f + 7f * s, Math.Max(low - EdgeTop * s, low / 2f)));
+			float right = wide - (l.X + l.W + EdgeX * s), under = l.Y - EdgeBottom * s, big = Math.Max(1f, Math.Min(1.9f, Math.Min(wide / 1920f, high / 1080f))); l.Font = (int)(15f * big); // (larger on a 4K screen)
+			if (right >= 92f) { l.Hint = Where.Beside; l.HintW = Math.Min(right - 20f, 260f * big); l.HintH = 90f * big; l.HintX = wide - 10f - l.HintW; l.HintY = 10f; return l; }
+			if (under >= 22f * big + 8f) { l.Hint = Where.Below; l.HintW = Math.Min(300f * big, wide - 28f); l.HintH = 22f * big; l.HintX = wide - 14f - l.HintW; l.HintY = under - 6f - l.HintH; return l; }
+			// (on the case's lower edge between the slits and the green light; the glass goes up a little so that there is more of it)
+			l.Hint = Where.OnCase; l.Y = (float)Math.Round(Math.Max(l.Y, Math.Min(low - 6f * s, 30f * s))); l.HintX = l.X + 360f * s; l.HintW = 222f * s; l.HintY = Math.Max(0f, l.Y - 29f * s); l.HintH = l.Y - 6f * s - l.HintY; l.Font = Math.Max(8, Math.Min(15, (int)(l.HintH * .66f))); l.Short = l.HintW < l.Font * 16f; return l;
+		}
+	}
+
 	/// <summary>The old computer's own small pictures (OldComputer), drawn in code: the logo of "Drift 95" (a raft on two waves), its icons and its playing cards. No picture of anybody else's.</summary>
 	public static class PcArt
 	{
