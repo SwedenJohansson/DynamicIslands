@@ -1,0 +1,12 @@
+# Shellback, the sea cave on one's own breath and strokes (CIPlay shellback_seacave, 12-31): from the open water before the mouth down the
+# dug tunnel to the chest in the chamber, and out again. (The quest's own test opens the chest wherever it is.)
+island Shellback
+
+weather Calm
+picture warmup -88 -3 -86 -79 -4.6 -77
+wait 25
+picture shellsea_a -86 -3.4 -84 -79 -4.6 -77
+picture shellsea_d -80.5 -4 -78.5 -72 -8 -70 light=20
+swim -86 -84 -4 to -79 -77 -4.2 to -74 -72 -6.6 to -70 -68 -8.8 to -68.4 -66.4 -8.8
+picture shellsea_e -72.5 -7.4 -70.5 -67.6 -9.7 -65.6 light=20
+swim -68.4 -66.4 -8.8 to -70 -68 -8.8 to -74 -72 -6.6 to -79 -77 -4.2 to -86 -84 -4

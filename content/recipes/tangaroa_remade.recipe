@@ -73,6 +73,9 @@ brush flatten at {76*cos($ra)} {76*sin($ra)} r=9 s=20 frames=250 h=-5
 brush flatten at {86*cos($ra)} {86*sin($ra)} r=9 s=20 frames=250 h=-6
 brush flatten at {96*cos($ra)} {96*sin($ra)} r=9 s=20 frames=300 h=-14
 next
+# (12-31: Tangaroa's beach promenade, a ring 168 m across, lay on that table: with the land gone from under it, it hung 6 m over the
+# beach and the sea, through the jump course and across the hidden cave)
+clear at 0 0 r=8 all only=Dome_Base
 # (not off the harbour - east: a smooth there raised the land under the pier and the harbour front)
 for k 5 31 1
 set ra {$k*10}
