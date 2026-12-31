@@ -924,6 +924,24 @@ namespace DynamicIslands.Editor
 						}
 					norm = even;
 				}
+				// (the mean of metres of rock lit a flat cliff as the slope above it: brown, in streaks and black flecks - Biome Seven 12-31. So from
+				// there it is evened out inward from the hill's own rock right beside it: no line where the one goes over into the other)
+				if (AsAround)
+					for (int sweep = 0; sweep < 60; sweep++)
+					{
+						if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+						for (int m = 0; m < nx * ny; m++)
+						{
+							int n = sweep % 2 == 0 ? m : nx * ny - 1 - m, i = n / ny, k = n % ny;
+							if (hills[i, k] || float.IsNaN(d[i, k])) continue;
+							Vector3 sum = Vector3.zero;
+							if (i > 0) sum += hills[i - 1, k] ? norm[i - 1, k] : around[i - 1, k];
+							if (i < nx - 1) sum += hills[i + 1, k] ? norm[i + 1, k] : around[i + 1, k];
+							if (k > 0) sum += hills[i, k - 1] ? norm[i, k - 1] : around[i, k - 1];
+							if (k < ny - 1) sum += hills[i, k + 1] ? norm[i, k + 1] : around[i, k + 1];
+							if (sum.sqrMagnitude > 1e-6f) around[i, k] = sum.normalized;
+						}
+					}
 				if (AsAround)
 					for (int i = 0; i < nx; i++)
 						for (int k = 0; k < ny; k++)
