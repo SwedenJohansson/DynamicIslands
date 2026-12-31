@@ -158,7 +158,7 @@ namespace DynamicIslands
 				case "grow": foreach (Cropplot c in PlantManager.allCropplots) foreach (PlantationSlot s in c.GetSlots()) if (s != null && s.plant != null) { s.plant.SetGrowTimer(s.plant.growTimeSec + 1f); s.plant.Complete(); PetLog("PLANT " + s.plant.item.UniqueName + " grown " + s.plant.FullyGrown() + ", takes " + (s.plant.growTimeSec / 60f).ToString("F1") + " min"); } Log("PASS: pets grow"); break;
 				case "names": yield return PtNamesPart(me, a); break;
 				case "down": yield return PtGuarded(PtDown(me), "pets down"); break;
-				case "stand": yield return PtGuarded(PtStand(me), "pets stand"); break;
+				case "ride": yield return PtGuarded(PtRide(me), "pets ride"); break;
 				case "laid": yield return PtGuarded(a.Length > 1 && a[1] == "here" ? PtLaidHere() : PtLaid(), "pets laid"); break;
 				case "room": yield return PtGuarded(PtRoom(a.Length > 1 && a[1] == "look"), "pets room"); break;
 				case "ways": yield return PtGuarded(PtWays(), "pets ways"); break;

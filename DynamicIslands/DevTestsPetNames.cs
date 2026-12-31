@@ -136,10 +136,10 @@ namespace DynamicIslands
 			finally { PetWorld.StayFedForTest = false; foreach (PetBody b in made) if (b != null) PetWorld.Kill(b); if (tank != null) BlockCreator.RemoveBlockNetwork(tank, null, false); PetFloor.Clear(); }
 			Log((ok ? "PASS" : "FAIL") + ": pets down");
 		}
-		/// <summary>(CIPets stand, 12-31) A player who stands on a thing of the raft rides along with it - on ours as on Raft's own chest.</summary>
-		static IEnumerator PtStand(Network_Player me)
+		/// <summary>(CIPets ride, 12-31) A player who stands on a thing of the raft rides along with it - on ours as on Raft's own chest.</summary>
+		static IEnumerator PtRide(Network_Player me)
 		{
-			bool ok = true; PetFloor.Clear(); List<Vector3> room = PtSpots(0, 1.15f, 2.2f); if (room.Count == 0) { Fail("pets stand: no free floor"); yield break; }
+			bool ok = true; PetFloor.Clear(); List<Vector3> room = PtSpots(0, 1.15f, 2.2f); if (room.Count == 0) { Fail("pets ride: no free floor"); yield break; }
 			Vector3 p = room.OrderBy(s => s.sqrMagnitude).First(); bool? own = null;
 			foreach (string item in new[] { "Placeable_Storage_Small", "Placeable_Table_Square", Aquarium.Item(AquaSpecs.All[0]).UniqueName, Aquarium.Item(AquaSpecs.All[2]).UniqueName })
 			{
@@ -151,7 +151,7 @@ namespace DynamicIslands
 				Check(ref ok, !onIt || raft || own == false, "  on " + item + " (" + (top - p.y).ToString("F2") + " m high): " + (onIt ? "stands on it" : "fell off it") + ", rides along " + raft + ", under the feet: " + (hit ? h.collider.name + ", layer " + LayerMask.LayerToName(h.collider.gameObject.layer) : "nothing"));
 				PlayerMove.To(me, PetBody.Pivot.TransformPoint(p + new Vector3(1.6f, 1.2f, 0f))); BlockCreator.RemoveBlockNetwork(b, null, false); yield return new WaitForSeconds(1f);
 			}
-			if (ok) Log("PASS: pets stand"); else Fail("pets stand");
+			if (ok) Log("PASS: pets ride"); else Fail("pets ride");
 		}
 		static IEnumerator PtLands(PetBody b, string how, Action<bool> good)
 		{
