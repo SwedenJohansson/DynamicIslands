@@ -98,6 +98,8 @@ namespace DynamicIslands.Editor
 				if (q.hasError) { Debug.LogWarning("[CUSTOM ISLANDS] Rock without lines: " + from.name + " could not be read"); continue; }
 				var pix = new Color32[w * h];
 				q.GetData<Color32>().CopyTo(pix);
+				// (the light edges of one certain boulder: over a hill a net of pale lines - Altitude Market 12-31. Even, as the most of it is)
+				if (p == "_EdgeMask") { Color32 most = Middle(pix); w = h = 128; pix = new Color32[w * h]; for (int i = 0; i < pix.Length; i++) pix[i] = most; }
 				Color32[] done = null; float a = 0f, b = 0f;
 				Task t = Task.Run(() => { done = Seamless(pix, w, h); a = Unlike(pix, w, h); b = Unlike(done, w, h); });
 				while (!t.IsCompleted) yield return null;
@@ -124,6 +126,15 @@ namespace DynamicIslands.Editor
 				yield return null;
 			}
 			foreach (RenderTexture r in old) if (r != null) { r.Release(); UnityEngine.Object.Destroy(r); }
+		}
+
+		/// <summary>The middle value of a picture, colour by colour.</summary>
+		static Color32 Middle(Color32[] p)
+		{
+			var n = new int[4, 256]; int all = 0; var got = new byte[4];
+			for (int i = 0; i < p.Length; i += 7) { n[0, p[i].r]++; n[1, p[i].g]++; n[2, p[i].b]++; n[3, p[i].a]++; all++; }
+			for (int c = 0; c < 4; c++) { int sum = 0; for (int v = 0; v < 256; v++) { sum += n[c, v]; if (sum * 2 >= all) { got[c] = (byte)v; break; } } }
+			return new Color32(got[0], got[1], got[2], got[3]);
 		}
 
 		/// <summary>How much of itself a point keeps, this far along a side (0-1): none on the edge.</summary>

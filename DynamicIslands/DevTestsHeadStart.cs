@@ -50,6 +50,42 @@ namespace DynamicIslands
 			if (ok) Log("PASS: head start button"); else Fail("head start button");
 		}
 
+		[ConsoleCommand(name: "CIHeadStartDry", docs: "Dev, world (host, a new saved test world 'CI ...' without custom islands): the head start of the given level built out at sea; the deck lies as high over the waves as the small raft did. CIHeadStartDry [level, 10]")]
+		public static void HeadStartDryCommand(string[] args) { StartTest(HeadStartDryRoutine(args)); }
+
+		/// <summary>The deck over the sea for so many seconds: the mean height, and the most water over any foundation.</summary>
+		static IEnumerator DeckOverSea(Raft raft, float seconds, float[] into)
+		{
+			float sum = 0f, wet = -9f; int n = 0;
+			for (float t = 0f; t < seconds; t += 0.25f)
+			{
+				foreach (Block b in HeadStart.Foundations(raft)) { Vector3 p = b.transform.position; float over = p.y - OreHand.SeaAt(p); sum += over; n++; wet = Mathf.Max(wet, -over); }
+				yield return new WaitForSeconds(0.25f);
+			}
+			into[0] = n > 0 ? sum / n : 0f; into[1] = wet;
+		}
+
+		static IEnumerator HeadStartDryRoutine(string[] args)
+		{
+			int level = 10; if (args != null && args.Length > 0) int.TryParse(args[0], out level);
+			string where = X5Where("head start dry"); if (where != null) { Fail(where); yield break; }
+			Raft raft = UnityEngine.Object.FindObjectOfType<Raft>(); if (raft == null) { Fail("head start dry: no raft"); yield break; }
+			bool ok = true; string[] before = X5Backup();
+			try
+			{
+				float[] small = new float[2], big = new float[2]; yield return DeckOverSea(raft, 30f, small); float hung = HeadStart.Floats;
+				X5Load(new[] { "@auto=on", "@headstart=" + level });
+				float until = Time.realtimeSinceStartup + 60f; while (!HeadStart.Done && Time.realtimeSinceStartup < until) yield return new WaitForSecondsRealtime(0.5f);
+				Check(ref ok, HeadStart.Done && !HeadStart.LastBuild.StartsWith("skipped"), "level " + level + " built (" + HeadStart.LastBuild + ")");
+				yield return new WaitForSeconds(2f); yield return DeckOverSea(raft, 30f, big);
+				Log("  Raft would have let the raft lie " + (HeadStart.LastSag * 100f).ToString("F0") + " cm higher from now on (minus: lower)");
+				Check(ref ok, Mathf.Abs(HeadStart.Floats - hung) < 0.03f, "it hangs as high as before (" + ((HeadStart.Floats - hung) * 100f).ToString("F1") + " cm more)");
+				Check(ref ok, big[0] > small[0] - 0.15f, "the deck lies " + (big[0] * 100f).ToString("F0") + " cm over the sea in the mean (the small raft " + (small[0] * 100f).ToString("F0") + "); the most water over a foundation " + (big[1] * 100f).ToString("F0") + " cm (the small raft " + (small[1] * 100f).ToString("F0") + ")");
+			}
+			finally { X5Restore(before); }
+			if (ok) Log("PASS: head start dry"); else Fail("head start dry");
+		}
+
 		[ConsoleCommand(name: "CIHeadStartCheck", docs: "Dev, world (host or joiner): the head start raft of a world made with Head start raft level N (1-10) is there once: CIHeadStartCheck <level> [client] - at least W x L foundations, each placeable of the level exactly once (a bed and research table on every level, the nets and storages per level), the storages hold all the supplies (none left out), the stations stand on the floor inside the bare edge and off the centre aisle, the nets in the water, nothing overlapping, the receiver (level 3 up) has its 3 antennas and a battery; the host's world file says built")]
 		public static void HeadStartCheckCommand(string[] args) { StartTest(HeadStartCheckRoutine(args)); }
 

@@ -146,6 +146,8 @@ namespace DynamicIslands
 			AquaAsk(bc, globe, pivot, local + Vector3.up * .001f, "Raft's globe there");
 			foreach (AquaSpecs.Tank t in AquaSpecs.All)
 			{
+				// (Raft makes a floor's surfaces anew when something on it goes: those there now)
+				for (int i = 0; i < 8; i++) { AquaNear(floor, 5f); own = under.GetComponentsInChildren<BlockQuad>(true).Where(q => q != null && q.quadType != null).ToList(); if (own.Count > 0) break; yield return new WaitForSeconds(.25f); }
 				Item_Base it = Aquarium.Item(t); List<string> odd = own.SelectMany(q => ways.Where(d => q.AcceptsBlock(it, q.transform.rotation * d) != q.AcceptsBlock(globe, q.transform.rotation * d)).Select(d => q.name + " " + d)).ToList(); AquaCheck(own.Count > 0 && odd.Count == 0, t.Name + ": a floor takes it wherever it takes Raft's globe" + (own.Count == 0 ? ", but no surface was found" : odd.Count > 0 ? ", but not at " + string.Join(", ", odd.Take(4).ToArray()) : ""));
 				int on = tops.Count(q => ChessBoard.TakesLikes(q) && q.AcceptsBlock(it)); Log("  " + t.Name + ": " + on + " of " + likes + " kinds of table tops and shelves take it"); if (!t.FloorOnly) AquaCheck(on == likes && likes > 0, t.Name + " also stands on tables and shelves");
 				var h = new AquaHeld(); yield return AquaByHand(me, it, spot, true, 90, h); string who = t.Name + " by hand"; AquaCheck(h.Made != null && h.Where == under, who + ": pointed at the floor, green, clicked, it stands (" + h.Says + ", on " + h.On + ")"); if (h.Made == null) { Log("  " + AquaAsk(bc, it, pivot, local, t.Name)); continue; }

@@ -49,6 +49,8 @@ namespace DynamicIslands.Editor
 		const int LightRounds = 24;
 		/// <summary>The cover is lit as the hill's free rock within a few metres is on the whole (test: CISeamless around off|on).</summary>
 		internal static bool AsAround = true;
+		/// <summary>The hill's own rock is laid over up to the arch's edge too, not only the den's wall: the hill ends there in the stairs of its strips (12-31).</summary>
+		internal static bool ToArch = true;
 
 		/// <summary>For every square: the mean direction of the hill's rock round it that the cover leaves as it is (none near: zero).</summary>
 		static Vector3[,] Around(Vector3[,] norm, float[,] share, int nx, int ny)
@@ -686,12 +688,30 @@ namespace DynamicIslands.Editor
 				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 				Doing = "the arch's edge";
 				// (over all of the den's own wall, up to the arch's edge: the points in the way in next to it move out onto that edge)
-				var edgeAt = new Vector2[nx, ny]; var onEdge = new bool[nx, ny];
+				var edgeAt = new Vector2[nx, ny]; var onEdge = new bool[nx, ny]; var archSum = new float[nx, ny]; var archN = new int[nx, ny]; var archBefore = new float[nx, ny]; var archShare = new float[nx, ny];
 				for (int i = 0; i < nx; i++)
 					for (int k = 0; k < ny; k++)
 					{
 						if (k % 8 == 0) if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
-						if (!wall[i, k]) continue;
+						if (!wall[i, k])
+						{
+							// (the hill's rock beside the way in: laid over by one square, down to the arch's edge; the next ones go back under it)
+							if (!ToArch || float.IsNaN(d[i, k]) || seen[i, k] != Seen.Rock && seen[i, k] != Seen.Hole) continue;
+							bool beside = false;
+							for (int a = Mathf.Max(0, i - 1); a <= Mathf.Min(nx - 1, i + 1); a++)
+								for (int b = Mathf.Max(0, k - 1); b <= Mathf.Min(ny - 1, k + 1); b++)
+								{
+									if (seen[a, b] != Seen.WayIn) continue;
+									float px = x0 + a * c - mid.x, py = y0 + b * c - mid.y, q = CaveTool.WayInQ(px + mid.x, py + mid.y);
+									if (q < 0.3f) continue;
+									beside = true; archSum[a, b] += seen[i, k] == Seen.Rock && !float.IsNaN(first[i, k]) ? Mathf.Max(d[i, k], first[i, k] + (Under + Over) / s) : d[i, k]; archN[a, b]++; archBefore[a, b] = Mathf.Max(archBefore[a, b], before[i, k]); archShare[a, b] = Mathf.Max(archShare[a, b], share[i, k]);
+									if (!onEdge[a, b]) edgeAt[a, b] = mid + new Vector2(px, py) * (0.995f / q);
+								}
+							if (!beside) continue;
+							if (seen[i, k] == Seen.Rock && !float.IsNaN(first[i, k])) d[i, k] = Mathf.Max(d[i, k], first[i, k] + (Under + Over) / s);
+							for (int a = -1; a <= 0; a++) for (int b = -1; b <= 0; b++) mark(i + a, k + b);
+							continue;
+						}
 						d[i, k] = Mathf.Max(d[i, k], first[i, k] + (Under + Over) / s);
 						for (int a = -1; a <= 0; a++) for (int b = -1; b <= 0; b++) mark(i + a, k + b);
 						for (int a = Mathf.Max(0, i - 1); a <= Mathf.Min(nx - 1, i + 1); a++)
@@ -708,6 +728,10 @@ namespace DynamicIslands.Editor
 									? (back - at + Over) / s : first[i, k] + (Under + Over) / s;
 							}
 					}
+				for (int i = 0; i < nx; i++)
+					for (int k = 0; k < ny; k++)
+						if (archN[i, k] > 0 && onEdge[i, k]) d[i, k] = Mathf.Max(d[i, k], archSum[i, k] / archN[i, k]);
+						else if (archN[i, k] > 0) { onEdge[i, k] = true; d[i, k] = archSum[i, k] / archN[i, k]; before[i, k] = Mathf.Max(archBefore[i, k], d[i, k]); share[i, k] = archShare[i, k]; }
 				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 				Doing = "the rim";
 				// (the brow's rim, where the rock drops away behind the next look: cut by the looks' squares it ran in stairs, and where the hill's
