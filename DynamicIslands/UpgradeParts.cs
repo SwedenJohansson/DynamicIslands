@@ -159,6 +159,7 @@ namespace DynamicIslands.Editor
 				go.AddComponent<MeshFilter>().sharedMesh = mesh;
 				r = go.AddComponent<MeshRenderer>();
 			}
+			ViewLayer.Follow(go, like != null ? like.transform : null);
 			r.sharedMaterials = g.Mats.Select(m => MaterialOf(m, tint)).ToArray();
 			if (like != null) { r.shadowCastingMode = like.shadowCastingMode; r.receiveShadows = like.receiveShadows; r.renderingLayerMask = like.renderingLayerMask; }
 			return r;

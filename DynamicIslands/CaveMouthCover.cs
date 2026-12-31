@@ -36,6 +36,10 @@ namespace DynamicIslands.Editor
 
 		/// <summary>A step in the rock at least this deep (m) between two neighbours runs out as a slope of SlopeOut m of depth per m aside or down (not up: there the hill goes back by itself).</summary>
 		const float StepFrom = 0.2f, SlopeOut = 0.9f;
+		/// <summary>How far (m per m) the rock may go back downward under what stands over it.</summary>
+		const float HangDown = 0.04f;
+		/// <summary>Tests: the hollows under the ledges left as they were (to compare).</summary>
+		internal static bool Hangs;
 		/// <summary>How far out (m per m from the arch's edge) the rock may stand in front of the wall by the way in: steep, so the opening keeps the arch's shape.</summary>
 		const float ByWayIn = 9f;
 		/// <summary>How many times the rock over a step is evened out with its neighbours.</summary>
@@ -513,6 +517,43 @@ namespace DynamicIslands.Editor
 						open.Enqueue(a * ny + b);
 					}
 				}
+				// (and no rock hanging over the rock below it, but for the brow at the arch itself, 12-31: under each ledge the cover fell back 0.9 m
+				// per m, and with the sun high those hollows lay in shade - a dark panel with straight edges over and beside the opening.
+				// From the top down each square stands out about as far as the one over it; to the sides it falls off as before; beside the
+				// way in it goes on into the ground)
+				var low = new bool[nx, ny];
+				if (!Hangs)
+				{
+					for (int i = 0; i < nx; i++)
+					{
+						bool beside = Mathf.Abs(x0 + i * c - mid.x) > half.x * 1.15f; int deep0 = 0;
+						for (int k = ny - 2; k >= 0; k--)
+						{
+							if (float.IsNaN(d[i, k + 1]) || float.IsNaN(d[i, k]) || seen[i, k] == Seen.WayIn || seen[i, k + 1] == Seen.WayIn) { deep0 = 0; continue; }
+							bool rock = seen[i, k] == Seen.Rock || seen[i, k] == Seen.Hole;
+							if (!rock && (seen[i, k] != Seen.Ground || !beside || ++deep0 > 5)) continue;
+							if (rock) deep0 = 0;
+							float to = Mathf.Max(d[i, k + 1], slope[i, k + 1]) - HangDown * c;
+							if (to <= Mathf.Max(d[i, k], slope[i, k]) + 0.02f) continue;
+							if (!rock && !(slope[i, k + 1] > d[i, k + 1])) continue;
+							slope[i, k] = to;
+							if (rock) open.Enqueue(i * ny + k); else low[i, k] = true;
+						}
+					}
+					while (open.Count > 0)
+					{
+						int f = open.Dequeue(), i = f / ny, k = f % ny;
+						for (int e = 0; e < 2; e++)
+						{
+							int a = i + (e == 0 ? 1 : -1);
+							if (a < 0 || a >= nx || seen[a, k] != Seen.Rock && seen[a, k] != Seen.Hole || float.IsNaN(d[a, k])) continue;
+							float to = slope[i, k] - fall;
+							if (to <= d[a, k] || to <= slope[a, k] + 0.0005f) continue;
+							slope[a, k] = to;
+							open.Enqueue(a * ny + k);
+						}
+					}
+				}
 				var before = new float[nx, ny]; // (as far out as it would lie without the arch: the mapping goes on from there, folded in)
 				var far = new float[nx, ny]; // (squares from the nearest one moved)
 				for (int i = 0; i < nx; i++)
@@ -542,7 +583,7 @@ namespace DynamicIslands.Editor
 					for (int k = 0; k < ny; k++)
 					{
 						floor[i, k] = float.NegativeInfinity;
-						if (seen[i, k] != Seen.Rock && seen[i, k] != Seen.Hole || float.IsNaN(d[i, k])) continue;
+						if (seen[i, k] != Seen.Rock && seen[i, k] != Seen.Hole && !low[i, k] || float.IsNaN(d[i, k])) continue;
 						float w = share[i, k] = Mathf.Clamp01(1f - (far[i, k] - 2f) / 5f);
 						if (w <= 0f) continue;
 						// (over the hill's own face near the step, and going in under it farther off)
@@ -707,6 +748,16 @@ namespace DynamicIslands.Editor
 				}
 				// (lit as the hill round it: the rock's own directions, evened out over a metre or two - each face by its own direction drew
 				// dark and white bits and a dark ring round the arch)
+				// (not by the undersides it now covers: their directions, facing down, spread over the rock in front of them - dark patches
+				// with straight edges over the arch at noon, and the pattern laid there as on a ledge's top, 12-31)
+				if (!Hangs)
+					for (int i = 0; i < nx; i++)
+						for (int k = 0; k < ny; k++)
+						{
+							if (norm[i, k] == Vector3.zero || float.IsNaN(d[i, k])) continue;
+							Vector3 n = plug.InverseTransformDirection(norm[i, k]);
+							if (n.y < 0f || share[i, k] > 0f && !float.IsNaN(first[i, k]) && (d[i, k] - first[i, k]) * s > 0.4f) norm[i, k] = Vector3.zero; // (not the hill's rounded top: it lies as it did)
+						}
 				for (int round = 0; round < LightRounds; round++)
 				{
 					if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
@@ -742,6 +793,10 @@ namespace DynamicIslands.Editor
 				Vector2[] off = CaveTool.SkinUvOffsets(skinCol.sharedMesh);
 				if (later) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 				Func<int, int, Vector3> at3 = (i, k) => plug.TransformPoint(onEdge[i, k] ? new Vector3(edgeAt[i, k].x, edgeAt[i, k].y, zf + d[i, k]) : new Vector3(x0 + (i + shift[i, k].x) * c, y0 + (k + shift[i, k].y) * c, zf + d[i, k]));
+				// (turned and sized as the hill, not as the den: the rock's shader takes the size of the thing it lies on into its relief and
+				// its flecks of ground, so a den three times its model's size stood in the hill as a panel of another rock - Biome Seven 12-31)
+				Quaternion asHill = Quaternion.Inverse(Quaternion.Inverse(plug.rotation) * skT.rotation); float big = Mathf.Max(0.001f, Mathf.Abs(plug.lossyScale.x));
+				Func<Vector3, Vector3> inNet = q => asHill * q;
 				var hem = new List<int[]>(); // (its edge round the arch)
 				Action<int, int, int, int, int, int> tri = (i0, k0, i1, k1, i2, k2) =>
 				{
@@ -771,8 +826,8 @@ namespace DynamicIslands.Editor
 						float inward = Mathf.Max(0f, before[ii[j], kk[j]] - d[ii[j], kk[j]]); Vector3 on = Vector3.zero;
 						if (inward > 0f) { Vector2 way = onEdge[ii[j], kk[j]] ? edgeAt[ii[j], kk[j]] - mid : new Vector2(x0 + ii[j] * c, y0 + kk[j] * c) - mid; on = plug.TransformVector(new Vector3(-way.x, -way.y, 0f).normalized * inward); }
 						tris.Add(verts.Count);
-						verts.Add(plug.InverseTransformPoint(p[j]));
-						norms.Add(plug.InverseTransformDirection(near.sqrMagnitude > 1e-6f ? (fn * 0.15f + near.normalized).normalized : fn).normalized);
+						verts.Add(inNet(plug.InverseTransformPoint(p[j]) * big));
+						norms.Add(inNet(plug.InverseTransformDirection(near.sqrMagnitude > 1e-6f ? (fn * 0.15f + near.normalized).normalized : fn).normalized));
 						uvs.Add(CaveTool.SkinSideUv(side, skT.InverseTransformPoint(p[j] + on)) + off[side]);
 					}
 				};
@@ -781,7 +836,8 @@ namespace DynamicIslands.Editor
 					{
 						if (k % 8 == 0) if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 						if (!lay[i, k]) continue;
-						if (seen[i, k] == Seen.Ground && seen[i + 1, k] == Seen.Ground && seen[i, k + 1] == Seen.Ground && seen[i + 1, k + 1] == Seen.Ground) continue;
+						if (seen[i, k] == Seen.Ground && seen[i + 1, k] == Seen.Ground && seen[i, k + 1] == Seen.Ground && seen[i + 1, k + 1] == Seen.Ground
+							&& !low[i, k] && !low[i + 1, k] && !low[i, k + 1] && !low[i + 1, k + 1]) continue;
 						if ((i + k) % 2 == 0) { tri(i, k, i + 1, k, i + 1, k + 1); tri(i, k, i + 1, k + 1, i, k + 1); }
 						else { tri(i, k, i + 1, k, i, k + 1); tri(i + 1, k, i + 1, k + 1, i, k + 1); }
 					}
@@ -798,8 +854,8 @@ namespace DynamicIslands.Editor
 					foreach (KeyValuePair<Vector3, Vector3> v in new[] { new KeyValuePair<Vector3, Vector3>(a, na), new KeyValuePair<Vector3, Vector3>(b, nb), new KeyValuePair<Vector3, Vector3>(b + back, nb), new KeyValuePair<Vector3, Vector3>(a, na), new KeyValuePair<Vector3, Vector3>(b + back, nb), new KeyValuePair<Vector3, Vector3>(a + back, na) })
 					{
 						tris.Add(verts.Count);
-						verts.Add(plug.InverseTransformPoint(v.Key));
-						norms.Add(plug.InverseTransformDirection(v.Value.sqrMagnitude > 1e-6f ? (fn * 0.5f + v.Value.normalized).normalized : fn).normalized);
+						verts.Add(inNet(plug.InverseTransformPoint(v.Key) * big));
+						norms.Add(inNet(plug.InverseTransformDirection(v.Value.sqrMagnitude > 1e-6f ? (fn * 0.5f + v.Value.normalized).normalized : fn).normalized));
 						uvs.Add(CaveTool.SkinSideUv(side, skT.InverseTransformPoint(v.Key)) + off[side]);
 					}
 				}
@@ -819,6 +875,7 @@ namespace DynamicIslands.Editor
 				Doing = "putting it up";
 				var go = new GameObject(Name) { layer = plug.gameObject.layer };
 				go.transform.SetParent(plug, false);
+				go.transform.localRotation = Quaternion.Inverse(asHill); go.transform.localScale = Vector3.one / big;
 				go.AddComponent<MeshFilter>().sharedMesh = mesh;
 				MeshRenderer r = go.AddComponent<MeshRenderer>();
 				r.sharedMaterial = skin.sharedMaterial;

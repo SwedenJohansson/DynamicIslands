@@ -59,15 +59,31 @@ namespace DynamicIslands.Editor
 		internal static void Tick()
 		{
 			if (rockets.Count > 0) { watch.Reset(); watch.Start(); Fly(); watch.Stop(); FlyMs = (float)watch.Elapsed.TotalMilliseconds; } if (Time.unscaledTime < next && Time.unscaledTime > next - 2f) return; next = Time.unscaledTime + .4f; if (Raft_Network.InMenuScene || !LoadSceneManager.IsGameSceneLoaded || RAPI.GetLocalPlayer() == null) { if (inWorld > 0f || seen != null) Reset(); return; } inWorld += .4f;
-			Look(); string s = OldComputers.Kept(PcLocks.Key); if (!ReferenceEquals(s, seen)) { seen = s; PzBook b = PzBook.Read(s); bool was = open; open = b != null && b.ChestAt > 0f; block = b != null ? b.ChestBy : 0u; if (open && !was) Warm(); if (b != null && b.Done >= 4 && b.Done < 7) PzCabins.Warm(b.Seed); } if (open && State != "11") Dress(); if (!open || !Raft_Network.IsHost || inWorld < 4f) return;
+			Look(); string s = OldComputers.Kept(PcLocks.Key); if (!ReferenceEquals(s, seen)) { seen = s; PzBook b = PzBook.Read(s); bool was = open; open = b != null && b.ChestAt > 0f; block = b != null ? b.ChestBy : 0u; if (open && !was) { Warm(); looks = Looks; } if (b != null && b.Done >= 4 && b.Done < 7) PzCabins.Warm(b.Seed); } if (open && looks > 0) Dress(); if (!open || !Raft_Network.IsHost || inWorld < 4f) return;
 			string state = State; for (int i = 0; i < 2; i++) if (state[i] == '0') See(i);
 		}
+
+		/// <summary>So often it is looked for a keepsake (every .4 s) after one was dropped or arrived, or the chest was seen open; then no more until the next comes.</summary>
+		const int Looks = 10; static int looks;
+		/// <summary>The dearest look for them, in ms, and how many looks are left (tests).</summary>
+		internal static float DressMs; internal static int LooksLeft { get { return looks; } } static readonly System.Diagnostics.Stopwatch dressing = new System.Diagnostics.Stopwatch();
+		/// <summary>Raft's own list of what can be picked up, read as it is (a search through the whole scene takes 40 ms; NetworkIDManager.GetNetworkdIDs asks every thing for its parts and logs each one that is gone).</summary>
+		static IEnumerable<PickupItem_Networked> AllLying()
+		{
+			if (ids == null) ids = AccessTools.Field(typeof(NetworkIDManager), "networkIDs").GetValue(null) as Dictionary<Type, Dictionary<NetworkIDTag, HashSet<MonoBehaviour_ID_Network>>>; Dictionary<NetworkIDTag, HashSet<MonoBehaviour_ID_Network>> tags; if (ids == null || !ids.TryGetValue(typeof(PickupItem_Networked), out tags)) return new PickupItem_Networked[0];
+			var all = new List<PickupItem_Networked>(); foreach (var t in tags.Values) foreach (MonoBehaviour_ID_Network n in t) { var p = n as PickupItem_Networked; if (p != null) all.Add(p); } return all;
+		}
+		static Dictionary<Type, Dictionary<NetworkIDTag, HashSet<MonoBehaviour_ID_Network>>> ids;
+		/// <summary>How many things that list holds (tests).</summary>
+		internal static int ListLength { get { return AllLying().Count(); } }
+		/// <summary>Tests: a look with nothing to find, what it costs.</summary>
+		internal static float LookOnce() { looks = 1; DressMs = 0f; Dress(); return DressMs; }
 
 		/// <summary>On every computer: what lies there shows itself, not Raft's cardboard box.</summary>
 		static void Dress()
 		{
-			string s = State; int want = (s[0] == '0' ? 1 : 0) + (s[1] == '0' ? 1 : 0); if (KeepsakeShown.Count >= want) return;
-			foreach (PickupItem_Networked p in UnityEngine.Object.FindObjectsOfType<PickupItem_Networked>()) { int i = Of(p); if (i >= 0 && p.GetComponent<KeepsakeShown>() == null) p.gameObject.AddComponent<KeepsakeShown>().Of(p, i); }
+			looks--; dressing.Reset(); dressing.Start();
+			foreach (PickupItem_Networked p in AllLying()) { int i = Of(p); if (i >= 0 && p.GetComponent<KeepsakeShown>() == null) p.gameObject.AddComponent<KeepsakeShown>().Of(p, i); } dressing.Stop(); DressMs = Mathf.Max(DressMs, (float)dressing.Elapsed.TotalMilliseconds);
 		}
 
 		/// <summary>A keepsake that lies somewhere: its own model, smaller and upright, where the box is that Raft drops everything in (the box stays what is looked at and picked up).</summary>
@@ -95,8 +111,8 @@ namespace DynamicIslands.Editor
 			Item_Base item = ItemManager.GetItemByName(TrophySpecs.Keep[i].Name); if (item == null) return; PickupItem_Networked p = lying[i];
 			if (p != null && p.gameObject.activeInHierarchy) { Vector3 at = p.transform.position; if (at.y > -1.5f && Under(at + Vector3.up * .3f, 3f) != null) return; fell[i]++; moving = true; try { PickupObjectManager.RemovePickupItemNetwork(p); } finally { moving = false; } Log("Keepsake " + (i + 1) + " fell off the raft"); }
 			lying[i] = null; if (fell[i] >= 3) { Network_Player me = RAPI.GetLocalPlayer(); if (me == null) return; fell[i] = 0; Taken(i); me.Inventory.AddItem(item.UniqueName, 1); return; }
-			Vector3 to; if (!Place(i, out to)) return; var before = new HashSet<PickupItem_Networked>(UnityEngine.Object.FindObjectsOfType<PickupItem_Networked>()); Helper.DropItem(new ItemInstance(item, 1, item.MaxUses), to, Vector3.zero, true); Dropped++;
-			foreach (PickupItem_Networked q in UnityEngine.Object.FindObjectsOfType<PickupItem_Networked>()) if (!before.Contains(q) && Of(q) == i) lying[i] = q; if (lying[i] == null) { Log("Keepsake " + (i + 1) + ": can't be found where it was dropped"); }
+			Vector3 to; if (!Place(i, out to)) return; var before = new HashSet<PickupItem_Networked>(AllLying()); Helper.DropItem(new ItemInstance(item, 1, item.MaxUses), to, Vector3.zero, true); Dropped++;
+			foreach (PickupItem_Networked q in AllLying()) if (!before.Contains(q) && Of(q) == i) lying[i] = q; if (lying[i] == null) { fell[i]++; /* (never one after the other for ever: the third time it goes into the bag) */ Log("Keepsake " + (i + 1) + ": can't be found where it was dropped"); }
 		}
 		static int Of(PickupItem_Networked p) { PickupItem x = p != null ? p.PickupItem : null; return x != null && x.itemInstance != null && x.itemInstance.baseItem != null ? Which(x.itemInstance.UniqueName) : -1; }
 
@@ -111,6 +127,14 @@ namespace DynamicIslands.Editor
 				Transform t = c.transform; Vector3 top = t.position + Vector3.up * .35f; foreach (Vector3 d in new[] { t.forward, t.right, -t.right, -t.forward }) { Vector3 across = Vector3.Cross(Vector3.up, d), at = top + d * .75f + across * side; Block b = Under(at, 2.2f); if (b != null && !Physics.CheckSphere(at, .12f, ~0, QueryTriggerInteraction.Ignore)) { to = at; return true; } } to = top + Vector3.up * .25f + t.right * side * .5f; return true;
 			}
 			Network_Player me = RAPI.GetLocalPlayer(); if (me == null) return false; to = me.transform.position + Vector3.up * .8f + me.transform.right * side; return Under(to, 3f) != null;
+		}
+
+		/// <summary>On every computer: a keepsake was dropped here, or one arrived from the host or out of the saved game.</summary>
+		[HarmonyPatch]
+		static class KeepsakeLiesPatch
+		{
+			static IEnumerable<System.Reflection.MethodBase> TargetMethods() { yield return AccessTools.Method(typeof(PickupObjectManager), "DropItem"); yield return AccessTools.Method(typeof(PickupObjectManager), "SpawnDropItem"); }
+			static void Postfix(ItemInstance __0) { try { if (__0 != null && __0.baseItem != null && Which(__0.UniqueName) >= 0) looks = Looks; } catch { } }
 		}
 
 		/// <summary>Host: a dropped thing is picked up, by whomever.</summary>

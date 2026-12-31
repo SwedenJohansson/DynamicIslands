@@ -22,8 +22,12 @@ namespace DynamicIslands.Editor
 
 		protected PetMoves(MonsterShape s, MonsterClip hurt, MonsterClip death) : base(s, None, hurt, death) { }
 
+		/// <summary>Put somewhere at once, it isn't still getting up from where it lay: the paws would step from before its chin to under it, out of the room it was given (12-31).</summary>
+		public override void Replant() { base.Replant(); cut = true; } bool cut;
+
 		protected void Moods(float dt)
 		{
+			if (cut) { cut = false; Sat = Mood == PetMood.Sit ? 1f : 0f; Eats = Mood == PetMood.Eat ? 1f : 0f; Sleeps = Mood == PetMood.Sleep || Mood == PetMood.Down ? 1f : 0f; }
 			bool still = Speed < 0.12f; Func<float, bool, float, float> go = (now, on, rate) => Mathf.MoveTowards(now, on ? 1f : 0f, dt * rate);
 			Sat = go(Sat, Mood == PetMood.Sit && still, 1.7f); Eats = go(Eats, Mood == PetMood.Eat && still, 2.6f); Sleeps = go(Sleeps, (Mood == PetMood.Sleep || Mood == PetMood.Down) && still, Mood == PetMood.Sleep ? 0.8f : 1.6f); Carried = go(Carried, Mood == PetMood.Held, 6f);
 		}

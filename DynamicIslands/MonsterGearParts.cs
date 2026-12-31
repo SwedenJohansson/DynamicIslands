@@ -27,7 +27,7 @@ namespace DynamicIslands.Editor
 			var p = go.AddComponent<GearPart>(); p.Model = model; p.Cut = cut; p.Fit = fit; // (before its first Update: a model that is ready is put on at once)
 			p.filter = go.AddComponent<MeshFilter>(); p.skin = go.AddComponent<MeshRenderer>();
 			if (like != null) { p.skin.shadowCastingMode = like.shadowCastingMode; p.skin.receiveShadows = like.receiveShadows; }
-			p.Update();
+			p.Update(); ViewLayer.Follow(go, like != null ? like.transform : on);
 			return p;
 		}
 
@@ -115,8 +115,8 @@ namespace DynamicIslands.Editor
 		/// <summary>What hangs for a model: mostly on the player's own bones, not under the model itself.</summary>
 		static readonly Dictionary<int, List<GearPart>> hung = new Dictionary<int, List<GearPart>>();
 
-		/// <summary>Hangs a piece's models on a model of Raft's (on), or takes every one off it.</summary>
-		public static int Dress(GameObject root, Upgrade u, bool on)
+		/// <summary>Hangs a piece's models on a model of Raft's (on), or takes every one off it. eyes, others: whose model of Raft's it is (ViewLayer).</summary>
+		public static int Dress(GameObject root, Upgrade u, bool on, bool eyes = true, bool others = true)
 		{
 			int id = root.GetInstanceID(); List<GearPart> old; if (!hung.TryGetValue(id, out old)) old = new List<GearPart>(); hung.Remove(id);
 			foreach (GearPart p in root.GetComponentsInChildren<GearPart>(true).Concat(old).Distinct().ToList()) if (p != null) { p.transform.SetParent(null, false); UnityEngine.Object.Destroy(p.gameObject); }
@@ -141,7 +141,7 @@ namespace DynamicIslands.Editor
 					Matrix4x4 bind; if (!BindOf(w[0], out bind)) bind = s != null ? s.sharedMesh.bindposes[i] : RestOf(bone); place = bind * Rest * place;
 				}
 				GearPart p = GearPart.Hang(bone, model[0], model.Length > 1 ? model[1] : null, like);
-				p.transform.localPosition = place.GetColumn(3); p.transform.localRotation = Quaternion.LookRotation(place.GetColumn(2), place.GetColumn(1)); p.transform.localScale = place.lossyScale; now.Add(p); n++;
+				p.transform.localPosition = place.GetColumn(3); p.transform.localRotation = Quaternion.LookRotation(place.GetColumn(2), place.GetColumn(1)); p.transform.localScale = place.lossyScale; now.Add(p); n++; if (w[0] != "-") ViewLayer.Worn(p.gameObject, bone.GetComponentInParent<Network_Player>(true), w[0], root, eyes, others);
 			}
 			if (n > 0) hung[id] = now;
 			if (u.HideBase) { hid = own.ToList(); foreach (Renderer r in hid) r.enabled = false; hidden[root.GetInstanceID()] = hid; }

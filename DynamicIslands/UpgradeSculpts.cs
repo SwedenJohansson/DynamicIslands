@@ -232,7 +232,7 @@ namespace DynamicIslands.Editor
 
 		static Renderer Glass(Transform on, Renderer like, Mesh mesh, Material m, GameObject root)
 		{
-			var go = new GameObject(UpgradeParts.PartsName) { layer = like.gameObject.layer }; go.transform.SetParent(on, false);
+			var go = new GameObject(UpgradeParts.PartsName) { layer = like.gameObject.layer }; go.transform.SetParent(on, false); ViewLayer.Follow(go, like.transform);
 			// (Raft doesn't colour what has this tag while it is placed: clear stays clear)
 			try { go.tag = "OccupyingComponentExclude"; } catch (UnityException) { }
 			go.AddComponent<MeshFilter>().sharedMesh = mesh; MeshRenderer r = go.AddComponent<MeshRenderer>(); r.sharedMaterial = m; r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; r.receiveShadows = false; return r;

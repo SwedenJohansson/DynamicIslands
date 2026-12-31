@@ -36,7 +36,7 @@ public class Done {
       foreach (var v in Vs) { w.Write((sbyte)MathF.Round(v.N.X * 127)); w.Write((sbyte)MathF.Round(v.N.Y * 127)); w.Write((sbyte)MathF.Round(v.N.Z * 127)); } foreach (var v in Vs) { w.Write((sbyte)MathF.Round(v.T.X * 127)); w.Write((sbyte)MathF.Round(v.T.Y * 127)); w.Write((sbyte)MathF.Round(v.T.Z * 127)); w.Write((sbyte)v.T.W); }
       foreach (var v in Vs) w.Write(U(v.UV.X)); foreach (var v in Vs) w.Write(U(v.UV.Y)); foreach (var v in Vs) { w.Write((byte)v.B0); w.Write((byte)v.B1); w.Write((byte)v.B2); w.Write((byte)v.B3); } foreach (var v in Vs) { w.Write(B8(v.W0)); w.Write(B8(v.W1)); w.Write(B8(v.W2)); w.Write(B8(v.W3)); }
       w.Write(T.Length); int p = 0; foreach (int t in T) { w.Write((short)(t - p)); p = t; } }
-    bool up = Name.StartsWith("Up"); /* the upgrades are many: their relief at half size */ using (var b = Pic(Col, Tex, 1)) Jpeg(b, Path.Combine(dir, Name + "_c.jpg"), up ? 75 : 88); using (var b = Pic(Nrm, Tex, up ? 2 : 1)) Jpeg(b, Path.Combine(dir, Name + "_n.jpg"), up ? 78 : 86); using (var b = Pic(Mask, Tex, 4)) Jpeg(b, Path.Combine(dir, Name + "_m.jpg"), 88); }
+    bool up = Name.StartsWith("Up"); /* the upgrades are many: their relief at half size */ using (var b = Pic(Col, Tex, 1)) Jpeg(b, Path.Combine(dir, Name + "_c.jpg"), up ? 75 : 88); using (var b = Pic(Nrm, Tex, up ? 2 : 1)) Jpeg(b, Path.Combine(dir, Name + "_n.jpg"), up ? 78 : 86); using (var b = Pic(Mask, Tex, Name.StartsWith("Keep") ? 2 : 4)) /* (their pearl and brass shine: at a quarter every seam showed at night) */ Jpeg(b, Path.Combine(dir, Name + "_m.jpg"), 88); }
 }
 public static class Baker {
   public static Done Make(Model m, bool draft) {

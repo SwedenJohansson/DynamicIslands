@@ -2233,19 +2233,44 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>The hill's skin's texture offset for each side it is mapped from (SkinSide), from its own triangles.</summary>
+		/// <summary>Tests: where the last hill's pattern starts (m), how many of its faces say so (0..1), and how far off (m) the first faces that fitted were.</summary>
+		internal static Vector3 SkinUvFrom; internal static float SkinUvAgree, SkinUvFirst;
 		internal static Vector2[] SkinUvOffsets(Mesh m)
 		{
 			var off = new Vector2[3];
 			if (m == null || !m.isReadable) return off;
 			Vector3[] v = m.vertices; Vector2[] u = m.uv; int[] t = m.triangles;
 			if (u.Length != v.Length) return off;
-			var have = new bool[3];
-			for (int i = 0; i + 2 < t.Length && !(have[0] && have[1] && have[2]); i += 3)
+			// (all three come from one point: (z, y), (x, z) and (x, y) of the hill's build place. The first face that fitted a side roughly
+			// was believed: a sliver fits them all, and a corner moved since shifts it, so the rock round a den's mouth stood with another
+			// piece of the pattern than the hill beside it, cut off straight - Biome Seven 12-31. Now what most faces say)
+			var says = new[] { new List<float>(), new List<float>(), new List<float>() };
+			int step = Mathf.Max(1, t.Length / 3 / 3000) * 3;
+			for (int i = 0; i + 2 < t.Length; i += step)
 			{
 				Vector2 o;
+				Vector3 a = v[t[i + 1]] - v[t[i]], b = v[t[i + 2]] - v[t[i]];
 				int side = SkinSide(v[t[i]], v[t[i + 1]], v[t[i + 2]], u[t[i]], u[t[i + 1]], u[t[i + 2]], out o);
-				if (side >= 0 && !have[side]) { have[side] = true; off[side] = o; }
+				if (side < 0 || Vector3.Cross(a, b).sqrMagnitude < 0.04f) continue;
+				if (side == 0) { says[2].Add(o.x); says[1].Add(o.y); }
+				else if (side == 1) { says[0].Add(o.x); says[2].Add(o.y); }
+				else { says[0].Add(o.x); says[1].Add(o.y); }
 			}
+			var from = Vector3.zero; SkinUvFirst = float.NaN;
+			for (int k = 0; k < 3; k++) if (says[k].Count > 0) { says[k].Sort(); from[k] = says[k][says[k].Count / 2]; }
+			SkinUvFrom = from * 14f; SkinUvAgree = 0f; int all = 0, same = 0;
+			for (int k = 0; k < 3; k++) foreach (float x in says[k]) { all++; if (Mathf.Abs(x - from[k]) < 0.005f) same++; }
+			SkinUvAgree = all > 0 ? same / (float)all : 0f;
+			var had = new bool[3];
+			for (int i = 0; i + 2 < t.Length && !(had[0] && had[1] && had[2]); i += 3)
+			{
+				Vector2 o; int side = SkinSide(v[t[i]], v[t[i + 1]], v[t[i + 2]], u[t[i]], u[t[i + 1]], u[t[i + 2]], out o);
+				if (side < 0 || had[side]) continue;
+				had[side] = true;
+				Vector2 now = side == 0 ? new Vector2(from.z, from.y) : side == 1 ? new Vector2(from.x, from.z) : new Vector2(from.x, from.y);
+				float far = (o - now).magnitude * 14f; if (float.IsNaN(SkinUvFirst) || far > SkinUvFirst) SkinUvFirst = far;
+			}
+			off[0] = new Vector2(from.z, from.y); off[1] = new Vector2(from.x, from.z); off[2] = new Vector2(from.x, from.y);
 			return off;
 		}
 

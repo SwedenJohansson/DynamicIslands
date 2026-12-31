@@ -14,6 +14,8 @@ namespace DynamicIslands.Editor
 		public bool IsPie; Bounds stick; Network_Player player; Transform root; Renderer look; int colour = -1; MaterialPropertyBlock block;
 		float charge; bool pressed, wait = true;
 		public bool Shown { get { return IsPie ? GetComponentsInChildren<GearPart>(true).Any(g => g.Shown) : look != null; } }
+		/// <summary>Tests: is it drawn by this camera?</summary>
+		internal bool SeenBy(Camera c) { return GetComponentsInChildren<GearPart>().Any(g => { Renderer r = g.GetComponent<Renderer>(); return g.Shown && r != null && r.enabled && (c.cullingMask & 1 << g.gameObject.layer) != 0; }); }
 		/// <summary>Tests: the button is held (null: the real one).</summary>
 		internal static bool? Button;
 		/// <summary>How the balloon lies in the fist: place (m), turn (degrees), size; its model is four times as big, the knot down (-y).</summary>
@@ -60,8 +62,8 @@ namespace DynamicIslands.Editor
 				// (the drumstick's long side is the fist's; the hand is a little before its middle, away from the meat: as OreHand.Show)
 				string p; if (!MonsterGearParts.Tried.TryGetValue(Throwing.Balloon, out p)) p = BalloonPose; float[] v = p.Split(' ').SelectMany(MonsterGearParts.Nums).ToArray();
 				Vector3 s = stick.size, big = transform.lossyScale; float one = 1f / Mathf.Max(0.001f, Mathf.Abs(big.x)), far = Mathf.Max(s.x, s.y, s.z); Quaternion along = far == s.x ? Quaternion.identity : far == s.z ? Quaternion.Euler(0f, 90f, 0f) : Quaternion.Euler(0f, 0f, 90f);
-				Renderer like = GetComponentsInChildren<Renderer>(true).FirstOrDefault(r => !(r is ParticleSystemRenderer)); var g = new GameObject("CI_Held") { layer = like != null ? like.gameObject.layer : gameObject.layer }; root = g.transform; root.SetParent(transform, false);
-				root.localPosition = stick.center + along * new Vector3(-0.15f * far, 0f, 0f) + along * new Vector3(v[0], v[1], v[2]) * one; root.localRotation = along * Quaternion.Euler(v[3], v[4], v[5]); root.localScale = Vector3.one * v[6] * one; GearPart.Hang(root, Throwing.BalloonModel, null, null);
+				Renderer stickLook = GetComponentsInChildren<Renderer>(true).FirstOrDefault(r => !(r is ParticleSystemRenderer)); var g = new GameObject("CI_Held") { layer = stickLook != null ? stickLook.gameObject.layer : gameObject.layer }; root = g.transform; root.SetParent(transform, false);
+				root.localPosition = stick.center + along * new Vector3(-0.15f * far, 0f, 0f) + along * new Vector3(v[0], v[1], v[2]) * one; root.localRotation = along * Quaternion.Euler(v[3], v[4], v[5]); root.localScale = Vector3.one * v[6] * one; GearPart.Hang(root, Throwing.BalloonModel, null, null); ViewLayer.Follow(g, stickLook != null ? stickLook.transform : transform);
 			}
 			if (look == null) { GearPart g = root.GetComponentInChildren<GearPart>(true); if (g != null && g.Shown) look = g.GetComponent<Renderer>(); colour = -1; }
 			int c = Throwing.NextColour(player); if (look == null || c == colour) return; colour = c; if (block == null) block = new MaterialPropertyBlock(); block.SetColor("_Color", Throwing.Colours[c]); look.SetPropertyBlock(block);

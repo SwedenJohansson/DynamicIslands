@@ -333,6 +333,10 @@ namespace DynamicIslands.Editor
 		/// <summary>The world was moved (Raft does that far out): what is remembered of it moves along.</summary>
 		public virtual void Moved(Vector3 by) { lastAt += by; foreach (MonsterLeg l in legs) { l.At += by; l.From += by; } }
 
+		/// <summary>It was put somewhere else at once: its feet stand there, it doesn't run after them.</summary>
+		public virtual void Replant() { started = false; plant = true; }
+		bool plant;
+
 		public void Step(float dt)
 		{
 			dt = Mathf.Clamp(dt, 0.0001f, 0.1f); Time += dt; Stepped = false;
@@ -413,6 +417,7 @@ namespace DynamicIslands.Editor
 			foreach (MonsterLeg l in legs)
 			{
 				Vector3 sole = l.Sole + l.Home; if (l.Carry >= 0) { sole = Rig.P[l.Carry] + Quaternion.AngleAxis(Rig.R[l.Carry].eulerAngles.y, Vector3.up) * (l.Sole - Rig.Bind[l.Carry]); sole.y = l.Sole.y; }
+				if (plant && !Dead) { l.At = Put(ToWorld(sole)); l.Up = false; l.Air = 0f; }
 				Vector3 home = ToWorld(sole), ahead = At + spin * (home - At) + v * (cycle * (1f - SwingPart) * 0.5f);
 				if (!l.Up && !Dead)
 				{
@@ -430,6 +435,7 @@ namespace DynamicIslands.Editor
 				}
 				if (LegWeight > 0.001f) Reach(l, dt); if (LegWeight < 0.9f) l.Slack = 0f; // (in the air nothing pulls it down)
 			}
+			plant = false;
 		}
 
 		bool AnyUp(int not) { foreach (MonsterLeg l in legs) if (l.Up && l.Group != not) return true; return false; }

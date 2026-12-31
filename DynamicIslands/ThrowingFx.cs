@@ -69,12 +69,10 @@ namespace DynamicIslands.Editor
 		{
 			for (int i = drips.Count - 1; i >= 0; i--)
 			{
-				Drip d = drips[i]; if (d.Of == null || Time.time > d.Until) { drips.RemoveAt(i); continue; } if (Time.time < d.Next || (d.Of.IsLocalPlayer && !Third(d.Of))) continue; d.Next = Time.time + 0.06f; float a = R(0f, 6.28f);
+				Drip d = drips[i]; if (d.Of == null || Time.time > d.Until) { drips.RemoveAt(i); continue; } if (Time.time < d.Next || (d.Of.IsLocalPlayer && !ViewLayer.Outside(d.Of))) continue; d.Next = Time.time + 0.06f; float a = R(0f, 6.28f);
 				MonsterFx.Emit(MonsterFx.Bits, d.Of.FeetPosition + new Vector3(Mathf.Cos(a) * 0.22f, R(0.7f, 1.6f), Mathf.Sin(a) * 0.22f), Vector3.down * 0.3f, drop, R(0.015f, 0.04f), 0.6f);
 			}
 		}
-		/// <summary>Is this machine's own player seen from outside?</summary>
-		static bool Third(Network_Player p) { Camera c = Camera.main; return c != null && (c.transform.position - (p.FeetPosition + Vector3.up * 1.6f)).sqrMagnitude > 0.8f * 0.8f; }
 
 		#endregion
 
@@ -131,10 +129,24 @@ namespace DynamicIslands.Editor
 		{
 			Cream old = faces.FirstOrDefault(f => f.Of == who); if (old != null && old.Part != null) { old.T = 0f; return; } if (old != null) faces.Remove(old);
 			Transform head; Matrix4x4 rest; Renderer like; if (!MonsterGearParts.Head(who, out head, out rest, out like)) { Throwing.Once("cream on a face", new Exception("no head")); return; }
-			faces.Add(new Cream { Of = who, Part = GearPart.Hang(head, "ThrowFace", null, like), Rest = rest }); Worn(0f);
+			// (the whole body, also while its own player sees only his arms: those are drawn by the hands' camera)
+			SkinnedMeshRenderer body = who.currentModel != null ? who.currentModel.fullBodyMesh : null; if (body != null) { like = body; Transform b = body.bones.FirstOrDefault(x => x != null && x.name == "DEF-head"); if (b != null) head = b; }
+			faces.Add(new Cream { Of = who, Part = GearPart.Hang(head, "ThrowFace", null, like), Rest = rest }); ViewLayer.Worn(faces[faces.Count - 1].Part.gameObject, who, "DEF-head", null, false, true); Worn(0f);
 		}
 		/// <summary>The middle of the cream in the player's rest pose.</summary>
 		static readonly Vector3 nose = new Vector3(0f, 1.59f, 0.09f);
+		/// <summary>Tests: where a player's nose is now and which way he looks.</summary>
+		internal static bool Nose(Network_Player p, out Vector3 at, out Vector3 front)
+		{
+			at = front = Vector3.zero; Cream f = faces.FirstOrDefault(x => x.Of == p); Transform head; Matrix4x4 rest; Renderer like; if (!MonsterGearParts.Head(p, out head, out rest, out like)) return false; if (f != null && f.Part != null) head = f.Part.transform.parent;
+			at = head.TransformPoint(rest.MultiplyPoint3x4(nose)); front = head.TransformDirection(rest.MultiplyVector(Vector3.forward)).normalized; return true;
+		}
+		/// <summary>Tests: why the cream on this player's face isn't seen by the camera (null: it is).</summary>
+		internal static string FaceHidden(Network_Player p, Camera c)
+		{
+			Cream f = faces.FirstOrDefault(x => x.Of == p); if (f == null || f.Part == null) return "none"; Renderer r = f.Part.GetComponent<Renderer>(); if (!f.Part.Shown || r == null) return "no model"; if (!r.enabled || r.forceRenderingOff || !f.Part.gameObject.activeInHierarchy) return "off"; if ((c.cullingMask & 1 << f.Part.gameObject.layer) == 0) return "on layer " + LayerMask.LayerToName(f.Part.gameObject.layer);
+			Vector3 at, front; Nose(p, out at, out front); float d = Vector3.Distance(r.bounds.center, at); return d > 0.2f ? d.ToString("F2") + " m from the nose" : null;
+		}
 		static void Worn(float dt)
 		{
 			for (int i = faces.Count - 1; i >= 0; i--)
@@ -142,7 +154,7 @@ namespace DynamicIslands.Editor
 				Cream f = faces[i]; f.T += dt; if (f.Part == null || f.Of == null || f.T > FaceStays) { if (f.Part != null) UnityEngine.Object.Destroy(f.Part.gameObject); faces.RemoveAt(i); continue; }
 				// (sits, then slides down a little and wears off)
 				float gone = Mathf.Clamp01((f.T - (FaceStays - 2f)) / 2f), young = Mathf.Clamp01(f.T / 0.1f), s = Mathf.Lerp(0.6f, 1f, young) * (1f - 0.55f * gone * gone); Matrix4x4 m = f.Rest * Matrix4x4.Translate(nose + new Vector3(0f, -0.035f * gone, -0.075f * gone)) * Matrix4x4.Scale(Vector3.one * s) * Matrix4x4.Translate(-nose);
-				Transform t = f.Part.transform; t.localPosition = m.GetColumn(3); t.localRotation = Quaternion.LookRotation(m.GetColumn(2), m.GetColumn(1)); t.localScale = m.lossyScale; Renderer r = f.Part.GetComponent<Renderer>(); if (r != null) r.enabled = !f.Of.IsLocalPlayer || Third(f.Of);
+				Transform t = f.Part.transform; t.localPosition = m.GetColumn(3); t.localRotation = Quaternion.LookRotation(m.GetColumn(2), m.GetColumn(1)); t.localScale = m.lossyScale;
 			}
 		}
 

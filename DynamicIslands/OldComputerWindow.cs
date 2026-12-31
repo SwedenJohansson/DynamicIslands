@@ -149,17 +149,19 @@ namespace DynamicIslands.Editor
 		void IPcMore.Play(int tune) { OldComputerSound.Tune(tune); }
 		float IPcMore.Playing { get { return OldComputerSound.TuneAt(os != null ? os.Data.Set : null); } }
 
-		// (searching the whole world takes time: one of them a frame, and only while somebody looks)
+		// (one of them a frame, and only while somebody looks; out of Raft's own lists: FindObjectsOfType took 40 ms)
 		static string[][] facts; static float factsAt = -9f, wanted; static int asked;
 		List<string[]> IPcHost.Facts() { wanted = Time.unscaledTime; if (facts == null) { facts = new string[Asks.Length][]; asked = 0; } while (asked < Asks.Length) Learn(); return facts.Where(f => f != null).ToList(); }
+		/// <summary>Tests: what they say now, one after the other.</summary>
+		internal static List<string[]> AllFacts() { return Asks.Select(a => { string s; try { s = a.Value(); } catch (Exception e) { s = "(" + e.Message + ")"; } return new[] { a.Key, s ?? "" }; }).ToList(); }
 		static void Learn() { int i = asked++; if (asked == Asks.Length) factsAt = Time.unscaledTime; try { string s = Asks[i].Value(); facts[i] = s != null ? new[] { Asks[i].Key.Split(':')[0], Asks[i].Key.Split(':')[1], s } : null; } catch (Exception) { facts[i] = null; } }
 		static void LearnMore() { if (facts == null) { facts = new string[Asks.Length][]; asked = 0; } if (asked < Asks.Length) { Learn(); return; } float now = Time.unscaledTime; if ((now - factsAt > 2.5f || now < factsAt) && now - wanted < 4f && now >= wanted) asked = 0; }
 		static string N(int i) { return i.ToString("#,0", System.Globalization.CultureInfo.InvariantCulture); }
 		static KeyValuePair<string, Func<string>> A(string what, Func<string> f) { return new KeyValuePair<string, Func<string>>(what, f); }
 		static readonly KeyValuePair<string, Func<string>>[] Asks = {
-			A("found:Foundations", () => N(StormSeas.Foundations().Count)), A("block:Everything built on them", () => N(BlockCreator.GetPlacedBlocks().Count(b => b != null)) + " pieces"), A("sun:Days at sea", () => N(WorldManager.DayCounter)),
+			A("found:Foundations", () => N(BlockCreator.GetPlacedBlocks().Count(b => b != null && b.buildableItem != null && b.buildableItem.UniqueName.IndexOf("Foundation", StringComparison.Ordinal) >= 0))), A("block:Everything built on them", () => N(BlockCreator.GetPlacedBlocks().Count(b => b != null)) + " pieces"), A("sun:Days at sea", () => N(WorldManager.DayCounter)),
 			A("people:Crew", () => { List<string> p = Players.All.Where(x => x != null).Select(x => PcData.Name(PrivateStorage.NameOf(x.steamID.Id))).ToList(); return p.Count + ": " + string.Join(", ", p.ToArray()); }),
-			A("animal:Animals on board", () => N(FindObjectsOfType<AI_NetworkBehaviour_Domestic>().Length + PetBody.All.Count())), A("snake:Fish in tanks", () => { int f = AquaWorld.Tanks.Sum(t => t.Fish.Count); return f > 0 ? N(f) : null; }), A("shark:Sharks under the raft", () => "1, as always") };
+			A("animal:Animals on board", () => N(NetworkIDManager.GetNetworkdIDs<AI_NetworkBehaviour>().Count(a => { var d = a as AI_NetworkBehaviour_Domestic; return d != null && d.IsTamed; }))), A("snake:Fish in tanks", () => { int f = AquaWorld.Tanks.Sum(t => t.Fish.Count); return f > 0 ? N(f) : null; }), A("shark:Sharks under the raft", () => "1, as always") };
 
 		#endregion
 	}

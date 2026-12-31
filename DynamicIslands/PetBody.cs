@@ -33,6 +33,8 @@ namespace DynamicIslands.Editor
 		/// <summary>Tests: it stays in this one, where it is.</summary>
 		internal PetMood? MoodForTest;
 
+		/// <summary>The brain has put it somewhere (or turned it) at once: its paws stand there.</summary>
+		internal void SetDown() { setDown = true; } bool setDown;
 		internal MonsterShape Shape { get { return look != null && look.Ready ? look.Shape : null; } }
 		public uint Index { get { return Ai != null ? Ai.ObjectIndex : 0u; } }
 		public bool Grown { get { return Age >= 1f; } }
@@ -191,7 +193,10 @@ namespace DynamicIslands.Editor
 			Holder.position = at; Holder.rotation = turn;
 			// the space it walks in: the raft's own while it is on it, so that the raft's sailing and turning is no walking
 			Vector3 mine = raft ? pivot.InverseTransformPoint(at) : at; float way = raft ? (Quaternion.Inverse(pivot.rotation) * turn).eulerAngles.y : turn.eulerAngles.y;
-			if (raft != inRaft || !placed) { if (placed) Moves.Moved(mine - lastAt); inRaft = raft; placed = true; ground.Clear(); } lastAt = mine;
+			if (raft != inRaft || !placed) { if (placed) Moves.Moved(mine - lastAt); inRaft = raft; placed = true; ground.Clear(); if (setDown) Moves.Replant(); }
+			else { Vector3 jump = mine - lastAt; jump.y = 0f; if (setDown || jump.magnitude > 0.2f + 1.5f * Kind.Run * dt) Moves.Replant(); } // (set down, not walked: the host knows it from the brain, the others see the jump)
+			setDown = false;
+			lastAt = mine;
 			Sign(); Named();
 			Camera cam = Camera.main; float far = cam != null ? (cam.transform.position - at).sqrMagnitude : 0f; bool seen = Skin.isVisible; wait += dt;
 			float every = far > 14400f ? 0.25f : far > 3600f ? 0.066f : !seen && far > 100f ? 0.1f : 0f; if (wait < every) return; dt = Mathf.Min(wait, 0.1f); wait = 0f;

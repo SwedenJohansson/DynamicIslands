@@ -214,11 +214,10 @@ namespace DynamicIslands.Editor
 			pc.AddExternalVelocity(add, 0.25f); LastPush = add; Pushes++; ThrowingFx.Wake(6.1f);
 		}
 
-		static readonly System.Reflection.FieldInfo lockedTo = AccessTools.Field(typeof(PersonController), "lockedPivot");
 		/// <summary>Why a player isn't pushed now (null: he is): on a ladder, sitting, lying, dead, carried, on a zipline, in a menu, at the wheel.</summary>
 		internal static string Stays(Network_Player me)
 		{
-			PersonController pc = me.PersonController; if (pc == null) return "nobody"; if (me.PlayerScript != null && me.PlayerScript.IsDead) return "dead"; if (pc.climbing) return "climbing"; if (!pc.IsMovementFree || (lockedTo != null && lockedTo.GetValue(pc) as Transform != null)) return "held";
+			PersonController pc = me.PersonController; if (pc == null) return "nobody"; if (me.PlayerScript != null && me.PlayerScript.IsDead) return "dead"; if (pc.climbing) return "climbing"; if (!pc.IsMovementFree) return "held"; // (a chair, a bed, being carried, a cutscene; not PersonController.lockedPivot: that is the raft itself)
 			if (CanvasHelper.ActiveMenu != MenuType.None) return "menu"; if (me.BedComponent != null && me.BedComponent.Sleeping) return "asleep"; if (me.ZiplinePlayer != null && me.ZiplinePlayer.IsAttachedToZipline) return "zipline"; if (me.RessurectComponent != null && me.RessurectComponent.BeingCarried) return "carried";
 			Camera cam = Camera.main; RaycastHit h; if (cam != null && Physics.Raycast(cam.transform.position, cam.transform.forward, out h, 2.5f, Solid, QueryTriggerInteraction.Collide) && h.collider.GetComponentInParent<SteeringWheel>() != null) return "at the wheel"; return null;
 		}

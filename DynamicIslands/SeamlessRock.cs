@@ -75,6 +75,10 @@ namespace DynamicIslands.Editor
 			{
 				if (rock == null || m.Own == null) yield break;
 				var from = rock.GetTexture(p) as Texture2D;
+				// (its large relief is baked for Raft's own big rocks: a sheet of cut-out pieces. Laid over a hill, the pieces' edges stood in
+				// the rock as straight lines and boxes, and flecks of the ground's look ended there - Biome Seven, Camp Blackwater 12-31.
+				// The rock's own small relief is made to repeat: laid large, in its place)
+				if (p == CaveTool.MainNormal && from != null && rock.HasProperty("_RockNormal") && rock.GetTexture("_RockNormal") is Texture2D) from = (Texture2D)rock.GetTexture("_RockNormal");
 				if (from == null || from.width < 128 || from.height < 128) continue;
 				bool linear = !from.isDataSRGB;
 				int w = from.width, h = from.height;

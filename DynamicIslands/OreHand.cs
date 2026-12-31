@@ -39,7 +39,7 @@ namespace DynamicIslands.Editor
 			var g = new GameObject("CI_Held") { layer = layer }; g.transform.SetParent(transform, false); string p; if (!MonsterGearParts.Tried.TryGetValue(Item, out p) && !Poses.TryGetValue(Item, out p)) p = "0,0,0 0,0,0 .25"; float[] v = p.Split(' ').SelectMany(MonsterGearParts.Nums).ToArray();
 			// (the drumstick's own long side is the fist's; the hand is a little before its middle, away from the meat)
 			Vector3 s = stick.size, big = transform.lossyScale; float one = 1f / Mathf.Max(0.001f, Mathf.Abs(big.x)), far = Mathf.Max(s.x, s.y, s.z); Quaternion along = far == s.x ? Quaternion.identity : far == s.z ? Quaternion.Euler(0f, 90f, 0f) : Quaternion.Euler(0f, 0f, 90f);
-			g.transform.localPosition = stick.center + along * new Vector3(-0.15f * far, 0f, 0f) + along * new Vector3(v[0], v[1], v[2]) * one; g.transform.localRotation = along * Quaternion.Euler(v[3], v[4], v[5]); g.transform.localScale = Vector3.one * v[6] * one; look = OreBlock.Hang(g.transform, l, joints, layer, false);
+			g.transform.localPosition = stick.center + along * new Vector3(-0.15f * far, 0f, 0f) + along * new Vector3(v[0], v[1], v[2]) * one; g.transform.localRotation = along * Quaternion.Euler(v[3], v[4], v[5]); g.transform.localScale = Vector3.one * v[6] * one; look = OreBlock.Hang(g.transform, l, joints, layer, false); ViewLayer.Follow(g, like != null ? like.transform : transform);
 		}
 
 		#endregion

@@ -312,6 +312,8 @@
     <Compile Include="RaftMeshFile.cs" />
     <Compile Include="AquaWorld.cs" />
     <Compile Include="Throwing.cs" />
+    <Compile Include="ViewLayer.cs" />
+    <Compile Include="DevTestsHands.cs" />
     <Compile Include="ThrowingHand.cs" />
     <Compile Include="ThrowingFx.cs" />
     <Compile Include="DevTestsThrowing.cs" />
@@ -367,6 +369,8 @@
     <Compile Include="DevTestsOreTools.cs" />
     <Compile Include="PetSkills.cs" />
     <Compile Include="PetTag.cs" />
+    <Compile Include="PetHulls.cs" />
+    <Compile Include="PetHullTable.cs" />
     <Compile Include="PetRoom.cs" />
     <Compile Include="PetTagFit.cs" />
     <Compile Include="ChessGames.cs" />

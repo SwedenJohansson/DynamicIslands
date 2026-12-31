@@ -222,8 +222,6 @@ namespace DynamicIslands.Editor
 		{
 			float near = float.MaxValue; Vector3 best = p, a = l[Round - 1]; for (int i = 0; i < Round; i++) { Vector3 b = l[i], d = b - a; float t = d.sqrMagnitude < 1e-10f ? 0f : Mathf.Clamp01(Vector3.Dot(p - a, d) / d.sqrMagnitude); Vector3 q = a + d * t; float e = (q - p).sqrMagnitude; if (e < near) { near = e; best = q; } a = b; } return best;
 		}
-		/// <summary>Where a point of the body is as the bones stand now.</summary>
-		public static Vector3 Skinned(MonsterShape m, MonsterRig rig, int i) { Vector3 p = Vector3.zero; for (int j = 0; j < 4; j++) { float w = m.Weights[4 * i + j]; if (w > 0f) p += rig.Point(m.Bones[4 * i + j], m.Points[i]) * w; } return p; }
 		public struct Lie { public float Air, MostAir, Deep, Slope; public int AirAt, DeepAt; }
 		public Lie Measure(MonsterShape m, MonsterRig rig, float[] over72 = null)
 		{

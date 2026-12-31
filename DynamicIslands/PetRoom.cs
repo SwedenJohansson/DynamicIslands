@@ -7,46 +7,23 @@ namespace DynamicIslands.Editor
 {
 	/// <summary>
 	/// The room a raft animal's whole body takes as it stands, sits, lies or eats, turned as it is (PetFloor only knows a circle round its feet): nothing of
-	/// the raft may be in it, and floor of one height must be under it. A body is a map of small squares with the lowest and highest point over each, made once per kind and pose
-	/// from the model itself. The wooden rails round Raft's grass plots have no colliders of that height (only a flat box of 5 cm): they are known here from the piece that is drawn.
+	/// the raft may be in it, and floor of one height must be under it. A body is a map of small squares with the lowest and highest point over each (PetHulls). The wooden rails round Raft's grass plots have no colliders of that height (only a flat box of 5 cm): they are known here from the piece that is drawn.
 	/// </summary>
 	public static class PetRoom
 	{
-		public sealed class Map { public Vector2[] Cell; public float[] Low, High; public Vector3 Mid, Size; public Vector2[] Feet; }
-		const float Grid = 0.05f;
-		static readonly Dictionary<int, Map> maps = new Dictionary<int, Map>(); static readonly Collider[] over = new Collider[24], one = new Collider[12]; static int solids;
+		const float Grid = PetHulls.Grid;
+		static readonly Dictionary<int, PetHulls.Map> maps = new Dictionary<int, PetHulls.Map>(); static readonly Collider[] over = new Collider[24], one = new Collider[12]; static int solids;
 
 		#region The body
 
-		/// <summary>pose: Stand, Sit, Eat or Sleep. Null: not there yet (each is worked out beside the game, some 50 ms).</summary>
-		internal static Map Of(PetBody b, PetMood pose)
+		/// <summary>pose: Stand, Sit, Eat or Sleep. Null: not there yet.</summary>
+		internal static PetHulls.Map Of(PetBody b, PetMood pose)
 		{
-			Map m; int kind = b.Kind.Index * 8, key = kind + (int)pose; lock (maps) if (maps.TryGetValue(key, out m)) return m; MonsterShape s = b.Shape; if (s == null) return null;
-			foreach (PetMood x in new[] { PetMood.Stand, PetMood.Sit, PetMood.Eat, PetMood.Sleep })
-			{
-				PetMood p = x; string name = b.Kind.Name; lock (maps) { if (maps.ContainsKey(kind + (int)p)) continue; maps[kind + (int)p] = null; }
-				ThreadPool.QueueUserWorkItem(_ => { try { Map made = Make(name, s, p); lock (maps) maps[kind + (int)p] = made; } catch (Exception e) { Debug.LogError("[CUSTOM ISLANDS] The room of the " + name + ", " + p + ": " + e); } });
-			}
-			return null;
-		}
-
-		/// <summary>Some moments of the pose, all in one map (own size, at 0,0,0, looking to +z).</summary>
-		public static Map Make(string kind, MonsterShape s, PetMood pose)
-		{
-			PetMoves moves = PetMoves.Make(kind, s); moves.Ground = p => 0f; moves.Awake = true; moves.Glad = 0.5f; moves.Mood = pose; var at = new Dictionary<long, int>(); var cell = new List<Vector2>(); var low = new List<float>(); var high = new List<float>();
-			Vector3 min = Vector3.one * 99f, max = Vector3.one * -99f; int step = s.Points.Length > 2400 ? 2 : 1;
-			for (int f = 1; f <= 200; f++)
-			{
-				moves.Step(1f / 30f); if (f < 80 || f % 24 != 0) continue;
-				for (int i = 0; i < s.Points.Length; i += step)
-				{
-					Vector3 p = PetTagFit.Skinned(s, moves.Rig, i); min = Vector3.Min(min, p); max = Vector3.Max(max, p); int x = Mathf.FloorToInt(p.x / Grid), z = Mathf.FloorToInt(p.z / Grid), k; long key = ((long)x << 32) ^ (uint)z;
-					if (!at.TryGetValue(key, out k)) { at[key] = cell.Count; cell.Add(new Vector2((x + 0.5f) * Grid, (z + 0.5f) * Grid)); low.Add(p.y); high.Add(p.y); } else { if (p.y < low[k]) low[k] = p.y; if (p.y > high[k]) high[k] = p.y; }
-				}
-			}
-			// (what touches the floor, farthest out to each side)
-			var feet = new List<Vector2>(); for (int i = 0; i < 12; i++) { float a = i * Mathf.PI / 6f, far = 0f; int best = -1; for (int k = 0; k < cell.Count; k++) { if (low[k] > 0.025f) continue; float d = cell[k].x * Mathf.Sin(a) + cell[k].y * Mathf.Cos(a); if (d > far) { far = d; best = k; } } if (best >= 0 && !feet.Contains(cell[best])) feet.Add(cell[best]); }
-			return new Map { Cell = cell.ToArray(), Low = low.ToArray(), High = high.ToArray(), Mid = (min + max) * 0.5f, Size = max - min, Feet = feet.ToArray() };
+			PetHulls.Map m; int key = b.Kind.Index * 8 + (int)pose; lock (maps) if (maps.TryGetValue(key, out m)) return m; MonsterShape s = b.Shape; if (s == null) return null; string name = b.Kind.Name, text;
+			if (PetHulls.Table.TryGetValue(name + " " + pose, out text) && (m = PetHulls.Read(text, s.Points.Length)) != null) { lock (maps) maps[key] = m; return m; }
+			// (a model changed and the table wasn't written anew: worked out beside the game, some seconds)
+			Debug.LogError("[CUSTOM ISLANDS] The room of the " + name + ", " + pose + " is of another model: run tools/monsters/sculpt.sh hulls"); lock (maps) maps[key] = null; float walk = b.Kind.Walk;
+			ThreadPool.QueueUserWorkItem(_ => { try { PetHulls.Map made = PetHulls.Read(PetHulls.Make(name, s, pose, walk), s.Points.Length); lock (maps) maps[key] = made; } catch (Exception e) { Debug.LogError("[CUSTOM ISLANDS] The room of the " + name + ", " + pose + ": " + e); } }); return null;
 		}
 
 		#endregion
@@ -78,6 +55,17 @@ namespace DynamicIslands.Editor
 		}
 		static void Add(Transform t, Transform pivot, Vector3 side) { rails.Add(new Rail { Mid = pivot.InverseTransformPoint(t.TransformPoint(side * 0.71f)), Back = Quaternion.Inverse(Quaternion.Inverse(pivot.rotation) * t.rotation * Quaternion.LookRotation(side)) }); }
 
+		/// <summary>Would one of this radius, walking there, brush a rail?</summary>
+		public static bool Rubs(Vector3 p, float radius)
+		{
+			foreach (Rail r in Rails()) { Vector3 q = p - r.Mid; if (q.y < -0.3f || q.y > Top || q.x * q.x + q.z * q.z > 2f) continue; q = r.Back * q; if (Mathf.Abs(q.x) < Along + radius && Mathf.Abs(q.z) < Across + radius) return true; } return false;
+		}
+		/// <summary>How much of a way does (metres, about).</summary>
+		public static float Rubs(Vector3 from, Vector3 to, float radius)
+		{
+			if (Rails().Count == 0) return 0f; float far = (to - from).magnitude, sum = 0f; int n = Mathf.Max(1, Mathf.CeilToInt(far / 0.15f)); for (int i = 1; i <= n; i++) if (Rubs(Vector3.Lerp(from, to, (float)i / n), radius)) sum += far / n; return sum;
+		}
+
 		/// <summary>How deep a point (in the raft's space) is in a rail; 0: in none.</summary>
 		public static float InRail(Vector3 p)
 		{
@@ -94,7 +82,7 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>In how many of its squares something of the raft is, or no level floor under it, if it stood there (at: on the floor, in the raft's space). 0: it has room. It stops counting at "stop".</summary>
-		public static int Misfit(Map m, Vector3 at, float yaw, float scale, object except, int stop)
+		public static int Misfit(PetHulls.Map m, Vector3 at, float yaw, float scale, object except, int stop)
 		{
 			Transform pivot = PetBody.Pivot; if (m == null || pivot == null) return 0; if (solids == 0) solids = PetFloor.Solids; int bad = 0; float a = yaw * Mathf.Deg2Rad, sin = Mathf.Sin(a), cos = Mathf.Cos(a), e = Grid * 0.5f * scale, reach = (new Vector2(m.Mid.x, m.Mid.z).magnitude + new Vector2(m.Size.x, m.Size.z).magnitude * 0.5f) * scale;
 			foreach (Rail r in Rails())
@@ -105,11 +93,11 @@ namespace DynamicIslands.Editor
 			foreach (Vector2 f in m.Feet) { Vector2 c = f * scale; float y; if ((!PetFloor.Under(new Vector3(at.x + c.x * cos + c.y * sin, at.y, at.z - c.x * sin + c.y * cos), 0.1f, 0.2f, out y) || Mathf.Abs(y - at.y) > 0.03f) && ++bad >= stop) return bad; }
 			// (first the whole box; only if something is in it, square by square)
 			Quaternion turn = pivot.rotation * Quaternion.Euler(0f, yaw, 0f); float low = 0.03f, high = Mathf.Max(low + 0.02f, (m.Mid.y + m.Size.y * 0.5f) * scale); int n = Physics.OverlapBoxNonAlloc(pivot.TransformPoint(new Vector3(at.x + (m.Mid.x * cos + m.Mid.z * sin) * scale, at.y + (low + high) * 0.5f, at.z + (m.Mid.z * cos - m.Mid.x * sin) * scale)), new Vector3(m.Size.x * scale, high - low, m.Size.z * scale) * 0.5f, over, turn, solids, QueryTriggerInteraction.Ignore);
-			bool any = false; for (int i = 0; i < n && !any; i++) any = !Skip(over[i], except); if (!any) return bad;
+			int real = 0; for (int i = 0; i < n; i++) if (!Skip(over[i], except)) over[real++] = over[i]; if (real == 0) return bad; bool full = n == over.Length; // (who each belongs to is asked once, not for every square)
 			for (int i = 0; i < m.Cell.Length; i++)
 			{
 				Vector2 c = m.Cell[i] * scale; float lo = Mathf.Max(low, m.Low[i] * scale), hi = Mathf.Max(lo + 0.01f, m.High[i] * scale); int k = Physics.OverlapBoxNonAlloc(pivot.TransformPoint(new Vector3(at.x + c.x * cos + c.y * sin, at.y + (lo + hi) * 0.5f, at.z - c.x * sin + c.y * cos)), new Vector3(e, (hi - lo) * 0.5f, e), one, turn, solids, QueryTriggerInteraction.Ignore);
-				for (int j = 0; j < k; j++) if (!Skip(one[j], except)) { if (++bad >= stop) return bad; break; }
+				for (int j = 0; j < k; j++) if (full ? !Skip(one[j], except) : Array.IndexOf(over, one[j], 0, real) >= 0) { if (++bad >= stop) return bad; break; }
 			}
 			return bad;
 		}
@@ -117,20 +105,20 @@ namespace DynamicIslands.Editor
 		/// <summary>Tests: how deep the drawn body lies in another thing of the raft now, and in what (its own bed and the tray it eats from don't count).</summary>
 		internal static float Deep(PetBody b, out string what)
 		{
-			what = ""; Transform pivot = PetBody.Pivot; MonsterShape s = b.Shape; if (pivot == null || s == null || b.Moves == null) return 0f; if (solids == 0) solids = PetFloor.Solids; float deep = 0f, floor = pivot.InverseTransformPoint(b.Holder.position).y; var points = new Vector3[s.Points.Length]; Bounds box = new Bounds(pivot.InverseTransformPoint(b.Holder.position), Vector3.zero);
-			for (int i = 0; i < points.Length; i++) { points[i] = pivot.InverseTransformPoint(b.Holder.TransformPoint(PetTagFit.Skinned(s, b.Moves.Rig, i))); box.Encapsulate(points[i]); float d = InRail(points[i]); if (d > deep) { deep = d; what = "a plot's rail"; } }
+			what = ""; Transform pivot = PetBody.Pivot; MonsterShape s = b.Shape; if (pivot == null || s == null || b.Moves == null) return 0f; if (solids == 0) solids = PetFloor.Solids; int at = -1; float deep = 0f, floor = pivot.InverseTransformPoint(b.Holder.position).y; var points = new Vector3[s.Points.Length]; Bounds box = new Bounds(pivot.InverseTransformPoint(b.Holder.position), Vector3.zero);
+			for (int i = 0; i < points.Length; i++) { points[i] = pivot.InverseTransformPoint(b.Holder.TransformPoint(PetHulls.Skinned(s, b.Moves.Rig, i))); box.Encapsulate(points[i]); float d = InRail(points[i]); if (d > deep) { deep = d; what = "a plot's rail"; at = i; } }
 			PetThing bed = b.Brain.InBed ?? PetWorld.BedOf(b), tray = b.Mood == PetMood.Eat ? b.Brain.EatsFrom as PetThing : null; if (bed != null && !Raft_Network.IsHost && bed.Gap(box.center) > 0.1f) bed = null;
 			var hits = Physics.OverlapBox(pivot.TransformPoint(box.center), box.extents, pivot.rotation, solids, QueryTriggerInteraction.Ignore);
 			foreach (Collider c in hits)
 			{
 				if (Skip(c, bed) || Skip(c, tray)) continue; var mesh = c as MeshCollider; if (mesh != null && !mesh.convex || c is TerrainCollider) continue; Bounds cb = c.bounds; cb.Expand(0.001f);
-				foreach (Vector3 p in points)
+				for (int i = 0; i < points.Length; i++)
 				{
-					if (p.y < floor + 0.015f) continue; Vector3 w = pivot.TransformPoint(p); if (!cb.Contains(w) || !In(c, w)) continue;
-					float d = 0f; while (d < 0.30f) { d += 0.01f; if (!In(c, w + pivot.right * d) || !In(c, w - pivot.right * d) || !In(c, w + pivot.forward * d) || !In(c, w - pivot.forward * d) || !In(c, w + pivot.up * d) || !In(c, w - pivot.up * d)) break; } if (d <= deep) continue; deep = d; Block k = c.GetComponentInParent<Block>(); what = (k != null ? k.name : c.transform.root.name) + "/" + c.name;
+					Vector3 p = points[i]; if (p.y < floor + 0.015f) continue; Vector3 w = pivot.TransformPoint(p); if (!cb.Contains(w) || !In(c, w)) continue;
+					float d = 0f; while (d < 0.30f) { d += 0.01f; if (!In(c, w + pivot.right * d) || !In(c, w - pivot.right * d) || !In(c, w + pivot.forward * d) || !In(c, w - pivot.forward * d) || !In(c, w + pivot.up * d) || !In(c, w - pivot.up * d)) break; } if (d <= deep) continue; deep = d; at = i; Block k = c.GetComponentInParent<Block>(); what = (k != null ? k.name : c.transform.root.name) + "/" + c.name;
 				}
 			}
-			return deep;
+			if (at >= 0) what += " (its " + s.Joints[s.Bones[4 * at]] + ", " + ((points[at].y - floor) * 100f).ToString("F0") + " cm up)"; return deep;
 		}
 		static bool In(Collider c, Vector3 w) { return (c.ClosestPoint(w) - w).sqrMagnitude < 1e-9f; }
 	}

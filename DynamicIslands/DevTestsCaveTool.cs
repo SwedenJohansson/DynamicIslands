@@ -1336,7 +1336,7 @@ namespace DynamicIslands
 		}
 
 		[ConsoleCommand(name: "CISeamless", docs: "Dev: the cave hills' rock without lines (SeamlessRock) on or off, for the islands that come from now on: CISeamless off|on")]
-		public static void SeamlessCommand(string[] args) { SeamlessRock.AsRafts = args != null && args.Contains("off"); Log("  rock without lines: " + (SeamlessRock.AsRafts ? "off" : "on")); }
+		public static void SeamlessCommand(string[] args) { if (args != null && args.Contains("hang")) { CaveMouthCover.Hangs = args.Contains("off"); Log("  no rock hanging over: " + (CaveMouthCover.Hangs ? "off" : "on")); return; } SeamlessRock.AsRafts = args != null && args.Contains("off"); Log("  rock without lines: " + (SeamlessRock.AsRafts ? "off" : "on")); }
 
 		[ConsoleCommand(name: "CIDenHoles", docs: "Dev, in a world: every loaded lone den's mouth looked at straight on and from 35 degrees to both sides, 0.25 m apart: no look may go into the hill beside or over the arch (CaveMouthCover lays rock there). Says how many did before the cover.")]
 		public static void DenHolesCommand(string[] args)
@@ -1346,6 +1346,8 @@ namespace DynamicIslands
 			{
 				if (hill.Skin == null) continue;
 				inside += SkinInsideOut(hill.Skin, hill);
+				MeshCollider skc = hill.Skin.GetComponent<MeshCollider>(); CaveTool.SkinUvOffsets(skc != null ? skc.sharedMesh : hill.Skin.GetComponent<MeshFilter>().sharedMesh);
+				Log("  the hill's pattern starts at " + CaveTool.SkinUvFrom.ToString("0.00") + ", " + (CaveTool.SkinUvAgree * 100f).ToString("0") + " % of its faces say so; the first that fitted were " + CaveTool.SkinUvFirst.ToString("0.00") + " m off");
 				IslandWorldState.Entry e = IslandWorldState.Islands.FirstOrDefault(x => x.Root != null && hill.transform.IsChildOf(x.Root.transform));
 				foreach (Transform den in hill.GetComponentsInChildren<Transform>().Where(t => t.Find(CaveTool.PlugName) != null && t.Find(CaveTool.PlugName).Find(CaveTool.PlugOutName) != null).ToArray())
 				{
@@ -2041,6 +2043,7 @@ namespace DynamicIslands
 			{
 				Vector3[] ns = mf.sharedMesh.normals;
 				if (ns != null && ns.Length > tri[i + 2]) vn = ", corner normals " + t.TransformDirection(ns[tri[i]]).ToString("F2") + " " + t.TransformDirection(ns[tri[i + 1]]).ToString("F2") + " " + t.TransformDirection(ns[tri[i + 2]]).ToString("F2");
+				Vector2[] us = mf.sharedMesh.uv; if (us != null && us.Length > tri[i + 2]) vn += ", pattern " + us[tri[i]].ToString("F3") + " " + us[tri[i + 1]].ToString("F3") + " " + us[tri[i + 2]].ToString("F3");
 				// (11-21 cv46: and which part - material - the face is drawn in)
 				Mesh sm = mf.sharedMesh;
 				if (sm.subMeshCount > 1 && tri.Length == sm.triangles.Length)

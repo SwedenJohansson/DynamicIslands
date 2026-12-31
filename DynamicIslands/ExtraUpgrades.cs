@@ -1398,7 +1398,7 @@ namespace DynamicIslands.Editor
 			Upgrade u = Find(e.equipableItem.UniqueIndex);
 			if (u == null && !on) return;
 			Traverse t = Traverse.Create(e);
-			Color c = u != null && on ? u.Tint : Color.white;
+			Color c = u != null && on ? u.Tint : Color.white; Transform own = t.Field("localModel").GetValue<Transform>(), seen = t.Field("remoteModel").GetValue<Transform>();
 			foreach (string f in new[] { "localModel", "remoteModel" })
 			{
 				Transform m = t.Field(f).GetValue<Transform>();
@@ -1407,7 +1407,7 @@ namespace DynamicIslands.Editor
 				else if (u != null && on && UpgradeSculpts.SpecOf(u, m.gameObject) != null) { Untint(m.gameObject); UpgradeSculpts.Restore(m.gameObject); UpgradeSculpts.Put(m.gameObject, u, true); }
 				else if (u != null && on) { UpgradeSculpts.Restore(m.gameObject); Untint(m.gameObject); TintAll(m.gameObject, c, u.Whiten); UpgradeParts.Add(m.gameObject, u); Shine(m.gameObject, u.ShineColor); }
 				else { UpgradeSculpts.Restore(m.gameObject); Untint(m.gameObject); }
-				MonsterGearParts.Dress(m.gameObject, u != null && u.Gear && !UpgradeSculpts.Has(u) ? u : null, on);
+				MonsterGearParts.Dress(m.gameObject, u != null && u.Gear && !UpgradeSculpts.Has(u) ? u : null, on, m == own || own == null, m == seen || seen == null);
 			}
 			if (u != null && u.Gear) { MonsterGear.Changed(u, e, on); OreWorn.Changed(u, e, on); }
 			if (u != null && u.Wearing != null) u.Wearing(e, on);
@@ -1629,6 +1629,7 @@ namespace DynamicIslands.Editor
 				go.transform.position = b.center;
 				go.transform.rotation = Quaternion.identity;
 				Vector3 ls = go.transform.lossyScale;
+				ViewLayer.Follow(go, root.transform);
 				var ps = go.AddComponent<ParticleSystem>();
 				ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
 				var main = ps.main;
