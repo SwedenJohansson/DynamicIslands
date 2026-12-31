@@ -49,12 +49,14 @@ namespace DynamicIslands
 			foreach (Transform x in t) PetParts(x, deep + 1);
 		}
 
-		[ConsoleCommand(name: "CIPets", docs: "Dev, in a test world 'CI ...': the raft's animals. CIPets raft | map | put <Kind> <n> [floor] | walk <seconds> [times as fast] [sail] | eat | hungry | young | limit | kill | floor | basket <Kind> | many <n> | list | clear | ways | room [look] | laid [here] | names [loaded|joined|guest <name>|is <name>] | look <Kind> <name> | say")]
+		[ConsoleCommand(name: "CIPets", docs: "Dev, in a test world 'CI ...': the raft's animals. CIPets raft | map | put <Kind> <n> [floor] | walk <seconds> [times as fast] [sail] | eat | hungry | young | limit | kill | floor | basket <Kind> | many <n> | list | clear | ways | room [look] | laid [here] | names [loaded|joined|guest <name>|is <name>] | down | look <Kind> <name> | say")]
 		public static void PetsCommand(string[] args) { StartTest(PetsRoutine(args ?? new string[0])); }
 
 		static float PtF(string s, float or) { float f; return float.TryParse(s, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out f) ? f : or; }
 		static List<PetBody> PtAll { get { return PetBody.All.Where(b => b != null && !b.Dead && b.Tame).OrderBy(b => b.Index).ToList(); } }
-		static string PtSay(PetBody b) { PetWorld.Life l = PetWorld.LifeOf(b); return b.Kind.Name + " #" + b.Index + (b.Name != null ? " \"" + b.Name + "\"" : "") + " at " + b.Brain.At.ToString("F2") + " " + b.Brain.Doing + " " + b.Mood + " age " + b.Age.ToString("F2") + (l != null ? " fed " + l.Fed.ToString("F2") + " starved " + l.Starved.ToString("F2") + " pair " + l.Pair.ToString("F2") + " gift " + l.Gift.ToString("F2") : " NO LIFE") + (b.Hungry ? " HUNGRY" : "") + " points " + b.Points.ToString("F1") + (b.Name != null ? " '" + b.Name + "'" : ""); }
+		/// <summary>Where it is, in the raft's space, on either player's machine.</summary>
+		static Vector3 PtAt(PetBody b) { return b.Brain.Running || PetBody.Pivot == null ? b.Brain.At : PetBody.Pivot.InverseTransformPoint(b.transform.position); }
+		static string PtSay(PetBody b) { PetWorld.Life l = PetWorld.LifeOf(b); return b.Kind.Name + " #" + b.Index + (b.Name != null ? " \"" + b.Name + "\"" : "") + " at " + PtAt(b).ToString("F2") + (b.OnRaft || b.Carried ? "" : " NOT ON THE RAFT (" + b.Ai.DomesticState + ")") + " " + b.Brain.Doing + " " + b.Mood + " age " + b.Age.ToString("F2") + (l != null ? " fed " + l.Fed.ToString("F2") + " starved " + l.Starved.ToString("F2") + " pair " + l.Pair.ToString("F2") + " gift " + l.Gift.ToString("F2") : " NO LIFE") + (b.Hungry ? " HUNGRY" : "") + " points " + b.Points.ToString("F1") + (b.Name != null ? " '" + b.Name + "'" : ""); }
 
 		/// <summary>The floors of the test raft: 0 = the deck, 1 = the floor above. Where there is good floor there.</summary>
 		static List<Vector3> PtSpots(int floor, float radius, float height)
@@ -155,6 +157,8 @@ namespace DynamicIslands
 				case "hurt": { PetBody b = PtAll.FirstOrDefault(x => k == null || x.Kind == k); if (b != null) ComponentManager<Network_Host>.Value.DamageEntity(b.Ai.networkEntity, b.transform, 5f, b.Middle, Vector3.up, EntityType.Player, null); yield return new WaitForSeconds(1f); Check(ref ok, b != null && b.Points < PetKinds.Health - 5f, "  hit once: " + (b != null ? PtSay(b) : "none")); Log((ok ? "PASS" : "FAIL") + ": pets hurt"); break; }
 				case "grow": foreach (Cropplot c in PlantManager.allCropplots) foreach (PlantationSlot s in c.GetSlots()) if (s != null && s.plant != null) { s.plant.SetGrowTimer(s.plant.growTimeSec + 1f); s.plant.Complete(); PetLog("PLANT " + s.plant.item.UniqueName + " grown " + s.plant.FullyGrown() + ", takes " + (s.plant.growTimeSec / 60f).ToString("F1") + " min"); } Log("PASS: pets grow"); break;
 				case "names": yield return PtNamesPart(me, a); break;
+				case "down": yield return PtGuarded(PtDown(me), "pets down"); break;
+				case "stand": yield return PtGuarded(PtStand(me), "pets stand"); break;
 				case "laid": yield return PtGuarded(a.Length > 1 && a[1] == "here" ? PtLaidHere() : PtLaid(), "pets laid"); break;
 				case "room": yield return PtGuarded(PtRoom(a.Length > 1 && a[1] == "look"), "pets room"); break;
 				case "ways": yield return PtGuarded(PtWays(), "pets ways"); break;

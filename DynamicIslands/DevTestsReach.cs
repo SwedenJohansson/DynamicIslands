@@ -1337,7 +1337,7 @@ namespace DynamicIslands
 					if (low < RSea - 1.6f && hits > 0) underCols.Add(i * g.NZ + j);
 					if (!landAbove && !InsideSolid(new Vector3(x, RSea - 1.1f, z)) && !Physics.CheckCapsule(new Vector3(x, RSea - 1.1f, z), new Vector3(x, RSea + 0.3f, z), RRadius, mask, QueryTriggerInteraction.Ignore))
 						g.Add(new Vector3(x, RSea, z), 1, i * g.NZ + j);
-					if (++work % 64 == 0 && slice.ElapsedMilliseconds >= 25) { hbProg++; yield return null; slice.Reset(); slice.Start(); }
+					if (++work % 64 == 0 && slice.ElapsedMilliseconds >= 90) { hbProg++; yield return null; slice.Reset(); slice.Start(); }
 				}
 			}
 			// under water: 1 m cells with room for a swimmer, where something of the island lies below the surface
@@ -1383,7 +1383,7 @@ namespace DynamicIslands
 							foreach (int b in bare)
 								if (g.Kind[b] == 0 && g.Pos[b].y < RSea - 0.5f && !Between(g.Pos[onTop], g.Pos[b] + Vector3.up * 0.9f, mask)) { g.Link(onTop, b); g.Link(b, onTop); }
 						}
-						if (++work % 64 == 0 && slice.ElapsedMilliseconds >= 25) { hbProg++; yield return null; slice.Reset(); slice.Start(); }
+						if (++work % 64 == 0 && slice.ElapsedMilliseconds >= 90) { hbProg++; yield return null; slice.Reset(); slice.Start(); }
 						continue;
 					}
 					float x = g.X0 + (i + vstep * 0.5f) * g.Cell, z = g.Z0 + (j + vstep * 0.5f) * g.Cell;
@@ -1394,7 +1394,7 @@ namespace DynamicIslands
 						Vector3 p;
 						if (SwimSpot(new Vector3(x, y, z), mask, out p))
 							g.Vox[VoxKey(i / vstep, j / vstep, k)] = g.Add(p, 2, -1);
-						if (++work % 64 == 0 && slice.ElapsedMilliseconds >= 25) { hbProg++; yield return null; slice.Reset(); slice.Start(); }
+						if (++work % 64 == 0 && slice.ElapsedMilliseconds >= 90) { hbProg++; yield return null; slice.Reset(); slice.Start(); }
 					}
 				}
 			}
@@ -1419,7 +1419,7 @@ namespace DynamicIslands
 						if (there == null) continue;
 						foreach (int a in here) foreach (int b in there) { TryMove(g, a, b, false); TryMove(g, b, a, false); }
 					}
-					if (++work % 64 == 0 && slice.ElapsedMilliseconds >= 25) { hbProg++; yield return null; slice.Reset(); slice.Start(); }
+					if (++work % 64 == 0 && slice.ElapsedMilliseconds >= 90) { hbProg++; yield return null; slice.Reset(); slice.Start(); }
 				}
 			}
 			// swimming under water: cell to cell, up to the surface, onto floors under water
@@ -1446,7 +1446,7 @@ namespace DynamicIslands
 						else if (g.Kind[f] == 0 && q.y < RSea - 0.5f && Mathf.Abs(q.y + 0.9f - p.y) <= 1.1f && !Between(p, q + Vector3.up * 0.9f, mask)) { g.Link(kv.Value, f); g.Link(f, kv.Value); }
 					}
 				}
-				if (++work % 64 == 0 && slice.ElapsedMilliseconds >= 25) { hbProg++; yield return null; slice.Reset(); slice.Start(); }
+				if (++work % 64 == 0 && slice.ElapsedMilliseconds >= 90) { hbProg++; yield return null; slice.Reset(); slice.Start(); }
 			}
 
 			Log("  reach grid '" + name + "': moves linked (" + sw.ElapsedMilliseconds + " ms)");

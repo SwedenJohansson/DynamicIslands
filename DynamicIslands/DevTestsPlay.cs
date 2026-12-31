@@ -567,7 +567,8 @@ namespace DynamicIslands
 						Vector3 start = points[0];
 						// (a little above what is there: the player lands on it, not half inside a thick plank)
 						// (below=: what is there under that height - a deck under a crane's jib)
-						start.y = PlaySurface(start, wopt.ContainsKey("below") ? playEntry.Position.y + F(wopt["below"]) : 400f, true) + 1.1f;
+						start.y = PlaySurface(start, wopt.ContainsKey("below") ? playEntry.Position.y + F(wopt["below"]) : 400f, !wopt.ContainsKey("top")) + 1.1f;
+						// (top=1: on the hill, not in the dug tunnel under it - Opening Move's die stands over the hall in its hill, 12-31)
 						// (a walk on from where the player stands goes on from there, as a player would: the top surface was the
 						// tower's roof, 36 m over the lobby the last walk ended in - lg_10, 12-23)
 						Vector3 mine = me.transform.position;

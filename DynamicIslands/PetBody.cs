@@ -158,7 +158,7 @@ namespace DynamicIslands.Editor
 			if (Ai == null) return; Health();
 			// (its body goes away from here, not from the dead state: Raft may put a dead animal in another state, when the floor under it goes for one, and then it would lie there for good)
 			if (Dead && !removed && Raft_Network.IsHost && Time.time - deadAt > PetDeadState.Lies + 0.4f) { removed = true; NetworkIDManager.SendIDBehaviourDead(Index, typeof(AI_NetworkBehaviour), true); return; }
-			if (Raft_Network.IsHost) FromSea();
+			if (Raft_Network.IsHost) { FromSea(); Astray(); }
 			if (Raft_Network.IsHost && OnRaft && Machine != null && Machine.currentState != null) { if (!MoodForTest.HasValue) Brain.Tick(Time.deltaTime); } else if (Raft_Network.IsHost) Brain.Leave();
 		}
 
@@ -171,6 +171,17 @@ namespace DynamicIslands.Editor
 			if (!Tame || Dead || Carried || Caught || Ai.DomesticState != DomesticStateType.Water || Pivot == null) { wet = 0f; return; }
 			wet += Time.deltaTime; if (wet < 5f) return; wet = 3f; Vector3 spot; if (!Brain.Home(out spot)) return;
 			transform.position = Pivot.TransformPoint(spot); transform.SetParent(Pivot, true); Ai.QuickTameLate(); PetWorld.TellSound(this, "step"); PetWorld.Log("the " + Kind.Label + " #" + Index + " is out of the sea, on the raft at " + spot.ToString("F1"));
+		}
+		float astray;
+		/// <summary>Host: a tame one that Raft takes for one on an island though it stands on the raft. Raft asks the player who puts it down, not the animal: one who stands on an
+		/// aquarium, a table or a chest isn't "on the raft", so the animal was left to the world, nobody led it, and the raft sailed off from under it. Within a second or so it
+		/// is on the raft's floor. Also one put down just over the edge. On an island it stays where it was put.</summary>
+		void Astray()
+		{
+			if (!Tame || Dead || Carried || Caught || Ai.DomesticState != DomesticStateType.Landmark || Pivot == null) { astray = 0f; return; }
+			astray += Time.deltaTime; if (astray < 1.2f) return; astray = 0.7f; int under = PetFloor.Below(transform.position); if (under == 2) return; Vector3 spot; if (!Brain.Down(out spot)) { astray = -4f; return; }
+			if (under == 0) { Vector3 off = Pivot.InverseTransformPoint(transform.position) - spot; off.y = 0f; if (off.magnitude > 4f) { astray = -4f; return; } }
+			transform.position = Pivot.TransformPoint(spot); transform.SetParent(Pivot, true); Ai.QuickTameLate(); PetWorld.TellSound(this, "step"); PetWorld.Log("the " + Kind.Label + " #" + Index + " was put down " + (under == 1 ? "on the raft from the top of a thing" : "beside the raft") + ", it is on its floor at " + spot.ToString("F1"));
 		}
 
 		/// <summary>Its health is the same whatever it is hit with: so many hits.</summary>

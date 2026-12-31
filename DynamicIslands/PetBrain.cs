@@ -40,6 +40,22 @@ namespace DynamicIslands.Editor
 		static bool NoFloor(Collider c) { return c.GetComponentInParent<PetThing>() != null || c.GetComponentInParent<Cropplot>() != null; }
 		/// <summary>An animal, a player or a dropped thing on the raft is no floor, however flat its box is.</summary>
 		static bool Moving(Collider c) { return c.GetComponentInParent<Block>() == null && (c.attachedRigidbody != null && !c.attachedRigidbody.isKinematic || c.GetComponentInParent<AI_NetworkBehaviour>() != null || c.GetComponentInParent<Network_Player>() != null || c.GetComponentInParent<PickupItem>() != null); }
+		/// <summary>It stands on a floor and is no part of the raft itself: an aquarium, a table, a chest (Raft calls its own building parts Block_...).</summary>
+		internal static bool Thing(Collider c) { Block b = c != null ? c.GetComponentInParent<Block>() : null; return b != null && b.buildableItem != null && !b.buildableItem.UniqueName.StartsWith("Block_", StringComparison.Ordinal) && !Block.IsBlockIndexFoundation(b.buildableItem.UniqueIndex) && !Block.IsBlockIndexFloor(b.buildableItem.UniqueIndex); }
+		/// <summary>The floor under a point as Under finds it, but through all that only stands on it.</summary>
+		public static bool Built(Vector3 at, float up, float down, out float y)
+		{
+			Masks(); y = 0f; Transform pivot = PetBody.Pivot; if (pivot == null) return false; float best = float.MaxValue; int n = Physics.RaycastNonAlloc(pivot.TransformPoint(at + Vector3.up * up), -pivot.up, hits, up + down, floors, QueryTriggerInteraction.Ignore);
+			for (int i = 0; i < n; i++) if (hits[i].distance < best && hits[i].distance > 0f && Vector3.Dot(hits[i].normal, pivot.up) > 0.98f && Raft(hits[i].collider, pivot) && !Moving(hits[i].collider) && !NoFloor(hits[i].collider) && !Thing(hits[i].collider)) { best = hits[i].distance; y = pivot.InverseTransformPoint(hits[i].point).y; }
+			return best < float.MaxValue;
+		}
+		/// <summary>What lies straight under a place in the world: 1 = the raft or a thing on it, 2 = an island, 0 = only the sea (and its ground).</summary>
+		public static int Below(Vector3 world)
+		{
+			Masks(); Transform pivot = PetBody.Pivot; if (pivot == null) return 2; float best = float.MaxValue; int what = 0;
+			foreach (RaycastHit h in Physics.RaycastAll(world + Vector3.up * 0.5f, Vector3.down, 40f, solids | (int)LayerMasks.MASK_GroundMask_NonRaft | (1 << IslandSpawner.TerrainLayer), QueryTriggerInteraction.Ignore)) { if (h.distance >= best || Moving(h.collider)) continue; best = h.distance; what = Raft(h.collider, pivot) ? 1 : h.point.y < -0.6f ? 0 : 2; }
+			return what;
+		}
 		/// <summary>Tests: what the last floor found belongs to.</summary>
 		internal static Collider Found;
 		static bool Ray(Vector3 at, float up, float down, out float y, bool bare)
@@ -212,11 +228,17 @@ namespace DynamicIslands.Editor
 		public Vector3 At { get { return at; } }
 		/// <summary>The height of the floor it lives on, also while it lies in its bed.</summary>
 		public float FloorY { get { return inBed != null ? inBed.Floor.y : now == Do.Hop ? Mathf.Min(hopFrom.y, hopTo.y) : at.y; } }
-		public PetThing InBed { get { return inBed; } } public float Turned { get { return yaw; } }
+		public PetThing InBed { get { return inBed != null || Raft_Network.IsHost ? inBed : LiesIn(); } } public float Turned { get { return yaw; } }
 		public bool Running { get { return running; } }
 		public string Doing { get { return now + (now == Do.Go ? " " + leg + "/" + (path != null ? path.Count : 0) : ""); } }
 		/// <summary>Tests: how often it fell, was put on another floor, found no way, and found something in its way.</summary>
 		public int Falls, Moved, NoWay, Walks, Blocked; public float Far;
+
+		/// <summary>For a player who isn't the host (only the host's brain runs): the bed it is seen to lie in, on the very place where the host lays it.</summary>
+		PetThing LiesIn()
+		{
+			Transform pivot = PetBody.Pivot; if (pivot == null || b.transform.parent != pivot) return null; foreach (PetThing t in PetThing.Beds) { if (t == null || !t.Placed || t.Bed != b.Kind.Bed) continue; Vector3 v = b.transform.localPosition - t.Rest; if (Mathf.Abs(v.y) < 0.05f && Flat(v) < 0.15f) return t; } return null;
+		}
 
 		float Radius { get { return b.Kind.Radius * b.Scale; } }
 		float Height { get { return b.Kind.Height * b.Scale; } }
@@ -249,7 +271,9 @@ namespace DynamicIslands.Editor
 				PetThing t = i < PetThing.Beds.Count ? PetThing.Beds[i] : PetThing.Trays[i - PetThing.Beds.Count]; if (t == null || !t.Placed) continue; Vector3 floor = t.Floor, spot; float up = at.y - floor.y;
 				if (up < 0.03f || up > 0.8f || t.Gap(at) > 0.12f) continue; PetFloor.Clear(); if (!PetFloor.Nearest(new Vector3(at.x, floor.y, at.z), Radius, Height, 6, out spot)) continue; at = spot; return true;
 			}
-			return false;
+			// (12-31: the same for the top of an aquarium, a table or a chest: it would never come down to its bed and its food)
+			float y, deck; Vector3 free; if (!PetFloor.Under(at, 0.1f, 0.1f, out y) || !PetFloor.Thing(PetFloor.Found) || PetFloor.Found.GetComponentInParent<Cropplot>() != null || !PetFloor.Built(at, 0f, 2.5f, out deck) || y - deck < 0.25f) return false;
+			PetFloor.Clear(); if (!PetFloor.Nearest(new Vector3(at.x, deck, at.z), Radius, Height, 8, out free)) return false; at = free; return true;
 		}
 
 		void Rest(float time) { now = Do.Idle; until = Time.time + time; Mood(PetMood.Stand); search = null; path = null; food = null; bed = null; roomFor = Do.None; nextFit = Mathf.Min(nextFit, Time.time + 0.4f); }
@@ -597,6 +621,9 @@ namespace DynamicIslands.Editor
 
 		/// <summary>From anywhere: the raft's floor nearest to it.</summary>
 		internal bool Home(out Vector3 spot) { at = PetBody.Pivot.InverseTransformPoint(b.transform.position); return Save(out spot); }
+
+		/// <summary>The free floor nearest to it under what it was put down on; none there: as Home.</summary>
+		internal bool Down(out Vector3 spot) { at = PetBody.Pivot.InverseTransformPoint(b.transform.position); PetFloor.Clear(); float y; if (PetFloor.Built(at, 0.5f, 4f, out y) && PetFloor.Nearest(new Vector3(at.x, y, at.z), Radius, Height, 8, out spot)) return true; return Save(out spot); }
 
 		/// <summary>The nearest floor of the raft it can stand on.</summary>
 		bool Save(out Vector3 spot)

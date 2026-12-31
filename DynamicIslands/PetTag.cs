@@ -47,9 +47,17 @@ namespace DynamicIslands.Editor
 					if (b == null || b.Dead || !b.Tame || b.Name == null) continue; Vector3 d = b.Middle - eye; float a = Vector3.Dot(d, dir); if (a < 0.2f || a > 10f) continue;
 					float off = (d - dir * a).magnitude - (0.12f + 0.035f * a + 0.5f * Mathf.Max(b.Kind.Height, b.Kind.Length * 0.8f) * b.Scale); if (off < least) { least = off; looked = b; }
 				}
-				if (looked == null) return null; if (wallFor != looked || Time.time > nextWall) { wallFor = looked; nextWall = Time.time + 0.2f; RaycastHit h; wall = Physics.Linecast(eye, looked.Middle, out h, LayerMasks.MASK_Obstruction, QueryTriggerInteraction.Ignore) && !h.collider.transform.IsChildOf(looked.transform) && h.collider.GetComponentInParent<Network_Player>() == null; }
+				if (looked == null) return null; if (wallFor != looked || Time.time > nextWall) { wallFor = looked; nextWall = Time.time + 0.2f; wall = Between(eye, looked) != null; }
 				if (wall) looked = null; return looked;
 			}
+		}
+		static readonly RaycastHit[] between = new RaycastHit[24];
+		/// <summary>What hides an animal from an eye. Not itself, a player or another animal, nor what one sees over or through: an aquarium, a bed, a tray.</summary>
+		internal static Collider Between(Vector3 eye, PetBody b)
+		{
+			Vector3 d = b.Middle - eye; int n = Physics.RaycastNonAlloc(eye, d.normalized, between, d.magnitude, LayerMasks.MASK_Obstruction, QueryTriggerInteraction.Ignore);
+			for (int i = 0; i < n; i++) { Collider c = between[i].collider; if (c == null || c.transform.IsChildOf(b.transform) || c.GetComponentInParent<Network_Player>() != null || c.GetComponentInParent<PetBody>() != null || c.GetComponentInParent<AquaTank>() != null || c.GetComponentInParent<PetThing>() != null) continue; return c; }
+			return null;
 		}
 
 		#endregion

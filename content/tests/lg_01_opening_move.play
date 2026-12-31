@@ -74,8 +74,8 @@ use bigdoor
 wait 2
 expect step 13
 expect story lgpip 0
-# (h=: without it this walk ran 15 m lower, through the hall under the hill, and never went in by the die's door - 12-31)
-walk 0 8 to 0 4 to 0 0 to 0 -1.4 h=28 below=31
+# (top=1: without it this walk ran 15 m lower, through the hall under the hill, and never went in by the die's door - 12-31)
+walk 0 8 to 0 4 to 0 0 to 0 -1.4 h=29.2 top=1
 reach Quill's Box
 open Quill's Box
 expect step 14
@@ -85,6 +85,8 @@ wait 2
 expect step 15
 expect shown skyline
 expect shown dieladder
+# (the letter's camera flight over the board holds the keys for 23 s)
+wait 24
 climb 1.5 -4.25 h=29.2
 climbup 1.5 -4.25
 zipride -1 -3.85 30
