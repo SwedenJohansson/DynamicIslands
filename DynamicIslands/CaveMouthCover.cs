@@ -243,12 +243,26 @@ namespace DynamicIslands.Editor
 			Vector3[] corners = mesh.vertices;
 			var tris = new int[mesh.subMeshCount][];
 			for (int sub = 0; sub < tris.Length; sub++) tris[sub] = mesh.GetTriangles(sub);
-			HashSet<Vector2Int> ribbons = null;
-			Task find = Task.Run(() => ribbons = FinFaces(corners, tris, to, s));
+			HashSet<Vector2Int> ribbons = null; Trim trim = null;
+			Vector3[] wayUp = takeOut ? mesh.normals : null; Vector4[] along = takeOut ? mesh.tangents : null; Vector2[] uv = takeOut ? mesh.uv : null; Color32[] tint = takeOut ? mesh.colors32 : null;
+			Vector3[] own = takeOut ? (Vector3[])corners.Clone() : null;
+			Task find = Task.Run(() => { ribbons = FinFaces(corners, tris, to, s); if (takeOut && ToArch) trim = Trim.ToTheArch(corners, tris, ribbons, s, own, wayUp, along, uv, tint); });
 			while (Wait(find, later)) yield return null;
 			int fins = ribbons.Count;
-			if (fins == 0 || !takeOut) { done(fins); yield break; }
+			if (!takeOut || fins == 0 && trim == null) { done(fins); yield break; }
 			if (mesh == null || skin == null) yield break;
+			if (trim != null)
+			{
+				if (trim.At.Count > 65000) mesh.indexFormat = IndexFormat.UInt32;
+				mesh.SetVertices(trim.At);
+				if (trim.Up != null) mesh.SetNormals(trim.Up);
+				if (trim.Along != null) mesh.SetTangents(trim.Along);
+				if (trim.Uv != null) mesh.SetUVs(0, trim.Uv);
+				if (trim.Tint != null) mesh.SetColors(trim.Tint);
+				tris = trim.Tris; ribbons = new HashSet<Vector2Int>();
+				for (int sub = 0; sub < tris.Length; sub++) mesh.SetTriangles(tris[sub], sub);
+				Debug.Log("[CUSTOM ISLANDS] Den's mouth: " + trim.Faces + " face(s) of the hill cut along its arch");
+			}
 			for (int sub = 0; sub < tris.Length; sub++)
 			{
 				var out1 = new HashSet<int>(ribbons.Where(g => g.x == sub).Select(g => g.y));
@@ -270,6 +284,106 @@ namespace DynamicIslands.Editor
 			}
 			Debug.Log("[CUSTOM ISLANDS] Den's mouth: " + fins + " face(s) of the hill hung in the way in: taken out");
 			done(fins);
+		}
+
+		/// <summary>
+		/// The hill's skin cut along the arch. It ends there in the stairs of its strips, 1.25 m apart: where one of them hung below
+		/// the arch's top the way in had a flat lintel, a row of specks over it (Breakwater Customs, Altitude Market 12-31). The cover's
+		/// own ring throws the shadow in its place.
+		/// </summary>
+		class Trim
+		{
+			public List<Vector3> At, Up; public List<Vector4> Along; public List<Vector2> Uv; public List<Color32> Tint; public int[][] Tris; public int Faces;
+			struct Pt { public Vector3 P; public float A, B, C; public static Pt Mix(Pt u, Pt w, float t) { return new Pt { P = Vector3.Lerp(u.P, w.P, t), A = Mathf.Lerp(u.A, w.A, t), B = Mathf.Lerp(u.B, w.B, t), C = Mathf.Lerp(u.C, w.C, t) }; } }
+			const float Edge = 1.02f;
+			static float Q(Pt p) => CaveTool.WayInQ(p.P.x, p.P.y);
+
+			/// <summary>plugAt: the corners in the den's wall's space; own and the rest: the mesh's own. Null: nothing to cut.</summary>
+			public static Trim ToTheArch(Vector3[] plugAt, int[][] tris, HashSet<Vector2Int> gone, float s, Vector3[] own, Vector3[] up, Vector4[] along, Vector2[] uv, Color32[] tint)
+			{
+				Vector2 mid = CaveTool.WayInMiddle, half = CaveTool.WayInHalf;
+				float near = CaveTool.WallPlane - 3f / s, far = CaveTool.WallPlane + 4f / s, foot = mid.y - half.y + 0.5f / s, wide = half.x * 1.3f, tall = half.y * 1.3f;
+				var t = new Trim { At = new List<Vector3>(own), Tris = new int[tris.Length][] };
+				if (up != null && up.Length == own.Length) t.Up = new List<Vector3>(up);
+				if (along != null && along.Length == own.Length) t.Along = new List<Vector4>(along);
+				if (uv != null && uv.Length == own.Length) t.Uv = new List<Vector2>(uv);
+				if (tint != null && tint.Length == own.Length) t.Tint = new List<Color32>(tint);
+				var parts = new List<Pt>();
+				for (int sub = 0; sub < tris.Length; sub++)
+				{
+					int[] all = tris[sub]; var keep = new List<int>(all.Length + 3000);
+					for (int f = 0; f + 2 < all.Length; f += 3)
+					{
+						int i = all[f], j = all[f + 1], k = all[f + 2];
+						if (gone.Contains(new Vector2Int(sub, f))) continue;
+						Vector3 a = plugAt[i], b = plugAt[j], e = plugAt[k];
+						bool far1 = Mathf.Min(a.z, Mathf.Min(b.z, e.z)) >= far || Mathf.Max(a.z, Mathf.Max(b.z, e.z)) <= near
+							|| Mathf.Min(a.x, Mathf.Min(b.x, e.x)) >= mid.x + wide || Mathf.Max(a.x, Mathf.Max(b.x, e.x)) <= mid.x - wide
+							|| Mathf.Min(a.y, Mathf.Min(b.y, e.y)) >= mid.y + tall || Mathf.Max(a.y, Mathf.Max(b.y, e.y)) <= foot
+							|| Mathf.Abs(Vector3.Cross(b - a, e - a).normalized.y) >= 0.8f; // (the ground at its foot, a ledge)
+						if (!far1)
+						{
+							parts.Clear();
+							bool cut = false;
+							Split(new Pt { P = a, A = 1f }, new Pt { P = b, B = 1f }, new Pt { P = e, C = 1f }, 7, 0.3f / s, near, far, foot, parts, ref cut);
+							if (cut)
+							{
+								t.Faces++;
+								foreach (Pt p in parts)
+								{
+									keep.Add(t.At.Count);
+									t.At.Add(own[i] * p.A + own[j] * p.B + own[k] * p.C);
+									if (t.Up != null) t.Up.Add((up[i] * p.A + up[j] * p.B + up[k] * p.C).normalized);
+									if (t.Along != null) { Vector4 l = along[i] * p.A + along[j] * p.B + along[k] * p.C; Vector3 d = new Vector3(l.x, l.y, l.z).normalized; t.Along.Add(new Vector4(d.x, d.y, d.z, along[i].w)); }
+									if (t.Uv != null) t.Uv.Add(uv[i] * p.A + uv[j] * p.B + uv[k] * p.C);
+									if (t.Tint != null) t.Tint.Add(p.A >= p.B && p.A >= p.C ? tint[i] : p.B >= p.C ? tint[j] : tint[k]);
+								}
+								continue;
+							}
+						}
+						keep.Add(i); keep.Add(j); keep.Add(k);
+					}
+					t.Tris[sub] = keep.ToArray();
+				}
+				return t.Faces > 0 ? t : null;
+			}
+
+			/// <summary>What is left of a face outside the arch, in parts small enough to follow it.</summary>
+			static void Split(Pt a, Pt b, Pt e, int deep, float small, float near, float far, float foot, List<Pt> parts, ref bool cut)
+			{
+				Pt ab = Pt.Mix(a, b, 0.5f), be = Pt.Mix(b, e, 0.5f), ea = Pt.Mix(e, a, 0.5f);
+				float long1 = Mathf.Max((b.P - a.P).magnitude, Mathf.Max((e.P - b.P).magnitude, (a.P - e.P).magnitude));
+				if (long1 > small && deep > 0)
+				{
+					// (whole, where the arch is farther off than the face is long)
+					Vector3 c = (a.P + b.P + e.P) / 3f; float off = (Q(new Pt { P = c }) - Edge) * Mathf.Min(CaveTool.WayInHalf.x, CaveTool.WayInHalf.y);
+					if (off > long1 * 1.3f) { parts.Add(a); parts.Add(b); parts.Add(e); return; }
+					var mine = new List<Pt>(); bool any = false;
+					Split(a, ab, ea, deep - 1, small, near, far, foot, mine, ref any); Split(ab, b, be, deep - 1, small, near, far, foot, mine, ref any);
+					Split(ea, be, e, deep - 1, small, near, far, foot, mine, ref any); Split(ab, be, ea, deep - 1, small, near, far, foot, mine, ref any);
+					if (any) { cut = true; parts.AddRange(mine); } else { parts.Add(a); parts.Add(b); parts.Add(e); }
+					return;
+				}
+				Vector3 at = (a.P + b.P + e.P) / 3f;
+				bool ia = Q(a) < Edge, ib = Q(b) < Edge, ie = Q(e) < Edge;
+				if (at.z <= near || at.z >= far || at.y <= foot || !ia && !ib && !ie) { parts.Add(a); parts.Add(b); parts.Add(e); return; }
+				cut = true;
+				if (ia && ib && ie) return;
+				// (turned so that a stands alone on its side)
+				if (ia == ie && ia != ib) { Pt w = a; a = b; b = e; e = w; ia = ib; }
+				else if (ia == ib) { Pt w = e; e = b; b = a; a = w; ia = ie; }
+				Pt x = Meet(a, b), y = Meet(a, e);
+				if (!ia) { parts.Add(a); parts.Add(x); parts.Add(y); }
+				else { parts.Add(x); parts.Add(b); parts.Add(e); parts.Add(x); parts.Add(e); parts.Add(y); }
+			}
+
+			/// <summary>Where the line from one side of the arch's edge to the other meets it.</summary>
+			static Pt Meet(Pt u, Pt w)
+			{
+				bool inside = Q(u) < Edge; float lo = 0f, hi = 1f;
+				for (int i = 0; i < 10; i++) { float m = (lo + hi) * 0.5f; if (Q(Pt.Mix(u, w, m)) < Edge == inside) lo = m; else hi = m; }
+				return Pt.Mix(u, w, (lo + hi) * 0.5f);
+			}
 		}
 
 		/// <summary>The faces FinsInWay is about (sub mesh, first corner), from the skin's own net. Touches nothing of Unity's: runs beside the game.</summary>
@@ -914,6 +1028,10 @@ namespace DynamicIslands.Editor
 							at[o] = sum / Mathf.Max(1, n);
 						}
 					}
+					// (all round as deep as at its sides: toward the foot and at the top the edge had come out with the rock, and from inside one saw
+					// out through the back of it)
+					float[] deeps = edge.Select(e => deepEdge[e / ny, e % ny]).OrderBy(e => e).ToArray();
+					if (deeps.Length > 0) { float to = deeps[deeps.Length / 5]; foreach (int e in edge) deepEdge[e / ny, e % ny] = Mathf.Min(deepEdge[e / ny, e % ny], to); }
 					for (int o = 0; o < edge.Count; o++)
 					{
 						int i = edge[o] / ny, k = edge[o] % ny;
@@ -1156,7 +1274,9 @@ namespace DynamicIslands.Editor
 				{
 					var ring = new Mesh { name = Name + "Shade" };
 					if (shade.Count > 65000) ring.indexFormat = IndexFormat.UInt32;
-					ring.SetVertices(shade); ring.SetTriangles(Enumerable.Range(0, shade.Count).ToArray(), 0); ring.RecalculateNormals(); ring.RecalculateBounds(); ring.UploadMeshData(true);
+					ring.SetVertices(shade); ring.SetTriangles(Enumerable.Range(0, shade.Count).ToArray(), 0); ring.RecalculateNormals(); ring.RecalculateBounds();
+					// (from both sides: the way in's sides face away from the sun over it, and only faces turned toward it throw one)
+					ring.SetTriangles(Enumerable.Range(0, shade.Count).Concat(Enumerable.Range(0, shade.Count).Reverse()).ToArray(), 0); ring.UploadMeshData(true);
 					var sh = new GameObject(ring.name) { layer = go.layer };
 					sh.transform.SetParent(go.transform, false);
 					sh.AddComponent<MeshFilter>().sharedMesh = ring;

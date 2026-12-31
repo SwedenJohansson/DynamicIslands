@@ -266,7 +266,7 @@ place Zone_Sound minesound at 2 -19.4 h=6
 
 # --- The yard in front: the miner's locker, the notice, a tent and a fire, the spoil heap ------------------------
 place "Balboa_DecorationPrefabBase_SmallLocker" locker at 22.4 -13.2 sit yaw=270
-place Note_Sign notice at 22.5 -24.5 yaw=60
+place Note_Sign notice at 22.5 -24.5 sit yaw=60
 # (item 636: a level spot for the tent)
 brush flatten at 25 -7.5 r=2.8 s=40 frames=300
 place Balboa_DecorationPrefabBase_SimpleTent - at 25 -7.5 y=0 yaw=200
