@@ -2,7 +2,7 @@
 # landing on the north-east sand shelf, the ramp up to the site (10 m), the floodlight tower's deck (16.3 m), the four
 # crates on the reef (2 to 7 m down), the deep under the point (11.6 m down).
 island Varuna Point Remade
-offset -0.7444 -5.052
+offset -0.8523 -6.4151
 expect step 0
 expect title Floodlight Down
 
@@ -46,14 +46,18 @@ zone jump_vp_finale
 open Concrete gang's tin
 
 # The floodlight's four parts from the crates round the point
-at 40 28.5 h=-2
-open Lens crate
-at 24 28.5 h=-2
+swim 8 80 -1 to 8 72 -2 to 8 66.5 -3.3
+reach Bulb crate
 open Bulb crate
 expect step 6
-at 71 -10.5 h=-2
+swim -14 80 -1 to -14 73 -2 to -14 66.5 -3.8
+reach Lens crate
+open Lens crate
+swim 84 -22 -1 to 76 -25 -2.5 to 72.3 -26.6 -3.8
+reach Reflector crate
 open Reflector crate
-at 16 -28.5 h=-3
+swim 50 -86 -1 to 49 -78 -2.5 to 48.1 -72 -4.5
+reach Cable crate
 open Cable crate
 expect story part 4
 expect step 7

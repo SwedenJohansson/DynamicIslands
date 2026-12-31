@@ -4,7 +4,7 @@
 # 27 -39 to 30 -42.5 and its chamber to 31.8 -45 (zone vp_fuelspill at 31.2 -44.4, r 3.2, safe=suit). Floor 2.1 m.
 # Walk the adit in and out only.
 island Varuna Point Remade keep
-offset -0.7444 -5.052
+offset -0.8523 -6.4151
 hour 11
 weather Calm
 

@@ -11,6 +11,8 @@ wait 3
 expect item Machete 1
 
 island Tracker's Rise
+# (in a 'CI ' world the island line above empties the bag: the machete comes back)
+give Machete 1
 offset -0.9875 -0.2961
 hour 11
 weather Calm

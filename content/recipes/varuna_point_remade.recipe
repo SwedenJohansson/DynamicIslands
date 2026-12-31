@@ -47,10 +47,6 @@ clear from 38 14 to 25 4 r=1.5 body
 # (no boulders strewn over the sand - Raft's beaches have few)
 clear at 0 0 r=90 only=Rock|Boulder on=sand above=0.2
 # (no boulders through the reef's crates or the strongbox)
-clear at 40 30 r=3 only=Rock|Boulder
-clear at 24 30 r=3 only=Rock|Boulder
-clear at 72 -12 r=3 only=Rock|Boulder
-clear at 16 -30 r=3 only=Rock|Boulder
 clear at 18 70 r=3 only=Rock|Boulder
 
 # --- The floodlight tower at the site's north edge: the radio tower's legs, a deck at 6.3 m, a ladder up its south face
@@ -112,10 +108,7 @@ place Zone_Trigger site at 14 -1 h=11.2
 
 # --- Round the point: four crates the storm washed off the tower, 4 to 8 m down on the few level spots of its steep sea
 # floor (north, north-east, the east tip, south) --------------------------------------------------------------------
-place "Box Small" partcrate1 at 40 30 ground yaw=20
-place "Box Small" partcrate2 at 24 30 ground yaw=-40
-place "Box Small" partcrate3 at 72 -12 ground yaw=75
-place "Box Small" partcrate4 at 16 -30 ground yaw=10
+# (the crates are placed further down, after the land has grown)
 
 # --- The deep under the point, north of the tower: the foreman's strongbox where the storm threw it - and its keeper ---
 # (box agent 10-25: at 12 29 the point is now land 3 m up - the box sat 14 m in it; the deep is off the north shore, 14 m down)
@@ -305,6 +298,20 @@ prop slamp1 on.alllit=show|surveycache\nmessage||All three survey lamps burn - l
 call rr_hidden x=-76 z=-3 al=surveycache
 note surveycache Surveyors' cache | The surveyors' tin: their pay and the good instruments, hidden from the site crew.
 loot surveycache CopperIngot*2;MetalIngot*2;Battery*1;TradeToken*2
+# (12-31: the four crates stood where the point ended before it grew to Raft's size: two on dry land, one on the beach, the
+# reflector 2 m inside the cliff 38 m down, so the quest could not be finished. Now on ledges 4 to 6 m down round today's shore)
+clear at -14 65 r=3.5 all body only=Rock|Boulder|SeaVine|Pickup_
+brush flatten at -14 65 r=3 s=40 frames=300 h=-5
+place "Box Small" partcrate1 at -14 65 y=0 yaw=20
+clear at 8 65 r=3.5 all body only=Rock|Boulder|SeaVine|Pickup_
+brush flatten at 8 65 r=3 s=40 frames=300 h=-4.5
+place "Box Small" partcrate2 at 8 65 y=0 yaw=-40
+clear at 71 -27 r=3.5 all body only=Rock|Boulder|SeaVine|Pickup_
+brush flatten at 71 -27 r=3 s=40 frames=300 h=-5
+place "Box Small" partcrate3 at 71 -27 y=0 yaw=75
+clear at 48 -71 r=3.5 all body only=Rock|Boulder|SeaVine|Pickup_
+brush flatten at 48 -71 r=3 s=40 frames=300 h=-5.5
+place "Box Small" partcrate4 at 48 -71 y=0 yaw=10
 # Varuna's Back: the zone at its foot and on top, the floodlight's fuse in the crane cab's box
 call hw_zone x=8 z=-36 al=backfootz id=backfoot r=5 msg="Varuna's Back. A track cut round the hill to the tower crane on its top."
 call hw_zone x=-10 z=-54 al=backtopz id=craneback r=8 h=1 msg="The top of Varuna's Back. The tower crane's ladder goes up inside its mast - the cab box hangs open at the top."
@@ -339,16 +346,16 @@ note surveyreport Surveyors' report | SURVEY REPORT - VARUNA POINT\n\nThe point 
 story part|Floodlight part|quest:Varuna_SpotlightPart|One of the floodlight's four parts - lens, bulb, reflector, cable - from a crate on the reef.
 
 note foremanslog Foreman's log | SITE LOG - VARUNA POINT\n\nDay 41. Storm. The floodlight went over the rail - lens, bulb, reflector and the cable drum, each in its own crate, all into the sea - the current has spread them round the point. The reef has them now.\nDay 42. Without the light we can't work the deep water at night. And something down there likes the dark: the night crew saw its lure glowing under the tower.\nDay 43. My strongbox went over with the light - the engine's plans, the batteries, all of it. It's down in the deep under the point. Nobody dives there until that light is back on.\nDay 44. The light's spare fuse is up in the tower crane's cab on Varuna's Back. The surveyors camped out on the point know the rest.
-note partcrate1 Lens crate | A crate on the sea floor off the reef shelf: the floodlight's lens, wrapped in sacking.
+note partcrate1 Lens crate | A crate on the sea floor off the north shore: the floodlight's lens, wrapped in sacking.
 loot partcrate1 story:part*1;Plastic*3
 prop partcrate1 loot.refill=0
-note partcrate2 Bulb crate | A crate on the sea floor below the floodlight tower: the floodlight's bulb, unbroken.
+note partcrate2 Bulb crate | A crate on the sea floor north of the floodlight tower: the floodlight's bulb, unbroken.
 loot partcrate2 story:part*1;Scrap*3
 prop partcrate2 loot.refill=0
-note partcrate3 Reflector crate | A crate off the point's far tip: the floodlight's reflector, barnacled but whole.
+note partcrate3 Reflector crate | A crate off the point's east tip: the floodlight's reflector, barnacled but whole.
 loot partcrate3 story:part*1;Rope*2
 prop partcrate3 loot.refill=0
-note partcrate4 Cable crate | A crate on the sand off the shore: the floodlight's cable drum.
+note partcrate4 Cable crate | A crate on the sea floor off the south shore: the floodlight's cable drum.
 loot partcrate4 story:part*1;Nail*6
 prop partcrate4 loot.refill=0
 note strongbox Foreman's strongbox | The foreman's strongbox, thrown into the deep by the storm: the site's plans - an engine, batteries, a head lamp, a steering wheel.
@@ -385,8 +392,8 @@ step reach|surveycamp|1|Go out to the surveyors' camp, a stone hut and tent on t
 step read|Surveyors' report|1|Read the surveyors' report in their hut
 step reach|craneback|1|Climb Varuna's Back, the hill with the tower crane, to the crane
 step collect|story:fuse|1|Climb the crane's mast and take the floodlight's fuse from the cab box
-step open|Bulb crate|1|Dive off the point near the floodlight tower for the crate with the bulb
-step collect|story:part|4|Find the other three parts in crates on the reef: lens, reflector, cable drum
+step open|Bulb crate|1|Dive off the shore north of the floodlight tower for the crate with the bulb
+step collect|story:part|4|Find the other three parts in crates under water: the lens west of the bulb, the reflector off the east tip, the cable drum off the south shore
 step reach|lightdeck|1|Climb the floodlight tower
 step kill|Angler fish|1|Light the floodlight, then face the giant angler in the deep under the point
 step open|Foreman's strongbox|1|Open the foreman's strongbox in the deep

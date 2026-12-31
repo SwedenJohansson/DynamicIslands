@@ -7,7 +7,7 @@
 # The suit box (vpfuelsuits at 25 -37.4, by the mouth) gives 180 s of suit; into the gallery to the fuel-line
 # locker (30.2 -46.8) and back, unhurt. Run in a fresh world after the acid play.
 island Varuna Point Remade keep
-offset -0.7444 -5.052
+offset -0.8523 -6.4151
 hour 11
 weather Calm
 walk 26 -28 to 26 -31.5 to 26 -35.5 below=14
