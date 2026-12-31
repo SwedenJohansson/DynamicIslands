@@ -1335,6 +1335,13 @@ namespace DynamicIslands
 			return count;
 		}
 
+		[ConsoleCommand(name: "CIMouthFrame", docs: "Dev: how a tunnel mouth's rock treats the hillside over the cut way in, for islands loaded after it (CIMouthFrame old|all|way; CaveTool.FrameHoles)")]
+		public static void MouthFrameCommand(string[] args)
+		{
+			if (args.Length > 0) CaveTool.FrameHoles = args[0] == "old" ? 0 : args[0] == "all" ? 1 : 2;
+			Log("PASS: mouth frames: " + (CaveTool.FrameHoles == 0 ? "old" : CaveTool.FrameHoles == 1 ? "all" : "way"));
+		}
+
 		[ConsoleCommand(name: "CISeamless", docs: "Dev: the cave hills' rock without lines (SeamlessRock) on or off, for the islands that come from now on: CISeamless off|on")]
 		public static void SeamlessCommand(string[] args) { if (args != null && args.Contains("lean")) { CaveMouthCover.WallLeans = !args.Contains("off"); Log("  leaning out: " + CaveMouthCover.WallLeans); return; } if (args != null && args.Contains("clear")) { CaveMouthCover.KeepsClear = !args.Contains("off"); Log("  clear of things: " + CaveMouthCover.KeepsClear); return; } if (args != null && args.Contains("arch")) { CaveMouthCover.ToArch = !args.Contains("off"); Log("  laid up to the arch: " + CaveMouthCover.ToArch); return; } if (args != null && args.Contains("around")) { CaveMouthCover.AsAround = !args.Contains("off"); Log("  lit as the rock around: " + (CaveMouthCover.AsAround ? "on" : "off")); return; } if (args != null && args.Contains("hang")) { CaveMouthCover.Hangs = args.Contains("off"); Log("  no rock hanging over: " + (CaveMouthCover.Hangs ? "off" : "on")); return; } SeamlessRock.AsRafts = args != null && args.Contains("off"); Log("  rock without lines: " + (SeamlessRock.AsRafts ? "off" : "on")); }
 

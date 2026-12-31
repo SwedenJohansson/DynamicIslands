@@ -10,6 +10,7 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **Tunnel mouths stay open** (players): in steep hillsides rock spikes or a whole sheet of rock could stand across the way into a tunnel (Biome Seven, Highmoor Lodge). The opening is always free now.
 - **New goods in the trading post** (players): Raft's trading posts, on its big islands and on ours, sell some things Raft doesn't have, for trash cubes and trade coins. Find out yourself which.
 - **Missed something? The trading post has it** (players): under **Things you missed** the store lists what lies on an island you have sailed away from: blueprints (the large backpack's too), recipes of
   the fish dishes, decorations from the caves and hidden trophies. One of each, and only what nobody in your world has found. Never before you have been to its island. What lies on none of your islands

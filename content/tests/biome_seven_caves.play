@@ -21,6 +21,7 @@ where Pickup_Landmark_Mushroom
 where Pickup_Landmark_DirtPickup
 
 # The mouth on the seabed: shut by the vines
+wait 25
 picture bs_cave_out -72 5 -4 -62 4 -4
 walk -70 -4 to -64 -4 to -56 -4 blocked
 expect shown bsroot_vines
@@ -30,9 +31,9 @@ picture bs_cave_cut -72 5 -4 -62 4 -4
 # in to the root room, and breathe there
 walk -70 -4 to -62 -4 to -50 -4 to -40 -4 to -30 -4
 air bs_rootroom here
-picture bs_cave_in -40 5 -4 -24 4 -4 light=20
-picture bs_room_back -22 5 -4 -42 4 -4 light=20
+picture bs_cave_in -41 1 -4 -26 0 -4 light=20
+picture bs_room_back -25 1.5 -4 -42 0.5 -4 light=20
 air bs_rootroom
 # back out to the seabed
 # (11-09: out of the air room the way back is under water - a walk floated up to the cave roof; a swim keeps low)
-swim -30 -4 4 to -40 -4 4 to -50 -4 4.2 to -62 -4 4.5 to -70 -4 4.5
+swim -30 -4 0 to -41 -4 0.2 to -48 -4 1.2 to -55 -4 2.7 to -62 -4 4 to -70 -4 4.5

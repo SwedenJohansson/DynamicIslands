@@ -1145,6 +1145,15 @@ namespace DynamicIslands.Editor
 				Vector3[] wv = new Vector3[mv.Length], gn = new Vector3[mv.Length];
 				bool hasN = mn != null && mn.Length == mv.Length;
 				for (int i = 0; i < mv.Length; i++) wv[i] = c.TransformPoint(mv[i]);
+				// (which points lie round the way in: Mouth's WayName box, the passage's outline with its flare)
+				var inWay = new bool[mv.Length];
+				Transform wayBox = c.Find(FrameSpaceName + "/" + WayName);
+				if (wayBox != null)
+					for (int i = 0; i < mv.Length; i++)
+					{
+						Vector3 q = wayBox.InverseTransformPoint(wv[i]);
+						inWay[i] = Mathf.Abs(q.x) < 0.5f && Mathf.Abs(q.y) < 0.5f;
+					}
 				// (11-21 cv42: each point's faces' own normals, by their winding as drawn, beside the mesh's normals - FrameCovered
 				// looks along both; and the points next to one laid out, looked for further, so the faces between don't dive
 				// under the cutting wall just inside the ring - Sinkmarket Floor)
@@ -1164,7 +1173,7 @@ namespace DynamicIslands.Editor
 				{
 					if ((i & 15) == 0 && over()) yield return null;
 					Vector3 was = wv[i];
-					wv[i] = OnGround(was, hasN ? c.TransformDirection(mn[i]) : Vector3.zero, wn[i], FrameCover, out gn[i]);
+					wv[i] = OnGround(was, hasN ? c.TransformDirection(mn[i]) : Vector3.zero, wn[i], FrameCover, out gn[i], FrameOver, inWay[i]);
 					laid[i] = gn[i] != Vector3.zero;
 				}
 				for (int pass = 0; pass < 3; pass++)
@@ -1179,7 +1188,7 @@ namespace DynamicIslands.Editor
 						if (!next[i]) continue;
 						if (over()) yield return null;
 						Vector3 back = c.TransformPoint(mv[i]);
-						Vector3 moved = OnGround(back, hasN ? c.TransformDirection(mn[i]) : Vector3.zero, wn[i], FrameCoverNext, out gn[i]);
+						Vector3 moved = OnGround(back, hasN ? c.TransformDirection(mn[i]) : Vector3.zero, wn[i], FrameCoverNext, out gn[i], FrameOver, inWay[i]);
 						if (gn[i] == Vector3.zero) continue;
 						wv[i] = moved; laid[i] = true; more++;
 					}
@@ -1770,8 +1779,12 @@ namespace DynamicIslands.Editor
 		/// </summary>
 		public static bool FrameCovered(Vector3 w, Vector3 n, out RaycastHit hit) { return FrameCovered(w, n, FrameCover, out hit); }
 
-		/// <summary>FrameCovered with the ground looked for up to reach in front of the face.</summary>
-		public static bool FrameCovered(Vector3 w, Vector3 n, float reach, out RaycastHit hit)
+		/// <summary>Which mouth frame points are not drawn out to the hillside that stood where a hole is cut (CIMouthFrame): 0 all are,
+		/// as until 3.6.5, 1 none, 2 those round the way in (way) are not.</summary>
+		public static int FrameHoles = 2;
+
+		/// <summary>FrameCovered with the ground looked for up to reach in front of the face; way: a point round the way in.</summary>
+		public static bool FrameCovered(Vector3 w, Vector3 n, float reach, out RaycastHit hit, bool way = false)
 		{
 			hit = default(RaycastHit);
 			if (n.sqrMagnitude < 1e-6f) { FrameCoverMiss[0]++; return false; }
@@ -1788,6 +1801,14 @@ namespace DynamicIslands.Editor
 				// (11-21 cv43: and by the heightmap itself where the collider's ray met nothing - 32025 tries met no ground in front
 				// while CIFrameRing's rays saw it 0.56-0.92 m in front of Sinkmarket's frame faces)
 				if (!tc.Raycast(new Ray(w + n * reach, -n), out hit, reach) && !HeightRay(t, w + n * reach, -n, reach, out hit)) { FrameCoverMiss[1]++; return false; }
+				// (12-31: the heights know nothing of the holes: over the cells cut for the way in they still stand as the steep hillside,
+				// and the frame was drawn out to it, a wall of rock across the opening - Biome Seven's root room)
+				// (beside the way in the frame still goes out to that hillside: it closes the gap between the two)
+				if (FrameHoles == 1 || (FrameHoles == 2 && way))
+				{
+					Terrain at = LiftTerrain(hit.point);
+					if (at != null && !SolidAt(at, hit.point)) { FrameCoverMiss[1]++; return false; }
+				}
 				// (only a steep cutting wall: under a gentle hillside the frame's outside is under the hill on purpose)
 				if (hit.normal.y >= FrameCoverSteep) { FrameCoverMiss[2]++; return false; }
 				if (Vector3.Dot(hit.normal, n) <= 0.3f) { FrameCoverMiss[3]++; return false; }
@@ -1837,7 +1858,7 @@ namespace DynamicIslands.Editor
 		/// A world point 0-FrameSunk under the island ground (not over a hole cut in it) laid FrameOver over it, its normal then the
 		/// ground's (gn; zero when not lifted).
 		/// </summary>
-		static Vector3 OnGround(Vector3 w, Vector3 fn, Vector3 wn, float reach, out Vector3 gn, float over = FrameOver)
+		static Vector3 OnGround(Vector3 w, Vector3 fn, Vector3 wn, float reach, out Vector3 gn, float over = FrameOver, bool way = false)
 		{
 			float g;
 			if (!FrameLiftable(w, out g, out gn))
@@ -1846,7 +1867,7 @@ namespace DynamicIslands.Editor
 				// Sinkmarket Floor's cutting walls ran 0.4-0.65 m in front of its frame's inner faces, 1.3 m and more straight
 				// down on a 74 degree wall, where the heightmap's smoothed normal said 44: pale walls stood inside the frame ring)
 				RaycastHit hit;
-				if (!FrameCovered(w, fn, reach, out hit) && !FrameCovered(w, wn, reach, out hit)) { gn = Vector3.zero; return w; }
+				if (!FrameCovered(w, fn, reach, out hit, way) && !FrameCovered(w, wn, reach, out hit, way)) { gn = Vector3.zero; return w; }
 				FramePointsLifted++; FramePointsCovered++;
 				gn = hit.normal;
 				return hit.point + hit.normal * FrameOverSteep;
@@ -2655,6 +2676,8 @@ namespace DynamicIslands.Editor
 
 		/// <summary>Name of the rock frame a cave tool tunnel gets at its mouth, and at an open far end (children of the piece).</summary>
 		public const string MouthName = "CaveMouth";
+		/// <summary>The box round a mouth frame's way in (its x and y; under FrameSpaceName).</summary>
+		public const string WayName = "MouthWay";
 
 		/// <summary>A mouth's frame's own space (its child): level, facing the way in, at its floor - the frame itself turns
 		/// with its piece, as a child turned otherwise under the stretched piece is skewed (its doorstep's front 0.16 m
@@ -2990,6 +3013,13 @@ namespace DynamicIslands.Editor
 			foot.localPosition = new Vector3(0f, (yTop + yBot) * 0.5f, (d.SillFrom + d.CapTo) * 0.5f);
 			foot.localRotation = Quaternion.identity;
 			foot.localScale = new Vector3(2f * d.Half, yTop - yBot, d.CapTo - d.SillFrom);
+			// (the way in: the outline and its flare, half a metre more; FramesLikeHill draws no rock across it)
+			float wayHalf = hole.Max(p => Mathf.Abs(p.x)) + 1.05f * k + 0.5f, wayTop = hole.Max(p => p.y) + 1.05f * k + 0.5f;
+			var wayBox = new GameObject(WayName).transform;
+			wayBox.SetParent(space, false);
+			wayBox.localPosition = new Vector3(0f, (wayTop - 1.5f) * 0.5f, 0f);
+			wayBox.localRotation = Quaternion.identity;
+			wayBox.localScale = new Vector3(2f * wayHalf, wayTop + 1.5f, 1f);
 		}
 
 		#endregion
