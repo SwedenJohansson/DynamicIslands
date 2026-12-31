@@ -101,6 +101,10 @@ namespace DynamicIslands
 				lodBias = QualitySettings.lodBias, vsync = QualitySettings.vSyncCount, fps = GameManager.targetFrameRate,
 				width = Screen.width, height = Screen.height, mode = Screen.fullScreenMode, current = Screen.currentResolution, refresh = Screen.currentResolution.refreshRate,
 			};
+			// (a test Raft whose own settings have no shadows, or small textures, takes no pictures without them: a ragged shadow round every bear cave was
+			// not to be seen on the third one, 12-31)
+			if (s.shadows == ShadowQuality.Disable) { s.shadows = ShadowQuality.All; s.shadowDistance = Mathf.Max(s.shadowDistance, 80f); s.shadowCascades = Mathf.Max(s.shadowCascades, 2); }
+			s.textureLimit = Mathf.Min(s.textureLimit, 1);
 			try { s.water = UltimateWater.WaterQualitySettings.Instance.GetQualityLevel(); } catch (Exception e) { Log("(water quality not read: " + e.Message + ")"); }
 			try
 			{
