@@ -58,13 +58,13 @@ namespace DynamicIslands
 			// a deck beside the raft: 8 cells wide, 9 deep
 			List<Block> floors = StormSeas.Foundations(); if (floors.Count == 0) { TrophyCheck(false, "the raft has no foundation"); TrophiesDone("placed"); yield break; }
 			// (the first run's deck is still there in a second one: started again from the same edge)
-			Vector3 o = floors[0].transform.localPosition; var taken = new HashSet<Vector2Int>(floors.Select(b => StormSeas.CellOf(b.transform.localPosition, o))); Vector2Int from = TrophyDeck(taken); Item_Base floor = ItemManager.GetItemByName("Block_Foundation"); int added = 0;
+			Vector3 o = floors[0].transform.localPosition; var taken = new HashSet<Vector2Int>(floors.Select(b => StormSeas.CellOf(b.transform.localPosition, o))); Vector2Int from = TrophyDeck(taken); Item_Base floor = ItemManager.GetItemByName("Block_Foundation"); int added = 0; float floats = HeadStart.Floats;
 			for (int z = 0; z < TrophyDeckDeep; z++) for (int x = 0; x < 8; x++)
 			{
 				var cell = new Vector2Int(from.x + x, from.y + z); if (taken.Contains(cell)) continue;
 				try { if (me.BlockCreator.CreateBlockCheat(floor, o + new Vector3(cell.x * HeadStart.Cell, 0f, cell.y * HeadStart.Cell), Vector3.zero, DPS.Default, -1) != null) added++; } catch (Exception e) { Log("  (a foundation: " + e.Message + ")"); }
 			}
-			Log("  " + added + " foundations added"); yield return new WaitForSeconds(0.5f);
+			HeadStart.FloatAs(floats); Log("  " + added + " foundations added"); yield return new WaitForSeconds(0.5f);
 			float top = HeadStart.FoundationTop(floors[0], raft); Vector3 corner = o + new Vector3(from.x * HeadStart.Cell, 0f, from.y * HeadStart.Cell);
 			// three rows of ten, a metre apart: the first one looks at the raft, the others out to sea
 			var placed = new List<Block>();

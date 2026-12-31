@@ -41,6 +41,13 @@ namespace DynamicIslands
 			Network_Player me = RAPI.GetLocalPlayer(); if (!CvInTestWorld("hands") || !Raft_Network.IsHost || me == null) { ThrowCheck(false, "host, in a test world"); yield break; } yield return EnsureAlive(); bool pics = args.Contains("pics"), all = args.Contains("all"); string[] names = args.Where(a => a != "pics" && a != "all").ToArray();
 			ThirdPerson third = ThrowThird(me); Camera cam = Camera.main, hand = Camera.allCameras.FirstOrDefault(c => c != null && c != cam && c.name == "HandCamera"); ThrowCheck(third != null && cam != null, "Raft's view from outside is there"); if (third == null || cam == null) yield break; Log("       the hands' camera: " + (hand != null ? "draws layer " + ViewLayer.Hands + ": " + ((hand.cullingMask & 1 << ViewLayer.Hands) != 0) + ", the world's camera: " + ((cam.cullingMask & 1 << ViewLayer.Hands) != 0) : "none"));
 			yield return ThrowStage(me); yield return ThrowStand(me, "hands"); if (!throwStands) yield break; AzureSkyHour(12f); ThrowHand.Button = false;
+			// (what a deck under water looks like, with nothing of ours in the picture: Raft's sea over it whitens what stands in it; and the same as it should be)
+			float wet = -9f; if (pics)
+			{
+				yield return HandsView(third, true); float floats = HeadStart.Floats;
+				foreach (bool sunk in new[] { true, false }) { HeadStart.FloatAs(floats - (sunk ? 0.9f : 0f)); yield return new WaitForSeconds(0.6f); float over = ThrowWater(3.5f, 3.5f); Vector3 m = me.FeetPosition + Vector3.up * 1.15f; int ours = HandsSeen(me.gameObject).Count; yield return CameraShot(m + me.transform.forward * 1.5f + me.transform.right * 1.1f + Vector3.up * 0.25f, m, sunk ? "hands_proof_sunk" : "hands_proof_dry"); ThrowCheck(sunk ? over > 0.3f : over < 0.12f, (sunk ? "the deck lowered by hand: " : "and put back: ") + (over * 100f).ToString("F0") + " cm of sea over it, " + ours + " things of ours in the picture"); }
+				yield return ThrowStand(me, "hands"); if (!throwStands) yield break;
+			}
 			List<Upgrade> made = ((IEnumerable<Upgrade>)AccessTools.Property(typeof(ExtraUpgrades), "Made").GetValue(null, null)).ToList(); Func<Upgrade, bool> asked = u => names.Length == 0 || names.Any(n => u.Name.IndexOf(n, StringComparison.OrdinalIgnoreCase) >= 0); var bad = new HashSet<string>(); int n1 = 0, n2 = 0;
 
 			// in the hand
@@ -53,7 +60,7 @@ namespace DynamicIslands
 				{
 					yield return HandsView(third, outside); List<Renderer> seen = HandsSeen(x.O); bool own = !outside && x.O.GetComponentsInChildren<Transform>(true).Any(t => t.gameObject.layer == ViewLayer.Hands); List<Renderer> off = seen.Where(r => outside ? (cam.cullingMask & 1 << r.gameObject.layer) == 0 || r.gameObject.layer == ViewLayer.Hands : own && r.gameObject.layer != ViewLayer.Hands).ToList();
 					if (seen.Count == 0 || off.Count > 0) wrong += (outside ? "from outside " : "own eyes ") + HandsLayers(seen.Count == 0 ? seen : off) + "; ";
-					if (pics && outside) { Vector3 m = me.FeetPosition + Vector3.up * 1.15f; yield return CameraShot(m + me.transform.forward * 1.5f + me.transform.right * 1.1f + Vector3.up * 0.25f, m, "hands_" + x.U.Name); }
+					if (pics && outside) { Vector3 m = me.FeetPosition + Vector3.up * 1.15f; yield return CameraShot(m + me.transform.forward * 1.5f + me.transform.right * 1.1f + Vector3.up * 0.25f, m, "hands_" + x.U.Name); wet = Mathf.Max(wet, ThrowWater(3.5f, 3.5f)); }
 				}
 				ThrowCheck(wrong.Length == 0, "held, " + x.Family + ": " + x.U.Name + (from ? " (taken outside)" : "") + (wrong.Length > 0 ? " - " + wrong : "")); if (wrong.Length > 0) bad.Add("held " + x.Family); me.Inventory.RemoveItem(x.U.Name, me.Inventory.GetItemCount(x.U.Name)); yield return null;
 			}
@@ -70,7 +77,7 @@ namespace DynamicIslands
 				{
 					yield return HandsView(third, outside); List<Renderer> seen = HandsSeen(me.gameObject).Where(onBody).ToList(); List<Renderer> off = seen.Where(r => outside ? (cam.cullingMask & 1 << r.gameObject.layer) == 0 || r.gameObject.layer == ViewLayer.Hands : r.gameObject.layer != ViewLayer.Hands || !HandsOnArm(r, local)).ToList();
 					if ((outside && seen.Count == 0) || off.Count > 0) wrong += (outside ? "from outside " : "before the eyes ") + HandsLayers(off) + "; "; if (!outside) eyes = HandsLayers(seen); bool forearm = (MonsterGearParts.MountsOf(x.U.Name) ?? "").Contains("forearm"); if (!outside && x.U.Gear && forearm && !UpgradeSculpts.Has(x.U) && seen.Count == 0) wrong += "nothing on one's own arm; ";
-					if (pics && outside) { Vector3 m = me.FeetPosition + Vector3.up * 1.2f; yield return CameraShot(m + me.transform.forward * 1.9f + me.transform.right * 0.8f + Vector3.up * 0.2f, m, "hands_" + x.U.Name); } else if (pics) { yield return new WaitForEndOfFrame(); GearEyes("hands_" + x.U.Name + "_eyes"); }
+					if (pics && outside) { Vector3 m = me.FeetPosition + Vector3.up * 1.2f; yield return CameraShot(m + me.transform.forward * 1.9f + me.transform.right * 0.8f + Vector3.up * 0.2f, m, "hands_" + x.U.Name); wet = Mathf.Max(wet, ThrowWater(3.5f, 3.5f)); } else if (pics) { yield return new WaitForEndOfFrame(); GearEyes("hands_" + x.U.Name + "_eyes"); }
 				}
 				ThrowCheck(wrong.Length == 0, "worn, " + x.Family + ": " + x.U.Name + (from ? " (put on outside)" : "") + (wrong.Length > 0 ? " - " + wrong : ", own eyes see " + eyes)); if (wrong.Length > 0) bad.Add("worn " + x.Family); GrWear(me, x.U.Name, false); yield return null;
 			}
@@ -78,9 +85,10 @@ namespace DynamicIslands
 			// cream on the face: from outside only, however the view was when it came
 			if (names.Length == 0) foreach (bool from in new[] { false, true })
 			{
-				Throwing.Reset(); yield return HandsView(third, from); ThrowBurst(me, true, me.steamID.Id.ToString()); string now = "";
+				Throwing.Reset(); yield return HandsView(third, from); ThrowBurst(me, true, me.steamID.Id.ToString()); string now = ""; float late = 0f; while (late < 10f && ThrowingFx.FaceHidden(me, cam) == "no model") { late += Time.unscaledDeltaTime; yield return null; } if (late > 1f) now = "its model came " + late.ToString("F1") + " s late; ";
 				foreach (bool outside in new[] { from, !from, from }) { yield return HandsView(third, outside); string hidden = ThrowingFx.FaceHidden(me, cam); if (outside != (hidden == null)) now += (outside ? "from outside " : "own eyes ") + (hidden ?? "seen") + "; "; } ThrowCheck(now.Length == 0, "cream on the face" + (from ? " (come outside)" : "") + (now.Length > 0 ? " - " + now : "")); if (now.Length > 0) bad.Add("cream");
 			}
+			if (pics) ThrowCheck(wet < 0.12f, "no water over the deck in any picture (at most " + (wet * 100f).ToString("F0") + " cm)");
 			yield return HandsView(third, false); Throwing.Reset(); ThrowCheck(n1 + n2 > 0, n1 + " held and " + n2 + " worn looked at"); Log("       families wrong: " + (bad.Count == 0 ? "none" : string.Join(", ", bad.ToArray())));
 		}
 		static bool HandsWornParts(Network_Player me, Upgrade u) { Equipment e = UsEquipment(me, u.Item); return e != null && new[] { "localModel", "remoteModel" }.Select(f => Traverse.Create(e).Field(f).GetValue<Transform>()).Any(t => t != null && UpgradeParts.SpecOf(u, t.gameObject) != null); }

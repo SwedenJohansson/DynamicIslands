@@ -42,7 +42,11 @@ namespace DynamicIslands
 		static IEnumerator ThrowStage(Network_Player me)
 		{
 			ThrowAnchor(); throwFloor = null; yield return AquaDeck(me, v => { throwDeck = v; throwFloor = StormSeas.Foundations()[0].transform.parent; }); ThrowCheck(throwHeld != null && throwFloor != null, "the raft is held and has a deck");
+			// (Raft lets a held raft go up and down with the sea like any other; but no water may lie on it: that looks like white, burnt out legs in the pictures)
+			if (throwFloor == null) yield break; float most = -9f; for (float t = 0f; t < 3f; t += Time.deltaTime) { most = Mathf.Max(most, ThrowWater(3.5f, 3.5f)); yield return null; } ThrowCheck(most < 0.12f, "no water over the deck (its top comes to " + (most * 100f).ToString("F0") + " cm of it)");
 		}
+		/// <summary>How far the sea stands over the deck here (m; below it: less than 0).</summary>
+		static float ThrowWater(float x, float z) { float most = -9f; for (int i = 0; i < 9; i++) { Vector3 p = ThrowSpot(x + i % 3 - 1, z + i / 3 - 1); most = Mathf.Max(most, OreHand.SeaAt(p) - p.y); } return most; }
 		static Vector3 ThrowSpot(float x, float z) { return throwFloor.TransformPoint(throwDeck + new Vector3(x, 0f, z) * HeadStart.Cell); }
 		/// <summary>The player on the middle of the deck, whole, looking along it; every part begins so.</summary>
 		static bool throwStands;

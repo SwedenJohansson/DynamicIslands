@@ -270,7 +270,18 @@ namespace DynamicIslands
 			if (ok[0]) Log("PASS: place real"); else Fail("place real");
 		}
 
-		static Vector3? realAim;
+		// (kept in the raft's own space: a raft that drifts takes the spot with it, or the aim slides off it within seconds)
+		static Vector3? realAimLocal;
+		static Transform realAimOn;
+		static Vector3? realAim
+		{
+			get { return !realAimLocal.HasValue ? (Vector3?)null : realAimOn != null ? realAimOn.TransformPoint(realAimLocal.Value) : realAimLocal; }
+			set
+			{
+				realAimOn = value.HasValue && SingletonGeneric<GameManager>.Singleton != null ? SingletonGeneric<GameManager>.Singleton.lockedPivot : null;
+				realAimLocal = value.HasValue && realAimOn != null ? realAimOn.InverseTransformPoint(value.Value) : value;
+			}
+		}
 		static int realClickFrame = -1;
 		static bool realPatched;
 		static Quaternion realCamWas;

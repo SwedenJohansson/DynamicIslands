@@ -52,6 +52,10 @@ namespace DynamicIslands.Editor
 			return true;
 		}
 
+		/// <summary>Whether a rock's look can be laid over a hill: made of pictures that repeat. Raft's small rocks and round boulders wear one
+		/// sheet of cut-out pieces each; over a hill it stood there as boxes, corners and smooth plates (Altitude Market 12-31).</summary>
+		public static bool Repeats(Material rock) { return rock != null && (rock.HasProperty("_RockDiffuse") || rock.HasProperty("_SideDiffuse")); }
+
 		static IEnumerator Make(Material rock, Made m)
 		{
 			m.Busy = true;
@@ -78,7 +82,9 @@ namespace DynamicIslands.Editor
 				// (its large relief is baked for Raft's own big rocks: a sheet of cut-out pieces. Laid over a hill, the pieces' edges stood in
 				// the rock as straight lines and boxes, and flecks of the ground's look ended there - Biome Seven, Camp Blackwater 12-31.
 				// The rock's own small relief is made to repeat: laid large, in its place)
-				if (p == CaveTool.MainNormal && from != null && rock.HasProperty("_RockNormal") && rock.GetTexture("_RockNormal") is Texture2D) from = (Texture2D)rock.GetTexture("_RockNormal");
+				if (p == CaveTool.MainNormal && from != null)
+					foreach (string own in new[] { "_RockNormal", "_SideNormal" }) // (Balboa's rocks, Caravan Town's and Tangaroa's)
+						if (rock.HasProperty(own) && rock.GetTexture(own) is Texture2D) { from = (Texture2D)rock.GetTexture(own); break; }
 				if (from == null || from.width < 128 || from.height < 128) continue;
 				bool linear = !from.isDataSRGB;
 				int w = from.width, h = from.height;

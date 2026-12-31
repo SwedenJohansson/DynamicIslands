@@ -29,7 +29,7 @@ namespace DynamicIslands.Editor
 			ThrowHand h = Bare(o); h.IsPie = true; FishPart.Hang(f != null ? f.transform : o.transform, Throwing.PieModel, .2f); // (sculpted five times as big, as the dishes are)
 		}
 
-		void OnEnable() { charge = 0f; pressed = false; wait = true; colour = -1; }
+		void OnEnable() { charge = 0f; pressed = false; wait = true; colour = -1; if (IsPie) ThrowingFx.Ready(); }
 		void OnDisable() { Ring(0f); charge = 0f; pressed = false; }
 
 		void Update()

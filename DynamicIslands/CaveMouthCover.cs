@@ -47,6 +47,34 @@ namespace DynamicIslands.Editor
 
 		/// <summary>How many times the light's directions are evened out with their neighbours'.</summary>
 		const int LightRounds = 24;
+		/// <summary>The cover is lit as the hill's free rock within a few metres is on the whole (test: CISeamless around off|on).</summary>
+		internal static bool AsAround = true;
+
+		/// <summary>For every square: the mean direction of the hill's rock round it that the cover leaves as it is (none near: zero).</summary>
+		static Vector3[,] Around(Vector3[,] norm, float[,] share, int nx, int ny)
+		{
+			var sum = new Vector3[nx + 1, ny + 1]; var count = new int[nx + 1, ny + 1]; var mean = new Vector3[nx, ny];
+			for (int i = 0; i < nx; i++)
+				for (int k = 0; k < ny; k++)
+				{
+					bool free = share[i, k] <= 0f && norm[i, k] != Vector3.zero;
+					sum[i + 1, k + 1] = sum[i, k + 1] + sum[i + 1, k] - sum[i, k] + (free ? norm[i, k].normalized : Vector3.zero);
+					count[i + 1, k + 1] = count[i, k + 1] + count[i + 1, k] - count[i, k] + (free ? 1 : 0);
+				}
+			for (int i = 0; i < nx; i++)
+				for (int k = 0; k < ny; k++)
+				{
+					for (int r = 12; r <= 48; r *= 2) // (3 to 12 m)
+					{
+						int a = Mathf.Max(0, i - r), b = Mathf.Min(nx, i + r + 1), e = Mathf.Max(0, k - r), f = Mathf.Min(ny, k + r + 1);
+						if (count[b, f] - count[a, f] - count[b, e] + count[a, e] < r * r / 3) continue;
+						Vector3 m = sum[b, f] - sum[a, f] - sum[b, e] + sum[a, e];
+						if (m.sqrMagnitude > 1f) mean[i, k] = m.normalized;
+						break;
+					}
+				}
+			return mean;
+		}
 
 		enum Seen { Sky, Hole, Ground, WayIn, Rock }
 
@@ -454,6 +482,8 @@ namespace DynamicIslands.Editor
 						if (i + 1 < nx && (step(i, k, i + 1, k) || gap(i, k, i + 1, k))) { GapsSeen++; mark(i, k); mark(i, k - 1); }
 						if (k + 1 < ny && (d[i, k + 1] > d[i, k] && step(i, k, i, k + 1) || gap(i, k, i, k + 1))) { GapsSeen++; mark(i, k); mark(i - 1, k); }
 					}
+				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				Doing = "the steps' fronts";
 				// (where the rock steps back aside of a point or under it: how far out the front of each step stands, there and one square on,
 				// for the step's own side stands anywhere between the two looks)
 				var front = new float[nx, ny]; var from = new List<int>();
@@ -473,6 +503,8 @@ namespace DynamicIslands.Editor
 							from.Add(i * ny + k); from.Add(a * ny + b);
 						}
 					}
+				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				Doing = "the holes evened out";
 				// (over a hole and by the ground: the depth runs evenly between the rock round it)
 				var free = new List<int>();
 				for (int i = 0; i < nx; i++)
@@ -498,6 +530,8 @@ namespace DynamicIslands.Editor
 					}
 					if (most < 0.004f) break;
 				}
+				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				Doing = "one soft face";
 				// (one soft face of rock over all of it, 12-30: from each step's front the depth falls SlopeOut per m aside and down until it meets
 				// the rock behind; by the way in it goes steeply back to the arch's edge, so the opening is cut to the arch's own shape. Before,
 				// the hill's ledge over the arch stood out as a dead straight beam, with sharp bits under it)
@@ -517,6 +551,8 @@ namespace DynamicIslands.Editor
 						open.Enqueue(a * ny + b);
 					}
 				}
+				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				Doing = "nothing hanging over";
 				// (and no rock hanging over the rock below it, but for the brow at the arch itself, 12-31: under each ledge the cover fell back 0.9 m
 				// per m, and with the sun high those hollows lay in shade - a dark panel with straight edges over and beside the opening.
 				// From the top down each square stands out about as far as the one over it; to the sides it falls off as before; beside the
@@ -554,6 +590,8 @@ namespace DynamicIslands.Editor
 						}
 					}
 				}
+				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				Doing = "how far from the moved ones";
 				var before = new float[nx, ny]; // (as far out as it would lie without the arch: the mapping goes on from there, folded in)
 				var far = new float[nx, ny]; // (squares from the nearest one moved)
 				for (int i = 0; i < nx; i++)
@@ -578,6 +616,8 @@ namespace DynamicIslands.Editor
 						}
 					}
 				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				Doing = "the floors";
 				var share = new float[nx, ny]; var floor = new float[nx, ny]; var some = new List<int>();
 				for (int i = 0; i < nx; i++)
 					for (int k = 0; k < ny; k++)
@@ -594,6 +634,8 @@ namespace DynamicIslands.Editor
 						some.Add(i * ny + k);
 						for (int a = -1; a <= 0; a++) for (int b = -1; b <= 0; b++) mark(i + a, k + b);
 					}
+				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				Doing = "the folds";
 				// (a narrow fold of the hill between two looks stood out through it: a light line down the rock with its dark shadow beside
 				// it, 12-30. The hill's own net is gone over, and the cover lifted over what still looks out)
 				if (some.Count > 0)
@@ -641,6 +683,8 @@ namespace DynamicIslands.Editor
 						if (n > 0) d[i, k] = Mathf.Max(Mathf.Lerp(was[i, k], sum / n, share[i, k] * 0.75f), floor[i, k]);
 					}
 				}
+				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				Doing = "the arch's edge";
 				// (over all of the den's own wall, up to the arch's edge: the points in the way in next to it move out onto that edge)
 				var edgeAt = new Vector2[nx, ny]; var onEdge = new bool[nx, ny];
 				for (int i = 0; i < nx; i++)
@@ -664,6 +708,8 @@ namespace DynamicIslands.Editor
 									? (back - at + Over) / s : first[i, k] + (Under + Over) / s;
 							}
 					}
+				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				Doing = "the rim";
 				// (the brow's rim, where the rock drops away behind the next look: cut by the looks' squares it ran in stairs, and where the hill's
 				// own ledge ends, dead straight. Evened out along itself, and over the arch hanging a little lower here than there)
 				var shift = new Vector2[nx, ny]; var rim = new List<int>(); var isRim = new bool[nx, ny];
@@ -696,6 +742,8 @@ namespace DynamicIslands.Editor
 					float up = Mathf.Clamp01((y0 + k * c - mid.y) / half.y - 0.35f) * 1.6f;
 					shift[i, k].y -= up * 0.7f * Mathf.Clamp01(Mathf.PerlinNoise(i * 0.17f + 5.3f, 1.7f) * 1.5f - 0.25f);
 				}
+				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				Doing = "beside the rim";
 				// (the rock beside the rim goes along, less and less: the rim moved alone folded over it, dark spikes all round the arch, 12-30)
 				var near2 = new HashSet<int>(rim);
 				for (int ring = 0; ring < 6; ring++)
@@ -716,11 +764,14 @@ namespace DynamicIslands.Editor
 					}
 					foreach (int f in next) near2.Add(f);
 				}
+				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				Doing = "no square turned over";
 				// (and never so far that a square of the net turns over: there it goes back towards where it was)
 				Func<int, int, Vector2> flat = (i, k) => onEdge[i, k] ? new Vector2((edgeAt[i, k].x - x0) / c, (edgeAt[i, k].y - y0) / c) : new Vector2(i, k) + shift[i, k];
 				Func<Vector2, Vector2, Vector2, float> area2 = (u, v, w) => (v.x - u.x) * (w.y - u.y) - (v.y - u.y) * (w.x - u.x);
 				for (int round = 0; round < 24; round++)
 				{
+					if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 					var less = new HashSet<int>();
 					foreach (int f in near2)
 						for (int a = f / ny - 1; a <= f / ny; a++)
@@ -734,6 +785,8 @@ namespace DynamicIslands.Editor
 					if (less.Count == 0) break;
 					foreach (int f in less) shift[f / ny, f % ny] *= round > 16 ? 0f : 0.7f;
 				}
+				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				Doing = "the tests' map";
 				if (KeepMap)
 				{
 					var map = new System.Text.StringBuilder();
@@ -746,6 +799,8 @@ namespace DynamicIslands.Editor
 					}
 					LastMap = map.ToString();
 				}
+				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				Doing = "the light";
 				// (lit as the hill round it: the rock's own directions, evened out over a metre or two - each face by its own direction drew
 				// dark and white bits and a dark ring round the arch)
 				// (not by the undersides it now covers: their directions, facing down, spread over the rock in front of them - dark patches
@@ -758,6 +813,29 @@ namespace DynamicIslands.Editor
 							Vector3 n = plug.InverseTransformDirection(norm[i, k]);
 							if (n.y < 0f || share[i, k] > 0f && !float.IsNaN(first[i, k]) && (d[i, k] - first[i, k]) * s > 0.4f) norm[i, k] = Vector3.zero; // (not the hill's rounded top: it lies as it did)
 						}
+				// (what the hill round about shows on the whole, by its own rock the cover leaves free: with the sun high the way in's wall, made
+				// steeper than the hill, turned just past the light and lay there as dark patches with stepped edges, 12-31)
+				var ours = new float[nx, ny]; // (how much of the rock there is the cover's own shape: 0 = the hill's, just under it)
+				for (int i = 0; i < nx; i++)
+					for (int k = 0; k < ny; k++)
+						if (!float.IsNaN(d[i, k])) ours[i, k] = seen[i, k] != Seen.Rock || float.IsNaN(first[i, k]) ? 1f : Mathf.Max(share[i, k], Mathf.Clamp01(((d[i, k] - first[i, k]) * s - 0.08f) / 0.25f));
+				Vector3[,] around = Around(norm, ours, nx, ny);
+				var hills = new bool[nx, ny]; // (the hill's own shape: lit and mapped as the hill is)
+				for (int i = 0; i < nx; i++) for (int k = 0; k < ny; k++) hills[i, k] = ours[i, k] <= 0f;
+				for (int round = 0; round < 6; round++) // (no edge where it begins)
+				{
+					var soft = new float[nx, ny];
+					for (int i = 0; i < nx; i++)
+						for (int k = 0; k < ny; k++)
+						{
+							float sum = 0f; int n = 0;
+							for (int a = Mathf.Max(0, i - 1); a <= Mathf.Min(nx - 1, i + 1); a++)
+								for (int b = Mathf.Max(0, k - 1); b <= Mathf.Min(ny - 1, k + 1); b++) { sum += ours[a, b]; n++; }
+							soft[i, k] = Mathf.Max(ours[i, k], sum / n);
+						}
+					ours = soft;
+				}
+				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 				for (int round = 0; round < LightRounds; round++)
 				{
 					if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
@@ -767,13 +845,25 @@ namespace DynamicIslands.Editor
 						{
 							Vector3 sum = Vector3.zero;
 							for (int a = Mathf.Max(0, i - 1); a <= Mathf.Min(nx - 1, i + 1); a++)
-								for (int b = Mathf.Max(0, k - 1); b <= Mathf.Min(ny - 1, k + 1); b++) sum += norm[a, b];
+								for (int b = Mathf.Max(0, k - 1); b <= Mathf.Min(ny - 1, k + 1); b++)
+									if (!hills[i, k] || norm[i, k] == Vector3.zero || Vector3.Dot(norm[i, k], norm[a, b]) > 0.6f) sum += norm[a, b]; // (not round a corner: the hill's wall below its top was lit and patterned as the top - stripes and dark bits along its edge, Biome Seven 12-31)
 							if (sum.sqrMagnitude < 1e-6f) sum = norm[i, k];
 							even[i, k] = sum.sqrMagnitude > 1e-6f ? sum.normalized : Vector3.zero;
 						}
 					norm = even;
 				}
-				// (where it was made soft, half by its own shape: dark under the brow, as rock is)
+				if (AsAround)
+					for (int i = 0; i < nx; i++)
+						for (int k = 0; k < ny; k++)
+						{
+							if (ours[i, k] <= 0f || around[i, k] == Vector3.zero) continue;
+							if (norm[i, k] == Vector3.zero) { norm[i, k] = around[i, k]; continue; }
+							// (only where it stands steeper than that: the sandy foot beside the way in keeps its own look, else the rock's was drawn out down it)
+							float steeper = Mathf.Clamp01((around[i, k].y + 0.05f - norm[i, k].normalized.y) / 0.1f);
+							norm[i, k] = Vector3.Slerp(norm[i, k].normalized, around[i, k], Mathf.Clamp01(ours[i, k] * 1.5f) * steeper).normalized;
+						}
+				float ownPart = AsAround ? 0.2f : 0.55f, facePart = AsAround ? 0.06f : 0.15f;
+				// (where it was made soft, partly by its own shape: dark under the brow, as rock is)
 				Func<int, int, float> dep = (i, k) => i < 0 || k < 0 || i >= nx || k >= ny || seen[i, k] == Seen.WayIn ? float.NaN : d[i, k];
 				Func<float, float, float, float> rise = (lo, at0, hi) => Mathf.Clamp(float.IsNaN(lo) ? (float.IsNaN(hi) ? 0f : hi - at0) : float.IsNaN(hi) ? at0 - lo : (hi - lo) * 0.5f, -3f * c, 3f * c) / c;
 				var light = new Vector3[nx, ny];
@@ -785,7 +875,7 @@ namespace DynamicIslands.Editor
 						Vector3 own = onEdge[i, k] ? new Vector3(mid.x - edgeAt[i, k].x, mid.y - edgeAt[i, k].y, 0f).normalized * 0.6f + new Vector3(0f, 0f, 0.8f)
 							: new Vector3(-rise(dep(i - 1, k), d[i, k], dep(i + 1, k)), -rise(dep(i, k - 1), d[i, k], dep(i, k + 1)), 1f);
 						own = plug.TransformDirection(own.normalized);
-						light[i, k] = near.sqrMagnitude > 1e-6f ? Vector3.Slerp(near.normalized, own, 0.55f * share[i, k]) : own;
+						light[i, k] = near.sqrMagnitude > 1e-6f ? Vector3.Slerp(near.normalized, own, ownPart * share[i, k]) : own;
 					}
 				var verts = new List<Vector3>(); var norms = new List<Vector3>(); var uvs = new List<Vector2>(); var tris = new List<int>();
 				Transform skT = skin.transform;
@@ -811,7 +901,7 @@ namespace DynamicIslands.Editor
 					// (mapped as the skin: from the side the face looks at most, in the skin's own metres)
 					// (by the way the rock here faces, not each little face by itself: the ones under the ledge were mapped from above, and
 					// lay as pale triangles round the arch, 12-30)
-					Vector3 all = norm[i0, k0] + norm[i1, k1] + norm[i2, k2], ln = skT.InverseTransformDirection(all.sqrMagnitude > 1e-4f ? all : fn);
+					Vector3 all = hills[i0, k0] && hills[i1, k1] && hills[i2, k2] ? fn : norm[i0, k0] + norm[i1, k1] + norm[i2, k2], ln = skT.InverseTransformDirection(all.sqrMagnitude > 1e-4f ? all : fn);
 					float ax = Mathf.Abs(ln.x), ay = Mathf.Abs(ln.y), az = Mathf.Abs(ln.z);
 					int side = ay >= ax && ay >= az ? 1 : ax >= az ? 0 : 2;
 					float deep = 0f; // (folded in by the arch: always as seen from out in front)
@@ -827,7 +917,7 @@ namespace DynamicIslands.Editor
 						if (inward > 0f) { Vector2 way = onEdge[ii[j], kk[j]] ? edgeAt[ii[j], kk[j]] - mid : new Vector2(x0 + ii[j] * c, y0 + kk[j] * c) - mid; on = plug.TransformVector(new Vector3(-way.x, -way.y, 0f).normalized * inward); }
 						tris.Add(verts.Count);
 						verts.Add(inNet(plug.InverseTransformPoint(p[j]) * big));
-						norms.Add(inNet(plug.InverseTransformDirection(near.sqrMagnitude > 1e-6f ? (fn * 0.15f + near.normalized).normalized : fn).normalized));
+						norms.Add(inNet(plug.InverseTransformDirection(near.sqrMagnitude > 1e-6f ? (fn * facePart + near.normalized).normalized : fn).normalized));
 						uvs.Add(CaveTool.SkinSideUv(side, skT.InverseTransformPoint(p[j] + on)) + off[side]);
 					}
 				};

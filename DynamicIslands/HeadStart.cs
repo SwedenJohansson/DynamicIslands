@@ -285,7 +285,7 @@ namespace DynamicIslands.Editor
 			int x0 = Mathf.RoundToInt(cx - (w - 1) / 2f), z0 = Mathf.RoundToInt(cz - (lay.DeckFrom + (Deck - 1) / 2f));
 			float top = FoundationTop(floors[0], raft) - o.y;
 
-			int made = 0, failed = 0;
+			int made = 0, failed = 0; float floats = Floats;
 			Item_Base foundation = ItemManager.GetItemByName("Block_Foundation");
 			for (int i = 0; i < w; i++)
 				for (int j = 0; j < l; j++)
@@ -293,6 +293,7 @@ namespace DynamicIslands.Editor
 					if (taken.Contains(new Vector2Int(x0 + i, z0 + j))) continue;
 					if (Place(player, foundation, o + new Vector3((x0 + i) * Cell, 0f, (z0 + j) * Cell), 0f) != null) made++; else failed++;
 				}
+			FloatAs(floats);
 
 			var placed = new List<Block>();
 			foreach (Piece pc in lay.Pieces)
@@ -311,6 +312,13 @@ namespace DynamicIslands.Editor
 			DynamicIslands.Notify("Head start raft (" + Describe(Level) + ") is built: the storages hold your first supplies.", false);
 			return LastBuild;
 		}
+
+		/// <summary>How high the blocks lie on what Raft floats and tilts in the waves (Buoyancy). With every foundation Raft moves the point it tilts round to
+		/// the raft's new middle, along the sea and not along the tilted deck: a raft that grows by many metres while it tilts lies too high or too low
+		/// from then on (12-31: a test's deck of 72 built at once lay about 0.9 m too low, under water). So whoever builds
+		/// much at once puts this back as it was.</summary>
+		internal static float Floats { get { Transform p = PetBody.Pivot; return p != null ? p.localPosition.y : 0f; } }
+		internal static void FloatAs(float y) { Transform p = PetBody.Pivot; if (p == null) return; Vector3 at = p.localPosition; if (Mathf.Abs(at.y - y) < 0.001f) return; at.y = y; p.localPosition = at; }
 
 		static Vector2Int CellOf(Vector3 local, Vector3 o) { return new Vector2Int(Mathf.RoundToInt((local.x - o.x) / Cell), Mathf.RoundToInt((local.z - o.z) / Cell)); }
 

@@ -2316,7 +2316,7 @@ namespace DynamicIslands.Editor
 				if (!(n.Contains("rock") || n.Contains("boulder") || n.Contains("cliff")) || n.Contains("cave")) continue;
 				foreach (Renderer r in o.GetComponentsInChildren<MeshRenderer>())
 				{
-					if (!r.enabled || r.sharedMaterial == null) continue;
+					if (!r.enabled || !SeamlessRock.Repeats(r.sharedMaterial)) continue;
 					Vector3 z = r.bounds.size;
 					float size = z.x * z.y * z.z;
 					if (size > bestSize) { bestSize = size; best = r; }

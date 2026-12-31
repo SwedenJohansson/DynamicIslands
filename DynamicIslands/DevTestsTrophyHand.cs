@@ -75,16 +75,16 @@ namespace DynamicIslands
 						yield return null; float a1 = ghost.transform.localEulerAngles.y; TrophyCheck(Mathf.Abs(Mathf.DeltaAngle(a0, a1)) > 5f, who + ": turned from " + a0.ToString("0") + " to " + a1.ToString("0") + " degrees");
 						// (turned, it may touch what stands beside it: turned on until Raft says green, as a player does)
 						Func<bool> green = () => Convert.ToInt32(AccessTools.Method(typeof(BlockCreator), "CanBuildBlock").Invoke(bc, new object[] { ghost })) == 0;
-						for (int i = 0; i < 12 && !green(); i++) { turn.Invoke(bc, new object[] { ghost, 30f, false }); yield return null; yield return null; }
+						for (int i = 0; i < 24 && !green(); i++) { turn.Invoke(bc, new object[] { ghost, 15f, false }); yield return null; yield return null; }
 						a1 = ghost.transform.localEulerAngles.y;
 						var before = new HashSet<Block>(BlockCreator.GetPlacedBlocks()); Block made = null;
 						for (int f = 0; f < 40 && made == null; f++) { CanvasHelper.ActiveMenu = MenuType.None; if (f % 8 == 0) realClickFrame = Time.frameCount + 1; yield return null; made = BlockCreator.GetPlacedBlocks().FirstOrDefault(b => b != null && !before.Contains(b)); }
-						if (made == null) found[1] = "green " + green();
+						if (made == null) { BlockQuad q = Traverse.Create(bc).Field("quadAtCursor").GetValue<BlockQuad>(); found[1] = "Raft says " + AccessTools.Method(typeof(BlockCreator), "CanBuildBlock").Invoke(bc, new object[] { ghost }) + ", " + (q != null ? q.name : "no surface"); }
 						realClickFrame = -1; realAim = null; yield return new WaitForSecondsRealtime(0.3f);
 						if (made == null) { TrophyCheck(false, who + ": the click placed nothing (" + found[1] + ")"); into.Reset(); continue; }
 						TrophyCheck(made.buildableItem == item && Mathf.Abs(Mathf.DeltaAngle(made.transform.localEulerAngles.y, a1)) < 1f, who + ": placed, turned as it was held (" + made.transform.localEulerAngles.y.ToString("0") + ")");
 						if (!onTable) Log("  " + who + " stands " + (made.transform.localPosition.y - floors[0].transform.localPosition.y).ToString("F3") + " m over the foundation's pivot (the deck a player walks on: " + (HeadStart.FoundationTop(floors[0], raft) - floors[0].transform.localPosition.y).ToString("F3") + ")");
-						if (onTable) TrophyCheck(made.transform.position.y > table.transform.position.y + 0.3f, who + ": it stands on top");
+						if (onTable) TrophyCheck(made.transform.position.y > table.transform.position.y + 0.3f, who + ": it stands on top (" + (made.transform.position.y - table.transform.position.y).ToString("0.00") + " m over the table's foot)");
 						TrophyCheck(me.Inventory.GetItemCount(item.UniqueName) == had, who + ": used up from the hotbar");
 						if (table == null && tableItem != null)
 						{

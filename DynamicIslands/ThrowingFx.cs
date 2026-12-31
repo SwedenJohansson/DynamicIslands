@@ -123,8 +123,10 @@ namespace DynamicIslands.Editor
 
 		#region On a face
 
-		public const float FaceStays = 10f; sealed class Cream { public Network_Player Of; public GearPart Part; public Matrix4x4 Rest; public float T; }
+		public const float FaceStays = 10f; sealed class Cream { public Network_Player Of; public GearPart Part; public Matrix4x4 Rest; public float T, Late; }
 		static readonly List<Cream> faces = new List<Cream>();
+		/// <summary>Somebody has a pie in the hand: what it leaves is read before it is thrown (read when it hit, the first cream came late).</summary>
+		internal static void Ready() { MonsterLooks.Want("ThrowFace", true); MonsterLooks.Want("ThrowSplat", true); }
 		static void Face(Network_Player who)
 		{
 			Cream old = faces.FirstOrDefault(f => f.Of == who); if (old != null && old.Part != null) { old.T = 0f; return; } if (old != null) faces.Remove(old);
@@ -151,7 +153,7 @@ namespace DynamicIslands.Editor
 		{
 			for (int i = faces.Count - 1; i >= 0; i--)
 			{
-				Cream f = faces[i]; f.T += dt; if (f.Part == null || f.Of == null || f.T > FaceStays) { if (f.Part != null) UnityEngine.Object.Destroy(f.Part.gameObject); faces.RemoveAt(i); continue; }
+				Cream f = faces[i]; if (f.Part != null && !f.Part.Shown && f.Late < 5f) f.Late += dt; else f.T += dt; if (f.Part == null || f.Of == null || f.T > FaceStays) { if (f.Part != null) UnityEngine.Object.Destroy(f.Part.gameObject); faces.RemoveAt(i); continue; }
 				// (sits, then slides down a little and wears off)
 				float gone = Mathf.Clamp01((f.T - (FaceStays - 2f)) / 2f), young = Mathf.Clamp01(f.T / 0.1f), s = Mathf.Lerp(0.6f, 1f, young) * (1f - 0.55f * gone * gone); Matrix4x4 m = f.Rest * Matrix4x4.Translate(nose + new Vector3(0f, -0.035f * gone, -0.075f * gone)) * Matrix4x4.Scale(Vector3.one * s) * Matrix4x4.Translate(-nose);
 				Transform t = f.Part.transform; t.localPosition = m.GetColumn(3); t.localRotation = Quaternion.LookRotation(m.GetColumn(2), m.GetColumn(1)); t.localScale = m.lossyScale;

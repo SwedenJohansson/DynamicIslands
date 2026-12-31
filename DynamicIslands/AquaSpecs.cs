@@ -123,6 +123,8 @@ namespace DynamicIslands.Editor
 		/// <summary>Crumbs of food, sinking slowly; w: how long it still is there (0: none).</summary>
 		public readonly Vector3[] Crumbs = new Vector3[8]; public readonly float[] CrumbLeft = new float[8];
 		const float Clear = .010f;
+		/// <summary>The room a fish keeps to the glass, the sand and the surface: more for a long one, whose whiskers and fins reach further out than its nose, its middle and its tail tell. Also straight before its nose: a fish that looked right at the glass had none there.</summary>
+		static float Room(AquaFish f) { return Clear + .01f * f.Length; }
 		public AquaSwim(AquaSpecs.Tank tank) { Tank = tank; }
 
 		public AquaFish Add(int id, AquaSpecs.Kind kind, float length, float front = .44f, float back = .60f, float up = 0f, float down = 0f, float side = 0f)
@@ -149,7 +151,7 @@ namespace DynamicIslands.Editor
 		/// <summary>A place to swim to: anywhere in the water that isn't in a stone, mostly in the layer the fish likes.</summary>
 		Vector3 Place(AquaFish f)
 		{
-			Vector3 p = Vector3.zero; Vector2 r = Tank.Reach; float low = Tank.Sand + f.Down + Clear, high = Tank.Surface - f.Up - Clear;
+			Vector3 p = Vector3.zero; Vector2 r = Tank.Reach; float low = Tank.Sand + f.Down + Room(f), high = Tank.Surface - f.Up - Room(f);
 			for (int i = 0; i < 8; i++)
 			{
 				float y = Mathf.Lerp(low, high, Mathf.Clamp01(.08f + .84f * f.Lane + (f.Next() - .5f) * .55f) * (Tank.Round ? .78f : 1f)), x = f.Next() * 2f - 1f, z = f.Next() * 2f - 1f;
@@ -243,20 +245,20 @@ namespace DynamicIslands.Editor
 			if (Tank.Round)
 			{
 				// (the furthest point pushed in, one after the other; what is left is drawn to the middle)
-				float R = Tank.Radius - Clear; bool well = false;
+				float R = Tank.Radius - Room(f); bool well = false;
 				for (int k = 0; k < 30 && !well; k++) { Vector3 w; float over = Corner(f, n, right, up, nose, tail, R, out w); if (over <= 0f) { well = true; break; } if (k > 5) { f.At.x += (Tank.Middle.x - f.At.x) * .2f; f.At.z += (Tank.Middle.z - f.At.z) * .2f; f.At.y += (Tank.Middle.y - f.At.y) * .05f; } else { w.y *= .25f; f.At -= w * ((over + .0005f) / Mathf.Max(.0001f, w.magnitude)); } Flat(f, n, up); }
 				Flat(f, n, up); return;
 			}
-			float x0 = 0f, x1 = 0f, z0 = 0f, z1 = 0f;
+			float x0 = 0f, x1 = 0f, z0 = 0f, z1 = 0f, room = Room(f);
 			for (int e = 0; e < 3; e++)
 			{
-				Vector3 p = e == 0 ? n * f.Front + right * nose : e == 1 ? n * -f.Back + right * tail : Vector3.zero; float s = f.Side * (e == 0 ? .55f : e == 1 ? .5f : 1f) + Clear, u = Mathf.Max(f.Up, f.Down) * (e == 0 ? .8f : 1f), ex = Mathf.Abs(right.x) * s + Mathf.Abs(up.x) * u, ez = Mathf.Abs(right.z) * s + Mathf.Abs(up.z) * u;
+				Vector3 p = e == 0 ? n * f.Front + right * nose : e == 1 ? n * -f.Back + right * tail : Vector3.zero; float s = f.Side * (e == 0 ? .55f : e == 1 ? .5f : 1f), u = Mathf.Max(f.Up, f.Down) * (e == 0 ? .8f : 1f), ex = Mathf.Abs(right.x) * s + Mathf.Abs(up.x) * u + room, ez = Mathf.Abs(right.z) * s + Mathf.Abs(up.z) * u + room;
 				x0 = Mathf.Min(x0, p.x - ex); x1 = Mathf.Max(x1, p.x + ex); z0 = Mathf.Min(z0, p.z - ez); z1 = Mathf.Max(z1, p.z + ez);
 			}
 			f.At.x = Between(f.At.x, -Tank.Half.x - x0, Tank.Half.x - x1); f.At.z = Between(f.At.z, -Tank.Half.y - z0, Tank.Half.y - z1); Flat(f, n, up);
 		}
 		/// <summary>Over the sand and under the surface.</summary>
-		void Flat(AquaFish f, Vector3 n, Vector3 up) { float a = n.y * f.Front, b = -n.y * f.Back, c = up.y; f.At.y = Between(f.At.y, Tank.Sand - Mathf.Min(Mathf.Min(a - f.Down * c * .8f, b - f.Down * c), -f.Down * c) + Clear, Tank.Surface - Mathf.Max(Mathf.Max(a + f.Up * c * .8f, b + f.Up * c), f.Up * c) - Clear); }
+		void Flat(AquaFish f, Vector3 n, Vector3 up) { float a = n.y * f.Front, b = -n.y * f.Back, c = up.y; f.At.y = Between(f.At.y, Tank.Sand - Mathf.Min(Mathf.Min(a - f.Down * c * .8f, b - f.Down * c), -f.Down * c) + Room(f), Tank.Surface - Mathf.Max(Mathf.Max(a + f.Up * c * .8f, b + f.Up * c), f.Up * c) - Room(f)); }
 		/// <summary>How far its nose and the end of its tail are to the right of its line, as it is bent now.</summary>
 		public static void Bow(AquaFish f, out float nose, out float tail)
 		{
