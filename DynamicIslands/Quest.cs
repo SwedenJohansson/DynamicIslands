@@ -38,6 +38,17 @@ namespace DynamicIslands.Editor
 			/// <summary>How many steps back a timed step that ran out sends the players (0 = it starts again itself).</summary>
 			public int Back;
 
+			/// <summary>"a lion", "an anglerfish", "2 straw men", "3 giant octopuses" (it said "a animal" and "octopuss").</summary>
+			internal static string Some(int count, string what)
+			{
+				if (count <= 1 || what.Length == 0) return (what.Length > 0 && "aeio".IndexOf(char.ToLowerInvariant(what[0])) >= 0 ? "an " : "a ") + what;
+				string many = what.EndsWith("fish") || what.EndsWith("shrimp") || what.EndsWith("sheep") ? what
+					: what.EndsWith(" man") ? what.Substring(0, what.Length - 3) + "men"
+					: what.EndsWith("s") || what.EndsWith("sh") || what.EndsWith("ch") || what.EndsWith("x") ? what + "es"
+					: what.EndsWith("y") && what.Length > 1 && "aeiou".IndexOf(what[what.Length - 2]) < 0 ? what.Substring(0, what.Length - 1) + "ies" : what + "s";
+				return count + " " + many;
+			}
+
 			/// <summary>What the player is told to do: the builder's text, or one made from the step.</summary>
 			public string Describe()
 			{
@@ -47,8 +58,8 @@ namespace DynamicIslands.Editor
 					case "reach": return Target.Length > 0 ? "Go to " + Target : "Explore the island";
 					case "read": return Target.Length > 0 ? "Read \"" + Target + "\"" : "Read a note";
 					case "open": return Target.Length > 0 ? "Open \"" + Target + "\"" : "Open a chest";
-					case "kill": return "Defeat " + (Count > 1 ? Count + " " : "a ") + (Target.Length > 0 ? Target.ToLowerInvariant() + (Count > 1 ? "s" : "") : "creature" + (Count > 1 ? "s" : ""));
-					case "catch": return "Catch " + (Count > 1 ? Count + " " : "a ") + (Target.Length > 0 ? Target.ToLowerInvariant() + (Count > 1 ? "s" : "") : "animal" + (Count > 1 ? "s" : ""));
+					case "kill": return "Defeat " + Some(Count, Target.Length > 0 ? Target.ToLowerInvariant() : "creature");
+					case "catch": return "Catch " + Some(Count, Target.Length > 0 ? Target.ToLowerInvariant() : "animal");
 					case "collect": return "Find " + (Count > 1 ? Count + " \u00D7 " : "") + (Target.Length > 0 ? StoryItems.Label(Target) : "a story item");
 					case "pages": return "Find " + (Count > 1 ? Count + " pages" : "a page") + (Target == "all" ? " (on any island)" : " on this island");
 					case "blueprint": return Target.Length > 0 ? "Find the " + PlanChecker.Pretty(Target.Trim()) + " blueprint" : "Find one of Raft's blueprints";

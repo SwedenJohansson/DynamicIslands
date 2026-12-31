@@ -19,6 +19,9 @@ namespace DynamicIslands
 		{
 			yield return WaitForEditor(false);
 			bool ok = true; int windows = 0, texts = 0, hints = 0;
+			Func<string, string, int, string> says = (type, target, count) => new IslandQuest.Step { Type = type, Target = target, Count = count }.Describe();
+			string words = says("catch", "", 1) + "; " + says("kill", "Anglerfish", 1) + "; " + says("kill", "Giant octopus", 2) + "; " + says("kill", "Straw man", 3) + "; " + says("kill", "Storm jelly", 2) + "; " + says("kill", "Lion", 2) + "; " + says("catch", "Llama", 1);
+			Check(ref ok, words == "Catch an animal; Defeat an anglerfish; Defeat 2 giant octopuses; Defeat 3 straw men; Defeat 2 storm jellies; Defeat 2 lions; Catch a llama", "the steps' words: " + words);
 			var q = new IslandQuest { Title = "", Intro = "", Done = "" };
 			foreach (string type in IslandQuest.Types) q.Steps.Add(new IslandQuest.Step { Type = type, Target = "" });
 			QuestEditorWindow.Apply(q);
