@@ -33,6 +33,7 @@ namespace DynamicIslands.Editor
 		/// <summary>Tests: it stays in this one, where it is.</summary>
 		internal PetMood? MoodForTest;
 
+		internal MonsterShape Shape { get { return look != null && look.Ready ? look.Shape : null; } }
 		public uint Index { get { return Ai != null ? Ai.ObjectIndex : 0u; } }
 		public bool Grown { get { return Age >= 1f; } }
 		public float Scale { get { return (Ai != null ? Mathf.Max(0.05f, Ai.scaledSize) : 1f) * Young; } }

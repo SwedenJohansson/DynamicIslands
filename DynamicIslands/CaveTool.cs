@@ -1083,6 +1083,7 @@ namespace DynamicIslands.Editor
 			Debug.Log("[CUSTOM ISLANDS] Plug " + den.name + ": " + WallSkinMapped + " outside face(s) mapped as the skin behind them (" + WallSkinBorrowed + " in the opening as the skin nearest them), " + WallSkinLit + " corner(s) lit by the skin's normal, " + WallSkinLitRound + " by the skin's normals round them; " + WallUvOnSkin + " corner(s) textured as the skin straight out from them");
 			m.subMeshCount = subs.Length;
 			for (int s = 0; s < subs.Length; s++) m.SetTriangles(subs[s], s);
+			m.SetTangents(NetTangents.Of(nv, nn, nu, subs.SelectMany(s => s).ToList()));
 			m.RecalculateBounds();
 			if (r.GetComponent<HillWall>() == null) r.gameObject.AddComponent<HillWall>();
 			// (and the way in's sleeve in the hill's rock too)

@@ -78,7 +78,7 @@ namespace DynamicIslands.Editor
 		{
 			Lay(); foreach (PcThing t in laid)
 			{
-				if (t.Y > PcOs.H || t.Y < -CellH) continue; bool on = t.Key == chosen; g.Draw(PcArt.Icon(t.Icon), t.X + 24, t.Y + 2); if (on) g.Dither(t.X + 24, t.Y + 2, 32, 32, PcLook.Chosen); List<string> lines = Broken(t.Label); int wide = lines.Max(l => PcFont.Wide(l)), n = lines.Count;
+				if (t.Y > PcOs.H || t.Y < -CellH || of == null && t.Key == os.Taken) continue; bool on = t.Key == chosen; g.Draw(PcArt.Icon(t.Icon), t.X + 24, t.Y + 2); if (on) g.Dither(t.X + 24, t.Y + 2, 32, 32, PcLook.Chosen); List<string> lines = Broken(t.Label); int wide = lines.Max(l => PcFont.Wide(l)), n = lines.Count;
 				if (on) { g.Fill(t.X + 40 - wide / 2 - 3, t.Y + 37, wide + 5, n * 10 + 3, front ? PcLook.Chosen : PcLook.Shade); if (front) g.Dotted(t.X + 40 - wide / 2 - 3, t.Y + 37, wide + 5, n * 10 + 3, 0xE8E27A); } for (int i = 0; i < n; i++) { if (of == null && !on && (os.Data.Set.Paper != 0 || os.Data.Set.Own != 0)) g.Middle(t.X + 1, t.Y + 41 + i * 10, CellW, lines[i], 0x101418); g.Middle(t.X, t.Y + 40 + i * 10, CellW, lines[i], on || of == null ? 0xFFFFFF : 0); }
 			}
 		}

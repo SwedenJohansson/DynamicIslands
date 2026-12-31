@@ -1225,6 +1225,9 @@ namespace DynamicIslands.Editor
 			if (tris.Count == 0) yield break;
 
 			if (ShareUsed()) yield return null; at = "skin";
+			System.Threading.Tasks.Task<int> fronts = System.Threading.Tasks.Task.Run(() => NetTangents.TurnFronts(verts, norms, tris));
+			while (!fronts.IsCompleted) { int f = Time.frameCount; yield return null; if (Time.frameCount == f) fronts.Wait(); if (this == null) yield break; }
+			if (fronts.Result > 0) Debug.Log("[CUSTOM ISLANDS] Cave mountain: " + fronts.Result + " face(s) wound inside out turned over");
 			var mesh = new Mesh { name = SkinName };
 			if (verts.Count > 65000) mesh.indexFormat = IndexFormat.UInt32;
 			mesh.SetVertices(verts);
@@ -1258,6 +1261,11 @@ namespace DynamicIslands.Editor
 			// Balboa its steep faces showed bright blue and patterned, on a mine's mound and through the gaps of a den's back;
 			// user 11-06, Old Mine Islet. The piece's own backs were lit so already; the hill wasn't)
 			CaveLit.Mark(skin);
+			// (the relief of its rock lit as it lies: NetTangents)
+			MeshFilter seen = skin.GetComponent<MeshFilter>();
+			System.Threading.Tasks.Task<Vector4[]> lie = System.Threading.Tasks.Task.Run(() => NetTangents.BothSides(NetTangents.Of(verts, norms, uvs, tris)));
+			while (!lie.IsCompleted) { int f = Time.frameCount; yield return null; if (Time.frameCount == f) lie.Wait(); if (this == null || seen == null) yield break; }
+			if (lie.Result.Length == seen.sharedMesh.vertexCount) seen.sharedMesh.SetTangents(lie.Result);
 			// (its rock without lines first, 12-31: the tint is a copy of it. Not when built all at once: no frame goes by there)
 			for (int w = 0, f = -1; w < 600 && f != Time.frameCount && !SeamlessRock.Ready(mr.sharedMaterial); w++) { f = Time.frameCount; yield return null; if (this == null || mr == null) yield break; }
 			// (tinted as its caves are: a dark den under an untinted orange hill showed where the one ended and the other began -

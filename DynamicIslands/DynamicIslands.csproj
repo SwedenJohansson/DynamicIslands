@@ -102,6 +102,7 @@
     <Compile Include="CaveTool.cs" />
     <Compile Include="CaveMouthCover.cs" />
     <Compile Include="SeamlessRock.cs" />
+    <Compile Include="NetTangents.cs" />
     <Compile Include="RockNets.cs" />
     <Compile Include="CustomIslandSpawner.cs" />
     <Compile Include="DigTunnel.cs" />
@@ -366,6 +367,7 @@
     <Compile Include="DevTestsOreTools.cs" />
     <Compile Include="PetSkills.cs" />
     <Compile Include="PetTag.cs" />
+    <Compile Include="PetRoom.cs" />
     <Compile Include="PetTagFit.cs" />
     <Compile Include="ChessGames.cs" />
     <Compile Include="ChessWindow.cs" />

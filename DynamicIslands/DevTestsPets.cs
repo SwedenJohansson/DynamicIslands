@@ -49,7 +49,7 @@ namespace DynamicIslands
 			foreach (Transform x in t) PetParts(x, deep + 1);
 		}
 
-		[ConsoleCommand(name: "CIPets", docs: "Dev, in a test world 'CI ...': the raft's animals. CIPets raft | map | put <Kind> <n> [floor] | walk <seconds> [times as fast] [sail] | eat | hungry | young | limit | kill | floor | basket <Kind> | many <n> | list | clear | ways | laid [here] | names [loaded|joined|guest <name>|is <name>] | look <Kind> <name> | say")]
+		[ConsoleCommand(name: "CIPets", docs: "Dev, in a test world 'CI ...': the raft's animals. CIPets raft | map | put <Kind> <n> [floor] | walk <seconds> [times as fast] [sail] | eat | hungry | young | limit | kill | floor | basket <Kind> | many <n> | list | clear | ways | room [look] | laid [here] | names [loaded|joined|guest <name>|is <name>] | look <Kind> <name> | say")]
 		public static void PetsCommand(string[] args) { StartTest(PetsRoutine(args ?? new string[0])); }
 
 		static float PtF(string s, float or) { float f; return float.TryParse(s, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out f) ? f : or; }
@@ -156,6 +156,7 @@ namespace DynamicIslands
 				case "grow": foreach (Cropplot c in PlantManager.allCropplots) foreach (PlantationSlot s in c.GetSlots()) if (s != null && s.plant != null) { s.plant.SetGrowTimer(s.plant.growTimeSec + 1f); s.plant.Complete(); PetLog("PLANT " + s.plant.item.UniqueName + " grown " + s.plant.FullyGrown() + ", takes " + (s.plant.growTimeSec / 60f).ToString("F1") + " min"); } Log("PASS: pets grow"); break;
 				case "names": yield return PtNamesPart(me, a); break;
 				case "laid": yield return PtGuarded(a.Length > 1 && a[1] == "here" ? PtLaidHere() : PtLaid(), "pets laid"); break;
+				case "room": yield return PtGuarded(PtRoom(a.Length > 1 && a[1] == "look"), "pets room"); break;
 				case "ways": yield return PtGuarded(PtWays(), "pets ways"); break;
 				case "many": yield return PtMany(a.Length > 1 ? (int)PtF(a[1], 30f) : 30); break;
 				default: Fail("pets: no part " + part); break;
@@ -173,8 +174,8 @@ namespace DynamicIslands
 				string item = t.Meat ? "Raw_Herring" : "Raw_Beet"; me.Inventory.AddItem(item, 12); GrHold(me, item); yield return new WaitForSeconds(0.3f); int before = me.Inventory.GetItemCount(item), had = PetWorld.Holds(t.Index), put = 0; while (put < 14 && t.UseForTest()) { put++; yield return null; }
 				Check(ref ok, PetWorld.Holds(t.Index) == PetKinds.TrayHolds && before - me.Inventory.GetItemCount(item) == PetKinds.TrayHolds - had, "  " + t.Label + ": " + had + " -> " + PetWorld.Holds(t.Index) + ", " + (before - me.Inventory.GetItemCount(item)) + " " + item + " gone from the hand"); string no = t.Meat ? "Raw_Beet" : "Raw_Herring"; Check(ref ok, !PetWorld.Fits(ItemManager.GetItemByName(no), t.Meat) && !PetWorld.Fits(ItemManager.GetItemByName("Plank"), t.Meat), "  no " + no + " and no plank in it"); me.Inventory.RemoveItem(item, me.Inventory.GetItemCount(item));
 			}
-			int full = trays.Sum(t => PetWorld.Holds(t.Index)); foreach (PetBody b in all) PetWorld.LifeOf(b).Fed = 0.1f; float end = Time.time + 240f; var left = new HashSet<PetBody>(all); while (left.Count > 0 && Time.time < end) { yield return new WaitForSeconds(0.25f); foreach (PetBody b in left.ToList()) if (PetWorld.LifeOf(b).Fed > 0.9f) { left.Remove(b); Log("  " + b.Kind.Name + " #" + b.Index + " ate after " + (Time.time - end + 240f).ToString("F0") + " s"); } }
-			foreach (PetBody b in left) Log("  NOT EATEN: " + PtSay(b)); Check(ref ok, left.Count == 0, (all.Count - left.Count) + " animals ate, " + left.Count + " didn't"); int ate = all.Count(b => (b.Kind.Eats & PetDiet.Grass) == 0 && !left.Contains(b)); Check(ref ok, full - trays.Sum(t => PetWorld.Holds(t.Index)) == ate, "  the trays have " + (full - trays.Sum(t => PetWorld.Holds(t.Index))) + " portions less for " + ate); Log((ok ? "PASS" : "FAIL") + ": pets eat");
+			int full = trays.Sum(t => PetWorld.Holds(t.Index)); foreach (PetBody b in all) PetWorld.LifeOf(b).Fed = 0.1f; float end = Time.time + 240f; var left = new HashSet<PetBody>(all); var inside = new HashSet<PetBody>(); while (left.Count > 0 && Time.time < end) { yield return new WaitForSeconds(0.25f); foreach (PetBody b in left) if (b != null && b.Mood == PetMood.Eat && b.Brain.AtRest) { string thing; float deep = PetRoom.Deep(b, out thing); if (deep > PtDeep) { inside.Add(b); Log("  WRONG: " + PtSay(b) + " eats " + (deep * 100f).ToString("F1") + " cm in " + thing); } } foreach (PetBody b in left.ToList()) if (PetWorld.LifeOf(b).Fed > 0.9f) { left.Remove(b); Log("  " + b.Kind.Name + " #" + b.Index + " ate after " + (Time.time - end + 240f).ToString("F0") + " s"); } }
+			foreach (PetBody b in left) Log("  NOT EATEN: " + PtSay(b)); Check(ref ok, left.Count == 0, (all.Count - left.Count) + " animals ate, " + left.Count + " didn't"); Check(ref ok, inside.Count == 0, "  " + inside.Count + " of them stood in something meanwhile"); int ate = all.Count(b => (b.Kind.Eats & PetDiet.Grass) == 0 && !left.Contains(b)); Check(ref ok, full - trays.Sum(t => PetWorld.Holds(t.Index)) == ate, "  the trays have " + (full - trays.Sum(t => PetWorld.Holds(t.Index))) + " portions less for " + ate); Log((ok ? "PASS" : "FAIL") + ": pets eat");
 		}
 
 		static IEnumerator PtHungry(PetKind k)

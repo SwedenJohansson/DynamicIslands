@@ -16,7 +16,7 @@ namespace DynamicIslands.Editor
 			if (failed || set.Mute || set.Volume <= 0) return;
 			try
 			{
-				FMOD.Sound s; if (!sounds.TryGetValue(what, out s)) { byte[] wav = PcTunes.Wav(what); var info = new FMOD.CREATESOUNDEXINFO { cbsize = Marshal.SizeOf(typeof(FMOD.CREATESOUNDEXINFO)), length = (uint)wav.Length }; if (FMODUnity.RuntimeManager.CoreSystem.createSound(wav, FMOD.MODE.OPENMEMORY | FMOD.MODE.CREATESAMPLE | FMOD.MODE._2D | FMOD.MODE.LOOP_OFF, ref info, out s) != FMOD.RESULT.OK) { failed = true; OldComputer.Warn("it stays silent"); return; } sounds[what] = s; }
+				FMOD.Sound s; if (!sounds.TryGetValue(what, out s)) { byte[] wav = PcTunes.Take(what); var info = new FMOD.CREATESOUNDEXINFO { cbsize = Marshal.SizeOf(typeof(FMOD.CREATESOUNDEXINFO)), length = (uint)wav.Length }; if (FMODUnity.RuntimeManager.CoreSystem.createSound(wav, FMOD.MODE.OPENMEMORY | FMOD.MODE.CREATESAMPLE | FMOD.MODE._2D | FMOD.MODE.LOOP_OFF, ref info, out s) != FMOD.RESULT.OK) { failed = true; OldComputer.Warn("it stays silent"); return; } sounds[what] = s; }
 				float v = Loud * ScareScream.Volume * set.Volume / 6f; FMOD.Channel c; if (FMODUnity.RuntimeManager.CoreSystem.playSound(s, ScareScream.MainGroup(), true, out c) != FMOD.RESULT.OK) return; c.setVolume(v); c.setPaused(false); Last = what; LastVolume = v; Played++;
 			}
 			catch (Exception e) { failed = true; OldComputer.Warn("it stays silent: " + e.Message); }

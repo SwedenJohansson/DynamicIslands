@@ -107,7 +107,7 @@ namespace DynamicIslands.Editor
 		public const string Name = "Drift 95";
 		static bool warm;
 		/// <summary>Has every method of the computer compiled beforehand (on another thread, once): else the first look at each program costs a long frame.</summary>
-		public static void WarmUp() { if (warm) return; warm = true; try { new System.Threading.Thread(() => { try { Warm(); } catch (Exception) { } }) { IsBackground = true, Priority = System.Threading.ThreadPriority.BelowNormal, Name = "CI_OldComputer" }.Start(); } catch (Exception) { } }
+		public static void WarmUp() { if (warm) return; warm = true; try { new System.Threading.Thread(() => { try { PcTunes.Prepare(); Warm(); } catch (Exception) { } }) { IsBackground = true, Priority = System.Threading.ThreadPriority.BelowNormal, Name = "CI_OldComputer" }.Start(); } catch (Exception) { } }
 		internal static void Warm()
 		{
 			Type[] all; try { all = typeof(PcOs).Assembly.GetTypes(); } catch (System.Reflection.ReflectionTypeLoadException e) { all = e.Types; }
@@ -146,6 +146,7 @@ namespace DynamicIslands.Editor
 		public void Dirty() { dirty = true; }
 		/// <summary>What this one does with the mouse or a key changes itself alone, unless a document or a window came, went or was changed.</summary>
 		void Only(PcWindow w, Action act) { bool was = dirty; int version = Data.Version, n = Windows.Count; PcWindow front = Front; dirty = false; act(); if (version != Data.Version || n != Windows.Count || front != Front || Now != Show.Desk) dirty = true; else if (dirty) { if (w != null) w.Old = true; else { deskOld = true; moved = true; } dirty = was; } else dirty = was; }
+		internal string Taken { get { return gull != null ? gull.Has : null; } } string takenThen;
 		public void CallGull() { if (gull == null) gull = new PcGull(this); else gull.Shoo(true); }
 		internal void Show2(PcWindow w) { w.Small = false; Raise(w); }
 
@@ -336,7 +337,7 @@ namespace DynamicIslands.Editor
 				default:
 					if (busy > 0f) { busy -= dt; if (busy <= 0f) { Action a = soon; soon = null; dirty = true; if (a != null) a(); } }
 					int rest = PcSet.Delays[Data.Set.Delay]; idle += dt; for (int i = 0; i < Windows.Count; i++) if (Windows[i].StaysUp) idle = 0f; if (rest > 0 && idle > rest && held == null && drag == null) { Rest(); break; }
-					if (gull != null) { gull.Tick(dt); if (gull.Gone) gull = null; deskOld = moved = true; }
+					if (gull != null) { gull.Tick(dt); if (gull.Gone) gull = null; moved = true; } if (Taken != takenThen) { takenThen = Taken; deskOld = true; }
 					foreach (PcWindow w in Windows.ToList()) if (!w.Closed) Only(w, () => { if (w.Tick(dt)) dirty = true; }); string c = Host.Clock; if (c != clock) { clock = c; moved = true; } if (Letters != letters) { letters = Letters; moved = true; } break;
 			}
 			// (seventy times a second at most)

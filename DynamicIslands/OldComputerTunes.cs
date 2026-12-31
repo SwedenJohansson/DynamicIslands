@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 
 namespace DynamicIslands.Editor
 {
@@ -30,6 +31,11 @@ namespace DynamicIslands.Editor
 			}
 		}
 		/// <summary>The sound as the bytes of a WAV file.</summary>
+		static readonly Dictionary<PcSound, byte[]> ready = new Dictionary<PcSound, byte[]>();
+		/// <summary>All of them made beforehand, on another thread (PcOs.WarmUp): the start tune alone takes 50 ms.</summary>
+		internal static void Prepare() { foreach (PcSound s in new[] { PcSound.Start, PcSound.Stop, PcSound.Win }.Concat((PcSound[])Enum.GetValues(typeof(PcSound))).Distinct()) { lock (ready) if (ready.ContainsKey(s)) continue; byte[] b = Wav(s); lock (ready) ready[s] = b; } }
+		/// <summary>The sound, from there when it is ready.</summary>
+		public static byte[] Take(PcSound s) { byte[] b; lock (ready) if (ready.TryGetValue(s, out b)) return b; return Wav(s); }
 		public static byte[] Wav(PcSound s)
 		{
 			Tape t;

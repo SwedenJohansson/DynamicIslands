@@ -27,6 +27,8 @@ namespace DynamicIslands.Editor
 	{
 		readonly PcOs os; readonly Random r; float x = PcOs.W + 20, y = 40, tx, ty, t, wait; int state, dir = -1; string takes, icon; public bool Gone;
 		public PcGull(PcOs os) { this.os = os; r = os.Chance; List<PcThing> l = PcShelves.Desktop(os).Where(d => d.Key != "bin").ToList(); PcThing one = l[r.Next(l.Count)]; int[] s; takes = one.Key; icon = one.Icon; int X = one.HomeX, Y = one.HomeY; if (os.Data.Spots.TryGetValue(takes, out s)) { X = s[0]; Y = s[1]; } else if (X < 0) { X = 200; Y = 200; } tx = X + 26; ty = Y - 20; }
+		/// <summary>The icon it carries through the air (it isn't in its place then).</summary>
+		internal string Has { get { return state == 2 ? takes : null; } }
 		bool Air { get { return state != 3; } }
 		public void Tick(float dt)
 		{

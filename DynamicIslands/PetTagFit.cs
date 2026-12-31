@@ -21,17 +21,18 @@ namespace DynamicIslands.Editor
 		{
 			{ "Dog", new Spot(0.530f, 0.274f, 50f, 0.62f) }, { "Cat", new Spot(0.299f, 0.168f, 48f, 0.40f) }, { "Rabbit", new Spot(0.156f, 0.113f, 42f, 0.27f) }, { "Duck", new Spot(0.246f, 0.136f, 67f, 0.34f) },
 			{ "Parrot", new Spot(0.238f, 0.055f, 62f, 0.27f) }, { "Raccoon", new Spot(0.233f, 0.155f, 28f, 0.34f) }, { "Penguin", new Spot(0.436f, 0.001f, 85f, 0.46f) }, { "Otter", new Spot(0.168f, 0.203f, 39f, 0.34f) },
-			{ "Tortoise", new Spot(0.161f, 0.216f, 34f, 0.30f, "neck") }, { "Piglet", new Spot(0.245f, 0.159f, 20f, 0.42f) }
+			{ "Tortoise", new Spot(0.161f, 0.216f, 34f, 0.22f, "neck") }, { "Piglet", new Spot(0.245f, 0.159f, 20f, 0.42f) }
 		};
 		/// <summary>Where the skin folds up under the rope in some pose (the throat of one that eats, the side a sleeper's head is turned to) the rope lies that much further out or in, at each
 		/// of its 72 places in half millimetres (k = 0). Measured offline over all poses (the tool runs PetMoves and Measure); a kind that isn't here needs none.</summary>
 		static readonly Dictionary<string, string> Lift = new Dictionary<string, string>
 		{
-			{ "Dog", "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkklmnoooopqrsssrqqpoonmlkkk" },
-			{ "Rabbit", "kkkkkkkkkkkkkkkkkkkkkkjihggfffffghijkkkkkkjihiijklkkkjijkkkjihhhhijkkkkk" },
-			{ "Raccoon", "gggggfeeefffghijkkkkkkkkkkkkkjihgfffffeffffefghhhgfffeededefggggffghhhgf" },
-			{ "Tortoise", "mlkkkkkkkkkkkjihiiihgfeefghijkkkllllmnoppqqponmlkjihiiiijkkjkkkkllmmnnnn" },
-			{ "Piglet", "feeefghijkkkkkkkkkkkkkkkkkkkkkkkkkkkkjihgfefghhhgfeddeeeeddeedeeffeeefgg" }
+			{ "Dog", "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkklmnoooopqrrrqqppooonmlkkk" },
+			{ "Rabbit", "kkkkkkkkkkjihghhhgfghiiihgfghghghijkkkkkkkjihiijklkkkjijjjjjihhhhijkkkkk" },
+			{ "Raccoon", "gggggfeeefffgggfgfffffffffffgghhgffffffffffefghhhgfffeededefggggffggffff" },
+			{ "Otter", "hgfgfggggggghhggghiiiihgggggggggghghijkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkji" },
+			{ "Tortoise", "klkjihgfeefgfedefgffeddeddedcdehijjklmnopppponmlkjjjjiiijkkjkkkkllmmmllk" },
+			{ "Piglet", "feeefghhihgffeefefggfgghhhghhhhgfgfefggfeeefeeedefedeeeeeddeedeeffeeeefg" }
 		};
 		/// <summary>Those that lie with the head on or beside the paws: asleep, their plate has slid round to the free side of the neck.</summary>
 		static readonly HashSet<string> Lying = new HashSet<string> { "Dog", "Cat", "Rabbit", "Raccoon", "Otter", "Piglet" };
@@ -50,7 +51,7 @@ namespace DynamicIslands.Editor
 
 		/// <summary>The ring as sculpted: its middle, its turn (z out of the ring towards the head, y up) and half its width and height, in metres.</summary>
 		public readonly Vector3 Middle; public readonly Quaternion Turned; public readonly float Wide, High, Size;
-		readonly int[] ringJoints; readonly float[] ringWeights; readonly Skin before, beside; readonly int shell = -1; readonly Vector3 rim; sealed class Skin { public Vector3[] At; public int[] Joints; public float[] Weights; }
+		readonly int[] ringJoints; readonly float[] ringWeights; readonly Skin before, beside; readonly int shell = -1, joint; readonly Vector3 lip; sealed class Skin { public Vector3[] At; public int[] Joints; public float[] Weights; }
 
 		PetTagFit(MonsterShape m, Spot s, bool lies, string lift = null)
 		{
@@ -90,7 +91,7 @@ namespace DynamicIslands.Editor
 			}
 			beside = Of(m, pick);
 			// (a neck that is pulled into a shell: the shell's front edge)
-			if (s.Joint == "neck") { shell = Array.IndexOf(m.Joints, "chest"); if (shell < 0) shell = 0; rim = new Vector3(0f, 0f, -1f); for (int i = 0; i < m.Points.Length; i++) { string on = m.Joints[m.Bones[4 * i]]; if ((on == "chest" || on == "hips") && Mathf.Abs(m.Points[i].x) < half * 1.3f && m.Points[i].z > rim.z) rim = m.Points[i]; } rim.x = 0f; }
+			if (s.Joint == "neck") { shell = Array.IndexOf(m.Joints, "chest"); if (shell < 0) shell = 0; joint = Array.IndexOf(m.Joints, "neck"); float ahead = float.MinValue; for (int pass = 0; pass < 2; pass++) for (int i = 0; i < m.Points.Length; i++) { string on = m.Joints[m.Bones[4 * i]]; Vector3 p = m.Points[i]; if (on != "chest" && on != "hips" || Mathf.Abs(p.x) > 0.05f) continue; if (pass == 0) ahead = Mathf.Max(ahead, p.z); else if (p.z > ahead - 0.012f && (lip.z == 0f || p.y < lip.y)) lip = p; } lip = new Vector3(0f, lip.y - 0.004f, lip.z - 0.006f); }
 		}
 		static Skin Of(MonsterShape m, List<int> pick)
 		{
@@ -214,6 +215,15 @@ namespace DynamicIslands.Editor
 		#endregion
 
 		/// <summary>Checks: how the rope lies on the skin now, all round. Metres: the air under it on average and at most, and how deep it cuts in at most.</summary>
+		/// <summary>How far the plate's eye is from the rope (metres, from the rope's own middle line).</summary>
+		public float LoopGap(MonsterRig rig, Vector3 eye) { var l = new Vector3[Round]; for (int i = 0; i < Round; i++) l[i] = Now(rig, i); return (OnRope(l, eye) - eye).magnitude; }
+		/// <summary>The rope's place nearest to a point.</summary>
+		Vector3 OnRope(Vector3[] l, Vector3 p)
+		{
+			float near = float.MaxValue; Vector3 best = p, a = l[Round - 1]; for (int i = 0; i < Round; i++) { Vector3 b = l[i], d = b - a; float t = d.sqrMagnitude < 1e-10f ? 0f : Mathf.Clamp01(Vector3.Dot(p - a, d) / d.sqrMagnitude); Vector3 q = a + d * t; float e = (q - p).sqrMagnitude; if (e < near) { near = e; best = q; } a = b; } return best;
+		}
+		/// <summary>Where a point of the body is as the bones stand now.</summary>
+		public static Vector3 Skinned(MonsterShape m, MonsterRig rig, int i) { Vector3 p = Vector3.zero; for (int j = 0; j < 4; j++) { float w = m.Weights[4 * i + j]; if (w > 0f) p += rig.Point(m.Bones[4 * i + j], m.Points[i]) * w; } return p; }
 		public struct Lie { public float Air, MostAir, Deep, Slope; public int AirAt, DeepAt; }
 		public Lie Measure(MonsterShape m, MonsterRig rig, float[] over72 = null)
 		{
@@ -249,7 +259,7 @@ namespace DynamicIslands.Editor
 		{
 			public Vector3 RingAt, PlateAt; public Quaternion RingTurn = Quaternion.identity, PlateTurn = Quaternion.identity;
 			/// <summary>How far the plate stands out from hanging straight down, degrees.</summary>
-			public float Out; bool begun, blocked; float look, turnTo, turnNow; Vector3[] now; float aside, way = 1f, to = 1f;
+			public float Out, InShell; bool begun, blocked; float look, turnTo, turnNow; Vector3[] now; float aside, way = 1f, to = 1f;
 
 			/// <summary>free: it is held in the air, there is no floor under it; lies: it is asleep.</summary>
 			public void Step(PetTagFit f, MonsterRig rig, float dt, bool free, bool lies)
@@ -279,15 +289,15 @@ namespace DynamicIslands.Editor
 						}
 						turnNow = !begun || aside <= 0.05f ? turnTo : Mathf.Lerp(turnNow, turnTo, 1f - Mathf.Exp(-dt * 5f)); sideways = Facing(front, sideways, turnNow);
 						float need2 = Need(f, rig, ref there, sideways, free); hole += (there - hole) * s; front = (front + (sideways - front) * s).normalized; need += (need2 - need) * s;
-						// (on its way round it goes over the rope, not through the neck)
-						Vector3 bow = hole - mid; bow.y = 0f; hole += bow.normalized * (s * (1f - s) * f.Wide);
 					}
 				}
-				// (the neck pulled in: the plate is not in the shell with it, it lies on the floor before it, or hangs from its edge)
+				// its eye is on the rope, always (on its way round it goes along it)
+				hole = f.OnRope(now, hole);
+				// (the neck pulled in, the ring out of sight in the shell: it hangs out under the shell's lip)
 				if (f.shell >= 0)
 				{
-					Vector3 edge = rig.Point(f.shell, f.rim), ahead = rig.R[f.shell] * Vector3.forward; ahead.y = 0f; ahead = ahead.normalized; float s = Mathf.Clamp01((0.005f - Vector3.Dot(mid - edge, ahead)) / 0.02f); s = s * s * (3f - 2f * s);
-					if (s > 0f) { edge += ahead * (free ? 0.006f : -0.35f * length); if (!free) edge.y = Mathf.Min(edge.y, PlateThick * size * 0.5f + 0.003f); hole += (edge - hole) * s; front = (front + (ahead - front) * s).normalized; need += ((free ? 0f : 90f) - need) * s; }
+					InShell = 0f; float s = Mathf.Clamp01((Vector3.Dot(rig.Bind[f.joint] - rig.Bind[f.shell], Vector3.forward) - Vector3.Dot(Quaternion.Inverse(rig.R[f.shell]) * (rig.P[f.joint] - rig.P[f.shell]), Vector3.forward) - 0.012f) / 0.03f); s = s * s * (3f - 2f * s);
+					if (s > 0f) { InShell = s; Vector3 ahead = rig.R[f.shell] * Vector3.forward, eye = rig.Point(f.shell, f.lip); ahead.y = 0f; ahead = ahead.normalized; float need2 = Need(f, rig, ref eye, ahead, free); hole += (eye - hole) * s; front = (front + (ahead - front) * s).normalized; need += (need2 - need) * s; }
 				}
 				need = Mathf.Min(need, 90f); Out = !begun ? need : Mathf.Lerp(Out, need, 1f - Mathf.Exp(-dt * (need > Out ? 22f : 7f))); begun = true; PlateAt = hole; PlateTurn = Quaternion.LookRotation(front, Vector3.up) * Quaternion.Euler(-Out, 0f, 0f);
 			}

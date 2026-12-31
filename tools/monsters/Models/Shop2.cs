@@ -45,7 +45,7 @@ public static partial class Models {
     foreach (float x in new[] { -1f, 1f }) foreach (float z in new[] { -1f, 1f }) ro.Add(new Torus(v(x * .075f, .066f, z * .075f), Eul(0, 0, 0), .0125f, .0080f));
     // feet of cork; the pieces, one of each on every square: the game shows those that are there (ThreeBlock)
     var co = Bit(m, "cork", "root", .0085f, 420, new Paint(0xb98a56, 0xd2a870, .06f, 0, 8) { Pattern = (p, n, c) => Mix(c, Hex(0x6e4a2a), .8f * Smooth(.25f, .42f, Noise(p * 42))) }); foreach (float x in new[] { -1f, 1f }) foreach (float z in new[] { -1f, 1f }) co.Add(new Cyl(v(x * .215f, -.016f, z * .215f), v(x * .215f, .012f, z * .215f), .034f, .004f));
-    var turn = new[] { 10f, 47, -20, 33, 5, 60, -40, 22, -8 }; for (int i = 0; i < 9; i++) { V c = ThSquare(i); m.Bone("star" + i, "root", c); m.Bone("shell" + i, "root", c); ThStar(m, "star" + i, c, turn[i]); ThShell(m, "shell" + i, c, turn[8 - i] * .7f, .70f); }
+    var turn = new[] { 10f, 47, -20, 33, 5, 60, -40, 22, -8 }; for (int i = 0; i < 9; i++) { V c = ThSquare(i); m.Bone("star" + i, "root", c); m.Bone("shell" + i, "root", c); ThStar(m, "star" + i, c - v(0, .009f, 0), turn[i]); ThShell(m, "shell" + i, c - v(0, .011f, 0), turn[8 - i] * .7f, .70f); }
     return m; }
   /// <summary>The pieces by themselves, only for their pictures in the game's window (icon ShopThreeStar ShopThreeShell).</summary>
   public static Model ShopThreeStar() { var m = Trophy("ShopThreeStar"); ThStar(m, "root", v(0, .020f, 0), 0); return m; }

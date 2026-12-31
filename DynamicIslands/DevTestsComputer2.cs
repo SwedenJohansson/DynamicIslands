@@ -14,11 +14,35 @@ namespace DynamicIslands
 	{
 		static readonly System.Random ocChance = new System.Random(5);
 		/// <summary>Milliseconds a frame while this runs, and that it is little.</summary>
-		/// <summary>What the computer costs meanwhile: under most ms in the middle, and no frame over 15 (one may be, when the PC itself was busy: seen on Raft's frame beside it).</summary>
+		[System.Runtime.InteropServices.DllImport("kernel32.dll")] static extern IntPtr GetCurrentThread();
+		[System.Runtime.InteropServices.DllImport("kernel32.dll")] static extern bool QueryThreadCycleTime(IntPtr thread, out ulong cycles);
+		static double ocCycles;
+		/// <summary>Processor time this thread itself has had, ms: time in which the PC did something else isn't in it.</summary>
+		static double OcOwn() { ulong c; return QueryThreadCycleTime(GetCurrentThread(), out c) ? c / ocCycles : 0; }
+		static void OcClockwork()
+		{
+			if (ocCycles <= 0) for (int i = 0; i < 5; i++) { ulong a, b; var w = System.Diagnostics.Stopwatch.StartNew(); QueryThreadCycleTime(GetCurrentThread(), out a); while (w.Elapsed.TotalMilliseconds < 6) { } QueryThreadCycleTime(GetCurrentThread(), out b); ocCycles = Math.Max(ocCycles, (b - a) / w.Elapsed.TotalMilliseconds); }
+			if (ocCycles <= 0) ocCycles = 1; OldComputerWindow.Cpu = OcOwn;
+		}
+		/// <summary>
+		/// What the computer costs meanwhile, judged by its own processor time (stalls of a PC that is busy with other Rafts aren't in that): the middle value at most this many ms, 95% of the frames at most twice that,
+		/// and no frame over 15 but one in which garbage was collected (all of Raft's; the computer itself makes 1 to 5 kB a frame). The mean is said, not judged.
+		/// </summary>
 		static IEnumerator OcCost(string what, float seconds, Action each = null, float most = 2f)
 		{
-			var l = new List<float>(); yield return null; float until = Time.realtimeSinceStartup + seconds; while (Time.realtimeSinceStartup < until) { if (each != null) each(); yield return null; l.Add(OldComputerWindow.LastMs); } if (l.Count < 5) { OcCheck(false, what + ": only " + l.Count + " frames"); yield break; }
-			float sum = l.Sum(); l.Sort(); int slow = l.Count(x => x > 15f); string says = what + ": " + (sum / l.Count).ToString("F2") + " ms a frame, half of them under " + l[l.Count / 2].ToString("F2") + ", 95% under " + l[l.Count * 95 / 100].ToString("F2") + ", at most " + l[l.Count - 1].ToString("F1") + " (" + l.Count + " frames)"; OcCheck(l[l.Count / 2] <= most && l[l.Count * 95 / 100] <= most * 2f && slow <= 1, says);
+			OcClockwork(); var l = new List<float>(); var own = new List<float>(); float worst = 0f, longest = 0f; string of = "", longOf = ""; int gcs = 0, slow = 0; yield return null; float until = Time.realtimeSinceStartup + seconds;
+			while (Time.realtimeSinceStartup < until)
+			{
+				if (each != null) each(); int g = GC.CollectionCount(0); yield return null; bool gc = GC.CollectionCount(0) != g; if (gc) gcs++; float ms = OldComputerWindow.LastMs, mine = OldComputerWindow.LastOwn; l.Add(ms); own.Add(mine); if (mine > 15f && !gc) slow++;
+				string parts = " (asked " + OldComputerWindow.PartAsked.ToString("F1") + ", drawn " + OldComputerWindow.PartDrawn.ToString("F1") + ", shown " + ms.ToString("F1") + (gc ? ", garbage collected" : "") + ")"; if (mine > worst) { worst = mine; of = parts; } if (ms > longest) { longest = ms; longOf = ", own " + mine.ToString("F1") + parts; }
+			}
+			if (l.Count < 5) { OcCheck(false, what + ": only " + l.Count + " frames"); yield break; } float mean = l.Sum() / l.Count; l.Sort(); own.Sort(); float mid = own[own.Count / 2], most95 = own[own.Count * 95 / 100];
+			OcCheck(mid <= most && most95 <= most * 2f && slow == 0, what + ": own processor time, judged: middle " + mid.ToString("F2") + " ms, 95% under " + most95.ToString("F2") + ", worst " + worst.ToString("F1") + of + ", " + slow + " frames over 15; by the clock, not judged: middle " + l[l.Count / 2].ToString("F2") + ", 95% " + l[l.Count * 95 / 100].ToString("F2") + ", mean " + mean.ToString("F2") + ", worst " + longest.ToString("F1") + longOf + "; " + l.Count + " frames, garbage in " + gcs);
+		}
+		/// <summary>The first look at a program: opening it and its first picture, in own processor time.</summary>
+		static IEnumerator OcFirst(PcOs os, string k, List<KeyValuePair<float, string>> all)
+		{
+			OcClockwork(); int g = GC.CollectionCount(0); double t = OcOwn(); PcWindow w = os.Open(k); float open = (float)(OcOwn() - t); yield return null; if (w == null || w.Closed) OcCheck(false, "opens " + k); bool gc = GC.CollectionCount(0) != g; all.Add(new KeyValuePair<float, string>(gc ? 0f : Mathf.Max(open, OldComputerWindow.LastOwn), k + " " + open.ToString("F1") + "+" + OldComputerWindow.LastOwn.ToString("F1") + (gc ? " (garbage collected)" : "")));
 		}
 		static string OcMe { get { return PcData.Name(PrivateStorage.NameOf(OldComputers.Me)); } }
 		static void OcShoot(PcSea s, int cell) { OcIn(s.Os, s, 242 + cell % 10 * 18 + 9, 48 + cell / 10 * 18 + 9); }

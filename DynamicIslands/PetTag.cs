@@ -139,6 +139,8 @@ namespace DynamicIslands.Editor
 		/// <summary>How the ring lies on the fur as the animal holds itself now (metres, in the animal's own full size); for the tests, it looks at the whole body.</summary>
 		internal PetTagFit.Lie Lies() { return fit.Measure(shape, body.Moves.Rig); }
 
+		/// <summary>From the plate's eye to the ring (metres, own size). Less than 0: the ring is in the shell, out of sight.</summary>
+		internal float Loop { get { return hang.InShell > 0f ? -1f : fit.LoopGap(body.Moves.Rig, hang.PlateAt); } }
 		internal float PlateLow { get { return (hang.PlateAt.y - PetTagFit.PlateLong * fit.Size * Mathf.Cos(hang.Out * Mathf.Deg2Rad)) * body.Scale; } }
 		internal string Written { get { return text != null ? text.text : null; } }
 		internal string InTheAir { get { return over != null && over.activeSelf && letters != null ? letters.text : null; } }

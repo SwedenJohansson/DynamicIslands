@@ -1068,6 +1068,7 @@ The editor scene and the gizmo shaders come from a separate Unity 2021.3.45 proj
 | `DevTestsPuzzleGame.cs` | `CIPuzzle`, `CIPuzzleLoaded`, `CIPuzzleMp` |
 | `PetWorld.cs` | Their life, the host's: hunger, trays, young, what they lay down, deaths, the lines in the world's save, message kind 43 (`Pets`) |
 | `PetBrain.cs` | Where one walks: `PetFloor` (is there floor for it here, at its height, in the raft's own space) and `PetBrain` (strolls, ways to food and to bed, falls, flees, sleeps) |
+| `PetRoom.cs` | Has a whole animal room where it wants to sit, lie, stand or eat: its outline per kind and pose, against everything on the raft and the rails of grass plots. |
 | `PetBody.cs` | One on every machine: carried unseen by Raft's clucker (net, carrying, name and save are Raft's), own model, hunger sign |
 | `PetTag.cs`, `PetTagFit.cs` | Raft's name tag on them: the names made safe (`PetNames`), its ring and plate taken apart, the name over the one looked at; where ring and plate sit on each kind and how the plate hangs in every pose |
 | `PetThing.cs`, `PetSkills.cs` | The trays, the baskets and what lies there to pick up; the cat and the gulls, the parrot and the shark, the dog that barks |

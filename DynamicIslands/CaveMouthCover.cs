@@ -806,7 +806,10 @@ namespace DynamicIslands.Editor
 				if (tris.Count == 0) { done(0); yield break; }
 				var mesh = new Mesh { name = Name };
 				if (verts.Count > 65000) mesh.indexFormat = IndexFormat.UInt32;
-				mesh.SetVertices(verts); mesh.SetNormals(norms); mesh.SetUVs(0, uvs); mesh.SetTriangles(tris, 0);
+				Vector4[] lie = null;
+				Task tangents = Task.Run(() => lie = NetTangents.Of(verts, norms, uvs, tris));
+				while (Wait(tangents, later)) yield return null;
+				mesh.SetVertices(verts); mesh.SetNormals(norms); mesh.SetTangents(lie); mesh.SetUVs(0, uvs); mesh.SetTriangles(tris, 0);
 				mesh.RecalculateBounds();
 				Doing = "the collider";
 				int baked = mesh.GetInstanceID();

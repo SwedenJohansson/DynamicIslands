@@ -54,7 +54,7 @@ namespace DynamicIslands
 		static IEnumerator PzRoutine(string[] args)
 		{
 			bool pics = !args.Contains("nopics"); string[] some = args.Where(a => a != "nopics").ToArray(); Func<string, bool> part = p => some.Length == 0 && !p.StartsWith("keep", StringComparison.Ordinal) || some.Contains(p); var got = new OldComputer[1]; var deck = new Vector3[1]; yield return PzReady(1, got, deck); OldComputer pc = got[0]; if (pc == null) yield break;
-			if (part("levels") || part("solve")) yield return PzLevelsTest(pc, pics, part("levels"), part("solve")); if (part("save")) yield return PzSaveTest(pc); if (part("reward")) yield return PzRewardTest(pc, deck[0], pics); if (part("skies")) yield return PzSkiesTest(pc, pics);
+			if (part("levels") || part("solve")) yield return PzLevelsTest(pc, pics, part("levels"), part("solve")); if (part("save")) yield return PzSaveTest(pc); if (part("reward")) { bool sharp = pics && GfxShotBegin(); /* the models are read here for the first time: with the low graphics on they would stay at an eighth of their pictures */ yield return PzRewardTest(pc, deck[0], pics); GfxShotEnd(sharp); } if (part("skies")) yield return PzSkiesTest(pc, pics);
 			if (part("keep")) { PzWorld.Put(PzMade(9), "", ""); PzHand h = PzSit(pc); PzLeave(h); PzLog("Left in the middle of lock 10. Now CISave, CILoadWorld, CIPuzzleLoaded"); yield break; }
 			if (part("keepchest")) { yield return PzOpenChest(pc); if (PzWorld.Lying(0) != null) PickupObjectManager.RemovePickupItemNetwork(PzWorld.Lying(0), RAPI.GetLocalPlayer().steamID); yield return new WaitForSeconds(1f); PzCheck(PzWorld.KeepState == "10", "one taken, one left lying"); PzLog("Now CISave, CILoadWorld, CIPuzzleLoaded"); yield break; }
 			if (OldComputerWindow.IsOpen) OldComputerWindow.Close(); PzWorld.Put("", "", ""); PzClear();
@@ -123,7 +123,7 @@ namespace DynamicIslands
 				string when = hour < 20f ? "day" : "night"; AzureSkyHour(hour); yield return new WaitForSeconds(2f);
 				for (int i = 0; i < put.Count; i++)
 				{
-					Transform t = put[i].transform; float foot, high, far = 1.05f; if (!PzFoot(t, out foot, out high)) { PzCheck(false, "keepsake " + (i + 1) + " has a model"); continue; }
+					Transform t = put[i].transform; float foot, high, far = i == 0 ? 1.15f : 1.45f; if (!PzFoot(t, out foot, out high)) { PzCheck(false, "keepsake " + (i + 1) + " has a model"); continue; }
 					if (hour < 20f) PzCheck(Mathf.Abs(foot) < .02f, "keepsake " + (i + 1) + " stands on the floor (" + foot.ToString("0.000") + "), " + high.ToString("0.00") + " high");
 					// (the raft moves: where it is, asked again for every picture)
 					Vector3 mid = t.position + Vector3.up * high * .5f; yield return CameraShot(mid + (t.forward + t.right * .45f + Vector3.up * .45f).normalized * far, mid, "puzzle_keep" + (i + 1) + "_" + when);

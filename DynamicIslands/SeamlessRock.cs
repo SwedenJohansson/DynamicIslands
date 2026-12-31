@@ -26,10 +26,13 @@ namespace DynamicIslands.Editor
 		internal static int Count;
 		internal static float WorstBefore, WorstAfter;
 
+		/// <summary>Tests: Raft's own rock as it is (to compare).</summary>
+		internal static bool AsRafts;
+
 		/// <summary>The look to wear for a rock of this look (shared by all caves that ask).</summary>
 		public static Material For(Material rock)
 		{
-			if (rock == null || DynamicIslands.instance == null || !SystemInfo.supportsAsyncGPUReadback) return rock;
+			if (AsRafts || rock == null || DynamicIslands.instance == null || !SystemInfo.supportsAsyncGPUReadback) return rock;
 			Made m;
 			// (made at a lower texture quality than now: made anew)
 			if (made.TryGetValue(rock, out m) && m.Own != null)

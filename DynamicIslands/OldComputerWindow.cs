@@ -95,11 +95,14 @@ namespace DynamicIslands.Editor
 		static readonly KeyCode[] controls = { KeyCode.Z, KeyCode.Y, KeyCode.S, KeyCode.O, KeyCode.N, KeyCode.C, KeyCode.X, KeyCode.V, KeyCode.A }; static readonly PcKey[] controlMeans = { PcKey.Undo, PcKey.Redo, PcKey.Save, PcKey.Open, PcKey.New, PcKey.Copy, PcKey.Cut, PcKey.Paste, PcKey.All };
 		KeyCode? held; float again; readonly bool[] down = new bool[3]; readonly System.Diagnostics.Stopwatch watch = new System.Diagnostics.Stopwatch();
 
+		/// <summary>Tests: this thread's own processor time in ms (Cpu, set by them) in the last frame, and when in it the questions to the world and the drawing were done.</summary>
+		internal static Func<double> Cpu; internal static float LastOwn, PartAsked, PartDrawn;
+
 		void Update()
 		{
 			string why = Torn(); if (why != null) { Close(); return; } bool early = Time.unscaledTime - openedAt < .2f; if (EscKey.Down(this) && !early) { if (!os.Escape()) { Close(); return; } }
-			if (Screen.width != wideThen || Screen.height != highThen) Lay(); watch.Reset(); watch.Start(); try { if (!TestHands && !early) Hands(); if (!IsOpen) return; LearnMore(); Show(os.Tick(Time.unscaledDeltaTime)); } catch (Exception e) { Debug.LogError("[CUSTOM ISLANDS] [computer] " + e); os = null; seat.Offs++; Close(false); }
-			LastMs = (float)watch.Elapsed.TotalMilliseconds;
+			if (Screen.width != wideThen || Screen.height != highThen) Lay(); watch.Reset(); watch.Start(); double cpu = Cpu != null ? Cpu() : 0; PartAsked = PartDrawn = 0f; try { if (!TestHands && !early) Hands(); if (!IsOpen) return; LearnMore(); PartAsked = (float)watch.Elapsed.TotalMilliseconds; bool changed = os.Tick(Time.unscaledDeltaTime); PartDrawn = (float)watch.Elapsed.TotalMilliseconds; Show(changed); } catch (Exception e) { Debug.LogError("[CUSTOM ISLANDS] [computer] " + e); os = null; seat.Offs++; Close(false); }
+			LastMs = (float)watch.Elapsed.TotalMilliseconds; if (Cpu != null) LastOwn = (float)(Cpu() - cpu);
 		}
 		/// <summary>The dot under the mouse, and whether it is over the glass.</summary>
 		Vector2Int Dot(Vector3 m) { over = place.Contains(new Vector2(m.x, m.y)); return new Vector2Int(Mathf.Clamp((int)((m.x - place.x) / scale), 0, PcOs.W - 1), Mathf.Clamp((int)((place.yMax - m.y) / scale), 0, PcOs.H - 1)); }
@@ -127,7 +130,8 @@ namespace DynamicIslands.Editor
 
 		#region What the computer asks of the world
 
-		string IPcHost.Clock { get { float h = GapBehaviours.Hour; if (h < 0f) h = 12f; int m = (int)(h * 60f) % 1440; return (m / 60).ToString("00") + ":" + (m % 60).ToString("00"); } }
+		static int minute = -1; static string minuteSays;
+		string IPcHost.Clock { get { float h = GapBehaviours.Hour; if (h < 0f) h = 12f; int m = (int)(h * 60f) % 1440; if (m != minute) { minute = m; minuteSays = (m / 60).ToString("00") + ":" + (m % 60).ToString("00"); } return minuteSays; } }
 		string IPcHost.Player { get { return PcData.Name(PrivateStorage.NameOf(OldComputers.Me)); } }
 		void IPcHost.Sound(PcSound s) { if (os != null) OldComputerSound.Play(s, os.Data.Set); else if (seat != null) OldComputerSound.Play(s, seat.Data.Set); }
 		void IPcHost.Changed(string part) { if (seat != null) OldComputers.Changed(seat, part); }

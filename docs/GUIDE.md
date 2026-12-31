@@ -1830,7 +1830,7 @@ a tortoise and a piglet. On an island they are wild and harmless.
    | **Perch** | parrot | 4 planks, 2 rope, 2 nails |
 
    An animal that slept in its bed is **well rested** the next day: it gets hungry later, brings its things sooner and the young grow faster,
-   about a quarter each, and a dog or tortoise helps you a quarter more. Without a bed it sleeps on the floor and misses only that.
+   about a quarter each, and a dog or tortoise helps you a quarter more. Without a bed it sleeps on the floor and misses only that. It settles only where its whole body has room, so leave it some free floor.
 5. **Give it a name.** A tame animal wears Raft's own name tag round its neck, empty at first. Pick the animal up and press the key Raft shows for
    renaming (**R**, unless you have changed it), as with a clucker, goat or llama; write up to ten letters and press Enter. The name stands on the tag, over the animal when you look
    at it, and in the messages ("Rex the dog is hungry"). Every player can name them and sees the names, and they are saved with the world.

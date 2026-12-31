@@ -1335,6 +1335,9 @@ namespace DynamicIslands
 			return count;
 		}
 
+		[ConsoleCommand(name: "CISeamless", docs: "Dev: the cave hills' rock without lines (SeamlessRock) on or off, for the islands that come from now on: CISeamless off|on")]
+		public static void SeamlessCommand(string[] args) { SeamlessRock.AsRafts = args != null && args.Contains("off"); Log("  rock without lines: " + (SeamlessRock.AsRafts ? "off" : "on")); }
+
 		[ConsoleCommand(name: "CIDenHoles", docs: "Dev, in a world: every loaded lone den's mouth looked at straight on and from 35 degrees to both sides, 0.25 m apart: no look may go into the hill beside or over the arch (CaveMouthCover lays rock there). Says how many did before the cover.")]
 		public static void DenHolesCommand(string[] args)
 		{

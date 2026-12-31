@@ -11,7 +11,7 @@ public static partial class Models {
   // ---- the book-keeper in brass, with cap, spectacles, a key and a lock
   public static Model KeepOne() {
     var m = Trophy("KeepOne"); m.Bone("body", "root", v(0, .22f, 0)); m.Bone("arm", "body", v(.110f, .250f, .040f)); m.Bone("key", "arm", v(.235f, .455f, .075f));
-    Paint hole = new Paint(0x18120c, 0x2a2018, .2f), brass = new Paint(0xb67c26, 0xe9b650, .66f, .40f, 5) { Pattern = (p, n, c) => { c = Mix(c, Hex(0x4f8a76), .60f * Smooth(.14f, .42f, Fbm(p * 8 + v(3, 1, 8), 3)) * Smooth(.6f, -.3f, n.Y)); return Mix(c, Hex(0xffedb0), .28f * Smooth(.3f, .85f, n.Y)); } };
+    Paint hole = new Paint(0x18120c, 0x2a2018, .2f), brass = new Paint(0xbe7c22, 0xf0b64a, .66f, .30f, 5) { GlowAt = (p, n) => .24f, Pattern = (p, n, c) => { c = Mix(c, Hex(0x4f8a76), .38f * Smooth(.14f, .42f, Fbm(p * 8 + v(3, 1, 8), 3)) * Smooth(.6f, -.3f, n.Y)); return Mix(c, Hex(0xffedb0), .28f * Smooth(.3f, .85f, n.Y)); } };
     // the stand: turned wood, a brass plate in front
     var ft = Bit(m, "foot", "root", .0088f, 900, DarkWood(v(1, 0, 0)), .004f); ft.Turned(V.Zero, Q.Identity, Poly.Of(0, 0, .262f, 0, .268f, .014f, .258f, .030f, .236f, .038f, .230f, .052f, .240f, .064f, .234f, .080f, .215f, .086f, 0, .086f));
     var pl = Bit(m, "plate", "root", .0052f, 420, Brass(), .001f); pl.Block(v(0, .046f, .241f), v(.075f, .0165f, .006f), Eul(-4, 0, 0), .003f); pl.With(hole); foreach (float x in new[] { -.050f, -.030f, -.012f, .010f, .028f, .050f }) pl.Block(v(x, .046f, .2475f), v(.006f, .0055f, .0012f), Eul(-4, 0, 0), .001f);

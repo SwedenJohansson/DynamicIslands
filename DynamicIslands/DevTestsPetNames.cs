@@ -175,15 +175,15 @@ namespace DynamicIslands
 		static int ptLoose;
 
 		/// <summary>How a ring may lie (metres): air all round, air at any one place, how deep in the fur.</summary>
-		const float RingAir = 0.005f, RingMostAir = 0.010f, RingDeep = 0.006f;
+		const float RingAir = 0.005f, RingMostAir = 0.010f, RingDeep = 0.006f, RingLoop = 0.005f;
 
 		/// <summary>The worst of two looks at a ring.</summary>
 		static PetTagFit.Lie PtWorse(PetTagFit.Lie a, PetTagFit.Lie b) { if (b.MostAir > a.MostAir) { a.MostAir = b.MostAir; a.AirAt = b.AirAt; } if (b.Deep > a.Deep) { a.Deep = b.Deep; a.DeepAt = b.DeepAt; } a.Air = Mathf.Max(a.Air, b.Air); return a; }
 
 		static void PtRing(PetBody b, string what, PetTagFit.Lie l)
 		{
-			bool good = l.Air <= RingAir && l.MostAir <= RingMostAir && l.Deep <= RingDeep; if (!good) ptLoose++;
-			Log("  " + (good ? "ok" : "WRONG") + ": the ring of " + b.Called + " (" + b.Kind.Label + "), " + what + ": air " + (l.Air * 1000f).ToString("F1") + " mm, at most " + (l.MostAir * 1000f).ToString("F1") + " (" + l.AirAt * 5 + " deg), in the fur " + (l.Deep * 1000f).ToString("F1") + " (" + l.DeepAt * 5 + " deg); the plate " + b.Tag.Out.ToString("F0") + " degrees from straight down");
+			float loop = b.Tag.Loop; bool good = l.Air <= RingAir && l.MostAir <= RingMostAir && l.Deep <= RingDeep && loop <= RingLoop; if (!good) ptLoose++;
+			Log("  " + (good ? "ok" : "WRONG") + ": the ring of " + b.Called + " (" + b.Kind.Label + "), " + what + ": air " + (l.Air * 1000f).ToString("F1") + " mm, at most " + (l.MostAir * 1000f).ToString("F1") + " (" + l.AirAt * 5 + " deg), in the fur " + (l.Deep * 1000f).ToString("F1") + " (" + l.DeepAt * 5 + " deg); the plate " + b.Tag.Out.ToString("F0") + " degrees from straight down, " + (loop < 0f ? "under the shell's edge (the ring is in the shell)" : "its eye " + (loop * 1000f).ToString("F1") + " mm from the ring"));
 		}
 
 		/// <summary>The rings of those that walk of themselves, for a while (one animal a frame).</summary>
@@ -199,15 +199,28 @@ namespace DynamicIslands
 			foreach (var w in worst) if (w.Key != null) PtRing(w.Key, "walking (" + looks[w.Key] + " looks)", w.Value); Log("  seen walking: " + worst.Count + " of " + PtAll.Count);
 		}
 
+		/// <summary>Where a camera sees it with nothing in between: as near to that side as there is.</summary>
+		static Vector3 PtFreeSide(PetBody b, Vector3 at, Vector3 face, float away, float up)
+		{
+			Vector3 first = at + face * away + Vector3.up * up; foreach (float turn in new[] { 0f, -70f, -35f, 25f, -95f, 50f, 75f }) for (int high = 0; high < 2; high++)
+			{
+				Vector3 from = at + Quaternion.Euler(0f, turn, 0f) * face * away * (high == 0 ? 1f : 0.8f) + Vector3.up * (high == 0 ? up : up + away * 0.6f), way = at - from; bool free = true;
+				foreach (Collider c in Physics.OverlapSphere(from, 0.15f, ~0, QueryTriggerInteraction.Ignore)) if (c.GetComponentInParent<PetBody>() != b) free = false;
+				if (free) foreach (RaycastHit h in Physics.SphereCastAll(from, 0.07f, way.normalized, Mathf.Max(0.01f, way.magnitude - 0.15f), ~0, QueryTriggerInteraction.Ignore)) if (h.collider.GetComponentInParent<PetBody>() != b) free = false; if (free) return from;
+			}
+			return first;
+		}
+
 		static IEnumerator PtNamePics(string what, PetMood? mood)
 		{
 			foreach (PetBody b in PtAll)
 			{
 				// (a movement is looked at several times on its way, the worst counts)
-				var lies = new PetTagFit.Lie(); float next = mood.HasValue ? 0.7f : 0f; PetNames.LookedForTest = b;
+				var lies = new PetTagFit.Lie(); float next = mood.HasValue ? 0.7f : 0f; PetNames.LookedForTest = b; bool rests = mood == PetMood.Stand || mood == PetMood.Sit || mood == PetMood.Sleep || mood == PetMood.Eat; if (rests && b != null && b.Brain != null) b.Brain.PlaceForTest(mood.Value);
 				for (float t = 0f; t < (mood.HasValue ? 1.6f : 0.1f); t += Time.deltaTime) { if (b != null && mood.HasValue) { b.MoodForTest = mood; } if (b != null && b.Tag != null && t >= next) { next = t + 0.17f; lies = PtWorse(lies, b.Tag.Lies()); } yield return null; }
-				if (b != null && b.Tag != null) PtRing(b, what, PtWorse(lies, b.Tag.Lies())); if (b == null || b.Holder == null) continue; float? hour = GapBehaviours.TestHour; AzureSkyHour(11f); yield return new WaitForEndOfFrame(); if (b == null) continue;
-				float big = Mathf.Max(b.Kind.Length * 0.8f, b.Kind.Height) * b.Scale; Vector3 face = b.Tag.PlateFace; face.y = 0f; if (face.sqrMagnitude < 0.05f) face = b.Holder.forward; face = (face.normalized + Vector3.Cross(Vector3.up, face.normalized) * 0.7f).normalized; Vector3 at = b.Tag.PlateMiddle + Vector3.up * big * 0.12f; PtShot("name_" + what + "_" + b.Kind.Name, at + face * (big * 1.25f + 0.28f) + Vector3.up * (big * 0.45f + 0.05f), at, 45f); if (mood.HasValue) b.MoodForTest = null; GapBehaviours.TestHour = hour;
+				if (b != null && b.Tag != null) PtRing(b, what, PtWorse(lies, b.Tag.Lies())); if (b == null || b.Holder == null) continue; if (rests) { string thing; float deep = PetRoom.Deep(b, out thing); if (deep > PtDeep) { ptLoose++; Log("  WRONG: " + b.Called + " (" + b.Kind.Label + "), " + what + ": " + (deep * 100f).ToString("F1") + " cm in " + thing); } }
+				float? hour = GapBehaviours.TestHour; AzureSkyHour(11f); yield return new WaitForEndOfFrame(); if (b == null) continue;
+				float big = Mathf.Max(b.Kind.Length * 0.8f, b.Kind.Height) * b.Scale; Vector3 face = b.Tag.PlateFace; face.y = 0f; if (face.sqrMagnitude < 0.05f) face = b.Holder.forward; face = (face.normalized + Vector3.Cross(Vector3.up, face.normalized) * 0.7f).normalized; Vector3 at = b.Tag.PlateMiddle + Vector3.up * big * 0.12f; PtShot("name_" + what + "_" + b.Kind.Name, PtFreeSide(b, at, face, big * 1.25f + 0.28f, big * 0.45f + 0.05f), at, 45f); if (mood.HasValue) b.MoodForTest = null; GapBehaviours.TestHour = hour;
 			}
 			PetNames.LookedForTest = null;
 		}
@@ -227,6 +240,47 @@ namespace DynamicIslands
 			carry.OnStartCarry(me); for (float t = 0f; t < 10f && !dog.Carried; t += Time.deltaTime) yield return null; yield return new WaitForSeconds(0.7f); bool up = dog.Carried; string live = null; yield return PtWrite(carry.nameTagWriter, name, x => live = x); yield return new WaitForSeconds(2f); string after = null; yield return PtWrite(carry.nameTagWriter, "Nobody", x => after = x, "cancel"); yield return new WaitForSeconds(2f); Check(ref ok, after == "Nobody" && dog.Name == PetNames.Clean(name) && !carry.nameTagWriter.GetIsBeingEdited(), "  another name written, then cancelled: \"" + after + "\", it is still " + dog.Called); carry.OnStopCarry(me, false); for (float t = 0f; t < 10f && dog.Carried; t += Time.deltaTime) yield return null; yield return new WaitForSeconds(2f);
 			Check(ref ok, up && live == PetNames.Clean(name) && dog.Name == PetNames.Clean(name), "  picked up " + up + ", wrote \"" + name + "\": " + dog.Called); PetNames.LookedForTest = dog; yield return new WaitForSeconds(0.3f); yield return new WaitForEndOfFrame(); PtLook("name_guest_Dog", dog); PetNames.LookedForTest = null; Log((ok ? "PASS" : "FAIL") + ": pets names guest");
 		}
+
+		#region Room for the whole body
+
+		/// <summary>How far a part of a resting animal may be in another thing (metres).</summary>
+		const float PtDeep = 0.02f;
+
+		static bool PtRoomLook(PetBody b, string when, Dictionary<string, int> seen)
+		{
+			string thing; float deep = PetRoom.Deep(b, out thing); string pose = b.Mood.ToString(); int n; seen.TryGetValue(pose, out n); seen[pose] = n + 1; if (deep <= PtDeep) return true;
+			Log("  WRONG: " + PtSay(b) + ", turned " + b.Brain.Turned.ToString("F0") + ", " + when + ": " + (deep * 100f).ToString("F1") + " cm in " + thing + (b.Brain.Cramped ? " (it found no room)" : "")); return false;
+		}
+
+		/// <summary>All ten are set down again and again close to plots, trays, beds and posts, turned anyhow; then they sit, lie down or stand, and nothing of them may be in a thing. "look": only as they are now (also after loading, and for one who joined).</summary>
+		static IEnumerator PtRoom(bool look)
+		{
+			var seen = new Dictionary<string, int>(); int wrong = 0;
+			if (look) { for (float t = 0f; t < 30f && PtAll.Any(b => b.Skin == null); t += Time.deltaTime) yield return null; yield return new WaitForSeconds(5f); foreach (PetBody b in PtAll) if (b.Mood != PetMood.Held) { if (!PtRoomLook(b, "now", seen)) wrong++; yield return null; } Log((wrong == 0 && seen.Count > 0 ? "PASS" : "FAIL") + ": pets room look, " + PtAll.Count + " animals, " + wrong + " in something"); yield break; }
+			if (!Raft_Network.IsHost) { Fail("pets room: only the host's (or CIPets room look)"); yield break; }
+			foreach (PetKind k in PetKinds.All) if (k.Made && !PtAll.Any(b => b.Kind == k)) { PtPut(k, 0, k.Index); yield return null; }
+			if (PetThing.Beds.Count(t => t != null && t.Placed) == 0) { PtBed(PetBedKind.Cushion, 0.3f, -1.2f, 0f); PtBed(PetBedKind.Straw, 2f, -1.2f, 30f); PtBed(PetBedKind.Perch, 3.5f, -1.2f, 0f); }
+			yield return new WaitForSeconds(4f); PetFloor.Clear(); Transform pivot = PetBody.Pivot; var near = new List<Vector3>(); float at0;
+			foreach (Cropplot c in PlantManager.allCropplots) if (c != null && c.transform.IsChildOf(pivot)) for (int i = 0; i < 2; i++) near.Add(pivot.InverseTransformPoint(c.transform.position)); foreach (PetThing t in PetThing.Trays.Concat(PetThing.Beds)) if (t != null && t.Placed && t.Floor.y < 0.5f) near.Add(t.Floor);
+			foreach (Block b in BlockCreator.GetPlacedBlocks()) if (b != null && b.buildableItem != null && b.transform.localPosition.y < 0.5f && (b.buildableItem.UniqueName.StartsWith("Block_Pillar", StringComparison.Ordinal) || b.buildableItem.UniqueName == "Block_Stair")) near.Add(pivot.InverseTransformPoint(b.transform.position));
+			Log("  " + PetRoom.Rails().Count + " rails of plots, " + near.Count + " things to be near"); if (near.Count == 0 || PetRoom.Rails().Count == 0) { Fail("pets room: needs CIPets raft"); yield break; }
+			bool fed = PetWorld.StayFedForTest; PetWorld.StayFedForTest = true; var rnd = new System.Random(5); Func<float, float, float> any = (a, b) => a + (float)rnd.NextDouble() * (b - a); int downs = 0, late = 0; float ms = 0f, most = 0f;
+			for (int round = 0; round < 9; round++)
+			{
+				List<PetBody> all = PtAll; foreach (PetBody b in all) for (int i = 0; i < 30; i++) { Vector3 p = near[rnd.Next(near.Count)] + Quaternion.Euler(0f, any(0f, 360f), 0f) * Vector3.forward * any(0.1f, 1.1f); p.y += 0.05f; if (!PetFloor.Under(p, 0.4f, 0.3f, out at0) || b.Brain.InBed != null && i < 29) { if (b.Brain.InBed == null) continue; } var w = System.Diagnostics.Stopwatch.StartNew(); bool put = b.Brain.PutForTest(p, any(0f, 360f)); float took = (float)w.Elapsed.TotalMilliseconds; if (!put) continue; ms += took; most = Mathf.Max(most, took); downs++; break; }
+				yield return new WaitForSeconds(0.5f); foreach (PetBody b in all) if (b != null && b.Brain.InBed == null && b.Brain.AtRest && b.Mood == PetMood.Stand && !PtRoomLook(b, "just set down", seen)) wrong++;
+				foreach (PetBody b in all) if (b != null) b.Brain.SettleForTest(round % 3); var wait = all.Where(b => b != null).ToDictionary(b => b, b => 0f);
+				for (float t = 0f; t < 25f && wait.Count > 0; t += Time.deltaTime)
+				{
+					yield return null; foreach (PetBody b in wait.Keys.ToList()) { if (b == null || b.Dead || b.Brain.InBed != null) { wait.Remove(b); continue; } bool rests = b.Brain.AtRest && (round % 3 == 0 || b.Mood != PetMood.Stand); float r = rests ? wait[b] + Time.deltaTime : 0f; wait[b] = r; if (r < 1.3f) continue; wait.Remove(b); if (!PtRoomLook(b, "round " + (round + 1), seen)) wrong++; }
+				}
+				foreach (PetBody b in wait.Keys) if (b != null) { late++; Log("  not at rest after 25 s: " + PtSay(b)); }
+			}
+			PetWorld.StayFedForTest = fed; Log("  set down " + downs + " times (" + (ms / Mathf.Max(1, downs)).ToString("F1") + " ms each, at most " + most.ToString("F1") + "), looked at: " + string.Join(", ", seen.Select(x => x.Value + " " + x.Key).ToArray()));
+			bool ok = true; Check(ref ok, wrong == 0, "  " + wrong + " of " + seen.Values.Sum() + " in something, more than 2 cm"); Check(ref ok, seen.ContainsKey("Sit") && seen.ContainsKey("Sleep") && seen.ContainsKey("Stand") && late <= 5, "  all poses seen, " + late + " never came to rest"); Log((ok ? "PASS" : "FAIL") + ": pets room");
+		}
+
+		#endregion
 
 		static IEnumerator PtNamesPart(Network_Player me, string[] a)
 		{

@@ -129,12 +129,12 @@ namespace DynamicIslands.Editor
 		};
 
 		/// <summary>The board of three in a row (ThreeInARow): its model, box and picture. Its pieces are joints: star0-8 and shell0-8; Moves are those its picture leaves out.</summary>
-		public static readonly Spec Board = new Spec { Name = "DI_ThreeInARow", Model = "ShopThreeBoard", Display = "Three in a row", Scale = 0.75f, Moves = "star1 gone y 0; star2 gone y 0; star3 gone y 0; star6 gone y 0; star7 gone y 0; star8 gone y 0; shell0 gone y 0; shell1 gone y 0; shell4 gone y 0; shell5 gone y 0; shell6 gone y 0; shell7 gone y 0", Middle = new Vector3(0f, 0.030f, 0f), Size = new Vector3(0.435f, 0.084f, 0.435f) };
+		public static readonly Spec Board = new Spec { Name = "DI_ThreeInARow", Model = "ShopThreeBoard", Display = "Three in a row", Scale = 0.75f, Moves = "star1 gone y 0; star2 gone y 0; star3 gone y 0; star6 gone y 0; star7 gone y 0; star8 gone y 0; shell0 gone y 0; shell1 gone y 0; shell4 gone y 0; shell5 gone y 0; shell6 gone y 0; shell7 gone y 0", Middle = new Vector3(0f, 0.026f, 0f), Size = new Vector3(0.435f, 0.077f, 0.435f) };
 
 		/// <summary>Two keepsakes a world gives once and nobody sells or finds (PzWorld; item indexes there, fixed for ever). Not in All, not in Shop.</summary>
 		public static readonly Spec[] Keep =
 		{
-			new Spec { Name = "DI_KeepOne", Model = "KeepOne", Display = "The book-keeper", Text = "In brass, with her cap on. She would like you to know that the cap is a size too small.", Scale = 0.95f, GlowDay = 0.32f, GlowNight = 0.5f, Moves = "body breathe - .012 4.2; arm sway z 5 3.4; key sway z 9 3.4 .2", LightColor = 0xffd070, LightRange = 2.2f, LightPower = 0.5f, LightAt = new Vector3(0f, 0.5f, 0.35f), Middle = new Vector3(0.026f, 0.294f, 0.001f), Size = new Vector3(0.566f, 0.596f, 0.516f) },
+			new Spec { Name = "DI_KeepOne", Model = "KeepOne", Display = "The book-keeper", Text = "In brass, with her cap on. She would like you to know that the cap is a size too small.", Scale = 0.95f, GlowDay = 0.45f, GlowNight = 0.5f, Moves = "body breathe - .012 4.2; arm sway z 5 3.4; key sway z 9 3.4 .2", LightColor = 0xffd070, LightRange = 2.2f, LightPower = 0.5f, LightAt = new Vector3(0f, 0.5f, 0.35f), Middle = new Vector3(0.026f, 0.294f, 0.001f), Size = new Vector3(0.566f, 0.596f, 0.516f) },
 			new Spec { Name = "DI_KeepTwo", Model = "KeepTwo", Display = "The chest of twenty locks", Text = "All twenty are open. She still counts them every evening.", Scale = 1f, GlowDay = 0.55f, Glow = "pulse", Moves = "lid sway x 1.4 5.2; pearl breathe - .035 3.1; pearl bob y .008 4.3; arm sway z 7 3.7; arm sway x 5 5.1 .3", LightColor = 0xffc860, LightRange = 3.4f, LightPower = 1f, LightAt = new Vector3(0f, 0.55f, 0.1f), Middle = new Vector3(0f, 0.312f, 0.002f), Size = new Vector3(0.624f, 0.623f, 0.508f) },
 		};
 
