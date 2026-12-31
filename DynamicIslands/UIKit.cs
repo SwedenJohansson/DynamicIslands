@@ -438,8 +438,13 @@ namespace DynamicIslands.Editor
 
 		public static Text Label(Transform parent, string text, int size = FontSize, Color? color = null, TextAnchor anchor = TextAnchor.MiddleLeft, FontStyle style = FontStyle.Normal, string name = "Label")
 		{
+			return LabelOf<Text>(parent, text, size, color, anchor, style, name);
+		}
+
+		static T LabelOf<T>(Transform parent, string text, int size, Color? color, TextAnchor anchor, FontStyle style, string name) where T : Text
+		{
 			RectTransform r = Rect(name, parent);
-			var t = r.gameObject.AddComponent<Text>();
+			var t = r.gameObject.AddComponent<T>();
 			Color c = color ?? TextColor;
 			// Raft's body font is already bold
 			t.font = Font; t.fontSize = size; t.color = c; t.alignment = anchor; t.fontStyle = font != null && style == FontStyle.Bold ? FontStyle.Normal : style;
@@ -728,10 +733,9 @@ namespace DynamicIslands.Editor
 			Size(r.gameObject, -1, height);
 			var f = r.gameObject.AddComponent<InputField>();
 			f.targetGraphic = img;
-			Text ph = Label(r, placeholder, FontSize, TextMuted, TextAnchor.MiddleLeft, FontStyle.Italic, "Placeholder");
+			Text ph = LabelOf<HintText>(r, placeholder, FontSize, TextMuted, TextAnchor.MiddleLeft, FontStyle.Italic, "Placeholder");
 			Stretch(ph.rectTransform, 10, 10, 0, 0);
-			// (a narrow field - "default", "seed": the text a little smaller instead of broken in the middle of the word)
-			ph.resizeTextForBestFit = true; ph.resizeTextMinSize = 9; ph.resizeTextMaxSize = ph.fontSize;
+			ph.horizontalOverflow = HorizontalWrapMode.Overflow; // (one line: HintText makes it fit)
 			Text t = Label(r, "", FontSize, TextColor, TextAnchor.MiddleLeft, FontStyle.Normal, "Text");
 			Stretch(t.rectTransform, 10, 10, 0, 0);
 			t.supportRichText = false;
@@ -751,7 +755,6 @@ namespace DynamicIslands.Editor
 			f.lineType = InputField.LineType.MultiLineNewline;
 			foreach (Text t in new[] { f.textComponent, (Text)f.placeholder })
 			{
-				t.resizeTextForBestFit = false;
 				t.alignment = TextAnchor.UpperLeft;
 				t.horizontalOverflow = HorizontalWrapMode.Wrap;
 				t.verticalOverflow = VerticalWrapMode.Truncate;
@@ -1240,6 +1243,51 @@ namespace DynamicIslands.Editor
 			scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand; // the smaller of the two scales, so 1400 x 800 always fits
 			scaler.referencePixelsPerUnit = 100;
 			return canvas;
+		}
+	}
+
+	/// <summary>The grey hint in an empty text field: always one line inside its field. A long one gets a little smaller, then ends in "\u2026"
+	/// (it wrapped, and its lines lay over the rows above and below). A hint that may wrap (UIKit.TextArea) is drawn as any text.</summary>
+	public class HintText : Text
+	{
+		const int Smallest = 11;
+		/// <summary>What is drawn of the hint, and how large (tests).</summary>
+		public string Drawn { get; private set; }
+		public int DrawnSize { get; private set; }
+
+		float WidthOf(string s, TextGenerationSettings how) { return cachedTextGeneratorForLayout.GetPreferredWidth(s, how) / pixelsPerUnit; }
+
+		protected override void OnPopulateMesh(VertexHelper toFill)
+		{
+			Drawn = text; DrawnSize = fontSize;
+			if (font == null || horizontalOverflow == HorizontalWrapMode.Wrap || text.Length == 0) { base.OnPopulateMesh(toFill); return; }
+			m_DisableFontTextureRebuiltCallback = true;
+			float room = rectTransform.rect.width;
+			TextGenerationSettings how = GetGenerationSettings(rectTransform.rect.size);
+			how.resizeTextForBestFit = false;
+			while (how.fontSize > Smallest && WidthOf(Drawn, how) > room) how.fontSize--;
+			DrawnSize = how.fontSize;
+			if (WidthOf(Drawn, how) > room)
+			{
+				int fits = 0, over = text.Length;
+				while (over - fits > 1) { int mid = (fits + over) / 2; if (WidthOf(text.Substring(0, mid).TrimEnd() + "\u2026", how) <= room) fits = mid; else over = mid; }
+				Drawn = fits > 0 ? text.Substring(0, fits).TrimEnd() + "\u2026" : "";
+			}
+			toFill.Clear();
+			cachedTextGenerator.PopulateWithErrors(Drawn, how, gameObject);
+			IList<UIVertex> verts = cachedTextGenerator.verts;
+			if (Drawn.Length > 0 && verts.Count > 0)
+			{
+				float unit = 1f / pixelsPerUnit;
+				Vector2 first = new Vector2(verts[0].position.x, verts[0].position.y) * unit, shift = PixelAdjustPoint(first) - first;
+				var quad = new UIVertex[4];
+				for (int i = 0; i < verts.Count; i++)
+				{
+					UIVertex v = verts[i]; v.position *= unit; v.position.x += shift.x; v.position.y += shift.y; quad[i & 3] = v;
+					if ((i & 3) == 3) toFill.AddUIVertexQuad(quad);
+				}
+			}
+			m_DisableFontTextureRebuiltCallback = false;
 		}
 	}
 }

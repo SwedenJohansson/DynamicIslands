@@ -10,6 +10,8 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **Hints in the editor's text boxes stay in their box** (island makers): a long grey hint, as in the quest editor's steps, wrapped and lay over the rows above and below. It is one line now, a little smaller
+  when it has to be, and ends in "…" when it still doesn't fit; the whole text is in the hover hint.
 - **Tunnel mouths stay open** (players): in steep hillsides rock spikes or a whole sheet of rock could stand across the way into a tunnel (Biome Seven, Highmoor Lodge). The opening is always free now.
 - **Fixed: a caught animal put down by a friend fell through the ground** (players): on an island, a llama, goat or chicken carried by a player who had joined your world could sink metres under the ground when they put it down.
 - **New goods in the trading post** (players): Raft's trading posts, on its big islands and on ours, sell some things Raft doesn't have, for trash cubes and trade coins. Find out yourself which.
