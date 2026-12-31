@@ -11,7 +11,7 @@ public static partial class Models {
   // ---- the book-keeper in brass, with cap, spectacles, a key and a lock
   public static Model KeepOne() {
     var m = Trophy("KeepOne"); m.Bone("body", "root", v(0, .22f, 0)); m.Bone("arm", "body", v(.110f, .250f, .040f)); m.Bone("key", "arm", v(.235f, .455f, .075f));
-    Paint hole = new Paint(0x18120c, 0x2a2018, .2f), brass = new Paint(0xcc7e22, 0xfabc4c, .66f, .20f, 5) { GlowAt = (p, n) => .60f, Pattern = (p, n, c) => { c = Mix(c, Hex(0x4f8a76), .26f * Smooth(.14f, .42f, Fbm(p * 8 + v(3, 1, 8), 3)) * Smooth(.6f, -.3f, n.Y)); return Mix(c, Hex(0xffedb0), .28f * Smooth(.3f, .85f, n.Y)); } };
+    Paint hole = new Paint(0x18120c, 0x2a2018, .2f), brass = new Paint(0xca761e, 0xf8b044, .66f, .20f, 5) { GlowAt = (p, n) => .60f, Pattern = (p, n, c) => { c = Mix(c, Hex(0x4f8a76), .26f * Smooth(.14f, .42f, Fbm(p * 8 + v(3, 1, 8), 3)) * Smooth(.6f, -.3f, n.Y)); return Mix(c, Hex(0xffedb0), .28f * Smooth(.3f, .85f, n.Y)); } };
     // the stand: turned wood, a brass plate in front
     var ft = Bit(m, "foot", "root", .0088f, 900, DarkWood(v(1, 0, 0)), .004f); ft.Turned(V.Zero, Q.Identity, Poly.Of(0, 0, .262f, 0, .268f, .014f, .258f, .030f, .236f, .038f, .230f, .052f, .240f, .064f, .234f, .080f, .215f, .086f, 0, .086f));
     var pl = Bit(m, "plate", "root", .0052f, 420, brass, .001f); pl.Block(v(0, .046f, .241f), v(.075f, .0165f, .006f), Eul(-4, 0, 0), .003f); pl.With(hole); foreach (float x in new[] { -.050f, -.030f, -.012f, .010f, .028f, .050f }) pl.Block(v(x, .046f, .2475f), v(.006f, .0055f, .0012f), Eul(-4, 0, 0), .001f);
@@ -36,7 +36,7 @@ public static partial class Models {
     // the captain's cap, a little askew
     V c0 = v(.010f, .515f, -.040f); Q cq = Eul(-9, 0, -7); V C(float x, float y, float z) => c0 + Rot(cq, v(x, y, z)); var cap = Bit(m, "cap", "body", .0074f, 1500, Painted(0x1c3a78, 0x2c55a0, 0x9a6a24, .42f, .72f), .006f);
     cap.Turned(c0, cq, Poly.Of(0, -.012f, .094f, -.012f, .097f, .020f, .100f, .032f, .134f, .056f, .137f, .070f, .120f, .082f, .060f, .090f, 0, .092f)); cap.With(new Paint(0x14161e, 0x2c303c, .7f)); cap.Add(new Own(C(0, 0, .095f), .13f, p => { V q = Rot(Q.Inverse(cq), p - c0); float r = new Vector2(q.X, q.Z).Length(), y = q.Y + .004f + .25f * MathF.Max(0, q.Z - .085f); return MathF.Max(MathF.Max(r - .150f + .05f * MathF.Abs(q.X), .078f - q.Z), MathF.Abs(y) - .0075f) * .8f; }));
-    var tr = Bit(m, "trim", "body", .0050f, 700, new Paint(0xe0a838, 0xffd468, .7f, .2f) { GlowAt = (p, n) => .42f }, .001f); tr.Add(new Torus(C(0, .012f, 0), cq, .0985f, .0072f)); tr.Add(new Torus(C(0, .026f, 0), cq, .1010f, .0056f)); KpLock(tr, C(0, .040f, .1290f), 1.10f, cq * Eul(28, 0, 0), new Paint(0xe0a838, 0xffd468, .7f, .2f) { GlowAt = (p, n) => .42f }, new Paint(0xe0a838, 0xffd468, .7f, .2f) { GlowAt = (p, n) => .42f }, hole, false);
+    var tr = Bit(m, "trim", "body", .0050f, 700, new Paint(0xd89228, 0xfcc04e, .7f, .2f) { GlowAt = (p, n) => .42f }, .001f); tr.Add(new Torus(C(0, .012f, 0), cq, .0985f, .0072f)); tr.Add(new Torus(C(0, .026f, 0), cq, .1010f, .0056f)); KpLock(tr, C(0, .040f, .1290f), 1.10f, cq * Eul(28, 0, 0), new Paint(0xd89228, 0xfcc04e, .7f, .2f) { GlowAt = (p, n) => .42f }, new Paint(0xd89228, 0xfcc04e, .7f, .2f) { GlowAt = (p, n) => .42f }, hole, false);
     return m; }
 
   // ---- the chest itself, open: gold, a pearl that shines, twenty open locks round it, and an arm that is still looking for something

@@ -102,7 +102,7 @@ namespace DynamicIslands.Editor
 	public static class AquaBodies
 	{
 		public sealed class Body { public Mesh Mesh; public Material[] Skin; public float Front, Back, Up, Down, Side; /// <summary>Tests: whether it bends (else its mesh couldn't be read, and it only sways as a whole).</summary>
-			public bool Bends; }
+			public bool Bends; public float NoseWide = .55f, TailWide = .5f, NoseHigh = .8f; }
 		static readonly Dictionary<string, Body> made = new Dictionary<string, Body>(); static readonly HashSet<string> told = new HashSet<string>(); static readonly Dictionary<string, Task<RaftMeshFile.Raw>> files = new Dictionary<string, Task<RaftMeshFile.Raw>>();
 
 		/// <summary>The body of a raw fish, or null while its model is still being read.</summary>
@@ -145,7 +145,7 @@ namespace DynamicIslands.Editor
 			var q = new Vector3[p.Length]; var w = new BoneWeight[p.Length]; for (int i = 0; i < p.Length; i++) { q[i] = (p[i] - off) / l; int a, b; float much; AquaSwim.Weight(q[i].z, out a, out b, out much); w[i] = new BoneWeight { boneIndex0 = a, weight0 = 1f - much, boneIndex1 = b, weight1 = much }; }
 			var m = new Mesh { name = "CI_Aqua_" + k.Item }; if (p.Length > 65535) m.indexFormat = IndexFormat.UInt32; m.vertices = q; if (normals != null) m.normals = normals; if (uv != null) m.uv = uv; m.boneWeights = w; m.subMeshCount = tris.Count; for (int i = 0; i < tris.Count; i++) m.SetTriangles(tris[i], i); if (normals == null) m.RecalculateNormals(); if (tan != null) m.tangents = tan; else if (uv != null) m.RecalculateTangents();
 			m.bindposes = AquaSwim.Joints.Select(z => Matrix4x4.Translate(new Vector3(0f, 0f, -z))).ToArray(); mn = (mn - off) / l; mx = (mx - off) / l; var box = new Bounds(); box.SetMinMax(mn - new Vector3(.2f, .02f, .02f), mx + new Vector3(.2f, .02f, .02f)); m.bounds = box;
-			return new Body { Mesh = m, Skin = skin, Front = mx.z, Back = -mn.z, Up = mx.y, Down = -mn.y, Side = Mathf.Max(mx.x, -mn.x), Bends = true };
+			var body = new Body { Mesh = m, Skin = skin, Front = mx.z, Back = -mn.z, Up = mx.y, Down = -mn.y, Side = Mathf.Max(mx.x, -mn.x), Bends = true }; AquaSwim.Taper(q, body.Front, body.Back, body.Up, body.Down, body.Side, out body.NoseWide, out body.TailWide, out body.NoseHigh); return body;
 		}
 	}
 

@@ -732,6 +732,54 @@ namespace DynamicIslands.Editor
 					for (int k = 0; k < ny; k++)
 						if (archN[i, k] > 0 && onEdge[i, k]) d[i, k] = Mathf.Max(d[i, k], archSum[i, k] / archN[i, k]);
 						else if (archN[i, k] > 0) { onEdge[i, k] = true; d[i, k] = archSum[i, k] / archN[i, k]; before[i, k] = Mathf.Max(archBefore[i, k], d[i, k]); share[i, k] = archShare[i, k]; }
+				// (every point of the edge lay as far out as the rock it had met: seen a little from the side that was a stair all along the
+				// arch - Dunecrown Isle 12-31. The farthest out of those near by, then evened out along the arch)
+				if (ToArch)
+				{
+					var ring = new List<int>();
+					for (int i = 0; i < nx; i++) for (int k = 0; k < ny; k++) if (onEdge[i, k] && !float.IsNaN(d[i, k])) ring.Add(i * ny + k);
+					ring.Sort((a, b) => { Vector2 u = edgeAt[a / ny, a % ny] - mid, w = edgeAt[b / ny, b % ny] - mid; return Mathf.Atan2(u.x, u.y).CompareTo(Mathf.Atan2(w.x, w.y)); });
+					var deepAt = ring.Select(o => d[o / ny, o % ny]).ToArray();
+					for (int round = 0; round < 3 && ring.Count > 3; round++) // (the evening out never reaches farther than the farthest was taken from: no rock comes through)
+					{
+						var was = (float[])deepAt.Clone();
+						for (int o = 0; o < ring.Count; o++)
+						{
+							Vector2 here = edgeAt[ring[o] / ny, ring[o] % ny]; float most = was[o], sum = 0f; int n = 0;
+							int wide = round == 0 ? 5 : round == 1 ? 3 : 2;
+							for (int e = -wide; e <= wide; e++)
+							{
+								int g = (o + e + ring.Count) % ring.Count;
+								if ((edgeAt[ring[g] / ny, ring[g] % ny] - here).magnitude > 5f * c) continue;
+								most = Mathf.Max(most, was[g]); sum += was[g]; n++;
+							}
+							deepAt[o] = round == 0 ? most : sum / Mathf.Max(1, n);
+						}
+					}
+					for (int o = 0; o < ring.Count; o++) { int i = ring[o] / ny, k = ring[o] % ny; before[i, k] = Mathf.Max(before[i, k], deepAt[o]); d[i, k] = deepAt[o]; }
+					// (and the rock beside it goes along, less and less)
+					for (int belt = 1; belt <= 3; belt++)
+					{
+						var sums = new Dictionary<int, Vector2>(); // (depths added up, how many)
+						foreach (int o in ring)
+							for (int a = -belt; a <= belt; a++)
+								for (int y = -belt; y <= belt; y++)
+								{
+									if (Mathf.Max(Mathf.Abs(a), Mathf.Abs(y)) != belt) continue;
+									int i = o / ny + a, k = o % ny + y;
+									if (i < 0 || k < 0 || i >= nx || k >= ny || float.IsNaN(d[i, k]) || onEdge[i, k] || seen[i, k] == Seen.WayIn || low[i, k]) continue;
+									Vector2 sum; sums.TryGetValue(i * ny + k, out sum); sums[i * ny + k] = sum + new Vector2(d[o / ny, o % ny], 1f);
+								}
+						foreach (KeyValuePair<int, Vector2> m in sums)
+						{
+							int i = m.Key / ny, k = m.Key % ny; float there = m.Value.x / m.Value.y;
+							if (there <= d[i, k]) continue;
+							d[i, k] = Mathf.Lerp(d[i, k], there, 1f - belt * 0.25f); before[i, k] = Mathf.Max(before[i, k], d[i, k]);
+							mark(i, k); mark(i - 1, k); mark(i, k - 1); mark(i - 1, k - 1);
+						}
+						if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+					}
+				}
 				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 				Doing = "the rim";
 				// (the brow's rim, where the rock drops away behind the next look: cut by the looks' squares it ran in stairs, and where the hill's
@@ -928,14 +976,20 @@ namespace DynamicIslands.Editor
 					Vector3 all = hills[i0, k0] && hills[i1, k1] && hills[i2, k2] ? fn : norm[i0, k0] + norm[i1, k1] + norm[i2, k2], ln = skT.InverseTransformDirection(all.sqrMagnitude > 1e-4f ? all : fn);
 					float ax = Mathf.Abs(ln.x), ay = Mathf.Abs(ln.y), az = Mathf.Abs(ln.z);
 					int side = ay >= ax && ay >= az ? 1 : ax >= az ? 0 : 2;
+					// (never drawn out along a face that stands nearly along that side: a band of streaks like planks on Biome Seven's hill, 12-31)
+					Vector3 own3 = skT.InverseTransformDirection(fn); float o0 = Mathf.Abs(own3.x), o1 = Mathf.Abs(own3.y), o2 = Mathf.Abs(own3.z);
+					if ((side == 1 ? o1 : side == 0 ? o0 : o2) < 0.33f) side = o1 >= o0 && o1 >= o2 ? 1 : o0 >= o2 ? 0 : 2;
 					float deep = 0f; // (folded in by the arch: always as seen from out in front)
 					foreach (int[] v in new[] { new[] { i0, k0 }, new[] { i1, k1 }, new[] { i2, k2 } }) deep = Mathf.Max(deep, (before[v[0], v[1]] - d[v[0], v[1]]) * s);
 					if (deep > 0.3f) { Vector3 lo = skT.InverseTransformDirection(outward); side = Mathf.Abs(lo.x) >= Mathf.Abs(lo.z) ? 0 : 2; }
+					// (the hill's own steep side under its top's edge: lit as the side it is, not as the top beside it - that drew the top's brown ground down it)
+					bool steep = hills[i0, k0] && hills[i1, k1] && hills[i2, k2];
 					int[] ii = { i0, i1, i2 }, kk = { k0, k1, k2 };
 					Vector3[] p = { a, b, e };
 					for (int j = 0; j < 3; j++)
 					{
 						Vector3 near = light[ii[j], kk[j]];
+						if (steep && near.sqrMagnitude > 1e-6f && Vector3.Dot(near.normalized, fn) < 0.5f) near = (near.normalized * 0.5f + fn).normalized;
 						// (folded in by the arch: the mapping runs on round the brow, not drawn out along it)
 						float inward = Mathf.Max(0f, before[ii[j], kk[j]] - d[ii[j], kk[j]]); Vector3 on = Vector3.zero;
 						if (inward > 0f) { Vector2 way = onEdge[ii[j], kk[j]] ? edgeAt[ii[j], kk[j]] - mid : new Vector2(x0 + ii[j] * c, y0 + kk[j] * c) - mid; on = plug.TransformVector(new Vector3(-way.x, -way.y, 0f).normalized * inward); }

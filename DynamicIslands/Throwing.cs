@@ -209,9 +209,19 @@ namespace DynamicIslands.Editor
 		static void Shove(PersonController pc, Vector3 way, float push)
 		{
 			Vector3 flat = new Vector3(way.x, 0f, way.z); flat = flat.sqrMagnitude > 0.0001f ? flat.normalized : Vector3.zero; push /= 1f + many; many = Mathf.Min(many + 1f, 20f);
-			Vector3 now = pc.externalVelocity; now.y = 0f; Vector3 then = now + flat * push; float most = Mathf.Max(MostPush, now.magnitude); if (then.magnitude > most) then = then.normalized * most; Vector3 add = then - now;
+			Vector3 now = pc.externalVelocity + owed; now.y = 0f; Vector3 then = now + flat * push; float most = Mathf.Max(MostPush, now.magnitude); if (then.magnitude > most) then = then.normalized * most; Vector3 add = then - now;
 			if (pc.IsGrounded) { if (Time.time - liftAt > 1f) { liftAt = Time.time; add.y = Lift; } soft = true; softUntil = Time.time + 6f; }
-			pc.AddExternalVelocity(add, 0.25f); LastPush = add; Pushes++; ThrowingFx.Wake(6.1f);
+			LastPush = add; Pushes++; ThrowingFx.Wake(6.1f); bool going = owed != Vector3.zero && Time.time - owedAt < 2f; if (!going) { owed = Vector3.zero; owedAt = Time.time; } owed += add; if (!going) pc.StartCoroutine(PushOn(pc));
+		}
+		static Vector3 owed; static float owedAt;
+		/// <summary>
+		/// Raft takes the push down by the time the frame took before it moves anybody: a jerk (the first balloon's drops and sounds being
+		/// loaded) ate the whole push. So it is given on the first frame that is no jerk.
+		/// </summary>
+		static System.Collections.IEnumerator PushOn(PersonController pc)
+		{
+			for (int i = 0; i < 30; i++) { yield return null; if (Time.deltaTime < 0.06f) break; }
+			Vector3 give = owed; owed = Vector3.zero; if (pc != null) pc.AddExternalVelocity(give, 0.25f);
 		}
 
 		/// <summary>Why a player isn't pushed now (null: he is): on a ladder, sitting, lying, dead, carried, on a zipline, in a menu, at the wheel.</summary>

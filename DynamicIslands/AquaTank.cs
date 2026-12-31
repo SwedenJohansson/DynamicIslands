@@ -131,7 +131,7 @@ namespace DynamicIslands.Editor
 		int meals = -1;
 
 		float LengthOf(AquaSpecs.Kind k, float age) { return AquaSpecs.ShownLength(Spec, k) * Mathf.Lerp(.42f, 1f, age); }
-		void Size(Shown f) { AquaBodies.Body b = f.Body; float l = LengthOf(f.Fish.Kind, f.Age); f.Fish.Grow(l, b.Front, b.Back, b.Up, b.Down, b.Side); f.Root.localScale = Vector3.one * (l * (b.Bends ? 1f : 1f / Mathf.Max(.0001f, b.Mesh.bounds.size.z))); }
+		void Size(Shown f) { AquaBodies.Body b = f.Body; float l = LengthOf(f.Fish.Kind, f.Age); f.Fish.Grow(l, b.Front, b.Back, b.Up, b.Down, b.Side); f.Fish.NoseWide = b.NoseWide; f.Fish.TailWide = b.TailWide; f.Fish.NoseHigh = b.NoseHigh; f.Root.localScale = Vector3.one * (l * (b.Bends ? 1f : 1f / Mathf.Max(.0001f, b.Mesh.bounds.size.z))); }
 
 		Shown Hang(AquaWorld.Fish x, AquaSpecs.Kind k, AquaBodies.Body b)
 		{

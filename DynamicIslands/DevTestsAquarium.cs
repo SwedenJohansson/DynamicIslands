@@ -162,11 +162,18 @@ namespace DynamicIslands
 			Block desk = null; try { desk = table != null ? bc.CreateBlockCheat(table, floor, Vector3.zero, DPS.Default, -1) : null; } catch (Exception e) { Log("  (a table: " + e.Message + ")"); } yield return new WaitForSeconds(.6f); if (desk == null) { AquaCheck(false, "a table to put them on"); yield break; }
 			foreach (AquaSpecs.Tank t in AquaSpecs.All.Where(x => !x.FloorOnly))
 			{
-				Item_Base it = Aquarium.Item(t); AquaHeld h = new AquaHeld(); foreach (BlockQuad q in desk.GetComponentsInChildren<BlockQuad>(true).Where(x => x.quadType != null && x.AcceptsBlock(it, Vector3.up)).ToList()) { BlockQuad top = q; h = new AquaHeld(); yield return AquaByHand(me, it, () => SurfacePoint(top, Vector3.up), true, 20, h); if (h.Made != null) break; }
+				Item_Base it = Aquarium.Item(t); AquaHeld h = new AquaHeld(); List<BlockQuad> on = new List<BlockQuad>();
+				// (Raft knows a surface's sides by its own axes only, to the hair: a table top's "up" is not the world's; and like a floor's, its surfaces may come when the player is near)
+				for (int i = 0; i < 8; i++) { ColliderPrefabEnabler near = ComponentManager<ColliderPrefabEnabler>.Value; if (near != null && desk.activeColliderPrefab == null) near.AttachColliderPrefab(desk); on = desk.GetComponentsInChildren<BlockQuad>(true).Where(x => x != null && x.quadType != null && AquaTop(x, it).HasValue).ToList(); if (on.Count > 0) break; yield return new WaitForSeconds(.25f); }
+				if (on.Count == 0) h.On = "none of " + string.Join(", ", desk.GetComponentsInChildren<BlockQuad>(true).Select(x => x.name + " " + (x.quadType != null ? x.quadType.name : "-") + " up " + x.transform.InverseTransformDirection(pivot.up).ToString("F2")).ToArray());
+				foreach (BlockQuad q in on) { if (q == null) continue; BlockQuad top = q; Vector3 last = SurfacePoint(q, AquaTop(q, it) ?? pivot.up); h = new AquaHeld(); yield return AquaByHand(me, it, () => { if (top != null) last = SurfacePoint(top, pivot.up); return last; }, true, 20, h); if (h.Made != null) break; }
 				AquaCheck(h.Made != null && h.Where == desk && h.Used && h.Made.transform.localPosition.y > floor.y + .3f, t.Name + " by hand on a table: " + (h.Made != null ? "stands " + (h.Made.transform.localPosition.y - floor.y).ToString("F2") + " m over the floor" : h.Says + ", on " + h.On)); if (h.Made != null) { BlockCreator.RemoveBlockNetwork(h.Made, null, true); yield return new WaitForSeconds(.6f); }
 			}
 			BlockCreator.RemoveBlockNetwork(desk, null, true); yield return new WaitForSeconds(.5f);
 		}
+
+		/// <summary>The side of a surface that looks up and takes the item, or null.</summary>
+		static Vector3? AquaTop(BlockQuad q, Item_Base item) { Transform t = q.transform; Vector3 up = PetBody.Pivot.up; foreach (Vector3 d in new[] { t.up, -t.up, t.forward, -t.forward, t.right, -t.right }) if (Vector3.Dot(d, up) > .9f && q.AcceptsBlock(item, d)) return d; return null; }
 
 		/// <summary>Raft's build check for a thing at a place of the raft, which moves: worked out in this very frame, standing as the raft does, shown as Raft shows it; and what is in its way.</summary>
 		static string AquaAsk(BlockCreator bc, Item_Base item, Transform pivot, Vector3 local, string who)
@@ -309,33 +316,48 @@ namespace DynamicIslands
 		/// <summary>Six full large ones in sight: what their own code takes, what a frame takes with and without them, and no garbage.</summary>
 		static IEnumerator AquaCost(Network_Player me, Vector3 deck)
 		{
-			// one of each, full, two metres before the player, at night with their lights: everything, and each part of it hidden in turn, over and over (the same second of the same sea); the middle frame of each counts
+			// one of each, full, the small ones before the large one so that all are seen in a narrow window too, some metres before the player, at night with their lights: everything, and each part of it hidden in turn, over and over (the same second of the same sea); the middle frame of each counts
 			// (the tanks of the other parts stand still and unseen meanwhile)
-			List<AquaTank> others = AquaTank.All.Where(a => a.Placed).ToList(); foreach (AquaTank a in others) { a.enabled = false; if (a.Root != null) a.Root.gameObject.SetActive(false); } AzureSkyHour(0f); var three = new List<AquaTank>(); for (int i = 0; i < 3; i++) three.Add(AquaPut(me, AquaSpecs.All[i], deck + new Vector3(new[] { 1.6f, 3.0f, 5.2f }[i], 0f, 6.5f), 180f)); yield return AquaReady(three); if (three.Any(a => a == null)) { AquaCheck(false, "three placed"); yield break; } for (int i = 0; i < 3; i++) yield return AquaFill(three[i], i);
-			Func<Vector3, Vector3> at = v => PetBody.Pivot.TransformPoint(deck + v); bool stands = false; yield return AquaStand(me, deck + new Vector3(3.6f, 0f, 4f), deck + new Vector3(3.6f, .7f, 6.5f), v => stands = v); AquaTank.Always = false; yield return new WaitForSeconds(3f); int fish = three.Sum(a => a.Fishes.Count), bent = three.Sum(a => a.Fishes.Count(f => f.Skin != null && f.Skin.enabled));
-			AquaCheck(stands && bent > 0 && three.All(a => a.Away < 5f && !a.Asleep), "the player stands before the three, awake, with fish that bend"); Log("  " + fish + " fish, " + bent + " of them bending, " + three.Count(a => a.Asleep) + " of 3 asleep, " + three.Count(a => a.Lamp != null && a.Lamp.enabled) + " lit, " + three[1].Away.ToString("F1") + " m away; points drawn: " + string.Join(", ", three.Select(a => a.Label.ToLowerInvariant() + " " + a.Model.Sum(r => r.GetComponent<MeshFilter>().sharedMesh.vertexCount) + " + fish " + a.Fishes.Sum(f => f.Body.Mesh.vertexCount)).ToArray()));
+			List<AquaTank> others = AquaTank.All.Where(a => a.Placed).ToList(); foreach (AquaTank a in others) { a.enabled = false; if (a.Root != null) a.Root.gameObject.SetActive(false); } AzureSkyHour(0f); var three = new List<AquaTank>(); for (int i = 0; i < 3; i++) three.Add(AquaPut(me, AquaSpecs.All[i], deck + new[] { new Vector3(4.3f, 0f, 5.3f), new Vector3(3.05f, 0f, 5.5f), new Vector3(3.6f, 0f, 6.9f) }[i], 180f)); yield return AquaReady(three); if (three.Any(a => a == null)) { AquaCheck(false, "three placed"); yield break; } for (int i = 0; i < 3; i++) yield return AquaFill(three[i], i);
+			Func<Vector3, Vector3> at = v => PetBody.Pivot.TransformPoint(deck + v); bool stands = false; yield return AquaStand(me, deck + new Vector3(3.6f, 0f, 2.9f), deck + new Vector3(3.6f, .6f, 6.5f), v => stands = v); AquaTank.Always = false; yield return new WaitForSeconds(3f); int fish = three.Sum(a => a.Fishes.Count), bent = three.Sum(a => a.Fishes.Count(f => f.Skin != null && f.Skin.enabled));
+			AquaCheck(stands && bent > 0 && three.All(a => a.Away < 5f && !a.Asleep), "the player stands before the three, awake, with fish that bend (" + string.Join(", ", three.Select(a => a.Label.ToLowerInvariant() + " " + a.Away.ToString("F1") + " m" + (a.Asleep ? ", ASLEEP" : "")).ToArray()) + ", " + bent + " bend)"); Log("  " + fish + " fish, " + bent + " of them bending, " + three.Count(a => a.Asleep) + " of 3 asleep, " + three.Count(a => a.Lamp != null && a.Lamp.enabled) + " lit, " + three[1].Away.ToString("F1") + " m away; points drawn: " + string.Join(", ", three.Select(a => a.Label.ToLowerInvariant() + " " + a.Model.Sum(r => r.GetComponent<MeshFilter>().sharedMesh.vertexCount) + " + fish " + a.Fishes.Sum(f => f.Body.Mesh.vertexCount)).ToArray()));
 			var watch = new System.Diagnostics.Stopwatch(); GC.Collect(); long before = GC.GetTotalMemory(false); watch.Start(); for (int i = 0; i < 600; i++) foreach (AquaTank a in three) a.LiveForTest(1f / 60f); watch.Stop(); long garbage = GC.GetTotalMemory(false) - before; float own = (float)watch.Elapsed.TotalMilliseconds / 600f;
 			AquaCheck(own < .3f, "of our own code " + own.ToString("F3") + " ms a frame"); AquaCheck(garbage < 100000, "garbage in 600 frames: " + garbage / 1024 + " KB");
-			int sync = QualitySettings.vSyncCount, rate = GameManager.targetFrameRate; string[] what = { "all", "fish", "bubbles", "lights", "tanks and glass", "nothing there", "20 m away" }; int[] hide = { 0, 1, 2, 4, 8, 15, 0 }; var took = what.Select(x => new List<float>()).ToArray(); var gaps = what.Select(x => new List<float>()).ToArray(); var frames = new List<float>();
+			int sync = QualitySettings.vSyncCount, rate = GameManager.targetFrameRate; string[] what = { "all three", "fish", "bubbles", "lights", "tanks and glass" }; int[] hide = { 15, 1, 2, 4, 8 }; float[] cost = new float[5], give = new float[5]; float bare = 0f, far = 0f, farGive = 0f, farOwn = 0f; bool put = false;
 			try
 			{
 				// (Raft puts its own cap back every frame: with it, everything costs nothing)
 				QualitySettings.vSyncCount = 0; GameManager.targetFrameRate = Application.targetFrameRate = -1;
-				for (int round = 0; round < 10; round++)
-				{
-					KeepAlive(me);
-					for (int k = 0; k < what.Length; k++)
-					{
-						AquaTank.TestHide = hide[k]; AquaTank.TestAway = k == 6 ? 20f : 0f; AquaTank.LookAgain(); yield return null; yield return null; if (k == 5) foreach (AquaTank a in three) a.enabled = false;
-						for (int i = 0; i < 12; i++) yield return null; frames.Clear(); for (int i = 0; i < 40; i++) { yield return null; frames.Add(Time.unscaledDeltaTime * 1000f); } frames.Sort(); took[k].Add(frames[20]); foreach (AquaTank a in three) a.enabled = true;
-					}
-					for (int k = 0; k < what.Length; k++) gaps[k].Add(k == 0 || k == 6 ? took[k][round] - took[5][round] : took[0][round] - took[k][round]);
-				}
+				for (int k = 0; k < what.Length; k++) { int n = k; yield return AquaWeigh(me, three, hide[k], (c, g, without) => { cost[n] = c; give[n] = g; if (n == 0) bare = without; }); }
+				// (really 20 m away, moved out over the sea: only told so, they would still fill the window)
+				foreach (AquaTank a in three) a.transform.localPosition += new Vector3(0f, 0f, 17f); AquaTank.LookAgain(); yield return new WaitForSeconds(1f); put = three.All(a => a.Away > 18f && a.Far && a.Asleep && a.Fishes.All(f => !f.Root.gameObject.activeInHierarchy) && (a.Lamp == null || !a.Lamp.enabled));
+				yield return AquaWeigh(me, three, 15, (c, g, without) => { far = c; farGive = g; });
+				// (and our own code alone, by the clock: what Unity calls every frame)
+				var each = three.Select(a => (Action)Delegate.CreateDelegate(typeof(Action), a, AccessTools.Method(typeof(AquaTank), "Update"))).ToArray(); watch.Reset(); watch.Start(); for (int i = 0; i < 2000; i++) foreach (Action u in each) u(); watch.Stop(); farOwn = (float)watch.Elapsed.TotalMilliseconds / 2000f;
 			}
-			finally { QualitySettings.vSyncCount = sync; GameManager.targetFrameRate = Application.targetFrameRate = rate; AquaTank.TestHide = 0; AquaTank.TestAway = 0f; foreach (AquaTank a in three) a.enabled = true; AquaTank.LookAgain(); }
-			Func<List<float>, float> mid = l => { l.Sort(); return (l[4] + l[5]) / 2f; }; float[] g = gaps.Select(mid).ToArray(); float bare = mid(took[5]); string parts = "fish " + g[1].ToString("F2") + ", bubbles " + g[2].ToString("F2") + ", lights " + g[3].ToString("F2") + ", tanks and glass " + g[4].ToString("F2") + " (a frame without them " + bare.ToString("F2") + " ms, from round to round +-" + ((gaps[0].Max() - gaps[0].Min()) / 2f).ToString("F2") + ")";
-			AquaCheck(Mathf.Abs(bare - 1000f / 60f) > .1f && Mathf.Abs(bare - 1000f / 30f) > .1f && me.PersonController.HasRaftAsParent, "measured without a cap (" + bare.ToString("F2") + " ms a frame), the player still on the raft"); AquaCheck(g[0] < .5f, "the three cost " + g[0].ToString("F2") + " ms a frame in all: " + parts); AquaCheck(g[6] < .15f, "from 20 m away " + g[6].ToString("F2") + " ms (only the tanks themselves are drawn)");
+			finally { QualitySettings.vSyncCount = sync; GameManager.targetFrameRate = Application.targetFrameRate = rate; AquaTank.TestHide = 0; foreach (AquaTank a in three) a.enabled = true; AquaTank.LookAgain(); }
+			AquaCheck(Mathf.Abs(bare - 1000f / 60f) > .1f && Mathf.Abs(bare - 1000f / 30f) > .1f && me.PersonController.HasRaftAsParent, "measured without a cap (" + bare.ToString("F2") + " ms a frame without them), the player still on the raft");
+			// (over the limit only when that is sure: a frame of a whole game is never twice the same)
+			AquaCheck(cost[0] - give[0] < .5f, "a frame costs: " + string.Join(", ", what.Select((w, k) => w + " " + cost[k].ToString("F2") + " +-" + give[k].ToString("F2")).ToArray()) + " ms"); AquaCheck(put, "20 m away they sleep: no fish, no light" + (put ? "" : " (" + string.Join(", ", three.Select(a => a.Away.ToString("F1") + " m" + (a.Far ? "" : ", not far") + (a.Asleep ? "" : ", awake")).ToArray()) + ")"));
+			AquaCheck(farOwn < .02f, "20 m away our own code takes " + farOwn.ToString("F4") + " ms a frame"); AquaCheck(far - farGive < .15f, "20 m away they cost " + far.ToString("F2") + " +-" + farGive.ToString("F2") + " ms in all (only the tanks themselves are drawn)"); foreach (AquaTank a in three) a.transform.localPosition -= new Vector3(0f, 0f, 17f); AquaTank.LookAgain(); yield return new WaitForSeconds(.6f);
 			LookAt(me, at(new Vector3(3.6f, .7f, -6f))); yield return new WaitForSeconds(1.5f); int asleep = three.Count(a => a.Asleep); AquaCheck(asleep == 3, "with the back to them " + asleep + " of 3 sleep"); foreach (AquaTank a in three) { AquaEmpty(a); BlockCreator.RemoveBlockNetwork(a.Block, null, true); } foreach (AquaTank a in others) if (a != null) { a.enabled = true; if (a.Root != null) a.Root.gameObject.SetActive(true); } AquaTank.Always = true; AzureSkyHour(12f); yield return new WaitForSeconds(.5f);
+		}
+
+		/// <summary>What a part of the tanks costs a frame, in ms, how sure that is (twice the error of the middle), and a frame without it: with, without, without, with, so that what the sea and the computer do meanwhile falls out; 30 times, the middle one counts.</summary>
+		static IEnumerator AquaWeigh(Network_Player me, List<AquaTank> three, int hide, Action<float, float, float> got)
+		{
+			var gaps = new List<float>(); var bare = new List<float>(); var frames = new List<float>();
+			for (int round = 0; round < 30; round++)
+			{
+				KeepAlive(me); float with = 0f, without = 0f;
+				for (int x = 0; x < 4; x++)
+				{
+					bool off = x == 1 || x == 2; AquaTank.TestHide = off ? hide : 0; AquaTank.LookAgain(); yield return null; yield return null; if (off && hide == 15) foreach (AquaTank a in three) a.enabled = false; yield return null; yield return null;
+					frames.Clear(); for (int i = 0; i < 9; i++) { yield return null; frames.Add(Time.unscaledDeltaTime * 1000f); } frames.Sort(); float mid = (frames[3] + frames[4] + frames[5]) / 3f; if (off) without += mid / 2f; else with += mid / 2f; foreach (AquaTank a in three) if (!a.enabled) a.enabled = true;
+				}
+				gaps.Add(with - without); bare.Add(without);
+			}
+			AquaTank.TestHide = 0; AquaTank.LookAgain(); gaps.Sort(); bare.Sort(); got((gaps[14] + gaps[15]) / 2f, 2f * 1.25f * (gaps[22] - gaps[7]) / 1.35f / Mathf.Sqrt(30f), bare[15]);
 		}
 
 		/// <summary>How many points of a small picture of a tank change when its fish are taken out of it: whether they are really drawn. The camera of the game as it is used for the pictures.</summary>

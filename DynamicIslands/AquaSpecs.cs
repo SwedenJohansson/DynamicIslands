@@ -102,6 +102,8 @@ namespace DynamicIslands.Editor
 		public int Id; public AquaSpecs.Kind Kind; public float Length;
 		/// <summary>Its size in metres: before and behind its middle, above, below, half its thickness (with the swing of its tail).</summary>
 		public float Front, Back, Up, Down, Side;
+		/// <summary>How wide it still is at its nose and at the end of its tail, and how high at its nose, of its greatest (measured on its model: a catfish has its whiskers and fins in front).</summary>
+		public float NoseWide = .55f, TailWide = .5f, NoseHigh = .8f;
 		public Vector3 At; public float Yaw, Pitch, Speed, Phase, Bend, Turning;
 		internal Vector3 Goal; internal float Until, Rest, Lane, Swim; internal uint Seed;
 		/// <summary>Points along its line: 0 the middle, 1 the nose, -1 the tail.</summary>
@@ -238,6 +240,18 @@ namespace DynamicIslands.Editor
 			c1 = p1 + d1 * s; c2 = p2 + d2 * t;
 		}
 
+		/// <summary>Of a model's points (in lengths) and its size: how wide its nose and its tail and how high its nose must be taken, so that no point lies outside of a body that goes straight from there to its middle.</summary>
+		public static void Taper(Vector3[] points, float front, float back, float up, float down, float side, out float noseWide, out float tailWide, out float noseHigh)
+		{
+			noseWide = .55f; tailWide = .5f; noseHigh = .8f;
+			foreach (Vector3 p in points)
+			{
+				float t = p.z > 0f ? p.z / front : -p.z / back; if (t < .02f) continue; float wide = 1f - (1f - Mathf.Abs(p.x) / side) / t, high = 1f - (1f - (p.y > 0f ? p.y / up : -p.y / down)) / t;
+				if (p.z > 0f) { noseWide = Mathf.Max(noseWide, wide); noseHigh = Mathf.Max(noseHigh, high); } else tailWide = Mathf.Max(tailWide, wide);
+			}
+			noseWide = Mathf.Min(1f, noseWide); tailWide = Mathf.Min(1f, tailWide); noseHigh = Mathf.Min(1f, noseHigh);
+		}
+
 		/// <summary>Puts a fish wholly inside the water: its nose, its middle and its tail with their height and thickness, as the body is bent just now.</summary>
 		void Hold(AquaFish f)
 		{
@@ -252,13 +266,13 @@ namespace DynamicIslands.Editor
 			float x0 = 0f, x1 = 0f, z0 = 0f, z1 = 0f, room = Room(f);
 			for (int e = 0; e < 3; e++)
 			{
-				Vector3 p = e == 0 ? n * f.Front + right * nose : e == 1 ? n * -f.Back + right * tail : Vector3.zero; float s = f.Side * (e == 0 ? .55f : e == 1 ? .5f : 1f), u = Mathf.Max(f.Up, f.Down) * (e == 0 ? .8f : 1f), ex = Mathf.Abs(right.x) * s + Mathf.Abs(up.x) * u + room, ez = Mathf.Abs(right.z) * s + Mathf.Abs(up.z) * u + room;
+				Vector3 p = e == 0 ? n * f.Front + right * nose : e == 1 ? n * -f.Back + right * tail : Vector3.zero; float s = f.Side * (e == 0 ? f.NoseWide : e == 1 ? f.TailWide : 1f), u = Mathf.Max(f.Up, f.Down) * (e == 0 ? f.NoseHigh : 1f), ex = Mathf.Abs(right.x) * s + Mathf.Abs(up.x) * u + room, ez = Mathf.Abs(right.z) * s + Mathf.Abs(up.z) * u + room;
 				x0 = Mathf.Min(x0, p.x - ex); x1 = Mathf.Max(x1, p.x + ex); z0 = Mathf.Min(z0, p.z - ez); z1 = Mathf.Max(z1, p.z + ez);
 			}
 			f.At.x = Between(f.At.x, -Tank.Half.x - x0, Tank.Half.x - x1); f.At.z = Between(f.At.z, -Tank.Half.y - z0, Tank.Half.y - z1); Flat(f, n, up);
 		}
 		/// <summary>Over the sand and under the surface.</summary>
-		void Flat(AquaFish f, Vector3 n, Vector3 up) { float a = n.y * f.Front, b = -n.y * f.Back, c = up.y; f.At.y = Between(f.At.y, Tank.Sand - Mathf.Min(Mathf.Min(a - f.Down * c * .8f, b - f.Down * c), -f.Down * c) + Room(f), Tank.Surface - Mathf.Max(Mathf.Max(a + f.Up * c * .8f, b + f.Up * c), f.Up * c) - Room(f)); }
+		void Flat(AquaFish f, Vector3 n, Vector3 up) { float a = n.y * f.Front, b = -n.y * f.Back, c = up.y; f.At.y = Between(f.At.y, Tank.Sand - Mathf.Min(Mathf.Min(a - f.Down * c * f.NoseHigh, b - f.Down * c), -f.Down * c) + Room(f), Tank.Surface - Mathf.Max(Mathf.Max(a + f.Up * c * f.NoseHigh, b + f.Up * c), f.Up * c) - Room(f)); }
 		/// <summary>How far its nose and the end of its tail are to the right of its line, as it is bent now.</summary>
 		public static void Bow(AquaFish f, out float nose, out float tail)
 		{
@@ -270,7 +284,7 @@ namespace DynamicIslands.Editor
 			worst = Vector3.zero; float most = 0f; Vector3 c = f.At - Tank.Middle;
 			for (int e = 0; e < 3; e++)
 			{
-				Vector3 p = e == 0 ? c + n * f.Front + right * nose : e == 1 ? c - n * f.Back + right * tail : c; float ks = e == 0 ? .55f : e == 1 ? .5f : 1f, ku = e == 0 ? .8f : 1f;
+				Vector3 p = e == 0 ? c + n * f.Front + right * nose : e == 1 ? c - n * f.Back + right * tail : c; float ks = e == 0 ? f.NoseWide : e == 1 ? f.TailWide : 1f, ku = e == 0 ? f.NoseHigh : 1f;
 				for (int i = 0; i < 4; i++) { Vector3 q = p + (i < 2 ? right * ((i == 0 ? f.Side : -f.Side) * ks) : up * ((i == 2 ? f.Up : -f.Down) * ku)); float l = q.magnitude; if (l > most) { most = l; worst = q; } }
 			}
 			return most - R;
