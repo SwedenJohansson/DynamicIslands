@@ -61,6 +61,8 @@ namespace DynamicIslands
 			// (the island's rock, animals and their ground are still being made: real time)
 			if (Time.realtimeSinceStartup - paceFrom < 12f) return 1f;
 			for (int k = li; k < lines.Count && (verb == "wait" || verb == "log" || verb == "at"); k++) verb = Tokens(lines[k].Text.Trim())[0].ToLowerInvariant();
+			// (a swimmer is carried up by the water each frame: at 3 it hung over the first deep point, The Foundation Piles)
+			if (verb == "swim") return Mathf.Min(playPace, 1.5f);
 			return verb == "wait" || verb == "at" || PlayPaceVerbs.Contains(verb) ? playPace : 1f;
 		}
 

@@ -158,9 +158,16 @@ namespace DynamicIslands
 	[HarmonyPatch(typeof(TradingPostUI), "Open")]
 	static class RaftStoreOpenPatch
 	{
-		static void Prefix(TradingPost tradingPost, out List<SO_TradingPost_Buyable.Instance> __state)
+		static void Prefix(TradingPostUI __instance, TradingPost tradingPost, out List<SO_TradingPost_Buyable.Instance> __state)
 		{
 			__state = null;
+			try
+			{
+				// (Raft's window looks its player up as it starts, on a joined player perhaps before there is one, and Open counts their things)
+				Traverse player = Traverse.Create(__instance).Field("localPlayer");
+				if (player.GetValue<Network_Player>() == null) player.SetValue(ComponentManager<Network_Player>.Value);
+			}
+			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] [store] The window's player: " + e.Message); }
 			try
 			{
 				if (tradingPost == null) return;

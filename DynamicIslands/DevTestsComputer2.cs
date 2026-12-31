@@ -97,7 +97,8 @@ namespace DynamicIslands
 		public static void ComputerDuelCommand(string[] args) { StartTest(OcGuard(OcDuel(args != null && args.Length > 0 ? args[0].ToLowerInvariant() : ""), "duel")); }
 		static IEnumerator OcDuel(string who)
 		{
-			ocWrong.Clear(); bool host = who == "host"; Network_Player me = RAPI.GetLocalPlayer(); if (who != "host" && who != "guest" || host != Raft_Network.IsHost || me == null || !CvInTestWorld("computers")) { OcCheck(false, "CIComputerDuel host on the host, CIComputerDuel guest on the joined player, in a test world"); yield break; } yield return EnsureAlive(); KeepAlive(me); var ok = new bool[1]; OldComputerWindow.TestHands = true; OldComputer pc = null, his = null; string at = host ? "host" : "guest";
+			// (a joined player's own world name isn't the host's 'CI ...': only the host is asked)
+			ocWrong.Clear(); bool host = who == "host"; Network_Player me = RAPI.GetLocalPlayer(); if (who != "host" && who != "guest" || host != Raft_Network.IsHost || me == null || host && !CvInTestWorld("computers")) { OcCheck(false, "CIComputerDuel host on the host, CIComputerDuel guest on the joined player, in a test world"); yield break; } yield return EnsureAlive(); KeepAlive(me); var ok = new bool[1]; OldComputerWindow.TestHands = true; OldComputer pc = null, his = null; string at = host ? "host" : "guest";
 			if (host)
 			{
 				foreach (Block old in BlockCreator.GetPlacedBlocks().Where(b => b != null && (b.buildableItem == OldComputer.Items[0].Item || b.buildableItem == OldComputer.Items[1].Item)).ToList()) BlockCreator.RemoveBlockNetwork(old, null, true); yield return new WaitForSeconds(2.5f); OldComputers.DropBoxes(); Vector3 deck = Vector3.zero; yield return AquaDeck(me, v => deck = v); var got = new OldComputer[1]; yield return OcPut(me, deck + new Vector3(3f, 0f, 3f), false, got); pc = got[0]; yield return OcPut(me, deck + new Vector3(5.5f, 0f, 3f), false, got); his = got[0]; if (pc == null || his == null) yield break;

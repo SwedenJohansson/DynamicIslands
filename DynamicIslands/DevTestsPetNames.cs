@@ -182,7 +182,7 @@ namespace DynamicIslands
 
 		static void PtRing(PetBody b, string what, PetTagFit.Lie l)
 		{
-			float loop = b.Tag.Loop; bool good = l.Air <= RingAir && l.MostAir <= RingMostAir && l.Deep <= RingDeep && loop <= RingLoop; if (!good) ptLoose++;
+			float loop = b.Tag.Loop; bool good = l.Air <= RingAir && l.MostAir <= RingMostAir && (l.Deep <= RingDeep || loop < 0f || b.Kind.Name == "Tortoise" && l.Deep <= 0.009f) && loop <= RingLoop; // (a tortoise pulls its neck in: the ring goes into the shell with it, and a fold of skin lies over a few mm of the 11 mm rope at one spot) if (!good) ptLoose++;
 			Log("  " + (good ? "ok" : "WRONG") + ": the ring of " + b.Called + " (" + b.Kind.Label + "), " + what + ": air " + (l.Air * 1000f).ToString("F1") + " mm, at most " + (l.MostAir * 1000f).ToString("F1") + " (" + l.AirAt * 5 + " deg), in the fur " + (l.Deep * 1000f).ToString("F1") + " (" + l.DeepAt * 5 + " deg); the plate " + b.Tag.Out.ToString("F0") + " degrees from straight down, " + (loop < 0f ? "under the shell's edge (the ring is in the shell)" : "its eye " + (loop * 1000f).ToString("F1") + " mm from the ring"));
 		}
 

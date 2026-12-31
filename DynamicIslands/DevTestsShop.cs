@@ -38,7 +38,7 @@ namespace DynamicIslands
 		static void ShopEnds(string what)
 		{
 			foreach (string w in trophyWrong.Concat(chessWrong)) shopWrong.Add(w); trophyWrong.Clear(); chessWrong.Clear();
-			ShopLog(what + ": " + (shopWrong.Count == 0 ? "PASS, all right" : "FAIL, " + shopWrong.Count + " wrong: " + string.Join("; ", shopWrong.ToArray()))); Debug.Log("[shop] DONE");
+			ShopLog(what + ": " + (shopWrong.Count == 0 ? "PASS, all right" : "FAIL, " + shopWrong.Count + " wrong: " + string.Join("; ", shopWrong.ToArray()))); ShopLog("DONE");
 		}
 
 		[ConsoleCommand(name: "CIShop", docs: "Dev, world 'CI ...' (host, alone): what the mod sells at the trading posts: CIShop [sell missed board hat decor keep] [nopics], without a part all of them; pictures shot_shop_*.png and recipes/play_shop_hat_*.jpg. After 'keep': CISave, CILoadWorld, CIShopLoaded")]
@@ -325,12 +325,16 @@ namespace DynamicIslands
 				var brought = new List<IslandWorldState.Entry>(); yield return ShopBring("cishopmp", f => f.Objects.Add(new IslandObject { Name = RaftStore.ObjectName, Position = StoreSpot(f), Props = new Dictionary<string, string>() }), brought); ShopCheck(ShopStore(brought.FirstOrDefault()) != null, "the island with the store"); ShopGoods.Offer(thing); ShopCheck(ShopGoods.Offered(thing), thing + " on offer");
 				board = ShopTable(me, new Vector3(0f, 14f, 0f)); if (board == null) yield break; mine = ChessChair(me, board, "Placeable_Chair_Basic", 0f); ChessChair(me, board, "Placeable_Chair_Basic", 180f); List<Block> floors = StormSeas.Foundations();
 				fish = floors.Count > 0 ? me.BlockCreator.CreateBlockCheat(ItemManager.GetItemByName("DI_ShopSingingFish"), new Vector3(floors[0].transform.localPosition.x, HeadStart.FoundationTop(floors[0], ComponentManager<Raft>.Value), floors[0].transform.localPosition.z), Vector3.zero, DPS.Default, 0) : null; if (fish != null) chessPut.Add(fish);
-				RaftStore s = ShopStore(brought.FirstOrDefault()); if (s == null) yield break; int stock = ShopRow(s.Post, good).stock; yield return ChessUntil("the guest bought " + thing + ": found, off the list", () => !ShopGoods.Offered(thing) && ShopGoods.Found(thing), 240f, ok); yield return ChessUntil("and " + good + ": one fewer here too", () => ShopRow(s.Post, good).stock == stock - 1, 60f, ok);
+				RaftStore s = ShopStore(brought.FirstOrDefault()); if (s == null) yield break; int stock = ShopRow(s.Post, good).stock; yield return ChessUntil("the guest bought " + thing + ": found, off the list", () => !ShopGoods.Offered(thing) && ShopGoods.Found(thing), 100f, ok); if (!ok[0]) yield break; yield return ChessUntil("and " + good + ": one fewer here too", () => ShopRow(s.Post, good).stock == stock - 1, 60f, ok);
 			}
 			else
 			{
 				Func<RaftStore> store = () => IslandWorldState.Islands.Where(x => x.Root != null).Select(ShopStore).FirstOrDefault(s => s != null && s.Post.buyableItems != null && s.Post.buyableItems.Count > 0); yield return ChessUntil("the host's store and what it offers", () => store() != null && ShopGoods.Offered(thing), 150f, ok); if (!ok[0]) yield break; TradingPost post = store().Post; TradingPostUI ui = ComponentManager<TradingPostUI>.Value; PutPlayerNear(post.transform, 0.3f); yield return new WaitForSeconds(1f);
-				ui.Open(post); yield return new WaitForSeconds(1f); Screenshot(new[] { "shop_mp_guest" });
+				// (as a player pressing E at the register: only the opened menu starts the window, which knows its player and the network from then on)
+				string threw = null; try { Traverse.Create(post).Method("OpenUI").GetValue(); } catch (Exception x) { threw = (x.InnerException ?? x).ToString(); }
+				ShopCheck(threw == null, "the window opens at the first press" + (threw == null ? "" : ": " + threw.Replace("\r", "").Replace("\n", " "))); yield return new WaitForSeconds(1f);
+				if (threw != null) { ui.Open(post); yield return new WaitForSeconds(1f); }
+				Screenshot(new[] { "shop_mp_guest" });
 				foreach (string n in new[] { thing, good }) { ShopGoods.Row r = ShopRow(post, n); if (r == null) { ShopCheck(false, n + " in the guest's list"); continue; } ShopPay(me, r); int had = me.Inventory.GetItemCount(n); Traverse.Create(ui).Field("selectedBuyableItem").SetValue(r); ui.Button_Buy(); yield return ChessUntil(n + " bought through the host", () => me.Inventory.GetItemCount(n) == had + 1, 20f, ok); }
 				ShopCheck(!ShopGoods.Offered(thing), thing + " is off the guest's list"); try { ui.Button_Close(); } catch (Exception e) { ShopLog("(closing: " + e.Message + ")"); } OnRaftCommand(); yield return new WaitForSeconds(1f);
 			}

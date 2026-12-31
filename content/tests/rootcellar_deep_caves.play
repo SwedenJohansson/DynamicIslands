@@ -13,9 +13,9 @@ picture rc_cave_out -4.6 +2.5 16.8 -7.2 4.5 22.2
 picture rc_cave_out2 2.5 +2 35 -1.4 4.5 35
 walk -4.6 19.4 to -7.2 22.2 to -10.3 25.5 to -13.4 28.8 to -17.2 34.3 below=6.5
 picture rc_cave_junction -12.4 5.6 27.7 -17.2 5 34.3 light=20
-walk -17.2 34.3 to -18.5 36.5 to -19 41 to -16.5 45 to -15.5 45.5 below=9
+walk -17.2 34.3 to -18.5 36.5 to -19.2 41 to -20.4 43.6 below=9
 air rc_upperstore here
-picture rc_store_in -18.5 9 39 -14.5 8 46 light=20
+picture rc_store_in -20.0 8.6 43.2 -22.3 7.8 46 light=20
 open Upper store crate
 wait 2
 expect item Rope 2
