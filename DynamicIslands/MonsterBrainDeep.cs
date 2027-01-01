@@ -17,7 +17,7 @@ namespace DynamicIslands.Editor
 		/// <summary>Tests: how often it dived away from somebody it couldn't get at; how much health it got back.</summary>
 		public int Dived; public float Healed;
 		MonsterAttack plan; float planUntil, hideUntil = -1f, lastHurt = -99f, lastFight = -99f, lastChance, nextHeal, nextFan, strollUntil, fallSpeed; Vector3 heading; float seed = -1f;
-		int stabs; float breakUntil = -1f, breakNext = -1f, crowded; Vector3 breakTo;
+		bool struck = true, chained; int stabs; float breakUntil = -1f, breakNext = -1f, crowded; Vector3 breakTo;
 		/// <summary>Tests: how often it broke away from whoever stabbed or crowded it.</summary>
 		public int Broke;
 		float[] fan; static readonly float[] Ways = { 0f, 28f, -28f, 56f, -56f, 90f, -90f, 130f, -130f, 175f };
@@ -199,8 +199,21 @@ namespace DynamicIslands.Editor
 				float good = FreeWay(w, 0f, 8f * Reach) - Mathf.Abs(a) / 260f - Mathf.Max(0f, toward) * 0.5f - (Flat(At + w * 9f - Home).magnitude > kind.Leash * 0.9f ? 0.6f : 0f); if (good > best) { best = good; breakTo = w; }
 			}
 			breakUntil = Time.time + 1.4f; breakNext = breakUntil + 0.6f; nextAttack = Mathf.Max(nextAttack, breakUntil + UnityEngine.Random.Range(0.5f, 1.5f));
+			struck = false; if (UnityEngine.Random.value < (Sea.Tier >= 3 ? 0.7f : Sea.Tier == 2 ? 0.6f : 0.5f)) { MonsterAttack back = FarOne(); if (back != null) { plan = back; planUntil = breakUntil + 5f; nextAttack = breakUntil + 0.1f; } }
 			// (somebody in deep water beside it can be got at: it doesn't give up on them)
 			if (Target != null && Target.FeetPosition.y < -0.5f && DeepEnough(Target.FeetPosition, 0.7f)) lastChance = Time.time;
+		}
+
+		/// <summary>One of its attacks from a distance that it can do when it has got away: what it comes back with.</summary>
+		MonsterAttack FarOne()
+		{
+			MonsterAttack pick = null; float sum = 0f;
+			foreach (MonsterAttack a in kind.Attacks)
+			{
+				if (a.Weight <= 0f || a.Damage <= 0f || a.To < 5.5f || a.Boss && !boss && !Raging || OnlyAct >= 0 && a.Act != OnlyAct || breakUntil + 0.8f < readyAt[a.Act]) continue;
+				sum += a.Weight; if (UnityEngine.Random.value * sum <= a.Weight) pick = a;
+			}
+			return pick;
 		}
 
 		void DeepFollow(float dt)
@@ -208,7 +221,13 @@ namespace DynamicIslands.Editor
 			if (Target == null) { Lose("no player"); return; }
 			Vector3 chest = Target.FeetPosition + Vector3.up * 0.9f, d = chest - body.Middle, flat = Flat(d); float dist = d.magnitude, run = kind.Run * Speed;
 			if (Time.time - lastChance > 14f) { lastChance = Time.time; if (!Reachable(Target.FeetPosition) || Time.time < lastHurt + 8f) { Lose("can't get to the player"); return; } }
-			if (Time.time >= breakUntil && Time.time >= breakNext && dist < 6f * Reach && (stabs > 0 || crowded > 1f)) { if (stabs > 0 && StrikesBack(dist, flat)) return; BreakOff(flat); }
+			if (Time.time >= breakUntil && dist < 6f * Reach && (stabs > 0 || crowded > 1f))
+			{
+				// (it darts off once between two attacks: stabbed again before it has struck, it turns on them, the harder ones at once)
+				if (stabs > 0 && !struck) nextAttack = Mathf.Min(nextAttack, Time.time + (Sea.Tier >= 3 ? 0.15f : Sea.Tier == 2 ? 0.35f : 0.6f));
+				if (stabs > 0 && StrikesBack(dist, flat)) return;
+				if (Time.time >= (struck ? breakNext : breakUntil + 2.5f)) BreakOff(flat);
+			}
 			if (Time.time < breakUntil) { if (Sea.Crawls) Crawl(At + breakTo * 6f, run * 1.7f, dt, flat); else Steer(At + breakTo * 9f, run * 1.7f, dt); return; }
 			if (Time.time >= nextAttack && Time.time >= wakeUntil)
 			{
@@ -277,7 +296,10 @@ namespace DynamicIslands.Editor
 			else { velocity = Vector3.Lerp(velocity, Vector3.zero, Mathf.Min(1f, dt * 7f)); float y = Target != null && t < go - act.Locks && !goes ? Mathf.Clamp(chest.y - At.y, -1f, 1f) * 1.6f : 0f; Push((velocity + Vector3.up * y) * dt, dt * 3f); }
 			if (act.Reach == MonsterReach.Coil && (t >= act.Holds || t >= hit + f.For + 0.25f && !Gripped())) { LetGo(); return; }
 			if (t < how.Length) return;
+			struck = true;
 			float pace = (boss || Raging ? 0.68f : 1f) * UnityEngine.Random.Range(0.85f, 1.25f); readyAt[act.Act] = Time.time + act.Pause * pace; nextAttack = Time.time + Mathf.Max(1.1f, act.Pause * 0.5f) * pace; if (UnityEngine.Random.value < 0.5f) side = -side;
+			// (the hard ones now and then, the very hard ones every other time: another attack straight after this one, never a third)
+			chained = !chained && act.Damage > 0f && UnityEngine.Random.value < (Sea.Tier >= 3 ? 0.5f : Sea.Tier == 2 ? 0.2f : 0f) * (boss || Raging ? 1.5f : 1f); if (chained) nextAttack = Time.time + 0.2f;
 			Now = Target != null ? Doing.Follows : Doing.GoesHome; stuckAt = At; stuckSince = Time.time; lastChance = Time.time; haveGoal = false;
 		}
 
