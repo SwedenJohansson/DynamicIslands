@@ -1,0 +1,10 @@
+# the hollow between three rocks at the south-west edge: out of it on foot (2027-01-01)
+island Yesterday's Winter
+offset -0.0187 0.0226
+run CIPace 1
+walk -47.6 -79.9 to -45.3 -78.7 to -44.1 -78.1 to -41 -77.5 below=5
+walk -49.5 -80.3 to -47 -79.6 to -45.3 -79.2 to -44 -78.6 to -41 -78.5 below=5
+at -47.6 -79.9 h=3.2
+wait 1
+picture hollow08_a -47.6 4.9 -79.9 -41 4 -77.5
+picture hollow08_b -38 6 -76.5 -47 3.5 -79.6

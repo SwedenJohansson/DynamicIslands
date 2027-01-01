@@ -3160,6 +3160,7 @@ clear at -54.1 85.3 r=1.2 all only=^TP_BigRock03\b
 clear at -46.2 -70.8 r=1.2 all only=^TP_BigRock03\b
 clear at -94.2 79.4 r=1.2 all only=^TP_BigRock02\b
 clear at 49.0 45.7 r=1.2 all only=^Pickup_Landmark_Flower_Blue\b
+clear at -46.7 -85.8 r=1.2 all only=^TP_SmallRock01\b
 # zipline paths
 clear from -22.1 -51.7 to 9.1 -52.0 r=0.6 all body only=Tree(?!Log|_Stump)
 clear from 15.3 4.4 to -0.3 -12.9 r=0.6 all body only=Tree(?!Log|_Stump)
