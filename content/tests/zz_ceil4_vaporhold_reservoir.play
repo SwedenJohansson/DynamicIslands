@@ -1,0 +1,14 @@
+# Round a dug room at eye height (691)
+island Vaporhold Reservoir
+offset -2.527 -1.557
+hour 11
+weather Calm
+wait 10
+picture c4_vaporhold_reservoir_0e -75.7 6.2 -44.9 -72.7 6.9 -44.9 light=20
+picture c4_vaporhold_reservoir_0n -75.7 6.2 -44.9 -75.7 6.9 -41.9 light=20
+picture c4_vaporhold_reservoir_0w -75.7 6.2 -44.9 -78.7 6.9 -44.9 light=20
+picture c4_vaporhold_reservoir_0s -75.7 6.2 -44.9 -75.7 6.9 -47.9 light=20
+picture c4_vaporhold_reservoir_1e -77.0 6.2 -45.8 -74.0 6.9 -45.8 light=20
+picture c4_vaporhold_reservoir_1n -77.0 6.2 -45.8 -77.0 6.9 -42.8 light=20
+picture c4_vaporhold_reservoir_1w -77.0 6.2 -45.8 -80.0 6.9 -45.8 light=20
+picture c4_vaporhold_reservoir_1s -77.0 6.2 -45.8 -77.0 6.9 -48.8 light=20
