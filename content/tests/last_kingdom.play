@@ -72,7 +72,7 @@ expect step 15
 at 2 98 h=8.5
 zone wolfden
 kill Hyena
-expect step 16
+# (no 'expect step 16': a wolf can lead the player through the hut's zone, and the step is done early)
 at 11 86 h=13.5
 zone hermithut
 expect step 17
