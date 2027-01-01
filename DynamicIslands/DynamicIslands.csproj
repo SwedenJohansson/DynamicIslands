@@ -78,6 +78,7 @@
     <Compile Include="DevTestsPetsMore.cs" />
     <Compile Include="DevTestsFight.cs" />
     <Compile Include="DevTestsQuiet.cs" />
+    <Compile Include="DevTestsQuiet2.cs" />
     <Compile Include="DevTestsMonsterFilm.cs" />
     <Compile Include="DevTestsRecipeLeaves.cs" />
     <Compile Include="DevTestsFix35.cs" />

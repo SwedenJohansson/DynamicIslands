@@ -350,6 +350,7 @@ namespace DynamicIslands.Editor
 
 		#region Attacks
 
+		int lastPick = -1;
 		bool Choose(float dist, Vector3 d)
 		{
 			float off = Vector3.Angle(Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward, Flat(d)), sum = 0f; MonsterAttack pick = null; float reach = Mathf.Max(0.6f, Reach);
@@ -358,15 +359,17 @@ namespace DynamicIslands.Editor
 			{
 				if (a.Weight <= 0f || (a.Boss && !boss) || (OnlyAct >= 0 && a.Act != OnlyAct) || Time.time < readyAt[a.Act]) continue;
 				if (dist < a.From * reach || dist > a.To * reach || !InStage(a)) continue;
-				if (a.Blind) { sum += a.Weight; if (UnityEngine.Random.value * sum <= a.Weight) pick = a; continue; }
+				// (one in stages doesn't do the same again when it could do something else)
+				float weight = a.Weight * (kind.Stages > 1 && a.Act == lastPick ? 0.25f : 1f);
+				if (a.Blind) { sum += weight; if (UnityEngine.Random.value * sum <= weight) pick = a; continue; }
 				if (a.Angle < 300f && off > 50f && a.Reach != MonsterReach.Ring && a.Reach != MonsterReach.Ball) continue;
 				if (!kind.Water && dist > 3f && a.Reach != MonsterReach.Throw && Mathf.Abs(d.y) > 1.6f + 0.35f * dist) continue;
 				if (a.Reach == MonsterReach.Dash && !kind.Water && !kind.Ghostly && !Clear(Target.FeetPosition)) continue;
 				if (dist > 2.5f && !Sees(Target, 60f)) continue;
-				sum += a.Weight; if (UnityEngine.Random.value * sum <= a.Weight) pick = a;
+				sum += weight; if (UnityEngine.Random.value * sum <= weight) pick = a;
 			}
 			if (pick == null) return false;
-			Launch(pick); return true;
+			lastPick = pick.Act; Launch(pick); return true;
 		}
 
 		/// <summary>The ground runs on straight to there (no wall, no edge).</summary>
