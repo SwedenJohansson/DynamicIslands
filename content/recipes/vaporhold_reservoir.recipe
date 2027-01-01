@@ -327,6 +327,10 @@ brush flatten from -15.2 -31.6 to -15.2 -34.8 r=1.5 s=20 frames=200 h=4.9
 # ground there (9.9): the ground was cut over the join, a window to the sky in the roof 6 m in, behind the mouth's rim,
 # with pale shards round it (the rat's "open sky" at -76.4 -44.8, 11-16). The passage now dips 15 degrees from its mouth,
 # the join's floor 4.3, the room level from there - its top 1.6 m under the ground, its floor where it was)
+# (01-01: two ground cells were still cut open over the room: the hill raised over it, clear of the mouth)
+brush cover at -77.4 -46.9 r=1.7 h=9.6 fall=1.6
+brush cover at -76.0 -46.0 r=2.7 h=10.0 fall=1.4
+brush cover at -74.7 -45.1 r=3.2 h=10.3 fall=1.1
 dig -82,-50 -76.5,-46.3 r=1.75 slope=-15 as=vrservice
 # (11-16 w11D: the room's stroke logged floor 4.5 r=2.8 under ground 10.1 - its top at the ground, 24 ground cells cut
 # and the rat walked out on to the hill under open sky; CAVE_LESSONS 11-08: rock over a room by digging it deeper - a
