@@ -1419,20 +1419,6 @@ namespace DynamicIslands
 						if (there == null) continue;
 						foreach (int a in here) foreach (int b in there) { TryMove(g, a, b, false); TryMove(g, b, a, false); }
 					}
-					// (and a drop two cells off: under an edge that juts out the nearest spot is caught by it, the next is where the
-					// player lands - a shed's roof and a lift's roof came out as traps, walked off for real, 2027-01-01)
-					for (int n = 0; n < 2; n++)
-					{
-						List<int> off = g.At(i + 2 * di[n], j + 2 * dj[n]);
-						if (off == null) continue;
-						foreach (int a in here)
-							foreach (int b in off)
-							{
-								if (g.Kind[a] != 0 || g.Kind[b] != 0) continue;
-								float fall = g.Pos[a].y - g.Pos[b].y;
-								if (fall > 0.9f) TryMove(g, a, b, false); else if (fall < -0.9f) TryMove(g, b, a, false);
-							}
-					}
 					if (++work % 64 == 0 && slice.ElapsedMilliseconds >= 90) { hbProg++; yield return null; slice.Reset(); slice.Start(); }
 				}
 			}
@@ -2073,11 +2059,14 @@ namespace DynamicIslands
 			// Brinelab's walker stood on a 0.08 m bump of the den mouth's floor and its head met the roof the line's body passed
 			// under, bf13c 11-27)
 			bool swim = y < Mathf.Min(a.y, b.y) - 0.5f;
+			// (off an edge the player walks out level and then falls: on the slanted line between the spots the body went through the
+			// edge itself, and every flat roof more than 0.9 m up with a shed under it was a trap; FallCaught looks at the way down, 2027-01-01)
+			bool drop = Mathf.Abs(a.y - b.y) > 0.9f && Mathf.Min(a.y, b.y) > RSea - 1.6f;
 			int n = Mathf.FloorToInt(d.magnitude / 0.3f);
 			for (int i = 1; i <= n; i++)
 			{
 				float t = i / (n + 1f);
-				Vector3 m = Vector3.Lerp(a, b, t); m.y = swim ? y : Mathf.Lerp(a.y, b.y, t);
+				Vector3 m = Vector3.Lerp(a, b, t); m.y = swim || drop ? y : Mathf.Lerp(a.y, b.y, t);
 				if (!swim && Physics.Raycast(m + Vector3.up * RStepUp, Vector3.down, out RaycastHit gh, RStepUp + 0.3f, reachMask, QueryTriggerInteraction.Ignore) && gh.point.y > m.y)
 					m.y = gh.point.y;
 				// (ground the feet may touch - a bump of terrain between the spots - is the walk's own business, not a roof)
