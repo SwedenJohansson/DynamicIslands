@@ -1331,6 +1331,19 @@ namespace DynamicIslands
 						if (h.collider is TerrainCollider && h.point.y > RSea - 1.1f) landAbove = true;
 						// (a floor buried under the terrain or inside a rock is no floor: a ray carries on under the skin, PQ11 10-27)
 						if (h.normal.y >= 0.64f && Stands(h.point) && !InsideSolid(h.point + Vector3.up * 0.5f)) g.Add(h.point, 0, i * g.NZ + j);
+						// (on a built floor, beside a wall or a door post: a spot a little off the middle. A 1.1 m doorway leaves the body
+						// 0.5 m, less than a big island's cell - Wren's Move's study door lay between two rows of spots, 4 things out of
+						// reach behind a door the player walks through, 2027-01-01. The links sweep the body from the spot itself)
+						else if (h.normal.y >= 0.64f && !(h.collider is TerrainCollider))
+						{
+							float nd = g.Cell * 0.33f; RaycastHit nh;
+							for (int q = 0; q < 4; q++)
+							{
+								Vector3 np = h.point + new Vector3(q == 0 ? nd : q == 1 ? -nd : 0f, 0.4f, q == 2 ? nd : q == 3 ? -nd : 0f);
+								if (!Physics.Raycast(np, Vector3.down, out nh, 0.6f, mask, QueryTriggerInteraction.Ignore) || nh.normal.y < 0.64f || !Stands(nh.point) || InsideSolid(nh.point + Vector3.up * 0.5f)) continue;
+								g.Add(nh.point, 0, i * g.NZ + j); break;
+							}
+						}
 						from = h.point + Vector3.down * 0.03f;
 					}
 					if (hits > 0) lowest[i * g.NZ + j] = low;
