@@ -1593,6 +1593,8 @@ New in this release:
 - **Holes in cave roofs are closed**: in a few dug caves (Balboa Remade, Cistern Hall, Engine Court, Pneumatic Heights,
   Sandsunk Necropolis, Vaporhold Reservoir,
   Rootweave Caves) the hill was too thin over a room, so one saw the sky or a torn edge up there.
+- **Rootweave Caves' lower entrance is open**: some seconds after the island appeared, rock from the bear den beside it
+  could lie across the passage. A den's rock now keeps out of every dug passage, on your own islands too.
 - **World option Mirrored islands** (off by default): about one random custom island in three comes mirrored left to
   right, land and everything on it, so islands you know look new. Fixed per world, the same for every player; islands
   with a quest, plan and story islands, and islands with moving parts or events are never mirrored.
