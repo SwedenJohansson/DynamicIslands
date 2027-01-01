@@ -258,7 +258,7 @@ namespace DynamicIslands
 		/// <summary>Before a picture: the user's quality (when low is on). Returns whether it switched; pass that to GfxShotEnd.</summary>
 		static bool GfxShotBegin()
 		{
-			if (!gfxLow || gfxHigh == null) return false;
+			if (!gfxLow || gfxHigh == null || gfxAsIs) return false;
 			if (gfxShotDepth++ == 0 && !gfxStays) GfxRestore(false);
 			return true;
 		}
@@ -270,7 +270,8 @@ namespace DynamicIslands
 		}
 
 		/// <summary>Pictures come in rows: each switch reads all textures anew, and what the driver keeps of the old ones filled 20 GB in 90 pictures (12-29). Low again only when none came for 5 s.</summary>
-		static bool gfxStays; static float gfxShotAt;
+		static bool gfxStays; static float gfxShotAt; /// <summary>Pictures in the quality there is now: no switch, no texture read anew (DeepBeauty).</summary>
+		static bool gfxAsIs;
 		static IEnumerator GfxShotLow()
 		{
 			while (gfxLow && (gfxShotDepth > 0 || Time.realtimeSinceStartup - gfxShotAt < 5f)) yield return null;

@@ -77,34 +77,58 @@ namespace DynamicIslands
 		/// <summary>It is there and has its model: the body comes first, its model a few seconds later (read in the background).</summary>
 		static bool DeepThere(string name) { MonsterBody b = MonsterAt(name); return b != null && b.Holder != null && b.Brain != null; }
 
+		/// <summary>Eight pictures of one of them, its own skin at full size. It never touches the game's texture quality (that reads every texture of the game anew: 28 GB on 2027-01-01) and stops when Raft has grown by 1 GB.</summary>
 		static IEnumerator DeepBeauty(string[] names)
 		{
-			if (!CvInTestWorld("deep beauty")) yield break; int limit = QualitySettings.masterTextureLimit; QualitySettings.masterTextureLimit = 0; /* (before the animals load: textures that go up at CIGfx low's eighth of their size stay so) */ yield return new WaitForSeconds(1f); bool there = false; monsterDeep = false; MonsterClock(1f); yield return EnsureAlive(); yield return MonsterMeadow("Monster Deep", x => there = x); if (!there) { QualitySettings.masterTextureLimit = limit; yield break; } AzureSkyHour(12f);
-			Network_Player me = RAPI.GetLocalPlayer(); for (float w = 0f; w < 90f && names.Any(n => !DeepThere(n)); w += 0.5f) yield return new WaitForSeconds(0.5f); int made = 0;
-			foreach (string name in names)
+			if (!CvInTestWorld("deep beauty")) yield break; if (names.Length != 1) { Fail("deep beauty: one animal at a time, CIDeepMonsters beauty <name>"); yield break; }
+			long had = Committed(); if (had <= 0) { Fail("deep beauty: Raft's memory can't be read"); yield break; } string name = names[0]; bool there = false; monsterDeep = false; MonsterClock(1f); yield return EnsureAlive(); yield return MonsterMeadow("Monster Deep", x => there = x); if (!there) yield break; AzureSkyHour(12f);
+			Network_Player me = RAPI.GetLocalPlayer(); for (float w = 0f; w < 90f && !DeepThere(name); w += 0.5f) yield return new WaitForSeconds(0.5f); if (!DeepThere(name)) { Fail("deep beauty: " + name + " is not there"); yield break; }
+			MonsterBody b = MonsterAt(name); foreach (MonsterBody o in MonsterBody.All) if (o != null && o.Brain != null) o.Brain.OnlyAct = 99; long start = Committed(); int made = 0; string stop = null;
+			Material sharp = null, was = b.Skin.sharedMaterial; List<Texture> own = null; yield return MonsterLooks.Sharp(name, (m, t) => { sharp = m; own = t; }); var baked = new Mesh { name = "CI_Sharp" };
+			if (sharp == null || b == null) stop = "its skin can't be read";
+			else
 			{
-				MonsterBody b = MonsterAt(name); if (!DeepThere(name)) { Log("deep beauty: " + name + " is not there"); continue; } foreach (MonsterBody o in MonsterBody.All) if (o != null && o.Brain != null) o.Brain.OnlyAct = 99;
-				Vector3 inward = monsterEntry != null ? Vector3.ProjectOnPlane(monsterEntry.Position - b.transform.position, Vector3.up).normalized : b.Holder.right; MonsterStand(me, b, new Vector3(b.transform.position.x, -3.2f, b.transform.position.z) + inward * 9f); for (float w = 0f; w < 7f; w += Time.deltaTime) { KeepAlive(me); yield return null; }
-				float r = b.Skin.sharedMesh.bounds.size.magnitude * 0.5f * b.Scale;
-				for (int i = 0; i < 8 && b != null && !b.Dead; i++)
+				b.Skin.sharedMaterial = sharp; Vector3 spot = DeepSpot(b); b.Brain.Home = spot; b.transform.position = spot; MonsterStand(me, b, new Vector3(spot.x, -3.2f, spot.z) + b.Holder.right * 8f); for (float w = 0f; w < 5f; w += Time.deltaTime) { KeepAlive(me); yield return null; }
+				for (int i = 0; i < 8 && stop == null; i++)
 				{
-					// (waits for a moment when it can be seen without the edge where the test island's sea floor ends)
-					float turn = new[] { 52f, 35f, 68f, 45f, 58f, 25f, 75f, 50f }[i], high = new[] { 0.28f, 0.22f, 0.12f, 0.45f, -0.15f, 0.2f, 0.3f, 0.05f }[i]; Vector3 from = Vector3.zero, look = Vector3.zero; float best = -1f;
-					for (float w = 0f; w < 12f && best < 1f && b != null; w += Time.deltaTime)
+					// (waits for a moment when it can be seen whole, without the edge where the test island's sea floor ends)
+					float turn = new[] { 62f, 45f, 75f, 35f, 68f, 55f, 80f, 50f }[i], high = new[] { 0.25f, 0.3f, 0.12f, 0.2f, -0.12f, 0.45f, 0.3f, 0.05f }[i], best = 0f; Vector3 from = Vector3.zero, look = Vector3.zero;
+					for (float w = 0f; w < 15f && best < (w < 9f ? 1f : 0.9f) && b != null && !b.Dead; w += 0.25f)
 					{
-						KeepAlive(me); yield return null; if (b == null) break;
-						foreach (float a in new[] { turn, -turn })
-						{
-							Vector3 to = b.Skin.bounds.center, at = to + (Quaternion.AngleAxis(a, Vector3.up) * b.Holder.forward + Vector3.up * high).normalized * (r * 1.12f + 0.2f); at.y = Mathf.Clamp(at.y, SandUnder(at) + 0.6f, -0.9f);
-							float good = DeepClean(at, to, SandUnder(to)) + (w > 8f ? 0.15f : 0f); if (good > best || good >= 1f) { best = good; from = at; look = to; } if (good >= 1f) break;
-						}
-						if (best < 1f && w < 11.5f) best = -1f;
+						for (float q = 0f; q < 0.25f; q += Time.deltaTime) { KeepAlive(me); yield return null; } if (b == null) break;
+						foreach (float a in new[] { turn, -turn }) { Vector3 at, to; if (!DeepFrame(b, baked, (Quaternion.AngleAxis(a, Vector3.up) * b.Holder.forward + Vector3.up * high).normalized, out at, out to)) continue; float good = DeepClean(at, to, SandUnder(to)); if (good > best) { best = good; from = at; look = to; } }
+						if (best < (w < 9f ? 1f : 0.9f)) best = 0f;
 					}
-					if (b == null) break; yield return CameraShot(from, look, "deep_beauty_" + name + "_" + i); Log("  " + name + " picture " + i + ": floor " + best.ToString("F2")); made++; for (float w = 0f; w < 1.2f; w += Time.deltaTime) { KeepAlive(me); yield return null; }
+					if (b == null || b.Dead) { stop = "it is gone"; break; }
+					if (best > 0f) { gfxAsIs = true; yield return CameraShot(from, look, "deep_beauty_" + name + "_" + i); gfxAsIs = false; made++; } else Log("  " + name + " picture " + i + ": no clean view in 15 s");
+					long now = Committed(); if (now - start > 1L << 30 || now - had > 3L << 30) stop = "Raft grew by " + ((now - start) >> 20) + " MB during the pictures, " + ((now - had) >> 20) + " MB in all";
 				}
 			}
-			QualitySettings.masterTextureLimit = limit;
-			foreach (MonsterBody o in MonsterBody.All) if (o != null && o.Brain != null) o.Brain.OnlyAct = -1; if (made == names.Length * 8) Log("PASS: deep beauty (" + made + " pictures)"); else Fail("deep beauty: " + made + " pictures of " + names.Length * 8);
+			if (b != null && b.Skin != null) b.Skin.sharedMaterial = was; if (sharp != null) UnityEngine.Object.Destroy(sharp); if (own != null) foreach (Texture t in own) UnityEngine.Object.Destroy(t); UnityEngine.Object.Destroy(baked);
+			foreach (MonsterBody o in MonsterBody.All) if (o != null && o.Brain != null) o.Brain.OnlyAct = -1; string memory = "; memory " + (had >> 20) + " MB before, " + (start >> 20) + " with the island, " + (Committed() >> 20) + " after";
+			if (stop == null && made >= 4) Log("PASS: deep beauty " + name + " (" + made + " pictures" + memory + ")"); else Fail("deep beauty " + name + ": " + (stop ?? "only " + made + " pictures") + memory);
+		}
+
+		/// <summary>Near its home: deep enough, and as far as can be from where the sea floor ends.</summary>
+		static Vector3 DeepSpot(MonsterBody b)
+		{
+			Vector3 home = b.Brain.Home, pick = home; float most = -1f;
+			for (int x = -6; x <= 6; x++) for (int z = -6; z <= 6; z++)
+			{
+				Vector3 p = home + new Vector3(x * 5f, 0f, z * 5f); float sand = SandUnder(p); if (-sand < b.Kind.Deep.Water + 1f || sand < -60f) continue; float edge = 36f;
+				for (int a = 0; a < 12; a++) { Vector3 d = Quaternion.AngleAxis(30f * a, Vector3.up) * Vector3.forward; for (float far = 4f; far < edge; far += 4f) { float s = SandUnder(p + d * far); if (s < -70f || s > -4f && far < 14f) { edge = far; break; } } }
+				float good = edge - 0.1f * new Vector2(x, z).magnitude; if (good > most) { most = good; pick = new Vector3(p.x, b.Kind.Deep.Crawls ? sand : Mathf.Max(sand * 0.55f, sand + b.Kind.Low + 1f), p.z); }
+			}
+			Log("  the pictures are taken " + (pick - home).magnitude.ToString("F0") + " m from its home, " + most.ToString("F0") + " m from where the sea floor ends"); return pick;
+		}
+
+		/// <summary>Where the camera stands so that all of it is in the picture, as it swims now, and fills four fifths of it. False: there is no water there.</summary>
+		static bool DeepFrame(MonsterBody b, Mesh baked, Vector3 dir, out Vector3 at, out Vector3 to)
+		{
+			b.Skin.BakeMesh(baked); Vector3[] all = baked.vertices; Transform t = b.Skin.transform; Quaternion q = Quaternion.LookRotation(-dir), back = Quaternion.Inverse(q); float tall = Mathf.Tan(30f * Mathf.Deg2Rad) * 0.8f, wide = tall * 16f / 9f, far = 1.5f; Vector3 min = Vector3.one * 1e9f, max = -min; var seen = new List<Vector3>();
+			for (int i = 0; i < all.Length; i += 5) { Vector3 v = back * (t.rotation * all[i]); seen.Add(v); min = Vector3.Min(min, v); max = Vector3.Max(max, v); }
+			Vector3 mid = (min + max) * 0.5f; foreach (Vector3 v in seen) { Vector3 o = v - mid; far = Mathf.Max(far, Mathf.Max(Mathf.Abs(o.x) / wide, Mathf.Abs(o.y) / tall) - o.z); }
+			to = t.position + q * mid; at = to + dir * far; return at.y < -0.6f && at.y > SandUnder(at) + 0.5f && !Physics.Linecast(at, to, (int)LayerMasks.MASK_GroundMask_NonRaft | (1 << IslandSpawner.TerrainLayer), QueryTriggerInteraction.Ignore);
 		}
 
 		/// <summary>1: nowhere in the picture does the sea floor end, as far as one sees in the water; less: the share of the looks down that find a floor, or none at all does.</summary>

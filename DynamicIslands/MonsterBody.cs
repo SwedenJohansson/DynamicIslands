@@ -23,7 +23,8 @@ namespace DynamicIslands.Editor
 		public SkinnedMeshRenderer Skin { get; private set; }
 		/// <summary>The sea giants: until when a blow counts in full (while it strikes and just after); at other times it only grazes.</summary>
 		public float OpenUntil; /// <summary>How many blows it has had since its last attack began.</summary>
-		internal int Opened;
+		internal int Opened; /// <summary>How much quicker its attacks go than they were made: the big sea monsters, by tier, more below half their health. Kept from one attack's beginning to the next.</summary>
+		internal float Quick = 1f;
 		public int Act = -1; public float ActStart; public Vector3 ActTarget;
 		public bool Awake = true, Frozen;
 		/// <summary>Which stage of its fight it is in (kinds with Stages), by its health.</summary>
@@ -42,7 +43,7 @@ namespace DynamicIslands.Editor
 		public void PassThrough(Collider player) { if (player != null) foreach (Collider c in boxes) if (c != null) Physics.IgnoreCollision(c, player, true); }
 		public float ActTime { get { return Act < 0 ? 0f : (Time.time - ActStart) * Slow; } }
 		/// <summary>A bigger one reaches further and swings slower: as much time to get away.</summary>
-		public float Slow { get { return 1f / Mathf.Sqrt(Mathf.Clamp(Scale, 0.8f, 2.2f)); } }
+		public float Slow { get { return Quick / Mathf.Sqrt(Mathf.Clamp(Scale, 0.8f, 2.2f)); } }
 		public float Scale { get { return Ai != null ? Mathf.Max(0.05f, Ai.scaledSize) : 1f; } }
 		public bool Dead { get { return deadAt >= 0f; } }
 		/// <summary>Less than half of its health left (the sea monsters fight for their lives then).</summary>
@@ -338,6 +339,7 @@ namespace DynamicIslands.Editor
 		/// <summary>An attack begins here (every machine; the host decided it).</summary>
 		public void Play(int act, Vector3 target)
 		{
+			Quick = Kind == null || Kind.Deep == null || Kind.Deep.Tier < 2 ? 1f : Kind.Deep.Tier == 2 ? (LowHealth ? 1.12f : 1.05f) : LowHealth ? 1.2f : 1.1f;
 			Act = act; ActStart = Time.time; ActTarget = target; hitsDone = 0; Opened = 0; OpenUntil = Time.time + (Kind != null && Kind.Deep != null && Moves != null && act >= 0 && act < Moves.Acts.Length ? Moves.Acts[act].Length / Mathf.Max(0.2f, Slow) + 0.5f : 0f); if (Ghost != null) Ghost.Aims.Clear(); Struck = false; Holding = false; DashAt = null; Awake = true; Frozen = false;
 			MonsterSounds.Play(Kind, "act" + act, transform.position, Scale);
 		}

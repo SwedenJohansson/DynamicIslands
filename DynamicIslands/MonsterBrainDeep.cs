@@ -282,7 +282,7 @@ namespace DynamicIslands.Editor
 				if (act.Reach == MonsterReach.Coil) { Vector3 step = Vector3.Lerp(from, landing, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(act.GoFrom, act.GoTo, t))) - At; velocity = Vector3.zero; Push(step, step.magnitude + 0.02f); }
 				else
 				{
-					float v = act.GoSpeed * Mathf.Lerp(1f, Reach, 0.5f), far = v * (act.GoTo - act.GoFrom) / body.Slow * (DeepMovesOf.Gone(Mathf.InverseLerp(act.GoFrom, act.GoTo, t)) - DeepMovesOf.Gone(Mathf.InverseLerp(act.GoFrom, act.GoTo, ago)));
+					float v = act.GoSpeed * body.Quick * Mathf.Lerp(1f, Reach, 0.5f), far = v * (act.GoTo - act.GoFrom) / body.Slow * (DeepMovesOf.Gone(Mathf.InverseLerp(act.GoFrom, act.GoTo, t)) - DeepMovesOf.Gone(Mathf.InverseLerp(act.GoFrom, act.GoTo, ago)));
 					Vector3 way = act.Reach == MonsterReach.Dash ? dash : Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward; velocity = way * v * 0.5f; if (Sea.Crawls) Leap(way * far); else Push(way * far, Mathf.Abs(far) + 0.02f);
 				}
 			}
@@ -297,7 +297,7 @@ namespace DynamicIslands.Editor
 			if (act.Reach == MonsterReach.Coil && (t >= act.Holds || t >= hit + f.For + 0.25f && !Gripped())) { LetGo(); return; }
 			if (t < how.Length) return;
 			struck = true;
-			float pace = (boss || Raging ? 0.68f : 1f) * UnityEngine.Random.Range(0.85f, 1.25f); readyAt[act.Act] = Time.time + act.Pause * pace; nextAttack = Time.time + Mathf.Max(1.1f, act.Pause * 0.5f) * pace; if (UnityEngine.Random.value < 0.5f) side = -side;
+			float pace = (boss || Raging ? 0.68f : 1f) * (Sea.Tier >= 3 ? 0.85f : 1f) * UnityEngine.Random.Range(0.85f, 1.25f); readyAt[act.Act] = Time.time + act.Pause * pace; nextAttack = Time.time + Mathf.Max(1.1f, act.Pause * 0.5f) * pace; if (UnityEngine.Random.value < 0.5f) side = -side;
 			// (the hard ones now and then, the very hard ones every other time: another attack straight after this one, never a third)
 			chained = !chained && act.Damage > 0f && UnityEngine.Random.value < (Sea.Tier >= 3 ? 0.5f : Sea.Tier == 2 ? 0.2f : 0f) * (boss || Raging ? 1.5f : 1f); if (chained) nextAttack = Time.time + 0.2f;
 			Now = Target != null ? Doing.Follows : Doing.GoesHome; stuckAt = At; stuckSince = Time.time; lastChance = Time.time; haveGoal = false;

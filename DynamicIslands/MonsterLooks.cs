@@ -157,6 +157,18 @@ namespace DynamicIslands.Editor
 			return t;
 		}
 
+		/// <summary>Dev tests (pictures of one animal): its skin once more at full size, whatever the game's texture quality is - that leaves pictures without smaller copies alone. Whoever asks destroys all of it.</summary>
+		internal static IEnumerator Sharp(string name, Action<Material, List<Texture>> done)
+		{
+			string[] ends = { ".mon", "_c.jpg", "_n.jpg", "_m.jpg" }; byte[][] files = ends.Select(e => RaftIslands.ModFile(Folder + "/" + name + e)).ToArray(); Worked w = null; bool read = false;
+			ThreadPool.QueueUserWorkItem(_ => { try { w = Work(files, false); } catch (Exception e) { Debug.LogError("[CUSTOM ISLANDS] " + name + " sharp: " + e); } read = true; }); while (!read) yield return null;
+			if (w == null) { done(null, new List<Texture>()); yield break; }
+			Func<MonsterPictures.Pixels, byte[], TextureFormat, bool, Texture2D> one = (p, packed, format, linear) => { var top = new byte[p.W / 4 * (p.H / 4) * (format == TextureFormat.DXT1 ? 8 : 16)]; Array.Copy(packed, top, top.Length); var t = new Texture2D(p.W, p.H, format, false, linear) { name = "CI_Sharp", anisoLevel = 4, filterMode = FilterMode.Bilinear }; t.LoadRawTextureData(top); t.Apply(false, true); return t; };
+			var all = new List<Texture>(); Texture2D c = one(w.Colours, w.ColoursPacked, TextureFormat.DXT1, false), n = one(w.Bumps, w.BumpsPacked, TextureFormat.BC5, true), glow = w.Glow != null && w.GlowPacked != null ? one(w.Glow, w.GlowPacked, TextureFormat.DXT1, false) : null;
+			var shine = new Texture2D(w.ShineW, w.ShineH, TextureFormat.RGBA32, false, true) { name = "CI_Sharp" }; shine.SetPixels32(w.Shine); shine.Apply(false, true); foreach (Texture t in new Texture[] { c, n, shine, glow }) if (t != null) all.Add(t);
+			done(MaterialOf("Sharp", c, n, shine, glow), all);
+		}
+
 		static Material MaterialOf(string name, Texture c, Texture n, Texture shine, Texture glow)
 		{
 			var m = new Material(Shader.Find("Standard") ?? Shader.Find("Legacy Shaders/Diffuse")) { name = "CI_" + name, mainTexture = c, color = Color.white };
