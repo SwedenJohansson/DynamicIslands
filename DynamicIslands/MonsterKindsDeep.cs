@@ -57,7 +57,7 @@ namespace DynamicIslands.Editor
 		{
 			new MonsterKind
 			{
-				Name = "ColossalSquid", Label = "Colossal squid", Water = true, Deep = new DeepSea { Tier = 3, Water = 9f, Nose = 3f, Tail = 3.3f, Ring = 7f },
+				Name = "ColossalSquid", Label = "Colossal squid", Water = true, Deep = new DeepSea { Tier = 3, Water = 9f, Nose = 3f, Tail = 3.3f, Ring = 7f, Front = 0.5f, Back = 1.15f },
 				Hint = "folds its two long tentacles back, then shoots them out: whoever they catch is held and bitten until somebody hits it. Squirts ink and is gone backwards; close by, its arms close round you. Once it is badly hurt it spreads both tentacles and whirls round: swim up or down",
 				Length = 8f, Height = 1.1f, Radius = 0.6f, High = 0.60f, Low = 0.60f, Health = 720f, Walk = 1.5f, Run = 3.9f, Turn = 105f, Sight = 19f, Leash = 34f,
 				Attacks = Blows("ColossalSquid", N(11f, 7f, 1.6f), N(0f, 2f, 0f), N(5f, 12f, 0.7f), N(38f, 3.4f, 1.3f, 5f), N(40f, 9f, 2.4f, 7f)), Loot = new MonsterLoot[0],

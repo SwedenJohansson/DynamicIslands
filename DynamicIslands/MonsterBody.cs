@@ -22,7 +22,8 @@ namespace DynamicIslands.Editor
 		public MonsterBrain Brain { get; private set; }
 		public SkinnedMeshRenderer Skin { get; private set; }
 		/// <summary>The sea giants: until when a blow counts in full (while it strikes and just after); at other times it only grazes.</summary>
-		public float OpenUntil;
+		public float OpenUntil; /// <summary>How many blows it has had since its last attack began.</summary>
+		internal int Opened;
 		public int Act = -1; public float ActStart; public Vector3 ActTarget;
 		public bool Awake = true, Frozen;
 		/// <summary>Which stage of its fight it is in (kinds with Stages), by its health.</summary>
@@ -337,7 +338,7 @@ namespace DynamicIslands.Editor
 		/// <summary>An attack begins here (every machine; the host decided it).</summary>
 		public void Play(int act, Vector3 target)
 		{
-			Act = act; ActStart = Time.time; ActTarget = target; hitsDone = 0; OpenUntil = Time.time + (Kind != null && Kind.Deep != null && Moves != null && act >= 0 && act < Moves.Acts.Length ? Moves.Acts[act].Length / Mathf.Max(0.2f, Slow) + 0.5f : 0f); if (Ghost != null) Ghost.Aims.Clear(); Struck = false; Holding = false; DashAt = null; Awake = true; Frozen = false;
+			Act = act; ActStart = Time.time; ActTarget = target; hitsDone = 0; Opened = 0; OpenUntil = Time.time + (Kind != null && Kind.Deep != null && Moves != null && act >= 0 && act < Moves.Acts.Length ? Moves.Acts[act].Length / Mathf.Max(0.2f, Slow) + 0.5f : 0f); if (Ghost != null) Ghost.Aims.Clear(); Struck = false; Holding = false; DashAt = null; Awake = true; Frozen = false;
 			MonsterSounds.Play(Kind, "act" + act, transform.position, Scale);
 		}
 
