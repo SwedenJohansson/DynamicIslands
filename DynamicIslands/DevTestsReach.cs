@@ -1637,6 +1637,43 @@ namespace DynamicIslands
 				}
 				if (zl > 0) report.Add("REACH " + name + " | ziplines | - | NOTE " + zl + " line(s) ridden near end to far end: " + zs + " hook-on spots" + (zHidden > 0 ? "; " + zHidden + " of them shown later by the quest" : ""));
 			}
+			// (a platform that carries the player - a lift, a mine wagon: its two ends are linked both ways, from the floor beside
+			// or on it at one end to the floor at the other. The Deep Count's mine came out as one big trap: the check knew no
+			// lift, 2027-01-01. Pieces that move as one - the same name, the same way - are one platform)
+			{
+				int lifts = 0, spots = 0;
+				foreach (var ride in e.Root.GetComponentsInChildren<IslandBehaviour>(false).Where(m => m.Carry && m.Offset.sqrMagnitude > 1f && m.GetComponent<IslandObjectRef>() != null)
+					.GroupBy(m => { string rn = m.GetComponent<IslandObjectRef>().Name; return (rn.Length > 0 ? rn : "#" + m.GetComponent<IslandObjectRef>().Index) + m.Offset.ToString("F1"); }))
+				{
+					var rb = new Bounds(); bool any = false;
+					float gone = Mathf.SmoothStep(0f, 1f, ride.First().Current);
+					foreach (IslandBehaviour m in ride)
+						foreach (Collider rc in m.GetComponentsInChildren<Collider>(false))
+						{ if (rc.isTrigger || !rc.enabled) continue; if (!any) { rb = rc.bounds; any = true; } else rb.Encapsulate(rc.bounds); }
+					if (!any) continue;
+					Vector3 way = ride.First().Offset;
+					var ends = new List<int>[2];
+					for (int end = 0; end < 2; end++)
+					{
+						var eb = new Bounds(rb.center + way * (end - gone), rb.size);
+						ends[end] = NearNodes(g, eb, 1.5f).Where(k => g.Kind[k] == 0 && g.Pos[k].x > eb.min.x - 1.5f && g.Pos[k].x < eb.max.x + 1.5f && g.Pos[k].z > eb.min.z - 1.5f && g.Pos[k].z < eb.max.z + 1.5f
+							&& g.Pos[k].y > eb.min.y - 0.8f && g.Pos[k].y < eb.min.y + 1.4f).ToList();
+					}
+					string what = ride.First().GetComponent<IslandObjectRef>().Name;
+					if (ends[0].Count == 0 || ends[1].Count == 0)
+					{ report.Add("REACH " + name + " | platform '" + what + "' | - | NOTE no standing spot at its " + (ends[0].Count == 0 ? "first" : "second") + " end"); continue; }
+					int s0 = spots;
+					for (int end = 0; end < 2; end++)
+						foreach (int k in ends[end])
+						{
+							Vector3 over = g.Pos[k] + way * (end == 0 ? 1f : -1f);
+							int dst = ends[1 - end].OrderBy(x => (g.Pos[x] - over).sqrMagnitude).First();
+							if (dst != k) { g.Link(k, dst); g.Tele.Add(ReachGrid.TeleKey(k, dst)); spots++; }
+						}
+					if (spots > s0) lifts++;
+				}
+				if (lifts > 0) report.Add("REACH " + name + " | platforms | - | NOTE " + lifts + " lift(s) or wagon(s) ridden both ways: " + spots + " spots");
+			}
 			// where the open sea is: the grid's edge
 			var sea = new List<int>();
 			for (int k = 0; k < g.Pos.Count; k++)
