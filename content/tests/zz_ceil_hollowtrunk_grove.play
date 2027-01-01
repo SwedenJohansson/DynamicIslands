@@ -1,0 +1,7 @@
+# Ceilings the ground cuts through (691, 2027-01-01); places as in the saved island
+island Hollowtrunk Grove
+offset -0.993 1.156
+hour 11
+weather Calm
+wait 10
+picture ceil_hollowtrunk_grove_0 10.8 3.8 -16.2 12.6 6.8 -15.6 light=20

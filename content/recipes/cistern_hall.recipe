@@ -514,6 +514,9 @@ clear at 62 -63 r=3 only=(?i)boulder|rock|tree|bush
 brush flatten at 46 -47.6 r=5.4 s=20 frames=300 h=12.4
 brush smooth at 46 -47.6 r=6.5 s=3 frames=10
 clear at 45.5 -46.5 r=6 only=(?i)boulder|rock|tree|bush|palm|bamboo
+# (691: the ground cut through a dug ceiling here; S0/covers.py)
+brush cover at 47.7 -52.8 r=4.2 h=12.6 fall=1.6
+brush cover at 53.3 -41.7 r=4.2 h=12.6 fall=1.2
 call kit_sys x=39 z=-47 yaw=90 side=-1 len=15 bend=5 branch=7 blen=1 gap=7 in2=11 r=1.75 roomr=3 dirt=2 mush=4 stone=0 vines=0 titanium=0 as=chcis
 prop chcis cave.rock=plain
 # the third cistern room, at the passage's bend under the summit

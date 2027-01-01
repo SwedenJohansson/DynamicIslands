@@ -1,0 +1,8 @@
+# Ceilings the ground cuts through (691, 2027-01-01); places as in the saved island
+island Pneumatic Heights
+offset 1.929 -0.450
+hour 11
+weather Calm
+wait 10
+picture ceil_pneumatic_heights_0 46.9 6.7 2.9 49.8 12.1 3.8 light=20
+picture ceil_pneumatic_heights_1 49.0 6.7 6.1 51.9 12.1 7.0 light=20

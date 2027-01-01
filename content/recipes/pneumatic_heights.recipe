@@ -240,6 +240,8 @@ brush flatten at 44.7 4.8 r=2.6 s=20 frames=200 h=11.8
 brush flatten at 43.7 5.8 r=3.4 s=20 frames=300 h=12.4
 brush smooth at 44 5.4 r=4.5 s=3 frames=8
 clear at 44.2 5.4 r=4.5 only=(?i)boulder|rock|tree|bush|palm|bamboo
+# (691: the ground cut through a dug ceiling here; S0/covers.py)
+brush cover at 49.0 7.4 r=3.9 h=13.5 fall=1.6
 # (12-29: in by the one mouth and out by the other in one stroke: as two digs that met, each one's rock came through the
 # other's skin in dark, ragged patches at both mouths)
 dig 37,2 51,2 51,-4 46,-6 37,-6 r=1.75 as=phtubes

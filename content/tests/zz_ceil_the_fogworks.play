@@ -1,0 +1,8 @@
+# Ceilings the ground cuts through (691, 2027-01-01); places as in the saved island
+island The Fogworks
+offset -0.227 12.819
+hour 11
+weather Calm
+wait 10
+picture ceil_the_fogworks_0 -48.4 4.0 -34.6 -45.8 9.0 -33.7 light=20
+picture ceil_the_fogworks_1 -50.2 4.0 -36.2 -47.6 9.0 -35.3 light=20

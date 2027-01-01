@@ -198,6 +198,11 @@ clear at -18 76 r=3 only=(?i)boulder|rock|tree|bush
 brush flatten at 2 63 r=5.5 s=20 frames=300 h=12.4
 brush smooth at 2 63 r=8 s=4 frames=30
 clear at 2 63 r=7 only=(?i)boulder|rock|tree|bush
+# (691: the chamber reaches to x 9, the raised ground ended at 5: open sky in its ceiling)
+brush flatten at 12 61 r=5 s=20 frames=300 h=10
+brush flatten at 7 61.5 r=6.5 s=20 frames=300 h=12.6
+brush smooth at 13 61 r=4 s=4 frames=30
+clear at 8 61.5 r=8 only=(?i)boulder|rock|tree|bush
 call kit_sys x=-2 z=75 yaw=180 side=1 len=24 bend=10 branch=12 blen=4 gap=16 in2=14 r=1.75 roomr=2.5 dirt=4 mush=5 stone=3 vines=3 titanium=0 gate=1 as=bagravel
 prop bagravel cave.rock=plain
 place Zone_Trigger bagravelzone at -10 80.5 h=6.4

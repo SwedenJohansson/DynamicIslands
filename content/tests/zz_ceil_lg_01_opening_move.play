@@ -1,0 +1,7 @@
+# Ceilings the ground cuts through (691, 2027-01-01); places as in the saved island
+island Opening Move
+offset 0.729 0.016
+hour 11
+weather Calm
+wait 10
+picture ceil_lg_01_opening_move_0 -66.3 5.6 4.9 -64.7 8.2 5.5 light=20

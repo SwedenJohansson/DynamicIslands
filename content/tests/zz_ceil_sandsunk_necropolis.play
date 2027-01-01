@@ -1,0 +1,7 @@
+# Ceilings the ground cuts through (691, 2027-01-01); places as in the saved island
+island Sandsunk Necropolis
+offset -1.427 2.196
+hour 11
+weather Calm
+wait 10
+picture ceil_sandsunk_necropolis_0 -36.7 5.3 1.6 -33.8 10.7 2.5 light=20

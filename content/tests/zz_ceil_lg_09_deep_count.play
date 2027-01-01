@@ -1,0 +1,7 @@
+# Ceilings the ground cuts through (691, 2027-01-01); places as in the saved island
+island The Deep Count
+offset -0.028 -1.269
+hour 11
+weather Calm
+wait 10
+picture ceil_lg_09_deep_count_0 -46.2 19.2 40.7 -42.4 26.6 41.9 light=20

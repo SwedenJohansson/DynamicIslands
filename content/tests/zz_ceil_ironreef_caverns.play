@@ -1,0 +1,8 @@
+# Ceilings the ground cuts through (691, 2027-01-01); places as in the saved island
+island Ironreef Caverns
+offset 2.397 -0.438
+hour 11
+weather Calm
+wait 10
+picture ceil_ironreef_caverns_0 -32.4 21.0 -25.8 -30.8 23.5 -25.2 light=20
+picture ceil_ironreef_caverns_1 -28.4 17.7 -39.2 -26.8 20.2 -38.7 light=20

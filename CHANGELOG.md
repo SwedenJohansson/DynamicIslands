@@ -1583,6 +1583,8 @@ New in this release:
 ## 2026-10-25: Mirrored islands
 
 ### New
+- **Holes in cave roofs are closed**: in a few dug caves (Balboa Remade, Cistern Hall, Engine Court, Pneumatic Heights,
+  Rootweave Caves) the hill was too thin over a room, so one saw the sky or a torn edge up there.
 - **World option Mirrored islands** (off by default): about one random custom island in three comes mirrored left to
   right, land and everything on it, so islands you know look new. Fixed per world, the same for every player; islands
   with a quest, plan and story islands, and islands with moving parts or events are never mirrored.

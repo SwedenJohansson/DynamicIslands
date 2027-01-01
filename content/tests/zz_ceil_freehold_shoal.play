@@ -1,0 +1,7 @@
+# Ceilings the ground cuts through (691, 2027-01-01); places as in the saved island
+island Freehold Shoal
+offset 1.935 0.347
+hour 11
+weather Calm
+wait 10
+picture ceil_freehold_shoal_0 40.9 4.8 40.2 42.5 7.3 40.8 light=20

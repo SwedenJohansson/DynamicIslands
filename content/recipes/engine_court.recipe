@@ -385,6 +385,9 @@ brush flatten at 50 -42 r=5.4 s=20 frames=200 h=18
 brush flatten at 47.9 -36.5 r=2.8 s=20 frames=200 h=17.2
 brush auto at 50 -42 r=19 s=10 frames=25
 clear at 50 -42 r=19 only=(?i)boulder|rock|tree|bush|palm|coral|algae|flower
+# (691: the ground cut through a dug ceiling here; S0/covers.py)
+brush cover at 47.8 -44.9 r=3.0 h=14.7 fall=0.7
+brush cover at 46.8 -45.9 r=3.0 h=14.7 fall=0.7
 dig 40.2,-32.2 47.9,-39.9 r=1.75 slope=8 as=ecpump
 dig 47.9,-39.9 51.4,-43.4 r=3 as=ecpump
 dig 50.4,-42.4 46,-46.8 r=1.8 slope=0 as=ecpump

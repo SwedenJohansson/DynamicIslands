@@ -1,0 +1,7 @@
+# Ceilings the ground cuts through (691, 2027-01-01); places as in the saved island
+island Wreckers' Cove
+offset 0.958 24.262
+hour 11
+weather Calm
+wait 10
+picture ceil_wreckers_cove_0 -45.8 8.1 58.7 -44.0 11.1 59.3 light=20

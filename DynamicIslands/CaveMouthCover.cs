@@ -547,6 +547,7 @@ namespace DynamicIslands.Editor
 		/// <summary>Build a little each frame (12-30: 0.3 s at once for every den, a jerk as the island came up).</summary>
 		public static IEnumerator BuildLater(GameObject den, MeshRenderer skin)
 		{
+			Left++;
 			while (busy) yield return null; // (one den at a time)
 			busy = true;
 			int faces = -1, frames = 0;
@@ -566,13 +567,15 @@ namespace DynamicIslands.Editor
 				yield return null;
 			}
 			(e as IDisposable)?.Dispose();
-			busy = false;
+			busy = false; Left--;
 			if (faces >= 0) Debug.Log("[CUSTOM ISLANDS] Den's mouth: " + HolesSeen + " look(s) into the hill, " + GapsSeen + " gap(s), " + faces + " faces of rock laid over them, "
 				+ AreaLaid.ToString("0.0") + " m2, " + spent + " ms in " + frames + " frames, the longest " + longest + " (" + at + ")");
 			if (den != null) CaveLit.Mark(den);
 		}
 
 		static bool busy;
+		/// <summary>Dens whose mouths are not covered yet: a hill with two of them is changed twice, one after the other.</summary>
+		internal static int Left { get; private set; }
 		static string Doing = "";
 		const long SliceMs = 3;
 

@@ -1,0 +1,7 @@
+# Ceilings the ground cuts through (691, 2027-01-01); places as in the saved island
+island Balboa Remade
+offset 0.513 0.868
+hour 11
+weather Calm
+wait 10
+picture ceil_balboa_remade_0 4.9 5.7 62.3 7.2 9.7 63.0 light=20

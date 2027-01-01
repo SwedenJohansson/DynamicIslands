@@ -1,0 +1,7 @@
+# Ceilings the ground cuts through (691, 2027-01-01); places as in the saved island
+island Saint Agnes Sanatorium
+offset 0.369 1.404
+hour 11
+weather Calm
+wait 10
+picture ceil_saint_agnes_sanatorium_0 -25.7 8.4 40.9 -24.2 10.6 41.4 light=20

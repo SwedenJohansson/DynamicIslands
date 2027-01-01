@@ -390,6 +390,10 @@ clear from 43 23.8 to 37 23.8 r=2.4 body only=^(?!.*(Boulder|Rock|Cliff|Stone)).
 brush flatten at 23.8 27.9 r=2.6 s=20 frames=200 h=17.4
 brush smooth at 24 28 r=4 s=4 frames=20
 clear at 23.8 27.9 r=3.5 only=(?i)boulder|rock|tree|bush|palm|bamboo
+# (691: the ground cut through a dug ceiling here; S0/covers.py)
+brush cover at 20.5 29.5 r=3.0 h=19.8 fall=1.4
+brush cover at 28.2 23.7 r=2.2 h=14.1 fall=1.6
+brush cover at 26.1 24.3 r=3.0 h=14.3 fall=1.2
 dig 16,39.5 17,33 18,29 r=1.75 slope=-2 as=rwroot
 dig 18,29 21.5,27.5 r=3.2 as=rwroot
 dig 37,23.8 33,23.6 29,23.5 r=1.75 slope=0 as=rwroot
@@ -397,6 +401,8 @@ dig 21.5,27.5 24,24.5 29,23.5 r=1.75 slope=-18 as=rwroot
 dig 29,23.5 25.5,20 r=2.5 as=rwroot
 dig 18,28 16.5,23.5 r=1.75 as=rwroot
 dig 16.5,23.5 16,18 r=2.8 as=rwroot
+# (a scattered boulder of the hill above hung through the roof)
+clear at 28.3 26.5 r=1.5 all only=SmallBoulder4
 caveloot rwroot dirt=4 mush=5 stone=0 vines=3
 # (no loot on the thorn pit's planks and spikes)
 clear from 16.5 24 to 16.2 17.5 r=2.6 all only=^Pickup_Landmark_(Mushroom|DirtPickup|Rock)

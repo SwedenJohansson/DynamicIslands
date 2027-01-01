@@ -1,0 +1,10 @@
+# Ceilings the ground cuts through (691, 2027-01-01); places as in the saved island
+island Rootweave Caves
+offset 2.647 2.241
+hour 11
+weather Calm
+wait 10
+picture ceil_rootweave_caves_0 17.4 13.0 31.2 20.3 18.4 32.1 light=20
+picture ceil_rootweave_caves_1 26.6 10.1 25.8 28.2 12.6 26.4 light=20
+picture ceil_rootweave_caves_2 28.6 9.1 25.2 30.2 11.6 25.8 light=20
+picture ceil_rootweave_caves_3 28.2 9.1 25.1 30.5 13.1 25.9 light=20

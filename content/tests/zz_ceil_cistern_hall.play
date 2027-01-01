@@ -1,0 +1,8 @@
+# Ceilings the ground cuts through (691, 2027-01-01); places as in the saved island
+island Cistern Hall
+offset -0.558 1.531
+hour 11
+weather Calm
+wait 10
+picture ceil_cistern_hall_0 45.4 5.9 -51.8 48.0 10.9 -50.9 light=20
+picture ceil_cistern_hall_1 51.1 5.9 -40.8 53.8 10.9 -39.9 light=20

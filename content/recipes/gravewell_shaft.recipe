@@ -251,6 +251,8 @@ caveloot gwbore dirt=0 mush=0 stone=3 vines=0 titanium=1 wet=1
 prop gwbore cave.rock=plain
 # the side pit off the chamber, down and away from the pit (its own group: no loot among the stakes)
 dig -10.8,11.6 -13.6,9.4 -15.6,7.6 r=1.6 slope=-25 as=gwpit
+# (a loose stone of the hill above stuck in the pit way's wall)
+clear at -13.3 9.7 r=1 all only=Landmark_Rock_2
 prop gwpit cave.rock=plain
 # cavecheck inside gwboreair gwpitwarn gwspikes
 place Zone_Trigger gwboreair at -9.9 9.9 h=3

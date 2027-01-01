@@ -1,0 +1,7 @@
+# Ceilings the ground cuts through (691, 2027-01-01); places as in the saved island
+island The Meridian Forward
+offset 7.185 3.007
+hour 11
+weather Calm
+wait 10
+picture ceil_lg_03_meridian_forward_0 -5.5 5.2 48.1 -3.4 8.8 48.8 light=20

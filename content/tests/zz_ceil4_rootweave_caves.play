@@ -1,0 +1,14 @@
+# Round a dug room at eye height (691)
+island Rootweave Caves
+offset 2.647 2.241
+hour 11
+weather Calm
+wait 10
+picture c4_rootweave_caves_0e 29.6 9.7 25.6 32.6 10.4 25.6 light=20
+picture c4_rootweave_caves_0n 29.6 9.7 25.6 29.6 10.4 28.6 light=20
+picture c4_rootweave_caves_0w 29.6 9.7 25.6 26.6 10.4 25.6 light=20
+picture c4_rootweave_caves_0s 29.6 9.7 25.6 29.6 10.4 22.6 light=20
+picture c4_rootweave_caves_1e 19.2 13.6 31.8 22.2 14.3 31.8 light=20
+picture c4_rootweave_caves_1n 19.2 13.6 31.8 19.2 14.3 34.8 light=20
+picture c4_rootweave_caves_1w 19.2 13.6 31.8 16.2 14.3 31.8 light=20
+picture c4_rootweave_caves_1s 19.2 13.6 31.8 19.2 14.3 28.8 light=20

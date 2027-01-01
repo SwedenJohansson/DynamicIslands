@@ -13,7 +13,9 @@ picture ba_gravel_out -10 14 92 -10 9 75
 picture ba_gravel_mouth -10 9 88 -18 7 75
 # In by the open east... the open mouth (mouth 2), along the passage to the trunk, then the branch to the chamber
 walk -18 79 to -18 75 to -18 66 to -13 54 to -8 51 to -2 53 to -2 63 to 2 63 to 6 62 below=14
-picture ba_gravel_in -4 8.2 63 6 7 62 light=20
+# (the camera in the tunnel, not in the rock beside it)
+picture ba_gravel_in -1.4 7.9 63 6 6.2 62.3 light=20
+picture ba_gravel_back 5.6 7 62.6 -2 7.6 62 light=20
 open Rangers' gravel cache
 wait 2
 expect item Rope 2

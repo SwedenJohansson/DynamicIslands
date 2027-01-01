@@ -1,0 +1,14 @@
+# Round a dug room at eye height (691)
+island Ironreef Caverns
+offset 2.397 -0.438
+hour 11
+weather Calm
+wait 10
+picture c4_ironreef_caverns_0e -31.4 21.6 -25.4 -28.4 22.3 -25.4 light=20
+picture c4_ironreef_caverns_0n -31.4 21.6 -25.4 -31.4 22.3 -22.4 light=20
+picture c4_ironreef_caverns_0w -31.4 21.6 -25.4 -34.4 22.3 -25.4 light=20
+picture c4_ironreef_caverns_0s -31.4 21.6 -25.4 -31.4 22.3 -28.4 light=20
+picture c4_ironreef_caverns_1e -27.4 18.3 -38.9 -24.4 19.0 -38.9 light=20
+picture c4_ironreef_caverns_1n -27.4 18.3 -38.9 -27.4 19.0 -35.9 light=20
+picture c4_ironreef_caverns_1w -27.4 18.3 -38.9 -30.4 19.0 -38.9 light=20
+picture c4_ironreef_caverns_1s -27.4 18.3 -38.9 -27.4 19.0 -41.9 light=20

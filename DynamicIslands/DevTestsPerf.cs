@@ -387,6 +387,8 @@ namespace DynamicIslands
 			Log("hills made after " + (Time.realtimeSinceStartup - from).ToString("0.0") + " s more");
 			// (the dens' walls come after the hill, their outside cut and coloured a step a frame after that: counted once nothing of them has
 			// changed for 5 s - 12-25: 2 s at a time, and a memory clean-up of 0.7 s in it had a wall counted before its outside was cut)
+			// (the dens of one hill are covered one after the other, each changing the hill: player 2 was counted between two, 2027-01-01)
+			for (float until = Time.realtimeSinceStartup + 45f; Time.realtimeSinceStartup < until && Editor.CaveMouthCover.Left > 0; ) yield return new WaitForSecondsRealtime(0.25f);
 			string was = null; float since = Time.realtimeSinceStartup;
 			for (float until = since + 40f; Time.realtimeSinceStartup < until && Time.realtimeSinceStartup - since < 5f; )
 			{

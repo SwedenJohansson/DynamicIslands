@@ -1,0 +1,10 @@
+# Round a dug room at eye height (691)
+island Saint Agnes Sanatorium
+offset 0.369 1.404
+hour 11
+weather Calm
+wait 10
+picture c4_saint_agnes_sanatorium_0e -24.8 9.0 41.2 -21.8 9.7 41.2 light=20
+picture c4_saint_agnes_sanatorium_0n -24.8 9.0 41.2 -24.8 9.7 44.2 light=20
+picture c4_saint_agnes_sanatorium_0w -24.8 9.0 41.2 -27.8 9.7 41.2 light=20
+picture c4_saint_agnes_sanatorium_0s -24.8 9.0 41.2 -24.8 9.7 38.2 light=20

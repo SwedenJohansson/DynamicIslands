@@ -1,0 +1,7 @@
+# Ceilings the ground cuts through (691, 2027-01-01); places as in the saved island
+island Pendulum Isle
+offset -0.014 -0.389
+hour 11
+weather Calm
+wait 10
+picture ceil_pendulum_isle_0 -53.6 6.4 -16.6 -51.3 10.4 -15.9 light=20

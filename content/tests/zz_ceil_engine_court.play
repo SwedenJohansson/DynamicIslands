@@ -1,0 +1,7 @@
+# Ceilings the ground cuts through (691, 2027-01-01); places as in the saved island
+island Engine Court
+offset 1.986 0.579
+hour 11
+weather Calm
+wait 10
+picture ceil_engine_court_0 45.8 10.4 -47.2 47.4 13.0 -46.6 light=20

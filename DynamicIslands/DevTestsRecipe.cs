@@ -3948,6 +3948,43 @@ namespace DynamicIslands
 			return made;
 		}
 
+		/// <summary>What grows or lies on the land (scattered by the recipe too): it goes up with the ground, a building does not.</summary>
+		static readonly Regex CoverNature = new Regex(@"(Tree|Palm|Bamboo|Bush|Boulder|Rock|Stone|Flower|Grass|Fern|Mushroom|Plant|Log|Stump|Driftwood|Shell|Pineapple|Mango|Watermelon|Dirt|Silver_Algae|Cactus|Reed)", RegexOptions.IgnoreCase);
+
+		/// <summary>brush cover at x z r= h= [fall=0.6]: the ground there built up to h within r, falling off so many m a metre round it; higher ground
+		/// stays as it is (a flatten cut a shelf into the hill beside it). What stands loose on it goes up with it. Before a dug
+		/// room under it: its ceiling stays whole with 2 m of ground over it (691, 2027-01-01).</summary>
+		static string Cover(Vector2 at, float r, float h, float fall)
+		{
+			Terrain land = terraineditor.terrain;
+			if (land == null || land.terrainData == null) return "brush cover: no land";
+			TerrainData td = land.terrainData; int res = td.heightmapResolution; Vector3 o = land.transform.position; float q = td.size.x / (res - 1);
+			float top = DynamicIslands.EditorWaterLevel + h - o.y, reach = r + 40f;
+			int x0 = Mathf.Clamp(Mathf.FloorToInt((at.x - reach - o.x) / q), 0, res - 1), x1 = Mathf.Clamp(Mathf.CeilToInt((at.x + reach - o.x) / q), 0, res - 1);
+			int z0 = Mathf.Clamp(Mathf.FloorToInt((at.y - reach - o.z) / q), 0, res - 1), z1 = Mathf.Clamp(Mathf.CeilToInt((at.y + reach - o.z) / q), 0, res - 1);
+			float[,] hs = td.GetHeights(x0, z0, x1 - x0 + 1, z1 - z0 + 1); int n = 0; float most = 0f;
+			var was = new List<KeyValuePair<Transform, float>>();
+			foreach (Transform c in GameObject.Find("PlacedObjects").transform)
+			{
+				Vector3 c0 = c.position; if (new Vector2(c0.x - at.x, c0.z - at.y).magnitude > reach || c.GetComponentInChildren<DigTunnel>(true) != null) continue;
+				float g = land.SampleHeight(c0) + o.y; if (Mathf.Abs(c0.y - g) < 1.5f) was.Add(new KeyValuePair<Transform, float>(c, g));
+			}
+			for (int z = 0; z < hs.GetLength(0); z++)
+				for (int x = 0; x < hs.GetLength(1); x++)
+				{
+					float d = new Vector2(o.x + (x0 + x) * q - at.x, o.z + (z0 + z) * q - at.y).magnitude, want = top - Mathf.Max(0f, d - r) * fall, have = hs[z, x] * td.size.y;
+					if (want <= have) continue;
+					// (never land made of water: the shore stays where it is)
+					if (have + o.y < DynamicIslands.EditorWaterLevel) continue;
+					most = Mathf.Max(most, want - have); hs[z, x] = want / td.size.y; n++;
+				}
+			if (n > 0) { td.SetHeights(x0, z0, hs); Physics.SyncTransforms(); }
+			int up = 0; var built = new List<string>();
+			foreach (var k in was) { float d = land.SampleHeight(k.Key.position) + o.y - k.Value; if (d <= 0.02f) continue; if (recipePlaced.Contains(k.Key.gameObject) && !CoverNature.IsMatch(k.Key.name)) { if (d > 0.15f) built.Add(k.Key.name + " " + d.ToString("0.0") + " m"); continue; } k.Key.position += Vector3.up * d; up++; }
+			Log("  cover " + Num(at.x) + " " + Num(at.y) + ": " + n + " ground points up to " + most.ToString("0.0") + " m higher, " + up + " things with them" + (built.Count > 0 ? "; WARNING: over the foot of what the recipe placed: " + string.Join(", ", built.Take(12).ToArray()) : ""));
+			return null;
+		}
+
 		/// <summary>A terrain stroke through the editor's brush: brush raise|lower|flatten|smooth|sample|sand|grass|rock|seabed|auto|stamp:i
 		/// at x z (a stroke there) or from x1 z1 to x2 z2 (dragged) [r=radius] [s=strength] [frames=n] [rot=degrees] [h=: flatten to
 		/// that height above the sea] [line: the brush's own reach (pre-E12), for strokes along one row of ground points].</summary>
@@ -3958,6 +3995,7 @@ namespace DynamicIslands
 			if ((at < 0 && (from < 0 || to < 0)) || last >= t.Length) return "brush: <tool> at <x> <z> | from <x1> <z1> to <x2> <z2> [r=] [s=] [frames=] [rot=]";
 			var opt = Options(t.Skip(last + 1));
 			string tool = t[1].ToLowerInvariant();
+			if (tool == "cover") return at < 0 || !opt.ContainsKey("h") ? "brush cover at <x> <z> r=<m> h=<m over the sea>" : Cover(WorldXZ(F(t[at + 1]), F(t[at + 2])), opt.ContainsKey("r") ? F(opt["r"]) : 4f, F(opt["h"]), opt.ContainsKey("fall") ? F(opt["fall"]) : 0.6f);
 			switch (tool)
 			{
 				case "raise": terraineditor.modificationAction = terraineditor.TerrainModificationAction.Raise; break;
