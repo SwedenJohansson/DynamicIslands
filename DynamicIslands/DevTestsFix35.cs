@@ -353,6 +353,8 @@ namespace DynamicIslands
 
 		/// <summary>Each named item held and placed by Raft's own aim, ghost and click (RT18; CIPlaceOld for all of them).
 		/// ok[0] false on any failed check; placedNames (if given) gets the items placed.</summary>
+		/// <summary>Set: run for each thing placed by the click, before it is taken away again (pictures).</summary>
+		static Func<Block, IEnumerator> placeRealLook;
 		static IEnumerator PlaceRealCore(string[] names, string label, bool[] okOut, List<string> placedNames)
 		{
 			bool ok = true;
@@ -437,6 +439,7 @@ namespace DynamicIslands
 					Check(ref ok, made != null && made.buildableItem == item, name + ": placed by the click (" + (made != null ? made.buildableItem.UniqueName : "nothing") + ")");
 					if (name.StartsWith("DI_", StringComparison.Ordinal)) Check(ref ok, ub != null && ub.Upgrade != null, name + ": an upgrade block");
 					Check(ref ok, now == had, name + ": the hotbar item was used up (" + had + " -> " + now + ", slot " + intoIndex + ", selected " + (hotbar != null ? hotbar.GetSelectedSlotIndex() : -1) + ")");
+					if (made != null && placeRealLook != null) yield return placeRealLook(made);
 					if (made != null) { placed++; if (placedNames != null && made.buildableItem == item) placedNames.Add(name); BlockCreator.RemoveBlockNetwork(made, null, true); }
 					yield return new WaitForSecondsRealtime(0.3f);
 					int extra = player.Inventory.GetItemCount(name) - had;

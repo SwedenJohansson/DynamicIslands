@@ -14,7 +14,7 @@ namespace DynamicIslands
 	/// <summary>Tests of what the ten big sea monsters leave (DeepGear, DeepLoot, DeepDecor, DeepMeat): given, worn, used up, dropped, placed, turned, picked up, grilled, eaten, out of the net, saved.</summary>
 	public static partial class DevTests
 	{
-		[ConsoleCommand(name: "CIDeepGear", docs: "Dev, world 'CI ...' (host, a raft with foundations): what the ten big sea monsters leave, one part or more: items (all 32, pictures, no recipe, not in research), loot (always the gear and the head, first time the decoration, later one in three; 2-4 meat), net (a floating net: full bag keeps the rest, the rest later, gone when empty), wear (flippers and tanks: models, speed, air), perks (ink, cut, shield, jet, up and down, gulp, harder hits, light), out (used up by swimming, gone), drop (thrown out of the bag and taken back), place (each decoration and each head on its stand by Raft's own click, looked at, turned, picked up), table (each head by hand on a table), grill, eat; nothing: all. The heads on trophy boards: CIHeadBoard up deep [large|medium|small] [pics], down, save and load, check; on the joined player: guest")]
+		[ConsoleCommand(name: "CIDeepGear", docs: "Dev, world 'CI ...' (host, a raft with foundations): what the ten big sea monsters leave, one part or more: items (all 32, pictures, no recipe, not in research), loot (always the gear and the head, first time the decoration, later one in three; 2-4 meat), net (a floating net: full bag keeps the rest, the rest later, gone when empty), wear (flippers and tanks: models, speed, air), perks (ink, cut, shield, jet, up and down, gulp, harder hits, light), out (used up by swimming, gone), drop (thrown out of the bag and taken back), place (each decoration and each head on its stand by Raft's own click, looked at, turned, picked up), table (each head by hand on a table), grill, eat; nothing: all. With pics: net, wear, drop, place, table and grill also take pictures (recipes/play_deep_*.jpg). The heads on trophy boards: CIHeadBoard up deep [large|medium|small] [pics], down, save and load, check; on the joined player: guest")]
 		public static void DeepGearCommand(string[] args) { StartTest(DeepGearRoutine((args ?? new string[0]).Select(a => a.ToLowerInvariant()).ToArray())); }
 
 		static IEnumerable<Upgrade> DeepWorn { get { return DeepGear.Items.Where(u => u.Index >= DeepGear.FirstIndex && u.Index < DeepGear.FirstIndex + 10); } }
@@ -23,11 +23,12 @@ namespace DynamicIslands
 		static IEnumerator DeepGearRoutine(string[] args)
 		{
 			if (!CvInTestWorld("deep gear") || !Raft_Network.IsHost) { Fail("deep gear: host, in a test world"); yield break; }
-			monsterWrong.Clear(); yield return EnsureAlive(); Network_Player me = RAPI.GetLocalPlayer(); Func<string, bool> asked = p => args.Length == 0 || args.Contains(p); DeepOff(me);
+			monsterWrong.Clear(); yield return EnsureAlive(); Network_Player me = RAPI.GetLocalPlayer(); deepPics = args.Contains("pics"); string[] parts = args.Where(a => a != "pics").ToArray(); Func<string, bool> asked = p => parts.Length == 0 || parts.Contains(p); DeepOff(me); if (deepPics) AzureSkyHour(11f);
 			if (asked("items")) DeepItems();
 			if (asked("loot")) DeepRolls();
 			if (asked("net")) yield return DeepNet(me);
 			if (asked("wear")) yield return DeepWear(me);
+			if (deepPics && asked("wear")) yield return DeepWornPics(me);
 			if (asked("perks")) yield return DeepPerks(me);
 			if (asked("out")) yield return DeepOut(me);
 			if (asked("drop")) yield return DeepDropped(me);
@@ -35,8 +36,36 @@ namespace DynamicIslands
 			if (asked("table")) yield return DeepTable(me);
 			if (asked("grill")) yield return DeepGrill(me);
 			if (asked("eat")) DeepEat(me);
-			DeepOff(me); KeepAlive(me);
+			DeepOff(me); KeepAlive(me); deepPics = false; placeRealLook = null;
 			if (monsterWrong.Count == 0) Log("PASS: deep gear " + string.Join(" ", args)); else Fail("deep gear: " + string.Join("; ", monsterWrong.ToArray()));
+		}
+
+		static bool deepPics;
+		/// <summary>A picture of something that rides on the raft: what is looked at and from where, in its own space (metres).</summary>
+		static IEnumerator DeepShot(string name, Transform t, Vector3 middle, Vector3 from) { if (!deepPics || t == null) yield break; pictureRides = t; yield return PlayPicture("deep_" + name, t.TransformDirection(middle + from), t.TransformDirection(middle)); pictureRides = null; }
+		static string DeepTag(string item) { return item.Replace("DI_", "").Replace("Deep", ""); }
+
+		/// <summary>A decoration or head as the click put it: slanting from the front, from the side along the floor or the wall, and its light at night.</summary>
+		static IEnumerator DeepPlacedPics(Block b)
+		{
+			Upgrade u = b.buildableItem != null ? DeepGear.Find(b.buildableItem.UniqueName) : null; TrophyModel t = b.GetComponent<TrophyModel>(); if (u == null || u.Trophy == null) yield break; for (float w = 0f; w < 25f && t != null && t.Shown == null && !t.Failed; w += Time.unscaledDeltaTime) yield return null;
+			Vector3 m = u.Trophy.Middle; float far = 0.9f + 1.15f * Mathf.Max(u.Trophy.Size.x, u.Trophy.Size.y, u.Trophy.Size.z); string n = "placed_" + DeepTag(u.Name); yield return DeepShot(n + "_slant", b.transform, m, new Vector3(0.55f, 0.35f, 0.76f) * far); yield return DeepShot(n + "_side", b.transform, m, new Vector3(1f, 0.05f, 0.12f) * far);
+			if (!string.IsNullOrEmpty(u.Trophy.Glow)) { AzureSkyHour(0f); yield return new WaitForSeconds(1f); yield return DeepShot(n + "_night", b.transform, m, new Vector3(0.45f, 0.3f, 0.85f) * far * 1.4f); AzureSkyHour(11f); yield return new WaitForSeconds(0.5f); }
+		}
+
+		/// <summary>Each pair of fins and each tank on the player: from behind, the side and the front, and what the player sees looking down.</summary>
+		static IEnumerator DeepWornPics(Network_Player me)
+		{
+			ThirdPerson third = me.GetComponentInChildren<ThirdPerson>(true) ?? UnityEngine.Object.FindObjectOfType<ThirdPerson>(); if (third == null) { MonsterCheck(false, "no third person view for the pictures"); yield break; } OnRaftCommand(); yield return new WaitForSeconds(0.5f); me.PlayerItemManager.SelectUsable(null);
+			foreach (Upgrade u in DeepWorn)
+			{
+				GrWear(me, u.Name, true); third.SetThirdPersonModel(true, true); for (float w = 0f; w < 20f && !UpgradeSculpts.Here(u); w += Time.unscaledDeltaTime) yield return null; yield return new WaitForSeconds(0.8f); foreach (Renderer r in me.GetComponentsInChildren<Renderer>(true)) r.gameObject.layer = 0; yield return null;
+				bool tank = u.BaseName == "OxygenBottle"; Vector3 fwd = Vector3.ProjectOnPlane(me.transform.forward, Vector3.up).normalized; float far = tank ? 1.7f : 1.5f;
+				foreach (KeyValuePair<string, float> side in new Dictionary<string, float> { { "back", 155f }, { "side", 90f }, { "front", 25f } })
+				{ Vector3 look = me.FeetPosition - me.transform.position + Vector3.up * (tank ? 1.25f : 0.15f); pictureRides = me.transform; yield return PlayPicture("deep_worn_" + DeepTag(u.Name) + "_" + side.Key, look + Quaternion.AngleAxis(side.Value, Vector3.up) * fwd * far + Vector3.up * (tank ? 0.3f : 0.75f), look); pictureRides = null; }
+				third.SetThirdPersonModel(false, true); yield return new WaitForSeconds(0.4f); LookAt(me, me.FeetPosition + fwd * 0.5f); yield return new WaitForEndOfFrame(); GearEyes("deep_worn_" + DeepTag(u.Name) + "_eyes"); LookAt(me, me.CameraTransform.position + fwd * 5f); GrWear(me, u.Name, false); yield return null;
+			}
+			third.SetThirdPersonModel(false, true);
 		}
 
 		static void DeepOff(Network_Player me) { foreach (Upgrade u in DeepWorn) GrWear(me, u.Name, false); GrWear(me, "Flipper", false); GrWear(me, "OxygenBottle", false); }
@@ -81,6 +110,7 @@ namespace DynamicIslands
 			float from = Time.time; while (Time.time - from < 20f && (b.Shown == null || !b.Shown.Shown)) yield return null; yield return null; Vector3 at = b.Shown != null ? b.Shown.transform.position : Vector3.zero; float sea = OreHand.SeaAt(at);
 			MonsterCheck(b.Shown != null && b.Shown.Shown && Mathf.Abs(at.y - sea) < 0.3f, "the net is seen and lies on the water (" + (at.y - sea).ToString("F2") + " m from it), " + Vector3.Distance(at, me.transform.position).ToString("F0") + " m away"); Ray down = new Ray(at + Vector3.up * 30f, Vector3.down);
 			MonsterCheck(Physics.RaycastAll(down, 30.5f, ~0, QueryTriggerInteraction.Ignore).All(h => h.collider.GetComponentInParent<DeepBundle>() != null || h.collider.GetComponentInParent<UltimateWater.Water>() != null || h.collider.GetComponentInParent<AI_NetworkBehaviour>() != null), "nothing over it");
+			if (deepPics) { Vector3 o = b.Shown.transform.position, side = Vector3.ProjectOnPlane(me.transform.position - o, Vector3.up).normalized; yield return PlayPicture("deep_net_near", o + side * 2.4f + Vector3.up * 1.1f, o + Vector3.up * 0.25f); o = b.Shown.transform.position; yield return PlayPicture("deep_net_low", o + Vector3.Cross(side, Vector3.up) * 2.2f + Vector3.up * 0.35f, o + Vector3.up * 0.2f); o = b.Shown.transform.position; yield return PlayPicture("deep_net_far", o + side * 12f + Vector3.up * 2f, o); }
 			List<string> lines = DeepLoot.WriteLines().ToList(); MonsterCheck(lines.Any(l => l.StartsWith("@deepbundle=", StringComparison.Ordinal) && l.Contains(DeepGear.Crab + "*1") && l.Contains(DeepMeat.Raw + "*3")), "it is in the world's file");
 			// one free place: one of the three fits, the rest stays; then the place is free again
 			Item_Base plank = ItemManager.GetItemByName("Plank"); foreach (Slot s in bag.Skip(1)) s.SetItem(new ItemInstance(plank, plank.settings_Inventory.StackSize, plank.MaxUses)); DeepLoot.Take(b); yield return new WaitForSeconds(0.3f); int left = b.Items.Sum(x => x.Value), got = DeepHas(me); MonsterCheck(left + got == 5 && got >= 1 && left >= 1 && DeepLoot.Bundles.Contains(b), "a bag with one free place: " + got + " taken (" + DeepLoot.LastGot + "), " + left + " still in the net");
@@ -147,14 +177,14 @@ namespace DynamicIslands
 			{
 				int had = me.Inventory.GetItemCount(u.Name); var inst = new ItemInstance(u.Item, 1, Mathf.Max(1, u.Item.MaxUses - (u.Worn != null ? 7 : 0))); var before = new HashSet<PickupItem_Networked>(UnityEngine.Object.FindObjectsOfType<PickupItem_Networked>()); Helper.DropItem(inst, me.CameraTransform.position, me.CameraTransform.forward, me.transform.ParentedToRaft()); yield return new WaitForSeconds(0.5f);
 				PickupItem_Networked p = UnityEngine.Object.FindObjectsOfType<PickupItem_Networked>().FirstOrDefault(x => !before.Contains(x)); MeshFilter f = p != null ? p.GetComponentsInChildren<MeshFilter>(false).FirstOrDefault(x => x.sharedMesh != null && x.GetComponent<Renderer>() != null && x.GetComponent<Renderer>().enabled) : null;
-				MonsterCheck(p != null, u.Name + ": lies in the world" + (f != null ? " as " + f.sharedMesh.name : "")); if (p == null) continue; var pick = me.GetComponentInChildren<Pickup>(true); if (pick != null) pick.PickupItem(p.PickupItem, true, false); yield return new WaitForSeconds(0.3f);
+				MonsterCheck(p != null, u.Name + ": lies in the world" + (f != null ? " as " + f.sharedMesh.name : "")); if (p == null) continue; if (deepPics && u.Trophy == null) { yield return new WaitForSeconds(0.6f); if (p == null) continue; pictureRides = p.transform; yield return PlayPicture("deep_dropped_" + DeepTag(u.Name), new Vector3(0.9f, 1.1f, 0.9f), Vector3.zero); pictureRides = null; if (p == null) continue; } var pick = me.GetComponentInChildren<Pickup>(true); if (pick != null) pick.PickupItem(p.PickupItem, true, false); yield return new WaitForSeconds(0.3f);
 				int now = me.Inventory.GetItemCount(u.Name); Slot s = me.Inventory.allSlots.FirstOrDefault(x => x != null && !x.IsEmpty && x.itemInstance.UniqueName == u.Name); MonsterCheck(now == had + 1 && (u.Worn == null || s != null && s.itemInstance.Uses == inst.Uses), u.Name + ": taken up again (" + had + " -> " + now + ")" + (u.Worn != null && s != null ? ", still " + s.itemInstance.Uses + " uses" : "")); if (now > had) me.Inventory.RemoveItem(u.Name, now - had);
 			}
 		}
 
 		static IEnumerator DeepPlace(Network_Player me)
 		{
-			trophyWrong.Clear(); var ok = new[] { true }; var placed = new List<string>(); yield return PlaceRealCore(DeepPlaced.Select(u => u.Name).ToArray(), "deep gear: place", ok, placed); MonsterCheck(ok[0] && placed.Count == 20, placed.Count + " of 20 placed by Raft's own click: " + string.Join(", ", placed.ToArray()));
+			trophyWrong.Clear(); var ok = new[] { true }; var placed = new List<string>(); if (deepPics) placeRealLook = DeepPlacedPics; yield return PlaceRealCore(DeepPlaced.Select(u => u.Name).ToArray(), "deep gear: place", ok, placed); MonsterCheck(ok[0] && placed.Count == 20, placed.Count + " of 20 placed by Raft's own click: " + string.Join(", ", placed.ToArray())); placeRealLook = null;
 			BlockCreator bc = me.BlockCreator; RemovePlaceables hand = me.GetComponentInChildren<RemovePlaceables>(true); int x = 0;
 			foreach (Upgrade u in DeepPlaced)
 			{
@@ -178,10 +208,12 @@ namespace DynamicIslands
 				for (int i = 0; i < 8; i++) { ColliderPrefabEnabler near = ComponentManager<ColliderPrefabEnabler>.Value; if (near != null && desk.activeColliderPrefab == null) near.AttachColliderPrefab(desk); on = desk.GetComponentsInChildren<BlockQuad>(true).Where(x => x != null && x.quadType != null && AquaTop(x, u.Item).HasValue).ToList(); if (on.Count > 0) break; yield return new WaitForSeconds(0.25f); }
 				foreach (BlockQuad q in on) { if (q == null) continue; BlockQuad top = q; Vector3 last = SurfacePoint(q, AquaTop(q, u.Item) ?? pivot.up); h = new AquaHeld(); yield return AquaByHand(me, u.Item, () => { if (top != null) last = SurfacePoint(top, pivot.up); return last; }, true, 20, h); if (h.Made != null) break; }
 				MonsterCheck(h.Made != null && h.Where == desk && h.Used && h.Made.transform.localPosition.y > floor.y + 0.3f, u.Name + " by hand on a table: " + (h.Made != null ? "stands " + (h.Made.transform.localPosition.y - floor.y).ToString("F2") + " m over the floor" : h.Says + ", on " + h.On)); if (h.Made == null) continue;
-				TrophyModel t = h.Made.GetComponent<TrophyModel>(); for (float w = 0f; w < 25f && t != null && t.Shown == null && !t.Failed; w += Time.unscaledDeltaTime) yield return null; MonsterCheck(t != null && t.Shown != null, u.Name + ": its model stands there"); BlockCreator.RemoveBlockNetwork(h.Made, null, true); yield return new WaitForSeconds(0.6f);
+				TrophyModel t = h.Made.GetComponent<TrophyModel>(); for (float w = 0f; w < 25f && t != null && t.Shown == null && !t.Failed; w += Time.unscaledDeltaTime) yield return null; MonsterCheck(t != null && t.Shown != null, u.Name + ": its model stands there"); yield return DeepShot("table_" + DeepTag(u.Name) + "_slant", h.Made.transform, u.Trophy.Middle, new Vector3(1.0f, 0.55f, 1.3f)); yield return DeepShot("table_" + DeepTag(u.Name) + "_low", h.Made.transform, new Vector3(0f, 0.05f, 0f), new Vector3(1.1f, 0.12f, 0.9f)); BlockCreator.RemoveBlockNetwork(h.Made, null, true); yield return new WaitForSeconds(0.6f);
 			}
 			BlockCreator.RemoveBlockNetwork(desk, null, true); yield return new WaitForSeconds(0.5f);
 		}
+
+		static IEnumerator DeepGrillShot(Block b, CookingSlot slot, string name) { if (!deepPics) yield break; Vector3 o = slot.transform.position - b.transform.position, d = b.transform.forward * 0.75f + b.transform.right * 0.45f + Vector3.up * 0.65f; pictureRides = b.transform; yield return PlayPicture("deep_grill_" + name.Replace("Placeable_", "").Replace("DI_", ""), o + d, o); pictureRides = null; }
 
 		static IEnumerator DeepGrill(Network_Player me)
 		{
@@ -195,8 +227,8 @@ namespace DynamicIslands
 				else
 				{
 					GrHold(me, raw.Name); yield return new WaitForSeconds(0.3f); int had = me.Inventory.GetItemCount(raw.Name); b.InsertItem(raw.Item, slots, me); for (float w = 0f; w < 15f && !b.GetComponentsInChildren<GearPart>(false).Any(p => p.Shown && p.Model == raw.Model); w += Time.deltaTime) yield return null;
-					int rawSeen = b.GetComponentsInChildren<GearPart>(false).Count(p => p.Shown && p.Model == raw.Model); bool taken = me.Inventory.GetItemCount(raw.Name) == had - 1; slots[0].ForceSetTimer(raw.Item.settings_cookable.CookingTime * 3f + 60f); for (int f = 0; f < 5 && !slots[0].IsComplete; f++) { slots[0].UpdateSlot(); yield return null; }
-					for (float w = 0f; w < 15f && !b.GetComponentsInChildren<GearPart>(false).Any(p => p.Shown && p.Model == raw.Model + "Cooked"); w += Time.deltaTime) yield return null; int doneSeen = b.GetComponentsInChildren<GearPart>(false).Count(p => p.Shown && p.Model == raw.Model + "Cooked"), c0 = me.Inventory.GetItemCount(cooked); bool ready = slots[0].IsComplete; b.CollectItem(slots[0], me); yield return null; int got = me.Inventory.GetItemCount(cooked) - c0;
+					int rawSeen = b.GetComponentsInChildren<GearPart>(false).Count(p => p.Shown && p.Model == raw.Model); bool taken = me.Inventory.GetItemCount(raw.Name) == had - 1; yield return DeepGrillShot(b, slots[0], s.UniqueName + "_raw"); slots[0].ForceSetTimer(raw.Item.settings_cookable.CookingTime * 3f + 60f); for (int f = 0; f < 5 && !slots[0].IsComplete; f++) { slots[0].UpdateSlot(); yield return null; }
+					for (float w = 0f; w < 15f && !b.GetComponentsInChildren<GearPart>(false).Any(p => p.Shown && p.Model == raw.Model + "Cooked"); w += Time.deltaTime) yield return null; int doneSeen = b.GetComponentsInChildren<GearPart>(false).Count(p => p.Shown && p.Model == raw.Model + "Cooked"), c0 = me.Inventory.GetItemCount(cooked); bool ready = slots[0].IsComplete; yield return DeepGrillShot(b, slots[0], s.UniqueName + "_done"); b.CollectItem(slots[0], me); yield return null; int got = me.Inventory.GetItemCount(cooked) - c0;
 					MonsterCheck(taken && rawSeen > 0 && ready && doneSeen > 0 && got == 1, s.UniqueName + ": taken from the hand " + taken + ", the raw one seen " + rawSeen + ", done " + ready + ", the grilled one seen " + doneSeen + ", got " + got); done++; me.Inventory.RemoveItem(cooked, 1); int rest = me.Inventory.GetItemCount(raw.Name); if (rest > 0) me.Inventory.RemoveItem(raw.Name, rest);
 				}
 				try { BlockCreator.RemoveBlock(b, null, false); } catch (Exception e) { Log("  (stand away: " + e.Message + ")"); }

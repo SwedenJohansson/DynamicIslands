@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace DynamicIslands.Editor
@@ -14,8 +15,8 @@ namespace DynamicIslands.Editor
 		static readonly Dictionary<MonsterBody, State> states = new Dictionary<MonsterBody, State>();
 		static State Of(MonsterBody b)
 		{
-			State s; if (!states.TryGetValue(b, out s)) { if (states.Count > 40) states.Clear(); states[b] = s = new State(); }
-			if (s.Act != b.Act || s.Began != b.ActStart) { s.Act = b.Act; s.Began = b.ActStart; s.Done = 0; s.Shown = false; var m = b.Moves as DeepMoves; if (m != null && m.Limbs(b.Act) <= 8) for (int i = 0; i < m.Limbs(b.Act); i++) s.Last[i] = m.Limb(b.Act, i); }
+			State s; if (!states.TryGetValue(b, out s)) { foreach (MonsterBody gone in states.Keys.Where(x => x == null).ToList()) states.Remove(gone); states[b] = s = new State(); }
+			if (s.Act != b.Act || s.Began != b.ActStart) { s.Act = b.Act; s.Began = b.ActStart; s.Done = 0; s.Shown = false; var m = b.Moves as DeepMoves; if (m != null && b.Act >= 0 && m.Limbs(b.Act) <= 8) for (int i = 0; i < m.Limbs(b.Act); i++) s.Last[i] = m.Limb(b.Act, i); }
 			return s;
 		}
 
@@ -106,10 +107,12 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>What a hit on one counts (on the hitting player's machine): a quarter from the raft or a shore; its armour; its shut shell.</summary>
+		internal static readonly float[] Graze = { 1f, 0.4f, 0.3f, 0.2f }; static float grazed = -99f;
 		internal static float Takes(MonsterBody b, float damage, Vector3 at)
 		{
 			DeepSea d = b.Kind.Deep; var m = b.Moves as DeepMoves; Network_Player me = MonsterFx.MyPlayer; bool wet = me != null && me.PersonController != null && !me.PersonController.HasRaftAsParent && me.PersonController.controllerType == ControllerType.Water;
 			if (!wet) damage *= 0.25f; if (m != null && m.Shut) return damage * d.Shut;
+			if (wet && Time.time > b.OpenUntil) { damage *= Graze[d.Tier]; if (Time.time > grazed + 40f) { grazed = Time.time; IslandInfo.ShowMessage("That only grazed it. Strike when it attacks, or right after."); } }
 			if (d.Front == 1f && d.Back == 1f) return damage;
 			Vector3 o = Quaternion.Inverse(b.Holder.rotation) * (at - b.Middle) / Mathf.Max(0.1f, b.Scale); if (o.magnitude > b.Kind.Length && me != null) o = Quaternion.Inverse(b.Holder.rotation) * (me.transform.position - b.Middle);
 			return damage * (o.z > 0.15f ? d.Front : d.Back);

@@ -3072,8 +3072,8 @@ place Creature_ArmouredFish deepone at -132 88 h=-8 yaw=124
 prop deepone creature.count=1
 prop deepone creature.health=1
 prop deepone creature.damage=1
-place Crate_Big_01 deepwreck at -132 91.6 ground yaw=330 sit
-place Loot_Chest deepbox at -132 86.2 ground yaw=10 sit
+place Crate_Big_01 deepwreck at -120 83 ground yaw=330 sit
+place Loot_Chest deepbox at -124 83 ground yaw=10 sit
 loot deepbox TitaniumIngot*6;CircuitBoard*3;Battery_Advanced*1;HealingSalve_Good*3;TradeToken*6
 prop deepbox loot.refill=0
 place Reef_Buoy deepbuoy at -125.1 64.1 h=-0.35 scale=1.2

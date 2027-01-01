@@ -123,7 +123,7 @@ namespace DynamicIslands
 				Item_Base i = h.GetCurrentItem(); if (i == null || !heads.Any(u => u.Item.UniqueIndex == i.UniqueIndex)) continue;
 				Transform b = h.GetComponentInParent<Block>().transform; pictureRides = b; List<Renderer> others = HeadBoardAll().Where(x => x != h).SelectMany(x => x.GetComponentInParent<Block>().GetComponentsInChildren<Renderer>()).Where(r => r.enabled).ToList(); foreach (Renderer r in others) r.enabled = false; // (the next one stands in the way of the side view)
 				foreach (var from in new Dictionary<string, Vector3> { { "front", new Vector3(0f, 0.1f, 2.5f) }, { "slant", new Vector3(1.6f, 0.35f, 1.9f) }, { "side", new Vector3(2.3f, 0f, 0.5f) } })
-					yield return PlayPicture("trophy_" + i.UniqueName.Replace("DI_Head", "") + "_" + from.Key, b.TransformVector(from.Value), b.TransformVector(new Vector3(0f, 0f, 0.3f)));
+					yield return PlayPicture("trophy_" + (DeepHeads.Is(i.UniqueName) ? HeadBoardSize(h).ToLowerInvariant() + "_" + i.UniqueName.Replace("DI_Deep", "") : i.UniqueName.Replace("DI_Head", "")) + "_" + from.Key, b.TransformVector(from.Value), b.TransformVector(new Vector3(0f, 0f, 0.3f)));
 				foreach (Renderer r in others) if (r != null) r.enabled = true;
 				pictureRides = null;
 			}

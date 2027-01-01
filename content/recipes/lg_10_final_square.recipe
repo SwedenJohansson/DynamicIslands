@@ -6306,8 +6306,8 @@ place Creature_ColossalSquid deepone at 152 176 h=-11 yaw=221
 prop deepone creature.count=1
 prop deepone creature.health=1
 prop deepone creature.damage=1
-place BoatStranded deepwreck at 155.6 175.6 ground yaw=60 sit
-place Loot_Chest deepbox at 150.2 176.2 ground yaw=100 sit
+place BoatStranded deepwreck at 151 188 ground yaw=60 sit
+place Loot_Chest deepbox at 149 184 ground yaw=100 sit
 loot deepbox TitaniumIngot*6;CircuitBoard*3;Battery_Advanced*1;HealingSalve_Good*3;TradeToken*6
 prop deepbox loot.refill=0
 place Reef_Buoy deepbuoy at 127.5 172.1 h=-0.35 scale=1.2

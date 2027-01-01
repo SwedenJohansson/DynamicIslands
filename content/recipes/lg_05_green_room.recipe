@@ -2375,8 +2375,8 @@ place Creature_Hammerhead deepone at -100 -88 h=-8 yaw=49
 prop deepone creature.count=1
 prop deepone creature.health=1
 prop deepone creature.damage=1
-place BoatMini deepwreck at -103.5 -87.1 ground yaw=70 sit
-place Loot_Chest deepbox at -98.3 -88.5 ground yaw=110 sit
+place BoatMini deepwreck at -97 -75 ground yaw=70 sit
+place Loot_Chest deepbox at -95 -79 ground yaw=110 sit
 loot deepbox TitaniumIngot*2;Hinge*3;HealingSalve_Good*1;TradeToken*3
 prop deepbox loot.refill=0
 place Reef_Buoy deepbuoy at -75.2 -87.5 h=-0.35 scale=1.2

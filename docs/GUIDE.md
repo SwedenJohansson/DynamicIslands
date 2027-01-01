@@ -1745,17 +1745,18 @@ deep water, circle whoever swims in it, and every attack shows itself before it 
 
 | Animal | How hard | What it does | How to live through it |
 |---|---|---|---|
-| **Giant sawfish** (6 m) | medium, 250 health | sweeps its saw to one side and back, chops down from above, comes from afar like a spear | back out of the saw's reach; aside when it lifts it |
-| **Great hammerhead** (5 m) | medium, 260 | arches its back with its fins down, then charges; strikes sideways with its hammer | swim aside, not back |
-| **Giant nautilus** (4 m) | medium, 230 | seizes with its arms; shoots at you shell first; shuts itself in | wait until it looks out again: shut in, it takes almost nothing |
-| **Thunder ray** (5 m wide) | hard, 350 | glides at you; a ring of lightning when its wings flicker; its barbed tail comes over its back | over or under it, up when it flickers |
-| **Whorl shark** (6 m) | hard, 380 | sinks away and comes up under you, turning; saws with the spiral of teeth in its jaw; slaps with its tail | keep swimming sideways |
-| **Plesiosaur** (8 m) | hard, 400 | strikes out three times with its long neck; beats up a wall of water; whirls round with its flippers | never stop moving, and don't hang at its flanks |
-| **Giant spider crab** (5 m) | hard, 430 | walks the sea floor; snips left and right, stamps, and jumps | leave the sea floor when it rears up, aside when it crouches |
-| **Armoured fish** (6 m) | very hard, 560 | throws its jaws open and charges; sucks the water in before it bites; later drops on you like a hammer | its head and shoulders take a third of a hit, its tail more than all of it: get behind it |
-| **Colossal squid** (8 m) | very hard, 600 | shoots out two tentacles and holds who they catch; ink; later whirls round with both tentacles | held, hit it and it lets go; up or down when it whirls |
-| **Mosasaur** (9 m) | very hard, 720 | lunges, bites and rolls, sweeps its tail all the way round; later goes straight on, snapping left and right | aside when its tail coils, up when it turns its back on you |
+| **Giant sawfish** (6 m) | medium, 280 health | sweeps its saw to one side and back, chops down from above, comes from afar like a spear | back out of the saw's reach; aside when it lifts it |
+| **Great hammerhead** (5 m) | medium, 280 | arches its back with its fins down, then charges; strikes sideways with its hammer | swim aside, not back |
+| **Giant nautilus** (4 m) | medium, 270 | seizes with its arms; shoots at you shell first; shuts itself in | wait until it looks out again: shut in, it takes almost nothing |
+| **Thunder ray** (5 m wide) | hard, 430 | glides at you; a ring of lightning when its wings flicker; its barbed tail comes over its back | over or under it, up when it flickers |
+| **Whorl shark** (6 m) | hard, 430 | sinks away and comes up under you, turning; saws with the spiral of teeth in its jaw; slaps with its tail | keep swimming sideways |
+| **Plesiosaur** (8 m) | hard, 440 | strikes out three times with its long neck; beats up a wall of water; whirls round with its flippers | never stop moving, and don't hang at its flanks |
+| **Giant spider crab** (5 m) | hard, 450 | walks the sea floor; snips left and right, stamps, and jumps | leave the sea floor when it rears up, aside when it crouches |
+| **Armoured fish** (6 m) | very hard, 740 | throws its jaws open and charges; sucks the water in before it bites; later drops on you like a hammer | its head and shoulders take a third of a hit, its tail more than all of it: get behind it |
+| **Colossal squid** (8 m) | very hard, 720 | shoots out two tentacles and holds who they catch; ink; later whirls round with both tentacles | held, hit it and it lets go; up or down when it whirls |
+| **Mosasaur** (9 m) | very hard, 750 | lunges, bites and rolls, sweeps its tail all the way round; later goes straight on, snapping left and right | aside when its tail coils, up when it turns its back on you |
 
+**Strike while it attacks, or right after:** then it is open, and a blow counts in full. At other times a blow only grazes it, and it shoots away, circles and comes back, or strikes at once.
 The hard ones get quicker when they have less than half their health, the very hard ones then also do something new. You are warned before you come near one of those, and none follows far
 from its place. Hits from a raft, a beach or shallow water count only a quarter: it dives, and is well again soon. So it is whenever nobody fights it for a while. Bring healing salves, a full
 bottle of air and a good sword; a fight with one of the very hard ones takes some minutes. No single attack kills somebody who is well, not even on Nightmare.

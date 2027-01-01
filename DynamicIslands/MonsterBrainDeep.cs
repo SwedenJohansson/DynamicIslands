@@ -17,6 +17,9 @@ namespace DynamicIslands.Editor
 		/// <summary>Tests: how often it dived away from somebody it couldn't get at; how much health it got back.</summary>
 		public int Dived; public float Healed;
 		MonsterAttack plan; float planUntil, hideUntil = -1f, lastHurt = -99f, lastFight = -99f, lastChance, nextHeal, nextFan, strollUntil, fallSpeed; Vector3 heading; float seed = -1f;
+		int stabs; float breakUntil = -1f, breakNext = -1f, crowded; Vector3 breakTo;
+		/// <summary>Tests: how often it broke away from whoever stabbed or crowded it.</summary>
+		public int Broke;
 		float[] fan; static readonly float[] Ways = { 0f, 28f, -28f, 56f, -56f, 90f, -90f, 130f, -130f, 175f };
 
 		void DeepState(float dt)
@@ -52,9 +55,9 @@ namespace DynamicIslands.Editor
 		/// <summary>Hit: by somebody it can't get at (on the raft, on a beach, in water too shallow for it) it is off to its place.</summary>
 		void DeepHurt()
 		{
-			lastHurt = Time.time; if (!begun || Tame) return;
+			lastHurt = Time.time; if (!begun || Tame) return; stabs++;
 			bool any = false; foreach (Network_Player p in Players.All) if (Valid(p) && Dist(p) < 45f && Flat(p.FeetPosition - Home).magnitude < kind.Leash + 6f && Reachable(p.FeetPosition)) any = true;
-			if (any && (Now != Doing.Follows || Time.time - lastChance < 7f)) return;
+			if (any && (Now != Doing.Follows || Time.time - lastChance < 9f)) return;
 			if (Now == Doing.Attacks) return;
 			if (Time.time > hideUntil) Dived++;
 			hideUntil = Time.time + 9f; Lose("can't get to whoever hits it");
@@ -125,8 +128,8 @@ namespace DynamicIslands.Editor
 				}
 				if (best < 0.25f) { Vector3 home = Flat(Home - At); if (home.sqrMagnitude > 1f && !DeepEnough(At)) heading = home.normalized; }
 			}
-			Face(heading, dt); Vector3 nose = Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward; float ahead = Vector3.Dot(nose, heading), go = speed * Mathf.Clamp(0.35f + 0.65f * ahead, 0.3f, 1f);
-			Vector3 want = nose * go + Vector3.up * Mathf.Clamp(d.y * 1.1f, -speed * 0.55f, speed * 0.55f); velocity = Vector3.Lerp(velocity, want, 1f - Mathf.Exp(-dt * 2.4f)); Push(velocity * dt, dt * 2.5f); return way;
+			bool bursts = Time.time < breakUntil; Face(heading, dt, bursts ? 1.7f : 1f); Vector3 nose = Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward; float ahead = Vector3.Dot(nose, heading), go = speed * Mathf.Clamp(0.35f + 0.65f * ahead, bursts ? 0.6f : 0.3f, 1f);
+			Vector3 want = nose * go + Vector3.up * Mathf.Clamp(d.y * 1.1f, -speed * 0.55f, speed * 0.55f); velocity = Vector3.Lerp(velocity, want, 1f - Mathf.Exp(-dt * (bursts ? 6f : 2.4f))); Push(velocity * dt, dt * 2.5f); return way;
 		}
 
 		/// <summary>A piece of way, along whatever is in it; over deep enough water only.</summary>
@@ -173,9 +176,31 @@ namespace DynamicIslands.Editor
 			foreach (MonsterAttack a in kind.Attacks)
 			{
 				if (a.Weight <= 0f || a.Boss && !boss && !Raging || OnlyAct >= 0 && a.Act != OnlyAct || Time.time < readyAt[a.Act]) continue;
-				float w = a.Weight * (dist > a.From * Reach && dist < a.To * Reach ? 2f : 1f); sum += w; if (UnityEngine.Random.value * sum <= w) pick = a;
+				float w = a.Weight * (dist > a.From * Reach && dist < a.To * Reach ? 4f : 1f); sum += w; if (UnityEngine.Random.value * sum <= w) pick = a;
 			}
 			return pick;
+		}
+
+		/// <summary>Stabbed while it could strike itself: it does.</summary>
+		bool StrikesBack(float dist, Vector3 flat)
+		{
+			if (Time.time < nextAttack || Time.time < wakeUntil || Vector3.Angle(Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward, flat) > 60f || !DeepEnough(At, 0.8f)) return false;
+			MonsterAttack a = Plan(dist); if (a == null || a.Reach == MonsterReach.None || dist < a.From * Reach || dist > a.To * 0.97f * Reach || Sea.Crawls && !CrabReaches(a, Target.FeetPosition + Vector3.up * 0.9f - body.Middle)) return false;
+			stabs = 0; crowded = 0f; plan = null; lastChance = Time.time; Launch(a); return true;
+		}
+
+		/// <summary>Stabbed enough, or crowded so that it can't strike: off it shoots, faster than anyone swims, and comes back with an attack. Nobody stays beside it stabbing on.</summary>
+		void BreakOff(Vector3 flat)
+		{
+			stabs = 0; crowded = 0f; plan = null; Broke++; nextFan = 0f; Vector3 nose = Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward, n = flat.normalized; breakTo = -n; float best = -9f;
+			foreach (float a in Ways)
+			{
+				Vector3 w = Quaternion.AngleAxis(a, Vector3.up) * nose; float toward = Vector3.Dot(w, n); if (toward > 0.45f) continue;
+				float good = FreeWay(w, 0f, 8f * Reach) - Mathf.Abs(a) / 260f - Mathf.Max(0f, toward) * 0.5f - (Flat(At + w * 9f - Home).magnitude > kind.Leash * 0.9f ? 0.6f : 0f); if (good > best) { best = good; breakTo = w; }
+			}
+			breakUntil = Time.time + 1.4f; breakNext = breakUntil + 0.6f; nextAttack = Mathf.Max(nextAttack, breakUntil + UnityEngine.Random.Range(0.5f, 1.5f));
+			// (somebody in deep water beside it can be got at: it doesn't give up on them)
+			if (Target != null && Target.FeetPosition.y < -0.5f && DeepEnough(Target.FeetPosition, 0.7f)) lastChance = Time.time;
 		}
 
 		void DeepFollow(float dt)
@@ -183,6 +208,8 @@ namespace DynamicIslands.Editor
 			if (Target == null) { Lose("no player"); return; }
 			Vector3 chest = Target.FeetPosition + Vector3.up * 0.9f, d = chest - body.Middle, flat = Flat(d); float dist = d.magnitude, run = kind.Run * Speed;
 			if (Time.time - lastChance > 14f) { lastChance = Time.time; if (!Reachable(Target.FeetPosition) || Time.time < lastHurt + 8f) { Lose("can't get to the player"); return; } }
+			if (Time.time >= breakUntil && Time.time >= breakNext && dist < 6f * Reach && (stabs > 0 || crowded > 1f)) { if (stabs > 0 && StrikesBack(dist, flat)) return; BreakOff(flat); }
+			if (Time.time < breakUntil) { if (Sea.Crawls) Crawl(At + breakTo * 6f, run * 1.7f, dt, flat); else Steer(At + breakTo * 9f, run * 1.7f, dt); return; }
 			if (Time.time >= nextAttack && Time.time >= wakeUntil)
 			{
 				if (plan == null || Time.time > planUntil || OnlyAct >= 0 && plan.Act != OnlyAct) { plan = Plan(dist); planUntil = Time.time + 5f; }
@@ -190,6 +217,7 @@ namespace DynamicIslands.Editor
 				{
 					float off = Vector3.Angle(Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward, flat), best = Mathf.Lerp(plan.From, plan.To, 0.62f) * Reach; bool there = dist >= plan.From * Reach && dist <= plan.To * 0.97f * Reach;
 					bool level = Sea.Crawls ? CrabReaches(plan, d) : plan.Reach == MonsterReach.Dash || plan.Reach == MonsterReach.Coil || plan.Reach == MonsterReach.Cloud || Mathf.Abs(d.y) < Mathf.Max(1.2f, dist * 0.5f);
+					if (there) crowded = 0f; else if (dist < plan.From * Reach) crowded += dt;
 					if (there && level && off < 32f && (dist < 2.5f || Sees(Target, 60f)) && DeepEnough(At, 0.8f)) { lastChance = Time.time; MonsterAttack a = plan; plan = null; Launch(a); return; }
 					if (Sea.Crawls) { if (there && level) { Face(flat, dt); Crawl(At, 0f, dt); } else Crawl(dist < plan.From * Reach ? At - flat.normalized * 3f : chest, run, dt, flat); return; }
 					// (too far: towards them; too near: round and out again; in between: turns to face them, hardly moving on)
@@ -204,7 +232,7 @@ namespace DynamicIslands.Editor
 			float ring = Sea.Ring * Reach; Vector3 to = chest + Quaternion.AngleAxis(48f * side, Vector3.up) * -flat.normalized * ring + Vector3.up * (1.3f * Mathf.Sin(Time.time * 0.45f + seed) - 0.3f);
 			Vector3 home = Flat(to - Home); if (home.magnitude > kind.Leash * 0.9f) { Vector3 in1 = Home + home.normalized * kind.Leash * 0.9f; to.x = in1.x; to.z = in1.z; }
 			if (!DeepEnough(to)) { side = -side; nextFan = 0f; to = chest + Quaternion.AngleAxis(48f * side, Vector3.up) * -flat.normalized * ring; }
-			Steer(dist > ring * 1.7f ? chest : to, dist > ring * 1.7f ? run : Mathf.Lerp(kind.Walk, kind.Run, 0.55f) * Speed, dt); Kept();
+			Steer(dist > ring * 1.7f ? chest : to, dist > ring * 1.7f ? run : Mathf.Max(Mathf.Lerp(kind.Walk, kind.Run, 0.55f), Mathf.Min(kind.Run, 3.6f)) * Speed, dt); Kept();
 		}
 		/// <summary>Held up by something for some seconds: the other way round.</summary>
 		void Kept() { if (Stuck(3.5f)) { side = -side; nextFan = 0f; if (farSince < 0f) farSince = Time.time; else if (Time.time - farSince > 7f) { farSince = -1f; Lose("can't get to the player"); } } else if ((At - stuckAt).sqrMagnitude < 0.01f) farSince = -1f; }

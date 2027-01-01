@@ -3294,6 +3294,8 @@ place Creature_WhorlShark deepone at 164 8 h=-9 yaw=267
 prop deepone creature.count=1
 prop deepone creature.health=1
 prop deepone creature.damage=1
+# (a steep sea floor: level ground for the chest, or the recipe leaves it out)
+brush flatten at 162.9 9.4 r=5 s=20 frames=400 h=-20.5
 place TP_Moontown_SealedCrate01 deepwreck at 166.1 5.1 ground yaw=15 sit
 place Loot_Chest deepbox at 162.9 9.4 ground yaw=55 sit
 loot deepbox TitaniumIngot*3;CircuitBoard*2;HealingSalve_Good*2;TradeToken*4
