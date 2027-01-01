@@ -185,7 +185,7 @@ namespace DynamicIslands.Editor
 		/// <summary>The host's answer, on the machine of the one who asked: now the item goes, or comes.</summary>
 		static void Done(string what, uint index, bool ok, string more, string data)
 		{
-			Network_Player me = RAPI.GetLocalPlayer(); if (me == null || me.Inventory == null) return; LastAnswer = what + (ok ? " yes" : " no");
+			Network_Player me = RAPI.GetLocalPlayer(); if (me == null || me.Inventory == null) return; LastAnswer = what + (ok ? " yes" : " no"); LastSaid = more ?? "";
 			switch (what)
 			{
 				case "feed": if (ok) { me.Inventory.RemoveItem(more, 1); OreFx.Sound(me.transform.position, "place"); } break;
@@ -204,7 +204,7 @@ namespace DynamicIslands.Editor
 			}
 		}
 		/// <summary>Tests: the last answer.</summary>
-		internal static string LastAnswer = "";
+		internal static string LastAnswer = "", LastSaid = "";
 		internal static int Today { get { try { return WorldManager.DayCounter; } catch { return 0; } } }
 		internal static string Txt(Vector3 v) { return N(v.x) + "," + N(v.y) + "," + N(v.z); }
 		internal static Vector3 Vec(string s) { string[] f = (s ?? "").Split(','); return f.Length < 3 ? Vector3.zero : new Vector3(F(f[0]), F(f[1]), F(f[2])); }

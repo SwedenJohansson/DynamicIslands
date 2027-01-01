@@ -290,7 +290,9 @@ namespace DynamicIslands
 			foreach (string[] q in new[] { new[] { "DI_PearlHorn", "horn", on }, new[] { "DI_AmberBell", "bell", on }, new[] { "DI_MoonFlare", "flare", OreWorld.Txt(at + Vector3.up) + ";1,2,1" }, new[] { "DI_MoonBuoy", "buoy", OreWorld.Txt(at + new Vector3(20f, -at.y, 0f)) } })
 			{
 				me.Inventory.Clear(); GrHold(me, q[0]); yield return new WaitForSeconds(0.5f); int uses = me.Inventory.GetSelectedHotbarItem().Uses, max = RareOres.Find(q[0]).Uses; OreWorld.LastAnswer = ""; OreWorld.Ask(q[1], 0, q[2]); for (float t = 0f; t < 4f && OreWorld.LastAnswer == ""; t += 0.1f) yield return new WaitForSeconds(0.1f); yield return new WaitForSeconds(0.3f); int n = me.Inventory.GetItemCount(q[0]), left = n > 0 ? me.Inventory.GetSelectedHotbarItem().Uses : 0;
-				MonsterCheck(OreWorld.LastAnswer == q[1] + " yes" && (max > 1 ? n == 1 && left == uses - 1 : n == 0), "guest: " + q[1] + ": " + OreWorld.LastAnswer + ", " + n + " left, uses " + uses + " -> " + left);
+				// (beside an island the horn says no and is not worn by it: as it should be)
+				if (q[1] == "horn" && OreWorld.LastAnswer == "horn no" && OreWorld.LastSaid.Contains("near land")) { MonsterCheck(SeaVisitors.LandNear(0f) != null && n == 1 && left == uses, "guest: horn near land: no, " + n + " left, uses " + uses + " -> " + left); continue; }
+				MonsterCheck(OreWorld.LastAnswer == q[1] + " yes" && (max > 1 ? n == 1 && left == uses - 1 : n == 0), "guest: " + q[1] + ": " + OreWorld.LastAnswer + ", " + n + " left, uses " + uses + " -> " + left + (OreWorld.LastSaid.Length > 0 ? " (" + OreWorld.LastSaid + ")" : ""));
 			}
 			MonsterCheck(OreWorld.Buoys.Count > 0 && OreFlare.All.Count == 1, "guest: sees " + OreWorld.Buoys.Count + " buoy(s), " + OreFlare.All.Count + " flare(s)"); foreach (string n in new[] { OreWorn.Necklace, OreWorn.Bracelet }) MonsterCheck(GrWear(me, n, true), "guest: wears " + n); yield return new WaitForSeconds(3f);
 			if (monsterWrong.Count == 0) Log("PASS: rare ores guest"); else Fail("rare ores guest: " + string.Join("; ", monsterWrong.ToArray()));

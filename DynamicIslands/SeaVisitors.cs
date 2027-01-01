@@ -142,7 +142,7 @@ namespace DynamicIslands.Editor
 		internal static bool? TestLand;
 
 		/// <summary>Why the raft is too near land for them (within Kraken.NearLand + more m of it), or null.</summary>
-		static string LandNear(float more) { return TestLand.HasValue ? (TestLand.Value ? "land is near (test)" : null) : Kraken.NearIsland(more); }
+		internal static string LandNear(float more) { return TestLand.HasValue ? (TestLand.Value ? "land is near (test)" : null) : Kraken.NearIsland(more); }
 
 		/// <summary>Host: those here swim off, for every player.</summary>
 		static void SendAway()
