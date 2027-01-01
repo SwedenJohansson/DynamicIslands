@@ -278,4 +278,7 @@ plan already open.
 `CIQuestIcons` (`questicons.txt`), `CISounds` (`sounds.txt`), `CIScene`, `CIInstances`, `CIChestReach` (every chest
 has a floor spot with room to stand and a clear line from the eye), `CILadderSide` (every ladder's climb side is
 open; a ladder takes hold only from its climb trigger's side). All are in `DevTestsRecipe.cs`.
+
+**A ladder's climb side is its local -z**: yaw 0 = climbed from -z (south), 90 = from -x (west), 180 = from +z, 270 = from
++x (east). Turn that side away from the wall; a `LandmarkLadder_6m` stands 0.3 m off it (`sy=` shortens it).
 Object and item lists for writing recipes are in the repo at `content\objects\`.
