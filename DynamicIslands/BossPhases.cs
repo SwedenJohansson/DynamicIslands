@@ -95,6 +95,8 @@ namespace DynamicIslands.Editor
 			if (low != null) Start(e, p, low);
 		}
 
+		static bool OnItsRaft(Network_Player p) { try { return p.PersonController != null && p.PersonController.HasRaftAsParent; } catch { return false; } }
+
 		static void HealAlone(IslandWorldState.Entry e, CreatureSpawnPoint p)
 		{
 			float after = ObjectProps.GetFloat(p.Props, Heal, 0f);
@@ -102,14 +104,19 @@ namespace DynamicIslands.Editor
 			int id = p.GetInstanceID();
 			AI_NetworkBehaviour hurt = p.Spawned.FirstOrDefault(ai => ai != null && ai.networkEntity != null && ai.networkEntity.stat_health != null &&
 				ai.networkEntity.stat_health.Value > 0f && ai.networkEntity.stat_health.Value < ai.networkEntity.stat_health.Max);
-			bool near = hurt != null && Players.All.Any(pl => pl != null && !Players.Down(pl) && (pl.transform.position - hurt.transform.position).sqrMagnitude < HealNear * HealNear);
+			bool near = hurt != null && Players.All.Any(pl => pl != null && !Players.Down(pl) && !(OnItsRaft(pl) && MonsterBody.Of(hurt) != null && MonsterBody.Of(hurt).Kind.Stages > 1) && (pl.transform.position - hurt.transform.position).sqrMagnitude < HealNear * HealNear);
 			float since;
 			if (hurt == null || near) { leftAlone.Remove(id); return; }
 			if (!leftAlone.TryGetValue(id, out since)) { leftAlone[id] = Time.time; return; }
 			if (Time.time - since < after) return;
 			leftAlone.Remove(id);
 			foreach (AI_NetworkBehaviour ai in p.Spawned)
-				if (ai != null && ai.networkEntity != null && ai.networkEntity.stat_health != null && ai.networkEntity.stat_health.Value > 0f) ai.networkEntity.stat_health.Value = ai.networkEntity.stat_health.Max;
+				if (ai != null && ai.networkEntity != null && ai.networkEntity.stat_health != null && ai.networkEntity.stat_health.Value > 0f)
+				{
+					ai.networkEntity.stat_health.Value = ai.networkEntity.stat_health.Max;
+					// (the other players' machines keep a count of their own: theirs stayed low, and it fell there before it fell here)
+					MonsterBody own = MonsterBody.Of(ai); if (own != null) { MonsterNet.Tell(own); if (own.Kind.Stages > 1) CreatureSpawner.RemoveCalled(p); }
+				}
 			int key = KeyOf(p);
 			if (Has(p.Props) && InPhase(e, p))
 			{
@@ -156,7 +163,7 @@ namespace DynamicIslands.Editor
 			for (int i = 0; i < 6; i++) yield return null;
 			if (ai == null || ai.networkEntity == null || ai.networkEntity.stat_health == null) yield break;
 			Stat_Health h = ai.networkEntity.stat_health;
-			if (h.Max > 0f && h.Value > share * h.Max) h.Value = share * h.Max;
+			if (h.Max > 0f && h.Value > share * h.Max) { h.Value = share * h.Max; MonsterBody own = MonsterBody.Of(ai); if (own != null) MonsterNet.Tell(own); }
 		}
 
 		/// <summary>Host: the spot's animals were all defeated - the fight is over; the next one has its phase again.</summary>

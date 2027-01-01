@@ -66,7 +66,7 @@ namespace DynamicIslands.Editor
 		static readonly Dictionary<string, Body> read = new Dictionary<string, Body>();
 
 		/// <summary>Sculpted in the same mesh of hers as that one (what lies on the chest and back goes with the arms).</summary>
-		static readonly Dictionary<string, string> Like = new Dictionary<string, string> { { "GearShellHelmet", "UpStuddedHelmet" }, { "GearShellArmor", "UpStuddedArmor" }, { "GearSerpentSuit", "UpStuddedArmor" }, { "GearShellGreaves", "UpStuddedGreaves" }, { "GearRunnerBoots", "UpStuddedGreaves" }, { "GearSpringBoots", "UpStuddedGreaves" }, { "OrePearlFlippers", "UpSwiftFlippers" }, { "OrePearlTank", "UpLargeAirTank" } };
+		static readonly Dictionary<string, string> Like = new Dictionary<string, string> { { "GearShellHelmet", "UpStuddedHelmet" }, { "GearShellArmor", "UpStuddedArmor" }, { "GearSerpentSuit", "UpStuddedArmor" }, { "GearShellGreaves", "UpStuddedGreaves" }, { "GearRunnerBoots", "UpStuddedGreaves" }, { "GearSpringBoots", "UpStuddedGreaves" }, { "OrePearlFlippers", "UpSwiftFlippers" }, { "OrePearlTank", "UpLargeAirTank" }, { "DeepHammerFins", "UpSwiftFlippers" }, { "DeepWhorlFins", "UpSwiftFlippers" }, { "DeepSawFins", "UpSwiftFlippers" }, { "DeepPaddleFins", "UpSwiftFlippers" }, { "DeepNautilusFins", "UpSwiftFlippers" }, { "DeepSquidTank", "UpLargeAirTank" }, { "DeepThunderTank", "UpLargeAirTank" }, { "DeepMosaTank", "UpLargeAirTank" }, { "DeepCrabTank", "UpLargeAirTank" }, { "DeepPlateTank", "UpLargeAirTank" } };
 
 		static Body Of(string model)
 		{

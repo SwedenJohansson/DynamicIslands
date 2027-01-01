@@ -385,7 +385,7 @@ namespace DynamicIslands.Editor
 				v => Set(target, BossPhases.Summon, ((int)v).ToString(), "0", false), "How many creatures it calls (they come around it, with Raft's own stats)", true);
 			// The kind it calls: steps through its own kind and the hostile ones
 			string kindName = ObjectProps.Get(p, BossPhases.SummonKind);
-			List<string> kinds = new[] { "" }.Concat(ContentCatalog.Creatures.Where(k => k.Category == ContentCatalog.HostileCategory).Select(k => k.Name)).Distinct().ToList();
+			List<string> kinds = new[] { "" }.Concat(ContentCatalog.Creatures.Where(k => k.Category == ContentCatalog.HostileCategory && (k.Monster == null || !k.Monster.Secret)).Select(k => k.Name)).Distinct().ToList();
 			if (kindName.Length > 0 && !kinds.Contains(kindName)) kinds.Add(kindName);
 			RectTransform krow = UIKit.Row(g, 26f, 4f, "BossKind");
 			UIKit.Size(UIKit.Label(krow, "Of kind", 13, UIKit.TextMuted).gameObject, 80);

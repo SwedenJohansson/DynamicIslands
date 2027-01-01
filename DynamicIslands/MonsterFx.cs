@@ -17,6 +17,8 @@ namespace DynamicIslands.Editor
 
 		static Network_Player Me { get { Raft_Network n = ComponentManager<Raft_Network>.Value; try { return n != null ? n.GetLocalPlayer() : null; } catch { return null; } } }
 
+		internal static Network_Player MyPlayer { get { return Me; } }
+
 		static bool CanBeHit(Network_Player me, bool water)
 		{
 			if (me == null || me.Stats == null || me.PlayerScript == null || me.PlayerScript.IsDead || me.PersonController == null || me.PersonController.HasRaftAsParent) return false;
@@ -43,7 +45,7 @@ namespace DynamicIslands.Editor
 			Network_Player me = Me; if (!CanBeHit(me, b.Kind.Water)) return;
 			float damage = DamageOf(b, a) * share; Landed++; b.Landed++; LastDamage = damage; LastFrom = b.Kind.Name + "/" + a.Act; if (damage <= 0f) return;
 			Network_Host host = ComponentManager<Network_Host>.Value; Vector3 at = me.FeetPosition + Vector3.up, away = at - from; away.y = 0f; away = away.sqrMagnitude > 0.01f ? away.normalized : b.transform.forward;
-			if (Blow != null) Blow(b.Kind.Label + " " + a.Act, damage);
+			if (Blow != null) Blow((b.Kind.Secret ? "quiet" : b.Kind.Label) + " " + a.Act, damage);
 			if (host != null) host.DamageEntity(me.Stats, null, damage, at, -away, EntityType.Enemy);
 			float push = Mathf.Lerp(1f, b.Scale, 0.4f);
 			if (a.Push != 0f || a.Lift > 0f) me.PersonController.AddExternalVelocity(away * a.Push * push + Vector3.up * a.Lift * push * (b.Kind.Water ? 0f : 1f), 0.25f);
@@ -58,6 +60,7 @@ namespace DynamicIslands.Editor
 			MonsterAttack a = act < b.Kind.Attacks.Length ? b.Kind.Attacks[act] : null; if (a == null) return;
 			float s = b.Scale; Vector3 at = b.transform.position, fwd = b.Holder.forward; string name = b.Kind.Name;
 			MonsterSounds.Play(b.Kind, "hit" + act, at + fwd * a.Ahead * s, s);
+			if (b.Kind.Stages > 1 && Q14.Hit(b, a, n, at, fwd)) return;
 			switch (a.Reach)
 			{
 				case MonsterReach.Throw: if (b.Kind.Ghostly) return; MonsterBoulder.Throw(b, a, b.Joint("aR3"), b.ActTarget); return;
@@ -131,6 +134,7 @@ namespace DynamicIslands.Editor
 		public static void Aim(MonsterBody b, Vector3 to)
 		{
 			MonsterAttack a = b.Act >= 0 && b.Act < b.Kind.Attacks.Length ? b.Kind.Attacks[b.Act] : null; if (a == null) return;
+			if (b.Kind.Stages > 1) { Q14.Aim(b, a, to); return; }
 			if (a.Reach == MonsterReach.Line) { MonsterMark.Line(b, b.transform.position, to, a.Radius * b.Scale, 1.1f / b.Slow); return; }
 			if (b.Kind.Ghostly && a.Reach == MonsterReach.Throw) { b.Ghost?.Aims.Add(to); MonsterMark.Spot(b, to, a.Radius * b.Scale, a.Locks / b.Slow + MonsterFlung.Flight(b.Middle, to)); return; }
 			float wait = a.Reach == MonsterReach.Throw ? 1.5f : 0.8f / b.Slow;
@@ -184,6 +188,7 @@ namespace DynamicIslands.Editor
 		/// <summary>What flies off one without blood when it is hit: straw, stone, splinters, sparks, sap (null: Raft's blood).</summary>
 		static readonly Dictionary<string, Color[]> chips = new Dictionary<string, Color[]>
 		{
+			{ "Q14", new[] { new Color(0.13f, 0.12f, 0.15f), new Color(1f, 0.62f, 0.20f) } },
 			{ "StoneGiant", new[] { new Color(0.52f, 0.51f, 0.48f), new Color(0.36f, 0.35f, 0.34f) } },
 			{ "StrawMan", new[] { new Color(0.93f, 0.77f, 0.33f), new Color(0.76f, 0.56f, 0.20f) } },
 			{ "Snapvine", new[] { new Color(0.45f, 0.72f, 0.20f), new Color(0.24f, 0.46f, 0.13f) } }, { "DuskMoth", new[] { new Color(0.66f, 0.46f, 0.86f), new Color(0.86f, 0.74f, 0.92f) } },
@@ -258,8 +263,14 @@ namespace DynamicIslands.Editor
 		/// <summary>The ground under (or a little over) a place.</summary>
 		public static float Ground(Vector3 at, float up = 1.6f, float down = 4f)
 		{
+			float y; return Found(at, up, down, out y) ? y : at.y;
+		}
+		/// <summary>The same, and whether there is any.</summary>
+		public static bool Found(Vector3 at, float up, float down, out float y)
+		{
 			if (mask == 0) mask = (int)LayerMasks.MASK_GroundMask_NonRaft | (int)LayerMasks.MASK_Obstruction | (1 << IslandSpawner.TerrainLayer);
-			RaycastHit h; return Physics.Raycast(at + Vector3.up * up, Vector3.down, out h, up + down, mask, QueryTriggerInteraction.Ignore) && h.collider.GetComponentInParent<AI_NetworkBehaviour>() == null ? h.point.y : at.y;
+			RaycastHit h; y = at.y; if (!Physics.Raycast(at + Vector3.up * up, Vector3.down, out h, up + down, mask, QueryTriggerInteraction.Ignore) || h.collider.GetComponentInParent<AI_NetworkBehaviour>() != null) return false;
+			y = h.point.y; return true;
 		}
 	}
 
@@ -267,7 +278,7 @@ namespace DynamicIslands.Editor
 	sealed class MonsterMark : MonsterThing
 	{
 		Mesh mesh; float life; Vector3[] v; Color[] c; float[] edge; static Material material;
-		static Material Look() { if (material == null) material = new Material(Shader.Find("Sprites/Default") ?? Shader.Find("Unlit/Transparent")) { name = "CI_MonsterMark" }; return material; }
+		internal static Material Look() { if (material == null) material = new Material(Shader.Find("Sprites/Default") ?? Shader.Find("Unlit/Transparent")) { name = "CI_MonsterMark" }; return material; }
 
 		public static void Spot(MonsterBody b, Vector3 at, float r, float life)
 		{
@@ -280,7 +291,7 @@ namespace DynamicIslands.Editor
 			m.End(t);
 		}
 
-		public static void Line(MonsterBody b, Vector3 from, Vector3 to, float half, float life)
+		public static void Line(MonsterBody b, Vector3 from, Vector3 to, float half, float life, Color? tint = null)
 		{
 			Vector3 d = to - from; d.y = 0f; float len = d.magnitude; if (len < 0.5f) return; d /= len; Vector3 side = new Vector3(d.z, 0f, -d.x); const int N = 14; float[] across = { -1f, -0.8f, 0f, 0.8f, 1f };
 			MonsterMark m = Make<MonsterMark>("MonsterMark", b, null, from); m.life = life; m.Begin((N + 1) * across.Length); var t = new List<int>(); float s = b.Scale;
@@ -289,7 +300,7 @@ namespace DynamicIslands.Editor
 				float q = i / (float)N; Vector3 p = d * Mathf.Lerp(1.1f * s, len, q) + side * across[k] * half * (0.65f + 0.35f * q); p.y = Ground(from + p) - from.y + 0.07f; int j = i * across.Length + k; m.v[j] = p; m.edge[j] = (Mathf.Abs(across[k]) > 0.9f ? 0f : Mathf.Abs(across[k]) > 0.5f ? 0.8f : 0.25f) * Mathf.Min(1f, 6f * (1f - q) + 0.05f);
 				if (i > 0 && k > 0) { int w = across.Length; t.AddRange(new[] { j - w - 1, j - 1, j - w, j - w, j - 1, j }); }
 			}
-			m.colour = new Color(0.75f, 0.95f, 1f); m.End(t);
+			m.colour = tint ?? new Color(0.75f, 0.95f, 1f); m.End(t);
 		}
 
 		Color colour = new Color(1f, 0.32f, 0.14f);
@@ -326,7 +337,9 @@ namespace DynamicIslands.Editor
 	/// <summary>The giant's pound: a wave runs out over the ground; whoever is in the air when it passes isn't hit.</summary>
 	sealed class MonsterRing : MonsterThing
 	{
-		float r, puff; bool hit; public static void Start(MonsterBody b, MonsterAttack a, Vector3 at) { MonsterRing m = Make<MonsterRing>("MonsterRing", b, a, at); m.r = 0.5f * b.Scale; m.Begin(); }
+		float r, puff; bool hit; /// <summary>Tests: how far out it is.</summary>
+		internal float Front { get { return r; } }
+		public static void Start(MonsterBody b, MonsterAttack a, Vector3 at, float from = 0f) { MonsterRing m = Make<MonsterRing>("MonsterRing", b, a, at); m.r = Mathf.Max(from, 0.5f * b.Scale); m.Begin(); }
 		/// <summary>A wail's ring: cold light, no stones.</summary>
 		bool Pale { get { return Of != null && Of.Kind.Ghostly; } }
 		Mesh mesh; const int N = 64; Vector3[] v; Color[] c; float[] high; static Material material;
@@ -349,7 +362,7 @@ namespace DynamicIslands.Editor
 					continue;
 				}
 				v[i] = d * Mathf.Max(0.05f, r - 0.7f * Size) + Vector3.up * (high[i] + 0.05f); v[N + i] = d * r + Vector3.up * (high[i] + h); v[2 * N + i] = d * (r + 0.22f * Size) + Vector3.up * (high[i] + 0.03f);
-				c[i] = new Color(0.80f, 0.72f, 0.58f, 0f); c[N + i] = new Color(0.86f, 0.78f, 0.62f, on); c[2 * N + i] = new Color(0.55f, 0.48f, 0.38f, on * 0.7f);
+				bool lit = Of != null && Of.Kind.Stages > 1; c[i] = new Color(0.80f, 0.72f, 0.58f, 0f); c[N + i] = lit ? new Color(1f, 0.60f, 0.18f, on) : new Color(0.86f, 0.78f, 0.62f, on); c[2 * N + i] = new Color(0.55f, 0.48f, 0.38f, on * 0.7f);
 			}
 			mesh.vertices = v; mesh.colors = c; mesh.RecalculateBounds();
 		}
@@ -358,7 +371,7 @@ namespace DynamicIslands.Editor
 			float dt = Time.deltaTime, was = r; T += dt; r += (Pale ? 6f : 7.5f) * Mathf.Lerp(1f, Size, 0.5f) * dt; Draw(); puff += dt;
 			if (puff > 0.05f) { puff = 0f; for (int i = 0; i < 7; i++) { float a = UnityEngine.Random.value * Mathf.PI * 2f; Vector3 d = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)); MonsterFx.Emit(MonsterFx.Puffs, transform.position + d * r + Vector3.up * 0.2f, d * 1.2f + Vector3.up * (Pale ? 0.3f : 0.8f), Pale ? new Color(0.75f, 0.95f, 0.96f, 0.22f) : MonsterFx.Stone, 0.6f, 0.6f); } }
 			Vector3 feet; bool ground;
-			if (!hit && Of != null && MonsterFx.Feet(out feet, out ground))
+			if (!hit && Of != null && !(Of.Dead && Of.Kind.Stages > 1) && MonsterFx.Feet(out feet, out ground))
 			{
 				Vector3 d = feet - transform.position; float up = feet.y - Ground(feet, 0.6f, 2.5f), m = new Vector2(d.x, d.z).magnitude;
 				if (Mathf.Abs(d.y) < 2.4f && m > was - A.Radius * Size && m < r + A.Radius * 0.5f && (ground || up < 0.22f) && (!Pale || MonsterGhost.Way(transform.position + Vector3.up * 1.2f, feet + Vector3.up * 1.0f))) { hit = true; MonsterFx.Struck(Of, A, transform.position); }
@@ -427,7 +440,7 @@ namespace DynamicIslands.Editor
 	public static class MonsterNet
 	{
 		// what a monster does: 0-9 an attack begins (and its target), 20-29 where that attack will come down, then these
-		public const int AimAt = 20, Awake = 100, Asleep = 101, Froze = 102, Thawed = 103, Noticed = 104;
+		public const int AimAt = 20, Awake = 100, Asleep = 101, Froze = 102, Thawed = 103, Noticed = 104, StageIs = 110;
 
 		sealed class Sent { public MonsterKind Kind; public bool Awake; public float Max, Value, When; }
 		static readonly Dictionary<uint, Sent> known = new Dictionary<uint, Sent>();
@@ -514,6 +527,7 @@ namespace DynamicIslands.Editor
 				case Asleep: b.SetAwake(false); break;
 				case Froze: b.Frozen = true; break;
 				case Thawed: b.Frozen = false; break;
+				case StageIs + 1: case StageIs + 2: case StageIs + 3: Q14.Told(b, code - StageIs); break;
 				case Noticed: MonsterSounds.Play(b.Kind, "notice", b.transform.position, b.Scale); break;
 			}
 		}

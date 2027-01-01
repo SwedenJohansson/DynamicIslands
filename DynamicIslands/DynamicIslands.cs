@@ -504,9 +504,11 @@ namespace DynamicIslands
 			try { Editor.ChessGames.Tick(); }
 			catch (Exception e) { TickError("Chess", e); }
 			try { Editor.OreWorld.Tick(); } catch (Exception e) { TickError("the ore things", e); }
+			try { Editor.DeepLoot.Tick(); } catch (Exception e) { TickError("the sea monsters' gear", e); }
 			try { Editor.FishDishes.Tick(); } catch (Exception e) { TickError("the fish dishes", e); }
 			try { Editor.AquaWorld.Tick(); } catch (Exception e) { TickError("the aquariums", e); }
 			try { Editor.OldComputers.Tick(); } catch (Exception e) { TickError("the old computers", e); }
+			try { Editor.QuietThings.Tick(); } catch (Exception e) { TickError("what waits for a player", e); }
 			try { Editor.PzWorld.Tick(); } catch (Exception e) { TickError("the computer's games", e); }
 			try { Editor.Throwing.Tick(); } catch (Exception e) { TickError("what is thrown", e); }
 			try { Editor.PetWorld.Tick(); }

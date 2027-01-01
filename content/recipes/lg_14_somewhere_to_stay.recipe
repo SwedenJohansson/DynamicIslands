@@ -3729,12 +3729,18 @@ prop kcrown if.open=signal|kingdown
 prop kcrown else.open=message||It has no lock. It doesn't open either. It was made by somebody who thinks that one should win first.
 loot kcrown TitaniumIngot*12;Battery_Advanced*2;CircuitBoard*6;TradeToken*20;ExplosiveGoo*6
 prop kcrown note.title=The King's Box
-place Zone_Trigger kboard at 0 0 y=1 yaw=0
-prop kboard obj.name=kboard
-prop kboard zone.id=the board
-prop kboard zone.radius=25
-prop kboard on.enter=close|clock hand
-prop kboard if.enter=state|clock hand|open
+place Zone_Trigger kboarde at 0 0 y=1 yaw=0
+prop kboarde obj.name=kboarde
+prop kboarde zone.id=the board
+prop kboarde zone.radius=25
+prop kboarde on.enter=close|clock hand\nshow|clock lamp e
+prop kboarde if.enter=state|clock hand|open\nstate|clock side|closed
+place Zone_Trigger kboardw at 0 0 y=1 yaw=0
+prop kboardw obj.name=kboardw
+prop kboardw zone.id=the board
+prop kboardw zone.radius=25
+prop kboardw on.enter=close|clock hand\nshow|clock lamp w
+prop kboardw if.enter=state|clock hand|open\nstate|clock side|open
 place FL_Crate kfoodone at 15.2 2.2 y=0.736 tilt=335.1 yaw=307.7 roll=314.6
 loot kfoodone Cooked_Shark*2;HealingSalve*2;Arrow_Titanium*20
 prop kfoodone note.title=A Bite Between Two Games
@@ -3750,51 +3756,47 @@ place Creature_StrawMan kpawna at -98 -29 h=2.5 yaw=90
 prop kpawna obj.name=black pawns
 prop kpawna beh.hidden=1
 prop kpawna creature.respawn=0
-prop kpawna tint.color=#17171d
-prop kpawna tint.amount=0.78
 prop kpawna creature.count=4
 prop kpawna creature.health=1.8
 prop kpawna creature.damage=1.6
 prop kpawna creature.size=1.1
+prop kpawna tint.color=#17171d
+prop kpawna tint.amount=0.78
 place Creature_StrawMan kpawnb at -98 -7 h=2.5 yaw=90
 prop kpawnb obj.name=black pawns
 prop kpawnb beh.hidden=1
 prop kpawnb creature.respawn=0
-prop kpawnb tint.color=#17171d
-prop kpawnb tint.amount=0.78
 prop kpawnb creature.count=4
 prop kpawnb creature.health=1.8
 prop kpawnb creature.damage=1.6
 prop kpawnb creature.size=1.1
+prop kpawnb tint.color=#17171d
+prop kpawnb tint.amount=0.78
 place Creature_Warhorse kknight at -96 -24 h=2.5 yaw=90
 prop kknight obj.name=black pieces
 prop kknight beh.hidden=1
 prop kknight creature.respawn=0
-prop kknight tint.color=#17171d
-prop kknight tint.amount=0.78
 prop kknight creature.count=2
 prop kknight creature.health=2.6
 prop kknight creature.damage=1.6
 prop kknight creature.size=1.2
+prop kknight tint.color=#17171d
+prop kknight tint.amount=0.78
 place Creature_DuskMoth kbishop at -96 -12 h=2.5 yaw=90
 prop kbishop obj.name=black pieces
 prop kbishop beh.hidden=1
 prop kbishop creature.respawn=0
-prop kbishop tint.color=#17171d
-prop kbishop tint.amount=0.78
 prop kbishop creature.count=2
 prop kbishop creature.health=3
 prop kbishop creature.damage=1.6
 prop kbishop creature.size=1.6
-place Creature_StoneGiant kboss at -101 -18 h=2.5 yaw=90
+prop kbishop tint.color=#17171d
+prop kbishop tint.amount=0.78
+place Creature_Q14 kboss at -102 -20 h=2.5 yaw=90
 prop kboss obj.name=the Black King
 prop kboss beh.hidden=1
 prop kboss creature.respawn=0
-prop kboss tint.color=#17171d
-prop kboss tint.amount=0.78
 prop kboss creature.count=1
-prop kboss creature.health=5
-prop kboss creature.damage=1.9
 prop kboss creature.size=1.75
 prop kboss boss.phase=0.5
 prop kboss boss.summon=2
@@ -4218,7 +4220,7 @@ step5 signal|piecesdown|1|Two knights that leap and two bishops that fly. Someth
 step5 signal|kingdown|1|The Black King. Strike the clock with the lamp over it: he can only be hurt while HIS time is running, eighteen seconds at a time. Leave him alone and he is whole again
 step5 open|The King's Box|1|Open the box that he was standing on
 quest5 done=He has lost. It has taken a while. There are four figures cut into the wood on the inside of the lid, by somebody with a pocket knife and very little room, and the Receiver has begun to hum.
-quest5 reward=TitaniumIngot*8;TradeToken*15
+quest5 reward=TitaniumIngot*8;TradeToken*15;DI_KeepThree*1
 quest5 secret=1
 # --- under the water: The Old House ----------------------------------------------------------------------------------------
 clear at -72.7 42 r=13 all

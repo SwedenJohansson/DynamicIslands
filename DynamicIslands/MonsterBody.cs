@@ -23,6 +23,11 @@ namespace DynamicIslands.Editor
 		public SkinnedMeshRenderer Skin { get; private set; }
 		public int Act = -1; public float ActStart; public Vector3 ActTarget;
 		public bool Awake = true, Frozen;
+		/// <summary>Which stage of its fight it is in (kinds with Stages), by its health.</summary>
+		public int Stage = 1;
+		internal float Born { get { return born; } }
+		/// <summary>A player: the stage the host said (0: not said).</summary>
+		internal int ToldStage;
 		/// <summary>This attack has hit this machine's player already (a dash hits once).</summary>
 		public bool Struck;
 		/// <summary>Where the front of a charge was the frame before (null: it hasn't begun).</summary>
@@ -183,7 +188,7 @@ namespace DynamicIslands.Editor
 		{
 			YieldHandler y = Ai.pickupItemChanneling != null ? Ai.pickupItemChanneling.YieldHandler : GetComponentInChildren<YieldHandler>(true);
 			if (y == null) { Debug.LogWarning("[CUSTOM ISLANDS] The animal that carries the " + Kind.Label + " has no loot to change"); return; }
-			lootOf = Ai.ObjectIndex; y.Yield.Clear();
+			lootOf = Ai.ObjectIndex; y.Yield.Clear(); if (DeepLoot.Is(Kind.Name)) return;
 			foreach (KeyValuePair<string, int> l in MonsterGear.LootOf(Kind, lootOf, IsBoss))
 			{
 				Item_Base item = ItemManager.GetItemByName(l.Key);
@@ -281,7 +286,7 @@ namespace DynamicIslands.Editor
 			wait += dt; float every = Act >= 0 && seen ? 0f : far > 14400f ? 0.25f : far > 3600f ? 0.066f : !seen && far > 400f ? 0.05f : 0f;
 			if (wait < every) return; dt = Mathf.Min(wait, 0.1f); wait = 0f;
 			if (Act >= 0 && (Act >= Moves.Acts.Length || ActTime > Moves.Acts[Act].Length)) Act = -1;
-			Moves.At = transform.position; Moves.Yaw = yaw; Moves.Scale = Scale; Moves.Awake = Awake; Moves.Act = deadAt < 0f ? Act : -1; Moves.ActTime = ActTime; Moves.HurtTime = Time.time - hurtAt; Moves.DeadTime = deadAt < 0f ? -1f : Time.time - deadAt;
+			Moves.At = transform.position; Moves.Yaw = yaw; Moves.Scale = Scale; Moves.Awake = Awake; if (Kind.Stages > 1) Moves.Stage = Q14.StageOf(this); Moves.Act = deadAt < 0f ? Act : -1; Moves.ActTime = ActTime; Moves.HurtTime = Time.time - hurtAt; Moves.DeadTime = deadAt < 0f ? -1f : Time.time - deadAt;
 			LookAtPlayer();
 			if (!Frozen || dead) Moves.Step(dt);
 			MonsterRig rig = Moves.Rig; for (int i = 0; i < bones.Length; i++) { bones[i].localPosition = rig.P[i]; bones[i].localRotation = rig.R[i]; }
@@ -370,6 +375,8 @@ namespace DynamicIslands.Editor
 			if (Time.time - born < 1.5f) deadAt = Time.time - 60f; else MonsterSounds.Play(Kind, "die", transform.position, Scale);
 			foreach (Collider c in boxes) c.enabled = false;
 			if (take != null) { take.enabled = true; Vector3 size = Vector3.Scale(take.size, take.transform.lossyScale); take.center = take.transform.InverseTransformPoint(transform.position + Vector3.up * size.y * 0.35f); }
+			// (one of the ten big ones of the sea: what it leaves comes up in a net, the body itself gives nothing)
+			if (DeepLoot.Is(Kind.Name)) { if (take != null) take.enabled = false; try { DeepLoot.Died(this, deadAt < Time.time - 1f); } catch (Exception e) { Debug.LogError("[CUSTOM ISLANDS] The " + Kind.Label + "'s net: " + e); } return; }
 			// (one much longer than itself lies behind its head, whichever way that is: the box goes over its front half)
 			if (take != null && Kind.Length > 5f)
 			{
@@ -401,6 +408,7 @@ namespace DynamicIslands.Editor
 					return from.z > 0.75f || from.z > 0f && Mathf.Abs(from.x) < from.z * 0.8f ? damage : damage * 0.5f;
 				}
 				case "StoneGiant": return Act >= 0 ? damage * 1.2f : damage;
+				case "Q14": return Q14.Takes(this, damage);
 			}
 			return damage;
 		}

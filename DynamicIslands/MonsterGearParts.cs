@@ -310,7 +310,7 @@ namespace DynamicIslands.Editor
 				Item_Base raw = RareOres.Item(m[0]); if (raw == null || list.Any(c => c != null && c.cookableItem == raw)) continue; CookItemConnection like = list.FirstOrDefault(c => c != null && c.cookableItem != null && c.cookableItem.UniqueName == "MetalOre"); if (like == null) break;
 				list.Add(new CookItemConnection { name = m[0], cookableItem = raw, rawItem = Twin(like.rawItem, "Item" + m[0].Substring(3)), cookedItem = Twin(like.cookedItem, "Item" + m[1].Substring(3)) });
 			}
-			foreach (Upgrade raw in MonsterGear.Items)
+			foreach (Upgrade raw in MonsterGear.Items.Concat(DeepGear.Items))
 			{
 				if (raw.Model == null || raw.Item == null || raw.Base == null || !raw.Name.StartsWith("DI_Raw", StringComparison.Ordinal) || list.Any(c => c != null && c.cookableItem == raw.Item)) continue;
 				CookItemConnection like = list.FirstOrDefault(c => c != null && c.cookableItem != null && c.cookableItem.UniqueIndex == raw.Base.UniqueIndex);

@@ -20,7 +20,7 @@ namespace DynamicIslands.Editor
 		public Network_Player Target { get; private set; }
 		public Vector3 Home;
 		/// <summary>Tests: how often it attacked, by act; and why it last gave up.</summary>
-		public readonly int[] Attacked = new int[4]; public string GaveUp = "";
+		public readonly int[] Attacked = new int[12]; public string GaveUp = "";
 		/// <summary>Tests: only this attack (-1: its own choice).</summary>
 		public int OnlyAct = -1;
 
@@ -67,6 +67,7 @@ namespace DynamicIslands.Editor
 			if (Time.time > nextBoss) { nextBoss = Time.time + 0.5f; boss = entry != null && spot != null && BossPhases.Has(spot.Props) && BossPhases.InPhase(entry, spot); }
 			// (a test waits to have a swimmer strike from just here)
 			if (OnlyAct == 99 && (kind.Water || kind.Ghostly) && Now != Doing.Attacks) { Stop(); stuckSince = Time.time; if (Target == null) Target = Players.All.Where(p => p != null).OrderBy(p => Dist(p)).FirstOrDefault(); if (Target != null) Face(Target.FeetPosition - At, dt); return; }
+			if (kind.Stages > 1 && StageTurn()) return;
 			if (Now != Doing.Attacks) { Look(); if (Froze()) { Stop(); stuckAt = At; stuckSince = Time.time; farSince = -1f; return; } } // (standing still because it is looked at isn't being stuck)
 			switch (Now)
 			{
@@ -109,7 +110,7 @@ namespace DynamicIslands.Editor
 				if (why != null) { Lose(why); return; }
 				// (a nearer player is the better one, but not back and forth)
 				foreach (Network_Player p in Players.All) if (p != Target && Valid(p) && Dist(p) < Dist(Target) * 0.6f && Sees(p, kind.Sight)) Target = p;
-				if (kind.Ghostly && !kind.KeepsRoom || Sees(Target, kind.Sight * 1.6f * Mathf.Max(1f, Reach))) lostSince = -1f; else if (lostSince < 0f) lostSince = Time.time; else if (Time.time - lostSince > 7f) Lose("lost sight of the player");
+				if (kind.Ghostly && !kind.KeepsRoom || Sees(Target, kind.Sight * 1.6f * Mathf.Max(1f, Reach))) lostSince = -1f; else if (kind.Stages > 1) { if (lostSince < 0f) lostSince = Time.time; } else if (lostSince < 0f) lostSince = Time.time; else if (Time.time - lostSince > 7f) Lose("lost sight of the player");
 				return;
 			}
 			if (tame) { if (Now == Doing.Sleeps && Players.All.Any(p => p != null && Dist(p) < kind.Wakes * Reach)) Wake(); return; }
@@ -131,7 +132,7 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>From how far it notices this player, of the usual: half, for one in a ghost cloak. Not under water.</summary>
-		float Seen(Network_Player p) { return kind.Water ? 1f : MonsterGear.Unseen(p); }
+		float Seen(Network_Player p) { return kind.Water ? DeepGear.Seen(p) : MonsterGear.Unseen(p); }
 
 		void Wake()
 		{
@@ -214,6 +215,7 @@ namespace DynamicIslands.Editor
 		{
 			if (kind.Rooted) { Face(to - At, dt); return true; }
 			if (kind.Water) return Swim(to, speed, dt, face);
+			if (kind.Stages > 1) to = Fenced(to);
 			if (kind.Ghostly) return Drift(to, speed, dt, face);
 			NavMeshAgent a = Agent;
 			if (!OnGround)
@@ -325,7 +327,7 @@ namespace DynamicIslands.Editor
 			// its best distance: where one of its close attacks reaches that it can use now (not one kept for the boss phase, or for later:
 			// it stood there and waited)
 			float ready = 0f, any = 0f;
-			foreach (MonsterAttack a in kind.Attacks) if (a.Weight > 0f && a.From <= 1.3f && (!a.Boss || boss)) { any = Mathf.Max(any, a.To); if (Time.time >= readyAt[a.Act] - 0.5f) ready = Mathf.Max(ready, a.To); }
+			foreach (MonsterAttack a in kind.Attacks) if (a.Weight > 0f && a.From <= 1.3f && !a.Blind && (!a.Boss || boss) && InStage(a)) { any = Mathf.Max(any, a.To); if (Time.time >= readyAt[a.Act] - 0.5f) ready = Mathf.Max(ready, a.To); }
 			float close = (ready > 0f ? ready : any > 0f ? any : 2f) * Reach * 0.72f;
 			// (a bush or a post in between just there: closer, it won't strike at what it doesn't see)
 			if (lostSince >= 0f && close > 2f) close = 2f;
@@ -338,7 +340,7 @@ namespace DynamicIslands.Editor
 				bool way = Go(g, (off || rest && dist < close * 2f ? Mathf.Lerp(kind.Walk, kind.Run, 0.4f) : kind.Run) * Speed, dt, !off);
 				if (off) { Face(d, dt); stuckSince = Time.time; way = true; }
 				// it can't come to them (a rock, a ledge): after a while it gives up, unless it can throw
-				bool stuck = Stuck(4.5f); if (!way || stuck) { if (farSince < 0f) farSince = Time.time; if (stuck || Time.time - farSince > 6f) { bool throws = kind.Attacks.Any(a => a.Reach == MonsterReach.Throw) && dist < 18f; farSince = -1f; if (!throws) Lose("can't get to the player"); } } else farSince = -1f;
+				bool stuck = Stuck(4.5f); if (!way || stuck) { if (farSince < 0f) farSince = Time.time; if (stuck || Time.time - farSince > 6f) { bool throws = kind.Stages > 1 || kind.Attacks.Any(a => a.Reach == MonsterReach.Throw) && dist < 18f; farSince = -1f; if (!throws) Lose("can't get to the player"); } } else farSince = -1f;
 			}
 			else { Stop(); stuckSince = Time.time; farSince = -1f; Face(d, dt); }
 		}
@@ -354,7 +356,8 @@ namespace DynamicIslands.Editor
 			foreach (MonsterAttack a in kind.Attacks)
 			{
 				if (a.Weight <= 0f || (a.Boss && !boss) || (OnlyAct >= 0 && a.Act != OnlyAct) || Time.time < readyAt[a.Act]) continue;
-				if (dist < a.From * reach || dist > a.To * reach) continue;
+				if (dist < a.From * reach || dist > a.To * reach || !InStage(a)) continue;
+				if (a.Blind) { sum += a.Weight; if (UnityEngine.Random.value * sum <= a.Weight) pick = a; continue; }
 				if (a.Angle < 300f && off > 50f && a.Reach != MonsterReach.Ring && a.Reach != MonsterReach.Ball) continue;
 				if (!kind.Water && dist > 3f && a.Reach != MonsterReach.Throw && Mathf.Abs(d.y) > 1.6f + 0.35f * dist) continue;
 				if (a.Reach == MonsterReach.Dash && !kind.Water && !kind.Ghostly && !Clear(Target.FeetPosition)) continue;
@@ -395,14 +398,14 @@ namespace DynamicIslands.Editor
 			float hit = how.Hits.Length > 0 ? how.Hits[0] : how.Length * 0.5f, go = act.Reach == MonsterReach.Dash || act.Reach == MonsterReach.Landing || act.Reach == MonsterReach.Coil ? act.GoFrom : hit;
 			Vector3 to = Target != null ? Target.FeetPosition : At + dash;
 			if (kind.Ghostly && act.Reach == MonsterReach.Throw) AimNext(how, t);
-			if (act.Reach != MonsterReach.None && t < go - (act.Reach == MonsterReach.Landing ? 0f : act.Locks)) { if (Target != null) Face(to - At, dt, 0.85f); }
+			if (act.Reach != MonsterReach.None && t < go - (act.Reach == MonsterReach.Landing ? act.Early : act.Locks)) { if (Target != null) Face(to - At, dt, 0.85f); }
 			else if (!aimed)
 			{
 				// from here on it is decided where it goes: everyone sees the spot
 				aimed = true; dash = Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward; from = At; landing = to;
 				if (act.Reach == MonsterReach.Landing)
 				{
-					Vector3 d = Flat(to - At); float far = Mathf.Min(d.magnitude, act.To * Reach * 1.05f); landing = At + d.normalized * far; NavMeshHit h;
+					Vector3 d = Flat(to - At); float far = Mathf.Min(d.magnitude, act.To * Reach * 1.05f); landing = At + d.normalized * far; if (kind.Stages > 1) landing = Fenced(landing); NavMeshHit h;
 					landing = OnGround && NavMesh.Raycast(At, landing, out h, Filter(Agent)) ? h.position : OnGround && NavMesh.SamplePosition(landing, out h, 2.5f, Filter(Agent)) ? h.position : At; dash = d.sqrMagnitude > 0.01f ? d.normalized : dash;
 				}
 				else if (act.Reach == MonsterReach.Dash && kind.Water && Target != null) dash = (to + Vector3.up * 0.9f - body.Middle).normalized;
@@ -440,7 +443,7 @@ namespace DynamicIslands.Editor
 			if (act.Reach == MonsterReach.Coil && (t >= act.Holds || t >= hit + 0.18f && !Caught())) { LetGo(); return; }
 			if (t < how.Length) return;
 			// done: a rest, shorter for a boss in its second phase
-			float pace = (boss ? 0.65f : 1f) * UnityEngine.Random.Range(0.85f, 1.25f); readyAt[act.Act] = Time.time + act.Pause * pace; nextAttack = Time.time + act.Pause * 0.4f * pace; side = -side;
+			float pace = (kind.Stages > 1 ? StagePace() : boss ? 0.65f : 1f) * UnityEngine.Random.Range(0.85f, 1.25f); readyAt[act.Act] = Time.time + act.Pause * pace; nextAttack = Time.time + act.Pause * 0.4f * pace; side = -side;
 			Now = Target != null ? Doing.Follows : Doing.GoesHome; stuckAt = At; stuckSince = Time.time; nextPath = 0f;
 			if (kind.Name == "Lion" && act.Act != 2 && ++wound >= (boss ? 5 : 3)) { wound = 0; Launch(kind.Attacks[2]); }
 		}

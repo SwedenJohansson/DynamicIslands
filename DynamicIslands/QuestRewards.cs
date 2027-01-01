@@ -163,6 +163,9 @@ namespace DynamicIslands.Editor
 		/// <summary>This player has seen that scare picture area in this world (kept over a reload; ScareZone).</summary>
 		internal static bool HasSeen(string scare) { Load(); return scared.Contains(scare); }
 		internal static void MarkSeen(string scare) { Load(); if (scared.Add(scare)) Save(); }
+		internal static void Unsee(string scare) { Load(); if (scared.Remove(scare)) Save(); }
+		/// <summary>The marks that begin like this (QuietThings keeps what waits for a player here).</summary>
+		internal static IEnumerable<string> Seen(string begin) { Load(); return scared.Where(s => s.StartsWith(begin, StringComparison.OrdinalIgnoreCase)); }
 
 		/// <summary>Whether this machine's player got the island's quest reward already in this world.</summary>
 		public static bool Rewarded(string island) { Load(); return rewarded.Contains(island); }

@@ -301,6 +301,7 @@ namespace DynamicIslands.Editor
 			foreach (KeyValuePair<string, int> l in items)
 			{
 				if (StoryItems.IsStory(l.Key)) { StoryBook.Give(l.Key, l.Value); given.Add(StoryItems.Label(l.Key) + (l.Value > 1 ? " \u00D7" + l.Value : "")); continue; }
+				if (QuietThings.Is(l.Key)) { given.Add(QuietThings.Give(l.Key, l.Value)); continue; }
 				Item_Base item = ItemManager.GetItemByName(l.Key);
 				if (item == null) { Debug.LogWarning("[CUSTOM ISLANDS] Raft has no item '" + l.Key + "'"); continue; }
 				try

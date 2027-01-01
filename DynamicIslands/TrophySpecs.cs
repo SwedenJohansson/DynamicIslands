@@ -138,8 +138,13 @@ namespace DynamicIslands.Editor
 			new Spec { Name = "DI_KeepTwo", Model = "KeepTwo", Display = "The chest of twenty locks", Text = "All twenty are open. She still counts them every evening.", Scale = 1f, GlowDay = 0.55f, Glow = "pulse", Moves = "lid sway x 1.4 5.2; pearl breathe - .035 3.1; pearl bob y .008 4.3; arm sway z 7 3.7; arm sway x 5 5.1 .3", LightColor = 0xffc860, LightRange = 3.4f, LightPower = 1f, LightAt = new Vector3(0f, 0.55f, 0.1f), Middle = new Vector3(0f, 0.312f, 0.002f), Size = new Vector3(0.624f, 0.623f, 0.508f) },
 		};
 
+		/// <summary>A keepsake of the last storyline, given once (item index 29250; QuietThings). Nobody sells, makes or finds it.</summary>
+		public static readonly Spec[] Won =
+		{
+			new Spec { Name = "DI_KeepThree", Model = "KeepThree", Display = "The captured crown", Text = "One point is missing. The white ones go round it all night, and none of them looks tired.", Scale = 1f, GlowDay = 0.55f, Glow = "candle", Moves = "march turn y 11; ember breathe - .07 3.1; crown sway y 1.2 6.3", LightColor = 0xffa040, LightRange = 3f, LightPower = 0.9f, LightAt = new Vector3(0f, 0.42f, 0f), Middle = new Vector3(0f, 0.222f, 0f), Size = new Vector3(0.586f, 0.450f, 0.586f) },
+		};
 		/// <summary>One of All, of Shop or of Keep, or the board, by its item's name, or null.</summary>
-		public static Spec Find(string name) { foreach (Spec s in All) if (s.Name == name) return s; foreach (Spec s in Shop) if (s.Name == name) return s; foreach (Spec s in Keep) if (s.Name == name) return s; return name == Board.Name ? Board : null; }
+		public static Spec Find(string name) { foreach (Spec s in All) if (s.Name == name) return s; foreach (Spec s in Shop) if (s.Name == name) return s; foreach (Spec s in Keep) if (s.Name == name) return s; foreach (Spec s in Won) if (s.Name == name) return s; return name == Board.Name ? Board : DeepSpecs.Find(name); }
 
 		public static readonly Spec[] All =
 		{

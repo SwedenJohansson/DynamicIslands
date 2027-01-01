@@ -85,7 +85,7 @@ namespace DynamicIslands.Editor
 			K(AI_NetworkBehaviourType.Stingray, "Stingray", SeaCategory, 1.5f, 0.3f, "glides over the sea floor", Movement.Water),
 			K(AI_NetworkBehaviourType.Dolphin, "Dolphin", SeaCategory, 2.2f, 0.8f, "swims around", Movement.Water),
 			K(AI_NetworkBehaviourType.Whale, "Whale", SeaCategory, 12f, 4f, "a huge, harmless whale", Movement.Water),
-		}.Concat(MonsterKinds.All.Select(m => new CreatureKind { Type = AI_NetworkBehaviourType.Boar, Monster = m, Label = m.Label, Category = m.Water ? SeaCategory : HostileCategory, Length = m.Length, Height = m.Height, Hint = m.Hint, Moves = m.Moves })).Concat(PetKinds.All.Where(p => p.Made).Select(p => new CreatureKind { Type = PetKinds.Carrier, Pet = p, Label = p.Label, Category = CatchableCategory, Length = p.Length, Height = p.Height, Hint = p.Hint, Moves = Movement.Land })).ToArray();
+		}.Concat(MonsterKinds.All.Concat(MonsterKinds.Quiet).Select(m => new CreatureKind { Type = AI_NetworkBehaviourType.Boar, Monster = m, Label = m.Label, Category = m.Water ? SeaCategory : HostileCategory, Length = m.Length, Height = m.Height, Hint = m.Hint, Moves = m.Moves })).Concat(PetKinds.All.Where(p => p.Made).Select(p => new CreatureKind { Type = PetKinds.Carrier, Pet = p, Label = p.Label, Category = CatchableCategory, Length = p.Length, Height = p.Height, Hint = p.Hint, Moves = Movement.Land })).ToArray();
 
 		static readonly Dictionary<string, CreatureKind> byName = Creatures.ToDictionary(c => c.Name);
 
@@ -365,7 +365,10 @@ namespace DynamicIslands.Editor
 			DigTunnel.Register(); // (the Dig brush's tunnels, hidden from the list)
 			Minimap.Register(); // (map markers of the island map, PF5)
 			foreach (CreatureKind k in Creatures)
+			{
 				PlaceableCatalog.AddCustom(k.Name, BuildPrototype(k), k.Category, k.Label);
+				if (k.Monster != null && k.Monster.Secret) PlaceableCatalog.Hide(k.Name);
+			}
 			Debug.Log("[CUSTOM ISLANDS] Custom content: " + Creatures.Length + " creatures (" + models.Count + " with Raft's models), " + notes + " note objects, " + loot + " loot containers");
 		}
 

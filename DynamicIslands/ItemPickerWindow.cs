@@ -192,7 +192,7 @@ namespace DynamicIslands.Editor
 			if (built) return;
 			built = true;
 			List<Item_Base> items;
-			try { items = ItemManager.GetAllItems().Where(i => i != null && !PzWorld.Hidden(i) && !string.IsNullOrEmpty(i.UniqueName) && i.settings_Inventory != null && i.settings_Inventory.Sprite != null && ContentCatalog.ItemLabel(i.UniqueName) != "An item").ToList(); } // (Raft's placeholder items are left out)
+			try { items = ItemManager.GetAllItems().Where(i => i != null && !QuietThings.Hidden(i) && !string.IsNullOrEmpty(i.UniqueName) && i.settings_Inventory != null && i.settings_Inventory.Sprite != null && ContentCatalog.ItemLabel(i.UniqueName) != "An item").ToList(); } // (Raft's placeholder items are left out)
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Raft's items: " + e.Message); items = new List<Item_Base>(); }
 			foreach (Item_Base item in items.OrderBy(i => ContentCatalog.ItemLabel(i.UniqueName), StringComparer.OrdinalIgnoreCase))
 			{

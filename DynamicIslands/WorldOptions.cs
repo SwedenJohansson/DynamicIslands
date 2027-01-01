@@ -269,6 +269,7 @@ namespace DynamicIslands.Editor
 			ResetStep("ChessGames.Reset", () => global::DynamicIslands.Editor.ChessGames.Reset()); ResetStep("ShopGoods.Reset", () => global::DynamicIslands.Editor.ShopGoods.Reset());
 			ResetStep("PetWorld.Reset", () => global::DynamicIslands.Editor.PetWorld.Reset());
 			ResetStep("OreWorld.Reset", () => global::DynamicIslands.Editor.OreWorld.Reset());
+			ResetStep("DeepLoot.Reset", () => global::DynamicIslands.Editor.DeepLoot.Reset());
 			ResetStep("FishRecords.Reset", () => global::DynamicIslands.Editor.FishRecords.Reset());
 			ResetStep("FishDishes.Reset", () => global::DynamicIslands.Editor.FishDishes.Reset());
 			ResetStep("AquaWorld.Reset", () => global::DynamicIslands.Editor.AquaWorld.Reset()); ResetStep("OldComputers.Reset", () => global::DynamicIslands.Editor.OldComputers.Reset()); ResetStep("Throwing.Reset", () => global::DynamicIslands.Editor.Throwing.Reset());
@@ -289,7 +290,7 @@ namespace DynamicIslands.Editor
 				case "optionsused": used = true; return true;
 				case "optionseed": int.TryParse(value.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out Seed); Notify(); return true;
 			}
-			return global::DynamicIslands.Editor.OldComputers.ReadLine(key, value) || global::DynamicIslands.Editor.SeaMonsters.ReadLine(key, value) || global::DynamicIslands.Editor.DayLevels.ReadLine(key, value) || global::DynamicIslands.Editor.SeaVisitors.ReadLine(key, value) || global::DynamicIslands.Editor.ChessGames.ReadLine(key, value) || global::DynamicIslands.Editor.ShopGoods.ReadLine(key, value) || global::DynamicIslands.Editor.PetWorld.ReadLine(key, value) || global::DynamicIslands.Editor.OreWorld.ReadLine(key, value) || (global::DynamicIslands.Editor.FishRecords.ReadLine(key, value) || global::DynamicIslands.Editor.FishDishes.ReadLine(key, value)) || global::DynamicIslands.Editor.AquaWorld.ReadLine(key, value) || global::DynamicIslands.Editor.HeadStart.ReadLine(key, value) || global::DynamicIslands.Editor.PrivateStorage.ReadLine(key, value) || global::DynamicIslands.Editor.GhostRafts.ReadLine(key, value) || global::DynamicIslands.Editor.DailyQuest.ReadLine(key, value) || global::DynamicIslands.Editor.RogueShark.ReadLine(key, value) || global::DynamicIslands.Editor.TraderRaft.ReadLine(key, value) || global::DynamicIslands.Editor.UpgradeTable.ReadLine(key, value) || global::DynamicIslands.Editor.StormSeas.ReadLine(key, value) || global::DynamicIslands.Editor.ExtraUpgrades.ReadIndexLine(key, value) || global::DynamicIslands.Editor.BlueprintBarrels.ReadLine(key, value);
+			return global::DynamicIslands.Editor.OldComputers.ReadLine(key, value) || global::DynamicIslands.Editor.SeaMonsters.ReadLine(key, value) || global::DynamicIslands.Editor.DayLevels.ReadLine(key, value) || global::DynamicIslands.Editor.SeaVisitors.ReadLine(key, value) || global::DynamicIslands.Editor.ChessGames.ReadLine(key, value) || global::DynamicIslands.Editor.ShopGoods.ReadLine(key, value) || global::DynamicIslands.Editor.PetWorld.ReadLine(key, value) || global::DynamicIslands.Editor.OreWorld.ReadLine(key, value) || global::DynamicIslands.Editor.DeepLoot.ReadLine(key, value) || (global::DynamicIslands.Editor.FishRecords.ReadLine(key, value) || global::DynamicIslands.Editor.FishDishes.ReadLine(key, value)) || global::DynamicIslands.Editor.AquaWorld.ReadLine(key, value) || global::DynamicIslands.Editor.HeadStart.ReadLine(key, value) || global::DynamicIslands.Editor.PrivateStorage.ReadLine(key, value) || global::DynamicIslands.Editor.GhostRafts.ReadLine(key, value) || global::DynamicIslands.Editor.DailyQuest.ReadLine(key, value) || global::DynamicIslands.Editor.RogueShark.ReadLine(key, value) || global::DynamicIslands.Editor.TraderRaft.ReadLine(key, value) || global::DynamicIslands.Editor.UpgradeTable.ReadLine(key, value) || global::DynamicIslands.Editor.StormSeas.ReadLine(key, value) || global::DynamicIslands.Editor.ExtraUpgrades.ReadIndexLine(key, value) || global::DynamicIslands.Editor.BlueprintBarrels.ReadLine(key, value);
 		}
 
 		internal static IEnumerable<string> WriteLines()
@@ -317,6 +318,7 @@ namespace DynamicIslands.Editor
 			foreach (string l in global::DynamicIslands.Editor.ShopGoods.WriteLines()) yield return l;
 			foreach (string l in global::DynamicIslands.Editor.PetWorld.WriteLines()) yield return l;
 			foreach (string l in global::DynamicIslands.Editor.OreWorld.WriteLines()) yield return l;
+			foreach (string l in global::DynamicIslands.Editor.DeepLoot.WriteLines()) yield return l;
 			foreach (string l in global::DynamicIslands.Editor.FishRecords.WriteLines()) yield return l;
 			foreach (string l in global::DynamicIslands.Editor.FishDishes.WriteLines()) yield return l;
 			foreach (string l in global::DynamicIslands.Editor.OldComputers.WriteLines()) yield return l;
@@ -326,7 +328,7 @@ namespace DynamicIslands.Editor
 			foreach (string l in global::DynamicIslands.Editor.SeaVisitors.WriteLines()) yield return l;
 		}
 
-		internal static bool HasState { get { return Current.Count > 0 || used || global::DynamicIslands.Editor.OldComputers.HasState || global::DynamicIslands.Editor.ChessGames.HasState || global::DynamicIslands.Editor.ShopGoods.HasState || global::DynamicIslands.Editor.PetWorld.HasState || global::DynamicIslands.Editor.OreWorld.HasState || (global::DynamicIslands.Editor.FishRecords.HasState || global::DynamicIslands.Editor.FishDishes.HasState) || global::DynamicIslands.Editor.AquaWorld.HasState || global::DynamicIslands.Editor.BlueprintBarrels.HasState || global::DynamicIslands.Editor.PrivateStorage.HasState || global::DynamicIslands.Editor.HeadStart.HasState || global::DynamicIslands.Editor.ExtraUpgrades.HasIndexState; } }
+		internal static bool HasState { get { return Current.Count > 0 || used || global::DynamicIslands.Editor.OldComputers.HasState || global::DynamicIslands.Editor.ChessGames.HasState || global::DynamicIslands.Editor.ShopGoods.HasState || global::DynamicIslands.Editor.PetWorld.HasState || global::DynamicIslands.Editor.OreWorld.HasState || global::DynamicIslands.Editor.DeepLoot.HasState || (global::DynamicIslands.Editor.FishRecords.HasState || global::DynamicIslands.Editor.FishDishes.HasState) || global::DynamicIslands.Editor.AquaWorld.HasState || global::DynamicIslands.Editor.BlueprintBarrels.HasState || global::DynamicIslands.Editor.PrivateStorage.HasState || global::DynamicIslands.Editor.HeadStart.HasState || global::DynamicIslands.Editor.ExtraUpgrades.HasIndexState; } }
 
 		#endregion
 
@@ -380,6 +382,7 @@ namespace DynamicIslands.Editor
 			global::DynamicIslands.Editor.ChessGames.Reset(); global::DynamicIslands.Editor.ShopGoods.Reset();
 			global::DynamicIslands.Editor.PetWorld.Reset();
 			global::DynamicIslands.Editor.OreWorld.Reset();
+			global::DynamicIslands.Editor.DeepLoot.Reset();
 			global::DynamicIslands.Editor.FishRecords.Reset();
 			global::DynamicIslands.Editor.FishDishes.Reset();
 			global::DynamicIslands.Editor.OldComputers.Reset(); global::DynamicIslands.Editor.AquaWorld.Reset(); global::DynamicIslands.Editor.Throwing.Reset();
@@ -427,6 +430,7 @@ namespace DynamicIslands.Editor
 			ResetStep("ChessGames.Reset", () => global::DynamicIslands.Editor.ChessGames.Reset()); ResetStep("ShopGoods.Reset", () => global::DynamicIslands.Editor.ShopGoods.Reset());
 			ResetStep("PetWorld.Reset", () => global::DynamicIslands.Editor.PetWorld.Reset());
 			ResetStep("OreWorld.Reset", () => global::DynamicIslands.Editor.OreWorld.Reset());
+			ResetStep("DeepLoot.Reset", () => global::DynamicIslands.Editor.DeepLoot.Reset());
 			ResetStep("FishRecords.Reset", () => global::DynamicIslands.Editor.FishRecords.Reset());
 			ResetStep("FishDishes.Reset", () => global::DynamicIslands.Editor.FishDishes.Reset());
 			ResetStep("AquaWorld.Reset", () => global::DynamicIslands.Editor.AquaWorld.Reset()); ResetStep("OldComputers.Reset", () => global::DynamicIslands.Editor.OldComputers.Reset()); ResetStep("Throwing.Reset", () => global::DynamicIslands.Editor.Throwing.Reset());

@@ -775,6 +775,7 @@ namespace DynamicIslands.Editor
 
 		/// <summary>Keeps an object out of the editor's list (one a tool makes, as the dug tunnels).</summary>
 		internal static void Hide(string name) { hidden.Add(name); }
+		internal static bool IsHidden(string name) { return hidden.Contains(name); }
 
 		/// <summary>Takes a custom object out of the catalog (a deleted group).</summary>
 		internal static void RemoveCustom(string name)
@@ -938,7 +939,7 @@ namespace DynamicIslands.Editor
 		{
 			int before = prototypes.Count;
 			Item_Base[] items = new Item_Base[0];
-			try { items = ItemManager.GetAllItems().Where(i => !PzWorld.Hidden(i)).ToArray(); }
+			try { items = ItemManager.GetAllItems().Where(i => !QuietThings.Hidden(i)).ToArray(); }
 			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Could not add Raft's buildable items: " + e.Message); }
 			foreach (Item_Base item in items)
 			{

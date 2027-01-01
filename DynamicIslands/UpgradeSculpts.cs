@@ -75,7 +75,7 @@ namespace DynamicIslands.Editor
 		{
 			if (me == null || me.Inventory == null) return;
 			foreach (ExtraUpgrades.Upgrade f in NewFish.Items.Concat(FishDishes.Items)) if (f.Item != null && !MonsterLooks.Loaded(f.Model) && me.Inventory.GetItemCount(f.Item) > 0) MonsterLooks.Want(f.Model, true);
-			foreach (ExtraUpgrades.Upgrade u in ExtraUpgrades.All.Concat(Cosmetics.All).Concat(MonsterGear.Items).Concat(RareOres.Items).Concat(ShopGoods.Items).Where(x => x.Item != null && (x.Held != null || x.Worn != null || x.Wearing != null))) { string m = ModelOf(u); if (m != null && !MonsterLooks.Loaded(m) && me.Inventory.GetItemCount(u.Item) > 0) MonsterLooks.Want(m, true); }
+			foreach (ExtraUpgrades.Upgrade u in ExtraUpgrades.All.Concat(Cosmetics.All).Concat(MonsterGear.Items).Concat(RareOres.Items).Concat(ShopGoods.Items).Concat(DeepGear.Items).Where(x => x.Item != null && (x.Held != null || x.Worn != null || x.Wearing != null))) { string m = ModelOf(u); if (m != null && !MonsterLooks.Loaded(m) && me.Inventory.GetItemCount(u.Item) > 0) MonsterLooks.Want(m, true); }
 		}
 
 		/// <summary>For the tests: whether an upgrade's own model is read (or it has none).</summary>

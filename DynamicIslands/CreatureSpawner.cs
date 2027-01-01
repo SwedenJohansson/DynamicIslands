@@ -1362,6 +1362,22 @@ namespace DynamicIslands.Editor
 			if (removed > 0) Debug.Log("[CUSTOM ISLANDS] Removed " + removed + " creature(s) with their island");
 		}
 
+		/// <summary>Host: takes away only those a boss called (it is whole again, and will call anew).</summary>
+		internal static int RemoveCalled(CreatureSpawnPoint p)
+		{
+			int removed = 0;
+			foreach (AI_NetworkBehaviour ai in p.Summoned.ToList())
+			{
+				if (ai == null) continue;
+				ours.Remove(ai);
+				foreach (AI_Movement m in ai.GetComponentsInChildren<AI_Movement>(true)) speed.Remove(m);
+				try { NetworkIDManager.SendIDBehaviourDead(ai.ObjectIndex, typeof(AI_NetworkBehaviour), true); removed++; }
+				catch (Exception ex) { Debug.LogWarning("[CUSTOM ISLANDS] Removing one that was called: " + ex.Message); UnityEngine.Object.Destroy(ai.gameObject); }
+			}
+			p.Summoned.Clear();
+			return removed;
+		}
+
 		/// <summary>Host: takes a spot's wild animals away (for every player). Caught ones belong to the players and stay.</summary>
 		static int RemoveAnimals(CreatureSpawnPoint p)
 		{

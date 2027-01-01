@@ -227,6 +227,8 @@ namespace DynamicIslands.Editor
 		/// <summary>What lies right under a point, measured from a little above it; far down when nothing does (a long swimmer's body over the sea bed).</summary>
 		public Func<Vector3, float> Under;
 		public bool HasTarget; public Vector3 Target; public int Act = -1; public float ActTime; public bool Awake = true; public float HurtTime = 9f, DeadTime = -1f;
+		/// <summary>Which part of a long fight it is in (1: the first; kinds with MonsterKind.Stages).</summary>
+		public int Stage = 1;
 		// what comes out, besides the joints
 		public float Glow = 1f; public bool Stepped; public float Time;
 		/// <summary>How far the legs were from reaching the ground, and how far planted feet moved: for the tool's checks.</summary>

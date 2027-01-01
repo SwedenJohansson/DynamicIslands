@@ -32,6 +32,7 @@ namespace DynamicIslands.Editor
 				case "SeaSerpent": return new SerpentMoves(s);
 				case "Ghost": return new GhostMoves(s);
 				case "Banshee": return new BansheeMoves(s);
+				case "Q14": return new Q14Moves(s);
 			}
 			return PetMoves.Make(name, s);
 		}

@@ -8,7 +8,7 @@ namespace DynamicIslands.Editor
 	/// <summary>What an attack hits: a spot in front, an arc in front, a line that runs ahead over the ground, a ring that runs out
 	/// over the ground (jump over it), everything in the way of a dash, a spot marked beforehand that the monster or its rock lands
 	/// on, a cloud that stays, a ball around it (water), a coil that holds whoever is in it until the monster is hit (water), or nothing (a rest).</summary>
-	public enum MonsterReach { Spot, Arc, Line, Ring, Dash, Landing, Throw, Cloud, Ball, Coil, None }
+	public enum MonsterReach { Spot, Arc, Line, Ring, Dash, Landing, Throw, Cloud, Ball, Coil, None, Rain, Cells }
 
 	/// <summary>One attack's numbers. Distances are in metres at size 1 and grow with the monster; damage is of a player's 100 health
 	/// on Normal. When it hits is in the movement (MonsterMoves: MonsterAct.Hits).</summary>
@@ -28,6 +28,14 @@ namespace DynamicIslands.Editor
 		public float Push, Lift;
 		/// <summary>Only in a boss's second phase.</summary>
 		public bool Boss;
+		/// <summary>A long fight (MonsterKind.Stages): only from this stage on, and up to that one.</summary>
+		public int Stage = 1, StageTo = 9;
+		/// <summary>It need not see the player, nor turn to them, for this one.</summary>
+		public bool Blind;
+		/// <summary>A line: so many of them, so many degrees apart.</summary>
+		public int Rays = 1; public float Spread;
+		/// <summary>A landing: its place is chosen and marked this long before it goes.</summary>
+		public float Early;
 		/// <summary>A coil: until when it holds on at most. The attack after it in the list is how it lets go.</summary>
 		public float Holds;
 	}
@@ -52,6 +60,10 @@ namespace DynamicIslands.Editor
 		public bool KeepsRoom;
 		/// <summary>Always counts as a boss for what it leaves, whatever its builder set.</summary>
 		public bool Great;
+		/// <summary>How many stages its fight has (by its health, in equal parts): each has attacks of its own.</summary>
+		public int Stages = 1;
+		/// <summary>In no list a player or a builder can look through (see the spoiler docs).</summary>
+		public bool Secret;
 		public float Length, Height, Radius;
 		/// <summary>The model over and under its own point: those in the water are built round it, the others stand on it (Mid: where to aim, 0: half its height).</summary>
 		public float Mid, High, Low;
@@ -354,6 +366,35 @@ namespace DynamicIslands.Editor
 			},
 		};
 
+		/// <summary>Kinds that stand in no list: what they are is only in the spoiler docs of their storyline.</summary>
+		public static readonly MonsterKind[] Quiet =
+		{
+			new MonsterKind
+			{
+				Name = "Q14", Label = "Black King", Hint = "", Secret = true, Great = true, Stages = 3,
+				Length = 1.5f, Height = 3.3f, Mid = 1.55f, Radius = 0.72f, Health = 1400f, Walk = 1.2f, Run = 2.7f, Turn = 130f, Sight = 40f, Leash = 34f,
+				Attacks = new[]
+				{
+					new MonsterAttack { Act = 0, Reach = MonsterReach.Spot, From = 0f, To = 2.9f, Ahead = 2.15f, Radius = 1.05f, Damage = 38f, Pause = 3.4f, Weight = 2f, Locks = 0.42f, Push = 6f, Lift = 2f },
+					new MonsterAttack { Act = 1, Reach = MonsterReach.Arc, From = 0f, To = 2.7f, Radius = 3.0f, Angle = 200f, Damage = 26f, Pause = 3.6f, Weight = 1.6f, Locks = 0.3f, Push = 8f, StageTo = 1 },
+					new MonsterAttack { Act = 2, Reach = MonsterReach.Line, From = 2.4f, To = 13f, Ahead = 13f, Radius = 0.62f, Damage = 28f, Pause = 4f, Weight = 1.4f, Locks = 0.55f, Lift = 4f, StageTo = 1 },
+					new MonsterAttack { Act = 3, Reach = MonsterReach.Line, From = 2.4f, To = 13f, Ahead = 13f, Radius = 0.62f, Damage = 28f, Pause = 4.4f, Weight = 1.3f, Locks = 0.6f, Lift = 4f, Stage = 2, Rays = 3, Spread = 24f },
+					new MonsterAttack { Act = 4, Reach = MonsterReach.Landing, From = 3.2f, To = 9.5f, Radius = 1.35f, Damage = 34f, Pause = 5.5f, Weight = 1.3f, GoFrom = 0.72f, GoTo = 1.22f, Early = 0.35f, Push = 6f, Lift = 3f },
+					new MonsterAttack { Act = 5, Reach = MonsterReach.Rain, From = 0f, To = 40f, Radius = 0.62f, Damage = 22f, Pause = 9f, Weight = 1f, Stage = 2, Blind = true, Push = 2f },
+					new MonsterAttack { Act = 6, Reach = MonsterReach.Line, From = 0f, To = 9f, Ahead = 13f, Radius = 0.62f, Damage = 28f, Pause = 6f, Weight = 1.2f, Locks = 0.6f, Lift = 4f, Stage = 2, Rays = 4, Spread = 90f },
+					new MonsterAttack { Act = 7, Reach = MonsterReach.Cells, From = 0f, To = 40f, Damage = 32f, Pause = 13f, Weight = 1.6f, Stage = 3, Blind = true, Lift = 4f },
+					new MonsterAttack { Act = 8, Reach = MonsterReach.Ring, From = 0f, To = 5f, Ahead = 9f, Radius = 0.55f, Damage = 20f, Pause = 5.5f, Weight = 1.3f, Stage = 3, Push = 5f, Lift = 4f },
+					new MonsterAttack { Act = 9, Reach = MonsterReach.Ring, To = 99f, Ahead = 9f, Radius = 0.55f, Damage = 16f, Weight = 0f, Push = 5f, Lift = 4f },
+					new MonsterAttack { Act = 10, Reach = MonsterReach.Arc, From = 0f, To = 2.7f, Radius = 3.0f, Angle = 200f, Damage = 24f, Pause = 4.2f, Weight = 1.7f, Locks = 0.3f, Push = 6f, Stage = 2 },
+				},
+				Loot = L("TitaniumIngot 2-3", "Stone 4-7", "ExplosiveGoo 2-3", "TitaniumOre 2-4 80", "MetalOre 2-4 60", "CopperOre 2-3 50"),
+				Sounds = S("idle", "wildlife/boss/boss_rumble|0.35|0.8", "notice", "wildlife/boss/boss_rumble|1|0.8", "hurt", "crafting/hook_impact_reef|1|0.5", "die", "wildlife/boss/boss_smash_pillar|1|0.8+coll/stoneground|1|0.45", "step", "coll/stoneground|0.55|0.5", "crack", "wildlife/boss/boss_smash_pillar|0.9|1.1+crafting/hook_impact_reef|1|0.4",
+					"act0", "char/throw|0.8|0.45", "hit0", "wildlife/boss/boss_smash_static|0.9|0.9+coll/stoneground|1|0.6", "act1", "char/throw|0.9|0.5", "hit1", "char/throw|1|0.6", "land1", "coll/armor|0.9|0.7", "act2", "wildlife/alfa/pull_stone|1|0.7", "hit2", "wildlife/boss/boss_smash_static|0.6|1.1", "act3", "wildlife/alfa/pull_stone|1|0.6", "hit3", "wildlife/boss/boss_smash_static|0.7|1",
+					"act4", "wildlife/alfa/pull_stone|1|0.9", "hit4", "wildlife/boss/boss_smash_static|1|0.7+coll/stoneground|1|0.5", "act5", "wildlife/bear/bear_roar|0.8|0.42", "piece", "coll/stoneground|0.9|0.8", "act6", "wildlife/alfa/pull_stone|1|0.8", "hit6", "wildlife/boss/boss_smash_static|0.9|0.9", "act7", "wildlife/boss/boss_rumble|1|0.6", "hit7", "coll/stoneground|1|0.5", "cells", "wildlife/boss/boss_smash_static|0.8|1.2",
+					"act8", "wildlife/bear/bear_roar|0.6|0.45", "hit8", "wildlife/boss/boss_smash_static|0.9|0.75", "act9", "wildlife/boss/boss_rumble|1|1.1", "hit9", "wildlife/bear/bear_roar|1|0.4+wildlife/boss/boss_smash_static|0.7|0.7", "act10", "char/throw|0.9|0.5", "hit10", "char/throw|1|0.6", "land10", "coll/armor|0.9|0.7", "land0", "coll/armor|0.9|0.6"),
+			},
+		};
+
 		/// <summary>Sounds: what for, then Raft's sounds as "event|volume|pitch" (several joined with +).</summary>
 		static Dictionary<string, string> S(params string[] pairs)
 		{
@@ -398,6 +439,7 @@ namespace DynamicIslands.Editor
 		static MonsterKinds()
 		{
 			for (int i = 0; i < All.Length; i++) { All[i].Index = (byte)i; byName[All[i].Name] = All[i]; }
+			for (int i = 0; i < Quiet.Length; i++) { Quiet[i].Index = (byte)(200 + i); byName[Quiet[i].Name] = Quiet[i]; }
 		}
 
 		/// <summary>A monster by its name, its object name (Creature_GiantCrab) or its label; null: none.</summary>
@@ -406,9 +448,9 @@ namespace DynamicIslands.Editor
 			if (string.IsNullOrEmpty(name)) return null;
 			if (name.StartsWith(Prefix, StringComparison.OrdinalIgnoreCase)) name = name.Substring(Prefix.Length);
 			MonsterKind k;
-			return byName.TryGetValue(name, out k) ? k : All.FirstOrDefault(m => string.Equals(m.Label, name, StringComparison.OrdinalIgnoreCase));
+			return byName.TryGetValue(name, out k) ? k : All.Concat(Quiet).FirstOrDefault(m => string.Equals(m.Label, name, StringComparison.OrdinalIgnoreCase));
 		}
 
-		public static MonsterKind At(int index) { return index >= 0 && index < All.Length ? All[index] : null; }
+		public static MonsterKind At(int index) { return index >= 200 && index < 200 + Quiet.Length ? Quiet[index - 200] : index >= 0 && index < All.Length ? All[index] : null; }
 	}
 }

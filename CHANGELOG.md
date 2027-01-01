@@ -10,6 +10,7 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **Fixed: a boss that healed when left alone healed only for the host** (players): a friend who had joined your world still saw it with little health left, and saw it fall before it did for you.
 - **Hints in the editor's text boxes stay in their box** (island makers): a long grey hint, as in the quest editor's steps, wrapped and lay over the rows above and below. It is one line now, a little smaller
   when it has to be, and ends in "…" when it still doesn't fit; the whole text is in the hover hint.
 - **Tunnel mouths stay open** (players): in steep hillsides rock spikes or a whole sheet of rock could stand across the way into a tunnel (Biome Seven, Highmoor Lodge). The opening is always free now.

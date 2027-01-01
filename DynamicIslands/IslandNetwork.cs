@@ -152,6 +152,9 @@ namespace DynamicIslands.Editor
 		/// <summary>Water balloons and cream pies (Throwing). Player -> host -> everyone: Name "fly" (Index = the thrower's own number, Count = pie|colour|aboard|dry in bits, Data = the thrower,
 		/// Offsets = place and speed, in the raft's space when aboard), "burst" (Count also what it hit, Data = "thrower|hit player", Offsets = place, normal, way). An older version ignores it.</summary>
 		public const int Throw = 56;
+		/// <summary>The nets with what the big sea monsters leave (DeepLoot), by Name. Player -> host: "ask" (Index = the net, Data = "take|item*n,..." or "ink|x,y,z"). Host -> everyone: "all" (Data = every net: number:creature:x:y:z:things; also to a joiner),
+		/// "new" (Data = its number: say so), "after" (one drifted after the raft), "got" (Data = "who|kinds left|item*n,..."), "ink" (Data = where: the squid hide tank's cloud). An older version ignores it.</summary>
+		public const int Deep = 58;
 		/// <summary>Both ways: the world option Giant sea monsters (SeaMonsters). Host -> everyone: Name "come" (Index = its number, Count = hits so far,
 		/// Data = "kind;seed;hits needed", Offsets = { share of the way around the raft, metres out, bites so far or -1 } - a joiner's Data also ";state;side", its
 		/// Offsets also { x, z } in the raft's space and the floor it comes for), "attack" (Data = "floor;side", Offsets = the floor's place), "bite" (Count = floors; Raft's own block removal takes them), "hits"
@@ -906,6 +909,7 @@ namespace DynamicIslands.Editor
 							JoinPart("blueprint barrels", () => global::DynamicIslands.Editor.BlueprintBarrels.Message(), to);
 							JoinPart("animals of the raft", () => global::DynamicIslands.Editor.PetWorld.Message(), to);
 							JoinPart("ore things", () => global::DynamicIslands.Editor.OreWorld.Message(), to);
+							JoinPart("sea monsters' nets", () => global::DynamicIslands.Editor.DeepLoot.Message(), to);
 							JoinPart("fish records", () => global::DynamicIslands.Editor.FishRecords.Message(), to);
 							JoinPart("aquariums", () => global::DynamicIslands.Editor.AquaWorld.Message(), to);
 							JoinPart("old computers", () => { global::DynamicIslands.Editor.OldComputers.TellNew(to); return null; }, to);
@@ -1094,6 +1098,9 @@ namespace DynamicIslands.Editor
 						break;
 					case IslandNetMessage.Ores:
 						global::DynamicIslands.Editor.OreWorld.OnMessage(msg, from);
+						break;
+					case IslandNetMessage.Deep:
+						global::DynamicIslands.Editor.DeepLoot.OnMessage(msg, from);
 						break;
 					case IslandNetMessage.Throw:
 						global::DynamicIslands.Editor.Throwing.OnMessage(msg, from);

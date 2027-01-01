@@ -531,6 +531,14 @@ namespace DynamicIslands
 						Check(ref ok, won, "the fight: " + how);
 						break;
 					}
+					case "quiet":
+					{
+						// quiet <part>: a part of DevTestsQuiet.cs (what they are: the storyline's spoiler doc)
+						bool good = false; string how = "";
+						yield return QuietPart(me, t.Length > 1 ? t[1] : "1", (w, h) => { good = w; how = h; });
+						Check(ref ok, good, "quiet part " + (t.Length > 1 ? t[1] : "1") + ": " + how);
+						break;
+					}
 					case "calm":
 					{
 						// calm <zone.id>: waits till that pulsing zone (zone.pulse: a wind machine, a fan) has just gone off, as a player

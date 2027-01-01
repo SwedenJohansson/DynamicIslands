@@ -14,7 +14,9 @@ namespace DynamicIslands
 	{
 		// what an ordinary good player does: sees an attack this long after it began, misses every fourth, strikes once in this time
 		const float FightSees = 0.4f, FightSwing = 1.05f, FightSalveTime = 2.5f;
-		const int FightMisses = 4;
+		const int FightMisses = 4; static float quietHop;
+		/// <summary>What a log calls it: one of the quiet kinds isn't named.</summary>
+		static string FightName(MonsterBody b) { return b.Kind.Secret ? "the quiet one" : b.Kind.Label; }
 
 		/// <summary>What Raft's salve puts on whoever uses it: its own buff, off the hand model (Item_ApplyBuff). Null: none found.</summary>
 		static SO_Buff FightSalve(Network_Player me, string item)
@@ -53,11 +55,11 @@ namespace DynamicIslands
 				float v = hp.Value; if (v < was - 0.5f) { lost += was - v; worst = Mathf.Max(worst, was - v); hits++; } was = v; least = Mathf.Min(least, v);
 				if (me.PlayerScript.IsDead || v <= 0f) { downs++; Log("  fight: the player fell after " + (now - start).ToString("0") + " s"); yield return EnsureAlive(); KeepAlive(me); GrHold(me, weapon); was = hp.Value; if (downs >= 3) break; continue; }
 				if (me.Stats.stat_hunger != null && me.Stats.stat_thirst != null) { me.Stats.stat_hunger.Normal.Value = me.Stats.stat_hunger.Normal.Max; me.Stats.stat_thirst.Normal.Value = me.Stats.stat_thirst.Normal.Max; }
-				foreach (MonsterBody b in MonsterBody.All) if (b != null && b.Dead && seen.Remove(b)) fallen.Add(b.Kind.Label + " " + (now - start).ToString("0") + " s");
+				foreach (MonsterBody b in MonsterBody.All) if (b != null && b.Dead && seen.Remove(b)) fallen.Add(FightName(b) + " " + (now - start).ToString("0") + " s");
 				MonsterBody[] near = MonsterBody.All.Where(b => b != null && !b.Dead && b.isActiveAndEnabled && b.Ai != null && b.Ai.networkEntity != null && (b.transform.position - me.transform.position).magnitude < (b.Ai.networkEntity.stat_health.Max >= 300f ? 160f : 60f)).OrderBy(b => b.HitBoxDistance(me.transform.position)).ToArray();
 				foreach (MonsterBody b in near) seen.Add(b);
 				if (until.Length > 0) { IslandObjectRef u = ScObjOf(playEntry, until); if (u != null && u.gameObject.activeInHierarchy) { left = ""; break; } }
-				left = string.Join(", ", near.Select(b => b.Kind.Label + " " + b.Ai.networkEntity.stat_health.Value.ToString("0")).ToArray());
+				left = string.Join(", ", near.Select(b => FightName(b) + " " + b.Ai.networkEntity.stat_health.Value.ToString("0")).ToArray());
 				if (now - note > 15f) { note = now; Log("  fight " + (now - start).ToString("0") + " s: health " + v.ToString("0") + ", lost " + lost.ToString("0") + " in " + hits + " hits, salves " + salves + ", against " + (left.Length > 0 ? left : "nobody")); }
 				if (near.Length == 0) { calm += dt; if (until.Length == 0 && calm > 6f) break; continue; }
 				calm = 0f;
@@ -71,7 +73,7 @@ namespace DynamicIslands
 				MonsterBody threat = near.FirstOrDefault(b => b.Brain.Now == MonsterBrain.Doing.Attacks && b.HitBoxDistance(at) < 7f);
 				if (threat != null && threat.ActStart != seenAct) { seenAct = threat.ActStart; dodge++; miss = dodge % FightMisses == 0; side = Vector3.Cross(Vector3.up, Flat(at - threat.transform.position).normalized) * (dodge % 2 == 0 ? 1f : -1f); }
 				MonsterBody aim = near.FirstOrDefault(b => b != king);
-				if (threat != null && !miss && now - threat.ActStart > FightSees) go = (side + Flat(at - threat.transform.position).normalized * 0.7f).normalized;
+				if (threat != null && !miss && threat.Kind.Stages <= 1 && now - threat.ActStart > FightSees) go = (side + Flat(at - threat.transform.position).normalized * 0.7f).normalized;
 				else if (salved > 0f) go = Flat(at - first.transform.position).normalized;
 				else if (king != null && clocks.Length > 0 && (aim == null || aim.HitBoxDistance(at) > 6f))
 				{
@@ -84,9 +86,11 @@ namespace DynamicIslands
 				{
 					MonsterBody b = aim ?? king; float far = b.HitBoxDistance(me.CameraTransform.position); Vector3 look = b.Middle; LookAt(me, look);
 					if (far > range * 0.85f) go = Flat(b.transform.position - at).normalized;
-					else if (now - swing > 12f && now - stuckAt < 0.1f && !b.HitBoxesAreOn) { swing = now; Log("  fight: " + b.Kind.Label + " out of sight for 12 s, a place that sees it"); MonsterStand(me, b, MonsterOpen(b, 4f)); }
+					else if (now - swing > 12f && now - stuckAt < 0.1f && !b.HitBoxesAreOn) { swing = now; Log("  fight: " + FightName(b) + " out of sight for 12 s, a place that sees it"); MonsterStand(me, b, MonsterOpen(b, 4f)); }
 					else if (now - swing > FightSwing && b != king && b.HitBoxesAreOn) { swing = now; host.DamageEntity(b.Ai.networkEntity, b.transform, dmg, b.Middle, Vector3.up, EntityType.Player); blows++; }
 				}
+				// (one with a long fight: what it does is not all where it stands - QuietGo)
+				MonsterBody quiet = QuietOne(); if (quiet != null && !miss) { bool hop; Vector3 q = QuietGo(quiet, me, out hop); if (q != Vector3.zero) { go = q; roundUntil = 0f; } if (hop && now - quietHop > 0.7f) { quietHop = now; pc.SetExternalVelocity(Vector3.up * pc.jumpSpeed, 0.1f); } }
 				// (against a wall or in a corner: round it, a longer way each time, and after five tries over it - a player jumps, or walks round)
 				if (go != Vector3.zero)
 				{

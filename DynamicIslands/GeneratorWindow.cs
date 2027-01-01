@@ -352,7 +352,7 @@ namespace DynamicIslands.Editor
 			RectTransform kinds = UIKit.Rect("Kinds", animals);
 			UIKit.Vertical(kinds.gameObject, 3f, new RectOffset(0, 0, 0, 0));
 			RectTransform row = null;
-			var hostile = ContentCatalog.Creatures.Where(c => c.Category == ContentCatalog.HostileCategory).ToList();
+			var hostile = ContentCatalog.Creatures.Where(c => c.Category == ContentCatalog.HostileCategory && (c.Monster == null || !c.Monster.Secret)).ToList();
 			var own = UIKit.Row(kinds, 24f, 3f, "Own");
 			Button styleOwn = UIKit.Button(own, "The style's own", () => { s.HostileKinds = ""; ShowAll(); }, "Use the animals that fit the island's style", -1, 24f, 11);
 			UIKit.Help(own, "Which hostile animals appear. \"The style's own\": warthogs and screechers on tropical islands, polar bears on snowy ones, hyenas and rats in the desert, bears, warthogs and bees in the forest, rats, roaches and screechers on volcanic islands. Or click the kinds you want (several at once).");
