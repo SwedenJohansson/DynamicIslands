@@ -1,0 +1,23 @@
+# do these rocks rest on something? (floatrest2.py, 2027-01-01)
+island The Tin Moon Fair
+offset 0 0
+at -67.1 33.2
+wait 3
+picture rest07_0_a -67.6 5.1 36.2 -72.1 4.1 33.2
+picture rest07_0_b -76.1 5.1 29.7 -72.1 4.1 33.2
+at -31 41.3
+wait 3
+picture rest07_1_a -31.5 5.1 44.3 -36 4.1 41.3
+picture rest07_1_b -40 5.1 37.8 -36 4.1 41.3
+at 91.4 -7.4
+wait 3
+picture rest07_2_a 90.9 5.1 -4.4 86.4 4.1 -7.4
+picture rest07_2_b 82.4 5.1 -10.9 86.4 4.1 -7.4
+at -45.5 60.5
+wait 3
+picture rest07_3_a -46.0 18.1 63.5 -50.5 17.1 60.5
+picture rest07_3_b -54.5 18.1 57.0 -50.5 17.1 60.5
+at -56.7 71.8
+wait 3
+picture rest07_4_a -57.2 3.4 74.8 -61.7 2.4 71.8
+picture rest07_4_b -65.7 3.4 68.3 -61.7 2.4 71.8

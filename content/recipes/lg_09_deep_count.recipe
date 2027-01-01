@@ -3594,6 +3594,8 @@ clear at -58.3 62.4 r=1.2 all only=^Log\b
 clear at 103.0 -60.4 r=1.2 all only=^Log\b
 clear at 40.1 73.3 r=1.2 all only=^Log\b
 clear at 93.7 26.0 r=1.2 all only=^BigSharpRock_5\b
+clear at 99.4 24.1 r=1.2 all only=^CaravanIsland_SmallRock_1\b
+clear at 98.2 27.0 r=1.2 all only=^CaravanIsland_SmallRock_1\b
 # zipline paths
 clear from -13.9 17.1 to 29.5 18.9 r=0.6 all body only=Tree(?!Log|_Stump)
 # edge trees

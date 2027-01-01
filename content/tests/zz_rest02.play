@@ -1,0 +1,15 @@
+# do these rocks rest on something? (floatrest2.py, 2027-01-01)
+island Wirewalker
+offset 1.9882 1.6382
+at -21.9 -52.6
+wait 3
+picture rest02_0_a -22.4 4.5 -49.6 -26.9 3.5 -52.6
+picture rest02_0_b -30.9 4.5 -56.1 -26.9 3.5 -52.6
+at -24.9 -57.1
+wait 3
+picture rest02_1_a -25.4 4.1 -54.1 -29.9 3.1 -57.1
+picture rest02_1_b -33.9 4.1 -60.6 -29.9 3.1 -57.1
+at 30.6 -48.3
+wait 3
+picture rest02_2_a 30.1 4.8 -45.3 25.6 3.8 -48.3
+picture rest02_2_b 21.6 4.8 -51.8 25.6 3.8 -48.3

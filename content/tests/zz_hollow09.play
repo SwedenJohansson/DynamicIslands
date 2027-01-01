@@ -2,7 +2,7 @@
 island The Deep Count
 offset -0.0121 -0.4796
 run CIPace 1
-walk 90.6 32.5 to 92 30.3 to 94 30 to 97 29 below=5
+walk 90.6 32.5 to 92 28.5 to 94 26 to 97 24 below=5
 walk 90.6 32.5 to 90.4 29 to 90.4 24 to 90.4 20 below=5
 at 90.6 32.5 h=3
 wait 1
