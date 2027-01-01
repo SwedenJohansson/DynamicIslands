@@ -1626,7 +1626,7 @@ namespace DynamicIslands
 					foreach (int k in NearNodes(g, new Bounds(zf + Vector3.down * 3f, new Vector3(1f, 6f, 1f)), 3f))
 					{
 						if (g.Kind[k] != 0 || g.Pos[k].y > zf.y + 1f || g.Pos[k].y < zf.y - 6f) continue;
-						float zd = new Vector2(g.Pos[k].x - zf.x, g.Pos[k].z - zf.z).sqrMagnitude;
+						float zd = (g.Pos[k] - zf).sqrMagnitude;   // (the height counts: Yesterday's Winter's line ends over a closed house's roof, not in its room, 2027-01-01)
 						if (zd < best) { best = zd; dst = k; }
 					}
 					if (dst < 0) { report.Add("REACH " + name + " | zipline at " + Rel(e, start, offset).x.ToString("F1") + " " + Rel(e, start, offset).z.ToString("F1") + " | - | NOTE no standing spot within 3 m under its far end"); continue; }

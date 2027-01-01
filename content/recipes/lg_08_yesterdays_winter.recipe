@@ -2694,7 +2694,6 @@ place Rug_03 - at -14.00 -18.80 h=4.140 sit
 place Table_Coffee_01 - at -16.90 -18.60 h=4.120 sit yaw=90
 place Placeable_Bookpile - at -16.91 -18.20 h=4.728 sit yaw=30
 place Placeable_Mug - at -16.77 -19.10 h=4.728 sit
-place Armchair_01 - at -17.51 -16.72 h=4.120 sit yaw=350
 place Placeable_Clock_Basic - at -9.94 -16.60 h=4.120 sit yaw=270
 place LargePlant2 - at -10.40 -18.62 h=4.120 sit yaw=270
 place Painting_05 - at -9.79 -17.80 h=5.420 sit yaw=90
