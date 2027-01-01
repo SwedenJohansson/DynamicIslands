@@ -57,7 +57,7 @@ prop crabs creature.respawn=0
 # ===== The tower hut and its radio, the generator, the radio caravan, the van =============================================
 push at -32 14 h=3
 call cabin w=3 d=2 al=towerhut
-place Placeable_Table_Basic - at 3.2 1.05 y=0.1 sit
+place Placeable_Table_Basic - at 3.75 1.05 y=0.1 sit
 place RT_CommRadio towerradio at 3.2 2.2 y=0.1 sit yaw=270
 place Note_Book striplog at 1 2.2 y=0.1 sit yaw=10
 pop

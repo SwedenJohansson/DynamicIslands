@@ -105,8 +105,8 @@ place TP_LaserControlPanel_lever - at -5.92 2 y=0.9 yaw=90
 place TP_LaserControlPanel_lever - at -5.92 2.8 y=0.9 yaw=90
 place TP_LaserControlPanel_lever - at -5.92 3.6 y=0.9 yaw=90
 place "Balboa_DecorationPrefabBase_Old Stove" - at -0.8 3.6 y=0 sit yaw=270
-place VG_Safe - at -5 -3.4 y=0 sit yaw=90
-place Loot_ChestSmall safe at -4.2 -3.4 y=0 sit yaw=90
+place VG_Safe - at -0.7 -3.4 y=0 sit yaw=90
+place Loot_ChestSmall safe at -1.6 -3.4 y=0 sit yaw=90
 place Zone_Trigger office at -3 0 y=1.5
 pop
 

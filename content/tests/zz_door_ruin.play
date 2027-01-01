@@ -1,0 +1,8 @@
+# the way in at the door is free (doorall.py, 2027-01-01)
+island Ada's Round
+offset 0 0
+at 62 -12 h=4
+wait 4
+picture door_ar_a 55.5 5.2 -18.5 59 3.6 -15 light
+picture door_ar_b 61.2 5.4 -13 58.2 3.6 -16 light
+picture door_ar_c 58.4 4.8 -19 58.8 3.6 -15 light

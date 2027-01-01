@@ -82,7 +82,7 @@ place RT_PlasticBoat - at -6 -46 ground sit rot=0,0,0 yaw=200 roll=6
 # ===== The office bench: the cabin, the foreman's van, the board ===========================================================
 push at -16 -15 h=5
 call cabin w=3 d=2 al=quarryoffice
-place Placeable_Table_Basic - at 3.2 1.6 y=0.1 sit
+place Placeable_Table_Basic - at 3.75 1.6 y=0.1 sit
 place Note_Book shiftledger at 3.2 0.6 y=0.1 sit yaw=20
 place Bed_Simple - at 1.15 2.2 y=0.1 sit yaw=90
 pop

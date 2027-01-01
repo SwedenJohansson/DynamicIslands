@@ -92,7 +92,7 @@ pop
 push at -14.25 -11.5 h=3.5
 call cabin w=3 d=2 al=cottage2
 place "Box Small" cottagebox at 1 2.2 y=0.1 sit yaw=10
-place Placeable_Table_Basic - at 3.2 1.6 y=0.1 sit
+place Placeable_Table_Basic - at 3.75 1.6 y=0.1 sit
 pop
 push at -11 -27 h=3.5
 call cabin w=3 d=2 al=cottage3

@@ -1,0 +1,7 @@
+# the way in at the door is free (doorall.py, 2027-01-01)
+island Viaduct Lagoon
+offset 0 0
+at 52.5 2.5 h=7
+wait 4
+picture door_vl_a 53.5 8.6 2.2 47.8 6.9 5.6 light
+picture door_vl_b 44 8 6 49.5 7 5.6 light

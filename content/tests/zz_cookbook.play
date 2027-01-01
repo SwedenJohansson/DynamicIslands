@@ -3,5 +3,6 @@ island Timberline Haul
 offset 0 0
 at -22 6 h=9
 wait 4
-picture cookbook_a -21.8 9.9 6.3 -20.8 8.9 5.1 light
-picture cookbook_b -22.6 9.8 5.2 -20.8 8.8 5.1 light
+picture cookbook_a -22.8 10 5 -20.6 8.8 6.3 light
+picture cookbook_b -21.2 9.9 4.5 -20.7 8.8 6.2 light
+picture cookbook_c -19.8 9.9 6.4 -22 8.6 4.2 light
