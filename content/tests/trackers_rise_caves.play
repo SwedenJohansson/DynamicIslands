@@ -35,11 +35,11 @@ open Tracker's cache
 wait 2
 expect item Leather 2
 # the north mouth: shut from inside too, cut, out to the shore
-walk -36 55 to -36 62 to -36 70 blocked
+walk -36 55 to -36 62 to -36 70 below=8 blocked
 expect shown trcut_vines2
 use trcut_vines2
 expect hidden trcut_vines2
-walk -36 55 to -36 62 to -36 67 to -36 72
+walk -36 55 to -36 62 to -36 67 to -36 72 below=8
 picture tr_cave_north -36 +1.8 77 -36 4.5 67
 picture tr_cave_back -36 4.7 63 -36 4.2 50 light=20
 # and back through to the pasture
