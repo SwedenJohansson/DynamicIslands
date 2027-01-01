@@ -1,0 +1,15 @@
+# the two roof/slope spots the reach check calls traps, walked off for real (2027-01-01)
+island Yesterday's Winter
+offset -0.0187 0.0226
+walk 15.4 -53.9 to 16.2 -53.9 h=6.9 below=7.5
+expect me 16.2 -53.9 1 h=6.1
+walk 15.4 -53.9 to 19 -53.9 below=7.5
+expect me 19 -53.9 1 h=4
+walk 15.4 -53.9 to 15.4 -49.5 below=7.5
+expect me 15.4 -49.5 1 h=4
+walk 15.4 -53.9 to 15.4 -58.5 below=7.5
+expect me 15.4 -58.5 1 h=4
+walk -24.8 -62.4 to -24 -64 to -21 -64 to -18 -63
+expect me -18 -63 1 h=4
+walk -23.4 -60 to -20 -61 to -17 -61
+expect me -17 -61 1 h=4

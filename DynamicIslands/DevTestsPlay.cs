@@ -531,6 +531,17 @@ namespace DynamicIslands
 						Check(ref ok, won, "the fight: " + how);
 						break;
 					}
+					case "calm":
+					{
+						// calm <zone.id>: waits till that pulsing zone (zone.pulse: a wind machine, a fan) has just gone off, as a player
+						// who watches the fan does
+						string wid = string.Join(" ", t.Skip(1).ToArray()); TriggerZone wz = playEntry.Root.GetComponentsInChildren<TriggerZone>().FirstOrDefault(z => ObjectProps.Get(z.Props, "zone.id") == wid);
+						Check(ref ok, wz != null, "a zone '" + wid + "' to wait for");
+						if (wz == null) break;
+						for (float s = 0f; s < 30f && !MechFeatures.PulseOn(wz.Props); s += Time.deltaTime) { hbProg++; yield return null; }
+						for (float s = 0f; s < 30f && MechFeatures.PulseOn(wz.Props); s += Time.deltaTime) { hbProg++; yield return null; }
+						break;
+					}
 					case "track":
 					{
 						// track <seconds>: the player's own way, every 0.2 s in the test's coordinates, feet above the sea (a throw, a fall)

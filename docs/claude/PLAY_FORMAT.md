@@ -118,6 +118,7 @@ expect message isn't whole
 | `empty` | | In a `CI ` world or one `CINewWorld` made this session: the player's inventory emptied (its blueprints noted first), as a player makes room before a chest whose loot would drop for a full bag. |
 | `storespot` | `[x z] [count] [size]` | Logs up to `count` (6) clear squares of `size` m (8) on the island's own ground for a Raft store, nearest to x z first, as ready `store - at X Z ground` lines: level within 0.6 m, at least 1 m above the sea, nothing of the island in the square up to 5 m high (`DevTests.StoreSpots` in `DevTestsStore.cs`). |
 | `where` | `<name>` | Logs where the island's objects whose name starts with it are, in test coordinates, and their solid colliders' x and z extent. |
+| `calm` | `<zone.id>` | Waits till that pulsing zone (`zone.pulse`: a wind machine, a fan) has just gone off; then `walk` past it. |
 | `track` | `<seconds>` | Logs the player's own way every 0.2 s (a throw, a fall) and the highest point. |
 | `ores` | `<name>` | The two ore lumps the island asks for: shown, on the ground, open water over them, hooked up; pictures `shot_lump_<name>_1/2.png`. |
 | `fight` | `<weapon> <none\|leather\|studded> <seconds> [clocks=<object>,<object>] [until=<object shown>]` | One stand-in player fights every mod monster near, blow by blow, with the weapon's own damage, armour, real hits and salves (DevTestsFight.cs); PASS when none is left (or `until` is shown) and the player never fell. Logs time, hits, health lost, salves. |
