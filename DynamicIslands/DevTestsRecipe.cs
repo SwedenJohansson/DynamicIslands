@@ -2841,6 +2841,7 @@ namespace DynamicIslands
 							SettleAtSave(seaY);
 							LiftOntoCaveFloors();
 							LiftRugs();
+							PlantsOutOfFloors();
 							LiftWhatOneReachesFor(seaY);
 							if (!recipeNoPosts) StandPosts();
 							// (actions and checks that name an object nothing is called: Rig Seventeen's lever looked at three valves
@@ -4732,6 +4733,48 @@ namespace DynamicIslands
 			}
 			Physics.SyncTransforms();
 			if (said.Count > 0) Log("  rugs lifted out of the floor, " + said.Count + ": " + string.Join("; ", said.ToArray()));
+		}
+
+		static readonly Regex PlantName = new Regex(@"^(Bush\d*$|Balboa_(Big)?Bush_|Pickup_Landmark_(Tree_|Pineapple|BerryBush|Watermelon)|TallGrass|Monstera)|Tree\d*_(Big|Small|Mid)|PalmTree");
+		/// <summary>
+		/// A scattered plant (the recipe's with no alias, or the generator's) whose foot is under the middle of a floor and that
+		/// comes up through it, taken away: 15 bushes and trees on 9 islands (item 688, 2027-01-01). What the recipe placed stays.
+		/// </summary>
+		static void PlantsOutOfFloors()
+		{
+			GameObject placed = GameObject.Find("PlacedObjects");
+			if (placed == null) return;
+			Physics.SyncTransforms();
+			var gone = new List<GameObject>();
+			var said = new List<string>();
+			foreach (EditorGameObject e in placed.transform.GetComponentsInChildren<EditorGameObject>())
+			{
+				if (e == null || !e.gameObject.activeInHierarchy || !PlantName.IsMatch(e.GameObjectName ?? "")) continue;
+				if (recipePlaced.Contains(e.gameObject) && !recipeScattered.Contains(e.gameObject)) continue;
+				if (RecipeObjects.ContainsValue(e) || recipeGroups.Values.Any(g => g.Contains(e))) continue;
+				Renderer[] rs = e.GetComponentsInChildren<Renderer>(false).Where(q => q.enabled && q.name != ContentCatalog.MarkerOnly).ToArray();
+				if (rs.Length == 0) continue;
+				float top = rs.Max(q => q.bounds.max.y);
+				Vector3 foot = e.transform.position;
+				int under = 0;
+				float over = 0f;
+				for (int k = 0; k < 5; k++)
+				{
+					var from = new Vector3(foot.x + (k == 1 ? 0.2f : k == 2 ? -0.2f : 0f), foot.y + 1.7f, foot.z + (k == 3 ? 0.2f : k == 4 ? -0.2f : 0f));
+					float h1 = Physics.RaycastAll(from, Vector3.down, 1.58f, ~0, QueryTriggerInteraction.Ignore).Where(h =>
+					{
+						EditorGameObject eg = h.collider.GetComponentInParent<EditorGameObject>();
+						return eg != null && eg != e && h.normal.y > 0.95f && FloorName.IsMatch(eg.GameObjectName ?? "");
+					}).Select(h => h.point.y).DefaultIfEmpty(float.PositiveInfinity).Min();
+					if (h1 < top - 0.03f) { under++; over = Mathf.Max(over, h1 - foot.y); }
+				}
+				if (under < 5) continue;
+				gone.Add(e.gameObject);
+				said.Add(e.GameObjectName + " at " + Num(foot.x - TopFrame.Origin.x) + " " + Num(foot.z - TopFrame.Origin.y) + " (" + Num(over) + " m)");
+			}
+			if (gone.Count == 0) return;
+			CommandUndoRedo.UndoRedoManager.Execute(new ObjectVisibilityCommand(gone, false));
+			Log("  plants through a floor taken away, " + gone.Count + ": " + string.Join("; ", said.ToArray()));
 		}
 
 		/// <summary>What the recipe put at a height of its own (h=, y=): a cellar's chest is under the land on purpose.</summary>
