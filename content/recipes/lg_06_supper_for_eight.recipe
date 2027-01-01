@@ -3596,7 +3596,7 @@ place Loot_ChestSmall dressbox at 9 27.3 y=3.1 yaw=130
 loot dressbox Hat_Pirate*1;Wool*2;Leather*1;Feather*4;TradeToken*1
 prop dressbox note.title=Somebody's Ball Shoes
 prop dressbox loot.refill=0
-place Loot_Chest bandbox at 0.8 27.2 y=6.1 yaw=130
+place Loot_Chest bandbox at 4.3 27.3 y=6.1 yaw=180
 loot bandbox TitaniumIngot*1;Battery*1;CopperIngot*4;Bolt*4
 prop bandbox note.title=The Band's Money, Never Fetched
 prop bandbox loot.refill=0
@@ -4258,7 +4258,7 @@ place Placeable_Rug_Rectangle - at -30.40 28.20 h=3.100 sit
 place TangaroaBucket - at -29.00 27.08 h=3.100 sit
 place Painting_01 - at -30.20 29.73 h=4.200 sit yaw=180
 # wing: the musicians' gallery
-place Tangaroa_BallroomKit_GrandPiano - at -29.11 28.11 h=6.100 sit yaw=90
+place Tangaroa_BallroomKit_GrandPiano - at -29.86 28.11 h=6.100 sit yaw=90
 place Placeable_Chair_Wood - at -24.60 28.91 h=6.100 sit yaw=180
 place Placeable_Chair_Wood - at -23.10 28.81 h=6.100 sit yaw=190
 place Placeable_Candelabra - at -26.20 29.30 h=6.100 sit
