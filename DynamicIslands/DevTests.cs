@@ -1911,6 +1911,38 @@ namespace DynamicIslands
 			StartTest(ReportLandmarks());
 		}
 
+		[ConsoleCommand(name: "CIRealLook", docs: "Dev, in game (host): spawns Raft's own big islands east of the raft until one has an object whose name holds <part>, and pictures it from four sides (play_real_<part>_a..d; to compare with an island of ours)")]
+		public static void RealLook(string[] args) { StartTest(RealLookRoutine(args != null && args.Length > 0 ? args[0] : "BerryBush")); }
+
+		static IEnumerator RealLookRoutine(string part)
+		{
+			Network_Player me = RAPI.GetLocalPlayer();
+			for (int n = 0; n < 5; n++)
+			{
+				Vector3 at = new Vector3(400f + 500f * n, 0, 0);
+				ComponentManager<ChunkManager>.Value.AddChunkPointCheat(ChunkPointType.Landmark_Big, at);
+				yield return new WaitForSeconds(3f);
+				yield return PutPlayer(me, at + Vector3.up * 60f, true);
+				Transform found = null;
+				for (float t = 0; t < 25f && found == null; t += 1f)
+				{
+					KeepAlive(me);
+					yield return new WaitForSeconds(1f);
+					found = UnityEngine.Object.FindObjectsOfType<Landmark>().SelectMany(l => l.GetComponentsInChildren<Transform>()).FirstOrDefault(x => x.name.Contains(part) && x.position.y > 1f && x.GetComponentsInChildren<MeshRenderer>().Any(r => r.enabled));
+				}
+				if (found == null) { Log("no " + part + " on Raft's island " + n); continue; }
+				yield return PutPlayer(me, found.position + new Vector3(4f, 2f, 0f), false);
+				yield return new WaitForSeconds(3f);
+				Vector3 look = found.position + Vector3.up * 0.7f;
+				Vector3[] from = { new Vector3(2.6f, 1.7f, 2.5f), new Vector3(-2.4f, 1.7f, 2.5f), new Vector3(2.4f, 1f, -2.5f), new Vector3(-2.5f, 1f, -2.4f) };
+				for (int i = 0; i < 4; i++) yield return PlayPicture("real_" + part + "_" + "abcd"[i], found.position + from[i], look);
+				foreach (MeshRenderer r in found.GetComponentsInChildren<MeshRenderer>()) Log("  " + r.name + ": " + string.Join(", ", r.sharedMaterials.Where(m => m != null).Select(m => m.name + " (" + m.shader.name + ")").ToArray()));
+				Log("PASS: real look - " + found.name + " on " + found.GetComponentInParent<Landmark>().name);
+				yield break;
+			}
+			Fail("real look: no " + part + " on five of Raft's big islands");
+		}
+
 		static IEnumerator ReportLandmarks()
 		{
 			yield return new WaitForSeconds(8f);
