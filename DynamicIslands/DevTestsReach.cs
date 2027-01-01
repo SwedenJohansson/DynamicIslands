@@ -2728,7 +2728,8 @@ namespace DynamicIslands
 			if (t.Zone)
 			{
 				Vector3 feet = g.Kind[k] == 0 ? p : p - Vector3.up * 0.9f;
-				return (feet - t.B.center).magnitude <= t.B.extents.x - 1f;
+				// (well inside it: 1 m in, in a small one a quarter of it - in a 1.15 m zone 1 m in was 0.15 m, no spot ever, 2027-01-01)
+				return (feet - t.B.center).magnitude <= t.B.extents.x - Mathf.Min(1f, t.B.extents.x * 0.25f);
 			}
 			Vector3 eye = EyeOf(g, k);
 			foreach (Vector3 aim in new[] { t.B.center, t.B.ClosestPoint(eye), t.B.center + Vector3.up * t.B.extents.y * 0.6f })
