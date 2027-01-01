@@ -1932,11 +1932,28 @@ namespace DynamicIslands
 				}
 				if (found == null) { Log("no " + part + " on Raft's island " + n); continue; }
 				yield return PutPlayer(me, found.position + new Vector3(4f, 2f, 0f), false);
-				yield return new WaitForSeconds(3f);
+				AzureSkyHour(12f);
+				yield return new WaitForSeconds(4f);
 				Vector3 look = found.position + Vector3.up * 0.7f;
 				Vector3[] from = { new Vector3(2.6f, 1.7f, 2.5f), new Vector3(-2.4f, 1.7f, 2.5f), new Vector3(2.4f, 1f, -2.5f), new Vector3(-2.5f, 1f, -2.4f) };
 				for (int i = 0; i < 4; i++) yield return PlayPicture("real_" + part + "_" + "abcd"[i], found.position + from[i], look);
 				foreach (MeshRenderer r in found.GetComponentsInChildren<MeshRenderer>()) Log("  " + r.name + ": " + string.Join(", ", r.sharedMaterials.Where(m => m != null).Select(m => m.name + " (" + m.shader.name + ")").ToArray()));
+				// (and the same thing as this mod puts it on an island, at the very same place in the same light: _e.._h)
+				string plain = System.Text.RegularExpressions.Regex.Replace(found.name.Replace("(Clone)", ""), @" \(\d+\)$", "").Trim();
+				yield return PlaceableCatalog.EnsureIndex();
+				yield return PlaceableCatalog.EnsureLoaded(new[] { plain });
+				GameObject mine = PlaceableCatalog.SpawnHarvestable(plain, null); if (mine == null) mine = PlaceableCatalog.Spawn(plain, null);
+				if (mine == null) { Fail("real look: this mod has no " + plain); yield break; }
+				mine.transform.SetPositionAndRotation(found.position, found.rotation); mine.transform.localScale = found.lossyScale;
+				MeshRenderer[] theirs = found.GetComponentsInChildren<MeshRenderer>().Where(r => r.enabled).ToArray();
+				foreach (MeshRenderer r in theirs) r.enabled = false;
+				yield return new WaitForSeconds(2f);
+				for (int i = 0; i < 4; i++) yield return PlayPicture("real_" + part + "_" + "efgh"[i], found.position + from[i], look);
+				foreach (MeshRenderer r in theirs.Concat(mine.GetComponentsInChildren<MeshRenderer>()))
+					Log("  " + (r.transform.IsChildOf(mine.transform) ? "ours " : "Raft's ") + r.name + ": probes " + r.lightProbeUsage + "/" + r.reflectionProbeUsage + ", block " + r.HasPropertyBlock() + ", layer " + r.gameObject.layer + ", shadows " + r.shadowCastingMode + "/" + r.receiveShadows + ", lightmap " + r.lightmapIndex + ", " +
+						string.Join(", ", r.sharedMaterials.Where(m => m != null).Select(m => m.name + " #" + m.GetInstanceID() + " (" + m.shader.name + ") " + string.Join(" ", m.shaderKeywords)).ToArray()));
+				foreach (MeshRenderer r in theirs) r.enabled = true;
+				UnityEngine.Object.Destroy(mine);
 				Log("PASS: real look - " + found.name + " on " + found.GetComponentInParent<Landmark>().name);
 				yield break;
 			}
