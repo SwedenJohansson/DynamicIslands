@@ -1,0 +1,13 @@
+# the ground under the east side of the skull: out of it into the water and along the ledge (world coordinates, 2027-01-01)
+island The Whale Road
+offset 0 0
+run CIPace 1
+walk 9.7 54.2 to 8 57 to 8 61 below=6
+track 3
+walk 3.7 57 to 3.7 66 to 3.5 70 to 1 72 below=6
+walk 3.7 64 to 7 64 below=6
+track 3
+at 9 53 h=3.7
+wait 1
+picture skull12_a 9 5.4 52 8 2.5 62
+picture skull12_b 8 2 72 8 4 54

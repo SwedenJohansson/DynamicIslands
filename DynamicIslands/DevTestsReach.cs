@@ -1841,6 +1841,14 @@ namespace DynamicIslands
 						continue;
 					}
 				}
+				// (a zone in the air that no quest step asks for and that says, gives and does nothing by itself - a point things are
+				// moved to, a breath or a wind that is felt in passing: nothing to get to. A quest's, one with words, loot or actions
+				// stays a fault, 2027-01-01)
+				if (use.Count == 0 && t.Kind == "zone" && t.Steps.Length == 0)
+				{
+					TriggerZone tz = t.Root.GetComponent<TriggerZone>();
+					if (tz != null && tz.Message.Length == 0 && tz.Items.Count == 0 && !tz.Props.Any(x => x.Key.StartsWith("on.") && x.Value.Length > 0)) { report.Add(head + "NOTE a marker or a push in the air: not a place to get to"); continue; }
+				}
 				if (use.Count == 0)
 				{
 					problems++;
