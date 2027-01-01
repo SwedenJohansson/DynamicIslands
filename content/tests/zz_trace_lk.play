@@ -20,10 +20,11 @@ walk -33 -46.5 to -33 -49.5 to -33 -51.7
 expect me -33 -51.7 2
 walk -33 -51.7 to -33 -49.5 to -33 -46.5
 expect me -33 -46.5 2
-picture trace_a 4 11 106 18 9.5 102
+picture trace_a 1 11.5 104 16 9.5 102.5
+picture trace_h 24 13.5 108 12 10 101
 picture trace_b -44 14 42 -33 9 46
-picture trace_c -62 6 8 -52 3 20
+picture trace_c -66 9 9 -53 2 18
 picture trace_d -30 43.5 -52.5 -33 36 -46
 picture trace_e 120 6 -104 150 -2 -124
 picture trace_f 130 30 -95 158 -2 -128
-picture trace_g 12 4.5 149.5 20.5 2.5 146.5 light
+picture trace_g 20.2 3.9 153 18.5 2.3 148.8 light
