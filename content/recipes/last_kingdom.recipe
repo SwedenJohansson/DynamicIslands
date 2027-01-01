@@ -98,6 +98,55 @@ brush flatten at 9.2 88.8 r=6 s=20 frames=300 h=10.33
 brush flatten at 10.3 87.2 r=6 s=20 frames=300 h=11.17
 brush flatten at 11.5 85.7 r=6 s=20 frames=300 h=12.00
 brush flatten at 14 82 r=8 s=20 frames=300 h=12
+# (686, the reach check: ways that were too steep to walk. The glade: a pass from the wolves' clearing)
+brush flatten at 9.5 103.0 r=4 s=20 frames=300 h=7.60
+brush flatten at 11.7 103.0 r=4 s=20 frames=300 h=8.08
+brush flatten at 13.9 103.0 r=4 s=20 frames=300 h=8.56
+brush flatten at 16.1 103.0 r=4 s=20 frames=300 h=9.04
+brush flatten at 18.3 103.0 r=4 s=20 frames=300 h=9.52
+brush flatten at 20.5 103.0 r=4 s=20 frames=300 h=10.00
+# (the shrine: its west side a slope)
+brush flatten at -39.0 45.0 r=3 s=40 frames=300 h=9.90
+brush flatten at -36.8 45.0 r=3 s=40 frames=300 h=9.10
+brush flatten at -34.6 45.0 r=2.6 s=40 frames=300 h=8.40
+# (the ferry landing: a path up to the shrine's slope, and a beach into the lake)
+brush flatten at -53.5 14.0 r=3 s=40 frames=300 h=1.20
+brush flatten at -53.0 17.0 r=3 s=40 frames=300 h=2.30
+brush flatten at -52.5 20.0 r=3 s=40 frames=300 h=3.40
+brush flatten at -52.0 23.0 r=3 s=40 frames=300 h=4.50
+brush flatten at -51.5 26.0 r=3 s=40 frames=300 h=5.60
+brush flatten at -58.0 12.0 r=2.5 s=40 frames=300 h=0.30
+brush flatten at -60.2 12.0 r=2.5 s=40 frames=300 h=-0.90
+# (the castle road's foot: a beach out of the lake)
+brush flatten at -64.5 -11.5 r=2.5 s=40 frames=300 h=1.60
+brush flatten at -65.5 -9.3 r=2.5 s=40 frames=300 h=0.40
+brush flatten at -66.3 -7.0 r=2.5 s=40 frames=300 h=-0.90
+# (the crater lake in the south-east had no way out: a channel to the sea)
+brush flatten at 123.5 -109.0 r=5 s=20 frames=300 h=-2.50
+brush flatten at 127.5 -111.2 r=5 s=20 frames=300 h=-2.50
+brush flatten at 131.5 -113.4 r=5 s=20 frames=300 h=-2.50
+brush flatten at 135.5 -115.6 r=5 s=20 frames=300 h=-2.50
+brush flatten at 139.5 -117.8 r=5 s=20 frames=300 h=-2.50
+brush flatten at 143.5 -120.0 r=5 s=20 frames=300 h=-2.50
+brush flatten at 147.5 -122.2 r=5 s=20 frames=300 h=-2.50
+brush flatten at 151.5 -124.4 r=5 s=20 frames=300 h=-2.50
+brush flatten at 155.5 -126.6 r=5 s=20 frames=300 h=-2.50
+brush flatten at 159.5 -128.8 r=5 s=20 frames=300 h=-2.50
+brush flatten at 163.5 -131.0 r=5 s=20 frames=300 h=-2.50
+clear from 123.5 -109 to 163.5 -131 r=8
+clear from 9.5 103 to 20.5 103 r=4
+# (behind the great hall, under the cliff: a way down on the north)
+brush flatten at -11.5 -42.0 r=2.5 s=40 frames=300 h=39.20
+brush flatten at -11.5 -39.6 r=2.5 s=40 frames=300 h=37.80
+brush flatten at -12.0 -37.2 r=2.5 s=40 frames=300 h=36.30
+brush flatten at -12.5 -34.8 r=2.5 s=40 frames=300 h=34.60
+# (the crown vault's way up: a ramp to the court - the steps ended 2 m under it, in the hall's wall)
+brush flatten at -33.0 -52.2 r=2.2 s=40 frames=300 h=40.00
+brush flatten at -33.0 -51.0 r=2.2 s=40 frames=300 h=39.20
+brush flatten at -33.0 -49.8 r=2.2 s=40 frames=300 h=38.20
+brush flatten at -33.0 -48.6 r=2.2 s=40 frames=300 h=37.20
+brush flatten at -33.0 -47.4 r=2.2 s=40 frames=300 h=36.20
+brush flatten at -33.0 -46.2 r=2.2 s=40 frames=300 h=35.20
 brush sand from -12 158 to 30 158 r=12 s=20 frames=20
 clear from -12 160 to 34 160 r=17
 clear at -67 100 r=10
@@ -156,7 +205,7 @@ place VG_LoungeBar1 - at -6.5 -5 sit yaw=90
 # (12-27: the bar stools stand on their feet - PlacementOptions.StandsAs)
 place VG_LoungeBarStool - at -4.8 -6 sit
 place VG_LoungeBarStool - at -4.8 -4 sit
-place Loot_Chest innchest at -9 -8.5 sit yaw=90
+place Loot_Chest innchest at -4.5 -9.5 sit
 place Sign_02 - at 0.6 -7 sit yaw=90
 pop
 push at 35 155 h=2.05
@@ -396,7 +445,6 @@ place TP_Selene_Int_DoorLargeL vaultdoorL at -33 -44 h=35 yaw=90 sy=1.051
 place TP_Selene_Int_DoorLargeR vaultdoorR at -33 -44 h=35 yaw=90 sy=1.051
 place RT_Floor - at -30 -38 h=39.75 sx=0.993 sz=0.667
 place TP_SeleneEntranceKeyPanel_Base seallocks at -29.6 -45.2 ground sit yaw=180
-place TP_Moontown_Steps05 - at -33 -50.5 h=35 drop yaw=180
 place Zone_Trigger vaultstair at -33 -45.8 h=36.5
 
 # --- The keep on the court's east side: the great hall below (two radio tower rooms opening into each other: tables,

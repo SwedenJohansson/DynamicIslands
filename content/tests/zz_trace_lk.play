@@ -1,0 +1,29 @@
+# The Last Kingdom's new ways walked with Raft's own controller (686, 2027-01-01)
+island The Last Kingdom
+offset 1.1429 -0.9608
+run CIPace 1
+at 2 100 h=8
+wait 3
+walk 4 102 to 9.5 103 to 16 103 to 22 102
+expect me 22 102 2
+walk 22 102 to 16 103 to 9.5 103 to 4 102
+expect me 4 102 2
+walk -41 45 to -38 45 to -35 45
+expect me -35 45 2
+walk -35 45 to -38 45 to -41 45
+expect me -41 45 2
+walk -53.5 14 to -52.5 20 to -51.5 26 to -50 30
+expect me -50 30 2
+walk -50 30 to -51.5 26 to -52.5 20 to -53.5 14
+expect me -53.5 14 2
+walk -33 -46.5 to -33 -49.5 to -33 -51.7
+expect me -33 -51.7 2
+walk -33 -51.7 to -33 -49.5 to -33 -46.5
+expect me -33 -46.5 2
+picture trace_a 4 11 106 18 9.5 102
+picture trace_b -44 14 42 -33 9 46
+picture trace_c -62 6 8 -52 3 20
+picture trace_d -30 43.5 -52.5 -33 36 -46
+picture trace_e 120 6 -104 150 -2 -124
+picture trace_f 130 30 -95 158 -2 -128
+picture trace_g 12 4.5 149.5 20.5 2.5 146.5 light
