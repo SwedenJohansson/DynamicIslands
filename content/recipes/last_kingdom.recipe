@@ -184,20 +184,32 @@ brush flatten at -60.2 12.0 r=2.5 s=40 frames=300 h=-0.90
 clear from 123.5 -109 to 163.5 -131 r=8
 clear from 9.5 103 to 20.5 103 r=4
 # (behind the great hall, under the cliff: a way down on the north)
-brush flatten at -11.5 -42.0 r=2.5 s=40 frames=300 h=39.20
-brush flatten at -11.5 -39.6 r=2.5 s=40 frames=300 h=37.80
-brush flatten at -12.0 -37.2 r=2.5 s=40 frames=300 h=36.30
-brush flatten at -12.5 -34.8 r=2.5 s=40 frames=300 h=34.60
+brush flatten at -10.0 -42.0 r=2.5 s=40 frames=300 h=39.20
+brush flatten at -10.0 -39.6 r=2.5 s=40 frames=300 h=37.80
+brush flatten at -10.3 -37.2 r=2.5 s=40 frames=300 h=36.30
+brush flatten at -10.8 -34.8 r=2.5 s=40 frames=300 h=34.60
 # (the crown vault's way up: a ramp that turns and climbs along the hall to the court - the steps ended 2 m under it, in the hall's wall)
 brush flatten at -34.5 -46.8 r=2 s=20 frames=300 h=35.2
-brush flatten at -34.5 -47.9 r=2 s=20 frames=300 h=35.7
-brush flatten at -34.4 -49.0 r=2 s=20 frames=300 h=36.3
-brush flatten at -33.7 -49.9 r=2 s=20 frames=300 h=36.9
-brush flatten at -32.7 -50.1 r=2 s=20 frames=300 h=37.5
-brush flatten at -31.7 -50.2 r=2 s=20 frames=300 h=38.0
-brush flatten at -30.7 -50.2 r=2 s=20 frames=300 h=38.6
-brush flatten at -29.7 -50.3 r=2 s=20 frames=300 h=39.2
-brush flatten at -28.7 -50.3 r=2 s=20 frames=300 h=39.7
+brush flatten at -34.5 -47.8 r=2 s=20 frames=300 h=35.7
+brush flatten at -34.2 -48.7 r=2 s=20 frames=300 h=36.3
+brush flatten at -33.3 -49.1 r=2 s=20 frames=300 h=36.9
+brush flatten at -32.3 -49.2 r=2 s=20 frames=300 h=37.5
+brush flatten at -31.3 -49.2 r=2 s=20 frames=300 h=38.0
+brush flatten at -30.3 -49.2 r=2 s=20 frames=300 h=38.6
+brush flatten at -29.3 -49.2 r=2 s=20 frames=300 h=39.2
+brush flatten at -28.3 -49.3 r=2 s=20 frames=300 h=39.7
+# (the ground along the hall's wall stays as high as its floor)
+brush flatten at -42.0 -53.3 r=2 s=20 frames=300 h=40
+brush flatten at -40.5 -53.3 r=2 s=20 frames=300 h=40
+brush flatten at -39.0 -53.3 r=2 s=20 frames=300 h=40
+brush flatten at -37.5 -53.3 r=2 s=20 frames=300 h=40
+brush flatten at -36.0 -53.3 r=2 s=20 frames=300 h=40
+brush flatten at -34.5 -53.3 r=2 s=20 frames=300 h=40
+brush flatten at -33.0 -53.3 r=2 s=20 frames=300 h=40
+brush flatten at -31.5 -53.3 r=2 s=20 frames=300 h=40
+brush flatten at -30.0 -53.3 r=2 s=20 frames=300 h=40
+brush flatten at -28.5 -53.3 r=2 s=20 frames=300 h=40
+brush flatten at -27.0 -53.3 r=2 s=20 frames=300 h=40
 brush sand from -12 158 to 30 158 r=12 s=20 frames=20
 clear from -12 160 to 34 160 r=17
 clear at -67 100 r=10

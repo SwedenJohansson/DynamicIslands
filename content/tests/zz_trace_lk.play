@@ -16,14 +16,15 @@ walk -53.5 14 to -52.5 20 to -51.5 26 to -50 30
 expect me -50 30 2
 walk -50 30 to -51.5 26 to -52.5 20 to -53.5 14
 expect me -53.5 14 2
-walk -34.5 -46.5 to -34.4 -49 to -33.7 -49.9 to -30.7 -50.2 to -28 -50.3
-expect me -28 -50.3 2
-walk -28 -50.3 to -30.7 -50.2 to -33.7 -49.9 to -34.4 -49 to -34.5 -46.5
+walk -34.5 -46.5 to -34.2 -48.6 to -33.3 -49 to -30.3 -49.2 to -28 -49.5
+expect me -28 -49.5 2
+walk -28 -49.5 to -30.3 -49.2 to -33.3 -49 to -34.2 -48.6 to -34.5 -46.5
 expect me -34.5 -46.5 2
 picture trace_a 1 11.5 104 16 9.5 102.5
 picture trace_h 24 13.5 108 12 10 101
 picture trace_b -44 14 42 -33 9 46
 picture trace_c -66 9 9 -53 2 18
+picture trace_i -40 41.5 -47.5 -34 39.5 -53
 picture trace_d -41 45 -51 -31 37 -48.5
 picture trace_e 120 6 -104 150 -2 -124
 picture trace_f 130 30 -95 158 -2 -128
