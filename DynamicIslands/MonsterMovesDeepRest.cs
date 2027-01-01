@@ -42,9 +42,9 @@ namespace DynamicIslands.Editor
 	{
 		public static readonly DeepBlow[] Forms =
 		{
-			new DeepBlow { Shape = DeepShape.Limbs, Away = DeepAway.Back, From = 1.5f, To = 4.0f, Aimed = true, Radius = 0.42f, For = 0.24f, Limbs = new[] { "cL3 .55 1.05 3.0", "cL3 .75 1.15 2.45", "cR3 -.55 1.05 3.0", "cR3 -.75 1.15 2.45" } },
+			new DeepBlow { Shape = DeepShape.Limbs, Away = DeepAway.Back, From = 2.4f, To = 4.0f, Aimed = true, Radius = 0.42f, For = 0.24f, Limbs = new[] { "cL3 .55 1.05 3.0", "cL3 .75 1.15 2.45", "cR3 -.55 1.05 3.0", "cR3 -.75 1.15 2.45" } },
 			new DeepBlow { Shape = DeepShape.Ring, Away = DeepAway.Up, From = 0f, To = 6f, Locks = 0.8f, Ahead = 7.5f, Speed = 7f, Radius = 0.75f },
-			new DeepBlow { Shape = DeepShape.Dash, Away = DeepAway.Side, From = 3f, To = 9f, Locks = 0.35f, GoFrom = 1.2f, GoTo = 2.1f, GoSpeed = 10.5f, Radius = 0.68f, Limbs = new[] { "cL3 .6 1.1 2.8", "cR3 -.6 1.1 2.8", "body 0 1.45 .9" } }
+			new DeepBlow { Shape = DeepShape.Dash, Away = DeepAway.Side, From = 4.0f, To = 9f, Locks = 0.35f, GoFrom = 1.2f, GoTo = 2.1f, GoSpeed = 10.5f, Radius = 0.68f, Limbs = new[] { "cL3 .6 1.1 2.8", "cR3 -.6 1.1 2.8", "body 0 1.45 .9" } }
 		};
 		readonly int body, mL, mR, eL, eR; readonly int[] cL, cR; readonly MonsterLeg[] legs = new MonsterLeg[8]; float air; readonly float[] arm = new float[2];
 		public SpiderCrabMoves(MonsterShape s) : base(s, Forms, new[]
@@ -75,7 +75,7 @@ namespace DynamicIslands.Editor
 				if (Act == 1 && !Dead) draw = Mathf.Max(draw, 0.7f * In(1, 0.2f, 1.0f, 1.15f, 1.3f)); if (Act == 2 && !Dead) { draw = In(2, 0.3f, 1.0f, 1.15f, 1.3f); hit = In(2, 1.2f, 1.4f, 2.0f, 2.5f); wide = Mathf.Lerp(wide, 36f, Mathf.Max(draw, In(2, 1.2f, 1.3f, 1.9f, 2.05f))); }
 				float rest = 1f - Mathf.Max(draw, hit), pitch = 0f, yaw = 0f; if (Act == 0 && Aims.Count > k && !Dead) { Vector3 d = ToOwn(Aims[k]) - Rig.Bind[c[0]]; pitch = Mathf.Clamp(-Mathf.Atan2(d.y, Mathf.Max(0.5f, d.z)) * Mathf.Rad2Deg, -45f, 30f); yaw = Mathf.Clamp(Mathf.Atan2(d.x, Mathf.Max(0.5f, d.z)) * Mathf.Rad2Deg, -35f, 35f); }
 				arm[k] = Mathf.Lerp(arm[k], hit, Near(30f, dt)); float o = arm[k];
-				Rig.Add(c[0], rest * (4f + 4f * idle) - 10f * draw + o * (4f + pitch * 0.9f), q * (rest * (16f + 5f * idle) + 30f * draw - 22f * o) + o * yaw, 0f); Rig.Add(c[1], rest * (6f - 4f * idle) + 14f * draw - 24f * o, q * (-(rest * 46f) - 74f * draw + 20f * o), 0f); Rig.Add(c[2], rest * (8f + 3f * idle) - 6f * draw + 4f * o, q * (-22f * rest - 8f * draw + 12f * o), 0f); Rig.Add(c[3], -wide, 0f, 0f);
+				Rig.Add(c[0], rest * (4f + 4f * idle) - 22f * draw + o * (4f + pitch * 0.9f), q * (rest * (16f + 5f * idle) + 30f * draw - 22f * o) + o * yaw, 0f); Rig.Add(c[1], rest * (6f - 4f * idle) + 28f * draw - 24f * o, q * (-(rest * 24f) - 46f * draw + 20f * o), 0f); Rig.Add(c[2], rest * (8f + 3f * idle) - 6f * draw + 4f * o, q * (12f * o), 0f); Rig.Add(c[3], -wide, 0f, 0f);
 			}
 			if (Act == 1 && !Dead) for (int i = 0; i < 4; i++) { float lift = In(1, 0.25f, 1.0f, 1.14f, 1.29f); legs[i].Free = lift; Rig.Add(legs[i].Hip, 0f, 0f, (i % 2 == 0 ? 1f : -1f) * 40f * lift); Rig.Add(legs[i].Knee, 0f, 0f, (i % 2 == 0 ? 1f : -1f) * 16f * lift); } else for (int i = 0; i < 4; i++) legs[i].Free = 0f;
 		}
