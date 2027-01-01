@@ -1,0 +1,10 @@
+# The Clockwork City: the balcony reaches the clock room's door (688, 2027-01-01)
+island The Clockwork City
+offset 0.5882 -0.3322
+run CIPace 1
+at 80 34 h=29
+wait 3
+walk 78.5 34.5 to 78.5 38 to 78.5 42 below=29.5 h=27
+walk 78.5 42 to 78.5 38 to 78.5 34.5 below=29.5 h=27
+picture trace_cc_a 90 30 26 80 27 38
+picture trace_cc_b 75 25.6 33 79 26 40

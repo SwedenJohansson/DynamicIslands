@@ -24,6 +24,18 @@ picture trace_a 1 11.5 104 16 9.5 102.5
 picture trace_h 24 13.5 108 12 10 101
 picture trace_b -44 14 42 -33 9 46
 picture trace_c -66 9 9 -53 2 18
+walk -22 -51.6 to -24 -51.6 to -30 -51.6 to -30 -54 to -22.6 -54 to -22.6 -45.5 to -18 -45.5 below=41.5 h=43
+expect me -18 -45.5 2
+walk -18 -45.5 to -22.6 -45.5 to -22.6 -54 to -30 -54 to -30 -51.6 to -24 -51.6 to -22 -51.6 below=45 h=40
+expect me -22 -51.6 2
+walk -10.8 -36 to -10.8 -31 to -10.8 -24
+walk 81.5 -91 to 86 -91 to 92 -91
+walk 143.6 -94.2 to 137 -94.2 to 130 -94.2
+picture trace_m 105 12 -92 135 -2 -112
+picture trace_n 182 9 -140 158 -2 -126
+picture trace_j -33 45 -43 -25 42 -52
+picture trace_k -19.5 45 -46 -17 43.6 -52
+picture trace_l -26 45.2 -55 -21 43.5 -46
 picture trace_i -40 41.5 -47.5 -34 39.5 -53
 picture trace_d -41 45 -51 -31 37 -48.5
 picture trace_e 120 6 -104 150 -2 -124

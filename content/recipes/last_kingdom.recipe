@@ -131,6 +131,10 @@ brush flatten at 143.5 -120.0 r=13 s=20 frames=300 h=10.0
 brush flatten at 147.5 -122.2 r=13 s=20 frames=300 h=10.0
 brush flatten at 151.5 -124.4 r=13 s=20 frames=300 h=10.0
 brush flatten at 155.5 -126.6 r=13 s=20 frames=300 h=10.0
+brush flatten at 115.5 -101 r=7 s=20 frames=300 h=3.0
+brush flatten at 119.5 -105 r=7 s=20 frames=300 h=3.0
+brush flatten at 167.5 -133.2 r=7 s=20 frames=300 h=3.0
+brush flatten at 171 -135.1 r=7 s=20 frames=300 h=3.0
 brush flatten at 123.5 -109.0 r=9 s=20 frames=300 h=3.0
 brush flatten at 127.5 -111.2 r=9 s=20 frames=300 h=3.0
 brush flatten at 131.5 -113.4 r=9 s=20 frames=300 h=3.0
@@ -155,6 +159,12 @@ brush flatten at 155.5 -126.6 r=4 s=20 frames=300 h=-2.50
 brush flatten at 159.5 -128.8 r=4 s=20 frames=300 h=-2.50
 brush flatten at 163.5 -131.0 r=4 s=20 frames=300 h=-2.50
 brush smooth from 123.5 -109 to 163.5 -131 r=9 s=5 frames=20
+# (688: both its ends still had a bank across, 2.3 m at the lake, 1 m at the sea)
+brush flatten at 111.5 -98 r=4 s=20 frames=300 h=-2.50
+brush flatten at 115.5 -101 r=4 s=20 frames=300 h=-2.50
+brush flatten at 119.5 -105 r=4 s=20 frames=300 h=-2.50
+brush flatten at 167.5 -133.2 r=4 s=20 frames=300 h=-2.50
+brush flatten at 171 -135.1 r=4 s=20 frames=300 h=-2.50
 # (the spire left between the glade's pass and the hermit's, and the sharp edges the cuts left, lowered and smoothed;
 # then the ways once more)
 brush flatten at 13.0 99.0 r=5 s=20 frames=300 h=12.0
@@ -188,6 +198,9 @@ brush flatten at -10.0 -42.0 r=2.5 s=40 frames=300 h=39.20
 brush flatten at -10.0 -39.6 r=2.5 s=40 frames=300 h=37.80
 brush flatten at -10.3 -37.2 r=2.5 s=40 frames=300 h=36.30
 brush flatten at -10.8 -34.8 r=2.5 s=40 frames=300 h=34.60
+# (the keep's north-east corner keeps its ground)
+brush flatten at -15.3 -41.2 r=2 s=20 frames=300 h=40
+brush flatten at -16.8 -41.2 r=2 s=20 frames=300 h=40
 # (the crown vault's way up: a ramp that turns and climbs along the hall to the court - the steps ended 2 m under it, in the hall's wall)
 brush flatten at -34.5 -46.8 r=2 s=20 frames=300 h=35.2
 brush flatten at -34.5 -47.8 r=2 s=20 frames=300 h=35.7
@@ -540,13 +553,31 @@ place Note_Book charter at -4.5 -2.5 y=0.8 drop
 place Loot_ChestLarge treasury at -0.8 -3.5 sit yaw=270
 pop
 place UT_EndRoom_Chair throne at -16.2 -50 h=43.4 drop scale=1.9 yaw=270
-place Note_Sign will at -16.4 -48.4 h=43.05 drop yaw=270
+place Note_Sign will at -16.4 -48.4 h=43.4 drop yaw=270
+# (the throne room was bare: the hall's banners here too, a carpet to the throne, lanterns beside it)
+place Placeable_Rug_Rectangle - at -18.6 -50 h=43.06 sit yaw=90
+place Banner_01 - at -18 -41.2 h=44.55 yaw=180
+place Banner_01 - at -18 -58.8 h=44.55
+place Placeable_Lantern_Basic - at -15.6 -51.8 h=43.4 drop
+place Placeable_Lantern_Basic - at -15.6 -46.4 h=43.4 drop
 place RT_Fence - at -21 -59 h=46.05 yaw=90
 place RT_Fence - at -21 -44 h=46.05 yaw=90
 place RT_Fence - at -15 -59 h=46.05 yaw=90
 place RT_Fence - at -15 -44 h=46.05 yaw=90
 place Zone_Trigger battlements at -18 -56 h=47.5
 place LandmarkLadder_6m - at -21.3 -42.8 h=40.05 yaw=90
+# (688, 2027-01-01: no way led up to the throne room, its door opened onto the air 3 m over the court and Aldric's will had
+# dropped through its floor: the great stair up the kitchens' wall, their roof, a railed gallery to the door)
+place RT_Stair greatstair at -22.8 -52.4 h=40.05
+place RT_Floor - at -21.08 -44 h=43.03 sx=0.497 sz=0.944
+place RT_Fence - at -24.05 -52.5 h=43.03 yaw=90
+place RT_Fence - at -24.05 -51 h=43.03 yaw=90
+place RT_Fence - at -24.05 -49.5 h=43.03 yaw=90
+place RT_Fence - at -24.05 -48 h=43.03 yaw=90
+place RT_Fence - at -24.05 -46.5 h=43.03 yaw=90
+place RT_Fence - at -24.05 -45 h=43.03 yaw=90 sx=0.66
+place RT_Fence - at -21.1 -44.05 h=43.03
+place RT_Fence - at -22.55 -44.05 h=43.03
 
 # ===== CHAPTER 6 - THE CORONATION (hidden till the crown is on the throne) ================================================
 for f 0 4 1
@@ -565,7 +596,7 @@ place Placeable_Lantern_Basic coronation at -23.5 -47.5 h=41 drop
 # (the fire baskets stood in the rooms on the court's south side, one in the kitchen's bench)
 place Placeable_Lantern_FireBasket coronation at -39 -52 h=41 drop
 place Placeable_Lantern_FireBasket coronation at -37 -51.5 h=41 drop
-place Placeable_Lantern_FireBasket coronation at -25.5 -51.7 h=41 drop
+place Placeable_Lantern_FireBasket coronation at -27 -45 h=41 drop
 for b 0 2 1
 place Placeable_Lantern_FireBasket coronation at {-38+6*$b} -39 h=40 drop
 next
