@@ -1,0 +1,10 @@
+# the ditch behind the big sharp rock: out of it on foot, south and east (2027-01-01)
+island The Deep Count
+offset -0.0121 -0.4796
+run CIPace 1
+walk 90.6 32.5 to 92 30.3 to 94 30 to 97 29 below=5
+walk 90.6 32.5 to 90.4 29 to 90.4 24 to 90.4 20 below=5
+at 90.6 32.5 h=3
+wait 1
+picture hollow09_a 90.6 4.7 33.5 91.5 4 24
+picture hollow09_b 90 9 14 91 4 30
