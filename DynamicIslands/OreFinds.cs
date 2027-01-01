@@ -37,7 +37,7 @@ namespace DynamicIslands.Editor
 		/// <summary>Tests: how many lumps were made ore; the next clam and barrel surely have something.</summary>
 		public static int Made; internal static bool TestLuck;
 
-		static readonly Dictionary<Landmark, uint> done = new Dictionary<Landmark, uint>(); static float next; static bool wasOn = true;
+		static readonly Dictionary<Landmark, uint> done = new Dictionary<Landmark, uint>(); static float next; static int wasSeed; static bool wasOn = true;
 		internal static void Reset() { foreach (OreNode n in OreNode.All.ToList()) if (n != null) n.Off(); done.Clear(); StormDay = -1; }
 
 		internal static uint Hash(uint a, uint b, uint salt) { uint h = 2166136261u ^ (uint)WorldOptions.Seed * 2654435761u; foreach (uint x in new[] { a, b, salt }) { h ^= x * 2246822519u; h = (h << 13) | (h >> 19); h = h * 5 + 3864292196u; } h ^= h >> 16; h *= 2246822507u; h ^= h >> 13; h *= 3266489909u; return h ^ (h >> 16); }
@@ -48,7 +48,9 @@ namespace DynamicIslands.Editor
 		/// <summary>Raft's own islands, twice a second those that have come.</summary>
 		internal static void Tick()
 		{
-			if (Time.time < next) return; next = Time.time + 0.5f; bool on = On; if (on != wasOn) { wasOn = on; if (!on) foreach (OreNode n in OreNode.All.ToList()) if (n != null && !n.Needed) n.Off(); done.Clear(); if (on) foreach (IslandWorldState.Entry e in IslandWorldState.Islands) if (e.Root != null) Ready(e); } if (!on) return;
+			if (Time.time < next) return; next = Time.time + 0.5f; bool on = On, again = WorldOptions.Seed != wasSeed;
+			// (a world gets its seed with its first option: the host's lumps were chosen without it, a player who joined later chose others, 2027-01-01)
+			if (on != wasOn || again) { wasOn = on; wasSeed = WorldOptions.Seed; foreach (OreNode n in OreNode.All.ToList()) if (n != null && !n.Needed && (!on || again && !n.Asked)) n.Off(); done.Clear(); if (on) foreach (IslandWorldState.Entry e in IslandWorldState.Islands) if (e.Root != null) Ready(e); } if (!on) return;
 			IEnumerable<Landmark> all = WorldManager.AllLandmarks; if (all == null) return; int budget = 2;
 			foreach (Landmark l in all)
 			{

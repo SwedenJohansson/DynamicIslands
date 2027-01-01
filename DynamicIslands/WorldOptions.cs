@@ -334,7 +334,7 @@ namespace DynamicIslands.Editor
 
 		internal static IslandNetMessage Message()
 		{
-			return new IslandNetMessage { Kind = IslandNetMessage.WorldOptions, Data = Encode(Current, Seed), Name = global::DynamicIslands.Editor.PrivateStorage.Encode() };
+			return new IslandNetMessage { Kind = IslandNetMessage.WorldOptions, Data = Encode(Current, Seed) + ";kept=" + global::DynamicIslands.Editor.MirrorIslands.Kept(), Name = global::DynamicIslands.Editor.PrivateStorage.Encode() };
 		}
 
 		internal static void Broadcast()
@@ -347,6 +347,7 @@ namespace DynamicIslands.Editor
 			if (Raft_Network.IsHost) return;
 			HashSet<string> on = new HashSet<string>();
 			int seed = 0;
+			string kept = "";
 			foreach (string part in (msg.Data ?? "").Split(';'))
 			{
 				int eq = part.IndexOf('=');
@@ -354,10 +355,12 @@ namespace DynamicIslands.Editor
 				string k = part.Substring(0, eq), v = part.Substring(eq + 1);
 				if (k == "on") on = Parse(v);
 				else if (k == "seed") int.TryParse(v, NumberStyles.Integer, CultureInfo.InvariantCulture, out seed);
+				else if (k == "kept") kept = v;
 			}
 			Current.Clear();
 			foreach (string o in on) Current.Add(o);
 			Seed = seed;
+			global::DynamicIslands.Editor.MirrorIslands.ReadKept(kept);
 			if (msg.Name != null) global::DynamicIslands.Editor.PrivateStorage.Decode(msg.Name);
 			FromHost = true;
 			Log("The host's options: " + Describe());
@@ -369,7 +372,7 @@ namespace DynamicIslands.Editor
 		/// <summary>The world was left (every machine): none until the next world's are read or come.</summary>
 		internal static void Forget()
 		{
-			FromHost = false;
+			FromHost = false; global::DynamicIslands.Editor.MirrorIslands.ReadKept(null);
 			Current.Clear();
 			Seed = 0;
 			used = false;
@@ -396,7 +399,7 @@ namespace DynamicIslands.Editor
 		/// <summary>Client: a host's world arrived: none until the host's come.</summary>
 		internal static void OnWorldReceived()
 		{
-			FromHost = false;
+			FromHost = false; global::DynamicIslands.Editor.MirrorIslands.ReadKept(null);
 			Current.Clear();
 			Seed = 0;
 			ResetStep("PrivateStorage.Reset", () => global::DynamicIslands.Editor.PrivateStorage.Reset());
@@ -451,6 +454,7 @@ namespace DynamicIslands.Editor
 		/// <summary>Host (and tests): changes the current world's options; every player gets them. Keeps the seed (a world without one gets one).</summary>
 		public static void Set(IEnumerable<string> on)
 		{
+			on = on.ToList(); global::DynamicIslands.Editor.MirrorIslands.Settle();
 			Current.Clear();
 			foreach (string o in on) if (All.Contains(o)) Current.Add(o);
 			if (Seed == 0) Seed = new System.Random().Next(1, int.MaxValue);

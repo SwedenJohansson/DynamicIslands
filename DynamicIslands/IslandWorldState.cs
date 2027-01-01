@@ -41,6 +41,8 @@ namespace DynamicIslands.Editor
 			/// <summary>Host: the fields after the eighth of its world file line (a newer version's), written back as they were (AU5).</summary>
 			public string Extra;
 			public Vector3 Position;
+			/// <summary>Host: mirrored left to right or not, settled when the world's options are changed (MirrorIslands.Settle); null = as the option says.</summary>
+			public bool? Mirror;
 			/// <summary>The spawned island, or null while it is unloaded (far away) or still loading.</summary>
 			public GameObject Root;
 			public bool Loading;

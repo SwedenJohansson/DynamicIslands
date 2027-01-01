@@ -14,6 +14,10 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
   when it has to be, and ends in "…" when it still doesn't fit; the whole text is in the hover hint.
 - **Tunnel mouths stay open** (players): in steep hillsides rock spikes or a whole sheet of rock could stand across the way into a tunnel (Biome Seven, Highmoor Lodge). The opening is always free now.
 - **Fixed: a caught animal put down by a friend fell through the ground** (players): on an island, a llama, goat or chicken carried by a player who had joined your world could sink metres under the ground when they put it down.
+- **Fixed: two players saw different ores** (players): when a world's options were switched on in the middle of a game, a friend who joined later found rare ores in other rocks than you did. With
+  Mirrored islands switched on that way, an island could even stand the other way round for your friend. Both see the same now.
+- **Fixed: ways that led nowhere on finished islands** (players): The Last Kingdom has a stair to its throne room, a way behind the great hall and a lake open to the sea; The Clockwork City's clock room
+  has its balcony; the ladders to Star Fort's study and Rig Seventeen's control room can be climbed.
 - **New goods in the trading post** (players): Raft's trading posts, on its big islands and on ours, sell some things Raft doesn't have, for trash cubes and trade coins. Find out yourself which.
 - **Missed something? The trading post has it** (players): under **Things you missed** the store lists what lies on an island you have sailed away from: blueprints (the large backpack's too), recipes of
   the fish dishes, decorations from the caves and hidden trophies. One of each, and only what nobody in your world has found. Never before you have been to its island. What lies on none of your islands

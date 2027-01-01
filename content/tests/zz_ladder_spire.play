@@ -1,6 +1,6 @@
 # Spirecrest Roofs: its ladders climbed with Raft's own keys (689, 2027-01-01)
 island Spirecrest Roofs
-offset 0.6 -1.1
+offset -4.6822 2.8553
 run CIPace 1
 at -2.5 -21.25 h=1.5
 wait 15

@@ -62,8 +62,35 @@ namespace DynamicIslands.Editor
 		public static bool ShouldMirror(IslandWorldState.Entry entry, IslandFile island)
 		{
 			string reason;
-			return entry != null && WorldOptions.On(WorldOptions.MirrorIslands) && string.IsNullOrEmpty(entry.Rule) && string.IsNullOrEmpty(entry.Label)
-				&& Picked(WorldOptions.Seed, entry.HostName ?? island.Name) && CanMirror(island, out reason);
+			if (entry == null) return false;
+			bool way;
+			if (entry.Mirror.HasValue) way = entry.Mirror.Value;
+			else if (Raft_Network.IsHost || !kept.TryGetValue(entry.Id, out way)) way = Would(entry);
+			return way && CanMirror(island, out reason);
+		}
+
+		/// <summary>Host, before the options change: the islands this world has stay the way round they are.</summary>
+		internal static void Settle()
+		{
+			if (!Raft_Network.IsHost) return;
+			foreach (IslandWorldState.Entry e in IslandWorldState.Islands) if (e != null && !e.Mirror.HasValue) e.Mirror = Would(e);
+		}
+
+		static bool Would(IslandWorldState.Entry e)
+		{
+			return WorldOptions.On(WorldOptions.MirrorIslands) && string.IsNullOrEmpty(e.Rule) && string.IsNullOrEmpty(e.Label) && Picked(WorldOptions.Seed, e.HostName ?? e.Name);
+		}
+
+		/// <summary>A joined player: the host's islands that stand otherwise than the option says now (it was switched after they came, 2027-01-01: who joined then got the island the other way round). By id.</summary>
+		static readonly Dictionary<int, bool> kept = new Dictionary<int, bool>();
+
+		/// <summary>Host: those islands, "id:1,id:0", with the options' message.</summary>
+		internal static string Kept() { return string.Join(",", IslandWorldState.Islands.Where(e => e != null && e.Mirror.HasValue && e.Mirror.Value != Would(e)).Select(e => e.Id + ":" + (e.Mirror.Value ? 1 : 0)).ToArray()); }
+
+		internal static void ReadKept(string text)
+		{
+			kept.Clear();
+			foreach (string one in (text ?? "").Split(',')) { string[] p = one.Split(':'); int id; if (p.Length == 2 && int.TryParse(p[0], out id)) kept[id] = p[1] == "1"; }
 		}
 
 		/// <summary>Mirrors the island left to right (x) in place; twice gives the original back.</summary>

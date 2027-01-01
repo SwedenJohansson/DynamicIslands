@@ -896,9 +896,10 @@ namespace DynamicIslands.Editor
 							// dropped everything after it, and the player had the islands without the story or their levels - AU41)
 							Network_UserId to = from;
 							JoinPart("world rules", () => WorldRules.Message(), to);
+							// (before the islands: it says which of them stand the other way round)
+							JoinPart("world options", () => WorldOptions.Message(), to);
 							JoinPart("island list", () => IslandsMessage(IslandWorldState.Islands, true), to, true);
 							JoinPart("story", () => StoryBook.StateMessage(), to, true);
-							JoinPart("world options", () => WorldOptions.Message(), to);
 							JoinPart("daily quest", () => global::DynamicIslands.Editor.DailyQuest.Message(), to);
 							JoinPart("upgrade numbers", () => global::DynamicIslands.Editor.UpgradeTable.IndexMessage(), to);
 							JoinPart("upgrade table", () => global::DynamicIslands.Editor.UpgradeTable.Message(), to);

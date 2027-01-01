@@ -122,6 +122,9 @@ namespace DynamicIslands
 				Check(ref ok, !MirrorIslands.ShouldMirror(new IslandWorldState.Entry { Name = "CIMirrorSample", HostName = "CIMirrorSample", Rule = "plan" }, MirrorSample())
 					&& !MirrorIslands.ShouldMirror(new IslandWorldState.Entry { Name = "CIMirrorSample", HostName = "CIMirrorSample", Label = "story" }, MirrorSample())
 					&& !MirrorIslands.ShouldMirror(null, MirrorSample()), "a ruled or labelled entry, or no entry (editor Test, SpawnIsland): never");
+				plain.Mirror = true; WorldOptions.Current.Remove(WorldOptions.MirrorIslands);
+				bool stays = MirrorIslands.ShouldMirror(plain, MirrorSample()); WorldOptions.Current.Add(WorldOptions.MirrorIslands); plain.Mirror = false;
+				Check(ref ok, stays && !MirrorIslands.ShouldMirror(plain, MirrorSample()), "an island settled before the option changed stays the way round it is"); plain.Mirror = null;
 				int t = s + 1;
 				while (MirrorIslands.Picked(t, "CIMirrorSample")) t++;
 				WorldOptions.Seed = t;
