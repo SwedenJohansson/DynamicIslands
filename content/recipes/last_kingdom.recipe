@@ -88,6 +88,16 @@ brush flatten at 13.51 83.46 r=2.4 s=40 frames=300 h=12
 brush flatten at 12.69 81.20 r=2.4 s=40 frames=300 h=12
 brush flatten at 11.37 84.24 r=2.4 s=40 frames=300 h=12
 brush flatten at 10.54 81.98 r=2.4 s=40 frames=300 h=12
+# (686: the hut stood in a pit with walls 20-30 m high, nobody could walk to it: a pass from the wolves' clearing, wide and
+#  rising a metre in four, and the hollow round the hut wide enough to walk round it)
+brush flatten at 4.5 95.0 r=6 s=20 frames=300 h=7.00
+brush flatten at 5.7 93.5 r=6 s=20 frames=300 h=7.83
+brush flatten at 6.8 91.9 r=6 s=20 frames=300 h=8.67
+brush flatten at 8.0 90.3 r=6 s=20 frames=300 h=9.50
+brush flatten at 9.2 88.8 r=6 s=20 frames=300 h=10.33
+brush flatten at 10.3 87.2 r=6 s=20 frames=300 h=11.17
+brush flatten at 11.5 85.7 r=6 s=20 frames=300 h=12.00
+brush flatten at 14 82 r=8 s=20 frames=300 h=12
 brush sand from -12 158 to 30 158 r=12 s=20 frames=20
 clear from -12 160 to 34 160 r=17
 clear at -67 100 r=10
@@ -271,13 +281,12 @@ place Firewood_1 - at -12 102 ground y=0.35 sit
 place "Box Small" woodbox at -12 100.6 ground sit yaw=15
 place Zone_Trigger wolfden at 2 98 y=1.5
 place Creature_Hyena wolves at 4 96 ground
-# (no hill in the hut's back corner)
-brush flatten at 12.2 85.3 r=1.8 s=20 frames=200 h=12.05
-place Balboa_Shack - at 14 82 ground scale=0.6 yaw=200
-place Note_Sign riddle at 12 76.5 ground sit yaw=180
-place Placeable_Utopia_Herb_2 - at 10 77 ground sit
-place Placeable_Utopia_Herb_4 - at 16.5 77 ground sit
-place Zone_Trigger hermithut at 14 78 y=1.5
+# (its porch to the pass)
+place Balboa_Shack - at 14 82 ground scale=0.6 yaw=233
+place Note_Sign riddle at 9.3 84.4 ground sit yaw=143
+place Placeable_Utopia_Herb_2 - at 15 88 ground sit
+place Placeable_Utopia_Herb_4 - at 9.8 80 ground sit
+place Zone_Trigger hermithut at 11 86 y=1.5
 place BirchTree_Big1_LodGroup - at 26 106 ground
 place BirchTree_Big2_LodGroup - at 34 98 ground sit
 place BirchTree_Big1_LodGroup - at 26 90 ground sit yaw=120

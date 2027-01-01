@@ -1,7 +1,8 @@
-# the shack floor and its corners from inside (shackfloor.py, 2027-01-01)
+# the office's floor and back corner from inside, and its west wall from outside (686, 2027-01-01)
 island Ironreef Caverns
 offset 1.9123 0.2444
-at 77.3 -17 h=4.2
+at 78.5 -18.6 h=4.2
 wait 4
-picture floor_ir_a 77.3 5.3 -17 71.3 3.4 -11.2 light
-picture floor_ir_b 75 5.4 -14.6 71.3 3.4 -11.2 light
+picture floor_ir_a 79.5 5.3 -18.6 73.5 3.4 -12.8 light
+picture floor_ir_b 77 5.4 -16.2 72.6 3.6 -12.3 light
+picture floor_ir_c 86 8 -25 76 4 -15

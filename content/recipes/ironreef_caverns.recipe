@@ -212,11 +212,8 @@ place Zone_Trigger drowned at 0 -4 y=3
 pop
 
 # --- The camp: the company's office (a log cabin), the notice board, a tent and a fire, a jetty, a plank road up ----
-# (the hill came in through its corner)
-brush flatten at 70.2 -10.4 r=3.2 s=40 frames=300 h=2.6
-brush flatten at 69.9 -13.2 r=2.6 s=40 frames=300 h=2.6
-brush flatten at 72.6 -10.2 r=2.6 s=40 frames=300 h=2.6
-place Balboa_Shack office at 74 -14
+# (clear of the bank under the plank road, which is made later and came in through its corner)
+place Balboa_Shack office at 76.2 -15.6
 place Note_Board notice at 85 -4 yaw=90
 place Balboa_DecorationPrefabBase_SimpleTent - at 77 10 sit yaw=200
 place campfire_1 - at 82 7 sit
