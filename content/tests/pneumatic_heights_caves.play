@@ -24,4 +24,4 @@ zone ph_tubes
 picture ph_tubes_in 47 6.3 3 49.5 5.3 8 light=20
 
 # Out by the first mouth
-walk 48.5 7 to 47 5 to 47 2 to 37 2 to 31 2
+walk 48.5 7 to 47 5 to 47 2 to 37 2 to 31 2 below=9

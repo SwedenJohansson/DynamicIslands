@@ -26,8 +26,8 @@ open Cistern keeper's chest
 wait 2
 expect item Bolt 3
 # On to the bend and the third room under the summit
-walk 47.6 -52.8 to 46.5 -49 to 46 -47 to 54 -47 to 54 -42 to 57 -42
+walk 47.6 -52.8 to 46.5 -49 to 46 -47 to 54 -47 to 54 -42 to 57 -42 below=9
 picture ch_cave_bend 52 6.5 -46 57 5.2 -42 light=20
 # Out by the second mouth
-walk 57 -42 to 54 -42 to 50 -40 to 39 -40 to 33 -40
+walk 57 -42 to 54 -42 to 50 -40 to 39 -40 to 33 -40 below=9
 picture ch_cave_out2 33 5 -36 39 4 -40
