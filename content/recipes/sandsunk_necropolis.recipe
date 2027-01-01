@@ -259,6 +259,8 @@ note shrinechest Shrine offering box | The harbour shrine's offering box: green 
 call treasure x=36 z=-58 r=12 n=1 seed=31017 kind=0
 prop treasure31017 treasure.loot=MetalOre*2;Glass*3;Rope*2
 
+# (691: the ground cut through a dug ceiling here; S0/covers.py)
+brush cover at -33.5 0.0 r=3.5 h=11.9 fall=1.6
 # --- 11-12 (w07): the embalmers' galleries behind the tomb fronts - optional, no quest step. Two of the tomb fronts
 # the dune slopes swallowed were never false: the embalmers cut galleries behind them into the knoll's rock, a long
 # hall where the dead were laid out, a niche room for the jars. Off the hall a narrow passage to the embalmers' own
