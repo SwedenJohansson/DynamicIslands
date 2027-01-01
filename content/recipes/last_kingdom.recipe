@@ -248,7 +248,7 @@ place TP_SeleneEntranceKeyPanel_Base forestlock at -23 106 ground sit yaw=270
 place Zone_Trigger forestgate at -14 108 y=1.5
 
 # ===== CHAPTER 3 - THE DARK FOREST ========================================================================================
-# --- The forest: big pines and firs, trees to cut, vines, the dark and its sound; the woodcutter's hut (the warning, the
+# --- The forest: big pines and firs, trees to cut, the dark and its sound; the woodcutter's hut (the warning, the
 # chopping block, the woodpile and its box) and the wolves' clearing; the hermit's hut and riddle; the glade of four hollow
 # oaks and the old bear; the shrine on the forest's south edge ----------------------------------------------------------------
 scatter PineTree_Big1_LodGroup 6 at 10 90 r=24 seed=3111
@@ -256,7 +256,6 @@ scatter PineTree_Big2_LodGroup 5 at 30 70 r=20 seed=3112
 scatter FirTree_Big1_LodGroup 5 at -5 70 r=18 seed=3113
 scatter Pickup_Landmark_Tree_Pine 8 at 0 60 r=25 seed=3114
 scatter Pickup_Landmark_Tree_Birch 8 at 30 110 r=18 seed=3115
-scatter ChoppableVines 4 at 14 85 r=6 seed=3116
 place Zone_Atmosphere forestdark at 10 95 y=6
 place Zone_Atmosphere forestdark at 25 60 y=6
 place Zone_Atmosphere forestdark at -10 70 y=6
@@ -272,8 +271,7 @@ place Firewood_1 - at -12 102 ground y=0.35 sit
 place "Box Small" woodbox at -12 100.6 ground sit yaw=15
 place Zone_Trigger wolfden at 2 98 y=1.5
 place Creature_Hyena wolves at 4 96 ground
-# (no vines in the hut, and no hill in its back corner)
-clear at 14 82 r=4.2 all only=^ChoppableVines
+# (no hill in the hut's back corner)
 brush flatten at 12.2 85.3 r=1.8 s=20 frames=200 h=12.05
 place Balboa_Shack - at 14 82 ground scale=0.6 yaw=200
 place Note_Sign riddle at 12 76.5 ground sit yaw=180
