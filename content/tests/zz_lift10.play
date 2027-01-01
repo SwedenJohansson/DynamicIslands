@@ -1,0 +1,16 @@
+# the Quill Games lift, in and out of its doors several times at a player's own pace (2027-01-01)
+island The Final Square
+offset 0 0
+run CIPace 1
+walk -12 -82 to -15 -82 to -18.8 -80.4 to -18.8 -77.8 h=3.2 below=6
+walk -18.8 -77.8 to -18.8 -81 to -18.3 -80.4 to -18.3 -77.8 h=3.2 below=6
+walk -18.3 -77.8 to -19.2 -80.4 to -19.2 -77.8 h=3.2 below=6
+use lbtn stay
+wait 24
+expect height 34.7
+walk -18.8 -77.8 to -18.8 -80.4 to -15.5 -84 h=34.7 below=36.5
+walk -15 -82 to -18.8 -80.4 to -18.8 -77.8 h=34.7 below=36.5
+walk -18.8 -77.8 to -18.3 -80.4 to -18.3 -77.8 h=34.7 below=36.5
+walk -18.3 -77.8 to -19.2 -80.4 to -19.2 -77.8 h=34.7 below=36.5
+# the house's stairs at the bedroom, where the wardrobe stood
+walk -4.7 -5.15 to -4.8 -3.5 to -4.8 -2.5 to -2.6 -2.5 to -2.6 2.5 h=27.1 below=28.7
