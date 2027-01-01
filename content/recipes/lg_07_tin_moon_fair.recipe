@@ -3289,6 +3289,17 @@ prop lionbox note.title=The Lion's Share
 prop lionbox loot.refill=0
 place Note_Sign lionsign at -61 -1 ground yaw=68 sit
 note lionsign LOST: ONE LION | Real. Big mane, bad manners. Answers to LEOPOLD. Walked out of his cage on Tuesday with a child's hat and the whole of Monday's takings.\n\nHe runs STRAIGHT and he can't turn. After a few goes he stands and PANTS - then is the time.\n\nDo not feed him. He has eaten. - Tin Moon Fair, Animals
+# (one of the ten big sea monsters, 2027-01-01: optional, off every way; what it guards lies under it, two buoys mark its water)
+place Creature_WhorlShark deepone at 164 8 h=-9 yaw=267
+prop deepone creature.count=1
+prop deepone creature.health=1
+prop deepone creature.damage=1
+place TP_Moontown_SealedCrate01 deepwreck at 166.1 5.1 ground yaw=15 sit
+place Loot_Chest deepbox at 162.9 9.4 ground yaw=55 sit
+loot deepbox TitaniumIngot*3;CircuitBoard*2;HealingSalve_Good*2;TradeToken*4
+prop deepbox loot.refill=0
+place Reef_Buoy deepbuoy at 144.2 23.1 h=-0.35 scale=1.2
+place Reef_Buoy deepbuoy at 145.8 -8.9 h=-0.35 scale=1.2
 # --- end monsters ---
 # --- the golden key (dice.py) ---
 push at -35.4 7.45 h=21.99 yaw=24

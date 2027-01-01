@@ -48,6 +48,13 @@ namespace DynamicIslands.Editor
 				if (model == null) continue;
 				if (more == null) more = has.ToList(); more.Add(new ItemModelConnection { item = head.Item, model = model });
 			}
+			// (the big sea monsters' heads hang on every board)
+			foreach (Upgrade head in DeepGear.Items.Where(u => DeepHeads.Is(u.Name)))
+			{
+				if (head.Item == null || has.Any(c => c != null && c.item != null && c.item.UniqueIndex == head.Item.UniqueIndex)) continue;
+				ItemModelConnection like = has.FirstOrDefault(c => c != null && c.model != null); GameObject model = Make(head.Name, block.transform, like != null ? like.model : null, DeepHeads.Place(head.Name, size, has, block.transform)); if (model == null) continue;
+				if (more == null) more = has.ToList(); more.Add(new ItemModelConnection { item = head.Item, model = model });
+			}
 			if (more != null) field.SetValue(more.ToArray());
 			// (and the new fish, where it takes those of Raft's they are like)
 			NewFish.Shows(shows, holder.transform.forward);
@@ -65,11 +72,11 @@ namespace DynamicIslands.Editor
 			Mesh m = UnityEngine.Object.Instantiate(mesh); m.name = mesh.name + "_board"; m.hideFlags = HideFlags.DontUnloadUnusedAsset; m.vertices = points; m.RecalculateBounds(); return flats[key] = m;
 		}
 
-		static GameObject Make(string head, Transform board, GameObject like)
+		static GameObject Make(string head, Transform board, GameObject like, string at0 = null)
 		{
 			var go = new GameObject(GearPart.PartName + "_" + head); go.transform.SetParent(like != null ? like.transform.parent : board, false);
 			go.transform.position = board.position; go.transform.rotation = board.rotation; if (like != null) go.layer = like.layer; go.SetActive(false);
-			Renderer skin = like != null ? like.GetComponentInChildren<Renderer>(true) : null; string place = PlaceOf(head); int n = 0;
+			Renderer skin = like != null ? like.GetComponentInChildren<Renderer>(true) : null; string place = at0 ?? PlaceOf(head); int n = 0;
 			foreach (string part in place.Substring(place.IndexOf(' ') + 1).Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries))
 			{
 				string[] w = part.Trim().Split(' '); if (w.Length < 4) { Warn("the place of " + head + ": '" + part + "'"); continue; }

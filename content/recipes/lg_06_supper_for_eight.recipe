@@ -4323,6 +4323,17 @@ prop greylady boss.phase=0.5
 prop greylady boss.summon=2
 prop greylady boss.summonKind=Creature_Ghost
 prop greylady on.defeat=signal||lady\nopen|fireback\nshow|The Lady of Book Forty\nlight|group:gwhall|on\nmessage||The scream goes thin, and thinner, and then it is only somebody crying, and then it is only somebody. Behind the cold fire, the wall goes down into the floor.
+# (one of the ten big sea monsters, 2027-01-01: optional, off every way; what it guards lies under it, two buoys mark its water)
+place Creature_ThunderRay deepone at -84 108 h=-7.5 yaw=142
+prop deepone creature.count=1
+prop deepone creature.health=1
+prop deepone creature.damage=1
+place Reef_Container deepwreck at -82.9 111.4 ground yaw=110 sit
+place Loot_Chest deepbox at -84.6 106.3 ground yaw=150 sit
+loot deepbox TitaniumIngot*3;CircuitBoard*2;HealingSalve_Good*2;TradeToken*4
+prop deepbox loot.refill=0
+place Reef_Buoy deepbuoy at -85 83.2 h=-0.35 scale=1.2
+place Reef_Buoy deepbuoy at -59.7 102.8 h=-0.35 scale=1.2
 # --- end monsters ---
 # --- the golden key (dice.py) ---
 push at 1.9 -5.3 h=16.0 yaw=24

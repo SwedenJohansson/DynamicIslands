@@ -1149,6 +1149,10 @@ namespace DynamicIslands
 						owed += 2f;
 						break;
 					}
+					case "deep": // deep <label>: the big sea monster that lives here: warns, comes, a whole real fight, its net (DevTestsDeepMonsters)
+					{
+						bool beaten = false; yield return DeepPlay(playEntry, Rest(line, 1).Trim(), g => beaten = g); Check(ref ok, beaten, "the big one here: " + (beaten ? "beaten, and its net came up" : string.Join("; ", monsterWrong.ToArray()))); checks++; break;
+					}
 					case "catch":
 					{
 						// catch <label> [n]: animals caught as Raft's net does it (captured, carried off)

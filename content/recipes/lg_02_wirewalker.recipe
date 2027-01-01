@@ -1861,6 +1861,17 @@ place Note_Sign stagesign at 12 -56 ground yaw=350 sit
 note stagesign Not Part of the Show | He came with the sand for the clowns' ring, no longer than my hand. That was nineteen years ago.\n\nThe claws hold you. Then the STING comes down in a straight line in front of him. Step to the side.\n\nThe straw patrons are not afraid of him. They are straw. - Bim
 place Creature_Puffin puffins at 25 28 ground
 prop puffins creature.count=4
+# (one of the ten big sea monsters, 2027-01-01: optional, off every way; what it guards lies under it, two buoys mark its water)
+place Creature_GiantNautilus deepone at 132 -24 h=-7 yaw=280
+prop deepone creature.count=1
+prop deepone creature.health=1
+prop deepone creature.damage=1
+place Reef_Container deepwreck at 133.4 -27.3 ground yaw=40 sit
+place Loot_Chest deepbox at 131.3 -22.3 ground yaw=80 sit
+loot deepbox TitaniumOre*3;Scrap*6;HealingSalve*2;TradeToken*2
+prop deepbox loot.refill=0
+place Reef_Buoy deepbuoy at 116.2 -4.9 h=-0.35 scale=1.2
+place Reef_Buoy deepbuoy at 110.4 -36.3 h=-0.35 scale=1.2
 # --- end monsters ---
 # --- the golden key (dice.py) ---
 push at -38.95 1.65 ground yaw=24

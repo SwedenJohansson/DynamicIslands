@@ -1,0 +1,134 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using DynamicIslands.Editor;
+using HMLLibrary;
+using RaftModLoader;
+using UnityEngine;
+
+namespace DynamicIslands
+{
+	/// <summary>The ten big sea monsters on the test island 'Monster Deep' (recipe monster_deep): what every monster is tested for (DevTestsMonsters.cs), and what only they do.</summary>
+	public static partial class DevTests
+	{
+		[ConsoleCommand(name: "CIDeepMonsters", docs: "Dev, world (host, 'CI ...'; needs the island 'Monster Deep' from CIRecipe monster_deep): the ten big sea monsters one after another, as CIMonsters does it, and what they leave comes up in a net. CIDeepMonsters [name ...] [nopics] [quick: no dodging] [dodge: every attack five times against a player who gets out of its way in time] [ways: how each swims - stays over deep enough water, over the sea floor and under the surface; well again when nobody fights it; dives away from somebody who shoots from a beach, who does a quarter of the harm; armour and the shut shell] [fight: a whole fight alone with each, sword in hand - 20 a hit, only while it is open, getting out of the way of what is seen coming: how long it takes, how often one is hit, next to what its tier asks for]")]
+		public static void DeepMonstersCommand(string[] args)
+		{
+			args = args ?? new string[0]; string[] all = MonsterKindsDeep.All.Select(k => k.Name).ToArray();
+			string[] those = all.Where(n => !args.Any(a => all.Contains(a)) || args.Contains(n)).ToArray();
+			if (args.Contains("fight")) StartTest(DeepFights(those)); else if (args.Contains("ways")) StartTest(DeepWays(those)); else StartTest(MonstersOn("Monster Deep", all, args));
+		}
+
+		/// <summary>What one of them left: a net on the water with its gear, its meat and (the first time) its decoration.</summary>
+		static void DeepLeft(MonsterBody b)
+		{
+			string n = b.Kind.Name; DeepLoot.Bundle net = DeepLoot.Bundles.LastOrDefault(x => x.From == n); MonsterCheck(net != null, n + ": a net came up" + (net != null ? " " + Vector3.ProjectOnPlane(net.At - b.transform.position, Vector3.up).magnitude.ToString("F0") + " m from it" : "")); if (net == null) return;
+			Func<string, int> of = item => net.Items.Where(x => x.Key == item).Sum(x => x.Value); int meat = of(DeepMeat.Raw); string has = string.Join(", ", net.Items.Select(x => x.Value + " " + x.Key).ToArray());
+			MonsterCheck(of(DeepLoot.GearOf(n)) == 1 && meat >= 2 && meat <= 4, n + ": in it " + has); Log("  its decoration " + (of(DeepLoot.DecorOf(n)) > 0 ? "is in it" : "isn't in it this time"));
+			PickupChanneling take = b.Ai.pickupItemChanneling; var box = take != null ? HarmonyLib.Traverse.Create(take).Field("pickupCollider").GetValue<Collider>() : null; MonsterCheck(box == null || !box.enabled || take.YieldHandler == null || take.YieldHandler.Yield.Count(c => c != null && c.item != null) == 0, n + ": nothing more on its body");
+		}
+
+		static float SandUnder(Vector3 p) { RaycastHit h; return Physics.Raycast(new Vector3(p.x, 0.5f, p.z), Vector3.down, out h, 80f, (int)LayerMasks.MASK_GroundMask_NonRaft | 1 << IslandSpawner.TerrainLayer, QueryTriggerInteraction.Ignore) ? h.point.y : -80f; }
+
+		static IEnumerator DeepWays(string[] names)
+		{
+			if (!CvInTestWorld("deep monsters")) yield break; if (!Raft_Network.IsHost) { Fail("deep monsters: run as the host"); yield break; }
+			bool there = false; monsterDeep = false; monsterWrong.Clear(); yield return EnsureAlive(); yield return MonsterMeadow("Monster Deep", x => there = x); if (!there) yield break;
+			Network_Player me = RAPI.GetLocalPlayer(); Network_Host host = ComponentManager<Network_Host>.Value; for (float w = 0f; w < 40f && names.Any(n => MonsterAt(n) == null); w += 0.5f) yield return new WaitForSeconds(0.5f);
+			// (a dry place on the island to shoot from)
+			Vector3 mid = Vector3.zero; int spots = 0; foreach (CreatureSpawnPoint p in monsterEntry.Root.GetComponentsInChildren<CreatureSpawnPoint>(true)) { mid += p.transform.position; spots++; } mid /= Mathf.Max(1, spots); mid.y = Mathf.Max(0.5f, SandUnder2(mid));
+			foreach (string name in names)
+			{
+				MonsterBody b = MonsterAt(name); if (b == null) { MonsterCheck(false, name + ": not there"); continue; }
+				MonsterKind k = b.Kind; MonsterBrain brain = b.Brain; Stat_Health h = b.Ai.networkEntity.stat_health; float s = b.Scale, up = me.transform.position.y - me.FeetPosition.y; foreach (MonsterBody o in MonsterBody.All) if (o != null && o.Brain != null) o.Brain.OnlyAct = o == b ? -1 : 99;
+				// a fight of half a minute with somebody who swims round it, then its rounds: where does its body go?
+				float shallow = 99f, over = 99f, top = 99f, still = 0f; Vector3 last = b.transform.position; int landed = b.Landed, begun = brain.Attacked.Sum();
+				for (int part = 0; part < 2; part++)
+				{
+					Vector3 from = b.Brain.Home; for (float t = 0f; t < (part == 0 ? 32f : 16f) && b != null && !b.Dead; t += Time.deltaTime)
+					{
+						if (part == 0) { Vector3 to = from + Quaternion.AngleAxis(t * 16f, Vector3.up) * Vector3.forward * 11f; to.y = k.Deep.Crawls ? SandUnder(to) + 2.2f + 2f * Mathf.Sin(t * 0.7f) : Mathf.Clamp(from.y + 3f * Mathf.Sin(t * 0.5f), SandUnder(to) + 1f, -1f); PlayerMove.To(me, to + Vector3.up * up, ControllerType.Water); } else if (t < 0.05f) MonsterStand(me, b, from + Vector3.forward * 60f);
+						KeepAlive(me); yield return null; if (b == null) break; Vector3 at = b.transform.position; float sand = SandUnder(at); shallow = Mathf.Min(shallow, -sand); if (!k.Deep.Crawls) { over = Mathf.Min(over, at.y - k.Low * s * 0.7f - sand); top = Mathf.Min(top, -at.y); }
+						else over = Mathf.Min(over, at.y - sand); if ((at - last).magnitude > 0.5f || brain.Now == MonsterBrain.Doing.Attacks || k.Deep.Crawls) { last = at; still = 0f; } else { still += Time.deltaTime; if (still > 4f) { MonsterCheck(false, name + ": hangs still in the water for 4 s (" + brain.Now + ")"); still = -30f; } }
+					}
+				}
+				if (b == null) { MonsterCheck(false, name + ": gone in the middle"); continue; }
+				MonsterCheck(shallow > k.Deep.Water * 0.85f, name + ": never over less than " + shallow.ToString("F1") + " m of water (wants " + k.Deep.Water.ToString("F1") + ")"); MonsterCheck(over > -0.35f, name + ": its body at least " + over.ToString("F2") + " m over the sea floor"); if (!k.Deep.Crawls) MonsterCheck(top > -0.2f, name + ": its middle at least " + top.ToString("F1") + " m under the surface");
+				MonsterCheck(brain.Attacked.Sum() - begun >= 3, name + ": " + (brain.Attacked.Sum() - begun) + " attacks in half a minute, " + (b.Landed - landed) + " hit somebody who swims round it");
+				// nobody near: well again
+				brain.OnlyAct = 99; MonsterStand(me, b, brain.Home + Vector3.forward * 60f); host.DamageEntity(b.Ai.networkEntity, b.transform, h.Max * 0.5f, b.Middle, Vector3.up, EntityType.Player); yield return new WaitForSeconds(0.3f); float low = h.Value, took = 0f; for (; took < 30f && h.Value < h.Max - 0.6f; took += Time.deltaTime) { KeepAlive(me); yield return null; }
+				MonsterCheck(low < h.Max * 0.95f && h.Value > h.Max - 0.7f, name + ": from " + low.ToString("F0") + " to " + h.Value.ToString("F0") + " of " + h.Max.ToString("F0") + " health, " + took.ToString("F0") + " s after the last hit");
+				// from a beach: a quarter of the harm, and it dives to its place and is soon well
+				PlayerMove.To(me, mid + Vector3.up * (up + 0.2f), ControllerType.Ground); yield return new WaitForSeconds(0.6f); Vector3 back = b.Middle - b.Holder.forward * 1.2f * s, front = b.Middle + b.Holder.forward * 1.2f * s; bool dry = me.PersonController.controllerType != ControllerType.Water;
+				float dryHit = MonsterFxDeep.Takes(b, 10f, back); MonsterCheck(dry && Mathf.Abs(dryHit - 2.5f * k.Deep.Back) < 0.1f, name + ": 10 from a beach count as " + dryHit.ToString("F1")); int dived = brain.Dived; host.DamageEntity(b.Ai.networkEntity, b.transform, 40f, back, Vector3.up, EntityType.Player); yield return new WaitForSeconds(0.5f); MonsterCheck(brain.Dived > dived, name + ": dives away from somebody it can't get at (" + brain.Now + ")");
+				for (took = 0f; took < 20f && h.Value < h.Max - 0.6f; took += Time.deltaTime) { KeepAlive(me); yield return null; } MonsterCheck(h.Value > h.Max - 0.7f, name + ": well again " + took.ToString("F0") + " s later");
+				// in the water: whole, its armour and its soft side; the shut shell
+				MonsterStand(me, b, b.transform.position - b.Holder.forward * 5f * s); yield return new WaitForSeconds(0.4f); back = b.Middle - b.Holder.forward * 1.2f * s; front = b.Middle + b.Holder.forward * 1.2f * s; float f1 = MonsterFxDeep.Takes(b, 10f, front), b1 = MonsterFxDeep.Takes(b, 10f, back); MonsterCheck(Mathf.Abs(f1 - 10f * k.Deep.Front) < 0.1f && Mathf.Abs(b1 - 10f * k.Deep.Back) < 0.1f, name + ": 10 count as " + f1.ToString("F1") + " in front and " + b1.ToString("F1") + " behind");
+				if (k.Deep.Shut < 1f) { for (float w = 0f; w < 6f && brain.Now == MonsterBrain.Doing.Attacks; w += Time.deltaTime) yield return null; bool went = brain.Force(2); yield return new WaitForSeconds(1.5f / b.Slow); float shut = MonsterFxDeep.Takes(b, 10f, back); MonsterCheck(went && Mathf.Abs(shut - 10f * k.Deep.Shut) < 0.1f, name + ": shut in its shell 10 count as " + shut.ToString("F1")); }
+				Log("DEEP " + name + ": done");
+			}
+			foreach (MonsterBody o in MonsterBody.All) if (o != null && o.Brain != null) o.Brain.OnlyAct = -1;
+			if (monsterWrong.Count == 0) Log("PASS: deep monsters' ways (" + names.Length + ")"); else Fail("deep monsters' ways: " + string.Join("; ", monsterWrong.ToArray()));
+		}
+		/// <summary>Minutes a fight alone should take, by tier (1 medium, 2 hard, 3 very hard); without going up for air.</summary>
+		static readonly float[][] DeepMinutes = { null, new[] { 0.7f, 3f }, new[] { 1.3f, 4f }, new[] { 2.5f, 6.5f } };
+
+		static IEnumerator DeepFights(string[] names)
+		{
+			if (!CvInTestWorld("deep fights")) yield break; if (!Raft_Network.IsHost) { Fail("deep fights: run as the host"); yield break; }
+			bool there = false; monsterDeep = false; monsterWrong.Clear(); MonsterClock(1f); yield return EnsureAlive(); yield return MonsterMeadow("Monster Deep", x => there = x); if (!there) yield break;
+			Network_Player me = RAPI.GetLocalPlayer(); Network_Host host = ComponentManager<Network_Host>.Value; for (float w = 0f; w < 40f && names.Any(n => MonsterAt(n) == null); w += 0.5f) yield return new WaitForSeconds(0.5f);
+			foreach (string name in names)
+			{
+				MonsterBody b = MonsterAt(name); if (b == null) { MonsterCheck(false, name + ": not there"); continue; }
+				yield return DeepFight(me, b);
+			}
+			foreach (MonsterBody o in MonsterBody.All) if (o != null && o.Brain != null) o.Brain.OnlyAct = -1;
+			if (monsterWrong.Count == 0) Log("PASS: deep fights (" + names.Length + ")"); else Fail("deep fights: " + string.Join("; ", monsterWrong.ToArray()));
+		}
+
+		/// <summary>One whole fight alone, as a player with a good sword who watches it: gets out of the way of what it sees coming, hits only when it is open.</summary>
+		static IEnumerator DeepFight(Network_Player me, MonsterBody b)
+		{
+			{
+				{
+				string name = b.Kind.Name; Network_Host host = ComponentManager<Network_Host>.Value; MonsterKind k = b.Kind; float s = b.Scale; Stat_Health mine = me.Stats.stat_health, its = b.Ai.networkEntity.stat_health; its.Value = its.Max; foreach (MonsterBody o in MonsterBody.All) if (o != null && o.Brain != null) o.Brain.OnlyAct = o == b ? -1 : 99;
+				MonsterStand(me, b, MonsterOpen(b, 9f * s)); LookAt(me, b.Middle); KeepAlive(me); float t = 0f, next = 0f, worst = 0f, half = -1f; int hits = 0, salves = 0, act = -1, landed = b.Landed, begun = 0; Vector3 aside = Vector3.zero; var used = new int[8];
+				for (; t < 540f && b != null && !b.Dead; t += Time.deltaTime)
+				{
+					float before = mine.Value; yield return null; if (b == null || b.Dead) break; float health = mine.Value; worst = Mathf.Max(worst, before - health); KeepAlive(me); mine.Value = health; if (health < mine.Max * 0.3f) { salves++; mine.Value = Mathf.Min(mine.Max, health + 40f); }
+					if (half < 0f && b.LowHealth) half = t; if (b.Act != act) { act = b.Act; aside = Vector3.zero; if (act >= 0 && act < used.Length) { used[act]++; begun++; } }
+					MonsterAttack a = act >= 0 && act < k.Attacks.Length ? k.Attacks[act] : null; MonsterAct how = act >= 0 ? b.Moves.Acts[act] : null; float at = b.ActTime, over = a != null && a.Damage > 0f ? Mathf.Max(how.Hits[how.Hits.Length - 1] + (a.Deep != null ? a.Deep.For : 0f), a.GoTo) + 0.15f : 0f;
+					Vector3 chest = me.FeetPosition + Vector3.up * 0.9f, to = b.Middle - chest, flat = Vector3.ProjectOnPlane(to, Vector3.up); float near = b.HitBoxDistance(chest); Vector3 go = Vector3.zero; LookAt(me, b.Middle); var deep = b.Moves as DeepMoves; bool shut = deep != null && deep.Shut, danger = a != null && a.Damage > 0f && at < over && !b.Holding;
+					if (danger && at > 0.35f)
+					{
+						if (aside == Vector3.zero) aside = a.Away == DeepAway.Back ? -flat.normalized : a.Away == DeepAway.Up ? (me.FeetPosition.y > -4f ? Vector3.down : Vector3.up) : Vector3.Cross(Vector3.up, flat).normalized * (UnityEngine.Random.value < 0.5f ? -1f : 1f); go = aside;
+					}
+					else if (!danger && near > 1.2f && !b.Holding) { go = to.normalized; if (k.Deep.Front < 1f) go = (b.Middle - b.Holder.forward * 2f * s - chest).normalized; }
+					if (go.y > 0f && me.FeetPosition.y > -1.7f) go.y = 0f; CharacterController c = me.PersonController.controller; if (go != Vector3.zero && c != null && c.enabled) c.Move(go * 3f * Time.deltaTime);
+					if (t > next && near < 2.4f && !danger && !shut) { next = t + 0.9f; hits++; host.DamageEntity(b.Ai.networkEntity, b.transform, b.Takes(20f, chest + Vector3.ClampMagnitude(to, near)), b.Middle, Vector3.up, EntityType.Player); }
+				}
+				if (b == null) { MonsterCheck(false, name + ": gone in the middle"); yield break; } float[] want = DeepMinutes[k.Deep.Tier]; float minutes = t / 60f;
+				Log("FIGHT " + name + " tier " + k.Deep.Tier + ": " + (b.Dead ? "beaten" : "still at " + its.Value.ToString("F0")) + " after " + minutes.ToString("F1") + " min, half at " + (half / 60f).ToString("F1") + "; " + hits + " hits of 20 on " + its.Max.ToString("F0") + "; hit " + (b.Landed - landed) + " times in " + begun + " attacks (" + string.Join(" ", k.Attacks.Select(x => used[x.Act].ToString()).ToArray()) + "), the hardest " + worst.ToString("F0") + "; " + salves + " salves");
+				MonsterCheck(b.Dead && minutes >= want[0] && minutes <= want[1], name + ": " + minutes.ToString("F1") + " min, wanted " + want[0].ToString("F1") + " to " + want[1].ToString("F1")); MonsterCheck(worst < mine.Max * 0.95f, name + ": its hardest hit takes " + worst.ToString("F0") + " of " + mine.Max.ToString("F0")); if (k.Deep.Tier == 3) MonsterCheck(used[k.Attacks.First(x => x.Boss).Act] > 0, name + ": did its new attack below half its health"); MonsterCheck(salves <= 3 * k.Deep.Tier, name + ": " + salves + " healing salves needed");
+				yield return new WaitForSeconds(1f);
+				}
+			}
+		}
+
+		/// <summary>The play step "deep &lt;label&gt;": the one that lives at this island is at home in deep enough water, warns, comes for a swimmer, is beaten in a real fight and leaves its net; nothing of it comes near the places given.</summary>
+		static IEnumerator DeepPlay(IslandWorldState.Entry where, string label, Action<bool> done)
+		{
+			monsterWrong.Clear(); Network_Player me = RAPI.GetLocalPlayer(); MonsterBody b = null; MonsterKind k = MonsterKindsDeep.All.FirstOrDefault(x => x.Label == label); if (k == null) { Log("  deep: no animal called " + label); done(false); yield break; }
+			CreatureSpawnPoint spot = where.Root.GetComponentsInChildren<CreatureSpawnPoint>(true).FirstOrDefault(p => p.Kind != null && p.Kind.Monster == k); if (spot == null) { Log("  deep: no place for a " + label + " here"); done(false); yield break; }
+			float up = me.transform.position.y - me.FeetPosition.y; int warned = MonsterFxDeep.Warnings; Vector3 home = spot.transform.position, land = Vector3.ProjectOnPlane(where.Position - home, Vector3.up).normalized; Func<Vector3, Vector3> at = p => new Vector3(p.x, Mathf.Clamp(home.y + 0.5f, SandUnder(p) + 1.2f, -2f), p.z) + Vector3.up * up;
+			PlayerMove.To(me, at(home + land * 30f), ControllerType.Water); for (float w = 0f; w < 30f && b == null; w += 0.25f) { KeepAlive(me); yield return new WaitForSeconds(0.25f); b = MonsterBody.All.FirstOrDefault(x => x != null && x.Kind == k && !x.Dead && x.Brain != null && x.Brain.Home != Vector3.zero && (x.Brain.Home - home).magnitude < 12f); }
+			MonsterCheck(b != null, label + " is at home"); if (b == null) { done(false); yield break; }
+			for (float w = 0f; w < 4f; w += Time.deltaTime) { KeepAlive(me); yield return null; } MonsterCheck(k.Deep.Tier < 2 || MonsterFxDeep.Warnings > warned, label + ": one is warned before it is near"); MonsterCheck(-SandUnder(home) > k.Deep.Water, label + ": " + (-SandUnder(home)).ToString("F0") + " m of water at its home");
+			PlayerMove.To(me, at(home + land * 13f), ControllerType.Water); float came = 0f; for (; came < 20f && b != null && b.Brain.Target == null; came += Time.deltaTime) { KeepAlive(me); yield return null; } MonsterCheck(b != null && b.Brain.Target != null, label + ": comes for a swimmer after " + came.ToString("F0") + " s"); if (b == null) { done(false); yield break; }
+			yield return DeepFight(me, b); if (b != null && b.Dead) DeepLeft(b); foreach (MonsterBody o in MonsterBody.All) if (o != null && o.Brain != null) o.Brain.OnlyAct = -1; done(monsterWrong.Count == 0);
+		}
+		static float SandUnder2(Vector3 p) { RaycastHit h; return Physics.Raycast(new Vector3(p.x, 60f, p.z), Vector3.down, out h, 80f, 1 << IslandSpawner.TerrainLayer, QueryTriggerInteraction.Ignore) ? h.point.y : 0.5f; }
+	}
+}

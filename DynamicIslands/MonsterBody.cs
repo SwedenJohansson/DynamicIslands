@@ -42,6 +42,8 @@ namespace DynamicIslands.Editor
 		public float Slow { get { return 1f / Mathf.Sqrt(Mathf.Clamp(Scale, 0.8f, 2.2f)); } }
 		public float Scale { get { return Ai != null ? Mathf.Max(0.05f, Ai.scaledSize) : 1f; } }
 		public bool Dead { get { return deadAt >= 0f; } }
+		/// <summary>Less than half of its health left (the sea monsters fight for their lives then).</summary>
+		public bool LowHealth { get { Stat_Health h = Ai != null && Ai.networkEntity != null ? Ai.networkEntity.stat_health : null; return h != null && h.Value > 0f && h.Value < h.Max * 0.5f; } }
 		/// <summary>Where a dash began.</summary>
 		public Vector3 DashFrom;
 		/// <summary>Tests: its hits on this machine's player.</summary>
@@ -293,6 +295,7 @@ namespace DynamicIslands.Editor
 			if (Ghost != null) Ghost.Step(dt); else Glow(Moves.Glow);
 			if (deadAt < 0f)
 			{
+				if (Kind.Deep != null) MonsterFxDeep.Each(this);
 				// (many legs come down in one moment: at most some eight steps a second are heard; a flier's wings instead)
 				if (Moves.Stepped && far < 1600f && Time.time > nextStep) { nextStep = Time.time + 0.12f; MonsterSounds.Play(Kind, "step", transform.position, Scale); }
 				if (Awake && !Frozen && far < 400f && Time.time > nextStep && Kind.Sounds.ContainsKey("flap")) { nextStep = Time.time + 0.62f; MonsterSounds.Play(Kind, "flap", transform.position, Scale); }
@@ -391,6 +394,7 @@ namespace DynamicIslands.Editor
 		public float Takes(float damage, Vector3 at)
 		{
 			if (damage <= 0f || Dead || Kind == null) return damage;
+			if (Kind.Deep != null) return MonsterFxDeep.Takes(this, damage, at);
 			switch (Kind.Name)
 			{
 				case "GiantCrab":
@@ -479,7 +483,7 @@ namespace DynamicIslands.Editor
 		public override void UpdateState()
 		{
 			if (!Raft_Network.IsHost || Body == null || !Body.Kind.Water) return;
-			Vector3 p = stateMachine.transform.position; RaycastHit hit; float low = 0.25f * Body.Scale;
+			Vector3 p = stateMachine.transform.position; RaycastHit hit; float low = (Body.Kind.Deep != null ? 0.06f : 0.25f) * Body.Scale;
 			int mask = (int)LayerMasks.MASK_GroundMask_NonRaft | (int)LayerMasks.MASK_Obstruction | (1 << IslandSpawner.TerrainLayer);
 			if (!Physics.Raycast(p + Vector3.up * 0.2f, Vector3.down, out hit, 0.25f + low, mask, QueryTriggerInteraction.Ignore)) stateMachine.transform.position = p + Vector3.down * 0.45f * Time.deltaTime;
 		}

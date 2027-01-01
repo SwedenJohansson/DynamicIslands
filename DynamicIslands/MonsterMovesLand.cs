@@ -34,7 +34,7 @@ namespace DynamicIslands.Editor
 				case "Banshee": return new BansheeMoves(s);
 				case "Q14": return new Q14Moves(s);
 			}
-			return PetMoves.Make(name, s);
+			return DeepMovesOf.Make(name, s) ?? PetMoves.Make(name, s);
 		}
 	}
 

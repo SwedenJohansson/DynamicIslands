@@ -101,7 +101,7 @@ namespace DynamicIslands.Editor
 			Rig.Add(a1L, -3f + 2f * b, 0f, 3f + 1.5f * b); Rig.Add(a2L, 10f + 3f * b, 0f, 0f); Rig.Add(a3L, 6f * Wave(Time * 0.11f), 0f, 4f * Wave(Time * 0.09f)); float f = 8f + 9f * Wave(Time * 0.23f) * (1f - busy); Rig.Add(f1, f, 0f, 0f); Rig.Add(f2, f * 1.3f, 0f, 0f);
 			// (the staff: on the ground while it stands, carried while it goes)
 			float held = Mathf.Max(go, busy); Rig.Add(a1R, 1.5f * b - 6f * go, 0f, 0f); Rig.Add(a2R, -1.5f * b, 0f, 0f); Rig.Shift[mace] += new Vector3(0f, -0.075f * (1f - held) + 0.05f * go, 0f); Rig.Add(mace, 5f * go, 0f, 0f);
-			float want = Stage >= 3 ? 1.35f + 0.25f * Wave(Time * 0.8f) : Stage == 2 ? 0.75f + 0.12f * Wave(Time * 0.5f) : 0.28f + 0.06f * b; if (Act >= 0) want += 0.35f; if (HurtTime < 0.25f) want += 0.3f; if (Dead) want = Mathf.Max(0f, 1.1f - DeadTime / 2.6f);
+			float want = Stage >= 3 ? 1.8f + 0.35f * Wave(Time * 0.8f) : Stage == 2 ? 1.15f + 0.15f * Wave(Time * 0.5f) : 0.65f + 0.08f * b; if (Act >= 0) want += 0.35f; if (HurtTime < 0.25f) want += 0.3f; if (Dead) want = Mathf.Max(0f, 1.1f - DeadTime / 2.6f);
 			glow = Mathf.Lerp(glow, want, Near(Dead ? 4f : 7f, dt)); Glow = glow;
 		}
 

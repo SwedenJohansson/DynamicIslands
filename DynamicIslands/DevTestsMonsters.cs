@@ -17,7 +17,7 @@ namespace DynamicIslands
 		static IslandWorldState.Entry monsterEntry;
 
 		[ConsoleCommand(name: "CIMonsters", docs: "Dev, world (host, 'CI ...'; needs the island 'Monster Meadow' from CIRecipe monster_meadow): the mod's monsters one after another - carried by a hidden animal, the model on, health, strolls on the ground, notices, every attack hits a player who stands still and misses one who steps aside in time, hurt, death, loot. CIMonsters [name ...] [nopics] [quick: no dodging] [dodge: only the dodging, five times per attack] [slow: at 6 frames a second]. Pictures play_mon_*.jpg")]
-		public static void MonstersCommand(string[] args) { StartTest(MonstersOn(MonsterIsland, MonsterKinds.All.Select(k => k.Name).ToArray(), args ?? new string[0])); }
+		public static void MonstersCommand(string[] args) { StartTest(MonstersOn(MonsterIsland, MonsterKinds.All.Where(k => k.Deep == null).Select(k => k.Name).ToArray(), args ?? new string[0])); }
 
 		static IEnumerator MonsterMeadow(string island, Action<bool> done)
 		{
@@ -35,8 +35,8 @@ namespace DynamicIslands
 			done(monsterEntry != null);
 		}
 
-		[ConsoleCommand(name: "CIMonsterStatues", docs: "Dev, editor (island 'Monster Meadow' open, e.g. after CIRecipe monster_meadow; pets = the raft's animals, after CIRecipe pet_meadow): every monster placed there shows its model with its colours, not the stand-in shape, and the object list's tiles have their pictures; a picture of each: shot_statue_<name>.png")]
-		public static void MonsterStatuesCommand(string[] args) { StartTest(MonsterStatuesOn(args != null && args.Contains("pets") ? PetKinds.All.Where(k => k.Made).Select(k => k.Name) : MonsterKinds.All.Select(k => k.Name))); }
+		[ConsoleCommand(name: "CIMonsterStatues", docs: "Dev, editor (island 'Monster Meadow' open, e.g. after CIRecipe monster_meadow; pets = the raft's animals, after CIRecipe pet_meadow; deep = the ten big sea monsters, after CIRecipe monster_deep): every monster placed there shows its model with its colours, not the stand-in shape, and the object list's tiles have their pictures; a picture of each: shot_statue_<name>.png")]
+		public static void MonsterStatuesCommand(string[] args) { StartTest(MonsterStatuesOn(args != null && args.Contains("pets") ? PetKinds.All.Where(k => k.Made).Select(k => k.Name) : MonsterKinds.All.Where(k => (k.Deep != null) == (args != null && args.Contains("deep"))).Select(k => k.Name))); }
 
 		static IEnumerator MonsterStatuesOn(IEnumerable<string> names)
 		{
@@ -217,7 +217,7 @@ namespace DynamicIslands
 			// each attack: on a player who stands still, then on one who steps aside when it can be seen where it goes
 			foreach (MonsterAttack a in k.Attacks)
 			{
-				if (a.Reach == MonsterReach.None || a.Boss && !boss) continue;
+				if (a.Reach == MonsterReach.None || a.Boss && !boss && a.Deep == null) continue;
 				bool? hit = null; float damage = 0f; yield return MonsterTrial(me, b, a, false, pics, (x, d) => { hit = x; damage = d; });
 				if (b == null || b.Dead) { MonsterCheck(false, n + ": gone in the middle"); yield break; }
 				float want = MonsterFx.DamageOf(b, a); MonsterCheck(hit == true && Mathf.Abs(damage - want) < 0.6f, n + " attack " + a.Act + " (" + a.Reach + "): " + (hit == true ? "hits a player who stands still for " + damage.ToString("F0") : "MISSED a player who stands still") + " (wanted " + want.ToString("F0") + ")");
@@ -267,7 +267,7 @@ namespace DynamicIslands
 			// death and loot
 			host.DamageEntity(b.Ai.networkEntity, b.transform, 5000f, b.Middle, Vector3.up, EntityType.Player); yield return new WaitForSeconds(2.6f);
 			MonsterCheck(b != null && b.Dead && b.Machine.currentState == b.Machine.deadState, n + ": dead");
-			if (b == null) yield break; if (pics) yield return MonsterPicture(b, "dead");
+			if (b == null) yield break; if (pics) yield return MonsterPicture(b, "dead"); if (k.Deep != null) { DeepLeft(b); yield break; }
 			PickupChanneling take = b.Ai.pickupItemChanneling; var box = take != null ? HarmonyLib.Traverse.Create(take).Field("pickupCollider").GetValue<Collider>() : null;
 			MonsterCheck(box != null && box.enabled, n + ": its body can be taken from (" + (take != null && take.YieldHandler != null ? string.Join(", ", take.YieldHandler.Yield.Where(c => c != null && c.item != null).Select(c => c.amount + " " + c.item.UniqueName).ToArray()) : "no loot") + ")");
 			MonsterCheck(take != null && take.YieldHandler != null && MonsterLootRight(b, take), n + ": on it " + MonsterLootText(MonsterGear.LootOf(k, b.Ai.ObjectIndex, b.IsBoss)));
@@ -347,26 +347,26 @@ namespace DynamicIslands
 			if (monsterTurned != 0f) brain.Point(Quaternion.AngleAxis(monsterTurned, Vector3.up) * Vector3.ProjectOnPlane(me.FeetPosition - its, Vector3.up));
 			if (monsterFilm != null) yield return monsterFilm(b);
 			if (!brain.Force(a.Act)) { done(false, 0f); yield break; }
-			bool back = a.Reach == MonsterReach.Arc || a.Reach == MonsterReach.Ball || a.Reach == MonsterReach.Spot, jumped = false; float upMost = 0f; Vector3 aside = Vector3.zero, stood = me.FeetPosition; if (back) aim = 0.25f; // (a third of a second to see it begin)
+			bool back = a.Reach == MonsterReach.Arc || a.Reach == MonsterReach.Ball || a.Reach == MonsterReach.Spot, jumped = false; DeepAway? away = a.Away; if (away.HasValue) back = away.Value == DeepAway.Back; Vector3 updown = Vector3.zero; float upMost = 0f; Vector3 aside = Vector3.zero, stood = me.FeetPosition; if (back || away == DeepAway.Up && a.Reach != MonsterReach.Dash) aim = 0.25f; if (away == DeepAway.Up) { RaycastHit under; updown = me.FeetPosition.y > -5f && Physics.Raycast(me.FeetPosition, Vector3.down, out under, 60f, 1 << IslandSpawner.TerrainLayer) && under.distance > 4.5f ? Vector3.down : Vector3.up; } float last = how.Hits[how.Hits.Length - 1]; // (a third of a second to see it begin)
 			Vector3 line = Vector3.ProjectOnPlane(stood - its, Vector3.up).normalized; monsterHeld = false; bool told = !dodge || a.Reach != MonsterReach.Dash;
 			while ((Time.time - t0) * b.Slow < end)
 			{
 				yield return null; if (b == null || b.Dead) break; float t = (Time.time - t0) * b.Slow;
 				if (!told && (b.Landed != landed || t > a.GoTo))
 				{
-					told = true; Vector3 went = Vector3.ProjectOnPlane(me.FeetPosition - stood, Vector3.up); float along = Vector3.Dot(went, line), off = (went - line * along).magnitude, free = (MonsterWet(b) ? 3f : 5f) * Mathf.Max(0f, t - aim - 0.12f) / b.Slow; monsterHeld = off < free * 0.6f;
+					told = true; Vector3 went = Vector3.ProjectOnPlane(me.FeetPosition - stood, Vector3.up); float along = Vector3.Dot(went, line), off = Mathf.Max((went - line * along).magnitude, updown == Vector3.zero ? 0f : Mathf.Abs(me.FeetPosition.y - stood.y)), free = (MonsterWet(b) ? 3f : 5f) * Mathf.Max(0f, t - aim - 0.12f) / b.Slow; monsterHeld = off < free * 0.6f;
 					Log("  dodged " + off.ToString("F1") + " m aside and " + along.ToString("F1") + " m along its line, of " + free.ToString("F1") + " m; it left its own line by " + Vector3.Cross(line, Vector3.ProjectOnPlane(b.transform.position - its, Vector3.up)).magnitude.ToString("F1") + " m" + (b.Landed != landed ? ", HIT" : "") + (monsterHeld ? " (something held the player up: doesn't count)" : ""));
 				}
 				upMost = Mathf.Max(upMost, me.FeetPosition.y - stood.y);
 				if (b.Landed == landed) KeepAlive(me); else if (damage == 0f) { if (jumped) Log("  jumped: " + upMost.ToString("F2") + " m at most, " + (me.FeetPosition.y - stood.y).ToString("F2") + " m up when it hit"); damage = MonsterFx.LastDamage; if (dodge) Log("  " + MonsterFx.LastFrom + " hit at " + t.ToString("F2") + " s of the attack, " + Vector3.ProjectOnPlane(me.FeetPosition - stood, Vector3.up).magnitude.ToString("F1") + " m from where it stood; " + d0.ToString("F1") + " m from the monster at first, " + (me.FeetPosition - b.transform.position).magnitude.ToString("F1") + " m now, which moved " + (b.transform.position - its).magnitude.ToString("F1") + " m"); }
 				// (a player's own running pace; a jump for the wave)
-				if (dodge && a.Reach == MonsterReach.Ring) { if (!jumped && t > hit + 0.02f) { jumped = true; me.PersonController.SetExternalVelocity(Vector3.up * me.PersonController.jumpSpeed, 0.1f); } }
-				else if (dodge && t > aim + 0.12f && t < hit + 1.3f)
+				if (dodge && a.Reach == MonsterReach.Ring && a.Deep == null) { if (!jumped && t > hit + 0.02f) { jumped = true; me.PersonController.SetExternalVelocity(Vector3.up * me.PersonController.jumpSpeed, 0.1f); } }
+				else if (dodge && t > aim + 0.12f && t < Mathf.Max(hit + 1.3f, last + 0.5f))
 				{
 					CharacterController c = me.PersonController.controller;
 					// (straight to the side with the freer way, as somebody would run: not round it in a circle)
 					Vector3 off = Vector3.ProjectOnPlane(me.FeetPosition - b.transform.position, Vector3.up).normalized; if (aside == Vector3.zero) { aside = Vector3.Cross(Vector3.up, off); Vector3 chest = me.FeetPosition + Vector3.up * 0.9f; RaycastHit w1, w2; int inWay = (int)LayerMasks.MASK_Obstruction | (1 << IslandSpawner.TerrainLayer); float free1 = Physics.SphereCast(chest, 0.3f, aside, out w1, 5f, inWay) ? w1.distance : 5f, free2 = Physics.SphereCast(chest, 0.3f, -aside, out w2, 5f, inWay) ? w2.distance : 5f; if (monsterTurned != 0f ? monsterTurned < 0f : free2 > free1) aside = -aside; }
-					Vector3 side = back ? off : aside;
+					Vector3 side = updown != Vector3.zero ? updown : back ? off : aside;
 					if (c != null && c.enabled) c.Move(side * (MonsterWet(b) ? 3f : 5f) * Time.deltaTime); else me.transform.position += side * (MonsterWet(b) ? 3f : 5f) * Time.deltaTime;
 				}
 				if (pics && !shot1 && t > hit * 0.72f) { shot1 = true; yield return MonsterPicture(b, "act" + a.Act + "_windup", 62f, 2.6f); }

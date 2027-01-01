@@ -27,7 +27,7 @@ namespace DynamicIslands.Editor
 		MonsterBody body; MonsterKind kind; AI_Movement move; Vector3 goal, dash, velocity, from, stuckAt, landing; float[] readyAt; float nextAttack, nextLook, lookedAt, wakeUntil, restUntil, lostSince = -1f, stuckSince, angryUntil, farSince = -1f, ignoreUntil, nextPath, calmSince, side = 1f;
 		bool begun, haveGoal, aimed, wasLanding; CreatureSpawnPoint spot; IslandWorldState.Entry entry; bool boss; float nextBoss;
 
-		float Speed { get { return CreatureSpawner.SpeedOf(move) * Mathf.Lerp(1f, body.Scale, 0.35f); } }
+		float Speed { get { return CreatureSpawner.SpeedOf(move) * Mathf.Lerp(1f, body.Scale, 0.35f) * (kind.Deep != null && Raging ? 1.12f : 1f); } }
 		Vector3 At { get { return body.transform.position; } }
 		float Reach { get { return body.Scale; } }
 
@@ -69,6 +69,7 @@ namespace DynamicIslands.Editor
 			if (OnlyAct == 99 && (kind.Water || kind.Ghostly) && Now != Doing.Attacks) { Stop(); stuckSince = Time.time; if (Target == null) Target = Players.All.Where(p => p != null).OrderBy(p => Dist(p)).FirstOrDefault(); if (Target != null) Face(Target.FeetPosition - At, dt); return; }
 			if (kind.Stages > 1 && StageTurn()) return;
 			if (Now != Doing.Attacks) { Look(); if (Froze()) { Stop(); stuckAt = At; stuckSince = Time.time; farSince = -1f; return; } } // (standing still because it is looked at isn't being stuck)
+			if (kind.Deep != null) { DeepState(dt); return; }
 			switch (Now)
 			{
 				case Doing.Sleeps: Stop(); break;
@@ -157,7 +158,7 @@ namespace DynamicIslands.Editor
 		public void OnHurt(Vector3 at)
 		{
 			if (!begun) Begin();
-			angryUntil = Time.time + 5f; calmSince = Time.time;
+			angryUntil = Time.time + 5f; calmSince = Time.time; if (kind.Deep != null) DeepHurt();
 			if (body.Frozen) MonsterNet.SendState(body, MonsterNet.Thawed);
 			// (hit while it winds itself round somebody: it lets go)
 			if (Now == Doing.Attacks && act != null && act.Reach == MonsterReach.Coil && (Time.time - began) * body.Slow > act.GoFrom) { LetGo(); return; }

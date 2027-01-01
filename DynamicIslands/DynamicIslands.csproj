@@ -45,6 +45,13 @@
     <Compile Include="MonsterMovesBeasts.cs" />
     <Compile Include="MonsterMovesSea.cs" />
     <Compile Include="MonsterMovesSerpent.cs" />
+    <Compile Include="MonsterMovesDeep.cs" />
+    <Compile Include="MonsterMovesDeepFish.cs" />
+    <Compile Include="MonsterMovesDeepMore.cs" />
+    <Compile Include="MonsterMovesDeepRest.cs" />
+    <Compile Include="MonsterKindsDeep.cs" />
+    <Compile Include="MonsterBrainDeep.cs" />
+    <Compile Include="MonsterFxDeep.cs" />
     <Compile Include="MonsterMovesGhost.cs" />
     <Compile Include="MonsterGhosts.cs" />
     <Compile Include="DevTestsHaunt.cs" />
@@ -54,6 +61,8 @@
     <Compile Include="QuietThings.cs" />
     <Compile Include="DeepSpecs.cs" />
     <Compile Include="DeepGear.cs" />
+    <Compile Include="DeepHeads.cs" />
+    <Compile Include="DevTestsDeepThings.cs" />
     <Compile Include="DeepDecor.cs" />
     <Compile Include="DeepMeat.cs" />
     <Compile Include="MonsterLooks.cs" />
@@ -63,6 +72,7 @@
     <Compile Include="MonsterFx.cs" />
     <Compile Include="DevTestsMonsters.cs" />
     <Compile Include="DevTestsMonsters2.cs" />
+    <Compile Include="DevTestsDeepMonsters.cs" />
     <Compile Include="DevTestsPets.cs" />
     <Compile Include="DevTestsPetNames.cs" />
     <Compile Include="DevTestsPetsMore.cs" />

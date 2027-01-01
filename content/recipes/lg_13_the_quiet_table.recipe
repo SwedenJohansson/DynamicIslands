@@ -2501,6 +2501,17 @@ place Creature_StoneGiant lostrook at -14 79 ground yaw=180
 prop lostrook creature.count=1
 place Creature_GiantCrab southcrab at 4 -104 ground yaw=0
 prop southcrab creature.count=1
+# (one of the ten big sea monsters, 2027-01-01: optional, off every way; what it guards lies under it, two buoys mark its water)
+place Creature_Mosasaur deepone at -112 -84 h=-10.5 yaw=53
+prop deepone creature.count=1
+prop deepone creature.health=1
+prop deepone creature.damage=1
+place BoatStranded deepwreck at -115.4 -82.8 ground yaw=130 sit
+place Loot_Chest deepbox at -110.3 -84.6 ground yaw=170 sit
+loot deepbox TitaniumIngot*8;CircuitBoard*4;Battery_Advanced*2;HealingSalve_Good*3;TradeToken*8
+prop deepbox loot.refill=0
+place Reef_Buoy deepbuoy at -87.2 -85.4 h=-0.35 scale=1.2
+place Reef_Buoy deepbuoy at -106.4 -59.8 h=-0.35 scale=1.2
 prop ray13 creature.health=1.4
 prop ray13 creature.damage=1.2
 prop ferryfish creature.health=1.4

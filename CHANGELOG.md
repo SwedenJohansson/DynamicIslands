@@ -10,6 +10,12 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **Ten giants of the deep sea** (players and island makers): sawfish, hammerhead, nautilus, thunder ray, whorl shark, plesiosaur, spider crab, armoured fish, colossal squid and mosasaur, four to nine
+  metres long, from medium to very hard. They live in the deep water round islands and guard what lies under them; nobody has to fight them. Every attack shows itself before it comes, below half their
+  health the hard ones get quicker and the very hard ones do something new. In the editor they are under Sea creatures ([guide, monsters](docs/GUIDE.md)).
+- **Gear from the deep** (players): ten big monsters of the deep sea each leave their own pair of flippers or oxygen tank, better than Raft's, each in a style of its own and with something extra: ink that
+  hides you, a push like a jet, a light, harder hits in the water... They wear out by swimming, as Raft's do. Each also leaves its head, to stand on a table or hang on Raft's trophy boards, two to four steaks for the grill and, the first time for sure, a
+  decoration for your raft. It all comes up in a net that floats until somebody has taken it ([guide 5.1](docs/GUIDE.md#gear-from-the-deep)).
 - **Fixed: a boss that healed when left alone healed only for the host** (players): a friend who had joined your world still saw it with little health left, and saw it fall before it did for you.
 - **Hints in the editor's text boxes stay in their box** (island makers): a long grey hint, as in the quest editor's steps, wrapped and lay over the rows above and below. It is one line now, a little smaller
   when it has to be, and ends in "…" when it still doesn't fit; the whole text is in the hover hint.

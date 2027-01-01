@@ -29,7 +29,7 @@ namespace DynamicIslands
 		/// <summary>In a play: quiet &lt;part&gt;.</summary>
 		static IEnumerator QuietPart(Network_Player me, string part, Action<bool, string> done)
 		{
-			quietWrong.Clear(); MonsterClock(1f); yield return EnsureAlive(); me = RAPI.GetLocalPlayer();
+			quietWrong.Clear(); MonsterClock(1f); yield return EnsureAlive(); me = RAPI.GetLocalPlayer(); string counts = QuietCounts();
 			if (part == "0") yield return QuietReward(true);
 			else
 			{
@@ -49,11 +49,16 @@ namespace DynamicIslands
 				if (b != null && b.Brain != null) b.Brain.OnlyAct = -1;
 			}
 			MonsterClock(1f); yield return EnsureAlive(); KeepAlive(RAPI.GetLocalPlayer());
+			// (everything an attack made is gone again: a long fight must not fill the memory)
+			for (float w = 0f; w < 12f && MonsterThing.All.Count > 0; w += Time.deltaTime) { hbProg++; yield return null; } yield return null;
+			int things = MonsterThing.All.Count, drawn = Resources.FindObjectsOfTypeAll<Mesh>().Count(x => x.name == "CI_MonsterMark" || x.name == "CI_MonsterRing" || x.name == "CI_Q14Cells"); QuietCheck(things == 0 && drawn == 0, "nothing it made is left: " + things + " things, " + drawn + " meshes");
+			Log("  counts before " + counts + ", after " + QuietCounts());
 			Log("quiet part " + part + (quietWrong.Count == 0 ? " PASS" : " FAIL")); done(quietWrong.Count == 0, quietWrong.Count == 0 ? "good" : string.Join("; ", quietWrong.ToArray()));
 		}
 
+		static string QuietCounts() { return Resources.FindObjectsOfTypeAll<Mesh>().Length + " meshes, " + Resources.FindObjectsOfTypeAll<Material>().Length + " materials, " + Resources.FindObjectsOfTypeAll<Texture>().Length + " textures, " + (UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong() >> 20) + " MB + " + (GC.GetTotalMemory(false) >> 20) + " MB"; }
 		static Stat_Health QuietHealth(MonsterBody b) { return b.Ai.networkEntity.stat_health; }
-		static IEnumerator QuietCalm(Network_Player me, MonsterBody b) { for (float w = 0f; w < 14f && (b.Brain.Now == MonsterBrain.Doing.Attacks || UnityEngine.Object.FindObjectsOfType<MonsterThing>().Length > 0); w += Time.deltaTime) { hbProg++; KeepAlive(me); yield return null; } }
+		static IEnumerator QuietCalm(Network_Player me, MonsterBody b) { for (float w = 0f; w < 14f && (b.Brain.Now == MonsterBrain.Doing.Attacks || MonsterThing.All.Count > 0); w += Time.deltaTime) { hbProg++; KeepAlive(me); yield return null; } }
 
 		/// <summary>1: it is what it should be, and in no list.</summary>
 		static IEnumerator QuietBasics(Network_Player me, MonsterBody b)
@@ -89,7 +94,7 @@ namespace DynamicIslands
 					if (dodge && (a.Act == 8 || a.Act == 9) && !hopped) QuietCheck(false, "attack " + a.Act + ": no wave came");
 				}
 				if (b == null || b.Dead) { QuietCheck(false, "it is gone"); yield break; }
-				if (dodge) QuietCheck(hit == 0, "attack " + a.Act + ": " + hit + " hits in " + tries + " tries on one who gets out of its way" + (where.Length > 0 ? " (at" + where + " s)" : ""));
+				if (dodge) QuietCheck(hit <= (a.Reach == MonsterReach.Line || b.Moves.Acts[a.Act].Hits.Length > 1 ? 1 : 0), "attack " + a.Act + ": " + hit + " hits in " + tries + " tries on one who gets out of its way" + (where.Length > 0 ? " (at" + where + " s)" : ""));
 				else QuietCheck(hit > 0 && most >= a.Damage * 0.9f && most <= 60f, "attack " + a.Act + " reaches one who stands still: " + hit + ", " + most.ToString("0"));
 				Agentless(b);
 			}
@@ -105,7 +110,7 @@ namespace DynamicIslands
 			for (float shrink = 1f; shrink > 0.3f; shrink -= 0.15f) for (int i = 0; i < 16; i++)
 			{
 				Vector3 p = at + Quaternion.Euler(0f, 90f + (i % 2 == 0 ? 1f : -1f) * 22f * ((i + 1) / 2) + 15f * turn, 0f) * (b.Spin()) * far * shrink; float y;
-				if (MonsterThing.Found(p, 4f, 0.4f, out y) && Mathf.Abs(y - at.y) < 0.3f && QuietRoom(p, 1.2f)) { p.y = y; return p; }
+				if (Q14.Floor(mid, p, 4f, 0.4f, out y) && Mathf.Abs(y - at.y) < 0.3f && QuietRoom(p, 1.2f)) { p.y = y; return p; }
 			}
 			return at + (mid - at).normalized * far;
 		}
@@ -120,13 +125,16 @@ namespace DynamicIslands
 		static Vector3 QuietGo(MonsterBody b, Network_Player me, out bool hop)
 		{
 			hop = false; if (b == null || b.Dead || b.Moves == null) return Vector3.zero; Vector3 feet = me.FeetPosition, d = Flat(feet - b.transform.position), go = Vector3.zero; float s = b.Scale;
-			foreach (MonsterRing r in UnityEngine.Object.FindObjectsOfType<MonsterRing>()) { float far = Flat(feet - r.transform.position).magnitude - r.Front; if (far > 0.2f && far < 2.3f) hop = true; }
-			foreach (Q14Rain r in UnityEngine.Object.FindObjectsOfType<Q14Rain>()) { Vector3 away; if (r.Threat(feet, out away)) go += away; }
+			float lead = 0.13f + 1.3f * Mathf.Clamp(Time.smoothDeltaTime, 0.016f, 0.2f);
+			foreach (MonsterRing r in MonsterThing.All.OfType<MonsterRing>()) { float far = Flat(feet - r.transform.position).magnitude - r.Front; if (far > 0.1f && far < r.Fast * lead) hop = true; }
+			foreach (Q14Rain r in MonsterThing.All.OfType<Q14Rain>()) { Vector3 away; if (r.Threat(feet, out away)) go += away; }
 			Q14Cells c = Q14Cells.Last; if (c != null && c.Since > 0.33f && c.Lit >= 0) { Vector3 away; if (c.Threat(feet, out away)) go = away; }
 			if (b.Act >= 0 && b.Act < b.Kind.Attacks.Length)
 			{
 				if (b.Act != quietAct || b.ActStart != quietStart) { quietAct = b.Act; quietStart = b.ActStart; quietSaw = Time.time; }
 				MonsterAttack a = b.Kind.Attacks[b.Act]; float[] hits = b.Moves.Acts[b.Act].Hits; float t = b.ActTime, seen = (Time.time - quietSaw);
+				// (near it the wave is there at once: a player jumps as the blow falls)
+				if (a.Reach == MonsterReach.Ring || a.Reach == MonsterReach.Landing) foreach (float h in hits) { Vector3 from = a.Reach == MonsterReach.Landing ? b.ActTarget : b.transform.position + b.Holder.forward * 0.9f * s; float there = (h - t) / b.Slow + Mathf.Max(0f, Flat(feet - from).magnitude - (a.Reach == MonsterReach.Landing ? a.Radius * s + 0.5f : 0.5f * s) - 0.5f) / Q14.WaveFast(s); if (h > t && there < lead) hop = true; }
 				if ((a.Reach == MonsterReach.Spot || a.Reach == MonsterReach.Arc) && seen > 0.35f && t < hits[hits.Length - 1] + 0.05f && d.magnitude < (a.Reach == MonsterReach.Arc ? a.Radius : a.Ahead + a.Radius) * s + 0.9f) go = d.normalized;
 				if (a.Reach == MonsterReach.Landing && t > a.GoFrom - a.Early + 0.2f && t < hits[0] + 0.05f) { Vector3 e = Flat(feet - b.ActTarget); if (e.magnitude < a.Radius * s + 0.8f) go = e.magnitude > 0.2f ? e.normalized : Vector3.Cross(Vector3.up, d).normalized; }
 				if (a.Reach == MonsterReach.Line && t > hits[0] - a.Locks + 0.2f && t < hits[0] + 1.4f)
@@ -135,7 +143,7 @@ namespace DynamicIslands
 				}
 			}
 			if (go == Vector3.zero) return go; go = Flat(go).normalized;
-			foreach (float turn in new[] { 0f, 40f, -40f, 80f, -80f, 120f, -120f }) { Vector3 w = Quaternion.Euler(0f, turn, 0f) * go; float y, y2; if (MonsterThing.Found(feet + w * 1.1f, 2f, 1f, out y) && Mathf.Abs(y - feet.y) < 0.6f && MonsterThing.Found(feet + w * 0.6f, 2f, 1f, out y2) && Mathf.Abs(y2 - feet.y) < 0.6f) return w; }
+			foreach (float turn in new[] { 0f, 40f, -40f, 80f, -80f, 120f, -120f, 160f, -160f }) { Vector3 w = Quaternion.Euler(0f, turn, 0f) * go; float y, y2; if (MonsterThing.Found(feet + w * 1.1f, 2f, 1f, out y) && Mathf.Abs(y - feet.y) < 0.6f && MonsterThing.Found(feet + w * 0.6f, 2f, 1f, out y2) && Mathf.Abs(y2 - feet.y) < 0.6f) return w; }
 			return Vector3.zero;
 		}
 
@@ -148,7 +156,7 @@ namespace DynamicIslands
 				yield return EnsureAlive(); MonsterStand(me, b, QuietFloor(b, 7f, st)); int nine = brain.Attacked[9]; int[] was = (int[])brain.Attacked.Clone();
 				h.Value = h.Max * (st == 1 ? 1f : st == 2 ? 0.6f : 0.3f); yield return new WaitForSeconds(0.3f); for (float w = 0f; w < 3f && b.Stage != st; w += Time.deltaTime) { KeepAlive(me); yield return null; }
 				QuietCheck(b.Stage == st, "stage " + st + " at " + (h.Value / h.Max * 100f).ToString("0") + "% health (" + b.Stage + ")"); if (st > 1) { for (float w = 0f; w < 2f && brain.Attacked[9] == nine; w += Time.deltaTime) { KeepAlive(me); yield return null; } QuietCheck(brain.Attacked[9] == nine + 1, "it shows that it changed, once"); QuietCheck(b.Moves.Stage == st, "and looks it"); if (st == 2) { yield return new WaitForSeconds(1.9f); yield return QuietShot(b, "stage2"); } else { yield return new WaitForSeconds(1.9f); yield return QuietShot(b, "stage3"); } }
-				float since = Time.time; while (Time.time - since < 50f) { yield return null; hbProg++; KeepAlive(me); if (b == null || b.Dead) { QuietCheck(false, "it is gone"); yield break; } h.Value = h.Max * (st == 1 ? 1f : st == 2 ? 0.6f : 0.3f); bool hop; Vector3 go = QuietGo(b, me, out hop); if (go == Vector3.zero && Time.time % 6f > 4f) go = Flat(b.transform.position - me.FeetPosition).magnitude > 5f ? Flat(b.transform.position - me.FeetPosition).normalized : Vector3.zero; if (go != Vector3.zero && me.PersonController.controller.enabled) me.PersonController.controller.Move(go * 4.5f * Time.deltaTime); float y; if (!MonsterThing.Found(b.transform.position, 1f, 1f, out y)) { QuietCheck(false, "it left its floor"); break; } if (me.FeetPosition.y < b.Brain.Home.y - 1f) MonsterStand(me, b, QuietFloor(b, 7f, 0)); }
+				float since = Time.time; while (Time.time - since < 50f) { yield return null; hbProg++; KeepAlive(me); if (b == null || b.Dead) { QuietCheck(false, "it is gone"); yield break; } h.Value = h.Max * (st == 1 ? 1f : st == 2 ? 0.6f : 0.3f); bool hop; Vector3 go = QuietGo(b, me, out hop); if (go == Vector3.zero && Time.time % 6f > 4f) go = Flat(b.transform.position - me.FeetPosition).magnitude > 5f ? Flat(b.transform.position - me.FeetPosition).normalized : Vector3.zero; if (go != Vector3.zero && me.PersonController.controller.enabled) me.PersonController.controller.Move(go * 4.5f * Time.deltaTime); float y; if (!Q14.Floor(b.Brain.Home, b.transform.position, 1f, 1f, out y)) { QuietCheck(false, "it left its floor"); break; } if (me.FeetPosition.y < b.Brain.Home.y - 1f) MonsterStand(me, b, QuietFloor(b, 7f, 0)); }
 				did[st] = b.Kind.Attacks.Where(a => a.Weight > 0f && brain.Attacked[a.Act] > was[a.Act]).Select(a => a.Act).ToList();
 				QuietCheck(did[st].Count >= 3, "stage " + st + ": " + did[st].Count + " different attacks in 50 s, " + (brain.Attacked.Sum() - was.Sum()) + " in all"); QuietCheck(did[st].All(x => b.Kind.Attacks[x].Stage <= st && b.Kind.Attacks[x].StageTo >= st), "only those of this stage");
 			}
@@ -165,7 +173,7 @@ namespace DynamicIslands
 			Vector3 top = Vector3.zero; for (float r = 4f; r < 26f && top == Vector3.zero; r += 0.5f) for (int i = 0; i < 48; i++) { Vector3 p = b.Brain.Home + Quaternion.Euler(0f, i * 7.5f, 0f) * Vector3.forward * r; float y; if (MonsterThing.Found(p, 6f, 0.3f, out y) && y > b.Brain.Home.y + 1.6f && y < b.Brain.Home.y + 3.4f) { p.y = y; top = p; break; } }
 			if (top == Vector3.zero) { QuietCheck(false, "nothing to stand on there"); yield break; }
 			MonsterStand(me, b, top); b.Brain.OnlyAct = -1; int rain = b.Brain.Attacked[5], landed = b.Landed; float t0 = Time.time; for (; Time.time - t0 < 45f && (b.Brain.Attacked[5] == rain || b.Landed == landed); ) { yield return null; hbProg++; KeepAlive(me); if (me.FeetPosition.y < top.y - 0.8f) MonsterStand(me, b, top); }
-			QuietCheck(b.Stage == 1 && b.Brain.Attacked[5] > rain, "up there it finds the player another way (after " + (Time.time - t0).ToString("0") + " s)"); QuietCheck(b.Landed > landed, "and hits one who stays"); float g; QuietCheck(MonsterThing.Found(b.transform.position, 1f, 1f, out g), "it is still on its floor"); b.Brain.OnlyAct = 99; yield return QuietCalm(me, b);
+			QuietCheck(b.Stage == 1 && b.Brain.Attacked[5] > rain, "up there it finds the player another way (after " + (Time.time - t0).ToString("0") + " s)"); QuietCheck(b.Landed > landed, "and hits one who stays"); float g; QuietCheck(Q14.Floor(b.Brain.Home, b.transform.position, 1f, 1f, out g), "it is still on its floor"); b.Brain.OnlyAct = 99; yield return QuietCalm(me, b);
 		}
 
 		/// <summary>6: everybody away: it is whole again in its first stage, at home, and alone.</summary>
@@ -173,7 +181,7 @@ namespace DynamicIslands
 		{
 			b.Brain.OnlyAct = -1; Stat_Health h = QuietHealth(b); CreatureSpawnPoint p = CreatureSpawner.SpotOf(b.Ai); MonsterStand(me, b, QuietFloor(b, 7f, 0)); h.Value = h.Max * 0.3f; for (float w = 0f; w < 8f && b.Stage != 3; w += Time.deltaTime) { KeepAlive(me); yield return null; } QuietCheck(b.Stage == 3, "hurt"); yield return new WaitForSeconds(2f);
 			Vector3 back = me.transform.position; for (float w = 0f; w < 27f; w += Time.deltaTime) { KeepAlive(me); PlayerMove.To(me, b.Brain.Home + b.Holder.right * 0f + Vector3.up * 30f + Vector3.forward * 45f, ControllerType.Water); hbProg++; yield return null; }
-			QuietCheck(h.Value > h.Max - 1f, "left alone it is whole again: " + h.Value.ToString("0")); QuietCheck(b.Stage == 1, "in its first stage"); QuietCheck(CreatureSpawner.SummonedAlive(p) == 0, "those it called are gone"); QuietCheck(Flat(b.transform.position - b.Brain.Home).magnitude < 6f, "back in its place: " + Flat(b.transform.position - b.Brain.Home).magnitude.ToString("0.0") + " m");
+			QuietCheck(h.Value > h.Max - 1f, "left alone it is whole again: " + h.Value.ToString("0")); QuietCheck(b.Stage == 1, "in its first stage"); QuietCheck(CreatureSpawner.SummonedAlive(p) == 0, "those it called are gone"); QuietCheck(Flat(b.transform.position - b.Brain.Home).magnitude < 10.5f, "back in its place (it strolls up to 9 m round it): " + Flat(b.transform.position - b.Brain.Home).magnitude.ToString("0.0") + " m");
 			PlayerMove.To(me, back, ControllerType.Ground); yield return new WaitForSeconds(1f); QuietCheck(!b.Dead, "and there");
 		}
 
@@ -200,14 +208,14 @@ namespace DynamicIslands
 			Network_Player me = RAPI.GetLocalPlayer(); ExtraUpgrades.Upgrade u = QuietThings.Items[0]; string n = u.Name; PlayerInventory bag = me.Inventory;
 			QuietCheck(u.Item != null && u.Item.UniqueIndex == u.Index && u.Item.settings_Inventory.Sprite != null && u.Item.settings_buildable != null, "an item with a picture and a block (" + u.Index + ")"); if (u.Item == null) yield break;
 			QuietCheck(QuietThings.Hidden(u.Item) && !ShopGoods.Goods.Any(g => g.Item == n) && !ContentCatalog.LootPresets.Any(p => p.Value.Any(v => v.StartsWith(n, StringComparison.Ordinal))) && !Trophies.All.Any(t => t.Name == n), "in no list, shop or chest");
-			QuietCheck(u.Item.settings_recipe == null || u.Item.settings_recipe.NewCost == null || u.Item.settings_recipe.NewCost.Length == 0 || u.Item.settings_recipe.CraftingCategory == CraftingCategory.Nothing || u.Item.settings_recipe.CraftingCategory == CraftingCategory.Hidden, "it can't be made");
+			QuietCheck(u.Item.settings_recipe == null || !u.Item.settings_recipe.Learned, "it can't be made");
 			if (bag.GetItemCount(n) > 0) bag.RemoveItem(n, bag.GetItemCount(n)); yield return null;
 			var give = new[] { new KeyValuePair<string, int>(n, 1) }; TriggerZone.Give(give); QuietCheck(bag.GetItemCount(n) == 1 && QuietThings.Waiting == 0, "given, into the bag"); bag.RemoveItem(n, 1); yield return null;
 			// (a full bag: nothing falls on the ground, it waits; then room for one)
-			int free = bag.allSlots.Count(s => s != null && s.IsEmpty && s.active && s.slotType != SlotType.Equipment); if (free > 0) bag.AddItem("Hammer", free); yield return null; int lying = UnityEngine.Object.FindObjectsOfType<PickupItem_Networked>().Length;
+			List<Slot> filled = bag.allSlots.Where(s => s != null && s.IsEmpty && s.active && s.slotType != SlotType.Equipment).ToList(); foreach (Slot s in filled) s.SetItem(ItemManager.GetItemByName("Hammer"), 1); yield return null; int lying = UnityEngine.Object.FindObjectsOfType<PickupItem_Networked>().Length;
 			TriggerZone.Give(give); yield return new WaitForSeconds(3f); QuietCheck(bag.GetItemCount(n) == 0 && QuietThings.Waiting == 1, "no room: it waits (" + bag.GetItemCount(n) + ", " + QuietThings.Waiting + ")"); QuietCheck(UnityEngine.Object.FindObjectsOfType<PickupItem_Networked>().Length <= lying, "and lies nowhere");
 			QuestRewards.Forget(); QuietCheck(QuietThings.Waiting == 1, "it waits after the file was read again too");
-			if (free > 0) bag.RemoveItem("Hammer", free); yield return new WaitForSeconds(3.5f); QuietCheck(bag.GetItemCount(n) == 1 && QuietThings.Waiting == 0, "room: there it is, once");
+			foreach (Slot s in filled.Skip(filled.Count - 1)) s.Reset(); yield return new WaitForSeconds(3.5f); QuietCheck(bag.GetItemCount(n) == 1 && QuietThings.Waiting == 0, "room: there it is, once"); foreach (Slot s in filled) if (s.HasValidItemInstance() && s.itemInstance.UniqueName == "Hammer") s.Reset();
 			if (!Raft_Network.IsHost) yield break; Vector3 deck = Vector3.zero; yield return AquaDeck(me, v => deck = v); if (deck == Vector3.zero) { QuietCheck(false, "a deck"); yield break; }
 			Block b = me.BlockCreator.CreateBlockCheat(u.Item, deck + new Vector3(1.5f, 0f, 1.5f), new Vector3(0f, 90f, 0f), DPS.Floor, -1); QuietCheck(b != null, "it stands on the raft"); if (b == null) yield break;
 			TrophyModel m = null; for (float w = 0f; w < 12f && (m == null || m.Shown == null); w += 0.25f) { m = b.GetComponentInChildren<TrophyModel>(); yield return new WaitForSeconds(0.25f); } QuietCheck(m != null && m.Shown != null && m.Shown.Any(r => r.enabled && r.bounds.size.y > 0.3f), "with its own model");

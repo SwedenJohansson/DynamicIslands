@@ -2748,6 +2748,17 @@ prop bullbox note.title=Under the Ice Horns
 prop bullbox loot.refill=0
 place Note_Sign bullsign at 20 -88 ground yaw=90 sit
 note bullsign Yesterday's Bull | He was here before the harbour was. He has walked the same round on the same day so many times that he has worn a road in it.\n\nWhen he STAMPS, the ice comes up in a LINE. Step to the side of it, not back.\n\nHe has nothing against you. He would only like it to be tomorrow. - Harbour Office
+# (one of the ten big sea monsters, 2027-01-01: optional, off every way; what it guards lies under it, two buoys mark its water)
+place Creature_Plesiosaur deepone at -120 128 h=-9 yaw=137
+prop deepone creature.count=1
+prop deepone creature.health=1
+prop deepone creature.damage=1
+place BoatMini deepwreck at -119.2 131.5 ground yaw=200 sit
+place Loot_Chest deepbox at -120.4 126.2 ground yaw=240 sit
+loot deepbox TitaniumIngot*4;CircuitBoard*2;HealingSalve_Good*2;TradeToken*4
+prop deepbox loot.refill=0
+place Reef_Buoy deepbuoy at -118.7 103.2 h=-0.35 scale=1.2
+place Reef_Buoy deepbuoy at -95.3 125.1 h=-0.35 scale=1.2
 # --- end monsters ---
 # --- the golden key (dice.py) ---
 push at -76.0 -72.0 ground yaw=24

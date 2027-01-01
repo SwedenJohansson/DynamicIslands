@@ -1,0 +1,63 @@
+# quiet: saved and loaded in the middle of it, then to its end, and what comes after
+island Somewhere to Stay
+offset -15.7868 -5.9409
+expect hidden black pawns
+use the near clock
+expect message not this one
+skipstep 0
+skipstep 1
+skipstep 2
+skipstep 3
+skipstep 4
+skipstep 5
+skipstep 6
+skipstep 7
+skipstep 8
+skipstep 9
+skipstep 10
+at -44 -12
+zone the west beach
+wait 24
+walk -52.2 -15
+walk -70.4 -17.2
+walk -76 -18
+wait 5
+expect step 1 quest=5
+expect shown black pawns
+kill Straw man
+wait 18
+expect shown black pieces
+kill Warhorse
+kill Dusk moth
+wait 20
+expect shown the Black King
+walk -79.5 -30.5
+use the near clock
+expect message HIS time
+wait 3
+expect hidden clock lamp w
+at -44 -12
+reload
+expect shown the Black King
+wait 4
+expect shown clock lamp w
+walk -52.2 -15
+walk -70.4 -17.2
+walk -76 -18
+quiet 1
+walk -91 -18
+walk -105 -6.5
+use the far clock
+expect message HIS time
+kill Black King
+wait 2
+expect shown the fallen king
+expect hidden clock lamp e
+expect hidden clock lamp w
+open The King's Box
+expect done quest=5
+expect item DI_KeepThree 1
+reload
+expect shown the fallen king
+expect animals Black King 0
+expect item DI_KeepThree 1

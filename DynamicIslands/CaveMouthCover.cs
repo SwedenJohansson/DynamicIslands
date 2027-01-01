@@ -533,6 +533,33 @@ namespace DynamicIslands.Editor
 			return ribbons;
 		}
 
+		/// <summary>Takes out of the cover (and its shadow ring, three points a face) every face that lies in a dug cave's passage: it is looked
+		/// at from the den's front only, and laid a slab of rock across another cave's mouth beside the den (Rootweave Caves' lower one,
+		/// 27-01-01). How many of the cover's faces went.</summary>
+		static int OffPassages(List<Vector3> verts, List<Vector3> norms, List<Vector2> uvs, List<int> tris, List<Vector3> shade, Func<Vector3, Vector3> world)
+		{
+			List<Bounds> near = DigTunnel.PassageBounds();
+			if (near.Count == 0) return 0;
+			Func<Vector3, bool> open = p => { foreach (Bounds o in near) if (o.Contains(p)) return DigTunnel.InPassage(p); return false; };
+			Func<Vector3, Vector3, Vector3, bool> across = (p, q, r) =>
+			{
+				if (open((p + q + r) / 3f) || open(p) || open(q) || open(r)) return true;
+				int n = Mathf.Min(12, Mathf.FloorToInt(Mathf.Max((q - p).magnitude, (r - q).magnitude, (p - r).magnitude) / 0.5f));
+				for (int i = 1; i < n; i++) { float t = i / (float)n; if (open(Vector3.Lerp(p, q, t)) || open(Vector3.Lerp(q, r, t)) || open(Vector3.Lerp(r, p, t))) return true; }
+				return false;
+			};
+			var keep = new List<int>(tris.Count); int gone = 0;
+			for (int f = 0; f + 2 < tris.Count; f += 3)
+			{
+				if (across(world(verts[tris[f]]), world(verts[tris[f + 1]]), world(verts[tris[f + 2]]))) { gone++; continue; }
+				keep.Add(tris[f]); keep.Add(tris[f + 1]); keep.Add(tris[f + 2]);
+			}
+			if (gone > 0) { tris.Clear(); tris.AddRange(keep); }
+			for (int f = shade.Count - 3; f >= 0; f -= 3)
+				if (across(world(shade[f]), world(shade[f + 1]), world(shade[f + 2]))) shade.RemoveRange(f, 3);
+			return gone;
+		}
+
 		/// <summary>
 		/// Lays the cover over a walled lone den's mouth, its wall already drawn as the hill (WallLikeHill). Laid anew when there is one.
 		/// Returns its faces, 0: nothing to cover.
@@ -1374,6 +1401,8 @@ namespace DynamicIslands.Editor
 						uvs.Add(CaveTool.SkinSideUv(side, skT.InverseTransformPoint(v.Key)) + off[side]);
 					}
 				}
+				int freed = OffPassages(verts, norms, uvs, tris, shade, v => plug.TransformPoint(Quaternion.Inverse(asHill) * v / big));
+				if (freed > 0) Debug.Log("[CUSTOM ISLANDS] Den's mouth: " + freed + " face(s) of the cover lay across a dug passage: left out");
 				if (tris.Count == 0) { done(0); yield break; }
 				var mesh = new Mesh { name = Name };
 				if (verts.Count > 65000) mesh.indexFormat = IndexFormat.UInt32;

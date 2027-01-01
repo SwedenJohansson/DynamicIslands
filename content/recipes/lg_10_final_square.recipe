@@ -6301,6 +6301,17 @@ place Creature_DuskMoth squaremoths at -20 31 ground yaw=0
 prop squaremoths creature.count=2
 place Creature_StoneGiant greyrook at -38 -92 ground yaw=20
 prop greyrook creature.count=1
+# (one of the ten big sea monsters, 2027-01-01: optional, off every way; what it guards lies under it, two buoys mark its water)
+place Creature_ColossalSquid deepone at 152 176 h=-11 yaw=221
+prop deepone creature.count=1
+prop deepone creature.health=1
+prop deepone creature.damage=1
+place BoatStranded deepwreck at 155.6 175.6 ground yaw=60 sit
+place Loot_Chest deepbox at 150.2 176.2 ground yaw=100 sit
+loot deepbox TitaniumIngot*6;CircuitBoard*3;Battery_Advanced*1;HealingSalve_Good*3;TradeToken*6
+prop deepbox loot.refill=0
+place Reef_Buoy deepbuoy at 127.5 172.1 h=-0.35 scale=1.2
+place Reef_Buoy deepbuoy at 151.7 151.2 h=-0.35 scale=1.2
 prop tunnelrats creature.health=1.2
 prop tunnelrats creature.damage=1.1
 prop hyenas creature.health=1.2

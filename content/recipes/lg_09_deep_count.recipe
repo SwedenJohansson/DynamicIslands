@@ -3469,6 +3469,17 @@ place Creature_GiantToad pittoads at -23 -62 ground yaw=30
 prop pittoads creature.count=2
 place Creature_GiantScorpion shorescorpion at -26 100 ground yaw=180
 prop shorescorpion creature.count=1
+# (one of the ten big sea monsters, 2027-01-01: optional, off every way; what it guards lies under it, two buoys mark its water)
+place Creature_DeepSpiderCrab deepone at -208 -8 ground y=0.1 yaw=88
+prop deepone creature.count=1
+prop deepone creature.health=1
+prop deepone creature.damage=1
+place Reef_Container deepwreck at -210.1 -5.1 ground yaw=160 sit
+place Loot_Chest deepbox at -206.9 -9.5 ground yaw=200 sit
+loot deepbox TitaniumIngot*4;CircuitBoard*3;HealingSalve_Good*2;TradeToken*5
+prop deepbox loot.refill=0
+place Reef_Buoy deepbuoy at -188.4 -23.3 h=-0.35 scale=1.2
+place Reef_Buoy deepbuoy at -189.6 8.7 h=-0.35 scale=1.2
 prop roach2 creature.health=1.15
 prop roach2 creature.damage=1.05
 prop crawlers1 creature.health=1.15

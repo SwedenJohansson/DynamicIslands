@@ -83,7 +83,7 @@ namespace DynamicIslands
 					if (round == 1 && !hurt && held > 0.6f) { hurt = true; host.DamageEntity(b.Ai.networkEntity, b.transform, 5f, b.Middle, Vector3.up, EntityType.Player); t0 = Time.time; }
 				}
 				int got = b.Landed - old; KeepAlive(me);
-				if (round == 0) { MonsterCheck(far < 0.6f * b.Scale + 0.3f, n + ": held for " + held.ToString("F1") + " s, never more than " + far.ToString("F2") + " m from the middle of its coils although the player swam"); MonsterCheck(got == squeezes.Length, n + ": squeezed " + got + " of " + squeezes.Length + " times"); }
+				if (round == 0) { MonsterCheck(far < (a.Deep != null ? a.Ahead + 0.5f : 0.6f) * b.Scale + 0.3f, n + ": held for " + held.ToString("F1") + " s, never more than " + far.ToString("F2") + " m from the middle of its coils although the player swam"); MonsterCheck(got == squeezes.Length, n + ": squeezed " + got + " of " + squeezes.Length + " times"); }
 				else MonsterCheck(hurt && held < 1.2f && got == 1, n + ": hit in the ribs it lets go after " + (held - 0.6f).ToString("F2") + " s, " + got + " squeeze(s)");
 				for (float w = 0f; w < 3f && (me.FeetPosition + Vector3.up * 0.9f - b.Middle).magnitude < 2f * b.Scale; w += Time.deltaTime) yield return null;
 				MonsterCheck(b.Brain.Attacked[a.Act + 1] == gone + 1 && (me.FeetPosition + Vector3.up * 0.9f - b.Middle).magnitude >= 1.9f * b.Scale, n + ": lets go and swims off, " + (me.FeetPosition + Vector3.up * 0.9f - b.Middle).magnitude.ToString("F1") + " m away");
@@ -116,7 +116,7 @@ namespace DynamicIslands
 				if (monsterWrong.Count == 0) Log("PASS: monster life " + part); else Fail("monster life " + part + ": " + string.Join("; ", monsterWrong.ToArray())); yield break;
 			}
 			Network_Player me = RAPI.GetLocalPlayer(); Network_Host host = ComponentManager<Network_Host>.Value; string[] killed = { "Lion", "GiantToad", "StormJelly" };
-			for (float w = 0f; w < 40f && MonsterBody.All.Count(b => b != null && !b.Dead) < MonsterKinds.All.Length - (part == "check" ? killed.Length : 0); w += 0.5f) yield return new WaitForSeconds(0.5f);
+			for (float w = 0f; w < 40f && MonsterBody.All.Count(b => b != null && !b.Dead) < MonsterKinds.All.Count(k => k.Deep == null) - (part == "check" ? killed.Length : 0); w += 0.5f) yield return new WaitForSeconds(0.5f);
 			if (part == "mark")
 			{
 				foreach (string n in killed) { MonsterBody b = MonsterAt(n); if (b != null) host.DamageEntity(b.Ai.networkEntity, b.transform, 5000f, b.Middle, Vector3.up, EntityType.Player); }
@@ -126,7 +126,7 @@ namespace DynamicIslands
 			else if (part == "check")
 			{
 				yield return new WaitForSeconds(4f);
-				foreach (MonsterKind k in MonsterKinds.All)
+				foreach (MonsterKind k in MonsterKinds.All.Where(x => x.Deep == null))
 				{
 					MonsterBody b = MonsterAt(k.Name); if (killed.Contains(k.Name)) { MonsterCheck(b == null, k.Name + ": still beaten after loading"); continue; }
 					if (b == null) { MonsterCheck(false, k.Name + ": gone after loading"); continue; }
@@ -181,7 +181,7 @@ namespace DynamicIslands
 		public static void MonsterLootCommand(string[] args)
 		{
 			monsterWrong.Clear();
-			foreach (MonsterKind k in MonsterKinds.All)
+			foreach (MonsterKind k in MonsterKinds.All.Where(x => x.Deep == null))
 			{
 				foreach (MonsterLoot l in k.Loot) MonsterCheck(ItemManager.GetItemByName(l.Item) != null, k.Name + ": Raft has " + l.Item);
 				var rolls = Enumerable.Range(1000, 400).Select(i => MonsterKinds.RollLoot(k, (uint)i)).ToList(); int different = rolls.Select(MonsterLootText).Distinct().Count(), same = Enumerable.Range(1, 399).Count(i => MonsterLootText(rolls[i]) == MonsterLootText(rolls[i - 1]));
@@ -207,7 +207,7 @@ namespace DynamicIslands
 		static IEnumerator MonsterGuestRoutine(string[] args)
 		{
 			if (Raft_Network.IsHost) { Fail("monster guest: run on the joined player"); yield break; }
-			bool kill = args.Contains("kill"), there = false; monsterWrong.Clear(); yield return EnsureAlive(); yield return MonsterMeadow(args.Contains("crag") ? MonsterCrag : MonsterIsland, x => there = x); if (!there) { Fail("monster guest: the island isn't here"); yield break; }
+			bool kill = args.Contains("kill"), there = false; monsterWrong.Clear(); yield return EnsureAlive(); yield return MonsterMeadow(args.Contains("crag") ? MonsterCrag : args.Contains("deep") ? "Monster Deep" : MonsterIsland, x => there = x); if (!there) { Fail("monster guest: the island isn't here"); yield break; }
 			Network_Player me = RAPI.GetLocalPlayer(); Network_Host host = ComponentManager<Network_Host>.Value;
 			var placed = new HashSet<MonsterKind>(monsterEntry.Root.GetComponentsInChildren<CreatureSpawnPoint>(true).Where(p => p.Kind != null && p.Kind.Monster != null).Select(p => p.Kind.Monster)); MonsterCheck(placed.Count > 0, placed.Count + " kinds placed on " + monsterEntry.HostName);
 			foreach (MonsterKind k in MonsterKinds.All.Where(x => placed.Contains(x) && (args.Contains(x.Name) || !MonsterKinds.All.Any(y => args.Contains(y.Name)))))

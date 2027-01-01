@@ -101,7 +101,7 @@ namespace DynamicIslands.Editor
 	{
 		static void Prefix(AI_State_Circulate_Shark __instance, out float __state)
 		{
-			__state = -1f; if (!Raft_Network.IsHost) return; try { Traverse f = Traverse.Create(__instance).Field("playerDistance"); if (!f.FieldExists()) return; float d = f.GetValue<float>(); Network_Player p = Helper.ClosestPlayerInWaterToPoint(__instance.transform.position, d, false); if (OreWorn.Wears(p) || DeepGear.Quiet(p)) { __state = d; f.SetValue(d * (DeepGear.Hidden(p) ? 0f : OreSharks.Sees)); } } catch (Exception e) { if (!warned) { warned = true; RareOres.Warn("shark notices: " + e.Message); } }
+			__state = -1f; if (!Raft_Network.IsHost) return; try { Traverse f = Traverse.Create(__instance).Field("playerDistance"); if (!f.FieldExists()) return; float d = f.GetValue<float>(); Network_Player p = Helper.ClosestPlayerInWaterToPoint(__instance.transform.position, d, false); if (OreWorn.Wears(p) || DeepGear.Quiet(p)) { __state = d; f.SetValue(d * (DeepGear.Hidden(p) ? 0f : OreWorn.Wears(p) ? OreSharks.Sees : DeepGear.Notices)); } } catch (Exception e) { if (!warned) { warned = true; RareOres.Warn("shark notices: " + e.Message); } }
 		}
 		static bool warned;
 		static Exception Finalizer(Exception __exception, AI_State_Circulate_Shark __instance, float __state) { if (__state >= 0f) Traverse.Create(__instance).Field("playerDistance").SetValue(__state); return __exception; }

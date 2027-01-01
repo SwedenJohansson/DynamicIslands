@@ -1740,6 +1740,26 @@ damage, speed, size, respawn, zone, colour, boss phase. Every attack shows befor
 | **Great sea turtle** (water) | bites; draws in its head and rams | its shell takes half of every hit: go for the head |
 | **Sea serpent** (water) | winds through the water; draws back its head and bites; whips its tail all around; as a boss it coils round you and squeezes | swim aside when the head draws back, away when it curls up; caught in its coils, hit it and it lets go |
 
+**Ten giants of the deep sea** are in the list too, under **Sea creatures**: real animals, of today and of long ago, four to nine metres long. None of them is easy. They live in
+deep water, circle whoever swims in it, and every attack shows itself before it comes. They guard what they have: see [Gear from the deep](#gear-from-the-deep).
+
+| Animal | How hard | What it does | How to live through it |
+|---|---|---|---|
+| **Giant sawfish** (6 m) | medium, 250 health | sweeps its saw to one side and back, chops down from above, comes from afar like a spear | back out of the saw's reach; aside when it lifts it |
+| **Great hammerhead** (5 m) | medium, 260 | arches its back with its fins down, then charges; strikes sideways with its hammer | swim aside, not back |
+| **Giant nautilus** (4 m) | medium, 230 | seizes with its arms; shoots at you shell first; shuts itself in | wait until it looks out again: shut in, it takes almost nothing |
+| **Thunder ray** (5 m wide) | hard, 350 | glides at you; a ring of lightning when its wings flicker; its barbed tail comes over its back | over or under it, up when it flickers |
+| **Whorl shark** (6 m) | hard, 380 | sinks away and comes up under you, turning; saws with the spiral of teeth in its jaw; slaps with its tail | keep swimming sideways |
+| **Plesiosaur** (8 m) | hard, 400 | strikes out three times with its long neck; beats up a wall of water; whirls round with its flippers | never stop moving, and don't hang at its flanks |
+| **Giant spider crab** (5 m) | hard, 430 | walks the sea floor; snips left and right, stamps, and jumps | leave the sea floor when it rears up, aside when it crouches |
+| **Armoured fish** (6 m) | very hard, 560 | throws its jaws open and charges; sucks the water in before it bites; later drops on you like a hammer | its head and shoulders take a third of a hit, its tail more than all of it: get behind it |
+| **Colossal squid** (8 m) | very hard, 600 | shoots out two tentacles and holds who they catch; ink; later whirls round with both tentacles | held, hit it and it lets go; up or down when it whirls |
+| **Mosasaur** (9 m) | very hard, 720 | lunges, bites and rolls, sweeps its tail all the way round; later goes straight on, snapping left and right | aside when its tail coils, up when it turns its back on you |
+
+The hard ones get quicker when they have less than half their health, the very hard ones then also do something new. You are warned before you come near one of those, and none follows far
+from its place. Hits from a raft, a beach or shallow water count only a quarter: it dives, and is well again soon. So it is whenever nobody fights it for a while. Bring healing salves, a full
+bottle of air and a good sword; a fight with one of the very hard ones takes some minutes. No single attack kills somebody who is well, not even on Nightmare.
+
 **What they drop** is different every time: each has something that is always on it (meat, hide, stone...) and a few more
 things out of a list that fits it. A stone giant gives stone and often ore, a frosthorn hide and wool, a snapvine leaves and
 seeds, a silverback fruit, a giant toad whatever it has swallowed. All players see the same things on the same body.
@@ -1802,9 +1822,48 @@ Walking monsters keep to the land, but a giant crab placed on the sea floor walk
 `Creature_Lion`, `Creature_Frosthorn`, `Creature_Snapvine`, `Creature_StoneGiant`, `Creature_CaveCrawler`, `Creature_DuskMoth`,
 `Creature_Warhorse`, `Creature_StrawMan`, `Creature_GiantToad`, `Creature_Crocodile`, `Creature_GiantScorpion`, `Creature_Gorilla`,
 `Creature_Ghost`, `Creature_Banshee`, `Creature_GulperEel`, `Creature_MantisShrimp`, `Creature_StormJelly`, `Creature_GiantOctopus`, `Creature_Swordfish`, `Creature_SeaTurtle`,
-`Creature_SeaSerpent`;
+`Creature_SeaSerpent`, `Creature_Sawfish`, `Creature_Hammerhead`, `Creature_GiantNautilus`, `Creature_ThunderRay`, `Creature_WhorlShark`, `Creature_Plesiosaur`,
+`Creature_DeepSpiderCrab`, `Creature_ArmouredFish`, `Creature_ColossalSquid`, `Creature_Mosasaur` (these ten want 6 to 9 m of water for some 30 m around them);
 a **defeat** quest step takes their names as they stand in the table. Players with an older version of the mod see such an island without
 them. In a Peaceful world they walk about and leave players alone, like Raft's animals.
+
+#### Gear from the deep
+
+Ten monsters of the deep sea are bigger and harder to beat than the others, and nothing else gives what they leave. The body sinks; what it
+leaves **comes up in a net with glass floats and a red flag**. Look for it on the water, look at it and press the use key. A full bag takes what fits and the net
+keeps the rest, for you or a friend. It is saved with the world, shines at night, and drifts after your raft if you sail on without it.
+
+| Monster | Flippers or tank | What it does besides | Decoration |
+|---|---|---|---|
+| Colossal squid | **Squid hide tank** | When something bites you in the water it lets out ink: for 10 seconds nothing in the sea sees you. Ready again after 15 | **The squid's eye** |
+| Hammerhead | **Hammerhead fins** | Sharks notice you from about two thirds of the distance and soon give up | **The sea hammer** (wall) |
+| Thunder ray | **Thunder ray tank** | Lights up the water round you | **Thunder ray kite** (wall) |
+| Whorl shark | **Tooth whorl fins** | In the water your weapons hit a quarter harder | **The tooth whorl** |
+| Sawfish | **Sawfish fins** | Whatever bites you in the water is cut (8) | **The mounted saw** (wall) |
+| Mosasaur | **Mosasaur bone tank** | Your air is full again the moment you come up | **The great jaws** |
+| Plesiosaur | **Long-neck paddles** | You go up and down half as fast again | **The long neck** |
+| Deep sea spider crab | **Crab shell tank** | Lasts three times as long as Raft's tank | **Crab shell garden** |
+| Armoured fish | **Armoured tank** | Bites in the water hurt a third less | **The plate shield** (wall) |
+| Giant nautilus | **Nautilus jet fins** | A strong push each time you set off, every 5 seconds at most | **The chambered lamp** |
+
+- **The flippers or the tank** are there every time, and the harder the monster, the better they are (see below).
+  They wear out by swimming, as Raft's do, and are gone when they are used up. They can't be made or studied: beat another one.
+- **Its head** is there every time. Stand it on a table, a shelf or the floor: it comes with a stand of its own. Or hang it on one of Raft's **trophy boards**, small, medium or large, as you do with
+  the other heads: hold it, look at the board and press the use key. On a smaller board it is smaller.
+- **The decoration** is there the first time anybody in the world beats that kind, later about one time in three. Six stand on a floor or a table, four hang on a wall. Pick them up again like any furniture.
+- **Two to four raw deep sea steaks** every time. They cook on every grill that takes Raft's own meat and feed a little better than shark.
+
+| | Speed or air | Lasts |
+|---|---|---|
+| Raft's flippers, oxygen tank | the measure | 1 |
+| **Medium:** hammerhead, sawfish, giant nautilus | the flippers add 1.25 times the speed Raft's add | 1.5 times as long |
+| **Hard:** whorl shark, plesiosaur | the flippers add 1.75 times the speed | 2 times |
+| **Hard:** thunder ray, spider crab | your air lasts 1.7 times as long | 2 times, the crab shell tank 3 |
+| **Very hard:** colossal squid, armoured fish | your air lasts 2.8 times as long | 4 times |
+| **Very hard:** mosasaur | your air lasts 3 times as long | 4 times |
+| Pearl flippers, pearl air tank | 2.25 times the speed; air 2.4 times as long | 2 times |
+
+Island makers can put all of these in chests and trades too.
 
 #### Animals that live on your raft
 

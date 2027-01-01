@@ -15,6 +15,7 @@ namespace DynamicIslands.Editor
 	{
 		/// <summary>A landing's wave, and how near a hitter has to stand.</summary>
 		static readonly MonsterAttack Wave = new MonsterAttack { Act = 4, Reach = MonsterReach.Ring, Ahead = 6.5f, Radius = 0.55f, Damage = 16f, Push = 4f, Lift = 4f };
+		internal static float WaveFast(float size) { return 6f * Mathf.Lerp(1f, size, 0.5f); }
 		public const float Near = 26f, MorePlayers = 0.6f, Fast = 12f;
 		internal static readonly Color Dark = new Color(0.20f, 0.19f, 0.22f, 0.6f), Ember = new Color(1f, 0.60f, 0.20f, 0.9f);
 
@@ -61,7 +62,10 @@ namespace DynamicIslands.Editor
 
 		#region Attacks
 
-		internal static Vector3 Ray(Vector3 fwd, MonsterAttack a, int i) { return Quaternion.Euler(0f, a.Rays == 4 ? 45f + 90f * i : (i - (a.Rays - 1) * 0.5f) * a.Spread, 0f) * fwd; }
+		/// <summary>Its own floor: one that was built ends where the sand beside it begins, be it as high (squares lit up on the beach).</summary>
+		internal static bool Floor(Vector3 home, Vector3 at, float up, float down, out float y) { float h; bool built = MonsterThing.Found(home, 1.5f, 1f, out h, out bool land) && !land; return MonsterThing.Found(at, up, down, out y, out land) && !(built && land); }
+
+		internal static Vector3 Ray(Vector3 fwd, MonsterAttack a, int i) { return Quaternion.Euler(0f, a.Rays == 4 ? 90f * i : (i - (a.Rays - 1) * 0.5f) * a.Spread, 0f) * fwd; }
 
 		/// <summary>Where it will strike, shown before it does.</summary>
 		internal static void Aim(MonsterBody b, MonsterAttack a, Vector3 to)
@@ -78,7 +82,7 @@ namespace DynamicIslands.Editor
 		/// <summary>How far a row runs: to the end, or to the edge of what it stands on.</summary>
 		internal static float Ends(MonsterBody b, Vector3 at, Vector3 d, float far)
 		{
-			for (float f = 2f; f < far; f += 1f) { Vector3 p = at + d * f; float g; if (!MonsterThing.Found(p, 3.5f, 1.2f, out g)) return Mathf.Max(2f, f - 1f); }
+			for (float f = 2f; f < far; f += 1f) { Vector3 p = at + d * f; float g; if (!Floor(at, p, 3.5f, 1.2f, out g)) return Mathf.Max(2f, f - 1f); }
 			return far;
 		}
 
@@ -126,7 +130,7 @@ namespace DynamicIslands.Editor
 			for (int i = 0; i <= 12; i++)
 			{
 				Vector3 p = Vector3.Lerp(to, Home, i / 12f); p.y = Home.y; float g;
-				if (MonsterThing.Found(p, 4f, 0.45f, out g) && g < Home.y + 3.6f) { p.y = g > Home.y + 0.45f ? Home.y : g; return p; }
+				if (Q14.Floor(Home, p, 4f, 0.45f, out g) && g < Home.y + 3.6f) { p.y = g > Home.y + 0.45f ? Home.y : g; return p; }
 			}
 			return Home;
 		}
@@ -266,7 +270,7 @@ namespace DynamicIslands.Editor
 			for (int k = 0; k < 5; k++)
 			{
 				Vector3 p = Middle(u, v) + (k == 4 ? Vector3.zero : right * (k % 2 == 0 ? 1.55f : -1.55f) + fwd * (k < 2 ? 1.55f : -1.55f)); float g;
-				if (Found(p, 4.5f, 0.4f, out g) && g - transform.position.y < 3.6f) { good++; low = Mathf.Min(low, g); }
+				if (Q14.Floor(transform.position, p, 4.5f, 0.4f, out g) && g - transform.position.y < 3.6f) { good++; low = Mathf.Min(low, g); }
 			}
 			if (good < 4) return false; h = low; return true;
 		}
@@ -291,8 +295,8 @@ namespace DynamicIslands.Editor
 			T += Time.deltaTime; const float one = Warn + Gap; int k = Mathf.FloorToInt(T / one);
 			if (k > 2 || Of == null || Of.Dead) { Destroy(gameObject); return; }
 			if (k != now) { now = k; struck = false; if (k > 0) MonsterSounds.Play(Of.Kind, "hit7", transform.position, Size); }
-			float t = T - k * one, q = Mathf.Clamp01(t / Warn), glow = t > Warn ? 1f - (t - Warn) / Gap : (0.20f + 0.45f * q) * Mathf.Clamp01(t / 0.2f) * (0.78f + 0.22f * Mathf.Sin(t * Mathf.Lerp(8f, 30f, q))); int lit = (first + k) & 1;
-			for (int i = 0; i < cells.Count; i++) { bool on = cells[i].z == lit; Color o = t > Warn ? new Color(1f, 0.86f, 0.55f, glow * 0.9f) : new Color(1f, 0.46f, 0.12f, glow); for (int j = 0; j < 12; j++) { o.a = !on ? 0f : j < 4 ? 0f : j < 8 ? Mathf.Min(1f, glow * 1.5f) : glow * 0.75f; c[i * 12 + j] = o; } }
+			float t = T - k * one, q = Mathf.Clamp01(t / Warn), glow = t > Warn ? 1f - (t - Warn) / Gap : (0.30f + 0.62f * q) * Mathf.Clamp01(t / 0.2f) * (0.78f + 0.22f * Mathf.Sin(t * Mathf.Lerp(8f, 30f, q))); int lit = (first + k) & 1;
+			for (int i = 0; i < cells.Count; i++) { bool on = cells[i].z == lit; Color o = t > Warn ? new Color(1f, 0.86f, 0.55f, glow * 0.9f) : new Color(1f, 0.52f, 0.14f, glow); for (int j = 0; j < 12; j++) { o.a = !on ? 0f : j < 4 ? 0f : j < 8 ? Mathf.Min(1f, glow * 1.5f) : glow * 0.9f; c[i * 12 + j] = o; } }
 			mesh.colors = c;
 			if (struck || t < Warn) return; struck = true;
 			MonsterSounds.Play(Of.Kind, "cells", Of.transform.position, Size); MonsterFx.Shake(Of.transform.position, 0.8f * Size, 34f);

@@ -2096,6 +2096,17 @@ place Note_Sign harvestsign at 38 -11 ground yaw=0 sit
 note harvestsign The Field | We set him up for the crows. That was the last thing we planted here.\n\nHe is only straw while you LOOK at him. So we went out in twos, one to dig and one to look. Then there was only one of us left who wanted to go.\n\nNobody needs the field any more.
 place Creature_DuskMoth fieldmoths at 31 -32 ground yaw=0
 prop fieldmoths creature.count=2
+# (one of the ten big sea monsters, 2027-01-01: optional, off every way; what it guards lies under it, two buoys mark its water)
+place Creature_Sawfish deepone at 96 100 h=-7 yaw=224
+prop deepone creature.count=1
+prop deepone creature.health=1
+prop deepone creature.damage=1
+place Crate_Big_01 deepwreck at 99.5 99.4 ground yaw=25 sit
+place Loot_Chest deepbox at 94.2 100.3 ground yaw=65 sit
+loot deepbox TitaniumOre*4;Bolt*4;HealingSalve_Good*1;TradeToken*3
+prop deepbox loot.refill=0
+place Reef_Buoy deepbuoy at 71.3 97.4 h=-0.35 scale=1.2
+place Reef_Buoy deepbuoy at 94.4 75.2 h=-0.35 scale=1.2
 # --- end monsters ---
 # --- the golden key (dice.py) ---
 push at 23.25 -19.88 ground yaw=24

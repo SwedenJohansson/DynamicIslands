@@ -55,6 +55,10 @@ How a saved `.island` file becomes an island in a Raft world, streams in and out
   Loot: `MonsterKinds.RollLoot(kind, ObjectIndex)`, thrown from the animal's network number, so every machine finds the same on it; nothing is sent (`CIMonsterLoot`).
   Models: `monsters\<Name>.mon|_c|_n|_m.jpg`, made by `tools/monsters` (`sculpt.sh build <Name>`; `move <Name>` draws and measures the movements). Tests: `CIMonsters`, `CIMonsterTable`.
 - Kinds in no list (01-01, `MonsterKinds.Quiet`, `Secret`; index from 200): placed by a recipe only; `Stages` = attacks by health (`MonsterBody.Stage`, `MonsterAttack.Stage/StageTo`). What
+- The ten big sea monsters (01-01, `MonsterKindsDeep.All`, part of `MonsterKinds.All`, `Kind.Deep` = `DeepSea`: tier, water, armour): numbers in `MonsterKindsDeep.cs`; movements and the forms of the attacks
+  (`DeepBlow`: shape, way out, reach, times) in `MonsterMovesDeep*.cs`, also compiled into `tools/monsters`; `MonsterBrainDeep.cs` (part of `MonsterBrain`) steers in three dimensions over the sea floor, heals,
+  dives from who can't be reached, `Raging` below half health; `MonsterFxDeep.cs` hits with the parts one sees (`DeepMoves.Limb`), rings, waves, suction, grip, warnings (`Each`) and caps a hit (`Fair`).
+  One attack hits once. Their loot isn't on the body: `DeepLoot` (DeepGear.cs). Generators: `S0/monsters_lg/deep/NN.txt`, put in by `monadd.py`. Heads for trophies: `_ProjectDocs/plans/monsters/SEA10_HEADS.md`.
   they are: the spoiler doc of the storyline; don't name them in chat, commits, CHANGELOG or the guide. Code `MonsterQ14.cs`, tests `DevTestsQuiet.cs` (`CIQuiet`, play step `quiet <part>`).
 - Ghosts (12-27, `MonsterGhosts.cs`): kinds with `Ghostly` (Banshee also `KeepsRoom`, `Great` = a boss as she is) use no NavMesh: `MonsterBrain.BeginGhost` takes the floor under
   the spot as their storey, `Middle`/`Within` = the zone of `creature.zone` or 12 m round the spot; `Pass` moves them through walls, `Fair` starts an attack only when both see each other,

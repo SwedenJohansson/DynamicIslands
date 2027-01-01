@@ -15,7 +15,7 @@ namespace DynamicIslands
 	/// <summary>Tests of the monsters' heads on Raft's trophy boards (MonsterGearBoards): put up and taken down with Raft's own use key by a player who looks at the board, saved, seen by the other player.</summary>
 	public static partial class DevTests
 	{
-		[ConsoleCommand(name: "CIHeadBoard", docs: "Dev, world 'CI ...': CIHeadBoard up [pics] (host: a wall of boards on the raft, one for each monster head; each head put up by hand: use key, the board looked at), pics (pictures of each: front, slanted, side), down (each taken down again), apart (a board taken apart gives its head back), check (after save and load: the same heads hang there), guest (the joined player: takes two down and puts them up again); add head names for only those")]
+		[ConsoleCommand(name: "CIHeadBoard", docs: "Dev, world 'CI ...': CIHeadBoard up [pics] (host: a wall of boards on the raft, one for each monster head; each head put up by hand: use key, the board looked at), pics (pictures of each: front, slanted, side), down (each taken down again), apart (a board taken apart gives its head back), check (after save and load: the same heads hang there), guest (the joined player: takes two down and puts them up again); add head names for only those, or deep [large|medium|small] for the big sea monsters' heads (without a size: in turn)")]
 		public static void HeadBoardCommand(string[] args) { StartTest(HeadBoardRoutine(args ?? new string[0])); }
 		[ConsoleCommand(name: "CIHeadBoardState", docs: "Dev, two players: 'TROPHY' lines: every trophy board on the raft and what this machine shows on it")]
 		public static void HeadBoardStateCommand() { foreach (TrophyHolder h in HeadBoardAll()) Log("TROPHY " + h.ObjectIndex + " " + HeadBoardSize(h) + " " + HeadBoardSeen(h)); Log("TROPHY end"); }
@@ -37,7 +37,9 @@ namespace DynamicIslands
 			Item_Base i = h.GetCurrentItem(); var on = HeadBoardRows(h).Where(c => c != null && c.model != null && c.model.activeInHierarchy).ToList();
 			return (i != null ? i.UniqueName : "empty") + " shows " + string.Join("+", on.Select(c => c.item.UniqueName + (c.model.GetComponentsInChildren<MeshFilter>().Any(f => f.sharedMesh != null && f.GetComponent<Renderer>().enabled) ? "" : "(nothing drawn)")).ToArray());
 		}
-		static List<Upgrade> HeadBoardHeads(string[] args) { List<Upgrade> all = MonsterGear.Items.Where(u => u.Item != null && MonsterGearBoards.BoardOf(u.Name) != null).ToList(), some = all.Where(u => args.Contains(u.Name)).ToList(); return some.Count > 0 ? some : all; }
+		/// <summary>The big sea monsters' heads hang on every board: large, medium, small in turn, or all on the size asked for.</summary>
+		static string headBoardAs; static string HeadBoardFor(string head, int i) { return MonsterGearBoards.BoardOf(head) ?? headBoardAs ?? new[] { "Large", "Medium", "Small" }[i % 3]; }
+		static List<Upgrade> HeadBoardHeads(string[] args) { headBoardAs = new[] { "Large", "Medium", "Small" }.FirstOrDefault(s => args.Contains(s.ToLowerInvariant())); if (args.Contains("deep")) return DeepGear.Items.Where(u => u.Item != null && DeepHeads.Is(u.Name)).ToList(); List<Upgrade> all = MonsterGear.Items.Where(u => u.Item != null && MonsterGearBoards.BoardOf(u.Name) != null).ToList(), some = all.Where(u => args.Contains(u.Name)).ToList(); return some.Count > 0 ? some : all; }
 
 		// Raft's use key, as TrophyHolder reads it: pressed in the frame headBoardPress
 		static int headBoardPress = -1; static MethodInfo headBoardWas;
@@ -93,7 +95,7 @@ namespace DynamicIslands
 			if (!BlockCreator.GetPlacedBlocks().Any(b => b != null && b.buildableItem != null && b.buildableItem.UniqueName == "Block_Wall_Wood"))
 				for (int c = 0; c < cells; c++) { for (int z = 2; z < 5; z++) GfBlock("Block_Foundation", new Vector3(c * 1.5f, 0f, z * 1.5f), 0f); GfBlock("Block_Wall_Wood", new Vector3(c * 1.5f, 0f, 2f * 1.5f - 0.75f), 0f); if (c % 4 == 0) yield return null; }
 			yield return new WaitForSeconds(0.5f);
-			for (int i = 0; i < heads.Count; i++) GfBlock("Placeable_TrophyBoard_" + MonsterGearBoards.BoardOf(heads[i].Name), new Vector3(i * 1.8f, 1.35f, 2f * 1.5f - 0.75f + 0.09f), 0f);
+			for (int i = 0; i < heads.Count; i++) GfBlock("Placeable_TrophyBoard_" + HeadBoardFor(heads[i].Name, i), new Vector3(i * 1.8f, 1.35f, 2f * 1.5f - 0.75f + 0.09f), 0f);
 			yield return new WaitForSeconds(1f); List<TrophyHolder> boards = HeadBoardAll(); HeadBoardCheck(boards.Count == heads.Count, boards.Count + " boards of " + heads.Count);
 			for (int i = 0; i < Mathf.Min(boards.Count, heads.Count); i++)
 			{
@@ -107,7 +109,7 @@ namespace DynamicIslands
 				HeadBoardCheck(HeadBoardSeen(h) == name + " shows " + name, name + ": " + HeadBoardSeen(h) + " after " + t.ToString("F1") + " s, " + GearBoardBox(b, row.model.GetComponentsInChildren<MeshFilter>()));
 			}
 			// (only on the board of its size: the others say no)
-			foreach (TrophyHolder h in boards) { string no = string.Join(",", heads.Where(u => (MonsterGearBoards.BoardOf(u.Name) == HeadBoardSize(h)) != Traverse.Create(h).Field("itemObjectEnabler").GetValue<ItemObjectEnabler>().DoesAcceptItem(u.Item)).Select(u => u.Name).ToArray()); if (no.Length > 0) HeadBoardCheck(false, "the " + HeadBoardSize(h) + " board is wrong about " + no); }
+			foreach (TrophyHolder h in boards) { string no = string.Join(",", heads.Where(u => ((MonsterGearBoards.BoardOf(u.Name) ?? HeadBoardSize(h)) == HeadBoardSize(h)) != Traverse.Create(h).Field("itemObjectEnabler").GetValue<ItemObjectEnabler>().DoesAcceptItem(u.Item)).Select(u => u.Name).ToArray()); if (no.Length > 0) HeadBoardCheck(false, "the " + HeadBoardSize(h) + " board is wrong about " + no); }
 			headBoardHung = HeadBoardList(); Log("  hung: " + headBoardHung); if (pics) yield return HeadBoardPics(heads);
 		}
 		static void HeadBoardTell(Network_Player me, TrophyHolder h) { RaycastHit hit; Transform c = me.CameraTransform; Log("  (looks at " + (Physics.Raycast(c.position, c.forward, out hit, 6f) ? hit.collider.name + " at " + hit.distance.ToString("F2") : "nothing") + ", player " + me.transform.position.ToString("F1") + ", board " + h.transform.position.ToString("F1") + ")"); }

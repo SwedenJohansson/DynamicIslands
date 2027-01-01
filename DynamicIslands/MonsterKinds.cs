@@ -38,6 +38,8 @@ namespace DynamicIslands.Editor
 		public float Early;
 		/// <summary>A coil: until when it holds on at most. The attack after it in the list is how it lets go.</summary>
 		public float Holds;
+		/// <summary>One of the ten big sea monsters' (MonsterKindsDeep): its form, and how one gets away from it.</summary>
+		public DeepBlow Deep; public DeepAway? Away;
 	}
 
 	/// <summary>Something a body may give: from - to of an item, in so many of a hundred bodies.</summary>
@@ -48,6 +50,8 @@ namespace DynamicIslands.Editor
 	{
 		public string Name, Label, Hint; public byte Index;
 		public bool Water;
+		/// <summary>One of the ten big sea monsters (MonsterKindsDeep): what it needs to know of itself.</summary>
+		public DeepSea Deep;
 		/// <summary>Stays where it is (a plant).</summary>
 		public bool Rooted;
 		/// <summary>Sleeps or hides until a player is this near (0: always awake).</summary>
@@ -67,7 +71,7 @@ namespace DynamicIslands.Editor
 		public float Length, Height, Radius;
 		/// <summary>The model over and under its own point: those in the water are built round it, the others stand on it (Mid: where to aim, 0: half its height).</summary>
 		public float Mid, High, Low;
-		public float Middle { get { return Water ? 0f : Mid > 0f ? Mid : Height * 0.5f; } }
+		public float Middle { get { return Water ? (Deep != null ? Mid : 0f) : Mid > 0f ? Mid : Height * 0.5f; } }
 		public float Health, Walk, Run, Turn = 200f;
 		/// <summary>How far it sees a player, and how far from its home it follows one.</summary>
 		public float Sight = 14f, Leash = 30f;
@@ -87,7 +91,7 @@ namespace DynamicIslands.Editor
 	public static class MonsterKinds
 	{
 		public const string Prefix = "Creature_";
-		public static readonly MonsterKind[] All =
+		public static readonly MonsterKind[] All = new MonsterKind[]
 		{
 			new MonsterKind
 			{
@@ -364,7 +368,7 @@ namespace DynamicIslands.Editor
 				Sounds = S("idle", "wildlife/whale/whale_idle|0.3|1.5", "notice", "wildlife/whale/whale_call|0.6|1.5", "hurt", "wildlife/llama/llama_distressed|0.6|0.75", "die", "wildlife/whale/whale_call|0.9|1.2+amb/wreck_creaks|0.7|1.2", "act0", "char/lowbreath|1|0.7", "hit0", "wildlife/whale/whale_call|1|1.9+wildlife/whale/whale_call|0.6|2.6", "act1", "raft/door/door_squeal|0.6|0.7", "hit1", "char/throw|0.9|0.8", "act2", "wildlife/whale/whale_call|0.6|2.2", "hit2", "char/throw|1|0.45", "act3", "wildlife/whale/whale_call|0.9|1.4+raft/door/door_squeal|0.7|0.6", "hit3", "char/throw|0.9|0.8",
 					"plate", "coll/armor|0.8|1.6", "book", "coll/container|0.8|0.8", "chair", "wildlife/boss/boss_smash_barrel|0.7|1.1", "shroud", "crafting/plant_plant|0.4|0.6"),
 			},
-		};
+		}.Concat(MonsterKindsDeep.All).ToArray();
 
 		/// <summary>Kinds that stand in no list: what they are is only in the spoiler docs of their storyline.</summary>
 		public static readonly MonsterKind[] Quiet =

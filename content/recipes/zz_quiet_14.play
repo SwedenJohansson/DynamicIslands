@@ -1,0 +1,39 @@
+# quiet parts 1-6: see the spoiler doc of the storyline (DevTestsQuiet.cs)
+island Somewhere to Stay
+offset -15.7868 -5.9409
+expect hidden black pawns
+use the near clock
+expect message not this one
+skipstep 0
+skipstep 1
+skipstep 2
+skipstep 3
+skipstep 4
+skipstep 5
+skipstep 6
+skipstep 7
+skipstep 8
+skipstep 9
+skipstep 10
+at -44 -12
+zone the west beach
+wait 24
+walk -52.2 -15
+walk -70.4 -17.2
+walk -76 -18
+wait 5
+expect step 1 quest=5
+expect shown black pawns
+kill Straw man
+wait 18
+expect shown black pieces
+kill Warhorse
+kill Dusk moth
+wait 20
+expect shown the Black King
+quiet 1
+quiet 2
+quiet 3
+quiet 4
+quiet 5
+quiet 6
