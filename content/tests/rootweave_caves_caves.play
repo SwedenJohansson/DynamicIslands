@@ -26,7 +26,7 @@ picture rw_hall 18 14.1 29.5 22 12.6 27
 # down the ramp to the lower level, out by mouth A
 walk 21.5 27.5 below=15 to 24 24.5 to 29 23.5
 picture rw_ramp 29 11.1 23.5 22 13.1 27.3
-walk 29 23.5 below=13 to 33 23.6 to 37 23.8 to 43 23.8
+walk 29 23.5 below=11 to 33 23.6 to 37 23.8 to 43 23.8
 picture rw_a_out 45 +1.7 23.8 37 10 23.7
 picture rw_a_in 33.5 10.5 23.6 29 9.5 23.5
 
