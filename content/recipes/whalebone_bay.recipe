@@ -273,6 +273,7 @@ line Block_Wall_Fence_Plank from -25.4 42.6 to -21.5 42.6 step=1.4 h=6
 
 # ===== The manager's house above the church: his diary on the table, his strongbox =====================================
 # (Balboa's log house, its porch east over the bay; its floor 10.31 m)
+brush flatten at -41.3 27.8 r=1.8 s=20 frames=200 h=9.9
 place Balboa_Shack villahouse at -37 32 h=9.65 yaw=0
 place Placeable_Table_Basic - at -38 33.5 h=11.5 drop yaw=0
 place Note_Book diary at -38 33.5 h=12.5 drop yaw=20

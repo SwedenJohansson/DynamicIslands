@@ -1,0 +1,8 @@
+# the shack floor and its corners from inside (shackfloor.py + inshack.py, 2027-01-01)
+island Crowfield Farm
+offset 0 0
+at -10 30 h=4.5
+wait 4
+picture floor_cf_a -9 5.5 30.5 -12 3.6 26 light
+picture floor_cf_b -12 5.6 30.3 -15.5 3.6 26.3 light
+picture floor_cf_c -25 7 18 -14 3.6 26 light

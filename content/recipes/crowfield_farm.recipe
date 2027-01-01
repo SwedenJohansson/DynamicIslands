@@ -44,6 +44,9 @@ place Pickup_Landmark_BerryBush - at $fx 20 ground
 place Pickup_Landmark_WatermelonLandmark - at $fx 23 ground
 place Pickup_Landmark_BerryBush - at {$fx+2} 26 ground
 next
+# (the upper row ran on into the farmhouse)
+clear at -16 26 r=0.8 all only=^Pickup_Landmark_BerryBush
+clear at -12 26 r=0.8 all only=^Pickup_Landmark_BerryBush
 place Placeable_Scarecrow - at -20 21.5 ground yaw=180
 place Placeable_Scarecrow - at -16 20.5 ground yaw=150
 place Placeable_Scarecrow - at -24 24.5 ground yaw=200

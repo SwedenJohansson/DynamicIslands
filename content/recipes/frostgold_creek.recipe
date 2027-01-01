@@ -79,6 +79,8 @@ push at 3 -42 h=2.4
 call boardwalk n=21 wide=1 y=0.5 rs=none rn=none
 pop
 # (the saloon: Balboa's log house, its porch onto the street; a box on its porch)
+# (the hill behind it came up through the floor of its back room)
+brush flatten from 4.5 -27.8 to 11.8 -27.8 r=2.2 s=20 frames=300 h=2.8 line
 place Balboa_Shack saloon at 8 -32 h=2.45 yaw=90
 place "Box Small" saloonbox at 4 -40 h=3.2 drop yaw=20
 # (the assay office: a relay house, its veranda onto the street; the notice by its door, the scales on the table inside)

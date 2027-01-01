@@ -272,6 +272,9 @@ place Firewood_1 - at -12 102 ground y=0.35 sit
 place "Box Small" woodbox at -12 100.6 ground sit yaw=15
 place Zone_Trigger wolfden at 2 98 y=1.5
 place Creature_Hyena wolves at 4 96 ground
+# (no vines in the hut, and no hill in its back corner)
+clear at 14 82 r=4.2 all only=^ChoppableVines
+brush flatten at 12.2 85.3 r=1.8 s=20 frames=200 h=12.05
 place Balboa_Shack - at 14 82 ground scale=0.6 yaw=200
 place Note_Sign riddle at 12 76.5 ground sit yaw=180
 place Placeable_Utopia_Herb_2 - at 10 77 ground sit
