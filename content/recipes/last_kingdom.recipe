@@ -535,7 +535,6 @@ place RT_Fence - at -15 -59 h=46.05 yaw=90
 place RT_Fence - at -15 -44 h=46.05 yaw=90
 place Zone_Trigger battlements at -18 -56 h=47.5
 place LandmarkLadder_6m - at -21.3 -42.8 h=40.05 yaw=90
-place LandmarkLadder_6m - at -21.3 -42.8 h=46.05 yaw=90
 
 # ===== CHAPTER 6 - THE CORONATION (hidden till the crown is on the throne) ================================================
 for f 0 4 1
@@ -544,7 +543,7 @@ place Placeable_Flag_07 coronation at {-45.4+1.2*$f} -62 h=46.6 drop
 next
 for g 0 4 1
 place Placeable_Streamer coronation at {-38.5+4*$g} -42 h=40.7 drop
-place Placeable_Streamer coronation at {0+5*$g} 162 ground sit
+place Placeable_Streamer coronation at {0+5*$g} 158.3 ground sit
 place Placeable_Lantern_Basic coronation at {-12+4*$g} 175 h=2.5 drop
 next
 # (12-30, item 635: string lights lay buried in the court and on the quay; torches now, in the open court)
