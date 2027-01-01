@@ -1285,11 +1285,11 @@ prop bottle3 on.use=message||Vinegar. Labelled Poison, in Mrs. Marsh's hand. Bel
 prop cleanbottle if.use=!signal|bottle
 prop cleanbottle on.use=sound||event:/exploring/obstacles/tangaroa/baydoor_gate\nopen|rack\nopen|lakegate\nsignal||bottle\nmessage||Not a speck of dust on it, and it does not come down: it tips, like a handle. Behind you the big rack sinks into the floor, bottles and all. Not one of them breaks.
 prop cleanbottle else.use=message||It has done what it does. It will not do it twice.
-place Reef_Barrel2 - at -13.2 11.6 y=-4.3 yaw=40 sit
-place Reef_Barrel2 - at -12.2 11.8 y=-4.3 yaw=110 sit
-place Reef_Barrel2 - at -13.3 10.5 y=-4.3 yaw=0 sit
-place Reef_Barrel2 - at -7.6 11.6 y=-4.3 yaw=200 sit
-place Reef_Barrel2 - at -7.6 6 y=-4.3 yaw=0 sit
+place Reef_Barrel2 - at -13.2 11.6 y=-4.3 sit tilt=308.5 yaw=228.5 roll=188.5
+place Reef_Barrel2 - at -12.2 11.8 y=-4.3 sit tilt=308.5 yaw=298.5 roll=188.5
+place Reef_Barrel2 - at -13.3 10.5 y=-4.3 sit tilt=308.5 yaw=188.5 roll=188.5
+place Reef_Barrel2 - at -7.6 11.6 y=-4.3 sit tilt=308.5 yaw=28.5 roll=188.5
+place Reef_Barrel2 - at -7.6 6 y=-4.3 sit tilt=308.5 yaw=188.5 roll=188.5
 call lg_box x=-13.4 y=-3.46 z=7.4 w=0.6 h=0.08 d=1.6 al=oak
 call lg_box x=-13.64 y=-3.9 z=7.4 w=0.08 h=0.8 d=1.6 al=oak
 call lg_box x=-13.16 y=-3.9 z=6.65 w=0.08 h=0.8 d=0.1 al=oak
@@ -1777,6 +1777,7 @@ pop
 place Story_Light lm_vault at -12.6 22.6 h=4.6 yaw=0
 place Story_Light lm_vault at -8.6 25.4 h=4.6 yaw=0
 place Story_Light lm_vault at 1.2 28.3 h=4.6 yaw=0
+prop lm_vault light.bare=1
 caveloot lakeway dirt=2 mush=4 stone=2 vines=2 chest=lakebox
 loot lakebox Cooked_Beet*2;Egg*2;Glass*2;Bolt*2
 prop lakebox note.title=The Under-Butler's Tin
@@ -3361,7 +3362,7 @@ prop toybox obj.name=toybox
 prop toybox on.open=signal||studykey\nhide|dollone\nshow|dolltwo\nmessage||Bricks, a tin duck, and at the very bottom a brass key with a label: STUDY. Behind you, something small has got down from its chair.
 place TP_Doll_Henry dollone at 11.1 11.5 y=9.1 yaw=300
 prop dollone obj.name=dollone
-place TP_Doll_Henry dolltwo at 6.3 16.4 y=9.1 yaw=190
+place TP_Doll_Henry dolltwo at 5.38 16.4 y=9.1 yaw=100
 prop dolltwo obj.name=dolltwo
 prop dolltwo beh.hidden=1
 call lg_box x=8.6 y=9.96 z=15.575 w=1.4 h=0.08 d=0.55 al=woak
@@ -3698,10 +3699,10 @@ prop ballfour islander.ghost=1
 prop ballfive islander.ghost=1
 # --- the haunted wing: candles, gas lamps, the dark, frights ---------------------------------------------------------------
 place Placeable_Candlestick - at 10.2 4.5 y=9.8 yaw=0
-place Story_Light lw_gwtop at 10.2 4.5 y=10.65 yaw=0
-place Story_Light lw_gwtop at 6 1 y=11.3 yaw=0
-place Story_Light lw_gwtop at 6 11.2 y=11.3 yaw=0
-place Story_Light lw_gwtop at 6 21.8 y=11.3 yaw=0
+place Story_Light lw_gwtop_b at 10.2 4.5 y=10.65 yaw=0
+place Story_Light lw_gwtop_b at 6 1 y=12.10 yaw=0
+place Story_Light lw_gwtop at 6 11.2 y=11.11 yaw=0
+place Story_Light lw_gwtop at 6 21.8 y=11.11 yaw=0
 call lg_box x=6 y=11.725 z=1 w=0.1 h=0.55 d=0.1 al=wbrass
 call lg_disc x=6 y=11.42 z=1 d=0.34 t=0.14 al=wbrass tilt=0 yaw=0
 call lg_box x=6 y=11.725 z=11.2 w=0.1 h=0.55 d=0.1 al=wbrass
@@ -3710,20 +3711,24 @@ call lg_box x=6 y=11.725 z=21.8 w=0.1 h=0.55 d=0.1 al=wbrass
 call lg_disc x=6 y=11.42 z=21.8 d=0.34 t=0.14 al=wbrass tilt=0 yaw=0
 place Placeable_Candlestick - at 1 2.4 y=9.84 yaw=0
 place Story_Light lw_gwstr at 1 2.4 y=10.69 yaw=0
-place Story_Light lw_gwtop at 3.4 10.9 y=10.8 yaw=0
-place Story_Light lw_gwtop at 1 12.2 y=10.5 yaw=0
+prop lw_gwstr light.bare=1
+place Story_Light lw_gwtop_b at 3.4 10.9 y=10.8 yaw=0
+place Story_Light lw_gwtop_b at 1 12.2 y=10.5 yaw=0
 place Story_Light lw_gwmusic at 2.6 20.2 y=11.2 yaw=0
+prop lw_gwmusic light.bare=1
 place Story_Light lw_gwbath at 2.6 24 y=11.1 yaw=0
-place Story_Light lw_gwtop at 9.4 9.4 y=11 yaw=0
-place Story_Light lw_gwtop at 9.4 13.2 y=10.8 yaw=0
-place Story_Light lw_gwtop at 9.4 18.9 y=10.7 yaw=0
-place Story_Light lw_gwtop at 9.2 23 y=10.7 yaw=0
+prop lw_gwbath light.bare=1
+place Story_Light lw_gwtop_b at 9.4 9.4 y=11 yaw=0
+place Story_Light lw_gwtop_b at 9.4 13.2 y=10.8 yaw=0
+place Story_Light lw_gwtop_b at 9.4 18.9 y=10.7 yaw=0
+place Story_Light lw_gwtop_b at 9.2 23 y=10.7 yaw=0
 place Story_Light lw_gwmid at 2.9 4.7 y=8 yaw=0
 place Story_Light lw_gwmid at 2.9 11 y=8 yaw=0
 place Story_Light lw_gwmid at 6 8 y=8.2 yaw=0
 place Story_Light lw_gwmid at 8.6 5.9 y=8.1 yaw=0
 place Story_Light lw_gwmid at 9.2 10.6 y=8.2 yaw=0
 place Story_Light lw_gwmid at 6 12.8 y=8.1 yaw=0
+prop lw_gwmid light.bare=1
 place Story_Light lw_gwlow at 8.4 6.6 y=5.1 yaw=0
 place Story_Light lw_gwlow at 9.6 11 y=5.1 yaw=0
 place Story_Light lw_gwlow at 6 7.8 y=5.2 yaw=0
@@ -3739,44 +3744,44 @@ place Story_Light lw_gwhall at 3 22 y=6.3 yaw=0
 place Story_Light lw_gwhall at 9 15.2 y=6.3 yaw=0
 place Story_Light lw_gwhall at 9 18.6 y=7.3 yaw=0
 place Story_Light lw_gwhall at 9 22 y=6.3 yaw=0
+prop lw_gwhall light.bare=1
 place Story_Light lw_gwlow at 6 23.2 y=4.3 yaw=0
-place Story_Light lw_gwtop at 3.2 4.5 y=13.8 yaw=0
-place Story_Light lw_gwtop at 8.4 20.8 y=13.8 yaw=0
+prop lw_gwlow light.bare=1
+place Story_Light lw_gwtop_b at 3.2 4.5 y=13.8 yaw=0
+place Story_Light lw_gwtop_b at 8.4 20.8 y=13.8 yaw=0
+prop lw_gwtop_b light.bare=1
 prop lw_gwbath obj.name=Gas lamp
 prop lw_gwbath light.group=gwbath
 prop lw_gwbath light.on=1
-prop lw_gwbath light.bare=1
 prop lw_gwbath light.power=0.42
 prop lw_gwhall obj.name=Gas lamp
 prop lw_gwhall light.group=gwhall
 prop lw_gwhall light.on=0
-prop lw_gwhall light.bare=1
 prop lw_gwhall light.power=1
 prop lw_gwlow obj.name=Gas lamp
 prop lw_gwlow light.group=gwlow
 prop lw_gwlow light.on=1
-prop lw_gwlow light.bare=1
 prop lw_gwlow light.power=0.42
 prop lw_gwmid obj.name=Gas lamp
 prop lw_gwmid light.group=gwmid
 prop lw_gwmid light.on=1
-prop lw_gwmid light.bare=1
 prop lw_gwmid light.power=0.42
 prop lw_gwmusic obj.name=Gas lamp
 prop lw_gwmusic light.group=gwmusic
 prop lw_gwmusic light.on=1
-prop lw_gwmusic light.bare=1
 prop lw_gwmusic light.power=0.42
 prop lw_gwstr obj.name=Gas lamp
 prop lw_gwstr light.group=gwstr
 prop lw_gwstr light.on=1
-prop lw_gwstr light.bare=1
 prop lw_gwstr light.power=0.42
 prop lw_gwtop obj.name=Gas lamp
+prop lw_gwtop_b obj.name=Gas lamp
 prop lw_gwtop light.group=gwtop
+prop lw_gwtop_b light.group=gwtop
 prop lw_gwtop light.on=1
-prop lw_gwtop light.bare=1
+prop lw_gwtop_b light.on=1
 prop lw_gwtop light.power=0.42
+prop lw_gwtop_b light.power=0.42
 place Zone_Atmosphere gwdark at 6 5 y=8 yaw=0
 place Zone_Atmosphere gwdark at 6 14 y=8 yaw=0
 place Zone_Atmosphere gwdark at 6 23 y=8 yaw=0
@@ -4341,12 +4346,12 @@ call lg_box x=0.1520 y=0.1360 z=0.0340 w=0.022 h=0.022 d=0.052 al=gdie
 call lg_box x=0.1120 y=0.1360 z=0.0280 w=0.022 h=0.022 d=0.04 al=gdie
 call lg_box x=0.1320 y=0.1360 z=0.0200 w=0.03 h=0.022 d=0.02 al=gdie
 place Story_Light gdiel at 0 0 y=0.6
+prop gdiel light.bare=1
 pop
 call lg_paint al=gdie c=#f2b81e
 call lg_paint al=gdiep c=#a77d4c
 call lg_paint al=gdies c=#efe4c8
 prop gdiel light.power=0.4
-prop gdiel light.bare=1
 prop gdiel light.on=1
 prop gdie obj.name=golden key
 prop gdiep obj.name=golden key
