@@ -351,8 +351,14 @@ prop oldbeak creature.zone=roof
 prop oldbeak tint.color=#3a3a46
 prop oldbeak tint.amount=0.5
 
+# 01-02 (player report: the first fights came unannounced, with no gear): supplies on the way in, before the first fight
+place "Box Small" gearcrate at 5 -26 ground sit yaw=10
+note gearcrate Keeper's bow crate | My bow, some arrows and salve. Old Beak sits on the roof, and he does not share it.
+loot gearcrate Bow*1;Arrow_Stone*18;HealingSalve*3
+prop gearcrate loot.refill=0
+
 quest title=Back on the Air
-quest intro=A tower of steel rooms on a black rock, its antenna dead, on an island grown wide round it. The landing at its foot is the place to start.
+quest intro=A tower of steel rooms on a black rock, its antenna dead, on an island grown wide round it. The landing at its foot is the place to start. A screecher holds the roof: bring a bow, or take the keeper's crate by the landing.
 step reach|landing|1|Land at the tower's landing
 step read|Keeper's note|1|Read the keeper's note on the landing
 step reach|keepercove|1|Go round to Keeper's Cove, the beach with the ruined stone hut and a boat

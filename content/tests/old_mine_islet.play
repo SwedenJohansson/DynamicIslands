@@ -14,6 +14,10 @@ read Mine notice
 expect step 2
 open Miner's locker
 expect item HeadLight 1
+# 01-02: the locker also arms the crew for the beast at the end of the line
+expect item Bow 1
+expect item Arrow_Stone 18
+expect item HealingSalve 3
 expect step 3
 
 # ABYSS 10-26: Miners' Row (the foreman's note, the lamp puzzle), Copper Knob's headframe, the quarry's pump house, the winch

@@ -13,6 +13,14 @@ expect title The Boar King of Thornwood
 walk -50 -78 to -45 -74 h=3
 zone camp
 expect step 1
+# 01-02: the supplies on the way in, before the first fight (they must be in reach and hold their things)
+at -42 -74.7
+reach Expedition stores
+open Expedition stores
+wait 3
+expect item Bow 1
+expect item Arrow_Stone 18
+expect item HealingSalve 3
 read Explorer's diary
 expect step 2
 read Map of Thornwood

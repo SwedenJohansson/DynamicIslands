@@ -11,7 +11,7 @@ plan description Sailors talk about a city that never sank. On 500, through the 
 plan random off
 plan story off
 plan rule customs | island:Breakwater Customs | start | receiver:500 | On 500, a bored voice on a loop: "Harbor Authority, Highwater. All craft stop at the customs breakwater. Cargo weighed, permits stamped." A city? Out here? | Breakwater Customs | first | quest
-plan rule bazaar | island:Raft Row Bazaar | quest:customs | receiver:600 | On 600, a market crier between bursts of music: "Raft Row! Prices without rules!" Behind the voice, the creak of rafts lashed together. | Raft Row Bazaar | after:customs | step:5
+plan rule bazaar | island:Raft Row Bazaar | quest:customs | receiver:600 | On 600, a market crier between bursts of music: "Raft Row! Prices without rules!" Behind the voice, the creak of rafts lashed together. Word is the Fleet pays for a caught hen, and lends the nets at its stall. | Raft Row Bazaar | after:customs | step:5
 plan rule fleet | island:Fleetbreak Moorings | step:bazaar:6 | receiver:700 | On 700, a gull's cry, then a voice: "Free Fleet calling. The moorings are open to anyone who isn't Authority." | Fleetbreak Moorings | after:bazaar | quest
 plan rule hookline | island:Hookline Stack | quest:fleet | receiver:800 | On 800, the clank of cranes and a foreman's whistle: "Union hands to the hall. Salvage share at the tally." | Hookline Stack | after:fleet | quest
 plan rule pumps | island:Pumpcrown Works | rule:hookline | receiver:900 | On 900, the thud of great pumps, steady as a heart - the Authority's waterworks. | Pumpcrown Works | after:hookline | zone:outfall

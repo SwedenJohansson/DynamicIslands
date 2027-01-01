@@ -302,12 +302,12 @@ note teoschalk Free Fleet stall | FREE FLEET - WE FIND THINGS\n\nEngines, wheels
 note ledger Withheld stock ledger | The merchant's real book, in his small, careful hand.\n\nFilters received from the Authority: 400.\nFilters sold at the board: 0.\nFilters held back to raise the price: 400.\n\nThe Authority's cut, paid each week at Pumpcrown - to a clerk with a Council seal, never the same clerk twice.\n\nAt the bottom of the page, in a shakier hand: I didn't want this. They told me the market stays open as long as the board says ASK. My daughter drinks clean water. Other people's daughters don't. I write it down here so that somebody knows I know.\n\nSo the shortage is made. Someone should know.
 note drawer Merchant's drawer | The stall's drawer: string, a broken pencil, a key on a tag that says BACK.
 note enginecrate Engine stall crate | The engine stall's crate: a wind turbine's plans, bolts, a greasy rag.
-note fleetstall Free Fleet stall | The Fleet's crate: the electric grill's plans, and a chalked note - for the one who reads the board.
+note fleetstall Free Fleet stall | The Fleet's crate: the electric grill's plans, a net launcher with nets for the coop hen, and a chalked note - for the one who reads the board.
 note backroom Back room | The back room's strongbox. Filters, stacked to the ceiling - and the merchant's warning.
 note seedbox Garden box | The garden's seed box: beets and potatoes to plant.
 loot enginecrate Blueprint_WindTurbine*1;Bolt*3;Nail*10;TitaniumIngot*10
 prop enginecrate loot.refill=0
-loot fleetstall Blueprint_ElectricGrill*1;Rope*2;Plank*4
+loot fleetstall Blueprint_ElectricGrill*1;Rope*2;Plank*4;NetGun*1;NetCanister*3
 prop fleetstall loot.refill=0
 loot drawer story:backkey*1;Rope*1
 prop drawer loot.refill=0
@@ -341,7 +341,7 @@ prop pedlarcavechest else.open=message||The pedlars' stock is roped shut. The ta
 note pedlarcrate Pedlar's caravan | The caravan's stock crate: bottles of clean water at twice the Authority's price - and a list of who can't pay.
 loot pedlarcrate Plastic*3;Glass*2;Leather*2
 quest title=Prices Without Rules
-quest intro=The tip said the bazaar sells what the Authority says doesn't exist. Find the market.
+quest intro=The tip said the bazaar sells what the Authority says doesn't exist. Find the market. The Fleet wants a hen caught: their stall crate has a net launcher.
 step reach|market|1|Walk onto the market between the towers
 step read|Bazaar price board|1|Read the price board
 step blueprint|Blueprint_WindTurbine|1|Take the wind turbine's plans from the engine stall's crate

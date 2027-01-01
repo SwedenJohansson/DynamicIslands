@@ -11,7 +11,7 @@ plan description A pulse on the Receiver, the same every day, from somewhere in 
 plan random off
 plan story off
 plan rule beacon | island:Beacon Saddle | start | receiver:500 | On 500, under the static, a pulse: three beats, a pause, three beats. And a woman's voice, once: "Beacon Saddle. The beacon's lit. Anyone?" | Beacon Saddle | first | quest
-plan rule reefmachine | island:Reefmachine Atoll | km:3 | receiver:600 | On 600 the pulse gets a hum under it, like a pump: a low atoll with iron frames standing in its lagoon - and a pipe as wide as a raft going down into the reef. | Reefmachine Atoll | after:beacon | zone:cage
+plan rule reefmachine | island:Reefmachine Atoll | km:3 | receiver:600 | On 600 the pulse gets a hum under it, like a pump: a low atoll with iron frames standing in its lagoon - and a pipe as wide as a raft going down into the reef. Stingrays circle below: bring a spear, or take the crate ashore. | Reefmachine Atoll | after:beacon | zone:cage
 plan rule triangle | island:Triangulation Rocks | zone:reefmachine:cage | receiver:700 | With the intake's valve shut, the pulse comes clearer on 700 - and three red lights blink over a group of rocks. | Triangulation Rocks | after:reefmachine | signal:fixed
 plan rule static | island:Static Shoals | signal:triangle:fixed | receiver:800 | The three relays agree: on 800 the pulse is drowned in a roar of static. Something is jamming it, on a shoal of masts. | Static Shoals | after:triangle | quest
 plan rule breakwater | island:Outer Breakwater | day:5 | receiver:900 | On 900, the pulse - and the boom of surf on a wall. A long wall of stone in the sea, far off. | Outer Breakwater | after:static | step:7

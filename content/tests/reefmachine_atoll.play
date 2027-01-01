@@ -6,6 +6,13 @@ expect step 0
 expect title The Intake
 zone frame_row
 expect step 1
+# 01-02: the supplies on the way in, before the first fight (they must be in reach and hold their things)
+at 3 34.7
+reach Service crew crate
+open Service crew crate
+wait 3
+expect item Spear_Scrap 1
+expect item HealingSalve 3
 read Frame plate
 expect step 2
 kill Stingray

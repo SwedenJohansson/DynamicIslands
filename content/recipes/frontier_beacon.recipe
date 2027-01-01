@@ -279,7 +279,7 @@ prop landing zone.message=Station One's landing: a jetty, the keeper's hut - and
 prop terrace zone.id=terrace
 prop terrace zone.radius=6
 prop terrace zone.message=The beacon terrace - and the stone birds rising off the mast!
-prop birds creature.count=2
+prop birds creature.count=1
 prop birds creature.respawn=0
 prop birds creature.zone=terrace
 prop sentinel creature.count=1
@@ -314,14 +314,20 @@ loot jcfb Rope*3;Plank*4;MetalIngot*1
 note jbfb Top of the lookout | Somebody's stash at the very top.
 loot jbfb CopperIngot*1;Bolt*2;TradeToken*1
 
+# 01-02 (player report: the first fights came unannounced, with no gear): supplies on the way in, before the first fight
+place "Box Small" gearcrate at -36.5 -4.5 ground sit yaw=100
+note gearcrate Corps gear crate | Station kit: a bow, arrows, salve, a net launcher and nets. Hens run the flats, and stone birds hold the terrace.
+loot gearcrate Bow*1;Arrow_Stone*18;HealingSalve*3;NetGun*1;NetCanister*8
+prop gearcrate loot.refill=0
+
 quest title=The First Signal
-quest intro=A black spike of rock and a dark beacon: Station One of the Frontier Corps. Start at its landing.
+quest intro=A black spike of rock and a dark beacon: Station One of the Frontier Corps. Start at its landing. Hens are loose and stone birds hold the terrace: take the Corps' gear from the crate by the jetty.
 step reach|landing|1|Land at Station One's jetty
 step read|Keeper's log|1|Read the keeper's log by his hut
 step catch|Chicken|2|Round up the keeper's two hens, loose on the flats by his hut
 step collect|story:beaconcell|1|Dive to the sunken supply boat off the landing for a beacon cell in its supply crate
 step reach|terrace|1|Climb the ramp to the beacon terrace
-step kill|Screecher|3|Drive the stone birds off the terrace
+step kill|Screecher|2|Drive the stone birds off the terrace
 step read|Keeper's chalkboard|1|Read the keeper's chalkboard by the fog horn
 step talk|Mara Quill|1|Talk to Mara Quill at the ruined house on the cliff top
 step reach|fb_trail|1|Make for Cinder Knoll, the hill with the signal mast, and find the foot of its trail

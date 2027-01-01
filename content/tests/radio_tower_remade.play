@@ -12,6 +12,14 @@ expect title Back on the Air
 walk 0 -35 to 0 -27 to 0 -24 h=2.6
 zone landing
 expect step 1
+# 01-02: the supplies on the way in, before the first fight (they must be in reach and hold their things)
+at 3.7 -26
+reach Keeper's bow crate
+open Keeper's bow crate
+wait 3
+expect item Bow 1
+expect item Arrow_Stone 18
+expect item HealingSalve 3
 read Keeper's note
 expect step 2
 

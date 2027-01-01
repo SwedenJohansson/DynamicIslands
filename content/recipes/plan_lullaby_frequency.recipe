@@ -12,7 +12,7 @@ plan new The Lullaby Frequency
 plan description A horror story line beside Raft's own: at 3:12 every night the Receiver hums a lullaby. Follow it - a cannery, a sanatorium, a shoal of effigies, terraces where the statues move, a causeway in the mist, the Quiet Choir's cliff, a drowned children's home - to the quarry where five mirrors listen to the sea. A hut that keeps coming back sets a table for four. Its main islands are as big as Raft's own big islands, each with a climb, a dive and a cave to explore.
 plan random on
 plan story on
-plan rule cannery | island:Hollins Cannery | start | receiver:500 | At 3:12 the Receiver hums by itself - a lullaby, under it a cannery's call sign. | Hollins Cannery | beside | quest | Hollins Cannery | 4
+plan rule cannery | island:Hollins Cannery | start | receiver:500 | At 3:12 the Receiver hums by itself - a lullaby, under it a cannery's call sign. Rats in it: bring a spear, or take the kit at the slipway. | Hollins Cannery | beside | quest | Hollins Cannery | 4
 plan rule agnes | island:Saint Agnes Sanatorium | quest:cannery | receiver:800 | The lullaby again, clearer - and a nurse's voice: "Saint Agnes. The children are asleep." | Saint Agnes Sanatorium | beside | quest | Saint Agnes Sanatorium | 4
 plan rule effigy | island:Effigy Shoals | day:8 | receiver:700 | On the eighth night the hum has words, and a bearing: sandbars, and figures standing on them. | Effigy Shoals | beside | note:Who made them | Effigy Shoals | 4
 plan rule returning | island:The Returning Islet | day:2:again | ahead:400 | A small grey rock ahead with one palm, and a hut on stilts. A candle is lit. | The Returning Islet

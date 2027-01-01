@@ -318,8 +318,14 @@ place Note_Paper halnote at -44 -67 ground yaw=40
 call treasure x=-58 z=-64 r=12 n=1 seed=32013 kind=0
 prop treasure32013 treasure.loot=MetalOre*3;TitaniumOre*1;Hinge*1
 
+# 01-02 (player report: the first fights came unannounced, with no gear): supplies on the way in, before the first fight
+place "Box Small" gearcrate at -42 -76 ground sit yaw=20
+note gearcrate Expedition stores | Spare kit: a bow, arrows and salve. The boars up at the stone temple are no joke. H.B.
+loot gearcrate Bow*1;Arrow_Stone*18;HealingSalve*3
+prop gearcrate loot.refill=0
+
 quest title=The Boar King of Thornwood
-quest intro=A jungle island split by a deep gorge. On the beach below the temple hill, an explorer's camp - abandoned in a hurry, the diary still on a crate.
+quest intro=A jungle island split by a deep gorge. On the beach below the temple hill, an explorer's camp - abandoned in a hurry, the diary still on a crate. Boars rule the hill: bring a bow, or take the expedition's stores at the camp.
 step reach|camp|1|Land on the beach in front of the temple hill and find the explorer's camp
 step read|Explorer's diary|1|Read the explorer's diary
 step read|Map of Thornwood|1|Study the expedition's map on the board by the tent

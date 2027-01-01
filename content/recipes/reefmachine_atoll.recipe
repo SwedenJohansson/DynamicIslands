@@ -266,8 +266,14 @@ prop radivesecret loot.refill=0
 note racairn Reef cairn | A cairn of coral and iron on the peak, a page of Ines's radio log under the top stone:\n\nNight two. The intake hums like a throat. I put the radio to the frames and listened for an hour, and I am sure now: under the pulse, a man talks back to it. Not to us. To it. The same word, then a name I cannot make out.\n\nHedda let me sleep the watch through, which she never does. Teo cooked. It was terrible and I ate all of it.\n\nThe needle wants us west, to three rocks with masts on them. The masts are dead. Somebody pointed them wrong on purpose, Hedda thinks. - I.
 note teoreef Teo's complaint | TEO'S COMPLAINT - pinned under a shell on a box by the frames\n\nTo whoever runs this reef:\n\nYour stingrays bit me. Your puffers puffed at me. Your water pulls one way and I wanted to go the other. Your coral is in rows, like a vegetable garden for a giant, and I find that rude.\n\nHedda says the frames are a machine and the reef is just the paint. Ines put her ear on an iron post and said it is breathing. I put my ear on it too and got a cold ear.\n\nFive stars for the view. One star for everything else. We are going on. Hedda says I have to stop leaving reviews.\n\n- T. Varga
 note keeperlog Keeper's log: Intake | A sheet of oilcloth nailed inside the cage, in a careful old hand:\n\nKEEPER'S LOG. Intake 4.\n\nCalling. Calling. Station, this is the Keeper. The intake is clear again; I scraped it myself, all four rows, with these hands that are too old for it.\n\nThree of them came through last week, following my beacon - a captain, a smoker and the girl from the deep with the good radio. They camped where I told them with the light. They will do. Five posts want five pairs of hands, and I have only the one pair.\n\nThe masts at the three rocks are lying. I will turn them true again. Calling. Calling. Answer me, Mara.
+# 01-02 (player report: the first fights came unannounced, with no gear): supplies on the way in, before the first fight
+place "Box Small" gearcrate at 3 36 ground sit yaw=160
+note gearcrate Service crew crate | Dive kit: a spear and salve. Stingrays and puffer fish swim among the frames.
+loot gearcrate Spear_Scrap*1;HealingSalve*3
+prop gearcrate loot.refill=0
+
 quest title=The Intake
-quest intro=Iron frames in a lagoon, coral over them. Go ashore by the first row.
+quest intro=Iron frames in a lagoon, coral over them. Go ashore by the first row. Stingrays guard the frames: bring a spear, or take the crate on the north landing.
 step reach|frame_row|1|Go ashore by the rows of iron frames in the lagoon
 step read|Frame plate|1|Read the plate on the first frame
 step kill|Stingray|2|Drive off the two stingrays in the lagoon

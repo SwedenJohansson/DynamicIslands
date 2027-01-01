@@ -19,6 +19,10 @@ zone fleet_stall
 expect step 5
 open Free Fleet stall
 wait 3
+# 01-02: and the net launcher for the coop hen
+expect item NetGun 1
+expect item NetCanister 3
+wait 3
 expect step 6
 read Complaint No. 230
 expect step 7

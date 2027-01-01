@@ -10,6 +10,8 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **Storylines warn you before the first fight or catch** (players): on the first two islands of the storylines, the signal and the quest say what to bring, and supplies wait on the way in (bow, arrows and salve, a spear, or a net launcher with nets).
+- **Easier first islands** (players): Frontier Beacon and Spirecrest Roofs have two screechers instead of three, and Marrow Key Museum two hyenas.
 - **Ten giants of the deep sea** (players and island makers): sawfish, hammerhead, nautilus, thunder ray, whorl shark, plesiosaur, spider crab, armoured fish, colossal squid and mosasaur, four to nine
   metres long, from medium to very hard. They live in the deep water round islands and guard what lies under them; nobody has to fight them. Every attack shows itself before it comes, below half their
   health the hard ones get quicker and the very hard ones do something new. In the editor they are under Sea creatures ([guide, monsters](docs/GUIDE.md)).

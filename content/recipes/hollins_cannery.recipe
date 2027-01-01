@@ -300,8 +300,14 @@ prop slipway zone.id=slipway
 prop slipway zone.radius=5
 prop slipway zone.message=The shift bell is still ringing.
 
+# 01-02 (player report: the first fights came unannounced, with no gear): supplies on the way in, before the first fight
+place "Box Small" gearcrate at -11 -11 ground sit yaw=90
+note gearcrate Night shift kit | For the night shift: a spear and salve. The rats in the cold store bite.
+loot gearcrate Spear_Scrap*1;HealingSalve*2
+prop gearcrate loot.refill=0
+
 quest title=The Night Shift
-quest intro=A cannery, its doors open, its slipway running down into the sea. Make for the cannery and walk up the slipway.
+quest intro=A cannery, its doors open, its slipway running down into the sea. Make for the cannery and walk up the slipway. Rats have the cold store: bring a spear, or take the night shift's kit by the slipway.
 step reach|slipway|1|Make for the cannery and walk up the slipway
 step read|Shift log - night of the 14th|1|Read the shift log on the hall's table
 step reach|hillfoot|1|Find the path up Smokehouse Hill, the hill with the radio mast

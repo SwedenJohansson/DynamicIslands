@@ -11,8 +11,8 @@ plan random on
 plan story on
 
 # --- The story: a big quest island after each of Raft's (done when its quest is) -------------------------------------
-plan rule cove | island:Wreckers' Cove | start | receiver:700 | Under the Radio Tower's signal hides another: a lantern code, blinking over and over. | Wreckers' Cove | after:RadioTower | quest
-plan rule thornwood | island:Thornwood | start | receiver:900 | The Vasagatan's radio picks up drums - and an explorer's call for help from a jungle island. | Thornwood | after:Vasagatan | quest
+plan rule cove | island:Wreckers' Cove | start | receiver:700 | Under the Radio Tower's signal hides another: a lantern code, blinking over and over. Rats nest there: bring a spear, or look in the wreck's captain's chest. | Wreckers' Cove | after:RadioTower | quest
+plan rule thornwood | island:Thornwood | start | receiver:900 | The Vasagatan's radio picks up drums - and an explorer's call for help from a jungle island. "Boars!" he shouts. "Bring a bow, or use our stores at the camp." | Thornwood | after:Vasagatan | quest
 plan rule scrapyard | island:Scrapyard Haven | start | receiver:900 | Balboa's radio mast catches a trader's broadcast: Scrapyard Haven, open for business. | Scrapyard Haven | after:Balboa | quest
 plan rule ironreef | island:Ironreef Caverns | start | receiver:900 | A mining company's beacon, still running after all these years. | Ironreef Caverns | after:CaravanTown | quest
 plan rule metropolis | island:The Drowned Metropolis | start | receiver:1000:engine=yes | Tangaroa's archives name a sister city: Meridian, drowned when the water rose. | The Drowned Metropolis | after:Tangaroa | quest

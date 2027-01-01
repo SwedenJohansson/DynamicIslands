@@ -22,6 +22,9 @@ expect step 3
 read Marigold's log
 expect step 4
 open Captain's chest
+# 01-02: a spear and salve for the rats in the den
+expect item Spear_Scrap 1
+expect item HealingSalve 2
 expect story denkey 1
 expect step 6
 

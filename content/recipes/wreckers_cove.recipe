@@ -358,8 +358,8 @@ story denkey|Smugglers' tally key|quest:Vasagatan_RedKey|A heavy iron key on a t
 story lanternkey|Lantern key|quest:Varuna_CraneKey|The key to the false lantern's fuel cock, from the drowned pilot's sea chest.
 note notice Hamlet notice | WRECKERS' COVE\n\nNO SHIPS PAST THE LANTERN AFTER DARK.\nWhat the sea brings in is shared out at the longhouse.\nThe den is for the crates. Keep the rats out of it.
 note marigoldlog Marigold's log | LOG OF THE SCHOONER MARIGOLD\n\nDay 9: A light ahead, steady and red: the harbour light of a channel the chart doesn't show. Captain says follow it.\nDay 10: We struck at the cove's mouth. The light didn't move. It isn't a harbour - it's a lantern on a pole.\nDay 11: Men came from the shore and took everything. The captain hid the smugglers' tally key in his chest, the one thing that proves what they took - they keep our cargo in a sea cave in the cliff.
-note captainchest Captain's chest | The Marigold's captain's chest, wedged under his bunk: the smugglers' tally key on a tarred cord, his pistol (rusted), a little dry food.
-loot captainchest story:denkey*1;Rope*2;Plank*6
+note captainchest Captain's chest | The captain's chest under his bunk: the smugglers' tally key, a spear and salve. A card says: rats in the den, take these.
+loot captainchest story:denkey*1;Rope*2;Plank*6;Spear_Scrap*1;HealingSalve*2
 prop captainchest loot.refill=0
 note strongbox Smugglers' strongbox | The smugglers' strongbox at the back of the den: a list of ships, a purse of bolts - and where the lantern key should be, a slip: "Key's with Jory on the Crown. Ask him. - W."
 loot strongbox Bolt*8;Nail*12;Rope*2
@@ -404,7 +404,7 @@ prop rats creature.zone=den
 call treasure x=-12 z=4 r=30 n=2 seed=51
 
 quest title=The False Lantern
-quest intro=A quiet cove with a wreck on the reef at its mouth - and a lantern still burning on the point. The hamlet on the beach, past the wreck, is the place to start.
+quest intro=A quiet cove with a wreck on the reef at its mouth - and a lantern still burning on the point. The hamlet on the beach, past the wreck, is the place to start. Rats have the smugglers' den: bring a spear, or look in the captain's chest.
 step reach|cove|1|Sail in past the wrecked Marigold and land at the wreckers' hamlet
 step read|Hamlet notice|1|Read the notice board by the longhouse - the wreckers' own rules
 step reach|aboard|1|Wade out to the wrecked Marigold on the reef at the cove's mouth

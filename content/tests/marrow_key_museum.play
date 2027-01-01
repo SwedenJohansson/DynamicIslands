@@ -6,6 +6,14 @@
 island Marrow Key Museum
 offset 0 0
 expect step 0
+# 01-02: the supplies on the way in, before the first fight (they must be in reach and hold their things)
+at 4 -11.7
+reach Kett's spare kit
+open Kett's spare kit
+wait 3
+expect item Bow 1
+expect item Arrow_Stone 18
+expect item HealingSalve 3
 expect title Someone Got Here First
 wait 3
 expect hidden ambushzone

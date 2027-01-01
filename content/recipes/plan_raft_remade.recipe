@@ -11,7 +11,7 @@ plan new Raft Remade
 plan description Raft's story as you know it - but every story island is made anew: new land, new missions, other monsters and a boss on each. Its blueprints are still there, so the raft gets everything the story needs. Its main islands are as big as Raft's own big islands, each a one-hour adventure: hills, set-pieces and secrets round its quest.
 plan random on
 plan story on
-plan rule radioremade | island:Radio Tower Remade | start | receiver:600 | The Receiver picks up a radio tower - but not the one you remember. | Radio Tower | instead:RadioTower | quest
+plan rule radioremade | island:Radio Tower Remade | start | receiver:600 | The Receiver picks up a radio tower - but not the one you remember. Something screeches on it: bring a bow, or use the crate at the landing. | Radio Tower | instead:RadioTower | quest
 plan rule vasagatanremade | island:Vasagatan Remade | start | receiver:800 | A ship's distress beacon, looping the same three words. | Vasagatan | instead:Vasagatan | quest
 plan rule balboaremade | island:Balboa Remade | start | receiver:900 | A ranger station calls from a jungle mountain. | Balboa | instead:Balboa | quest
 plan rule caravanremade | island:Caravan Town Remade | start | receiver:900 | A trader's jingle, then static: Caravan Town is open - mostly. | Caravan Town | instead:CaravanTown | quest

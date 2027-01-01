@@ -10,7 +10,7 @@ plan new Relic of the Seventh Tide
 plan description Professor Kett's hunt for the engine that raised the sea, woven into Raft's own story: a looted museum, a sandstone mesa in Balboa's place, a buried necropolis, a mooring mast, a hollow fang of rock, a giant astride a strait - and before Utopia, the Tide Engine. Two side islands turn up on the way. Its main islands are about 80% the size of Raft's own big islands.
 plan random on
 plan story on
-plan rule museum | island:Marrow Key Museum | km:3 | receiver:600 | A museum's alarm, looping on the Receiver - and a man's voice under it: "Kett here. Someone got here first." | Marrow Key Museum | after:RadioTower | quest
+plan rule museum | island:Marrow Key Museum | km:3 | receiver:600 | A museum's alarm, looping on the Receiver - and a man's voice under it: "Kett here. Someone got here first." "Bring a bow - or use my spare kit by the steps." | Marrow Key Museum | after:RadioTower | quest
 plan rule mesa | island:Sunstaff Mesa | quest:museum | receiver:800 | Kett's next broadcast: a mesa of red sandstone, his map room on top. | Sunstaff Mesa | instead:Balboa | quest
 plan rule necro | island:Sandsunk Necropolis | visit:mesa | receiver:900 | From the mesa's map room the Receiver finds a dig's beacon: a necropolis half under the sand. | Sandsunk Necropolis | after:CaravanTown | quest
 plan rule mast | island:Skyhook Mast | rule:necro | receiver:900 | A mooring mast's beacon on 900, blinking for an airship that never came. | Skyhook Mast | after:Tangaroa | step:5

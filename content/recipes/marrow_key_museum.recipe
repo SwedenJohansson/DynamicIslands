@@ -244,14 +244,20 @@ prop ambushzone zone.repeat=never
 prop ambushzone obj.name=ambushzone
 prop ambushzone beh.hidden=1
 prop ambushzone zone.message=Lean tan dogs on the path - Syndicate hyenas, left to watch the door!
-prop hyenas creature.count=3
+prop hyenas creature.count=2
 prop hyenas creature.respawn=0
 prop hyenas creature.zone=ambush
 prop hyenas tint.color=#c8a46a
 prop hyenas tint.amount=0.5
 
+# 01-02 (player report: the first fights came unannounced, with no gear): supplies on the way in, before the first fight
+place "Box Small" gearcrate at 4 -13 ground sit yaw=200
+note gearcrate Kett's spare kit | A bow, arrows and salve. Whoever got here first left hyenas behind. Keep it close. - Kett
+loot gearcrate Bow*1;Arrow_Stone*18;HealingSalve*3
+prop gearcrate loot.refill=0
+
 quest title=Someone Got Here First
-quest intro=A museum on a coral key, its doors open. Make for the sandstone museum with the pillars and go up the steps.
+quest intro=A museum on a coral key, its doors open. Make for the sandstone museum with the pillars and go up the steps. Hyenas were left behind: bring a bow, or take Kett's spare kit by the steps.
 step reach|museum_steps|1|Make for the sandstone museum and go up its steps
 step read|Curator's report|1|Read the curator's report on his desk
 step read|Exhibit 7 card|1|Read the Exhibit 7 card by the empty case
@@ -262,7 +268,7 @@ step collect|story:safekey|1|Climb the mast and take the safe's key from the sig
 step read|Syndicate orders|1|Find the Syndicate's grey launch pulled up on the beach and read their orders
 step open|Curator's safe|1|Open the curator's safe (the card hides its code; the key is its second lock)
 step collect|story:journal|1|Take Kett's field journal from the safe
-step kill|Hyena|3|Deal with the Syndicate's hyenas outside
+step kill|Hyena|2|Deal with the Syndicate's hyenas outside
 quest done=Kett's journal is yours. Its first page: a mesa with a sundial on top - and a call sign, 800 on the Receiver.
 quest reward=Rope*4;Nail*10;Plank*6
 
