@@ -1419,6 +1419,20 @@ namespace DynamicIslands
 						if (there == null) continue;
 						foreach (int a in here) foreach (int b in there) { TryMove(g, a, b, false); TryMove(g, b, a, false); }
 					}
+					// (and a drop two cells off: under an edge that juts out the nearest spot is caught by it, the next is where the
+					// player lands - a shed's roof and a lift's roof came out as traps, walked off for real, 2027-01-01)
+					for (int n = 0; n < 2; n++)
+					{
+						List<int> off = g.At(i + 2 * di[n], j + 2 * dj[n]);
+						if (off == null) continue;
+						foreach (int a in here)
+							foreach (int b in off)
+							{
+								if (g.Kind[a] != 0 || g.Kind[b] != 0) continue;
+								float fall = g.Pos[a].y - g.Pos[b].y;
+								if (fall > 0.9f) TryMove(g, a, b, false); else if (fall < -0.9f) TryMove(g, b, a, false);
+							}
+					}
 					if (++work % 64 == 0 && slice.ElapsedMilliseconds >= 90) { hbProg++; yield return null; slice.Reset(); slice.Start(); }
 				}
 			}
