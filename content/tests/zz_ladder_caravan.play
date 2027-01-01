@@ -1,0 +1,9 @@
+# Caravan Town Remade: its ladders climbed with Raft's own keys (689, 2027-01-01)
+island Caravan Town Remade
+offset -5.3098 -0.4348
+run CIPace 1
+at 3 0 h=28
+wait 3
+climbup 3 -2.55
+picture ladder_caravan_a -3 27 -9 3 27 -2
+picture ladder_caravan_b 9 30 -7 3 27 -2

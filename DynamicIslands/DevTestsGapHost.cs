@@ -341,7 +341,7 @@ namespace DynamicIslands
 				lastRoguePos = rogue.transform.position;
 				AI_NetworkBehavior_Shark plain = LiveSharks().Where(s => !RogueShark.IsRogue(s)).OrderBy(s => (s.transform.position - rogue.transform.position).sqrMagnitude).FirstOrDefault();
 				Renderer rb = WorldRandomizer.BodyOf(rogue).FirstOrDefault(), pb = plain != null ? WorldRandomizer.BodyOf(plain).FirstOrDefault() : null;
-				float ratio = rb != null && pb != null && pb.bounds.size.magnitude > 0f ? rb.bounds.size.magnitude / pb.bounds.size.magnitude : -1f;
+				float ratio = rb != null && pb != null && pb.transform.lossyScale.magnitude > 0f ? rb.transform.lossyScale.magnitude / pb.transform.lossyScale.magnitude : -1f; // (not the boxes round them: those change with how each lies in the water, x1.58 on 2027-01-01)
 				AI_State_Attack_Entity_Shark bite = rogue.GetComponentInChildren<AI_State_Attack_Entity_Shark>(true);
 				Log("GIANT info: giant " + RogueShark.Giant + " index " + RogueShark.Index + " rust " + RogueShark.LooksRogue(rogue) + " size x" + ratio.ToString("F2", inv) + " hp " +
 					(rogue.networkEntity != null ? rogue.networkEntity.stat_health.Value.ToString("F0", inv) + "/" + rogue.networkEntity.stat_health.Max.ToString("F0", inv) : "?") +

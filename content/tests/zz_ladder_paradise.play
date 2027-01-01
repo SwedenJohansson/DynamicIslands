@@ -1,0 +1,8 @@
+# Paradise Archipelago: its ladders climbed with Raft's own keys (689, 2027-01-01)
+island Paradise Archipelago
+offset -2.022 -4.7242
+run CIPace 1
+at -24 -92 h=1
+wait 3
+climbup -21.5 -92
+picture ladder_paradise_a -29 5 -92 -21 0 -92

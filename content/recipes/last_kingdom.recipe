@@ -131,40 +131,64 @@ brush flatten at 143.5 -120.0 r=13 s=20 frames=300 h=10.0
 brush flatten at 147.5 -122.2 r=13 s=20 frames=300 h=10.0
 brush flatten at 151.5 -124.4 r=13 s=20 frames=300 h=10.0
 brush flatten at 155.5 -126.6 r=13 s=20 frames=300 h=10.0
-brush flatten at 115.5 -101 r=7 s=20 frames=300 h=3.0
-brush flatten at 119.5 -105 r=7 s=20 frames=300 h=3.0
-brush flatten at 167.5 -133.2 r=7 s=20 frames=300 h=3.0
-brush flatten at 171 -135.1 r=7 s=20 frames=300 h=3.0
-brush flatten at 123.5 -109.0 r=9 s=20 frames=300 h=3.0
-brush flatten at 127.5 -111.2 r=9 s=20 frames=300 h=3.0
-brush flatten at 131.5 -113.4 r=9 s=20 frames=300 h=3.0
-brush flatten at 135.5 -115.6 r=9 s=20 frames=300 h=3.0
-brush flatten at 139.5 -117.8 r=9 s=20 frames=300 h=3.0
-brush flatten at 143.5 -120.0 r=9 s=20 frames=300 h=3.0
-brush flatten at 147.5 -122.2 r=9 s=20 frames=300 h=3.0
-brush flatten at 151.5 -124.4 r=9 s=20 frames=300 h=3.0
-brush flatten at 155.5 -126.6 r=9 s=20 frames=300 h=3.0
-brush flatten at 159.5 -128.8 r=9 s=20 frames=300 h=3.0
-brush flatten at 163.5 -131.0 r=9 s=20 frames=300 h=3.0
-brush smooth from 123.5 -109 to 163.5 -131 r=14 s=10 frames=60
-brush flatten at 123.5 -109.0 r=4 s=20 frames=300 h=-2.50
-brush flatten at 127.5 -111.2 r=4 s=20 frames=300 h=-2.50
-brush flatten at 131.5 -113.4 r=4 s=20 frames=300 h=-2.50
-brush flatten at 135.5 -115.6 r=4 s=20 frames=300 h=-2.50
-brush flatten at 139.5 -117.8 r=4 s=20 frames=300 h=-2.50
-brush flatten at 143.5 -120.0 r=4 s=20 frames=300 h=-2.50
-brush flatten at 147.5 -122.2 r=4 s=20 frames=300 h=-2.50
-brush flatten at 151.5 -124.4 r=4 s=20 frames=300 h=-2.50
-brush flatten at 155.5 -126.6 r=4 s=20 frames=300 h=-2.50
-brush flatten at 159.5 -128.8 r=4 s=20 frames=300 h=-2.50
-brush flatten at 163.5 -131.0 r=4 s=20 frames=300 h=-2.50
-brush smooth from 123.5 -109 to 163.5 -131 r=9 s=5 frames=20
-# (688: both its ends still had a bank across, 2.3 m at the lake, 1 m at the sea)
-brush flatten at 111.5 -98 r=4 s=20 frames=300 h=-2.50
-brush flatten at 115.5 -101 r=4 s=20 frames=300 h=-2.50
-brush flatten at 119.5 -105 r=4 s=20 frames=300 h=-2.50
-brush flatten at 167.5 -133.2 r=4 s=20 frames=300 h=-2.50
-brush flatten at 171 -135.1 r=4 s=20 frames=300 h=-2.50
+brush flatten at 123.5 -109.0 r=9.5 s=20 frames=300 h=4
+brush flatten at 127.5 -111.2 r=9.5 s=20 frames=300 h=4
+brush flatten at 131.5 -113.4 r=9.5 s=20 frames=300 h=4
+brush flatten at 135.5 -115.6 r=9.5 s=20 frames=300 h=4
+brush flatten at 139.5 -117.8 r=9.5 s=20 frames=300 h=4
+brush flatten at 143.5 -120.0 r=9.5 s=20 frames=300 h=4
+brush flatten at 147.5 -122.2 r=9.5 s=20 frames=300 h=4
+brush flatten at 151.5 -124.4 r=9.5 s=20 frames=300 h=4
+brush flatten at 155.5 -126.6 r=9.5 s=20 frames=300 h=4
+brush flatten at 159.5 -128.8 r=9.5 s=20 frames=300 h=4
+brush flatten at 163.5 -131.0 r=9.5 s=20 frames=300 h=4
+brush flatten at 123.5 -109.0 r=7.5 s=20 frames=300 h=1.5
+brush flatten at 127.5 -111.2 r=7.5 s=20 frames=300 h=1.5
+brush flatten at 131.5 -113.4 r=7.5 s=20 frames=300 h=1.5
+brush flatten at 135.5 -115.6 r=7.5 s=20 frames=300 h=1.5
+brush flatten at 139.5 -117.8 r=7.5 s=20 frames=300 h=1.5
+brush flatten at 143.5 -120.0 r=7.5 s=20 frames=300 h=1.5
+brush flatten at 147.5 -122.2 r=7.5 s=20 frames=300 h=1.5
+brush flatten at 151.5 -124.4 r=7.5 s=20 frames=300 h=1.5
+brush flatten at 155.5 -126.6 r=7.5 s=20 frames=300 h=1.5
+brush flatten at 159.5 -128.8 r=7.5 s=20 frames=300 h=1.5
+brush flatten at 123.5 -109.0 r=6 s=20 frames=300 h=-0.3
+brush flatten at 127.5 -111.2 r=6 s=20 frames=300 h=-0.3
+brush flatten at 131.5 -113.4 r=6 s=20 frames=300 h=-0.3
+brush flatten at 135.5 -115.6 r=6 s=20 frames=300 h=-0.3
+brush flatten at 139.5 -117.8 r=6 s=20 frames=300 h=-0.3
+brush flatten at 143.5 -120.0 r=6 s=20 frames=300 h=-0.3
+brush flatten at 147.5 -122.2 r=6 s=20 frames=300 h=-0.3
+brush flatten at 151.5 -124.4 r=6 s=20 frames=300 h=-0.3
+brush flatten at 155.5 -126.6 r=6 s=20 frames=300 h=-0.3
+brush flatten at 159.5 -128.8 r=6 s=20 frames=300 h=-0.3
+brush smooth from 123.5 -109 to 159.5 -128.8 r=14 s=10 frames=60
+brush flatten at 123.5 -109.0 r=4 s=20 frames=300 h=-2.5
+brush flatten at 127.5 -111.2 r=4 s=20 frames=300 h=-2.5
+brush flatten at 131.5 -113.4 r=4 s=20 frames=300 h=-2.5
+brush flatten at 135.5 -115.6 r=4 s=20 frames=300 h=-2.5
+brush flatten at 139.5 -117.8 r=4 s=20 frames=300 h=-2.5
+brush flatten at 143.5 -120.0 r=4 s=20 frames=300 h=-2.5
+brush flatten at 147.5 -122.2 r=4 s=20 frames=300 h=-2.5
+brush flatten at 151.5 -124.4 r=4 s=20 frames=300 h=-2.5
+brush flatten at 155.5 -126.6 r=4 s=20 frames=300 h=-2.5
+brush flatten at 159.5 -128.8 r=4 s=20 frames=300 h=-2.5
+brush smooth from 123.5 -109 to 159.5 -128.8 r=8 s=10 frames=40
+brush flatten at 123.5 -109.0 r=3 s=20 frames=300 h=-2.5
+brush flatten at 127.5 -111.2 r=3 s=20 frames=300 h=-2.5
+brush flatten at 131.5 -113.4 r=3 s=20 frames=300 h=-2.5
+brush flatten at 135.5 -115.6 r=3 s=20 frames=300 h=-2.5
+brush flatten at 139.5 -117.8 r=3 s=20 frames=300 h=-2.5
+brush flatten at 143.5 -120.0 r=3 s=20 frames=300 h=-2.5
+brush flatten at 147.5 -122.2 r=3 s=20 frames=300 h=-2.5
+brush flatten at 151.5 -124.4 r=3 s=20 frames=300 h=-2.5
+brush flatten at 155.5 -126.6 r=3 s=20 frames=300 h=-2.5
+brush flatten at 159.5 -128.8 r=3 s=20 frames=300 h=-2.5
+# (688: both its ends still had a bank across, 2.3 m at the lake, 1 m at the sea: cut, and nothing heaped up beside)
+brush flatten at 117.3 -103.0 r=5 s=20 frames=300 h=-2.3
+brush flatten at 119.5 -105.0 r=5 s=20 frames=300 h=-2.3
+brush flatten at 163.5 -131.0 r=4 s=20 frames=300 h=-2.5
+brush flatten at 167.0 -132.8 r=3 s=20 frames=300 h=-2.5
 # (the spire left between the glade's pass and the hermit's, and the sharp edges the cuts left, lowered and smoothed;
 # then the ways once more)
 brush flatten at 13.0 99.0 r=5 s=20 frames=300 h=12.0
@@ -172,6 +196,10 @@ brush flatten at 14.0 95.5 r=4 s=20 frames=300 h=14.0
 brush flatten at 17.0 93.0 r=3.5 s=20 frames=300 h=17.0
 brush smooth at 13 98 r=8 s=10 frames=60
 brush smooth at 13 111 r=6 s=10 frames=60
+brush flatten at 7.5 107 r=3 s=20 frames=300 h=8.3
+brush smooth at 7.5 107 r=6 s=10 frames=60
+brush flatten at 18.5 92 r=4 s=20 frames=300 h=13.5
+brush smooth at 17.5 93 r=7 s=10 frames=60
 brush flatten at -50.0 12.0 r=3.5 s=20 frames=300 h=6.5
 brush flatten at -50.0 18.0 r=3.5 s=20 frames=300 h=5.5
 brush flatten at -60.0 21.5 r=3.5 s=20 frames=300 h=3.0

@@ -1,0 +1,9 @@
+# Rig Seventeen: the control room's wooden ladder climbed with Raft's own keys (689, 2027-01-01)
+island Rig Seventeen
+
+run CIPace 1
+at 42 -12.5 h=13.5
+wait 3
+climbup 44.76 -12.5 h=12.4
+walk 45.6 -12.5 to 48 -12 below=17.5 h=15.4
+picture ladder_rig_a 38 16 -8 45 14.5 -12.5

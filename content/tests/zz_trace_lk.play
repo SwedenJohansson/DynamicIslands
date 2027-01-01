@@ -21,6 +21,7 @@ expect me -28 -49.5 2
 walk -28 -49.5 to -30.3 -49.2 to -33.3 -49 to -34.2 -48.6 to -34.5 -46.5
 expect me -34.5 -46.5 2
 picture trace_a 1 11.5 104 16 9.5 102.5
+picture trace_o -4 16 112 14 10 98
 picture trace_h 24 13.5 108 12 10 101
 picture trace_b -44 14 42 -33 9 46
 picture trace_c -66 9 9 -53 2 18

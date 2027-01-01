@@ -110,7 +110,7 @@ place RT_Floodlight riglights at -5 4 y=3.1 sit
 pop
 place Zone_Trigger controlroom at 48 -9 h=16.5
 for lh 12.4 15 2.42
-place Block_Ladder - at 44.76 -12.5 h=$lh yaw=270
+place Block_Ladder - at 44.76 -12.5 h=$lh yaw=90
 next
 for bx 34 39 1.5
 place Block_Floor_Wood - at $bx -9 h=12.35

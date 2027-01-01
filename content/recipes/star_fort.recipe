@@ -194,8 +194,7 @@ pop
 place LandmarkLadder_6m - at 8.3 3 h=28.05 yaw=270
 place LandmarkLadder_6m - at 8.3 3 h=34.05 yaw=270
 # (688, 2027-01-01: the study's door opened onto the air, 3 m up and 3 m from the ladder: one straight up to its sill)
-place Block_Ladder - at 8.24 0 h=28.05 yaw=90
-place Block_Ladder - at 8.24 0 h=30.47 yaw=90
+place LandmarkLadder_6m - at 8.3 -0.5 h=28.05 yaw=270 sy=0.52
 
 # --- The magazine in its pit beside the keep: steps down, the door (a hinged wall) and the four-key lock; inside the
 # gunner's chart, the racks with two dry kegs, the shot pile, the dark --------------------------------------------------------
