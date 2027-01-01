@@ -1,0 +1,6 @@
+# the cookbook lies on the table (noteunder.py, 2027-01-01)
+island Timberline Haul
+offset 0 0
+at -24.6 6.3 h=9
+wait 4
+picture cookbook_a -24.9 9.9 6.4 -23.8 8.9 5.3 light

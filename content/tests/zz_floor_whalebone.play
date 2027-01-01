@@ -1,0 +1,7 @@
+# the shack floor and its corners from inside (shackfloor.py, 2027-01-01)
+island Whalebone Bay
+offset 0.5516 0.197
+at -50 11.5 h=11.200000000000001
+wait 4
+picture floor_wb_a -50 12.3 11.5 -55.8 10.4 5.8 light
+picture floor_wb_b -52.3 12.4 9.2 -55.8 10.4 5.8 light

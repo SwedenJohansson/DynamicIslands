@@ -1,0 +1,7 @@
+# the shack floor and its corners from inside (shackfloor.py, 2027-01-01)
+island Ironreef Caverns
+offset 1.9123 0.2444
+at 77.3 -17 h=4.2
+wait 4
+picture floor_ir_a 77.3 5.3 -17 71.3 3.4 -11.2 light
+picture floor_ir_b 75 5.4 -14.6 71.3 3.4 -11.2 light

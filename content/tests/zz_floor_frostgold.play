@@ -1,0 +1,7 @@
+# the shack floor and its corners from inside (shackfloor.py, 2027-01-01)
+island Frostgold Creek
+offset 0.1079 0.9975
+at 11 -35 h=4.0
+wait 4
+picture floor_fg_a 11 5.1 -35 7.8 3.2 -29 light
+picture floor_fg_b 9.7 5.2 -32.6 7.8 3.2 -29 light
