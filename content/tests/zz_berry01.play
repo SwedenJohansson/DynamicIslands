@@ -1,0 +1,9 @@
+# berry bushes on another island, to compare with (2027-01-01)
+island Opening Move
+offset 0 0
+at 15 -1 h=23
+wait 3
+picture berry01_a 14.6 24.8 0.6 12.1 23.7 -1.8
+picture berry01_b 9.6 24.8 0.6 12.1 23.7 -1.8
+picture berry01_c 14.5 24.8 -4.2 12.1 23.7 -1.8
+picture berry01_d 22 11.8 -23 19.5 10.6 -25.5

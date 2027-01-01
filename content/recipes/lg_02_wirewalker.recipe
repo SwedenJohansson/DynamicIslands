@@ -1932,6 +1932,11 @@ clear at -17.4 -25.6 r=1.2 all only=^Pickup_Landmark_PineappleLandmark\b
 clear at -12.2 25.8 r=1.2 all only=^Pickup_Landmark_Flower_White\b
 clear at -24.3 -35.1 r=1.2 all only=^Log\b
 clear at 20.7 -38.8 r=1.2 all only=^SmallBoulder2\b
+clear at -62.5 -58.3 r=1.2 all only=^Bamboo_1\b
+clear at -61.2 -51.1 r=1.2 all only=^Bamboo_1\b
+clear at -53.5 -60.8 r=1.2 all only=^Bamboo_1\b
+clear at -52.2 -47.7 r=1.2 all only=^Bamboo_1\b
+clear at -57.2 -61.8 r=1.2 all only=^Bamboo_1\b
 # zipline paths
 clear from -31.0 19.4 to -4.6 35.4 r=0.6 all body only=Tree(?!Log|_Stump)
 clear from 17.8 36.8 to 39.0 13.6 r=0.6 all body only=Tree(?!Log|_Stump)
