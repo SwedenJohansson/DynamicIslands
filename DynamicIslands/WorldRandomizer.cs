@@ -538,6 +538,11 @@ namespace DynamicIslands.Editor
 		{
 			PickupItem_Networked net = l.GetComponent<PickupItem_Networked>();
 			if (net != null && net.ObjectIndex != 0) return net.ObjectIndex;
+			// (the island itself has none: the first number Raft gave one of its pickups at this spawn, saved and sent to who joins.
+			// By where it is alone, a player who joined after a world shift had another key: ore in other lumps, crates elsewhere)
+			if (l.landmarkItems != null)
+				foreach (LandmarkItem i in l.landmarkItems)
+					if (i != null && i.connectedBehaviourID != null && i.connectedBehaviourID.ObjectIndex != 0) return i.connectedBehaviourID.ObjectIndex;
 			// (none: by where it is - kept through world shifts, which move it but don't make it another spawn; a pooled
 			// island moved somewhere else is one)
 			Vector3 p = l.transform.position;
