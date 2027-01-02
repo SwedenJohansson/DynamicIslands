@@ -8,7 +8,7 @@ hour 11
 weather Calm
 
 empty
-picture wc_seacave_out -2.3 6 -16.3 -50.4 3 -64.4
+picture wc_seacave_out -12 6 -25 -50.4 3 -64.4
 # (11-17 w15, lesson 170) swim in under water to where the tunnel leaves the sea, walk the dry rest, walk back, swim out
 at -14.3 -28.3 h=-2
 swim -14.3 -28.3 -3.5 to -20 -34 -3.5

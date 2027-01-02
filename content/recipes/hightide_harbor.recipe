@@ -68,6 +68,18 @@ call r2_pad x=18 z=-86 r=11 h=3
 # Gull Head: summit 18 m, base r 20, the trail from the foot toward the house
 call hw_mount x=84 z=-4 b=20 h=18
 call hw_trail x=84 z=-4 b=20 h=18 a0=-26.57 turn=300 n=34 h0=3
+# (reach 01-02-27: the trail's foot stood alone in the inlet, the way from the shore dipped under the sea before it: a strip
+# of beach along the hill's foot, from the shore to the trail)
+brush flatten at 74.2 12.8 r=2.6 s=20 frames=300 h=3
+brush flatten at 73.7 11 r=2.6 s=20 frames=300 h=3
+brush flatten at 73.2 9.2 r=2.6 s=20 frames=300 h=3
+brush flatten at 72.6 7.6 r=2.6 s=20 frames=300 h=3
+brush flatten at 71.6 6.2 r=2.6 s=20 frames=300 h=3
+brush flatten at 70 5.2 r=2.6 s=20 frames=300 h=3
+brush flatten at 68.2 4.4 r=2.6 s=20 frames=300 h=3
+brush auto at 72.4 9 r=6 s=10 frames=25
+clear from 74.2 12.8 to 72 6.8 r=2.2
+clear from 72 6.8 to 68.2 4.4 r=2.2
 clear from -12 -16 to -12 16 r=10
 clear from -1.5 -13 to -1.5 13 r=4
 clear at 2.75 -6.5 r=7
