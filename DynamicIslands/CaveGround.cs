@@ -96,7 +96,7 @@ namespace DynamicIslands.Editor
 		/// </summary>
 		public static void EditorTick(Terrain land, bool busy)
 		{
-			if (land == null || busy || Time.realtimeSinceStartup < nextLook) return;
+			if (land == null || busy || Time.realtimeSinceStartup < nextLook || Time.realtimeSinceStartup < HoldUntil) return;
 			nextLook = Time.realtimeSinceStartup + 1f;
 			try
 			{
@@ -108,6 +108,29 @@ namespace DynamicIslands.Editor
 				EditorCut(land, caves);
 			}
 			catch (System.Exception e) { changed = false; Debug.LogWarning("[CUSTOM ISLANDS] Cave ground (editor): " + e.Message); }
+		}
+
+		/// <summary>No cut by the clock till then (a recipe being built cuts at its own steps, EditorCatchUp and EditorOwn: a cut that
+		/// came between two strokes on one computer and after them on another gave the same recipe two grounds, Old Mine Islet
+		/// 2027-01-02). A time, not a switch, so a build that is broken off doesn't leave the editor without its cut.</summary>
+		internal static float HoldUntil;
+
+		/// <summary>The editor's ground at its own heights, the cut taken back till the next look (a recipe's terrain steps: on the
+		/// ground eased up to a den's floor they made that mound part of the island's own ground). lo, hi: only when the cut moved
+		/// a point between them (world x, z).</summary>
+		internal static void EditorOwn(Terrain land, Vector2? lo = null, Vector2? hi = null)
+		{
+			if (land == null || land != lastLand || (editorDug.Count == 0 && editorCut.Count == 0)) return;
+			if (lo.HasValue && hi.HasValue)
+			{
+				int res = land.terrainData.heightmapResolution;
+				float sx = land.terrainData.size.x / (res - 1), sz = land.terrainData.size.z / (res - 1);
+				Vector3 o = land.transform.position;
+				if (!editorDug.Keys.Any(k => { float x = o.x + k % res * sx, z = o.z + k / res * sz; return x >= lo.Value.x && x <= hi.Value.x && z >= lo.Value.y && z <= hi.Value.y; })) return;
+			}
+			EditorBack(land);
+			lastLook = double.NaN;
+			changed = true;
 		}
 
 		/// <summary>The editor's cut made now (tests). How many cells are cut; dug: how many points are let down.</summary>
@@ -139,6 +162,18 @@ namespace DynamicIslands.Editor
 		{
 			editorDug.Clear();
 			lastLook = double.NaN;
+		}
+
+		/// <summary>An undo step's heights (those of at) without the cut: put back later, over another cut, they would keep this one's mound.</summary>
+		internal static void EditorOwnHeights(TerrainData data, RectInt at, float[,] heights)
+		{
+			if (data == null || lastLand == null || lastLand.terrainData != data || heights == null) return;
+			int res = data.heightmapResolution;
+			foreach (KeyValuePair<int, Vector2> d in editorDug)
+			{
+				int z = d.Key / res - at.y, x = d.Key % res - at.x;
+				if (z >= 0 && x >= 0 && z < heights.GetLength(0) && x < heights.GetLength(1) && Mathf.Abs(heights[z, x] - d.Value.y) < 1e-6f) heights[z, x] = d.Value.x;
+			}
 		}
 
 		/// <summary>The editor's island being saved: its heights (all of them, [z, x]) as they are without the cut - the ground's own.</summary>
@@ -198,8 +233,18 @@ namespace DynamicIslands.Editor
 			return caves;
 		}
 
-		/// <summary>The last cut put back (holes filled, the ground let down - and not sculpted since - at its own height), and made again. How many points are let down.</summary>
+		/// <summary>The last cut put back, and made again. How many points are let down.</summary>
 		static int EditorCut(Terrain land, List<Transform> caves)
+		{
+			EditorBack(land);
+			int dug = 0;
+			if (caves.Count > 0) CutIn(land, caves, editorCut, editorDug, out dug);
+			lastLook = Look(land, caves); // (as it is now, cut: the cut itself is no change)
+			return dug;
+		}
+
+		/// <summary>The last cut put back: holes filled, the ground let down or eased up - and not sculpted since - at its own height.</summary>
+		static void EditorBack(Terrain land)
 		{
 			TerrainData data = land.terrainData;
 			int res = data.heightmapResolution, cells = res - 1;
@@ -220,14 +265,12 @@ namespace DynamicIslands.Editor
 					int z = d.Key / res, x = d.Key % res;
 					if (z < res && x < res && Mathf.Abs(h[z, x] - d.Value.y) < 1e-6f) { h[z, x] = d.Value.x; back++; }
 				}
-				// (none of them still where they were let down: the island was replaced - they are another island's)
-				if (back == 0) editorDug.Clear();
-				else data.SetHeights(0, 0, h);
+				if (back > 0) data.SetHeights(0, 0, h);
+				// (and all forgotten, the next cut notes its own: a point noted by an earlier cut kept that cut's height, so once the
+				// apron came out otherwise there it was never put back - the mound before a den was saved as the island's own ground, and
+				// the next apron went on top of it: Old Mine Islet's yard up to 6 m under it, 2027-01-02. One sculpted since: as it is now)
+				editorDug.Clear();
 			}
-			int dug = 0;
-			if (caves.Count > 0) CutIn(land, caves, editorCut, editorDug, out dug);
-			lastLook = Look(land, caves); // (as it is now, cut: the cut itself is no change)
-			return dug;
 		}
 
 		/// <summary>The caves' places and the ground in their reach, as one number: changed when either has.</summary>
@@ -239,6 +282,7 @@ namespace DynamicIslands.Editor
 			{
 				Transform t = caves[i];
 				Vector3 p = t.position, r = t.eulerAngles, s = t.lossyScale;
+				if (DryFoot(t)) look += (i + 1) * 11.3; // (cave.foot set after the piece was placed: another apron)
 				look += (i + 1) * (p.x * 1.31 + p.y * 1.73 + p.z * 1.97 + r.x * 0.37 + r.y * 0.41 + r.z * 0.43 + s.x * 3.1 + s.y * 3.7 + s.z * 4.3);
 				HashSet<Collider> own;
 				Bounds b;
@@ -543,6 +587,11 @@ namespace DynamicIslands.Editor
 				noseLow[e] = Mathf.Max(noseLow[e], Mathf.Min(level - 0.35f, before - NoseUnder));
 				endFloor[e] = Mathf.Max(endFloor[e], Mathf.Min(level, noseLow[e] + 0.35f));
 			}
+			// (a den raises the ground to its floor at its open end, not to a ledge of its rock: a hill's side in Old Mine Islet's den met
+			// one 11 m over the floor, was raised 0.1 m to it, and the sand sloping down from there buried the yard 27 m out, 2027-01-02)
+			float raiseMost = float.NegativeInfinity;
+			for (int e = 0; e < 2; e++) if (open[e] && !float.IsInfinity(endFloor[e])) raiseMost = Mathf.Max(raiseMost, endFloor[e] + SlabLook + 0.01f);
+			if (float.IsInfinity(raiseMost)) raiseMost = float.PositiveInfinity;
 			var movedAt = new List<int>();
 			var upAt = new HashSet<int>();
 			var raisedAt = new List<int>();
@@ -647,7 +696,7 @@ namespace DynamicIslands.Editor
 					// floor, 11-09 r47)
 					float t = best / ApronReach, wgt = (1f - Mathf.Sin(t * Mathf.PI * 0.5f)) * turn;
 					float now = Mathf.Lerp(own, target, wgt);
-					if (Mathf.Abs(now - own) * sy < 0.02f || (!raise && (!slab || dipOnly) && now > own)) { lower++; continue; }
+					if (Mathf.Abs(now - own) * sy < 0.02f || (!raise && (!slab || dipOnly) && now > own) || (raise && now > own && to > raiseMost)) { lower++; continue; }
 					h[z - z0, x - x0] = now;
 					if (raise && now > own) raisedAt.Add((z - z0) * (x1 - x0 + 1) + (x - x0));
 					if (best > ApronPin) { movedAt.Add((z - z0) * (x1 - x0 + 1) + (x - x0)); if (slab) upAt.Add((z - z0) * (x1 - x0 + 1) + (x - x0)); } // (the edge at the floor not rounded down off it: Caisson Yard r36)
@@ -765,7 +814,7 @@ namespace DynamicIslands.Editor
 					for (int x = x0; x <= x1; x++)
 					{
 						Vector2 v;
-						if (dugTo.TryGetValue(z * res + x, out v) && v.y < 0f) dugTo[z * res + x] = new Vector2(v.x, kept[z - z0, x - x0]);
+						if (dugTo.TryGetValue(z * res + x, out v)) dugTo[z * res + x] = new Vector2(v.x, kept[z - z0, x - x0]); // (one another piece's apron moved first too)
 					}
 			}
 			return moved;
@@ -1125,7 +1174,9 @@ namespace DynamicIslands.Editor
 				int z = p.Key / res, x = p.Key % res;
 				float own = data.GetHeight(x, z) / sy;
 				data.SetHeights(x, z, new float[,] { { p.Value } });
-				if (dugTo != null && !dugTo.ContainsKey(p.Key)) dugTo[p.Key] = new Vector2(own, data.GetHeights(x, z, 1, 1)[0, 0]);
+				if (dugTo == null) continue;
+				Vector2 v;
+				dugTo[p.Key] = new Vector2(dugTo.TryGetValue(p.Key, out v) ? v.x : own, data.GetHeights(x, z, 1, 1)[0, 0]); // (one an apron moved first: its own height kept)
 			}
 			return to.Count;
 		}

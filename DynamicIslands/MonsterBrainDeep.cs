@@ -17,7 +17,7 @@ namespace DynamicIslands.Editor
 		/// <summary>Tests: how often it dived away from somebody it couldn't get at; how much health it got back.</summary>
 		public int Dived; public float Healed;
 		MonsterAttack plan; float planUntil, hideUntil = -1f, lastHurt = -99f, lastFight = -99f, lastChance, nextHeal, nextFan, strollUntil, fallSpeed; Vector3 heading; float seed = -1f;
-		bool struck = true, chained; float turns, leads = float.NaN; int stabs; float breakUntil = -1f, breakNext = -1f, crowded; Vector3 breakTo;
+		bool struck = true, chained; float room = 1f, turns, leads = float.NaN; int stabs; float breakUntil = -1f, breakNext = -1f, crowded; Vector3 breakTo;
 		/// <summary>Tests: how often it broke away from whoever stabbed or crowded it.</summary>
 		public int Broke;
 		float[] fan; static readonly float[] Ways = { 0f, 28f, -28f, 56f, -56f, 90f, -90f, 130f, -130f, 175f };
@@ -273,6 +273,16 @@ namespace DynamicIslands.Editor
 		/// <summary>Somebody is where it holds its prey, as the host sees it.</summary>
 		bool Gripped() { Vector3 grip = body.Middle + Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward * act.Ahead * Reach; foreach (Network_Player p in Players.All) if (p != null && p.PlayerScript != null && !p.PlayerScript.IsDead && (p.FeetPosition + Vector3.up * 0.9f - grip).magnitude < act.Radius * Reach + 1.5f) return true; return false; }
 
+		/// <summary>This place, or the nearest one no more than so many metres outside its waters.</summary>
+		Vector3 InWaters(Vector3 at, float over) { Vector3 h = Flat(at - Home); float most = kind.Leash + over; if (h.magnitude <= most) return at; h = Home + h.normalized * most; return new Vector3(h.x, at.y, h.z); }
+
+		/// <summary>How much of a charge of this length it has room for: one begun at the edge of its waters ends there, slower and shorter, and doesn't run on far outside.</summary>
+		float RoomFor(Vector3 way, float length)
+		{
+			if (length < 0.1f || Flat(At + way * length - Home).magnitude <= kind.Leash + 4f) return 1f;
+			float most = 1f; while (most > 0.3f && Flat(At + way * length * most - Home).magnitude > kind.Leash + 4f) most -= 0.05f; return most;
+		}
+
 		void DeepAttack(float dt)
 		{
 			var m = body.Moves as DeepMoves; if (m == null || act == null || act.Act >= m.Acts.Length) { Now = Doing.Follows; return; }
@@ -284,7 +294,8 @@ namespace DynamicIslands.Editor
 			{
 				// from here on it is decided where it goes
 				aimed = true; from = At; dash = goes && Target != null ? (chest + (act.Reach == MonsterReach.Dash ? LeadFor(0.25f + (chest - body.Middle).magnitude / Mathf.Max(5f, act.GoSpeed)) : Vector3.zero) - body.Middle).normalized : Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward;
-				if (act.Reach == MonsterReach.Coil) { Vector3 d = Vector3.ClampMagnitude(chest - body.Middle, act.To * Reach * 1.1f); landing = At + d - d.normalized * Mathf.Min(act.Ahead * Reach, d.magnitude); }
+				if (act.Reach == MonsterReach.Coil) { Vector3 d = Vector3.ClampMagnitude(chest - body.Middle, act.To * Reach * 1.1f); landing = At + d - d.normalized * Mathf.Min(act.Ahead * Reach, d.magnitude); landing = InWaters(landing, 4f); }
+				room = act.GoTo > act.GoFrom ? RoomFor(dash * Mathf.Sign(act.GoSpeed), Mathf.Abs(act.GoSpeed) * body.Quick * Mathf.Lerp(1f, Reach, 0.5f) * (act.GoTo - act.GoFrom) / body.Slow * 0.8f) : 1f;
 			}
 			if (aimed && goes && t < act.GoTo) Face(dash, dt, 4f); else if (aimed && f.Aimed && Target != null && t < how.Hits[how.Hits.Length - 1] - act.Locks && !how.Hits.Any(x => t >= x - act.Locks && t <= x + f.For)) Face(chest - At, dt, 0.6f); // (between its blows it turns after them)
 			if (aimed && act.GoTo > act.GoFrom && t >= act.GoFrom && ago <= act.GoTo)
@@ -292,7 +303,7 @@ namespace DynamicIslands.Editor
 				if (act.Reach == MonsterReach.Coil) { Vector3 step = Vector3.Lerp(from, landing, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(act.GoFrom, act.GoTo, t))) - At; velocity = Vector3.zero; Push(step, step.magnitude + 0.02f); }
 				else
 				{
-					float v = act.GoSpeed * body.Quick * Mathf.Lerp(1f, Reach, 0.5f), far = v * (act.GoTo - act.GoFrom) / body.Slow * (DeepMovesOf.Gone(Mathf.InverseLerp(act.GoFrom, act.GoTo, t)) - DeepMovesOf.Gone(Mathf.InverseLerp(act.GoFrom, act.GoTo, ago)));
+					float v = room * act.GoSpeed * body.Quick * Mathf.Lerp(1f, Reach, 0.5f), far = v * (act.GoTo - act.GoFrom) / body.Slow * (DeepMovesOf.Gone(Mathf.InverseLerp(act.GoFrom, act.GoTo, t)) - DeepMovesOf.Gone(Mathf.InverseLerp(act.GoFrom, act.GoTo, ago)));
 					Vector3 way = act.Reach == MonsterReach.Dash ? dash : Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward; velocity = way * v * 0.5f; if (Sea.Crawls) Leap(way * far); else Push(way * far, Mathf.Abs(far) + 0.02f);
 				}
 			}
@@ -300,7 +311,7 @@ namespace DynamicIslands.Editor
 			// (under its target first: the charge comes up from below)
 			else if (t < go - act.Locks && f.Under != 0f && Target != null)
 			{
-				Vector3 under = chest - Vector3.up * f.Under * Reach - Flat(chest - At).normalized * 2.2f * Reach; under.y = Mathf.Max(under.y, Bed(under) + kind.Low * Reach + 0.3f); Vector3 d = under - At;
+				Vector3 under = chest - Vector3.up * f.Under * Reach - Flat(chest - At).normalized * 2.2f * Reach; under = InWaters(under, 1f); under.y = Mathf.Max(under.y, Bed(under) + kind.Low * Reach + 0.3f); Vector3 d = under - At;
 				velocity = Vector3.Lerp(velocity, Vector3.ClampMagnitude(d * 2.2f, kind.Run * Speed * 1.15f), 1f - Mathf.Exp(-dt * 4f)); Push(velocity * dt, dt * 3f);
 			}
 			else { velocity = Vector3.Lerp(velocity, Vector3.zero, Mathf.Min(1f, dt * 7f)); float y = Target != null && t < go - act.Locks && !goes ? Mathf.Clamp(chest.y - At.y, -1f, 1f) * 1.6f : 0f; Push((velocity + Vector3.up * y) * dt, dt * 3f); }

@@ -3221,6 +3221,7 @@ namespace DynamicIslands.Editor
 				// (the ground first, with its snapshot for undo)
 				TerrainData data = terrain.terrainData;
 				int hres = data.heightmapResolution, ares = data.alphamapResolution;
+				CaveGround.EditorOwn(terrain); // (the rock raised on the land's own ground, not on the mound before another den)
 				float[,] heightsBefore = data.GetHeights(0, 0, hres, hres);
 				float[,,] alphaBefore = data.GetAlphamaps(0, 0, ares, ares);
 				float[,] maskBefore = terraineditor.paintMask != null ? (float[,])terraineditor.paintMask.Clone() : null;

@@ -2055,6 +2055,9 @@ namespace DynamicIslands
 				"): a step counts only the kind its spot spawns, by its label";
 		}
 
+		/// <summary>Recipe steps before which the caves' cut is not made: they shape the land (brush takes the cut back itself where it strokes) or read none of it.</summary>
+		static readonly HashSet<string> ShapesLand = new HashSet<string> { "brush", "cave", "cliffs", "new", "gen", "generate", "randomize", "style", "elevation", "load", "set", "push", "pop", "prop", "beh", "note", "story", "quest", "step", "questbring", "rule", "plan", "log", "info", "island", "wait" };
+
 		static IEnumerator RecipeRoutine(string name)
 		{
 			string path = Path.Combine(RecipeFolder, name.EndsWith(".recipe") ? name : name + ".recipe");
@@ -2107,6 +2110,11 @@ namespace DynamicIslands
 				int questNo = 0;
 				System.Text.RegularExpressions.Match qm = System.Text.RegularExpressions.Regex.Match(verb, @"^(quest|step)([2-9])$");
 				if (qm.Success) { questNo = int.Parse(qm.Groups[2].Value) - 1; verb = qm.Groups[1].Value; }
+				// (the caves' cut at the recipe's own steps, not by the clock: taken back before a step that shapes the ground, made before
+				// any other - by the clock the same recipe saved two grounds, Old Mine Islet 2027-01-02)
+				CaveGround.HoldUntil = Time.realtimeSinceStartup + 300f;
+				if (verb == "cave" || verb == "cliffs") CaveGround.EditorOwn(terraineditor.terrain);
+				else if (!ShapesLand.Contains(verb) && terraineditor.terrain != null) CaveGround.EditorCatchUp(terraineditor.terrain);
 				if (verb == "wait") { for (int i = 0; i < Math.Max(1, t.Length > 1 ? (int)F(t[1]) : 1); i++) yield return null; continue; }
 				if (verb == "cave")
 				{
@@ -3960,6 +3968,7 @@ namespace DynamicIslands
 			if (land == null || land.terrainData == null) return "brush cover: no land";
 			TerrainData td = land.terrainData; int res = td.heightmapResolution; Vector3 o = land.transform.position; float q = td.size.x / (res - 1);
 			float top = DynamicIslands.EditorWaterLevel + h - o.y, reach = r + 40f;
+			CaveGround.EditorOwn(land, at - Vector2.one * reach, at + Vector2.one * reach); // (on the land's own heights)
 			int x0 = Mathf.Clamp(Mathf.FloorToInt((at.x - reach - o.x) / q), 0, res - 1), x1 = Mathf.Clamp(Mathf.CeilToInt((at.x + reach - o.x) / q), 0, res - 1);
 			int z0 = Mathf.Clamp(Mathf.FloorToInt((at.y - reach - o.z) / q), 0, res - 1), z1 = Mathf.Clamp(Mathf.CeilToInt((at.y + reach - o.z) / q), 0, res - 1);
 			float[,] hs = td.GetHeights(x0, z0, x1 - x0 + 1, z1 - z0 + 1); int n = 0; float most = 0f;
@@ -4020,6 +4029,13 @@ namespace DynamicIslands
 			int frames = opt.ContainsKey("frames") ? Mathf.Clamp((int)F(opt["frames"]), 1, 600) : 30;
 			terraineditor te = Camera.main != null ? Camera.main.GetComponent<terraineditor>() : null;
 			if (te == null) return "brush: the editor's terrain tool isn't there";
+			// (a stroke that shapes the ground over a den's mound: on the land's own heights)
+			if (terraineditor.modificationAction != terraineditor.TerrainModificationAction.PaintLayer && terraineditor.modificationAction != terraineditor.TerrainModificationAction.AutoPaint)
+			{
+				Vector2 c0 = WorldXZ(F(t[(at >= 0 ? at : from) + 1]), F(t[(at >= 0 ? at : from) + 2])), c1 = at >= 0 ? c0 : WorldXZ(F(t[to + 1]), F(t[to + 2]));
+				Vector2 round = Vector2.one * (terraineditor.brushRadius + 4f);
+				CaveGround.EditorOwn(terraineditor.terrain, Vector2.Min(c0, c1) - round, Vector2.Max(c0, c1) + round);
+			}
 			// (flatten h=: to that height above the sea instead of the ground's where the stroke starts - a sunken building's
 			// pit dug down to its floor)
 			float? flattenTo = opt.ContainsKey("h") ? DynamicIslands.EditorWaterLevel + F(opt["h"]) : (float?)null;

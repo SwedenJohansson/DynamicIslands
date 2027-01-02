@@ -211,6 +211,7 @@ namespace DynamicIslands.Editor
 			TerrainData data = terrain.terrainData;
 			if (to >= data.size.y - 10f) return "The terrain is too low for a deep sea floor";
 			int hres = data.heightmapResolution, ares = data.alphamapResolution;
+			CaveGround.EditorOwn(terrain); // (the land's own heights moved, not the mounds before its dens: those are made again)
 			float[,] before = data.GetHeights(0, 0, hres, hres);
 			float[,] after = SeaFloorHeights(before, data.size, to - from);
 			if (after == null) return "The land is too high to go on a deep sea floor (it would reach above the editor's " + data.size.y.ToString("F0") + " m)";

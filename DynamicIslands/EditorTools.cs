@@ -92,6 +92,8 @@ namespace DynamicIslands.Editor
 			this.alphaBefore = alphaBefore;
 			this.maskBefore = maskBefore;
 			heightsAfter = data.GetHeights(heightRect.x, heightRect.y, heightRect.width, heightRect.height);
+			CaveGround.EditorOwnHeights(data, heightRect, heightsBefore); // (both without the ground eased up or let down at its caves)
+			CaveGround.EditorOwnHeights(data, heightRect, heightsAfter);
 			alphaAfter = data.GetAlphamaps(alphaRect.x, alphaRect.y, alphaRect.width, alphaRect.height);
 			maskAfter = mask != null ? Crop(mask, alphaRect) : null;
 		}

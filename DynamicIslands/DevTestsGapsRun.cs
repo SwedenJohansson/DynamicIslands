@@ -109,7 +109,8 @@ namespace DynamicIslands
 				if (slots.Count == 0 || pe == null) { Log("  (no equip slots)"); return false; }
 				if (!on)
 				{
-					foreach (Slot_Equip s in slots.Where(s => !s.IsEmpty && s.itemInstance.UniqueName == item)) { pe.UnEquip(s.itemInstance); s.Reset(); }
+					// (emptying the slot takes it off already; a second UnEquip divided the swim speed and lowered the player once more, 01-02)
+					foreach (Slot_Equip s in slots.Where(s => !s.IsEmpty && s.itemInstance.UniqueName == item)) { ItemInstance was = s.itemInstance; s.Reset(); if (GapChecks.Wears(item)) pe.UnEquip(was); }
 					return !GapChecks.Wears(item);
 				}
 				if (GapChecks.Wears(item)) return true;
@@ -119,7 +120,7 @@ namespace DynamicIslands
 					s.SetItem(inst);
 					if (!GapChecks.Wears(item)) pe.Equip(inst, s);
 					if (GapChecks.Wears(item)) return true;
-					pe.UnEquip(inst); s.Reset();
+					s.Reset();
 				}
 				Log("  (" + item + " would not go into any of " + slots.Count + " equip slots)");
 			}

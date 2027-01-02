@@ -53,7 +53,7 @@ namespace DynamicIslands
 			if (!string.IsNullOrEmpty(u.Trophy.Glow)) { AzureSkyHour(0f); yield return new WaitForSeconds(1f); yield return DeepShot(n + "_night", b.transform, m, new Vector3(0.45f, 0.3f, 0.85f) * far * 1.4f); AzureSkyHour(11f); yield return new WaitForSeconds(0.5f); }
 		}
 
-		/// <summary>Each pair of fins and each tank on the player: from behind, the side and the front, and what the player sees looking down.</summary>
+		/// <summary>Each pair of fins and each tank on the player: from behind, the side and the front, and swimming.</summary>
 		static IEnumerator DeepWornPics(Network_Player me)
 		{
 			ThirdPerson third = me.GetComponentInChildren<ThirdPerson>(true) ?? UnityEngine.Object.FindObjectOfType<ThirdPerson>(); if (third == null) { MonsterCheck(false, "no third person view for the pictures"); yield break; } OnRaftCommand(); yield return new WaitForSeconds(0.5f); me.PlayerItemManager.SelectUsable(null);
@@ -63,7 +63,10 @@ namespace DynamicIslands
 				bool tank = u.BaseName == "OxygenBottle"; Vector3 fwd = Vector3.ProjectOnPlane(me.transform.forward, Vector3.up).normalized; float far = tank ? 1.7f : 1.5f;
 				foreach (KeyValuePair<string, float> side in new Dictionary<string, float> { { "back", 155f }, { "side", 90f }, { "front", 25f } })
 				{ Vector3 look = me.FeetPosition - me.transform.position + Vector3.up * (tank ? 1.25f : 0.15f); pictureRides = me.transform; yield return PlayPicture("deep_worn_" + DeepTag(u.Name) + "_" + side.Key, look + Quaternion.AngleAxis(side.Value, Vector3.up) * fwd * far + Vector3.up * (tank ? 0.3f : 0.75f), look); pictureRides = null; }
-				third.SetThirdPersonModel(false, true); yield return new WaitForSeconds(0.4f); LookAt(me, me.FeetPosition + fwd * 0.5f); yield return new WaitForEndOfFrame(); GearEyes("deep_worn_" + DeepTag(u.Name) + "_eyes"); LookAt(me, me.CameraTransform.position + fwd * 5f); GrWear(me, u.Name, false); yield return null;
+				// (and swimming, as one mostly sees it)
+				Vector3 deep = CustomIslandSpawner.RaftPosition.Value + new Vector3(40f, -2.5f, 40f); PlayerMove.To(me, deep, ControllerType.Water); yield return DeepUnder(me, deep, 1.2f); foreach (Renderer r in me.GetComponentsInChildren<Renderer>(true)) r.gameObject.layer = 0; fwd = Vector3.ProjectOnPlane(me.transform.forward, Vector3.up).normalized; me.transform.position = deep;
+				{ Vector3 look = Vector3.up * (tank ? 0.5f : -0.3f); pictureRides = me.transform; yield return PlayPicture("deep_worn_" + DeepTag(u.Name) + "_swim", look + Quaternion.AngleAxis(tank ? 50f : 125f, Vector3.up) * fwd * 2.4f + Vector3.up * 0.7f, look); pictureRides = null; }
+				KeepAlive(me); OnRaftCommand(); yield return new WaitForSeconds(0.8f); third.SetThirdPersonModel(false, true); GrWear(me, u.Name, false); yield return null;
 			}
 			third.SetThirdPersonModel(false, true);
 		}
@@ -175,10 +178,10 @@ namespace DynamicIslands
 		{
 			foreach (Upgrade u in DeepGear.Items)
 			{
-				int had = me.Inventory.GetItemCount(u.Name); var inst = new ItemInstance(u.Item, 1, Mathf.Max(1, u.Item.MaxUses - (u.Worn != null ? 7 : 0))); var before = new HashSet<PickupItem_Networked>(UnityEngine.Object.FindObjectsOfType<PickupItem_Networked>()); Helper.DropItem(inst, me.CameraTransform.position, me.CameraTransform.forward, me.transform.ParentedToRaft()); yield return new WaitForSeconds(0.5f);
-				PickupItem_Networked p = UnityEngine.Object.FindObjectsOfType<PickupItem_Networked>().FirstOrDefault(x => !before.Contains(x)); MeshFilter f = p != null ? p.GetComponentsInChildren<MeshFilter>(false).FirstOrDefault(x => x.sharedMesh != null && x.GetComponent<Renderer>() != null && x.GetComponent<Renderer>().enabled) : null;
+				int had = me.Inventory.GetItemCount(u.Name); var inst = new ItemInstance(u.Item, 1, Mathf.Max(1, u.Item.MaxUses - (u.Worn != null ? 7 : 0))); int uses = inst.Uses; var before = new HashSet<PickupItem_Networked>(UnityEngine.Object.FindObjectsOfType<PickupItem_Networked>()); Helper.DropItem(inst, me.CameraTransform.position, me.CameraTransform.forward, me.transform.ParentedToRaft()); yield return new WaitForSeconds(0.5f);
+				PickupItem_Networked p = UnityEngine.Object.FindObjectsOfType<PickupItem_Networked>().Where(x => !before.Contains(x) && x.PickupItem != null && x.PickupItem.itemInstance != null && x.PickupItem.itemInstance.baseItem != null && x.PickupItem.itemInstance.UniqueName == u.Name).OrderBy(x => (x.transform.position - me.transform.position).sqrMagnitude).FirstOrDefault(); MeshFilter f = p != null ? p.GetComponentsInChildren<MeshFilter>(false).FirstOrDefault(x => x.sharedMesh != null && x.GetComponent<Renderer>() != null && x.GetComponent<Renderer>().enabled) : null;
 				MonsterCheck(p != null, u.Name + ": lies in the world" + (f != null ? " as " + f.sharedMesh.name : "")); if (p == null) continue; if (deepPics && u.Trophy == null) { yield return new WaitForSeconds(0.6f); if (p == null) continue; pictureRides = p.transform; yield return PlayPicture("deep_dropped_" + DeepTag(u.Name), new Vector3(0.9f, 1.1f, 0.9f), Vector3.zero); pictureRides = null; if (p == null) continue; } var pick = me.GetComponentInChildren<Pickup>(true); if (pick != null) pick.PickupItem(p.PickupItem, true, false); yield return new WaitForSeconds(0.3f);
-				int now = me.Inventory.GetItemCount(u.Name); Slot s = me.Inventory.allSlots.FirstOrDefault(x => x != null && !x.IsEmpty && x.itemInstance.UniqueName == u.Name); MonsterCheck(now == had + 1 && (u.Worn == null || s != null && s.itemInstance.Uses == inst.Uses), u.Name + ": taken up again (" + had + " -> " + now + ")" + (u.Worn != null && s != null ? ", still " + s.itemInstance.Uses + " uses" : "")); if (now > had) me.Inventory.RemoveItem(u.Name, now - had);
+				int now = me.Inventory.GetItemCount(u.Name); Slot s = me.Inventory.allSlots.FirstOrDefault(x => x != null && !x.IsEmpty && x.itemInstance.UniqueName == u.Name); MonsterCheck(now == had + 1 && (u.Worn == null || s != null && s.itemInstance.Uses == uses), u.Name + ": taken up again (" + had + " -> " + now + ")" + (u.Worn != null && s != null ? ", still " + s.itemInstance.Uses + " uses" : "")); if (now > had) me.Inventory.RemoveItem(u.Name, now - had);
 			}
 		}
 

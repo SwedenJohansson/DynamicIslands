@@ -10,6 +10,7 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **Saving an island no longer keeps the sand in front of a cave as part of its ground:** the mod heaps sand up to the floor of a cave's mouth, and takes it away again when you save. Sometimes a part stayed, and grew with every save, until it buried what stood before the cave. The sand also never rises higher than the floor at the cave's mouth now, so it can't spread over a whole yard.
 - **Concrete footings closed on top:** random islands with the Radio Tower's look could have round concrete pillars that were open at the top, so you saw straight through them. Now they are always solid, with the tower's steel foot on top.
 - **Storylines warn you before the first fight or catch** (players): on the first two islands of the storylines, the signal and the quest say what to bring, and supplies wait on the way in (bow, arrows and salve, a spear, or a net launcher with nets).
 - **Easier first islands** (players): Frontier Beacon and Spirecrest Roofs have two screechers instead of three, and Marrow Key Museum two hyenas.

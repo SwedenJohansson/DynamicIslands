@@ -156,6 +156,7 @@ namespace DynamicIslands
 				// (the inputs read before the build: its save step expands the island's plays, which ExpandRecipe records instead)
 				if (inputs == null && File.Exists(path)) try { ExpandRecipe(path); inputs = RecipeInputs(name); } catch (Exception) { }
 				yield return RecipeRoutine(name);
+				CaveGround.HoldUntil = 0f;
 				if (recipePassed && recipeOutputs.Count > 0 && inputs != null) WriteRecipeKey(inputs);
 				yield break;
 			}
