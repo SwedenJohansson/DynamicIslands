@@ -48,6 +48,7 @@
     <Compile Include="MonsterMovesDeep.cs" />
     <Compile Include="MonsterMovesDeepFish.cs" />
     <Compile Include="MonsterMovesDeepMore.cs" />
+    <Compile Include="MonsterMovesDeepPace.cs" />
     <Compile Include="MonsterMovesDeepRest.cs" />
     <Compile Include="MonsterKindsDeep.cs" />
     <Compile Include="MonsterBrainDeep.cs" />

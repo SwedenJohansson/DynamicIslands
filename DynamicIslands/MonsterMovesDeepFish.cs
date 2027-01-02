@@ -77,7 +77,7 @@ namespace DynamicIslands.Editor
 		{
 			new DeepBlow { Shape = DeepShape.Dash, Away = DeepAway.Side, Lead = 0.2f, From = 5f, To = 9.5f, GoFrom = 1.2f, GoTo = 2.15f, GoSpeed = 11f, Radius = 0.66f, Limbs = new[] { "head 0 -.25 1.8", "jaw 0 -.3 1.6" } },
 			new DeepBlow { Shape = DeepShape.Suck, Away = DeepAway.Back, From = 3f, To = 5.6f, Locks = 0.3f, GoFrom = 0.9f, GoTo = 2.3f, Ahead = 6.5f, Pull = 2.2f, Radius = 0.60f, For = 0.24f, Limbs = new[] { "head 0 -.25 1.85", "jaw 0 -.3 1.6" } },
-			new DeepBlow { Shape = DeepShape.Limbs, Away = DeepAway.Back, From = 1.8f, To = 3.1f, Radius = 0.60f, For = 0.28f, Limbs = new[] { "head .3 0 1.7", "head 0 0 1.95", "head -.3 0 1.7" } },
+			new DeepBlow { Shape = DeepShape.Limbs, Away = DeepAway.Back, From = 1.9f, To = 3.1f, Radius = 0.60f, For = 0.28f, Limbs = new[] { "head .3 0 1.7", "head 0 0 1.95", "head -.3 0 1.7" } },
 			new DeepBlow { Shape = DeepShape.Dash, Away = DeepAway.Side, Rage = true, From = 4.5f, To = 9f, Locks = 0.4f, GoFrom = 1.75f, GoTo = 2.6f, GoSpeed = 12f, Under = -4.5f, Radius = 0.72f, Limbs = new[] { "head 0 0 1.95", "head 0 -.25 1.8" } }
 		};
 		readonly int head, jaw, pL, pR, vL, vR; readonly int[] back;
