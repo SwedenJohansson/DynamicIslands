@@ -1,0 +1,13 @@
+# (01-02) CIGroundIslands: a hole without an end in the cut ground at 1.0 -11.9 from the map's middle (the slope beside the mine's mouth), and the rubble pile partly in the air
+island Old Mine Islet
+offset 4.766 -0.791
+weather Calm
+picture warmup 9 11 -8 1 9.5 -12
+wait 20
+wait covers
+run CIDownRays Old Mine Islet -3.68 -11.13 -3.48 -11.83 -3.68 -10.63 -4.18 -11.13 -3.18 -11.13 -3.68 -13.23 -3.68 -8.23 -1.68 -11.23 -5.68 -11.23
+wait 2
+picture hole_oldmine_1 1 46 -10 1 20 -12
+picture hole_oldmine_2 1 36 -11.5 1 20 -12
+picture hole_oldmine_3 16 40 2 1 26 -12
+picture hole_oldmine_5 31 6 -25 25.3 4 -18.7

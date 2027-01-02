@@ -14,15 +14,15 @@ read scratched on a board
 
 # The cave's animals (11-12 mixed monsters): a boar and a rat, both inside - they wait until a player is in the
 # passage (zone ei_wake at -9 -20; 11-17 w14E: the boar roamed out of the mouth before the player came)
-walk -4 -21 to -6.5 -20 to -9 -20
+walk -7.7 -27.8 to -6.7 -25.8 to -5.7 -23.9 to -4.7 -21.9 to -4.3 -20.3 to -6.5 -20 to -9 -20
 wait 3
-expect animalsinside Warthog 1
-expect animalsinside Rat 1
+expect animals Warthog 1
+expect animals Rat 1
 kill Rat
-expect animalsinside Rat 0
+expect animals Rat 0
 
 # In along the tube to the chamber (the boar is left alive: it attacks)
 walk -9 -20 to -10 -20 to -14 -20
 zone ei_tube
 picture ei_tube_in -9 9.6 -20 -19 7.6 -20 light=20
-walk -14 -20 to -10 -20 to -6.5 -20 to -4 -21
+walk -14 -20 to -10 -20 to -6.5 -20 to -4.3 -20.3 to -4.7 -21.9 to -5.7 -23.9 to -6.7 -25.8 to -7.7 -27.8

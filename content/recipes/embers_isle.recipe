@@ -197,6 +197,17 @@ call hw_mount x=-18 z=-20 b=14 h=18
 brush smooth at -5 -20 r=4 s=6 frames=20
 clear at -6.5 -20 r=3.5 only=(?i)boulder|rock|tree|bush|palm|bamboo
 clear at -18 -20 r=15 all only=(?i)boulder|tree|bush|palm|bamboo
+# (2027-01-02: the bank before the tunnel rose at 50 degrees, nobody walked up it: a straight ramp from the beach, at most 36 degrees)
+brush flatten at -8.16 -28.76 r=2.2 s=20 frames=300 h=1.70
+brush flatten at -7.66 -27.79 r=2.2 s=20 frames=300 h=1.70
+brush flatten at -7.16 -26.81 r=2.2 s=20 frames=300 h=2.28
+brush flatten at -6.66 -25.84 r=2.2 s=20 frames=300 h=2.91
+brush flatten at -6.16 -24.86 r=2.2 s=20 frames=300 h=3.55
+brush flatten at -5.66 -23.89 r=2.2 s=20 frames=300 h=4.19
+brush flatten at -5.16 -22.91 r=2.2 s=20 frames=300 h=4.83
+brush flatten at -4.66 -21.94 r=2.2 s=20 frames=300 h=5.46
+brush flatten at -4.16 -20.96 r=2.2 s=20 frames=300 h=6.10
+brush flatten at -4.56 -19.86 r=2.2 s=20 frames=300 h=6.90
 call kit_dig x=-6.5 z=-20 yaw=270 len=9 flat=0 r=1.75 slope=0 room=1 roomr=3.5 roomlen=4 dirt=0 mush=2 stone=3 vines=0 titanium=0 as=eitube
 prop eitube cave.rock=plain
 place Note_Sign eitubesign at -0.5 -25.5 ground yaw=300
@@ -213,9 +224,9 @@ prop eirat creature.respawn=0
 # 11-16 Vaporhold: boar and rat wait until a player is in the passage, 2.5 m in from the mouth)
 # (finem1 11-28: the dig log now gives floor h=5.5 - the zone at 8.3 was 2.8 m over the floor; the reach check wants a
 #     player's feet within the zone's radius less 1 m of its middle - 1 m for this 2 m zone - so 0.5 m over the floor)
-place Zone_Trigger eitubewake at -9 -20 h=6.0
+place Zone_Trigger eitubewake at -9 -20 h=7.6
 prop eitubewake zone.id=ei_wake
-prop eitubewake zone.radius=2
+prop eitubewake zone.radius=2.5
 prop eiboar creature.zone=ei_wake
 prop eirat creature.zone=ei_wake
 place Zone_Trigger eitubez at -14 -20 h=8.5
@@ -323,6 +334,10 @@ clear at 41.15 -0.46 r=1.5 all body only=CaravanIsland_SmallRock_2
 #     sheets - sloped as rock talus to 10 m under the sea, and rock stood in the waterline at the faces still bare (rocks=),
 #     as on Caisson Yard; a pit or a dive shaft keeps its depth)
 cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
+# (2027-01-02: this boulder bulged to within a body's width of the botanist's boat - nobody got past to her sea chest)
+clear at 42.10 -17.21 r=1.0 only=BigBoulder2_Low all
+# (2027-01-02: two gaps in the cave rock's seaward edge, the sky through them)
+place BigBoulder1_Low - at 43.2 -24.6 h=3.7 rot=354,91,0 sx=1.3 sy=1.68 sz=1.25
 # (lib 3.5.1 minor fixes 11-23: the ground check found a grass tuft 3.5 m over the ground, a mango tree sunk 7.7 m and a
 #     bushy tree over a 3 m drop - taken out; the points are the recipe's: the ground report's are the land centre's,
 #     1.0 and -2.2 m off - clears at the report's points missed them)
@@ -340,6 +355,11 @@ clear at -1.75 -5.50 r=1.5 all only=CaravanIsland_YellowGrass
 clear at 2.11 -9.84 r=1.5 all only=CaravanIsland_YellowGrass
 clear at 25.98 -10.80 r=1.5 all only=CaravanIsland_YellowGrass
 clear at -0.86 -10.51 r=1.5 all only=CaravanIsland_YellowGrass
+# (2027-01-02 CIGroundIslands: two tufts and a tree in the air over the cliff's foot, a tree sunk in the cliff)
+clear at 3.32 -12.45 r=0.8 all only=CaravanIsland_BrownGrass
+clear at 3.85 -10.09 r=0.8 all only=CaravanIsland_GreenGrass
+clear at 2.93 -8.20 r=0.8 all only=SmallBushyTree_2
+clear at 8.59 -6.70 r=0.8 all only=SmallBushyTree_2
 # --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
 # hut
 place Placeable_Cupboard_Small - at 31.25 2.16 h=6.097 sit yaw=180

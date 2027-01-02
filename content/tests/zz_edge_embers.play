@@ -1,0 +1,7 @@
+# the cave rock's seaward edge: a boulder closes two gaps (2027-01-02)
+island Embers Isle keep
+offset 0.3501 -1.8994
+weather Calm
+picture edge_embers_1 66 5 -2 45 4 -10
+picture edge_embers_2 62 5 -14 43 5 -22
+picture edge_embers_3 58 4 -34 42 5 -24

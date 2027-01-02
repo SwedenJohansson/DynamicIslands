@@ -273,6 +273,12 @@ place Balboa_DecorationPrefabBase_SimpleTent - at 25 -7.5 y=0 yaw=200
 # (697: the sand mound of the mine's mouth had been saved as ground over the yard; CaveGround.EditorBack)
 place campfire_1 - at 22 -8.2 ground sit
 # (c3z40: its 11 m base stood 0.78 m over the ground falling away at its south-west end - set 0.5 m into the yard)
+# (2027-01-02 CIGroundIslands: the rubble's sea side hung 1.4 m over the falling bank - the bank filled out under it)
+clear at 29 -18 r=3.5
+brush flatten at 28.4 -15.6 r=2.4 s=20 frames=300 h=3.7
+brush flatten at 28.8 -18 r=2.6 s=20 frames=300 h=3.7
+brush flatten at 28.4 -20.6 r=2.4 s=20 frames=300 h=3.5
+brush auto at 29 -18 r=6 s=10 frames=25
 place VP_RubblePile_Medium02 - at 25.5 -18 sit y=-0.35 yaw=40 scale=0.7
 # (c3z47: the old line beside it was left in - a second heap 0.64 m in the air there; taken out)
 place Cableroll_01 - at 24.5 -26 sit
