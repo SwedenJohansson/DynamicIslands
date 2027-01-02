@@ -184,6 +184,7 @@ namespace DynamicIslands.Editor
 				if (level) go.transform.rotation = Quaternion.identity;
 				// (as it is put down: a bar stool's own copy in Raft's scene lies on its side)
 				else if (PlacementOptions.StandsAs.ContainsKey(name)) go.transform.rotation = PlacementOptions.StandsAs[name];
+				TubeLids.Add(go, name); // (as it is put down: its open ends closed)
 				foreach (Transform t in go.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = Layer;
 				// The picture shows the full-detail model
 				foreach (LODGroup g in go.GetComponentsInChildren<LODGroup>()) g.ForceLOD(0);

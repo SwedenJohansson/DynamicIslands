@@ -601,6 +601,7 @@ namespace DynamicIslands.Editor
 			if (RaftStore.Is(name) || RaftVending.Is(name)) RaftStore.Prepare(clone);
 			else if (stripScripts) { RemoveRaftThingsInside(clone); StripScripts(clone); }
 			KeepVisibleFarAway(clone);
+			TubeLids.Ahead(clone, name); // (an open tube: its rim looked up beside the game)
 			prototypes.Add(name, clone);
 			categories[name] = category;
 		}

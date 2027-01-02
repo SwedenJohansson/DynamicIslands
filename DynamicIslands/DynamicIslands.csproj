@@ -118,6 +118,7 @@
     <Compile Include="ObjectInspector.cs" />
     <Compile Include="ObjectProps.cs" />
     <Compile Include="CaveBacks.cs" />
+    <Compile Include="TubeLids.cs" />
     <Compile Include="CaveGround.cs" />
     <Compile Include="CaveMountain.cs" />
     <Compile Include="CaveTool.cs" />
@@ -590,6 +591,7 @@
     <Compile Include="DevTestsCaveSeam.cs" />
     <Compile Include="DevTestsBigBoxes.cs" />
     <Compile Include="DevTestsOpenSides.cs" />
+    <Compile Include="DevTestsTubeLids.cs" />
     <Compile Include="DevTestsObjPics.cs" />
     <Compile Include="DevTestsRooms.cs" />
     <Compile Include="DevTestsFurnish.cs" />

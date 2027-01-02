@@ -102,11 +102,12 @@ namespace DynamicIslands.Editor
 		/// <summary>A cave piece or a Selene piece just placed or spawned (editor or world): its faces get their other side.</summary>
 		public static void Add(GameObject piece, string name)
 		{
+			TubeLids.Add(piece, name); // (an open tube's ends: Raft's concrete footing, its ice pillars)
 			bool furniture = IsOpen(name);
 			if (piece == null || !furniture && !Wants(name)) return;
 			foreach (MeshFilter mf in piece.GetComponentsInChildren<MeshFilter>(true))
 			{
-				if (mf.name == Name || mf.name == BodyName || mf.name == CaveTool.MouthName || mf.name == CaveTool.JoinName || mf.sharedMesh == null || mf.transform.Find(Name) != null) continue;
+				if (mf.name == Name || mf.name == BodyName || mf.name == TubeLids.Name || mf.name == CaveTool.MouthName || mf.name == CaveTool.JoinName || mf.sharedMesh == null || mf.transform.Find(Name) != null) continue;
 				MeshRenderer r = mf.GetComponent<MeshRenderer>();
 				if (r == null || furniture && NoBack(r)) continue;
 				Mesh back = Back(mf.sharedMesh);

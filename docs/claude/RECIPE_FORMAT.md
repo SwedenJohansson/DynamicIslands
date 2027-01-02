@@ -260,6 +260,8 @@ plan already open.
   `IslandSpawner.LandCentre` reads the file; Gravewell Shaft's plays stood 2.8 m off before, 11-20). Put that
   `offset` line in the island's `.play` tests (see `PLAY_FORMAT.md`) whenever the recipe's land changes.
 
+- `RT_GroundPillar` (2.4 x 3 x 2.4 m, pivot on its top) is solid at both ends since 2027-01-02 (`TubeLids`; Raft's own mesh is an open tube): it can stand bare. So are
+  `TP_IcePillar01/02/04_Snow`, `RT_Beam`, `RT_BeamThick`, `TP_MirrorHousing_Rotating`; top only: `TP_SeleneReactorControls`, `TP_LaserEmitter`, `RT_Spotlight`, `Claw_ControlBoard`.
 - Pieces without a back get one from the mod (`CaveBacks.IsOpen`, list measured by `CIOpenSides`): no longer invisible from
   behind, but a counter still looks like an open cupboard there.
 - One-sided pieces (12-29): `Counter Left/Mid/Right` are hollow from behind and their end panels face outwards only with
