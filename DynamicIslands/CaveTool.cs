@@ -2245,6 +2245,17 @@ namespace DynamicIslands.Editor
 				+ 0.03f * Mathf.PerlinNoise(2.7f * Mathf.Cos(ang) + 23.1f, 2.7f * Mathf.Sin(ang) + 14.3f);
 		}
 
+		/// <summary>How far out of its plane (WallPlane) a lone den's wall stands at a point of it: rock relief; round the way in it leans back
+		/// into the den (PlugFunnel), at its outer edge out over the hill's own edge (PlugLean), whose straight side, 2 m behind it, showed.</summary>
+		internal static float WallDepth(float px, float py)
+		{
+			float q = WayInQ(px, py), calm = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((q - 1f) / 0.8f));
+			return calm * (PlugRelief * (2f * Mathf.PerlinNoise(px / 1.6f + 17.3f, py / 1.6f + 5.1f) - 1f)
+				+ 0.35f * PlugRelief * (2f * Mathf.PerlinNoise(px / 0.7f + 3.7f, py / 0.7f + 41.9f) - 1f))
+				- PlugFunnel * (1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(q - 1f)))
+				+ PlugLean * Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((q - 1.6f) / 0.8f));
+		}
+
 		/// <summary>How far out of the arch a point of the wall's plane is: 1 on its edge, under 1 in the way in.</summary>
 		internal static float WayInQ(float px, float py)
 		{
@@ -2361,12 +2372,7 @@ namespace DynamicIslands.Editor
 			// the wall leans back into the den round the way in (PlugFunnel): a funnel of rock, as a dug tunnel's mouth, its
 			// edge in shade, not a flat panel with a hole)
 			// (11-08 user: the relief on the funnel round the arch broke it into dark shards - a ragged frame; it fades in from 0.8 out of the arch)
-			Func<float, float, float> calm = (px, py) => Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((archQ(px, py) - 1f) / 0.8f));
-			Func<float, float, float> depth = (px, py) => calm(px, py) * (PlugRelief * (2f * Mathf.PerlinNoise(px / 1.6f + 17.3f, py / 1.6f + 5.1f) - 1f)
-				+ 0.35f * PlugRelief * (2f * Mathf.PerlinNoise(px / 0.7f + 3.7f, py / 0.7f + 41.9f) - 1f))
-				- PlugFunnel * (1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(archQ(px, py) - 1f)))
-				// (and leans out at its outer edge, over the hill's own edge at the mouth: the wall's straight side, 2 m behind it, showed)
-				+ PlugLean * Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((archQ(px, py) - 1.6f) / 0.8f));
+			Func<float, float, float> depth = WallDepth;
 			// (each cell: 0 none, 1 wall, 2 the way in)
 			var state = new int[nx, ny];
 			for (int i = 0; i < nx; i++)

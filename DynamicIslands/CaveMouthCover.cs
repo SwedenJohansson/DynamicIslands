@@ -599,9 +599,21 @@ namespace DynamicIslands.Editor
 				yield return null;
 			}
 			(e as IDisposable)?.Dispose();
+			float laid = Time.realtimeSinceStartup;
+			// (and the corners beside the arch, seen from the room)
+			IEnumerator corner = CaveCorner.Steps(den);
+			while (true)
+			{
+				bool more = false;
+				try { more = corner.MoveNext(); }
+				catch (Exception x) { Debug.LogWarning("[CUSTOM ISLANDS] Lining a den's corners failed: " + x.Message); }
+				if (!more) break;
+				yield return null;
+			}
+			(corner as IDisposable)?.Dispose();
 			busy = false; Left--;
 			if (faces >= 0) Debug.Log("[CUSTOM ISLANDS] Den's mouth: " + HolesSeen + " look(s) into the hill, " + GapsSeen + " gap(s), " + faces + " faces of rock laid over them, "
-				+ AreaLaid.ToString("0.0") + " m2, " + spent + " ms in " + frames + " frames, the longest " + longest + " (" + at + "), done " + (Time.realtimeSinceStartup - asked).ToString("0.0") + " s after the hill");
+				+ AreaLaid.ToString("0.0") + " m2, " + spent + " ms in " + frames + " frames, the longest " + longest + " (" + at + "), done " + (laid - asked).ToString("0.0") + " s after the hill");
 			if (den != null) CaveLit.Mark(den);
 		}
 

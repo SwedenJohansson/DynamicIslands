@@ -1216,8 +1216,9 @@ namespace DynamicIslands.Editor
 			if (ShareUsed()) yield return null; at = "passages";
 			// (steep ground standing across a room: taken out, the part of it outside the rock a piece of the hill)
 			int faces0 = tris.Count, sheets = 0;
+			var laidAgain = new List<Vector3>(); // (four corners each: CaveSheets)
 			for (IEnumerator e = CaveGround.TakeSheets(transform, (s0, s1, s2, s3) =>
-				Quad(verts, norms, uvs, tris, origin, s0, s1, s2, s3, Vector3.Cross(s2 - s0, s3 - s1).normalized, false), ShareUsed, x => sheets = x); e.MoveNext(); ) yield return null;
+				{ Quad(verts, norms, uvs, tris, origin, s0, s1, s2, s3, Vector3.Cross(s2 - s0, s3 - s1).normalized, false); laidAgain.Add(s0); laidAgain.Add(s1); laidAgain.Add(s2); laidAgain.Add(s3); }, ShareUsed, x => sheets = x); e.MoveNext(); ) yield return null;
 			if (sheets > 0) Debug.Log("[CUSTOM ISLANDS] Cave mountain: " + sheets + " steep ground cell(s) standing in the caves' rooms taken out, " + (tris.Count - faces0) / 3 + " faces of them outside the rock kept");
 			if (ShareUsed()) yield return null; at = "faces";
 			PassagesOpened = 0;
@@ -1287,6 +1288,17 @@ namespace DynamicIslands.Editor
 				string rockOpt;
 				int asDen = props.FindIndex(p => p != null && p.TryGetValue(ObjectProps.CaveRock, out rockOpt) && rockOpt == "den");
 				if (asDen >= 0 && caves[asDen] != null) RockAsDen(mr, caves[asDen].gameObject);
+			}
+			if (ShareUsed()) yield return null; at = "ground again";
+			// (its flat ground in the ground's own look: 2027-01-02)
+			CaveSheets.Clear(transform);
+			for (IEnumerator e = CaveSheets.Steps(transform, caves, laidAgain, OpenPassages, ShareUsed); ; )
+			{
+				bool more = false;
+				try { more = e.MoveNext(); }
+				catch (System.Exception x) { Debug.LogWarning("[CUSTOM ISLANDS] Laying the ground over the hill's flat rock failed: " + x.Message); }
+				if (!more) break;
+				yield return null;
 			}
 			if (ShareUsed()) yield return null; at = "its tunnels";
 			DressTunnels();

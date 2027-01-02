@@ -123,6 +123,8 @@
     <Compile Include="CaveGround.cs" />
     <Compile Include="CaveMountain.cs" />
     <Compile Include="CaveTool.cs" />
+    <Compile Include="CaveCorner.cs" />
+    <Compile Include="CaveSheets.cs" />
     <Compile Include="CaveMouthCover.cs" />
     <Compile Include="SeamlessRock.cs" />
     <Compile Include="NetTangents.cs" />

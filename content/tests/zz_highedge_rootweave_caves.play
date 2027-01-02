@@ -1,0 +1,8 @@
+# zz: ground ending in the air more than 2.5 m over a den's floor, by the offline count (698)
+island Rootweave Caves
+offset 2.519 2.202
+weather Calm
+picture warmup -41.7 -3.3 2.2 -43.9 0.7 1.5
+wait 30
+wait covers
+picture highedge_rootweave_caves -41.7 -3.3 2.2 -43.9 0.7 1.5 light=30

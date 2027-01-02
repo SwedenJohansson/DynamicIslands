@@ -1,0 +1,8 @@
+# zz: ground ending in the air more than 2.5 m over a den's floor, by the offline count (698)
+island Old Mine Islet
+offset 4.766 -0.791
+weather Calm
+picture warmup -4.8 6.5 -7.7 -4.6 9.5 -6.8
+wait 30
+wait covers
+picture highedge_old_mine_islet -4.8 6.5 -7.7 -4.6 9.5 -6.8 light=30

@@ -1,0 +1,8 @@
+# zz: ground ending in the air more than 2.5 m over a den's floor, by the offline count (698)
+island Saga Drift
+offset 1.611 1.569
+weather Calm
+picture warmup 57.8 6.7 -28.5 54.5 6.0 -24.9
+wait 30
+wait covers
+picture highedge_saga_drift 57.8 6.7 -28.5 54.5 6.0 -24.9 light=30

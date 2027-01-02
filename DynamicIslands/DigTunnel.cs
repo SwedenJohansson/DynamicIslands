@@ -1936,13 +1936,13 @@ namespace DynamicIslands.Editor
 		/// declare them, and a top just baked was drawn without them: a flat grey-blue patch round a dug mouth
 		/// (Gannet Cliff), until something had it baked a second time (the look test's graphics switch did, so it never saw it). A
 		/// block keeps what it is given; LightLining reads the part's block and adds to it.</summary>
-		internal static void LayTop(MeshRenderer mr, Material m)
+		internal static void LayTop(MeshRenderer mr, Material m, int part = 2)
 		{
 			if (CaveTry.F("rimblock", 1f) <= 0f) return; // (0: as before 12-15, grey - to see CIDigMouthLook asis fail)
 			float metallic;
 			if (mr == null || m == null || m.name != TerrainLitName || !terrainMetal.TryGetValue(m, out metallic)) return;
 			var b = new MaterialPropertyBlock();
-			mr.GetPropertyBlock(b, 2);
+			mr.GetPropertyBlock(b, part);
 			Vector2 scale = m.mainTextureScale, offset = m.mainTextureOffset;
 			Texture normal;
 			terrainNormals.TryGetValue(m, out normal);
@@ -1957,7 +1957,7 @@ namespace DynamicIslands.Editor
 				b.SetFloat("_Smoothness" + i, 1f);
 				b.SetFloat("_Metallic" + i, metallic);
 			}
-			mr.SetPropertyBlock(b, 2);
+			mr.SetPropertyBlock(b, part);
 		}
 
 		/// <summary>The baked normal map of each terrain-lit top (DropTextures; the terrain shaders don't declare _Normal0).</summary>
@@ -2081,7 +2081,7 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>Drops a baked material with its textures.</summary>
-		static void DropBaked(Material m)
+		internal static void DropBaked(Material m)
 		{
 			if (m == null) return;
 			DropTextures(m);

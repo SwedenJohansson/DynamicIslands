@@ -1511,15 +1511,28 @@ namespace DynamicIslands.Editor
 						Transform walled = DryFoot(cave) && InfoOf(cave).Name == CaveTool.Room ? cave : null;
 						int hung = 0, floored = 0;
 						float hungMost = 0f;
+						var bits = new List<EdgeBit>();
 						for (int z = z0; z < z1; z++)
 							for (int x = x0; x < x1; x++)
 							{
 								if (solid[z, x]) continue;
 								if (over()) { bool q = Physics.queriesHitBackfaces; Physics.queriesHitBackfaces = backs; yield return null; if (land == null || cave == null) yield break; Physics.queriesHitBackfaces = q; }
-								hung += EdgeDown(land, o, sx, sz, x, z, solid, laid, own, b, rock, walled, face, ref hungMost);
+								EdgeDown(land, o, sx, sz, x, z, solid, laid, own, b, rock, walled, bits);
 								if (!laid.ContainsKey(z * cells + x)) floored += FloorUnder(land, o, sx, sz, x, z, own, b, rock, face);
 							}
-						if (hung + floored > 0) Debug.Log("[CUSTOM ISLANDS] Cave mountain: " + cave.name + " at (" + cave.position.x.ToString("F0") + ", " + cave.position.z.ToString("F0") + "): " + hung + " edge(s) of the ground closed down to its floor, the highest " + hungMost.ToString("F1") + " m"
+						int walks = 0, between = EdgesBetween(bits, own, b.size.y + 1f);
+						foreach (EdgeBit e in bits)
+						{
+							if (!e.Shut) continue;
+							if (over()) { bool q = Physics.queriesHitBackfaces; Physics.queriesHitBackfaces = backs; yield return null; if (land == null || cave == null) yield break; Physics.queriesHitBackfaces = q; }
+							float up = e.Walk ? WalkTop(e, own, b.size.y + 1f) : e.Deep;
+							Vector3 f0 = e.P0 + Vector3.down * (e.Deep + EdgeIn), f1 = e.P1 + Vector3.down * (e.Deep + EdgeIn);
+							Vector3 t0 = up < e.Deep ? f0 + Vector3.up * (up + EdgeIn) : e.P0, t1 = up < e.Deep ? f1 + Vector3.up * (up + EdgeIn) : e.P1;
+							// (its front toward where the ground is gone)
+							if (Vector3.Dot(Vector3.Cross(f1 - t0, f0 - t1), -e.To) >= 0f) face(t0, t1, f1, f0); else face(t1, t0, f0, f1);
+							hung++; hungMost = Mathf.Max(hungMost, up); if (e.Walk) walks++;
+						}
+						if (hung + floored > 0) Debug.Log("[CUSTOM ISLANDS] Cave mountain: " + cave.name + " at (" + cave.position.x.ToString("F0") + ", " + cave.position.z.ToString("F0") + "): " + hung + " edge(s) of the ground closed down to its floor (" + walks + " to keep a player in, " + between + " between others), the highest " + hungMost.ToString("F1") + " m"
 							+ (floored > 0 ? "; " + floored + " place(s) of its room with no floor laid with rock" : ""));
 					}
 				}
@@ -1593,11 +1606,11 @@ namespace DynamicIslands.Editor
 
 		/// <summary>
 		/// Rock from the ground's edges down to the den's floor: along the sides of a taken-out cell, and of the parts of it drawn again
-		/// (laid: a taken cell's parts, [along x, along z]), wherever ground ends with the den's floor open under it. How many faces.
+		/// (laid: a taken cell's parts, [along x, along z]), wherever ground ends with the den's floor open under it: each edge, and whether it is to be closed (bits).
 		/// </summary>
-		static int EdgeDown(Terrain land, Vector3 o, float sx, float sz, int x, int z, bool[,] solid, Dictionary<int, bool[,]> laid, HashSet<Collider> own, Bounds b, HashSet<Collider> rock, Transform walled, System.Action<Vector3, Vector3, Vector3, Vector3> face, ref float most)
+		static void EdgeDown(Terrain land, Vector3 o, float sx, float sz, int x, int z, bool[,] solid, Dictionary<int, bool[,]> laid, HashSet<Collider> own, Bounds b, HashSet<Collider> rock, Transform walled, List<EdgeBit> bits)
 		{
-			int cells = solid.GetLength(0), faces = 0;
+			int cells = solid.GetLength(0);
 			bool[,] mine;
 			laid.TryGetValue(z * cells + x, out mine);
 			// (a part of this cell or of one beside it, in this cell's parts: whether there is ground)
@@ -1640,13 +1653,13 @@ namespace DynamicIslands.Editor
 							// (to the deepest of the floor under it: beside a ledge of the den's wall one end had the ledge under it, the other the floor)
 							float deep = -1f;
 							for (int a = 0; a <= 8; a++) deep = Mathf.Max(deep, drop(Vector3.Lerp(p0, p1, a / 8f)));
-							if (deep > EdgeShows && deep <= EdgeMost && SeenOutUnder((p0 + p1) * 0.5f, new Vector3(dx, 0f, dz), deep, b.size.y + 1f, own, rock, walled))
+							if (deep > EdgeShows)
 							{
-								most = Mathf.Max(most, deep);
-								Vector3 q0 = p0 + Vector3.down * (deep + EdgeIn), q1 = p1 + Vector3.down * (deep + EdgeIn);
-								// (its front toward where the ground is gone)
-								if (Vector3.Dot(Vector3.Cross(q1 - p0, q0 - p1), new Vector3(-dx, 0f, -dz)) >= 0f) face(p0, p1, q1, q0); else face(p1, p0, q0, q1);
-								faces++;
+								Vector3 mid = (p0 + p1) * 0.5f, to = new Vector3(dx, 0f, dz);
+								var bit = new EdgeBit { P0 = p0, P1 = p1, To = to, Deep = deep };
+								bit.Shut = deep <= EdgeMost && SeenOutUnder(mid, to, deep, b.size.y + 1f, own, rock, walled);
+								if (!bit.Shut && WalksOutUnder(mid, to, deep, b.size.y + 1f, own, rock, walled)) bit.Shut = bit.Walk = true;
+								bits.Add(bit);
 							}
 							from = -1;
 						}
@@ -1654,11 +1667,92 @@ namespace DynamicIslands.Editor
 					}
 				}
 			}
-			return faces;
 		}
 		// (the floor nearer under it than EdgeShows: nothing to see - low strips stood along the floor as a black saw, Ironreef Caverns' way in;
 		// farther than EdgeMost: ground over the roof or up in the wall, no edge by a floor; EdgeIn: how far on into the floor)
 		const float EdgeShows = 0.3f, EdgeMost = 2.5f, EdgeIn = 0.15f;
+
+		/// <summary>A piece of the ground's edge over a den's floor: its two ends, the way toward the ground, how far down the floor is.</summary>
+		sealed class EdgeBit
+		{
+			public Vector3 P0, P1, To;
+			public float Deep;
+			/// <summary>Closed with rock; and because one could walk out under it (WalksOutUnder).</summary>
+			public bool Shut, Walk;
+		}
+
+		/// <summary>
+		/// A piece between two closed ones closed too: along a stepped edge every other piece faces another way and was judged alone - 6 cm
+		/// slits of sky low over Ironreef Caverns' dead end's floor, 2027-01-02. Not in the free room. How many.
+		/// </summary>
+		static int EdgesBetween(List<EdgeBit> bits, HashSet<Collider> own, float high)
+		{
+			int all = 0;
+			System.Func<Vector3, Vector2Int> at = p => new Vector2Int(Mathf.RoundToInt(p.x * 50f), Mathf.RoundToInt(p.z * 50f));
+			for (int pass = 0; pass < 3; pass++)
+			{
+				var ends = new HashSet<Vector2Int>();
+				foreach (EdgeBit e in bits) if (e.Shut) { ends.Add(at(e.P0)); ends.Add(at(e.P1)); }
+				System.Func<Vector3, bool> by = p =>
+				{
+					Vector2Int c = at(p);
+					for (int i = -1; i <= 1; i++) for (int k = -1; k <= 1; k++) if (ends.Contains(new Vector2Int(c.x + i, c.y + k))) return true;
+					return false;
+				};
+				int n = 0;
+				foreach (EdgeBit e in bits)
+				{
+					Vector3 flat = e.P1 - e.P0; flat.y = 0f;
+					if (e.Shut || flat.magnitude > 0.2f || !by(e.P0) || !by(e.P1)) continue;
+					bool room = false;
+					for (float h = Mathf.Min(0.5f, e.Deep * 0.5f); h < e.Deep && !room; h += 0.5f) room = RoomBothSides(e, h, own, high);
+					if (!room) { e.Shut = true; n++; }
+				}
+				all += n;
+				if (n == 0) break;
+			}
+			return all;
+		}
+
+		/// <summary>In the den's free room: its floor under, its roof over and its walls round the point.</summary>
+		static bool InRoom(Vector3 p, HashSet<Collider> own, float high)
+		{
+			float front;
+			return FrontFirst(p, Vector3.up, high, own, out front) && FrontFirst(p, Vector3.down, high, own, out front) && Walled(p + Vector3.down * 0.5f, own);
+		}
+
+		static bool RoomBothSides(EdgeBit e, float up, HashSet<Collider> own, float high)
+		{
+			Vector3 p = (e.P0 + e.P1) * 0.5f + Vector3.down * (e.Deep - up);
+			return InRoom(p + e.To * 0.4f, own, high) && InRoom(p - e.To * 0.4f, own, high);
+		}
+
+		/// <summary>How high the rock goes where one could walk out: to the ground, or to where the room goes on over it.</summary>
+		static float WalkTop(EdgeBit e, HashSet<Collider> own, float high)
+		{
+			for (float h = WalkHigh; h < e.Deep; h += 0.5f) if (RoomBothSides(e, h, own, high)) return Mathf.Max(WalkHigh - 0.05f, h - 0.25f);
+			return e.Deep;
+		}
+		const float WalkHigh = 2.25f;
+
+		/// <summary>
+		/// Whether a player gets from the den's floor out under an edge of its ground, however high the ground hangs there: he stands in the room
+		/// before it, nothing in his way at knee, chest and head, and it is no room behind it. Temperance Remade's bear den, its front corner:
+		/// the ground 3 to 9 m over the floor, over EdgeMost, and he walked out below the island (2027-01-02).
+		/// </summary>
+		static bool WalksOutUnder(Vector3 mid, Vector3 to, float deep, float high, HashSet<Collider> own, HashSet<Collider> rock, Transform walled)
+		{
+			if (deep < 1.2f) return false;
+			Vector3 foot = mid + Vector3.down * deep, from = foot - to * 0.45f;
+			if (!InRoom(from + Vector3.up * 0.6f, own, high) && !InRoom(from + Vector3.up * 1.2f, own, high)) return false;
+			foreach (float h in WalkLooks)
+			{
+				if (h > deep) break;
+				if (!float.IsInfinity(Nearest(from + Vector3.up * h, to, 1.05f, rock, false)) || ArchWall(walled, from + Vector3.up * h, to) < 1.05f) return false;
+			}
+			return !InRoom(foot + to * 0.6f + Vector3.up, own, high);
+		}
+		static readonly float[] WalkLooks = { 0.5f, 1.1f, 1.6f };
 
 		/// <summary>
 		/// Whether one looks out of the den under an edge of its ground (mid: the edge's middle, to: toward the ground): past it no rock that
@@ -1677,18 +1771,22 @@ namespace DynamicIslands.Editor
 			{
 				Vector3 p = mid + to * 0.02f + Vector3.down * (deep * 0.25f * i);
 				if (FrontFirst(p, to, 60f, rock, out front)) continue;
-				if (walled != null)
-				{
-					float size = Mathf.Max(0.1f, CaveMountain.OverMeasured(walled, CaveTool.Room).x);
-					Quaternion back = Quaternion.Inverse(walled.rotation);
-					Vector3 at = back * (p - walled.position) / size, way = back * to / size;
-					float far = Mathf.Abs(way.z) > 1e-5f ? (CaveTool.WallPlane - at.z) / way.z : -1f;
-					Vector3 q = at + way * far, off = q - (Vector3)CaveTool.WayInMiddle;
-					if (far > 0f && far < Nearest(p, to, 60f, rock, true) && CaveTool.WayInQ(q.x, q.y) >= 1f && Mathf.Abs(off.x) < WallHalfWide && off.y > -5f && off.y < 8f) continue;
-				}
+				if (ArchWall(walled, p, to) < Nearest(p, to, 60f, rock, true)) continue;
 				return true;
 			}
 			return false;
+		}
+
+		/// <summary>How far from a point, that way, the wall to come round a lone den's arch is (walled null: none); infinity = not met.</summary>
+		static float ArchWall(Transform walled, Vector3 p, Vector3 to)
+		{
+			if (walled == null) return float.PositiveInfinity;
+			float size = Mathf.Max(0.1f, CaveMountain.OverMeasured(walled, CaveTool.Room).x);
+			Quaternion back = Quaternion.Inverse(walled.rotation);
+			Vector3 at = back * (p - walled.position) / size, way = back * to / size;
+			float far = Mathf.Abs(way.z) > 1e-5f ? (CaveTool.WallPlane - at.z) / way.z : -1f;
+			Vector3 q = at + way * far, off = q - (Vector3)CaveTool.WayInMiddle;
+			return far > 0f && CaveTool.WayInQ(q.x, q.y) >= 1f && Mathf.Abs(off.x) < WallHalfWide && off.y > -5f && off.y < 8f ? far : float.PositiveInfinity;
 		}
 		const float WallHalfWide = 6.2f; // (a lone den's wall beside its arch, CaveTool.PlugOpening: as wide as the den's hollow there)
 

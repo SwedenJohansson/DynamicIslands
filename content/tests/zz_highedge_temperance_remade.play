@@ -1,0 +1,8 @@
+# zz: ground ending in the air more than 2.5 m over a den's floor, by the offline count (698)
+island Temperance Remade
+offset 2.275 -15.794
+weather Calm
+picture warmup -44.4 6.8 -29.5 -43.3 10.0 -27.1
+wait 30
+wait covers
+picture highedge_temperance_remade -44.4 6.8 -29.5 -43.3 10.0 -27.1 light=30
