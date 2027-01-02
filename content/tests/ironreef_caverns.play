@@ -90,6 +90,7 @@ wait 2
 expect item Blueprint_MotorWheel 1
 expect item Blueprint_SteeringWheel 1
 expect item Blueprint_TitaniumTools 1
+wait 4
 expect done
 # DEEP 10-25: the missing miner's letter by the strongbox (after the quest: no step, the pages counts untouched)
 read Miner Davy Rees's letter
