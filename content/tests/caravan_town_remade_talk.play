@@ -16,7 +16,8 @@ expect hidden tcchest
 
 snap ct_islander Trader Johnny 20 3.5 0.6
 use Trader Johnny
-expect step 0
+# (01-02: he stands inside the market, so whoever walks up to him has done step 0, "come into the market")
+expect step 1
 
 # Now the crate opens on his stock
 use tccrate
