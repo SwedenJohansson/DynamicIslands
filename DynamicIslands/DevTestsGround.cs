@@ -152,6 +152,13 @@ namespace DynamicIslands
 				}
 				if (e == null || e.Root == null) { Log("  " + name + ": didn't come"); report.AppendLine(name + ": NOT MEASURED - didn't come" + (e != null && e.Failed ? " (its spawn failed)" : "")); missed++; if (made.Count > 0) yield return RemoveIslandsAndWait(made.Select(x => x.Id).ToList()); continue; }
 				yield return WaitIslandSettled(e, 0.5f, 2f); // (the cave mountains and Raft's physics settle: until they have, 2 s at most)
+				// (and the hill over its caves, however long it is being made: Rootweave Caves' dens were measured and pictured before it, with
+				// the sheets of ground it takes out still standing in them and their rims still open, 2027-01-02)
+				{
+					float hill0 = Time.realtimeSinceStartup;
+					while (e.Root != null && Time.realtimeSinceStartup < hill0 + 90f && e.Root.GetComponentsInChildren<CaveMountain>(true).Any(m => m.Pending)) { hbProg++; yield return new WaitForSecondsRealtime(0.25f); }
+					if (Time.realtimeSinceStartup > hill0 + 0.2f) { yield return new WaitForSecondsRealtime(1f); Log("  (the hill over " + name + "'s caves waited for: " + Took(hill0) + ")"); }
+				}
 				// (a night ghost ship brought by day sinks away at once - IG5 run 11-18 threw on it, ending the check)
 				if (e.Root == null) { Log("  " + name + ": went away again (a ghost ship by day)"); report.AppendLine(name + ": NOT MEASURED - went away again"); missed++; continue; }
 				int n;
@@ -2279,6 +2286,7 @@ namespace DynamicIslands
 		static List<string> GroundProblems(IslandWorldState.Entry e, out int count)
 		{
 			var lines = new List<string>();
+			int rims = 0;
 			count = 0;
 			Transform objects = e.Root.transform.Find("Objects");
 			if (objects == null) return lines;
@@ -2316,8 +2324,9 @@ namespace DynamicIslands
 						// (c3 round 3: what is at the gap - the hits down through it - and pictures from outside and from the den)
 						lines.Add("cave rim off the ground: " + n + " - " + at + "; " + RimDiagnosis(o));
 						Vector3 gapAt = rimWorstAt + Vector3.up * (rimWorstUp * 0.5f);
-						QueueCheckShot("cave_" + e.Name + "_" + n + "_rim_out", rimWorstAt + rimWorstOut * 6f + Vector3.up * 1.6f, gapAt);
-						QueueCheckShot("cave_" + e.Name + "_" + n + "_rim_in", new Vector3(rimMid.x, gapAt.y + 0.3f, rimMid.z), gapAt);
+						string den = "cave_" + e.Name + "_" + n + (++rims > 1 ? "_" + rims : ""); // (two dens of a kind: each its own pictures)
+						QueueCheckShot(den + "_rim_out", rimWorstAt + rimWorstOut * 6f + Vector3.up * 1.6f, gapAt);
+						QueueCheckShot(den + "_rim_in", new Vector3(rimMid.x, gapAt.y + 0.3f, rimMid.z), gapAt);
 					}
 					// (and from inside: nothing seen through its walls or roof - X7)
 					Vector3 eye, look;

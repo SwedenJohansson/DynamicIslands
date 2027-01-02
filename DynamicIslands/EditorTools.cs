@@ -104,6 +104,7 @@ namespace DynamicIslands.Editor
 		void Apply(float[,] heights, float[,,] alpha, float[,] mask)
 		{
 			if (data == null) return;
+			CaveGround.EditorUndo(data, heightRect, heights); // (the cut at its caves taken back first)
 			data.SetHeights(heightRect.x, heightRect.y, heights);
 			// (a second style mixed in or taken out since: eight layers or four)
 			data.SetAlphamaps(alphaRect.x, alphaRect.y, TerrainPainter.FitLayers(alpha, data.alphamapLayers));

@@ -404,7 +404,7 @@ namespace DynamicIslands
 						foreach (bool hill in new[] { true, false })
 							cases.Add(new KeyValuePair<string, float[]>("", new[] { sl, k, room ? 1f : 0f, hill ? 1f : 0f }));
 			if (quick) cases = cases.Where((x, i) => i % 5 == 0).ToList();
-			int passed = 0, run = 0;
+			int passed = 0, run = 0, met0 = CaveGround.UndoMet;
 			float started = Time.realtimeSinceStartup;
 			for (int i = from; i < cases.Count; i++)
 			{
@@ -463,6 +463,7 @@ namespace DynamicIslands
 
 				// (no ground in the passage: from the doorstep to the end, the first thing under a look down is the cave's own floor)
 				int looked = 0, inWay = 0;
+				float overFloor = 0f;
 				string firstIn = null;
 				for (float s = pd.SillFrom + 0.3f; s <= l.Length - 0.5f; s += 0.5f)
 					foreach (float q in new[] { -0.8f * k, 0f, 0.8f * k })
@@ -473,9 +474,15 @@ namespace DynamicIslands
 						RaycastHit first = hits.FirstOrDefault(x => x.collider is TerrainCollider || pieces.Contains(x.collider));
 						if (first.collider == null) continue;
 						looked++;
-						if (first.collider is TerrainCollider) { inWay++; if (firstIn == null) firstIn = s.ToString("0.0") + " m in, " + q.ToString("0.0") + " across"; }
+						if (first.collider is TerrainCollider)
+						{
+							inWay++;
+							RaycastHit floor = hits.FirstOrDefault(x => pieces.Contains(x.collider));
+							if (floor.collider != null) overFloor = Mathf.Max(overFloor, first.point.y - floor.point.y);
+							if (firstIn == null) firstIn = s.ToString("0.0") + " m in, " + q.ToString("0.0") + " across, " + (floor.collider != null ? (first.point.y - floor.point.y).ToString("0.00") + " m over " + floor.collider.name : "no floor under it");
+						}
 					}
-				if (inWay > 0 || looked < 10) problems.Add("ground in the passage " + inWay + " of " + looked + (firstIn != null ? " (first " + firstIn + ")" : ""));
+				if (inWay > 0 || looked < 10) problems.Add("ground in the passage " + inWay + " of " + looked + (firstIn != null ? " (first " + firstIn + "; the most " + overFloor.ToString("0.00") + " m over the floor)" : ""));
 
 				string walked;
 				if (!Walkable(l, pieces, l.Mouth, l.Size, room ? l.Length + 6f * k : l.Length + 2f, out walked)) problems.Add(walked);
@@ -496,6 +503,7 @@ namespace DynamicIslands
 				Log("  " + name + ": " + (problems.Count == 0 ? "ok" : string.Join("; ", problems.ToArray())) + " - " + l.Tunnels + " tunnels, way in " + shortest.ToString("0.0") + " m clear, " + cut + " cells cut, " + took.ToString("0.0") + " s");
 				if (problems.Count > 0) ok = false;
 			}
+			Log("  ground points an undo put just where the cut had let them down: " + (CaveGround.UndoMet - met0) + " (each was left wrong before 01-02)");
 			Log("  " + passed + " of " + run + " cases right, " + (Time.realtimeSinceStartup - started).ToString("0") + " s");
 			if (ok) Log("PASS: cave tool cases"); else Fail("cave tool cases (" + (run - passed) + " of " + run + ")");
 		}

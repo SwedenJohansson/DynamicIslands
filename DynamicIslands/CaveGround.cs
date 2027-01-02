@@ -133,6 +133,29 @@ namespace DynamicIslands.Editor
 			changed = true;
 		}
 
+		/// <summary>Tests: points an undo or a redo put at just the height the cut had let them down to (EditorUndo).</summary>
+		internal static int UndoMet;
+
+		/// <summary>An undo step about to set its heights (at): the cut there taken back first, and made again soon. Without that a point
+		/// whose old height happened to be the one the cut had let it down to was taken for one still let down, and the next cut "put it
+		/// back" to the height of the cave just undone: a spike or a pit left in the ground for good (CICaveToolCases 22, 23, 2027-01-02).</summary>
+		internal static void EditorUndo(TerrainData data, RectInt at, float[,] heights)
+		{
+			if (data == null || lastLand == null || lastLand.terrainData != data || heights == null || editorDug.Count == 0) return;
+			int res = data.heightmapResolution, within = 0;
+			foreach (KeyValuePair<int, Vector2> d in editorDug)
+			{
+				int z = d.Key / res - at.y, x = d.Key % res - at.x;
+				if (z < 0 || x < 0 || z >= heights.GetLength(0) || x >= heights.GetLength(1)) continue;
+				within++;
+				if (Mathf.Abs(heights[z, x] - d.Value.y) < 1e-6f && Mathf.Abs(heights[z, x] - d.Value.x) > 0.0005f) UndoMet++;
+			}
+			if (within == 0) return;
+			EditorBack(lastLand);
+			lastLook = double.NaN;
+			changed = true;
+		}
+
 		/// <summary>The editor's cut made now (tests). How many cells are cut; dug: how many points are let down.</summary>
 		public static int EditorNow(Terrain land, out int dug)
 		{
@@ -794,6 +817,27 @@ namespace DynamicIslands.Editor
 						h[z - z0, x - x0] = Mathf.Clamp01((cap - o.y) / sy); edged++; moved++;
 					}
 				Debug.Log("[CUSTOM ISLANDS] Apron " + cave.name + ": " + edged + " points held under its floor's edge (floor " + endFloor[0].ToString("F1") + "/" + endFloor[1].ToString("F1") + ", its front to " + noseLow[0].ToString("F1") + "/" + noseLow[1].ToString("F1") + ")");
+			}
+			// (a cave tool mouth's doorstep: its rock lies 3 cm over the ground levelled for it. The sand raised to a floor that rises going
+			// in, or rounded off with higher ground beside it, came up through that rock - CICaveToolCases 27 and 29, 2027-01-02)
+			if (!raise)
+			{
+				int steps = 0; float over = 0f, edge = 1.5f * Mathf.Max(sx, sz);
+				foreach (KeyValuePair<Transform, Bounds> f in Frames(cave))
+				{
+					float cap = Mathf.Clamp01((f.Key.TransformPoint(new Vector3(0f, -0.05f, 0f)).y - o.y) / sy);
+					for (int z = 0; z <= z1 - z0; z++)
+						for (int x = 0; x <= x1 - x0; x++)
+						{
+							float most = Mathf.Max(cap, h0[z, x]);
+							if (h[z, x] <= most) continue;
+							Vector3 l = f.Key.InverseTransformPoint(new Vector3(o.x + (x + x0) * sx, f.Key.position.y, o.z + (z + z0) * sz));
+							if (l.x < f.Value.min.x - edge || l.x > f.Value.max.x + edge || l.z < f.Value.min.z - edge || l.z > f.Value.max.z + edge) continue;
+							over = Mathf.Max(over, (h[z, x] - most) * sy);
+							h[z, x] = most; steps++;
+						}
+				}
+				if (steps > 0) Debug.Log("[CUSTOM ISLANDS] Apron " + cave.name + ": " + steps + " points kept under its doorstep, up to " + over.ToString("F2") + " m lower");
 			}
 			Debug.Log("[CUSTOM ISLANDS] Apron " + cave.name + (raise ? " (both ways)" : " (down only)") + ": " + pts.Count + " room points, " + nearN + " near, "
 				+ moved + " moved, " + offSide + " to the side or behind, " + lower + " already there or lower, " + wet + " at the sea, " + slabHits + " to the slab's top");
