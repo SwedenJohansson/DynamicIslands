@@ -191,6 +191,54 @@ namespace DynamicIslands.Editor
 			catch (Exception x) { Debug.LogWarning("[CUSTOM ISLANDS] Lining a den's corners failed: " + x.Message); }
 		}
 
+		/// <summary>Whether a point stands out of the hill: its skin's outside met just behind it (into the den) or under it, and no hill over it.</summary>
+		static bool OutOfHill(Collider skin, Transform plug, Vector3 at)
+		{
+			RaycastHit h;
+			float far = 4f * Mathf.Max(0.1f, plug.lossyScale.x);
+			if (skin.Raycast(new Ray(at, Vector3.up), out h, 80f) && h.normal.y > 0f) return false; // (under it)
+			foreach (Vector3 dir in new[] { -plug.forward, -plug.up })
+				if (skin.Raycast(new Ray(at, dir), out h, far) && Vector3.Dot(h.normal, dir) < 0f) return true;
+			return false;
+		}
+
+		/// <summary>Tests: how many places of a den's lining, or of its wall's strip to the ceiling (CaveTool.PlugLid), stand more than 5 cm out of
+		/// the hill's skin (-1: it has neither, or no hill). worst: one of them, in the world.</summary>
+		public static int StandsOut(Transform den, out int looks, out Vector3 worst)
+		{
+			looks = 0; worst = Vector3.zero;
+			Transform plug = den != null ? den.Find(CaveTool.PlugName) : null;
+			CaveMountain hill = den != null ? den.GetComponentInParent<CaveMountain>() : null;
+			Collider skin = hill != null && hill.Skin != null ? hill.Skin.GetComponent<Collider>() : null;
+			if (plug == null || skin == null) return -1;
+			int outside = 0; bool any = false, backs = Physics.queriesHitBackfaces;
+			Physics.queriesHitBackfaces = true;
+			try
+			{
+				foreach (string name in new[] { Name, CaveTool.PlugName + "Lid" })
+				{
+					Transform t = plug.Find(name);
+					MeshFilter mf = t != null && t.gameObject.activeInHierarchy ? t.GetComponent<MeshFilter>() : null;
+					if (mf == null || mf.sharedMesh == null) continue;
+					any = true;
+					Vector3[] v = mf.sharedMesh.vertices; int[] tri = mf.sharedMesh.triangles;
+					var seen = new HashSet<Vector3>();
+					for (int i = 0; i + 2 < tri.Length; i += 3)
+						foreach (Vector3 p in new[] { v[tri[i]], v[tri[i + 1]], v[tri[i + 2]], (v[tri[i]] + v[tri[i + 1]] + v[tri[i + 2]]) / 3f })
+						{
+							// (round the arch the wall itself stands out of the hill, and the lining's rim is in it)
+							if (CaveTool.WayInQ(p.x, p.y) < 1.15f || !seen.Add(p)) continue;
+							looks++;
+							Vector3 at = t.TransformPoint(p);
+							if (!OutOfHill(skin, plug, at) || !OutOfHill(skin, plug, at - (plug.forward + plug.up) * 0.05f)) continue;
+							outside++; worst = at;
+						}
+				}
+			}
+			finally { Physics.queriesHitBackfaces = backs; }
+			return any ? outside : -1;
+		}
+
 		static void Put(GameObject den, Transform plug, MeshRenderer wall, bool[] made)
 		{
 			Func<int, int, bool> cell = (i, k) => i >= 0 && k >= 0 && i < NX && k < NY && need[i, k] && made[PartOf(X0 + (i + 0.5f) * Cell)];
@@ -223,7 +271,31 @@ namespace DynamicIslands.Editor
 				}
 			if (tris.Count == 0) return;
 			solid.AddRange(tris);
-			// (where it ends beside a part left open: back to the den's wall, no gap behind its edge)
+			// (where it ends beside a part left open: back to the den's wall, no gap behind its edge - and no farther than the hill's skin where that
+			// comes first: over the arch the wall is cut away there, and this stood out of the hill as a spike, Beacon Saddle 2027-01-02)
+			CaveMountain over = den.GetComponentInParent<CaveMountain>();
+			Collider skin = over != null && over.Skin != null ? over.Skin.GetComponent<Collider>() : null;
+			var shell = den.GetComponentsInChildren<Collider>(true).Where(c => c.enabled && !c.isTrigger).ToList();
+			float scale = Mathf.Max(0.1f, plug.lossyScale.x);
+			Terrain land = over != null ? (over.transform.parent ?? over.transform).GetComponentInChildren<Terrain>() : null;
+			int cut = 0;
+			Func<Vector2, float> end = p =>
+			{
+				float start = Plane(p.x, p.y), to = CaveTool.WallPlane + CaveTool.WallDepth(p.x, p.y) + 0.05f;
+				RaycastHit h;
+				if (skin == null) return to;
+				Vector3 at0 = plug.TransformPoint(new Vector3(p.x, p.y, start)), dir = plug.TransformDirection(Vector3.forward).normalized;
+				if (OutOfHill(skin, plug, at0)) { cut++; return start; }
+				bool hillAhead = skin.Raycast(new Ray(at0, dir), out h, 40f * scale);
+				if (hillAhead && start + h.distance / scale - 0.05f < to) { cut++; return Mathf.Max(start, start + h.distance / scale - 0.05f); }
+				// (no wall and no hill out there at all, nor the ground over it: nothing to end at)
+				if (!hillAhead && !(land != null && land.transform.position.y + land.SampleHeight(at0) > at0.y) && !shell.Any(c => c.Raycast(new Ray(at0, dir), out h, 40f * scale))) { cut++; return start; }
+				return to;
+			};
+			bool backs = Physics.queriesHitBackfaces;
+			Physics.queriesHitBackfaces = true;
+			try
+			{
 			for (int i = 0; i < NX; i++)
 				for (int k = 0; k < NY; k++)
 					for (int s = -1; s <= 1; s += 2)
@@ -232,21 +304,29 @@ namespace DynamicIslands.Editor
 						int ci = s < 0 ? i : i + 1;
 						Vector2 a = flat(ci, k), b = flat(ci, k + 1);
 						if ((b - a).sqrMagnitude < 1e-4f) continue;
-						int n = verts.Count;
-						foreach (Vector2 p in new[] { a, b })
+						// (in short steps: the hill's skin slopes)
+						for (int step = 0; step < 4; step++)
 						{
-							verts.Add(new Vector3(p.x, p.y, Plane(p.x, p.y))); verts.Add(new Vector3(p.x, p.y, CaveTool.WallPlane + CaveTool.WallDepth(p.x, p.y) + 0.05f));
-							norms.Add(new Vector3(s, 0f, 0f)); norms.Add(new Vector3(s, 0f, 0f));
+							int n = verts.Count;
+							foreach (Vector2 p in new[] { Vector2.Lerp(a, b, step / 4f), Vector2.Lerp(a, b, (step + 1) / 4f) })
+							{
+								verts.Add(new Vector3(p.x, p.y, Plane(p.x, p.y))); verts.Add(new Vector3(p.x, p.y, end(p)));
+								norms.Add(new Vector3(s, 0f, 0f)); norms.Add(new Vector3(s, 0f, 0f));
+							}
+							if (verts[n + 1].z - verts[n].z < 0.01f && verts[n + 3].z - verts[n + 2].z < 0.01f) continue;
+							int[] one = s > 0 ? new[] { n, n + 2, n + 1, n + 1, n + 2, n + 3 } : new[] { n, n + 1, n + 2, n + 1, n + 3, n + 2 };
+							tris.AddRange(one); solid.AddRange(one);
 						}
-						int[] one = s > 0 ? new[] { n, n + 2, n + 1, n + 1, n + 2, n + 3 } : new[] { n, n + 1, n + 2, n + 1, n + 3, n + 2 };
-						tris.AddRange(one); solid.AddRange(one);
 					}
+			}
+			finally { Physics.queriesHitBackfaces = backs; }
+			if (cut > 0) Debug.Log("[CUSTOM ISLANDS] Den's corners " + den.name + ": " + cut + " place(s) of its side edge ended at the hill's skin");
 			NetTangents.TurnFronts(verts, norms, tris);
 			// (drawn from both sides; met from the room's side)
 			int ahead = verts.Count, faces = tris.Count;
 			for (int v = 0; v < ahead; v++) { verts.Add(verts[v]); norms.Add(-norms[v]); }
 			for (int f = 0; f + 2 < faces; f += 3) { tris.Add(tris[f] + ahead); tris.Add(tris[f + 2] + ahead); tris.Add(tris[f + 1] + ahead); }
-			var uvs = verts.Select(v => new Vector2(v.x, v.y) / 14f).ToList(); // (as the den's wall)
+			var uvs = verts.Select(v => new Vector2(v.x + v.z - Flat, v.y) / 14f).ToList(); // (as the den's wall; by the depth too: its side edges were smeared)
 			var mesh = new Mesh { name = Name };
 			mesh.SetVertices(verts); mesh.SetNormals(norms); mesh.SetUVs(0, uvs); mesh.SetTriangles(tris, 0); mesh.SetTangents(NetTangents.Of(verts, norms, uvs, tris)); mesh.RecalculateBounds();
 			var hard = new Mesh { name = Name + " collider" };

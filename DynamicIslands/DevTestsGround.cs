@@ -2695,6 +2695,17 @@ namespace DynamicIslands
 				lines.Add("a hole in the ground over the caves at (" + p.x.ToString("0.0") + ", " + p.z.ToString("0.0") + ") from the map's middle, " + h.Value.x.ToString("0.00") + " m2, " + (h.Value.y >= 79f ? "no end" : h.Value.y.ToString("0.0") + " m deep"));
 			}
 			Log("  " + e.Name + ": " + holes.Count + " hole(s) in the cut ground over its caves, " + looks + " looks, " + Took(from));
+			// (a den's lining or its wall's strip to the ceiling standing out of the hill: a spike in the hill's face, Beacon Saddle 2027-01-02)
+			foreach (Transform den in e.Root.GetComponentsInChildren<Transform>(true).Where(t => t.Find(CaveTool.PlugName) != null).ToArray())
+			{
+				Vector3 worst;
+				int n = CaveCorner.StandsOut(den, out looks, out worst);
+				if (n < 0) continue;
+				Vector3 p = worst - (land != null ? land.transform.position + new Vector3(land.terrainData.size.x, 0f, land.terrainData.size.z) * 0.5f : e.Position);
+				string at = " at (" + p.x.ToString("0.0") + ", " + p.z.ToString("0.0") + ") from the map's middle, " + worst.y.ToString("0.0") + " m over the sea";
+				Log("  " + e.Name + ": " + den.name + ", " + n + " of " + looks + " place(s) of its lining out of the hill" + (n > 0 ? at : ""));
+				if (n > 0) lines.Add("a den's lining stands out of the hill, " + n + " place(s)," + at);
+			}
 		}
 
 		static IEnumerator CaveInsideRoutine(string only, bool shots)
