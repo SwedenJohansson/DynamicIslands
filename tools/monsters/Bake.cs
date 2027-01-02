@@ -42,7 +42,7 @@ public static class Baker {
   public static Done Make(Model m, bool draft) {
     var sw = System.Diagnostics.Stopwatch.StartNew(); foreach (var p in m.Parts) p.Ready(); var meshes = new Mesh3[m.Parts.Count]; int[] raw = new int[m.Parts.Count];
     for (int i = 0; i < m.Parts.Count; i++) { meshes[i] = Mesher.Skin(m.Parts[i]); raw[i] = meshes[i].T.Count / 3; } var t1 = sw.ElapsedMilliseconds;
-    Parallel.For(0, m.Parts.Count, i => { meshes[i] = Mesher.Fewer(meshes[i], m.Parts[i].Tris, m.Parts[i].Care); }); var t2 = sw.ElapsedMilliseconds;
+    Parallel.For(0, m.Parts.Count, i => { meshes[i] = Mesher.Fewer(meshes[i], m.Parts[i].Tris, m.Parts[i].Care, m.Parts[i].Span); }); var t2 = sw.ElapsedMilliseconds;
     for (int i = 0; i < m.Parts.Count; i++) if (meshes[i].T.Count == 0) throw new Exception(m.Name + ": part " + m.Parts[i].Name + " is empty");
     int size = draft ? m.Tex / 2 : m.Tex; if (!draft && m.Name.StartsWith("Up") && m.Tex == 1024) { double area = 0; for (int i = 0; i < meshes.Length; i++) { var q = meshes[i]; float k = m.Parts[i].Texels; for (int t = 0; t < q.T.Count; t += 3) area += V.Cross(q.P[q.T[t + 1]] - q.P[q.T[t]], q.P[q.T[t + 2]] - q.P[q.T[t]]).Length() * .5 * k * k; } double sharp = Math.Sqrt(.6 * 1024 * 1024 / area); size = sharp * .5 >= 210 ? 512 : sharp * .75 >= 175 ? 768 : 1024; } var at = new Atlas(m.Parts.Select((p, i) => (p, meshes[i])).ToList(), size); var t3 = sw.ElapsedMilliseconds;
     var d = new Done { Name = m.Name, J = m.J, Tex = size, Col = new float[size * size * 3], Nrm = new float[size * size * 3], Mask = new float[size * size * 3] }; var got = new byte[size * size];

@@ -39,6 +39,8 @@ public class Fin : Prim { readonly Vector2[] v; readonly V c; readonly float h, 
 
 public static partial class Models {
   /// <summary>Weights of joints one behind the other along z (from the front): each from its own place back to the next one's, blended over half a width.</summary>
+  /// <summary>A chain's weights spread further along z (by far each way), so the joints beyond pull a little too: what bends much there bends in a curve, not in corners. At most four joints.</summary>
+  static Func<V, (string, float)[]> Wide(Func<V, (string, float)[]> chain, float far) => p => { var r = new Dictionary<string, float>(); for (int i = -4; i <= 4; i++) { float w = 1 - MathF.Abs(i) / 5f; foreach (var (n, x) in chain(p + new V(0, 0, far * i / 4))) { r.TryGetValue(n, out float o); r[n] = o + x * w; } } var q = r.OrderByDescending(x => x.Value).Take(4).ToArray(); float sum = q.Sum(x => x.Value); return q.Select(x => (x.Key, x.Value / sum)).ToArray(); };
   static Func<V, (string, float)[]> Chain(float soft, params (string n, float z)[] j) => p => { int n = j.Length; var r = new (string, float)[n]; float last = 1; for (int i = 0; i < n; i++) { float h = i + 1 < n ? MathF.Min(soft, MathF.Abs(j[i].z - j[i + 1].z) * .5f) : 0, next = i + 1 < n ? 1 - Smooth(j[i + 1].z - h, j[i + 1].z + h, p.Z) : 0; r[i] = (j[i].n, MathF.Max(0, last - next)); last = next; } return r.Where(x => x.Item2 > .01f).ToArray(); };
   /// <summary>The same, but what is further from a place than near hangs on a joint of its own.</summary>
   static Func<V, (string, float)[]> Limb(Func<V, (string, float)[]> body, Func<V, float> own, string joint) => p => { float k = Clamp01(own(p)); return body(p).Select(x => (x.Item1, x.Item2 * (1 - k))).Append((joint, k)).ToArray(); };

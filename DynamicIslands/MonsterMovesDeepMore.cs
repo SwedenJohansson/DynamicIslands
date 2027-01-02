@@ -48,14 +48,14 @@ namespace DynamicIslands.Editor
 		static readonly float[] Strikes = { 1.10f, 1.85f, 2.60f };
 		public static readonly DeepBlow[] Forms =
 		{
-			new DeepBlow { Shape = DeepShape.Limbs, Away = DeepAway.Side, From = 3.3f, To = 5.6f, Locks = 0.36f, Lead = 0.4f, Aimed = true, Radius = 0.36f, For = 0.20f, Limbs = new[] { "head 0 .25 4.75", "head 0 .27 4.35", "n8 0 .26 3.9", "n7 0 .24 3.5" } },
-			new DeepBlow { Shape = DeepShape.Wave, Away = DeepAway.Side, From = 3f, To = 8.5f, Locks = 0.7f, Ahead = 11f, Speed = 7.5f, Radius = 1.3f },
+			new DeepBlow { Shape = DeepShape.Limbs, Away = DeepAway.Side, From = 3.3f, To = 5.3f, Locks = 0.36f, Lead = 0.6f, Aimed = true, Radius = 0.40f, For = 0.20f, Limbs = new[] { "head 0 .25 4.75", "head 0 .27 4.35", "n8 0 .26 3.9", "n7 0 .24 3.5" } },
+			new DeepBlow { Shape = DeepShape.Wave, Away = DeepAway.Side, Lead = 0.45f, From = 3f, To = 8.5f, Locks = 0.7f, Ahead = 11f, Speed = 7.5f, Radius = 1.3f },
 			new DeepBlow { Shape = DeepShape.Limbs, Away = DeepAway.Back, Round = true, From = 1.3f, To = 4f, Radius = 0.66f, For = 0.55f, Limbs = new[] { "qL 1.95 -.38 .05", "qL 1.45 -.33 .3", "wL 1.5 -.35 -1.3", "qR -1.95 -.38 .05", "qR -1.45 -.33 .3", "wR -1.5 -.35 -1.3", "t3 0 .06 -2.9", "t2 0 .05 -2.2" } }
 		};
 		readonly int head, jaw; readonly int[] neck; readonly int[,] wing = new int[4, 2]; readonly int[] tail; float beat, y1, p1; 
 		public PlesiosaurMoves(MonsterShape s) : base(s, Forms, new[]
 		{
-			new MonsterAct("strike", new MonsterClip(3.6f).K("*", 0.9f, -4f, 0f, 0f, 0f, 0f, -0.3f).K("*", 1.14f, 2f, 0f, 0f, 0f, 0f, 0.35f).K("*", 1.6f, -3f, 0f, 0f, 0f, 0f, -0.1f).K("*", 1.89f, 2f, 0f, 0f, 0f, 0f, 0.40f).K("*", 2.35f, -3f, 0f, 0f, 0f, 0f, -0.05f).K("*", 2.64f, 2f, 0f, 0f, 0f, 0f, 0.45f).K("*", 3.0f, 0f, 0f, 0f, 0f, 0f, 0.2f)
+			new MonsterAct("strike", new MonsterClip(3.6f).K("*", 0.9f, -4f, 0f, 0f, 0f, 0f, -0.3f).K("*", 1.14f, 2f, 0f, 0f, 0f, 0f, 0.45f).K("*", 1.6f, -3f, 0f, 0f, 0f, 0f, 0.35f).K("*", 1.89f, 2f, 0f, 0f, 0f, 0f, 1.0f).K("*", 2.35f, -3f, 0f, 0f, 0f, 0f, 0.85f).K("*", 2.64f, 2f, 0f, 0f, 0f, 0f, 1.45f).K("*", 3.0f, 0f, 0f, 0f, 0f, 0f, 0.9f)
 				.K("jaw", 0.8f, 10f, 0f, 0f).K("jaw", 1.06f, 42f, 0f, 0f).K("jaw", 1.17f, 0f, 0f, 0f).K("jaw", 1.5f, 10f, 0f, 0f).K("jaw", 1.81f, 42f, 0f, 0f).K("jaw", 1.92f, 0f, 0f, 0f).K("jaw", 2.25f, 10f, 0f, 0f).K("jaw", 2.56f, 42f, 0f, 0f).K("jaw", 2.67f, 0f, 0f, 0f), Strikes),
 			new MonsterAct("wave", new MonsterClip(3.0f).K("*", 0.8f, -26f, 0f, 0f, 0f, 0.1f, -0.2f).K("*", 1.25f, -34f, 0f, 0f, 0f, 0.2f, -0.3f).K("*", 1.5f, 10f, 0f, 0f, 0f, 0f, -0.5f).K("*", 1.9f, 4f, 0f, 0f, 0f, 0f, -0.6f).K("*", 2.4f, 0f, 0f, 0f, 0f, 0f, -0.25f).K("jaw", 1.2f, 24f, 0f, 0f).K("jaw", 1.9f, 6f, 0f, 0f), 1.42f),
 			new MonsterAct("whirl", new MonsterClip(2.9f).K("*", 0.6f, 0f, 20f, 10f, 0f, 0f, -0.1f).K("*", 1.0f, 0f, 30f, 16f, 0f, 0f, -0.15f).K("*", 1.25f, 0f, 0f, -14f, 0f, 0f, 0.2f).K("*", 1.9f, 0f, 0f, -8f).K("t1", 1.0f, 0f, 14f, 0f).K("t2", 1.02f, 0f, 16f, 0f).K("t3", 1.05f, 0f, 16f, 0f).K("t1", 1.4f, 0f, -8f, 0f).K("t2", 1.45f, 0f, -10f, 0f).K("t3", 1.5f, 0f, -10f, 0f).K("jaw", 0.9f, 22f, 0f, 0f).K("jaw", 1.9f, 4f, 0f, 0f), 1.14f)

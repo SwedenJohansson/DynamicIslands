@@ -115,7 +115,7 @@ public class Copy { public bool Mirror; public Q Turn = Q.Identity; public V Mov
 public class Part {
   /// <summary>Shown only now and then (a net's armour): it throws no shade on the rest.</summary>
   public bool Apart; public string Name; public List<Prim> L = new List<Prim>(); public float Voxel = .02f; public int Tris = 1000; public float SkinSoft = .03f, ColSoft = .006f, Texels = 1; public bool Original = true;
-  public Func<V, float> Bump, Fine; public Func<V, (string, float)[]> SkinBy; public Func<V, float> Care; public List<Copy> Copies = new List<Copy>(); public Model Of;
+  public Func<V, float> Bump, Fine; public Func<V, (string, float)[]> SkinBy; public Func<V, float> Care; public float Span; public List<Copy> Copies = new List<Copy>(); public Model Of;
   string bone; Paint paint; float k = .02f; string[] bones;
   public Part On(string b) { bone = b; bones = null; return this; } public Part Along(params string[] b) { bones = b; bone = b[0]; return this; } public Part With(Paint p) { paint = p; return this; } public Part Blend(float b) { k = b; return this; }
   public T Add<T>(T p, bool cut = false) where T : Prim { p.Bone = bone; p.Bones = bones; p.P = paint; p.K = k; p.Cut = cut; L.Add(p); return p; }

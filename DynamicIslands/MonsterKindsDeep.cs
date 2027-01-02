@@ -59,15 +59,15 @@ namespace DynamicIslands.Editor
 			{
 				Name = "ColossalSquid", Label = "Colossal squid", Water = true, Deep = new DeepSea { Tier = 3, Water = 9f, Nose = 3f, Tail = 3.3f, Ring = 7f, Front = 0.5f, Back = 1.15f },
 				Hint = "folds its two long tentacles back, then shoots them out: whoever they catch is held and bitten until somebody hits it. Squirts ink and is gone backwards; close by, its arms close round you. Once it is badly hurt it spreads both tentacles and whirls round: swim up or down",
-				Length = 8f, Height = 1.1f, Radius = 0.6f, High = 0.60f, Low = 0.60f, Health = 720f, Walk = 1.5f, Run = 3.9f, Turn = 105f, Sight = 19f, Leash = 34f,
-				Attacks = Blows("ColossalSquid", N(11f, 7f, 1.6f), N(0f, 2f, 0f), N(5f, 12f, 0.7f), N(38f, 3.4f, 1.3f, 5f), N(40f, 9f, 2.4f, 7f)), Loot = new MonsterLoot[0],
+				Length = 8f, Height = 1.1f, Radius = 0.6f, High = 0.60f, Low = 0.60f, Health = 650f, Walk = 1.5f, Run = 3.9f, Turn = 105f, Sight = 19f, Leash = 34f,
+				Attacks = Blows("ColossalSquid", N(10f, 8.5f, 1.5f), N(0f, 2f, 0f), N(2f, 15f, 0.6f), N(37f, 4f, 1.3f, 5f), N(40f, 10f, 2.2f, 7f)), Loot = new MonsterLoot[0],
 				Sounds = S("idle", "wildlife/whale/whale_spray|0.3|0.5", "notice", "wildlife/anglerfish/af_bite|0.8|0.45+wildlife/pufferfish/pf_bubble|0.8|0.5", "hurt", "wildlife/anglerfish/af_bite|0.9|0.6", "die", "wildlife/anglerfish/af_bite|1|0.35+wildlife/pufferfish/pf_die|1|0.5", "act0", "wildlife/pufferfish/pf_expand|0.9|0.5", "hit0", "char/throw|0.9|0.6+wildlife/anglerfish/af_bite|0.8|0.5", "act1", "wildlife/pufferfish/pf_expand|0.8|0.7", "act2", "wildlife/pufferfish/pf_expand|1|0.4", "hit2", "wildlife/whale/whale_spray|0.7|0.9", "act3", "wildlife/pufferfish/pf_bubble|0.9|0.45", "hit3", "wildlife/anglerfish/af_bite|1|0.55", "act4", "wildlife/pufferfish/pf_expand|1|0.35+wildlife/whale/whale_spray|0.6|0.6", "hit4", "char/throw|1|0.45", "land4", "wildlife/anglerfish/af_stabbed|0.9|0.6")
 			},
 			new MonsterKind
 			{
 				Name = "Hammerhead", Label = "Great hammerhead", Water = true, Deep = new DeepSea { Tier = 1, Water = 6.5f, Nose = 1.8f, Tail = 3.2f, Ring = 7.5f },
 				Hint = "circles you, arches its back with its fins down - then it charges: swim to the side. Close by it strikes sideways with its hammer",
-				Length = 5f, Height = 1.9f, Radius = 0.55f, High = 1.05f, Low = 0.75f, Health = 280f, Walk = 2.2f, Run = 5.2f, Turn = 125f, Sight = 20f, Leash = 36f,
+				Length = 5f, Height = 1.9f, Radius = 0.55f, High = 1.05f, Low = 0.75f, Health = 310f, Walk = 2.2f, Run = 5.2f, Turn = 125f, Sight = 20f, Leash = 36f,
 				Attacks = Blows("Hammerhead", N(28f, 4.2f, 2f, 7f), N(24f, 2.6f, 1f, 6f)), Loot = new MonsterLoot[0],
 				Sounds = S("idle", "wildlife/anglerfish/af_swim|0.4|0.8", "notice", "wildlife/shark/shark_splash|0.6|0.8", "hurt", "wildlife/shark/shark_stabbed|0.9|0.85", "die", "wildlife/shark/shark_stabbed|1|0.6", "act0", "wildlife/shark/shark_splash|0.8|0.7", "hit0", "wildlife/whale/whale_spray|0.5|1.3", "land0", "wildlife/shark/shark_bite_player|1|0.8", "act1", "wildlife/anglerfish/af_swim|0.9|0.7", "hit1", "weapons/machete|0.6|0.55", "land1", "wildlife/shark/shark_bite_player|0.8|0.7")
 			},
@@ -91,7 +91,7 @@ namespace DynamicIslands.Editor
 			{
 				Name = "Sawfish", Label = "Giant sawfish", Water = true, Deep = new DeepSea { Tier = 1, Water = 6f, Nose = 3f, Tail = 3.1f, Ring = 7f },
 				Hint = "sweeps its saw to one side, then back: get out of its reach and stay out. Lifts it up high: swim to the side, it comes straight down. From afar it comes like a spear",
-				Length = 6.2f, Height = 1.5f, Radius = 0.5f, High = 0.95f, Low = 0.55f, Health = 280f, Walk = 2.0f, Run = 4.8f, Turn = 120f, Sight = 19f, Leash = 34f,
+				Length = 6.2f, Height = 1.5f, Radius = 0.5f, High = 0.95f, Low = 0.55f, Health = 320f, Walk = 2.0f, Run = 4.8f, Turn = 120f, Sight = 19f, Leash = 34f,
 				Attacks = Blows("Sawfish", N(22f, 3.2f, 1.4f, 5f), N(26f, 3.4f, 1.2f, 4f), N(28f, 5.5f, 1.3f, 7f)), Loot = new MonsterLoot[0],
 				Sounds = S("idle", "wildlife/anglerfish/af_swim|0.35|0.85", "notice", "weapons/machete|0.5|0.45", "hurt", "wildlife/shark/shark_stabbed|0.8|1.05", "die", "wildlife/shark/shark_stabbed|1|0.7", "act0", "wildlife/anglerfish/af_swim|0.8|0.7", "hit0", "weapons/machete|0.9|0.5", "land0", "wildlife/shark/shark_bite_player|0.6|1.1", "act1", "wildlife/anglerfish/af_swim|0.8|0.5", "hit1", "weapons/machete|1|0.4", "land1", "wildlife/shark/shark_bite_player|0.7|0.9", "act2", "wildlife/shark/shark_splash|0.7|0.9", "hit2", "char/throw|0.9|0.5", "land2", "wildlife/shark/shark_bite_player|0.9|0.9")
 			},
@@ -115,7 +115,7 @@ namespace DynamicIslands.Editor
 			{
 				Name = "DeepSpiderCrab", Label = "Giant spider crab", Water = true, Deep = new DeepSea { Tier = 2, Water = 5.5f, Nose = 2.4f, Tail = 2f, Ring = 5f, Crawls = true },
 				Hint = "walks the sea floor on eight long legs. Snips with one pincer, then the other: back off. Rears up and stamps: leave the sea floor. And it can jump: if it crouches under you, swim aside",
-				Length = 5f, Height = 1.9f, Radius = 0.9f, Mid = 1.4f, High = 1.9f, Low = 0.05f, Health = 450f, Walk = 1.1f, Run = 3.3f, Turn = 130f, Sight = 17f, Leash = 30f,
+				Length = 5f, Height = 1.9f, Radius = 0.9f, Mid = 1.4f, High = 1.9f, Low = 0.05f, Health = 510f, Walk = 1.1f, Run = 3.3f, Turn = 130f, Sight = 17f, Leash = 30f,
 				Attacks = Blows("DeepSpiderCrab", N(28f, 3f, 1.6f, 5f), N(30f, 6f, 1.1f, 7f), N(35f, 6f, 1.4f, 6f)), Loot = new MonsterLoot[0],
 				Sounds = S("idle", "crafting/hook_impact_reef|0.35|0.8", "notice", "crafting/hook_impact_reef|0.8|0.6", "hurt", "coll/stoneground|0.9|1.3", "die", "boss/boss_smash_static|0.8|1.2+crafting/hook_impact_reef|1|0.4", "step", "crafting/hook_impact_reef|0.22|1.2", "act0", "crafting/hook_impact_reef|0.7|0.7", "hit0", "weapons/machete|0.9|0.8+crafting/hook_impact_reef|0.7|1.3", "act1", "crafting/hook_impact_reef|0.9|0.5", "hit1", "bear/bear_stomp|1|0.8", "act2", "crafting/hook_impact_reef|0.9|0.45", "hit2", "wildlife/shark/shark_splash|0.9|0.6", "land2", "boss/boss_smash_static|0.6|1.5")
 			},
@@ -131,7 +131,7 @@ namespace DynamicIslands.Editor
 			{
 				Name = "GiantNautilus", Label = "Giant nautilus", Water = true, Deep = new DeepSea { Tier = 1, Water = 6.5f, Nose = 1.9f, Tail = 1.9f, Ring = 6f, Shut = 0.15f },
 				Hint = "its arms seize whoever is close. Turns its back on you, then shoots at you shell first: swim aside. When it has shut itself in, your blows hardly count: wait until it looks out again",
-				Length = 4f, Height = 2.6f, Radius = 0.9f, High = 1.7f, Low = 1.15f, Health = 270f, Walk = 1.3f, Run = 3.6f, Turn = 120f, Sight = 17f, Leash = 32f,
+				Length = 4f, Height = 2.6f, Radius = 0.9f, High = 1.7f, Low = 1.15f, Health = 370f, Walk = 1.3f, Run = 3.6f, Turn = 120f, Sight = 17f, Leash = 32f,
 				Attacks = Blows("GiantNautilus", N(24f, 3f, 1.5f, 3f), N(28f, 5f, 1.5f, 9f), N(0f, 11f, 0.8f)), Loot = new MonsterLoot[0],
 				Sounds = S("idle", "wildlife/pufferfish/pf_bubble|0.5|0.6", "notice", "wildlife/pufferfish/pf_expand|0.7|0.6", "hurt", "wildlife/pufferfish/pf_stabbed|1|0.6", "die", "wildlife/pufferfish/pf_die|1|0.5+coll/stoneground|0.7|0.8", "act0", "wildlife/pufferfish/pf_expand|0.8|0.5", "hit0", "wildlife/anglerfish/af_bite|0.9|0.7", "act1", "wildlife/pufferfish/pf_expand|1|0.35", "hit1", "wildlife/whale/whale_spray|0.8|1.2", "land1", "boss/boss_smash_static|0.7|1.5", "act2", "wildlife/pufferfish/pf_cloud|0.6|0.7", "hit2", "coll/stoneground|0.9|1.1")
 			}

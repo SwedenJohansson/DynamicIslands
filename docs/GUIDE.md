@@ -1745,15 +1745,15 @@ deep water, circle whoever swims in it, and every attack shows itself before it 
 
 | Animal | How hard | What it does | How to live through it |
 |---|---|---|---|
-| **Giant sawfish** (6 m) | medium, 280 health | sweeps its saw to one side and back, chops down from above, comes from afar like a spear | back out of the saw's reach; aside when it lifts it |
-| **Great hammerhead** (5 m) | medium, 280 | arches its back with its fins down, then charges; strikes sideways with its hammer | swim aside, not back |
-| **Giant nautilus** (4 m) | medium, 270 | seizes with its arms; shoots at you shell first; shuts itself in | wait until it looks out again: shut in, it takes almost nothing |
+| **Giant sawfish** (6 m) | medium, 320 health | sweeps its saw to one side and back, chops down from above, comes from afar like a spear | back out of the saw's reach; aside when it lifts it |
+| **Great hammerhead** (5 m) | medium, 310 | arches its back with its fins down, then charges; strikes sideways with its hammer | swim aside, not back |
+| **Giant nautilus** (4 m) | medium, 370 | seizes with its arms; shoots at you shell first; shuts itself in | wait until it looks out again: shut in, it takes almost nothing |
 | **Thunder ray** (5 m wide) | hard, 430 | glides at you; a ring of lightning when its wings flicker; its barbed tail comes over its back | over or under it, up when it flickers |
 | **Whorl shark** (6 m) | hard, 430 | sinks away and comes up under you, turning; saws with the spiral of teeth in its jaw; slaps with its tail | keep swimming sideways |
 | **Plesiosaur** (8 m) | hard, 440 | strikes out three times with its long neck; beats up a wall of water; whirls round with its flippers | turn another way between its blows (it often strikes where you are heading), and don't hang at its flanks |
-| **Giant spider crab** (5 m) | hard, 450 | walks the sea floor; snips left and right, stamps, and jumps | leave the sea floor when it rears up, aside when it crouches |
+| **Giant spider crab** (5 m) | hard, 510 | walks the sea floor; snips left and right, stamps, and jumps | leave the sea floor when it rears up, aside when it crouches |
 | **Armoured fish** (6 m) | very hard, 740 | throws its jaws open and charges; sucks the water in before it bites; later drops on you like a hammer | its head and shoulders take a third of a hit, its tail more than all of it: get behind it |
-| **Colossal squid** (8 m) | very hard, 720 | shoots out two tentacles and holds who they catch; ink; later whirls round with both tentacles | held, hit it and it lets go; up or down when it whirls |
+| **Colossal squid** (8 m) | very hard, 650 | shoots out two tentacles and holds who they catch; ink; later whirls round with both tentacles | held, hit it and it lets go; up or down when it whirls |
 | **Mosasaur** (9 m) | very hard, 700 | lunges, bites and rolls, sweeps its tail all the way round; later goes straight on, snapping left and right | aside when its tail coils, up when it turns its back on you |
 
 **Strike while it attacks, or right after:** then it is open, and a blow counts in full. At other times a blow mostly only grazes it, and it shoots away, circles and comes back, or strikes at once. It often comes back with a charge. The very hard ones also strike twice in a row: wait for the second before you go in. The first blow in an opening counts in full, the second much less: strike once or twice and get away. After a full blow it is on its guard for about five seconds (the very hard ones three and a half); left alone about twice as long, it takes a full blow without an opening too. It strikes back at once at whoever stays close, and the whorl shark, the plesiosaur and the mosasaur also hit behind them. While you are in deep water near it, its wounds don't close. The colossal squid's arms and the armoured fish's plates take most of a blow from the front: strike them behind.

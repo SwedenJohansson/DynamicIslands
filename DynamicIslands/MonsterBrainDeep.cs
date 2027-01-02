@@ -17,7 +17,7 @@ namespace DynamicIslands.Editor
 		/// <summary>Tests: how often it dived away from somebody it couldn't get at; how much health it got back.</summary>
 		public int Dived; public float Healed;
 		MonsterAttack plan; float planUntil, hideUntil = -1f, lastHurt = -99f, lastFight = -99f, lastChance, nextHeal, nextFan, strollUntil, fallSpeed; Vector3 heading; float seed = -1f;
-		bool struck = true, chained; float turns; int stabs; float breakUntil = -1f, breakNext = -1f, crowded; Vector3 breakTo;
+		bool struck = true, chained; float turns, leads = float.NaN; int stabs; float breakUntil = -1f, breakNext = -1f, crowded; Vector3 breakTo;
 		/// <summary>Tests: how often it broke away from whoever stabbed or crowded it.</summary>
 		public int Broke;
 		float[] fan; static readonly float[] Ways = { 0f, 28f, -28f, 56f, -56f, 90f, -90f, 130f, -130f, 175f };
@@ -279,7 +279,7 @@ namespace DynamicIslands.Editor
 			float t = (Time.time - began) * body.Slow, ago = t - Time.deltaTime * body.Slow; MonsterAct how = m.Acts[act.Act]; DeepBlow f = act.Deep; bool goes = act.Reach == MonsterReach.Dash || act.Reach == MonsterReach.Coil; float hit = how.Hits[0], go = goes ? act.GoFrom : hit;
 			Vector3 to = Target != null ? Target.FeetPosition : At + dash * 4f - Vector3.up * 0.9f, chest = to + Vector3.up * 0.9f;
 			if (f.Aimed) AimNext(how, t);
-			if (act.Reach != MonsterReach.None && t < go - act.Locks) { if (Target != null) Face(chest - At, dt, 0.85f); }
+			if (act.Reach != MonsterReach.None && t < go - act.Locks) { if (Target != null) { Vector3 on = Vector3.zero; if (f.Shape == DeepShape.Wave && f.Lead > 0f) { if (float.IsNaN(leads)) leads = UnityEngine.Random.value; if (leads < f.Lead) on = Vector3.ClampMagnitude(swim * (go - t + (chest - At).magnitude / Mathf.Max(3f, f.Speed)), 4f); } Face(chest + on - At, dt, 0.85f); } } // (a wave too goes now and then where a swimmer will be)
 			else if (!aimed)
 			{
 				// from here on it is decided where it goes
@@ -306,7 +306,7 @@ namespace DynamicIslands.Editor
 			else { velocity = Vector3.Lerp(velocity, Vector3.zero, Mathf.Min(1f, dt * 7f)); float y = Target != null && t < go - act.Locks && !goes ? Mathf.Clamp(chest.y - At.y, -1f, 1f) * 1.6f : 0f; Push((velocity + Vector3.up * y) * dt, dt * 3f); }
 			if (act.Reach == MonsterReach.Coil && (t >= act.Holds || t >= hit + f.For + 0.25f && !Gripped())) { LetGo(); return; }
 			if (t < how.Length) return;
-			struck = true;
+			struck = true; leads = float.NaN;
 			float pace = (boss || Raging ? 0.68f : 1f) * (Sea.Tier >= 3 ? 0.85f : 1f) * UnityEngine.Random.Range(0.85f, 1.25f); readyAt[act.Act] = Time.time + act.Pause * pace; nextAttack = Time.time + Mathf.Max(1.1f, act.Pause * 0.5f) * pace; if (UnityEngine.Random.value < 0.5f) side = -side;
 			// (the hard ones now and then, the very hard ones every other time: another attack straight after this one, never a third)
 			chained = !chained && act.Damage > 0f && UnityEngine.Random.value < (Sea.Tier >= 3 ? 0.5f : Sea.Tier == 2 ? 0.2f : 0f) * (boss || Raging ? 1.5f : 1f); if (chained) nextAttack = Time.time + 0.2f;

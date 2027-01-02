@@ -87,7 +87,7 @@ namespace DynamicIslands.Editor
 		public static readonly DeepBlow[] Forms =
 		{
 			new DeepBlow { Shape = DeepShape.Limbs, Away = DeepAway.Back, From = 1.4f, To = 3.4f, Radius = 0.62f, For = 0.30f, Limbs = new[] { "head 0 -.45 1.5", "head 0 -.45 2.1" } },
-			new DeepBlow { Shape = DeepShape.Dash, Away = DeepAway.Side, From = 4.5f, To = 10f, Locks = 0.4f, GoFrom = 1.5f, GoTo = 2.35f, GoSpeed = 12.5f, Radius = 0.95f, Limbs = new[] { "body 0 .25 -1.3", "body 0 .3 -.6" } },
+			new DeepBlow { Shape = DeepShape.Dash, Away = DeepAway.Side, Lead = 0.35f, From = 4.5f, To = 10f, Locks = 0.4f, GoFrom = 1.5f, GoTo = 2.35f, GoSpeed = 12.5f, Radius = 0.95f, Limbs = new[] { "body 0 .25 -1.3", "body 0 .3 -.6" } },
 			new DeepBlow { Shape = DeepShape.Rest }
 		};
 		readonly int head, hood, fun, bU, bD; readonly int[,] arm = new int[18, 3]; readonly Vector3[] outward = new Vector3[18]; readonly float[,] was = new float[18, 3]; float breath, shut, hides;
