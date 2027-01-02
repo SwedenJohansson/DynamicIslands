@@ -3988,6 +3988,12 @@ namespace DynamicIslands.Editor
 			for (int i = 0; i < s.Hostiles; i++)
 			{
 				string kind = hostiles[rnd.Next(hostiles.Length)];
+				if (kind.StartsWith("StoneBird") && result.Any(o => o.Name.StartsWith("Creature_StoneBird")))
+				{
+					// (one screecher an island at most, the user 01-02: another of the kinds instead)
+					kind = hostiles.FirstOrDefault(h => !h.StartsWith("StoneBird"));
+					if (kind == null) continue;
+				}
 				bool flies = kind.StartsWith("StoneBird") || kind == "BugSwarm_Bee";
 				Vector2? p = find(new[] { ZLand }, (above, slope) => above > 3f && slope < 22f, apart);
 				if (p.HasValue) creature(kind, p.Value, flies ? 2f : 0f);

@@ -248,6 +248,13 @@ namespace DynamicIslands.Editor
 		/// within <paramref name="clear"/> m is taken away (0 on a build of objects without settings: a ghost raft's foundations).</summary>
 		public IslandObject Creature(string type, Vector2 p, int count, string preset = "Normal", float size = 1f, string zone = null, bool respawn = true, float lift = 0f, float clear = 2f)
 		{
+			if (type.StartsWith("StoneBird"))
+			{
+				// (one screecher an island at most, the user 01-02)
+				IslandObject bird = File.Objects.FirstOrDefault(o => o.Name.StartsWith("Creature_StoneBird"));
+				if (bird != null) return bird;
+				count = 1;
+			}
 			var props = new Dictionary<string, string> { { ObjectProps.CreatureCount, Mathf.Clamp(count, 1, ObjectProps.MaxCount).ToString() } };
 			float[] m = ObjectProps.Presets.FirstOrDefault(x => x.Key == preset).Value;
 			if (m != null && preset != "Normal")
