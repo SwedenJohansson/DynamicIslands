@@ -1,5 +1,5 @@
 # zz (never committed): the den's front corners lined, switched off; the same picture in zz_lining_saga_drift_on (2027-01-02)
-seamless corner off
+#runner: CISeamless corner off
 island Saga Drift
 offset 1.611 1.569
 weather Calm

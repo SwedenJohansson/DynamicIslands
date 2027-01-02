@@ -3,4 +3,4 @@ island Cablecar Stacks
 offset 1.1169 -1.1095
 wait 20
 walk 59 -44.5 to 53 -47 to 44.5 -39 to 42 -36 h=6
-picture shore_cablecar 64 -40 5 50 -44 2 light
+picture shore_cablecar 66 6 -38 50 1.5 -45 light

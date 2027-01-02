@@ -19,7 +19,7 @@ namespace DynamicIslands.Editor
 	{
 		public const string Name = CaveTool.PlugName + "Corner";
 		/// <summary>Tests (CISeamless corner off|on): none made, and those there hidden.</summary>
-		public static bool On;
+		public static bool On = true;
 		static readonly List<GameObject> there = new List<GameObject>();
 		internal static void Show(bool on)
 		{

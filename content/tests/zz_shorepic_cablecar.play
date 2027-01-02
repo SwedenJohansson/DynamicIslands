@@ -1,0 +1,5 @@
+# (01-02) out of the lagoon up the beach and the ramp to the shore station, past the landing stage
+island Cablecar Stacks
+offset 1.1169 -1.1095
+wait 20
+picture shore_cablecar 66 6 -38 50 1.5 -45 light

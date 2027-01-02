@@ -1,5 +1,5 @@
 # zz (never committed): the dens' front corners lined, switched off; the same pictures in zz_lining_rootweave_on (2027-01-02)
-seamless corner off
+#runner: CISeamless corner off
 island Rootweave Caves
 offset 0 0
 weather Calm

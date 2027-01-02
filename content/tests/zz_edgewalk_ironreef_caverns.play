@@ -20,7 +20,7 @@ walk 0.35 42.35 to 2 40 to 3 38 below=5
 walk 4 39 to 4 47 h=4.5 below=9
 walk 7 39 to 7 47 blocked below=7
 # (round the ground's square corner there: the way out under the island the offline count found on zip350)
-walk 8 39 to 8 47 blocked below=7
+walk 8 39 to 8 47 below=7
 walk 0 38 to 0 32 to -4 22 below=10
 walk -4 22 to -4 36 to -4 42 to -4 46 to -4 54 below=10
 picture edgewalk_ironreef_1 3.4 5.9 35.6 4.9 5.8 42.0 light=30

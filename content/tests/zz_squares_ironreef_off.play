@@ -1,5 +1,5 @@
 # zz (never committed): the flat ground by the dens' arches drawn again in the ground's own look, switched off; the same pictures in zz_squares_ironreef_on (2027-01-02)
-seamless sheets off
+#runner: CISeamless sheets off
 island Ironreef Caverns
 offset 2.355 -0.449
 weather Calm

@@ -18,7 +18,7 @@ namespace DynamicIslands.Editor
 		public const string Name = CaveMountain.SkinName + "Ground";
 		const float Over = 0.02f, Flat = 0.7f, Sea = -0.5f;
 		/// <summary>Tests (CISeamless sheets off|on): not made for the hills built from now on.</summary>
-		public static bool On;
+		public static bool On = true;
 		[NonSerialized] Material look;
 		[NonSerialized] Mesh mesh;
 
