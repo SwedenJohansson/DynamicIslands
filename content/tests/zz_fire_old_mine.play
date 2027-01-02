@@ -1,0 +1,9 @@
+# 696: the yard's campfire, which had landed on a bush
+island Old Mine Islet keep
+offset 3.2214 0.96
+hour 11
+weather Calm
+at 20 -12 h=5
+wait 20
+picture fire_old_mine_0 18.50 5.20 -11.00 22.00 3.20 -8.20
+picture fire_old_mine_1 22.00 5.50 -14.00 23.50 3.20 -8.00

@@ -270,7 +270,9 @@ place Note_Sign notice at 22.5 -24.5 sit yaw=60
 # (item 636: a level spot for the tent)
 brush flatten at 25 -7.5 r=2.8 s=40 frames=300
 place Balboa_DecorationPrefabBase_SimpleTent - at 25 -7.5 y=0 yaw=200
-place campfire_1 - at 22 -8.2 sit
+# (696: it had landed on a bush, 2.9 m up)
+clear at 22 -8.2 r=2 only=Bush
+place campfire_1 - at 22 -8.2 ground sit
 # (c3z40: its 11 m base stood 0.78 m over the ground falling away at its south-west end - set 0.5 m into the yard)
 place VP_RubblePile_Medium02 - at 27 -17 sit y=-0.5 yaw=40
 # (c3z47: the old line beside it was left in - a second heap 0.64 m in the air there; taken out)

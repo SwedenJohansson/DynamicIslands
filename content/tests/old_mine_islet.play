@@ -7,6 +7,7 @@ expect step 0
 expect title Down the Old Mine
 
 # The yard in front of the mine: the notice, the miner's locker with the head lamp
+wait 20
 walk 20 -10 to 21 -19 h=4.9
 zone minehead
 expect step 1
