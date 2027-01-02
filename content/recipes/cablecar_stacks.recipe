@@ -37,6 +37,8 @@ brush flatten at -8 -45 r=13 s=20 frames=150 h=28
 brush flatten at -40 -9 r=10 s=20 frames=150 h=44
 brush flatten at -4 -4 r=9.5 s=20 frames=150 h=55
 brush flatten at 53 -47 r=4 s=20 frames=60 h=0.4
+# (01-02: the beach runs out into the lagoon beside the landing stage; its edge was too steep to wade ashore)
+call dabs 61.5 -43.5 -2.3 53 -47 0.4 n=14 r=3.2
 call dabs 53 -47 0.4 44.5 -39 6 n=16 r=3.5
 brush flatten at 15 -38 r=5 s=20 frames=80 h=-7
 brush rock at -8 -45 r=14 s=20 frames=30

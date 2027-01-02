@@ -1,0 +1,8 @@
+# zz: does one get over the balance beam to the rig box (the walking check says no) (01-02)
+island Big Top Atoll
+offset 0 0
+weather Calm
+wait 10
+walk 44.9 -6 to 44.9 -4.5 to 44.9 0 to 44.9 4.5 to 44.9 6 h=17.2
+walk 44.9 6 to 44.9 0 to 44.9 -6 h=17.2
+picture beam_bigtop 47.5 19 -8 44.9 17 0
