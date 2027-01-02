@@ -8,7 +8,6 @@ wait 30
 wait covers
 # (the barricade stands in the way in: put inside)
 at -69.5 -9.5 h=6.6
-kill Bear
 walk -69.5 -9.5 to -76 -9.5 to -74 -4 to -71 -1.5 below=12
 walk -71 -1 to -62 1.5 blocked below=12
 walk -71 -1.5 to -76 -9.5 to -70 -9.5 below=12

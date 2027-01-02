@@ -511,6 +511,7 @@ namespace DynamicIslands.Editor
 			var verts = new List<Vector3>();
 			var tris = new List<int>();
 			int kept = 0;
+			var tops = new float[nx];
 			for (int k = 0; k < ny; k++)
 			{
 				// (each cell its own quad on the shared grid, not a run of cells: a run's long edge met the shorter runs over and
@@ -531,7 +532,7 @@ namespace DynamicIslands.Editor
 					float ax = x0 + i * cell, bx = Mathf.Min(x1, x0 + (i + 1) * cell);
 					if (on && bx > hx0 && ax < hx1 && yb > hy0 && ya < hy1) on = false; // (the passage's hole)
 					if (!on) continue;
-					kept++;
+					kept++; tops[i] = yb;
 					int n = verts.Count;
 					// (each side its own corners, as Plug's: shared ones drew the wall black - 11-03)
 					verts.Add(new Vector3(ax, ya, z)); verts.Add(new Vector3(bx, ya, z)); verts.Add(new Vector3(bx, yb, z)); verts.Add(new Vector3(ax, yb, z));
@@ -550,8 +551,83 @@ namespace DynamicIslands.Editor
 			MeshCollider mc = plug.GetComponent<MeshCollider>();
 			if (mc != null) mc.sharedMesh = tris.Count > 0 ? mesh : null;
 			plug.gameObject.SetActive(tris.Count > 0);
+			try { PlugLid(den, plug, own, x0, cell, z, tops); }
+			catch (Exception x) { Debug.LogWarning("[CUSTOM ISLANDS] Closing a den's front wall to its ceiling failed: " + x.Message); }
 			Debug.Log("[CUSTOM ISLANDS] Den's front wall cut to its rock: " + kept + " of " + (nx * ny) + " cells kept");
 			return kept;
+		}
+
+		/// <summary>
+		/// From the top of a den's cut front wall back to the rim of the den's ceiling: the wall stands a little out of the den's mouth and its
+		/// height is found 2 m inside it, so where the ceiling rises toward its mouth a slit of sky showed between the two (Old Mine Islet's small
+		/// den, 2027-01-02). It ends at the rim, so nothing stands out over the den's roof. Drawn only, high over the floor. tops: each
+		/// column's top (0: none), z: the wall's plane, all in the wall's space.
+		/// </summary>
+		static void PlugLid(GameObject den, Transform plug, Collider[] own, float x0, float cell, float z, float[] tops)
+		{
+			const string name = PlugName + "Lid";
+			Transform old = plug.Find(name);
+			if (old != null) UnityEngine.Object.DestroyImmediate(old.gameObject);
+			float size = Mathf.Max(0.1f, plug.lossyScale.x), far = 40f * size;
+			// (the den's rock met from a point that way: how far in the wall's measure, and whether its front faces here; -1: none)
+			Func<Vector3, Vector3, float> front = (p, dir) =>
+			{
+				Vector3 from = plug.TransformPoint(p), to = plug.TransformDirection(dir).normalized; float near = float.MaxValue; bool faces = false; RaycastHit h;
+				foreach (Collider c in own) if (c.Raycast(new Ray(from, to), out h, far) && h.distance < near) { near = h.distance; faces = Vector3.Dot(h.normal, to) < 0f; }
+				return faces ? near / size : -1f;
+			};
+			var verts = new List<Vector3>(); var tris = new List<int>();
+			Action<Vector3, Vector3, Vector3> both = (a, b, c) =>
+			{
+				int n = verts.Count;
+				verts.AddRange(new[] { a, b, c, a, b, c }); tris.AddRange(new[] { n, n + 1, n + 2, n + 3, n + 5, n + 4 });
+			};
+			bool backs = Physics.queriesHitBackfaces;
+			Physics.queriesHitBackfaces = true;
+			int laid = 0;
+			try
+			{
+				// (the ceiling's rim over a place of the wall: the outermost point with the room's floor under it and its ceiling over it)
+				Func<float, float, Vector3?> rim = (x, top) =>
+				{
+					for (float q = z; q > z - 4f; q -= 0.15f)
+						for (int low = 1; low <= 5; low++) // (the rim hangs lower than the wall's top)
+						{
+							var p = new Vector3(x, top - (low + 0.5f) * cell, q);
+							float up = front(p, Vector3.up);
+							if (up >= 0f && front(p, Vector3.down) >= 0f) return new Vector3(x, p.y + up, q);
+						}
+					return null;
+				};
+				bool had = false; float lastTop = 0f; Vector3 lastRim = Vector3.zero;
+				for (int i = 0; i < tops.Length; i++)
+				{
+					float xa = x0 + i * cell, xb = xa + cell, top = tops[i];
+					Vector3? ra = top != 0f ? rim(xa, top) : null, rb = top != 0f ? rim(xb, top) : null;
+					// (one sees over the wall there: looking up 45 degrees past the rim; a ceiling far over it is no edge of this wall)
+					bool need = ra.HasValue && rb.HasValue && Mathf.Max(ra.Value.y + z - ra.Value.z, rb.Value.y + z - rb.Value.z) > top && Mathf.Max(ra.Value.y, rb.Value.y) < top + 3f * cell;
+					if (!need) { had = false; continue; }
+					Vector3 wa = new Vector3(xa, top - 0.05f, z), wb = new Vector3(xb, top - 0.05f, z), ca = ra.Value + new Vector3(0f, 0.04f, -0.1f), cb = rb.Value + new Vector3(0f, 0.04f, -0.1f);
+					both(wa, wb, cb); both(wa, cb, ca);
+					// (beside a column of another height: the side between the two)
+					if (had && Mathf.Abs(lastTop - top) > 0.01f) { both(new Vector3(xa, lastTop - 0.05f, z), wa, ca); both(new Vector3(xa, lastTop - 0.05f, z), ca, lastRim); }
+					had = true; lastTop = top; lastRim = cb; laid++;
+				}
+			}
+			finally { Physics.queriesHitBackfaces = backs; }
+			if (laid == 0) return;
+			var mesh = new Mesh { name = name };
+			mesh.SetVertices(verts); mesh.SetTriangles(tris, 0);
+			mesh.SetUVs(0, verts.Select(v => new Vector2(v.x / PlugTile, (v.y + v.z) / PlugTile)).ToList());
+			mesh.RecalculateNormals(); mesh.RecalculateBounds();
+			var go = new GameObject(name) { layer = plug.gameObject.layer };
+			go.transform.SetParent(plug, false);
+			go.AddComponent<MeshFilter>().sharedMesh = mesh;
+			MeshRenderer wall = plug.GetComponent<MeshRenderer>(), r = go.AddComponent<MeshRenderer>();
+			r.sharedMaterial = wall.sharedMaterial; r.shadowCastingMode = wall.shadowCastingMode; r.receiveShadows = wall.receiveShadows;
+			var block = new MaterialPropertyBlock(); wall.GetPropertyBlock(block); r.SetPropertyBlock(block);
+			CaveLit.Mark(den);
+			Debug.Log("[CUSTOM ISLANDS] Den's front wall: " + laid + " of " + tops.Length + " column(s) closed to the ceiling's rim");
 		}
 
 		/// <summary>Tests: points of a den's front wall with open sky over them and outside the den's opening (none: the wall is in
