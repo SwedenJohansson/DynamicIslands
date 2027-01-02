@@ -74,6 +74,7 @@
     <Compile Include="DevTestsMonsters2.cs" />
     <Compile Include="DevTestsDeepMonsters.cs" />
     <Compile Include="DevTestsDeepWaters.cs" />
+    <Compile Include="DevTestsDeepMp.cs" />
     <Compile Include="DevTestsPets.cs" />
     <Compile Include="DevTestsPetNames.cs" />
     <Compile Include="DevTestsPetsMore.cs" />

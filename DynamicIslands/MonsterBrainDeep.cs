@@ -286,7 +286,7 @@ namespace DynamicIslands.Editor
 				aimed = true; from = At; dash = goes && Target != null ? (chest + (act.Reach == MonsterReach.Dash ? LeadFor(0.25f + (chest - body.Middle).magnitude / Mathf.Max(5f, act.GoSpeed)) : Vector3.zero) - body.Middle).normalized : Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward;
 				if (act.Reach == MonsterReach.Coil) { Vector3 d = Vector3.ClampMagnitude(chest - body.Middle, act.To * Reach * 1.1f); landing = At + d - d.normalized * Mathf.Min(act.Ahead * Reach, d.magnitude); }
 			}
-			if (aimed && goes && t < act.GoTo) Face(dash, dt, 4f); else if (aimed && f.Aimed && Target != null && t < how.Hits[how.Hits.Length - 1] - act.Locks) Face(chest - At, dt, 0.6f); // (between its blows it turns after them)
+			if (aimed && goes && t < act.GoTo) Face(dash, dt, 4f); else if (aimed && f.Aimed && Target != null && t < how.Hits[how.Hits.Length - 1] - act.Locks && !how.Hits.Any(x => t >= x - act.Locks && t <= x + f.For)) Face(chest - At, dt, 0.6f); // (between its blows it turns after them)
 			if (aimed && act.GoTo > act.GoFrom && t >= act.GoFrom && ago <= act.GoTo)
 			{
 				if (act.Reach == MonsterReach.Coil) { Vector3 step = Vector3.Lerp(from, landing, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(act.GoFrom, act.GoTo, t))) - At; velocity = Vector3.zero; Push(step, step.magnitude + 0.02f); }

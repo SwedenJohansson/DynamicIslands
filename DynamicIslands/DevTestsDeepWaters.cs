@@ -45,15 +45,18 @@ namespace DynamicIslands
 			if (monsterWrong.Count == 0) Log("PASS: " + what + " (" + names.Length + ")"); else Fail(what + ": " + string.Join("; ", monsterWrong.ToArray()));
 		}
 
+		/// <summary>It is after somebody. (Not by its Target: one held still by OnlyAct 99 is given the player as one and keeps it on its rounds.)</summary>
+		static bool DeepHunts(MonsterBrain brain) { return brain.Now == MonsterBrain.Doing.Follows || brain.Now == MonsterBrain.Doing.Attacks; }
+
 		/// <summary>It comes for a swimmer, who then swims off over deep water: it follows no farther than its waters go, lets go, and is at home again soon.</summary>
 		static IEnumerator DeepLeave(Network_Player me, MonsterBody b)
 		{
 			string name = b.Kind.Name; MonsterKind k = b.Kind; MonsterBrain brain = b.Brain; Vector3 home = brain.Home, off = DeepWayOff(home, k.Leash + 30f); float up = me.transform.position.y - me.FeetPosition.y; Func<Vector3, Vector3> at = p => new Vector3(p.x, Mathf.Clamp(home.y + 0.5f, SandUnder(p) + 1.2f, -2f), p.z) + Vector3.up * up;
-			float w = 0f, closer = 0f; for (; w < 30f && b != null && brain.Target == null; w += Time.deltaTime) { KeepAlive(me); if (w >= closer) { closer += 5f; PlayerMove.To(me, at(b.Middle + off * Mathf.Min(9f, k.Sight * 0.6f)), ControllerType.Water); } yield return null; }
-			if (b == null) { MonsterCheck(false, name + ": gone"); yield break; } MonsterCheck(brain.Target != null, name + ": comes for a swimmer after " + w.ToString("F0") + " s"); if (brain.Target == null) yield break;
+			float w = 0f, closer = 0f; for (; w < 30f && b != null && !DeepHunts(brain); w += Time.deltaTime) { KeepAlive(me); if (w >= closer) { closer += 5f; PlayerMove.To(me, at(b.Middle + off * Mathf.Min(9f, k.Sight * 0.6f)), ControllerType.Water); } yield return null; }
+			if (b == null) { MonsterCheck(false, name + ": gone"); yield break; } MonsterCheck(DeepHunts(brain), name + ": comes for a swimmer after " + w.ToString("F0") + " s"); if (!DeepHunts(brain)) yield break;
 			float far = 0f, mine = 0f, let = -1f; Vector3 me0 = me.FeetPosition; for (float t = 0f; t < 30f && b != null; t += Time.deltaTime)
 			{
-				mine = Mathf.Min(mine + 4.5f * Time.deltaTime, k.Leash + 45f); PlayerMove.To(me, at(me0 + off * mine), ControllerType.Water); KeepAlive(me); yield return null; if (b == null) break; far = Mathf.Max(far, Vector3.ProjectOnPlane(b.transform.position - home, Vector3.up).magnitude); if (let < 0f && brain.Target == null) let = t; else if (brain.Target != null) let = -1f;
+				mine = Mathf.Min(mine + 4.5f * Time.deltaTime, k.Leash + 45f); PlayerMove.To(me, at(me0 + off * mine), ControllerType.Water); KeepAlive(me); yield return null; if (b == null) break; far = Mathf.Max(far, Vector3.ProjectOnPlane(b.transform.position - home, Vector3.up).magnitude); if (DeepHunts(brain)) let = -1f; else if (let < 0f) let = t;
 			}
 			if (b == null) { MonsterCheck(false, name + ": gone while it followed"); yield break; }
 			MonsterCheck(far < k.Leash + 5f, name + ": never more than " + far.ToString("F0") + " m from its home (its waters: " + k.Leash.ToString("F0") + ")"); MonsterCheck(let >= 0f, name + ": lets go of somebody who swims off after " + let.ToString("F0") + " s");
@@ -84,6 +87,7 @@ namespace DynamicIslands
 			if (!CvInTestWorld("deep monsters saved")) yield break; if (!Raft_Network.IsHost) { Fail("deep monsters saved: run as the host"); yield break; }
 			bool there = false; monsterDeep = false; monsterWrong.Clear(); yield return EnsureAlive(); yield return MonsterMeadow("Monster Deep", x => there = x); if (!there) yield break; IslandWorldState.Entry e = monsterEntry;
 			string[] all = MonsterKindsDeep.All.Select(k => k.Name).ToArray(), live = all.Where(n => !names.Contains(n)).ToArray(); Network_Host host = ComponentManager<Network_Host>.Value; Network_Player me = RAPI.GetLocalPlayer(); for (float w = 0f; w < 90f && all.Any(n => !DeepThere(n)); w += 0.5f) yield return new WaitForSeconds(0.5f);
+			yield return new WaitForSeconds(3f); // (one that dies within its first second and a half counts as dead before anybody came: no net)
 			var keys = new List<int>(); foreach (MonsterBody o in MonsterBody.All) if (o != null && o.Brain != null) o.Brain.OnlyAct = 99;
 			foreach (string name in names)
 			{

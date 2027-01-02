@@ -761,7 +761,9 @@ namespace DynamicIslands.Editor
 				if (!p.HasValue) break;
 				if (Vector2.Distance(p.Value, top) < 15f) continue;
 				k.Clear(p.Value, 3f);
-				Stand(k, Pick(r, "RT_GroundPillar", "RT_GroundPillarCap"), p.Value, 90f * r.Next(4) + Rf(r, -5f, 5f), 1.2f);
+				// (always the capped one: the plain pillar is an open tube, seen right through from above - Radio Tower Remade, 695)
+				r.Next(2); // (the draw the choice took: the rest of the island stays as it was)
+				Stand(k, "RT_GroundPillarCap", p.Value, 90f * r.Next(4) + Rf(r, -5f, 5f), 1.2f);
 				feet++;
 			}
 			// (the dish: RadioDish, after the designs - a design's tower on the top cleared it, X7 2026-10-17)
