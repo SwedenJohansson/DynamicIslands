@@ -42,7 +42,7 @@ namespace DynamicIslands.Editor
 	{
 		public static readonly DeepBlow[] Forms =
 		{
-			new DeepBlow { Shape = DeepShape.Limbs, Away = DeepAway.Back, From = 2.4f, To = 4.0f, Aimed = true, Radius = 0.42f, For = 0.24f, Limbs = new[] { "cL3 .55 1.05 3.0", "cL3 .75 1.15 2.45", "cR3 -.55 1.05 3.0", "cR3 -.75 1.15 2.45" } },
+			new DeepBlow { Shape = DeepShape.Limbs, Away = DeepAway.Back, From = 2.4f, To = 4.0f, Lead = 0.3f, Aimed = true, Radius = 0.42f, For = 0.24f, Limbs = new[] { "cL3 .55 1.05 3.0", "cL3 .75 1.15 2.45", "cR3 -.55 1.05 3.0", "cR3 -.75 1.15 2.45" } },
 			new DeepBlow { Shape = DeepShape.Ring, Away = DeepAway.Up, From = 0f, To = 6f, Locks = 0.8f, Ahead = 7.5f, Speed = 7f, Radius = 0.75f },
 			new DeepBlow { Shape = DeepShape.Dash, Away = DeepAway.Side, From = 4.0f, To = 9f, Locks = 0.35f, GoFrom = 1.2f, GoTo = 2.1f, GoSpeed = 10.5f, Radius = 0.68f, Limbs = new[] { "cL3 .6 1.1 2.8", "cR3 -.6 1.1 2.8", "body 0 1.45 .9" } }
 		};

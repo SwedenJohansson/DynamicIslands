@@ -111,11 +111,11 @@ namespace DynamicIslands.Editor
 		static void Tip(string t) { if (t == null || Time.time < grazed + 40f) return; grazed = Time.time; IslandInfo.ShowMessage(t); }
 
 		/// <summary>What a hit on one counts (on the hitting player's machine): a quarter from the raft or a shore; its armour; its shut shell.</summary>
-		internal static readonly float[] Graze = { 1f, 0.25f, 0.2f, 0.15f }; static float grazed = -99f;
+		internal static readonly float[] Graze = { 1f, 0.12f, 0.1f, 0.1f }; static float grazed = -99f;
 		/// <summary>The second blow in one opening: it is on its guard again, and from the third on a blow only grazes it.</summary>
-		internal static readonly float[] Second = { 1f, 0.4f, 0.3f, 0.15f };
+		internal static readonly float[] Second = { 1f, 0.25f, 0.2f, 0.15f };
 		/// <summary>Seconds it is on its guard after a full blow: so long none counts in full, even in an opening; twice as long and one does without an opening too (nobody has to chase it in vain).</summary>
-		internal static readonly float[] Guard = { 0f, 1.5f, 2.3f, 2.8f };
+		internal static readonly float[] Guard = { 0f, 5f, 5.5f, 3.5f };
 		internal static float Takes(MonsterBody b, float damage, Vector3 at)
 		{
 			DeepSea d = b.Kind.Deep; var m = b.Moves as DeepMoves; Network_Player me = MonsterFx.MyPlayer; bool wet = me != null && me.PersonController != null && !me.PersonController.HasRaftAsParent && me.PersonController.controllerType == ControllerType.Water;

@@ -7,7 +7,7 @@ namespace DynamicIslands.Editor
 	{
 		public static readonly DeepBlow[] Forms =
 		{
-			new DeepBlow { Shape = DeepShape.Dash, Away = DeepAway.Side, From = 4.6f, To = 9.5f, Locks = 0.4f, GoFrom = 1.75f, GoTo = 2.75f, GoSpeed = 11.5f, Under = 3.6f, Radius = 0.60f, Limbs = new[] { "jaw 0 -.2 1.95", "head 0 .05 2.1", "head 0 0 1.5" } },
+			new DeepBlow { Shape = DeepShape.Dash, Away = DeepAway.Side, Lead = 0.35f, From = 4.6f, To = 9.5f, Locks = 0.4f, GoFrom = 1.75f, GoTo = 2.75f, GoSpeed = 11.5f, Under = 3.6f, Radius = 0.60f, Limbs = new[] { "jaw 0 -.2 1.95", "head 0 .05 2.1", "head 0 0 1.5" } },
 			new DeepBlow { Shape = DeepShape.Limbs, Away = DeepAway.Back, From = 1.4f, To = 3.3f, Radius = 0.50f, For = 0.3f, Limbs = new[] { "jaw 0 -.15 1.85", "head 0 0 2.15", "head 0 0 1.5" } },
 			new DeepBlow { Shape = DeepShape.Limbs, Away = DeepAway.Back, Round = true, From = 1.5f, To = 3.3f, Locks = 0.5f, Radius = 0.54f, For = 0.34f, Limbs = new[] { "fin 0 .3 -3.1", "fin 0 0 -2.6", "s3 0 0 -2.1", "s2 0 0 -1.5" } }
 		};
@@ -75,7 +75,7 @@ namespace DynamicIslands.Editor
 	{
 		public static readonly DeepBlow[] Forms =
 		{
-			new DeepBlow { Shape = DeepShape.Dash, Away = DeepAway.Side, From = 5f, To = 9.5f, GoFrom = 1.2f, GoTo = 2.15f, GoSpeed = 11f, Radius = 0.66f, Limbs = new[] { "head 0 -.25 1.8", "jaw 0 -.3 1.6" } },
+			new DeepBlow { Shape = DeepShape.Dash, Away = DeepAway.Side, Lead = 0.3f, From = 5f, To = 9.5f, GoFrom = 1.2f, GoTo = 2.15f, GoSpeed = 11f, Radius = 0.66f, Limbs = new[] { "head 0 -.25 1.8", "jaw 0 -.3 1.6" } },
 			new DeepBlow { Shape = DeepShape.Suck, Away = DeepAway.Back, From = 3f, To = 5.6f, Locks = 0.3f, GoFrom = 0.9f, GoTo = 2.3f, Ahead = 6.5f, Pull = 2.2f, Radius = 0.60f, For = 0.24f, Limbs = new[] { "head 0 -.25 1.85", "jaw 0 -.3 1.6" } },
 			new DeepBlow { Shape = DeepShape.Limbs, Away = DeepAway.Back, From = 1.4f, To = 3.1f, Radius = 0.60f, For = 0.28f, Limbs = new[] { "head .3 0 1.7", "head 0 0 1.95", "head -.3 0 1.7" } },
 			new DeepBlow { Shape = DeepShape.Dash, Away = DeepAway.Side, Rage = true, From = 3.5f, To = 9f, Locks = 0.4f, GoFrom = 1.75f, GoTo = 2.6f, GoSpeed = 12f, Under = -4.5f, Radius = 0.72f, Limbs = new[] { "head 0 0 1.95", "head 0 -.25 1.8" } }

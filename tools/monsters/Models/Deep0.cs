@@ -26,9 +26,16 @@ public class Loft : Prim {
   public override float Along(V p) => Clamp01((p.Z - z0) / (z1 - z0)); }
 
 /// <summary>A fin's flesh: an outline in x and y, as thick as half at most, thinning in a curve over the last stretch (soft) to its edge; Bow: bent along x.</summary>
-public class Fin : Prim { readonly Vector2[] v; readonly V c; readonly float h, soft, bow; readonly Q turn;
+public class Fin : Prim { readonly Vector2[] v; readonly V c; readonly float h, soft, bow; readonly Q turn; /// <summary>Where it is narrower than soft its middle is a ridge: looked at over this far round, it is rounded off.</summary>
+  public float Even; /// <summary>From so far out to so far (along x) it gets flatter, down to this share.</summary>
+  public float OutFrom, OutTo, OutShare = 1;
   public Fin(V c, Q q, Vector2[] outline, float half, float soft, float bow) { this.c = c; v = outline; h = half; this.soft = soft; this.bow = bow; turn = q; Inv = Q.Inverse(q); V lo = new V(99), hi = new V(-99); foreach (var a in outline) foreach (float z in new[] { -half, half }) { V w = M.Rot(q, new V(a.X, a.Y, z - bow * a.X * a.X)); lo = V.Min(lo, w); hi = V.Max(hi, w); } C = c + (lo + hi) / 2; Ext = (hi - lo) / 2; R = Ext.Value.Length() + .02f; }
-  public override float D(V p) { p = M.Rot(Inv, p - c); p.Z += bow * p.X * p.X; float d = Poly.D(v, p.X, p.Y), t = M.Clamp01(-d / soft), hh = h * (.07f + .93f * MathF.Sqrt(M.Clamp01(1 - (1 - t) * (1 - t)))), z = MathF.Abs(p.Z) - hh; float ox = MathF.Max(d, 0), oz = MathF.Max(z, 0); return (d > 0 ? MathF.Sqrt(ox * ox + oz * oz) : MathF.Max(d * .5f, z)) * .72f; } }
+  public override float D(V p) {
+    p = M.Rot(Inv, p - c); p.Z += bow * p.X * p.X; float d = Poly.D(v, p.X, p.Y), w = OutTo > 0 ? M.Smooth(OutFrom, OutTo, MathF.Abs(p.X)) : 0, q = -d;
+    if (w > 0 && Even > 0 && d < .05f) { float sum = 0; for (int i = 0; i < 12; i++) { float a = i * 2.3999f, r = Even * MathF.Sqrt((i + .5f) / 12); sum += MathF.Max(0, -Poly.D(v, p.X + r * MathF.Cos(a), p.Y + r * MathF.Sin(a))); } q = M.Lerp(q, sum / 12, M.Clamp01(w * 4)); }
+    float t = M.Clamp01(q / soft), hh = h * M.Lerp(1, OutShare, w) * (.07f + .93f * MathF.Sqrt(M.Clamp01(1 - (1 - t) * (1 - t)))), z = MathF.Abs(p.Z) - hh, ox = MathF.Max(d, 0), oz = MathF.Max(z, 0);
+    return (d > 0 ? MathF.Sqrt(ox * ox + oz * oz) : MathF.Max(d * .5f, z)) * .72f;
+  } }
 
 public static partial class Models {
   /// <summary>Weights of joints one behind the other along z (from the front): each from its own place back to the next one's, blended over half a width.</summary>

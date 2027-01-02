@@ -99,8 +99,8 @@ namespace DynamicIslands.Editor
 			{
 				Name = "Mosasaur", Label = "Mosasaur", Water = true, Deep = new DeepSea { Tier = 3, Water = 9f, Nose = 3.3f, Tail = 5.3f, Ring = 9f },
 				Hint = "the biggest hunter there ever was in the sea. Its whole tail coils before it lunges: swim aside. It bites and rolls; and when it turns its back on you, swim up: the tail sweeps all the way round. Badly hurt, it roars and goes straight ahead, snapping left and right: out of its way",
-				Length = 9f, Height = 1.5f, Radius = 0.6f, High = 0.75f, Low = 0.7f, Health = 750f, Walk = 2.2f, Run = 5.2f, Turn = 105f, Sight = 21f, Leash = 38f,
-				Attacks = Blows("Mosasaur", N(42f, 5f, 1.8f, 8f), N(36f, 3.4f, 1.3f, 3f), N(38f, 6f, 1.1f, 9f), N(45f, 9f, 2.4f, 6f)), Loot = new MonsterLoot[0],
+				Length = 9f, Height = 1.5f, Radius = 0.6f, High = 0.75f, Low = 0.7f, Health = 700f, Walk = 2.2f, Run = 5.2f, Turn = 105f, Sight = 21f, Leash = 38f,
+				Attacks = Blows("Mosasaur", N(40f, 5f, 1.8f, 8f), N(36f, 3.4f, 1.3f, 3f), N(38f, 6f, 1.1f, 9f), N(45f, 9f, 2.4f, 6f)), Loot = new MonsterLoot[0],
 				Sounds = S("idle", "wildlife/whale/whale_idle|0.35|1.5", "notice", "wildlife/whale/whale_call|0.8|1.7", "hurt", "wildlife/whale/whale_call|0.7|2.0+wildlife/shark/shark_stabbed|0.7|0.6", "die", "wildlife/whale/whale_call|1|1.2", "act0", "wildlife/whale/whale_spray|0.8|0.7", "hit0", "wildlife/shark/shark_splash|1|0.5", "land0", "wildlife/shark/shark_bite_player|1|0.55", "act1", "wildlife/anglerfish/af_bite|0.9|0.5", "hit1", "wildlife/shark/shark_bite_player|0.7|0.5", "act2", "wildlife/whale/whale_spray|0.7|0.5", "hit2", "wildlife/shark/shark_splash|1|0.4", "land2", "boss/boss_smash_static|0.7|1.2", "act3", "wildlife/whale/whale_call|1|1.1+boss/boss_rumble|0.6|1.2", "hit3", "wildlife/shark/shark_bite_player|0.9|0.5", "land3", "boss/boss_smash_static|0.7|1.0")
 			},
 			new MonsterKind

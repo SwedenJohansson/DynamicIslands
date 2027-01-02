@@ -17,7 +17,7 @@ namespace DynamicIslands.Editor
 		/// <summary>Tests: how often it dived away from somebody it couldn't get at; how much health it got back.</summary>
 		public int Dived; public float Healed;
 		MonsterAttack plan; float planUntil, hideUntil = -1f, lastHurt = -99f, lastFight = -99f, lastChance, nextHeal, nextFan, strollUntil, fallSpeed; Vector3 heading; float seed = -1f;
-		bool struck = true, chained; int stabs; float breakUntil = -1f, breakNext = -1f, crowded; Vector3 breakTo;
+		bool struck = true, chained; float turns; int stabs; float breakUntil = -1f, breakNext = -1f, crowded; Vector3 breakTo;
 		/// <summary>Tests: how often it broke away from whoever stabbed or crowded it.</summary>
 		public int Broke;
 		float[] fan; static readonly float[] Ways = { 0f, 28f, -28f, 56f, -56f, 90f, -90f, 130f, -130f, 175f };
@@ -39,8 +39,9 @@ namespace DynamicIslands.Editor
 		}
 
 		Network_Player swims; Vector3 swim, swamAt;
-		/// <summary>The hard ones' second and third blow in one attack: often where a swimmer is heading, not where they are.</summary>
-		Vector3 Lead(int blow) { return blow > 0 && Sea.Tier >= 2 && UnityEngine.Random.value < 0.45f ? Vector3.ClampMagnitude(swim * (act.Locks + 0.08f), 2f) : Vector3.zero; }
+		/// <summary>Some attacks go now and then where a swimmer is heading, not where they are: so many seconds on. Who turns another way is missed.</summary>
+		Vector3 Lead(int blow) { return LeadFor(act.Locks + 0.08f, blow > 0 ? 1f : 0.5f); }
+		Vector3 LeadFor(float s, float share = 1f) { return act.Deep.Lead > 0f && UnityEngine.Random.value < act.Deep.Lead * share ? Vector3.ClampMagnitude(swim * s, 3.5f) : Vector3.zero; }
 
 		/// <summary>The hard ones with less than half their health: shorter rests, a little quicker in the water; the very hard ones have one more attack then.</summary>
 		internal bool Raging { get { return Sea.Tier >= 2 && body.LowHealth; } }
@@ -62,7 +63,7 @@ namespace DynamicIslands.Editor
 		/// <summary>Hit: by somebody it can't get at (on the raft, on a beach, in water too shallow for it) it is off to its place.</summary>
 		void DeepHurt()
 		{
-			lastHurt = Time.time; if (!begun || Tame) return; stabs++; if (Sea.Tier >= 2 && UnityEngine.Random.value < (Sea.Tier >= 3 ? 0.4f : 0.3f)) struck = false; // (now and then it turns on them at once instead of darting off)
+			lastHurt = Time.time; if (!begun || Tame) return; stabs++; if (Sea.Tier >= 2 && UnityEngine.Random.value < (Sea.Tier >= 3 ? 0.4f : 0.3f)) { struck = false; turns = Time.time + 1.3f; } // (now and then it turns on them at once instead of darting off)
 			bool any = false; foreach (Network_Player p in Players.All) if (Valid(p) && Dist(p) < 45f && Flat(p.FeetPosition - Home).magnitude < kind.Leash + 6f && Reachable(p.FeetPosition)) any = true;
 			if (any && (Now != Doing.Follows || Time.time - lastChance < 9f)) return;
 			if (Now == Doing.Attacks) return;
@@ -234,6 +235,7 @@ namespace DynamicIslands.Editor
 				// (it darts off once between two attacks: stabbed again before it has struck, it turns on them, the harder ones at once)
 				if (stabs > 0 && !struck) nextAttack = Mathf.Min(nextAttack, Time.time + (Sea.Tier >= 3 ? 0.15f : Sea.Tier == 2 ? 0.35f : 0.6f));
 				if (stabs > 0 && StrikesBack(dist, flat)) return;
+				if (stabs > 0 && Time.time < turns) { if (Sea.Crawls) Crawl(At, 0f, dt, flat); else { Face(flat, dt, 1.3f); velocity = Vector3.Lerp(velocity, Vector3.zero, Mathf.Min(1f, dt * 4f)); Push(velocity * dt, dt * 2.5f); } return; }
 				if (Time.time >= (struck ? breakNext : breakUntil + 2.5f)) BreakOff(flat);
 			}
 			if (Time.time < breakUntil) { if (Sea.Crawls) Crawl(At + breakTo * 6f, run * 1.7f, dt, flat); else Steer(At + breakTo * 9f, run * 1.7f, dt); return; }
@@ -281,10 +283,10 @@ namespace DynamicIslands.Editor
 			else if (!aimed)
 			{
 				// from here on it is decided where it goes
-				aimed = true; from = At; dash = goes && Target != null ? (chest - body.Middle).normalized : Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward;
+				aimed = true; from = At; dash = goes && Target != null ? (chest + (act.Reach == MonsterReach.Dash ? LeadFor(0.25f + (chest - body.Middle).magnitude / Mathf.Max(5f, act.GoSpeed)) : Vector3.zero) - body.Middle).normalized : Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward;
 				if (act.Reach == MonsterReach.Coil) { Vector3 d = Vector3.ClampMagnitude(chest - body.Middle, act.To * Reach * 1.1f); landing = At + d - d.normalized * Mathf.Min(act.Ahead * Reach, d.magnitude); }
 			}
-			if (aimed && goes && t < act.GoTo) Face(dash, dt, 4f);
+			if (aimed && goes && t < act.GoTo) Face(dash, dt, 4f); else if (aimed && f.Aimed && Target != null && t < how.Hits[how.Hits.Length - 1] - act.Locks) Face(chest - At, dt, 0.6f); // (between its blows it turns after them)
 			if (aimed && act.GoTo > act.GoFrom && t >= act.GoFrom && ago <= act.GoTo)
 			{
 				if (act.Reach == MonsterReach.Coil) { Vector3 step = Vector3.Lerp(from, landing, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(act.GoFrom, act.GoTo, t))) - At; velocity = Vector3.zero; Push(step, step.magnitude + 0.02f); }
