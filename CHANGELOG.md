@@ -10,6 +10,7 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
+- **No grass through a cave's floor:** in bear caves and dead ends, patches of the island's own ground could come up through the brown floor. They are taken out now.
 - **Undoing a cave puts all the ground back:** now and then a small spike or pit stayed where the cave had been. And sand no longer comes up through the stone step before a cave that slopes upwards.
 - **Saving an island no longer keeps the sand in front of a cave as part of its ground:** the mod heaps sand up to the floor of a cave's mouth, and takes it away again when you save. Sometimes a part stayed, and grew with every save, until it buried what stood before the cave. The sand also never rises higher than the floor at the cave's mouth now, so it can't spread over a whole yard.
 - **Concrete pillars closed on top** (players and island makers): the Radio Tower's round concrete footing is an open tube, so castle walls, towers and temple steps built of it looked like thin bent sheets that you saw straight through from above (Kingsrest Isle, Shellback, The Step Pyramid, and random islands with the Radio Tower's look). It is solid on every island now, old ones too, and in the editor. The same for the ends of ice pillars, steel beams, the round mirror housing and Selene's tall control pillar. On random islands the pillars also wear the tower's steel foot.
