@@ -50,7 +50,7 @@ namespace DynamicIslands
 
 		static IEnumerator MpDeepHunt(string[] names)
 		{
-			const string what = "deep monsters, two players, guest"; if (Raft_Network.IsHost) { Fail(what + ": 'guest' on the joined player"); yield break; } if (!CvInTestWorld(what)) yield break;
+			const string what = "deep monsters, two players, guest"; if (Raft_Network.IsHost) { Fail(what + ": 'guest' on the joined player"); yield break; } if (!LoadSceneManager.IsGameSceneLoaded || RAPI.GetLocalPlayer() == null) { Fail(what + ": run in a world"); yield break; } // (a joined player doesn't know the world's name: the host checks it)
 			bool there = false; monsterDeep = false; monsterWrong.Clear(); yield return EnsureAlive(); for (float w = 0f; w < 120f && !IslandWorldState.Islands.Any(x => x.HostName == "Monster Deep" && x.Root != null); w += 0.5f) yield return new WaitForSeconds(0.5f);
 			yield return MonsterMeadow("Monster Deep", x => there = x); if (!there) { Fail(what + ": the island isn't here (run 'host' first)"); yield break; }
 			Network_Player me = RAPI.GetLocalPlayer(); Network_Host host = ComponentManager<Network_Host>.Value; List<Slot> bag = me.Inventory.allSlots.Where(s => s != null && s.active && s.slotType != SlotType.Equipment).ToList();
