@@ -1,0 +1,6 @@
+# Every ladder climbed with Raft's own keys to standing at its top, then on foot to the next (2027-01-02)
+island Driftcloud Islet
+offset 0 0
+climbup 2 -8.15 h=3.6
+walk 2 -6.9 to 2 -4 top=1
+picture ladder_driftcloud_islet -7 +5 -17.15 2 +3 -8.15

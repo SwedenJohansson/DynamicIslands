@@ -19,7 +19,7 @@ expect step 2
 open Crew's pay chest
 expect message FOR WHOEVER FREES HER
 at -20 -41 h=1
-at -3 -37 h=6.5
+at -4 -40 h=5
 zone bridge
 expect step 3
 open Captain's desk drawer
@@ -46,7 +46,7 @@ expect step 8
 use plunger
 wait 20
 expect shown shipfree
-at 28 -37 h=7.5
+at 31 -40 h=5
 zone shipfree
 expect step 9
 read The captain's thanks

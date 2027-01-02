@@ -56,8 +56,16 @@ scatter Pickup_Landmark_Tree_Pine 1 at -52 -40 r=6 seed=2001
 # --- The Nordlys in the channel, bow east: her hull, the deckhouse on her deck (a radio tower room: the wheel, the radar,
 # the captain's desk with its drawer), the funnel, a ladder up her side from the ice - all one ship, so she moves as one --
 place BoatStranded shiphull at -4 -40 h=1.5 yaw=90
-push at -1 -36 h=5.5
-call rt_storey a=shiphull f1=RT_WallDoor1 f2=RT_WallWindow1 b1=RT_WallWindow1 b2=RT_WallWindow1 l2=RT_WallWindow1 r2=RT_WallWindow1
+# (REACH 2027-01-02: the deckhouse stood across her in the air over her own wheelhouse, its door 5 m from the ladder. Now along
+# her: fore on the wheelhouse's roof (h 4.5), aft on posts from her deck (h 1.25) that sail with her, the door at the ladder)
+push at -4.5 -43.35 h=4.55 yaw=90
+call rt_storey a=shiphull f1=RT_WallWindow1 f2=RT_WallWindow1 b1=RT_WallWindow1 b2=RT_WallWindow1 l2=RT_WallWindow1 r1=RT_WallDoor1 r2=RT_WallWindow1
+for pl -5.7 -0.4 5.3
+place RT_Pillar shiphull at $pl -4.3 h=1.2 sx=1.4 sy=1.11 sz=1.4
+place RT_Pillar shiphull at $pl -1.9 h=1.2 sx=1.4 sy=1.11 sz=1.4
+place RT_Pillar shiphull at $pl 4.3 h=1.2 sx=1.4 sy=1.11 sz=1.4
+next
+place TP_Moontown_Barrel04 shiphull at -1.8 -1.5 y=0 sit scale=0.6
 place RT_Floor shiphull at 0 4.5 y=3
 place Placeable_SteeringWheel shiphull at -3 3 y=0 sit yaw=180
 place RT_RadarScreen shiphull at -1.4 3.6 y=0 sit yaw=0
@@ -65,10 +73,8 @@ place "Table Office" shiphull at -4.8 -1 y=0 sit yaw=90 tilt=-90
 place Loot_ChestSmall captaindesk at -4.8 0.4 y=0 sit yaw=90
 place Zone_Trigger bridge at -3 0 y=1.5
 pop
-place VP_ConcretePipe02 shiphull at -10 -40 h=12 drop scale=0.8
-place LandmarkLadder_6m shiphull at -2.5 -45.2 ground yaw=0
-place LandmarkLadder_6m shiphull at -2.5 -45.2 h=-2.6 yaw=0
-place LandmarkLadder_6m shiphull at -2.5 -45.2 h=0.2 yaw=0
+place LandmarkLadder_6m shiphull at -7.9 -43.75 h=-7.9 yaw=0
+place LandmarkLadder_6m shiphull at -7.9 -43.75 h=-1.5 yaw=0
 place Zone_Trigger shipfree at 31 -40 h=7
 
 # --- The pack ice round her (floes of packed snow on shoals, that the blast breaks up), the floes along the shore that
@@ -255,4 +261,6 @@ step open|Crew's pay chest|1|Open the crew's pay chest
 quest done=The Nordlys rides free in open water, her bow scarred by your three charges. The captain will hear about it, one day, on some other coast.
 quest reward=Wool*3;MetalIngot*3;Rope*3
 
+# (2027-01-02: the four posts a save put under the deckhouse stayed behind in the sea when the ship sailed)
+posts off
 save Floe Reach

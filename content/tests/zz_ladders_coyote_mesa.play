@@ -1,0 +1,13 @@
+# Every ladder climbed with Raft's own keys to standing at its top, then on foot to the next (2027-01-02)
+island Coyote Mesa
+offset 0 0
+kill Giant scorpion
+kill Hyena
+kill Screecher
+climbup -18 -12.65 h=3
+walk -18 -11.4 to -18 -9.9 top=1
+climbup -18 -8.65 h=7.8
+walk -18 -7.4 to -18 -5.9 top=1
+climbup -18 -4.65 h=12.6
+walk -18 -3.4 to -18 -1 top=1
+picture ladder_coyote_mesa -27 +5 -21.65 -18 +3 -12.65

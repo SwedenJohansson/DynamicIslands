@@ -1,0 +1,8 @@
+# Every ladder climbed with Raft's own keys to standing at its top, then on foot to the next (2027-01-02)
+island Basalt Cay
+offset 0 0
+climbup 2 -7.15 h=2
+walk 2 -5.9 to 2 -5.4 top=1
+climbup 2 -4.35 h=4.2
+walk 2 -3.1 to 2 -1 top=1
+picture ladder_basalt_cay -7 +5 -16.15 2 +3 -7.15
