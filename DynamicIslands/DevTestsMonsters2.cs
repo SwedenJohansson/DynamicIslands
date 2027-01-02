@@ -13,10 +13,10 @@ namespace DynamicIslands
 	public static partial class DevTests
 	{
 		[ConsoleCommand(name: "CIMonsterBosses", docs: "Dev, world (host, 'CI ...'; needs the island 'Monster Crag' from CIRecipe monster_crag): the monsters that fit as bosses, bigger, tougher and on hills - as CIMonsters, then the boss phase at half health and the attack it brings. CIMonsterBosses [name ...] [nopics] [quick] [deep: the giant crab on the sea floor]. Pictures play_mon_*.jpg")]
-		public static void MonsterBossesCommand(string[] args) { StartTest(MonstersOn("Monster Crag", new[] { "StoneGiant", "GiantCrab", "Lion", "Frosthorn", "Warhorse", "StrawMan", "MantisShrimp", "GiantScorpion", "Gorilla", "Crocodile", "GiantOctopus", "SeaSerpent" }, args ?? new string[0])); }
+		public static void MonsterBossesCommand(string[] args) { StartTest(OnNormal(MonstersOn("Monster Crag", new[] { "StoneGiant", "GiantCrab", "Lion", "Frosthorn", "Warhorse", "StrawMan", "MantisShrimp", "GiantScorpion", "Gorilla", "Crocodile", "GiantOctopus", "SeaSerpent" }, args ?? new string[0]))); }
 
 		[ConsoleCommand(name: "CIMonsterDuel", docs: "Dev, world (host, 'CI ...', island 'Monster Meadow', or 'Monster Crag' with 'crag'): a whole fight with one monster left to itself, nobody healed. CIMonsterDuel <name> win (the player swims or runs as a player can, gets out of the way of what it sees coming, hits for 10 every 0.9 s within reach) | lose (stands still and doesn't hit back until down) [crag] [nopics]. Pictures play_mon_<name>_duel_*.jpg from the player's eyes")]
-		public static void MonsterDuelCommand(string[] args) { StartTest(MonsterDuelOn(args ?? new string[0])); }
+		public static void MonsterDuelCommand(string[] args) { StartTest(OnNormal(MonsterDuelOn(args ?? new string[0]))); }
 
 		static IEnumerator MonsterDuelOn(string[] args)
 		{

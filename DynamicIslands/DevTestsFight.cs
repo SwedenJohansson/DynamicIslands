@@ -29,7 +29,8 @@ namespace DynamicIslands
 		static float FightHeals(SO_Buff b) { try { return b == null ? 0f : Mathf.Abs(Traverse.Create(b).Property("TotalDotDamage").GetValue<int>()); } catch { return 0f; } }
 
 		/// <summary>fight &lt;weapon&gt; &lt;none|leather|studded&gt; &lt;seconds&gt; [clocks=&lt;object&gt;,&lt;object&gt;] [until=&lt;object shown&gt;]</summary>
-		static IEnumerator PlayFight(Network_Player me, string[] t, Action<bool, string> result)
+		static IEnumerator PlayFight(Network_Player me, string[] t, Action<bool, string> result) { return OnNormal(PlayFightOn(me, t, result)); }
+		static IEnumerator PlayFightOn(Network_Player me, string[] t, Action<bool, string> result)
 		{
 			string weapon = t.Length > 1 ? t[1] : "Sword_Titanium", gear = t.Length > 2 ? t[2] : "leather"; float max = t.Length > 3 ? F(t[3]) : 300f;
 			string rest = string.Join(" ", t.Skip(4).ToArray());

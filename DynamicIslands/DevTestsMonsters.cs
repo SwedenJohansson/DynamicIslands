@@ -17,7 +17,7 @@ namespace DynamicIslands
 		static IslandWorldState.Entry monsterEntry;
 
 		[ConsoleCommand(name: "CIMonsters", docs: "Dev, world (host, 'CI ...'; needs the island 'Monster Meadow' from CIRecipe monster_meadow): the mod's monsters one after another - carried by a hidden animal, the model on, health, strolls on the ground, notices, every attack hits a player who stands still and misses one who steps aside in time, hurt, death, loot. CIMonsters [name ...] [nopics] [quick: no dodging] [dodge: only the dodging, five times per attack] [slow: at 6 frames a second]. Pictures play_mon_*.jpg")]
-		public static void MonstersCommand(string[] args) { StartTest(MonstersOn(MonsterIsland, MonsterKinds.All.Where(k => k.Deep == null).Select(k => k.Name).ToArray(), args ?? new string[0])); }
+		public static void MonstersCommand(string[] args) { StartTest(OnNormal(MonstersOn(MonsterIsland, MonsterKinds.All.Where(k => k.Deep == null).Select(k => k.Name).ToArray(), args ?? new string[0]))); }
 
 		static IEnumerator MonsterMeadow(string island, Action<bool> done)
 		{
