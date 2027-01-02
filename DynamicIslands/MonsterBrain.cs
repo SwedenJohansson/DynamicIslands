@@ -379,7 +379,7 @@ namespace DynamicIslands.Editor
 		/// <summary>An attack begins (not named Start: Unity calls that itself).</summary>
 		void Launch(MonsterAttack a)
 		{
-			act = a; began = Time.time; aimed = wasLanding = false; aims = 0; waited = 0f; Now = Doing.Attacks; Attacked[a.Act]++; from = At; dash = Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward;
+			act = a; began = Time.time; aimed = wasLanding = false; aims = 0; waited = 0f; swam = swim; Now = Doing.Attacks; Attacked[a.Act]++; from = At; dash = Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward;
 			if (OnGround) { Agent.ResetPath(); Agent.velocity = Vector3.zero; }
 			MonsterNet.SendAct(body, a.Act, Target != null ? Target.FeetPosition : At + dash * 3f);
 		}

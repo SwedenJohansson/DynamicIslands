@@ -38,10 +38,12 @@ namespace DynamicIslands.Editor
 			if (Sea.Crawls) CrabFalls(dt);
 		}
 
-		Network_Player swims; Vector3 swim, swamAt;
+		Network_Player swims; Vector3 swim, swam, swamAt;
+		/// <summary>They swam this way before it began to strike: only those are led. Who swims aside because they see it coming is never caught by where they would have been (a second bite did that, 2027-01-02).</summary>
+		bool Steady { get { return swam.magnitude > 1f && Vector3.Angle(swam, swim) < 70f; } }
 		/// <summary>Some attacks go now and then where a swimmer is heading, not where they are: so many seconds on. Who turns another way is missed.</summary>
 		Vector3 Lead(int blow) { return blow > 0 ? LeadFor(act.Locks + 0.08f) : Vector3.zero; } // (the first blow goes where they are: who gets away in time is never caught by it - the dodge test had 2 of 5 hit, 2027-01-02)
-		Vector3 LeadFor(float s, float share = 1f) { return act.Deep.Lead > 0f && UnityEngine.Random.value < act.Deep.Lead * share ? Vector3.ClampMagnitude(swim * s, 3.5f) : Vector3.zero; }
+		Vector3 LeadFor(float s, float share = 1f) { return act.Deep.Lead > 0f && Steady && UnityEngine.Random.value < act.Deep.Lead * share ? Vector3.ClampMagnitude(swim * s, 3.5f) : Vector3.zero; }
 
 		/// <summary>The hard ones with less than half their health: shorter rests, a little quicker in the water; the very hard ones have one more attack then.</summary>
 		internal bool Raging { get { return Sea.Tier >= 2 && body.LowHealth; } }
@@ -289,7 +291,7 @@ namespace DynamicIslands.Editor
 			float t = (Time.time - began) * body.Slow, ago = t - Time.deltaTime * body.Slow; MonsterAct how = m.Acts[act.Act]; DeepBlow f = act.Deep; bool goes = act.Reach == MonsterReach.Dash || act.Reach == MonsterReach.Coil; float hit = how.Hits[0], go = goes ? act.GoFrom : hit;
 			Vector3 to = Target != null ? Target.FeetPosition : At + dash * 4f - Vector3.up * 0.9f, chest = to + Vector3.up * 0.9f;
 			if (f.Aimed) AimNext(how, t);
-			if (act.Reach != MonsterReach.None && t < go - act.Locks) { if (Target != null) { Vector3 on = Vector3.zero; if (f.Shape == DeepShape.Wave && f.Lead > 0f) { if (float.IsNaN(leads)) leads = UnityEngine.Random.value; if (leads < f.Lead) on = Vector3.ClampMagnitude(swim * (go - t + (chest - At).magnitude / Mathf.Max(3f, f.Speed)), 4f); } Face(chest + on - At, dt, 0.85f); } } // (a wave too goes now and then where a swimmer will be)
+			if (act.Reach != MonsterReach.None && t < go - act.Locks) { if (Target != null) { Vector3 on = Vector3.zero; if (f.Shape == DeepShape.Wave && f.Lead > 0f) { if (float.IsNaN(leads)) leads = UnityEngine.Random.value; if (leads < f.Lead && Steady) on = Vector3.ClampMagnitude(swim * (go - t + (chest - At).magnitude / Mathf.Max(3f, f.Speed)), 4f); } Face(chest + on - At, dt, 0.85f); } } // (a wave too goes now and then where a swimmer will be)
 			else if (!aimed)
 			{
 				// from here on it is decided where it goes

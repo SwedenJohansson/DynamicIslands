@@ -171,7 +171,7 @@ namespace DynamicIslands.Editor
 			new DeepBlow { Shape = DeepShape.Grab, Away = DeepAway.Side, From = 3.6f, To = 8f, Locks = 0.4f, GoFrom = 1.25f, GoTo = 1.62f, Ahead = Grip, Radius = 0.95f, Holds = 4.9f },
 			new DeepBlow { Shape = DeepShape.Rest, GoFrom = 0.25f, GoTo = 1.1f, GoSpeed = -5f },
 			new DeepBlow { Shape = DeepShape.Ink, From = 0f, To = 5f, Ahead = 1.5f, Radius = 2.5f, GoFrom = 0.95f, GoTo = 1.7f, GoSpeed = -9f },
-			new DeepBlow { Shape = DeepShape.Limbs, Away = DeepAway.Back, From = 1.4f, To = 3.6f, Radius = 0.72f, For = 0.3f, Limbs = new[] { "head 0 0 1.3", "head 0 0 2.0" } },
+			new DeepBlow { Shape = DeepShape.Limbs, Away = DeepAway.Back, From = 2.0f, To = 3.6f, Radius = 0.72f, For = 0.3f, Limbs = new[] { "head 0 0 1.3", "head 0 0 2.0" } },
 			new DeepBlow { Shape = DeepShape.Limbs, Away = DeepAway.Up, Rage = true, From = 1.4f, To = 4.4f, Locks = 0.9f, Radius = 0.40f, For = 1.05f, Limbs = new[] { "tL6 .30 0 4.30", "tL5 .30 0 3.65", "tL4 .30 0 3.0", "tL2 .30 0 1.9", "tR6 -.30 0 4.30", "tR5 -.30 0 3.65", "tR4 -.30 0 3.0", "tR2 -.30 0 1.9" } }
 		};
 		readonly int head, m1, m2, m3, bU, bD, fun; readonly int[,] arm = new int[8, 4], ten = new int[2, 6], fin = new int[2, 3]; readonly Vector3[] outward = new Vector3[8]; readonly Vector3[] side = new Vector3[2]; readonly float[,] was = new float[8, 4]; readonly float[] wasT = new float[6]; float beat, breath;
