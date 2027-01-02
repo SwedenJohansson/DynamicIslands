@@ -141,6 +141,18 @@ brush flatten from 23.5 6 to 23 -2 r=3 s=20 frames=60 h=34.8
 brush flatten from 24 -1.8 to 26.5 -1.8 r=3 s=20 frames=60 h=31.8
 # (the generated palm and bush the flattening left 4 and 1.7 m in the air - CIFloating, 2026-10-20)
 clear at 23.7 6 r=9 only=Bush|Fern|Plant|Palm|Flower|Grass
+# (the hill fell 31 to 17 m within 2 m right behind the strokes above, so the shell's whole north-east flank hung 7 to 12 m over the
+# ground, seen from the slope under it: a shoulder of rock up under it, falling east to the way in's side; the way in itself, south
+# of z 11 here, is left as it was - CIGroundIslands' gap, 2027-01-02)
+brush flatten from 37 22.5 to 47 21 r=6 s=20 frames=30 h=14
+brush flatten from 35 17 to 39 19.5 r=4.5 s=20 frames=40 h=26
+brush flatten from 39 19.5 to 43.5 19.5 r=4.5 s=20 frames=40 h=23.5
+brush flatten from 43.5 19 to 48 16.5 r=4.5 s=20 frames=40 h=18.5
+brush smooth from 37 20.5 to 48 18.5 r=6 s=12 frames=30
+brush flatten from 35 16.5 to 39.5 19.5 r=3 s=20 frames=30 h=26
+brush flatten from 39.5 20 to 43 19.5 r=3 s=20 frames=30 h=23.5
+brush flatten from 44 18.5 to 48 15.8 r=3 s=20 frames=30 h=18
+brush rock from 36 18.5 to 47.5 18 r=5 s=20 frames=40
 place CaveVine1 - at 41 4 h=13.2
 place CaveVine2 - at 43.5 3.5 h=13
 place CaveVine3 - at 38.8 5 h=12.8
