@@ -104,4 +104,6 @@ note meadowcavechest Chest in the north cave | Brass fittings off the trawler, k
 loot meadowcavechest CopperIngot*2;MetalIngot*2;Bolt*2;Scrap*2
 prop meadowcavechest loot.refill=0
 
+# (01-02: room for the smooth wall in the cave's corner)
+clear at -3.6 43.3 r=0.9 all only=^Bamboo_1$
 save Slipway Meadow

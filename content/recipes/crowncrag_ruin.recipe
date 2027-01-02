@@ -139,4 +139,6 @@ note cavechest Chest in the north cave | Hauled up from the beach and hidden in 
 loot cavechest MetalIngot*2;CopperIngot*1;Scrap*4;Glass*2
 prop cavechest loot.refill=0
 
+# (01-02: room for the smooth wall in the cave's corner)
+clear at -6.5 45.2 r=0.9 all only=^SmallBoulder4$
 save Crowncrag Ruin

@@ -240,4 +240,10 @@ prop tbwreck obj.name=tbwreck
 # (box agent 10-25: two of the base's boulders hung 1.2-1.5 m over the slope after the story pass - cleared)
 clear at -0.23 -41.79 r=1.5 only=BigBoulder
 clear at -13.33 -32.88 r=1.5 only=SmallBoulder
+# (01-02: room for the smooth wall in the cave's corner)
+clear at 58.5 1.9 r=0.9 all only=^Pickup_Landmark_Flower_(Blue|White)$
+clear at 57.8 3.1 r=0.9 all only=^Pickup_Landmark_Flower_(Blue|White)$
+clear at 55.0 3.2 r=0.9 all only=^Pickup_Landmark_Flower_(Blue|White)$
+clear at 44.2 3.6 r=0.9 all only=^Monstera_1$
+clear at 46.3 3.2 r=0.9 all only=^Banana_Bush_2$
 save Thornback Ridge

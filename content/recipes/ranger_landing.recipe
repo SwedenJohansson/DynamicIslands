@@ -380,4 +380,6 @@ place TP_Moontown_Barrel01 - at 10.11 69.59 h=2.697 sit yaw=270
 place UT_MarketCrateSmall01 - at 8.14 68.43 h=2.697 sit
 place TangaroaBucket - at 6.30 69.78 h=2.697 sit yaw=90
 # --- end of the furniture
+# (01-02: room for the smooth wall in the cave's corner)
+clear at -52.3 -7.0 r=0.9 all only=^SmallBoulder2$
 save Ranger Landing

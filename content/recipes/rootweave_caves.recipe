@@ -589,4 +589,6 @@ clear at -48.81 2.05 r=1.5 all only=^BigBoulder2_Low
 clear at -45.95 12.39 r=1.5 all only=^BigBoulder1_Low
 clear at -46.49 -24.74 r=1.5 all only=^BigBoulder2_Low
 clear at -45.79 -12.22 r=1.5 all only=^BigBoulder2_Low
+# (01-02: room for the smooth wall in the cave's corner)
+clear at 4.3 41.2 r=0.9 all only=^Monstera_1$
 save Rootweave Caves

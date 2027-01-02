@@ -566,7 +566,8 @@ quest reward=TitaniumOre*2;Battery*2
 
 # (lib 3.5.1 minor fixes 11-23: the second den still seen through from beside its mouth - 1 look from -72.3 32.2, 4.5 m
 #     up, east into the rock's back 18 m on - a big boulder on that very spot, as at Shelter Atoll's mouth, RF2)
-place SmallBoulder3 - at -72.1 32.3 ground y=-0.3 sit scale=1.7 yaw=60
+# (01-02: room for the smooth wall in the cave's corner)
+place SmallBoulder3 - at -69.8 33.3 ground y=-0.3 sit scale=1.7 yaw=60
 # --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
 # derelict
 place Placeable_Table_Square_Small - at -49.63 -61.63 h=-4.903 sit yaw=86.4

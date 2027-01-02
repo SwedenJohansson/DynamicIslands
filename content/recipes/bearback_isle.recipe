@@ -46,4 +46,6 @@ note hoardchest Hoard in the bear's cave | A sea chest dragged in here long ago 
 loot hoardchest MetalIngot*2;Bolt*3;Hinge*2;Rope*3;CopperIngot*1
 prop hoardchest loot.refill=0
 
+# (01-02: room for the smooth wall in the cave's corner)
+clear at -9.2 19.1 r=0.9 all only=^Bush2$
 save Bearback Isle

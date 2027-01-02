@@ -115,4 +115,6 @@ note smugglerschest Smugglers' chest | Hidden where the harbour master would nev
 loot smugglerschest MetalIngot*2;CopperIngot*2;TradeToken*2;Hinge*2
 prop smugglerschest loot.refill=0
 
+# (01-02: room for the smooth wall in the cave's corner)
+clear at -22.4 34.4 r=0.9 all only=^Bush2$
 save Longpier Haven

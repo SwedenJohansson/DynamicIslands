@@ -380,4 +380,6 @@ place Placeable_Lantern_Metal - at -13.26 -4.57 h=7.483 sit yaw=299.5
 place Placeable_Chair_Stool - at -15.59 -6.47 h=6.597 sit yaw=83.5
 place Placeable_FirewoodRack - at -15.10 -5.18 h=6.597 sit yaw=102.8
 # --- end of the furniture
+# (01-02: room for the smooth wall in the cave's corner)
+clear at 79.4 -14.7 r=0.9 all only=^Bush2$
 save The Heart of Green
