@@ -28,12 +28,13 @@ public class Loft : Prim {
 /// <summary>A fin's flesh: an outline in x and y, as thick as half at most, thinning in a curve over the last stretch (soft) to its edge; Bow: bent along x.</summary>
 public class Fin : Prim { readonly Vector2[] v; readonly V c; readonly float h, soft, bow; readonly Q turn; /// <summary>Where it is narrower than soft its middle is a ridge: looked at over this far round, it is rounded off.</summary>
   public float Even; /// <summary>From so far out to so far (along x) it gets flatter, down to this share.</summary>
-  public float OutFrom, OutTo, OutShare = 1;
+  public float OutFrom, OutTo, OutShare = 1; /// <summary>0: full right behind its edge; 1: thins out evenly to a keen edge.</summary>
+  public float Keen;
   public Fin(V c, Q q, Vector2[] outline, float half, float soft, float bow) { this.c = c; v = outline; h = half; this.soft = soft; this.bow = bow; turn = q; Inv = Q.Inverse(q); V lo = new V(99), hi = new V(-99); foreach (var a in outline) foreach (float z in new[] { -half, half }) { V w = M.Rot(q, new V(a.X, a.Y, z - bow * a.X * a.X)); lo = V.Min(lo, w); hi = V.Max(hi, w); } C = c + (lo + hi) / 2; Ext = (hi - lo) / 2; R = Ext.Value.Length() + .02f; }
   public override float D(V p) {
     p = M.Rot(Inv, p - c); p.Z += bow * p.X * p.X; float d = Poly.D(v, p.X, p.Y), w = OutTo > 0 ? M.Smooth(OutFrom, OutTo, MathF.Abs(p.X)) : 0, q = -d;
     if (w > 0 && Even > 0 && d < .05f) { float sum = 0; for (int i = 0; i < 12; i++) { float a = i * 2.3999f, r = Even * MathF.Sqrt((i + .5f) / 12); sum += MathF.Max(0, -Poly.D(v, p.X + r * MathF.Cos(a), p.Y + r * MathF.Sin(a))); } q = M.Lerp(q, sum / 12, M.Clamp01(w * 4)); }
-    float t = M.Clamp01(q / soft), hh = h * M.Lerp(1, OutShare, w) * (.07f + .93f * MathF.Sqrt(M.Clamp01(1 - (1 - t) * (1 - t)))), z = MathF.Abs(p.Z) - hh, ox = MathF.Max(d, 0), oz = MathF.Max(z, 0);
+    float t = M.Clamp01(q / soft), full = M.Clamp01(1 - (1 - t) * (1 - t)), part = M.Lerp(MathF.Sqrt(full), full, Keen); if (w > 0 && Even > 0) { float u = M.Clamp01(-d / (Even * .9f)); part *= M.Lerp(1, MathF.Sqrt(1 - (1 - u) * (1 - u)), M.Clamp01(w * 4)); } float hh = h * M.Lerp(1, OutShare, w) * (.07f + .93f * part), z = MathF.Abs(p.Z) - hh, ox = MathF.Max(d, 0), oz = MathF.Max(z, 0);
     return (d > 0 ? MathF.Sqrt(ox * ox + oz * oz) : MathF.Max(d * .5f, z)) * .72f;
   } }
 
@@ -55,6 +56,8 @@ public static partial class Models {
   /// <summary>An eye in its socket: a ball that looks out along dir, its iris with fine rays, a round or a slit pupil.</summary>
   static void Eye(Part p, V at, V dir, float r, int iris, int ring, float pupil, Paint socket, float slit = 1, float glow = .08f) { dir = V.Normalize(dir); Q look = Look(dir, V.UnitY), back = Q.Inverse(look); p.With(socket).Blend(r * .25f); p.Add(new Ell(at + dir * r * .62f, v(r * 1.06f, r * 1.02f, r * .55f), look), true);
     p.With(new Paint(iris, ring, .97f, .15f, 18) { Glow = glow, GlowAt = (q, n) => .5f, Pattern = (q, n, c) => { V o = Rot(back, q - at); float d = MathF.Sqrt(o.X * o.X + o.Y * o.Y) / r, a = MathF.Atan2(o.Y, o.X), u = MathF.Sqrt(o.X * o.X * slit * slit + o.Y * o.Y) / r; c = M.Lerp(c, Hex(iris) * .45f, .6f * Smooth(.2f, 1, MathF.Sin(a * 36 + 5 * Noise(q * 30 / r * .1f))) * Smooth(.4f, .8f, d)); c = M.Lerp(c, Hex(0x0a0a0c), Smooth(.70f, .86f, d)); return M.Lerp(c, Hex(0x030305), Smooth(pupil + .05f, pupil - .05f, u)); } }).Blend(.002f).Ball(at, r * .96f); }
+  /// <summary>Towards its tail the skin takes the look of the fin it runs into, so the body does not end as a stub on it.</summary>
+  static void IntoFin(Paint skin, Paint fin, float from, float to) { var own = skin.Pattern; skin.Pattern = (p, n, c) => { float k = Smooth(from, to, p.Z + .05f * Noise(p * 7)); c = own(p, n, c); return k <= 0 ? c : M.Lerp(c, fin.Pattern(p, n, c), k); }; }
   /// <summary>A tooth: a bent cone from its root.</summary>
   static void Tooth(Part p, V at, V tip, float r, V bend = default) => p.Pipe(new[] { at, V.Lerp(at, tip, .5f) + bend, tip }, new[] { r, r * .68f, r * .10f }, 3);
   /// <summary>Scratches and old bites: thin pale lines, each in a cell of its own.</summary>

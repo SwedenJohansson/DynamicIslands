@@ -40,7 +40,7 @@ namespace DynamicIslands.Editor
 
 		Network_Player swims; Vector3 swim, swamAt;
 		/// <summary>Some attacks go now and then where a swimmer is heading, not where they are: so many seconds on. Who turns another way is missed.</summary>
-		Vector3 Lead(int blow) { return LeadFor(act.Locks + 0.08f, blow > 0 ? 1f : 0.5f); }
+		Vector3 Lead(int blow) { return blow > 0 ? LeadFor(act.Locks + 0.08f) : Vector3.zero; } // (the first blow goes where they are: who gets away in time is never caught by it - the dodge test had 2 of 5 hit, 2027-01-02)
 		Vector3 LeadFor(float s, float share = 1f) { return act.Deep.Lead > 0f && UnityEngine.Random.value < act.Deep.Lead * share ? Vector3.ClampMagnitude(swim * s, 3.5f) : Vector3.zero; }
 
 		/// <summary>The hard ones with less than half their health: shorter rests, a little quicker in the water; the very hard ones have one more attack then.</summary>
@@ -330,14 +330,14 @@ namespace DynamicIslands.Editor
 					nextFan = Time.time + 0.16f; float best = -1f, here = Bed(at);
 					for (int i = 0; i < Ways.Length; i++)
 					{
-						Vector3 w = Quaternion.AngleAxis(Ways[i] * side, Vector3.up) * d.normalized; float a = Bed(at + w * 1.2f) - here, b = Bed(at + w * 2.4f) - here, free = DeepEnough(at + w * 2.4f) ? 1f : 0.2f; if (Mathf.Abs(a) > 1.1f) free = Mathf.Min(free, 0.15f); else if (Mathf.Abs(b) > 1.9f) free = Mathf.Min(free, 0.5f);
+						Vector3 w = Quaternion.AngleAxis(Ways[i] * side, Vector3.up) * d.normalized; float a = Bed(at + w * 1.2f) - here, b = Bed(at + w * 2.4f) - here, free = DeepEnough(at + w * 2.4f) && here + b > -69f ? 1f : 0.2f; if (Mathf.Abs(a) > 1.1f) free = Mathf.Min(free, 0.15f); else if (Mathf.Abs(b) > 1.9f) free = Mathf.Min(free, 0.5f);
 						RaycastHit h; if (Physics.SphereCast(at + Vector3.up * 1.3f * Reach, 0.5f * Reach, w, out h, 2.2f * Reach, solid, QueryTriggerInteraction.Ignore) && !Mine(h.collider) && h.normal.y < 0.6f) free = Mathf.Min(free, 0.3f);
 						free -= Mathf.Abs(Ways[i]) / 900f; if (free > best) { best = free; heading = w; } if (free > 0.8f) break;
 					}
 				}
 				want = heading * speed * Mathf.Clamp01(d.magnitude / 1.2f);
 			}
-			velocity = Vector3.Lerp(velocity, want, 1f - Mathf.Exp(-dt * 4f)); velocity.y = 0f; Vector3 next = at + velocity * dt; if (!DeepEnough(next) && DeepEnough(at)) next = at; next.y = Mathf.MoveTowards(at.y, Bed(next), dt * 3.5f); body.transform.position = next;
+			velocity = Vector3.Lerp(velocity, want, 1f - Mathf.Exp(-dt * 4f)); velocity.y = 0f; Vector3 next = at + velocity * dt; if (!DeepEnough(next) && DeepEnough(at) || Bed(next) < -69f && Bed(at) > -69f) next = at; next.y = Mathf.MoveTowards(at.y, Bed(next), dt * 3.5f); body.transform.position = next;
 			Face(face.sqrMagnitude > 0.01f ? face : velocity.magnitude > 0.2f ? velocity : Vector3.zero, dt);
 		}
 
@@ -352,7 +352,8 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>Up through the water after somebody over it; then it sinks back on its feet.</summary>
-		void Leap(Vector3 step) { Vector3 at = At, next = at + step; float floor = Bed(next); if (next.y < floor) next.y = floor; if (next.y > -1.2f - kind.Mid * Reach) next.y = Mathf.Max(at.y, -1.2f - kind.Mid * Reach); if (!DeepEnough(next)) { next.x = at.x; next.z = at.z; } RaycastHit h; Vector3 d = next - at; float far = d.magnitude; if (far > 0.001f && Physics.SphereCast(at + Vector3.up * 1.2f * Reach, 0.5f * Reach, d / far, out h, far + 0.1f, solid, QueryTriggerInteraction.Ignore) && !Mine(h.collider) && Vector3.Dot(h.normal, d) < 0f && h.distance > 0f) next = at; body.transform.position = next; fallSpeed = 0f; }
+		void Leap(Vector3 step) { Vector3 at = At, next = at + step; float floor = Bed(next); if (next.y < floor) next.y = floor; if (next.y > -1.2f - kind.Mid * Reach) next.y = Mathf.Max(at.y, -1.2f - kind.Mid * Reach); if (!DeepEnough(next) || Bed(next) < -69f) { next.x = at.x; next.z = at.z; } // (and never over the edge of the sea floor)
+			RaycastHit h; Vector3 d = next - at; float far = d.magnitude; if (far > 0.001f && Physics.SphereCast(at + Vector3.up * 1.2f * Reach, 0.5f * Reach, d / far, out h, far + 0.1f, solid, QueryTriggerInteraction.Ignore) && !Mine(h.collider) && Vector3.Dot(h.normal, d) < 0f && h.distance > 0f) next = at; body.transform.position = next; fallSpeed = 0f; }
 		void CrabFalls(float dt)
 		{
 			if (Now == Doing.Attacks && act != null && act.Reach == MonsterReach.Dash) { float t = (Time.time - began) * body.Slow; if (t >= act.GoFrom && t <= act.GoTo) return; }

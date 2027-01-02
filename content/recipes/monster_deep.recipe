@@ -1,19 +1,19 @@
-# Test island (not library content): the ten big sea monsters round a small island, over a sea floor 20 m down, far enough apart that only one minds the player.
+# Test island (not library content): the ten big sea monsters round a small island, over a sea floor 20 m down, far enough apart that only one minds the player, all of them well inside its edge (farther out there is no floor at all: the crab fell).
 # Its tests: CIDeepMonsters (DevTestsDeepMonsters.cs).
 new
 gen Seed=77 Radius=40 Height=7 Shape=0 Style=0 SeaFloor=1 Shelf=0.3
 gen Trees=0.12 Bushes=0.3 Rocks=0.05 BeachThings=0 Harvest=0 Hostiles=0 Friendly=0 SeaLife=0 Loot=0
 gen Water=0 SeaRocks=0 SeaFinds=0 Sunken=0
 generate
-place Creature_ColossalSquid ColossalSquid at 0 150 h=-9 yaw=180
-place Creature_Hammerhead Hammerhead at 88 121 h=-8 yaw=216
-place Creature_ThunderRay ThunderRay at 143 46 h=-8 yaw=252
-place Creature_WhorlShark WhorlShark at 143 -46 h=-8 yaw=288
-place Creature_Sawfish Sawfish at 88 -121 h=-8 yaw=324
-place Creature_Mosasaur Mosasaur at 0 -150 h=-9 yaw=0
-place Creature_Plesiosaur Plesiosaur at -88 -121 h=-9 yaw=36
-place Creature_DeepSpiderCrab DeepSpiderCrab at -143 -46 y=0.1 yaw=72
-place Creature_ArmouredFish ArmouredFish at -143 46 h=-8 yaw=108
-place Creature_GiantNautilus GiantNautilus at -88 121 h=-8 yaw=144
+place Creature_ColossalSquid ColossalSquid at 0 95 h=-9 yaw=180
+place Creature_Hammerhead Hammerhead at 76 95 h=-8 yaw=219
+place Creature_ThunderRay ThunderRay at 95 38 h=-8 yaw=248
+place Creature_WhorlShark WhorlShark at 95 -38 h=-8 yaw=292
+place Creature_Sawfish Sawfish at 76 -95 h=-8 yaw=321
+place Creature_Mosasaur Mosasaur at 0 -95 h=-9 yaw=0
+place Creature_Plesiosaur Plesiosaur at -76 -95 h=-9 yaw=39
+place Creature_DeepSpiderCrab DeepSpiderCrab at -95 -38 y=0.1 yaw=68
+place Creature_ArmouredFish ArmouredFish at -95 38 h=-8 yaw=112
+place Creature_GiantNautilus GiantNautilus at -76 95 h=-8 yaw=141
 info title=Monster Deep
 save Monster Deep

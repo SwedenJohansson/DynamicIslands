@@ -48,7 +48,7 @@ namespace DynamicIslands.Editor
 		static readonly float[] Strikes = { 1.10f, 1.85f, 2.60f };
 		public static readonly DeepBlow[] Forms =
 		{
-			new DeepBlow { Shape = DeepShape.Limbs, Away = DeepAway.Side, From = 3.3f, To = 5.3f, Locks = 0.36f, Lead = 0.6f, Aimed = true, Radius = 0.40f, For = 0.20f, Limbs = new[] { "head 0 .25 4.75", "head 0 .27 4.35", "n8 0 .26 3.9", "n7 0 .24 3.5" } },
+			new DeepBlow { Shape = DeepShape.Limbs, Away = DeepAway.Side, From = 3.3f, To = 5.3f, Locks = 0.36f, Lead = 0.75f, Aimed = true, Radius = 0.40f, For = 0.20f, Limbs = new[] { "head 0 .25 4.75", "head 0 .27 4.35", "n8 0 .26 3.9", "n7 0 .24 3.5" } },
 			new DeepBlow { Shape = DeepShape.Wave, Away = DeepAway.Side, Lead = 0.45f, From = 3f, To = 8.5f, Locks = 0.7f, Ahead = 11f, Speed = 7.5f, Radius = 1.3f },
 			new DeepBlow { Shape = DeepShape.Limbs, Away = DeepAway.Back, Round = true, From = 1.3f, To = 4f, Radius = 0.66f, For = 0.55f, Limbs = new[] { "qL 1.95 -.38 .05", "qL 1.45 -.33 .3", "wL 1.5 -.35 -1.3", "qR -1.95 -.38 .05", "qR -1.45 -.33 .3", "wR -1.5 -.35 -1.3", "t3 0 .06 -2.9", "t2 0 .05 -2.2" } }
 		};

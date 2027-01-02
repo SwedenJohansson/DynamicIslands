@@ -41,7 +41,10 @@ namespace DynamicIslands
 		static IEnumerator MonsterStatuesOn(IEnumerable<string> names)
 		{
 			yield return WaitForEditor(false); monsterWrong.Clear(); float began = Time.realtimeSinceStartup;
-			GameObject placed = GameObject.Find("PlacedObjects"); if (placed == null) { Fail("monster statues: no island open in the editor"); yield break; }
+			GameObject placed = GameObject.Find("PlacedObjects"); string[] want = names.ToArray(); Func<bool> here = () => placed != null && placed.GetComponentsInChildren<MonsterStatue>().Any(x => want.Contains(x.Monster));
+			// (another island open: the sea monsters' own one, if this Raft has it)
+			if (!here() && want.Any(x => MonsterKindsDeep.All.Any(k => k.Name == x)) && System.IO.File.Exists(IslandSpawner.PathFor("Monster Deep"))) { DynamicIslands.LoadIsland("Monster Deep"); for (float w = 0f; w < 90f && !here(); w += Time.unscaledDeltaTime) { yield return null; placed = GameObject.Find("PlacedObjects"); } yield return new WaitForSecondsRealtime(3f); }
+			if (placed == null) { Fail("monster statues: no island open in the editor"); yield break; }
 			foreach (string k in names)
 			{
 				MonsterStatue s = placed.GetComponentsInChildren<MonsterStatue>().FirstOrDefault(x => x.Monster == k); if (s == null) { MonsterCheck(false, k + ": not on the island"); continue; }
