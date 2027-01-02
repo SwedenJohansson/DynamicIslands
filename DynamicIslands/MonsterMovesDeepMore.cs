@@ -9,7 +9,7 @@ namespace DynamicIslands.Editor
 		{
 			new DeepBlow { Shape = DeepShape.Dash, Away = DeepAway.Side, From = 6.5f, To = 12f, Locks = 0.35f, GoFrom = 1.2f, GoTo = 2.2f, GoSpeed = 13f, Radius = 0.60f, Limbs = new[] { "head 0 -.05 3.1", "head 0 -.05 2.6" } },
 			new DeepBlow { Shape = DeepShape.Limbs, Away = DeepAway.Back, From = 2.8f, To = 4.9f, Radius = 0.55f, For = 0.26f, Limbs = new[] { "head 0 -.05 3.25", "head 0 -.05 2.7", "head 0 0 2.1" } },
-			new DeepBlow { Shape = DeepShape.Limbs, Away = DeepAway.Up, From = 2.4f, To = 5.4f, Locks = 0.9f, Radius = 0.62f, For = 0.42f, Limbs = new[] { "fin 0 0 -5.2", "fin 0 0 -4.6", "s5 0 0 -4.0", "s4 0 0 -3.4", "s3 0 0 -2.7", "s2 0 0 -2.0" } },
+			new DeepBlow { Shape = DeepShape.Limbs, Away = DeepAway.Up, Round = true, From = 2.4f, To = 5.4f, Locks = 0.9f, Radius = 0.62f, For = 0.42f, Limbs = new[] { "fin 0 0 -5.2", "fin 0 0 -4.6", "s5 0 0 -4.0", "s4 0 0 -3.4", "s3 0 0 -2.7", "s2 0 0 -2.0" } },
 			new DeepBlow { Shape = DeepShape.Limbs, Away = DeepAway.Side, Rage = true, From = 3.4f, To = 8.5f, Locks = 0.85f, GoFrom = 1.2f, GoTo = 2.9f, GoSpeed = 5f, Radius = 0.58f, For = 0.56f, Limbs = new[] { "head 0 -.05 3.25", "head 0 -.05 2.7", "head 0 0 2.1" } }
 		};
 		readonly int neck, head, jaw, pL, pR, qL, qR, vL, vR, wL, wR; readonly int[] back;
@@ -50,7 +50,7 @@ namespace DynamicIslands.Editor
 		{
 			new DeepBlow { Shape = DeepShape.Limbs, Away = DeepAway.Side, From = 3.3f, To = 5.6f, Locks = 0.36f, Aimed = true, Radius = 0.36f, For = 0.20f, Limbs = new[] { "head 0 .25 4.75", "head 0 .27 4.35", "n8 0 .26 3.9", "n7 0 .24 3.5" } },
 			new DeepBlow { Shape = DeepShape.Wave, Away = DeepAway.Side, From = 3f, To = 8.5f, Locks = 0.7f, Ahead = 11f, Speed = 7.5f, Radius = 1.3f },
-			new DeepBlow { Shape = DeepShape.Limbs, Away = DeepAway.Back, From = 1.3f, To = 3.2f, Radius = 0.50f, For = 0.55f, Limbs = new[] { "qL 1.95 -.38 .05", "qL 1.45 -.33 .3", "wL 1.5 -.35 -1.3", "qR -1.95 -.38 .05", "qR -1.45 -.33 .3", "wR -1.5 -.35 -1.3", "t3 0 .06 -2.9", "t2 0 .05 -2.2" } }
+			new DeepBlow { Shape = DeepShape.Limbs, Away = DeepAway.Back, Round = true, From = 1.3f, To = 3.2f, Radius = 0.50f, For = 0.55f, Limbs = new[] { "qL 1.95 -.38 .05", "qL 1.45 -.33 .3", "wL 1.5 -.35 -1.3", "qR -1.95 -.38 .05", "qR -1.45 -.33 .3", "wR -1.5 -.35 -1.3", "t3 0 .06 -2.9", "t2 0 .05 -2.2" } }
 		};
 		readonly int head, jaw; readonly int[] neck; readonly int[,] wing = new int[4, 2]; readonly int[] tail; float beat, y1, p1; 
 		public PlesiosaurMoves(MonsterShape s) : base(s, Forms, new[]

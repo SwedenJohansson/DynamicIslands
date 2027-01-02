@@ -130,6 +130,7 @@ namespace DynamicIslands.Editor
 			{
 				Network_Player p = Target; if (act.Boss) { List<Network_Player> all = Players.All.Where(x => Valid(x) && Inside(x.FeetPosition, 1f)).ToList(); if (all.Count > 0) p = all[aims % all.Count]; }
 				Vector3 to = p != null ? p.FeetPosition : At + dash * 3f;
+				if (kind.Deep != null) to += Lead(aims);
 				if (act.Boss && aims % 2 == 1) { float a = UnityEngine.Random.value * 360f, r = UnityEngine.Random.Range(1.3f, 2.6f); Vector3 dir = Quaternion.Euler(0f, a, 0f) * Vector3.forward; to += dir * Mathf.Max(0f, Free(to + Vector3.up * 1.1f, dir, r + 0.4f) - 0.4f); }
 				aims++; MonsterNet.SendAim(body, to);
 			}

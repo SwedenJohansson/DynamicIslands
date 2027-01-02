@@ -9,7 +9,7 @@ namespace DynamicIslands.Editor
 		{
 			new DeepBlow { Shape = DeepShape.Dash, Away = DeepAway.Side, From = 4.6f, To = 9.5f, Locks = 0.4f, GoFrom = 1.75f, GoTo = 2.75f, GoSpeed = 11.5f, Under = 3.6f, Radius = 0.60f, Limbs = new[] { "jaw 0 -.2 1.95", "head 0 .05 2.1", "head 0 0 1.5" } },
 			new DeepBlow { Shape = DeepShape.Limbs, Away = DeepAway.Back, From = 1.4f, To = 3.3f, Radius = 0.50f, For = 0.3f, Limbs = new[] { "jaw 0 -.15 1.85", "head 0 0 2.15", "head 0 0 1.5" } },
-			new DeepBlow { Shape = DeepShape.Limbs, Away = DeepAway.Back, From = 1.5f, To = 3.3f, Locks = 0.5f, Radius = 0.54f, For = 0.34f, Limbs = new[] { "fin 0 .3 -3.1", "fin 0 0 -2.6", "s3 0 0 -2.1", "s2 0 0 -1.5" } }
+			new DeepBlow { Shape = DeepShape.Limbs, Away = DeepAway.Back, Round = true, From = 1.5f, To = 3.3f, Locks = 0.5f, Radius = 0.54f, For = 0.34f, Limbs = new[] { "fin 0 .3 -3.1", "fin 0 0 -2.6", "s3 0 0 -2.1", "s2 0 0 -1.5" } }
 		};
 		readonly int head, jaw, whorl, pL, pR, vL, vR; readonly int[] back; float saw;
 		public WhorlSharkMoves(MonsterShape s) : base(s, Forms, new[]

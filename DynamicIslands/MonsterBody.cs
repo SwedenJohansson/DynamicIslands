@@ -23,7 +23,8 @@ namespace DynamicIslands.Editor
 		public SkinnedMeshRenderer Skin { get; private set; }
 		/// <summary>The sea giants: until when a blow counts in full (while it strikes and just after); at other times it only grazes.</summary>
 		public float OpenUntil; /// <summary>How many blows it has had since its last attack began.</summary>
-		internal int Opened; /// <summary>How much quicker its attacks go than they were made: the big sea monsters, by tier, more below half their health. Kept from one attack's beginning to the next.</summary>
+		internal int Opened; /// <summary>When the last blow that counted in full fell (on the hitting player's machine).</summary>
+		internal float FullAt = -99f; /// <summary>How much quicker its attacks go than they were made: the big sea monsters, by tier, more below half their health. Kept from one attack's beginning to the next.</summary>
 		internal float Quick = 1f;
 		public int Act = -1; public float ActStart; public Vector3 ActTarget;
 		public bool Awake = true, Frozen;

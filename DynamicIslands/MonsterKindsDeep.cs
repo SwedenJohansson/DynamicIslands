@@ -106,7 +106,7 @@ namespace DynamicIslands.Editor
 			new MonsterKind
 			{
 				Name = "Plesiosaur", Label = "Plesiosaur", Water = true, Deep = new DeepSea { Tier = 2, Water = 8f, Nose = 3.4f, Tail = 3f, Ring = 8f },
-				Hint = "draws its long neck back into a bend and strikes out three times, each time where you are then: never stop moving. With its four flippers it beats up a wall of water that carries you away. Who comes under its flippers is whirled off: keep a little way off its flanks",
+				Hint = "draws its long neck back into a bend and strikes out three times, often where you are heading: turn another way between the blows, and never stop moving. With its four flippers it beats up a wall of water that carries you away. Who comes under its flippers is whirled off: keep a little way off its flanks",
 				Length = 8f, Height = 1.1f, Radius = 0.6f, High = 0.7f, Low = 0.65f, Health = 440f, Walk = 1.9f, Run = 4.6f, Turn = 105f, Sight = 21f, Leash = 36f,
 				Attacks = Blows("Plesiosaur", N(28f, 4f, 2f, 3f), N(30f, 7f, 1f, 11f), N(32f, 4f, 1.2f, 7f)), Loot = new MonsterLoot[0],
 				Sounds = S("idle", "wildlife/whale/whale_idle|0.35|1.9", "notice", "wildlife/whale/whale_call|0.7|2.0", "hurt", "wildlife/whale/whale_call|0.7|2.0+wildlife/anglerfish/af_stabbed|0.7|0.7", "die", "wildlife/whale/whale_call|1|1.5", "act0", "wildlife/anglerfish/af_bite|0.8|0.7", "hit0", "char/throw|0.9|0.8+wildlife/anglerfish/af_bite|0.6|0.9", "land0", "wildlife/anglerfish/af_stabbed|0.8|0.8", "act1", "wildlife/whale/whale_spray|0.7|0.6", "hit1", "wildlife/shark/shark_splash|1|0.5", "act2", "wildlife/whale/whale_idle|0.7|2.2", "hit2", "wildlife/shark/shark_splash|0.9|0.7", "land2", "wildlife/shark/shark_bite_player|0.6|0.8")

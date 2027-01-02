@@ -16,7 +16,8 @@ namespace DynamicIslands.Editor
 	{
 		public DeepShape Shape; public DeepAway Away;
 		/// <summary>From how far to how far off (its middle to the player's) it may begin; how long before the hit it stops turning to the player.</summary>
-		public float From, To, Locks = 0.35f;
+		public float From, To, Locks = 0.35f; /// <summary>It hits beside and behind it too: nobody is safe at its back.</summary>
+		public bool Round;
 		/// <summary>It moves from - to (seconds) this fast (less than nothing: backwards).</summary>
 		public float GoFrom, GoTo, GoSpeed;
 		/// <summary>How wide each limb (or the ring, the wave, the grip) is, how far ahead or how far out it goes, how fast it runs, and how long after its moment it still hits.</summary>

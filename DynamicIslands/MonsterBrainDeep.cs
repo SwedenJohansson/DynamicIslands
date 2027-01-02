@@ -25,6 +25,7 @@ namespace DynamicIslands.Editor
 		void DeepState(float dt)
 		{
 			if (seed < 0f) { seed = UnityEngine.Random.value * 50f; lastChance = Time.time; heading = Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward; }
+			if (Target != swims || dt <= 0f) { swims = Target; swim = Vector3.zero; } else if (Target != null) { Vector3 v = (Target.FeetPosition - swamAt) / dt; if (v.magnitude < 12f) swim = Vector3.Lerp(swim, v, 1f - Mathf.Exp(-dt * 8f)); } if (Target != null) swamAt = Target.FeetPosition;
 			DeepHeal();
 			switch (Now)
 			{
@@ -37,6 +38,10 @@ namespace DynamicIslands.Editor
 			if (Sea.Crawls) CrabFalls(dt);
 		}
 
+		Network_Player swims; Vector3 swim, swamAt;
+		/// <summary>The hard ones' second and third blow in one attack: often where a swimmer is heading, not where they are.</summary>
+		Vector3 Lead(int blow) { return blow > 0 && Sea.Tier >= 2 && UnityEngine.Random.value < 0.45f ? Vector3.ClampMagnitude(swim * (act.Locks + 0.08f), 2f) : Vector3.zero; }
+
 		/// <summary>The hard ones with less than half their health: shorter rests, a little quicker in the water; the very hard ones have one more attack then.</summary>
 		internal bool Raging { get { return Sea.Tier >= 2 && body.LowHealth; } }
 
@@ -47,6 +52,8 @@ namespace DynamicIslands.Editor
 		{
 			if (Now == Doing.Follows || Now == Doing.Attacks) { lastFight = Time.time; if (Time.time > hideUntil) return; }
 			if (Time.time < nextHeal) return;
+			// (somebody in deep water near it still fights it: no wound closes, even when it swims off for a moment)
+			if (Time.time < lastHurt + 12f) foreach (Network_Player p in Players.All) if (Valid(p) && p.FeetPosition.y < -0.5f && Dist(p) < 22f && DeepEnough(p.FeetPosition, 0.7f)) return;
 			nextHeal = Time.time + 1f; Stat_Health h = body.Ai.networkEntity != null ? body.Ai.networkEntity.stat_health : null;
 			if (h == null || h.Value >= h.Max - 0.01f || h.Value <= 0f || Time.time > hideUntil && (Time.time < lastHurt + 6f || Time.time < lastFight + 4f)) return;
 			float was = h.Value; h.Value = Mathf.Min(h.Max, h.Value + h.Max / 12f); Healed += h.Value - was; MonsterNet.Tell(body);
@@ -55,7 +62,7 @@ namespace DynamicIslands.Editor
 		/// <summary>Hit: by somebody it can't get at (on the raft, on a beach, in water too shallow for it) it is off to its place.</summary>
 		void DeepHurt()
 		{
-			lastHurt = Time.time; if (!begun || Tame) return; stabs++;
+			lastHurt = Time.time; if (!begun || Tame) return; stabs++; if (Sea.Tier >= 2 && UnityEngine.Random.value < (Sea.Tier >= 3 ? 0.4f : 0.3f)) struck = false; // (now and then it turns on them at once instead of darting off)
 			bool any = false; foreach (Network_Player p in Players.All) if (Valid(p) && Dist(p) < 45f && Flat(p.FeetPosition - Home).magnitude < kind.Leash + 6f && Reachable(p.FeetPosition)) any = true;
 			if (any && (Now != Doing.Follows || Time.time - lastChance < 9f)) return;
 			if (Now == Doing.Attacks) return;
@@ -170,12 +177,13 @@ namespace DynamicIslands.Editor
 		#region After a player
 
 		/// <summary>Chooses what it will do next, whatever the distance is now: it swims to where that can be done.</summary>
-		MonsterAttack Plan(float dist)
+		MonsterAttack Plan(float dist, bool now = false, bool behind = false)
 		{
 			MonsterAttack pick = null; float sum = 0f;
 			foreach (MonsterAttack a in kind.Attacks)
 			{
 				if (a.Weight <= 0f || a.Boss && !boss && !Raging || OnlyAct >= 0 && a.Act != OnlyAct || Time.time < readyAt[a.Act]) continue;
+				if (now && (a.Reach == MonsterReach.None || dist < a.From * Reach || dist > a.To * 0.97f * Reach || behind && a.Reach != MonsterReach.Ring && !a.Deep.Round)) continue;
 				float w = a.Weight * (dist > a.From * Reach && dist < a.To * Reach ? 4f : 1f); sum += w; if (UnityEngine.Random.value * sum <= w) pick = a;
 			}
 			return pick;
@@ -184,8 +192,8 @@ namespace DynamicIslands.Editor
 		/// <summary>Stabbed while it could strike itself: it does.</summary>
 		bool StrikesBack(float dist, Vector3 flat)
 		{
-			if (Time.time < nextAttack || Time.time < wakeUntil || Vector3.Angle(Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward, flat) > 60f || !DeepEnough(At, 0.8f)) return false;
-			MonsterAttack a = Plan(dist); if (a == null || a.Reach == MonsterReach.None || dist < a.From * Reach || dist > a.To * 0.97f * Reach || Sea.Crawls && !CrabReaches(a, Target.FeetPosition + Vector3.up * 0.9f - body.Middle)) return false;
+			if (Time.time < nextAttack || Time.time < wakeUntil || !DeepEnough(At, 0.8f)) return false;
+			MonsterAttack a = Plan(dist, true, Vector3.Angle(Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward, flat) > 60f); if (a == null || Sea.Crawls && !CrabReaches(a, Target.FeetPosition + Vector3.up * 0.9f - body.Middle)) return false;
 			stabs = 0; crowded = 0f; plan = null; lastChance = Time.time; Launch(a); return true;
 		}
 

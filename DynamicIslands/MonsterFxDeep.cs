@@ -93,6 +93,8 @@ namespace DynamicIslands.Editor
 			s.Warned = Time.time; MonsterSounds.Play(b.Kind, "idle", me.transform.position + Vector3.ClampMagnitude(d, 9f), 1f); Warnings++;
 			IslandInfo.ShowMessage(b.Kind.Deep.Tier > 2 ? "Something huge hunts in this water. Are you ready for it? It doesn't follow far." : "Something big hunts in this water. It doesn't follow far.");
 		}
+		/// <summary>Tests: how long ago one of it was warned of, and what stands in the way of it.</summary>
+		internal static float WarnedAgo(MonsterBody b) { return Time.time - Of(b).Warned; }
 		/// <summary>Tests: how often somebody was warned.</summary>
 		internal static int Warnings;
 
@@ -112,12 +114,14 @@ namespace DynamicIslands.Editor
 		internal static readonly float[] Graze = { 1f, 0.25f, 0.2f, 0.15f }; static float grazed = -99f;
 		/// <summary>The second blow in one opening: it is on its guard again, and from the third on a blow only grazes it.</summary>
 		internal static readonly float[] Second = { 1f, 0.4f, 0.3f, 0.15f };
+		/// <summary>Seconds it is on its guard after a full blow: so long none counts in full, even in an opening; twice as long and one does without an opening too (nobody has to chase it in vain).</summary>
+		internal static readonly float[] Guard = { 0f, 1.5f, 2.3f, 2.8f };
 		internal static float Takes(MonsterBody b, float damage, Vector3 at)
 		{
 			DeepSea d = b.Kind.Deep; var m = b.Moves as DeepMoves; Network_Player me = MonsterFx.MyPlayer; bool wet = me != null && me.PersonController != null && !me.PersonController.HasRaftAsParent && me.PersonController.controllerType == ControllerType.Water;
 			if (!wet) damage *= 0.25f; if (m != null && m.Shut) return damage * d.Shut;
 			string tip = null;
-			if (wet) { bool open = Time.time <= b.OpenUntil; if (open) b.Opened++; if (!open || b.Opened > 2) { damage *= Graze[d.Tier]; if (!open) tip = "That only grazed it. Strike when it attacks, or right after."; } else if (b.Opened == 2) damage *= Second[d.Tier]; }
+			if (wet) { bool open = Time.time <= b.OpenUntil; if (open) b.Opened++; float since = Time.time - b.FullAt; if (since > Guard[d.Tier] * 2f || open && b.Opened == 1 && since > Guard[d.Tier]) b.FullAt = Time.time; else if (!open || b.Opened > 2) { damage *= Graze[d.Tier]; if (!open) tip = "That only grazed it: it is on its guard. Wait for its next attack and strike then."; } else damage *= Second[d.Tier]; }
 			if (d.Front == 1f && d.Back == 1f) { Tip(tip); return damage; }
 			Vector3 o = Quaternion.Inverse(b.Holder.rotation) * (at - b.Middle) / Mathf.Max(0.1f, b.Scale); if (o.magnitude > b.Kind.Length && me != null) o = Quaternion.Inverse(b.Holder.rotation) * (me.transform.position - b.Middle);
 			bool front = o.z > 0.15f; if (front && d.Front < 1f && tip == null) tip = b.Kind.Name == "ColossalSquid" ? "Its arms took that blow. Strike it behind them." : "Its armour took that blow. Strike it behind the plates."; Tip(tip);

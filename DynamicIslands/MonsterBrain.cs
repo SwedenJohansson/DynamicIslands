@@ -69,7 +69,7 @@ namespace DynamicIslands.Editor
 			if (OnlyAct == 99 && (kind.Water || kind.Ghostly) && Now != Doing.Attacks) { Stop(); stuckSince = Time.time; if (Target == null) Target = Players.All.Where(p => p != null).OrderBy(p => Dist(p)).FirstOrDefault(); if (Target != null) Face(Target.FeetPosition - At, dt); return; }
 			if (kind.Stages > 1 && StageTurn()) return;
 			if (Now != Doing.Attacks) { Look(); if (Froze()) { Stop(); stuckAt = At; stuckSince = Time.time; farSince = -1f; return; } } // (standing still because it is looked at isn't being stuck)
-			if (kind.Deep != null) { DeepState(dt); return; }
+			if (kind.Deep != null) { if (body.Holder != null && body.Moves != null) DeepState(dt); return; } // (nobody is hunted by one whose body is still being read)
 			switch (Now)
 			{
 				case Doing.Sleeps: Stop(); break;
