@@ -202,6 +202,22 @@ namespace DynamicIslands.Editor
 			return false;
 		}
 
+		/// <summary>Whether a point of the lining is seen from before the den: nothing stands over it straight out, nor a little aside or under (two
+		/// of the four; not through the arch). The rock round the mouth is the hill's skin in one place and CaveMouthCover's in another.</summary>
+		static bool SeenOutside(Transform plug, Vector3 p, Vector3 at)
+		{
+			int open = 0;
+			foreach (Vector3 d in new[] { new Vector3(0f, 0f, 1f), new Vector3(0.2f, 0f, 1f), new Vector3(-0.2f, 0f, 1f), new Vector3(0f, -0.2f, 1f) })
+			{
+				bool way = false;
+				for (float z = 0f; z <= 4f && !way; z += 1f) way = CaveTool.WayInQ(p.x + d.x * z, p.y + d.y * z) < 1.2f;
+				if (way) continue;
+				Vector3 dir = plug.TransformDirection(d).normalized;
+				if (!Physics.Raycast(at + dir * 0.05f, dir, 60f, ~0, QueryTriggerInteraction.Ignore)) open++;
+			}
+			return open >= 2;
+		}
+
 		/// <summary>Tests: how many places of a den's lining, or of its wall's strip to the ceiling (CaveTool.PlugLid), stand more than 5 cm out of
 		/// the hill's skin (-1: it has neither, or no hill). worst: one of them, in the world.</summary>
 		public static int StandsOut(Transform den, out int looks, out Vector3 worst)
@@ -230,7 +246,7 @@ namespace DynamicIslands.Editor
 							if (CaveTool.WayInQ(p.x, p.y) < 1.15f || !seen.Add(p)) continue;
 							looks++;
 							Vector3 at = t.TransformPoint(p);
-							if (!OutOfHill(skin, plug, at) || !OutOfHill(skin, plug, at - (plug.forward + plug.up) * 0.05f)) continue;
+							if (!SeenOutside(plug, p, at) && (!OutOfHill(skin, plug, at) || !OutOfHill(skin, plug, at - (plug.forward + plug.up) * 0.05f))) continue;
 							outside++; worst = at;
 						}
 				}
@@ -271,26 +287,26 @@ namespace DynamicIslands.Editor
 				}
 			if (tris.Count == 0) return;
 			solid.AddRange(tris);
-			// (where it ends beside a part left open: back to the den's wall, no gap behind its edge - and no farther than the hill's skin where that
-			// comes first: over the arch the wall is cut away there, and this stood out of the hill as a spike, Beacon Saddle 2027-01-02)
+			// (where it ends beside a part left open: back to the den's wall, no gap behind its edge. Only where that wall stands, and the hill's skin
+			// isn't before it: over the arch the wall is cut away to fit the hill, and a face as far as its plane stood out of the hill as a spike -
+			// Beacon Saddle, Hightide Harbor 2027-01-02. Nothing there: from the room a dark step)
 			CaveMountain over = den.GetComponentInParent<CaveMountain>();
 			Collider skin = over != null && over.Skin != null ? over.Skin.GetComponent<Collider>() : null;
-			var shell = den.GetComponentsInChildren<Collider>(true).Where(c => c.enabled && !c.isTrigger).ToList();
+			Collider[] walls = plug.GetComponents<Collider>();
+			Transform mouth = plug.Find(CaveMouthCover.Name);
+			Collider[] covers = mouth != null ? mouth.GetComponents<Collider>() : new Collider[0];
 			float scale = Mathf.Max(0.1f, plug.lossyScale.x);
-			Terrain land = over != null ? (over.transform.parent ?? over.transform).GetComponentInChildren<Terrain>() : null;
 			int cut = 0;
 			Func<Vector2, float> end = p =>
 			{
-				float start = Plane(p.x, p.y), to = CaveTool.WallPlane + CaveTool.WallDepth(p.x, p.y) + 0.05f;
+				float start = Plane(p.x, p.y), to = CaveTool.WallPlane + CaveTool.WallDepth(p.x, p.y) + 0.3f, near = float.MaxValue;
 				RaycastHit h;
-				if (skin == null) return to;
-				Vector3 at0 = plug.TransformPoint(new Vector3(p.x, p.y, start)), dir = plug.TransformDirection(Vector3.forward).normalized;
-				if (OutOfHill(skin, plug, at0)) { cut++; return start; }
-				bool hillAhead = skin.Raycast(new Ray(at0, dir), out h, 40f * scale);
-				if (hillAhead && start + h.distance / scale - 0.05f < to) { cut++; return Mathf.Max(start, start + h.distance / scale - 0.05f); }
-				// (no wall and no hill out there at all, nor the ground over it: nothing to end at)
-				if (!hillAhead && !(land != null && land.transform.position.y + land.SampleHeight(at0) > at0.y) && !shell.Any(c => c.Raycast(new Ray(at0, dir), out h, 40f * scale))) { cut++; return start; }
-				return to;
+				var ray = new Ray(plug.TransformPoint(new Vector3(p.x, p.y, start)), plug.TransformDirection(Vector3.forward).normalized);
+				foreach (Collider c in walls) if (c.enabled && c.Raycast(ray, out h, 10f * scale)) near = Mathf.Min(near, start + h.distance / scale);
+				if (near > to || skin != null && (OutOfHill(skin, plug, ray.origin) || skin.Raycast(ray, out h, 10f * scale) && start + h.distance / scale < near)) return -1f;
+				// (nor the rock over the gaps by the mouth, CaveMouthCover: it lies close to the wall)
+				foreach (Collider c in covers) if (c.enabled && c.Raycast(ray, out h, 10f * scale) && start + h.distance / scale < near - 0.3f) return -1f;
+				return near;
 			};
 			bool backs = Physics.queriesHitBackfaces;
 			Physics.queriesHitBackfaces = true;
@@ -308,19 +324,21 @@ namespace DynamicIslands.Editor
 						for (int step = 0; step < 4; step++)
 						{
 							int n = verts.Count;
-							foreach (Vector2 p in new[] { Vector2.Lerp(a, b, step / 4f), Vector2.Lerp(a, b, (step + 1) / 4f) })
+							Vector2 pa = Vector2.Lerp(a, b, step / 4f), pb = Vector2.Lerp(a, b, (step + 1) / 4f);
+							float ea = end(pa), eb = end(pb);
+							if (ea < 0f || eb < 0f) { cut++; continue; }
+							foreach (Vector2 p in new[] { pa, pb })
 							{
-								verts.Add(new Vector3(p.x, p.y, Plane(p.x, p.y))); verts.Add(new Vector3(p.x, p.y, end(p)));
+								verts.Add(new Vector3(p.x, p.y, Plane(p.x, p.y))); verts.Add(new Vector3(p.x, p.y, p == pa ? ea : eb));
 								norms.Add(new Vector3(s, 0f, 0f)); norms.Add(new Vector3(s, 0f, 0f));
 							}
-							if (verts[n + 1].z - verts[n].z < 0.01f && verts[n + 3].z - verts[n + 2].z < 0.01f) continue;
 							int[] one = s > 0 ? new[] { n, n + 2, n + 1, n + 1, n + 2, n + 3 } : new[] { n, n + 1, n + 2, n + 1, n + 3, n + 2 };
 							tris.AddRange(one); solid.AddRange(one);
 						}
 					}
 			}
 			finally { Physics.queriesHitBackfaces = backs; }
-			if (cut > 0) Debug.Log("[CUSTOM ISLANDS] Den's corners " + den.name + ": " + cut + " place(s) of its side edge ended at the hill's skin");
+			if (cut > 0) Debug.Log("[CUSTOM ISLANDS] Den's corners " + den.name + ": " + cut + " piece(s) of its side edge left out, the den's wall isn't there");
 			NetTangents.TurnFronts(verts, norms, tris);
 			// (drawn from both sides; met from the room's side)
 			int ahead = verts.Count, faces = tris.Count;

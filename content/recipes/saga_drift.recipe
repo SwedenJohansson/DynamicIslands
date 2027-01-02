@@ -236,6 +236,25 @@ brush flatten at 59.08 -22.30 r=2.0 s=20 frames=160 h=5.62
 brush flatten at 60.04 -22.30 r=2.0 s=20 frames=160 h=5.01
 brush flatten at 61.00 -22.30 r=2.0 s=20 frames=160 h=4.40
 clear from 49.5 -22.3 to 61 -22.3 r=3 body
+# (2027-01-02: reach - in but not out again: that ramp and the beach lie beside the arch, where the rock round the cave's mouth stands, up to 6 m
+# out of its wall - a ramp out of its reach, from straight before the mouth north and then east, 0.55 m a step, onto the berg's slope to the sea)
+brush flatten at 63.00 -19.00 r=2.2 s=20 frames=160 h=4.40
+brush flatten at 63.50 -18.00 r=2.2 s=20 frames=160 h=4.40
+brush flatten at 64.00 -17.00 r=2.2 s=20 frames=160 h=4.40
+brush flatten at 65.00 -17.00 r=2.2 s=20 frames=160 h=4.95
+brush flatten at 66.00 -17.00 r=2.2 s=20 frames=160 h=5.50
+brush flatten at 67.00 -17.00 r=2.2 s=20 frames=160 h=6.05
+brush flatten at 68.00 -17.00 r=2.2 s=20 frames=160 h=6.60
+brush flatten at 69.00 -17.00 r=2.2 s=20 frames=160 h=7.15
+brush flatten at 70.00 -17.00 r=2.2 s=20 frames=160 h=7.70
+brush flatten at 71.00 -17.00 r=2.2 s=20 frames=160 h=8.25
+brush flatten at 72.00 -17.00 r=2.2 s=20 frames=160 h=8.80
+brush flatten at 73.00 -17.00 r=2.2 s=20 frames=160 h=9.35
+brush flatten at 74.00 -17.00 r=2.2 s=20 frames=160 h=9.90
+brush flatten at 75.00 -17.00 r=2.2 s=20 frames=160 h=10.45
+brush flatten at 76.00 -17.00 r=2.2 s=20 frames=160 h=11.00
+clear from 63 -19 to 64 -17 r=2.6 body
+clear from 64 -17 to 77 -17 r=3 body
 place Note_Book ledger at 63.2 -34.6 h=5.3 drop yaw=200
 place Zone_Trigger bergcavezone at 64 -35 h=5.4
 prop bergcavezone zone.id=berg_cave
