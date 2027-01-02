@@ -1,0 +1,15 @@
+# zz (never committed): the ground's edge beside the den's way in where the offline count found a way out under it, 2027-01-02 (points from the middle of the
+# map, for the copy on Raft2 and Raft3; "blocked": no way under the edge out of the den)
+island Balboa Remade
+offset 0.513 0.868
+weather Calm
+picture warmup -76.0 8.0 -8.0 -67.0 6.5 0.6 light=30
+wait 30
+wait covers
+# (the barricade stands in the way in: put inside)
+at -69.5 -9.5 h=6.6
+kill Bear
+walk -69.5 -9.5 to -76 -9.5 to -74 -4 to -71 -1.5 below=12
+walk -71 -1 to -62 1.5 blocked below=12
+walk -71 -1.5 to -76 -9.5 to -70 -9.5 below=12
+picture edgewalk_balboa_1 -76.0 8.0 -8.0 -67.0 6.5 0.6 light=30

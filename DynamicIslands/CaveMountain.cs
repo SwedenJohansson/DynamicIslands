@@ -45,6 +45,10 @@ namespace DynamicIslands.Editor
 		/// <summary>A cave piece came and the mountain isn't (re)built yet (the tests wait for it instead of a fixed wait).</summary>
 		public bool Pending { get { return due >= 0f || steps != null; } }
 
+		/// <summary>Its last making went to its end (false from the next cave piece on); and it found nothing to lay a hill over (tests: HillWait).</summary>
+		public bool Finished { get; private set; }
+		public bool MadeNone { get; private set; }
+
 		/// <summary>A cave piece spawned in a world under this island: (re)build the island's mountain once the island is all there.</summary>
 		public static void Add(Transform island, GameObject piece, string name, IDictionary<string, string> props = null)
 		{
@@ -59,6 +63,7 @@ namespace DynamicIslands.Editor
 			m.infos.Add(p);
 			m.props.Add(props);
 			m.due = Time.realtimeSinceStartup + 1f;
+			m.Finished = false;
 			if (m.steps != null) { m.steps = null; if (working == m) working = null; } // (one more piece: again from the start)
 		}
 
@@ -179,7 +184,7 @@ namespace DynamicIslands.Editor
 		}
 
 		/// <summary>Tests: builds it again now.</summary>
-		public void Rebuild() { due = -1f; steps = null; if (working == this) working = null; Build(); }
+		public void Rebuild() { due = -1f; steps = null; if (working == this) working = null; Build(); Finished = true; MadeNone = skin == null; }
 
 		/// <summary>Tests: each open end's mouth over the sea - where its roof ends, on its floor, and the way out (CICaveIslands'
 		/// mouth pictures, 11-08: every cave entrance looked at from outside).</summary>
@@ -421,15 +426,16 @@ namespace DynamicIslands.Editor
 			spread = true;
 			slice.Restart();
 			partWatch.Start();
-			bool more = false;
+			bool more = false, broke = false;
 			try { more = steps.MoveNext(); }
-			catch (System.Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Cave mountain: " + e.Message); }
+			catch (System.Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Cave mountain: " + e.Message); broke = true; }
 			finally { spread = false; partWatch.Stop(); }
 			long ms = slice.ElapsedMilliseconds;
 			spent += ms; frames++;
 			if (ms > longest) { longest = ms; longestAt = at; }
 			if (more) return;
 			steps = null;
+			Finished = true; MadeNone = skin == null && !broke;
 			if (working == this) working = null;
 			Debug.Log("[CUSTOM ISLANDS] Cave mountain made in " + frames + " steps, " + spent + " ms, the longest " + longest + " ms (" + longestAt + ")" + (parts != "" ? "; its parts over 0.1 s: " + parts : ""));
 		}
@@ -461,6 +467,54 @@ namespace DynamicIslands.Editor
 
 		/// <summary>Whether the frame's share is used up (never when made at once).</summary>
 		bool ShareUsed() { return spread && !CaveTry.On("atonce") && !near && !atOnce && slice.ElapsedMilliseconds >= SliceMs; }
+
+		/// <summary>In one of the caves' ways in, as the last hill was made: no hill over it (CaveGround).</summary>
+		public bool InWay(Vector3 p)
+		{
+			if (wayIn == null) return false;
+			int i = Mathf.RoundToInt((p.x - transform.position.x - wayFrom.x) / Cell), k = Mathf.RoundToInt((p.z - transform.position.z - wayFrom.y) / Cell);
+			return i >= 0 && k >= 0 && i < wayIn.GetLength(0) && k < wayIn.GetLength(1) && !float.IsNaN(wayIn[i, k]);
+		}
+		float[,] wayIn;
+		Vector2 wayFrom;
+
+		/// <summary>How high the hill is over a point (world), from its first count corners: minus infinity where it has none, infinity in a way in.</summary>
+		System.Func<Vector3, float> SkinOver(List<Vector3> verts, List<int> tris, int count, Vector3 origin)
+		{
+			Dictionary<Vector2Int, List<int>> by = null;
+			return p =>
+			{
+				if (InWay(p)) return float.PositiveInfinity;
+				if (by == null)
+				{
+					by = new Dictionary<Vector2Int, List<int>>();
+					for (int t = 0; t + 2 < count; t += 3)
+					{
+						Vector3 a = verts[tris[t]], b = verts[tris[t + 1]], c = verts[tris[t + 2]];
+						if (Mathf.Abs((b.x - a.x) * (c.z - a.z) - (c.x - a.x) * (b.z - a.z)) < 1e-4f) continue; // (upright)
+						for (int i = Mathf.FloorToInt(Mathf.Min(a.x, Mathf.Min(b.x, c.x)) / Cell); i <= Mathf.FloorToInt(Mathf.Max(a.x, Mathf.Max(b.x, c.x)) / Cell); i++)
+							for (int k = Mathf.FloorToInt(Mathf.Min(a.z, Mathf.Min(b.z, c.z)) / Cell); k <= Mathf.FloorToInt(Mathf.Max(a.z, Mathf.Max(b.z, c.z)) / Cell); k++)
+							{
+								List<int> list;
+								if (!by.TryGetValue(new Vector2Int(i, k), out list)) by[new Vector2Int(i, k)] = list = new List<int>();
+								list.Add(t);
+							}
+					}
+				}
+				Vector3 q = p - origin;
+				float best = float.NegativeInfinity;
+				List<int> near;
+				if (!by.TryGetValue(new Vector2Int(Mathf.FloorToInt(q.x / Cell), Mathf.FloorToInt(q.z / Cell)), out near)) return best;
+				foreach (int t in near)
+				{
+					Vector3 a = verts[tris[t]], b = verts[tris[t + 1]], c = verts[tris[t + 2]];
+					float d = (b.x - a.x) * (c.z - a.z) - (c.x - a.x) * (b.z - a.z);
+					float u = ((q.x - a.x) * (c.z - a.z) - (c.x - a.x) * (q.z - a.z)) / d, v = ((b.x - a.x) * (q.z - a.z) - (q.x - a.x) * (b.z - a.z)) / d;
+					if (u >= -1e-4f && v >= -1e-4f && u + v <= 1.0001f) best = Mathf.Max(best, origin.y + a.y + u * (b.y - a.y) + v * (c.y - a.y));
+				}
+				return best;
+			};
+		}
 
 		/// <summary>The hill itself stands (its looks may still be coming).</summary>
 		public bool Standing { get { return skin != null && skin.GetComponent<MeshCollider>() != null; } }
@@ -1216,9 +1270,10 @@ namespace DynamicIslands.Editor
 			if (ShareUsed()) yield return null; at = "passages";
 			// (steep ground standing across a room: taken out, the part of it outside the rock a piece of the hill)
 			int faces0 = tris.Count, sheets = 0;
+			wayIn = corridor; wayFrom = new Vector2(x0 - transform.position.x, z0 - transform.position.z);
 			var laidAgain = new List<Vector3>(); // (four corners each: CaveSheets)
 			for (IEnumerator e = CaveGround.TakeSheets(transform, (s0, s1, s2, s3) =>
-				{ Quad(verts, norms, uvs, tris, origin, s0, s1, s2, s3, Vector3.Cross(s2 - s0, s3 - s1).normalized, false); laidAgain.Add(s0); laidAgain.Add(s1); laidAgain.Add(s2); laidAgain.Add(s3); }, ShareUsed, x => sheets = x); e.MoveNext(); ) yield return null;
+				{ Quad(verts, norms, uvs, tris, origin, s0, s1, s2, s3, Vector3.Cross(s2 - s0, s3 - s1).normalized, false); laidAgain.Add(s0); laidAgain.Add(s1); laidAgain.Add(s2); laidAgain.Add(s3); }, ShareUsed, x => sheets = x, SkinOver(verts, tris, faces0, origin)); e.MoveNext(); ) yield return null;
 			if (sheets > 0) Debug.Log("[CUSTOM ISLANDS] Cave mountain: " + sheets + " steep ground cell(s) standing in the caves' rooms taken out, " + (tris.Count - faces0) / 3 + " faces of them outside the rock kept");
 			if (ShareUsed()) yield return null; at = "faces";
 			PassagesOpened = 0;
@@ -2516,7 +2571,7 @@ namespace DynamicIslands.Editor
 						open0 = open; lo0 = lo; hi0 = hi;
 						continue;
 					}
-					Band(e0, e, ga, gb, l, l, n, verts, norms, uvs, tris, origin);
+					Band(e0, e, ga, gb, atWay ? UnderFloor(e0, l, arch) : l, atWay ? UnderFloor(e, l, arch) : l, n, verts, norms, uvs, tris, origin);
 					// (cave.foot=dry: over its own arch too, up to the dome - the skin's edge stood over the arch with nothing under it,
 					// a pale see-through sheet over the ammo den's mouth, Shelter Atoll 11-08)
 					// (round 4, TRIAL wayroof, CICaveTry: an underwater tunnel's way in - its floor under the sea - the wall carried on over
@@ -2534,7 +2589,7 @@ namespace DynamicIslands.Editor
 					if (lone) wy = Mathf.Min(way, Mathf.Max(e0.y, e.y));
 					// (any way in: not more than SkirtOverEdge m over the skin's own edge - the plate out of the sea, Utopia FO-U1)
 					else if (Mathf.Max(e0.y, e.y) < way - CaveTry.F("skirtover", SkirtOverEdge)) { wy = Mathf.Max(e0.y, e.y); SkirtsCut++; }
-					if (Mathf.Min(ga, gb) <= wy - 0.15f) Band(e0, e, Mathf.Min(ga, wy), Mathf.Min(gb, wy), wy, wy, n, verts, norms, uvs, tris, origin);
+					if (Mathf.Min(ga, gb) <= wy - 0.15f) Band(e0, e, Mathf.Min(ga, wy), Mathf.Min(gb, wy), UnderFloor(e0, wy, arch), UnderFloor(e, wy, arch), n, verts, norms, uvs, tris, origin);
 					// (cave.foot=dry: beside the opening, rock from head height over the way in up to the dome; out in front of a lone
 					// den's arch from the way's floor up, with no gap: no den rock stands in front of its arch to close the 2.6 m under
 					// head height, so the hill's edge hung over open air there - torn strips over the mouth, Wreckers' Cove w15U)
@@ -2583,6 +2638,17 @@ namespace DynamicIslands.Editor
 				else Band(e0, e, Mathf.Min(ga, e0.y), Mathf.Min(gb, e.y), e0.y, e.y, n, verts, norms, uvs, tris, origin);
 				open0 = open; lo0 = lo; hi0 = hi;
 			}
+		}
+
+		/// <summary>Tests: the hill's skirts across the ways in kept under the caves' floors (off: as until 2027-01-02).</summary>
+		public static bool SkirtsLow = true;
+
+		/// <summary>A skirt's top across a way in, at most 5 cm under the cave's floor where there is one over it, by its collider.</summary>
+		static float UnderFloor(Vector3 at, float y, Arch arch)
+		{
+			if (!SkirtsLow) return y;
+			float down = CaveGround.Nearest(new Vector3(at.x, y + 1.2f, at.z), Vector3.down, 3f, arch.Shells, false);
+			return float.IsInfinity(down) ? y : Mathf.Min(y, y + 1.2f - down - 0.05f);
 		}
 
 		/// <summary>A face up the edge a-b (x, z), from ya0/yb0 to ya1/yb1; none where it has no height.</summary>

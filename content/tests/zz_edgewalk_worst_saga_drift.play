@@ -1,0 +1,16 @@
+# zz (never committed): the ground's edge beside the den's way in where the offline count found a way out under it, 2027-01-02 (points from the middle of the
+# map, for the copy on Raft2 and Raft3; "blocked": no way under the edge out of the den)
+island Saga Drift
+offset 1.611 1.569
+weather Calm
+picture warmup 67.6 6.9 -31.5 63.6 4.5 -26.4
+wait 30
+wait covers
+walk 63 -17 to 63 -23 to 63 -28 to 63 -33 below=8
+walk 63 -33 to 66 -31 to 68 -28.5 below=8
+walk 68.5 -28.5 to 69.5 -20 blocked below=8
+walk 68 -28.5 to 63 -31 to 57 -29.5 to 56 -28.5 below=8
+walk 55.5 -28.5 to 54.5 -20 blocked below=8
+walk 57 -29.5 to 63 -31 to 63 -23 to 63 -17 below=8
+picture edgewalk_saga_1 63.0 6.5 -32.0 69.0 4.5 -25.5 light=30
+picture edgewalk_saga_2 63.0 6.5 -32.0 55.0 4.5 -25.0 light=30

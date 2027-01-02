@@ -97,6 +97,9 @@ namespace DynamicIslands
 				if (e == null || e.Root == null) { Log("  " + n + " " + name + ": didn't come"); seamed.Add(name + " (didn't come)"); continue; }
 				playEntry = e;
 				yield return WaitIslandSettled(e, 0.5f, 6f);
+				string noHill = null;
+				yield return HillWait.For(() => e.Root, 120f, s => noHill = s);
+				if (noHill != null) { Log("  " + n + " " + name + ": " + noHill); seamed.Add(name + " (" + noHill + ")"); if (e.Root != null) yield return SeamLeave(e); continue; }
 				// (the walls come after the hill: PlugOpeningLater)
 				List<GameObject> denObjs = null;
 				for (float w = 0f; w < 15f; w += 0.25f)

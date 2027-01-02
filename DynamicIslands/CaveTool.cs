@@ -2357,6 +2357,30 @@ namespace DynamicIslands.Editor
 							int a = i + di, b = k + dk;
 							if (a >= 0 && b >= 0 && a < nx && b < ny && inside[a, b]) keep[i, k] = true;
 						}
+			// (and on up where the wall, drawn further out than its cells were found, still ends under the ceiling there: a slit of sky over the
+			// front wall of Old Mine Islet's small den, 2027-01-02)
+			Physics.queriesHitBackfaces = false;
+			try
+			{
+				for (int i = 0; i < nx; i++)
+					for (int k = ny - 2, more = 0; k >= 0 && more < 2; k--)
+					{
+						if (!keep[i, k]) continue;
+						bool air = false;
+						for (int s = 0; s <= 2 && !air; s++)
+						{
+							float px = x0 + (i + s * 0.5f) * cell, py = y0 + (k + 1) * cell;
+							var ray = new Ray(go.transform.TransformPoint(new Vector3(px, py, z + PlugForward + WallDepth(px, py))), up);
+							RaycastHit h;
+							foreach (Collider c in rock) if (c.Raycast(ray, out h, 2f * cell * size)) { air = true; break; }
+						}
+						if (!air) break;
+						keep[i, k + 1] = true; more++;
+						k += 2; // (the one just added looked at next)
+						if (k > ny - 1) break;
+					}
+			}
+			finally { Physics.queriesHitBackfaces = backs; }
 			float hx0 = mx - HoleHalf, hx1 = mx + HoleHalf, hy0 = my - HoleBelow, hy1 = my + HoleUp;
 			// (the way in: a rounded, uneven arch round the passage's rectangle, not a square window - the rectangle cut in a
 			// flat panel read as a texture board stuck on the hill, Shelter Atoll's ammo cave from the sea, 11-06 review. The

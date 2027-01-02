@@ -1,0 +1,13 @@
+# zz (never committed): what the black strips on the den's floor are, and the bright slits beside them: the picture of zz_edgewalk_ironreef_caverns 3 and CIPixel on
+# its strips (2027-01-02; points from the middle of the map, for the copy on Raft2 and Raft3). The last two places are plain floor and plain grass.
+seamless edge off
+island Ironreef Caverns
+offset 2.355 -0.449
+weather Calm
+picture warmup 3.4 5.9 35.6 4.9 5.8 42.0
+wait 30
+wait covers
+fire use rockface
+wait 3
+picture pixel_ironreef_edge_off 6.0 5.2 38.5 3.0 3.5 42.0 light=30
+pixel 600 490 840 653 340 283 375 300 576 540 900 480

@@ -13,11 +13,17 @@ walk -4 54 to -4 46 to -4 42 to -4 36 below=9
 kill Bear
 walk -4 36 to 0 37 to 3 38 to 6 38.5 below=9
 walk 6 38.5 to 5 40 to 2 40 to 0 39.5 below=9
+# (from the steep lip north of the path, where the walk of 2027-01-02 was caught: he must get off it again by himself)
+walk 0.35 42.35 to 0 39.5 to 0 38 below=5
+walk 0.35 42.35 to 2 40 to 3 38 below=5
 # (open: at x 4 the den's floor meets the grass outside, the way out on foot)
 walk 4 39 to 4 47 h=4.5 below=9
 walk 7 39 to 7 47 blocked below=7
+# (round the ground's square corner there: the way out under the island the offline count found on zip350)
+walk 8 39 to 8 47 blocked below=7
 walk 0 38 to 0 32 to -4 22 below=10
 walk -4 22 to -4 36 to -4 42 to -4 46 to -4 54 below=10
 picture edgewalk_ironreef_1 3.4 5.9 35.6 4.9 5.8 42.0 light=30
 picture edgewalk_ironreef_2 -1.0 5.8 39.3 4.9 5.8 42.0 light=30
 picture edgewalk_ironreef_3 6.0 5.2 38.5 3.0 3.5 42.0 light=30
+picture edgewalk_ironreef_5 7.6 4.6 37.5 8.2 3.0 41.5 light=30

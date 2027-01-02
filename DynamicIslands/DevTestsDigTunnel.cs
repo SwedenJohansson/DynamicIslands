@@ -1463,6 +1463,13 @@ namespace DynamicIslands
 			var tuns = Object.FindObjectsOfType<DigTunnel>().Where(x => x.PointCount > 0 && x.Openings.Count > 0 && x.transform.Find(DigTunnel.RockName) != null && x.SkinLand != null
 				&& (x.transform.position - me).magnitude < 2000f).ToList();
 			if (tuns.Count == 0) { Fail("dig mouth look: no dug tunnel's mouth within 2000 m"); yield break; }
+			foreach (GameObject hr in tuns.Select(x => IslandWorldState.Islands.FirstOrDefault(i => i.Root != null && x.transform.IsChildOf(i.Root.transform))).Where(x => x != null).Select(x => x.Root).Distinct().ToList())
+			{
+				string noHill = null;
+				yield return HillWait.For(() => hr, 120f, s => noHill = s);
+				if (noHill != null) { Fail("dig mouth look: " + hr.name + ": " + noHill); yield break; }
+			}
+			tuns.RemoveAll(x => x == null);
 			// (CIGfx low: the user's quality for the whole check, and time for the rims to bake again at its texture limit - a
 			// player plays at one quality; a top baked under the test run's limit is soft until then)
 			// ('fastest': at Raft's lowest quality level instead, no shadows - after CIGfx low its whole low look, water, effects;

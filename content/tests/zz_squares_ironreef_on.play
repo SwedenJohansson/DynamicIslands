@@ -1,0 +1,12 @@
+# zz (never committed): the flat ground by the dens' arches drawn again in the ground's own look, switched on; the same pictures in zz_squares_ironreef_off (2027-01-02)
+seamless sheets on
+island Ironreef Caverns
+offset 2.355 -0.449
+weather Calm
+picture warmup -2.8 +1.7 52.8 4.9 5.8 42.0
+wait 30
+wait covers
+picture squares_ironreef_on_1 -2.8 +1.7 52.8 4.9 5.8 42.0
+picture squares_ironreef_on_2 -66.7 +1.7 -8.5 -57.6 3.8 2.9
+picture squares_ironreef_on_3 3.4 5.9 35.6 4.9 5.8 42.0 light=30
+picture squares_ironreef_on_4 4.0 +1.7 50.0 4.0 3.0 42.0

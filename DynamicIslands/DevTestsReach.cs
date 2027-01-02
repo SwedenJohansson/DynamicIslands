@@ -857,6 +857,9 @@ namespace DynamicIslands
 			IslandWorldState.Entry e = made.LastOrDefault();
 			if (e == null || e.Root == null) { Fail("CIReach: '" + island + "' didn't come"); yield break; }
 			yield return WaitIslandSettled(e, 0.5f, 3f);
+			string noHill = null;
+			yield return HillWait.For(() => e.Root, 120f, s => noHill = s);
+			if (noHill != null) { ScRemove(made); Fail("reach " + island + ": " + noHill); yield break; }
 			// (the player next to it, so it stays loaded and what is near the player is all there)
 			PlayerMove.To(RAPI.GetLocalPlayer(), e.Position + new Vector3(0f, 2f, -LandRadiusOf(e) - 20f));
 			yield return new WaitForSeconds(1f);

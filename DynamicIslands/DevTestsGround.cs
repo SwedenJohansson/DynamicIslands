@@ -155,24 +155,22 @@ namespace DynamicIslands
 				// (and the hill over its caves, however long it is being made: Rootweave Caves' dens were measured and pictured before it, with
 				// the sheets of ground it takes out still standing in them and their rims still open, 2027-01-02)
 				{
-					float hill0 = Time.realtimeSinceStartup;
-					bool caved = e.Root.GetComponentsInChildren<CaveMountain>(true).Length > 0 || e.Root.GetComponentsInChildren<Transform>(true).Any(t => t.name.StartsWith("BalboaCave_", StringComparison.Ordinal));
-					float still = hill0; bool begun = false; // (the hill begins some seconds after the island is there)
-					// (and the rock over its dens' mouths, laid a little each frame after the hill: till then the hill's faces that hung in the way in
-					// are gone and nothing stands in their place - a square gap with sky over the arch in Ironreef's and Old Mine's pictures, 2027-01-02)
-					while (e.Root != null && Time.realtimeSinceStartup < hill0 + 120f && Time.realtimeSinceStartup < still + (begun || !caved ? 0.6f : 45f))
+					// (the hill, and the rock over its dens' mouths, laid a little each frame after it: HillWait)
+					float hill0 = Time.realtimeSinceStartup; string noHill = null;
+					yield return HillWait.For(() => { hbProg++; return e.Root; }, 120f, s => noHill = s);
+					if (e.Root != null && noHill != null)
 					{
-						if (e.Root.GetComponentsInChildren<CaveMountain>(true).Any(m => m.Pending) || Editor.CaveMouthCover.Left > 0) { still = Time.realtimeSinceStartup; begun = true; }
-						hbProg++;
-						yield return new WaitForSecondsRealtime(0.25f);
+						Log("  " + name + ": " + noHill); report.AppendLine(name + ": " + noHill); missed++;
+						yield return RemoveIslandsAndWait(made.Select(x => x.Id).ToList()); continue;
 					}
-					if (still > hill0) { yield return new WaitForSecondsRealtime(0.5f); Log("  (the hill over " + name + "'s caves waited for: " + Took(hill0) + ")"); }
+					if (Time.realtimeSinceStartup - hill0 > 1f) Log("  (the hill over " + name + "'s caves waited for: " + Took(hill0) + ")");
 				}
 				// (a night ghost ship brought by day sinks away at once - IG5 run 11-18 threw on it, ending the check)
 				if (e.Root == null) { Log("  " + name + ": went away again (a ghost ship by day)"); report.AppendLine(name + ": NOT MEASURED - went away again"); missed++; continue; }
 				int n;
 				checkShotQueue.Clear();
 				List<string> lines = c.Measure(e, out n);
+				HolesInto(e, lines);
 				done++;
 				report.AppendLine(name + ": " + n + " objects, " + lines.Count + " problems");
 				// (the pictures the measure asked for, before the island goes)
@@ -197,7 +195,7 @@ namespace DynamicIslands
 			File.WriteAllText(Path.Combine(DynamicIslands.assetpath, c.File + "_islands.txt"), report.ToString());
 			string reportName = c.File + "_islands.txt";
 			if (tag != null) { reportName = c.File + "_islands_" + tag + ".txt"; File.WriteAllText(Path.Combine(DynamicIslands.assetpath, reportName), report.ToString()); }
-			string sum = done + " of " + names.Count + " islands measured" + (missed > 0 ? " (" + missed + " didn't come)" : "");
+			string sum = done + " of " + names.Count + " islands measured" + (missed > 0 ? " (" + missed + " didn't come or NOT measured)" : "");
 			if (names.Count == 0) Fail(c.Label + " islands: none matched '" + which + "'");
 			else if (bad > 0 || missed > 0) Fail(c.Label + " islands: " + bad + " with " + problems + " problems; " + sum + " (" + reportName + ")");
 			else Log("PASS: " + c.Label + " islands - " + sum + ", " + c.Pass);
@@ -2683,6 +2681,22 @@ namespace DynamicIslands
 			StartTest(CaveInsideRoutine(only, shots));
 		}
 
+		/// <summary>The places where one falls through the cut ground into the hollow under a cave's hill (CaveGround.Holes; Ashfall 2027-01-02), from the map's middle.</summary>
+		static void HolesInto(IslandWorldState.Entry e, List<string> lines)
+		{
+			if (e == null || e.Root == null || e.Root.GetComponentInChildren<CaveGround>(true) == null) return;
+			float from = Time.realtimeSinceStartup;
+			int looks;
+			List<KeyValuePair<Vector3, Vector2>> holes = CaveGround.Holes(e.Root.transform, out looks);
+			Terrain land = e.Root.GetComponentInChildren<Terrain>();
+			foreach (var h in holes)
+			{
+				Vector3 p = h.Key - (land != null ? land.transform.position + new Vector3(land.terrainData.size.x, 0f, land.terrainData.size.z) * 0.5f : e.Position);
+				lines.Add("a hole in the ground over the caves at (" + p.x.ToString("0.0") + ", " + p.z.ToString("0.0") + ") from the map's middle, " + h.Value.x.ToString("0.00") + " m2, " + (h.Value.y >= 79f ? "no end" : h.Value.y.ToString("0.0") + " m deep"));
+			}
+			Log("  " + e.Name + ": " + holes.Count + " hole(s) in the cut ground over its caves, " + looks + " looks, " + Took(from));
+		}
+
 		static IEnumerator CaveInsideRoutine(string only, bool shots)
 		{
 			var caves = new List<KeyValuePair<string, Transform>>(); // (island: piece)
@@ -2726,6 +2740,13 @@ namespace DynamicIslands
 					foreach (Transform t in e.Root.GetComponentsInChildren<Transform>().Where(t => RaftProps.Get(t.name.Replace("(Clone)", "").Trim()) != null && RaftProps.Get(t.name.Replace("(Clone)", "").Trim()).IsCave))
 						caves.Add(new KeyValuePair<string, Transform>(e.Name, t));
 			caves = caves.Where(c => only.Length == 0 || c.Key.IndexOf(only, StringComparison.OrdinalIgnoreCase) >= 0 || c.Value.name.IndexOf(only, StringComparison.OrdinalIgnoreCase) >= 0).ToList();
+			if (!DynamicIslands.InEditor())
+				foreach (GameObject hr in caves.Select(c => IslandWorldState.Islands.FirstOrDefault(x => x.Root != null && c.Value.IsChildOf(x.Root.transform))).Where(x => x != null).Select(x => x.Root).Distinct().ToList())
+				{
+					string noHill = null;
+					yield return HillWait.For(() => hr, 120f, s => noHill = s);
+					if (noHill != null) { Fail("cave inside: " + hr.name + ": " + noHill); yield break; }
+				}
 			// (and the dug tunnels - G3, 11-04: the Dig brush's caves, alone or joined to others and to cave pieces)
 			var digs = new List<KeyValuePair<string, DigTunnel>>();
 			if (DynamicIslands.InEditor())

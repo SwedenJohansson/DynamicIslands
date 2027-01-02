@@ -43,7 +43,7 @@ namespace DynamicIslands
 		public static void PlayCommand(string[] args)
 		{
 			if (args == null || args.Length == 0) { Fail("CIPlay <name>"); return; }
-			StartTest(PlayRoutine(string.Join(" ", args)));
+			StartTest(PlayKeptRoutine(string.Join(" ", args)));
 		}
 
 		/// <summary>How fast a play's own time runs (CIPace; 1 = as in the game): the test round walks, opens doors and waits for timers
@@ -331,6 +331,17 @@ namespace DynamicIslands
 		/// be done yet is fine), the player put back, and the quest must not break: still at that step or beyond, and the
 		/// play then ends done (its "expect step n" read as "n or beyond": work done early may count later).</summary>
 		static string playMode = "";
+
+		/// <summary>A play, and what its "seamless" lines switched put back however it ends (stopped too).</summary>
+		static IEnumerator PlayKeptRoutine(string name)
+		{
+			bool corner = CaveCorner.On, sheets = CaveSheets.On, holes = CaveGround.CloseCells, edge = CaveMountain.SkirtsLow; // (as they were: one set by hand with CISeamless stays)
+			try { yield return PlayRoutine(name); }
+			finally { CaveCorner.On = corner; CaveSheets.On = sheets; CaveGround.CloseCells = holes; CaveMountain.SkirtsLow = edge; }
+		}
+
+		/// <summary>Commands a play waits for till they are done: they wait for the hill first, and the play's end takes the island away.</summary>
+		static readonly HashSet<string> PlayRunWaits = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "CIDenHoles", "CICaveInside", "CIDigMouthLook" };
 
 		static IEnumerator PlayRoutine(string name)
 		{
@@ -1476,14 +1487,10 @@ namespace DynamicIslands
 						{
 							// (the hill over the island's caves and the rock over its dens' mouths: a picture before them shows gaps a player never comes
 							// near in time, 2027-01-02)
-							float from = Time.realtimeSinceStartup, busy = from; bool begun = false; // (the hill begins some seconds after the island is there)
-							while (playEntry != null && playEntry.Root != null && Time.realtimeSinceStartup < from + 120f && Time.realtimeSinceStartup < busy + (begun ? 1f : 45f))
-							{
-								if (playEntry.Root.GetComponentsInChildren<CaveMountain>(true).Any(m => m.Pending) || Editor.CaveMouthCover.Left > 0) { busy = Time.realtimeSinceStartup; begun = true; }
-								yield return new WaitForSecondsRealtime(0.25f);
-							}
+							float from = Time.realtimeSinceStartup; string noHill = null;
+							yield return HillWait.For(() => playEntry != null ? playEntry.Root : null, 120f, s => noHill = s);
 							checks++;
-							Check(ref ok, Time.realtimeSinceStartup >= busy + 1f, "the hill over the caves and the rock over the dens' mouths are done, " + (busy - from).ToString("0") + " s waited");
+							Check(ref ok, noHill == null, "the hill over the caves and the rock over the dens' mouths are done, " + Took(from) + " waited" + (noHill != null ? " - " + noHill : ""));
 							break;
 						}
 						owed += t.Length > 1 ? F(t[1]) : 1f;
@@ -1516,6 +1523,22 @@ namespace DynamicIslands
 						yield return new WaitForSeconds(1f);
 						break;
 					}
+					case "seamless":
+						// seamless corner|sheets|holes|edge on|off: before the island line - the hills that come then are made so; put back at the play's end
+						if (t.Length != 3 || !new[] { "corner", "sheets", "holes", "edge" }.Contains(t[1]) || (t[2] != "on" && t[2] != "off")) { Check(ref ok, false, rl.Where + ": seamless corner|sheets|holes|edge on|off"); break; }
+						if (made.Count > 0) { Check(ref ok, false, rl.Where + ": seamless comes before the island line"); break; }
+						if (t[1] == "corner") CaveCorner.On = t[2] == "on"; else if (t[1] == "sheets") CaveSheets.On = t[2] == "on"; else if (t[1] == "holes") CaveGround.CloseCells = t[2] == "on"; else CaveMountain.SkirtsLow = t[2] == "on";
+						Log("  seamless " + t[1] + ": " + t[2]);
+						break;
+					case "pixel":
+						// pixel <x> <y> [...]: what draws these places of the last picture (CIPixel)
+						{
+							bool told = false;
+							yield return PixelRoutine(t.Skip(1).ToArray(), r => told = r);
+							checks++;
+							Check(ref ok, told, "pixel " + Rest(line, 1) + " looked at");
+						}
+						break;
 					case "offset":
 						// offset <x> <z>: the island's land centre from its recipe's origin (the recipe says so when it saves)
 						playOffset = new Vector2(F(t[1]), F(t[2]));
@@ -1569,8 +1592,17 @@ namespace DynamicIslands
 					case "run":
 						// (run <command> [args]: one of the mod's own dev commands in the middle of a play - 12-26: a play takes its
 						// island away at its end, so what a command changes on it can't be pictured by a second play)
-						RunCommand(Rest(line, 1));
-						yield return new WaitForSecondsRealtime(0.5f);
+						{
+							var before = new HashSet<int>(runningIds);
+							RunCommand(Rest(line, 1));
+							yield return new WaitForSecondsRealtime(0.5f);
+							if (t.Length > 1 && PlayRunWaits.Contains(t[1]))
+							{
+								float ranFrom = Time.realtimeSinceStartup;
+								while (runningIds.Any(id => !before.Contains(id)) && Time.realtimeSinceStartup < ranFrom + 400f) { hbProg++; yield return new WaitForSecondsRealtime(0.25f); }
+								if (runningIds.Any(id => !before.Contains(id))) { checks++; Check(ref ok, false, rl.Where + ": " + t[1] + " not done after 400 s"); }
+							}
+						}
 						break;
 					case "hide":
 					case "show":
@@ -1907,7 +1939,7 @@ namespace DynamicIslands
 		// (what the next step's work leaves out when done early: checks, pictures, the story and what only a test does)
 		/// <summary>Mode skips: the lines that do a step's work, left out of a skipped step (walks, rides, climbs, gives and waits stay).</summary>
 		static readonly HashSet<string> PlaySkipWork = new HashSet<string> { "use", "read", "open", "openat", "zone", "kill", "dig", "code", "term", "tame", "fish", "craft", "catch", "carry", "empty", "expect", "picture", "talk", "pick", "hit", "light", "plant", "cook" };
-		static readonly HashSet<string> PlayNotEarly = new HashSet<string> { "expect", "picture", "snap", "surface", "where", "storespot", "beam", "hide", "show", "log", "reload", "island", "plan", "note", "tune", "arrive", "sail", "empty", "hour", "day", "weather", "wait", "air", "reach", "offset", "craft", "fish" };
+		static readonly HashSet<string> PlayNotEarly = new HashSet<string> { "expect", "picture", "pixel", "seamless", "snap", "surface", "where", "storespot", "beam", "hide", "show", "log", "reload", "island", "plan", "note", "tune", "arrive", "sail", "empty", "hour", "day", "weather", "wait", "air", "reach", "offset", "craft", "fish" };
 
 		static bool PlayStepMark(RLine r, out int n)
 		{
@@ -2618,6 +2650,7 @@ namespace DynamicIslands
 				Quaternion back = Quaternion.Inverse(playEntry.Root.transform.rotation);
 				LastPictureFrom = back * (from - playEntry.Position); LastPictureLook = back * (look - playEntry.Position); LastPictureIsland = playEntry.Name;
 			}
+			lastPictureLight = lightM;
 			Camera cam = Camera.main;
 			if (cam == null) yield break;
 			// (CIGfx low: the user's quality for the picture, two frames for the water to follow)

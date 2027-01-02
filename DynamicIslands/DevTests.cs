@@ -151,7 +151,13 @@ namespace DynamicIslands
 			{
 				bool more;
 				try { more = steps.Peek().MoveNext(); }
-				catch (Exception ex) { Fail("exception: " + ex.Message); Debug.LogException(ex); break; }
+				catch (Exception ex)
+				{
+					Fail("exception: " + ex.Message); Debug.LogException(ex);
+					// (the steps round the one that threw: their finally puts back what they switched, as when a test is stopped)
+					while (steps.Count > 0) { try { var d = steps.Pop() as IDisposable; if (d != null) d.Dispose(); } catch (Exception ex2) { Debug.LogException(ex2); } }
+					break;
+				}
 				if (!more) { steps.Pop(); continue; }
 				object now = steps.Peek().Current;
 				var inner = now as IEnumerator;

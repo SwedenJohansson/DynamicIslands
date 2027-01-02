@@ -177,6 +177,8 @@
     <Compile Include="DevTestsReach.cs" />
     <Compile Include="DevTestsRecipe.cs" />
     <Compile Include="DevTestsRecipeCache.cs" />
+    <Compile Include="DevTestsHill.cs" />
+    <Compile Include="DevTestsPixel.cs" />
     <Compile Include="DevTestsPlay.cs" />
     <Compile Include="DevTestsRelease.cs" />
     <Compile Include="DevTestsOptions.cs" />

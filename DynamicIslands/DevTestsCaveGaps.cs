@@ -1599,12 +1599,9 @@ namespace DynamicIslands
 			yield return ScBring(VineGateIsland, spot.Value, made);
 			IslandWorldState.Entry e = made.LastOrDefault();
 			if (e == null || e.Root == null) { Fail("cave vine gate: " + VineGateIsland + " didn't come"); yield break; }
-			for (float w = 0f; w < 20f; w += 0.5f)
-			{
-				CaveMountain cm = e.Root.GetComponentInChildren<CaveMountain>();
-				if (cm == null || !cm.Pending) break;
-				yield return new WaitForSeconds(0.5f);
-			}
+			string noHill = null;
+			yield return HillWait.For(() => e.Root, 120f, s => noHill = s);
+			if (noHill != null) { Fail("cave vine gate" + ": " + noHill); yield break; }
 			yield return new WaitForSeconds(3f);
 			Physics.SyncTransforms();
 			playEntry = e;

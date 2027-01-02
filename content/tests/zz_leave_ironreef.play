@@ -1,0 +1,7 @@
+# zz: only comes, stands and leaves, no pictures: does leaving a world with this island take the memory (699)?
+island Ironreef Caverns
+offset 2.355 -0.449
+weather Calm
+wait 30
+wait covers
+wait 10

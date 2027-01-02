@@ -1351,10 +1351,23 @@ namespace DynamicIslands
 		}
 
 		[ConsoleCommand(name: "CISeamless", docs: "Dev: the cave hills' rock without lines (SeamlessRock) on or off, for the islands that come from now on: CISeamless off|on")]
-		public static void SeamlessCommand(string[] args) { if (args != null && args.Contains("sheets")) { CaveSheets.On = !args.Contains("off"); Log("  flat ground again in its own look: " + CaveSheets.On); return; } if (args != null && args.Contains("corner")) { CaveCorner.Show(!args.Contains("off")); Log("  dens' corners lined: " + CaveCorner.On); return; } if (args != null && args.Contains("lean")) { CaveMouthCover.WallLeans = !args.Contains("off"); Log("  leaning out: " + CaveMouthCover.WallLeans); return; } if (args != null && args.Contains("clear")) { CaveMouthCover.KeepsClear = !args.Contains("off"); Log("  clear of things: " + CaveMouthCover.KeepsClear); return; } if (args != null && args.Contains("arch")) { CaveMouthCover.ToArch = !args.Contains("off"); Log("  laid up to the arch: " + CaveMouthCover.ToArch); return; } if (args != null && args.Contains("around")) { CaveMouthCover.AsAround = !args.Contains("off"); Log("  lit as the rock around: " + (CaveMouthCover.AsAround ? "on" : "off")); return; } if (args != null && args.Contains("hang")) { CaveMouthCover.Hangs = args.Contains("off"); Log("  no rock hanging over: " + (CaveMouthCover.Hangs ? "off" : "on")); return; } SeamlessRock.AsRafts = args != null && args.Contains("off"); Log("  rock without lines: " + (SeamlessRock.AsRafts ? "off" : "on")); }
+		public static void SeamlessCommand(string[] args) { if (args != null && args.Contains("holes")) { CaveGround.CloseCells = !args.Contains("off"); Log("  cut ground with no hill over it closed: " + CaveGround.CloseCells); return; } if (args != null && args.Contains("edge")) { CaveMountain.SkirtsLow = !args.Contains("off"); Log("  the hill's skirts kept under the floors: " + CaveMountain.SkirtsLow); return; } if (args != null && args.Contains("sheets")) { CaveSheets.On = !args.Contains("off"); Log("  flat ground again in its own look: " + CaveSheets.On); return; } if (args != null && args.Contains("corner")) { CaveCorner.Show(!args.Contains("off")); Log("  dens' corners lined: " + CaveCorner.On); return; } if (args != null && args.Contains("lean")) { CaveMouthCover.WallLeans = !args.Contains("off"); Log("  leaning out: " + CaveMouthCover.WallLeans); return; } if (args != null && args.Contains("clear")) { CaveMouthCover.KeepsClear = !args.Contains("off"); Log("  clear of things: " + CaveMouthCover.KeepsClear); return; } if (args != null && args.Contains("arch")) { CaveMouthCover.ToArch = !args.Contains("off"); Log("  laid up to the arch: " + CaveMouthCover.ToArch); return; } if (args != null && args.Contains("around")) { CaveMouthCover.AsAround = !args.Contains("off"); Log("  lit as the rock around: " + (CaveMouthCover.AsAround ? "on" : "off")); return; } if (args != null && args.Contains("hang")) { CaveMouthCover.Hangs = args.Contains("off"); Log("  no rock hanging over: " + (CaveMouthCover.Hangs ? "off" : "on")); return; } SeamlessRock.AsRafts = args != null && args.Contains("off"); Log("  rock without lines: " + (SeamlessRock.AsRafts ? "off" : "on")); }
 
 		[ConsoleCommand(name: "CIDenHoles", docs: "Dev, in a world: every loaded lone den's mouth looked at straight on and from 35 degrees to both sides, 0.25 m apart: no look may go into the hill beside or over the arch (CaveMouthCover lays rock there). Says how many did before the cover.")]
-		public static void DenHolesCommand(string[] args)
+		public static void DenHolesCommand(string[] args) { StartTest(DenHolesRoutine(args)); }
+
+		static System.Collections.IEnumerator DenHolesRoutine(string[] args)
+		{
+			foreach (GameObject hr in IslandWorldState.Islands.Where(x => x.Root != null && !x.Loading).Select(x => x.Root).ToList())
+			{
+				string noHill = null;
+				yield return HillWait.For(() => hr, 120f, s => noHill = s);
+				if (noHill != null) { Fail("den holes: " + (hr != null ? hr.name : "?") + ": " + noHill); yield break; }
+			}
+			DenHolesNow(args);
+		}
+
+		static void DenHolesNow(string[] args)
 		{
 			int dens = 0, bad = 0, before = 0, inside = 0, hangs = 0; CaveMouthCover.ListStrips = args != null && args.Contains("strips");
 			foreach (CaveMountain hill in UnityEngine.Object.FindObjectsOfType<CaveMountain>())
@@ -1692,12 +1705,9 @@ namespace DynamicIslands
 				yield return ScBring(name, spot.Value, made);
 				e = made.LastOrDefault();
 				if (e == null || e.Root == null) { Fail(what + ": " + name + " didn't come"); yield break; }
-				for (float w = 0f; w < 20f; w += 0.5f)
-				{
-					CaveMountain cm = e.Root.GetComponentInChildren<CaveMountain>();
-					if (cm == null || !cm.Pending) break;
-					yield return new WaitForSeconds(0.5f);
-				}
+				string noHill = null;
+				yield return HillWait.For(() => e.Root, 120f, s => noHill = s);
+				if (noHill != null) { Fail(what + ": " + noHill); yield break; }
 				yield return new WaitForSeconds(2f);
 			}
 			got[0] = e;
