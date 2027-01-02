@@ -82,7 +82,7 @@ call tzone x=-4 z=0 al=bargezone id=barge r=5 msg="The Fleet's radio barge, beac
 
 # --- Screechers on the masts; mast 1's zipline over the channel to mast 4 ----------------------------------------------
 place Creature_StoneBird screechers at -8 -4 ground y=6
-prop screechers creature.count=4
+prop screechers creature.count=1
 prop screechers creature.respawn=0
 push at -13.35 2.15 h=1.5
 call zipdeck y=5
@@ -439,7 +439,7 @@ quest title=Static
 quest intro=A beached radio barge on a grey bar, static from every mast. Look in the barge.
 step read|Teo's note|1|Read Teo's note in the beached radio barge, the big wreck on the bar
 step blueprint|Blueprint_AnchorStationaryAdvanced|1|Take the advanced anchor plans from the Fleet chest by the barge
-step kill|Screecher|4|Drive the screechers off the masts
+step kill|Screecher|1|Drive the screecher off the masts
 step reach|mast_4|1|Ride the cable from mast 1 to mast 4's hut
 step blueprint|Blueprint_MetalDetector|1|Take the metal detector plans in mast 4's hut
 step blueprint|Blueprint_Firework|1|Take the firework plans from the flare locker under mast 2

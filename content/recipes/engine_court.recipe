@@ -3,8 +3,8 @@
 # cables from ring to ring, and in the middle the engine's top housing, its roof on thick pillars. The Ringwave is laid in
 # the court floor, big enough to see from the Cooling Spire. Teo, Hedda and Ines each keep watch at one ring; one more
 # maintenance drone guards the inner ring; Teo's store stands by his boat. Quest "The Concord Engine" (38 steps, three
-# areas): the Outer Ring (the plate, Teo, the outer crank, the screechers, the cable in, Hedda, the crew locker, the middle
-# crank), the Inner Ring (the cable in, Ines, the drone bay, the drone in two phases, its log, the keypad - the three
+# areas): the Outer Ring (the plate, Teo, the outer crank, the gate, the cable in, Hedda, the crew locker, the middle
+# crank), the Inner Ring (the cable in, Ines, the drone bay, the drone in its crate, its log, the keypad - the three
 # bearings and Station 1 - the inner crank, which opens the well under the court), the Choice (the engine's status, the
 # source of the signal, the three ways, one lever of three, the verdict, the engine's gift, three goodbyes, the well stair).
 #
@@ -113,16 +113,14 @@ place VP_Excavator - at -18 -18 ground sit yaw=45
 place VP_Forklift - at 18 -18 ground sit yaw=315
 call tzone x=0 z=0 al=housingzone id=housing r=3 msg="The engine's housing. Three great rings stand in a row, still turning very slowly - and three levers under a plate of instructions."
 
-# --- Area A, the Outer Ring: the entrance, the plate, Teo's watch, the outer crank, the screechers, the first cable -------
+# --- Area A, the Outer Ring: the entrance, the plate, Teo's watch, the outer crank, the gate, the first cable -------
 call tzone x=0 z=33 al=outerzone id=outer_ring r=5 msg="The Engine Court. Three rings of iron one inside the other - and an iron plate by the gate."
 place Note_Sign concordplate at 3.5 32.5 ground sit yaw=180
 call camp x=-8 z=33 yaw=90 fire=campfire_1
 call notebox x=-4 z=33.5 yaw=160 al=teowatch
 call wheel x=3 z=31 yaw=180 al=outercrank
-place Creature_StoneBird screechers at 0 26 ground y=4
-prop screechers creature.count=4
-prop screechers creature.respawn=0
-prop screechers creature.zone=outer_ring
+# (01-02: one screecher an island at most - the Keeper's drone; the four here are gone, a step through the gate instead)
+call tzone x=0 z=26 al=outergatezone id=outer_gate r=2.5 msg="Inside the outer ring. The iron walls shut the wind out. From the middle of the court comes a low hum."
 # (11-20: the cable crosses the middle ring's 3 m wall, top 7 m; its rider hangs 1.2 m and more under the rope, so the rope
 # wants 9.5 m over the court there: a 9.5 m deck 3 m outside the wall, off the gate and its strongbox, a tight rope, and
 # the far end 6 m inside the wall. On the old 4.7 m deck 6 m out the rider met the wall at 0.4 m over the court)
@@ -153,20 +151,23 @@ zipto zipinner -1.5 7.5
 call tzone x=0 z=8.5 al=innerzone id=inner_ring r=2.5 msg="The inner ring. Ines's lamp is lit by the wall - and ahead, something hums in a bay."
 call notebox x=3 z=9 yaw=200 al=ineswatch
 place Placeable_Lantern_Metal - at 3 9 ground y=1.2 drop
-call tzone x=16 z=0 al=dronezone id=drone_bay r=3 msg="The drone bay. A maintenance drone lifts off its cradle - and turns its lights on you."
+call tzone x=16 z=0 al=dronezone id=drone_bay r=3 msg="The drone bay. Something knocks and hums in the big crate: the maintenance drone, shut in and still calling its station."
 place "Box Big" - at 17.5 2 ground sit yaw=20
-place Creature_StoneBird_Caravan drone at 16 0 ground y=3
-prop drone creature.count=1
-prop drone creature.respawn=0
-prop drone creature.zone=drone_bay
-prop drone creature.health=6
-prop drone boss.phase=0.5
-prop drone boss.summon=1
-prop drone boss.summonKind=Creature_StoneBird_Caravan
-prop drone tint.color=#8a8f96
-prop drone tint.amount=0.7
-prop drone on.phase=give||story:dronehurt*1\nmessage||The drone shrieks - and a second one lifts off the cradle to help it.
-prop drone on.defeat=signal||drone\ngive||story:dronehurt*1\ngive||story:dronedown*1\nmessage||The drone drops onto its cradle and its lights go out. A paper slides out of its belly.\nsound||event:/exploring/temperence/selene/cryotube_engine
+# (01-02: the drone was a second and, in its phase, a third screecher; now it stays in its crate and is switched off)
+place RT_Pillar - at 18.8 0 ground sy=0.4
+place RT_PowerBox droneplug at 18.8 0 ground y=1.25 yaw=270
+prop droneplug obj.name=droneplug
+prop droneplug beh.use=Pull the drone's charging plug
+prop droneplug if.use=!signal|droneplug
+prop droneplug else.use=message||The plug is out already.
+prop droneplug on.use=signal||droneplug\ngive||story:dronehurt*1\nmessage||The plug comes out with a spark. The knocking in the crate slows down - but it goes on.
+place RT_Pillar - at 17.2 4.6 ground sy=0.4
+place RT_PowerBox droneswitch at 17.2 4.6 ground y=1.25 yaw=200
+prop droneswitch obj.name=droneswitch
+prop droneswitch beh.use=Switch the drone off
+prop droneswitch if.use=signal|droneplug
+prop droneswitch else.use=message||It runs on its charging cable. Pull the plug first, on the post by the crate.
+prop droneswitch on.use=signal||drone\ngive||story:dronedown*1\nmessage||The drone in the crate goes quiet and its lights go out. Its log sheet hangs by the crate.\nsound||event:/exploring/temperence/selene/cryotube_engine
 place Note_Sign dronelog at 17.5 -2 ground sit yaw=270
 call relaymast x=14 z=-6 yaw=270 al=courtpad
 call wheel x=13 z=4 yaw=270 al=innercrank
@@ -449,7 +450,7 @@ story shutdownway|Shut down|Battery|You shut the Concord Engine down: the calm w
 story redirectway|Redirected|Battery|You turned the Concord Engine's call away from Station 1.
 
 note concordplate Concord plate | THE CONCORD ENGINE - an iron plate by the gate\n\nThe ring is the engine. The three waves are the surface, the deep and the ice.\n\nStation 1 asks. The Engine answers. Where the Engine answers, the sea is calm.\n\nKeep the rings turning. Keep the stations talking. When the stations stop asking, keep the engine on standby - and keep the well shut.
-note teowatch Teo's watch | TEO - in pencil, on a page torn from the Fleet's log\n\nYes, it is me. I left the masts to Gerald. He is a screecher and has no thumbs, but he is very loyal. I could not let Hedda walk into the end of the ocean without somebody to complain at her.\n\nThe birds here do not like company. The crank by the gate turns the first ring - I did not dare. My hands shake, and it is not the tobacco, because I have none.\n\nIt is the end of the ocean, this. Nothing after it, just the engine. Go on in. I will be by the tent, being brave from a distance.
+note teowatch Teo's watch | TEO - in pencil, on a page torn from the Fleet's log\n\nYes, it is me. I left the masts to Gerald. He is a screecher and has no thumbs, but he is very loyal. I could not let Hedda walk into the end of the ocean without somebody to complain at her.\n\nThe old man's drone up on the spark tower does not like company. The crank by the gate turns the first ring - I did not dare. My hands shake, and it is not the tobacco, because I have none.\n\nIt is the end of the ocean, this. Nothing after it, just the engine. Go on in. I will be by the tent, being brave from a distance.
 note heddawatch Hedda's watch | HEDDA - on the back of her map\n\nMiddle ring. I took the cable in, it held. The crew's locker is here - goo and a battery, they knew someone would have to blow something.\n\nWind the second crank. The inner cable will carry you. Ines is already in there, of course.
 note ineswatch Ines's watch | INES - by her lamp\n\nInner ring. There is a drone in the drone bay on this ring - the Stalker's twin, the same make as the one in the Commons. It is still doing its job.\n\nThe keypad by the bay wants a code. Bearings first, then the station it calls. You have the bearings. The station is the first one.\n\nOn her lamp, in grease pencil: 358 + 1 = 3581.
 note dronelog Drone log | MAINTENANCE DRONE 2 - LOG (last page)\n\nRING CHECK: OUTER OK. MIDDLE OK. INNER OK.\nENGINE: STANDBY.\nSTATION 1 silent.\nCalling.\nCalling.\nCalling.
@@ -478,7 +479,7 @@ prop gift_redir loot.refill=0
 
 prop outercrank beh.use=Wind the outer ring's crank
 prop outercrank if.use=!signal|outer
-prop outercrank on.use=signal||outer\ngive||story:outer*1\nhide|outergate\nmessage||The crank bites and the outer ring's gate sinks into the floor. Something up on the wall shrieks.\nsound||event:/raft/engine/waterwheel
+prop outercrank on.use=signal||outer\ngive||story:outer*1\nhide|outergate\nmessage||The crank bites and the outer ring's gate sinks into the floor.\nsound||event:/raft/engine/waterwheel
 prop outercrank else.use=message||The outer ring is open.
 prop middlecrank beh.use=Wind the middle ring's crank
 prop middlecrank if.use=signal|outer\n!signal|middle
@@ -541,7 +542,7 @@ step reach|outer_ring|1|Go to the outer ring's gate
 step read|Concord plate|1|Read the Concord plate by the gate
 step read|Teo's watch|1|Read Teo's watch by his tent
 step collect|story:outer|1|Wind the outer ring's crank
-step kill|Screecher|4|Drive the screechers off the outer ring
+step reach|outer_gate|1|Go in through the outer ring's gate
 step reach|middle_ring|1|Ride the cable into the middle ring
 step read|Hedda's watch|1|Read Hedda's watch
 step open|Crew locker|1|Open the crew locker
@@ -549,8 +550,8 @@ step collect|story:middle|1|Wind the middle ring's crank
 step reach|inner_ring|1|Ride the cable into the inner ring
 step read|Ines's watch|1|Read Ines's watch by her lamp
 step reach|drone_bay|1|Go to the drone bay
-step collect|story:dronehurt|1|Wound the maintenance drone
-step collect|story:dronedown|1|Bring the drone down
+step collect|story:dronehurt|1|Pull the plug of the maintenance drone in the crate
+step collect|story:dronedown|1|Switch the maintenance drone off
 step read|Drone log|1|Read the drone's log
 step collect|story:unlockinner|1|Type the code on the drone bay's keypad
 step collect|story:inner|1|Wind the inner ring's crank

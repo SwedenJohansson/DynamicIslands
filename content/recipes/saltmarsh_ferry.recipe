@@ -247,7 +247,7 @@ prop rats creature.respawn=0
 prop rats creature.zone=hold
 prop ratking creature.count=1
 prop ratking creature.size=1.6
-prop ratking creature.health=3
+prop ratking creature.health=1.5
 prop ratking creature.respawn=0
 prop ratking creature.zone=hold
 

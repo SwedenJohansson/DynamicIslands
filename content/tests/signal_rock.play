@@ -64,7 +64,7 @@ expect stand -11.07 -6.83 h=24.5
 
 # The mast top wakes the screechers; the switch lights the beacon and ends the quest
 zone masttop
-expect message Screechers lift off
+expect message screecher lifts off
 zone beaconswitch
 expect shown beacon
 expect done

@@ -428,7 +428,7 @@ prop fuselocker3 loot.refill=0
 prop dockzone zone.id=dock
 prop dockzone zone.radius=4
 prop dockzone zone.message=The Spire's dock. A board with orders, nailed to a post.
-prop screechers creature.count=4
+prop screechers creature.count=1
 prop screechers creature.respawn=0
 prop generator obj.name=generator
 prop generator beh.use=Start the generator
@@ -535,7 +535,7 @@ quest intro=The Spire on the trench, the Network's switchboard, where the Sealke
 step reach|dock|1|Land at the Spire's dock
 step read|Sealkeeper's orders|1|Read the Sealkeeper's orders
 step read|Milo's crayon card|1|Read the card wedged in the dock rail
-step kill|Screecher|4|Drive off the screechers nesting on the spire
+step kill|Screecher|1|Drive off the screecher nesting on the spire
 step open|Base locker|1|Open the base locker by the cable mast
 step collect|story:power|1|Start the generator at the foot of the spire
 step read|Network status board|1|Read the Network status board

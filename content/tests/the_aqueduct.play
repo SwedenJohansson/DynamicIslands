@@ -45,7 +45,7 @@ expect story tally 2
 expect step 7
 at -6.98 -4.27 h=19.5
 zone arches
-expect message screechers
+expect message screecher
 kill Screecher
 expect step 8
 use valve3

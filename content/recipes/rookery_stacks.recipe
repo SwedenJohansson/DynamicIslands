@@ -291,7 +291,7 @@ prop skyline tint.color=#7a8088
 prop skyline tint.amount=0.4
 prop rats creature.count=4
 prop rats creature.respawn=0
-prop screechers creature.count=3
+prop screechers creature.count=1
 prop screechers creature.respawn=0
 prop llamas creature.count=2
 prop storm obj.name=storm
@@ -406,7 +406,7 @@ step kill|Rat|4|Drive the four rats out of the barrels
 step collect|story:watertoken|3|Find three water tokens in the empty barrels
 step blueprint|Blueprint_TitaniumTools|1|Take the titanium tools' plans from the smithy hut
 step reach|tollgate|1|Go out along the causeway to the tollgate
-step kill|Screecher|3|Drive the three screechers off the roofs
+step kill|Screecher|1|Drive the screecher off the roofs
 step blueprint|Blueprint_BackpackAdvanced|1|Take the advanced backpack's plans from the packer's hut
 step reach|gull_stacks|1|Climb the gull stacks, the chimney stumps white with birds
 step read|Pip's note|1|Read the note Pip left on the gull stacks

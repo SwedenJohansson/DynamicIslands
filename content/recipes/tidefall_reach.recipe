@@ -139,7 +139,7 @@ call vinecache x=-30 z=55 r=14 seed=7885 items=Rope*3;Nail*10;CopperOre*2
 # ===== Settings, notes, loot (no quest) ===================================================================================
 info title=Tidefall Reach
 info author=Custom Islands
-info description=A big volcanic island whose south half has sunk: a drowned town 8 m down with house walls, a temple of marble columns round a statue and two wrecked boats. On the land a tribe's camp, hot springs and the smoking cone. Screechers, a giant toad, and storm jellies over the drowned town. No quest.
+info description=A big volcanic island whose south half has sunk: a drowned town 8 m down with house walls, a temple of marble columns round a statue and two wrecked boats. On the land a tribe's camp, hot springs and the smoking cone. A screecher, a giant toad, and storm jellies over the drowned town. No quest.
 
 note streetsign Stone at the street's head | TIDEFALL\nThe street went on to the market and the temple.\nIt still does.
 note offeringchest Temple offerings | The offerings under the drowned temple's roof: copper, silver algae, titanium, glass.
@@ -161,7 +161,7 @@ note springsign Sign at the springs | THE WARM POOLS\nThe mountain heats them. B
 note bathbarrel Barrel by the springs | A barrel by the pools: sand, stone, a little copper ore.
 loot bathbarrel Sand*3;Stone*4;CopperOre*2
 prop bathbarrel loot.refill=0
-prop screechers creature.count=2
+prop screechers creature.count=1
 prop toad creature.count=1
 prop jellies creature.count=2
 prop dolphins creature.count=2

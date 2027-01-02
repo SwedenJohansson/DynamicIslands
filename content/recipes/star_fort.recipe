@@ -391,8 +391,8 @@ prop wave2 creature.zone=eastbastion
 prop westbastion zone.id=westbastion
 prop westbastion zone.radius=9
 prop westbastion zone.repeat=never
-prop westbastion zone.message=The third bastion above the cliffs - and the third wave comes out of the sky. Screechers!
-prop wave3 creature.count=3
+prop westbastion zone.message=The third bastion above the cliffs - and the third wave comes out of the sky. A screecher!
+prop wave3 creature.count=1
 prop wave3 creature.respawn=0
 prop wave3 creature.zone=westbastion
 prop southbastion zone.id=southbastion
@@ -449,7 +449,7 @@ step reach|eastbastion|1|Climb to the second bastion, where the boars come up th
 step kill|Warthog|4|Hold off the second wave
 step open|East commander's locker|1|Open the commander's locker on the second bastion
 step reach|westbastion|1|Climb to the third bastion, above the cliffs
-step kill|Screecher|3|Hold off the third wave
+step kill|Screecher|1|Hold off the third wave
 step open|West commander's locker|1|Open the commander's locker on the third bastion
 step reach|southbastion|1|Climb to the fourth bastion, the one over the sea
 step kill|Roach|4|Hold off the scarabs from the sea caves

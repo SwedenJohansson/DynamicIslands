@@ -508,8 +508,8 @@ prop stormcrown beh.hidden=1
 prop stormcrown zone.id=storm_crown
 prop stormcrown zone.radius=8
 prop stormcrown zone.repeat=never
-prop stormcrown zone.message=Screechers dive out of the cloud base!
-prop screechers creature.count=5
+prop stormcrown zone.message=A screecher dives out of the cloud base!
+prop screechers creature.count=1
 prop screechers creature.respawn=0
 prop screechers creature.zone=storm_crown
 
@@ -667,7 +667,7 @@ step collect|story:armclaw|1|Stop the South arm's salt crane
 step reach|arm_west|1|Ride the zipline on to the West arm
 step collect|story:armpower|1|Switch the West arm's generator off
 step read|Arms offline|1|Read the master board in the middle of the crown
-step kill|Screecher|5|Fight off the screechers the storm sends
+step kill|Screecher|1|Fight off the screecher the storm sends
 step open|Arm West locker|1|Open the West arm crew's locker
 step reach|drum_hall|1|Go into the drum hall
 step read|Seeding chemistry|1|Read Dagny's seeding chemistry note

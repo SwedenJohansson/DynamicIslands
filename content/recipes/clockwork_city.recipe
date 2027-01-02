@@ -286,7 +286,7 @@ prop gearcase2 loot.refill=0
 note gearcase3 Third gear's case | Down in the flooded undercroft, wedged in a pipe: the third gear.
 loot gearcase3 story:gear*1;CopperOre*1
 prop gearcase3 loot.refill=0
-note thiefdiary The thief's diary | (on a bench in the observatory, the last pages blotted)\n\nI took the heart of the clock so the city would stop, so I could walk its streets in peace for once without everything ticking at me. Three gears I hid behind the city's own doors. The mainspring I kept.\n\nThe birds up here won't let me down. I'm sorry, Teodor. If anyone puts it back: he founded Horologe at three o'clock exactly. The hands must say THREE, or it won't strike.
+note thiefdiary The thief's diary | (on a bench in the observatory, the last pages blotted)\n\nI took the heart of the clock so the city would stop, so I could walk its streets in peace for once without everything ticking at me. Three gears I hid behind the city's own doors. The mainspring I kept.\n\nThe bird up here won't let me down. I'm sorry, Teodor. If anyone puts it back: he founded Horologe at three o'clock exactly. The hands must say THREE, or it won't strike.
 note stash Thief's stash | The thief's stash: food, a blanket, a lantern - and the clock tower's mainspring in its drum.
 loot stash story:mainspring*1;Cooked_GenericMeat*2;Placeable_Lantern_Metal*1
 prop stash loot.refill=0
@@ -406,8 +406,8 @@ prop crypbubbles zone.radius=3
 prop observatory zone.id=observatory
 prop observatory zone.radius=4
 prop observatory zone.repeat=never
-prop observatory zone.message=The observatory - and the birds that kept the thief up here want you out of it!
-prop screechers creature.count=2
+prop observatory zone.message=The observatory - and the bird that kept the thief up here wants you out of it!
+prop screechers creature.count=1
 prop screechers creature.respawn=0
 prop screechers creature.zone=observatory
 prop towerbalcony zone.id=towerbalcony
@@ -469,7 +469,7 @@ step reach|undercroft|1|Swim through the sea door into the flooded undercroft
 step collect|story:gear|3|Find the third gear in the undercroft
 # Chapter 3 - the bridges
 step reach|observatory|1|Back over the rope bridge to the plaza, then up the steep rope bridge to the observatory
-step kill|Screecher|2|Drive off the screechers
+step kill|Screecher|1|Drive off the screecher
 step read|The thief's diary|1|Read the thief's diary
 step collect|story:mainspring|1|Take the mainspring from the thief's stash
 step reach|towerbalcony|1|Cross the long rope bridge from the observatory down to the clock tower's balcony

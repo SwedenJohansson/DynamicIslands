@@ -387,8 +387,8 @@ prop cisterndark zone.radius=8
 prop arches zone.id=arches
 prop arches zone.radius=10
 prop arches zone.repeat=never
-prop arches zone.message=Up on the arches - and two screechers drop off the piers at you!
-prop screechers creature.count=2
+prop arches zone.message=Up on the arches - and a screecher drops off the piers at you!
+prop screechers creature.count=1
 prop screechers creature.respawn=0
 prop screechers creature.zone=arches
 prop sluice zone.id=sluice
@@ -416,7 +416,7 @@ step collect|story:valvekey|1|Open the water-master's chest at the source for th
 step collect|story:tally|1|Open valve one at the spring house
 step reach|cistern|1|Climb down into the flooded cistern
 step collect|story:tally|2|Dive to valve two on the cistern's floor
-step kill|Screecher|2|Fight off the screechers on the arches
+step kill|Screecher|1|Fight off the screecher on the arches
 step collect|story:tally|3|Open valve three on the middle arch
 step collect|story:tally|4|Open valve four in the sluice house
 step collect|story:castellumkey|1|Open the chest in the city's watch house for the castellum's key

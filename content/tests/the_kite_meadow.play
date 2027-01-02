@@ -6,7 +6,7 @@ offset 0 10
 expect step 0
 expect title Kites Over the Ridge
 wait 5
-expect animals Warthog 5
+expect animals Warthog 3
 expect shown kitesdown
 expect hidden kitesup
 zone cliff_path

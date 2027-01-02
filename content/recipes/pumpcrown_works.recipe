@@ -257,7 +257,7 @@ prop works tint.color=#8e9496
 prop works tint.amount=0.35
 prop skyline tint.color=#7a8088
 prop skyline tint.amount=0.4
-prop screechers creature.count=3
+prop screechers creature.count=1
 prop screechers creature.respawn=0
 prop receipt obj.name=receipt
 prop receipt beh.hidden=1
@@ -271,7 +271,7 @@ prop hallgate else.use=message||AUTHORITY STAFF ONLY. The reader looks at your c
 
 prop boomwinch beh.use=Wind the boom winch
 prop boomwinch if.use=!signal|boomwound
-prop boomwinch on.use=signal||boomwound\ngive||story:boomwinch*1\nshow|receipt\nsound||event:/raft/radar/lever\nmessage||The winch groans round. Out in the channel the boom swings shut - and the screechers nesting on the tower come off it shrieking.
+prop boomwinch on.use=signal||boomwound\ngive||story:boomwinch*1\nshow|receipt\nsound||event:/raft/radar/lever\nmessage||The winch groans round. Out in the channel the boom swings shut - and the screecher nesting on the tower comes off it shrieking.
 prop boomwinch else.use=message||The boom is shut.
 
 note hallsign Purifier hall | HARBOR AUTHORITY - PURIFIER HALL\nAuthority staff only. Coats on.
@@ -352,7 +352,7 @@ quest2 intro=The Authority pays for any hand that winds the boom.
 step2 read|Authority duty roster|1|Read the duty roster in the purifier hall
 step2 reach|boom_tower|1|Go to the boom tower at the end of the point
 step2 collect|story:boomwinch|1|Wind the boom winch
-step2 kill|Screecher|3|Drive off the three screechers circling the boom tower
+step2 kill|Screecher|1|Drive off the screecher circling the boom tower
 step2 read|Authority receipt|1|Read the Authority's receipt in the boom tower
 quest2 done=The Authority remembers its friends. When the city breaks, it will remember you.
 quest2 reward=MetalIngot*3;Glass*2

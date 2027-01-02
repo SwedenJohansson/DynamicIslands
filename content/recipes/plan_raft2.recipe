@@ -11,7 +11,7 @@ plan new Raft 2 - The Drowned Frontier
 plan description A sequel: years after Utopia the sea rises again, and a trail of the old Frontier Corps' stations leads to the last high ground. Ten quest islands of its own on the Receiver, no island of Raft's story - Raft's key blueprints are found along the way. Its main islands are as big as Raft's own big islands, each an hour's play: hills, caves, ruins, wrecks and secrets round the station.
 plan random on
 plan story off
-plan rule beacon | island:Frontier Beacon | start | receiver:500 | A light blinks on a pinnacle of black rock: three short, three long. Birds hold it: take the gear crate at the jetty, or bring a bow and nets. | Frontier Beacon | first | quest
+plan rule beacon | island:Frontier Beacon | start | receiver:500 | A light blinks on a pinnacle of black rock: three short, three long. A stone bird holds it: take the gear crate at the jetty, or bring a bow and nets. | Frontier Beacon | first | quest
 plan rule ferry | island:Saltmarsh Ferry | start | receiver:800 | The beacon's log gives the next station: a ferry's emergency band. | Saltmarsh Ferry | after:beacon | quest
 plan rule cinder | island:Cinderfall | start | receiver:900 | A geothermal plant still reports its pressure: rising. | Cinderfall | after:ferry | quest
 plan rule archive | island:The Sunken Archive | start | receiver:900 | A library's catalogue, read out number by number. | Sunken Archive | after:cinder | quest

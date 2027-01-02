@@ -360,7 +360,7 @@ prop stormsound sound.event=event:/amb/rain_ocean
 prop stormsound sound.volume=0.7
 prop stormsound zone.radius=45
 
-prop screechers creature.count=3
+prop screechers creature.count=1
 prop screechers creature.respawn=0
 prop screechers creature.zone=plateau
 
@@ -416,7 +416,7 @@ step read|Array safety rules|1|Read the safety rules at the foot of the path
 step reach|plateau|1|Climb the path to the plateau
 step collect|story:power|3|Start the three generators in the generator hall
 step read|Grid restored|1|Wire the three rows of rods at their connectors and switch on the grid board
-step kill|Screecher|3|Drive off the screechers the rods drew in
+step kill|Screecher|1|Drive off the screecher the rods drew in
 step reach|bunker|1|Open the control bunker (its keycard is in the generator hall chest)
 step open|Bunker lockers|1|Open the bunker lockers
 step blueprint|Blueprint_MotorWheel|1|Take the engine plans from the bunker lockers

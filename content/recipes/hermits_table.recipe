@@ -86,8 +86,8 @@ island on.arrive=message||A table of rock, straight up out of the sea, snow on i
 
 story hermitkey|Hermit's key|quest:Caravan_KeyMayor|A key on a leather thong, from the lever's box.
 
-note climbnote Climber's note | (nailed to the post at the foot of the cliff)\n\nThe hermit's scaffold: five ladders, one ledge. Don't look down after the ledge.\n\nHe doesn't come down any more. He says whoever climbs up and answers his riddles can have what's in his chest. I got two out of three. The birds came.\n- a climber who won't try again
-note riddles The hermit's riddles | Three riddles, three levers. The answer to all three is the same.\n\nI. The more of me you take, the more you leave behind.\nII. I have a bed but never sleep, a mouth but never speak.\nIII. ...no, that one is about the sea too. They all are.\n\nThe levers: STONES - FOOTSTEPS - TIDES.\nPull the one that answers the first riddle. (The others call my birds.)
+note climbnote Climber's note | (nailed to the post at the foot of the cliff)\n\nThe hermit's scaffold: five ladders, one ledge. Don't look down after the ledge.\n\nHe doesn't come down any more. He says whoever climbs up and answers his riddles can have what's in his chest. I got two out of three. The bird came.\n- a climber who won't try again
+note riddles The hermit's riddles | Three riddles, three levers. The answer to all three is the same.\n\nI. The more of me you take, the more you leave behind.\nII. I have a bed but never sleep, a mouth but never speak.\nIII. ...no, that one is about the sea too. They all are.\n\nThe levers: STONES - FOOTSTEPS - TIDES.\nPull the one that answers the first riddle. (The others call my bird.)
 note hermitchest Hermit's chest | The hermit's chest: a leather jerkin he never wears, a carpenter's plan for detail planks, a few stones from his path, his savings.
 loot hermitchest Equipment_LeatherChest*1;Blueprint_DetailPlank*1;TradeToken*8;Stone*4
 prop hermitchest loot.refill=0
@@ -102,10 +102,10 @@ prop ledgebox loot.refill=0
 
 prop leverstones obj.name=leverstones
 prop leverstones beh.use=Pull the lever marked STONES
-prop leverstones on.use=message||A bell rings somewhere below - and the hermit's birds come up off the ledges, screaming.\nshow|birds\nsound||event:/raft/radar/lever
+prop leverstones on.use=message||A bell rings somewhere below - and the hermit's bird comes up off the ledges, screaming.\nshow|birds\nsound||event:/raft/radar/lever
 prop levertides obj.name=levertides
 prop levertides beh.use=Pull the lever marked TIDES
-prop levertides on.use=message||A bell rings somewhere below - and the hermit's birds come up off the ledges, screaming.\nshow|birds\nsound||event:/raft/radar/lever
+prop levertides on.use=message||A bell rings somewhere below - and the hermit's bird comes up off the ledges, screaming.\nshow|birds\nsound||event:/raft/radar/lever
 prop leverfootsteps obj.name=leverfootsteps
 prop leverfootsteps beh.use=Pull the lever marked FOOTSTEPS
 prop leverfootsteps if.use=!signal|answered
@@ -113,7 +113,7 @@ prop leverfootsteps on.use=message||FOOTSTEPS. The lever drops, a little drawer 
 prop leverfootsteps else.use=message||The drawer is empty now.
 prop birds obj.name=birds
 prop birds beh.hidden=1
-prop birds creature.count=2
+prop birds creature.count=1
 prop birds creature.respawn=0
 prop foot zone.id=foot
 prop foot zone.radius=6

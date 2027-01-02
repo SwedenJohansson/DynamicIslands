@@ -237,6 +237,8 @@ prop treasure30007 treasure.loot=MetalOre*3;CopperOre*2
 # --- Settings, story items, notes, behaviours, quest ----------------------------------------------------------------
 place Creature_GiantOctopus nmoctopus at 22 -98 ground y=0.6
 prop nmoctopus creature.count=1
+prop nmoctopus creature.damage=0.5
+prop nmoctopus creature.health=0.5
 info title=Hollins Cannery
 info author=Custom Islands
 info description=A fish cannery on a tidal shelf as big as Raft's own big islands: Smokehouse Hill with the radio mast that still plays the song, the drowned net loft in a hole off the shore, an old ice cave, a fish-spotter plane - and a corrugated hall, a plank conveyor, a dark cold store and a cage with a boy in it who will not stop humming. The first island of The Lullaby Frequency.
@@ -291,8 +293,8 @@ prop colddark zone.radius=4
 prop coldzone zone.id=coldstore
 prop coldzone zone.radius=2.5
 prop coldzone zone.repeat=never
-prop coldzone zone.message=Something scrabbles in the dark between the racks. Rats - a lot of them.
-prop rats creature.count=6
+prop coldzone zone.message=Something scrabbles in the dark between the racks. Rats.
+prop rats creature.count=3
 prop rats creature.respawn=0
 prop rats creature.zone=coldstore
 
@@ -317,7 +319,7 @@ step collect|story:deskkey|1|Take the foreman's desk key from the mast's deck bo
 step reach|netloft|1|Dive to the drowned net loft in the water past the slipway
 step read|Gutter Jonna Hale's note|1|Breathe in the loft's front room and read the gutter's note
 step collect|story:coldopen|1|Open the cold store with its keypad
-step kill|Rat|6|Deal with the rats in the dark cold store
+step kill|Rat|3|Deal with the rats in the dark cold store
 step collect|story:cagekey|1|Take the rusted cage key from the chest on the foreman's desk
 step open|Pim's tin box|1|Free Pim from the cage in the hall, then open his tin box
 quest done=Pim is on his way to your raft, humming. He says the song comes stronger from an old sanatorium across the water. Tune the Receiver to 800.

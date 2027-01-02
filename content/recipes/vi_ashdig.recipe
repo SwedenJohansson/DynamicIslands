@@ -43,7 +43,7 @@ place VP_ExplosiveBarrel_Pile - at 15 -2 ground sit yaw=40
 scatter "Pickup_Landmark_Iron 1" 3 at 12 8 r=4 seed=15151 free=1.5
 scatter "Pickup_Landmark_Copper 1" 2 at -12 -4 r=5 seed=15152 free=2
 place Creature_StoneBird screechers at -10 8 ground
-prop screechers creature.count=2
+prop screechers creature.count=1
 prop screechers creature.respawn=0
 place Zone_Trigger digzone at 5 -5 ground
 call shallows x=0 z=0 r=38 deep=5 n=1 seed=15153
@@ -51,13 +51,13 @@ call shallows x=0 z=0 r=38 deep=5 n=1 seed=15153
 # --- Settings, notes, quest ---------------------------------------------------------------------------------------
 info title=Ashdig
 info author=Custom Islands
-info description=A small ore mine on a black volcanic island: an ore train of three wagons, an excavator at the cut, a light crane and screechers on the peak.
+info description=A small ore mine on a black volcanic island: an ore train of three wagons, an excavator at the cut, a light crane and a screecher on the peak.
 island on.arrive=message||Black rock and the smell of sulphur. On a terrace above the beach, three ore wagons wait on a track that goes nowhere.
 
 story oresample|Ore sample|Bolt|A bagged ore sample from the boxes by the cut.
 story loaded|Last load|Bolt|The three ore samples, loaded on the lead wagon.
 
-note tally Foreman's tally | ASHDIG - FOREMAN'S TALLY\n\nThree samples left to send. They are in the boxes by the cut.\nLoad them on the lead wagon, then the assay box comes down off the crane hook - that is how the crew got paid.\nMind the screechers on the peak. They take anything that shines.
+note tally Foreman's tally | ASHDIG - FOREMAN'S TALLY\n\nThree samples left to send. They are in the boxes by the cut.\nLoad them on the lead wagon, then the assay box comes down off the crane hook - that is how the crew got paid.\nMind the screecher on the peak. It takes anything that shines.
 note sample1 First sample box | One bagged ore sample.
 loot sample1 story:oresample*1;Stone*2
 prop sample1 loot.refill=0
@@ -87,7 +87,7 @@ quest title=The Last Load
 quest intro=Somebody dug for ore on Ashdig. Find the dig.
 step reach|dig|1|Climb to the dig on the terrace above the beach, by the three ore wagons
 step read|Foreman's tally|1|Read the foreman's tally
-step kill|Screecher|2|Drive off the two screechers
+step kill|Screecher|1|Drive off the screecher
 step collect|story:oresample|3|Open the three small sample chests by the cut
 step collect|story:loaded|1|Load the samples on the lead wagon
 step open|Assay box|1|Open the assay box under the crane

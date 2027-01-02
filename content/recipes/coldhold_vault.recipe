@@ -315,7 +315,7 @@ story flooddoor|The flood door, open|Placeable_Lantern_Metal|The flood door is o
 
 note charter Coldhold charter | THE COLDHOLD - CHARTER\n\nWhat grew before the water is kept here: seeds, records, the beginnings of animals.\nThe vault keeps them for the day the world is green again. Until that day, it keeps itself.\nThe power is on the lever by the generator. The far side is over the crevasse; the line is electric.
 note keepershooks Keeper's hooks | The keepers' hooks: a ring of keys, one tagged cage, far side.
-note odanotes Oda's notes | (Oda Fenn's notebook, from Verdance)\n\nI came alone. Somebody had to see where the seeds went, and the gardeners at home argued so long about who should go that I simply went.\nThe door came down behind me when the ice moved. I put myself in the keepers' cage, the only thing in here still standing straight, and wrote by the light of the screechers' eyes. They are not friendly eyes.\nThe vault went silent on purpose. Nobody here was starving and nobody was sick: they chose to stop talking. There is an old man in the control room who has not answered me in four days.\nThe records will say why. Read them before you touch anything.\n\n- O. F.
+note odanotes Oda's notes | (Oda Fenn's notebook, from Verdance)\n\nI came alone. Somebody had to see where the seeds went, and the gardeners at home argued so long about who should go that I simply went.\nThe door came down behind me when the ice moved. I put myself in the keepers' cage, the only thing in here still standing straight, and wrote by the light of the screecher's eyes. They are not friendly eyes.\nThe vault went silent on purpose. Nobody here was starving and nobody was sick: they chose to stop talking. There is an old man in the control room who has not answered me in four days.\nThe records will say why. Read them before you touch anything.\n\n- O. F.
 note odapack Oda's pack | Oda's pack: rations, her seed tin, and rope she won't need now.
 note canister1 Seed canister crate | A sealed crate: one seed canister, labelled in a neat hand.
 note canister2 Seed canister crate | A sealed crate: one seed canister, frost on its lid.
@@ -372,7 +372,7 @@ prop controlzone zone.message=The control room. Three switches on the wall - and
 prop floodzone zone.id=flood_door
 prop floodzone zone.radius=3
 prop floodzone zone.message=The flood door. Behind it, water - a long way down.
-prop screechers creature.count=3
+prop screechers creature.count=1
 prop screechers creature.respawn=0
 prop screechers creature.zone=far_side
 
@@ -483,7 +483,7 @@ step collect|story:power|1|Pull the generator's lever
 step reach|far_side|1|Ride the electric zipline across the crevasse to the far side
 step open|Oda's pack|1|Free Oda Fenn from the cage (the keepers' hooks have the key) and open her pack
 step read|Oda's notes|1|Read Oda's notes
-step kill|Screecher|3|Drive off the three screechers under the ice cap
+step kill|Screecher|1|Drive off the screecher under the ice cap
 step reach|seed_wing|1|Go into the seed wing
 step collect|story:canister|3|Collect the three seed canisters from their crates
 step reach|record_wing|1|Go into the record wing

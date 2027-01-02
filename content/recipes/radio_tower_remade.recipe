@@ -307,6 +307,8 @@ loot trawlercrate Rope*3;Plank*4;Scrap*2
 
 place Creature_GiantOctopus nmoctopus at 16 -60 ground y=0.6
 prop nmoctopus creature.count=1
+prop nmoctopus creature.damage=0.5
+prop nmoctopus creature.health=0.5
 info title=Radio Tower Remade
 info author=Custom Islands
 info description=Raft's radio tower, made anew on an island as big as Raft's own: a steeper rock, a tower of three storeys climbing it, Antenna Hill and its relay mast, the keeper's cove, Wreckers' Point, Gull Cliffs and a sea cave, the old shark cage on the seabed - and a screecher that has taken the roof. The battery bank fell into the sea in a storm; the radio waits for it. Raft Remade's first island.
@@ -344,8 +346,8 @@ prop roofzone zone.radius=6
 prop roofzone zone.message=The roof - and a nest of wire and bones. Old Beak doesn't share.
 prop oldbeak creature.count=1
 prop oldbeak creature.size=1.6
-prop oldbeak creature.health=4
-prop oldbeak creature.damage=1.5
+prop oldbeak creature.health=1
+prop oldbeak creature.damage=1
 prop oldbeak creature.respawn=0
 prop oldbeak creature.zone=roof
 prop oldbeak tint.color=#3a3a46

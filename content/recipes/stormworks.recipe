@@ -102,7 +102,7 @@ prop rod tint.color=#6b5a4a
 prop rod tint.amount=0.5
 place Bird_Nest - at 28.97 22.09 ground y=0.25 sit
 place Creature_StoneBird screechers at 28.47 21.09 ground y=4
-prop screechers creature.count=3
+prop screechers creature.count=1
 prop screechers creature.respawn=0
 call notebox x=29.47 z=24.59 yaw=200 al=worksnote3
 call tzone x=30.47 z=23.09 al=rodzone id=rod_top r=3 msg="The top of the spur, under the lightning rod. Far off: a pale tower in cold steam."
@@ -329,7 +329,7 @@ step blueprint|Blueprint_BatteryCharger|1|Take the battery charger plans from th
 step reach|weather_room|1|Climb up to the weather room on the roof
 step read|Stormworks note 2|1|Read the second note in the weather room
 step blueprint|Blueprint_BiofuelExtractorAdvanced|1|Take the advanced extractor plans from the weather room
-step kill|Screecher|3|Drive the screechers off the rod spur
+step kill|Screecher|1|Drive the screecher off the rod spur
 step blueprint|Blueprint_EngineControls|1|Take the engine controls and zipline plans from the store on the clay beach
 step blueprint|Blueprint_ZiplineTool|1|Take the zipline plans from the store on the clay beach too
 step reach|stormridge|1|Climb the ridge behind the works and watch the lightning

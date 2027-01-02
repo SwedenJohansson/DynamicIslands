@@ -379,7 +379,7 @@ prop skyline tint.amount=0.5
 prop stormsound sound.event=event:/amb/rain_ocean
 prop stormsound sound.volume=0.7
 prop stormsound zone.radius=60
-prop screechers creature.count=4
+prop screechers creature.count=1
 prop screechers creature.respawn=0
 prop authsecret obj.name=authsecret
 prop authsecret beh.hidden=1
@@ -535,7 +535,7 @@ quest title=The Council in the Storm
 quest intro=The councils meet on the Crown tonight, in the storm - and Crane will be in the chair. You carry the valve log, the ledger page and Dobbs's complaints. Make for the four council roofs on the Crown and go up onto the landing roof.
 step reach|landing_roof|1|Make for the four council roofs and go up onto the landing roof
 step read|Storm bulletin|1|Read the storm bulletin
-step kill|Screecher|4|Drive the four screechers off the roofs
+step kill|Screecher|1|Drive the screecher off the roofs
 step collect|story:shutters|1|Crank the landing roof's storm shutters shut
 step reach|authority_roof|1|Cross to the Authority's roof
 step read|Authority demand|1|Read the Authority's demand

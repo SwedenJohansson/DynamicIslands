@@ -349,6 +349,8 @@ prop treasure32007 treasure.loot=MetalOre*3;CopperOre*2;Hinge*1
 
 place Creature_GiantOctopus nmoctopus at -10 80 ground y=0.6
 prop nmoctopus creature.count=1
+prop nmoctopus creature.damage=0.5
+prop nmoctopus creature.health=0.5
 info title=Wreckers' Cove
 info author=Custom Islands
 info description=A green crescent around a shallow cove: a wreckers' hamlet on the shore, the schooner Marigold wrecked on the reef at the mouth, a smugglers' den in a sea cave, a lookout mast on the hill, a pilot's house drowned off the shore - and on the point the false lantern that lured her there. Inspired by Raft's Vasagatan and Radio Tower.
@@ -395,7 +397,7 @@ prop den zone.message=The smugglers' den: crates from a dozen ships - and someth
 prop lanterntop zone.id=lantern
 prop lanterntop zone.radius=4
 prop lanterntop zone.message=The false lantern: a floodlight, a red beacon and a fire basket, all pointing out to sea.
-prop rats creature.count=4
+prop rats creature.count=3
 prop rats creature.respawn=0
 prop rats creature.zone=den
 
@@ -412,7 +414,7 @@ step read|Marigold's log|1|Read her log in the wheelhouse
 step open|Captain's chest|1|Open the captain's chest under the bunk in the Marigold's cabin
 step collect|story:denkey|1|Take the smugglers' tally key on its tarred cord
 step reach|den|1|Find the smugglers' den, the sea cave in the cliff
-step kill|Rat|4|Drive the rats out of the den
+step kill|Rat|3|Drive the rats out of the den
 step open|Smugglers' strongbox|1|Open the strongbox at the back of the den
 step reach|crownfoot|1|Jory has the key: take the cut steps up the hill with the lookout mast
 step reach|crowntop|1|Climb Jory's Crown to the lookout mast

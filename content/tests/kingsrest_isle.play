@@ -5,7 +5,7 @@ island Kingsrest Isle
 offset 0 0
 expect animals Bear 1
 expect animals Warhorse 1
-expect animals Screecher 2
+expect animals Screecher 1
 expect animals Dolphin 2
 wait 5
 kill Screecher

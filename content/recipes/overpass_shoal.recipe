@@ -292,6 +292,8 @@ place Creature_GiantCrab nmcrab at 24 56 ground
 prop nmcrab creature.count=1
 place Creature_MantisShrimp nmshrimp at 108 0 ground y=0.6
 prop nmshrimp creature.count=1
+prop nmshrimp creature.damage=0.75
+prop nmshrimp creature.health=0.75
 info title=Overpass Shoal
 info author=Custom Islands
 info description=A highway that climbs out of the sea over a grassy embankment and ends in the air - its lower half under water, rusted cars still on it. The second island of The Sunken Kingdom.

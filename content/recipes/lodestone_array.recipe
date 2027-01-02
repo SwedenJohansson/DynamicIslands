@@ -230,8 +230,8 @@ prop coilsoff beh.hidden=1
 
 prop ringzone zone.id=ring
 prop ringzone zone.radius=6
-prop ringzone zone.message=The landing ring. Screechers rise off the arms!
-prop screechers creature.count=4
+prop ringzone zone.message=The landing ring. A screecher rises off the arms!
+prop screechers creature.count=1
 prop screechers creature.respawn=0
 prop screechers creature.zone=ring
 
@@ -337,7 +337,7 @@ quest title=Shutting the Crown
 quest intro=The Lodestone Array, 30 m over the sea. Make for the tall lightning mast and land on its ring.
 step reach|ring|1|Make for the Array; land on its landing ring by the generator
 step read|Array operating manual|1|Read the Array's operating manual
-step kill|Screecher|4|Drive the screechers off the landing ring
+step kill|Screecher|1|Drive the screecher off the landing ring
 step open|Ring locker|1|Open the ring locker
 step collect|story:arraypower|1|Start the Array's generator
 step read|Coil status|1|Read the coil status board

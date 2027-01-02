@@ -328,6 +328,8 @@ clear from 48.74 -25.76 to 55.56 -21.99 r=3.6 all body only=^TP_(BigRock03|Small
 # ===== Settings, story items, notes, behaviours, quest (19 steps) =========================================================
 place Creature_GiantOctopus nmoctopus at -64 60 ground y=0.6
 prop nmoctopus creature.count=1
+prop nmoctopus creature.damage=0.75
+prop nmoctopus creature.health=0.75
 info title=The Sunken Liner
 info author=Custom Islands
 info description=Icy rocks in a cold sea, and between them on the sea floor a great liner broken in two: her ballroom still holds a breath of air, her purser's safe the Polar Star sapphire - and something with lamps lives in her stern. Lifeboat 7's survivors left a log on the biggest rock.
@@ -397,7 +399,7 @@ prop purser zone.radius=5
 prop purser zone.message=The purser's office, fallen from the stern and half buried in silt. His safe sits in the corner.
 prop deeplamps creature.count=2
 prop deeplamps creature.size=1.4
-prop deeplamps creature.health=2
+prop deeplamps creature.health=1.5
 prop deeplamps creature.respawn=0
 prop deeplamps creature.zone=stern
 prop wreckdark atmo.fog=#0e2a3a

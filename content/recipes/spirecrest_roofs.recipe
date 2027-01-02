@@ -338,8 +338,8 @@ prop beaconlight obj.name=beaconlight
 prop beaconzone zone.id=beacon
 prop beaconzone zone.radius=6
 prop beaconzone zone.repeat=never
-prop beaconzone zone.message=The beacon roof. The light on the mast still turns - and screechers nest round it!
-prop screechers creature.count=2
+prop beaconzone zone.message=The beacon roof. The light on the mast still turns - and a screecher nests by it!
+prop screechers creature.count=1
 prop screechers creature.respawn=0
 prop screechers creature.zone=beacon
 prop hens creature.count=3
@@ -446,15 +446,15 @@ pop
 
 # 01-02 (player report: the first fights came unannounced, with no gear): supplies on the way in, before the first fight
 place "Box Small" gearcrate at 1.7 -13.5 h=5.05 sit yaw=270
-note gearcrate Rooftop gear box | Left for whoever climbs up: a bow, arrows and salve. Screechers nest round the beacon. Do not go up empty-handed.
+note gearcrate Rooftop gear box | Left for whoever climbs up: a bow, arrows and salve. A screecher nests by the beacon. Do not go up empty-handed.
 loot gearcrate Bow*1;Arrow_Stone*18;HealingSalve*3
 prop gearcrate loot.refill=0
 
 quest title=The Rooftops
-quest intro=A beacon on drowned rooftops, still calling: "Commons sealed. Do not answer." Climb onto the beacon roof. Screechers circle the light: bring a bow, or take the box by the hen coop.
+quest intro=A beacon on drowned rooftops, still calling: "Commons sealed. Do not answer." Climb onto the beacon roof. A screecher circles the light: bring a bow, or take the box by the hen coop.
 step reach|beacon|1|Climb onto the beacon roof in the middle
 step read|Pelagic Network distress card|1|Read the distress card in the beacon hut
-step kill|Screecher|2|Drive the screechers off the beacon
+step kill|Screecher|1|Drive the screecher off the beacon
 step blueprint|Blueprint_Reciever|1|Take the receiver plans from the beacon hut's chest
 step blueprint|Blueprint_Antenna|1|Take the antenna plans from the toolbox on the bridge by the beacon
 step read|Rooftop caretaker's diary|1|Read the caretaker's diary in the roof garden

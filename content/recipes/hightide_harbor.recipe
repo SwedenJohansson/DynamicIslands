@@ -451,7 +451,7 @@ prop fishhall zone.radius=4.5
 prop fishhall zone.message=The fish hall - and a bear rising from the gutting tables, a bigger one behind it!
 prop lamptower zone.id=lamptower
 prop lamptower zone.radius=5
-prop lamptower zone.message=The lamp tower's top - and screechers nesting round the cold lamp!
+prop lamptower zone.message=The lamp tower's top - and a screecher nesting by the cold lamp!
 prop bear creature.count=1
 prop bear creature.respawn=0
 prop bear creature.zone=fishhall
@@ -460,7 +460,7 @@ prop bigbear creature.size=1.3
 prop bigbear creature.health=2
 prop bigbear creature.respawn=0
 prop bigbear creature.zone=fishhall
-prop lampbirds creature.count=2
+prop lampbirds creature.count=1
 prop lampbirds creature.respawn=0
 prop lampbirds creature.zone=lamptower
 
@@ -494,7 +494,7 @@ step collect|story:workskey|1|Fit the fuse and throw the works' switch
 step open|Valve house chest|1|Open the valve house's chest with its key
 step collect|story:lampoil|3|Gather three oil cans: valve house chest, box on the Mary, sunken Heron's hold
 step reach|lamptower|1|Climb the lamp tower, the tall tower with the dark harbour lamp
-step kill|Screecher|2|Drive the screechers off the lamp tower
+step kill|Screecher|1|Drive the screecher off the lamp tower
 step collect|story:safecode|1|Fill the harbour lamp and light it
 step talk|Nell Garrow|1|Talk to Nell Garrow at the ruined net loft house by the water
 step reach|hh_trail|1|Find the foot of the trail up Gull Head, the hill with the pilot mast

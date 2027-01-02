@@ -562,6 +562,8 @@ prop treasure26391 treasure.loot=MetalIngot*2;TitaniumOre*1;Battery*1
 
 place Creature_MantisShrimp nmshrimp at -48 36 ground y=0.6
 prop nmshrimp creature.count=1
+prop nmshrimp creature.damage=0.75
+prop nmshrimp creature.health=0.75
 info title=Shelter Atoll
 info author=Custom Islands
 info description=An atoll of palms as big as Raft's own islands: a lagoon, a lookout post on a tall dune, the civil defence's outer works round it - Radar Hill, a barrier of pillboxes and runway lights, a patrol boat sunk in the channel, a decontamination maze - and on the islet in the middle, a concrete slab with a hatch. Civil Defence Shelter No. 7 lies buried underneath: seven dark rooms, rats in the bunks and a dry generator. Bring a light.

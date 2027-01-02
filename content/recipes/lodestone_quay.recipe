@@ -126,6 +126,8 @@ note mailcrate Mail plane's cargo | The mail plane's cargo crate: parcels for th
 place Note_Paper pilotnote at -40 30 ground drop yaw=60
 place Creature_StoneGiant boars2 at -24 54 ground
 prop boars2 creature.count=1
+prop boars2 creature.health=0.5
+prop boars2 creature.damage=0.5
 # --- The tide office, drowned off the south-west point (-9 m): a secret with an air pocket -------------------------
 call hw_sunkhouse x=-50 z=-62 h=-9 yaw=40 a=tideoffice chest=tidechest air=tideair bub=tidebub dal=tidedoor
 call hw_zone x=-50 z=-62 al=tidez id=tideoffice r=7 h=1 msg="The harbour's tide office, nine metres down. It went under the day the hill went up."

@@ -136,7 +136,7 @@ call vinecache x=-60 z=-40 r=14 seed=7854 items=Rope*3;Nail*10;CopperOre*2
 # ===== Settings, notes, loot (no quest) ===================================================================================
 info title=Kingsrest Isle
 info author=Custom Islands
-info description=A big green island with a ruined castle on its west hill, a village of thatched huts, an idol and a ring of marble columns on two rocky peaks and a rope bridge hanging between them. A bear, screechers and a warhorse without its rider. No quest.
+info description=A big green island with a ruined castle on its west hill, a village of thatched huts, an idol and a ring of marble columns on two rocky peaks and a rope bridge hanging between them. A bear, a screecher and a warhorse without its rider. No quest.
 
 note gatesign Stone by the gate | KINGSREST\nThe king's peace holds inside these walls.\nThe walls have not held for a long time.
 note lordsbook The lord's book | KINGSREST\n\nThe last of the masons left with the spring boats. The towers will not go higher now.\nThe village keeps the fire and the old idol on the west peak. I keep the hall.\nWe hung a bridge to the east peak where the white stones stand. One crossing at a time.\nThe bear in the north woods is older than the castle. Leave him be.
@@ -158,7 +158,7 @@ note offeringchest Offering chest | Gifts left for the white stones: titanium, s
 loot offeringchest TitaniumOre*2;SilverAlgae*2;CopperIngot*2;HoneyComb*2
 prop offeringchest loot.refill=0
 prop warhorse creature.count=1
-prop screechers creature.count=2
+prop screechers creature.count=1
 prop dolphins creature.count=2
 
 posts off

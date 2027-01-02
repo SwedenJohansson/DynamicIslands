@@ -432,10 +432,10 @@ prop lamp4light beh.hidden=1
 
 prop strip zone.id=strip
 prop strip zone.radius=12
-prop strip zone.message=Albatross Field: a runway of rolled coral, rusting hangars, a tower with its windows intact. Gulls - no, screechers - on the hangar roofs.
+prop strip zone.message=Albatross Field: a runway of rolled coral, rusting hangars, a tower with its windows intact. A gull - no, a screecher - on the hangar roofs.
 prop hangars zone.id=hangars
 prop hangars zone.radius=12
-prop hangars zone.message=The screechers lift off the hangar roofs, screaming, and come for you!
+prop hangars zone.message=The screecher lifts off the hangar roofs, screaming, and comes for you!
 prop powerbunker zone.id=powerbunker
 prop powerbunker zone.radius=4
 prop powerbunker zone.message=The power bunker: a big generator, cold, and cables running out under the sand towards the tower.
@@ -445,7 +445,7 @@ prop ditchedzone zone.message=Lt. Ruiz's fighter on the lagoon floor, nose down 
 prop tower zone.id=tower
 prop tower zone.radius=4
 prop tower zone.message=The tower's glass cab: the whole atoll below, the runway, the lagoon - and a radio set, waiting.
-prop gulls creature.count=3
+prop gulls creature.count=1
 prop gulls creature.respawn=0
 prop gulls creature.zone=hangars
 
@@ -477,7 +477,7 @@ quest title=Long Patrol
 quest intro=An atoll airfield, closed the night one flight didn't come home. The commander left an order in the operations hut. Start on the runway.
 step reach|strip|1|Land on the coral runway
 step read|Commander's last order|1|Read the commander's last order in the operations hut
-step kill|Screecher|3|Drive the screechers off the hangar roofs
+step kill|Screecher|1|Drive the screecher off the hangar roofs
 step collect|story:avgas|2|Fetch two full drums from the fuel dump on the little islet
 step collect|story:power|1|Take the drums to the power bunker and start the generator
 step reach|ditched|1|Dive to the fighter that ditched in the lagoon

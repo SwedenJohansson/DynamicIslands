@@ -306,13 +306,13 @@ prop pitedge zone.message=The trail ends above the scrap pit. Laughing from unde
 prop stilts zone.id=stilts
 prop stilts zone.radius=3
 prop stilts zone.message=The fortress's stilts: two ladders lashed end to end, up to the King's deck.
-prop pack creature.count=3
+prop pack creature.count=2
 prop pack creature.respawn=0
 prop pack creature.zone=pit
 prop alpha creature.count=1
 prop alpha creature.size=2.2
-prop alpha creature.health=5
-prop alpha creature.damage=2
+prop alpha creature.health=2
+prop alpha creature.damage=1.25
 prop alpha creature.respawn=0
 prop alpha creature.zone=pit
 prop alpha tint.color=#4a3a2a
@@ -335,7 +335,7 @@ step reach|lookout|1|Climb the caravan watchtower and look out over the crescent
 step reach|gate|1|Winch the gate open and step outside the wall
 step reach|pitedge|1|Follow the trail down the shore to the edge of the scrap pit
 step reach|pit|1|Go down into the scrap pit
-step kill|Hyena|4|Clear the scrap pit of the hyena pack and its alpha
+step kill|Hyena|3|Clear the scrap pit of the hyena pack and its alpha
 step read|Scrapper's note|1|Search the vans in the pit for the last scrapper's note
 step read|King's pit sign|1|Read the painted sign at the pit's edge
 step reach|stilts|1|Climb the ridge to the foot of the fortress's stilts

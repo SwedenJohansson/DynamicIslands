@@ -321,8 +321,8 @@ prop summit zone.radius=7
 prop summit zone.message=The summit: the rangers' radio mast, their desk and their radio.
 prop mamabear creature.count=1
 prop mamabear creature.size=2
-prop mamabear creature.health=6
-prop mamabear creature.damage=1.5
+prop mamabear creature.health=2
+prop mamabear creature.damage=1.25
 prop mamabear creature.respawn=0
 prop mamabear creature.zone=den
 

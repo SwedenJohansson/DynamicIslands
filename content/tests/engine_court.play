@@ -19,8 +19,7 @@ expect step 3
 use outercrank
 expect hidden outergate
 expect step 4
-kill Screecher
-expect animals Screecher 0
+zone outer_gate
 expect step 5
 zone middle_ring
 expect step 6
@@ -38,10 +37,13 @@ read Ines's watch
 expect step 11
 zone drone_bay
 expect step 12
-# (a play's kill skips the phase: on.defeat gives both story items)
-kill Caravan screecher
-wait 3
+use droneswitch
+expect story dronedown 0
+use droneplug
 expect story dronehurt 1
+expect step 13
+use droneswitch
+wait 3
 expect story dronedown 1
 expect step 14
 read Drone log

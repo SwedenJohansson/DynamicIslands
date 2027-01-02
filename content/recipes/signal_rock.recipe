@@ -313,11 +313,11 @@ story coil|Transmitter coil|CircuitBoard|A heavy copper coil from the relay tran
 loot coilcrate story:coil*1;Bolt*3;Scrap*4
 prop coilcrate loot.refill=0
 
-note rignote Rigger Dmitri Vos's note | D. VOS, RIGGER, RELAY SR-4\n\nRuth, if you come out here looking for me: I've gone off with the last boat.\n\nI bought the new coil for the transmitter myself, out of my own pay, because the company never sent one. Then the crane arm snapped in the storm and dropped it in the cove, crate and all. It's still down there. The puffers have moved in round it.\n\nYou owe me for that coil. I know you'll say the company owes me. Fine. Get the coil up, fit it, and light the beacon on the mast, and we'll call it even.\n\nThe mast ladder is not a lookout, management says. The screechers on the ridge agree with them. Go up fast.\n\nWhat I saved I buried at the far end of this headland. If I'm not back by spring, it's yours.
-note log Operator's log | Day 212. The mainland has been silent for a week. I keep sending on the old frequency anyway.\n\nDay 219. Storm. The crane arm snapped while I was lifting the spare transmitter coil to the roof - coil, crate and arm all went into the cove. It's only five metres deep there. I'll dive for it when the swell drops.\n\nDay 220. The swell isn't dropping, and screechers have taken the ridge. Without that coil the transmitter is dead.\n\nDay 223. Taking the boat to look for the others. If you read this: the coil is in a crate on the cove floor, on the seaward side. Fit it in the transmitter and the station will print the last message it caught.\n\n- R. Okafor, operator, relay station SR-4
+note rignote Rigger Dmitri Vos's note | D. VOS, RIGGER, RELAY SR-4\n\nRuth, if you come out here looking for me: I've gone off with the last boat.\n\nI bought the new coil for the transmitter myself, out of my own pay, because the company never sent one. Then the crane arm snapped in the storm and dropped it in the cove, crate and all. It's still down there. The puffers have moved in round it.\n\nYou owe me for that coil. I know you'll say the company owes me. Fine. Get the coil up, fit it, and light the beacon on the mast, and we'll call it even.\n\nThe mast ladder is not a lookout, management says. The screecher on the ridge agrees with them. Go up fast.\n\nWhat I saved I buried at the far end of this headland. If I'm not back by spring, it's yours.
+note log Operator's log | Day 212. The mainland has been silent for a week. I keep sending on the old frequency anyway.\n\nDay 219. Storm. The crane arm snapped while I was lifting the spare transmitter coil to the roof - coil, crate and arm all went into the cove. It's only five metres deep there. I'll dive for it when the swell drops.\n\nDay 220. The swell isn't dropping, and a screecher has taken the ridge. Without that coil the transmitter is dead.\n\nDay 223. Taking the boat to look for the others. If you read this: the coil is in a crate on the cove floor, on the seaward side. Fit it in the transmitter and the station will print the last message it caught.\n\n- R. Okafor, operator, relay station SR-4
 note printout Signal printout | SR-4 RELAY - LAST BUFFERED MESSAGE\n\n...TO ANY STATION... THIS IS THE CARAVAN... WE HAVE WATER AND SHELTER FOR ALL WHO COME... FOLLOW THE BEACONS TO THE CARAVAN... REPEAT, FOLLOW THE BEACONS...\n\n[END OF BUFFER]\n\nUnder it, in pencil: "Light the beacon so they know we're still here."
 note notice Relay Station SR-4 | AUTHORISED PERSONNEL ONLY\n\nTransmitter maintenance: every Monday.\nThe mast ladder is NOT a lookout.\n\n- Management
-note sign Signal Rock | Relay station SR-4 - the walkway to the station.\nMind the screechers on the ridge.
+note sign Signal Rock | Relay station SR-4 - the walkway to the station.\nMind the screecher on the ridge.
 note bottle A message in a bottle | Ruth - we made it to the caravan. Come along when the radio works again, and bring that coil money you owe me. - D.
 
 prop hum sound.event=event:/exploring/relaystation/electricity
@@ -346,7 +346,7 @@ prop deck zone.radius=5
 prop deck zone.message=The relay station's deck. The radio room door stands open.
 prop masttop zone.id=masttop
 prop masttop zone.radius=2.5
-prop masttop zone.message=The wind howls up here. Screechers lift off the ridge!
+prop masttop zone.message=The wind howls up here. A screecher lifts off the ridge!
 prop beaconswitch zone.id=beaconswitch
 prop beaconswitch zone.radius=2.5
 prop beaconswitch obj.name=beaconswitch
@@ -356,7 +356,7 @@ prop beacon obj.name=beacon
 prop beacon beh.hidden=1
 prop beacon beh.spin=60
 
-prop screechers creature.count=2
+prop screechers creature.count=1
 prop screechers creature.zone=masttop
 prop puffers creature.count=2
 

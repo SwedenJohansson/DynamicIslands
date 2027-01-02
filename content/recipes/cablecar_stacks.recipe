@@ -182,7 +182,7 @@ island on.arrive=message||Green towers of rock standing in the sea, one behind a
 story fuse|Spare fuse|quest:Temperance_ControlRod|A big ceramic fuse in a wooden case, from the supply car's spares.
 story vaultkey|Summit vault key|quest:Caravan_KeyMayor|The summit vault's key, kept where only climbers go.
 
-note oplog Operator's log | SKYLINE CABLEWAY - OPERATOR'S LOG\n\nMon: Shore station fuse blew. Spare was in the supply car - which came off the cable at the first span and went into the sea. It's down there, in its spares box.\nWed: Screechers in the mid station's wheel house. Two of them. Nobody goes up.\nThu: High station brakes locked on. The lineman's up there with the procedure - something about the order.\nFri: Closing the line. I'm walking down. The cars go by themselves once each station's fixed - fuse, birds, brakes.\n- R. Okafor, operator
+note oplog Operator's log | SKYLINE CABLEWAY - OPERATOR'S LOG\n\nMon: Shore station fuse blew. Spare was in the supply car - which came off the cable at the first span and went into the sea. It's down there, in its spares box.\nWed: A screecher in the mid station's wheel house. Nobody goes up.\nThu: High station brakes locked on. The lineman's up there with the procedure - something about the order.\nFri: Closing the line. I'm walking down. The cars go by themselves once each station's fixed - fuse, birds, brakes.\n- R. Okafor, operator
 note supplycar Supply car's spares box | The supply car's spares box, on the sea floor: bolts, grease - and a big spare fuse in its wooden case.
 loot supplycar story:fuse*1;Bolt*2;Scrap*2
 prop supplycar loot.refill=0
@@ -223,10 +223,10 @@ prop car1 beh.use=Ride car one to the mid station
 prop car1 if.use=signal|power1
 prop car1 on.use=message||The doors slide, the car lurches out over the water - the stack slides away below you -\nsound||event:/exploring/zipline/zipline_engine\nwait|6\nteleport|midstation\nmessage||- and bumps into the mid station.
 prop car1 else.use=message||Car one. No power - the shore station's fuse is blown.
-prop screechers creature.count=2
+prop screechers creature.count=1
 prop screechers creature.respawn=0
 prop screechers creature.zone=midstation
-prop screechers on.defeat=signal||power2\nhide|wheel2\nshow|wheel2spin\nmessage||The last screecher falls. With the nest out of the wheel house the bullwheel creaks round - car two is running.
+prop screechers on.defeat=signal||power2\nhide|wheel2\nshow|wheel2spin\nmessage||The screecher falls. With the nest out of the wheel house the bullwheel creaks round - car two is running.
 prop wheel2 obj.name=wheel2
 prop wheel2spin obj.name=wheel2spin
 prop wheel2spin beh.hidden=1
@@ -235,7 +235,7 @@ prop car2 obj.name=car2
 prop car2 beh.use=Ride car two to the high station
 prop car2 if.use=signal|power2
 prop car2 on.use=message||Up again, higher, the mist going past the windows -\nsound||event:/exploring/zipline/zipline_engine\nwait|6\nteleport|highstation\nmessage||- the high station.
-prop car2 else.use=message||Car two won't move with screechers nesting in its wheel.
+prop car2 else.use=message||Car two won't move with a screecher nesting in its wheel.
 prop brakeblue obj.name=brakeblue
 prop brakeblue beh.use=Release the BLUE brake
 prop brakeblue on.use=message||The blue brake hisses off.\nsignal||b1\nsound||event:/raft/radar/lever
@@ -274,7 +274,7 @@ prop midstation obj.name=midstation
 prop midstation zone.id=midstation
 prop midstation zone.radius=7
 prop midstation zone.repeat=never
-prop midstation zone.message=The mid station - and a shriek from the wheel house. Two screechers come out of their nest!
+prop midstation zone.message=The mid station - and a shriek from the wheel house. A screecher comes out of its nest!
 prop highstation obj.name=highstation
 prop highstation zone.id=highstation
 prop highstation zone.radius=7
@@ -317,7 +317,7 @@ step reach|shorestation|1|Make for the cable line on the sea stacks, then climb 
 step read|Operator's log|1|Read the operator's log
 step collect|story:fuse|1|Dive for the spare fuse in the chest by the fallen supply car under the shore station
 step reach|midstation|1|Fit the fuse and ride car one to the mid station
-step kill|Screecher|2|Drive the screechers out of the wheel house
+step kill|Screecher|1|Drive the screecher out of the wheel house
 step reach|highstation|1|Ride car two to the high station
 step read|Lineman's note|1|Read the lineman's note by the brake panel
 step reach|summit|1|Release the three brakes in the right order and ride car three to the summit
@@ -327,7 +327,7 @@ step reach|mast|1|Climb the signal mast
 step collect|story:vaultkey|1|Open the small box at the top of the mast for the vault key
 step open|Summit vault|1|Open the summit vault
 step reach|landing|1|Ride the express car down to the beach
-quest done=The Skyline runs again: fuse, birds and brakes, and the fastest ride on any island you know.
+quest done=The Skyline runs again: fuse, bird and brakes, and the fastest ride on any island you know.
 quest reward=Rope*4;Bolt*3;Cooked_GenericMeat*2
 
 save Cablecar Stacks

@@ -1073,7 +1073,7 @@ prop ppburrowz zone.message=The raptor burrow. Bones, a feeding trough - and a s
 # ===== Settings, story items, notes, behaviours, quest (28 steps, 4 chapters) =============================================
 info title=Primeval Park
 info author=Custom Islands
-info description=A park of giant beasts on a jungle crescent, dark since a storm blew its fuses and the staff fled: ironback boars loose from their paddock, screechers in the aviary, a leviathan in the show lagoon - and behind the great gate, the park's Queen. Bring the power back and see the whole park.
+info description=A park of giant beasts on a jungle crescent, dark since a storm blew its fuses and the staff fled: ironback boars loose from their paddock, a screecher in the aviary, a leviathan in the show lagoon - and behind the great gate, the park's Queen. Bring the power back and see the whole park.
 # (the jump course's stacks: the reach grid has no hops across gaps; the play climbs them. The visitor centre's rooms: the
 # 0.95 m grid has no spot in the lobby's 1 m doorway, CIReachTrace 12-08; the play walks in through it)
 island reach.byplay=Fossil stacks;Top block;Gift shop crate;Restaurant fridge;Chief engineer's report
@@ -1085,7 +1085,7 @@ story queenkey|Queen's paddock key|quest:Varuna_CraneKey|The Queen's keeper's ke
 
 note evacnotice Evacuation notice | PRIMEVAL PARK - EVACUATION NOTICE\n\nStorm warning. All guests and staff to the dock for the last boat.\nThe park is closing until further notice.\n\nDo NOT leave the tour road. Do NOT feed the animals. Do NOT go past the great gate.\n\n- Park Management
 note engreport Chief engineer's report | CHIEF ENGINEER - STORM DAMAGE\n\nAll three master fuses blew in the storm. The power house is dead, the fences are dead, the gates are dead.\n\nSpare fuses: one in the maintenance shed behind this building, one in the boar keeper's locker by the paddock (the ironbacks broke out - careful), one in the river ride's tour boat that sank at the station.\n\nPut all three in the master switch at the power house and the control room will print a keeper's gate card.\n\nThe Queen's keeper dropped his key in the show lagoon running from the leviathan. Nobody went in after it.
-note aviarynotes Aviary keeper's notes | AVIARY - KEEPER'S NOTES\n\nThe screechers went wild when the fences died. Three of them, nesting on my platform.\nThe Queen is the founder's pride: a bear twice the size of any bear living. He built the great gate for her, and his lodge behind it, and kept his own vault there.\nThe gate wants power, a gate card and the Queen's keeper's key. All three.
+note aviarynotes Aviary keeper's notes | AVIARY - KEEPER'S NOTES\n\nThe last screecher went wild when the fences died. It nests on my platform.\nThe Queen is the founder's pride: a bear twice the size of any bear living. He built the great gate for her, and his lodge behind it, and kept his own vault there.\nThe gate wants power, a gate card and the Queen's keeper's key. All three.
 note farewell Founder's farewell | (on the founder's desk in the keeper lodge)\n\nTo whoever has come this far: you have seen my park. Every animal in it was bred to be bigger than nature meant, and the Queen biggest of all. I thought people would come to wonder at them. They came to be frightened.\n\nThe storm was a mercy. The park is closed.\n\nWhat I kept back for the day it ended is in the vault beside this desk. Take it, and plant something that grows the size it should.\n\n- The Founder
 note fuse1box Maintenance shed box | The maintenance shed's spares box: wire, tape - and a big fuse in its packing.
 loot fuse1box story:fuse*1;Rope*2;Bolt*2
@@ -1177,7 +1177,7 @@ prop river zone.radius=8
 prop river zone.message=The river ride's station. Tour boats drift on their lines - and one lies on the bottom by the platform.
 prop aviary zone.id=aviary
 prop aviary zone.radius=8
-prop aviary zone.message=Inside the aviary - and the screechers come off their nests at you!
+prop aviary zone.message=Inside the aviary - and the screecher comes off its nest at you!
 prop lagoonshow zone.id=lagoonshow
 prop lagoonshow zone.radius=12
 prop lagoonshow zone.message=The show lagoon. Seats for a thousand. Below the feeding platform, something as long as a boat turns over.
@@ -1191,7 +1191,7 @@ prop ironbacks creature.respawn=0
 prop ironbacks creature.zone=boarpaddock
 prop ironbacks tint.color=#4a4a50
 prop ironbacks tint.amount=0.5
-prop aviarybirds creature.count=3
+prop aviarybirds creature.count=1
 prop aviarybirds creature.respawn=0
 prop aviarybirds creature.zone=aviary
 prop leviathan creature.count=1
@@ -1255,7 +1255,7 @@ step collect|story:fuse|3|Dive for the third fuse, in the box in the sunken tour
 step collect|story:gatecard|1|Fit the fuses at the power house and take the gate card the control room prints
 # Chapter 3 - the aviary and the lagoon
 step reach|aviary|1|Climb to the keeper's platform in the aviary
-step kill|Screecher|3|Drive the screechers off their nests
+step kill|Screecher|1|Drive the screecher off its nest
 step read|Aviary keeper's notes|1|Read the aviary keeper's notes
 step reach|lagoonshow|1|Go down to the show lagoon's feeding platform
 step kill|Angler fish|1|Face the leviathan of the show lagoon
@@ -1275,7 +1275,7 @@ step read|Founder's farewell|1|Read the founder's farewell in the keeper lodge
 step open|Founder's vault|1|Open the founder's vault
 step blueprint|Blueprint_Cropplot_Large_Tier3|1|Take the large crop plot plans from the founder's vault
 step blueprint|Blueprint_Recycler|1|Take the recycler plans from the founder's vault
-quest done=The park's lights burn on an empty park. The ironbacks, the screechers, the leviathan, the Queen - you've seen them all. The founder's last wish is in your hands: plant something that grows the size it should.
+quest done=The park's lights burn on an empty park. The ironbacks, the screecher, the leviathan, the Queen - you've seen them all. The founder's last wish is in your hands: plant something that grows the size it should.
 quest reward=MetalIngot*8;Bolt*8;Plastic*12
 
 # Buried treasure (one of the story line's last islands): titanium ore on top of Raft's own treasure loot - the metal detector finds it, the shovel digs it

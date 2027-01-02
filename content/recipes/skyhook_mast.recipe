@@ -254,7 +254,7 @@ story liftride|Skylift ride|Placeable_Lantern_Metal|You rode the station's skyli
 story chartkey|Chart locker key|Placeable_PaperBundle|A small brass key on a wire tag: the Albatross's chart locker, from Nell Okafor's tool chest.
 story gear2|Gear of the Second Tide|Bolt|A bronze gear with teeth cut like waves, bigger than the first. Two of three.
 
-note mooringlog Mooring log | SKYHOOK MOORING STATION - LOG\n\nAirship "Albatross", Prof. I. Kett, moored 0600. Took on water and gas. She left a box in the cabin strongbox "for whoever follows with the first gear".\n\n1100: Syndicate launch sighted. The professor cast off in a hurry - she said she was flying on to "the Fang".\n\n1130: The Albatross is down. Wind took her into the stack. The professor got out. Screechers nest on the mast again; the lift still works.
+note mooringlog Mooring log | SKYHOOK MOORING STATION - LOG\n\nAirship "Albatross", Prof. I. Kett, moored 0600. Took on water and gas. She left a box in the cabin strongbox "for whoever follows with the first gear".\n\n1100: Syndicate launch sighted. The professor cast off in a hurry - she said she was flying on to "the Fang".\n\n1130: The Albatross is down. Wind took her into the stack. The professor got out. A screecher nests on the mast again; the lift still works.
 note strongbox Mast cabin strongbox | Kett's box: a bronze gear wrapped in her scarf - the Gear of the Second Tide - and the station's zipline handle, its tag "for the quick way down".
 loot strongbox story:gear2*1;ZiplineTool*1;MetalIngot*3;Scrap*3
 prop strongbox loot.refill=0
@@ -286,8 +286,8 @@ prop lifttop zone.radius=2
 prop masttop zone.id=mast_top
 prop masttop zone.radius=7
 prop masttop zone.repeat=never
-prop masttop zone.message=Wings beat over the mast - screechers, nesting in the lattice!
-prop screechers creature.count=2
+prop masttop zone.message=Wings beat over the mast - a screecher, nesting in the lattice!
+prop screechers creature.count=1
 prop screechers creature.respawn=0
 prop screechers creature.zone=mast_top
 prop wreckshore zone.id=wreck_shore
@@ -299,7 +299,7 @@ quest intro=A sea stack with a mast on top. Kett flew from here. Go to the stack
 step reach|stack_foot|1|Go to the foot of the stack
 step read|Mooring log|1|Read the mooring log
 step collect|story:liftride|1|Ride the skylift up the stack
-step kill|Screecher|2|Drive off the screechers nesting on the mast
+step kill|Screecher|1|Drive off the screecher nesting on the mast
 step open|Mast cabin strongbox|1|Open the strongbox in the mast cabin
 step reach|wreck_shore|1|Take the zipline down to the wreck's shore
 step reach|cragfoot|1|Find the path up Gull Crag, the crag with the signal mast

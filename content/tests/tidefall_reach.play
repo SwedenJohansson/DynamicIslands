@@ -3,7 +3,7 @@
 # and its chest and barrel, the hot springs, the buried tin. Points as in its recipe.
 island Tidefall Reach
 offset 0.6696 20.9889
-expect animals Screecher 2
+expect animals Screecher 1
 expect animals Giant toad 1
 expect animals Storm jelly 2
 expect animals Dolphin 2

@@ -227,7 +227,7 @@ story startkey|Start key|quest:Temperance_ReactorKey|The rig's start key on a re
 story diesel|Can of diesel|quest:Vasagatan_GasTank|A jerrycan of diesel from the tank stack, for the start generator.
 story valvetag|Valve tag|quest:Tangaroa_Token|A brass tag from a closed valve: SHUT.
 
-note handover Manager's handover | RIG SEVENTEEN - HANDOVER TO THE SALVAGE CREW\n\nShe needs one cold start to blow the lines clean before she's towed. Start key in my locker in the control room; diesel for the start generator on the tank stack (rope bridge off the main deck).\n\nWARNING: she ALWAYS catches fire on a cold start. Three valves feed it - the wellhead (cellar deck), the pump room and the flare line (main deck). Shut each and its fire dies. The lifeboat bay's fire door shuts two minutes after the alarm; the override lever on the cellar deck by the bay door gives you two more.\n\nAnd the birds on the derrick bite.\n- D. Okoro, rig manager
+note handover Manager's handover | RIG SEVENTEEN - HANDOVER TO THE SALVAGE CREW\n\nShe needs one cold start to blow the lines clean before she's towed. Start key in my locker in the control room; diesel for the start generator on the tank stack (rope bridge off the main deck).\n\nWARNING: she ALWAYS catches fire on a cold start. Three valves feed it - the wellhead (cellar deck), the pump room and the flare line (main deck). Shut each and its fire dies. The lifeboat bay's fire door shuts two minutes after the alarm; the override lever on the cellar deck by the bay door gives you two more.\n\nAnd the bird on the derrick bites.\n- D. Okoro, rig manager
 note checklist Restart checklist | COLD START - CHECKLIST\n\n1. Diesel in the start generator.\n2. Start key in, turn to START.\n3. When the alarm goes: down the stairs, valve one (wellhead), valve two (pump room), valve three (flare line).\n4. Lifeboat. Don't look back.
 note managerlocker Manager's locker | Okoro's locker: his overalls, a hard hat, a flask - and the start key on its red tag.
 loot managerlocker story:startkey*1;Hat_Construction*1;PlasticBottle_Water*1
@@ -332,8 +332,8 @@ prop landing zone.message=The boat landing at the foot of a rusty leg. A ladder 
 prop derrick zone.id=derrick
 prop derrick zone.radius=8
 prop derrick zone.repeat=never
-prop derrick zone.message=The derrick - and the birds that nest in it don't want you here!
-prop screechers creature.count=2
+prop derrick zone.message=The derrick - and the bird that nests in it doesn't want you here!
+prop screechers creature.count=1
 prop screechers creature.respawn=0
 prop screechers creature.zone=derrick
 prop controlroom zone.id=controlroom
@@ -360,7 +360,7 @@ quest title=Cold Start
 quest intro=An old rig among red sea stacks. The manager left a handover for the salvage crew at the top of the landing's ladder.
 step reach|landing|1|Make for the tall derrick and tie up at the rig's boat landing
 step read|Manager's handover|1|Climb the ladder to the cellar deck and read the manager's handover
-step kill|Screecher|2|Drive the screechers off the derrick
+step kill|Screecher|1|Drive the screecher off the derrick
 step collect|story:startkey|1|Open the manager's locker in the control room for the start key
 step collect|story:diesel|1|Cross the rope bridge to the tank stack and open the fuel chest for diesel
 step read|Restart checklist|1|Read the restart checklist on the control desk

@@ -291,7 +291,7 @@ prop dview zone.message=Nine old ships frozen into one sheet of ice, their masts
 # --- Settings, story item, notes, behaviours, quest ----------------------------------------------------------------------
 info title=Saga Drift
 info author=Custom Islands
-info description=Nine old whaling ships lashed hull to hull and frozen into the ice: a city with plank streets, a smelter yard, a council cabin, a chapel - and no one in it but rats and screechers. The seventh island of The Frozen Horizon.
+info description=Nine old whaling ships lashed hull to hull and frozen into the ice: a city with plank streets, a smelter yard, a council cabin, a chapel - and no one in it but rats and a screecher. The seventh island of The Frozen Horizon.
 island on.arrive=message||Nine masts in the fog, and not a light among them. The best radio on the white sea - silent.
 
 story chapelcode|The chapel's code|Placeable_Lantern_Metal|You typed the charter's year into the chapel strongbox's keypad.
@@ -365,7 +365,7 @@ prop yardzone zone.message=The smelter yard - once the flensing deck. Cold furna
 prop councilzone zone.id=council
 prop councilzone zone.radius=4
 prop councilzone zone.message=The council cabin. Something scuttles in the rendering house across the ice.
-prop screechers creature.count=3
+prop screechers creature.count=1
 prop screechers creature.respawn=0
 prop screechers creature.zone=gangway
 prop rats creature.count=4
@@ -386,7 +386,7 @@ quest title=The Floating City
 quest intro=Nine ships frozen into one city - and silent. Make for the forest of masts and climb the gangway.
 step reach|gangway|1|Make for the nine ships; climb the gangway onto the ice
 step read|City charter|1|Read the city charter by the gangway
-step kill|Screecher|3|Drive off the three screechers nesting on the masts
+step kill|Screecher|1|Drive off the screecher nesting on the masts
 step blueprint|Blueprint_SmelterElectric|1|Take the electric smelter's plans from the smelter yard
 step read|Council cabin minutes|1|Read the council cabin minutes
 step read|Sparks' farewell|1|Find the banished radio man's tent on the ice outside the ships

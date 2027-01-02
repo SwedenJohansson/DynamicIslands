@@ -148,6 +148,8 @@ call hatchcache x=58 z=13 r=3 seed=12134 alias=ruinhatch chest=ruincellar items=
 call ar_plane x=-58 z=14 h=3 yaw=120 al=mailplane crate=planecrate
 place Creature_Frosthorn planebear at -48 22 ground
 prop planebear creature.count=1
+prop planebear creature.health=0.5
+prop planebear creature.damage=0.5
 prop planebear creature.respawn=0
 # (REACH 10-30 G1 + R 10-31: the letter lay under the plane's wing, where nobody stands up, and the sand off the wing's
 # edge was boxed in by the wing and the body too - now on the open sand past the crate, 6.5 m from the body)

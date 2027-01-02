@@ -244,14 +244,14 @@ island on.arrive=message||Two headlands and a line of sea stacks across the stra
 
 prop huts tint.color=#6f5a46
 prop huts tint.amount=0.5
-prop screechers creature.count=2
+prop screechers creature.count=1
 prop screechers creature.respawn=0
 prop turtle creature.count=1
 
 story linepower|Line power|Note_Paper|The telegraph line's generator runs again.
 story linewire|Line connected|Note_Paper|Stack 4's connector is joined: the line is live to the far end.
 story cagekey|Cage key|Placeable_Lantern_Metal|The key of the cage outside the last telegraph hut, from the telegraph cabinet.
-note codesheet Telegraph code sheet | COASTAL POST TELEGRAPH - CODE SHEET\n\nThe line runs from this hut down eight stacks to the last hut. Generator first, then the connector on stack 4.\n\nCabinet code, in the line's own numbers:\n--... ..--- ....- .----\n(dashes count from five: --... is 7)\n\nThe screechers nest on stack 6 every spring. Take a spear.
+note codesheet Telegraph code sheet | COASTAL POST TELEGRAPH - CODE SHEET\n\nThe line runs from this hut down eight stacks to the last hut. Generator first, then the connector on stack 4.\n\nCabinet code, in the line's own numbers:\n--... ..--- ....- .----\n(dashes count from five: --... is 7)\n\nA screecher nests on stack 6 every spring. Take a spear.
 prop generator obj.name=generator
 prop generator beh.use=Start the generator
 prop generator if.use=!signal|linepower
@@ -325,7 +325,7 @@ step read|Telegraph code sheet|1|Read the telegraph code sheet
 step collect|story:linepower|1|Start the generator by the first hut
 step reach|stack_4|1|Ride the line's zipline to stack 4
 step collect|story:linewire|1|Join the line at stack 4's connector
-step kill|Screecher|2|Drive the screechers off stack 6
+step kill|Screecher|1|Drive the screecher off stack 6
 step reach|last_hut|1|Ride the line down to the last hut
 step open|Telegraph cabinet|1|Open the telegraph cabinet with the code from the sheet
 step blueprint|Blueprint_MotorWheel|1|Take the engine plans

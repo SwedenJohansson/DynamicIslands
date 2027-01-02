@@ -387,7 +387,7 @@ prop cistern zone.radius=5
 prop cistern zone.message=Black water, the cold of a church - and far down, a light swinging, coming up.
 prop lamptop zone.id=lamptop
 prop lamptop zone.radius=4
-prop lamptop zone.message=The gallery. Gulls - no, screechers - burst off the lamp house!
+prop lamptop zone.message=The gallery. A gull - no, a screecher - bursts off the lamp house!
 prop cisternthing creature.count=1
 prop cisternthing creature.size=1.4
 prop cisternthing creature.health=2
@@ -395,7 +395,7 @@ prop cisternthing creature.respawn=0
 prop cisternthing creature.zone=cistern
 prop cisternthing tint.color=#2a3442
 prop cisternthing tint.amount=0.5
-prop gulls creature.count=2
+prop gulls creature.count=1
 prop gulls creature.respawn=0
 prop gulls creature.zone=lamptop
 prop goats creature.count=2
@@ -424,7 +424,7 @@ quest intro=A lighthouse on a rock in the fog, dark for three nights. Two keeper
 step reach|landing|1|Climb the landing stair onto the keepers' rock
 step read|Head Keeper Shale's diary|1|Read the head keeper's diary in the cottage
 step read|Keeper Lusk's diary|1|Read the assistant keeper's diary in the oil store under the lighthouse
-step kill|Screecher|2|Climb to the dark lamp gallery and drive the screechers off it
+step kill|Screecher|1|Climb to the dark lamp gallery and drive the screecher off it
 step kill|Angler fish|1|Go down into the flooded cistern and face what lives in it
 step open|Lamp room locker|1|Bring up the oil, light the lamp, sound the foghorn - and open the lamp room's locker
 step blueprint|Blueprint_HeadLight|1|Take the headlamp plans from the lamp room locker

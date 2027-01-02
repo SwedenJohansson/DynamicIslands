@@ -160,7 +160,7 @@ place Note_Paper newsnote at -26 -61 ground drop yaw=60
 # --- Settings, story items, notes, behaviours, quest ----------------------------------------------------------------
 info title=Altitude Market
 info author=Custom Islands
-info description=The quay's market town, torn into the sky 30 m up and as big as Raft's own big islands: caravans and tents on a rock plate, Pylon Hill with the cable car's top pylon, a toll house in ruins, a smugglers' hole, a newspaper plane, a cable-car station grown shut with vines, a clock tower full of screechers, a zipline and a ballast crane over the drop. The fourth island of The Gravity Sea.
+info description=The quay's market town, torn into the sky 30 m up and as big as Raft's own big islands: caravans and tents on a rock plate, Pylon Hill with the cable car's top pylon, a toll house in ruins, a smugglers' hole, a newspaper plane, a cable-car station grown shut with vines, a clock tower with a screecher on it, a zipline and a ballast crane over the drop. The fourth island of The Gravity Sea.
 island on.arrive=message||A market in the sky: caravans, tents, a clock tower - and a crane leaning out over nothing.
 
 story clockcode|Clock tower keypad open|Note_Paper|The clock tower room's keypad, unlocked with the crier's code.
@@ -212,8 +212,8 @@ prop clockroom else.open=message||The tower room's chest is bolted from the keyp
 prop towerzone zone.id=clocktower
 prop towerzone zone.radius=9
 prop towerzone zone.repeat=never
-prop towerzone zone.message=Screechers! They nest round the clock tower.
-prop screechers creature.count=4
+prop towerzone zone.message=A screecher! It nests on the clock tower.
+prop screechers creature.count=1
 prop screechers creature.respawn=0
 prop screechers creature.zone=clocktower
 
@@ -239,7 +239,7 @@ step read|Market crier's board|1|Read the crier's board in the square
 step reach|station|1|Cut the vines and go into the cable-car station
 step blueprint|Blueprint_AnchorStationaryAdvanced|1|Take the advanced anchor plans from the station office
 step blueprint|Blueprint_MetalDetector|1|Take the metal detector plans from the station office
-step kill|Screecher|4|Drive the screechers off the clock tower
+step kill|Screecher|1|Drive the screecher off the clock tower
 step open|Clock tower room|1|Open the clock tower room's chest (the crier's code)
 step blueprint|Blueprint_Firework|1|Take the firework plans from the fireworks stall
 step blueprint|Blueprint_ZiplineBase|1|Take the zipline base plans from the rigger's chest

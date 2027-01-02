@@ -369,7 +369,7 @@ prop antezone zone.radius=3
 prop antezone zone.repeat=never
 prop antezone zone.message=Dark, dry air - and a rustling. The floor is moving. Scarabs!
 prop antezone on.enter=sound||event:/amb/wreck_creaks
-prop scarabs creature.count=8
+prop scarabs creature.count=5
 prop scarabs creature.size=0.8
 prop scarabs creature.respawn=0
 prop scarabs creature.zone=antechamber
@@ -402,7 +402,7 @@ step collect|story:seal|1|Dig up the tomb seal a few paces from the obelisk, tom
 step reach|processional|1|Walk the processional way to the tomb
 step collect|story:sealset|1|Set the seal in the plinth before the tomb
 step reach|antechamber|1|Go into the antechamber
-step kill|Roach|8|Fight off the scarabs
+step kill|Roach|5|Fight off the scarabs
 step read|Wall of the Flood|1|Read the Wall of the Flood
 step read|Wall of the Engine|1|Read the Wall of the Engine
 step read|Wall of the Strait|1|Read the Wall of the Strait
