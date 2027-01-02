@@ -2681,30 +2681,54 @@ namespace DynamicIslands
 			StartTest(CaveInsideRoutine(only, shots));
 		}
 
-		/// <summary>The places where one falls through the cut ground into the hollow under a cave's hill (CaveGround.Holes; Ashfall 2027-01-02), from the map's middle.</summary>
+		/// <summary>A place of the world as a recipe and a play say it: from the middle of the island's map (1000 m wide; the ground brought into a world
+		/// is only the shaped part of it, up to 18 m off the middle).</summary>
+		static string FromMiddle(IslandWorldState.Entry e, Vector3 at)
+		{
+			Vector3 p = e.Root.transform.InverseTransformPoint(at) - new Vector3(500f, 0f, 500f);
+			return "(" + p.x.ToString("0.0") + ", " + p.z.ToString("0.0") + ") from the map's middle";
+		}
+
+		/// <summary>The places where one falls through the cut ground into the hollow under a cave's hill (CaveGround.Holes; Ashfall 2027-01-02), the gaps in
+		/// the hill's own skin (CaveMountain.SkinGaps; Old Mine Islet 2027-01-02) and a den's lining seen from outside, as a recipe's places.
+		/// With the check's word shots a picture of each, at most 4 an island.</summary>
 		static void HolesInto(IslandWorldState.Entry e, List<string> lines)
 		{
-			if (e == null || e.Root == null || e.Root.GetComponentInChildren<CaveGround>(true) == null) return;
+			if (e == null || e.Root == null) return;
 			float from = Time.realtimeSinceStartup;
-			int looks;
+			int looks, shot = 0;
+			Action<Vector3> above = at => { if (shot++ < 4) QueueCheckShot("hole_" + e.Name + "_" + shot, at + new Vector3(5f, 20f, 4f), at, true); };
+			CaveMountain[] hills = e.Root.GetComponentsInChildren<CaveMountain>(true);
+			int gaps = 0;
+			foreach (CaveMountain hill in hills)
+				foreach (var h in hill.SkinGaps())
+				{
+					gaps++;
+					lines.Add("a hole in the hill's skin at " + FromMiddle(e, h.Key) + ", " + h.Key.y.ToString("0.0") + " m over the sea, " + h.Value.x.ToString("0.0") + " m2, " + (h.Value.y >= 79f ? "no end" : h.Value.y.ToString("0.0") + " m deep"));
+					above(h.Key);
+				}
+			if (hills.Length > 0) Log("  " + e.Name + ": " + gaps + " hole(s) in the skin of its " + hills.Length + " hill(s)");
+			if (e.Root.GetComponentInChildren<CaveGround>(true) == null) return;
 			List<KeyValuePair<Vector3, Vector2>> holes = CaveGround.Holes(e.Root.transform, out looks);
-			Terrain land = e.Root.GetComponentInChildren<Terrain>();
 			foreach (var h in holes)
 			{
-				Vector3 p = h.Key - (land != null ? land.transform.position + new Vector3(land.terrainData.size.x, 0f, land.terrainData.size.z) * 0.5f : e.Position);
-				lines.Add("a hole in the ground over the caves at (" + p.x.ToString("0.0") + ", " + p.z.ToString("0.0") + ") from the map's middle, " + h.Value.x.ToString("0.00") + " m2, " + (h.Value.y >= 79f ? "no end" : h.Value.y.ToString("0.0") + " m deep"));
+				lines.Add("a hole in the ground over the caves at " + FromMiddle(e, h.Key) + ", " + h.Key.y.ToString("0.0") + " m over the sea, " + h.Value.x.ToString("0.00") + " m2, " + (h.Value.y >= 79f ? "no end" : h.Value.y.ToString("0.0") + " m deep"));
+				above(h.Key);
 			}
 			Log("  " + e.Name + ": " + holes.Count + " hole(s) in the cut ground over its caves, " + looks + " looks, " + Took(from));
-			// (a den's lining or its wall's strip to the ceiling standing out of the hill: a spike in the hill's face, Beacon Saddle 2027-01-02)
+			// (a den's lining or its wall's strip to the ceiling seen from outside: a spike in the hill's face, Beacon Saddle 2027-01-02)
 			foreach (Transform den in e.Root.GetComponentsInChildren<Transform>(true).Where(t => t.Find(CaveTool.PlugName) != null).ToArray())
 			{
-				Vector3 worst;
-				int n = CaveCorner.StandsOut(den, out looks, out worst);
+				Vector3 worst, eye;
+				from = Time.realtimeSinceStartup;
+				int n = CaveCorner.StandsOut(den, out looks, out worst, out eye);
 				if (n < 0) continue;
-				Vector3 p = worst - (land != null ? land.transform.position + new Vector3(land.terrainData.size.x, 0f, land.terrainData.size.z) * 0.5f : e.Position);
-				string at = " at (" + p.x.ToString("0.0") + ", " + p.z.ToString("0.0") + ") from the map's middle, " + worst.y.ToString("0.0") + " m over the sea";
-				Log("  " + e.Name + ": " + den.name + ", " + n + " of " + looks + " place(s) of its lining out of the hill" + (n > 0 ? at : ""));
-				if (n > 0) lines.Add("a den's lining stands out of the hill, " + n + " place(s)," + at);
+				string at = " at " + FromMiddle(e, worst) + ", " + worst.y.ToString("0.0") + " m over the sea";
+				Log("  " + e.Name + ": " + den.name + ", " + n + " of " + looks + " place(s) of its lining seen from outside" + (n > 0 ? at : "") + ", " + Took(from));
+				if (n == 0) continue;
+				lines.Add("a den's lining is seen from outside, " + n + " place(s)," + at);
+				// (from where it is seen, 12 m off or nearer)
+				if (shot++ < 4) QueueCheckShot("lining_" + e.Name + "_" + shot, worst + Vector3.ClampMagnitude(eye - worst, 12f), worst, true);
 			}
 		}
 

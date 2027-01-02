@@ -1290,6 +1290,16 @@ namespace DynamicIslands
 			Check(ref ok, !CaveMountain.SeaCut(-8f, -4.5f, -10f), "a surface deep under the water: kept");
 			Check(ref ok, !CaveMountain.SeaCut(3f, 2f, -0.5f), "over shore ground under 1 m of water: kept (the shore ring's)");
 			Check(ref ok, !CaveMountain.SeaCut(6f, 5f, 0.8f), "over dry ground: kept");
+			// (a gap in the hill's skin is shut only with the hill all round it: Old Mine Islet 2027-01-02)
+			var gap = new bool[9, 9]; var open = new bool[9, 9];
+			gap[2, 2] = gap[3, 3] = true; // (a pair, closed in)
+			gap[6, 6] = true; open[7, 7] = true; // (beside a way in)
+			gap[0, 5] = true; // (at the edge)
+			Check(ref ok, CaveMountain.ClosedIn(gap, open, 12).OrderBy(c => c).SequenceEqual(new[] { 20, 30 }), "a gap closed in all round: shut, one beside a way in or at the grid's edge not");
+			Check(ref ok, CaveMountain.ClosedIn(gap, open, 1).Count == 0, "a gap bigger than asked for: left");
+			var hill = new float[4, 5]; for (int i = 0; i < 20; i++) hill[i / 5, i % 5] = 6f; hill[1, 2] = -0.3f; hill[2, 2] = 7f;
+			CaveMountain.FillLevel(hill, new List<int> { 7, 12 });
+			Check(ref ok, Mathf.Abs(hill[1, 2] - 6f) < 0.1f && hill[2, 2] == 7f, "a pit filled to the hill round it, a higher cell in it left");
 			if (ok) Log("PASS: cave sea cut"); else Fail("cave sea cut");
 		}
 

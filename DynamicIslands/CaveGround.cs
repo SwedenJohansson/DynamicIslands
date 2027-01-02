@@ -2154,8 +2154,9 @@ namespace DynamicIslands.Editor
 
 		const float SheetThrough = 0.04f;
 
-		/// <summary>Cut cells with no hill over them closed with rock. Off: no island has shown such a hole yet (CIGroundIslands looks for them).</summary>
-		public static bool CloseCells;
+		/// <summary>Cut cells with no hill over them closed with rock (Frostgold Creek, two holes of 0.5 and 1.8 m2 beside its den, 9 and 5 m deep,
+		/// 2027-01-02). Tests (CISeamless holes off): left open.</summary>
+		public static bool CloseCells = true;
 		const float HoleDeep = 1f, HoleStep = 0.3f;
 
 		/// <summary>
@@ -2167,7 +2168,7 @@ namespace DynamicIslands.Editor
 		static bool OpenAt(Terrain land, Vector3 o, float sx, float sz, int x, int z, HashSet<Collider> rock, float roof, System.Func<Vector3, float> skin, float deep)
 		{
 			const int n = 16;
-			int some = 0;
+			int some = 0, need = deep < HoleDeep ? 1 : 2; // (beside an open one: a corner of it alone - Gannet Cliff, two slits 0.15 m wide with the sky in them beside what was closed, 2027-01-02)
 			for (int i = 0; i < n; i++)
 				for (int j = 0; j < n; j++)
 				{
@@ -2176,7 +2177,7 @@ namespace DynamicIslands.Editor
 					if (p.y - skin(p) <= deep) continue;
 					if (p.y < roof && !float.IsInfinity(Nearest(p + Vector3.up * 0.02f, Vector3.up, roof - p.y + 1f, rock, true))) continue;
 					if (!OpenUnder(p, rock, deep)) continue;
-					if (++some >= 2) return true;
+					if (++some >= need) return true;
 				}
 			return false;
 		}
@@ -2186,6 +2187,16 @@ namespace DynamicIslands.Editor
 		{
 			float under = Nearest(p, Vector3.down, 80f, rock, false);
 			return under > deep && (float.IsInfinity(under) || !float.IsInfinity(Nearest(p + Vector3.down * (under + 0.1f), Vector3.down, 80f, rock, false)));
+		}
+
+		/// <summary>Whether a player could stand over a point of the ground: not inside a boulder or other solid thing of the island's, 1.5 m free over it.</summary>
+		static bool RoomOver(Vector3 p, Transform island)
+		{
+			Physics.queriesHitBackfaces = true;
+			float near = float.PositiveInfinity; bool inSolid = false;
+			foreach (RaycastHit h in Physics.RaycastAll(p + Vector3.up * 0.05f, Vector3.up, 100f, ~0, QueryTriggerInteraction.Ignore))
+				if (h.distance < near && h.collider.transform.IsChildOf(island)) { near = h.distance; inSolid = h.normal.y > 0f; }
+			return !inSolid && near >= 1.5f;
 		}
 
 		/// <summary>
@@ -2232,6 +2243,8 @@ namespace DynamicIslands.Editor
 									foreach (RaycastHit hit in Physics.RaycastAll(p + Vector3.up * 100f, Vector3.down, 180f, ~0, QueryTriggerInteraction.Ignore))
 										if (hit.collider.transform.IsChildOf(island) && (hit.point.y <= p.y + 0.5f || hit.collider == skin || rock.Contains(hit.collider))) deep = Mathf.Min(deep, Mathf.Max(0f, p.y - hit.point.y));
 									if (deep <= 1f || !OpenUnder(p, rock, 1f)) continue;
+									// (as OpenAt: under the caves' own rock it is no open ground; nor where nobody can stand or look in)
+									if (!float.IsInfinity(Nearest(p + Vector3.up * 0.02f, Vector3.up, 100f, rock, true)) || !RoomOver(p, island)) continue;
 									found[new Vector2Int(x * nx + i, z * nz + j)] = new Vector3(p.x, deep, p.z);
 								}
 						}
@@ -2254,7 +2267,7 @@ namespace DynamicIslands.Editor
 										if (found.TryGetValue(by, out v)) { found.Remove(by); todo.Push(new KeyValuePair<Vector2Int, Vector3>(by, v)); }
 									}
 							}
-							if (n < 6) continue; // (under 0.09 m2: nobody falls through)
+							if (n < 14) continue; // (under 0.2 m2: nobody falls through)
 							Vector3 mid = sum / n; mid.y = o.y + land.SampleHeight(mid);
 							got.Add(new KeyValuePair<Vector3, Vector2>(mid, new Vector2(n * sx / nx * sz / nz, most)));
 						}

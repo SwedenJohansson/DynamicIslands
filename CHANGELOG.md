@@ -20,6 +20,8 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 - **Easier first islands** (players): the animals and bosses on the first four islands of every storyline are weaker and fewer, and no island has more than one screecher (the bird that drops stones) at a time.
 - **Fixed: Places nobody could get to or out of** (players): Saga Drift's berg cave has a ramp out again, Embers Isle's lava tunnel a path up from the beach and its
   sea chest a way past the cliff; Hightide Harbor's trail starts from a beach and Cablecar Stacks has a shore to climb out on.
+- **Fixed: Holes in the hills over caves** (players and island makers): on some islands with caves (Old Mine Islet, Ironreef Caverns, Rootweave Caves, Frostgold Creek...) one could fall through the ground
+  or into a pit over the cave; they are closed. The flat plate of rock that hung under the water behind some caves, over deep sea, is gone too.
 - **Ten giants of the deep sea** (players and island makers): sawfish, hammerhead, nautilus, thunder ray, whorl shark, plesiosaur, spider crab, armoured fish, colossal squid and mosasaur, four to nine
   metres long, from medium to very hard. They live in the deep water round islands and guard what lies under them; nobody has to fight them. Every attack shows itself before it comes, below half their
   health the hard ones get quicker and the very hard ones do something new. In the editor they are under Sea creatures ([guide, monsters](docs/GUIDE.md)).

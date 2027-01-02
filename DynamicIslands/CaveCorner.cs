@@ -202,35 +202,42 @@ namespace DynamicIslands.Editor
 			return false;
 		}
 
-		/// <summary>Whether a point of the lining is seen from before the den: nothing stands over it straight out, nor a little aside or under (two
-		/// of the four; not through the arch). The rock round the mouth is the hill's skin in one place and CaveMouthCover's in another.</summary>
-		static bool SeenOutside(Transform plug, Vector3 p, Vector3 at)
+		/// <summary>Tests: how many places of a den's lining, or of its wall's strip to the ceiling (CaveTool.PlugLid), a player outside sees past
+		/// everything else (-1: it has neither, or no hill): from 20 spots before the den, 8 to 64 m off, and 6 on the hill beside and behind
+		/// it, eyes 1.7 m over the ground, the hill or the sea there. Not through the arch. worst: the one seen from most of them; eye: one of
+		/// those. (The wall's outside is only drawn: it has a collider here while this looks. Without it the lining behind it was counted as
+		/// standing out of the hill, 11 islands of 20 on 2027-01-02.)</summary>
+		public static int StandsOut(Transform den, out int looks, out Vector3 worst, out Vector3 eye)
 		{
-			int open = 0;
-			foreach (Vector3 d in new[] { new Vector3(0f, 0f, 1f), new Vector3(0.2f, 0f, 1f), new Vector3(-0.2f, 0f, 1f), new Vector3(0f, -0.2f, 1f) })
-			{
-				bool way = false;
-				for (float z = 0f; z <= 4f && !way; z += 1f) way = CaveTool.WayInQ(p.x + d.x * z, p.y + d.y * z) < 1.2f;
-				if (way) continue;
-				Vector3 dir = plug.TransformDirection(d).normalized;
-				if (!Physics.Raycast(at + dir * 0.05f, dir, 60f, ~0, QueryTriggerInteraction.Ignore)) open++;
-			}
-			return open >= 2;
-		}
-
-		/// <summary>Tests: how many places of a den's lining, or of its wall's strip to the ceiling (CaveTool.PlugLid), stand more than 5 cm out of
-		/// the hill's skin (-1: it has neither, or no hill). worst: one of them, in the world.</summary>
-		public static int StandsOut(Transform den, out int looks, out Vector3 worst)
-		{
-			looks = 0; worst = Vector3.zero;
+			looks = 0; worst = eye = Vector3.zero;
 			Transform plug = den != null ? den.Find(CaveTool.PlugName) : null;
 			CaveMountain hill = den != null ? den.GetComponentInParent<CaveMountain>() : null;
 			Collider skin = hill != null && hill.Skin != null ? hill.Skin.GetComponent<Collider>() : null;
 			if (plug == null || skin == null) return -1;
-			int outside = 0; bool any = false, backs = Physics.queriesHitBackfaces;
+			int outside = 0, most = 0; bool any = false, backs = Physics.queriesHitBackfaces;
+			Transform drawn = plug.Find(CaveTool.PlugOutName), mouth = plug.Find(CaveMouthCover.Name);
+			MeshFilter outer = drawn != null ? drawn.GetComponent<MeshFilter>() : null;
+			GameObject face = null;
 			Physics.queriesHitBackfaces = true;
 			try
 			{
+				if (outer != null && outer.sharedMesh != null)
+				{
+					face = new GameObject("CavePlugLook") { layer = 2 };
+					face.transform.SetParent(drawn, false);
+					face.AddComponent<MeshCollider>().sharedMesh = outer.sharedMesh;
+				}
+				Physics.SyncTransforms();
+				var eyes = new List<Vector3>();
+				Vector3 mid = plug.TransformPoint(new Vector3(CaveTool.WayInMiddle.x, CaveTool.WayInMiddle.y, CaveTool.WallPlane)), ahead = plug.forward; ahead.y = 0f; ahead.Normalize();
+				foreach (float turn in new[] { 0f, 25f, -25f, 50f, -50f, 90f, -90f, 180f })
+					foreach (float far in Mathf.Abs(turn) > 60f ? new[] { 8f, 16f } : new[] { 8f, 16f, 32f, 64f })
+					{
+						Vector3 p = mid + Quaternion.AngleAxis(turn, Vector3.up) * ahead * far; float y = 0f; // (the sea)
+						foreach (RaycastHit h in Physics.RaycastAll(new Vector3(p.x, mid.y + 100f, p.z), Vector3.down, 250f, ~0, QueryTriggerInteraction.Ignore))
+							if (h.point.y > y && (h.collider is TerrainCollider || h.collider == skin || mouth != null && h.collider.transform == mouth)) y = h.point.y;
+						eyes.Add(new Vector3(p.x, y + 1.7f, p.z));
+					}
 				foreach (string name in new[] { Name, CaveTool.PlugName + "Lid" })
 				{
 					Transform t = plug.Find(name);
@@ -242,17 +249,38 @@ namespace DynamicIslands.Editor
 					for (int i = 0; i + 2 < tri.Length; i += 3)
 						foreach (Vector3 p in new[] { v[tri[i]], v[tri[i + 1]], v[tri[i + 2]], (v[tri[i]] + v[tri[i + 1]] + v[tri[i + 2]]) / 3f })
 						{
-							// (round the arch the wall itself stands out of the hill, and the lining's rim is in it)
+							// (round the arch the lining's rim is in the wall's)
 							if (CaveTool.WayInQ(p.x, p.y) < 1.15f || !seen.Add(p)) continue;
 							looks++;
-							Vector3 at = t.TransformPoint(p);
-							if (!SeenOutside(plug, p, at) && (!OutOfHill(skin, plug, at) || !OutOfHill(skin, plug, at - (plug.forward + plug.up) * 0.05f))) continue;
-							outside++; worst = at;
+							Vector3 at = t.TransformPoint(p), from = Vector3.zero; int n = 0;
+							foreach (Vector3 e in eyes) if (Sees(e, at, p, plug)) { if (n++ == 0) from = e; }
+							if (n == 0) continue;
+							outside++;
+							if (n > most) { most = n; worst = at; eye = from; }
 						}
 				}
 			}
-			finally { Physics.queriesHitBackfaces = backs; }
+			finally { Physics.queriesHitBackfaces = backs; if (face != null) UnityEngine.Object.DestroyImmediate(face); }
 			return any ? outside : -1;
+		}
+
+		/// <summary>Whether nothing but the lining itself stands between an eye and a point of it (p: in the wall's space), and the look is not through the arch.</summary>
+		static bool Sees(Vector3 eye, Vector3 at, Vector3 p, Transform plug)
+		{
+			Vector3 l = plug.InverseTransformPoint(eye), d = at - eye;
+			for (float z = CaveTool.WallPlane - 2f; z <= CaveTool.WallPlane + 4f; z += 1f) // (the arch's sleeve)
+			{
+				if (!(l.z > z) || !(p.z < z)) continue;
+				float f = (l.z - z) / (l.z - p.z);
+				if (CaveTool.WayInQ(Mathf.Lerp(l.x, p.x, f), Mathf.Lerp(l.y, p.y, f)) < 1.2f) return false;
+			}
+			float len = d.magnitude - 0.1f;
+			if (len < 1f) return false;
+			RaycastHit first;
+			if (!Physics.Raycast(eye, d.normalized, out first, len, ~0, QueryTriggerInteraction.Ignore)) return true;
+			if (first.collider.name != Name) return false;
+			foreach (RaycastHit h in Physics.RaycastAll(eye, d.normalized, len, ~0, QueryTriggerInteraction.Ignore)) if (h.collider.name != Name) return false;
+			return true;
 		}
 
 		static void Put(GameObject den, Transform plug, MeshRenderer wall, bool[] made)

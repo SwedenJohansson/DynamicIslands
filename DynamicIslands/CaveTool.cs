@@ -512,13 +512,9 @@ namespace DynamicIslands.Editor
 			var tris = new List<int>();
 			int kept = 0;
 			var tops = new float[nx];
-			for (int k = 0; k < ny; k++)
-			{
-				// (each cell its own quad on the shared grid, not a run of cells: a run's long edge met the shorter runs over and
-				// under it at points along it, and the wall drew thin sky-blue cracks along those rows - Weatherglass Deep's right
-				// cliff face from outside, cave round 4 11-20)
-				float ya = y0 + k * cell, yb = Mathf.Min(y1, y0 + (k + 1) * cell);
-				for (int i = 0; i < nx; i++)
+			var keep = new bool[nx, ny];
+			for (int i = 0; i < nx; i++)
+				for (int k = 0; k < ny; k++)
 				{
 					bool on = false;
 					// (the den's own opening - its mouth's outline, where the wall closes it - and the rock round the tunnel's end
@@ -529,14 +525,28 @@ namespace DynamicIslands.Editor
 							int a = i + di, b = k + dk;
 							if (a >= 0 && b >= 0 && a < nx && b < ny && (opening[a, b] || roofed[i, k] && inside[a, b])) on = true;
 						}
+					float ya = y0 + k * cell, yb = Mathf.Min(y1, y0 + (k + 1) * cell);
+					if (on && Mathf.Min(x1, x0 + (i + 1) * cell) > hx0 && x0 + i * cell < hx1 && yb > hy0 && ya < hy1) on = false; // (the passage's hole)
+					keep[i, k] = on;
+					if (on) tops[i] = yb;
+				}
+			float[] under = PlugUnderSkin(plug, rock, tops, x0, x1, cell, z, size);
+			for (int k = 0; k < ny; k++)
+			{
+				// (each cell its own quad on the shared grid, not a run of cells: a run's long edge met the shorter runs over and
+				// under it at points along it, and the wall drew thin sky-blue cracks along those rows - Weatherglass Deep's right
+				// cliff face from outside, cave round 4 11-20)
+				float ya = y0 + k * cell, yb = Mathf.Min(y1, y0 + (k + 1) * cell);
+				for (int i = 0; i < nx; i++)
+				{
+					if (!keep[i, k] || ya >= under[i] && ya >= under[i + 1]) continue;
 					float ax = x0 + i * cell, bx = Mathf.Min(x1, x0 + (i + 1) * cell);
-					if (on && bx > hx0 && ax < hx1 && yb > hy0 && ya < hy1) on = false; // (the passage's hole)
-					if (!on) continue;
-					kept++; tops[i] = yb;
+					float ta = Mathf.Clamp(under[i], ya, yb), tb = Mathf.Clamp(under[i + 1], ya, yb);
+					kept++;
 					int n = verts.Count;
 					// (each side its own corners, as Plug's: shared ones drew the wall black - 11-03)
-					verts.Add(new Vector3(ax, ya, z)); verts.Add(new Vector3(bx, ya, z)); verts.Add(new Vector3(bx, yb, z)); verts.Add(new Vector3(ax, yb, z));
-					verts.Add(new Vector3(ax, ya, z)); verts.Add(new Vector3(bx, ya, z)); verts.Add(new Vector3(bx, yb, z)); verts.Add(new Vector3(ax, yb, z));
+					verts.Add(new Vector3(ax, ya, z)); verts.Add(new Vector3(bx, ya, z)); verts.Add(new Vector3(bx, tb, z)); verts.Add(new Vector3(ax, ta, z));
+					verts.Add(new Vector3(ax, ya, z)); verts.Add(new Vector3(bx, ya, z)); verts.Add(new Vector3(bx, tb, z)); verts.Add(new Vector3(ax, ta, z));
 					tris.AddRange(new[] { n, n + 2, n + 1, n, n + 3, n + 2, n + 4, n + 5, n + 6, n + 4, n + 6, n + 7 });
 				}
 			}
@@ -551,19 +561,56 @@ namespace DynamicIslands.Editor
 			MeshCollider mc = plug.GetComponent<MeshCollider>();
 			if (mc != null) mc.sharedMesh = tris.Count > 0 ? mesh : null;
 			plug.gameObject.SetActive(tris.Count > 0);
-			try { PlugLid(den, plug, own, x0, cell, z, tops); }
+			try { PlugLid(den, plug, own, x0, cell, z, tops, under); }
 			catch (Exception x) { Debug.LogWarning("[CUSTOM ISLANDS] Closing a den's front wall to its ceiling failed: " + x.Message); }
 			Debug.Log("[CUSTOM ISLANDS] Den's front wall cut to its rock: " + kept + " of " + (nx * ny) + " cells kept");
 			return kept;
 		}
 
 		/// <summary>
+		/// How high a den's cut front wall may go at each of its columns' sides: 0.1 m under the hill's skin or the ground over it there (in the
+		/// wall's space; infinity: as high as it is). It goes up in cells of 0.5 m with one more over the den's mouth, and where the hill slopes
+		/// down before the den their corners stood out of it as dark wedges (Gannet Cliff, 2027-01-02). Not more than UnderSkinMost lower:
+		/// the den stands out of its hill there, and the wall is what closes it. No hill: as it is.
+		/// </summary>
+		static float[] PlugUnderSkin(Transform plug, Collider[] rock, float[] tops, float x0, float x1, float cell, float z, float size)
+		{
+			var under = new float[tops.Length + 1];
+			Collider[] over = rock.Any(c => c.name == CaveMountain.SkinName) && CaveTry.F("wallunder", 1f) > 0f ? rock.Where(c => c.name == CaveMountain.SkinName || c is TerrainCollider).ToArray() : new Collider[0];
+			bool backs = Physics.queriesHitBackfaces;
+			Physics.queriesHitBackfaces = true;
+			int low = 0;
+			try
+			{
+				for (int i = 0; i < under.Length; i++)
+				{
+					under[i] = float.PositiveInfinity;
+					float top = float.NegativeInfinity, high = float.NegativeInfinity;
+					if (i > 0 && tops[i - 1] != 0f) top = tops[i - 1];
+					if (i < tops.Length && tops[i] != 0f) top = Mathf.Max(top, tops[i]);
+					if (over.Length == 0 || float.IsInfinity(top)) continue;
+					float from = top + 40f / size;
+					var ray = new Ray(plug.TransformPoint(new Vector3(Mathf.Min(x1, x0 + i * cell), from, z)), -plug.up);
+					RaycastHit h;
+					foreach (Collider c in over) if (c.Raycast(ray, out h, 60f)) high = Mathf.Max(high, from - h.distance / size);
+					float cap = high - 0.1f / size;
+					if (float.IsInfinity(high) || cap >= top || top - cap > UnderSkinMost / size) continue;
+					under[i] = cap; low++;
+				}
+			}
+			finally { Physics.queriesHitBackfaces = backs; }
+			if (low > 0) Debug.Log("[CUSTOM ISLANDS] Den's front wall: its top let down under the hill at " + low + " of " + under.Length + " places");
+			return under;
+		}
+		const float UnderSkinMost = 1.25f;
+
+		/// <summary>
 		/// From the top of a den's cut front wall back to the rim of the den's ceiling: the wall stands a little out of the den's mouth and its
 		/// height is found 2 m inside it, so where the ceiling rises toward its mouth a slit of sky showed between the two (Old Mine Islet's small
 		/// den, 2027-01-02). It ends at the rim, so nothing stands out over the den's roof. Drawn only, high over the floor. tops: each
-		/// column's top (0: none), z: the wall's plane, all in the wall's space.
+		/// column's top (0: none), under: the most at its sides (PlugUnderSkin), z: the wall's plane, all in the wall's space.
 		/// </summary>
-		static void PlugLid(GameObject den, Transform plug, Collider[] own, float x0, float cell, float z, float[] tops)
+		static void PlugLid(GameObject den, Transform plug, Collider[] own, float x0, float cell, float z, float[] tops, float[] under)
 		{
 			const string name = PlugName + "Lid";
 			Transform old = plug.Find(name);
@@ -602,16 +649,16 @@ namespace DynamicIslands.Editor
 				bool had = false; float lastTop = 0f; Vector3 lastRim = Vector3.zero;
 				for (int i = 0; i < tops.Length; i++)
 				{
-					float xa = x0 + i * cell, xb = xa + cell, top = tops[i];
+					float xa = x0 + i * cell, xb = xa + cell, top = tops[i], ta = Mathf.Min(top, under[i]), tb = Mathf.Min(top, under[i + 1]);
 					Vector3? ra = top != 0f ? rim(xa, top) : null, rb = top != 0f ? rim(xb, top) : null;
 					// (one sees over the wall there: looking up 45 degrees past the rim; a ceiling far over it is no edge of this wall)
-					bool need = ra.HasValue && rb.HasValue && Mathf.Max(ra.Value.y + z - ra.Value.z, rb.Value.y + z - rb.Value.z) > top && Mathf.Max(ra.Value.y, rb.Value.y) < top + 3f * cell;
+					bool need = ra.HasValue && rb.HasValue && Mathf.Max(ra.Value.y + z - ra.Value.z - ta, rb.Value.y + z - rb.Value.z - tb) > 0f && Mathf.Max(ra.Value.y, rb.Value.y) < top + 3f * cell;
 					if (!need) { had = false; continue; }
-					Vector3 wa = new Vector3(xa, top - 0.05f, z), wb = new Vector3(xb, top - 0.05f, z), ca = ra.Value + new Vector3(0f, 0.04f, -0.1f), cb = rb.Value + new Vector3(0f, 0.04f, -0.1f);
+					Vector3 wa = new Vector3(xa, ta - 0.05f, z), wb = new Vector3(xb, tb - 0.05f, z), ca = ra.Value + new Vector3(0f, 0.04f, -0.1f), cb = rb.Value + new Vector3(0f, 0.04f, -0.1f);
 					both(wa, wb, cb); both(wa, cb, ca);
 					// (beside a column of another height: the side between the two)
-					if (had && Mathf.Abs(lastTop - top) > 0.01f) { both(new Vector3(xa, lastTop - 0.05f, z), wa, ca); both(new Vector3(xa, lastTop - 0.05f, z), ca, lastRim); }
-					had = true; lastTop = top; lastRim = cb; laid++;
+					if (had && Mathf.Abs(lastTop - ta) > 0.01f) { both(new Vector3(xa, lastTop - 0.05f, z), wa, ca); both(new Vector3(xa, lastTop - 0.05f, z), ca, lastRim); }
+					had = true; lastTop = tb; lastRim = cb; laid++;
 				}
 			}
 			finally { Physics.queriesHitBackfaces = backs; }
