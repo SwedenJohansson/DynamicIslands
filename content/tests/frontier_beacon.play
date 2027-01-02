@@ -11,7 +11,7 @@ walk -48 -3 to -41 -2 to -32.6 1.5 h=3.5
 zone landing
 expect step 1
 # 01-02: the supplies on the way in, before the first fight (they must be in reach and hold their things)
-at -36.5 -3.2
+beside Corps gear crate
 reach Corps gear crate
 open Corps gear crate
 wait 3

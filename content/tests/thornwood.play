@@ -14,7 +14,7 @@ walk -50 -78 to -45 -74 h=3
 zone camp
 expect step 1
 # 01-02: the supplies on the way in, before the first fight (they must be in reach and hold their things)
-at -42 -74.7
+beside Expedition stores
 reach Expedition stores
 open Expedition stores
 wait 3

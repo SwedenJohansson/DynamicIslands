@@ -7,7 +7,7 @@ expect title The Intake
 zone frame_row
 expect step 1
 # 01-02: the supplies on the way in, before the first fight (they must be in reach and hold their things)
-at 3 34.7
+beside Service crew crate
 reach Service crew crate
 open Service crew crate
 wait 3

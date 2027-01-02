@@ -573,6 +573,22 @@ namespace DynamicIslands
 						yield return new WaitForSeconds(1f);
 						break;
 					}
+					case "beside":
+					{
+						// beside <chest title>: the player put on the ground next to that chest, where its lid is within reach (01-02: an "at" missed the
+						// new supply crates by metres - an island's land centre moves a little with every rebuild)
+						string bt = Rest(line, 1).Trim(); LootCrate bc = ScChest(playEntry, bt); string bw = bc == null ? "no such chest" : "no spot round it";
+						for (int i = 0; bc != null && i < 16 && bw != null; i++)
+						{
+							Vector3 p = bc.transform.position + Quaternion.Euler(0f, 45f * i, 0f) * Vector3.forward * (i < 8 ? 1.3f : 1.7f);
+							float y = PlaySurface(p); if (Mathf.Abs(y - bc.transform.position.y) > 1.2f) continue;
+							p.y = y + 1.1f; PlayerMove.To(me, p); hbProg++;
+							yield return new WaitForSeconds(0.6f);
+							bw = ScReach(playEntry, bt);
+						}
+						Check(ref ok, bw == null, "the player beside chest '" + bt + "'" + (bw != null ? " - " + bw : ""));
+						break;
+					}
 					case "walk":
 					{
 						// walk x z to x z ...: from the first point, with Raft's controller at walking speed; stuck = failed

@@ -7,7 +7,7 @@ island Marrow Key Museum
 offset 0 0
 expect step 0
 # 01-02: the supplies on the way in, before the first fight (they must be in reach and hold their things)
-at 4 -11.7
+beside Kett's spare kit
 reach Kett's spare kit
 open Kett's spare kit
 wait 3

@@ -13,7 +13,7 @@ walk 0 -35 to 0 -27 to 0 -24 h=2.6
 zone landing
 expect step 1
 # 01-02: the supplies on the way in, before the first fight (they must be in reach and hold their things)
-at 3.7 -26
+beside Keeper's bow crate
 reach Keeper's bow crate
 open Keeper's bow crate
 wait 3

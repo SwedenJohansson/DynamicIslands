@@ -14,7 +14,7 @@ walk -8 -30 to -8 -26 to -8 -18
 zone slipway
 expect step 1
 # 01-02: the supplies on the way in, before the first fight (they must be in reach and hold their things)
-at -9.7 -11
+beside Night shift kit
 reach Night shift kit
 open Night shift kit
 wait 3
