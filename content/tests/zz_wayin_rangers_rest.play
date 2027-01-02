@@ -1,0 +1,10 @@
+# zz (never committed), written by mkplays.py: ground left over the floor at dens' ways in or front corners, by the offline count 2027-01-02
+# (for the copy of Ranger's Rest on Raft2 and Raft3: points from the middle of its map)
+island Ranger's Rest
+offset -4.212 -0.091
+weather Calm
+picture warmup 5.4 5.4 -32.0 6.7 2.7 -25.6
+wait covers
+picture wayin_ranger_1 5.4 5.4 -32.0 6.7 2.7 -25.6 light=30
+picture wayin_ranger_2 3.2 4.8 -28.3 6.7 2.7 -25.6 light=30
+picture wayin_ranger_3 15.4 +1.7 -25.2 6.7 2.7 -25.6

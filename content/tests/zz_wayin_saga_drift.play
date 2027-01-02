@@ -1,0 +1,10 @@
+# zz (never committed), written by mkplays.py: ground left over the floor at dens' ways in or front corners, by the offline count 2027-01-02
+# (for the copy of Saga Drift on Raft2 and Raft3: points from the middle of its map)
+island Saga Drift
+offset 1.611 1.569
+weather Calm
+picture warmup 67.6 6.9 -31.5 63.6 4.5 -26.4
+wait covers
+picture wayin_saga_1 67.6 6.9 -31.5 63.6 4.5 -26.4 light=30
+picture wayin_saga_2 59.6 6.1 -31.5 63.6 4.5 -26.4 light=30
+picture wayin_saga_3 63.0 +1.7 -17.2 63.6 4.5 -26.4

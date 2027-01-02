@@ -1,0 +1,13 @@
+# zz (never committed): over the bear den's arch (1-2 from inside, 3 from outside) and the gap under the vines den's floor (4 inside, 5-6 outside), a minute after it came up (the rock over a den's mouth is laid after the hill), 2027-01-02
+# (points from the middle of the map, for the copy on Raft2 and Raft3)
+island Ironreef Caverns
+offset 2.355 -0.449
+weather Calm
+picture warmup 9.1 24.9 -41.6 9.1 30.0 -52.4
+wait covers
+picture overarch_ironreef_1 9.1 24.9 -41.6 9.1 30.0 -52.4 light=30
+picture overarch_ironreef_2 9.1 25.3 -45.6 9.1 31.0 -52.4 light=30
+picture overarch_ironreef_3 9.1 +1.7 -62.0 9.1 29.0 -52.4
+picture overarch_ironreef_4 27.0 31.7 6.0 31.1 27.0 12.6 light=30
+picture overarch_ironreef_5 35.0 +1.7 17.0 31.1 27.0 12.6
+picture overarch_ironreef_6 42.0 +1.7 14.0 31.1 26.0 12.6

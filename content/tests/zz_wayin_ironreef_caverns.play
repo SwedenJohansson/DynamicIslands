@@ -1,0 +1,12 @@
+# zz (never committed), written by mkplays.py: ground left over the floor at dens' ways in or front corners, by the offline count 2027-01-02
+# (for the copy of Ironreef Caverns on Raft2 and Raft3: points from the middle of its map)
+island Ironreef Caverns
+offset 2.355 -0.449
+weather Calm
+picture warmup 3.4 5.9 35.6 4.9 5.8 42.0
+wait covers
+picture wayin_ironreef_1 3.4 5.9 35.6 4.9 5.8 42.0 light=30
+picture wayin_ironreef_2 -1.0 5.8 39.3 4.9 5.8 42.0 light=30
+picture wayin_ironreef_3 -2.8 +1.7 52.8 4.9 5.8 42.0
+picture wayin_ironreef_4 -53.0 -2.3 -8.3 -57.6 3.8 2.9 light=30
+picture wayin_ironreef_5 -66.7 +1.7 -8.5 -57.6 3.8 2.9

@@ -1,0 +1,9 @@
+# zz (never committed), written by mkplays.py: ground left over the floor at dens' ways in or front corners, by the offline count 2027-01-02
+# (for the copy of Scrapyard Haven on Raft2 and Raft3: points from the middle of its map)
+island Scrapyard Haven
+offset -35.947 13.656
+weather Calm
+picture warmup -38.8 7.6 -51.5 -42.0 10.9 -45.9
+wait covers
+picture wayin_scrapyard_1 -38.8 7.6 -51.5 -42.0 10.9 -45.9 light=30
+picture wayin_scrapyard_2 -29.9 +1.7 -83.3 -42.0 10.9 -45.9

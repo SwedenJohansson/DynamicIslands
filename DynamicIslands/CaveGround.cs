@@ -428,7 +428,13 @@ namespace DynamicIslands.Editor
 			var roomAt = new Dictionary<int, Vector2>();
 			try { Across(land, caves, inside, across, roomAt); CutTunnels(land, caves, across); }
 			finally { Physics.queriesHitBackfaces = backs0; }
-			dug += LipDown(land, across, roomAt, inside, dugTo);
+			var lowered = new HashSet<int>();
+			dug += LipDown(land, across, roomAt, inside, dugTo, lowered);
+			// (a corner let down brings ground that ran over a tunnel's roof down through its passage: the cells round it looked at again -
+			// CICaveToolCases 13 and 21 had it 0.5 and 1 m over the floor, 2027-01-02)
+			if (lowered.Count > 0)
+				try { CutTunnels(land, caves, across, lowered); }
+				finally { Physics.queriesHitBackfaces = backs0; }
 			if (hi < 0 && across.Count == 0) return 0;
 			// (a cell goes when all four of its corners are in a room: none is cut out past a wall, where it would open a gap
 			// beside the rock)
@@ -932,6 +938,7 @@ namespace DynamicIslands.Editor
 		/// rises as a wall, the row hugging it stood up as a tall strip of baked sand on the rock - Sinkmarket Floor's yellow column,
 		/// sm_cave_out 11-19. Such rows are left out (the sand there is a wall, no seam to hide).</summary>
 		public const float SkirtClimb = 2f;
+		const float SkirtFall = 3f; // (the same down, over its 3.2 m)
 		/// <summary>Rows left out by SkirtClimb at the last skirts built (tests and the log).</summary>
 		public static int SkirtClimbed;
 
@@ -1051,6 +1058,8 @@ namespace DynamicIslands.Editor
 					}
 					// (a row that climbs a wall of sand beside the floor's end: left out, 11-19 cave1119)
 					if (yv.Max() - Mathf.Min(yv[0], yv[1]) > SkirtClimb) { SkirtClimbed++; continue; }
+					// (and one over a cliff: its dive hung down it as a tall thin sheet, seen from the foot - by Ironreef Caverns' vine den, 2027-01-02)
+					if (Mathf.Min(yv[0], yv[1]) - terr(pt(sv[nr - 1] + SkirtOut, l)) > SkirtFall) { SkirtClimbed++; continue; }
 					rowS[j] = sv; rowY[j] = yv;
 				}
 				int prev = -1;
@@ -1164,7 +1173,7 @@ namespace DynamicIslands.Editor
 					mesh.SetUVs(0, uv);
 					mr.sharedMaterial = look;
 				});
-			Debug.Log("[CUSTOM ISLANDS] Skirt " + cave.name + ": " + strips + " pieces over its open floor's edge" + (SkirtClimbed > climbed0 ? ", " + (SkirtClimbed - climbed0) + " row(s) up a wall of sand left out" : ""));
+			Debug.Log("[CUSTOM ISLANDS] Skirt " + cave.name + ": " + strips + " pieces over its open floor's edge" + (SkirtClimbed > climbed0 ? ", " + (SkirtClimbed - climbed0) + " row(s) up or down a wall of sand left out" : ""));
 		}
 
 		/// <summary>A built skirt's tallest row across the edge: how far its points climb over the floor's edge, world metres (rows of SkirtRows + 4 points,
@@ -1192,9 +1201,9 @@ namespace DynamicIslands.Editor
 		/// <summary>
 		/// The corners of the cells cut across a room (Across) that stand in the room's height but outside it - out past its
 		/// roof, at a way in - let down to just under its floor: they stood as the cut's edge over the floor, a notched sand lip
-		/// across the way in (gen-large-265783, 11-08 r26-r32 user). How many points it moved.
+		/// across the way in (gen-large-265783, 11-08 r26-r32 user). How many points it moved; cellsRound: the cells they are corners of.
 		/// </summary>
-		static int LipDown(Terrain land, List<Vector2Int> across, Dictionary<int, Vector2> roomAt, bool[,] inside, Dictionary<int, Vector2> dugTo)
+		static int LipDown(Terrain land, List<Vector2Int> across, Dictionary<int, Vector2> roomAt, bool[,] inside, Dictionary<int, Vector2> dugTo, HashSet<int> cellsRound)
 		{
 			TerrainData data = land.terrainData;
 			int res = data.heightmapResolution, cells = res - 1;
@@ -1220,6 +1229,9 @@ namespace DynamicIslands.Editor
 				int z = p.Key / res, x = p.Key % res;
 				float own = data.GetHeight(x, z) / sy;
 				data.SetHeights(x, z, new float[,] { { p.Value } });
+				for (int dz = -1; dz <= 0; dz++)
+					for (int dx = -1; dx <= 0; dx++)
+						if (x + dx >= 0 && z + dz >= 0 && x + dx < cells && z + dz < cells) cellsRound.Add((z + dz) * cells + x + dx);
 				if (dugTo == null) continue;
 				Vector2 v;
 				dugTo[p.Key] = new Vector2(dugTo.TryGetValue(p.Key, out v) ? v.x : own, data.GetHeights(x, z, 1, 1)[0, 0]); // (one an apron moved first: its own height kept)
@@ -1478,10 +1490,36 @@ namespace DynamicIslands.Editor
 						foreach (Vector2Int c in found) solid[c.y, c.x] = false;
 						data.SetHoles(0, 0, solid);
 					}
+					var laid = new Dictionary<int, bool[,]>(); // (each taken cell: where its ground is drawn again)
 					foreach (Vector2Int c in found)
 					{
 						if (over()) { bool q = Physics.queriesHitBackfaces; Physics.queriesHitBackfaces = backs; yield return null; if (land == null) yield break; Physics.queriesHitBackfaces = q; }
-						SheetOutside(land, o, sx, sz, c.x, c.y, rock, roof, face, g.lowSheets.Contains(new KeyValuePair<int, int>(land.GetInstanceID(), c.y * cells + c.x)));
+						var again = new bool[EdgeFine, EdgeFine];
+						SheetOutside(land, o, sx, sz, c.x, c.y, rock, roof, face, g.lowSheets.Contains(new KeyValuePair<int, int>(land.GetInstanceID(), c.y * cells + c.x)), again);
+						laid[c.y * cells + c.x] = again;
+					}
+					// (the ground left at the edge of what was taken out: where it stands over a den's floor one saw - and could walk - under it, out to
+					// the sea: Ironreef Caverns' dead end, its floor 1 to 2 m lower than the grass before it, and beside the arches of Rootweave Caves'
+					// bear dens, 2027-01-02)
+					foreach (Transform cave in g.caves)
+					{
+						HashSet<Collider> own;
+						Bounds b;
+						int x0, x1, z0, z1;
+						if (cave == null || !IsDen(InfoOf(cave)) || !Reach(land, cave, out own, out b, out x0, out x1, out z0, out z1)) continue;
+						solid = data.GetHoles(0, 0, cells, cells);
+						int hung = 0, floored = 0;
+						float hungMost = 0f;
+						for (int z = z0; z < z1; z++)
+							for (int x = x0; x < x1; x++)
+							{
+								if (solid[z, x]) continue;
+								if (over()) { bool q = Physics.queriesHitBackfaces; Physics.queriesHitBackfaces = backs; yield return null; if (land == null || cave == null) yield break; Physics.queriesHitBackfaces = q; }
+								hung += EdgeDown(land, o, sx, sz, x, z, solid, laid, own, b, face, ref hungMost);
+								if (!laid.ContainsKey(z * cells + x)) floored += FloorUnder(land, o, sx, sz, x, z, own, b, rock, face);
+							}
+						if (hung + floored > 0) Debug.Log("[CUSTOM ISLANDS] Cave mountain: " + cave.name + " at (" + cave.position.x.ToString("F0") + ", " + cave.position.z.ToString("F0") + "): " + hung + " edge(s) of the ground closed down to its floor, the highest " + hungMost.ToString("F1") + " m"
+							+ (floored > 0 ? "; " + floored + " place(s) of its room with no floor laid with rock" : ""));
 					}
 				}
 			}
@@ -1511,9 +1549,117 @@ namespace DynamicIslands.Editor
 		}
 		const float LowBeside = 1f;
 
+		/// <summary>
+		/// A cell cut out of a den's room, its corners let down under the floor, where the den's floor has a gap: under the roof, and no rock
+		/// under it at all - a hole into the sea 1.2 m wide in Ranger Landing's den (2027-01-02). The ground there again as rock, as deep as it
+		/// was let down. How many places.
+		/// </summary>
+		static int FloorUnder(Terrain land, Vector3 o, float sx, float sz, int x, int z, HashSet<Collider> own, Bounds b, HashSet<Collider> rock, System.Action<Vector3, Vector3, Vector3, Vector3> face)
+		{
+			const int n = 8;
+			var at = new Vector3[n + 1, n + 1];
+			for (int i = 0; i <= n; i++)
+				for (int j = 0; j <= n; j++)
+				{
+					Vector3 p = new Vector3(o.x + (x + (float)i / n) * sx, 0f, o.z + (z + (float)j / n) * sz);
+					p.y = o.y + land.SampleHeight(p);
+					at[i, j] = p;
+				}
+			// (only ground let down under the floor: at each corner the floor's underside just over it - not ground that stood in a way through)
+			for (int k = 0; k < 4; k++)
+			{
+				Vector3 c = at[(k & 1) * n, (k >> 1) * n];
+				float front, up = Nearest(c, Vector3.up, b.max.y - c.y + 1f, own, true);
+				if (up > Under + 0.4f || FrontFirst(c, Vector3.up, b.max.y - c.y + 1f, own, out front)) return 0;
+			}
+			int laid = 0;
+			for (int i = 0; i < n; i++)
+				for (int j = 0; j < n; j++)
+				{
+					Vector3 m = (at[i, j] + at[i + 1, j + 1]) * 0.5f;
+					float front;
+					if (!FrontFirst(m, Vector3.up, b.max.y - m.y + 1f, own, out front) || front < 1f || !float.IsInfinity(Nearest(m + Vector3.up * 1f, Vector3.down, 60f, rock, true))) continue;
+					// (a little out past it, in under the floor round it)
+					Vector3 w = new Vector3(sx / n, 0f, sz / n) * 0.5f;
+					face(at[i, j] + new Vector3(-w.x, 0f, -w.z), at[i, j + 1] + new Vector3(-w.x, 0f, w.z), at[i + 1, j + 1] + new Vector3(w.x, 0f, w.z), at[i + 1, j] + new Vector3(w.x, 0f, -w.z));
+					laid++;
+				}
+			return laid;
+		}
+
+		/// <summary>How many parts a taken cell's side is looked at in (EdgeDown), and the most of them in one face.</summary>
+		const int EdgeFine = 64, EdgePiece = 8;
+
+		/// <summary>
+		/// Rock from the ground's edges down to the den's floor: along the sides of a taken-out cell, and of the parts of it drawn again
+		/// (laid: a taken cell's parts, [along x, along z]), wherever ground ends with the den's floor open under it. How many faces.
+		/// </summary>
+		static int EdgeDown(Terrain land, Vector3 o, float sx, float sz, int x, int z, bool[,] solid, Dictionary<int, bool[,]> laid, HashSet<Collider> own, Bounds b, System.Action<Vector3, Vector3, Vector3, Vector3> face, ref float most)
+		{
+			int cells = solid.GetLength(0), faces = 0;
+			bool[,] mine;
+			laid.TryGetValue(z * cells + x, out mine);
+			// (a part of this cell or of one beside it, in this cell's parts: whether there is ground)
+			System.Func<int, int, bool> there = (i, j) =>
+			{
+				int cx = x + (i < 0 ? -1 : i >= EdgeFine ? 1 : 0), cz = z + (j < 0 ? -1 : j >= EdgeFine ? 1 : 0);
+				if (cx == x && cz == z) return mine != null && mine[i, j];
+				if (cx < 0 || cz < 0 || cx >= cells || cz >= cells || solid[cz, cx]) return true;
+				bool[,] theirs;
+				return laid.TryGetValue(cz * cells + cx, out theirs) && theirs[(i + EdgeFine) % EdgeFine, (j + EdgeFine) % EdgeFine];
+			};
+			System.Func<float, float, Vector3> top = (i, j) =>
+			{
+				Vector3 p = new Vector3(o.x + (x + i / EdgeFine) * sx, 0f, o.z + (z + j / EdgeFine) * sz);
+				p.y = o.y + land.SampleHeight(p);
+				return p;
+			};
+			System.Func<Vector3, float> drop = p =>
+			{
+				float under;
+				return p.y > b.min.y && FrontFirst(p + Vector3.up * 0.02f, Vector3.down, p.y - b.min.y + 1f, own, out under) ? under - 0.02f : -1f;
+			};
+			for (int way = 0; way < 4; way++)
+			{
+				// (the ground on this side of a part with none: -x, +x, -z, +z)
+				int dx = way == 0 ? -1 : way == 1 ? 1 : 0, dz = way == 2 ? -1 : way == 3 ? 1 : 0;
+				for (int line = 0; line < EdgeFine; line++)
+				{
+					// (inside the cell only where some of it is drawn again)
+					if (mine == null && line != (way % 2 == 0 ? 0 : EdgeFine - 1)) continue;
+					int from = -1;
+					for (int k = 0; k <= EdgeFine; k++)
+					{
+						bool edge = false;
+						if (k < EdgeFine) { int i = dx != 0 ? line : k, j = dx != 0 ? k : line; edge = !there(i, j) && there(i + dx, j + dz); }
+						if (from >= 0 && (!edge || k - from >= EdgePiece))
+						{
+							float side = line + (way % 2 == 0 ? 0f : 1f);
+							Vector3 p0 = dx != 0 ? top(side, from) : top(from, side), p1 = dx != 0 ? top(side, k) : top(k, side);
+							// (to the deepest of the floor under it: beside a ledge of the den's wall one end had the ledge under it, the other the floor)
+							float deep = -1f;
+							for (int a = 0; a <= 8; a++) deep = Mathf.Max(deep, drop(Vector3.Lerp(p0, p1, a / 8f)));
+							if (deep > EdgeShows)
+							{
+								most = Mathf.Max(most, deep);
+								Vector3 q0 = p0 + Vector3.down * (deep + EdgeIn), q1 = p1 + Vector3.down * (deep + EdgeIn);
+								// (its front toward where the ground is gone)
+								if (Vector3.Dot(Vector3.Cross(q1 - p0, q0 - p1), new Vector3(-dx, 0f, -dz)) >= 0f) face(p0, p1, q1, q0); else face(p1, p0, q0, q1);
+								faces++;
+							}
+							from = -1;
+						}
+						if (edge && from < 0) from = k;
+					}
+				}
+			}
+			return faces;
+		}
+		const float EdgeShows = 0.08f, EdgeIn = 0.15f; // (the floor nearer under it: nothing to see; how far on into the floor)
+
 		/// <summary>The parts of a cell's ground with none of the caves' rock over them, in squares cut in four along that rock. bare: and
 		/// those under a roof with no floor under them.</summary>
-		static void SheetOutside(Terrain land, Vector3 o, float sx, float sz, int x, int z, HashSet<Collider> rock, float roof, System.Action<Vector3, Vector3, Vector3, Vector3> face, bool bare)
+		static void SheetOutside(Terrain land, Vector3 o, float sx, float sz, int x, int z, HashSet<Collider> rock, float roof, System.Action<Vector3, Vector3, Vector3, Vector3> face, bool bare, bool[,] laid = null)
 		{
 			var at = new Dictionary<int, Vector3>();
 			var open = new Dictionary<int, bool>();
@@ -1560,7 +1706,16 @@ namespace DynamicIslands.Editor
 					int h = w / 2;
 					todo.Push(new Vector3Int(i, j, h)); todo.Push(new Vector3Int(i + h, j, h)); todo.Push(new Vector3Int(i, j + h, h)); todo.Push(new Vector3Int(i + h, j + h, h));
 				}
-				else if (n == of) face(a, b, c, d);
+				else
+				{
+					// (the smallest squares half under the rock's edge too: left out, they were a saw of slits with the sky in it between that
+					// ground and the den's wall, The Coldhold Vault and Saga Drift beside their arches, 2027-01-02)
+					face(a, b, c, d);
+					const int One = SheetFine / EdgeFine;
+					if (laid != null)
+						for (int k = i / One; k < (i + w) / One; k++)
+							for (int l = j / One; l < (j + w) / One; l++) laid[k, l] = true;
+				}
 			}
 		}
 
@@ -1693,9 +1848,9 @@ namespace DynamicIslands.Editor
 		/// way, when all four of its corners are within the caves' rock (none opens a gap beside it) or under a cave tool
 		/// mouth's frame (which covers it); and every cell under a frame. The rooms' rule (a cell wholly in one, or steep
 		/// through it with the room under its middle) left wedges of ground across a tunnel: rock spikes up through its floor,
-		/// a slope that pushed you up, its mouth closed (the cave tool, 11-01).
+		/// a slope that pushed you up, its mouth closed (the cave tool, 11-01). only: no other cells than these, by the tunnels' way alone.
 		/// </summary>
-		static void CutTunnels(Terrain land, List<Transform> caves, List<Vector2Int> found)
+		static void CutTunnels(Terrain land, List<Transform> caves, List<Vector2Int> found, HashSet<int> only = null)
 		{
 			var infos = new List<KeyValuePair<Transform, PropInfo>>();
 			var frames = new List<KeyValuePair<Transform, Bounds>>();
@@ -1742,7 +1897,7 @@ namespace DynamicIslands.Editor
 				}
 				return underFrame(c);
 			};
-			foreach (KeyValuePair<Transform, Bounds> f in frames)
+			if (only == null) foreach (KeyValuePair<Transform, Bounds> f in frames)
 			{
 				Bounds w = new Bounds(f.Key.position, Vector3.zero);
 				Bounds fb = f.Value;
@@ -1765,7 +1920,7 @@ namespace DynamicIslands.Editor
 			// (over a join's plate: the floor dips where two tunnels meet, and the rule below finds no way through there - the
 			// ground stood up through the plate, 11-02; a cell whose middle is on the plate's middle part and whose corners are all
 			// low in the passage is cut: the plate is the floor over it, the tunnels' rock its sides)
-			foreach (KeyValuePair<Transform, Bounds> j in joins)
+			if (only == null) foreach (KeyValuePair<Transform, Bounds> j in joins)
 			{
 				Bounds jb = j.Value;
 				float k = jb.extents.x / 2.4f, roof = 1.6f * k;
@@ -1801,10 +1956,12 @@ namespace DynamicIslands.Editor
 				if (Trace != null) Trace(t.name + ": cells " + x0 + ".." + x1 + ", " + z0 + ".." + z1 + " trace at " + TraceAt.ToString("F1"));
 				Vector3 mid = p.Inside != Vector3.zero ? p.Inside : p.Centre;
 				float across = p.Width * 0.5f + 1.2f, along = (p.Axis == 0 ? p.Size.x : p.Size.z) * 0.5f + 0.5f;
+				System.Func<float, float, bool> wayIn = WayIn(t, caves);
 				float[,] h = data.GetHeights(x0, z0, x1 - x0 + 1, z1 - z0 + 1);
 				for (int z = z0; z < z1; z++)
 					for (int x = x0; x < x1; x++)
 					{
+						if (only != null && !only.Contains(z * cells + x)) continue;
 						bool tr = Trace != null && Mathf.Abs(o.x + (x + 0.5f) * sx - TraceAt.x) < 1.2f && Mathf.Abs(o.z + (z + 0.5f) * sz - TraceAt.z) < 1.2f;
 						if (seen.Contains(z * cells + x)) { if (tr) Trace("cell " + x + "," + z + " " + t.name + ": seen"); continue; }
 						float c00 = h[z - z0, x - x0], c10 = h[z - z0, x + 1 - x0], c01 = h[z + 1 - z0, x - x0], c11 = h[z + 1 - z0, x + 1 - x0];
@@ -1829,7 +1986,7 @@ namespace DynamicIslands.Editor
 								float side = p.Axis == 0 ? l.z - mid.z : l.x - mid.x, run = p.Axis == 0 ? l.x - p.Centre.x : l.z - p.Centre.z;
 								if (Mathf.Abs(side) > across || Mathf.Abs(run) > along || l.y < p.Floor - 2.5f || l.y > p.Floor + p.Headroom + 2.5f) continue;
 								inRange++;
-								through = Inside(q, own, b, out under, out over) || UnderNext(q, own, b, rocks);
+								through = Inside(q, own, b, out under, out over) || UnderNext(q, own, b, rocks, t, wayIn);
 							}
 						// (looked at twice as finely where its ground is at the passage's height: a wedge beside the wall, thinner than the looks lie
 						// apart - CICaveToolCases 13 and 21, 2027-01-02)
@@ -1842,7 +1999,7 @@ namespace DynamicIslands.Editor
 								Vector3 l = InMeasures(t, p, q);
 								float side = p.Axis == 0 ? l.z - mid.z : l.x - mid.x, run = p.Axis == 0 ? l.x - p.Centre.x : l.z - p.Centre.z;
 								if (Mathf.Abs(side) > p.Width * 0.5f || Mathf.Abs(run) > along || l.y < p.Floor || l.y > p.Floor + p.Headroom) continue;
-								through = Inside(q, own, b, out under, out over) || UnderNext(q, own, b, rocks);
+								through = Inside(q, own, b, out under, out over) || UnderNext(q, own, b, rocks, t, wayIn);
 							}
 						if (tr && !through)
 						{
@@ -1861,13 +2018,15 @@ namespace DynamicIslands.Editor
 
 		/// <summary>A point of the ground over a piece's floor where its own roof has ended and the next piece's is over it: at a join in a
 		/// tunnel going up, neither had it in its room and the ground stayed (CICaveToolCases 29, 2027-01-02).</summary>
-		static bool UnderNext(Vector3 p, HashSet<Collider> own, Bounds b, List<HashSet<Collider>> rocks)
+		static bool UnderNext(Vector3 p, HashSet<Collider> own, Bounds b, List<HashSet<Collider>> rocks, Transform t, System.Func<float, float, bool> wayIn)
 		{
 			Vector3 from = p + Vector3.up * 0.02f;
 			float front;
 			if (!float.IsInfinity(Nearest(from, Vector3.up, 30f, own, true)) || !FrontFirst(from, Vector3.down, from.y - b.min.y + 1f, own, out front) || front <= GroundShows) return false;
 			foreach (HashSet<Collider> r in rocks) if (!r.SetEquals(own) && FrontFirst(from, Vector3.up, 30f, r, out front)) return true;
-			return false;
+			// (a tunnel's end leans with its slope, a den's mouth stands upright: between their tops straight up is no rock of either, at 12
+			// degrees over half a metre of the floor. Its own roof then, square to its floor; not at an end that is the way in)
+			return (wayIn == null || !wayIn(p.x, p.z)) && FrontFirst(from, t.up, 30f, own, out front);
 		}
 
 		/// <summary>A point of the ground in the piece's room: its nearest faces straight up and straight down both seen from their fronts (the shells face inwards). under, over: how far down the floor is and how far up the roof.</summary>

@@ -575,7 +575,11 @@ namespace DynamicIslands.Editor
 		public static IEnumerator BuildLater(GameObject den, MeshRenderer skin)
 		{
 			Left++;
-			while (busy) yield return null; // (one den at a time)
+			float asked = Time.realtimeSinceStartup;
+			var turn = new Turn { Den = den };
+			waiting.Add(turn);
+			while (busy || Next() != turn) yield return null; // (one den at a time, the nearest to the player first)
+			waiting.Remove(turn);
 			busy = true;
 			int faces = -1, frames = 0;
 			long spent = 0, longest = 0;
@@ -585,6 +589,7 @@ namespace DynamicIslands.Editor
 			while (true)
 			{
 				watch.Restart();
+				shareNow = ShareOf(den);
 				bool more = false;
 				try { more = e.MoveNext(); }
 				catch (Exception x) { Debug.LogWarning("[CUSTOM ISLANDS] Covering the gaps by a den's mouth failed: " + x.Message); }
@@ -596,8 +601,34 @@ namespace DynamicIslands.Editor
 			(e as IDisposable)?.Dispose();
 			busy = false; Left--;
 			if (faces >= 0) Debug.Log("[CUSTOM ISLANDS] Den's mouth: " + HolesSeen + " look(s) into the hill, " + GapsSeen + " gap(s), " + faces + " faces of rock laid over them, "
-				+ AreaLaid.ToString("0.0") + " m2, " + spent + " ms in " + frames + " frames, the longest " + longest + " (" + at + ")");
+				+ AreaLaid.ToString("0.0") + " m2, " + spent + " ms in " + frames + " frames, the longest " + longest + " (" + at + "), done " + (Time.realtimeSinceStartup - asked).ToString("0.0") + " s after the hill");
 			if (den != null) CaveLit.Mark(den);
+		}
+
+		class Turn { public GameObject Den; }
+		static readonly List<Turn> waiting = new List<Turn>();
+		static Turn Next()
+		{
+			Camera cam = Camera.main;
+			Turn best = null; float least = float.MaxValue;
+			foreach (Turn t in waiting)
+			{
+				float far = t.Den == null ? -1f : cam == null ? 0f : (t.Den.transform.position - cam.transform.position).sqrMagnitude;
+				if (far < least) { least = far; best = t; }
+			}
+			return best;
+		}
+
+		static long shareNow = SliceMs;
+		static long Share(long sliceMs) => sliceMs == long.MaxValue ? sliceMs : shareNow;
+		/// <summary>The time this frame for the cover (ms): a part of the frame's own length (3 ms of a slow game's 50 ms frame were 20 s and
+		/// more for one den), more of it with the player by the den, who sees the gaps (2027-01-02).</summary>
+		static long ShareOf(GameObject den)
+		{
+			Camera cam = Camera.main;
+			bool near = den != null && cam != null && (den.transform.position - cam.transform.position).sqrMagnitude < 70f * 70f;
+			float frame = Time.unscaledDeltaTime * 1000f;
+			return (long)(near ? Mathf.Clamp(frame * 0.35f, 6f, 16f) : Mathf.Clamp(frame * 0.2f, SliceMs, 10f));
 		}
 
 		static bool busy;
@@ -618,6 +649,8 @@ namespace DynamicIslands.Editor
 			{
 				MeshFilter net = old.GetComponent<MeshFilter>();
 				if (net != null && net.sharedMesh != null && net.sharedMesh.name == Name) UnityEngine.Object.Destroy(net.sharedMesh);
+				MeshCollider met = old.GetComponent<MeshCollider>(); // (its own, one-sided)
+				if (met != null && met.sharedMesh != null && met.sharedMesh.name == Name) UnityEngine.Object.Destroy(met.sharedMesh);
 				UnityEngine.Object.DestroyImmediate(old.gameObject);
 			}
 			var made = new List<GameObject>();
@@ -626,7 +659,7 @@ namespace DynamicIslands.Editor
 				bool later = sliceMs != long.MaxValue;
 				Doing = "the faces in the way in";
 				for (IEnumerator fin = FinSteps(den, skin, true, later, n => FinsSeen = n); fin.MoveNext(); ) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
-				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				if (slice.ElapsedMilliseconds >= Share(sliceMs)) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 				Doing = "what stands round the mouth";
 				Look l = LookOf(den, skinCol, made);
 				if (l == null) { done(0); yield break; }
@@ -660,7 +693,7 @@ namespace DynamicIslands.Editor
 				for (int i = 0; i < nx; i++)
 					for (int k = 0; k < ny; k++)
 					{
-						if (k % 8 == 0) if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+						if (k % 8 == 0) if (slice.ElapsedMilliseconds >= Share(sliceMs)) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 						float px = x0 + i * c, py = y0 + k * c;
 						d[i, k] = float.NaN; least[i, k] = float.NegativeInfinity;
 						if (CaveTool.WayInQ(px, py) < 1f) { seen[i, k] = Seen.WayIn; continue; }
@@ -703,7 +736,7 @@ namespace DynamicIslands.Editor
 				for (int i = 0; i < nx; i++)
 					for (int k = 0; k < ny; k++)
 					{
-						if (k % 8 == 0) if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+						if (k % 8 == 0) if (slice.ElapsedMilliseconds >= Share(sliceMs)) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 						// (one square more round a hole: its edge runs between the looks)
 						if (seen[i, k] == Seen.Hole) for (int a = -2; a <= 1; a++) for (int b = -2; b <= 1; b++) mark(i + a, k + b);
 						// (a step aside or under an overhang too, though a face closes it: it stands along the look and faces away from the
@@ -711,7 +744,7 @@ namespace DynamicIslands.Editor
 						if (i + 1 < nx && (step(i, k, i + 1, k) || gap(i, k, i + 1, k))) { GapsSeen++; mark(i, k); mark(i, k - 1); }
 						if (k + 1 < ny && (d[i, k + 1] > d[i, k] && step(i, k, i, k + 1) || gap(i, k, i, k + 1))) { GapsSeen++; mark(i, k); mark(i - 1, k); }
 					}
-				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				if (slice.ElapsedMilliseconds >= Share(sliceMs)) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 				Doing = "the steps' fronts";
 				// (where the rock steps back aside of a point or under it: how far out the front of each step stands, there and one square on,
 				// for the step's own side stands anywhere between the two looks)
@@ -732,7 +765,7 @@ namespace DynamicIslands.Editor
 							from.Add(i * ny + k); from.Add(a * ny + b);
 						}
 					}
-				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				if (slice.ElapsedMilliseconds >= Share(sliceMs)) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 				Doing = "the holes evened out";
 				// (over a hole and by the ground: the depth runs evenly between the rock round it)
 				var free = new List<int>();
@@ -741,7 +774,7 @@ namespace DynamicIslands.Editor
 						if (seen[i, k] == Seen.Hole || seen[i, k] == Seen.Ground) free.Add(i * ny + k);
 				for (int round = 0; round < 400; round++)
 				{
-					if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+					if (slice.ElapsedMilliseconds >= Share(sliceMs)) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 					float most = 0f;
 					foreach (int f in free)
 					{
@@ -759,7 +792,7 @@ namespace DynamicIslands.Editor
 					}
 					if (most < 0.004f) break;
 				}
-				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				if (slice.ElapsedMilliseconds >= Share(sliceMs)) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 				float[,] hold = null;
 				if (ToArch && WallLeans)
 				{
@@ -784,7 +817,7 @@ namespace DynamicIslands.Editor
 					}
 					for (int round = 0; round < 60 && leans.Count > 0; round++)
 					{
-						if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+						if (slice.ElapsedMilliseconds >= Share(sliceMs)) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 						foreach (int f in leans)
 						{
 							int i = f / ny, k = f % ny, n = 0; float sum = 0f;
@@ -820,7 +853,7 @@ namespace DynamicIslands.Editor
 						open.Enqueue(a * ny + b);
 					}
 				}
-				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				if (slice.ElapsedMilliseconds >= Share(sliceMs)) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 				Doing = "nothing hanging over";
 				// (and no rock hanging over the rock below it, but for the brow at the arch itself, 12-31: under each ledge the cover fell back 0.9 m
 				// per m, and with the sun high those hollows lay in shade - a dark panel with straight edges over and beside the opening.
@@ -879,7 +912,7 @@ namespace DynamicIslands.Editor
 						}
 					}
 				}
-				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				if (slice.ElapsedMilliseconds >= Share(sliceMs)) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 				Doing = "how far from the moved ones";
 				var before = new float[nx, ny]; // (as far out as it would lie without the arch: the mapping goes on from there, folded in)
 				var far = new float[nx, ny]; // (squares from the nearest one moved)
@@ -904,8 +937,8 @@ namespace DynamicIslands.Editor
 							if (a >= 0 && b >= 0 && a < nx && b < ny) far[i, k] = Mathf.Min(far[i, k], far[a, b] + (a != i && b != k ? 1.414f : 1f));
 						}
 					}
-				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
-				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				if (slice.ElapsedMilliseconds >= Share(sliceMs)) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				if (slice.ElapsedMilliseconds >= Share(sliceMs)) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 				Doing = "the floors";
 				var share = new float[nx, ny]; var floor = new float[nx, ny]; var some = new List<int>();
 				for (int i = 0; i < nx; i++)
@@ -923,7 +956,7 @@ namespace DynamicIslands.Editor
 						some.Add(i * ny + k);
 						for (int a = -1; a <= 0; a++) for (int b = -1; b <= 0; b++) mark(i + a, k + b);
 					}
-				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				if (slice.ElapsedMilliseconds >= Share(sliceMs)) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 				Doing = "the folds";
 				// (a narrow fold of the hill between two looks stood out through it: a light line down the rock with its dark shadow beside
 				// it, 12-30. The hill's own net is gone over, and the cover lifted over what still looks out)
@@ -932,7 +965,7 @@ namespace DynamicIslands.Editor
 					Vector3[] sv = skinCol.sharedMesh.vertices; int[] st = skinCol.sharedMesh.triangles;
 					for (int j = 0; j < sv.Length; j++)
 					{
-						if (j % 4000 == 0 && slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+						if (j % 4000 == 0 && slice.ElapsedMilliseconds >= Share(sliceMs)) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 						Vector3 lp = plug.InverseTransformPoint(skin.transform.TransformPoint(sv[j])); sv[j] = new Vector3((lp.x - x0) / c, (lp.y - y0) / c, lp.z - zf);
 					}
 					Action<Vector3> lift = q =>
@@ -949,7 +982,7 @@ namespace DynamicIslands.Editor
 					};
 					for (int j = 0; j + 2 < st.Length; j += 3)
 					{
-						if (j % 3000 == 0 && slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+						if (j % 3000 == 0 && slice.ElapsedMilliseconds >= Share(sliceMs)) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 						for (int e = 0; e < 3; e++)
 						{
 							Vector3 p0 = sv[st[j + e]], p1 = sv[st[j + (e + 1) % 3]];
@@ -961,7 +994,7 @@ namespace DynamicIslands.Editor
 				}
 				for (int round = 0; round < SoftRounds; round++)
 				{
-					if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+					if (slice.ElapsedMilliseconds >= Share(sliceMs)) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 					var was = (float[,])d.Clone();
 					foreach (int f in some)
 					{
@@ -972,14 +1005,14 @@ namespace DynamicIslands.Editor
 						if (n > 0) d[i, k] = Mathf.Max(Mathf.Lerp(was[i, k], sum / n, share[i, k] * 0.75f), floor[i, k]);
 					}
 				}
-				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				if (slice.ElapsedMilliseconds >= Share(sliceMs)) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 				Doing = "the arch's edge";
 				// (over all of the den's own wall, up to the arch's edge: the points in the way in next to it move out onto that edge)
 				var edgeAt = new Vector2[nx, ny]; var onEdge = new bool[nx, ny]; var archSum = new float[nx, ny]; var archN = new int[nx, ny]; var archBefore = new float[nx, ny]; var archShare = new float[nx, ny];
 				for (int i = 0; i < nx; i++)
 					for (int k = 0; k < ny; k++)
 					{
-						if (k % 8 == 0) if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+						if (k % 8 == 0) if (slice.ElapsedMilliseconds >= Share(sliceMs)) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 						if (!wall[i, k])
 						{
 							// (the hill's rock beside the way in: laid over by one square, down to the arch's edge; the next ones go back under it)
@@ -1064,10 +1097,10 @@ namespace DynamicIslands.Editor
 							d[i, k] = Mathf.Lerp(d[i, k], there, 1f - belt * 0.25f); before[i, k] = Mathf.Max(before[i, k], d[i, k]);
 							mark(i, k); mark(i - 1, k); mark(i, k - 1); mark(i - 1, k - 1);
 						}
-						if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+						if (slice.ElapsedMilliseconds >= Share(sliceMs)) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 					}
 				}
-				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				if (slice.ElapsedMilliseconds >= Share(sliceMs)) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 				Doing = "the rim";
 				// (the brow's rim, where the rock drops away behind the next look: cut by the looks' squares it ran in stairs, and where the hill's
 				// own ledge ends, dead straight. Evened out along itself, and over the arch hanging a little lower here than there)
@@ -1101,7 +1134,7 @@ namespace DynamicIslands.Editor
 					float up = Mathf.Clamp01((y0 + k * c - mid.y) / half.y - 0.35f) * 1.6f;
 					shift[i, k].y -= up * 0.7f * Mathf.Clamp01(Mathf.PerlinNoise(i * 0.17f + 5.3f, 1.7f) * 1.5f - 0.25f);
 				}
-				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				if (slice.ElapsedMilliseconds >= Share(sliceMs)) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 				Doing = "beside the rim";
 				// (the rock beside the rim goes along, less and less: the rim moved alone folded over it, dark spikes all round the arch, 12-30)
 				var near2 = new HashSet<int>(rim);
@@ -1123,14 +1156,14 @@ namespace DynamicIslands.Editor
 					}
 					foreach (int f in next) near2.Add(f);
 				}
-				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				if (slice.ElapsedMilliseconds >= Share(sliceMs)) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 				Doing = "no square turned over";
 				// (and never so far that a square of the net turns over: there it goes back towards where it was)
 				Func<int, int, Vector2> flat = (i, k) => onEdge[i, k] ? new Vector2((edgeAt[i, k].x - x0) / c, (edgeAt[i, k].y - y0) / c) : new Vector2(i, k) + shift[i, k];
 				Func<Vector2, Vector2, Vector2, float> area2 = (u, v, w) => (v.x - u.x) * (w.y - u.y) - (v.y - u.y) * (w.x - u.x);
 				for (int round = 0; round < 24; round++)
 				{
-					if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+					if (slice.ElapsedMilliseconds >= Share(sliceMs)) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 					var less = new HashSet<int>();
 					foreach (int f in near2)
 						for (int a = f / ny - 1; a <= f / ny; a++)
@@ -1144,7 +1177,7 @@ namespace DynamicIslands.Editor
 					if (less.Count == 0) break;
 					foreach (int f in less) shift[f / ny, f % ny] *= round > 16 ? 0f : 0.7f;
 				}
-				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				if (slice.ElapsedMilliseconds >= Share(sliceMs)) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 				// (the arch's edge lay at the den's own wall, up to 2.5 m behind the rock round it: the rock ended there in the stairs of the net's
 				// squares, a cliff at every step - the ragged dark edge round every bear cave, 12-31. The edge comes out to that rock, and from it
 				// the hem goes in as far as the edge lay)
@@ -1212,7 +1245,7 @@ namespace DynamicIslands.Editor
 					}
 					LastMap = map.ToString();
 				}
-				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				if (slice.ElapsedMilliseconds >= Share(sliceMs)) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 				Doing = "the light";
 				// (lit as the hill round it: the rock's own directions, evened out over a metre or two - each face by its own direction drew
 				// dark and white bits and a dark ring round the arch)
@@ -1248,10 +1281,10 @@ namespace DynamicIslands.Editor
 						}
 					ours = soft;
 				}
-				if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+				if (slice.ElapsedMilliseconds >= Share(sliceMs)) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 				for (int round = 0; round < LightRounds; round++)
 				{
-					if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+					if (slice.ElapsedMilliseconds >= Share(sliceMs)) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 					var even = new Vector3[nx, ny];
 					for (int i = 0; i < nx; i++)
 						for (int k = 0; k < ny; k++)
@@ -1270,7 +1303,7 @@ namespace DynamicIslands.Editor
 				if (AsAround)
 					for (int sweep = 0; sweep < 60; sweep++)
 					{
-						if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+						if (slice.ElapsedMilliseconds >= Share(sliceMs)) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 						for (int m = 0; m < nx * ny; m++)
 						{
 							int n = sweep % 2 == 0 ? m : nx * ny - 1 - m, i = n / ny, k = n % ny;
@@ -1365,7 +1398,7 @@ namespace DynamicIslands.Editor
 				for (int i = 0; i < nx - 1; i++)
 					for (int k = 0; k < ny - 1; k++)
 					{
-						if (k % 8 == 0) if (slice.ElapsedMilliseconds >= sliceMs) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
+						if (k % 8 == 0) if (slice.ElapsedMilliseconds >= Share(sliceMs)) { yield return null; slice.Restart(); if (den == null || plug == null || skinCol == null) yield break; }
 						if (!lay[i, k]) continue;
 						if (seen[i, k] == Seen.Ground && seen[i + 1, k] == Seen.Ground && seen[i, k + 1] == Seen.Ground && seen[i + 1, k + 1] == Seen.Ground
 							&& !low[i, k] && !low[i + 1, k] && !low[i, k + 1] && !low[i + 1, k + 1]) continue;
@@ -1406,21 +1439,36 @@ namespace DynamicIslands.Editor
 				if (tris.Count == 0) { done(0); yield break; }
 				var mesh = new Mesh { name = Name };
 				if (verts.Count > 65000) mesh.indexFormat = IndexFormat.UInt32;
-				Vector4[] lie = null;
-				Task tangents = Task.Run(() => lie = NetTangents.Of(verts, norms, uvs, tris));
-				while (Wait(tangents, later)) yield return null;
-				mesh.SetVertices(verts); mesh.SetNormals(norms); mesh.SetTangents(lie); mesh.SetUVs(0, uvs); mesh.SetTriangles(tris, 0);
+				mesh.SetVertices(verts); mesh.SetTriangles(tris, 0);
 				mesh.RecalculateBounds();
+				// (drawn from both sides, as the hill's own skin is: from the den's room you looked through the cover's back at the sky - a window
+				// with straight sides over the arch where the hill's sheet was taken out (Ironreef Caverns' iron mine), and slits beside the arch
+				// (The Coldhold Vault, Saga Drift), 2027-01-02. Met by rays and the player from outside only, as before)
+				int ahead = verts.Count, faces = tris.Count;
+				var bothAt = new List<Vector3>(ahead * 2); var bothUp = new List<Vector3>(ahead * 2); var bothUv = new List<Vector2>(ahead * 2); var bothTris = new List<int>(faces * 2);
+				Vector4[] lie = null;
+				Task tangents = Task.Run(() =>
+				{
+					bothAt.AddRange(verts); bothAt.AddRange(verts); bothUv.AddRange(uvs); bothUv.AddRange(uvs);
+					bothUp.AddRange(norms); foreach (Vector3 v in norms) bothUp.Add(-v);
+					bothTris.AddRange(tris); for (int f = 0; f + 2 < faces; f += 3) { bothTris.Add(tris[f] + ahead); bothTris.Add(tris[f + 2] + ahead); bothTris.Add(tris[f + 1] + ahead); }
+					lie = NetTangents.Of(bothAt, bothUp, bothUv, bothTris);
+				});
+				while (Wait(tangents, later)) yield return null;
+				var shown = new Mesh { name = Name };
+				if (bothAt.Count > 65000) shown.indexFormat = IndexFormat.UInt32;
+				shown.SetVertices(bothAt); shown.SetNormals(bothUp); shown.SetTangents(lie); shown.SetUVs(0, bothUv); shown.SetTriangles(bothTris, 0);
+				shown.bounds = mesh.bounds;
 				Doing = "the collider";
 				int baked = mesh.GetInstanceID();
 				Task bake = Task.Run(() => Physics.BakeMesh(baked, false));
 				while (Wait(bake, later)) yield return null;
-				if (den == null || plug == null || skin == null) { UnityEngine.Object.Destroy(mesh); yield break; }
+				if (den == null || plug == null || skin == null) { UnityEngine.Object.Destroy(mesh); UnityEngine.Object.Destroy(shown); yield break; }
 				Doing = "putting it up";
 				var go = new GameObject(Name) { layer = plug.gameObject.layer };
 				go.transform.SetParent(plug, false);
 				go.transform.localRotation = Quaternion.Inverse(asHill); go.transform.localScale = Vector3.one / big;
-				go.AddComponent<MeshFilter>().sharedMesh = mesh;
+				go.AddComponent<MeshFilter>().sharedMesh = shown;
 				MeshRenderer r = go.AddComponent<MeshRenderer>();
 				r.sharedMaterial = skin.sharedMaterial;
 				r.shadowCastingMode = ShadowCastingMode.Off;

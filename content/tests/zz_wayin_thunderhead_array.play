@@ -1,0 +1,9 @@
+# zz (never committed), written by mkplays.py: ground left over the floor at dens' ways in or front corners, by the offline count 2027-01-02
+# (for the copy of Thunderhead Array on Raft2 and Raft3: points from the middle of its map)
+island Thunderhead Array
+offset 0.436 -0.224
+weather Calm
+picture warmup 34.7 3.3 -21.7 30.3 8.8 -26.4
+wait covers
+picture wayin_thunder_1 34.7 3.3 -21.7 30.3 8.8 -26.4 light=30
+picture wayin_thunder_2 24.4 5.0 -23.9 30.3 8.8 -26.4 light=30

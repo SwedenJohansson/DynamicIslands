@@ -26,7 +26,7 @@ namespace DynamicIslands
 	///   air id                          a diver in an air pocket (a shown zone with Air): breath back to full
 	///   expect step n | story id n | shown name | hidden name | message text | item name n | animals label n | stand x z h= |
 		///                                   height h (the player, above the sea); use name stay: used where the player stands
-	///   wait s | log text | hour h | picture file x y z lookx looky lookz (Raft's camera, its water - for the guide;
+	///   wait s | wait covers (until the caves' hill and the rock over the dens' mouths stand, 120 s at most) | log text | hour h | picture file x y z lookx looky lookz (Raft's camera, its water - for the guide;
 	///                                   heights above the sea, or "+h" above what is below)
 	/// A world plan's test plays its story the same way (only in a test world 'CI ...'):
 	///   plan &lt;name&gt; | plan end          the world gets the plan from its start / the world's story back to Raft's
@@ -1472,6 +1472,20 @@ namespace DynamicIslands
 						catch (Exception e) { Check(ref ok, false, rl.Where + " (" + line + "): " + e.Message); }
 						break;
 					case "wait":
+						if (t.Length > 1 && t[1] == "covers")
+						{
+							// (the hill over the island's caves and the rock over its dens' mouths: a picture before them shows gaps a player never comes
+							// near in time, 2027-01-02)
+							float from = Time.realtimeSinceStartup, busy = from;
+							while (playEntry != null && playEntry.Root != null && Time.realtimeSinceStartup < from + 120f && Time.realtimeSinceStartup < busy + 1f)
+							{
+								if (playEntry.Root.GetComponentsInChildren<CaveMountain>(true).Any(m => m.Pending) || Editor.CaveMouthCover.Left > 0) busy = Time.realtimeSinceStartup;
+								yield return new WaitForSecondsRealtime(0.25f);
+							}
+							checks++;
+							Check(ref ok, Time.realtimeSinceStartup >= busy + 1f, "the hill over the caves and the rock over the dens' mouths are done, " + (busy - from).ToString("0") + " s waited");
+							break;
+						}
 						owed += t.Length > 1 ? F(t[1]) : 1f;
 						break;
 					case "look": // look <object's name> [seconds]: the player's view turned on it and kept there ("Look at" steps)

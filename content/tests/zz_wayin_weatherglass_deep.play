@@ -1,0 +1,9 @@
+# zz (never committed), written by mkplays.py: ground left over the floor at dens' ways in or front corners, by the offline count 2027-01-02
+# (for the copy of Weatherglass Deep on Raft2 and Raft3: points from the middle of its map)
+island Weatherglass Deep
+offset 9.096 1.266
+weather Calm
+picture warmup 30.8 5.2 -23.7 34.2 21.9 -10.7
+wait covers
+picture wayin_weatherglass_1 30.8 5.2 -23.7 34.2 21.9 -10.7 light=30
+picture wayin_weatherglass_2 29.4 +1.7 -2.5 34.2 21.9 -10.7

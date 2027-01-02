@@ -156,8 +156,16 @@ namespace DynamicIslands
 				// the sheets of ground it takes out still standing in them and their rims still open, 2027-01-02)
 				{
 					float hill0 = Time.realtimeSinceStartup;
-					while (e.Root != null && Time.realtimeSinceStartup < hill0 + 90f && e.Root.GetComponentsInChildren<CaveMountain>(true).Any(m => m.Pending)) { hbProg++; yield return new WaitForSecondsRealtime(0.25f); }
-					if (Time.realtimeSinceStartup > hill0 + 0.2f) { yield return new WaitForSecondsRealtime(1f); Log("  (the hill over " + name + "'s caves waited for: " + Took(hill0) + ")"); }
+					float still = hill0;
+					// (and the rock over its dens' mouths, laid a little each frame after the hill: till then the hill's faces that hung in the way in
+					// are gone and nothing stands in their place - a square gap with sky over the arch in Ironreef's and Old Mine's pictures, 2027-01-02)
+					while (e.Root != null && Time.realtimeSinceStartup < hill0 + 90f && Time.realtimeSinceStartup < still + 0.6f)
+					{
+						if (e.Root.GetComponentsInChildren<CaveMountain>(true).Any(m => m.Pending) || Editor.CaveMouthCover.Left > 0) still = Time.realtimeSinceStartup;
+						hbProg++;
+						yield return new WaitForSecondsRealtime(0.25f);
+					}
+					if (still > hill0) { yield return new WaitForSecondsRealtime(0.5f); Log("  (the hill over " + name + "'s caves waited for: " + Took(hill0) + ")"); }
 				}
 				// (a night ghost ship brought by day sinks away at once - IG5 run 11-18 threw on it, ending the check)
 				if (e.Root == null) { Log("  " + name + ": went away again (a ghost ship by day)"); report.AppendLine(name + ": NOT MEASURED - went away again"); missed++; continue; }

@@ -174,6 +174,7 @@ expect message isn't whole
 - Before an island, only `island`, `log`, `wait`, `hour`, `plan`, `note`, `tune`, `arrive`, `sail`, `expect chain` and `expect quests` may run.
 - `island`, `tune` and `arrive` reset the offset to 0. Put `offset` after them.
 - `wait` is seconds here; in a recipe it is frames.
+- `wait covers` waits until the cave hills and the rock round the caves' mouths stand (at most 120 s, then FAIL): put it before pictures of a cave's way in.
 - `read` matches part of a note title. `open` and `reach` match a chest's `note.title` setting whole (any case).
 - `use`, `expect shown`, `expect hidden` and `expect spinsown` match the object's `obj.name` setting
   (`BehaviourProps.Name`, read by `IslandObjectRef.Name`) whole, any case; set it in the recipe with
