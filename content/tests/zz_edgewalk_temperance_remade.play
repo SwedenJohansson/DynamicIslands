@@ -4,6 +4,7 @@ island Temperance Remade
 offset 2.275 -15.794
 weather Calm
 picture warmup -50.0 6.3 -34.0 -58.0 5.5 -27.0
+wait 30
 wait covers
 walk -50 -16 to -50 -22 to -50 -26 to -50 -32 below=9
 walk -50 -32 to -54 -30 to -56 -29 below=9

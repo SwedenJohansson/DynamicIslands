@@ -156,12 +156,13 @@ namespace DynamicIslands
 				// the sheets of ground it takes out still standing in them and their rims still open, 2027-01-02)
 				{
 					float hill0 = Time.realtimeSinceStartup;
-					float still = hill0;
+					bool caved = e.Root.GetComponentsInChildren<CaveMountain>(true).Length > 0 || e.Root.GetComponentsInChildren<Transform>(true).Any(t => t.name.StartsWith("BalboaCave_", StringComparison.Ordinal));
+					float still = hill0; bool begun = false; // (the hill begins some seconds after the island is there)
 					// (and the rock over its dens' mouths, laid a little each frame after the hill: till then the hill's faces that hung in the way in
 					// are gone and nothing stands in their place - a square gap with sky over the arch in Ironreef's and Old Mine's pictures, 2027-01-02)
-					while (e.Root != null && Time.realtimeSinceStartup < hill0 + 90f && Time.realtimeSinceStartup < still + 0.6f)
+					while (e.Root != null && Time.realtimeSinceStartup < hill0 + 120f && Time.realtimeSinceStartup < still + (begun || !caved ? 0.6f : 45f))
 					{
-						if (e.Root.GetComponentsInChildren<CaveMountain>(true).Any(m => m.Pending) || Editor.CaveMouthCover.Left > 0) still = Time.realtimeSinceStartup;
+						if (e.Root.GetComponentsInChildren<CaveMountain>(true).Any(m => m.Pending) || Editor.CaveMouthCover.Left > 0) { still = Time.realtimeSinceStartup; begun = true; }
 						hbProg++;
 						yield return new WaitForSecondsRealtime(0.25f);
 					}

@@ -1476,10 +1476,10 @@ namespace DynamicIslands
 						{
 							// (the hill over the island's caves and the rock over its dens' mouths: a picture before them shows gaps a player never comes
 							// near in time, 2027-01-02)
-							float from = Time.realtimeSinceStartup, busy = from;
-							while (playEntry != null && playEntry.Root != null && Time.realtimeSinceStartup < from + 120f && Time.realtimeSinceStartup < busy + 1f)
+							float from = Time.realtimeSinceStartup, busy = from; bool begun = false; // (the hill begins some seconds after the island is there)
+							while (playEntry != null && playEntry.Root != null && Time.realtimeSinceStartup < from + 120f && Time.realtimeSinceStartup < busy + (begun ? 1f : 45f))
 							{
-								if (playEntry.Root.GetComponentsInChildren<CaveMountain>(true).Any(m => m.Pending) || Editor.CaveMouthCover.Left > 0) busy = Time.realtimeSinceStartup;
+								if (playEntry.Root.GetComponentsInChildren<CaveMountain>(true).Any(m => m.Pending) || Editor.CaveMouthCover.Left > 0) { busy = Time.realtimeSinceStartup; begun = true; }
 								yield return new WaitForSecondsRealtime(0.25f);
 							}
 							checks++;

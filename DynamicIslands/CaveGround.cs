@@ -1508,6 +1508,7 @@ namespace DynamicIslands.Editor
 						int x0, x1, z0, z1;
 						if (cave == null || !IsDen(InfoOf(cave)) || !Reach(land, cave, out own, out b, out x0, out x1, out z0, out z1)) continue;
 						solid = data.GetHoles(0, 0, cells, cells);
+						Transform walled = DryFoot(cave) && InfoOf(cave).Name == CaveTool.Room ? cave : null;
 						int hung = 0, floored = 0;
 						float hungMost = 0f;
 						for (int z = z0; z < z1; z++)
@@ -1515,7 +1516,7 @@ namespace DynamicIslands.Editor
 							{
 								if (solid[z, x]) continue;
 								if (over()) { bool q = Physics.queriesHitBackfaces; Physics.queriesHitBackfaces = backs; yield return null; if (land == null || cave == null) yield break; Physics.queriesHitBackfaces = q; }
-								hung += EdgeDown(land, o, sx, sz, x, z, solid, laid, own, b, face, ref hungMost);
+								hung += EdgeDown(land, o, sx, sz, x, z, solid, laid, own, b, rock, walled, face, ref hungMost);
 								if (!laid.ContainsKey(z * cells + x)) floored += FloorUnder(land, o, sx, sz, x, z, own, b, rock, face);
 							}
 						if (hung + floored > 0) Debug.Log("[CUSTOM ISLANDS] Cave mountain: " + cave.name + " at (" + cave.position.x.ToString("F0") + ", " + cave.position.z.ToString("F0") + "): " + hung + " edge(s) of the ground closed down to its floor, the highest " + hungMost.ToString("F1") + " m"
@@ -1594,7 +1595,7 @@ namespace DynamicIslands.Editor
 		/// Rock from the ground's edges down to the den's floor: along the sides of a taken-out cell, and of the parts of it drawn again
 		/// (laid: a taken cell's parts, [along x, along z]), wherever ground ends with the den's floor open under it. How many faces.
 		/// </summary>
-		static int EdgeDown(Terrain land, Vector3 o, float sx, float sz, int x, int z, bool[,] solid, Dictionary<int, bool[,]> laid, HashSet<Collider> own, Bounds b, System.Action<Vector3, Vector3, Vector3, Vector3> face, ref float most)
+		static int EdgeDown(Terrain land, Vector3 o, float sx, float sz, int x, int z, bool[,] solid, Dictionary<int, bool[,]> laid, HashSet<Collider> own, Bounds b, HashSet<Collider> rock, Transform walled, System.Action<Vector3, Vector3, Vector3, Vector3> face, ref float most)
 		{
 			int cells = solid.GetLength(0), faces = 0;
 			bool[,] mine;
@@ -1639,7 +1640,7 @@ namespace DynamicIslands.Editor
 							// (to the deepest of the floor under it: beside a ledge of the den's wall one end had the ledge under it, the other the floor)
 							float deep = -1f;
 							for (int a = 0; a <= 8; a++) deep = Mathf.Max(deep, drop(Vector3.Lerp(p0, p1, a / 8f)));
-							if (deep > EdgeShows)
+							if (deep > EdgeShows && deep <= EdgeMost && SeenOutUnder((p0 + p1) * 0.5f, new Vector3(dx, 0f, dz), deep, b.size.y + 1f, own, rock, walled))
 							{
 								most = Mathf.Max(most, deep);
 								Vector3 q0 = p0 + Vector3.down * (deep + EdgeIn), q1 = p1 + Vector3.down * (deep + EdgeIn);
@@ -1655,7 +1656,41 @@ namespace DynamicIslands.Editor
 			}
 			return faces;
 		}
-		const float EdgeShows = 0.08f, EdgeIn = 0.15f; // (the floor nearer under it: nothing to see; how far on into the floor)
+		// (the floor nearer under it than EdgeShows: nothing to see - low strips stood along the floor as a black saw, Ironreef Caverns' way in;
+		// farther than EdgeMost: ground over the roof or up in the wall, no edge by a floor; EdgeIn: how far on into the floor)
+		const float EdgeShows = 0.3f, EdgeMost = 2.5f, EdgeIn = 0.15f;
+
+		/// <summary>
+		/// Whether one looks out of the den under an edge of its ground (mid: the edge's middle, to: toward the ground): past it no rock that
+		/// faces there - the den's own wall close behind had a slab of rock hung before it (Rootweave Caves' bear den, 2027-01-02) - nor the
+		/// wall to come round a lone den's arch (walled), and not the same room going on behind it.
+		/// </summary>
+		static bool SeenOutUnder(Vector3 mid, Vector3 to, float deep, float high, HashSet<Collider> own, HashSet<Collider> rock, Transform walled)
+		{
+			float front;
+			for (int i = 1; i <= 2; i++)
+			{
+				Vector3 p = mid + to * (0.5f * i) + Vector3.down * (deep * 0.5f);
+				if (FrontFirst(p, Vector3.up, high, own, out front) && FrontFirst(p, Vector3.down, high, own, out front) && Walled(p + Vector3.down * 0.5f, own)) return false;
+			}
+			for (int i = 1; i <= 3; i++)
+			{
+				Vector3 p = mid + to * 0.02f + Vector3.down * (deep * 0.25f * i);
+				if (FrontFirst(p, to, 60f, rock, out front)) continue;
+				if (walled != null)
+				{
+					float size = Mathf.Max(0.1f, CaveMountain.OverMeasured(walled, CaveTool.Room).x);
+					Quaternion back = Quaternion.Inverse(walled.rotation);
+					Vector3 at = back * (p - walled.position) / size, way = back * to / size;
+					float far = Mathf.Abs(way.z) > 1e-5f ? (CaveTool.WallPlane - at.z) / way.z : -1f;
+					Vector3 q = at + way * far, off = q - (Vector3)CaveTool.WayInMiddle;
+					if (far > 0f && far < Nearest(p, to, 60f, rock, true) && CaveTool.WayInQ(q.x, q.y) >= 1f && Mathf.Abs(off.x) < WallHalfWide && off.y > -5f && off.y < 8f) continue;
+				}
+				return true;
+			}
+			return false;
+		}
+		const float WallHalfWide = 6.2f; // (a lone den's wall beside its arch, CaveTool.PlugOpening: as wide as the den's hollow there)
 
 		/// <summary>The parts of a cell's ground with none of the caves' rock over them, in squares cut in four along that rock. bare: and
 		/// those under a roof with no floor under them.</summary>

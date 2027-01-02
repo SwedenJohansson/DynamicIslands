@@ -4,6 +4,7 @@ island Weatherglass Deep
 offset 9.096 1.266
 weather Calm
 picture warmup 30.8 5.2 -23.7 34.2 21.9 -10.7
+wait 30
 wait covers
 picture wayin_weatherglass_1 30.8 5.2 -23.7 34.2 21.9 -10.7 light=30
 picture wayin_weatherglass_2 29.4 +1.7 -2.5 34.2 21.9 -10.7

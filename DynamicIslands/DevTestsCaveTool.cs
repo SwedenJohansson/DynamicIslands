@@ -2341,11 +2341,13 @@ namespace DynamicIslands
 							}
 						}
 						string why = null;
-						if (!metGround && bD < fD - 0.05f && (float.IsNaN(upAt) || bD < upAt))
+						string who = "?";
+						foreach (var kv in bkWho) { if (kv.Key > bTri) break; who = kv.Value; }
+						// (the back of a den's wall's outside with the rock laid over it close behind: closed, Ironreef Caverns' arch 2027-01-02)
+						bool closed = who.StartsWith(CaveTool.PlugOutName, System.StringComparison.Ordinal) && fD - bD < 1f;
+						if (!metGround && !closed && bD < fD - 0.05f && (float.IsNaN(upAt) || bD < upAt))
 						{
 							backs++;
-							string who = "?";
-							foreach (var kv in bkWho) { if (kv.Key > bTri) break; who = kv.Value; }
 							why = "past the back of " + who + " " + bD.ToString("0.0") + " m out, then " + (fD < Far ? "a face at " + fD.ToString("0.0") + " m" : "the sky");
 						}
 						else if (!float.IsNaN(upAt)) { upGround++; why = "up through the ground from below " + upAt.ToString("0.0") + " m out"; }

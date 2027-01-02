@@ -4,6 +4,7 @@ island Ironreef Caverns
 offset 2.355 -0.449
 weather Calm
 picture warmup 3.4 5.9 35.6 4.9 5.8 42.0
+wait 30
 wait covers
 picture wayin_ironreef_1 3.4 5.9 35.6 4.9 5.8 42.0 light=30
 picture wayin_ironreef_2 -1.0 5.8 39.3 4.9 5.8 42.0 light=30

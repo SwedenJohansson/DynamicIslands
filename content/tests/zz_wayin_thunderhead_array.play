@@ -4,6 +4,7 @@ island Thunderhead Array
 offset 0.436 -0.224
 weather Calm
 picture warmup 34.7 3.3 -21.7 30.3 8.8 -26.4
+wait 30
 wait covers
 picture wayin_thunder_1 34.7 3.3 -21.7 30.3 8.8 -26.4 light=30
 picture wayin_thunder_2 24.4 5.0 -23.9 30.3 8.8 -26.4 light=30

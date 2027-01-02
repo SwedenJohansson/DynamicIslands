@@ -4,6 +4,7 @@ island Scrapyard Haven
 offset -35.947 13.656
 weather Calm
 picture warmup -38.8 7.6 -51.5 -42.0 10.9 -45.9
+wait 30
 wait covers
 picture wayin_scrapyard_1 -38.8 7.6 -51.5 -42.0 10.9 -45.9 light=30
 picture wayin_scrapyard_2 -29.9 +1.7 -83.3 -42.0 10.9 -45.9
