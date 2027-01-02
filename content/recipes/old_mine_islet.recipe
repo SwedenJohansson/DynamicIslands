@@ -90,6 +90,11 @@ brush flatten at 18.6 -29.7 r=2.0 s=20 frames=600 h=0.4
 clear at 18.6 -29.7 r=3.0 body
 brush flatten at 20.3 -29.7 r=1.5 s=20 frames=600 h=0.95
 clear at 20.3 -29.7 r=2.5 body
+# (2027-01-02: the inlet's inner end lay under the mine's hill, 20 m deep: the hill stood open over it, a pit with sheer walls one
+# could fall into and not climb out of - land under it, before the ridge is laid)
+brush flatten from 19.7 -36.0 to 22.2 -39.0 r=4.5 s=20 frames=700 h=3
+brush flatten from 22.2 -40.5 to 33.0 -39.0 r=5 s=20 frames=700 h=3
+brush flatten from 22.0 -43.0 to 29.0 -42.5 r=4 s=20 frames=700 h=3
 # D Slag Ridge (south) and the slag stacks: a jump course at its west end
 brush flatten from 12 -54 to 40 -48 r=9 s=20 frames=600 h=3
 call hw_mount x=22 z=-55 b=12 h=10

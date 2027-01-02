@@ -125,7 +125,8 @@ place Loot_Chest officersafe at -5.4 1.2 y=0.01 sit yaw=90
 place RT_PowerBox galleypad at -5.83 0 y=1.2 yaw=90
 # story pass 10-24: the radio corner - the chopped cable (the hatchet still in it) and Officer Sund at the switch
 place Placeable_Chair_Basic - at -3.4 -3.4 y=0.01 sit yaw=200
-place UT_ElectricCable01 radiocable at -1.6 -3.6 y=0.1 sit yaw=90
+# (2027-01-02: UT_ElectricCable01 is 49 m long and stood out of the ship into the sky; a short one on the floor)
+place VP_Cable_Floor01 radiocable at -1.6 -3.35 y=0.01 sit yaw=90 sx=0.35 sy=0.5 sz=0.35
 place Note_Paper sundnote at -3.4 -2.5 y=0.1 drop yaw=160
 place Note_Paper cablenote at -1.6 -2.7 y=0.1 drop yaw=30
 place Zone_Trigger radiozone at -2.5 -3 y=1

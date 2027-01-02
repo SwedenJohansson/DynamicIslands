@@ -1,0 +1,7 @@
+# The chopped radio cable in the officers' room: it was a 49 m piece that stood out of the ship into the sky (2027-01-02)
+island The Iron Whale - Engine Decks
+offset 0.3334 -0.608
+weather Calm
+wait 20
+picture wire_iw_3 5.6 10.1 -0.6 5.0 8.1 -3.2
+run CIRayLook fan=1 at=0.42,0.55 picture

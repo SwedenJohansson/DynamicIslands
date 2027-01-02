@@ -1,0 +1,9 @@
+# The slit over Gannet Cliff's den arch and the edges above it (points from the map's middle, 2027-01-02)
+island Gannet Cliff
+offset 0 0
+weather Calm
+wait 30
+wait covers
+picture slit_gannet_1 -36.8 13.3 12.1 -36.9 16.1 23.8
+picture slit_gannet_2 -36.8 9 -2 -36.9 13 23.8
+picture slit_gannet_3 -50 24 6 -37 16 28

@@ -1,0 +1,13 @@
+# The flat plate of rock that hung under the water behind the den (2027-01-02): from above and from under the water
+island The Sunken Liner
+offset 0 0
+weather Calm
+wait 30
+wait covers
+picture plate_liner_2 30 -4 -140 15 -12 -112
+run CIRayLook fan=1 at=0.5,0.7 picture
+run CIRayLook fan=1 at=0.5,0.25 picture
+run CIRayLook fan=1 at=0.28,0.45 picture
+run CIRayLook fan=1 at=0.715,0.4 picture
+picture plate_liner_3 30 3 -150 18 -3 -112
+picture plate_liner_4 45 -6 -125 15 -8 -112
