@@ -377,10 +377,10 @@ prop gcholesign obj.name=gcholesign
 note gcholesign GANNET HOLE | The collectors' drying cave, in the hill behind this sign. Nets in summer, nobody in winter. Since the Choir came, the birds will not nest over it - they say it hums.
 # (2027-01-02: over the arch a square recess and, where the hill's own ground is cut, two slits of sky and a bite in the west
 # flank: boulders lie in them, well over the way in)
-place BigBoulder1_Low gcholerock at -34.4 16.0 h=12.5 rot=0,0,90 scale=0.35
-place BigBoulder1_Low gcholerock at -37.6 24.2 h=15.4 yaw=20 scale=0.36
-place BigBoulder1_Low gcholerock at -31.5 24.2 h=15.4 yaw=-25 scale=0.36
-place BigBoulder1_Low gcholerock at -45.4 21.8 h=14.6 yaw=-60 scale=0.45
+place BigBoulder1_Low gcholerock at -34.7 16.5 h=12.6 yaw=90 scale=0.3
+place BigBoulder1_Low gcholerock2 at -37.5 24.0 h=17.3 yaw=75 scale=0.25
+place BigBoulder1_Low gcholerock3 at -31.5 24.0 h=17.3 yaw=-70 scale=0.25
+place BigBoulder1_Low gcholerock4 at -45.6 21.6 h=14.9 yaw=35 scale=0.4
 # (r3b: CICaveInside found 9 points of the mouth's rim rock standing loose out of the steep face beside it, first at
 # -21.9 -0.2 - that face smoothed, so the ground lies over the tunnel's shell, as at Stalker's Hollow)
 brush smooth at -21.9 0.5 r=2.5 s=8 frames=60

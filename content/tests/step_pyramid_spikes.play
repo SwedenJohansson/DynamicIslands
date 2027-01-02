@@ -19,6 +19,8 @@ expect message priests' trap
 expect hurt 4
 picture sp_spikes 21 6.2 -36 16.4 4.4 -36 light=20
 walk 18.2 -36 to 19 -36 to 22 -36
+# (the spikes may catch the player once more on the way off them: counted out, then nothing more)
+expect hurt 0
 wait 3
 expect unhurt
 
