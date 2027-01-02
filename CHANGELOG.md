@@ -10,7 +10,7 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 ---
 
 ## Next version
-- **Concrete footings with a top:** random islands with the Radio Tower's look could have round concrete pillars that were open at the top, so you saw straight through them. They always have their lid now.
+- **Concrete footings closed on top:** random islands with the Radio Tower's look could have round concrete pillars that were open at the top, so you saw straight through them. Now they are always solid, with the tower's steel foot on top.
 - **Storylines warn you before the first fight or catch** (players): on the first two islands of the storylines, the signal and the quest say what to bring, and supplies wait on the way in (bow, arrows and salve, a spear, or a net launcher with nets).
 - **Easier first islands** (players): Frontier Beacon and Spirecrest Roofs have two screechers instead of three, and Marrow Key Museum two hyenas.
 - **Ten giants of the deep sea** (players and island makers): sawfish, hammerhead, nautilus, thunder ray, whorl shark, plesiosaur, spider crab, armoured fish, colossal squid and mosasaur, four to nine
