@@ -4,7 +4,7 @@
 # 10-25 deep pass: after the zipline, the chart locker (-30 -62, in the lagoon) is tried without its key, then Gull Crag
 # (36 18, 16 m; trail foot 36 3), Okafor's cave at 44 -24 (the key in her tool chest), then the locker.
 island Skyhook Mast
-offset 0 0
+offset -0.8196 0.6348
 expect step 0
 expect title The Mooring Mast
 walk 0 -40 to 0 -32 h=1.5
