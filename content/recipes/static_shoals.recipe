@@ -37,6 +37,14 @@ for k 0 4
 brush flatten at 18 {7.6-$k} r=1.6 s=20 frames=150 h={1.5-0.5*$k}
 next
 brush sand from 18 7.6 to 18 3.6 r=1.8 s=10 frames=20
+# (REACH 2027-01-02: the main bar too stood 0.6-1.5 m sheer out of 4 m of sea all round: a swimmer never got up to the barge, the
+# Fleet chest, the flare locker and the workshop - a sand ramp at its east end and one at its west end)
+for k 0 6
+brush flatten at {1+$k} -6 r=2 s=20 frames=250 h={1.45-0.42*$k}
+brush flatten at {-21-$k} 0 r=2 s=20 frames=250 h={1.45-0.42*$k}
+next
+brush sand from 1 -6 to 7 -6 r=2.2 s=10 frames=20
+brush sand from -21 0 to -27 0 r=2.2 s=10 frames=20
 brush flatten at -17.25 -12.1 r=1.6 s=20 frames=150 h=1.5
 brush flatten at -16.5 -14.5 r=2.8 s=20 frames=150 h=1.5
 brush sand at -16.5 -14.5 r=3 s=10 frames=20
@@ -44,6 +52,8 @@ origin
 clear at -10 -4 r=12
 clear at 18 12 r=6
 clear from 18 7.6 to 18 3.6 r=2.6 body
+clear from 1 -6 to 7 -6 r=2.8 body
+clear from -21 0 to -27 0 r=2.8 body
 clear at -17.25 -12.1 r=2.6 body
 clear at -16.5 -14.5 r=3 body
 
@@ -348,10 +358,16 @@ call dp_hazard x=36 z=-55 al=ssdark kind=dark r=8 dmg=0 msg="Pitch dark between 
 call tzone x=30.75 z=-58.4 al=ssmazezone id=ss_maze r=1.6 h=1 msg="The Fleet's cable store. Inside it is black as a pocket, and the static hums in the walls."
 call notebox x=29 z=-60.6 yaw=200 al=ssplan
 place Note_Paper keeperss at 32.6 -60.3 ground drop yaw=15
-call dp_ground tx=38 tz=-58 hb=5.9 sx=45.12 sz=-68.87 hs=27.5
+# (REACH 2027-01-02: the scaffold tower to this 27 m block went when the maze came, and nothing led up to its cairn and tin any
+# more - the peak is 8.5 m now, and a slope goes up to it)
+call dp_ground tx=38 tz=-58 hb=5.9 sx=45.12 sz=-68.87 hs=8.5
+for k 0 4
+brush flatten at 45 {-58.5-2*$k} r=2.6 s=20 frames=250 h={6+0.6*$k}
+next
+clear from 45 -58.5 to 45 -66.5 r=3
 call tzone x=43.2 z=-65.94 al=sssummit id=ss_summit r=4 msg="The dune peak beside the relay mast." h=1
 call notebox x=46.8 z=-67.77 yaw=146.77 al=sscairn
-call treasure x=43.45 z=-69.97 r=12 n=1 seed=14931
+call treasure x=44.5 z=-69.5 r=3 n=1 seed=14931
 prop treasure14931 treasure.loot=TitaniumOre*2;Battery*1
 place Creature_Goat ssgoats at 38.09 -47.18 ground
 prop ssgoats creature.count=2
@@ -373,6 +389,15 @@ brush flatten at -31.8 40 r=1.4 s=20 frames=150 h=1.6
 brush flatten at -33 40 r=1.3 s=20 frames=150 h=2.3
 brush smooth from -29 40 to -33.5 40 r=1.8 s=4 frames=20
 call kit_st x=-35 z=40 yaw=270 len=14 slope=0 end=room size=0.7 hill=1 dirt=2 mush=0 stone=0 vines=2 gate=1 as=sscave
+# (REACH 2027-01-02: the kit's floor came out 3 m over the beach's steps, a slab hanging over the water: level ground before the mouth,
+# then a slope down into the sea)
+brush flatten at -29 40 r=2.3 s=20 frames=250 h=2.9
+brush flatten at -27 40 r=2.5 s=20 frames=250 h=2.9
+for k 0 8
+brush flatten at {-26+$k} 40 r=2.4 s=20 frames=300 h={2.9-0.48*$k}
+next
+brush sand from -27 40 to -18 40 r=2.6 s=10 frames=20
+clear from -28 40 to -18 40 r=2.8 body
 prop sscave cave.rock=plain
 # cavecheck inside ssspares
 place Loot_ChestSmall ssspares at -60.1 42 h=5 drop yaw=110
@@ -458,7 +483,7 @@ quest reward=Rope*6;Scrap*6;CopperOre*2
 # (lib 3.5.1 minor fixes 11-23: CISheetIslands still found bare cliff walls at the waterline here, drawn as stretched
 #     sheets - sloped as rock talus to 10 m under the sea, and rock stood in the waterline at the faces still bare (rocks=),
 #     as on Caisson Yard; a pit or a dive shaft keeps its depth)
-cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
+cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low keep=4,-6,5|-24,0,5|-23,40,7|18,6,4
 # ground, plants and leaves out of the rooms and off the bridges
 # --- furniture (item 524): put there by the furnish step in the game, furnapply.py --------
 # store

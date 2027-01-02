@@ -1322,7 +1322,7 @@ namespace DynamicIslands.Editor
 				if (over()) yield return null;
 				var sinking = System.Diagnostics.Stopwatch.StartNew();
 				GroundSunkUnderFrames += SinkGroundUnder(wv, st, up);
-				if (sinking.ElapsedMilliseconds > 200) Debug.Log("[CUSTOM ISLANDS] Letting the ground down under a tunnel's mouth took " + sinking.ElapsedMilliseconds + " ms");
+				if (sinking.ElapsedMilliseconds > 100) Debug.Log("[CUSTOM ISLANDS] Letting the ground down under a tunnel's mouth took " + sinking.ElapsedMilliseconds + " ms");
 				if (over()) yield return null;
 				// (11-21 cv47: and any point still just under the ground after that lifted onto it - 12 of Sinkmarket Floor's showed
 				// through its frame, CIFrameSunk)

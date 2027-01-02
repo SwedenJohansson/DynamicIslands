@@ -328,7 +328,7 @@ namespace DynamicIslands.Editor
 		int[,] roofBy; // (last build: whose roof each cell lies over or beside, by its mouth's index; -1 none)
 		float hillX0, hillZ0;
 		// (tests: the last build's cells, for CICaveCell)
-		float[,] dTop, dRim, dGround, dRaw, dHeight, dCover, dCorr; bool[,] dCut, dSea, dOn; string[,] dGroundBy; char[,] dWhy;
+		float[,] dTop, dRim, dGround, dRaw, dHeight, dCover, dCorr; bool[,] dCut, dSea, dOn, dNone; string[,] dGroundBy; char[,] dWhy;
 
 		/// <summary>Tests: what the last build made of the cell nearest a world point (CICaveCell), or null off the grid.</summary>
 		public string CellText(Vector3 at)
@@ -415,24 +415,27 @@ namespace DynamicIslands.Editor
 			}
 			else if (working != this)
 			{
-				// (another went first: again from the start, or on with its looks when it stands)
+				// (another went first: again from the start, or on with its looks when it stands - never before the other's hill stands: it would start again)
 				if (!Standing) { steps = null; due = Time.realtimeSinceStartup; return; }
-				if (working != null && working.isActiveAndEnabled && !Near()) return;
+				if (working != null && working.isActiveAndEnabled && (!working.Standing || !Near(LooksNearBy))) return;
 				working = this;
 			}
 			// (with a player near, or an old hill to take the place of: all of it in one frame, as it always was, so nobody walks in
 			// or falls through where it will stand, and the dens' walls after it meet the same ground on every player's PC)
-			near = Near();
+			// (2027-01-02: once the hill stands only its looks are left, and they are made a little each frame unless the player is right there: a tunnel's
+			// mouth frames take 2-5 s in all, and coming within NearBy meanwhile did them in one frame, 2.5 s at Gilded Skull Cove)
+			near = Near(Standing && !atOnce && CaveTry.F("looksnear", 1f) > 0f ? LooksNearBy : NearBy);
 			spread = true;
 			slice.Restart();
 			partWatch.Start();
-			bool more = false, broke = false;
+			bool more = false, broke = false; string from = at;
 			try { more = steps.MoveNext(); }
 			catch (System.Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Cave mountain: " + e.Message); broke = true; }
 			finally { spread = false; partWatch.Stop(); }
 			long ms = slice.ElapsedMilliseconds;
 			spent += ms; frames++;
 			if (ms > longest) { longest = ms; longestAt = at; }
+			if (ms > 150) Debug.Log("[CUSTOM ISLANDS] Cave mountain: one step of " + ms + " ms, " + from + (from == at ? "" : " to " + at) + (near ? ", a player near" : atOnce ? ", all at once" : ""));
 			if (more) return;
 			steps = null;
 			Finished = true; MadeNone = skin == null && !broke;
@@ -463,7 +466,7 @@ namespace DynamicIslands.Editor
 		long spent, longest;
 		int frames;
 		const long SliceMs = 12;
-		const float NearBy = 120f;
+		const float NearBy = 120f, LooksNearBy = 40f; // (LooksNearBy: the same for what is left once the hill stands)
 
 		/// <summary>Whether the frame's share is used up (never when made at once).</summary>
 		bool ShareUsed() { return spread && !CaveTry.On("atonce") && !near && !atOnce && slice.ElapsedMilliseconds >= SliceMs; }
@@ -504,11 +507,11 @@ namespace DynamicIslands.Editor
 		/// <summary>The hill itself stands (its looks may still be coming).</summary>
 		public bool Standing { get { return skin != null && skin.GetComponent<MeshCollider>() != null; } }
 
-		bool Near()
+		bool Near(float by = NearBy)
 		{
 			Camera cam = Camera.main;
 			if (cam == null) return true;
-			foreach (Transform t in caves) if (t != null && (t.position - cam.transform.position).sqrMagnitude < NearBy * NearBy) return true;
+			foreach (Transform t in caves) if (t != null && (t.position - cam.transform.position).sqrMagnitude < by * by) return true;
 			return false;
 		}
 
@@ -1229,7 +1232,7 @@ namespace DynamicIslands.Editor
 				for (int k = 0; k < nz; k++)
 					if (!on[i, k] && float.IsNaN(corridor[i, k]) && height[i, k] < ground[i, k] - 3f && groundBy[i, k] != null)
 						tall[groundBy[i, k]] = (tall.ContainsKey(groundBy[i, k]) ? tall[groundBy[i, k]] : 0) + 1;
-			dWhy = Why; dTop = top; dRim = rimY; dGround = ground; dRaw = raw; dHeight = height; dCover = cover; dCorr = corridor; dCut = cut; dSea = sea; dOn = on; dGroundBy = groundBy;
+			dNone = noGround; dWhy = Why; dTop = top; dRim = rimY; dGround = ground; dRaw = raw; dHeight = height; dCover = cover; dCorr = corridor; dCut = cut; dSea = sea; dOn = on; dGroundBy = groundBy;
 			LastMap = "loose skin left out: " + LooseDropped + " cells\nhigher ground: " + string.Join(", ", System.Linq.Enumerable.Select(tall, kv => kv.Key + " " + kv.Value)) + "\nx " + x0.ToString("0.0") + " z " + z0.ToString("0.0") + " step " + Cell + " (rows from +z)\n" + map;
 			if (ShareUsed()) yield return null; at = "points";
 			var verts = new List<Vector3>();
@@ -1274,7 +1277,7 @@ namespace DynamicIslands.Editor
 				}
 			if (CaveTry.F("deepsea", 1f) > 0f)
 			{
-				int sunk = SinkFoot(noGround, dome, domeShare, cover, top, rimY, corridor, own, height, ground, on, cut, sea, b.min.y - 2f, rayTop - rayLen);
+				int sunk = SinkFoot(noGround, dome, domeShare, raw, cover, top, rimY, corridor, own, height, ground, on, cut, sea, b.min.y - 2f, rayTop - rayLen);
 				if (sunk > 0) Debug.Log("[CUSTOM ISLANDS] Cave mountain: its foot under the sea let down over deep water at " + sunk + " corner(s)");
 			}
 			var gn = new Vector3[nx, nz];
@@ -2893,46 +2896,108 @@ namespace DynamicIslands.Editor
 			return got;
 		}
 
-		// (SinkFoot: how far under the sea the hill stays as it is, how much steeper it goes on down from there, and from how deep down what the sea's cut took is hill again)
-		const float FootKeep = 1f, FootSteep = 12f, FootUnderCut = 8f;
+		// (SinkFoot: how far under the sea the hill stays as it is, how steeply (m a m) it falls beside what stays, from how deep down what the sea's
+		// cut took is hill again, and how many corners from the deep sea its real ground's corners are looked at too)
+		const float FootKeep = 1f, FootSteep = 4f, FootUnderCut = 8f;
+		const int FootReach = 14, FootSweeps = 12;
 
 		/// <summary>Where no ground was met 55 m under the caves (none), the hill was shaped on a false floor 2 m under them: over deep sea its foot rose
 		/// again from there, past a torn strip, and ended about 5 m under the water as a flat plate with toothed edges, out behind The Step Pyramid's,
-		/// The Sunken Liner's, The Sunken Archive's and The Abyss's dens (2027-01-02). Every corner there more than FootKeep under the sea goes
-		/// steeply on down until it meets the hill as it would be over a floor at <deep>; the torn strip is filled with that. What stands higher stays as
-		/// it was, and so do the corners right beside it and those within two of a cave, a way in or a hollow. Returns how many corners it changed.</summary>
-		int SinkFoot(bool[,] none, float[,] dome, float[,] share, float[,] cover, float[,] top, float[,] rimY, float[,] corridor, int[,] own, float[,] height, float[,] ground, bool[,] on, bool[,] cut, bool[,] sea, float floor, float deep)
+		/// The Sunken Liner's, The Sunken Archive's and The Abyss's dens (2027-01-02). Here the hill is worked out again over a floor at <deep>, rounded
+		/// as the first was, and every corner more than FootKeep under the sea there, and up to FootReach corners in over real ground, where the rounding
+		/// had pulled it up towards the plate, comes down to that; the torn strip is filled with it. (Letting each corner down from its own height
+		/// instead left the plate's highest part standing free, a jagged wall 10 m out from The Sunken Liner's hill, zip356.) What stands higher stays as it was, and
+		/// so do the corners right beside it and those within two of a cave, a way in or a hollow; the hill falls off steeply beside them. Returns how many
+		/// corners it changed.</summary>
+		int SinkFoot(bool[,] none, float[,] dome, float[,] share, float[,] raw, float[,] cover, float[,] top, float[,] rimY, float[,] corridor, int[,] own, float[,] height, float[,] ground, bool[,] on, bool[,] cut, bool[,] sea, float floor, float deep)
 		{
 			int nx = on.GetLength(0), nz = on.GetLength(1), n = 0;
 			float keep = SeaLevel - FootKeep;
-			var stay = new bool[nx, nz];
+			System.Func<int, int, bool> hill = (i, k) => dome != null && share != null && !float.IsNaN(dome[i, k]);
+			// (the corners looked at: over no ground on a dome, and those within FootReach of one)
+			var far = new bool[nx, nz]; bool any = false;
 			for (int i = 0; i < nx; i++)
 				for (int k = 0; k < nz; k++)
 				{
+					if (!none[i, k] || !hill(i, k) && !on[i, k]) continue;
+					any = true;
+					if (i > 0 && none[i - 1, k] && k > 0 && none[i, k - 1] && i + 1 < nx && none[i + 1, k] && k + 1 < nz && none[i, k + 1]) { far[i, k] = true; continue; }
+					for (int a = Mathf.Max(i - FootReach, 0); a <= Mathf.Min(i + FootReach, nx - 1); a++)
+						for (int c = Mathf.Max(k - FootReach, 0); c <= Mathf.Min(k + FootReach, nz - 1); c++) far[a, c] = true;
+				}
+			if (!any) return 0;
+			// (the hill over the deep floor: the dome's own sum with it, rounded and uneven as in Build)
+			float[,] hd = new float[nx, nz], gd = new float[nx, nz];
+			for (int i = 0; i < nx; i++)
+				for (int k = 0; k < nz; k++)
+				{
+					gd[i, k] = none[i, k] ? deep : ground[i, k];
+					hd[i, k] = Mathf.Max(none[i, k] && hill(i, k) ? dome[i, k] - (floor - deep) * (1f - share[i, k]) : raw[i, k], gd[i, k] - 2f);
+				}
+			var row = new float[nx, nz];
+			for (int pass = 0; pass < 2 + RidgePasses; pass++)
+			{
+				for (int i = 0; i < nx; i++)
+					for (int k = 0; k < nz; k++)
+						row[i, k] = hd[i, Mathf.Max(k - 2, 0)] + hd[i, Mathf.Max(k - 1, 0)] + hd[i, k] + hd[i, Mathf.Min(k + 1, nz - 1)] + hd[i, Mathf.Min(k + 2, nz - 1)];
+				for (int i = 0; i < nx; i++)
+					for (int k = 0; k < nz; k++)
+						hd[i, k] = Mathf.Max((row[Mathf.Max(i - 2, 0), k] + row[Mathf.Max(i - 1, 0), k] + row[i, k] + row[Mathf.Min(i + 1, nx - 1), k] + row[Mathf.Min(i + 2, nx - 1), k]) / 25f, gd[i, k] - 2f);
+			}
+			// (pieces at keep or higher with the deep sea all under them: loose from the hill; kept as all else that high, but for those whose top lies
+			// under CICaveTry footloose <m over the sea>)
+			var loose = new bool[nx, nz]; int kept = 0; float keptTop = float.NegativeInfinity;
+			var high = new bool[nx, nz]; var real = new bool[nx, nz];
+			for (int i = 0; i < nx; i++)
+				for (int k = 0; k < nz; k++)
+				{
+					if (!on[i, k] || !(height[i, k] >= keep)) continue;
+					high[i, k] = none[i, k] && float.IsNaN(cover[i, k]) && float.IsNaN(top[i, k]); real[i, k] = !high[i, k];
+				}
+			foreach (List<int> piece in PiecesOf(high, real))
+			{
+				float hi = piece.Max(c => height[c / nz, c % nz]);
+				if (hi < CaveTry.F("footloose", 0f)) { foreach (int c in piece) loose[c / nz, c % nz] = true; continue; }
+				kept += piece.Count; keptTop = Mathf.Max(keptTop, hi);
+			}
+			if (kept > 0) Debug.Log("[CUSTOM ISLANDS] Cave mountain: " + kept + " corner(s) loose from the hill out over the deep sea kept, the highest " + keptTop.ToString("0.0") + " m over the sea");
+			var stay = new bool[nx, nz]; var side = new float[nx, nz];
+			for (int i = 0; i < nx; i++)
+				for (int k = 0; k < nz; k++)
+				{
+					float ux = hillX0 + i * Cell - anchor.x + 500f, uz = hillZ0 + k * Cell - anchor.z + 500f;
+					hd[i, k] += Mathf.Clamp01((hd[i, k] - gd[i, k]) / 3f) * ((Mathf.PerlinNoise(ux * 0.13f, uz * 0.13f) - 0.5f) * 2.2f + (Mathf.PerlinNoise(ux * 0.4f + 7f, uz * 0.4f) - 0.5f) * 0.6f);
+					side[i, k] = float.NegativeInfinity;
 					bool cave = !float.IsNaN(cover[i, k]) || !float.IsNaN(top[i, k]) || !float.IsNaN(rimY[i, k]) || !float.IsNaN(corridor[i, k]) || own[i, k] >= 0 || keepCap != null && !float.IsNaN(keepCap[i, k]);
-					if (!cave && !(on[i, k] && height[i, k] >= keep)) continue;
+					if (!cave && !(on[i, k] && height[i, k] >= keep && !loose[i, k])) continue;
 					int r = cave ? 2 : 1;
 					for (int a = Mathf.Max(i - r, 0); a <= Mathf.Min(i + r, nx - 1); a++)
 						for (int c = Mathf.Max(k - r, 0); c <= Mathf.Min(k + r, nz - 1); c++) stay[a, c] = true;
 				}
+			// (beside what stays: no more than FootSteep a m under it, until the hill over the deep floor is met)
+			for (int i = 0; i < nx; i++)
+				for (int k = 0; k < nz; k++) if (stay[i, k] && on[i, k]) side[i, k] = height[i, k];
+			for (int pass = 0; pass < FootSweeps; pass++)
+			{
+				var was = (float[,])side.Clone();
+				for (int i = 0; i < nx; i++)
+					for (int k = 0; k < nz; k++)
+					{
+						if (!far[i, k] || stay[i, k]) continue;
+						for (int a = Mathf.Max(i - 1, 0); a <= Mathf.Min(i + 1, nx - 1); a++)
+							for (int c = Mathf.Max(k - 1, 0); c <= Mathf.Min(k + 1, nz - 1); c++)
+								side[i, k] = Mathf.Max(side[i, k], was[a, c] - FootSteep * Cell * (a == i || c == k ? 1f : 1.41f));
+					}
+			}
 			var to = new float[nx, nz]; var some = new bool[nx, nz]; var open = new bool[nx, nz];
 			for (int i = 0; i < nx; i++)
 				for (int k = 0; k < nz; k++)
 				{
 					open[i, k] = !on[i, k] || height[i, k] < floor;
-					if (!none[i, k] || stay[i, k]) continue;
-					bool hill = dome != null && share != null && !float.IsNaN(dome[i, k]);
-					float under = hill ? dome[i, k] - (floor - deep) * (1f - share[i, k]) : deep - 0.6f; // (the dome over a floor at deep)
-					if (on[i, k])
-					{
-						to[i, k] = Mathf.Max(keep - (keep - height[i, k]) * FootSteep, under);
-						some[i, k] = to[i, k] < height[i, k];
-					}
-					else
-					{
-						to[i, k] = under;
-						some[i, k] = hill && (!cut[i, k] || sea[i, k]) && under < (cut[i, k] ? SeaLevel - FootUnderCut : keep);
-					}
+					if (!far[i, k] || stay[i, k]) continue;
+					to[i, k] = Mathf.Max(hd[i, k], side[i, k]);
+					if (on[i, k]) some[i, k] = to[i, k] < height[i, k] - (none[i, k] ? 0f : 0.3f);
+					else some[i, k] = none[i, k] && hill(i, k) && (!cut[i, k] || sea[i, k]) && to[i, k] < (cut[i, k] ? SeaLevel - FootUnderCut : keep);
 				}
 			// (a few low corners with higher hill all round them are no foot: a pit would come there)
 			foreach (int c in ClosedIn(some, open, nx * nz)) some[c / nz, c % nz] = false;
@@ -2941,10 +3006,137 @@ namespace DynamicIslands.Editor
 				{
 					if (!some[i, k]) continue;
 					height[i, k] = to[i, k]; on[i, k] = true; cut[i, k] = false; sea[i, k] = false;
-					ground[i, k] = deep; // (an edge left there is closed down to it)
+					if (none[i, k]) ground[i, k] = deep; // (an edge left there is closed down to it)
 					Why[i, k] = 'd'; n++;
 				}
 			return n;
+		}
+
+		/// <summary>The pieces (corners joined by side or corner, i * width + k) of the marked corners that touch none of the others'.</summary>
+		static List<List<int>> PiecesOf(bool[,] mark, bool[,] others)
+		{
+			int nx = mark.GetLength(0), nz = mark.GetLength(1);
+			var got = new List<List<int>>(); var seen = new bool[nx, nz]; var todo = new Stack<int>();
+			for (int i0 = 0; i0 < nx; i0++)
+				for (int k0 = 0; k0 < nz; k0++)
+				{
+					if (!mark[i0, k0] || seen[i0, k0]) continue;
+					var piece = new List<int>(); bool joined = false;
+					seen[i0, k0] = true; todo.Push(i0 * nz + k0);
+					while (todo.Count > 0)
+					{
+						int at = todo.Pop(), i = at / nz, k = at % nz; piece.Add(at);
+						for (int a = Mathf.Max(i - 1, 0); a <= Mathf.Min(i + 1, nx - 1); a++)
+							for (int c = Mathf.Max(k - 1, 0); c <= Mathf.Min(k + 1, nz - 1); c++)
+							{
+								joined |= others[a, c];
+								if (mark[a, c] && !seen[a, c]) { seen[a, c] = true; todo.Push(a * nz + c); }
+							}
+					}
+					if (!joined) got.Add(piece);
+				}
+			return got;
+		}
+
+		/// <summary>Tests: what stands loose under the sea, more than 2 m long: rock of the skin one can't reach from the hill without going down FootLoose m
+		/// and up again, out over the deep sea; and skin that falls away from an open top edge, no face joined to it. Each: its highest place, and how
+		/// long it is and 1 for an open edge, 0 for loose rock.</summary>
+		public List<KeyValuePair<Vector3, Vector2>> FootFaults()
+		{
+			const float FootLoose = 2f;
+			var got = new List<KeyValuePair<Vector3, Vector2>>();
+			if (dOn == null || dNone == null || skin == null) return got;
+			int nx = dOn.GetLength(0), nz = dOn.GetLength(1);
+			float keep = SeaLevel - FootKeep;
+			// (the hill: the caves, and what is over FootKeep under the sea in one piece with a cave's rock or over real ground)
+			var land = new bool[nx, nz]; var seen = new bool[nx, nz]; var reach = new float[nx, nz]; var todo = new Stack<int>();
+			System.Func<int, int, bool> cave = (i, k) => !float.IsNaN(dCover[i, k]) || !float.IsNaN(dTop[i, k]) || !float.IsNaN(dCorr[i, k]);
+			for (int i = 0; i < nx; i++) for (int k = 0; k < nz; k++) { land[i, k] = dOn[i, k] && dHeight[i, k] >= keep; reach[i, k] = float.NegativeInfinity; }
+			for (int i0 = 0; i0 < nx; i0++)
+				for (int k0 = 0; k0 < nz; k0++)
+				{
+					if (cave(i0, k0) && dOn[i0, k0]) reach[i0, k0] = dHeight[i0, k0];
+					if (!land[i0, k0] || seen[i0, k0]) continue;
+					var piece = new List<int>(); bool real = false;
+					seen[i0, k0] = true; todo.Push(i0 * nz + k0);
+					while (todo.Count > 0)
+					{
+						int at = todo.Pop(), i = at / nz, k = at % nz; piece.Add(at);
+						real |= !dNone[i, k] || cave(i, k);
+						for (int a = Mathf.Max(i - 1, 0); a <= Mathf.Min(i + 1, nx - 1); a++)
+							for (int c = Mathf.Max(k - 1, 0); c <= Mathf.Min(k + 1, nz - 1); c++)
+								if (land[a, c] && !seen[a, c]) { seen[a, c] = true; todo.Push(a * nz + c); }
+					}
+					if (real) foreach (int at in piece) reach[at / nz, at % nz] = dHeight[at / nz, at % nz];
+				}
+			for (int sweep = 0; sweep < 400; sweep++)
+			{
+				bool more = false;
+				for (int q = 0; q < nx * nz; q++)
+				{
+					int at = (sweep & 1) == 0 ? q : nx * nz - 1 - q, i = at / nz, k = at % nz;
+					if (!dOn[i, k] || reach[i, k] >= dHeight[i, k]) continue;
+					float best = reach[i, k];
+					for (int a = Mathf.Max(i - 1, 0); a <= Mathf.Min(i + 1, nx - 1); a++)
+						for (int c = Mathf.Max(k - 1, 0); c <= Mathf.Min(k + 1, nz - 1); c++) best = Mathf.Max(best, reach[a, c]);
+					best = Mathf.Min(best, dHeight[i, k]);
+					if (best > reach[i, k]) { reach[i, k] = best; more = true; }
+				}
+				if (!more) break;
+			}
+			var mark = new bool[nx, nz];
+			for (int i = 0; i < nx; i++)
+				for (int k = 0; k < nz; k++) mark[i, k] = dOn[i, k] && dHeight[i, k] > SeaLevel - 25f && dHeight[i, k] - reach[i, k] > FootLoose;
+			FootPieces(mark, 0f, got);
+			// (the open top edges: a side of a square with no square beyond it, over open water, the square falling away from it)
+			mark = new bool[nx, nz];
+			for (int i = 0; i + 1 < nx; i++)
+				for (int k = 0; k + 1 < nz; k++)
+				{
+					if (!Whole(i, k)) continue;
+					for (int d = 0; d < 4; d++)
+					{
+						int ni = i + (d == 0 ? 1 : d == 1 ? -1 : 0), nk = k + (d == 2 ? 1 : d == 3 ? -1 : 0);
+						if (ni >= 0 && nk >= 0 && ni + 1 < nx && nk + 1 < nz && (Whole(ni, nk) || cave(ni, nk) || cave(ni + 1, nk) || cave(ni, nk + 1) || cave(ni + 1, nk + 1))) continue;
+						int a1 = d == 0 ? i + 1 : i, c1 = d == 2 ? k + 1 : k, a2 = d == 0 ? i + 1 : d == 1 ? i : i + 1, c2 = d == 2 ? k + 1 : d == 3 ? k : k + 1;
+						int oa = d == 0 ? -1 : d == 1 ? 1 : 0, oc = d == 2 ? -1 : d == 3 ? 1 : 0;
+						float h1 = dHeight[a1, c1], h2 = dHeight[a2, c2];
+						if (!(h1 < keep) || !(h2 < keep) || h1 < SeaLevel - 25f || h2 < SeaLevel - 25f) continue;
+						if (!dNone[a1, c1] && dGround[a1, c1] > h1 - 1.5f || !dNone[a2, c2] && dGround[a2, c2] > h2 - 1.5f) continue;
+						if (dHeight[a1 + oa, c1 + oc] + dHeight[a2 + oa, c2 + oc] < h1 + h2 - 1f) { mark[a1, c1] = true; mark[a2, c2] = true; }
+					}
+				}
+			FootPieces(mark, 1f, got);
+			return got;
+		}
+
+		bool Whole(int i, int k) { return dOn[i, k] && dOn[i + 1, k] && dOn[i, k + 1] && dOn[i + 1, k + 1]; }
+
+		/// <summary>FootFaults: the marked corners in pieces, each over 2 m long and partly over the deep sea one entry.</summary>
+		void FootPieces(bool[,] mark, float kind, List<KeyValuePair<Vector3, Vector2>> got)
+		{
+			int nx = mark.GetLength(0), nz = mark.GetLength(1);
+			var todo = new Stack<int>();
+			for (int i0 = 0; i0 < nx; i0++)
+				for (int k0 = 0; k0 < nz; k0++)
+				{
+					if (!mark[i0, k0]) continue;
+					int iMin = i0, iMax = i0, kMin = k0, kMax = k0, hi = i0 * nz + k0; bool deep = false;
+					mark[i0, k0] = false; todo.Push(hi);
+					while (todo.Count > 0)
+					{
+						int at = todo.Pop(), i = at / nz, k = at % nz;
+						iMin = Mathf.Min(iMin, i); iMax = Mathf.Max(iMax, i); kMin = Mathf.Min(kMin, k); kMax = Mathf.Max(kMax, k);
+						deep |= dNone[i, k];
+						if (dHeight[i, k] > dHeight[hi / nz, hi % nz]) hi = at;
+						for (int a = Mathf.Max(i - 1, 0); a <= Mathf.Min(i + 1, nx - 1); a++)
+							for (int c = Mathf.Max(k - 1, 0); c <= Mathf.Min(k + 1, nz - 1); c++)
+								if (mark[a, c]) { mark[a, c] = false; todo.Push(a * nz + c); }
+					}
+					float len = Cell * Mathf.Sqrt((iMax - iMin) * (iMax - iMin) + (kMax - kMin) * (kMax - kMin));
+					if (!deep || !(len > 2f)) continue;
+					got.Add(new KeyValuePair<Vector3, Vector2>(new Vector3(hillX0 + hi / nz * Cell, dHeight[hi / nz, hi % nz], hillZ0 + hi % nz * Cell), new Vector2(len, kind)));
+				}
 		}
 
 		/// <summary>Whether a bare cell (no roof or low edge of its own) goes for the sea: its ground well under the water and the hill over it

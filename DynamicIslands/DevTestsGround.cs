@@ -2707,6 +2707,16 @@ namespace DynamicIslands
 					lines.Add("a hole in the hill's skin at " + FromMiddle(e, h.Key) + ", " + h.Key.y.ToString("0.0") + " m over the sea, " + h.Value.x.ToString("0.0") + " m2, " + (h.Value.y >= 79f ? "no end" : h.Value.y.ToString("0.0") + " m deep"));
 					above(h.Key);
 				}
+			// (rock of the hill standing loose out under the sea, or its skin with an open top edge there: a jagged wall 10 m out behind The Sunken Liner's den, 2027-01-02)
+			int loose = 0;
+			foreach (CaveMountain hill in hills)
+				foreach (var h in hill.FootFaults())
+				{
+					loose++;
+					lines.Add((h.Value.y > 0f ? "the hill's skin under the sea has an open top edge" : "rock of the hill stands loose out over the deep sea") + " at " + FromMiddle(e, h.Key) + ", " + h.Key.y.ToString("0.0") + " m over the sea, " + h.Value.x.ToString("0.0") + " m long");
+					above(h.Key);
+				}
+			if (loose > 0) Log("  " + e.Name + ": " + loose + " loose piece(s) of hill under the sea");
 			if (hills.Length > 0) Log("  " + e.Name + ": " + gaps + " hole(s) in the skin of its " + hills.Length + " hill(s)");
 			if (e.Root.GetComponentInChildren<CaveGround>(true) == null) return;
 			List<KeyValuePair<Vector3, Vector2>> holes = CaveGround.Holes(e.Root.transform, out looks);

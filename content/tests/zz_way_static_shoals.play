@@ -1,0 +1,15 @@
+# The way out of the sea up to the spares store's mouth (2027-01-02: the walk in stuck under the slab before the mouth)
+island Static Shoals
+offset -4.4898 3.0837
+weather Calm
+wait 30
+wait covers
+picture way_ss_1 -14 3.5 40 -33 3 40
+picture way_ss_2 -24 7 30 -29 2 41
+picture way_ss_3 -24 7 50 -29 2 39
+picture way_ss_4 16 6 -6 -2 1 -4
+picture way_ss_5 44 14 -46 45 7 -66
+walk -19 40 to -24 40 to -29 40 to -33 40
+walk 6 -6 to 1 -6 to -4 -4
+walk -26 0 to -21 0 to -14 -2
+walk 44 -56 to 45 -60 to 45 -66 h=8.5

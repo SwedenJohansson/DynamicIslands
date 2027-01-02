@@ -19,11 +19,11 @@ where ChoppableVines
 where Loot_ChestSmall
 
 picture ss_cave_out -24.5 8 40.5 -35 5 40
-walk -29.8 40 to -33.5 40 to -36 40 to -42 40 blocked
+walk -24 40 to -29 40 to -33.5 40 to -36 40 to -42 40 blocked
 expect shown sscave_vines
 use sscave_vines
 expect hidden sscave_vines
-walk -29.8 40 to -33.5 40 to -36 40 to -42 40 to -49.6 40 to -57 40.5 below=6
+walk -24 40 to -29 40 to -33.5 40 to -36 40 to -42 40 to -49.6 40 to -57 40.5 below=6
 picture ss_cave_in -50 4.6 40 -60 4 41.5 light=20
 open Relay spares crate
 wait 3
