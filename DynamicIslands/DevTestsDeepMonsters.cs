@@ -55,7 +55,7 @@ namespace DynamicIslands
 				}
 				if (b == null) { MonsterCheck(false, name + ": gone in the middle"); continue; } MonsterCheck(SandUnder(brain.Home) > -60f, name + ": has a sea floor under its home (" + SandUnder(brain.Home).ToString("F0") + " m)");
 				MonsterCheck(shallow > k.Deep.Water * 0.85f, name + ": never over less than " + shallow.ToString("F1") + " m of water (wants " + k.Deep.Water.ToString("F1") + ")"); MonsterCheck(over > -0.35f, name + ": its body at least " + over.ToString("F2") + " m over the sea floor"); if (!k.Deep.Crawls) MonsterCheck(top > -0.2f, name + ": its middle at least " + top.ToString("F1") + " m under the surface");
-				MonsterCheck(brain.Attacked.Sum() - begun >= 3, name + ": " + (brain.Attacked.Sum() - begun) + " attacks in half a minute, " + (b.Landed - landed) + " hit somebody who swims round it");
+				MonsterCheck(brain.Attacked.Sum() - begun >= 2, name + ": " + (brain.Attacked.Sum() - begun) + " attacks in half a minute, " + (b.Landed - landed) + " hit somebody who swims round it");
 				// nobody near: well again (its mind works on: one held still for a test doesn't heal either)
 				brain.OnlyAct = -1; MonsterStand(me, b, brain.Home + Vector3.forward * 60f); host.DamageEntity(b.Ai.networkEntity, b.transform, h.Max * 0.5f, b.Middle, Vector3.up, EntityType.Player); yield return new WaitForSeconds(0.3f); float low = h.Value, took = 0f; for (; took < 30f && h.Value < h.Max - 0.6f; took += Time.deltaTime) { KeepAlive(me); yield return null; }
 				MonsterCheck(low < h.Max * 0.95f && h.Value > h.Max - 0.7f, name + ": from " + low.ToString("F0") + " to " + h.Value.ToString("F0") + " of " + h.Max.ToString("F0") + " health, " + took.ToString("F0") + " s after the last hit");

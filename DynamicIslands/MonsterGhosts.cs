@@ -77,11 +77,11 @@ namespace DynamicIslands.Editor
 			if (kind.KeepsRoom && m > 0.0001f)
 			{
 				Vector3 eye = at; eye.y = Home.y + wallsAt; float r = kind.Radius * Reach + 0.25f, far = Free(eye, step / m, r + m);
-				if (far < r + m)
+				if (far < r + m - 0.001f) // (Raft's Mono reckons floats as doubles: with nothing in the way 'far' is r + m rounded, and without the millimetre every other frame had a wall - the banshee never strolled, 2027-01-02)
 				{
 					foundWall = true; RaycastHit h; Vector3 n = Physics.Raycast(eye, step / m, out h, r + m + 0.1f, LayerMasks.MASK_Obstruction, QueryTriggerInteraction.Ignore) ? Flat(h.normal).normalized : -step / m;
 					// (first as far as it is free: the whole step left out, a dash on a stuttering machine ended metres before the player, 12-27)
-					Vector3 there = step / m * Mathf.Clamp(far - r, 0f, m); step = Vector3.ProjectOnPlane(step - there, n); float q = step.magnitude; if (q > 0.0001f && Free(eye + there, step / q, r + q) < r + q) step = Vector3.zero;
+					Vector3 there = step / m * Mathf.Clamp(far - r, 0f, m); step = Vector3.ProjectOnPlane(step - there, n); float q = step.magnitude; if (q > 0.0001f && Free(eye + there, step / q, r + q) < r + q - 0.001f) step = Vector3.zero;
 					step += there; next = at + step;
 				}
 				off = Flat(next - Middle);
@@ -118,7 +118,7 @@ namespace DynamicIslands.Editor
 		bool Fair()
 		{
 			Vector3 mid = body.Middle, chest = Target.FeetPosition + Vector3.up * 1.2f, d = chest - mid; float m = d.magnitude; if (m < 0.05f) return true;
-			if (Physics.CheckSphere(mid, 0.22f, LayerMasks.MASK_Obstruction, QueryTriggerInteraction.Ignore) || Free(mid, d / m, m) < m || Free(chest, -d / m, m) < m) { waited = 0f; return false; }
+			if (Physics.CheckSphere(mid, 0.22f, LayerMasks.MASK_Obstruction, QueryTriggerInteraction.Ignore) || Free(mid, d / m, m) < m - 0.001f || Free(chest, -d / m, m) < m - 0.001f) { waited = 0f; return false; }
 			if (waited <= 0f) waited = Time.time;
 			return Vector3.Angle(Flat(Target.transform.forward), Flat(-d)) < 70f || Time.time - waited > 4f;
 		}
@@ -143,7 +143,7 @@ namespace DynamicIslands.Editor
 			if (p != null)
 			{
 				Vector3 chest = p.FeetPosition + Vector3.up * 1.2f, d = at + Vector3.up * 1.2f - chest; float m = d.magnitude;
-				if (m > 0.3f) { float free = Free(chest, d / m, m + 0.4f); if (free < m + 0.4f) at = chest + d / m * Mathf.Max(0.2f, free - 0.5f) - Vector3.up * 1.2f; }
+				if (m > 0.3f) { float free = Free(chest, d / m, m + 0.4f); if (free < m + 0.399f) at = chest + d / m * Mathf.Max(0.2f, free - 0.5f) - Vector3.up * 1.2f; }
 				if (!Floor(at, out y)) at = p.FeetPosition;
 			}
 			if (Floor(at, out y)) at.y = y;

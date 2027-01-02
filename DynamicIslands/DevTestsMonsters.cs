@@ -173,6 +173,9 @@ namespace DynamicIslands
 		static IEnumerator MonsterDodges(Network_Player me, MonsterBody b)
 		{
 			foreach (MonsterBody other in MonsterBody.All) if (other != null && other.Brain != null) other.Brain.OnlyAct = 99;
+			// (its model first: begun 7 s after the island, its moves weren't there yet, 2027-01-02)
+			MonsterStand(me, b, MonsterDry(b, Mathf.Max(b.Kind.Sight, b.Kind.Wakes) * 1.35f + 2f)); for (float w = 0f; w < 60f && b != null && (b.Skin == null || b.Moves == null || b.Holder == null); w += Time.deltaTime) { KeepAlive(me); yield return null; }
+			if (b == null || b.Moves == null || b.Holder == null) { MonsterCheck(false, (b != null ? b.Kind.Name : "it") + ": its model never came"); yield break; }
 			foreach (MonsterAttack a in b.Kind.Attacks)
 			{
 				if (a.Damage <= 0f || a.Reach == MonsterReach.Cloud) continue;
@@ -289,7 +292,7 @@ namespace DynamicIslands
 			// (a ghost has no agent, but walls all the same: only a place it can see, nearer by if there is none - the stand-in stood behind a wall, 12-29)
 			if (b.Ai.GetComponentInChildren<UnityEngine.AI.NavMeshAgent>() == null)
 				foreach (float r in new[] { far, far * 0.6f, 1.6f }) foreach (float a in new[] { 0f, 30f, -30f, 60f, -60f, 90f, -90f, 130f, -130f, 180f })
-				{ Vector3 p = MonsterNear(b, r, a); if (Helper.HasClearVision(b.Middle, p + Vector3.up * 0.9f, LayerMasks.MASK_Obstruction, r)) return p; }
+				{ Vector3 p = MonsterNear(b, r, a); if (b.Kind.Ghostly && !b.Brain.Inside(p, -1f)) continue; if (Helper.HasClearVision(b.Middle, p + Vector3.up * 0.9f, LayerMasks.MASK_Obstruction, r)) return p; }
 			foreach (float a in new[] { 0f, 30f, -30f, 60f, -60f, 90f, -90f, 130f, -130f, 180f })
 			{
 				Vector3 p = MonsterNear(b, far, a); UnityEngine.AI.NavMeshHit h; UnityEngine.AI.NavMeshAgent g = b.Ai.GetComponentInChildren<UnityEngine.AI.NavMeshAgent>(); if (g == null) return p;
@@ -351,7 +354,7 @@ namespace DynamicIslands
 			if (monsterFilm != null) yield return monsterFilm(b);
 			if (!brain.Force(a.Act)) { done(false, 0f); yield break; }
 			bool back = a.Reach == MonsterReach.Arc || a.Reach == MonsterReach.Ball || a.Reach == MonsterReach.Spot, jumped = false; DeepAway? away = a.Away; if (away.HasValue) back = away.Value == DeepAway.Back; Vector3 updown = Vector3.zero; float upMost = 0f; Vector3 aside = Vector3.zero, stood = me.FeetPosition; if (back || away == DeepAway.Up && a.Reach != MonsterReach.Dash) aim = 0.25f; if (away == DeepAway.Up) { RaycastHit under; updown = me.FeetPosition.y > -5f && Physics.Raycast(me.FeetPosition, Vector3.down, out under, 60f, 1 << IslandSpawner.TerrainLayer) && under.distance > 4.5f ? Vector3.down : Vector3.up; } float last = how.Hits[how.Hits.Length - 1]; // (a third of a second to see it begin)
-			Vector3 line = Vector3.ProjectOnPlane(stood - its, Vector3.up).normalized; monsterHeld = false; bool told = !dodge || a.Reach != MonsterReach.Dash;
+			Vector3 line = Vector3.ProjectOnPlane(stood - its, Vector3.up).normalized; monsterHeld = false; bool stalled = false, told = !dodge || a.Reach != MonsterReach.Dash;
 			while ((Time.time - t0) * b.Slow < end)
 			{
 				yield return null; if (b == null || b.Dead) break; float t = (Time.time - t0) * b.Slow;
@@ -360,7 +363,7 @@ namespace DynamicIslands
 					told = true; Vector3 went = Vector3.ProjectOnPlane(me.FeetPosition - stood, Vector3.up); float along = Vector3.Dot(went, line), off = Mathf.Max((went - line * along).magnitude, updown == Vector3.zero ? 0f : Mathf.Abs(me.FeetPosition.y - stood.y)), free = (MonsterWet(b) ? 3f : 5f) * Mathf.Max(0f, t - aim - 0.12f) / b.Slow; monsterHeld = off < free * 0.6f;
 					Log("  dodged " + off.ToString("F1") + " m aside and " + along.ToString("F1") + " m along its line, of " + free.ToString("F1") + " m; it left its own line by " + Vector3.Cross(line, Vector3.ProjectOnPlane(b.transform.position - its, Vector3.up)).magnitude.ToString("F1") + " m" + (b.Landed != landed ? ", HIT" : "") + (monsterHeld ? " (something held the player up: doesn't count)" : ""));
 				}
-				upMost = Mathf.Max(upMost, me.FeetPosition.y - stood.y);
+				upMost = Mathf.Max(upMost, me.FeetPosition.y - stood.y); if (jumped && b.Landed == landed && Time.unscaledDeltaTime > 0.2f) stalled = true; if (jumped && b.Landed != landed && damage == 0f && (stalled || Time.unscaledDeltaTime > 0.2f)) { monsterHeld = true; Log("  (the computer stood still while the player was in the air: doesn't count)"); }
 				if (b.Landed == landed) KeepAlive(me); else if (damage == 0f) { if (jumped) Log("  jumped: " + upMost.ToString("F2") + " m at most, " + (me.FeetPosition.y - stood.y).ToString("F2") + " m up when it hit"); damage = MonsterFx.LastDamage; if (dodge) Log("  " + MonsterFx.LastFrom + " hit at " + t.ToString("F2") + " s of the attack, " + Vector3.ProjectOnPlane(me.FeetPosition - stood, Vector3.up).magnitude.ToString("F1") + " m from where it stood; " + d0.ToString("F1") + " m from the monster at first, " + (me.FeetPosition - b.transform.position).magnitude.ToString("F1") + " m now, which moved " + (b.transform.position - its).magnitude.ToString("F1") + " m"); }
 				// (a player's own running pace; a jump for the wave)
 				if (dodge && a.Reach == MonsterReach.Ring && a.Deep == null) { if (!jumped && t > hit + 0.02f) { jumped = true; me.PersonController.SetExternalVelocity(Vector3.up * me.PersonController.jumpSpeed, 0.1f); } }
