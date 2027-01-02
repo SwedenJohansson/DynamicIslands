@@ -1,0 +1,10 @@
+# (695) the concrete pillars: an open tube - can one look into it?
+island Kingsrest Isle keep
+offset 0 0
+hour 11
+weather Calm
+at -40 10 h=12
+wait 20
+picture gpil_kingsr_0 -40 24 10 -28 16 13
+picture gpil_kingsr_1 -40 27 -10 -40 16 12
+picture gpil_kingsr_2 -22 22 22 -30 20 20

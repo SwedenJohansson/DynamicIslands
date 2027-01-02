@@ -1,0 +1,10 @@
+# (695) the concrete pillars: an open tube - can one look into it?
+island Shellback keep
+offset 0 0
+hour 11
+weather Calm
+at 13 76 h=12
+wait 20
+picture gpil_shellb_0 13 18 64 13 13 77
+picture gpil_shellb_1 13 19 77 9 13.5 81
+picture gpil_shellb_2 13 12.2 70 13 13 80

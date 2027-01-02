@@ -1,0 +1,9 @@
+# (695) the concrete pillars: an open tube - can one look into it?
+island The Drowned Labyrinth keep
+offset 0 0
+hour 11
+weather Calm
+at -13 -10 h=-17
+wait 20
+picture gpil_drowne_0 -13 -13 -10.5 -17 -11.5 -14.8 light=14
+picture gpil_drowne_1 -28 -16 -9 -30 -18.4 -12 light=14

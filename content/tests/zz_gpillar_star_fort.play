@@ -1,0 +1,9 @@
+# (695) the concrete pillars: an open tube - can one look into it?
+island Star Fort keep
+offset 0 0
+hour 11
+weather Calm
+at 25 -22 h=33
+wait 20
+picture gpil_star_f_0 27 38 -26 21 34 -20
+picture gpil_star_f_1 23 36 -21 26 33.3 -15

@@ -1,0 +1,11 @@
+# 695's pictures showed a concrete pillar with an open top on the slope: close up, from above and from the side
+island Radio Tower Remade keep
+offset 6.2078 6.637
+hour 11
+weather Calm
+at 5 -24 h=4
+wait 20
+picture gpil_radio_0 5.70 5.60 -25.50 9.20 2.90 -29.00
+picture gpil_radio_1 12.50 3.00 -32.50 9.20 2.60 -29.00
+picture gpil_radio_2 9.20 7.50 -26.50 9.20 2.90 -29.00
+picture gpil_radio_3 7.50 8.50 20.50 2.90 5.00 23.20

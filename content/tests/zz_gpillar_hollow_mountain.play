@@ -1,0 +1,9 @@
+# (695) the concrete pillars: an open tube - can one look into it?
+island Hollow Mountain keep
+offset 1.0471 -0.0008
+hour 11
+weather Calm
+at -100 42 h=22
+wait 20
+picture gpil_hollow_0 -103.5 24 41 -100 21 44.65
+picture gpil_hollow_1 -97.5 25.5 48 -100 21 44.65
